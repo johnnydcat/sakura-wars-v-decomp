@@ -222,6 +222,7 @@ typedef struct HookCallback {
 } HookCallback;
 #pragma push
 #pragma opt_propagation off
+#pragma global_optimizer off
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
@@ -6477,6 +6478,50 @@ M2C_UNK fn_80243EB8(s32 arg0) {
     fn_80244CD8();
 }
 
+void fn_80243EF0(s32 arg0) {
+    struct Entry { void *next; s32 unk4; s32 unk8; s32 unkC; };
+    void fn_80244D04(void *);
+    void fn_80249918(void *, s32, void *);
+    void fn_8024992C(void *, s32, void *);
+    extern u8 lbl_803CDF90[336];
+    u8 sp48[64], sp8[64];
+    u8 *message;
+    struct Entry *ptr;
+    struct Entry *cur;
+    s32 i;
+
+    if (!arg0) {
+        message = lbl_803CDF90 + 12;
+        fn_80249918(sp48, 64, lbl_803CDF90 + 0x8F);
+        fn_8024992C(sp48, 64, message);
+        fn_80244D04(sp48);
+        return;
+    } else if (!M2C_FIELD(arg0, s8 *, 4)) {
+        message = lbl_803CDF90 + 0x33;
+        fn_80249918(sp8, 64, lbl_803CDF90 + 0x9B);
+        fn_8024992C(sp8, 64, message);
+        fn_80244D04(sp8);
+        return;
+    }
+    ptr = M2C_FIELD(arg0, struct Entry **, 0xC);
+    i = 0;
+    M2C_FIELD(arg0, struct Entry **, 0x14) = ptr;
+    cur = ptr;
+    for (; i < M2C_FIELD(arg0, s32 *, 0x10) - 1; i++) {
+        cur->next = &ptr[i + 1];
+        cur->unk8 = 0;
+        cur->unkC = 0;
+        cur++;
+    }
+    ptr[i].next = 0;
+    ptr[i].unk8 = 0;
+    ptr[i].unkC = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+}
+
 s32 fn_80244008(s32 arg0, s32 arg1) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
@@ -10988,10 +11033,12 @@ void fn_8025E2F8(void *arg0) {
  s32 offsets[2];
  s32 x,y,a,c,b,d;
  s16 h;
+ void *dst;
  CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xC0C));
  fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
  CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xC40));
  h=M2C_FIELD(arg0,s16*,0xC42);
+ dst=(u8*)arg0+0xA90;
  a=M2C_FIELD(arg0,s32*,0xC34);
  b=M2C_FIELD(arg0,s32*,0xC38);
  M2C_FIELD(arg0,s32*,0xAA4)=a+offsets[0];
@@ -11003,7 +11050,7 @@ void fn_8025E2F8(void *arg0) {
  M2C_FIELD(arg0,s32*,0xABC)=c+8;
  M2C_FIELD(arg0,s32*,0xAC4)=d;
  M2C_FIELD(arg0,s32*,0xACC)=d+8;
- fn_8025E67C((u8*)arg0+0xA90,(u8*)arg0+0xAA0,M2C_FIELD(arg0,s32*,0xCEC));
+ fn_8025E67C(dst,(u8*)arg0+0xAA0,M2C_FIELD(arg0,s32*,0xCEC));
 }
 #pragma global_optimizer reset
 void fn_8025ED50(void *arg0, s32 arg1) {
