@@ -13836,6 +13836,27 @@ s32 fn_80280F60(void) {
     return 0;
 }
 
+s32 fn_80280F68(s32 arg0) {
+    s32 fn_8027E748(s32,s32);
+    s32 fn_802709A0(s32,s32);
+    s32 fn_802709D8(s32,s32);
+    s32 fn_80280CC4(s32,s32);
+    s32 fn_80280CE4(s32,s32);
+    s32 fn_80280268(void *);
+    void fn_80280CB4(s32,s32,s32);
+    void fn_80280CD4(s32,s32,s32);
+    s32 ready;
+    if (fn_8027E748(arg0,5)==0) return 0;
+    if (fn_80280CE4(arg0,6)!=1 && fn_802709D8(arg0,M2C_FIELD(arg0,s32 *,0x2180))==1) {
+        if (fn_8027E748(arg0,15)==0) ready=1;
+        else ready=fn_80280268((void *)arg0)!=0;
+        if (ready) fn_80280CD4(arg0,6,1);
+    }
+    if (fn_80280CC4(arg0,6)!=1 && fn_802709A0(arg0,M2C_FIELD(arg0,s32 *,0x2180))==1)
+        fn_80280CB4(arg0,6,1);
+    return 0;
+}
+
 s32 fn_80281054(void) {
     return 0;
 }
