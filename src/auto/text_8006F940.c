@@ -1,5 +1,9 @@
 /* Functions from 0x8006F940 to 0x80070C78, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { f32 x,y,z,u,v; u32 color; } Vertex70748;
+typedef struct { Vertex70748 v[4]; } Quad70748;
+extern const Quad70748 lbl_803B84F8;
+extern s32 lbl_805709A0;
 typedef struct { s32 hi,lo; } ScriptPair;
 typedef union { u64 v; ScriptPair i; } ScriptWord;
 
