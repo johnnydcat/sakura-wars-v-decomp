@@ -18005,7 +18005,7 @@ void fn_80054184(void *arg0) {
 }
 
 void fn_80054214(void *arg0, s32 arg1, f32 farg0) {
-    f32 t, d;
+    f32 t;
     s32 i;
     f32 *start = (f32 *)((u8 *)arg0 + 0x4);
     f32 *end = (f32 *)((u8 *)arg0 + 0x14);
@@ -18020,10 +18020,9 @@ void fn_80054214(void *arg0, s32 arg1, f32 farg0) {
             M2C_FIELD(arg0, s32 *, 0) = 0;
         } else if (M2C_FIELD(arg0, s32 *, 0x44) < arg1) {
             if (arg1 <= M2C_FIELD(arg0, s32 *, 0x48)) {
-                d = M2C_FIELD(arg0, f32 *, 0x54) - M2C_FIELD(arg0, f32 *, 0x58);
+                M2C_FIELD(arg0, f32 *, 0x54) -= M2C_FIELD(arg0, f32 *, 0x58);
                 M2C_FIELD(arg0, f32 *, 0x58) = farg0;
-                t = ((f32)M2C_FIELD(arg0, s32 *, 0x50) - d) / (f32)M2C_FIELD(arg0, s32 *, 0x50);
-                M2C_FIELD(arg0, f32 *, 0x54) = d;
+                t = ((f32)M2C_FIELD(arg0, s32 *, 0x50) - M2C_FIELD(arg0, f32 *, 0x54)) / (f32)M2C_FIELD(arg0, s32 *, 0x50);
                 for (i = 0; i < 4; i++) {
                     vel[i] = (end[i] - start[i]) * t;
                     cur[i] = start[i] + vel[i];
@@ -22025,6 +22024,7 @@ s32 fn_80063770(void *arg0) {
     void fn_800643CC(void *);
     void fn_80063A94(void *, s32);
     void *temp_r31;
+    void *temp_r3;
     void *temp_r3_2;
     void *temp_r4;
     void *temp_r5;
@@ -22037,19 +22037,21 @@ s32 fn_80063770(void *arg0) {
         M2C_FIELD(arg0, volatile u32 *, 4) |= 0x20000000;
         return;
     }
-    temp_r31 = M2C_FIELD(M2C_FIELD(arg0, void * volatile *, 0x38), void **, 8);
+    temp_r31 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 8);
     if (temp_r31 != NULL) {
         fn_80063A94(temp_r31, M2C_FIELD(temp_r31, s32 *, 0xF0));
-        if (M2C_FIELD(M2C_FIELD(arg0, void * volatile *, 0x38), s32 *, 0x48) != 0
-            && M2C_FIELD(M2C_FIELD(arg0, void * volatile *, 0x38), s32 *, 0x28) != 0
-            && !(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void * volatile *, 0x38), void **, 0), u32 *, 0x18) & 0x8000)) {
-            M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x10), void (**)(void *), 0x38)(temp_r31);
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x48) != 0) {
+            temp_r3 = M2C_FIELD(arg0, void **, 0x38);
+            if (M2C_FIELD(temp_r3, s32 *, 0x28) != 0
+                && !(M2C_FIELD(M2C_FIELD(temp_r3, void **, 0), u32 *, 0x18) & 0x8000)) {
+                M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x10), void (**)(void *), 0x38)(temp_r31);
+            }
         }
     }
-    temp_r4 = M2C_FIELD(arg0, void * volatile *, 0x38);
+    temp_r4 = M2C_FIELD(arg0, void **, 0x38);
     temp_r3_2 = M2C_FIELD(temp_r4, void **, 4);
     if (temp_r3_2 != NULL) {
-        temp_r5 = M2C_FIELD(arg0, void * volatile *, 0x38);
+        temp_r5 = M2C_FIELD(arg0, void **, 0x38);
         if (M2C_FIELD(temp_r5, s32 *, 0x38) == 0
             && M2C_FIELD(temp_r4, s32 *, 0x48) != 0
             && M2C_FIELD(temp_r5, s32 *, 0x28) != 0
@@ -22562,8 +22564,8 @@ void fn_80064DAC(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
-void *fn_80064E18(void *arg0, s32 a, s32 b, s32 c, char *d, s32 e, f32 x, f32 y, f32 z, f32 w) {
+#pragma cplusplus on
+extern "C" void *fn_80064E18(void *arg0, s32 a, s32 b, s32 c, char *d, s32 e, f32 x, f32 y, f32 z, f32 w) {
 Unk80064A44Value vx, vy, vz, vw, cur1, cur2;
 Unk80064A44 *self = (Unk80064A44 *)arg0;
 fn_800647E0(arg0,a,b,c,d,e);
@@ -22572,18 +22574,18 @@ M2C_FIELD(arg0,void **,0x10)=lbl_803E7338;
 M2C_FIELD(arg0,u32 *,0)=0x46494447;
 self->lower=vx;
 cur1=self->current;
-((void (*)(void *,void *))M2C_FIELD(M2C_FIELD(arg0,void **,0x10),void **,0x40))(arg0,&cur1);
+((VTask *)arg0)->v14(&cur1);
 *(f32 *)&vy.value=y; vy.type=2;
 self->upper=vy;
 cur2=self->current;
-((void (*)(void *,void *))M2C_FIELD(M2C_FIELD(arg0,void **,0x10),void **,0x40))(arg0,&cur2);
+((VTask *)arg0)->v14(&cur2);
 *(f32 *)&vz.value=z; vz.type=2;
-((void (*)(void *,void *))M2C_FIELD(M2C_FIELD(arg0,void **,0x10),void **,0x40))(arg0,&vz);
+((VTask *)arg0)->v14(&vz);
 *(f32 *)&vw.value=w; vw.type=2;
 *(Unk80064A44Value *)((u8 *)arg0+0xD4)=vw;
 return arg0;
 }
-#pragma global_optimizer reset
+#pragma cplusplus reset
 void fn_80064F38(void *arg0) {
     M2C_UNK fn_80063F04(void *);
     s32 fn_80064378();
