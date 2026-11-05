@@ -120,10 +120,10 @@ void fn_803139F0(s32,s32,s32);
 void fn_80314D70(void *,u32,u16,u16,u32,s32,s32,s32);
 void fn_80314FD0(void *,s32,s32,s32,s32,s32,f32,f32,f32);
 void fn_80315350(void *,s32);
-extern s32 lbl_804A65C0[4];
+extern TextureState3470 lbl_804A65C0;
 extern const f32 lbl_80575220;
 u8 tex[32];
-s32 state[4];
+TextureState3470 state;
 f32 right,bottom;
 u16 u0,v0,u1,v1;
 u8 width,height;
@@ -138,13 +138,13 @@ u1=((u32)(tx+width)<<15)/tw;
 v1=((u32)(ty+height)<<15)/th;
 right=x+(f32)width*M2C_FIELD(arg0,f32*,0x24);
 bottom=y+(f32)height*M2C_FIELD(arg0,f32*,0x28);
-state[0]=0; state[1]=M2C_FIELD(arg1,s32*,0); state[2]=M2C_FIELD(arg0,s32*,0x38); state[3]=M2C_FIELD(arg0,s32*,0x3C);
-if(state[0]!=lbl_804A65C0[0] || (u32)state[1]!=(u32)lbl_804A65C0[1] || state[2]!=lbl_804A65C0[2] || state[3]!=lbl_804A65C0[3]) changed=1;
+state.kind=0; state.image=M2C_FIELD(arg1,s32*,0); state.wrapS=M2C_FIELD(arg0,s32*,0x38); state.wrapT=M2C_FIELD(arg0,s32*,0x3C);
+if(state.kind!=lbl_804A65C0.kind || (u32)state.image!=(u32)lbl_804A65C0.image || state.wrapS!=lbl_804A65C0.wrapS || state.wrapT!=lbl_804A65C0.wrapT) changed=1;
 if(changed) {
-fn_80314D70(tex,state[1],tw,th,M2C_FIELD(arg1,u32*,8),0,0,0);
+fn_80314D70(tex,state.image,tw,th,M2C_FIELD(arg1,u32*,8),0,0,0);
 fn_80314FD0(tex,M2C_FIELD(arg0,s32*,0x38),M2C_FIELD(arg0,s32*,0x3C),0,0,0,lbl_80575220,lbl_80575220,lbl_80575220);
 fn_80315350(tex,0);
-lbl_804A65C0[0]=state[0];lbl_804A65C0[1]=state[1];lbl_804A65C0[2]=state[2];lbl_804A65C0[3]=state[3];
+lbl_804A65C0=state;
 }
 fn_803139F0(0x80,0,4);
 *(volatile f32*)0xCC008000=x;
@@ -172,7 +172,6 @@ fn_803139F0(0x80,0,4);
 *(volatile u16*)0xCC008000=u0;
 *(volatile u16*)0xCC008000=v1;
 }
-
 #pragma fp_contract reset
 #pragma cplusplus reset
 
