@@ -1657,6 +1657,41 @@ void fn_8031AD60(void) {
     }
 }
 
+void fn_8031B010(s32 arg0) {
+s32 fn_802D3AA0(void*,s32,void*);
+void *fn_8031ABC0(s32);
+void fn_8033B2B0(void*,s32,s32,s32,s32);
+void fn_8033B3E0(void*,s32);
+extern void *lbl_804E7350[];
+u8 info[0x18];
+s32 resource;
+void *obj;
+void *list;
+void *tail;
+if(fn_802D3AA0((u8*)lbl_804E7350[0]+0x1434C,lbl_80422EA0[arg0],info)) resource=fn_802D41F0(info);
+else resource=0;
+if(resource) {
+obj=fn_8031ABC0(arg0);
+fn_8033B2B0(obj,resource,M2C_FIELD(lbl_804E7350[0],s32*,0x146B4),M2C_FIELD(lbl_804E7350[0],s32*,0x146B8),0);
+fn_8033B3E0(obj,1);
+M2C_FIELD(obj,s32*,0x2E28)=arg0;
+if(arg0==4 || arg0==0x17 || arg0==0x19) list=(u8*)lbl_804E7350[0]+0x1433C;
+else list=(u8*)lbl_804E7350[0]+0x14334;
+tail=M2C_FIELD(list,void**,4);
+if(tail==NULL) {
+M2C_FIELD(list,void**,0)=obj;
+M2C_FIELD(list,void**,4)=obj;
+M2C_FIELD(obj,void**,0x2E20)=NULL;
+M2C_FIELD(obj,void**,0x2E24)=NULL;
+} else {
+M2C_FIELD(tail,void**,0x2E20)=obj;
+M2C_FIELD(obj,void**,0x2E24)=M2C_FIELD(list,void**,4);
+M2C_FIELD(obj,void**,0x2E20)=NULL;
+M2C_FIELD(list,void**,4)=obj;
+}
+}
+}
+
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_8031B350() {
