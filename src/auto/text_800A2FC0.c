@@ -2593,7 +2593,7 @@ void fn_800AF8A8(void *arg0) {
     void fn_800AF908(void *);
     void fn_800AF9D4(void *);
     M2C_UNK fn_800AFAA0(void *);
-    M2C_UNK fn_800AFB6C(void *);
+    void fn_800AFB6C(void *);
     void fn_800AFC38(void *);
     void fn_800AFCCC(void *);
 
@@ -8276,19 +8276,19 @@ M2C_UNK fn_800D1D80(void *arg0, f32 arg1) {
     u32 i, j;
 
     for (i = 0; i < 8; i++) {
-        if (p->a[i] != 0) {
+        if (p->a[i]) {
             fn_8001A7F8(p->a[i], arg1);
         }
     }
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
-            if (p->b[i][j] != 0) {
+            if (p->b[i][j]) {
                 fn_8001A7F8(p->b[i][j], arg1);
             }
         }
     }
     for (i = 0; i < 2; i++) {
-        if (p->c[i] != 0) {
+        if (p->c[i]) {
             fn_8001A7F8(p->c[i], arg1);
         }
     }
@@ -8812,17 +8812,15 @@ fn_800D8064(arg0,&tmp,0);
 fn_8001788C(arg0,(void *)(lbl_803BA020+0x94));
 }
 
-void fn_800D6068(s32 arg0) {
-    struct Unk803ED228 { s32 a, b, c; };
-    M2C_UNK __ptmf_test(s32);
-    M2C_UNK fn_800179FC(s32, void *, ...);
-    M2C_UNK fn_8001788C(s32, void *, ...);
-    M2C_UNK fn_800D8064(s32, void *, s32);
+#pragma cplusplus on
+extern "C" M2C_UNK __ptmf_test(s32);
+extern "C" M2C_UNK fn_8001788C(s32, void *, ...);
+extern "C" M2C_UNK fn_800D8064(s32, void *, s32);
+extern "C" void fn_800D6068(s32 arg0) {
     extern const u8 lbl_803BA020[];
     extern struct Unk803ED228 lbl_803ED228;
     struct Unk803ED228 tmp;
-    void (*fn)(void *);
-    void *obj;
+    VTask *obj;
 
     if (__ptmf_test(arg0 + 0x50) != 0 || M2C_FIELD(arg0, s32 *, 0x84) == 0) {
         fn_800179FC(arg0, (void *) (lbl_803BA020 + 0xA2));
@@ -8830,17 +8828,14 @@ void fn_800D6068(s32 arg0) {
     }
     tmp = lbl_803ED228;
     fn_800D8064(arg0, &tmp, 0);
-    obj = M2C_FIELD(arg0, void **, 0x8C);
+    obj = M2C_FIELD(arg0, VTask **, 0x8C);
     if (obj != NULL) {
-        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), void (**)(void *), 0x34);
-        fn(obj);
+        obj->v11();
         M2C_FIELD(arg0, void **, 0x8C) = NULL;
     }
     fn_8001788C(arg0, (void *) (lbl_803BA020 + 0xB4));
 }
-
 #pragma cplusplus reset
-#pragma pop
 
 M2C_UNK fn_800D6134(s32 arg0, s32 arg1) {
     struct Unk803ED234 { s32 a, b, c; };
