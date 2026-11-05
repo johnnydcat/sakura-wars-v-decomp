@@ -1,5 +1,19 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma cplusplus on
+struct CriSvmStreamVt {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void v4(s32, s32, void *);
+    virtual void s5();
+    virtual void v6(s32, void *);
+    virtual s32 v7(s32);
+};
+extern "C" void fn_80270314(void *, s32, s32, void *);
+extern "C" void fn_8026C190(void *, const void *, u32);
+#pragma cplusplus reset
 typedef struct CriInfo72 { s32 words[18]; } CriInfo72;
 extern u8 lbl_80411FB8[], lbl_803CDBE8[];
 extern const u8 lbl_803D1110[128];
@@ -7107,13 +7121,13 @@ s32 fn_8023F454(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-void fn_8023F7E4(void *arg0) {
+void fn_8023F7E4(u8 *arg0) {
 extern u8 lbl_804552B8[], lbl_803CD380[];
 u32 OSGetTick(void);
 void fn_803087A0(void);
 s32 fn_80308C10(void *);
-u32 start;
 u8 *p=lbl_804552B8;
+u32 start;
 u8 *msg, *sub;
 u32 now, elapsed, wrap;
 s32 result;
@@ -7134,7 +7148,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 } else {
 start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 wrap=-1-start;
-while(!(M2C_FIELD(arg0,s32*,12)==0 || M2C_FIELD(arg0,s32*,12)==10)) {
+while((M2C_FIELD(arg0,s32*,12)==0 || M2C_FIELD(arg0,s32*,12)==10)==0) {
 result=fn_803086D0((u8*)arg0+0x28);
 M2C_FIELD(arg0,s32*,12)=result; M2C_FIELD(p,s32*,12)=result;
 now=OSGetTick()/(*(u32*)0x800000F8/4/1000);
