@@ -371,6 +371,8 @@ struct ChildDel {
     u8 pad[0x10];
     virtual void release(s32);
 };
+extern "C" M2C_UNK fn_8035F2E4(void *, s32);
+extern "C" void *fn_80373D78(void *, void *, s32);
 extern "C" s32 fn_8037C364(void *arg0);
 extern "C" void fn_8037D0E8(s32, s32);
 extern "C" void *fn_8000D760(s32);
@@ -9133,16 +9135,9 @@ void fn_8037E42C(void *arg0) {
 }
 
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
-    typedef struct Key58 {
-        f32 f0;
-        s32 i[16];
-        f32 f[5];
-    } Key58;
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    Key58 *src;
-    Key58 *dst;
     u32 i;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
@@ -9153,9 +9148,9 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         return 0;
     }
-    src = (Key58 *)arg1;
-    for (i = 0; i != (u32)arg2; i++, src++) {
-        dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
+    for (i = 0; i != (u32)arg2; i++) {
+        Key58 *dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
+        Key58 *src = (Key58 *)arg1;
         dst->f0 = src->f0;
         dst->i[0] = src->i[0];
         dst->i[1] = src->i[1];
@@ -9178,6 +9173,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         dst->f[2] = src->f[2];
         dst->f[3] = src->f[3];
         dst->f[4] = src->f[4];
+        arg1 += sizeof(Key58);
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2 - 1;
