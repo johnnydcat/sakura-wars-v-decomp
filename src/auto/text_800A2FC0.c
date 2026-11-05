@@ -7414,6 +7414,8 @@ extern "C" void *fn_800C52C8(void *arg0, s32 arg1) {
             fn_8000D810(node);
             node = next;
         }
+        fn_800C3094((u8 *)arg0 + 0x30, -1);
+        fn_800C3094((u8 *)arg0 + 0x18, -1);
         if (arg0 != NULL) {
             M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4E0;
             M2C_FIELD(arg0, s32 *, 0) = 0x44414544;
