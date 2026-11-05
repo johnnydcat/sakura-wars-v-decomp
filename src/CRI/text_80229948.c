@@ -1,5 +1,8 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriLogHeader813A4 { u16 text[137]; } CriLogHeader813A4;
+extern const CriLogHeader813A4 lbl_803D2000;
+extern u32 lbl_8048A008[6];
 extern s32 lbl_80415738[16];
 #pragma push
 #pragma sdata_threshold 0
@@ -6386,11 +6389,9 @@ void fn_8023C20C(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x38C) = (s8) header[3];
     M2C_FIELD(arg0, s32 *, 0x390) = M2C_FIELD(header, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x394) = M2C_FIELD(header, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x3A8) = M2C_FIELD(header, s32 *, 0x28);
-    M2C_FIELD(arg0, s32 *, 0x3A4) = M2C_FIELD(header, s32 *, 0x24);
+    *(CriPair *) ((u8 *) arg0 + 0x3A4) = *(CriPair *) (header + 0x24);
     M2C_FIELD(arg0, s32 *, 0x3AC) = M2C_FIELD(header, s32 *, 0x2C);
-    M2C_FIELD(arg0, s32 *, 0x3B4) = M2C_FIELD(header, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x3B0) = M2C_FIELD(header, s32 *, 0x30);
+    *(CriPair *) ((u8 *) arg0 + 0x3B0) = *(CriPair *) (header + 0x30);
     M2C_FIELD(arg0, s32 *, 0x3B8) = M2C_FIELD(header, s32 *, 0x38);
     M2C_FIELD(arg0, s32 *, 0x388) = 1;
     if ((s8) header[0x3D] >= 0x10) {
@@ -19072,10 +19073,10 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Unk10 sp18;
     BufRange sp10;
     BufRange sp8;
-    s32 obj;
     void (*cb1)(void *, s32);
     void (*cb2)(s32, s32);
     s32 cbarg;
+    s32 obj;
     s32 remaining;
     s32 result;
 
@@ -26207,8 +26208,8 @@ s32 fn_80289840(s32 op,s32 type,void *arg2,void *arg3) {
  M2C_UNK memset();
  s64 fn_80215D48(s64,s64);
  if(type==1) {
- s64 a=((s64)dst[0]<<32)+dst[1];
- s64 b=((s64)src[0]<<32)+src[1];
+ s64 a=*(s64*)dst;
+ s64 b=*(s64*)src;
  switch(op) {case 0:memset(dst,0,8);a=b;break;case 1:a+=b;break;case 2:a-=b;break;case 3:a*=b;break;case 4:a/=b;break;case 5:a=fn_80215D48(a,b);break;default:return -1;}
  dst[1]=(u32)a;dst[0]=(u32)(a>>32);
  } else {
@@ -27677,26 +27678,22 @@ s32 fn_80290738(s32 arg0, s32 arg1, s32 *arg2) {
 }
 
 u8 *fn_80290C60(u8 *arg0) {
-u8 *dst=lbl_8048AA20;
-s32 *offset=lbl_80415738;
-s32 begin=offset[0];
-s32 size=offset[1]-begin;
 lbl_80570114=arg0;
-memcpy(dst,arg0+begin,size);
-memcpy(dst+1,lbl_80570114+offset[1],offset[2]-offset[1]);
-memcpy(dst+4,lbl_80570114+offset[2],offset[3]-offset[2]);
-memcpy(dst+8,lbl_80570114+offset[3],offset[4]-offset[3]);
-memcpy(dst+12,lbl_80570114+offset[4],offset[5]-offset[4]);
-memcpy(dst+16,lbl_80570114+offset[5],offset[6]-offset[5]);
-memcpy(dst+20,lbl_80570114+offset[6],offset[7]-offset[6]);
-memcpy(dst+27,lbl_80570114+offset[7],offset[8]-offset[7]);
-memcpy(dst+28,lbl_80570114+offset[8],offset[9]-offset[8]);
-memcpy(dst+29,lbl_80570114+offset[9],offset[10]-offset[9]);
-memcpy(dst+30,lbl_80570114+offset[10],offset[11]-offset[10]);
-memcpy(dst+32,lbl_80570114+offset[11],offset[12]-offset[11]);
-memcpy(dst+34,lbl_80570114+offset[12],offset[13]-offset[12]);
-memcpy(dst+35,lbl_80570114+offset[13],offset[14]-offset[13]);
-return dst;
+memcpy(lbl_8048AA20,arg0+lbl_80415738[0],lbl_80415738[1]-lbl_80415738[0]);
+memcpy(lbl_8048AA20+1,lbl_80570114+lbl_80415738[1],lbl_80415738[2]-lbl_80415738[1]);
+memcpy(lbl_8048AA20+4,lbl_80570114+lbl_80415738[2],lbl_80415738[3]-lbl_80415738[2]);
+memcpy(lbl_8048AA20+8,lbl_80570114+lbl_80415738[3],lbl_80415738[4]-lbl_80415738[3]);
+memcpy(lbl_8048AA20+12,lbl_80570114+lbl_80415738[4],lbl_80415738[5]-lbl_80415738[4]);
+memcpy(lbl_8048AA20+16,lbl_80570114+lbl_80415738[5],lbl_80415738[6]-lbl_80415738[5]);
+memcpy(lbl_8048AA20+20,lbl_80570114+lbl_80415738[6],lbl_80415738[7]-lbl_80415738[6]);
+memcpy(lbl_8048AA20+27,lbl_80570114+lbl_80415738[7],lbl_80415738[8]-lbl_80415738[7]);
+memcpy(lbl_8048AA20+28,lbl_80570114+lbl_80415738[8],lbl_80415738[9]-lbl_80415738[8]);
+memcpy(lbl_8048AA20+29,lbl_80570114+lbl_80415738[9],lbl_80415738[10]-lbl_80415738[9]);
+memcpy(lbl_8048AA20+30,lbl_80570114+lbl_80415738[10],lbl_80415738[11]-lbl_80415738[10]);
+memcpy(lbl_8048AA20+32,lbl_80570114+lbl_80415738[11],lbl_80415738[12]-lbl_80415738[11]);
+memcpy(lbl_8048AA20+34,lbl_80570114+lbl_80415738[12],lbl_80415738[13]-lbl_80415738[12]);
+memcpy(lbl_8048AA20+35,lbl_80570114+lbl_80415738[13],lbl_80415738[14]-lbl_80415738[13]);
+return lbl_8048AA20;
 }
 
 void *fn_80290E2C(s32 arg0) {
