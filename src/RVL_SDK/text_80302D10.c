@@ -980,7 +980,7 @@ s32 __DVDGetCoverStatus(void) {
     extern s32 lbl_805704E4;
     extern s64 lbl_80570508;
     s32 status;
-    s64 now;
+    s64 diff;
 
     lbl_805704E4 = 0;
     fn_8030C400((void (*)(void))fn_80308E30);
@@ -990,8 +990,8 @@ s32 __DVDGetCoverStatus(void) {
         return 0;
     }
     status = fn_8030C3D0();
-    now = __OSGetSystemTime();
-    if (now - lbl_80570508 < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
+    diff = __OSGetSystemTime() - lbl_80570508;
+    if (diff < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
         return 0;
     }
     return (status & 1) ? 1 : 2;
@@ -1642,6 +1642,39 @@ s32 ESP_GetTitleId(u64 *titleId)
         *titleId = *(u64 *)stack;
     }
     return ret;
+}
+
+s32 fn_8030CF50(u64 titleId, void *buf, u32 *count) {
+    extern s32 __esFd_8056F790;
+    s32 IOS_Ioctlv(s32, s32, s32, s32, void *);
+    u8 stack[0x100] __attribute__((aligned(32)));
+    u32 *vec = (u32 *)(stack + 0xD0);
+    u64 *args = (u64 *)stack;
+    u32 *cnt = (u32 *)(stack + 0x20);
+    s32 rc;
+
+    if (__esFd_8056F790 < 0) {
+        return -0x3F9;
+    }
+    if ((u32)buf & 0x1F) {
+        return -0x3F9;
+    }
+    args[0] = titleId;
+    vec[0] = (u32)args;
+    vec[1] = 8;
+    if (buf == NULL) {
+        vec[2] = 0;
+        vec[3] = 0;
+    } else {
+        vec[2] = (u32)buf;
+        *cnt = *count;
+        vec[3] = *cnt * 8;
+    }
+    vec[4] = (u32)cnt;
+    vec[5] = 4;
+    rc = IOS_Ioctlv(__esFd_8056F790, 0x16, 1, 2, vec);
+    *count = *cnt;
+    return rc;
 }
 
 s32 fn_8030D120(void) {
