@@ -29976,7 +29976,6 @@ void *fn_80138868(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma push
-#pragma global_optimizer off
 void fn_801388CC(void *arg0) {
     typedef struct { f32 x, y, z, w; } Vec4f;
     s32 fn_8001B354(void *, s32);
