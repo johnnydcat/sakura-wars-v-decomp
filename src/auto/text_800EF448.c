@@ -4090,8 +4090,8 @@ s32 fn_800F7FB4(void *arg0, void *arg1) {
     deg = lbl_80572438 * fn_80381560(angles[1]);
     angles[1] = (s32) (lbl_8057243C + deg) % 360;
     if (angles[1] < 0) angles[1] += 360;
-    state = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     offset = angles[1] / 45;
+    state = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     if (state != 0) {
         if (state < 3) {
             offset = offset + state * 5 + 8;
@@ -6330,6 +6330,56 @@ s32 fn_800FED50(void *arg0) {
     M2C_UNK fn_8019F2E8(s32, s32, M2C_UNK, s32);
     extern s32 lbl_8056FFBC;
     return fn_8019F2E8(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x4CC), 0, lbl_8056FFBC);
+}
+
+M2C_UNK fn_800FED64(s32 arg0_, s32 arg1) {
+    extern Vec4i_ED64 lbl_803BC860;
+    extern Vec4i_ED64 lbl_803BC870;
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FF6C;
+    extern s32 lbl_8056FF88;
+    extern const f32 lbl_80572528;
+    extern const f32 lbl_80572530;
+    s32 fn_800FED50(void *);
+    s32 fn_801866F0(void *, s32);
+    s32 fn_80142D94(void *, Vec4 *, void *, s32, s32, s32, s32, s32, s32, s32, f32);
+    M2C_UNK fn_801A5B18(void *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
+    M2C_UNK fn_801B28A4(s32);
+    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK fn_801CAC58(void *);
+    M2C_UNK fn_801CBE8C(s32);
+    u8 *arg0 = (u8 *)arg0_;
+    u8 *obj;
+    Vec4f_ED64 out;
+    Vec4i_ED64 b;
+    Vec4i_ED64 a;
+    s32 r;
+
+    obj = (u8 *)fn_800FED50(arg0);
+    if (obj != NULL) {
+        fn_801B28A4(0);
+        fn_801A5B18(obj, 2, 0, 0, 1, lbl_80572528);
+        *(u32 *)(obj + 0xB0) &= ~8;
+        if (arg1 != 0) {
+            a = lbl_803BC860;
+            b = lbl_803BC870;
+            r = fn_801866F0(lbl_8056FF88 ? (void *)*(s32 *)(lbl_8056FF88 + 0x80) : NULL, *(s32 *)(arg0 + 0x454));
+            ((s32 (*)(s32, void *, void *, void *, s32, s32, f32))fn_80142D94)(r, &out, *(u8 **)(obj + 0x238) + 0x294, &a, 0, 2, lbl_80572530);
+            *(Vec4f_ED64 *)(obj + 0xBC) = out;
+            *(Vec4i_ED64 *)(obj + 0xEC) = b;
+            *(u32 *)(obj + 0xA4) |= 0x02000000;
+            *(u32 *)(obj + 0xB0) |= 0x40;
+            fn_801C8D28(obj);
+            fn_801CBE8C((s32)obj);
+            fn_801CAC58(obj);
+        }
+    }
+    *(s32 *)(arg0 + 0x4CC) = 0;
+    *(s32 *)(arg0 + 0x4D8) = 0;
+    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
+    if (lbl_8056FF6C == 0) {
+        *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
+    }
 }
 
 void *fn_800FEF04(void *arg0) {
