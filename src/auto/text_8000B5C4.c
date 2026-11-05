@@ -10714,6 +10714,7 @@ s32 fn_8002C464(void) {
     return 0x160;
 }
 
+#pragma global_optimizer off
 void fn_8002C46C(void *arg0) {
     s32 fn_8002246C(s32, s32);
     M2C_UNK fn_80369B04(void *, M2C_UNK);
@@ -10753,6 +10754,7 @@ void fn_8002C46C(void *arg0) {
         }
     }
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8002C5A8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
