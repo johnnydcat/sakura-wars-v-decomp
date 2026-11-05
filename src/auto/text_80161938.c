@@ -1405,6 +1405,8 @@ M2C_UNK fn_801684B0(void *arg0) {
 }
 
 #pragma cplusplus off
+#pragma push
+#pragma global_optimizer off
 s32 fn_801685E8(void *arg0,s32 arg1,s32 arg2) {
 s32 fn_80168760(void *,void *,...);
 void fn_800B9C4C(void *);
@@ -1432,6 +1434,7 @@ M2C_FIELD(arg0,s32*,0xC4)=result;
 M2C_FIELD(arg0,s32*,0xC0)=M2C_FIELD(arg0,s32*,0xD8);
 return 1;
 }
+#pragma pop
 #pragma cplusplus on
 
 #pragma cplusplus reset
