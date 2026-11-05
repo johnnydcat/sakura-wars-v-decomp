@@ -1633,7 +1633,7 @@ void fn_8018754C(s32 arg0) {
 }
 
 void fn_80187580(s32 arg0) {
-    M2C_UNK fn_80186AA4(s32);
+    /* fn_80186AA4 is defined above. */
     fn_80186BEC((void *) arg0);
     fn_80186AA4(arg0);
 }
