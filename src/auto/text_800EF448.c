@@ -22902,14 +22902,13 @@ M2C_UNK fn_8012C6E0(s32 a0, s32 arg1) {
     M2C_UNK fn_8012CC14();
     M2C_UNK fn_801BC2B8();
     M2C_UNK fn_801C8D28();
-    s32 fn_801CC084(s32);
     f32 fn_8039DF9C(f32, f32);
     void *arg0 = (void *) a0;
     s32 mode;
+    u32 count;
+    void **list;
     void *found;
     u32 i;
-    void **list;
-    u32 count;
     void *other;
     s32 v;
 
@@ -22936,11 +22935,11 @@ M2C_UNK fn_8012C6E0(s32 a0, s32 arg1) {
                                 M2C_FIELD(arg0, f32 *, 0x270) - M2C_FIELD(other, f32 *, 0x270)) -
                         M2C_FIELD(other, f32 *, 0x264) > M2C_FIELD(arg0, f32 *, 0x264)) continue;
                 found = other;
-                if (fn_801CC084(M2C_FIELD(other, s32 *, 0x94)) == 0) break;
+                if (IsTypeCategory(M2C_FIELD(other, s32 *, 0x94), 0)) break;
             }
             if (found != NULL) {
                 if (mode == 2) {
-                    v = fn_801CC084(M2C_FIELD(found, s32 *, 0x94)) == 0 ? 2 : 3;
+                    v = IsTypeCategory(M2C_FIELD(found, s32 *, 0x94), 0) ? 2 : 3;
                     if (lbl_8056FF6C == 0) {
                         M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = v;
                     }
@@ -24154,6 +24153,7 @@ void *fn_8012EAAC(void *arg0, void *arg1, s32 arg2) {
     return arg0;
 }
 #pragma dont_inline off
+#pragma global_optimizer reset
 
 #pragma push
 #pragma auto_inline off
