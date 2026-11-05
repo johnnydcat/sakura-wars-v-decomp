@@ -55,6 +55,79 @@ loop_2:
     return M2C_FIELD(temp_r3, f32 *, 4) + ((var_f1 - M2C_ERROR(/* psq_l unimplemented */)) * M2C_FIELD(temp_r3, f32 *, 0xC));
 }
 
+f32 fn_802935B0(f32 farg2) {
+    u32 sp8;
+    f32 temp_f0;
+    f32 var_f1;
+    f32 var_f5;
+    s32 var_cr0_lt;
+
+    M2C_ERROR(/* unknown instruction: ps_merge00 $f6, $f1, $f2 */);
+    M2C_ERROR(/* unknown instruction: psq_lx $f0, $zero, $r0, 0x0, qr0 */);
+    temp_f0 = M2C_ERROR(/* unknown instruction: ps_merge00 $f0, $f0, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_abs $f4, $f6 */);
+    M2C_ERROR(/* unknown instruction: ps_neg $f1, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_cmpu0 $cr0, $f4, $f0 */);
+    if (M2C_ERROR(/* Read from unset register $cr0_gt */)) {
+        do {
+            M2C_ERROR(/* unknown instruction: ps_sum0 $f4, $f4, $f4, $f1 */);
+            M2C_ERROR(/* unknown instruction: ps_cmpu0 $cr0, $f4, $f0 */);
+        } while (M2C_ERROR(/* Read from unset register $cr0_gt */));
+    }
+    M2C_ERROR(/* unknown instruction: ps_cmpu1 $cr0, $f4, $f0 */);
+    if (M2C_ERROR(/* Read from unset register $cr0_gt */)) {
+        M2C_ERROR(/* unknown instruction: ps_merge10 $f4, $f4, $f4 */);
+        do {
+            M2C_ERROR(/* unknown instruction: ps_sum0 $f4, $f4, $f4, $f1 */);
+            M2C_ERROR(/* unknown instruction: ps_cmpu0 $cr0, $f4, $f0 */);
+        } while (M2C_ERROR(/* Read from unset register $cr0_gt */));
+        M2C_ERROR(/* unknown instruction: ps_merge10 $f4, $f4, $f4 */);
+    }
+    var_f5 = fabs(farg2);
+    var_cr0_lt = var_f5 < temp_f0;
+    if (var_f5 > temp_f0) {
+        do {
+            var_f5 -= temp_f0;
+            var_cr0_lt = var_f5 < temp_f0;
+        } while (var_f5 > temp_f0);
+    }
+    M2C_ERROR(/* unknown instruction: ps_sub $f7, $f4, $f7 */);
+    M2C_ERROR(/* unknown instruction: ps_cmpu0 $cr0, $f6, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_madds0 $f0, $f8, $f7, $f4 */);
+    if (var_cr0_lt != 0) {
+        M2C_ERROR(/* unknown instruction: ps_neg $f9, $f0 */);
+        M2C_ERROR(/* unknown instruction: ps_merge01 $f0, $f9, $f0 */);
+    }
+    var_f1 = M2C_ERROR(/* unknown instruction: ps_madds1 $f1, $f8, $f7, $f4 */);
+    M2C_ERROR(/* unknown instruction: ps_cmpu1 $cr0, $f6, $f2 */);
+    if (var_cr0_lt != 0) {
+        M2C_ERROR(/* unknown instruction: ps_neg $f9, $f1 */);
+        var_f1 = M2C_ERROR(/* unknown instruction: ps_merge01 $f1, $f9, $f1 */);
+    }
+    M2C_ERROR(/* unknown instruction: ps_madds0 $f2, $f8, $f7, $f4 */);
+    if (farg2 < M2C_ERROR(/* unknown instruction: ps_sub $f2, $f0, $f0 */)) {
+        M2C_ERROR(/* unknown instruction: ps_neg $f9, $f2 */);
+        M2C_ERROR(/* unknown instruction: ps_merge01 $f2, $f9, $f2 */);
+    }
+    M2C_ERROR(/* unknown instruction: ps_neg $f3, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_muls1 $f5, $f2, $f1 */);
+    M2C_ERROR(/* unknown instruction: ps_sub $f7, $f0, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_merge10 $f3, $f3, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_merge10 $f6, $f5, $f5 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f4, $f0, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_muls1 $f6, $f0, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f8, $f3, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_muls1 $f2, $f3, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_madds0 $f6, $f6, $f1, $f8 */);
+    M2C_ERROR(/* unknown instruction: ps_neg $f2, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_merge00 $f6, $f7, $f5 */);
+    M2C_ERROR(/* unknown instruction: ps_madds0 $f6, $f4, $f1, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_neg $f6, $f1 */);
+    M2C_ERROR(/* unknown instruction: ps_merge00 $f6, $f7, $f6 */);
+    M2C_ERROR(/* unknown instruction: ps_muls1 $f6, $f0, $f1 */);
+    return var_f1;
+}
+
 f32 fn_80293720(void) {
     M2C_ERROR(/* unknown instruction: ps_merge01 $f2, $f0, $f1 */);
     return M2C_ERROR(/* unknown instruction: ps_merge10 $f1, $f1, $f0 */);
@@ -130,18 +203,20 @@ void fn_80293AE0(void *arg0) {
     void fn_80294320(void);
     extern u8 lbl_8048BAA0[];
     extern u8 lbl_8048BBA0[];
-    extern u8 lbl_80570158[];
-    extern u8 lbl_8057015C[];
-    extern u8 lbl_80570160[];
-    extern u8 lbl_80570164[];
-    extern u8 lbl_80570168[];
+    extern void *lbl_80570158;
+    extern void *lbl_8057015C;
+    extern void *lbl_80570160;
+    extern void *lbl_80570164;
+    extern void *lbl_80570168;
     s32 sp8;
+    s32 *p;
 
     if (M2C_FIELD(arg0, u8 *, 0x18) == 0) {
         memset(lbl_8048BAA0, 0, 0x100);
         DCFlushRange(lbl_8048BAA0, 0x100);
         M2C_FIELD(arg0, void **, 4) = lbl_8048BAA0;
-        sp8 = OSDisableInterrupts();
+        p = &sp8;
+        *p = OSDisableInterrupts();
         fn_8035B380((u8 *) arg0 + 0xD8, (u8 *) arg0 + 0xE4);
         fn_8035B3A0((u8 *) arg0 + 0xDC, (u8 *) arg0 + 0xE8);
         fn_8035B3C0((u8 *) arg0 + 0xE0, (u8 *) arg0 + 0xEC);
@@ -150,14 +225,14 @@ void fn_80293AE0(void *arg0) {
         fn_8035B310(0, 0);
         M2C_FIELD(arg0, s32 *, 0x14) = fn_8035C5D0((s32) fn_80294320);
         memset(lbl_8048BBA0, 0, 0x200);
-        M2C_FIELD(lbl_8048BBA0, void **, 4) = lbl_80570158;
-        M2C_FIELD(lbl_8048BBA0, void **, 8) = lbl_8057015C;
-        M2C_FIELD(lbl_8048BBA0, void **, 0xC) = lbl_80570160;
-        M2C_FIELD(lbl_8048BBA0, void **, 0x10) = lbl_80570164;
-        M2C_FIELD(lbl_8048BBA0, void **, 0x14) = lbl_80570168;
+        M2C_FIELD(lbl_8048BBA0, void **, 4) = &lbl_80570158;
+        M2C_FIELD(lbl_8048BBA0, void **, 8) = &lbl_8057015C;
+        M2C_FIELD(lbl_8048BBA0, void **, 0xC) = &lbl_80570160;
+        M2C_FIELD(lbl_8048BBA0, void **, 0x10) = &lbl_80570164;
+        M2C_FIELD(lbl_8048BBA0, void **, 0x14) = &lbl_80570168;
         M2C_FIELD(arg0, u8 *, 0x18) = 1;
-        if (&sp8 != NULL) {
-            OSRestoreInterrupts(sp8);
+        if (p != NULL) {
+            OSRestoreInterrupts(*p);
         }
     }
 }
@@ -240,7 +315,7 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
 }
 
 void fn_80294320(void) {
-void *node; void *current;
+void *current; register void *node;
 node=M2C_FIELD(fn_802939F0(),void **,0xC);
 while(node!=(void *)(fn_802939F0()+0xC)){
 current=node; node=M2C_FIELD(node,void **,0);
@@ -316,6 +391,7 @@ void fn_802947B0(void) {
     extern s8 lbl_8057016C;
     extern u8 lbl_8057016D;
     extern const f32 lbl_80574FB0;
+    u8 *p;
     f32 var_f1;
 
     if (lbl_8057016C == 0) {
@@ -323,20 +399,21 @@ void fn_802947B0(void) {
         __register_global_object(lbl_8048BDB0, fn_80293A60, lbl_8048BDA0);
         lbl_8057016C = 1;
     }
-    M2C_FIELD(lbl_8048BDB0, M2C_UNK (**)(), 0x4C)();
+    p = lbl_8048BDB0;
+    M2C_FIELD(p, M2C_UNK (**)(), 0x4C)();
     if (lbl_8057016D != 0) {
-        if (M2C_FIELD(lbl_8048BDB0, s32 *, 0x50) < 0) {
+        if (M2C_FIELD(p, s32 *, 0x50) < 0) {
             fn_8035DAD0(0);
-            M2C_FIELD(lbl_8048BDB0, s32 *, 0x50) = 6;
+            M2C_FIELD(p, s32 *, 0x50) = 6;
         }
     } else {
-        var_f1 = fn_lerpCurrent3C(lbl_8048BDB0);
+        var_f1 = fn_lerpCurrent3C(p);
         if (lbl_80574FB0 == var_f1) {
             lbl_8057016D = 1;
         }
     }
-    if (M2C_FIELD(lbl_8048BDB0, s32 *, 0x50) > 0) {
-        M2C_FIELD(lbl_8048BDB0, s32 *, 0x50) = M2C_FIELD(lbl_8048BDB0, s32 *, 0x50) - 1;
+    if (M2C_FIELD(p, s32 *, 0x50) > 0) {
+        M2C_FIELD(p, s32 *, 0x50) -= 1;
     }
 }
 
