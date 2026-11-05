@@ -1,6 +1,16 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef struct TalkBlockInit {
+    u32 tag;
+    u8 pad04[12];
+    void *vtable10;
+    void *vtable14;
+    u8 pad18[0x1C];
+    s32 state34;
+    f32 timer38;
+    s32 state3C;
+} TalkBlockInit;
 extern u8 lbl_803F98F8[];
 void fn_8039E528(void *, const void *);
 extern const f32 lbl_80572EA0, lbl_80572EA8, lbl_80572EAC;
@@ -18705,6 +18715,70 @@ s32 fn_8012CF28(void *arg0) {
         var_r31 = 1;
     }
     return var_r31;
+}
+
+void fn_8012D3B4(void *arg0) {
+    u32 fn_801B2D10(void *, s32);
+    void *fn_801B3700(void *, s32, s32, s32);
+    M2C_UNK fn_801B3040(void *, s32, s32);
+    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+    M2C_UNK fn_8018D578(void *);
+    extern s32 lbl_8056FFBC;
+    extern M2C_UNK lbl_8056FF88;
+    extern const f32 lbl_80572BA8;
+    void *temp_r30;
+    void *var_r3;
+    void *temp_r5;
+    void *temp_r26;
+    void *ctx;
+    void *obj;
+    u32 temp_r29;
+    u32 temp_r3;
+    s32 var_r30;
+    u32 var_r27;
+    void **var_r28;
+
+    temp_r30 = M2C_FIELD(arg0, void **, 0x4C);
+    if (M2C_FIELD(temp_r30, void **, 0x21C) == NULL) {
+        var_r30 = 0;
+    } else {
+        temp_r3 = fn_801B2D10(temp_r30, M2C_FIELD(arg0, s32 *, 0x60) + 0x1B);
+        temp_r5 = M2C_FIELD(temp_r30, void **, 0x21C);
+        if (temp_r3 >= M2C_FIELD(M2C_FIELD(temp_r5, void **, 0x18), u32 *, 8)) {
+            var_r3 = NULL;
+        } else {
+            var_r3 = (u8 *) M2C_FIELD(temp_r5, void **, 0x1C) + temp_r3 * 0xC;
+        }
+        if (var_r3 != NULL) {
+            if (M2C_FIELD(var_r3, u8 *, 9) == 0) {
+                var_r30 = 0;
+            } else {
+                var_r30 = M2C_FIELD(var_r3, s32 *, 4);
+            }
+        } else {
+            var_r30 = 0;
+        }
+    }
+    if (var_r30 != 0) {
+        var_r27 = 0;
+        temp_r29 = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0xBB0);
+        var_r28 = (void **) ((u8 *) lbl_8056FFBC + 0xBB4);
+        while (var_r27 < temp_r29) {
+            temp_r26 = *var_r28;
+            obj = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), var_r30, M2C_FIELD(arg0, s32 *, 0x60) + 0x2774, 0);
+            if (obj != NULL) {
+                M2C_FIELD(obj, f32 *, 0xFC) = M2C_FIELD(arg0, f32 *, 0x88);
+                fn_801B3040(obj, M2C_FIELD(temp_r26, s32 *, 0x90), -1);
+            }
+            if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0x2719) {
+                ctx = (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x9C) : NULL;
+                fn_801A0C20(M2C_FIELD(ctx, s32 *, 0x48), 0x1F, 0, 1, -1, lbl_80572BA8);
+            }
+            var_r28++;
+            var_r27++;
+        }
+    }
+    fn_8018D578(arg0);
 }
 
 s32 fn_8012D50C(s32 arg0, s32 arg1) {
