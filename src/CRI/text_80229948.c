@@ -17562,6 +17562,17 @@ static inline s32 CheckCfg_80270088(s32 *cfg) {
     return 0;
 }
 
+typedef struct { s32 v[6]; } Cfg24_80270088;
+typedef struct { Cfg24_80270088 cfg; s32 w[4]; } CfgSlot_80270088;
+
+static inline void SetCfg_80270088(CfgSlot_80270088 *dst, Cfg24_80270088 *src) {
+    dst->cfg = *src;
+    dst->w[0] = 0;
+    dst->w[1] = 0;
+    dst->w[2] = 0;
+    dst->w[3] = 0;
+}
+
 static inline s32 SelectSlot_80270088(s32 arg0) {
     s32 fn_80280CF4(s32, s32);
     s32 slot;
@@ -26233,18 +26244,19 @@ u16 *dst=(u16*)arg2;
 f64 nearValue=M2C_FIELD(arg0,f32*,0x3C);
 f64 farValue=M2C_FIELD(arg0,f32*,0x40);
 f64 scale,a,b;
+const f32 *constants=lbl_803D2500;
 s32 i;
 if(lbl_8048A698[1]==1) {
 for(i=0;i<256;i++) *dst++=*src++>>15;
 } else {
-scale=M2C_FIELD(lbl_803D2500,const f64*,0x10)/(farValue-nearValue);
-a=M2C_FIELD(lbl_803D2500,const f64*,0x18)*farValue*scale;
-b=farValue*(M2C_FIELD(lbl_803D2500,const f64*,0x18)*scale*nearValue);
+scale=M2C_FIELD(constants,const f64*,0x10)/(farValue-nearValue);
+a=scale*(M2C_FIELD(constants,const f64*,0x18)*farValue);
+b=farValue*(nearValue*(M2C_FIELD(constants,const f64*,0x18)*scale));
 for(i=0;i<128;i++) {
 if(src[0]==0) src[0]=1;
-dst[0]=(s16)(a-b/(farValue*src[0]/M2C_FIELD(lbl_803D2500,const f64*,0x20)));
+dst[0]=(s16)(a-b/(farValue*src[0]/M2C_FIELD(constants,const f64*,0x20)));
 if(src[1]==0) src[1]=1;
-dst[1]=(s16)(a-b/(farValue*src[1]/M2C_FIELD(lbl_803D2500,const f64*,0x20)));
+dst[1]=(s16)(a-b/(farValue*src[1]/M2C_FIELD(constants,const f64*,0x20)));
 src+=2;dst+=2;
 }
 }
