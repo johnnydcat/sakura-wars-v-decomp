@@ -1164,9 +1164,9 @@ void __stdio_atexit(void) {
     __stdio_exit = __close_all;
 }
 
-u8 *long2str(s32 num, u8 *buff, print_format *format) {
+char *long2str(s32 num, char *buff, print_format *format) {
     u32 unsigned_num, base;
-    u8 *p;
+    char *p;
     s32 n, digits;
     s32 minus = 0;
 
@@ -1182,7 +1182,9 @@ u8 *long2str(s32 num, u8 *buff, print_format *format) {
     case 'i':
         base = 10;
         if (num < 0) {
-            if (num != 0x80000000)
+            s32 sign = num >> 31;
+            s32 mask = 0x80000000;
+            if ((num | (sign ^ mask)) != 0)
                 num = -num;
             minus = 1;
         }
@@ -1254,6 +1256,7 @@ u8 *long2str(s32 num, u8 *buff, print_format *format) {
 
     return p;
 }
+#pragma peephole reset
 
 s32 fn_80218968(f64 x) {
     return *(s32 *) &x & 0x80000000;
@@ -2571,17 +2574,23 @@ void fn_8022458C(void) {
     fn_80221610();
 }
 
+#pragma fp_contract off
+#pragma global_optimizer reset
 f64 fn_80224590(f64 x) {
  extern s32 lbl_80570068;
- extern f32 lbl_8056F5A0;
+ extern f32 lbl_8056F5A0[];
  f64 z;
- s32 q,s0,hi,m,i,t;
- u32 q1,s1,lo,r,t1;
+ s32 hi;
+ u32 r;
+ register u32 t1;
+ u32 s1,q1;
+ s32 s0,q,m,i,t,t0;
+ u32 lo;
  hi=*(s32*)&x;lo=((u32*)&x)[1];
  if((hi&0x7FF00000)==0x7FF00000){lbl_80570068=33;return x*x+x;}
  if(hi<=0){
- if(((hi&0x7FFFFFFF)|lo)==0)return x;
- if(hi<0){lbl_80570068=33;return lbl_8056F5A0;}
+ if((lo|(hi&0x7FFFFFFF))==0)return x;
+ if(hi<0){lbl_80570068=33;return lbl_8056F5A0[0];}
  }
  m=hi>>20;
  if(m==0){
@@ -2590,14 +2599,14 @@ f64 fn_80224590(f64 x) {
  m-=i-1;hi|=lo>>(32-i);lo<<=i;
  }
  hi=(hi&0xFFFFF)|0x100000;
- if((m-1023)&1){hi=hi+hi+(lo>>31);lo+=lo;}
- hi=hi+hi+(lo>>31);lo+=lo;
+ if((m-1023)&1){hi+=hi+(lo>>31);lo+=lo;}
+ hi+=hi+(lo>>31);lo+=lo;
  s1=0;s0=0;q1=0;q=0;
  r=0x200000;
  while(r!=0){
- t=s0+r;
- if(t<=hi){s0=t+r;hi-=t;q+=r;}
- hi=hi+hi+(lo>>31);lo+=lo;r>>=1;
+ t0=s0+r;
+ if(t0<=hi){s0=t0+r;hi-=t0;q+=r;}
+ hi+=hi+(lo>>31);lo+=lo;r>>=1;
  }
  r=0x80000000;
  while(r!=0){
@@ -2607,7 +2616,7 @@ f64 fn_80224590(f64 x) {
  if((t1&0x80000000)==0x80000000 && !(s1&0x80000000))s0++;
  hi-=t;if(lo<t1)hi--;lo-=t1;q1+=r;
  }
- hi=hi+hi+(lo>>31);lo+=lo;r>>=1;
+ hi+=hi+(lo>>31);lo+=lo;r>>=1;
  }
  if((hi|lo)!=0){
  z=1.0-1.0e-300;
@@ -2620,12 +2629,11 @@ f64 fn_80224590(f64 x) {
  }
  hi=(q>>1)+0x3FE00000;
  lo=q1>>1;
- if(q&1)lo|=0x80000000;
+ if((q&1)==1)lo|=0x80000000;
  hi+=((m-1023)>>1)<<20;
  *(s32*)&z=hi;((u32*)&z)[1]=lo;
  return z;
 }
-
 void fn_802247D8(void) {
 
 }
