@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_80473E58[];
+extern const f64 lbl_803D1648[];
 typedef struct CriNamedSlot { void *object; s8 name[12]; } CriNamedSlot;
 typedef struct CriNamedTable { void (*callback)(s32,const u8*,s32); s32 context; u8 pad[0x148]; CriNamedSlot slots[32]; } CriNamedTable;
 
