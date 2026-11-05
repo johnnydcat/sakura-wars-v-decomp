@@ -8287,15 +8287,15 @@ s32 fn_800220F8(void *arg0) {
 }
 
 s32 fn_80022134(void *arg0) {
- s32 result,i,offset;
  void *p;
+ s32 offset,i,result;
  if(M2C_FIELD(arg0,u32*,0)&0x40000000) return -1;
  result=-1;
  for(i=0,offset=0;i<8;i++,offset+=4) {
  p=(u8*)M2C_FIELD(arg0,void**,0xC)+offset;
  if(M2C_FIELD(p,s32*,4)!=0 && M2C_FIELD(p,s32*,0x4C)!=0 && M2C_FIELD(p,s32*,0x2C)==0) {
  result=i;
- M2C_FIELD(M2C_FIELD(arg0,void**,0xC),s32*,0x2C+i*4)=1;
+ M2C_FIELD(M2C_FIELD(arg0,s32**,0xC)+i,s32*,0x2C)=1;
  break;
  }
  }
@@ -23942,8 +23942,8 @@ Vec4_8003EB0C sp58,sp48,sp38,sp28,sp18,sp8;
 f32 distance;
 f32 radii;
 void *self=arg0;
-void *result=arg3;
 void *other=arg1;
+void *result=arg3;
 fn_803A1240(&sp28,self,other);
 sp58=sp28;
 distance=fn_803A1194(&sp58);
@@ -24165,12 +24165,12 @@ void *ctx;
 fn_8036ED10(M2C_FIELD(lbl_805709A0,s32 *,0x28),&w,&h);
 fn_80360E28(&sw,&sh);
 sx=sw/w; sy=sh/h;
-v[0].z=v[1].z=v[2].z=v[3].z=lbl_80571700;
-v[0].color=v[1].color=v[2].color=v[3].color=arg0;
-v[0].x=v[1].x=farg0*sx;
-v[0].y=v[2].y=farg1*sy;
-v[2].x=v[3].x=farg2*sx;
-v[1].y=v[3].y=farg3*sy;
+v[0].z=lbl_80571700; v[1].z=lbl_80571700; v[2].z=lbl_80571700; v[3].z=lbl_80571700;
+v[0].color=arg0; v[1].color=arg0; v[2].color=arg0; v[3].color=arg0;
+v[0].x=farg0*sx; v[0].y=farg1*sy;
+v[1].x=farg0*sx; v[1].y=farg3*sy;
+v[2].x=farg2*sx; v[2].y=farg1*sy;
+v[3].x=farg2*sx; v[3].y=farg3*sy;
 fn_8000FC28();
 fn_8000FCF8();
 fn_80363004((void *)lbl_805709A0);
