@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s16 *lbl_804728A0, *lbl_804729A8;
 typedef struct {
     float a[256], b[256], c[256];
     float m[18];
