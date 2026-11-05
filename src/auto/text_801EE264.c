@@ -454,7 +454,7 @@ for(k=0;k<fn_803AD4A0(&entries.v);k++){
 t4.v=fn_803AD5E0((s32)&entries,k);item=t4;
 t5.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x9B);
 str=*arg1 ? (s32)*arg1+0xC : (s32)lbl_8056FC10;
-if((u8)(fn_8021C530(t5.i.lo,str)==0)) return item.v;
+if(StringEquals(t5.i.lo,str)) return item.v;
 }}}
 return result.v;
 }
