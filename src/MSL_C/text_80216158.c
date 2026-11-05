@@ -548,6 +548,8 @@ s32 fn_80216AB8(u8 *x, u8 *y) {
     return *(s16 *)(x + 2) < *(s16 *)(y + 2);
 }
 
+#pragma push
+#pragma inline off
 void fn_80217094(decimal *d, f64 x) {
     decimal a;
     decimal b;
@@ -571,7 +573,7 @@ void fn_80217094(decimal *d, f64 x) {
         u32 high = bits.w[0] | 0x100000;
         u32 low = bits.w[1];
         n = 32 - __cntlzw((low - 1) & ~low);
-        if (low == 0) n = 32 - __cntlzw((high - 1) & ~high) + 32;
+        if (low == 0) n = (32 - (s32)__cntlzw((high - 1) & ~high)) + 32;
     }
     n = 53 - n;
     fn_802166B8(&b, exponent - n);
@@ -579,7 +581,7 @@ void fn_80217094(decimal *d, f64 x) {
     fn_80216344(d, &a, &b);
     d->sign = sign;
 }
-
+#pragma pop
 void __prep_buffer(MslFile *file) {
     file->buffer_ptr = file->buffer;
     file->buffer_len = file->buffer_size;
@@ -1365,6 +1367,104 @@ s32 fn_8021C4E4(s32 dst, s32 src, s32 n) {
     return dst;
 }
 
+s32 fn_8021C530(u8 *arg0, u8 *arg1) {
+    s32 temp_r0;
+    s32 temp_r0_2;
+    s32 temp_r0_3;
+    s32 temp_r0_4;
+    s32 temp_r0_5;
+    s32 var_ctr;
+    u32 temp_r6;
+    u32 var_r7;
+    u32 var_r8;
+    u8 *var_r3;
+    u8 *var_r4;
+    u8 temp_r0_6;
+    u8 temp_r0_7;
+    u8 temp_r5;
+    u8 temp_r5_2;
+    u8 var_r5;
+
+    var_r3 = arg0;
+    var_r4 = arg1;
+    var_r5 = *var_r3;
+    temp_r0_4 = var_r5 - *var_r4;
+    if (temp_r0_4 != 0) {
+        return temp_r0_4;
+    }
+    temp_r6 = (s32) var_r3 & 3;
+    if ((u32) ((s32) var_r4 & 3) == temp_r6) {
+        if ((s32) temp_r6 != 0) {
+            if ((s32) var_r5 == 0) {
+                return 0;
+            }
+            temp_r0_5 = 3 - temp_r6;
+            var_ctr = temp_r0_5;
+            if (temp_r0_5 != 0) {
+loop_7:
+                temp_r5 = M2C_FIELD(var_r3, u8 *, 1);
+                var_r3 += 1;
+                temp_r0_6 = M2C_FIELD(var_r4, u8 *, 1);
+                var_r4 += 1;
+                temp_r0_3 = temp_r5 - temp_r0_6;
+                if (temp_r0_3 != 0) {
+                    return temp_r0_3;
+                }
+                if ((s32) temp_r5 == 0) {
+                    return 0;
+                }
+                var_ctr -= 1;
+                if (var_ctr == 0) {
+                    goto block_12;
+                }
+                goto loop_7;
+            }
+block_12:
+            var_r3 += 1;
+            var_r4 += 1;
+            goto block_13;
+        }
+block_13:
+        var_r7 = *var_r3;
+        var_r8 = *var_r4;
+        if (!((var_r7 + 0xFEFEFEFF) & ~var_r7 & 0x80808080)) {
+loop_16:
+            if (var_r7 == var_r8) {
+                var_r7 = M2C_FIELD(var_r3, u32 *, 4);
+                var_r3 += 4;
+                var_r8 = M2C_FIELD(var_r4, u32 *, 4);
+                var_r4 += 4;
+                if (!((var_r7 + 0xFEFEFEFF) & 0x80808080)) {
+                    goto loop_16;
+                }
+            }
+        }
+        var_r5 = *var_r3;
+        temp_r0_2 = var_r5 - *var_r4;
+        if (temp_r0_2 != 0) {
+            return temp_r0_2;
+        }
+        goto block_19;
+    }
+block_19:
+    if ((s32) var_r5 == 0) {
+        return 0;
+    }
+loop_21:
+    temp_r5_2 = M2C_FIELD(var_r3, u8 *, 1);
+    var_r3 += 1;
+    temp_r0_7 = M2C_FIELD(var_r4, u8 *, 1);
+    var_r4 += 1;
+    temp_r0 = temp_r5_2 - temp_r0_7;
+    if (temp_r0 != 0) {
+        return temp_r0;
+    }
+    if ((s32) temp_r5_2 == 0) {
+        return 0;
+    }
+    goto loop_21;
+}
+
 s32 fn_8021C64C(void *str1, s8 *str2, s32 n) {
     const u8 *p1 = (const u8 *) str1 - 1;
     const u8 *p2 = (const u8 *) str2 - 1;
@@ -1957,12 +2057,14 @@ f64 fn_80224240(f64 x, s32 *eptr) {
     return x;
 }
 
+#pragma push
+#pragma dont_inline on
 f64 fn_802242C8(f64 x,s32 n){
 s32 fn_80218980(f64);
 f64 fn_80223FFC(f64,f64);
 extern const f64 lbl_80574F30,lbl_80574F38,lbl_80574F40,lbl_80574F48,lbl_80574F50;
 s32 hi,k;u32 lo;
-if(fn_80218980(x)<=2 || x==lbl_80574F30)return x;
+if(fn_80218980(x)<=2 || lbl_80574F30==x)return x;
 hi=*(s32*)&x;lo=((u32*)&x)[1];
 k=(hi>>20)&0x7ff;
 if(k==0){
@@ -1983,6 +2085,7 @@ k+=54;
 *(s32*)&x=(hi&0x800fffff)|(k<<20);
 return lbl_80574F50*x;
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
