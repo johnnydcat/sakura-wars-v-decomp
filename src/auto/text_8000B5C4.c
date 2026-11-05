@@ -4245,10 +4245,10 @@ if (arg1 >= 0 && arg1 < 2) {
 off=arg1*0x118; p=(u8*)arg0+off;
 if (M2C_FIELD(p,s32*,0x680)) {
 M2C_FIELD(p,f32*,0x690)=farg0*M2C_FIELD(arg0,f32*,0x150);
+prev=M2C_FIELD(p,f32*,0x68C);
 scale=(f32)(u32)lbl_8043B210[0];
 denom=scale*M2C_FIELD(lbl_8043B210,f32*,0x44);
-prev=M2C_FIELD(p,f32*,0x68C);
-M2C_FIELD((u8*)arg0+off,f32*,0x694)=(M2C_FIELD(p,f32*,0x690)-prev)/(f32)(u32)fn_8038155C(lbl_8043B210,(lbl_80570E78*farg1)/denom);
+M2C_FIELD((u8*)arg0+off,f32*,0x694)=(M2C_FIELD(p,f32*,0x690)-prev)/(f32)(u32)fn_8038155C(lbl_8043B210,(lbl_80570E78*farg1)/denom,scale);
 }
 }
 }
@@ -10990,16 +10990,15 @@ void fn_80033F1C(void *arg0) {
     u32 temp_r8;
     u32 temp_s4;
     u32 temp_s8;
-    void *temp_r5_2;
 
     if (!(M2C_FIELD(arg0, u32 *, 0) & 1)) {
         temp_r5 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
         temp_f1 = fn_80022DB8(arg0, ((temp_r5 >> 24) | ((temp_r5 >> 8) & 0xFF00)) | ((temp_r5 << 24) | ((temp_r5 << 8) & 0xFF0000)));
-        temp_r5_2 = M2C_FIELD(arg0, void **, 0x2C);
-        sp8 = M2C_FIELD(temp_r5_2, f32 *, 0);
+        temp_r5 = (u32) M2C_FIELD(arg0, void **, 0x2C);
+        sp8 = M2C_FIELD(temp_r5, f32 *, 0);
         spC = __lwbrx(&sp8, 0);
         if (!(temp_f1 < *(f32 *) &spC)) {
-            temp_r6 = M2C_FIELD(temp_r5_2, u32 *, 0x10);
+            temp_r6 = M2C_FIELD(temp_r5, u32 *, 0x10);
             var_r3 = 0;
             temp_r0 = (s32) (((temp_r6 >> 24) | ((temp_r6 >> 8) & 0xFF00)) | ((temp_r6 << 24) | ((temp_r6 << 8) & 0xFF0000)));
             if (temp_r0 == 0) {
@@ -11010,8 +11009,8 @@ void fn_80033F1C(void *arg0) {
                 var_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), s32 *, 0x40);
             }
             if (var_r3 != 0) {
-                temp_r7 = M2C_FIELD(temp_r5_2, u32 *, 4);
-                temp_r8 = M2C_FIELD(temp_r5_2, u32 *, 8);
+                temp_r7 = M2C_FIELD(temp_r5, u32 *, 4);
+                temp_r8 = M2C_FIELD(temp_r5, u32 *, 8);
                 temp_s4 = ((temp_r7 >> 24) | ((temp_r7 >> 8) & 0xFF00)) | ((temp_r7 << 24) | ((temp_r7 << 8) & 0xFF0000));
                 temp_s8 = ((temp_r8 >> 24) | ((temp_r8 >> 8) & 0xFF00)) | ((temp_r8 << 24) | ((temp_r8 << 8) & 0xFF0000));
                 fn_8036BD48(var_r3, temp_s4, temp_s8);
