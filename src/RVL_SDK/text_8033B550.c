@@ -8480,6 +8480,40 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     OSRestoreInterrupts(level);
 }
 
+s32 fn_80359B40(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBytes, void *callback) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 enabled;
+    u32 count;
+    u32 i;
+    u32 out;
+    u32 in;
+    u32 rReg;
+
+    enabled = OSDisableInterrupts();
+    if (Si_80435820[0] != -1) {
+        OSRestoreInterrupts(enabled);
+        return 0;
+    }
+    *(volatile u32 *)0xCD006438 = *(volatile u32 *)0xCD006438 & (0x0F000000 >> (chan * 8));
+    Si_80435820[0] = chan;
+    Si_80435820[2] = inputBytes;
+    Si_80435820[3] = (s32) input;
+    Si_80435820[4] = (s32) callback;
+    count = ((u32) outputBytes + 3) >> 2;
+    for (i = 0; i < count; i++) {
+        ((volatile u32 *)0xCD006480)[i] = ((u32 *) output)[i];
+    }
+    out = ((u32) outputBytes == 0x80) ? 0 : (u32) outputBytes;
+    in = ((u32) inputBytes == 0x80) ? 0 : (u32) inputBytes;
+    rReg = *(volatile u32 *)0xCD006434;
+    rReg = (rReg | 0x80000000) | (((callback != NULL) ? 1 : 0) << 1) | ((out & 0x7F) << 9) |
+           ((in & 0x7F) << 17) | (((u32) chan & 3) << 29) | 1;
+    *(volatile u32 *)0xCD006434 = rReg;
+    OSRestoreInterrupts(enabled);
+    return 1;
+}
+
 s32 SISetXY(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
