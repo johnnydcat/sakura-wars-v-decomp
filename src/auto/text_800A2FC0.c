@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+void *fn_800D85C8(void *, s32);
 typedef struct Transform7230 {
 u8 pad[0x44];
 f32 matrix[12];
@@ -2638,13 +2639,13 @@ M2C_UNK fn_800AFAA0(void *arg0) {
         fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x38));
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
-    if (M2C_FIELD(arg0, void **, 0x3C) != 0) {
-        fn_8000D82C((s32)M2C_FIELD(arg0, void **, 0x3C));
-        M2C_FIELD(arg0, void **, 0x3C) = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x3C)) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x3C));
+        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     }
-    if (M2C_FIELD(arg0, void **, 0x40) != 0) {
-        fn_8000D82C((s32)M2C_FIELD(arg0, void **, 0x40));
-        M2C_FIELD(arg0, void **, 0x40) = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x40)) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x40));
+        M2C_FIELD(arg0, s32 *, 0x40) = 0;
     }
     M2C_FIELD(arg0, u32 *, 0x34) = 0;
 }
@@ -4078,7 +4079,7 @@ f32 v[4]; f32 x,y,z;
 fn_8039E28C(&arg0->matrix);
 fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->position);
 fn_8039E338(&arg0->matrix,&arg0->matrix,&arg0->pivot);
-if(arg0->rotation[2]) fn_8039EA48(&arg0->matrix,&arg0->matrix,arg0->rotation[0],arg0->rotation[1],arg0->rotation[2]);
+if(arg0->rotation[2]) Transform7230_Rotate(arg0);
 fn_8039E3D0(&arg0->matrix,&arg0->matrix,&arg0->scale);
 z=-M2C_FIELD(arg0,f32 *,0xB4); y=-M2C_FIELD(arg0,f32 *,0xB0); x=-M2C_FIELD(arg0,f32 *,0xAC);
 ((u32 *)v)[1]=0; ((u32 *)v)[0]=0; ((u32 *)v)[2]=0; ((u32 *)v)[3]=0;
