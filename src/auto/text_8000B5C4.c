@@ -5069,6 +5069,8 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 }
 }
 
+#pragma global_optimizer off
+#pragma scheduling on
 #pragma dont_inline on
 M2C_UNK fn_80014458(s32 arg0) {
     void OSPanic(void *, s32, void *, ...);
@@ -10703,8 +10705,9 @@ extern M2C_UNK lbl_803E5420[16];
 extern const f32 lbl_80571078;
 s32 offset;
 s32 i;
-u32 initial;
 u32 raw,count;
+u32 initial;
+u32 size;
 s32 mem;
 void *p;
 void *q;
@@ -10712,13 +10715,13 @@ fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
 initial=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
-count=initial<<24;
-count=__rlwimi(count,initial,8,8,15);
-count=__rlwimi(count,initial,24,16,23);
-count=__rlwimi(count,initial,8,24,31);
-if(count>=1) {
-M2C_FIELD(arg0,u32 *,0x34)=count;
-mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
+size=initial<<24;
+size=__rlwimi(size,initial,8,8,15);
+size=__rlwimi(size,initial,24,16,23);
+size=__rlwimi(size,initial,8,24,31);
+if(size>=1) {
+M2C_FIELD(arg0,u32 *,0x34)=size;
+mem=fn_8037D2CC(lbl_8056FDA0,size*16,0);
 M2C_FIELD(arg0,s32 *,0x40)=mem;
 if(mem) {
 M2C_FIELD(arg0,s32 *,0x30)=mem;
@@ -14184,9 +14187,7 @@ void fn_800382F8(void *arg0) {
     if(!fn_800241D8(M2C_FIELD(arg0,void **,0x28))) return;
     resource=fn_800241D8(M2C_FIELD(arg0,void **,0x28));
     index=M2C_FIELD(arg0,u32 *,0x34);
-    if(index<M2C_FIELD(resource,u32 *,0x3C)) goto render;
-    goto done;
-render:
+    if(index<M2C_FIELD(resource,u32 *,0x3C)) {
     manager=(void *)lbl_805709A0;
     fn_803629A8(manager,fn_800241D8(M2C_FIELD(arg0,void **,0x28)),index);
     manager2=(void *)lbl_805709A0;
@@ -14214,8 +14215,7 @@ render:
     manager3=(void *)lbl_805709A0;
     fn_80362BB0(manager3);
     M2C_FIELD(M2C_FIELD(manager3,void **,0x120),s8 *,0x4C)=saved;
-done:
-    return;
+    } else return;
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
