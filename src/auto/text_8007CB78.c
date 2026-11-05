@@ -22,6 +22,10 @@ struct Node8007E : Base8007E {
     s32 refcount;
     Node8007E *next;
 };
+extern "C" void fn_8007CD44(void *);
+extern "C" void fn_8007CEE4(void *, void *);
+extern "C" M2C_UNK fn_8000D810(void *);
+extern "C" M2C_UNK fn_80010E90(void *, s32);
 extern "C" void *fn_8007E540(void *arg0, s32 arg1);
 extern "C" void fn_8007E6CC(void *arg0, Node8007E *arg1);
 extern "C" M2C_UNK fn_80093D04(void *, s32);
