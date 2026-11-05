@@ -1,6 +1,12 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline s16 RoundUpDiv(s16 value, s16 size) {
+    s16 pad = size;
+    s16 rem = value % size;
+    if (rem != 0) pad = rem;
+    return (s16)(value + (size - pad)) / size;
+}
 extern s32 lbl_8056FF6C;
 
 extern u8 lbl_803F98F8[];
