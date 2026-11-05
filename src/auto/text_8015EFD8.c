@@ -105,8 +105,8 @@ void *fn_8015F164(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8015F3C8(void *arg0) {
-    void *child;
     void **entries;
+    void *child;
     s32 done;
     u32 i;
     void *p;
