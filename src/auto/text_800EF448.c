@@ -12752,7 +12752,7 @@ void *fn_80112A04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 M2C_UNK fn_8018C9F0();
 void fn_80112F6C(void *);
 extern u8 lbl_803FC468[];
-void *p; s16 rem; s16 pad; s16 size; s16 value; s16 count;
+void *p; s16 value; s16 size; s16 rem; s16 pad; s16 count;
 fn_8018C9F0(arg0,arg1,arg2,arg3,arg4);
 M2C_FIELD(arg0,void**,0x10)=lbl_803FC468;
 M2C_FIELD(arg0,void**,0x34)=lbl_803FC468+0x38;
@@ -12760,10 +12760,7 @@ M2C_FIELD(arg0,s32*,0x8C)=0;
 p=M2C_FIELD(arg0,void**,0x4C);
 size=M2C_FIELD(p,s16*,0x7E);
 value=M2C_FIELD(p,s16*,0x7C);
-pad=size;
-rem=value%size;
-if(rem) pad=rem;
-count=(s16)(value+(size-pad))/size;
+count=RoundUpDiv(value,size);
 M2C_FIELD(arg0,s32*,0x88)=count;
 if(count>5) M2C_FIELD(arg0,s32*,0x88)=5;
 p=M2C_FIELD(arg0,void**,0x4C);
@@ -19609,7 +19606,7 @@ void fn_8012CDA8(void *arg0) {
  s32 fn_8039E0C4(f32,f32);
  extern s32 lbl_8056FFBC;
  extern const f32 lbl_80572BA8;
- void *target; void *actor; void *p;
+ void *actor; void *target; void *p;
  s32 angle,diff,delta; f32 dt;
  fn_8019667C(arg0);
  target=*M2C_FIELD((void *)lbl_8056FFBC,void ***,0xD40);
@@ -19622,7 +19619,7 @@ void fn_8012CDA8(void *arg0) {
  diff=(u16)delta|0xFFFF0000;
  if(delta>=0) diff=(u16)delta;
  if(diff>=0x8000) diff-=0xFFFF; else if(diff< -0x8000) diff+=0xFFFF;
- if(((diff ^ (diff >> 31)) - (diff >> 31))<0x444) {
+ if((((diff >> 31) ^ diff) - (diff >> 31))<0x444) {
  M2C_FIELD(p,s32 *,0xF0)=angle;
  M2C_FIELD(arg0,s32 *,0x70)=1;
  if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0ED00000) dt=lbl_80572BA8;
@@ -19635,7 +19632,7 @@ void fn_8012CDA8(void *arg0) {
  p=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(p,u32 *,0xA4)|=0x02000000;
  M2C_FIELD(p,u32 *,0xB0)|=0x40;
- if(((s32 (*)(void *))M2C_FIELD(M2C_FIELD(arg0,void **,0x10),void **,0x5C))(arg0)) M2C_FIELD(arg0,u32 *,4)|=0x08000000;
+ if(ActorVt_v21(arg0)) M2C_FIELD(arg0,u32 *,4)|=0x08000000;
 }
 
 s32 fn_8012CF20(void *arg0) {
