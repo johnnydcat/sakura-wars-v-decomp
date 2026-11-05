@@ -18398,12 +18398,12 @@ s32 fn_8028AAD4(void *arg0) {
             return -0xCC;
         case 1:
             return 0;
+        case 2:
+            break;
         case 3:
             return M2C_FIELD(arg0, s16 *, 0x3A);
         default:
             return -0x3E8;
-        case 2:
-            break;
         }
     } while (fn_8028E4E0(*M2C_FIELD(arg0, s32 **, 0x1C)) == 1);
     return -0xC9;
