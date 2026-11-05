@@ -165,6 +165,7 @@ void fn_80161940(s32 arg0) {
     fn_80160178(arg0 - 0x34);
 }
 
+#pragma opt_common_subs off
 void *fn_80161948(void *arg0) {
  void fn_8014B41C(void*);M2C_UNK fn_8037EEDC(s32,s32,s32);
  void *fn_8001787C(s32);void *fn_80147DFC(void*,void*,void*);
@@ -173,7 +174,7 @@ void *fn_80161948(void *arg0) {
  extern u8 lbl_80403380[];extern char lbl_803C0790[];
  extern const f32 lbl_80573120,lbl_80573124;
  extern void *lbl_8056FF68;
- u32 i,count; s32 off,id,type,zero; void *entry,*obj,*p,*mgr;
+ void *entry; s32 id,off; u32 count,i; s32 type,zero; void *obj,*p,*mgr;
  fn_8014B41C(arg0);
  zero=0;
  M2C_FIELD(arg0,void**,0x10)=lbl_80403380;
@@ -189,7 +190,7 @@ void *fn_80161948(void *arg0) {
  fn_8037EEDC((s32)arg0+0x1D4,0,0x28);
  M2C_FIELD(arg0,s32*,0x1FC)=zero;
  count=M2C_FIELD(lbl_8056FFBC,u32*,0x224);
- for(i=0,off=0;i<count;i++,off+=4) {
+ for(i=0,off=0;i<count;off+=4,i++) {
  void *manager=(u8*)lbl_8056FFBC+0x64;
  if(i>=M2C_FIELD(manager,u32*,0x1C0))entry=NULL;
  else entry=M2C_FIELD((u8*)manager+off,void**,0x34);
@@ -205,7 +206,7 @@ void *fn_80161948(void *arg0) {
  }
  }
  obj=fn_8001787C(0x1A4);
- if(obj) {p=arg0;if(arg0)p=(u8*)arg0+0x34;obj=fn_80147DFC(obj,arg0,p);}
+ if(obj) {p=arg0;if(arg0)p=(void*)((s32)arg0+0x34);obj=fn_80147DFC(obj,arg0,p);}
  M2C_FIELD(arg0,void**,0x1FC)=obj;
  if(obj) {
  fn_8014BD4C(arg0);
@@ -219,6 +220,7 @@ void *fn_80161948(void *arg0) {
  fn_8000ED4C(lbl_803C0790+0x22);
  return arg0;
 }
+#pragma opt_common_subs reset
 
 #pragma dont_inline on
 void *fn_80161BC0(void *arg0, s32 arg1) {
@@ -2673,6 +2675,94 @@ void *fn_8016CD18(void *arg0, s32 arg1) {
         }
     }
     return NULL;
+}
+
+s32 fn_8016CD64(void *arg0, void *arg1) {
+    s32 fn_801CCFB4(void *, s32);
+    void *fn_8037D2CC(s32, s32, s32);
+    M2C_UNK fn_8037EDD0(s32, s32, s32);
+    s32 fn_800BE474(s32, s32);
+    s32 *fn_800BE5A4(s32 *);
+    s32 fn_8016E8D0(void *, void *);
+    s32 fn_8016EA70(void *, void *);
+    s32 fn_8016EBF0(void *, void *);
+    s32 fn_8016EF98(void *, void *);
+    s32 fn_8016D9B0(void *, void *);
+    s32 fn_8016E150(void *, void *);
+    s32 fn_8016E520(void *, void *);
+    s32 fn_8016D0F0(s32, s32 *);
+    s32 fn_800B071C(void *, s32);
+    extern s32 lbl_8056FF94;
+    extern s32 lbl_8056FF98;
+    extern const u8 lbl_803C0D70[];
+    void *buf;
+    void *handle;
+    void *temp;
+    s32 size;
+
+    size = fn_801CCFB4(arg1, 4);
+    if ((u32) M2C_FIELD(lbl_8056FF94, s32 *, 0xC) < (u32) size) {
+        fn_8000ED4C((const char *) lbl_803C0D70, M2C_FIELD(lbl_8056FF94, s32 *, 0xC), size);
+        return 0;
+    }
+    M2C_FIELD(arg0, void **, 0x68) = fn_8037D2CC(lbl_8056FF98, size, 0);
+    fn_8037EDD0((s32) M2C_FIELD(arg0, void **, 0x68), (s32) arg1, size);
+    fn_8000ECA8((const char *) lbl_803C0D70 + 0x45, M2C_FIELD(lbl_8056FF94, s32 *, 0xC), size);
+    handle = (void *) fn_800BE474((s32) M2C_FIELD(arg0, void **, 0x68), 0);
+    buf = (void *) fn_800BE474((s32) arg1, 0);
+    if (fn_8016E8D0(arg0, handle) == 0) {
+        return 0;
+    }
+    handle = fn_800BE5A4((s32 *) handle);
+    buf = fn_800BE5A4((s32 *) buf);
+    if (fn_8016EA70(arg0, handle) == 0) {
+        return 0;
+    }
+    handle = fn_800BE5A4((s32 *) handle);
+    buf = fn_800BE5A4((s32 *) buf);
+    if (fn_8016EBF0(arg0, handle) == 0) {
+        return 0;
+    }
+    handle = fn_800BE5A4((s32 *) handle);
+    buf = fn_800BE5A4((s32 *) buf);
+    if (M2C_FIELD(handle, u32 *, 0) != 0x47545041) {
+        return 0;
+    }
+    M2C_FIELD(arg0, void **, 0x60) = handle;
+    if (handle == NULL) {
+        return 0;
+    }
+    temp = fn_8000D760(8);
+    if (temp != NULL) {
+        temp = (void *) fn_800B071C(temp, (s32) M2C_FIELD(arg0, void **, 0x60));
+    }
+    M2C_FIELD(arg0, void **, 0x64) = temp;
+    if (temp == NULL) {
+        return 0;
+    }
+    handle = fn_800BE5A4((s32 *) handle);
+    buf = fn_800BE5A4((s32 *) buf);
+    if (fn_8016EF98(arg0, handle) == 0) {
+        return 0;
+    }
+    handle = fn_800BE5A4((s32 *) handle);
+    buf = fn_800BE5A4((s32 *) buf);
+    if (fn_8016D9B0(arg0, buf) == 0) {
+        return 0;
+    }
+    buf = fn_800BE5A4((s32 *) buf);
+    if (fn_8016E150(arg0, buf) == 0) {
+        return 0;
+    }
+    buf = fn_800BE5A4((s32 *) buf);
+    if (fn_8016E520(arg0, buf) == 0) {
+        return 0;
+    }
+    buf = fn_800BE5A4((s32 *) buf);
+    if (fn_8016D0F0((s32) arg0, (s32 *) buf) == 0) {
+        return 0;
+    }
+    return 1;
 }
 
 s32 fn_8016CFC0(void *arg0, void *arg1, s32 arg2) {
