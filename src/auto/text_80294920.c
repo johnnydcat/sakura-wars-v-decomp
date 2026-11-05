@@ -837,7 +837,7 @@ void fn_802963D0(void *arg0, u16 *arg1) {
         u16 value;
         u16 zero;
     } Pair;
-    M2C_UNK fn_80297320(void *, Pair *);
+    M2C_UNK fn_80297320(void *, u16 *);
     Pair buf[8];
     u16 v0 = arg1[0];
     u16 v1 = arg1[1];
@@ -864,7 +864,7 @@ void fn_802963D0(void *arg0, u16 *arg1) {
     buf[6].zero = 0;
     buf[7].value = v7;
     buf[7].zero = 0;
-    fn_80297320(arg0, buf);
+    fn_80297320(arg0, (u16 *)buf);
 }
 
 void fn_80296460(void *input, s32 arg1, f32 farg0) {
@@ -1415,7 +1415,7 @@ s32 fn_80298510(void*,void*,void*,s32,s32*);
 void *fn_8029B220(s32,s32,s32,s32,s32);
 void fn_8029C050(void*,u8);void fn_8029C070(void*,u8);void fn_8029C090(void*,u8);void fn_8029C130(void*,u8);void fn_8029C140(void*,u8);
 void fn_8029ADF0(void*,void*,s32,s32);
-extern const f32 lbl_80574FF0,lbl_80574FF4,lbl_80574FF8;
+extern f32 lbl_80574FF0,lbl_80574FF4,lbl_80574FF8;
 u32 wave[32]; u32 info[7]; s32 offset; s32 count; void *voice; f32 volume;
 if(!fn_80298250(arg0,info,M2C_FIELD(arg1,s32*,0),M2C_FIELD(arg1,s32*,4),M2C_FIELD(arg1,s32*,8))) return NULL;
 if(!fn_80298510(arg0,wave,info,M2C_FIELD(arg0,s32*,12),&offset)) return NULL;
@@ -1425,14 +1425,17 @@ if(!voice)return NULL;
 M2C_FIELD(voice,s32*,0xA8)=M2C_FIELD(arg1,s32*,4);
 M2C_FIELD(voice,s32*,0xAC)=M2C_FIELD(info,u8*,0x15);
 volume=(f32)M2C_FIELD(arg1,s32*,8)/lbl_80574FF0;
-M2C_FIELD(voice,f32*,0x90)=volume*volume*((f32)M2C_FIELD(info,u8*,0x17)/lbl_80574FF0);
+volume*=volume;
+volume*=((f32)M2C_FIELD(info,u8*,0x17)/lbl_80574FF0);
+M2C_FIELD(voice,f32*,0x90)=volume;
 M2C_FIELD(voice,f32*,0x9C)=M2C_FIELD(info,f32*,0x18);
 fn_8029C050(voice,M2C_FIELD(info,u8*,8));
 fn_8029C070(voice,M2C_FIELD(info,u8*,9));
 fn_8029C090(voice,M2C_FIELD(info,u8*,10));
 fn_8029C130(voice,M2C_FIELD(info,u8*,11));
 fn_8029C140(voice,M2C_FIELD(info,u8*,12));
-M2C_FIELD(voice,f32*,0x94)=(f32)(M2C_FIELD(info,u8*,0x16)-64)/lbl_80574FF4+(f32)M2C_FIELD(arg1,s32*,0x10)/lbl_80574FF4;
+volume=(f32)(M2C_FIELD(info,u8*,0x16)-64)/lbl_80574FF4+(f32)M2C_FIELD(arg1,s32*,0x10)/lbl_80574FF4;
+M2C_FIELD(voice,f32*,0x94)=volume;
 M2C_FIELD(voice,f32*,0x98)=lbl_80574FF8;
 M2C_FIELD(voice,s32*,0xBC)=M2C_FIELD(info,u8*,0x14);
 M2C_FIELD(voice,u8*,0x3A)=info[4]==1;
