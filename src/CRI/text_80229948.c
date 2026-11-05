@@ -10406,6 +10406,37 @@ void fn_8027A7BC(s32 *arg0) {
     }
 }
 
+#pragma use_lmw_stmw on
+void *fn_8027A7E8(void *arg0) {
+    s32 lock[4];
+    s32 count;
+    s32 *result;
+    s32 *entry;
+    s32 found;
+    s32 i;
+    s32 fn_8027AA7C(void *, void *);
+
+    fn_80272DCC(lock);
+    count = M2C_FIELD(arg0, s32 *, 0x27EC);
+    entry = (s32 *) ((u8 *) arg0 + 0x27F8);
+    result = NULL;
+    found = 0;
+    for (i = 0; i < count; i++, entry += 0x44) {
+        if ((entry[0] == 2 || entry[0] == 4) && entry[0x19] == -1) {
+            found++;
+            if (fn_8027AA7C(result, entry) != 0) {
+                result = entry;
+            }
+        }
+    }
+    if (found == 1 && M2C_FIELD(arg0, s32 *, 0x27F0) == 0 && M2C_FIELD(result, s32 *, 0xFC) == 0) {
+        result = NULL;
+    }
+    fn_80272DD0(lock);
+    return result;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_8027AA7C(void *arg0, void *arg1) {
     s32 temp_r0;
     s32 temp_r0_2;
