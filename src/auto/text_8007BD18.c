@@ -87,7 +87,3 @@ void fn_8007BD18(void) {
  M2C_FIELD(dst,s32*,0xd8)=r10c;
 }
 #pragma use_lmw_stmw reset
-#pragma cplusplus on
-struct InitOwner8007 { void action(); };
-typedef void (InitOwner8007::*InitMethod8007)();
-#pragma cplusplus reset
