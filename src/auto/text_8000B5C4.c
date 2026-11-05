@@ -1783,7 +1783,7 @@ len=strlen(buffer);
 vsnprintf(buffer+len,510-len,arg2,arg3);
 len=strlen(buffer);
 buffer[len]='\n';
-end=len+buffer;
+end=(char *)((u32)buffer+len);
 end[1]=0;
 fn_8000EC04(arg0,(s32)buffer);
 }
@@ -6572,7 +6572,7 @@ void fn_8001DD18(void *arg0, u32 arg1, s8 arg2) {
                     node = M2C_FIELD(arg0, void ***, 0x98)[arg1];
                 }
                 while (node) {
-                    u8 *entry = offset + M2C_FIELD(arg0, u8 **, 0xB0);
+                    u8 *entry = (u8 *) offset + M2C_FIELD(arg0, u32 *, 0xB0);
                     fn_80020A60(node, (s8) entry[8], (s8) entry[9]);
                     node = M2C_FIELD(node, void **, 0x9C);
                 }
@@ -7240,12 +7240,12 @@ extern const f32 lbl_80570FC0,lbl_80570FC4;
 f32 v[4];
 s32 value;
 s32 off;
-if(M2C_FIELD(arg0,u32 *,0)&0x40000000) return;
+if(!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
 if(!arg1) return;
 if(arg2<8) {
 fn_80362C34((void *)arg1);
 fn_80369EA0(M2C_FIELD(arg1,s32 *,0x180),arg2,0);
-M2C_FIELD(M2C_FIELD(arg0,u8 **,8)+arg3*0x6C+arg2*4,s32 *,0x2C)=0;
+M2C_FIELD(M2C_FIELD(arg0,u8 **,8)+ (arg2*4+arg3*0x6C),s32 *,0x2C)=0;
 } else {
 off=arg3*0x6C;
 v[3]=lbl_80570FC0;
@@ -7257,6 +7257,7 @@ value=*M2C_FIELD(arg0,s32 **,0xC);
 fn_80362C34((void *)arg1);
 fn_80369E98(M2C_FIELD(arg1,s32 *,0x180),value);
 M2C_FIELD(M2C_FIELD(arg0,u8 **,8)+off,s32 *,0x28)=0;
+}
 }
 }
 
@@ -20488,10 +20489,8 @@ void fn_80061B38(void *arg0) {
 
 M2C_UNK fn_80061C28(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
-    u32 t0;
-    u32 t1;
-    u32 t2;
-    u32 t3;
+    struct Quat { f32 x, y, z, w; };
+    struct Quat q;
     u8 tmp[0x60];
     f32 t70;
     f32 t74;
@@ -20500,18 +20499,15 @@ M2C_UNK fn_80061C28(void *arg0, void *arg1, void *arg2) {
     fn_8037EDD0(tmp, arg1, 0x60);
     fn_8037EDD0(arg1, arg2, 0x60);
     fn_8037EDD0(arg2, tmp, 0x60);
-    t0 = M2C_FIELD(arg1, u32 *, 0x60);
-    t1 = M2C_FIELD(arg1, u32 *, 0x64);
-    t2 = M2C_FIELD(arg1, u32 *, 0x68);
-    t3 = M2C_FIELD(arg1, u32 *, 0x6C);
+    q = *(struct Quat *)((u8 *)arg1 + 0x60);
     M2C_FIELD(arg1, f32 *, 0x60) = M2C_FIELD(arg2, f32 *, 0x60);
     M2C_FIELD(arg1, f32 *, 0x64) = M2C_FIELD(arg2, f32 *, 0x64);
     M2C_FIELD(arg1, f32 *, 0x68) = M2C_FIELD(arg2, f32 *, 0x68);
     M2C_FIELD(arg1, f32 *, 0x6C) = M2C_FIELD(arg2, f32 *, 0x6C);
-    M2C_FIELD(arg2, f32 *, 0x60) = *(f32 *)&t0;
-    M2C_FIELD(arg2, f32 *, 0x64) = *(f32 *)&t1;
-    M2C_FIELD(arg2, f32 *, 0x68) = *(f32 *)&t2;
-    M2C_FIELD(arg2, f32 *, 0x6C) = *(f32 *)&t3;
+    M2C_FIELD(arg2, f32 *, 0x60) = q.x;
+    M2C_FIELD(arg2, f32 *, 0x64) = q.y;
+    M2C_FIELD(arg2, f32 *, 0x68) = q.z;
+    M2C_FIELD(arg2, f32 *, 0x6C) = q.w;
     t70 = M2C_FIELD(arg1, f32 *, 0x70);
     M2C_FIELD(arg1, f32 *, 0x70) = M2C_FIELD(arg2, f32 *, 0x70);
     M2C_FIELD(arg2, f32 *, 0x70) = t70;
