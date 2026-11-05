@@ -95,13 +95,13 @@ static inline void ClearGroupList(GroupList *arg0) {
  link=&arg0->head;
  while(arg0->count!=0) {
  group=link->next;
- if(group!=0) {
+ if(group!=NULL) {
  node=&group->head;
  while(node!=group->head.prev) {
  node=node->next;
- if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+ if(node!=NULL && node->func!=NULL) node->func(node->arg0,node->arg1,node->arg2);
  }
- if(&group->count!=0)fn_802B1800(&group->count,0);
+ if(&group->count!=NULL)fn_802B1800(&group->count,0);
  }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
@@ -845,8 +845,8 @@ extern "C" M2C_UNK fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
-s32 end=start+size;
 NotifyNode *node;
+s32 end=start+size;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(NotifyNode*)GetNotifyList()->next;
 while(node!=(NotifyNode*)&GetNotifyList()->next) {
@@ -856,7 +856,6 @@ cur->notify(start,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
-#pragma cplusplus on
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 end=start+size;
 RangeNode *node;
@@ -1643,49 +1642,50 @@ void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_802A2120(arg1, arg2, arg3, arg4, arg5);
 }
 
-s16 fn_8029E1F0(s16 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
+s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u16 *fn_802A01D0(void *, s32);
     s32 fn_802A2100(void *, s32);
     u16 fn_802AFB40(void);
     s16 lo;
-    s16 hi;
-    s16 val;
+    u16 hi;
+    s32 val;
     u8 c;
+    s32 idx;
     s16 *p;
 
     switch (arg4) {
     case 1:
         return *(*arg1)++;
     case 2:
-        val = *(*arg1)++ << 8;
-        val |= *(*arg1)++;
-        return val;
+        c = *(*arg1)++;
+        return (u16)((c << 8) | *(*arg1)++);
     case 3:
         val = 0;
         do {
             c = *(*arg1)++;
-            val = (val << 7) | (c & 0x7F);
+            val <<= 7;
+            val |= c & 0x7F;
         } while (c & 0x80);
         return val;
     case 5:
-        c = *(*arg1)++;
-        if (c < 0x20) {
-            p = (s16 *)fn_802A01D0(arg2, c);
-        } else if (c < 0x30) {
-            p = (s16 *)fn_802A2100(arg3, c - 0x20);
+        idx = *(*arg1)++;
+        if (idx < 0x20) {
+            p = (s16 *)fn_802A01D0(arg2, idx);
+        } else if (idx < 0x30) {
+            p = (s16 *)fn_802A2100(arg3, idx - 0x20);
         } else {
             p = NULL;
         }
         if (p != NULL) {
             return *p;
         }
-        return (s16)(s32)p;
+        return (s32)p;
     case 4:
-        lo = *(*arg1)++ << 8;
-        lo |= *(*arg1)++;
-        hi = *(*arg1)++ << 8;
-        hi |= *(*arg1)++;
-        return ((fn_802AFB40() * (hi - lo + 1)) >> 16) + lo;
+        c = *(*arg1)++;
+        lo = (u16)((c << 8) | *(*arg1)++);
+        c = *(*arg1)++;
+        hi = (u16)((c << 8) | *(*arg1)++);
+        return ((fn_802AFB40() * ((s16)hi - lo + 1)) >> 16) + lo;
     }
     return arg0;
 }
@@ -2219,6 +2219,7 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     f32 value2;
     f32 value1;
     s32 i;
+    s32 j;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
@@ -2250,8 +2251,8 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0U;
+    for (j = 0; j < 16; j++) {
+        M2C_FIELD(arg0, s32 *, 0x100 + j * 4) = 0;
     }
     return (M2C_UNK) arg0;
 }
@@ -2284,22 +2285,9 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    M2C_FIELD(arg0, s32 *, 0x100) = 0;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x120) = 0;
-    M2C_FIELD(arg0, s32 *, 0x124) = 0;
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x130) = 0;
-    M2C_FIELD(arg0, s32 *, 0x134) = 0;
-    M2C_FIELD(arg0, s32 *, 0x138) = 0;
-    M2C_FIELD(arg0, s32 *, 0x13C) = 0;
+    for (i = 0; i < 16; i++) {
+        M2C_FIELD(arg0, void **, 0x100 + i * 4) = NULL;
+    }
 }
 
 void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
@@ -2348,8 +2336,8 @@ extern "C" void fn_8029FB50(void *arg0) {
  void *fn_8029B430(void);
  
  M2C_UNK fn_802A1450(void *);
- void *part;
  s32 i;
+ void *part;
  void *p;
  void *walk;
  fn_803519D0(fn_802A7B20()+0x354);
