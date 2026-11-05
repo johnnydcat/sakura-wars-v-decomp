@@ -247,6 +247,7 @@ extern "C" { static inline void DeleteObj10(void *p) { delete (DelObj10 *) p; } 
 extern "C" { static inline void CallObjV01(void *p) { ((Obj *) p)->v01(); } }
 extern "C" { static inline void CallVTask11(void *p) { ((VTask *) p)->v11(); } }
 extern "C" { static inline void CallVTask03(void *p) { ((VTask *) p)->v03(); } }
+extern "C" { static inline void CallVTask12(void *p) { ((VTask *) p)->v12(); } }
 #pragma cplusplus reset
 
 typedef struct Unk659C0 { s32 a, b; u8 pad[0x10]; s32 c, d; } Unk659C0;
