@@ -8407,7 +8407,7 @@ s32 fn_80022134(void *arg0) {
  s32 i,result;
  if(M2C_FIELD(arg0,u32*,0)&0x40000000) return -1;
  result=-1;
- for(i=0,offset=0;i<8;i++,offset+=4) {
+ for(i=0,offset=0;i<8;offset+=4,i++) {
  p=(u8*)M2C_FIELD(arg0,void**,0xC)+offset;
  if(M2C_FIELD(p,s32*,4)!=0 && M2C_FIELD(p,s32*,0x4C)!=0 && M2C_FIELD(p,s32*,0x2C)==0) {
  result=i;
