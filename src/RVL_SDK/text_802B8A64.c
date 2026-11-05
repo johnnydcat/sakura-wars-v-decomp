@@ -2,6 +2,9 @@
 #include "common.h"
 #include "stdarg.h"
 typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34]; } VideoRegisterBank;
+static u16 lbl_804A65E8[60];
+static u8 lbl_804A6660[120];
+static u8 lbl_804A66D8[0x58];
 
 #pragma cplusplus on
 struct VNode80325 {
@@ -452,6 +455,7 @@ void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 }
 
 #pragma global_optimizer off
+#pragma peephole off
 s32 fn_802BA1E0(s32 arg0,s32 arg1) {
     extern u16 lbl_804A65E8[];
     extern volatile u32 lbl_80570280;
@@ -524,6 +528,7 @@ return 1;
 }
 return 1;
 }
+#pragma peephole reset
 #pragma global_optimizer reset
 s32 fn_802BAB90(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
@@ -600,7 +605,7 @@ if(!lbl_805702B8){
 *(volatile u16*)0xCC002074=M2C_FIELD(p,u16*,36);
 }
 *(volatile u16*)0xCC002000=M2C_FIELD(p,u8*,0);
-tv=((tv-1)<=2)?tv:0;
+format=tv * ((tv-1)<=2);
 *(volatile u16*)0xCC00200E=M2C_FIELD(p,u16*,4)+M2C_FIELD(p,u16*,2)*2-2;
 *(volatile u16*)0xCC00200C=M2C_FIELD(p,u16*,8)+2;
 *(volatile u16*)0xCC002012=M2C_FIELD(p,u16*,6)+M2C_FIELD(p,u16*,2)*2-2;
@@ -616,10 +621,10 @@ tv=((tv-1)<=2)?tv:0;
 *(volatile u16*)0xCC002032=M2C_FIELD(p,u16*,26)+1;
 *(volatile u16*)0xCC002030=half|0x1000;}
 if(mode<=1){
-*(volatile u16*)0xCC002002=(((tv<<8)|1)&~4)|((mode<<2)&4);
+*(volatile u16*)0xCC002002=(((format<<8)|1)&~4)|((mode<<2)&4);
 *(volatile u16*)0xCC00206C=0;
 }else{
-*(volatile u16*)0xCC002002=(tv<<8)|5;
+*(volatile u16*)0xCC002002=(format<<8)|5;
 *(volatile u16*)0xCC00206C=1;
 }
 }
@@ -684,7 +689,9 @@ void fn_802BB890(u16 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     s32 mul, mul2, t, u;
     u16 vC, vE, v10, v12, s16;
     u32 flags;
+    s32 stk;
 
+    stk = arg8;
     if ((u32)(M2C_FIELD(lbl_804A66D8, u32 *, 0x24) - 2) <= 1) {
         mul = 1;
         mul2 = 2;
@@ -708,7 +715,7 @@ void fn_802BB890(u16 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
         v12 = arg4 + u;
     }
     s16 = (u16)(arg1 / mul);
-    if (arg8 != 0) {
+    if (stk != 0) {
         t = (s16 << 1) - 2;
         vC += 2;
         v10 += 2;
@@ -1239,23 +1246,27 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- if(M2C_FIELD(base,u32*,0x41C)==fn_802BECB0()) {
- info=base+0x418;v=(u16*)(base+0x400);out=base+0x430;
+ {u32 crc=fn_802BECB0();info=base+0x418;
+ if(M2C_FIELD(info,u32*,4)==crc) {
+ v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
- for(j=0;j<3;j++){x[j]=info[3]==1?table1[j]:table0[j];y[j]=v[j]-first;}
- for(j=0;j<2;j++) {
- f64 dx=(s32)x[j+1]-(s32)x[j],dy=(s32)y[j+1]-(s32)y[j];
+ for(j=0;j<3;j++){if(info[3]==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+ {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
+ for(j=0;j<2;j++,px++,py++,m++,b++) {
+ f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
  if(lbl_80575270==dx||lbl_80575270==dy) {
- M2C_FIELD(out,f64*,j*8)=lbl_80575270;M2C_FIELD(out,f64*,0x18+j*8)=(f64)y[j];
+ *m=lbl_80575270;*b=(f64)py[0];
  }else{
  f64 slope=dy/dx;
- M2C_FIELD(out,f64*,j*8)=slope;
- M2C_FIELD(out,f64*,0x18+j*8)=(f64)y[j]-slope*(f64)x[j];
+ *m=slope;
+ *b=(f64)py[0]-slope*(f64)px[0];
+ }
  }
  }
  }
  lbl_80570310=1;
+ }
  }
  }
 }
@@ -1582,6 +1593,86 @@ s32 fn_802BFA90(s32 arg0,s32 arg1) {
  }
  }
  return 0;
+}
+
+void fn_802BFC60(s32 arg0, void *arg1) {
+    extern void *lbl_804A6CD0[];
+    extern s32 lbl_80570378;
+    extern char lbl_80417558[];
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    void fn_802CC980(s32, ...);
+    void *fn_802D5A20(u32);
+    void fn_802DE1E8(u8, void *);
+    M2C_UNK memcpy(void *, void *, s32);
+    u64 __OSGetSystemTime(void);
+    u8 *p;
+    u8 *q;
+    u8 handle;
+    s32 saved;
+    u32 masked;
+    s32 type;
+    u16 len;
+    u64 now;
+
+    p = lbl_804A6CD0[arg0];
+    type = M2C_FIELD(arg1, u32 *, 0) & 0xFF;
+    len = M2C_FIELD(arg1, u16 *, 0x1A);
+    handle = M2C_FIELD(p, u8 *, 0x8C3);
+    saved = M2C_FIELD(p, s32 *, 0x8BC);
+    {
+        s32 level = OSDisableInterrupts();
+
+        if ((s8) handle < 0) {
+            OSRestoreInterrupts(level);
+            return;
+        }
+        M2C_FIELD(p, s32 *, 0x8BC) = -2;
+        masked = M2C_FIELD(p, u32 *, 0x8D4) & lbl_80570378;
+        if (type == 0x10) {
+            M2C_FIELD(p, s32 *, 0x8BC) = saved;
+        } else if (type == 0x18) {
+            M2C_FIELD(p, s32 *, 0x8BC) = saved;
+            M2C_FIELD(p, u8 *, 0x8CF) = M2C_FIELD(p, u8 *, 0x8CF) - 1;
+        } else {
+            switch (type) {
+            case 0x16:
+                break;
+            case 0x17:
+                M2C_FIELD(p, s32 *, 0x97C) = 0;
+                M2C_FIELD(p, s32 *, 0x978) = M2C_FIELD(arg1, s32 *, 0x24);
+                M2C_FIELD(p, u16 *, 0x980) = M2C_FIELD(arg1, u16 *, 0x20);
+                M2C_FIELD(p, s32 *, 0x974) = M2C_FIELD(arg1, s32 *, 0x1C);
+                break;
+            case 0x15:
+                M2C_FIELD(p, s32 *, 0x8BC) = saved;
+                M2C_FIELD(p, s32 *, 0x850) = M2C_FIELD(arg1, s32 *, 0x28);
+                M2C_FIELD(p, u8 *, 0x8C0) = 1;
+                break;
+            default:
+                M2C_FIELD(arg1, u8 *, 4) = M2C_FIELD(arg1, u8 *, 4) | 2;
+                break;
+            }
+            M2C_FIELD(p, s32 *, 0x89C) = M2C_FIELD(arg1, s32 *, 0x2C);
+            M2C_FIELD(p, u8 *, 0x987) = type;
+            now = __OSGetSystemTime();
+            M2C_FIELD(p, u64 *, 0x908) = now + (u64) ((*(u32 *) 0x800000F8 / 4) * 2);
+            M2C_FIELD(p, u8 *, 0x910) = 0;
+        }
+        OSRestoreInterrupts(level);
+    }
+    fn_802CC980((s32) lbl_80417558, (s8) handle, type);
+    q = fn_802D5A20((u8) (len + 0x12));
+    M2C_FIELD(q, u16 *, 2) = (u8) (len + 1);
+    M2C_FIELD(q, u16 *, 4) = 0xA;
+    q[0x12] = type;
+    memcpy(q + 0x13, (u8 *) arg1 + 4, len);
+    if (masked != 0) {
+        q[0x13] = q[0x13] | 1;
+    } else {
+        q[0x13] = q[0x13] & ~1;
+    }
+    fn_802DE1E8(handle, q);
 }
 
 void fn_802BFE40(s32 arg0) {
