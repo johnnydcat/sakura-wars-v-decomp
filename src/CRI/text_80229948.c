@@ -1,5 +1,11 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void CriAdvance41FF0(void *obj, void *out, s32 count) {
+ s32 offset=M2C_FIELD(obj,s32*,0x10);
+ s32 remaining=M2C_FIELD(obj,s32*,0xC);
+ M2C_FIELD(obj,s32*,0x10)=offset+count;
+ M2C_FIELD(obj,s32*,0xC)=remaining-M2C_FIELD(out,s32*,4);
+}
 extern u8 lbl_803D2230[];
 void fn_80287340(void *, void *, void *);
 static inline void CriInit775AC(void *sub, void *obj, s32 value) {
@@ -14087,6 +14093,35 @@ void fn_80272BC8(void *arg0) {
 M2C_UNK fn_80272BE4(void *arg0, u32 arg1) {
     M2C_UNK fn_80272BE8();
     fn_80272BE8();
+}
+
+s32 fn_80272BE8(s32 arg0raw,s32 arg1){
+ extern u8 lbl_80414DB4[];
+ extern s32 lbl_80477258[];
+ extern void *lbl_8047726C[];
+ void *arg0=(void*)arg0raw;
+ void **obj;
+ s32 value=arg1;
+ s32 n;
+ if(arg1==0)return 0;
+ obj=lbl_8047726C[0];
+ if(obj){
+ M2C_FIELD(lbl_80414DB4,void**,0xC)=arg0;
+ M2C_FIELD(lbl_80414DB4,s32**,0x18)=&value;
+ M2C_FIELD(*obj,void (**)(void*,void*),0x24)(obj,lbl_80414DB4+4);
+ }
+ if(arg0==0){
+ if(lbl_80477258[2]==0)lbl_80477258[2]=value;
+ if(value && lbl_80477258[0])((void (*)(s32))lbl_80477258[0])(lbl_80477258[1]);
+ }else{
+ if(M2C_FIELD(arg0,s32*,0xA10)==0)M2C_FIELD(arg0,s32*,0xA10)=value;
+ if(value && M2C_FIELD(arg0,void (**)(s32),0xA08))M2C_FIELD(arg0,void (**)(s32),0xA08)(M2C_FIELD(arg0,s32*,0xA0C));
+ n=M2C_FIELD(arg0,s32*,0x54);
+ if(n>0)M2C_FIELD(arg0,s32*,0x54)=-n;
+ }
+ obj=lbl_8047726C[0];
+ if(obj)M2C_FIELD(*obj,void (**)(void*,void*),0x24)(obj,lbl_80414DB4+0x6C);
+ return value;
 }
 
 s32 fn_80272D28(void *arg0, s32 arg1, s32 arg2) {
