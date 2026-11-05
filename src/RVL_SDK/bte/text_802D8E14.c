@@ -825,13 +825,14 @@ u8 *fn_80302800(u8 *p, u8 type, u32 *len) {
     return p;
 }
 
+#pragma function_align 4
 s32 fn_803028D0(const u8 *arg0) {
 extern const u8 lbl_803D7FE0[];
 u16 i;
 for(i=4;i<16;i++) {if(lbl_803D7FE0[i]!=arg0[i]) return 0;}
 return 1;
 }
-
+#pragma function_align reset
 u8 fn_80302C24(void *arg0, void *arg1) {
     s32 fn_8021864C(void *, void *, s32);
     u16 type;
