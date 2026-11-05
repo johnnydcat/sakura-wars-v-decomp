@@ -3855,11 +3855,7 @@ blue=arg0&255;
 f=fn_8039DFA8(angle);
 delta=fn_80381560((arg1&255)-blue);
 b=blue+fn_80381544(delta*f);
-g=(g&255)<<8;
-g=(g&~255)|(b&255);
-r=(r&255)<<16;
-r=(r&0xFFFFFF)|(a<<24);
-return g|r;
+return (b&255)|((g<<8)&0xFF00)|((a<<24)|((r<<16)&0xFF0000));
 }
 
 #pragma cplusplus on
