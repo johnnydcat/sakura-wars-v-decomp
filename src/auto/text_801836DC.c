@@ -1,6 +1,10 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline void ClearPointerPair(void *p, s32 zero) {
+if(M2C_FIELD(p,s32 *,0)) M2C_FIELD(p,s32 *,0)=zero;
+if(M2C_FIELD(p,s32 *,8)) M2C_FIELD(p,s32 *,8)=zero;
+}
 M2C_UNK fn_803ABC60();
 M2C_UNK fn_801BFC14(s32);
 void fn_80198AD4(void *);
