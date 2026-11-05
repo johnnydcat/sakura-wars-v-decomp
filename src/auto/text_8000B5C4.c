@@ -1783,7 +1783,7 @@ len=strlen(buffer);
 vsnprintf(buffer+len,510-len,arg2,arg3);
 len=strlen(buffer);
 buffer[len]='\n';
-end=(char *)((u32)buffer+len);
+end=(char *)(len+(u32)buffer);
 end[1]=0;
 fn_8000EC04(arg0,(s32)buffer);
 }
@@ -7239,12 +7239,13 @@ extern const f32 lbl_80570FC0,lbl_80570FC4;
 f32 v[4];
 s32 value;
 s32 off;
-if(!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
+if(M2C_FIELD(arg0,u32 *,0)&0x40000000) return;
 if(!arg1) return;
 if(arg2<8) {
 fn_80362C34((void *)arg1);
 fn_80369EA0(M2C_FIELD(arg1,s32 *,0x180),arg2,0);
-M2C_FIELD(M2C_FIELD(arg0,u8 **,8)+ (arg2*4+arg3*0x6C),s32 *,0x2C)=0;
+{ u8 *entry=M2C_FIELD(arg0,u8 **,8)+arg3*0x6C;
+((s32 *)(entry+0x2C))[arg2]=0; }
 } else {
 off=arg3*0x6C;
 v[3]=lbl_80570FC0;
@@ -7256,7 +7257,6 @@ value=*M2C_FIELD(arg0,s32 **,0xC);
 fn_80362C34((void *)arg1);
 fn_80369E98(M2C_FIELD(arg1,s32 *,0x180),value);
 M2C_FIELD(M2C_FIELD(arg0,u8 **,8)+off,s32 *,0x28)=0;
-}
 }
 }
 
@@ -20486,7 +20486,7 @@ void fn_80061B38(void *arg0) {
    }
   }
   
-  void fn_80061C28(void *arg0, void *arg1, void *arg2) {
+void fn_80061C28(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     struct Quat { f32 x, y, z, w; };
     struct Quat q;
