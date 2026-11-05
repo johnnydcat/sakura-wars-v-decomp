@@ -20,6 +20,7 @@ typedef struct {
     f32 x;
     f32 y;
 } Pair32;
+typedef struct { f32 x,y,angle,sx,sy; } Transform32;
 #pragma fp_contract off
 static inline void BuildMatrix32(f32 *out, f32 *in, Pair32 *origin, f32 c, f32 s) {
 f32 x=in[0]+origin->x, y=in[1]+origin->y;
@@ -1482,6 +1483,10 @@ M2C_UNK fn_80325E70(u8 *arg0, s32 arg1, s32 arg2) {
         fn_80314D70(arg0, M2C_FIELD(node, s32 *, 8), M2C_FIELD(node, u16 *, 2), M2C_FIELD(node, u16 *, 0), M2C_FIELD(node, s32 *, 4), M2C_FIELD(node, s32 *, 0xC), M2C_FIELD(node, s32 *, 0x10), flag);
     }
     node = M2C_FIELD(result, void **, 0);
-    fn_80314FD0(arg0, M2C_FIELD(node, s32 *, 0x14), M2C_FIELD(node, s32 *, 0x18), 0, M2C_FIELD(node, u8 *, 0x20), 0, (f32) M2C_FIELD(node, u8 *, 0x21), (f32) M2C_FIELD(node, u8 *, 0x22), M2C_FIELD(node, f32 *, 0x1C));
+    {
+        f32 fa = M2C_FIELD(node, u8 *, 0x21);
+        f32 fb = M2C_FIELD(node, u8 *, 0x22);
+        fn_80314FD0(arg0, M2C_FIELD(node, s32 *, 0x14), M2C_FIELD(node, s32 *, 0x18), 0, M2C_FIELD(node, u8 *, 0x20), 0, fa, fb, M2C_FIELD(node, f32 *, 0x1C));
+    }
 }
 
