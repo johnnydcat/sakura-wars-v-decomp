@@ -19678,6 +19678,7 @@ void fn_8006ADF4(s32 *arg0) {
     *arg0 = 0;
 }
 
+#pragma dont_inline on
 void *fn_8006B188(void *arg0, void *arg1) {
 void fn_80093C3C(void *,void *,s32);
 s32 fn_800A6B60(void);
@@ -19703,7 +19704,7 @@ M2C_FIELD(arg0,void **,0x94)=p;
 fn_8006AD34(p,8,0x140,0x3c,0xe,0x17);
 return arg0;
 }
-
+#pragma dont_inline reset
 void *fn_8006B250(void *arg0, s32 arg1) {
     M2C_UNK fn_8001788C(void *, ...);
     M2C_UNK fn_800179FC(void *, ...);
