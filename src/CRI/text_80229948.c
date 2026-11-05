@@ -20739,12 +20739,13 @@ s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 s64 fn_80286634(s64 a, s64 b, s64 c) {
- s32 sign=1;
+ s32 sign;
  s64 result;
  if(c==0) {
  if((a^b)>=0) return 0x7FFFFFFFFFFFFFFFLL;
  return (-0x7FFFFFFFFFFFFFFFLL-1);
  }
+ sign=1;
  if(a<0) {a=-a;sign=-1;}
  if(b<0) {b=-b;sign=-sign;}
  if(c<0) {c=-c;sign=-sign;}
