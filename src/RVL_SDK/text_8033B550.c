@@ -1647,9 +1647,10 @@ M2C_UNK fn_80341990(u32 *arg0) {
  extern u8 lbl_804E9860[],lbl_804E9850[];
  void *list;
  void *found;
- void *a=NULL,*b,*c;
+ void *a,*b,*c;
  s32 fn_80342910(void *,s32);
  fn_803519D0(lbl_804E9860);
+ a=NULL;
  list=lbl_804E9850;
  while((s32)(a=(void *)fn_80342910(lbl_804E9850,(s32)a))!=0) {
  if(M2C_FIELD(a,u32 *,0x18)<=(u32)arg0 && (u32)arg0<M2C_FIELD(a,u32 *,0x1C)) {
@@ -1660,20 +1661,17 @@ M2C_UNK fn_80341990(u32 *arg0) {
  while((s32)(c=(void *)fn_80342910((u8 *)b+12,(s32)c))!=0) {
  if(M2C_FIELD(c,u32 *,0x18)<=(u32)arg0 && (u32)arg0<M2C_FIELD(c,u32 *,0x1C)) {
  found=fn_80341690((u8 *)c+12,(u32)arg0);
- if((s32)found!=0) goto doneC;
- found=c; goto doneC;
+ if((s32)found!=0) { goto doneC; } else { found=c; goto doneC; }
  }
  }
  found=NULL;
  doneC:
- if((s32)found!=0) goto doneB;
- found=b; goto doneB;
+ if((s32)found!=0) { goto doneB; } else { found=b; goto doneB; }
  }
  }
  found=NULL;
  doneB:
- if((s32)found!=0) goto doneA;
- found=a; goto doneA;
+ if((s32)found!=0) { goto doneA; } else { found=a; goto doneA; }
  }
  }
  found=NULL;
@@ -3194,14 +3192,14 @@ if(arg0==-114 || arg0==-116 || arg0==-117 || arg0==-9 || arg0==-12) {
 sprintf(buf,base+0xC8,arg0);
 NANDLoggingAddMessageAsync(0,buf);
 }
-if(arg0 < -23 && arg0 > -100) {}
+nandIsPrivateError(arg0);
 return table[i+1];
 }
 }
 OSReport(base+0xDC,arg0);
 sprintf(unknown,base+0x110,arg0);
 NANDLoggingAddMessageAsync(0,unknown);
-if(arg0 < -23 && arg0 > -100) {}
+nandIsPrivateError(arg0);
 return -64;
 }
 #pragma global_optimizer reset
