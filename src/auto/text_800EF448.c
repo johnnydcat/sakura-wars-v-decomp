@@ -955,9 +955,11 @@ void fn_800F07E4(void *arg0) {
                 fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                     lbl_803BC278[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
+                const f32 *arr;
                 height = lbl_805723AC * height;
+                arr = lbl_803BC288;
                 for (j = 0; j < 6; j++) {
-                    y = lbl_803BC288[j] + height;
+                    y = arr[j] + height;
                     if (j == 0) {
                         fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
                             y, distance, lbl_805723B0);
@@ -22161,20 +22163,6 @@ s32 fn_8012CF28(void *arg0) {
         var_r31 = 1;
     }
     return var_r31;
-}
-
-static inline f32 *fn_8012CF70_pos(u8 *data) {
-    if (M2C_FIELD(data, s32 *, 0xE8) != 0) {
-        return (f32 *)(data + 0x100);
-    }
-    return (f32 *)(data + 0x50);
-}
-
-static inline f32 *fn_8012CF70_rot(u8 *data) {
-    if (M2C_FIELD(data, s32 *, 0xE8) != 0) {
-        return (f32 *)(data + 0x110);
-    }
-    return (f32 *)(data + 0x90);
 }
 
 void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
