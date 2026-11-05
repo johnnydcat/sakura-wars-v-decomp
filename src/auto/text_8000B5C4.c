@@ -1351,6 +1351,68 @@ s32 fn_8000CE9C(void) {
     return var_r31;
 }
 
+void fn_8000CEE8(void *arg0) {
+void *fn_8000D224(Unk8000D224 *, s32, s32, s32);
+void fn_800121E8(void);
+void *fn_8001787C(s32);
+extern char lbl_803DE018[];
+extern s32 lbl_803DDF6C[];
+void *p;
+switch (M2C_FIELD(arg0, s32 *, 0x34)) {
+case 0:
+M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) | 0x80000000) & ~0x20000000;
+if (fn_8000CE9C()) {
+M2C_FIELD(arg0, s32 *, 0x48) = ((s32 (*)(void))fn_800121E8)();
+p = fn_8001787C(0x68);
+if (p != NULL) {
+p = fn_8000D224(p, (s32)arg0, (s32)lbl_803DE018, (s32)(lbl_803DE018 + 0xD));
+}
+M2C_FIELD(arg0, void **, 0x40) = p;
+M2C_FIELD(arg0, s32 *, 0x34) = 1;
+} else {
+M2C_FIELD(arg0, s32 *, 0x34) = 3;
+}
+break;
+case 1:
+p = M2C_FIELD(arg0, void **, 0x40);
+if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+CallVTask11(p);
+M2C_FIELD(arg0, void **, 0x40) = NULL;
+M2C_FIELD(arg0, s32 *, 0x34) = 3;
+}
+break;
+case 2:
+p = M2C_FIELD(arg0, void **, 0x40);
+if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+CallVTask11(p);
+M2C_FIELD(arg0, void **, 0x40) = NULL;
+M2C_FIELD(arg0, s32 *, 0x34) = 3;
+case 3:
+M2C_FIELD(arg0, s32 *, 0x34) = 5;
+M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
+}
+break;
+}
+switch (M2C_FIELD(arg0, u32 *, 0x38)) {
+case 1:
+p = fn_8001787C(0x68);
+if (p != NULL) {
+p = fn_8000D224(p, (s32)arg0, (s32)lbl_803DE018, lbl_803DDF6C[M2C_FIELD(arg0, s32 *, 0x44)]);
+}
+M2C_FIELD(arg0, void **, 0x40) = p;
+M2C_FIELD(arg0, u32 *, 0x38) = 2;
+case 2:
+p = M2C_FIELD(arg0, void **, 0x40);
+if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+CallVTask11(p);
+M2C_FIELD(arg0, void **, 0x40) = NULL;
+M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
+M2C_FIELD(arg0, u32 *, 0x38) = 0;
+}
+break;
+}
+}
+
 M2C_UNK fn_8000D0AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void OSReport(const char *,...);
 void fn_80011F5C(s32,s32,s32);
@@ -23126,7 +23188,7 @@ M2C_FIELD(vertices+count*0x18,f32*,-0x20)=M2C_FIELD(arg0,f32*,0x180);
 M2C_FIELD(vertices+count*0x18,f32*,-8)=M2C_FIELD(arg0,f32*,0x180);
 fn_8036E6F8((s32)vertices,count,count);
 remaining-=M2C_FIELD(arg0,s32*,0x148);
-vertices+=M2C_FIELD(arg0,s32*,0x148)*2*0x18;
+vertices+=(M2C_FIELD(arg0,s32*,0x148)<<1)*0x18;
 frame++;
 if(frame>=frames)frame=0;
 }
