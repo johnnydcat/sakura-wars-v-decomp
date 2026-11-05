@@ -20,6 +20,12 @@ typedef struct HBMAlarmStorage {
     u8 alarmsA[4][0x30];
     u8 alarmsB[4][0x30];
 } HBMAlarmStorage;
+static inline void *HBMAlarmA(void *p, s32 offset) {
+    return (u8 *)p + offset + 0x468;
+}
+static inline void *HBMAlarmB(void *p, s32 offset) {
+    return (u8 *)p + offset + 0x528;
+}
 #pragma push
 #pragma sdata_threshold 0
 extern const f32 lbl_803D838C[5];
@@ -687,16 +693,16 @@ switch (M2C_FIELD(arg0, s32 *, 0x18)) { case 0: {
 limit = M2C_FIELD(arg0, f32 *, 4) - lbl_803D8048[0]; value = M2C_FIELD(arg0, f32 *, 12) + M2C_FIELD(arg0, f32 *, 16); M2C_FIELD(arg0, f32 *, 12) = value; if(value >= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, s32 *, 0x14) = 0; }
 }
 break; case 1: {
-value = M2C_FIELD(arg0, f32 *, 12) - M2C_FIELD(arg0, f32 *, 16); limit = M2C_FIELD(arg0, f32 *, 8); M2C_FIELD(arg0, f32 *, 12) = value; if(value <= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, s32 *, 0x14) = 0; }
+limit = M2C_FIELD(arg0, f32 *, 8); value = M2C_FIELD(arg0, f32 *, 12) - M2C_FIELD(arg0, f32 *, 16); M2C_FIELD(arg0, f32 *, 12) = value; if(value <= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, s32 *, 0x14) = 0; }
 }
 break; case 2: {
-value = M2C_FIELD(arg0, f32 *, 12) + M2C_FIELD(arg0, f32 *, 16); limit = M2C_FIELD(arg0, f32 *, 4); M2C_FIELD(arg0, f32 *, 12) = value; if(value >= limit) M2C_FIELD(arg0, f32 *, 12) = value - (limit - M2C_FIELD(arg0, f32 *, 8));
+limit = M2C_FIELD(arg0, f32 *, 4); value = M2C_FIELD(arg0, f32 *, 12) + M2C_FIELD(arg0, f32 *, 16); M2C_FIELD(arg0, f32 *, 12) = value; if(value >= limit) M2C_FIELD(arg0, f32 *, 12) = value - (limit - M2C_FIELD(arg0, f32 *, 8));
 }
 break; case 3: {
 if (M2C_FIELD(arg0, u8 *, 0x1C) == 0) {
 limit = M2C_FIELD(arg0, f32 *, 4) - lbl_803D8048[0]; value = M2C_FIELD(arg0, f32 *, 12) + M2C_FIELD(arg0, f32 *, 16); M2C_FIELD(arg0, f32 *, 12) = value; if(value >= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, u8 *, 0x1C) = 1; }
 } else {
-value = M2C_FIELD(arg0, f32 *, 12) - M2C_FIELD(arg0, f32 *, 16); limit = M2C_FIELD(arg0, f32 *, 8); M2C_FIELD(arg0, f32 *, 12) = value; if(value <= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, u8 *, 0x1C) = 0; }
+limit = M2C_FIELD(arg0, f32 *, 8); value = M2C_FIELD(arg0, f32 *, 12) - M2C_FIELD(arg0, f32 *, 16); M2C_FIELD(arg0, f32 *, 12) = value; if(value <= limit) { M2C_FIELD(arg0, f32 *, 12) = limit; M2C_FIELD(arg0, u8 *, 0x1C) = 0; }
 }
 }
 }
@@ -1770,8 +1776,8 @@ void fn_8031B5C0(f32 vol) {
     f64 fn_80224588(f64);
     void fn_8033B540(void *, s32);
     extern void *lbl_804E7350[];
-    s32 db;
     s32 i;
+    s32 db;
 
     if (lbl_804E7350[0] != NULL) {
         if (vol <= 0.0f) {
