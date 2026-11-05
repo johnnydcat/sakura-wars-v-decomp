@@ -1,6 +1,5 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
-static inline void SetPoint801F7FE8(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[2]=z; v[0]=x; v[1]=y; v[3]=w; }
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
@@ -2068,6 +2067,7 @@ void fn_801F6F5C(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 #pragma fp_contract off
+#pragma scheduling on
 void fn_801F7020(void *arg0, void *arg1) {
     s32 fn_801E7A80(s32);
     s32 fn_801E7ABC(s32);
@@ -2094,9 +2094,10 @@ void fn_801F7020(void *arg0, void *arg1) {
     s32 handle;
 
     type = fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6;
-    index = (type + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))) * 0x30;
+    index = (fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34)) + type) * 0x30;
     r31 = 1;
     d = *(AnimData7708 *)((u8 *)lbl_803C7708 + index);
+    f31 = d.f[0];
     params[0] = d.f[5];
     params[1] = d.f[6];
     params[2] = d.f[7];
@@ -2105,7 +2106,6 @@ void fn_801F7020(void *arg0, void *arg1) {
     params[5] = d.f[2];
     params[6] = d.f[3];
     params[7] = d.f[4];
-    f31 = d.f[0];
     if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) == 1) {
         r31 = fn_801E6AF0(M2C_FIELD(arg0, s32 *, 0x34), (u8 *)arg0 + 0xE0, sp10, &sp8);
         if (r31 != 0) {
@@ -2143,6 +2143,7 @@ void fn_801F7020(void *arg0, void *arg1) {
         fn_80369EA0(M2C_FIELD(arg1, s32 *, 0x180), 0, handle);
     }
 }
+#pragma scheduling reset
 #pragma fp_contract reset
 #pragma global_optimizer reset
 void fn_801F7280(void *arg0) {
@@ -2288,7 +2289,7 @@ void fn_801F7FE8(void *arg0){
  f32 fn_803A10FC(f32*,f32*);
  extern const f32 lbl_803C7AF8[];
  extern const f32 lbl_80574578,lbl_8057457C,lbl_805745A0,lbl_805745A4;
- f32 a[4],b[4],c[4]; f32 dist,best; s32 mode; f32 *table=(f32*)lbl_803C7AF8; s32 n; f32 *p; s32 i; f32 *entry; s32 offset; f32 w,y,x,z; f32 px,pz;
+ f32 a[4],b[4],c[4]; f32 dist,best; s32 mode; const f32 *table=lbl_803C7AF8; s32 n; const f32 *p; s32 i; const f32 *entry; s32 offset; f32 w,y,x,z; f32 px,pz;
  mode=fn_801E7ABC(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x34));
  best=lbl_805745A0;
  if(mode==0)goto stage0;
@@ -2307,8 +2308,8 @@ void fn_801F7FE8(void *arg0){
  invalid:M2C_FIELD(arg0,u32*,4)|=0x40000000;return;
  selected:
  offset=M2C_FIELD(arg0,s32*,0x60)*0x28;
- entry=(f32*)((u8*)p+offset);
- x=entry[0];z=entry[1];y=lbl_80574578;w=lbl_8057457C;
+ entry=(const f32*)((u8*)p+offset);
+ y=lbl_80574578;w=lbl_8057457C;x=entry[0];z=entry[1];
  c[2]=z;c[0]=x;c[1]=y;c[3]=w;
  fn_803A1240(a,c,(s32)arg0+0x3C);
  for(i=0;i<n;p+=10,i++){
