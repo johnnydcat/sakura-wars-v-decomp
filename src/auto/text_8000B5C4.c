@@ -207,6 +207,7 @@ extern "C" { static inline void CallVTask11(void *p) { ((VTask *) p)->v11(); } }
 extern "C" { static inline void CallVTask03(void *p) { ((VTask *) p)->v03(); } }
 #pragma cplusplus reset
 
+typedef struct Unk659C0 { s32 a, b; u8 pad[0x10]; s32 c, d; } Unk659C0;
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 typedef struct { u8 pad[0x30]; Vec4_80048EF0 unk30; Vec4_80048EF0 unk40; } Obj800293D0;
 
@@ -5794,6 +5795,33 @@ s32 fn_8001AF68(void *arg0, s32 arg1) {
     }
     return result;
 }
+
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+s32 fn_8001B01C(void *arg0, s32 arg1, s32 arg2) {
+ s32 fn_8001EA6C(void *, u32);
+ s32 fn_8001ED50(void *, u32);
+ s32 result=0;
+ u32 i;
+ if (!(M2C_FIELD(arg0,u32 *,0)&0x40000000) && M2C_FIELD(arg0,s32 *,0xAC)) {
+ fn_8001EA6C(M2C_FIELD(arg0,void **,0x70),M2C_FIELD(arg0,u32 *,8));
+ for(i=0;i<M2C_FIELD(arg0,u32 *,0xB0);++i) {
+ fn_8001ED50(M2C_FIELD(arg0,void **,0x70),i);
+ if(arg1==M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x70),void **,0x10),s32 *,4) || arg1==-1) {
+ if(M2C_FIELD(arg0,s32 **,0xAC)[i]==0) {
+ fn_8001A32C(arg0,i,0); result=1;
+ } else if(arg2) {
+ fn_8001A3EC(arg0,i);
+ fn_8001A32C(arg0,i,0); result=1;
+ }
+ }
+ }
+ }
+ return result;
+}
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -8958,20 +8986,22 @@ void fn_8002CA8C(void *arg0) {
     s32 fn_80022134(void *);
     Self *self = (Self *) arg0;
     u32 *hdr;
-    u32 v;
+    s32 n;
 
     hdr = self->unk2C;
-    v = hdr[0];
-    if (((v << 24) | ((v << 8) & 0xFF0000) | ((v >> 8) & 0xFF00) | (v >> 24)) == 0) {
+    if (((hdr[0] << 24) | ((hdr[0] << 8) & 0xFF0000) | ((hdr[0] >> 8) & 0xFF00) | (hdr[0] >> 24)) == 0) {
         if (fn_800220F8(self->unk20[0x19]) != 0) {
             self->unk28[0x13] = 9;
         } else {
             self->unk28[0x13] = -1;
         }
-    } else if ((s32) ((hdr[1] << 24) | ((hdr[1] << 8) & 0xFF0000) | ((hdr[1] >> 8) & 0xFF00) | (hdr[1] >> 24)) < 0) {
-        self->unk28[0x13] = fn_80022134(self->unk20[0x19]);
     } else {
-        self->unk28[0x13] = (hdr[1] << 24) | ((hdr[1] << 8) & 0xFF0000) | ((hdr[1] >> 8) & 0xFF00) | (hdr[1] >> 24);
+        n = (hdr[1] << 24) | ((hdr[1] << 8) & 0xFF0000) | ((hdr[1] >> 8) & 0xFF00) | (hdr[1] >> 24);
+        if (n < 0) {
+            self->unk28[0x13] = fn_80022134(self->unk20[0x19]);
+        } else {
+            self->unk28[0x13] = (hdr[1] << 24) | ((hdr[1] << 8) & 0xFF0000) | ((hdr[1] >> 8) & 0xFF00) | (hdr[1] >> 24);
+        }
     }
     fn_800222C8(self->unk20[0x19], self->unk28[0x13]);
     self->unk38 = fn_80022298(self->unk20[0x19]);
@@ -12618,9 +12648,9 @@ extern const f32 lbl_80571378; extern const f32 lbl_8057137C;
 f32 t; f32 s; s32 y; s32 z; u32 raw;
 fn_800455E8(arg0);
 raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x1C);
-if ((((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000))) != 0) {
+if ((s32)(((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000))) != 0) {
 t=fn_80022DB8(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
-s=lbl_80571378*t*t;
+s=t*(lbl_80571378*t);
 z=fn_80381544(lbl_8057137C*(M2C_FIELD(arg0,f32 *,0x58)*s));
 y=fn_80381544(lbl_8057137C*(M2C_FIELD(arg0,f32 *,0x54)*s));
 M2C_FIELD(arg0,s32 *,0x30)=fn_80381544(lbl_8057137C*(M2C_FIELD(arg0,f32 *,0x50)*s));
@@ -20603,6 +20633,28 @@ void fn_8006556C(void *arg0) {
         M2C_FIELD(temp_r4, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x1C) + M2C_FIELD(temp_r4, s32 *, 0xC));
     }
 }
+
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8006574C(void *arg0) {
+Unk80064A44Value sp18,sp10,sp8;
+void *next;
+void *node=M2C_FIELD(arg0,void **,0xF0);
+while(node) { next=*(void **)node;fn_8000D810(node);node=next; }
+M2C_FIELD(arg0,s32 *,0xF0)=0;
+M2C_FIELD(arg0,u8 *,0xF4)=0;
+M2C_FIELD(arg0,s32 *,0x13C)=0;
+M2C_FIELD(arg0,s32 *,0xC4)=-1;
+M2C_FIELD(arg0,s32 *,0xC8)=1;
+sp18.value=fn_800B4718((char *)arg0+0xBC);sp18.type=1;
+((VTask *)arg0)->v14(&sp18);
+M2C_FIELD(arg0,s32 *,0xCC)=-1;
+M2C_FIELD(arg0,s32 *,0xD0)=1;
+sp10.value=fn_800B4718((char *)arg0+0xBC);sp10.type=1;
+((VTask *)arg0)->v14(&sp10);
+sp8.value=-1;sp8.type=1;
+((VTask *)arg0)->v14(&sp8);
+}
+#pragma cplusplus reset
 
 void *fn_8006583C(void *arg0) {
     s32 fn_800B4718(void *);
