@@ -165,10 +165,11 @@ s32 fn_800810A8(void *arg0) {
 
 void fn_800810D0(void *arg0) {
 #pragma dont_inline on
+#pragma fp_contract off
  s32 fn_80095D1C(s32);
  void *fn_8007F9D4(s32,s32);
  void *fn_8007FA0C(s32,void*,s32);
- f32 scale,time,first,hold,last,sum;
+ f32 scale,first,last,hold,time,sum;
  s32 mgr; void *p,*obj; u32 flags;
  M2C_FIELD(arg0,f32*,0x18)+=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
  if(fn_800810A8(arg0)) {
@@ -183,10 +184,10 @@ void fn_800810D0(void *arg0) {
  mgr=fn_80095D1C(0x105);
  for(p=fn_8007F9D4(mgr,M2C_FIELD(arg0,s32*,0));p;p=fn_8007FA0C(mgr,p,M2C_FIELD(arg0,s32*,0))) {
  obj=M2C_FIELD(p,void**,0xBC);
- M2C_FIELD(obj,f32*,0x9C)=M2C_FIELD(arg0,f32*,0x1C)+M2C_FIELD(obj,f32*,0x9C);
+ { f32 old=M2C_FIELD(obj,f32*,0x9C); M2C_FIELD(obj,f32*,0x9C)=M2C_FIELD(arg0,f32*,0x1C)+old; }
  flags=M2C_FIELD(obj,u32*,0xF0)|0x80000000;
  M2C_FIELD(obj,u32*,0xF0)=flags;
- M2C_FIELD(obj,f32*,0xA0)=M2C_FIELD(arg0,f32*,0x20)+M2C_FIELD(obj,f32*,0xA0);
+ { f32 old=M2C_FIELD(obj,f32*,0xA0); M2C_FIELD(obj,f32*,0xA0)=M2C_FIELD(arg0,f32*,0x20)+old; }
  M2C_FIELD(obj,u32*,0xF0)=flags;
  }
  M2C_FIELD(arg0,s32*,0x24)=1;
