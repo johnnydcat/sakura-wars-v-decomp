@@ -1598,10 +1598,10 @@ void fn_8033DD00(void *arg0) {
 s32 fn_8033E6B0(void *arg0) {
  f32 minus[2], plus[2];
  Point8033E870 *p=(Point8033E870*)((u8*)arg0+0xF0);
- f32 scale, c, s, dy, dx, y, x;
+ f32 scale, c, s, dx, dy, y, x;
  x=M2C_FIELD(arg0,f32*,0xDC);y=M2C_FIELD(arg0,f32*,0xE0);
  c=M2C_FIELD(arg0,f32*,0x4EC);s=M2C_FIELD(arg0,f32*,0x4F0);scale=M2C_FIELD(arg0,f32*,0x4D4);
- dx=x*c+y*s;dy=y*c-x*s;dx*=scale;dy*=scale;
+ dx=x*M2C_FIELD(arg0,f32*,0x4EC)+y*M2C_FIELD(arg0,f32*,0x4F0);dy=y*M2C_FIELD(arg0,f32*,0x4EC)-x*M2C_FIELD(arg0,f32*,0x4F0);dx*=M2C_FIELD(arg0,f32*,0x4D4);dy*=M2C_FIELD(arg0,f32*,0x4D4);
  do {
  if(p->state==0) {
  minus[0]=p->x-dx;minus[1]=p->y-dy;plus[0]=p->x+dx;plus[1]=p->y+dy;
@@ -4352,6 +4352,46 @@ if(odd) src++;
 }
 return 0;
 }
+
+s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
+ char *strcpy(char *,const char *);
+ u32 strlen(const char *);
+ u32 fn_80220720(void *);
+ M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
+ u8 *base;
+ s32 *paths;
+ u8 *s;
+ u8 *top;
+ s32 n;
+ u32 j;
+ s32 *dst;
+ base=(u8*)arg0;
+ paths=arg2;
+ memset(arg0,0,0x2000);
+ if(arg1==0) M2C_FIELD(base,s32*,8)=0;
+ else {
+ n=arg1;
+ top=base+0x2000;
+ while(--arg1>=0) {
+ s=(u8*)paths[arg1];
+ if(arg1<2 || arg1%2) {
+ top-=strlen((char*)s)+1;
+ strcpy((char*)top,(char*)s);
+ paths[arg1]=(s32)(top-base);
+ } else {
+ top-=fn_80220720(s)*4+1;
+ fn_8034D3B0((s8*)top,(s8*)s);
+ paths[arg1]=(s32)(top-base);
+ }
+ }
+ dst=(s32*)(base+((u32)(top-base)&~3))-(n+1);
+ for(j=0;j<(u32)n+1;j++) dst[j]=paths[j];
+ dst[-1]=n;
+ M2C_FIELD(base,s32*,8)=(s32)((u8*)dst-4-base);
+ }
+ return 1;
+}
+
 #pragma pop
 
 #pragma pop
@@ -5922,7 +5962,7 @@ s32 fn_80354340(s32 arg0) {
     s32 enabled, previous, effective;
     s32 state;
     void *thread=(void*)arg0;
-    void *next, *prev, *queue, *owner, *mutex, *head;
+    void *next, *prev, *queue, *owner, *mutex, *head, *tail;
     enabled=OSDisableInterrupts();
     previous=M2C_FIELD(thread,s32*,0x2CC);
     M2C_FIELD(thread,s32*,0x2CC)=previous+1;
@@ -5944,15 +5984,15 @@ s32 fn_80354340(s32 arg0) {
             else M2C_FIELD(prev,void**,0x2E0)=next;
             M2C_FIELD(thread,s32*,0x2D0)=32;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            prev=M2C_FIELD(queue,void**,4);
-            if(!prev) M2C_FIELD(queue,void**,0)=thread;
-            else M2C_FIELD(prev,void**,0x2E0)=thread;
-            M2C_FIELD(thread,void**,0x2E4)=prev;
+            tail=M2C_FIELD(queue,void**,4);
+            if(!tail) M2C_FIELD(queue,void**,0)=thread;
+            else M2C_FIELD(tail,void**,0x2E0)=thread;
+            M2C_FIELD(thread,void**,0x2E4)=tail;
             M2C_FIELD(thread,void**,0x2E0)=0;
             M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,4)=thread;
-            mutex=M2C_FIELD(thread,void**,0x2F0);
-            if(mutex) {
-                owner=M2C_FIELD(mutex,void**,8);
+            owner=M2C_FIELD(thread,void**,0x2F0);
+            if(owner) {
+                owner=M2C_FIELD(owner,void**,8);
                 do {
                     if(M2C_FIELD(owner,s32*,0x2CC)>0) break;
                     effective=M2C_FIELD(owner,s32*,0x2D4);
