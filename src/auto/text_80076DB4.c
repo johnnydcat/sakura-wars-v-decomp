@@ -1,5 +1,14 @@
 /* Functions from 0x80076DB4 to 0x80078960, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ObjBits {
+    u32 unk0;
+    u32 flag31 : 1;
+    u32 pad1 : 15;
+    u32 flag15 : 1;
+    u32 flag14 : 1;
+    u32 flag13 : 1;
+    u32 pad2 : 13;
+} ObjBits;
 extern u8 *lbl_8056FE00;
 static inline u32 Swap32_8007823C(u32 x) {
 return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
@@ -57,6 +66,63 @@ void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     fn_8007711C(arg0, arg3);
     return arg0;
 }
+
+#pragma switch_tables off
+void fn_80076E60(void *arg0) {
+f32 fn_800773EC(); f32 fn_8007738C(); f32 fn_80077330(void *); f32 fn_800772DC(void *);
+extern const f32 lbl_80571890;
+extern f32 lbl_80571894;
+s32 flags, mode;
+f32 value;
+flags=M2C_FIELD(arg0,s32*,4);
+if(!(flags&0x8000) && !(flags&0x4000)) {
+mode=M2C_FIELD(arg0,s32*,0x34);
+if(mode==3 || mode==0) {
+value=M2C_FIELD(arg0,f32*,0x38)-fn_800773EC(arg0);
+M2C_FIELD(arg0,f32*,0x38)=value;
+if(value<lbl_80571890) {
+M2C_FIELD(arg0,f32*,0x3C)=lbl_80571894;
+M2C_FIELD(arg0,u32*,4)|=0x8000;
+}
+}
+}
+if(M2C_FIELD(arg0,u32*,4)&0x8000) {
+switch(M2C_FIELD(arg0,s32*,0x34)) {
+case 3: case 0:
+M2C_FIELD(arg0,f32*,0x3C)+=fn_800773EC(arg0);
+if(M2C_FIELD(arg0,f32*,0x3C)>=fn_80077330(arg0)) {
+M2C_FIELD(arg0,f32*,0x38)=fn_8007738C(arg0);
+M2C_FIELD(arg0,f32*,0x3C)=lbl_80571890;
+M2C_FIELD(arg0,s32*,0x34)=3;
+M2C_FIELD(arg0,u32*,4)&=~0x8000;
+}
+break;
+case 1:
+M2C_FIELD(arg0,f32*,0x3C)+=fn_800773EC(arg0);
+if(M2C_FIELD(arg0,f32*,0x3C)>=fn_80077330(arg0)) M2C_FIELD(arg0,f32*,0x3C)=lbl_80571890;
+if(M2C_FIELD(arg0,f32*,0x3C)>=fn_800772DC(arg0)) {
+M2C_FIELD(arg0,f32*,0x38)=lbl_80571890;
+M2C_FIELD(arg0,f32*,0x3C)=fn_800772DC(arg0);
+M2C_FIELD(arg0,s32*,0x34)=4;
+M2C_FIELD(arg0,u32*,4)&=~0x8000;
+}
+break;
+case 2:
+M2C_FIELD(arg0,f32*,0x3C)+=fn_800773EC(arg0);
+if(M2C_FIELD(arg0,f32*,0x3C)>=fn_80077330(arg0)) {
+M2C_FIELD(arg0,f32*,0x3C)=lbl_80571890;
+M2C_FIELD(arg0,s32*,0x34)=5;
+M2C_FIELD(arg0,u32*,4)&=~0x8000;
+}
+break;
+default:
+M2C_FIELD(arg0,u32*,4)&=~0x8000;
+}
+}
+flags=M2C_FIELD(arg0,s32*,4);
+if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,u32*,4)|=0x2000;
+}
+#pragma switch_tables reset
 
 s32 fn_80077060(void *arg0) {
     extern s32 lbl_8056FDF0;
@@ -181,15 +247,7 @@ void *fn_80077424(void *arg0, s32 arg1) {
     return arg0;
 }
 
-typedef struct ObjBits {
-    u32 unk0;
-    u32 flag31 : 1;
-    u32 pad1 : 15;
-    u32 flag15 : 1;
-    u32 flag14 : 1;
-    u32 flag13 : 1;
-    u32 pad2 : 13;
-} ObjBits;
+
 
 
 #pragma use_lmw_stmw on
