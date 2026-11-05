@@ -1018,7 +1018,7 @@ void fn_80306230(u32 intType) {
     } else if (intType & 1) {
         s32 cancelled;
         lbl_805704B8 = 0;
-        if (lbl_805704B0 != 0) {
+        if (*(volatile s32 *)&lbl_805704B0 != 0) {
             u8 *block = (u8 *)lbl_80570530;
             void (*cb)(s32, void *);
             lbl_805704B4 = 0;
@@ -1785,18 +1785,20 @@ void fn_803095D0(u32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    u8 *buf;
     u32 count;
 
     if (arg0 == 0x80) {
-        if (fn_803473A0(&work->file[0], (lbl_8057053C + 1) * 0x80, 0, fn_803094D0, work->block) != 0) {
+        if (fn_803473A0((u8 *) work, (lbl_8057053C + 1) * 0x80, 0, fn_803094D0, work->block) != 0) {
             count = lbl_8057053C + 1;
             if ((u32) -1 == count * 0x80) {
                 if (lbl_8057053C == 0) {
-                    (&work->bufs[0])->index = count % 7;
+                    buf = work->bufs[0].pad_00;
+                    M2C_FIELD(buf, u32 *, 0x18) = count % 7;
                 }
-                DCFlushRange(&work->bufs[0], 0x80);
-                if (fn_80347320(&work->file[0], &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
-                    if (fn_80348000(&work->file[0], fn_80309440, work->block) != 0) {
+                DCFlushRange(work->bufs[0].pad_00, 0x80);
+                if (fn_80347320((u8 *) work, work->bufs[0].pad_00, 0x80, fn_80309470, work->block) != 0) {
+                    if (fn_80348000((u8 *) work, fn_80309440, work->block) != 0) {
                         cb = lbl_80570540[0];
                         if (cb != NULL) {
                             cb(2, 0);
@@ -2268,6 +2270,7 @@ s32 fn_8030A4D0(void) {
 
 #pragma push
 #pragma scheduling off
+#pragma peephole off
 s32 EXISelect(s32 chan, s32 dev, s32 freq) {
     extern u8 Ecb_804E6320[];
     s32 OSDisableInterrupts();
@@ -3667,7 +3670,9 @@ M2C_FIELD(__cpReg,u16 *,2)=value;
 if(((M2C_FIELD(gx,u32 *,8)>>2)&1) && (M2C_FIELD(gx,u32 *,0xC)&1)) {
 void *data=__GXData;
 lbl_805705EC++;
-value=(M2C_FIELD(gx,u32 *,8)&~4)|8;
+value=M2C_FIELD(gx,u32 *,8);
+value &= ~4;
+value |= 8;
 M2C_FIELD(gx,u32 *,8)=value;
 M2C_FIELD(__cpReg,u16 *,2)=value;
 value=(M2C_FIELD(data,u32 *,0x10)|1)&~2;
@@ -4065,8 +4070,8 @@ u32 check;
 s64 start;
 if(M2C_FIELD(__GXData,u8*,0x5FA) && fn_80312050()){
 {
-volatile u16 *mem=__memReg;
 u32 hi,lo,prev;
+volatile u16 *mem=__memReg;
 hi=mem[0x27];
 do{prev=hi;lo=mem[0x28];hi=mem[0x27];}while(hi!=prev);
 last=((u32)hi<<16)|lo;
@@ -4075,8 +4080,8 @@ do{
 start=OSGetTime();
 while((s64)OSGetTime()-start<=8){}
 {
-volatile u16 *mem=__memReg;
 u32 hi,lo,prev;
+volatile u16 *mem=__memReg;
 hi=mem[0x27];
 do{prev=hi;lo=mem[0x28];hi=mem[0x27];}while(hi!=prev);
 now=((u32)hi<<16)|lo;
@@ -4399,21 +4404,36 @@ u16 height, xfb;
 u32 mode;
 u16 dx = x * 2, dy = y * 2;
 if(src != dst) {
-u32 w0 = ((u32*)src)[0];
-u32 w1 = ((u32*)src)[1];
-u32 w2 = ((u32*)src)[2];
-u32 w3 = ((u32*)src)[3];
-u32 w4 = ((u32*)src)[4];
-u32 w5 = ((u32*)src)[5];
-u32 w6 = ((u32*)src)[6];
-u32 w7 = ((u32*)src)[7];
-u32 w8 = ((u32*)src)[8];
-u32 w9 = ((u32*)src)[9];
-u32 w10 = ((u32*)src)[10];
-u32 w11 = ((u32*)src)[11];
-u32 w12 = ((u32*)src)[12];
-u32 w13 = ((u32*)src)[13];
-u32 w14 = ((u32*)src)[14];
+u32 w14;
+u32 w13;
+u32 w12;
+u32 w11;
+u32 w10;
+u32 w9;
+u32 w8;
+u32 w7;
+u32 w6;
+u32 w5;
+u32 w4;
+u32 w3;
+u32 w2;
+u32 w1;
+u32 w0;
+w0 = ((u32*)src)[0];
+w1 = ((u32*)src)[1];
+w2 = ((u32*)src)[2];
+w3 = ((u32*)src)[3];
+w4 = ((u32*)src)[4];
+w5 = ((u32*)src)[5];
+w6 = ((u32*)src)[6];
+w7 = ((u32*)src)[7];
+w8 = ((u32*)src)[8];
+w9 = ((u32*)src)[9];
+w10 = ((u32*)src)[10];
+w11 = ((u32*)src)[11];
+w12 = ((u32*)src)[12];
+w13 = ((u32*)src)[13];
+w14 = ((u32*)src)[14];
 ((u32*)dst)[0] = w0;
 ((u32*)dst)[1] = w1;
 ((u32*)dst)[2] = w2;
