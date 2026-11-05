@@ -5379,12 +5379,12 @@ u16 fn_800B97C4(void *arg0, u16 *arg1) {
 }
 
 void fn_800B9C4C(void *arg0) {
-    M2C_UNK fn_800BB714(void *, s32, s32, s32, s32);
+    f32 fn_800BB714(void *, u8 *, s8, s32, s32);
     s32 *temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, s32 **, 0x18);
     if (temp_r4 != NULL) {
-        fn_800BB714(arg0, *temp_r4, 0, 0, 0);
+        fn_800BB714(arg0, (u8 *) *temp_r4, 0, 0, 0);
         M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x18), s16 *, 0xE) = 0;
         M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x18), s16 *, 0x10) = 0;
         M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x18), s16 *, 0x12) = 0;
