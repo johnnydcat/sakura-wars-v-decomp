@@ -4103,6 +4103,35 @@ f32 fn_8039AE80(u32 arg0) {
     return (f32) arg0;
 }
 
+void fn_8039AFEC(u8 *arg0, s32 arg1) {
+    void fn_80382D68(s32, s32);
+    void fn_8039AEA4(void *, u8 *, s32, s64, s32);
+    s32 fn_8039B1D0(s32 *);
+    u8 *fn_8039B1D8(u8 *);
+    u32 a;
+    u32 b;
+    u8 *p;
+    u32 *q;
+    u32 c;
+
+    if (!(M2C_FIELD(arg0, u16 *, 0xC) & 0x100)) {
+        a = M2C_FIELD(arg0, u32 *, 4);
+        b = M2C_FIELD(arg0, u32 *, 8);
+        p = (u8 *) (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + (u32) arg0
+                    + ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))));
+        if (p != NULL && fn_8039B1D0((s32 *) p) == 0x504F4630) {
+            q = (u32 *) fn_8039B1D8(p);
+            c = *q;
+            fn_8039AEA4(arg0, (u8 *) (q + 1), ((c >> 24) | ((c >> 8) & 0xFF00) | ((c << 24) | ((c << 8) & 0xFF0000))) - 4, 0, arg1);
+            M2C_FIELD(arg0, u16 *, 0xC) |= 0x100;
+        } else {
+            fn_80382D68(2, 0x1D);
+        }
+    } else {
+        fn_80382D68(1, 0x1E);
+    }
+}
+
 #pragma use_lmw_stmw on
 void fn_8039B0F0(void *arg0, s64 arg1, s32 arg2) {
     void fn_80382D68(s32, s32);
