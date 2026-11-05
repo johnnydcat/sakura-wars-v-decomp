@@ -1206,7 +1206,7 @@ void fn_80305240(u32 arg0) {
     void fn_80309DF0(s32, void (*)(s32,s32));
     void fn_80304B20(void);
     void fn_80305420(u32);
-    void fn_80305500(void);
+    void fn_80305500(u32);
     M2C_UNK DVDLowRequestError(void (*)(void));
     M2C_UNK fn_8030B5C0(s32,s32,void *);
     extern volatile u32 lbl_805704A0;
@@ -1678,7 +1678,7 @@ void fn_80306BF0(u32 arg0) {
  extern u32 lbl_80570534;
  s32 level0=OSDisableInterrupts();
  if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
- else M2C_FIELD(__ErrorInfo+(lbl_805704A0-1)*0x14,u32*,0x28)=arg0;
+ else {u8 *info=__ErrorInfo; s32 index=lbl_805704A0; M2C_FIELD((index-1)*0x14+info,u32*,0x28)=arg0;}
  OSRestoreInterrupts(level0);
  if(arg0==0x10) {fn_80309DF0(0x1234568,(void (*)(s32,s32))fn_80304B20);return;}
  if(arg0==0x20) {fn_80309DF0(0x1234569,(void (*)(s32,s32))fn_80304B20);return;}
@@ -1689,13 +1689,12 @@ void fn_80306BF0(u32 arg0) {
  int cancelled;
  lbl_805704B8=0;
  if (*(volatile s32 *)&lbl_805704B0 != 0) {
- void *def;
+ 
  void *block=(void *)lbl_80570530;
  void (*cb)(s32,void *);
  lbl_805704B4=0;
  lbl_805704B0=0;
- def=&lbl_804E5D20[0];
- lbl_80570530=(s32)def;
+ lbl_80570530=(s32)lbl_804E5D20;
  M2C_FIELD(block,s32*,0xC)=10;
  cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
  if(cb) cb(-3,block);
@@ -7225,9 +7224,10 @@ void fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s
  }else w[0]=__rlwimi(w[0],4,5,24,26);
  fmt=format&15;
  w[2]=__rlwimi(w[2],width-1,0,22,31);
+ w[5]=format;
  w[2]=__rlwimi(w[2],height-1,10,12,21);
  w[2]=__rlwimi(w[2],fmt,20,8,11);
- w[5]=format;
+
  w[3]=__rlwimi(w[3],(u32)image,27,8,31);
 
  switch(fmt){
@@ -8174,11 +8174,11 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
         temp_r3 = fn_802158B4(lbl_80575488 * var_f4);
         a=__rlwimi(0,temp_r3,0,8,31);
         a=__rlwimi(a,0xEF,24,0,7);
-        ((volatile GXWritePipe*)0xCC008000)->byte=0x61;((volatile GXWritePipe*)0xCC008000)->word=a;
+        GXWriteFogReg(a);
         b=__rlwimi(0,var_r28+1,0,27,31);
         b=__rlwimi(b,0xF0,24,0,7);
         sp8=var_f31;
-        ((volatile GXWritePipe*)0xCC008000)->byte=0x61;((volatile GXWritePipe*)0xCC008000)->word=b;
+        GXWriteFogReg(b);
     }
     color=*arg1;
     bitsA=*(u32*)&spC; bitsC=*(u32*)&sp8;
@@ -8194,9 +8194,9 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
     b=__rlwimi(b,0xF1,24,0,7);
     c=__rlwimi(0,color,24,8,31);
     c=__rlwimi(c,0xF2,24,0,7);
-    ((volatile GXWritePipe*)0xCC008000)->byte=0x61;((volatile GXWritePipe*)0xCC008000)->word=a;
-    ((volatile GXWritePipe*)0xCC008000)->byte=0x61;((volatile GXWritePipe*)0xCC008000)->word=b;
-    ((volatile GXWritePipe*)0xCC008000)->byte=0x61;((volatile GXWritePipe*)0xCC008000)->word=c;
+    GXWriteFogReg(a);
+    GXWriteFogReg(b);
+    GXWriteFogReg(c);
     M2C_FIELD(__GXData,u16*,2)=0;
 }
 
