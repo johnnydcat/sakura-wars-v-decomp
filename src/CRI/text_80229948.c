@@ -7,7 +7,10 @@ static inline u8 *CriFindFrameSlot(void *obj, void *frame) {
 }
 typedef struct CriConfig80 { s32 words[20]; } CriConfig80;
 extern CriConfig80 lbl_80413728, lbl_80413778, lbl_804137C8;
+#pragma push
+#pragma sdata_threshold 0
 extern s32 lbl_8046E67C;
+#pragma pop
 extern s32 lbl_8046E680[];
 extern s32 lbl_804124B0[];
 static inline s32 CriFloorCoefficient(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
@@ -14412,10 +14415,10 @@ s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr,ptr2,ptr3;
 u32 y,x;
 void *table;
 s32 stride0,stride1;
-s32 off0,off1;
+s32 off1,off0;
 void *sub;
 void (*f)(void *,s32); void (*g)(void *,s32);
-s32 dy,dx;
+s32 dx,dy;
 sub=(u8 *)arg0+0xA4C;
 y=M2C_FIELD(arg4,u32 *,0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
@@ -14437,18 +14440,18 @@ dy=x&1; dy &= mode;
 ptr=M2C_FIELD(arg3,s32 *,0)+off0;
 M2C_FIELD(sub,s32 *,0x24)=ptr;
 M2C_FIELD(sub,s32 *,0x28)=ptr+(stride0+dx);
-f(sub,M2C_FIELD(sub,s32 *,0x24));
+f(sub,ptr);
 M2C_FIELD(sub,s32 *,0x18)=arg1+0x40;
 ptr2=M2C_FIELD(arg3,s32 *,4)+off0;
 M2C_FIELD(sub,s32 *,0x24)=ptr2;
 M2C_FIELD(sub,s32 *,0x28)=ptr2+(stride0+dx);
-f(sub,M2C_FIELD(sub,s32 *,0x24));
+f(sub,ptr2);
 M2C_FIELD(sub,s32 *,0x18)=arg1+0x80;
 M2C_FIELD(sub,s32 *,0x20)=stride1;
 ptr3=M2C_FIELD(arg3,s32 *,8)+off1;
 M2C_FIELD(sub,s32 *,0x24)=ptr3;
 M2C_FIELD(sub,s32 *,0x28)=ptr3+(stride1+dy);
-g(sub,M2C_FIELD(sub,s32 *,0x24));
+g(sub,ptr3);
 }
 #pragma use_lmw_stmw reset
 
