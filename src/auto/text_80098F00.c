@@ -29,6 +29,7 @@ static inline s32 Variant_GetInt(const Variant *v) {
 }
 
 extern s32 lbl_8056FC10;
+extern u8 lbl_8056ED60[8];
 
 static inline u32 Swap32(u32 v) {
     return ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
