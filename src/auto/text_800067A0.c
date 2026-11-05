@@ -1694,6 +1694,7 @@ void fn_8000B440(void *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
+#pragma dont_inline reset
 #pragma always_inline on
 static inline void InitMainRanges(s32 *p) {
 s32 fn_8000F660(s32); s32 fn_8000F60C(s32);
