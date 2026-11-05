@@ -11980,6 +11980,7 @@ void fn_80107F04(void *arg0,s32 arg1) {
  void *actor;
  s32 count;
  s32 i;
+ u8 *state;
  if(arg1==44) {
 if(fn_8019F2E8(lbl_8056FFBC+100,2001,0)) fn_801B4074(M2C_FIELD(arg0,s32*,0x4C),22,10,1);
 if(fn_8019F2E8(lbl_8056FFBC+100,2002,0)) fn_801B4074(M2C_FIELD(arg0,s32*,0x4C),22,20,1);
@@ -11988,8 +11989,9 @@ if(fn_8019F2E8(lbl_8056FFBC+100,2006,0)) fn_801B4074(M2C_FIELD(arg0,s32*,0x4C),2
 if(fn_8019F2E8(lbl_8056FFBC+100,2007,0)) fn_801B4074(M2C_FIELD(arg0,s32*,0x4C),22,50,1);
 if(fn_8019F2E8(lbl_8056FFBC+100,2008,0)) fn_801B4074(M2C_FIELD(arg0,s32*,0x4C),22,60,1);
 if(fn_8019F2E8(lbl_8056FFBC+100,2009,0)) fn_801B4074(M2C_FIELD(arg0,s32*,0x4C),22,70,1);
-list=(void**)(lbl_8056FFBC+0xBB4);
- count=M2C_FIELD(lbl_8056FFBC,s32*,0xBB0);
+state=(u8*)lbl_8056FFBC;
+ count=M2C_FIELD(state,s32*,0xBB0);
+ list=(void**)(state+0xBB4);
  obj=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x88):0;
  if(obj) {
  fn_801AF97C(obj,0);
