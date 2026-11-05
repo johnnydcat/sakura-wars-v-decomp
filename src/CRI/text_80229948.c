@@ -13921,6 +13921,8 @@ ret0:
     return 0;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
  void fn_802776D0(s64,s32,s32,s32,void *);
  void fn_802778A8(void *,void *);
@@ -13954,6 +13956,7 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
  M2C_FIELD(sub,CriState24*,0x1C)=M2C_FIELD(sub,CriState24*,0x6C);
  }
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma push
