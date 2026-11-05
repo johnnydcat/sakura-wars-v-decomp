@@ -28,6 +28,12 @@ struct VStream : VStreamBase {
     virtual s32 slot24(void *);
     virtual s32 slot28(void *, s32);
     virtual void slot2C(void *);
+    u8 pad14[0x40];
+    s32 state;
+    u8 pad58[0x24];
+    s32 handle;
+    u8 frame[0xD4];
+    void *buffer;
 };
 extern "C" {
 M2C_UNK fn_80379EB8(const char *, ...);
