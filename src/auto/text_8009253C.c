@@ -12,6 +12,14 @@ typedef struct Value80093760 {
     union { s32 i; f32 f; } value;
     s32 type;
 } Value80093760;
+void fn_8037D0E8(void *, s32);
+static inline void ReleaseValue80093760(Value80093760 *value) {
+    void *obj;
+    if (value != NULL) {
+        obj = value->obj;
+        if (obj && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0);
+    }
+}
 
 #pragma cplusplus on
 struct VObj80092720 {
@@ -343,32 +351,69 @@ void *fn_80092E20(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_80092E80(s32 arg0,s32 *arg1) {
+void *fn_8037EDD0(void *,const void *,u32);
+void *fn_8037EEDC(void *,s32,u32);
+f64 fn_8022458C(f32,f32);
+extern const f32 lbl_80571A78,lbl_80571A7C;
+u8 *dst=(u8*)arg0;
+u8 *src=(u8*)arg1;
+s32 channel,i;
+f32 exponent,gain,value;
+u8 *table;
+fn_8037EDD0(dst+0x14,src,0x20);
+switch(*(s32*)src) {
+case 1:
+for(channel=0;channel<3;channel++,dst+=256,src+=4) {
+exponent=M2C_FIELD(src,f32*,4);
+gain=M2C_FIELD(src,f32*,16);
+for(i=0;i<256;i++) {
+value=lbl_80571A78*((f32)fn_8022458C((f32)i/lbl_80571A78,exponent)*gain);
+if(value>lbl_80571A78) value=lbl_80571A78;
+if(value<lbl_80571A7C) value=lbl_80571A7C;
+dst[i+0x34]=(u8)(s32)value;
+}
+} break;
+case 2:
+for(channel=0;channel<3;channel++,dst+=256) {
+for(i=0;i<256;i++) dst[i+0x34]=255-i;
+} break;
+case 4:
+table=dst+0x34;
+for(channel=0;channel<3;channel++,table+=256,dst+=4) {
+fn_8037EEDC(table,(u8)(s32)M2C_FIELD(dst,f32*,0x18),256);
+}
+break;
+}
+}
+
 void fn_80093760(void *arg0,void *arg1) {
-void *fn_803AF448(void *);
+Event80093760 *fn_803AF448(void *);
 void fn_8037D0E8(void *,s32);
 void *fn_803ACD98(void *,s8 *,s32,s32);
 s32 strlen(const char *);
 extern s8 lbl_8056F430[8];
 Value80093760 a,b;
-void *root,*node,*obj;
+Event80093760 *root,*node;
+void *obj;
 s8 *str;
 s32 len,i;
 root=fn_803AF448(arg1);
-M2C_FIELD(root,s32 *,4)=1;M2C_FIELD(root,s32 *,16)=2;
+root->unk4=1;root->unk10=2;
 str=lbl_8056F430;
 obj=M2C_FIELD(root,void **,8);
 if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);
 if(str && *str) {
 len=strlen((char *)str);
 if(!str || len<=0) obj=NULL;
-else obj=fn_803ACD98((u8 *)root+8,str,len,0);
+else obj=fn_803ACD98(&root->str,str,len,0);
 M2C_FIELD(root,void **,8)=obj;
 } else M2C_FIELD(root,void **,8)=NULL;
 node=fn_803AF448(root);
 a.value.i=M2C_FIELD(arg0,s32 *,0x14);a.obj=NULL;a.type=0;
-M2C_FIELD(node,s32 *,4)=0;
-M2C_FIELD(node,s32 *,16)=a.type;
-M2C_FIELD(node,s32 *,12)=a.value.i;
+node->unk4=0;
+node->unk10=a.type;
+node->unkC=a.value.i;
 obj=M2C_FIELD(node,void **,8);
 if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);
 obj=a.obj;
@@ -378,9 +423,9 @@ if(&a.obj!=NULL) {obj=a.obj;if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(o
 for(i=0;i<7;i++) {
 node=fn_803AF448(root);
 b.value.f=M2C_FIELD(arg0,f32 *,0x18);b.type=1;b.obj=NULL;
-M2C_FIELD(node,s32 *,4)=0;
-M2C_FIELD(node,s32 *,16)=b.type;
-M2C_FIELD(node,s32 *,12)=b.value.i;
+node->unk4=0;
+node->unk10=b.type;
+node->unkC=b.value.i;
 obj=M2C_FIELD(node,void **,8);
 if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0);
 obj=b.obj;
