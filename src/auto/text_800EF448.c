@@ -14200,6 +14200,60 @@ void fn_80116A04(void) {
     fn_80192CA0();
 }
 
+void fn_80116A08(void *arg0) {
+    M2C_UNK fn_803ABC68(void *);
+    s32 fn_801B4334(s32, s32);
+    M2C_UNK fn_8039E270(void *, void *);
+    M2C_UNK fn_801B2D98(s32, s32, s32);
+    extern void *lbl_8056FFC8;
+    extern const f32 lbl_80572850;
+    extern const f32 lbl_80572874;
+    void *p;
+    void *obj;
+    void *node;
+    f32 v;
+    f32 cur;
+
+    fn_803ABC68(arg0);
+    p = (void *) fn_801B4334(M2C_FIELD(arg0, s32 *, 0x4C), 4);
+    if (M2C_FIELD(arg0, s32 *, 0x78) == 0 && p != NULL
+        && M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x184) != NULL) {
+        fn_8039E270((u8 *) p + 0x114, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x184));
+        M2C_FIELD(p, s32 *, 0xE8) |= 2;
+        M2C_FIELD(arg0, s32 *, 0x78) = 1;
+    }
+    if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+        v = lbl_80572850;
+    } else {
+        v = M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+    }
+    cur = M2C_FIELD(arg0, f32 *, 0x74) + v;
+    M2C_FIELD(arg0, f32 *, 0x74) = cur;
+    if (M2C_FIELD(arg0, s32 *, 0x7C) == 0 && cur > lbl_80572874) {
+        obj = M2C_FIELD(arg0, void **, 0x4C);
+        node = M2C_FIELD(obj, void **, 0x46C);
+        switch (M2C_FIELD(obj, s32 *, 0x94)) {
+        case 0xFB1:
+            fn_801B2D98((s32) node, 0x49, 1);
+            fn_801B2D98((s32) node, 0x51, 0);
+            break;
+        case 0xFB2:
+            fn_801B2D98((s32) node, 0x4A, 1);
+            fn_801B2D98((s32) node, 0x52, 0);
+            break;
+        case 0xFB3:
+            fn_801B2D98((s32) node, 0x4B, 1);
+            fn_801B2D98((s32) node, 0x53, 0);
+            break;
+        case 0xFB4:
+            fn_801B2D98((s32) node, 0x4C, 1);
+            fn_801B2D98((s32) node, 0x54, 0);
+            break;
+        }
+        M2C_FIELD(arg0, s32 *, 0x7C) = 1;
+    }
+}
+
 #pragma dont_inline on
 M2C_UNK fn_80116B9C(void *arg0, s32 arg1) {
     M2C_UNK fn_80174E6C(void *, s32);
