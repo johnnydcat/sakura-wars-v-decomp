@@ -73,6 +73,7 @@ M2C_UNK fn_801978CC();
 M2C_UNK fn_8018CEA4();
 
 #pragma cplusplus on
+struct V4 { s32 pad; virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03(s32, s32) = 0; };
 struct ActorVt {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
