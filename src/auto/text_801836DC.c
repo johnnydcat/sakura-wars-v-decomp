@@ -11175,6 +11175,8 @@ void fn_801C1F98(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
 }
 
+
+
 void fn_801C20F4(void *arg0) {
     extern void *lbl_8056FFBC;
     M2C_UNK fn_801AFA4C(void *);
