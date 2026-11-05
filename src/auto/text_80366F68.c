@@ -5808,14 +5808,13 @@ u32 raw;
 sprintf(buf,lbl_803D9FB8+2,0);
 fn_80379BA0((s32)(buf+strlen((s32)buf)-9));
 raw=*arg0;
-fn_80376478(buf,((raw>>8)&0xFF00)|(raw>>24)|(((raw<<8)&0xFF0000)|(raw<<24)));
+fn_80376478(buf,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
 fn_80379BA0((s32)buf);
 __builtin_va_info(&ap);
 fn_8021AC84(buf,fmt,ap);
 fn_80379BA0((s32)buf);
 fn_80379BA0((s32)lbl_803D9FB8);
 }
-
 M2C_UNK fn_803766E8(void *arg0, void *arg1, s32 arg2) {
     u32 v;
     u8 c;
@@ -5928,6 +5927,31 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
     dy = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
     dz = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 8);
     return dx * dx + dy * dy + dz * dz;
+}
+
+f32 fn_80377790(void *a,void *b,f32 *arg2) {
+ f32 *arg0=(f32*)a,*arg1=(f32*)b;
+ M2C_UNK fn_803A1100(f32 *,f32 *);
+ f32 fn_803A10FC(f32 *,f32 *);
+ extern const f32 lbl_805757B4,lbl_805757B0,lbl_805757C4;
+ f32 delta[4],dir[4];
+ f32 len,dot,result;
+ delta[0]=arg0[0]-arg1[0];
+ delta[1]=arg0[1]-arg1[1];
+ delta[2]=arg0[2]-arg1[2];
+ delta[3]=lbl_805757B4;
+ len=delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
+ fn_803A1100(dir,arg1+4);
+ dot=fn_803A10FC(delta,dir);
+ result=len-dot*dot;
+ if(result>lbl_805757C4) result=fn_8039DF20(result);
+ else result=lbl_805757B0;
+ if(!arg2) return result;
+ arg2[0]=dir[0]*dot+arg1[0];
+ arg2[1]=dir[1]*dot+arg1[1];
+ arg2[2]=dir[2]*dot+arg1[2];
+ arg2[3]=lbl_805757B4;
+ return result;
 }
 
 void fn_8037860C(s32 arg0, s32 arg1) {
