@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Texture05B4 { u32 unk0; u16 width, height; u8 pad8[0x24]; void *data; u8 pad30[0x1A]; u16 format; } Texture05B4;
 void fn_8039EF84(s32, s32, f32, f32);
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
 typedef struct { f32 x, y, z; } Vec8039318C;
@@ -2202,6 +2203,30 @@ s32 fn_80390434(void *arg0, void *const *arg1, void *const *arg2, f32 farg0) {
     fn_8038DE88(M2C_FIELD(arg0, s32 *, 4), arg1, arg2, result, farg0);
     return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_803904C0(void *arg0,void *const *arg1,void *const *arg2,void *const *arg3,f32 farg0,f32 farg1,f32 farg2) {
+extern s32 lbl_80570BB0;
+s32 buf,count,first,second,other,idx1,idx2,size;
+void *a,*b,*c;
+a=*arg1;b=*arg2;c=*arg3;
+count=M2C_FIELD(a,s16*,4);
+buf=lbl_80570BB0;
+size=count*2+63;
+idx1=buf+(0x4000-((size*2)&~127))*4;
+idx2=idx1+((size*4)&~255);
+if((u32)count>(u32)(0x4000-((size*2)&~127))/96)buf=(s32)__alloca(count*96);
+other=buf+count*48;
+first=fn_8038E7DC(a,b);second=fn_8038E7DC(a,c);
+fn_8038E6EC(idx1,M2C_FIELD(a,s32*,8),count,M2C_FIELD(b,s32*,16),first);
+fn_8038E6EC(idx2,M2C_FIELD(a,s32*,8),count,M2C_FIELD(c,s32*,16),second);
+fn_8038E594(M2C_FIELD(arg0,s32*,8),idx1,idx2,count);
+fn_8038DE88(buf,arg1,arg2,first,farg0);
+fn_8038DE88(other,arg1,arg3,second,farg1);
+fn_8038E078(M2C_FIELD(arg0,s32*,4),buf,other,count,farg2);
+return 1;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_80390640(void *arg0, void *const *arg1, const void *arg2) {
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
@@ -9736,6 +9761,10 @@ f32 fn_803A58AC(s32 arg0) {
 M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
     extern const f32 lbl_80575C38;
+    f32 c0;
+    f32 c1;
+    f32 c2;
+    f32 c3;
     u32 x, t[16], *p;
     s32 i;
     f32 scale;
@@ -9755,12 +9784,16 @@ M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 0x14) = *(f32 *) &t[1];
         M2C_FIELD(arg0, f32 *, 0x18) = *(f32 *) &t[2];
         fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
+        c0 = *(f32 *) &t[8];
+        c1 = *(f32 *) &t[9];
+        c2 = *(f32 *) &t[10];
+        c3 = *(f32 *) &t[11];
         scale = lbl_80575C38;
         M2C_FIELD(arg0, u32 *, 0x38) =
-            ((s32) (scale * *(f32 *) &t[8]) & 0xFF) |
-            (((s32) (scale * *(f32 *) &t[9]) & 0xFF) << 8) |
-            (((s32) (scale * *(f32 *) &t[10]) & 0xFF) << 16) |
-            (((s32) (scale * *(f32 *) &t[11]) & 0xFF) << 24);
+            ((s32) (scale * c0) & 0xFF) |
+            (((s32) (scale * c1) & 0xFF) << 8) |
+            (((s32) (scale * c2) & 0xFF) << 16) |
+            (((s32) (scale * c3) & 0xFF) << 24);
         fn_803A580C();
         fn_803A57F4((void *) arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
@@ -9960,8 +9993,8 @@ M2C_FIELD(arg0,f32*,4)=*(f32*)&t[1];
 M2C_FIELD(arg0,f32*,8)=*(f32*)&t[2];
 fn_803A5810(arg0+0x10);
 fn_803A5824((void*)arg0,fn_803A326C((void*)arg2));
-color.r=*(f32*)&t[4]; color.g=*(f32*)&t[5]; color.b=*(f32*)&t[6]; color.a=*(f32*)&t[7];
-M2C_FIELD(arg0,u32*,0x38)=((u8)(s32)(lbl_80575C38*color.r) | ((u8)(s32)(lbl_80575C38*color.g)<<8)) | (((u8)(s32)(lbl_80575C38*color.b)<<16) | ((s32)(lbl_80575C38*color.a)<<24));
+color.a=*(f32*)&t[7]; color.r=*(f32*)&t[4]; color.g=*(f32*)&t[5]; color.b=*(f32*)&t[6];
+M2C_FIELD(arg0,u32*,0x38)=((u8)(s32)(lbl_80575C38*color.r) | (((s32)(lbl_80575C38*color.g)<<8)&0xFF00)) | (((s32)(lbl_80575C38*color.a)<<24) | (((s32)(lbl_80575C38*color.b)&255)<<16));
 fn_803A580C(arg0);
 fn_803A57F4(arg0);
 M2C_FIELD(arg0,f32*,0x3C)=*(f32*)&t[8];
@@ -10579,6 +10612,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
     s32 fn_803A942C(s32 *, s32);
     s32 fn_803A9124(void *, s32);
+    u32 *p;
     s32 c;
     s32 a, b, d;
     u32 buf[24];
@@ -10590,13 +10624,14 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     a = M2C_FIELD(arg1, s32 *, 4);
     b = M2C_FIELD(arg1, s32 *, 8);
     d = M2C_FIELD(arg1, s32 *, 0xC);
+    p = buf;
     for (c = arg2; c > 0; c--) {
-        if (fn_803A922C(buf, &a, &b, &d) == 0) {
+        if (fn_803A922C(p, &a, &b, &d) == 0) {
             return 0;
         }
     }
     for (c = (M2C_FIELD(arg1, u16 *, 0) & 0xFFF) - arg2; c > 0; c--) {
-        if (fn_803A922C(buf, &a, &b, &d) == 0) {
+        if (fn_803A922C(p, &a, &b, &d) == 0) {
             return 0;
         }
         n = M2C_FIELD(arg0, s32 *, 0x10);
