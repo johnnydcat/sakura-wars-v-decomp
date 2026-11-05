@@ -4630,6 +4630,43 @@ s32 fn_80240154(s32 arg0) {
     return temp_r31;
 }
 
+#pragma global_optimizer off
+M2C_UNK fn_80240328(u8 *arg0) {
+void fn_80240C08(void);
+void fn_80240C0C(void);
+extern const char lbl_803CD608[920];
+s32 zero=0;
+fn_80240C08();
+if(arg0) {
+fn_80240C08();
+if(!arg0) fn_8023FBE8(lbl_803CD608+0x5F);
+else {
+if(M2C_FIELD(arg0,s32 *,0x28)) {
+fn_8022F2E8(M2C_FIELD(arg0,s32 *,0x28));
+arg0[2]=0;
+}
+if((s8)arg0[1]) {
+arg0[1]=zero;
+M2C_FIELD(arg0,s32 *,0x2C)=zero;
+fn_80240C08();
+if(!arg0) fn_8023FBE8(lbl_803CD608+0x88);
+else if((s8)arg0[1]==0) {
+M2C_FIELD(arg0,s32 *,0x1C)=zero;
+M2C_FIELD(arg0,s32 *,0x20)=zero;
+M2C_FIELD(arg0,s32 *,0x24)=zero;
+}
+fn_80240C0C();
+M2C_FIELD(arg0,s32 *,0x34)=0;
+}
+}
+fn_80240C0C();
+arg0[0]=0;
+memset(arg0,0,0x238);
+}
+fn_80240C0C();
+}
+#pragma global_optimizer reset
+
 void fn_80240420(void *arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
@@ -6133,7 +6170,7 @@ if (state->depth == 0) state->state = 1;
 ++state->depth;
 }
 state->report.fn = arg0;
-state->report.arg = arg1;
+(&state->report)->arg = arg1;
 if (state->callbacks[1].fn != NULL) {
 --state->depth;
 if (state->depth == 0) {
@@ -10043,6 +10080,9 @@ void fn_8026B0AC(void) {
 
 void fn_8026B0B0(void) {
 
+}
+
+void fn_8026B490(void) {
 }
 
 void fn_8026B920(void *arg0) {
