@@ -9393,7 +9393,7 @@ s32 fn_80103784(s32 arg0, s32 arg1) {
     return 0x20;
 }
 
-s32 fn_80103810(void *self, void *arg1, s32 arg2) {
+s32 fn_80103810(void *self, void *arg1, void *arg2) {
     M2C_UNK fn_80174E00();
     M2C_UNK fn_80175364();
     M2C_UNK fn_801C8D28();
@@ -9428,7 +9428,7 @@ s32 fn_80103810(void *self, void *arg1, s32 arg2) {
     fn_80174E00(&info, 0);
     count = M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x3B4);
     fn_8039EBFC(&cur, (u8 *) arg1 + 0xBC, 0x10);
-    fn_803A11D0((f32 *) ((u8 *) &cur + 0x10), (f32 *) &cur, arg2);
+    fn_803A11D0((f32 *) ((u8 *) &cur + 0x10), (f32 *) &cur, (s32) arg2);
     fn_801C8D28(arg1);
     M2C_FIELD(&cur, f32 *, 0x20) = M2C_FIELD(arg1, f32 *, 0x264);
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
@@ -9450,8 +9450,8 @@ s32 fn_80103810(void *self, void *arg1, s32 arg2) {
     fn_80175364(sp1C, 6);
     fn_801C8D28(arg1);
     fn_8037EDD0(&tmp, (u8 *) arg1 + 0x244, 0x24);
-    fn_803A11D0((f32 *) &tmp, (f32 *) &tmp, arg2);
-    fn_803A11D0((f32 *) ((u8 *) &tmp + 0x10), (f32 *) ((u8 *) &tmp + 0x10), arg2);
+    fn_803A11D0((f32 *) &tmp, (f32 *) &tmp, (s32) arg2);
+    fn_803A11D0((f32 *) ((u8 *) &tmp + 0x10), (f32 *) ((u8 *) &tmp + 0x10), (s32) arg2);
     M2C_FIELD(&info, s32 *, 0x00) = M2C_FIELD(&tmp, s32 *, 0x00);
     M2C_FIELD(&info, s32 *, 0x04) = M2C_FIELD(&tmp, s32 *, 0x04);
     M2C_FIELD(&info, s32 *, 0x08) = M2C_FIELD(&tmp, s32 *, 0x08);
@@ -10492,11 +10492,11 @@ void fn_801052E4(void *arg0, s32 arg1) {
  void fn_80186400(s32,f32,f32);
  extern s32 lbl_8056FF88;
  extern const f32 lbl_80572634,lbl_80572638,lbl_8057263C,lbl_80572640,lbl_80572644,lbl_80572648,lbl_8057264C,lbl_80572650;
- u8 idle;
+ s32 idle;
  fn_801BC2B8(arg0,arg1);
  switch(arg1) {
  case 16:
- if ((M2C_FIELD(arg0,u32*,0xA4)&0x01000000) && (idle=fn_801C113C(M2C_FIELD(lbl_8056FFBC,void**,0x68))==0)) {
+ if ((M2C_FIELD(arg0,u32*,0xA4)&0x01000000) && SelectionStateIs(M2C_FIELD(lbl_8056FFBC,void**,0x68),0)) {
  switch(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x68),s32*,0x94)) {
  case 1:
  M2C_FIELD(arg0,f32*,0xC4)+=lbl_8057263C;
