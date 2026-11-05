@@ -8,6 +8,10 @@ u8 *fn_80328CA0(void *);
 void fn_803252F0(void *, u32);
 void fn_8032A1C0(f32 *, void *, s32);
 
+static inline int EqualVec8032B2C0(const f32 *a, const f32 *b) {
+ return a[0] == b[0] && a[1] == b[1];
+}
+
 typedef struct Color8032B2C0 {
     u8 c[4];
 } Color8032B2C0;
@@ -139,19 +143,19 @@ extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  p=M2C_FIELD(arg0,void**,0x28);
  n=M2C_FIELD(p,u32*,0x50)>>28;
  flags=M2C_FIELD(p,u32*,0x4C);
- if(n < (flags>>28)) {
- if(n>=((flags>>20)&15)) return;
+ if(n >= (flags>>28) || n>=((flags>>20)&15)) return;
+ {
  fn_80328D20(p,(u8)(n+1));
  fn_80328FA0(M2C_FIELD(arg0,void**,0x28),n,arg1);
  p=M2C_FIELD(arg0,void**,0x28);
  fn_80328DB0(p,M2C_FIELD(p,u32*,0x50)>>28);
- color.c[0]=1; color.c[1]=4; color.c[2]=60; color.c[3]=0;
+ equal=0;
+ color.c[3]=0; color.c[0]=1; color.c[1]=4; color.c[2]=60;
  copy=color;
  dst=fn_80328CA0(M2C_FIELD(arg0,void**,0x28))+(u8)n*4;
  dst[0]=copy.c[0]; dst[1]=copy.c[1]; dst[2]=copy.c[2]; dst[3]=copy.c[3];
  fn_803252F0((u8*)arg0+0xE4,M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u32*,0x50)>>28);
  zero[0]=lbl_803D8498; zero[1]=lbl_803D8498;
- equal=0;
  if(M2C_FIELD(arg0,f32*,0x4C)==zero[0] && M2C_FIELD(arg0,f32*,0x50)==zero[1]) equal=1;
  if(equal && (M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u32*,0x50)>>28)==1) {
  fn_8032A1C0(size,M2C_FIELD(arg0,void**,0x28),0);
