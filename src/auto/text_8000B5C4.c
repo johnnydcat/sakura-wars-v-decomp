@@ -5798,7 +5798,7 @@ s32 fn_80017038(void *arg0) {
     s32 fn_800171F8(s32);
     s32 fn_8038144C(s32);
     M2C_UNK fn_8037CF68();
-    void fn_80010514(void *);
+    s32 fn_80010514(void *);
     void fn_8038296C(void);
     s32 fn_8038297C(void *);
     extern u8 lbl_8043B958[];
