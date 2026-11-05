@@ -1,6 +1,10 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+extern u8 lbl_804E9878[], lbl_804EC278[];
+extern u8 *lbl_80570690;
+extern s32 lbl_80570694;
+extern u32 lbl_80570698, lbl_8057069C;
 volatile u32 __IPCRegs[8] : 0xCD000000;
 extern u8 Scb_804EE300[84];
 typedef struct AlarmEntry {
@@ -4460,6 +4464,30 @@ u64 fn_80354A50(u64 time) {
     return result;
 }
 
+#pragma global_optimizer off
+u8 *fn_80354DE0(u8 *arg0, u32 *arg1) {
+ u32 ch, value, count, i;
+ value=*arg0;
+ if(value) arg0++;
+ if(!(value & 0x80)) count=0;
+ else if((value & 0xE0)==0xC0) {value &=0x1F; count=1;}
+ else if((value & 0xF0)==0xE0) {value &=0xF; count=2;}
+ else if((value & 0xF8)==0xF0) {value &=7; count=3;}
+ else return NULL;
+ for(i=count;i>0;i--) {
+ ch=*arg0++;
+ value <<=6;
+ if((ch & 0xC0)!=0x80U) return NULL;
+ value |= ch & 0x3F;
+ }
+ if(value<=0x7F) {if(count!=0) return NULL;}
+ else if(value<=0x7FF) {if(count!=1) return NULL;}
+ else if(value<=0xFFFF) {if(count!=2) return NULL;}
+ if(value>=0xD800 && value<=0xDFFF) return NULL;
+ *arg1=value;
+ return arg0;
+}
+#pragma global_optimizer reset
 u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
     u16 c;
     u16 c2;
