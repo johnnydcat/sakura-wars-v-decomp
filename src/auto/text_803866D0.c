@@ -175,6 +175,13 @@ static inline u32 SwapU32(u32 v) {
     return __lwbrx(&v, 0);
 }
 
+static inline u64 SwapU64Words(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    r.w[1] = SwapU32(((u32 *)&v)[0]);
+    r.w[0] = SwapU32(((u32 *)&v)[1]);
+    return r.q;
+}
+
 static inline u64 SwapU64(u64 v) {
     union {
         u64 q;
@@ -305,6 +312,7 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
     u8 *var_r31;
     u32 type;
     f32 a;
+    f32 one;
     f32 aa;
     f32 bb;
     f32 b;
@@ -321,7 +329,7 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
                 M2C_FIELD(arg0, f32 *, 4) = -M2C_FIELD(arg0, f32 *, 4);
                 M2C_FIELD(arg0, f32 *, 8) = -M2C_FIELD(arg0, f32 *, 8);
             } else if (type == 2 || type == 0x12) {
-                f32 one = lbl_805758D0;
+                one = lbl_805758D0;
                 a = M2C_FIELD(arg0, f32 *, 0x20);
                 b = M2C_FIELD(arg0, f32 *, 0x24);
                 aa = a * a;
@@ -1039,7 +1047,6 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  extern f32 lbl_80439BD8[4],lbl_80439BE8[4];
  extern f32 lbl_8056FB64,lbl_8056FB68,lbl_805758E8,lbl_805758F0;
  f32 angle,limit,scale,one,value,neg,ratio,length,dot,zero;
- f32 factor;
  fn_8039E528(lbl_8056DC08,arg1);
  fn_803A1100(lbl_8056DC08+4,(f32*)(lbl_8056E558+0x50));
  length=fn_803A1194((f32*)(lbl_8056E558+0x50));
@@ -1050,9 +1057,7 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  lbl_8056DC08[3]=ratio;
  lbl_8056DC08[10]=fn_803A10FC(lbl_8056DC08+4,lbl_80439BD8);
  dot=fn_803A10FC(lbl_8056DC08+4,lbl_80439BE8);
- length=lbl_8056DC08[7];
- factor=lbl_8056FB64;
- limit=length*factor;
+ limit=lbl_8056DC08[7]*lbl_8056FB64;
  angle=lbl_8056DC08[10];
  zero=lbl_805758F0;
  one=lbl_805758E8;
@@ -5513,13 +5518,14 @@ void fn_8039D0D4(void) {
 void fn_80316660(s32, Color4b, f32,f32,f32,f32);
 extern s32 lbl_8056FC00,lbl_8056FC04;
 extern f32 lbl_8056FC08,lbl_80570BC4;
+u32 packed;
 u8 *base=(u8*)lbl_8056E020;
 u8 *state=lbl_8056E4A0;
 if(lbl_8056FC00) {
 Color4b color;
 s32 *view=lbl_8056E500;
 if(M2C_FIELD(state,s32*,8)) {
-u32 packed=M2C_FIELD(base,u32*,0xA4);
+packed=M2C_FIELD(base,u32*,0xA4);
 color.r=packed;
 color.g=packed>>8;
 color.b=packed>>16;
@@ -6346,45 +6352,45 @@ M2C_UNK fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     t1 = arg9 + M2C_FIELD(lbl_80570BEC, u16 *, 0x12);
     fn_803139F0(0x80, 0, 4);
 
-    *(s16 *) 0xCC008000 = x0;
-    *(s16 *) 0xCC008000 = y0;
-    *(s16 *) 0xCC008000 = 0;
-    *(u8 *) 0xCC008000 = arg4;
-    *(u8 *) 0xCC008000 = arg5;
-    *(u8 *) 0xCC008000 = arg6;
-    *(u8 *) 0xCC008000 = arg7;
-    *(s16 *) 0xCC008000 = s0;
-    *(s16 *) 0xCC008000 = t0;
+    *(volatile s16 *) 0xCC008000 = x0;
+    *(volatile s16 *) 0xCC008000 = y0;
+    *(volatile s16 *) 0xCC008000 = 0;
+    *(volatile u8 *) 0xCC008000 = arg4;
+    *(volatile u8 *) 0xCC008000 = arg5;
+    *(volatile u8 *) 0xCC008000 = arg6;
+    *(volatile u8 *) 0xCC008000 = arg7;
+    *(volatile s16 *) 0xCC008000 = s0;
+    *(volatile s16 *) 0xCC008000 = t0;
 
-    *(s16 *) 0xCC008000 = x1;
-    *(s16 *) 0xCC008000 = y0;
-    *(s16 *) 0xCC008000 = 0;
-    *(u8 *) 0xCC008000 = arg4;
-    *(u8 *) 0xCC008000 = arg5;
-    *(u8 *) 0xCC008000 = arg6;
-    *(u8 *) 0xCC008000 = arg7;
-    *(s16 *) 0xCC008000 = s1;
-    *(s16 *) 0xCC008000 = t0;
+    *(volatile s16 *) 0xCC008000 = x1;
+    *(volatile s16 *) 0xCC008000 = y0;
+    *(volatile s16 *) 0xCC008000 = 0;
+    *(volatile u8 *) 0xCC008000 = arg4;
+    *(volatile u8 *) 0xCC008000 = arg5;
+    *(volatile u8 *) 0xCC008000 = arg6;
+    *(volatile u8 *) 0xCC008000 = arg7;
+    *(volatile s16 *) 0xCC008000 = s1;
+    *(volatile s16 *) 0xCC008000 = t0;
 
-    *(s16 *) 0xCC008000 = x1;
-    *(s16 *) 0xCC008000 = y1;
-    *(s16 *) 0xCC008000 = 0;
-    *(u8 *) 0xCC008000 = arg4;
-    *(u8 *) 0xCC008000 = arg5;
-    *(u8 *) 0xCC008000 = arg6;
-    *(u8 *) 0xCC008000 = arg7;
-    *(s16 *) 0xCC008000 = s1;
-    *(s16 *) 0xCC008000 = t1;
+    *(volatile s16 *) 0xCC008000 = x1;
+    *(volatile s16 *) 0xCC008000 = y1;
+    *(volatile s16 *) 0xCC008000 = 0;
+    *(volatile u8 *) 0xCC008000 = arg4;
+    *(volatile u8 *) 0xCC008000 = arg5;
+    *(volatile u8 *) 0xCC008000 = arg6;
+    *(volatile u8 *) 0xCC008000 = arg7;
+    *(volatile s16 *) 0xCC008000 = s1;
+    *(volatile s16 *) 0xCC008000 = t1;
 
-    *(s16 *) 0xCC008000 = x0;
-    *(s16 *) 0xCC008000 = y1;
-    *(s16 *) 0xCC008000 = 0;
-    *(u8 *) 0xCC008000 = arg4;
-    *(u8 *) 0xCC008000 = arg5;
-    *(u8 *) 0xCC008000 = arg6;
-    *(u8 *) 0xCC008000 = arg7;
-    *(s16 *) 0xCC008000 = s0;
-    *(s16 *) 0xCC008000 = t1;
+    *(volatile s16 *) 0xCC008000 = x0;
+    *(volatile s16 *) 0xCC008000 = y1;
+    *(volatile s16 *) 0xCC008000 = 0;
+    *(volatile u8 *) 0xCC008000 = arg4;
+    *(volatile u8 *) 0xCC008000 = arg5;
+    *(volatile u8 *) 0xCC008000 = arg6;
+    *(volatile u8 *) 0xCC008000 = arg7;
+    *(volatile s16 *) 0xCC008000 = s0;
+    *(volatile s16 *) 0xCC008000 = t1;
 }
 
 void fn_8039F364(s32 arg0) {
@@ -6586,16 +6592,19 @@ void fn_8039FB14(s32 *out, void *q) {
 }
 
 #pragma use_lmw_stmw off
-void fn_8039FD14(void *dst,void *angles) {
+void fn_8039FD14(f32 *arg0,s32 *arg1) {
 M2C_UNK fn_8039E040(f32*,f32*,s32);
 f32 cx,cy,cz,sx,sy,sz;
-fn_8039E040(&sx,&cx,M2C_FIELD(angles,s32*,0)>>1);
-fn_8039E040(&sy,&cy,M2C_FIELD(angles,s32*,4)>>1);
-fn_8039E040(&sz,&cz,M2C_FIELD(angles,s32*,8)>>1);
-M2C_FIELD(dst,f32*,12)=cz*(cx*cy)+sz*(sx*sy);
-M2C_FIELD(dst,f32*,0)=sz*(-cx*sy)+cz*(sx*cy);
-M2C_FIELD(dst,f32*,4)=sx*(cy*sz)+cx*(sy*cz);
-M2C_FIELD(dst,f32*,8)=sy*(-cz*sx)+cy*(sz*cx);
+s32 x=arg1[0]>>1;
+s32 *angles=arg1;
+f32 *dst=arg0;
+fn_8039E040(&sx,&cx,x);
+fn_8039E040(&sy,&cy,angles[1]>>1);
+fn_8039E040(&sz,&cz,angles[2]>>1);
+dst[3]=cz*(cx*cy)+sz*(sx*sy);
+dst[0]=sz*(-cx*sy)+cz*(sx*cy);
+dst[1]=sx*(cy*sz)+cx*(sy*cz);
+dst[2]=sy*(-cz*sx)+cy*(sz*cx);
 }
 #pragma use_lmw_stmw reset
 
@@ -8822,7 +8831,7 @@ u8 fn_803A5324(u32 arg0) {
     return (arg0 >> 2U) & 0xF;
 }
 
-M2C_UNK fn_803A532C(void *arg0, u32 *arg1, s32 arg2, f64 (*arg3)(u32)) {
+M2C_UNK fn_803A532C(void *arg0, u32 *arg1, s32 arg2, f32 (*arg3)(u32)) {
     extern const f32 lbl_80575C20, lbl_80575C24;
     f32 w[4];
     f32 sum;
@@ -8830,9 +8839,8 @@ M2C_UNK fn_803A532C(void *arg0, u32 *arg1, s32 arg2, f64 (*arg3)(u32)) {
 
     sum = lbl_80575C20;
     for (i = 0; i < arg2 - 1; i++) {
-        f64 v = arg3(arg1[i]);
-        w[i] = v;
-        sum += (f32)v;
+        w[i] = arg3(arg1[i]);
+        sum += w[i];
     }
     w[i++] = lbl_80575C24 - sum;
     for (; i < 4; i++) {
