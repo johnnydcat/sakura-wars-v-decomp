@@ -241,8 +241,6 @@ extern "C" void fn_8032D4E0(void *arg0, s32 arg1) {
 
 struct Sub8032D570 {
     virtual void v00();
-    virtual void v04();
-    virtual void v08();
     virtual s32 v0C(s32, u8);
 };
 extern "C" s32 fn_80325490(void *, u8);
