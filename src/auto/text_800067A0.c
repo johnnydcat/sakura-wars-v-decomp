@@ -23,6 +23,15 @@ struct DelObj4 {
     u8 pad[4];
     virtual ~DelObj4();
 };
+struct DelObjC { u8 pad[0xC]; virtual ~DelObjC(); };
+extern "C" void fn_8000AFF4(void *);
+extern "C" void fn_80354900(s64);
+extern "C" s32 fn_800BE548(s32,s32);
+extern "C" s32 fn_80020690(s32,s32,s32);
+extern "C" M2C_UNK fn_80010E90(void *,s32);
+extern "C" M2C_UNK fn_8001169C(void *);
+extern "C" M2C_UNK fn_8037D388(s32,void *,s32);
+extern "C" u32 fn_8001ED38(s32);
 extern "C" M2C_UNK fn_80017824(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
 #pragma cplusplus reset
