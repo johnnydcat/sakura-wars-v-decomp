@@ -485,7 +485,7 @@ s32 gdev_cc_read(void *arg0, s32 arg1) {
     s32 fn_80214A08(void *, s32);
     s32 fn_80224B54(void *);
     void fn_80224B80(void *, void *, s32);
-    void fn_80224C88(void *, void *, s32);
+    s32 fn_80224C88(void *, void *, s32);
     extern s32 lbl_80570098;
     extern u8 lbl_8044C530[];
     u8 buf[0x500];
