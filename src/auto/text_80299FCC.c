@@ -1169,6 +1169,50 @@ f32 fn_8029BEC0(void *arg0) {
     return lbl_80575074;
 }
 
+#pragma fp_contract off
+void fn_8029BEF0(void *arg0,s32 arg1){
+extern f32 lbl_80575074;
+extern const f32 lbl_80575078;
+extern s16 lbl_803D5310[];
+f32 value,limit;
+s32 i;
+u16 time;
+switch(M2C_FIELD(arg0,s32 *,0)){
+case 0:
+for(i=arg1;i>0;i--){
+M2C_FIELD(arg0,f32 *,4)*=M2C_FIELD(arg0,f32 *,0x10);
+if(M2C_FIELD(arg0,f32 *,4)>lbl_80575078){
+M2C_FIELD(arg0,f32 *,4)=lbl_80575074;
+M2C_FIELD(arg0,s32 *,0)=1;
+M2C_FIELD(arg0,u16 *,0x18)=M2C_FIELD(arg0,u16 *,0x16);
+return;
+}}
+break;
+case 1:
+time=M2C_FIELD(arg0,u16 *,0x18);
+if(arg1<time) M2C_FIELD(arg0,u16 *,0x18)=time-arg1;
+else{
+M2C_FIELD(arg0,u16 *,0x18)=0;
+arg1-=time;
+M2C_FIELD(arg0,s32 *,0)=2;
+}
+if(M2C_FIELD(arg0,s32 *,0)!=2) break;
+case 2:
+limit=(f32)lbl_803D5310[M2C_FIELD(arg0,u8 *,0x14)];
+value=M2C_FIELD(arg0,f32 *,4)-M2C_FIELD(arg0,f32 *,8)*(f32)arg1;
+M2C_FIELD(arg0,f32 *,4)=value;
+if(value<limit){
+M2C_FIELD(arg0,f32 *,4)=limit;
+M2C_FIELD(arg0,s32 *,0)=3;
+}
+break;
+case 4:
+M2C_FIELD(arg0,f32 *,4)-=M2C_FIELD(arg0,f32 *,0xC)*(f32)arg1;
+break;
+}
+}
+#pragma fp_contract reset
+
 void fn_8029C050(void *arg0, s32 arg1) {
     extern const f32 lbl_803D5410[128];
     M2C_FIELD(arg0, f32 *, 0x10) = lbl_803D5410[arg1];
