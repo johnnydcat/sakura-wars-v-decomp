@@ -1,5 +1,10 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+static inline void SetSlot_800373F4(void *ctx, s32 slot) {
+ M2C_UNK fn_80362BB0(void *);
+ fn_80362BB0(ctx);
+ M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s8 *,0x4C)=slot;
+}
 extern const f32 lbl_80570E88, lbl_80570E98;
 typedef struct Unk80014E60Entry { f32 unk0; u32 unk4; u64 unk8; s16 unk10[8]; } Unk80014E60Entry;
 typedef struct Unk80014E60 { u8 pad0[0x1C0]; s32 unk1C0; u8 pad1C4[0x14]; Unk80014E60Entry *unk1D8, *unk1DC; f32 unk1E0, unk1E4; u64 unk1E8; s16 unk1F0[8]; } Unk80014E60;
