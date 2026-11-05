@@ -20579,7 +20579,7 @@ s32 fn_80062D1C(void) {
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma opt_common_subs off
 s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     f32 fn_80377D60(void *, void *, void *, s32);
     f32 fn_803A1194(void *);
@@ -20610,7 +20610,7 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     }
     return 1;
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
     Vec4_80048EF0 in;
