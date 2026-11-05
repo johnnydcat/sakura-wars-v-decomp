@@ -21,6 +21,7 @@ struct Obj : ObjBase {
     virtual void slot9();
     virtual void slot10();
     virtual void destroy();
+    virtual void dispatch(void *, u8 *);
 };
 struct DelObj : ObjBase {
     virtual ~DelObj();
@@ -383,6 +384,42 @@ void fn_800800E0(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
+
+#pragma dont_inline on
+void fn_80080128(void *arg0) {
+ u64 fn_803AD5E0(ScriptPair*,s32);u64 fn_803AD394(ScriptWord*);u64 fn_803AD7F8(ScriptWord*);
+ u64 fn_803AD6E0(ScriptPair*,void*,s32);u64 fn_803AD888(ScriptWord*,void*);
+ s32 fn_803AD36C(ScriptWord*);
+ void fn_80093988(void*,ScriptPair*);
+ void fn_8009497C(void*,void*,s32,s32*);
+ void fn_8009429C(void*,s32*);
+ ScriptPair src; ScriptWord x,y,t1,t2,t3,t4,t5,t6,t7,t8,t9;
+ ScriptPair copy,copy2; s32 zero;void *handle;ScriptPair *p;void *node;
+ switch(M2C_FIELD(arg0,s32*,0x58)) {
+ case 0:
+ fn_8007F5A8(arg0);fn_8007F504(arg0);
+ p=M2C_FIELD(arg0,ScriptPair**,0x38);src.hi=p->hi;src.lo=p->lo;
+ t1.v=fn_803AD5E0(&src,0);x=t1;
+ t2.v=fn_803AD394(&x);M2C_FIELD(arg0,s32*,0x3d0)=t2.i.lo;
+ t3.v=fn_803AD7F8(&x);x=t3;
+ t4.v=fn_803AD394(&x);M2C_FIELD(arg0,s32*,0x98)=t4.i.lo;
+ t5.v=fn_803AD7F8(&x);x=t5;
+ t6.v=fn_803AD394(&x);M2C_FIELD(arg0,s32*,4)|=(u16)t6.i.lo;
+ t7.v=fn_803AD6E0(&src,lbl_8056F1B8,0);y=t7;
+ if(fn_803AD36C(&y)!=0xc0) {copy=y.i;fn_80093988((u8*)arg0+0x9c,&copy);}
+ t8.v=fn_803AD6E0(&src,lbl_8056F1AC,0);y=t8;
+ while(fn_803AD36C(&y)!=0xc0) {
+ node=fn_8007F8AC(arg0,fn_8007F764(arg0,0,0,0));
+ M2C_FIELD(node,ScriptPair*,0x88)=y.i;
+ copy2=y.i;handle=(u8*)node+0x88;
+ fn_8009497C(arg0,node,3,(s32*)&handle);
+ t9.v=fn_803AD888(&y,lbl_8056F1AC);y=t9;
+ }
+ M2C_FIELD(arg0,s32*,0x58)++;break;
+ case 1:zero=0;fn_8009429C(arg0,&zero);break;
+ }
+}
+#pragma dont_inline reset
 
 void fn_8008032C(void *arg0) {
 void fn_8009429C(void *,s32 *);
