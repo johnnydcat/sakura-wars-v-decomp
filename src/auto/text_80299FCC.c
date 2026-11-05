@@ -1398,6 +1398,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  return arg0;
 }
 
+#pragma global_optimizer on
 s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
     s32 fn_80342390(u32,u32,s32);
     u32 start,end;
@@ -1412,6 +1413,7 @@ s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
     if(!appendListNode(arg0)) return 0;
     return 1;
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus reset
 #pragma global_optimizer reset
