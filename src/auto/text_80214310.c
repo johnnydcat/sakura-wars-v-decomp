@@ -22,13 +22,6 @@ static inline u32 EXI_nextBuffer(u8 *counter) {
     return ((((-(s32)bit & 0x800) + 0xD10000) << 6) & 0x3FFFFF00) | 0x80000000;
 }
 
-static inline u32 EXI_advanceBuffer(u8 *counter) {
-    u8 count = *counter + 1;
-    u32 bit = count & 1;
-    *counter = count;
-    return bit;
-}
-
 static inline u32 EXI_bufAddr(u8 index) {
     return ((((index & 1) ? 0x800 : 0) + 0xD10000) << 6) & 0x3FFFFF00;
 }
@@ -276,7 +269,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     M2C_UNK fn_80214F44(s32, void *, s32);
     s32 fn_80215068(s32, s32 *, s32);
     s32 fn_8021524C(s32, s32 *, s32);
-    extern u8 lbl_8056F588[8];
+    extern u8 lbl_8056F588;
     s32 spC;
     u8 spA;
     u8 sp9;
@@ -291,17 +284,17 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     do {
         fn_80214F44(0x34000000, &spA, 1);
     } while (spA & 4);
-    size = (arg1 + 3) & ~3;
-    cnt = lbl_8056F588[0];
+    cnt = lbl_8056F588;
     cnt++;
-    lbl_8056F588[0] = cnt;
+    size = (arg1 + 3) & ~3;
+    lbl_8056F588 = cnt;
     addr = EXI_bufAddr(cnt) | 0x80000000;
     while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
     } while (sp9 & 4);
-    val = ((lbl_8056F588[0] << 0x10) & 0xFF0000) | (((arg1 & 0x1FFF) | 0x1F000000) & ~0xFF0000);
+    val = ((lbl_8056F588 << 0x10) & 0xFF0000) | (((arg1 & 0x1FFF) | 0x1F000000) & ~0xFF0000);
     do {
         spC = val;
     } while (fn_80215068(0xB4000100, &spC, 4) == 0);
@@ -333,7 +326,7 @@ do {v=*(volatile u32*)0xCD006834;} while(v&1);
 if(dir==0) {
 u8 *data=arg0;
 v=*(volatile u32*)0xCD006838;
-for(i=0;i<len;++i) { u32 byte = v >> ((3-i)*8); data++; data[-1] = byte; }
+for(i=0;i<len;++i) { *data++ = (u8)((s32)(v >> ((3-i)*8))); }
 }
 return 1;
 }
