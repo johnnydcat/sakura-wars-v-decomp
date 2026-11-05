@@ -1014,7 +1014,7 @@ extern "C" void fn_80319030(VLookup *arg0, s32 arg1) {
     }
 }
 
-s32 fn_80319100(void *arg0,f32 x,f32 y) {
+extern "C" s32 fn_80319100(void *arg0,f32 x,f32 y) {
  void fn_80346090(void *,void *);
  void fn_80346510(void *,void *,void *);
  void fn_8032A580(void *,void *,s32);
