@@ -4797,10 +4797,10 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  s32 *entry;
- s32 *paths;
- s32 n;
- u8 *base;
  u8 *top;
+ u8 *base;
+ s32 n;
+ s32 *paths;
  s32 *dst;
  u32 j;
  base=(u8*)arg0;
@@ -5921,7 +5921,7 @@ if(state==1 || state==4) OSCancelThread(thread);
 #pragma push
 #pragma dont_inline on
 void fn_80352000(void) {
- M2C_UNK __OSStopPlayRecord(void);
+ void __OSStopPlayRecord(void);
  s32 __OSUnRegisterStateEvent(void);
  M2C_UNK __DVDPrepareReset(void);
  M2C_UNK __OSReadStateFlags(void *);
@@ -5969,7 +5969,7 @@ void fn_80352120(s32 arg0) {
     extern s32 __OSInReboot;
     extern s32 lbl_80570768;
     u8 fn_8034ACE0(void);
-    M2C_UNK __OSStopPlayRecord(void);
+    void __OSStopPlayRecord(void);
     s32 __OSUnRegisterStateEvent(void);
     s32 OSDisableScheduler(void);
     s32 OSEnableScheduler(void);
@@ -6005,7 +6005,7 @@ void fn_80352120(s32 arg0) {
 }
 #pragma pop
 void __OSReturnToMenu(u8 arg0) {
-    M2C_UNK __OSStopPlayRecord(void);
+    void __OSStopPlayRecord(void);
     s32 __OSUnRegisterStateEvent(void);
     M2C_UNK __DVDPrepareReset(void);
     M2C_UNK __OSReadStateFlags(void *);
@@ -6194,7 +6194,7 @@ void __OSInitSram(void) {
     s32 first;
     s32 error;
     s32 success;
-    u16 value;
+    s32 value;
     u8 *sram;
 
     M2C_FIELD(Scb_804EE300, s32 *, 0x44) = 0;
@@ -6224,7 +6224,7 @@ void __OSInitSram(void) {
         value = 0;
     }
     sram = LockSramEx();
-    if (value == M2C_FIELD(sram, u16 *, 0x28)) {
+    if ((u16) value == M2C_FIELD(sram, u16 *, 0x28)) {
         UnlockSram(0, 0x14);
     } else {
         M2C_FIELD(sram, u16 *, 0x28) = value;
@@ -7338,7 +7338,7 @@ void __OSStartPlayRecord(void) {
 #pragma push
 #pragma dont_inline on
 #pragma opt_unroll_loops off
-M2C_UNK __OSStopPlayRecord(void) {
+void __OSStopPlayRecord(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     u64 OSGetTime(void);
@@ -7352,7 +7352,11 @@ M2C_UNK __OSStopPlayRecord(void) {
     s32 i;
     enabled=OSDisableInterrupts();
     PlayRecordTerminate_805707C0=1;
-    if(PlayRecordState_8056F960==7 || PlayRecordState_8056F960==0 || PlayRecordState_8056F960==9 || PlayRecordState_8056F960==8) {
+    if(PlayRecordState_8056F960==7) goto stopped;
+    if(PlayRecordState_8056F960==0) goto stopped;
+    if(PlayRecordState_8056F960==9) goto stopped;
+    if(PlayRecordState_8056F960==8) {
+    stopped:
         OSRestoreInterrupts(enabled);
         goto done;
     }
@@ -7374,7 +7378,8 @@ M2C_UNK __OSStopPlayRecord(void) {
     } else {
         OSRestoreInterrupts(enabled);
         start=OSGetTime();
-        while(!PlayRecordTerminated_805707C4) {
+        for(;;) {
+            if(PlayRecordTerminated_805707C4) break;
             if((s64)(OSGetTime()-start) > (s64)(((*(u32*)0x800000F8/4)/1000)*500)) {
                 PlayRecordState_8056F960=8;
                 return;
@@ -9581,6 +9586,7 @@ void fn_8035C270(void) {
     } while (lbl_805708E0 == 0);
 }
 
+#pragma global_optimizer off
 void fn_8035C360(s32 arg0) {
     extern u8 lbl_804FA880[];
     extern u32 lbl_805708F0,lbl_805708EC,lbl_805708C8,lbl_805708D8;
@@ -9594,29 +9600,29 @@ void fn_8035C360(s32 arg0) {
     void fn_802D3500(void);
     void fn_8035B420(void*,void*,void*);
     void *buffers[4];
-    M2C_UNK memset(void*,s32,s32);
     u32 i;
+    u32 *p,*q,*r;
+    u8 *output;
     u8 *base=lbl_804FA880;
     lbl_805708F0=0; lbl_805708EC=0; lbl_805708C8=arg0; lbl_805708D8=0;
-    memset(base+0x8e0,0,0x480);
+    p=(u32*)(base+0x8e0); for(i=0;i<288;i++) *p++=0;
     DCFlushRange(base+0x8e0,0x480);
-    memset(base+0x5e0,0,0x300);
+    q=(u32*)(base+0x5e0); for(i=0;i<192;i++) *q++=0;
     DCFlushRange(base+0x5e0,0x300);
-    memset(base+0x40,0,0x5a0);
+    r=(u32*)(base+0x40); for(i=0;i<360;i++) *r++=0;
     DCFlushRange(base+0x40,0x5a0);
     fn_8035C270();
     fn_802D3430((s32)fn_8035C130);
     buffers[0]=base+0x40; buffers[1]=(u8*)buffers[0]+0x168; buffers[2]=(u8*)buffers[0]+0x2d0; buffers[3]=(u8*)buffers[0]+0x438;
     lbl_805708BC=18; lbl_805708C0=18; lbl_805708C4=180;
-    if(lbl_805708C8==1) fn_8035B420(base+0x5e0,(base+0x8e0)+0x300,buffers);
-    else fn_8035B420(base+0x5e0,(base+0x8e0)+0x180,buffers);
+    if(lbl_805708C8==1) { output=base+0x8e0; fn_8035B420(base+0x5e0,output+0x300,buffers); }
+    else { output=base+0x8e0; fn_8035B420(base+0x5e0,output+0x180,buffers); }
     lbl_805708E8=1; lbl_805708E4=0;
-    if(lbl_805708C8==1) { fn_802D3480(base+0x8e0+lbl_805708EC*0x180,0x180); lbl_805708EC++; }
-    else fn_802D3480(base+0x8e0+lbl_805708F0*0x180,0x180);
+    if(lbl_805708C8==1) { output=base+0x8e0; fn_802D3480(output+lbl_805708EC*0x180,0x180); lbl_805708EC++; }
+    else { output=base+0x8e0; fn_802D3480(output+lbl_805708F0*0x180,0x180); }
     fn_802D3500(); lbl_805708B8=0;
 }
-
-#pragma dont_inline reset
+#pragma global_optimizer reset
 
 #pragma push
 #pragma auto_inline off
