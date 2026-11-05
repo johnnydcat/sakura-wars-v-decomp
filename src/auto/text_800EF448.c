@@ -25925,7 +25925,7 @@ void fn_80140764(s32 arg0) {
 }
 
 void fn_8014076C(s32 arg0) {
-    M2C_UNK fn_8013FC7C(s32);
+    void fn_8013FC7C();
     fn_8013FC7C(arg0 - 0x34);
 }
 
