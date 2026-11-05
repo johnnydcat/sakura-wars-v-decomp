@@ -1,6 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef struct GXFifoInfo { u32 words[9]; } GXFifoInfo;
+typedef struct GXFifoInfo { u32 base, end, size, high, low, read, write, count, flags; } GXFifoInfo;
 extern u8 lbl_804E6A60[], lbl_804E6A84[];
 extern u8 lbl_805705E9, lbl_80570600;
 extern s32 lbl_805705F0;
@@ -1422,6 +1422,85 @@ void fn_80306230(u32 intType) {
     } else {
         ((void (*)(s32, s32, s32))fn_803044A0)(0x27, 0, 0);
         DVDLowRequestError((void (*)(void))fn_80304D30);
+    }
+}
+
+void fn_803063A0(u32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
+    void fn_80304B00(void);
+    void fn_80304B20(void);
+    M2C_UNK fn_80307250(void);
+    M2C_UNK OSCreateAlarm(u8 *);
+    s32 OSGetTick(void);
+    void fn_8034B030(void *, u64, u64, u32, void *);
+    void fn_80307220(void);
+    extern volatile u32 lbl_805704A0;
+    extern u8 __ErrorInfo[];
+    extern u8 lbl_804E5D20[];
+    extern u8 lbl_804E5D80[];
+    extern s32 lbl_80570530;
+    extern s32 lbl_805704B0;
+    extern s32 lbl_805704B4;
+    extern s32 lbl_805704C8;
+    extern s32 lbl_805704CC;
+    extern s32 MotorState_80570510;
+    extern void (*lbl_80570520)(s32, void *);
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    if (lbl_805704A0 == 0) {
+        M2C_FIELD(__ErrorInfo, u32 *, 0x78) = arg0;
+    } else {
+        M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, u32 *, 0x14) = arg0;
+    }
+    OSRestoreInterrupts(level);
+    if (arg0 == 0x10) {
+        fn_80309DF0(0x01234568, (void (*)(s32, s32))fn_80304B20);
+        return;
+    }
+    if (arg0 == 0x20) {
+        fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
+        return;
+    }
+    if (arg0 & 2) {
+        fn_80309DF0(0x01234567, (void (*)(s32, s32))fn_80304B00);
+        return;
+    }
+    lbl_805704B8 = 0;
+    {
+        s32 cancelled;
+        if (*(volatile s32 *)&lbl_805704B0 != 0) {
+            u8 *block = (u8 *)lbl_80570530;
+            void (*cb)(s32, void *);
+            lbl_805704B4 = 1;
+            lbl_805704B0 = 0;
+            lbl_80570530 = (s32)lbl_804E5D20;
+            M2C_FIELD(block, s32 *, 0xC) = 10;
+            cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
+            if (cb) {
+                cb(-3, block);
+            }
+            if (lbl_80570520) {
+                lbl_80570520(0, block);
+            }
+            fn_80307250();
+            cancelled = 1;
+        } else {
+            cancelled = 0;
+        }
+        if (!cancelled) {
+            M2C_FIELD(lbl_80570530, s32 *, 0xC) = 6;
+            MotorState_80570510 = 1;
+            if (lbl_805704C8 == 0) {
+                if (lbl_805704CC == 0) {
+                    lbl_805704C8 = 1;
+                    OSCreateAlarm(lbl_804E5D80);
+                    fn_8034B030(lbl_804E5D80, 0x10624DD3, OSGetTick(), (*(u32 *) 0x800000F8 / 4000) * 100, (void *) fn_80307220);
+                }
+            }
+        }
     }
 }
 
@@ -3346,18 +3425,19 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-DVDAsyncRequest *block;
+s32 result;
 char *messages;
-s32 result, next;
-DVDAsyncRequest *entry;
+DVDAsyncRequest *block;
+u32 offset;
+s32 index;
 u8 *requests;
-s32 offset,index;
+DVDAsyncRequest *entry;
 messages=lbl_804210D0;
 if((u32)arg0&31){OSReport(messages+0xC8C);return 0;}
-requests=(u8*)lbl_804E6160;
 index=lbl_80570560;
 lbl_80570558=1;
 offset=index<<5;
+requests=(u8*)lbl_804E6160;
 entry=(DVDAsyncRequest *)(requests+offset);
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
@@ -3368,17 +3448,15 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(s32 *)(requests+offset)=(s32)arg3;
+*(s32 *)((u32)requests+offset)=(s32)arg3;
 entry->active=1;
 entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 lbl_8057056C=arg1;
 block=&lbl_804E6160[index];
-next=lbl_8057055C+1;
-lbl_8057055C=next;
-if(next>=4) { next=0; lbl_8057055C=0; }
-lbl_80570574[next<<5]=0x71;
+if(++lbl_8057055C>=4)lbl_8057055C=0;
+lbl_80570574[lbl_8057055C<<5]=0x71;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),u32*,4)=arg1;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),u32*,8)=arg2;
 result=IOS_IoctlAsync(lbl_8056F780,0x71,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,(s32)arg0,arg1,(M2C_UNK*)fn_8030A350,block);
@@ -6404,8 +6482,8 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
-void *gx;
 volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
+void *gx;
 if(arg0) {
 reg0=0;
 reg0=__rlwimi(reg0,arg1[0],0,28,31);
