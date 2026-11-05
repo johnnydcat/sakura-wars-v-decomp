@@ -84,6 +84,8 @@ typedef struct {
     void (*func)(s32, u8 *);
     s32 arg;
 } MsgHook;
+extern u8 lbl_80460E58[];
+extern MsgHook lbl_80460F58[];
 extern u8 lbl_8040B970[72];
 static inline s32 ctypeLower2(s32 c, u8 *table) {
     s32 out;
