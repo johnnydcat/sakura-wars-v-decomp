@@ -12482,6 +12482,27 @@ M2C_FIELD(arg0,s32 *,0x38)=z;
 M2C_FIELD(arg0,s32 *,0)|=0x10000000;
 }
 
+void fn_800459EC(void *arg0, f32 farg0) {
+    void fn_80045B3C(void *);
+    s32 fn_80381544(f32);
+    extern const f32 lbl_80571380;
+    extern const f32 lbl_80571384;
+    u32 raw;
+    u32 flags;
+
+    flags = M2C_FIELD(arg0, u32 *, 0);
+    if (flags & 1) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x18);
+        if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 3 && lbl_80571384 != farg0) {
+            fn_80045B3C(arg0);
+        }
+        M2C_FIELD(arg0, s32 *, 0x30) = M2C_FIELD(arg0, s32 *, 0x30) + fn_80381544(lbl_80571380 * (M2C_FIELD(arg0, f32 *, 0x40) * farg0));
+        M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + fn_80381544(lbl_80571380 * (M2C_FIELD(arg0, f32 *, 0x44) * farg0));
+        M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x38) + fn_80381544(lbl_80571380 * (M2C_FIELD(arg0, f32 *, 0x48) * farg0));
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 1;
+}
+
 void fn_80045AD4(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
@@ -21544,6 +21565,31 @@ void fn_8006BC0C(void *arg0) {
  }
  if(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x38),void **,0x28),s32 *,0x54)&0x100010) fn_800643FC(arg0,1);
 }
+
+void fn_8006BCDC(void *arg0) {
+void fn_80063F18(void *,void *,...);
+s32 fn_80095D1C(s32);
+void *fn_8007F8AC(s32,s32);
+extern u8 lbl_8056EDB0[7], lbl_8056EDB8[5], lbl_8056EDC0[8], lbl_8056EDAC[4];
+s32 id;
+void *p;
+if (fn_80064378(arg0)) {
+id = fn_80095D1C(0x105);
+if(id) {
+fn_80063F04(arg0);
+if(fn_8007F8AC(id,M2C_FIELD(arg0,s32 *,0xF4))) {
+switch(M2C_FIELD(arg0,s32 *,0xF0)) {
+case -2: fn_80063F18(arg0,lbl_8056EDB0); break;
+case -1: fn_80063F18(arg0,lbl_8056EDB8); break;
+default: fn_80063F18(arg0,lbl_8056EDC0,M2C_FIELD(arg0,s32 *,0xFC)); break;
+}
+} else fn_80063F18(arg0,lbl_8056EDAC);
+p=M2C_FIELD(arg0,void **,0x38);
+M2C_FIELD(p,s32 *,0x1C) += M2C_FIELD(p,s32 *,0xC);
+}
+}
+}
+
 #pragma opt_strength_reduction reset
 #pragma cplusplus on
 #pragma dont_inline on
