@@ -972,6 +972,7 @@ void fn_800F07E4(void *arg0) {
 }
 
 #pragma fp_contract reset
+#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 extern "C" void fn_800F09BC(void *arg0) {
@@ -8570,6 +8571,46 @@ void *fn_80102920(void *arg0) {
     *(void **)((char *)arg0 + 0x10) = lbl_803FA5A8;
     *(void **)((char *)arg0 + 0x34) = lbl_803FA5A8 + 0x38;
     return arg0;
+}
+
+void fn_80102964(void *arg0, s32 arg1) {
+    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    extern M2C_UNK lbl_8056FF88;
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_805725B8, lbl_805725BC, lbl_805725C0, lbl_805725C4, lbl_805725C8,
+        lbl_805725CC, lbl_805725D0, lbl_805725D4, lbl_805725D8;
+    u32 i;
+    void *obj;
+    void **objs;
+    u32 n;
+    void *owner;
+
+    owner = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+    n = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    objs = (void **)(lbl_8056FFBC + 0xBB4);
+    switch (arg1) {
+    case 0x2C:
+    case 0x2D:
+        for (i = 0; i < n; i++) {
+            obj = *objs;
+            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725B8, lbl_805725BC, lbl_805725BC);
+            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725C0, lbl_805725BC, lbl_805725BC);
+            objs++;
+        }
+        break;
+    case 0x2E:
+        for (i = 0; i < n; i++) {
+            obj = *objs;
+            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725C4, lbl_805725BC, lbl_805725BC);
+            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725C8, lbl_805725BC, lbl_805725BC);
+            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725CC, lbl_805725BC, lbl_805725BC);
+            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725D0, lbl_805725BC, lbl_805725BC);
+            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725D4, lbl_805725BC, lbl_805725BC);
+            fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725D8, lbl_805725BC, lbl_805725BC);
+            objs++;
+        }
+        break;
+    }
 }
 
 #pragma dont_inline on
