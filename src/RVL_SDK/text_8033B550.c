@@ -4550,7 +4550,7 @@ ICInvalidateRange(dest,size);
 }
 OSExceptionTable_805706C8=(void **)0x80003000;
 for(i=0;i<15;i++) OSExceptionTable_805706C8[i]=(void *)OSDefaultExceptionHandler;
-__OSEVSetNumber=saved;
+*number=saved;
 DBPrintf(messages+0x488);
 }
 
@@ -5274,21 +5274,21 @@ void OSClearContext(void *arg0) {
 void OSDumpContext(void *arg0) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); extern char lbl_80428110[440];
- u8 context[712]; u32 i; u8 *p; void *frame; void *old; const char *messages=lbl_80428110; u32 value; s32 enabled;
+ u8 context[712]; u32 i; u8 *p; void *frame; const char *messages=lbl_80428110; void *old; s32 enabled;
  OSReport(messages,arg0);
- for(i=0,p=arg0;i<16;i++,p+=4) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)(p+0x40),*(u32 *)(p+0x40));
+ for(p=arg0,i=0;i<16;i++,p+=4) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)(p+0x40),*(u32 *)(p+0x40));
  OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
  OSReport(messages+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
  OSReport(messages+0xD8);
- for(i=0,p=arg0;i<4;i++,p+=4) OSReport(messages+0xEC,i,*(u32 *)(p+0x1A4),i+4,*(u32 *)(p+0x1B4));
+ for(p=arg0,i=0;i<4;i++,p+=4) OSReport(messages+0xEC,i,*(u32 *)(p+0x1A4),i+4,*(u32 *)(p+0x1B4));
  if(M2C_FIELD(arg0,u16 *,0x1A2)&1) {
  enabled=OSDisableInterrupts(); old=*(void **)0x800000D4;
  *(u16 *)(context+0x1A0)=0; *(u16 *)(context+0x1A2)=0;
  if(context==*(void **)0x800000D8) *(void **)0x800000D8=NULL;
  OSSetCurrentContext(context); OSReport(messages+0x110);
- for(i=0,p=arg0;i<32;i+=2,p+=16) { OSReport(messages+0x124,i,fn_802158B4(*(f64 *)(p+0x90)),i+1,fn_802158B4(*(f64 *)(p+0x98))); }
+ for(p=arg0,i=0;i<32;i+=2,p+=16) { OSReport(messages+0x124,i,fn_802158B4(*(f64 *)(p+0x90)),i+1,fn_802158B4(*(f64 *)(p+0x98))); }
  OSReport(messages+0x140);
- for(i=0,p=arg0;i<32;i+=2,p+=16) { OSReport(messages+0x154,i,fn_802158B4(*(f64 *)(p+0x1C8)),i+1,fn_802158B4(*(f64 *)(p+0x1D0))); }
+ for(p=arg0,i=0;i<32;i+=2,p+=16) { OSReport(messages+0x154,i,fn_802158B4(*(f64 *)(p+0x1C8)),i+1,fn_802158B4(*(f64 *)(p+0x1D0))); }
  *(u16 *)(context+0x1A0)=0; *(u16 *)(context+0x1A2)=0;
  if(context==*(void **)0x800000D8) *(void **)0x800000D8=NULL;
  OSSetCurrentContext(old); OSRestoreInterrupts(enabled);
@@ -9116,9 +9116,9 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     u8 *end;
     u32 count;
     u16 *ids;
+    u16 *p;
     u32 offset;
     u8 *entry;
-    u16 *p;
     u32 i;
     u32 j;
     char *name;
@@ -9128,9 +9128,9 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     u16 v;
     u8 *q;
     SCParsedItem item;
+    u8 *tbl;
     u8 *endEntry;
     s32 ok;
-    u8 *tbl;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -10636,10 +10636,10 @@ s32 fn_8035BED0(void) {
  void fn_8035B420(void*,void*,void*); M2C_UNK fn_802D3480(void*,s32);
  s32 fn_8035CBC0(void); void *fn_8035DB40(void);
  void *buffers[4];
- u8 *base=lbl_804FA880;
+ 
  s32 result, command, next;
  u8 *output,*dest,*src;
- M2C_FIELD(base,s64 *,0)=OSGetTime();
+ { u64 time=OSGetTime(); M2C_FIELD(lbl_804FA880,u32 *,0)=time>>32; M2C_FIELD(lbl_804FA880,u32 *,4)=time; }
  result=(96-(fn_802D3540()>>2))*0xED5;
  if(lbl_805708C8==1) fn_8035D120(0); else fn_8035D120(0x5F50);
  fn_8035C870(); command=(s32)fn_8035B3F0();
@@ -10648,12 +10648,12 @@ s32 fn_8035BED0(void) {
  fn_80302E50(command);
  while(fn_80302E10()!=0) {}
  fn_8035A5A0();
- M2C_FIELD(base,s64 *,8)=OSGetTime();
+ M2C_FIELD(lbl_804FA880,s64 *,8)=OSGetTime();
  fn_8035AE80();
- M2C_FIELD(base,s64 *,16)=OSGetTime();
- M2C_FIELD(base,s64 *,24)=OSGetTime();
+ M2C_FIELD(lbl_804FA880,s64 *,16)=OSGetTime();
+ M2C_FIELD(lbl_804FA880,s64 *,24)=OSGetTime();
  if(lbl_805708E4) ((void (*)(void))lbl_805708E4)();
- M2C_FIELD(base,s64 *,32)=OSGetTime();
+ M2C_FIELD(lbl_804FA880,s64 *,32)=OSGetTime();
  next=lbl_805708C0+18;
  buffers[0]=(u8*)lbl_804FA8C0+lbl_805708C0*2;
  buffers[1]=(u8*)buffers[0]+0x168;
@@ -10667,14 +10667,12 @@ s32 fn_8035BED0(void) {
  lbl_805708F0++;
  if(lbl_805708C8==1) lbl_805708F0%=3;
  else {lbl_805708F0&=1; fn_802D3480(output+lbl_805708F0*0x180,0x180);}
- M2C_FIELD(base,s64 *,40)=OSGetTime();
- M2C_FIELD(base,s32 *,48)=fn_8035CBC0();
+ M2C_FIELD(lbl_804FA880,s64 *,40)=OSGetTime();
+ M2C_FIELD(lbl_804FA880,s32 *,48)=fn_8035CBC0();
  dest=fn_8035DB40();
- if(dest) { s32 i; src=base; for(i=0;i<56;i++) *dest++=*src++; }
+ if(dest) { s32 i; src=lbl_804FA880; for(i=0;i<56;i++) *dest++=*src++; }
  return result;
 }
-#pragma global_optimizer reset
-#pragma dont_inline reset
 void fn_8035C130(void) {
 #pragma global_optimizer reset
     extern s32 lbl_805708DC;
