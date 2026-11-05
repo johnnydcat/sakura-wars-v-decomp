@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct TaskFlagsDF6A4Bits { u32 reserved:3; u32 requested:1; u32 remaining:28; } TaskFlagsDF6A4Bits;
 static inline u32 TaskFlagsDF6A4(void *task, u32 mask) { return M2C_FIELD(task,u32 *,4) & mask; }
 static inline u32 InputFlagsDF6A4(void *input, u32 mask) { return M2C_FIELD(input,u32 *,0x54) & mask; }
 extern char lbl_803EC038[];
@@ -4697,23 +4698,23 @@ s32 fn_800B065C(void *arg0) {
     return 1;
 }
 
-M2C_UNK fn_800B071C(void *arg0, s32 arg1) {
+M2C_UNK fn_800B071C(void *arg0, void *arg1) {
 void *fn_800B09F4(void*,u32);
-u32 i,count,x,n;
+u32 count,x,i,n;
 u32 *base;
 u32 *entry;
 s8 *p;
 u32 flags;
-M2C_FIELD(arg0,s32*,0)=arg1;
+M2C_FIELD(arg0,s32*,0)=(s32)arg1;
 M2C_FIELD(arg0,s32*,4)=0;
 if(arg1 && M2C_FIELD(arg1,u32*,0)==0x47545041){
 flags=M2C_FIELD(arg1,u16*,0xC);
 if((((s32)flags>>8)|(flags<<8))&0x100){
 x=M2C_FIELD(arg1,u32*,8);
-M2C_FIELD(arg0,s32*,4)=arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
+M2C_FIELD(arg0,s32*,4)=(s32)arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
 } else {
 x=M2C_FIELD(arg1,u32*,8);
-M2C_FIELD(arg0,s32*,4)=arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
+M2C_FIELD(arg0,s32*,4)=(s32)arg1+((x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)));
 x=M2C_FIELD(M2C_FIELD(arg0,void**,4),u32*,0);
 count=(x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000));
 for(i=0,n=count;n>0;n--,i++){
@@ -14790,6 +14791,7 @@ void fn_800D2E1C(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
 void fn_800D2ECC(void *arg0, s32 arg1, u32 arg2) {
 M2C_UNK fn_8001B7E4(s32,s32,s32,s8);
 u32 fn_800D9CD8(u32);
@@ -14835,6 +14837,7 @@ fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,106,10);
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,107,10);
 }
 }
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -17409,23 +17412,27 @@ extern const f32 lbl_805720AC;
             }
             fn_8000CD34(1, 0, 0);
             temp_r0 = M2C_FIELD(arg0, s32 *, 0x68);
-            switch ((u32)temp_r0) {                      /* irregular */
-            case 0:
+            if(temp_r0==0) goto state0;
+if(temp_r0==1) goto state1;
+if(temp_r0==2) goto state2;
+goto stateDefault;
+{
+state0:
                 temp_r3_2 = (u8*)base + 0x30;
                 SetStateDA7B8(arg0,(Triple*)temp_r3_2);
                 return;
-            case 1:
+state1:
                 temp_r3_3 = (u8*)base + 0x3C;
                 SetStateDA7B8(arg0,(Triple*)temp_r3_3);
                 return;
-            case 2:
+state2:
                 temp_r3_4 = (u8*)base + 0x48;
                 SetStateDA7B8(arg0,(Triple*)temp_r3_4);
                 return;
-            default:
+stateDefault:
                 temp_r3_5 = (u8*)base + 0x54;
                 SetStateDA7B8(arg0,(Triple*)temp_r3_5);
-                break;
+                return;
             }
         }
     }
