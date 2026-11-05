@@ -1,5 +1,27 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct StreamReader {
+virtual void slot0();
+virtual void slot1();
+virtual void slot2();
+virtual u32 read(void*,u32);
+virtual void slot4();
+virtual void slot5();
+virtual void slot6();
+virtual void slot7();
+virtual void slot8();
+virtual void slot9();
+virtual void slot10();
+virtual void slot11();
+virtual void slot12();
+virtual void slot13();
+virtual void slot14();
+virtual void seek(s32,s32);
+};
+extern "C" s32 fn_802A86F0(void*,void*,u32);
+#pragma cplusplus reset
+
 
 static inline s32 StreamHeaderValid(void *p) {
     if (M2C_FIELD(p,u32*,0) != 0x5253544D) return 0;
@@ -557,6 +579,35 @@ M2C_FIELD(arg1,s32*,56)=M2C_FIELD(r,s32*,44);
 M2C_FIELD(arg1,s32*,60)=M2C_FIELD(r,s32*,48);
 return 1;
 }
+
+s32 fn_802A86F0(void *arg0, void *arg1, u32 arg2) {
+u8 buffer[0x60];
+void *header;
+void *stream;
+u32 size;
+void *data;
+stream=M2C_FIELD(arg0,void**,0);
+((void (*)(void*,s32,s32))M2C_FIELD(*(void**)stream,void**,0x44))(stream,0,0);
+header=(void*)(((u32)buffer+31)&~31);
+stream=M2C_FIELD(arg0,void**,0);
+if(((u32 (*)(void*,void*,u32))M2C_FIELD(*(void**)stream,void**,0x14))(stream,header,0x40)!=0x40) return 0;
+if(!StreamHeaderValid(header)) return 0;
+if(M2C_FIELD(header,u32*,0x18)>arg2) return 0;
+size=M2C_FIELD(header,u32*,0x10)+M2C_FIELD(header,u32*,0x14);
+stream=M2C_FIELD(arg0,void**,0);
+((void (*)(void*,s32,s32))M2C_FIELD(*(void**)stream,void**,0x44))(stream,0,0);
+stream=M2C_FIELD(arg0,void**,0);
+if(((u32 (*)(void*,void*,u32))M2C_FIELD(*(void**)stream,void**,0x14))(stream,arg1,size)!=size) return 0;
+if(StreamHeaderValid(arg1)){
+M2C_FIELD(arg0,void**,4)=arg1;
+data=(u8*)arg1+M2C_FIELD(arg1,u32*,0x10);
+M2C_FIELD(arg0,void**,8)=data;
+data=(u8*)data+8;
+fn_802AFB70(*(u8*)data,M2C_FIELD(data,s32*,4),data);
+}
+return 1;
+}
+
 #pragma scheduling reset
 u8 fn_802A88C0(void *arg0) {
     u8 *fn_802AFB70(u8, s32, void *);
