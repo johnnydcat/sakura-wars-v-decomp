@@ -11878,10 +11878,11 @@ void fn_8025DEB8(void) {
 }
 
 void fn_8025DEBC(void *arg0) {
-    s32 v5, v6, v7, s9, s10, v0;
+    s32 v5, v6, v7;
+    s16 b, a;
+    s32 s9, s10, v0;
     s32 q9, q10, w9, w10;
     s32 h9, h10, base;
-    s16 a, b;
 
     v5 = M2C_FIELD(arg0, s32 *, 0xC18);
     v0 = M2C_FIELD(arg0, s32 *, 0xC20);
