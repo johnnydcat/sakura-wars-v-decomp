@@ -5846,6 +5846,7 @@ s32 fn_80244730(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return temp_r31;
 }
 
+#pragma global_optimizer off
 s32 fn_802448E0(void *arg0, s32 arg1) {
 M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
 void fn_80244D04(void *);
@@ -5877,7 +5878,7 @@ while(node) {node=*(void **)node;result++;}
 fn_80244CD8();
 return result;
 }
-
+#pragma global_optimizer reset
 void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest) {
     *out = *src;
     rest->size = out->size;
