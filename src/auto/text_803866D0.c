@@ -1498,7 +1498,7 @@ void fn_8038DE78(void *arg0) {
 #pragma global_optimizer off
 M2C_UNK fn_8038DE88(s32 output, void *const *arg1, void *const *arg2, s32 inputCount, f32 arg4) {
  void fn_8039EBFC();
- M2C_UNK fn_8039EF84(s32,s32,f32,f32);
+ 
  void fn_8039FBA4(f32 *,f32 *);
  extern const f32 lbl_80575958, lbl_8057595C;
  f32 one, zero;
