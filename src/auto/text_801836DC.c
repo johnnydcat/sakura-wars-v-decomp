@@ -13499,17 +13499,19 @@ f32 fn_801CEB3C(s32 arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
 f32 fn_801CE0E4(f32,f32); f32 fn_801CE0F4(f32,f32);
 f32 rect[4];
 f32 area=(arg1[2]-arg1[0])*(arg1[3]-arg1[1]);
-s32 i;
 f32 *p;
+s32 inverse;
+s32 i;
 if(!arg4) area=-area;
+inverse=!arg4;
 p=arg2;
-for(i=0;i<arg3;i++,p+=4) {
+for(i=0;i<arg3;p+=4,i++) {
 rect[0]=fn_801CE0F4(arg1[0],p[0]);
 rect[1]=fn_801CE0F4(arg1[1],p[1]);
 rect[2]=fn_801CE0E4(arg1[2],p[2]);
 rect[3]=fn_801CE0E4(arg1[3],p[3]);
 if(rect[0]<rect[2] && rect[1]<rect[3])
-area+=fn_801CEB3C(arg0,rect,arg2+(i+1)*4,arg3-i-1,!arg4);
+area+=fn_801CEB3C(arg0,rect,arg2+(i+1)*4,arg3-i-1,inverse);
 }
 return area;
 }
