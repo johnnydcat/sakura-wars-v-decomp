@@ -1,6 +1,9 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
+static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32 v, u32 color) {
+ p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
+}
 typedef struct UnkA2FC0 { u8 pad[0x34]; struct { s32 a, b, c, d; } member; } UnkA2FC0;
 
 extern M2C_UNK lbl_8043B210[24];
@@ -2292,7 +2295,9 @@ M2C_UNK fn_800B694C(void *);
 void fn_800AE038(void *,s32);
 extern u8 lbl_803EC290[];
 extern f32 lbl_80571D78,lbl_80571D7C;
+f32 x,y;
 fn_800B694C(arg0);
+x=lbl_80571D78; y=lbl_80571D7C;
 M2C_FIELD(arg0,void **,0x10)=lbl_803EC290;
 M2C_FIELD(arg0,s32 *,0x110)=arg1;
 M2C_FIELD(arg0,f32 *,0x114)=lbl_80571D78;
@@ -4134,13 +4139,13 @@ M2C_FIELD(arg0,s32 *,0x38)=arg2;
 M2C_FIELD(arg0,s32 *,0x3C)=arg3;
 if(arg2==0 || arg3==0) {
 fn_800179FC((s32)arg0,(void *)lbl_803B9520);
-M2C_FIELD(arg0,u32 *,4)|=0x40000000;
+M2C_FIELD(arg0,s32 *,4)|=0x40000000;
 return arg0;
 }
-{ u32 flags=M2C_FIELD(arg0,u32 *,4);
+{ s32 flags=M2C_FIELD(arg0,s32 *,4);
 M2C_FIELD(arg0,s32 *,0x54)=-1;
 M2C_FIELD(arg0,f32 *,0x58)=lbl_80571E20;
-M2C_FIELD(arg0,u32 *,4)=flags|0x80000000; }
+M2C_FIELD(arg0,s32 *,4)=flags|0x80000000; }
 return arg0;
 }
 
