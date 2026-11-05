@@ -4021,6 +4021,7 @@ void fn_800AFCCC(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 s32 fn_800AFD60(void *arg0,s32 *arg1) {
 s32 fn_800BE65C(s32 *);
 s32 fn_8000D7B8(s32);
@@ -4028,10 +4029,10 @@ void *fn_8000D760(s32);
 void *fn_8035F4FC(void *,s32 *);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
-u8 *table;
 s32 index;
+u8 *table;
 u32 end;
-u32 offset,size,b,a;
+u32 a,b,offset,size;
 void *p;
 s32 *cur;
 s32 count=fn_800BE65C(arg1);
@@ -4047,12 +4048,12 @@ table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x1C),(s32)table,M2C_FIELD(arg0,s32 *,0x14)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x20),(s32)table+M2C_FIELD(arg0,s32 *,0x14)*4,M2C_FIELD(arg0,s32 *,0x14)*4);
 a=arg1[1];b=arg1[2];
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);
 offset=(b>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 end=size+(u32)cur;
 for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
@@ -4070,7 +4071,8 @@ return 1;
 fail:
 return 0;
 }
-#pragma use_lmw_stmw on
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 s32 fn_800AFEDC(void *arg0, s32 *arg1) {
 #pragma dont_inline on
 s32 fn_800BE65C(s32 *);
