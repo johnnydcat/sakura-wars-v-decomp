@@ -2406,6 +2406,24 @@ extern "C" void fn_800AE0E4(void *arg0) {
 #pragma cplusplus reset
 
 void *fn_800AE3C4(void *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
+    M2C_UNK fn_800177E8(void *, s32);
+    void fn_800AE5C0(void *);
+    M2C_UNK fn_800B694C(void *);
+    extern u8 lbl_803EC258[];
+    extern char lbl_803B9120[];
+
+    fn_800177E8(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC258;
+    fn_800B694C((u8 *) arg0 + 0x54);
+    fn_800AE5C0(arg0);
+    M2C_FIELD(arg0, u32 **, 0x38) = arg2;
+    M2C_FIELD(arg0, u32 **, 0x3C) = arg3;
+    if (arg2 == NULL || arg3 == NULL || *arg2 != 0x41424441 || *arg3 != 0x41425253) {
+        fn_800179FC((s32) arg0, lbl_803B9120);
+        M2C_FIELD(arg0, u32 *, 0x4) |= 0x40000000;
+        return arg0;
+    }
+    M2C_FIELD(arg0, u32 *, 0x4) |= 0x80000000;
     return arg0;
 }
 
