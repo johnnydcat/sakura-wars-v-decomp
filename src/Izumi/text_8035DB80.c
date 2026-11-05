@@ -3088,8 +3088,8 @@ s32 fn_803619AC(void *arg0,s32 arg1) {
  s32 fn_80362CB8(void*,void*);
  s32 fn_80362DC8(s32,s32,s32);
  f32 x,y,z;
- s32 a2,c1,c2;
- s32 d,c3,c4,c5;
+ s32 a2,c2;
+ s32 d,c1,c3,c4,c5;
  s32 a,b,b2;
  void *p;
  p=*M2C_FIELD(arg0,void***,8);
@@ -4591,7 +4591,7 @@ M2C_UNK fn_80364CC4(const void *arg0) {
 }
 
 s32 fn_80364CF4(void *arg0, u16 code) {
-s32 ret = 0;
+u8 *ret = NULL;
 s32 div;
 s32 size;
 s32 c;
@@ -4607,32 +4607,32 @@ case 16: div = 2; break;
 if (code >= 0x8140 && code <= 0x839F) {
 c = code - 0x8140;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = M2C_FIELD(arg0, s32 *, 0xDA0) + c * size + 0x20;
+ret = M2C_FIELD(arg0, u8 **, 0xDA0) + c * size + 0x20;
 ret -= ((c >> 8) << 6) * size;
 } else if (code >= 0x8890 && code <= 0x8FFF) {
 c = code - 0x8800;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC0);
-ret += size * (u8)c;
+ret = M2C_FIELD(arg0, u8 **, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC0);
+ret += (u8)c * size;
 ret += (c >> 8) * (size * 0xC0);
 ret -= size * 0x90;
 } else if (code >= 0x9040 && code <= 0x987F) {
 c = code - 0x9000;
 size = M2C_FIELD(arg0, u16 *, 0xDE0) * M2C_FIELD(arg0, u16 *, 0xDE2) / div;
-ret = M2C_FIELD(arg0, s32 *, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC4);
-ret += size * (u8)c;
+ret = M2C_FIELD(arg0, u8 **, 0xDA0) + M2C_FIELD(arg0, s32 *, 0xDC4);
+ret += (u8)c * size;
 ret += (c >> 8) * (size * 0xC0);
 ret -= size << 6;
 } else {
 e = M2C_FIELD(arg0, u32 **, 0xDB4);
 for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xDC8); i++, e += 2) {
 if (e[0] == code) {
-ret = M2C_FIELD(arg0, s32 *, 0xDA4) + e[1] + 0x10;
+ret = M2C_FIELD(arg0, u8 **, 0xDA4) + e[1] + 0x10;
 break;
 }
 }
 }
-return ret;
+return (s32)ret;
 }
 
 #pragma dont_inline on
