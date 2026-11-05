@@ -2390,7 +2390,7 @@ void fn_800F3C10(void *arg0) {
     }
 }
 
-void fn_800F3C7C(void *arg0) {
+void fn_800F3C7C(register void *arg0) {
 f32 fn_800B4758(s32);
 s32 fn_800F3F4C(void *,void *,s32,Vec4 *);
 M2C_UNK fn_801CAC58(void *);
@@ -2400,14 +2400,11 @@ extern s32 lbl_8056FFBC;
 extern void *lbl_8056FF68;
 extern const f32 lbl_80572408, lbl_80572400;
 Vec4 pos, result;
-u32 attempt;
-void *actor;
-u32 i;
-u32 count;
 void **list;
-void *owner;
+u32 count, i;
+void *actor;
+u32 attempt;
 f32 step, zero;
-owner=arg0;
 step=lbl_80572408;
 i=0;
 count=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);
@@ -2417,10 +2414,10 @@ for(;i<count;list++,i++) {
 actor=*list;
 if(M2C_FIELD(actor,s32*,0x94)!=M2C_FIELD(lbl_8056FF68,s32*,0x288)) {
 pos=M2C_FIELD(actor,Vec4*,0xBC);
-pos.y-=fn_800B4758(M2C_FIELD(owner,s32*,0x238)+0x7AC);
+pos.y-=fn_800B4758(M2C_FIELD(arg0,s32*,0x238)+0x7AC);
 if(pos.y<zero) pos.y=zero;
 for(attempt=0;attempt<5;attempt++) {
-if(fn_800F3F4C(owner,actor,(s32)&pos,&result)==0) pos.y+=step;
+if(fn_800F3F4C(arg0,actor,(s32)&pos,&result)==0) pos.y+=step;
 else {
 M2C_FIELD(actor,f32*,0xBC)=result.x;
 M2C_FIELD(actor,f32*,0xC0)=result.y;
