@@ -333,18 +333,6 @@ s32 fn_80387F88(void *arg0, s32 arg1) {
     return 1;
 }
 
-static inline void fn_80387FCC_adjust(void *arg0, f32 one) {
-    f32 a = M2C_FIELD(arg0, f32 *, 0x20);
-    f32 b = M2C_FIELD(arg0, f32 *, 0x24);
-    f32 aa = a * a;
-    f32 bb = b * b;
-
-    M2C_FIELD(arg0, f32 *, 0x28) = aa;
-    M2C_FIELD(arg0, f32 *, 0x20) = one / a;
-    M2C_FIELD(arg0, f32 *, 0x24) = one / b;
-    M2C_FIELD(arg0, f32 *, 0x2C) = bb;
-}
-
 s32 fn_80387FCC(void *arg0, u8 *arg1) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
     void fn_8039EBFC();
@@ -2785,7 +2773,7 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  dst=buf;
  for(j=0;j<arg3;j++) {
  src=&((Vertex8039318C *)arg1)[i+j];
- { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; v[0]=x; v[1]=y; v[2]=z; }
+ { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; v[2]=z; v[0]=x; v[1]=y; }
  fn_8039E5C8(v,arg4,v);
  dst->x=v[0]; dst->y=v[1]; dst->z=v[2]; dst->u=src->u; dst->v=src->v; dst->c=src->c; dst++;
  }
