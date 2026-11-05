@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
 static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
 M2C_UNK fn_800179FC(s32,void*,...);
 if(n<0 || n>8) { fn_800179FC((s32)obj,(void*)(text+0x1b),text+0x33,n); return 0; }
@@ -4200,9 +4201,9 @@ s32 *fn_800BE5A4(s32 *);
 s32 *cur;
 u8 *table;
 u32 end;
-u32 offset,a,b,size;
+u32 a,b,size,offset;
 void *p;
-s32 index;
+u32 index;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x44)=count;
 if(!count) return 1;
@@ -5469,22 +5470,36 @@ M2C_UNK fn_800B4350(void *arg0) {
 
 void fn_800B43DC(u8 *arg0, u8 arg1, u8 *arg2) {
     u32 i, j;
-    s32 k;
     s8 idx;
     u8 *grp;
     u8 *e;
     s32 *tbl;
+    s32 v;
 
     if (arg2 == NULL) return;
     for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18), u32 *, 8); i++) {
         grp = M2C_FIELD(arg0, u8 **, 0x1C) + i * 0xC;
         for (j = 0; j < grp[8]; j++) {
             e = M2C_FIELD(grp, u8 **, 0) + j * 0x28;
-            for (k = 0; k < 4; k++) {
-                if (arg1 == e[0x20 + k] && (idx = e[0x24 + k]) >= 0) {
-                    tbl = M2C_FIELD(arg2 + k * 0x10, s32 **, 0x18);
-                    M2C_FIELD(e, s32 *, k * 4) = (tbl == NULL || (u32)idx >= M2C_FIELD(arg2 + k * 0x10, u32 *, 0x14)) ? 0 : tbl[idx];
-                }
+            if (arg1 == e[0x20] && (idx = e[0x24]) >= 0) {
+                tbl = M2C_FIELD(arg2, s32 **, 0x18);
+                if (tbl == NULL || (u32)idx >= M2C_FIELD(arg2, u32 *, 0x14)) v = 0; else v = tbl[idx];
+                M2C_FIELD(e, s32 *, 0) = v;
+            }
+            if (arg1 == e[0x21] && (idx = e[0x25]) >= 0) {
+                tbl = M2C_FIELD(arg2, s32 **, 0x28);
+                if (tbl == NULL || (u32)idx >= M2C_FIELD(arg2, u32 *, 0x24)) v = 0; else v = tbl[idx];
+                M2C_FIELD(e, s32 *, 4) = v;
+            }
+            if (arg1 == e[0x22] && (idx = e[0x26]) >= 0) {
+                tbl = M2C_FIELD(arg2, s32 **, 0x38);
+                if (tbl == NULL || (u32)idx >= M2C_FIELD(arg2, u32 *, 0x34)) v = 0; else v = tbl[idx];
+                M2C_FIELD(e, s32 *, 8) = v;
+            }
+            if (arg1 == e[0x23] && (idx = e[0x27]) >= 0) {
+                tbl = M2C_FIELD(arg2, s32 **, 0x48);
+                if (tbl == NULL || (u32)idx >= M2C_FIELD(arg2, u32 *, 0x44)) v = 0; else v = tbl[idx];
+                M2C_FIELD(e, s32 *, 0xC) = v;
             }
         }
     }
@@ -5755,26 +5770,30 @@ void fn_800B4A54(struct { u8 pad[4]; f32 unk4; s32 unk8; s32 unkC; s32 unk10; s3
     }
 }
 
+#pragma global_optimizer off
 f32 fn_800B4CC0(void *arg0, f32 t) {
 M2C_UNK fn_8000ED4C(char *,...);
 f32 fn_800B4E48(void *,void *,f32);
 extern char lbl_803B9430[];
 extern const f32 lbl_80571DD0;
-s32 count=M2C_FIELD(arg0,s32*,16);
-s32 i,off;
-f32 duration;
+u8 *p,*base;
+s32 off,count,i,n;
+f32 d,duration,end,start;
+count=M2C_FIELD(arg0,s32*,16);
 if(count==0) {fn_8000ED4C(lbl_803B9430+24); return lbl_80571DD0;}
 if(t<lbl_80571DD0) t=lbl_80571DD0;
 duration=M2C_FIELD(arg0,f32*,4);
 if(t>duration) {
-if(M2C_FIELD(arg0,s32*,20)) {f32 d=t-duration;t=d-duration*(s32)(d/duration);}
+if(M2C_FIELD(arg0,s32*,20)) {d=t-duration;t=d-duration*(s32)(d/duration);}
 else t=duration;
 }
-for(i=0,off=0;i<M2C_FIELD(arg0,s32*,16);i++,off+=20) {
-u8 *base=M2C_FIELD(arg0,u8**,8);
-u8 *p=base+off;
-f32 start=M2C_FIELD(p,f32*,12),end=M2C_FIELD(p,f32*,16);
+n=M2C_FIELD(arg0,s32*,16);
+for(i=0,off=0;n>0;--n) {
+base=M2C_FIELD(arg0,u8**,8);
+p=base+off;
+start=M2C_FIELD(p,f32*,12);
 if(t==start) return M2C_FIELD(base+i*20,f32*,0);
+end=M2C_FIELD(p,f32*,16);
 if(t==end) return M2C_FIELD(base+i*20,f32*,8);
 if(t>start && t<end) {
 p=base+i*20;
@@ -5784,10 +5803,11 @@ if(t<M2C_FIELD(p,f32*,12)) {
 if(i>0) return M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(i-1)*20,f32*,8);
 return M2C_FIELD(M2C_FIELD(arg0,u8**,8),f32*,0);
 }
+off+=20; ++i;
 }
 return M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(count-1)*20,f32*,8);
 }
-
+#pragma global_optimizer reset
 f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
     extern const f32 lbl_80571DD4;
     extern f32 lbl_80571DE0;
