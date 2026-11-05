@@ -4061,18 +4061,26 @@ extern volatile u16 *__memReg;
 u64 OSGetTime(void);
 u8 fn_80312050(void);
 u32 last,now;
-u32 hi,lo,check;
+u32 check;
 s64 start;
 if(M2C_FIELD(__GXData,u8*,0x5FA) && fn_80312050()){
-hi=__memReg[0x27];
-do{check=hi;lo=__memReg[0x28];hi=__memReg[0x27];}while(hi!=check);
+{
+volatile u16 *mem=__memReg;
+u32 hi,lo,prev;
+hi=mem[0x27];
+do{prev=hi;lo=mem[0x28];hi=mem[0x27];}while(hi!=prev);
 last=((u32)hi<<16)|lo;
+}
 do{
 start=OSGetTime();
 while((s64)OSGetTime()-start<=8){}
-hi=__memReg[0x27];
-do{check=hi;lo=__memReg[0x28];hi=__memReg[0x27];}while(hi!=check);
+{
+volatile u16 *mem=__memReg;
+u32 hi,lo,prev;
+hi=mem[0x27];
+do{prev=hi;lo=mem[0x28];hi=mem[0x27];}while(hi!=prev);
 now=((u32)hi<<16)|lo;
+}
 check=last;
 last=now;
 }while(now!=check);
@@ -4279,10 +4287,11 @@ void __GXPEInit(void) {
     __peReg[5] |= 0xF;
 }
 
+#pragma dont_inline off
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
-void *gx=*(void * const *)&__GXData;
+void *gx=__GXData;
 if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
@@ -4290,7 +4299,6 @@ GXFlushPrimitive(gx);
 *(volatile u8*)0xCC008000=arg1|arg0;
 *(volatile u16*)0xCC008000=arg2;
 }
-
 void fn_80313B40(void)
 {
     extern void *__GXData;
@@ -5739,7 +5747,7 @@ extern void *__GXData;
 extern u32 lbl_80422780[10];
 u32 texmap=(u32)map & ~0x100U;
 void *gx=__GXData;
-void *pair=(u8*)gx + (stage/2)*4;
+GXTevOrderRegs *pair=(GXTevOrderRegs *)((u8*)gx + (stage/2)*4);
 u32 reg, channel, enabled;
 M2C_FIELD((u8*)gx+stage*4,u32*,0x5A4)=map;
 texmap=texmap>=8 ? 0 : texmap;
@@ -5748,32 +5756,33 @@ coord=0;
 M2C_FIELD(gx,u32*,0x5E8)&=~(1U<<stage);
 } else M2C_FIELD(gx,u32*,0x5E8)|=1U<<stage;
 if(stage&1) {
-reg=M2C_FIELD(pair,u32*,0x150);
+reg=pair->order;
 reg=__rlwimi(reg,texmap,12,17,19);
 reg=__rlwimi(reg,coord,15,14,16);
-M2C_FIELD(pair,u32*,0x150)=reg;
+pair->order=reg;
 channel=color==255 ? 7 : lbl_80422780[color];
 reg=__rlwimi(reg,channel,19,10,12);
-M2C_FIELD(pair,u32*,0x150)=reg;
+pair->order=reg;
 enabled=map!=255 && !(map&0x100);
 reg=__rlwimi(reg,enabled,18,13,13);
-M2C_FIELD(pair,u32*,0x150)=reg;
+pair->order=reg;
 } else {
-reg=M2C_FIELD(pair,u32*,0x150);
+reg=pair->order;
 reg=__rlwimi(reg,texmap,0,29,31);
 reg=__rlwimi(reg,coord,3,26,28);
-M2C_FIELD(pair,u32*,0x150)=reg;
+pair->order=reg;
 channel=color==255 ? 7 : lbl_80422780[color];
 reg=__rlwimi(reg,channel,7,22,24);
-M2C_FIELD(pair,u32*,0x150)=reg;
+pair->order=reg;
 enabled=map!=255 && !(map&0x100);
 reg=__rlwimi(reg,enabled,6,25,25);
-M2C_FIELD(pair,u32*,0x150)=reg;
+pair->order=reg;
 }
 *(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=M2C_FIELD(pair,u32*,0x150);
-M2C_FIELD(__GXData,u16*,2)=0;
-M2C_FIELD(__GXData,u32*,0x5FC)|=1;
+gx=__GXData;
+*(volatile u32*)0xCC008000=pair->order;
+M2C_FIELD(gx,u16*,2)=0;
+M2C_FIELD(gx,u32*,0x5FC)|=1;
 }
 
 void fn_80316630(s32 arg0) {
