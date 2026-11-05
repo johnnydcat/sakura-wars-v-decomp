@@ -314,6 +314,60 @@ extern "C" void fn_8017C554(void *arg0) {
     }
 }
 
+void fn_8017C630(void *arg0) {
+    M2C_UNK fn_8019AD9C(s32, s32);
+    M2C_UNK fn_801849BC(void *, void *);
+    M2C_UNK fn_8009AE54(s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    extern s32 lbl_8056FF88;
+    extern char lbl_8056ED60[8];
+    extern void *lbl_8056FC10;
+    Variant v;
+    void *param, *name, *obj;
+    s32 count;
+
+    if (!(M2C_FIELD(arg0, s32 *, 0x2D4) & 1)) {
+        if (VariantInt((Variant *) ((u8 *) arg0 + 0x14)) >= 0) {
+            fn_8019AD9C(VariantInt((Variant *) ((u8 *) arg0 + 0x14)), 1);
+        }
+        param = lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL;
+        if (M2C_FIELD(arg0, s32 *, 0x38) != 2) {
+            name = lbl_8056ED60;
+        } else {
+            name = M2C_FIELD(arg0, void **, 0x2C);
+            if (name) name = (u8 *) name + 0xC;
+            else name = lbl_8056FC10;
+        }
+        fn_801849BC(param, name);
+        M2C_FIELD(arg0, s32 *, 0x2D4) |= 1;
+        return;
+    }
+    param = lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL;
+    if (M2C_FIELD(param, s32 *, 0x64) == 0) {
+        v.obj = NULL;
+        v.value.i = 1;
+        v.type = 0;
+        if (v.obj != NULL) {
+            if (--M2C_FIELD(v.obj, s32 *, 8) == 0) {
+                fn_8037D0E8(0, 0);
+            }
+        }
+        v.obj = NULL;
+        M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+        fn_8009AE54((s32) arg0 + 0x29C, &v);
+        if (&v.obj != NULL) {
+            obj = v.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    }
+}
+
 #pragma cplusplus on
 extern "C" void fn_8017C7CC(void *arg0) {
 M2C_UNK fn_8009AE54(s32, Variant *);
@@ -1122,9 +1176,11 @@ void fn_8017E4C8(void *arg0) {
     Variant a;
     void *obj;
     s32 count;
+    s32 mgr;
     u32 size;
 
-    size = fn_8019CEF0(lbl_8056FF88, fn_800D9798() + 0x980) + 0x980;
+    mgr = lbl_8056FF88;
+    size = fn_8019CEF0(mgr, fn_800D9798() + 0x980) + 0x980;
     if (size > fn_800D97D4()) {
         fn_8000ED4C(lbl_803C1AC0 + 0xD7, size, fn_800D97D4());
         b.obj = NULL; b.value.i = 0; b.type = 0;
