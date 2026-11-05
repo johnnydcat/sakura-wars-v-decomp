@@ -17,6 +17,12 @@ void fn_8039CEF4(f32, f32, f32, f32);
 #pragma function_align 4
 #include "stdarg.h"
 
+typedef struct State8038C7AC {
+    f32 unk0, unk4, unk8, unkC;
+    f32 unk10, unk14, unk18, unk1C;
+    f32 unk20, unk24, unk28, unk2C, unk30, unk34;
+} State8038C7AC;
+
 s32 fn_8039AE3C(f32 farg0);
 f32 fn_8039AE58(s32 arg0);
 f32 fn_8039AE80(u32 arg0);
@@ -866,9 +872,10 @@ void fn_8038C190(void *arg0, void *arg1, s32 arg2, u32 arg3) {
 M2C_UNK fn_80393AFC(s32);
 s32 fn_80389E04(s32,s32,const u8*,void*);
 M2C_UNK fn_8038BE18(s32,s32,s32,s32);
-s32 id, offset;
-u32 i, n;
+s32 offset;
+u32 i,n;
 void *entry;
+s32 id;
 if(M2C_FIELD(arg1,s32*,0)!=0) {
 fn_80393AFC((s32)arg0);
 i=0;lbl_8056D620[4]=0;offset=0;
@@ -9073,25 +9080,25 @@ s32 fn_803A7760(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern const f32 lbl_80575C20, lbl_80575C24;
 M2C_UNK fn_803A7A7C(void *arg0) {
-    u8 *p;
     s32 i;
+    u8 *p;
 
-    p = arg0;
-    M2C_FIELD(p, u8 *, 0x0) = 0;
-    M2C_FIELD(p, s32 *, 0x4) = 0;
-    M2C_FIELD(p, s32 *, 0x8) = 0;
-    M2C_FIELD(p, s32 *, 0x10) = 0;
-    M2C_FIELD(p, s32 *, 0x24) = 0;
-    M2C_FIELD(p, s32 *, 0x2c) = 0;
-    M2C_FIELD(p, s32 *, 0xc) = 0;
-    M2C_FIELD(p, s32 *, 0x14) = 0;
-    M2C_FIELD(p, s32 *, 0x28) = 0;
-    M2C_FIELD(p, s32 *, 0x30) = 0;
-    M2C_FIELD(p, s32 *, 0x18) = 0;
-    M2C_FIELD(p, u8 *, 0x1c) = 0;
-    M2C_FIELD(p, s32 *, 0x20) = 0;
-    M2C_FIELD(p, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, u8 *, 0x0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x2c) = 0;
+    M2C_FIELD(arg0, s32 *, 0xc) = 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, u8 *, 0x1c) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
     for (i = 0; i < 2; i++) {
+        p = (u8 *)arg0 + i * 0xb4;
         M2C_FIELD(p, u16 *, 0x38) = 0;
         M2C_FIELD(p, u16 *, 0x3a) = 0;
         M2C_FIELD(p, u16 *, 0x3c) = 0;
@@ -9135,7 +9142,6 @@ M2C_UNK fn_803A7A7C(void *arg0) {
         M2C_FIELD(p, s32 *, 0xdc) = 0;
         M2C_FIELD(p, s32 *, 0xe0) = 0;
         M2C_FIELD(p, f32 *, 0xe4) = lbl_80575C20;
-        p += 0xb4;
     }
 }
 
