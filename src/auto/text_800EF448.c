@@ -6566,7 +6566,7 @@ void fn_80104A60(void *arg0, s32 arg1) {
 }
 #pragma pop
 
-void *fn_80104AD4(void *arg0) {
+void *fn_80104AD4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80192BB8(void *);
     extern u8 lbl_803FA9A8[88];
     extern const f32 lbl_80572624;
@@ -9980,6 +9980,34 @@ void fn_80111408(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
         fn_80111450(arg0);
     }
+}
+
+void fn_80111450(s32 arg0) {
+    s32 fn_8019F2E8(s32, s32, s32);
+    void fn_801110B4(s32);
+    extern s32 lbl_8056FFBC;
+    s32 count;
+
+    count = 0;
+    if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1B5F, 0) != 0) {
+        count = 1;
+    }
+    if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1B60, 0) != 0) {
+        count += 1;
+    }
+    if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1B61, 0) != 0) {
+        count += 1;
+    }
+    if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1B62, 0) != 0) {
+        count += 1;
+    }
+    if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1B63, 0) != 0) {
+        count += 1;
+    }
+    if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1B64, 0) != 0) {
+        count += 1;
+    }
+    fn_801110B4(count);
 }
 
 #pragma dont_inline on
