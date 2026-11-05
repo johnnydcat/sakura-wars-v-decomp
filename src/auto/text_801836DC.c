@@ -9115,13 +9115,15 @@ void fn_801AF258(s32 arg0, s32 arg1) {
     s32 fn_801C113C();
     void **head;
     void *obj;
+    s32 flag;
 
     if (!(M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000)) {
         fn_801AB88C((void *) arg0, arg1);
         switch (arg1) {
         case 0x1C:
             fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8));
-            if (fn_801C113C() == 0) {
+            flag = fn_801C113C() == 0;
+            if (flag) {
                 fn_801AB8CC((void *) arg0, 1, 3, 0);
             } else {
                 fn_801AB8CC((void *) arg0, 1, 2, 0);
@@ -9141,7 +9143,8 @@ void fn_801AF258(s32 arg0, s32 arg1) {
             break;
         case 0x1D:
             fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8));
-            if (fn_801C113C() == 0) {
+            flag = fn_801C113C() == 0;
+            if (flag) {
                 fn_801AB8CC((void *) arg0, 0, 3, 0);
             } else {
                 fn_801AB8CC((void *) arg0, 3, 2, 0);
