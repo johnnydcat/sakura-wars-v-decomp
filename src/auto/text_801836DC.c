@@ -972,6 +972,7 @@ void fn_801853FC(void *arg0) {
     s32 item;
     u32 flags;
     u32 kind;
+    f32 scale;
     if ((M2C_FIELD(arg0,u32*,4)&0x20000000) && !(M2C_FIELD(arg0,u32*,0x4C)&2) && lbl_805732FC!=M2C_FIELD(M2C_FIELD(arg0,void**,0x48),f32*,8)) {
         fn_80363004(lbl_805709A0);
         M2C_FIELD(arg0,u32*,0x50)=M2C_FIELD(M2C_FIELD(lbl_805709A0,void**,0x120),u16*,0x42);
@@ -984,7 +985,8 @@ void fn_801853FC(void *arg0) {
             lbl_8056F518=0;
             fn_8001A974(lbl_8056FF78);
         }
-        fn_801CDF04(lbl_805709A0,M2C_FIELD(M2C_FIELD(arg0,void**,0x48),f32*,8)*M2C_FIELD(lbl_8056FFBC,f32*,0x40));
+        scale=M2C_FIELD(lbl_8056FFBC,f32*,0x40);
+        fn_801CDF04(lbl_805709A0,M2C_FIELD(M2C_FIELD(arg0,void**,0x48),f32*,8)*scale);
         for (i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x5C);offset+=4,++i) {
             item=M2C_FIELD(M2C_FIELD(arg0,u8**,0x54)+offset,s32*,0);
             if (item!=0) {
@@ -999,7 +1001,6 @@ void fn_801853FC(void *arg0) {
         if (M2C_FIELD(arg0,u32*,0x4C)&8) fn_801873F0(arg0);
     }
 }
-
 void fn_80185554(void *arg0) {
     void fn_8019B20C(void);
     M2C_UNK fn_80362BB0();
