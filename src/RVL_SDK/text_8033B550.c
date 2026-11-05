@@ -4474,7 +4474,7 @@ u8 *fn_80354DE0(u8 *arg0, u32 *arg1) {
  else if((value & 0xF0)==0xE0) {value &=0xF; count=2;}
  else if((value & 0xF8)==0xF0) {value &=7; count=3;}
  else return NULL;
- for(i=count;i>0;i--) {
+ for(i=0;i<count;i++) {
  ch=*arg0++;
  value <<=6;
  if((ch & 0xC0)!=0x80U) return NULL;
