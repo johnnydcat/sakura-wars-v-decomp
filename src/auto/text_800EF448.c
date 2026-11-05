@@ -6532,7 +6532,7 @@ void *fn_801048D4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 extern u8 lbl_803FAA00[];
-void *fn_80104A1C(void *arg0) {
+void *fn_80104A1C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8018C9F0();
     fn_8018C9F0();
     *(void **)((char *)arg0 + 0x10) = lbl_803FAA00;
