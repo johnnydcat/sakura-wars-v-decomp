@@ -5533,16 +5533,16 @@ void *fn_8037253C(void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 
-void fn_803725D0(void *arg0, s32 arg1) {
+void *fn_803725D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8037D2CC(s32, s32, s32);
     void *fn_8037CF7C(s32, s32);
     s32 temp_r3;
 
     temp_r3 = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp_r3 != 0) {
-        fn_8037D2CC(temp_r3, arg1, 0);
+        return (void *)fn_8037D2CC(temp_r3, arg1, 0);
     } else {
-        fn_8037CF7C(arg1, 0);
+        return fn_8037CF7C(arg1, 0);
     }
 }
 
@@ -6645,6 +6645,56 @@ s32 fn_80375250(void *arg0) {
         return 1;
     }
     return 0;
+}
+
+s32 fn_803752B0(void *arg0) {
+s32 fn_8022B2A0(s32,s32);
+s32 fn_8022B43C(s32);
+s32 fn_8022B49C(s32,s32);
+s32 fn_8022C808(s32);
+s32 fn_80375EA0(void);
+void fn_80375EB0(void);
+void fn_80375EC0(void);
+s32 fn_80375ED8(void);
+s32 fn_80375EE0(void);
+s32 fn_8037AA3C(void*,s32);
+void *p;
+u32 t;
+switch(M2C_FIELD(arg0,s32*,0x38)) {
+default: return fn_8037AA3C(arg0,1);
+case 0:
+p=M2C_FIELD(arg0,void**,0x8c);
+if(p) { if(!(M2C_FIELD(p,u32*,4)&0x20000000)) return fn_8037AA3C(arg0,10); }
+else if(M2C_FIELD(arg0,s32*,0x88)) return 1;
+M2C_FIELD(arg0,s32*,0x38)++;
+case 1:
+t=fn_80375EE0();
+if((u32)fn_80375EA0()<=t) return fn_8037AA3C(arg0,10);
+t=fn_80375EE0();
+t=fn_80375ED8()+t;
+if((u32)fn_80375EA0()<=t) { fn_8037C364(M2C_FIELD(arg0,void**,0x30)); return 0; }
+fn_80375EB0();
+M2C_FIELD(arg0,s32*,0x38)++;
+case 2:
+if(M2C_FIELD(arg0,void**,0x8c)) {
+if(M2C_FIELD(arg0,s32*,0x94)==-1) { fn_80375EC0(); return fn_8037AA3C(arg0,10); }
+M2C_FIELD(arg0,s32*,0x88)=fn_8022B49C(M2C_FIELD(arg0,s32*,0x90),M2C_FIELD(arg0,s32*,0x94));
+} else {
+M2C_FIELD(arg0,s32*,0x88)=fn_8022B2A0(M2C_FIELD(arg0,s32*,0x20),M2C_FIELD(arg0,s32*,0x98));
+if(!M2C_FIELD(arg0,s32*,0x88)) { fn_80375EC0(); return fn_8037AA3C(arg0,10); }
+}
+M2C_FIELD(arg0,s32*,0x38)++;
+case 3:
+if(!fn_8022B43C(M2C_FIELD(arg0,s32*,0x88))) {
+if(fn_8022C808(M2C_FIELD(arg0,s32*,0x88))==4) {
+fn_80375EC0();
+return fn_8037AA3C(arg0,10);
+}
+return 0;
+}
+M2C_FIELD(arg0,u16*,0x16)=1;
+return 1;
+}
 }
 
 s32 fn_80375474(void) {
