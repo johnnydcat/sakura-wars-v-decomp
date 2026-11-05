@@ -16117,7 +16117,7 @@ extern "C" void *fn_800D8DDC(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
-void *fn_800D8E94(void *arg0) {
+void *fn_800D8E94(void *arg0, void *parent) {
     s32 fn_800116AC(M2C_UNK *);
     M2C_UNK fn_800D62F4(void *, s32, M2C_UNK);
     M2C_UNK fn_800D7FE8();
