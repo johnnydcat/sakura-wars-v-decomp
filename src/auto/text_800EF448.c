@@ -23,6 +23,8 @@ extern const UnkOffsetEntry lbl_803BCB28[12];
 typedef struct { s32 a; s32 b; } Pair;
 typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
 
+typedef struct { f32 x, y, z, w; } UnkVec4_1045;
+
 typedef struct UnkVec3 {
     f32 x;
     f32 y;
@@ -2815,8 +2817,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
-    void *dst;
     void *mat;
+    void *dst;
     f32 temp_f1;
     s32 index;
 
@@ -2828,8 +2830,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
+        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
