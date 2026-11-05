@@ -1502,12 +1502,11 @@ s32 fn_80342420(s32 arg0) {
     return arg0;
 }
 
-u32 fn_80342450(void *arg0, u32 arg1, s32 arg2) {
+u32 fn_80342450(void *arg0, u32 arg1, s32 align) {
 M2C_UNK fn_803519D0(void *);
 M2C_UNK fn_80351AB0(void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-s32 align = arg2;
 u32 size = arg1;
 if(size==0) size=1;
 size=(size+3)&~3;
@@ -5613,30 +5612,7 @@ void SCInit(void) {
     }
 }
 
-u32 SCCheckStatus(void) {
- s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
- s32 fn_803579F0(void *,s32);
- M2C_UNK memcpy(void *,void *,s32); M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
- extern u8 BgJobStatus_80570808, lbl_8057081D;
- extern M2C_UNK Control_804EF140[100]; extern u8 ConfBuf_804EF2E0[];
- u8 status; s32 enabled; u8 *buf; u32 size;
- enabled=OSDisableInterrupts(); status=BgJobStatus_80570808;
- if(status==3) {
- BgJobStatus_80570808=1; OSRestoreInterrupts(enabled);
- if(fn_803579F0(M2C_FIELD(Control_804EF140,void **,0x16C),M2C_FIELD(Control_804EF140,s32 *,0x17C))==0) {
- enabled=OSDisableInterrupts();
- if(ConfBuf_804EF2E0!=M2C_FIELD(Control_804EF140,void **,0x16C)) memcpy(ConfBuf_804EF2E0,M2C_FIELD(Control_804EF140,void **,0x16C),0x4000);
- lbl_8057081D=0; OSRestoreInterrupts(enabled);
- } else {
- enabled=OSDisableInterrupts(); buf=M2C_FIELD(Control_804EF140,u8 **,0x16C); size=0x4000;
- memset(buf,0,size);
- if(size>12) { memcpy(buf,"SCv0",4); memcpy(buf+size-4,"SCed",4); M2C_FIELD(buf,u16 *,6)=8; }
- lbl_8057081D=0; OSRestoreInterrupts(enabled);
- }
- status=0; BgJobStatus_80570808=0;
- } else OSRestoreInterrupts(enabled);
- return status;
-}
+
 
 s32 SCReloadConfFileAsync(void *buf, u32 size, void *callback) {
     void OpenCallbackFromReload(s32);
@@ -6400,11 +6376,9 @@ void fn_8035AB20(void) {
  extern u8 lbl_8057088C,lbl_80570888,lbl_80570884;
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  s32 i;
- u8 *base=lbl_804F7600;
- s32 *a=(s32 *)(base+0);
- s32 *b=(s32 *)lbl_804F8800;
- s32 *c=(s32 *)lbl_804F9A00;
+ s32 *a; s32 *b; s32 *c;
  lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
+ a=(s32 *)lbl_804F7600; b=(s32 *)lbl_804F8800; c=(s32 *)lbl_804F9A00;
  lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
  for(i=0;i<288;i++) {*a++=0; *b++=0; *c++=0;}
