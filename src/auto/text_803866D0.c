@@ -507,6 +507,44 @@ void fn_803882CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+s32 fn_803882DC(void *arg0, void *arg1) {
+    s32 fn_8039B1D0(s32 *);
+    u8 *fn_8039B1D8(u8 *);
+    void fn_8039AFEC(u8 *, s32);
+    void fn_80382D68(s32, s32);
+    u8 *var_r28;
+    u8 *var_r29;
+    u32 *data;
+    u32 x;
+    f32 y;
+    SwPair *pair;
+
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    if (fn_8039B1D0((s32 *) arg1) == 0x484C4D54) {
+        var_r28 = fn_8039B1D8(arg1);
+        if (fn_8039B1D0((s32 *) var_r28) == 0x4B464C4D) {
+            var_r29 = fn_8039B1D8(var_r28);
+            if (!(M2C_FIELD(var_r28, u16 *, 0xC) & 0x100)) {
+                fn_8039AFEC(var_r28, 1);
+            }
+            data = (u32 *) var_r29;
+            x = data[0];
+            data[0] = SwapU32(x);
+            y = M2C_FIELD(data, f32 *, 4);
+            M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
+            pair = (SwPair *) M2C_FIELD(data, void **, 8);
+            if (pair != NULL) {
+                *pair = SwPair_Swap(*pair);
+            }
+            M2C_FIELD(arg0, void **, 0) = var_r29;
+            M2C_FIELD(arg0, void **, 4) = arg1;
+            return 1;
+        }
+    }
+    fn_80382D68(3, 0xD);
+    return 0;
+}
+
 void fn_80388408(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
