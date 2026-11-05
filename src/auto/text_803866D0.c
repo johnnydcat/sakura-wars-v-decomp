@@ -3,6 +3,7 @@
 M2C_UNK fn_8039EF84(s32, s32, f32, f32);
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
 typedef struct { f32 x, y, z; } Vec8039318C;
+static inline void Vec8039318C_Set(f32 *v, f32 x, f32 y, f32 z) { v[0]=x; v[1]=y; v[2]=z; }
 extern u8 lbl_80439F30[];
 extern s32 lbl_80570BC0;
 extern const f32 lbl_80575AC0;
