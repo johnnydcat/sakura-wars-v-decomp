@@ -391,9 +391,9 @@ static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
 
 static inline void CenterBounds_8005E058(void *arg0, f32 x, f32 y, f32 z) {
  extern const f32 lbl_80571654, lbl_8057165C;
- f32 dx=M2C_FIELD(arg0,f32 *,0x54)-x;
- f32 dy=M2C_FIELD(arg0,f32 *,0x58)-y;
  f32 dz=M2C_FIELD(arg0,f32 *,0x5C)-z;
+ f32 dy=M2C_FIELD(arg0,f32 *,0x58)-y;
+ f32 dx=M2C_FIELD(arg0,f32 *,0x54)-x;
  M2C_FIELD(arg0,f32 *,0x50)=lbl_80571654;
  M2C_FIELD(arg0,f32 *,0x5C)=dz*lbl_8057165C;
  M2C_FIELD(arg0,f32 *,0x58)=dy*lbl_8057165C;
