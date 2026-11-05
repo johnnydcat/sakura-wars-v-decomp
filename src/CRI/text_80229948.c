@@ -3191,9 +3191,9 @@ s32 fn_8023223C(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_8023229C(s32 arg0, s32 arg1, s32 arg2) {
     void fn_802449D0(BufRange *, s32, BufRange *, BufRange *);
     void *obj;
-    BufRange rest, range;
-    s32 block;
+    BufRange range, rest;
     s32 n;
+    s32 block;
     s32 first;
 
     obj = M2C_FIELD(arg0, void **, 0x14);
@@ -14197,7 +14197,7 @@ extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
 s32 mode,tableoff,hy,hx,ptr,ptr2,ptr3,offy,offx,chromaY;
 u32 y,x;
 void *table;
-s16 stride0,stride1;
+s32 stride0,stride1;
 s32 off0,off1;
 void *sub;
 void (*f)(void *,s32); void (*g)(void *,s32);
@@ -14205,7 +14205,7 @@ s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
 y=M2C_FIELD(arg4,u32 *,0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
-hy=(y>>31)+y; hx=(x>>31)+x; tableoff=mode*16;
+hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
 ptr=arg2[0]+(hx>>2);
 table=(u8 *)lbl_80473A20+tableoff+((y*8)&8);
@@ -22614,19 +22614,19 @@ extern u8 lbl_803D2230[];
 s32 offset=arg4*16;
 s32 value;
 s32 mode;
-M2C_FIELD(arg3,s32*,offset+4)=arg2;
-M2C_FIELD(arg3,s32*,offset+8)=M2C_FIELD(arg1,s32*,0x44);
+*(s32 *)((u8 *)arg3 + 4 + offset)=arg2;
+*(s32 *)((u8 *)arg3 + 8 + offset)=M2C_FIELD(arg1,s32*,0x44);
 switch(M2C_FIELD(arg0,s32*,4)) {
 case 0x11: case 0x31: case 0x41: case 0x51: case 0x61: case 0x71: case 0xf1: case 0x111: case 0x1001: mode=0; break;
 case 0x21: case 0x101: mode=1; break;
 default: fn_80287C20(0,0,(s32)lbl_803D2230); mode=0; break;
 }
-if(mode==1) M2C_FIELD(arg3,s32*,offset+12)=M2C_FIELD(arg1,s32*,0x48)/2;
-else M2C_FIELD(arg3,s32*,offset+12)=M2C_FIELD(arg1,s32*,0x48);
+if(mode==1) *(s32 *)((u8 *)arg3 + 12 + offset)=M2C_FIELD(arg1,s32*,0x48)/2;
+else *(s32 *)((u8 *)arg3 + 12 + offset)=M2C_FIELD(arg1,s32*,0x48);
 value=M2C_FIELD(arg0,s32*,8);
 if(!value) { value=M2C_FIELD(arg1,s32*,0x44); fn_80287C20(arg0,(s32)arg1,(s32)(lbl_803D2230+0x1f2)); }
 else if(M2C_FIELD(arg0,s32*,0x10)==0) { s32 divisor=M2C_FIELD(arg0,s32*,0x74); if(divisor) value/=divisor; }
-M2C_FIELD(arg3,s32*,offset+16)=value;
+*(s32 *)((u8 *)arg3 + 16 + offset)=value;
 }
 #pragma use_lmw_stmw reset
 
