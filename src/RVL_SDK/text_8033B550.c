@@ -1049,6 +1049,54 @@ s32 fn_8033C5E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
+s32 fn_8033C800(s32 arg0, u32 arg1, void *arg2, u32 arg3, void *arg4, u32 arg5) {
+    extern s32 hid_8056F814;
+    void *iosAllocAligned(s32, u32, u32);
+    s32 __ios_Ipc2(void *, s32);
+    M2C_UNK DCFlushRange(void *, s32);
+    void *req;
+    void **rp;
+    void *r;
+    s32 ret;
+
+    rp = &req;
+    ret = 0;
+    if (rp == NULL) {
+        ret = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 0x40, 0x20);
+        *rp = r;
+        if (r == NULL) {
+            ret = -0x16;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = 0;
+            M2C_FIELD(*rp, s32 *, 0x24) = 0;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = 6;
+            M2C_FIELD(r, s32 *, 8) = arg0;
+        }
+    }
+    if (ret == 0) {
+        r = req;
+        ret = 0;
+        if (r == NULL) {
+            ret = -4;
+        } else {
+            M2C_FIELD(r, s32 *, 0xC) = arg1;
+            M2C_FIELD(r, s32 *, 0x18) = arg4 != NULL ? (s32) ((u8 *) arg4 + 0x80000000) : 0;
+            M2C_FIELD(r, s32 *, 0x1C) = arg5;
+            M2C_FIELD(r, s32 *, 0x10) = arg2 != NULL ? (s32) ((u8 *) arg2 + 0x80000000) : 0;
+            M2C_FIELD(r, s32 *, 0x14) = arg3;
+            DCFlushRange(arg2, arg3);
+            DCFlushRange(arg4, arg5);
+        }
+        if (ret == 0) {
+            ret = __ios_Ipc2(req, 0);
+        }
+    }
+    return ret;
+}
+
 s32 fn_8033CA70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     extern s32 hid_8056F814;
     void *iosAllocAligned(s32, u32, u32);
@@ -5515,6 +5563,62 @@ s32 fn_80356450(s32 arg0, s32 arg1) {
     return 0;
 }
 
+#pragma push
+#pragma global_optimizer off
+s32 fn_80356510(s32 arg0, s32 arg1) {
+    s32 IOS_Open(const char *, s32);
+    s32 fn_8033C110(s32);
+    s32 fn_8033C800(s32, u32, void *, u32, void *, u32);
+    extern char lbl_80435520[];
+    extern s32 lbl_804EF0C0[8];
+    extern s32 lbl_804EF0E0[8];
+    s32 ret;
+    s32 fd;
+    s32 check;
+    s32 closeRet;
+
+    if (fn_80353450() == 0) {
+        check = -1;
+    } else {
+        check = 0;
+    }
+    if (check < 0) {
+        return check;
+    }
+    fd = IOS_Open(lbl_80435520, 0);
+    if (fd < 0) {
+        if (fd == -6) {
+            ret = -0x1D;
+        } else {
+            ret = -0x2A;
+        }
+    } else {
+        ret = 0;
+    }
+    if (ret >= 0) {
+        lbl_804EF0C0[0] = arg0;
+        lbl_804EF0C0[1] = arg1;
+        if (fn_8033C800(fd, 0x17, lbl_804EF0C0, 0x20, lbl_804EF0E0, 0x20) < 0) {
+            ret = -0x2A;
+        } else {
+            ret = 0;
+        }
+        if (ret >= 0) {
+            ret = lbl_804EF0E0[0];
+        }
+        if (fn_8033C110(fd) < 0) {
+            closeRet = -0x2A;
+        } else {
+            closeRet = 0;
+        }
+        if (ret >= 0) {
+            ret = closeRet;
+        }
+    }
+    return ret;
+}
+#pragma pop
+
 s32 fn_80356640(s32 arg0, s32 *arg1) {
     extern s32 lbl_805707DC;
     if (arg1 != NULL) {
@@ -5936,15 +6040,16 @@ extern u32 ItemIDOffsetTblOffset_80570818,lbl_80570814;
 extern u8 lbl_8057081D;
 u8 buf[0x20];
 u8 *base;
-s32 level;
 s32 found;
+s32 level;
 s32 result;
 u16 offset;
+u16 *table;
 found=0;
 level=OSDisableInterrupts();
-if((void*)arg0 != NULL) {
+if((u8*)arg0 != (u8*)NULL) {
 base=ConfBuf_804EF2E0;
-if((u32)arg2<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=((u16*)(base+ItemIDOffsetTblOffset_80570818))[-arg2])!=0)
+if((u32)arg2<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (table=(u16*)(base+ItemIDOffsetTblOffset_80570818),offset=table[-arg2])!=0)
 result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
 else result=0;
 if(result) {
@@ -6579,11 +6684,11 @@ void fn_8035AB20(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  s32 i;
  s32 *a; s32 *b; s32 *c;
- lbl_80570878=lbl_8057087C=lbl_80570880=0;
+ lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
  a=(s32 *)lbl_804F7600; b=(s32 *)lbl_804F8800; c=(s32 *)lbl_804F9A00;
- lbl_8057086C=lbl_80570870=lbl_80570874=0;
+ lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
- for(i=0;i<288;i++) {*a++=0; *b++=0; *c++=0;}
+ for(i=288;i!=0;i--) {*a++=0; *b++=0; *c++=0;}
  memset(&lbl_8057088C,0,3);
  memset(&lbl_80570888,0,3);
  memset(&lbl_80570884,0,3);
