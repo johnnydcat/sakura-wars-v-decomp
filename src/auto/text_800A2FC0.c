@@ -13829,6 +13829,35 @@ extern "C" void fn_800CBA58(void *arg0) {
         M2C_FIELD(arg0, VMotion **, 0x54)->v06(i + 0x15);
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_800CBAC8(void *arg0) {
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(3, 1);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x12C, 1);
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x1E, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x1E, 1, M2C_FIELD(arg0, s32 *, 0x94) * 2);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x1F, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x1F, 1, M2C_FIELD(arg0, s32 *, 0x98) * 2);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x20, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x20, 1, M2C_FIELD(arg0, s32 *, 0x9C) * 2);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x21, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x21, 1, M2C_FIELD(arg0, s32 *, 0xA0) * 2);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x22, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x22, 1, M2C_FIELD(arg0, s32 *, 0xA4) * 2);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x23, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x23, 1, M2C_FIELD(arg0, s32 *, 0xA8) * 2);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x24, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x24, 1, M2C_FIELD(arg0, s32 *, 0xAC) * 2);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x25, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x25, 1, M2C_FIELD(arg0, s32 *, 0xB0) * 2);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x26, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x26, 1, M2C_FIELD(arg0, s32 *, 0xB4) * 2);
+    M2C_FIELD(arg0, VMotion **, 0x54)->v03(0x27, 1);
+    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x54), 0x27, 1, M2C_FIELD(arg0, s32 *, 0xB8) * 2);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
