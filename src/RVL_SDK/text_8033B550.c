@@ -1959,32 +1959,33 @@ void fn_8033F440(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 void fn_8033F570(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  f64 fn_802247DC(f32);
  f32 x,y,len;
+ Vec2D690 *out=arg0;
 
  if(arg1<0) {
  s32 mag=-arg1;
- if(mag<=arg3) M2C_FIELD(arg0,f32*,0)=lbl_805754A8;
- else if(mag>=arg4) M2C_FIELD(arg0,f32*,0)=lbl_805754B4;
- else M2C_FIELD(arg0,f32*,0)=(f32)-(arg1+arg3)/(f32)(arg4-arg3);
- M2C_FIELD(arg0,f32*,0)=-M2C_FIELD(arg0,f32*,0);
- } else if(arg1<=arg3) M2C_FIELD(arg0,f32*,0)=lbl_805754A8;
- else if(arg1>=arg4) M2C_FIELD(arg0,f32*,0)=lbl_805754B4;
- else M2C_FIELD(arg0,f32*,0)=(f32)(arg1-arg3)/(f32)(arg4-arg3);
+ if(mag<=arg3) out->x=lbl_805754A8;
+ else if(mag>=arg4) out->x=lbl_805754B4;
+ else out->x=(f32)-(arg1+arg3)/(f32)(arg4-arg3);
+ out->x=-out->x;
+ } else if(arg1<=arg3) out->x=lbl_805754A8;
+ else if(arg1>=arg4) out->x=lbl_805754B4;
+ else out->x=(f32)(arg1-arg3)/(f32)(arg4-arg3);
 
  if(arg2<0) {
  s32 mag=-arg2;
- if(mag<=arg3) M2C_FIELD(arg0,f32*,4)=lbl_805754A8;
- else if(mag>=arg4) M2C_FIELD(arg0,f32*,4)=lbl_805754B4;
- else M2C_FIELD(arg0,f32*,4)=(f32)-(arg2+arg3)/(f32)(arg4-arg3);
- M2C_FIELD(arg0,f32*,4)=-M2C_FIELD(arg0,f32*,4);
- } else if(arg2<=arg3) M2C_FIELD(arg0,f32*,4)=lbl_805754A8;
- else if(arg2>=arg4) M2C_FIELD(arg0,f32*,4)=lbl_805754B4;
- else M2C_FIELD(arg0,f32*,4)=(f32)(arg2-arg3)/(f32)(arg4-arg3);
-x=M2C_FIELD(arg0,f32*,0);y=M2C_FIELD(arg0,f32*,4);len=x*x+y*y;
+ if(mag<=arg3) out->y=lbl_805754A8;
+ else if(mag>=arg4) out->y=lbl_805754B4;
+ else out->y=(f32)-(arg2+arg3)/(f32)(arg4-arg3);
+ out->y=-out->y;
+ } else if(arg2<=arg3) out->y=lbl_805754A8;
+ else if(arg2>=arg4) out->y=lbl_805754B4;
+ else out->y=(f32)(arg2-arg3)/(f32)(arg4-arg3);
+x=out->x;y=out->y;len=x*x+y*y;
  if(len>lbl_805754B4) {
  len=(f32)fn_802247DC(len);
- x=M2C_FIELD(arg0,f32*,0);y=M2C_FIELD(arg0,f32*,4);
- M2C_FIELD(arg0,f32*,0)=x/len;
- M2C_FIELD(arg0,f32*,4)=y/len;
+ x=out->x;y=out->y;
+ out->x=x/len;
+ out->y=y/len;
  }
 }
 
@@ -8054,6 +8055,52 @@ success:
 done:
  ESP_CloseLib();
 }
+
+#pragma dont_inline on
+void fn_80357050(s32 arg0) {
+ M2C_UNK memset(void*,M2C_UNK,M2C_UNK);M2C_UNK memcpy(void*,void*,s32);
+ s32 ESP_InitLib(void);s32 ESP_GetTitleId(void*);
+ s32 ESP_DiGetTicketView(s32,void*);BOOL OSPlayTimeIsLimited(void);
+ s32 fn_8030CB50(u64,void*,u32*);s32 fn_8030CAB0(u64,void*);
+ M2C_UNK __OSGetPlayTime(void*,s32*,s32*);
+ u8 flags[32];
+ u64 title[4] __attribute__((aligned(32)));
+ u32 count=1;
+ s32 expired,remain,ret;
+ void *ticket,*views,*buffer;
+ u8 *params;
+ OSSetArenaLo(0x81280000);OSSetArenaHi(0x812F0000);
+ if(ESP_InitLib()!=0)fn_80352510();
+ if(ESP_GetTitleId(title)!=0)fn_80352510();
+ ticket=OSAllocFromMEM1ArenaLo(0xE0,32);
+ if((u32)ticket==0)fn_80352510();
+ memset(ticket,0,0xE0);
+ ret=ESP_DiGetTicketView(0,ticket);
+ if(ret==-1017){
+ if(fn_8030CB50(title[0],NULL,&count)!=0)fn_80352510();
+ views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);
+ if((u32)views==0)fn_80352510();
+ if(fn_8030CB50(title[0],views,&count)!=0)fn_80352510();
+ memcpy(ticket,views,0xD8);
+ }else if(ret!=0)fn_80352510();
+ else if(OSPlayTimeIsLimited()){
+ expired=0;remain=-1;
+ __OSGetPlayTime(ticket,&expired,&remain);
+ if(remain==0){fn_80356A50();fn_80352510();}
+ }
+ buffer=OSAllocFromMEM1ArenaLo(0x2000,64);params=(u8*)buffer+0xFE0;
+ memset(buffer,0,0x2000);
+ M2C_FIELD(params,u64*,0x18)=title[0];
+ M2C_FIELD(params,u8*,0xA)=fn_8034ACE0();
+ M2C_FIELD(params,u8*,0xB)=1;
+ M2C_FIELD(params,u32*,0xC)=arg0|0x80000000;
+ fn_80356660();fn_80356710((s32*)params);
+ __OSReadStateFlags(flags);flags[5]=3;__OSWriteStateFlags(flags);
+ if(fn_8030CAB0(title[0],ticket)!=0)fn_80352510();
+ for(;;){}
+}
+#pragma dont_inline reset
+
 #pragma pop
 
 #pragma push
