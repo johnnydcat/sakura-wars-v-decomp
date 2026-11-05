@@ -8,6 +8,8 @@ struct Event12E34 { s32 unk0,unk4; void *str; s32 unkC,unk10; };
 extern "C" Event12E34 *fn_803AF448(void *);
 extern "C" void fn_803AF53C(void *,s32,void *);
 #pragma global_optimizer off
+struct PlainValue12E34 { void *str; s32 value,flags; };
+static inline void ReleaseValue12E34(PlainValue12E34 *self) { if(self) { void *p=self->str; if(p && --M2C_FIELD(p,s32 *,8)==0) fn_8037D0E8(p,0); } }
 struct Value12E34 {
 void *str; s32 value,flags;
 ~Value12E34() { if(this) { void *p=str; if(p && --M2C_FIELD(p,s32 *,8)==0) fn_8037D0E8(p,0); } }
