@@ -11942,7 +11942,7 @@ void fn_8011EE10(void) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572970;
 
-    if ((u32) fn_801CC084(M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4), s32 *, 0x94)) - 3) {
+    if (!(fn_801CC084(M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4), s32 *, 0x94)) == 3)) {
         f32 temp_f31;
         void **var_r31;
         s32 temp_r3;
@@ -17443,13 +17443,12 @@ s32 fn_80137934(s32 arg0) {
 
 M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
-    s32 q;
     s32 i;
     s32 obj;
-    s32 flag;
 
     if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x60) != 0) {
-        q = lbl_8056FFBC + 0x64;
+        s32 q = lbl_8056FFBC + 0x64;
+        s32 flag;
         if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x224) == 0) {
             flag = 0;
         } else {
@@ -17457,7 +17456,7 @@ M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
         }
         if (flag != 0) {
             i = 0;
-            for (obj = fn_8019F208(q, M2C_FIELD(arg0, s32 *, 0x94), 0); (u32) obj != (u32) arg0;
+            for (obj = fn_8019F208(q, M2C_FIELD(arg0, s32 *, 0x94), i); (u32) obj != (u32) arg0;
                  obj = fn_8019F208(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x94), i)) {
                 i++;
             }
@@ -21457,8 +21456,6 @@ M2C_UNK fn_80149684(void *arg0) {
 }
 
 s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    typedef struct { s32 a; s32 b; } Pair;
-    typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
     extern Entry lbl_80401440[];
     extern s32 lbl_8056FFBC;
     extern f32 lbl_80572EF0;
