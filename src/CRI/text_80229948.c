@@ -37,6 +37,10 @@ extern u8 lbl_804525F0[];
 #pragma sdata_threshold 0
 extern s32 lbl_804525E4;
 #pragma pop
+#pragma push
+#pragma sdata_threshold 0
+extern s32 lbl_80450E1C;
+#pragma pop
 extern const f32 lbl_803CC6E0[4];
 void fn_80287340(void *, void *, void *);
 static inline void CriInit775AC(void *sub, void *obj, s32 value) {
@@ -6071,7 +6075,7 @@ s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i; void *found; s32 len; u8 *entr
 if(!arg0) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2569,0); return -1; }
 if(!arg1) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2606,0); return -1; }
 len=strlen((s8*)arg0); entry=base+0x150; i=0;
-for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {found=(void*)((s32 (*)[4])(base+0x150))[i][0];break;} i++;entry+=16;if(i>=32) {found=0;break;} }
+for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {found=((CriNamedTable*)base)->slots[i].object;break;} i++;entry+=16;if(i>=32) {found=0;break;} }
 if(!found) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2643,0); return -1; }
 memset(params,0,20);params[1]=arg1;
 if(M2C_FIELD(found,void**,0x60)) return ((s32(*)(void*,s32,s32,s32))M2C_FIELD(found,void**,0x60))(params,3,0,0);
@@ -18295,12 +18299,16 @@ s32 fn_8027CC84(void *arg0) {
         fn_802709C0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), 0);
         result = 0;
     } else {
-        if (state == 4 && (v = fn_80280C78(arg0, 7, 7, NULL, 0)) != 0) {
-        } else {
-            M2C_FIELD(arg0, s32 *, 0x54) = 1;
-            v = 0;
-            M2C_FIELD(arg0, s32 *, 0x58) = 1;
+        if (state == 4) {
+            v = fn_80280C78(arg0, 7, 7, NULL, 0);
+            if (v != 0) {
+                goto init_done;
+            }
         }
+        M2C_FIELD(arg0, s32 *, 0x54) = 1;
+        v = 0;
+        M2C_FIELD(arg0, s32 *, 0x58) = 1;
+    init_done:
         if (v != 0) {
             result = v;
         } else {
