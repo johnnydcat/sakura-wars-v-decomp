@@ -709,7 +709,7 @@ f32 fn_80203544(void *arg0, void *arg1, void *arg2) {
 }
 
 void fn_80203EC4(void *arg0) {
-    M2C_UNK fn_8009429C(void *, s32 *, s32);
+    M2C_UNK fn_8009429C();
     M2C_UNK fn_8020244C();
     s32 sp8;
     s32 temp_r5;
