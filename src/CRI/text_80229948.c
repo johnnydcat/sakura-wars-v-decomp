@@ -1807,6 +1807,57 @@ void fn_8022E7F8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void **arg4) {
     M2C_FIELD(arg0, s8 *, 0x0) = 1;
     fn_802371E0();
 }
+
+void fn_8022E908(s32 arg0, s32 arg1) {
+    extern s32 lbl_8040C3E8[];
+    extern s32 lbl_804525E4;
+    extern u8 lbl_804525F0[];
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+    u8 *result;
+    s32 count;
+    s32 offset;
+    s32 i;
+
+    fn_802371E4();
+    if (arg1 < 0x100) {
+        count = lbl_8040C3E8[0];
+        offset = lbl_804525E4 * 0x68;
+        result = NULL;
+        for (i = 0; i < count; i++) {
+            result = lbl_804525F0 + offset;
+            if (M2C_FIELD(result, s8 *, 0) == 0) {
+                break;
+            }
+            offset += 0x68;
+        }
+        if (i == count) {
+            result = NULL;
+        } else {
+            fn_8022E7F8(result, 0, 0, 0, (void **) arg0);
+            M2C_FIELD(result, u8 *, 3) = 1;
+        }
+    } else {
+        offset = lbl_8040C3E8[1] * 0x68;
+        count = lbl_8040C3E8[2];
+        result = NULL;
+        for (i = 0; i < count; i++) {
+            result = lbl_804525F0 + offset;
+            if (M2C_FIELD(result, s8 *, 0) == 0) {
+                break;
+            }
+            offset += 0x68;
+        }
+        if (i == count) {
+            result = NULL;
+        } else {
+            fn_8022E7F8(result, 0, 0, 0, (void **) arg0);
+            M2C_FIELD(result, u8 *, 3) = 0;
+        }
+    }
+    fn_802371E8();
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -7392,6 +7443,8 @@ s32 fn_80244730(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return temp_r31;
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_802447A0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
@@ -7425,9 +7478,10 @@ node=M2C_FIELD((u8*)arg0+arg1*4,void **,0x18);
 if(!node) return 0;
 range= M2C_FIELD(node,BufRange*,8);
 *(s32*)arg3=range.size;
-if(M2C_FIELD(arg0,u8*,5)==1) return arg2<=range.size;
+if((s32)M2C_FIELD(arg0,u8*,5)==1) return arg2<=range.size;
 return range.size==arg2;
 }
+#pragma pop
 
 #pragma global_optimizer off
 s32 fn_802448E0(void *arg0, s32 arg1) {
