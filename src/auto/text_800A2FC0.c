@@ -12,6 +12,7 @@ static inline void releaseRef(void **slot) {
         if (ref != NULL && --M2C_FIELD(ref, s32 *, 8) == 0) fn_8037D0E8(ref, 0);
     }
 }
+#pragma pop
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
 static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
 M2C_UNK fn_800179FC(s32,void*,...);
@@ -14054,12 +14055,14 @@ extern const u8 lbl_803BA020[];
 s32 busy;
 void *p;
 s32 value;
+s32 *objects;
 switch(M2C_FIELD(arg0,s32*,0x6c)) {
 case 0:
-if(lbl_8044AE00[0] && M2C_FIELD(lbl_8044AE00[0],u32*,0x3c)==1 && M2C_FIELD(lbl_8044AE00[0],s32*,0x40)==0) busy=1;
-else if(lbl_8044AE00[1] && M2C_FIELD(lbl_8044AE00[1],u32*,0x3c)==1 && M2C_FIELD(lbl_8044AE00[1],s32*,0x40)==0) busy=1;
-else if(lbl_8044AE00[2] && M2C_FIELD(lbl_8044AE00[2],u32*,0x3c)==1 && M2C_FIELD(lbl_8044AE00[2],s32*,0x40)==0) busy=1;
-else if(lbl_8044AE00[3] && M2C_FIELD(lbl_8044AE00[3],u32*,0x3c)==1 && M2C_FIELD(lbl_8044AE00[3],s32*,0x40)==0) busy=1;
+objects=lbl_8044AE00;
+if(objects[0] && M2C_FIELD(objects[0],u32*,0x3c)==1 && M2C_FIELD(objects[0],s32*,0x40)==0) busy=1;
+else if(objects[1] && M2C_FIELD(objects[1],u32*,0x3c)==1 && M2C_FIELD(objects[1],s32*,0x40)==0) busy=1;
+else if(objects[2] && M2C_FIELD(objects[2],u32*,0x3c)==1 && M2C_FIELD(objects[2],s32*,0x40)==0) busy=1;
+else if(objects[3] && M2C_FIELD(objects[3],u32*,0x3c)==1 && M2C_FIELD(objects[3],s32*,0x40)==0) busy=1;
 else busy=0;
 if(!busy) {
 value=M2C_FIELD(arg0,s32*,0x84);
