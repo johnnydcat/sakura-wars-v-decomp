@@ -20465,28 +20465,28 @@ s32 fn_80061904(void *arg0) {
 }
 
 void fn_80061B38(void *arg0) {
- M2C_UNK fn_80061C28(void *,void *,void *);
- f32 fn_8039DF18(f32);
- extern const f32 lbl_805716E8;
- f32 threshold;
- void *end,*cur,*next;
- end=arg0;
- while(M2C_FIELD(end,void**,0x80)) end=M2C_FIELD(end,void**,0x80);
- threshold=lbl_805716E8;
- while(arg0!=end) {
- cur=arg0;
- while(cur!=end) {
- next=M2C_FIELD(cur,void**,0x80);
- if(fn_8039DF18(M2C_FIELD(next,f32*,0x70)-M2C_FIELD(cur,f32*,0x70))<threshold) {
- if(M2C_FIELD(next,f32*,0x74)>M2C_FIELD(cur,f32*,0x74)) fn_80061C28(arg0,cur,next);
- } else if(M2C_FIELD(cur,f32*,0x70)<M2C_FIELD(next,f32*,0x70)) fn_80061C28(arg0,cur,next);
- cur=next;
- }
- end=M2C_FIELD(end,void**,0x7C);
- }
-}
-
-M2C_UNK fn_80061C28(void *arg0, void *arg1, void *arg2) {
+    void fn_80061C28(void *,void *,void *);
+   f32 fn_8039DF18(f32);
+   extern const f32 lbl_805716E8;
+   f32 threshold;
+   void *end,*cur,*next;
+   end=arg0;
+   while(M2C_FIELD(end,void**,0x80)) end=M2C_FIELD(end,void**,0x80);
+   threshold=lbl_805716E8;
+   while(arg0!=end) {
+   cur=arg0;
+   while(cur!=end) {
+   next=M2C_FIELD(cur,void**,0x80);
+   if(fn_8039DF18(M2C_FIELD(next,f32*,0x70)-M2C_FIELD(cur,f32*,0x70))<threshold) {
+   if(M2C_FIELD(next,f32*,0x74)>M2C_FIELD(cur,f32*,0x74)) fn_80061C28(arg0,cur,next);
+   } else if(M2C_FIELD(cur,f32*,0x70)<M2C_FIELD(next,f32*,0x70)) fn_80061C28(arg0,cur,next);
+   cur=next;
+   }
+   end=M2C_FIELD(end,void**,0x7C);
+   }
+  }
+  
+  void fn_80061C28(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     struct Quat { f32 x, y, z, w; };
     struct Quat q;
