@@ -3299,7 +3299,7 @@ void fn_80232418(void *arg0, s32 arg1) {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 void fn_80232460(void *arg0) {
-    extern M2C_UNK fn_80232500();
+    extern void fn_80232500(void *);
     s32 temp_r31;
     s32 self;
     void *temp_r29;
@@ -3322,14 +3322,14 @@ void fn_80232460(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_80232500(void *arg0) {
+void fn_80232500(void *arg0) {
     M2C_UNK fn_80237FF8(s32);
-    u8 *self;
     s32 temp_r27;
-    s32 temp_r29;
     void *temp_r31;
     void **temp_r30;
     s32 temp_r26;
+    s32 temp_r29;
+    u8 *self;
     struct { void *data; s32 size; } buf;
 
     self = arg0;
@@ -10376,22 +10376,23 @@ extern const f32 lbl_803CE9A8[];
 void fn_8024BAC8(void *,void *);
 f32 *a,*b,*c,*m;
 s32 i;
+const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,lbl_8046D908[3]);
 a=(f32*)lbl_8046D908[0];
 b=(f32*)lbl_8046D908[1];
 c=(f32*)lbl_8046D908[2];
 m=(f32*)lbl_8046D908[3];
 for(i=0;i<256;i++) {
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+1]=m[0]*a[i]+lbl_803CE9A8[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+2]=m[3]*a[i]+lbl_803CE9A8[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+3]=m[6]*a[i]+lbl_803CE9A8[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4]=lbl_803CE9A8[2];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+1]=m[1]*(b[i]-lbl_803CE9A8[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+2]=m[4]*(b[i]-lbl_803CE9A8[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+3]=m[7]*(b[i]-lbl_803CE9A8[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+1]=m[2]*(c[i]-lbl_803CE9A8[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+2]=m[5]*(c[i]-lbl_803CE9A8[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=m[8]*(c[i]-lbl_803CE9A8[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+1]=m[0]**a+k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+2]=m[3]**a+k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+3]=m[6]**a+++k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4]=k[2];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+1]=m[1]*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+2]=m[4]*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+3]=m[7]*(*b++-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+1]=m[2]*(*c-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+2]=m[5]*(*c-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=m[8]*(*c++-k[4]);
 }
 }
 
@@ -11394,7 +11395,32 @@ s32 fn_8024FE80(void *arg0, void *arg1, s32 *arg2) {
     }
     return ret;
 }
-#pragma use_lmw_stmw reset
+
+#pragma push
+#pragma sdata_threshold 0
+void fn_8024FFE8(s32 arg0, s32 arg1, CriConfig80 *arg2, void *arg3) {
+extern const char lbl_803CF5AC[];
+switch(arg0) { case 1: {
+*arg2=lbl_80413728;
+M2C_FIELD(arg3,s32*,0x508)=lbl_8046E67C;
+M2C_FIELD(arg3,s32*,0x50c)=lbl_8046E680[0]-lbl_804124B0[0];
+M2C_FIELD(arg3,s32*,0x510)=lbl_804124B0[0];
+break; } case 2: {
+*arg2=lbl_80413778;
+M2C_FIELD(arg3,s32*,0x508)=lbl_8046E67C;
+M2C_FIELD(arg3,s32*,0x50c)=lbl_8046E680[0]-0x800;
+M2C_FIELD(arg3,s32*,0x510)=0x800;
+break; } case 3: {
+*arg2=lbl_804137C8;
+M2C_FIELD(arg3,s32*,0x508)=lbl_8046E67C;
+M2C_FIELD(arg3,s32*,0x50c)=lbl_8046E680[0]-lbl_804124B0[0];
+M2C_FIELD(arg3,s32*,0x510)=lbl_804124B0[0];
+break; } case 8: fn_8024E658((s32)(lbl_803CF5AC+0x13c));
+break; case 9: fn_8024E658((s32)(lbl_803CF5AC+0x164));
+break; case 11: fn_8024E658((s32)(lbl_803CF5AC+0x18c));
+break; }
+}
+#pragma pop
 
 void fn_8025071C(void *arg0) {
     M2C_UNK fn_8024E658(s32, ...);
@@ -14410,18 +14436,18 @@ dy=x&1; dy &= mode;
 ptr=M2C_FIELD(arg3,s32 *,0)+off0;
 M2C_FIELD(sub,s32 *,0x24)=ptr;
 M2C_FIELD(sub,s32 *,0x28)=ptr+(stride0+dx);
-f(sub,ptr);
+f(sub,M2C_FIELD(sub,s32 *,0x24));
 M2C_FIELD(sub,s32 *,0x18)=arg1+0x40;
 ptr2=M2C_FIELD(arg3,s32 *,4)+off0;
 M2C_FIELD(sub,s32 *,0x24)=ptr2;
 M2C_FIELD(sub,s32 *,0x28)=ptr2+(stride0+dx);
-f(sub,ptr2);
+f(sub,M2C_FIELD(sub,s32 *,0x24));
 M2C_FIELD(sub,s32 *,0x18)=arg1+0x80;
 M2C_FIELD(sub,s32 *,0x20)=stride1;
 ptr3=M2C_FIELD(arg3,s32 *,8)+off1;
 M2C_FIELD(sub,s32 *,0x24)=ptr3;
 M2C_FIELD(sub,s32 *,0x28)=ptr3+(stride1+dy);
-g(sub,ptr3);
+g(sub,M2C_FIELD(sub,s32 *,0x24));
 }
 #pragma use_lmw_stmw reset
 
@@ -14898,7 +14924,7 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
     p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
     for (i = 0; i < arg0; i++) {
-        p[i * 0x4C] = 1;
+        *(s32 *) ((u8 *) p + i * 0x130) = 1;
     }
     fn_8026C194();
     fn_8026D804();
