@@ -25672,6 +25672,82 @@ void fn_8013F75C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#pragma opt_common_subs off
+void fn_8013F7CC(void) {
+    s32 fn_8019F2E8();
+    void fn_8039E528();
+    M2C_UNK fn_8039E544(void *, void *);
+    f32 fn_80381560(s32);
+    s32 fn_80381544(f32);
+    void fn_8013F95C(void);
+    extern s32 lbl_8056FF88;
+    extern void *lbl_8056FF68;
+    extern s32 lbl_8056FFBC;
+    extern s32 lbl_8056FF6C;
+    extern const f32 lbl_80572E98, lbl_80572E9C;
+    struct { s32 a; f32 b; } buf;
+    void *obj;
+    void *cur;
+    void *list;
+    void *p;
+    u32 index;
+    s32 slot;
+    s32 n;
+    s32 diff;
+    f32 value;
+    f32 temp_f31;
+    s32 result;
+
+    if ((void *) lbl_8056FF88 != NULL) {
+        obj = M2C_FIELD((void *) lbl_8056FF88, void **, 0x80);
+    } else {
+        obj = NULL;
+    }
+    if (obj != NULL) {
+        cur = (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x80) : NULL;
+        index = M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF;
+        if (index >= (u32) M2C_FIELD(cur, u32 *, 0x80)) {
+            slot = 0;
+        } else {
+            list = M2C_FIELD(cur, void **, 0x84);
+            if (list != NULL) {
+                slot = M2C_FIELD(list, s32 *, index * 4);
+            } else {
+                slot = 0;
+            }
+        }
+        if (slot != 0) {
+            p = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x4E3A, 0);
+            if (p != NULL) {
+                diff = M2C_FIELD(lbl_8056FF68, s32 *, 0x244) - M2C_FIELD(p, s32 *, 0x9C);
+                n = diff + 1;
+                fn_8039E528(&buf.a, slot, diff, M2C_FIELD(p, s32 *, 0x9C));
+                if (n <= 0) {
+                    buf.b = lbl_80572E98;
+                } else {
+                    temp_f31 = fn_80381560(M2C_FIELD(lbl_8056FF68, s32 *, 0x240));
+                    value = temp_f31 + (lbl_80572E98 - temp_f31) / fn_80381560(n);
+                    buf.b = value;
+                    if (value > lbl_80572E9C) {
+                        value = lbl_80572E9C;
+                    }
+                    if (value < lbl_80572E98) {
+                        value = lbl_80572E98;
+                    }
+                    buf.b = value;
+                }
+                fn_8039E544((void *) slot, &buf.a);
+                result = fn_80381544(buf.b);
+                if (lbl_8056FF6C == 0) {
+                    M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = result;
+                    fn_8013F95C();
+                }
+            }
+        }
+    }
+}
+#pragma opt_common_subs reset
+
 void fn_8013F95C(void) {
     M2C_UNK fn_8018645C(void *, s32);
     M2C_UNK fn_80186504(void *, s32);
