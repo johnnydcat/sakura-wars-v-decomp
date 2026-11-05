@@ -14497,6 +14497,28 @@ void fn_80052B48(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
     arg3[1] = arg3[0] + M2C_FIELD(arg0, f32 *, 0xB0);
 }
 
+void fn_80053218(void *arg0, void *arg1, f32 farg0) {
+    f32 fn_803A1194();
+    extern const f32 lbl_805714E8;
+    u32 raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x9C);
+    s32 type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    switch (type) {
+    case 0:
+        M2C_FIELD(arg1, f32 *, 0x38) -= farg0;
+        if (M2C_FIELD(arg1, f32 *, 0x38) <= lbl_805714E8)
+            M2C_FIELD(arg1, s32 *, 0x50) = 1;
+        break;
+    case 1:
+        if (fn_803A1194((u8 *)arg1 + 0x10) >= M2C_FIELD(arg1, f32 *, 0x38))
+            M2C_FIELD(arg1, s32 *, 0x50) = 1;
+        break;
+    case 2:
+        if (fn_803A1194((u8 *)arg1 + 0x10) <= M2C_FIELD(arg1, f32 *, 0x38))
+            M2C_FIELD(arg1, s32 *, 0x50) = 1;
+        break;
+    }
+}
+
 void fn_800537EC(void *arg0) {
     s32 i;
     s32 base;
