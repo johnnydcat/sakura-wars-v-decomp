@@ -254,12 +254,14 @@ M2C_UNK fn_8014B6A0(void *arg0) {
     M2C_UNK fn_801684B0(void *);
     M2C_UNK fn_800B6C78(void *);
     s32 i;
+    void *p;
+    void *q;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
+        goto end;
     }
     if (M2C_FIELD(arg0, u32 *, 4) & 0x80000000) {
-        return;
+        goto end;
     }
     fn_8000FC28();
     fn_8000FCF8();
@@ -270,26 +272,30 @@ M2C_UNK fn_8014B6A0(void *arg0) {
                     if (fn_80164D80(M2C_FIELD(arg0, void ***, 0x60)[i]) != 0) {
                         M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], u32 *, 0xF0) &= ~0x8000;
                     } else {
-                        void *p;
-
                         for (p = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], void **, 0x1DC); p != NULL; p = M2C_FIELD(p, void **, 0x14)) {
                             fn_8015CD40(p);
                         }
-                        for (p = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], void **, 0x1D4); p != NULL; p = M2C_FIELD(p, void **, 0xA0)) {
-                            fn_801684B0(p);
+                        for (q = M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], void **, 0x1D4); q != NULL; q = M2C_FIELD(q, void **, 0xA0)) {
+                            fn_801684B0(q);
                         }
                     }
                 }
             }
             fn_800B6C78((u8 *) arg0 + 0x78);
         } else {
-            for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
-                if (M2C_FIELD(arg0, void ***, 0x60)[i] != NULL) {
-                    fn_80164E5C(M2C_FIELD(arg0, void ***, 0x60)[i]);
+            s32 j;
+
+            for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x64); j++) {
+                void *obj = M2C_FIELD(arg0, void ***, 0x60)[j];
+
+                if (obj != NULL) {
+                    fn_80164E5C(obj);
                 }
             }
         }
     }
+end:
+    return;
 }
 
 #pragma auto_inline reset
@@ -722,7 +728,6 @@ void fn_8014C468(void *arg0) {
 }
 
 void fn_8014D420(void *arg0) {
-    M2C_UNK fn_8014B6A0(void *);
     s32 flag;
     s32 temp;
 
