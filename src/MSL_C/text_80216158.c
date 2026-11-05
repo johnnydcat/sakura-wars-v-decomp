@@ -1652,6 +1652,24 @@ f64 fn_80220964(f64 x, s32 arg0) {
     return fn_802242C8(x, sp8);
 }
 
+#pragma fp_contract off
+f64 fn_802221A8(f64 x, f64 y) {
+extern f64 lbl_80574DE0, lbl_80574DE8, lbl_80574DF0, lbl_80574DF8, lbl_80574E00, lbl_80574E08, lbl_80574E10, lbl_80574E18, lbl_80574E20;
+f64 z,r,qx,a,hz;
+s32 ix;
+ix=*(s32*)&x & 0x7FFFFFFF;
+if(ix<0x3E400000) { if((s32)x==0) return lbl_80574DE0; }
+z=x*x;
+r=z*(lbl_80574DE8+z*(lbl_80574DF0+z*(lbl_80574DF8+z*(lbl_80574E00+z*(lbl_80574E08+lbl_80574E10*z)))));
+if(ix<0x3FD33333) return lbl_80574DE0-(lbl_80574E18*z-(z*r-x*y));
+if(ix>0x3FE90000) qx=lbl_80574E20;
+else { ((s32*)&qx)[0]=ix-0x00200000; ((s32*)&qx)[1]=0; }
+hz=lbl_80574E18*z-qx;
+a=lbl_80574DE0-qx;
+return a-(hz-(z*r-x*y));
+}
+#pragma fp_contract reset
+
 #pragma push
 #pragma fp_contract off
 f64 fn_80223970(f64 x, f64 y, s32 iy) {
