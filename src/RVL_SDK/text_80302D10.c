@@ -885,7 +885,7 @@ void fn_80306FB0(u32 intType) {
     void fn_80304D30(void);
     M2C_UNK DVDLowRequestError(void (*)(void));
     extern volatile u32 lbl_805704A0;
-    extern u32 lbl_805704B8;
+    extern volatile u32 lbl_805704B8;
     extern u8 __ErrorInfo[];
     M2C_UNK level;
 
@@ -1330,16 +1330,18 @@ void fn_803094D0(u32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    u8 *buf;
     u32 count;
 
     count = lbl_8057053C + 1;
     if (arg0 == count * 0x80) {
         if (lbl_8057053C == 0) {
-            work->bufs[0].index = count % 7;
+            buf = work->bufs[0].pad_00;
+            M2C_FIELD(buf, u32 *, 0x18) = count % 7;
         }
-        DCFlushRange(&work->bufs[0], 0x80);
-        if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
-            if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
+        DCFlushRange(work->bufs[0].pad_00, 0x80);
+        if (fn_80347320((u8 *) work, work->bufs[0].pad_00, 0x80, fn_80309470, work->block) != 0) {
+            if (fn_80348000((u8 *) work, fn_80309440, work->block) != 0) {
                 cb = lbl_80570540[0];
                 if (cb != NULL) {
                     cb(2, 0);
@@ -2072,27 +2074,27 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
-    struct { u32 cpr; u32 mar; u32 len; u32 cr; u32 data; } *regs;
     u8 *exi;
     s32 level;
+    volatile u32 *regs;
 
     exi = Ecb_804E6320 + (chan << 6);
     level = OSDisableInterrupts();
-    if ((M2C_FIELD(exi, u32 *, 0xC) & 3) || !(M2C_FIELD(exi, u32 *, 0xC) & 4)) {
+    if ((M2C_FIELD(exi, volatile u32 *, 0xC) & 3) || !(M2C_FIELD(exi, volatile u32 *, 0xC) & 4)) {
         OSRestoreInterrupts(level);
         return 0;
     }
     M2C_FIELD(exi, s32 *, 0x4) = callback;
     if (callback != 0) {
-        regs = (void *) 0xCD006800;
-        *(volatile u32 *) &regs[chan].cpr = (*(volatile u32 *) &regs[chan].cpr & 0x7F5) | 8;
+        regs = (volatile u32 *)((u8 *)0xCD006800 + chan * 0x14);
+        regs[0] = (regs[0] & 0x7F5) | 8;
         __OSUnmaskInterrupts(0x200000U >> (chan * 3));
     }
-    M2C_FIELD(exi, u32 *, 0xC) |= 1;
-    regs = (void *) 0xCD006800;
-    *(volatile u32 *) &regs[chan].mar = (u32)buf & ~0x1F;
-    *(volatile u32 *) &regs[chan].len = len;
-    *(volatile u32 *) &regs[chan].cr = (type << 2) | 3;
+    M2C_FIELD(exi, volatile u32 *, 0xC) |= 1;
+    regs = (volatile u32 *)((u8 *)0xCD006800 + chan * 0x14);
+    regs[1] = (u32)buf & ~0x1F;
+    regs[2] = len;
+    regs[3] = (type << 2) | 3;
     OSRestoreInterrupts(level);
     return 1;
 }
