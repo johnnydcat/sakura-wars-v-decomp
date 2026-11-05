@@ -8220,8 +8220,7 @@ s32 state;
 u32 value,delta;
 s32 old;
 s32 alpha;
-f32 time,fade,end,duration,step;
-
+f32 time,fade,end,duration;
 state=M2C_FIELD(arg0,s32*,0x38);
 switch(state) {
 case 0:
@@ -8231,8 +8230,7 @@ M2C_FIELD(arg0,s32*,0x7C)=0;
 M2C_FIELD(arg0,f32*,0x8C)=lbl_80571F28;
 M2C_FIELD(arg0,s32*,0x38)=state+1;
 case 1:
-step=(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44);
-time=M2C_FIELD(arg0,f32*,0x8C)+M2C_FIELD(arg0,f32*,0x60)*step;
+time=((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44))*M2C_FIELD(arg0,f32*,0x60)+M2C_FIELD(arg0,f32*,0x8C);
 M2C_FIELD(arg0,f32*,0x8C)=time;
 fade=M2C_FIELD(arg0,f32*,0x80);
 if(time<fade) {
@@ -15578,6 +15576,7 @@ extern "C" void fn_800E1084(void *arg0) {
     }
 }
 
+#pragma cplusplus reset
 M2C_UNK fn_800E12F4(void) {
     M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
     M2C_UNK fn_803127D0();
@@ -15630,8 +15629,8 @@ M2C_UNK fn_800E12F4(void) {
     fn_80317070(sp8, 0x1E, 1);
     fn_80312EA0(1);
     fn_80312C50(0, 1, 4, 0x1E, 0, 0x7D);
+#pragma cplusplus on
 }
-
 extern "C" void fn_800E1464(s32 arg0,s32 arg1) {
 M2C_UNK strcpy(s32,s32);
 M2C_UNK fn_8021C4B8(s32,void *);
