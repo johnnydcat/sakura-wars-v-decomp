@@ -12371,6 +12371,41 @@ void fn_801CCE20(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x80000000);
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8037A394(void *);
+extern "C" void fn_8037A420(void *);
+extern "C" void fn_8037A444(void *,s32,s32,s32);
+extern "C" s32 fn_8037A468(void *);
+extern "C" s32 fn_8037D194(void *,s32);
+extern "C" s32 fn_8037D2CC(s32,s32,s32);
+extern "C" void fn_801CCE4C(void *arg0,s32 arg1,s32 arg2) {
+extern char lbl_803C4978[];
+s32 buffer;
+DelObjC *p;
+M2C_FIELD(arg0,s32 *,0x40)=arg1;
+M2C_FIELD(arg0,u32 *,4)|=0x80000000;
+M2C_FIELD(arg0,s32 *,0x4C)=arg2;
+M2C_FIELD(arg0,s32 *,0x48)=0;
+M2C_FIELD(arg0,s32 *,0x3C)=0;
+fn_8037A420(M2C_FIELD(arg0,void **,0x38));
+if(!fn_8037A394(M2C_FIELD(arg0,void **,0x38))) {
+M2C_FIELD(arg0,s32 *,0x48)=fn_8037A468(M2C_FIELD(arg0,void **,0x38));
+buffer=fn_8037D2CC(M2C_FIELD(arg0,s32 *,0x40),M2C_FIELD(arg0,s32 *,0x48),fn_8037D194(arg0,0));
+M2C_FIELD(arg0,s32 *,0x3C)=buffer;
+if(buffer) {
+fn_8037A444(M2C_FIELD(arg0,void **,0x38),buffer,0,0);
+if(!fn_8037A394(M2C_FIELD(arg0,void **,0x38))) {
+p=M2C_FIELD(arg0,DelObjC **,0x38);
+if(p) {delete p; M2C_FIELD(arg0,void **,0x38)=0;}
+M2C_FIELD(arg0,s32 *,0x44)=0;
+fn_8000ECA8(lbl_803C4978+0x115,M2C_FIELD(arg0,s32 *,0x34));
+M2C_FIELD(arg0,u32 *,4)&=0x7FFFFFFF;
+}
+}
+}
+#pragma cplusplus reset
+}
+
 void *fn_801CCF5C(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
