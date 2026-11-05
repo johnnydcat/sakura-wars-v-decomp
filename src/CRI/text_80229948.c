@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriInfo8023 { s32 unk0, unk4, unk8, unkC, unk10, unk14; s32 unk18[9]; } CriInfo8023;
 extern u8 lbl_803D27E8[];
 void fn_80289840(s32, s32, void *, void *);
 typedef struct CriHeaderState {
@@ -6623,8 +6624,6 @@ M2C_UNK fn_80248B08(void *arg0, s32 arg1) {
         s16 f;
         s16 g;
     } buf;
-    s16 v0;
-    u16 v1;
     void *p;
     s32 i;
 
@@ -6637,10 +6636,8 @@ M2C_UNK fn_80248B08(void *arg0, s32 arg1) {
         for (i = 0; i < M2C_FIELD(arg0, s8 *, 2); i++) {
             fn_8024750C();
             if (M2C_FIELD(p, s32 *, 8) != 0) {
-                v0 = arg1 / 32000;
-                v1 = (arg1 << 8) / 125;
-                buf.a = v0;
-                buf.b = v1;
+                buf.a = arg1 / 32000;
+                buf.b = (u16) ((arg1 << 8) / 125);
                 buf.c = 0;
                 buf.d = 0;
                 buf.e = 0;
