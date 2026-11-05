@@ -24622,7 +24622,7 @@ void fn_80063770(void *arg0) {
 }
 
 #pragma cplusplus off
-M2C_UNK fn_80063884(void *arg0) {
+void fn_80063884(void *arg0) {
  M2C_UNK fn_80360E3C();
  M2C_UNK fn_80360E18();
  M2C_UNK fn_80063F04(void *);
