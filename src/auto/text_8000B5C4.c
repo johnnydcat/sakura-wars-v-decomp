@@ -20953,9 +20953,10 @@ void *fn_8006723C(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma dont_inline on
 extern "C" void *fn_8006729C(void *arg0, s32 arg1) {
  extern u8 lbl_803E74C0[], lbl_803DF4E0[];
- s32 i, off;
+ s32 off, i;
  if(arg0) {
  M2C_FIELD(arg0,void **,0x10)=lbl_803E74C0;
  if(M2C_FIELD(arg0,void **,0x144)) {
@@ -20972,6 +20973,7 @@ extern "C" void *fn_8006729C(void *arg0, s32 arg1) {
  }
  return arg0;
 }
+#pragma dont_inline reset
 #pragma cplusplus reset
 
 void *fn_80067A98(void *arg0, s32 arg1) {
