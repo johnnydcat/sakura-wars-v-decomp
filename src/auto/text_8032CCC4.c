@@ -196,12 +196,15 @@ void fn_8032D2F0(void *arg0, u32 arg1, u8 arg2) {
 extern "C" Rect8032 fn_8032F060(void *, s32, void *);
 extern "C" u64 fn_8032B1C0(void *);
 extern "C" void fn_8032D310(void *arg0) {
+typedef union Word { u64 v; struct {u32 hi,lo;} p; } Word;
 Rect8032 rect;
-u64 value, temp;
+Rect8032 tmpRect;
+Word value, temp;
 ((VObj8032 *)arg0)->slot22();
-rect=fn_8032F060(arg0,M2C_FIELD(arg0,u8 *,0x100),M2C_FIELD(arg0,void **,0xFC));
-temp=fn_8032B1C0(arg0);
-value=temp;
+tmpRect=fn_8032F060(arg0,M2C_FIELD(arg0,u8 *,0x100),M2C_FIELD(arg0,void **,0xFC));
+rect=tmpRect;
+temp.v=fn_8032B1C0(arg0);
+value.p=temp.p;
 ((VObj8032 *)arg0)->slot25(&value,&rect,M2C_FIELD(arg0,u8 *,0xCE));
 switch(M2C_FIELD(arg0,u8 *,0x100)) {
 case 1: ((VObj8032 *)arg0)->slot26(&value,M2C_FIELD(arg0,void **,0xFC),&rect,M2C_FIELD(arg0,u8 *,0xCE));break;
