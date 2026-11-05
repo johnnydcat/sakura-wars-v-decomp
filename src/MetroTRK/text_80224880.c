@@ -1337,6 +1337,40 @@ s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
 }
 
 #pragma use_lmw_stmw on
+s32 fn_80226CB4(TRKBufferBody *buffer, u32 *data, s32 count) {
+    extern s32 lbl_805700B8;
+    u32 value;
+    u32 swapped;
+    u8 *src;
+    u8 *dst;
+    const u8 *p;
+    s32 err;
+    s32 i;
+
+    i = 0;
+    err = 0;
+    while (err == 0 && i < count) {
+        value = *data;
+        if (lbl_805700B8 != 0) {
+            p = (const u8 *) &value;
+        } else {
+            src = (u8 *) &value;
+            dst = (u8 *) &swapped;
+            dst[0] = src[3];
+            dst[1] = src[2];
+            dst[2] = src[1];
+            dst[3] = src[0];
+            p = (const u8 *) &swapped;
+        }
+        err = TRKAppendBufferInline(buffer, p, 4);
+        data++;
+        i++;
+    }
+    return err;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 s32 fn_80226DA4(TRKBufferBody *buffer, u8 *data) {
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
     extern s32 lbl_805700B8;
@@ -1669,6 +1703,36 @@ s32 fn_8022811C(void) {
     return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
 }
 
+s32 fn_80228124(const void *addr, u32 length, s32 readWrite)
+{
+    extern struct { u8 *start; u8 *end; s32 readable; s32 writeable; } lbl_803CA6E0[1];
+    s32 err = 0x700;
+    const u8 *start = addr;
+    const u8 *end = (const u8 *)addr + (length - 1);
+    s32 i;
+
+    if (end < start) {
+        return 0x700;
+    }
+    for (i = 0; i < 1; i++) {
+        if (start <= lbl_803CA6E0[i].end && end >= lbl_803CA6E0[i].start) {
+            if ((readWrite == 0 && !lbl_803CA6E0[i].readable) || (readWrite == 1 && !lbl_803CA6E0[i].writeable)) {
+                err = 0x700;
+            } else {
+                err = 0;
+                if (start < lbl_803CA6E0[i].start) {
+                    err = fn_80228124(start, lbl_803CA6E0[i].start - start, readWrite);
+                }
+                if (err == 0 && end > lbl_803CA6E0[i].end) {
+                    err = fn_80228124(lbl_803CA6E0[i].end, end - lbl_803CA6E0[i].end, readWrite);
+                }
+            }
+            break;
+        }
+    }
+    return err;
+}
+
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
@@ -1689,6 +1753,37 @@ void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
     }
     ((void (*)(s32)) fn_8022811C)(msr);
 }
+
+s32 fn_80228438(u32 first, u32 last, TRKBufferBody *buffer, u32 *size, s32 read) {
+    typedef struct { u32 a, b, c, d; } ExcStatus;
+    extern u8 gTRKExceptionStatus_8040C3D0[16];
+    extern u8 gTRKCPUState[1072];
+    ExcStatus saved;
+    u32 count;
+    u32 *data;
+    s32 err;
+
+    if (last > 0x24) {
+        return 0x701;
+    }
+    count = last - first + 1;
+    data = (u32 *)gTRKCPUState + first;
+    saved = *(ExcStatus *)gTRKExceptionStatus_8040C3D0;
+    gTRKExceptionStatus_8040C3D0[0xD] = 0;
+    *size = count * 4;
+    if (read) {
+        err = fn_80226CB4(buffer, data, count);
+    } else {
+        err = fn_80226F1C(buffer, data, count);
+    }
+    if (gTRKExceptionStatus_8040C3D0[0xD] != 0) {
+        *size = 0;
+        err = 0x702;
+    }
+    *(ExcStatus *)gTRKExceptionStatus_8040C3D0 = saved;
+    return err;
+}
+
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
