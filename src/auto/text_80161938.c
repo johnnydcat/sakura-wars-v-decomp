@@ -2811,7 +2811,7 @@ void fn_80170358(void *arg0) {
 }
 
 #pragma opt_strength_reduction off
-void fn_80170408(void *arg0) {
+void fn_80170408(void *self) {
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 M2C_UNK fn_800B15F8(s32,void *);
@@ -2822,10 +2822,11 @@ extern void *lbl_8056FFBC;
 extern void *lbl_8056FF68;
 Variant v;
 f32 pos[4], rot[4];
-s32 count,type;
-register s32 value;
+s32 value,count,type;
+void *arg0;
 void *obj,*actor,*data;
 s32 *entry;
+arg0=self;
 fn_800A6B68(&v,1,5);
 if(v.type==0) value=v.value.i;
 else if(v.type==1) value=(s32)v.value.f;
@@ -2844,7 +2845,7 @@ data=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(data!=NULL) entry=(s32 *)(M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C);
 else entry=NULL;
 if(entry!=NULL) type=*entry; else type=0;
-if(type<1 || type>2) {
+if(type<1 || (u32)type>2) {
 if(type==0) fn_80171598(arg0,actor,pos,rot);
 } else fn_801718B8(arg0,actor,pos,rot);
 fn_800B167C(M2C_FIELD(arg0,s32*,0x50),rot);
@@ -4196,13 +4197,19 @@ void fn_80176628(void *arg0) {
     Tmp77540 tmpB;
     Tmp77540 tmpA;
     Ref77540 *obj;
+    void *cur;
     s32 temp_r4;
     s32 value;
     Ref77540 *p;
     s32 count;
 
-    obj = lbl_8056FF88 != NULL ? (Ref77540 *) M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL;
-    if (M2C_FIELD(obj, s32 *, 0x58) == 0) {
+    if (lbl_8056FF88 != NULL) {
+        obj = (Ref77540 *) M2C_FIELD(lbl_8056FF88, void **, 0x98);
+    } else {
+        obj = NULL;
+    }
+    cur = M2C_FIELD(obj, void **, 0x58);
+    if (cur == NULL) {
         tmpB.ptr = NULL;
         tmpB.f0 = 0;
         tmpB.f10 = NULL;
@@ -4234,8 +4241,8 @@ void fn_80176628(void *arg0) {
         } else {
             value = 0;
         }
-        M2C_FIELD(obj, s32 *, 0x58) = value;
-        M2C_FIELD(obj, u32 *, 4) |= 8;
+        M2C_FIELD(cur, s32 *, 0x58) = value;
+        M2C_FIELD(cur, u32 *, 4) |= 8;
         tmpA.ptr = NULL;
         tmpA.f0 = 1;
         tmpA.f10 = NULL;
