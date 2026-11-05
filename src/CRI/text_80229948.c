@@ -966,7 +966,8 @@ fn_8022CC3C();
 }
 size=fn_8022FD58(M2C_FIELD(arg0,void **,4));
 size+=0x7FF;
-result=size/0x800;
+size/=0x800;
+result=(s32)size;
 M2C_FIELD(arg0,s32 *,0xC)=result;
 if(result>=0xFFFFF) result=-1;
 }
@@ -17567,7 +17568,7 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
  i = 0;
  base = M2C_FIELD(lbl_80570108, u8 **, 0x28);
  n = M2C_FIELD(lbl_80570108, s32 *, 0x8);
- for (cur = base; i < n; i++, cur += 0x34) {
+ for (cur = base; i < n; cur += 0x34, i++) {
   if (fn_8021C530((const s8 *)arg0, (s32)(cur + 0x16)) == 0) return base + i * 0x34;
  }
  return NULL;
