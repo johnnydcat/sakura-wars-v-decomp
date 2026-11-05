@@ -22,6 +22,15 @@ static inline u32 swap32(s32 tag) {
 
 #pragma function_align 4
 
+static inline BOOL isMgrBusy(void *mgr) {
+    BOOL busy = 0;
+
+    if (M2C_FIELD(mgr, s32 *, 4) != 0 || M2C_FIELD(mgr, s32 *, 8) != 0) {
+        busy = 1;
+    }
+    return busy;
+}
+
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
@@ -1139,6 +1148,56 @@ void fn_801515D4(void *arg0) {
     }
 }
 
+void fn_80151718(void *arg0) {
+    void fn_80151828(void *);
+    void fn_8015189C(void *);
+    void fn_801518D4(void *);
+    void fn_8015190C(void *);
+    void fn_80151944(void *);
+    M2C_UNK fn_801666F4();
+    M2C_UNK fn_801A1818(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, f32);
+    extern void *lbl_8056FF88;
+    extern void *lbl_8056FFBC;
+    extern f32 lbl_80572F68;
+    BOOL busy;
+    void *obj;
+    void *p;
+    void *mgr;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x48)) {
+    case 1:
+        p = M2C_FIELD(arg0, void **, 0x350);
+        if (p != NULL) {
+            M2C_FIELD(p, s32 *, 0x4C) = 3;
+        }
+        break;
+    case 2:
+        p = M2C_FIELD(arg0, void **, 0x354);
+        if (p != NULL) {
+            M2C_FIELD(p, s32 *, 0x4C) = 6;
+        }
+        break;
+    }
+    fn_80151828(arg0);
+    fn_8015189C(arg0);
+    fn_801518D4(arg0);
+    fn_8015190C(arg0);
+    fn_80151944(arg0);
+    mgr = lbl_8056FFBC;
+    if (M2C_FIELD(mgr, s32 *, 0x90) == 0) {
+        obj = M2C_FIELD((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL), void **, 0x8C);
+        busy = 0;
+        if (M2C_FIELD(mgr, s32 *, 4) != 0 || M2C_FIELD(mgr, s32 *, 8) != 0) {
+            busy = 1;
+        }
+        if (!busy) {
+            M2C_FIELD(obj, u32 *, 4) &= ~0x10;
+        }
+    }
+    fn_801666F4();
+    fn_801A1818(3, 0, 1, -1, lbl_80572F68);
+}
+
 void fn_80151828(void *arg0) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     extern f32 lbl_80572F68;
@@ -1217,7 +1276,7 @@ void fn_80151944(void *arg0) {
     }
 }
 
-void fn_80151B28(void *arg0, s16 *arg1, s16 arg2, s16 arg3) {
+void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     f32 fn_803819B8(s32, s32);
     extern char lbl_803BFFA0[];
     s16 div;
@@ -1227,13 +1286,13 @@ void fn_80151B28(void *arg0, s16 *arg1, s16 arg2, s16 arg3) {
         return;
     }
     div = fn_803819B8(10, arg2 - 1);
-    for (i = 0; i < arg2; i++) {
-        arg1[i] = arg3 / div;
+    for (i = 0; i < (s16)arg2; i++) {
+        arg1[i] = (s16)arg3 / div;
         if ((u16)arg1[i] > 9) {
             fn_8014BF38(arg0, (s32)(lbl_803BFFA0 + 0xEB), i, arg1[i]);
             return;
         }
-        arg3 -= div * arg1[i];
+        arg3 -= (s16)(div * arg1[i]);
         div /= 10;
     }
 }
