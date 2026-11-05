@@ -1,5 +1,11 @@
 /* Functions from 0x802B02DC to 0x802B2310, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct WsdSource {
+    virtual void v0();
+    virtual s32 Read(void *,void *,void *,s32,s32,s32,u32);
+};
+#pragma cplusplus reset
 typedef struct {
     s32 unk0;
     u8 unk4, unk5, unk6, unk7, unk8, unk9, unkA, unkB, unkC;
@@ -429,6 +435,47 @@ void fn_802B0C30(void *arg0, u32 arg1, u32 arg2) {
         fn_80351AB0(fn_802A7B20() + 0x354);
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
+}
+
+s32 fn_802B1040(void *arg0, void *arg1, u32 arg2) {
+    s32 fn_802A7B20(void);
+    M2C_UNK fn_803519D0(s32);
+    M2C_UNK fn_80351AB0(s32);
+    void fn_802B1610(s32,s32,void *);
+    void *fn_8029B220(s32,s32,s32,void (*)(s32,s32,void *),void *);
+    void fn_8029C050(void *,u8);
+    void fn_8029C070(void *,u8);
+    void fn_8029C090(void *,u8);
+    void fn_8029C130(void *,u8);
+    void fn_8029C140(void *,u8);
+    void fn_8029ADF0(void *,void *,s32,u32);
+    u8 wave[128];
+    u8 note[24];
+    s32 priority,channels;
+    void *voice;
+    fn_803519D0(fn_802A7B20()+0x354);
+    priority=M2C_FIELD(arg0,u8 *,0xDC)+0x40;
+    if(!((s32 (*)(void *,void *,void *,void *,s32,s32,s32,u32))M2C_FIELD(M2C_FIELD(arg1,void **,0),void **,0xC))(arg1,(u8 *)arg0+0x108,note,wave,M2C_FIELD(arg0,s32 *,0xE8),M2C_FIELD(arg0,s32 *,0xEC),0,arg2)) {
+        fn_80351AB0(fn_802A7B20()+0x354); return 0;
+    }
+    if(M2C_FIELD(arg0,s32 *,0xF0)==0) arg2=M2C_FIELD(arg0,u32 *,0xF4);
+    else if(M2C_FIELD(arg0,s32 *,0xF0)==1) arg2=((s64)M2C_FIELD(arg0,s32 *,0xF4)*M2C_FIELD(wave,s32 *,0xC))/1000;
+    if(arg2>M2C_FIELD(wave,u32 *,0x14)) { fn_80351AB0(fn_802A7B20()+0x354); return 0; }
+    channels=2;
+    if(M2C_FIELD(wave,s32 *,8)<=2) channels=M2C_FIELD(wave,s32 *,8);
+    voice=fn_8029B220(channels,M2C_FIELD(arg0,s32 *,0xD8),priority,fn_802B1610,arg0);
+    if(!voice) { fn_80351AB0(fn_802A7B20()+0x354); return 0; }
+    fn_8029C050(voice,note[4]);
+    fn_8029C070(voice,note[5]);
+    fn_8029C090(voice,note[6]);
+    fn_8029C130(voice,note[7]);
+    fn_8029C140(voice,note[8]);
+    M2C_FIELD(voice,u8 *,0x39)=M2C_FIELD(arg0,u8 *,0xD0);
+    fn_8029ADF0(voice,wave,-1,arg2);
+    M2C_FIELD(arg0,void **,0x114)=voice;
+    M2C_FIELD(arg0,u8 *,0xCF)=1;
+    fn_80351AB0(fn_802A7B20()+0x354);
+    return 1;
 }
 
 void fn_802B1610(s32 arg0, s32 arg1, void *arg2) {
