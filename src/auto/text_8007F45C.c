@@ -250,6 +250,69 @@ void fn_8007FCF0(void *arg0) {
     }
 }
 
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" void *fn_803AF448(void *);
+extern "C" void *fn_803ACD98(void *,s8 *,s32,s32);
+extern "C" void fn_8037D0E8(void *,s32);
+extern "C" void fn_80093760(void *,void *);
+extern "C" s32 strlen(const s8 *);
+extern "C" s32 fn_8007FAB4(void *);
+extern "C" void *fn_8007F9D4(void *,s32);
+extern "C" void *fn_8007FA0C(void *,void *,s32);
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma cplusplus on
+extern "C" void fn_8007FD54(void *arg0,void *arg1,s8 *arg2) {
+void *q;
+void *p;
+void *str;
+s32 len,v;
+s32 count,i;
+Obj **list;
+void *node;
+p=fn_803AF448(arg1);
+M2C_FIELD(p,s32*,4)=1; M2C_FIELD(p,s32*,0x10)=2;
+str=M2C_FIELD(p,void**,8);
+if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
+if(arg2 && *arg2) {
+len=strlen(arg2);
+if(!arg2 || len<=0) str=0;
+else str=fn_803ACD98((u8*)p+8,arg2,len,0);
+M2C_FIELD(p,void**,8)=str;
+} else M2C_FIELD(p,void**,8)=0;
+v=M2C_FIELD(arg0,s32*,0x3D0);
+q=fn_803AF448(p);
+M2C_FIELD(q,s32*,4)=0; M2C_FIELD(q,s32*,0x10)=0; M2C_FIELD(q,s32*,0xC)=v;
+str=M2C_FIELD(q,void**,8);
+if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
+M2C_FIELD(q,void**,8)=0;
+v=M2C_FIELD(arg0,s32*,0x98);
+q=fn_803AF448(p);
+M2C_FIELD(q,s32*,4)=0; M2C_FIELD(q,s32*,0x10)=0; M2C_FIELD(q,s32*,0xC)=v;
+str=M2C_FIELD(q,void**,8);
+if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
+M2C_FIELD(q,void**,8)=0;
+v=(u16)M2C_FIELD(arg0,u32*,4);
+q=fn_803AF448(p);
+M2C_FIELD(q,s32*,4)=0; M2C_FIELD(q,s32*,0x10)=0; M2C_FIELD(q,s32*,0xC)=v;
+str=M2C_FIELD(q,void**,8);
+if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
+M2C_FIELD(q,void**,8)=0;
+fn_80093760((u8*)arg0+0x9C,p);
+count=fn_8007FAB4(arg0);
+list=(Obj**)__alloca(count*4);
+node=fn_8007F9D4(arg0,-1);
+for(i=0;i<count;i++) { list[count-i-1]=(Obj*)node; node=fn_8007FA0C(arg0,node,-1); }
+for(i=0;i<count;i++) { (*list)->dispatch(p,lbl_8056F1AC); list++; }
+}
+#pragma cplusplus off
+#pragma global_optimizer reset
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline on
 void *fn_8007F9D4(void *arg0, s32 arg1) {
     void *node;
@@ -393,8 +456,8 @@ void fn_80080128(void *arg0) {
  void fn_80093988(void*,ScriptPair*);
  void fn_8009497C(void*,void*,s32,s32*);
  void fn_8009429C(void*,s32*);
- ScriptPair src; ScriptWord x,y,t1,t2,t3,t4,t5,t6,t7,t8,t9;
- ScriptPair copy,copy2; s32 zero;void *handle;ScriptPair *p;void *node;
+ ScriptPair src; ScriptWord x,y,t1,t2,t3,t4,t5,t6,t7;
+ ScriptPair copy; ScriptWord t8,t9,copy2; s32 zero;void *handle;ScriptPair *p;void *node;
  switch(M2C_FIELD(arg0,s32*,0x58)) {
  case 0:
  fn_8007F5A8(arg0);fn_8007F504(arg0);
@@ -410,8 +473,7 @@ void fn_80080128(void *arg0) {
  t8.v=fn_803AD6E0(&src,lbl_8056F1AC,0);y=t8;
  while(fn_803AD36C(&y)!=0xc0) {
  node=fn_8007F8AC(arg0,fn_8007F764(arg0,0,0,0));
- M2C_FIELD(node,ScriptPair*,0x88)=y.i;
- copy2=y.i;handle=(u8*)node+0x88;
+ copy2.i.hi=y.i.hi;copy2.i.lo=y.i.lo;M2C_FIELD(node,s32*,0x88)=copy2.v>>32;M2C_FIELD(node,s32*,0x8c)=(u32)copy2.v;handle=(u8*)node+0x88;
  fn_8009497C(arg0,node,3,(s32*)&handle);
  t9.v=fn_803AD888(&y,lbl_8056F1AC);y=t9;
  }
