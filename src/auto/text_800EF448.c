@@ -19729,8 +19729,9 @@ fn_8036B194(M2C_FIELD(arg0,s32*,0x110),matrix,(u8*)arg0+0x54,M2C_FIELD((u8*)M2C_
 fn_8039E528((u8*)arg0+0xD0,matrix);
 }
 done:;
-#pragma use_frame_pointer reset
 }
+#pragma opt_common_subs reset
+#pragma use_frame_pointer reset
 #pragma global_optimizer reset
 
 M2C_UNK fn_8011A454(void *arg0, s32 arg1) {
