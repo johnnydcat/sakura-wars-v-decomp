@@ -368,6 +368,14 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
 } SavedState;
+typedef struct IsoDirEntry {
+    /* 0x00 */ s32 unk0;
+    /* 0x04 */ s32 unk4;
+    /* 0x08 */ s32 unk8;
+    /* 0x0C */ u8 flags;
+    /* 0x0D */ u8 hash;
+    /* 0x0E */ char name[0x22];
+} IsoDirEntry;
 typedef struct SavedHead {
     s32 words[8];
 } SavedHead;
@@ -6129,8 +6137,8 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  size=M2C_FIELD(arg0,s32*,0x24)*M2C_FIELD(arg0,s32*,0x10);
  DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
  total=M2C_FIELD(arg0,s32*,0x1C)+M2C_FIELD(arg0,s32*,0x24);
- limit=M2C_FIELD(arg0,s32*,0x14);
  bytes=total*M2C_FIELD(arg0,s32*,0x10);
+ limit=M2C_FIELD(arg0,s32*,0x14);
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
  if(bytes>limit) {
@@ -15206,25 +15214,26 @@ s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
     s32 kind;
     s32 state;
     s32 err;
-    s32 tmp[8];
+    s32 lock[2];
+    CriStreamInfo info;
     s32 size = arg2[arg3];
     if (size == 0) {
         kind = 0;
         state = 4;
     } else {
         s32 len = size - arg4;
-        tmp[2] = 0;
+        info.f0 = 0;
         kind = 1;
         state = 5;
-        tmp[4] = arg1[arg3];
-        tmp[5] = len;
+        info.f8 = arg1[arg3];
+        info.fC = len;
         if (len <= 0) {
             err = fn_80272BE8(0, 0xFF00040C);
         } else {
-            tmp[6] = arg4;
-            tmp[7] = 0;
-            tmp[3] = fn_80242770(tmp[4], len, arg4);
-            if (tmp[3] == 0) {
+            info.f10 = arg4;
+            info.f14 = 0;
+            info.f4 = fn_80242770(info.f8, len, arg4);
+            if (info.f4 == 0) {
                 err = fn_80272BE8(0, 0xFF00040A);
             } else {
                 err = 0;
@@ -15233,19 +15242,14 @@ s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
         if (err != 0) {
             return err;
         }
-        fn_80272DCC((M2C_UNK *)tmp);
+        fn_80272DCC((M2C_UNK *)lock);
         p[1] = 1;
-        p[4] = tmp[2];
-        p[5] = tmp[3];
-        p[6] = tmp[4];
-        p[7] = tmp[5];
-        p[8] = tmp[6];
-        p[9] = tmp[7];
+        *(CriStreamInfo *)(p + 4) = info;
         p[10] = 0;
         p[11] = 0;
         p[12] = 0;
         p[13] = 0;
-        fn_80272DD0((M2C_UNK *)tmp);
+        fn_80272DD0((M2C_UNK *)lock);
         fn_8027D928(p + 14);
     }
     p[0] = state;
