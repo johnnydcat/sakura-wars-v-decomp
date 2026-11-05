@@ -6198,7 +6198,7 @@ s32 fn_8023B5D0(void *arg0) {
 #pragma global_optimizer on
 s32 fn_8023B5D8(void *arg0) {
 M2C_UNK fn_8023B294();
-s32 skip, value, bits, n, end, align;
+s32 skip, value, bits, n, end, align, nibble;
 void *stream; void *vt;
 align=M2C_FIELD(arg0,s32*,0x10)&7;
 if(align) {
@@ -6219,9 +6219,9 @@ if((u32)(bits+0x7FFF0000)==12) return 2;
 bits <<=4;
 if(M2C_FIELD(arg0,s32*,12)<4) fn_8023B294(arg0);
 n=M2C_FIELD(arg0,s32*,12);
-if(n<4) { M2C_FIELD(arg0,s32*,12)=0; M2C_FIELD(arg0,s32*,16)+=n; value=0; }
-else { n-=4; M2C_FIELD(arg0,s32*,12)=n; value=M2C_FIELD(arg0,s32*,8); value >>= M2C_FIELD(arg0,s32*,12); M2C_FIELD(arg0,s32*,16)+=4; value &=15; }
-bits |= value;
+if(n<4) { M2C_FIELD(arg0,s32*,12)=0; M2C_FIELD(arg0,s32*,16)+=n; nibble=0; }
+else { n-=4; M2C_FIELD(arg0,s32*,12)=n; value=M2C_FIELD(arg0,s32*,8); value >>= M2C_FIELD(arg0,s32*,12); M2C_FIELD(arg0,s32*,16)+=4; nibble=value&15; }
+bits |= nibble;
 check:
 stream=M2C_FIELD(arg0,void**,4); vt=M2C_FIELD(stream,void**,0);
 if (M2C_FIELD(vt,s32(**)(void*,s32,void*),0x24)(stream,1,vt)==0 && M2C_FIELD(arg0,s32*,12)==0 && M2C_FIELD(arg0,s32*,0x24)==0) end=1; else end=0;
