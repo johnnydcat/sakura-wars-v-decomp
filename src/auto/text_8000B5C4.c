@@ -184,6 +184,11 @@ extern "C" { static inline void CallVTask11(void *p) { ((VTask *) p)->v11(); } }
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
+#pragma cplusplus on
+extern "C" f32 fn_803787CC(void *, void *, void *, Vec4_80048EF0);
+extern "C" M2C_UNK fn_803A1240(void *, void *, void *);
+#pragma cplusplus reset
+
 typedef struct UnkStack80021FC4 {
     s32 flags;
     u8 pad4[4];
