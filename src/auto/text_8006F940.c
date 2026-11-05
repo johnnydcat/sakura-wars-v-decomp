@@ -1,5 +1,7 @@
 /* Functions from 0x8006F940 to 0x80070C78, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 hi,lo; } ScriptPair;
+typedef union { u64 v; ScriptPair i; } ScriptWord;
 
 #pragma cplusplus on
 struct ObjBase {
