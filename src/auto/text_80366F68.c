@@ -10635,8 +10635,9 @@ M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
 M2C_FIELD(arg0,u32*,0x68)|=4;
 if(lbl_80570AA8) {
+u64 prev;
 void *p=(void*)lbl_80570AAC;
-u64 prev=M2C_FIELD(p,u64*,0x58);
+prev=M2C_FIELD(p,u64*,0x58);
 M2C_FIELD(p,u64*,0x58)=prev+1ULL;
 if(!M2C_FIELD(p,u64*,0x58)) M2C_FIELD(p,u64*,0x58)=16;
 M2C_FIELD(arg0,u64*,0xA8)=prev;
@@ -10651,7 +10652,7 @@ M2C_FIELD(arg0,u64*,0xA8)=id;
 }
 M2C_FIELD(arg0,u32*,0x68)|=8;
 ((Stream*)((u8*)arg0+0x6C))->open(-1);
-M2C_FIELD(M2C_FIELD(arg0,void**,0x10),void (**)(void*,void*),0x14)(arg0,arg0);
+((StreamJob*)arg0)->start(arg0);
 }
 #pragma pop
 #pragma cplusplus off
