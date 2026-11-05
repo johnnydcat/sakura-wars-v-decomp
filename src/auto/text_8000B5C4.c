@@ -188,10 +188,8 @@ extern "C" { static inline void CallVTask11(void *p) { ((VTask *) p)->v11(); } }
 
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
 
-#pragma cplusplus on
-extern "C" f32 fn_803787CC(void *, void *, void *, Vec4_80048EF0);
-extern "C" M2C_UNK fn_803A1240(void *, void *, void *);
-#pragma cplusplus reset
+f32 fn_803787CC(void *, void *, void *, Vec4_80048EF0);
+M2C_UNK fn_803A1240(void *, void *, void *);
 
 typedef struct UnkStack80021FC4 {
     s32 flags;
@@ -14862,6 +14860,36 @@ void fn_800505C0(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_80050620(void) {
     return 0x25B;
+}
+
+M2C_UNK fn_80050900(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    void fn_80022978();
+    s32 fn_8037D2CC(s32, s32, s32);
+    extern u8 lbl_803E68B8[];
+    extern s32 lbl_8056FDA0;
+    extern const f32 lbl_805714D8;
+    u32 v;
+    s32 i;
+    s32 off;
+
+    fn_80022978(arg0, arg1, arg2, arg3);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E68B8;
+    v = **M2C_FIELD(arg0, u32 ***, 0x2C);
+    M2C_FIELD(arg0, f32 *, 0x34) = lbl_805714D8;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_805714D8;
+    M2C_FIELD(arg0, s32 *, 0x30) = ((v >> 8) & 0xFF00) | (v >> 24) | ((v << 8) & 0xFF0000) | (v << 24);
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    if (M2C_FIELD(arg0, s32 *, 0x30) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x3C) = fn_8037D2CC(lbl_8056FDA0, M2C_FIELD(arg0, s32 *, 0x30) * 4, 0);
+        if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
+            for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x30); i++, off += 4) {
+                *(s32 *)(M2C_FIELD(arg0, u8 **, 0x3C) + off) = 0;
+            }
+            return (M2C_UNK)arg0;
+        }
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
+    return (M2C_UNK)arg0;
 }
 
 void *fn_800509D8(void *arg0, s32 arg1) {
