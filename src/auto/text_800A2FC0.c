@@ -3399,7 +3399,6 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
-#pragma peephole off
 void fn_800AB130(void *arg0) {
     void fn_800AB44C(s32);
     void fn_800AB470(s32);
@@ -8809,7 +8808,6 @@ extern "C" void fn_800BCA14(void *arg0) {
     flags = M2C_FIELD(arg0, u32 *, 4);
     if (!(flags & 0x80000000)) return;
     if (flags & 0x40000000) {
-        return;
     } else {
         switch (M2C_FIELD(arg0, s32 *, 0x44)) {
         default:
@@ -15450,7 +15448,6 @@ void fn_800D2E1C(void *arg0) {
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
-#pragma opt_strength_reduction off
 void fn_800D2ECC(void *arg0, s32 arg1, u32 arg2) {
 M2C_UNK fn_8001B7E4(s32,s32,s32,s8);
 u32 fn_800D9CD8(u32);
@@ -15458,14 +15455,14 @@ u32 fn_800D9D00(u32);
 u32 offset=arg2*4;
 u32 base=(u32)arg0+arg1*32+0x90;
 u32 number=arg2+arg1*8+1;
-u32 entry;
-u32 col,row;
+s32 entry;
+s32 col,row;
 u32 a,b;
 s32 state;
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,100,(s8)(number/10));
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,101,(s8)(number%10));
 row=arg1*128; col=arg2*16;
-entry=col+(row+(u32)arg0);
+entry=(row+(u32)arg0)+col;
 state=M2C_FIELD(entry,s32*,0x150);
 if(state==0) goto empty;
 if(state==8) goto special;
@@ -15482,7 +15479,7 @@ normal:
 fn_8001B7E4(M2C_FIELD(base,s32*,offset),1,102,(s8)(state-1));
 digits:
 if(M2C_FIELD(entry,s32*,0x150)) {
-entry=col+(row+(u32)arg0);
+entry=(row+(u32)arg0)+col;
 a=fn_800D9CD8(M2C_FIELD(entry,u32*,0x154));
 b=fn_800D9D00(M2C_FIELD(entry,u32*,0x154));
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,103,(s8)(a/10));
@@ -15496,7 +15493,6 @@ fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,106,10);
 fn_8001B8D0(M2C_FIELD(base,s32*,offset),1,107,10);
 }
 }
-#pragma opt_strength_reduction reset
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
