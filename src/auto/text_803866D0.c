@@ -2770,7 +2770,7 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  dst=buf;
  for(j=0;j<arg3;j++) {
  src=&((Vertex8039318C *)arg1)[i+j];
- { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; v[2]=z; v[0]=x; v[1]=y; }
+ { f32 z; f32 y; f32 x; y=src->y; z=src->z; x=src->x; v[0]=x; v[1]=y; v[2]=z; }
  fn_8039E5C8(v,arg4,v);
  dst->x=v[0]; dst->y=v[1]; dst->z=v[2]; dst->u=src->u; dst->v=src->v; dst->c=src->c; dst++;
  }
@@ -2783,9 +2783,10 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     typedef struct { f32 x, y, z; u32 c; } V;
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
-    s32 total;
     s32 i;
+    s32 total;
     V *src;
+    s32 k;
     s32 j;
     f32 v[3];
     V buf[256];
@@ -2797,9 +2798,9 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             arg1 += arg3 * 0x10;
         }
     } else if (arg3 < 0x100) {
-        for (i = 0; i < arg2; i += arg3) {
+        for (k = 0; k < arg2; k += arg3) {
             for (j = 0; j < arg3; j++) {
-                src = &((V *)arg1)[i + j];
+                src = &((V *)arg1)[k + j];
                 {
                     f32 z, y, x;
                     x = src->x;
@@ -3242,6 +3243,52 @@ void fn_803941C8(void) {
         fn_803160B0(temp_r30, 0, 0, 0, 1, 0);
         fn_80316110(temp_r30, 0, 0, 0, 1, 0);
         M2C_FIELD(base, s32 *, 0x94) += 1;
+    }
+}
+
+void fn_80394D28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    extern u8 lbl_8056E558[96];
+    M2C_UNK fn_80394B80(M2C_UNK);
+    void fn_8039D0D4(void);
+    s32 temp_r31;
+    s32 var_r3;
+    u8 *a;
+    s32 *b;
+    u8 *c;
+
+    fn_80394B80(arg1);
+    fn_80393AC4(0);
+    fn_80316FA0(arg3, 0);
+    fn_80317050(0);
+    a = lbl_8056E4A0;
+    b = lbl_8056E020;
+    c = lbl_8056E558;
+    var_r3 = M2C_FIELD(arg0, s32 *, 0x10);
+    if (M2C_FIELD(a, u32 *, 0xC) & 1) {
+        switch (M2C_FIELD(c, u32 *, 0x38)) {
+        case 0:
+            var_r3 = 0;
+            break;
+        case 1:
+            var_r3 = 1;
+            break;
+        case 2:
+            var_r3 = 2;
+            break;
+        }
+    }
+    temp_r31 = b[0x44 / 4];
+    fn_80393AFC(var_r3);
+    fn_8039384C(temp_r31);
+    fn_8039D0D4();
+    fn_803127D0();
+    fn_80312810(0, 9, 1, 4, 0);
+    fn_80312810(0, 0xB, 1, 5, 0);
+    fn_80312380(9, 1);
+    fn_80312380(0xB, 1);
+    if (arg2 != 0) {
+        fn_80312380(0xD, 1);
+        fn_80312810(0, 0xD, 1, 4, 0);
     }
 }
 
@@ -12446,6 +12493,60 @@ fn_803AEBE8((void *)arg0,out,(u32)arg2,len);
 out+=len;
 return out-arg1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_803AEA3C(s32 arg0, u8 *arg1, u8 *arg2, void *arg3) {
+    s32 fn_803AE4B4(void *, void *);
+    s32 fn_803AEB8C(void *, s32);
+    void fn_803AEBE8(void *, u8 *, u32, s32);
+    s32 fn_803AECAC(void *);
+    f32 fn_803AED40(void *);
+    M2C_UNK fn_803AEDE8(void *);
+    extern u8 *lbl_8056FC10;
+    f32 f;
+    s32 type;
+    s32 len1;
+    s32 len2;
+    u8 *payload1;
+    u8 *payload2;
+    u8 *out;
+    u8 *p;
+    u32 header;
+
+    payload1 = (u8 *) fn_803AE4B4((void *) arg0, arg3);
+    len1 = fn_803AEB8C((void *) arg0, (s32) payload1);
+    switch ((s32) (M2C_FIELD(arg2, u32 *, 8) & 0x7FFFFFFF)) {
+    case 0:
+        type = 0;
+        payload2 = (u8 *) fn_803AECAC(arg2);
+        break;
+    case 1:
+        f = fn_803AED40(arg2);
+        type = 1;
+        payload2 = *(u8 **) &f;
+        break;
+    case 2:
+        p = M2C_FIELD(arg2, u8 **, 0);
+        type = 2;
+        if ((p ? M2C_FIELD(p, s32 *, 4) : 0) == 0) {
+            fn_803AEDE8(arg2);
+        }
+        p = M2C_FIELD(arg2, u8 **, 0);
+        payload2 = (u8 *) fn_803AE4B4((void *) arg0, p ? p + 12 : lbl_8056FC10);
+        break;
+    }
+    len2 = fn_803AEB8C((void *) arg0, (s32) payload2);
+    header = type | ((len2 - 1) << 2) | (((len1 - 1) << 4) | 0x40);
+    *arg1 = (u8) header;
+    out = arg1 + 1;
+    fn_803AEBE8((void *) arg0, out, (u32) payload1, len1);
+    out += len1;
+    fn_803AEBE8((void *) arg0, out, (u32) payload2, len2);
+    out += len2;
+    return (s32) (out - arg1);
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 s32 fn_803AEB8C(void *arg0, s32 arg1) {
