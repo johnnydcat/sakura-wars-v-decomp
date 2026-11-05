@@ -324,6 +324,37 @@ s32 fn_802B8EF0(void) {
     return 0;
 }
 
+s32 fn_802B91F0(s32 arg0,s32 arg1,s32 arg2) {
+void *iosAllocAligned(s32,u32,u32);
+s32 iosFree(s32,void*);
+M2C_UNK memset(void*,s32,s32);
+s32 fn_8033C050(s32,void*,void*);
+void fn_802B8F00(void);
+extern char lbl_804160B8[];
+extern s32 lbl_8056F5E8;
+char *base=lbl_804160B8;
+void *p;
+s32 result,rc;
+fn_802B8C90(base+0x214);
+p=iosAllocAligned(lbl_8056F5E8,0x80,0x20);
+if(!p) fn_802B8D40(base+0x154,lbl_8056F5E8,0x80,p);
+if(!p) {
+fn_802B8D40(base+0x240);result=-22;
+}else {
+memset(p,0,0x80);
+M2C_FIELD(p,s32*,0)=arg1;
+M2C_FIELD(p,s32*,8)=arg2;
+M2C_FIELD(p,s32*,0x34)=0;
+result=fn_8033C050(arg0,(void*)fn_802B8F00,p);
+fn_802B8C90(base+0x224,result);
+if(result<0 && p) {
+rc=iosFree(lbl_8056F5E8,p);
+if(rc<0) fn_802B8D40(base+0x108,lbl_8056F5E8,p,rc);
+}
+}
+return result;
+}
+
 void fn_802B99E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, M2C_UNK arg_sp0) {
     M2C_UNK DCInvalidateRange(s32, s32);
     M2C_UNK fn_802B9680(s32, s32, s32, s32, M2C_UNK, s32, s32, M2C_UNK);
@@ -447,9 +478,7 @@ void fn_802BC460(void) {
     extern volatile u32 lbl_80570280;
     extern volatile u32 lbl_80570270;
     extern volatile u32 lbl_80570288;
-    extern volatile u32 lbl_8057028C;
     extern volatile u32 lbl_80570278;
-    extern volatile u32 lbl_8057027C;
     extern volatile u32 lbl_805702E8;
     extern volatile u32 lbl_805702E4;
     extern volatile u32 lbl_805702AC;
@@ -458,34 +487,21 @@ void fn_802BC460(void) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     u16* base = lbl_804A65E8;
     M2C_UNK level;
-    u16* src;
-    u16* dst;
-    u32 mask;
+    u64 x;
     int n;
-    u64 bit;
 
     level = OSDisableInterrupts();
-    src = base + 0x3C;
-    dst = base;
     lbl_80570280 |= lbl_80570270;
-    mask = 0xFFFFFFFF;
     lbl_80570270 = 0;
-    {
-        u32 h = lbl_80570288 | lbl_80570278;
-        lbl_8057028C = lbl_8057028C | lbl_8057027C;
-        lbl_80570288 = h;
-    }
-    while ((lbl_8057027C | lbl_80570278) != 0) {
-        u32 lo;
-        n = __cntlzw(lbl_80570278);
-        lo = lbl_8057027C & mask;
+    *(volatile u64*)&lbl_80570288 |= *(volatile u64*)&lbl_80570278;
+    while (*(volatile u64*)&lbl_80570278 != 0) {
+        x = *(volatile u64*)&lbl_80570278;
+        n = __cntlzw((u32)(x >> 32));
         if (n >= 32) {
-            n = __cntlzw(lo) + 32;
+            n = __cntlzw((u32)(x & 0xFFFFFFFF)) + 32;
         }
-        dst[n] = src[n];
-        bit = fn_80215E54(1, 63 - n);
-        lbl_80570278 &= ~(u32)(bit >> 32);
-        lbl_8057027C &= ~(u32)bit;
+        base[n] = base[n + 0x3C];
+        *(volatile u64*)&lbl_80570278 &= ~fn_80215E54(1, 63 - n);
     }
     lbl_805702E8 = 1;
     lbl_805702E4 = 1;
