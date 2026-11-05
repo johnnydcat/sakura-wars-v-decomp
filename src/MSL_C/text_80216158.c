@@ -1172,6 +1172,36 @@ s32 fn_8021C1FC(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_8021B564(void *, void *, const char *, va_list, s32);
+s32 fn_8021C284(s8 *str, const char *format, ...) {
+    va_list args;
+    struct { s8 *str; s32 eof; } info;
+    s32 blank;
+    __builtin_va_info(&args);
+    info.str = str;
+    if (str == 0 || *str == 0) goto fail;
+    {
+        u8 *table = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
+        while (*str) {
+            s32 c = *str++;
+            s32 outside = 1;
+            s32 space;
+            if ((u32)c <= 255) outside = 0;
+            if (outside) space = 0;
+            else space = M2C_FIELD(table, u16 **, 8)[c] & 0x100;
+            if (!space) { blank = 0; goto done; }
+        }
+        blank = 1;
+    }
+done:
+    if (blank) {
+fail:
+ return -1;
+}
+    info.eof = 0;
+    return fn_8021B564(fn_8021C1FC, &info, format, args, 0);
+}
+
 #pragma push
 #pragma auto_inline off
 M2C_UNK strcpy(void *dst, void *src) {
@@ -1721,6 +1751,48 @@ f64 fn_80223970(f64 x, f64 y, s32 iy) {
         return x - ((z * (lbl_80574E98 * y - v * r) - y) - lbl_80574E90 * v);
     }
 }
+
+f64 fn_80223EB0(f64 x) {
+extern const f64 lbl_80574F00,lbl_80574F08;
+s32 hi,j; u32 lo,mask,tmp;
+hi=*(s32*)&x;lo=((u32*)&x)[1];
+j=((hi>>20)&0x7ff)-1023;
+if(j<20){
+if(j<0){
+if(lbl_80574F00+x>lbl_80574F08){
+if(hi<0){hi=0x80000000;lo=0;}
+else if((hi|lo)!=0){hi=0x3ff00000;lo=0;}
+}
+}else{
+mask=0xfffff>>j;
+if(((hi&mask)|lo)==0)return x;
+if(lbl_80574F00+x>lbl_80574F08){
+if(hi>0)hi+=0x100000>>j;
+hi&=~mask;lo=0;
+}
+}
+}else if(j>51){
+if(j==1024)return x+x;
+else return x;
+}else{
+mask=0xffffffffU>>(j-20);
+if((lo&mask)==0)return x;
+if(lbl_80574F00+x>lbl_80574F08){
+if(hi>0){
+if(j==20)hi++;
+else{
+tmp=lo+(1U<<(52-j));
+if(tmp<lo)hi++;
+lo=tmp;
+}
+}
+lo&=~mask;
+}
+}
+*(s32*)&x=hi;((u32*)&x)[1]=lo;
+return x;
+}
+
 #pragma pop
 
 f64 fn_80223FFC(f64 x, f64 y) {
