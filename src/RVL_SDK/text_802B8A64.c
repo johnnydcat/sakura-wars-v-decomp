@@ -1014,6 +1014,29 @@ s32 fn_802C2DB0(s32 chan, s32 *type) {
     return ret;
 }
 
+s32 fn_802C2E40(s32 chan, s32 val) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts();
+    void OSReport(const char *, ...);
+    extern void *lbl_804A6CD0[];
+    extern s32 lbl_80570368;
+    extern char lbl_80417708[];
+    extern char lbl_8041773C[];
+    u8 *p = lbl_804A6CD0[chan];
+    s32 old;
+    M2C_UNK level;
+
+    if (lbl_80570368 != 0) {
+        OSReport(lbl_80417708);
+        OSReport(lbl_8041773C);
+    }
+    level = OSDisableInterrupts();
+    old = *(s32 *)(p + 0x8A8);
+    *(s32 *)(p + 0x8A8) = val;
+    OSRestoreInterrupts(level);
+    return old;
+}
+
 void fn_802C3420(s32 arg0) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
