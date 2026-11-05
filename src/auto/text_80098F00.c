@@ -2129,8 +2129,8 @@ M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&b);
 if(&b.obj!=0 && b.obj!=0){void *obj=b.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
 }
-#pragma pop
 }
+#pragma pop
 void fn_800A040C(void *arg0) {
     M2C_UNK fn_8009AE54(s32,Variant *);
     M2C_UNK fn_8037D0E8(void *,M2C_UNK);
