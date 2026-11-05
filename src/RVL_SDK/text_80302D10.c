@@ -11,6 +11,7 @@ extern u8 __ErrorInfo[];
 extern s32 __DVDLayoutFormat;
 
 typedef union GXWritePipe { u8 byte; u32 word; } GXWritePipe;
+static inline s32 GXHasDirtyState(void *gx) { return M2C_FIELD(gx,s32*,0x5FC); }
 static inline void GXFlushPrimitive(void *gx) {
     extern void *__GXData;
     u32 i;
@@ -809,6 +810,7 @@ void DVDInit(void) {
     s32 result;
     u32 magic;
     u8 *disc;
+    u8 *info;
     M2C_UNK OSRegisterVersion(s32);
     M2C_UNK OSInitThreadQueue(M2C_UNK *);
     if (DVDInitialized_805704E0 != 0) return;
@@ -832,11 +834,12 @@ void DVDInit(void) {
     DVDLowMaskCoverInterrupt();
     magic = M2C_FIELD(bootInfo_80570528, u32 *, 0x20);
     if (magic != 0xE5207C22 && magic != 0x0D15EA5E) FirstTimeInBootrom_805704C0 = 1;
-    memset(__ErrorInfo, 0, 0x80);
+    info = __ErrorInfo;
+    memset(info, 0, 0x80);
     disc = (u8 *)0x80000000;
-    memcpy(__ErrorInfo, disc, 4);
-    __ErrorInfo[4] = disc[6];
-    __ErrorInfo[5] = disc[7];
+    memcpy(info, disc, 4);
+    info[4] = disc[6];
+    info[5] = disc[7];
     __DVDLayoutFormat = 0;
     DVDSetAutoFatalMessaging(1);
 }
@@ -975,6 +978,67 @@ void fn_80305420(u32 intType) {
         fn_80309DF0(0x01234567, (void (*)(s32, s32))fn_80304B00);
     } else {
         fn_80309DF0((s32)DVDLowGetImmBufferReg(), (void (*)(s32, s32))fn_80304B00);
+    }
+}
+
+void fn_80306230(u32 intType) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
+    void fn_80304D30(void);
+    void fn_80304B20(void);
+    M2C_UNK fn_80307250(void);
+    void fn_80307570(void *);
+    M2C_UNK DVDLowRequestError(void (*)(void));
+    extern volatile u32 lbl_805704A0;
+    extern u8 __ErrorInfo[];
+    extern u8 lbl_804E5D20[];
+    extern s32 lbl_80570530;
+    extern s32 lbl_805704B0;
+    extern s32 lbl_805704B4;
+    extern void (*lbl_80570520)(s32, void *);
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    if (lbl_805704A0 == 0) {
+        M2C_FIELD(__ErrorInfo, u32 *, 0x78) = intType;
+    } else {
+        M2C_FIELD(__ErrorInfo + lbl_805704A0 * 0x14, u32 *, 0x14) = intType;
+    }
+    OSRestoreInterrupts(level);
+    if (intType == 0x10) {
+        fn_80309DF0(0x01234568, (void (*)(s32, s32))fn_80304B20);
+    } else if (intType == 0x20) {
+        fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
+    } else if (intType & 1) {
+        s32 cancelled;
+        lbl_805704B8 = 0;
+        if (lbl_805704B0 != 0) {
+            u8 *block = (u8 *)lbl_80570530;
+            void (*cb)(s32, void *);
+            lbl_805704B4 = 0;
+            lbl_805704B0 = 0;
+            lbl_80570530 = (s32)lbl_804E5D20;
+            M2C_FIELD(block, s32 *, 0xC) = 10;
+            cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
+            if (cb) {
+                cb(-3, block);
+            }
+            if (lbl_80570520) {
+                lbl_80570520(0, block);
+            }
+            fn_80307250();
+            cancelled = 1;
+        } else {
+            cancelled = 0;
+        }
+        if (!cancelled) {
+            M2C_FIELD(lbl_80570530, s32 *, 0xC) = 1;
+            fn_80307570((void *)lbl_80570530);
+        }
+    } else {
+        ((void (*)(s32, s32, s32))fn_803044A0)(0x27, 0, 0);
+        DVDLowRequestError((void (*)(void))fn_80304D30);
     }
 }
 
@@ -1716,7 +1780,6 @@ void fn_803095D0(u32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-    u8 *buf;
     u32 count;
 
     if (arg0 == 0x80) {
@@ -1724,8 +1787,7 @@ void fn_803095D0(u32 arg0) {
             count = lbl_8057053C + 1;
             if ((u32) -1 == count * 0x80) {
                 if (lbl_8057053C == 0) {
-                    buf = (u8 *) &work->bufs[0];
-                    M2C_FIELD(buf, u32 *, 0x18) = count % 7;
+                    work->bufs[0].index = count % 7;
                 }
                 DCFlushRange(&work->bufs[0], 0x80);
                 if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
@@ -2208,7 +2270,7 @@ s32 EXISelect(s32 chan, s32 dev, s32 freq) {
     s32 __EXIProbe(s32);
     void __OSMaskInterrupts(u32);
     u8 *exi;
-    volatile u32 *regs;
+    u8 *regs;
     s32 level;
 
     exi = Ecb_804E6320 + (chan << 6);
@@ -2222,8 +2284,9 @@ s32 EXISelect(s32 chan, s32 dev, s32 freq) {
         return 0;
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) |= 4;
-    regs = (volatile u32 *)((u32)((volatile u32 *)0xCD000000u + chan * 5));
-    regs[0x6800 / 4] = (regs[0x6800 / 4] & 0x405) | (freq << 4) | ((1 << dev) << 7);
+    regs = (u8 *)((u32)(chan * 0x14) + 0xCD000000U);
+    M2C_FIELD(regs, volatile u32 *, 0x6800) =
+        (M2C_FIELD(regs, volatile u32 *, 0x6800) & 0x405) | (freq << 4) | ((1 << dev) << 7);
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
         switch (chan) {
         case 0:
@@ -3573,6 +3636,56 @@ reg=__rlwimi(reg,0x58,24,0,7);
 *(volatile u32*)0xCC008000=reg;
 }
 
+void fn_803117F0(s32 interrupt, void *context) {
+M2C_UNK OSClearContext(void *);
+M2C_UNK OSSetCurrentContext(void *);
+M2C_UNK fn_803540A0(u32);
+M2C_UNK fn_80354340(u32);
+extern void *__GXData;
+extern void *__cpReg;
+extern u32 lbl_805705FC;
+extern u32 lbl_805705F8;
+extern u32 lbl_805705EC;
+extern s32 lbl_805705F4;
+u8 localContext[0x2C8];
+void *gx=__GXData;
+u32 value;
+M2C_FIELD(gx,u32 *,0xC)=M2C_FIELD(__cpReg,u16 *,0);
+if(((M2C_FIELD(gx,u32 *,8)>>3)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>1)&1)) {
+fn_803540A0(lbl_805705FC);
+lbl_805705F8=0;
+value=M2C_FIELD(__GXData,u32 *,0x10)|3;
+M2C_FIELD(__GXData,u32 *,0x10)=value;
+M2C_FIELD(__cpReg,u16 *,4)=value;
+value=(M2C_FIELD(gx,u32 *,8)|4)&~8;
+M2C_FIELD(gx,u32 *,8)=value;
+M2C_FIELD(__cpReg,u16 *,2)=value;
+}
+if(((M2C_FIELD(gx,u32 *,8)>>2)&1) && (M2C_FIELD(gx,u32 *,0xC)&1)) {
+lbl_805705EC++;
+value=(M2C_FIELD(gx,u32 *,8)&~4)|8;
+M2C_FIELD(gx,u32 *,8)=value;
+M2C_FIELD(__cpReg,u16 *,2)=value;
+value=(M2C_FIELD(__GXData,u32 *,0x10)|1)&~2;
+M2C_FIELD(__GXData,u32 *,0x10)=value;
+M2C_FIELD(__cpReg,u16 *,4)=value;
+lbl_805705F8=1;
+fn_80354340(lbl_805705FC);
+}
+if(((M2C_FIELD(gx,u32 *,8)>>5)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>4)&1)) {
+value=M2C_FIELD(gx,u32 *,8)&~0x20;
+M2C_FIELD(gx,u32 *,8)=value;
+M2C_FIELD(__cpReg,u16 *,2)=value;
+if(lbl_805705F4 != 0) {
+OSClearContext(localContext);
+OSSetCurrentContext(localContext);
+((void (*)(void))lbl_805705F4)();
+OSClearContext(localContext);
+OSSetCurrentContext(context);
+}
+}
+}
+
 #pragma global_optimizer off
 void GXInitFifoBase(void *fifo, void *base, u32 size)
 {
@@ -3787,10 +3900,10 @@ void fn_803126A0(void) {
 extern void *__GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
 u32 lo,hi; s32 nbt; u32 normal; s32 n; u32 size;
-
-if(M2C_FIELD(__GXData,u16*,4)!=0){
-lo=M2C_FIELD(__GXData,u32*,0x14); hi=M2C_FIELD(__GXData,u32*,0x18);
-nbt=(M2C_FIELD(__GXData,u32*,0x1C)>>9)&1;
+void *gx=__GXData;
+if(M2C_FIELD(gx,u16*,4)!=0){
+lo=M2C_FIELD(gx,u32*,0x14); hi=M2C_FIELD(gx,u32*,0x18);
+nbt=(M2C_FIELD(gx,u32*,0x1C)>>9)&1;
 normal=lbl_8056F7C8[(lo>>11)&3];
 size=lo&1;
 size+=((lo>>1)&1);
@@ -3813,7 +3926,7 @@ size+=lbl_8056F7C4[(hi>>8)&3];
 size+=lbl_8056F7C4[(hi>>10)&3];
 size+=lbl_8056F7C4[(hi>>12)&3];
 size+=lbl_8056F7C4[(hi>>14)&3];
-M2C_FIELD(__GXData,u16*,6)=size;
+M2C_FIELD(gx,u16*,6)=size;
 }
 }
 
@@ -3937,6 +4050,36 @@ void fn_80312FB0(void) {
     PPCMtwpar(0x0C008000);
 }
 
+#pragma dont_inline on
+void fn_80312FF0(void){
+extern void *__GXData;
+extern volatile u16 *__memReg;
+u64 OSGetTime(void);
+u8 fn_80312050(void);
+u32 last,now;
+u32 hi,lo,check;
+s64 start;
+if(M2C_FIELD(__GXData,u8*,0x5FA) && fn_80312050()){
+hi=__memReg[0x27];
+do{check=hi;lo=__memReg[0x28];hi=__memReg[0x27];}while(hi!=check);
+last=((u32)hi<<16)|lo;
+do{
+start=OSGetTime();
+while((s64)OSGetTime()-start<=8){}
+hi=__memReg[0x27];
+do{check=hi;lo=__memReg[0x28];hi=__memReg[0x27];}while(hi!=check);
+now=((u32)hi<<16)|lo;
+check=last;
+last=now;
+}while(now!=check);
+}
+*(volatile u32*)0xCC003018=1;
+start=OSGetTime();
+while((s64)OSGetTime()-start<=50){}
+*(volatile u32*)0xCC003018=0;
+start=OSGetTime();
+while((s64)OSGetTime()-start<=5){}
+}
 void fn_80313320(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -4135,15 +4278,12 @@ void __GXPEInit(void) {
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
-void *gx=__GXData;
-s32 primitive=arg0;
-s32 format=arg1;
-s16 count=arg2;
+void *gx=*(void * const *)&__GXData;
 if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
 }
-*(volatile u8*)0xCC008000=format|primitive;
+*(volatile u8*)0xCC008000=arg1|arg0;
 *(volatile u16*)0xCC008000=arg2;
 }
 
@@ -4243,14 +4383,50 @@ void fn_80313D50(void) {
 }
 
 void fn_80313D80(RenderMode80313 *src, RenderMode80313 *dst, u16 x, u16 y) {
+u16 height, xfb;
+u32 mode;
 u16 dx = x * 2, dy = y * 2;
-if(src != dst) *dst = *src;
+if(src != dst) {
+u32 w0 = ((u32*)src)[0];
+u32 w1 = ((u32*)src)[1];
+u32 w2 = ((u32*)src)[2];
+u32 w3 = ((u32*)src)[3];
+u32 w4 = ((u32*)src)[4];
+u32 w5 = ((u32*)src)[5];
+u32 w6 = ((u32*)src)[6];
+u32 w7 = ((u32*)src)[7];
+u32 w8 = ((u32*)src)[8];
+u32 w9 = ((u32*)src)[9];
+u32 w10 = ((u32*)src)[10];
+u32 w11 = ((u32*)src)[11];
+u32 w12 = ((u32*)src)[12];
+u32 w13 = ((u32*)src)[13];
+u32 w14 = ((u32*)src)[14];
+((u32*)dst)[0] = w0;
+((u32*)dst)[1] = w1;
+((u32*)dst)[2] = w2;
+((u32*)dst)[3] = w3;
+((u32*)dst)[4] = w4;
+((u32*)dst)[5] = w5;
+((u32*)dst)[6] = w6;
+((u32*)dst)[7] = w7;
+((u32*)dst)[8] = w8;
+((u32*)dst)[9] = w9;
+((u32*)dst)[10] = w10;
+((u32*)dst)[11] = w11;
+((u32*)dst)[12] = w12;
+((u32*)dst)[13] = w13;
+((u32*)dst)[14] = w14;
+}
+height = src->efbHeight;
+xfb = src->xfbHeight;
+mode = src->tvMode & 3;
 dst->fbWidth = src->fbWidth - dx;
-dst->efbHeight = src->efbHeight - (dy * src->efbHeight / src->xfbHeight);
-if(src->xfbMode == 0 && (src->tvMode & 3) == 0) dst->xfbHeight = src->xfbHeight - dy / 2;
+dst->efbHeight = height - ((u32)(dy * height) / xfb);
+if(src->xfbMode == 0 && mode == 0) dst->xfbHeight = xfb - dy / 2;
 else dst->xfbHeight = src->xfbHeight - dy;
 dst->viWidth = src->viWidth - dx;
-if((src->tvMode & 3) == 1) dst->viHeight = src->viHeight - dy * 2;
+if(mode == 1) dst->viHeight = src->viHeight - dy * 2;
 else dst->viHeight = src->viHeight - dy;
 dst->viYOrigin = src->viYOrigin + y;
 dst->viXOrigin = src->viXOrigin + x;
@@ -4299,6 +4475,40 @@ void fn_80313F60(u32 arg0) {
     reg = __rlwimi(reg, (s32) ((arg0 & 0x7FFF) << 1) >> 5, 0, 22, 31);
     reg = __rlwimi(reg, 0x4D, 24, 0, 7);
     M2C_FIELD(gx, u32 *, 0x238) = reg;
+}
+
+void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    extern void *__GXData;
+    void fn_80314CB0(s32, s32, s32, s32 *, s32 *, s32 *);
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
+    s32 shift;
+    u32 *reg;
+    u32 v;
+
+    shift = arg2 & 0xF;
+    M2C_FIELD(__GXData, u8 *, 0x250) = 0;
+    if (arg2 == 0x13) {
+        shift = 0xB;
+    }
+    if ((u32) arg2 <= 3 || arg2 == 0x26) {
+        M2C_FIELD(__GXData, u32 *, 0x24C) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x24C), 3, 15, 15, 16);
+        reg = (u32 *) ((u8 *) __GXData + 0x24C);
+    } else {
+        M2C_FIELD(__GXData, u32 *, 0x24C) = __rlwimi(M2C_FIELD(__GXData, u32 *, 0x24C), 2, 15, 15, 16);
+        reg = (u32 *) ((u8 *) __GXData + 0x24C);
+    }
+    M2C_FIELD(__GXData, u8 *, 0x250) = (arg2 >> 4) & 1;
+    *reg = __rlwimi(*reg, shift, 0, 28, 28);
+    fn_80314CB0(arg2, arg0, arg1, &sp10, &spC, &sp8);
+    M2C_FIELD(__GXData, u32 *, 0x248) = 0;
+    v = 0;
+    v = __rlwimi(v, sp10 * sp8, 0, 22, 31);
+    v = __rlwimi(v, 0x4D, 24, 0, 7);
+    M2C_FIELD(__GXData, u32 *, 0x248) = v;
+    *reg = __rlwimi(*reg, arg3, 9, 22, 22);
+    *reg = __rlwimi(*reg, shift, 4, 25, 27);
 }
 
 void fn_803140A0(u32 arg0) {
@@ -4436,9 +4646,9 @@ s32 changed;
 u32 reg, dest;
 if(arg1) {
 gx=__GXData;
-reg=M2C_FIELD(gx,u32*,0x228); reg |= 15;
+reg=M2C_FIELD(gx,u32*,0x228); reg=__rlwimi(reg,1,0,31,31); reg=__rlwimi(reg,1,1,30,30); reg=__rlwimi(reg,1,2,29,29); reg=__rlwimi(reg,1,3,28,28);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
-reg=M2C_FIELD(gx,u32*,0x220); reg &= ~3;
+reg=M2C_FIELD(gx,u32*,0x220); reg=__rlwimi(reg,0,0,31,31); reg=__rlwimi(reg,0,1,30,30);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
 }
 gx=__GXData;
@@ -4697,6 +4907,84 @@ M2C_UNK fn_80314AD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         M2C_FIELD(gx, u32 *, 0xC4) = reg;
         M2C_FIELD(gx, u32 *, 0x5FC) |= 0xA000;
     }
+}
+
+u32 fn_80314B80(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod) {
+    u32 tileShiftX;
+    u32 tileShiftY;
+    u32 tileSize;
+    u32 bufferSize;
+    u32 level;
+
+    switch (format) {
+    case 0x0:
+    case 0x8:
+    case 0xE:
+    case 0x20:
+    case 0x30:
+        tileShiftX = 3;
+        tileShiftY = 3;
+        break;
+    case 0x1:
+    case 0x2:
+    case 0x9:
+    case 0x11:
+    case 0x22:
+    case 0x27:
+    case 0x28:
+    case 0x29:
+    case 0x2A:
+    case 0x39:
+    case 0x3A:
+        tileShiftX = 3;
+        tileShiftY = 2;
+        break;
+    case 0x3:
+    case 0x4:
+    case 0x5:
+    case 0x6:
+    case 0xA:
+    case 0x13:
+    case 0x16:
+    case 0x23:
+    case 0x2B:
+    case 0x2C:
+    case 0x3C:
+        tileShiftX = 2;
+        tileShiftY = 2;
+        break;
+    default:
+        tileShiftY = 0;
+        tileShiftX = 0;
+        break;
+    }
+
+    tileSize = (format == 6 || format == 0x16) ? 64 : 32;
+
+    if (mipmap == 1) {
+        bufferSize = 0;
+        for (level = 0; level < max_lod; level++) {
+            bufferSize += tileSize * (((width + (1 << tileShiftX) - 1) >> tileShiftX) *
+                                      ((height + (1 << tileShiftY) - 1) >> tileShiftY));
+            if (width == 1 && height == 1) {
+                break;
+            }
+            if (width > 1) {
+                width >>= 1;
+            } else {
+                width = 1;
+            }
+            if (height > 1) {
+                height >>= 1;
+            } else {
+                height = 1;
+            }
+        }
+    } else {
+        bufferSize = tileSize * (((width + (1 << tileShiftX) - 1) >> tileShiftX) *
+                                 ((height + (1 << tileShiftY) - 1) >> tileShiftY));
+    }
+    return bufferSize;
 }
 
 void fn_80314CB0(s32 fmt, s32 wd, s32 ht, s32 *rowTiles, s32 *colTiles, s32 *cmpTiles) {
@@ -5448,14 +5736,15 @@ void fn_803164D0(s32 stage, s32 coord, s32 map, s32 color) {
 extern void *__GXData;
 extern u32 lbl_80422780[10];
 u32 texmap=(u32)map & ~0x100U;
-void *pair=(u8*)__GXData + (stage/2)*4;
+void *gx=__GXData;
+void *pair=(u8*)gx + (stage/2)*4;
 u32 reg, channel, enabled;
-M2C_FIELD((u8*)__GXData+stage*4,u32*,0x5A4)=map;
-if(texmap>=8) texmap=0;
+M2C_FIELD((u8*)gx+stage*4,u32*,0x5A4)=map;
+texmap=texmap>=8 ? 0 : texmap;
 if(coord>=8) {
 coord=0;
-M2C_FIELD(__GXData,u32*,0x5E8)&=~(1U<<stage);
-} else M2C_FIELD(__GXData,u32*,0x5E8)|=1U<<stage;
+M2C_FIELD(gx,u32*,0x5E8)&=~(1U<<stage);
+} else M2C_FIELD(gx,u32*,0x5E8)|=1U<<stage;
 if(stage&1) {
 reg=M2C_FIELD(pair,u32*,0x150);
 reg=__rlwimi(reg,texmap,12,17,19);
