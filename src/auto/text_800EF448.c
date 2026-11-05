@@ -10167,6 +10167,7 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
 }
 
 void fn_8010ED2C(s32 arg0, s32 arg1) {
+#pragma dont_inline on
     M2C_UNK fn_8010E7F8(void *, s32);
     fn_8010E7F8((void *)(arg0 - 0x14), arg1);
 }
@@ -24355,8 +24356,8 @@ s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
     extern s32 lbl_803BFB08[6][4];
     extern s32 lbl_8056FFBC;
     extern void *lbl_8056FF68;
+    u32 count;
     u32 value;
-    s32 count;
     s32 *entry;
     u32 i;
     u32 j;
