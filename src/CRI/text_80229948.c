@@ -5620,6 +5620,43 @@ s32 fn_80248D74(void) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
+void fn_80248D7C(void *arg0, u32 arg1, s32 arg2) {
+    M2C_UNK fn_80345A00(s32, u32, s32);
+    extern const u8 lbl_803CE2E0[];
+    s32 vol;
+    s32 temp;
+    u8 *q;
+    void *p;
+    s32 i;
+
+    if (arg0 != NULL) {
+        if (arg1 > 3) {
+            fn_80247528((s32) (lbl_803CE2E0 + 0x4E4));
+            return;
+        }
+        vol = -0x3C0;
+        temp = arg2 & (arg2 >> 31);
+        if (temp > -0x3C0) {
+            vol = temp;
+        }
+        q = (u8 *) arg0 + arg1 * 4;
+        if (vol != M2C_FIELD(q, s32 *, 0xD0)) {
+            M2C_FIELD(q, s32 *, 0xD0) = vol;
+            p = arg0;
+            for (i = 0; i < M2C_FIELD(arg0, s8 *, 2); i++) {
+                fn_8024750C();
+                if (M2C_FIELD(p, s32 *, 8) != 0) {
+                    fn_80345A00(M2C_FIELD(p, s32 *, 8), arg1, M2C_FIELD(q, s32 *, 0xD0));
+                }
+                fn_80247510();
+                p = (u8 *) p + 4;
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_80248F78(void) {
     M2C_UNK fn_802BB4A0();
     fn_802BB4A0();
