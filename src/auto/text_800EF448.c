@@ -6,6 +6,8 @@ extern u8 lbl_803FCC94[];
 extern const f32 lbl_80572878, lbl_8057287C, lbl_80572880, lbl_80572884;
 extern u8 lbl_80400EAC[];
 extern u8 lbl_803BF690[];
+extern u8 lbl_803F9958[];
+extern f32 lbl_805724C0;
 
 typedef struct UnkTblEntry {
     s32 id;
@@ -20312,15 +20314,15 @@ void *fn_801407F4(void *arg0) {
 M2C_UNK fn_80140850(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8();
     extern s32 lbl_8056FFBC;
-    s32 count;
-    s32 i;
+    u32 count;
+    u32 i;
     void **list;
 
     fn_801BC2B8(arg0, arg1);
     switch (arg1) {
     case 12:
         if (M2C_FIELD(arg0, s32 *, 0x94) == 0x4E3F) {
-            count = M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0);
+            count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
             list = (void **) (lbl_8056FFBC + 0xBB4);
             for (i = 0; i < count; i++) {
                 if (M2C_FIELD(list[i], u32 *, 0x90) == M2C_FIELD(arg0, u32 *, 0x90)) {
@@ -20334,7 +20336,7 @@ M2C_UNK fn_80140850(void *arg0, s32 arg1) {
     case 13:
         if (M2C_FIELD(arg0, s32 *, 0x94) == 0x4E3F && (M2C_FIELD(arg0, u32 *, 0x4) & 1)) {
             M2C_FIELD(arg0, u32 *, 0xB0) |= 4;
-            M2C_FIELD(arg0, u32 *, 0x4) &= ~1;
+            M2C_FIELD(arg0, u32 *, 0x4) = M2C_FIELD(arg0, u32 *, 0x4) & 0xFFFFFFFE;
         }
         break;
     }
