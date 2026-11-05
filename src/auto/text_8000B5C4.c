@@ -20255,9 +20255,9 @@ void fn_8004D894(void *arg0) {
  f32 low,high,range,base;
  u16 seed;
  s32 index;
- s32 data=M2C_FIELD(arg0,s32*,0x2C);
- range=SwapF32p_8004747C(&M2C_FIELD(data,f32*,8))-SwapF32p_8004747C(&M2C_FIELD(data,f32*,4));
- switch((s32)SwapU32_80048E44(M2C_FIELD(data,u32*,0xC))) {
+ 
+ range=SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,8))-SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,4));
+ switch((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0xC))) {
  case 0:
  seed=M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u16*,0x56);
  index=fn_8038155C(fn_80022D94(arg0));
@@ -20274,11 +20274,11 @@ void fn_8004D894(void *arg0) {
  M2C_FIELD(arg0,f32*,0x3C)=range*fn_800233F0(index)+base;
  break;
  case 2:
- base=SwapF32p_8004747C(&M2C_FIELD(data,f32*,4));
+ base=SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,4));
  high=fn_8039E128(range);
  M2C_FIELD(arg0,f32*,0x3C)=high+base; break;
  case 3:
- base=SwapF32p_8004747C(&M2C_FIELD(data,f32*,4));
+ base=SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),f32*,4));
  high=fn_8039E128(range);
  M2C_FIELD(arg0,f32*,0x3C)=high+base; break;
  }
