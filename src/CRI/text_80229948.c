@@ -4783,6 +4783,7 @@ s32 fn_80237DAC(u8 *arg0, s32 arg1, s32 *arg2, void *arg3, s16 *arg4, s16 *arg5)
  s32 err, offset, size;
  u32 version;
  u8 *p;
+ u8 *q;
  *arg2=0;
  if(arg1<20) err=-1;
  else if(*(u16*)arg0!=0x8000) err=-2;
@@ -4794,15 +4795,15 @@ s32 fn_80237DAC(u8 *arg0, s32 arg1, s32 *arg2, void *arg3, s16 *arg4, s16 *arg5)
  if(*(u16*)arg0!=0x8000) return -2;
  if(*(s16*)(arg0+2)<size-4) return -1;
  offset=20;if(version==4) offset=32;
- p=offset+arg0;offset+=4;
- if(*(s16*)(p+2)) offset+=20;
+ q=(u8*)(offset+(u32)arg0);offset+=4;
+ if(*(s16*)(q+2)) offset+=20;
  p=arg0+offset;
  if(((p[3]|(p[2]<<8))|((p[0]<<24)|(p[1]<<16)))!=0x41494E46) return -2;
  *arg2=*(s32*)(p+4);
  memcpy(arg3,p+8,16);
- p=arg0+offset;
- *arg4=*(s16*)(p+24);
- arg5[0]=*(s16*)(p+28);arg5[1]=*(s16*)(p+30);
+ q=(u8*)(offset+(u32)arg0);
+ *arg4=*(s16*)(q+24);
+ arg5[0]=*(s16*)(q+28);arg5[1]=*(s16*)(q+30);
  return 0;
 }
 #pragma global_optimizer reset
