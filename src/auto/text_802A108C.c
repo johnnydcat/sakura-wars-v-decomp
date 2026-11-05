@@ -511,10 +511,13 @@ void fn_802A26C0(void *arg0) {
     fn_802A3460(M2C_FIELD(arg0, s32 *, 4));
 }
 
-void fn_802A26D0(void *arg0) {
+#pragma push
+#pragma auto_inline off
+s32 fn_802A26D0(void *arg0) {
     M2C_UNK fn_802A36C0(const FileView *);
-    fn_802A36C0(M2C_FIELD(arg0, const FileView **, 4));
+    return fn_802A36C0(M2C_FIELD(arg0, const FileView **, 4));
 }
+#pragma pop
 
 void fn_802A26E0(void *arg0) {
     M2C_UNK fn_802A3700();
