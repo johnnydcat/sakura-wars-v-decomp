@@ -5595,9 +5595,9 @@ case 0:
 fn_800B1898(arg0);
 if(fn_800B379C(arg0,fn_803489A0(lbl_8043BD00))) goto error;
 case 20:
+M2C_FIELD(arg0,s32*,0x3C)=20;
 {
 char path[64]={0};
-M2C_FIELD(arg0,s32*,0x3C)=20;
 lbl_8056FE64=-128; lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,lbl_803B91E0+0x1F);
 if(fn_800B379C(arg0,fn_80347020(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
@@ -5607,9 +5607,9 @@ case 21:
 if(lbl_8056FE6C!=1) break;
 if(fn_800B379C(arg0,lbl_8056FE64)) goto error;
 case 30:
+M2C_FIELD(arg0,s32*,0x3C)=30;
 {
 char path[64]={0};
-M2C_FIELD(arg0,s32*,0x3C)=30;
 lbl_8056FE64=-128; lbl_8056FE6C=0;
 sprintf((s32)path,(void*)(lbl_803B91E0+0x19),lbl_8043BD00,M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x10));
 if(fn_800B379C(arg0,fn_80347020(path,fn_800B376C,(u8*)arg0+0xD0))) goto error;
@@ -8716,7 +8716,10 @@ extern "C" void fn_800BCA14(void *arg0) {
     void *obj;
 
     flags = M2C_FIELD(arg0, u32 *, 4);
-    if ((flags & 0x80000000) && !(flags & 0x40000000)) {
+    if (!(flags & 0x80000000)) return;
+    if (flags & 0x40000000) {
+        return;
+    } else {
         switch (M2C_FIELD(arg0, s32 *, 0x44)) {
         default:
         fail:
@@ -14310,55 +14313,43 @@ switch(M2C_FIELD(arg0,s32*,0x68)){
 case 0:
 if(M2C_FIELD(arg0,s32*,0x54)==0){
 fn_8000CD34(1,0,0);
-#pragma cplusplus on
-((StateObj34*)arg0)->state=*(void (StateObj34::**)())(lbl_803ECDF0+76);
-((StateObj34*)arg0)->unk4C=0;
-#pragma cplusplus reset
+M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)(lbl_803ECDF0+76);
+M2C_FIELD(arg0,s32*,0x4C)=0;
 }else{fn_8000CD34(3,0,0);M2C_FIELD(arg0,f32*,0x44)=lbl_80572004;}
 break;
 case 1:
 
 fn_8000CD34(1,0,0);
-#pragma cplusplus on
-((StateObj34*)arg0)->state=*(void (StateObj34::**)())(lbl_803ECDF0+88);
-((StateObj34*)arg0)->unk4C=0;
-#pragma cplusplus reset
+M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)(lbl_803ECDF0+88);
+M2C_FIELD(arg0,s32*,0x4C)=0;
 
 break;
 case 2:
 
 fn_8000CD34(1,0,0);
-#pragma cplusplus on
-((StateObj34*)arg0)->state=*(void (StateObj34::**)())(lbl_803ECDF0+100);
-((StateObj34*)arg0)->unk4C=0;
-#pragma cplusplus reset
+M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)(lbl_803ECDF0+100);
+M2C_FIELD(arg0,s32*,0x4C)=0;
 
 break;
 case 3:
 
 fn_8000CD34(1,0,0);
-#pragma cplusplus on
-((StateObj34*)arg0)->state=*(void (StateObj34::**)())(lbl_803ECDF0+112);
-((StateObj34*)arg0)->unk4C=0;
-#pragma cplusplus reset
+M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)(lbl_803ECDF0+112);
+M2C_FIELD(arg0,s32*,0x4C)=0;
 
 break;
 case 4:
 
 
-#pragma cplusplus on
-((StateObj34*)arg0)->state=*(void (StateObj34::**)())(lbl_803ECDF0+124);
-((StateObj34*)arg0)->unk4C=0;
-#pragma cplusplus reset
+M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)(lbl_803ECDF0+124);
+M2C_FIELD(arg0,s32*,0x4C)=0;
 
 break;
 case 5:
 
 
-#pragma cplusplus on
-((StateObj34*)arg0)->state=*(void (StateObj34::**)())(lbl_803ECDF0+136);
-((StateObj34*)arg0)->unk4C=0;
-#pragma cplusplus reset
+M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)(lbl_803ECDF0+136);
+M2C_FIELD(arg0,s32*,0x4C)=0;
 
 break;
 }
@@ -18139,7 +18130,6 @@ break;
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
 extern "C" void fn_800DACBC(void *arg0) {
  M2C_UNK fn_800DB2A4(void *);
  void fn_800DB414(void *);
@@ -18150,9 +18140,9 @@ extern "C" void fn_800DACBC(void *arg0) {
  void OSReport(const char *, ...);
  extern const char lbl_803BA588[];
  extern s32 lbl_803ED6C8[3];
- s32 type;
  void *p;
  s32 next;
+ s32 type;
  switch (M2C_FIELD(arg0,s32 *,0x4C)) {
  case 0:
   fn_800DB2A4(arg0);
@@ -18218,7 +18208,6 @@ extern "C" void fn_800DACBC(void *arg0) {
   break;
  }
 }
-#pragma global_optimizer reset
 #pragma cplusplus reset
 
 #pragma global_optimizer reset
