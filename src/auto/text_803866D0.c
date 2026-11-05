@@ -2912,6 +2912,36 @@ void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f
     fn_80382E20(b);
     fn_80382E20(a);
 }
+
+#pragma use_lmw_stmw on
+void fn_803968D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
+    s32 fn_80382DEC(u32);
+    void fn_80382E20(s32);
+    M2C_UNK fn_8039722C(s32, s32, void *, f32);
+    M2C_UNK fn_80397450(s32, s32, s32, s32, s32, s32);
+    void fn_80396190();
+    void *entry;
+    void *p;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 count;
+
+    entry = M2C_FIELD(*arg1, u8 **, 0x1C) + (arg2 << 5);
+    p = M2C_FIELD(entry, void **, 0x14);
+    count = M2C_FIELD(p, s32 *, 8);
+    a = fn_80382DEC((u32) (count * 0xA0 + 0xF) >> 4);
+    b = fn_80382DEC((u32) ((count << 2) + 0xF) >> 4);
+    c = fn_80382DEC((u32) ((count << 6) + 0xF) >> 4);
+    fn_8039722C(c, b, entry, farg0);
+    fn_80397450(a, c, M2C_FIELD(p, s32 *, 0x20), b, count, arg3);
+    fn_80396190(arg0, (void **) arg1, a, b, M2C_FIELD(p, s32 *, 0x28), count, arg4, farg1);
+    fn_80382E20(c);
+    fn_80382E20(b);
+    fn_80382E20(a);
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -4316,29 +4346,30 @@ void fn_8039B314(void *arg0, s32 arg1, s32 arg2) {
 M2C_UNK fn_8039B318(void) {
     extern s32 lbl_8056E020[];
     M2C_UNK fn_8039BBA8(void *);
+    u8 *base = (u8 *)lbl_8056E020;
 
-    if (M2C_FIELD(lbl_8056E020, s32 *, 0xB0) != 0) {
-        fn_8039BBA8(lbl_8056E020);
+    if (M2C_FIELD(base, s32 *, 0xB0) != 0) {
+        fn_8039BBA8(base);
     }
     if (fn_8039B2F8(0x10) == 0) {
         fn_8039B2E4(0x10);
-        fn_8039B314((u8 *)lbl_8056E020 + 0x658, 0x38, 0x40);
+        fn_8039B314(base + 0x658, 0x38, 0x40);
     }
     if (fn_8039B2F8(1) == 0) {
         fn_8039B2E4(1);
-        fn_8039B314((u8 *)lbl_8056E020 + 0x480, 6, 0x20);
+        fn_8039B314(base + 0x480, 6, 0x20);
     }
     if (fn_8039B2F8(2) == 0) {
         fn_8039B2E4(2);
-        fn_8039B314((u8 *)lbl_8056E020 + 0x4E0, 6, 0x26);
+        fn_8039B314(base + 0x4E0, 6, 0x26);
     }
     if (fn_8039B2F8(4) == 0) {
         fn_8039B2E4(4);
-        fn_8039B314((u8 *)lbl_8056E020 + 0x538, 6, 0x2D);
+        fn_8039B314(base + 0x538, 6, 0x2D);
     }
     if (fn_8039B2F8(8) == 0) {
         fn_8039B2E4(8);
-        fn_8039B314((u8 *)lbl_8056E020 + 0x598, 0xC, 0x34);
+        fn_8039B314(base + 0x598, 0xC, 0x34);
     }
 }
 
