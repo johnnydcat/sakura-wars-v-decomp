@@ -4883,6 +4883,31 @@ void fn_80240F8C(void *arg0) {
     }
 }
 
+s32 fn_80241028(void *arg0, s32 arg1, s32 arg2) {
+extern s32 lbl_8045AB98[], lbl_8045AB9C[];
+extern u8 lbl_803CD9D4[];
+M2C_UNK fn_80244D08(); M2C_UNK fn_80244D70();
+void (*cb)(s32,u8 *,s32);
+u8 *base; u8 *msg;
+s32 limit; s32 value;
+if(arg0 == NULL) {
+base=lbl_803CD9D4; msg=base+0xCC;
+cb=(void (*)(s32,u8 *,s32))lbl_8045AB98[0];
+if(cb != NULL) cb(lbl_8045AB9C[0],msg,0);
+return 0;
+}
+fn_80244D08();
+if(arg2==0) M2C_FIELD(arg0,s32 *,0x10)=arg1;
+else if(arg2==2) M2C_FIELD(arg0,s32 *,0x10)=M2C_FIELD(arg0,s32 *,0xC)+arg1;
+else if(arg2==1) M2C_FIELD(arg0,s32 *,0x10)+=arg1;
+limit=M2C_FIELD(arg0,s32 *,0xC); value=M2C_FIELD(arg0,s32 *,0x10);
+if(value<limit) limit=value;
+limit=limit>0?limit:0;
+M2C_FIELD(arg0,s32 *,0x10)=limit;
+fn_80244D70();
+return M2C_FIELD(arg0,s32 *,0x10);
+}
+
 s32 fn_80241118(void *arg0) {
     extern s32 lbl_8045AB98[];
     extern s32 lbl_8045AB9C[];
