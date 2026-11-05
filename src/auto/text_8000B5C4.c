@@ -7722,13 +7722,11 @@ void fn_800286B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_80023640(s32, s32, s32, f32, f32);
     s32 fn_800241D8(void *);
     f32 x, y;
-    void *p;
     s32 manager = M2C_FIELD((void *)lbl_805709A0, s32 *, 0x28);
 
     fn_8036ED9C(manager, fn_8035EB38(M2C_FIELD((void *)lbl_805709A0, s32 *, 0x24)), arg1, &x, &y);
-    p = M2C_FIELD(arg0, void **, 0x2C);
-    x = x * (M2C_FIELD(arg0, f32 *, 0x88) / M2C_FIELD(arg0, f32 *, 0x80)) + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0x80));
-    y = y * (M2C_FIELD(arg0, f32 *, 0x8C) / M2C_FIELD(arg0, f32 *, 0x84)) + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0x88));
+    x = x * (M2C_FIELD(arg0, f32 *, 0x88) / M2C_FIELD(arg0, f32 *, 0x80)) + SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x80));
+    y = y * (M2C_FIELD(arg0, f32 *, 0x8C) / M2C_FIELD(arg0, f32 *, 0x84)) + SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x88));
     fn_80023640(fn_800241D8(M2C_FIELD(arg0, void **, 0x28)), arg2, arg3, x, y);
 }
 #pragma inline_depth reset
