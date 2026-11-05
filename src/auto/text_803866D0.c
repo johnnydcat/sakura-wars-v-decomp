@@ -1486,12 +1486,14 @@ M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
     M2C_UNK fn_8038D124(void *, void *, void *, s32);
     extern u8 lbl_8056EA30[48];
+    s32 count;
     u8 *buf;
     void *p, *q, *r;
     ObjRef arg2, arg1, arg0;
+    s32 n;
     s32 size, result1, result2, idx1, idx2;
     u8 *end;
-    s32 n;
+
     arg0 = a0;
     p = *arg0;
     arg1 = a1;
@@ -1499,7 +1501,8 @@ M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg
     arg2 = a2;
     r = *arg2;
     fn_80388C98();
-    n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
+    count = M2C_FIELD(p,s16*,4);
+    n = count + M2C_FIELD(p,s16*,0x14);
     buf = (u8*)fn_80388CAC(n * 0x60);
     end = buf + n * 0x30;
     size = (M2C_FIELD(p,s16*,4) * 2 + 63) & ~63;
@@ -9114,6 +9117,46 @@ void fn_803A2C8C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, voi
     temp_r3 = fn_803A2C68(arg5);
     arg6(arg0, arg1, arg2, arg3, arg4 + temp_r3 * 4, temp_r3, arg7);
 }
+
+#pragma use_lmw_stmw on
+M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void (*arg5)()) {
+#pragma dont_inline on
+    extern u8 lbl_803DB958[];
+    s32 stream;
+    s32 table;
+    s32 width;
+    s32 count;
+    s32 remaining;
+    s32 dest;
+    s32 i;
+    if (arg0 && arg1 && arg2 && arg3 && arg4) {
+        if (!arg5) return;
+        stream = arg3 + 4;
+        remaining = M2C_FIELD(arg2,s32*,0x20);
+        width = M2C_FIELD(arg1,s32*,0);
+        count = M2C_FIELD(arg1,s32*,4);
+        dest = arg0 + M2C_FIELD(arg2,s32*,0x1C) * 4;
+        if (M2C_FIELD(arg2,s32*,0)) table = arg1 + 0x18;
+        else table = (s32)lbl_803DB958;
+        if (width >= count) {
+            do {
+                for (i=0; i<count && remaining>0; i++,remaining--,dest+=16)
+                    fn_803A2C8C(dest,arg1,arg2,(s32)&stream,table,i,arg4,(s32)arg5);
+                if (i<width) dest += (width-i)*16;
+            } while (remaining>0);
+            return;
+        }
+        do {
+            for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
+                fn_803A2C8C(dest,arg1,arg2,(s32)&stream,table,i,arg4,(s32)arg5);
+            for (; i<count && remaining>0; i++,remaining--,dest+=16)
+                fn_803A2C8C(dest,arg1,arg2,(s32)&stream,table,i,arg4,(s32)fn_803A2C60);
+        } while (remaining>0);
+    }
+#pragma dont_inline reset
+#pragma use_lmw_stmw reset
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_803A2EE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -10224,8 +10267,7 @@ M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
         c[0] = *(f32 *)&t[12];
         c[1] = *(f32 *)&t[13];
         c[2] = *(f32 *)&t[14];
-        M2C_FIELD(arg0, u32 *, 0x38) = ((((u8)(s32)(lbl_80575C38 * c[1])) << 8) | ((u8)(s32)(lbl_80575C38 * c[0])))
-            | ((((u8)(s32)(lbl_80575C38 * c[3])) << 24) | (((u8)(s32)(lbl_80575C38 * c[2])) << 16));
+        M2C_FIELD(arg0, u32 *, 0x38) = ((u8)(s32)(lbl_80575C38*c[0]) + ((u8)(s32)(lbl_80575C38*c[1]) << 8)) | (((u8)(s32)(lbl_80575C38*c[3]) << 24) + ((u8)(s32)(lbl_80575C38*c[2]) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[16];
@@ -12588,8 +12630,8 @@ void fn_803AC6F0(s32 self, s32 fmt, void *args) {
  extern const char *lbl_8056FC14;
  char buffer[512];
  s32 size;
- char *heap;
  s32 length;
+ char *heap;
  s32 rep;
  s32 result;
  length=fn_803AC888(self,(s32)buffer,512,(const char *)fmt,args);
