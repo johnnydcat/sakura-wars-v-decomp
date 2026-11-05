@@ -113,7 +113,7 @@ static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
 typedef struct HookState {
-    /* 0x00 */ s32 unk0;
+    /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
     /* 0x08 */ volatile s32 state;
     /* 0x0C */ s32 unkC;
