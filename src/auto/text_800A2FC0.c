@@ -13794,6 +13794,9 @@ extern "C" void fn_800D33B8(void *arg0) {
 
 #pragma cplusplus reset
 #pragma global_optimizer on
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
 void fn_800D3434(void *arg0) {
     struct VMotion *fn_8000B3AC(s32,s32);
     M2C_UNK fn_8039E28C();
@@ -13802,7 +13805,7 @@ void fn_800D3434(void *arg0) {
     void fn_800D2ECC(void*,s32,u32);
     extern const f32 lbl_80572074,lbl_80572078,lbl_8057207C;
     extern const char lbl_803B9FB0[];
-    f32 matrix[16];
+    f32 matrix[12];
     Vec4B111C pos;
     u8 *rowptr,*slot;
     u32 row, col;
@@ -13829,6 +13832,7 @@ void fn_800D3434(void *arg0) {
             } else MotionCall06(M2C_FIELD(slot,void**,0x90),-1);
         }
     }
+#pragma pop
 }
 #pragma global_optimizer reset
 
@@ -18179,15 +18183,16 @@ void fn_800E24F0(void) {
 }
 
 #pragma scheduling on
-s32 fn_800E2514(void *arg0, s8 *input) {
+s32 fn_800E2514(void *arg0, s8 *arg1) {
  #pragma inline_depth(1024)
 #pragma inline on
 #pragma dont_inline off
 void fn_8037D0E8(void *, s32);
 void fn_800A6B68(void *, s32, s32);
 Variant a, b;
-s32 value, first, second;
-s8 *arg1=input;
+s32 second;
+s32 first;
+s32 value;
 if (arg1[0]<0 || arg1[1]<0 || arg1[2]<0) return 3;
 fn_800A6B68(&a,0,arg1[2]);
 if(a.type==0) value=a.value.i;
@@ -18435,7 +18440,7 @@ void *fn_800E3FB4(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_80215728(void *, void *, s32, s32);
-    M2C_UNK fn_800E4040(void *);
+    void fn_800E4040(void *);
     extern u8 lbl_803F72C0[];
 
     if (arg0 != NULL) {
@@ -18454,7 +18459,7 @@ void *fn_800E3FB4(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" M2C_UNK fn_800E4040(void *arg0) {
+extern "C" void fn_800E4040(void *arg0) {
     VTask *p;
     s32 i, j;
     if (M2C_FIELD(arg0, VDeleteC4224 **, 0x98)) {
