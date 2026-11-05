@@ -6920,6 +6920,7 @@ s32 fn_8037A468(void **arg0) {
     return 0;
 }
 
+#pragma use_lmw_stmw off
 void *fn_8037A490(void *arg0, s32 arg1, s32 arg2) {
 extern u8 lbl_804395E4[], lbl_803DA160[];
 s32 fn_8037BF84(void);
@@ -6948,7 +6949,7 @@ fn_80379EB8(lbl_803DA160);
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return arg0;
 }
-result=fn_8037CBC0(ctx,(s32)((u8*)arg0+0x20),arg1,arg2);
+result=fn_8037CBC0(ctx,(s32)arg0+0x20,arg1,arg2);
 M2C_FIELD(arg0,s32*,0x2c)=result;
 if(result==-1) {
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
@@ -6959,7 +6960,7 @@ M2C_FIELD(arg0,u16*,0x14)=1;
 M2C_FIELD(arg0,s32*,0x30)=ctx;
 return arg0;
 }
-
+#pragma use_lmw_stmw reset
 M2C_UNK fn_8037A5AC(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     s32 fn_8037A7E4(void *);
@@ -8577,6 +8578,38 @@ void fn_8037E968(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg2, f32 *, 0x1C) = dy * scale;
     dz = M2C_FIELD(arg2, f32 *, 0x10) - M2C_FIELD(arg1, f32 *, 0x10);
     M2C_FIELD(arg2, f32 *, 0x20) = dz * scale;
+}
+
+void fn_8037E9B4(void *arg0) {
+void fn_8037E640(void *,void *,void *,void *);
+void fn_8037E794(void *,void *,void *,void *);
+void fn_8037E858(void *,void *,void *,void *);
+void fn_8037E91C(void *,void *,void *);
+void fn_8037E968(void *,void *,void *);
+s32 i, offset, n;
+u8 *p;
+if(M2C_FIELD(arg0,s32 *,0x18)>2) {
+for(i=1,offset=0x58;i<M2C_FIELD(arg0,s32 *,0x1C);i++,offset+=0x58) {
+p=M2C_FIELD(arg0,u8 **,0x14);
+fn_8037E640(arg0,p+(i-1)*0x58,p+offset,p+(i+1)*0x58);
+}
+if(M2C_FIELD(arg0,s32 *,0x20)) {
+n=M2C_FIELD(arg0,s32 *,0x1C); p=M2C_FIELD(arg0,u8 **,0x14);
+fn_8037E640(arg0,p+(n-1)*0x58,p,p+0x58);
+n=M2C_FIELD(arg0,s32 *,0x1C); p=M2C_FIELD(arg0,u8 **,0x14);
+fn_8037E640(arg0,p+(n-1)*0x58,p+n*0x58,p+0x58);
+} else {
+p=M2C_FIELD(arg0,u8 **,0x14);
+fn_8037E794(arg0,p,p+0x58,p+0xB0);
+n=M2C_FIELD(arg0,s32 *,0x1C); p=M2C_FIELD(arg0,u8 **,0x14);
+fn_8037E858(arg0,p+(n-2)*0x58,p+(n-1)*0x58,p+n*0x58);
+}
+} else {
+p=M2C_FIELD(arg0,u8 **,0x14);
+fn_8037E91C(arg0,p,p+0x58);
+p=M2C_FIELD(arg0,u8 **,0x14);
+fn_8037E968(arg0,p,p+0x58);
+}
 }
 
 extern f32 lbl_805757E8;
