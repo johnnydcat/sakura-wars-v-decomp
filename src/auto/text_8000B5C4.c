@@ -6791,27 +6791,30 @@ s32 fn_8002246C(s32 arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 void fn_80022864(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, s32);
-    s32 i;
-    s32 j;
+    s32 zero;
     s32 offset;
     s32 inner;
-    for (i = 0, offset = 0; i < M2C_FIELD(arg0, s32 *, 0x10); offset += 0x6C, i++) {
-        void *obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + offset, void **, 0);
+    s32 i;
+    s32 j;
+    void *self = arg0;
+    zero = 0;
+    for (i = 0, offset = 0; i < M2C_FIELD(self, s32 *, 0x10); offset += 0x6C, i++) {
+        void *obj = M2C_FIELD(M2C_FIELD(self, u8 **, 8) + offset, void **, 0);
         if (obj != NULL) {
             CallVTask03(obj);
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + offset, void **, 0) = NULL;
+            M2C_FIELD(M2C_FIELD(self, u8 **, 8) + offset, void **, 0) = (void *)zero;
         }
         for (j = 0, inner = 0; j < 8; j++, inner += 4) {
-            obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + inner + offset, void **, 4);
+            obj = M2C_FIELD(M2C_FIELD(self, u8 **, 8) + (inner + offset), void **, 4);
             if (obj != NULL) {
                 CallVTask03(obj);
-                M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + inner + offset, void **, 4) = NULL;
+                M2C_FIELD(M2C_FIELD(self, u8 **, 8) + inner + offset, void **, 4) = (void *)zero;
             }
         }
     }
-    if (M2C_FIELD(arg0, void **, 8) != NULL) {
-        fn_8037D0E8(M2C_FIELD(arg0, void **, 8), 0);
-        M2C_FIELD(arg0, void **, 8) = NULL;
+    if (M2C_FIELD(self, void **, 8) != NULL) {
+        fn_8037D0E8(M2C_FIELD(self, void **, 8), 0);
+        M2C_FIELD(self, void **, 8) = (void *)zero;
     }
 }
 #pragma use_lmw_stmw reset
@@ -7559,12 +7562,12 @@ void fn_800266FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_80023640(s32, s32, s32, f32, f32);
     s32 fn_800241D8(void *);
     f32 x, y;
-    void *p;
+    
     s32 manager = M2C_FIELD((void *)lbl_805709A0, s32 *, 0x28);
     fn_8036ED9C(manager, fn_8035EB38(M2C_FIELD((void *)lbl_805709A0, s32 *, 0x24)), arg1, &x, &y);
-    p = M2C_FIELD(arg0, void **, 0x2C);
-    x = x * (M2C_FIELD(arg0, f32 *, 0x64) / M2C_FIELD(arg0, f32 *, 0x5C)) + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0x58));
-    y = y * (M2C_FIELD(arg0, f32 *, 0x68) / M2C_FIELD(arg0, f32 *, 0x60)) + SwapF32p_8004747C(&M2C_FIELD(p, f32 *, 0x60));
+    
+    x = x * (M2C_FIELD(arg0, f32 *, 0x64) / M2C_FIELD(arg0, f32 *, 0x5C)) + SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x58));
+    y = y * (M2C_FIELD(arg0, f32 *, 0x68) / M2C_FIELD(arg0, f32 *, 0x60)) + SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x60));
     fn_80023640(fn_800241D8(M2C_FIELD(arg0, void **, 0x28)), arg2, arg3, x, y);
 }
 #pragma inline_depth reset
