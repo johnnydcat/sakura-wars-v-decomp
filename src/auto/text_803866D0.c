@@ -320,8 +320,8 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
     f32 a;
     f32 one;
     f32 aa;
-    f32 bb;
     f32 b;
+    f32 bb;
 
     fn_8039EBF0((M2C_UNK) arg0, 0x50);
     M2C_FIELD(arg0, void **, 0x50) = NULL;
@@ -2574,6 +2574,43 @@ void fn_80393184(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_803934F8(s32, s32, s32, s32, s32, s32);
 
     fn_803934F8(arg0, arg1, arg2, arg3, arg4, 0);
+}
+
+s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    typedef struct { f32 x, y, z; u32 c; } V;
+    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    V buf[256];
+    f32 v[3];
+    s32 total = 0;
+    s32 i, j;
+    V *src;
+    V *dst;
+    u8 *p = (u8 *)arg1;
+
+    if (arg4 == 0) {
+        for (i = 0; i < arg2; i += arg3) {
+            total += fn_803930D4((void *)arg0, p, arg3, 0x10, 2);
+            p += arg3 * 0x10;
+        }
+    } else if (arg3 < 0x100) {
+        for (i = 0; i < arg2; i += arg3) {
+            dst = buf;
+            for (j = 0; j < arg3; j++) {
+                src = &((V *)p)[i + j];
+                v[0] = src->x;
+                v[1] = src->y;
+                v[2] = src->z;
+                fn_8039E5C8(v, arg4, v);
+                dst->x = v[0];
+                dst->y = v[1];
+                dst->z = v[2];
+                dst->c = src->c;
+                dst++;
+            }
+            total += fn_803930D4((void *)arg0, buf, arg3, 0x10, 2);
+        }
+    }
+    return total;
 }
 
 #pragma push
@@ -5545,12 +5582,12 @@ s32 fn_800160C8(void);
 void fn_8039D3CC(f32,f32,f32,f32);
 void fn_8039DEFC(f32,f32,f32,f32);
 M2C_UNK fn_8039B2D0(M2C_UNK);
-f32 delta, span, a,b;
+f32 a,b,delta,span;
 s32 mode;
 u8 *q=lbl_8056E4A0;
 s32 *p=lbl_8056E020;
 if(lbl_80570BC0!=0) {
-farg1=-farg1;farg0=-farg0;
+farg0=-farg0;farg1=-farg1;
 farg3=lbl_80575AB8-farg3;
 farg2=lbl_80575AB8-farg2;
 span=farg0-farg1;
@@ -5567,7 +5604,7 @@ M2C_FIELD(q,f32*,0x1C)=-(delta/span);
 } else {
 mode=fn_800160C8();
 farg1=-farg1; farg0=-farg0;
-if(mode>2000 && mode<3000)fn_8039D3CC(farg0,farg1,farg2,farg3);
+if(mode>2000 && (u32)mode<3000)fn_8039D3CC(farg0,farg1,farg2,farg3);
 else if(mode>1000)fn_8039DEFC(farg0,farg1,farg2,farg3);
 }
 fn_8039B2D0(1);
@@ -6331,41 +6368,7 @@ f32 fn_8039ECE0(u8 *arg0, s32 arg1) {
 }
 
 #pragma dont_inline on
-M2C_UNK fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
- f32 fn_8039EDB4(s32,s32,f32,f32);
- f32 *arg0=(f32*)dst;
- s32 index;
- f32 temp1;
- union {u32 i; f32 f;} swap1;
- f32 temp2;
- union {u32 i; f32 f;} swap2;
- u64 bits=M2C_FIELD(arg1,u64*,0);
- s32 *curves=M2C_FIELD(arg1,s32**,8);
- f32 *values=M2C_FIELD(arg1,f32**,12);
- fn_8039ADDC(&index,&time);
- if(curves==0) {
- while(bits != 0) {
- if(bits & 0x8000000000000000ULL) {
- temp1=*values;
- swap1.i=__lwbrx(&temp1,0);
- *arg0=swap1.f;
- values++;
- }
- bits <<= 1; arg0++;
- }
- } else {
- while(bits != 0) {
- if(bits & 0x8000000000000000ULL) {
- temp2=*values;
- swap2.i=__lwbrx(&temp2,0);
- *arg0=swap2.f;
- if(*curves) *arg0+=fn_8039EDB4(*curves,index,time,scale);
- curves++; values++;
- }
- bits <<= 1; arg0++;
- }
- }
-}
+
 #pragma dont_inline reset
 
 void fn_8039F0B8(void) {
@@ -6474,7 +6477,7 @@ M2C_UNK fn_8039F244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     t0 = arg9;
     s1 = arg8 + M2C_FIELD(lbl_80570BEC, u16 *, 0x10);
     t1 = arg9 + M2C_FIELD(lbl_80570BEC, u16 *, 0x12);
-    fn_803139F0(0x80, 0, 4);
+    (void) fn_803139F0(0x80, 0, 4);
 
     *(volatile s16 *) 0xCC008000 = x0;
     *(volatile s16 *) 0xCC008000 = y0;
