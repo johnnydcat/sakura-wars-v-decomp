@@ -12996,8 +12996,6 @@ s32 fn_801BE694(void *arg0, void *arg1) {
     return 0;
 }
 
-#pragma cplusplus reset
-
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline off
