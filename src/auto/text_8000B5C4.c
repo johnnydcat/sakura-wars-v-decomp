@@ -20603,7 +20603,7 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
         M2C_FIELD(arg3, f32 *, 4) = sp38.y;
         M2C_FIELD(arg3, f32 *, 8) = sp38.z;
         M2C_FIELD(arg3, f32 *, 0xC) = sp38.w;
-        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((u8 *) arg3 + 0x60);
+        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((f32 *) arg3 + 0x18);
         fn_803A1100((s32) ((u8 *) arg3 + 0x60), (s32) ((u8 *) arg3 + 0x60));
         M2C_FIELD(arg3, s32 *, 0x78) = arg1;
     }
@@ -23020,4 +23020,4 @@ M2C_UNK fn_80017824(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 #pragma dont_inline off
-typedef struct DebugTables8006 { s32 a[4]; s32 b[4]; char rest[0x208-0x20]; } DebugTables8006;
+
