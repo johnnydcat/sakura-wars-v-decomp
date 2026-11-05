@@ -3,6 +3,15 @@
 
 #pragma function_align 4
 
+typedef struct StreamEntry {
+    s32 kind;
+    char *name;
+    char *value;
+    void *data;
+    u8 pad[16];
+    struct StreamEntry *next;
+} StreamEntry;
+
 static inline s32 ClampS32(s32 x, s32 lo, s32 hi) {
     if (x > hi) {
         return hi;
@@ -1243,6 +1252,61 @@ extern "C" s32 fn_803B1F90(void *arg0, s32 arg1) {
     }
     return (s32) arg0;
 }
+
+#pragma use_lmw_stmw on
+extern "C" s32 fn_803B20BC(void *arg0, char *arg1, char *arg2) {
+void *fn_8037CF7C(s32, s32);
+s32 fn_8037EEDC(void *, s32, s32);
+s32 strlen(const char *);
+char *strcpy(char *, const char *);
+s32 fn_8037C158(void *, void *, void *);
+void *node;
+void *p;
+u32 flags = M2C_FIELD(arg0,u32 *,4);
+if (flags & 0x40000000) return 0;
+if (flags & 0x10000000) return 0;
+if (!arg2) return 0;
+node=fn_8037CF7C(0x24,0);
+if (!node) return 0;
+fn_8037EEDC(node,0,0x24);
+M2C_FIELD(node,s32 *,0)=0;
+if(arg1) {
+char *str=(char *)fn_8037CF7C(strlen(arg1)+1,0);
+M2C_FIELD(node,char **,4)=str;
+if(!str) goto fail;
+strcpy(str,arg1);
+} else {
+char *str=(char *)fn_8037CF7C(1,0);
+M2C_FIELD(node,char **,4)=str;
+if(!str) goto fail;
+*str=0;
+}
+{
+char *str=(char *)fn_8037CF7C(strlen(arg2)+1,0);
+M2C_FIELD(node,char **,8)=str;
+if(!str) goto fail;
+strcpy(str,arg2);
+}
+if(fn_8037C158((u8 *)node+12,M2C_FIELD(node,void **,4),M2C_FIELD(node,void **,8))==-1) goto fail;
+if(!M2C_FIELD(node,void **,12)) goto fail;
+p=M2C_FIELD(arg0,void **,32);
+if(!p) M2C_FIELD(arg0,void **,32)=node;
+else {
+while(M2C_FIELD(p,void **,32)) p=M2C_FIELD(p,void **,32);
+M2C_FIELD(p,void **,32)=node;
+}
+return 1;
+fail:
+if(node) {
+if(M2C_FIELD(node,void **,4)) fn_8037D0E8(M2C_FIELD(node,void **,4),0);
+if(M2C_FIELD(node,void **,8)) fn_8037D0E8(M2C_FIELD(node,void **,8),0);
+if(M2C_FIELD(node,void **,12)) fn_8037D0E8(M2C_FIELD(node,void **,12),0);
+fn_8037D0E8(node,0);
+}
+M2C_FIELD(arg0,s32 *,28)=1;
+return 1;
+}
+#pragma use_lmw_stmw reset
 
 extern "C" s32 fn_803B2280(void *arg0) {
     if (fn_803B27F4(arg0) == 0) {
