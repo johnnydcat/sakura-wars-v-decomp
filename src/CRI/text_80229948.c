@@ -949,6 +949,7 @@ s32 fn_8022F04C(void *);
 s64 fn_8022FD58(void *);
 extern const u8 lbl_803CA7C8[];
 s32 result, status;
+s64 size;
 fn_802371E4();
 if(arg0==0) {
 fn_80237FF8((s32)(lbl_803CA7C8+0x356));
@@ -962,7 +963,9 @@ else status=fn_8022F00C(M2C_FIELD(arg0,void **,4));
 if(status==1 || fn_8022F04C(M2C_FIELD(arg0,void **,4))==0) break;
 fn_8022CC3C();
 }
-result=(fn_8022FD58(M2C_FIELD(arg0,void **,4))+0x7FF)/0x800;
+size=fn_8022FD58(M2C_FIELD(arg0,void **,4));
+size+=0x7FF;
+result=size/0x800;
 M2C_FIELD(arg0,s32 *,0xC)=result;
 if(result>=0xFFFFF) result=-1;
 }
@@ -14536,30 +14539,6 @@ u64 fn_8028111C(void *arg0) {
     return (u64)((s32)M2C_FIELD(lbl_80477270, s32 *, 0x19C) * (s32)M2C_FIELD(lbl_80477270, s32 *, 0x1AC));
 }
 
-static inline u64 GetTime802811F4(void *arg0) {
-s32 fn_802868B4(void);
-u64 fn_802868E4(void);
-u64 fn_80286870(void);
-extern u64 lbl_8048A000;
-extern u8 lbl_80477270[804];
-s32 sp8;
-s32 spC;
-void (*cb)(s32,s32 *,s32 *);
-if(fn_802868B4()==0) {
-lbl_8048A000=fn_802868E4();
-return fn_80286870();
-}
-if(arg0 && M2C_FIELD(arg0,s32 *,0x54)!=0) {
-cb=M2C_FIELD(arg0,void (**)(s32,s32 *,s32 *),0x107C);
-if(cb) {
-cb(M2C_FIELD(arg0,s32 *,0x1090),&sp8,&spC);
-lbl_8048A000=(u64)spC;
-return (u64)sp8;
-}
-}
-lbl_8048A000=(u64)M2C_FIELD(lbl_80477270,s32 *,0x1A8);
-return (u64)(M2C_FIELD(lbl_80477270,s32 *,0x19C)*M2C_FIELD(lbl_80477270,s32 *,0x1AC));
-}
 static inline u64 GetFallbackTime802811F4(void) {
 extern u64 lbl_8048A000;
 extern u8 lbl_80477270[804];
