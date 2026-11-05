@@ -3982,6 +3982,8 @@ void DMAErrorHandler(u16 error, void *context, ...) {
     PPCMthid2(hid2);
 }
 
+typedef struct { char text[0x230]; } CacheMsgPool;
+
 void __OSCacheInit(void) {
     extern char lbl_80427ED8[];
     void DBPrintf(const char *, ...);
@@ -6996,11 +6998,13 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  u8 *p;
  u32 n;
  u8 header;
+ u8 *name;
  memset(arg1,0,0x20);
  header=*(u8*)input;
  type=header & 0xE0;
  n=(header & 0x1F)+1;
- item->name=(u8*)input+1;
+ name=(u8*)input+1;
+ item->name=name;
  p=(u8*)input+n+1;
  item->nameLength=n;
  item->data=p;
@@ -7015,7 +7019,7 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  }
  if(type==0x40 || type==0x20) item->arrayType=0x40;
  else { item->type=type; memcpy(arg1,item->data,item->dataLength); }
- item->length=item->nameLength+item->dataLength+item->length+1;
+ item->length += item->nameLength + item->dataLength + 1;
  end:
  return item->dataLength!=0;
 }
