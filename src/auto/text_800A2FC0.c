@@ -6720,8 +6720,8 @@ extern "C" void *fn_800C140C(void *arg0, s32 arg1) {
 
 void fn_800C14B0(void *arg0, f32 farg0) {
     M2C_UNK fn_8001A7F8(s32, f32);
-    s32 fn_800C15BC();
-    if ((M2C_FIELD(arg0, s32 *, 4) & 0x20000000) || (fn_800C15BC() != 0)) {
+    s32 fn_800C15BC(void *);
+    if ((M2C_FIELD(arg0, s32 *, 4) & 0x20000000) || (fn_800C15BC(arg0) != 0)) {
         fn_8001A7F8(M2C_FIELD(arg0, s32 *, 0x1C), farg0);
     }
 }
@@ -11410,8 +11410,7 @@ s32 i, selected;
 void *p;
 for(i=0;i<5;i++) {
 p=M2C_FIELD(arg0,void**,0x60);
-bool empty=ListIsEmpty(p);
-if(empty == true) selected=-1;
+if((u8)ListIsEmpty(p) != 0) selected=-1;
 else selected=M2C_FIELD(fn_800D85C8(p,M2C_FIELD(p,s32*,0x1C)),s32*,0x14);
 if(i!=selected) M2C_FIELD(arg0,VSwitch**,0x58)->v05(i+1);
 }
