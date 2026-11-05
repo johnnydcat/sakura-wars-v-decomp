@@ -1,6 +1,7 @@
 /* Functions from 0x8007F45C to 0x80080BA4, found by decomp-toolkit. */
 #include "common.h"
 typedef struct { s32 hi,lo; } ScriptPair;
+typedef struct ScriptEvent { s32 unk0, unk4; void *str; s32 unkC, unk10; } ScriptEvent;
 typedef union { u64 v; ScriptPair i; } ScriptWord;
 extern u8 lbl_8056F1B8[8], lbl_8056F1AC[6];
 
@@ -266,10 +267,10 @@ extern "C" void *fn_8007FA0C(void *,void *,s32);
 #pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void fn_8007FD54(void *arg0,void *arg1,s8 *arg2) {
+s32 len,v;
 void *q;
 void *p;
 void *str;
-s32 len,v;
 s32 count,i;
 Obj **list;
 void *node;
@@ -305,7 +306,7 @@ fn_80093760((u8*)arg0+0x9C,p);
 count=fn_8007FAB4(arg0);
 list=(Obj**)__alloca(count*4);
 node=fn_8007F9D4(arg0,-1);
-for(i=0;i<count;i++) { list[count-i-1]=(Obj*)node; node=fn_8007FA0C(arg0,node,-1); }
+for(i=0;i<count;i++) { (list+(count-i))[-1]=(Obj*)node; node=fn_8007FA0C(arg0,node,-1); }
 for(i=0;i<count;i++) { (*list)->dispatch(p,lbl_8056F1AC); list++; }
 }
 #pragma cplusplus off
