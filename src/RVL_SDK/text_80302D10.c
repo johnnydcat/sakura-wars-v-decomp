@@ -1866,6 +1866,39 @@ void EXTIntrruptHandler(s16 interrupt, void *context) {
     }
 }
 
+s32 EXIUnlock(s32 arg0) {
+    extern u8 Ecb_804E6320[];
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void SetExiInterruptMask(s32, void *);
+    void *memmove(void *, void *, u32);
+    u8 *exi;
+    s32 level;
+    s32 count;
+    void (*callback)(s32, s32);
+
+    exi = Ecb_804E6320 + (arg0 << 6);
+    level = OSDisableInterrupts();
+    if (!(M2C_FIELD(exi, volatile u32 *, 0xC) & 0x10)) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    M2C_FIELD(exi, volatile u32 *, 0xC) &= ~0x10;
+    SetExiInterruptMask(arg0, exi);
+    count = M2C_FIELD(exi, s32 *, 0x24);
+    if (count > 0) {
+        callback = M2C_FIELD(exi, void (**)(s32, s32), 0x2C);
+        count = count - 1;
+        M2C_FIELD(exi, s32 *, 0x24) = count;
+        if (count > 0) {
+            memmove(exi + 0x28, exi + 0x30, M2C_FIELD(exi, s32 *, 0x24) << 3);
+        }
+        callback(arg0, 0);
+    }
+    OSRestoreInterrupts(level);
+    return 1;
+}
+
 void UnlockedHandler(s32 arg0, void *arg1) {
     s32 EXIGetID(s32, s32, u32 *);
     u32 id;
@@ -2759,12 +2792,12 @@ u32 fn_803140F0(f32 farg0) {
     u32 lines;
 
     scale = (u32) (lbl_80575418 / farg0) & 0x1FF;
+    gx = __GXData;
     reg = 0;
     reg = __rlwimi(reg, scale, 0, 23, 31);
     reg = __rlwimi(reg, 0x4E, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    gx = __GXData;
     M2C_FIELD(gx, u16 *, 2) = 0;
     M2C_FIELD(gx, u32 *, 0x23C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x23C),
         (0x100 - scale) | (scale - 0x100), 11, 21, 21);
@@ -2928,6 +2961,44 @@ void fn_80314860(void *arg0, u32 arg1) {
     *dst = b;
     *dst = a;
     M2C_FIELD(__GXData, u16 *, 2) = 1;
+}
+
+void fn_803148E0(s32 arg0, u32 *arg1)
+{
+    extern void *__GXData;
+    u32 val;
+    s32 idx;
+
+    switch (arg0) {
+    case 0:
+        idx = 0;
+        val = (M2C_FIELD(__GXData, u32 *, 0xA8) & 0xFF) | (*arg1 & 0xFFFFFF00);
+        break;
+    case 1:
+        idx = 1;
+        val = (M2C_FIELD(__GXData, u32 *, 0xAC) & 0xFF) | (*arg1 & 0xFFFFFF00);
+        break;
+    case 2:
+        idx = 0;
+        val = (M2C_FIELD(__GXData, u32 *, 0xA8) & ~0xFF) | ((u8 *)arg1)[3];
+        break;
+    case 3:
+        idx = 1;
+        val = (M2C_FIELD(__GXData, u32 *, 0xAC) & ~0xFF) | ((u8 *)arg1)[3];
+        break;
+    case 4:
+        val = *arg1;
+        idx = 0;
+        break;
+    case 5:
+        val = *arg1;
+        idx = 1;
+        break;
+    default:
+        return;
+    }
+    M2C_FIELD(__GXData, u32 *, 0x5FC) |= 0x100 << idx;
+    M2C_FIELD((u8 *)__GXData + idx * 4, u32 *, 0xA8) = val;
 }
 
 M2C_UNK fn_80314AA0(M2C_UNK arg0) {
