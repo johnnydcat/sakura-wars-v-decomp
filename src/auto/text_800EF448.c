@@ -8004,6 +8004,8 @@ void fn_80100B30(void *arg0) {
     } while (i < 7);
 }
 
+#pragma opt_lifetimes reset
+
 void fn_80100C9C(void *arg0){
 extern s32 lbl_8056FFBC;
 extern f32 lbl_80572574,lbl_8057257C;
@@ -10425,7 +10427,7 @@ void fn_8010692C(void *arg0) {
     }
 }
 
-void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     s32 fn_8019F2E8(s32, s32, s32);
     M2C_UNK fn_801B4074(s32, s32, s32, s32);
@@ -10435,11 +10437,12 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const UnkVec3 lbl_803BC9D8;
     extern f32 lbl_8057267C;
     extern const f32 lbl_80572680, lbl_80572684, lbl_80572688;
-    UnkVec3 v;
     Vec4 q;
+    UnkVec3 v;
     void *p;
     void *obj;
     s32 i;
+    s32 x;
 
     if (arg1 == 0x2C) {
         p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C);
@@ -10468,7 +10471,7 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         M2C_FIELD(p, s32 *, 0xEC) = 0;
         M2C_FIELD(p, s32 *, 0xF0) = 0x4000;
         M2C_FIELD(p, s32 *, 0xF4) = 0;
-        M2C_FIELD(p, s32 *, 0xF8) = arg4;
+        M2C_FIELD(p, s32 *, 0xF8) = x;
         M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
         if (fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D2, 0) != 0) {
@@ -32319,12 +32322,15 @@ extern Entry lbl_80401440[16];
 extern void *lbl_8056FF68;
 extern const f32 lbl_80572EF0;
 s32 i,j,end;
+s32 i2;
 u8 *entry;
+s32 end2;
 s32 selected;
 void *mgr,*found,*obj;
-s32 id, result;
+s32 result;
 u32 n;
-s32 end2,i2;
+s32 id;
+
 if(M2C_FIELD(arg0,s32*,0x198)>=0) {
 entry=(u8 *)&lbl_80401440[M2C_FIELD(arg0,s32*,0x198)];
 selected=0;
