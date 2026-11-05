@@ -1,5 +1,9 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_804A2520[0x4000];
+extern u8 lbl_804A6520[];
+void DCInvalidateRange(void *, u32);
+void DCFlushRange(void *, u32);
 typedef struct LoopAdpcmState { u16 predScale; s16 yn1; s16 yn2; } LoopAdpcmState;
 #pragma cplusplus on
 struct StreamReader {
@@ -836,6 +840,58 @@ extern "C" M2C_UNK fn_802A8E50(void *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_802A9880(void *);
+extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
+ s32 zero,level,i,j,voice,success,n; u8 *p,*base,*q;
+ fn_803519D0(fn_802A7B20()+0x354);
+ if(M2C_FIELD(arg0,u8*,0x100)){
+ ((VObj*)arg0)->slot2();
+ fn_803519D0(fn_802A7B20()+0x354);
+ if(!M2C_FIELD(arg0,u8*,0x100))fn_80351AB0(fn_802A7B20()+0x354);
+ else{
+ zero=0;M2C_FIELD(arg0,s32*,0x804)=zero;
+ fn_8029CD70((u8*)arg0+0x180,(u8*)arg0+0x184,0x680);
+ M2C_FIELD(arg0,u8*,0x100)=zero;
+ fn_80351AB0(fn_802A7B20()+0x354);
+ }
+ }
+ fn_802A9880(arg0);
+ M2C_FIELD(arg0,s32*,0x810)=arg2>16?16:arg2;
+ q=(u8*)arg0;n=0;
+ while(arg3){
+ if(arg3&1){if(n>=8)break;M2C_FIELD(q,u8*,0xB58)=1;}
+ arg3=(u32)arg3>>1;q+=0x38;n++;
+ }
+ n=n>8?8:n;M2C_FIELD(arg0,s32*,0x80C)=n;
+ if(n==0){fn_80351AB0(fn_802A7B20()+0x354);return 2;}
+ M2C_FIELD(arg0,s32*,0x814)=arg4;M2C_FIELD(arg0,s32*,0x804)=arg1;
+ level=OSDisableInterrupts();
+ if(M2C_FIELD(arg0,s32*,0x810)>0){
+ base=(u8*)arg0;i=0;
+ while(i<M2C_FIELD(arg0,s32*,0x810)){
+ voice=fn_802A81A0(M2C_FIELD(arg0,BitPool**,0x804));
+ if(voice==0){
+ p=(u8*)arg0;
+ for(j=0;j<i;j++){
+ fn_802A8290(M2C_FIELD(arg0,void**,0x804),M2C_FIELD(p,s32*,0x818));
+ M2C_FIELD(p,s32*,0x818)=0;p+=0x34;
+ }
+ success=0;goto done;
+ }
+ M2C_FIELD(base,s32*,0x818)=voice;base+=0x34;i++;
+ }
+ success=1;
+ done:
+ if(!success){OSRestoreInterrupts(level);fn_80351AB0(fn_802A7B20()+0x354);return 1;}
+ M2C_FIELD(arg0,u8*,0x10F)=1;
+ }
+ OSRestoreInterrupts(level);M2C_FIELD(arg0,u8*,0x100)=1;
+ fn_80351AB0(fn_802A7B20()+0x354);return 0;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
