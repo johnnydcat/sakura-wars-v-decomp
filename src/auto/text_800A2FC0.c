@@ -46,6 +46,7 @@ static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32
  p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
 }
 typedef struct UnkA2FC0 { u8 pad[0x34]; struct { s32 a, b, c, d; } member; } UnkA2FC0;
+typedef struct UnkBB714 { f32 unk0, unk4, unk8; s32 unkC; u8 unk10, unk11; s16 unk12; f32 unk14; s32 unk18; } UnkBB714;
 
 extern M2C_UNK lbl_8043B210[24];
 
