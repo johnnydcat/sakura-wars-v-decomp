@@ -1132,14 +1132,14 @@ s32 fn_80226794(void*);
 s32 fn_80226928(void*,u32);
 void fn_802268D8(s32);
 M2C_UNK OSReport(const char*,...);
-s32 bad;
+s32 status;
 s32 result;
 TRKMessageBuffer *buf;
-u8 command;
-s32 status;
+s32 command;
+s32 bad;
 result=fn_80226794((void*)arg0);
 if(result==0) {
-bad=0; status=-1;
+bad=0;
 for(;;) {
 s32 id=fn_80225CB0();
 *arg1=id;
@@ -1147,11 +1147,11 @@ if(id==-1) continue;
 buf=TRKGetBuffer(id);
 fn_80226928(buf,0);
 command=M2C_FIELD(buf,u8*,0x10);
-if(command<0x80) { fn_80225DA8(*arg1); *arg1=-1; continue; }
+if((u32)command<0x80) { fn_80225DA8(*arg1); *arg1=-1; continue; }
 break;
 }
 if(*arg1!=-1) {
-if(M2C_FIELD(buf,u32*,4)<0x40) { OSReport(lbl_8040C2D0); bad=1; }
+if(M2C_FIELD(buf,u32*,4)<0x40) { OSReport(lbl_8040C2D0,M2C_FIELD(buf,u32*,4)); bad=1; }
 if(result==0 && bad==0) status=M2C_FIELD(buf,u8*,0x14);
 if(result==0 && bad==0 && (command!=0x80 || status!=0)) bad=1;
 if(result!=0 || bad!=0) { fn_802268D8(*arg1); *arg1=-1; }
@@ -2095,6 +2095,8 @@ void fn_80228F9C(s32 arg0) {
     fn_80226C50(arg0, buf, 0x40);
 }
 
+#pragma push
+#pragma opt_common_subs off
 s32 fn_80229038(void) {
 extern u8 lbl_8044DF58[24];
 extern u8 gTRKCPUState[1072];
@@ -2123,7 +2125,7 @@ TRKTargetSetStopped(0);
 }
 return M2C_FIELD(lbl_8044DF58,s32*,0);
 }
-
+#pragma pop
 s32 fn_8022915C(s32 arg0, s32 arg1) {
     extern u8 lbl_8044DF58[24];
     M2C_UNK TRKTargetSetStopped(M2C_UNK);
