@@ -7916,7 +7916,7 @@ s32 fn_803A33DC(s32 arg0, s32 arg1, void (*arg2)()) {
 }
 
 s32 fn_803A3450(s32 arg0, s32 arg1) {
-    void fn_803A32C4();
+    s32 fn_803A32C4();
     s32 ret;
     u8 idx;
     u8 *p;
