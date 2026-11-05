@@ -1342,10 +1342,10 @@ void fn_8022E64C(void *arg0) {
     fn_8023562C(M2C_FIELD(arg0, s32 *, 4));
 }
 
-void fn_8022E654(void *arg0) {
+s32 fn_8022E654(void *arg0) {
     s32 fn_80235698(void *);
 
-    fn_80235698(M2C_FIELD(arg0, void **, 4));
+    return fn_80235698(M2C_FIELD(arg0, void **, 4));
 }
 
 s32 fn_8022E65C(void *arg0) {
@@ -6164,7 +6164,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     state = &lbl_80460E38;
     if (state->callbacks[0].fn != NULL) {
-        state->callbacks[0].fn(state->callbacks[0].arg);
+        state->callbacks[0].fn(M2C_FIELD(&state->callbacks[0], s32 *, 4));
         if (state->depth == 0) {
             state->state = 1;
         }
@@ -6179,7 +6179,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(state->callbacks[1].arg);
+        state->callbacks[1].fn(M2C_FIELD(&state->callbacks[1], s32 *, 4));
     }
 }
 #pragma use_lmw_stmw reset
@@ -7039,6 +7039,7 @@ s32 fn_802495F0(void) {
     return lbl_8046219C[0] != 0;
 }
 
+#pragma global_optimizer off
 void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
  extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
@@ -7060,7 +7061,7 @@ void fn_80249608(void) {
  fn_80245DA8();
  }
 }
-
+#pragma global_optimizer reset
 s32 fn_80249700(s32 arg0, s32 arg1) {
     M2C_UNK fn_802494A4(s32);
     extern s32 lbl_8046C4E4[];
@@ -10146,6 +10147,7 @@ void fn_8026B490(void) {
         f64 inv[8][8];
     } DctTable;
     extern DctTable lbl_80473A50;
+    extern const f64 lbl_803D1620[];
     DctTable *t = &lbl_80473A50;
     f64 scale;
     f64 v;
@@ -10155,12 +10157,12 @@ void fn_8026B490(void) {
     t->handle = fn_8026C168();
     for (i = 0; i < 8; i++) {
         if (i == 0) {
-            scale = 0.35355339059327373;
+            scale = lbl_803D1620[0];
         } else {
-            scale = 0.5;
+            scale = lbl_803D1620[1];
         }
         for (j = 0; j < 8; j++) {
-            v = scale * fn_80224028(0.39269908169872414 * i * (0.5 + j));
+            v = scale * fn_80224028(lbl_803D1620[2] * i * (lbl_803D1620[1] + j));
             t->fwd[i][j] = v;
             t->inv[j][i] = v;
         }
@@ -12688,8 +12690,8 @@ return spC!=NULL;
 #pragma use_lmw_stmw on
 void fn_8027A984(void *arg0, s32 *arg1, void **arg2) {
 s32 fn_8027AA7C(void *,void *);
-s32 state, total, i, count;
 u8 *entry;
+s32 total, count, i, state;
 entry=(u8 *)arg0+0x27F8;
 count=0;
 i=0;
@@ -14153,6 +14155,20 @@ void fn_802805C4(s32 arg0, s32 *arg1) {
     }
     *arg1 = limit;
 }
+
+s32 fn_80280634(void *arg0, s32 arg1) {
+s32 result=0;
+s32 i=0;
+s32 (***p)(s32,s32,s32,s32)=(void *)arg1;
+*(CriCallbacks60 *)arg0=*(CriCallbacks60 *)arg1;
+for(;i<15;i++,p++) {
+if(*p==0) break;
+result=(**p)(0,0,0,0);
+if(result!=0) break;
+}
+return result;
+}
+
 #pragma dont_inline reset
 s32 fn_8028072C(void **arg0) {
     register s32 var_r3;
