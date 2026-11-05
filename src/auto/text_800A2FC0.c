@@ -8088,6 +8088,7 @@ extern "C" void fn_800D02A8(void *arg0) {
     }
 }
 
+#pragma cplusplus reset
 void fn_800D125C(void *arg0, s32 arg1) {
 void fn_800D0DDC(void *, s32, s32);
 void *node;
