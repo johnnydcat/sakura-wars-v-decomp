@@ -58,6 +58,9 @@ M2C_UNK fn_802A3350();
 M2C_UNK fn_8021C474();
 M2C_UNK fn_8021C4E4();
 s32 strlen();
+s32 fn_802A3700();
+s32 fn_802A3800();
+s32 fn_802A3460();
 
 #pragma cplusplus on
 struct VOpen {
