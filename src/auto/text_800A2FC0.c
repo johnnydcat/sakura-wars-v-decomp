@@ -113,6 +113,8 @@ typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
 static inline void QuadVertex_Set(QuadVertex *p, f32 x, f32 y, f32 z, f32 u, f32 v, u32 color) {
  p->x=x; p->y=y; p->z=z; p->u=u; p->v=v; p->color=color;
 }
+typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
+static inline void ColorVertex_Set(ColorVertex *p,f32 x,f32 y,f32 z,u32 color) { p->x=x; p->y=y; p->z=z; p->color=color; }
 static inline void Vec2_Set(f32 *p, f32 x, f32 y) { p[0]=x; p[1]=y; }
 static inline f32 Vec2_Dist2(const f32 *a, const f32 *b) {
     f32 dx = a[0] - b[0];
@@ -17734,6 +17736,64 @@ void fn_800E4550(void *arg0) {
     }
     fn_800AEDE4(sp8, -1);
 }
+
+#pragma use_lmw_stmw on
+void fn_800E45D0(u8 *arg0, s32 arg1) {
+    M2C_UNK fn_8001B480(s32, s32, s32, s32);
+    M2C_UNK fn_8001FFA0();
+    s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2);
+    extern const s32 lbl_803BAA10[3];
+    s32 res;
+    s32 i;
+    s32 j;
+    s32 row;
+    s32 id;
+    void *obj;
+    s32 entry;
+
+    if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x94), u32 *, 4) & 0x20000000) {
+        res = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x94), s32 *, 0x34);
+    } else {
+        res = 0;
+    }
+    for (i = 0; i < 3; i++) {
+        row = arg1 + lbl_803BAA10[i];
+        if (row < 0) {
+            row = M2C_FIELD(arg0, s32 *, 0xB8) - 1;
+        }
+        if (row >= M2C_FIELD(arg0, s32 *, 0xB8)) {
+            row = 0;
+        }
+        for (j = 0; j < 9; j++) {
+            entry = M2C_FIELD(arg0, s32 **, 0xBC)[row * 9 + j];
+            id = j + M2C_FIELD(arg0, s32 **, 0x21C)[i];
+            if (entry != 0) {
+                fn_8001FFA0(res, entry, 0x48544558, i * 9 + j, 0, 0);
+                obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98), void **, 0x120);
+                if (obj != NULL) {
+                    M2C_FIELD(M2C_FIELD(obj, u8 **, 4), void (**)(void *, s32, s32), 0x14)(obj, id, 1);
+                }
+                if (fn_800E49F4(arg0, row, j)) {
+                    obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98), void **, 0x120);
+                    if (obj != NULL) {
+                        fn_8001B480((s32)obj, id, 0, 3);
+                    }
+                } else {
+                    obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98), void **, 0x120);
+                    if (obj != NULL) {
+                        fn_8001B480((s32)obj, id, 0, 0);
+                    }
+                }
+            } else {
+                obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98), void **, 0x120);
+                if (obj != NULL) {
+                    M2C_FIELD(M2C_FIELD(obj, u8 **, 4), void (**)(void *, s32), 0x20)(obj, id);
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 void fn_800E476C(void *arg0) {
     M2C_UNK fn_800BC65C(s32, s32, s32);
