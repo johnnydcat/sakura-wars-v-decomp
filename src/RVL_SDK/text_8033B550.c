@@ -2875,6 +2875,33 @@ void nandGenerateAbsPath(char *absPath, const char *path) {
     }
 }
 
+s32 NANDInit(void) {
+s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+s32 ISFS_OpenLib(void); s32 ESP_InitLib(void); s32 ESP_GetTitleId(void *); s32 ESP_GetDataDir(u32,u32,void *); void ESP_CloseLib(void);
+void OSRegisterShutdownFunction(void *); void OSRegisterVersion(const char *); void OSReport(const char *,...);
+char *strcpy(char *,const char *); s32 nandConvertErrorCode(s32);
+extern s32 s_libState_805706A8; extern u8 s_homeDir_804EDC00[720]; extern char *__NANDVersion; extern char lbl_80427720[];
+u32 title[2]; s32 ret; s32 enabled;
+enabled=OSDisableInterrupts();
+if(s_libState_805706A8==1) { OSRestoreInterrupts(enabled); return -3; }
+if(s_libState_805706A8==2) { OSRestoreInterrupts(enabled); return 0; }
+s_libState_805706A8=1; OSRestoreInterrupts(enabled);
+ret=ISFS_OpenLib();
+if(ret==0) {
+ret=ESP_InitLib();
+if(ret==0) ret=ESP_GetTitleId(title);
+if(ret==0) ret=ESP_GetDataDir(title[0],title[1],s_homeDir_804EDC00);
+if(ret==0) strcpy(lbl_80427720+0x60,(char *)s_homeDir_804EDC00);
+ESP_CloseLib();
+if(ret!=0) OSReport(lbl_80427720+0x130);
+OSRegisterShutdownFunction(lbl_80427720+0xA0);
+enabled=OSDisableInterrupts(); s_libState_805706A8=2; OSRestoreInterrupts(enabled);
+OSRegisterVersion(__NANDVersion); return 0;
+}
+enabled=OSDisableInterrupts(); s_libState_805706A8=0; OSRestoreInterrupts(enabled);
+return nandConvertErrorCode(ret);
+}
+
 s32 fn_803488C0(s32 arg0, u32 arg1) {
     u64 OSGetTime(void);
     M2C_UNK fn_803105D0(void (*)(s32, s32 *), s32 *);
@@ -5396,6 +5423,41 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
 done:
     return 1;
 }
+
+s32 __OSReadStateFlags(void *arg0) {
+    M2C_UNK memcpy(void *,void *,s32);
+    M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
+    extern u32 lbl_804EF020[8];
+    extern char lbl_804353A8[];
+    u8 file[0x8C];
+    u32 result;
+    u32 sum;
+    if(fn_80347CF0((s32)lbl_804353A8,file,1)==0) {
+        result=fn_803471C0((s32 *)file,(s32)lbl_804EF020,0x20);
+        fn_80347F90(file);
+        if(result!=0x20) {
+            fn_80346ED0(lbl_804353A8);
+            memset(arg0,0,0x20);
+            return 0;
+        }
+    } else {
+        memset(arg0,0,0x20);
+        return 0;
+    }
+    sum=lbl_804EF020[1]+lbl_804EF020[2];
+    sum+=lbl_804EF020[3];
+    sum+=lbl_804EF020[4];
+    sum+=lbl_804EF020[5];
+    sum+=lbl_804EF020[6];
+    sum+=lbl_804EF020[7];
+    if(lbl_804EF020[0]!=sum) {
+        memset(arg0,0,0x20);
+        return 0;
+    }
+    memcpy(arg0,lbl_804EF020,0x20);
+    return 1;
+}
+
 #pragma dont_inline reset
 
 #pragma push
@@ -5590,6 +5652,7 @@ s32 fn_80356450(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma dont_inline on
 s32 fn_80356510(s32 arg0, s32 arg1) {
     s32 IOS_Open(const char *, s32);
     s32 fn_8033C110(s32);
