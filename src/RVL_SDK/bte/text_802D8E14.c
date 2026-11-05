@@ -307,7 +307,7 @@ s32 fn_802D82A0(void);
 void fn_802D85E0(void);
 void fn_802D8680(s32 arg0);
 void fn_802D8690(void);
-void fn_802D8780(void *arg0);
+void fn_802D8780(void *arg0, const void *arg1);
 #pragma push
 #pragma auto_inline off
 void fn_802D87A0(void *arg0, const void *arg1, u32 arg2);
