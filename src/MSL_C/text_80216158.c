@@ -29,6 +29,35 @@ typedef struct decimal {
         u8 text[36];
     } sig;
 } decimal;
+static inline int __must_round(const decimal *d, int digits) {
+    u8 const *i = d->sig.text + digits;
+    if (*i > 5) return 1;
+    if (*i < 5) return -1;
+    {
+        u8 const *e = d->sig.text + d->sig.length;
+        for (i++; i < e; i++) {
+            if (*i != 0) return 1;
+        }
+    }
+    if (d->sig.text[digits - 1] & 1) return 1;
+    return -1;
+}
+static inline void __dorounddecup(decimal *d, int digits) {
+    u8 *b = d->sig.text;
+    u8 *i = b + digits - 1;
+    while (1) {
+        if (*i < 9) { (*i)++; break; }
+        if (i == b) { *i = 1; d->exp++; break; }
+        *i-- = 0;
+    }
+}
+static inline void __rounddec(decimal *d, int digits) {
+    if (digits > 0 && digits < d->sig.length) {
+        int unkBool = __must_round(d, digits);
+        d->sig.length = digits;
+        if (unkBool >= 0) __dorounddecup(d, digits);
+    }
+}
 typedef struct U64Pair {
     u64 a;
     u64 b;
@@ -556,13 +585,18 @@ s32 fn_80216AB8(u8 *x, u8 *y) {
 
 #pragma push
 #pragma inline off
-void fn_80217094(decimal *d, f64 x) {
+void fn_80217094(decimal *dst, f64 x) {
     decimal a;
     decimal b;
     union { f64 d; u32 w[2]; } bits;
     s32 exponent;
+    s8 sign;
+    f64 fraction;
+    decimal *d;
     s32 n;
-    s8 sign = fn_80218968(x) != 0;
+    s32 trailing;
+    d = dst;
+    sign = fn_80218968(x) != 0;
     if (x == 0.0) {
         d->sign = sign; d->exp = 0; d->sig.length = 1; d->sig.text[0] = 0;
         return;
@@ -573,20 +607,55 @@ void fn_80217094(decimal *d, f64 x) {
         return;
     }
     if (sign) x = -x;
-    x = fn_80224240(x, &exponent);
-    bits.d = x;
+    fraction = fn_80224240(x, &exponent);
+    bits.d = fraction;
     {
         u32 high = bits.w[0] | 0x100000;
         u32 low = bits.w[1];
-        n = 32 - __cntlzw((low - 1) & ~low);
-        if (low == 0) n = (32 - (s32)__cntlzw((high - 1) & ~high)) + 32;
+        trailing = countTrailingBits(low);
+        if (low == 0) trailing = countTrailingBits(high) + 32;
     }
-    n = 53 - n;
+    n = 53 - trailing;
     fn_802166B8(&b, exponent - n);
-    fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(x, n)));
+    fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(fraction, n)));
     fn_80216344(d, &a, &b);
     d->sign = sign;
 }
+
+void fn_802171F8(void *f, f64 x, decimal *d) {
+ s16 digits = M2C_FIELD(f, s16 *, 2);
+ int i;
+ fn_80217094(d, x);
+ if (d->sig.text[0] > 9) return;
+ if (digits > 36) digits = 36;
+ if (digits > 0 && digits < d->sig.length) {
+  int r;
+  u8 *p = d->sig.text + digits;
+  if (*p > 5) r = 1;
+  else if (*p < 5) r = -1;
+  else {
+   u8 *e = d->sig.text + d->sig.length;
+   for (p++; p < e; p++) if (*p != 0) { r = 1; goto done; }
+   r = -1;
+   if (d->sig.text[digits - 1] & 1) r = 1;
+  }
+ done:
+  d->sig.length = digits;
+  if (r >= 0) {
+   u8 *b = d->sig.text;
+   u8 *q = b + digits - 1;
+   while (1) {
+    if (*q < 9) { (*q)++; break; }
+    if (q == b) { *q = 1; d->exp++; break; }
+    *q-- = 0;
+   }
+  }
+ }
+ while (d->sig.length < digits) d->sig.text[d->sig.length++] = 0;
+ d->exp -= d->sig.length - 1;
+ for (i = 0; i < d->sig.length; i++) d->sig.text[i] += '0';
+}
+
 #pragma pop
 void __prep_buffer(MslFile *file) {
     file->buffer_ptr = file->buffer;
