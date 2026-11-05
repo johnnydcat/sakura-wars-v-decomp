@@ -234,8 +234,8 @@ typedef void (PmfObj::*PmfFn)(void *);
 typedef void (PmfObj::*PmfFn3)(void *, s32, s32);
 struct VBase4Update {
     u8 pad[4];
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(s32, f32);
+    virtual void v00(); virtual void v01(s32, f32); virtual void v02(s32, f32); virtual void v03(s32, f32);
+    virtual void v04(s32, f32); virtual void v05(s32, f32); virtual void v06(); virtual void v07(s32, f32);
     virtual void v08(); virtual void v09(s32, f32); virtual void v10(s32, f32);
 };
 struct VBase4Args {
@@ -9010,6 +9010,39 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
         arg1[3] = arg4[3] - arg3[3];
         return;
     }
+}
+
+#pragma opt_strength_reduction reset
+M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
+ M2C_UNK fn_8039E338(s32,s32,s32);
+ M2C_UNK fn_8039E544();
+ M2C_UNK fn_8039E528(f32 *, void *);
+ M2C_UNK fn_8039E508();
+ M2C_UNK fn_8039E750();
+ s32 fn_8035EB38(s32);
+ extern s32 lbl_805709A0;
+ f32 m4[12], m3[12], v4[3], v[3], v3[3];
+ f32 *src=arg3;
+ if(type==0) {fn_8039E338((s32)arg1,(s32)arg1,(s32)arg3);return;}
+ if(type==2) {fn_8039E544(arg1,arg3);return;}
+ if(type==4) {
+ s32 obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
+ if(obj) {
+ fn_8039E508(m4,fn_8035EB38(obj));
+ fn_8039E750(v4,m4,arg3);
+ fn_8039E544(arg1,v4);
+ } return;
+ }
+ fn_8039E528(v,arg1);
+ if(type==1) {v[0]+=src[0];v[1]+=src[1];v[2]+=src[2];}
+ else if(type==3) {
+ s32 obj=M2C_FIELD((void*)lbl_805709A0,s32*,0x24);
+ if(!obj)return;
+ fn_8039E508(m3,fn_8035EB38(obj));
+ fn_8039E750(v3,m3,arg3);
+ v[0]+=v3[0];v[1]+=v3[1];v[2]+=v3[2];
+ }
+ fn_8039E544(arg1,v);
 }
 
 f32 fn_800232F0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
@@ -22992,12 +23025,11 @@ M2C_FIELD(arg0,u32*,0)|=1;
 M2C_FIELD(arg0,u32*,0x14)|=0x40;
 }
 if(fn_80022E30(arg0)!=0) M2C_FIELD(arg0,u32*,0x14)|=0x40;
-data=M2C_FIELD(arg0,void**,0x2C);
-switch((s32)ABDA_SWAP32(M2C_FIELD(data,u32*,8))) {
+switch((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,8))) {
 case -1: M2C_FIELD(arg0,s32*,0x9C)=0; break;
 case 0: M2C_FIELD(arg0,s32*,0x9C)=2; break;
 case 1: M2C_FIELD(arg0,s32*,0x9C)=1; break;
-default: M2C_FIELD(arg0,s32*,0x9C)=ABDA_SWAP32(M2C_FIELD(data,u32*,8)); break;
+default: M2C_FIELD(arg0,s32*,0x9C)=(s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,8)); break;
 }
 return (s32)arg0;
 }
