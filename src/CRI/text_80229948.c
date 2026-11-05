@@ -10420,6 +10420,49 @@ void fn_8024ED78(void *arg0) {
     }
 }
 
+s32 fn_8027D8C8(s32, s32);
+void fn_8024FBDC(void *arg0) {
+    s32 info[6];
+    u32 cur = M2C_FIELD(arg0, u32 *, 0x500);
+    s32 obj = M2C_FIELD(arg0, s32 *, 0x58);
+    if (cur == 0) {
+        return;
+    }
+    if (cur == M2C_FIELD(arg0, u32 *, 0x524)) {
+        info[0] = 2;
+        info[1] = cur;
+        info[2] = 0;
+        info[3] = 0;
+        info[4] = 0;
+        info[5] = 0;
+    } else if (cur == M2C_FIELD(arg0, u32 *, 0x504)) {
+        info[0] = 0;
+        info[1] = cur;
+        info[2] = M2C_FIELD(arg0, s32 *, 0x508);
+        info[3] = M2C_FIELD(arg0, s32 *, 0x50C);
+        info[4] = M2C_FIELD(arg0, s32 *, 0x510);
+        info[5] = 0;
+    } else {
+        info[0] = M2C_FIELD(arg0, s32 *, 0x514);
+        info[1] = cur;
+        info[2] = M2C_FIELD(arg0, s32 *, 0x518);
+        info[3] = M2C_FIELD(arg0, s32 *, 0x51C);
+        info[4] = M2C_FIELD(arg0, s32 *, 0x520);
+        info[5] = 0;
+    }
+    if (M2C_FIELD(arg0, u32 *, 0x500) == M2C_FIELD(arg0, u32 *, 0x524)) {
+        fn_8027E418(M2C_FIELD(arg0, s32 *, 0x58), 0x55, 1);
+        fn_8027E418(M2C_FIELD(arg0, s32 *, 0x58), 0x56, 0x800);
+    } else {
+        fn_8027E418(M2C_FIELD(arg0, s32 *, 0x58), 0x55, 0);
+        fn_8027E418(M2C_FIELD(arg0, s32 *, 0x58), 0x56, 4);
+    }
+    if (fn_8027D8C8(obj, (s32)info) != 0) {
+        fn_80251E60(-0x138);
+        fn_8024E658((s32)(lbl_803CF5AC + 0x11D));
+    }
+}
+
 s32 fn_8024FD34(void *arg0, u8 *arg1, s32 *arg2) {
     s32 ret = 0;
     s32 w = (M2C_FIELD(arg1, s32 *, 0x8) + 15) / 16 * 16;
@@ -11347,6 +11390,9 @@ void fn_80253A08(void *arg0) {
     }
 }
 
+#pragma push
+#pragma sdata_threshold 0
+#pragma global_optimizer off
 s32 fn_80253AC8(void) {
 #pragma dont_inline on
 void fn_8027B104(void);
@@ -11379,8 +11425,8 @@ M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804131F8+0x6C);
 }
 return result;
 #pragma dont_inline reset
+#pragma pop
 }
-
 s32 fn_80253E64(s32 arg0) {
  s32 fn_80253F7C(s32);
  extern u8 lbl_804133A0[], lbl_80413474[];
