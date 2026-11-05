@@ -10827,8 +10827,7 @@ extern M2C_UNK lbl_803E5420[16];
 extern const f32 lbl_80571078;
 s32 offset;
 s32 i;
-u32 raw;
-s32 count;
+u32 raw,count;
 u32 initial;
 s32 mem;
 void *p;
@@ -10841,7 +10840,7 @@ count=initial<<24;
 count=__rlwimi(count,initial,8,8,15);
 count=__rlwimi(count,initial,24,16,23);
 count=__rlwimi(count,initial,8,24,31);
-if((u32)count>=1) {
+if(count>=1) {
 M2C_FIELD(arg0,u32 *,0x34)=count;
 mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
 M2C_FIELD(arg0,s32 *,0x40)=mem;
@@ -21251,7 +21250,7 @@ s32 fn_8005688C(void) {
 }
 
 void fn_80056894(void *arg0) {
-    M2C_UNK fn_80056CC4();
+    void fn_80056CC4();
     if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
         fn_80056CC4();
         M2C_FIELD(arg0, f32 *, 0x48) = (f32) (M2C_FIELD(arg0, f32 *, 0x48) - fn_80022D94(arg0));
