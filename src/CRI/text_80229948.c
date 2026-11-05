@@ -4826,7 +4826,9 @@ fn_80244CD8();
 return result;
 }
 
+#pragma push
 #pragma dont_inline on
+#pragma global_optimizer off
 s32 fn_80243798(void *arg0) {
 M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
 void fn_80244D04(void *);
@@ -4853,7 +4855,7 @@ result=0;
 fn_80244CD8();
 return result;
 }
-
+#pragma pop
 s32 fn_8024385C(void *arg0) {
 M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
 void fn_80244D04(void *);
