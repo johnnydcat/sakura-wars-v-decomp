@@ -151,7 +151,7 @@ static inline s32 ThreadState80249608(s32 *p) { return p[5]; }
 typedef struct CriCallbacks60 { s32 (**entries[15])(s32,s32,s32,s32); } CriCallbacks60;
 typedef struct CriInfo8023 { s32 unk0, unk4, unk8, unkC, unk10, unk14; s32 unk18[9]; } CriInfo8023;
 extern u8 lbl_803D27E8[];
-void fn_80289840(s32, s32, void *, void *);
+s32 fn_80289840(s32, s32, void *, void *);
 typedef struct CriPair { s32 a, b; } CriPair;
 typedef struct CriHeaderState {
  u8 pad[0x349];
@@ -6228,7 +6228,7 @@ bits <<=4;
 if(M2C_FIELD(arg0,s32*,12)<4) fn_8023B294(arg0);
 n=M2C_FIELD(arg0,s32*,12);
 if(n<4) { M2C_FIELD(arg0,s32*,12)=0; M2C_FIELD(arg0,s32*,16)+=n; value=0; }
-else { n-=4; M2C_FIELD(arg0,s32*,12)=n; value=M2C_FIELD(arg0,s32*,8)>>n; M2C_FIELD(arg0,s32*,16)+=4; value &=15; }
+else { n-=4; M2C_FIELD(arg0,s32*,12)=n; value=M2C_FIELD(arg0,s32*,8); value >>= M2C_FIELD(arg0,s32*,12); M2C_FIELD(arg0,s32*,16)+=4; value &=15; }
 bits |= value;
 check:
 stream=M2C_FIELD(arg0,void**,4); vt=M2C_FIELD(stream,void**,0);
@@ -19107,7 +19107,9 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (obj == 0) return 1;
     cb2 = (void (*)(s32, s32))sp18.unk8;
     cbarg = sp18.unkC;
-    if (((s32 (*)(void *, s32))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x24))((void *)obj, 0) >= arg3) {
+    if (((s32 (*)(void *, s32))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x24))((void *)obj, 0) < arg3) {
+        result = 0;
+    } else {
         ((void (*)(void *, s32, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x18))((void *)obj, 0, arg3, &sp8);
         fn_8026C190((void *)sp8.start, (void *)arg2, sp8.size);
         ((void (*)(void *, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x20))((void *)obj, 1, &sp8);
@@ -19124,8 +19126,6 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
             result = 1;
         }
-    } else {
-        result = 0;
     }
     if (result == 1) {
         if (cb1) cb1((void *)arg0, arg1);
@@ -19684,14 +19684,14 @@ void fn_8027ECB0(void *,s32);
 extern void *lbl_8047726C[];
 extern u8 lbl_804154C8[];
 s32 tmp[8]; s32 count; s32 n,t; s32 rate,amount;
-void *state,*base,*sub,*obj; s32 delta;
+void *state,*obj; s32 *base,*sub; s32 delta;
 state=M2C_FIELD(arg0,void**,0x2068);
 if(fn_8027E748((s32)arg0,6)==0) {
-sub=(void*)((s32)arg0+0xE00); base=(void*)((s32)arg0+0xDD4);
-if(M2C_FIELD(sub,s32*,0)==0) delta=0;
+sub=(s32*)arg0+0x380; base=(s32*)arg0+0x375;
+if(sub[0]==0) delta=0;
 else {
-fn_802778A8((u8*)sub+4,tmp);tmp[6]=0;fn_8027F824(tmp,&t,&n);
-delta=t-M2C_FIELD(base,s32*,0x24);
+fn_802778A8(sub+1,tmp);tmp[6]=0;fn_8027F824(tmp,&t,&n);
+delta=t-base[9];
 }
 count=delta;
 } else {
