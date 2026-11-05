@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+const f64 lbl_80575C18 = 6755399441055744.0;
 typedef struct Texture05B4 { u32 unk0; u16 width, height; u8 pad8[0x24]; void *data; u8 pad30[0x1A]; u16 format; } Texture05B4;
 void fn_8039EF84(s32, s32, f32, f32);
 typedef struct { f32 x, y, z, u, v; u32 c; } Vertex8039318C;
@@ -10719,21 +10720,19 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     u32 buf[24];
     s32 n;
     u32 *p;
+    s32 t2, t1, t0;
 
     if (arg0 == 0 || arg1 == 0 || arg2 < 0 || (M2C_FIELD(arg1, u16 *, 0) & 0xFFF) <= arg2) {
         return 0;
     }
-    {
-        s32 t2, t1, t0;
-        t0 = M2C_FIELD(arg1, s32 *, 4);
-        c = arg2;
-        t1 = M2C_FIELD(arg1, s32 *, 8);
-        p = buf;
-        t2 = M2C_FIELD(arg1, s32 *, 0xC);
-        a = t0;
-        b = t1;
-        d = t2;
-    }
+    t0 = M2C_FIELD(arg1, s32 *, 4);
+    t1 = M2C_FIELD(arg1, s32 *, 8);
+    t2 = M2C_FIELD(arg1, s32 *, 0xC);
+    c = arg2;
+    p = buf;
+    a = t0;
+    b = t1;
+    d = t2;
     for (; c > 0; c--) {
         if (fn_803A922C(p, &a, &b, &d) == 0) {
             return 0;
