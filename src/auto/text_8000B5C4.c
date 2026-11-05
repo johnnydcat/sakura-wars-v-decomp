@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
 static inline void SetInt3_80044D10(s32 *p,s32 x,s32 y,s32 z) { p[0]=x; p[1]=y; p[2]=z; }
 extern const f32 lbl_805714B4, lbl_805714B8;
 typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
@@ -8231,7 +8232,7 @@ M2C_FIELD(M2C_FIELD(arg0,u8**,8),s32*,off)=0;
 if((v=fn_8000D760(0x98))!=0) v=(s32)fn_803696A4((void *)v);
 M2C_FIELD(M2C_FIELD(arg0,u8**,8),s32*,off)=v;
 p=M2C_FIELD(arg0,u8**,8)+off;
-M2C_FIELD(M2C_FIELD(arg0,u8**,8)+off,s32*,0x28)=0;
+M2C_FIELD(M2C_FIELD(arg0,u8**,8),s32*,off+0x28)=0;
 if(M2C_FIELD(M2C_FIELD(arg0,u8**,8),s32*,off)==0) {
 M2C_FIELD(arg0,u32*,0)|=0x40000000;
 return;
@@ -9421,7 +9422,7 @@ void fn_80026868(void *arg0, s32 arg1, s32 arg2) {
  f32 t,first;
  s32 index,next;
  first=fn_80381560(M2C_FIELD(arg0,s32 *,0x38));
- t=(f32)M2C_FIELD(arg0,s32 *,0x3C)-(f32)arg2*(fn_80381560(M2C_FIELD(arg0,s32 *,0x3C))/first);
+ t=-((fn_80381560(M2C_FIELD(arg0,s32 *,0x3C))/first)*(f32)arg2-(f32)M2C_FIELD(arg0,s32 *,0x3C));
  if(t<lbl_80571008) { fn_8039EBFC(arg1,M2C_FIELD(arg0,void **,0x84),0x10); return; }
  index=(s32)(f32)fn_802240F0(t);
  next=index+1;
@@ -10656,10 +10657,10 @@ void fn_8002C46C(void *arg0) {
     obj = M2C_FIELD(arg0, void **, 0x2C);
     raw = M2C_FIELD(obj, u32 *, 4);
     if ((s32) ABDA_SWAP32(raw) == 0) {
-        a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 0);
-        b = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 4);
-        c = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 8);
         d = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 0xC);
+        c = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 8);
+        b = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 4);
+        a = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 0);
         v[0] = a;
         v[3] = d;
         v[1] = b;
