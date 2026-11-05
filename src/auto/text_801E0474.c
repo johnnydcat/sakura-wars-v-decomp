@@ -569,6 +569,37 @@ void fn_801E2A58(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x98) = 0;
 }
 
+#pragma dont_inline on
+void fn_801E2A64(void *arg0){
+void fn_800B15F8(void *,void *);
+void fn_800B167C(void *,void *);
+void fn_800B0EC8(void *);
+f32 fn_80381588(s32);
+extern const f32 lbl_80573F0C;
+void fn_801E2B7C(void *);
+void *p;
+if(M2C_FIELD(arg0,s32*,0x78)==1){M2C_FIELD(arg0,s32*,0x9C)=-1;fn_801E2B7C(arg0);}
+fn_800B15F8(M2C_FIELD(arg0,void**,0x38),(u8*)arg0+0x50);
+p=M2C_FIELD(arg0,void**,0x38);
+M2C_FIELD(p,f32*,48)=M2C_FIELD(arg0,f32*,80);
+M2C_FIELD(p,f32*,52)=M2C_FIELD(arg0,f32*,84);
+M2C_FIELD(p,f32*,56)=M2C_FIELD(arg0,f32*,88);
+M2C_FIELD(p,f32*,60)=M2C_FIELD(arg0,f32*,92);
+fn_800B167C(M2C_FIELD(arg0,void**,0x38),(u8*)arg0+0x60);
+p=M2C_FIELD(arg0,void**,0x38);
+M2C_FIELD(p,f32*,112)=M2C_FIELD(arg0,f32*,96);
+M2C_FIELD(p,f32*,116)=M2C_FIELD(arg0,f32*,100);
+M2C_FIELD(p,f32*,120)=M2C_FIELD(arg0,f32*,104);
+M2C_FIELD(p,f32*,124)=M2C_FIELD(arg0,f32*,108);
+p=M2C_FIELD(arg0,void**,0x38);M2C_FIELD(p,f32*,104)=lbl_80573F0C/fn_80381588(1);
+p=M2C_FIELD(arg0,void**,0x38);M2C_FIELD(p,f32*,168)=lbl_80573F0C/fn_80381588(1);
+fn_800B0EC8(M2C_FIELD(arg0,void**,0x38));
+p=M2C_FIELD(arg0,void**,0x38);M2C_FIELD(p,f32*,104)=lbl_80573F0C/fn_80381588(10);
+p=M2C_FIELD(arg0,void**,0x38);M2C_FIELD(p,f32*,168)=lbl_80573F0C/fn_80381588(10);
+fn_801E2A58(arg0);
+}
+#pragma dont_inline reset
+
 void fn_801E2B7C(void *arg0) {
     M2C_UNK fn_801E3710(void *, M2C_UNK *);
     M2C_UNK fn_801E3944(void *, M2C_UNK *);
@@ -1955,6 +1986,40 @@ M2C_UNK fn_801EC764(void *arg0, s32 arg1) {
         M2C_FIELD(p, s32 *, 0x498) = 0;
         M2C_FIELD(p, s32 *, 0x49C) = 0;
     }
+}
+
+f32 fn_801EC7DC(void *arg0) {
+s32 fn_801E6AF0(void *,s32,void *,s32);
+s32 fn_801F50DC(s32);
+M2C_UNK fn_801F52EC(s32,M2C_UNK *);
+f32 fn_80377728(void *,s32);
+extern const f32 lbl_80574238;
+extern const f32 lbl_80574388;
+extern const f32 lbl_8057438C;
+f32 pos[4], hit[4];
+f32 high, low, scale, result;
+f32 value;
+void *p;
+s32 i;
+low=lbl_80574388;
+scale=lbl_8057438C;
+result=lbl_80574238;
+high=result;
+i=0;
+p=arg0;
+do {
+if(M2C_FIELD(p,s32*,0xA0)!=0 && fn_801F50DC(M2C_FIELD(p,s32*,0xA0))!=6){
+fn_801F52EC(M2C_FIELD(p,s32*,0xA0),(M2C_UNK *)pos);
+if(fn_801E6AF0(arg0,(s32)pos,hit,0)!=0){
+hit[1]=pos[1];
+value=scale*fn_80377728(hit,(s32)pos)+low-M2C_FIELD(arg0,f32*,0x554);
+if(value>high) value=high;
+else if(value<low) value=low;
+if(value<result) result=value;
+}}
+i++;p=(u8 *)p+4;
+}while(i<3);
+return result;
 }
 
 #pragma dont_inline on
