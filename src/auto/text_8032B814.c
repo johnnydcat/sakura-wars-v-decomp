@@ -1,5 +1,7 @@
 /* Functions from 0x8032B814 to 0x8032CCB0, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_803D84A0;
+extern u16 lbl_80424088[];
 
 typedef struct Color8032B814 {
     u8 c[4];
@@ -140,10 +142,7 @@ extern "C" u16 fn_8032CA20(void *arg0, const u16 *str, u16 dstIdx, u16 strLen) {
         return 0;
     }
     remain = bufLen - dstIdx;
-    cpLen = strLen;
-    if (cpLen > remain) {
-        cpLen = remain;
-    }
+    cpLen = strLen > remain ? remain : strLen;
     memcpy(M2C_FIELD(arg0, u16 **, 0xD4) + dstIdx, str, cpLen * 2);
     M2C_FIELD(arg0, u16 *, 0xFA) = dstIdx + cpLen;
     M2C_FIELD(arg0, u16 **, 0xD4)[M2C_FIELD(arg0, u16 *, 0xFA)] = 0;
