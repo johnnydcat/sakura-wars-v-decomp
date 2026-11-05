@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s32 lbl_805700FC, lbl_805700F8, lbl_805700F4, lbl_805700F0;
 extern const s32 lbl_803D1C64[25];
 extern u8 lbl_804552C4[12];
 s32 fn_80304440(void *);
@@ -8811,17 +8812,17 @@ void fn_8024815C(void *arg0) {
             }
         }
         if (cur == -1) {
-            if (target != 0) {
+            if (target == 0) {
+                delta = 0;
+            } else {
                 cur = 0;
                 M2C_FIELD(arg0, s32 *, 4) = 0;
-            } else {
-                delta = 0;
             }
         }
         if (cur != -1) {
-            delta = target - cur;
-            if (delta <= 0) {
-                delta += 0x1000;
+            delta = 0x1000 - (cur - target);
+            if (target > cur) {
+                delta = target - cur;
             }
         }
         delta = delta / 0x800 * 0x800;
@@ -16088,9 +16089,9 @@ s32 fn_80278554(void *arg0, s32 arg1) {
     void fn_802802F8(void *, s32 *, s32 *);
     s32 fn_80286470(s32, s32, s32, s32);
     s32 var_r30;
-    void *sub;
-    void *temp_r31;
     s32 temp_r29;
+    void *temp_r31;
+    void *sub;
     s32 sp14;
     s32 sp10;
     s32 spC;
@@ -21230,17 +21231,17 @@ void fn_80287FF4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
 extern const u8 lbl_803D253C[];
 s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
 s32 fn_8021C284(const void *, const void *, ...);
-s32 out1, in1[2], out2, in2[2], stride, a, b, c;
+s32 out1[1], in1[2], out2[1], in2[2], stride, a, b, c;
 s32 p, q;
-const u8 *key = lbl_803D253C + 0x15;
 const u8 *sep = lbl_803D253C + 6;
+const u8 *key = lbl_803D253C + 0x15;
 if (M2C_FIELD(arg0,s32*,0x28)!=1 || M2C_FIELD(arg0,s32*,0x2C)==0) p=0;
-else { in1[0]=M2C_FIELD(arg0,s32*,0x2C); in1[1]=M2C_FIELD(arg0,s32*,0x30); fn_80244A28(in1,key,sep,&out1); p=out1; }
+else { in1[0]=M2C_FIELD(arg0,s32*,0x2C); in1[1]=M2C_FIELD(arg0,s32*,0x30); fn_80244A28(in1,key,sep,out1); p=out1[0]; }
 if (!p) { *arg2=0; *arg3=0x7fffffff; return; }
 fn_8021C284((void*)p,lbl_803D253C+0x1d,&stride);
-key=lbl_803D253C+0x21; sep=lbl_803D253C+6;
+sep=lbl_803D253C+6; key=lbl_803D253C+0x21;
 if (M2C_FIELD(arg0,s32*,0x28)!=1 || M2C_FIELD(arg0,s32*,0x2C)==0) q=0;
-else { in2[0]=M2C_FIELD(arg0,s32*,0x2C); in2[1]=M2C_FIELD(arg0,s32*,0x30); fn_80244A28(in2,key,sep,&out2); q=out2; }
+else { in2[0]=M2C_FIELD(arg0,s32*,0x2C); in2[1]=M2C_FIELD(arg0,s32*,0x30); fn_80244A28(in2,key,sep,out2); q=out2[0]; }
 if (!q) { *arg2=0x7fffffff; return; }
 fn_8021C284((void*)(q+stride*arg1),lbl_803D253C+0x29,&a,&b,&c);
 *arg2=b; *arg3=c;
