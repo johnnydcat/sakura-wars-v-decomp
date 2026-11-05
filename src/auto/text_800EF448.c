@@ -15259,7 +15259,7 @@ UnkVec4_1045 copy;
 s32 angles[4];
 UnkVec4_1045 delta;
 void *p;
-if(M2C_FIELD(arg0,s32*,0x100)>=0) ActorVt_v44(M2C_FIELD(arg0,void**,0x48),M2C_FIELD(arg0,s32*,0x100),M2C_FIELD(arg0,s32*,0x108));
+if(M2C_FIELD(arg0,s32*,0x100)>=0) ActorVt_ApplyEffect(arg0);
 if(M2C_FIELD(arg0,s32*,0xF4)) {
 fn_803A1240(&delta,(u8*)arg0+0xE0,(u8*)arg0+0xD0);
 copy=delta;
