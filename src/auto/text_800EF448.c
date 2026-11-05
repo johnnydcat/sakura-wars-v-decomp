@@ -24003,7 +24003,7 @@ extern "C" void fn_8013BC80(void *arg0) {
     }
 }
 
-void fn_8013BD84(void *arg0) {
+extern "C" void fn_8013BD84(void *arg0) {
     M2C_UNK fn_803ABC68(void *);
     s32 fn_801A18C8(s32);
     M2C_UNK fn_801A1880(s32);
