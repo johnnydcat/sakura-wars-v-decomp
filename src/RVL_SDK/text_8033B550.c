@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct ExpBlock { u16 signature, flags; u32 size; struct ExpBlock *prev, *next; } ExpBlock;
 typedef union ExpBlockFlags { u16 value; struct { u16 direction:1; u16 padding:7; u16 group:8; } bits; } ExpBlockFlags;
 extern void *BootInfo_805706F0;
 static M2C_UNK Control_804EF140[100];
@@ -719,7 +720,7 @@ void fn_8033B670(s32 arg0, s32 context) {
     extern s32 hid_8056F814;
     typedef struct { u32 base; u32 len; } IOVec;
     typedef struct {
-        s32 cmd; s32 result; s32 type; u32 a0; u32 a1; u32 a2; u32 a3; u32 a4;
+        s32 cmd; s32 result; s32 type; u32 a0; u32 a1; u32 a2; IOVec *a3; u32 a4;
         s32 (*cb)(s32, void *); void *cbArg; u32 relaunch; u32 queue;
     } IPCReq;
     IPCReq *req;
@@ -735,30 +736,26 @@ void fn_8033B670(s32 arg0, s32 context) {
     DCInvalidateRange(req, 0x20);
     switch (req->type) {
     case 3:
-        if (req->a0) req->a0 = req->a0 + 0x80000000; else req->a0 = 0;
+        req->a0 = req->a0 ? req->a0 + 0x80000000 : 0;
         if ((s32)req->result > 0) DCInvalidateRange((void *)req->a0, req->result);
         break;
     case 6:
-        if (req->a3) req->a3 = req->a3 + 0x80000000; else req->a3 = 0;
+        req->a3 = req->a3 ? (IOVec *)((u32)req->a3 + 0x80000000) : 0;
         DCInvalidateRange((void *)req->a1, req->a2);
-        DCInvalidateRange((void *)req->a3, req->a4);
+        DCInvalidateRange(req->a3, req->a4);
         break;
-    case 7: {
-        IOVec *v;
-        if (req->a3) req->a3 = req->a3 + 0x80000000; else req->a3 = 0;
-        DCInvalidateRange((void *)req->a3, (req->a1 + req->a2) * 8);
+    case 7:
+        req->a3 = req->a3 ? (IOVec *)((u32)req->a3 + 0x80000000) : 0;
+        DCInvalidateRange(req->a3, (req->a1 + req->a2) * 8);
         for (i = 0; i < req->a1 + req->a2; i++) {
-            v = (IOVec *)req->a3;
-            if (v[i].base) v[i].base = v[i].base + 0x80000000; else v[i].base = 0;
-            v = (IOVec *)req->a3;
-            DCInvalidateRange((void *)v[i].base, v[i].len);
+            req->a3[i].base = req->a3[i].base ? req->a3[i].base + 0x80000000 : 0;
+            DCInvalidateRange((void *)req->a3[i].base, req->a3[i].len);
         }
         if (lbl_80570638 && lbl_80570640 == (u32)req) {
             lbl_80570638 = 0;
             if (__mailboxAck_8056F810 < 1) __mailboxAck_8056F810++;
         }
         break;
-    }
     }
     if (req->cb) {
         OSClearContext(ctx);
@@ -4275,8 +4272,10 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
+void *blocks=(u8*)arg1+0xAC;
+void *files=(u8*)arg1+0xB0;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+arg0=fn_8030FE40((void*)path,blocks,files,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -4554,9 +4553,9 @@ u64 __OSGetSystemTime(void);
 void PPCMtdec(u32);
 extern OSAlarmQueue AlarmQueue_80570700;
 
-s64 now;
+register s64 now;
 AlarmLink *next;
-AlarmLink *alarm=arg;
+register AlarmLink *alarm=arg;
 
 if(M2C_FIELD(alarm,s64 *,0x18)>0) {
 now=__OSGetSystemTime();
