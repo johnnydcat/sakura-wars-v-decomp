@@ -1,5 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 extern s32 lbl_80570580, lbl_80570584, lbl_8057058C;
 extern const s32 lbl_805753E8;
 typedef struct GXFifoInfo { u32 base, end, size, high, low, read, write, count, flags; } GXFifoInfo;
@@ -3130,11 +3131,11 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *,...);
 s32 fn_8033CA70(s32,s32,s32,s32,void *,M2C_UNK *,void *);
+u8 *base=(u8*)lbl_804E6160;
 char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
 DVDAsyncRequest *entry;
 u32 *vec;
-u8 *base;
 s32 offset,index,result;
 s32 active;
 if(arg5 && (arg5&31)) return 0;
@@ -3146,19 +3147,18 @@ index=lbl_80570560;
 active=1;
 lbl_80570558=active;
 offset=index<<5;
-base=(u8*)lbl_804E6160;
 entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
-*(s32*)((u8*)lbl_804E6160+offset)=arg6;
+*(s32*)(base+offset)=arg6;
 entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
-block=&lbl_804E6160[index];
+block=(DVDAsyncRequest*)(base+(index<<5));
 lbl_8057055C++;
 if(lbl_8057055C>=4) lbl_8057055C=0;
 lbl_80570574[lbl_8057055C<<5]=0x94;
-vec=(u32*)((u8*)lbl_804E6160+0xC0);
+vec=(u32*)(base+0xC0);
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
 vec[1]=0x20;
 vec[0]=(u32)(lbl_80570574+(lbl_8057055C<<5));
@@ -3168,7 +3168,8 @@ vec[4]=arg3;
 vec[5]=arg2;
 vec[6]=arg5;
 if(arg5==0) vec[7]=0; else vec[7]=arg4;
-vec[8]=(u32)((u8*)lbl_804E6160+0x120);
+vec=(u32*)(base+0xC0);
+vec[8]=(u32)(base+0x120);
 vec[9]=0x20;
 result=fn_8033CA70(lbl_8056F780,0x94,4,1,vec,(M2C_UNK*)fn_8030A350,block);
 if(result) {OSReport(messages+0x3D0,result);block->busy=0;return 0;}
@@ -7488,10 +7489,10 @@ void fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s
  }else w[0]=__rlwimi(w[0],4,5,24,26);
  fmt=format&15;
  w[2]=__rlwimi(w[2],width-1,0,22,31);
- w[2]=__rlwimi(w[2],height-1,10,12,21);
+ w[2]=__rlwimi(w[2],(u32)height-1U,10,12,21);
  w[2]=__rlwimi(w[2],fmt,20,8,11);
  w[5]=format;
- w[3]=__rlwimi(w[3],(u32)image,27,8,31);
+ w[3]=__rlwimi(w[3],(u32)image>>5,0,8,31);
 
  switch(fmt){
  case 0:case 8:M2C_FIELD(w,u8*,30)=1;x=3;y=3;break;
