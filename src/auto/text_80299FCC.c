@@ -127,6 +127,21 @@ static inline s32 GetPriority(void *obj) {
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
 }
 
+static inline void *FindLowestPriority(void *arg0) {
+ u8 *node;
+ s32 best;
+ u8 *result;
+ node=M2C_FIELD(arg0,u8**,4);
+ best=128;
+ result=NULL;
+ while(node!=(u8*)arg0+4) {
+  u8 *candidate=node-0x108;
+  s32 priority=GetPriority(candidate);
+  if(best>priority) {result=candidate;best=priority;}
+  node=*(u8**)node;
+ }
+ return result;
+}
 static inline void *initListNode(void *node) {
     s32 *p = (s32 *) node;
 
