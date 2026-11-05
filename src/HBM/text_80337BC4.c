@@ -1,5 +1,6 @@
 /* Functions from 0x80337BC4 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
 #include "common.h"
+typedef struct { f32 fine[100]; f32 octave[12]; f32 semitone[12]; f32 negative[128]; } PitchTables;
 #include "stdarg.h"
 extern const u8 lbl_803D8570[40];
 typedef struct EnvelopeState { u8 pad0[8]; u8 *owner; u8 channel, voice; u8 padE[0x22]; u32 state; s32 value, position, step, decay, sustain, release; } EnvelopeState;
@@ -826,9 +827,9 @@ void fn_803399E0(void *arg0) {
 void fn_80339CF0(void *arg0,u8 *arg1) {
 void fn_8033AB50(void*); void fn_80339AC0(void*,s32,s32,s32);
 extern s32 lbl_80426328[];
-u8 status=arg1[0]; u8 key=arg1[1];
-u8 type=status>>4; u8 channel=status&15;
+s32 type; s32 channel; u8 status; u8 key;
 u8 value; void *p;
+status=arg1[0]; key=arg1[1]; type=status>>4; channel=status&15;
 switch((u8)type) {
 case 8:
 p=(u8*)arg0+((u8)channel<<9);
@@ -923,6 +924,28 @@ void fn_8033A300(SeqTrack *arg0) {
     ((void (*)(void *, s32)) fn_80338920)(arg0->unk4, fn_8033A2D0(arg0));
     fn_803388A0(arg0->unk4, arg0->unk8->unkEC[arg0->unkC]);
 }
+
+#pragma push
+#pragma dont_inline on
+f32 fn_8033A3A0(void *arg0) {
+extern const f32 lbl_803D8558[];
+extern f32 lbl_804266B8[252];
+s32 value;
+s32 whole;
+s32 fraction;
+value=M2C_FIELD(arg0,s32 *,0x28)/65536;
+if(value>0) {
+return lbl_804266B8[value%100]*(lbl_804266B8[100+value/1200]*lbl_804266B8[112+(value%1200)/100]);
+}
+if(value<0) {
+whole=value/100;
+fraction=value%100;
+if(fraction!=0) { fraction+=100; whole--; }
+return lbl_804266B8[124-whole]*lbl_804266B8[fraction];
+}
+return lbl_803D8558[0];
+}
+#pragma pop
 
 #pragma push
 #pragma sdata2_threshold 0
@@ -1256,7 +1279,49 @@ void fn_8033B340(ModNode *arg0) {
     OSRestoreInterrupts(level);
     fn_803398D0(arg0->unk14);
 }
-#pragma pop
+
+#pragma dont_inline on
+void fn_8033B3E0(void *arg0,s32 arg1) {
+s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK); void fn_80339980(void *,u8 *);
+u8 message[3]; s32 irq; s32 channel; s32 value; void *track; u16 count; u8 byte; u8 *p; s32 i;
+switch(arg1) { case 1: case 2:
+if(M2C_FIELD(arg0,s32 *,4)==0) {
+irq=OSDisableInterrupts();
+track=(char *)arg0+0x241C; i=0;
+while(i<(count=M2C_FIELD(arg0,u16 *,8))) {
+p=M2C_FIELD(track,u8 **,4); M2C_FIELD(track,u8 **,12)=p;
+M2C_FIELD(track,s32 *,0x1C)=M2C_FIELD(track,s32 *,0x18);
+byte=*p; value=byte&0x7F;
+while(byte&0x80) {
+p=M2C_FIELD(track,u8 **,12)+1;
+M2C_FIELD(track,u8 **,12)=p;
+byte=*p;
+value=(value<<7)+(byte&0x7F);
+}
+M2C_FIELD(track,u8 **,12)++;
+M2C_FIELD(track,s32 *,0x20)=value<<16;
+M2C_FIELD(track,s32 *,0x24)=1;
+track=(char *)track+0x28; i++;
+}
+M2C_FIELD(arg0,s32 *,12)=count;
+OSRestoreInterrupts(irq);
+}
+M2C_FIELD(arg0,s32 *,0x10)=0;
+break;
+case 0: case 3:
+channel=0;
+do {
+irq=OSDisableInterrupts();
+message[0]=channel|0xB0; message[1]=0x7B; message[2]=0;
+fn_80339980((char *)arg0+0x14,message);
+OSRestoreInterrupts(irq);
+channel++;
+} while(channel<16);
+break;
+}
+M2C_FIELD(arg0,s32 *,4)=arg1;
+}
+#pragma dont_inline reset
 s32 fn_8033B530(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4);
 }
