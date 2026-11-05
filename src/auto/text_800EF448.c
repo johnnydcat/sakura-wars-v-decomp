@@ -110,6 +110,10 @@ struct UnkSelectionOwner {
     u8 pad[0x14];
     UnkSelection selection;
 };
+extern "C" static inline void SelectionChange(void *obj, s32 oldValue, s32 newValue) {
+    ((UnkSelectionOwner *)obj)->selection.v06(oldValue);
+    ((UnkSelectionOwner *)obj)->selection.v03(newValue, 1);
+}
 struct DelObj {
     u8 pad[4];
     virtual ~DelObj();
@@ -3016,17 +3020,25 @@ void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
     u32 i;
-    s32 base;
+    u32 n;
+    void **list;
 
     fn_8018CEA4(arg0);
-    if (!(M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) && M2C_FIELD(arg0, s32 *, 0x88) == 1 &&
-        M2C_FIELD(arg0, f32 *, 0x64) > lbl_8057241C) {
-        base = lbl_8056FFBC;
-        for (i = 0; i < M2C_FIELD(base, u32 *, 0xBB0); i++) {
-            M2C_FIELD(((void **)(base + 0xBB4))[i], u32 *, 0xB0) |= 1;
-        }
-        M2C_FIELD(arg0, s32 *, 0x88)++;
+    if (M2C_FIELD(arg0, u32 *, 0x4) & 0x40000000) {
+        return;
     }
+    if (M2C_FIELD(arg0, s32 *, 0x88) != 1) {
+        return;
+    }
+    if (M2C_FIELD(arg0, f32 *, 0x64) <= lbl_8057241C) {
+        return;
+    }
+    n = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+    list = (void **)(lbl_8056FFBC + 0xBB4);
+    for (i = 0; i < n; i++) {
+        M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
+    }
+    M2C_FIELD(arg0, s32 *, 0x88)++;
 }
 
 void fn_800F5E58(void *arg0) {
@@ -4000,6 +4012,23 @@ void fn_800F8CA8(void *arg0) {
 
     fn_800F832C(M2C_FIELD(arg0, s32 *, 0x4C));
     fn_8018CC3C(arg0);
+}
+
+void fn_800F8CE0(void *arg0) {
+    extern s32 lbl_8056FFBC;
+    void **p;
+    u32 count;
+    u32 i;
+    fn_8018CEA4(arg0);
+    if (!(M2C_FIELD(arg0,u32*,4)&0x40000000) && M2C_FIELD(arg0,s32*,0x88)==1) {
+        if (!(M2C_FIELD(arg0,f32*,0x64)<=M2C_FIELD(arg0,f32*,0x90))) {
+            i=0;
+            count=M2C_FIELD((void*)lbl_8056FFBC,u32*,0xBB0);
+            p=(void**)((u8*)lbl_8056FFBC+0xBB4);
+            for(;i<count;i++) M2C_FIELD(p[i],u32*,0xB0)|=1;
+            M2C_FIELD(arg0,s32*,0x88)++;
+        }
+    }
 }
 
 #pragma push
@@ -9264,8 +9293,8 @@ extern const f32 lbl_805726D0;
 extern s32 lbl_8056FFBC;
 void *obj; BOOL inactive;
 fn_801474CC((void*)arg0,(s32)arg1,10,arg2);
-M2C_FIELD(arg0,void**,0x10)=lbl_803FB560;
-M2C_FIELD(arg0,void**,0x14)=lbl_803FB560+12;
+M2C_FIELD(arg0,u8**,0x10)=lbl_803FB560;
+M2C_FIELD(arg0,u8**,0x14)=lbl_803FB560+12;
 M2C_FIELD(arg0,u32*,0)=0x4C544B42;
 M2C_FIELD(arg0,s32*,0x34)=0;
 M2C_FIELD(arg0,f32*,0x38)=lbl_805726D0;
@@ -10939,7 +10968,7 @@ M2C_FIELD(arg0,s32 *,0x34)++;
 case 1:
 if(lbl_805727A0<=M2C_FIELD(arg0,f32 *,0x38)){
 if(!lbl_8056FF40 || !fn_80188764()) flag=0;
-else flag=(M2C_FIELD(lbl_8056FF40,u32 *,0x84)&0x200020)!=0;
+else flag=(M2C_FIELD(lbl_8056FF40,s32 *,0x84)&0x200020)!=0;
 if(flag){
 fn_8010EA5C(arg0);
 M2C_FIELD(arg0,s32 *,0x34)++;
@@ -10956,7 +10985,6 @@ if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0E
 else dt=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
 M2C_FIELD(arg0,f32 *,0x38)+=dt;
 }
-
 void fn_8010EA5C(void *arg0) {
     M2C_UNK fn_8010C708(void *);
 
@@ -15925,13 +15953,13 @@ extern "C" void fn_8012248C(void *arg0) {
  extern const f32 lbl_8057299C,lbl_80572998,lbl_805729D4,lbl_80572990,lbl_805729F0,lbl_80572994;
  f32 x;
  void *owner;
- void *obj;
  s32 b,a;
+ void *obj;
  if(lbl_8056FF88) owner=M2C_FIELD(lbl_8056FF88,void**,0x88); else owner=0;
  obj=M2C_FIELD(lbl_8056FFBC,void**,0xBB4);
  for(x=lbl_8057299C;x<=lbl_80572990;x+=lbl_8057299C) {
- a=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90);
  b=M2C_FIELD(obj,s32*,0x90);
+ a=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90);
  fn_801AF724(owner,a,b,0,1,lbl_80572998*x+lbl_805729D4+fn_8039E128(lbl_805729F0),lbl_80572994,lbl_80572994);
  }
  M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(0x19, 1, -1);
@@ -24957,7 +24985,7 @@ s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  void *map; void *cell; s32 n;
  if(++lbl_8056FF20==0) lbl_8056FF20++;
  map=M2C_FIELD(arg0,void **,0x34);
- xmax=arg1+arg3; xmin=arg1-arg3;
+ xmin=arg1-arg3; xmax=arg1+arg3;
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
