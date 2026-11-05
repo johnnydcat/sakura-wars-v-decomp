@@ -8797,10 +8797,10 @@ s32 fn_80101B00(void) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572594, lbl_80572598, lbl_8057259C;
-    void *actor;
     f32 ratio;
     f32 denom;
     s16 t;
+    void *actor;
 
     if (M2C_FIELD(lbl_8056FF68, s32 *, 0) == 0) {
         actor = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x3F0, 0);
@@ -8810,7 +8810,8 @@ s32 fn_80101B00(void) {
     } else {
         actor = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x3F5, 0);
         if (actor != NULL) {
-            if (M2C_FIELD(actor, s16 *, 0x6C) > 0) {
+            if (M2C_FIELD(actor, s16 *, 0x6C) <= 0) {
+            } else {
                 t = M2C_FIELD(actor, s16 *, 0x6E);
                 denom = fn_80381560(M2C_FIELD(actor, s16 *, 0x6C));
                 ratio = fn_80381560(t) / denom;
@@ -8832,7 +8833,9 @@ s32 fn_80101B00(void) {
         actor = fn_80101978((void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x3E9, 0), actor);
         actor = fn_80101978((void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x3EC, 0), actor);
     }
-    if (M2C_FIELD(actor, s16 *, 0x6C) > 0) {
+    if (M2C_FIELD(actor, s16 *, 0x6C) <= 0) {
+        ratio = lbl_80572594;
+    } else {
         t = M2C_FIELD(actor, s16 *, 0x6E);
         denom = fn_80381560(M2C_FIELD(actor, s16 *, 0x6C));
         ratio = fn_80381560(t) / denom;
@@ -8842,8 +8845,6 @@ s32 fn_80101B00(void) {
         if (ratio < lbl_80572594) {
             ratio = lbl_80572594;
         }
-    } else {
-        ratio = lbl_80572594;
     }
     if (ratio > lbl_8057259C) {
         actor = NULL;
@@ -9480,12 +9481,12 @@ s32 fn_80103810(s32 self, s32 arg1, s32 arg2) {
     Blob24 cur;
     Blob24 tmp;
     s32 work[25];
-    s32 i;
-    s32 count;
-    void **list;
-    void *obj;
-    void *var;
     void *owner;
+    void *obj;
+    void **list;
+    s32 count;
+    s32 i;
+    void *var;
     s32 mode;
 
     owner = (void *) arg1;
@@ -11612,6 +11613,7 @@ void fn_801072B8(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_80107370(void *p, s32 arg1) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     s32 fn_801C113C(void *);
