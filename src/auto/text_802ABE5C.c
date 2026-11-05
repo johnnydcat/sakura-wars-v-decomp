@@ -1738,9 +1738,9 @@ s32 fn_80295310(s32, s32, s32);
 s32 fn_802AFEB0(s32 *, s32 *, s32);
 s32 fn_802AFCE0(void **arg0, void *arg1, s32 arg2) {
  s32 mode;
- s32 i;
- s32 *entries;
  u8 *out;
+ s32 *entries;
+ s32 i;
  u8 *base;
  switch (*(u8 *)*arg0) {
  case 2: mode=3; break;
@@ -1757,17 +1757,17 @@ s32 fn_802AFCE0(void **arg0, void *arg1, s32 arg2) {
  out=(u8*)arg1+24;
  i=0;
  base=*arg0;
- entries=(s32*)(M2C_FIELD(base,s32*,16)+base);
- for (;i<M2C_FIELD(*arg0,u8*,2);i++,entries++,out+=0x34) {
+ entries=(s32*)(M2C_FIELD(base,s32*,16)+(u32)base);
+ for (;i<M2C_FIELD(*arg0,u8*,2);out+=0x34,entries++,i++) {
  if(i<2) {
- u8 *entry=*entries+(u8*)*arg0;
+ u8 *entry=(u8*)(*entries+(u32)*arg0);
  s32 offset=M2C_FIELD(entry,s32*,4);
  if(offset) {
- u8 *src=offset+(u8*)*arg0;
- M2C_FIELD(out,u64*,4)=M2C_FIELD(src,u64*,0);
-M2C_FIELD(out,u64*,12)=M2C_FIELD(src,u64*,8);
-M2C_FIELD(out,u64*,20)=M2C_FIELD(src,u64*,16);
-M2C_FIELD(out,u64*,28)=M2C_FIELD(src,u64*,24);
+ u8 *src=(u8*)(offset+(u32)*arg0);
+ M2C_FIELD(out,ArchivePair*,4)=M2C_FIELD(src,ArchivePair*,0);
+M2C_FIELD(out,ArchivePair*,12)=M2C_FIELD(src,ArchivePair*,8);
+M2C_FIELD(out,ArchivePair*,20)=M2C_FIELD(src,ArchivePair*,16);
+M2C_FIELD(out,ArchivePair*,28)=M2C_FIELD(src,ArchivePair*,24);
 M2C_FIELD(out,u16*,36)=M2C_FIELD(src,u16*,32);
 M2C_FIELD(out,u16*,38)=M2C_FIELD(src,u16*,34);
 M2C_FIELD(out,u16*,40)=M2C_FIELD(src,u16*,36);
