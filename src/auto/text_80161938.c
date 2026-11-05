@@ -4695,9 +4695,9 @@ void fn_80176E9C(void *arg0) {
     Ref *obj;
     Ref *p;
     s32 count;
-    s32 index,id;
+    s32 temp_r0,id;
     void *entry;
-    s32 temp_r0;
+    s32 index;
 
     if (lbl_8056FF88 != NULL) {
         obj = (Ref *) M2C_FIELD(lbl_8056FF88, void **, 0x98);
