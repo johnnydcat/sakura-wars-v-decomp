@@ -51,21 +51,21 @@ static inline BOOL isAbsolutePath(const char *path) {
     }
     return FALSE;
 }
-static inline char *VFileSys_fullPath(VFileSys *fs, char *buf, char *path) {
+static inline s32 VFileSys_openPathChecked(VFileSys *fs, s32 arg2, s32 arg3, char *buf, char *path, s32 b, s32 c) {
     s32 len1;
     s32 len2;
 
-    if (*path == '/') {
-        return path;
+    if (*path != '/') {
+        len1 = strlen(path);
+        len2 = strlen(fs->root);
+        if ((u32) (len1 + len2) >= 0x100) {
+            return 0;
+        }
+        fn_8021C474(buf, fs->root, len2 + 1);
+        fn_8021C4E4(buf, path, len1 + 1);
+        path = buf;
     }
-    len1 = strlen(path);
-    len2 = strlen(fs->root);
-    if ((u32) (len1 + len2) >= 0x100) {
-        return 0;
-    }
-    fn_8021C474(buf, fs->root, len2 + 1);
-    fn_8021C4E4(buf, path, len1 + 1);
-    return buf;
+    return fs->openPath(arg2, arg3, path, b, c);
 }
 #pragma cplusplus off
 
@@ -1061,6 +1061,7 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     s32 key;
     s32 offset;
     s32 len;
+    s32 bit;
     s32 *table;
 
     if (arg1 == 0) {
@@ -1073,7 +1074,8 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     node = (void *) (arg1 + index * 0x14 + 8);
     len = strlen(arg2);
     while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
-        if ((s32) (M2C_FIELD(node, u16 *, 2) >> 3) < len && ((1 << (7 - (M2C_FIELD(node, u16 *, 2) & 7))) & ((s8 *) arg2)[M2C_FIELD(node, u16 *, 2) >> 3])) {
+        bit = M2C_FIELD(node, u16 *, 2);
+        if ((bit >> 3) < len && ((1 << (7 - (bit & 7))) & ((s8 *) arg2)[bit >> 3])) {
             index = M2C_FIELD(node, s32 *, 8);
         } else {
             index = M2C_FIELD(node, s32 *, 4);
@@ -1423,7 +1425,7 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     var_r29 = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = var_r30;
     M2C_FIELD(arg0, s32 *, 0x3C) = count;
-    for (var_r29 = 0; var_r29 < count; var_r29++) {
+    while (var_r29 < count) {
         var_r28 = var_r30;
         if (var_r30 != 0) {
             var_r28 = (s32) fn_802A6DE0((void *) var_r30);
@@ -1441,6 +1443,7 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
                 fn_802A7530((void *) var_r28, sp8[0]);
             }
         }
+        var_r29++;
         var_r30 += 0x64;
     }
     return 1;
