@@ -10175,6 +10175,32 @@ s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
  if (M2C_FIELD(arg0, s32 *, 0xD00) == 9) ret = -1;
  return ret;
 }
+
+s32 fn_8025975C(void *arg0, s32 arg1, void **arg2) {
+s32 fn_80259608(s32);
+s32 pair[2];
+s32 status;
+s32 result;
+s32 active=M2C_FIELD(arg0,s32*,0xB14);
+if(M2C_FIELD(arg0,s32*,0xD24)) {
+M2C_FIELD(arg0,s32*,0xD24)=0;
+M2C_FIELD(arg0,s32*,0xD28)++;
+M2C_FIELD(arg0,s32*,0xBE8)++;
+if(!active) return -2;
+M2C_FIELD(arg0,s32*,0xBEC)++;
+}
+result=-3;
+if(!active) result=-2;
+do {
+status=fn_80259608((s32)arg2);
+if(!status) break;
+if(status&arg1) {result=0;break;}
+M2C_FIELD(*arg2,void (**)(void **,s32,s32,s32*),0x18)(arg2,1,4,pair);
+M2C_FIELD(*arg2,void (**)(void **,s32,s32*),0x20)(arg2,0,pair);
+} while(pair[1]==4);
+return result;
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_80259860(s32 arg0, s32 arg1, s32 arg2) {
