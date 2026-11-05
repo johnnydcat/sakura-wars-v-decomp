@@ -7993,7 +7993,7 @@ s32 fn_803A0718(void *arg0) {
 }
 
 void fn_803A0730(s32 arg0) {
-    M2C_UNK fn_803A091C(s32, s32);
+    void fn_803A091C(s32, s32);
     void fn_803A0AD0();
     fn_803A0AD0();
     fn_803A091C(arg0, arg0);
