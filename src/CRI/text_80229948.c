@@ -1,5 +1,12 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct {
+    float a[256], b[256], c[256];
+    float m[18];
+    float *outA, *outB, *outC;
+    int unkC54;
+} CriColorTables;
+
 static inline u8 *CriFindFrameSlot(void *obj, void *frame) {
  s32 i, n=M2C_FIELD(obj,s32*,0x27EC); u8 *entry=(u8*)obj+0x27F8;
  for(i=0;i<n;i++,entry+=0x110) { if(entry==frame) return (u8*)obj+i*0x88+0x1758; }
