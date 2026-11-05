@@ -1047,7 +1047,7 @@ void fn_80306230(u32 intType) {
         } else {
             cancelled = 0;
         }
-        if (!cancelled) {
+        if (cancelled == 0) {
             M2C_FIELD(lbl_80570530, s32 *, 0xC) = 1;
             fn_80307570((void *)lbl_80570530);
         }
@@ -2280,14 +2280,15 @@ s32 fn_8030A4D0(void) {
 
 s32 fn_8030B2B0(s32 arg0) {
 extern char lbl_804210D0[];
-extern u8 lbl_804E6160[128];
+extern DVDAsyncRequest lbl_804E6160[4];
 extern s32 lbl_8056F780, lbl_8057055C, lbl_80570560;
 extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 s32 index, offset, result;
-u8 *entry, *block;
+DVDAsyncRequest *entry, *block;
+char *messages=lbl_804210D0;
 index=lbl_8057055C+1;
 lbl_8057055C=index;
 if(index>=4) { index=0; lbl_8057055C=0; }
@@ -2295,26 +2296,26 @@ lbl_80570574[index<<5]=0x8C;
 index=lbl_80570560;
 lbl_80570558=1;
 offset=index<<5;
-entry=lbl_804E6160+offset;
-if((u32)(entry[8]!=0)==1) {
-OSReport(lbl_804210D0+0x240);
-OSReport(lbl_804210D0+0x278);
+entry=&lbl_804E6160[index];
+if((u32)(entry->busy!=0)==1) {
+OSReport(messages+0x240);
+OSReport(messages+0x278);
 while(1) {}
 }
-if(M2C_FIELD(entry,u32*,0xC)!=0xFEEBDAED) {
-OSReport(lbl_804210D0+0x2A8);
+if(entry->magic!=0xFEEBDAED) {
+OSReport(messages+0x2A8);
 while(1) {}
 }
-M2C_FIELD(lbl_804E6160+offset,s32*,0)=arg0;
-M2C_FIELD(entry,s32*,4)=1;
-entry[8]=1;
+lbl_804E6160[index].callback=arg0;
+entry->active=1;
+entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
-block=lbl_804E6160+(index<<5);
+block=&lbl_804E6160[index];
 result=IOS_IoctlAsync(lbl_8056F780,0x8C,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,0,0,(M2C_UNK*)fn_8030A350,block);
 if(result!=0) {
-OSReport(lbl_804210D0+0x668,result);
-block[8]=0;
+OSReport(messages+0x668,result);
+block->busy=0;
 return 0;
 }
 return 1;
@@ -2322,6 +2323,7 @@ return 1;
 
 #pragma push
 #pragma scheduling off
+#pragma opt_propagation off
 s32 EXISelect(s32 chan, s32 dev, s32 freq) {
     extern u8 Ecb_804E6320[];
     s32 OSDisableInterrupts();
@@ -2330,6 +2332,8 @@ s32 EXISelect(s32 chan, s32 dev, s32 freq) {
     void __OSMaskInterrupts(u32);
     u8 *exi;
     u8 *regs;
+    u32 offset;
+    u32 base;
     s32 level;
 
     exi = Ecb_804E6320 + (chan << 6);
@@ -2343,7 +2347,9 @@ s32 EXISelect(s32 chan, s32 dev, s32 freq) {
         return 0;
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) |= 4;
-    regs = (u8 *)((u32)(chan * 0x14) + 0xCD000000U);
+    offset = chan * 0x14;
+    base = 0xCD000000;
+    regs = (u8 *)(base + offset);
     M2C_FIELD(regs, volatile u32 *, 0x6800) =
         (M2C_FIELD(regs, volatile u32 *, 0x6800) & 0x405) | (freq << 4) | ((1 << dev) << 7);
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
@@ -3707,9 +3713,9 @@ extern u32 lbl_805705F8;
 extern u32 lbl_805705EC;
 extern s32 lbl_805705F4;
 u8 localContext[0x2C8];
-u32 *gx=(u32 *)__GXData;
+void *gx=*(void *const *)&__GXData;
 u32 value;
-gx[3]=*(u16 *)__cpReg;
+M2C_FIELD(gx,u32 *,0xC)=M2C_FIELD(__cpReg,u16 *,0);
 if(((M2C_FIELD(gx,u32 *,8)>>3)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>1)&1)) {
 fn_803540A0(lbl_805705FC);
 lbl_805705F8=0;
@@ -4123,10 +4129,10 @@ s64 start;
 if(M2C_FIELD(__GXData,u8*,0x5FA) && fn_80312050()){
 {
 u32 lo,hi,prev;
-volatile u16 *mem;
-mem=__memReg;
-hi=mem[0x27];
-do{prev=hi;lo=mem[0x28];hi=mem[0x27];}while(hi!=prev);
+u32 mem;
+mem=(u32)__memReg;
+hi=*(volatile u16*)(mem+0x4E);
+do{prev=hi;lo=*(volatile u16*)(mem+0x50);hi=*(volatile u16*)(mem+0x4E);}while(hi!=prev);
 last=((u32)hi<<16)|lo;
 }
 do{
@@ -4134,10 +4140,10 @@ start=OSGetTime();
 while((s64)OSGetTime()-start<=8){}
 {
 u32 lo,hi,prev;
-volatile u16 *mem;
-mem=__memReg;
-hi=mem[0x27];
-do{prev=hi;lo=mem[0x28];hi=mem[0x27];}while(hi!=prev);
+u32 mem;
+mem=(u32)__memReg;
+hi=*(volatile u16*)(mem+0x4E);
+do{prev=hi;lo=*(volatile u16*)(mem+0x50);hi=*(volatile u16*)(mem+0x4E);}while(hi!=prev);
 now=((u32)hi<<16)|lo;
 }
 check=last;
@@ -4455,6 +4461,7 @@ void fn_80313D50(void) {
 
 void fn_80313D80(RenderMode80313 *src, RenderMode80313 *dst, u16 x, u16 y) {
 u16 height, xfb;
+u32 xfbMode;
 u32 mode;
 u16 dx = x * 2, dy = y * 2;
 if(src != dst) {
@@ -4506,10 +4513,11 @@ w14 = ((u32*)src)[14];
 }
 height = src->efbHeight;
 xfb = src->xfbHeight;
-mode = src->tvMode & 3;
+xfbMode = src->xfbMode;
 dst->fbWidth = src->fbWidth - dx;
+mode = src->tvMode & 3;
 dst->efbHeight = height - ((u32)(dy * height) / xfb);
-if(src->xfbMode == 0 && mode == 0) dst->xfbHeight = xfb - dy / 2;
+if(xfbMode == 0 && mode == 0) dst->xfbHeight = xfb - dy / 2;
 else dst->xfbHeight = src->xfbHeight - dy;
 dst->viWidth = src->viWidth - dx;
 if(mode == 1) dst->viHeight = src->viHeight - dy * 2;
@@ -4569,8 +4577,8 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp10;
     s32 spC;
     s32 sp8;
-    s32 shift;
     s32 type;
+    s32 shift;
     u32 *reg;
     u32 v;
     void *gx;
@@ -5002,12 +5010,10 @@ M2C_UNK fn_80314AD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
 
 u32 fn_80314B80(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod) {
     u32 tileShiftX;
-    u32 tileShiftY;
     u32 tileSize;
-    u32 widthTiles;
-    u32 heightTiles;
     u32 bufferSize;
     u32 level;
+    u32 tileShiftY;
 
     switch (format) {
     case 0x0:
@@ -5061,9 +5067,8 @@ u32 fn_80314B80(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod) {
     if (mipmap == 1) {
         bufferSize = 0;
         for (level = 0; level < max_lod; level++) {
-            widthTiles = (width + (1 << tileShiftX) - 1) >> tileShiftX;
-            heightTiles = (height + (1 << tileShiftY) - 1) >> tileShiftY;
-            bufferSize += tileSize * widthTiles * heightTiles;
+            bufferSize += tileSize * ((width + (1 << tileShiftX) - 1) >> tileShiftX) *
+                          ((height + (1 << tileShiftY) - 1) >> tileShiftY);
             if (width == 1 && height == 1) {
                 break;
             }
@@ -5071,9 +5076,8 @@ u32 fn_80314B80(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod) {
             height = (height > 1) ? (height >> 1) : 1;
         }
     } else {
-        widthTiles = (width + (1 << tileShiftX) - 1) >> tileShiftX;
-        heightTiles = (height + (1 << tileShiftY) - 1) >> tileShiftY;
-        bufferSize = tileSize * widthTiles * heightTiles;
+        bufferSize = tileSize * ((width + (1 << tileShiftX) - 1) >> tileShiftX) *
+                     ((height + (1 << tileShiftY) - 1) >> tileShiftY);
     }
     return bufferSize;
 }
@@ -5443,7 +5447,7 @@ u32 j;
 p=data;
 orders=(u8*)data+0x150;
 for(j=0;j<count;j++,p+=4){
-u32 offset=(j*2)&~3;
+u32 offset=__rlwinm(j,1,0,29);
 map=M2C_FIELD(p,u32*,0x5A4)&~0x100;
 if(j&1)coord=(M2C_FIELD(orders,u32*,offset)>>15)&7;
 else coord=(M2C_FIELD(orders,u32*,offset)>>3)&7;
