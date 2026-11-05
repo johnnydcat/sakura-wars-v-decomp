@@ -1240,6 +1240,7 @@ void fn_8022CDB0(void) {
 
 #pragma push
 #pragma global_optimizer on
+#pragma global_optimizer reset
 void fn_8022CEE0(void) {
 void fn_80230878(void);
 void fn_80249860(void);
@@ -1546,6 +1547,29 @@ void fn_8022E0C8(void *arg0) {
         fn_802371E0();
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_8022E1F8(void *arg0) {
+ BufRange range;
+ void *p;
+ s32 i,size,half,whole;
+ size=M2C_FIELD(arg0,s32*,0xA8)*2;
+ for(i=0,p=arg0;i<M2C_FIELD(arg0,s8*,2);p=(u8*)p+4,i++){
+ ((void (*)(void*,s32,s32,BufRange*))M2C_FIELD(*(void**)M2C_FIELD(p,void**,0xC),void**,0x18))(M2C_FIELD(p,void**,0xC),0,0x7FFFFFFF,&range);
+ size=size<range.size?size:range.size;
+ ((void (*)(void*,s32,BufRange*))M2C_FIELD(*(void**)M2C_FIELD(p,void**,0xC),void**,0x1C))(M2C_FIELD(p,void**,0xC),0,&range);
+ }
+ half=size/2; whole=half*2;
+ if(whole>0){
+ for(i=0,p=arg0;i<M2C_FIELD(arg0,s8*,2);p=(u8*)p+4,i++){
+ ((void (*)(void*,s32,s32,BufRange*))M2C_FIELD(*(void**)M2C_FIELD(p,void**,0xC),void**,0x18))(M2C_FIELD(p,void**,0xC),0,whole,&range);
+ memset((void*)range.start,0,whole);
+ ((void (*)(void*,s32,BufRange*))M2C_FIELD(*(void**)M2C_FIELD(p,void**,0xC),void**,0x20))(M2C_FIELD(p,void**,0xC),1,&range);
+ }
+ M2C_FIELD(arg0,s32*,0xA8)-=half;
+ }
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 void fn_8022E330(void *arg0) {
@@ -14926,9 +14950,9 @@ s32 fn_80279A5C(void *arg0,void *arg1,s32 *arg2) {
  s32 fn_80272BE8(s32,s32);
  s32 input[2];
  s32 output[2];
- void *data;
+ void *p,*base,*state;
  s32 handle;
- void *state,*base,*p;
+ void *data;
  *arg2=0;
  base=M2C_FIELD(arg0,void **,0x2670);
  state=M2C_FIELD(arg0,void **,0x2068);
@@ -14938,14 +14962,13 @@ s32 fn_80279A5C(void *arg0,void *arg1,s32 *arg2) {
  if(!p) return 0;
  if(!*(s32 *)p) return 0;
  handle=*(s32 *)arg1;
- data=(u8 *)p+0x38;
  M2C_FIELD(arg0,s64 *,3540)=M2C_FIELD(p,s64 *,12);
 M2C_FIELD(arg0,s64 *,3548)=M2C_FIELD(p,s64 *,20);
 M2C_FIELD(arg0,s64 *,3556)=M2C_FIELD(p,s64 *,28);
 M2C_FIELD(arg0,s64 *,3564)=M2C_FIELD(p,s64 *,36);
 M2C_FIELD(arg0,s64 *,3572)=M2C_FIELD(p,s64 *,44);
  M2C_FIELD(arg0,s32 *,0xDFC)=M2C_FIELD(p,s32 *,0x34);
- input[0]=(s32)data;
+ input[0]=(s32)((u8 *)p+0x38);
  input[1]=M2C_FIELD(p,s32 *,0x238);
  if(fn_80258420(handle,input,output)!=0) return fn_80272BE8((s32)arg0,0xFF000F1B);
  *arg2=1;return 0;
