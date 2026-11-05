@@ -1355,20 +1355,22 @@ void fn_803097F0(u32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-    s32 i = 0;
+    u8 *buf;
 
     if (arg0 == 0x80) {
-        lbl_8057053C = work->bufs[1].index;
-        if (fn_803473A0(&work[i], 0x80, 0, fn_80309730, work->block) != 0) {
+        buf = work->bufs[1].pad_00;
+        lbl_8057053C = M2C_FIELD(buf, u32 *, 0x18);
+        if (fn_803473A0(work->file, 0x80, 0, fn_80309730, work->block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
             }
         }
     } else {
-        work->bufs[0].index = 1;
-        if (fn_80347320(&work[i], &work[i].bufs[0], 0x80, fn_80309470, work->block) != 0) {
-            if (fn_80348000(&work[i], fn_80309440, work->block) != 0) {
+        buf = work->bufs[0].pad_00;
+        M2C_FIELD(buf, u32 *, 0x18) = 1;
+        if (fn_80347320(work->file, buf, 0x80, fn_80309470, work->block) != 0) {
+            if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
                 cb = lbl_80570540[0];
                 if (cb != NULL) {
                     cb(2, 0);
@@ -2171,6 +2173,35 @@ u32 fn_8030ECA0(s32 arg0, s32 arg1, s32 *arg2) {
     return *arg2 != -1;
 }
 
+s32 fn_8030F420(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm, s32 cb, s32 ctx) {
+    extern s32 hId_805705BC;
+    extern s32 __fsFd_8056F7A8;
+    extern M2C_UNK _isfsFuncCb[];
+    u32 strnlen(const char *, u32);
+    void *iosAllocAligned(s32, s32, s32);
+    s32 IOS_IoctlAsync(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, void *);
+    void *memcpy(void *, const void *, u32);
+    u32 len;
+    u8 *buf;
+
+    if (fname == NULL || __fsFd_8056F7A8 < 0 || (len = strnlen(fname, 0x40)) == 0x40) {
+        return -0x65;
+    }
+    buf = iosAllocAligned(hId_805705BC, 0x140, 0x20);
+    if (buf == NULL) {
+        return -0x76;
+    }
+    M2C_FIELD(buf, s32 *, 0x100) = cb;
+    M2C_FIELD(buf, s32 *, 0x104) = ctx;
+    M2C_FIELD(buf, s32 *, 0x108) = 0;
+    memcpy(buf + 6, fname, len + 1);
+    buf[0x49] = attr;
+    buf[0x46] = ownerPerm;
+    buf[0x47] = groupPerm;
+    buf[0x48] = otherPerm;
+    return IOS_IoctlAsync(__fsFd_8056F7A8, 3, (M2C_UNK)buf, 0x4C, 0, 0, _isfsFuncCb, buf);
+}
+
 s32 fn_8030FA70(const char *fname)
 {
     extern s32 hId_805705BC;
@@ -2416,11 +2447,12 @@ u8 *fn_80310660(s32 arg0, s32 arg1) {
                 return (u8 *)__GXData + arg1 * 0x10 + 0x358;
             }
             return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
+        } else {
+            if ((u8)ret != 0) {
+                return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
+            }
+            return (u8 *)__GXData + arg1 * 0x10 + 0x258;
         }
-        if ((u8)ret != 0) {
-            return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
-        }
-        return (u8 *)__GXData + arg1 * 0x10 + 0x258;
     }
     return (u8 *)__GXData + arg1 * 0x10 + 0x258;
 }
@@ -3042,11 +3074,11 @@ u32 fn_803140F0(f32 farg0) {
     scale = (u32) (lbl_80575418 / farg0) & 0x1FF;
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
+    M2C_FIELD(gx, u16 *, 2) = 0;
     reg = 0;
     reg = __rlwimi(reg, scale, 0, 23, 31);
     reg = __rlwimi(reg, 0x4E, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, u16 *, 2) = 0;
     M2C_FIELD(gx, u32 *, 0x23C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x23C),
         (0x100 - scale) | (scale - 0x100), 11, 21, 21);
     height = ((M2C_FIELD(gx, u32 *, 0x234) >> 10) & 0x3FF) + 1;
