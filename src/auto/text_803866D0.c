@@ -5407,6 +5407,63 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
     }
 }
 
+#pragma use_lmw_stmw on
+void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32, s32)) {
+    extern const u16 lbl_803DB6F0[];
+    s32 rowStride4 = width * 4;
+    s32 rowStride128 = width << 7;
+    s32 rowBase;
+    s32 colBase;
+    u32 y, x, k;
+    u32 n;
+    const u16 *tab;
+    u32 m, i, j;
+    s32 base28;
+    s32 base29;
+    s32 blkBase;
+    s32 flip;
+
+    rowBase = 0;
+    for (y = 0; y < height; y += 0x80) {
+        colBase = rowBase;
+        for (x = 0; x < 0x80; x += 0x20) {
+            blkBase = colBase;
+            for (k = 0; k < 0x10; k += 4) {
+                flip = k & 4;
+                for (j = 0; j < 2; j++) {
+                    base29 = blkBase + j * width;
+                    for (i = 0; i < width; i += 0x80, base29 += 0x80) {
+                        base28 = base29;
+                        for (m = 0; m < 0x80; m += 0x10, base28 += width * 16) {
+                            if (!flip) {
+                                tab = lbl_803DB6F0;
+                                for (n = 0; n < 0x40; n += 2) {
+                                    plot(arg0, base28 + tab[0], *src & 0xF);
+                                    plot(arg0, tab[1] + (base28 + width * 2), (*src >> 4) & 0xF);
+                                    src++;
+                                    tab += 2;
+                                }
+                            } else {
+                                tab = lbl_803DB6F0;
+                                for (n = 0; n < 0x40; n += 2) {
+                                    plot(arg0, base28 + tab[1], *src & 0xF);
+                                    plot(arg0, tab[0] + (base28 + width * 2), (*src >> 4) & 0xF);
+                                    src++;
+                                    tab += 2;
+                                }
+                            }
+                        }
+                    }
+                }
+                blkBase += rowStride4;
+            }
+            colBase += 0x20;
+        }
+        rowBase += rowStride128;
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_80398B74(s32 arg0, s32 arg1, u32 arg2, u32 arg3, void (*arg4)(s32, s32, s32, s32)) {
     u32 y;
     u32 x;
@@ -15251,6 +15308,52 @@ void *fn_803AEFB4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     return arg0;
+}
+
+void *fn_803AEFF4(void *arg0,s32 arg1) {
+M2C_UNK fn_8000D810(void *);
+M2C_UNK fn_8037D0E8(s32,M2C_UNK);
+extern u8 lbl_80439F90[];
+void *child,*parent,*prev,*next,*node;
+if(arg0) {
+M2C_FIELD(arg0,void **,0)=lbl_80439F90;
+child=M2C_FIELD(arg0,void **,0x24);
+while(child) {
+next=M2C_FIELD(child,void **,0x18);
+#pragma cplusplus on
+delete (ChildAEFF4 *)child;
+#pragma cplusplus reset
+child=next;
+}
+{ void *previous,*following;
+previous=M2C_FIELD(arg0,void **,0x18);
+M2C_FIELD(arg0,void **,0x24)=0;
+following=M2C_FIELD(arg0,void **,0x1C);
+M2C_FIELD(arg0,void **,0x28)=0;
+if(previous) M2C_FIELD(previous,void **,0x1C)=following;
+if(following) M2C_FIELD(following,void **,0x18)=previous;
+parent=M2C_FIELD(arg0,void **,0x20);
+if(parent) {
+if(M2C_FIELD(parent,void **,0x24)==arg0) M2C_FIELD(parent,void **,0x24)=previous;
+parent=M2C_FIELD(arg0,void **,0x20);
+if(M2C_FIELD(parent,void **,0x28)==arg0) M2C_FIELD(parent,void **,0x28)=following;
+}
+}
+next=M2C_FIELD(arg0,void **,0x2C);
+while(next) {
+node=next; next=M2C_FIELD(next,void **,0x14);
+if(node) {
+if((u32)node+0x10) { void *ref=M2C_FIELD(node,void **,0x10); if(ref && --M2C_FIELD(ref,s32 *,8)==0) fn_8037D0E8((s32)ref,0); }
+ReleaseStringAEFF4((void **)((u8 *)node+4));
+ReleaseRefAEFF4((void **)node);
+fn_8000D810(node);
+}
+}
+if((u32)arg0+0x14) { void *ref=M2C_FIELD(arg0,void **,0x14); if(ref && --M2C_FIELD(ref,s32 *,8)==0) fn_8037D0E8((s32)ref,0); }
+ReleaseStringAEFF4((void **)((u8 *)arg0+8));
+if(arg1>0) fn_8000D810(arg0);
+}
+return arg0;
 }
 
 s32 fn_803AF1FC(void *arg0, s32 arg1) {
