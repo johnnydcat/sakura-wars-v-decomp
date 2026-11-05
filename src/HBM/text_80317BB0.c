@@ -22,13 +22,6 @@ typedef struct HBMSource8031 {
     u8 pad30[0xC];
     void *unk3C;
 } HBMSource8031;
-static inline s32 HBMSourceType(HBMSource8031 *source) {
-    s32 mode;
-    if(source->unk3C != NULL) return 0;
-    mode = 2;
-    if (source->unk10 != 0) mode = 1;
-    return mode;
-}
 typedef struct HBMAlarmStorage {
     u8 pad[0x468];
     u8 alarmsA[4][0x30];
@@ -1850,9 +1843,9 @@ void fn_8031B5C0(f32 vol) {
     extern void *lbl_804E7350[];
     extern const f32 lbl_803D8070[];
     const f32 *tbl = lbl_803D8070;
-    s32 db;
 
     if (lbl_804E7350[0] != NULL) {
+        s32 db;
         if (vol <= tbl[10]) {
             db = -904;
         } else {
