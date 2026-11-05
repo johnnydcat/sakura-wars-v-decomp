@@ -1,6 +1,15 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct Unk8000F39C {
+    u32 unk0;
+    u16 unk4, unk6;
+    f32 unk8, unkC, unk10, unk14;
+    u32 unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C;
+    f32 unk40, unk44, unk48, unk4C;
+    u32 unk50, unk54, unk58, unk5C;
+} Unk8000F39C;
+
 
 typedef struct DebugTableLayout8006 { s32 a[4]; s32 b[4]; char rest[0x208-0x20]; } DebugTableLayout8006;
 extern const f32 lbl_8057116C;
