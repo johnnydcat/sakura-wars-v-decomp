@@ -1350,13 +1350,12 @@ extern "C" void fn_8009D3C4(void *arg0, u32 arg1) {
 extern "C" long fn_8000D7B8(long);
 extern "C" M2C_UNK fn_8037EDD0(s32, void *, u32);
 #pragma use_lmw_stmw on
-extern "C" s32 fn_8009D47C(void *arg0, void **arg1, u16 arg2, u16 arg3, s32 arg4) {
+extern "C" s32 fn_8009D47C(void *arg0, ScrTable *arg1, u16 arg2, u16 arg3, s32 arg4) {
 u8 *e;
 s32 nw;
 u16 *p;
 u16 v;
 s32 i;
-u16 *(*fn)(void *);
 if(M2C_FIELD(arg0,s32*,4)==M2C_FIELD(arg0,s32*,8)) {
 M2C_FIELD(arg0,s32*,8)+=4;
 nw=fn_8000D7B8(M2C_FIELD(arg0,s32*,8)*0x54);
@@ -1367,7 +1366,7 @@ fn_8000D82C(M2C_FIELD(arg0,s32*,0));
 M2C_FIELD(arg0,s32*,0)=nw;
 }
 e=M2C_FIELD(arg0,u8**,0)+M2C_FIELD(arg0,s32*,4)*0x54;
-p=(*(u16*(**)(void*))((u8*)*arg1+0xC))(arg1);
+p=arg1->data();
 M2C_FIELD(e,s32*,8)=M2C_FIELD(arg0,s32*,0xC);
 M2C_FIELD(arg0,s32*,0xC)++;
 for(i=0;i<17;i++) ((void**)(e+0xC))[i]=NULL;
