@@ -427,7 +427,7 @@ extern "C" void fn_8015AE78(void*);
 extern "C" M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
 extern "C" M2C_UNK fn_8000ECA8(const char*,...);
 #pragma global_optimizer off
-extern "C" M2C_UNK fn_801583F8(void *arg0){
+extern "C" void fn_801583F8(void *arg0){
 
 extern const f32 lbl_8057305C,lbl_80573064;extern char lbl_803C0480[];
 Motion8015 motion;void *obj,*data;f32 inv,x;s16 pad,rem,count,step;s32 start;
@@ -1108,8 +1108,8 @@ void fn_8015BD3C(void *arg0) {
 }
 
 void fn_8015BD9C(void *arg0) {
-    M2C_UNK fn_801583F8();
-    fn_801583F8();
+    void fn_801583F8(void *);
+    fn_801583F8(arg0);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & ~0x88);
 }
 
@@ -1369,7 +1369,7 @@ void fn_8015C4D0(void *arg0) {
 }
 
 void fn_8015C538(void *arg0) {
-    M2C_UNK fn_801583F8();
+    void fn_801583F8(void *);
     M2C_UNK fn_80159B94(void *, s32, f32);
     extern s32 lbl_8056FF88;
     extern f32 lbl_805730C0;
