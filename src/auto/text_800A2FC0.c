@@ -4528,6 +4528,27 @@ void fn_800B378C(s32 arg0) {
     lbl_8056FE6C = 1;
 }
 
+s32 fn_800B379C(void *arg0, s32 arg1) {
+extern const char lbl_803B91E0[];
+M2C_UNK fn_8001788C(s32,void *,...);
+
+s32 result = 1;
+switch(arg1) {
+case 0: result=0; M2C_FIELD(arg0,s32*,0x1F4)=0; break;
+case -6: case -12: result=0; M2C_FIELD(arg0,s32*,0x1F4)=0; break;
+case -1: case -8: case -10: case -14: case -128:
+fn_8001788C((s32)arg0,(void *)(lbl_803B91E0+0x221),arg1);
+M2C_FIELD(arg0,s32*,0x1F4)=8; break;
+case -4: M2C_FIELD(arg0,s32*,0x1F4)=9; break;
+case -5: case -15: M2C_FIELD(arg0,s32*,0x1F0)=1; M2C_FIELD(arg0,s32*,0x1F4)=7; break;
+case -2: case -3: M2C_FIELD(arg0,s32*,0x1F4)=3; break;
+case -9: M2C_FIELD(arg0,s32*,0x1F4)=4; break;
+case -11: M2C_FIELD(arg0,s32*,0x1F4)=5; break;
+default: fn_8001788C((s32)arg0,(void *)(lbl_803B91E0+0x23E),arg1); M2C_FIELD(arg0,s32*,0x1F4)=6; break;
+}
+return result;
+}
+
 void *fn_800B3900(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000D868(void *, s32);
     extern M2C_UNK lbl_803EC3E8[4];
