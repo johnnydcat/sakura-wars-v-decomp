@@ -2300,8 +2300,9 @@ u32 a,b,i,swap;
 if(M2C_FIELD(arg1,u32*,0)==0x55475233){
 b=M2C_FIELD(arg1,u32*,8);
 a=M2C_FIELD(arg1,u32*,4);
+end=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U))); 
 p=(u8*)arg1+((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
-end=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U)))+(u32)p;
+end=end+(u32)p;
 if(M2C_FIELD(arg0,void**,0x24)){
 offset=0;
 while(p && (u32)p<end){
@@ -2329,8 +2330,6 @@ return 0;
 
 #pragma cplusplus on
 extern "C" s32 *fn_800BE5A4(s32 *);
-#pragma push
-#pragma global_optimizer off
 extern "C" s32 fn_8016E764(void *arg0,void *arg1) {
 extern const u8 lbl_803C0D70[];
 s32 raw,size; u8 *p,*end; u32 i; DelObj4 *obj;
@@ -2359,7 +2358,6 @@ if(M2C_FIELD(arg0,void**,0x2C)!=0){fn_8000D82C(M2C_FIELD(arg0,s32*,0x2C));M2C_FI
 }
 return 0;
 }
-#pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -2812,8 +2810,8 @@ void fn_80170358(void *arg0) {
     }
 }
 
-#pragma optimization_level 2
-void fn_80170408(void *self) {
+#pragma opt_strength_reduction off
+void fn_80170408(void *arg0) {
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 M2C_UNK fn_800B15F8(s32,void *);
@@ -2824,11 +2822,10 @@ extern void *lbl_8056FFBC;
 extern void *lbl_8056FF68;
 Variant v;
 f32 pos[4], rot[4];
-void *arg0;
-s32 value,count,type;
+s32 count,type;
+register s32 value;
 void *obj,*actor,*data;
 s32 *entry;
-arg0=self;
 fn_800A6B68(&v,1,5);
 if(v.type==0) value=v.value.i;
 else if(v.type==1) value=(s32)v.value.f;
@@ -2854,7 +2851,7 @@ fn_800B167C(M2C_FIELD(arg0,s32*,0x50),rot);
 fn_800B15F8(M2C_FIELD(arg0,s32*,0x50),pos);
 }}
 }
-#pragma optimization_level reset
+#pragma opt_strength_reduction reset
 void fn_80170BC4(void *arg0, void *arg1) {
     M2C_UNK fn_800B15F8(s32, void *);
     M2C_UNK fn_800B167C(s32, void *);
@@ -3081,7 +3078,7 @@ s32 index;
 f32 *data;
 void *actor;
 index=M2C_FIELD(lbl_8056FF68,s32*,8);
-data=M2C_FIELD((char*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+((index & ~(index>>31))*0x17C+M2C_FIELD(arg0,s32*,0x64)*4),f32**,0x140);
+data=M2C_FIELD(M2C_FIELD(arg0,s32*,0x64)*4+(char*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+(index & ~(index>>31))*0x17C,f32**,0x140);
 M2C_FIELD(arg0,f32**,0x54)=data;
 if(data) {
 M2C_FIELD(M2C_FIELD(arg0,void**,0x50),f32*,0x20)=*data;
