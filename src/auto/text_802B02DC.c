@@ -129,16 +129,17 @@ s32 fn_802B03B0(const WsdReader *arg0, u8 *arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_802B04D0(WsdReader *arg0,WsdNoteInfo *arg1,s32 arg2,s32 arg3) {
+extern "C" s32 fn_802B04D0(const WsdReader *arg0,WsdNoteInfo *arg1,s32 arg2,s32 arg3) {
 void *fn_802AFB70(u8,s32,void *);
 extern const f32 lbl_805751E8;
 s32 index=arg3;
-WsdReader *self=arg0;
+const WsdReader *self=arg0;
 WsdHeader *header;
-void *a; void *b; void *c; void *d;
+void *a; void *b; void *c; void *d; void *base;
 a=self->unk4;
+base=(u8 *)a+8;
 b=(u8 *)a+arg2*8;
-c=fn_802AFB70(M2C_FIELD(b,u8 *,0xC),M2C_FIELD(b,s32 *,0x10),(u8 *)a+8);
+c=fn_802AFB70(M2C_FIELD(b,u8 *,0xC),M2C_FIELD(b,s32 *,0x10),base);
 d=(u8 *)fn_802AFB70(M2C_FIELD(c,u8 *,0x10),M2C_FIELD(c,s32 *,0x14),(u8 *)self->unk4+8)+index*8;
 c=fn_802AFB70(M2C_FIELD(d,u8 *,4),M2C_FIELD(d,s32 *,8),(u8 *)self->unk4+8);
 arg1->unk0=M2C_FIELD(c,s32 *,0);
