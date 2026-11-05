@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_803CAFA0[];
 typedef struct CriState24 { s32 words[6]; } CriState24;
 typedef struct CriUpdateState {
     void (*begin)(s32); s32 begin_arg;
@@ -6127,9 +6128,9 @@ void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDBF8[336];
-u8 sp8[64],sp48[64];
+u8 sp48[64],sp8[64];
 s32 result;
-u8 *message;
+register u8 *message;
 void (*cb)(s32,s32);
 if(!arg0) {
 message=lbl_803CDBF8+0xC;
@@ -14040,7 +14041,8 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
  fn_802776D0(time,a,b,index,(u8*)sub+0x1C);
  return;
  }
- if(M2C_FIELD(sub,s32*,0x68)==0) {
+ switch(M2C_FIELD(sub,s32*,0x68)) {
+ case 0:
  if(M2C_FIELD(arg0,s32*,0x2670)==0) {
  M2C_FIELD(sub,s32*,0x1C)=a;
  M2C_FIELD(sub,s32*,0x20)=0;
@@ -14050,7 +14052,8 @@ void fn_802775AC(void *arg0, void *arg1, s64 time, s32 flag) {
  M2C_FIELD(sub,s32*,0x30)=0;
  return;
  }
- } else {
+ break;
+ default:
  if(flag) {
  s16 v;
  fn_802778A8((u8*)sub+0x6C,(u8*)sub+0x1C);
@@ -15005,6 +15008,48 @@ s32 fn_8027C124(void *arg0) {
         return 0;
     }
     return fn_80286470(sp8, 0x3E8, sp10, spC) != 0;
+}
+
+M2C_UNK fn_8027C1F0(void *arg0, s32 arg1) {
+    s32 fn_8027E748(s32, s32);
+    void fn_8027E608(s32, s32, s32);
+    extern u8 lbl_80477270[804];
+    s32 v;
+    s32 v2;
+    s32 t;
+
+    if ((fn_8027E748((s32) arg0, 0x36) == -1) && (arg1 != 1)) {
+        if (arg1 >= 0x3E8) {
+            v = (1 - (0x7FFFFFFF / arg1)) * -0x3E8;
+        } else {
+            v = 0x7FFFFC17;
+        }
+        if (M2C_FIELD(arg0, s32 *, 0xDD4) != 0) {
+            t = M2C_FIELD(arg0, s32 *, 0xDFC);
+            if (t != 1) {
+                if (t >= 0x3E8) {
+                    v2 = (1 - (0x7FFFFFFF / t)) * -0x3E8;
+                } else {
+                    v2 = 0x7FFFFC17;
+                }
+                if (v > v2) {
+                    v = v2;
+                }
+            }
+        }
+        if (fn_8027E748((s32) arg0, 0xF) == 2) {
+            t = M2C_FIELD(lbl_80477270, s32 *, 0x1A4);
+            if (t >= 0x3E8) {
+                v2 = (1 - (0x7FFFFFFF / t)) * -0x3E8;
+            } else {
+                v2 = 0x7FFFFC17;
+            }
+            if (v > v2) {
+                v = v2;
+            }
+        }
+        fn_8027E608((s32) arg0, 0x36, v);
+    }
 }
 
 void fn_8027C818(void *arg0) {
