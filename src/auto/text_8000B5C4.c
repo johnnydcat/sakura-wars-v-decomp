@@ -3058,6 +3058,53 @@ s32 fn_8001050C(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x18);
 }
 
+s32 fn_80010514(void *arg0) {
+ void fn_80379EB8(u8 *, ...);
+ M2C_UNK fn_8000ECA8(const void *, ...);
+ s32 fn_8000F60C(u32);
+ s32 fn_8000F660(u32);
+ s32 fn_80010738(const u8 *, s32, s32, s32, s32);
+ s32 fn_8001067C(void);
+ void fn_800106B4(void);
+ void *fn_8000D6C8(void);
+ void fn_80375B94(void *, s32);
+ void fn_803B0E0C(s32, f32);
+ void fn_8037BF8C(void);
+ void fn_8037C1B8(void);
+ extern const u8 lbl_803B3F30[];
+ extern s32 lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C;
+ extern const f32 lbl_80570CE0;
+ struct { const u8 *name; s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; s32 g; } info;
+ u32 size;
+ lbl_8056FC98 = 0;
+ lbl_8056FC9C = 0;
+ lbl_8056FC90 = M2C_FIELD(arg0, s32 *, 0x34);
+ lbl_8056FC94 = M2C_FIELD(arg0, s32 *, 0x38);
+ size = (M2C_FIELD(arg0, s32 *, 0x40) + 1) * 0x3C + M2C_FIELD(arg0, s32 *, 0x44) * (M2C_FIELD(arg0, s32 *, 0x48) * 0x30 + 0x4C) + 0x10D0;
+ fn_8000ECA8(lbl_803B3F30, size, fn_8000F60C(3));
+ if (size > fn_8000F60C(3)) {
+  fn_80379EB8((u8 *)lbl_803B3F30 + 0x2F);
+ }
+ info.name = lbl_803B3F30 + 0x5B;
+ info.a = M2C_FIELD(arg0, s32 *, 0x3C);
+ info.b = M2C_FIELD(arg0, s32 *, 0x38) == 2;
+ info.c = fn_8000F660(3);
+ info.d = M2C_FIELD(arg0, s32 *, 0x40);
+ info.e = M2C_FIELD(arg0, s32 *, 0x44);
+ info.f = M2C_FIELD(arg0, s32 *, 0x48);
+ info.g = M2C_FIELD(arg0, s32 *, 0x30);
+ fn_80375B94(&info, 1);
+ fn_803B0E0C(2, lbl_80570CE0);
+ fn_8001067C();
+ fn_8037BF8C();
+ fn_8000D6C8();
+ fn_8037C1B8();
+ while (!fn_80010738(lbl_803B3F30 + 0x5D, lbl_8056FC90, lbl_8056FC94, lbl_8056FC98, lbl_8056FC9C)) {
+  fn_800106B4();
+ }
+ return 1;
+}
+
 s32 fn_8001067C(void) {
     return 0;
 }
@@ -4925,6 +4972,7 @@ for(i=0;i<8;i++) if(!M2C_FIELD(arg0,s32 **,0x3F8+i*4)) { M2C_FIELD(arg0,s32 *,0x
 }
 }
 
+#pragma global_optimizer off
 #pragma dont_inline on
 M2C_UNK fn_80014458(s32 arg0) {
     void OSPanic(void *, s32, void *, ...);
@@ -22830,7 +22878,7 @@ switch(kind) {
 case -1: M2C_FIELD(arg0,s32*,0x9C)=0; break;
 case 0: M2C_FIELD(arg0,s32*,0x9C)=2; break;
 case 1: M2C_FIELD(arg0,s32*,0x9C)=1; break;
-default: M2C_FIELD(arg0,s32*,0x9C)=(s32)ABDA_SWAP32(M2C_FIELD(data,u32*,8)); break;
+default: M2C_FIELD(arg0,s32*,0x9C)=(s32)(((M2C_FIELD(data,u32*,8)<<24)|((M2C_FIELD(data,u32*,8)<<8)&0xFF0000))|((M2C_FIELD(data,u32*,8)>>8)&0xFF00)|(M2C_FIELD(data,u32*,8)>>24)); break;
 }
 return (s32)arg0;
 }
