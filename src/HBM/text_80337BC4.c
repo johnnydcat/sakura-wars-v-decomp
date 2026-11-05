@@ -1,6 +1,7 @@
 /* Functions from 0x80337BC4 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
+extern const u8 lbl_803D8570[40];
 typedef struct EnvelopeState { u8 pad0[8]; u8 *owner; u8 channel, voice; u8 padE[0x22]; u32 state; s32 value, position, step, decay, sustain, release; } EnvelopeState;
 
 volatile u32 __IPCRegs[8] : 0xCD000000;
@@ -826,12 +827,14 @@ void fn_80339CF0(void *arg0,u8 *arg1) {
 void fn_8033AB50(void*); void fn_80339AC0(void*,s32,s32,s32);
 extern s32 lbl_80426328[];
 u8 status=arg1[0]; u8 key=arg1[1];
-s32 type=status>>4; s32 channel=status&15;
+u8 type=status>>4; u8 channel=status&15;
 u8 value; void *p;
-if(type==8) {
-p=(u8*)arg0+((u8)channel<<9)+((u8)key*4);
+switch((u8)type) {
+case 8:
+p=(u8*)arg0+((u8)channel<<9);
+p=(u8*)p+((u8)key*4);
 if(M2C_FIELD(p,s32*,0x408)) { fn_8033AB50(M2C_FIELD(p,void**,0x408)); M2C_FIELD(p,s32*,0x408)=0; }
-} else switch((u8)type) {
+break;
 case 9: fn_80339AC0(arg0,channel,key,arg1[2]); break;
 case 11:
 value=arg1[2];
