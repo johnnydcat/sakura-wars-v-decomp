@@ -262,6 +262,43 @@ s32 fn_8014B7F0(void *arg0) {
     return fn_8000FC40(v);
 }
 
+#pragma cplusplus on
+extern "C" void fn_8014B938(void *arg0, void *arg1) {
+extern const f32 lbl_80572F28;
+u8 *entry=(u8*)arg1;
+void *child;
+AttachObj8014 *parent;
+s32 index;
+while ((index=M2C_FIELD(entry,s32*,0)) != -1) {
+child=M2C_FIELD(arg0,void***,0x60)[index];
+if(child != NULL) {
+s32 motion=M2C_FIELD(entry,s32*,4);
+if(motion>=0) fn_80165394(child,motion,lbl_80572F28,0,-1,lbl_80572F28);
+s32 pindex=M2C_FIELD(entry,s32*,0xc);
+if(pindex!=-1) {
+s32 mode=M2C_FIELD(entry,s32*,8);
+if(mode!=0) {
+parent=(AttachObj8014*)M2C_FIELD(arg0,void***,0x60)[pindex];
+switch(mode) {
+case 1:
+fn_80164F2C(parent,child,parent->getAttach(M2C_FIELD(entry,s32*,0x10)));
+M2C_FIELD(child,f32*,0x1e8)=M2C_FIELD(entry,f32*,0x14);
+M2C_FIELD(child,f32*,0x1ec)=M2C_FIELD(entry,f32*,0x18);
+break;
+case 2:
+fn_80164F90(parent,child);
+M2C_FIELD(child,f32*,0x1e8)=M2C_FIELD(entry,f32*,0x14);
+M2C_FIELD(child,f32*,0x1ec)=M2C_FIELD(entry,f32*,0x18);
+break;
+}
+}
+}
+}
+entry+=0x1c;
+}
+}
+#pragma cplusplus off
+
 s32 fn_8014BBEC(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D760(s32);
     s32 fn_8000D7B8(s32);
@@ -960,8 +997,8 @@ void fn_8014EC38(void *arg0) {
     extern const f32 lbl_80572F64;
     Variant r;
     Variant w;
-    s32 id;
     s32 value;
+    s32 id;
     s32 cur;
 
     if (lbl_8056FF6C == 0) {
@@ -1239,7 +1276,6 @@ void fn_80151718(void *arg0) {
     extern f32 lbl_80572F68;
     void *p;
     void *mgr;
-    void *obj;
 
     switch (M2C_FIELD(arg0, s32 *, 0x48)) {
     case 1:
@@ -1262,8 +1298,9 @@ void fn_80151718(void *arg0) {
     fn_80151944(arg0);
     mgr = lbl_8056FFBC;
     if (M2C_FIELD(mgr, s32 *, 0x90) == 0) {
-        obj = M2C_FIELD(getScene88(lbl_8056FF88), void **, 0x8C);
-        if (!isMgrBusy(mgr)) {
+        void *obj = M2C_FIELD(getScene88(lbl_8056FF88), void **, 0x8C);
+        BOOL busy = isMgrBusy(mgr);
+        if (!busy) {
             M2C_FIELD(obj, u32 *, 4) &= ~0x10;
         }
     }
