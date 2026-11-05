@@ -4,9 +4,6 @@ typedef struct Motion8015 {
  s32 type;
  f32 a,b,c,x,y;
 } Motion8015;
-static inline u32 MaskBits(u32 v, s32 bits) {
- return v & ((1 << bits) - 1);
-}
 #pragma cplusplus on
 extern "C" {
 s32 fn_8019F284(s32,s32);
@@ -437,9 +434,10 @@ void fn_80158A6C(void *arg0, s32 arg1) {
 
 M2C_UNK fn_801590DC(void *arg0,f32 arg1) {
  M2C_UNK fn_80159420(void*,s32,s32,f32);
+ s16 level;
+ s16 divisor,value,used,rem;
  void *data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
  void *other=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
- s16 level;
  if(!other) level=0;
  else {
  s32 fn_801C0B18(s32);
@@ -447,10 +445,10 @@ M2C_UNK fn_801590DC(void *arg0,f32 arg1) {
  level=(s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC,u8**,0x50)+index*16,s16*,0x220)/M2C_FIELD(other,s16*,0x7e));
  }
  if((M2C_FIELD(data,u32*,0x60)&0x10) && !(M2C_FIELD(data,u32*,0xA4)&2) && M2C_FIELD(data,s16*,0x74)<M2C_FIELD(data,s16*,0x72)) {
- s16 divisor=M2C_FIELD(data,s16*,0x7e);
- s16 value=M2C_FIELD(data,s16*,0x7c);
- s16 used=divisor;
- s16 rem=value%divisor;
+ divisor=M2C_FIELD(data,s16*,0x7e);
+ value=M2C_FIELD(data,s16*,0x7c);
+ used=divisor;
+ rem=value%divisor;
  if(rem) used=rem;
  if(level <= (s16)((s16)(value+(divisor-used))/divisor)) {
  fn_80159420(arg0,0,1,arg1); return;
@@ -471,8 +469,8 @@ M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
     s32 fn_8019F284(s32, s32);
     M2C_UNK fn_80159420(void *, s32, s32, f32);
     extern s32 lbl_8056FFBC;
+    s32 level;
     void *self;
-    s16 level;
     void *data;
     s16 mod;
 
