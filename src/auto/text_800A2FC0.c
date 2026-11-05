@@ -769,6 +769,31 @@ void fn_800A41F4(void *arg0) {
     fn_8009A5AC(M2C_FIELD(arg0, s32 *, 0x48));
 }
 
+#pragma cplusplus on
+extern "C" void *fn_800A4684(void *);
+extern "C" s32 fn_800A41FC(void *arg0, void *arg1, u32 arg2) {
+M2C_FIELD(arg0,u32*,4)&=0xBFFFFFFF;
+if(arg2>=16){
+M2C_FIELD(arg1,u32*,0)=0x53535645;
+M2C_FIELD(arg1,u32*,8)=0x10000000;
+M2C_FIELD(arg1,u16*,14)=0;
+M2C_FIELD(arg1,u16*,12)=0;
+M2C_FIELD(arg0,void**,0x4C)=(u8*)arg1+16;
+M2C_FIELD(arg0,void**,0x5C)=arg1;
+M2C_FIELD(arg0,u32*,0x50)=arg2-16;
+M2C_FIELD(arg0,u32*,0x54)=0;
+M2C_FIELD(arg0,void**,0x58)=fn_800A4684(arg0);
+if(!(M2C_FIELD(arg0,u32*,4)&0x40000000)) return 1;
+}
+fn_800179FC((s32)arg0,(void*)(lbl_803B8C60+0x9D));
+if(M2C_FIELD(arg0,void**,0x58)){
+delete (DelObj0*)M2C_FIELD(arg0,void**,0x58);
+M2C_FIELD(arg0,void**,0x58)=0;
+}
+return 0;
+}
+#pragma cplusplus reset
+
 s32 fn_800A4858(void *arg0, void *arg1) {
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     u32 a;
