@@ -16352,21 +16352,21 @@ void fn_80273844(void *arg0, u8 arg1, s64 arg2) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-void fn_80273898(void *arg0, u8 *arg1, s32 arg2, void *arg3) {
+void fn_80273898(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
  s32 n,ok; void *q;
- s32 count; s32 *out=(s32*)arg3; s32 remaining=arg2; u8 *cursor=arg1;
- *out=0; n=M2C_FIELD(arg0,s32*,0x2C);
- if(remaining>=n+3 && CriZeroBytes73898(cursor,n)) {*out=n;return;}
+ s32 count; 
+ *arg3=0; n=M2C_FIELD(arg0,s32*,0x2C);
+ if(arg2>=n+3 && CriZeroBytes73898(arg1,n)) {*arg3=n;return;}
  count=0;
- while(remaining>=4) { if(fn_8026D440(cursor)&0xD0000) {*out=count;return;} count++;cursor++;remaining--; }
- if(remaining>0 && remaining<4) {
+ while(arg2>=4) { if(fn_8026D440(arg1)&0xD0000) {*arg3=count;return;} count++;arg1++;arg2--; }
+ if(arg2>0 && arg2<4) {
  q=(u8*)arg0+M2C_FIELD(arg0,s32*,0x202C)*0x74;
  if(M2C_FIELD(q,s32*,0x13C8)==0 && (M2C_FIELD(q,s32*,0x13D8)!=0 || M2C_FIELD(q,s32*,0x13DC)!=0)) ok=0;
- else ok=cursor+remaining==M2C_FIELD(q,u8**,0x13D0)+M2C_FIELD(q,s32*,0x13D4);
- if(ok) {count+=remaining;remaining=0;}
+ else ok=arg1+arg2==M2C_FIELD(q,u8**,0x13D0)+M2C_FIELD(q,s32*,0x13D4);
+ if(ok) {count+=arg2;arg2=0;}
  }
- if(remaining>0 && remaining<4 && fn_8027E748((s32)arg0,0x55)) count+=remaining;
- *out=count;
+ if(arg2>0 && arg2<4 && fn_8027E748((s32)arg0,0x55)) count+=arg2;
+ *arg3=count;
 }
 #pragma use_lmw_stmw reset
 
