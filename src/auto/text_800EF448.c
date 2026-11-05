@@ -7962,6 +7962,9 @@ M2C_UNK fn_80100944(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     return (M2C_UNK) arg0;
 }
 
+#pragma opt_lifetimes reset
+#pragma global_optimizer reset
+
 void fn_80100B30(void *arg0) {
     s32 fn_80100D98();
     M2C_UNK fn_8019F2E8();
@@ -22905,7 +22908,7 @@ void *fn_8012C67C(s32 arg0) {
     return temp_r3;
 }
 
-M2C_UNK fn_8012C6E0(s32 a0, s32 arg1) {
+M2C_UNK fn_8012C6E0(void *arg0, s32 arg1) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FFBC;
@@ -22916,7 +22919,6 @@ M2C_UNK fn_8012C6E0(s32 a0, s32 arg1) {
     M2C_UNK fn_801BC2B8();
     M2C_UNK fn_801C8D28();
     f32 fn_8039DF9C(f32, f32);
-    void *arg0 = (void *) a0;
     s32 mode;
     u32 count;
     void **list;
@@ -22924,6 +22926,7 @@ M2C_UNK fn_8012C6E0(s32 a0, s32 arg1) {
     u32 i;
     void *other;
     s32 v;
+    f32 d;
 
     switch (arg1) {
     case 0x3D:
@@ -22935,7 +22938,7 @@ M2C_UNK fn_8012C6E0(s32 a0, s32 arg1) {
             found = NULL;
             count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
             list = (void **) (lbl_8056FFBC + 0x228);
-            for (i = 0; i < count; i++, list++) {
+            for (i = 0; i < count; list++, i++) {
                 other = *list;
                 if (other == arg0) continue;
                 if (M2C_FIELD(other, void **, 0x454) != M2C_FIELD(arg0, void **, 0x454)) continue;
@@ -22944,9 +22947,10 @@ M2C_UNK fn_8012C6E0(s32 a0, s32 arg1) {
                 fn_801C8D28(arg0);
                 fn_801C8D28(other);
                 fn_801C8D28(arg0);
-                if (fn_8039DF9C(M2C_FIELD(arg0, f32 *, 0x268) - M2C_FIELD(other, f32 *, 0x268),
+                d = fn_8039DF9C(M2C_FIELD(arg0, f32 *, 0x268) - M2C_FIELD(other, f32 *, 0x268),
                                 M2C_FIELD(arg0, f32 *, 0x270) - M2C_FIELD(other, f32 *, 0x270)) -
-                        M2C_FIELD(other, f32 *, 0x264) > M2C_FIELD(arg0, f32 *, 0x264)) continue;
+                    M2C_FIELD(other, f32 *, 0x264);
+                if (d > M2C_FIELD(arg0, f32 *, 0x264)) continue;
                 found = other;
                 if (IsTypeCategory(M2C_FIELD(other, s32 *, 0x94), 0)) break;
             }
