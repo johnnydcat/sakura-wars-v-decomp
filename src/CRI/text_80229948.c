@@ -953,7 +953,7 @@ s32 fn_8022F00C(void *);
 s32 fn_8022F04C(void *);
 s64 fn_8022FD58(void *);
 extern const u8 lbl_803CA7C8[];
-s32 result, status;
+s32 status, result;
 fn_802371E4();
 if(arg0==0) {
 fn_80237FF8((s32)(lbl_803CA7C8+0x356));
@@ -967,8 +967,8 @@ else status=fn_8022F00C(M2C_FIELD(arg0,void **,4));
 if(status==1 || fn_8022F04C(M2C_FIELD(arg0,void **,4))==0) break;
 fn_8022CC3C();
 }
-result=CriBlockCount(fn_8022FD58(M2C_FIELD(arg0,void **,4)));
-M2C_FIELD(arg0,s32 *,0xC)=result;
+M2C_FIELD(arg0,s32 *,0xC)=(fn_8022FD58(M2C_FIELD(arg0,void **,4))+0x7FF)/0x800;
+result=M2C_FIELD(arg0,s32 *,0xC);
 if(result>=0xFFFFF) result=-1;
 }
 }
@@ -9918,9 +9918,9 @@ s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
  s32 fn_8021C64C(void *, s8 *, s32);
  s32 fn_8021E40C(u8 *);
  extern s8 lbl_803D1488[16];
+ u8 *p;
  s32 ret;
  s32 i;
- u8 *p;
  ret = 0;
  for (i = 0; i < arg2 - 4; i++) {
   p = arg1 + i + 4;
