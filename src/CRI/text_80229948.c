@@ -1,5 +1,9 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma sdata_threshold 0
+extern s32 lbl_8044ED5C;
+#pragma pop
 typedef struct CriLogHeader813A4 { u16 text[137]; } CriLogHeader813A4;
 extern const CriLogHeader813A4 lbl_803D2000;
 extern u32 lbl_8048A008[6];
@@ -8946,6 +8950,41 @@ void fn_80243010(void *arg0, s32 arg1, s32 arg2) {
     fn_80244C90();
     fn_80243068(arg0, arg1, arg2);
     fn_80244CD8();
+}
+
+void fn_80243068(void *arg0,s32 mode,s32 arg2) {
+ void fn_80249918(void*,s32,void*);void fn_8024992C(void*,s32,void*);void fn_80244D04(void*);M2C_UNK memcpy();
+ extern u8 lbl_803CDD58[552];
+ u8 first[64],second[64];u8 *message;
+ s32 *buf=(s32*)arg2;
+ s32 base,offset,limit,count,end,n;
+ void (*callback)(s32,void*);
+ void (*error)(s32,s32);
+ if(!arg0) {message=lbl_803CDD58+12;fn_80249918(first,64,lbl_803CDD58+0x157);fn_8024992C(first,64,message);fn_80244D04(first);return;}
+ if(!M2C_FIELD(arg0,s32*,4)) {message=lbl_803CDD58+0x77;fn_80249918(second,64,lbl_803CDD58+0x163);fn_8024992C(second,64,message);fn_80244D04(second);return;}
+ if(buf[1]<=0) return;
+ if(!buf[0]) return;
+ if(mode==1) {
+ callback=M2C_FIELD(arg0,void (**)(s32,void*),0x40);
+ if(callback) callback(M2C_FIELD(arg0,s32*,0x44),buf);
+ base=M2C_FIELD(arg0,s32*,0x1c);offset=buf[0]-base;limit=M2C_FIELD(arg0,s32*,0x24);
+ if(offset<limit) {
+ count=buf[1];n=limit-offset;
+ if(count<n)n=count;
+ memcpy(M2C_FIELD(arg0,s32*,0x20)+(base+offset),buf[0],n);
+ }
+ base=M2C_FIELD(arg0,s32*,0x1c);count=buf[1];end=count+(buf[0]-base);limit=M2C_FIELD(arg0,s32*,0x20);
+ if(end>limit) {n=end-limit;if(count<n)n=count;memcpy(base,base+(end-n),n);}
+ M2C_FIELD(arg0,s32*,12)+=buf[1];
+ M2C_FIELD(arg0,s32*,0x34)+=buf[1];
+ } else if(mode==0) {
+ M2C_FIELD(arg0,s32*,16)+=buf[1];
+ M2C_FIELD(arg0,s32*,0x2c)+=buf[1];
+ } else {
+ buf[1]=0;buf[0]=0;
+ error=M2C_FIELD(arg0,void (**)(s32,s32),0x38);
+ if(error) error(M2C_FIELD(arg0,s32*,0x3c),-3);
+ }
 }
 
 void fn_8024324C(s32 arg0, s32 arg1, s32 arg2) {
