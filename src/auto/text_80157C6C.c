@@ -48,8 +48,8 @@ static inline s32 GetGaugeLevel(void *data, s32 kind) {
     s32 fn_801C0B18(s32);
     extern s32 lbl_8056FFBC;
     if (data == NULL) return 0;
-    if (kind == 0) return (s16)(M2C_FIELD(fn_801C0B18((s32)data) * 16 + M2C_FIELD(lbl_8056FFBC, u8 **, 0x50), s16 *, 0x220) / M2C_FIELD(data, s16 *, 0x7E));
-    if (kind == 1) return (s16)(M2C_FIELD(fn_801C0B18((s32)data) * 16 + M2C_FIELD(lbl_8056FFBC, u8 **, 0x50), s16 *, 0x222) / M2C_FIELD(data, s16 *, 0x7E));
+    if (kind == 0) return (s16)(M2C_FIELD(lbl_8056FFBC, s16 (**)[8], 0x50)[fn_801C0B18((s32)data)][0x110] / M2C_FIELD(data, s16 *, 0x7E));
+    if (kind == 1) return (s16)(M2C_FIELD(lbl_8056FFBC, s16 (**)[8], 0x50)[fn_801C0B18((s32)data)][0x111] / M2C_FIELD(data, s16 *, 0x7E));
     return 0;
 }
 
@@ -334,14 +334,12 @@ extern "C" void fn_80158268(void *arg0) {
  Motion8015 motion;
  void *data,*obj;
  s16 pad,rem,count,step;
- f32 inv,n,x,y;
+ f32 inv,y,x,n;
  if(!(M2C_FIELD(arg0,u32*,4)&0x200)) {
   data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
   step=M2C_FIELD(data,s16*,0x7E);
   count=M2C_FIELD(data,s16*,0x78);
-  pad=step;
-  rem=count%step;
-  if(rem) pad=rem;
+  pad=(s16)(count%step) ? (s16)(count%step) : step;
   n=fn_80381560((s16)((s16)(count+(step-pad))/step));
   inv=lbl_8057305C/n;
   obj=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,0x24);
@@ -413,17 +411,18 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     void *obj;
 
     e = &lbl_804027B8[arg1];
-    if (lbl_804027B8[arg1].enabled == 0) return;
-    level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
-    if (level < 1) return;
-    if (level <= 10) {
-        t = fn_80381560(level) - lbl_8057305C;
-        fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
-        obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
-        M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
-        M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
-        if (arg1 == 1) fn_8015927C(arg0, t);
-        else if (arg1 == 0) fn_801590DC(arg0, t);
+    if (lbl_804027B8[arg1].enabled != 0) {
+        level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
+        if (level >= 1) {
+            if (level > 10) return;
+            t = fn_80381560(level) - lbl_8057305C;
+            fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
+            obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
+            M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
+            M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
+            if (arg1 == 1) fn_8015927C(arg0, t);
+            else if (arg1 == 0) fn_801590DC(arg0, t);
+        }
     }
 }
 
