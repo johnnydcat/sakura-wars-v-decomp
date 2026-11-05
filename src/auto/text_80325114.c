@@ -9,8 +9,7 @@ struct Tree80326 {
  virtual Type80326 *type();
 };
 extern "C" void fn_803263C0(void *, s32);
-static inline void SetTree80326(void *obj, s32 value) {
- Type80326 *wanted = lbl_804E73D0;
+static inline void SetTree80326(void *obj, s32 value, Type80326 *wanted = lbl_804E73D0) {
  Type80326 *type = ((Tree80326 *)obj)->type();
  int found;
  while (type) {
@@ -428,6 +427,7 @@ dst->channel.a=tmp.channel.a;
 fn_80325630(arg0,arg1,arg2,arg3,(Color32 *)(colors ? (u32)out : 0));
 }
 
+#pragma global_optimizer off
 void fn_80325CD0(u64 *arg0, void *arg1, s32 *arg2) {
     M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
     M2C_UNK fn_803127D0();
@@ -489,7 +489,7 @@ void fn_80325CD0(u64 *arg0, void *arg1, s32 *arg2) {
     *(volatile f32 *)0xCC008000 = temp_f1;
     *(volatile f32 *)0xCC008000 = temp_f2;
 }
-
+#pragma global_optimizer reset
 void *fn_80325FB0(void *arg0) {
     M2C_UNK memset(void *, s32, s32);
     M2C_UNK fn_80345F00(void *);
@@ -854,10 +854,11 @@ extern "C" void fn_80326C40(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" void fn_80326CB0(void *arg0, s32 value) {
- u8 *obj = M2C_FIELD(arg0, u8 **, 0x10);
  u8 *a, *b, *c;
  u8 *end1, *end2, *end3;
+ u8 *obj = M2C_FIELD(arg0, u8 **, 0x10);
  SetTree80326(obj,value);
  end1=obj+0x14;
  for (a=M2C_FIELD(obj,u8 **,0x14); a!=end1; a=*(u8 **)a) {
@@ -873,7 +874,26 @@ extern "C" void fn_80326CB0(void *arg0, s32 value) {
   }
  }
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_803427D0(s32,s32);
+extern "C" void *fn_8032A2D0(void *,void *);
+extern "C" void *fn_8032B2C0(void *,void *,void *);
+extern "C" void *fn_8032B880(void *,void *,void *);
+extern "C" void *fn_8032CCD0(void *,void *,void *);
+extern "C" void *fn_80324FA0(void *,void *,void *);
+extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
+if(tag==0x70616E31) {  void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0;}
+if(tag==0x70696331) { Resource80326 copy=*arg2; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
+if(tag==0x74787431) { Resource80326 copy=*arg2; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
+if(tag==0x776E6431) { Resource80326 copy=*arg2; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
+if(tag==0x626E6431) { Resource80326 copy=*arg2; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
+return 0;
 #pragma cplusplus reset
+}
+
+#pragma cplusplus reset
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 #pragma fp_contract off
@@ -1023,7 +1043,7 @@ void fn_80328FA0(void *arg0, u8 arg1, const s32 *arg2) {
 void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
     u32 v;
     u8 *p;
-    s16 c;
+    s32 c;
     u8 b;
 
     if (arg1 - 0x10 > 0xF) {
@@ -1031,9 +1051,9 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
             if (arg1 <= 3) {
                 if (((M2C_FIELD(arg0, u32 *, 0x50) >> 7) & 1) >= 1) {
                     v = M2C_FIELD(arg0, u32 *, 0x4C);
-                    p = ((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14 + (M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0)));
+                    p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
                     c = arg2 < 0 ? 0 : arg2;
-                    b = c > 0xFF ? 0xFF : c;
+                    b = (s16)c > 0xFF ? 0xFF : c;
                     switch (arg1 & 3) {
                     case 0: p[0] = b; return;
                     case 1: p[1] = b; return;
@@ -1054,7 +1074,7 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
     } else {
         u32 idx = (arg1 - 0x10) >> 2;
         c = arg2 < 0 ? 0 : arg2;
-        b = c > 0xFF ? 0xFF : c;
+        b = (s16)c > 0xFF ? 0xFF : c;
         switch ((arg1 - 0x10) & 3) {
         case 0: M2C_FIELD((u8 *)arg0 + idx * 4, u8 *, 0x3C) = b; return;
         case 1: M2C_FIELD((u8 *)arg0 + idx * 4, u8 *, 0x3D) = b; return;
