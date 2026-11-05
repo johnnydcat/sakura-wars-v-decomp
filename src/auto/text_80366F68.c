@@ -375,6 +375,12 @@ void *fn_80366F68(void *arg0) {
     return arg0;
 }
 
+void fn_8036722C(void *arg0) {
+ s32 i; u8 *p = arg0;
+ for(i=0;i<32;i++,p+=12) { M2C_FIELD(p,s32*,0xC1C)=M2C_FIELD(p,s32*,0xC18); M2C_FIELD(p,s32*,0xC18)=M2C_FIELD(p,s32*,0xC14); }
+ M2C_FIELD(arg0,s32*,0xD94)=0;
+}
+
 s32 fn_803674B8(u8 *arg0, u32 arg1, u32 arg2) {
     typedef struct HashNode {
         u16 unk0;
@@ -4200,10 +4206,11 @@ fn_80370960(arg0);
 M2C_FIELD(arg0,u32*,4)&=0x7FFFFFFF;
 if(M2C_FIELD(arg0,s32*,0x30)==0) {
 buffer=fn_8037CF7C(M2C_FIELD(arg0,s32*,0x24),0);
+M2C_FIELD(arg0,void**,0x20)=buffer;
 } else {
 buffer=(void*)fn_8037D2CC(M2C_FIELD(arg0,s32*,0x30),M2C_FIELD(arg0,s32*,0x24),0);
-}
 M2C_FIELD(arg0,void**,0x20)=buffer;
+}
 if(M2C_FIELD(arg0,void**,0x20)==0) {
 fn_8036A57C(3,0x73);
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
@@ -5377,7 +5384,7 @@ M2C_UNK fn_80374E8C(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039840C(void *, void *, void *);
     void *temp;
 
-    if ((u32)((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) + 0x0D000000) == 0U) {
+    if ((u32)((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) + 0x0D000000) <= 0U) {
         if (M2C_FIELD(arg0, s32 *, 4) & 0x400) {
             fn_8039840C((u8 *)arg0 + 0x14, (u8 *)arg0 + 0x68, (u8 *)arg0 + 0xC4);
         } else {
@@ -5389,7 +5396,7 @@ M2C_UNK fn_80374E8C(s32 arg0, s32 arg1) {
                     (u8 *)M2C_FIELD(temp, s32 *, 0x3C) + 0x3C);
     } else if (M2C_FIELD(arg0, s32 *, 4) & 0x400) {
         fn_8039840C((u8 *)arg0 + 0x14, (u8 *)arg0 + 0x68, (u8 *)arg0 + 0xC4);
-    } else if ((u32)((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) + 0x0C000000) == 0U) {
+    } else if ((u32)((M2C_FIELD(arg0, u32 *, 0x40) & 0xFF000000) + 0x0C000000) <= 0U) {
         M2C_FIELD(arg0, s32 *, 0x94) = fn_80374378((void *)arg0);
         fn_8039840C((u8 *)arg0 + 0x14, (u8 *)arg0 + 0x68, NULL);
         fn_803744A8((void *)arg0);
