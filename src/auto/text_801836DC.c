@@ -37,6 +37,12 @@ typedef struct Big72 {
     u32 w[18];
 } Big72;
 typedef struct DrawQuad { u32 words[16]; } DrawQuad;
+static inline void Draw_SetIndex(void *ctx, u32 value) {
+ if (M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)!=value) {
+ fn_80362BB0((s32)ctx);
+ M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=value&65535;
+ }
+}
 extern const DrawQuad lbl_803C4DF0;
 M2C_UNK fn_801BC0DC(void *);
 M2C_UNK fn_8036AF3C(s32, f32);
@@ -6768,7 +6774,7 @@ void fn_8019F990(void *arg0) {
     }
 }
 
-#pragma optimization_level 3
+#pragma global_optimizer off
 void fn_8019F9F4(u8 *arg0) {
 M2C_UNK fn_8000FC28(); M2C_UNK fn_8000FC40(); M2C_UNK fn_8000FB90(s32);
 M2C_UNK fn_800B3E2C(void *,s32);
@@ -6813,7 +6819,7 @@ i++; p+=0x14;
 }while(i<4);
 fn_8000FC40();
 }
-#pragma optimization_level reset
+#pragma global_optimizer reset
 void fn_8019FB7C(void *arg0) {
     extern void *lbl_8056FFC8;
     extern const f32 lbl_8057352C;
