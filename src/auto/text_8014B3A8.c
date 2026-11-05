@@ -43,14 +43,6 @@ static inline BOOL isMgrBusy(void *mgr) {
     return busy;
 }
 
-static inline void clearIdleFlag(void *mgr, void *scene) {
-    void *obj = M2C_FIELD(getScene88(scene), void **, 0x8C);
-
-    if (!isMgrBusy(mgr)) {
-        M2C_FIELD(obj, u32 *, 4) &= ~0x10;
-    }
-}
-
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
