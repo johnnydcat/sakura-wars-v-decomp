@@ -1,5 +1,47 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct Action8015 {
+ u8 pad[0x10];
+ virtual s32 slot0(s32,s32) = 0;
+ virtual s32 slot1(s32,s32) = 0;
+ virtual s32 slot2(s32,s32) = 0;
+ virtual s32 slot3(s32,s32) = 0;
+ virtual s32 slot4(s32,s32) = 0;
+ virtual s32 slot5(s32,s32) = 0;
+ virtual s32 slot6(s32,s32) = 0;
+ virtual s32 slot7(s32,s32) = 0;
+ virtual s32 slot8(s32,s32) = 0;
+ virtual s32 slot9(s32,s32) = 0;
+ virtual s32 slot10(s32,s32) = 0;
+ virtual s32 slot11(s32,s32) = 0;
+ virtual s32 slot12(s32,s32) = 0;
+ virtual s32 slot13(s32,s32) = 0;
+ virtual s32 slot14(s32,s32) = 0;
+ virtual s32 slot15(s32,s32) = 0;
+ virtual s32 slot16(s32,s32) = 0;
+ virtual s32 slot17(s32,s32) = 0;
+ virtual s32 slot18(s32,s32) = 0;
+ virtual s32 slot19(s32,s32) = 0;
+ virtual s32 slot20(s32,s32) = 0;
+ virtual s32 slot21(s32,s32) = 0;
+ virtual s32 slot22(s32,s32) = 0;
+ virtual s32 slot23(s32,s32) = 0;
+ virtual s32 slot24(s32,s32) = 0;
+ virtual s32 slot25(s32,s32) = 0;
+ virtual s32 slot26(s32,s32) = 0;
+ virtual s32 slot27(s32,s32) = 0;
+ virtual s32 slot28(s32,s32) = 0;
+ virtual s32 slot29(s32,s32) = 0;
+ virtual s32 slot30(s32,s32) = 0;
+ virtual s32 slot31(s32,s32) = 0;
+ virtual s32 slot32(s32,s32) = 0;
+ virtual s32 slot33(s32,s32,s32) = 0;
+ virtual s32 slot34(s32,s32) = 0;
+ virtual s32 slot35(s32,s32) = 0;
+};
+#pragma cplusplus reset
+
 typedef struct Motion8015 {
  s32 type;
  f32 a,b,c,x,y;
@@ -443,13 +485,16 @@ extern const f32 lbl_80573068;
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
 f32 scale=lbl_80573068;
 struct Entry804027B8 *e=&lbl_804027B8[arg1];
-void *obj=(void*)M2C_FIELD(arg0,s32**,0x60)[e->index];
+void **objects=M2C_FIELD(arg0,void***,0x60);
+void *obj;
+s32 index=e->index;
 s32 fn_801C0B18(s32);
 s32 level;
 void *data;
 s16 total,n,d,r;
 s32 adjust;
-M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[e->index],f32*,0x150)=scale;
+obj=objects[index];
+M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[index],f32*,0x150)=scale;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[M2C_FIELD(e,s32*,8)],f32*,0x150)=scale;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[M2C_FIELD(e,s32*,0x14)],f32*,0x150)=scale;
 if(!e->enabled || !(M2C_FIELD(obj,u32*,0xF0)&0x8000)) {
@@ -494,13 +539,13 @@ M2C_UNK fn_801590DC(void *arg0,f32 arg1) {
 }
 
 M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
-    s32 fn_8019F284(s32, s32);
     M2C_UNK fn_80159420(void *, s32, s32, f32);
+    s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
-    void *self;
     s16 level;
-    void *data;
+    void *self;
     s16 mod;
+    void *data;
 
     self = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
     level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), 1);
