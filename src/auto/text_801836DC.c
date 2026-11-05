@@ -68,6 +68,11 @@ static inline void Vec4Copy_Set(Vec4Copy *v, f32 x, f32 y, f32 z, f32 w) {
 v->x=x; v->y=y; v->z=z; v->w=w;
 }
 
+static inline void Vec4Copy_SetPoint(Vec4Copy *v, f32 x, f32 y, f32 z) {
+extern f32 lbl_805736D4;
+v->x=x; v->y=y; v->z=z; v->w=lbl_805736D4;
+}
+
 typedef struct Pair8 {
     u32 unk0;
     u32 unk4;
@@ -10722,6 +10727,7 @@ extern "C" s32 fn_801A62EC(void *arg0, void *arg1) {
 }
 
 #pragma use_lmw_stmw on
+extern "C" s32 fn_801CC084(s32);
 extern "C" s32 fn_801A64EC(void *arg0, s32 arg1) {
 s32 fn_80169A2C(s32,s32,s32);
 u32 id;
@@ -10735,7 +10741,9 @@ u32 value;
 s32 j, col;
 void *p;
 s32 category;
-if (isUnset(M2C_FIELD(arg0,s32*,0x94)) && M2C_FIELD(arg0,s32*,0x94)!=7) {
+s32 check;
+check=fn_801CC084(M2C_FIELD(arg0,s32*,0x94))==0;
+if (check && M2C_FIELD(arg0,s32*,0x94)!=7) {
 category=0;
 switch(arg1) {
 case 0: case 1: category=2;break;
