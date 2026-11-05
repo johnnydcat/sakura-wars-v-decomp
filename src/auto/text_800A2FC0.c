@@ -7264,14 +7264,14 @@ extern "C" M2C_UNK fn_800C3548(void *arg0) {
 extern "C" s32 fn_800C3A38(s32 arg0, void *arg1, u32 arg2) {
 M2C_UNK fn_800C3C08(s32,s32,s32);
 extern const char lbl_803B9898[];
-s32 offset;
 void *p, *q, *t;
+s32 offset;
 u32 i, idx;
 s32 entry, value;
 if(arg2>=M2C_FIELD(M2C_FIELD(arg1,void**,0x14),u32*,0x18)) p=NULL;
 else p=M2C_FIELD(arg1,void***,0x1C)[arg2];
 fn_80379D08(lbl_803B9898+0xF5,M2C_FIELD(M2C_FIELD(p,void**,0x14),s32*,0x10),lbl_803B9898);
-for(offset=0,i=0;i<M2C_FIELD(M2C_FIELD(p,void**,0x14),u32*,0x14);i++,offset+=4) {
+for(i=0,offset=0;i<M2C_FIELD(M2C_FIELD(p,void**,0x14),u32*,0x14);offset+=4,i++) {
 if(i>=M2C_FIELD(M2C_FIELD(p,void**,0x14),u32*,0x14)) q=NULL;
 else q=M2C_FIELD(M2C_FIELD(p,void**,0x18),void**,offset);
 t=M2C_FIELD(q,void**,0x14);
