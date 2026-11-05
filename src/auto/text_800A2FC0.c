@@ -10237,7 +10237,7 @@ u16 *fn_800D6420(void) {
 void fn_800D6448(void) {
     M2C_UNK fn_8000905C(M2C_UNK);
     M2C_UNK fn_80009D30();
-    M2C_UNK fn_800D6480(M2C_UNK);
+    void fn_800D6480(s32);
     M2C_UNK fn_800D8848(M2C_UNK);
     fn_800D8848(0);
     fn_80009D30();
@@ -10245,7 +10245,7 @@ void fn_800D6448(void) {
     fn_800D6480(0);
 }
 
-M2C_UNK fn_800D6480(s32 arg0) {
+void fn_800D6480(s32 arg0) {
 extern s32 lbl_8056FEB0;
 s32 i;
 if(arg0) {
@@ -10277,7 +10277,7 @@ void fn_800D65AC(void) {
 
 void fn_800D65D0(void) {
     M2C_UNK fn_8000C684();
-    M2C_UNK fn_800D6480(M2C_UNK);
+    void fn_800D6480(s32);
     M2C_UNK fn_800D63D8(void);
 
     fn_800D63D8();
