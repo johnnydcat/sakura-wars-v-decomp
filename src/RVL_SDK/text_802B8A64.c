@@ -324,6 +324,29 @@ s32 fn_802B8EF0(void) {
     return 0;
 }
 
+s32 fn_802B90A0(s32 arg0,s32 arg1,s32 arg2,s32 *arg3) {
+extern char lbl_804160B8[]; extern s32 lbl_8056F5E8;
+void *iosAllocAligned(s32,u32,u32); s32 iosFree(s32,void *); M2C_UNK memset(void*,s32,s32);
+s32 fn_8021AD08(char*,u32,const char*,...); s32 IOS_Open(const char*,s32);
+char *base=lbl_804160B8; s32 ret=arg2; u8 *buf=0; s32 err;
+if(arg3==0) ret=-4;
+else {
+buf=iosAllocAligned(lbl_8056F5E8,0x80,0x20);
+if(buf==0) fn_802B8D40(base+0x154,lbl_8056F5E8,0x80,buf);
+if(buf==0) {fn_802B8D40(base+0x178);ret=-0x16;}
+else {
+memset(buf,0,0x80);
+fn_8021AD08((char*)buf+0x40,0x40,base+0x19C,arg0,arg1,arg2);
+fn_802B8C90(base+0x1B0,buf+0x40);
+ret=IOS_Open((char*)buf+0x40,0);
+fn_802B8C90(base+0x1C4,ret);
+*arg3=ret;
+}
+}
+if(buf!=0) { err=iosFree(lbl_8056F5E8,buf); if(err<0) fn_802B8D40(base+0x108,lbl_8056F5E8,buf,err); }
+return ret;
+}
+
 s32 fn_802B91F0(s32 arg0,s32 arg1,s32 arg2) {
 void *iosAllocAligned(s32,u32,u32);
 s32 iosFree(s32,void*);
@@ -511,25 +534,36 @@ void fn_802BC460(void) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     u16* base = lbl_804A65E8;
     M2C_UNK level;
+    u16* src;
+    u16* dst;
+    u32 mask;
     u64 x;
+    u32 hi;
+    u32 lo;
     int n;
 
     level = OSDisableInterrupts();
+    src = base + 0x3C;
+    dst = base;
     lbl_80570280 |= lbl_80570270;
+    mask = 0xFFFFFFFF;
     lbl_80570270 = 0;
     *(volatile u64*)&lbl_80570288 |= *(volatile u64*)&lbl_80570278;
     while (*(volatile u64*)&lbl_80570278 != 0) {
         x = *(volatile u64*)&lbl_80570278;
-        n = __cntlzw((u32)(x >> 32));
-        if (n >= 32) {
-            n = __cntlzw((u32)(x & 0xFFFFFFFF)) + 32;
+        hi = __cntlzw((u32)(x >> 32));
+        lo = (u32)x & mask;
+        if (hi < 32) {
+            n = hi;
+        } else {
+            n = __cntlzw(lo) + 32;
         }
-        base[n] = base[n + 0x3C];
+        dst[n] = src[n];
         *(volatile u64*)&lbl_80570278 &= ~fn_80215E54(1, 63 - n);
     }
     lbl_805702E8 = 1;
     lbl_805702E4 = 1;
-    lbl_805702AC = *(u32*)((u8*)base + 0x120);
+    lbl_805702AC = *(u32*)((u8*)(base + 0x78) + 0x30);
     OSRestoreInterrupts(level);
 }
 
@@ -905,6 +939,43 @@ void fn_802BEBD0(void) {
         lbl_804A6778[i] = crc;
     }
     lbl_80570314 = 1;
+}
+
+s32 fn_802BECB0(void) {
+#pragma dont_inline on
+    extern u32 lbl_804A6778[];
+    extern s32 lbl_80570314;
+    u8 buf[28];
+    u16 *v = (u16 *)(lbl_804A6778 + 0x100);
+    u8 *e = (u8 *)(lbl_804A6778 + 0x106);
+    u8 *p = buf;
+    s32 n;
+    u32 crc;
+    buf[0] = v[0] >> 8; buf[1] = v[0];
+    buf[2] = v[3] >> 8; buf[3] = v[3];
+    buf[4] = v[6] >> 8; buf[5] = v[6];
+    buf[6] = v[9] >> 8; buf[7] = v[9];
+    buf[8] = v[1] >> 8; buf[9] = v[1];
+    buf[10] = v[4] >> 8; buf[11] = v[4];
+    buf[12] = v[7] >> 8; buf[13] = v[7];
+    buf[14] = v[10] >> 8; buf[15] = v[10];
+    buf[16] = v[2] >> 8; buf[17] = v[2];
+    buf[18] = v[5] >> 8; buf[19] = v[5];
+    buf[20] = v[8] >> 8; buf[21] = v[8];
+    buf[22] = v[11] >> 8; buf[23] = v[11];
+    buf[24] = e[0];
+    buf[25] = e[1];
+    buf[26] = e[2];
+    buf[27] = e[3];
+    if (lbl_80570314 == 0) {
+        fn_802BEBD0();
+    }
+    crc = -1;
+    n = 28;
+    while (--n >= 0) {
+        crc = (crc >> 8) ^ lbl_804A6778[(u8)crc ^ *p++];
+    }
+    return crc ^ -1;
 }
 
 void fn_802BF030(s32 arg0, s32 arg1) {
