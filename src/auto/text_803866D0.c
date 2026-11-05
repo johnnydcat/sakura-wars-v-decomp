@@ -7522,7 +7522,7 @@ s32 r,gc,bc;
 a=fn_8039AE80((u8)arg0);b=fn_8039AE80((u8)(arg0>>8));c=fn_8039AE80((u8)(arg0>>16));d=fn_8039AE80((u32)arg0>>24);
 e=fn_8039AE80((u8)arg1);f=fn_8039AE80((u8)(arg1>>8));g=fn_8039AE80((u8)(arg1>>16));h=fn_8039AE80((u32)arg1>>24);
 r=((s32 (*)(f32))fn_8039AE54)(farg0*(e-a)+a);gc=((s32 (*)(f32))fn_8039AE54)(farg0*(f-b)+b);bc=((s32 (*)(f32))fn_8039AE54)(farg0*(g-c)+c);
-return (((gc<<8)&0xFF00)|(r&0xFF))|(((bc<<16)&0xFF0000)|(((s32 (*)(f32))fn_8039AE54)(farg0*(h-d)+d)<<24));
+return (((gc<<8)&0xFF00&~0xFF)|(r&0xFF))|(((bc<<16)&0xFF0000&~0xFF000000)|(((s32 (*)(f32))fn_8039AE54)(farg0*(h-d)+d)<<24));
 }
 
 s32 fn_803A0DFC(const f32 *arg0) {
