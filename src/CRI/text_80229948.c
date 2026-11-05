@@ -5,6 +5,7 @@ extern u8 lbl_804552C4[12];
 s32 fn_80304440(void *);
 s32 fn_803086D0(void *);
 void fn_8034BE40(void *, u32);
+s32 fn_802554A0(void *, s32);
 extern const f32 lbl_803CC6E0[4];
 static inline void CriAdvance41FF0(void *obj, void *out, s32 count) {
  s32 offset=M2C_FIELD(obj,s32*,0x10);
@@ -15704,6 +15705,7 @@ M2C_UNK memcpy();
 u8 buf[6];
 u8 *p;
 s32 n,m,total,i,found,value;
+s32 last;
 *arg2=0;
 found=fn_80257470(M2C_FIELD(arg0,s32 *,0),M2C_FIELD(arg0,s32 *,4),arg1);
 if(found) { *arg2=fn_802573D0((u8 *)found); return found; }
@@ -15717,8 +15719,8 @@ for(i=0;i<total;p++,i++) {
 value=fn_802573D0(p);
 if(value&arg1) { *arg2=value; return (s32)(M2C_FIELD(arg0,u8 **,0)+M2C_FIELD(arg0,s32 *,4)-n+i); }
 }
-total=fn_80257470(M2C_FIELD(arg0,s32 *,8),M2C_FIELD(arg0,s32 *,12),arg1);
-if(total) { *arg2=fn_802573D0((u8 *)total); return total; }
+last=fn_80257470(M2C_FIELD(arg0,s32 *,8),M2C_FIELD(arg0,s32 *,12),arg1);
+if(last) { *arg2=fn_802573D0((u8 *)last); return last; }
 return 0;
 }
 #pragma use_lmw_stmw reset
