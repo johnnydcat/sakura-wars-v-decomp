@@ -590,6 +590,7 @@ s32 fn_80217ED0(MslFile *file) {
     return (flush_result || close_result) ? -1 : 0;
 }
 
+#pragma dont_inline on
 s32 fn_80217F8C(MslFile *file) {
  s32 fn_802161FC(void);
  s32 fn_80218168(MslFile *);
@@ -612,7 +613,7 @@ s32 fn_80217F8C(MslFile *file) {
  file->buffer_len=0;
  return 0;
 }
-
+#pragma dont_inline reset
 s32 fn_802180C0(MslFile *file) {
     extern s32 lbl_80570068;
     u8 kind;
@@ -1852,6 +1853,47 @@ f64 fn_80224028(f64 x) {
         }
     }
 }
+
+f64 fn_802240F0(f64 x) {
+ extern const f64 lbl_80574F18,lbl_80574F20;
+ s32 high,exponent,mask;
+ u32 low,lowMask,sum;
+ high=((s32 *)&x)[0];
+ low=((u32 *)&x)[1];
+ exponent=((high>>20)&0x7FF)-0x3FF;
+ if(exponent<20) {
+ if(exponent<0) {
+ if(lbl_80574F18+x>lbl_80574F20) {
+ if(high>=0) {low=0;high=0;}
+ else if((high&0x7FFFFFFF)|low) {high=0xBFF00000;low=0;}
+ }
+ } else {
+ mask=0xFFFFF>>exponent;
+ if((low|(high&mask))==0) return x;
+ if(lbl_80574F18+x>lbl_80574F20) {
+ if(high<0) high+=0x100000>>exponent;
+ high&=~mask;low=0;
+ }
+ }
+ } else if(exponent>=52) {
+ if(exponent==0x400) return x+x;
+ return x;
+ } else {
+ lowMask=0xFFFFFFFFU>>(exponent-20);
+ if((low&lowMask)==0) return x;
+ if(lbl_80574F18+x>lbl_80574F20) {
+ if(high<0) {
+ if(exponent==20) high++;
+ else {sum=low+(1U<<(52-exponent));if(sum<low) high++;low=sum;}
+ }
+ low&=~lowMask;
+ }
+ }
+ ((s32 *)&x)[0]=high;
+ ((u32 *)&x)[1]=low;
+ return x;
+}
+
 #pragma pop
 f64 fn_80224240(f64 x, s32 *eptr) {
     extern const f64 lbl_80574F28;
