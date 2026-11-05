@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 static inline void ReleaseSlot_8026FE60(s32 type, void *slot) {
 void *obj;
 if(type==5) {
@@ -11150,21 +11151,25 @@ s32 fn_8027B92C(s32 arg0) {
     s32 fn_80280CE4(s32, s32);
     s32 a;
     s32 b;
+    s32 t;
 
     if (fn_8027E748(arg0, 5) == 0) {
         a = 1;
     } else {
-        a = fn_80280CE4(arg0, 6) | fn_80280CC4(arg0, 6);
+        t = fn_80280CC4(arg0, 6);
+        a = t | fn_80280CE4(arg0, 6);
     }
     if (fn_8027E748(arg0, 6) == 0) {
         b = 1;
     } else {
-        b = fn_80280CE4(arg0, 7) | fn_80280CC4(arg0, 7);
+        t = fn_80280CC4(arg0, 7);
+        b = t | fn_80280CE4(arg0, 7);
     }
     if (a != 0 && b != 0) {
         return 1;
+    } else {
+        return 0;
     }
-    return 0;
 }
 
 s32 fn_8027C098(void *arg0) {
