@@ -2187,6 +2187,25 @@ void fn_800A142C(void) {
     fn_800A1348();
 }
 
+void fn_800A1430(void *arg0) {
+extern const char lbl_803B8BCC[];
+void fn_80379EB8(const char *, ...);
+Variant v;
+void *obj;
+s32 count,value,result;
+if(M2C_FIELD(arg0,s32*,0x24)==0) value=M2C_FIELD(arg0,s32*,0x14); else if(M2C_FIELD(arg0,s32*,0x24)==1) value=(s32)M2C_FIELD(arg0,f32*,0x14); else value=0;
+if(value==0) {
+if(M2C_FIELD(arg0,s32*,0x38)==0) value=M2C_FIELD(arg0,s32*,0x28); else if(M2C_FIELD(arg0,s32*,0x38)==1) value=(s32)M2C_FIELD(arg0,f32*,0x28); else value=0;
+result=fn_80098FE8((void*)(M2C_FIELD(arg0,s32*,0x294)+0x630),value);
+if(result<0) fn_80379EB8(lbl_803B8BCC+0x14);
+else M2C_FIELD(M2C_FIELD(arg0,void**,0x294),s32*,0x628)=result;
+}
+v.obj=NULL; v.value.i=0; v.type=0;
+M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
+fn_8009AE54((s32)arg0+0x29C,&v);
+if(&v.obj != NULL) { obj=v.obj; if(obj != NULL) { count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count; if(count==0) fn_8037D0E8(obj,0); } }
+}
+
 void fn_800A1550(void *arg0) {
     extern const char lbl_803B8BCC[];
     void fn_80379EB8(const char *, ...);
