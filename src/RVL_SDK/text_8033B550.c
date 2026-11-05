@@ -1340,8 +1340,7 @@ void fn_8033F440(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     v4 = (f32) arg4;
     d = (f32) fn_802247DC(v1 * v1 + v2 * v2);
     if (d <= v3) {
-        M2C_FIELD(arg0, f32 *, 4) = lbl_805754A8;
-        M2C_FIELD(arg0, f32 *, 0) = lbl_805754A8;
+        M2C_FIELD(arg0, f32 *, 0) = M2C_FIELD(arg0, f32 *, 4) = lbl_805754A8;
     } else if (d >= v4) {
         M2C_FIELD(arg0, f32 *, 0) = v1 / d;
         M2C_FIELD(arg0, f32 *, 4) = v2 / d;
@@ -5961,6 +5960,7 @@ void fn_80357820(s32 arg0) {
     }
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_803578B0(void) {
 M2C_UNK memcpy(void *, void *, s32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -5968,27 +5968,33 @@ extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808;
 SCControl *ctrl=(SCControl *)Control_804EF140;
 u8 *buf;
-while (++ctrl->unk15A < 2) {
+u8 status;
+u8 index;
+again:
+index=ctrl->unk15A+1;
+ctrl->unk15A=index;
+if(index < 2) {
 ctrl->unk159=0;
-if (NANDPrivateOpenAsync((s32)ctrl->unk164[ctrl->unk15A],(s32)ctrl->unk8,1,(s32)OpenCallbackFromReload,ctrl->unk94)==0) return;
+if (NANDPrivateOpenAsync((s32)ctrl->unk164[index],(s32)ctrl->unk8,1,(s32)OpenCallbackFromReload,ctrl->unk94)==0) return;
+goto again;
 }
-if (ctrl->unk160 != 0) {
+if (ctrl->unk160 == 0) { status=3; } else {
 buf=(u8 *)ctrl->unk16C[0];
 memset(buf,0,0x4000);
 memcpy(buf,"SCv0",4);
 memcpy(buf+0x3FFC,"SCed",4);
 *(u16 *)(buf+6)=8;
 ctrl->unk17C[0]=ctrl->unk174[0];
+status=3;
 }
 *(u8 *)0x800038FF=0;
 if (M2C_FIELD(ctrl,void **,0x15C)) {
 ((void (*)(s32))M2C_FIELD(ctrl,void **,0x15C))(ctrl->unk160);
 M2C_FIELD(ctrl,void **,0x15C)=0;
 }
-BgJobStatus_80570808=3;
+BgJobStatus_80570808=status;
 }
-
-#pragma pop
+#pragma global_optimizer reset
 void fn_803579E0(void) {
     M2C_UNK fn_803578B0();
     fn_803578B0();
