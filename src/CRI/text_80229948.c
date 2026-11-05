@@ -15990,12 +15990,16 @@ void fn_80288B94(void *arg0, s32 arg1, u8 *arg2) {
     void fn_80288C80(void *, u8 *, u8 *);
     void fn_80288E60(void *, u8 *, u8 *);
     typedef void (*Fn)(u8 *, u8 *, f32, f32);
+    s32 sa;
+    s32 sb;
     s32 a;
     s32 b;
     u8 *work;
     Fn cb;
 
-    fn_80287FF4(arg0, arg1, &a, &b);
+    fn_80287FF4(arg0, arg1, &sa, &sb);
+    b = sb;
+    a = sa;
     work = arg2 + 0x400;
     memset(arg2, 0, 0x400);
     if (fn_80287C54() == 1) {
