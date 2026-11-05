@@ -76,6 +76,7 @@ struct ActorVt {
     virtual void v45(s32 arg);
     virtual void v46(); virtual void v47(s32 arg0, s32 arg1); virtual void v48(); virtual void v49();
 };
+extern "C" static inline void ActorVt_v44_19(void *obj) { ((ActorVt *) obj)->v44(0x19, 1, -1); }
 
 extern "C" s32 fn_801CC084(s32);
 extern "C" s32 fn_801C113C(void *);
@@ -18688,6 +18689,31 @@ extern "C" void fn_80134BDC(void *arg0, s32 arg1) {
         *(s32 *)(obj + 0xE8) |= 2;
     }
 }
+
+#pragma cplusplus reset
+void *fn_80134EB4(void *arg0) {
+    M2C_UNK fn_80193AF0(void *);
+    s32 fn_80381544(f32);
+    f32 fn_80381560(s32);
+    f32 fn_8039DF18(f32);
+    s32 n;
+
+    fn_80193AF0(arg0);
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FF848;
+    M2C_FIELD(arg0, u8 **, 0x34) = lbl_803FF848 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    M2C_FIELD(arg0, s32 *, 0x6C) = -M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4CC);
+    M2C_FIELD(arg0, f32 *, 0x70) = lbl_80572CCC;
+    n = fn_80381544(lbl_80572CDC);
+    if (fn_80381560((s32) fn_8039DF18((f32) (M2C_FIELD(arg0, s32 *, 0x6C) - M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x4CC)))) < (f32) n) {
+        M2C_FIELD(arg0, s32 *, 0x68) = 1;
+    } else {
+        void *p = M2C_FIELD(arg0, void **, 0x4C);
+        M2C_FIELD(M2C_FIELD(p, void **, 0x10), void (**)(void *, s32, s32, s32), 0xB8)(p, 0x19, 1, -1);
+    }
+    return arg0;
+}
+
 #pragma pop
 #pragma cplusplus reset
 
