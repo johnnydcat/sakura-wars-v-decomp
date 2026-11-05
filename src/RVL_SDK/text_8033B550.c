@@ -28,7 +28,7 @@ u32 SCCheckStatus(void) {
 #pragma global_optimizer reset
 typedef struct AlarmLink { void *handler; u32 tag; s64 fire; struct AlarmLink *prev, *next; } AlarmLink;
 #include "stdarg.h"
-extern char OSPanicMessages_804282F0[];
+extern char lbl_804282F0[];
 u8 lbl_804F7600[4608];
 u8 lbl_804F8800[4608];
 u8 lbl_804F9A00[3456];
@@ -6778,12 +6778,14 @@ void fn_8035AB20(void) {
  extern u8 lbl_8057088C,lbl_80570888,lbl_80570884;
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  s32 i;
- s32 *a; s32 *b; s32 *c;
+ u8 *base=lbl_804F7600;
+ s32 *a=(s32 *)(base+0);
+ s32 *b=(s32 *)lbl_804F8800;
+ s32 *c=(s32 *)lbl_804F9A00;
  lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
- a=(s32 *)lbl_804F7600; b=(s32 *)lbl_804F8800; c=(s32 *)lbl_804F9A00;
  lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
- for(i=288;i!=0;i--) {*a++=0; *b++=0; *c++=0;}
+ for(i=0;i<288;i++) {*a++=0; *b++=0; *c++=0;}
  memset(&lbl_8057088C,0,3);
  memset(&lbl_80570888,0,3);
  memset(&lbl_80570884,0,3);
