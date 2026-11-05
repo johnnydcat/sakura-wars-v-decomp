@@ -11110,6 +11110,42 @@ return arg0;
 }
 #pragma cplusplus reset
 
+void fn_800E1CC0(void *arg0) {
+    extern f32 lbl_805721C0;
+    extern f32 lbl_805721C4;
+    extern f32 lbl_805721CC;
+    extern f32 lbl_805721D0;
+    u32 state;
+
+    M2C_FIELD(arg0, f32 *, 0xC) -= lbl_805721C4;
+    if (M2C_FIELD(arg0, f32 *, 0xC) > lbl_805721C0) {
+        return;
+    }
+    state = M2C_FIELD(arg0, u32 *, 4);
+    switch (state) {
+    case 0xFFFFFFFF:
+        M2C_FIELD(arg0, u32 *, 4) = 0;
+        M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721CC / M2C_FIELD(arg0, f32 *, 0x14);
+        break;
+    case 5:
+        M2C_FIELD(arg0, u32 *, 4) = state + 1;
+        M2C_FIELD(arg0, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 0x28) + 1;
+        M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721D0 / M2C_FIELD(arg0, f32 *, 0x14);
+        break;
+    case 6:
+        M2C_FIELD(arg0, u32 *, 4) = 0xFFFFFFFF;
+        M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721CC / M2C_FIELD(arg0, f32 *, 0x14);
+        break;
+    default:
+        M2C_FIELD(arg0, u32 *, 4) = state + 1;
+        M2C_FIELD(arg0, s32 *, 0x28) = M2C_FIELD(arg0, s32 *, 0x28) + 1;
+        M2C_FIELD(arg0, f32 *, 0xC) = lbl_805721CC / M2C_FIELD(arg0, f32 *, 0x14);
+        break;
+    }
+}
+
 void fn_800E21C8(void *arg0) {
     s32 fn_800193A4();
     s32 fn_80019FEC();
