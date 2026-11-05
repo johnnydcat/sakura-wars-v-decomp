@@ -20488,9 +20488,9 @@ M2C_UNK fn_8012FF88(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void fn_80130074(s32 arg0) {
-    M2C_UNK fn_8012E4C8(s32);
-    fn_8012E4C8(arg0 - 0x34);
+void fn_80130074(s32 arg0, s32 arg1) {
+    void fn_8012E4C8(void *, s32);
+    fn_8012E4C8((void *)(arg0 - 0x34), arg1);
 }
 
 void fn_8013007C(s32 arg0) {
@@ -24322,8 +24322,8 @@ extern "C" void fn_8013BD84(void *arg0) {
     fn_803ABC68(arg0);
     q.x = M2C_FIELD(arg0, f32 *, 0xBC);
     q.y = M2C_FIELD(arg0, f32 *, 0xC0);
-    q.z = M2C_FIELD(arg0, f32 *, 0xC4);
     q.w = M2C_FIELD(arg0, f32 *, 0xC8);
+    q.z = M2C_FIELD(arg0, f32 *, 0xC4);
     t = ((f64 (*)(f32)) fn_8039E128)(lbl_80572DBC);
     q.y = t;
     q.w = lbl_80572DBC;
