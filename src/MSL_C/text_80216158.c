@@ -629,8 +629,8 @@ void fn_80217094(decimal *dst, f64 x) {
     d->sign = sign;
 }
 
-void fn_802171F8(void *f, f64 x, decimal *d) {
- int digits = M2C_FIELD(f, s16 *, 2);
+void fn_802171F8(const decform *f, f64 x, decimal *d) {
+ s16 digits = f->digits;
  int i;
  fn_80217094(d, x);
  if (d->sig.text[0] > 9) return;
