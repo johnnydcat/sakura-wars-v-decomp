@@ -110,6 +110,43 @@ void *fn_8007CCD8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_8007CD44(void *arg0) {
+Node8007E *p;
+void *next;
+void *node;
+u8 *slot;
+s32 i;
+p=M2C_FIELD(arg0,Node8007E**,1336);
+if(p) { p->destroy(); M2C_FIELD(arg0,void**,1336)=0; }
+p=M2C_FIELD(arg0,Node8007E**,1340);
+if(p) { p->destroy(); M2C_FIELD(arg0,void**,1340)=0; }
+p=M2C_FIELD(arg0,Node8007E**,208);
+if(p) { p->destroy(); M2C_FIELD(arg0,void**,208)=0; }
+p=M2C_FIELD(arg0,Node8007E**,216);
+if(p) { p->destroy(); M2C_FIELD(arg0,void**,216)=0; }
+if(M2C_FIELD(arg0,void**,220)) { fn_80010E90(M2C_FIELD(arg0,void**,220),0); M2C_FIELD(arg0,void**,220)=0; }
+if(M2C_FIELD(arg0,void**,1332)) { fn_80010E90(M2C_FIELD(arg0,void**,1332),0); M2C_FIELD(arg0,void**,1332)=0; }
+if(M2C_FIELD(arg0,void**,224)) { fn_80010E90(M2C_FIELD(arg0,void**,224),0); M2C_FIELD(arg0,void**,224)=0; }
+node=M2C_FIELD(arg0,void**,0xD4);
+while(node) {
+next=M2C_FIELD(node,void**,0x10);
+fn_8007CEE4(arg0,node);
+if(node) fn_8000D810(node);
+node=next;
+}
+M2C_FIELD(arg0,void**,0xD4)=0;
+slot=(u8 *)arg0;
+for(i=0;i<16;i++,slot+=4) {
+if(M2C_FIELD(slot,void**,0xE8)) {
+fn_80010E90(M2C_FIELD(slot,void**,0xE8),0);
+M2C_FIELD(slot,void**,0xE8)=0;
+}
+}
+M2C_FIELD(arg0,u32*,4)&=0xFFFF3FFF;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_8007CEE4(void *arg0, void *arg1) {
     Node8007E *temp_r3;
 
