@@ -19251,6 +19251,29 @@ void fn_80063A94(void *arg0, s32 arg1) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
+void fn_80063B44(void *arg0) {
+ void fn_80063A78(struct VTask *);
+ void fn_80063A94(void *,s32);
+ void *p=M2C_FIELD(arg0,void**,0x38);
+ if(M2C_FIELD(p,void**,8)==arg0) {
+ void *q=M2C_FIELD(p,void**,0x28);
+ u32 flags=M2C_FIELD(q,u32*,0x64);
+ if(flags&1) { fn_80063A94(arg0,M2C_FIELD(arg0,s32*,0xF0)-1); return; }
+ if(flags&2) { fn_80063A94(arg0,M2C_FIELD(arg0,s32*,0xF0)+1); return; }
+ if((M2C_FIELD(q,u32*,0x54)&0x200020) && M2C_FIELD(arg0,s32*,0x34)) {
+ void *parent=M2C_FIELD(arg0,void**,0xE0);
+ fn_80063A94(parent,M2C_FIELD(parent,s32*,0xF0));
+ fn_80063A78((struct VTask *)parent);
+ }
+ } else if((M2C_FIELD(M2C_FIELD(p,void**,0x28),u32*,0x54)&0x100010) && M2C_FIELD(arg0,s32*,0x34)) {
+ fn_80063A94(arg0,0);
+ fn_80063A78((struct VTask *)arg0);
+ }
+}
+#pragma pop
+
 s32 fn_80063C24(void) {
     return 0;
 }
