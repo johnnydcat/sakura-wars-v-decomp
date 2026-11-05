@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Unk800142F0 { u8 pad[0x3F8]; s32 *slots[8]; u8 pad418[0x24]; s32 index; } Unk800142F0;
 extern u8 lbl_803E5720[64];
 extern const f32 lbl_80571100, lbl_80571104;
 extern u8 lbl_803E57A0[64];
@@ -25679,6 +25680,7 @@ M2C_FIELD(arg0,s32 *,0x12C)=0;
 if(M2C_FIELD(arg0,s32 *,0x124)) fn_8035E8BC(M2C_FIELD(arg0,s32 *,0x124),0);
 }
 
+#pragma scheduling on
 f32 fn_80066D3C(void *arg0, void *arg1, s32 arg2) {
 extern f32 lbl_8057173C;
 u64 mask2;
@@ -25700,7 +25702,7 @@ value+=next;
 }
 return value;
 }
-
+#pragma scheduling reset
 f32 fn_80066EA0(void *arg0, void *arg1, s32 arg2) {
     extern M2C_UNK lbl_8043B210[24];
     extern f32 lbl_80571758;
