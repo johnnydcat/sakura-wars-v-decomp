@@ -342,6 +342,7 @@ void fn_80095C58(void *arg0, u16 *arg1, s32 arg2) {
 
 void fn_80095CC8(void *arg0) {
     M2C_UNK fn_80095508(void *, void *);
+    s32 fn_8001787C(s32);
     void *ptr;
 
     ptr = (void *) fn_8001787C(0xA4);
