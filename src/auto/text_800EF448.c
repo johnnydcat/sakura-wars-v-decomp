@@ -12958,8 +12958,8 @@ void *fn_8012080C(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_80120868(void *arg0) {
-    s32 i;
     u8 *p;
+    s32 i;
 
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2710);
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x271A);
