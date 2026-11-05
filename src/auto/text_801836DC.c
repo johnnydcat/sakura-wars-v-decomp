@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+M2C_UNK fn_80362BB0();
 
 typedef struct Pair8 {
     u32 unk0;
@@ -14313,6 +14314,26 @@ void fn_801CFFB0(void *arg0, s32 arg1, f32 farg0) {
 void fn_801CFFDC(s32 arg0, s32 arg1) {
     M2C_UNK fn_801CFFEC(s32, s32);
     fn_801CFFEC(arg1, arg0);
+}
+
+M2C_UNK fn_801CFFEC(s32 arg0,s32 arg1) {
+s32 fn_802158B4(f32);
+void fn_80362410(void *,s32,s32);
+extern const f32 lbl_80573970,lbl_80573998;
+DrawQuad v;
+u32 color, tint, a,r,g,b;
+if(M2C_FIELD(arg0,f32*,0x5c)>lbl_80573970) {
+tint=(fn_802158B4(lbl_80573998*M2C_FIELD(arg0,f32*,0x5c))<<24)|0x208020;
+color=M2C_FIELD(arg1,u32*,0x84);
+b=(u8)tint*(u8)color;
+g=(u8)(tint>>8)*(u8)(color>>8);
+r=(u8)(tint>>16)*(u8)(color>>16);
+a=(tint>>24)*(color>>24);
+color=((b+255)>>8)|((g+255)&0xffffff00)|((((a+255)<<16)&0xff000000)|(((r+255)<<8)&0xffff0000));
+v=lbl_803C4DF0;
+v.words[3]=color;v.words[7]=color;v.words[11]=color;v.words[15]=color;
+fn_80362410(&v,4,1);
+}
 }
 
 #pragma cplusplus off
