@@ -1068,6 +1068,44 @@ void fn_8029C4B0(void *arg0) {
     p[3] = (s32) ((char *) arg0 + 8);
 }
 
+#pragma cplusplus off
+void *fn_8029C4D0(GroupList *arg0, s32 arg1) {
+ M2C_UNK fn_802B1800(void*,s32);
+ M2C_UNK fn_802B1960(s32,s32);
+ M2C_UNK fn_80342420(s32);
+ M2C_UNK fn_80342570(s32,s32);
+ M2C_UNK fn_8000D810(void*);
+ GroupLink *link;
+ CallbackGroup *group;
+ CallbackNode *node;
+ if(arg0!=NULL) {
+ if(arg0->handle!=0) {
+ if(arg0->handle!=0) {
+ link=&arg0->head;
+ while(arg0->count!=0) {
+ group=link->next;
+ if(group!=NULL) {
+ node=&group->head;
+ while(node!=group->head.prev) {
+ node=node->next;
+ if(node!=NULL && node->func!=NULL) node->func(node->arg0,node->arg1,node->arg2);
+ }
+ if(&group->count!=NULL)fn_802B1800(&group->count,0);
+ }
+ fn_802B1960((s32)&arg0->count,(s32)group);
+ }
+ fn_80342570(arg0->handle,3);
+ fn_80342420(arg0->handle);
+ arg0->handle=0;
+ }
+ }
+ if(&arg0->count!=NULL)fn_802B1800(&arg0->count,0);
+ if(arg1>0)fn_8000D810(arg0);
+ }
+ return arg0;
+}
+#pragma cplusplus reset
+
 void fn_8029C780(GroupList *arg0) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_802B1960(s32, s32);
@@ -1545,7 +1583,7 @@ void fn_8029E840(void *arg0) {
 
 void fn_8029E880(void *arg0, s32 arg1) {
     void fn_802C3C90(s32, s32, void *);
-    void fn_8029EC30(void);
+    void fn_8029EC30(s32, s32);
     void fn_8029ED40(s32, s32);
     void fn_8029EE30(s32, s32);
 
