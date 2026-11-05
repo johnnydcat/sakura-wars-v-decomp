@@ -17,6 +17,7 @@ static inline f32 SoundRampValue(SoundRamp *r) {
  return r->start + ((f32)r->elapsed * (r->end-r->start))/(f32)r->duration;
 }
 static inline void SoundRampInit(SoundRamp *r, f32 initial, f32 target) {
+
  r->start=initial; r->end=initial; r->duration=0; r->elapsed=0;
  r->start=SoundRampValue(r); r->end=target; r->duration=1; r->elapsed=0;
 }
@@ -1242,8 +1243,7 @@ void fn_802AB870(void *arg0) {
  s32 i,j;
  fn_80298A90(arg0);
  for(i=0;i<4;i++) {
- for(j=0;j<2;j++) SoundRampInit((SoundRamp *)((char *)arg0+0xE30+j*16),lbl_80575170,lbl_80575174);
- arg0=(char *)arg0+0x20;
+ for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
  }
 }
 #pragma pop
