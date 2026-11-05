@@ -124,10 +124,10 @@ s32 fn_8007F658(void *arg0) {
     M2C_UNK fn_800B6BC4(s32, s32);
     M2C_UNK fn_800179FC(void *, ...);
     extern u8 lbl_803E8E54[];
+    s32 n;
     void *node;
     void *found;
     s32 item;
-    s32 n;
 
     n = 0x1F;
     node = fn_8007F9D4(arg0, -1);
@@ -140,11 +140,11 @@ s32 fn_8007F658(void *arg0) {
             fn_800B6BC4(M2C_FIELD(node, s32 *, 0xBC), M2C_FIELD(arg0, s32 *, 0x3D4));
         } else {
             found = fn_8007F8AC(arg0, M2C_FIELD(node, s32 *, 0xB0));
-            if (found == NULL) {
+            if (found != NULL) {
+                fn_800B6BC4(M2C_FIELD(node, s32 *, 0xBC), M2C_FIELD(found, s32 *, 0xB8));
+            } else {
                 fn_800B6BC4(M2C_FIELD(node, s32 *, 0xBC), M2C_FIELD(arg0, s32 *, 0x3D4));
                 M2C_FIELD(node, s32 *, 0xB0) = 0;
-            } else {
-                fn_800B6BC4(M2C_FIELD(node, s32 *, 0xBC), M2C_FIELD(found, s32 *, 0xB8));
             }
         }
         for (item = (s32)fn_80079A30(node, -1); item != 0; item = fn_80079A64(node, item, -1)) {
