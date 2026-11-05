@@ -2995,6 +2995,33 @@ s32 fn_80233DA8(s32 arg0, s32 arg1, s16 *arg2, s8 *arg3, s8 *arg4, s8 *arg5, s8 
     *arg_spC = 1;
     return 0;
 }
+
+s16 fn_80233EA8(Unk80236408 *arg0,s32 arg1,s32 arg2) {
+    s16 value;
+    arg0->unk2=1;
+    if(fn_80233DA8(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10)<0) return 0;
+    arg0->unk1C=0;
+    arg0->unk26=0;
+    arg0->unk24=0;
+    arg0->unk34=0;
+    arg0->unk30=0;
+    arg0->unk2C=0;
+    arg0->unk28=0;
+    arg0->unk20=0;
+    arg0->unk50=arg0->unkE;
+    arg0->unk54=arg0->unkF;
+    arg0->unk58=arg0->unk10;
+    arg0->unk5C=arg0->unk3C;
+    arg0->unk60=arg0->unk40;
+    arg0->unk64=arg0->unk44;
+    arg0->unk8C=0;
+    arg0->unk88=0;
+    arg0->unk98=3;
+    if(arg0->unkD==8) arg0->unk9C=1;
+    else arg0->unk9C=0;
+    return value;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
@@ -16369,9 +16396,10 @@ s32 fn_80283C64(void *arg0,s32 arg1,s32 *arg2) {
 s32 fn_80284318(void *arg0,s32 arg1,s32 *arg2) {
 u32 fn_80282404(void *,s32);
 s32 fn_80282748(s32,s32);
-void *found;
-u8 *entry;
 s32 i;
+u8 *entry;
+void *found;
+u32 id;
 s32 valid=0;
 s32 state;
 s32 allowed;
@@ -16390,7 +16418,8 @@ found=0;
 i=0;
 entry=M2C_FIELD(arg0,u8 **,4)+0x180;
 do {
-if(fn_80282404(entry+0x18,fn_80282748(0x18,0x19))==(u32)arg1) {
+id=fn_80282404(entry+0x18,fn_80282748(0x18,0x19));
+if(id==(u32)arg1) {
 found=entry; break;
 }
 i++; entry+=0x40;
