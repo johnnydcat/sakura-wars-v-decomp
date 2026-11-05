@@ -605,10 +605,8 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (path != NULL) {
         c = info.c;
         b = info.b;
-        switch (*path) {
-        case '/':
-            break;
-        default:
+        if (*path == '/') {
+        } else {
             len1 = strlen(path);
             len2 = strlen(arg0->root);
             if ((u32) (len1 + len2) >= 0x100) {
@@ -617,7 +615,6 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
             fn_8021C474(buf, arg0->root, len2 + 1);
             fn_8021C4E4(buf, path, len1 + 1);
             path = buf;
-            break;
         }
         return arg0->openPath(arg2, arg3, path, b, c);
     }
@@ -660,8 +657,6 @@ s32 fn_802A2A50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void fn_802A2B70(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8021C474(s32, s32, s32);
-    s32 strlen(s32);
     s32 temp_r3;
     s32 var_r4;
 
@@ -1047,23 +1042,21 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     s32 strlen(s32);
     s32 fn_8021C530(s32, s32);
     void *node;
-    void *trie;
     s32 index;
     s32 key;
     s32 offset;
     s32 len;
-    u32 bit;
+    u16 bit;
     s32 *table;
 
-    trie = (void *) arg1;
-    if (trie == NULL) {
+    if (arg1 == 0) {
         return -1;
     }
-    index = M2C_FIELD(trie, s32 *, 0);
-    if ((u32) index >= (u32) M2C_FIELD(trie, s32 *, 4)) {
+    index = M2C_FIELD(arg1, s32 *, 0);
+    if ((u32) index >= (u32) M2C_FIELD(arg1, s32 *, 4)) {
         return -1;
     }
-    node = (u8 *) trie + index * 0x14 + 8;
+    node = (void *) (arg1 + index * 0x14 + 8);
     len = strlen(arg2);
     while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
         bit = M2C_FIELD(node, u16 *, 2);
@@ -1072,13 +1065,18 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
         } else {
             index = M2C_FIELD(node, s32 *, 4);
         }
-        node = (u8 *) trie + index * 0x14 + 8;
+        node = (void *) (arg1 + index * 0x14 + 8);
     }
     key = M2C_FIELD(node, s32 *, 0xC);
-    offset = 0;
-    if (key != -1) {
+    if (key + 0x10000 == 0xFFFF) {
+        offset = 0;
+    } else {
         table = M2C_FIELD(arg0, s32 **, 0x30);
-        if (table != NULL && table[key + 1] != 0) {
+        if (table == NULL) {
+            offset = 0;
+        } else if (table[key + 1] == 0) {
+            offset = 0;
+        } else {
             offset = M2C_FIELD(arg0, s32 *, 0x2C) + table[key + 1];
         }
     }
@@ -1386,6 +1384,54 @@ void *fn_802A4B90(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
         return var_r31;
     }
     return NULL;
+}
+
+s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
+    void *fn_802A6DE0();
+    void fn_802A74A0(struct TaskQueue *, s32);
+    void fn_802A7530();
+    void fn_802A7620();
+    s32 spC;
+    s32 sp8;
+    s32 var_r27;
+    s32 var_r28;
+    u32 var_r29;
+    s32 var_r30;
+    u32 count;
+    s32 temp_r4;
+    void *temp_r3;
+
+    count = fn_802A2600(arg1);
+    var_r30 = *arg2;
+    temp_r4 = (count * 0x64 + var_r30 + 3) & 0xFFFFFFFC;
+    if ((temp_r4 - arg3) > 0) {
+        return 0;
+    }
+    *arg2 = temp_r4;
+    var_r29 = 0;
+    M2C_FIELD(arg0, s32 *, 0x40) = var_r30;
+    M2C_FIELD(arg0, s32 *, 0x3C) = count;
+    for (var_r29 = 0; var_r29 < count; var_r29++) {
+        var_r28 = var_r30;
+        if (var_r30 != 0) {
+            var_r28 = (s32) fn_802A6DE0((void *) var_r30);
+        }
+        if (fn_802A2680(arg1, var_r29, &sp8) != 0) {
+            fn_802A74A0((void *) var_r28, sp8);
+            if (spC != 0) {
+                for (var_r27 = 0; var_r27 < sp8; var_r27++) {
+                    temp_r3 = fn_802A4B90(arg0, arg2, arg3, spC);
+                    if (temp_r3 == NULL) {
+                        return 0;
+                    }
+                    fn_802A7620(var_r28, temp_r3);
+                }
+                fn_802A7530((void *) var_r28, sp8);
+            }
+        }
+        var_r30 += 0x64;
+    }
+    return 1;
 }
 
 #pragma dont_inline on
