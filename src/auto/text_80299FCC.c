@@ -3,6 +3,37 @@
 extern s8 lbl_80570188;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
+#pragma cplusplus on
+struct RangeNodeLinks { void *next; void *prev; };
+struct RangeNode : RangeNodeLinks {
+virtual void slot0();
+virtual void slot1();
+virtual void slot2();
+virtual void slot3();
+virtual void notify(s32,s32);
+};
+extern "C" {
+void *fn_8029B4C0(void *,s32);
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+M2C_UNK __register_global_object(void *,void *,void *);
+s32 fn_802A7B20();
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
+}
+static inline s32 *GetRangeList(void) {
+s32 level=OSDisableInterrupts();
+if(lbl_80570188==0){
+lbl_8048BF24[0]=0;
+lbl_8048BF24[1]=(s32)&lbl_8048BF24[1];
+lbl_8048BF24[2]=(s32)&lbl_8048BF24[1];
+__register_global_object(lbl_8048BF24,(void*)fn_8029B4C0,lbl_8048BF18);
+lbl_80570188=1;
+}
+OSRestoreInterrupts(level);
+return lbl_8048BF24;
+}
+#pragma cplusplus reset
 
 static inline void *GetChannel0210(void *obj, s32 index) {
 if(index>15) return NULL;
