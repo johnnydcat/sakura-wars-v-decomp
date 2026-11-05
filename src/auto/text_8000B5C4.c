@@ -6091,6 +6091,29 @@ void fn_8001FEB8(void *arg0) {
     fn_8001E134(M2C_FIELD(arg0, s32 *, 8));
 }
 
+#pragma use_lmw_stmw on
+s32 fn_8001FFA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    u32 i;
+    s32 result;
+
+    result = 0;
+    if (arg1 != 0 && arg3 != -1 && !(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x30); i++) {
+            if (arg3 == M2C_FIELD(arg0, s32 **, 0x28)[i]) {
+                M2C_FIELD(M2C_FIELD(arg0, void ***, 4), void (**)(void *, u32), 0x10)(arg0, i);
+                M2C_FIELD(arg0, s32 **, 0x1C)[i] = arg1;
+                M2C_FIELD(arg0, s32 **, 0x20)[i] = arg2;
+                if (arg4 == 0) {
+                    M2C_FIELD(arg0, u8 **, 0x2C)[i] |= 1;
+                }
+                result = 1;
+            }
+        }
+    }
+    return result;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_80020690(void *arg0) {
 s32 fn_803718D8(void *);
 u32 i;
@@ -16175,9 +16198,13 @@ void fn_8005B788(void *arg0, void *arg1, f32 scale) {
 void fn_8005B84C(void *arg0, void *arg1, f32 scale) {
     M2C_UNK fn_800230DC(void *, void *, s32, void *, s32);
     f32 vec[4];
+    u32 raw1;
+    u32 raw2;
     if (M2C_FIELD(arg0, u32 *, 0) & 0x10000000) {
         ScaleVec3_8005B788(vec, scale, SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[0]), SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[1]), SwapF32p_8004747C(&M2C_FIELD(arg0, f32 **, 0x2C)[2]));
-        fn_800230DC(arg0, arg1, ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 12)), vec, ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 16)));
+        raw2 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 16);
+        raw1 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 12);
+        fn_800230DC(arg0, arg1, ABDA_SWAP32(raw1), vec, ABDA_SWAP32(raw2));
     }
 }
 
