@@ -1831,10 +1831,9 @@ s32 fn_8033E290(void *arg0) {
                 if(q->state==0) {
                     dx=q->x-p->x; dy=q->y-p->y;
                     scale=one/(f32)fn_802247DC(dx*dx+dy*dy);
-                    x=M2C_FIELD(arg0,f32*,0xDC); y=M2C_FIELD(arg0,f32*,0xE0);
                     dx*=scale; dy*=scale;
-                    v.x=x*dx+y*dy; v.y=y*dx-x*dy;
                     ratio=M2C_FIELD(arg0,f32*,0x544)*scale;
+                    RotatePairD690(&v,(Vec2D690*)((u8*)arg0+0xDC),dx,dy);
                     if (!(ratio<=M2C_FIELD(arg0,f32*,0x548)) && !(ratio>=lbl_8056F848)) {
                         dot=M2C_FIELD(arg0,f32*,0x4EC)*v.x+M2C_FIELD(arg0,f32*,0x4F0)*v.y;
                         if(dot<zero) {
@@ -4981,8 +4980,7 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 typedef struct OSFatalParam { GXColor fg; GXColor bg; const char *msg; } OSFatalParam;
 #pragma push
 #pragma dont_inline on
-void OSFatal(s32 *fg, s32 *bg, const char *msg) {
-    struct FatalParam { s32 fg; s32 bg; const char *msg; s32 pad[3]; };
+void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     s32 OSDisableInterrupts(void);
     s32 OSEnableInterrupts(void);
     s32 OSDisableScheduler(void);
@@ -5012,7 +5010,7 @@ void OSFatal(s32 *fg, s32 *bg, const char *msg) {
     void fn_8034C650(void *, s32);
     void fn_8034EE50(void);
     extern u8 lbl_804EE020[712];
-    extern struct FatalParam lbl_804EE2E8;
+    extern OSFatalParam lbl_804EE2E8;
     u32 retrace;
     s64 start;
 
@@ -5054,8 +5052,8 @@ void OSFatal(s32 *fg, s32 *bg, const char *msg) {
     } else {
         OSSetArenaHi(*(s32 *)0x80000038);
     }
-    lbl_804EE2E8.fg = *fg;
-    lbl_804EE2E8.bg = *bg;
+    lbl_804EE2E8.fg = fg;
+    lbl_804EE2E8.bg = bg;
     lbl_804EE2E8.msg = msg;
     fn_8034C650(fn_8034EE50, OSGetArenaHi());
 #pragma pop
@@ -6176,6 +6174,7 @@ if(success) M2C_FIELD(scb,s32 *,0x40)=64;
 }
 }
 
+#pragma global_optimizer off
 void __OSInitSram(void) {
     s32 EXIDeselect(s32);
     s32 EXIDma(s32, void *, s32, s32, s32);
@@ -6227,7 +6226,6 @@ void __OSInitSram(void) {
         UnlockSram(1, 0x14);
     }
 }
-
 #pragma global_optimizer reset
 s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
@@ -7337,8 +7335,6 @@ void __OSStartPlayRecord(void) {
 #pragma pop
 
 M2C_UNK __OSStopPlayRecord(void) {
-#pragma dont_inline on
-#pragma opt_unroll_loops off
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     u64 OSGetTime(void);
@@ -7388,8 +7384,6 @@ M2C_UNK __OSStopPlayRecord(void) {
     }
 done:
     PlayRecordState_8056F960=9;
-#pragma dont_inline reset
-#pragma opt_unroll_loops reset
 }
 
 #pragma dont_inline on
