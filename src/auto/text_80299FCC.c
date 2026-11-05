@@ -40,8 +40,9 @@ M2C_UNK fn_80351AB0(s32);
 }
 static inline void InitRangeList(NotifyList *list) {
 list->count=0;
-list->next=&list->next;
-list->prev=&list->next;
+void *head=&list->next;
+list->next=head;
+list->prev=head;
 }
 struct RangeInterruptGuard {
 s32 level;
@@ -871,7 +872,8 @@ s32 begin=start;
 s32 end=begin+size;
 RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-for(node=(RangeNode*)GetRangeList()->next;node!=(RangeNode*)&GetRangeList()->next;) {
+node=(RangeNode*)GetRangeList()->next;
+while(node!=(RangeNode*)&GetRangeList()->next) {
 RangeNode *cur=node;
 node=(RangeNode*)node->next;
 cur->notify(begin,end);
@@ -1660,9 +1662,9 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u16 hi;
     s32 val;
     u8 c;
-    u8 d;
     s32 idx;
     s16 *p;
+    u8 *s;
 
     switch (arg4) {
     case 1:
@@ -1692,10 +1694,14 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         }
         return (s32)p;
     case 4:
-        c = *(*arg1)++;
-        lo = (u16)((c << 8) | *(*arg1)++);
-        d = *(*arg1)++;
-        hi = (d << 8) | *(*arg1)++;
+        s = (*arg1)++;
+        c = *s;
+        s = (*arg1)++;
+        lo = (u16)((c << 8) | *s);
+        s = (*arg1)++;
+        c = *s;
+        s = (*arg1)++;
+        hi = (c << 8) | *s;
         val = fn_802AFB40();
         val = (val * ((s16)hi - lo + 1)) >> 16;
         return val + lo;
