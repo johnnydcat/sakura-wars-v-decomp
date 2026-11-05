@@ -16368,6 +16368,7 @@ void *fn_80111D88(void *arg0) {
     UnkVec4_1045 copy, delta;
     void *p;
     void *obj;
+    void *owner;
     void *table;
     void *entry;
     void *other;
@@ -16440,14 +16441,14 @@ void *fn_80111D88(void *arg0) {
         }
     }
     p = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value, 0x2711, 0);
-    obj = M2C_FIELD(arg0, void **, 0x4C);
-    other = M2C_FIELD(obj, void **, 0x46C);
+    owner = M2C_FIELD(arg0, void **, 0x4C);
+    other = M2C_FIELD(owner, void **, 0x46C);
     if (other != NULL) {
         fn_801C8D28(other);
         src = (u8 *) other + 0x150;
     } else {
-        fn_801C8D28(obj);
-        src = (u8 *) obj + 0x150;
+        fn_801C8D28(owner);
+        src = (u8 *) owner + 0x150;
     }
     fn_8039E270((u8 *) p + 0x114, src);
     M2C_FIELD(p, u32 *, 0xE8) |= 0x22;
@@ -20410,6 +20411,7 @@ extern "C" void fn_8011B780(void *arg0) {
 }
 
 extern "C" void fn_8011B878(void *arg0) {
+#pragma scheduling off
 void *fn_8036B098(s32,s32);
 M2C_UNK fn_8039E2A8(void*,void*,void*);
 M2C_UNK fn_8039E28C(void*);
@@ -20420,8 +20422,7 @@ extern const f32 lbl_805728E8,lbl_805728F0,lbl_805728F4;
 u8 matrix[0x30]; f32 vec[4];
 void *bone,*owner,*obj,*table,*entry,*item;
 s32 id;
-s32 values;
-u8 *mat;
+u8 *values,*mat;
 s32 i;
 u8 *mat2,*p;
 s32 j; u32 index;
@@ -20441,7 +20442,7 @@ bone=fn_8036B098(M2C_FIELD(arg0,s32*,0xA0),1);
 obj=M2C_FIELD(arg0,void**,0x4C);
 fn_801C8D28(obj);
 fn_8039E2A8(matrix,(u8*)obj+0x150,bone);
-mat=(u8*)arg0+0xA4; values=(s32)arg0; mat2=mat;
+mat=(u8*)arg0+0xA4; values=(u8*)arg0; mat2=mat;
 j=0; id=0x2710; do {
 obj=(void*)fn_801B4334(M2C_FIELD(arg0,s32*,0x4C),id);
 if(obj) {
@@ -20475,6 +20476,7 @@ M2C_FIELD(arg0,s32*,0x1C0)=1;
 }
 }
 fn_8018CEA4(arg0);
+#pragma scheduling reset
 }
 
 #pragma cplusplus reset
@@ -26175,7 +26177,6 @@ void fn_8012E114(void *arg0) {
 
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma opt_strength_reduction off
 void fn_8012E1E0(void *arg0) {
 M2C_UNK fn_801A5778(void *);
 f32 fn_801BC04C(void *);
@@ -26204,8 +26205,7 @@ f32 time;
 void *effect,*entry,*table;
 u32 index;
 fn_801A5778(arg0);
-if(M2C_FIELD(arg0,s32*,0x550) && !(M2C_FIELD(lbl_8056FFBC,f32*,0x5C)<lbl_80572BD8)) {
-if(fn_801BC04C(arg0)<lbl_80572BD8) return;
+if(M2C_FIELD(arg0,s32*,0x550) && !(M2C_FIELD(lbl_8056FFBC,f32*,0x5C)<lbl_80572BD8) && !(fn_801BC04C(arg0)<lbl_80572BD8)) {
 if(M2C_FIELD(arg0,s32*,0x52C)) {
 ctx=(void*)lbl_805709A0;
 saved=M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42);
@@ -26221,7 +26221,7 @@ fn_8001A974(M2C_FIELD(arg0,s32*,0x52C));
 fn_80363164(ctx); fn_80363074(ctx);
 fn_8001AAF0(M2C_FIELD(arg0,s32*,0x52C));
 fn_80362BB0(ctx);
-M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=saved & ((1U << (sizeof(u16)*8))-1);
+M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=saved&0xFFFF;
 }
 p31=arg0; p30=arg0; p29=(u8*)arg0+0x4CC; i=0;
 do {
@@ -26253,7 +26253,6 @@ i++; p29=(u8*)p29+28; p31=(u8*)p31+28; p30=(u8*)p30+4;
 }while(i<3);
 }
 }
-#pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
 
@@ -32439,9 +32438,10 @@ void fn_8013E3C8(void) {
 void fn_8013E3CC(void *arg0) {
 M2C_UNK fn_8039EBA4(void *); M2C_UNK fn_8039E270(void *,void *); M2C_UNK fn_801B2D98(s32,s32,s32);
 M2C_UNK fn_8019F2E8();
-void *owner,*entry,*other,*obj; u32 index; s32 part; u8 matrix[0x30];
+void *owner,*entry,*obj,*other; u32 index; s32 part; u8 matrix[0x30];
 fn_803ABC68(arg0);
-if(M2C_FIELD(arg0,s32*,0x78)==0){
+if(M2C_FIELD(arg0,s32*,0x78)!=0) return;
+{
 owner=M2C_FIELD(arg0,void**,0x4C); part=M2C_FIELD(arg0,s32*,0x74)%4;
 if(!M2C_FIELD(owner,void**,0x21C)) entry=0;
 else{
@@ -32459,7 +32459,8 @@ fn_8039EBA4(matrix); M2C_FIELD(obj,s32*,0x144)=0;
 fn_8039E270((u8*)obj+0x114,matrix); M2C_FIELD(obj,u32*,0xE8)|=2;
 M2C_FIELD(arg0,s32*,0x78)=1;
 other=(void*)fn_8019F2E8(lbl_8056FFBC+0x64,0x44C,0);
-if(other) switch(M2C_FIELD(arg0,s32*,0x74)){
+if(other==0) return;
+switch(M2C_FIELD(arg0,s32*,0x74)){
 case 0: fn_801B2D98((s32)other,29,1); M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=4; break;
 case 1: fn_801B2D98((s32)other,31,1); M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=4; break;
 case 2: fn_801B2D98((s32)other,27,1); M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=4; break;
@@ -34005,7 +34006,7 @@ void fn_801443AC(void *arg0) {
  s32 fn_801453A0(void *,s16,s16,s8,s32,s16,s32);
  void fn_80144624(void *,void *);
  extern s32 lbl_8056FFBC;
- void *actor,*data,*heap,*obj; u32 count; void **list; void *owner; void **cursor; u32 i,j;
+ void *actor,*data,*heap,*obj; u32 count; void **list,**cursor; void *owner; u32 i,j; void *owner2,*currentActor;
  obj=M2C_FIELD(lbl_8056FFBC,void **,0x68); M2C_FIELD(arg0,void **,0x38)=obj;
  data=M2C_FIELD(obj,void **,0x23C); M2C_FIELD(arg0,void **,0x44)=data;
  M2C_FIELD(arg0,s32 *,0x48)=M2C_FIELD(data,s32 *,0x1C);
@@ -34018,7 +34019,7 @@ void fn_801443AC(void *arg0) {
  #pragma cplusplus on
  if(fn_801BFF68(M2C_FIELD(arg0,s32 *,0x38),1)) {
  M2C_FIELD(arg0,ActorVt **,0x38)->v49();
- obj=M2C_FIELD(arg0,void **,0x38); owner=M2C_FIELD(obj,void **,0x46C); if(!owner) owner=obj;
+ currentActor=M2C_FIELD(arg0,void **,0x38); owner=M2C_FIELD(currentActor,void **,0x46C); if(!owner) owner=currentActor;
  for(cursor=list,i=0;i<count;cursor++,i++) {
  if(M2C_FIELD(*cursor,void **,0x46C)==owner && fn_801BFF68((s32)*cursor,1)) ((ActorVt *)*cursor)->v49();
  }
@@ -34032,9 +34033,9 @@ void fn_801443AC(void *arg0) {
  for(obj=M2C_FIELD(arg0,void **,0x186A60);obj;obj=M2C_FIELD(arg0,void **,0x186A60)) fn_80144624(arg0,obj);
  if(fn_801BFF68(M2C_FIELD(arg0,s32 *,0x38),1)) {
  M2C_FIELD(arg0,ActorVt **,0x38)->v48();
- obj=M2C_FIELD(arg0,void **,0x38); owner=M2C_FIELD(obj,void **,0x46C); if(!owner) owner=obj;
+ currentActor=M2C_FIELD(arg0,void **,0x38); owner2=M2C_FIELD(currentActor,void **,0x46C); if(!owner2) owner2=currentActor;
  for(j=0;j<count;list++,j++) {
- if(M2C_FIELD(*list,void **,0x46C)==owner && fn_801BFF68((s32)*list,1)) ((ActorVt *)*list)->v48();
+ if(M2C_FIELD(*list,void **,0x46C)==owner2 && fn_801BFF68((s32)*list,1)) ((ActorVt *)*list)->v48();
  }
  }
  heap=M2C_FIELD(arg0,void **,0x186A54);
