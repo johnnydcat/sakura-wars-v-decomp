@@ -970,11 +970,12 @@ s32 fn_803193D0(void *arg0) {
     }
     return fn_803193D0((void *) fn_803194E0(arg0));
 }
-#pragma pop
+#pragma push
+#pragma inline_depth(5)
 s32 fn_803194F0(void *arg0) {
     return fn_803193D0(M2C_FIELD(arg0, void **, 0x2C));
 }
-
+#pragma pop
 void fn_803195D0(void) {
 
 }
@@ -1360,6 +1361,35 @@ void fn_8031A7F0(void) {
     void fn_8031A820(s32, s32);
 
     fn_802C3C90(fn_8034B500(), 1, (M2C_UNK) fn_8031A820);
+}
+
+void fn_8031A820(s32 arg0, s32 arg1) {
+    extern void *lbl_804E7348[];
+    M2C_UNK fn_802C3C90(s32, M2C_UNK, M2C_UNK);
+    extern u8 fn_8031A930[];
+    M2C_UNK fn_8034B0C0(void *);
+    void fn_8034B4F0(void *, s32);
+    void OSSetAlarm(void *, s64, void (*)(void *, void *));
+    u8 *base = lbl_804E7348[0];
+    u8 *p;
+
+    if (base != NULL) {
+        switch (arg1) {
+        case 0:
+            base[arg0 * 0x68 + 0x5C] = 1;
+            fn_802C3C90(arg0, 4, (M2C_UNK) fn_8031A930);
+            break;
+        case -3:
+            base[arg0 * 0x68 + 0x62] = 0;
+            break;
+        case -2:
+            p = base + arg0 * 0x68;
+            fn_8034B4F0(p, arg0);
+            fn_8034B0C0(p);
+            OSSetAlarm(p, (*(u32 *) 0x800000F8 / 4 / 1000) * 50, (void (*)(void *, void *)) fn_8031A7F0);
+            break;
+        }
+    }
 }
 
 void fn_8031A900(void) {
