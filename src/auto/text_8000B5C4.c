@@ -21012,6 +21012,37 @@ void fn_80064C5C(void *arg0) {
     }
 }
 
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+extern "C" void *fn_80064CAC(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    extern u8 lbl_803E7380[];
+    Unk80064A44 *self = (Unk80064A44 *) arg0;
+    Unk80064A44Value t5, t6, t7, t8, c1, c2;
+
+    fn_80064450(arg0, arg1, arg2, arg3, arg4, arg9);
+    t5.value = arg5;
+    t5.type = 1;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803E7380;
+    M2C_FIELD(arg0, u32 *, 0) = 0x49494447;
+    self->lower = t5;
+    c1 = self->current;
+    ((VTask *) arg0)->v14(&c1);
+    t6.value = arg6;
+    t6.type = 1;
+    self->upper = t6;
+    c2 = self->current;
+    ((VTask *) arg0)->v14(&c2);
+    t7.value = arg7;
+    t7.type = 1;
+    ((VTask *) arg0)->v14(&t7);
+    t8.value = arg8;
+    t8.type = 1;
+    *(Unk80064A44Value *) &self->unkD4 = t8;
+    return arg0;
+}
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
+
 void fn_80064DAC(void *arg0) {
     M2C_UNK fn_80063F04(void *);
     s32 fn_80064378();
