@@ -9760,6 +9760,7 @@ extern "C" s32 fn_8001A024(void*,f32);
 extern "C" void fn_8001AC78(void*,s32,s32,s32,s32,s32);
 extern "C" void *fn_8000D760(s32);
 extern "C" void fn_801A6D88(void*);
+#pragma global_optimizer off
 extern "C" void fn_801A6BC8(void *arg0,s32 arg1) {
 extern void *lbl_8056FFBC;
 extern const f32 lbl_805735A8,lbl_805735AC;
@@ -9794,7 +9795,7 @@ else resource=M2C_FIELD((u8*)list+offset,s32*,0x14);
 fn_8036AE90(obj,resource);
 }
 }
-i++;offset+=4;p+=4;
+i++;p+=4;offset+=4;
 }while(i<3);
 } else {
 res=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x64),void**,0x6C);
@@ -9808,6 +9809,7 @@ M2C_FIELD(arg0,f32*,0x104)=lbl_805735AC;
 M2C_FIELD(arg0,s32*,0x4C)=1;
 }
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -17657,7 +17659,8 @@ void *fn_801CE4B4(void *,u32);void *fn_801CE4DC(void *,s32);
 void fn_801CE60C(void *,s32,s32,void *);
 extern f32 lbl_8056F530,lbl_8056F534;
 void *prev;
-void *mgr,*current,*node,*obj,*src;
+void *mgr,*node,*obj,*src;
+u8 *current;
 mgr=fn_80095D1C(0x105);
 node=fn_8007F9D4(mgr,-1);
 while(node){
@@ -17680,12 +17683,12 @@ M2C_FIELD(obj,void **,0x158)=M2C_FIELD(arg0,void **,0x34); M2C_FIELD(arg0,void *
 }
 node=fn_8007FA0C(mgr,node,-1);
 }
-current=M2C_FIELD(arg0,void **,0x34);prev=0;
+current=(u8 *)M2C_FIELD(arg0,void **,0x34);prev=0;
 while(current){
 if(!fn_8007F8AC(mgr,M2C_FIELD(current,s32*,0))){
-if(prev){M2C_FIELD(prev,void **,0x158)=M2C_FIELD(current,void **,0x158);fn_8000D810(current);current=M2C_FIELD(prev,void **,0x158);}
-else{M2C_FIELD(arg0,void **,0x34)=M2C_FIELD(current,void **,0x158);fn_8000D810(current);current=M2C_FIELD(arg0,void **,0x34);}
-}else{prev=current;current=M2C_FIELD(current,void **,0x158);}
+if(prev){M2C_FIELD(prev,void **,0x158)=M2C_FIELD(current,void **,0x158);fn_8000D810(current);current=(u8 *)M2C_FIELD(prev,void **,0x158);}
+else{M2C_FIELD(arg0,void **,0x34)=M2C_FIELD(current,void **,0x158);fn_8000D810(current);current=(u8 *)M2C_FIELD(arg0,void **,0x34);}
+}else{prev=current;current=(u8 *)M2C_FIELD(current,void **,0x158);}
 }
 }
 
