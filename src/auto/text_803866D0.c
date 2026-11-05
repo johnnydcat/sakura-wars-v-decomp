@@ -58,6 +58,17 @@ typedef struct Obj803AEEB8 {
     s32 unk2C;
 } Obj803AEEB8;
 
+static inline u8 *StringHeader_Data(u8 **s) {
+    extern u8 *lbl_8056FC10;
+    u8 *p = *s;
+    return p ? p + 12 : lbl_8056FC10;
+}
+
+static inline s32 StringHeader_Length(s32 *s) {
+    s32 p = *s;
+    return p ? M2C_FIELD(p, s32 *, 4) : 0;
+}
+
 typedef struct StringBucketTable {
     s32 unk0, unk4, count;
     u8 *buckets[64];
