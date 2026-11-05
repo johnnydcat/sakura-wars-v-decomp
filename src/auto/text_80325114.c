@@ -1,5 +1,6 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { u32 words[4]; } Resource80326;
 #pragma cplusplus on
 struct Type80326 { Type80326 *parent; u32 info[2]; };
 extern Type80326 lbl_804E73D0;
@@ -852,16 +853,17 @@ extern "C" void fn_80326C40(void *arg0, void *arg1) {
 extern "C" void fn_80326CB0(void *arg0, s32 value) {
  u8 *obj = M2C_FIELD(arg0, u8 **, 0x10);
  u8 *a, *b, *c;
- u8 *end1=obj+0x14, *end2, *end3;
+ u8 *end1, *end2, *end3;
  SetTree80326(obj,value);
+ end1=obj+0x14;
  for (a=M2C_FIELD(obj,u8 **,0x14); a!=end1; a=*(u8 **)a) {
   obj=a-4;
-  end2=obj+0x14;
   SetTree80326(obj,value);
+  end2=obj+0x14;
   for (b=M2C_FIELD(obj,u8 **,0x14); b!=end2; b=*(u8 **)b) {
    obj=b-4;
-   end3=obj+0x14;
    SetTree80326(obj,value);
+   end3=obj+0x14;
    for(c=M2C_FIELD(obj,u8 **,0x14); c!=end3; c=*(u8 **)c)
     fn_803263C0(c-4,value);
   }
