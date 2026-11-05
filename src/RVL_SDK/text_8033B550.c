@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef union HeapFlags417D0 { u32 word; struct { u32 reserved:24; u32 options:8; } bits; } HeapFlags417D0;
 typedef struct IPCResponseQueue { u32 sent, queued, head, tail; void *requests[16]; } IPCResponseQueue;
 
 typedef struct Point8033E870 { f32 x, y; s8 state, valid; u8 pad[2]; } Point8033E870;
@@ -1527,7 +1528,7 @@ void fn_8033DB60(void *arg0) {
     extern f32 lbl_805754A8, lbl_805754C0, lbl_805754B4, lbl_8056F834, lbl_8056F83C;
     extern u16 lbl_8056F840;
     f64 fn_802247DC(f32);
-    f32 len, nx, nz, x, y, c, s;
+    f32 len, nx, nz, c, s, nc, ns, x, y;
 
     len = fn_802247DC(M2C_FIELD(arg0, f32 *, 0x4d8) * M2C_FIELD(arg0, f32 *, 0x4d8) +
                       M2C_FIELD(arg0, f32 *, 0x4dc) * M2C_FIELD(arg0, f32 *, 0x4dc));
@@ -1548,15 +1549,15 @@ void fn_8033DB60(void *arg0) {
     if (lbl_805754A8 == len) {
         return;
     }
-    c = c / len;
-    M2C_FIELD(arg0, f32 *, 0x4ec) = c;
-    s = s / len;
-    M2C_FIELD(arg0, f32 *, 0x4f0) = s;
-    x = M2C_FIELD(arg0, f32 *, 0x4f4) + lbl_8056F83C * (c - M2C_FIELD(arg0, f32 *, 0x4f4));
+    nc = c / len;
+    ns = s / len;
+    M2C_FIELD(arg0, f32 *, 0x4ec) = nc;
+    M2C_FIELD(arg0, f32 *, 0x4f0) = ns;
+    x = M2C_FIELD(arg0, f32 *, 0x4f4) + lbl_8056F83C * (nc - M2C_FIELD(arg0, f32 *, 0x4f4));
     M2C_FIELD(arg0, f32 *, 0x4f4) = x;
-    y = M2C_FIELD(arg0, f32 *, 0x4f8) + lbl_8056F83C * (s - M2C_FIELD(arg0, f32 *, 0x4f8));
+    y = M2C_FIELD(arg0, f32 *, 0x4f8) + lbl_8056F83C * (ns - M2C_FIELD(arg0, f32 *, 0x4f8));
     M2C_FIELD(arg0, f32 *, 0x4f8) = y;
-    if ((c - x) * (c - x) + (s - y) * (s - y) <= M2C_FIELD(arg0, f32 *, 0x540)) {
+    if ((nc - x) * (nc - x) + (ns - y) * (ns - y) <= M2C_FIELD(arg0, f32 *, 0x540)) {
         if (M2C_FIELD(arg0, u16 *, 0x4fc) != 0) {
             M2C_FIELD(arg0, u16 *, 0x4fc)--;
         }
@@ -4422,6 +4423,7 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  s32 n;
  u32 j;
  s32 *dst;
+ s32 *entry;
  base=(u8*)arg0;
  paths=arg2;
  memset(arg0,0,0x2000);
@@ -4429,16 +4431,19 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  else {
  n=arg1;
  top=base+0x2000;
+ entry=paths+arg1;
  while(--arg1>=0) {
- s=(u8*)paths[arg1];
+ --entry;
  if(arg1<2 || arg1%2) {
+ s=(u8*)*entry;
  top-=strlen((char*)s)+1;
  strcpy((char*)top,(char*)s);
- paths[arg1]=(s32)(top-base);
+ *entry=(s32)(top-base);
  } else {
+ s=(u8*)*entry;
  top-=fn_80220720(s)*4+1;
  fn_8034D3B0((s8*)top,(s8*)s);
- paths[arg1]=(s32)(top-base);
+ *entry=(s32)(top-base);
  }
  }
  dst=(s32*)(base+((u32)(top-base)&~3))-(n+1);
@@ -4642,6 +4647,7 @@ s32 size;
 s32 i, from, out, link, count, bits;
 u32 flags;
 s32 pair;
+u8 value;
 u32 *mask;
 u8 *data;
 mask=(u32*)(src+16);
@@ -4659,7 +4665,7 @@ from=out-(pair&0xfff);
 link+=2;
 if(count==0) count=*data++ +18;
 else count+=2;
-for(i=0;i<count;i++) { dst[out]=dst[from-1]; out++; from++; }
+for(i=0;i<count;i++) { value=dst[from-1]; dst[out]=value; out++; from++; }
 }
 flags<<=1;
 bits--;
@@ -6047,8 +6053,9 @@ s32 fn_80354340(s32 arg0) {
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
             M2C_FIELD(thread,void**,0x2E4)=tail;
+            queue=M2C_FIELD(thread,void**,0x2DC);
             M2C_FIELD(thread,void**,0x2E0)=0;
-            M2C_FIELD(M2C_FIELD(thread,void**,0x2DC),void**,4)=thread;
+            M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
                 owner=M2C_FIELD(owner,void**,8);
@@ -7090,7 +7097,7 @@ BOOL OSPlayTimeIsLimited(void) {
 
 void fn_80356890(void) {
  extern void *lbl_805707E8;
- extern f32 lbl_805755B8;
+ extern const f32 lbl_805755B8;
  M2C_UNK DCFlushRange(void *,s32); void DCInvalidateRange(void *,u32);
  s32 fn_802D3550(void); s32 fn_802D3570(void);
  M2C_UNK fn_802D3480(void *,s32);
@@ -7104,9 +7111,7 @@ void fn_80356890(void) {
  if(M2C_FIELD(lbl_805707E8,s32 *,0x488)==0) M2C_FIELD(lbl_805707E8,s16 **,0x484)=(s16 *)(fn_802D3550()+0x80000000);
  if(M2C_FIELD(lbl_805707E8,u32 *,0x488)==1) {
  DCInvalidateRange(M2C_FIELD(lbl_805707E8,s16 **,0x484),4);
- source=M2C_FIELD(lbl_805707E8,s16 **,0x484);
- M2C_FIELD(lbl_805707E8,s16 *,0x48c)=*source++;
- M2C_FIELD(lbl_805707E8,s16 **,0x484)=source;
+ M2C_FIELD(lbl_805707E8,s16 *,0x48c)=*M2C_FIELD(lbl_805707E8,s16 **,0x484)++;
  M2C_FIELD(lbl_805707E8,s16 *,0x48e)=*M2C_FIELD(lbl_805707E8,s16 **,0x484);
  }
  if(M2C_FIELD(lbl_805707E8,u32 *,0x488)>=1) {
