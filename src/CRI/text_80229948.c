@@ -1268,7 +1268,7 @@ s32 fn_8022BF7C(void *arg0) {
  void fn_8022F2E8(s32); void fn_802371DC(void); void fn_802371E0(void);
  s32 fn_8022F108(void*); void fn_8022CC38(s32,s32);
  M2C_UNK fn_80237FF8(s32); extern const u8 lbl_803CA7C8[];
- u16 serial; s32 index; void *entry; s32 index2; void *entry2; void *child; s8 state;
+ s32 index; u16 serial; void *entry; s32 index2; void *entry2; void *child; s8 state;
  index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
  serial=M2C_FIELD(lbl_8044ED38,u16*,10)+1;
  M2C_FIELD(lbl_8044ED38,u16*,10)=serial;
@@ -16678,6 +16678,48 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
     arg0[16] = d;
 }
 
+#pragma use_lmw_stmw on
+void fn_8026077C(void *arg0) {
+    u32 *out;
+    u8 *a;
+    u8 *b;
+    s32 stride;
+    s32 count;
+    a=M2C_FIELD(arg0,u8**,0x24);
+    b=M2C_FIELD(arg0,u8**,0x28);
+    out=M2C_FIELD(arg0,u32**,0x18);
+    stride=M2C_FIELD(arg0,s32*,0x20);
+    for(count=0;count<16;count++) {
+        u32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15;
+        u32 a0=a[0], b0=b[0];
+        __dcbt(b,stride);
+        prev=b0+a0;
+        cur=a[1]+b[1]; p0=cur+prev; prev=cur;
+        cur=a[2]+b[2]; p1=cur+prev; prev=cur;
+        cur=a[3]+b[3]; p2=cur+prev; prev=cur;
+        cur=a[4]+b[4]; p3=cur+prev; prev=cur;
+        cur=a[5]+b[5]; p4=cur+prev; prev=cur;
+        cur=a[6]+b[6]; p5=cur+prev; prev=cur;
+        cur=a[7]+b[7]; p6=cur+prev; prev=cur;
+        cur=a[8]+b[8]; p7=cur+prev; prev=cur;
+        cur=a[9]+b[9]; p8=cur+prev; prev=cur;
+        cur=a[10]+b[10]; p9=cur+prev; prev=cur;
+        cur=a[11]+b[11]; p10=cur+prev; prev=cur;
+        cur=a[12]+b[12]; p11=cur+prev; prev=cur;
+        cur=a[13]+b[13]; p12=cur+prev; prev=cur;
+        cur=a[14]+b[14]; p13=cur+prev; prev=cur;
+        cur=a[15]+b[15]; p14=cur+prev; prev=cur;
+        p15=a[16]+cur+b[16];
+        out[0]=__rlwimi(((p2+2)<<6)&0xFF00,p3+2,30,24,31) | __rlwimi(((p1+2)<<14)&0xFF0000,p0+2,22,0,7);
+        out[1]=__rlwimi(((p6+2)<<6)&0xFF00,p7+2,30,24,31) | __rlwimi(((p5+2)<<14)&0xFF0000,p4+2,22,0,7);
+        out[16]=__rlwimi(((p10+2)<<6)&0xFF00,p11+2,30,24,31) | __rlwimi(((p9+2)<<14)&0xFF0000,p8+2,22,0,7);
+        out[17]=__rlwimi(((p14+2)<<6)&0xFF00,p15+2,30,24,31) | __rlwimi(((p13+2)<<14)&0xFF0000,p12+2,22,0,7);
+        a+=stride; b+=stride; out+=2;
+        if(count==7) out+=16;
+    }
+}
+#pragma use_lmw_stmw reset
+
 void fn_8026097C(void) {
 
 }
@@ -23150,7 +23192,7 @@ if(fn_80286470(arg1,arg2,arg3+delta/2,arg4)!=0) {
 }
 count=M2C_FIELD(arg0,s32 *,0x105C);
 limit=0;
-if(M2C_FIELD(lbl_80477270,u32 *,0x1A4)==-0x15DCU && M2C_FIELD(arg0,s32 *,0x930)<=2 && M2C_FIELD(arg0,s32 *,0x1048)==M2C_FIELD(arg0,s32 *,0x104C)) limit=1;
+if(M2C_FIELD(lbl_80477270,s32 *,0x1A4)==59940 && M2C_FIELD(arg0,s32 *,0x930)<=2 && M2C_FIELD(arg0,s32 *,0x1048)==M2C_FIELD(arg0,s32 *,0x104C)) limit=1;
 if(count<=limit) *arg5=M2C_FIELD(arg0,s32 *,0x1064);
 else if(fn_80286470(arg1,arg2,arg3,arg4)!=0) *arg5=1;
 else *arg5=0;
@@ -26758,7 +26800,7 @@ src+=16;dst+=16;
 scale=M2C_FIELD(constants,const f64*,0x10)/(farValue-nearValue);
 a=scale*(M2C_FIELD(constants,const f64*,0x18)*farValue);
 b=farValue*(nearValue*(M2C_FIELD(constants,const f64*,0x18)*scale));
-for(i=0;i<128;i++) {
+for(i=128;i!=0;i--) {
 for(j=0;j<2;j++) {
 if(*src==0) *src=1;
 *dst=(s16)(a-b/(farValue*(*src)/M2C_FIELD(constants,const f64*,0x20)));
