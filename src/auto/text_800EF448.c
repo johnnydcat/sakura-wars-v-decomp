@@ -1434,7 +1434,7 @@ void fn_800F21D8(void *arg0) {
 M2C_UNK fn_803ABC68(); s32 fn_8019F284(s32,s32);
 M2C_UNK fn_801C8D28(void *); M2C_UNK fn_8036AF3C(s32,f32);
 extern s32 lbl_8056FFBC;
-s32 offset; u32 i; void *obj; s32 flagsA; s32 flagsB;
+s32 offset; u32 i; void *obj; s32 flagsB; s32 flagsA;
 fn_803ABC68(arg0);
 if(M2C_FIELD(arg0,s32 *,0x4CC)>=0) {
 obj=(void *)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32 *,0x4CC));
