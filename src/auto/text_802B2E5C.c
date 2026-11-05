@@ -1479,7 +1479,7 @@ f32 fn_802B7B80(void *arg0) {
 }
 
 f32 fn_802B84E0(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
-M2C_UNK fn_802B7B90(void *);
+void fn_802B7B90();
 M2C_UNK fn_802B75C0();
 extern const f32 lbl_80575244;
 extern f32 lbl_80575250;
