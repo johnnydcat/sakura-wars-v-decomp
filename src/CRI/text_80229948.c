@@ -8836,20 +8836,20 @@ s32 fn_80248100(u8 *arg0) {
 
 #pragma use_lmw_stmw on
 void fn_8024815C(void *arg0) {
-    u8 *entry;
+    void *obj;
     s32 cur;
-    s32 target;
     s32 buf[2];
     u8 *p;
     s32 i;
     s32 delta;
     s32 step;
+    s32 target;
 
     cur = M2C_FIELD(arg0, s32 *, 4);
-    entry = (u8 *) arg0 + (((s8) M2C_FIELD(arg0, u8 *, 3) - 1) * 4);
-    if (M2C_FIELD(entry, void **, 8) != NULL) {
-        target = M2C_FIELD(entry, s32 *, 0x10);
-        target = M2C_FIELD(M2C_FIELD(entry, void **, 8), s32 *, 0xA2) - (s32) (((u32) target + 0x80000000U) >> 1);
+    obj = M2C_FIELD((u8 *) arg0 + (((s8) M2C_FIELD(arg0, u8 *, 3) - 1) * 4), void **, 8);
+    if (obj != NULL) {
+        target = M2C_FIELD((u8 *) arg0 + (((s8) M2C_FIELD(arg0, u8 *, 3) - 1) * 4), s32 *, 0x10);
+        target = M2C_FIELD(obj, s32 *, 0xA2) - (s32) (((u32) target + 0x80000000U) >> 1);
         M2C_FIELD(arg0, s32 *, 0xA4) = target;
         if (target < 0 || target > M2C_FIELD(arg0, s32 *, 0x18)) {
             for (;;) {
@@ -19803,6 +19803,45 @@ s32 fn_80283854(void *arg0, u32 *arg1) {
     *arg1 = fn_80282404(M2C_FIELD(arg0, u8 **, 4) + 0xC4, fn_80282748(0xC4, 0xC8));
     return 1;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_802838C8(void *arg0, s32 arg1, s32 *arg2) {
+u32 fn_80282404(void *,s32);
+s32 fn_80282748(s32,s32);
+s32 i;
+u8 *entry;
+u8 *found;
+u32 id;
+s32 status;
+s32 ok=0;
+s32 valid;
+s32 type;
+s32 value;
+*arg2=0;
+status=M2C_FIELD(arg0,s32 *,0)+1;
+if((((u32)status << __cntlzw(status ^ 2)) >> 31)==0) valid=0;
+else { type=M2C_FIELD(arg0,s32 *,0xC); if(type==0x6B || type>=0x6E) ok=1; valid=ok!=0; }
+if(valid==0) found=0;
+else {
+found=0; i=0; entry=M2C_FIELD(arg0,u8 **,4)+0x180;
+do {
+id=fn_80282404(entry+0x18,fn_80282748(0x18,0x19));
+if(id==(u32)arg1) { found=entry; break; }
+i++; entry+=0x40;
+} while(i<26);
+}
+if(found==0) return 0;
+value=fn_80282404(found+0x19,fn_80282748(0x19,0x1A));
+if(value==0) value=1;
+else if(value==1) value=2;
+else if(value==2) value=6;
+else if(value==3) value=7;
+else if(value==4) value=8;
+else value=0;
+*arg2=value;
+return 1;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_802838C8(void *,s32,s32 *);
 #pragma use_lmw_stmw on
