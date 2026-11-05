@@ -10561,8 +10561,7 @@ void fn_800373F4(void *arg0) {
  fn_803629A8(ctx,M2C_FIELD(arg0,s32 *,0x30),0);
  fn_803623F8(M2C_FIELD(arg0,s32 *,0x34),M2C_FIELD(arg0,s32 *,0x50)*2,1);
  fn_80362968(ctx);
- ctx=(void *)lbl_805709A0;
- SetSlot_800373F4(ctx,old);
+ SetSlot_800373F4((void *)lbl_805709A0,old);
  }
 }
 
@@ -19860,22 +19859,23 @@ void *fn_80064450(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5
     return arg0;
 }
 
-void fn_800646FC(void *arg0, void *arg1) {
-s32 fn_800B4718(void *);
+#pragma cplusplus on
+extern "C" void fn_800646FC(void *arg0, void *arg1) {
+Range646FC *obj = (Range646FC *)arg0;
 s32 bound;
 s32 value;
-bound = fn_800B4718((u8 *)arg0 + 0xC4);
+bound = fn_800B4718(&obj->lower);
 if (fn_800B4718(arg1) < bound) {
-if (M2C_FIELD(arg0,s32 *,0xDC)) value = fn_800B4718((u8 *)arg0 + 0xCC);
-else value = fn_800B4718((u8 *)arg0 + 0xC4);
+if (M2C_FIELD(arg0,s32 *,0xDC)) value = fn_800B4718(&obj->upper);
+else value = fn_800B4718(&obj->lower);
 M2C_FIELD(arg0,s32 *,0xBC) = value;
 M2C_FIELD(arg0,s32 *,0xC0) = 1;
 return;
 }
-bound = fn_800B4718((u8 *)arg0 + 0xCC);
+bound = fn_800B4718(&obj->upper);
 if (fn_800B4718(arg1) > bound) {
-if (M2C_FIELD(arg0,s32 *,0xDC)) value = fn_800B4718((u8 *)arg0 + 0xC4);
-else value = fn_800B4718((u8 *)arg0 + 0xCC);
+if (M2C_FIELD(arg0,s32 *,0xDC)) value = fn_800B4718(&obj->lower);
+else value = fn_800B4718(&obj->upper);
 M2C_FIELD(arg0,s32 *,0xBC) = value;
 M2C_FIELD(arg0,s32 *,0xC0) = 1;
 return;
@@ -19883,7 +19883,7 @@ return;
 M2C_FIELD(arg0,s32 *,0xBC) = M2C_FIELD(arg1,s32 *,0);
 M2C_FIELD(arg0,s32 *,0xC0) = M2C_FIELD(arg1,s32 *,4);
 }
-
+#pragma cplusplus reset
 void *fn_800647E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5) {
     void fn_80063CA8(void *, s32, s32, s32, char *);
     extern u8 lbl_803E7140[];
@@ -19895,28 +19895,27 @@ void *fn_800647E0(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4, s32 arg5
     return arg0;
 }
 
-void fn_80064A44(void *arg0, void *arg1) {
-f32 bound = fn_800B4758((u8*)arg0+0xC4);
+#pragma cplusplus on
+extern "C" void fn_80064A44(void *arg0, void *arg1) {
+Unk80064A44 *self = (Unk80064A44 *)arg0;
+f32 bound = fn_800B4758(&self->lower);
 f32 value;
 if(fn_800B4758(arg1)<bound) {
-if(M2C_FIELD(arg0,s32*,0xDC)) value=fn_800B4758((u8*)arg0+0xCC);
-else value=fn_800B4758((u8*)arg0+0xC4);
-M2C_FIELD(arg0,f32*,0xBC)=value;
-M2C_FIELD(arg0,s32*,0xC0)=2;
+if(self->unkDC) value=fn_800B4758(&self->upper);
+else value=fn_800B4758(&self->lower);
+*(f32*)&self->current.value=value;
+self->current.type=2;
 } else {
-bound=fn_800B4758((u8*)arg0+0xCC);
+bound=fn_800B4758(&self->upper);
 if(fn_800B4758(arg1)>bound) {
-if(M2C_FIELD(arg0,s32*,0xDC)) value=fn_800B4758((u8*)arg0+0xC4);
-else value=fn_800B4758((u8*)arg0+0xCC);
-M2C_FIELD(arg0,f32*,0xBC)=value;
-M2C_FIELD(arg0,s32*,0xC0)=2;
-} else {
-M2C_FIELD(arg0,u32*,0xBC)=M2C_FIELD(arg1,u32*,0);
-M2C_FIELD(arg0,u32*,0xC0)=M2C_FIELD(arg1,u32*,4);
+if(self->unkDC) value=fn_800B4758(&self->lower);
+else value=fn_800B4758(&self->upper);
+*(f32*)&self->current.value=value;
+self->current.type=2;
+} else self->current=*(Unk80064A44Value*)arg1;
 }
 }
-}
-
+#pragma cplusplus reset
 void *fn_80064B28(void *arg0, s32 arg1) {
     M2C_UNK fn_80063E80(void *, s32);
     M2C_UNK fn_80017884(void *);
