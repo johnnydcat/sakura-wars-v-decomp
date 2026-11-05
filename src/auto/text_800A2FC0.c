@@ -3546,22 +3546,13 @@ void fn_800B3604(void *arg0, void *arg1, void **arg2) {
     M2C_UNK fn_80348E00(void *, s32, void *, void *);
     extern u8 lbl_803EC3A8[];
     s32 i;
-    s32 shift;
-    u8 *dst;
-    void *src;
     s32 n;
 
     fn_80348E00(arg0, M2C_FIELD(arg1, s32 *, 0x24), lbl_803EC3A8, lbl_803EC3A8 + 0x18);
     memcpy((u8 *)arg0 + 0xA0, arg2[8], 0x6000);
-    src = arg1;
-    dst = (u8 *)arg0 + 0x60A0;
-    for (i = 0, shift = 0; i < M2C_FIELD(arg1, s32 *, 0x14); i++) {
-        memcpy(dst, *arg2, 0x1200);
-        M2C_FIELD(arg0, u16 *, 8) = (M2C_FIELD(arg0, u16 *, 8) & ~(3 << shift)) | (M2C_FIELD(src, s32 *, 0x28) << shift);
-        src = (u8 *)src + 4;
-        arg2++;
-        dst += 0x1200;
-        shift += 2;
+    for (i = 0; i < M2C_FIELD(arg1, s32 *, 0x14); i++) {
+        memcpy((u8 *)arg0 + 0x60A0 + i * 0x1200, arg2[i], 0x1200);
+        M2C_FIELD(arg0, u16 *, 8) = (M2C_FIELD(arg0, u16 *, 8) & ~(3 << (i * 2))) | (((s32 *)arg1)[0xA + i] << (i * 2));
     }
     n = M2C_FIELD(arg1, s32 *, 0x14);
     if (n < 8) {
@@ -4223,19 +4214,19 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
-    TaskFlags16 *flags;
+    AngleState *s;
 
-    flags = (TaskFlags16 *) ((u8 *) arg0 + 4);
+    s = (AngleState *) arg0;
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x48) * ((f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44)) + M2C_FIELD(arg0, f32 *, 0x3C);
-        if (M2C_FIELD(arg0, f32 *, 0x44) >= lbl_80571DD0 && M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
-            if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
-                while (M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
-                    M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x3C) - (M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x40));
+        s->angle = s->rate * ((f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44)) + s->angle;
+        if (s->hi >= lbl_80571DD0 && s->angle >= s->hi) {
+            if (s->mode != 0) {
+                while (s->angle >= s->hi) {
+                    s->angle = s->angle - (s->hi - s->lo);
                 }
             } else {
-                M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x44);
-                flags->bit8000 = 0;
+                s->angle = s->hi;
+                M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
             }
         }
         fn_800B5078(arg0);
