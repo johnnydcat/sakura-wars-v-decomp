@@ -1,5 +1,14 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 CriTimeDifference76340(s32 *base, s32 *sub) {
+void fn_802778A8(void *,void *);
+void fn_8027F824(s32 *,s32 *,s32 *);
+s32 tmp[8]; s32 t,n;
+if(sub[0]==0) return 0;
+fn_802778A8(sub+1,tmp); tmp[6]=0;
+fn_8027F824(tmp,&t,&n);
+return t-base[9];
+}
 #pragma cplusplus on
 struct CriSvmStreamVt {
     virtual void s0();
@@ -6188,6 +6197,7 @@ s32 fn_8023B5D0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
+#pragma global_optimizer off
 s32 fn_8023B5D8(void *arg0) {
 M2C_UNK fn_8023B294();
 s32 skip, n, bits, value, end;
@@ -6208,7 +6218,7 @@ for(;;) {
 stream=M2C_FIELD(arg0,void**,4); vt=M2C_FIELD(stream,void**,0);
 end=(M2C_FIELD(vt,s32(**)(void*,s32,void*),0x24)(stream,1,vt)==0 && M2C_FIELD(arg0,s32*,12)==0 && M2C_FIELD(arg0,s32*,0x24)==0);
 if(end) return -1;
-if((bits&0xFFF)==0xFFF) return 1;
+if((u32)(bits&0xFFF)==0xFFF) return 1;
 if((u32)(bits+0x7FFF0000)==12) return 2;
 bits <<=4;
 if(M2C_FIELD(arg0,s32*,12)<4) fn_8023B294(arg0);
@@ -6218,7 +6228,7 @@ else { n-=4; M2C_FIELD(arg0,s32*,12)=n; M2C_FIELD(arg0,s32*,16)+=4; value=(M2C_F
 bits |= value;
 }
 }
-
+#pragma global_optimizer reset
 s32 fn_8023B7A4(arg0)
 s32 arg0;
 {
@@ -16262,7 +16272,7 @@ g(sub,ptr3);
 #pragma use_lmw_stmw on
 void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  u32 *arg1=(u32*)arg;
- u8 *dst; u32 *src; s16 *delta; u32 stride; s32 block,i; u8 *table;
+ u8 *table; u8 *dst; u32 *src; s16 *delta; u32 stride; s32 block,i;
  delta=M2C_FIELD(arg0,s16**,4);src=M2C_FIELD(arg0,u32**,8);table=M2C_FIELD(arg0,u8**,0);
  arg1++;
  for(block=0;block<6;block++,flags<<=1) {
@@ -17622,6 +17632,59 @@ void fn_8026FA8C(void) {
 
 void fn_8026FB2C(void *arg0) {
 
+}
+
+s32 fn_8026FB30(s32 arg0, void *arg1, s32 *arg2) {
+    s32 fn_8026FCFC(u8 *, s32 *, s32 *, s32, s32);
+    void fn_8026FF2C(void *, void *, s32 *, s32 *, s32);
+    void fn_8027000C(void *, s32 *, s32 *, s32);
+    s32 *t = (s32 *)((u8 *)arg2 + 8);
+    s32 offs[8];
+    s32 err;
+
+    offs[0] = arg2[1];
+    offs[1] = offs[0] + arg2[2];
+    offs[2] = offs[1] + t[1];
+    offs[3] = offs[2] + t[2];
+    offs[4] = offs[3] + t[3];
+    offs[5] = offs[4] + t[4];
+    offs[6] = offs[5] + t[5];
+    offs[7] = offs[6] + t[6];
+    err = fn_8026FCFC((u8 *)arg1, offs, t, 0, arg2[2] % arg2[0xB]);
+    if (err != 0) {
+        return err;
+    }
+    err = fn_8026FCFC((u8 *)arg1, offs, t, 1, 0x800);
+    if (err != 0) {
+        return err;
+    }
+    err = fn_8026FCFC((u8 *)arg1, offs, t, 2, 0);
+    if (err != 0) {
+        return err;
+    }
+    fn_8026FF2C((void *)arg0, arg1, offs, t, 3);
+    fn_8027000C(arg1, offs, t, 4);
+    fn_8026FF2C((void *)arg0, arg1, offs, t, 5);
+    fn_8027000C(arg1, offs, t, 6);
+    M2C_FIELD(arg1, s32 *, 0x32C) = 3;
+    M2C_FIELD(arg1, s32 *, 0x330) = 1;
+    M2C_FIELD(arg1, s32 *, 0x334) = 0;
+    M2C_FIELD(arg1, s32 *, 0x338) = 0;
+    M2C_FIELD(arg1, s32 *, 0x378) = 9;
+    M2C_FIELD(arg1, s32 *, 0x37C) = 9;
+    M2C_FIELD(arg1, s32 *, 0x33C) = 0;
+    M2C_FIELD(arg1, s32 *, 0x340) = 0;
+    M2C_FIELD(arg1, s32 *, 0x344) = 0;
+    M2C_FIELD(arg1, s32 *, 0x348) = 0;
+    M2C_FIELD(arg1, s32 *, 0x34C) = 0;
+    M2C_FIELD(arg1, s32 *, 0x350) = 0;
+    M2C_FIELD(arg1, s32 *, 0x354) = 0;
+    M2C_FIELD(arg1, s32 *, 0x358) = 0;
+    M2C_FIELD(arg1, s32 *, 0x35C) = 0;
+    M2C_FIELD(arg1, s32 *, 0x360) = 0;
+    M2C_FIELD(arg1, s32 *, 0x364) = 0;
+    M2C_FIELD(arg1, s32 *, 0x368) = 0;
+    return 0;
 }
 
 s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
@@ -23659,11 +23722,11 @@ return result;
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
 s32 fn_802831D4(void *arg0,s32 arg1,s32 *arg2) {
 extern const u8 lbl_803D21C8[];
-u8 buf[64];
-s32 first,second;
+u8 buf[80];
+u32 first;
+s32 second;
 s32 major,minor,ok,c;
 s8 *p,*q;
 s32 digit,digit2;
@@ -23697,11 +23760,10 @@ minor=c+minor*10-'0'; q++;
 ok=1;
 }
 if(!ok) return 0;
-if(second+first*100>=minor+major*100) { *(s32*)arg1=first; *arg2=second; }
+if((s32)(second+first*100)>=minor+major*100) { *(s32*)arg1=first; *arg2=second; }
 else { *(s32*)arg1=major; *arg2=minor; }
 return 1;
 }
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 #pragma global_optimizer reset
