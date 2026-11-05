@@ -70,7 +70,7 @@ extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma optimization_level 2
+#pragma global_optimizer off
 extern "C" void fn_801ED598(void *arg0) {
     extern void *lbl_8043B948[];
     extern const f32 lbl_805743A0;
