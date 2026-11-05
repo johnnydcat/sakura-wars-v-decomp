@@ -24,10 +24,7 @@ static inline Word *SetWordValue(Word *dst, Word src) {
 }
 
 
-static inline u64 AssignWord(Word *dst, const Word *src) {
-    *dst = *src;
-    return dst->v;
-}
+
 
 void *fn_80205688(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
