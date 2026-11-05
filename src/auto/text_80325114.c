@@ -1,6 +1,6 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
-typedef struct { u32 words[4]; } Resource80326;
+typedef struct { u32 a, b, c, d; } Resource80326;
 #pragma cplusplus on
 struct Type80326 { Type80326 *parent; u32 info; };
 extern Type80326 lbl_804E73D0[];
