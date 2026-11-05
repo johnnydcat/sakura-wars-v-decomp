@@ -10394,6 +10394,42 @@ void fn_8037FB80(void) {
 
 }
 
+s32 fn_8037FB84(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
+    extern const f32 lbl_80575810;
+    extern const f32 lbl_80575814;
+    extern const f32 lbl_80575818;
+    extern const f32 lbl_8057581C;
+    extern const f32 lbl_80575820;
+    f32 sx;
+    f32 sy;
+    s32 i;
+    s32 kind;
+
+    *arg2 = lbl_80575810;
+    *arg3 = lbl_80575810;
+    if (M2C_FIELD(arg0, s8 *, 0x5E) <= 0) {
+        return 0;
+    }
+    kind = M2C_FIELD(arg0, u8 *, 0x5F);
+    if (kind != 2 && kind != 5 && kind != 8) {
+        return 0;
+    }
+    if (arg1 > 0) {
+        sx = lbl_80575810;
+        sy = sx;
+        for (i = 0; i < arg1; i++) {
+            sx += M2C_FIELD((u8 *)arg0 + i * 0xB0, f32 *, 0x20);
+            sy += M2C_FIELD((u8 *)arg0 + i * 0xB0, f32 *, 0x24);
+        }
+        sx /= (f32)arg1;
+        sy /= (f32)arg1;
+        *arg2 = lbl_80575818 * sx + lbl_80575814;
+        *arg3 = lbl_8057581C + (lbl_80575818 * sy + lbl_80575820);
+        return 1;
+    }
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_8037FD54(void *arg0) {
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
