@@ -2528,6 +2528,46 @@ return 0;
 return 1;
 }
 
+#pragma dont_inline on
+s32 __EXIProbe(s32 chan) {
+extern u8 Ecb_804E6320[];
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+u64 OSGetTime(void);
+u64 __div2i(u64,u64);
+u8 *exi=Ecb_804E6320+(chan<<6);
+s32 present, level;
+u32 status;
+s32 now;
+if(chan==2) return 1;
+present=1;
+level=OSDisableInterrupts();
+status=((volatile u32 (*)[5])0xCD006800)[chan][0];
+if(!(M2C_FIELD(exi,u32 *,0xC)&8)) {
+if(status&0x800) {
+((volatile u32 (*)[5])0xCD006800)[chan][0]=(((volatile u32 (*)[5])0xCD006800)[chan][0]&0x7F5)|0x800;
+M2C_FIELD(exi,s32 *,0x20)=0;
+((s32 *)0x800030C0)[chan]=0;
+}
+if(status&0x1000) {
+now=(s64)OSGetTime()/((*(u32 *)0x800000F8>>2)/1000)/100+1;
+if(((s32 *)0x800030C0)[chan]==0) ((s32 *)0x800030C0)[chan]=now;
+if(now-((s32 *)0x800030C0)[chan]<3) present=0;
+} else {
+M2C_FIELD(exi,s32 *,0x20)=0;
+((s32 *)0x800030C0)[chan]=0;
+present=0;
+}
+} else if(!(status&0x1000) || (status&0x800)) {
+M2C_FIELD(exi,s32 *,0x20)=0;
+((s32 *)0x800030C0)[chan]=0;
+present=0;
+}
+OSRestoreInterrupts(level);
+return present;
+}
+#pragma dont_inline reset
+
 #pragma push
 #pragma scheduling off
 #pragma opt_propagation off
@@ -2641,8 +2681,9 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void*,...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-s32 result,n,offset,index;
-u8 *entry,*block;
+u8 *block;
+s32 result,n,index,offset;
+u8 *entry;
 char *messages=lbl_804210D0;
 index=lbl_80570560;lbl_80570558=1;offset=index<<5;
 entry=(u8*)lbl_804E6160+offset;
@@ -2653,8 +2694,9 @@ M2C_FIELD(entry,s32*,4)=1;entry[8]=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
 n=lbl_8057055C+1;lbl_8057055C=n;
-block=(u8*)lbl_804E6160+(index<<5);
-if(n>=4){n=0;lbl_8057055C=0;}
+block=(u8*)&lbl_804E6160[index];
+if(n>=4){lbl_8057055C=0;}
+n=lbl_8057055C;
 lbl_80570574[n<<5]=0xAB;
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
 result=IOS_IoctlAsync(lbl_8056F780,0xAB,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x20,0,0,(M2C_UNK*)fn_8030A350,block);
