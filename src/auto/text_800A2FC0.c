@@ -11711,7 +11711,7 @@ s32 fn_800DB77C(void) {
 }
 
 typedef struct UnkDC004 { s32 a, b, c; } UnkDC004;
-extern const UnkDC004 lbl_803ED7FC;
+extern UnkDC004 lbl_803ED7FC;
 
 void fn_800DC004(void *arg0) {
     extern const f32 lbl_805720E0;
