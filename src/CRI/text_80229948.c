@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 static inline s32 CriBlockCount(s64 size) { return (size + 0x7FF) / 0x800; }
 extern u8 lbl_80450E10[];
 extern u8 lbl_803CAFF8[];
@@ -953,7 +954,6 @@ s32 fn_8022F04C(void *);
 s64 fn_8022FD58(void *);
 extern const u8 lbl_803CA7C8[];
 s32 result, status;
-s64 size;
 fn_802371E4();
 if(arg0==0) {
 fn_80237FF8((s32)(lbl_803CA7C8+0x356));
@@ -967,10 +967,7 @@ else status=fn_8022F00C(M2C_FIELD(arg0,void **,4));
 if(status==1 || fn_8022F04C(M2C_FIELD(arg0,void **,4))==0) break;
 fn_8022CC3C();
 }
-size=fn_8022FD58(M2C_FIELD(arg0,void **,4));
-size+=0x7FF;
-size/=0x800;
-result=(s32)size;
+result=CriBlockCount(fn_8022FD58(M2C_FIELD(arg0,void **,4)));
 M2C_FIELD(arg0,s32 *,0xC)=result;
 if(result>=0xFFFFF) result=-1;
 }
@@ -5442,6 +5439,44 @@ void fn_80242124(void *arg0, s32 arg1, s32 arg2) {
     fn_80244CD8();
 }
 
+#pragma global_optimizer off
+void fn_8024217C(void *arg0, s32 arg1, s32 arg2) {
+void fn_80244D04(void *);
+void fn_80249918(void *,s32,void *);
+void fn_8024992C(void *,s32,void *);
+extern u8 lbl_803CDBF8[];
+u8 sp8[64], sp48[64];
+u8 *message;
+u8 *arg;
+void (*callback)(s32,s32);
+if(!arg0) {
+message=lbl_803CDBF8+0xC;
+arg=lbl_803CDBF8+0xD7;
+fn_80249918(sp48,64,arg);
+fn_8024992C(sp48,64,message);
+fn_80244D04(sp48);
+return;
+}
+if(!M2C_FIELD(arg0,s32 *,4)) {
+message=lbl_803CDBF8+0x33;
+arg=lbl_803CDBF8+0xE3;
+fn_80249918(sp8,64,arg);
+fn_8024992C(sp8,64,message);
+fn_80244D04(sp8);
+return;
+}
+if(M2C_FIELD(arg2,s32 *,4)>0) {
+if(M2C_FIELD(arg2,s32 *,0)==0) return;
+if(arg1!=0 && arg1!=1) {
+M2C_FIELD(arg2,s32 *,4)=0;
+M2C_FIELD(arg2,s32 *,0)=0;
+callback=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
+if(callback!=NULL) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
+}
+}
+}
+#pragma global_optimizer reset
+
 void fn_80242278(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
@@ -9878,6 +9913,34 @@ fn_80259608((s32)arg1);
 return result;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
+ s32 fn_8021C64C(void *, s8 *, s32);
+ s32 fn_8021E40C(u8 *);
+ extern s8 lbl_803D1488[16];
+ s32 ret;
+ s32 i;
+ u8 *p;
+ ret = 0;
+ for (i = 0; i < arg2 - 4; i++) {
+  p = arg1 + i + 4;
+  if (fn_8021C64C(p, lbl_803D1488, 7) == 0) {
+   if (fn_8021E40C(p + 0x10) == 0) M2C_FIELD(arg0, s32 *, 0xD38) = 0;
+   else M2C_FIELD(arg0, s32 *, 0xD38) = 3;
+  }
+  if (fn_8021C64C(p, lbl_803D1488 + 8, 7) == 0) {
+   M2C_FIELD(arg0, s32 *, 0xD00) = fn_8021E40C(p + 0x10);
+   M2C_FIELD(arg0, s32 *, 0xD04) = fn_8021E40C(p + 0x18);
+   M2C_FIELD(arg0, s32 *, 0xD08) = fn_8021E40C(p + 0x20);
+  }
+  if (fn_802573D0(p) != 0) break;
+ }
+ if (M2C_FIELD(arg0, s32 *, 0xD00) == 8) ret = -1;
+ if (M2C_FIELD(arg0, s32 *, 0xD00) == 9) ret = -1;
+ return ret;
+}
+#pragma use_lmw_stmw reset
+
 s32 fn_80259860(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp8[4];
 
@@ -13556,6 +13619,8 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
     return 0;
 }
 
+#pragma dont_inline on
+#pragma global_optimizer off
 M2C_UNK fn_8027E224(void *arg0) {
     s32 fn_80270BDC(s32);
     void fn_8027E31C(void *);
@@ -13603,7 +13668,8 @@ M2C_UNK fn_8027E224(void *arg0) {
         }
     }
 }
-
+#pragma global_optimizer reset
+#pragma dont_inline reset
 void fn_8027E31C(void *arg0) {
     s32 fn_802865DC(s32, s32, s32);
     void *temp_r31;
