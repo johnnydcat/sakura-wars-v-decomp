@@ -25788,6 +25788,70 @@ void fn_8013FC78(void) {
     fn_801A5778();
 }
 
+void fn_8013FC7C(void *arg0, s32 arg1) {
+    M2C_UNK fn_801BC2B8(s32);
+    M2C_UNK fn_8013FE0C(void *);
+    M2C_UNK fn_80140024(void *, s32);
+    M2C_UNK fn_801B3A84(s32, s32);
+    M2C_UNK fn_801A1880(s32);
+    u32 fn_801B2D10(void *, s32);
+    void *fn_801B3700(void *, s32, s32, s32);
+    M2C_UNK fn_801B3040(void *, s32, s32);
+    M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
+    extern s32 lbl_8056FFBC;
+    extern const f32 lbl_80572EA0;
+    void *table;
+    void *entry;
+    void *p;
+    u32 index;
+    s32 value;
+
+    fn_801BC2B8((s32) arg0);
+    switch (arg1) {
+    case 0:
+        fn_8013FE0C(arg0);
+        break;
+    case 0x15:
+        fn_80140024(arg0, M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x6C), s32 *, 0x94));
+        break;
+    case 0xC:
+        fn_801B3A84((s32) arg0, 0x186A1);
+        fn_801A1880(0x4A);
+        break;
+    case 0xD:
+        fn_801B3A84((s32) arg0, 0x186A1);
+        if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
+            value = 0;
+        } else {
+            index = fn_801B2D10(arg0, 0x44);
+            table = M2C_FIELD(arg0, void **, 0x21C);
+            if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
+                entry = NULL;
+            } else {
+                entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 0xC;
+            }
+            if (entry != NULL) {
+                if (M2C_FIELD(entry, u8 *, 9) == 0) {
+                    value = 0;
+                } else {
+                    value = M2C_FIELD(entry, s32 *, 4);
+                }
+            } else {
+                value = 0;
+            }
+        }
+        p = fn_801B3700(arg0, value, 0x186A1, 0);
+        fn_801B3040(p, M2C_FIELD(arg0, s32 *, 0x90), -1);
+        M2C_FIELD(p, s32 *, 0x110) = 0xBB8;
+        fn_80140024(arg0, 0x4E3B);
+        fn_80140024(arg0, 0x4E3C);
+        fn_80140024(arg0, 0x4E3D);
+        fn_80140024(arg0, 0x4E3E);
+        fn_801A1818(0x4A, 0, 1, -1, lbl_80572EA0);
+        break;
+    }
+}
+
 s32 fn_8013FFB8(void) {
     return 0;
 }
