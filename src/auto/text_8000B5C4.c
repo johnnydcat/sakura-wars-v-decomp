@@ -9161,12 +9161,15 @@ void *fn_8001FE80(void *,s32);
 void fn_8036AFA8(void *,u32,void *,u32);
 void *result;
 u32 raw;
+u32 raw2;
 if ((M2C_FIELD(arg0,u32 *,0)&0x40000000) || M2C_FIELD(M2C_FIELD(arg0,void **,0x28),s32 *,0x20)==0) return;
 {
 M2C_FIELD(M2C_FIELD(arg0,void **,0x28),s32 *,0x24)=2;
 raw=*M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x28),void **,0x30),u32 ***,0x1C)[ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x4))];
 result=fn_8001FE80(M2C_FIELD(arg0,void **,8),ABDA_SWAP32(raw));
-fn_8036AFA8((void *)M2C_FIELD(M2C_FIELD(arg0,void **,0x28),s32 *,0x20),ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x0)),result,ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x8)));
+raw2=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x8);
+raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x0);
+fn_8036AFA8((void *)M2C_FIELD(M2C_FIELD(arg0,void **,0x28),s32 *,0x20),ABDA_SWAP32(raw),result,ABDA_SWAP32(raw2));
 if (ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC)) != 0) {
 M2C_FIELD(M2C_FIELD(arg0,void **,0x28),u16 *,0x58)|=1;
 }
@@ -10574,27 +10577,17 @@ void fn_80031924(void *arg0) {
 s32 fn_80381544(f32);
 f32 fn_80022DB8(void *,u32);
 extern const f32 lbl_80571144,lbl_80571138;
-u32 sp2C; f32 sp28; u32 sp24; f32 sp20; u32 sp1C; f32 sp18; u32 sp14; f32 sp10; u32 spC; f32 sp8;
-f32 factor,w,z,y,x,t;
-f32 a,b;
+f32 t;
 void *p;
-void *q;
-u32 raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x28);
-t=fn_80022DB8(arg0,ABDA_SWAP32(raw));
+t=fn_80022DB8(arg0,ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x28)));
+t=fn_8039DFA8(fn_80381544(lbl_80571144*(M2C_FIELD(arg0,f32*,0x40)*t+ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x24)))));
 p=M2C_FIELD(arg0,void**,0x2C);
-sp28=M2C_FIELD(p,f32*,0x24); sp2C=__lwbrx(&sp28,0);
-a=M2C_FIELD(arg0,f32*,0x40); b=*(f32*)&sp2C;
-t=fn_8039DFA8(fn_80381544(lbl_80571144*(a*t+b)));
-q=M2C_FIELD(arg0,void**,0x2C);
-sp8=M2C_FIELD(q,f32*,0x20); factor=lbl_80571138+t; spC=__lwbrx(&sp8,0);
-sp10=M2C_FIELD(q,f32*,0x18); w=*(f32*)&spC+factor*M2C_FIELD(arg0,f32*,0x50); sp14=__lwbrx(&sp10,0);
-sp18=M2C_FIELD(q,f32*,0x10); z=*(f32*)&sp14+factor*M2C_FIELD(arg0,f32*,0x4C); sp1C=__lwbrx(&sp18,0);
-sp20=M2C_FIELD(q,f32*,8); y=*(f32*)&sp1C+factor*M2C_FIELD(arg0,f32*,0x48); sp24=__lwbrx(&sp20,0);
-x=*(f32*)&sp24+factor*M2C_FIELD(arg0,f32*,0x44);
-M2C_FIELD(arg0,f32*,0x3C)=w;
-M2C_FIELD(arg0,f32*,0x34)=y;
-M2C_FIELD(arg0,f32*,0x30)=x;
-M2C_FIELD(arg0,f32*,0x38)=z;
+t=lbl_80571138+t;
+SetRandomVector((f32*)((u8*)arg0+0x30),
+t*M2C_FIELD(arg0,f32*,0x44)+ReadSwapF32((f32*)((u8*)p+8)),
+t*M2C_FIELD(arg0,f32*,0x48)+ReadSwapF32((f32*)((u8*)p+0x10)),
+t*M2C_FIELD(arg0,f32*,0x4C)+ReadSwapF32((f32*)((u8*)p+0x18)),
+t*M2C_FIELD(arg0,f32*,0x50)+ReadSwapF32((f32*)((u8*)p+0x20)));
 }
 
 void fn_80031A3C(void *arg0) {
@@ -11750,8 +11743,8 @@ void *fn_800374D8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     u32 raw;
 
     fn_80022978(arg0);
-    M2C_FIELD(arg0, void **, 4) = lbl_803E5BA0;
     data = M2C_FIELD(arg0, void **, 0x2C);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5BA0;
     M2C_FIELD(arg0, u32 *, 0x14) |= 0x40;
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
@@ -11770,7 +11763,7 @@ void *fn_800374D8(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_805711B0;
     M2C_FIELD(arg0, f32 *, 0x70) = lbl_805711B4;
     raw = M2C_FIELD(data, u32 *, 0x10C);
-    if (ABDA_SWAP32(raw) == 1) {
+    if ((s32) (ABDA_SWAP32(raw)) == 1) {
         raw = M2C_FIELD(M2C_FIELD(data, void **, 0x114), u32 *, 0);
         if (ABDA_SWAP32(raw) == 0) {
             M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
@@ -17840,6 +17833,32 @@ void fn_80054184(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x58) = lbl_80571548;
 }
 
+void fn_80054214(void *arg0, s32 arg1, f32 farg0) {
+    f32 d, t;
+    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
+        if (arg1 > M2C_FIELD(arg0, s32 *, 0x48)) {
+            M2C_FIELD(arg0, f32 *, 0x24) = M2C_FIELD(arg0, f32 *, 0x14);
+            M2C_FIELD(arg0, f32 *, 0x28) = M2C_FIELD(arg0, f32 *, 0x18);
+            M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg0, f32 *, 0x1C);
+            M2C_FIELD(arg0, f32 *, 0x30) = M2C_FIELD(arg0, f32 *, 0x20);
+            M2C_FIELD(arg0, s32 *, 0) = 0;
+        } else if (M2C_FIELD(arg0, s32 *, 0x44) < arg1 && arg1 <= M2C_FIELD(arg0, s32 *, 0x48)) {
+            d = M2C_FIELD(arg0, f32 *, 0x54) - M2C_FIELD(arg0, f32 *, 0x58);
+            M2C_FIELD(arg0, f32 *, 0x58) = farg0;
+            t = ((f32)M2C_FIELD(arg0, s32 *, 0x50) - d) / (f32)M2C_FIELD(arg0, s32 *, 0x50);
+            M2C_FIELD(arg0, f32 *, 0x54) = d;
+            M2C_FIELD(arg0, f32 *, 0x34) = (M2C_FIELD(arg0, f32 *, 0x14) - M2C_FIELD(arg0, f32 *, 0x4)) * t;
+            M2C_FIELD(arg0, f32 *, 0x38) = (M2C_FIELD(arg0, f32 *, 0x18) - M2C_FIELD(arg0, f32 *, 0x8)) * t;
+            M2C_FIELD(arg0, f32 *, 0x3C) = (M2C_FIELD(arg0, f32 *, 0x1C) - M2C_FIELD(arg0, f32 *, 0xC)) * t;
+            M2C_FIELD(arg0, f32 *, 0x40) = (M2C_FIELD(arg0, f32 *, 0x20) - M2C_FIELD(arg0, f32 *, 0x10)) * t;
+            M2C_FIELD(arg0, f32 *, 0x24) = M2C_FIELD(arg0, f32 *, 0x4) + M2C_FIELD(arg0, f32 *, 0x34);
+            M2C_FIELD(arg0, f32 *, 0x28) = M2C_FIELD(arg0, f32 *, 0x8) + M2C_FIELD(arg0, f32 *, 0x38);
+            M2C_FIELD(arg0, f32 *, 0x2C) = M2C_FIELD(arg0, f32 *, 0xC) + M2C_FIELD(arg0, f32 *, 0x3C);
+            M2C_FIELD(arg0, f32 *, 0x30) = M2C_FIELD(arg0, f32 *, 0x10) + M2C_FIELD(arg0, f32 *, 0x40);
+        }
+    }
+}
+
 M2C_UNK fn_80054334(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern M2C_UNK lbl_803E69B8[16];
 
@@ -18674,6 +18693,7 @@ M2C_UNK fn_80058C48(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_80059B48(void *arg0, f32 *out, f32 *base, f32 *spread) {
 f32 fn_8039E128(f32);
 extern f32 lbl_805715C4;
@@ -18691,7 +18711,7 @@ oy=base[1]+offset.y;
 ox=base[0]+offset.x;
 out[3]=ow; out[1]=oy; out[0]=ox; out[2]=oz;
 }
-
+#pragma global_optimizer reset
 void fn_80059C58(void *arg0, f32 *a, f32 *b) {
     extern f32 lbl_805715C4;
     if (a[0] > b[0]) a[0] = b[0];
