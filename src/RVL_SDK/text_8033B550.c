@@ -4810,9 +4810,11 @@ M2C_UNK EXIUnlock(M2C_UNK);
 s32 fn_8030D710(s32,void *,s32,s32);
 s32 command;
 s32 offset=M2C_FIELD(Scb_804EE300,s32 *,0x40);
-s32 size=64-offset;
-void *data=Scb_804EE300+offset;
+void *data;
+s32 size;
 s32 success;
+size=64-offset;
+data=Scb_804EE300+offset;
 if(!EXILock(0,1,(s32)fn_80352670)) success=0;
 else if(!EXISelect(0,1,3)) { EXIUnlock(0); success=0; }
 else {
@@ -6085,10 +6087,11 @@ s32 fn_80356710(s32 *arg0) {
     extern u8 lbl_80435538[];
     u8 file[0x8C];
     s32 sum = 0;
+    s32 *p = arg0 + 1;
     s32 i;
 
-    for (i = 1; i < 0x1020 / 4; i++) {
-        sum += arg0[i];
+    for (i = 0; i < 0x1020 / 4 - 1; i++) {
+        sum += *p++;
     }
     arg0[0] = sum;
     if (fn_80347D80((s32)lbl_80435538, file, 2) != 0) {
