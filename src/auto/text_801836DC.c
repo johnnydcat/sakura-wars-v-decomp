@@ -16408,6 +16408,55 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
     }
 }
 
+f32 fn_801C3C78(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5, s32 arg6, s32 arg7) {
+M2C_UNK fn_8016F50C(s32,s32,void *,void *,s32);
+void fn_801CDD3C(void *,void *,s32,s32);
+f32 fn_8036EC88(s32);
+M2C_UNK fn_8036EEEC(s32,void *,void *,void *);
+f32 fn_80377728(void *,void *);
+f32 fn_8039DF9C(f32,f32);
+extern void *lbl_8056FFBC;
+extern s32 lbl_805709A0;
+extern void *lbl_8056FFE8,*lbl_8056FF88;
+f32 matrix[12];
+struct V4 eye, target;
+s32 ctx, cam, obj;
+f32 distance;
+fn_801C8D28(arg2);
+M2C_FIELD(arg4,f32 *,0)=M2C_FIELD(arg2,f32 *,0x29C);
+M2C_FIELD(arg4,f32 *,4)=M2C_FIELD(arg2,f32 *,0x2A0);
+M2C_FIELD(arg4,f32 *,8)=M2C_FIELD(arg2,f32 *,0x2A4);
+M2C_FIELD(arg4,f32 *,12)=M2C_FIELD(arg2,f32 *,0x2A8);
+fn_801C8D28(arg3);
+M2C_FIELD(arg5,f32 *,0)=M2C_FIELD(arg3,f32 *,0x29C);
+M2C_FIELD(arg5,f32 *,4)=M2C_FIELD(arg3,f32 *,0x2A0);
+M2C_FIELD(arg5,f32 *,8)=M2C_FIELD(arg3,f32 *,0x2A4);
+M2C_FIELD(arg5,f32 *,12)=M2C_FIELD(arg3,f32 *,0x2A8);
+if(arg6) *(f32 *)arg6=M2C_FIELD(arg2,f32 *,0x298);
+if(arg7) *(f32 *)arg7=M2C_FIELD(arg3,f32 *,0x298);
+if(!arg1) return fn_8039DF9C(M2C_FIELD(arg4,f32 *,0)-M2C_FIELD(arg5,f32 *,0),M2C_FIELD(arg4,f32 *,8)-M2C_FIELD(arg5,f32 *,8));
+ctx=M2C_FIELD(lbl_805709A0,s32 *,0x28);
+if(M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) {
+if(lbl_8056FFE8) cam=M2C_FIELD(lbl_8056FFE8,s32 *,0x140);
+else cam=0;
+} else cam=M2C_FIELD(lbl_8056FFBC,s32 *,0x68);
+if(lbl_8056FF88) obj=M2C_FIELD(lbl_8056FF88,s32 *,0x8C);
+else obj=0;
+fn_8016F50C(obj,cam,&eye,&target,0);
+fn_801CDD3C(matrix,&eye,(s32)&target,0);
+fn_8036EEEC(ctx,matrix,arg4,arg4);
+fn_8036EEEC(ctx,matrix,arg5,arg5);
+if(arg6) {
+distance=fn_80377728(&eye,arg4);
+*(f32 *)arg6*=fn_8036EC88(ctx)/distance;
+}
+if(arg7) {
+distance=fn_80377728(&eye,arg5);
+*(f32 *)arg7*=fn_8036EC88(ctx)/distance;
+}
+return fn_80377728(arg4,arg5);
+}
+
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_801C3E70(void *arg0) {
