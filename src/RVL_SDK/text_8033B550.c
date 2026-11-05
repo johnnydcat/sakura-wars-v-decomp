@@ -1,5 +1,10 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 __OSEVStart[], __OSEVEnd[], __OSDBINTSTART[], __OSDBINTEND[], __OSDBJUMPSTART[], __OSDBJUMPEND[];
+extern u32 __OSEVSetNumber, __DBVECTOR[];
+extern char OSMessages_804279A0[];
+extern u32 *BI2DebugFlag_805706EC;
+
 typedef struct ExpBlock { u16 signature, flags; u32 size; struct ExpBlock *prev, *next; } ExpBlock;
 typedef union ExpBlockFlags { u16 value; struct { u16 direction:1; u16 padding:7; u16 group:8; } bits; } ExpBlockFlags;
 extern void *BootInfo_805706F0;
@@ -718,9 +723,9 @@ void fn_8033B670(s32 arg0, s32 context) {
     extern s32 lbl_80570638;
     extern u32 lbl_80570640;
     extern s32 hid_8056F814;
-    typedef struct { u32 base; u32 len; } IOVec;
+    typedef struct { u8 *base; u32 len; } IOVec;
     typedef struct {
-        s32 cmd; s32 result; s32 type; u32 a0; u32 a1; u32 a2; IOVec *a3; u32 a4;
+        s32 cmd; s32 result; s32 type; u8 *a0; u32 a1; u32 a2; IOVec *a3; u32 a4;
         s32 (*cb)(s32, void *); void *cbArg; u32 relaunch; u32 queue;
     } IPCReq;
     IPCReq *req;
@@ -737,7 +742,7 @@ void fn_8033B670(s32 arg0, s32 context) {
     switch (req->type) {
     case 3:
         req->a0 = req->a0 ? req->a0 + 0x80000000 : 0;
-        if ((s32)req->result > 0) DCInvalidateRange((void *)req->a0, req->result);
+        if ((s32)req->result > 0) DCInvalidateRange(req->a0, req->result);
         break;
     case 6:
         req->a3 = req->a3 ? (IOVec *)((u32)req->a3 + 0x80000000) : 0;
@@ -748,8 +753,9 @@ void fn_8033B670(s32 arg0, s32 context) {
         req->a3 = req->a3 ? (IOVec *)((u32)req->a3 + 0x80000000) : 0;
         DCInvalidateRange(req->a3, (req->a1 + req->a2) * 8);
         for (i = 0; i < req->a1 + req->a2; i++) {
-            req->a3[i].base = req->a3[i].base ? req->a3[i].base + 0x80000000 : 0;
-            DCInvalidateRange((void *)req->a3[i].base, req->a3[i].len);
+            u8 *p = req->a3[i].base ? req->a3[i].base + 0x80000000 : 0;
+            req->a3[i].base = p;
+            DCInvalidateRange(req->a3[i].base, req->a3[i].len);
         }
         if (lbl_80570638 && lbl_80570640 == (u32)req) {
             lbl_80570638 = 0;
@@ -2464,35 +2470,35 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  u8 *start; u8 *end; u8 *header;
  void *prev; void *next; u8 *base; u8 *limit;
  u32 bytes;
- prev=M2C_FIELD(arg1,void**,8);
+ prev=((ExpBlock*)arg1)->prev;
  end=(u8*)arg2+arg3;
  header=(u8*)(arg2-16);
- next=M2C_FIELD(arg1,void**,12);
+ next=((ExpBlock*)arg1)->next;
  start=header;
- base=(u8*)arg1-((M2C_FIELD(arg1,u16*,2)>>8)&127);
- limit=(u8*)arg1+M2C_FIELD(arg1,u32*,4)+16;
- if(prev) M2C_FIELD(prev,void**,12)=next; else M2C_FIELD(arg0,void**,0)=next;
- if(next) M2C_FIELD(next,void**,8)=prev; else M2C_FIELD(arg0,void**,4)=prev;
+ base=(u8*)arg1-((((ExpBlock*)arg1)->flags>>8)&127);
+ limit=(u8*)arg1+((ExpBlock*)arg1)->size+16;
+ if(prev) ((ExpBlock*)prev)->next=next; else M2C_FIELD(arg0,void**,0)=next;
+ if(next) ((ExpBlock*)next)->prev=prev; else M2C_FIELD(arg0,void**,4)=prev;
  if((u32)(header-base)<20 || (arg4==0 && !((M2C_FIELD(arg0,u16*,18)>>1)&1))) start=base;
  else {
- M2C_FIELD(base,u16*,0)=0x4652; M2C_FIELD(base,u16*,2)=0;
- M2C_FIELD(base,u32*,4)=header-(base+16);
- M2C_FIELD(base,void**,12)=0;M2C_FIELD(base,void**,8)=prev;
- if(prev) {next=M2C_FIELD(prev,void**,12);M2C_FIELD(prev,void**,12)=base;}
+ ((ExpBlock*)base)->signature=0x4652; ((ExpBlock*)base)->flags=0;
+ ((ExpBlock*)base)->size=header-(base+16);
+ ((ExpBlock*)base)->next=0;((ExpBlock*)base)->prev=prev;
+ if(prev) {next=((ExpBlock*)prev)->next;((ExpBlock*)prev)->next=(ExpBlock*)base;}
  else {next=M2C_FIELD(arg0,void**,0);M2C_FIELD(arg0,void**,0)=base;}
- M2C_FIELD(base,void**,12)=next;
- if(next) M2C_FIELD(next,void**,8)=base;else M2C_FIELD(arg0,void**,4)=base;
+ ((ExpBlock*)base)->next=next;
+ if(next) ((ExpBlock*)next)->prev=(ExpBlock*)base;else M2C_FIELD(arg0,void**,4)=base;
  prev=base;
  }
  if((u32)(limit-end)<20 || ((u32)arg4==1 && !((M2C_FIELD(arg0,u16*,18)>>1)&1))) end=limit;
  else {
- M2C_FIELD(end,u16*,0)=0x4652;M2C_FIELD(end,u16*,2)=0;
- M2C_FIELD(end,u32*,4)=limit-(end+16);
- M2C_FIELD(end,void**,12)=0;M2C_FIELD(end,void**,8)=prev;
- if(prev) {next=M2C_FIELD(prev,void**,12);M2C_FIELD(prev,void**,12)=end;}
+ ((ExpBlock*)end)->signature=0x4652;((ExpBlock*)end)->flags=0;
+ ((ExpBlock*)end)->size=limit-(end+16);
+ ((ExpBlock*)end)->next=0;((ExpBlock*)end)->prev=prev;
+ if(prev) {next=((ExpBlock*)prev)->next;((ExpBlock*)prev)->next=(ExpBlock*)end;}
  else {next=M2C_FIELD(arg0,void**,0);M2C_FIELD(arg0,void**,0)=end;}
- M2C_FIELD(end,void**,12)=next;
- if(next) M2C_FIELD(next,void**,8)=end;else M2C_FIELD(arg0,void**,4)=end;
+ ((ExpBlock*)end)->next=next;
+ if(next) ((ExpBlock*)next)->prev=(ExpBlock*)end;else M2C_FIELD(arg0,void**,4)=end;
  }
  bytes=end-start;
  if(M2C_FIELD(arg0,u32*,-4)&1) memset(start,0,bytes);
@@ -2501,20 +2507,20 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
  flags.value=0;
  flags.bits.direction=arg4;
  flags.bits.padding=header-start;
- M2C_FIELD(header,u16*,0)=0x5544;
+ ((ExpBlock*)header)->signature=0x5544;
 
- M2C_FIELD(header,u32*,4)=end-(header+16);
- M2C_FIELD(header,void**,8)=0;M2C_FIELD(header,void**,12)=0;
- M2C_FIELD(header,u16*,2)=flags.value;
+ ((ExpBlock*)header)->size=end-(header+16);
+ ((ExpBlock*)header)->prev=0;((ExpBlock*)header)->next=0;
+ ((ExpBlock*)header)->flags=flags.value;
  flags.bits.group=M2C_FIELD(arg0,u16*,16);
- M2C_FIELD(header,u16*,2)=flags.value;
+ ((ExpBlock*)header)->flags=flags.value;
  }
  prev=M2C_FIELD(arg0,void**,12);
- M2C_FIELD(header,void**,8)=prev;
- if(prev) {next=M2C_FIELD(prev,void**,12);M2C_FIELD(prev,void**,12)=header;}
+ ((ExpBlock*)header)->prev=prev;
+ if(prev) {next=((ExpBlock*)prev)->next;((ExpBlock*)prev)->next=(ExpBlock*)header;}
  else {next=M2C_FIELD(arg0,void**,8);M2C_FIELD(arg0,void**,8)=header;}
- M2C_FIELD(header,void**,12)=next;
- if(next) M2C_FIELD(next,void**,8)=header;else M2C_FIELD(arg0,void**,12)=header;
+ ((ExpBlock*)header)->next=next;
+ if(next) ((ExpBlock*)next)->prev=(ExpBlock*)header;else M2C_FIELD(arg0,void**,12)=header;
  return arg2;
 }
 #pragma pop
@@ -4272,10 +4278,10 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
+s32 result;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
-if(arg0==0) return;
-M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
+result=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+if(result) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(result),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
 a=M2C_FIELD(arg1,u32 *,0x90);
@@ -5188,10 +5194,9 @@ void OSClearContext(void *arg0) {
 }
 
 #pragma dont_inline off
-#pragma global_optimizer off
 void OSDumpContext(void *arg0) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
- u32 fn_802158B4(f64); extern char lbl_80428110[];
+ u32 fn_802158B4(f64); extern char lbl_80428110[440];
  u8 context[712]; u32 i; u8 *p; void *old; u32 value; s32 enabled; void *frame;
  OSReport(lbl_80428110,arg0);
  for(i=0,p=arg0;i<16;i++,p+=4) OSReport(lbl_80428110+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)(p+0x40),*(u32 *)(p+0x40));
@@ -5214,7 +5219,6 @@ void OSDumpContext(void *arg0) {
  OSReport(lbl_80428110+0x174);
  for(frame=M2C_FIELD(arg0,void **,4),i=0;frame && frame!=(void *)-1 && i++<16;frame=*(void **)frame) OSReport(lbl_80428110+0x19C,frame,*(u32 *)frame,M2C_FIELD(frame,u32 *,4));
 }
-#pragma global_optimizer reset
 
 void OSReport(const char *fmt, ...) {
     M2C_UNK vprintf();
@@ -5813,19 +5817,22 @@ void fn_80350180(void *obj, void *srcp, void *dstp) {
     u8 *src = srcp;
     u8 *dst = dstp;
     u8 *pal = arg0 + 0x2C;
+    s32 j;
     s32 i;
 
     if (*(u16 *)(arg0 + 0x18) == 0) {
-        for (i = *(s32 *)(arg0 + 0x28) / 2 - 1; i >= 0; i--) {
-            dst[i * 2] = (pal[(src[i] >> 6) & 3] & 0xF0) | (pal[(src[i] >> 4) & 3] & 0xF);
-            dst[i * 2 + 1] = (pal[(src[i] >> 2) & 3] & 0xF0) | (pal[src[i] & 3] & 0xF);
+        i = *(s32 *)(arg0 + 0x28) / 2 - 1;
+        for (j = i * 2; i >= 0; i--, j -= 2) {
+            dst[j] = (pal[(src[i] >> 6) & 3] & 0xF0) | (pal[(src[i] >> 4) & 3] & 0xF);
+            dst[j + 1] = (pal[(src[i] >> 2) & 3] & 0xF0) | (pal[src[i] & 3] & 0xF);
         }
     } else if (*(u16 *)(arg0 + 0x18) == 2) {
-        for (i = *(s32 *)(arg0 + 0x28) / 4 - 1; i >= 0; i--) {
-            dst[i * 4] = pal[(src[i] >> 6) & 3];
-            dst[i * 4 + 1] = pal[(src[i] >> 4) & 3];
-            dst[i * 4 + 2] = pal[(src[i] >> 2) & 3];
-            dst[i * 4 + 3] = pal[src[i] & 3];
+        i = *(s32 *)(arg0 + 0x28) / 4 - 1;
+        for (j = i * 4; i >= 0; i--, j -= 4) {
+            dst[j] = pal[(src[i] >> 6) & 3];
+            dst[j + 1] = pal[(src[i] >> 4) & 3];
+            dst[j + 2] = pal[(src[i] >> 2) & 3];
+            dst[j + 3] = pal[src[i] & 3];
         }
     }
     fn_8034BE40(dst, *(s32 *)(arg0 + 0x28));
@@ -8959,17 +8966,17 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     extern u32 lbl_80570814, ItemIDOffsetTblOffset_80570818, ItemNumTotal_80570810, ItemRestSize_8057080C;
     extern u8 lbl_80435628[];
     u8 *end;
-    u32 pad;
+    u32 count;
     u16 *ids;
+    u32 offset;
+    u8 *entry;
     u16 *p;
     u32 i;
-    u32 offset;
-    u32 count;
+    u32 pad;
     u32 rest;
     u32 len;
     u16 v;
     SCParsedItem item;
-    u8 *entry;
     u8 *endEntry;
     char *name;
     s32 ok;
@@ -9013,7 +9020,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         u8 *data = arg0 + offset;
         if (data > itemEnd) goto fail;
         rest = (u32)(itemEnd - data);
-        memset(itemEnd, 0, 0x48);
+        memset(itemEnd, 0, (u32)(end - itemEnd));
     }
     end -= 2;
     endEntry = entry + lbl_80570814 * 8;
@@ -9330,7 +9337,7 @@ static inline void FinishConfSave587B0(void) {
     }
     BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 }
-void fn_803587B0(s32 callbackAddress){
+void fn_803587B0(void (*callbackAddress)(s32)){
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808,lbl_8057081D;
 extern const char ConfFileName_803D86F0[];
@@ -9338,7 +9345,7 @@ void fn_803589D0(s32,void*);
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK memcpy(void*,void*,s32);
 M2C_UNK fn_803545C0(M2C_UNK*);
-void (*arg0)(s32)=(void (*)(s32))callbackAddress;
+void (*arg0)(s32)=callbackAddress;
 u8 *base=(u8*)Control_804EF140;
 u8 *ctrl=(u8*)Control_804EF140;
 u8 *end;
