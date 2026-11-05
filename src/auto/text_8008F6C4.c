@@ -144,7 +144,7 @@ f32 fn_800909CC(void *arg0) {
  u8 c;
  while(M2C_FIELD(arg0,s32 *,0x10)==0) {
  c=M2C_FIELD(arg0,u8 *,0xC);
- if((u8)(c-'0')<=9) {
+ if((u8)(c+0xD0)<=9) {
  digit=(f32)(c-'0');
  if(decimal!=lbl_80571A18) {
  result+=digit/scale;
