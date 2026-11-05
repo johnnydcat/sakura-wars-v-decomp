@@ -10943,11 +10943,10 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 }
 
 #pragma use_lmw_stmw on
-void fn_80279650(void *arg0, s32 *arg1, s32 arg2) {
+void fn_80279650(u8 *p, s32 *arg1, s32 arg2) {
  void fn_8027ECB0(void *, s32);
  void fn_80286564(void *, s32, u32);
  s32 i;
- u8 *p = arg0;
  for (i = 0; i < arg2; i++) {
   M2C_FIELD(p, s32 *, 0) = 0;
   M2C_FIELD(p, s32 *, 4) = 0;
@@ -16399,4 +16398,4 @@ void fn_80293250(void) {
         M2C_FIELD(lbl_8057013C, s8 *, 0x22) = 0;
     }
 }
-
+typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
