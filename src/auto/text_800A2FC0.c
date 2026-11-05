@@ -18,6 +18,8 @@ struct VTask {
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13();
 };
+extern "C" M2C_UNK fn_800B6A00(void *, s32);
+extern "C" void fn_800AECB8(void *, u32);
 extern "C" M2C_UNK fn_8000D810(void *);
 extern "C" M2C_UNK fn_80379D08(const char *, ...);
 extern "C" void fn_800C1C5C(void *, s32);
