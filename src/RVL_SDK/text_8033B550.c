@@ -13,6 +13,17 @@ extern u32 *BI2DebugFlag_805706EC;
 
 typedef struct ExpBlock { u16 signature, flags; u32 size; struct ExpBlock *prev, *next; } ExpBlock;
 typedef union ExpBlockFlags { u16 value; struct { u16 direction:1; u16 padding:7; u16 group:8; } bits; } ExpBlockFlags;
+static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u32 padding) {
+ ExpBlockFlags flags;
+ flags.value=0;
+ flags.bits.direction=direction;
+ flags.bits.padding=padding;
+ block->signature=0x5544;
+ block->size=size;
+ block->prev=0;
+ block->next=0;
+ block->flags=flags.value;
+}
 extern void *BootInfo_805706F0;
 static M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
