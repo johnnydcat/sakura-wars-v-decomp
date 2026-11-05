@@ -241,7 +241,7 @@ void fn_802A10D0(void *arg0, s8 arg1) {
 void *fn_802A10E0(void *arg0) {
     extern u8 lbl_80415D28[];
     M2C_UNK fn_8029CF10(void *);
-    M2C_UNK fn_802A1290(void *);
+    void fn_802A1290(void *);
 
     M2C_FIELD(arg0, void **, 0) = lbl_80415D28;
     M2C_FIELD(arg0, u8 *, 5) = 0;
@@ -678,6 +678,8 @@ extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 b;
     s32 c;
     char *path;
+    s32 len1;
+    s32 len2;
 
     if (fn_802A3350(arg0->unk4, arg1, &info) == 0) {
         return 0;
@@ -686,7 +688,18 @@ extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (path != NULL) {
         c = info.e;
         b = info.d;
-        return VFileSys_openPathChecked(arg0, arg2, arg3, buf, path, b, c);
+        if (isAbsolutePath(path)) {
+        } else {
+            len1 = strlen(path);
+            len2 = strlen(arg0->root);
+            if ((u32) (len1 + len2) >= 0x100) {
+                return 0;
+            }
+            fn_8021C474(buf, arg0->root, len2 + 1);
+            fn_8021C4E4(buf, path, len1 + 1);
+            path = buf;
+        }
+        return arg0->openPath(arg2, arg3, path, b, c);
     }
     return arg0->openId(arg2, arg3, info.d, info.e);
 }
@@ -1094,8 +1107,7 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     node = (void *) (arg1 + index * 0x14 + 8);
     len = strlen(arg2);
     while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
-        u16 bit = M2C_FIELD(node, u16 *, 2);
-        if ((s32) (bit >> 3) < len && ((1 << (7 - (bit & 7))) & ((s8 *) arg2)[bit >> 3])) {
+        if ((s32) (M2C_FIELD(node, u16 *, 2) >> 3) < len && ((1 << (7 - (M2C_FIELD(node, u16 *, 2) & 7))) & ((s8 *) arg2)[M2C_FIELD(node, u16 *, 2) >> 3])) {
             index = M2C_FIELD(node, s32 *, 8);
         } else {
             index = M2C_FIELD(node, s32 *, 4);
@@ -1114,7 +1126,7 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
             if (table[key + 1] == 0) {
                 path = NULL;
             } else {
-                path = table[key + 1] + path;
+                path = path + table[key + 1];
             }
         }
     }
@@ -1440,7 +1452,7 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
 
     count = fn_802A2600(arg1);
     var_r30 = *arg2;
-    temp_r4 = (count * 0x64 + var_r30 + 3) & 0xFFFFFFFC;
+    temp_r4 = (var_r30 + count * 0x64 + 3) & 0xFFFFFFFC;
     if ((temp_r4 - arg3) > 0) {
         return 0;
     }
