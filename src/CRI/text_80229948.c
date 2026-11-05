@@ -5942,6 +5942,23 @@ void fn_8024978C(s32 arg0, s32 arg1) {
     fn_80237FF8(arg1);
 }
 
+void fn_80249794(s32 *arg0) {
+    M2C_UNK fn_8023D360(void *, void *, M2C_UNK);
+    void fn_8023D67C(void *);
+    extern u8 lbl_803CE8D8[];
+
+    fn_8023E840((s32) fn_8024978C, 0);
+    fn_8023D360(lbl_803CE8D8, fn_80240C18, 0);
+    fn_8023E840((s32) fn_8024978C, 0);
+    fn_8023D360(lbl_803CE8D8 + 4, fn_8023ED88, 0);
+    fn_8023D67C(lbl_803CE8D8 + 4);
+    if (arg0 != NULL) {
+        fn_8023FBA8(0, 0, 0, *arg0);
+    } else {
+        fn_8023FBA8(0, 0, 0, 0);
+    }
+}
+
 void fn_8024985C(void) {
     void fn_80247584(void);
     fn_80247584();
@@ -10362,10 +10379,11 @@ s32 fn_80279DD0(void *arg0) {
 extern SavedState lbl_80489F58;
 M2C_UNK memcpy();
 M2C_UNK fn_80272BE8();
+SavedState *state=&lbl_80489F58;
 if(fn_80279D34()) return fn_80272BE8(0,0xFF000F15);
-*(SavedInfo *)((u8 *)arg0+0x2780)=lbl_80489F58.info;
-memcpy((u8 *)arg0+0x27A4,lbl_80489F58.unk28,8);
-memcpy((u8 *)arg0+0x27AC,lbl_80489F58.unk30,0x40);
+*(SavedInfo *)((u8 *)arg0+0x2780)=state->info;
+memcpy((u8 *)arg0+0x27A4,state->unk28,8);
+memcpy((u8 *)arg0+0x27AC,state->unk30,0x40);
 return 0;
 }
 
