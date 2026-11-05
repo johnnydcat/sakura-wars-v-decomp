@@ -4268,6 +4268,29 @@ s32 __OSSyncSram(void) {
     return M2C_FIELD(Scb_804EE300, s32 *, 0x4C);
 }
 
+s32 fn_80352CA0(void *arg0, s32 arg1, s32 arg2) {
+s32 EXIDma(s32, void *, s32, s32, s32);
+s32 EXIDeselect(s32);
+s32 EXIImm(s32, s32 *, s32, s32, s32);
+s32 EXILock(s32, s32, s32);
+s32 EXISelect(s32, s32, s32);
+s32 EXISync(s32);
+s32 EXIUnlock(s32);
+s32 command;
+s32 error;
+DCInvalidateRange(arg0,arg1);
+if (!EXILock(0,1,0)) return 0;
+if (!EXISelect(0,1,3)) { EXIUnlock(0); return 0; }
+command=arg2<<6;
+error=!EXIImm(0,&command,4,1,0);
+error|=!EXISync(0);
+error|=!EXIDma(0,arg0,arg1,0,0);
+error|=!EXISync(0);
+error|=!EXIDeselect(0);
+EXIUnlock(0);
+return !error;
+}
+
 u16 fn_80352DD0(s32 arg0) {
     M2C_UNK UnlockSram(s32, s32);
     u16 value = M2C_FIELD(LockSramEx() + arg0 * 2, u16 *, 0x1C);
@@ -6310,15 +6333,15 @@ void fn_8035AA80(AxVoice *vpb, s32 priority) {
 
 #pragma global_optimizer off
 void fn_8035AB20(void) {
- extern u8 lbl_804F7600[4608];
+ extern u8 lbl_804F7600[4608],lbl_804F8800[4608],lbl_804F9A00[3456];
  extern s32 lbl_80570880,lbl_8057087C,lbl_80570878,lbl_80570874,lbl_80570870,lbl_8057086C,lbl_80570850,lbl_8057084C,lbl_80570848;
  extern u8 lbl_8057088C,lbl_80570888,lbl_80570884;
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  s32 i;
- AXBufferStorage *base=(AXBufferStorage *)lbl_804F7600;
- s32 *a=base->a;
- s32 *b=base->b;
- s32 *c=base->c;
+ u8 *base=lbl_804F7600;
+ s32 *a=(s32 *)(base+0);
+ s32 *b=(s32 *)lbl_804F8800;
+ s32 *c=(s32 *)lbl_804F9A00;
  lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
  lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
