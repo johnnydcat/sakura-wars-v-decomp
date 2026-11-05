@@ -10363,8 +10363,8 @@ void fn_8024B954(void *a, void *b, void *c) {
  f32 *arg0=a,*arg1=b,*arg2=c;
  s32 i;
  for(i=0;i<256;i++) {
- if(i<16) *arg0=0.5f*(3.0f*(f32)i);
- else if(i<176) *arg0=0.5f*(f32)i+16.0f;
+ if(i<16) { f32 value=3.0f*(f32)i; *arg0=value/2.0f; }
+ else if(i<176) *arg0=(f32)i/2.0f+16.0f;
  else if(i<192) *arg0=(f32)i-72.0f;
  else *arg0=2.0f*(f32)i-264.0f;
  if(i<=104) *arg1=15.0f*(f32)i/13.0f;
@@ -14359,7 +14359,7 @@ hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
 ptr=arg2[0]+(hx>>2);
 table=(u8 *)lbl_80473A20+tableoff+((y*8)&8);
-stride0=M2C_FIELD(arg3,s16 *,12); stride1=M2C_FIELD(arg3,s16 *,14);
+stride1=M2C_FIELD(arg3,s16 *,14); stride0=M2C_FIELD(arg3,s16 *,12);
 f=*(void (**)(void *,s32))((u8 *)lbl_80473A00+tableoff+((hy*4)&8)+((hx*2)&4));
 offy=(hy>>2)*stride0;
 g=*(void (**)(void *,s32))((u8 *)table+((x*4)&4));
@@ -25565,8 +25565,4 @@ if(!M2C_FIELD(obj,s32 *,0x48)) fn_802709C0(arg0,M2C_FIELD(arg0,s32 *,0x20B8),1);
 #pragma pop
 
 #pragma use_lmw_stmw reset
-typedef struct CriConfig80 { s32 words[20]; } CriConfig80;
-extern CriConfig80 lbl_80413728, lbl_80413778, lbl_804137C8;
-extern s32 lbl_8046E67C;
-extern s32 lbl_8046E680[];
-extern s32 lbl_804124B0[];
+
