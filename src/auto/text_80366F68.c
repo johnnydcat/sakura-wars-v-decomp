@@ -1,5 +1,9 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { u32 words[9]; f32 distance; u32 id, tag; u32 triangle[12]; } HitRecord60;
+#pragma cplusplus on
+class HitTest { public: virtual s32 test(void *); };
+#pragma cplusplus reset
 #pragma cplusplus on
 struct HashBucket { void *head, *used, *free; };
 class HashCache { public: u8 pad[16]; virtual void v0(); virtual s32 load(u32, u32, u32); };
@@ -999,7 +1003,7 @@ s32 fn_80369468(void *arg0) {
         if (mode != 0) fn_80360E0C();
         else fn_80360E08();
         M2C_FIELD(arg0, struct Obj **, 0x28) = lbl_805709BC;
-        (*(void (**)(void *, s32))(M2C_FIELD(arg0, u8 **, 0x10) + 0xC))(arg0, 1);
+        M2C_FIELD(arg0, void (***)(void *, s32), 0x10)[3](arg0, 1);
         lbl_805709A0 = saved;
     }
     return 1;
@@ -3194,12 +3198,12 @@ extern const f32 lbl_8057570C,lbl_80575710,lbl_80575714;
 f32 delta[4];
 s32 angles[4];
 void *ctx;
-s32 color,result,i,angle,mat;
+s32 color,result,i,angle,mat,ready;
 u8 *buf,*p;
-f32 len,radius,height,y,zero;
+f32 len,radius,height,y,zero,negHeight;
 ctx=(void*)lbl_805709A0;
-result=fn_8036D230((void*)arg0,arg1,arg2);
-if(!result) return result;
+ready=fn_8036D230((void*)arg0,arg1,arg2);
+if(!ready) return ready;
 color=M2C_FIELD(M2C_FIELD(ctx,void**,0x120),s32*,0x20);
 fn_80371EA0(delta,(s32)arg1,arg0);
 len=fn_80371EB4(delta);
@@ -3208,7 +3212,7 @@ height=lbl_80575710*len;
 fn_80371F58(angles,delta);
 buf=(u8*)fn_80372F34(0xA0);
 if(!buf) return 0;
-height=-height;
+negHeight=-height;
 zero=lbl_80575714;
 p=buf;
 for(i=0,angle=0;i<4;i++,angle+=0x4000,p+=0x20) {
@@ -3219,7 +3223,7 @@ M2C_FIELD(p,s32*,12)=color;
 y=radius*fn_8039DFF4(angle);
 M2C_FIELD(p,f32*,16)=radius*fn_8039DFA8(angle);
 M2C_FIELD(p,f32*,20)=y;
-M2C_FIELD(p,f32*,24)=height;
+M2C_FIELD(p,f32*,24)=negHeight;
 M2C_FIELD(p,s32*,28)=color;
 }
 M2C_FIELD(p,f32*,0)=M2C_FIELD(buf,f32*,0);
