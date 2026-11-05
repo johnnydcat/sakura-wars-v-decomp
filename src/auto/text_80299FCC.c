@@ -1289,7 +1289,7 @@ block_4:
 }
 
 void fn_8029D120(void) {
-    M2C_UNK fn_802A0210();
+    void fn_802A0210();
     fn_802A0210();
 }
 
