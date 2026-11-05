@@ -11547,9 +11547,10 @@ f32 fn_8002EAE4(f32 farg0, f32 farg1) {
 }
 
 s32 fn_8002F684(void *, s32);
+#pragma opt_strength_reduction off
 M2C_UNK fn_8002EFBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  void fn_80022978();
- f32 zero, one;
+ f32 one, zero;
  s32 i, off;
  u32 **p;
  fn_80022978(arg0);
@@ -11576,7 +11577,7 @@ M2C_UNK fn_8002EFBC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg0,f32*,0x38)=lbl_80571100;
  return (M2C_UNK)arg0;
 }
-
+#pragma opt_strength_reduction reset
 void *fn_8002F120(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
@@ -27290,4 +27291,4 @@ M2C_UNK fn_80017824(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 #pragma dont_inline off
-typedef struct Unk800142F0 { u8 pad[0x3F8]; s32 *slots[8]; u8 pad418[0x24]; s32 index; } Unk800142F0;
+
