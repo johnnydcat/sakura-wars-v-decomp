@@ -2926,6 +2926,64 @@ s32 fn_803908F0(void *arg0, const void *arg1, s32 arg2, s32 arg3) {
     }
     return 1;
 }
+
+s32 fn_80390CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    f32 out[4];
+    f32 limitX;
+    f32 limitY;
+    f32 *dst;
+    f32 *src;
+    f32 *clip;
+    f32 *p;
+    s32 mask;
+    s32 i;
+    s32 j;
+    f32 v;
+    f32 w;
+    f32 negX;
+    f32 negY;
+
+    clip = (f32 *)arg4;
+    limitX = fabs(clip[3]);
+    limitY = fabs(clip[7]);
+    dst = (f32 *)arg0;
+    src = (f32 *)arg2;
+    mask = 0xF3;
+    for (i = arg3; i != 0; i--) {
+        fn_8039E5C8(out, arg1, src);
+        out[3] = clip[8] / out[2];
+        if (clip[0xC] * out[0] < out[2]) mask &= 0x73;
+        if (clip[0xD] * out[0] < out[2]) mask &= 0xB3;
+        if (clip[0xE] * out[1] < out[2]) mask &= 0xD3;
+        if (clip[0xF] * out[1] < out[2]) mask &= 0xE3;
+        if (out[3] < clip[6]) out[3] = clip[6];
+        if (clip[0] < out[2]) mask &= 0xF1;
+        if (clip[1] < out[2]) mask &= 0xF2;
+        dst[0] = out[0];
+        dst[1] = out[1];
+        dst[2] = out[2];
+        dst[3] = out[3];
+        dst += 4;
+        src += 4;
+        if (mask == 0) break;
+    }
+    if (i == 0) return 1;
+    negX = -limitX;
+    negY = -limitY;
+    p = (f32 *)arg0;
+    for (j = arg3; j != 0; j--) {
+        v = clip[4] * (p[0] * p[3]);
+        w = clip[5] * (p[1] * p[3]);
+        p += 4;
+        if (v <= limitX) return 0;
+        if (v >= negX) return 0;
+        if (w <= limitY) return 0;
+        if (w >= negY) return 0;
+    }
+    return 1;
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8039317C(s32 arg0, s32 arg1, s32 arg2);
@@ -3403,6 +3461,60 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     return ((tile << 4) + sub) * bytes;
 }
 
+extern s32 lbl_80570B70;
+s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4);
+#pragma use_lmw_stmw on
+s32 fn_80392E38(u8 *arg0) {
+    M2C_UNK memcpy();
+    void DCFlushRange(void *, u32);
+    u8 *dst;
+    u8 *src;
+    s32 rowSize;
+    s32 size;
+    u32 i;
+    u32 h;
+    u32 w;
+    s32 bpp;
+    s32 step;
+    u32 x;
+    u32 y;
+    s32 so, d;
+    s32 k;
+    u8 fmt;
+
+    if (*(s32 *)(arg0 + 0x58) != 0) {
+        return 0;
+    }
+    fmt = arg0[0x20];
+    step = 8 / fmt;
+    *(s32 *)(arg0 + 0x58) = 1;
+    w = (u32)*(u16 *)(arg0 + 4) >> 2;
+    h = (u32)*(u16 *)(arg0 + 6) >> 2;
+    if (step <= 0) step = 1;
+    bpp = fmt >> 3;
+    if (bpp <= 0) bpp = 1;
+    size = fmt * *(u16 *)(arg0 + 4) * *(u16 *)(arg0 + 6) / 8;
+    rowSize = (u32)(fmt * w * h) >> 3;
+    fn_80388C98();
+    dst = (u8 *)fn_80388CAC(size);
+    lbl_80570B70 = (s32)dst;
+    src = *(u8 **)(arg0 + 0x2C);
+    for (i = 0; i < 16; i++) {
+        for (y = 0; y < h; y++) {
+            for (x = 0; x < w; x += step) {
+                so = fn_80392D90(arg0[0x20], *(u16 *)(arg0 + 4), *(u16 *)(arg0 + 6), w * (i & 3) + x, h * (i >> 2) + y);
+                d = fn_80392D90(arg0[0x20], w, h, x, y);
+                for (k = 0; k < bpp; k++) {
+                    (dst + d)[k] = (src + so)[k];
+                }
+            }
+        }
+        dst += rowSize;
+    }
+    memcpy(src, lbl_80570B70, size);
+    DCFlushRange(src, size);
+    return 0;
+}
 s32 fn_80393074(s32 arg0, s32 arg1, s64 arg2) {
     void *fn_80392BF8(s32);
     void *p;
@@ -5482,16 +5594,16 @@ void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32
                         base28 = base29;
                         for (m = 0; m < 0x80; m += 0x10, base28 += width * 16) {
                             if (!flip) {
-                                for (n = 0; n < 0x40; n += 2) {
-                                    plot(arg0, base28 + lbl_803DB6F0[n], *src & 0xF);
-                                    plot(arg0, lbl_803DB6F0[n + 1] + (base28 + width * 2), (*src >> 4) & 0xF);
-                                    src++;
+                                for (n = 0; n < 0x40; n += 2, src++) {
+                                    s32 c = *src & 0xF;
+                                    plot(arg0, base28 + lbl_803DB6F0[n], c);
+                                    plot(arg0, lbl_803DB6F0[n + 1] + (base28 + width * 2), (src[0] >> 4) & 0xF);
                                 }
                             } else {
-                                for (n = 0; n < 0x40; n += 2) {
-                                    plot(arg0, base28 + lbl_803DB6F0[n + 1], *src & 0xF);
-                                    plot(arg0, lbl_803DB6F0[n] + (base28 + width * 2), (*src >> 4) & 0xF);
-                                    src++;
+                                for (n = 0; n < 0x40; n += 2, src++) {
+                                    s32 c = *src & 0xF;
+                                    plot(arg0, base28 + lbl_803DB6F0[n + 1], c);
+                                    plot(arg0, lbl_803DB6F0[n] + (base28 + width * 2), (src[0] >> 4) & 0xF);
                                 }
                             }
                         }
@@ -5568,22 +5680,26 @@ base+=width*64;
 
 s32 fn_80398D20(void *arg0,s32 arg1,u8 *arg2) {
 void fn_8039EBFC(); void DCFlushRange(void *,u32);
-u8 first[512],second[512];
-u32 i,index,size;
+u8 second[512],first[512];
+u32 i,index,size,offset;
+u32 bits,count;
 const PaletteDesc98D20 *desc=&lbl_803DB600[arg1];
+bits=desc->bits; count=desc->count;
 M2C_FIELD(arg0,void **,0xC)=arg2;
 M2C_FIELD(arg0,u32 *,8)|=0x8000;
 size=desc->size;
-M2C_FIELD(arg0,u8 *,0x14)=desc->bits;
+M2C_FIELD(arg0,u8 *,0x14)=bits;
 M2C_FIELD(arg0,u16 *,0x16)=desc->count;
 M2C_FIELD(arg0,void **,0x10)=arg2+(size>>1);
-if((u8)desc->bits==32) {
-for(i=0;i<M2C_FIELD(arg0,u16 *,0x16);i++) {
+if((u8)bits==32) {
+for(i=0,offset=0;i<M2C_FIELD(arg0,u16 *,0x16);i++,offset+=2) {
 u8 *src;
+s32 alpha;
 if(M2C_FIELD(arg0,u16 *,0x16)>16) index=(i&0xE7)|((i<<1)&0x10)|((i>>1)&8); else index=i;
 src=arg2+index*4;
-first[i*2]=src[1]; first[i*2+1]=src[0];
-second[i*2]=(s32)(lbl_80575A20*(f32)src[3]*lbl_80575A24); second[i*2+1]=src[2];
+alpha=(s32)(lbl_80575A20*(f32)src[3]*lbl_80575A24);
+first[offset]=src[1]; first[offset+1]=src[0];
+second[offset]=alpha; second[offset+1]=src[2];
 }
 size=lbl_803DB600[arg1].size>>1;
 fn_8039EBFC(M2C_FIELD(arg0,void **,0xC),first,size);
@@ -5591,7 +5707,18 @@ fn_8039EBFC(M2C_FIELD(arg0,void **,0x10),second,size);
 } else {
 for(i=0;i<M2C_FIELD(arg0,u16 *,0x16);i++) {
 if(M2C_FIELD(arg0,u16 *,0x16)>16) index=(i&0xE7)|((i<<1)&0x10)|((i>>1)&8); else index=i;
-fn_80398658((u16 *)first,i,(u16 *)arg2,index);
+{
+u16 raw=((u16 *)arg2)[index];
+u32 v=__lhbrx(&raw,0);
+u32 b,g,r;
+u8 a;
+u16 out;
+a=-((v>>15)&1);
+g=((v>>2)&0xF8)|3; r=((v>>7)&0xF8)|3; b=((v<<3)&0xF8)|3;
+if(a>=0xE0) out=((b<<7)&0x7C00)|((g<<2)&0x3E0)|(0x8000|((r>>3)&31));
+else out=((b<<4)&0xF00)|(g&0xF0)|((r>>4)&15)|((a<<7)&0x7000);
+((u16 *)first)[i]=out;
+}
 }
 fn_8039EBFC(M2C_FIELD(arg0,void **,0xC),first,size);
 }
@@ -12305,7 +12432,7 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma use_lmw_stmw on
-void fn_803A780C(void *, void *, u32);
+s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
 void fn_803A7E60(void *arg0, u32 *arg1) {
  u32 v3, v2, v1;
@@ -15036,6 +15163,54 @@ u8 *fn_803ADFFC(u8 **arg0, u8 *p, s32 size) {
     }
     return 0;
 }
+
+#pragma use_lmw_stmw on
+void *fn_803AE0A4(StringBucketTable *self, u8 *input, u8 *buffer, s32 capacity) {
+s32 fn_8000D7B8(s32);
+s32 fn_803AE2F0(s32,s32,u8 *);
+s32 fn_803AE348(StringBucketTable *,u8 *);
+M2C_UNK fn_8000D810(void *);
+void fn_8000D82C(void *);
+M2C_UNK memset(M2C_UNK,s32,M2C_UNK);
+M2C_UNK memcpy();
+u8 *base, *section, *out, *node, *next;
+s32 i, size, used;
+u32 v;
+self->count=0;
+M2C_FIELD(self,void **,0)=0;
+M2C_FIELD(self,s32 *,4)=0;
+for(i=0;i<64;i++) self->buckets[i]=0;
+base=buffer;
+if(!buffer) base=(u8 *)fn_8000D7B8(capacity);
+section=base+16;
+*(u32 *)base=0x4748534C;
+out=section+4;
+M2C_FIELD(base,u32 *,8)=0x10000000;
+M2C_FIELD(base,u16 *,14)=0;
+M2C_FIELD(base,u16 *,12)=0;
+size=fn_803AE2F0((s32)self,(s32)out,input);
+out+=size;
+size+=5;
+*out++=0xC1;
+*(s32 *)section=(size+15)&~15;
+while(size<*(s32 *)section) { *out++=0; size++; }
+out=section+*(s32 *)section;
+out+=fn_803AE348(self,out);
+for(i=0;i<64;i++) {
+node=self->buckets[i]; self->buckets[i]=0;
+while(node) { next=M2C_FIELD(node,u8 **,4); if(node) { ReleaseStringAEFF4((void **)node); fn_8000D810(node); } node=next; }
+}
+used=out-base;
+M2C_FIELD(self,s32 *,4)=(used+15)&~15;
+v=M2C_FIELD(self,s32 *,4)-16;
+M2C_FIELD(base,u32 *,4)=((v>>8)&0xFF00)|(v>>24)|((v<<8)&0xFF0000)|(v<<24);
+M2C_FIELD(self,void **,0)=(void *)fn_8000D7B8(M2C_FIELD(self,s32 *,4));
+memset(M2C_FIELD(self,s32 *,0),0,M2C_FIELD(self,s32 *,4));
+memcpy(M2C_FIELD(self,void **,0),base,used);
+if(!buffer) fn_8000D82C(base);
+return self;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_803AE2F0(s32 arg0, s32 arg1, u8 *arg2) {
     s32 fn_803AE6B4(s32, s32, u8 *);
