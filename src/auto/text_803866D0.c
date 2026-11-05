@@ -2212,7 +2212,6 @@ void fn_8039F828(f32*,const f32*);
 extern s32 lbl_80570AE8;
 f32 m[12];
 f32 q[4];
-f32 w,z,y,x;
 u16 mask;
 s32 dst,src,index;
 while(node) {
@@ -2223,6 +2222,7 @@ src=(s32)arg2+index*0x30;
 fn_8039E270(dst,arg4);
 if(mask&0x8000) fn_8039E2BC(dst,src);
 if(mask&0x4000) {
+f32 w,z,y,x;
 x=M2C_FIELD(src,f32*,0x10);
 y=M2C_FIELD(src,f32*,0x14);
 z=M2C_FIELD(src,f32*,0x18);
@@ -7047,6 +7047,19 @@ void fn_8039FB14(s32 *out, void *q) {
     out[3] = 0;
 }
 
+void fn_8039FBA4(f32 *out, f32 *angles) {
+extern f32 lbl_80575BE8;
+extern const f32 lbl_80575BEC;
+f32 cx,cy,cz,sx,sy,sz;
+fn_8039E040(&sx,&cx,(s32)(lbl_80575BE8*(lbl_80575BEC*angles[0])));
+fn_8039E040(&sy,&cy,(s32)(lbl_80575BE8*(lbl_80575BEC*angles[1])));
+fn_8039E040(&sz,&cz,(s32)(lbl_80575BE8*(lbl_80575BEC*angles[2])));
+out[3]=cz*(cx*cy)+sz*(sx*sy);
+out[0]=sz*(-cx*sy)+cz*(sx*cy);
+out[1]=sx*(cy*sz)+cx*(sy*cz);
+out[2]=sy*(-cz*sx)+cy*(sz*cx);
+}
+
 #pragma global_optimizer off
 #pragma use_lmw_stmw off
 void fn_8039FD14(f32 *dst,s32 *angles) {
@@ -7342,6 +7355,35 @@ s32 fn_803A0560(void) {
 void fn_803A05A4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     void fn_8039EBFC();
     fn_8039EBFC(arg0, arg2, arg3 * arg4 * arg6);
+}
+
+s32 fn_803A05B4(u32 *out, void *input) {
+    void fn_80382D68(s32,s32);
+    u32 width=M2C_FIELD(input,u16*,4);
+    u32 height=M2C_FIELD(input,u16*,6);
+    void *data=M2C_FIELD(input,void**,0x2C);
+    u32 format=M2C_FIELD(input,u16*,0x4A);
+    u32 size;
+    u32 *end;
+    if((u32)out&15) {
+        fn_80382D68(3,4);
+        return 0;
+    }
+    fn_803A05A4(out+8,format,data,width,height,0,4);
+    out[0]=SwapU32(0x46535448);
+    size=width*height*4;
+    out[1]=SwapU32(size+0x10);
+    out[2]=SwapU32(0x10);
+    out[3]=SwapU32(0);
+    out[4]=SwapU32(0x54525650);
+    out[5]=SwapU32(size+8);
+    out[6]=SwapU32(0x6010);
+    out[7]=SwapU32(width+(height<<16));
+    end=(u32 *)((u8 *)out+size);
+    end[8]=0x43464F45;
+    end[8]=SwapU32(end[8]);
+    end[9]=0; end[10]=0; end[11]=0;
+    return 1;
 }
 
 s32 fn_803A0718(void *arg0) {
@@ -11495,11 +11537,11 @@ void fn_803AC664(s32 arg0, s32 arg1, ...) {
     va_end(ap);
 }
 
-void fn_803AC888(s32 arg0, s32 buf, s32 size, const char *fmt, va_list args) {
+s32 fn_803AC888(s32 arg0, s32 buf, s32 size, const char *fmt, va_list args) {
     s32 vsnprintf(s32, s32, const char *, va_list);
 
     *(s8 *)(size + buf - 1) = 0;
-    vsnprintf(buf, size - 1, fmt, args);
+    return vsnprintf(buf, size - 1, fmt, args);
 }
 
 void fn_803ACC50(void **arg0) {
@@ -12452,6 +12494,49 @@ end:
 }
 
 #pragma use_lmw_stmw on
+s32 fn_803AE348(u8 *arg0, u8 *arg1) {
+    void *fn_8000D7B8(u32);
+    void fn_8000D82C(void *);
+    M2C_UNK fn_8037EDD0();
+    extern u8 *lbl_8056FC10;
+    s32 *offset;
+    u8 **table;
+    s32 length;
+    u8 **entry;
+    s32 i;
+    u8 *out;
+    u8 *node;
+    u8 *src;
+    offset=(s32 *)(arg1+4);
+    *(s32 *)arg1=M2C_FIELD(arg0,s32 *,8);
+    out=arg1+M2C_FIELD(arg0,s32 *,8)*4+4;
+    table=fn_8000D7B8(M2C_FIELD(arg0,s32 *,8)*4);
+    for(i=0;i<64;i++) {
+        node=M2C_FIELD(arg0,u8 **,12+i*4);
+        while(node) {
+            table[M2C_FIELD(node,s32 *,8)]=node;
+            node=M2C_FIELD(node,u8 **,4);
+        }
+    }
+    entry=table;
+    for(i=0;i<M2C_FIELD(arg0,s32 *,8);i++) {
+        *offset=out-arg1;
+        node=*entry;
+        src=*(u8 **)node;
+        src=src ? src+12 : lbl_8056FC10;
+        node=*(u8 **)node;
+        length=node ? M2C_FIELD(node,s32 *,4) : 0;
+        fn_8037EDD0(out,src,length+1);
+        offset++;
+        out=out+length+1;
+        entry++;
+    }
+    fn_8000D82C(table);
+    return out-arg1;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 s32 fn_803AE6B4(s32 arg0,s32 buffer,u8 *arg2) {
 s32 fn_803AE4B4(void *,void *);
 s32 fn_803AEB8C(void *,s32);
@@ -12503,13 +12588,13 @@ s32 fn_803AEA3C(s32 arg0, u8 *arg1, u8 *arg2, void *arg3) {
     f32 fn_803AED40(void *);
     M2C_UNK fn_803AEDE8(void *);
     extern u8 *lbl_8056FC10;
-    f32 f;
-    s32 type;
+    u8 *out;
+    u8 *payload1;
     s32 len1;
     s32 len2;
-    u8 *payload1;
+    s32 type;
     u8 *payload2;
-    u8 *out;
+    f32 f;
     u8 *p;
     u32 header;
 
