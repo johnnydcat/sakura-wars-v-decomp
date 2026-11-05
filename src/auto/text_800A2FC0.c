@@ -9045,7 +9045,7 @@ s32 fn_800C5074(void) {
     return 1;
 }
 
-s32 fn_800C51C8(void) {
+s32 fn_800C51C8(void *arg0) {
     return 1;
 }
 
