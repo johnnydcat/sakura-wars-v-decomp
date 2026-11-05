@@ -1286,6 +1286,7 @@ if(arg1>0) fn_80017884(arg0);
 return arg0;
 }
 
+#pragma cplusplus reset
 s32 fn_800A8324(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 void fn_800A809C(void *, void *);
 M2C_UNK fn_8021C474(void *, s32, s32);
