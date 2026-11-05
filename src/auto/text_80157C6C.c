@@ -44,12 +44,12 @@ s32 fn_80188764();
 extern void *lbl_8056FF40;
 extern const f32 lbl_80573054;
 
-static inline s16 GetGaugeLevel(void *data, s32 kind) {
+static inline s32 GetGaugeLevel(void *data, s32 kind) {
     s32 fn_801C0B18(s32);
     extern s32 lbl_8056FFBC;
     if (data == NULL) return 0;
-    if (kind == 0) return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18((s32)data) * 16, s16 *, 0x220) / M2C_FIELD(data, s16 *, 0x7E);
-    if (kind == 1) return M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18((s32)data) * 16, s16 *, 0x222) / M2C_FIELD(data, s16 *, 0x7E);
+    if (kind == 0) return (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18((s32)data) * 16, s16 *, 0x220) / M2C_FIELD(data, s16 *, 0x7E));
+    if (kind == 1) return (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + fn_801C0B18((s32)data) * 16, s16 *, 0x222) / M2C_FIELD(data, s16 *, 0x7E));
     return 0;
 }
 
