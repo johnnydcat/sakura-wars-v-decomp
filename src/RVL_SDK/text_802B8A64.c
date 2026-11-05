@@ -587,10 +587,10 @@ default: return 0;
 void fn_802BAD50(u32 arg0){
 extern s32 lbl_805702B8;
 volatile u32 delay;
+s32 format;
 u32 mode=arg0&3;
 u32 tv=arg0>>2;
 char *p;
-u32 format;
 *(u32*)0x800000CC=tv;
 p=fn_802BAC30(arg0);
 *(volatile u16*)0xCC002002=2;
@@ -605,7 +605,7 @@ if(!lbl_805702B8){
 *(volatile u16*)0xCC002074=M2C_FIELD(p,u16*,36);
 }
 *(volatile u16*)0xCC002000=M2C_FIELD(p,u8*,0);
-format=tv * ((tv-1)<=2);
+format=((tv-1)>2)?0:tv;
 *(volatile u16*)0xCC00200E=M2C_FIELD(p,u16*,4)+M2C_FIELD(p,u16*,2)*2-2;
 *(volatile u16*)0xCC00200C=M2C_FIELD(p,u16*,8)+2;
 *(volatile u16*)0xCC002012=M2C_FIELD(p,u16*,6)+M2C_FIELD(p,u16*,2)*2-2;
@@ -617,7 +617,7 @@ format=tv * ((tv-1)<=2);
 *(volatile u16*)0xCC002048=0x2828;
 *(volatile u16*)0xCC002036=1;
 *(volatile u16*)0xCC002034=0x1001;
-{u16 half=(M2C_FIELD(p,u16*,24)>>1)+1;
+{u16 half=((u32)M2C_FIELD(p,u16*,24)>>1)+1;
 *(volatile u16*)0xCC002032=M2C_FIELD(p,u16*,26)+1;
 *(volatile u16*)0xCC002030=half|0x1000;}
 if(mode<=1){
@@ -686,13 +686,13 @@ void fn_802BB890(u16 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     extern volatile u32 lbl_8057027C;
     extern u8 lbl_804A6660[];
     extern u8 lbl_804A66D8[];
+    u32 fmt;
     s32 mul, mul2, t, u;
     u16 vC, vE, v10, v12, s16;
     u32 flags;
-    s32 stk;
 
-    stk = arg8;
-    if ((u32)(M2C_FIELD(lbl_804A66D8, u32 *, 0x24) - 2) <= 1) {
+    fmt = M2C_FIELD(lbl_804A66D8, u32 *, 0x24);
+    if ((u32)(fmt - 2) <= 1) {
         mul = 1;
         mul2 = 2;
     } else {
@@ -715,7 +715,7 @@ void fn_802BB890(u16 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
         v12 = arg4 + u;
     }
     s16 = (u16)(arg1 / mul);
-    if (stk != 0) {
+    if (arg8 != 0) {
         t = (s16 << 1) - 2;
         vC += 2;
         v10 += 2;
@@ -1595,6 +1595,17 @@ s32 fn_802BFA90(s32 arg0,s32 arg1) {
  return 0;
 }
 
+static inline void PacketFill(u8 *body, u32 type, u8 *data, u16 len, u32 masked) {
+    M2C_UNK memcpy(void *, void *, s32);
+    body[0] = type;
+    memcpy(body + 1, data, len);
+    if (masked != 0) {
+        body[1] = body[1] | 1;
+    } else {
+        body[1] = body[1] & ~1;
+    }
+}
+
 void fn_802BFC60(s32 arg0, void *arg1) {
     extern void *lbl_804A6CD0[];
     extern s32 lbl_80570378;
@@ -1606,71 +1617,75 @@ void fn_802BFC60(s32 arg0, void *arg1) {
     void fn_802DE1E8(u8, void *);
     M2C_UNK memcpy(void *, void *, s32);
     u64 __OSGetSystemTime(void);
-    u8 *p;
-    u8 *q;
-    u8 handle;
-    s32 saved;
+    s32 level;
     u32 masked;
-    s32 type;
+    u8 handle;
+    u8 *p;
+    u32 type;
+    u8 *data;
     u16 len;
-    u64 now;
+    s32 saved;
+    s64 now;
+    s64 delay;
+    u8 *q;
+    u8 *body;
 
     p = lbl_804A6CD0[arg0];
     type = M2C_FIELD(arg1, u32 *, 0) & 0xFF;
     len = M2C_FIELD(arg1, u16 *, 0x1A);
+    data = (u8 *) arg1 + 4;
+    level = OSDisableInterrupts();
     handle = M2C_FIELD(p, u8 *, 0x8C3);
     saved = M2C_FIELD(p, s32 *, 0x8BC);
-    {
-        s32 level = OSDisableInterrupts();
-
-        if ((s8) handle < 0) {
-            OSRestoreInterrupts(level);
-            return;
-        }
-        M2C_FIELD(p, s32 *, 0x8BC) = -2;
-        masked = M2C_FIELD(p, u32 *, 0x8D4) & lbl_80570378;
-        if (type == 0x10) {
-            M2C_FIELD(p, s32 *, 0x8BC) = saved;
-        } else if (type == 0x18) {
-            M2C_FIELD(p, s32 *, 0x8BC) = saved;
-            M2C_FIELD(p, u8 *, 0x8CF) = M2C_FIELD(p, u8 *, 0x8CF) - 1;
-        } else {
-            switch (type) {
-            case 0x16:
-                break;
-            case 0x17:
-                M2C_FIELD(p, s32 *, 0x97C) = 0;
-                M2C_FIELD(p, s32 *, 0x978) = M2C_FIELD(arg1, s32 *, 0x24);
-                M2C_FIELD(p, u16 *, 0x980) = M2C_FIELD(arg1, u16 *, 0x20);
-                M2C_FIELD(p, s32 *, 0x974) = M2C_FIELD(arg1, s32 *, 0x1C);
-                break;
-            case 0x15:
-                M2C_FIELD(p, s32 *, 0x8BC) = saved;
-                M2C_FIELD(p, s32 *, 0x850) = M2C_FIELD(arg1, s32 *, 0x28);
-                M2C_FIELD(p, u8 *, 0x8C0) = 1;
-                break;
-            default:
-                M2C_FIELD(arg1, u8 *, 4) = M2C_FIELD(arg1, u8 *, 4) | 2;
-                break;
-            }
-            M2C_FIELD(p, s32 *, 0x89C) = M2C_FIELD(arg1, s32 *, 0x2C);
-            M2C_FIELD(p, u8 *, 0x987) = type;
-            now = __OSGetSystemTime();
-            M2C_FIELD(p, u64 *, 0x908) = now + (u64) ((*(u32 *) 0x800000F8 / 4) * 2);
-            M2C_FIELD(p, u8 *, 0x910) = 0;
-        }
+    if ((s8) handle < 0) {
         OSRestoreInterrupts(level);
+        return;
     }
+    M2C_FIELD(p, s32 *, 0x8BC) = -2;
+    masked = M2C_FIELD(p, u32 *, 0x8D4) & lbl_80570378;
+    if (type == 0x10) {
+        M2C_FIELD(p, s32 *, 0x8BC) = saved;
+    } else if (type == 0x18) {
+        M2C_FIELD(p, s32 *, 0x8BC) = saved;
+        M2C_FIELD(p, u8 *, 0x8CF) = M2C_FIELD(p, u8 *, 0x8CF) - 1;
+    } else {
+        switch ((s32) type) {
+        case 0x16:
+            break;
+        case 0x17:
+            M2C_FIELD(p, s32 *, 0x97C) = 0;
+            M2C_FIELD(p, s32 *, 0x978) = M2C_FIELD(arg1, s32 *, 0x24);
+            M2C_FIELD(p, u16 *, 0x980) = M2C_FIELD(arg1, u16 *, 0x20);
+            M2C_FIELD(p, s32 *, 0x974) = M2C_FIELD(arg1, s32 *, 0x1C);
+            break;
+        case 0x15:
+            M2C_FIELD(p, s32 *, 0x8BC) = saved;
+            M2C_FIELD(p, s32 *, 0x850) = M2C_FIELD(arg1, s32 *, 0x28);
+            M2C_FIELD(p, u8 *, 0x8C0) = 1;
+            break;
+        default:
+            data[0] = data[0] | 2;
+            break;
+        }
+        M2C_FIELD(p, s32 *, 0x89C) = M2C_FIELD(arg1, s32 *, 0x2C);
+        M2C_FIELD(p, u8 *, 0x987) = type;
+        now = (s64) __OSGetSystemTime();
+        delay = (s64) ((*(u32 *) 0x800000F8 / 4) * 2);
+        M2C_FIELD(p, s64 *, 0x908) = delay + now;
+        M2C_FIELD(p, u8 *, 0x910) = 0;
+    }
+    OSRestoreInterrupts(level);
     fn_802CC980((s32) lbl_80417558, (s8) handle, type);
     q = fn_802D5A20((u8) (len + 0x12));
     M2C_FIELD(q, u16 *, 2) = (u8) (len + 1);
+    body = (u8 *) ((u32) q + 0x12);
     M2C_FIELD(q, u16 *, 4) = 0xA;
-    q[0x12] = type;
-    memcpy(q + 0x13, (u8 *) arg1 + 4, len);
+    body[0] = type;
+    memcpy(body + 1, data, len);
     if (masked != 0) {
-        q[0x13] = q[0x13] | 1;
+        body[1] = body[1] | 1;
     } else {
-        q[0x13] = q[0x13] & ~1;
+        body[1] = body[1] & ~1;
     }
     fn_802DE1E8(handle, q);
 }
