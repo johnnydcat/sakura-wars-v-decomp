@@ -1473,30 +1473,32 @@ u32 fn_80342450(void *arg0, u32 size, s32 align) {
 M2C_UNK fn_803519D0(void *);
 M2C_UNK fn_80351AB0(void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-u32 result;
+
 if(size==0) size=1;
 size=(size+3)&~3;
 if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_803519D0((u8 *)arg0+0x20);
 if(align>=0) {
 u32 start=M2C_FIELD(arg0,u32 *,0x3C);
-result=(start+align-1)&~(align-1);
-size+=result;
-if(size>M2C_FIELD(arg0,u32 *,0x40)) result=0;
+align=(align+start-1)&~(align-1);
+size+=align;
+if(size>M2C_FIELD(arg0,u32 *,0x40)) align=0;
 else {
-if(M2C_FIELD(arg0,u32 *,0x38)&1) memset((void *)start,0,size-start);
+u32 count=size-start;
+if(M2C_FIELD(arg0,u32 *,0x38)&1) memset((void *)start,0,count);
 M2C_FIELD(arg0,u32 *,0x3C)=size;
 }
 } else {
 u32 end=M2C_FIELD(arg0,u32 *,0x40);
-result=(end-size)&~(-align-1);
-if(result<M2C_FIELD(arg0,u32 *,0x3C)) result=0;
+align=(end-size)&~(-align-1);
+if((u32)align<M2C_FIELD(arg0,u32 *,0x3C)) align=0;
 else {
-if(M2C_FIELD(arg0,u32 *,0x38)&1) memset((void *)result,0,end-result);
-M2C_FIELD(arg0,u32 *,0x40)=result;
+u32 count=end-align;
+if(M2C_FIELD(arg0,u32 *,0x38)&1) memset((void *)align,0,count);
+M2C_FIELD(arg0,u32 *,0x40)=align;
 }
 }
 if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_80351AB0((u8 *)arg0+0x20);
-return result;
+return align;
 }
 
 void fn_80342570(void *arg0, s32 arg1) {
@@ -4852,6 +4854,7 @@ void *fn_80355070(void *arg0) {
     return temp_r29;
 }
 
+#pragma global_optimizer off
 s32 __OSInitSTM(void) {
 s32 IOS_Open(const char*,s32);
 s32 IOS_IoctlAsync(s32,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK);
@@ -4876,12 +4879,13 @@ rc=IOS_Open("/dev/stm/eventhook",0);
 StmEhDesc_8057079C=rc;
 if(rc<0) {StmReady_80570794=0;return 0;}
 level=OSDisableInterrupts();
-if(IOS_IoctlAsync(StmEhDesc_8057079C,0x1000,StmEhInBuf_804EED60,0x20,StmEhOutBuf_804EED80,0x20,(void*)__OSStateEventHandler,0)==0) { StmEhRegistered_805707A0=1; OSRestoreInterrupts(level); }
-else { StmEhRegistered_805707A0=0; OSRestoreInterrupts(level); }
+if(IOS_IoctlAsync(StmEhDesc_8057079C,0x1000,StmEhInBuf_804EED60,0x20,StmEhOutBuf_804EED80,0x20,(void*)__OSStateEventHandler,0)==0) StmEhRegistered_805707A0=1;
+else StmEhRegistered_805707A0=0;
+OSRestoreInterrupts(level);
 StmReady_80570794=1;
 return 1;
 }
-
+#pragma global_optimizer reset
 #pragma push
 #pragma dont_inline on
 void fn_80355370(void) {
@@ -6248,10 +6252,10 @@ void fn_8035AB20(void) {
  extern u8 lbl_8057088C,lbl_80570888,lbl_80570884;
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  s32 i;
- u8 *base=lbl_804F7600;
- s32 *a=(s32 *)(base+0);
- s32 *b=(s32 *)(base+0x1200);
- s32 *c=(s32 *)(base+0x2400);
+ AXBufferStorage *base=(AXBufferStorage *)lbl_804F7600;
+ s32 *a=base->a;
+ s32 *b=base->b;
+ s32 *c=base->c;
  lbl_80570880=0; lbl_8057087C=0; lbl_80570878=0;
  lbl_80570874=0; lbl_80570870=0; lbl_8057086C=0;
  lbl_80570850=0; lbl_8057084C=1; lbl_80570848=2;
