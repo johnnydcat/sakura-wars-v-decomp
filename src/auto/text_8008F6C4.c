@@ -49,47 +49,26 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
     s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     s32 strlen(s32);
-    extern char lbl_8056F3D8[];
-    extern char lbl_8056F3DC[];
-    extern char lbl_8056ED60[];
-    extern char *lbl_8056FC10;
-    extern const f32 lbl_80571A18;
+    extern char lbl_8056F3D8[3];
+    extern char lbl_8056F3DC[3];
     const char *str;
     void *obj;
     s32 count;
     s32 len;
     s32 ret;
-    s32 type;
 
-    type = arg1->type;
     *arg0 = 0;
-    switch (type) {
-    case 0: {
-        s32 v;
-        if (type == 0) v = arg1->value.i;
-        else if (type == 1) v = (s32)arg1->value.f;
-        else v = 0;
-        fn_803AC664(arg0, lbl_8056F3D8, v);
+    switch (arg1->type) {
+    case 0:
+        fn_803AC664(arg0, lbl_8056F3D8, Variant_GetInt(arg1));
         fn_803ACA8C(arg0);
         break;
-    }
-    case 1: {
-        f32 f;
-        if (type == 0) f = (f32)arg1->value.i;
-        else if (type == 1) f = arg1->value.f;
-        else f = lbl_80571A18;
-        fn_803AC664(arg0, lbl_8056F3DC, f);
+    case 1:
+        fn_803AC664(arg0, lbl_8056F3DC, Variant_GetFloat(arg1));
         fn_803ACA8C(arg0);
         break;
-    }
     case 2:
-        if (type != 2) {
-            str = lbl_8056ED60;
-        } else if (arg1->obj != NULL) {
-            str = (const char *)arg1->obj + 0xC;
-        } else {
-            str = lbl_8056FC10;
-        }
+        str = Variant_GetString(arg1);
         obj = (void *)*arg0;
         if (obj != NULL) {
             count = M2C_FIELD(obj, s32 *, 8) - 1;
@@ -252,6 +231,90 @@ f32 fn_800909CC(void *arg0) {
  }
  return result;
 }
+
+f32 fn_80091774(void) {
+    s32 fn_800914AC(void);
+    void fn_800A6B68(void *, s32, s32);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    extern const f32 lbl_80571A18;
+    Variant a;
+    Variant b;
+    Variant c;
+    f32 result;
+    void *obj;
+    s32 count;
+    s32 value;
+    s32 flag;
+    s32 cond;
+
+    flag = 0;
+    cond = fn_800914AC() != 0;
+    if (cond != 0) {
+        fn_800A6B68(&a, 2, 4);
+        flag = 1;
+        if (a.type == 0) {
+            value = a.value.i;
+        } else if (a.type == 1) {
+            value = (s32) a.value.f;
+        } else {
+            value = 0;
+        }
+        cond = value == 0;
+    }
+    if (flag != 0) {
+        if (&a.obj != NULL) {
+            obj = a.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    }
+    if (cond != 0) {
+        fn_800A6B68(&b, 2, 0xD);
+        if (b.type == 0) {
+            result = (f32) b.value.i;
+        } else if (b.type == 1) {
+            result = b.value.f;
+        } else {
+            result = lbl_80571A18;
+        }
+        if (&b.obj != NULL) {
+            obj = b.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    } else {
+        fn_800A6B68(&c, 2, 8);
+        if (c.type == 0) {
+            result = (f32) c.value.i;
+        } else if (c.type == 1) {
+            result = c.value.f;
+        } else {
+            result = lbl_80571A18;
+        }
+        if (&c.obj != NULL) {
+            obj = c.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+    }
+    return result;
+}
+
 #pragma fp_contract reset
 
 s32 fn_80091B58(void) {
