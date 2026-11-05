@@ -6427,6 +6427,7 @@ M2C_UNK fn_80244058(s32 arg0, s32 arg1) {
     }
     return result;
 }
+#pragma global_optimizer reset
 
 void fn_80244160(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80244C90();
@@ -10869,6 +10870,30 @@ void fn_8025E2F8(void *arg0) {
  M2C_FIELD(arg0,s32*,0xACC)=d+8;
  fn_8025E67C((u8*)arg0+0xA90,(u8*)arg0+0xAA0,M2C_FIELD(arg0,s32*,0xCEC));
 }
+
+void fn_8025ED50(void *arg0, s32 arg1) {
+void fn_8025EE60(s32 *, void *, void *);
+s32 pos[2];
+s32 end;
+s32 n = arg1 - 1;
+end = M2C_FIELD(arg0,s32*,0xCD8);
+M2C_FIELD(arg0,s32*,0xCD8) = end - n;
+M2C_FIELD(arg0,s32*,0xCE0) -= n;
+while (M2C_FIELD(arg0,s32*,0xCE0) < 0) {
+M2C_FIELD(arg0,s32*,0xCDC) -= 1;
+M2C_FIELD(arg0,s32*,0xCE0) += M2C_FIELD(arg0,s32*,0xB64);
+}
+for (; M2C_FIELD(arg0,s32*,0xCD8) < end; M2C_FIELD(arg0,s32*,0xCD8)++) {
+pos[0] = M2C_FIELD(arg0,s32*,0xCE0) * 8 + M2C_FIELD(arg0,s32*,0xCDC) * 8 * M2C_FIELD(arg0,s16*,0xBFC);
+pos[1] = M2C_FIELD(arg0,s32*,0xCE0) * 16 + M2C_FIELD(arg0,s32*,0xCDC) * 16 * M2C_FIELD(arg0,s16*,0xBFE);
+fn_8025EE60(pos, (u8*)arg0 + 0xBF0, (u8*)arg0 + 0xC00);
+if (++M2C_FIELD(arg0,s32*,0xCE0) >= M2C_FIELD(arg0,s32*,0xB64)) {
+M2C_FIELD(arg0,s32*,0xCE0) = 0;
+M2C_FIELD(arg0,s32*,0xCDC)++;
+}
+}
+}
+
 #pragma global_optimizer reset
 void fn_8025F704(void *arg0, s32 arg1) {
     s32 limit;
