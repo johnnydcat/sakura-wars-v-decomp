@@ -3878,69 +3878,45 @@ void fn_800F48E8(void *arg0, void *arg1) {
     Vec4 v;
 
     idx = fn_800F4C0C(arg0);
-    if (arg1 != NULL) {
-        if (M2C_FIELD(arg1, void **, 0x184) == NULL) {
-            return;
-        }
-        M2C_FIELD(arg1, u32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(arg1, u32 *, 0xB0) |= 0x40;
-        sel = fn_8039E28C(M2C_FIELD(arg1, void **, 0x184));
-        if (idx < 0) {
-            return;
-        }
-        if (M2C_FIELD(arg0, s32 *, 0x94) == 0x138C) {
-            switch (M2C_FIELD(arg1, s32 *, 0x94)) {
-            case 0x138C:
-                sel = 0;
-                break;
-            case 0x138D:
-                sel = 1;
-                break;
-            case 0x138A:
-                sel = 2;
-                break;
-            case 0x138B:
-                sel = 3;
-                break;
-            case 0x138E:
-                sel = 4;
-                break;
-            default:
-                return;
-            }
-        } else if (M2C_FIELD(arg0, s32 *, 0x94) == 0x138D) {
-            switch (M2C_FIELD(arg1, s32 *, 0x94)) {
-            case 0x138D:
-                sel = 0;
-                break;
-            case 0x138C:
-                sel = 1;
-                break;
-            case 0x138B:
-                sel = 2;
-                break;
-            case 0x138A:
-                sel = 3;
-                break;
-            case 0x138E:
-                sel = 4;
-                break;
-            default:
-                return;
-            }
-        }
-        v = lbl_803BC340[idx][sel];
-        if (M2C_FIELD(arg0, s32 *, 0x94) == 0x138D) {
-            v.x = -v.x;
-            if (M2C_FIELD(arg1, s32 *, 0x94) == 0x138A) {
-                v.x = v.x + lbl_80572418;
-            }
-        }
-        fn_8039E544(M2C_FIELD(arg1, void **, 0x184), &v);
-        M2C_FIELD(arg1, u32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(arg1, u32 *, 0xB0) |= 0x40;
-        fn_801CAC58(arg1);
+    if (arg1 == NULL || M2C_FIELD(arg1, void **, 0x184) == NULL) {
+        return;
     }
+    M2C_FIELD(arg1, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg1, u32 *, 0xB0) |= 0x40;
+    sel = fn_8039E28C(M2C_FIELD(arg1, void **, 0x184));
+    if (idx < 0) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x94) == 0x138C) {
+        switch (M2C_FIELD(arg1, s32 *, 0x94)) {
+        case 0x138C: sel = 0; break;
+        case 0x138D: sel = 1; break;
+        case 0x138A: sel = 2; break;
+        case 0x138B: sel = 3; break;
+        case 0x138E: sel = 4; break;
+        default: return;
+        }
+    } else if (M2C_FIELD(arg0, s32 *, 0x94) == 0x138D) {
+        switch (M2C_FIELD(arg1, s32 *, 0x94)) {
+        case 0x138D: sel = 0; break;
+        case 0x138C: sel = 1; break;
+        case 0x138B: sel = 2; break;
+        case 0x138A: sel = 3; break;
+        case 0x138E: sel = 4; break;
+        default: return;
+        }
+    }
+    v = lbl_803BC340[idx][sel];
+    if (M2C_FIELD(arg0, s32 *, 0x94) == 0x138D) {
+        v.x = -v.x;
+        if (M2C_FIELD(arg1, s32 *, 0x94) == 0x138A) {
+            v.x = v.x + lbl_80572418;
+        }
+    }
+    fn_8039E544(M2C_FIELD(arg1, void **, 0x184), &v);
+    M2C_FIELD(arg1, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg1, u32 *, 0xB0) |= 0x40;
+    fn_801CAC58(arg1);
 }
 
 M2C_UNK fn_800F4ACC(void) {
