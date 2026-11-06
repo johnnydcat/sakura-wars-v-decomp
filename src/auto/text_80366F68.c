@@ -184,6 +184,12 @@ typedef struct {
 
 void fn_8039289C(s32, s32, s32);
 
+static inline s32 SoundLoopMode(s32 loop) {
+    s32 mode = 0;
+    if (loop) mode = 2;
+    return mode;
+}
+
 static inline s32 EntryOwned(void *entry) {
     return M2C_FIELD(entry, u8 *, 0x1A) & 0x80;
 }
@@ -5367,6 +5373,8 @@ void fn_8036FED0(s32 arg0) {
     fn_80397FE8(arg0 + 0x3C);
 }
 
+#pragma push
+#pragma dont_inline off
 s32 fn_8036FED8(void *arg0,s32 arg1){
 void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -5383,8 +5391,7 @@ if(M2C_FIELD(arg0,s32*,0x78)&&M2C_FIELD(arg0,s32*,0x74)){
 M2C_FIELD(arg0,s32*,0x74)=0;fn_8036FDE4(arg0);}
 if(!(M2C_FIELD(arg0,u32*,4)&0x20000000))return 0;
 handle=fn_80372F34(0x58);if(!handle)return 0;
-mode=0;if(arg1)mode=2;
-fn_8039289C(handle,3,mode);
+Sound_start(handle,3,arg1);
 if(!M2C_FIELD(arg0,void**,0x78))
 fn_803967D4((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x70),(u8*)arg0+0x5C,M2C_FIELD(arg0,f32*,0x6C),lbl_80575768);
 else fn_80396A64((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x78),lbl_80575768);
@@ -5396,7 +5403,7 @@ obj=fn_80362AA4(mgr,7,2);if(!obj)return 0;
 M2C_FIELD(M2C_FIELD(obj,void**,8),void**,4)=fn_8036FA90;
 M2C_FIELD(M2C_FIELD(obj,void**,8),s32*,0)=handle;
 return 1;}
-
+#pragma pop
 #pragma push
 #pragma dont_inline on
 void fn_80370024(void *arg0, void *arg1, f32 farg0) {
@@ -12214,7 +12221,7 @@ s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
     u32 align = arg2;
     u32 hdr;
     u32 rem;
-    HeapBlockD510 *blk;
+    u8 *blk;
     s32 len;
 
     if (heap == NULL) {
@@ -12230,16 +12237,16 @@ s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
         fn_80379DBC(lbl_803DA3E8 + 0x30, name);
         return 0;
     }
-    blk = (HeapBlockD510 *)(heap + hdr);
-    len = (heap + size) - (u8 *)blk;
-    --blk;
+    blk = heap + hdr;
+    len = (heap + size) - blk;
+    blk -= 0x30;
     *(s32 *)(heap + 0x4) = 0xC;
     *(s32 *)(heap + 0x0) = 0x42485A49;
     *(u8 **)(heap + 0x8) = heap;
     *(u32 *)(heap + 0xC) = size;
     *(u32 *)(heap + 0x10) = align;
-    *(u8 **)(heap + 0x18) = (u8 *)blk;
-    *(u8 **)(heap + 0x14) = (u8 *)blk;
+    *(u8 **)(heap + 0x18) = blk;
+    *(u8 **)(heap + 0x14) = blk;
     *(s32 *)(heap + 0x20) = 1;
     *(s32 *)(heap + 0x28) = 1;
     *(s32 *)(heap + 0x2C) = name;
@@ -12247,18 +12254,18 @@ s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
     *(s32 *)(heap + 0x1C) = 0;
     *(s32 *)(heap + 0x24) = 0;
     *(s32 *)(heap + 0x30) = 0;
-    blk->field[1] = 0;
-    blk->field[0] = 0x485A49;
-    blk->field[2] = 0;
-    blk->field[3] = 0;
-    blk->field[4] = 0;
-    blk->field[5] = 0;
-    blk->field[6] = (u32)heap;
-    blk->field[7] = len;
-    blk->field[9] = 0;
-    blk->field[8] = 0;
-    blk->field[10] = 0;
-    blk->field[11] = 0;
+    *(s32 *)(blk + 0x4) = 0;
+    *(s32 *)(blk + 0x0) = 0x485A49;
+    *(s32 *)(blk + 0x8) = 0;
+    *(s32 *)(blk + 0xC) = 0;
+    *(s32 *)(blk + 0x10) = 0;
+    *(s32 *)(blk + 0x14) = 0;
+    *(u8 **)(blk + 0x18) = heap;
+    *(s32 *)(blk + 0x1C) = len;
+    *(s32 *)(blk + 0x24) = 0;
+    *(s32 *)(blk + 0x20) = 0;
+    *(s32 *)(blk + 0x28) = 0;
+    *(s32 *)(blk + 0x2C) = 0;
     return 1;
 }
 #pragma opt_common_subs reset
