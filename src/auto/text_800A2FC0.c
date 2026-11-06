@@ -4663,16 +4663,16 @@ void fn_800AB59C(void) {
     fn_80362410(v, 4, 1);
 }
 
+#pragma opt_common_subs off
 void *fn_800AB698(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     M2C_UNK fn_8000D868(void *, s32);
     M2C_UNK fn_80379A38(s32 *, s32);
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     extern u8 lbl_803EC1C8[];
     s32 buf[4];
-
     fn_8000D868(arg0, 0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC1C8;
-    fn_80379A38(buf, (s32) arg2);
+    fn_80379A38(buf, (s32)arg2);
     M2C_FIELD(arg0, u8 **, 0x24) = arg2 + arg3;
     M2C_FIELD(arg0, u8 **, 0x20) = arg2;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
@@ -4680,10 +4680,10 @@ void *fn_800AB698(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x30) = buf[0];
     M2C_FIELD(arg0, u8 *, 0x2034) = 1;
     M2C_FIELD(arg0, u8 *, 0x2035) = 0;
-    fn_8037EEDC((s32) ((u8 *) arg0 + 0x34), 0, sizeof(s32) * 0x800);
+    fn_8037EEDC((s32) arg0 + 0x34, 0, 0x2000);
     return arg0;
 }
-
+#pragma opt_common_subs reset
 void fn_800AB744(void *arg0) {
     s32 fn_800AB7B4(void *);
     M2C_UNK fn_80379A38(s32 *, s32);
@@ -11135,6 +11135,13 @@ void fn_800B94D8(void *arg0, void *arg1) {
     node->next = NULL;
     node->prev = NULL;
 }
+
+typedef struct Flags4Bits {
+    u8 pad[4];
+    u32 hi : 16;
+    u32 b8000 : 1;
+    u32 lo : 15;
+} Flags4Bits;
 
 #pragma push
 void fn_800B9538(void *arg0) {
@@ -24882,10 +24889,12 @@ s32 fn_800D8794(s32 arg0, s32 arg1) {
     return var_r30;
 }
 
+#pragma use_lmw_stmw on
 M2C_UNK fn_800D8848(M2C_UNK arg0) {
     s32 fn_800A6B18(void);
     s32 fn_800A31C0(s32, s32);
     void fn_800A6BDC(s32, s32, void *);
+    void fn_8037D0E8(void *, s32);
     struct {
         s32 unk0;
         void *unk4;
@@ -24893,8 +24902,9 @@ M2C_UNK fn_800D8848(M2C_UNK arg0) {
         s32 unk10;
         s32 pad14[3];
     } entry;
-    s32 i;
     s32 count;
+    s32 i;
+    void *ref;
 
     count = fn_800A31C0(fn_800A6B18(), arg0);
     i = 0;
@@ -24904,12 +24914,17 @@ M2C_UNK fn_800D8848(M2C_UNK arg0) {
             entry.unk0 = 0;
             entry.unk10 = 0;
             fn_800A6BDC(arg0, i, &entry);
-            fn_800D8848_release(&entry.unk4);
+            if (&entry.unk4 != NULL) {
+                ref = entry.unk4;
+                if (ref != NULL && --M2C_FIELD(ref, s32 *, 8) == 0) {
+                    fn_8037D0E8(ref, 0);
+                }
+            }
             i++;
         }
     }
 }
-
+#pragma use_lmw_stmw reset
 void *fn_800D88EC(void) {
     extern u8 lbl_803BA4C0[720];
 
@@ -33272,7 +33287,7 @@ void fn_800EB1A4(void *arg0) {
     M2C_UNK fn_8001AAF0(s32);
     M2C_UNK fn_800BA014(void *);
     M2C_UNK fn_80362BB0();
-    u64 saved;
+    u32 saved;
     void *ptr;
     void *temp_r4;
     void *self = arg0;
@@ -33289,7 +33304,7 @@ void fn_800EB1A4(void *arg0) {
         fn_800BA014(M2C_FIELD(self, void **, 0x48));
         ptr = lbl_805709A0;
         fn_80362BB0(ptr);
-        M2C_FIELD(M2C_FIELD(ptr, void **, 0x120), u16 *, 0x42) = saved & 0xFFFF;
+        M2C_FIELD(M2C_FIELD(ptr, void **, 0x120), u16 *, 0x42) = saved & (u64)0xFFFF;
         fn_8000FC40();
     }
 }
