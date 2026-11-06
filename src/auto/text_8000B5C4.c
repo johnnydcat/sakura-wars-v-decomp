@@ -112,6 +112,14 @@ typedef struct Unk80014E60 { u8 pad0[0x1C0]; s32 unk1C0; u8 pad1C4[0x14]; Unk800
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 typedef struct Vec3_80025B28 { f32 x, y, z; } Vec3_80025B28;
 typedef struct Vtx_80025B28 { Vec3_80025B28 pos; f32 u, v, pad; } Vtx_80025B28;
+static inline void Vec3Set_80025B28(Vec3_80025B28 *d, const Vec3_80025B28 *s) {
+    f32 z = s->z;
+    f32 y = s->y;
+    f32 x = s->x;
+    d->x = x;
+    d->y = y;
+    d->z = z;
+}
 static inline void CopyVec4_80014FB4(Vec4_8003EB0C *dst, const Vec4_8003EB0C *src) {
  dst->x=src->x;dst->y=src->y;dst->z=src->z;dst->w=src->w;
 }
