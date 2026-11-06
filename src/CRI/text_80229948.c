@@ -14167,6 +14167,8 @@ void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
     fn_8024A2D8(arg0, arg1, arg2);
 }
 
+#pragma push
+#pragma global_optimizer on
 void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     u8 *r9;
     u8 *r10;
@@ -14197,7 +14199,6 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
         M2C_FIELD(r11, f32 *, 0x0) = 0.0f;
         r11 += 0x10;
     }
-    maximum = 255.0f;
     diff = arg2 - arg1;
     v = maximum / (f32)diff;
     p = (u8 *)arg3;
@@ -14225,6 +14226,7 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
         }
     }
 }
+#pragma pop
 
 void fn_8024AADC(void *arg0,u32 arg1,u32 arg2,u32 arg3) {
 u8 *u=(u8*)arg0+0x1000;
@@ -20345,8 +20347,7 @@ void fn_8025B0C0(s32 arg0) {
 void fn_8025B6D8(void) {
 extern s16 lbl_80472D40[128],lbl_80472E40[32];
 s32 v,i;
-u16 j,k;
-s32 last;
+u16 j;
 s16 *q;
 s16 *p=lbl_80472D40;
 *p++=0x240;
@@ -20400,12 +20401,11 @@ q=lbl_80472E40;
 *q++=0x44;*q++=-22459;
 *q++=0x33;*q++=0x8835;*q++=-22476; *q++=-22476;
 *q++=0x23;*q++=0x8825;*q++=-22492; *q++=-22492;
-for(k=0x10;k>0;k-=16) {
-last=k|0xA802;
-*q++=k|1; *q++=k|1;
-*q++=k|0xA004; *q++=k|0xA004;
-*q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803;
-*q++=last; *q++=last; *q++=last; *q++=last; *q++=last; *q++=last; *q++=last; *q++=last;
+for(j=0x10;j>0;j-=16) {
+*q++=j|1; *q++=j|1;
+*q++=j|0xA004; *q++=j|0xA004;
+*q++=j|0x8803; *q++=j|0x8803; *q++=j|0x8803; *q++=j|0x8803;
+*q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802;
 }
 }
 #pragma use_lmw_stmw reset
