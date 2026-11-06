@@ -1727,7 +1727,7 @@ void fn_802DBB18(void) {
  if(p) {*p=0x201;fn_802D92C0((s32)p);}
 }
 
-#pragma scheduling off
+#pragma scheduling on
 void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
  s16 *fn_802D5A20(s32);
  void fn_802D8E14(void*,void*);
