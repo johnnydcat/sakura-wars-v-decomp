@@ -13472,8 +13472,8 @@ void fn_80024560(void *arg0, void *arg1, f32 arg2) {
                 fn_803A11D0(c, d, a);
             }
             for (i = 0; i < 4; i++) {
-                ch = (u8 *)arg0 + 0x54 + i * 0x24;
                 keys = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C) + i * 4, u32 **, 0x14);
+                ch = (u8 *)arg0 + 0x54 + i * 0x24;
                 if (M2C_FIELD(ch, s32 *, 0x20) == 0) {
                     while (1) {
                         if (M2C_FIELD(ch, f32 *, 0x18) >= M2C_FIELD(ch, f32 *, 0x1C)) {
@@ -28846,8 +28846,8 @@ void fn_800537EC(void *); s32 fn_80053948(void *); s32 fn_800539CC(void *);
 s32 fn_8037D2CC(s32,s32,s32); f32 fn_80381560(s32);
 void *initial, *data;
 f32 *p,*values;
-u32 offset, startFrame, endFrame;
-s32 kind,i,count;
+u32 offset, endFrame, startFrame;
+s32 kind,count,i;
 f32 duration;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000)return;
 initial=M2C_FIELD(arg0,void**,0x2C);
@@ -28978,7 +28978,7 @@ void fn_80052014(void *arg0, void *arg1) {
 
 #pragma dont_inline off
 s32 fn_80052110(void *arg0,void *arg1,s32 arg2) {
-f64 fn_8005263C(void*,f32,f32);
+f32 fn_8005263C(void*,f32,f32);
 s32 fn_800532E0(void*);
 f32 fn_8039E128(f32);
 M2C_UNK fn_803A1010();
@@ -29077,7 +29077,7 @@ return 1;
 #pragma dont_inline on
 
 #pragma global_optimizer reset
-f64 fn_8005263C(void *arg0, f32 farg0, f32 farg1) {
+f32 fn_8005263C(void *arg0, f32 farg0, f32 farg1) {
     f32 fn_80023428();
     return ((farg1 - farg0) * fn_80023428()) + farg0;
 }
