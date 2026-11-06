@@ -416,7 +416,6 @@ struct VBase4Args {
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(s32, s32);
 };
-extern "C" void fn_80022978(void *);
 extern "C" M2C_UNK fn_8037D388(s32, s32, s32);
 extern "C" s32 lbl_8056FDA0;
 struct PmfObj_8006063C;
@@ -430,6 +429,7 @@ extern "C" { static inline void CallVTask12(void *p) { ((VTask *) p)->v12(); } }
 extern "C" void fn_800643CC(void *);
 extern "C" void fn_80063A94(void *, s32);
 #pragma cplusplus reset
+void fn_80022978();
 
 typedef struct Unk659C0 { s32 a, b; u8 pad[0x10]; s32 c, d; } Unk659C0;
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
