@@ -460,7 +460,7 @@ static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     c.r = r;
     c.g = g;
     c.b = b;
-    return (((s32)(lbl_8057102C * c.r) & 0xFF) | (((s32)(lbl_8057102C * c.g) & 0xFF) << 8)) |
+    return (((u8)(s32)(lbl_8057102C * c.g) << 8) | (u8)(s32)(lbl_8057102C * c.r)) |
            (((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16));
 }
 
