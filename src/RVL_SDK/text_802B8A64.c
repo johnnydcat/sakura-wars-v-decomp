@@ -5,7 +5,7 @@ extern u8 lbl_805703A0,lbl_805703A1,lbl_805703A2,lbl_805703A3;
 u32 OSGetTick(void);
 #pragma push
 #pragma dont_inline off
-static inline u8 WpadRotateByte(s32 value,u8 shift) { return (value<<shift)|(value>>(8-shift)); }
+static inline u8 WpadRotateByte(s32 value,u8 shift) { shift=shift%8; return (value<<shift)|(value>>(8-shift)); }
 #pragma pop
 static u16 lbl_804A65E8[60]={0};
 static u8 lbl_804A6660[120]={0};
@@ -5473,6 +5473,60 @@ void fn_802CB6E0(void) {
 
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma pool_data on
+void fn_802CBDE0(s32 chan) {
+void fn_802CC980(s32,...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); M2C_UNK memcpy(void*,void*,s32);
+u8 rand[10],ft[8],sb[8];
+u8 key0,key1,key2,key3,key4,key5;
+u8 index,seed,i,offset; s32 level,a,b;
+u8 *p=lbl_804A6CD0[chan],*base=lbl_80417E30,*table,*key;
+lbl_805703A3=OSGetTick()>>8;
+lbl_805703A2=(OSGetTick()>>16)&63;
+lbl_805703A1=(OSGetTick()>>24)&0x4c;
+lbl_805703A0=255;
+seed=(lbl_805703A1+lbl_805703A3*lbl_805703A2)%255U;
+index=seed%7;offset=index*6;
+table=base+0x960;
+for(i=0;i<10;i++){seed=(lbl_805703A1+seed*lbl_805703A2)%255U;rand[i]=table[seed];}
+lbl_805703A3=seed;
+key=base+0x930+offset;
+fn_802CC980((s32)(base+0x1260),key[0],key[1],key[2],key[3],key[4],key[5]);
+fn_802CC980((s32)(base+0x127c),rand[0],rand[1],rand[2],rand[3],rand[4],rand[5],rand[6],rand[7],rand[8],rand[9]);
+fn_802CC980((s32)(base+0x12a4),table[rand[0]],table[rand[1]],table[rand[2]],table[rand[3]],table[rand[4]],table[rand[5]],table[rand[6]],table[rand[7]],table[rand[8]],table[rand[9]]);
+level=OSDisableInterrupts();
+key0=table[rand[7]]^(table[rand[6]]+WpadRotateByte(key[0]^table[rand[0]],table[rand[1]]%8));
+key1=table[rand[1]]^(table[rand[3]]+WpadRotateByte(key[1]^table[rand[4]],table[rand[2]]%8));
+key2=table[rand[5]]^(table[rand[4]]+WpadRotateByte(key[2]^table[rand[2]],table[rand[8]]%8));
+key3=table[rand[0]]^(table[rand[7]]+WpadRotateByte(key[3]^table[rand[6]],table[rand[9]]%8));
+key4=table[rand[1]]^(table[rand[8]]+WpadRotateByte((u8)(key[4]^table[rand[5]]),table[rand[4]]%8));
+key5=table[rand[5]]^(table[rand[8]]+WpadRotateByte((u8)(key[5]^table[rand[9]]),table[rand[3]]%8));
+fn_802CC980((s32)(base+0x12cc),key0,key1,key2,key3,key4,key5);
+a=(index+1)<<8;b=(index+2)<<8;
+ft[0]=table[a+key4]^table[b+rand[3]];
+ft[1]=table[a+key2]^table[b+rand[5]];
+ft[2]=table[a+key5]^table[b+rand[7]];
+ft[3]=table[a+key0]^table[b+rand[2]];
+ft[4]=table[a+key1]^table[b+rand[4]];
+ft[5]=table[a+key3]^table[b+rand[9]];
+ft[6]=table[a+rand[0]]^table[b+rand[6]];
+ft[7]=table[a+rand[1]]^table[b+rand[8]];
+sb[0]=table[a+key0]^table[b+rand[1]];
+sb[1]=table[a+key5]^table[b+rand[4]];
+sb[2]=table[a+key3]^table[b+rand[0]];
+sb[3]=table[a+key2]^table[b+rand[9]];
+sb[4]=table[a+key4]^table[b+rand[7]];
+sb[5]=table[a+key1]^table[b+rand[8]];
+sb[6]=table[a+rand[3]]^table[b+rand[5]];
+sb[7]=table[a+rand[2]]^table[b+rand[6]];
+fn_802CC980((s32)(base+0x12e8),ft[0],ft[1],ft[2],ft[3],ft[4],ft[5],ft[6],ft[7]);
+fn_802CC980((s32)(base+0x1308),sb[0],sb[1],sb[2],sb[3],sb[4],sb[5],sb[6],sb[7]);
+for(i=0;i<10;i++)p[0x914+i]=rand[9-i];
+p[0x91e]=key5;p[0x91f]=key4;p[0x920]=key3;p[0x921]=key2;p[0x922]=key1;p[0x923]=key0;
+memcpy(p+0x924,ft,8);memcpy(p+0x92c,sb,8);OSRestoreInterrupts(level);
+}
+#pragma pop
 void fn_802CC4E0(s32 chan,void *buffer,u16 length,s32 address) {
 u8 *data=buffer;
 u8 *p=lbl_804A6CD0[chan];
