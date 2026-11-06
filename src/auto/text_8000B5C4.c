@@ -7438,8 +7438,8 @@ void fn_80016A00(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x48) = 12;
         break;
     }
-#pragma dont_inline reset
 }
+#pragma pop
 
 s32 fn_80016F4C(void) {
     extern s32 lbl_8056FD30;
