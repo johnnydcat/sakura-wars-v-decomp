@@ -8273,7 +8273,7 @@ void fn_802F9548(void *arg0, u16 arg1) {
 #pragma switch_tables on
 M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     M2C_UNK fn_802F95A8(M2C_UNK, M2C_UNK, s16 *);
-    M2C_UNK fn_802F97BC(M2C_UNK, M2C_UNK, s16 *);
+    void fn_802F97BC(s32, s32, s16 *);
     M2C_UNK fn_802F9978(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9AA0(M2C_UNK, M2C_UNK, s16 *);
     M2C_UNK fn_802F9C14(M2C_UNK, M2C_UNK, s16 *);
