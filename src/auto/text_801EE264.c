@@ -4696,8 +4696,6 @@ void fn_801F93E8(void *arg0) {
         }
     }
 }
-#pragma auto_inline reset
-#pragma dont_inline reset
 
 void fn_801F99C4(void *arg0) {
 s32 fn_80095D1C(s32);
