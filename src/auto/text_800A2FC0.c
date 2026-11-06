@@ -8639,19 +8639,6 @@ fail:
     return 0;
 }
 
-static inline void ReleasePair800B4350(void *arg0) {
-    M2C_UNK fn_8000D82C(s32);
-
-    if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x20));
-        M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
-        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x24));
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    }
-}
-
 M2C_UNK fn_800B4350(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp;
@@ -8662,7 +8649,18 @@ M2C_UNK fn_800B4350(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        ReleasePair800B4350(arg0);
+        s32 a = M2C_FIELD(arg0, s32 *, 0x20);
+        if (a != 0) {
+            fn_8000D82C(a);
+            M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        }
+        {
+            s32 b = M2C_FIELD(arg0, s32 *, 0x24);
+            if (b != 0) {
+                fn_8000D82C(b);
+                M2C_FIELD(arg0, s32 *, 0x24) = 0;
+            }
+        }
     }
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
@@ -34067,12 +34065,12 @@ return 1;
 M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
     struct Entry { u32 id; u32 size; };
     const struct Entry *p;
-    s32 total;
+    u32 i;
+    unsigned long total;
 
-    p = arg0;
     total = 0;
-    while ((u32) arg1 > 0) {
-        arg1--;
+    p = arg0;
+    for (i = (unsigned)arg1; (s32)i > 0; i--) {
         total += p->size;
         p++;
     }
