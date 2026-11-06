@@ -8848,6 +8848,64 @@ M2C_UNK fn_80378884(void *arg0, void *arg1) {
     fn_803A1240((u8 *)arg0 + 0x10, (s32)arg1 + 0x10, (s32)arg1);
 }
 
+#pragma global_optimizer off
+s32 fn_803788CC(void *p0, void *p1) {
+extern const f32 lbl_805757B0, lbl_805757C8;
+f32 normal[4], x[4], y[4], slope[3], intercept[3], center[2];
+s32 a,b,c;
+f32 *arg1=p1;
+f32 *arg0=p0;
+c=0;b=0;a=0;
+fn_8037860C((s32)normal,(s32)arg1);
+if (__fabs(normal[0]) >= __fabs(normal[1]) && __fabs(normal[0]) >= __fabs(normal[2])) {
+x[0]=arg1[1]; y[0]=arg1[2];
+x[1]=arg1[5]; y[1]=arg1[6];
+x[2]=arg1[9]; y[2]=arg1[10];
+x[3]=arg0[1]; y[3]=arg0[2];
+} else if (__fabs(normal[1]) >= __fabs(normal[0]) && __fabs(normal[1]) >= __fabs(normal[2])) {
+x[0]=arg1[0]; y[0]=arg1[2];
+x[1]=arg1[4]; y[1]=arg1[6];
+x[2]=arg1[8]; y[2]=arg1[10];
+x[3]=arg0[0]; y[3]=arg0[2];
+} else {
+x[0]=arg1[0]; y[0]=arg1[1];
+x[1]=arg1[4]; y[1]=arg1[5];
+x[2]=arg1[8]; y[2]=arg1[9];
+x[3]=arg0[0]; y[3]=arg0[1];
+}
+center[0]=(x[2]+(x[0]+x[1]))/lbl_805757C8;
+center[1]=(y[2]+(y[0]+y[1]))/lbl_805757C8;
+if(lbl_805757B0 != x[1]-x[0]) {
+slope[0]=(y[1]-y[0])/(x[1]-x[0]);
+intercept[0]=-(slope[0]*x[0]-y[0]);
+} else a=1;
+if(lbl_805757B0 != x[2]-x[1]) {
+slope[1]=(y[2]-y[1])/(x[2]-x[1]);
+intercept[1]=-(slope[1]*x[1]-y[1]);
+} else b=1;
+if(lbl_805757B0 != x[0]-x[2]) {
+slope[2]=(y[0]-y[2])/(x[0]-x[2]);
+intercept[2]=-(slope[2]*x[2]-y[2]);
+} else c=1;
+if(a) {
+if ((x[0]<x[3] && x[0]>center[0]) || (x[0]>x[3] && x[0]<center[0])) return 0;
+} else if(slope[0]*center[0]+intercept[0]>=center[1]) {
+if(slope[0]*x[3]+intercept[0]<y[3]) return 0;
+} else if(slope[0]*x[3]+intercept[0]>y[3]) return 0;
+if(b) {
+if ((x[1]<x[3] && x[1]>center[0]) || (x[1]>x[3] && x[1]<center[0])) return 0;
+} else if(slope[1]*center[0]+intercept[1]>=center[1]) {
+if(slope[1]*x[3]+intercept[1]<y[3]) return 0;
+} else if(slope[1]*x[3]+intercept[1]>y[3]) return 0;
+if(c) {
+if ((x[2]<x[3] && x[2]>center[0]) || (x[2]>x[3] && x[2]<center[0])) return 0;
+} else if(slope[2]*center[0]+intercept[2]>=center[1]) {
+if(slope[2]*x[3]+intercept[2]<y[3]) return 0;
+} else if(slope[2]*x[3]+intercept[2]>y[3]) return 0;
+return 1;
+}
+#pragma global_optimizer reset
+
 void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg3) {
     extern const f32 lbl_805757B4;
 
