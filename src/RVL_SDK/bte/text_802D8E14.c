@@ -10602,8 +10602,7 @@ M2C_FIELD(arg0,u16 *,0x38)++;
 M2C_FIELD(lbl_804DBFA0,u16 *,4)--;
 fn_802D85C0(arg1,0x2100);
 }else{
-n=M2C_FIELD(lbl_804D89B0,u16 *,0x7c);
-n=(length+n-5)/n;
+n=(M2C_FIELD(lbl_804D89B0,u16 *,0x7c)+length-5)/M2C_FIELD(lbl_804D89B0,u16 *,0x7c);
 available=M2C_FIELD(lbl_804DBFA0,u16 *,4);
 if(n>available){
 M2C_FIELD(arg1,u16 *,6)=available;
@@ -11799,6 +11798,7 @@ void fn_802F6E00(void *arg0,void *arg1) {
   *d = M2C_FIELD(arg1,BteFlowSpec *,8);
  }
 }
+#pragma scheduling reset
 
 void fn_802F6E40(void) {
 s32 fn_802F35CC(u16,u8);
@@ -12001,11 +12001,12 @@ void fn_802F7608(void *arg0, s32 arg1, u16 arg2, u8 arg3, u8 arg4) {
     extern u8 lbl_8041ECD0[];
     extern u8 lbl_804DC788[];
     u8 *a = arg0;
+    s32 id = arg1;
     u8 *p;
 
-    p = fn_802F88B0((s32)a, arg1);
+    p = fn_802F88B0(arg0, id);
     if (lbl_804DC788[0x414] >= 4U) {
-        ((void (*)(void *, const void *, s32, u32, u32, u32))fn_802D8800)((void *)0x90003, lbl_8041ECD0, arg1, arg2, arg3, arg4);
+        ((void (*)(void *, const void *, s32, u32, u32, u32))fn_802D8800)((void *)0x90003, lbl_8041ECD0, id, arg2, arg3, arg4);
     }
     if (p != NULL) {
         if (a[0x72] == 0) {
