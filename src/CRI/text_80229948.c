@@ -13969,9 +13969,9 @@ HookState *state=&lbl_80460E38;
 struct HookSlot *slot;
 s32 remaining;
 s32 i;
-if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
-slot=state->slots[0];
-slot+=arg0*6;
+ if ((u32)arg0>7) { HookReport(state,lbl_803CE0E0+0x47); return -1; }
+ slot=s_slots[0];
+ slot+=arg0*6;
 for(remaining=6,i=0;remaining;slot++,i++,remaining--) {
 if(slot->fn==0) {
 slot->fn=(s32 (*)(s32))arg1; slot->arg=arg2;
@@ -15489,6 +15489,7 @@ void fn_80249034(void) {
     }
 }
 
+#pragma opt_common_subs off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK fn_803540A0(volatile void *);
@@ -15519,7 +15520,7 @@ void fn_8024909C(void) {
         fn_803546C0((s32) (base + 0xE6), old);
     }
 }
-
+#pragma opt_common_subs reset
 void fn_80249158(void) {
     extern volatile s32 lbl_80462198[];
     volatile s32 *p = lbl_80462198;
@@ -39013,37 +39014,33 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
  return result;
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_8028678C(s32 arg0) {
-    struct Timer {
-        volatile s32 value;
-        volatile s32 period;
-    };
-    struct Counter {
-        volatile s32 count;
-        volatile s32 mode;
-        struct Timer timer;
-    };
     extern volatile s32 lbl_8048A028[];
     extern const s8 lbl_803D2208[];
-    struct Counter *s = (struct Counter *)lbl_8048A028;
+    volatile s32 *s = lbl_8048A028;
+    volatile s32 *t;
     s32 sp8;
 
     if (fn_8023D288((s8 *)lbl_803D2208, &sp8) == 0) {
         arg0 = sp8;
     }
-    s->count++;
-    if (s->count <= 1 || s->mode != arg0) {
-        s->mode = arg0;
+    s[0]++;
+    if (s[0] <= 1 || s[1] != arg0) {
+        s[1] = arg0;
         if (arg0 == -1) {
-            inline_set_period((volatile s32 *)&s->timer, 1);
-            s->timer.value = 0;
+            t = s + 2;
+            t[1] = 1;
+            s[2] = 0;
         } else {
-            inline_set_period((volatile s32 *)&s->timer, *(u32 *)0x800000F8 >> 2);
-            s->timer.value = 0;
+            t = s + 2;
+            t[1] = *(u32 *)0x800000F8 >> 2;
+            s[2] = 0;
         }
     }
 }
-
+#pragma pop
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 
