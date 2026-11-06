@@ -336,6 +336,9 @@ static inline void VRemoveNotify(void *obj, void *arg) {
 }
 #pragma cplusplus reset
 
+void pad_03_802A108C_text(void) {
+}
+
 void fn_802A1090(void **arg0) {
     void *temp_r4;
 
@@ -1217,7 +1220,7 @@ s32 fn_802A2F00(FileView *arg0, s32 arg1, void *arg2) {
 
     if (fn_802A2CE0(arg0) != 1) {
         var_r3 = NULL;
-    } else if (fn_802A3A70(arg0, arg1, &ref) == 0) {
+    } else if (0 == fn_802A3A70(arg0, arg1, &ref)) {
         var_r3 = NULL;
     } else {
         var_r3 = fn_802AFB70(ref.type, ref.offset, arg0->header);
