@@ -327,6 +327,10 @@ typedef struct CollCapsule {
     CollVec4 end;
     f32 radius;
 } CollCapsule;
+static inline void CopyCollisionXYZ(CollVec4 *dst, const CollVec4 *src) {
+    f32 z = src->z, y = src->y, x = src->x;
+    dst->x = x; dst->y = y; dst->z = z;
+}
 static inline void SetCollisionSegment(CollVec4 *p,f32 ez,f32 ey,f32 ex,f32 z,f32 y,f32 x) {
 p[1].z=ez;p[0].x=x;p[0].y=y;p[0].z=z;p[1].x=ex;p[1].y=ey;
 }
@@ -9149,8 +9153,8 @@ return fn_80376F40(arg0,(CollSphere*)sphere);
 f32 ez,ey,ex,z,y,x;
 x=arg1->start.x;y=arg1->start.y;z=arg1->start.z;
 ex=arg1->end.x;ey=arg1->end.y;ez=arg1->end.z;
-segment[0].x=x;segment[0].y=y;segment[0].z=z;
-segment[1].x=ex;segment[1].y=ey;segment[1].z=ez;
+segment[1].z=ez;segment[1].y=ey;segment[1].x=ex;
+segment[0].z=z;segment[0].y=y;segment[0].x=x;
 }
 for(i=0;i<12;i++){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
