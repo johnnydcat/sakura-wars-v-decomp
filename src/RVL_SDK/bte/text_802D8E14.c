@@ -3622,18 +3622,9 @@ static inline u8 *fn_802E0C58_find(void *arg0) {
 }
 
 void *fn_802E0C58(void *arg0) {
-    s32 fn_8021864C(void *, void *, s32);
-    s32 i = 0;
-    u8 *p = lbl_804D8ED8 + 0x1F30;
     u8 *result = NULL;
-loop:
-    if ((p[0x76] & 0x80) && fn_8021864C(p + 0x1C, arg0, 6) == 0) {
-    } else {
-        i++;
-        p += 0x88;
-        if (i >= 16) p = NULL;
-        else goto loop;
-    }
+    u8 *p;
+    p = fn_802E0C58_find(arg0);
     if (p != NULL) result = p + 0x35;
     return result;
 }
