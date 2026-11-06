@@ -20965,9 +20965,8 @@ void fn_800CF910(void *arg0) {
  M2C_FIELD(arg0,s32*,4)=flags&0x7FFFFFFF&0xEFFFFFFF;
  return;
  case 1:
- if(!(M2C_FIELD(arg0,u32*,4)&0x10000000)) return;
- {
- M2C_FIELD(arg0,s32*,4)=__rlwinm(M2C_FIELD(arg0,s32*,4),0,1,31)|0x80000000;
+ if(M2C_FIELD(arg0,u32*,4)&0x10000000) {
+ M2C_FIELD(arg0,u8*,4)|=0x80;
  M2C_FIELD(arg0,Triple*,0x34)=lbl_803ECFB8;
  M2C_FIELD(arg0,s32*,0x4C)=0;
  }
@@ -24523,7 +24522,10 @@ M2C_UNK fn_800D7FE8(void *arg0, s32 arg1) {
 void fn_800D8064(s32 arg0, void *arg1, s32 arg2) {
 s32 __ptmf_test(s32);
 if (__ptmf_test(arg0+0x50)==0) {
-M2C_FIELD(arg0,u64*,0x50)=M2C_FIELD(arg1,u64*,0);
+s32 first=M2C_FIELD(arg1,s32*,0);
+s32 second=M2C_FIELD(arg1,s32*,4);
+M2C_FIELD(arg0,s32*,0x54)=second;
+M2C_FIELD(arg0,s32*,0x50)=first;
 M2C_FIELD(arg0,s32*,0x58)=M2C_FIELD(arg1,s32*,8);
 M2C_FIELD(arg0,s32*,0x5C)=arg2;
 M2C_FIELD(arg0,s32*,0x60)=0;
