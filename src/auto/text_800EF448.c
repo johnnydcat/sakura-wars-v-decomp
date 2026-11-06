@@ -30316,7 +30316,7 @@ u8 *var_r4_8;
             }
             M2C_FIELD(&steps, f32 *, 0x24) = (f32)(var_f1);
             if (temp_r23 == 0) {
-                M2C_FIELD(&steps, f32 *, 0x24) = (f32)((f32) var_f1 + temp_f30);
+                M2C_FIELD(&steps, f32 *, 0x24) += temp_f30;
             }
             M2C_FIELD(&steps, f32 *, 0x28) = (f32)(temp_f28);
             M2C_FIELD(&steps, s32 *, 0x2c) = (s32)(1);
