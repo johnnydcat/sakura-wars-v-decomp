@@ -385,11 +385,11 @@ s32 fn_80214F44(s32 arg0, void *arg1, s32 arg2) {
 #pragma global_optimizer off
 #pragma opt_loop_align off
 s32 fn_80215068(s32 arg0, s32 *arg1, s32 arg2) {
-    s32 ret;
     s32 err;
     u32 data;
     s32 cmd;
     volatile u32 *reg;
+    s32 ret;
 
     cmd = arg0;
     switch (arg2) {
@@ -415,6 +415,7 @@ s32 fn_80215068(s32 arg0, s32 *arg1, s32 arg2) {
     *(volatile u32 *)0xCD006828 = data & 0x405;
     return ret == 0;
 }
+#pragma loop_align reset
 #pragma opt_loop_align reset
 #pragma global_optimizer reset
 
