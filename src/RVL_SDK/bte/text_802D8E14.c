@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041C06C[];
 extern u8 lbl_8041E180[];
 #pragma options align=packed
 typedef struct BtmInquiryParams { u8 mode, duration, responses, filter; u8 address[6]; } BtmInquiryParams;
@@ -3967,6 +3968,7 @@ void fn_802E5334(void) {
     M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
 }
 
+#pragma scheduling 750
 void fn_802E5378(u32 arg0,u8 arg1,u8 *arg2,BteSyncOptions *arg3){
 void *fn_802D5BC0(s32);void fn_802E0804(s32);
 void fn_802EBAB8(u8*,u8*,u8);void fn_802EC640(u8*,u8*,u8);void fn_802EBA58(u8*,u8*,u8);
@@ -3992,7 +3994,7 @@ if(lbl_804D8ED8[0x636]>=3)flags|=(a|b)&0x3c0;
 M2C_FIELD(p,u16*,0x20)=flags;
 }else fn_802EBA58(packet,arg2,0);
 }
-
+#pragma scheduling reset
 static inline u32 BteStart5554(u16 handle,u8 *p) {
 void fn_802E0804(s32);s32 fn_802EB9CC(s32,u16);s32 fn_802EC45C(s16,u32,u32,s16,s16,u8,u16);
 u16 mask;u32 result;
@@ -9713,8 +9715,8 @@ void fn_802FBB48(void *arg0,s32 arg1,void *arg2) {
 u8 fn_802FCEBC(u16,u8 *,u8);
 M2C_UNK fn_802FD638(void *,s32);
 u32 len;
-u8 credit;
-u8 direction;
+u32 credit;
+s32 direction;
 u8 flag;
 u8 *tail,*out,*header;
 BtePacket *p=arg2;
@@ -9736,11 +9738,14 @@ len=p->length;
 if(len<=127){
 *out=(len<<1)|1;
 out++;
-p->length+=3;
+len=p->length+3;
+p->length=len;
 }else{
 *out=(len<<1)&0xFE;
-out[1]=p->length>>7;out+=2;
-p->length+=4;
+len=p->length;
+out[1]=(s32)len>>7;out+=2;
+len=p->length+4;
+p->length=len;
 }
 if(credit){*out=credit;p->length+=1;}
 len=p->length++;
