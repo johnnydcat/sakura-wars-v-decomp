@@ -2056,6 +2056,7 @@ void fn_8015C6F0(void *arg0) {
         }
     }
 }
+#pragma pop
 
 void *fn_8015CBAC(void *arg0) {
     extern u8 lbl_80402D58[];
