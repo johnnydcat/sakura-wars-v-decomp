@@ -12034,7 +12034,7 @@ extern u8 lbl_803CD9D4[];
 void (*cb)(s32,u8*,s32);
 u8 *base;
 u8 *msg;
-s32 count, old, size;
+s32 size, old, count;
 if(arg0==NULL) {
 base=lbl_803CD9D4;
 msg=base+0x170;
@@ -12044,10 +12044,10 @@ return;
 }
 count=arg0[2];
 old=arg0[1];
+size=arg0[4];
 arg0[1]=arg1;
 arg0[3]=(arg1+count-1)/arg1;
-size=arg0[4]*old;
-arg0[4]=size/arg1;
+arg0[4]=old*size/arg1;
 arg0[5]=arg0[6]*arg1;
 }
 
@@ -28187,10 +28187,10 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     s32 *p;
     s32 v;
 
-    v = arg2[arg3];
     p = (s32 *) ((u8 *) arg0 + (arg3 * 0x74));
+    v = arg2[arg3];
     p[0] = 2;
-    p[1] = v != 0;
+    p[1] = (u32) (-v | v) >> 31;
     p[2] = 0;
     p[3] = 0;
     p[0x13] = 9;
@@ -35614,8 +35614,9 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
         *arg1 = -2;
         *arg2 = 1;
         return 0;
+    } else {
+        return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
     }
-    return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
 }
 
 void fn_8027F514(void) {
@@ -35745,8 +35746,10 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
     cb(lbl_803D1EE0[arg0[0]], arg0, arg1, arg2, arg0[0] == 1 ? 4 : 10);
 }
 
+#pragma push
+#pragma opt_reorder off
 void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
- s32 ms; s32 ticks; s32 mins; s32 hours; s32 secs; s32 a; s32 b; s32 sub;
+ s32 sub; s32 b; s32 a; s32 secs; s32 hours; s32 mins; s32 ticks; s32 ms;
  ms=1000; ms/=arg4;
  mins=M2C_FIELD(arg1,s32*,0xC);
  hours=M2C_FIELD(arg1,s32*,8);
@@ -35756,10 +35759,11 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  ticks=arg0/arg4;
  sub=M2C_FIELD(arg1,s16*,0x1E);
  a=a+b; mins=mins*60; hours=hours*3600;
- *arg2=ticks*(secs+mins+hours)+a*ms+sub*(ms/2);
+ *arg2=sub*(ms/2)+(ticks*(hours+(secs+mins))+a*ms);
  *arg3=ticks;
 }
-
+#pragma push
+#pragma opt_strength_reduction off
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 temp_r30;
 
@@ -35767,27 +35771,30 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     *arg2 = (M2C_FIELD(arg1, s16 *, 0x1E) * ((s32) (((u32) temp_r30 >> 0x1FU) + temp_r30) >> 1)) + (((0x5DC0 / arg4) * ((M2C_FIELD(arg1, s32 *, 8) * 0xE10) + (M2C_FIELD(arg1, s32 *, 0x10) + (M2C_FIELD(arg1, s32 *, 0xC) * 0x3C)))) + ((M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * temp_r30));
     *arg3 = arg0 / arg4;
 }
-
+#pragma pop
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 temp_r30;
-
-    temp_r30 = 0x3E8 / arg4;
-    *arg2 = (M2C_FIELD(arg1, s16 *, 0x1E) * ((s32) (((u32) temp_r30 >> 0x1FU) + temp_r30) >> 1)) + (((0x7530 / arg4) * ((M2C_FIELD(arg1, s32 *, 8) * 0xE10) + (M2C_FIELD(arg1, s32 *, 0x10) + (M2C_FIELD(arg1, s32 *, 0xC) * 0x3C)))) + ((M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * temp_r30));
-    *arg3 = arg0 / arg4;
+ s32 rate = 30000 / arg4;
+ s32 subrate = 1000 / arg4;
+ s32 minutes = M2C_FIELD(arg1,s32*,0xC);
+ s32 hours = M2C_FIELD(arg1,s32*,8);
+ s32 seconds = M2C_FIELD(arg1,s32*,0x10);
+ s32 frames = M2C_FIELD(arg1,s32*,0x14) + M2C_FIELD(arg1,s32*,0x18);
+ s32 half = M2C_FIELD(arg1,s16*,0x1E);
+ *arg2 = half * (subrate / 2) + (rate * (hours * 3600 + (seconds + minutes * 60)) + frames * subrate);
+ *arg3 = arg0 / arg4;
 }
 
+#pragma pop
+#pragma global_optimizer off
 void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 a = 60000 / arg4;
-    s32 b = 1000 / arg4;
-    s32 t;
-
-    t = a * (M2C_FIELD(arg1, s32 *, 8) * 3600 + (M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) * 60));
-    t += (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * b;
-    t = M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2) + t;
-    *arg2 = t;
-    *arg3 = arg0 / arg4;
+ s32 a = 60000 / arg4;
+ s32 b = 1000 / arg4;
+ s32 t = a * (M2C_FIELD(arg1,s32 *,8)*3600 + (M2C_FIELD(arg1,s32 *,0x10)+M2C_FIELD(arg1,s32 *,0xC)*60)) + (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b;
+ s32 remainder = arg0 / arg4;
+ *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + t;
+ *arg3 = remainder;
 }
-
+#pragma global_optimizer reset
 void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 temp_r0;
 
@@ -39401,6 +39408,8 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
+#pragma push
+#pragma peephole off
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
@@ -39425,7 +39434,7 @@ void fn_80287830(void) {
         p->unk0 += 1;
     }
 }
-
+#pragma pop
 void fn_802878BC(void) {
     extern u8 lbl_8048A038[];
     void fn_80287E6C(void);
