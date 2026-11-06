@@ -32,10 +32,14 @@ static inline void CalcFrameAddrB500(u32 stride, u16 y, s32 mode, u16 x, u32 bas
     u32 tmp;
     addr = stride * y + (base + ((x << 1) & ~0x1F));
     *top = addr;
-    if (mode != 0) {
-        addr += stride;
-    }
     addr2 = addr;
+    switch (mode) {
+    case 0:
+        break;
+    default:
+        addr2 += stride;
+        break;
+    }
     *bottom = addr2;
     if (odd % 2 == 1) {
         tmp = *top;
@@ -3564,7 +3568,7 @@ u16 i;
 u8 index;
 for(i=0;i<length;i++) {
 index=(address+i)%8;
-data[i]=(data[i]^p[0x92C+index])+p[0x924+index];
+data[i]=p[0x924+index]+(data[i]^p[0x92C+index]);
 }
 }
 
@@ -5478,7 +5482,7 @@ s32 fn_802D3DA0(char*,char*);
 u32 fn_802D4020(void*,u32,u8*,u32);
 void OSReport(const char*,...);
 u8 buf[128];
-u8 *table,*base,*e,*p0,*p1,*p2,*dst;
+u8 *p1,*p0,*table,*base,*e,*p2,*dst;
 s8 *src;
 u32 r,n,current,start,left,remaining;
 s32 entry;
@@ -5507,8 +5511,8 @@ r=AppendArchivePath(buf,r,(s8*)p0,128);
 if(r==128) buf[127]=0;
 else if(M2C_FIELD(table,u32*,current*12)&0xFF000000) {
 if(r==127) buf[r]=0;
-else {buf[r++]='/';buf[r]=0;}
-} else buf[r]=0;
+else {buf[r++]='/';goto terminate;}
+} else {terminate: buf[r]=0;}
 OSReport(lbl_8041A604,arg1,buf);
 return 0;
 }
@@ -6118,12 +6122,8 @@ void fn_802D5750(void) {
  fn_802D5530(2,0x294,0x2D,base+0x1C78);
  fn_802D5530(3,0x708,0x1E,base+0x9298);
  fn_802D5530(4,0x2000,9,base+0x166F0);
- base[0x28A7E]=0;
- base[0x28A7F]=base[0x28A7E] +1;
- base[0x28A80]=base[0x28A7F]+1;
- base[0x28A81]=base[0x28A80]+1;
- base[0x28A82]=base[0x28A81]+1;
- base[0x28A87]=base[0x28A82]+1;
+ for(i=0;i<5;i++) base[0x28A7E + i]=i;
+ base[0x28A87]=i;
 }
 
 void fn_802D5A00(void *arg0) {
