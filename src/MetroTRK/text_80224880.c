@@ -483,6 +483,18 @@ void fn_80224880(void) {
     __isync();
 }
 
+void fn_80224888(void) {
+    M2C_ERROR(/* unknown instruction: twui $r0, 0x0 */);
+}
+
+void fn_80224890(void) {
+    M2C_ERROR(/* unknown instruction: twui $r0, 0x0 */);
+}
+
+void fn_80224898(void) {
+    M2C_ERROR(/* unknown instruction: twui $r0, 0x0 */);
+}
+
 s32 gdev_cc_initialize(void) {
     void fn_802148B4(void);
     void fn_80224B5C(void *, s32, s32);
@@ -1001,8 +1013,9 @@ M2C_UNK UnreserveEXI2Port(void) {
 #pragma sdata_threshold 0
 M2C_UNK TRK_board_display(s32 arg0) {
     M2C_UNK OSReport(const char *, ...);
+    extern char lbl_8040C1A8[];
 
-    return OSReport("%s\n", arg0);
+    return OSReport(lbl_8040C1A8 + 0xDD, arg0);
 }
 #pragma pop
 
@@ -2137,6 +2150,7 @@ s32 fn_80227B80(void *arg0) {
     extern s32 lbl_805700D0;
     s32 fn_80226928(void *, u32);
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
     s32 TRKTargetStopped(void);
     s32 fn_80229258(void);
     s32 fn_8022915C(s32, s32);
@@ -2146,6 +2160,7 @@ s32 fn_80227B80(void *arg0) {
     u8 len;
     u32 temp;
     s32 id;
+    s32 code;
 
     fn_80226928(arg0, 0);
     flags = M2C_FIELD(arg0, u8 *, 0x14);
@@ -2158,9 +2173,15 @@ s32 fn_80227B80(void *arg0) {
         case 0x10:
             len = M2C_FIELD(arg0, u8 *, 0x18);
             if (len < 1) {
+                code = 0x11;
                 fn_8022502C(buf1, 0, 0x40);
                 id = lbl_805700D0 + 1;
-                TrkSend80227B80(buf1, 0x11, id);
+                *(u8 *) &buf1[1] = 0x80;
+                buf1[0] = 0x40;
+                *(u8 *) &buf1[2] = code;
+                buf1[3] = id;
+                lbl_805700D0 = id; lbl_805700D0 += 1;
+                fn_80225864(buf1, 0x40, code, id);
                 return 0;
             }
             break;
@@ -2168,27 +2189,51 @@ s32 fn_80227B80(void *arg0) {
         case 0x11:
             temp = fn_80229258();
             if (temp < addr || temp > length) {
+                code = 0x11;
                 fn_8022502C(buf2, 0, 0x40);
                 id = lbl_805700D0 + 1;
-                TrkSend80227B80(buf2, 0x11, id);
+                *(u8 *) &buf2[1] = 0x80;
+                buf2[0] = 0x40;
+                *(u8 *) &buf2[2] = code;
+                buf2[3] = id;
+                lbl_805700D0 = id; lbl_805700D0 += 1;
+                fn_80225864(buf2, 0x40, code, id);
                 return 0;
             }
             break;
         default:
+            code = 0x12;
             fn_8022502C(buf3, 0, 0x40);
             id = lbl_805700D0 + 1;
-            TrkSend80227B80(buf3, 0x12, id);
+            *(u8 *) &buf3[1] = 0x80;
+            buf3[0] = 0x40;
+            *(u8 *) &buf3[2] = code;
+            buf3[3] = id;
+            lbl_805700D0 = id; lbl_805700D0 += 1;
+            fn_80225864(buf3, 0x40, code, id);
             return 0;
         }
         if (TRKTargetStopped() == 0) {
+            code = 0x16;
             fn_8022502C(buf4, 0, 0x40);
             id = lbl_805700D0 + 1;
-            TrkSend80227B80(buf4, 0x16, id);
+            *(u8 *) &buf4[1] = 0x80;
+            buf4[0] = 0x40;
+            *(u8 *) &buf4[2] = code;
+            buf4[3] = id;
+            lbl_805700D0 = id; lbl_805700D0 += 1;
+            fn_80225864(buf4, 0x40, code, id);
             return 0;
         }
+        code = 0;
         fn_8022502C(buf5, 0, 0x40);
         id = lbl_805700D0 + 1;
-        TrkSend80227B80(buf5, 0, id);
+        *(u8 *) &buf5[1] = 0x80;
+        buf5[0] = 0x40;
+        *(u8 *) &buf5[2] = code;
+        buf5[3] = id;
+        lbl_805700D0 = id; lbl_805700D0 += 1;
+        fn_80225864(buf5, 0x40, code, id);
         switch (flags) {
         case 0:
         case 0x10:
@@ -2196,10 +2241,9 @@ s32 fn_80227B80(void *arg0) {
         case 1:
         case 0x11:
             return fn_802291E4(addr, length, flags == 0x11);
-        default:
-            return 0;
         }
     }
+    return 0;
 }
 
 s32 fn_80227E04(void) {
