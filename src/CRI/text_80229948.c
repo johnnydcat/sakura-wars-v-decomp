@@ -10,17 +10,17 @@ M2C_UNK memcpy();
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out){
- s32 length,count;
+static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
+ s32 count;
  u8 *p;
  count=0x800;if(size<0x800)count=size;
  memcpy(lbl_804761B8,src,count);
  p=lbl_804761B8;
  while(count>0){
- if(fn_8026E040(p,count,&length)){
+ if(fn_8026E040(p,count,length)){
  M2C_FIELD(out,const u8**,12)=lbl_803D1778;
  M2C_FIELD(out,u8*,0x28)=p[7];
- M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|(((p[9]<<16)&0x00FFFFFF)|(p[8]<<24));
+ M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
  return 1;
  }
  p+=4;count-=4;
@@ -28,10 +28,11 @@ static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out){
  return 0;
 }
 static inline s32 CriTryAdx7169C(u8 *src,s32 size,void *out){
- if(CriScanAdx7169C(src,size,out))return 1;
- if(CriScanAdx7169C(src+2,size-2,out))return 1;
- if(CriScanAdx7169C(src+1,size-1,out))return 1;
- return CriScanAdx7169C(src+3,size-3,out)!=0;
+ s32 lengths[4];
+ if(CriScanAdx7169C(src,size,out,&lengths[0]))return 1;
+ if(CriScanAdx7169C(src+2,size-2,out,&lengths[1]))return 1;
+ if(CriScanAdx7169C(src+1,size-1,out,&lengths[2]))return 1;
+ return CriScanAdx7169C(src+3,size-3,out,&lengths[3])!=0;
 }
 static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  for(;size>=4;p++,size--){
