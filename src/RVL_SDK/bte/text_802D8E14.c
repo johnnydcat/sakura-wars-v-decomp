@@ -536,6 +536,19 @@ void fn_802DFF84(void *arg0) {
  }
 }
 
+s32 fn_802E2184(void *arg0) {
+extern u8 lbl_804D8ED8[];
+void *fn_802D5BC0(s32);
+void fn_802ED394(void*,void*);
+void *memcpy(void*,const void*,u32);
+void *buffer;
+memcpy(lbl_804D8ED8+0x648,arg0,3);
+if(lbl_804D8ED8[0x64E]<=1U)return 12;
+buffer=fn_802D5BC0(2);
+if(buffer){fn_802ED394(buffer,arg0);return 0;}
+return 3;
+}
+
 void *fn_802E2214(void) {
 extern u8 lbl_804D8ED8[];
 return lbl_804D8ED8+0x640;
