@@ -132,6 +132,12 @@ typedef struct InitOwner { u8 pad[0x7C0]; InitPair pairs[53]; } InitOwner;
 #pragma cplusplus on
 struct InitPairs68DAC { InitPair pairs[53]; };
 void *operator new(unsigned long, void *p) { return p; }
+class Ctor68DAC {
+public:
+    u8 pad[0x7C0];
+    InitPair pairs[53];
+    Ctor68DAC();
+};
 #pragma cplusplus reset
 #pragma function_align 4
 
