@@ -347,7 +347,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8017A33C.c"),
             Object(NonMatching, "auto/text_8017C100.c"),
             Object(NonMatching, "auto/text_8017EEB0.c"),
-            Object(NonMatching, "auto/text_801836DC.c", mw_version="Wii/1.5"),
+            Object(NonMatching, "auto/text_801836DC.c"),
             Object(NonMatching, "auto/text_801D1C10.c"),
             Object(NonMatching, "auto/text_801D2668.c"),
             Object(NonMatching, "auto/text_801D4150.c"),
