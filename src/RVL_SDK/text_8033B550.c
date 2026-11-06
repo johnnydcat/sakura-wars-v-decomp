@@ -1,5 +1,7 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_80570858,*lbl_80570854;
+extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
 typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
 u8 DefaultThread_804EE358[0x318];
@@ -5938,7 +5940,8 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  s32 y, rowOffset;
  u8 *dst;
  s32 x;
- s32 col, currentX;
+ u32 col;
+ s32 currentX;
  u32 row;
  s32 shade;
  u8 *pixel;
@@ -5956,10 +5959,11 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  text=((s8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)((const u8*)text,(s32)glyph,0,6,&advance);
  for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
  for(col=0,currentX=x;col<24;col++,currentX++){
- shade=(*(u32*)((u8*)&glyph[(row&7)+(row>>3)*24]+((col*4)&~31))>>((7-(col&7))*4))&15;
+ shade=((&glyph[(row&7)+(row>>3)*24])[col&~7]>>((7-(col&7))*4))&15;
  if(shade){
  pixel=dst+2*(col+rowOffset);
- *pixel=((color[0]*shade*239)/255)/15+16;
+ shade=color[0]*shade;
+ *pixel=((shade*239)/255)/15+16;
  if(currentX&1){pixel[-1]=color[1];pixel[1]=color[2];}
  else {pixel[-1]=color[2];pixel[1]=color[1];}
  }
