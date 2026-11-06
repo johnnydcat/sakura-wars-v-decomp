@@ -217,6 +217,28 @@ void fn_8007ECA8(void) {
 
 }
 
+void fn_8007EF44(void *arg0, void *arg1, s8 *arg2) {
+u8 *p;
+void *str;
+s32 len;
+p=fn_803AF448(arg1);
+M2C_FIELD(p,s32*,4)=1; M2C_FIELD(p,s32*,0x10)=2;
+str=M2C_FIELD(p,void**,8);
+if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
+if(arg2 && *arg2) {
+len=strlen((s32)arg2);
+if(!arg2 || len<=0) str=NULL;
+else str=(void*)fn_803ACD98((s32*)(p+8),(s32)arg2,len,0);
+M2C_FIELD(p,void**,8)=str;
+} else M2C_FIELD(p,void**,8)=NULL;
+PushFloatArg8007EF44(p,M2C_FIELD(arg0,f32*,0x94));
+PushFloatArg8007EF44(p,M2C_FIELD(arg0,f32*,0x98));
+PushIntArg8007EF44(p,M2C_FIELD(arg0,s32*,0x9C));
+PushIntArg8007EF44(p,M2C_FIELD(arg0,s32*,0xA0));
+PushFloatArg8007EF44(p,M2C_FIELD(arg0,f32*,0xA4));
+PushIntArg8007EF44(p,M2C_FIELD(arg0,s32*,4)&0xFF00);
+}
+
 void fn_8007F1E4(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
