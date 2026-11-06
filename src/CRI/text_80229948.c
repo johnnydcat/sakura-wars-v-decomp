@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriHeaderC77C { u32 value; u8 bytes[8]; s32 count; struct { u8 id,flag; u16 size; } entries[50]; } CriHeaderC77C;
 #pragma push
 #pragma dont_inline off
 static inline s32 CriResetStateB220(void *p) {
@@ -19232,6 +19233,59 @@ void fn_802559B8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC6C) = lbl_80471E04[2][1];
 }
 
+s32 fn_802559F8(void *arg0) {
+    typedef s32 (*CreateFn)(void *, void *);
+    typedef void (*BindFn)(s32, s32);
+    u8 *desc;
+    s64 *a;
+    s64 *b;
+    s32 h0, h1, h2, h3, h4, h5;
+
+    a = (s64 *) arg0;
+    b = (s64 *) ((u8 *) arg0 + 0x88);
+    a[0] = 0; a[1] = 0; a[2] = 0; a[3] = 0; a[4] = 0; a[5] = 0; a[6] = 0; a[7] = 0;
+    a[8] = 0; a[9] = 0; a[10] = 0; a[11] = 0; a[12] = 0; a[13] = 0; a[14] = 0; a[15] = 0;
+    a[16] = 0; a[17] = 0; a[18] = 0; a[19] = 0; a[20] = 0; a[21] = 0; a[22] = 0; a[23] = 0;
+    a[24] = 0; a[25] = 0; a[26] = 0; a[27] = 0; a[28] = 0; a[29] = 0; a[30] = 0; a[31] = 0;
+    a[32] = 0; a[33] = 0;
+    b[17] = 0; b[18] = 0; b[19] = 0; b[20] = 0; b[21] = 0; b[22] = 0; b[23] = 0; b[24] = 0;
+    b[25] = 0; b[26] = 0; b[27] = 0; b[28] = 0; b[29] = 0; b[30] = 0; b[31] = 0; b[32] = 0;
+    b[33] = 0; b[34] = 0; b[35] = 0; b[36] = 0; b[37] = 0; b[38] = 0; b[39] = 0; b[40] = 0;
+    b[41] = 0; b[42] = 0; b[43] = 0; b[44] = 0; b[45] = 0; b[46] = 0; b[47] = 0; b[48] = 0;
+    b[49] = 0; b[50] = 0; b[51] = 0; b[52] = 0; b[53] = 0; b[54] = 0; b[55] = 0; b[56] = 0;
+    b[57] = 0; b[58] = 0; b[59] = 0; b[60] = 0; b[61] = 0; b[62] = 0; b[63] = 0; b[64] = 0;
+    b[65] = 0; b[66] = 0; b[67] = 0; b[68] = 0; b[69] = 0; b[70] = 0; b[71] = 0; b[72] = 0;
+    b[73] = 0; b[74] = 0; b[75] = 0; b[76] = 0; b[77] = 0; b[78] = 0;
+    desc = (u8 *) arg0 + 0x9C4;
+    M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
+    M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
+    M2C_FIELD(desc, s32 *, 0x30) = 0;
+    M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD4C);
+    M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF0;
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD0C);
+    h0 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD10);
+    h1 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD14);
+    h2 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD18);
+    h3 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD50);
+    M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF4;
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD1C);
+    h4 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF8;
+    M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD20);
+    h5 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD0C), h0);
+    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD10), h1);
+    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD14), h2);
+    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD18), h3);
+    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD1C), h4);
+    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
+    return 0;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_80255EA0(void *arg0) {
     u8 *p;
@@ -20970,6 +21024,79 @@ void fn_8025A3C4(s32 *arg0) {
     arg0[1] = b;
     arg0[2] = c;
     arg0[3] = d;
+}
+
+void fn_8025A3F0(void *arg0) {
+    u8 *p;
+    u32 *dst;
+    u32 stride;
+    s32 i;
+
+    p = M2C_FIELD(arg0, u8 **, 0x24);
+    __dcbt(p, 0);
+    switch ((u32)p & 7) {
+    case 0: {
+        f64 *d = M2C_FIELD(arg0, f64 **, 0x18);
+        stride = M2C_FIELD(arg0, u32 *, 0x20);
+        for (i = 0; i < 8; i++) {
+            d[i] = *(f64 *)p;
+            p += stride;
+        }
+        break;
+    }
+    case 4:
+        stride = M2C_FIELD(arg0, u32 *, 0x20);
+        dst = M2C_FIELD(arg0, u32 **, 0x18);
+        for (i = 0; i < 8; i++) {
+            dst[0] = M2C_FIELD(p, u32 *, 0);
+            dst[1] = M2C_FIELD(p, u32 *, 4);
+            p += stride;
+            dst += 2;
+        }
+        break;
+    case 2:
+    case 6: {
+        u16 *q = (u16 *)p;
+        stride = M2C_FIELD(arg0, u32 *, 0x20);
+        dst = M2C_FIELD(arg0, u32 **, 0x18);
+        for (i = 0; i < 8; i++) {
+            u32 m = *(u32 *)(q + 1);
+            dst[0] = (q[0] << 16) | (m >> 16);
+            dst[1] = (m << 16) | q[3];
+            q += stride / 2;
+            dst += 2;
+        }
+        break;
+    }
+    case 1:
+    case 5:
+        stride = M2C_FIELD(arg0, u32 *, 0x20);
+        dst = M2C_FIELD(arg0, u32 **, 0x18);
+        for (i = 0; i < 8; i++) {
+            u32 m;
+            if (i < 7) __dcbt(p, stride);
+            m = *(u32 *)(p + 3);
+            dst[0] = (*(u32 *)(p - 1) << 8) | (m >> 24);
+            dst[1] = (m << 8) | p[7];
+            p += stride;
+            dst += 2;
+        }
+        break;
+    case 3:
+    case 7:
+        stride = M2C_FIELD(arg0, u32 *, 0x20);
+        dst = M2C_FIELD(arg0, u32 **, 0x18);
+        for (i = 0; i < 8; i++) {
+            u32 m;
+            if (i < 7) __dcbt(p, stride);
+            m = *(u32 *)(p + 1);
+            dst[0] = (*(u32 *)(p - 3) << 24) | (m >> 8);
+            dst[1] = (m << 24) | (*(u32 *)(p + 5) >> 8);
+            p += stride;
+            dst += 2;
+        }
+        break;
+    }
 }
 
 #pragma dont_inline off
