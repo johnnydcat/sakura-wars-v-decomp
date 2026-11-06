@@ -1472,6 +1472,17 @@ void fn_802E8AD0(void *arg0, s32 arg1) {
     }
 }
 
+s32 fn_802E90FC(void) {
+    void *fn_802E0ED0(void);
+    void *temp;
+
+    temp = fn_802E0ED0();
+    if (temp != NULL) {
+        return (s32) ((u8 *) temp + 0x10);
+    }
+    return 0;
+}
+
 void fn_802E9950(void *arg0) {
     void fn_802E56E0(u8 *, u8 *);
     void fn_802E72CC(u8 *, u8 *);
