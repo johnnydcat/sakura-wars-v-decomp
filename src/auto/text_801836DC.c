@@ -11888,15 +11888,15 @@ fail:
 #pragma pop
 }
 #pragma push
-#pragma global_optimizer on
+#pragma dont_inline off
 void fn_8019DB58(void) {
 void fn_8019DEB4(void);
 extern s32 *lbl_8056FF90;
 s32 *p;
 fn_8019DEB4();
 p=lbl_8056FF90;
-if(p[0]) p[0]=0;
-if(p[2]) p[2]=0;
+ClearSlot19DB58(p,0);
+ClearSlot19DB58(p+2,0);
 lbl_8056FF90=NULL;
 }
 #pragma pop
@@ -14085,13 +14085,14 @@ void fn_801A1880(s32 arg0) {
 s32 fn_801A18C8(s32 arg0) {
     s32 fn_801A0F20(void *, s32);
     extern void *lbl_8056FF88;
-    void *a, *b;
-    void *mgr = lbl_8056FF88;
+    s32 ret;
 
-    if (mgr) a = M2C_FIELD(mgr, void **, 0x9C); else a = NULL;
-    if (!a) return 0;
-    if (mgr) b = M2C_FIELD(lbl_8056FF88, void **, 0x9C); else b = NULL;
-    return fn_801A0F20(M2C_FIELD(b, void **, 0x48), arg0);
+    if ((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL) == NULL) {
+        ret = 0;
+    } else {
+        ret = fn_801A0F20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, void **, 0x48), arg0);
+    }
+    return ret;
 }
 #pragma pop
 void fn_801A1914(void) {
@@ -14399,26 +14400,15 @@ s32 fn_801A20D0(void) {
 }
 
 #pragma push
-#pragma dont_inline off
+#pragma opt_common_subs off
 s32 fn_801A216C(void) {
-    extern void *lbl_8056FFC8;
-    void *var_r0;
-    void *var_r3;
-
-    if (lbl_8056FFC8 != NULL) {
-        var_r0 = M2C_FIELD(lbl_8056FFC8, void **, 0x68);
-    } else {
-        var_r0 = NULL;
-    }
-    if (var_r0 == NULL) {
-        return 0;
-    }
-    if (lbl_8056FFC8 != NULL) {
-        var_r3 = M2C_FIELD(lbl_8056FFC8, void **, 0x68);
-    } else {
-        var_r3 = NULL;
-    }
-    return M2C_FIELD(var_r3, s32 *, 0x48) != 0;
+extern void *lbl_8056FFC8;
+void *mgr=lbl_8056FFC8;
+void *a,*b;
+if(mgr) a=M2C_FIELD(mgr,void**,0x68); else a=0;
+if(!a) return 0;
+if(mgr) b=M2C_FIELD(lbl_8056FFC8,void**,0x68); else b=0;
+return M2C_FIELD(b,s32*,0x48)!=0;
 }
 #pragma pop
 
