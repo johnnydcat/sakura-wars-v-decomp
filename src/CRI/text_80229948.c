@@ -15699,7 +15699,7 @@ void fn_80249358(void) {
 }
 
 #pragma push
-#pragma peephole off
+#pragma global_optimizer off
 void fn_8024935C(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
