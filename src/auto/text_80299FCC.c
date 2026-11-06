@@ -7,6 +7,12 @@ struct SeqCommandParser {
 };
 #pragma cplusplus reset
 extern s8 lbl_80570188;
+static inline u32 ReadSeq24(u8 **p) {
+ u32 hi = *(*p)++;
+ u32 lo = *(*p)++;
+ u32 value = (u16)((hi << 8) | lo);
+ return (value << 8) | *(*p)++;
+}
 typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
 extern u8 lbl_8048BF18[12];
