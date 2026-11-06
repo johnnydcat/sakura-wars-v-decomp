@@ -16182,12 +16182,12 @@ if(i==0) {
 SetColorRaw_800312B0(arg0,ReadSwapF32(p+1),ReadSwapF32(p+2),ReadSwapF32(p+3),ReadSwapF32(p+4));
 } else {
 f32 *q=M2C_FIELD(M2C_FIELD(track,void***,4)[(u32)(i-1)],f32**,4);
-f32 ratio=(t-previous)/(ReadSwapF32(p)-previous);
+t=(t-previous)/(ReadSwapF32(p)-previous);
 SetColorRaw_800312B0(arg0,
-ratio*(ReadSwapF32(p+1)-ReadSwapF32(q+1))+ReadSwapF32(q+1),
-ratio*(ReadSwapF32(p+2)-ReadSwapF32(q+2))+ReadSwapF32(q+2),
-ratio*(ReadSwapF32(p+3)-ReadSwapF32(q+3))+ReadSwapF32(q+3),
-ratio*(ReadSwapF32(p+4)-ReadSwapF32(q+4))+ReadSwapF32(q+4));
+t*(ReadSwapF32(p+1)-ReadSwapF32(q+1))+ReadSwapF32(q+1),
+t*(ReadSwapF32(p+2)-ReadSwapF32(q+2))+ReadSwapF32(q+2),
+t*(ReadSwapF32(p+3)-ReadSwapF32(q+3))+ReadSwapF32(q+3),
+t*(ReadSwapF32(p+4)-ReadSwapF32(q+4))+ReadSwapF32(q+4));
 }
 found=1; break;
 }
@@ -16533,8 +16533,9 @@ extern const f32 lbl_80571158;
 Vec4W_80050C8C va,vb;
 u32 count;
 s32 rz,ry;
-s32 offset,out;
+s32 offset;
 u8 *link;
+s32 out;
 u32 i;
 f32 *entry;
 s32 obj,buf,rx;
@@ -27467,7 +27468,7 @@ void fn_8005514C(void *arg0) {
  fn_80362BB0(ctx); fn_8035E06C(M2C_FIELD(ctx,s32*,0x120),-1,0x800);
  slot=M2C_FIELD(arg0,s32*,0x4C); fn_80362BB0(ctx);
  M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u8*,0x4C)=slot;
- fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=__rlwinm(depth,0,16,31);
+ fn_80362BB0(ctx); M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=(u64)depth & 0xFFFFULL;
  slot=M2C_FIELD(arg0,s32*,0x64); fn_80362BB0(ctx);
  p=M2C_FIELD(ctx,void**,0x120); M2C_FIELD(p,u8*,0x4D)&=0xF8; M2C_FIELD(p,u8*,0x4D)|=slot&7;
  v=M2C_FIELD(arg0,void**,0x34);
