@@ -3085,7 +3085,7 @@ u8 *fn_8021C6BC(u8 *str, u8 *pat) {
 }
 
 void fn_8021DA4C(s32 str) {
-    M2C_UNK fn_8021C728(s32, void *, s32 *, s32 *, s32 *);
+    f64 fn_8021C728(s32, void *, void *, s32 *, s32 *);
     extern s32 lbl_80570068;
     s32 info[2];
     s32 overflow;
