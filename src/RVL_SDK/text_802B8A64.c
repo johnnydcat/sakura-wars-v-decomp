@@ -3464,7 +3464,6 @@ void fn_802BF300(void) {
     extern f64 lbl_80575288;
     extern f64 lbl_80575290;
     extern f64 lbl_80575298;
-    s8 temp_r3;
 
     if (lbl_80570318 == 0) {
         memset(lbl_804A6BA8, 0, 0xE0);
@@ -3483,21 +3482,22 @@ void fn_802BF300(void) {
         OSRegisterVersion(lbl_8056F630);
     }
     lbl_80570318 = 1;
-    temp_r3 = fn_80359270();
-    if (((u32) temp_r3 > 1U) && ((u32) (temp_r3 - 5) > 1U)) {
-        switch (temp_r3) {
-        case 2:
-            lbl_80570320 = lbl_80575290;
-            return;
-        case 11:
-            lbl_80570320 = lbl_80575298;
-            return;
-        default:
-            lbl_80570320 = lbl_80575288;
-            return;
-        }
-    } else {
+    switch (fn_80359270()) {
+    case 0:
+    case 1:
+    case 5:
+    case 6:
         lbl_80570320 = lbl_80575288;
+        break;
+    case 2:
+        lbl_80570320 = lbl_80575290;
+        break;
+    case 11:
+        lbl_80570320 = lbl_80575298;
+        break;
+    default:
+        lbl_80570320 = lbl_80575288;
+        break;
     }
 }
 
@@ -4546,15 +4546,24 @@ void fn_802C2CF0(s32 arg0) {
     M2C_UNK fn_802C34A0(s32, s32, void (*)(s32, s32));
     M2C_UNK level;
     void *p1;
+    s32 status;
+    u32 offset;
     void *p2;
 
-    p1 = lbl_804A6CD0[arg0];
-    if (ChanGet8BC(p1) == -1) {
+    offset = arg0 * 4;
+    p1 = *(void **)((u8 *)lbl_804A6CD0 + offset);
+    level = OSDisableInterrupts();
+    status = M2C_FIELD(p1, s32 *, 0x8BC);
+    OSRestoreInterrupts(level);
+    if (status == -1) {
         return;
     }
     fn_802D2C40(arg0, 0);
-    p2 = lbl_804A6CD0[arg0];
-    if (ChanGet8BC(p2) == -1) {
+    p2 = *(void **)((u8 *)lbl_804A6CD0 + offset);
+    level = OSDisableInterrupts();
+    status = M2C_FIELD(p2, s32 *, 0x8BC);
+    OSRestoreInterrupts(level);
+    if (status == -1) {
         return;
     }
     level = OSDisableInterrupts();
@@ -8367,9 +8376,10 @@ void fn_802CF800(void) {
     extern u8 lbl_804AA480[1872];
     extern s32 lbl_805703AC;
     u8 *base = lbl_804AA480;
-    u8 *state = &lbl_804AA480[0];
+    u8 *state;
     s32 result;
 
+    state = &lbl_804AA480[0];
     switch ((s32)state[17]) {
     case 1:
         result = lbl_805703AC;
@@ -8912,19 +8922,19 @@ void *fn_802D1110(void *arg0) {
  M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_8021864C(void*,void*,s32);
  u8 *base=lbl_804AA480;
- void *result=NULL;
+ u8 *result=NULL;
  s32 level;
  s32 i;
  u8 *p;
  level=OSDisableInterrupts();
  p=base+0x124;
  for(i=0;i<10;i++,p+=0x60) {
- if(fn_8021864C(p,arg0,6)==0) {result=base+i*0x60+0xE4;break;}
+ if(fn_8021864C(p,arg0,6)==0) {result=&base[0xE4+i*0x60];break;}
  }
  if(!result) {
  p=base+0x4E4;
  for(i=0;i<6;i++,p+=0x60) {
- if(fn_8021864C(p,arg0,6)==0) {result=base+i*0x60+0x4A4;break;}
+ if(fn_8021864C(p,arg0,6)==0) {result=&base[0x4A4+i*0x60];break;}
  }
  }
  OSRestoreInterrupts(level);
@@ -11564,23 +11574,23 @@ void fn_802D6F60(void) {
     lbl_804AC628[0]++;
 }
 
-#pragma push
-#pragma opt_common_subs off
+#pragma opt_dead_assignments off
 void fn_802D6FF0(void) {
     extern u8 lbl_804AC628[];
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
-    ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
-    lbl_804AC628[0] = lbl_804AC628[0] + 1;
-    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 0;
-    lbl_804AC628[0] = lbl_804AC628[0] - 1;
-    OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
+    u8 *count = &lbl_804AC628[0];
+    ((s32 *)(lbl_804AC628 + 4))[*count] = OSDisableInterrupts();
+    (*count)++;
+    lbl_804AC628[0x28802] = 0;
+    (*count)--;
+    OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[*count]);
     while (lbl_804AC628[0] != 0) {
         lbl_804AC628[0]--;
         OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
     }
 }
-#pragma pop
+#pragma opt_dead_assignments reset
 void fn_802D70A0(s32 arg0) {
 
 }
