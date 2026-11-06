@@ -175,9 +175,80 @@ extern "C" void *fn_80092720(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 void fn_800927F4(s32 arg0) {
     void fn_80092828();
-    M2C_UNK fn_80093E54(s32);
+    void fn_80093E54(s32);
     fn_80092828();
     fn_80093E54(arg0);
+}
+
+void fn_80092828(void *arg0) {
+    extern u8 lbl_8043B210[];
+    extern const f32 lbl_80571A50, lbl_80571A54, lbl_80571A58, lbl_80571A5C, lbl_80571A60, lbl_80571A64;
+    extern const s32 lbl_803B8678[];
+    s16 fn_8037F71C(void *, s32);
+    s32 fn_80092AF8(void *, s32, s32);
+    f32 fn_80293440(f32);
+    f32 fn_8039DFF4(s32);
+    f32 fn_8039DFA8(s32);
+    u8 *base = (u8 *)lbl_803B8678;
+    u8 *gains = lbl_8043B210;
+    const u8 *idxmap = base + 0x50;
+    const f32 *dirs = (const f32 *)(base + 0x40);
+    const f32 *angles = (const f32 *)(base + 0x28);
+    Sub8009 *p;
+    s32 i, idx1, idx2, angle;
+    f32 scale, f26, f27, f0, f1, f2;
+
+    for (i = 0; i < 2; i++) {
+        p = (Sub8009 *)((u8 *)arg0 + i * 0x1C);
+        if (i == 0) {
+            idx1 = 1;
+            idx2 = 0;
+        } else {
+            idx1 = 5;
+            idx2 = 4;
+        }
+        scale = (f32)M2C_FIELD(lbl_8043B210, u32 *, 0);
+        M2C_FIELD(p->obj, f32 *, 0x2C) = scale * M2C_FIELD(gains, f32 *, 0x44);
+        p->unk98 = fn_80092AF8(arg0, (s16)fn_8037F71C(p->obj, idx1), p->unk98);
+        p->unk9C = fn_80092AF8(arg0, -(s16)fn_8037F71C(p->obj, idx2), p->unk9C);
+        if (M2C_FIELD(p->obj, u32 *, 0x4C) & 0x02000000) {
+            if (p->unk98 == 2 && p->unk9C == 2) f26 = M2C_FIELD(base, f32 *, 0x40);
+            else f26 = M2C_FIELD(base, f32 *, 0x4C);
+        } else {
+            f26 = *(const f32 *)((const u8 *)dirs + (s8)idxmap[p->unk98 * 5 + p->unk9C] * 4);
+        }
+        if (p->unk98 == 2) {
+            f27 = lbl_80571A50;
+            if (p->unk9C <= 2) f26 = -f26;
+        } else if (p->unk9C == 2) {
+            if (p->unk98 <= 2) f26 = -f26;
+            f27 = f26;
+            f26 = lbl_80571A50;
+        } else {
+            angle = (s32)(lbl_80571A58 * (lbl_80571A54 * fn_80293440(angles[p->unk9C] / angles[p->unk98])));
+            f27 = f26 * fn_8039DFF4(angle);
+            f26 = f26 * fn_8039DFA8(angle);
+            if (p->unk98 < 2) {
+                f27 = -f27;
+                f26 = -f26;
+            }
+        }
+        f1 = lbl_80571A50;
+        f2 = f1;
+        f0 = (M2C_FIELD(p->obj, u32 *, 0x4C) & 0x02000000) ? lbl_80571A5C : lbl_80571A60;
+        if (M2C_FIELD(p->obj, u32 *, 0x4C) & 1) f2 = f2 - f0;
+        if (M2C_FIELD(p->obj, u32 *, 0x4C) & 2) f2 = f2 + f0;
+        if (M2C_FIELD(p->obj, u32 *, 0x4C) & 4) f1 = f1 - f0;
+        if (M2C_FIELD(p->obj, u32 *, 0x4C) & 8) f1 = f1 + f0;
+        if ((M2C_FIELD(p->obj, u32 *, 0x4C) & 3) && (M2C_FIELD(p->obj, u32 *, 0x4C) & 0xC)) {
+            f1 = f1 * lbl_80571A64;
+            f2 = f2 * lbl_80571A64;
+        }
+        p->unkA0 = f27;
+        p->unkA4 = f26;
+        p->unkA8 = f1;
+        p->unkAC = f2;
+    }
 }
 
 s32 fn_80092AF8(void *arg0, s32 arg1, s32 arg2) {
