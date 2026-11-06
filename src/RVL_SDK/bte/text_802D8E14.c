@@ -1752,7 +1752,7 @@ u8 fn_802DE934(u8 *name) {
 
 #pragma global_optimizer off
 #pragma opt_propagation off
-void fn_802DEAF0(void *arg0, s32 arg1, s16 arg2, void *arg3, s32 arg4, s32 arg5) {
+void fn_802DEAF0(void *arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4, s32 arg5) {
     void fn_802D87A0(void *, const void *, u32);
     void fn_802D9560(void **);
     s16 *fn_802D5A20(M2C_UNK);
