@@ -6,6 +6,7 @@ static u8 debugChoicesSecond[0x58];
 static u8 debugChoicesThird[0x18];
 static u8 debugChoicesFourth[0x1B0];
 static u8 debugChoicesFifth[0x70];
+static inline u8 *GetPrimaryDebugChoices(void) { return lbl_8044B898; }
 extern u8 lbl_80408950[];
 extern const char lbl_803C66C8[];
 extern const f32 lbl_80574390,lbl_80574394;
