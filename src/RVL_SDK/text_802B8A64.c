@@ -1,5 +1,11 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+
+static f32 lbl_804AA400[4];
+static f32 lbl_804AA410[4];
+static f32 lbl_804AA420[4];
+static f32 lbl_804AA430[4];
+static f32 lbl_804AA440[4];
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -4201,7 +4207,7 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  s32 i;
  for(i=0;i<4;i++) {
  s32 half=(u8)i>>1,off=(u8)i*8;u8 *p=data+(u8)i*3-half;
- u16 x=p[0],y=p[1];u8 bits=data[(u8)i*2+half+2];
+ u16 x=p[0],y=p[1];u8 bits=data[half*5+2];
  if((u8)i%2==0) {
  M2C_FIELD((u8*)*out+off,s16*,8)=(s16)x|((bits<<4)&0x300);
  M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)((s16)y|((bits<<2)&0x300));
@@ -4221,8 +4227,9 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  s32 off=(u8)j*8;u8 *p=(u8*)*out+off;s16 x=M2C_FIELD(p,s16*,8);
  if(x!=0 || M2C_FIELD(p,s16*,10)!=0x2ff) {
  f32 dx=(f32)x+xo[chan]-xc[chan];
+ f32 tmp;
  f32 dy=(f32)M2C_FIELD(p,s16*,10)+yo[chan]-yc[chan];
- f32 tmp=dy*(f32)fn_80224434(lbl_80575308*angle[chan]);
+ tmp=dy*(f32)fn_80224434(lbl_80575308*angle[chan]);
  M2C_FIELD(p,s16*,8)=(s16)(s32)(xc[chan]+(dx*(f32)fn_80224028(lbl_80575308*angle[chan])-tmp));
  tmp=dy*(f32)fn_80224028(lbl_80575308*angle[chan]);
  M2C_FIELD((u8*)*out+off,s16*,10)=(s16)(s32)(yc[chan]+(dx*(f32)fn_80224434(lbl_80575308*angle[chan])+tmp));
