@@ -6459,7 +6459,7 @@ s32 fn_80372650(const s32 *arg0) {
     return size;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 s32 fn_803726DC(void *arg0,s32 arg1) {
 #pragma dont_inline on
 extern u8 lbl_8050D480[];
