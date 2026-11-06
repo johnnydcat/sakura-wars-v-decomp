@@ -328,7 +328,6 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-u8 lbl_804AA480[1872]={0};
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -5081,12 +5080,13 @@ extern const f64 lbl_805752F0,lbl_80575300;
 WpadIRCalibrationPoint points[4];
 f32 x[4],y[4],angles[4],nominal[4];
 s16 dx[4],dy[4];
-u8 *state,*data,*block;u8 i,k;
-s32 start,j,sum;
-f32 offX,offY,angleX,angleY,base;
 u8 *msg=(u8*)lbl_804178C0;
 f32 *cal=lbl_804AA400;
-state=lbl_804A6CD0[arg0];
+s32 channelOffset=arg0*4;
+u8 *state,*data,*block;u8 i,k;
+s32 start,j,sum;
+f32 offY,offX,angleY,angleX,base;
+state=*(void**)((u8*)lbl_804A6CD0+channelOffset);
 *(u32*)dx=lbl_805752D0;*(u32*)dy=lbl_805752D8;
 data=M2C_FIELD(state,u8**,0x974);
 M2C_FIELD(state,s16*,0x854)=dx[0];M2C_FIELD(state,s16*,0x856)=dy[0];M2C_FIELD(state,u16*,0x858)=state[0x8CA];state[0x85a]=0;
