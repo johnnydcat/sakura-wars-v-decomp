@@ -4081,15 +4081,16 @@ void fn_801909B8(void *arg0) {
     u32 i;
     void *actor;
     void *p;
-    void *q;
+    void *entry;
+    void *world;
     void *table;
     u32 index;
     f32 scale, amount;
 
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x21)) {
-        q = lbl_8056FFBC;
-        count = M2C_FIELD(q, u32 *, 0xBB0);
-        list = (void **)((u8 *)q + 0xBB4);
+        world = lbl_8056FFBC;
+        count = M2C_FIELD(world, u32 *, 0xBB0);
+        list = (void **)((u8 *)world + 0xBB4);
         manager = lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
         if (manager) {
             if (M2C_FIELD(arg0, void **, 0x78)) {
@@ -4098,11 +4099,11 @@ void fn_801909B8(void *arg0) {
                 else {
                     index = fn_801B2D10(p, 0x27);
                     table = M2C_FIELD(p, void **, 0x21C);
-                    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) q = 0;
-                    else q = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
-                    if (q) {
-                        if (M2C_FIELD(q, u8 *, 9) == 0) resource = 0;
-                        else resource = M2C_FIELD(q, void **, 4);
+                    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = 0;
+                    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+                    if (entry) {
+                        if (M2C_FIELD(entry, u8 *, 9) == 0) resource = 0;
+                        else resource = M2C_FIELD(entry, void **, 4);
                     } else resource = 0;
                 }
             } else {
@@ -4111,11 +4112,11 @@ void fn_801909B8(void *arg0) {
                 else {
                     index = fn_801B2D10(p, 0x27);
                     table = M2C_FIELD(p, void **, 0x21C);
-                    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) q = 0;
-                    else q = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
-                    if (q) {
-                        if (M2C_FIELD(q, u8 *, 9) == 0) resource = 0;
-                        else resource = M2C_FIELD(q, void **, 4);
+                    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = 0;
+                    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+                    if (entry) {
+                        if (M2C_FIELD(entry, u8 *, 9) == 0) resource = 0;
+                        else resource = M2C_FIELD(entry, void **, 4);
                     } else resource = 0;
                 }
             }
@@ -6890,18 +6891,15 @@ u8 fn_8019AD50(u32 arg0) {
 }
 
 void fn_8019AD9C(u32 arg0, s32 arg1) {
-    M2C_UNK fn_8000ED4C(char *, ...);
-    extern s32 lbl_8056FF68;
-    extern s32 lbl_8056FF6C;
-    extern const char lbl_803C2540[120];
-
-    if (lbl_8056FF6C == 0) {
-        if (arg0 > 0xFF) {
-            fn_8000ED4C((char *) lbl_803C2540 + 0x4B);
-            return;
-        }
-        ((u8 *) (lbl_8056FF68 + 0x300))[arg0] += arg1;
-    }
+M2C_UNK fn_8000ED4C(char *, ...);
+extern s32 lbl_8056FF68,lbl_8056FF6C;
+extern const char lbl_803C2540[120];
+u8 *p;
+if(lbl_8056FF6C==0) {
+if(arg0>0xFF) { fn_8000ED4C((char*)lbl_803C2540+0x4B); return; }
+p=(u8*)lbl_8056FF68+arg0;
+p[0x300]=arg1+p[0x300];
+}
 }
 
 void fn_8019ADDC(void) {
@@ -12118,7 +12116,6 @@ void fn_801A9494(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
 #pragma use_lmw_stmw on
 M2C_UNK fn_801A9504(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
