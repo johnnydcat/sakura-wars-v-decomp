@@ -39050,6 +39050,9 @@ void fn_8028678C(s32 arg0) {
     }
 }
 
+extern volatile s32 lbl_8048A028[];
+extern s32 lbl_8048A02C;
+
 void fn_80286844(void) {
     extern volatile s32 lbl_8048A028[];
 
