@@ -28182,16 +28182,17 @@ void *fn_801247D4(void *arg0) {
     M2C_UNK fn_8018D934();
     s32 fn_801C113C(void *);
     extern u8 lbl_803FDD68[];
-    extern const s32 lbl_803BDAA0[];
     const s32 *tbl = lbl_803BDAA0;
     BOOL one;
+    s32 i;
 
     fn_8018D934(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FDD68;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FDD68 + 0x38;
     one = fn_801C113C(M2C_FIELD(arg0, void **, 0x4C)) == 1;
     if (one) {
-        M2C_FIELD(arg0, const s32 **, 0x68) = &tbl[0];
+        i = 0;
+        M2C_FIELD(arg0, const s32 **, 0x68) = &tbl[i];
         M2C_FIELD(arg0, s32 *, 0x6C) = 5;
         M2C_FIELD(arg0, const s32 **, 0x70) = &tbl[0x24];
         M2C_FIELD(arg0, s32 *, 0x74) = 0x34;
@@ -38431,15 +38432,15 @@ void fn_80139590(s32 arg0) {
 #pragma cplusplus on
 extern "C" void fn_801395CC(ActorVt *arg0) {
     extern s32 lbl_8056FFBC;
-    const s32 *pos;
+    s32 x;
     s32 y;
 
     if (arg0->v25() != 0 && M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0x44) == 0) {
-        pos = (const s32 *) ((u8 *) arg0 + 0xF0);
-        Actor_SetF0(arg0, pos[0] + 0xB6);
-        y = pos[1];
-        if (pos[0] >= 0x10000) {
-            Actor_SetF0F4(arg0, pos[0] - 0x10000, y);
+        x = M2C_FIELD(arg0, s32 *, 0xF0) + 0xB6;
+        y = M2C_FIELD(arg0, s32 *, 0xF4);
+        Actor_SetF0F4(arg0, x, y);
+        if (x >= 0x10000) {
+            Actor_SetF0F4(arg0, x - 0x10000, y);
         }
     }
 }
