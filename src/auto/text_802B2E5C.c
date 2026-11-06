@@ -1455,6 +1455,117 @@ void fn_802B6110(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x54) = farg0 - (f * m);
 }
 
+f32 fn_802B61A0(void *arg0) {
+    s32 var_r3;
+    void *temp_r0;
+    f32 f;
+    f32 m;
+
+    if ((temp_r0 = M2C_FIELD(arg0, void **, 0x48)) != NULL) {
+#pragma cplusplus on
+        var_r3 = ((Font802B6110 *) temp_r0)->v11();
+#pragma cplusplus reset
+    } else {
+        var_r3 = 0;
+    }
+    f = (f32) var_r3;
+    m = M2C_FIELD(arg0, f32 *, 0x28);
+    return M2C_FIELD(arg0, f32 *, 0x54) + (f * m);
+}
+
+#pragma scheduling off
+#pragma global_optimizer off
+void fn_802B6C40(Obj802B42E0 *arg0,f32 *out,s32 text,s32 count) {
+void fn_802B7B90(void*,f32*,s32,s32);
+Obj802B42E0 obj;
+Obj802B42E0 *copy;
+void * v60;
+s32 v5C;
+s32 v58;
+f32 v54;
+f32 v50;
+f32 v4C;
+void * v48;
+f32 v44;
+u8 v43;
+u8 v42;
+u16 v40;
+s32 h15;
+s32 h14;
+s32 h13;
+s32 h12;
+s32 h11;
+s32 h10;
+s32 h9;
+s32 h8;
+s32 h7;
+s32 h6;
+s32 h5;
+s32 h4;
+s32 h3;
+s32 h2;
+s32 h1;
+s32 h0;
+h0=arg0->head.v[0];
+h1=arg0->head.v[1];
+h2=arg0->head.v[2];
+h3=arg0->head.v[3];
+h4=arg0->head.v[4];
+h5=arg0->head.v[5];
+h6=arg0->head.v[6];
+h7=arg0->head.v[7];
+h8=arg0->head.v[8];
+h9=arg0->head.v[9];
+h10=arg0->head.v[10];
+h11=arg0->head.v[11];
+h12=arg0->head.v[12];
+h13=arg0->head.v[13];
+h14=arg0->head.v[14];
+h15=arg0->head.v[15];
+v40=arg0->tail.unk40;
+v42=arg0->tail.unk42;
+v43=arg0->tail.unk43;
+v44=arg0->tail.unk44;
+v48=arg0->tail.unk48;
+v4C=arg0->tail.unk4C;
+v50=arg0->tail.unk50;
+v54=arg0->tail.unk54;
+v58=arg0->tail.unk58;
+v5C=arg0->tail.unk5C;
+v60=arg0->tail.unk60;
+copy=&obj;
+obj.head.v[0]=h0;
+obj.head.v[1]=h1;
+obj.head.v[2]=h2;
+obj.head.v[3]=h3;
+obj.head.v[4]=h4;
+obj.head.v[5]=h5;
+obj.head.v[6]=h6;
+obj.head.v[7]=h7;
+obj.head.v[8]=h8;
+obj.head.v[9]=h9;
+obj.head.v[10]=h10;
+obj.head.v[11]=h11;
+obj.head.v[12]=h12;
+obj.head.v[13]=h13;
+obj.head.v[14]=h14;
+obj.head.v[15]=h15;
+obj.tail.unk40=v40;
+obj.tail.unk42=v42;
+obj.tail.unk43=v43;
+obj.tail.unk44=v44;
+obj.tail.unk48=v48;
+obj.tail.unk4C=v4C;
+obj.tail.unk50=v50;
+obj.tail.unk54=v54;
+obj.tail.unk58=v58;
+obj.tail.unk5C=v5C;
+obj.tail.unk60=v60;
+fn_802B7B90(copy,out,text,count);
+fn_802B31E0(&obj,0);
+}
+#pragma global_optimizer reset
+#pragma scheduling reset
 f32 fn_802B6D60(Obj802B42E0 *arg0, char *fmt, ...) {
     M2C_UNK fn_802B7CB0();
     Obj802B42E0 sp8;
