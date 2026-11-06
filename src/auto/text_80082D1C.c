@@ -7,6 +7,13 @@ typedef struct DrawVertex_800834D4 {
 } DrawVertex_800834D4;
 s32 fn_80083A9C(s32, s32, void **);
 
+static inline u32 RoundTextureSize(u32 n) {
+ s32 bit;
+ for(bit=30;bit>=0;bit--) {
+  if(n>(u32)(1<<bit)) return 1<<(bit+1);
+ }
+ return n;
+}
 #pragma cplusplus on
 struct ObjBase {
     u8 pad[0x10];
@@ -151,6 +158,56 @@ void *fn_80082F18(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80082FCC(void *arg0) {
+ u32 width;
+ u8 *pixels;
+ u32 *palette;
+ s32 rowOffset,y,x;
+ u8 *dst;
+ u32 height;
+ u32 n;
+ s32 bit,i;
+ s32 color;
+ void *obj;
+ Obj *child;
+ child=M2C_FIELD(arg0,Obj**,0x38);
+ if(child) {child->destroy();M2C_FIELD(arg0,void**,0x38)=0;}
+ child=M2C_FIELD(arg0,Obj**,0x3C);
+ if(child) {child->destroy();M2C_FIELD(arg0,void**,0x3C)=0;}
+ fn_800B3E2C((u8*)arg0+0x40,0);
+ n=fn_802158B4(M2C_FIELD(arg0,f32*,0x48)-M2C_FIELD(arg0,f32*,0x40));
+ width=n;
+ for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {width=1<<(bit+1);break;}}
+ n=fn_802158B4(M2C_FIELD(arg0,f32*,0x4C)-M2C_FIELD(arg0,f32*,0x44));
+ height=n;
+ for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {height=1<<(bit+1);break;}}
+ pixels=(u8*)fn_8001167C(width*height,0);
+ palette=(u32*)fn_8001167C(0x400,0);
+ if(pixels && palette) {
+ fn_80083878((s32)arg0);
+ for(y=0,rowOffset=0;(f32)y<M2C_FIELD(arg0,f32*,0x4C)-M2C_FIELD(arg0,f32*,0x44);y++,rowOffset+=width) {
+ dst=pixels+rowOffset;
+ for(x=0;(f32)x<M2C_FIELD(arg0,f32*,0x48)-M2C_FIELD(arg0,f32*,0x40);x++,dst++) {
+ color=fn_80083740(arg0,x+(s32)M2C_FIELD(arg0,f32*,0x40),y+(s32)M2C_FIELD(arg0,f32*,0x44));
+ *dst=color;fn_80083888((s32)arg0,color);
+ }
+ }
+ for(i=0;i<256;i++)palette[i]=0;
+ obj=fn_8000D760(0x40);
+ if(obj)obj=fn_80370B34(obj,width,height,0x2902,pixels,0,0);
+ M2C_FIELD(arg0,void**,0x38)=obj;
+ obj=fn_8000D760(0x40);
+ if(obj)obj=fn_8036C860(obj,2,256,palette);
+ M2C_FIELD(arg0,void**,0x3C)=obj;
+ fn_803744FC(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,0x3C),obj);
+ fn_80083388(arg0,63);
+ }
+ if(pixels)fn_8001169C(pixels);
+ if(palette)fn_8001169C(palette);
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 void fn_80083314(void *arg0) {
