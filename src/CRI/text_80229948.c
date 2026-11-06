@@ -3102,6 +3102,7 @@ s32 fn_8022E780(void);
 M2C_UNK fn_80245CF0(void);
 M2C_UNK fn_80245390(M2C_UNK,s32,s32,s32,s32);
 s32 fn_80244F60(s32,s32,s32,s32,s32);
+#pragma opt_propagation off
 void fn_8022CDB0(void) {
  Unk8022CEE0 *state = lbl_80450E10;
  M2C_FIELD(state, void **, 0x18) = lbl_803CAFA0;
