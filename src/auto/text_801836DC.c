@@ -768,6 +768,22 @@ void fn_801836E4(s32 arg0) {
     fn_801830B4(arg0 - 0x2C0);
 }
 
+static inline void *NewTask801836EC(void *owner, u8 *vtable) {
+    void *fn_8000D760(s32);
+    M2C_UNK fn_8019A248(s32, s32);
+    extern u8 lbl_803E7620[];
+    void *p = fn_8000D760(0x18);
+    if (p) {
+        s32 parent = (s32)owner;
+        if (owner) parent = (s32)owner + 0x34;
+        M2C_FIELD(p, void **, 0) = lbl_803E7620;
+        fn_8019A248((s32)p + 4, parent);
+        M2C_FIELD(p, void **, 0) = vtable;
+        M2C_FIELD(p, void **, 4) = vtable + 0x14;
+    }
+    return p;
+}
+
 #pragma global_optimizer off
 void *fn_801836EC(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_800177E8(void *, s32);
@@ -787,8 +803,8 @@ void *fn_801836EC(void *arg0, s32 arg1, void *arg2) {
     extern const char lbl_803C1FE0[];
     extern s32 lbl_8056FF38;
     void *mgr;
-    void *p;
     s32 parent;
+    void *p;
 
     fn_800177E8(arg0, arg1);
     fn_8019A248((s32)arg0 + 0x34, (s32)arg2);
@@ -12408,11 +12424,11 @@ M2C_UNK fn_8036B3BC(void*); void fn_801B3F3C(void*);
 s32 fn_8036AF70(s32);s32 fn_8036AF8C(s32);
 extern void *lbl_8056FFC8;
 extern const f32 lbl_80573580,lbl_80573584;
-u32 old,flags,update; s32 active; u32 *current,*other; void *ref,*next,*model; f32 dt,length,limit;
-old=M2C_FIELD(arg0,u32*,0xB0);update=old&0x800;active=(old&0x400)!=0;
+u32 old,flags,update; u32 *current,*other; void *ref,*next,*model; f32 dt,length,limit;
+old=M2C_FIELD(arg0,u32*,0xB0);update=old&0x800;
 M2C_FIELD(arg0,u32*,0xB0)&=0xFEFFE07F;
 M2C_FIELD(arg0,u32*,0xAC)&=~0x80;
-if(active){
+if(old&0x400){
 if(M2C_FIELD(arg0,void**,0x46C))M2C_FIELD(arg0,u32*,0xB0)|=0x800000;
 ref=M2C_FIELD(arg0,void**,0x1BC);
 if(M2C_FIELD(ref,u8*,8)==0)current=NULL;else current=M2C_FIELD(ref,u32**,0);
