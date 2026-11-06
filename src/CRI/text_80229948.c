@@ -4480,7 +4480,7 @@ void fn_8022F2E8(s32 arg0) {
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- M2C_FIELD(arg0,s8 *,1)=1; M2C_FIELD(arg0,s8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
+ M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
  fn_802371E0();
  CriFinish8022F270((void *)arg0);
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
@@ -14421,10 +14421,12 @@ s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, voi
 
 s32 fn_802460A4(u8 *arg0,s32 arg1,s32 arg2) {
  s32 fn_80245F84(s32,s32,s16 *,void *,void *,void *,void *,void *,void *,void *,void *);
+ s32 *rate;
  s16 value;
  Unk80236408 *p=(Unk80236408 *)arg0;
+ rate=&p->unk10;
  p->unk2=1;
- if(fn_80245F84(arg1,arg2,&value,&p->unkC,&p->unkD,&p->unkF,&p->unkE,&p->unk14,&p->unk18,&p->unk10,&p->unk9C)<0) return 0;
+ if(fn_80245F84(arg1,arg2,&value,&p->unkC,&p->unkD,&p->unkF,&p->unkE,&p->unk14,&p->unk18,rate,&p->unk9C)<0) return 0;
  p->unk1C=0; p->unk26=0; p->unk24=0; p->unk34=0; p->unk30=0; p->unk2C=0; p->unk28=0; p->unk20=0;
  p->unk50=p->unkE; p->unk54=p->unkF; p->unk58=p->unk10; p->unk5C=p->unk3C; p->unk60=p->unk40; p->unk64=p->unk44;
  p->unk8C=0; p->unk88=0; p->unk98=2;
@@ -25004,28 +25006,25 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
 void fn_8025F704(void *arg0, s32 arg1) {
     s32 limit;
     void (*cb)(void *);
-    s32 delta;
-    s32 zero;
 
-    zero = 0;
-    delta = arg1 - 1;
+    arg1--;
     limit = M2C_FIELD(arg0, s32 *, 0xCD8);
-    M2C_FIELD(arg0, s32 *, 0xCEC) = zero;
-    M2C_FIELD(arg0, s32 *, 0xCD8) = limit - delta;
-    M2C_FIELD(arg0, s32 *, 0xCE0) = M2C_FIELD(arg0, s32 *, 0xCE0) - delta;
+    M2C_FIELD(arg0, s32 *, 0xCEC) = 0;
+    M2C_FIELD(arg0, s32 *, 0xCD8) = limit - arg1;
+    M2C_FIELD(arg0, s32 *, 0xCE0) -= arg1;
     cb = M2C_FIELD(arg0, void (**)(void *), 0xC74);
     while (M2C_FIELD(arg0, s32 *, 0xCE0) < 0) {
-        M2C_FIELD(arg0, s32 *, 0xCDC) = M2C_FIELD(arg0, s32 *, 0xCDC) - 1;
-        M2C_FIELD(arg0, s32 *, 0xCE0) = M2C_FIELD(arg0, s32 *, 0xCE0) + M2C_FIELD(arg0, s32 *, 0xB64);
+        M2C_FIELD(arg0, s32 *, 0xCDC)--;
+        M2C_FIELD(arg0, s32 *, 0xCE0) += M2C_FIELD(arg0, s32 *, 0xB64);
     }
     while (M2C_FIELD(arg0, s32 *, 0xCD8) < limit) {
         cb(arg0);
-        M2C_FIELD(arg0, s32 *, 0xCE0) = M2C_FIELD(arg0, s32 *, 0xCE0) + 1;
+        M2C_FIELD(arg0, s32 *, 0xCE0)++;
         if (M2C_FIELD(arg0, s32 *, 0xCE0) >= M2C_FIELD(arg0, s32 *, 0xB64)) {
-            M2C_FIELD(arg0, s32 *, 0xCE0) = zero;
-            M2C_FIELD(arg0, s32 *, 0xCDC) = M2C_FIELD(arg0, s32 *, 0xCDC) + 1;
+            M2C_FIELD(arg0, s32 *, 0xCE0) = 0;
+            M2C_FIELD(arg0, s32 *, 0xCDC)++;
         }
-        M2C_FIELD(arg0, s32 *, 0xCD8) = M2C_FIELD(arg0, s32 *, 0xCD8) + 1;
+        M2C_FIELD(arg0, s32 *, 0xCD8)++;
     }
 }
 
@@ -35506,8 +35505,6 @@ M2C_UNK fn_8027EDBC(void) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma push
-#pragma opt_propagation off
 s32 fn_8027EFFC(void *arg0) {
 M2C_UNK fn_80272BE8();
 extern u8 lbl_80477270[804];
