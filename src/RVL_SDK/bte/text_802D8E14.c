@@ -1864,6 +1864,10 @@ void fn_802DD25C(void *arg0, void *arg1) {
 
 #pragma global_optimizer on
 #pragma dont_inline on
+#pragma push
+#pragma global_optimizer on
+#pragma dont_inline on
+extern u8 lbl_8041ABA8[];
 void fn_802DD51C(void *arg0,void *arg1) {
 extern u8 lbl_8041ABA8[],lbl_804D8CA8[];
 extern s8 lbl_80570448;
@@ -1927,6 +1931,7 @@ M2C_FIELD(lbl_804D8CA8,void (**)(u32,void*),0x224)(M2C_FIELD(arg0,u16*,0x10),ev)
 M2C_FIELD(arg0,u16*,0x10)=0;
 fn_802D9560(&packet);
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
@@ -5073,10 +5078,11 @@ M2C_UNK fn_802E7508(s32,s32,s32);
 void fn_802E7DAC(void *,s32,u8,u8);
 void fn_802F32E0(u8,s32,void *);
 void fn_802F418C(void);
-u8 params[16];
 u8 address[6];
+u8 params[16];
 u8 *p=arg2;
 u16 handle;
+u8 status;
 s32 opcode=arg0;
 if(opcode!=0x802){
 if(opcode<0x802){if(opcode>=0x801)goto scan;}
@@ -5100,8 +5106,9 @@ c13:fn_802E01C4(arg1,0,0);return;
 c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
+status=arg1;
 address[5]=p[1];address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
-((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
+((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,status,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
 if(p){
