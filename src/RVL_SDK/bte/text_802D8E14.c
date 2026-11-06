@@ -2884,6 +2884,7 @@ s32 fn_802EA404(void) {
     fn_802FE9A8(handle, (u16)0x8001, 1, 2, cfg);
     return 1;
 }
+#pragma pop
 void fn_802EA4E4(void) {
  M2C_UNK memset(void*,s32,s32);
  void fn_802EB258(s32);
