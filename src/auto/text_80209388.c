@@ -269,6 +269,7 @@ void fn_8020AC54(void *arg0) {
     s32 ia, ib, ic, id;
     f32 ta;
     s32 tb, tc, td, te;
+    s32 value;
 
     r = fn_80095D1C(0x1002);
     q = fn_80095D1C(0x1000);
@@ -344,10 +345,11 @@ void fn_8020AC54(void *arg0) {
         if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
             fn_80094348(r, 0x10021003);
             M2C_FIELD(q, u32 *, 4) &= ~0x8000;
-            v.value.i = M2C_FIELD(p, s32 *, 0x80);
+            value = M2C_FIELD(p, s32 *, 0x80);
             fn_80094348(p, 2);
             fn_801D48D8(p);
             v.obj = NULL;
+            v.value.i = value;
             v.type = 0;
             M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
             fn_8009AE54((s32)arg0 + 0x29C, &v);
