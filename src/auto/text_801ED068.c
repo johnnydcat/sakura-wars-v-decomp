@@ -34,6 +34,20 @@ struct VChild {
     virtual void v12();
     virtual u64 get();
 };
+extern "C" VChild *fn_8006418C(void *, s32);
+extern "C" s32 fn_800B4718(u64 *);
+extern "C" s32 fn_801EDD38(void *);
+extern "C" void fn_801E6648(void *, s32, s32);
+extern "C" void *fn_801E6954(void *, s32);
+extern "C" void *fn_801E6A28(void *, s32);
+extern "C" void *fn_801E69EC(void *);
+extern "C" void fn_801F4FFC(void *, s32, s32, s32);
+extern "C" void fn_801F1B30(void *, s32, s32);
+extern "C" void fn_801E2990(void *, s32);
+extern "C" void fn_801E9400(void *, s32, s32);
+extern "C" void *fn_801F5314(void *);
+extern "C" void fn_801F7AD4(void *, s32);
+
 extern "C" M2C_UNK fn_80017824(void *, M2C_UNK);
 extern "C" M2C_UNK fn_80017884(void *);
 extern "C" M2C_UNK fn_8001788C(void *, const char *, ...);
