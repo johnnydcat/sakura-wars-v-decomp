@@ -380,6 +380,16 @@ void fn_802D8F08(s32 arg0) {
     lbl_804D8A38[33] = arg0;
 }
 
+void fn_802D913C(void) {
+M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
+void fn_802D9380(void *,s32,u8);s32 fn_802D7190(void);
+extern s32 lbl_804D8A38[104];extern u8 *lbl_8056F6D8;
+memset(lbl_804D8A38,0,0x8C);
+fn_802D9380((u8 *)lbl_804D8A38+0x68,1000,lbl_8056F6D8[3]);
+M2C_FIELD(lbl_804D8A38,u8 *,0x7D)=fn_802D7190();
+lbl_80570448=lbl_8056F6D8[4];
+}
+
 void fn_802D928C(void) {
 void fn_802D93CC(void *);
 extern s32 lbl_804D8A38[104];
@@ -1715,6 +1725,20 @@ u8 fn_802FE4E0(u8 arg0) {
         lbl_804DCBA0[0x4630] = arg0;
     }
     return lbl_804DCBA0[0x4630];
+}
+
+u8 *fn_802FE718(u32 arg0) {
+    u8 *p;
+    u8 *end;
+
+    p = lbl_804DCBA0 + 0x1224;
+    end = p + *(u16 *)(lbl_804DCBA0 + 0x1222) * 0x298;
+    for (; p < end; p += 0x298) {
+        if (*(u32 *)p == arg0) {
+            return p;
+        }
+    }
+    return NULL;
 }
 
 void *fn_802FFE10(void *arg0, const void *addr) {
