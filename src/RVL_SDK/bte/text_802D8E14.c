@@ -11701,7 +11701,7 @@ void *fn_802F69F8(s32 arg0,s32 arg1) {
 #pragma optimization_level 3
 void *fn_802F6A54(s32 arg0) {
 u8 *p=lbl_804DBFA0+0x650;
-s32 i;
+u16 i;
 for(i=0;i<8;i++,p+=0x2C) {
 if(!p[0]) {p[0]=1; M2C_FIELD(p,s16 *,2)=arg0; return p;}
 }
