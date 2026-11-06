@@ -497,6 +497,10 @@ static inline s32 Unk0Ready(void) {
     return var_r3;
 }
 
+static inline f32 MaxF(f32 a, f32 b) {
+    return a > b ? a : b;
+}
+
 static inline f32 Lerp(f32 from, f32 to, f32 t) {
     return t * (to - from) + from;
 }
@@ -16748,7 +16752,8 @@ extern char lbl_803C3488[];
 extern s32 lbl_8056FF68;
 f32 fn_80381588(u32);
 Vec4Copy trial, out, pos;
-f32 z,y,x,w,step,scale;
+f64 z,y,x,w;
+f32 step,scale;
 f32 jitterZ,jitterY;
 u32 old, i;
 void *entry;
@@ -16759,17 +16764,17 @@ jitterZ=pos.z+((f32(*)(f32))fn_8039E128)(lbl_805736AC)-lbl_805736B0;
 jitterY=pos.y+((f32(*)(f32))fn_8039E128)(lbl_805736AC)-lbl_805736B0;
 pos.x=pos.x+((f32(*)(f32))fn_8039E128)(lbl_805736AC)-lbl_805736B0;
 pos.y=jitterY; pos.z=jitterZ; pos.w=lbl_805736B4;
-x=(f32)pos.x;y=(f32)pos.y;z=(f32)pos.z;w=(f32)pos.w;
+x=pos.x;y=pos.y;z=pos.z;w=pos.w;
 step=lbl_805736B8*M2C_FIELD(arg0,f32*,0x264);
 for(i=1;i<6;i++){
 scale=fn_80381588(i);
-trial.x=x-step*scale;trial.y=y;trial.z=z;trial.w=w;
+trial.x=(f32)x-step*scale;trial.y=(f32)y;trial.z=(f32)z;trial.w=(f32)w;
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
-trial.x=x+step*scale;trial.y=y;trial.z=z;trial.w=w;
+trial.x=(f32)x+step*scale;trial.y=(f32)y;trial.z=(f32)z;trial.w=(f32)w;
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
-trial.x=x;trial.y=y;trial.z=z-step*scale;trial.w=w;
+trial.x=(f32)x;trial.y=(f32)y;trial.z=(f32)z-step*scale;trial.w=(f32)w;
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
-trial.x=x;trial.y=y;trial.z=z+step*scale;trial.w=w;
+trial.x=(f32)x;trial.y=(f32)y;trial.z=(f32)z+step*scale;trial.w=(f32)w;
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
 }
 if(old!=M2C_FIELD(arg1,u32*,0x454))fn_8019C7D0(lbl_8056FF88,old,0);
