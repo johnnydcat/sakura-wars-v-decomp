@@ -3804,15 +3804,15 @@ if(M2C_FIELD(a,void**,0x2C)) memset(M2C_FIELD(a,void**,0x2C),0,M2C_FIELD(arg0,u3
 d=b;e=arg0;j=0;
 do {
 if(M2C_FIELD(d,void**,0x44)) memset(M2C_FIELD(d,void**,0x44),0,M2C_FIELD(e,u32*,0x80)*4);
-j++;e+=4;d+=4;
+j++;d+=4;e+=4;
 }while(j<3);
 e=c;d=arg0;j=0;
 do {
 if(M2C_FIELD(e,void**,0x98)) memset(M2C_FIELD(e,void**,0x98),0,M2C_FIELD(d,u32*,0xC0)*4);
-j++;d+=4;e+=4;
+j++;e+=4;d+=4;
 }while(j<2);
 if(M2C_FIELD(a,void**,0xC8)) memset(M2C_FIELD(a,void**,0xC8),0,M2C_FIELD(a,u32*,0xEC)*4);
-i++;b+=12;c+=8;a+=4;
+i++;a+=4;b+=12;c+=8;
 }while(i<3);
 }
 #pragma global_optimizer reset
