@@ -29634,13 +29634,13 @@ s32 fn_80289348(void *arg0, s32 arg1) {
     u32 strlen(s8 *);
     extern u8 lbl_803D27DC[];
     s32 sp8;
+    s32 r;
 
     switch (arg1) {
     case 1:
         return -1;
     case 2: {
         s32 c, a, b;
-        s32 r = 0;
         if (arg0 == NULL) {
             return -1;
         }
@@ -29665,7 +29665,7 @@ s32 fn_80289348(void *arg0, s32 arg1) {
         return r;
     }
     case 3: {
-        s32 b, r;
+        s32 b;
         if (arg0 == NULL) {
             return -1;
         }
