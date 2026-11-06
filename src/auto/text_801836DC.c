@@ -66,15 +66,20 @@ s32 fn_801B2D10(void *, s32);
 static inline void *Actor_SubResource(void *p, s32 id) {
     void *table;
     void *entry;
+    void *result;
     u32 index;
-    if (!M2C_FIELD(p, void **, 0x21C)) return NULL;
-    index = fn_801B2D10(p, id);
-    table = M2C_FIELD(p, void **, 0x21C);
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
-    if (!entry) return NULL;
-    if (M2C_FIELD(entry, u8 *, 9)) return M2C_FIELD(entry, void **, 4);
-    return NULL;
+    if (!M2C_FIELD(p, void **, 0x21C)) result = NULL;
+    else {
+        index = fn_801B2D10(p, id);
+        table = M2C_FIELD(p, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
+        else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
+        if (entry) {
+            if (M2C_FIELD(entry, u8 *, 9) == 0) result = NULL;
+            else result = M2C_FIELD(entry, void **, 4);
+        } else result = NULL;
+    }
+    return result;
 }
 static inline void *Actor_LinkedObject(void *p) {
     void *q;
@@ -5686,7 +5691,6 @@ extern "C" void fn_801974BC(void *arg0) {
     void *mgr;
     u8 *p;
     s32 state;
-    s32 zero;
 
     fn_801977C8();
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x10, 0, -1);
@@ -5696,10 +5700,9 @@ extern "C" void fn_801974BC(void *arg0) {
     if (M2C_FIELD(arg0, void **, 0x68) != NULL) {
         ((ActorVt *) M2C_FIELD(arg0, void **, 0x68))->v03();
     }
-    M2C_FIELD(arg0, void **, 0x68) = NULL;
-    zero = 0;
-    M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) = zero;
-    M2C_FIELD(lbl_8056FFBC, u32 *, 0xD40) = zero;
+    M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) = 0;
+    M2C_FIELD(lbl_8056FFBC, u32 *, 0xD40) = 0;
     fn_801B8538(M2C_FIELD(arg0, s32 *, 0x4C));
     n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
@@ -12120,7 +12123,7 @@ void fn_801A9494(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_801A9504(void *arg0, s32 arg1) {
+M2C_UNK fn_801A9504(s32 arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF88;
     s32 fn_8019F284(void *, s32);
@@ -12155,7 +12158,7 @@ M2C_UNK fn_801A9504(void *arg0, s32 arg1) {
                     }
                 }
                 if (!found) {
-                    fn_801A9A14(arg0, (s32) *p, 5);
+                    fn_801A9A14((void *) arg0, (s32) *p, 5);
                 }
             }
         }
@@ -12180,7 +12183,7 @@ M2C_UNK fn_801A9504(void *arg0, s32 arg1) {
                             #pragma cplusplus reset
                         }
                         M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x1E8) = NULL;
-                        M2C_FIELD(arg0, s32 *, 0x374) = M2C_FIELD(arg0, s32 *, 0x374) - 1;
+                        M2C_FIELD((void *) arg0, s32 *, 0x374) = M2C_FIELD((void *) arg0, s32 *, 0x374) - 1;
                     }
                 }
             }
