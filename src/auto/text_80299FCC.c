@@ -7,12 +7,9 @@ struct SeqCommandParser {
 };
 #pragma cplusplus reset
 static inline f32 SoundFadeOffset(void *snd) {
- s32 cur, max;
  if (M2C_FIELD(snd, f32 *, 0x84) == 0.0f) return 0.0f;
- cur = M2C_FIELD(snd, s32 *, 0x88);
- max = M2C_FIELD(snd, s32 *, 0x8C);
- if (cur >= max) return 0.0f;
- return M2C_FIELD(snd, f32 *, 0x84) * (f32)(max - cur) / (f32)max;
+ if (M2C_FIELD(snd, s32 *, 0x88) >= M2C_FIELD(snd, s32 *, 0x8C)) return 0.0f;
+ return M2C_FIELD(snd, f32 *, 0x84) * (f32)(M2C_FIELD(snd, s32 *, 0x8C) - M2C_FIELD(snd, s32 *, 0x88)) / (f32)M2C_FIELD(snd, s32 *, 0x8C);
 }
 extern s8 lbl_80570188;
 static inline u32 ReadSeq24(u8 **p) {
@@ -887,16 +884,9 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
             return;
         }
     }
-    sum = lbl_80575040 + (f32)(M2C_FIELD(arg0, s32 *, 0xA8) - M2C_FIELD(arg0, s32 *, 0xAC));
-    if (lbl_80575040 == M2C_FIELD(arg0, f32 *, 0x84)) {
-    } else {
-        cur = M2C_FIELD(arg0, s32 *, 0x88);
-        max = M2C_FIELD(arg0, s32 *, 0x8C);
-        if (cur >= max) {
-        } else {
-            sum += M2C_FIELD(arg0, f32 *, 0x84) * (f32)(max - cur) / (f32)max;
-        }
-    }
+    sum = lbl_80575040;
+    sum += (f32)(M2C_FIELD(arg0, s32 *, 0xA8) - M2C_FIELD(arg0, s32 *, 0xAC));
+    sum += SoundFadeOffset(arg0);
     sum += M2C_FIELD(arg0, f32 *, 0x80);
     if (M2C_FIELD(arg0, u8 *, 0x34) == 0) {
         sum += pitch;
