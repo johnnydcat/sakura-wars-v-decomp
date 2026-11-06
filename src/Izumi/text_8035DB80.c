@@ -4189,6 +4189,8 @@ s32 fn_80362CB8(void *arg0, void *arg1) {
 
 #pragma push
 #pragma dont_inline on
+#pragma push
+#pragma scheduling off
 s32 fn_80362D40(s32 arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     void *v = (void *)arg1;
@@ -4207,6 +4209,7 @@ s32 fn_80362D40(s32 arg0, s32 arg1) {
     }
     return 1;
 }
+#pragma pop
 #pragma pop
 
 #pragma push
