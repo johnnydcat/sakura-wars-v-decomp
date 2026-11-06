@@ -4930,11 +4930,11 @@ void fn_802EBAB8(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u1
 
 s32 fn_802EBB14(u8 *address,u8 *key) {
 void *fn_802D5BC0(s32);void fn_802E96E8(void*);
-BteCommandHeader *p=fn_802D5BC0(2);s32 i;
+BteCommandHeader *p=fn_802D5BC0(2);s32 i;u8 *out;
 if(!p)return 0;
-p->len=0x19;p->offset=0;p->data[0]=0xB;p->data[1]=4;p->data[2]=0x16;
-for(i=0;i<6;i++)p->data[3+i]=address[5-i];
-for(i=0;i<16;i++)p->data[9+i]=key[15-i];
+p->len=0x19;p->offset=0;out=p->data;*out++=0xB;*out++=4;*out++=0x16;
+for(i=0;i<6;i++)*out++=address[5-i];
+for(i=0;i<16;i++)*out++=key[15-i];
 fn_802E96E8(p);return 1;
 }
 
@@ -5794,7 +5794,7 @@ u8 fn_802EE9E0(void *arg0, u16 arg1, u8 *arg2) {
 void *memcpy(void *, const void *, unsigned long);
 extern u8 lbl_804DBB98[];
 s32 fn_8021864C(void *, void *, s32);
-s32 offset; s32 i; u8 *p; u8 *q;
+s32 offset; s32 i; u8 *q; u8 *p;
 p=lbl_804DBB98;
 if (!p[0x400]) return 1;
 for(i=0;i<16;i++,p+=0x34) { if(fn_8021864C(arg0,p+1,6)==0) break; }
@@ -5803,7 +5803,8 @@ if(i==16) return 3;
 offset=i*0x34;
 if(!lbl_804DBB98[offset]) {
 lbl_804DBB98[offset]=1;
-memcpy(lbl_804DBB98+offset+1,arg0,6);
+q=lbl_804DBB98+offset;
+memcpy(q+1,arg0,6);
 q=lbl_804DBB98+offset; q[10]=0; q[12]=0;
 }
 *(s16 *)(lbl_804DBB98+offset+8)=arg1;
@@ -6320,16 +6321,13 @@ void fn_802F2FE8(u8 *arg0,BtePacket *arg1) {
  BtePacket *packet=arg1;
  u8 *header;
  u8 *out;
- u8 *limits=lbl_804D89B0;
- u8 *message=lbl_8041E590;
- u8 *state=lbl_804DBFA0;
  if(arg1 && *(u16*)(arg0+0x78)) {
  ((M2C_UNK(*)(void*))fn_802D60E0)(arg0+0x70);
  packet=fn_802D6360(arg0+0x70);
  }else if(!arg1) packet=fn_802D6360(arg0+0x70);
  while(packet) {
  if(packet->offset<9U) {
- if(state[0]>=1U) fn_802D87A0((void*)0x80000,message,packet->offset);
+ if(lbl_804DBFA0[0]>=1U) fn_802D87A0((void*)0x80000,lbl_8041E590,packet->offset);
  fn_802D5CB0((s32)packet);
  packet=fn_802D6360(arg0+0x70);
  } else {
@@ -6339,12 +6337,14 @@ void fn_802F2FE8(u8 *arg0,BtePacket *arg1) {
  packet->length+=4;
  header[8]=(*(u16*)(*(u8**)(arg0+0x10)+0x28))|0x2000;
  header[9]=((*(u16*)(*(u8**)(arg0+0x10)+0x28))|0x2000)>>8;
- if(packet->length>*(u16*)(limits+0x7C)) {
- *out++=*(u16*)(limits+0x7C);
- *out++=*(u16*)(limits+0x7C)>>8;
+ if(packet->length>*(u16*)(lbl_804D89B0+0x7C)) {
+ out[0]=*(u16*)(lbl_804D89B0+0x7C);
+ out[1]=*(u16*)(lbl_804D89B0+0x7C)>>8;
+ out+=2;
  }else{
- *out++=packet->length;
- *out++=packet->length>>8;
+ out[0]=packet->length;
+ out[1]=packet->length>>8;
+ out+=2;
  }
  out[0]=packet->length-4;
  out[1]=(packet->length-4)>>8;
@@ -7844,7 +7844,7 @@ void fn_802F8C30(void) {
 }
 
 void fn_802F8CAC(void *arg0, u16 arg1, s32 arg2, u8 arg3) {
-    void fn_802F1544(void *, s32, u16, s32, s32);
+
     u8 *fn_802FCF40(void *, s32);
     M2C_UNK fn_802F9564(M2C_UNK, M2C_UNK, s16 *);
     extern u8 lbl_804DC788[];
@@ -8384,8 +8384,8 @@ case 13: fn_802FD418(arg0);break;
 case 14: fn_802D5CB0((s32)arg2);goto invalid;
 case 1:
 fn_802FD26C(arg0);
-p=M2C_FIELD(arg0,void**,0x6c);
 M2C_FIELD(arg0,u8*,0x68)=4;
+p=M2C_FIELD(arg0,void**,0x6c);
 fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(p,u16*,0x6a),0);
 break;
 case 2:
@@ -8400,8 +8400,8 @@ fn_802FB924(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));
 break;
 case 4: fn_802D5CB0((s32)arg2);break;
 case 5:
-p=M2C_FIELD(arg0,void**,0x6c);
 M2C_FIELD(arg0,u8*,0x68)=0;
+p=M2C_FIELD(arg0,void**,0x6c);
 fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(p,u16*,0x6a),1);
 break;
 default:
@@ -8863,12 +8863,13 @@ u8 fn_802FCEBC(u16,u8 *,u8);
 M2C_UNK fn_802FD638(void *,s32);
 BtePacket *p=arg2;
 u8 *header,*out,*tail;
-u8 flag;
 u8 credit;
 u16 len;
-flag=1;
-if(!M2C_FIELD(arg0,u8 *,0x6D))flag=0;
-flag=(flag<<1)&0xFE;
+u8 flag;
+s32 direction;
+direction=1;
+if(!M2C_FIELD(arg0,u8 *,0x6D))direction=0;
+flag=(direction<<1)&0xFE;
 p->offset-=3;
 if(p->length>127)p->offset-=1;
 credit=arg1?(u8)p->layer:0;
