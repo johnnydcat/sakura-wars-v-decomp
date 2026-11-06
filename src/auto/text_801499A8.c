@@ -4,6 +4,14 @@ extern void *lbl_8056FFC8;
 extern const f32 lbl_80572F10, lbl_80572F14, lbl_80572F18;
 
 #pragma cplusplus on
+extern "C" void fn_8014AEB8(void*,s32);
+extern "C" s32 fn_8014B0F8(void*,u32);
+extern "C" M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
+extern "C" void fn_80165224(void*);
+extern "C" u32 fn_801CC49C(void**,s32*);
+extern "C" void fn_80164F2C(void*,void*,s32);
+extern "C" void fn_801685E8(void*,void*,s32);
+extern "C" void fn_80165234(void*,void*);
 struct Actor801499A8 {
  u8 pad[0x10];
  virtual void v0();
