@@ -2734,19 +2734,22 @@ connected = M2C_FIELD(p, s32 *, 0x8dc);
 OSRestoreInterrupts(level);
 if (ret == -1) goto done;
 if (connected == 0 || fn_802CC9D0() == 0) { ret = -2; goto done; }
-buf[0] = 0xaa; buf[1] = 0xaa; buf[2] = 0xaa; buf[3] = 0x55;
-buf[4] = arg1; buf[5] = arg1; buf[6] = arg1;
+buf[2] = 0xaa; buf[1] = 0xaa; buf[0] = 0xaa; buf[3] = 0x55;
+buf[6] = arg1; buf[5] = arg1; buf[4] = arg1;
 level = OSDisableInterrupts();
 switch (arg1) {
 case 0xaa:
 n = WudQueueCount802C(p);
-if ((u32)(n + 4) > (u32)(M2C_FIELD(p, s32 *, 0x168) - 1)) { ret = -2; break; }
+if ((u32)(n + 4) <= (u32)(M2C_FIELD(p, s32 *, 0x168) - 1)) {
 fn_802CC7E0(chan, (s32)buf, 7, 0xf1, 0);
 fn_802CC7E0(chan, (s32)buf, 1, 0xf1, 0);
 fn_802CC7E0(chan, (s32)buf, 1, 0xf1, 0);
 fn_802CC7E0(chan, (s32)buf, 1, 0xf1, cb);
 OSRestoreInterrupts(level);
 return 0;
+}
+ret = -2;
+break;
 case 0x55:
 ret = fn_802CC7E0(chan, (s32)buf, 7, 0xf1, cb);
 if (ret == 0) { OSRestoreInterrupts(level); return 0; }
