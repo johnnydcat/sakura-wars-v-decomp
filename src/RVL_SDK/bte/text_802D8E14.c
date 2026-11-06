@@ -7849,13 +7849,15 @@ u8 fn_802EC248(void *arg0) {
  fn_802E96E8(p);
  return 1;
 }
-#pragma dont_inline off
+#pragma push
+#pragma optimization_level 3
 u8 fn_802EC2E8(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2);
  if(!p)return 0;
- BteSetHdr802E(p,5,0);
+ p->len=5;
+ p->offset=0;
  p->data[0]=27;
  p->data[1]=4;
  p->data[2]=2;
@@ -7864,6 +7866,7 @@ u8 fn_802EC2E8(u16 arg0) {
  fn_802E96E8(p);
  return 1;
 }
+#pragma pop
 u8 fn_802EC364(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
@@ -7880,15 +7883,18 @@ u8 fn_802EC364(u16 arg0) {
  return 1;
 }
 #pragma dont_inline reset
-#pragma scheduling 7400
 s32 fn_802EC3E0(u32 a) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
- u16 len=5, off=0;
- u8 *p=fn_802D5BC0(2);
+ BteCommandPacket *p=fn_802D5BC0(2);
  if(!p)return 0;
- *(u16*)(p+2)=len;*(u16*)(p+4)=off;
- p[8]=0x1F;p[9]=4;p[10]=2;p[11]=a;p[12]=a>>8;
+ p->length=5;
+ p->offset=0;
+ p->opcodeLow=0x1F;
+ p->opcodeHigh=4;
+ p->parameterLength=2;
+ p->parameters[0]=a;
+ p->parameters[1]=a>>8;
  fn_802E96E8(p);return 1;
 }
 
