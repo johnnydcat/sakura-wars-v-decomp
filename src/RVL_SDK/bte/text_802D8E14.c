@@ -1951,9 +1951,11 @@ callback(result);
 
 #pragma global_optimizer on
 void fn_802E0630(u8 *arg0) {
+#pragma push
+#pragma global_optimizer off
 M2C_UNK fn_802D8E00(void *);
 void *memcpy(void *,const void *,u32);
-BtmEvent0630 event;
+u8 event[9];
 u8 *base=lbl_804D8ED8;
 void (*callback)(void *)=M2C_FIELD(base,void (**)(void *),0x5FC);
 u8 *p=base+0x34;
@@ -1962,18 +1964,19 @@ u32 i;
 ((void (*)(void *))fn_802D8E00)(base+0x5C8);
 M2C_FIELD(base,void (**)(void *),0x5FC)=0;
 if(callback) {
-event.reason=arg0[0];
-if(event.reason==0) {
-event.status=0;
+event[1]=arg0[0];
+if(event[1]==0) {
+event[0]=0;
 handle=arg0[1]+(arg0[2]<<8);
-event.mode=arg0[3];
-if(base[0x27C0]>=4) fn_802D87C0((void *)0xD0003,lbl_8041B9BC,event.mode,event.reason);
+event[2]=arg0[3];
+if(base[0x27C0]>=4) fn_802D87C0((void *)0xD0003,lbl_8041B9BC,event[2],event[1]);
 for(i=0;i<4;i++,p+=0x11C) {
-if(p[0x119] && handle==*(u16 *)p) {memcpy(event.address,p+8,6);break;}
+if(p[0x119] && handle==*(u16 *)p) {memcpy(event+3,p+8,6);break;}
 }
-} else event.status=10;
-callback(&event);
+} else event[0]=10;
+callback(event);
 }
+#pragma pop
 }
 s32 fn_802E0748(void *arg0) {
     u8 fn_802EB944(s32, s8);
@@ -5720,7 +5723,7 @@ void fn_802F8C30(void) {
     void fn_802F8D38(u16, s16);
     void fn_802F8E3C();
     void fn_802F8F44(u32, s16 *);
-    void fn_802F9050(void);
+    void fn_802F9050(u32,s32);
     void fn_802F904C(void);
     void fn_802F9174(void);
     void fn_802F9414(void);
@@ -6404,6 +6407,37 @@ p[23]=arg3|1;
 M2C_FIELD(p,u16 *,2)=4;
 fn_802FBB48((void*)arg0,0,p);
 }
+}
+
+s32 fn_802FC0A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+ void *fn_802D5BC0(s32);
+ void fn_802FBB48(void*,s32,void*);
+ u8 *p,*addr;
+ void *buffer;
+ buffer=fn_802D5BC0(2);
+ if(buffer) {
+  M2C_FIELD(buffer,u16 *,4)=12;
+  p=(u8*)buffer+0x15;
+  M2C_FIELD(buffer,u8 *,0x14)=(arg2?2:0)|0x91;
+  if(arg3==0) {
+   p[0]=3;
+   p[1]=((arg1<<2)&0x3FC)|3;
+   M2C_FIELD(buffer,u16 *,2)=3;
+  } else {
+   addr=(u8*)arg3;
+   p[0]=0x11;
+   p[1]=((arg1<<2)&0x3FC)|3;
+   p[2]=addr[0];
+   p[3]=addr[1]|(addr[2]<<2)|(addr[3]<<3)|(addr[4]<<4);
+   p[4]=addr[5];
+   p[5]=addr[7];
+   p[6]=addr[8];
+   p[7]=arg4;
+   p[8]=arg4>>8;
+   M2C_FIELD(buffer,u16 *,2)=0xA;
+  }
+  fn_802FBB48(arg0,0,buffer);
+ }
 }
 
 #pragma push
