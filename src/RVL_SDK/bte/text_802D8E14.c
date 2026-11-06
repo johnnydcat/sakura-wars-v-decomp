@@ -3705,18 +3705,14 @@ void fn_802EA544(void) {
 }
 
 #pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
 void fn_802EAE3C(u32 arg0, s32 arg1) {
  M2C_UNK fn_802D5CB0(s32);
  M2C_UNK fn_802D60E0();
- u8 *p=lbl_804DB6A0+0xAC;
- u8 i;
- for(i=0;i<8;i++,p+=0x60) {
- if(p[0] && *(u16*)(p+6)==arg0) goto found;
- }
- p=0;
- found:
+ u8 *p=BteFindChannel802EAE3C(arg0);
  if(!p) {fn_802D5CB0(arg1);return;}
  if(p[0]==4) {
  fn_802D60E0(p+0x14);
