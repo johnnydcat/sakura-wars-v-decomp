@@ -7189,12 +7189,13 @@ u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-const u8 *input = arg0;
-status=input[0];
+u32 credits;
+status=arg0[0];
 packet=0;
 data=0;
-M2C_FIELD(lbl_804D89B0,u16*,0x80)=input[1];
-opcode=input[2]+(input[3]<<8);
+credits=arg0[1];
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=credits;
+opcode=arg0[2]+(arg0[3]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
@@ -12977,7 +12978,7 @@ void fn_802F9AA0(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 }
 #pragma push
 #pragma scheduling on
-#pragma global_optimizer on
+#pragma global_optimizer off
 M2C_UNK fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], lbl_8041F364[], lbl_8041F238[];
     void fn_802FB9D4(void *, s32, s32);
