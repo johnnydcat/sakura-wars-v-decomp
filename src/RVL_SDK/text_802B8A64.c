@@ -5074,7 +5074,7 @@ void fn_802C7420(s32 chan, s32 result) {
 
 #pragma push
 #pragma dont_inline off
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_802C7580(s32 arg0,s32 arg1) {
 f64 fn_80223C80(f64);f64 fn_80224500(f64);
 void fn_802CC980(s32,...);
@@ -5181,7 +5181,7 @@ fn_802CC980((s32)msg+0x218,M2C_FIELD(state,s16*,0x87a),M2C_FIELD(state,s16*,0x87
 fn_802CC980((s32)msg+0x240,state[0x881],state[0x880]);
 }
 }
-#pragma opt_propagation reset
+#pragma opt_common_subs reset
 #pragma pop
 
 #pragma push
@@ -7077,21 +7077,21 @@ extern s32 lbl_8056F638;
         M2C_FIELD(temp_r29_5,u8*,0x59) = 1;
         switch ((s32)temp_r0_2) {
         case 0: case 2: case 4: case 5:
-            if (state[0x6E9] == 0) {
+            if (lbl_804AA480[0x6E9] == 0) {
                 fn_802D16C0(temp_r29_5);
                 fn_802D0F90(temp_r29_5+0x40);
                 var_r0_4=0x11;
                 break;
             }
             M2C_FIELD(temp_r29_5,u8*,0x5B)=4;
-            var_r0_4=0xF;
-            break;
+            goto state15;
+
         case 1: case 3:
             fn_802D1310(temp_r29_5);
-            fn_802D0F90(*M2C_FIELD(state,u8***,0x18)+0x40);
+            fn_802D0F90(*M2C_FIELD(lbl_804AA480,u8***,0x18)+0x40);
             var_r0_4=0x11;
             break;
-        default: var_r0_4=0xF; break;
+        default: state15: var_r0_4=0xF; break;
         }
         state[0xC] = var_r0_4;
         return;
@@ -7284,8 +7284,8 @@ extern s32 lbl_8056F638;
                 var_r26_2 = 0xE;
             }
         }
-        temp_r0_3 = M2C_FIELD(state,s16*,0x74A) - 1;
-        M2C_FIELD(state,s16*,0x74A) = temp_r0_3;
+        temp_r0_3 = M2C_FIELD(lbl_804AA480,s16*,0x74A) - 1;
+        M2C_FIELD(lbl_804AA480,s16*,0x74A) = temp_r0_3;
         if (temp_r0_3 < 0) {
             var_r26_2 = 1;
         }
@@ -7297,14 +7297,12 @@ extern s32 lbl_8056F638;
             fn_802D33E0((s32)(str + 0x454), temp_r25_6);
             lbl_805703C4 = 1;
             fn_80347E10(temp_r25_6, lbl_804AB280, 2, &fn_802CD290, lbl_804AB30C);
-            return;
         }
         return;
     case 0x65:                                      
         if ((u8) lbl_805703C4 == 0) {
             lbl_805703C4 = 1;
             fn_803473A0(lbl_804AB280, 0x4AF18, 0, &fn_802CD310, lbl_804AB30C);
-            return;
         }
         break;
     case 0x66:                                      
