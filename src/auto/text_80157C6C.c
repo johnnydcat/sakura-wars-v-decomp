@@ -1774,24 +1774,27 @@ s32 fn_8015B594(const void *arg0) {
 }
 #pragma auto_inline reset
 
-#pragma always_inline on
-static inline BOOL isBusy8015(void) {
-    BOOL busy = FALSE;
-    if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
-        busy = TRUE;
-    }
-    return busy;
-}
+/* fn_8015B674 is built with dont_inline on (its callees stay calls), so these are macros. */
+#define IS_BUSY_8015(busy)                                                                       \
+    do {                                                                                         \
+        (busy) = FALSE;                                                                          \
+        if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) { \
+            (busy) = TRUE;                                                                       \
+        }                                                                                        \
+    } while (0)
 
-static inline void clearFlag10IfFree(void *arg0) {
-    if (!isBusy8015()) {
-        if (fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)) == 0 ||
-            (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), u32 *, 0x54) & 0x100000)) {
-            M2C_FIELD(arg0, u32 *, 4) &= ~0x10;
-        }
-    }
-}
-#pragma always_inline reset
+#define CLEAR_FLAG10_IF_FREE(obj)                                                                          \
+    do {                                                                                                   \
+        BOOL busy_;                                                                                        \
+        IS_BUSY_8015(busy_);                                                                               \
+        if (!busy_) {                                                                                      \
+            if (fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == 0 ||                     \
+                (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)), u32 *, 0x54) & \
+                 0x100000)) {                                                                              \
+                M2C_FIELD(obj, u32 *, 4) &= ~0x10;                                                         \
+            }                                                                                              \
+        }                                                                                                  \
+    } while (0)
 
 void fn_8015B60C(void *arg0) {
     void *temp_r4;
