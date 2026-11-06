@@ -14,7 +14,7 @@ extern u8 lbl_804D8AC8[];
 void fn_802DB4AC(void);
 typedef struct BteLink386C { u8 pad[0x36]; u16 available, pending; u8 pad3a[6]; u8 congested; } BteLink386C;
 static u8 lbl_8041F088[28] = "rfc_find_lcid_mcb LCID:0x%x";
-static u8 lbl_8041F0A4[56] = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
+static u8 lbl_8041F0A4[56] __attribute__((aligned(4))) = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
 static u8 lbl_8041F0DC[28] = "RFCOMM_ConnectCnf LCID:0x%x";
 static u8 lbl_8041F0F8[208] =
 "RFCOMM_ConfigInd LCID:0x%x\0\0"
@@ -5189,22 +5189,23 @@ void fn_802F73BC(u32 arg0) {
 }
 
 void fn_802F7608(void *arg0, s32 arg1, u16 arg2, u8 arg3, u8 arg4) {
-    void *fn_802F88B0(s32, u32);
+    void *fn_802F88B0();
     void fn_802FB374(void *, s32);
     extern u8 lbl_8041ECD0[];
     extern u8 lbl_804DC788[];
+    u8 *a = arg0;
     u8 *p;
 
-    p = fn_802F88B0((s32)arg0, arg1);
+    p = fn_802F88B0(arg0, arg1);
     if (lbl_804DC788[0x414] >= 4U) {
         ((void (*)(void *, const void *, s32, u32, u32, u32))fn_802D8800)((void *)0x90003, lbl_8041ECD0, arg1, arg2, arg3, arg4);
     }
     if (p != NULL) {
-        if (M2C_FIELD(arg0, u8 *, 0x72) == 0) {
+        if (a[0x72] == 0) {
             if (arg3 == 0xE0) {
-                M2C_FIELD(arg0, u8 *, 0x72) = 2;
+                a[0x72] = 2;
             } else {
-                M2C_FIELD(arg0, u8 *, 0x72) = 1;
+                a[0x72] = 1;
             }
         }
         if (M2C_FIELD(p, u16 *, 0x12) < arg2) {
@@ -5212,7 +5213,7 @@ void fn_802F7608(void *arg0, s32 arg1, u16 arg2, u8 arg3, u8 arg4) {
         }
         M2C_FIELD(p, u16 *, 0x12) = arg2;
         M2C_FIELD(p, u16 *, 0x14) = arg2;
-        if (M2C_FIELD(arg0, u8 *, 0x72) == 2) {
+        if (a[0x72] == 2) {
             M2C_FIELD(p, u16 *, 0x98) = arg4;
             if (arg4 == 0) {
                 p[0x24] = 1;
@@ -6345,7 +6346,7 @@ void *fn_802FDAFC(void *arg0, u16 arg1, void *arg2) {
 #pragma global_optimizer on
 void *fn_802FDBC8(void *arg0, void *arg1, void *arg2) {
 u8 fn_80302C24(void *, void *);
-u8 *node;
+void *node;
 void *record;
 u16 type;
 if (arg2 == NULL) record = M2C_FIELD(arg0, void **, 8);
