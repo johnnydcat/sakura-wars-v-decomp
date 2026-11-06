@@ -1008,9 +1008,10 @@ void fn_802D9E6C(u8 *arg0) {
     u8 *node;
     s16 *p;
     s32 notFound = 1;
+    u8 *cb = lbl_804D8AF8;
 
-    while ((M2C_FIELD(lbl_804D8AF8, s32 *, 4) = fn_802E3754(M2C_FIELD(lbl_804D8AF8, s32 *, 4))) != 0) {
-        node = M2C_FIELD(lbl_804D8AF8, u8 **, 4);
+    while ((M2C_FIELD(cb, s32 *, 4) = fn_802E3754(M2C_FIELD(cb, s32 *, 4))) != 0) {
+        node = M2C_FIELD(cb, u8 **, 4);
         if (node[0x10] != 0) {
             fn_802D8E14(event, node + 2);
             event[6] = 0;
@@ -1019,16 +1020,19 @@ void fn_802D9E6C(u8 *arg0) {
         } else {
             u8 *base;
             if (M2C_FIELD(lbl_804D8ED8, u16 *, 0x64C) < 30000) {
-                fn_802D92DC((s32)(lbl_804D8AF8 + 0x58), 0x205, M2C_FIELD(lbl_804D8ED8, u16 *, 0x64C) + 100);
+                fn_802D92DC((s32)(cb + 0x58), 0x205, M2C_FIELD(lbl_804D8ED8, u16 *, 0x64C) + 100);
             }
-            if (((u8 (*)(void *, s32))fn_802E347C)((base = lbl_804D8AF8, M2C_FIELD(base, u8 **, 4) + 2), (s32)fn_802DA994) != 1) {
+            base = lbl_804D8AF8;
+            if (((u8 (*)(void *, s32))fn_802E347C)(M2C_FIELD(base, u8 **, 4) + 2, (s32)fn_802DA994) != 1) {
                 u8 *addr;
                 fn_802D92FC((s32)(base + 0x58));
                 addr = M2C_FIELD(base, u8 **, 4) + 2;
                 p = fn_802D5A20(0x110);
                 if (p != NULL) {
                     fn_802D8E14((u8 *)p + 8, addr);
-                    fn_802D92C0((((u8 *)p)[0xE] = 0, p[0] = 0x204, (s32)p));
+                    ((u8 *)p)[0xE] = 0;
+                    p[0] = 0x204;
+                    fn_802D92C0((s32)p);
                 }
             }
             notFound = 0;
@@ -5431,13 +5435,13 @@ u32 fn_802E4CC8(u32 arg0, BteLocalInfo2138 *arg1, BteLocalInfo2138 *arg2, BteLoc
  u8 *base;
  BteLocalInfo2138 *p;
  s32 i;
-u16 b,a;
+u32 a,b,c,d;
  BteLocalInfo2138 *current=0;
  if(arg2 && (((u8*)arg2)[8]&16)) {
  a=arg2->values[0];b=arg2->values[1];
 arg3->values[0]=a;arg3->values[1]=b;
-a=arg2->values[2];b=arg2->values[3];
-arg3->values[2]=a;arg3->values[3]=b;
+c=arg2->values[2];d=arg2->values[3];
+arg3->values[2]=c;arg3->values[3]=d;
 arg3->values[4]=arg2->values[4];
  { u32 flags=((u8*)arg3)[8] & ~16U; ((u8*)arg3)[8]=flags; return flags; }
  }
@@ -5452,8 +5456,8 @@ arg3->values[4]=arg2->values[4];
  if(!current) {
  if(arg2) {a=arg2->values[0];b=arg2->values[1];
 arg3->values[0]=a;arg3->values[1]=b;
-a=arg2->values[2];b=arg2->values[3];
-arg3->values[2]=a;arg3->values[3]=b;
+c=arg2->values[2];d=arg2->values[3];
+arg3->values[2]=c;arg3->values[3]=d;
 arg3->values[4]=arg2->values[4];}
  else return 0;
  }else if(arg0==0x80 && !fn_802E4AAC(arg2,current,arg3)) return 0;
@@ -7231,6 +7235,8 @@ fn_802E96E8(0);
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
+static inline void bte_SendStatus(u16 opcode, u8 status) { fn_802E9BBC(opcode, &status, 1); }
+
 void fn_802EA154(void) {
  void *fn_802D6360(void*);
  void fn_802D8D90(void*,s16,s32);
@@ -14526,10 +14532,10 @@ void fn_802FD418(void *arg0) {
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16 *);
  extern u8 lbl_804DC788[],lbl_8041F880[];
  u8 *str=lbl_8041F880;
- u8 *link;
+ u32 link;
  u8 *p=arg0;
  u16 i;
- link=M2C_FIELD(p,u8 **,0x6C);
+ link=M2C_FIELD(p,u32 *,0x6C);
  if(lbl_804DC788[0x414]>=5U)fn_802D8780((void*)0x90004,str+0x68);
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void*)0x90003,str+0x54);
  fn_802D8E00(p+0x70);
@@ -14538,15 +14544,15 @@ void fn_802FD418(void *arg0) {
  M2C_FIELD(link+p[0xD],u8 *,0x24)=0;
  p[0xD]=0;
  for(i=0;i<0x3D;i++) {
- if(M2C_FIELD(link+i,u8 *,0x24)) { link[0x74]=0; goto done; }
+ if(M2C_FIELD(link+i,u8 *,0x24)) { M2C_FIELD((void *)link,u8 *,0x74)=0; goto done; }
  }
- if(link[0x74]) {
- link[0x74]=0;
+ if(M2C_FIELD((void *)link,u8 *,0x74)) {
+ M2C_FIELD((void *)link,u8 *,0x74)=0;
  fn_802F9564((M2C_UNK)link,8,0);
  } else {
  if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void*)0x90003,str+0x10,2);
- M2C_FIELD(link,void **,0x10)=link;
- fn_802D8D90(link,11,2);
+ M2C_FIELD((void *)link,void **,0x10)=(void *)link;
+ fn_802D8D90((void *)link,11,2);
  }
  }
 done:
