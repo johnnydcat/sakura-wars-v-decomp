@@ -5074,14 +5074,13 @@ void fn_802C7420(s32 chan, s32 result) {
 
 #pragma push
 #pragma dont_inline off
-#pragma cplusplus on
-extern "C" f64 fn_80223C80(f64);
-extern "C" f64 fn_80224500(f64);
-extern "C" void fn_802CC980(s32,...);
-extern "C" void fn_802C7580(s32 arg0,s32 arg1) {
+void fn_802C7580(s32 arg0,s32 arg1) {
+f64 fn_80223C80(f64);f64 fn_80224500(f64);
+void fn_802CC980(s32,...);
 extern const u32 lbl_805752D0,lbl_805752D4,lbl_805752D8,lbl_805752DC;
 extern const f32 lbl_805752E0,lbl_805752E4,lbl_805752E8,lbl_805752EC,lbl_805752F8,lbl_805752FC,lbl_80575308,lbl_8057530C,lbl_80575310;
 extern const f64 lbl_805752F0,lbl_80575300;
+WpadIRCalibrationPoint points[4];
 f32 x[4],y[4],angles[4],nominal[4];
 s16 dx[4],dy[4];
 u8 *msg=(u8*)lbl_804178C0;
@@ -5090,7 +5089,7 @@ s32 channelOffset=arg0*4;
 u8 *state,*data,*block;u8 i,k;
 s32 start,j,sum;
 f32 offY,offX,angleY,angleX,base;
-state=*(u8**)((u8*)lbl_804A6CD0+channelOffset);
+state=*(void**)((u8*)lbl_804A6CD0+channelOffset);
 *(u32*)dx=lbl_805752D0;*(u32*)dy=lbl_805752D8;
 data=M2C_FIELD(state,u8**,0x974);
 M2C_FIELD(state,s16*,0x854)=dx[0];M2C_FIELD(state,s16*,0x856)=dy[0];M2C_FIELD(state,u16*,0x858)=state[0x8CA];state[0x85a]=0;
@@ -5111,20 +5110,24 @@ for(i=0;i<2;i++){
 start=(u8)i*11;sum=0;for(j=start;j<start+10;j++)sum+=data[j];block=data+start;
 if((u8)(sum+0x55)==block[10]){
 fn_802CC980((s32)msg+0xAC);
-{
-WpadIRCalibrationPoint points[4]={
-{(s16)block[0]|((block[2]<<4)&0x300),0x2FF-(s16)((s16)block[1]|((block[2]<<2)&0x300)),state[0x8CA],0},
-{(s16)block[3]|((block[2]<<8)&0x300),0x2FF-(s16)((s16)block[4]|((block[2]<<6)&0x300)),state[0x8CA],1},
-{(s16)block[5]|((block[7]<<4)&0x300),0x2FF-(s16)((s16)block[6]|((block[7]<<2)&0x300)),state[0x8CA],2},
-{(s16)block[8]|((block[7]<<8)&0x300),0x2FF-(s16)((s16)block[9]|((block[7]<<6)&0x300)),state[0x8CA],3},
-};
+points[0].x=WpadDecodeIR7580(block[0],(block[2]<<4)&0x300);
+points[0].y=0x2FF-(s16)(WpadDecodeIR7580(block[1],(block[2]<<2)&0x300));
+points[0].size=state[0x8CA];points[0].index=0;
+points[1].x=WpadDecodeIR7580(block[3],(block[2]<<8)&0x300);
+points[1].y=0x2FF-(s16)(WpadDecodeIR7580(block[4],(block[2]<<6)&0x300));
+points[1].size=state[0x8CA];points[1].index=1;
+points[2].x=WpadDecodeIR7580(block[5],(block[7]<<4)&0x300);
+points[2].y=0x2FF-(s16)(WpadDecodeIR7580(block[6],(block[7]<<2)&0x300));
+points[2].size=state[0x8CA];points[2].index=2;
+points[3].x=WpadDecodeIR7580(block[8],(block[7]<<8)&0x300);
+points[3].y=0x2FF-(s16)(WpadDecodeIR7580(block[9],(block[7]<<6)&0x300));
+points[3].size=state[0x8CA];points[3].index=3;
 {WpadIRCalibrationPoint *p=points;for(j=0;j<4;j++,p++){
 if(p->x<512 && p->y<384){M2C_FIELD(state,s16*,0x854)=p->x;M2C_FIELD(state,s16*,0x856)=p->y;M2C_FIELD(state,u16*,0x858)=p->size;state[0x85a]=p->index;}
 if(p->x>512 && p->y<384){M2C_FIELD(state,s16*,0x85c)=p->x;M2C_FIELD(state,s16*,0x85e)=p->y;M2C_FIELD(state,u16*,0x860)=p->size;state[0x862]=p->index;}
 if(p->x>512 && p->y>384){M2C_FIELD(state,s16*,0x864)=p->x;M2C_FIELD(state,s16*,0x866)=p->y;M2C_FIELD(state,u16*,0x868)=p->size;state[0x86a]=p->index;}
 if(p->x<512 && p->y>384){M2C_FIELD(state,s16*,0x86c)=p->x;M2C_FIELD(state,s16*,0x86e)=p->y;M2C_FIELD(state,u16*,0x870)=p->size;state[0x872]=p->index;}
 }}
-}
 break;
 }else fn_802CC980((s32)msg+0xC0);
 }
@@ -5177,7 +5180,6 @@ fn_802CC980((s32)msg+0x218,M2C_FIELD(state,s16*,0x87a),M2C_FIELD(state,s16*,0x87
 fn_802CC980((s32)msg+0x240,state[0x881],state[0x880]);
 }
 }
-#pragma cplusplus reset
 #pragma pop
 
 #pragma push
@@ -6605,7 +6607,7 @@ s32 fn_802CCB00(void) {
  u8 *dev;
  u8 state;
  u8 *loopbase;
- u32 offset;
+ s32 offset;
  s32 i;
  s32 level;
  level=OSDisableInterrupts();
@@ -6622,7 +6624,7 @@ s32 fn_802CCB00(void) {
  loopbase=lbl_804AA480;
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
- if((u32)i<=9) dev=(u8*)((u32)loopbase+offset+0xE4);
+ if((u32)i<=9) dev=(u8*)((u32)(loopbase+offset)+0xE4);
  else dev=(u8*)((u32)loopbase+(i-10)*0x60+0x4A4);
  OSRestoreInterrupts(level);
  if(dev[0x59]==9) {
@@ -6964,6 +6966,7 @@ extern s32 lbl_8056F638;
     u8 *state=lbl_804AA480;
     u8 *temp_r29_5;
     u8 *temp_r29_6;
+    u8 *temp_r29_7;
     u8 *temp_r3;
     u8 *var_r25;
 
@@ -7143,7 +7146,7 @@ extern s32 lbl_8056F638;
         temp_r27 = OSDisableInterrupts();
         if ((s32) temp_r29_5[0x6E9] == 0) {
             var_r25 = 0;
-            for (var_r26=0;var_r26<10;var_r26++) {
+            for (var_r26=0;var_r26!=10;++var_r26) {
                 if (!(temp_r29_5+var_r26*0x60)[0x13D]) {
                     fn_802D33E0((s32)(str+0x2CC),var_r26);
                     var_r25=temp_r29_5+(var_r26*0x60+0xE4);
@@ -7186,12 +7189,12 @@ extern s32 lbl_8056F638;
         } else if (((s32) lbl_8056F638 != 0) && (fn_8021864C(lbl_804AACD8, str + 0x27C, 0x10) == 0)) {
             var_r0_8 = 0x16;
         } else {
-            temp_r29_5 = fn_802D1110(lbl_804AACD8 + 0x40);
+            temp_r29_7 = fn_802D1110(lbl_804AACD8 + 0x40);
             fn_802D33E0((s32)(str + 0x360));
-            fn_802D33E0((s32)(str + 0x378), M2C_FIELD(temp_r29_5,u8*,0x40), M2C_FIELD(temp_r29_5,u8*,0x41), M2C_FIELD(temp_r29_5,u8*,0x42), M2C_FIELD(temp_r29_5,u8*,0x43), M2C_FIELD(temp_r29_5,u8*,0x44), M2C_FIELD(temp_r29_5,u8*,0x45));
-            fn_802D33E0((s32)(str + 0x3A0), M2C_FIELD(temp_r29_5,u8*,0x46), M2C_FIELD(temp_r29_5,u8*,0x47), M2C_FIELD(temp_r29_5,u8*,0x48), M2C_FIELD(temp_r29_5,u8*,0x49), M2C_FIELD(temp_r29_5,u8*,0x4A), M2C_FIELD(temp_r29_5,u8*,0x4B), M2C_FIELD(temp_r29_5,u8*,0x4C), temp_r29_5[0x4d], temp_r29_5[0x4e], temp_r29_5[0x4f], temp_r29_5[0x50], temp_r29_5[0x51], temp_r29_5[0x52], temp_r29_5[0x53], temp_r29_5[0x54], temp_r29_5[0x55]);
+            fn_802D33E0((s32)(str + 0x378), M2C_FIELD(temp_r29_7,u8*,0x40), M2C_FIELD(temp_r29_7,u8*,0x41), M2C_FIELD(temp_r29_7,u8*,0x42), M2C_FIELD(temp_r29_7,u8*,0x43), M2C_FIELD(temp_r29_7,u8*,0x44), M2C_FIELD(temp_r29_7,u8*,0x45));
+            fn_802D33E0((s32)(str + 0x3A0), M2C_FIELD(temp_r29_7,u8*,0x46), M2C_FIELD(temp_r29_7,u8*,0x47), M2C_FIELD(temp_r29_7,u8*,0x48), M2C_FIELD(temp_r29_7,u8*,0x49), M2C_FIELD(temp_r29_7,u8*,0x4A), M2C_FIELD(temp_r29_7,u8*,0x4B), M2C_FIELD(temp_r29_7,u8*,0x4C), temp_r29_7[0x4d], temp_r29_7[0x4e], temp_r29_7[0x4f], temp_r29_7[0x50], temp_r29_7[0x51], temp_r29_7[0x52], temp_r29_7[0x53], temp_r29_7[0x54], temp_r29_7[0x55]);
             state[0xE] = 2U;
-            fn_802E25EC(1, temp_r29_5 + 0x40, temp_r29_5 + 0x46, &fn_802D2640);
+            fn_802E25EC(1, temp_r29_7 + 0x40, temp_r29_7 + 0x46, &fn_802D2640);
             var_r0_8 = 8;
         }
         state[0xC] = var_r0_8;
