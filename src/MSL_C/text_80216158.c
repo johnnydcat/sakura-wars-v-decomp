@@ -2729,7 +2729,7 @@ return -1;
 if(ix<=0x413921fb){
 t=__fabs(x);n=(s32)(lbl_80574DB8*t+lbl_80574DB0);fn=(f64)n;
 r=t-lbl_80574D90*fn;w=lbl_80574D98*fn;
-if(n<32 && ix!=lbl_803CA510[n-1])y[0]=r-w;
+if(n<32 && ix!=*(const s32*)((u32)lbl_803CA510+((u32)(n-1)*4)))y[0]=r-w;
 else{
 j=ix>>20;y[0]=r-w;i=j-((*(u32*)&y[0]>>20)&0x7ff);
 if(i>16){
