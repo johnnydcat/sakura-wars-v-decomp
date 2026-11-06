@@ -1,6 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef struct CriAudioHeader7169C { u8 version, protection, bitrate, rate, padding, privateBit, mode, modeExt, copyrightBit, originalBit, emphasis; } CriAudioHeader7169C;
+typedef struct CriAudioScanWork7169C { s32 lengths[4],offset,flags; CriAudioHeader7169C header; } CriAudioScanWork7169C;
 extern const s32 lbl_803D1850[],lbl_803D1860[];
 extern u8 lbl_804761B8[];
 extern CriAudioHeader7169C lbl_804769B8;
@@ -11,8 +12,8 @@ M2C_UNK memcpy();
 #pragma dont_inline off
 #pragma always_inline on
 static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
- s32 count;
  u8 *p;
+ s32 count;
  count=0x800;if(size<0x800)count=size;
  memcpy(lbl_804761B8,src,count);
  p=lbl_804761B8;
@@ -27,13 +28,13 @@ static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
  }
  return 0;
 }
-static inline s32 CriTryAdx7169C(u8 *src,s32 size,void *out){
- s32 lengths[4];
+static inline s32 CriTryAdxWork7169C(u8 *src,s32 size,void *out,s32 *lengths){
  if(CriScanAdx7169C(src,size,out,&lengths[0]))return 1;
  if(CriScanAdx7169C(src+2,size-2,out,&lengths[1]))return 1;
  if(CriScanAdx7169C(src+1,size-1,out,&lengths[2]))return 1;
  return CriScanAdx7169C(src+3,size-3,out,&lengths[3])!=0;
 }
+static inline s32 CriTryAdx7169C(u8 *src,s32 size,void *out){s32 lengths[4];return CriTryAdxWork7169C(src,size,out,lengths);}
 static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  for(;size>=4;p++,size--){
  if(p[0]==255 && (p[1]&0xF8)==0xF8){
@@ -21385,7 +21386,6 @@ void fn_8025A3F0(void *arg0) {
     }
 }
 
-#pragma opt_strength_reduction off
 #pragma dont_inline off
 void fn_8025A8D0(void *arg0) {
 u32 *out; u8 *a,*b; s32 stride,i; u32 align;
@@ -21393,45 +21393,44 @@ a=M2C_FIELD(arg0,u8**,0x24); b=M2C_FIELD(arg0,u8**,0x28);
 align=(u32)a&3; out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 switch(align) {
 case 0: a-=0; b-=0; for(i=0;i<8;i++) {
-u32 a0,b0,a1,b1,x,y;
+u32 a1,b1,y,a0,b0,x;
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 x=a0^b0; y=a1^b1;
-out[0]=(a0&b0)+(x&0x01010101)+((x&0xFEFEFEFE)>>1); out[1]=(a1&b1)+(y&0x01010101)+((y&0xFEFEFEFE)>>1);
+out[0]=(x&0x01010101)+(a0&b0)+((x&0xFEFEFEFE)>>1); out[1]=(y&0x01010101)+(a1&b1)+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 1: a-=1; b-=1; for(i=0;i<8;i++) {
-u32 a0,b0,a1,b1,x,y;
+u32 a1,b1,y,a0,b0,x;
 u32 am=*(u32*)(a+4), bm=*(u32*)(b+4);
 a0=(am>>24)|(*(u32*)a<<8);
 b0=(bm>>24)|(*(u32*)b<<8);
 a1=*(u8*)(a+8)|(am<<8); b1=*(u8*)(b+8)|(bm<<8);
 x=a0^b0; y=a1^b1;
-out[0]=(a0&b0)+(x&0x01010101)+((x&0xFEFEFEFE)>>1); out[1]=(a1&b1)+(y&0x01010101)+((y&0xFEFEFEFE)>>1);
+out[0]=(x&0x01010101)+(a0&b0)+((x&0xFEFEFEFE)>>1); out[1]=(y&0x01010101)+(a1&b1)+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
-u32 a0,b0,a1,b1,x,y;
+u32 a1,b1,y,a0,b0,x;
 u32 am=*(u32*)(a+4), bm=*(u32*)(b+4);
 a0=(am>>16)|(*(u16*)(a+2)<<16);
 b0=(bm>>16)|(*(u16*)(b+2)<<16);
 a1=*(u16*)(a+8)|(am<<16); b1=*(u16*)(b+8)|(bm<<16);
 x=a0^b0; y=a1^b1;
-out[0]=(a0&b0)+(x&0x01010101)+((x&0xFEFEFEFE)>>1); out[1]=(a1&b1)+(y&0x01010101)+((y&0xFEFEFEFE)>>1);
+out[0]=(x&0x01010101)+(a0&b0)+((x&0xFEFEFEFE)>>1); out[1]=(y&0x01010101)+(a1&b1)+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 3: a-=3; b-=3; for(i=0;i<8;i++) {
-u32 a0,b0,a1,b1,x,y;
+u32 a1,b1,y,a0,b0,x;
 u32 am=*(u32*)(a+4), bm=*(u32*)(b+4);
 a0=(am>>8)|(*(u32*)a<<24);
 b0=(bm>>8)|(*(u32*)b<<24);
 a1=(*(u32*)(a+8)>>8)|(am<<24); b1=(*(u32*)(b+8)>>8)|(bm<<24);
 x=a0^b0; y=a1^b1;
-out[0]=(a0&b0)+(x&0x01010101)+((x&0xFEFEFEFE)>>1); out[1]=(a1&b1)+(y&0x01010101)+((y&0xFEFEFEFE)>>1);
+out[0]=(x&0x01010101)+(a0&b0)+((x&0xFEFEFEFE)>>1); out[1]=(y&0x01010101)+(a1&b1)+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 }
 }
-#pragma opt_strength_reduction reset
 void fn_8025AD5C(void *arg0) {
     u32 *dst;
     u8 *p;
@@ -22472,7 +22471,7 @@ void fn_8025FE6C(void *arg0) {
     s32 i;
     u32 a0, a1, a2, a3, b0, b1, b2, b3;
     u32 x0, x1, x2, x3, y0, y1, y2, y3;
-    u32 t0;
+    u32 t0, t1, t2, t3;
 
     b = M2C_FIELD(arg0, u8 **, 0x28);
     a = M2C_FIELD(arg0, u8 **, 0x24);
@@ -22495,10 +22494,14 @@ void fn_8025FE6C(void *arg0) {
             x1 = a1; y1 = b1;
             x2 = a2; y2 = b2;
             x3 = a3; y3 = b3;
-            t0 = x0 ^ y0; dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
-            t0 = x1 ^ y1; dst[1] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x1 & y1));
-            t0 = x2 ^ y2; dst[16] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x2 & y2));
-            t0 = x3 ^ y3; dst[17] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x3 & y3));
+            t0 = x0 ^ y0;
+            t1 = x1 ^ y1;
+            t2 = x2 ^ y2;
+            t3 = x3 ^ y3;
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -22522,10 +22525,14 @@ void fn_8025FE6C(void *arg0) {
             x1 = (a2 >> 24) | (a1 << 8); y1 = (b2 >> 24) | (b1 << 8);
             x2 = (a3 >> 24) | (a2 << 8); y2 = (b3 >> 24) | (b2 << 8);
             x3 = M2C_FIELD(a, u8 *, 16) | (a3 << 8); y3 = M2C_FIELD(b, u8 *, 16) | (b3 << 8);
-            t0 = x0 ^ y0; dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
-            t0 = x1 ^ y1; dst[1] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x1 & y1));
-            t0 = x2 ^ y2; dst[16] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x2 & y2));
-            t0 = x3 ^ y3; dst[17] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x3 & y3));
+            t0 = x0 ^ y0;
+            t1 = x1 ^ y1;
+            t2 = x2 ^ y2;
+            t3 = x3 ^ y3;
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -22547,10 +22554,14 @@ void fn_8025FE6C(void *arg0) {
             x1 = (a2 >> 16) | (a1 << 16); y1 = (b2 >> 16) | (b1 << 16);
             x2 = (a3 >> 16) | (a2 << 16); y2 = (b3 >> 16) | (b2 << 16);
             x3 = M2C_FIELD(a, u16 *, 16) | (a3 << 16); y3 = M2C_FIELD(b, u16 *, 16) | (b3 << 16);
-            t0 = x0 ^ y0; dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
-            t0 = x1 ^ y1; dst[1] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x1 & y1));
-            t0 = x2 ^ y2; dst[16] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x2 & y2));
-            t0 = x3 ^ y3; dst[17] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x3 & y3));
+            t0 = x0 ^ y0;
+            t1 = x1 ^ y1;
+            t2 = x2 ^ y2;
+            t3 = x3 ^ y3;
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -22574,10 +22585,14 @@ void fn_8025FE6C(void *arg0) {
             x1 = (a2 >> 8) | (a1 << 24); y1 = (b2 >> 8) | (b1 << 24);
             x2 = (a3 >> 8) | (a2 << 24); y2 = (b3 >> 8) | (b2 << 24);
             x3 = (M2C_FIELD(a, u32 *, 16) >> 8) | (a3 << 24); y3 = (M2C_FIELD(b, u32 *, 16) >> 8) | (b3 << 24);
-            t0 = x0 ^ y0; dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
-            t0 = x1 ^ y1; dst[1] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x1 & y1));
-            t0 = x2 ^ y2; dst[16] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x2 & y2));
-            t0 = x3 ^ y3; dst[17] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x3 & y3));
+            t0 = x0 ^ y0;
+            t1 = x1 ^ y1;
+            t2 = x2 ^ y2;
+            t3 = x3 ^ y3;
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
