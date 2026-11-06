@@ -3,8 +3,9 @@
 #pragma push
 #pragma dont_inline off
 static inline void CriInitSlotsDest8026DA70(void *entries, s32 count) {
+ s32 *base=(s32*)entries;
  s32 i;
- for(i=0;i<count;i++) M2C_FIELD(entries,s32*,i*0x130)=1;
+ for(i=0;i<count;i++) base[i*0x4C]=1;
 }
 #pragma pop
 #pragma push
