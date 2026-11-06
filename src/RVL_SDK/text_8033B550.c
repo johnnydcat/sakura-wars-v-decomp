@@ -245,18 +245,20 @@ static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
     u32 maxSize;
+    u32 mask;
     u32 minOffset;
     void *block;
 
     if (*(u32 *)((u8 *)heap + 0x38) & 4) {
         fn_803519D0((u8 *)heap + 0x20);
     }
+    mask = ~(align - 1);
     block = *(void **)((u8 *)heap + 0x3C);
     maxSize = 0;
     minOffset = 0xFFFFFFFF;
     for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
         u32 start = (u32)block + 0x10;
-        u32 base = (align + start - 1) & ~(align - 1);
+        u32 base = (align + start - 1) & mask;
         u32 end = *(u32 *)((u8 *)block + 4) + start;
         if (base < end) {
             u32 size = end - base;
@@ -12886,13 +12888,13 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 level;
     s32 result;
     u16 offset;
-    u32 tbl;
+    u16 *table;
 
     found = 0;
     level = OSDisableInterrupts();
-    if ((u8 *)arg0 != (u8 *)NULL) {
+    if ((u32)arg0 != (u32)found) {
         base = ConfBuf_804EF2E0;
-        if ((u32)arg2 < lbl_80570814 && (tbl = ItemIDOffsetTblOffset_80570818) != 0 && (offset = *(u16 *)((base + tbl) + (-arg2 << 1))) != 0)
+        if ((u32)arg2 < lbl_80570814 && ItemIDOffsetTblOffset_80570818 != 0 && (table = (u16 *)(base + ItemIDOffsetTblOffset_80570818), offset = table[-arg2]) != 0)
             result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
         else
             result = 0;
