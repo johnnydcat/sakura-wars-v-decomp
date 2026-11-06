@@ -1706,14 +1706,14 @@ s16 *p=fn_802D5A20(0x110);
 if(p){p[0]=0x103;M2C_FIELD(p,s8*,8)=arg0;M2C_FIELD(p,s8*,9)=arg1;fn_802D92C0((s32)p);}
 }
 
-void fn_802DBA94(s32 arg0,s32 arg1,s32 arg2) {
+void fn_802DBA94(void *arg0,s32 arg1,s32 arg2) {
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
  void *memcpy(void*,const void*,u32);
- u8 *p=(u8*)fn_802D5A20(0x1C);
+ s16 *p=fn_802D5A20(0x1C);
  if(p) {
- M2C_FIELD(p,u16*,0)=0x200;
- memcpy(p+8,(void*)arg0,10);
+ p[0]=0x200;
+ memcpy(p+4,arg0,10);
  M2C_FIELD(p,s32*,0x14)=arg1;
  M2C_FIELD(p,s32*,0x18)=arg2;
  fn_802D92C0((s32)p);
@@ -7976,15 +7976,23 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  fn_802E96E8(p);return 1;
 }
 #pragma optimization_level reset
+#pragma push
+#pragma scheduling 750
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 *out;
+ BteCommandPacket *pk;
  if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
- out=p->data;
- p->len=5;p->offset=0;
- *out++=4;*out++=8;*out++=2;*out++=a;*out++=a>>8;
+ pk=(BteCommandPacket*)p;
+ pk->length=5;
+ pk->offset=0;
+ pk->opcodeLow=4;
+ pk->opcodeHigh=8;
+ pk->parameterLength=2;
+ pk->parameters[0]=a;
+ pk->parameters[1]=a>>8;
  fn_802E96E8(p);return 1;
 }
+#pragma pop
 
 #pragma scheduling on
 #pragma global_optimizer on
@@ -14003,26 +14011,30 @@ M2C_UNK fn_802FBDC8(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
 u8 *p=fn_802D5BC0(2);
+u8 *pp;
 if(p) {
 M2C_FIELD(p,u16 *,4)=12;
-p[20]=(arg1?2:0)|0xA1;
-p[21]=1;
+pp=p+8+M2C_FIELD(p,u16 *,4);
+*pp++=(arg1?2:0)|0xA1;
+*pp++=1;
 M2C_FIELD(p,u16 *,2)=2;
 fn_802FBB48(arg0,0,p);
 }
 }
 #pragma pop
 void fn_802FBE4C(void *arg0, s32 arg1) {
- void *fn_802D5BC0(s32);
- void fn_802FBB48(void *,s32,void *);
- void *p=fn_802D5BC0(2);
- if(p) {
- M2C_FIELD(p,s16 *,4)=12;
- M2C_FIELD(p,s8 *,0x14)=(arg1?2:0)|0x61;
- M2C_FIELD(p,s8 *,0x15)=1;
- M2C_FIELD(p,s16 *,2)=2;
- fn_802FBB48(arg0,0,p);
- }
+void *fn_802D5BC0(s32);
+void fn_802FBB48(void *,s32,void *);
+void *p=fn_802D5BC0(2);
+u8 *q;
+if(p) {
+M2C_FIELD(p,u16 *,4)=12;
+q=(u8*)p+0x14;
+*q++=(arg1?2:0)|0x61;
+*q++=1;
+M2C_FIELD(p,u16 *,2)=2;
+fn_802FBB48(arg0,0,p);
+}
 }
 
 #pragma push
