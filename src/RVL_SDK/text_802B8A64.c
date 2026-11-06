@@ -4149,25 +4149,6 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
  OSRestoreInterrupts(level);
 }
 
-#pragma dont_inline off
-static inline void TransformIR802C9480(void **out,s32 chan,f32 *xo,f32 *xc,f32 *yo,f32 *yc,f32 *angle) {
- extern const f32 lbl_80575308;
- f64 fn_80224434(f64); f64 fn_80224028(f64);
- u32 j;
- for(j=0;j<4;j++){
- s32 off=(u8)j*8;u8 *p=(u8*)*out+off;s16 x=M2C_FIELD(p,s16*,8);
- if(x!=0 || M2C_FIELD(p,s16*,10)!=0x2ff) {
- f32 dx=(f32)x+xo[chan]-xc[chan];
- f32 dy=(f32)M2C_FIELD(p,s16*,10)+yo[chan]-yc[chan];
- f32 tmp=dy*(f32)fn_80224434(lbl_80575308*angle[chan]);
- M2C_FIELD(p,s16*,8)=(s16)(s32)(xc[chan]+(dx*(f32)fn_80224028(lbl_80575308*angle[chan])-tmp));
- tmp=dy*(f32)fn_80224028(lbl_80575308*angle[chan]);
- M2C_FIELD((u8*)*out+off,s16*,10)=(s16)(s32)(yc[chan]+(dx*(f32)fn_80224434(lbl_80575308*angle[chan])+tmp));
- }
- }
-}
-
-#pragma dont_inline reset
 
 #pragma global_optimizer on
 #pragma fp_contract off
@@ -4179,18 +4160,18 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  extern const f32 lbl_80575320, lbl_80575308;
  f64 fn_80224434(f64); f64 fn_80224028(f64);
  u8 *data=arg3;
- f32 *table=lbl_804AA400;
- f32 *xo=table,*xc=table+8,*yo=table+4,*yc=table+12,*angle=table+16;
+ s32 channelOffset=chan*4;
  u32 j;
  if (M2C_FIELD(lbl_804A6CD0[chan],u8*,0x994)) {M2C_FIELD(*out,s8*,0x29)=-4;return;}
  if(mode==3) {
  s32 i;
- for(i=0;i<4;i++) {
+ for(i=0;i!=4;++i) {
  s32 pos=(u8)i*3;
  if(pos+2<len) {
- s32 off=(u8)i*8; u8 *d=data+pos; u16 x=d[0],y=d[1]; u8 bits=d[2]; u8 *p;u16 size;
- M2C_FIELD((u8*)*out+off,s16*,8)=(s16)x|((bits<<4)&0x300);
- M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)((s16)y|((bits<<2)&0x300));
+ s32 off=(u8)i*8; u8 *d=data+pos; u16 x=d[0],y=d[1]; u8 bits=d[2]; u8 *p;u16 size; s32 xHigh=(bits<<4)&0x300; s32 yHigh=(bits<<2)&0x300;
+ p=(u8*)*out+off;
+ M2C_FIELD(p,s16*,8)=(s16)x|xHigh;
+ M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)((s16)y|yHigh);
  M2C_FIELD((u8*)*out+off,u16*,12)=bits&15;
  p=(u8*)*out+off;size=M2C_FIELD(p,u16*,12);
  M2C_FIELD(p,u16*,12)=(u8)(s32)(lbl_80575320*((f32)size*(f32)size));
@@ -4205,13 +4186,15 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  }
  }else if(mode==1) {
  s32 i;
- for(i=0;i<4;i++) {
- s32 half=(u8)i>>1,off=(u8)i*8;u8 *p=data+(u8)i*3-half;
+ for(i=0;i!=4;++i) {
+ s32 half=(u8)i>>1,off;u8 *p=data+(u8)i*3-half;
  u16 x=p[0],y=p[1];u8 bits=data[half*5+2];
  if((u8)i%2==0) {
+ off=(u8)i*8;
  M2C_FIELD((u8*)*out+off,s16*,8)=(s16)x|((bits<<4)&0x300);
  M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)((s16)y|((bits<<2)&0x300));
  }else{
+ off=(u8)i*8;
  M2C_FIELD((u8*)*out+off,s16*,8)=(s16)x|((bits<<8)&0x300);
  M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)((s16)y|((bits<<6)&0x300));
  }
@@ -4224,15 +4207,16 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  }
  {
  for(j=0;j<4;j++){
- s32 off=(u8)j*8;u8 *p=(u8*)*out+off;s16 x=M2C_FIELD(p,s16*,8);
- if(x!=0 || M2C_FIELD(p,s16*,10)!=0x2ff) {
- f32 dx=(f32)x+xo[chan]-xc[chan];
+ s32 off=(u8)j*8;u8 *base=*out;u8 *q=base+off;s16 x=M2C_FIELD(q,s16*,8);
+ if(x!=0 || M2C_FIELD(q,s16*,10)!=0x2ff) {
+ u8 *p=base+off;
+ f32 dx=((f32)x+M2C_FIELD((u8*)lbl_804AA400+channelOffset,f32*,0))-M2C_FIELD((u8*)lbl_804AA420+channelOffset,f32*,0);
  f32 tmp;
- f32 dy=(f32)M2C_FIELD(p,s16*,10)+yo[chan]-yc[chan];
- tmp=dy*(f32)fn_80224434(lbl_80575308*angle[chan]);
- M2C_FIELD(p,s16*,8)=(s16)(s32)(xc[chan]+(dx*(f32)fn_80224028(lbl_80575308*angle[chan])-tmp));
- tmp=dy*(f32)fn_80224028(lbl_80575308*angle[chan]);
- M2C_FIELD((u8*)*out+off,s16*,10)=(s16)(s32)(yc[chan]+(dx*(f32)fn_80224434(lbl_80575308*angle[chan])+tmp));
+ f32 dy=(f32)M2C_FIELD(p,s16*,10)+M2C_FIELD((u8*)lbl_804AA410+channelOffset,f32*,0)-M2C_FIELD((u8*)lbl_804AA430+channelOffset,f32*,0);
+ tmp=dy*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)lbl_804AA440+channelOffset,f32*,0));
+ M2C_FIELD(p,s16*,8)=(s16)(s32)(M2C_FIELD((u8*)lbl_804AA420+channelOffset,f32*,0)+(dx*(f32)fn_80224028(lbl_80575308*M2C_FIELD((u8*)lbl_804AA440+channelOffset,f32*,0))-tmp));
+ tmp=dy*(f32)fn_80224028(lbl_80575308*M2C_FIELD((u8*)lbl_804AA440+channelOffset,f32*,0));
+ M2C_FIELD((u8*)*out+off,s16*,10)=(s16)(s32)(M2C_FIELD((u8*)lbl_804AA430+channelOffset,f32*,0)+(dx*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)lbl_804AA440+channelOffset,f32*,0))+tmp));
  }
  }
 }
