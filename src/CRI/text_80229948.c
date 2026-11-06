@@ -15121,7 +15121,7 @@ void fn_80252554(void *arg0, s8 *arg1) {
     void fn_8024D714(void *, s32);
     void fn_8024DF1C(void *, s32);
     M2C_UNK fn_802529CC(void *);
-    M2C_UNK fn_802522BC(void *);
+    void fn_802522BC(void *);
     M2C_UNK fn_8021C474(s32, s32, s32);
     M2C_UNK strcpy(void *, void *);
     void fn_8024E8F4();
@@ -15199,7 +15199,7 @@ void fn_802527C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_8024DF1C(void *, s32);
     M2C_UNK fn_802529CC(void *);
     M2C_UNK fn_8024C624(s32, s32, void *);
-    M2C_UNK fn_802522BC(void *);
+    void fn_802522BC(void *);
     void fn_8024FBDC(void *);
     extern const char lbl_803D0380[1552];
     u8 sp8[0x48];
@@ -15244,7 +15244,7 @@ void fn_802527C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80252938(void *arg0, s32 arg1) {
     M2C_UNK fn_8024E658(s32, ...);
     M2C_UNK fn_802529CC();
-    M2C_UNK fn_802522BC();
+    void fn_802522BC();
     void fn_802546A4(s32);
     s32 fn_80253358(s32 *);
     extern const char lbl_803D0380[1552];
@@ -15385,7 +15385,7 @@ void fn_80252DB8(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8024E658(s32, ...);
     void fn_8024D714(void *, s32);
     void fn_8024DF1C(void *, s32);
-    M2C_UNK fn_802522BC();
+    void fn_802522BC();
     M2C_UNK fn_802529CC();
     s32 fn_80253358(s32 *);
     s32 fn_8025367C(void *);
