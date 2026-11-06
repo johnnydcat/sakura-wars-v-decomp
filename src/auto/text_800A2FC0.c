@@ -268,6 +268,15 @@ typedef struct DrawParams1034 { f32 x,y,z,w; u32 color; s32 a,b; } DrawParams103
 typedef struct RenderMaskCCE88 { u8 pad[0x42]; u16 flags:16; } RenderMaskCCE88;
 typedef union QuadColorCCE88 { u32 value; struct { u32 alpha:8, red:8, green:8, blue:8; } c; } QuadColorCCE88;
 typedef struct QuadVertex { f32 x, y, z, u, v; u32 color; } QuadVertex;
+static inline void InitQuadC0658(QuadVertex *v,void *obj,f32 x,f32 y) {
+extern const f32 lbl_80571F4C;
+f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
+f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
+v->x=x;v->y=y;v->z=lbl_80571F4C;
+v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
+v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((y-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
+v->color=-1;
+}
 static inline void CopyQuadC0658(QuadVertex *d,const QuadVertex *s) { d->x=s->x;d->y=s->y;d->z=s->z;d->u=s->u;d->v=s->v;d->color=s->color; }
 static inline void RingVertexBF750(void *self, QuadVertex *vertex, f32 radius, f32 c, f32 s) {
  extern const f32 lbl_80571EE8;
@@ -2026,16 +2035,18 @@ extern const char lbl_803B8C60[];
 extern s32 lbl_80571C98;
 extern s32 lbl_80571CA0;
 u8 *ev;
-u8 *str;
 s8 *name;
 u8 *p;
+s32 i,offset;
+u8 *str;
 s32 len;
-s32 count,i,offset,n,idx;
+s32 count,n,idx;
 s32 collection[4];
 Val t1f0,t1fa,t205,t20c,t160;
 s32 range[2];
 u8 *buf;
 void *ref;
+u8 *cleanup;
 ev=(u8*)fn_803AF448(arg1);
 M2C_FIELD(ev,s32*,4)=1;
 M2C_FIELD(ev,s32*,0x10)=2;
@@ -2076,7 +2087,8 @@ idx=fn_800A4858((void*)fn_800A6B60(),buf);
 t160.value=idx; t160.str=NULL; t160.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60+0x160),&t160);
 if(&t160.str) { ref=t160.str; if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(ref,0); }
-fn_800A9750(collection); fn_8009BBE4(collection); if(collection) fn_800A9750(collection);
+cleanup=(u8*)collection;
+fn_800A9750(cleanup); fn_8009BBE4(cleanup); if(cleanup) fn_800A9750(cleanup);
 }
 #pragma use_lmw_stmw reset
 
@@ -7920,39 +7932,39 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
         }
  break;
         } case 8: {                                     /* switch 1 */
-            arg2 = (s32) farg0;
+            s32 temp_r0_2 = (s32) farg0;
             switch (arg3) {                         /* switch 7; irregular */
             case 0:                                 /* switch 7 */
-                temp_r6 = arg2 << 0x18;
+                temp_r6 = temp_r0_2 << 0x18;
                 { u32 c3,c2,c1,c0;
-c0 = (s32) ((obj->colors[0] & 0xFFFFFF & ~0xFF000000) | (arg2 << 0x18));
 c1 = (s32) ((temp_r6 & ~0xFFFFFF) | (obj->colors[1] & 0xFFFFFF));
 c2 = (s32) ((temp_r6 & ~0xFFFFFF) | (obj->colors[2] & 0xFFFFFF));
-c3 = (s32) (((arg2 << 0x18) & ~0xFFFFFF) | (obj->colors[3] & 0xFFFFFF));
+c3 = (s32) (((temp_r0_2 << 0x18) & ~0xFFFFFF) | (obj->colors[3] & 0xFFFFFF));
+c0 = (s32) ((obj->colors[0] & 0xFFFFFF & ~0xFF000000) | (temp_r0_2 << 0x18));
 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
                 return;
             case 1:                                 /* switch 7 */
                 { u32 c3,c2,c1,c0;
-c0 = (s32) ((obj->colors[0] & 0xFFFFFF00 & ~0xFF) | (arg2 & 0xFF));
-c1 = (s32) (((u8) arg2 & ~0xFFFFFF00) | (obj->colors[1] & 0xFFFFFF00));
-c2 = (s32) (((u8) arg2 & ~0xFFFFFF00) | (obj->colors[2] & 0xFFFFFF00));
-c3 = (s32) (((u8) arg2 & ~0xFFFFFF00) | (obj->colors[3] & 0xFFFFFF00));
+c1 = (s32) (((u8) temp_r0_2 & ~0xFFFFFF00) | (obj->colors[1] & 0xFFFFFF00));
+c2 = (s32) (((u8) temp_r0_2 & ~0xFFFFFF00) | (obj->colors[2] & 0xFFFFFF00));
+c3 = (s32) (((u8) temp_r0_2 & ~0xFFFFFF00) | (obj->colors[3] & 0xFFFFFF00));
+c0 = (s32) ((obj->colors[0] & 0xFFFFFF00 & ~0xFF) | (temp_r0_2 & 0xFF));
 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
                 return;
             case 2:                                 /* switch 7 */
                 { u32 c3,c2,c1,c0;
-c0 = (s32) ((obj->colors[0] & 0xFFFF00FF & ~0xFF00) | ((arg2 << 8) & 0xFF00));
-c1 = (s32) ((obj->colors[1] & 0xFFFF00FF & ~0xFF00) | ((arg2 << 8) & 0xFF00));
-c2 = (s32) ((obj->colors[2] & 0xFFFF00FF & ~0xFF00) | ((arg2 << 8) & 0xFF00));
-c3 = (s32) ((obj->colors[3] & 0xFFFF00FF & ~0xFF00) | ((arg2 << 8) & 0xFF00));
+c1 = (s32) ((obj->colors[1] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
+c2 = (s32) ((obj->colors[2] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
+c3 = (s32) ((obj->colors[3] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
+c0 = (s32) ((obj->colors[0] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
                 return;
             case 3:                                 /* switch 7 */
                 { u32 c3,c2,c1,c0;
-c0 = (s32) ((obj->colors[0] & 0xFF00FFFF & ~0xFF0000) | ((arg2 << 0x10) & 0xFF0000));
-c1 = (s32) ((obj->colors[1] & 0xFF00FFFF & ~0xFF0000) | ((arg2 << 0x10) & 0xFF0000));
-c2 = (s32) ((obj->colors[2] & 0xFF00FFFF & ~0xFF0000) | ((arg2 << 0x10) & 0xFF0000));
-c3 = (s32) ((obj->colors[3] & 0xFF00FFFF & ~0xFF0000) | ((arg2 << 0x10) & 0xFF0000));
+c1 = (s32) ((obj->colors[1] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
+c2 = (s32) ((obj->colors[2] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
+c3 = (s32) ((obj->colors[3] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
+c0 = (s32) ((obj->colors[0] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
 obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
                 return;
             }
@@ -10420,13 +10432,13 @@ M2C_FIELD(arg0,f32*,0x24)=fn_800B0ADC(table,index,2,lbl_80571E40);
 M2C_FIELD(arg0,f32*,0x28)=c;M2C_FIELD(arg0,f32*,0x2C)=b;M2C_FIELD(arg0,f32*,0x30)=a;
 color=fn_800B0A58(table,index,6,0);
 packed=(color&0xFF000000)|(color&0xFF00);
-M2C_FIELD(arg0,f32*,0x34)=lbl_80571E80;
 packed=(packed&~0xFF0000)|((color<<16)&0xFF0000);packed=(packed&~0xFF)|((color>>16)&0xFF);
+M2C_FIELD(arg0,f32*,0x34)=lbl_80571E80;
 M2C_FIELD(arg0,u32*,0x40)=packed;
 fn_800BBADC(arg0,lbl_80571E80);
 d=fn_800B0ADC(table,index,9,lbl_80571E40);
-flags=M2C_FIELD(arg0,u32*,4);
-M2C_FIELD(arg0,f32*,0x54)=d;M2C_FIELD(arg0,u32*,4)=flags|0x4000;
+flags=M2C_FIELD(arg0,u32*,4)|0x4000;
+M2C_FIELD(arg0,f32*,0x54)=d;M2C_FIELD(arg0,u32*,4)=flags;
 M2C_FIELD(arg0,f32*,0x38)=fn_800B0ADC(table,index,10,lbl_80571E40);
 fn_800BBAA4(arg0,fn_800B0ADC(table,index,11,lbl_80571E40));
 M2C_FIELD(arg0,u8*,0x49)=fn_800B0A58(table,index,12,0);
@@ -10435,8 +10447,7 @@ color=fn_800B0A58(table,index,14,0);
 M2C_FIELD(arg0,u32*,0x44)=(color&0xFF000000)|(color&0xFF00)|((color<<16)&0xFF0000)|((color>>16)&0xFF);
 M2C_FIELD(arg0,f32*,0x3C)=fn_800B0ADC(table,index,15,lbl_80571E40);
 M2C_FIELD(arg0,u8*,0x48)=fn_800B0A58(table,index,16,0);
-c=fn_800B0ADC(table,index,18,lbl_80571E40);
-fn_800BB284(arg0,1,fn_800B0ADC(table,index,17,lbl_80571E40),c);
+fn_800BB284(arg0,1,fn_800B0ADC(table,index,17,lbl_80571E40),fn_800B0ADC(table,index,18,lbl_80571E40));
 return 1;
 }
 #pragma pop
@@ -12511,19 +12522,20 @@ M2C_FIELD(arg0,s32*,0x7C)=i-1;
 M2C_FIELD(arg0,s32*,0x80)=fn_8000D7B8((i-1)*0x70);
 q=start;j=0;offset=0;
 while(fn_800C0DF0(arg0,(f32*)&q,(f32*)&dir,hits)){
-f32 x0=M2C_FIELD(arg0,f32*,0x3C),y0=M2C_FIELD(arg0,f32*,0x40);
-f32 w=M2C_FIELD(arg0,f32*,0x44)-x0,h=M2C_FIELD(arg0,f32*,0x48)-y0;
-f32 u0=M2C_FIELD(arg0,f32*,0x50),v0=M2C_FIELD(arg0,f32*,0x54);
-f32 du=M2C_FIELD(arg0,f32*,0x58)-u0,dv=M2C_FIELD(arg0,f32*,0x5C)-v0;
+f32 dv,du,v0,u0,h,w,y0,x0;
+x0=M2C_FIELD(arg0,f32*,0x3C);y0=M2C_FIELD(arg0,f32*,0x40);
+w=M2C_FIELD(arg0,f32*,0x44)-x0;h=M2C_FIELD(arg0,f32*,0x48)-y0;
+u0=M2C_FIELD(arg0,f32*,0x50);v0=M2C_FIELD(arg0,f32*,0x54);
+du=M2C_FIELD(arg0,f32*,0x58)-u0;dv=M2C_FIELD(arg0,f32*,0x5C)-v0;
 v[0].x=hits[0];v[0].y=hits[1];v[0].z=lbl_80571F4C;
 v[0].u=du*((hits[0]-x0)/w)+u0;v[0].v=dv*((hits[1]-y0)/h)+v0;v[0].color=-1;
 v[1].x=hits[2];v[1].y=hits[3];v[1].z=lbl_80571F4C;
 v[1].u=du*((hits[2]-x0)/w)+u0;v[1].v=dv*((hits[3]-y0)/h)+v0;v[1].color=-1;
 if(j>=0 && j<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset);
-QuadVertex_Set(dst,v[0].x,v[0].y,v[0].z,v[0].u,v[0].v,v[0].color);
+CopyQuadC0658(dst,&v[0]);
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset+0x30);
-QuadVertex_Set(dst,v[1].x,v[1].y,v[1].z,v[1].u,v[1].v,v[1].color);
+CopyQuadC0658(dst,&v[1]);
 M2C_FIELD(M2C_FIELD(arg0,u8**,0x80)+offset,s32*,0x60)=255;
 M2C_FIELD(M2C_FIELD(arg0,u8**,0x80)+offset,s32*,0x64)=255;
 M2C_FIELD(M2C_FIELD(arg0,u8**,0x80)+offset,s32*,0x68)=255;
@@ -12531,9 +12543,9 @@ M2C_FIELD(M2C_FIELD(arg0,u8**,0x80)+offset,s32*,0x6C)=255;
 }
 if(j-1>=0 && j-1<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+(j-1)*0x70+0x18);
-QuadVertex_Set(dst,v[0].x,v[0].y,v[0].z,v[0].u,v[0].v,v[0].color);
+CopyQuadC0658(dst,&v[0]);
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+(j-1)*0x70+0x48);
-QuadVertex_Set(dst,v[1].x,v[1].y,v[1].z,v[1].u,v[1].v,v[1].color);
+CopyQuadC0658(dst,&v[1]);
 }
 offset+=0x70;j++;q.x+=step.x;q.y+=step.y;
 }
@@ -15591,6 +15603,7 @@ extern "C" void *fn_800C84E4(void *arg0,s32 arg1) {
  return arg0;
 }
 
+#pragma cplusplus reset
 void fn_800C8680(void *arg0) {
  extern const f32 lbl_80571F90,lbl_80571F94;
  extern const char lbl_803B9B58[];
@@ -15710,8 +15723,6 @@ void fn_800C8680(void *arg0) {
   break;
  }
 }
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" const f32 lbl_80571F98;
