@@ -594,6 +594,43 @@ round:
     }
 }
 
+void fn_802166B8(void *arg0, s32 arg1) {
+ decimal temp,copy;
+ decimal *d=(decimal*)arg0;
+ switch(arg1) {
+ case -64: fn_802165CC(d,lbl_803C9778+0,-20);break;
+ case -53: fn_802165CC(d,lbl_803C9778+46,-16);break;
+ case -32: fn_802165CC(d,lbl_803C9778+85,-10);break;
+ case -16: fn_802165CC(d,lbl_803C9778+109,-5);break;
+ case -8: fn_802165CC(d,lbl_803C9778+122,-3);break;
+ case -7: fn_802165CC(d,lbl_803C9778+129,-3);break;
+ case -6: fn_802165CC(d,lbl_803C9778+135,-2);break;
+ case -5: fn_802165CC(d,lbl_803C9778+141,-2);break;
+ case -4: fn_802165CC(d,lbl_803C9778+146,-2);break;
+ case -3: fn_802165CC(d,lbl_803C9778+150,-1);break;
+ case -2: fn_802165CC(d,lbl_803C9778+154,-1);break;
+ case -1: fn_802165CC(d,lbl_803C9778+157,-1);break;
+ case 0: fn_802165CC(d,lbl_803C9778+159,0);break;
+ case 1: fn_802165CC(d,lbl_803C9778+161,0);break;
+ case 2: fn_802165CC(d,lbl_803C9778+163,0);break;
+ case 3: fn_802165CC(d,lbl_803C9778+165,0);break;
+ case 4: fn_802165CC(d,lbl_803C9778+167,1);break;
+ case 5: fn_802165CC(d,lbl_803C9778+170,1);break;
+ case 6: fn_802165CC(d,lbl_803C9778+173,1);break;
+ case 7: fn_802165CC(d,lbl_803C9778+176,2);break;
+ case 8: fn_802165CC(d,lbl_803C9778+180,2);break;
+ default:
+ fn_802166B8(&temp,arg1/2);
+ fn_80216344(d,&temp,&temp);
+ if(arg1&1) {
+ copy=*d;
+ if(arg1>0) fn_802165CC(&temp,lbl_803C9778+161,0);
+ else fn_802165CC(&temp,lbl_803C9778+157,-1);
+ fn_80216344(d,&copy,&temp);
+ }
+ }
+}
+
 s32 fn_802169D4(u8 *x, u8 *y) {
     s32 i, n;
 
