@@ -493,6 +493,11 @@ static inline void LoadColor_8002F978(void *self, f32 *p) {
     SetColor_8002F978(self, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]));
 }
 
+static inline void LoadVec3_8005A324(void *self, f32 *p) {
+    SetVec4_80031B38((char *) self + 0x40, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), 1.0f);
+    M2C_FIELD(self, s32 *, 0) |= 0x10000000;
+}
+
 static inline void LoadVec3_8005F2E4(void *self, f32 *p) {
     SetVec4_80031B38((char *) self + 0x38, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), 1.0f);
     M2C_FIELD(self, s32 *, 0) |= 0x10000000;
@@ -30636,12 +30641,12 @@ for(i=0,tableOffset=0,vectorOffset=0,curveOffset=0;i<M2C_FIELD(arg0,u32*,0x64);t
 point=(f32*)(M2C_FIELD(arg0,u8**,0x68)+vectorOffset);
 data=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),void**,0x30),u8**,4),void**,tableOffset),f32**,4);
 if(arg2){
-SetVec4_80031B38(point,ReadSwapF32(data+3),ReadSwapF32(data+5),ReadSwapF32(data+7),one);
-if(lbl_805715C0!=ReadSwapF32(data+4)||lbl_805715C0!=ReadSwapF32(data+6)||lbl_805715C0!=ReadSwapF32(data+8)){
+SetVec4_80031B38(point,SwapF32p_8004747C(data+3),SwapF32p_8004747C(data+5),SwapF32p_8004747C(data+7),one);
+if(lbl_805715C0!=SwapF32p_8004747C(data+4)||lbl_805715C0!=SwapF32p_8004747C(data+6)||lbl_805715C0!=SwapF32p_8004747C(data+8)){
 SetVec4_80031B38(point,
-ReadSwapF32(data+4)*(fn_8039E128(lbl_805715C8)-one)+point[0],
-ReadSwapF32(data+6)*(fn_8039E128(lbl_805715C8)-one)+point[1],
-ReadSwapF32(data+8)*(fn_8039E128(lbl_805715C8)-one)+point[2],one);
+SwapF32p_8004747C(data+4)*(fn_8039E128(lbl_805715C8)-one)+point[0],
+SwapF32p_8004747C(data+6)*(fn_8039E128(lbl_805715C8)-one)+point[1],
+SwapF32p_8004747C(data+8)*(fn_8039E128(lbl_805715C8)-one)+point[2],one);
 }}
 switch((s32)SwapU32_80048E44(((u32*)data)[1])){
 case -1:
@@ -30653,8 +30658,8 @@ case 0:CopyVec4_80014FB4(&position,(Vec4_8003EB0C*)point);break;
 case 1:fn_8039E5C8((f32*)&position,(void*)((u32)arg0+0x114),point);break;
 case 2:fn_8039E528(&offset,arg1);fn_803A11D0(&temp,point,&offset);sum=temp;CopyVec4_80014FB4(&position,&sum);fn_8039E5C8((f32*)&position,(u8*)arg0+0x114,(f32*)&position);break;
 }
-fn_8037ED84(M2C_FIELD(arg0,u8**,0x60)+curveOffset,ReadSwapF32(data),position.x,position.y,position.z,
-ReadSwapF32(data+9),ReadSwapF32(data+10),ReadSwapF32(data+11),ReadSwapF32(data+12),ReadSwapF32(data+13));
+fn_8037ED84(M2C_FIELD(arg0,u8**,0x60)+curveOffset,SwapF32p_8004747C(data),position.x,position.y,position.z,
+SwapF32p_8004747C(data+9),SwapF32p_8004747C(data+10),SwapF32p_8004747C(data+11),SwapF32p_8004747C(data+12),SwapF32p_8004747C(data+13));
 }
 fn_8037E458((u8*)arg0+0x34,M2C_FIELD(arg0,void**,0x60),M2C_FIELD(arg0,u32*,0x64));
 one=lbl_805715C4;t=lbl_805715C0;step=one/(M2C_FIELD(arg0,f32*,0x78)-one);sample=M2C_FIELD(arg0,u8**,0x70);
@@ -31092,6 +31097,12 @@ void fn_8005A2BC(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 s32 fn_8005A31C(void) {
     return 1;
 }
+
+#pragma dont_inline off
+void fn_8005A324(void *arg0) {
+LoadVec3_8005F2E4(arg0, M2C_FIELD(arg0, f32 **, 0x2C));
+}
+#pragma dont_inline reset
 
 void fn_8005A39C(void *arg0) {
     void fn_803A12B0(void *, void *, f32);
