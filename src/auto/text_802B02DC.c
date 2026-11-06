@@ -640,10 +640,11 @@ void fn_802B1680(void *arg0) {
     fn_802B0D90(arg0);
 }
 
-M2C_UNK fn_802B1690(s32 arg0) {
-    return M2C_FIELD(*(u8 **)arg0, M2C_UNK (**)(s32), 0x10)(arg0);
+#pragma cplusplus on
+extern "C" M2C_UNK fn_802B1690(s32 arg0) {
+    return ((WsdSource *)arg0)->v2();
 }
-
+#pragma cplusplus reset
 void fn_802B16A0(s32 arg0) {
 
 }
