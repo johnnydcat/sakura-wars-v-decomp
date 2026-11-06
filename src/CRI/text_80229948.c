@@ -34372,11 +34372,11 @@ void fn_8028C410(s32 arg0) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-s32 fn_8028C42C(void *arg0,s32 arg1){
+s32 fn_8028C42C(s32 *arg0,s32 arg1){
 extern void *lbl_80570108;extern s32 lbl_8057010C,lbl_80570110;extern u8 lbl_803D2B50[],lbl_8048A910[];
 void fn_8028C764(void);void *fn_80291C28(void);void fn_80291C20(s32);s32 fn_80290664(s32,s32,s32);void fn_802929BC(void);
-s32 *config=(s32*)arg0;
-const u8 *a,*b; void *table; s32 voices,files,channels,bytes;void *driver; s32 err,i; s32 total,base,voiceBytes,fileBytes;u8 *p;
+s32 *config=arg0;
+const u8 *a,*b; void *table; s32 files,channels,voices,bytes;void *driver; s32 err,i; s32 total,base;u8 *p;
 if(!config||!arg1)return -100;
 if(!config[3])return -100;
 if(config[0]<1)return -100;
@@ -34386,7 +34386,7 @@ fn_8028C764();table=fn_80291C28();
 if((*(s32(**)(void*))table)(table)!=0)return -203;
 channels=config[2];voices=config[0];files=config[1];
 base=config[3];
-fileBytes=files*(channels*0x30+0x4c);voiceBytes=(voices+1)*0x3c;total=voiceBytes+fileBytes+0x10d0;
+total=(voices+1)*0x3c+files*(channels*0x30+0x4c)+0x10d0;
 lbl_80570108=(void*)((base+7)&~7);
 bytes=total-((s32)lbl_80570108-base);
 memset(lbl_80570108,0,bytes);
@@ -34662,7 +34662,7 @@ return 0;
 }
 
 void fn_8028E3D0(void) {
-void fn_8028E07C(void *);
+s32 fn_8028E07C(void *);
 void fn_80291C18(void);
 void fn_80291C1C(void);
 extern void *lbl_80570108;
