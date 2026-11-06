@@ -171,6 +171,11 @@ static inline void PushString8009B1B0(void *root,const char *str) {
  if(str && *(s8*)str){len=strlen(str);if(!str || len<=0)obj=0;else obj=(void*)fn_803ACD98((u8*)p+8,str,len,0);M2C_FIELD(p,void**,8)=obj;}else M2C_FIELD(p,void**,8)=0;
 }
 
+static inline void *StrRef_create(void **self,const char *s,s32 len) {
+ s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);
+ if(!s || len<=0)return 0;
+ return (void *)fn_803ACD98(self,s,len,0);
+}
 static inline void StrRef_init(void **self, const char *s) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     u32 flag;
@@ -1413,23 +1418,22 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
 #pragma auto_inline off
 #pragma global_optimizer off
 M2C_UNK fn_8009AFF8(void **arg0,s32 value) {
-
 Variant *arg1=(Variant *)value;
 M2C_UNK fn_803AC664(void **,const char *,...);
+s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);
 extern char lbl_803B8A98[];
+const char *p;void *obj;s32 n;
 *arg0=0;
 if(arg1->type==0)goto c0;
 if(arg1->type==1)goto c1;
 if(arg1->type==2)goto c2;
 goto def;
-{
-c0: {s32 n;if(arg1->type==0)n=arg1->value.i;else if(arg1->type==1)n=(s32)arg1->value.f;else n=0;fn_803AC664(arg0,lbl_803B8A98,n);} goto done;
-c1: {extern const f32 lbl_80571B70;f32 f;if(arg1->type==0)f=(f32)arg1->value.i;else if(arg1->type==1)f=arg1->value.f;else f=lbl_80571B70;fn_803AC664(arg0,lbl_803B8A98+3,f);} goto done;
-c2: {const char *p;if(arg1->type!=2)p=(char *)lbl_8056ED60;else if(arg1->obj)p=(char *)arg1->obj+12;else p=(char *)lbl_8056FC10;fn_803AC664(arg0,lbl_803B8A98+6,p);} goto done;
-def: {const char *p=lbl_803B8A98+11;void *obj=*arg0;s32 n;
+c0: fn_803AC664(arg0,lbl_803B8A98,VariantInt(arg1));goto done;
+c1: fn_803AC664(arg0,lbl_803B8A98+3,VariantFormatFloat(arg1));goto done;
+c2: fn_803AC664(arg0,lbl_803B8A98+6,VariantFormatString(arg1));goto done;
+def: p=lbl_803B8A98+11;obj=*arg0;
 if(obj){n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(!n)fn_8037D0E8(obj,0);}
-if(p && *(s8 *)p){n=strlen(p);if(!p || n<=0)*arg0=0;else {s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);*arg0=(void *)fn_803ACD98(arg0,p,n,0);}}else *arg0=0;}
-}
+if(p && *(s8 *)p){n=strlen(p);if(!p || n<=0)*arg0=0;else *arg0=(void *)fn_803ACD98(arg0,p,n,0);}else *arg0=0;
 done:;
 }
 
@@ -3455,12 +3459,13 @@ u32 y;
     }
 }
 
+#pragma opt_common_subs off
 void fn_800A07C0(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     extern const f32 lbl_80571B90;
     Variant *r;
-
-    if (M2C_FIELD(arg0, s32 *, 0x24) == 1 || M2C_FIELD(arg0, s32 *, 0x38) == 1) {
+    s32 t = M2C_FIELD(arg0, s32 *, 0x38);
+    if (M2C_FIELD(arg0, s32 *, 0x24) == 1 || t == 1) {
         f32 x, y;
         if (M2C_FIELD(arg0, s32 *, 0x24) == 0) x = (f32) M2C_FIELD(arg0, s32 *, 0x14);
         else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) x = M2C_FIELD(arg0, f32 *, 0x14);
@@ -3486,7 +3491,7 @@ void fn_800A07C0(void *arg0) {
         fn_8009AE54((s32) arg0 + 0x29C, r);
     }
 }
-
+#pragma opt_common_subs reset
 void fn_800A0934(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
     M2C_UNK fn_80381560(s32);
@@ -4016,7 +4021,6 @@ M2C_UNK fn_800A19D4(void *arg0) {
     void *obj2;
     void *id;
     s32 i;
-    s32 count;
     Variant v;
     Variant v2;
 
@@ -4044,9 +4048,7 @@ M2C_UNK fn_800A19D4(void *arg0) {
         if ((s32) &v.obj != 0) {
             obj = v.obj;
             if ((s32) obj != 0) {
-                count = M2C_FIELD(obj, s32 *, 8) - 1;
-                M2C_FIELD(obj, s32 *, 8) = count;
-                if (count == 0) {
+                if (--M2C_FIELD(obj, s32 *, 8) == 0) {
                     fn_8037D0E8(obj, 0);
                 }
             }
@@ -4067,9 +4069,7 @@ M2C_UNK fn_800A19D4(void *arg0) {
         if ((s32) &v2.obj != 0) {
             obj = v2.obj;
             if ((s32) obj != 0) {
-                count = M2C_FIELD(obj, s32 *, 8) - 1;
-                M2C_FIELD(obj, s32 *, 8) = count;
-                if (count == 0) {
+                if (--M2C_FIELD(obj, s32 *, 8) == 0) {
                     fn_8037D0E8(obj, 0);
                 }
             }
