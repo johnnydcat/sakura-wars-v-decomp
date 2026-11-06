@@ -213,7 +213,8 @@ void *fn_8007F8AC(void *arg0, u32 arg1) {
     void *fn_8007FA0C(void *, void *, s32);
     void *node;
 
-    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = fn_8007FA0C(arg0, node, -1)) {
+    for (node = fn_8007F9D4(arg0, -1); node != NULL;
+         node = fn_8007FA0C(arg0, node, -1)) {
         if (arg1 == M2C_FIELD(node, u32 *, 0xA0)) {
             return node;
         }
