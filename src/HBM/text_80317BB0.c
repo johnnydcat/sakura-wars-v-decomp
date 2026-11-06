@@ -318,6 +318,7 @@ struct VTyped {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v20(s32);
 };
+extern "C" { static inline void **HBMGetNodeType(void *obj) { return ((VTyped*)obj)->getTypeInfo(); } }
 struct VHolder {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -3648,9 +3649,9 @@ void *fn_80328CC0(void*);
 void fn_80328F10(void*,u8,void*);
 void fn_80329000(void*,u8,s16);
 f32 bias,frame,value;
-u8 *group,*animation,*track,*resource;
-u32 *tracks,*offsets;
-s32 j,i;
+u8 *resource,*track,*animation,*group;
+u32 *offsets,*tracks;
+s32 i,j;
 void **textures;
 u8 index,component;
 s16 color,low,high;
@@ -3670,8 +3671,8 @@ if((s32)group[4]>0) {
 for(;j<group[4];tracks++,j++) {
 track=group+*tracks;
 color=(s16)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),colorFrame)+bias);
-low=-1024; if(color>=-1024) low=color;
-high=1023; if(low<=1023) high=low;
+low=color < -1024 ? -1024 : color;
+high=low > 1023 ? 1023 : low;
 fn_80329000(arg2,track[1],high);
 }}
 break; }
