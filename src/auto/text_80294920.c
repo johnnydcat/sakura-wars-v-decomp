@@ -1213,7 +1213,6 @@ void fn_80296DE0(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
-    s32 temp_r0_2;
     s32 temp_r4_2;
     s32 var_r0;
     s32 var_r4;
@@ -1225,6 +1224,8 @@ void fn_80296DE0(void *arg0) {
     void *temp_r5_2;
     s32 temp_r6_2;
     void *temp_r6;
+    s32 temp_r0_2;
+    s32 limit;
 
     enabled = OSDisableInterrupts();
     temp_r5 = M2C_FIELD(arg0,void **,0);
@@ -1257,8 +1258,11 @@ void fn_80296DE0(void *arg0) {
     temp_r0_2 = M2C_FIELD(arg0,u16 *,8) + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60);
     if (temp_r0_2 < 0) {
         M2C_FIELD(temp_r6,s16 *,0x94) = (s16) (-(s32) M2C_FIELD(arg0,u16 *,8) / 96);
-    } else if (temp_r0_2 > 0xFFFF) {
-        M2C_FIELD(temp_r6,s16 *,0x94) = (s16) ((0xFFFF - M2C_FIELD(arg0,u16 *,8)) / 96);
+    } else {
+      limit=0xFFFF;
+      if (temp_r0_2 > limit) {
+        M2C_FIELD(temp_r6,s16 *,0x94) = (s16) ((limit - M2C_FIELD(arg0,u16 *,8)) / 96);
+    }
     }
     temp_r4 = M2C_FIELD(arg0,void **,0);
     if (((s16) M2C_FIELD(temp_r4,s16 *,0x94) == 0) && ((s16) M2C_FIELD(arg0,s16 *,0xA) == 0)) {
@@ -1384,34 +1388,24 @@ M2C_UNK fn_80297320(void *arg0, u16 *arg1) {
     OSRestoreInterrupts(level);
 }
 
-void fn_80297510(void *arg0, u32 arg1, ...) {
-    typedef struct {
-        char gpr;
-        char fpr;
-        char reserved[2];
-        char *input_arg_area;
-        char *reg_save_area;
-    } va_list_t[1];
+#pragma cplusplus on
+extern "C" void fn_80297510(void *arg0, u32 arg1, ...) {
+    typedef struct { char gpr; char fpr; char reserved[2]; char *input_arg_area; char *reg_save_area; } va_list_t[1];
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     void *__va_arg(va_list_t, s32);
-    InterruptLock lock;
     va_list_t list;
     u16 buf[5];
     s32 i;
     s32 count;
 
-    lock.enabled = OSDisableInterrupts();
-    if (M2C_FIELD(arg0, void **, 0) == NULL) {
-        OSRestoreInterrupts(lock.enabled);
-        return;
-    }
+    ScopedInterruptLock lock;
+    if (M2C_FIELD(arg0, void **, 0) == NULL) return;
     if (arg1 == 1) {
         count = 2;
     } else if (arg1 == 2) {
         count = 5;
     } else {
-        OSRestoreInterrupts(lock.enabled);
         return;
     }
     __builtin_va_info(&list);
@@ -1430,9 +1424,8 @@ void fn_80297510(void *arg0, u32 arg1, ...) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0), u16 *, 0x14E) = buf[4];
         M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
     }
-    OSRestoreInterrupts(lock.enabled);
 }
-
+#pragma cplusplus reset
 void *fn_802976A0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     void *fn_80297730(void *, s32);
