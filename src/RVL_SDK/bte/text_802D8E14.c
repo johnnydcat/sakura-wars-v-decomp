@@ -1415,15 +1415,21 @@ s32 fn_802DFB14(void *arg0) {
         ((void (*)(void *, const void *, u8, u8, u8, u8, u8, u8)) fn_802D8840)
             ((void *) 0xd0002, lbl_8041B850, a[0], a[1], a[2], a[3], a[4], a[5]);
     }
-    for (i = 0, p = lbl_804D8ED8 + 0x34; i < 4; i++, p += 0x11c) {
+    i = 0;
+    p = lbl_804D8ED8 + 0x34;
+    while (1) {
         if (M2C_FIELD(p, u8 *, 0x119) != 0) {
             if (fn_8021864C(p + 8, arg0, 6) == 0) {
-                goto found;
+                break;
             }
         }
+        i++;
+        p += 0x11c;
+        if (i >= 4) {
+            p = NULL;
+            break;
+        }
     }
-    p = NULL;
-found:
     if (p != NULL) {
         return 1;
     }
@@ -3609,7 +3615,7 @@ s32 fn_802F40A0(void) {
 
 void fn_802F410C(void *arg0, u8 arg1) {
     u8 *fn_802F551C(void *);
-    void fn_802F6FC4(u8 *);
+    s32 fn_802F6FC4(u8 *);
     extern u8 lbl_804DBFA0[];
     u8 *p;
     s32 i;
@@ -3630,7 +3636,7 @@ void fn_802F410C(void *arg0, u8 arg1) {
 }
 
 void fn_802F418C(void) {
-    void fn_802F6FC4(u8 *);
+    s32 fn_802F6FC4(u8 *);
     extern u8 lbl_804DBFA0[];
     u8 *p;
     s32 i;
