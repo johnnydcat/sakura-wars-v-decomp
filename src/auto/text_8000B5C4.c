@@ -3165,7 +3165,6 @@ s32 fn_8000FD38(void) {
 }
 
 s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-#pragma scheduling on
     void *fn_803624D8(void *, s32);
     void *fn_8036E988(void *);
     void *fn_8035E538(void *, void *, void *, s32);
@@ -3209,7 +3208,7 @@ s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         v=(void *)fn_8000D760(0x98);
         if(v) v=fn_803696A4(v);
         p=M2C_FIELD(arg0,void **,0);
-        M2C_FIELD(arg0,void **,12)=v;
+        M2C_FIELD(arg0,s32 *,12)=(s32)v;
         if(p && M2C_FIELD(arg0,void **,4) && M2C_FIELD(arg0,void **,8) && v) {
             if(arg1) {
                 fn_80362BB0(p);
@@ -35699,8 +35698,8 @@ void fn_8006C4A4(void *arg0, s32 arg1) {
     fn(obj, &f);
 }
 
-#pragma cplusplus on
-extern "C" void fn_8006C694(void *arg0, s32 arg1, f32 *arg2) {
+#pragma cplusplus off
+void fn_8006C694(void *arg0, s32 arg1, f32 *arg2) {
     M2C_UNK fn_8037D0E8(void *,s32);
     void *fn_803ACD98(void *,const char *,s32,s32);
     unsigned long strlen(const char *);
@@ -35715,15 +35714,17 @@ extern "C" void fn_8006C694(void *arg0, s32 arg1, f32 *arg2) {
     const char *name;
     void *str;
     s32 len;
-    VTask *obj;
+    void *obj;
     f32 v;
+    s32 kind=0;
+    s32 type=1;
     handle=fn_80095D1C(0x105);
     if(handle) {
         node=(Node8006CA80*)fn_803AF2B4(fn_8006CA80(arg0,arg1),0);
         names=lbl_803B84C0;
-        value=arg2; namep=names.names; i=0;
-        do {
-            f32 v=*value; node->type=1; node->kind=0; node->value.real=v;
+        value=arg2; namep=names.names;
+        for(i=0;i<6;i++,value++,namep++) {
+            f32 v=*value; node->kind=kind; node->type=type; node->value.real=v;
             str=node->str;
             if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
             node->str=NULL;
@@ -35737,21 +35738,23 @@ extern "C" void fn_8006C694(void *arg0, s32 arg1, f32 *arg2) {
                 node->name=str;
             } else node->name=NULL;
             node=(Node8006CA80*)fn_803AF3A8((s32)node);
-            i++;value++;namep++;
-        } while(i<6);
-        v=arg2[0];obj=M2C_FIELD(arg0,VTask**,0xFC);a.value=v;a.type=2;obj->v14(&a);
-        v=arg2[1];obj=M2C_FIELD(arg0,VTask**,0x104);b.value=v;b.type=2;obj->v14(&b);
-        v=arg2[2];obj=M2C_FIELD(arg0,VTask**,0x10C);c.value=v;c.type=2;obj->v14(&c);
-        v=arg2[3];obj=M2C_FIELD(arg0,VTask**,0x100);d.value=v;d.type=2;obj->v14(&d);
-        v=arg2[4];obj=M2C_FIELD(arg0,VTask**,0x108);e.value=v;e.type=2;obj->v14(&e);
-        v=arg2[5];obj=M2C_FIELD(arg0,VTask**,0x110);f.value=v;f.type=2;obj->v14(&f);
+        }
+
+#pragma cplusplus on
+        v=arg2[0];obj=M2C_FIELD(arg0,VTask**,0xFC);a.value=v;a.type=2;((VTask*)obj)->v14(&a);
+        v=arg2[1];obj=M2C_FIELD(arg0,VTask**,0x104);b.value=v;b.type=2;((VTask*)obj)->v14(&b);
+        v=arg2[2];obj=M2C_FIELD(arg0,VTask**,0x10C);c.value=v;c.type=2;((VTask*)obj)->v14(&c);
+        v=arg2[3];obj=M2C_FIELD(arg0,VTask**,0x100);d.value=v;d.type=2;((VTask*)obj)->v14(&d);
+        v=arg2[4];obj=M2C_FIELD(arg0,VTask**,0x108);e.value=v;e.type=2;((VTask*)obj)->v14(&e);
+        v=arg2[5];obj=M2C_FIELD(arg0,VTask**,0x110);f.value=v;f.type=2;((VTask*)obj)->v14(&f);
+#pragma cplusplus off
         params=lbl_803B84D8;
         params.values[0]=arg2[0];params.values[1]=arg2[1];params.values[2]=arg2[2];
         params.values[3]=arg2[3];params.values[4]=arg2[4];params.values[5]=arg2[5];
         fn_8007FCE8((void*)handle,&params);
     }
 }
-#pragma cplusplus reset
+#pragma cplusplus off
 
 #pragma global_optimizer reset
 #pragma cplusplus reset
