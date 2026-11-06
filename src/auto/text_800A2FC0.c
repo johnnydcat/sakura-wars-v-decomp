@@ -31625,12 +31625,12 @@ M2C_UNK fn_800EC560(s32 arg0) {
 }
 
 #pragma dont_inline on
-void fn_800EC5AC(void) {
+s32 fn_800EC5AC(s32 arg0) {
     M2C_UNK fn_800EC560();
     M2C_UNK fn_800EE1A4(void);
 
-    fn_800EC560();
-    fn_800EE1A4();
+    fn_800EC560(arg0);
+    return fn_800EE1A4();
 }
 #pragma dont_inline off
 
