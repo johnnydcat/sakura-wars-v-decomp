@@ -6382,6 +6382,7 @@ s32 fn_8023B1D0(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#pragma global_optimizer off
 void fn_8023B294(void *arg0) {
  s32 first[2],rest[2];
  s32 capacity,n,size,used;
@@ -6415,6 +6416,7 @@ case 1: p=M2C_FIELD(arg0,u8**,0x28);M2C_FIELD(arg0,u8**,0x28)=p+1;M2C_FIELD(arg0
 case 4: p=M2C_FIELD(arg0,u8**,0x28);M2C_FIELD(arg0,u8**,0x28)=p+4;M2C_FIELD(arg0,u32*,8)=(p[3]|((p[2]|((p[1]|((p[0]|(M2C_FIELD(arg0,u32*,8)<<8))<<8))<<8))<<8));M2C_FIELD(arg0,s32*,0xC)+=32;M2C_FIELD(arg0,s32*,0x24)-=4;break;
 }
 }
+#pragma global_optimizer reset
 
 s32 fn_8023B4D8(void *arg0, s32 arg1) {
     void fn_8023B294();
@@ -9339,7 +9341,8 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-s32 oldAvailable,oldTotal,remainder,capacity,newPosition;
+u32 oldAvailable,oldTotal;
+s32 remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
 if(!state->active) {message=lbl_803CDD58+0x77;fn_80249918(sp48,64,lbl_803CDD58+0x127);fn_8024992C(sp48,64,message);fn_80244D04(sp48);return;}
@@ -9355,8 +9358,7 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
 oldAvailable=state->available10;oldTotal=state->total28;
 newPosition=state->position14+arg2;capacity=state->size;
-remainder=newPosition/capacity;
-state->position14=newPosition-remainder*capacity;
+state->position14= (remainder=newPosition%capacity);
 state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal+M2C_FIELD(arg3,s32*,4);
 }
@@ -9370,8 +9372,7 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
 oldAvailable=state->availableC;oldTotal=state->total30;
 newPosition=state->position18+arg2;capacity=state->size;
-remainder=newPosition/capacity;
-state->position18=newPosition-remainder*capacity;
+state->position18= (remainder=newPosition%capacity);
 state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal+M2C_FIELD(arg3,s32*,4);
 }
@@ -12576,8 +12577,10 @@ M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
 extern const char lbl_803CEA50[];
 CriInfo64 info;
 s32 value;
-void *handle,*p,*entry;
-s32 type,ring,found,i;
+s32 found;
+s32 ring;
+void *handle,*p,*entry,*scan;
+s32 type,i;
 u32 high,low;
 if(fn_80253358((s32*)arg0)!=1) {fn_8024E658((s32)(lbl_803CEA50+0x2EE));return;}
 memset(arg1,0,4);
@@ -12588,9 +12591,9 @@ fn_8027FE28(handle,&value);
 fn_8027E764(handle,&info);
 ring=M2C_FIELD(arg0,s32 *,0xD8)%8;
 found=-1;
-p=arg0;
-for(i=0;i<32;i++,p=(u8*)p+16) {
-if(M2C_FIELD(p,s32 *,0x2A4)==1) {found=i;break;}
+scan=arg0;
+for(i=0;i<32;i++,scan=(u8*)scan+16) {
+if(M2C_FIELD(scan,s32 *,0x2A4)==1) {found=i;break;}
 }
 M2C_FIELD(arg1,s32 *,0)=1;
 M2C_FIELD(arg1,s32 *,4)=M2C_FIELD(arg0,s32 *,8);
