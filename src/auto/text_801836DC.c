@@ -792,6 +792,27 @@ struct Vt10Actor {
     virtual s32 v23(s32 arg0, s32 arg1);
 };
 
+struct VtStageUnit {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+    virtual void v10(); virtual void v11();
+    virtual void v12(s32 arg0);
+    virtual void v13();
+    virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+    virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
+    virtual s32 v20(s32 arg0, s32 arg1);
+    virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
+    virtual void v2C(s32 arg0, s32 arg1, s32 arg2);
+    virtual void v2D(s32 arg0);
+};
+
 struct FlagObj {
     u8 pad[4];
     u32 flag31 : 1;
@@ -20376,8 +20397,9 @@ extern "C" void fn_801BA068(void *arg0) {
     extern const char lbl_803C3550[];
     extern void *lbl_8056FF88;
     struct Sub14Vt { u8 pad[4]; virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0; };
-    void *obj;
+    void *actor;
     void *cfg;
+    void *obj;
     s32 slot;
     void *res;
     void *p;
@@ -20392,11 +20414,11 @@ extern "C" void fn_801BA068(void *arg0) {
         if (M2C_FIELD(arg0, f32 *, 0x58) > lbl_80573764) break;
         M2C_FIELD(arg0, s32 *, 0x50)++;
     case 1:
-        obj = M2C_FIELD(arg0, void **, 0x48);
-        if (!M2C_FIELD(obj, void **, 0x21C)) res = NULL;
+        actor = M2C_FIELD(arg0, void **, 0x48);
+        if (!M2C_FIELD(actor, void **, 0x21C)) res = NULL;
         else {
-            index = fn_801B2D10(obj, 0x36);
-            table = M2C_FIELD(obj, void **, 0x21C);
+            index = fn_801B2D10(actor, 0x36);
+            table = M2C_FIELD(actor, void **, 0x21C);
             if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
             else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
             if (entry) {
@@ -20436,11 +20458,11 @@ extern "C" void fn_801BA068(void *arg0) {
         }
         M2C_FIELD(arg0, s32 *, 0x50)++;
     case 3:
-        obj = M2C_FIELD(arg0, void **, 0x48);
-        if (!M2C_FIELD(obj, void **, 0x21C)) res = NULL;
+        actor = M2C_FIELD(arg0, void **, 0x48);
+        if (!M2C_FIELD(actor, void **, 0x21C)) res = NULL;
         else {
-            index = fn_801B2D10(obj, 0x36);
-            table = M2C_FIELD(obj, void **, 0x21C);
+            index = fn_801B2D10(actor, 0x36);
+            table = M2C_FIELD(actor, void **, 0x21C);
             if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
             else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
             if (entry) {
@@ -20490,15 +20512,19 @@ extern "C" void fn_801BA068(void *arg0) {
         ((Sub14Vt *)((u8 *)obj + 0x14))->v03(mode, 1);
         if (M2C_FIELD(arg0, s32 *, 0x4C) == 1 && slot >= 0) {
             s32 st;
-            cfg = (u8 *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), u8 **, 0x238) + slot * 8 + 0x554;
+            res = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), u8 **, 0x238) + slot * 8;
+            p = (u8 *)res + 0x554;
             st = fn_8019F8C0((u8 *)arg0 + 0x34);
-            if (cfg && st != 0x15 && st != 0x16) {
-                fn_801A2CF0(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0, M2C_FIELD(cfg, s32 *, 0), 0, M2C_FIELD(cfg, f32 *, 4));
+            if (p && st != 0x15 && st != 0x16) {
+                fn_801A2CF0(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0, M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
             }
         }
         ((StateObj *)((u8 *)arg0 + 0x34))->SetState(0x5C);
-        M2C_FIELD(arg0, f32 *, 0x58) = lbl_8057376C;
-        M2C_FIELD(arg0, s32 *, 0x50)++;
+        {
+            s32 s = M2C_FIELD(arg0, s32 *, 0x50);
+            M2C_FIELD(arg0, f32 *, 0x58) = lbl_8057376C;
+            M2C_FIELD(arg0, s32 *, 0x50) = s + 1;
+        }
     case 4:
         if (fn_80188810()) { fn_801BACF8(arg0); break; }
         if (M2C_FIELD(arg0, f32 *, 0x58) > lbl_80573764) break;
