@@ -4588,12 +4588,12 @@ s32 fn_80235798(void *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
     void fn_80249940(s32, s32, s32, ...);
     M2C_UNK fn_80234664(char *, s32, s16 *, s16 *, s16 *);
     extern const u8 lbl_803CC4C0[];
-    extern s32 lbl_8040C400;
+    extern s32 lbl_8040C400[2];
     extern s32 lbl_80453AA0[];
     char buf[0x10];
     s16 *def = (s16 *)lbl_80453AA0;
 
-    if (lbl_8040C400 == 0) {
+    if (lbl_8040C400[0] == 0) {
         if (M2C_FIELD(arg0, u8 *, 0xEC) < 4) {
             *arg2 = 0;
             *arg3 = 0;
@@ -9232,7 +9232,7 @@ return result;
 void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
-    M2C_UNK fn_80242DE4(s32, s32, s32, s32);
+    void fn_80242DE4(s32, s32, s32, s32);
 
     fn_80244C90();
     fn_80242DE4(arg0, arg1, arg2, arg3);
@@ -22505,6 +22505,7 @@ void fn_8027C910(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#pragma dont_inline off
 s32 fn_8027C940(s32 arg0) {
 s32 fn_80272D98(void *);
 void fn_802709C0(s32,s32,s32);
@@ -22528,7 +22529,7 @@ if(p) {M2C_FIELD(lbl_80414714,void **,12)=(void *)arg0; M2C_FIELD(*(void **)p,vo
 state=M2C_FIELD((void *)arg0,s32 *,0x54);
 if(state==1) fn_802709C0((s32)arg0,M2C_FIELD((void *)arg0,s32 *,0x1FEC),0);
 else {
-if(state==4 && (v=fn_80280C78((void *)arg0,7,7,0,0))!=0) {} else {M2C_FIELD((void *)arg0,s32 *,0x54)=1;v=0;M2C_FIELD((void *)arg0,s32 *,0x58)=1;}
+v=CriStopState_8027C940((void *)arg0);
 if(v==0) {M2C_FIELD((void *)arg0,s32 *,0x58)=0;M2C_FIELD((void *)arg0,s32 *,0x54)=0;M2C_FIELD(lbl_80477270,s32 *,0x1F0)=1;fn_8027CDF8((void *)arg0);M2C_FIELD(lbl_80477270,s32 *,0x1F0)=0;}
 }
 fn_80271E0C((u8 *)arg0+0x88);
@@ -22545,7 +22546,7 @@ p=lbl_8047726C[0];
 if(p) M2C_FIELD(*(void **)p,void (**)(void *,u8 *),0x24)(p,lbl_80414714+0x6C);
 return result;
 }
-
+#pragma dont_inline reset
 s32 fn_8027CB58(void *arg0) {
 s32 fn_80272BE8(M2C_UNK, M2C_UNK);
 s32 fn_80272D98();
@@ -28955,23 +28956,20 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma use_lmw_stmw on
-void *fn_8028C014(s8 *name, void *value) {
+void *fn_8028C014(s8 *name, s32 value) {
 extern void *lbl_80570108;
 u32 strlen(s8 *);
 u8 *entry;
 s32 offset;
 s32 index;
-s32 channels;
-u8 *base;
-s32 count;
 void *work;
 void *handle;
-void *arg1=value;
+s32 arg1=value;
 s8 *arg0=name;
 if (strlen(arg0)-1>7U) return NULL;
-count=M2C_FIELD(lbl_80570108,s32*,8);
-channels=M2C_FIELD(lbl_80570108,s32*,12);
-base=M2C_FIELD(lbl_80570108,u8**,0x28);
+{const s32 count=M2C_FIELD(lbl_80570108,s32*,8);
+const s32 channels=M2C_FIELD(lbl_80570108,s32*,12);
+u8 *const base=M2C_FIELD(lbl_80570108,u8**,0x28);
 if(arg0) {
 s32 n=strlen(arg0)+1;
 u8 *p=(u8*)arg0;
@@ -28987,7 +28985,7 @@ offset=index*0x34;
 entry=base+offset;
 memset(entry,0,0x34);
 fn_80249920((s32)(entry+0x16),9,(s32)arg0,8);
-M2C_FIELD(entry,void**,0)=arg1;
+M2C_FIELD(entry,s32*,0)=arg1;
 M2C_FIELD(entry,s32*,0x20)=0;
 memset(entry+0x24,0,8);
 {
@@ -29011,6 +29009,7 @@ if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=N
 return NULL;
 }
 return entry;
+}
 }
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
@@ -30521,18 +30520,19 @@ if(!M2C_FIELD(obj,s32 *,0x48)) fn_802709C0(arg0,M2C_FIELD(arg0,s32 *,0x20B8),1);
 #pragma use_lmw_stmw reset
 #pragma pop
 
+#pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
 s32 fn_80240520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 u32 strlen(s8 *);
 extern const char lbl_803CD608[920];
-u8 *entry;
 s32 id,prev;
+u8 *entry;
 u32 len,i;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
 if(M2C_FIELD(arg0,s32*,0x24)>=16) return -1;
 if(!arg1) { fn_8023FBE8(lbl_803CD608+0xDA); return -1; }
 entry=(u8*)arg0+M2C_FIELD(arg0,s32*,0x1C)*32;
-prev=M2C_FIELD(arg0,s32*,0x38+((M2C_FIELD(arg0,s32*,0x1C)+15)%16)*32);
+prev=M2C_FIELD((u8*)arg0+((M2C_FIELD(arg0,s32*,0x1C)+15)%16)*32,s32*,0x38);
 id=prev==0x7FFFFFFF ? 0 : prev+1;
 M2C_FIELD(entry,s32*,0x38)=id;
 M2C_FIELD(entry,s32*,0x3C)=arg1;
@@ -30550,3 +30550,4 @@ if(M2C_FIELD(arg0,s8*,1)==1) M2C_FIELD(arg0,s8*,1)=2;
 return id;
 }
 #pragma use_lmw_stmw reset
+#pragma opt_strength_reduction reset
