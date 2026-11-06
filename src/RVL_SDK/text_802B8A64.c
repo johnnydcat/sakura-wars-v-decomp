@@ -80,7 +80,7 @@ extern u8 lbl_804AC628[];
 #include "stdarg.h"
 extern u8 lbl_804AA480[1872];
 extern s32 lbl_805703B0;
-static inline u8 *WudGetDev802C(u32 i) {
+static inline u8 *WudGetDev802C(u8 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     u8 *dev;
@@ -3074,8 +3074,8 @@ s32 fn_802CD480(void) {
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
-    u8 *dev;
     s32 i;
+    u8 *dev;
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
@@ -3723,13 +3723,14 @@ void fn_802D0E30(void *arg0) {
  void fn_802DE278(void *,u16,u8,u8,BteDeviceConfig *);
  extern u8 lbl_80419158[];
  BteDeviceConfig config,copy;
- u8 *str=lbl_80419158; u8 *base=lbl_804AA480; u8 *p; s32 level; u8 status;
+ u8 *str=&lbl_80419158[0]; u8 *base=lbl_804AA480; u8 *p; s32 level; u8 status;
  level=OSDisableInterrupts();
  p=fn_802D1110(arg0);
  status=fn_802DBBDC(p+0x40,p+0x46,0,0);
  fn_802D33E0((s32)(str+0x97C),status);
  if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=lbl_80419158;
+ config.value=0xD9;
+ config.data=&lbl_80419158[0];
  fn_802D33E0((s32)(str+0x998));
  copy=config;
  fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
