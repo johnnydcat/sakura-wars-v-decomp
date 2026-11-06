@@ -2844,6 +2844,11 @@ s32 fn_802D78C0(s32 arg0){
  fn_802D7630(lbl_804D5108,arg0);return 1;
 }
 
+s32 fn_802D78F0(s32 arg0){
+ void fn_802D7290(u16);
+ fn_802D7290((u16)(arg0-8-M2C_FIELD(lbl_804D5108,u16*,0x12)));return 0;
+}
+
 s32 fn_802D7930(void) {
     return 0x14A78;
 }
