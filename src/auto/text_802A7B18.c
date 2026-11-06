@@ -168,8 +168,9 @@ struct VNode : VNodeBase {
 };
 static inline void NotifyNode(void *node) { ((VNode *)node)->slot2(); }
 static inline void VList_Call1(VNode **head) {
+    VNode *end = (VNode *) head;
     VNode *it = *head;
-    while (it != (VNode *) head) {
+    while (it != end) {
         VNode *cur = it;
         it = *(VNode **) it;
         cur->slot1();
@@ -530,54 +531,25 @@ extern "C" void fn_802AFB40();
 extern "C" void fn_802AF410();
 #pragma opt_common_subs off
 extern "C" void fn_802A8020(void *arg0) {
-    struct Link {
-        VNode *next;
-    };
-    struct Mgr {
-        u8 pad[0x37C];
-        Link active;
-        u8 pad2[8];
-        Link pending;
-        u8 pad3[4];
-        u32 ticks;
-    };
-    Mgr *self = (Mgr *) arg0;
-    VNode *it;
-    VNode *it2;
-    u32 start;
     s32 lock;
+    u32 start;
 
-    lock = (s32) self + 0x354;
+    lock = (s32) arg0 + 0x354;
     fn_803519D0(lock);
-    for (it = self->active.next; it != (VNode *) &self->active;) {
-        VNode *cur = it;
-        it = *(VNode **) it;
-        cur->slot1();
-    }
+    VList_Call1((VNode **) ((u8 *) arg0 + 0x37C));
     start = OSGetTick();
     fn_802976A0();
     fn_80297CC0();
     fn_802939F0();
     fn_80293C80();
-    for (it2 = self->pending.next; it2 != (VNode *) &self->pending;) {
-        VNode *cur = it2;
-        it2 = *(VNode **) it2;
-        cur->slot1();
-    }
+    VList_Call1((VNode **) ((u8 *) arg0 + 0x388));
     fn_8029A410();
     fn_8029A5A0();
     fn_802AFB40();
     fn_802AF000();
     fn_802AF410();
-    {
-        u32 end = OSGetTick();
-        self->ticks = end - start;
-    }
-    for (it2 = self->active.next; it2 != (VNode *) &self->active;) {
-        VNode *cur = it2;
-        it2 = *(VNode **) it2;
-        cur->slot2();
-    }
+    *(u32 *) ((u8 *) arg0 + 0x390) = OSGetTick() - start;
+    VList_Call2((VNode **) ((u8 *) arg0 + 0x37C));
     fn_80351AB0(lock);
 }
 #pragma opt_common_subs reset
