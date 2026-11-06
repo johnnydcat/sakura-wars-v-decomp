@@ -39589,24 +39589,20 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[0] = 1;
 }
 
-#pragma scheduling off
 void fn_80287BC4(s32 *arg0) {
     void fn_80287EEC(s32 *);
     void fn_80287D44(s32 *);
     extern u8 lbl_8048A048[1320];
-    s32 *a;
-    s32 *b;
+    s32 *obj;
 
     if (arg0 != NULL) {
-        arg0[0] = 0;
-        a = M2C_FIELD(arg0, s32 **, 0x24);
-        b = M2C_FIELD(arg0, s32 **, 0x30);
-        fn_80287EEC(a);
-        fn_80287D44(b);
+        obj = arg0;
+        obj[0] = 0;
+        fn_80287EEC(M2C_FIELD(arg0, s32 **, 0x24));
+        fn_80287D44(M2C_FIELD(obj, s32 **, 0x30));
         M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
     }
 }
-#pragma scheduling reset
 
 s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8048A048[1320];
