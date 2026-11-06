@@ -6,6 +6,10 @@ struct SeqCommandParser {
  virtual void note(void *, s32, s32, s32, s32);
 };
 #pragma cplusplus reset
+static inline u8 SoundAlpha(void *snd) {
+ if (M2C_FIELD(snd, u16 *, 0xA4) >= M2C_FIELD(snd, u16 *, 0xA2)) return M2C_FIELD(snd, u8 *, 0xA1);
+ return M2C_FIELD(snd, u8 *, 0xA0) + M2C_FIELD(snd, u16 *, 0xA4) * (M2C_FIELD(snd, u8 *, 0xA1) - M2C_FIELD(snd, u8 *, 0xA0)) / M2C_FIELD(snd, u16 *, 0xA2);
+}
 static inline f32 SoundFadeOffset(void *snd) {
  if (M2C_FIELD(snd, f32 *, 0x84) == 0.0f) return 0.0f;
  if (M2C_FIELD(snd, s32 *, 0x88) >= M2C_FIELD(snd, s32 *, 0x8C)) return 0.0f;
@@ -782,9 +786,9 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     extern const f32 lbl_80575040, lbl_80575044, lbl_80575048, lbl_8057504C, lbl_80575050;
     f32 pos[3];
     f32 scale[4];
+    s32 i;
     void (*cb)(void *, s32, s32);
     LiveObj *obj;
-    char *pool;
     f32 fade;
     f32 vol;
     f32 pan;
@@ -798,10 +802,10 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     f32 vol2;
     f32 sum;
     u8 alpha;
-    u8 mode;
-    s32 i;
     s32 cur, max;
     u16 total, count;
+    u8 mode;
+    char *pool;
 
     if (M2C_FIELD(arg0, u8 *, 0x36) == 0) {
         return;
@@ -894,7 +898,8 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     f23 = lbl_80575044;
     f23 *= M2C_FIELD(arg0, f32 *, 0x9C);
     f23 *= M2C_FIELD(arg0, f32 *, 0x44);
-    f28 = fn_802AF6C0((s32)(lbl_80575050 * sum)) * f23;
+    f28 = fn_802AF6C0((s32)(lbl_80575050 * sum));
+    f28 *= f23;
     f27 = lbl_80575040;
     f27 += M2C_FIELD(arg0, f32 *, 0x94);
     f27 += M2C_FIELD(arg0, f32 *, 0x48);
@@ -911,13 +916,12 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     mode = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    pos[0] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64);
-    pos[1] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x68);
-    pos[2] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x6C);
-    scale[0] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x70);
-    scale[1] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x74);
-    scale[2] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x78);
-    scale[3] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x7C);
+    for (i = 0; i < 3; i++) {
+        pos[i] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64 + i * 4);
+    }
+    for (i = 0; i < 4; i++) {
+        scale[i] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x70 + i * 4);
+    }
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
