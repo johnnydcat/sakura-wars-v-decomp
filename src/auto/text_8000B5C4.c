@@ -37436,27 +37436,30 @@ extern "C" void fn_80067390(void *arg0) {
  fn_800687F4(arg0,id,value);
  if(M2C_FIELD(arg0,void **,0xFC)) { u64 e=M2C_FIELD(arg0,VValue **,0xFC)->v13(); fn_80068830(arg0,fn_800B4758(&e)); }
  if(M2C_FIELD(arg0,void **,0x100)) {
- u64 h=M2C_FIELD(arg0,VValue **,0x10C)->v13(); f32 w=fn_800B4758(&h);
- u64 g=M2C_FIELD(arg0,VValue **,0x108)->v13(); f32 z=fn_800B4758(&g);
- u64 f=M2C_FIELD(arg0,VValue **,0x104)->v13(); f32 y=fn_800B4758(&f);
- u64 e=M2C_FIELD(arg0,VValue **,0x100)->v13(); f32 x=fn_800B4758(&e);
+ u64 e,f,g,h;
+ h=M2C_FIELD(arg0,VValue **,0x10C)->v13(); f32 w=fn_800B4758(&h);
+ g=M2C_FIELD(arg0,VValue **,0x108)->v13(); f32 z=fn_800B4758(&g);
+ f=M2C_FIELD(arg0,VValue **,0x104)->v13(); f32 y=fn_800B4758(&f);
+ e=M2C_FIELD(arg0,VValue **,0x100)->v13(); f32 x=fn_800B4758(&e);
  color[3]=w; color[0]=x; color[1]=y; color[2]=z;
  fn_80068874(arg0,id,(s32)color);
  }
  if(M2C_FIELD(arg0,void **,0x120)) {
- u64 g=M2C_FIELD(arg0,VValue **,0x128)->v13(); f32 z=fn_800B4758(&g);
- u64 f=M2C_FIELD(arg0,VValue **,0x124)->v13(); f32 y=fn_800B4758(&f);
- u64 e=M2C_FIELD(arg0,VValue **,0x120)->v13(); f32 x=fn_800B4758(&e);
+ u64 e,f,g;
+ g=M2C_FIELD(arg0,VValue **,0x128)->v13(); f32 z=fn_800B4758(&g);
+ f=M2C_FIELD(arg0,VValue **,0x124)->v13(); f32 y=fn_800B4758(&f);
+ e=M2C_FIELD(arg0,VValue **,0x120)->v13(); f32 x=fn_800B4758(&e);
  position[0]=x; position[1]=y; position[2]=z; position[3]=lbl_8057176C;
  fn_800688B0(arg0,id,(s32)position);
  }
  if(M2C_FIELD(arg0,void **,0x12C)) {
- u64 g=M2C_FIELD(arg0,VValue **,0x134)->v13(); f32 z=fn_800B4758(&g);
- u64 f=M2C_FIELD(arg0,VValue **,0x130)->v13(); f32 y=fn_800B4758(&f);
- u64 e=M2C_FIELD(arg0,VValue **,0x12C)->v13(); f32 x=fn_800B4758(&e);
+ u64 e,f,g;
+ g=M2C_FIELD(arg0,VValue **,0x134)->v13(); f32 z=fn_800B4758(&g);
+ f=M2C_FIELD(arg0,VValue **,0x130)->v13(); f32 y=fn_800B4758(&f);
+ e=M2C_FIELD(arg0,VValue **,0x12C)->v13(); f32 x=fn_800B4758(&e);
  rotation[0]=x; rotation[1]=y; rotation[2]=z; rotation[3]=lbl_8057176C;
  M2C_FIELD(arg0,f32 *,0x15C)=x; M2C_FIELD(arg0,f32 *,0x160)=rotation[1]; M2C_FIELD(arg0,f32 *,0x164)=rotation[2]; M2C_FIELD(arg0,f32 *,0x168)=rotation[3];
- M2C_FIELD(M2C_FIELD(arg0,void **,0x158),void (**)(void *,void *),0xC)((u8 *)arg0+0x148,M2C_FIELD(M2C_FIELD(arg0,void **,0x38),void **,0x28));
+ ((VTransform67390 *)((u8 *)arg0+0x148))->v01(M2C_FIELD(M2C_FIELD(arg0,void **,0x38),void **,0x28));
  rotation[0]=M2C_FIELD(arg0,f32 *,0x15C); rotation[1]=M2C_FIELD(arg0,f32 *,0x160); rotation[2]=M2C_FIELD(arg0,f32 *,0x164); rotation[3]=M2C_FIELD(arg0,f32 *,0x168);
  FloatValue8006C694 a,b,c;
  a.value=rotation[0]; a.type=2; M2C_FIELD(arg0,VValue **,0x12C)->v14(&a);
@@ -37465,8 +37468,9 @@ extern "C" void fn_80067390(void *arg0) {
  fn_800688EC(arg0,id,(s32)rotation);
  }
  if(M2C_FIELD(arg0,void **,0x138)) {
- u64 f=M2C_FIELD(arg0,VValue **,0x13C)->v13(); f32 y=fn_800B4758(&f);
- u64 e=M2C_FIELD(arg0,VValue **,0x138)->v13(); f32 x=fn_800B4758(&e);
+ u64 e,f;
+ f=M2C_FIELD(arg0,VValue **,0x13C)->v13(); f32 y=fn_800B4758(&f);
+ e=M2C_FIELD(arg0,VValue **,0x138)->v13(); f32 x=fn_800B4758(&e);
  fn_80068928(arg0,id,x,y);
  }
  }
@@ -37955,7 +37959,9 @@ void fn_80068928(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma optimization_level 4
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void *fn_80068988(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 f32 fn_80372FDC(void);f32 fn_80372FEC(void);void fn_80069318(void*);
 
