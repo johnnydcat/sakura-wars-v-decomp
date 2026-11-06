@@ -12616,8 +12616,8 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     return 1;
 }
 
-int fn_803A3764(s32 high,u32 low,void *arg2) {
-s64 type=((s64)high<<32)|low;
+void fn_803A3764(s32 high,u32 low,void *arg2) {
+s64 type=(s64)(((u64)(u32)high<<32)|low);
 switch(type) {
 case 138: M2C_FIELD(arg2,s32*,0x9C)=0; M2C_FIELD(arg2,s32*,0xA0)=0; break;
 case 106: M2C_FIELD(arg2,s32*,0x9C)=0; M2C_FIELD(arg2,s32*,0xA0)=1; break;
