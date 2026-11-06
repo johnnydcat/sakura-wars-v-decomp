@@ -22629,7 +22629,7 @@ u32 fn_8003FD4C(u32 *arg0) {
 }
 
 void fn_8003FD68(void *arg0, f32 farg0) {
-    void fn_80040754(void *, s32);
+    s32 fn_80040754(void *, s32);
     f32 fn_803A1194(void *);
     M2C_UNK fn_803A11D0();
     void fn_803A12B0(void *, void *, f32);
