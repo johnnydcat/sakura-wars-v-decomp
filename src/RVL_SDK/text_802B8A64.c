@@ -2765,6 +2765,15 @@ void fn_802D8840(void *arg0) {
     }
 }
 
+void fn_802D8D90(void *arg0,s16 arg1,s32 arg2){
+ void fn_802D6E30(void *,void *);
+ void fn_802D6D40(void *,void *);
+ fn_802D6E30(lbl_804D89B0+0x40,arg0);
+ M2C_FIELD(arg0,s16*,0x14)=arg1;
+ M2C_FIELD(arg0,s32*,0xC)=arg2;
+ fn_802D6D40(lbl_804D89B0+0x40,arg0);
+}
+
 void fn_802D8E00(void *arg0) {
  void fn_802D6E30(void *,void *);
  fn_802D6E30(lbl_804D89B0+0x40,arg0);
