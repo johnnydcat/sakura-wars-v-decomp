@@ -1307,7 +1307,6 @@ s32 fn_803882DC(void *arg0, void *arg1) {
     u32 x;
     f32 y;
     u64 *block;
-
     M2C_FIELD(arg0, s32 *, 4) = 0;
     if (fn_8039B1D0((s32 *) arg1) == 0x484C4D54) {
         var_r28 = fn_8039B1D8(arg1);
@@ -1318,7 +1317,7 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             }
             data = (u32 *) var_r29;
             x = data[0];
-            data[0] = SwapU32(x);
+            data[0] = __lwbrx(&x, 0);
             y = M2C_FIELD(data, f32 *, 4);
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             block = (u64 *) M2C_FIELD(data, void **, 8);
@@ -7270,7 +7269,7 @@ void fn_803959D4(s32 *arg0) {
     *arg0 = 0;
 }
 
-#pragma global_optimizer off
+#pragma opt_common_subs off
 s32 fn_803959E0(u32 *arg0, u8 *arg1) {
     s32 fn_8039B1D0(s32 *);
     u8 *fn_8039B1D8(u8 *);
@@ -7281,6 +7280,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
     u32 x;
     f32 y;
     u64 *p;
+ u32 **out = (u32 **)arg0;
     if (fn_8039B1D0((s32 *)arg1) == 0x4853434D) {
         header = fn_8039B1D8(arg1);
         if (fn_8039B1D0((s32 *)header) == 0x4B46534D) {
@@ -7292,15 +7292,15 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
             if (p) *p = SwapU64(*p);
-            arg0[0] = (u32)data;
-            arg0[1] = (u32)arg1;
+            out[0] = (u32 *)data;
+            out[1] = (u32 *)arg1;
             return 1;
         }
     }
     fn_80382D68(3,15);
     return 0;
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 void fn_80395B04(s32 *arg0) {
     *arg0 = 0;
 }
@@ -9395,6 +9395,7 @@ void fn_8039A840(void) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_prologue on
 s32 fn_8039A8B0(s32 arg0, s32 arg1) {
     M2C_UNK fn_80312C50(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80315350(u8 *, M2C_UNK);
