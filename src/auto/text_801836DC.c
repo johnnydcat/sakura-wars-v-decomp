@@ -20183,6 +20183,7 @@ s32 fn_801BECA8(void *arg0) {
 
 #pragma push
 #pragma dont_inline off
+#pragma opt_common_subs off
 s16 fn_801BEDF0(void *arg0, f32 *arg1) {
     s32 *fn_801C116C(void *);
     s32 fn_801C1198(void *);
