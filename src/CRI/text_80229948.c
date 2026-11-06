@@ -28,11 +28,13 @@ static inline s32 CriFindEmptyRegistration(u8 *entry) {
 }
 static inline void *CriRegisterNamedEntry(u8 *base, void *name, void *result) {
 u32 strlen(s8*); s32 fn_8021C64C(void*,s8*,s32); M2C_UNK memcpy();
-s32 length=strlen((s8*)name);
-u32 i=0;
-u8 *entry=base+0x150;
+u8 *entry;
+void *registered=result;
+u32 i;
+s32 length;
 void *found;
 s32 slot;
+length=strlen((s8*)name);i=0;entry=base+0x150;
 for(;;) {
  if(fn_8021C64C(name,(s8*)entry+4,length)==0){found=*(void**)((u32)(i*16)+(u32)(base+0x150));break;}
  i++;entry+=16;if(i>=32){found=0;break;}
