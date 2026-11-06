@@ -11144,9 +11144,11 @@ void fn_800B9538(void *arg0) {
     M2C_UNK fn_800BBCE0(void *);
     M2C_UNK fn_80363EF4();
     void *var_r31;
+    s32 flags;
 
+    flags = M2C_FIELD(arg0, s32 *, 4);
     var_r31 = M2C_FIELD(arg0, void **, 0x1610);
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+    if (flags & 0x8000) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
         while (var_r31 != NULL) {
             fn_800BB8A8(var_r31);
@@ -15362,14 +15364,18 @@ s32 fn_800C2634(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_800C26B8(void *arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80379D08(const char *, ...);
+    extern const u8 lbl_803B97A8[];
+    char buf[0x28];
     s32 temp_r0;
-
-    if (M2C_FIELD(arg0, s32 **, 0x2C) != NULL) {
-        temp_r0 = M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2];
-        if (temp_r0 != 0) {
-            fn_800C26B8_release(arg0, arg1, arg2, temp_r0);
-        }
+    if (M2C_FIELD(arg0, s32 **, 0x2C) == NULL ||
+        (temp_r0 = M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2]) == 0 || arg1 == 0) {
+        return;
     }
+    fn_800C3308(arg1, temp_r0);
+    M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2] = 0;
+    fn_800C1CA4(arg0, (s32) buf, arg2);
+    fn_80379D08((const char *) (lbl_803B97A8 + 0xCA), buf);
 }
 
 s32 fn_800C275C(void *arg0, s32 arg1) {
