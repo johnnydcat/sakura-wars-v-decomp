@@ -7949,7 +7949,10 @@ s32 fn_802ED79C(u16 arg0) {
  p->opcodeLow=5;p->opcodeHigh=0x14;p->parameterLength=2;p->parameters[0]=arg0;p->parameters[1]=arg0>>8;
  fn_802E96E8(p);return 1;
 }
+#pragma pop
 
+#pragma push
+#pragma global_optimizer off
 u8 fn_802ED814(u8 lo, u8 hi) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -14767,9 +14770,30 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  *out++=count>>8;*out++=count;
  *out++=n>>8;*out++=n;
  { s32 end=index+n;
+ if(index<end && (u16)((u16)end-index)>8 && index<=(u16)end) {
+ while(index<end-8) {
+ u32 v0=handles[(u16)(index+0)];
+ u32 v1=handles[(u16)(index+1)];
+ u32 v2=handles[(u16)(index+2)];
+ u32 v3=handles[(u16)(index+3)];
+ u32 v4=handles[(u16)(index+4)];
+ u32 v5=handles[(u16)(index+5)];
+ u32 v6=handles[(u16)(index+6)];
+ u32 v7=handles[(u16)(index+7)];
+ out[0]=v0>>24;out[1]=v0>>16;out[2]=v0>>8;out[3]=v0;
+ out[4]=v1>>24;out[5]=v1>>16;out[6]=v1>>8;out[7]=v1;
+ out[8]=v2>>24;out[9]=v2>>16;out[10]=v2>>8;out[11]=v2;
+ out[12]=v3>>24;out[13]=v3>>16;out[14]=v3>>8;out[15]=v3;
+ out[16]=v4>>24;out[17]=v4>>16;out[18]=v4>>8;out[19]=v4;
+ out[20]=v5>>24;out[21]=v5>>16;out[22]=v5>>8;out[23]=v5;
+ out[24]=v6>>24;out[25]=v6>>16;out[26]=v6>>8;out[27]=v6;
+ out[28]=v7>>24;out[29]=v7>>16;out[30]=v7>>8;out[31]=v7;
+ index+=8;out+=32;
+ }
+ }
  for(;index<end;index++) {
   u32 value=handles[index];
-  *out++=value>>24;*out++=value>>16;*out++=value>>8;*out++=value;
+  out[0]=value>>24;out[1]=value>>16;out[2]=value>>8;out[3]=value;out+=4;
  }
  }
  if(more) {*out++=2;*out++=M2C_FIELD(arg0,u16*,0x476)>>8;*out++=M2C_FIELD(arg0,u16*,0x476);}
