@@ -2399,9 +2399,10 @@ s32 fn_802D1B10(void) {
     s32 OSRestoreInterrupts(s32);
     extern u8 lbl_804AA480[1872];
     s32 level;
+    u8 *base = lbl_804AA480;
 
     level = OSDisableInterrupts();
-    if (lbl_804AA480[0xC] == 0 && lbl_804AA480[0xD] == 0 && lbl_804AA480[0xF] == 4 && lbl_804AA480[0x10] == 6) {
+    if (base[0xC] == 0 && base[0xD] == 0 && base[0xF] == 4 && base[0x10] == 6) {
         OSRestoreInterrupts(level);
         return 0;
     }
