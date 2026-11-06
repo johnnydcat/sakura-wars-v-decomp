@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct { u32 w[2]; } PixRow8;
 typedef struct { u32 w[4]; } PixRow16;
+typedef struct CriInitB48 { u32 w[19]; } CriInitB48;
 extern u8 lbl_80415104[],lbl_804152AC[];
 extern const s16 lbl_803CBCC0[];
 #pragma push
@@ -2855,7 +2856,7 @@ void fn_8022D6A8(void *arg0) {
  M2C_UNK memcpy();
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
  BufRange range, rest;
- void *handle; void *stream; s32 n; s32 a, b, c; s32 type; s32 i; char *p;
+ void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
  if(range.size<=0){
@@ -2863,6 +2864,7 @@ void fn_8022D6A8(void *arg0) {
   return;
  }
  if(M2C_FIELD(handle,s16*,0x9A)==0&&M2C_FIELD(handle,s16*,0x98)!=0xD){
+  char *p; s32 i;
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
@@ -24028,6 +24030,69 @@ M2C_FIELD(arg0,s32*,0xCE0) = 0;
 M2C_FIELD(arg0,s32*,0xCDC)++;
 }
 }
+}
+
+void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
+    s32 off;
+    s32 n;
+    u8 *d;
+    u8 *s;
+    u64 a, b;
+
+#define Y_ROW_Z() \
+    __dcbz(d, 0); a = *(u64 *)s; \
+    __dcbz(d, n * 8); b = *(u64 *)(s + n * 8); \
+    *(u64 *)d = a; \
+    *(u64 *)(d + n * 8) = b;
+#define Y_ROW() \
+    a = *(u64 *)s; b = *(u64 *)(s + n * 8); \
+    *(u64 *)d = a; \
+    *(u64 *)(d + n * 8) = b;
+#define Y_NEXT() d += n * 16; s += n * 16;
+#define C_ROW_Z() __dcbz(d, 0); a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
+#define C_ROW() a = ((u64 *)s)[0]; b = ((u64 *)s)[1]; ((u64 *)d)[0] = a; ((u64 *)d)[1] = b;
+#define C_NEXT() d += n * 8; s += n * 8;
+
+    off = arg0[0];
+    n = M2C_FIELD(arg2, s16 *, 0xC) / 8;
+    if (!(off & 0x1F)) {
+        d = ((u8 **)arg2)[0] + off;
+        s = ((u8 **)arg1)[0] + off;
+        Y_ROW_Z() Y_NEXT() Y_ROW_Z() Y_NEXT() Y_ROW_Z() Y_NEXT() Y_ROW_Z()
+        off = arg0[0];
+        d = ((u8 **)arg2)[1] + off;
+        s = ((u8 **)arg1)[1] + off;
+        Y_ROW_Z() Y_NEXT() Y_ROW_Z() Y_NEXT() Y_ROW_Z() Y_NEXT() Y_ROW_Z()
+    } else {
+        d = ((u8 **)arg2)[0] + off;
+        s = ((u8 **)arg1)[0] + off;
+        Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
+        off = arg0[0];
+        d = ((u8 **)arg2)[1] + off;
+        s = ((u8 **)arg1)[1] + off;
+        Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW() Y_NEXT() Y_ROW()
+    }
+    off = arg0[1];
+    n = M2C_FIELD(arg2, s16 *, 0xE) / 8;
+    d = ((u8 **)arg2)[2] + off;
+    s = ((u8 **)arg1)[2] + off;
+    if (!(off & 0x1F)) {
+        C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT()
+        C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT()
+        C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT()
+        C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT() C_ROW_Z() C_NEXT() C_ROW_Z()
+    } else {
+        C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT()
+        C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT()
+        C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT()
+        C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW() C_NEXT() C_ROW()
+    }
+#undef Y_ROW_Z
+#undef Y_ROW
+#undef Y_NEXT
+#undef C_ROW_Z
+#undef C_ROW
+#undef C_NEXT
 }
 
 #pragma global_optimizer reset
