@@ -2,6 +2,44 @@
 #include "common.h"
 #pragma push
 #pragma dont_inline off
+static inline s32 CriResetStateB220(void *p) {
+s32 fn_80280C78(void*,s32,s32,s32*,s32);
+s32 result;
+if(M2C_FIELD(p,s32*,0x54)==4) {
+result=fn_80280C78(p,7,7,0,0);
+if(result!=0)return result;
+}
+M2C_FIELD(p,s32*,0x54)=1;
+M2C_FIELD(p,s32*,0x58)=1;
+return 0;
+}
+static inline s32 CriFinishPlaybackB220(void *p) {
+u64 fn_8028111C(void*);u64 fn_802811F4(void*);f32 fn_80215E78(s64);
+s32 result= CriResetStateB220(p);
+u64 now, duration;
+s64 elapsed;
+s32 rate;
+f32 seconds;
+if(result!=0)return result;
+M2C_FIELD(p,s32*,0x58)=6;
+now=fn_8028111C(p);
+M2C_FIELD(p,u32*,0x2768)=now>>32;
+M2C_FIELD(p,u32*,0x276C)=now;
+duration=fn_802811F4(p);
+elapsed=M2C_FIELD(p,u64*,0x2768)-M2C_FIELD(p,u64*,0x2760);
+rate=M2C_FIELD(p,s32*,0x978);
+M2C_FIELD(p,u64*,0x2770)=duration;
+M2C_FIELD(p,s32*,0x2778)=rate;
+if(elapsed!=0){
+seconds=fn_80215E78(elapsed);
+M2C_FIELD(p,f32*,0x277C)=fn_80215E78(M2C_FIELD(p,u64*,0x2770)*M2C_FIELD(p,s32*,0x2778))/seconds;
+}
+return 0;
+}
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
 #pragma always_inline on
 static inline u32 CriAverage60324(u32 a,u32 b) { u32 x=a^b; u32 low=x&0x01010101; u32 common=a&b; u32 high=(x&0xFEFEFEFE)>>1; return high+(low+common); }
 #pragma pop
@@ -13546,8 +13584,8 @@ M2C_FIELD(p,s32 *,0x90)=-0x3c0;
 M2C_FIELD(p,s32 *,0x94)=-0x3c0;
 M2C_FIELD(p,s32 *,0x98)=0;
 for(i=0;i<(u32)(s8)p[2];i++){
-buffer=arg2+(i<<13);
-q=(u8 *)((s32 *)p+i);
+buffer=arg2+i*0x2000;
+q=p+i*4;
 M2C_FIELD(q,s32 *,0x10)=buffer;
 M2C_FIELD(p,s32 *,0x18)=0x1000;
 result=fn_80242770(M2C_FIELD(q,s32 *,0x10),0x2000,0);
@@ -29059,9 +29097,7 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
                     }
                     {
 block_50:
-                        if (((s32) M2C_FIELD(arg0,s32*,0x54) == 4) && (var_r3_2 = fn_80280C78(arg0, 7, 7, 0, 0), ((var_r3_2 == 0) == 0))) {
-
-                        } else {
+                        if (M2C_FIELD(arg0,s32*,0x54)!=4 || (var_r3_2=fn_80280C78(arg0,7,7,0,0))==0) {
                             M2C_FIELD(arg0,s32*,0x54) = 1;
                             var_r3_2 = 0;
                             M2C_FIELD(arg0,s32*,0x58) = 1;
@@ -29076,11 +29112,12 @@ M2C_FIELD(arg0,u32*,0x276C)=temp_ret_2;
                             temp_ret_3=fn_802811F4(arg0);
                             {
                             s64 elapsed=M2C_FIELD(arg0,u64*,0x2768)-M2C_FIELD(arg0,u64*,0x2760);
+s32 rate=M2C_FIELD(arg0,s32*,0x978);
                             M2C_FIELD(arg0,u64*,0x2770)=temp_ret_3;
-                            M2C_FIELD(arg0,s32*,0x2778)=M2C_FIELD(arg0,s32*,0x978);
+                            M2C_FIELD(arg0,s32*,0x2778)=rate;
                             if(elapsed!=0) {
                             temp_f31=fn_80215E78(elapsed);
-                            M2C_FIELD(arg0,f32*,0x277C)=fn_80215E78(M2C_FIELD(arg0,s32*,0x2778)*M2C_FIELD(arg0,u64*,0x2770))/temp_f31;
+                            M2C_FIELD(arg0,f32*,0x277C)=fn_80215E78(M2C_FIELD(arg0,u64*,0x2770)*M2C_FIELD(arg0,s32*,0x2778))/temp_f31;
                             }
                             }
                             var_r3_2=0;
