@@ -1926,7 +1926,7 @@ void fn_8014F55C(Obj50E50 *arg0) {
     s32 fn_8014F5EC();
     s32 fn_8014FE34(void *);
     M2C_UNK fn_80150158(void *);
-    M2C_UNK fn_80150234();
+    s32 fn_80150234(void *);
     s32 v;
 
     if (arg0->unk04 & 0x40000000) {
