@@ -461,14 +461,14 @@ s32 fn_802D6CB0(void *,s32);M2C_UNK fn_802D6E30(void *,void *);
 M2C_UNK fn_802D6C00(u8);s16 *fn_802D5A20(s32);M2C_UNK fn_802D92C0(s32);
 void *node;
 void (*callback)(void *);
-s16 *message;
+u16 *message;
 fn_802D6CB0(arg0,M2C_FIELD(arg0,s32 *,12));
 while((node=M2C_FIELD(arg0,void **,0))!=0 && M2C_FIELD(node,s32 *,12)<=0) {
 fn_802D6E30(arg0,node);
 callback=M2C_FIELD(node,void (**)(void *),8);
 if(callback) callback(node);
 else if((s32)M2C_FIELD(node,u16 *,20)!=0) {
-message=fn_802D5A20(8);
+message=(u16 *)fn_802D5A20(8);
 if(message) {*message=M2C_FIELD(node,u16 *,20);fn_802D92C0((s32)message);}
 }
 }
