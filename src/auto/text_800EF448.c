@@ -9596,6 +9596,7 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     void *p;
     u32 temp;
     u32 temp_a4;
+    f32 zero;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
@@ -9629,9 +9630,10 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
+    zero = lbl_80572528;
     *(s32 *)(arg0 + 0x4CC) = 0;
     *(s32 *)(arg0 + 0x4D8) = 0;
+    *(f32 *)(arg0 + 0x4DC) = zero;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -17879,7 +17881,6 @@ extern "C" void fn_8010E498(void *arg0) {
     extern const f32 lbl_80572780, lbl_805727A0, lbl_805727A8;
     f32 dt;
     s32 flag;
-    s32 active;
     void *p;
     void *obj;
 
@@ -17889,7 +17890,7 @@ extern "C" void fn_8010E498(void *arg0) {
             if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
                 flag = 0;
             } else {
-                flag = (M2C_FIELD(lbl_8056FF40, s32 *, 0x84) & 0x200020) != 0;
+                flag = (M2C_FIELD(lbl_8056FF40, u64 *, 0x80) & 0x200020) != 0;
             }
             if (flag) {
                 obj = (void *) fn_801B4334((s32) M2C_FIELD(arg0, void **, 0x2C), 0x1ADB2);
@@ -17913,12 +17914,12 @@ extern "C" void fn_8010E498(void *arg0) {
         if (lbl_8056FF6C == 0) {
             M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = 0;
         }
-        active = 0;
+        flag = 0;
         if (M2C_FIELD((void *) lbl_8056FFBC, u32 *, 4) != 0
             || M2C_FIELD((void *) lbl_8056FFBC, u32 *, 8) != 0) {
-            active = 1;
+            flag = 1;
         }
-        if (active == 0) {
+        if (flag == 0) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
         }
         break;
@@ -17940,11 +17941,8 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     extern void *lbl_8056FF68;
     M2C_UNK fn_801B27DC(void *, s32);
     M2C_UNK fn_801A2CF0(s32, s32, s32, f32);
-    void *table;
-    u32 index;
     void *entry;
     void *p;
-    void *obj;
     void *res;
 
     fn_801474CC((void *) self, (s32) arg1, 0xB, arg2);
@@ -17955,18 +17953,7 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     fn_801B1148(M2C_FIELD(self, s32 *, 0x2C), 0x45, 0, -1);
     res = FindObject(0x1B65);
     if (res != NULL) {
-        obj = M2C_FIELD(self, void **, 0x2C);
-        if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
-            entry = NULL;
-        } else {
-            index = fn_801B2D10(obj, 0x46);
-            table = M2C_FIELD(obj, void **, 0x21C);
-            if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
-                entry = NULL;
-            } else {
-                entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
-            }
-        }
+        entry = GetActorResourceA9B8(M2C_FIELD(self, void **, 0x2C), 0x46);
         if (M2C_FIELD(entry, u8 *, 8) == 0) {
             p = NULL;
         } else {
@@ -24571,8 +24558,8 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
     void *p;
     void *cfg;
     void *list;
+    s32 idx;
     void *item;
-    u32 idx;
     void *buf;
     ActorVt *child;
     f32 one;
@@ -24597,7 +24584,7 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
                 idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
                 list = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x54);
                 if (list != NULL) {
-                    if (M2C_FIELD(list, void **, 0x48) == NULL || idx >= M2C_FIELD(list, u32 *, 0x44)) {
+                    if (M2C_FIELD(list, void **, 0x48) == NULL || (u32)idx >= M2C_FIELD(list, u32 *, 0x44)) {
                         item = NULL;
                     } else {
                         item = M2C_FIELD(list, void ***, 0x48)[idx];
@@ -29353,6 +29340,14 @@ void fn_80128244(void *arg0) {
             }
         }
     }
+}
+
+static inline void *fn_8012841C_GetTarget(void *sub) {
+    void *p = *(void **)((u8 *)sub + 0x28);
+    if (p == NULL || *(u32 *)((u8 *)sub + 0x24) <= 0xE) {
+        return NULL;
+    }
+    return *(void **)((u8 *)p + 0x38);
 }
 
 void fn_8012841C(void *arg0, s32 arg1) {
