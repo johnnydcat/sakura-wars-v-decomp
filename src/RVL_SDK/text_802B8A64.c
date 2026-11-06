@@ -7425,11 +7425,11 @@ void fn_802D2D70(u8,s32);s32 fn_802D2D90(u8);void fn_802D2DB0(u8,u16);void fn_80
 s32 i; u8 *entry; u8 *dev; u8 *state=lbl_804AA480;
 void (*callback)(u8*,s32);
 switch(event) {
-case 0: fn_802D33E0((s32)"BTA_HH_ENABLE_EVT\n"); M2C_FIELD(state,u32*,0x740)|=1; break;
-case 1: fn_802D33E0((s32)"BTA_HH_DISABLE_EVT\n"); break;
+case 0: fn_802D33E0((s32)wudEventString0); M2C_FIELD(state,u32*,0x740)|=1; break;
+case 1: fn_802D33E0((s32)wudEventString20); break;
 case 2:
-fn_802D33E0((s32)"BTA_HH_OPEN_EVT\n");
-fn_802D33E0((s32)"handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n",data[7],data[0],data[1],data[2],data[3],data[4],data[5]);
+fn_802D33E0((s32)wudEventString40);
+fn_802D33E0((s32)wudEventString60,data[7],data[0],data[1],data[2],data[3],data[4],data[5]);
 if(data[6]==0) {
 dev=fn_802D2C30();
 if(fn_8021864C(dev+0x40,data,6)!=0) dev=fn_802D1110(data);
@@ -7438,11 +7438,11 @@ dev[0x59]=8; dev[0x56]=data[7];state[0x6e4]++;
 dev=fn_802D1110(data);if(!dev)dev=fn_802D2C30();
 fn_802D2D70(data[7],(s32)(dev+0x40));fn_802D2DB0(data[7],0);fn_802D2DD0(data[7],0);
 if(dev[0x5b]==3 || dev[0x5b]==1)fn_802D11F0(dev);
-else if(!fn_802CC9D0() || (fn_802CC9D0() && fn_8021864C(dev,"Nintendo RVL-CNT",16)==0))fn_802D15A0(dev);
+else if(!fn_802CC9D0() || (fn_802CC9D0() && fn_8021864C(dev,wudEventString112,16)==0))fn_802D15A0(dev);
 fn_802D00B0((s32)(dev+0x40),8);
 callback=M2C_FIELD(state,void (**)(u8*,s32),0x6f0);if(callback)callback(dev,1);
 } else {
-fn_802D33E0((s32)"error code: %d\n",data[6]);
+fn_802D33E0((s32)wudEventString136,data[6]);
 if(state[12]) {
 u8 *pending=fn_802D2C30();
 if(fn_8021864C(data,pending+0x40,6)==0 && pending[0x59]==2) {
@@ -7456,39 +7456,39 @@ fn_802D0F90(data);state[0x6e5]--;
 }
 }break;
 case 3:
-fn_802D33E0((s32)"BTA_HH_CLOSE_EVT\n"); state[0x6e4]--;
-fn_802D33E0((s32)"device handle : %d   status = %d\n",data[1],data[0]);
+fn_802D33E0((s32)wudEventString152); state[0x6e4]--;
+fn_802D33E0((s32)wudEventString172,data[1],data[0]);
 dev=fn_802D1110((void*)fn_802D2D90(data[1]));
 if(dev) {
 if(dev[0x5b]==3 || dev[0x5b]==1)fn_802D1430(dev);
-else if(!fn_802CC9D0() || (fn_802CC9D0() && fn_8021864C(dev,"Nintendo RVL-CNT",16)==0))fn_802D17E0(dev);
+else if(!fn_802CC9D0() || (fn_802CC9D0() && fn_8021864C(dev,wudEventString112,16)==0))fn_802D17E0(dev);
 }
 fn_802D2D70(data[1],0);fn_802D2DB0(data[1],0);fn_802D2DD0(data[1],0);
 callback=M2C_FIELD(state,void (**)(u8*,s32),0x6f0);if(callback)callback(dev,0);break;
 case 11:
-fn_802D33E0((s32)"BTA_HH_ADD_DEV_EVT\n");
-fn_802D33E0((s32)"result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n",data[6],data[7],data[0],data[1],data[2],data[3],data[4],data[5]);
+fn_802D33E0((s32)wudEventString208);
+fn_802D33E0((s32)wudEventString228,data[6],data[7],data[0],data[1],data[2],data[3],data[4],data[5]);
 dev=fn_802D1110(data);dev[0x56]=data[7];
 fn_802D2D70(data[7],(s32)(dev+0x40));fn_802D2DB0(data[7],0);fn_802D2DD0(data[7],0);break;
 case 12:
-fn_802D33E0((s32)"BTA_HH_RMV_DEV_EVT\n");
-fn_802D33E0((s32)"result: %d, handle: %d, addr: %02x:%02x:%02x:%02x:%02x:%02x\n",data[6],data[7],data[0],data[1],data[2],data[3],data[4],data[5]);break;
+fn_802D33E0((s32)wudEventString292);
+fn_802D33E0((s32)wudEventString228,data[6],data[7],data[0],data[1],data[2],data[3],data[4],data[5]);break;
 case 15:
 M2C_FIELD(state,u16*,0x744)=M2C_FIELD(data,u16*,0);
 M2C_FIELD(state,u16*,0x746)=M2C_FIELD(data,u16*,2);
-if(state[0x6e5]<M2C_FIELD(data,u16*,4)){OSReport((char*)"WARNING: link num count is modified.\n");
+if(state[0x6e5]<M2C_FIELD(data,u16*,4)){OSReport((char*)wudEventString312);
 state[0x6e5]=M2C_FIELD(data,u16*,4);}
 for(i=0,entry=data;i<M2C_FIELD(data,u16*,4);entry+=6,i++) {
 if(entry[6]<16){fn_802D2DB0(entry[6],M2C_FIELD(entry,u16*,8));fn_802D2DD0(entry[6],M2C_FIELD(entry,u16*,10));}
 }break;
-case 5:fn_802D33E0((s32)"BTA_HH_SET_RPT_EVT\n");break;
-case 4:fn_802D33E0((s32)"BTA_HH_GET_RPT_EVT\n");break;
-case 7:fn_802D33E0((s32)"BTA_HH_SET_PROTO_EVT\n");break;
-case 6:fn_802D33E0((s32)"BTA_HH_GET_PROTO_EVT\n");break;
-case 9:fn_802D33E0((s32)"BTA_HH_SET_IDLE_EVT\n");break;
-case 8:fn_802D33E0((s32)"BTA_HH_GET_IDLE_EVT\n");break;
-case 10:fn_802D33E0((s32)"BTA_HH_GET_DCSP_EVT\n");break;
-case 13:fn_802D33E0((s32)"BTA_HH_API_ERR_EVT\n");break;
+case 5:fn_802D33E0((s32)wudEventString352);break;
+case 4:fn_802D33E0((s32)wudEventString372);break;
+case 7:fn_802D33E0((s32)wudEventString392);break;
+case 6:fn_802D33E0((s32)wudEventString416);break;
+case 9:fn_802D33E0((s32)wudEventString440);break;
+case 8:fn_802D33E0((s32)wudEventString464);break;
+case 10:fn_802D33E0((s32)wudEventString488);break;
+case 13:fn_802D33E0((s32)wudEventString512);break;
 }
 }
 #pragma pop
