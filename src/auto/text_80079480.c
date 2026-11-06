@@ -13,6 +13,8 @@ typedef union Color8007 { u32 value; struct { u32 alpha:8; u32 rgb:24; } bits; }
 
 static inline u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c.value; }
 
+typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord79;
+
 typedef struct Rect8007 {
     f32 x, y, w, h;
 } Rect8007;
@@ -863,9 +865,11 @@ M2C_FIELD(p,u32*,124)=(M2C_FIELD(p,u32*,124)&0xFFFFFF)|0xFF000000;
 M2C_FIELD(p,u32*,128)=(M2C_FIELD(p,u32*,128)&0xFFFFFF)|0xFF000000;
 }
 if(M2C_FIELD(arg0,u32*,4)&0x40){
-SetHidden8007(arg0,0);
+M2C_FIELD(arg0,u32*,4)&=~0x40;
+M2C_FIELD(M2C_FIELD(arg0,void**,0xBC),u32*,0xF0)|=0x8000;
 }else{
-SetHidden8007(arg0,1);
+M2C_FIELD(arg0,u32*,4)|=0x40;
+M2C_FIELD(M2C_FIELD(arg0,void**,0xBC),u32*,0xF0)&=~0x8000;
 }
 M2C_FIELD(arg0,s32*,0xA8)=1;
 sp8=0;fn_8009429C(arg0,&sp8);break;
