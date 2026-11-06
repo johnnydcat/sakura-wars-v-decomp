@@ -4473,6 +4473,8 @@ static inline void CriFinish8022F270(void *arg0) {
 }
 #pragma pop
 
+#pragma push
+#pragma global_optimizer off
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
@@ -4484,6 +4486,7 @@ void fn_8022F2E8(s32 arg0) {
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
+#pragma pop
 
 void fn_8022F3C8(void *arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
@@ -9863,7 +9866,8 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- self[0x349]=1;
+ status=1;
+ self[0x349]=status;
  M2C_FIELD(self,s32 *,0x34C)=0;
  return 0;
 }
@@ -24387,23 +24391,23 @@ void fn_8025DC58(void) {
     *(u8 **) (base + 0x166C) = base + 0x1430;
 }
 
+#pragma push
+#pragma opt_propagation off
 s32 *fn_8025DD2C(s32 *arg0) {
     void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
-    struct { s32 t0[8]; s32 t1[8]; s32 t2[8]; s32 t3[8]; s32 t4[8]; s32 t5[4]; } *tbl;
     s32 **slots = (s32 **)(lbl_80472390 + 0x1654);
+    s32 (*tbl)[8] = (s32 (*)[8])lbl_803D1550;
     s32 *p;
-    tbl = (void *)lbl_803D1550;
     p = arg0 - 0x80; slots[6] = p; fn_802864A0(p, (s32 *)(lbl_80472390 + 0x1430), 0x80);
-    p = arg0 - 0x84; slots[5] = p; fn_802864A0(p, tbl->t5, 4);
-    p = arg0 - 0x8C; slots[4] = p; fn_802864A0(p, tbl->t4, 8);
-    p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, tbl->t3, 8);
-    p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, tbl->t2, 8);
-    p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, tbl->t1, 8);
-    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, tbl->t0, 8);
+    p = arg0 - 0x84; slots[5] = p; fn_802864A0(p, tbl[5], 4);
+    p = arg0 - 0x8C; slots[4] = p; fn_802864A0(p, tbl[4], 8);
+    p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, tbl[3], 8);
+    p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, tbl[2], 8);
+    p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, tbl[1], 8);
+    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, tbl[0], 8);
     return arg0 - 0xAC;
 }
-
-#pragma use_lmw_stmw reset
+#pragma pop
 void fn_8025DE08(void) {
     extern void fn_8025A3F0();
     extern void fn_8025A8D0();
@@ -35929,14 +35933,17 @@ s32 fn_802865DC(s32,s32,s32);
 M2C_UNK lock1, lock2;
 s32 scale, rate, result;
 s32 index;
+s32 *counter;
 if(arg1==2) {
 index=M2C_FIELD(arg0,s32 *,0x930);
 if(index==0) {scale=0;rate=0x7512;}
 else {scale=1000;rate=lbl_803D1EE0[index];}
 result=fn_802865DC(M2C_FIELD(lbl_80477270,s32 *,0x1A8),scale,rate);
 fn_80272DCC(&lock1);
-M2C_FIELD(arg0,s32 *,0x1044)=result+M2C_FIELD(arg0,s32 *,0x1044);
-M2C_FIELD(arg0,s32 *,0x106C)=result+M2C_FIELD(arg0,s32 *,0x106C);
+counter=(s32 *)((u8 *)arg0+0x1044);
+*counter += result;
+counter += 10;
+*counter += result;
 fn_80272DD0(&lock1);
 result=fn_802865DC(M2C_FIELD(arg0,s32 *,0x1088),scale,rate);
 fn_80272DCC(&lock2);
