@@ -9058,8 +9058,9 @@ void fn_800FF550(void *arg0) {
         fn_801B3040(obj1, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C), s32 *, 0x90), -1);
         fn_801B3040(obj2, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C), s32 *, 0x90), -1);
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
-        t = M2C_FIELD(arg0, void **, 0x2C);
-        (*(void (**)(void *, s32, s32, s32))(M2C_FIELD(t, u8 **, 0x10) + 0xB8))(t, 0x1A, 1, -1);
+#pragma cplusplus on
+        M2C_FIELD(arg0, ActorVt **, 0x2C)->v44(0x1A, 1, -1);
+#pragma cplusplus reset
         t = M2C_FIELD(arg0, void **, 0x2C);
         fn_801BFED8(t, M2C_FIELD(t, s16 *, 0x7E));
         M2C_FIELD(arg0, s32 *, 0x34) = 1;
@@ -9068,8 +9069,9 @@ void fn_800FF550(void *arg0) {
             fn_801C19C8(M2C_FIELD(arg0, void **, 0x2C), 0x14);
         }
         if (M2C_FIELD(arg0, s32 *, 0x38) <= 100) break;
-        t = M2C_FIELD(arg0, void **, 0x2C);
-        (*(void (**)(void *, s32))(M2C_FIELD(t, u8 **, 0x10) + 0x50))(t, 0xC);
+#pragma cplusplus on
+        M2C_FIELD(arg0, ActorVt **, 0x2C)->v18(0xC);
+#pragma cplusplus reset
         M2C_FIELD(arg0, s32 *, 0x34) = 2;
     case 2:
         cam = lbl_8056FF88 ? M2C_FIELD((void *)lbl_8056FF88, void **, 0x88) : 0;
@@ -9078,10 +9080,10 @@ void fn_800FF550(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), u32 *, 0xA4) |= 0x01000000;
         fn_801AF724(cam, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x90), M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), s32 *, 0x90), 0, 1, lbl_80572528, angle, lbl_80572528);
         fn_801AF724(cam, -1, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x90), 0, 1, lbl_80572528, -angle, lbl_80572528);
-        t = M2C_FIELD(arg0, void **, 0x2C);
-        (*(void (**)(void *, s32))(M2C_FIELD(t, u8 **, 0x10) + 0x50))(t, 0xD);
-        t = M2C_FIELD(arg0, void **, 0x2C);
-        (*(void (**)(void *, s32))(M2C_FIELD(t, u8 **, 0x10) + 0x50))(t, 0xE);
+#pragma cplusplus on
+        M2C_FIELD(arg0, ActorVt **, 0x2C)->v18(0xD);
+        M2C_FIELD(arg0, ActorVt **, 0x2C)->v18(0xE);
+#pragma cplusplus reset
         t = M2C_FIELD(arg0, void **, 0x3C);
         if ((f32)M2C_FIELD(t, s16 *, 0x6E) <= -angle) {
             M2C_FIELD(t, u32 *, 0xB0) |= 4;
