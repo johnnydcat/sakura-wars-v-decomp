@@ -3193,29 +3193,28 @@ void fn_8022CFE0(void *arg0, void *arg1) {
     fn_802371E8();
 }
 
-#pragma pop
 void fn_8022D148(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     void fn_802409C0(void);
-    extern u8 lbl_80451A70[16];
-    u8 *pair;
+    extern CallbackPair lbl_80451A70;
+    CallbackPair *pair;
     void (*func)(s32);
 
-    pair = lbl_80451A70;
+    pair = &lbl_80451A70;
     fn_802371E4();
-    func = *(void (**)(s32))pair;
-    if (func != NULL) {
-        func(*(s32 *)(pair + 4));
+    func = pair->func0;
+    if (func) {
+        func(pair->arg0);
     }
     fn_802409C0();
-    func = *(void (**)(s32))(pair + 8);
-    if (func != NULL) {
-        func(*(s32 *)(pair + 0xC));
+    func = pair->func1;
+    if (func) {
+        func(pair->arg1);
     }
     fn_802371E8();
 }
-
+#pragma opt_propagation reset
 void fn_8022D1B0(s32 arg0) {
     extern s32 lbl_8040C3E0[];
     lbl_8040C3E0[0] = arg0;
@@ -10666,11 +10665,11 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     u8 *p;
-    s32 sp8;
+    Unk4 sp8;
 
     p = lbl_804552B8;
-    sp8 = M2C_FIELD(p, s32 *, 0);
-    M2C_FIELD(p, s32 *, 0) = sp8;
+    sp8 = *(Unk4 *) p;
+    *(Unk4 *) p = sp8;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
@@ -22378,8 +22377,10 @@ s32 fn_80257EB0(void *arg0, void *arg1) {
 s32 fn_80257F2C(void *arg0, s32 *arg1) {
 M2C_UNK fn_80257BE8();
 s32 fn_8025A390();
-if(fn_8025A390()!=0) return fn_80257BE8(0,0xFF03020D);
-*arg1=M2C_FIELD(arg0,s32*,0xC48);
+s32 *output=arg1;
+void *context=arg0;
+if(fn_8025A390(context)!=0) return fn_80257BE8(0,0xFF03020D);
+*output=M2C_FIELD(context,s32*,0xC48);
 return 0;
 }
 
@@ -23172,7 +23173,7 @@ return result;
 
 s32 fn_80259860(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp8[4];
-    s32 flag = __cntlzw(arg1) >> 5;
+    s32 flag = (u32)__cntlzw(arg1) >> 5;
 
     M2C_FIELD(*(void **) arg0, void (**)(s32, s32, s32, s32 *), 0x18)(arg0, arg1, arg2, sp8);
     M2C_FIELD(*(void **) arg0, void (**)(s32, s32, s32 *), 0x20)(arg0, flag, sp8);
