@@ -36310,7 +36310,7 @@ loop_1:
 }
 
 #pragma push
-#pragma peephole off
+#pragma scheduling off
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     u8 *table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, u8 **, 0x1FE4);
     s32 (*fn)(void *, s32 *, s32, s32);
