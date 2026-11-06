@@ -13,7 +13,7 @@ typedef struct Stream87C8 {
 #pragma always_inline on
 static inline u32 SwapU32(u32);
 static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
- u32 header,rawAddress,size,address,depth;
+ u32 address,size,rawAddress,header,depth;
  
  s32 kind;
  u8 **returns=s->returns;
@@ -14155,7 +14155,6 @@ checked_command: if(!valid) break;
 void fn_803A87C8(void *arg0,void *arg1){
  void fn_803A8004(void*,u8*,u32);
  Stream87C8 state;
- s32 more;
  state.depth=0;state.done=0;state.data=0;state.size=0;state.returns[0]=0;state.returns[1]=0;
  StreamParse87C8(&state,arg1);
  do{
@@ -14174,10 +14173,8 @@ command3: fn_803A8004(arg0,state.data,state.size); goto next;
 command4: fn_803A8004(arg0,state.data,state.size); goto next;
 command5: fn_803A8004(arg0,state.data,state.size); goto next;
 command6: fn_803A8004(arg0,state.data,state.size); goto next;
-next:
- if(state.done)more=0;
- else{StreamParse87C8(&state,state.next);more=1;}
- }while(more);
+next:;
+ }while(StreamNext87C8(&state));
 }
 #pragma use_lmw_stmw reset
 #pragma pop
