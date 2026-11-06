@@ -4060,8 +4060,8 @@ s32 fn_8022E908(s32 arg0, s32 arg1) {
             M2C_FIELD(result, u8 *, 3) = 1;
         }
     } else {
-        offset = stats[1] * 0x68;
         count = stats[2];
+        offset = stats[1] * 0x68;
         base = lbl_804525F0;
         result = NULL;
         for (i = 0; i < count; i++) {
@@ -6542,8 +6542,7 @@ M2C_UNK fn_80233268(s32 arg0) {
     fn_802371E8();
 }
 
-#pragma scheduling on
-#pragma opt_register_coloring off
+#pragma opt_lifetimes off
 void fn_802332A0(s32 arg) {
  M2C_UNK fn_80237FF8(s32);
  void fn_80232AA0(void *);
@@ -6572,14 +6571,13 @@ void fn_802332A0(s32 arg) {
  }
  }
  if(M2C_FIELD(arg0,void**,8)!=0 && fn_8022F074(M2C_FIELD(arg0,void**,8))==4) {
- M2C_FIELD(arg0,s16*,0x60)=-1;M2C_FIELD(arg0,s8*,1)=6;
+ ((CriPlaybackStatus*)arg0)->error = -1; ((CriPlaybackStatus*)arg0)->state = 6;
  }
  if(M2C_FIELD(arg0,void**,0x94)!=0 && fn_80240A34(M2C_FIELD(arg0,void**,0x94))==3) {
- M2C_FIELD(arg0,s16*,0x60)=-1;M2C_FIELD(arg0,s8*,1)=6;
+ ((CriPlaybackStatus*)arg0)->error = -1; ((CriPlaybackStatus*)arg0)->state = 6;
  }
 }
-#pragma opt_register_coloring reset
-#pragma scheduling reset
+#pragma opt_lifetimes reset
 void fn_80233404(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_804536C8[0x3C0];
@@ -10814,11 +10812,12 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  bytes=total*M2C_FIELD(arg0,s32*,0x10);
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
- if(!(limit>=bytes)) {
+ if(limit<bytes) {
  excess=bytes-limit;
  tail=M2C_FIELD(arg0,u8**,8)+size-excess;
  memset(tail,0,excess);
  fn_8034BE40(tail,excess);
+ } else {
  }
  M2C_FIELD(arg0,u8*,2)=1; lbl_804552C4[4]=1; return;
  partial:
@@ -15696,7 +15695,7 @@ void fn_80249358(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma peephole off
 void fn_8024935C(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
@@ -24759,7 +24758,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
 s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr,ptr2,ptr3;
-u32 y,x;
+u32 x,y;
 void *table;
 s32 stride0,stride1;
 s32 off1,off0;
@@ -24769,7 +24768,7 @@ s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
 y=M2C_FIELD(arg4,u32 *,0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
-hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode*16;
+hy=(y>>31)+y; hx=(x>>31)+x; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
 ptr=arg2[0]+(hx>>2);
 table=(u8 *)lbl_80473A20+tableoff+((y*8)&8);
