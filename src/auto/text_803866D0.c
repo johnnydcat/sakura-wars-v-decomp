@@ -9385,6 +9385,7 @@ void fn_8039A840(void) {
 
 #pragma push
 #pragma opt_prologue on
+#pragma opt_propagation on
 s32 fn_8039A8B0(s32 arg0, s32 arg1) {
     M2C_UNK fn_80312C50(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80315350(u8 *, M2C_UNK);
