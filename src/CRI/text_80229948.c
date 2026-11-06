@@ -964,9 +964,12 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
 } SavedState;
+#pragma push
+#pragma always_inline on
 static inline void CopySavedInfoFrom(SavedState *state, const void *src) {
     state->info = *(const SavedInfo *) src;
 }
+#pragma pop
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 unk4;
