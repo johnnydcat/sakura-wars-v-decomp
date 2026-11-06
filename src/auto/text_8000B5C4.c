@@ -12521,8 +12521,9 @@ extern const f32 lbl_80570FC0,lbl_80570FC4;
 f32 v[4];
 s32 value;
 s32 off;
-if(M2C_FIELD(arg0,u32 *,0)&0x40000000) return;
-if(!arg1) return;
+if((M2C_FIELD(arg0,u32 *,0)&0x40000000) || arg1 == 0) {
+return;
+}
 if(arg2<8) {
 fn_80362C34((void *)arg1);
 fn_80369EA0(M2C_FIELD(arg1,s32 *,0x180),arg2,0);
