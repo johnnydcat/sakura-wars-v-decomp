@@ -6112,6 +6112,7 @@ M2C_UNK fn_80014458(s32 arg0) {
 #pragma dont_inline off
 #pragma scheduling reset
 #pragma opt_propagation reset
+#pragma global_optimizer reset
 
 u32 fn_800145BC(char *arg0) {
     u32 strlen(const char *);
@@ -15579,18 +15580,17 @@ extern const f32 lbl_80571078;
 s32 offset;
 s32 i;
 u32 raw,count;
-u32 initial;
 s32 mem;
 void *p;
 void *q;
 fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
-initial=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
-count=initial<<24;
-count=__rlwimi(count,initial,8,8,15);
-count=__rlwimi(count,initial,24,16,23);
-count=__rlwimi(count,initial,8,24,31);
+raw=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
+count=raw<<24;
+count=__rlwimi(count,raw,8,8,15);
+count=__rlwimi(count,raw,24,16,23);
+count=__rlwimi(count,raw,8,24,31);
 if(count>=1) {
 M2C_FIELD(arg0,u32 *,0x34)=count;
 mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
