@@ -911,22 +911,24 @@ void *fn_8009A3D0(void *arg0, u32 arg1) {
     return NULL;
 }
 
+#pragma push
+#pragma global_optimizer on
+#pragma opt_propagation off
 void **fn_8009A400(void *arg0, u32 arg1) {
     void *p;
     void *tmp;
-
+    void **result;
     p = M2C_FIELD(arg0, void **, 0x34);
     while (p != NULL) {
-        if (arg1 == M2C_FIELD(p, u32 *, 0)) {
-            return (void **)((u8 *)p + 8);
-        }
+        if (arg1 == M2C_FIELD(p, u32 *, 0)) return (void **)((u8 *)p + 8);
         p = M2C_FIELD(p, void **, 0xC);
     }
     StrRef_init(&tmp, NULL);
+    result = &tmp;
     StrRef_release(&tmp);
-    return &tmp;
+    return result;
 }
-
+#pragma pop
 void fn_8009A498(void *arg0, u32 arg1) {
     typedef struct Entry {
         u32 key;
