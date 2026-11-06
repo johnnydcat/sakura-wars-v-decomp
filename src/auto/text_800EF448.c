@@ -30781,6 +30781,8 @@ M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
 }
 
+#pragma push
+#pragma opt_common_subs off
 void *fn_8012AB4C(void *arg0) {
 M2C_UNK fn_8018D934();extern const u8 lbl_803BE940[];extern u8 lbl_803FE3B8[];
 const u8 *tbl=lbl_803BE940;
@@ -30797,6 +30799,7 @@ M2C_FIELD(arg0,const void**,0x78)=tbl+0x658;
 M2C_FIELD(arg0,const void**,0x7C)=tbl+0x674;
 }return arg0;
 }
+#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_8012ABF0(void *arg0) {
