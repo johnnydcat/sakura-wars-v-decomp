@@ -464,7 +464,6 @@ M2C_FIELD(arg0,u8**,0x40)[t2.i.lo]++;
 
 #pragma use_lmw_stmw on
 void fn_801EF350(void *arg0, s32 arg1, s32 arg2) {
-typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
 M2C_UNK fn_803AD26C(void *);
 u64 fn_803AD5E0(s32,s32);
 u64 fn_803ADAB8(u64 *,void *);
