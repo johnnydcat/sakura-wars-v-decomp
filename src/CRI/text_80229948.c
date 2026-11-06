@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct { u32 w[2]; } PixRow8;
+typedef struct { u32 w[4]; } PixRow16;
 extern u8 lbl_80415104[],lbl_804152AC[];
 extern const s16 lbl_803CBCC0[];
 #pragma push
