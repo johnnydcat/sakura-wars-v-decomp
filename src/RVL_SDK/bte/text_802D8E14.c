@@ -2042,6 +2042,26 @@ void fn_802DC8C8(u8 *arg0) {
 }
 #pragma pop
 
+static inline void fn_802DCB40_inline(void) {
+    u8 fn_802EE8FC(void);
+    void fn_802D9560(void **);
+    M2C_UNK memset(void *, s32, s32);
+    extern u8 lbl_804D8CA8[];
+    u8 evt[1];
+    u8 i;
+
+    evt[0] = 0;
+    if (fn_802EE8FC()) {
+        evt[0] = 6;
+    }
+    for (i = 0; i < 16; i++) {
+        fn_802D9560((void **)(lbl_804D8CA8 + i * 32 + 0x14));
+    }
+    fn_802D9560((void **)(lbl_804D8CA8 + 0x228));
+    (*(void (**)(s32, void *))(lbl_804D8CA8 + 0x224))(1, evt);
+    memset(lbl_804D8CA8, 0, 0x230);
+}
+
 #pragma global_optimizer on
 void fn_802DCA3C(void) {
     u8 fn_802EE8FC(void);
