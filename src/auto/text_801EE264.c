@@ -2358,7 +2358,7 @@ state_done:
     fn_8035E06C(M2C_FIELD(temp_r16_4, s32 *, 0x120), -0x801, 0);
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_801F2CC0(void *arg0, void *arg1) {
     s32 fn_801E7A80(s32);
     void fn_80362BB0(void *);
@@ -2400,7 +2400,7 @@ void fn_801F2CC0(void *arg0, void *arg1) {
     fn_80362BB0(arg1);
     M2C_FIELD(M2C_FIELD(arg1, void **, 0x120), u32 *, 0x34) = fn_802158B4(lbl_805743F8 * color[0]) | (fn_802158B4(lbl_805743F8 * color[1]) << 8) | ((fn_802158B4(lbl_805743F8 * color[3]) << 24) | (fn_802158B4(lbl_805743F8 * color[2]) << 16));
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_801F2E3C(void *arg0) {
 s32 fn_801E7A80(s32);
 M2C_UNK fn_800A6B68(Variant*,s32,s32);
