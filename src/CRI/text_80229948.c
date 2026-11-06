@@ -9186,7 +9186,7 @@ void fn_8023A8B8(void *arg0, s32 arg1) {
 }
 
 void fn_8023A8C0(void *arg0) {
-    M2C_UNK fn_8023B1D0(s32, s32, s32);
+    void fn_8023B1D0(s32, s32, s32);
     void fn_8023C1D0(s32, s32);
 
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -9482,7 +9482,7 @@ void fn_8023B1B8(void *arg0) {
 }
 
 typedef struct Unk8023B1D0 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; } Unk8023B1D0;
-s32 fn_8023B1D0(s32 arg0, s32 arg1, s32 arg2) {
+void fn_8023B1D0(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 total;
 
@@ -32618,7 +32618,7 @@ void fn_80279E98(void *arg0) {
     extern SavedState lbl_80489F58;
     M2C_UNK memcpy();
     SavedState *state = &lbl_80489F58;
-    SavedInfo *info = &state->info;
+    SavedInfo *info = (SavedInfo *) (s32 *) &lbl_80489F58;
 
     *info = *(SavedInfo *) ((u8 *) arg0 + 0x2780);
     memcpy(state->unk28, (u8 *) arg0 + 0x27A4, 8);
