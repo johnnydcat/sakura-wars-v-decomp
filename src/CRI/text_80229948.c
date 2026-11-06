@@ -2521,7 +2521,7 @@ s32 fn_8022F04C(void *);
 extern const u8 lbl_803CA7C8[];
 void *handle;
 s32 status;
-u16 serial; s32 index; void *entry;
+s32 index; u16 serial; void *entry;
 fn_802371E4();
 index=lbl_8044ED58%16;
 entry=lbl_8044EC38+index*16;
@@ -11427,12 +11427,11 @@ s32 fn_80240154(s32 arg0) {
     return temp_r31;
 }
 
-#pragma opt_propagation off
-s32 fn_80240194(s32 arg0p) {
-    void fn_80240C10(void *);
-    void fn_80240C14(void *);
-    void fn_8023FBE8(const char *, ...);
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+#pragma cplusplus on
+extern "C" void fn_80240C10(void *);
+extern "C" void fn_80240C14(void *);
+extern "C" void fn_8023FBE8(const char *, ...);
+extern "C" s32 fn_80240194(s32 arg0p) {
     extern const char lbl_803CD608[920];
     extern u8 lbl_80456488[18176];
     u8 sp8[8];
@@ -11449,7 +11448,7 @@ s32 fn_80240194(s32 arg0p) {
     found = 0;
     scan = lbl_80456488;
     for (i = 0; i < 0x20; i++) {
-        if (M2C_FIELD(scan, s8 *, 0) == 0) {
+        if (*(s8 *)scan == 0) {
             found = lbl_80456488 + i * 0x238;
             break;
         }
@@ -11461,8 +11460,8 @@ s32 fn_80240194(s32 arg0p) {
         memset(found, 0, 0x238);
         *(s32 *)(found + 8) = arg0p;
         found[1] = 0;
-        total = ((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD((void *) arg0p, void ***, 0), void **, 0x24))((void *) arg0p, 1);
-        total += ((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD((void *) arg0p, void ***, 0), void **, 0x24))((void *) arg0p, 0);
+        total = (*(s32 (**)(void *, s32))(*(u8 **)arg0p + 0x24))((void *) arg0p, 1);
+        total += (*(s32 (**)(void *, s32))(*(u8 **)arg0p + 0x24))((void *) arg0p, 0);
         *(s32 *)(found + 0x18) = total;
         *(s32 *)(found + 0x14) = total * 8 / 10;
         *(s32 *)(found + 0x50) = 0;
@@ -11486,7 +11485,7 @@ s32 fn_80240194(s32 arg0p) {
     fn_80240C14(sp8);
     return (s32) found;
 }
-#pragma opt_propagation reset
+#pragma cplusplus reset
 M2C_UNK fn_80240328(u8 *arg0) {
 void fn_80240C08(void);
 void fn_80240C0C(void);
@@ -26046,12 +26045,12 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
             *--q = -((u32) (0x400 - t) >> 11);
         }
         t = c[3] * s;
+        c += 4;
         if (t >= 0) {
             *--q = (u32) (t + 0x400) >> 11;
         } else {
             *--q = -((u32) (0x400 - t) >> 11);
         }
-        c += 4;
     } while (--i != 0);
     return;
 }
@@ -30155,10 +30154,10 @@ s32 fn_80273D0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
         return 1;
     }
     if (arg4 >= 0) {
-        if (arg4 > M2C_FIELD(obj, s64 *, 0x10)) {
+        if (M2C_FIELD(obj, s64 *, 0x10) > arg4) {
             M2C_FIELD(obj, s64 *, 0x10) = arg4;
         }
-        if (arg4 > M2C_FIELD(obj, s64 *, 0x18)) {
+        if (M2C_FIELD(obj, s64 *, 0x18) > arg4) {
             M2C_FIELD(obj, s64 *, 0x18) = arg4;
         }
     }
@@ -44395,11 +44394,6 @@ s32 fn_80293048(void *arg0) {
 }
 
 #pragma use_lmw_stmw off
-static inline void fn_802930B4_trim(void *buffer) {
-u16 n=M2C_FIELD(buffer,u16*,0x20);
-if(fn_80293048(buffer)-n<0) M2C_FIELD(buffer,s32*,0x18)=0;
-}
-
 void fn_802930B4(s32 arg0,s32 arg1,s32 arg2,...) {
 void OSReport(const char *,...);
 void fn_8034CB60(s32,va_list);
