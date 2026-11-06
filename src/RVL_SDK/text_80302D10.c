@@ -2428,7 +2428,6 @@ void fn_803063A0(u32 arg0) {
     }
 }
 
-#pragma opt_common_subs off
 void fn_80306570(u32 arg0){
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -4708,8 +4707,7 @@ OSReport(messages+0x2A8);
 while(1) {}
 }
 *(s32 *)((u32)requests+offset)=(s32)arg1;
-entry->active=lbl_80570558;
-entry->busy=lbl_80570558;
+entry->busy=entry->active=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
