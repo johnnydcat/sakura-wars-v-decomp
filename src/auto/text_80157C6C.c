@@ -2655,6 +2655,7 @@ extern "C" s32 fn_8014BFF0(void *);
 extern "C" M2C_UNK fn_8015DD94(void *);
 extern "C" M2C_UNK fn_8015E774(void *);
 extern "C" s32 fn_80163DF0(void *,s32);
+extern "C" void *fn_8000D7B8(s32);
 extern "C" void fn_8015E368(void *);
 extern "C" M2C_UNK fn_8015E5FC(void *);
 extern "C" void fn_8015EA38(const void *);
