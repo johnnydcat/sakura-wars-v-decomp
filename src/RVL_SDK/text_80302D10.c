@@ -6877,7 +6877,7 @@ s32 fn_8030FB50(const char *fname, s32 cb, s32 ctx) {
     M2C_FIELD(buf, s32 *, 0x100) = cb;
     M2C_FIELD(buf, s32 *, 0x104) = ctx;
     M2C_FIELD(buf, s32 *, 0x108) = 0;
-    return IOS_IoctlAsync(__fsFd_8056F7A8, 7, (M2C_UNK)buf, 0x40, 0, 0, _isfsFuncCb, buf);
+    return IOS_IoctlAsync(__fsFd_8056F7A8, 7, (M2C_UNK)buf, 0x40, 0, 0, (M2C_UNK *)_isfsFuncCb, buf);
 }
 
 s32 fn_8030FC20(const char *src, const char *dst) {
