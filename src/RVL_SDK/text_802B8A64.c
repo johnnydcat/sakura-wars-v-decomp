@@ -3204,7 +3204,6 @@ s32 fn_802D4630(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10C) |= 1;
     fn_802D4E70(arg0);
     OSRestoreInterrupts(state);
-    return state;
 }
 
 void fn_802D52C0(s32 arg0) {
