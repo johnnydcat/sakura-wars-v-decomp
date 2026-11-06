@@ -16136,7 +16136,7 @@ void *fn_801AE04C(void *arg0) {
 
 #pragma global_optimizer off
 void fn_801AE0DC(void *arg0) {
-    typedef struct { s32 a, b, c; } S3_801AE0DC;
+
     extern void *lbl_8056FFBC;
     extern const f32 lbl_80573620, lbl_80573624, lbl_80573628;
     S3_801AE0DC fn_80371F58(void *);
