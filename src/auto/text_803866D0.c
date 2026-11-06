@@ -7859,9 +7859,9 @@ if(M2C_FIELD(p,u16*,0)==3) {
 hi=fn_8039AE80(M2C_FIELD(p,u16*,0x12));
 t=(time-lo)/(hi-lo);
 t2=t*t; t3=t2*t; k=lbl_80575A00*t2;
-h1=t+(t3-lbl_805759FC*t2);
-h2=lbl_80575A04*t3+k;
 h0=lbl_805759F8+(lbl_805759FC*t3-k);
+h2=lbl_80575A04*t3+k;
+h1=t+(t3-lbl_805759FC*t2);
 h3=t3-t2;
 return M2C_FIELD(p,f32*,12)*h3+(M2C_FIELD(p,f32*,8)*h1+(M2C_FIELD(p,f32*,4)*h0+M2C_FIELD(p,f32*,0x14)*h2));
 }
