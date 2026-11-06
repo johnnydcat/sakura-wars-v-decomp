@@ -48,19 +48,13 @@ void *fn_80083CEC(void *arg0, s32 arg1) {
 }
 
 void fn_80083D58(void *arg0) {
-    s32 temp_cr0_eq;
-    void *temp_r0;
-
-    temp_r0 = M2C_FIELD(arg0, void **, 0xB8);
-    temp_cr0_eq = temp_r0 == NULL;
-    if (temp_cr0_eq == 0) {
-        if (temp_cr0_eq == 0) {
-            M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), M2C_UNK (**)(void *, M2C_UNK), 8)(temp_r0, 1);
-        }
+    void *child = M2C_FIELD(arg0, void **, 0xB8);
+    if (child != NULL) {
+        DeleteChild83D58(child);
         M2C_FIELD(arg0, void **, 0xB8) = NULL;
     }
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
+    M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
 }
 
 void fn_80083DC4(void *arg0) {
