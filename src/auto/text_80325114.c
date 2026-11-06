@@ -666,8 +666,9 @@ extern "C" void *fn_80326230(void *arg0, s32 arg1) {
     DtorObj8032 *obj;
 
     if (arg0 != NULL) {
+        it = M2C_FIELD(arg0, void **, 4);
         end = (u8 *) arg0 + 4;
-        for (it = M2C_FIELD(arg0, void **, 4); it != end;) {
+        while (it != end) {
             cur = (u8 *) it;
             it = M2C_FIELD(it, void **, 0);
             pos = cur;
@@ -2520,20 +2521,19 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
     struct It { void *p; } end, it, pos;
-    void *cur;
 
     if (arg0->child != NULL) {
         arg0->child->s3();
     }
     end.p = &arg0->head;
     for (it.p = arg0->head; it.p != end.p;) {
-        cur = it.p;
+        void *cur = it.p;
         it.p = M2C_FIELD(it.p, void **, 0);
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
             pos.p = cur;
             fn_80331160(&arg0->size, &pos.p);
-            M2C_FIELD(cur, s32 *, 8) = 0;
-            M2C_FIELD(cur, s16 *, 0xC) = 0;
+            M2C_FIELD(cur, void **, 8) = NULL;
+            M2C_FIELD(cur, u16 *, 0xC) = 0;
         }
     }
 }
@@ -2626,7 +2626,7 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma push
-#pragma scheduling off
+#pragma optimization_level 3
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
