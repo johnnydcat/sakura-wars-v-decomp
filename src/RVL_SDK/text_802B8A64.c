@@ -2660,6 +2660,40 @@ M2C_FIELD(queue,u8*,1)=(pos+1)&~(~((pos-end)|(end-pos))>>31);
 OSRestoreInterrupts(level);return 1;
 }
 #pragma global_optimizer reset
+s32 fn_802C7200(void *arg0,s32 arg1,s32 arg2,s32 arg3,void (*cb)(s32,s32)) {
+M2C_UNK memcpy(void *,void *,s32);
+M2C_UNK memset(void *,s32,s32);
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+WudCommand7200 command;
+WudCommand7200 copy;
+u16 size=arg2;
+s32 address=arg3;
+s32 level;
+s8 count;
+s32 inner;
+command.command=0x17;
+command.length=6;
+command.callback=cb;
+memcpy(command.data,&address,4);
+memcpy(command.data+4,&size,2);
+command.size=size;
+command.buffer=arg1;
+command.address=address;
+copy=command;
+level=OSDisableInterrupts();
+inner=OSDisableInterrupts();
+count=M2C_FIELD(arg0,u8*,1)-M2C_FIELD(arg0,u8*,0);
+if(count<0)count+=M2C_FIELD(arg0,s32*,8);
+OSRestoreInterrupts(inner);
+if((u32)(M2C_FIELD(arg0,s32*,8)-1)==count) {OSRestoreInterrupts(level);return 0;}
+memset((u8*)M2C_FIELD(arg0,void **,4)+M2C_FIELD(arg0,s8*,1)*0x30,0,0x30);
+memcpy((u8*)M2C_FIELD(arg0,void **,4)+M2C_FIELD(arg0,s8*,1)*0x30,&copy,0x30);
+M2C_FIELD(arg0,s8*,1)=M2C_FIELD(arg0,s8*,1)==M2C_FIELD(arg0,s32*,8)-1?0:M2C_FIELD(arg0,s8*,1)+1;
+OSRestoreInterrupts(level);
+return 1;
+}
+
 void fn_802C73B0(void *arg0) {
  s32 OSDisableInterrupts();
  M2C_UNK OSRestoreInterrupts(s32);
@@ -5766,7 +5800,7 @@ void fn_802D7940(s8 arg0) {
     }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802D79E0(s32 arg0, void *arg1) {
  extern u8 lbl_804D5140[], lbl_804D51A0[];
  void fn_802D8680(s32);
