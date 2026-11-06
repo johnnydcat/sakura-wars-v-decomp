@@ -2758,10 +2758,10 @@ static inline void SendGammaTable(const void *table) {
     u8 buf[0x1B];
     s32 i;
 
-    buf[0] = 0x40;
     for (i = 1; i < 0x1B; i++) {
         buf[i] = ((const u8 *) table)[i - 1];
     }
+    buf[0] = 0x40;
     fn_802BCF60(0xE0, buf, 0x1B);
     fn_802BCB80(2);
 }
@@ -2830,7 +2830,7 @@ void fn_802BD6C0(void) {
     extern u8 lbl_80416E40[];
     extern u8 lbl_804A6758[];
     extern s32 lbl_80570308;
-    extern s32 lbl_8056F620;
+    extern u32 lbl_8056F620;
 
     switch (lbl_80570308) {
     case 2:
