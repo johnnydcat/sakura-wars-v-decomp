@@ -22,8 +22,26 @@ extern "C" void *memcpy(void*,const void*,u32);
 struct SoundState {
  virtual void s2(); virtual void s3();
  virtual void stop(); virtual void s5(); virtual s32 active(); virtual s32 finish(); virtual s32 s8();
- virtual SoundState *state(); virtual void s10(); virtual void s11();
+  virtual SoundState *state(); virtual void s10(); virtual void s11();
+ virtual void s12(); virtual void s13();
+ };
+extern "C" const f32 lbl_80575020, lbl_80575024;
+struct SndElem {
+ f32 a, b, c, d, e, f;
+ SndElem() : a(lbl_80575020), b(lbl_80575020), c(lbl_80575024), d(lbl_80575024), e(lbl_80575024), f(lbl_80575024) {}
 };
+struct SndParam {
+ SndElem base;
+ f32 g;
+ s32 h, i, j;
+ SndParam() : g(lbl_80575024), h(0), i(0), j(0) {}
+};
+struct SndBuf { SndParam hdr; SndElem e[4]; };
+struct SndVoice {
+ virtual void v2(); virtual s32 v3(); virtual void v4(); virtual void v5(s32); virtual s32 v6(); virtual s32 v7();
+};
+struct SndListener { virtual void v2(); virtual void update(s32, s32, s32, SndBuf *); };
+struct SndNotify { virtual void v2(); virtual void notify(s32, void *); };
 struct SoundCallback {
  virtual void s2(); virtual void s3();
  virtual void notify(s32, void *);
@@ -2184,7 +2202,6 @@ void fn_80299610(void *arg0) {
 #pragma cplusplus on
 extern "C" f32 fn_802A6F70(void *,s32);
 #pragma cplusplus on
-#pragma global_optimizer off
 #pragma dont_inline on
 extern "C" void fn_80299650(SoundState *arg0) {
 extern const f32 lbl_80575020, lbl_80575024;
@@ -2230,7 +2247,6 @@ M2C_FIELD(out,f32*,36)=gain;
 for(j=0;j<4;j++)fn_80298950((s32)out,j,a[j]);
 M2C_FIELD(out,f32*,40)=extra;
 for(k=0;k<3;k++)fn_80298910((s32)out,k,b[k]);
-#pragma global_optimizer reset
 #pragma dont_inline off
 #pragma cplusplus off
 }
