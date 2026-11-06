@@ -2007,10 +2007,10 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, f32 *, 0x25C) = lbl_805743D8;
         ep = (u8 *)arg0;
         for (i = 0; i < 2; i++) {
-            a = fn_80381544((f32) fn_8039E1C8(0x168)) - 0xB4;
+            a = fn_80381544((f32) (u32) fn_8039E1C8(0x168)) - 0xB4;
             M2C_FIELD(ep, s32 *, 0x234) = (a << 16) / 360;
-            M2C_FIELD(ep, f32 *, 0x238) = (f32) fn_8039E1C8(0x1E);
-            M2C_FIELD(ep, s32 *, 0x248) = fn_80381544((f32) fn_8039E1C8(0x28)) + 0x1E;
+            M2C_FIELD(ep, f32 *, 0x238) = (f32) (u32) fn_8039E1C8(0x1E);
+            M2C_FIELD(ep, s32 *, 0x248) = fn_80381544((f32) (u32) fn_8039E1C8(0x28)) + 0x1E;
             ep += 0x6C;
         }
         return;
@@ -2056,7 +2056,7 @@ void fn_801F32E8(void *arg0, s32 arg1) {
             M2C_FIELD(ep, f32 *, 0x238) = fn_8039E128(fn_8036AF70((s32) M2C_FIELD(arg0, void **, 0x1E0)));
             M2C_FIELD(ep, f32 *, 0x23C) = f30 + fn_8039E128(lbl_80574434);
             M2C_FIELD(ep, f32 *, 0x24C) = M2C_FIELD(ep, f32 *, 0x1E8);
-            M2C_FIELD(ep, s32 *, 0x248) = fn_80381544((f32) fn_8039E1C8(0x168));
+            M2C_FIELD(ep, s32 *, 0x248) = fn_80381544((f32) (u32) fn_8039E1C8(0x168));
             ep += 0x6C;
         }
         break;
@@ -2084,7 +2084,7 @@ void fn_801F37E4(void *arg0) {
 #pragma opt_common_subs off
 #pragma push
 #pragma dont_inline on
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_801F3848(void *arg0) {
 M2C_UNK fn_8039E28C(f32*); M2C_UNK fn_8039E9C0(f32*,f32*,s32); M2C_UNK fn_803A12B0(s32,f32); M2C_UNK fn_803A1010(); M2C_UNK fn_803A1100(f32*,f32*); void fn_8039E338(void*,void*,void*);
 f32 fn_80377728(void*,void*); s32 fn_80381544(f32); f32 fn_8039E128(f32); s32 fn_8039E1C8(s32); M2C_UNK fn_803A11D0(void*,void*,void*);
@@ -2105,30 +2105,30 @@ extern MoveVector3848 lbl_803C7618;
     f32 sp28[4];
     MoveVector3848 sp18;
     MoveVector3848 sp8;
-    u8 *var_r22;
+    f32 temp_f31;
+    f32 temp_f30;
+    f32 temp_f29;
+    f32 temp_f27;
+    f32 temp_f26;
+    f32 temp_f25;
+    f32 temp_f24;
+    f32 temp_f23;
+    f32 temp_f22;
+    f32 temp_f21;
+    f32 temp_f20;
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
-    f32 temp_f20;
-    f32 temp_f21;
-    f32 temp_f22;
-    f32 temp_f23;
-    f32 temp_f24;
-    f32 temp_f25;
-    f32 temp_f26;
-    f32 temp_f27;
-    f32 temp_f29;
-    f32 temp_f30;
-    f32 temp_f31;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
-    s32 var_r19;
-    u8 *var_r20;
-    u8 *var_r21;
-    u8 *var_r23;
-    s32 var_r4;
     u8 *var_r24;
+    u8 *var_r23;
+    u8 *var_r22;
+    u8 *var_r21;
+    u8 *var_r20;
+    s32 var_r19;
+    s32 var_r4;
 
     var_r23 = (u8 *)arg0 + 0x1F4;
     var_r24 = arg0;
