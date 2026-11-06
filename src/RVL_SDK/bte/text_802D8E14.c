@@ -1967,14 +1967,15 @@ u8 fn_802FE4E0(u8 arg0) {
 }
 
 u8 *fn_802FE718(u32 arg0) {
-    u8 *p;
-    u8 *end;
+    typedef struct { u8 d[0x298]; } Ent;
+    Ent *p;
+    Ent *end;
 
-    p = lbl_804DCBA0 + 0x1224;
-    end = lbl_804DCBA0 + *(u16 *)(lbl_804DCBA0 + 0x1222) * 0x298 + 0x1224;
-    for (; p < end; p += 0x298) {
+    p = (Ent *)(lbl_804DCBA0 + 0x1224);
+    end = &((Ent *)(lbl_804DCBA0 + 0x1224))[*(u16 *)(lbl_804DCBA0 + 0x1222)];
+    for (; p < end; p++) {
         if (*(u32 *)p == arg0) {
-            return p;
+            return (u8 *)p;
         }
     }
     return NULL;
