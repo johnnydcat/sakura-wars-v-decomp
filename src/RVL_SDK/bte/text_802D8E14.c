@@ -1089,6 +1089,33 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
  }
 #pragma scheduling reset
 }
+
+u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
+ u8 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
+ M2C_UNK memset(void*,s32,s32);
+ u32 data[2];
+ u8 i=0;
+ u32 mask;
+ u32 bit;
+ u8 r;
+ memset(data,0,8);
+ if(arg3!=0) {
+  do {
+   mask=1<<i;
+   if(arg2&mask) {
+    arg2&=~mask;
+    bit=lbl_803D7C60[i];
+    data[(bit>>5)&0xFF]|=1<<(bit-(bit&0x1FE0));
+   }
+   i++;
+  } while(arg2!=0 && i<0x17U);
+ }
+ fn_802D70B0();
+ r=fn_802E0A24(arg0,0,0,0,data,arg1);
+ fn_802D70C0();
+ return (u8)(r==0);
+}
+
 u8 fn_802DBCCC(s32 arg0) {
  u8 fn_802E0BAC(s32);
  void fn_802D70B0(void);
@@ -2881,15 +2908,17 @@ s32 fn_802EA404(void) {
     s32 handle;
     u8 cfg[2];
     u16 mode;
+    u16 *p;
 
     handle = 0;
     mode = 0x1002;
     if (fn_802FE030(&req, &handle) != 0) {
-        memset(req.data, 0, 0xFA);
-        req.data[0] = 0xF;
-        req.data[1] = 1;
-        ((u8 *)req.data)[8] = 1;
-        if (fn_802FDCD0(req.data, &handle) != 0) {
+        p = req.data;
+        memset(p, 0, 0xFA);
+        p[0] = 0xF;
+        p[1] = 1;
+        ((u8 *)p)[8] = 1;
+        if (fn_802FDCD0(p, &handle) != 0) {
             handle = 0;
             return 0;
         }
@@ -2897,7 +2926,7 @@ s32 fn_802EA404(void) {
     fn_802FED40(handle, 5, 1, &mode);
     cfg[0] = 0;
     cfg[1] = 1;
-    fn_802FE9A8(handle, (u16)0x8001, 1, 2, cfg);
+    fn_802FE9A8(handle, (u16)(0x8000 | 1), 1, 2, cfg);
     return 1;
 }
 #pragma pop
