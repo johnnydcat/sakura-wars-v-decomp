@@ -35,6 +35,7 @@ static inline void releaseRef(void **slot) {
     }
 }
 
+#pragma pop
 #pragma cplusplus on
 struct VChild {
     u8 pad[0x10];
