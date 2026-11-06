@@ -243,7 +243,7 @@ u8 address[6];u8 *p=lbl_804A6CD0[chan];s32 status; s32 level=OSDisableInterrupts
 if(p[0x8C0])status=-2;
 else{u8 *q=lbl_804A6CD0[chan];s32 inner=OSDisableInterrupts();status=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(inner);}
 OSRestoreInterrupts(level);
-if(status==0)WpadSend0AB0(chan,cmd);
+if(status==0){void fn_802BFC60(s32,void*);WudCommand7200 copy=cmd;fn_802BFC60(chan,&copy);}
 if(status==-2){
 if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(p,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
 u8 *q;s32 h;u8 id;void *src;
@@ -3747,39 +3747,38 @@ extern u8 lbl_8057037D,lbl_8057037C,lbl_80570377,lbl_80570334;
 extern u16 lbl_80570332;
 u8 *strings=lbl_80417498;
 s32 state=fn_802D0020();
-switch(state){
-case 2:if(!lbl_8057036C){lbl_8057036C=1;lbl_80570344=50;fn_802D0560((s32)fn_802C26D0);fn_802D0500((s32)fn_802C2B90);}break;
-case 3:{
+if(state==3)goto active;
+if(state!=2)return;
+if(!lbl_8057036C){lbl_8057036C=1;lbl_80570344=50;fn_802D0560((s32)fn_802C26D0);fn_802D0500((s32)fn_802C2B90);}return;
+active: {
 s32 pending; s32 status=lbl_8056F644;
 if(status>=0){if(--lbl_80570344<=0){fn_802CC980((s32)(strings+0x110));fn_802DBD14();fn_8034B0C0(lbl_804A6CA0);fn_802D0500(0);fn_802CFE00(status);}pending=1;}else pending=0;
-if(pending)break;
+if(pending)return;
 if(lbl_80570336==60000){DCInvalidateRange((s32)0x800031A2,1);fn_802CC980((s32)(strings+0x128));fn_802CC980((s32)(strings+0x150),*(u8*)0x800031A2);if((s8)lbl_80570374!=*(u8*)0x800031A2){s32 level=OSDisableInterrupts();lbl_80570374=*(u8*)0x800031A2;OSRestoreInterrupts(level);fn_802D0410((s8)lbl_80570374);}}
-if(SCCheckStatus()==0){fn_802D2D20();if(lbl_80570376){u8 v=fn_80358F50();u8 volume;if(v<1)v=1;if(v>5)v=5;lbl_8057037D=v;lbl_8057037C=fn_80359030()==1;lbl_80570378=fn_80358FC0()==1;v=fn_80359090();volume=v;if(v==0)volume=0;if(v>=127)volume=127;lbl_80570377=volume;lbl_80570376=0;}}
+if(SCCheckStatus()==0){fn_802D2D20();if(lbl_80570376){u32 setting=fn_80358F50();u8 v,volume;if(setting<1)setting=1;if(setting>5)setting=5;lbl_8057037D=setting;lbl_8057037C=fn_80359030()==1;lbl_80570378=fn_80358FC0()==1;v=fn_80359090();volume=v;if(v==0)volume=0;if(v>=127)volume=127;lbl_80570377=volume;lbl_80570376=0;}}
 {
-s32 chan=0;void **slot=lbl_804A6CD0;u8 *tick=&lbl_80570338;u8 *idle=&lbl_8057033C;
+s32 chan=0;u8 *tick=&lbl_80570338;u8 *idle=&lbl_8057033C;
 do{
-u8 *p=*slot;
+u8 *p=lbl_804A6CD0[chan];
 if(M2C_FIELD(p,s32*,0x8D8)){
 s32 sent=0; s32 sent2;
-if(*tick==5){WudCommand7200 cmd;if(WpadPeek0AB0(p+0x5EC,&cmd) && (cmd.command==0x12 || M2C_FIELD(p,s32*,0x840))){if(WpadDispatch0AB0(chan,cmd)==0){WpadPop0AB0(p+0x5EC);sent=1;*tick=0;}}}
+if(*tick==5){sent=WpadPriority0AB0(chan);if(sent)*tick=0;}
 *tick=*tick==5?*tick:*tick+1;
-{u8 *q=*slot;if(sent)sent2=1;else{WudCommand7200 cmd;if(WpadPeek0AB0(q+0x160,&cmd)){if(WpadDispatch0AB0(chan,cmd)==0){WpadPop0AB0(q+0x160);sent2=1;}else sent2=0;}else sent2=0;}}
-if((sent|sent2)!=1){u8 *q=*slot;if(WpadCount0AB0(q+0x160)>0)M2C_FIELD(*slot,s32*,0x8D0)=0;
-else if(*idle==5){WudCommand7200 cmd;cmd.length=1;M2C_FIELD(*slot,s32*,0x8D0)=0;cmd.data[0]=0;cmd.command=0x10;cmd.callback=0;WpadSend0AB0(chan,cmd);}}
-else M2C_FIELD(*slot,s32*,0x8D0)=0;
-*idle=M2C_FIELD(*slot,s32*,0x8D0)?*idle+1:0;
+sent2=WpadNormal0AB0(chan,sent);
+if((sent|sent2)==1 || WpadCount0AB0((u8*)lbl_804A6CD0[chan]+0x160)>0)M2C_FIELD(lbl_804A6CD0[chan],s32*,0x8D0)=0;
+else if(*idle==5)WpadIdle0AB0(chan);
+*idle=M2C_FIELD(lbl_804A6CD0[chan],s32*,0x8D0)?*idle+1:0;
 fn_802C0910(chan);fn_802BFE40(chan);
 }
-p=*slot;if(p[0x991]){s16 n=M2C_FIELD(p,s16*,0x992);M2C_FIELD(p,s16*,0x992)=n-1;if(n<0)((u8*)*slot)[0x991]=0;}
-chan++;tick++;idle++;slot++;
+p=lbl_804A6CD0[chan];if(p[0x991]){s16 n=M2C_FIELD(p,s16*,0x992);M2C_FIELD(p,s16*,0x992)=n-1;if(n<0)((u8*)lbl_804A6CD0[chan])[0x991]=0;}
+chan++;tick++;idle++;
 }while(chan<4);
 }
 lbl_80570332=(lbl_80570332+1)&~(~((lbl_80570332-10)|(10-lbl_80570332))>>31);
 lbl_80570334=(lbl_80570334+1)&~(~((lbl_80570334-5)|(5-lbl_80570334))>>31);
 lbl_80570336=(lbl_80570336+1)&~(~((lbl_80570336-60000)|(60000-lbl_80570336))>>31);
 fn_802DE38C();
-break;
-}}
+}
 }
 #pragma global_optimizer reset
 #pragma dont_inline reset
