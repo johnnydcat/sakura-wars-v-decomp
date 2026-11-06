@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041D550[],lbl_8041D588[];
 typedef struct BteRfcommPort { u8 pad0[0xD]; u8 dlci; u8 padE[0x5A]; u8 state; u8 flags; u8 pad6A[2]; void *connection; } BteRfcommPort;
 extern u8 lbl_8041C06C[];
 extern u8 lbl_8041E180[];
@@ -6990,13 +6991,13 @@ void fn_802F6854(void*);
 void fn_802F62D8(void*,s32,s32,u32);
 s32 fn_802D5CB0(s32);
 u8 *str=jumptable_8041DD80;
-void *disconnected;
-s32 id;
+void (*disconnected)(u16,u16);
+u16 id;
 void (*closed)(u16,u16);
 void *hdr;
 u16 reason;
 hdr=M2C_FIELD(arg0,void**,0x30);
-disconnected=M2C_FIELD(hdr,void**,0x1c);
+disconnected=(void(*)(u16,u16))M2C_FIELD(hdr,void**,0x1c);
 closed=(void(*)(u16,u16))M2C_FIELD(hdr,void**,0x18);
 id=M2C_FIELD(arg0,u16*,0x14);
 if(lbl_804DBFA0[0]>=4)fn_802D87A0((void*)0x80003,str+0x6b0,arg1);
@@ -7008,26 +7009,23 @@ closed(id,0);
 break;
 case 18:
 fn_802F6854(arg0);
-if(disconnected){
+if(!disconnected)break;
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x6d8,id);
-((void (*)(u32,u16))disconnected)(id,0);
-}
+disconnected(id,0);
 break;
 case 17:
 fn_802F62D8(M2C_FIELD(arg0,void**,0x10),M2C_FIELD(arg0,u8*,0x36),M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(arg0,u16*,0x16));
 fn_802F6854(arg0);
-if(disconnected){
+if(!disconnected)break;
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x6d8,id);
-((void (*)(u32,u16))disconnected)(id,0);
-}
+disconnected(id,0);
 break;
 case 30:
 fn_802F6854(arg0);
-if(disconnected){
+if(!disconnected)break;
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x6d8,id);
 reason=0xeeee;
-((void (*)(u32,u16))disconnected)(id,reason);
-}
+disconnected(id,reason);
 break;
 case 19: fn_802D5CB0((s32)arg2);break;
 case 4: return;
