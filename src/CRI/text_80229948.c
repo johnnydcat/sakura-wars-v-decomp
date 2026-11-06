@@ -6197,6 +6197,20 @@ void fn_8023A224(void) {
     lbl_80454BF8[0] = lbl_80454BF8[0] + 1;
 }
 
+void fn_8023A264(void) {
+u8 *src,*dst;
+s32 i;
+if(lbl_80454BF0[3]!=0) return;
+src=(u8*)lbl_80454BF0[5];dst=(u8*)(((u32)src+31)&~31);
+lbl_80454BF0[1]=(s32)dst;
+for(i=0x800;i>=0;i--) dst[i]=src[i];
+for(i=0;i<512;i++) ((f32*)lbl_80454BF0[1])[i]*=lbl_803CC6F0;
+src=(u8*)lbl_80454BF0[4];dst=(u8*)(((u32)src+31)&~31);
+lbl_80454BF0[0]=(s32)dst;
+for(i=0x2000;i>=0;i--) dst[i]=src[i];
+lbl_80454BF0[3]=1;
+}
+
 void fn_8023A4BC(void) {
     extern s32 lbl_80454BF8[];
     lbl_80454BF8[0] = lbl_80454BF8[0] - 1;
@@ -29611,9 +29625,6 @@ void *fn_8028AD60(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma auto_inline on
 s32 fn_8028ADD4(void *arg0, u32 arg1) {
     u32 *p;
     u8 *owner;
