@@ -460,8 +460,8 @@ static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     c.r = r;
     c.g = g;
     c.b = b;
-    return (((u8)(s32)(lbl_8057102C * c.g) << 8) | (u8)(s32)(lbl_8057102C * c.r)) |
-           (((u8)(s32)(lbl_8057102C * c.b) << 16) | ((u8)(s32)(lbl_8057102C * c.a) << 24));
+    return ((u8)(s32)(lbl_8057102C * c.r) | ((u8)(s32)(lbl_8057102C * c.g) << 8)) |
+           (((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16));
 }
 
 static inline void LoadColor_8002F978(void *self, f32 *p) {
@@ -27685,12 +27685,12 @@ void fn_80052E50(void *arg0,void *arg1,void *unused,f32 dt) {
   color=fn_8005268C(arg0,M2C_FIELD(arg1,f32*,0x34));
  } else {
   f32 *c=M2C_FIELD(arg0,f32**,0x28);
-  s32 r=(s32)(lbl_80571508*c[0]);
+  u32 r=(u8)(s32)(lbl_80571508*c[0]);
   s32 g=(s32)(lbl_80571508*c[1]);
   s32 a=(s32)(lbl_80571508*c[3]);
   s32 b=(s32)(lbl_80571508*c[2]);
-  u32 low=(u8)r;
-  low=((g<<8)&0xFF00)|low;
+  u32 low=r;
+  low|=(g<<8)&0xFF00;
   color=low|((a<<24)|((b<<16)&0xFF0000));
  }
  if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x5C))>=1)
