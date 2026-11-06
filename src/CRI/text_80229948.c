@@ -13216,7 +13216,7 @@ void fn_802449D0(BufRange *src, s32 max, BufRange *out, BufRange *rest) {
 #pragma use_lmw_stmw on
 s32 fn_80244A28(s32 *arg0, const u8 *arg1, const u8 *arg2, s32 *arg3) {
 s8 *p,*end;
-s32 next,value;
+s32 value;
 M2C_FIELD(arg3,void **,0)=0;
 M2C_FIELD(arg3,s32 *,4)=0;
 p=M2C_FIELD(arg0,s8 **,0);
@@ -13242,8 +13242,7 @@ value=value*16+lbl_80412048[p[11]];
 value=value*16+lbl_80412048[p[12]];
 value=value*16+lbl_80412048[p[13]];
 value=value*16+lbl_80412048[p[14]];
-next=value+(s32)p;
-p=(s8*)next+16;
+p=(s8*)(value+(s32)p)+16;
 }
 if(p<end) return (s32)p;
 return 0;
@@ -21474,6 +21473,8 @@ void fn_80257C70(void) {
 s32 fn_80257C74(u8 *arg0, s32 arg1, u8 *arg2) {
 typedef struct { u8 d[0x44]; } Blk44;
 typedef struct { u8 d[0x80]; } Blk80;
+typedef struct { u32 w[2]; } PixRow8;
+typedef struct { u32 w[4]; } PixRow16;
 s32 fn_8025A390();
 s32 fn_802609A0();
 void fn_8025DFEC();
@@ -30146,12 +30147,12 @@ M2C_FIELD(*(void**)logger,void(**)(void*,void*),0x24)(logger,lbl_80415104+0x6c);
 }
 delta=bytes;fn_802708D4(self,M2C_FIELD(self,s32*,0x2070),delta);M2C_FIELD(self,s64*,0x9b8)+=delta;
 if(delta>0)M2C_FIELD(self,s32*,0x50)=1;
-if(result!=0){return result;}
+if(result)return result;
 if(*status==-2)return 0;
 *status=fn_80257EB0(decoder,packet);
-if(*status!=0){result=fn_80272BE8((s32)self,0xff000f05);return result;}
+if(*status)return fn_80272BE8((s32)self,0xff000f05);
 feature=flags&0x40;
-if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
+if(feature){test=fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4));if(test){*status=-2;return 0;}}
 mode=M2C_FIELD(packet,s32*,0x18);
 if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
 else if(M2C_FIELD(self,s32*,0x40)==3){
