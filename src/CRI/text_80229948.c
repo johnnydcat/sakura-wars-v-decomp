@@ -2,6 +2,7 @@
 #include "common.h"
 #pragma push
 #pragma pool_data on
+#pragma force_active on
 u8 lbl_80471E28[0x28];
 static u8 table802580C8B[0x50];
 static u8 table802580C8C[0x28];
@@ -24605,17 +24606,18 @@ offsets[1]=b+a*M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 {
 u8 *q2=(u8*)arg0+0xAA0;
+u8 *s=(u8*)arg0+0xC34;
 a=M2C_FIELD(arg0,s32*,0xCDC);
 b=M2C_FIELD(arg0,s32*,0xCE0);
 a8=a*8; a*=16; b8=b*8; b*=16;
-offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
-offsets[1]=b+a*M2C_FIELD(arg0,s16*,0xC42);
-c=M2C_FIELD(arg0,s32*,0xC38);
-M2C_FIELD(q2,s32*,0x4)=M2C_FIELD(arg0,s32*,0xC34)+offsets[0];
+offsets[0]=b8+a8*M2C_FIELD(s,s16*,0xC);
+offsets[1]=b+a*M2C_FIELD(s,s16*,0xE);
+c=M2C_FIELD(s,s32*,4);
+M2C_FIELD(q2,s32*,0x4)=M2C_FIELD(s,s32*,0)+offsets[0];
 M2C_FIELD(q2,s32*,0xC)=c+offsets[0];
-d=M2C_FIELD(arg0,s32*,0xC3C)+offsets[1];
+d=M2C_FIELD(s,s32*,8)+offsets[1];
 M2C_FIELD(q2,s32*,0x14)=d;
-e=d+M2C_FIELD(arg0,s16*,0xC42)*8;
+e=d+M2C_FIELD(s,s16*,0xE)*8;
 M2C_FIELD(q2,s32*,0x1C)=d+8;
 M2C_FIELD(q2,s32*,0x24)=e;
 M2C_FIELD(q2,s32*,0x2C)=e+8;
