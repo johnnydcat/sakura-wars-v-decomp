@@ -19498,6 +19498,7 @@ extern "C" ActorDeltaReturn fn_801C0774(ActorVt *actor) {
     s32 flag;
     f32 f, scale;
     u32 kind, count, n;
+    s16 cap;
     void **it;
     void *p, *linked;
     settings = M2C_FIELD(lbl_8056FFBC,void**,0x50);
@@ -19540,7 +19541,7 @@ extern "C" ActorDeltaReturn fn_801C0774(ActorVt *actor) {
         for(n=0;n<count;n++) {
             p=*it;
             if(p!=arg0) {
-                s16 cap=M2C_FIELD(p,s16*,0x72);
+                cap=M2C_FIELD(p,s16*,0x72);
                 low=next<cap?next:cap;
                 value=low>-1?(s16)(next<cap?next:cap):-1;
                 M2C_FIELD(p,s16*,0x74)=value;
