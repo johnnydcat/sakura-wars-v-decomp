@@ -1436,7 +1436,7 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
 void fn_8038C190(void *arg0, u32 * __restrict arg1, s32 arg2) {
 M2C_UNK fn_80393AFC(s32);
 s32 fn_80389E04(s32,s32,const u8*,void*);
-M2C_UNK fn_8038BE18(s32,s32,s32,s32);
+void fn_8038BE18(s32,s32,s32,s32);
 s32 offset;
 u32 i,n;
 s32 count;
@@ -1551,7 +1551,7 @@ M2C_UNK fn_8038CCEC(s32 arg0, EntryList *arg1, s32 arg2) {
     M2C_UNK fn_80393AFC(s32);
     void *fn_8038EE04(const u8 *, s32);
     s32 fn_80389E04(s32, s32, const u8 *, void *);
-    M2C_UNK fn_8038BE18(s32, s32, s32, s32);
+    void fn_8038BE18(s32, s32, s32, s32);
     u32 i;
     Entry *e;
     s32 id;
