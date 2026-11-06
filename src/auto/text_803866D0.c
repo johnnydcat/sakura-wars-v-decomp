@@ -550,6 +550,7 @@ static inline void ApplyFlags97450(void *out, u32 color, u32 flags) {
  M2C_FIELD(out,u32*,0x90) = fn_803A0E70(M2C_FIELD(out,u32*,0x90),color);
 }
 
+#pragma pop
 static inline u64 SwapU64Array(u64 v) {
  union { u64 q; u32 w[2]; } r;
  u32 a[2];
