@@ -1971,6 +1971,7 @@ return;
 if(arg1[9]==3) fn_802D90A0(0x17,arg0[0x15],(u32)(arg0+8));
 else if(arg1[9]==4) fn_802D9108(0x17,arg0[0x15],(u32)(arg0+8));
 }
+#pragma pop
 
 #pragma pop
 
