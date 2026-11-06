@@ -7952,7 +7952,6 @@ s32 fn_802ED79C(u16 arg0) {
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
 u8 fn_802ED814(u8 lo, u8 hi) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -14772,22 +14771,15 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  { s32 end=index+n;
  if(index<end && (u16)((u16)end-index)>8 && index<=(u16)end) {
  while(index<end-8) {
- u32 v0=handles[(u16)(index+0)];
- u32 v1=handles[(u16)(index+1)];
- u32 v2=handles[(u16)(index+2)];
- u32 v3=handles[(u16)(index+3)];
- u32 v4=handles[(u16)(index+4)];
- u32 v5=handles[(u16)(index+5)];
- u32 v6=handles[(u16)(index+6)];
- u32 v7=handles[(u16)(index+7)];
- out[0]=v0>>24;out[1]=v0>>16;out[2]=v0>>8;out[3]=v0;
- out[4]=v1>>24;out[5]=v1>>16;out[6]=v1>>8;out[7]=v1;
- out[8]=v2>>24;out[9]=v2>>16;out[10]=v2>>8;out[11]=v2;
- out[12]=v3>>24;out[13]=v3>>16;out[14]=v3>>8;out[15]=v3;
- out[16]=v4>>24;out[17]=v4>>16;out[18]=v4>>8;out[19]=v4;
- out[20]=v5>>24;out[21]=v5>>16;out[22]=v5>>8;out[23]=v5;
- out[24]=v6>>24;out[25]=v6>>16;out[26]=v6>>8;out[27]=v6;
- out[28]=v7>>24;out[29]=v7>>16;out[30]=v7>>8;out[31]=v7;
+ u32 *batch=handles+index;
+ {u32 value=batch[0];out[0]=value>>24;out[1]=value>>16;out[2]=value>>8;out[3]=value;}
+ {u32 value=batch[1];out[4]=value>>24;out[5]=value>>16;out[6]=value>>8;out[7]=value;}
+ {u32 value=batch[2];out[8]=value>>24;out[9]=value>>16;out[10]=value>>8;out[11]=value;}
+ {u32 value=batch[3];out[12]=value>>24;out[13]=value>>16;out[14]=value>>8;out[15]=value;}
+ {u32 value=batch[4];out[16]=value>>24;out[17]=value>>16;out[18]=value>>8;out[19]=value;}
+ {u32 value=batch[5];out[20]=value>>24;out[21]=value>>16;out[22]=value>>8;out[23]=value;}
+ {u32 value=batch[6];out[24]=value>>24;out[25]=value>>16;out[26]=value>>8;out[27]=value;}
+ {u32 value=batch[7];out[28]=value>>24;out[29]=value>>16;out[30]=value>>8;out[31]=value;}
  index+=8;out+=32;
  }
  }
@@ -14928,7 +14920,7 @@ u16 i;
 u8 *record,*attr;
 s32 full=0;
 u8 *start,*p;
-u16 size,remaining;
+u16 size,remaining,recordSize;
 s32 available,length;
 p=fn_80302260(input,limit,&uuids.count);
 if(!p || !uuids.count){fn_80302124(arg0,id,3,0);return;}
@@ -14940,7 +14932,8 @@ if(!p || !ranges.count){fn_80302124(arg0,id,3,0);return;}
 saved=ranges;
 if(p[0]) {
 if(p[0]!=2){fn_80302124(arg0,id,5,0);return;}
-if((u16)((p[1]<<8)+p[2])!=M2C_FIELD(arg0,u16*,0x476)){fn_80302124(arg0,id,5,0);return;}
+remaining=(p[1]<<8)+p[2];
+if(remaining!=M2C_FIELD(arg0,u16*,0x476)){fn_80302124(arg0,id,5,0);return;}
 } else {
 out=(u8*)arg0+0x29;
 M2C_FIELD(arg0,u16*,0x476)=0;
@@ -14958,8 +14951,8 @@ if(M2C_FIELD(range,u16*,2)!=M2C_FIELD(range,u16*,4)){i--;M2C_FIELD(range,u16*,2)
 }
 }
 if(full)break;
-size=out-start-3;
-if(size){start[0]=0x36;start[1]=size>>8;start[2]=size;}else out=start;
+recordSize=out-start-3;
+if(recordSize){start[0]=0x36;start[1]=recordSize>>8;start[2]=recordSize;}else out=start;
 record=fn_802FE504((s32)record,&uuids);
 }
 size=out-((u8*)arg0+0x26);
