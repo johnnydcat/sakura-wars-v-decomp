@@ -889,18 +889,16 @@ void *fn_80317D80(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" void fn_80317DC0(void *arg0) {
     struct It { void *p; } it, end;
     s32 flag;
     void *list;
-
     if (M2C_FIELD(arg0, s32 *, 0x14) == 1) {
         ((VSlots *) arg0)->s01();
         flag = 1;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x24), f32 *, 0x10) = M2C_FIELD(arg0, f32 *, 0xC);
-    } else {
-        flag = 0;
-    }
+    } else { flag = 0; }
     list = M2C_FIELD(arg0, void **, 0x20);
     it.p = M2C_FIELD(list, void **, 0x10);
     end.p = (u8 *) list + 0x10;
@@ -909,7 +907,7 @@ extern "C" void fn_80317DC0(void *arg0) {
         it.p = M2C_FIELD(it.p, void **, 0);
     }
 }
-
+#pragma opt_common_subs reset
 extern "C" void fn_803462C0(void*,f32,f32,f32);
 extern "C" M2C_UNK fn_803164D0(s32,s32,s32,s32);
 extern "C" M2C_UNK fn_80312380(s32,s32);
@@ -1220,11 +1218,9 @@ void *fn_80318B20(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_80318B60(VNode *arg0, void *arg1) {
     extern s32 lbl_804E71A8[];
-    void *t;
 
     lbl_804E71A8[0] = 0;
-    t = M2C_FIELD(arg1, void **, 0x10);
-    arg0->v21((u8 *) t + 0x10);
+    arg0->v21(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
 
 extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
@@ -1686,7 +1682,8 @@ p=M2C_FIELD(arg1,void**,0);
 if(p!=NULL) {
 if(arg2!=0) {
 if(M2C_FIELD(p,u8*,0x5C)==2 && M2C_FIELD(arg1,u32*,0xC)==2U) {
-SetHBMPointerPosition((HBMPointerPosition*)((u8*)arg0+8),M2C_FIELD(arg1,f32*,8),M2C_FIELD(arg1,f32*,4));
+f32 x=M2C_FIELD(arg1,f32*,4);f32 y=M2C_FIELD(arg1,f32*,8);
+M2C_FIELD(arg0,f32*,12)=y;M2C_FIELD(arg0,f32*,8)=x;
 } else {
 M2C_FIELD(arg0,f32*,8)=M2C_FIELD(p,f32*,0x20);
 M2C_FIELD(arg0,f32*,12)=M2C_FIELD(M2C_FIELD(arg1,void**,0),f32*,0x24);
