@@ -23594,7 +23594,7 @@ s32 fn_800D62E8(void) {
     return M2C_FIELD(lbl_8056FEB0, s32 *, 0x64);
 }
 
-extern u32 lbl_8056FEB4;
+extern void *lbl_8056FEB4;
 
 #pragma cplusplus on
 #pragma global_optimizer off
