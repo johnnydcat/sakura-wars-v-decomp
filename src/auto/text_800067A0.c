@@ -52,6 +52,30 @@ typedef struct {
     s32 type;
 } Variant;
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8037D0E8(void *, s32);
+extern "C" M2C_UNK fn_800A6B68(void *, s32, s32);
+struct VarTmp08BB0 {
+    Variant data;
+    ~VarTmp08BB0() {
+        if (&data.obj != 0 && data.obj != 0) {
+            void *p = data.obj;
+            if (--M2C_FIELD(p, s32 *, 8) == 0) fn_8037D0E8(p, 0);
+        }
+    }
+    s32 Int() const {
+        if (data.type == 0) return data.value.i;
+        if (data.type == 1) return (s32)data.value.f;
+        return 0;
+    }
+};
+static inline VarTmp08BB0 GetVar08BB0(s32 id) {
+    VarTmp08BB0 t;
+    fn_800A6B68(&t.data, 0, id);
+    return t;
+}
+#pragma cplusplus reset
+
 static inline void InitVariant087B0(Variant *v, s32 value) {
     v->value.i = value;
     v->obj = NULL;
@@ -915,6 +939,64 @@ s32 fn_80008B0C(void) {
         }
     }
     return result;
+}
+
+void fn_80008BB0(void) {
+M2C_UNK fn_800A6B68(void *,s32,s32);
+M2C_UNK fn_800A6BDC(s32,s32,Variant *);
+M2C_UNK fn_8037D0E8(void *,s32);
+Variant a,b,c,d,e,f,k,g,h,j;
+s32 i, value, got;
+void *obj;
+fn_800A6B68(&a,0,0x90);
+got=0;
+if(a.type==0) value=a.value.i;
+else if(a.type==1) value=(s32)a.value.f;
+else value=0;
+if(value > 8) value=8;
+else {
+fn_800A6B68(&b,0,0x90);
+got=1;
+if(b.type==0) value=b.value.i;
+else if(b.type==1) value=(s32)b.value.f;
+else value=0;
+}
+fn_80007DF4(value);
+if (got != 0) { if (&b.obj != NULL) { obj=b.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); } }
+if (&a.obj != NULL) { obj=a.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
+fn_800A6B68(&c,0,0x91);
+if(c.type==0) value=c.value.i; else if(c.type==1) value=(s32)c.value.f; else value=0;
+fn_8000868C(2,value);
+if (&c.obj != NULL) { obj=c.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
+fn_800A6B68(&d,0,0x92);
+if(d.type==0) value=d.value.i; else if(d.type==1) value=(s32)d.value.f; else value=0;
+fn_8000868C(3,value);
+if (&d.obj != NULL) { obj=d.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
+fn_800A6B68(&e,0,0x93);
+if(e.type==0) value=e.value.i; else if(e.type==1) value=(s32)e.value.f; else value=0;
+fn_8000868C(4,value);
+if (&e.obj != NULL) { obj=e.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
+fn_800A6B68(&f,0,0x94);
+if(f.type==0) value=f.value.i; else if(f.type==1) value=(s32)f.value.f; else value=0;
+fn_8000868C(5,value);
+if (&f.obj != NULL) { obj=f.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
+fn_800A6B68(&k,0,0x95);
+if(k.type==0) value=k.value.i; else if(k.type==1) value=(s32)k.value.f; else value=0;
+fn_8000868C(6,value);
+if (&k.obj != NULL) { obj=k.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
+for(i=0;i<=9;i++) {
+fn_800A6B68(&g,0,i+0x96);
+if(g.type==0) value=g.value.i;
+else if(g.type==1) value=(s32)g.value.f;
+else value=0;
+if (&g.obj != NULL) { obj=g.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
+h.obj=NULL; h.value.i=value; h.type=0;
+fn_800A6BDC(1,i+0xA0,&h);
+if (&h.obj != NULL) { obj=h.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
+}
+j.obj=NULL; j.value.i=1; j.type=0;
+fn_800A6BDC(1,0x1F,&j);
+if (&j.obj != NULL) { obj=j.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
 }
 
 #pragma use_lmw_stmw on
