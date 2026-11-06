@@ -4927,16 +4927,17 @@ s32 fn_800AC080(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_800AC0A4(void *arg0) {
-    if (M2C_FIELD(arg0, DelObj10 **, 0x48) != NULL) {
-        delete M2C_FIELD(arg0, DelObj10 **, 0x48);
+extern "C" M2C_UNK fn_800AC0A4(void *arg0) {
+    DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
+    if (child != NULL) {
+        delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
     }
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
-        if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
+        if (M2C_FIELD(arg0, void **, 0x3C) != NULL) {
             fn_8001169C(M2C_FIELD(arg0, void **, 0x3C));
-            M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-            M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
+            M2C_FIELD(arg0, void **, 0x3C) = NULL;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         }
     }
 }
@@ -4966,7 +4967,7 @@ return ((b>>24)|((b>>8)&0xff00)|((b<<24)|((b<<8)&0xff0000)))+((c>>24)|((c>>8)&0x
 void *fn_800AC1F0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    void fn_800AC0A4();
+    M2C_UNK fn_800AC0A4();
     extern M2C_UNK lbl_803EC190[14];
 
     if (arg0 != NULL) {
