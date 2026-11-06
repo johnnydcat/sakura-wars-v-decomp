@@ -10383,16 +10383,12 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
 }
 
 void fn_800B7980(void *arg0, const void *arg1, const void *arg2, const void *arg3, const void *arg4) {
-    f32 dy;
-    f32 dx;
     f32 y4, x4, y3, x3, y2, x2, y1, x1;
     f32 d;
 
     if (M2C_FIELD(arg0, s32 *, 0x1C) < M2C_FIELD(arg0, s32 *, 0x18)) {
-        dx = M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
-        dy = M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
         M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C, s32 *, 0) = 0;
-        d = fn_8039DF20(dx * dx + dy * dy);
+        d = fn_8039DF20((M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)) * (M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0)) + (M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4)) * (M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4)));
         x1 = M2C_FIELD(arg1, f32 *, 0);
         y1 = M2C_FIELD(arg1, f32 *, 4);
         x2 = M2C_FIELD(arg2, f32 *, 0);
