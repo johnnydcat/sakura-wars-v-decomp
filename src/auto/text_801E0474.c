@@ -703,7 +703,7 @@ extern "C" void fn_801E2010(void *arg0) {
 s32 fn_801E2100(void) {
     s32 fn_80095D1C(s32);
     M2C_UNK fn_800A6B68(void *, s32, s32);
-    void fn_801E7B98(void *, s32, s32);
+    s32 fn_801E7B98(void *, s32, s32);
     u32 fn_801E8A44(void *);
     Variant v;
     void *mgr;
