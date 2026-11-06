@@ -537,7 +537,7 @@ case 1:f=0;fn_8009429C(arg0,&f);break;
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_800805CC(void *arg0) {
  void *fn_8007F9D4(void*,s32);void *fn_8007FA0C(void*,void*,s32);void fn_8007F7F8(void*,u32);
  void fn_8009429C(void*,s32*);void fn_80094904(void*,void*,s32);void fn_8009497C(void*,void*,s32,s32*);
