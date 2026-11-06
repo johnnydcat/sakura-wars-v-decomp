@@ -1,5 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_80571560;
+extern const f64 lbl_80571568,lbl_80571570;
 static inline u32 PackColor8001D424(f32 scale,void *node) {
 u32 rg=(u8)(s32)(scale*M2C_FIELD(node,f32*,0x38));
 rg=(rg&~0xFF00)|(((s32)(scale*M2C_FIELD(node,f32*,0x3C))<<8)&0xFF00);
@@ -16083,6 +16085,92 @@ void fn_8002D35C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 
 s32 fn_8002D3BC(void) {
     return 0x66;
+}
+
+void fn_8002D3C4(void *arg0) {
+    s32 fn_800241D8(void *);
+    s32 fn_8037D2CC(s32, s32, s32);
+    void fn_8002E9B0(s32 *);
+    union { f32 f; u32 u; } cv;
+    void *node;
+    void *ptr;
+    s32 ptrv;
+    u8 *ent;
+    s32 i, j, n, b4, b0, b48, total, outer;
+    f32 f0, f1, f5, f30, f31;
+
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) return;
+    ptrv = fn_800241D8(M2C_FIELD(arg0, void **, 0x28));
+    M2C_FIELD(arg0, s32 *, 0x30) = ptrv;
+    if (ptrv == 0) goto fail;
+    node = M2C_FIELD(arg0, void **, 0x2C);
+    M2C_FIELD(arg0, s32 *, 0x88) = SwapLoadE3FC(M2C_FIELD(node, u32 *, 0x30));
+    M2C_FIELD(arg0, s32 *, 0x8C) = SwapLoadE3FC(M2C_FIELD(node, u32 *, 0x34));
+    cv.f = M2C_FIELD(node, f32 *, 0x3C);
+    cv.u = __lwbrx(&cv.f, 0);
+    f1 = cv.f;
+    cv.f = M2C_FIELD(node, f32 *, 0x40);
+    cv.u = __lwbrx(&cv.f, 0);
+    f0 = cv.f;
+    n = (s32) (f1 / f0) + 1;
+    b4 = SwapLoadE3FC(M2C_FIELD(node, u32 *, 0x4));
+    b0 = SwapLoadE3FC(M2C_FIELD(node, u32 *, 0x0));
+    b48 = SwapLoadE3FC(M2C_FIELD(node, u32 *, 0x48));
+    total = n * b4 * b48;
+    if (b0 == 0) {
+        ptr = (void *) fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
+        M2C_FIELD(arg0, s32 *, 0x34) = (s32) ptr;
+        if (ptr == NULL) goto fail;
+        outer = total / b4;
+        for (i = 0; i < outer; i++) {
+            for (j = 0; j < b4; j++) {
+                ent = (u8 *) ptr + (i * b4 + j) * 0x18;
+                M2C_FIELD(ent, f32 *, 0xC) = lbl_805710D8;
+                M2C_FIELD(ent, f32 *, 0x10) = (f32) j * (lbl_805710E0 / (f32) b4);
+            }
+        }
+    } else {
+        total *= 2;
+        ptr = (void *) fn_8037D2CC(lbl_8056FDA0, total * 0x18, 0);
+        M2C_FIELD(arg0, s32 *, 0x34) = (s32) ptr;
+        if (ptr == NULL) goto fail;
+        outer = total / (b4 * 2);
+        f5 = lbl_805710E0 / (f32) (b4 - 1);
+        for (i = 0; i < outer; i++) {
+            for (j = 0; j < b4; j++) {
+                ent = (u8 *) ptr + (i * b4 * 2 + j * 2) * 0x18;
+                M2C_FIELD(ent, f32 *, 0xC) = lbl_805710DC;
+                M2C_FIELD(ent, f32 *, 0x10) = (f32) j * f5;
+                M2C_FIELD(ent, f32 *, 0x24) = lbl_805710E0;
+                M2C_FIELD(ent, f32 *, 0x28) = (f32) j * f5;
+            }
+        }
+    }
+    node = M2C_FIELD(arg0, void **, 0x2C);
+    cv.f = M2C_FIELD(node, f32 *, 0x3C);
+    cv.u = __lwbrx(&cv.f, 0);
+    M2C_FIELD(arg0, f32 *, 0x40) = cv.f;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    cv.f = M2C_FIELD(node, f32 *, 0x44);
+    cv.u = __lwbrx(&cv.f, 0);
+    f1 = cv.f;
+    if (f1 > lbl_805710F0) {
+        f30 = lbl_805710DC;
+        f31 = lbl_805710E0;
+        for (;;) {
+            node = M2C_FIELD(arg0, void **, 0x2C);
+            cv.f = M2C_FIELD(node, f32 *, 0x44);
+            cv.u = __lwbrx(&cv.f, 0);
+            f0 = cv.f;
+            if (!(f30 < f0)) break;
+            ((void (*)(void *, s32, f32)) M2C_FIELD(M2C_FIELD(arg0, void ***, 4), void **, 0x10))(arg0, 0, lbl_805710E0);
+            f30 += f31;
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x3C) = 1;
+    return;
+fail:
+    fn_8002E9B0((s32 *) arg0);
 }
 
 #pragma dont_inline off
