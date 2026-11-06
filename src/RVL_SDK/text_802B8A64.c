@@ -50,6 +50,7 @@ static u8 lbl_804A66D8[0x58]={0};
 static inline s16 WpadDecodeIR7580(s16 low,s32 high) { return low|high; }
 #pragma global_optimizer reset
 static inline s16 WpadIRLowByte7580(u8 value) { s16 result=value; return result; }
+static inline s32 WpadCalibrationSum7580(const u8 *data,s32 start,s32 count) { s32 i,sum=0;for(i=start;i<start+count;i++)sum+=data[i];return sum; }
 typedef struct WpadIRCalibrationPoint { s16 x,y; u16 size; u8 index; } WpadIRCalibrationPoint;
 typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,unk888,unk88A,unk88C,unk88E,unk890,unk892,unk894,unk896,unk898; u8 unk89A,unk89B; void (*unk89C)(s32,s32); void (*unk8A0)(s32,s32); u8 pad8A4[0x1D]; u8 unk8C1,unk8C2; u8 pad8C3[0x4E]; u8 unk911; u8 pad912[0x62]; u8 *unk974; u8 pad978[8]; u16 unk980; u8 pad982[14]; u8 unk990,unk991; } WpadCalibrationState;
 extern u8 lbl_8041A300[];
@@ -5111,18 +5112,12 @@ for(i=0;i<2;i++){
 start=(u8)i*11;sum=0;for(j=start;j<start+10;j++)sum+=data[j];block=data+start;
 if((u8)(sum+0x55)==block[10]){
 fn_802CC980((s32)msg+0xAC);
-points[0].x=WpadDecodeIR7580(block[0],(block[2]<<4)&0x300);
-points[0].y=0x2FF-(s16)(WpadDecodeIR7580(block[1],(block[2]<<2)&0x300));
-points[0].size=state[0x8CA];points[0].index=0;
-points[1].x=WpadDecodeIR7580(block[3],(block[2]<<8)&0x300);
-points[1].y=0x2FF-(s16)(WpadDecodeIR7580(block[4],(block[2]<<6)&0x300));
-points[1].size=state[0x8CA];points[1].index=1;
-points[2].x=WpadDecodeIR7580(block[5],(block[7]<<4)&0x300);
-points[2].y=0x2FF-(s16)(WpadDecodeIR7580(block[6],(block[7]<<2)&0x300));
-points[2].size=state[0x8CA];points[2].index=2;
-points[3].x=WpadDecodeIR7580(block[8],(block[7]<<8)&0x300);
-points[3].y=0x2FF-(s16)(WpadDecodeIR7580(block[9],(block[7]<<6)&0x300));
-points[3].size=state[0x8CA];points[3].index=3;
+{s16 x0=block[0],y0=block[1],x1=block[3],y1=block[4],x2=block[5],y2=block[6],x3=block[8],y3=block[9];u8 high0=block[2],high1=block[7];
+points[0].x=x0|((high0<<4)&0x300);points[0].y=0x2FF-(s16)(y0|((high0<<2)&0x300));points[0].size=state[0x8CA];points[0].index=0;
+points[1].x=x1|((high0<<8)&0x300);points[1].y=0x2FF-(s16)(y1|((high0<<6)&0x300));points[1].size=state[0x8CA];points[1].index=1;
+points[2].x=x2|((high1<<4)&0x300);points[2].y=0x2FF-(s16)(y2|((high1<<2)&0x300));points[2].size=state[0x8CA];points[2].index=2;
+points[3].x=x3|((high1<<8)&0x300);points[3].y=0x2FF-(s16)(y3|((high1<<6)&0x300));points[3].size=state[0x8CA];points[3].index=3;
+}
 {WpadIRCalibrationPoint *p=points;for(j=0;j<4;j++,p++){
 if(p->x<512 && p->y<384){M2C_FIELD(state,s16*,0x854)=p->x;M2C_FIELD(state,s16*,0x856)=p->y;M2C_FIELD(state,u16*,0x858)=p->size;state[0x85a]=p->index;}
 if(p->x>512 && p->y<384){M2C_FIELD(state,s16*,0x85c)=p->x;M2C_FIELD(state,s16*,0x85e)=p->y;M2C_FIELD(state,u16*,0x860)=p->size;state[0x862]=p->index;}
