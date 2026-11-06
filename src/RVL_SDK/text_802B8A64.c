@@ -320,6 +320,9 @@ static inline u16 WudCredits802C(s32 chan) {
     }
     return fn_802D2B90((s8)id);
 }
+extern u8 lbl_8057037D;
+extern u8 lbl_803D7B20[];
+extern u8 lbl_803D7B50[];
 static inline void WudPush802C(u8 *p, WudCommand7200 cmd) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
