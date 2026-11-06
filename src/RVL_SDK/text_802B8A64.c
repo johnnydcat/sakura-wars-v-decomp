@@ -3420,7 +3420,7 @@ M2C_UNK fn_802D0120(s32 arg0) {
 }
 
 M2C_UNK fn_802D02D0(void) {
-    M2C_UNK fn_802D0180();
+    s32 fn_802D0180(s8, s8, s8, s32);
 
     return fn_802D0180(1, -1, 0, 1);
 }
