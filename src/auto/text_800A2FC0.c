@@ -27935,8 +27935,6 @@ void fn_800DE0C0(void *arg0) {
     }
 }
 #pragma opt_common_subs reset
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
 void fn_800DE1F8(void *arg0) {
     M2C_UNK fn_800086F8(void);
     M2C_UNK fn_800160A8(s32);
