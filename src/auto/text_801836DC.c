@@ -620,7 +620,7 @@ struct ActorVt {
     virtual void v18(s32 arg);
     virtual void v19(); virtual s32 v20(); virtual s32 v21();
     virtual void v22();
-    virtual void v23(); virtual s32 v24(); virtual s32 v25(); virtual void v26();
+    virtual s32 v23(); virtual s32 v24(); virtual s32 v25(); virtual void v26();
     virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
     virtual s32 v31(); virtual void v32(); virtual s32 v33(); virtual void v34();
     virtual s32 v35(s32, s32); virtual void v36(); virtual s32 v37(s32, s32, s32); virtual s32 v38(s32, s32, s32);
@@ -23201,11 +23201,11 @@ void fn_80362BB0(void *);
 extern s32 lbl_805709A0;
 u32 saved[4];
 f32 values[4];
-void *ctx,*state;
-f32 value;
+u32 old;
 s32 i;
 void *p=M2C_FIELD(arg0,void **,0x3e0);
-u32 old;
+void *state;
+f32 value;
 old=fn_8000FCE0();
 for(i=0;i<4;i++) {
 fn_8000FB90(i);
@@ -23219,16 +23219,16 @@ p=M2C_FIELD(p,void **,0xf4);
 }
 for(i=0;i<4;i++) {
 fn_8000FB90(i);
-ctx=(void*)lbl_805709A0;
-if(saved[i]!=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)) {
-fn_80362BB0(ctx);
-M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=(u64)saved[i]&0xFFFF;
+p=(void*)lbl_805709A0;
+if(saved[i]!=M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)) {
+fn_80362BB0(p);
+M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)=(u64)saved[i]&0xFFFF;
 }
-ctx=(void*)lbl_805709A0;
+p=(void*)lbl_805709A0;
 value=values[i];
-if(value!=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),f32 *,0x3c)) {
-fn_80362BB0(ctx);
-M2C_FIELD(M2C_FIELD(ctx,void **,0x120),f32 *,0x3c)=value;
+if(value!=M2C_FIELD(M2C_FIELD(p,void **,0x120),f32 *,0x3c)) {
+fn_80362BB0(p);
+M2C_FIELD(M2C_FIELD(p,void **,0x120),f32 *,0x3c)=value;
 }
 }
 if(old!=fn_8000FCE0()) fn_8000FB90(old);
@@ -29304,7 +29304,7 @@ extern "C" void fn_801C0A04(void *arg0, s32 arg1) {
     void *actor;
     s32 team;
     u32 i;
-    if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
+    if (Actor_IsType0(M2C_FIELD(arg0, s32 *, 0x94))) {
         actor = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
         team = M2C_FIELD(actor, s32 *, 0x3B4);
         count = ((u32 (*)(void *, s32 *))fn_801CC49C)(list, 0);
