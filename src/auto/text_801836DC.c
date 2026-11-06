@@ -16610,7 +16610,6 @@ void fn_801AE0DC(void *arg0) {
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
     M2C_UNK fn_8039E750(void *, void *, void *);
     void fn_8039E5C8(void *, void *, void *);
-    M2C_UNK fn_801AB478(s32);
     f32 m[12];
     struct V4 d;
     S3_801AE0DC s;
