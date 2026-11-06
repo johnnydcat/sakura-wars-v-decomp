@@ -1121,6 +1121,8 @@ extern "C" void fn_802A9640(void *arg0) {
     u8 *p;
     s32 i;
     s32 enabled;
+    u8 *v;
+    s32 mgr;
     void *obj;
 
     fn_803519D0(fn_802A7B20() + 0x354);
@@ -1145,7 +1147,9 @@ extern "C" void fn_802A9640(void *arg0) {
     enabled = OSDisableInterrupts();
     if (M2C_FIELD(arg0, s32 *, 0x174) != 0) {
         while (M2C_FIELD(arg0, s32 *, 0x174) != 0) {
-            fn_802AC3E0(fn_802ABEE0(), M2C_FIELD(arg0, s32 *, 0x17C) - 0x2C);
+            v = M2C_FIELD(arg0, u8 **, 0x17C);
+            mgr = fn_802ABEE0();
+            fn_802AC3E0(mgr, (s32) (v - 0x2C));
         }
     }
     OSRestoreInterrupts(enabled);
@@ -1322,20 +1326,27 @@ return 1;
 #pragma pop
 
 #pragma dont_inline on
+#pragma opt_common_subs off
 s32 fn_802A9F30(void *arg0) {
     s32 fn_802AB140(void *arg0, s32 *arg1, u32 *arg2, s32 *arg3);
-    s32 level;
+    s32 zero;
     s32 sp10;
-    u32 spC;
-    s32 sp8;
-    s32 id;
-    char *base;
-    s32 elem;
-    s32 i;
+    u32 level;
     s32 j;
+    u32 spC;
+    s32 id;
+    s32 end;
+    char *base;
+    s32 sp8;
+    s32 i;
+    s32 elem;
     char *p;
     s32 voice;
     s32 success;
+    s32 start;
+    u32 numerator;
+    u32 divisor;
+    u32 quotient;
 
     elem = M2C_FIELD(M2C_FIELD(arg0, BitPool **, 0x804), s32 *, 8);
     sp10 = 0;
@@ -1344,13 +1355,16 @@ s32 fn_802A9F30(void *arg0) {
     if (fn_802AB140(arg0, &sp10, &spC, &sp8) == 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x11C) = M2C_FIELD(arg0, s32 *, 0xE4);
-    M2C_FIELD(arg0, s32 *, 0x144) = M2C_FIELD(arg0, s32 *, 0xE0) - 1;
-    M2C_FIELD(arg0, s32 *, 0x140) = M2C_FIELD(arg0, u32 *, 0xD4) / M2C_FIELD(arg0, u32 *, 0xE8);
-    if (M2C_FIELD(arg0, s32 *, 0xE4) > 0x2000) {
+    numerator=M2C_FIELD(arg0,u32 *,0xD4);
+    divisor=M2C_FIELD(arg0,u32 *,0xE8);
+    M2C_FIELD(arg0, s32 *, 0x11C) = M2C_FIELD(arg0,s32 *,0xE4);
+    end=M2C_FIELD(arg0,s32 *,0xE0)-1;
+    M2C_FIELD(arg0, s32 *, 0x144) = end;
+    M2C_FIELD(arg0, s32 *, 0x140) = numerator/divisor;
+    if (M2C_FIELD(arg0,s32 *,0xE4) > 0x2000) {
         return 0;
     }
-    M2C_FIELD(arg0, u32 *, 0x120) = (u32) elem / M2C_FIELD(arg0, u32 *, 0xE4);
+    M2C_FIELD(arg0, u32 *, 0x120) = (u32) elem / M2C_FIELD(arg0,u32 *,0xE4);
     if (M2C_FIELD(arg0, s32 *, 0x120) < 4) {
         return 0;
     }
@@ -1361,19 +1375,21 @@ s32 fn_802A9F30(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x124) = id;
     M2C_FIELD(arg0, s32 *, 0x118) = id;
     M2C_FIELD(arg0, s32 *, 0x13C) = sp10;
-    M2C_FIELD(arg0, s32 *, 0x130) = sp10;
+    start=sp10;
+    M2C_FIELD(arg0, s32 *, 0x130) = start;
     M2C_FIELD(arg0, s32 *, 0x12C) = 0;
     M2C_FIELD(arg0, s32 *, 0x138) = 0;
     if (M2C_FIELD(arg0, u8 *, 0x10A) != 0) {
         M2C_FIELD(arg0, s32 *, 0x128) = M2C_FIELD(arg0, s32 *, 0xE0);
     } else {
         s32 next = id + 1;
-        if ((next - (M2C_FIELD(arg0, s32 *, 0x144) - sp10 + 1)) % (M2C_FIELD(arg0, s32 *, 0x144) - M2C_FIELD(arg0, s32 *, 0x140) + 1) == 0) {
+        end=M2C_FIELD(arg0,s32 *,0x144);
+        if ((next - (end - start + 1)) % (end - M2C_FIELD(arg0, s32 *, 0x140) + 1) == 0) {
             id = next;
         }
         M2C_FIELD(arg0, s32 *, 0x128) = id;
-        M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x128);
     }
+    M2C_FIELD(arg0, s32 *, 0x134) = M2C_FIELD(arg0, s32 *, 0x128);
     level = OSDisableInterrupts();
     if (M2C_FIELD(arg0, u8 *, 0x10F) == 0) {
         base = arg0;
@@ -1381,10 +1397,11 @@ s32 fn_802A9F30(void *arg0) {
         while (i < M2C_FIELD(arg0, s32 *, 0x810)) {
             voice = fn_802A81A0(M2C_FIELD(arg0, BitPool **, 0x804));
             if (voice == 0) {
+                zero=0;
                 p = arg0;
                 for (j = 0; j < i; j++) {
                     fn_802A8290(M2C_FIELD(arg0, BitPool **, 0x804), M2C_FIELD(p, s32 *, 0x818));
-                    M2C_FIELD(p, s32 *, 0x818) = 0;
+                    M2C_FIELD(p, s32 *, 0x818) = zero;
                     p += 0x34;
                 }
                 success = 0;
@@ -1392,7 +1409,7 @@ s32 fn_802A9F30(void *arg0) {
             }
             M2C_FIELD(base, s32 *, 0x818) = voice;
             base += 0x34;
-            i++;
+            ++i;
         }
         success = 1;
     done:
@@ -1406,6 +1423,7 @@ s32 fn_802A9F30(void *arg0) {
     return 1;
 #pragma dont_inline reset
 }
+#pragma opt_common_subs reset
 s32 fn_802AA130(u8 *arg0, s32 arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -1555,15 +1573,27 @@ extern "C" void fn_802AAA00(void*);
 extern "C" void fn_802AAE50(void*);
 extern "C" u32 fn_802ADAE0(void*);
 #pragma global_optimizer off
-extern "C" void fn_802AA710(void *arg0) {
-void *voice;
-
-if(M2C_FIELD(arg0,u8*,0x102) && M2C_FIELD(arg0,u8*,0xB58) && (voice=M2C_FIELD(arg0,void**,0xB5C))!=0) {
-void **ref=M2C_FIELD(voice,void***,0xC);
+static inline bool SoundVoiceHasData(void *voice) {
 bool valid=false;
+void **ref=M2C_FIELD(voice,void***,0xC);
 if(ref) {
-void *data=*ref;
 bool inner=false;
+void *data=*ref;
+if(data && M2C_FIELD(data,u16*,0x38)==1) inner=true;
+if(inner) valid=true;
+}
+return valid;
+}
+
+extern "C" void fn_802AA710(void *arg0) {
+if(M2C_FIELD(arg0,u8*,0x102) && M2C_FIELD(arg0,u8*,0xB58)) {
+void *voice=M2C_FIELD(arg0,void**,0xB5C);
+if(voice) {
+bool valid=false;
+void **ref=M2C_FIELD(voice,void***,0xC);
+if(ref) {
+bool inner=false;
+void *data=*ref;
 if(data && M2C_FIELD(data,u16*,0x38)==1) inner=true;
 if(inner) valid=true;
 }
@@ -1584,6 +1614,7 @@ if(!M2C_FIELD(arg0,u8*,0x109) && M2C_FIELD(arg0,s32*,0x174) && M2C_FIELD(arg0,s3
 M2C_FIELD(arg0,u8*,0x106)=1; M2C_FIELD(arg0,u8*,0x109)=1; fn_802AB080(arg0); return;
 }
 fn_802AAA00(arg0); fn_802AAE50(arg0);
+}
 }
 }
 }
@@ -1634,8 +1665,9 @@ void fn_802AAA00(void *arg0) {
     s32 fn_802AD590(void *);
     void fn_802ADD10(void *,s32);
     void fn_802ADA60(void *,s32,void *);
-    LoopAdpcmState state;
     s32 level;
+    s32 zero;
+    LoopAdpcmState state;
     u8 *entry;
     s32 i;
     void *obj;
@@ -1666,8 +1698,9 @@ void fn_802AAA00(void *arg0) {
                         for(j=0;j<M2C_FIELD(entry,s32 *,0xC);j++) {
                             if(j>=2) p=0;
                             else { s32 index=entry[0x10+j]; if(index>=16) p=0; else p=(u8 *)arg0+index*0x34+0x818; }
+                            zero=0;
                             state.predScale=M2C_FIELD(p,u16 *,0x32);
-                            state.yn1=0; state.yn2=0;
+                            state.yn1=zero; state.yn2=zero;
                             fn_802ADA60(obj,j,&state);
                         }
                         fn_802ADD10(obj,1);
