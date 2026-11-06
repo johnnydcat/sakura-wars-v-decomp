@@ -125,6 +125,15 @@ static inline void *Actor_FindById(void *manager, u32 id) {
 static inline BOOL Actor_IsOne(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==1; }
 static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C(p)==0; }
 s32 fn_801B2D10(void *, s32);
+static inline void Actor_RoundHealth(void *p) {
+ M2C_UNK fn_801BFED8(void*,s32);
+ s16 divisor=M2C_FIELD(p,s16*,0x7E);
+ s16 hp=M2C_FIELD(p,s16*,0x7A);
+ s16 adjust=divisor;
+ s16 rem=hp%divisor;
+ if(rem)adjust=rem;
+ fn_801BFED8(p,(s16)(M2C_FIELD(p,s16*,0x7E)*(s16)((s16)(hp+(divisor-adjust))/divisor)));
+}
 static inline void *Actor_SubResource(void *p, s32 id) {
     void *table;
     void *entry;
