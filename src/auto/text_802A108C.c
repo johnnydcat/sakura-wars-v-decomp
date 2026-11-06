@@ -1220,8 +1220,7 @@ s32 fn_802A2F00(FileView *arg0, s32 arg1, void *arg2) {
 
     if (fn_802A2CE0(arg0) != 1) {
         var_r3 = NULL;
-    } else if (0 == fn_802A3A70(
-        arg0, arg1, &ref)) {
+    } else if (0 == (fn_802A3A70)(arg0, arg1, &ref)) {
         var_r3 = NULL;
     } else {
         var_r3 = fn_802AFB70(ref.type, ref.offset, arg0->header);
