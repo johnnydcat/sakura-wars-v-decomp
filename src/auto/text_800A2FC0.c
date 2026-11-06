@@ -9772,7 +9772,7 @@ void fn_800BBAA4(void *arg0, f32 farg0) {
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x18)), f32 *, 4) = farg0;
 }
 
-void fn_800BBAC0(void *arg0, s16 arg1) {
+void fn_800BBAC0(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s16 *, 0x4A) = arg1;
     M2C_FIELD((M2C_FIELD(arg0, s32 *, 0x18) + (M2C_FIELD(arg0, s32 *, 0x84) * 0x18)), s16 *, 0xC) = arg1;
 }
@@ -22414,8 +22414,11 @@ case 7:
 if(fn_8000F1B8() && (M2C_FIELD(M2C_FIELD(arg0,void**,0x70),u64*,0x50)&0x82000)) {
 fn_800160A8(1010);
 fn_8001595C();
-M2C_FIELD(arg0,UnkDC004*,0x34)=*(const UnkDC004*)&lbl_803C9750;
-M2C_FIELD(arg0,s32*,0x4C)=0;
+#pragma cplusplus on
+typedef void (StateObj34::*State)();
+((StateObj34*)arg0)->state=*(const State*)&lbl_803C9750;
+((StateObj34*)arg0)->unk4C=0;
+#pragma cplusplus reset
 break;
 }
 if((M2C_FIELD(M2C_FIELD(arg0,void**,0x70),u64*,0x50)&0x41000) || (M2C_FIELD(M2C_FIELD(arg0,void**,0x70),u64*,0x50)&0x100010)) {
