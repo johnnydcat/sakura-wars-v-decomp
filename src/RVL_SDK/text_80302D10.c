@@ -128,8 +128,8 @@ static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    ((volatile u32 (*)[5])0xCD006800)[chan][0] =
-        (((volatile u32 (*)[5])0xCD006800)[chan][0] & 0x7F5) | 2;
+    M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6800) =
+        (M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6800) & 0x7F5) | 2;
     M2C_FIELD(exi, s32 *, 8) = callback;
     __OSUnmaskInterrupts(0x100000U >> (chan * 3));
     M2C_FIELD(exi, u32 *, 0xC) |= 8;
@@ -150,9 +150,9 @@ exi=Ecb_804E6320+(chan<<6);
 if(chan==0 && (u32)dev==2 && IDSerialPort1_80570590){*id=IDSerialPort1_80570590;return 1;}
 if(chan<2 && dev==0){
  if(!__EXIProbe(chan))return 0;
- if(M2C_FIELD(exi,s32*,0x20)==M2C_FIELD((u8*)((chan<<2) + (u8*)0x80000000),s32*,0x30C0)){*id=M2C_FIELD(exi,u32*,0x1C);return M2C_FIELD(exi,s32*,0x20);}
+ if(M2C_FIELD(exi,s32*,0x20)==M2C_FIELD(&__EXITimeBase[chan],s32*,0x30C0)){*id=M2C_FIELD(exi,u32*,0x1C);return M2C_FIELD(exi,s32*,0x20);}
  if(!EXIAttachInternal(chan,0))return 0;
- time=M2C_FIELD((u8*)((chan<<2) + (u8*)0x80000000),s32*,0x30C0);
+ time=M2C_FIELD(&__EXITimeBase[chan],s32*,0x30C0);
 }
 level=OSDisableInterrupts();
 err=!EXILock(chan,dev,(s32)((chan<2 && dev==0)?UnlockedHandler:NULL));
@@ -186,7 +186,7 @@ if(chan<2 && dev==0){
  else{M2C_FIELD(exi,volatile u32*,0xC)&=~8;__OSMaskInterrupts(0x500000U>>(chan*3));OSRestoreInterrupts(inner);}
  }
  level=OSDisableInterrupts();
- err|=time!=M2C_FIELD((u8*)((chan<<2) + (u8*)0x80000000),s32*,0x30C0);
+ err|=time!=M2C_FIELD(&__EXITimeBase[chan],s32*,0x30C0);
  if(!err){M2C_FIELD(exi,u32*,0x1C)=*id;M2C_FIELD(exi,s32*,0x20)=time;}
  OSRestoreInterrupts(level);
  if(err)return 0;
