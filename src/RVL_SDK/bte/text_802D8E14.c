@@ -5972,7 +5972,8 @@ return 3;
 }
 
 #pragma global_optimizer off
-s32 fn_802E6BCC(void *arg0,u16 arg1,u16 arg2,s32 arg3,void *arg4) {
+#pragma dont_inline off
+u8 fn_802E6BCC(void *arg0,u16 arg1,u16 arg2,s32 arg3,void *arg4) {
 void *fn_802E0ED0(void *); void *fn_802E0CF8(void *); u8 fn_802E8B20(void *);
 u8 *msg=lbl_8041C240;
 u8 *p,*srv,*rec;
@@ -5985,12 +5986,7 @@ if(arg4) ((void (*)(void*,void*,u8))arg4)(arg0,0,3);
 return 3;
 }}
 M2C_FIELD(p,s16*,0x18)=arg2;
-srv=lbl_804D8ED8+0x1990;
-for(i=0;i<24;i++,srv+=0x3c) {
-if((srv[0xe]&0x80) && M2C_FIELD(srv,u16*,0xc)==arg1) {goto first;}
-}
-srv=0;
-first:
+srv=BtmFindService6BCC(arg1);
 if(!srv) {
 if(lbl_804D8ED8[0x27c0]>=2) fn_802D87A0((void*)0xD0001,msg+0x448,arg1);
 if(arg4)((void (*)(void*,void*,u8))arg4)(arg0,0,4);
@@ -5998,15 +5994,7 @@ return 4;
 }
 if(!arg3 || (arg3 && !M2C_FIELD(p,void**,0)))M2C_FIELD(p,void**,0)=srv;
 flags=srv[0xe];
-rec=lbl_804D8ED8+0x1990;
-found=0;
-for(i=0;i<24;i++,rec+=0x3c) {
-if((rec[0xe]&0x80) && M2C_FIELD(rec,u16*,0xc)==M2C_FIELD(srv,u16*,0xc)) {
-if(!found) {if(srv==rec)found=1;continue;}
-goto second;
-}}
-rec=0;
-second:
+rec=BtmNextService6BCC(srv);
 if(rec) {
 if(lbl_804D8ED8[0x27c0]>=4)fn_802D87A0((void*)0xD0003,msg+0x48c,arg1);
 if(arg4)((void (*)(void*,void*,u8))arg4)(arg0,0,0);
