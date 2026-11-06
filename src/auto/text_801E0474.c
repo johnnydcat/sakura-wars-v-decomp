@@ -1,5 +1,7 @@
 /* Functions from 0x801E0474 to 0x801ED024, found by decomp-toolkit. */
 #include "common.h"
+typedef union ScriptWordEA510 { u64 v; struct { s32 hi,lo; } i; } ScriptWordEA510;
+typedef struct ScriptPairEA510 { s32 hi,lo; } ScriptPairEA510;
 static inline void SetClockState14B0(void *self, s32 state, f32 elapsed) { M2C_FIELD(self,s32*,0xBC)=state; M2C_FIELD(self,f32*,0xF0)=elapsed; }
 
 #pragma push
@@ -3117,6 +3119,7 @@ void *ref;
 s32 length=0;
 s32 value;
 void *name;
+void *finalp;
 text=0;
 fn_803AC664(&text,arg1);
 if(fn_801E9438(arg0,2)){fn_8001788C(arg0,lbl_803C6320+0x1D1,arg1);{void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return;}
@@ -3138,8 +3141,8 @@ M2C_FIELD(arg0,s32*,0x500)=14;
 if(((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4FC)?(u8*)M2C_FIELD(arg0,void**,0x4FC)+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4FC),lbl_803C6320+0x22B);
 M2C_FIELD(arg0,s32*,0x47C)=1;M2C_FIELD(arg0,s32*,0x500)=14;
 }
-length=(s32)(text?(u8*)text+12:lbl_8056FC10);
-M2C_FIELD(arg0,s32*,0x464)=fn_800A3B68(fn_800A6B60(),M2C_FIELD(arg0,s32*,0x460),length,1,0);
+finalp=(void*)(text?(u8*)text+12:lbl_8056FC10);
+M2C_FIELD(arg0,s32*,0x464)=fn_800A3B68(fn_800A6B60(),M2C_FIELD(arg0,s32*,0x460),(s32)finalp,1,0);
 fn_8001788C(arg0,lbl_803C6320+0x237,(text?(u8*)text+12:lbl_8056FC10));
 {void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}
 }
