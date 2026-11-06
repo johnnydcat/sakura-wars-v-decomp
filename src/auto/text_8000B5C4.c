@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Unk80044218 { u32 flags; u8 pad4[0x28]; void *data; s32 angles[4]; f32 current[4], start[4], end[4]; u32 index; void *key; f32 duration, elapsed; } Unk80044218;
 extern u8 lbl_8043B9E8[48];
 extern const u32 lbl_80570F50;
 typedef struct Node8006CA80 { void *vtable; s32 kind; void *str; union { s32 integer; f32 real; } value; s32 type; } Node8006CA80;
@@ -12463,25 +12464,24 @@ M2C_UNK fn_80362450(void*,s32,s32,s32);
 M2C_UNK fn_80362BB0(void*);
 extern const f32 lbl_80571044;
 extern s32 lbl_805709A0;
+ColorVertex *p,*q,*r;
 void *ctx=(void*)lbl_805709A0;
 ColorVertex *a=(void*)fn_8037D2CC(lbl_8056FDA0,M2C_FIELD(arg0,s32*,0x60)*16,0);
 ColorVertex *b=(void*)fn_8037D2CC(lbl_8056FDA0,M2C_FIELD(arg0,s32*,0x60)*16,0);
 ColorVertex *c=(void*)fn_8037D2CC(lbl_8056FDA0,M2C_FIELD(arg0,s32*,0x5C)*16,0);
-ColorVertex *r;
-s32 p,q;
 s32 i;
 if(!a || !b) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return; }
-p=(s32)a; q=(s32)b;
+p=a; q=b;
 for(i=0;i<M2C_FIELD(arg0,s32*,0x60);i++) {
 
-M2C_FIELD(p,f32*,0)=M2C_FIELD(M2C_FIELD(arg0,void**,0x30),f32*,(i*48));
-M2C_FIELD(p,f32*,4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,4);
-M2C_FIELD(p,f32*,8)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,8);
-M2C_FIELD(p,u32*,12)=0xFF00FF00; p+=16;
-M2C_FIELD(q,f32*,0)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,24);
-M2C_FIELD(q,f32*,4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,28);
-M2C_FIELD(q,f32*,8)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,32);
-M2C_FIELD(q,u32*,12)=0xFFFF0000; q+=16;
+p->x=M2C_FIELD(M2C_FIELD(arg0,void**,0x30),f32*,(i*48));
+p->y=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,4);
+p->z=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,8);
+p->color=0xFF00FF00; p++;
+q->x=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,24);
+q->y=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,28);
+q->z=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,32);
+q->color=0xFFFF0000; q++;
 r=&c[i*2];
 c[i*2].x=M2C_FIELD(M2C_FIELD(arg0,void**,0x30),f32*,(i*48));
 r->y=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+(i*48),f32*,4);
@@ -14481,13 +14481,12 @@ M2C_FIELD(arg0,u32*,0)|=0x10000000;
 #pragma dont_inline off
 void fn_8002F328(void *arg0, f32 dt) {
 
- s32 off,i;
  void *state;
+ s32 off,i;
  u32 initial;
  s32 changed;
  u32 flag;
  void *data;
- void *tracks;
  f32 raw,t,scale,base;
  u32 kind,shape;
  f32 duration,elapsed,curve;
@@ -14503,8 +14502,7 @@ void fn_8002F328(void *arg0, f32 dt) {
  flag=SwapU32_80048E44(M2C_FIELD(data,u32*,0x14));
  if(!flag) {M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);goto next;}
  M2C_FIELD(state,f32*,0x18)-=M2C_FIELD(state,f32*,0x14);
- tracks=M2C_FIELD(arg0,void**,0x2C);
- if(M2C_FIELD(state,u32*,0x10)==SwapU32_80048E44(**(u32**)(off+(u8*)tracks))-1)
+ if(M2C_FIELD(state,u32*,0x10)==SwapU32_80048E44(*M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32**,off))-1)
  M2C_FIELD(state,u32*,0x10)=0;
  else M2C_FIELD(state,u32*,0x10)++;
  changed|=fn_8002F684(arg0,i);
@@ -14517,12 +14515,12 @@ void fn_8002F328(void *arg0, f32 dt) {
  M2C_FIELD(state,f32*,0x18)=dt;
  data=M2C_FIELD(state,void**,0);
  raw=M2C_FIELD(data,f32*,8);
- if(lbl_80571104==SwapF32p_8004747C(&raw)) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
+ if(lbl_80571104==ReadSwapF32(&raw)) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
  else {
- curve=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));
+ curve=ReadSwapF32(&M2C_FIELD(data,f32*,0xC));
  shape=M2C_FIELD(data,u32*,0x10);
- duration=SwapF32p_8004747C(&raw);
- elapsed=SwapF32p_8004747C(&raw)-M2C_FIELD(state,f32*,0x14);
+ duration=ReadSwapF32(&raw);
+ elapsed=ReadSwapF32(&raw)-M2C_FIELD(state,f32*,0x14);
  kind=M2C_FIELD(data,u32*,4);
  scale=fn_800232F0(arg0,SwapU32_80048E44(kind),SwapU32_80048E44(shape),elapsed,duration,curve);
  
@@ -19282,12 +19280,13 @@ void fn_800440F4(void *arg0) {
 }
 
 #pragma global_optimizer off
-void fn_80044218(void *arg0, f32 farg0) {
+void fn_80044218(void *input, f32 farg0) {
 void fn_80044504(void *);
 s32 fn_80381544(f32);
 M2C_UNK fn_803A1308(void *,void *,void *);
 extern const f32 lbl_80571350,lbl_80571354,lbl_80571358;
 u32 start,n;
+void *arg0=input;
 s32 x,y,z;
 void *p;
 u32 u24; f32 v20;
