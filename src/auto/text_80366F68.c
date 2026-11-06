@@ -1,20 +1,5 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
-typedef struct { u32 field[12]; } HeapBlockD510;
-static inline void InitBlockD510(u8 *blk, u8 *heap, s32 len) {
-    *(s32 *)(blk + 0x4) = 0;
-    *(s32 *)(blk + 0x0) = 0x485A49;
-    *(s32 *)(blk + 0x8) = 0;
-    *(s32 *)(blk + 0xC) = 0;
-    *(s32 *)(blk + 0x10) = 0;
-    *(s32 *)(blk + 0x14) = 0;
-    *(u8 **)(blk + 0x18) = heap;
-    *(s32 *)(blk + 0x1C) = len;
-    *(s32 *)(blk + 0x24) = 0;
-    *(s32 *)(blk + 0x20) = 0;
-    *(s32 *)(blk + 0x28) = 0;
-    *(s32 *)(blk + 0x2C) = 0;
-}
 
 typedef struct { u32 words[20]; } PadExtension80;
 typedef struct { u32 x,y; } PadCopyPair;
@@ -1226,7 +1211,7 @@ rect[0]=x;rect[1]=y;rect[2]=size*24;rect[3]=size*4;
 info=fn_80372FA8();
 indent=M2C_FIELD(arg0,s32 *,0x204)*4;
 fn_8039F0F0(lbl_803D89E0+0xD9,(f32)x,(f32)y);
-indent+=x;
+indent=x+indent;
 y+=M2C_FIELD(arg0,s32 *,0x204);
 fn_8039F0F0(lbl_803D89E0+0xE9,(f32)indent,(f32)y,lbl_805709D0);
 size=M2C_FIELD(arg0,s32 *,0x204);
