@@ -12948,7 +12948,6 @@ void fn_802F7F64(u32);
 void fn_802FD194(void *);
 s32 fn_802F185C(u16);
 void fn_802F725C(void *, u16);
-u8 state, active;
 u8 *msg = jumptable_8041F1C8;
 if (lbl_804DC788[0x414] >= 4U)
 fn_802D87A0((void *)0x90003,msg+0x13C,arg1);
@@ -12958,12 +12957,9 @@ if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,msg+0x3C,M2C_FIELD(arg0,u
 break;
 case 12: fn_802FA0B8((void*)arg0,(void*)arg2);break;
 case 11: fn_802F9FC4((void*)arg0,(u16*)arg2);break;
-case 14: M2C_FIELD(arg0,u8*,0x6C)=0;fn_802F7F64(arg0);break;
+case 14: fn_802F7F64((M2C_FIELD(arg0,u8*,0x6C)=0,arg0));break;
 case 1: fn_802FD194((void*)arg0);
-state=5; active=1;
-M2C_FIELD(arg0,u8*,0x6C)=state;
-M2C_FIELD(arg0,u8*,0x71)=active;
-fn_802F725C((void*)arg0,0);break;
+fn_802F725C((M2C_FIELD(arg0,u8*,0x6C)=5,M2C_FIELD(arg0,u8*,0x71)=1,(void*)arg0),0);break;
 case 2: fn_802FD194((void*)arg0);
 case 5: M2C_FIELD(arg0,u8*,0x6C)=0;
 fn_802F185C(M2C_FIELD(arg0,u16*,0x68));
@@ -13579,6 +13575,7 @@ fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 4
+#pragma scheduling 7400
 void fn_802FAF50(void *arg0,u32 arg1,u8 *arg2) {
     void *fn_802F88B0(s32,u32);
     void fn_802F7BF8(void *,u8,void *);
