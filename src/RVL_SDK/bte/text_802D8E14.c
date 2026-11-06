@@ -3150,23 +3150,20 @@ void fn_802DF748(u8 *arg0) {
  void (*callback)(void*);
  u8 *p=base+0x34;
  u16 handle;
- u32 i;
+ u8 i;
  callback=*(void (**)(void*))(base+0x5C4);
  fn_802D8E00(base+0x5AC);
  *(void (**)(void*))(base+0x5C4)=0;
  if(callback) {
- event[1]=arg0[0];
- if(arg0[0]==0) {
+ if((event[1]=arg0[0])==0) {
  event[0]=0;
  handle=arg0[1]+(arg0[2]<<8);
  *(u16*)(event+8)=arg0[3]+(arg0[4]<<8);
  for(i=0;i<4;i++,p+=0x11C) {
  if(p[0x119] && handle==*(u16*)p) {memcpy(event+2,p+8,6);break;}
  }
- } else {
- event[0]=10;
- }
- (*callback)(event);
+ } else event[0]=10;
+ callback(event);
  }
 }
 #pragma function_align 4
@@ -5766,6 +5763,8 @@ void fn_802E5B18(s32 arg0) {
 }
 
 #pragma global_optimizer off
+#pragma push
+#pragma scheduling off
 void fn_802E5B9C(u32 arg0, s16 arg1) {
     void fn_802E0804(s32);
     u8 *base = lbl_804D8ED8;
@@ -5805,6 +5804,7 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
         }
     }
 }
+#pragma pop
 #pragma global_optimizer reset
 void fn_802E5CB0(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
@@ -7184,16 +7184,16 @@ M2C_UNK fn_802D5CB0(s32);
 void fn_802E96E8(void *);
 void fn_802E9E2C(u16,u8,void *);
 extern u8 lbl_8041CC68[];
-u32 status;
-u32 opcode;
+u8 status;
+u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-status=arg0[0];
 packet=0;
 data=0;
+status=arg0[0];
 M2C_FIELD(lbl_804D89B0,u16*,0x80)=arg0[1];
-opcode=(u16)(arg0[2]+(arg0[3]<<8));
+opcode=arg0[2]+(arg0[3]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
@@ -12900,7 +12900,7 @@ M2C_UNK fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     u8 *msg = jumptable_8041F1C8;
 
     if (lbl_804DC788[0x414] >= 4U) fn_802D87A0((void *)0x90003, msg + 0xF4, arg1);
-    switch ((u32)arg1) {
+    switch (arg1) {
     case 6:
     case 9:
         if (lbl_804DC788[0x414] >= 1U) fn_802D87C0((void *)0x90000, msg + 0x3C, M2C_FIELD(arg0, u8 *, 0x6C), arg1);
@@ -12915,10 +12915,6 @@ M2C_UNK fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
         M2C_FIELD(arg0, u8 *, 0x6C) = 0;
         fn_802F7F64(arg0);
         break;
-    case 7:
-    case 8:
-    case 10:
-    case 13:
     default:
         if (lbl_804DC788[0x414] >= 4U) fn_802D87C0((void *)0x90003, msg + 0x70, arg1, M2C_FIELD(arg0, u8 *, 0x6C));
         break;
