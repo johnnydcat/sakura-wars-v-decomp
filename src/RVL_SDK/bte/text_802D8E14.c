@@ -3,8 +3,9 @@
 static inline u8 *BtmFindConnection802DFC58(void *address) {
  extern u8 lbl_804D8ED8[];
  s32 fn_8021864C(void*,void*,s32);
+ u8 *p;
  u32 i;
- u8 *p=lbl_804D8ED8+0x34;
+ p=lbl_804D8ED8+0x34;
  for(i=0;i<4;i++,p+=0x11C) {
  if(p[0x119] && fn_8021864C(p+8,address,6)==0)return p;
  }
