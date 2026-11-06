@@ -10740,7 +10740,7 @@ s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i; void *found; s32 len; u8 *entr
 if(!arg0) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xA75,0); return -1; }
 if(!arg1) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xA9E,0); return -1; }
 len=strlen((s8*)arg0); entry=base+0x150; i=0;
-for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {found=*(void**)((u32)(base+0x150)+(u8*)(i*16));break;} i++;entry+=16;if(i>=32) {found=0;break;} }
+for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {found=((CriNamedSlot*)(base+0x150))[i].object;break;} i++;entry+=16;if(i>=32) {found=0;break;} }
 if(!found) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xAC7,0); return -1; }
 memset(params,0,20);params[1]=arg1;params[2]=(s32)arg2;
 if(M2C_FIELD(found,void**,0x60)) return ((s32(*)(void*,s32,s32,s32))M2C_FIELD(found,void**,0x60))(params,5,0,0);
@@ -16051,17 +16051,18 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 void fn_80249CF4(void) {
     
     extern f32 lbl_8046C500[];
-    f32 *a=lbl_8046C500, *b=lbl_8046C500+256, *c=lbl_8046C500+512, *d=lbl_8046C500+768, *e=lbl_8046C500+1024;
+    f32 *e=lbl_8046C500+1024, *d=lbl_8046C500+768, *c=lbl_8046C500+512, *b=lbl_8046C500+256, *a=lbl_8046C500;
     s32 i;
-    f32 v;
+    f32 v, y;
 
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
-        a[i] = 0.5f + v;
+        y = 0.5f + v;
         b[i] = -0.391762f * (f32)(i - 0x80);
         c[i] = 2.017232f * (f32)(i - 0x80);
         d[i] = 1.596027f * (f32)(i - 0x80);
         e[i] = -0.812968f * (f32)(i - 0x80);
+        a[i] = y;
     }
 }
 #pragma global_optimizer reset
@@ -32393,8 +32394,8 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 
 
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
+#pragma inline all
+#pragma inline_max_size 1000
 static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
  typedef struct { s32 v[8]; } Blk20;
  void fn_8027F824(s32 *, s32 *, s32 *);
@@ -34805,7 +34806,8 @@ return 0;
 #pragma global_optimizer reset
 s32 fn_8027DC7C(void *, u32, u32, s32);
 s32 fn_8027DB18(void *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3) {
-u8 *p=(u8*)arg0+arg1*0x74;
+s32 off=arg1*0x74;
+u8 *p=(u8*)arg0+off;
 void *q=p+0x13F0;
 CriQueueEntry *entries;
 u32 start,end;
