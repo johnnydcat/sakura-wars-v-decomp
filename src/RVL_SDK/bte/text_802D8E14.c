@@ -1,6 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef u8 HidSendResult;
+typedef s32 HidSendResult;
 #pragma pack(push, 1)
 typedef struct BtePortParameters { u8 bytes[9]; } BtePortParameters;
 #pragma pack(pop)
