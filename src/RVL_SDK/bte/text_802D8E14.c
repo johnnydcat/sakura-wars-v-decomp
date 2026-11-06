@@ -8374,7 +8374,7 @@ s32 fn_802ED4D8(s32 arg0,u16 arg1) {
 
 #pragma push
 #pragma scheduling 750
-#pragma optimization_level 3
+#pragma optimization_level 2
 #pragma global_optimizer on
 void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
 void fn_802E96E8(void *);
