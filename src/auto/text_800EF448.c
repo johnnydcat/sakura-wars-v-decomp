@@ -5332,30 +5332,6 @@ M2C_UNK fn_800F87CC(void *arg0) {
 }
 #pragma global_optimizer reset
 
-static inline s32 GetParam800F88F8(void *obj, s32 id) {
-    u32 fn_801B2D10(void *, s32);
-    void *table;
-    u32 index;
-    void *entry;
-    if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
-        return 0;
-    }
-    index = fn_801B2D10(obj, id);
-    table = M2C_FIELD(obj, void **, 0x21C);
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
-        entry = NULL;
-    } else {
-        entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
-    }
-    if (entry != NULL) {
-        if (M2C_FIELD(entry, u8 *, 9) == 0) {
-            return 0;
-        }
-        return M2C_FIELD(entry, s32 *, 4);
-    }
-    return 0;
-}
-
 void *fn_800F88F8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
     M2C_UNK fn_801963BC(void *);
     s32 fn_80381544(f32);
@@ -5429,10 +5405,10 @@ void *fn_800F88F8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, void *ar
         fn_801CBC9C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), cam);
         fn_801C8D28(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C));
         obj = M2C_FIELD(arg0, void **, 0x4C);
-        entry = M2C_FIELD(obj, void **, 0x46C);
-        if (entry != NULL) {
-            fn_801C8D28(entry);
-            p = (u8 *) entry + 0x150;
+        owner = M2C_FIELD(obj, void **, 0x46C);
+        if (owner != NULL) {
+            fn_801C8D28(owner);
+            p = (u8 *) owner + 0x150;
         } else {
             fn_801C8D28(obj);
             p = (u8 *) obj + 0x150;
@@ -33536,7 +33512,7 @@ extern "C" void fn_8013BD84(void *arg0) {
     }
 }
 
-void fn_8013BEE8(void *arg0) {
+extern "C" void fn_8013BEE8(void *arg0) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
     M2C_UNK fn_8000FB90(s32);
@@ -33574,7 +33550,7 @@ void fn_8013BEE8(void *arg0) {
     }
     fn_8000FC28();
     fn_8000FB90(1);
-    fn_8036AFF0(M2C_FIELD(arg0, s32 *, 0x1A8), bone, 0);
+    fn_8036AFF0(M2C_FIELD(arg0, s32 *, 0x1A8), (void *) m, 0);
     fn_80362950(lbl_805709A0);
     fn_801C8D28(arg0);
     fn_8039E2A8(m, (u8 *) arg0 + 0x150, bone);
