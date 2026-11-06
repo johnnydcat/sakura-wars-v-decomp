@@ -12,6 +12,8 @@ typedef struct Motion80156A84 {
     f32 a,b,c,x,y;
 } Motion80156A84;
 
+typedef struct Ids80156D7C { s32 a[5]; } Ids80156D7C;
+
 extern const f32 lbl_80572FF0;
 
 #pragma cplusplus on
