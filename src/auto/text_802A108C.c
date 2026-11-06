@@ -2237,7 +2237,7 @@ extern "C" s32 fn_802A5150(s32 arg0, s32 arg1_) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" s32 fn_802A52E0(void *arg0,s32 arg1) {
+extern "C" s32 fn_802A52E0(const void *arg0,s32 arg1) {
     u32 info[8];
     u32 file[4];
     u32 entry[2];
@@ -2245,29 +2245,28 @@ extern "C" s32 fn_802A52E0(void *arg0,s32 arg1) {
     u32 i,index;
     u32 *table;
     VFileLookup *obj;
- void *self=arg0;
-    obj=M2C_FIELD(self,VFileLookup **,0x1C);
+    obj=M2C_FIELD(arg0,VFileLookup **,0x1C);
     if(obj) {
         result=obj->lookup();
         if(result) return result;
     }
-    obj=M2C_FIELD(self,VFileLookup **,0x10);
+    obj=M2C_FIELD(arg0,VFileLookup **,0x10);
     result=obj->lookupId(arg1);
     if(result) return result;
-    table=M2C_FIELD(self,u32 **,0x18);
+    table=M2C_FIELD(arg0,u32 **,0x18);
     if(!table) result=0;
     else if((u32)arg1>=table[0]) result=0;
     else result=table[arg1*2+2];
     if(result) return result;
-    if(!fn_802A26E0(M2C_FIELD(self,void **,0x10),arg1,file)) return 0;
+    if(!fn_802A26E0(M2C_FIELD(arg0,void **,0x10),arg1,file)) return 0;
     for(i=0;i<file[3];i++) {
-        if(fn_802A26F0(M2C_FIELD(self,void **,0x10),arg1,i,entry)) {
-            table=M2C_FIELD(self,u32 **,0x14);
+        if(fn_802A26F0(M2C_FIELD(arg0,void **,0x10),arg1,i,entry)) {
+            table=M2C_FIELD(arg0,u32 **,0x14);
             index=entry[0];
             if(!table) base=0;
             else if(index>=table[0]) base=0;
             else base=table[index*2+2];
-            if(base && fn_802A26C0(M2C_FIELD(self,void **,0x10),index,entry[1],info)) return base+info[3];
+            if(base && fn_802A26C0(M2C_FIELD(arg0,void **,0x10),index,entry[1],info)) return base+info[3];
         }
     }
     return 0;
