@@ -9246,12 +9246,10 @@ s32 fn_8019773C(void *arg0) {
 #pragma opt_common_subs off
 void fn_801977C8(void) {
 extern void *lbl_8056FFBC;
-void *mgr;
-u32 n;
+u32 n=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
+void *mgr=lbl_8056FFBC;
 void **list;
 u32 i;
-mgr=lbl_8056FFBC;
-n=M2C_FIELD(mgr,u32*,0x3B4);
 list=(void **)((u8*)mgr+0x228);
 for(i=0;i<n;i++) M2C_FIELD(list[i],u32*,0xA4)&=~0x01000000;
 }
@@ -19354,7 +19352,7 @@ s32 fn_801AC0AC(void *arg0, void *arg1) {
     struct V4 fn_803A11D0(const struct V4 *, s32);
     f32 fn_80377728(void *, void *);
     f32 fn_8039DF18(f32);
-    s32 fn_801AC2D0(void *, void *, void *);
+    s32 fn_801AC2D0();
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
     extern const f32 lbl_805735D8, lbl_805735DC, lbl_805735E4, lbl_805735F4, lbl_805735F8;
@@ -29966,8 +29964,8 @@ void fn_801C2254(void *arg0) {
     extern void *lbl_8056FFBC;
     void *obj;
     void **base;
-    u32 n;
     s32 i;
+    u32 n;
     u32 j;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
