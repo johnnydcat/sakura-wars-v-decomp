@@ -6286,3 +6286,4 @@ void *fn_802E0E18(void *arg0) {
  return 0;
 }
 #pragma dont_inline reset
+extern u8 lbl_8041A9E0[], lbl_8041A9F4[];
