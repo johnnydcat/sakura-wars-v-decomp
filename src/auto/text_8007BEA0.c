@@ -281,15 +281,14 @@ void fn_8007C374(void *arg0,void *arg1,s8 *arg2){
 void fn_800B5738(void*,void*,void*);
 s8 *nodeName,*itemName;
 u8 *values;
-void *root,*node,*entry;
+u8 *root,*node,*entry;
 s32 i;
-void *child;
+u8 *child;
 root=PushStringArg7C374(arg1,arg2);
 PushIntArg7C374(root,M2C_FIELD(arg0,s32*,0x98));
 node=M2C_FIELD(arg0,void**,0x94);
 if(node){
 nodeName=(s8*)lbl_803E8A94;
-itemName=(s8*)lbl_8056F10C;
 while(node){
 entry=PushStringArg7C374(root,nodeName);
 PushIntArg7C374(entry,M2C_FIELD(node,s32*,0));
@@ -297,7 +296,8 @@ PushIntArg7C374(entry,M2C_FIELD(node,s32*,4));
 i=0;
 if(M2C_FIELD(node,s32*,0x18)>0){
 values=node;
-for(;i<M2C_FIELD(node,s32*,0x18);i++,values+=4){
+itemName=(s8*)lbl_8056F10C;
+for(;i<M2C_FIELD(node,s32*,0x18);values+=4,i++){
 child=PushStringArg7C374(entry,itemName);
 PushIntArg7C374(child,M2C_FIELD(values,s32*,0x1c));
 PushIntArg7C374(child,M2C_FIELD(values,s32*,0x3c));
