@@ -568,57 +568,48 @@ void fn_8016233C(void *arg0)
   s32 fn_80148040(s32);
   s32 fn_801635C0(void *, s32, s32);
   extern f32 lbl_80573130;
-  void *self = arg0;
   s32 n;
   void *model;
-  fn_80148040(M2C_FIELD(self, s32 *, 0x1FC));
+  fn_80148040(M2C_FIELD(arg0, s32 *, 0x1FC));
+  M2C_FIELD(M2C_FIELD(arg0, void **, 0x198), u32 *, 0x18) &= 0xF10F7FFF;
+  M2C_FIELD(M2C_FIELD(arg0, void **, 0x198), s32 *, 0x44) = 0;
+  M2C_FIELD(M2C_FIELD(arg0, void **, 0x19C), u32 *, 0x18) &= 0xF10F7FFF;
+  M2C_FIELD(M2C_FIELD(arg0, void **, 0x19C), s32 *, 0x44) = 2;
+  model = M2C_FIELD(M2C_FIELD(arg0, void **, 0x19C), void **, 0x34);
   n = 0;
-  M2C_FIELD(M2C_FIELD(self, void **, 0x198), u32 *, 0x18) &= 0xF10F7FFF;
-  M2C_FIELD(M2C_FIELD(self, void **, 0x198), s32 *, 0x44) = 0;
-  M2C_FIELD(M2C_FIELD(self, void **, 0x19C), u32 *, 0x18) &= 0xF10F7FFF;
-  M2C_FIELD(M2C_FIELD(self, void **, 0x19C), s32 *, 0x44) = 2;
-  model = M2C_FIELD(M2C_FIELD(self, void **, 0x19C), void **, 0x34);
-  if (M2C_FIELD(self, s32 *, 0x1D4) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0xB, 1);
+#pragma cplusplus on
+  if (M2C_FIELD(arg0, s32 *, 0x1D4) != 0) {
+    ((VMotion4 *)model)->set(0xB, 1);
     fn_8001B480(model, 0xB, 0, 0);
     n = 1;
   }
-  if (M2C_FIELD(self, s32 *, 0x1D8) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0xC, 1);
+  if (M2C_FIELD(arg0, s32 *, 0x1D8) != 0) {
+    ((VMotion4 *)model)->set(0xC, 1);
     fn_8001B480(model, 0xC, 0, n * 2);
     n++;
   }
-  if (M2C_FIELD(self, s32 *, 0x1DC) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0xD, 1);
+  if (M2C_FIELD(arg0, s32 *, 0x1DC) != 0) {
+    ((VMotion4 *)model)->set(0xD, 1);
     fn_8001B480(model, 0xD, 0, n * 2);
     n++;
   }
-  if (M2C_FIELD(self, s32 *, 0x1E0) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0xE, 1);
+  if (M2C_FIELD(arg0, s32 *, 0x1E0) != 0) {
+    ((VMotion4 *)model)->set(0xE, 1);
     fn_8001B480(model, 0xE, 0, n * 2);
     n++;
   }
-  if (M2C_FIELD(self, s32 *, 0x1E4) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0xF, 1);
+  if (M2C_FIELD(arg0, s32 *, 0x1E4) != 0) {
+    ((VMotion4 *)model)->set(0xF, 1);
     fn_8001B480(model, 0xF, 0, n * 2);
   }
-  if (M2C_FIELD(self, s32 *, 0x1E8) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0x10, 1);
-  }
-  if (M2C_FIELD(self, s32 *, 0x1EC) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0x11, 1);
-  }
-  if (M2C_FIELD(self, s32 *, 0x1F0) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0x15, 1);
-  }
-  if (M2C_FIELD(self, s32 *, 0x1F4) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0x16, 1);
-  }
-  if (M2C_FIELD(self, s32 *, 0x1F8) != 0) {
-    (*((s32 (**)(void *, s32, s32))(M2C_FIELD(model, u8 **, 4) + 0x14)))(model, 0x17, 1);
-  }
-  fn_801635C0(self, 0, 1);
-  M2C_FIELD(self, f32 *, 0x1BC) = M2C_FIELD(self, f32 *, 0x1C0) = lbl_80573130;
+  if (M2C_FIELD(arg0, s32 *, 0x1E8) != 0) ((VMotion4 *)model)->set(0x10, 1);
+  if (M2C_FIELD(arg0, s32 *, 0x1EC) != 0) ((VMotion4 *)model)->set(0x11, 1);
+  if (M2C_FIELD(arg0, s32 *, 0x1F0) != 0) ((VMotion4 *)model)->set(0x15, 1);
+  if (M2C_FIELD(arg0, s32 *, 0x1F4) != 0) ((VMotion4 *)model)->set(0x16, 1);
+  if (M2C_FIELD(arg0, s32 *, 0x1F8) != 0) ((VMotion4 *)model)->set(0x17, 1);
+#pragma cplusplus reset
+  fn_801635C0(arg0, 0, 1);
+  M2C_FIELD(arg0, f32 *, 0x1BC) = M2C_FIELD(arg0, f32 *, 0x1C0) = lbl_80573130;
 }
 
 void fn_801625E8(void *arg0) {
