@@ -1845,7 +1845,7 @@ void fn_8015B62C(void *arg0, f32 farg0) {
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma dont_inline off
 void fn_8015B674(void *arg0, s32 arg1) {
     void fn_8015BD3C(void *);
     void fn_8015BD9C(void *);
