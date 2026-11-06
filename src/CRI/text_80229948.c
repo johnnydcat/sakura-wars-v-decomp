@@ -10724,7 +10724,7 @@ s32 params[5]; CriNamedTable *base=(CriNamedTable *)lbl_80454E30; u32 i; void *f
 if(!arg0) { if(base->callback) base->callback(base->context,lbl_803CC7D0+2569,0); return -1; }
 if(!arg1) { if(base->callback) base->callback(base->context,lbl_803CC7D0+2606,0); return -1; }
 len=strlen((s8*)arg0); entry=base->slots; i=0;
-for(;;) { if(fn_8021C64C((void*)arg0,entry->name,len)==0) {found=*(void**)((u8*)base->slots+(i<<4));break;} i++;entry++;if(i>=32) {found=0;break;} }
+for(;;) { if(fn_8021C64C((void*)arg0,entry->name,len)==0) {found=(*(CriNamedSlot (*)[32])base->slots)[i].object;break;} i++;entry++;if(i>=32) {found=0;break;} }
 if(!found) { if(base->callback) base->callback(base->context,lbl_803CC7D0+2643,0); return -1; }
 memset(params,0,20);params[1]=arg1;
 if(M2C_FIELD(found,void**,0x60)) return ((s32(*)(void*,s32,s32,s32))M2C_FIELD(found,void**,0x60))(params,3,0,0);
@@ -15699,7 +15699,7 @@ void fn_80249358(void) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_8024935C(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
@@ -16051,17 +16051,21 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 void fn_80249CF4(void) {
     
     extern f32 lbl_8046C500[];
-    f32 *e=lbl_8046C500+1024, *d=lbl_8046C500+768, *c=lbl_8046C500+512, *b=lbl_8046C500+256, *a=lbl_8046C500;
+    f32 *a=lbl_8046C500, *b=lbl_8046C500+256, *c=lbl_8046C500+512, *d=lbl_8046C500+768, *e=lbl_8046C500+1024;
     s32 i;
     f32 v, y;
 
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
         y = 0.5f + v;
-        b[i] = -0.391762f * (f32)(i - 0x80);
-        c[i] = 2.017232f * (f32)(i - 0x80);
-        d[i] = 1.596027f * (f32)(i - 0x80);
-        e[i] = -0.812968f * (f32)(i - 0x80);
+        v = -0.391762f * (f32)(i - 0x80);
+        b[i] = v;
+        v = 2.017232f * (f32)(i - 0x80);
+        c[i] = v;
+        v = 1.596027f * (f32)(i - 0x80);
+        d[i] = v;
+        v = -0.812968f * (f32)(i - 0x80);
+        e[i] = v;
         a[i] = y;
     }
 }
@@ -25905,18 +25909,18 @@ void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
+ f64 x,product;
+ s32 v;
  s32 i,j;
- u32 t=(u32)lbl_80473E58;
+ CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
  const f64 *c=lbl_803D1648;
  f64 *products;
  s16 *scaled1,*scaled2;
- ((CriCoefficientTables*)t)->handle=fn_8026C168();
- products=&((CriCoefficientTables*)t)->products[0][0];scaled1=&((CriCoefficientTables*)t)->scaled1[0][0];scaled2=&((CriCoefficientTables*)t)->scaled2[0][0];
+ t->handle=fn_8026C168();
+ products=&t->products[0][0];scaled1=&t->scaled1[0][0];scaled2=&t->scaled2[0][0];
  for(i=0;i<8;i++) {
  for(j=0;j<8;j++) {
- f64 product=c[i]*c[j];
- f64 x;
- s32 v;
+ product=c[i]*c[j];
  products[i*8+j]=product;
  x=c[11]*product+c[10];
  if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
