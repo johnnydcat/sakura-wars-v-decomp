@@ -9904,7 +9904,7 @@ s32 fn_8037C108(s32 arg0) {
 
 s32 fn_8037C158(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80379EB8(void *, ...);
-    s32 fn_8037CBC0(s32, s32, s32, s32);
+    s32 fn_8037CBC0();
     extern s32 lbl_80570A80;
     extern u8 lbl_803DA1F8[];
 
