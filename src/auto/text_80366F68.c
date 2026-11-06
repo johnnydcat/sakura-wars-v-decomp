@@ -14561,6 +14561,10 @@ extern "C" void fn_80381EE8(void *arg0, s32 arg1) {
     ((Stream *) ((u8 *) arg0 + 0x1C))->open(arg1);
 }
 
+extern "C" void fn_80381EFC(void *arg0) {
+    ((Stream *) ((u8 *) arg0 + 0x1C))->close();
+}
+
 #pragma cplusplus on
 extern "C" StreamRef *fn_80381F10(StreamRef *arg0, Stream *arg1, s32 arg2) {
     extern u8 lbl_80439718[];
