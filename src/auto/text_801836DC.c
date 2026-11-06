@@ -19562,7 +19562,7 @@ s32 fn_80144150(s32); void fn_801441C0(s32); s32 fn_80144228(s32);
 void fn_80147734(void*); void fn_80147848(void*);
 s32 fn_801866F0(void*,s32); void fn_801C6F0C(void*);
 extern void *lbl_8056FF88;
-s32 busy,value; s32 world; void *manager;
+s32 busy,value; s32 world; s32 world2; void *manager;
 switch(M2C_FIELD(arg0,s32*,0x48)) {
 case 1:
 world=(s32)lbl_8056FFBC; busy=0;
@@ -19570,8 +19570,8 @@ if(M2C_FIELD(world,s32*,4)||M2C_FIELD(world,s32*,8)) busy=1;
 if(!busy) { M2C_FIELD(arg0,u32*,4)&=~0x08000000; M2C_FIELD(arg0,s32*,0x48)++; }
 break;
 case 2:
-world=(s32)lbl_8056FFBC; busy=0;
-if(M2C_FIELD(world,s32*,4)||M2C_FIELD(world,s32*,8)) busy=1;
+world2=(s32)lbl_8056FFBC; busy=0;
+if(M2C_FIELD(world2,s32*,4)||M2C_FIELD(world2,s32*,8)) busy=1;
 if(busy) break;
 M2C_FIELD(arg0,s32*,0x280)=0;
 manager=lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x80):0;
