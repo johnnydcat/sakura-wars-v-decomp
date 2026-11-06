@@ -6089,7 +6089,6 @@ void fn_803941C8(void) {
     }
 }
 
-#pragma opt_common_subs off
 #pragma global_optimizer off
 #pragma dont_inline on
 void fn_803942C4(s32 arg0, s32 arg1, u32 arg2) {
@@ -6123,13 +6122,14 @@ extern f32 lbl_805759B0;
 
 
     const u8 *data=lbl_803DB500;
+    u8 *temp_r30;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
     u8 sp1C[12],sp10[12];
     s32 sp8;
-    s32 coord;
     u8 *mapping;
+    s32 coord;
     s32 var_r26;
     s32 var_r27;
     s32 var_r28;
@@ -6149,7 +6149,7 @@ extern f32 lbl_805759B0;
     u8 *temp_r23;
     u8 *temp_r25;
     u8 *temp_r28;
-    u8 *temp_r30;
+
     const u8 *temp_r3;
     const u8 *temp_r3_2;
     const u8 *temp_r3_3;
@@ -6278,7 +6278,6 @@ t20=*(const TexSetupTriple*)(lbl_803DB500+0x48);context.settings=t20;} else {
 }
 #pragma dont_inline reset
 #pragma global_optimizer reset
-#pragma opt_common_subs reset
 
 M2C_UNK fn_80394B80(s32 arg0) {
 void *fn_8039C840(void);
@@ -10553,13 +10552,7 @@ s32 fn_8039E0FC(s32 arg0) {
     return temp_r3;
 }
 
-u64 fn_8039E10C(u64 arg0) {
-    extern u64 lbl_80570BD0;
-    u64 old = *(u64 *) &lbl_80570BD0;
-
-    *(u64 *) &lbl_80570BD0 = arg0;
-    return old;
-}
+u64 fn_8039E10C(u64 seed) { extern u64 lbl_80570BD0; u64 old=lbl_80570BD0; lbl_80570BD0=seed; return old; }
 
 f32 fn_8039E128(f32 farg0) {
     extern const f32 lbl_80575B70;
