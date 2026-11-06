@@ -290,7 +290,6 @@ void fn_8008D8F0(void *arg0) {
     extern M2C_UNK lbl_803EA230[30];
     extern char lbl_8056F350[6];
     extern char lbl_8056F358[5];
-    extern void *lbl_8056FC10;
     Pair s78, s70;
     Wide w1, w2, w3, w4, w5;
     s32 zero;
@@ -346,15 +345,16 @@ void fn_8008D8F0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x58)++;
     }
     case 2: {
-        void *n2;
-        void *p;
         BOOL made = 0;
+        void *p;
+        void *n2;
         p = fn_8001787C(0x168);
         if (p) {
-            n2 = M2C_FIELD(arg0, void **, 0xB0) ? (u8 *)M2C_FIELD(arg0, void **, 0xB0) + 0xC : lbl_8056FC10;
+            if (M2C_FIELD(arg0, void **, 0xB0)) n2 = (u8 *)M2C_FIELD(arg0, void **, 0xB0) + 0xC;
+            else n2 = lbl_8056FC10;
             fn_8008F074(&tmp, 5);
             made = 1;
-            p = fn_800AEEC0(p, arg0, tmp ? (u8 *)tmp + 0xC : lbl_8056FC10, n2, 1, 0, 0);
+            p = fn_800AEEC0(p, arg0, StrCStr(tmp), n2, 1, 0, 0);
         }
         M2C_FIELD(arg0, void **, 0x9C) = p;
         if (made) {
@@ -463,7 +463,8 @@ void fn_8008D8F0(void *arg0) {
         }
         e = (u32 *)((u8 *)h + h[2]);
         for (i = 0; i < (s32)h[3]; i++, e++) { q0 = *e; *e = __lwbrx(&q0, 0); }
-        name = M2C_FIELD(arg0, void **, 0xB0) ? (u8 *)M2C_FIELD(arg0, void **, 0xB0) + 0xC : lbl_8056FC10;
+        if (M2C_FIELD(arg0, void **, 0xB0)) name = (u8 *)M2C_FIELD(arg0, void **, 0xB0) + 0xC;
+        else name = lbl_8056FC10;
         w5.v = fn_803ADAB8((Pair *)((u8 *)arg0 + 0xA4), lbl_8056F350);
         res = fn_800A3B20(v, fn_8008F528(0), w5.p.b, name);
         M2C_FIELD(arg0, s32 *, 0x98) = res;
