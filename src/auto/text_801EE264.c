@@ -579,7 +579,8 @@ if(id==0x1F7 && kind==11)flags|=2;
 if(M2C_FIELD(arg0,s32*,0x44)==20){
 fn_800A6B68(&v,4,0);
 if(v.type==0)value=v.value.i;else if(v.type==1)value=(s32)v.value.f;else value=0;
-flags=(flags|3)&-(value==0);
+value=-(value==0);
+flags=(flags|3)&value;
 if(&v.obj!=NULL){obj=v.obj;if(obj && (M2C_FIELD(obj,s32*,8)-=1)==0)fn_8037D0E8(obj,0);}
 }
 return flags;
