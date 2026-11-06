@@ -4,6 +4,8 @@
 struct ChildBase842A0 { u8 pad[0x10]; };
 struct Child842A0 : ChildBase842A0 { virtual ~Child842A0(); };
 extern "C" static inline void DeleteChild83D58(void *p) { delete (Child842A0 *)p; }
+struct ObjBase84190 { u8 pad[4]; };
+struct Obj84190 : ObjBase84190 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(s32, s32); };
 #pragma cplusplus reset
 
 #pragma dont_inline on
