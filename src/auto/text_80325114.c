@@ -1163,7 +1163,6 @@ extern "C" void *fn_80328530(void *arg0, s32 arg1) {
 }
 
 extern const f32 lbl_803D8464[];
-#pragma global_optimizer off
 extern "C" void fn_803285E0(void *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u8 arg_sp8, u8 arg_spC, u8 arg_sp10, u8 arg_sp14) {
     extern const f32 lbl_803D8460[];
     extern const f32 lbl_803D8464[];
@@ -1324,7 +1323,6 @@ temp_r0_7=M2C_FIELD(arg0,u32 *,0x50);
     }
 }
 
-#pragma global_optimizer reset
 #pragma cplusplus reset
 s32 fn_80328C80(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x58) + (((u32) M2C_FIELD(arg0, u32 *, 0x4C) >> 0x17U) & 0x1E0);
