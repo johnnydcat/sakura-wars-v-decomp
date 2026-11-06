@@ -6963,7 +6963,7 @@ s32 fn_8030FE40(const char *dname, void *names, u32 *num, s32 cb, s32 ctx) {
     vec[3] = 4;
     vec[4] = ((u32)p2 + 0x23) & ~0x1F;
     vec[5] = 4;
-    return fn_8033CA70(__fsFd_8056F7A8, 0xC, 1, 2, vec, _isfsFuncCb, buf);
+    return fn_8033CA70(__fsFd_8056F7A8, 0xC, 1, 2, vec, (M2C_UNK *)_isfsFuncCb, buf);
 }
 
 s32 fn_8030FF70(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm) {
