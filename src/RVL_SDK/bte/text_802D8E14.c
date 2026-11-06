@@ -20,7 +20,7 @@ void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
 fn_802D8D90(timer,event,timeout);
 }
-u8 fn_802FE9A8(s32,s32,s32,s32,void*);
+u8 fn_802FE9A8();
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
 typedef struct BteDiscoveryResult { u16 event; u8 header[6]; u8 address[6]; char name[250]; u32 services; u8 status; } BteDiscoveryResult;
