@@ -6539,6 +6539,8 @@ M2C_UNK fn_80233268(s32 arg0) {
     fn_802371E8();
 }
 
+#pragma scheduling on
+#pragma opt_register_coloring off
 void fn_802332A0(s32 arg) {
  M2C_UNK fn_80237FF8(s32);
  void fn_80232AA0(void *);
@@ -6573,7 +6575,8 @@ void fn_802332A0(s32 arg) {
  M2C_FIELD(arg0,s16*,0x60)=-1;M2C_FIELD(arg0,s8*,1)=6;
  }
 }
-
+#pragma opt_register_coloring reset
+#pragma scheduling reset
 void fn_80233404(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_804536C8[0x3C0];
@@ -15708,15 +15711,20 @@ void fn_8024935C(void) {
     M2C_UNK OSRestoreInterrupts(s32);
     s32 *thread;
     s32 *p;
+    u8 *stack;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
     thread = p + 4;
-    fn_80353A10(p + 0x1E, fn_80249158, 0, (u8 *)(p + 0x27E) + 0x1000, 0x1000, thread[1], 1);
-    fn_80353A10(p + 0x67E, fn_80249188, 0, (u8 *)(p + 0x744) + 0x2000, 0x2000, thread[3], 1);
-    fn_80353A10(p + 0xF44, fn_80249230, 0, (u8 *)(p + 0x100A) + 0x2000, 0x2000, thread[4], 1);
-    fn_80353A10(p + 0xE6, fn_80249288, 0, (u8 *)(p + 0x180A) + 0x2000, 0x2000, thread[6], 1);
+    stack = (u8 *)(p + 0x27E);
+    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
+    stack = (u8 *)(p + 0x744);
+    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
+    stack = (u8 *)(p + 0x100A);
+    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
+    stack = (u8 *)(p + 0x180A);
+    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
     lbl_8046A1C0[0] = fn_80353450();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -24743,6 +24751,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
 s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr,ptr2,ptr3;
@@ -24787,9 +24796,8 @@ M2C_FIELD(sub,s32 *,0x24)=ptr3;
 M2C_FIELD(sub,s32 *,0x28)=ptr3+(stride1+dy);
 g(sub,ptr3);
 }
-
-#pragma global_optimizer on
-#pragma use_lmw_stmw on
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  u32 *arg1=(u32*)arg;
  u8 *table; u8 *dst; u32 *src; s16 *delta; u32 stride; s32 block,i;
@@ -32373,6 +32381,9 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 }
 
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
  typedef struct { s32 v[8]; } Blk20;
  void fn_8027F824(s32 *, s32 *, s32 *);
