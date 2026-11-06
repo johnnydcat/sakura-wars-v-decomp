@@ -21329,7 +21329,6 @@ static inline void CriInitEntries_80256080(s32 *e, s32 width, s32 height) {
 }
 
 void fn_80256080(void *arg0) {
-    s32 *entries = (s32 *) ((u8 *) arg0 + 0xAA4);
     s32 mode = 4;
     s32 height;
     s32 width;
@@ -21340,12 +21339,7 @@ void fn_80256080(void *arg0) {
     height = M2C_FIELD(arg0, s16 *, 0xC0E);
     width = M2C_FIELD(arg0, s16 *, 0xC0C);
     M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    entries[1] = width;
-    entries[3] = width;
-    entries[5] = height;
-    entries[7] = height;
-    entries[9] = height;
-    entries[11] = height;
+    CriInitEntries_80256080((s32 *) ((u8 *) arg0 + 0xAA4), width, height);
 }
 
 void fn_802560C0(void *arg0) {
@@ -23343,6 +23337,28 @@ M2C_FIELD(arg0,u8*,0x62)=255;
 M2C_FIELD(arg0,u8*,0x63)=255;
 M2C_FIELD(arg0,u8*,0x64)=255;
 M2C_FIELD(arg0,s32*,0x68)=0;
+}
+
+M2C_UNK fn_80259EE4(void) {
+    void fn_8025DEB8(void);
+    void fn_8026B0A8(void);
+    void fn_80260980(void);
+    extern s32 lbl_80471F20[];
+    s32 i;
+    s32 off;
+    u8 *p;
+
+    fn_8025DEB8();
+    fn_8026B0A8();
+    fn_80260980();
+    p = (u8 *)lbl_80471F20[0x50 / 4];
+    if (lbl_80471F20[0x48 / 4] & 0x10000000) {
+        off = 0;
+        for (i = 0xDF; i != 0; i--) {
+            __dcbi(p, off);
+            off += 0x20;
+        }
+    }
 }
 
 #pragma pop
@@ -39000,7 +39016,7 @@ s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
     s64 product;
 
     if (arg2 == 0) {
-        return ((arg0 ^ arg1) < 0) ? (s32)0x80000000 : 0x7FFFFFFF;
+        return ((arg0 ^ arg1) >= 0) ? 0x7FFFFFFF : (s32)0x80000000;
     }
     product = (s64)arg0 * arg1;
     product /= arg2;
