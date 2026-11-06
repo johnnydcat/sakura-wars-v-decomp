@@ -2410,7 +2410,7 @@ void fn_802E18EC(u8 *arg0,s32 arg1) {
  }
 }
 
-void fn_802E19B4(u8 *arg0) {
+void fn_802E19B4(u8 *arg0,s32 arg1) {
  void fn_802D8D90(void *,s16,s32);
  void fn_802ECB20(void);
  s32 fn_802ED63C(void);
@@ -4940,7 +4940,7 @@ void fn_802EDEE0(void) {
 }
 
 #pragma global_optimizer off
-void fn_802EE180(u32 arg0,u32 arg1,u32 arg2) {
+void fn_802EE180(u8 arg0,u32 arg1,u16 arg2) {
 void fn_802D8D90(void*,s16,s32);
 M2C_UNK fn_802EDFA8(void*);
 void *memcpy(void*,const void*,u32);
@@ -5137,7 +5137,8 @@ u8 fn_802EF0A4(void) {
         lbl_804DBB98[i * 0x34] = 0;
         lbl_804DBB98[i * 0x34 + 0x10] = 0;
     }
-    return 0;
+    i = 0;
+    return i;
 }
 
 #pragma pop
@@ -6265,7 +6266,6 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
 void fn_802F784C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041ED20[];
     void *fn_802F88B0();
-    void fn_802F84C4(void *, s32);
     void fn_802FB554(void *, s32, s32);
     void fn_802FB630();
     void fn_802FD194(void *);
@@ -6274,8 +6274,7 @@ void fn_802F784C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (lbl_804DC788[0x414] >= 4U) fn_802D87E0((void *)0x90003, lbl_8041ED20, arg1, arg2, arg3);
     if (p == NULL) return;
     if (arg3 != 0) {
-        p[0xE] = 0xC;
-        fn_802F84C4(p, 0xC);
+        BteSetPortState(p, 0xC);
         return;
     }
     if (arg2 != 0 && (u32)arg2 < M2C_FIELD(p, u16 *, 0x14)) M2C_FIELD(p, u16 *, 0x14) = arg2;
@@ -6293,23 +6292,24 @@ void fn_802F784C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma dont_inline on
 #pragma global_optimizer off
-void fn_802F7990(void *arg0,u32 arg1,BtePortParameters *arg2,s32 arg3) {
+void fn_802F7990(void *arg0,u32 arg1,u8 *arg2,s32 arg3) {
 void *fn_802F88B0(s32,u32);
 void *fn_802F8904(u32);
 void fn_802FB610(void*,s32,s32,s32);
 extern u8 lbl_804DC788[];
+s32 i;
 u8 *p=fn_802F88B0((s32)arg0,arg1);
 if(lbl_804DC788[0x414]>=4) fn_802D8780((void*)0x90003,lbl_8041ED50);
 if(!p) {
 p=fn_802F8904(arg1);
 if(!p) {
-*(BtePortParameters*)(p+0x51)=*arg2;
+for(i=0;i<9;i++) p[0x51+i]=arg2[i];
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
 M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p[0];
 }
-*(BtePortParameters*)(p+0x51)=*arg2;
+for(i=0;i<9;i++) p[0x51+i]=arg2[i];
 fn_802FB610(arg0,arg1,(s32)arg2,arg3);
 }
 #pragma global_optimizer reset
@@ -6946,6 +6946,7 @@ M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
 
 #pragma push
 #pragma optimization_level 4
+#pragma switch_tables on
 #pragma optimize_for_size off
 void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
  extern u8 lbl_804DC788[],lbl_8041F480[];
@@ -7793,12 +7794,11 @@ u8 fn_802FE4E0(u8 arg0) {
 
 #pragma push
 #pragma global_optimizer off
-void *fn_802FE504(s32 arg0,void *input){
+void *fn_802FE504(s32 arg0,s32 arg1){
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
 u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
 extern u8 lbl_804DCBA0[];
 u8 *end;
-u16 *arg1=input;
 u16 i;
 u8 *record;
 u8 *query,*uuid;
@@ -7808,7 +7808,7 @@ end=lbl_804DCBA0+M2C_FIELD(lbl_804DCBA0,u16 *,0x1222)*0x298+0x1224;
 if(!arg0)record=lbl_804DCBA0+0x1224;
 else record=(u8 *)arg0+0x298;
 for(;record<end;record+=0x298){
-for(i=0;i<*arg1;i++){
+for(i=0;i<M2C_FIELD(arg1,u16 *,0);i++){
 entry=record+12;
 query=(u8 *)arg1+i*18;
 uuid=query+4;
@@ -7821,7 +7821,7 @@ if(fn_802FE640(M2C_FIELD(entry,u8 **,4),M2C_FIELD(entry,u32 *,0),uuid,M2C_FIELD(
 }
 if(j==M2C_FIELD(record,u16 *,8))break;
 }
-if(i==*arg1)return record;
+if(i==M2C_FIELD(arg1,u16 *,0))return record;
 }
 return 0;
 }
@@ -8065,10 +8065,11 @@ void fn_802FF560(ConnEntry *arg0,void *data,u16 length) {
 u8 *arg1=data;
 void fn_80300DD4(ConnEntry*,u16); void fn_802FF6A8(ConnEntry*,void*,u16);
 extern u8 lbl_8041FA20[];
-u16 count; u8 len; u16 i; u8 *p;
+u32 count; u8 len; u16 i; u8 *p;
 p=arg1+8; i=M2C_FIELD(arg0,u16*,0x46C);
-count=i+(u16)((arg1[6]<<8)+arg1[7]);
-if(!(M2C_FIELD(arg0,u16*,0x46C)=count)){
+count=(u16)(i+(u16)((arg1[6]<<8)+arg1[7]));
+M2C_FIELD(arg0,u16*,0x46C)=count;
+if(!count){
 if(lbl_804DCBA0[0x4630]>=2U)fn_802D8780((void*)0xA0001,lbl_8041FA20);
 fn_80300DD4(arg0,0xFFF0);return;
 }
