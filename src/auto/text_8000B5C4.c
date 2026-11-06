@@ -460,8 +460,8 @@ static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     c.r = r;
     c.g = g;
     c.b = b;
-    return ((u8)(s32)(lbl_8057102C * c.r) | (((u8)(s32)(lbl_8057102C * c.g) << 8) & 0xFF00)) |
-           (((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16));
+    return (((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16)) |
+           (((u8)(s32)(lbl_8057102C * c.g) << 8) | (u8)(s32)(lbl_8057102C * c.r));
 }
 
 static inline void LoadColor_8002F978(void *self, f32 *p) {
@@ -16423,9 +16423,9 @@ void *obj,*other;
 u16 base;
 s32 off,type;
 u32 raw;
+f32 v[4];
 f32 a,b,c,d;
 f32 x,y,z,w;
-f32 v[4];
 off=0;
 raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x50);
 type=ABDA_SWAP32(raw);
@@ -29417,7 +29417,8 @@ u8 *v;
 u32 i,mask;
 u32 count,groups,divisor,quotient;
 void *data,*values;
-f32 value, zero;
+u32 swapped;
+f32 raw, value, zero;
 fn_80022978(arg0);M2C_FIELD(arg0,void**,4)=lbl_803E6BB8;fn_8037E2BC((u8*)arg0+0x34);
 M2C_FIELD(arg0,u32*,0x14)|=0x40;M2C_FIELD(arg0,s32*,0x60)=0;
 M2C_FIELD(arg0,s32*,0x68)=M2C_FIELD(arg0,s32*,0x6c)=M2C_FIELD(arg0,s32*,0x70)=0;
@@ -29432,7 +29433,7 @@ M2C_FIELD(arg0,u32*,0x30)=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c)
 divisor=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),u32*,8));M2C_FIELD(arg0,u32*,0x144)=divisor;
 count=M2C_FIELD(arg0,u32*,0x74);quotient=(M2C_FIELD(arg0,u32*,0x74)-1)/M2C_FIELD(arg0,u32*,0x144);
 M2C_FIELD(arg0,u32*,0x148)=quotient;
-value=SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2c)+1);
+raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),f32*,4);swapped=__lwbrx(&raw,0);value=*(f32*)&swapped;
 M2C_FIELD(arg0,s32*,0x14c)=value!=lbl_805715C0;
 if(quotient==0) {M2C_FIELD(arg0,u32*,0x144)=M2C_FIELD(arg0,u32*,0x74);M2C_FIELD(arg0,u32*,0x148)=1;}
 zero=lbl_805715C0;v=(u8*)arg0+0x84;i=0;
