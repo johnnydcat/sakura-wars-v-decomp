@@ -686,7 +686,7 @@ typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; }
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void ReleaseSlot_8026FE60(s32 type, void *slot) {
+static void ReleaseSlot_8026FE60(s32 type, void *slot) {
 void *obj;
 if(type==5) {
 obj=M2C_FIELD(slot,void **,4);
