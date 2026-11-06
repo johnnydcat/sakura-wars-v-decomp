@@ -3270,7 +3270,7 @@ dst=event+4;
 count=arg2<248U?arg2:248;
 M2C_FIELD(event,u16*,2)=count;
 M2C_FIELD(event,u16*,0)=0;
-for(;count!=0;--count) { *dst=*arg1; arg1++; dst++; }
+while(count) { count--; *dst++=*arg1++; }
 } else {
 M2C_FIELD(event,u16*,2)=0;
 M2C_FIELD(event,u16*,0)=9;
@@ -7508,6 +7508,45 @@ M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
  }
 }
 
+void fn_802FA238(void *arg0,u32 arg1,void *arg2){
+extern u8 lbl_804DC788[],lbl_8041F494[],lbl_8041F4B4[];
+void fn_802FD418(void *);
+void fn_802FB9D4(void *,s32,s32);
+M2C_UNK fn_802D5CB0(s32);
+void fn_802F8004(u32);
+void fn_802FD3C4(void *,void *,s8);
+void fn_802E7030(void *,s32,s32,s32,u32,void (*)(void *,void *,s8),void *);
+switch(arg1){
+case 9:
+M2C_FIELD(arg0,u8 *,0x68)=2;
+fn_802E7030(M2C_FIELD(arg0,u8 **,0x6c)+0x62,3,1,3,M2C_FIELD(arg0,u8 *,0xd)>>1,fn_802FD3C4,arg0);
+break;
+case 13:break;
+case 14:fn_802D5CB0((s32)arg2);goto invalid;
+case 0:
+M2C_FIELD(arg0,u8 *,0x68)=3;
+fn_802E7030(M2C_FIELD(arg0,u8 **,0x6c)+0x62,3,0,3,M2C_FIELD(arg0,u8 *,0xd)>>1,fn_802FD3C4,arg0);
+break;
+case 1:break;
+case 2:fn_802FD418(arg0);break;
+case 4:
+fn_802D5CB0((s32)arg2);
+fn_802FB9D4(M2C_FIELD(arg0,void **,0x6c),M2C_FIELD(arg0,u8 *,0xd),0);
+break;
+case 3:
+fn_802FB9D4(M2C_FIELD(arg0,void **,0x6c),M2C_FIELD(arg0,u8 *,0xd),0);
+break;
+case 5:
+fn_802F8004(M2C_FIELD(arg0,u32 *,0x6c));
+if(lbl_804DC788[0x414]>=1U)fn_802D87C0((void *)0x90000,lbl_8041F494,M2C_FIELD(arg0,u8 *,0x68),arg1);
+break;
+default:
+invalid:
+if(lbl_804DC788[0x414]>=2U)fn_802D87A0((void *)0x90001,lbl_8041F4B4,arg1);
+break;
+}
+}
+
 #pragma push
 #pragma optimization_level 4
 #pragma switch_tables on
@@ -7600,6 +7639,7 @@ void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
     u8 flags=arg2[9];
     u8 *p=fn_802F88B0((s32)arg0,arg2[0]);
     u8 data[5];
+    u8 speed;
     if(p) {
         data[0]=0;
         if(flags&4) data[0]|=1;
@@ -7607,7 +7647,8 @@ void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
         if(flags&0x40) data[0]|=4;
         if(flags&0x80) data[0]|=8;
         data[4]=(flags>>1)&1;
-        data[1]=arg2[10]?arg2[11]:0;
+        if(arg2[10]) speed=arg2[11]; else speed=0;
+        data[1]=speed;
         data[2]=0;
         data[3]=1;
         if(arg1) {
@@ -9547,12 +9588,16 @@ void fn_802DF158(void) {
  for(i=0;i<4;i++,p+=0x11C) if(p[0x119]) fn_802F35CC(M2C_FIELD(p,u16 *,0),3);
 }
 
-void fn_802DF3D8(u16 arg0,s32 arg1,s32 arg2) {
+void fn_802DF3D8(u32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802EC9DC(void *,s8);
 u32 i;
+u32 handle;
 u8 *p;
 for(i=0;i<4;i++) {
-if(lbl_804D8ED8[0x14D+i*0x11C] && arg0==M2C_FIELD(lbl_804D8ED8,u16 *,0x34+i*0x11C)) break;
+if(lbl_804D8ED8[0x14D+i*0x11C]) {
+handle=M2C_FIELD(lbl_804D8ED8,u16 *,0x34+i*0x11C);
+if(handle==arg0) break;
+}
 }
 if(i<4) {
 p=lbl_804D8ED8+i*0x11C;
