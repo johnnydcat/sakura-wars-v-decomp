@@ -2891,6 +2891,16 @@ s32 fn_802D7810(u16 *arg0){
  fn_802D8110(data,fn_802D7270);
  return 1;
 }
+
+#pragma dont_inline on
+void fn_802D7880(void){
+ void fn_802D84C0(void);
+ void fn_802D8570(void);
+ lbl_804D5108[0x1E]=0;
+ fn_802D84C0();fn_802D8570();
+}
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 
 #pragma dont_inline on
