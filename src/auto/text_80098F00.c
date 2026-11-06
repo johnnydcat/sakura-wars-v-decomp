@@ -121,6 +121,21 @@ static inline void PushInt8009B1B0(void *root,s32 value) {
  M2C_FIELD(p,void**,8)=0;
 }
 
+static inline void PushFloat8009B1B0(void *root,f32 value) {
+ void *fn_803AF448(void*);
+ void *p=fn_803AF448(root),*obj;
+ M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=1;M2C_FIELD(p,f32*,12)=value;
+ obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
+ M2C_FIELD(p,void**,8)=0;
+}
+static inline void PushString8009B1B0(void *root,const char *str) {
+ void *fn_803AF448(void*);s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
+ void *p=fn_803AF448(root),*obj;s32 len;
+ M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=2;
+ obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
+ if(str && *(s8*)str){len=strlen(str);if(!str || len<=0)obj=0;else obj=(void*)fn_803ACD98((u8*)p+8,str,len,0);M2C_FIELD(p,void**,8)=obj;}else M2C_FIELD(p,void**,8)=0;
+}
+
 static inline void StrRef_init(void **self, const char *s) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     u32 flag;
@@ -1379,6 +1394,7 @@ if(p && *(s8 *)p){n=strlen(p);if(!p || n<=0)*arg0=0;else {s32 fn_803ACD98(void *
 done:;
 }
 
+#pragma global_optimizer off
 #pragma dont_inline off
 void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  void *fn_803AF448(void*);s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
@@ -1396,9 +1412,7 @@ void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  return;
  c0: {
  value=VariantInt(arg0);
- p=fn_803AF448(root);
- M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=0;M2C_FIELD(p,s32*,12)=value;
- obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);M2C_FIELD(p,void**,8)=0;
+ PushInt8009B1B0(root,value);
  return; }
  c1: {
  f=VariantFormatFloat(arg0);
@@ -1413,16 +1427,13 @@ void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
  if(str && *(s8*)str) {len=strlen(str);if(!str || len<=0)obj=0;else obj=(void*)fn_803ACD98((u8*)p+8,str,len,0);M2C_FIELD(p,void**,8)=obj;}else M2C_FIELD(p,void**,8)=0;
  value=arg0->unk8;
- p=fn_803AF448(root);
- M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=0;M2C_FIELD(p,s32*,12)=value;
- obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);M2C_FIELD(p,void**,8)=0;
+ PushInt8009B1B0(root,value);
  value=arg0->unkC;
- p=fn_803AF448(root);
- M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=0;M2C_FIELD(p,s32*,12)=value;
- obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);M2C_FIELD(p,void**,8)=0;
+ PushInt8009B1B0(root,value);
  }
 }
 #pragma dont_inline reset
+#pragma global_optimizer reset
 
 #pragma pop
 #pragma push
