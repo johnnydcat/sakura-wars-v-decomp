@@ -4088,10 +4088,7 @@ void fn_801909B8(void *arg0) {
     u32 i;
     void *actor;
     void *p;
-    void *entry;
     void *world;
-    void *table;
-    u32 index;
     f32 scale, amount;
 
     if (!(M2C_FIELD(arg0, u32 *, 0x48) & 0x21)) {
@@ -4100,33 +4097,8 @@ void fn_801909B8(void *arg0) {
         list = (void **)((u8 *)world + 0xBB4);
         manager = lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
         if (manager) {
-            if (M2C_FIELD(arg0, void **, 0x78)) {
-                p = M2C_FIELD(arg0, void **, 0x78);
-                if (!M2C_FIELD(p, void **, 0x21C)) resource = 0;
-                else {
-                    index = fn_801B2D10(p, 0x27);
-                    table = M2C_FIELD(p, void **, 0x21C);
-                    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = 0;
-                    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
-                    if (entry) {
-                        if (M2C_FIELD(entry, u8 *, 9) == 0) resource = 0;
-                        else resource = M2C_FIELD(entry, void **, 4);
-                    } else resource = 0;
-                }
-            } else {
-                p = M2C_FIELD(arg0, void **, 0x74);
-                if (!M2C_FIELD(p, void **, 0x21C)) resource = 0;
-                else {
-                    index = fn_801B2D10(p, 0x27);
-                    table = M2C_FIELD(p, void **, 0x21C);
-                    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = 0;
-                    else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
-                    if (entry) {
-                        if (M2C_FIELD(entry, u8 *, 9) == 0) resource = 0;
-                        else resource = M2C_FIELD(entry, void **, 4);
-                    } else resource = 0;
-                }
-            }
+            resource = M2C_FIELD(arg0, void **, 0x78) ? Actor_SubResource(M2C_FIELD(arg0, void **, 0x78), 0x27)
+                                                     : Actor_SubResource(M2C_FIELD(arg0, void **, 0x74), 0x27);
             for (i = 0; i < count; list++, i++) {
                 actor = *list;
                 if (M2C_FIELD(arg0, void **, 0x78)) {
