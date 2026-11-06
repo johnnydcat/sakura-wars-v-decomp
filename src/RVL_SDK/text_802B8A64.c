@@ -367,8 +367,8 @@ static inline void WudFinalCmd802C(u8 *p, void (*callback)(s32, s32)) {
 }
 static inline void WudWriteReg802C(u8 *p, void *data, u8 size, u32 address, void (*callback)(s32, s32)) {
     M2C_UNK memcpy(void*,void*,s32);
-    WudCommand7200 cmd;
     u8 len = size;
+    WudCommand7200 cmd;
     cmd.command = 0x16;
     cmd.length = 0x15;
     cmd.callback = callback;
@@ -4989,11 +4989,10 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
     M2C_UNK OSRestoreInterrupts(s32);
     u8 *p = lbl_804A6CD0[chan];
     s32 level;
-    s32 enabled;
-    s32 status;
-    u8 cur;
     s32 attached;
-    WudCommand7200 cmd5, cmd4, cmd3, cmd2, cmd1, cmd0;
+    s32 enabled;
+    u8 cur;
+    s32 status;
     u8 one, val, val2;
     level = OSDisableInterrupts();
     attached = *(s32 *)(p + 0x838);
@@ -5010,23 +5009,10 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
             } else {
                 level = OSDisableInterrupts();
                 if ((u32)(WudQueueCount802C(p) + 3) <= (u32)(*(s32 *)(p + 0x168) - 1)) {
-                    cmd0.data[0] = 0;
-                    cmd0.length = 1;
                     p[0x8CC] = mode;
-                    cmd0.command = 0x13;
-                    cmd0.callback = 0;
-                    WudPush802C(p, cmd0);
-                    cmd1.length = 1;
-                    cmd1.data[0] = 0;
-                    cmd1.command = 0x1A;
-                    cmd1.callback = (void (*)(s32, s32))fn_802C57F0;
-                    WudPush802C(p, cmd1);
-                    cmd2.data[0] = 0;
-                    cmd2.length = 1;
-                    cmd2.command = 0x15;
-                    cmd2.unk28 = 0;
-                    cmd2.callback = callback;
-                    WudPush802C(p, cmd2);
+                    WudSimpleCmd802C(p, 0x13, 0, 0);
+                    WudCmd1A802C(p, 0, (void (*)(s32, s32))fn_802C57F0);
+                    WudFinalCmd802C(p, callback);
                     OSRestoreInterrupts(level);
                     return 0;
                 }
@@ -5037,17 +5023,9 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
             level = OSDisableInterrupts();
             if ((u32)(WudQueueCount802C(p) + 8) <= (u32)(*(s32 *)(p + 0x168) - 1)) {
                 p[0x8CC] = mode;
-                cmd3.data[0] = 4;
                 p[0x994] = 1;
-                cmd3.length = 1;
-                cmd3.command = 0x13;
-                cmd3.callback = 0;
-                WudPush802C(p, cmd3);
-                cmd4.length = 1;
-                cmd4.data[0] = 4;
-                cmd4.command = 0x1A;
-                cmd4.callback = 0;
-                WudPush802C(p, cmd4);
+                WudSimpleCmd802C(p, 0x13, 4, 0);
+                WudCmd1A802C(p, 4, 0);
                 one = 1;
                 WudWriteReg802C(p, &one, 1, 0x04B00030, 0);
                 WudWriteReg802C(p, lbl_803D7B20 + (lbl_8057037D - 1) * 9, 9, 0x04B00000, 0);
@@ -5056,12 +5034,7 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
                 WudWriteReg802C(p, &val, 1, 0x04B00033, 0);
                 val2 = 8;
                 WudWriteReg802C(p, &val2, 1, 0x04B00030, (void (*)(s32, s32))fn_802C57F0);
-                cmd5.data[0] = 0;
-                cmd5.length = 1;
-                cmd5.command = 0x15;
-                cmd5.unk28 = 0;
-                cmd5.callback = callback;
-                WudPush802C(p, cmd5);
+                WudFinalCmd802C(p, callback);
                 OSRestoreInterrupts(level);
                 return 0;
             }
