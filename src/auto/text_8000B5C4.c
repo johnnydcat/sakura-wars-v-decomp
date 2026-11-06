@@ -16511,17 +16511,11 @@ void fn_8002C6C4(void *arg0) {
 }
 
 void fn_8002C6D8(void *arg0) {
-    s32 fn_8002246C(s32, s32);
-    M2C_UNK fn_80369C7C(s32, f32, f32);
-    s32 idx;
-
-    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
-        idx = M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x4C);
-        if (idx < 0) {
-            return;
-        }
-        fn_80369C7C(fn_8002246C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), s32 *, 0x64), idx), M2C_FIELD(arg0, f32 *, 0x38), M2C_FIELD(arg0, f32 *, 0x3C));
-    }
+s32 fn_8002246C(s32,s32);
+M2C_UNK fn_80369C7C(s32,f32,f32);
+s32 idx;
+if ((M2C_FIELD(arg0,s32 *,0)&0x40000000) || (idx=M2C_FIELD(M2C_FIELD(arg0,void **,0x28),s32 *,0x4C)) < 0) return;
+fn_80369C7C(fn_8002246C(M2C_FIELD(M2C_FIELD(arg0,void **,0x20),s32 *,0x64),idx),M2C_FIELD(arg0,f32 *,0x38),M2C_FIELD(arg0,f32 *,0x3C));
 }
 
 void fn_8002C738(void *arg0, u32 arg1, f32 farg0) {
@@ -40433,10 +40427,11 @@ void fn_80069CFC(void *arg0) {
     s32 temp4;
 
     temp5 = M2C_FIELD(arg0, s32 *, 0x40);
-    if (temp5 == 0) {
-        temp5 = lbl_805709A0;
-    } else {
+    if (temp5 != 0) {
+        goto have5;
     }
+    temp5 = lbl_805709A0;
+have5:
     temp4 = M2C_FIELD(arg0, s32 *, 0x3C);
     if (temp4 != 0) {
         fn_80069D28(arg0, temp4, temp5);
