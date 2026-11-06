@@ -1621,6 +1621,14 @@ static inline u8 *GetBaseMtx_800F14E4(u8 *owner) {
     return owner + 0x150;
 }
 
+static inline void *GetCamera_800F14E4(void) {
+    extern M2C_UNK lbl_8056FF88;
+    if ((void *) lbl_8056FF88 != NULL) {
+        return M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
+    }
+    return NULL;
+}
+
 static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
     u32 fn_801B2D10(void *, s32);
     void *table;
@@ -1648,7 +1656,6 @@ void fn_800F14E4(void *arg0) {
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
     M2C_UNK fn_801AF97C(void *, s32);
     f32 fn_80377728(void *, void *);
-    u32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, s32, s32, s32);
     M2C_UNK fn_801B3040(void *, s32, s32);
     f32 fn_80381560(s32);
@@ -1665,20 +1672,14 @@ void fn_800F14E4(void *arg0) {
     Vec4 dir;
     Vec4 tmp;
     f32 mtx[12];
-    u8 *owner;
-    void *obj;
     s32 value;
+    void *obj;
     u32 count;
     void **list;
     u32 i;
     u8 *actor;
     Self *self;
-    void *table;
-    void *entry;
     void *eff;
-    u32 index;
-    u32 mode;
-    s32 kind;
     s32 ang;
     u16 raw;
     s32 rawi;
@@ -1696,30 +1697,15 @@ void fn_800F14E4(void *arg0) {
         return;
     }
     fn_801AF97C(obj, 0);
-    owner = self->owner;
-    kind = M2C_FIELD(owner, s32 *, 0x94);
-    if ((kind == 0x68 && self->mode <= 1) || (kind == 0x70 && self->mode <= 3)) {
+    if ((M2C_FIELD(self->owner, s32 *, 0x94) == 0x68 && self->mode <= 1) || (M2C_FIELD(self->owner, s32 *, 0x94) == 0x70 && self->mode <= 3)) {
         if (self->mode == 0 || self->mode == 2) {
-            fn_8039E9C0(mtx, GetBaseMtx_800F14E4(owner), -0x4000);
+            fn_8039E9C0(mtx, GetBaseMtx_800F14E4(self->owner), -0x4000);
             fn_8039E414(mtx, mtx);
         } else {
-            fn_8039E414(mtx, GetBaseMtx_800F14E4(owner));
+            fn_8039E414(mtx, GetBaseMtx_800F14E4(self->owner));
         }
-        owner = self->owner;
-        mode = self->mode;
-        base = lbl_803BC2B8[mode];
-        if (M2C_FIELD(owner, void **, 0x21C) == NULL) {
-            value = 0;
-        } else {
-            index = fn_801B2D10(owner, mode + 0x1B);
-            table = M2C_FIELD(owner, void **, 0x21C);
-            if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-            else entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
-            if (entry) {
-                if (M2C_FIELD(entry, u8 *, 9) == 0) value = 0;
-                else value = M2C_FIELD(entry, s32 *, 4);
-            } else value = 0;
-        }
+        base = lbl_803BC2B8[self->mode];
+        value = GetParam_800F14E4(self->owner, self->mode + 0x1B);
         for (i = 0; i < count; list++, i++) {
             actor = *list;
             distance = fn_801AFD10(obj, self->owner, actor, 0, self->mode, 1);
@@ -8163,7 +8149,7 @@ extern const f64 lbl_805724D8,lbl_805724E0;
 M2C_UNK fn_8036AEF4(s32,s32); f32 fn_8035FA74(s32);
 M2C_UNK fn_8039E750(void*,void*,void*); M2C_UNK fn_8039EBFC(void*,void*,s32);
 M2C_UNK fn_803A11D0(f32*,f32*,s32); M2C_UNK fn_801C19C8(void*,s32);
-Vec4f_ED64 dir,out;
+Vec4f_ED64 oldpos; Vec4i_ED64 initial; Vec4f_ED64 out;
 f32 x,y,z,w;
 u32 i,index; void **list; void *obj,*table,*entry;
 u8 *a,*b,*c,*d,*base;
@@ -8201,15 +8187,15 @@ fn_8036AEF4(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x46c),s32*,0
 rate=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_805724D0:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x88)+=rate;
 if(M2C_FIELD(arg0,f32*,0x88)>=fn_8035FA74(M2C_FIELD(c,s32*,4)))M2C_FIELD(arg0,f32*,0x88)=lbl_805724D0;
-dir=*(const Vec4f_ED64*)(base+0x180);
+initial=*(const Vec4i_ED64*)(base+0x180);
 list=(void**)((u8*)lbl_8056FFBC+0xbb4);
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&dir,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&dir);
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&initial,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&initial);
 a=base;b=base+0x60;c=base+0xc0;d=base+0x120;
 for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);i++){
-Vec4f_ED64 oldpos=ActorPositionFC6F0(*list);
-if(dir.v[2]>lbl_805724D4)fn_8039EBFC(&out,a,16);
-else if(dir.v[0]>lbl_805724D8)fn_8039EBFC(&out,b,16);
-else if(dir.v[0]<lbl_805724E0)fn_8039EBFC(&out,c,16);
+oldpos=ActorPositionFC6F0(*list);
+if(((f32*)&initial)[2]>lbl_805724D4)fn_8039EBFC(&out,a,16);
+else if(((f32*)&initial)[0]>lbl_805724D8)fn_8039EBFC(&out,b,16);
+else if(((f32*)&initial)[0]<lbl_805724E0)fn_8039EBFC(&out,c,16);
 else fn_8039EBFC(&out,d,16);
 fn_803A11D0(out.v,out.v,(s32)M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x46c)+0xbc);
 obj=*list++;
