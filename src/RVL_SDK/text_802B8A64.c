@@ -2749,6 +2749,14 @@ fn_802D33E0((s32)lbl_804199DC);
 fn_802D0CC0();
 }
 
+void fn_802D0B60(void) {
+void fn_802D33E0(s32,...);void fn_802D09A0(void);
+void fn_802E223C(u16,u8,void *,void (*)(void));
+extern char lbl_80419A68[],lbl_80419A80[];extern u8 lbl_805703B4;
+fn_802D33E0((s32)lbl_80419A68);fn_802D33E0((s32)lbl_80419A80);
+fn_802E223C(0xFC4F,1,&lbl_805703B4,fn_802D09A0);
+}
+
 s32 fn_802D1B10(void) {
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
