@@ -29259,7 +29259,7 @@ Unk80064A44Value value,copy1,copy2,a,b,c,d,e,f;
 f32 step;
 u32 flags;
 void *input=M2C_FIELD(arg0,void**,0x38);
-if(M2C_FIELD(M2C_FIELD(input,void**,0x28),u32*,0x54)&0x100010) {
+if(M2C_FIELD(M2C_FIELD(input,void**,0x28),u64*,0x50)&0x100010) {
 fn_800643FC(arg0,1);return;
 }
 value.value=0;value.type=0;
