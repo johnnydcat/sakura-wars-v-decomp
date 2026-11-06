@@ -455,6 +455,7 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
     }
     OSRestoreInterrupts(level);
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
