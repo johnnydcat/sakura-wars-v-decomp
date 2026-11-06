@@ -549,9 +549,10 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
 }
 
 void fn_80294320(void) {
-void *current; void *node; void *p; void *end;
-node=M2C_FIELD(fn_802939F0(),void **,0xC);
-while((end=fn_802939F0()+0xC),node!=end){
+void *current; void *node; void *p;
+p=fn_802939F0();
+node=M2C_FIELD(p,void **,0xC);
+while((void *)(fn_802939F0()+0xC)!=node){
 current=node; node=M2C_FIELD(node,void **,0);
 M2C_FIELD(current,void (**)(void *),8)(current);
 }
@@ -634,7 +635,7 @@ void fn_802946E0(void *arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma peephole off
 void fn_802947B0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK fn_80293760(void *);
