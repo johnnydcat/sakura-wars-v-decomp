@@ -38296,7 +38296,7 @@ extern "C" void fn_8001B480(void *, s32, s32, s32);
 extern "C" void fn_80138DA8(void *arg0) {
     extern const f32 lbl_80572D58, lbl_80572D70, lbl_80572D74;
     f32 dt;
-    bool flag;
+    s32 flag;
     void *t;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
@@ -38307,11 +38307,8 @@ extern "C" void fn_80138DA8(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572D58;
     case 1:
         if (M2C_FIELD(arg0, f32 *, 0x38) >= lbl_80572D70) {
-            if (!lbl_8056FF40 || !fn_80188764()) flag = false;
-            else {
-                u32 mask = 0x200020U;
-                flag = M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask;
-            }
+            if (!lbl_8056FF40 || !fn_80188764()) flag = 0;
+            else flag = (M2C_FIELD(lbl_8056FF40, u64 *, 0x80) & 0x200020) != 0;
             if (flag) {
                 t = (void *) fn_801B4334((s32) M2C_FIELD(arg0, void **, 0x2C), 0x2710);
                 fn_8001B480((u8 *) t + 0x14, 0x3E8, 0x64, M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x9C) * 2);
