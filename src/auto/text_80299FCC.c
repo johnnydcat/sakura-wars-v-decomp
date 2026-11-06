@@ -702,10 +702,9 @@ void fn_8029A500(s32 arg0, s32 arg1, s32 arg2) {
 
 void fn_8029A5A0(ListHead *arg0) {
     void fn_8029A710(void *, s32);
-    void *head;
     void *node;
+    void *head;
 
-    head = &arg0[0].prev + 0;
     head = (u8 *) arg0 + 8;
     node = arg0->prev;
     while (node != head) {
@@ -2810,15 +2809,16 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
+    u8 *obj;
     s32 level;
 
     level = OSDisableInterrupts();
-    arg0 = fn_8034B500(arg0);
-    if (M2C_FIELD(arg0, u8 *, 7) != 0) {
-        fn_8034B0C0((void *)(arg0 + 0x40));
-        M2C_FIELD(arg0, u8 *, 6) = 0;
+    obj = (u8 *)fn_8034B500(arg0);
+    if (obj[7] != 0) {
+        fn_8034B0C0(obj + 0x40);
+        obj[6] = 0;
     }
-    M2C_FIELD(arg0, u8 *, 7) = 0;
+    obj[7] = 0;
     OSRestoreInterrupts(level);
 }
 
