@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+typedef struct WudWriteHeader { s32 address; u8 size; } WudWriteHeader;
 typedef struct WudPatchData { u8 header[8]; u8 data[1]; } WudPatchData;
 typedef struct WudCommand7200 { u32 command; u8 data[22]; u16 length; s32 buffer; u16 size; u16 pad22; u32 address; u32 unk28; void (*callback)(s32,s32); } WudCommand7200;
 extern u8 lbl_80570388[4], lbl_8057038C[4];
