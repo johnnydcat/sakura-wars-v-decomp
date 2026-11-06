@@ -8169,6 +8169,10 @@ void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 4
+static inline void BteSetCmdHeader(u8 *p, u16 len, u16 offset) {
+    *(u16 *)(p + 2) = len;
+    *(u16 *)(p + 4) = offset;
+}
 s32 fn_802ECFCC(u8 *a, u8 b) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
