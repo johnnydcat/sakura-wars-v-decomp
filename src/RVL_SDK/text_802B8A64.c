@@ -2395,9 +2395,9 @@ void fn_802CE100(s32 arg0) {
 s32 fn_802CE160(void) {
     void fn_802E0748(void *);
     extern u8 lbl_804AA480[1872];
-    u8 *base;
-    u8 *p;
     s32 i;
+    u8 *p;
+    u8 *base;
 
     base = lbl_804AA480;
     p = base + 0xE4;
@@ -3053,20 +3053,23 @@ if(index<9U) return M2C_FIELD(lbl_804AC628+0x30000+((index*16)&0xff0),u16*,-0x76
 return 0;
 }
 
+#pragma global_optimizer off
 void *fn_802D6030(u32 arg0) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void);
 void fn_802D71A0(void);
-u8 index=fn_802D7190();
+s32 index=fn_802D7190();
 void *result=0;
 u8 *table;
+s32 offset;
 void *node;
-if(index>=8U || arg0>=4U) return 0;
+if((u8)index>=8U || arg0>=4U) return 0;
 fn_802D71D0();
-table=lbl_804AC628+0x30000+((index*16)&0xff0)-0x7720;
-node=((void**)table)[(u8)arg0];
+offset=(arg0*4)&0x3fc;
+table=lbl_804AC628+0x30000+(((u8)index)*16)-0x7720;
+node=M2C_FIELD(table+offset,void**,0);
 if(node) {
-((void**)table)[(u8)arg0]=M2C_FIELD(node,void**,0);
+M2C_FIELD(table+offset,void**,0)=M2C_FIELD(node,void**,0);
 result=(u8*)node+8;
 M2C_FIELD(node,s32*,0)=0;
 M2C_FIELD(node,u8*,6)=1;
@@ -3074,7 +3077,7 @@ M2C_FIELD(node,u8*,6)=1;
 fn_802D71A0();
 return result;
 }
-
+#pragma global_optimizer reset
 void *fn_802D6360(void *arg0) {
 void fn_802D71D0(void);
 void fn_802D71A0(void);
