@@ -10750,11 +10750,11 @@ return -1;
 s32 fn_8023EB8C(u8 *arg0,s32 arg1,s32 *arg2) {
 extern s32 lbl_80454E30[]; extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*); s32 fn_8021C64C(void*,s8*,s32);
-s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i; void *found; s32 len; u8 *entry;
+s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i, off; u8 *slots; void *found; s32 len; u8 *entry;
 if(!arg0) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xA75,0); return -1; }
 if(!arg1) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xA9E,0); return -1; }
 len=strlen((s8*)arg0); entry=base+0x150; i=0;
-for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {found=(void*)((u32*)base+0x54)[i*4];break;} i++;entry+=16;if(i>=32) {found=0;break;} }
+for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {off=i<<4; slots=base+0x150; found=*(void**)(slots+off);break;} i++;entry+=16;if(i>=32) {found=0;break;} }
 if(!found) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xAC7,0); return -1; }
 memset(params,0,20);params[1]=arg1;params[2]=(s32)arg2;
 if(M2C_FIELD(found,void**,0x60)) return ((s32(*)(void*,s32,s32,s32))M2C_FIELD(found,void**,0x60))(params,5,0,0);
@@ -16066,19 +16066,19 @@ void fn_80249CF4(void) {
     
     extern f32 lbl_8046C500[];
     f32 *a=lbl_8046C500, *b=lbl_8046C500+256, *c=lbl_8046C500+512, *d=lbl_8046C500+768, *e=lbl_8046C500+1024;
-    s32 i;
+    u32 i;
     f32 y, v;
 
     for (i = 0; i < 0x100; i++) {
-        v = 1.164383f * (f32)(i - 0x10);
+        v = 1.164383f * (f32)((s32)i - 0x10);
         y = 0.5f + v;
-        v = -0.391762f * (f32)(i - 0x80);
+        v = -0.391762f * (f32)((s32)i - 0x80);
         b[i] = v;
-        v = 2.017232f * (f32)(i - 0x80);
+        v = 2.017232f * (f32)((s32)i - 0x80);
         c[i] = v;
-        v = 1.596027f * (f32)(i - 0x80);
+        v = 1.596027f * (f32)((s32)i - 0x80);
         d[i] = v;
-        v = -0.812968f * (f32)(i - 0x80);
+        v = -0.812968f * (f32)((s32)i - 0x80);
         e[i] = v;
         a[i] = y;
     }
