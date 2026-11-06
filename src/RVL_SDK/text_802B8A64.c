@@ -14,6 +14,7 @@ typedef struct DevLruNode { u8 *dev; struct DevLruNode *older; struct DevLruNode
 extern u8 lbl_804193C0[];
 typedef struct DevLru10 { u8 pad[0x64]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[10]; } DevLru10;
 typedef struct DevLru { u8 pad[0x14]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[6]; } DevLru;
+typedef struct DevLruTen { u8 pad[0x64]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[10]; } DevLruTen;
 extern void *lbl_804A6CD0[];
 static inline s8 WudQueueCount802C(u8 *p) {
     s32 OSDisableInterrupts(void);
