@@ -1160,7 +1160,6 @@ extern "C" void fn_8007BB70(void *arg0, VNode8007 *arg1) {
         cur = M2C_FIELD(cur, VNode8007 **, 0xB0);
     }
 }
-#pragma opt_loop_align reset
 
 extern "C" void fn_8036E2B0(void);
 extern "C" void fn_8036E3A4(void);
