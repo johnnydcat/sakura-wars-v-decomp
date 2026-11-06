@@ -2045,6 +2045,23 @@ s32 value=lbl_80570378;
 OSRestoreInterrupts(level);return value;
 }
 
+s32 fn_802C3690(s32 arg0) {
+s32 SCCheckStatus(void);void fn_803587B0(s32);s32 fn_803590F0(u8);s32 fn_80359020(s32);
+M2C_UNK OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(M2C_UNK);
+extern s32 lbl_80570378;extern u8 lbl_80570377;
+s32 enabled,result,level;
+u8 mode;
+if(SCCheckStatus()!=0) return 0;
+level=OSDisableInterrupts();
+mode=lbl_80570377;enabled=lbl_80570378!=0;
+OSRestoreInterrupts(level);
+result=fn_803590F0(mode)&1;
+result &= fn_80359020(enabled);
+if(result) fn_803587B0(arg0);
+else if(arg0) ((void (*)(s32))arg0)(2);
+return result;
+}
+
 u8 fn_802C5290(void) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
