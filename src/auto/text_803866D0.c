@@ -9674,7 +9674,7 @@ f32 fn_8039AE80(u32 arg0) {
 #pragma dont_inline on
 void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
-    u32 base=offset+(u64)(u32)arg0;
+    u32 base=(u64)(u32)arg0+offset;
     s32 displacement;
     s32 index=0;
     while(size>0 && p) {
@@ -9688,17 +9688,17 @@ void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
             if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
             if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
         } else if(type==0x80) {
-            value=(value<<8)|*p++;
-            index+=value;
+            u32 delta=(value<<8)|*p++;
+            index+=delta;
             size--;
             displacement=index*4;
             if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
             if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
         } else if(type==0xC0) {
-            value=(value<<24)|(p[0]<<16)|(p[1]<<8)|p[2];
+            u32 delta=(value<<24)|(p[0]<<16)|(p[1]<<8)|p[2];
             p+=3;
             size-=3;
-            index+=value;
+            index+=delta;
             displacement=index*4;
             if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
             if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
@@ -12551,7 +12551,7 @@ void fn_803A05A4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5,
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_803A05B4(u32 *destination, Texture05B4 *input) {
+extern "C" s32 fn_803A05B4(u32 *destination, const Texture05B4 *input) {
     u32 *out=destination;
     void fn_80382D68(s32,s32);
     void *data=input->data;
