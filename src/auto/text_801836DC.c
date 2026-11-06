@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+M2C_UNK fn_803ABC68();
 extern s32 lbl_8056FF68;
 extern void *lbl_8056FF88;
 extern f32 lbl_805736C4;
