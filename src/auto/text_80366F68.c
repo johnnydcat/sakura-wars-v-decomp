@@ -1461,6 +1461,16 @@ void fn_80369B88(s32 arg0, void *arg1) {
     M2C_FIELD(arg1, f32 *, 8) = sp8[2];
 }
 
+void fn_80369BD8(void *arg0,const void *arg1) {
+void fn_80388134(void*,void*);
+CollVec4 vec;
+f32 z,y,x;
+x=M2C_FIELD(arg1,f32*,0);y=M2C_FIELD(arg1,f32*,4);z=M2C_FIELD(arg1,f32*,8);
+((u32*)&vec)[0]=0;((u32*)&vec)[1]=0;((u32*)&vec)[2]=0;((u32*)&vec)[3]=0;
+vec.x=x;vec.y=y;vec.z=z;
+fn_80388134((u8*)arg0+0x3C,&vec);
+}
+
 void fn_80369C2C(s32 arg0, void *arg1) {
     M2C_UNK fn_80388254(f32 *, s32, s32);
     f32 sp8[3];
