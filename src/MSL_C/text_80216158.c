@@ -2,6 +2,7 @@
 #include "common.h"
 #include "stdarg.h"
 extern const char lbl_803C9778[];
+extern const f64 lbl_803CA3C8[2];
 s32 fn_80218968(f64);
 s32 fn_80218980(f64);
 f64 fn_80224240(f64, s32 *);
