@@ -5467,6 +5467,7 @@ if(M2C_FIELD(arg0,s32*,0x70)>limit)M2C_FIELD(arg0,s32*,0x70)=limit;
 else if(M2C_FIELD(arg0,s32*,0x70)<-limit)M2C_FIELD(arg0,s32*,0x70)=-limit;
 }
 
+#pragma global_optimizer off
 void fn_80173AAC(void *arg0) {
 void fn_80170D1C(void*);
 void fn_80170FD4(void*,s32);
@@ -5543,6 +5544,7 @@ M2C_FIELD(arg0,s32*,108)-=fn_80381544(lbl_80573264*(axis2*speed));
 }
 fn_80170FD4(arg0,0);
 }
+#pragma global_optimizer reset
 
 #pragma pop
 
