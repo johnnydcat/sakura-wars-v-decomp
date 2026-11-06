@@ -1,5 +1,9 @@
 /* Functions from 0x801FE5A8 to 0x801FF168, found by decomp-toolkit. */
 #include "common.h"
+typedef struct CriSub801FED8C { u8 pad10[0x10]; s32 unk10; s32 unk14; u8 pad18[0x10]; s32 unk28; u8 pad2C[8]; s32 unk34; s32 unk38; u8 pad3C[0xC]; s32 unk48; s32 unk4C; } CriSub801FED8C;
+typedef struct CriWork801FED8C { u8 pad18[0x18]; u32 unk18; u8 pad1C[0x1C]; CriSub801FED8C *unk38; } CriWork801FED8C;
+extern u8 lbl_8043B948[16];
+extern char lbl_803C8DD8[];
 #pragma cplusplus on
 struct VChild { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual u64 get(); };
 extern "C" M2C_UNK fn_80017824(void*,M2C_UNK);
