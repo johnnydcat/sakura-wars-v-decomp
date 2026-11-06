@@ -6340,11 +6340,11 @@ if(!a) return 1;
 M2C_FIELD(arg0,s32*,0x38)=fn_8000D7B8(a*4);
 if(M2C_FIELD(arg0,s32*,0x38)) {
 fn_8037EEDC(M2C_FIELD(arg0,s32*,0x38),0,M2C_FIELD(arg0,u32*,0x3C)*4);
-for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x3C);i++,offset+=4) {
+for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x3C);offset+=4,i++) {
 obj=fn_8000D760(0x804);
 if(obj) obj=fn_801B49EC(obj);
 *(void**)((u8*)M2C_FIELD(arg0,void**,0x38)+offset)=obj;
-if(!M2C_FIELD(arg0,void***,0x38)[i]) goto fail;
+if(!*(void**)((u8*)M2C_FIELD(arg0,void**,0x38)+offset)) goto fail;
 p=(void*)fn_800BE474((s32)input,i);
 a=M2C_FIELD(p,u32*,8); b=M2C_FIELD(p,u32*,4);
 size=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
@@ -6353,7 +6353,7 @@ buf=fn_8037CF7C(size,0);
 if(!buf) goto fail;
 fn_8037EDD0((s32)buf,(s32)p,size);
 fn_8000E67C(0x95,(s32)buf);
-fn_801B4B80(M2C_FIELD(arg0,void***,0x38)[i],buf);
+fn_801B4B80(*(void**)((u8*)M2C_FIELD(arg0,void**,0x38)+offset),buf);
 if(buf) {fn_8037D0E8(buf,0);buf=0;}
 }
 return 1;
