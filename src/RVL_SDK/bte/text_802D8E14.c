@@ -6935,7 +6935,6 @@ void fn_802E96E8(void *arg0) {
 }
 #pragma opt_common_subs reset
 
-#pragma global_optimizer off
 void fn_802E9874(u8 *arg0) {
  void fn_802E58C0(u8,void *,s32,void *);
  void fn_802E7DAC(void *,s32,u8,u8);
