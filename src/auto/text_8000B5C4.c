@@ -1,5 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern const char lbl_803B7268[];
+typedef struct Entry80015574 { const char *name; void *(*create)(void *); } Entry80015574;
 extern const f32 lbl_80570F64, lbl_80570F68;
 extern const char lbl_803B77F0[];
 extern const Vec4Init8000FD50_dummy_placeholder;
