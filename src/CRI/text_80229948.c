@@ -35784,7 +35784,6 @@ void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  *arg3 = arg0 / arg4;
 }
 
-#pragma pop
 #pragma global_optimizer off
 void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 a = 60000 / arg4;
