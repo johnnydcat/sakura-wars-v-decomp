@@ -14,14 +14,6 @@ static u8 table802580C8E[0x28];
 #pragma pop
 
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 Scale8027C1F0(s32 n) {
-if (n >= 0x3E8) return (1 - (0x7FFFFFFF / n)) * -0x3E8;
-return 0x7FFFFC17;
-}
-#pragma pop
 typedef struct { u32 w[2]; } PixRow8;
 typedef struct CriInitOptions49794 { s32 value; } CriInitOptions49794;
 typedef struct { u32 w[4]; } PixRow16;
@@ -7919,20 +7911,18 @@ void fn_802371E8(void) {
 #pragma use_lmw_stmw on
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
-    s32 i;
     s32 j;
     s16 x;
     s16 state;
-    s32 hist1;
-    s32 hist2;
-    s16 sample;
+    s32 sample;
     s32 hi;
-    s32 lo;
-    s32 b;
     u8 *p;
     s16 *out;
     s16 *hist;
     s16 *statep;
+    s32 hist1;
+    s32 hist2;
+    s32 i;
 
     p = (u8 *)arg0;
     out = (s16 *)arg2;
@@ -7950,8 +7940,8 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
         statep[0] = (arg_sp8 + state * arg7) & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
-            b = *(s8 *)p++;
-            hi = (s8)b >> 4;
+            sample = *(s8 *)p++;
+            hi = (s8)sample >> 4;
             
             hist2 = ((arg4 * hist1 + arg5 * hist2) >> 12) + hi * x;
             if ((u32)(hist2 + 0x8000) > 0xFFFF) {
@@ -7959,8 +7949,8 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
                 else if (hist2 > 0x7FFF) hist2 = 0x7FFF;
             }
             out[0] = hist2;
-            lo = lbl_803CC5B8[b & 15];
-            hist1 = ((arg4 * hist2 + arg5 * hist1) >> 12) + lo * x;
+            hi = lbl_803CC5B8[sample & 15];
+            hist1 = ((arg4 * hist2 + arg5 * hist1) >> 12) + hi * x;
             if ((u32)(hist1 + 0x8000) > 0xFFFF) {
                 if (hist1 < -0x8000) hist1 = -0x8000;
                 else if (hist1 > 0x7FFF) hist1 = 0x7FFF;
@@ -14420,24 +14410,27 @@ s32 fn_80245E70(s32 *arg0) {
     HookState *state=&lbl_80460E38;
     s32 result;
     s32 old;
+    HookCallback *cb;
     if (state->unk3F8) {
         result=((s32 (*)(s32 *))state->unk3F8)(arg0);
     } else {
-        if(state->callbacks[0].fn) {
-            HookCallback_Invoke(&state->callbacks[0]);
+        cb=&state->callbacks[0];
+        if(cb->fn) {
+            cb->fn(cb->arg);
             if(state->depth==0) state->state=1;
             state->depth++;
         }
         old=*arg0;
         *arg0=1;
         result=old!=1;
-        if(state->callbacks[1].fn) {
+        cb=&state->callbacks[1];
+        if(cb->fn) {
             state->depth--;
             if(state->depth==0) {
                 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
                 state->state=0;
             }
-            HookCallback_Invoke(&state->callbacks[1]);
+            cb->fn(cb->arg);
         }
     }
     return result;
@@ -19411,27 +19404,24 @@ void fn_80251D28(void) {
     s32 *entry;
     s32 i, count;
     void *obj;
-    s32 *p;
+    u8 *p;
 
     g = lbl_8046E730;
     obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = (s32 *) (g + 0x10);
-    if (--M2C_FIELD(p, s32 *, -0x10) == 0) {
-        M2C_FIELD(p, s32 *, -0xC) = 0;
-        entry = (s32 *) ((u8 *) p + 0x70);
+    p = g + 0x10;
+    if (--M2C_FIELD(g, s32 *, 0) == 0) {
+        M2C_FIELD(g, s32 *, 4) = 0;
         count = 0;
-        i = 0;
-        do {
+        entry = (s32 *) (p + 0x70);
+        for (i = 0; i < 8; i++, entry = (s32 *) ((u8 *) entry + 0x690)) {
             if (*entry == 1) {
                 fn_80251514(entry);
                 count++;
             }
-            i++;
-            entry = (s32 *) ((u8 *) entry + 0x690);
-        } while (i < 8);
+        }
         if (count == 0) {
             fn_80254510(0, 1);
             fn_8024E774();
