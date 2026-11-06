@@ -381,6 +381,12 @@ void fn_802D92DC(s32 arg0, s32 arg1, s32 arg2) {
     fn_802D9480((u8 *)lbl_804D8A38 + 0x68, arg0, arg1, arg2);
 }
 
+void fn_802D92FC(s32 arg0) {
+    void fn_802D9520();
+    extern s32 lbl_804D8A38[104];
+    fn_802D9520((u8 *)lbl_804D8A38 + 0x68, arg0);
+}
+
 void fn_802D9310(void) {
     extern s32 lbl_804D8A38[104];
     void **p;
