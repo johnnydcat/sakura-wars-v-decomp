@@ -14137,8 +14137,8 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         Actor_SetRot69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), 0, -0x4000, 0);
         {
             void *p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-            u32 a4;
             u32 b0;
+            u32 a4;
             q.x = lbl_80572684;
             q.y = lbl_80572688;
             q.z = lbl_80572680;
@@ -45702,17 +45702,6 @@ static inline void *fn_80148AF0_Find(void *mgr, s32 id) {
         }
     }
     return NULL;
-}
-
-static inline void fn_80148AF0_Hide(void *arg0, s32 start, s32 count) {
-    void fn_80165394(void *, s32, s32, s32, f32, f32);
-    extern const f32 lbl_80572EF0;
-    s32 i;
-    s32 end = start + count;
-    for (i = start; i < end; i++) {
-        fn_80165394(M2C_FIELD(arg0, void ***, 0x60)[i], 3, 0, -1, lbl_80572EF0, lbl_80572EF0);
-        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], u16 *, 0x128) |= 0x4000;
-    }
 }
 
 M2C_UNK fn_80148AF0(void *arg0, s32 arg1) {
