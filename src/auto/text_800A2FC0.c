@@ -86,7 +86,7 @@ static inline void ScnSetDepth(void *arg0, void *root, void *group, s32 idx, u32
     void *entry, *t;
     u32 r;
     s32 k;
-    M2C_FIELD(root, u32 **, 0x20)[idx] = depth;
+    M2C_FIELD(root, s32 **, 0x20)[idx] = depth;
     for (i = 0; i < M2C_FIELD(M2C_FIELD(group, void **, 0x14), u32 *, 0x14); i++) {
         entry = M2C_FIELD(ScnElem18(group, i), void **, 0x14);
         t = ScnElem18b(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(entry, u32 *, 0x10));
@@ -12228,6 +12228,8 @@ extern "C" void fn_800C4360(void *arg0, s32 arg1) {
 extern "C" s32 fn_800C4D7C(void *);
 extern "C" s32 fn_800C4E24(void *);
 extern "C" s32 fn_800C4AEC(void *arg0) {
+    u32 i;
+    s32 off;
     u32 sp48;
     u32 sp44;
     u32 sp40;
@@ -12245,8 +12247,6 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp10;
     u32 spC;
     u32 sp8;
-    u32 i;
-    s32 off;
 
     sp48 = M2C_FIELD(arg0, u32 *, 0x14);
     M2C_FIELD(arg0, u32 *, 0x14) = __lwbrx(&sp48, 0);
@@ -21474,9 +21474,9 @@ void *fn_800E3D24(void *arg0, void *arg1, const char *arg2, s32 arg3, void *arg4
     extern f32 lbl_80572200;
     s32 count;
     s32 size;
-    s32 i;
-    s32 off;
     s32 off2;
+    s32 off;
+    s32 i;
     s32 *p;
 
     fn_800EF33C(arg0, arg1);
