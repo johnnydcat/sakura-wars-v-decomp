@@ -72,6 +72,11 @@ struct ActorVt {
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
 };
+struct ActorOwner {
+    u32 unk0; u32 flags; u8 pad8[0x8C];
+    ActorVt *child94; ActorVt *child98;
+    u8 pad9C[0x30]; ActorVt *childCC; ActorVt *childD0;
+};
 #pragma cplusplus reset
 
 void *fn_801D9CC8(void *arg0, M2C_UNK arg1) {
