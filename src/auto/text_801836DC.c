@@ -27699,7 +27699,7 @@ extern "C" void fn_801CF47C(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 void fn_801CF53C(void *arg0) {
-    M2C_UNK fn_801CF5A4();
+    void fn_801CF5A4();
     void fn_801CFAAC(void *);
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000)) {
         fn_801CF5A4();
@@ -27715,7 +27715,7 @@ void fn_801CF53C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
 }
 
-M2C_UNK fn_801CF5A4(void *arg0) {
+void fn_801CF5A4(void *arg0) {
 void *fn_80097004(void*,void*,s32);void *fn_800985C4(void*,void*,s32,s32,const char*);void *fn_80097D50(void*,void*,s32,s32,const char*);
 void fn_8009625C(void*,s32,void*,s32);
 void *fn_800ABAC8(void*,void*,s32,s32,s32);
