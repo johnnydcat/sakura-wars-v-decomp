@@ -12281,6 +12281,69 @@ void fn_801A9764(void *arg0, void *arg1) {
 }
 
 #pragma use_lmw_stmw on
+M2C_UNK fn_801A9790(void *arg0, void *arg1, s32 arg2) {
+extern s32 lbl_8056FF68;
+M2C_UNK fn_801A9A14(void *, s32, s32);
+u8 *base, *p, *q;
+u32 i, k;
+s32 j, found, valid;
+void *obj, *res, *table;
+s32 *entry;
+if (!arg1) return;
+table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+entry=table ? (s32*)((u8*)M2C_FIELD(table,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17c) : NULL;
+valid=entry ? *entry : 0;
+if (!valid) return;
+base=M2C_FIELD(arg1,void**,0x8c);
+p=base;
+for(i=0;i<M2C_FIELD(base,u32*,0xce4);i++,p+=4) {
+void **ref=M2C_FIELD(p,void***,0xce8);
+if(ref && *ref!=arg1) {
+q=arg0; found=0;
+for(j=0;j<99;j++,q+=4) {
+if(arg2==1) { obj=M2C_FIELD(q,void**,0x378); if(!obj)continue; res=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(obj,s32*,0xd8)); }
+else { obj=M2C_FIELD(q,void**,0x50c); if(!obj)continue; res=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(obj,s32*,0xd8)); }
+if(res && M2C_FIELD(*M2C_FIELD(p,void***,0xce8),u32*,0x90)==M2C_FIELD(res,u32*,0x90)) { found=1; break; }
+}
+if(!found)fn_801A9A14(arg0,(s32)*M2C_FIELD(p,void***,0xce8),arg2);
+}
+}
+p=arg0;
+for(j=0;j<99;j++,p+=4) {
+if(arg2==1) { obj=M2C_FIELD(p,void**,0x378); if(!obj)continue; res=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(obj,s32*,0xd8)); }
+else { obj=M2C_FIELD(p,void**,0x50c); if(!obj)continue; res=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(obj,s32*,0xd8)); }
+if(!res || res==arg1) continue;
+q=base; found=0;
+for(k=0;k<M2C_FIELD(base,u32*,0xce4);k++,q+=4) {
+void **ref=M2C_FIELD(q,void***,0xce8);
+if(ref && M2C_FIELD(*ref,u32*,0x90)==M2C_FIELD(res,u32*,0x90)) {found=1; break;}
+}
+if(!found) {
+if(arg2==1) {
+obj=M2C_FIELD(p,void**,0x378);
+if(obj) {
+#pragma cplusplus on
+((Vt10Obj*)obj)->v0B();
+#pragma cplusplus reset
+M2C_FIELD(p,void**,0x378)=NULL;
+}
+M2C_FIELD(arg0,s32*,0x504)--;
+} else {
+obj=M2C_FIELD(p,void**,0x50c);
+if(obj) {
+#pragma cplusplus on
+((Vt10Obj*)obj)->v0B();
+#pragma cplusplus reset
+M2C_FIELD(p,void**,0x50c)=NULL;
+}
+M2C_FIELD(arg0,s32*,0x698)--;
+}
+}
+}
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw on
 void fn_801AA14C(void *arg0) {
     extern void *lbl_8056FFBC;
     M2C_UNK fn_801AA414(void *, s32);
@@ -18019,6 +18082,7 @@ if(item) return *item;
 return 0;
 }
 
+#pragma use_lmw_stmw reset
 s32 fn_801C1074(void *arg0, void *arg1) {
     s32 fn_801C113C();
     f32 fn_80377728(void *, void *);
