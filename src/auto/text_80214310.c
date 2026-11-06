@@ -473,6 +473,7 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
     return err == 0;
 }
+#pragma function_align reset
 
 s32 strlen(u8 *arg0) {
     u8 *p;
