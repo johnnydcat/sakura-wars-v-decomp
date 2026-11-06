@@ -14,11 +14,14 @@ typedef struct TextState2B {
  f32 width;
  void *font;
 } TextState2B;
+static inline void CopyColor2B(ColorBytes2B *d,const ColorBytes2B *s) {
+ d->r=s->r;d->g=s->g;d->b=s->b;d->a=s->a;
+}
 static inline void UpdateTextColors2B(TextState2B *s) {
- s->colors[2].c=s->colors[6].c;
- s->colors[3].c=(s->gradient!=1?s->colors[6].c:s->colors[7].c);
- s->colors[4].c=(s->gradient!=2?s->colors[6].c:s->colors[7].c);
- s->colors[5].c=(s->gradient==0?s->colors[6].c:s->colors[7].c);
+ CopyColor2B(&s->colors[2].c,&s->colors[6].c);
+ CopyColor2B(&s->colors[3].c,s->gradient!=1?&s->colors[6].c:&s->colors[7].c);
+ CopyColor2B(&s->colors[4].c,s->gradient!=2?&s->colors[6].c:&s->colors[7].c);
+ CopyColor2B(&s->colors[5].c,s->gradient==0?&s->colors[6].c:&s->colors[7].c);
  s->colors[2].c.a=(s->colors[2].c.a*s->alpha)/255;
  s->colors[3].c.a=(s->colors[3].c.a*s->alpha)/255;
  s->colors[4].c.a=(s->colors[4].c.a*s->alpha)/255;
@@ -96,6 +99,38 @@ typedef struct {
 } Pair802B47E0;
 
 #pragma dont_inline on
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma cplusplus off
+M2C_UNK fn_802B2E60(TextState2B *s) {
+ extern TextureState3470 lbl_804A65C0;
+ extern const f32 lbl_80575220,lbl_80575224;
+ Color2B black,white,top;
+ s->colors[0].value=-1;
+ s->colors[1].value=-1;
+ s->colors[2].value=-1;
+ s->colors[3].value=-1;
+ s->colors[4].value=-1;
+ s->colors[5].value=-1;
+ s->colors[6].value=-1;
+ s->colors[7].value=-1;
+ s->alpha=255;s->flag=0;s->width=lbl_80575220;s->font=0;
+ lbl_804A65C0.kind=255;lbl_804A65C0.image=0;
+ black.value=0;white.value=-1;
+ s->colors[0].c=black.c;s->colors[1].c=white.c;
+ s->gradient=0;
+ UpdateTextColors2B(s);
+ top.value=-1;
+ s->colors[6].c=top.c;
+ UpdateTextColors2B(s);
+ s->wrapS=1;s->wrapT=1;
+ s->scaleX=lbl_80575224;s->scaleY=lbl_80575224;
+ s->x=lbl_80575220;s->y=lbl_80575220;s->z=lbl_80575220;
+ return (M2C_UNK)s;
+}
+#pragma dont_inline reset
+#pragma global_optimizer reset
+
 M2C_UNK fn_802B31E0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
