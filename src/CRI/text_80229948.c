@@ -175,6 +175,14 @@ static inline void CriOffsets8025E2F8(s32 *offsets, s32 x, s32 y, s16 *size) {
  offsets[0]=y8+x8*size[0];
  offsets[1]=y16+x16*size[1];
 }
+static inline s32 CriScan8027BD80(s32 arg0) {
+ s32 fn_802709D8(s32, s32);
+ s32 i;
+ for (i = 0; i < 8; i++) {
+  if (fn_802709D8(arg0, i) != 0) return 1;
+ }
+ return 0;
+}
 
 typedef struct CriQueueEntry { s64 time; s32 value, flags; } CriQueueEntry;
 static inline s32 CriBlockCount(s64 size) { return (size + 0x7FF) / 0x800; }
@@ -7332,7 +7340,7 @@ u32 strlen(s8 *);
 s32 fn_80303D50(void *, void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 u8 *base=lbl_804552B8;
-u8 *slot,*slots;
+u8 *slot;
 u32 i;
 u8 *p;
 s8 buf[0x100];
@@ -7355,7 +7363,7 @@ return 0;
 slot=0;
 p=base+0x18;
 for(i=0;i<40;p+=0x64,i++) {
-if(*(s8*)p==0) {i*=0x64; slots=base+0x18; slot=slots+i; break;}
+if(*(s8*)p==0) {i*=0x64; slot=base+0x18+i; break;}
 }
 if(!slot) {
 cb=M2C_FIELD(base,void (**)(s32,u8*,s32),4);
@@ -30659,8 +30667,8 @@ if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
 if(M2C_FIELD(arg0,s32*,0x24)>=16) return -1;
 if(!arg1) { fn_8023FBE8(lbl_803CD608+0xDA); return -1; }
 prev=M2C_FIELD((u8*)arg0+((M2C_FIELD(arg0,s32*,0x1C)+15)%16)*32,s32*,0x38);
-entry=arg0+M2C_FIELD(arg0,s32*,0x1C)*32;
 id=prev==0x7FFFFFFF ? 0 : prev+1;
+entry=arg0+M2C_FIELD(arg0,s32*,0x1C)*32;
 M2C_FIELD(entry,s32*,0x38)=id;
 M2C_FIELD(entry,s32*,0x3C)=arg1;
 len=strlen((s8*)arg1);
