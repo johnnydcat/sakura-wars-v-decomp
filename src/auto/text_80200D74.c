@@ -863,7 +863,6 @@ void fn_802029FC(s32 arg0, s32 arg1) {
     void *tC;
     void *t8;
     u8 *slot;
-    u8 *e;
     void **pp;
     s32 i;
     s32 idx;
@@ -872,9 +871,8 @@ void fn_802029FC(s32 arg0, s32 arg1) {
     void *q;
     void *o;
 
-    e = (u8 *)arg0 + arg1 * 0x28;
-    slot = e + 0xA4;
-    fn_800B9C4C(M2C_FIELD(e, void **, 0xA8));
+    slot = (u8 *)arg0 + 0xA4 + arg1 * 0x28;
+    fn_800B9C4C(M2C_FIELD(slot, void **, 4));
     fn_800B9C4C(M2C_FIELD(slot, void **, 8));
     M2C_FIELD(slot, f32 *, 0x20) = lbl_8057485C;
     pp = (void **)slot;
