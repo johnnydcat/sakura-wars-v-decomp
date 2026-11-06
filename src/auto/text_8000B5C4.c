@@ -572,6 +572,12 @@ static inline f32 ReadSwapF32(f32 *p) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
 }
+static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
+    v[3] = w;
+    v[1] = y;
+    v[0] = x;
+    v[2] = z;
+}
 
 extern const f32 lbl_8057102C;
 static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
