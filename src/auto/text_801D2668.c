@@ -1,6 +1,8 @@
 /* Functions from 0x801D2668 to 0x801D406C, found by decomp-toolkit. */
 #include "common.h"
 typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
+#pragma push
+#pragma global_optimizer off
 static inline void SetQuadVertices(Vert *v, f32 *r, f32 u, f32 t, f32 width, f32 height, u32 color) {
 f32 x1,y1,y0,x0=r[0],t1;
 v[0].x=x0;y0=r[1];v[0].y=y0;y1=r[3];t1=t+height;v[0].z=0.0f;x1=r[2];
@@ -9,6 +11,7 @@ v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=u;v[1].v=t1;v[1].color=color;
 v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=u+width;v[2].v=t;v[2].color=color;
 v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=u+width;v[3].v=t1;v[3].color=color;
 }
+#pragma pop
 
 void fn_800943B0(void *,s32,s32 *);
 typedef union ScriptWord { u64 v; struct { u32 hi, lo; } i; struct { u32 hi; f32 lo; } f; } ScriptWord;
@@ -296,7 +299,8 @@ v+=4;
 }
 fn_80362420(vertices,64,4,1);
 }else{
-f32 y0=M2C_FIELD(arg1,f32*,4),x0=M2C_FIELD(arg1,f32*,0),y1=M2C_FIELD(arg1,f32*,12),x1=M2C_FIELD(arg1,f32*,8);
+f32 x0,y0,y1,x1;
+y0=M2C_FIELD(arg1,f32*,4);x0=M2C_FIELD(arg1,f32*,0);y1=M2C_FIELD(arg1,f32*,12);x1=M2C_FIELD(arg1,f32*,8);
 v[0].x=x0;v[0].y=y0;v[0].z=0.0f;v[0].u=0.0f;v[0].v=0.0f;v[0].color=-1;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=0.0f;v[1].v=height;v[1].color=-1;
 v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=width;v[2].v=0.0f;v[2].color=-1;
