@@ -4106,6 +4106,8 @@ void fn_803098E0(s32 arg0) {
     }
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_80309980(u32 arg0) {
     s32 fn_80347230(void *, void *, s32, void *, void *);
     s32 fn_80347320(void *, void *, s32, void *, void *);
@@ -4133,7 +4135,7 @@ void fn_80309980(u32 arg0) {
         }
     }
 }
-
+#pragma pop
 void fn_80309A80(s32 arg0) {
     s32 fn_80347320(void *, void *, s32, void *, void *);
     s32 fn_803473A0(void *, s32, s32, void *, void *);
@@ -7813,14 +7815,14 @@ s32 fn_803119E0(void) {
     extern u8 lbl_805705E9;
     extern u8 lbl_804222A0[];
     extern u8 lbl_804222B8[];
-    s32 d1;
-    u32 bStart;
-    u32 bEnd;
-    u32 aStart;
+    register s32 overlap;
     u32 same;
+    s32 d1;
+    u32 bEnd;
     u32 aEnd;
+    u32 aStart;
+    u32 bStart;
     s32 d2;
-    s32 overlap;
 
     same = 0;
     if (lbl_805705E8 == 0 || (u32)lbl_805705E9 == 0) {
@@ -8022,6 +8024,8 @@ s32 fn_80311F50(void) {
     u8 enabled;
     u32 pi;
     s32 diff;
+    u8 *cp;
+    u32 v;
 
     level = OSDisableInterrupts();
     enabled = lbl_805705E8;
@@ -8031,10 +8035,11 @@ s32 fn_80311F50(void) {
         M2C_FIELD(lbl_804E6A84, u8 *, 0x20) = (pi >> 29) & 1;
     }
     if (lbl_805705E9 != 0) {
-        M2C_FIELD(lbl_804E6A60, u32 *, 0x14) =
-            ((M2C_FIELD(__cpReg, u16 *, 0x3A) << 16) | M2C_FIELD(__cpReg, u16 *, 0x38)) + 0x80000000;
-        M2C_FIELD(lbl_804E6A60, u32 *, 0x1C) =
-            M2C_FIELD(__cpReg, u16 *, 0x30) | (M2C_FIELD(__cpReg, u16 *, 0x32) << 16);
+        cp = __cpReg;
+        v = (M2C_FIELD(cp, u16 *, 0x3A) << 16) | M2C_FIELD(cp, u16 *, 0x38);
+        M2C_FIELD(lbl_804E6A60, u32 *, 0x14) = v + 0x80000000;
+        v = (M2C_FIELD(cp, u16 *, 0x32) << 16) | M2C_FIELD(cp, u16 *, 0x30);
+        M2C_FIELD(lbl_804E6A60, u32 *, 0x1C) = v;
     }
     if (lbl_80570600 != 0) {
         M2C_FIELD(lbl_804E6A84, u32 *, 0x14) = M2C_FIELD(lbl_804E6A60, u32 *, 0x14);
@@ -9343,13 +9348,12 @@ u32 fn_803140F0(f32 farg0) {
     u32 height;
     u32 lines;
 
-    scale = fn_802158B4(lbl_80575418 / farg0);
-    scale &= 0x1FF;
+    scale = (u32) (lbl_80575418 / farg0) & 0x1FF;
     *(volatile u8 *) 0xCC008000 = 0x61;
-    reg = 0;
-    reg = __rlwimi(reg, scale, 0, 23, 31);
     gx = __GXData;
     M2C_FIELD(gx, u16 *, 2) = 0;
+    reg = 0;
+    reg = __rlwimi(reg, scale, 0, 23, 31);
     reg = __rlwimi(reg, 0x4E, 24, 0, 7);
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u32 *, 0x23C) = __rlwimi(M2C_FIELD(gx, u32 *, 0x23C),
@@ -11761,7 +11765,3 @@ void fn_80317BA0(void) {
     extern void *__cpReg;
     M2C_FIELD(__cpReg, s16 *, 4) = 4;
 }
-static u8 lbl_804E5EE0[0x8C];
-static u8 lbl_804E5F6C[0xD4];
-static u8 lbl_804E6040[0x80];
-static u8 lbl_804E60C0[0x80];
