@@ -54,7 +54,7 @@ static inline s32 PadHeld(s32 mask) {
 }
 static inline s32 PadHeld73718(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
-    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) > 0;
+    return (M2C_FIELD(lbl_8056FF40, u64 *, 0x80) & mask) != 0;
 }
 static inline s32 PadTrig(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
