@@ -329,6 +329,17 @@ void fn_802D87E0(void *arg0);
 void fn_802D8800(void *arg0);
 void fn_802D8820(void *arg0);
 void fn_802D8840(void *arg0);
+s32 fn_802D8E48(u8 *a, u8 *b) {
+    s32 i;
+
+    for (i = 0; i < 6; i++) {
+        if (*a++ != *b++) {
+            return -1;
+        }
+    }
+    return 0;
+}
+
 void fn_802D8EE8(s32 arg0) {
     extern s32 lbl_804D8A38[104];
     lbl_804D8A38[32] = arg0;
