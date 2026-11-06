@@ -1195,6 +1195,7 @@ M2C_FIELD(arg0,s32*,2852)=0;
 #pragma dont_inline on
 #pragma optimization_level 3
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 extern "C" s32 fn_802A99C0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
@@ -1207,12 +1208,14 @@ u16 a[16],b[16];
 s32 reader[3];
 s32 lock;
 s32 i,off;
+s32 *guard;
 lock=(s32)lbl_804A6520;
+guard=&lock;
 fn_803519D0(lock);
 reader[0]=arg1;
 fn_802A8310(reader+1);
-if(!fn_802A86F0(reader,lbl_804A2520,0x4000)) { if(&lock != 0) fn_80351AB0(lock); return 0; }
-if(!fn_802A8910(reader,(u8*)arg0+0xC0)) { if(&lock != 0) fn_80351AB0(lock); return 0; }
+if(!fn_802A86F0(reader,lbl_804A2520,0x4000)) { if(guard != 0) fn_80351AB0(lock); return 0; }
+if(!fn_802A8910(reader,(u8*)arg0+0xC0)) { if(guard != 0) fn_80351AB0(lock); return 0; }
 if(M2C_FIELD(arg0,s32 *,0x810)==0) {
 s32 n=fn_802A88C0(reader);
 if(n>16)n=16;
