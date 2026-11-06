@@ -5635,11 +5635,30 @@ void fn_802F2E8C(void *arg0, u32 arg1, void *arg2) {
     case 19:
         fn_802D5CB0((s32) arg2);
         break;
-    case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 11:
-    case 12: case 13: case 14: case 15: case 16: case 17: case 18:
-    case 20: case 21: case 22: case 23: case 24: case 25: case 26:
-    case 29: case 30:
-        break;
+    case 4: return;
+    case 5: return;
+    case 6: return;
+    case 7: return;
+    case 8: return;
+    case 9: return;
+    case 10: return;
+    case 11: return;
+    case 12: return;
+    case 13: return;
+    case 14: return;
+    case 15: return;
+    case 16: return;
+    case 17: return;
+    case 18: return;
+    case 20: return;
+    case 21: return;
+    case 22: return;
+    case 23: return;
+    case 24: return;
+    case 25: return;
+    case 26: return;
+    case 29: return;
+    case 30: return;
     }
 }
 
