@@ -2513,8 +2513,8 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
-    struct It { void *p; } end, it, pos;
     void *cur;
+    struct It { void *p; } end, it, pos;
 
     if (arg0->child != NULL) {
         arg0->child->s3();
