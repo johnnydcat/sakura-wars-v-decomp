@@ -1745,6 +1745,20 @@ u8 *fn_802FE718(u32 arg0) {
     return NULL;
 }
 
+u8 *fn_802FE774(u8 *arg0, u16 arg1, u16 arg2) {
+    u16 n = *(u16 *)(arg0 + 8);
+    u8 *p = arg0 + 0xC;
+    u16 i;
+
+    for (i = 0; i < n; i++, p += 0xC) {
+        u16 v = *(u16 *)(p + 8);
+        if (v >= arg1 && v <= arg2) {
+            return p;
+        }
+    }
+    return NULL;
+}
+
 void *fn_802FFE10(void *arg0, const void *addr) {
     void *memcpy(void *, const void *, u32);
     void *node;
