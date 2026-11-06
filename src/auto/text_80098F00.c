@@ -1970,7 +1970,8 @@ p2=StrRef_appendRange(&msg,p2,text2,len2);
 msg=p2;
 }
 
-for(entry=(u8*)arg0+arg2*0x14+0x14;arg2<M2C_FIELD(arg0,s32*,0x10);entry+=0x14,arg2++) {
+other=(u8*)arg0+arg2*0x14;
+for(entry=(u8*)other+0x14;arg2<M2C_FIELD(arg0,s32*,0x10);entry+=0x14,arg2++) {
 fn_8009AFF8(&item,(s32)entry);
 p1=msg;
 if(p1 && M2C_FIELD(p1,s32*,4)>0) {
@@ -1983,7 +1984,7 @@ msg=p1;
 p1=item;if(p1)M2C_FIELD(p1,s32*,8)++;msg=p1;
 }
 
-p=item;if(p && --M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);
+other=item;if(other && --M2C_FIELD(other,s32*,8)==0)fn_8037D0E8(other,0);
 if(arg2!=M2C_FIELD(arg0,s32*,0x10)-1) {text3=lbl_803B8AD8+6;
 if(text3 && *(s8*)text3) {
 len3=strlen(text3);p3=msg;
@@ -1999,9 +2000,9 @@ p4=StrRef_appendRange(&msg,p4,text4,len4);
 msg=p4;
 }
 
-text=msg?(const char*)msg+12:(const char*)lbl_8056FC10;
-fn_800A40B4(fn_800A6B60(),text);
-p=msg;if(p && --M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);
+text4=msg?(const char*)msg+12:(const char*)lbl_8056FC10;
+fn_800A40B4(fn_800A6B60(),text4);
+other=msg;if(other && --M2C_FIELD(other,s32*,8)==0)fn_8037D0E8(other,0);
 }
 }
 #pragma global_optimizer reset
