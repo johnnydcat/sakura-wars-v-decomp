@@ -13,11 +13,11 @@ M2C_UNK memcpy();
 #pragma dont_inline off
 #pragma always_inline on
 static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
- u8 *p;
  s32 count;
- count=0x800;if(size<0x800)count=size;
+ u8 *p;
+ count=size<0x800 ? size : 0x800;
  memcpy(lbl_804761B8,src,count);
- for(p=lbl_804761B8;count>0;count-=4,p+=4){
+ for(p=lbl_804761B8;count>0;p+=4,count-=4){
  if(fn_8026E040(p,count,length)){
  M2C_FIELD(out,const u8**,12)=lbl_803D1778;
  M2C_FIELD(out,u8*,0x28)=p[7];
