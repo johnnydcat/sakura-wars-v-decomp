@@ -3959,6 +3959,63 @@ break;
 #undef ENT
 OSRestoreInterrupts(level);
 }
+
+#pragma global_optimizer off
+void fn_802D17E0(u8 *arg0) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+s32 fn_8021864C(void *, void *, s32);
+DevLruNode *node;
+DevLru10 *lru;
+s32 i;
+M2C_UNK level;
+DevLruNode *p;
+u8 *dev;
+DevLruNode *head;
+DevLruNode **link;
+s32 eq;
+lru=(DevLru10 *)lbl_804AA480;
+level=OSDisableInterrupts();
+i=0;
+for(;i<10;i++){
+node=&lru->nodes[i];
+if(fn_8021864C(node->dev+0x40,arg0+0x40,6)==0){
+head=lru->newest;
+p=head;
+while(p){
+dev=p->dev;
+if(fn_8021864C(dev+0x40,arg0+0x40,6)!=0 && (dev[0x59]<=1 || (fn_8021864C(dev,lbl_804193C0,16)!=0 && lbl_8056F638!=0))){
+eq=fn_8021864C(head->dev+0x40,lru->nodes[i].dev+0x40,6);
+if(eq==0){
+if(p==head->newer) break;
+link=&lru->nodes[i].newer;
+lru->newest=*link;
+}else{
+link=&lru->nodes[i].newer;
+lru->nodes[i].older->newer=*link;
+}
+(*link)->older=lru->nodes[i].older;
+if(p!=lru->newest){
+lru->nodes[i].older=p->older;
+*link=p;
+p->older->newer=node;
+p->older=node;
+}else{
+lru->nodes[i].older=p;
+*link=p->newer;
+p->newer->older=node;
+p->newer=node;
+}
+break;
+}
+p=p->newer;
+}
+}
+}
+OSRestoreInterrupts(level);
+}
+#pragma global_optimizer reset
+
 #pragma global_optimizer reset
 
 s32 fn_802D1B10(void) {
