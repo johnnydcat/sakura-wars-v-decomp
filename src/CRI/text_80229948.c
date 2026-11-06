@@ -8118,22 +8118,7 @@ void fn_80237848(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     }
 }
 
-s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
- f64 fn_80224028(f64);
- f32 a,b,c;
- CriDoubleWords first,second;
- f32 x,y;
- first.words[0]=0x43300000;first.words[1]=(u32)arg0^0x80000000;
- second.words[0]=0x43300000;second.words[1]=(u32)arg1^0x80000000;
- x=(f32)(first.value-lbl_803CC5F8.bias);
- y=(f32)(second.value-lbl_803CC5F8.bias);
- a=(f32)fn_80224028((lbl_803CC5F8.angle*x)/y);
- a=(f32)fn_802247DC(lbl_803CC5F8.root)-a;
- b=(f32)fn_802247DC(lbl_803CC5F8.root)-lbl_803CC5F8.one;
- c=(a-(f32)fn_802247DC((a+b)*(a-b)))/b;
- *(s16*)arg2=(s16)(lbl_803CC5F8.scale*(lbl_803CC5F8.two*c));
- *(s16*)arg3=(s16)(lbl_803CC5F8.scale*(-c*c));
-}
+
 
 s32 fn_802379C8(u8 *arg0, s32 arg1, s16 *arg2) {
     s32 i;
@@ -15490,15 +15475,14 @@ void fn_803442E0(s32,s32);
 void fn_803459B0(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void fn_8035DAE0(s32,s32);
 #pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
 void fn_80248E40(void *arg0, s32 arg1) {
  u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
- i=0;
- goto check;
- loop: {
+ p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
  if(m16) fn_803442E0(M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,s32*,0x98));
@@ -15514,9 +15498,9 @@ void fn_80248E40(void *arg0, s32 arg1) {
  }
  fn_80247510(); p+=4; i++;
  }
- check: if(i<M2C_FIELD(arg0,s8*,2)) goto loop;
  }
 }
+#pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
