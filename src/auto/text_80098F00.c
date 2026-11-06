@@ -118,8 +118,9 @@ static inline void *StrRef_appendRange(void **self,void *p,const char *text,s32 
 s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
 void *fn_803ACF1C(void*,void*,const char*,s32);
 if(!text || len<=0) return p;
-if(!p) return (void*)fn_803ACD98(self,text,len,0);
-return fn_803ACF1C(self,p,text,len);
+if(!p) p=(void*)fn_803ACD98(self,text,len,0);
+else p=fn_803ACF1C(self,p,text,len);
+return p;
 }
 static inline void StrRef_appendText(void **self,const char *text) {
 if(text && *(const s8*)text) { s32 len=strlen(text); *self=StrRef_appendRange(self,*self,text,len); }
@@ -1922,7 +1923,8 @@ void fn_8009C748(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth 8
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_propagation off
 void fn_8009C750(void *arg0,s32 arg1,s32 arg2) {
 M2C_UNK fn_803AC664(void**,const char*,...);
 M2C_UNK fn_803AC148(void**,s32,s32);
@@ -1939,11 +1941,11 @@ if(len>0) {
 msg=0;
 fn_803AC664(&msg,lbl_803B8AD8,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x294),void**,0x650),s32*,0x34));
 fn_803AC148(&msg,arg1,0x23);
-StrRef_appendRef(&msg,M2C_FIELD(arg0,void**,0x2B0));
+StrRef_appendRef(&msg,&M2C_FIELD(arg0,void**,0x2B0));
 StrRef_appendText(&msg,lbl_803B8AD8+4);
 for(entry=(u8*)arg0+arg2*0x14+0x14;arg2<M2C_FIELD(arg0,s32*,0x10);entry+=0x14,arg2++) {
 fn_8009AFF8(&item,(s32)entry);
-StrRef_appendRef(&msg,item);
+StrRef_appendRef(&msg,&item);
 StrRef_release(&item);
 if(arg2!=M2C_FIELD(arg0,s32*,0x10)-1)StrRef_appendText(&msg,lbl_803B8AD8+6);
 }
