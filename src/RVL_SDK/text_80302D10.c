@@ -1,5 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
 static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
 s32 left,available;
 char *out;
@@ -2229,7 +2230,7 @@ s32 level,tick,offset;
 u8 *info;
 level=OSDisableInterrupts();
 if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
-else {info=__ErrorInfo; offset=lbl_805704A0; M2C_FIELD(info+(offset-1)*0x14,u32*,0x28)=arg0;}
+else M2C_FIELD((lbl_805704A0-1)*0x14+(u8*)__ErrorInfo,u32*,0x28)=arg0;
 OSRestoreInterrupts(level);
 if(arg0==0x10)fn_80309DF0(0x1234568,(void(*)(s32,s32))fn_80304B20);
 else if(arg0==0x20)fn_80309DF0(0x1234569,(void(*)(s32,s32))fn_80304B20);
@@ -2759,7 +2760,8 @@ void fn_80306FB0(u32 intType) {
     }
 }
 
-#pragma global_optimizer off
+#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_80307090(void) {
 s32 fn_8030C3D0(void);
 s32 fn_8030C880(s32);
@@ -2783,7 +2785,8 @@ if((u32)MotorState_80570510==2){if(lbl_80570530)M2C_FIELD(lbl_80570530,s32*,12)=
 else {DVDLowMaskCoverInterrupt();if(lbl_80570530){M2C_FIELD(lbl_80570530,s32*,12)=3;fn_80306710();return;}lbl_805704B4=7;}}
 }
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
 void fn_80307220(void) {
     M2C_UNK fn_8030C400(void (*)(void));
     void fn_80307090(void);
