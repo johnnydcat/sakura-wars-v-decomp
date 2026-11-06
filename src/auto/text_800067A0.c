@@ -945,6 +945,8 @@ s32 fn_80008B0C(void) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma dont_inline off
 extern "C" void fn_80008BB0(void) {
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_800A6BDC(s32,s32,Variant *);
