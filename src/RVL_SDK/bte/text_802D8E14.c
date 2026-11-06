@@ -4957,24 +4957,24 @@ void *fn_802E3BD8(void *arg0) {
     void *memcpy(void *, const void *, unsigned long);
     M2C_UNK memset(void *, s32, s32);
     extern u8 lbl_804D8ED8[];
-    Unk802E3BD8Ent *p=(Unk802E3BD8Ent *)(lbl_804D8ED8+0x16E4);
-    Unk802E3BD8Ent *old=p;
+    u8 *p=lbl_804D8ED8+0x16E4;
+    u8 *old=p;
     u8 i;
     u32 age=0xFFFFFFFF;
-    for(i=0;i<12;i++,p++) {
-        if(!p->used) {
-            memset(p, 0, sizeof(Unk802E3BD8Ent));
-            memcpy(p->addr, arg0, 6);
-            p->used = TRUE;
+    for(i=0;i<12;i++,p+=0x1C) {
+        if(!p[0x1A]) {
+            memset(p,0,0x1C);
+            memcpy(p+0xA,arg0,6);
+            p[0x1A]=1;
             return p;
         }
-        if(p->age<age) {old=p;age=p->age;}
+        if(*(u32 *)p<age) {old=p;age=*(u32 *)p;}
     }
     if(*(void **)(lbl_804D8ED8+0x16BC))
-        (*(void (**)(void *,s32))(lbl_804D8ED8+0x16BC))(old->unk8,0);
-    memset(old, 0, sizeof(Unk802E3BD8Ent));
-    memcpy(old->addr, arg0, 6);
-    old->used = TRUE;
+        (*(void (**)(void *,s32))(lbl_804D8ED8+0x16BC))(old+8,0);
+    memset(old,0,0x1C);
+    memcpy(old+0xA,arg0,6);
+    old[0x1A]=1;
     return old;
 }
 #pragma pop
@@ -5781,24 +5781,15 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
     M2C_FIELD(base, u16 *, 0x18F6) = arg1;
     v = M2C_FIELD(base, u16 *, 0x185C);
     if (v < 7) {
-        if (v < 2) {
-        } else {
-            n++;
-        }
+        if (v >= 2) n++;
     }
     v = M2C_FIELD(base, u16 *, 0x1890);
     if (v < 7) {
-        if (v < 2) {
-        } else {
-            n++;
-        }
+        if (v >= 2) n++;
     }
     v = M2C_FIELD(base, u16 *, 0x18C4);
     if (v < 7) {
-        if (v < 2) {
-        } else {
-            n++;
-        }
+        if (v >= 2) n++;
     }
     if (n <= 1) {
         fn_802E0804(0);
@@ -11765,6 +11756,7 @@ return result;
 void fn_802F6CB0(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x58)=M2C_FIELD(arg1,BteFlowSpec *,8); }
 #pragma scheduling reset
 
+#pragma scheduling 750
 void fn_802F6CF0(void *arg0, void *arg1) {
     typedef struct { u8 service_type; u8 pad[3]; u32 token_rate; u32 peak_bandwidth; u32 latency; u32 delay_variation; u32 x; } Blk24;
     void *fn_802D5BC0(s32);
