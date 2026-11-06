@@ -14235,6 +14235,7 @@ s32 fn_80245BD0(void) {
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 s32 fn_80245C60(void) {
  HookState *state;
  s32 result;
@@ -14251,12 +14252,13 @@ s32 fn_80245C60(void) {
  running = state->running;
  slot = slots[7];
  for (i=0;i<6;i++) {
- slot = &slots[7][i]; fn=slot->fn; arg=slot->arg;
+ slot = &slots[7][0] + i; fn=slot->fn; arg=slot->arg;
  if(fn) { running[7]=1; result |= fn(arg); running[7]=0; }
  }
  counts=state->counts; counts[7]++;
  return result;
 }
+#pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 M2C_UNK fn_80245CF0(void) {
@@ -14750,7 +14752,8 @@ void fn_80247660(u32 arg0) {
     for (i = 0; i < 0x10; i++) {
         for (j = 0; j < 2; j++) {
             if (arg0 == ((Entry *)lbl_80461350)[i].handle[j]) {
-                u32 *p = (u32 *)(lbl_80461350 + i * sizeof(Entry) + j * 4);
+                Entry *e = &((Entry *)lbl_80461350)[i];
+                u32 *p = (u32 *)((u8 *)e + j * 4);
                 fn_80344220(p[2]);
                 p[2] = 0;
                 return;
@@ -27093,7 +27096,7 @@ return (s32)arg0;
 
 s32 fn_8026DFA8(s32 *arg0) {
     if (inline_8026DDDC(arg0) != 0) {
-        return inline_8026DCA4(NULL, 0xFF020103);
+        return inline_8026DCA4_global(0xFF020103);
     }
     *arg0 = 1;
     return 0;
@@ -39063,6 +39066,8 @@ void fn_8028690C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
 
+#pragma push
+#pragma peephole off
 M2C_UNK fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
@@ -39083,6 +39088,7 @@ M2C_UNK fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
+#pragma pop
 
 void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 1) {
