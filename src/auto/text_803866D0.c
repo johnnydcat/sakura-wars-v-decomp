@@ -1,5 +1,12 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { f32 x, y, z, w; } V4M;
+void fn_803A1240(f32 *, const f32 *, const f32 *);
+void fn_803A12B0(f32 *, const f32 *, f32);
+void fn_803A11D0(f32 *, const f32 *, const f32 *);
+static inline V4M V4M_Sub(const void *a, const void *b) { V4M r; fn_803A1240(&r.x, (const f32 *)a, (const f32 *)b); return r; }
+static inline V4M V4M_Scale(const void *a, f32 s) { V4M r; fn_803A12B0(&r.x, (const f32 *)a, s); return r; }
+static inline V4M V4M_Add(const void *a, const void *b) { V4M r; fn_803A11D0(&r.x, (const f32 *)a, (const f32 *)b); return r; }
 typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
@@ -6122,7 +6129,6 @@ extern f32 lbl_805759B0;
 
 
     const u8 *data=lbl_803DB500;
-    u8 *temp_r30;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -6130,10 +6136,10 @@ extern f32 lbl_805759B0;
     s32 sp8;
     u8 *mapping;
     s32 coord;
-    s32 var_r26;
-    s32 var_r27;
-    s32 var_r28;
     s32 var_r29;
+    s32 var_r28;
+    s32 var_r27;
+    s32 var_r26;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -6149,7 +6155,7 @@ extern f32 lbl_805759B0;
     u8 *temp_r23;
     u8 *temp_r25;
     u8 *temp_r28;
-
+    u8 *temp_r30;
     const u8 *temp_r3;
     const u8 *temp_r3_2;
     const u8 *temp_r3_3;
@@ -6166,8 +6172,9 @@ extern f32 lbl_805759B0;
 t80=*(const TexSetupTriple*)(lbl_803DB500+0x30);context.settings=t80;} else if ((u32)arg2==0x40) {
 t40=*(const TexSetupTriple*)(lbl_803DB500+0x3C);context.settings=t40;} else if ((u32)arg2==0x20) {
 t20=*(const TexSetupTriple*)(lbl_803DB500+0x48);context.settings=t20;} else {                                    
+            temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
             defaults=*(const TexSetupTable*)(data+0x58);
-            context.settings=defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
+            context.settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 context.settings.v[2] = 0x3C;
             }
