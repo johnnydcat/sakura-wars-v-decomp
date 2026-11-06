@@ -4006,7 +4006,9 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     actor = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C);
     if (arg3 != 0) {
         idx = fn_800F6AA4(arg0);
-        if (idx < 0 || idx > 2) {
+        if (idx < 0) {
+            idx = 0;
+        } else if (idx > 2) {
             idx = 0;
         }
         n = idx + 0x47;
@@ -5188,6 +5190,7 @@ M2C_UNK fn_800F87CC(void *arg0) {
  else fn_8038DAD0((s32)obj+0x40,i,4);
  }
 }
+#pragma global_optimizer reset
 
 void *fn_800F88F8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) {
     M2C_UNK fn_801963BC(void *);
