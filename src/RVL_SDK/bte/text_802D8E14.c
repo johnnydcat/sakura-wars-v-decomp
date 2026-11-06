@@ -14125,6 +14125,8 @@ void fn_802E7454(s32 arg0) {
  }
 }
 
+#pragma push
+#pragma scheduling 750
 void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
  extern u8 lbl_804D8ED8[];
  void *fn_802E0ED0(void *);
