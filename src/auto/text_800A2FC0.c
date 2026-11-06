@@ -12738,12 +12738,13 @@ void fn_800BCF58(void *arg0) {
 #pragma opt_common_subs off
 M2C_UNK fn_800BCF68(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x4000) {
-        M2C_FIELD(arg0, s32 *, 4) &= ~0x4000;
+        M2C_FIELD(arg0, s32 *, 4) = __rlwinm(M2C_FIELD(arg0, s32 *, 4), 0, 18, 16);
         fn_800BDB70();
     }
     if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
-        M2C_FIELD(arg0, s32 *, 4) &= ~0x2000;
-        fn_800B9C4C(M2C_FIELD(arg0, void **, 0x108));
+        void *p = M2C_FIELD(arg0, void **, 0x108);
+        M2C_FIELD(arg0, s32 *, 4) = __rlwinm(M2C_FIELD(arg0, s32 *, 4), 0, 19, 17);
+        fn_800B9C4C(p);
     }
 }
 #pragma pop
@@ -24458,23 +24459,25 @@ void *fn_800D7E14(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void *fn_800D7E74(void *arg0, s32 arg1) {
-    M2C_UNK fn_800177E8(void *, s32);
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800177E8(void *, s32);
+extern "C" void *fn_800D7E74(void *arg0, s32 arg1) {
     extern const Triple lbl_803C9750;
     extern u8 lbl_803ED438[];
     extern const f32 lbl_80572090;
+    typedef void (StateObj34::*State)();
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 0) = 0x42544C53;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803ED438;
-    M2C_FIELD(arg0, u64 *, 0x34) = M2C_FIELD(&lbl_803C9750, u64 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x3C) = lbl_803C9750.unk8;
+    ((StateObj34 *)arg0)->state = *(const State *)&lbl_803C9750;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572090;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     return arg0;
 }
+#pragma cplusplus reset
 
 M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0) {
     extern const f32 lbl_80572090;
