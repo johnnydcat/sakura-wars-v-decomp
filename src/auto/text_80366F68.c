@@ -371,6 +371,9 @@ typedef struct RpshObj {
     s32 unk74;
     s32 unk78;
 } RpshObj;
+static inline void ResetRpshValues(RpshObj *obj, f32 zero) {
+obj->unk68=zero; obj->unk5C=zero; obj->unk60=zero; obj->unk64=zero;
+}
 extern const f32 lbl_80575898;
 
 extern u8 lbl_804392E0[];
@@ -1600,11 +1603,11 @@ void fn_8036989C(void) {
 typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
-extern const f32 lbl_803D8D38[3][4]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-const f32 (*colors)[4]=lbl_803D8D38;
+extern const Colors698A0 lbl_803D8D38; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
+const Colors698A0 *colors=&lbl_803D8D38;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,colors[0]);fn_80369B04((s32)arg0,(s32)colors[1]);fn_80369B1C((s32)arg0,(s32)colors[2]);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,colors->a);fn_80369B04((s32)arg0,(s32)colors->b);fn_80369B1C((s32)arg0,(s32)colors->c);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma global_optimizer reset
 void fn_80369938(void *arg0, const f32 *arg1, const f32 *arg2) {
@@ -3768,7 +3771,7 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     s32 fn_80372F34(s32);
     extern f32 lbl_80575708;
     f32 *buf;
-    f32 *src;
+    f32 w;
 
     buf = (f32 *) fn_80372F34(0x20);
     if (buf == NULL) {
@@ -3777,12 +3780,11 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     buf[0] = M2C_FIELD(arg0, f32 *, 0);
     buf[1] = M2C_FIELD(arg0, f32 *, 4);
     buf[2] = M2C_FIELD(arg0, f32 *, 8);
-    buf[3] = lbl_80575708;
-    src = (f32 *) arg1;
-    buf[4] = src[0];
-    buf[5] = src[1];
-    buf[6] = src[2];
-    buf[7] = buf[3];
+    buf[3] = w = lbl_80575708;
+    buf[4] = M2C_FIELD(arg1, f32 *, 0);
+    buf[5] = M2C_FIELD(arg1, f32 *, 4);
+    buf[6] = M2C_FIELD(arg1, f32 *, 8);
+    buf[7] = w;
     return fn_80362440(buf, 2, arg2);
 }
 
@@ -6416,9 +6418,14 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (t * farg0) + x;
-    out[1] = (sp8[1] * farg0) + y;
-    out[2] = (sp8[2] * farg0) + z;
+    x = (t * farg0) + x;
+    out[0] = x;
+    t = sp8[1];
+    y = (t * farg0) + y;
+    out[1] = y;
+    t = sp8[2];
+    z = (t * farg0) + z;
+    out[2] = z;
 }
 
 #pragma use_lmw_stmw on
@@ -11841,13 +11848,17 @@ u32 fn_8037CEBC(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     s32 fn_8037D184(void *, s32);
     M2C_UNK fn_8037EEDC(void *, s32, s32);
     s32 fn_80379B6C(void);
-    u8 *dst = arg0;
+    u8 *dst;
     s32 count;
-    u8 mask = arg3;
-    u32 fill = arg2;
-    u32 key = arg1;
+    u8 mask;
+    u32 fill;
+    u32 key;
 
+    dst = arg0;
     count = fn_8037D184(dst, 0);
+    mask = arg3;
+    fill = arg2;
+    key = arg1;
     if (mask == 0) {
         fn_8037EEDC(dst, fill, count);
     } else {
