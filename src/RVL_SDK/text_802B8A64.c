@@ -930,7 +930,7 @@ s32 fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 s32 fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     M2C_UNK DCFlushRange(s32, s32);
-    s32 fn_802B9BA0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+    s32 fn_802B9BA0(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
     DCFlushRange(arg6, arg5);
     return fn_802B9BA0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, 1);
@@ -5941,17 +5941,13 @@ u8 fn_802CF140(void) {
     void fn_803587B0(s32);
     u32 empty[4]={0,0,0,0};
     u32 stored;
-    u8 *base;
     u8 *str=lbl_80419158;
     u8 *path=str+0x428;
     char *game=lbl_8056F678;
     s32 status=2;
     s32 result,state;
-    u32 sum,checksum,i;
-    u16 inv;
-    u16 *p;
+    u32 checksum;
     u8 *config,*header;
-    base=lbl_804AA480;
     if(*(u8*)&lbl_805703C4)return 2;
     if(!lbl_805703B8 || (lbl_805703B8&31))OSPanic(lbl_8056F680,0xA90,(char*)str+0x610);
     switch(lbl_805703C0) {
