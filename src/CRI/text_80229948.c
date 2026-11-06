@@ -17580,6 +17580,12 @@ s32 fn_8024FE80(void *arg0, void *arg1, s32 *arg2) {
 #pragma global_optimizer off
 #pragma push
 #pragma sdata_threshold 0
+static inline s32 HasAudio80250168(void *cfg) {
+    s32 type = M2C_FIELD(cfg, s32 *, 0);
+    if ((u32)(type - 6) <= 2 || (u32)(type - 2) <= 1 || type == 10) return 0;
+    return 1;
+}
+
 void fn_8024FFE8(s32 arg0, s32 arg1, CriConfig80 *arg2, void *arg3) {
 extern const char lbl_803CF5AC[];
 if(arg0==1) goto case1;
