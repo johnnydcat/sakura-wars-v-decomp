@@ -3007,13 +3007,13 @@ s32 fn_8038FAD8(void *arg0, s32 arg1, void *arg2) {
 }
 #pragma pop
 
-void fn_8038FB08(s32 arg0, const void *arg1) {
-    s32 fn_8038FD28();
+void fn_8038FB08(s32 arg0, const void *arg1, f32 farg0) {
+    s32 fn_8038FD28(s32, void *, void *, s32 *, f32);
     extern s32 lbl_80570B48;
     u8 sp10[0x110];
     s32 sp8[2];
 
-    if (fn_8038FD28(sp10, M2C_FIELD(arg1, s32 *, 0x30), M2C_FIELD(arg1, s32 *, 0x34), sp8) != 0) {
+    if (fn_8038FD28((s32)sp10, M2C_FIELD(arg1, void **, 0x30), M2C_FIELD(arg1, void **, 0x34), sp8, farg0) != 0) {
         lbl_80570B48 = 1;
         fn_8038FA48(arg0, (s32) sp10);
         lbl_80570B48 = 0;
@@ -3021,12 +3021,12 @@ void fn_8038FB08(s32 arg0, const void *arg1) {
 }
 
 void fn_8038FB6C(void *arg0, void *arg1, const void *arg2, f32 farg0, f32 farg1) {
-    s32 fn_8038FD28();
+    s32 fn_8038FD28(s32, void *, void *, s32 *, f32);
     extern s32 lbl_80570B48;
     u8 sp10[0x110];
     s32 sp8[2];
 
-    if (fn_8038FD28(sp10, M2C_FIELD(arg2, s32 *, 0x30), M2C_FIELD(arg2, s32 *, 0x34), sp8, farg1) != 0) {
+    if (fn_8038FD28((s32)sp10, M2C_FIELD(arg2, void **, 0x30), M2C_FIELD(arg2, void **, 0x34), sp8, farg1) != 0) {
         lbl_80570B48 = 1;
         fn_8038FA74(arg0, (s32) sp10, arg1, farg0);
         lbl_80570B48 = 0;
@@ -3034,20 +3034,20 @@ void fn_8038FB6C(void *arg0, void *arg1, const void *arg2, f32 farg0, f32 farg1)
 }
 
 void fn_8038FBF0(void *arg0, void *arg1, void *arg2, const void *arg3, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
-    s32 fn_8038FD28();
+    s32 fn_8038FD28(s32, void *, void *, s32 *, f32);
     extern s32 lbl_80570B48;
     u8 sp10[0x110];
     s32 sp8[2];
 
-    if (fn_8038FD28(sp10, M2C_FIELD(arg3, s32 *, 0x30), M2C_FIELD(arg3, s32 *, 0x34), sp8, farg3) != 0) {
+    if (fn_8038FD28((s32)sp10, M2C_FIELD(arg3, void **, 0x30), M2C_FIELD(arg3, void **, 0x34), sp8, farg3) != 0) {
         lbl_80570B48 = 1;
         fn_8038FAA4(arg0, (s32) sp10, arg1, arg2, farg0, farg1, farg2);
         lbl_80570B48 = 0;
     }
 }
 
-s32 fn_8038FCA4(void *arg0, void *arg1, const void *arg2) {
-    s32 fn_8038FD28();
+s32 fn_8038FCA4(void *arg0, void *arg1, const void *arg2, f32 farg0) {
+    s32 fn_8038FD28(s32, void *, void *, s32 *, f32);
     s32 fn_8038FAD8(void *, s32, void *);
     extern s32 lbl_80570B48;
     u8 sp10[0x110];
@@ -3055,7 +3055,7 @@ s32 fn_8038FCA4(void *arg0, void *arg1, const void *arg2) {
     s32 ret;
 
     ret = 0;
-    if (fn_8038FD28(sp10, M2C_FIELD(arg2, s32 *, 0x30), M2C_FIELD(arg2, s32 *, 0x34), sp8) != 0) {
+    if (fn_8038FD28((s32)sp10, M2C_FIELD(arg2, void **, 0x30), M2C_FIELD(arg2, void **, 0x34), sp8, farg0) != 0) {
         lbl_80570B48 = 1;
         ret = fn_8038FAD8(arg0, (s32) sp10, arg1);
         lbl_80570B48 = 0;
@@ -3064,9 +3064,7 @@ s32 fn_8038FCA4(void *arg0, void *arg1, const void *arg2) {
 }
 
 #pragma dont_inline on
-s32 fn_8038FD28(arg0,arg1,arg2,arg3,farg0)
-s32 arg0; void *arg1; void *arg2; s32 *arg3; f32 farg0;
-{
+s32 fn_8038FD28(s32 arg0, void *arg1, void *arg2, s32 *arg3, f32 farg0) {
 extern f32 lbl_80575960,lbl_80575964,lbl_80575968,lbl_8057596C;
 s32 fn_8039006C(s32*,s32);
 f32 weights[2]={1.0f,0.0f}; u8 *curves[2]; s32 missing[2]; s32 indices[2];
