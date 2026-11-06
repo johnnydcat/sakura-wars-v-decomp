@@ -23202,7 +23202,7 @@ extern s32 lbl_805709A0;
 u32 saved[4];
 f32 values[4];
 u32 old;
-s32 i;
+s32 i, j;
 void *p=M2C_FIELD(arg0,void **,0x3e0);
 void *state;
 f32 value;
@@ -23217,15 +23217,15 @@ while(p) {
 fn_801B33BC(p,values[M2C_FIELD(p,s32 *,0x10c)]);
 p=M2C_FIELD(p,void **,0xf4);
 }
-for(i=0;i<4;i++) {
-fn_8000FB90(i);
+for(j=0;j<4;j++) {
+fn_8000FB90(j);
 p=(void*)lbl_805709A0;
-if(saved[i]!=M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)) {
+if(saved[j]!=M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)) {
 fn_80362BB0(p);
-M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)=(u64)saved[i]&0xFFFF;
+M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)=(u64)saved[j]&0xFFFF;
 }
 p=(void*)lbl_805709A0;
-value=values[i];
+value=values[j];
 if(value!=M2C_FIELD(M2C_FIELD(p,void **,0x120),f32 *,0x3c)) {
 fn_80362BB0(p);
 M2C_FIELD(M2C_FIELD(p,void **,0x120),f32 *,0x3c)=value;
