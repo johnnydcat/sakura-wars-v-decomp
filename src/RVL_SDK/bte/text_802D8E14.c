@@ -3118,6 +3118,20 @@ u32 fn_802EEC38(u32 arg0) {
  p[0xC]=1;
  return fn_802F0FBC(arg0);
 }
+
+s32 fn_802EF1FC(u32 arg0) {
+ s32 fn_802F185C(u16);
+ extern u8 lbl_804DBB98[],lbl_8041D24C[];
+ u8 *p=lbl_804DBB98+arg0*0x34;
+ if(lbl_804DBB98[0x401]>=4U)fn_802D8780((void *)0x1E0003,lbl_8041D24C);
+ if(M2C_FIELD(p,u16 *,0x14)||M2C_FIELD(p,u16 *,0x16)) {
+ p[0x10]=5;
+ if(M2C_FIELD(p,u16 *,0x16))fn_802F185C(M2C_FIELD(p,u16 *,0x16));
+ if(M2C_FIELD(p,u16 *,0x14))fn_802F185C(M2C_FIELD(p,u16 *,0x14));
+ } else p[0x10]=0;
+ return 0;
+}
+
 #pragma pop
 
 void fn_802F10B8(void) {
@@ -3542,7 +3556,6 @@ void fn_802F7D70(void) {
     extern u8 lbl_8041EE00[];
     u8 *p;
     u32 evt;
-    u8 flags;
     void (*cb)(u32, u8);
 
     p = fn_802F88B0();
@@ -3551,15 +3564,13 @@ void fn_802F7D70(void) {
         fn_802D8780((void *) 0x90003, lbl_8041EE00);
     }
     if (p != NULL) {
-        flags = p[0x64];
-        if (!(flags & 2)) {
-            flags |= 2;
-            p[0x64] = flags;
-            if (flags & 4) {
+        if (!(p[0x64] & 2)) {
+            p[0x64] |= 2;
+            if (p[0x64] & 4) {
                 evt = *(u32 *) (p + 0x88) & 0x200;
             }
         }
-        if (flags & 4) {
+        if (p[0x64] & 4) {
             evt |= fn_802F83CC(p);
         }
         if (evt != 0) {
@@ -4025,10 +4036,10 @@ void fn_802FB9D4(void *arg0, s32 arg1, s32 arg2) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
 M2C_UNK fn_802FD638(void*,s32);
-s32 flag; void *buffer; u8 *p;
-flag=1;
-if(M2C_FIELD(arg0,u8*,0x6D)) flag=0;
-flag=(flag<<1)&0xFE;
+u8 *p; void *buffer; u8 flag; s32 enabled;
+enabled=1;
+if(M2C_FIELD(arg0,u8*,0x6D)) enabled=0;
+flag=(enabled<<1)&0xFE;
 buffer=fn_802D5BC0(2);
 if(buffer) {
 M2C_FIELD(buffer,u16*,4)=9;
@@ -4189,7 +4200,7 @@ void fn_802FD2C4(void *arg0) {
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16*);
  u16 i;
  for(i=0;i<0x3D;i++) {
- if(M2C_FIELD(arg0,u8*,0x24+i)) { M2C_FIELD(arg0,u8*,0x74)=0; return; }
+ if(((u8*)arg0+i)[0x24]) { M2C_FIELD(arg0,u8*,0x74)=0; return; }
  }
  if(M2C_FIELD(arg0,u8*,0x74)) {
  M2C_FIELD(arg0,u8*,0x74)=0;
