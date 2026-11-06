@@ -11679,7 +11679,7 @@ M2C_FIELD(lbl_804D8ED8,void (**)(void *),0x62C)=0;
 }
 }
 
-#pragma global_optimizer off
+#pragma dont_inline off
 s32 fn_802DF548(void *arg0,u16 *arg1) {
 void *fn_802E2214(void); s32 fn_802ECA8C(s32,u16); s32 fn_8021864C(void*,void*,s32);
 extern u8 lbl_8041B670[];
@@ -11691,9 +11691,7 @@ if((*arg1&2)&&!(features[0]&0x40)){*arg1&=~2;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D
 if((*arg1&4)&&!(features[0]&0x80)){*arg1&=~4;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D87A0((void*)0xd0002,msg+0x130,*arg1);}
 if((*arg1&8)&&!(features[1]&1)){*arg1&=~8;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D87A0((void*)0xd0002,msg+0x170,*arg1);}
 }
-for(i=0,p=lbl_804D8ED8+0x34;i<4;i++,p+=0x11c) if(p[0x119]&&fn_8021864C(p+8,arg0,6)==0)goto found;
-p=0;
-found:
+p=BtmFindConnection802DFC58(arg0);
 if(p) return (u8)fn_802ECA8C(M2C_FIELD(p,u16*,0),*arg1)?1:3;
 return 7;
 }
