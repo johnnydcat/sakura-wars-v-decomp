@@ -1,5 +1,8 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_8056CF70[1536];
+extern const f32 lbl_80575870;
+void fn_8038B6A8(void *, void *, void *);
 static inline void ClearTextureSlots(void **p, s32 n) { while(n>0){ *p++=0; --n; } }
 extern s32 lbl_803DA1E8[];
 typedef struct MountNode8037 { char *name; s32 type, mode; char *path; struct MountNode8037 *next; } MountNode8037;
