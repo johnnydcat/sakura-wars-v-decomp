@@ -32947,7 +32947,7 @@ void fn_8012E114(void *arg0) {
 
     fn_803ABC68(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x548) != 0) {
-        fn_8012E650(arg0);
+        fn_8012E650_new(arg0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x544) == 0) {
         if (lbl_8056FF88 != 0) {
