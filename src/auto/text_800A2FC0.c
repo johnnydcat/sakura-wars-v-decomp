@@ -6,6 +6,7 @@ void *fn_800D88EC(void);
 #pragma cplusplus on
 struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
 struct VAtC { u8 pad[0xC]; virtual void v01(s32); };
+struct VAt4 { u8 pad[4]; virtual void v00(s32); };
 struct VAt10b { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v13(); };
 #pragma cplusplus reset
 typedef struct TextPropertiesBC29C { u32 unk0,flags; u8 pad8[0x1C]; f32 bounds[4]; f32 scale,unk38,unk3C; u32 color,shadowColor; u8 unk48,unk49,pad4A[10]; f32 value; } TextPropertiesBC29C;
@@ -18754,11 +18755,11 @@ case 4: fn_8001B480(M2C_FIELD(arg0,s32 *,0x68),4,1,13); break;
 #pragma cplusplus on
 extern "C" void fn_800D0DDC(void *arg0, s32 arg1, s32 arg2) {
     void *node = M2C_FIELD(arg0, void **, 0x50);
-    s32 kind;
-    s32 n;
-    s32 value;
-    s32 id;
     void *e;
+    s32 id;
+    s32 value;
+    s32 n;
+    s32 kind;
 
     if (M2C_FIELD(node, s32 *, 0x34) <= 0) {
         e = NULL;
@@ -18880,10 +18881,10 @@ extern "C" void fn_800D0DDC(void *arg0, s32 arg1, s32 arg2) {
         }
         break;
     case 7:
-    case 8:
-        id = arg1 + 0x22;
+    case 8: {
+        s32 id2 = arg1 + 0x22;
         if (arg2 == 0) {
-            M2C_FIELD(arg0, VEntry **, 0x68)->v03(id, 1);
+            M2C_FIELD(arg0, VEntry **, 0x68)->v03(id2, 1);
         }
         switch (arg2) {
         case 0: value = 0; break;
@@ -18891,8 +18892,9 @@ extern "C" void fn_800D0DDC(void *arg0, s32 arg1, s32 arg2) {
         case 2: value = 4; break;
         case 4: value = 5; break;
         }
-        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), id, 1, value);
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), id2, 1, value);
         break;
+    }
     }
 }
 #pragma cplusplus reset
