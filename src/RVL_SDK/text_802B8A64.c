@@ -83,8 +83,8 @@ extern s32 lbl_805703B0;
 static inline u8 *WudGetDev802C(u32 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 level = OSDisableInterrupts();
     u8 *dev;
+    s32 level = OSDisableInterrupts();
     if (i <= 9) dev = lbl_804AA480 + i * 0x60 + 0xE4;
     else dev = lbl_804AA480 + (i - 10) * 0x60 + 0x4A4;
     OSRestoreInterrupts(level);
@@ -2595,7 +2595,7 @@ void fn_802C7420(s32 chan, s32 result) {
     extern u8 lbl_80570390[4];
     extern u8 lbl_80417940[];
     u8 *p = lbl_804A6CD0[chan];
-    u8 status;
+    s32 status;
     void (*cb)(s32);
 
     if (result == 0) {
@@ -2923,7 +2923,7 @@ s32 fn_802CCB00(void) {
  return 29;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 s32 fn_802CCC60(void) {
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
@@ -4328,8 +4328,10 @@ s32 fn_802D4630(void *arg0) {
 
 s32 fn_802D4BC0(void *arg0) {
  extern s32 lbl_8056F698;
- u8 *p,*a,*b,*src,*dst;
- u32 j,i;
+ u8 *src,*dst;
+ u32 j;
+ u8 *p,*a,*b;
+ u32 i;
  void *value;
  p=arg0; a=arg0; b=arg0;
  for(i=0;i<3;i++,p+=4,a+=12,b+=8) {
