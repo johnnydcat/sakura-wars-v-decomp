@@ -2770,6 +2770,9 @@ static inline void MslNegateScanUnsigned(scan_format *spec, u64 *number, s32 *va
 if (spec->argument_options == 7) *number = -*number;
 if (spec->argument_options != 7) *value = -*value;
 }
+#pragma push
+#pragma auto_inline off
+#pragma opt_pointer_aliasing off
 s32 fn_8021B564(void *reader,void *context,const char *formatArg,va_list args,s32 secure) {
 void *__va_arg(va_list,s32);
 char *fn_8021AED0(char*,scan_format*);
@@ -2850,7 +2853,7 @@ else value=fn_8021DAA8(base,spec.field_width,reader,context,&scanned,&negative,&
 if(!scanned){if(!secure)goto done;unsigned64=0;failed=1;value=0;}
 else{
 chars+=scanned;
-if(negative){if(spec.argument_options==7)unsigned64=-(s64)unsigned64;if(spec.argument_options!=7)value=-value;}
+if(negative){if(spec.argument_options==7)unsigned64=-unsigned64;if(spec.argument_options!=7)value=-value;}
 }}
 if(destination){
 switch(spec.argument_options){
@@ -3269,6 +3272,17 @@ u8 *fn_8021C6BC(u8 *str, u8 *pat) {
         }
     }
     return NULL;
+}
+
+f64 fn_8021C728(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
+    s32 (*reader)(s32, s32, s32) = arg1;
+    s32 c;
+    *arg4 = 0;
+    c = reader((s32)arg2, 0, 0);
+    (void)arg0;
+    (void)arg3;
+    (void)c;
+    return 0.0;
 }
 
 void fn_8021DA4C(s32 str) {
@@ -5099,6 +5113,9 @@ hz=lbl_80574E18*z-qx;
 a=lbl_80574DE0-qx;
 return a-(hz-(z*r-x*y));
 }
+
+long fn_802222B8(double *x, double *y, long e0, long nx, long prec, const long *ipio2) { return 0; }
+
 #pragma fp_contract reset
 
 #pragma push
@@ -5538,22 +5555,14 @@ f64 fn_802247DC(f64 x) {
 
 s32 fn_802247E0(s8 *arg0, s8 *arg1) {
     u8 *table = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
-
     for (;;) {
-        s32 b;
-        s32 a;
-
-        a = (s8) ctypeLower2(*arg0++, table);
-        b = (s8) ctypeLower2(*arg1++, table);
-        if (a < b) {
-            return -1;
-        }
-        if (a > b) {
-            return 1;
-        }
-        if (a == 0) {
-            return 0;
-        }
+        s8 a;
+        s8 b;
+        a = ctypeLower2(*arg0++, table);
+        b = ctypeLower2(*arg1++, table);
+        if (a < b) return -1;
+        if (a > b) return 1;
+        if (a == 0) return 0;
     }
 }
 static const char doubleHexStrings[37]="-INF\0-inf\0INF\0inf\0-NAN\0-nan\0NAN\0nan\0";
