@@ -19378,24 +19378,6 @@ s32 fn_80251D18(void) {
     return M2C_FIELD(lbl_8046E740, s32 *, 0x3C);
 }
 
-static inline s32 fn_80251D28_inner(u8 *p) {
-    s32 *entry;
-    s32 i, count;
-
-    entry = (s32 *) (p + 0x70);
-    count = 0;
-    i = 0;
-    do {
-        if (*entry == 1) {
-            fn_80251514(entry);
-            count++;
-        }
-        i++;
-        entry = (s32 *) ((u8 *) entry + 0x690);
-    } while (i < 8);
-    return count;
-}
-
 #pragma opt_common_subs off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
