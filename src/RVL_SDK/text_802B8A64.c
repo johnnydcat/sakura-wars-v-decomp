@@ -485,12 +485,12 @@ s32 fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  return fn_802B9320(arg0,arg1,arg2,arg3,arg4,arg5,1);
 }
 
-void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
+s32 fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     M2C_UNK DCFlushRange(s32, s32);
-    M2C_UNK fn_802B9BA0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+    s32 fn_802B9BA0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
     DCFlushRange(arg6, arg5);
-    fn_802B9BA0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, 1);
+    return fn_802B9BA0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, 1);
 }
 
 #pragma global_optimizer off
