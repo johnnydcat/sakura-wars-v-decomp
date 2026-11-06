@@ -348,6 +348,14 @@ static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback
     cmd.callback = callback;
     WudPush802C(p, cmd);
 }
+static inline void WudCmd1A802C(u8 *p, u8 data, void (*callback)(s32, s32)) {
+    WudCommand7200 cmd;
+    cmd.length = 1;
+    cmd.data[0] = data;
+    cmd.command = 0x1A;
+    cmd.callback = callback;
+    WudPush802C(p, cmd);
+}
 static inline void WudFinalCmd802C(u8 *p, void (*callback)(s32, s32)) {
     WudCommand7200 cmd;
     cmd.data[0] = 0;
