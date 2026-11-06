@@ -29764,7 +29764,6 @@ s32 fn_8028ADD4(void *arg0, u32 arg1) {
     }
     return 0;
 }
-#pragma pop
 
 M2C_UNK fn_8028AE48(s32 arg0) {
     M2C_UNK fn_8028BA38(s32, M2C_UNK, M2C_UNK);
