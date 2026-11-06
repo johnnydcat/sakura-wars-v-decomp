@@ -1065,7 +1065,8 @@ s32 fn_802E2E30(s32 arg0) {
     }
     return 0;
 }
-#pragma pop
+#pragma push
+#pragma dont_inline on
 s32 fn_802E2EE0(s32 arg0) {
     extern u8 lbl_804D8ED8[];
     void *fn_802D5BC0(s32);
@@ -1094,9 +1095,7 @@ s32 fn_802E2EE0(s32 arg0) {
     }
     return 0;
 }
-
-#pragma push
-#pragma dont_inline on
+#pragma pop
 s32 fn_802E2F90(s32 arg0) {
     extern u8 lbl_804D8ED8[];
     void *fn_802D5BC0(s32);
