@@ -218,7 +218,12 @@ static inline f32 Tween_StepF(Tween8015 *tw) {
         tw->active = 0;
         return tw->to.f;
     }
-    return tw->t * (tw->to.f - tw->from.f) + tw->from.f;
+    {
+        f32 b = tw->to.f;
+        f32 a = tw->from.f;
+        f32 t = tw->t;
+        return t * (b - a) + a;
+    }
 }
 
 static inline u32 Tween_StepColor(Tween8015 *tw) {
