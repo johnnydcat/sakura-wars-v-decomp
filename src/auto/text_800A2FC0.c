@@ -2,6 +2,10 @@
 #include "common.h"
 #pragma push
 #pragma dont_inline off
+static inline void ResetAsyncB24E8(void) { extern s32 lbl_8056FE64,lbl_8056FE6C; lbl_8056FE64=-128;lbl_8056FE6C=0; }
+#pragma pop
+#pragma push
+#pragma dont_inline off
 #pragma always_inline on
 static inline u32 MenuFlags63AC(void *p) { return M2C_FIELD(p,u32*,4); }
 static inline void MenuSetFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)|=mask; }
