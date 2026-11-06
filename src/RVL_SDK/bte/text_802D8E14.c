@@ -2317,6 +2317,28 @@ s32 fn_802EBCB4(u8 *a) {
  fn_802E96E8(p);return 1;
 }
 
+s32 fn_802EC068(u8 a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=5;p->offset=0;p->data[0]=0x11;p->data[1]=4;p->data[2]=2;p->data[3]=a;p->data[4]=(u32)a>>8;fn_802E96E8(p);return 1;}
+
+u8 fn_802EC248(void *arg0) {
+ void *fn_802D5BC0(s32);
+ void fn_802E96E8(void*);
+ void *p=fn_802D5BC0(2);
+ if(!p)return 0;
+ M2C_FIELD(p,u16*,2)=9;
+ M2C_FIELD(p,u16*,4)=0;
+ M2C_FIELD(p,u8*,8)=26;
+ M2C_FIELD(p,u8*,9)=4;
+ M2C_FIELD(p,u8*,10)=6;
+ M2C_FIELD(p,u8*,11)=M2C_FIELD(arg0,u8*,5);
+ M2C_FIELD(p,u8*,12)=M2C_FIELD(arg0,u8*,4);
+ M2C_FIELD(p,u8*,13)=M2C_FIELD(arg0,u8*,3);
+ M2C_FIELD(p,u8*,14)=M2C_FIELD(arg0,u8*,2);
+ M2C_FIELD(p,u8*,15)=M2C_FIELD(arg0,u8*,1);
+ M2C_FIELD(p,u8*,16)=M2C_FIELD(arg0,u8*,0);
+ fn_802E96E8(p);
+ return 1;
+}
+
 u8 fn_802EC2E8(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
@@ -2634,6 +2656,9 @@ s32 fn_802ED4D8(s16 arg0,u16 arg1) {
  fn_802E96E8(p);return 1;
 }
 
+#pragma push
+#pragma scheduling 750
+#pragma optimization_level 4
 void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
  void fn_802E96E8(void *);
  u16 len=((u8)arg1*4-arg1)+4;
@@ -2645,6 +2670,7 @@ void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
  for(i=arg1;i!=0;i--) {dst[0]=arg2[2];dst[1]=arg2[1];dst[2]=arg2[0];arg2+=3;dst+=3;}
  fn_802E96E8(arg0);
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling 750
