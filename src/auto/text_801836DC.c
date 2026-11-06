@@ -4202,7 +4202,8 @@ extern "C" void fn_8018EE18(void *arg0) {
 #pragma cplusplus reset
 
 void fn_801C3994(void *arg0, f32 farg0, f32 farg1);
-M2C_UNK fn_801C355C();
+typedef s32 VisibilityUpdateReturn;
+VisibilityUpdateReturn fn_801C355C();
 M2C_UNK fn_801C8F18(void *);
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 s32 fn_801CC084(s32);
