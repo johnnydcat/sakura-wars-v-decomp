@@ -726,7 +726,7 @@ void fn_802D9B34(void *arg0) {
  s32 fn_802E61E4(s32); void fn_802DA954(s32,s32,s32); void fn_802DAA20(u8*);
  void fn_802DA5B0(s32); s16 *fn_802D5A20(s32);
  void fn_802E347C(void*,s32);
- u8 *p;
+ BteCommandHeader *p;
  s32 value;
  value=M2C_FIELD(arg0,s32*,0x14); M2C_FIELD(lbl_804D8AF8,s32*,0)=value;
  value=M2C_FIELD(arg0,s32*,0x10); M2C_FIELD(lbl_804D8AF8,s32*,8)=value; M2C_FIELD(lbl_804D8AF8,s32*,12)=value;
@@ -737,8 +737,8 @@ void fn_802D9B34(void *arg0) {
  if(M2C_FIELD(lbl_804D8ED8,u16*,0x64c)<30000)fn_802D92DC((s32)(lbl_804D8AF8+0x58),0x205,M2C_FIELD(lbl_804D8ED8,u16*,0x64c)+100);
  if(((u8 (*)(void*,s32))fn_802E347C)(lbl_804D8AF8+0x1a,(s32)fn_802DAA20)!=1) {
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
- p=(u8*)fn_802D5A20(0x110);
- if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);value=0;p[14]=value;fn_802D92C0((M2C_FIELD(p,u16*,0)=0x204,(s32)p));}
+ p=(BteCommandHeader*)fn_802D5A20(0x110);
+ if(p){fn_802D8E14(p->data,lbl_804D8AF8+0x1a);p->data[6]=0;fn_802D92C0((p->event=0x204,(s32)p));}
  }
 }
 #pragma pop
@@ -5976,6 +5976,28 @@ M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
  case 4: fn_802FA854(); return;
  case 5: fn_802FAA40(); return;
  }
+}
+
+#pragma global_optimizer on
+void fn_802FAA40(void *arg0,u32 arg1,void *arg2) {
+extern u8 lbl_804DC788[], lbl_8041F494[], lbl_8041F718[];
+void fn_802FD418(void *);
+void fn_802FB9D4(void *,s32,s32);
+M2C_UNK fn_802D5CB0(s32);
+switch(arg1) {
+case 9: case 11:
+if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,lbl_8041F494,M2C_FIELD(arg0,u8*,0x68),arg1);
+break;
+case 13: fn_802FD418(arg0);break;
+case 14: fn_802D5CB0((s32)arg2);break;
+case 1: M2C_FIELD(M2C_FIELD(arg0,void **,0x6c),u8*,0x74)=1;
+case 2: fn_802FD418(arg0);break;
+case 0: fn_802FB9D4(M2C_FIELD(arg0,void **,0x6c),M2C_FIELD(arg0,u8*,0xd),1);break;
+case 3: fn_802FB9D4(M2C_FIELD(arg0,void **,0x6c),M2C_FIELD(arg0,u8*,0xd),1);break;
+case 4: fn_802D5CB0((s32)arg2);fn_802FB9D4(M2C_FIELD(arg0,void **,0x6c),M2C_FIELD(arg0,u8*,0xd),0);break;
+case 5: fn_802FD418(arg0);break;
+default: if(lbl_804DC788[0x414]>=2U)fn_802D87A0((void*)0x90001,lbl_8041F718,arg1);break;
+}
 }
 
 void fn_802FAB5C(void *arg0,s32 arg1,u8 *arg2) {
