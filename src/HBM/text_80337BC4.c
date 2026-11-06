@@ -530,7 +530,8 @@ extern T lbl_80425598;
 static inline u16 HbmDbToVolume(s32 db) {
     if (db <= -904) return 0;
     if (db >= 60) return 0xFF64;
-    return lbl_80425598.dbTable[db + 904];
+    db += 904;
+    return lbl_80425598.dbTable[db];
 }
 void fn_80337BD0(void *arg0) {
     extern s32 lbl_804E7498[];
@@ -624,14 +625,14 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern s8 lbl_804E7428[16];
-    ControllerInitState *state = (ControllerInitState *)lbl_804E7428;
-    u8 *e;
-    u32 flags;
     s32 level;
-    s32 db;
+    u32 flags;
+    u8 *e;
+    ControllerInitState *state;
 
-#define DB2VOL(x) (db = (x), db <= -904 ? 0 : (db >= 60 ? 0xFF64 : lbl_80425598.dbTable[db + 904]))
+#define DB2VOL(x) HbmDbToVolume(x)
 
+    state = (ControllerInitState *)lbl_804E7428;
     e = state->entries + state->voices[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
     *(void **)e = arg0;
     M2C_FIELD(e, s32 *, 0x4) = 0;
@@ -642,7 +643,7 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80337BD0(e);
     M2C_FIELD(e, u16 *, 0x30) = DB2VOL(arg1);
     flags = 0;
-    switch (state->mode) {
+    switch ((u32)state->mode) {
     case 0:
         M2C_FIELD(e, u16 *, 0x34) = DB2VOL(M2C_FIELD(e, s32 *, 0x14) + M2C_FIELD(e, s32 *, 0x20));
         M2C_FIELD(e, u16 *, 0x38) = DB2VOL(M2C_FIELD(e, s32 *, 0x14) + M2C_FIELD(e, s32 *, 0x20));
