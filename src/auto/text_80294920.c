@@ -428,15 +428,14 @@ s32 fn_80294A30(void *arg0) {
  OSRestoreInterrupts(enabled); return 0;
 }
 #pragma pop
-void fn_80294B70(void *arg0, s32 arg1, u32 arg2) {
+void fn_80294B70(void *arg0, u32 arg1, u32 arg2) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
+    s32 level = OSDisableInterrupts();
     s32 inner;
     s32 format;
-    s32 level;
     u32 value;
     void *obj;
-    level=OSDisableInterrupts();
     if (!M2C_FIELD(arg0,void **,0)) { OSRestoreInterrupts(level); return; }
     format=M2C_FIELD(arg0,s32 *,0x14);
     if(arg1) arg1+=0x80000000;
@@ -444,7 +443,7 @@ void fn_80294B70(void *arg0, s32 arg1, u32 arg2) {
     switch(format) {
     case 3: value=arg1*2 + arg2%14 + (arg2/14)*16 + 2; break;
     case 2: value=arg1+arg2; break;
-    case 1: value=((u32)arg1>>1)+arg2; break;
+    case 1: value=(arg1>>1)+arg2; break;
     }
     inner=OSDisableInterrupts();
     obj=M2C_FIELD(arg0,void **,0);
@@ -459,38 +458,25 @@ void fn_80294B70(void *arg0, s32 arg1, u32 arg2) {
     OSRestoreInterrupts(level);
 }
 
-void fn_80294C90(void *arg0, u32 arg1, u32 arg2) {
-    s32 OSDisableInterrupts();
-    M2C_UNK OSRestoreInterrupts(s32);
-    s32 level;
+#pragma cplusplus on
+extern "C" void fn_80294C90(void *arg0, u32 arg1, u32 arg2) {
+    ScopedInterruptLock level;
     s32 mode;
     u32 value;
-
-    level = OSDisableInterrupts();
     if (M2C_FIELD(arg0, void **, 0) == NULL) {
-        OSRestoreInterrupts(level);
         return;
     }
     mode = M2C_FIELD(arg0, s32 *, 0x14);
-    if (arg1 != 0) {
-        arg1 += 0x80000000;
-    }
+    if (arg1 != 0) arg1 += 0x80000000;
     value = 0;
     switch (mode) {
-    case 3:
-        value = (arg2 - 1) % 14 + arg1 * 2 + ((arg2 - 1) / 14) * 16 + 2;
-        break;
-    case 2:
-        value = arg1 + arg2 - 1;
-        break;
-    case 1:
-        value = arg2 + (arg1 >> 1) - 1;
-        break;
+    case 3: value = (arg2 - 1) % 14 + arg1 * 2 + ((arg2 - 1) / 14) * 16 + 2; break;
+    case 2: value = arg1 + arg2 - 1; break;
+    case 1: value = arg2 + (arg1 >> 1) - 1; break;
     }
     SetField9E(arg0, value);
-    OSRestoreInterrupts(level);
 }
-
+#pragma cplusplus reset
 void fn_80294DC0(void *arg0, s16 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -867,15 +853,15 @@ void fn_80295CD0(void *arg0, u16 *arg1) {
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0x14) == 3) {
-        u16 c;
-        u16 b;
         u16 a;
-        a = arg1[0];
-        b = arg1[1];
+        u16 b;
+        u16 c;
         c = arg1[2];
-        buf[2] = c;
-        buf[1] = b;
+        b = arg1[1];
+        a = arg1[0];
         buf[0] = a;
+        buf[1] = b;
+        buf[2] = c;
     } else {
         buf[0] = 0;
         buf[1] = 0;
@@ -1203,7 +1189,7 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  u32 pos, end;
  s32 nibble;
  u8 byte;
- u16 yn1,ps,gain,yn2;
+ u16 yn2,yn1,ps,gain;
  u32 base;
  memcpy(state,arg5,0x20);
  gain=arg5[16];ps=arg5[17];yn1=arg5[18];yn2=arg5[19];
@@ -2021,10 +2007,15 @@ void *fn_80298840(void *arg0) {
     f32 zero;
     f32 one;
 
-    one = lbl_80575018;
     zero = lbl_8057501C;
+    one = lbl_80575018;
     M2C_FIELD(arg0, void **, 0) = lbl_804158D0;
-    Color6_Init((Color6 *) ((u8 *) arg0 + 0x50), one, zero);
+    M2C_FIELD(arg0, f32 *, 0x50) = one;
+    M2C_FIELD(arg0, f32 *, 0x54) = one;
+    M2C_FIELD(arg0, f32 *, 0x58) = zero;
+    M2C_FIELD(arg0, f32 *, 0x5C) = zero;
+    M2C_FIELD(arg0, f32 *, 0x60) = zero;
+    M2C_FIELD(arg0, f32 *, 0x64) = zero;
     p = (Color6 *) ((u8 *) arg0 + 0x68);
     end = (Color6 *) ((u8 *) arg0 + 0xB0);
     if (p < end) {
