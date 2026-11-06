@@ -2286,6 +2286,17 @@ void fn_802C6C00(void) {
     fn_802CF090();
 }
 
+void fn_802C73B0(void *arg0) {
+ s32 OSDisableInterrupts();
+ M2C_UNK OSRestoreInterrupts(s32);
+ M2C_UNK memset();
+ s32 state=OSDisableInterrupts();
+ M2C_FIELD(arg0,u8 *,0)=0;
+ M2C_FIELD(arg0,u8 *,1)=0;
+ memset(M2C_FIELD(arg0,void **,4),0,M2C_FIELD(arg0,s32 *,8)*0x30);
+ OSRestoreInterrupts(state);
+}
+
 #pragma push
 #pragma auto_inline off
 void fn_802C7410(s32 arg0) {
