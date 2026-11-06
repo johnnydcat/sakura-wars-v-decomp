@@ -471,6 +471,7 @@ extern "C" s32 fn_8019F8C0(void*);
 extern "C" void fn_801A1818(s32,s32,s32,s32,f32);
 extern "C" void *fn_801A60F4(void*);
 extern "C" void *lbl_8056FF68;
+#pragma global_optimizer off
 extern "C" void fn_8014A4C4(void *arg0) {
 s32 fn_8019F184(void); void fn_801A1818(s32,s32,s32,s32,f32);
 s32 prev,next; s32 changed,removed,enabled; u32 count;
