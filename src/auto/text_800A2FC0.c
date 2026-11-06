@@ -12735,7 +12735,7 @@ void fn_800BCF58(void *arg0) {
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_propagation off
+#pragma global_optimizer off
 M2C_UNK fn_800BCF68(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 4) & 0x4000) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x4000;
