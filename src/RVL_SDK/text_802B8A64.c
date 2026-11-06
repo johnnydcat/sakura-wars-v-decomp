@@ -2466,6 +2466,13 @@ s32 PPCMffpscr(void) {
     return M2C_FIELD(&f, s32 *, 4);
 }
 
+void PPCMtfpscr(s32 arg0) {
+    f64 f;
+    M2C_FIELD(&f, s32 *, 0) = 0;
+    M2C_FIELD(&f, s32 *, 4) = arg0;
+    __mtfsf(255, f);
+}
+
 void PPCMthid2(void) {
     M2C_ERROR(/* unknown instruction: mtspr HID2, $r3 */);
 }
@@ -2546,9 +2553,10 @@ void fn_802D6FF0(void) {
     extern u8 lbl_804AC628[];
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
+    u8 *p = lbl_804AC628;
     ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
     lbl_804AC628[0]++;
-    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 0;
+    p[0x28802] = 0;
     lbl_804AC628[0]--;
     OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
     while (lbl_804AC628[0] != 0) {
@@ -2754,4 +2762,10 @@ void fn_802D8840(void *arg0) {
         fn_802D86C0(arg0);
     }
 }
+
+void fn_802D8E00(void *arg0) {
+ void fn_802D6E30(void *,void *);
+ fn_802D6E30(lbl_804D89B0+0x40,arg0);
+}
+
 extern u16 lbl_80570332;
