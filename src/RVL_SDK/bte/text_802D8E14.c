@@ -6792,7 +6792,7 @@ void fn_802FD5FC(void *arg0) {
 M2C_UNK fn_802FD638(void *arg0, s32 arg1) {
     M2C_UNK fn_802D60E0();
     void *fn_802D6360(void *);
-    void fn_802F19A4(u16, void *);
+    s32 fn_802F19A4(s32, void *);
     void *p;
 
     if (arg1 != 0) {
@@ -7566,7 +7566,7 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
 void fn_80302124(void *arg0, s32 arg1, u32 arg2, char *arg3) {
 void *fn_802D5BC0(s32);
 void fn_802D8780(void *,const void *);
-void fn_802F19A4(u16,void *);
+s32 fn_802F19A4(s32, void *);
 s32 strlen(const char *);
 extern u8 lbl_804DCBA0[],lbl_8041FF3C[],lbl_8041FF74[];
 char *in;
