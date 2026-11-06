@@ -17989,6 +17989,25 @@ p[126]=0x77;
 p[127]=-120;
 }
 
+void fn_8025D120(void) {
+    extern s8 lbl_80472FC0[];
+    s32 i;
+    s8 *p = lbl_80472FC0;
+
+    for (i = 0; i < 0x100; i++) *p++ = 0x12;
+    for (i = 0x100; i < 0x200; i++) *p++ = 0x22;
+    for (i = 0x200; i < 0x280; i++) *p++ = 3;
+    for (i = 0x280; i < 0x300; i++) *p++ = 0x33;
+    for (i = 0x300; i < 0x380; i++) *p++ = 0x43;
+    for (i = 0x380; i < 0x3C0; i++) *p++ = 0x54;
+    for (i = 0x3C0; i < 0x3E0; i++) *p++ = 0x65;
+    for (i = 0x3E0; i < 0x3F0; i++) *p++ = 0x76;
+    for (i = 0x3F0; i < 0x3F8; i++) *p++ = -0x79;
+    for (i = 0x3F8; i < 0x3FC; i++) *p++ = -0x68;
+    for (i = 0x3FC; i < 0x3FE; i++) *p++ = -0x57;
+    for (i = 0x3FE; i < 0x400; i++) *p++ = -0x47;
+}
+
 void fn_8025D5BC(void) {
     extern s8 lbl_804733C0[];
     s32 i;
