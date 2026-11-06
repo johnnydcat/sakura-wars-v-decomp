@@ -12229,8 +12229,7 @@ void fn_801AA21C(void *arg0) {
 M2C_UNK fn_801AA2C8(void *arg0) {
  M2C_UNK fn_801AA414(void *, s32);
  M2C_UNK fn_801A9A14(void *, s32, s32);
- M2C_UNK fn_801A9504(void *, void *);
- extern void *lbl_8056FFBC;
+    extern void *lbl_8056FFBC;
  void *obj; u32 id; void *p; u32 other;
  obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
  if (obj && M2C_FIELD(obj,s32 *,0x3B4)==1) {
@@ -18421,9 +18420,9 @@ M2C_UNK fn_80363074(s32);
 extern s32 lbl_805709A0,lbl_8056FF68;
 extern void *lbl_8056FF88;
 extern f32 lbl_80573868,lbl_8057386C,lbl_80573870;
+void *gfx;
 s32 params[5];
 struct V4 direction,position,temp;
-void *gfx;
 u32 count,j;
 s32 offset;
 void *camera,*p,*entry,*owner;
