@@ -3940,15 +3940,17 @@ void fn_802F41F8(void *arg0) {
  u8 *p=(u8*)arg0+M2C_FIELD(arg0,u16*,4);
  u32 handle=(p[8]+(p[9]<<8))&0xFFF;
  u8 *link=fn_802F55A4(handle);
+ u32 zero;
  if(!link) {
  if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041E7F0,handle);
  fn_802D5CB0((s32)arg0);
  return;
  }
  if(M2C_FIELD(link,s32*,4)==4) {
- M2C_FIELD(arg0,u16*,6)=0;
+ zero=0;
+ M2C_FIELD(arg0,u16*,6)=zero;
  fn_802D6220(link+0x44,arg0);
- link[0x40]=0;
+ link[0x40]=zero;
  fn_802F3974(link,0,0);
  return;
  }
