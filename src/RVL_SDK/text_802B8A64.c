@@ -4538,6 +4538,7 @@ void fn_802C2CC0(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma opt_propagation off
 void fn_802C2CF0(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -4545,10 +4546,10 @@ void fn_802C2CF0(s32 arg0) {
     void fn_802D2C40(s32, s32);
     M2C_UNK fn_802C34A0(s32, s32, void (*)(s32, s32));
     M2C_UNK level;
+    void *p2;
     void *p1;
     s32 status;
     u32 offset;
-    void *p2;
 
     offset = arg0 * 4;
     p1 = *(void **)((u8 *)lbl_804A6CD0 + offset);
@@ -4575,7 +4576,7 @@ void fn_802C2CF0(s32 arg0) {
     OSRestoreInterrupts(level);
     fn_802C34A0(arg0, 0, fn_802C2CC0);
 }
-
+#pragma opt_propagation reset
 s32 fn_802C2DB0(s32 chan, s32 *type) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts();
@@ -8375,17 +8376,15 @@ void fn_802CF800(void) {
     void fn_802DB968(void);
     extern u8 lbl_804AA480[1872];
     extern s32 lbl_805703AC;
-    u8 *base = lbl_804AA480;
-    u8 *state;
+    u8 *state = &lbl_804AA480[0];
     s32 result;
 
-    state = &lbl_804AA480[0];
     switch ((s32)state[17]) {
     case 1:
         result = lbl_805703AC;
         if ((u32)SCCheckStatus() != 1) {
-            result &= fn_80358F20(base + 0x8B8);
-            result &= fn_80358F40(base + 0x1F60);
+            result &= fn_80358F20(&lbl_804AA480[0x8B8]);
+            result &= fn_80358F40(&lbl_804AA480[0x1F60]);
             if (result) {
                 state[17] = 2;
                 fn_803587B0((s32)fn_802CF7B0);
@@ -8395,7 +8394,7 @@ void fn_802CF800(void) {
         }
         break;
     case 3:
-        fn_8034B0C0((u8 *)state + 0x710);
+        fn_8034B0C0(&lbl_804AA480[0x710]);
         fn_802DB968();
         break;
     }
@@ -8640,10 +8639,10 @@ s32 fn_802D0380(void){ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupt
 s32 fn_802D0410(s32 arg0){
  void fn_802D33E0(s32,...);u8 fn_802E13A0(u8,u8);
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
- s32 result=0;u8 *base=lbl_804AA480; s32 level; s8 state; s32 low,high,center;u8 status;
+ s32 result=0;s8 *base=(s8 *)lbl_804AA480; s32 level; s32 state; s32 low,high,center;u8 status;
  fn_802D33E0((s32)lbl_80419970);
  if((u8)arg0>13)return 0;
- level=OSDisableInterrupts();state=(s8)base[0x708];OSRestoreInterrupts(level);
+ level=OSDisableInterrupts();state=base[0x708];OSRestoreInterrupts(level);
  if((u32)state==3){
  if((s8)arg0==0){low=255;high=255;}
  else{center=((s8)arg0+1)*5;low=center-14;high=center+14;if(low<0)low=0;if(high>78)high=78;}
@@ -8721,7 +8720,7 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- memcpy(msg+1,base+0x1A4+(u8)lbl_805703C5*0xD+1,bytes);
+ memcpy(msg+1,&((u8 (*)[0xD])(base+0x1A4))[lbl_805703C5][1],bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
@@ -8929,12 +8928,12 @@ void *fn_802D1110(void *arg0) {
  level=OSDisableInterrupts();
  p=base+0x124;
  for(i=0;i<10;i++,p+=0x60) {
- if(fn_8021864C(p,arg0,6)==0) {result=&base[0xE4+i*0x60];break;}
+ if(fn_8021864C(p,arg0,6)==0) {p=base+i*0x60;result=p+0xE4;break;}
  }
  if(!result) {
  p=base+0x4E4;
  for(i=0;i<6;i++,p+=0x60) {
- if(fn_8021864C(p,arg0,6)==0) {result=&base[0x4A4+i*0x60];break;}
+ if(fn_8021864C(p,arg0,6)==0) {p=base+i*0x60;result=p+0x4A4;break;}
  }
  }
  OSRestoreInterrupts(level);
