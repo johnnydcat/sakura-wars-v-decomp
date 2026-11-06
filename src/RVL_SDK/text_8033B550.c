@@ -6520,7 +6520,10 @@ void fn_8034EB40(s16 arg0, s16 arg1) {
     fn_802BC100(0, 0, 0x280, 0x1E0);
 }
 
+#ifndef GXCOLOR_DEFINED
+#define GXCOLOR_DEFINED
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
+#endif
 typedef struct OSFatalParam { GXColor fg; GXColor bg; const char *msg; } OSFatalParam;
 #pragma push
 #pragma dont_inline on
