@@ -847,7 +847,9 @@ typedef struct HookCallback {
     /* 0x04 */ s32 arg;
 } HookCallback;
 static inline void HookCallback_Invoke(HookCallback *cb) {
-    cb->fn(cb->arg);
+    void (*fn)(s32) = cb->fn;
+    s32 arg = cb->arg;
+    fn(arg);
 }
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
