@@ -382,6 +382,8 @@ void fn_802D8F08(s32 arg0) {
     lbl_804D8A38[33] = arg0;
 }
 
+void fn_802D90A0(u32 a,u32 b,u32 c) { extern s32 lbl_804D8A38[104]; void (*cb)(u32,u32,u32,u32)=(void (*)(u32,u32,u32,u32))lbl_804D8A38[33]; if(cb) cb(5,a,b,c); }
+
 void fn_802D913C(void) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
 void fn_802D9380(void *,s32,u8);s32 fn_802D7190(void);
