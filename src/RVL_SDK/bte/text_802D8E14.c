@@ -3982,7 +3982,7 @@ void fn_802E9BBC(u16 arg0, void *arg1, u16 arg2) {
  case 0x1403: fn_802E0630((u8 *)arg1); return;
  case 0x1405: fn_802E0514((u8 *)arg1); return;
  }
- if((arg0&0xFC00)==0xFC00) fn_802E2338((s32)arg1,arg0,arg2);
+ if((arg0&0xFC00)==0xFC00) ((void *(*)(s32,u16,s32))fn_802E2338)((s32)arg1,arg0,arg2);
 }
 
 #pragma global_optimizer on
@@ -6207,6 +6207,24 @@ void fn_802F62D8(void *arg0,s32 arg1,s32 arg2,u32 arg3) {
  ((M2C_UNK (*)(void*,void*))fn_802D60E0)((u8*)arg0+0x44,p);
  fn_802F3974(arg0,0,0);
  }
+}
+
+void fn_802F6398(u8 *arg0,u8 *arg1,s32 arg2) {
+void *fn_802F5644(u16,s32,s32,s32);
+void fn_802F3974(void*,s32,void*);
+extern u8 lbl_8041EB84[];
+u8 *packet;u8 *dst;s32 i;
+arg0[0x31]++;
+packet=fn_802F5644(*(u16*)(arg0+0x28),arg2,8,arg0[0x31]);
+if(!packet) {
+if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB84);
+} else {
+dst=packet+0x14;
+if(arg2!=0) {
+for(i=0;i<arg2;i++) *dst++=arg1[i];
+}
+fn_802F3974(arg0,0,packet);
+}
 }
 
 void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
