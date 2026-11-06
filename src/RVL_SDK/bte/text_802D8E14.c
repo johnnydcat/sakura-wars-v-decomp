@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041EE10[];
 extern const u8 *lbl_803D7DF0[4];
 extern void (*lbl_803D7D38[18])(u16 *);
 extern const u32 lbl_803D7C60[24];
@@ -1588,6 +1589,34 @@ u8 fn_802E1384(void) {
     return (u8) ((M2C_FIELD(lbl_804D8ED8, u8 *, 0x64E) - 5) == 0);
 }
 
+void fn_802E18EC(u8 *arg0) {
+ void fn_802D8D90(void *,s16,s32);
+ void fn_802ECB20(void);
+ s32 fn_802ED5DC(void);
+ s32 fn_802ED6C0(void);
+ void fn_802E49E4(void);
+ void fn_802F3EBC(u16);
+ s32 fn_802ED41C(s32,s32,s32,u16);
+ u8 *base=lbl_804D8ED8;
+ u16 v;
+ if(arg0[0]==0) {
+  v=arg0[1]+(arg0[2]<<8);
+  M2C_FIELD(lbl_804D89B0,u16*,0x7C)=v;
+  M2C_FIELD(lbl_804D89B0,u16*,0x7E)=v+4;
+  fn_802F3EBC(arg0[4]+(arg0[5]<<8));
+  fn_802ED41C(0x69B,0x1E,0x14,0xA);
+ }
+ base[0x64E]=3;
+ base[0x64F]=4;
+ if(base[0x64E]==0) {
+  base[0x64F]=0; base[0x64E]=0;
+  fn_802D8D90(base+0x574,1,4); fn_802ECB20();
+ } else {
+  fn_802D8D90(base+0x574,1,1);
+  fn_802ED5DC(); fn_802ED6C0(); fn_802E49E4();
+ }
+}
+
 void fn_802E19B4(u8 *arg0) {
  void fn_802D8D90(void *,s16,s32);
  void fn_802ECB20(void);
@@ -2604,6 +2633,18 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
  fn_802E96E8(p);return 1;
 }
 
+s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
+ void *fn_802D5BC0(s32); void fn_802E96E8(void*);
+ u8 *p=arg0;
+ if(!p) { p=fn_802D5BC0(2); if(!p)return 0; }
+ M2C_FIELD(p,u16*,2)=13;M2C_FIELD(p,u16*,4)=0;
+ p[8]=3;p[9]=8;p[10]=10;
+ p[11]=a;p[12]=a>>8;p[13]=b;p[14]=b>>8;
+ p[15]=c;p[16]=c>>8;p[17]=d;p[18]=d>>8;
+ p[19]=e;p[20]=e>>8;
+ fn_802E96E8(p);return 1;
+}
+
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 *out;
@@ -3149,12 +3190,13 @@ s32 fn_802EE324(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_802FDA14(void *, s32, s32);
     void fn_802EE3EC(void);
     extern u8 lbl_804DBB98[];
-    s16 request[8];
+    s16 spC;
+    s16 sp8;
     if (M2C_FIELD(&lbl_804DBB98, u8 *, 0x380) != 0) return 0x10;
-    request[0] = 2;
-    request[2] = 0x1124;
+    sp8 = 2;
+    spC = 0x1124;
     M2C_FIELD(&lbl_804DBB98, s32 *, 0x388) = arg1;
-    fn_802FD69C((void *)arg1, arg2, 1, request, 0, 0);
+    fn_802FD69C((void *)arg1, arg2, 1, &sp8, 0, 0);
     if ((u8)fn_802FDA14(arg0, arg1, (s32)&fn_802EE3EC) != 0) {
         M2C_FIELD(&lbl_804DBB98, s32 *, 0x384) = arg3;
         M2C_FIELD(&lbl_804DBB98, u8 *, 0x380) = 1;
