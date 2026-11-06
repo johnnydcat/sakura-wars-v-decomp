@@ -19271,6 +19271,7 @@ s32 fn_801BD9DC(void *arg0, u8 *arg1) {
     }
     return (size + 0xF) & ~0xF;
 }
+#pragma global_optimizer reset
 
 #pragma push
 #pragma dont_inline off
