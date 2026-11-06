@@ -2627,6 +2627,7 @@ void fn_802E8AD0(void *arg0, s32 arg1) {
     }
 }
 
+#pragma global_optimizer off
 void fn_802E901C(void) {
  u8 fn_802E8B20(void*);
  u8 result; void *p; void *q;
@@ -2644,7 +2645,7 @@ void fn_802E901C(void) {
  M2C_FIELD(M2C_FIELD(lbl_804D8ED8,void**,0x1938),void**,4)=0;
  }
 }
-
+#pragma global_optimizer reset
 s32 fn_802E90FC() {
     void *fn_802E0ED0();
     void *temp;
