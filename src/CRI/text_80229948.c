@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriBackendEntryE338 { u8 *backend; s8 name[12]; } CriBackendEntryE338;
+typedef struct CriBackendTableE338 { u8 pad[0x150]; CriBackendEntryE338 entries[32]; } CriBackendTableE338;
 #pragma push
 #pragma sdata_threshold 0
 extern s16 *lbl_804739C0, *lbl_804739C4;
@@ -20339,7 +20341,8 @@ void fn_8025B0C0(s32 arg0) {
 #pragma use_lmw_stmw on
 void fn_8025B6D8(void) {
 extern s16 lbl_80472D40[128],lbl_80472E40[32];
-s32 v,i,j,k;
+s32 v,i;
+u32 j,k;
 s16 *q;
 s16 *p=lbl_80472D40;
 *p++=0x240;
@@ -20379,7 +20382,7 @@ p[2]=v|0x880A; p[3]=v|0x880A;
 p[4]=v|0xA809; p[5]=v|0xA809; p[6]=v|0xA809; p[7]=v|0xA809;
 p+=8;
 }
-for(i=0,j=0x90;i<2;i++,j-=16) {
+for(j=0x90;j>=0x80;j-=16) {
 p[0]=j|7; p[1]=j|7;
 p[2]=j|0xA00A; p[3]=j|0xA00A;
 p[4]=j|0x8809; p[5]=j|0x8809; p[6]=j|0x8809; p[7]=j|0x8809;
@@ -20393,7 +20396,7 @@ q=lbl_80472E40;
 *q++=0x44;*q++=-22459;
 *q++=0x33;*q++=0x8835;*q++=-22476; *q++=-22476;
 *q++=0x23;*q++=0x8825;*q++=-22492; *q++=-22492;
-for(i=0,k=0x10;i<1;i++,k-=16) {
+for(k=0x10;k>0;k-=16) {
 *q++=k|1; *q++=k|1;
 *q++=k|0xA004; *q++=k|0xA004;
 *q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803;
