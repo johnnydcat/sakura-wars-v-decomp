@@ -17989,6 +17989,24 @@ p[126]=0x77;
 p[127]=-120;
 }
 
+void fn_8025D5BC(void) {
+    extern s8 lbl_804733C0[];
+    s32 i;
+    s8 *p = lbl_804733C0;
+
+    for (i = 0; i < 0x100; i++) *p++ = 2;
+    for (i = 0x100; i < 0x200; i++) *p++ = 0x12;
+    for (i = 0x200; i < 0x300; i++) *p++ = 0x22;
+    for (i = 0x300; i < 0x380; i++) *p++ = 0x33;
+    for (i = 0x380; i < 0x3C0; i++) *p++ = 0x44;
+    for (i = 0x3C0; i < 0x3E0; i++) *p++ = 0x55;
+    for (i = 0x3E0; i < 0x3F0; i++) *p++ = 0x66;
+    for (i = 0x3F0; i < 0x3F8; i++) *p++ = 0x77;
+    for (i = 0x3F8; i < 0x3FC; i++) *p++ = -0x78;
+    for (i = 0x3FC; i < 0x3FE; i++) *p++ = -0x67;
+    *p++ = -0x56;
+    *p++ = -0x46;
+}
 
 #pragma use_lmw_stmw reset
 
