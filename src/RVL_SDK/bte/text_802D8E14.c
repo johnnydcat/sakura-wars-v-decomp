@@ -10572,6 +10572,7 @@ void fn_802F36F8(void *arg0) {
     u8 *p;
     u8 *next;
     s32 state;
+u16 v;
 
     state = M2C_FIELD(arg0, s32 *, 4);
     if (state == 2 || (int)state == 3 || state == 1 || state == 5) {
@@ -10594,7 +10595,16 @@ void fn_802F36F8(void *arg0) {
             }
         }
         if (M2C_FIELD(arg0, void **, 8) == NULL) {
-            u16 v = BteDisconnectDelay36F8(arg0);
+            u8 r = (u8)fn_802E822C(M2C_FIELD(arg0, u16 *, 0x28), 0x13);
+            if (r == 1) {
+                M2C_FIELD(arg0, s32 *, 4) = 5;
+                v = 0x1E;
+            } else if (r == 0) {
+                M2C_FIELD(arg0, s32 *, 4) = 5;
+                v = 0xFFFF;
+            } else {
+                v = 1;
+            }
             if (v != 0xFFFF) fn_802D8D90((u8 *)arg0 + 0x10, 2, v);
         } else {
             fn_802F3974(arg0, 0, 0);
@@ -12930,8 +12940,6 @@ M2C_UNK fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     if (lbl_804DC788[0x414] >= 4U) fn_802D87C0((void *)0x90003, msg + 0x70, arg1, M2C_FIELD(arg0, u8 *, 0x6C));
 }
 
-#pragma push
-#pragma scheduling 750
 void fn_802F9AA0(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 extern u8 lbl_804DC788[], jumptable_8041F1C8[];
 void fn_802D87A0(void *, const void *, u32);
@@ -12963,7 +12971,6 @@ fn_802F725C((void*)arg0,1);return;
 default: if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C_FIELD(arg0,u8*,0x6C));return;
 }
 }
-#pragma pop
 #pragma push
 #pragma scheduling on
 #pragma global_optimizer off
