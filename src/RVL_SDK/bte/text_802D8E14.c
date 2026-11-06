@@ -8730,6 +8730,9 @@ return M2C_FIELD(arg0,s32*,0x88)&result;
 #pragma push
 #pragma global_optimizer off
 #pragma scheduling on
+struct RfFlowFields {
+ u8 pad0[0xD]; u8 channel; u8 padE[0x2A]; u16 count; u8 pad3A[2]; u8 blocked; u8 paused; u8 pad3E[2]; u32 queued; u8 pad44[0x28]; void *link; u8 pad70[0x24]; u32 pending; u8 pad98[2]; u16 credits; u16 limit; u16 threshold;
+};
 void fn_802F8A64(void *arg0, s32 arg1, u32 arg2) {
 void fn_802FC264(void *,s32,u8); void fn_802FB6D4(s32,s32,s32); void fn_802D8780(void *,const void *);
 extern u8 lbl_804DC788[]; extern u8 lbl_8041F058[];
