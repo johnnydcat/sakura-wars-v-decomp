@@ -251,6 +251,7 @@ void fn_80084190(void *arg0) {
     void fn_8009429C(void *, s32 *);
     s32 sp8;
     s32 temp_r4;
+    s32 a;
     void *temp_r0;
     void *temp_r5;
 
@@ -258,9 +259,10 @@ void fn_80084190(void *arg0) {
     if (temp_r5 != NULL) {
         temp_r4 = M2C_FIELD(arg0, s32 *, 0x40);
         if (temp_r4 < 0 || temp_r4 == M2C_FIELD(arg0, s32 *, 0xC0)) {
+            a = M2C_FIELD(arg0, s32 *, 0x44);
             temp_r0 = M2C_FIELD(temp_r5, void **, 0x120);
             if (temp_r0 != NULL) {
-                M2C_FIELD(M2C_FIELD(temp_r0, void **, 4), M2C_UNK (**)(void *, s32, M2C_UNK), 0x14)(temp_r0, M2C_FIELD(arg0, s32 *, 0x44), 1);
+                CallV3_84190(temp_r0, a);
             }
         }
     }
