@@ -1,5 +1,8 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+extern f32 lbl_805750C8, lbl_805750CC, lbl_805750D0, lbl_805750D4;
+extern u8 lbl_80570190;
+extern char lbl_8056F5B8[2], lbl_8056F5BC[2], lbl_8056F5C0[8], lbl_80415A08[];
 #pragma cplusplus on
 struct SeqCommandParser {
  virtual void command(void *, s32, s32, s32);
