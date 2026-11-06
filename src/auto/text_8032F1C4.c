@@ -3279,7 +3279,7 @@ out[3]=out[3]<box[3]?box[3]:out[3];
 
 f32 fn_80337610(Obj80333770 *arg0, f32 *x, f32 *y, s32 arg3, s32 arg4) {
 void fn_80336F20(void *, f32 *, s32, s32);
-M2C_UNK fn_80336B20();
+s32 fn_80336B20(void *, f32 *, s32, s32);
 f32 fn_80330850(void *);
 extern const f32 lbl_803D8520[4];
 extern const f32 lbl_803D8530[];
