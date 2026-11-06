@@ -3843,7 +3843,7 @@ void fn_802D85C0(s16 *arg0, s16 arg1) {
     }
 }
 
-void fn_802D85E0(void) {
+void fn_802D85E0(s32 arg0) {
     extern void *lbl_80570430;
     extern s32 lbl_80570434;
     M2C_UNK (*temp_r12)(M2C_UNK, M2C_UNK, M2C_UNK);
