@@ -14883,6 +14883,7 @@ extern "C" void fn_80382704(void *arg0) {
 }
 #pragma cplusplus reset
 
+#pragma optimization_level reset
 void fn_80382794(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x68) = (s32) (M2C_FIELD(arg0, s32 *, 0x68) | 1);
 }
