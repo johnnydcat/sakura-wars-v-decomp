@@ -1879,29 +1879,48 @@ void fn_8014E7F0(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_8014E918(void *arg0) {
-    s32 fn_800A6BDC(s32, s32, void *);
-    struct {
-        s32 value;
-        void *ref;
-        s32 pad[2];
-        s32 unk10;
-    } a, b;
+    M2C_UNK fn_800A6BDC(s32, s32, void *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant a;
+    Variant b;
+    void *obj;
+    s32 count;
 
     if (M2C_FIELD(arg0, s32 *, 4) & 4) {
-        a.value = M2C_FIELD(arg0, s32 *, 0x1EC);
-        a.ref = NULL;
-        a.unk10 = 0;
+        a.value.i = M2C_FIELD(arg0, s32 *, 0x1EC);
+        a.obj = NULL;
+        a.type = 0;
         fn_800A6BDC(2, 6, &a);
-        releaseRef(&a.ref);
-        b.value = M2C_FIELD(arg0, s32 *, 0x1F0);
-        b.ref = NULL;
-        b.unk10 = 0;
+        if (&a.obj != NULL) {
+            obj = a.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
+        b.value.i = M2C_FIELD(arg0, s32 *, 0x1F0);
+        b.obj = NULL;
+        b.type = 0;
         fn_800A6BDC(2, 7, &b);
-        releaseRef(&b.ref);
+        if (&b.obj != NULL) {
+            obj = b.obj;
+            if (obj != NULL) {
+                count = M2C_FIELD(obj, s32 *, 8) - 1;
+                M2C_FIELD(obj, s32 *, 8) = count;
+                if (count == 0) {
+                    fn_8037D0E8(obj, 0);
+                }
+            }
+        }
         M2C_FIELD(arg0, s32 *, 4) &= ~4;
     }
 }
+#pragma global_optimizer reset
 
 #pragma dont_inline on
 void fn_8014E9F8(s32 arg0) {
