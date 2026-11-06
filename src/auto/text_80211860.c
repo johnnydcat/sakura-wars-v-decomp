@@ -3,6 +3,7 @@
 #include "common.h"
 typedef struct MethodEntry11860 { s32 adjustment; s32 offset; void *function; } MethodEntry11860;
 extern u8 jumptable_8040A7C8[];
+static inline MethodEntry11860 GetMethod11860(const MethodEntry11860 *src) { return *src; }
 static inline void CopyMethod11860(MethodEntry11860 *dst, const MethodEntry11860 *src) {
  dst->adjustment=src->adjustment;
  dst->offset=src->offset;
