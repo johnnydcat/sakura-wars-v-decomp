@@ -259,7 +259,7 @@ void fn_801D73A4(void *arg0) {
     }
 }
 
-void *fn_801D73BC(void *arg0) {
+void *fn_801D73BC(void *arg0, void *owner) {
     M2C_UNK fn_800177E8();
     void fn_801D7474();
     void fn_801D76C8(void *);
