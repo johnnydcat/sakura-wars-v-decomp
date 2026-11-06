@@ -23209,7 +23209,7 @@ s32 fn_8025C3FC(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8025C5A4(u16 *p) {
+s32 fn_8025C5A4(s16 *p) {
 s32 i;
 for(i=0;i<4;i++) *p++=-24057;
 for(i=0;i<4;i++) *p++=-28153;
