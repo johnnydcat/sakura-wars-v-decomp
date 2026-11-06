@@ -117,7 +117,7 @@ void *fn_801E0474(void *arg0, s32 arg1) {
     extern const f32 lbl_80573ED0;
     extern f32 lbl_80573ED4;
     extern const f32 lbl_80573ED8;
-    extern f32 lbl_80573EDC;
+    extern const f32 lbl_80573EDC;
     f32 d;
     f32 c;
     f32 b;
@@ -630,7 +630,8 @@ s32 fn_801E2234(void*);void fn_801E2260(void*,f32);
 s32 fn_801E0F40(void*);void fn_801E1F7C(void*,s32,s32,s32);
 s32 fn_801E2100(void);s32 fn_801E7ABC(void*);
 void fn_801E8588(void*,void*);M2C_UNK fn_800A6B68(void*,s32,s32);
-extern f32 lbl_80573ED4,lbl_80573EDC,lbl_80573EE8,lbl_80573EEC,lbl_80573EF0;
+extern const f32 lbl_80573EDC;
+extern f32 lbl_80573ED4,lbl_80573EE8,lbl_80573EEC,lbl_80573EF0;
 extern const f32 lbl_80573EE4;
 extern u8 lbl_803C5B50[];
 
@@ -638,7 +639,6 @@ extern u8 lbl_803C5B50[];
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f1_2;
-    f32 temp_f1_3;
     f32 temp_f2;
     f32 temp_f2_2;
     s32 var_r0;
@@ -648,7 +648,7 @@ extern u8 lbl_803C5B50[];
     s32 temp_r0_4;
     s32 temp_r4_2;
     void *obj;
-    f32 limit, reset;
+    f32 limit, step, current, reset;
     void *temp_r8;
     void *temp_r7;
     s32 time,angle;
@@ -726,14 +726,14 @@ state6:
                 fn_801E1F7C(arg0, 2, M2C_FIELD(arg0,s32*,0xCC) + 8, 0);
                 fn_801E1F7C(arg0, 5, 0xB, 1);
                 reset=lbl_80573EDC;
-                M2C_FIELD(arg0,s32*,0xBC) = 7;
                 M2C_FIELD(arg0,f32*,0xF0) = reset;
+                M2C_FIELD(arg0,s32*,0xBC) = 7;
             }
             goto tick;
 state7:
             if (M2C_FIELD(arg0,f32*,0xF0) > lbl_80573EE4) {
-                temp_r0_2 = M2C_FIELD(arg0,s32*,0xCC);
                 reset=lbl_80573EDC;
+                temp_r0_2 = M2C_FIELD(arg0,s32*,0xCC);
                 M2C_FIELD(arg0,s32*,0xB8) = temp_r0_2;
                 M2C_FIELD(arg0,s32*,0xBC) = temp_r0_2;
                 M2C_FIELD(arg0,f32*,0xF0) = reset;
@@ -773,10 +773,12 @@ state7:
             }
             goto tick;
 tick:
+        current=M2C_FIELD(arg0,f32*,0xF0);
+        step=M2C_FIELD(arg0,f32*,0xEC);
         limit=lbl_80573EFC;
-        temp_f1_3 = M2C_FIELD(arg0,f32*,0xF0) + M2C_FIELD(arg0,f32*,0xEC);
-        M2C_FIELD(arg0,f32*,0xF0) = temp_f1_3;
-        if (temp_f1_3 > limit) {
+        step=current+step;
+        M2C_FIELD(arg0,f32*,0xF0) = step;
+        if (step > limit) {
             M2C_FIELD(arg0,f32*,0xF0) = limit;
         }
     }
@@ -833,7 +835,7 @@ void fn_801E1F7C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer on
     M2C_UNK fn_800B8A9C(void *, s32);
     M2C_UNK fn_800B8B6C();
-    extern f32 lbl_80573EDC;
+    extern const f32 lbl_80573EDC;
     void **p = (void **)arg0 + arg1;
 
     fn_800B8A9C(M2C_FIELD(p, void **, 0x98), arg2);
@@ -3113,8 +3115,8 @@ extern void *lbl_8056FC10;
 s32 pos[4];
 void *text;
 void *copy;
-s32 length=0;
 void *ref;
+s32 length=0;
 s32 value;
 void *name;
 text=0;
