@@ -18357,7 +18357,7 @@ void *fn_800CAB6C(void *arg0,void *arg1,s32 arg2,s32 arg3) {
  do {
  void *item=(u8*)arg0+offset;
  M2C_FIELD(item,s32*,0x80)=0;
- if(M2C_FIELD(item,s32*,0x6c)) M2C_FIELD(arg0,s32*,offset+0x80)=fn_800CB008((s32)arg0,1,i+2)+1;
+ if(M2C_FIELD(item,s32*,0x6c)) M2C_FIELD((void*)((s32)arg0+offset),s32*,0x80)=fn_800CB008((s32)arg0,1,i+2)+1;
  i++; offset+=4;
  } while(i<5);
  M2C_FIELD(arg0,s32*,148)=0;
