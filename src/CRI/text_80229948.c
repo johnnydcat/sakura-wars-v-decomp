@@ -2,6 +2,7 @@
 #include "common.h"
 
 typedef struct { u32 w[2]; } PixRow8;
+typedef struct CriInitOptions49794 { s32 value; } CriInitOptions49794;
 typedef struct { u32 w[4]; } PixRow16;
 typedef struct CriInitB48 { u32 w[19]; } CriInitB48;
 extern u8 lbl_80415104[],lbl_804152AC[];
@@ -32653,11 +32654,11 @@ s32 fn_80279D34(void) {
 
 M2C_UNK memcpy(void *, const void *, unsigned long);
 M2C_UNK fn_80272BE8(s32, s32);
-#pragma cplusplus on
-extern "C" s32 fn_80279DD0(void *arg0) {
+#pragma opt_propagation off
+s32 fn_80279DD0(void *arg0) {
 extern SavedState lbl_80489F58;
-
-
+M2C_UNK memcpy();
+M2C_UNK fn_80272BE8();
 SavedState *state=&lbl_80489F58;
 if(fn_80279D34()) return fn_80272BE8(0,0xFF000F15);
 *(SavedInfo *)((u8 *)arg0+0x2780)=state->info;
@@ -32665,7 +32666,7 @@ memcpy((u8 *)arg0+0x27A4,state->unk28,8);
 memcpy((u8 *)arg0+0x27AC,state->unk30,0x40);
 return 0;
 }
-#pragma cplusplus reset
+#pragma opt_propagation reset
 void fn_80279E98(void *arg0) {
     extern SavedState lbl_80489F58;
     M2C_UNK memcpy();
