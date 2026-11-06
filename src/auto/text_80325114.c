@@ -2302,7 +2302,7 @@ void fn_8032A6E0(void) {
 extern "C" s32 fn_80325120(void *, s32);
 extern "C" s32 fn_80325150(void *, s32);
 #pragma push
-#pragma global_optimizer off
+#pragma opt_common_subs off
 extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
     void **p;
     void **head;
