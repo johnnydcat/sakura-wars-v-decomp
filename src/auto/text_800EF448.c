@@ -18015,7 +18015,7 @@ M2C_FIELD(arg0,s32 *,0x34)++;
 case 1:
 if(lbl_805727A0<=M2C_FIELD(arg0,f32 *,0x38)){
 if(!lbl_8056FF40 || !fn_80188764()) flag=0;
-else flag=(M2C_FIELD(lbl_8056FF40,s32 *,0x84)&0x200020) ? 1 : 0;
+else flag=(M2C_FIELD(lbl_8056FF40,u64 *,0x80)&0x200020)!=0;
 if(flag){
 fn_8010EA5C(arg0);
 M2C_FIELD(arg0,s32 *,0x34)++;
@@ -43565,6 +43565,7 @@ M2C_FIELD(r29,s16*,0xE)=r23;
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
 s32 fn_80145118(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
@@ -43590,7 +43591,8 @@ s32 fn_80145118(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  }
  } return 0;
 }
-#pragma use_lmw_stmw on
+#pragma opt_common_subs reset
+#pragma use_lmw_stmw reset
 s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145B7C(void *const *,s32,s32,u32);
