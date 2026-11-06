@@ -334,6 +334,11 @@ void fn_802D8EE8(s32 arg0) {
     lbl_804D8A38[32] = arg0;
 }
 
+void fn_802D8EF8(s32 arg0) {
+    extern s32 lbl_804D8A38[104];
+    lbl_804D8A38[34] = arg0;
+}
+
 void fn_802D92AC(u8 arg0, s32 arg1) {
     extern s32 lbl_804D8A38[104];
 
