@@ -1,5 +1,13 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct SeqCommandParser {
+ virtual void slot0();
+ virtual void slot1();
+ virtual void command(void *, s32, s32, s32);
+ virtual void note(void *, s32, s32, s32, s32);
+};
+#pragma cplusplus reset
 extern s8 lbl_80570188;
 typedef struct NotifyList { s32 count; void *next; void *prev; } NotifyList;
 extern s32 lbl_8048BF24[3];
@@ -538,6 +546,20 @@ void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     arg2[4] = v4;
 }
 
+#pragma cplusplus on
+void fn_8029A230(void *arg0,s32 arg1,u16 *arg2,f32 farg0) {
+extern const u16 lbl_803D4F6C[][5];
+extern f32 lbl_80575038;
+s32 limit; f32 fval; s32 idx; u16 v0,v1,v2,v3,v4;
+farg0=farg0*(lbl_80575038-farg0);
+limit=0x5C;
+fval=(f32)limit*farg0;
+idx=(s32)fval;
+if(idx>limit) idx=limit; else idx=(idx<0)?0:idx;
+v0=lbl_803D4F6C[idx][0];v1=lbl_803D4F6C[idx][1];v2=lbl_803D4F6C[idx][2];v3=lbl_803D4F6C[idx][3];v4=lbl_803D4F6C[idx][4];
+arg2[0]=v0;arg2[1]=v1;arg2[2]=v2;arg2[3]=v3;arg2[4]=v4;
+}
+#pragma cplusplus reset
 void *fn_8029A2D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
@@ -1829,6 +1851,82 @@ void fn_8029D1C0(s32 arg0) {
     fn_8029D120(arg0 - 0xC0);
 }
 
+s32 fn_8029E1F0(s32, u8 **, void *, void *, s32);
+s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
+ void *bank = M2C_FIELD(arg1,void**,0xC4);
+ s32 mode=0, active=1, override=0, type;
+ u8 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
+ s32 a,b,value,note,velocity;
+ if(cmd==0xA2) {active=M2C_FIELD(arg1,u8*,0x24)!=0; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
+ switch(cmd) {
+ case 0xA3: mode=2; cmd=*M2C_FIELD(arg1,u8**,0x20)++; break;
+ case 0xA4: mode=4; cmd=*M2C_FIELD(arg1,u8**,0x20)++; break;
+ case 0xA5: mode=5; cmd=*M2C_FIELD(arg1,u8**,0x20)++; break;
+ }
+ if(cmd==0xA0){type=4; override=1; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
+ else if(cmd==0xA1){type=5; override=1; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
+ if(!(cmd&0x80)){
+ velocity=*M2C_FIELD(arg1,u8**,0x20)++;
+ value=fn_8029E1F0(arg0,(u8**) ((u8*)arg1+0x20),bank,arg1,override?type:3);
+ note=cmd+M2C_FIELD(arg1,s8*,0x8C);
+ if(!active)return 0;
+ note=note>127?127:note<0?0:note;
+ if(!M2C_FIELD(arg1,u8*,0x48)&&arg2)
+ ((void(*)(s32,void*,s32,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,12))(arg0,arg1,note,velocity,value>0?value:-1,M2C_FIELD(arg1,u8*,0x26));
+ if(M2C_FIELD(arg1,u8*,0x25)){M2C_FIELD(arg1,s32*,0x44)=value;if(value==0)M2C_FIELD(arg1,u8*,0x4A)=1;}
+ } else {
+ a=0;b=0;
+ switch(cmd&0xF0){
+ case 0x80:
+ switch(cmd){
+ case 0x80:
+ value=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
+ if(active)M2C_FIELD(arg1,s32*,0x44)=value;break;
+ case 0x81:
+ value=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
+ if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,value,0);break;
+ case 0x88:
+ a=*M2C_FIELD(arg1,u8**,0x20)++;
+ b=*M2C_FIELD(arg1,u8**,0x20)++;b=(b<<8)|*M2C_FIELD(arg1,u8**,0x20)++;b=(b<<8)|*M2C_FIELD(arg1,u8**,0x20)++;
+ if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,a,b);break;
+ case 0x89:
+ a=*M2C_FIELD(arg1,u8**,0x20)++;a=(a<<8)|*M2C_FIELD(arg1,u8**,0x20)++;a=(a<<8)|*M2C_FIELD(arg1,u8**,0x20)++;
+ if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,a,0);break;
+ case 0x8A:
+ a=*M2C_FIELD(arg1,u8**,0x20)++;a=(a<<8)|*M2C_FIELD(arg1,u8**,0x20)++;a=(a<<8)|*M2C_FIELD(arg1,u8**,0x20)++;
+ if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,a,0);break;
+ }break;
+ case 0xB0:case 0xC0:case 0xD0:
+ value=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:1);
+ if(mode)b=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,mode);
+ if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,(u32)(cmd-0xC3)<=1?(s8)(u8)value:(u8)value,b);
+ break;
+ case 0x90:if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,0,0);break;
+ case 0xE0:
+ value=(s16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
+ if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,value,0);break;
+ case 0xF0:
+ switch(cmd){
+ case 0xFE:M2C_FIELD(arg1,u8**,0x20)+=2;break;
+ case 0xFF:if(active)return 1;break;
+ case 0xF0:
+ velocity=*M2C_FIELD(arg1,u8**,0x20)++;
+ switch(velocity&0xF0){
+ case 0xE0:
+ a=(u16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
+ if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,(cmd<<8)+velocity,a,0);break;
+ case 0x80:case 0x90:
+ a=*M2C_FIELD(arg1,u8**,0x20)++;
+ b=(s16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
+ if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,(cmd<<8)+velocity,a,b);break;
+ }
+ default:if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,a,b);break;
+ }break;
+ }
+ }
+ return 0;
+}
+
 void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_802A2120(s32, s32, s32, s32, s32);
 
@@ -2211,9 +2309,9 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
             arg0->flags[1] = 0;
             arg0->flags[2] = 0;
             fn_8034B0C0(arg0->alarm0);
-            M2C_FIELD(arg0, u8 *, 6) = 0;
+            arg0->unk6 = 0;
             fn_8034B0C0(arg0->alarm1);
-            M2C_FIELD(arg0, u8 *, 7) = 0;
+            arg0->unk7 = 0;
             M2C_FIELD(arg0, u8 *, 6) = 0;
             M2C_FIELD(arg0, u8 *, 1) = 0;
             M2C_FIELD(arg0, u8 *, 2) = 1;
@@ -2225,18 +2323,18 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     }
     if (start) {
         level = OSDisableInterrupts();
-        if (M2C_FIELD(arg0, u8 *, 6) == 0) {
+        if (arg0->unk6 == 0) {
             OSSetAlarm(arg0->alarm0, (s64)(*(u32 *)0x800000F8 / 4) * 480, fn_8029EF20);
             M2C_FIELD(arg0, u64 *, 0xA0) = OSGetTime();
-            M2C_FIELD(arg0, u8 *, 6) = 1;
+            arg0->unk6 = 1;
         }
         fn_8034B0C0(arg0->alarm1);
-        M2C_FIELD(arg0, u8 *, 7) = 0;
+        arg0->unk7 = 0;
         OSRestoreInterrupts(level);
     }
     if (stop) {
         level = OSDisableInterrupts();
-        M2C_FIELD(arg0, u8 *, 7) = 1;
+        arg0->unk7 = 1;
         fn_8034B0C0(arg0->alarm1);
         OSSetAlarm(arg0->alarm1, *(u32 *)0x800000F8 / 4, fn_8029EF70);
         OSRestoreInterrupts(level);
