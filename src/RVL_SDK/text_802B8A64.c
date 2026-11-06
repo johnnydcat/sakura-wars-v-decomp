@@ -2381,6 +2381,40 @@ void fn_802CE0E0(s32 arg0, s32 arg1) {
     fn_8034C680(arg0, arg1, 0, 0, fn_802CD5F0, lbl_804AB3E0 + 0x1000);
 }
 
+void fn_802CE100(s32 arg0) {
+    void fn_802D33E0(s32, ...);
+    extern u8 lbl_804AA480[1872];
+    extern char lbl_8041964C[];
+
+    fn_802D33E0((s32) lbl_8041964C, arg0, lbl_804AA480[0xD]);
+    if (lbl_804AA480[0xD] != 0) {
+        lbl_804AA480[0xD] = 8;
+    }
+}
+
+s32 fn_802CE160(void) {
+    void fn_802E0748(void *);
+    extern u8 lbl_804AA480[1872];
+    u8 *base;
+    u8 *p;
+    s32 i;
+
+    base = lbl_804AA480;
+    p = base + 0xE4;
+    for (i = 0; i < 0xA; i++, p += 0x60) {
+        if (p[0x59] > 1U) {
+            fn_802E0748(p + 0x40);
+        }
+    }
+    p = base + 0x4A4;
+    for (i = 0; i < 6; i++, p += 0x60) {
+        if (p[0x59] > 1U) {
+            fn_802E0748(p + 0x40);
+        }
+    }
+    return 3;
+}
+
 void fn_802CE760(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CE410();
