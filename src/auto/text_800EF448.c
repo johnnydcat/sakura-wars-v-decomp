@@ -18023,16 +18023,15 @@ if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0E
 else dt=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
 M2C_FIELD(arg0,f32 *,0x38)+=dt;
 }
-#pragma peephole reset
+#pragma opt_common_subs off
 void fn_8010EA5C(void *arg0) {
-    if (M2C_FIELD(arg0, u32 *, 4) & 1) {
+    if (*(volatile u32 *)((u8 *)arg0 + 4) & 1) {
         return;
     }
     M2C_FIELD(arg0, u32 *, 4) |= 1;
     fn_8010C708(arg0);
 }
-
-#pragma global_optimizer on
+#pragma opt_common_subs reset
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
  s32 fn_801C8284(void *, s32);
  switch(arg1) {
@@ -26445,9 +26444,12 @@ void *fn_8011FCE4(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 fn_8011FD28(void *arg0, s32 arg1) {
  switch(arg1) {
- case 0x2A: M2C_FIELD(arg0,s32*,0x48) &= ~0x10; break;
- case 0x2B: M2C_FIELD(arg0,s32*,0x48) |= 0x10; return M2C_FIELD(arg0,ActorVt**,0x4C)->v44(3,1,-1);
+ case 0x2A: goto clear;
+ case 0x2B: goto set;
+ default: return (s32)arg0;
  }
+clear: M2C_FIELD(arg0,s32*,0x48) &= ~0x10; return (s32)arg0;
+set: M2C_FIELD(arg0,s32*,0x48) |= 0x10; return M2C_FIELD(arg0,ActorVt**,0x4C)->v44(3,1,-1);
 }
 #pragma cplusplus reset
 #pragma pop
