@@ -346,7 +346,7 @@ result=fn_800A3458(fn_800A6B18(),data,arg1-0x10);
 if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
 total=result+0x10;
 manager=fn_80095D1C(0x100d);
-result=fn_801D3280(manager,(void *)(swapSaveWord(M2C_FIELD(data,u32*,8))+(swapSaveWord(M2C_FIELD(data,u32*,4))+(u32)data)),1,arg1-total);
+result=fn_801D3280(manager,(void *)(swapSaveWord(M2C_FIELD(data,u32*,4))+((u32)data+swapSaveWord(M2C_FIELD(data,u32*,8)))),1,arg1-total);
 if(result<0) { fn_8000ED4C(lbl_803C96B0+0x69); return -1; }
 total+=result;
 M2C_FIELD(arg0,u32*,4)=swapSaveWord(total-swapSaveWord(M2C_FIELD(arg0,u32*,8)));
