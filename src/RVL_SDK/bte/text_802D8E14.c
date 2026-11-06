@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern const u32 lbl_803D7C60[24];
 typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
 static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
@@ -3468,6 +3469,42 @@ void fn_802F73BC(u32 arg0) {
  if(!value || value==arg0) { fn_802FB348(arg0,0); return; }
  }
  fn_802FB348(arg0,1);
+}
+
+void fn_802F7D70(void) {
+    void *fn_802F88B0();
+    s32 fn_802F83CC(void *);
+    extern u8 lbl_804DC788[];
+    extern u8 lbl_8041EE00[];
+    u8 *p;
+    u32 evt;
+    u8 flags;
+    void (*cb)(u32, u8);
+
+    p = fn_802F88B0();
+    evt = 0;
+    if (lbl_804DC788[0x414] >= 4) {
+        fn_802D8780((void *) 0x90003, lbl_8041EE00);
+    }
+    if (p != NULL) {
+        flags = p[0x64];
+        if (!(flags & 2)) {
+            flags |= 2;
+            p[0x64] = flags;
+            if (flags & 4) {
+                evt = *(u32 *) (p + 0x88) & 0x200;
+            }
+        }
+        if (flags & 4) {
+            evt |= fn_802F83CC(p);
+        }
+        if (evt != 0) {
+            cb = *(void (**)(u32, u8)) (p + 0x8C);
+            if (cb != NULL) {
+                cb(evt, p[0]);
+            }
+        }
+    }
 }
 
 M2C_UNK fn_802F7EFC(void *arg0,s32 arg1) {
