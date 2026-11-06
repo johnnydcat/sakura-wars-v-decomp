@@ -1,6 +1,5 @@
 /* Functions from 0x8007F45C to 0x80080BA4, found by decomp-toolkit. */
 #include "common.h"
-static inline void ScriptMarkProcessed(void *node) { M2C_FIELD(node,u32*,4) |= 0x4000; }
 typedef struct { s32 hi,lo; } ScriptPair;
 typedef struct ScriptEvent { s32 unk0, unk4; void *str; s32 unkC, unk10; } ScriptEvent;
 typedef union { u64 v; ScriptPair i; } ScriptWord;
