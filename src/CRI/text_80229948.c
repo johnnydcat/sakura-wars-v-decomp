@@ -32546,6 +32546,57 @@ void fn_802900A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80292B24(arg1, arg2 << 0xB, 0x800, arg3, arg0 + 0x24, 8);
 }
 
+s32 fn_802903D4(s32 arg0, s32 arg1, void *arg2) {
+M2C_UNK fn_80292B24(s32,s32,M2C_UNK,s32,s32,M2C_UNK);
+extern s32 lbl_8057010C;
+extern u8 lbl_8048A910[], lbl_803D2B50[];
+extern void *lbl_80570108;
+s32 p;
+if(!arg0) {
+const u8 *a=lbl_803D2B50+0x22F;
+const u8 *b=lbl_803D2B50+0x1A;
+if(!lbl_80570108) {lbl_8057010C=-203;return -203;}
+if(M2C_FIELD(lbl_80570108,s32*,0x40)) {
+fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,0x9D0);
+((void (*)(s32,void*,s32))M2C_FIELD(lbl_80570108,void**,0x40))(M2C_FIELD(lbl_80570108,s32*,0x44),lbl_8048A910,-100);
+}
+lbl_8057010C=-100;return -100;
+}
+if(arg1<0) {
+const u8 *a=lbl_803D2B50+0x22F;
+const u8 *b=lbl_803D2B50+0x1A;
+if(!lbl_80570108) {lbl_8057010C=-203;return -203;}
+if(M2C_FIELD(lbl_80570108,s32*,0x40)) {
+fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,0x9D3);
+((void (*)(s32,void*,s32))M2C_FIELD(lbl_80570108,void**,0x40))(M2C_FIELD(lbl_80570108,s32*,0x44),lbl_8048A910,-100);
+}
+lbl_8057010C=-100;return -100;
+}
+if(!arg2) {
+const u8 *a=lbl_803D2B50+0x22F;
+const u8 *b=lbl_803D2B50+0x1A;
+if(!lbl_80570108) {lbl_8057010C=-203;return -203;}
+if(M2C_FIELD(lbl_80570108,s32*,0x40)) {
+fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,0x9D6);
+((void (*)(s32,void*,s32))M2C_FIELD(lbl_80570108,void**,0x40))(M2C_FIELD(lbl_80570108,s32*,0x44),lbl_8048A910,-100);
+}
+lbl_8057010C=-100;return -100;
+}
+if(!(p=M2C_FIELD(arg2,s32*,0))) {
+const u8 *a=lbl_803D2B50+0x22F;
+const u8 *b=lbl_803D2B50+0x1A;
+if(!lbl_80570108) {lbl_8057010C=-203;return -203;}
+if(M2C_FIELD(lbl_80570108,s32*,0x40)) {
+fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,0x9EB);
+((void (*)(s32,void*,s32))M2C_FIELD(lbl_80570108,void**,0x40))(M2C_FIELD(lbl_80570108,s32*,0x44),lbl_8048A910,-100);
+}
+lbl_8057010C=-100;return -100;
+}
+fn_80292B24(arg0,arg1<<11,0x800,M2C_FIELD(arg2,s32*,4),p+0x24,8);
+M2C_FIELD(arg2,s32*,4)+=arg1;
+return 0;
+}
+
 s32 fn_80290664(s32 arg0, s32 arg1, s32 arg2) {
 extern void *lbl_80570108;
 switch(arg1) {
