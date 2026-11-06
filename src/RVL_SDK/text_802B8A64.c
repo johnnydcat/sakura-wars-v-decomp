@@ -377,6 +377,9 @@ static inline void WudWriteReg802C(u8 *p, void *data, u8 size, u32 address, void
     memcpy(cmd.data + 5, data, size);
     WudPush802C(p, cmd);
 }
+static inline void WudWriteByte802C(u8 *p, u8 value, u32 address, void (*callback)(s32, s32)) {
+    WudWriteReg802C(p, &value, 1, address, callback);
+}
 extern s32 lbl_805703A8;
 extern u8 lbl_805703B5;
 extern void (*lbl_8056F634)(void);
