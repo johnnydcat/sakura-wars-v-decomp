@@ -1,5 +1,14 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
+s32 left,available;
+char *out;
+if(len==maxlen)return len;
+path[len++]='/';
+available=maxlen-len;out=path+len;left=available;
+while(left && *name){*out++=*name++;--left;}
+return len+(available-left);
+}
 static inline volatile u32 *EXIRegistersForChannel(s32 chan) { return (volatile u32 *)(0xCD006800 + chan * 20); }
 volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 extern s32 lbl_80570580, lbl_80570584, lbl_8057058C;
@@ -816,8 +825,6 @@ return len+(available-left);
 #pragma inline_depth(3)
 s32 fn_80303D50(const char *path,void *fileInfo){
 s32 fn_803039D0(const char*);
-u32 fn_80304040(s32,char*,u32);
-extern char *FstStringStart_8057048C;
 M2C_UNK OSReport(const void*,...);
 extern FSTEntry *FstStart_80570490;
 extern s32 lbl_80570478;
@@ -825,43 +832,44 @@ extern char lbl_80420290[];
 char current[128];
 s32 entry=fn_803039D0(path);
 u32 length;
-s32 directory;
+u32 directory;
+extern char *FstStringStart_8057048C;
 if(entry<0){
 directory=lbl_80570478;
-if(directory==0)length=0;else {
-char *name0=FstStringStart_8057048C+(FstStart_80570490[directory].flagsAndName&0xffffff);
-s32 parent0=FstStart_80570490[directory].position;
-if(parent0==0)length=0;else {
-char *name1=FstStringStart_8057048C+(FstStart_80570490[parent0].flagsAndName&0xffffff);
-s32 parent1=FstStart_80570490[parent0].position;
-if(parent1==0)length=0;else {
-char *name2=FstStringStart_8057048C+(FstStart_80570490[parent1].flagsAndName&0xffffff);
-s32 parent2=FstStart_80570490[parent1].position;
-length=fn_80304040(parent2,current,128);
-if(length!=128){
-s32 available,left;char *out;
-current[length++]='/';
-available=128-length;out=current+length;left=available;
-while(left && *name2){*out++=*name2++;left--;}
-length+=available-left;
+{char *name;u32 len0;s32 left,available;char *out;s32 parent0;
+if(directory==0){length=0;}else {
+name=FstStringStart_8057048C+(FstStart_80570490[(s32)directory].flagsAndName&0xffffff);
+parent0=FstStart_80570490[(s32)directory].position;
+{char *name;u32 len1;s32 left,available;char *out;s32 parent1;
+if(parent0==0){len0=0;}else {
+name=FstStringStart_8057048C+(FstStart_80570490[(s32)parent0].flagsAndName&0xffffff);
+parent1=FstStart_80570490[(s32)parent0].position;
+{char *name;u32 len2;s32 left,available;char *out;s32 parent2;
+if(parent1==0){len1=0;}else {
+name=FstStringStart_8057048C+(FstStart_80570490[(s32)parent1].flagsAndName&0xffffff);
+parent2=FstStart_80570490[(s32)parent1].position;
+len2=fn_80304040(parent2,current,128);
+if(len2==128){len1=len2;}else {
+current[len2++]='/';
+available=128-len2;out=current+len2;left=available;
+while(left && *name){*out++=*name++;left--;}
+len1=len2+(available-left);
 }
+}}
+if(len1==128){len0=len1;}else {
+current[len1++]='/';
+available=128-len1;out=current+len1;left=available;
+while(left && *name){*out++=*name++;left--;}
+len0=len1+(available-left);
 }
-if(length!=128){
-s32 available,left;char *out;
-current[length++]='/';
-available=128-length;out=current+length;left=available;
-while(left && *name1){*out++=*name1++;left--;}
-length+=available-left;
+}}
+if(len0==128){length=len0;}else {
+current[len0++]='/';
+available=128-len0;out=current+len0;left=available;
+while(left && *name){*out++=*name++;left--;}
+length=len0+(available-left);
 }
-}
-if(length!=128){
-s32 available,left;char *out;
-current[length++]='/';
-available=128-length;out=current+length;left=available;
-while(left && *name0){*out++=*name0++;left--;}
-length+=available-left;
-}
-}
+}}
 if(length==128)current[127]=0;
 else{
 if(FstStart_80570490[directory].flagsAndName&0xff000000){
@@ -6204,6 +6212,7 @@ void GXSetGPFifo(void *arg0) {
  s32 enabled=OSDisableInterrupts();
  u32 reg;
  void *data;
+ u16 *cp;
  u32 count,end,write,read,low,high,size,base;
  gx=__GXData;
 
@@ -6232,6 +6241,7 @@ void GXSetGPFifo(void *arg0) {
  write=((GXFifoInfo*)arg0)->write;
  count=((GXFifoInfo*)arg0)->count;
  base=((GXFifoInfo*)arg0)->base;
+ fifo->base=base;
  fifo->end=end;
  fifo->size=size;
  fifo->high=high;
@@ -6240,14 +6250,20 @@ void GXSetGPFifo(void *arg0) {
  fifo->write=write;
  fifo->count=count;
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
- fifo->base=base;
- M2C_FIELD(__cpReg,volatile u16*,0x20)=((GXFifoInfo*)lbl_804E6A60)->base;
- M2C_FIELD(__cpReg,volatile u16*,0x24)=((GXFifoInfo*)lbl_804E6A60)->end;
- M2C_FIELD(__cpReg,volatile u16*,0x30)=((GXFifoInfo*)lbl_804E6A60)->count;
- M2C_FIELD(__cpReg,volatile u16*,0x34)=((GXFifoInfo*)lbl_804E6A60)->write;
- M2C_FIELD(__cpReg,volatile u16*,0x38)=((GXFifoInfo*)lbl_804E6A60)->read;
- M2C_FIELD(__cpReg,volatile u16*,0x28)=((GXFifoInfo*)lbl_804E6A60)->high;
- M2C_FIELD(__cpReg,volatile u16*,0x2C)=((GXFifoInfo*)lbl_804E6A60)->low;
+ cp=__cpReg;
+ M2C_FIELD(cp,volatile u16*,0x20)=((GXFifoInfo*)lbl_804E6A60)->base;
+ cp=__cpReg;
+ M2C_FIELD(cp,volatile u16*,0x24)=((GXFifoInfo*)lbl_804E6A60)->end;
+ cp=__cpReg;
+ M2C_FIELD(cp,volatile u16*,0x30)=((GXFifoInfo*)lbl_804E6A60)->count;
+ cp=__cpReg;
+ M2C_FIELD(cp,volatile u16*,0x34)=((GXFifoInfo*)lbl_804E6A60)->write;
+ cp=__cpReg;
+ M2C_FIELD(cp,volatile u16*,0x38)=((GXFifoInfo*)lbl_804E6A60)->read;
+ cp=__cpReg;
+ M2C_FIELD(cp,volatile u16*,0x28)=((GXFifoInfo*)lbl_804E6A60)->high;
+ cp=__cpReg;
+ M2C_FIELD(cp,volatile u16*,0x2C)=((GXFifoInfo*)lbl_804E6A60)->low;
  M2C_FIELD(__cpReg,volatile u16*,0x22)=(((GXFifoInfo*)lbl_804E6A60)->base>>16)&0x3FFF;
  M2C_FIELD(__cpReg,volatile u16*,0x26)=(((GXFifoInfo*)lbl_804E6A60)->end>>16)&0x3FFF;
  M2C_FIELD(__cpReg,volatile u16*,0x32)=(s32)((GXFifoInfo*)lbl_804E6A60)->count>>16;
