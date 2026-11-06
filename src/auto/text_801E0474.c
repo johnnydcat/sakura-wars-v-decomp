@@ -3613,7 +3613,7 @@ fn_801F5194(M2C_FIELD(p,void**,0xA0),M2C_FIELD(q,void**,0x494));
 fn_801F5304(M2C_FIELD(p,s32*,0xA0),fn_801F0F1C(id));
 }}break;}
 }
-for(i=0,p=arg0,q=arg0,r=(u8*)arg0+0x4A0;i<3;i++,p+=4,r+=36,q+=36){
+for(i=0,p=arg0,q=arg0,r=(u8*)arg0+0x4A0;i<3;i++,p+=4,q+=36,r+=36){
 if(M2C_FIELD(p,s32*,0xA0)){
 if(fn_801F50DC(M2C_FIELD(p,s32*,0xA0))==2)fn_801F5408(M2C_FIELD(p,s32*,0xA0),1);
 else if(fn_801F50DC(M2C_FIELD(p,s32*,0xA0))==6){
