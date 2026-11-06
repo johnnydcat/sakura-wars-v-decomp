@@ -6026,6 +6026,7 @@ return result;
 
 #pragma global_optimizer reset
 
+#pragma dont_inline reset
 void fn_802E7030(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, void (*arg5)(void *, void *, s8), void *arg6) {
     extern u8 lbl_804D8ED8[], lbl_8041C798[];
     void *fn_802E0ED0(void *);
@@ -8283,23 +8284,30 @@ void fn_802EE3EC(s32 arg0) {
     void *fn_802FDBC8(void *, void *, void *);
     M2C_UNK memset(void *, s32, s32);
     void *memcpy(void *, const void *, u32);
-    u16 req[4];
-    u16 flags = 0;
-    u8 *info;
+    struct {
+        u16 len;
+        u8 pad[2];
+        u16 uuid16;
+        u8 rest[14];
+    } req;
     void *rec;
+    u8 *info;
+    u16 flags = 0;
+    void *handle;
     u8 *n;
     u8 *m;
     u32 len;
 
-    req[0] = 2;
+    req.len = 2;
     info = lbl_804DBB98 + 0x38C;
-    req[2] = 0x1124;
+    handle = M2C_FIELD(lbl_804DBB98, void **, 0x388);
+    req.uuid16 = 0x1124;
     lbl_804DBB98[0x380] = 0;
     if (arg0 != 0) {
         M2C_FIELD(lbl_804DBB98, void (**)(s32, u16, void *), 0x384)(arg0, 0, NULL);
         return;
     }
-    rec = fn_802FDBC8(M2C_FIELD(lbl_804DBB98, void **, 0x388), req, NULL);
+    rec = fn_802FDBC8(handle, &req, NULL);
     if (rec == NULL) {
         M2C_FIELD(lbl_804DBB98, void (**)(s32, u16, void *), 0x384)(0xC, 0, NULL);
         return;
@@ -14932,7 +14940,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  u16 query[146];
  u32 handles[20];
  u8 *p;
- u8 *buffer,*out,*start;
+ u8 *start,*out,*buffer;
  u16 max,n,remaining;
  u32 index;
  u16 count;
@@ -14968,7 +14976,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  length=out;out+=2;
  *out++=count>>8;*out++=count;
  *out++=n>>8;*out++=n;
- { s32 end=index+n;
+ { s32 end=(u16)index+n;
  if(index<end) {
  if((u16)((u16)end-index)>8 && index<=(u16)end) {
  while((u16)index<end-8) {
