@@ -44,8 +44,10 @@ extern u8 lbl_8041D5C0[];
 static inline u8 *BteHidEntryByIndex(u8 index) {
 extern u8 lbl_804DBB98[];
 u8 *entry;
-if(lbl_804DBB98[0x400] && index<=16 && *(entry=lbl_804DBB98+index*0x34)) return entry;
-return 0;
+if(!lbl_804DBB98[0x400] || index>16) return 0;
+entry=lbl_804DBB98+index*0x34;
+if(!entry[0]) return 0;
+return entry;
 }
 #pragma pop
 
