@@ -4006,7 +4006,7 @@ if((s32)&v2.obj!=0){obj=v2.obj;if(obj!=NULL){count=M2C_FIELD(obj,s32*,8)-1;M2C_F
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer on
+#pragma global_optimizer off
 M2C_UNK fn_800A19D4(void *arg0) {
     s32 fn_800A6B60(void);
     s32 fn_800A3B68(void *, s32, s32, s32, s32);
