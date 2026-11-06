@@ -1,5 +1,8 @@
 /* Functions from 0x801ED068 to 0x801EDDF0, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_8044B898[],lbl_80408950[];
+extern const char lbl_803C66C8[];
+extern const f32 lbl_80574390,lbl_80574394;
 typedef struct { f32 x,y,z; u32 color; } DebugVertexED;
 extern const f32 lbl_805743A8,lbl_80574398,lbl_805743AC,lbl_805743B0,lbl_805743B4,lbl_805743B8,lbl_8057439C,lbl_805743BC,lbl_805743C0;
 
