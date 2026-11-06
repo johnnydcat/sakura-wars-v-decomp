@@ -7302,7 +7302,7 @@ void fn_80193BB0(void *arg0) {
         }
         goto block_43;
     case 4:
-        value = M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0;
+        value=StageHasPending193BB0(lbl_8056FFBC);
         if (value != 0) {
             fn_801C0CC0(M2C_FIELD(arg0, void **, 0x4C));
             break;
