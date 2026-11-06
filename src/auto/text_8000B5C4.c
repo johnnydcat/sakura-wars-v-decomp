@@ -6158,7 +6158,7 @@ s32 fn_80015A9C(void) {
             lbl_8056FD28 = 1;
         }
         if (lbl_8056FD28 != 0) {
-            switch (lbl_8056FD2C) {
+            switch (*(u32 *) &lbl_8056FD2C) {
             case 0:
 #pragma cplusplus on
                 task->v11();
@@ -24550,6 +24550,7 @@ void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     struct { f32 x, y, z; s32 w; } t;
     struct { f32 x, y, z; s32 w; } s;
     s32 rz, ry, rx;
+    f32 x, y, z;
     u32 id;
 
     if (SwapF32p_8004747C(&p[0]) >= lbl_805714D8) {
@@ -24557,25 +24558,21 @@ void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     }
     id = ((u32 *)p)[1];
     fn_8036AFF0(arg2, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24));
-    rx = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[7]));
+    rz = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[7]));
     ry = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[6]));
-    rz = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[5]));
-    {
-        f32 z = SwapF32p_8004747C(&p[4]);
-        f32 y = SwapF32p_8004747C(&p[3]);
-        f32 x = SwapF32p_8004747C(&p[2]);
-        *(s32 *)&t.y = 0; *(s32 *)&t.x = 0; *(s32 *)&t.z = 0; t.w = 0;
-        t.x = x; t.y = y; t.z = z;
-    }
+    rx = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[5]));
+    z = SwapF32p_8004747C(&p[4]);
+    y = SwapF32p_8004747C(&p[3]);
+    x = SwapF32p_8004747C(&p[2]);
+    *(s32 *)&t.y = 0; *(s32 *)&t.x = 0; *(s32 *)&t.z = 0; t.w = 0;
+    t.x = x; t.y = y; t.z = z;
     fn_8039E338((s32)mtx, (s32)mtx, (s32)&t);
-    fn_8039EA48((s32)mtx, (s32)mtx, rz, ry, rx);
-    {
-        f32 z = SwapF32p_8004747C(&p[10]);
-        f32 y = SwapF32p_8004747C(&p[9]);
-        f32 x = SwapF32p_8004747C(&p[8]);
-        *(s32 *)&s.y = 0; *(s32 *)&s.x = 0; *(s32 *)&s.z = 0; s.w = 0;
-        s.x = x; s.y = y; s.z = z;
-    }
+    fn_8039EA48((s32)mtx, (s32)mtx, rx, ry, rz);
+    z = SwapF32p_8004747C(&p[10]);
+    y = SwapF32p_8004747C(&p[9]);
+    x = SwapF32p_8004747C(&p[8]);
+    *(s32 *)&s.y = 0; *(s32 *)&s.x = 0; *(s32 *)&s.z = 0; s.w = 0;
+    s.x = x; s.y = y; s.z = z;
     fn_8039E3D0((s32)mtx, (s32)mtx, &s);
     id = ((u32 *)p)[1];
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void (**)(s32, void *, u32, f32), 0x74)(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
