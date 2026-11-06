@@ -6661,6 +6661,8 @@ u32 fn_802FE7B4(void) {
     return 0;
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_802FE894(u32 arg0) {
     typedef struct { u8 d[0x298]; } Ent;
     u16 i, j;
@@ -6692,6 +6694,7 @@ s32 fn_802FE894(u32 arg0) {
     }
     return 0;
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
