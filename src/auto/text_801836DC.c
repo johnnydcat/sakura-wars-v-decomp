@@ -4351,7 +4351,7 @@ void *fn_8018F848(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    p = ((void *(*)(s32, u32, s32, s32)) fn_800A6B60)(0, 0x554B5441, (s32)(lbl_804055F0 + 0x38), (s32)lbl_804055F0);
+    p = fn_800A6B60();
     M2C_FIELD(p, u32 *, 0x18) |= 0x0EF08000;
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 1) {
         sel = M2C_FIELD(lbl_8056FF68, s32 *, 0x30);
