@@ -6944,12 +6944,11 @@ void fn_802E9874(u8 *arg0) {
  u8 data[14];
  u8 addr[6];
  u8 status;
- s32 tmp, handle;
+ s32 handle;
  u8 kind, encryption;
  status=arg0[0];
- tmp=arg0[1]+(arg0[2]<<8);
+ handle=(arg0[1]+(arg0[2]<<8))&0xFFF;
  addr[5]=arg0[3];
- handle=tmp&0xFFF;
  addr[4]=arg0[4];
  addr[3]=arg0[5];
  addr[2]=arg0[6];
@@ -7859,7 +7858,7 @@ u8 fn_802EC364(u16 arg0) {
  return 1;
 }
 #pragma dont_inline reset
-#pragma scheduling 7400
+#pragma optimization_level 3
 s32 fn_802EC3E0(u32 a) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
