@@ -3,15 +3,6 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void WriteBoundedWord(u8 *base, u32 size, const u32 *info, u32 value) {
-if(info[0]+3<size) base[info[0]+3]=value;
-value>>=8;
-if(info[0]+2<size) base[info[0]+2]=value;
-value>>=8;
-if(info[0]+1<size) base[info[0]+1]=value;
-value>>=8;
-if(info[0]<size) base[info[0]]=value;
-}
 static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
     u32 value = 0;
     const u8 *p = base + pos;
@@ -346,18 +337,17 @@ s32 fn_800B035C(void*,s32*);
 s32 fn_800B04DC(void*,s32*);
 s32 *fn_800BE5A4(s32*);
 s32 result;
-u32 b=arg1[2];
-u32 a;
+u32 b=arg1[2], a=arg1[1];
 u32 size;
 u32 end;
 u32 offset;
 s32 *p;
-a=arg1[1];
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
+
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=(offset&0xffff00ff)|((b>>8)&0xff00);
 offset=(offset&0xffffff00)|(b>>24);
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 p=(s32*)((u8*)arg1+offset);
 end=size+(u32)p;
 
@@ -9747,20 +9737,20 @@ u32 *keys=(u32 *)((u8 *)arg0+0x484);
 u32 *items=(u32 *)((u8 *)arg0+0x84);
 s32 left=arg1;
 s32 right=arg2;
-u32 temp;
-u32 pivot=keys[arg1+(arg2-arg1)/2];
+s32 pivot=(s32)keys[arg1+(arg2-arg1)/2];
+s32 temp;
 while(left<right) {
-if(keys[left]<pivot) left++;
-else if(keys[right]>pivot) right--;
+if(keys[left]<(u32)pivot) left++;
+else if(keys[right]>(u32)pivot) right--;
 else {
-temp=items[left]; items[left]=items[right]; items[right]=temp;
-temp=keys[left]; keys[left]=keys[right]; keys[right]=temp;
+temp=(s32)items[left]; items[left]=items[right]; items[right]=(u32)temp;
+temp=(s32)keys[left]; keys[left]=keys[right]; keys[right]=(u32)temp;
 left++; right--;
 }
 }
 if(left==right) {
 if(arg2-arg1==1) return;
-{ s32 less=pivot>keys[left];
+{ s32 less=(u32)pivot>keys[left];
 if(less) left++;
 if(!less) right--;
 }
@@ -10392,14 +10382,14 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
 }
 
 void fn_800B7980(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    f32 dx;
     f32 dy;
+    f32 dx;
     f32 y4, x4, y3, x3, y2, x2, y1, x1;
     f32 d;
 
     if (M2C_FIELD(arg0, s32 *, 0x1C) < M2C_FIELD(arg0, s32 *, 0x18)) {
-        dx = M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
         dy = M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
+        dx = M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
         M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C, s32 *, 0) = 0;
         d = fn_8039DF20(dx * dx + dy * dy);
         x1 = M2C_FIELD(arg1, f32 *, 0);
@@ -18604,10 +18594,12 @@ extern "C" void fn_800C8F70(void *arg0) {
         M2C_FIELD(arg0, VEntry **, 0x8C)->v06(-1);
         M2C_FIELD(arg0, s32 *, 0x4C)++;
         break;
-    case 3:
-        M2C_FIELD(arg0, Vec12 *, 0x34) = *(Vec12 *)(s32 *)&lbl_803C9750;
+    case 3: {
+        Triple t = lbl_803C9750;
+        M2C_FIELD(arg0, Triple *, 0x34) = t;
         M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         break;
+    }
     }
 }
 #pragma cplusplus reset
@@ -27920,7 +27912,7 @@ void fn_800DE0C0(void *arg0) {
     case 1:
         obj = M2C_FIELD(arg0, void **, 0x70);
         if (obj != NULL && !(M2C_FIELD(obj, u32 *, 4) & 0x80000000)) {
-            M2C_FIELD(obj, TaskFlags *, 4).b3 = 1;
+            M2C_FIELD(obj, u32 *, 4) |= 0x10000000;
             M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572128;
             M2C_FIELD(arg0, s32 *, 0x4C)++;
         }
@@ -29048,8 +29040,9 @@ extern "C" M2C_UNK fn_800E11BC(M2C_UNK *, s32, M2C_UNK);
 extern "C" M2C_UNK fn_800E12F4();
 extern "C" M2C_UNK fn_803139F0(M2C_UNK, M2C_UNK, M2C_UNK);
 extern "C" M2C_UNK fn_80315350(M2C_UNK *, M2C_UNK);
-#pragma cplusplus off
-void fn_800E1084(void *arg0) {
+#pragma cplusplus on
+#pragma opt_propagation off
+extern "C" void fn_800E1084(void *arg0) {
     M2C_UNK sp8[8];
     u8 a;
 
@@ -29104,6 +29097,7 @@ void fn_800E1084(void *arg0) {
         *(volatile s16 *) 0xCC008000 = 0x1E0;
     }
 }
+#pragma opt_propagation reset
 #pragma cplusplus reset
 extern "C" M2C_UNK fn_800E11BC(M2C_UNK *arg0, s32 arg1, M2C_UNK arg2) {
     void *fn_802B8B90(void *, u32);
@@ -34120,17 +34114,17 @@ s32 fn_800ED0C0(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
 u32 *arg2=(u32 *)info;
+register u32 value;
 u32 shift,mask;
-u32 value;
 value=ReadBoundedWord(arg0,arg1,arg2[0]);
 shift=(arg2[1]+24)-(arg2[2]-1);
 mask=fn_800ED0C0(arg2[2]);
 value=(value&~(mask<<shift))|((arg3&mask)<<shift);
-if(arg2[0]+3<arg1) arg0[arg2[0]+3]=value;
+if(arg2[0]+3<arg1) *(arg0+arg2[0]+3)=value;
 value>>=8;
-if(arg2[0]+2<arg1) arg0[arg2[0]+2]=value;
+if(arg2[0]+2<arg1) *(arg0+arg2[0]+2)=value;
 value>>=8;
-if(arg2[0]+1<arg1) arg0[arg2[0]+1]=value;
+if(arg2[0]+1<arg1) *(arg0+arg2[0]+1)=value;
 value>>=8;
 if(arg2[0]<arg1) arg0[arg2[0]]=value;
 return 1;
