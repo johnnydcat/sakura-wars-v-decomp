@@ -1,6 +1,13 @@
 /* Functions from 0x80070DA4 to 0x800746D4, found by decomp-toolkit. */
 #include "common.h"
 
+extern char *lbl_8056EFB0;
+extern char *lbl_8056EFBC;
+extern const char lbl_8056EFC0;
+extern char *lbl_803E81D0[];
+extern const f32 lbl_80571850;
+
+
 extern u8 lbl_8043B210[];
 extern const f32 lbl_80571838;
 void fn_800A6B68(void *,s32,s32);
