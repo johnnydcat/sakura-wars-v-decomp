@@ -4,9 +4,8 @@ static inline u8 ReadBitAB7B4(void *p) {
 u8 value;
 if (--M2C_FIELD(p,u8*,0x2034)==0) {
 u8 *src=M2C_FIELD(p,u8**,0x20);
-value=*src;
-M2C_FIELD(p,u8**,0x20)=src+1;
-M2C_FIELD(p,u8*,0x2035)=~value;
+M2C_FIELD(p,u8*,0x2035)=~*src++;
+M2C_FIELD(p,u8**,0x20)=src;
 M2C_FIELD(p,u8*,0x2034)=8;
 }
 value=M2C_FIELD(p,u8*,0x2035);
