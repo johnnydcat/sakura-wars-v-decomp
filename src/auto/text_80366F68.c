@@ -1,6 +1,7 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 typedef struct TexturedQuadVertex { f32 x,y,z,u,v; u32 color; } TexturedQuadVertex;
+typedef struct QuadRenderFlags { u8 pad[0x4D]; u8 upper:5; u8 mode:3; } QuadRenderFlags;
 extern u8 lbl_803D89E0[];
 M2C_UNK fn_8039F0F0(void *, ...);
 u32 fn_8037EF34(u32);
@@ -9712,7 +9713,7 @@ extern Cmd12 lbl_80439428; extern u8 lbl_803DA160[];
 M2C_UNK fn_80379EB8(void *,...);
 void *fn_8037CF7C(s32,s32);
 s32 fn_8037D2CC(s32,s32,s32);
-Cmd12 a,b,c,d;
+CommandWords12 a,b,c,d;
 u8 *base=(u8*)&lbl_80439428;
 s32 state=M2C_FIELD(arg0,s32*,0x38);
 if(state==0)goto zero;
@@ -9724,13 +9725,13 @@ if(state==5)goto five;
 if(state==6)return 1;
 return fn_8037AA3C(arg0,1);
 zero:
-if(M2C_FIELD(arg0,s16*,0x16)==0) {M2C_FIELD(arg0,s32*,0x38)=state+1;a=*(Cmd12*)(base+72); if(!fn_8037A984(arg0,&a,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54)))return fn_8037AA3C(arg0,3);return 0;}
+if(M2C_FIELD(arg0,s16*,0x16)==0) {M2C_FIELD(arg0,s32*,0x38)=state+1;a=*(CommandWords12*)(base+72); if(!fn_8037A984(arg0,&a,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54)))return fn_8037AA3C(arg0,3);return 0;}
 one:
 M2C_FIELD(arg0,s32*,0x38)=1;
-if(M2C_FIELD(arg0,s32*,0x28)<0) {M2C_FIELD(arg0,s32*,0x38)=2;b=*(Cmd12*)(base+84); if(!fn_8037A984(arg0,&b,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54)))return fn_8037AA3C(arg0,3);return 0;}
+if(M2C_FIELD(arg0,s32*,0x28)<0) {M2C_FIELD(arg0,s32*,0x38)=2;b=*(CommandWords12*)(base+84); if(!fn_8037A984(arg0,&b,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54)))return fn_8037AA3C(arg0,3);return 0;}
 two:
 M2C_FIELD(arg0,s32*,0x38)=2;
-if(M2C_FIELD(arg0,u32*,0x50)>=M2C_FIELD(arg0,u32*,0x28)){fn_80379EB8(lbl_803DA160+0x28);return fn_8037AA3C(arg0,13);}
+if(M2C_FIELD(arg0,u32*,0x28)<=M2C_FIELD(arg0,u32*,0x50)){fn_80379EB8(lbl_803DA160+0x28);return fn_8037AA3C(arg0,13);}
 if(M2C_FIELD(arg0,s32*,0x54)) {
 if(M2C_FIELD(arg0,u32*,0x50)+M2C_FIELD(arg0,u32*,0x54)>M2C_FIELD(arg0,u32*,0x28)){
 fn_80379EB8(lbl_803DA160+0x38);M2C_FIELD(arg0,u32*,0x54)=M2C_FIELD(arg0,u32*,0x28)-M2C_FIELD(arg0,u32*,0x50);}}
@@ -9744,10 +9745,10 @@ if(!M2C_FIELD(arg0,s32*,0x24)){fn_80379EB8(lbl_803DA160+0x6D);return fn_8037AA3C
 M2C_FIELD(arg0,s32*,0x38)++;
 four:
 M2C_FIELD(arg0,s32*,0x38)++;
-c=*(Cmd12*)(base+96); if(!fn_8037A984(arg0,&c,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54)))return fn_8037AA3C(arg0,3);return 0;
+c=*(CommandWords12*)(base+96); if(!fn_8037A984(arg0,&c,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54)))return fn_8037AA3C(arg0,3);return 0;
 five:
 M2C_FIELD(arg0,s32*,0x38)=state+1;
-d=*(Cmd12*)(base+108); if(!fn_8037A984(arg0,&d,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x24),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54)))return fn_8037AA3C(arg0,3);return 0;
+d=*(CommandWords12*)(base+108); if(!fn_8037A984(arg0,&d,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x24),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54)))return fn_8037AA3C(arg0,3);return 0;
 }
 #pragma global_optimizer reset
 
@@ -12559,7 +12560,7 @@ void *fn_80380FF4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  if(!M2C_FIELD(arg0,void**,0x20)){
  fn_803765CC(arg0,1,lbl_803DA888+15);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
  }
- for(i=0;i<arg4-1;i++)M2C_FIELD(M2C_FIELD(arg0,u8**,0x20)+i*28,void**,16)=M2C_FIELD(arg0,u8**,0x20)+(i+1)*28;
+ for(i=0;i<arg4-1;i++)((u32 (*)[7])M2C_FIELD(arg0,void**,0x20))[i][4]=(u32)&((u32 (*)[7])M2C_FIELD(arg0,void**,0x20))[i+1];
  M2C_FIELD(M2C_FIELD(arg0,u8**,0x20)+(arg4-1)*28,void**,16)=0;
  M2C_FIELD(arg0,void**,0x24)=M2C_FIELD(arg0,void**,0x20);
  }
