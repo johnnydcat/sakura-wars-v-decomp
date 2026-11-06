@@ -1406,7 +1406,6 @@ void *fn_800F0778(void *arg0, s32 arg1) {
 }
 
 #pragma fp_contract off
-#pragma opt_lifetimes on
 void fn_800F07E4(void *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
@@ -1437,7 +1436,8 @@ void fn_800F07E4(void *arg0) {
     }
     if (obj != NULL) {
         fn_801AF97C(obj, 0);
-        for (i = 0; i < count; list++, i++) {
+        i = 0;
+        while (i < count) {
             actor = *list;
             height = M2C_FIELD(actor, f32 *, 0x264);
             height = fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height;
@@ -1462,10 +1462,11 @@ void fn_800F07E4(void *arg0) {
                     }
                 }
             }
+            list++;
+            i++;
         }
     }
 }
-#pragma opt_lifetimes reset
 #pragma fp_contract reset
 
 #pragma cplusplus on
@@ -3063,8 +3064,8 @@ void fn_800F3340(void *arg0) {
 #pragma opt_strength_reduction off
 extern "C" void fn_800F33B8(void *arg0, s32 arg1) {
     void fn_800F3A24(void *);
-    void fn_800F3BB0(void *);
     void fn_800F3C08(s32);
+    void fn_800F3BB0(void *);
     void fn_800F3C10(void *);
     void fn_800F3C7C(void *);
     void fn_800F3DE4(void *);
@@ -17542,6 +17543,7 @@ void fn_8010DEF8(void *arg0) {
 }
 
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_8010DFFC(void *arg0) {
     M2C_UNK fn_801C8D28(void *);
     extern s32 lbl_8056FFBC;
@@ -17611,6 +17613,7 @@ void fn_8010DFFC(void *arg0) {
         }
     }
 }
+#pragma opt_propagation reset
 #pragma opt_common_subs reset
 s32 fn_8010E1D8(void *arg0, s32 arg1) {
     s32 fn_801B4334(s32, s32);
