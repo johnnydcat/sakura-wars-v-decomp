@@ -1,5 +1,9 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
+#pragma cplusplus reset
+extern const f32 lbl_80575788,lbl_8057578C,lbl_80575790,lbl_80575794,lbl_80575798,lbl_8057579C,lbl_805757A0;
 M2C_UNK fn_80379EB8(void *, ...);
 extern u8 lbl_8056CF70[1536];
 typedef struct { u32 words[12]; } MatrixWords48;
@@ -8709,7 +8713,8 @@ return arg1->radius*arg1->radius >= distances.z*distances.z+(distances.x*distanc
 }
 
 #pragma dont_inline off
-s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
+#pragma cplusplus on
+extern "C" s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
 f32 fn_80377728(const void*,const void*);
 void fn_8037860C(s32,s32);
 void fn_80378D00(void*,void*,f32*);
@@ -8738,11 +8743,18 @@ if(fn_80377728(arg1,&arg1->end)<lbl_805757BC){
 fn_8039EBFC(&sphere,(s32)arg1,16);sphere[4]=arg1->radius;
 return fn_80376F40(arg0,(CollSphere*)sphere);
 }
-SetCollisionSegment(segment,arg1->end.z,arg1->end.y,arg1->end.x,arg1->start.z,arg1->start.y,arg1->start.x);
+{
+f32 ez,ey,ex,z,y,x;
+x=arg1->start.x;y=arg1->start.y;z=arg1->start.z;
+ex=arg1->end.x;ey=arg1->end.y;ez=arg1->end.z;
+segment[0].x=x;segment[0].y=y;segment[0].z=z;
+segment[1].x=ex;segment[1].y=ey;segment[1].z=ez;
+}
 for(i=0;i<12;i++){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
 fn_80378D00(segment,triangle,&distance);
 if(distance<=arg1->radius)return 1;
+#pragma cplusplus reset
 }
 for(i=0;i<12;i+=2){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
