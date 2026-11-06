@@ -1436,7 +1436,7 @@ void fn_80229948(void) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8022B988(void);
@@ -14167,25 +14167,26 @@ s32 fn_80245900(void) {
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
 M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
+    struct HookSlot (*slots)[6];
     struct HookSlot *slot;
     s32 i;
     s32 result;
-    HookState *state;
-    s32 *running;
     s32 (*fn)(s32);
     s32 arg;
+    s32 *running;
+    HookState *state;
 
     state = &lbl_80460E38;
     result = 0;
-    running = &state->running[0];
-    slot = &state->slots[0][0] + 12;
-    for (i = 0; i < 6; i++, slot++) {
+    slots = state->slots;
+    running = state->running;
+    for (i = 0, slot = slots[2]; i < 6; i++, slot++) {
         fn = slot->fn;
         arg = slot->arg;
-        if (fn != NULL) {
-            *(running + 2) = 1;
+        if (fn) {
+            running[2] = 1;
             result |= fn(arg);
-            *(running + 2) = 0;
+            running[2] = 0;
         }
     }
     state->counts[2]++;
@@ -14235,7 +14236,6 @@ s32 fn_80245BD0(void) {
 
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-#pragma opt_common_subs off
 s32 fn_80245C60(void) {
  HookState *state;
  s32 result;
@@ -14252,13 +14252,12 @@ s32 fn_80245C60(void) {
  running = state->running;
  slot = slots[7];
  for (i=0;i<6;i++) {
- slot = &slots[7][0] + i; fn=slot->fn; arg=slot->arg;
- if(fn) { running[7]=1; result |= fn(arg); running[7]=0; }
+ slot = &slots[7][i]; fn=slot->fn; arg=slot->arg;
+ if(fn) { state->running[7]=1; result |= fn(arg); state->running[7]=0; }
  }
- counts=state->counts; counts[7]++;
+ state->counts[7]++;
  return result;
 }
-#pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 M2C_UNK fn_80245CF0(void) {
@@ -15521,6 +15520,10 @@ void fn_80249158(void) {
 }
 
 void fn_80249188(void) {
+    typedef struct Cb {
+        void (*func)(s32);
+        s32 arg;
+    } Cb;
     M2C_UNK fn_802BB4A0(void);
     M2C_UNK fn_80245990(s32, s32);
     M2C_UNK fn_803540A0(volatile void *);
@@ -15528,6 +15531,7 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile s32 *p = lbl_80462198;
+    volatile Cb *cb = (volatile Cb *) &p[0x68 / 4];
     s32 tmp;
 
     while (p[0x9D8 / 4] == 1) {
@@ -15538,7 +15542,7 @@ void fn_80249188(void) {
             fn_803540A0(&p[0x398 / 4]);
             func = (void (*)(s32)) p[0x68 / 4];
             if (func != NULL) {
-                func(callback_get_arg(&p[0x68 / 4]));
+                func(cb->arg);
             }
         }
     }
@@ -20055,16 +20059,15 @@ s32 fn_8025367C(void *arg0) {
 
 #pragma sdata2_threshold 0
 void fn_802536D4(void *arg0, s32 arg1, f32 arg2) {
-    f32 temp_f0;
+    s32 temp_r5;
     s32 var_r31;
-    s32 n;
+    f32 temp_f0;
 
-    n = M2C_FIELD(arg0, s32 *, 0xC);
-    temp_f0 = n / 8 / 2048 * 2048;
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
+    temp_f0 = M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048;
     var_r31 = temp_f0 * arg2;
-    n = M2C_FIELD(arg0, s32 *, 0x50C);
-    if (var_r31 > n) {
-        var_r31 = n;
+    if (var_r31 > temp_r5) {
+        var_r31 = temp_r5;
     }
     fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C), var_r31);
     fn_8024DEF4(arg0, var_r31);
@@ -27094,6 +27097,8 @@ M2C_FIELD(arg0,s32*,252)=0;
 return (s32)arg0;
 }
 
+#pragma push
+#pragma opt_propagation off
 s32 fn_8026DFA8(s32 *arg0) {
     if (inline_8026DDDC(arg0) != 0) {
         return inline_8026DCA4_global(0xFF020103);
@@ -27101,7 +27106,7 @@ s32 fn_8026DFA8(s32 *arg0) {
     *arg0 = 1;
     return 0;
 }
-
+#pragma pop
 s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2) {
     s32 fn_8021C64C(void *, s8 *, s32);
     extern s8 lbl_803D17E0[];
@@ -39066,8 +39071,6 @@ void fn_8028690C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
 
-#pragma push
-#pragma peephole off
 M2C_UNK fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
@@ -39088,7 +39091,6 @@ M2C_UNK fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
-#pragma pop
 
 void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 1) {
