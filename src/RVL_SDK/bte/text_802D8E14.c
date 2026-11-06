@@ -1985,6 +1985,17 @@ fn_802F3974(arg0,0,p);
 }
 }
 
+void *fn_802F69F8(s32 arg0,s32 arg1) {
+ u8 *p; void *result=NULL;
+ if((u32)arg1>=0x40U) {
+ p=lbl_804DBFA0+(u16)(arg1-0x40)*0x7C;
+ result=p+0x178;
+ if(!p[0x178]) result=NULL;
+ else if(arg0!=0 && (u32)arg0!=M2C_FIELD(result,u32*,0x10)) result=NULL;
+ }
+ return result;
+}
+
 void *fn_802F6A54(s16 arg0) {
 u8 *p=lbl_804DBFA0+0x650;
 s32 i;
