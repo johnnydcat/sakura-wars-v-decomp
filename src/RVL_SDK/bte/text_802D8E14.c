@@ -6722,18 +6722,6 @@ s32 fn_802E90FC() {
     return 0;
 }
 
-static inline void BtuHcifDisconnectCompEvt(u8 *p) {
-    s32 fn_802F35CC(u16, u8);
-    u16 handle;
-    u8 reason;
-    p++;
-    handle = (p[0] + (p[1] << 8)) & 0xFFF;
-    reason = p[2];
-    if (!((u8 (*)(u16, u8))fn_802F35CC)(handle, reason)) {
-        ((void (*)(u16, u8))fn_802E5B9C)(handle, reason);
-    }
-    ((void (*)(u16, u8))fn_802E82E8)(handle, reason);
-}
 void fn_802E9130(u8 *msg) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041CC50[];
@@ -15221,14 +15209,14 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
             }
         } else if ((s32)len == 16) {
             if (fn_803028D0(next)) {
-                if (p[0] == 0 && p[1] == 0) {
-                    next = p + 0x10;
+                if (next[0] == 0 && next[1] == 0) {
                     M2C_FIELD(out, u16 *, 6) = (M2C_FIELD(out, u16 *, 6) & 0xF000) | 2;
-                    M2C_FIELD(out, u16 *, 8) = (u16)((p[2] << 8) + p[3]);
+                    M2C_FIELD(out, u16 *, 8) = (u16)((next[2] << 8) + next[3]);
+                    next += 0x10;
                 } else {
-                    next = p + 0x10;
                     M2C_FIELD(out, u16 *, 6) = (M2C_FIELD(out, u16 *, 6) & 0xF000) | 4;
-                    M2C_FIELD(out, u32 *, 8) = ((p[0] << 24) + (p[1] << 16)) + (p[3] + (p[2] << 8));
+                    M2C_FIELD(out, u32 *, 8) = ((next[0] << 24) + (next[1] << 16)) + (next[3] + (next[2] << 8));
+                    next += 0x10;
                 }
             } else {
                 dst = out + 8;
