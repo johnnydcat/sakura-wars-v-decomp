@@ -606,6 +606,7 @@ void fn_802FB554(void *arg0, s32 arg1, s32 arg2) {
     fn_802FD1EC(temp_r31, 0x3C);
 }
 
+#pragma global_optimizer off
 void fn_802FB778(s32 arg0,s32 arg1,s32 arg2) {
 void *fn_802F88B0();
 M2C_UNK fn_802FBFF0(s32,s32,s32,s32);
@@ -622,7 +623,6 @@ break;
 }
 }
 #pragma global_optimizer reset
-#pragma peephole reset
 void fn_802FB810(void) {
 void *fn_802F88B0();
 M2C_UNK fn_802FA1A8(void*,s32,s32);
@@ -656,6 +656,7 @@ fn_802FD638(arg0,(s32)buffer);
 }
 }
 
+#pragma global_optimizer reset
 void fn_802FD5FC(void *arg0) {
     u16 temp_r4;
 
@@ -1246,6 +1247,48 @@ M2C_FIELD(buffer,u16*,2)=out-start;
 fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
 }
+
+u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
+ u32 length,size;
+ s32 type;
+ u8 *p,*end;
+ u8 header;
+ *arg2=0;
+ header=*arg0;
+ type=header&7;
+ if((u32)(header>>3)!=6) return arg0+1;
+ switch(type) {
+ case 5: length=arg0[1];p=arg0+2;break;
+ case 6: length=(u16)((arg0[1]<<8)+arg0[2]);p=arg0+3;break;
+ case 7: length=((arg0[2]<<16)+arg0[4])+((arg0[1]<<24)+(arg0[3]<<8));p=arg0+5;break;
+ default:return arg0+1;
+ }
+ if(length>arg1) return p;
+ end=p+length;
+ while(p<end) {
+ header=*p++;
+ type=header&7;
+ if((u32)(header>>3)!=1) return p;
+ switch(type) {
+ case 1:size=2;break;
+ case 2:size=4;break;
+ case 5:size=*p++;break;
+ case 6:size=(u16)((p[0]<<8)+p[1]);p+=2;break;
+ case 7:size=((p[0]<<24)+(p[1]<<16))+(p[3]+(p[2]<<8));p+=4;break;
+ default:return 0;
+ }
+ if(size==2) {
+ arg2[*arg2*2+1]=(p[0]<<8)+p[1];p+=2;
+ arg2[*arg2*2+2]=arg2[*arg2*2+1];
+ } else if(size==4) {
+ arg2[*arg2*2+1]=(p[0]<<8)+p[1];
+ arg2[*arg2*2+2]=(p[2]<<8)+p[3];p+=4;
+ } else return 0;
+ if(++*arg2>=16) return 0;
+ }
+ return p;
+}
+
 #pragma global_optimizer reset
 u8 *fn_80302800(u8 *p, u8 type, u32 *len) {
     switch (type & 7) {
