@@ -15449,6 +15449,10 @@ M2C_UNK fn_80108D5C(void *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
+
+void fn_80108E04(void *arg0) {
+}
+
 #pragma dont_inline off
 
 s32 fn_8010A2B0(s32 arg0, s32 arg1) {
@@ -26863,8 +26867,8 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
 #define OWN M2C_FIELD(arg0, void **, 0x4C)
 #define OWNI M2C_FIELD(arg0, s32 *, 0x4C)
 
-    resId = 0x45;
     alt = fn_801C1A10(OWN) == 1;
+    resId = 0x45;
     if (alt) {
         resId = 0x43;
     }
@@ -26950,7 +26954,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
                 f = lbl_80572998 * fn_80381560(i) + lbl_805729C8;
             }
             desc.scale = f;
-            M2C_FIELD(arg0, s32 *, 0xC4 + i * 4) = fn_80381544(f);
+            M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0xC4) = fn_80381544(f);
             desc.a = lbl_80572994;
             desc.one = 1;
             desc.b = lbl_805729CC;
@@ -27051,7 +27055,7 @@ extern "C" void fn_80120BCC(void *arg0, s32 arg1) {
             desc.one = 1;
             desc.b = lbl_805729BC;
             desc.zero = 0;
-            M2C_FIELD(arg0, s32 *, 0xC4 + i * 4) = fn_80381544(f);
+            M2C_FIELD((u8 *) arg0 + i * 4, s32 *, 0xC4) = fn_80381544(f);
             for (j = 0; j < 3; j++) {
                 k = j + base;
                 desc.anim = GetActorAnimationA9B8(OWN, animId, k);
@@ -30084,9 +30088,9 @@ void fn_8012B3A4(s32 arg0) {
     fn_8012B2AC(arg0 - 0x34);
 }
 
-void fn_8012B3AC(s32 arg0) {
-    M2C_UNK fn_80129560(s32);
-    fn_80129560(arg0 - 0x34);
+void fn_8012B3AC(s32 arg0, s32 arg1) {
+    void fn_80129560(u8 *, s32);
+    fn_80129560((u8 *)(arg0 - 0x34), arg1);
 }
 
 void fn_8012B3B4(s32 arg0, s32 arg1) {
