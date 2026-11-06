@@ -6,21 +6,7 @@ extern u16 lbl_80570336;
 extern s32 lbl_80570368,lbl_80570380;
 extern char *lbl_8056F640;
 extern void (*lbl_80570348)(void),(*lbl_8057034C)(void),(*lbl_80570350)(void),(*lbl_80570354)(void);
-#pragma dont_inline off
-static inline s32 OpenUsbConfigured_802D7F00(u32 vid,u32 pid) {
-extern u32 lbl_80570420,lbl_8057041C;
-extern s32 lbl_8056F6A4;
-extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
-s32 fn_802B90A0(s32,s32,s32,s32*);
-s32 handle;
-if(lbl_80570420==1){
-if(lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,(u16)vid,(u16)pid);
-else if(lbl_8057041C==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,(u16)vid,(u16)pid);
-}else handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,(u16)vid,(u16)pid);
-if(handle>=0)lbl_8056F6A4=handle;
-return handle;
-}
-#pragma dont_inline reset
+
 
 typedef struct WudWriteHeader { s32 address; u8 size; } WudWriteHeader;
 typedef struct WudPatchData { u8 header[8]; u8 data[1]; } WudPatchData;
@@ -4113,11 +4099,11 @@ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 void fn_8034B0C0(void*); void OSCreateAlarm(void*);
 s64 OSGetTime(void); void fn_8034B030(void*,s64,s64,void(*)(void));
 M2C_UNK memset(void*,s32,s32); M2C_UNK memcpy(void*,void*,s32);
-u8 *base=lbl_804AA480;
 s32 level,inner,busy;
 u8 count;
-DevLruNode *node;
-u8 *key,*name,*address,*buf;
+u8 *buf,*address,*name,*key;
+DevLruNode *node; s32 i;
+u8 *base=lbl_804AA480;
 fn_802D33E0((s32)lbl_804198F4);
 level=OSDisableInterrupts();
 inner=OSDisableInterrupts();
@@ -4127,21 +4113,21 @@ if(busy) fn_8034B0C0(base+0x710);
 buf=lbl_804AAD38;
 memset(buf+1,0,0x2bc);
 node=*(DevLruNode**)(lbl_804AA480+0x64);
-address=buf+1;name=buf+7;
+i=0;
 while(node) {
-memcpy(address,node->dev+0x40,6);
-memcpy(name,node->dev,0x40);
-node=node->newer; address+=0x46;name+=0x46;
+memcpy(buf+1+i*0x46,node->dev+0x40,6);
+memcpy(buf+7+i*0x46,node->dev,0x40);
+node=node->newer; i++;
 }
 inner=OSDisableInterrupts();count=lbl_804AA480[0x12];OSRestoreInterrupts(inner);
 lbl_804AAD38[0]=count;
 buf=lbl_804AC3E0;memset(buf+1,0,0x204);
 if(arg0) {
 node=*(DevLruNode**)(lbl_804AA480+0x14);
-address=buf+1;name=buf+7;key=buf+0x47;
+i=0;
 while(node) {
-memcpy(address,node->dev+0x40,6);memcpy(name,node->dev,0x40);memcpy(key,node->dev+0x46,0x10);
-node=node->newer;address+=0x56;name+=0x56;key+=0x56;
+memcpy(buf+1+i*0x56,node->dev+0x40,6);memcpy(buf+7+i*0x56,node->dev,0x40);memcpy(buf+0x47+i*0x56,node->dev+0x46,0x10);
+node=node->newer;i++;
 }
 inner=OSDisableInterrupts();count=lbl_804AA480[0x13];OSRestoreInterrupts(inner);
 lbl_804AC3E0[0]=count;
@@ -5324,6 +5310,7 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
     u32 i;
     u32 *fst;
     BOOL same;
+    u8 *loc;
 
     dir = M2C_FIELD(handle, u32 *, 0x18);
     fst = M2C_FIELD(handle, u32 **, 4);
@@ -5353,14 +5340,17 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
         for (ptr = path; *ptr != '\0' && *ptr != '/'; ptr++) {
         }
         isDir = (*ptr == '\0') ? FALSE : TRUE;
+        loc = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
         length = ptr - path;
         for (i = dir + 1; i < fst[dir * 3 + 2]; i = (fst[i * 3] & 0xFF000000) ? fst[i * 3 + 2] : i + 1) {
+        again:
             if (!(fst[i * 3] & 0xFF000000) && isDir == TRUE) {
                 continue;
             }
             str = M2C_FIELD(handle, s8 **, 0x10) + (fst[i * 3] & 0xFFFFFF);
             if (str[0] == '.' && str[1] == '\0') {
-                continue;
+                i++;
+                goto again;
             }
             p = path;
             s = str;
@@ -5370,11 +5360,11 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
                 a = *s++;
                 big = TRUE;
                 if ((u32)a <= 0xFF) big = FALSE;
-                if (!big) a = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[a];
+                if (!big) a = M2C_FIELD(loc, u8 **, 0x10)[a];
                 b = *p++;
                 big = TRUE;
                 if ((u32)b <= 0xFF) big = FALSE;
-                if (!big) b = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[b];
+                if (!big) b = M2C_FIELD(loc, u8 **, 0x10)[b];
                 if (b != a) {
                     same = FALSE;
                     goto done;
