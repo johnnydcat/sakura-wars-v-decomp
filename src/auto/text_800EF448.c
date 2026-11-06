@@ -33097,7 +33097,7 @@ s32 fn_8012E640(s32 arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_loop_invariants off
-M2C_UNK fn_8012E650(void *arg0) {
+void fn_8012E650(void *arg0) {
     s32 fn_8001B7A4(void *, s32);
     void *fn_8018667C(s32, s32);
     M2C_UNK fn_8036BD48(s32, s32, s32);
