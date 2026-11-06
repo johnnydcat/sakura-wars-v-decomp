@@ -107,8 +107,8 @@ static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
  for (i = 0; i < 4; i++, p += 4) {
   cv.w.lo = M2C_FIELD(arg0,s32*,0x84) ^ 0x80000000;
   cv.w.hi = 0x43300000;
-  fn_80319D70(M2C_FIELD(p,void**,0x2AC), (f32)(cv.d - *(const f64*)((const u8*)pool + 0x310)) / pool[0x30C/4]);
-  fn_80319D80(M2C_FIELD(p,void**,0x2AC), 1);
+  ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), (f32)(cv.d - *(const f64*)((const u8*)pool + 0x310)) / pool[0x30C/4]);
+  ((void (*)(void *, s32))fn_80319D80)(M2C_FIELD(p,void**,0x2AC), 1);
  }
 }
 static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
@@ -3636,7 +3636,8 @@ void fn_8031F850(s32 arg0, s32 arg1) {
 
 #pragma push
 #pragma dont_inline on
-void fn_803201F0(void *arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" void fn_803201F0(void *arg0, s32 arg1) {
  const f32 *pool = lbl_803D80A8;
  u8 *obj;
  void *o;
@@ -3650,22 +3651,18 @@ void fn_803201F0(void *arg0, s32 arg1) {
  union { f64 d; struct { u32 hi, lo; } w; } cv, cv2;
  if (M2C_FIELD(arg0,s32*,0x14) == 2) {
   obj = ((u8*(*)(void*))fn_8031A0E0)(M2C_FIELD((u8*)arg0+arg1*4,void**,0x2AC));
-  x = pool[0x340/4] * M2C_FIELD(obj,f32*,8);
-  y = pool[0x344/4] * M2C_FIELD(obj,f32*,0xC);
-  x *= pool[0x31C/4];
-  y *= pool[0x31C/4];
+  x = pool[0x340/4] * M2C_FIELD(obj,f32*,8) * pool[0x31C/4];
+  y = pool[0x344/4] * M2C_FIELD(obj,f32*,0xC) * pool[0x31C/4];
   if (M2C_FIELD(arg0,u8*,0x8F)) {
    o = M2C_FIELD(arg0,void**,4);
    x *= M2C_FIELD(o,f32*,0x34);
    y *= M2C_FIELD(o,f32*,0x38);
   }
-  o = M2C_FIELD(arg0,void**,0x250);
-  M2C_FIELD(M2C_FIELD(o,void**,0),void(**)(void*,s32,s32,s32,s32,void*,f32,f32),0x30)(o,arg1,M2C_FIELD(obj,s32*,0x10),M2C_FIELD(obj,s32*,0x14),M2C_FIELD(obj,s32*,0x18),obj,x,-y);
+  M2C_FIELD(arg0,VPointer250**,0x250)->SetPointer(arg1,M2C_FIELD(obj,s32*,0x10),M2C_FIELD(obj,s32*,0x14),M2C_FIELD(obj,s32*,0x18),obj,x,-y);
   btn = M2C_FIELD(obj,u32*,0x10);
   if ((btn & 0x8000) && M2C_FIELD(arg0,s32*,0x14) == 2) {
    if (M2C_FIELD(arg0,s32*,0) == 1) {
-    o = M2C_FIELD(arg0,void**,0x250);
-    M2C_FIELD(M2C_FIELD(o,void**,0),void(**)(void*,s32,s32,s32,s32,void*,f32,f32),0x30)(o,arg1,0,0,0,0,pool[0x2E0/4],pool[0x348/4]);
+    M2C_FIELD(arg0,VPointer250**,0x250)->SetPointer(arg1,0,0,0,0,pool[0x2E0/4],pool[0x348/4]);
     obj = M2C_FIELD(arg0,u8**,0x428); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
     M2C_FIELD(arg0,s32*,0x18) = 2;
     obj = M2C_FIELD(arg0,u8**,0x420); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
@@ -3795,6 +3792,7 @@ g3:
   M2C_FIELD(arg0,s32*,0x1C) = M2C_FIELD(arg0,s32*,0x61C);
  }
 }
+#pragma cplusplus reset
 #pragma pop
 void fn_80320AA0(void *arg0) {
 extern s32 lbl_804238F8[];
