@@ -1,5 +1,16 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u8 *BteFindHidPacket(u32 handle,u8 *index) {
+extern u8 lbl_804DBB98[];
+u8 *entry,*p=0;
+for(*index=0;*index<16;(*index)++) {
+entry=lbl_804DBB98+*index*0x34;
+if(entry[0]&&entry[0x10]&&(handle==M2C_FIELD(entry,u16*,0x14)||handle==M2C_FIELD(entry,u16*,0x16)))break;
+}
+if(*index!=16)p=lbl_804DBB98+*index*0x34+0x10;
+return p;
+}
+
 extern u8 lbl_8041D5C0[];
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
@@ -6220,8 +6231,8 @@ u8 fn_802E8B20(void *arg0) {
  u8 fn_802E8F00(u8*);
  s32 fn_802EC068(u8);
  s32 fn_802EC0E4(u8,s8);
- u8 *p=arg0;
  u8 *msg=lbl_8041C240;
+ u8 *p=arg0;
  u8 *link;
  u8 old,flags,origin,service;
  s32 ok,empty;
@@ -8611,6 +8622,7 @@ if(enabled)p[1]|=0x20;else p[1]&=~0x20;
 }
 }
 
+#pragma global_optimizer off
 void fn_802F0988(u32 handle,void *buffer) {
 extern u8 lbl_804DBB98[],lbl_8041D24C[];
 M2C_UNK fn_802D5CB0(s32);s32 fn_802F185C(u16);
@@ -8658,9 +8670,6 @@ M2C_FIELD(lbl_804DBB98,void (**)(u8,s32,s32,void*),0x340)(i,event,report,buffer)
 default:fn_802D5CB0((s32)buffer);break;
 }
 }
-
-#pragma push
-#pragma scheduling on
 s32 fn_802F0D20(u8 dhandle, s32 trans_type, u8 param, s32 data, s32 report_id, s32 arg5) {
 #pragma global_optimizer reset
 extern u8 lbl_804DBB98[];
