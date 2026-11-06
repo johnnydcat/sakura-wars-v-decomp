@@ -634,16 +634,18 @@ u8 *fn_802AC770(u8 *arg0) {
     return arg0;
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 void *fn_802AC840(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     s32 fn_802976A0(void);
     M2C_UNK fn_80297B50(s32, s32);
     extern u8 lbl_80415ED4[];
-    s32 temp;
-    s32 j;
-    s32 i;
-    s32 off2;
     s32 off;
+    s32 off2;
+    s32 i;
+    s32 j;
+    s32 temp;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 8) = lbl_80415ED4;
@@ -661,7 +663,7 @@ void *fn_802AC840(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma pop
 void fn_802AC8F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x8C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x90) = arg2;
@@ -2197,12 +2199,13 @@ f32 fn_802AF8D0(void *arg0, f32 arg1) {
 }
 
 f32 fn_802AF9B0(s32 *arg0, f32 arg1) {
-    f32 x = ClampF32(arg1, lbl_805751D8, lbl_805751BC);
-    f32 half = x * lbl_805751C0;
-    f32 scaled = lbl_805751D4 * half;
-    f32 value = ClampF32(lbl_80415EE8[*arg0][(s32) (lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
-
-    return value;
+ f32 x = ClampF32(arg1, lbl_805751D8, lbl_805751BC);
+ f32 half = x * lbl_805751C0;
+ f32 scaled = lbl_805751D4 * half;
+ f32 value = lbl_80415EE8[*arg0][(s32)(lbl_805751C0 + scaled)];
+ if (value > lbl_805751BC) return lbl_805751BC;
+ if (value < lbl_805751D8) return lbl_805751D8;
+ return value;
 }
 
 u16 fn_802AFA50(f32 arg0) {
