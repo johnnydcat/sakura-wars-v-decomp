@@ -1,5 +1,14 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+static inline void ReserveMEM2Region(u32 amount) {
+extern void *lbl_80570BEC;
+extern s32 lbl_80570C18, lbl_80570C1C;
+s32 base=lbl_80570C18;
+s32 remaining=lbl_80570C1C;
+lbl_80570BEC=(void *)base;
+lbl_80570C18=base+amount;
+lbl_80570C1C=remaining-amount;
+}
 
 
 
