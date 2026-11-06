@@ -3486,6 +3486,8 @@ M2C_UNK fn_8022F418(s32 arg0, s32 arg1) {
     fn_802371E8();
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_8022F46C(void *arg0) {
  void fn_802371DC(void);
  void fn_802371E0(void);
@@ -3607,8 +3609,7 @@ void fn_8022F46C(void *arg0) {
   }
  }
 }
-
-#pragma opt_propagation off
+#pragma pop
 void fn_8022F8CC(void *arg0) {
     void fn_8022F46C(void *);
     void fn_802371DC(void);
@@ -13399,9 +13400,9 @@ extern s32 lbl_8046134C[],lbl_80412408[];
 u32 i;
 s32 k,result;
 s32 *src;
-u32 j,n;
+u32 j;
 u8 *q;
-s32 buffer;
+u8 *buffer;
 u8 *p;
 if(arg1<=0){fn_80247528((s32)lbl_803CE2E0);return 0;}
 if(!arg0){fn_80247528((s32)(lbl_803CE2E0+0x28));return 0;}
@@ -13421,9 +13422,9 @@ M2C_FIELD(p,s32 *,0x8c)=-0x3c0;
 M2C_FIELD(p,s32 *,0x90)=-0x3c0;
 M2C_FIELD(p,s32 *,0x94)=-0x3c0;
 M2C_FIELD(p,s32 *,0x98)=0;
-buffer=arg2;q=p;
-for(n=0;n<(u32)(s8)p[2];buffer+=0x2000,q+=4,n++){
-M2C_FIELD(q,s32 *,0x10)=buffer;
+buffer=(u8*)arg2;q=p;
+for(j=0;j<(u32)(s8)p[2];buffer+=0x2000,q+=4,j++){
+M2C_FIELD(q,u8 **,0x10)=buffer;
 M2C_FIELD(p,s32 *,0x18)=0x1000;
 result=fn_80242770(M2C_FIELD(q,s32 *,0x10),0x2000,0);
 M2C_FIELD(q,s32 *,0x30)=result;
@@ -14695,10 +14696,10 @@ u8 *p;
 f32 x;
 for(i=0;i<256;i++){
 M2C_FIELD(u,f32*,12)=2.017232f*(f32)(i-128);
-M2C_FIELD(u,f32*,8)=-0.391607f*(f32)(i-128);
+M2C_FIELD(u,f32*,8)=-0.391762f*(f32)(i-128);
 M2C_FIELD(u,f32*,4)=0.0f;M2C_FIELD(u,f32*,0)=0.0f;
 M2C_FIELD(v,f32*,12)=0.0f;
-M2C_FIELD(v,f32*,8)=-0.812812f*(f32)(i-128);
+M2C_FIELD(v,f32*,8)=-0.812968f*(f32)(i-128);
 M2C_FIELD(v,f32*,4)=1.596027f*(f32)(i-128);
 M2C_FIELD(v,f32*,0)=0.0f;
 u+=16;v+=16;
@@ -36985,7 +36986,7 @@ for(count=M2C_FIELD(lbl_80570108,s32*,4)-1;count>0;count--,p+=0x3C){
 if(!M2C_FIELD(p,s16*,0x34)){
 record=(u32*)(arg1+24);
 record+=(n-1)*12;
-((void *(*)(void*,s32,s32,u64,void*))fn_8028AC9C)(p,n,record[2],((u64)record[1]<<32)+(u64)record[0],entry);
+((void *(*)(void*,s32,s32,s64,void*))fn_8028AC9C)(p,n,record[2],((s64)record[1]<<32)+(u64)record[0],entry);
 if(!p){
 const u8 *a=lbl_803D2B50+279,*b=lbl_803D2B50+0x1A;
 if(!lbl_80570108)lbl_8057010C=-203;
