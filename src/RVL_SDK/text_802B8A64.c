@@ -2435,6 +2435,23 @@ void fn_802D25F0(u32 arg0) {
     }
 }
 
+s32 fn_802D2AD0(u32 arg0) {
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    extern s32 lbl_804AB240[104];
+    s32 var_r31;
+    s32 level;
+
+    level = OSDisableInterrupts();
+    if (arg0 < 0x10U) {
+        var_r31 = lbl_804AB240[(u8) arg0];
+    } else {
+        var_r31 = 0;
+    }
+    OSRestoreInterrupts(level);
+    return var_r31;
+}
+
 u16 fn_802D2B30(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
