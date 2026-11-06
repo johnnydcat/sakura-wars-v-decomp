@@ -2435,7 +2435,7 @@ extern u8 lbl_804A66D8[];
     M2C_UNK level;
     u16* dst;
     u16* src;
-    u32 mask;
+    u64 mask;
     u64 x;
     s32 hi;
     u32 lo;
@@ -2445,13 +2445,13 @@ extern u8 lbl_804A66D8[];
     src = (u16*)lbl_804A6660;
     dst = lbl_804A65E8;
     lbl_80570280 |= lbl_80570270;
-    mask = 0xFFFFFFFF;
+    mask = 0xFFFFFFFFFFFFFFFFULL;
     lbl_80570270 = 0;
     *(volatile u64*)&lbl_80570288 |= *(volatile u64*)&lbl_80570278;
     while (*(volatile u64*)&lbl_80570278 != 0) {
         x = *(volatile u64*)&lbl_80570278;
         hi = __cntlzw((u32)(x >> 32));
-        lo = (u32)x & mask;
+        lo = (u32)(x & mask);
         if (hi < 32) {
             n = hi;
         } else {
@@ -5465,8 +5465,8 @@ void fn_802C7420(s32 chan, s32 result) {
     p[0x8C1] = status;
     p[0x990] = status;
     p[0x991] = 0;
-    if (M2C_FIELD(p, void (**)(s32), 0x8A0) != NULL) {
-        M2C_FIELD(p, void (**)(s32), 0x8A0)(chan);
+    if (M2C_FIELD(p, void (**)(s32,u8), 0x8A0) != NULL) {
+        M2C_FIELD(p, void (**)(s32,u8), 0x8A0)(chan,status);
     }
 }
 
@@ -6288,7 +6288,7 @@ void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
     u32 buttons=data[2];
-    buttons=(data[1]&0xFFFF00FF)|(buttons<<8);
+    buttons=(buttons<<8)|data[1];
     M2C_FIELD(out, u16 *, 0) = buttons & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
@@ -7156,6 +7156,7 @@ return 7;
 #pragma global_optimizer reset
 
 #pragma pop
+#pragma opt_common_subs off
 s32 fn_802CD150(void) {
  s32 SCCheckStatus(void);
  s32 OSDisableInterrupts(void);
@@ -7179,14 +7180,16 @@ s32 fn_802CD150(void) {
  p=base+0x8B8;
  memset(p+1,0,0x2BC);
  r=OSDisableInterrupts();
- temp=base[0x12];
+ node=base;
+ temp=((u8 *)node)[0x12];
  OSRestoreInterrupts(r);
  base[0x8B8]=temp;
  i=0;
- node=M2C_FIELD(base,void**,0x64);
+ node=M2C_FIELD(node,void**,0x64);
  while(node) {
-  memcpy(p+i*0x46+1,(u8*)M2C_FIELD(node,void**,0)+0x40,6);
-  memcpy(p+i*0x46+7,M2C_FIELD(node,void**,0),0x40);
+  s32 offset=i*0x46;
+  memcpy(p+offset+1,(u8*)M2C_FIELD(node,void**,0)+0x40,6);
+  memcpy(p+offset+7,M2C_FIELD(node,void**,0),0x40);
   node=M2C_FIELD(node,void**,8);
   i++;
  }
@@ -7196,7 +7199,7 @@ s32 fn_802CD150(void) {
  if(lbl_8056F638!=0 && fn_8021864C(base+0x858,lbl_804193D4,0x10)==0 && fn_80359300()==0) r=0x64;
  return r;
 }
-
+#pragma opt_common_subs reset
 void fn_802CD290(s32 arg0) {
     void fn_802D33E0(s32, ...);
     if (lbl_804AA480[0xC]) {
@@ -9605,7 +9608,7 @@ def:
 end:
   ;
 }
-#pragma pop
+#pragma opt_propagation off
 void fn_802D29A0(u8 *arg0,s32 arg1,s32 arg2,u8 arg3) {
  void fn_802D33E0(s32,...);
  s32 fn_8021864C(void*,void*,s32);
@@ -9615,22 +9618,22 @@ void fn_802D29A0(u8 *arg0,s32 arg1,s32 arg2,u8 arg3) {
  fn_802D33E0((s32)(base+0x1054));
  fn_802D33E0((s32)(base+0x1078),arg3);
  p=fn_802D1110(arg0);
- if(p) goto found;
+ if(!p){
  p=lbl_804AACD8;
- if(fn_8021864C(p+0x40,arg0,6)==0) goto found;
- {
+ switch(fn_8021864C(p+0x40,arg0,6)){ default: {
  fn_802D33E0((s32)(base+0x108C));
  fn_802D33E0((s32)(base+0x10D0),arg0[0],arg0[1],arg0[2],arg0[3],arg0[4],arg0[5],arg1);
  return;
+ } case 0: break;
  }
-found:
+ }
  switch(arg1) {
  case 0:p[0x59]=8;break;
  case 2:p[0x59]=9;break;
  }
  fn_802D33E0((s32)(base+0x10D0),p[0x40],p[0x41],p[0x42],p[0x43],p[0x44],p[0x45],p[0x59]);
 }
-#pragma dont_inline reset
+#pragma opt_propagation reset
 
 s32 fn_802D2AD0(u32 arg0) {
     s32 OSDisableInterrupts(void);
@@ -11396,15 +11399,15 @@ s32 fn_802D6A90(void) {
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
-s32 index=fn_802D7190();
 s32 bad;
-s32 delta;
-u32 limit;
+s32 index=fn_802D7190();
+s32 limit,delta;
 s32 current;
 TimerGlobals802D69D0 *g;
+s32 val;
 bad=0;
 if(arg1<=0)arg1=1;
-arg2=arg2?arg1:0;
+val=arg2?arg1:0;
 fn_802D71D0();
 #define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
 g=(TimerGlobals802D69D0 *)lbl_804AC628;
@@ -11415,11 +11418,11 @@ if(arg0==0)goto timer0;
 if(arg0==1)goto timer1;
 goto invalid;
 timer0:
-((TimerGlobals802D69D0 *)lbl_804AC628)->table[2][(u8)index]=arg2;
+((TimerGlobals802D69D0 *)lbl_804AC628)->table[2][(u8)index]=val;
 ((TimerGlobals802D69D0 *)lbl_804AC628)->table[1][(u8)index]=limit;
 goto done;
 timer1:
-((TimerGlobals802D69D0 *)lbl_804AC628)->table[4][(u8)index]=arg2;
+((TimerGlobals802D69D0 *)lbl_804AC628)->table[4][(u8)index]=val;
 ((TimerGlobals802D69D0 *)lbl_804AC628)->table[3][(u8)index]=limit;
 goto done;
 invalid:bad=1;
