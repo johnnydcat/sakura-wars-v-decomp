@@ -25939,4 +25939,3 @@ void fn_800EF3B8(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
-typedef struct UnkEE7F8Obj { u8 pad[0x5A8]; u8 mgr[0x80]; } UnkEE7F8Obj;
