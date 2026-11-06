@@ -36233,7 +36233,7 @@ return;
 {
         state01:
             if(M2C_FIELD(arg0,s32 *,0x4E4)==0) return;
-if(M2C_FIELD(arg0,f32 *,0x4D4)>=lbl_80572E08) return;
+if(!(M2C_FIELD(arg0,f32 *,0x4D4)<lbl_80572E08)) return;
 {
                 M2C_FIELD(arg0,s32 *,0x4D0) = 5;
                 temp_r3 = M2C_FIELD(lbl_8056FF88,void * *,0x9C);
