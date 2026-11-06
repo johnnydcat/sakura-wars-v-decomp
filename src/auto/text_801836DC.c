@@ -2,10 +2,7 @@
 #pragma function_align 4
 #include "common.h"
 typedef struct ActionState8EA3C { u8 pad0[0x48]; u32 flags; } ActionState8EA3C;
-#pragma push
-#pragma global_optimizer off
-static inline void *CameraAnglesA6F84(void *p) { return (u8*)p+0x2FAC; }
-#pragma pop
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801C2A04(s32);
 extern "C" M2C_UNK fn_8018609C(s32);
