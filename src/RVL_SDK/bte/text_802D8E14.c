@@ -630,7 +630,7 @@ void fn_802DBD14(void) {
 s32 fn_802DBD4C(u16 *arg0) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        u8 action = (i + lbl_803D7D0C)[(u8)*arg0 * 3];
+        u8 action = ((const u8 *)(i + (u32)lbl_803D7D0C))[(u8)*arg0 * 3];
         if (action == 13) break;
         lbl_803D7CD8[action](arg0);
     }
@@ -672,7 +672,7 @@ void fn_802DD1A4(void *arg0,void *arg1) {
  M2C_FIELD(arg0,u8 *,0x19)=1;
  memset(buffer,0,16); fn_802D8E14(buffer+8,(u8 *)arg0+8); fn_802DCD18(arg0,buffer);
 }
-
+#pragma global_optimizer reset
 void fn_802DD25C(void *arg0, void *arg1) {
  void fn_802D3370(u8,void *,u16,u8,u8,u8);
  void fn_802D9560(void **);
@@ -698,6 +698,36 @@ void fn_802DE010(s8 arg0,s32 arg1) {
  fn_802D70B0(); fn_802D92AC(0x17,(s32)lbl_805753B0); fn_802D70C0();
  p=fn_802D5A20(0x34);
  if(p) {memset(p,0,0x34); M2C_FIELD(p,u16 *,0)=0x170C; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,s8 *,8)=arg0; fn_802D92C0((s32)p);}
+}
+
+void fn_802DEAF0(void *arg0, s32 arg1, s16 arg2, void *arg3, s32 arg4, s32 arg5) {
+    void fn_802D87A0(void *, const void *, u32);
+    void fn_802D9560(void **);
+    s16 *fn_802D5A20(M2C_UNK);
+    void *memcpy(void *, const void *, u32);
+    extern s8 lbl_80570448;
+    extern u8 lbl_8041B434[];
+    s16 *buf;
+
+    if ((u8) lbl_80570448 >= 5) {
+        fn_802D87A0((void *) 0x504, lbl_8041B434, arg4);
+    }
+    M2C_FIELD(arg0, u8 *, 0x16) = (u8) arg1;
+    M2C_FIELD(arg0, u8 *, 0x18) = 1;
+    M2C_FIELD(arg0, s16 *, 0xE) = arg2;
+    M2C_FIELD(arg0, u8 *, 0x13) = (u8) arg4;
+    M2C_FIELD(arg0, u8 *, 0x15) = (u8) arg5;
+    if (arg3 != 0) {
+        fn_802D9560((void **) ((u8 *) arg0 + 4));
+        if (M2C_FIELD(arg3, u16 *, 0) != 0) {
+            buf = fn_802D5A20(M2C_FIELD(arg3, u16 *, 0));
+            M2C_FIELD(arg0, void **, 4) = buf;
+            if (buf != 0) {
+                M2C_FIELD(arg0, u16 *, 0) = M2C_FIELD(arg3, u16 *, 0);
+                memcpy(buf, M2C_FIELD(arg3, void **, 4), M2C_FIELD(arg3, u16 *, 0));
+            }
+        }
+    }
 }
 
 s32 fn_802DEBAC(void *arg0, u32 arg1) {
@@ -2377,6 +2407,11 @@ void fn_80302CB4(u32 arg0, void *arg1) {
     }
 }
 extern u8 lbl_8041FEB8[];
-void fn_802E73F8(s8 arg0) { }
+void fn_802E73F8(s8 arg0) {
+ extern u8 lbl_804D8ED8[];
+ M2C_UNK memset(void*,s32,s32);
+ lbl_804D8ED8[0x1978]=arg0;
+ memset(lbl_804D8ED8+0x1954,255,6);
+}
 void fn_802E7414(void) { }
 void fn_802E7454(s32 arg0) { }
