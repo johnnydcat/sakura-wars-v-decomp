@@ -17,6 +17,14 @@ extern s32 lbl_80454BF0[];
 #pragma sdata_threshold 0
 extern const f32 lbl_803CC6F0[];
 #pragma pop
+static inline s32 CriFindChunk_8023619C(s32 buf, s32 size, char *tag) {
+    M2C_UNK fn_8021864C(void *, void *, s32);
+    s32 i;
+    for (i = 0; i < size; i++) {
+        if (fn_8021864C((void *) (buf + i), tag, 4) == 0) break;
+    }
+    return i;
+}
 static inline s32 CriQueueState80240520(void *p) { return M2C_FIELD(p, signed char *, 1); }
 static inline s32 CriFindActiveTrack_8024D278(void *arg0) {
     s32 result=-1;
