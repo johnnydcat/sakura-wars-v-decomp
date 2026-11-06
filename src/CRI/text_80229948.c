@@ -12574,6 +12574,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(cb)cb(M2C_FIELD(arg0,s32*,0x20),-3);
 }
 #pragma global_optimizer reset
+#pragma opt_common_subs reset
 void fn_80242124(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
