@@ -3,6 +3,13 @@
 #include "common.h"
 typedef union Word801CE { s64 v; struct { s32 hi, lo; } i; } Word801CE;
 typedef struct Pose801CE { f32 x, y, z, w; s32 flag; } Pose801CE;
+extern const f64 lbl_80573940;
+static inline f32 IntToFloat801CE(s32 value) {
+    union { f64 d; u32 words[2]; } bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = (u32)value ^ 0x80000000;
+    return (f32)(bits.d - lbl_80573940);
+}
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
