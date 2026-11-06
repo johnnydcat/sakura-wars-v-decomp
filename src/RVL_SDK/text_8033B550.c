@@ -8529,6 +8529,7 @@ u64 fn_80354A50(u64 time) {
 void fn_80354AB0(s64 ticks,void *out){
  extern s32 lbl_804293F8[],lbl_80429428[];
  u32 frequency;
+ s64 seconds;
  s32 days,daySeconds,year,yearDays,leaps,day,month,leap,minutes;
  s32 *months;
  s64 fraction;
@@ -8537,9 +8538,9 @@ void fn_80354AB0(s64 ticks,void *out){
  if(fraction<0)fraction+=frequency;
  M2C_FIELD(out,s32*,0x24)=((fraction*8)/(frequency/125000))%1000;
  M2C_FIELD(out,s32*,0x20)=(fraction/((*(u32*)0x800000F8>>2)/1000))%1000;
- ticks=(ticks-fraction)/(*(u32*)0x800000F8>>2);
- days=ticks/86400+0xb2575;
- daySeconds=ticks%86400;
+ seconds=(ticks-fraction)/(*(u32*)0x800000F8>>2);
+ days=seconds/86400+0xb2575;
+ daySeconds=seconds%86400;
  if(daySeconds<0){days--;daySeconds+=86400;}
  M2C_FIELD(out,s32*,0x18)=(days+6)%7;
  year=days/365;
