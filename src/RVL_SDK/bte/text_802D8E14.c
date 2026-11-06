@@ -538,6 +538,15 @@ void fn_802DFF84(void *arg0) {
  }
 }
 
+s32 fn_802E20B0(void (*arg0)(u8 *, u8 *)) {
+    extern u8 lbl_804D8ED8[];
+
+    if (arg0 != 0) {
+        arg0(lbl_804D8ED8 + 0x630, lbl_804D8ED8);
+    }
+    return 0;
+}
+
 void fn_802E20F0(u8 *arg0) {
     extern u8 lbl_804D8ED8[];
 
