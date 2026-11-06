@@ -2183,6 +2183,10 @@ extern "C" void fn_8000DFC0(void *arg0) {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 extern u8 lbl_803DF7F0[3][256];
+#pragma push
+#pragma cplusplus reset
+#pragma dont_inline on
+#pragma use_lmw_stmw on
 M2C_UNK fn_8000E39C(u8 arg0, s32 arg1, s32 arg2) {
  u32 i; u8 *p=(u8*)arg1;
  for(i=0;i<(u32)arg2;i++) p[i]=lbl_803DF7F0[i%3][p[i]];
@@ -7831,7 +7835,7 @@ void *fn_80019544(void *arg0) {
 
 void fn_800195F0(u32 *arg0) {
     void fn_80019614(u32 *);
-    M2C_UNK fn_80019774(u32 *);
+    void fn_80019774(u32 *);
 
     switch (*arg0) {
     case 0:
