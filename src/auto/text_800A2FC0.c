@@ -3757,23 +3757,16 @@ s32 fn_800A9720(s32 arg0) {
 }
 
 M2C_UNK fn_800A9750(void *arg0) {
-    M2C_UNK fn_8000D82C(s32);
-    s32 temp;
-
-    temp = M2C_FIELD(arg0, s32 *, 0);
-    if (temp != 0) {
-        fn_8000D82C(temp);
-        M2C_FIELD(arg0, s32 *, 0) = 0;
-    }
-    if (M2C_FIELD(arg0, u8 **, 8) != NULL) {
-        u8 *arr = M2C_FIELD(arg0, u8 **, 8);
-
-        if (arr != NULL) {
-            fn_8000D82C((s32) (arr - 0x10));
-        }
-        M2C_FIELD(arg0, s32 *, 8) = 0;
-    }
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+ M2C_UNK fn_8000D82C(s32);
+ s32 temp;
+ temp=M2C_FIELD(arg0,s32*,0);
+ if(temp != 0) {fn_8000D82C(temp);M2C_FIELD(arg0,s32*,0)=0;}
+ temp=M2C_FIELD(arg0,s32*,8);
+ if(temp != 0) {
+ if((u32)temp != 0) {temp -= 16; fn_8000D82C(temp);}
+ M2C_FIELD(arg0,s32*,8)=0;
+ }
+ M2C_FIELD(arg0,s32*,4)=0;
 }
 
 void *fn_800A97BC(void *arg0, s32 arg1, s32 arg2) {
@@ -9810,7 +9803,8 @@ void fn_800B6AC0(void *arg0) {
     M2C_FIELD(arg0, void **, 0xF0) = fn_8000C000;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0x7F;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0x7F;
-    M2C_FIELD(arg0, s64 *, 0xDC) = (s64)0xFFFFFFFF00000000LL;
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xDC) = -1;
 }
 
 void fn_800B6B1C(void) {
@@ -13390,22 +13384,19 @@ void *fn_800BE374(void *arg0, u32 arg1, s32 arg2) {
     return NULL;
 }
 
-void *fn_800BE474(void *arg0, u32 arg1) {
-    u32 x;
-    u32 *p;
-
-    x = M2C_FIELD(arg0, u32 *, 0x10);
-    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
-        return NULL;
-    }
-    x = M2C_FIELD(arg0, u32 *, 0x14);
-    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
-    x = p[arg1];
-    arg1 = __rlwimi(__rlwimi(__rlwimi(x << 24, x, 8, 8, 15), x, 24, 16, 23), x, 8, 24, 31);
-    if (arg1 != 0) {
-        return (u8 *) arg0 + arg1;
-    }
-    return NULL;
+void *fn_800BE474(void *arg0,u32 arg1) {
+u32 x; u32 *p; u32 off;
+x=M2C_FIELD(arg0,u32*,0x10);
+if(arg1>=(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000)))) return NULL;
+x=M2C_FIELD(arg0,u32*,0x14);
+p=(u32*)((u8*)arg0+(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000))));
+x=p[arg1];
+off=__rlwinm(x,24,0,7);
+off=__rlwimi(off,x,8,8,15);
+off=__rlwimi(off,x,24,16,23);
+off=__rlwimi(off,x,8,24,31);
+if(off!=0) return (u8*)arg0+off;
+return NULL;
 }
 
 u32 fn_800BE4E4(void *arg0, u32 arg1) {
@@ -35181,4 +35172,10 @@ void fn_800CFB4C(void *arg0) {
         }
         break;
     }
+}
+static inline u32 swapResourceOffset(u32 x) {
+ u32 off=x<<24;
+ off=__rlwimi(off,x,8,8,15);
+ off=__rlwimi(off,x,24,16,23);
+ return __rlwimi(off,x,8,24,31);
 }
