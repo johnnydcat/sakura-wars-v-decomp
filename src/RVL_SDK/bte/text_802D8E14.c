@@ -3285,7 +3285,7 @@ return result;
 void fn_802E44AC(s32 arg0,u8 *arg1,u16 arg2,s32 arg3) {
 M2C_UNK memset(void *,s32,s32);
 M2C_UNK fn_802D8E00(void *);
-u8 event[252];
+u16 eventWords[126];
 u8 *base;
 void (*callback)(void *);
 u8 flags;
@@ -3298,20 +3298,20 @@ flags=base[0x16ae];
 fn_802D8E00(base+0x1680);
 base[0x16ae]=0;
 if(arg3==0) {
-dst=event+4;
+dst=(u8*)eventWords+4;
 count=arg2<248U?arg2:248;
-M2C_FIELD(event,u16*,2)=count;
-M2C_FIELD(event,u16*,0)=0;
+M2C_FIELD(eventWords,u16*,2)=count;
+M2C_FIELD(eventWords,u16*,0)=0;
 while(count) { byte=*arg1++; --count; *dst++=byte; }
 } else {
-M2C_FIELD(event,u16*,2)=0;
-M2C_FIELD(event,u16*,0)=9;
-event[4]=0;
+M2C_FIELD(eventWords,u16*,2)=0;
+M2C_FIELD(eventWords,u16*,0)=9;
+((u8*)eventWords)[4]=0;
 }
 memset(base+0x16a8,0,6);
 if(flags&1) {
 M2C_FIELD(base,void (**)(void *),0x167c)=0;
-if(callback!=0) callback(event);
+if(callback!=0) callback(eventWords);
 }
 }
 
@@ -7339,58 +7339,7 @@ M2C_UNK fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     }
 }
 
-M2C_UNK fn_802F9AA0(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
-    extern u8 lbl_804DC788[], jumptable_8041F1C8[];
-    void fn_802D87A0(void *, const void *, u32);
-    void fn_802D87C0(void *, const void *, u32, u32);
-    void fn_802FA0B8(void *, void *);
-    void fn_802F9FC4(void *, u16 *);
-    void fn_802F7F64(u32);
-    void fn_802FD194(void *);
-    s32 fn_802F185C(u16);
-    void fn_802F725C(void *, u16);
-    u8 *msg = jumptable_8041F1C8;
 
-    if (lbl_804DC788[0x414] >= 4U) {
-        fn_802D87A0((void *) 0x90003, msg + 0x13C, arg1);
-    }
-    switch ((u32) arg1) {
-    case 6:
-    case 9:
-        if (lbl_804DC788[0x414] >= 1U) {
-            fn_802D87C0((void *) 0x90000, msg + 0x3C, M2C_FIELD(arg0, u8 *, 0x6C), arg1);
-        }
-        break;
-    case 12:
-        fn_802FA0B8((void *) arg0, (void *) arg2);
-        break;
-    case 11:
-        fn_802F9FC4((void *) arg0, (u16 *) arg2);
-        break;
-    case 14:
-        M2C_FIELD(arg0, u8 *, 0x6C) = 0;
-        fn_802F7F64(arg0);
-        break;
-    case 1:
-        fn_802FD194((void *) arg0);
-        M2C_FIELD(arg0, u8 *, 0x6C) = 5;
-        M2C_FIELD(arg0, u8 *, 0x71) = 1;
-        fn_802F725C((void *) arg0, 0);
-        break;
-    case 2:
-        fn_802FD194((void *) arg0);
-    case 5:
-        M2C_FIELD(arg0, u8 *, 0x6C) = 0;
-        fn_802F185C(M2C_FIELD(arg0, u16 *, 0x68));
-        fn_802F725C((void *) arg0, 1);
-        break;
-    default:
-        if (lbl_804DC788[0x414] >= 4U) {
-            fn_802D87C0((void *) 0x90003, msg + 0x70, arg1, M2C_FIELD(arg0, u8 *, 0x6C));
-        }
-        break;
-    }
-}
 
 #pragma pop
 
