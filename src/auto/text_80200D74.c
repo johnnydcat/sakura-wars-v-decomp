@@ -1499,12 +1499,13 @@ void fn_8020396C(void *arg0, void *arg1, s8 *arg2) {
     void *fn_803ACD98(void *, s8 *, s32, s32);
     s32 strlen(s8 *);
     M2C_UNK fn_8037D0E8(void *, s32);
-    Event0396C *p;
     u16 v;
     Event0396C *q;
     void *str;
     s32 len;
+    u8 *cursor;
     s32 i;
+    Event0396C *p;
 
     if (((SlotOwner *) arg0)->count > 0) {
         p = fn_803AF448(arg1);
@@ -1525,8 +1526,8 @@ void fn_8020396C(void *arg0, void *arg1, s8 *arg2) {
         } else {
             p->str = NULL;
         }
-        for (i = 0; i < ((SlotOwner *) arg0)->count; i++) {
-            v = ((SlotOwner *) arg0)->slots[i].id;
+        for (cursor=arg0,i = 0; i < ((SlotOwner *) arg0)->count; cursor+=4,i++) {
+            v = M2C_FIELD(cursor,u16 *,0x1158);
             q = fn_803AF448(p);
             q->unk4 = 0;
             q->unk10 = 0;
@@ -1536,7 +1537,7 @@ void fn_8020396C(void *arg0, void *arg1, s8 *arg2) {
                 fn_8037D0E8(str, 0);
             }
             q->str = NULL;
-            v = ((SlotOwner *) arg0)->slots[i].val;
+            v = M2C_FIELD(cursor,u16 *,0x115A);
             q = fn_803AF448(p);
             q->unk4 = 0;
             q->unk10 = 0;
@@ -1549,7 +1550,8 @@ void fn_8020396C(void *arg0, void *arg1, s8 *arg2) {
         }
     }
 }
-
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
 #pragma dont_inline on
 void fn_80203AE8(void *arg0){
 void *fn_8001787C(s32);void *fn_800AEEC0(void*,void*,const char*,const char*,s32,s32,s32);
