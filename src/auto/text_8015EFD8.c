@@ -669,6 +669,7 @@ call:
     fn_80161108(arg0);
     fn_8016119C(arg0);
 }
+#pragma pop
 
 #pragma cplusplus on
 #pragma dont_inline on
