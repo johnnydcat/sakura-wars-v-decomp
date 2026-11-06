@@ -1,5 +1,8 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 v[3]; } TexSetupTriple;
+typedef struct { TexSetupTriple v[4]; } TexSetupTable;
+extern const u8 lbl_803DB500[];
 extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
 extern const f32 lbl_805758EC;
@@ -1528,9 +1531,8 @@ extern u8 lbl_8056E558[96];
     s32 temp_r29;
     s32 var_r3;
     s32 *engineState;
-    void *temp_r6;
     u8 *flagsBase;
-    u32 *flagCount;
+    void *temp_r6;
     s32 var_r9;
     s8 temp_r0_5;
     s8 temp_r7;
@@ -1701,12 +1703,12 @@ texDone:
             var_r5 += 1;
             }
     }
-    flagsBase=lbl_8056D8B8;flagCount=(u32*)lbl_8056D8B8;
+    flagsBase=lbl_8056D8B8;
     var_r9 = 0;
     M2C_FIELD(flagsBase,u32*,0x24) = 0;
     var_r10 = 0U;
     M2C_FIELD(flagsBase,u32*,0x28) = 0;
-    while (var_r10 < *flagCount) {
+    while (var_r10 < (u32) M2C_FIELD(lbl_8056D8B8,u32*,0x0)) {
         temp_r6 = flagsBase + var_r9;
         M2C_FIELD(flagsBase,u32*,0x24) = (s32) (M2C_FIELD(flagsBase,u32*,0x24) | M2C_FIELD(temp_r6,u32*,0x14));
         temp_r0_4 = M2C_FIELD(temp_r6,u32*,0x14);
