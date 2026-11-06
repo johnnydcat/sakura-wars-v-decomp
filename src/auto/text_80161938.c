@@ -481,7 +481,7 @@ M2C_FIELD(arg0,u32*,4)|=0x40000000;
 
 void fn_801621D8(void *arg0) {
 #pragma global_optimizer reset
-    M2C_UNK fn_80162FC8(void *);
+    void fn_80162FC8(void *);
     M2C_UNK fn_803ABC68(void *);
     s32 temp_r4;
 
@@ -673,6 +673,7 @@ void fn_801625E8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma dont_inline off
 s32 fn_8016281C(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_8014796C(void *, void *);
@@ -686,7 +687,7 @@ s32 fn_8016281C(void *arg0) {
     s32 fn_801CC804(s32);
     s32 fn_8019F8C0(void *);
     extern u32 lbl_803C0780[];
-    void **slot;
+    u8 *q;
     u32 *ids;
     s32 res;
     s32 i;
@@ -704,20 +705,20 @@ s32 fn_8016281C(void *arg0) {
     u8 *found;
 
     res = GetResource2816(arg0, 0);
-    for (slot = (void **)((u8 *)arg0 + 0x198), ids = lbl_803C0780, i = 0; i < 4; i++, ids++, slot++) {
+    for (q = arg0, ids = lbl_803C0780, i = 0; i < 4; i++, ids++, q += 4) {
         p = fn_8001787C(0x4C);
         if (p != NULL) {
             p = fn_8014796C(p, arg0);
         }
-        *slot = p;
-        if (p == NULL) return 0;
+        M2C_FIELD(q, void **, 0x198) = p;
+        if (p == NULL) goto fail;
         fn_80147AE4(p, res, *ids, 0);
     }
     res = GetResource2816(arg0, 1);
     M2C_FIELD(arg0, s32 *, 0x1AC) = fn_8001ED38(res);
     if (M2C_FIELD(arg0, s32 *, 0x1AC) != 0) {
         M2C_FIELD(arg0, s32 *, 0x1A8) = fn_8000D7B8(M2C_FIELD(arg0, s32 *, 0x1AC) << 2);
-        if (M2C_FIELD(arg0, s32 *, 0x1A8) == 0) return 0;
+        if (M2C_FIELD(arg0, s32 *, 0x1A8) == 0) goto fail;
         fn_8037EEDC(M2C_FIELD(arg0, s32 *, 0x1A8), 0, M2C_FIELD(arg0, s32 *, 0x1AC) << 2);
         for (j = 0, off = 0; j < M2C_FIELD(arg0, u32 *, 0x1AC); off += 4, j++) {
             if (fn_8001ED08(res, j)) {
@@ -726,7 +727,7 @@ s32 fn_8016281C(void *arg0) {
                     p = fn_8014796C(p, arg0);
                 }
                 *(void **)(M2C_FIELD(arg0, u8 **, 0x1A8) + off) = p;
-                if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1A8) + off) == NULL) return 0;
+                if (*(void **)(M2C_FIELD(arg0, u8 **, 0x1A8) + off) == NULL) goto fail;
                 fn_80147AE4(*(void **)(M2C_FIELD(arg0, u8 **, 0x1A8) + off), res, j, 0);
             }
         }
@@ -734,10 +735,10 @@ s32 fn_8016281C(void *arg0) {
     res0 = GetResource2816(arg0, 0);
     M2C_FIELD(arg0, s32 *, 0x1B8) = M2C_FIELD(lbl_8056FFBC, s32 *, 0x224);
     M2C_FIELD(arg0, s32 *, 0x1B0) = fn_8000D7B8(M2C_FIELD(arg0, s32 *, 0x1B8) << 2);
-    if (M2C_FIELD(arg0, s32 *, 0x1B0) == 0) return 0;
+    if (M2C_FIELD(arg0, s32 *, 0x1B0) == 0) goto fail;
     fn_8037EEDC(M2C_FIELD(arg0, s32 *, 0x1B0), 0, M2C_FIELD(arg0, s32 *, 0x1B8) << 2);
     M2C_FIELD(arg0, s32 *, 0x1B4) = fn_8000D7B8(M2C_FIELD(arg0, s32 *, 0x1B8) << 2);
-    if (M2C_FIELD(arg0, s32 *, 0x1B4) == 0) return 0;
+    if (M2C_FIELD(arg0, s32 *, 0x1B4) == 0) goto fail;
     fn_8037EEDC(M2C_FIELD(arg0, s32 *, 0x1B4), 0, M2C_FIELD(arg0, s32 *, 0x1B8) << 2);
     for (j = 0, off = 0; j < M2C_FIELD(arg0, u32 *, 0x1B8); off += 4, j++) {
         mgr = (u8 *)lbl_8056FFBC + 0x64;
@@ -838,7 +839,10 @@ s32 fn_8016281C(void *arg0) {
     }
     M2C_FIELD(arg0, u32 *, 0x1C8) = list[M2C_FIELD(arg0, u32 *, 0x1C4)];
     return 1;
+fail:
+    return 0;
 }
+#pragma dont_inline reset
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
@@ -5408,7 +5412,7 @@ void *self;
 Variant v;
 V4 pos, rot;
 V4 p2, r2;
-V4 tmp, dir, neg, res;
+V4 dir, neg, res, tmp;
 s32 value, type, ok;
 void *data, *p, *scene, *obj;
 V4 *src;
@@ -5443,7 +5447,7 @@ actor = fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(self, s32 *, 0x68));
 }
 if (actor != NULL && (M2C_FIELD(actor, u32 *, 0x54) & 0x4000)) {
 type = GetSceneType8016FDC8();
-if (type < 1 || (u32)type > 2) {
+if (type < 1 || 2 < type) {
 if (type == 0) fn_80170570(self, actor);
 } else fn_80170BC4(self, actor);
 }
@@ -5454,7 +5458,7 @@ if (lbl_8056FFE8 != NULL) actor = M2C_FIELD(lbl_8056FFE8, void **, 0x140);
 else actor = NULL;
 if (actor != NULL) {
 type = GetSceneType8016FDC8();
-if (type < 1 || (u32)type > 2) {
+if (type < 1 || 2 < type) {
 if (type == 0) fn_80170570(self, actor);
 } else fn_80170BC4(self, actor);
 }
