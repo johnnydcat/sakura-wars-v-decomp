@@ -2074,6 +2074,17 @@ void fn_802CB6E0(void) {
 
 }
 
+void fn_802CC7B0(s32 arg0) {
+    extern void *lbl_804A6CD0[];
+    u8 *p = lbl_804A6CD0[arg0];
+
+    M2C_FIELD(p, s32 *, 0x998) = 0;
+    M2C_FIELD(p, s32 *, 0x99C) = 0;
+    M2C_FIELD(p, s16 *, 0x9A0) = 0;
+    M2C_FIELD(p, s32 *, 0x9A4) = 0;
+    M2C_FIELD(p, s32 *, 0x9A8) = 0;
+}
+
 s32 fn_802CC7E0(s32 chan, s32 arg1, s32 arg2, s32 arg3, void (*cb)(s32, s32)) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -2529,6 +2540,10 @@ void PPCMtfpscr(s32 arg0) {
     M2C_FIELD(&f, s32 *, 0) = 0;
     M2C_FIELD(&f, s32 *, 4) = arg0;
     __mtfsf(255, f);
+}
+
+s32 PPCMfhid2(void) {
+    return M2C_ERROR(/* unknown instruction: mfspr $r3, HID2 */);
 }
 
 void PPCMthid2(void) {
