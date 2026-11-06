@@ -208,6 +208,7 @@ void fn_801ED598(void *arg0) {
     }
 }
 
+#pragma opt_common_subs reset
 #pragma cplusplus on
 extern "C" void fn_801ED748(void *arg0) {
  extern void *lbl_8043B948[];
