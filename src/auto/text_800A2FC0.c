@@ -8641,7 +8641,6 @@ fail:
 M2C_UNK fn_800B4350(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp;
-    s32 *p;
 
     temp = M2C_FIELD(arg0, s32 *, 0x14);
     if (temp != 0) {
@@ -8649,15 +8648,13 @@ M2C_UNK fn_800B4350(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        p = &M2C_FIELD(arg0, s32 *, 0x20);
-        if (*p != 0) {
-            fn_8000D82C(*p);
-            *p = 0;
+        if (M2C_FIELD(arg0, void **, 0x20) != NULL) {
+            ((void (*)(void *))fn_8000D82C)(M2C_FIELD(arg0, void **, 0x20));
+            M2C_FIELD(arg0, void **, 0x20) = NULL;
         }
-        p = &M2C_FIELD(arg0, s32 *, 0x24);
-        if (*p != 0) {
-            fn_8000D82C(*p);
-            *p = 0;
+        if (M2C_FIELD(arg0, void **, 0x24) != NULL) {
+            ((void (*)(void *))fn_8000D82C)(M2C_FIELD(arg0, void **, 0x24));
+            M2C_FIELD(arg0, void **, 0x24) = NULL;
         }
     }
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
@@ -14912,6 +14909,7 @@ active:
     }
 }
 
+#pragma opt_strength_reduction reset
 #pragma cplusplus on
 extern "C" s32 fn_800C15BC(void *arg0) {
 void *fn_8001A024(f32);
