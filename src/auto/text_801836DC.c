@@ -1974,6 +1974,8 @@ void fn_801855E0(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma push
+#pragma opt_loop_invariants off
 s32 fn_80185888(void *arg0, s32 arg1) {
     void *fn_8000D760(s32);
     void *fn_8000D7B8(s32);
@@ -2185,6 +2187,7 @@ fail:
     fn_8018609C(arg0);
     return 0;
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 
 s32 fn_80185F50(void *arg0) {
@@ -5833,7 +5836,7 @@ extern void *lbl_8056FFC8,*lbl_8056FFBC;
 extern const char lbl_803C2230[];
 extern const f32 lbl_805733D8,lbl_805733EC,lbl_805733F0,lbl_805733F4,lbl_805733F8,lbl_805733FC;
 s32 fn_8001BB14(s32);
-char *name; void *resource,*p,*animation; s32 cond;
+char *name; void *resource,*p,*animation,*waitResource; s32 cond;
 fn_803ABC60();
 if(M2C_FIELD(arg0,u32*,0x48)&3) return;
 switch(M2C_FIELD(arg0,s32*,0x60)) {
@@ -5877,12 +5880,12 @@ if(M2C_FIELD(arg0,s32*,0x70)>=0) fn_8019ECE0(M2C_FIELD(lbl_8056FFC8,void **,0x64
 M2C_FIELD(arg0,s32*,0x60)++;
 case 3:
 if(M2C_FIELD(arg0,s32*,0x70)>=0 && !fn_8019EF84(M2C_FIELD(lbl_8056FFC8,void **,0x64))) break;
-resource=M2C_FIELD(M2C_FIELD(arg0,void **,0x6C),void **,0x3C);
+waitResource=M2C_FIELD(M2C_FIELD(arg0,void **,0x6C),void **,0x3C);
 if(!fn_800B065C((s32)M2C_FIELD(M2C_FIELD(arg0,void **,0x74),void **,0x228))) break;
-if(!fn_80020690((s32)M2C_FIELD(M2C_FIELD(arg0,void **,0x74),void **,0x234),(s32)fn_800BE474(resource,7),0)) break;
+if(!fn_80020690((s32)M2C_FIELD(M2C_FIELD(arg0,void **,0x74),void **,0x234),(s32)fn_800BE474(waitResource,7),0)) break;
 if(M2C_FIELD(arg0,void **,0x78)) {
 if(!fn_800B065C((s32)M2C_FIELD(M2C_FIELD(arg0,void **,0x78),void **,0x228))) break;
-if(!fn_80020690((s32)M2C_FIELD(M2C_FIELD(arg0,void **,0x78),void **,0x234),(s32)fn_800BE474(resource,5),0)) break;
+if(!fn_80020690((s32)M2C_FIELD(M2C_FIELD(arg0,void **,0x78),void **,0x234),(s32)fn_800BE474(waitResource,5),0)) break;
 }
 M2C_FIELD(arg0,s32*,0x60)++;
 case 4: fn_80190D20(arg0); M2C_FIELD(arg0,s32*,0x60)++;
