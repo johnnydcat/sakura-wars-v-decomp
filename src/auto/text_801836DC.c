@@ -8492,7 +8492,7 @@ void fn_8019EA28(void *arg0) {
     if (flags & 0x40000000) {
         return;
     }
-    switch (M2C_FIELD(arg0, u32 *, 0x34)) {
+    switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0:
     case 1:
         if (M2C_FIELD(arg0, f32 *, 0x3C) > lbl_80573514) {
@@ -8506,13 +8506,13 @@ void fn_8019EA28(void *arg0) {
                 fn_80011D80();
                 M2C_FIELD(arg0, s32 *, 4) &= ~2;
                 if (M2C_FIELD(arg0, s32 *, 0x44) >= 0) {
-                    M2C_FIELD(arg0, u32 *, 0x34) = 1;
+                    M2C_FIELD(arg0, s32 *, 0x34) = 1;
                 } else {
-                    M2C_FIELD(arg0, u32 *, 0x34) = 0;
+                    M2C_FIELD(arg0, s32 *, 0x34) = 0;
                 }
                 break;
             }
-            M2C_FIELD(arg0, u32 *, 0x34) = 3;
+            M2C_FIELD(arg0, s32 *, 0x34) = 3;
         }
     case 3:
         if (M2C_FIELD(arg0, f32 *, 0x40) > lbl_80573514) {
