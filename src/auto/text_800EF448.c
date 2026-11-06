@@ -39585,7 +39585,7 @@ s32 fn_80142D94(void *arg0, Vec4 *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5
     if (!(x & 1)) x++;
     if (!(y & 1)) y++;
 
-    fn_803A11D0((f32 *)&v58, (f32 *)arg2, (s32)((u8 *)arg2 + 0x10));
+    fn_803A11D0((f32 *)&v58, (f32 *)arg2, (s32)arg2 + 0x10);
     vA8 = v58;
     fn_803A12B0(&v48, &vA8, lbl_80572EC0);
     vB8 = v48;
