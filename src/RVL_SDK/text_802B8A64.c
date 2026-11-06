@@ -12071,7 +12071,7 @@ lbl_8056F6A0=1;
 void fn_802D8110(void *arg0,void (*arg1)(s32,s8)) {
  extern u8 lbl_804D5140[];
  extern s32 lbl_8056F6A0;
- void fn_802D79E0(s32, void *);void fn_802D7B90(s16, void *);
+ void fn_802D79E0();void fn_802D7B90(s16, void *);
  u8 *buffer1;
  u8 *packet1;
  u8 *buffer2;
