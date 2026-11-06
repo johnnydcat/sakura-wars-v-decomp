@@ -539,7 +539,6 @@ case 1:f=0;fn_8009429C(arg0,&f);break;
 }
 
 #pragma global_optimizer on
-#pragma opt_common_subs off
 void fn_800805CC(void *arg0) {
  void *fn_8007F9D4(void*,s32);void *fn_8007FA0C(void*,void*,s32);void fn_8007F7F8(void*,u32);
  void fn_8009429C(void*,s32*);void fn_80094904(void*,void*,s32);void fn_8009497C(void*,void*,s32,s32*);
@@ -580,7 +579,6 @@ void fn_800805CC(void *arg0) {
  zero=0;fn_8009429C(arg0,&zero);break;
  }
 }
-#pragma opt_common_subs reset
 #pragma global_optimizer reset
 
 #pragma dont_inline on
