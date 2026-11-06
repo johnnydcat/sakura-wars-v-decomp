@@ -5150,7 +5150,7 @@ if(arg1)sent=fn_802EC170(arg0,M2C_FIELD(arg1,u8 *,11),M2C_FIELD(arg1,u8 *,13),M2
 else sent=fn_802EC170(arg0,1,0,0);
 success=sent;
 }
-if((u8)success)base[0x16AE]|=arg2;
+if((u8)success)base[0x16AE]=(s32)base[0x16AE]|arg2;
 else result=3;
 }else result=2;
 return result;
@@ -7350,8 +7350,10 @@ void fn_802EA544(void) {
  void fn_802EAC44(u32,s32);
  void fn_802EAE3C(u32,s32);
  void fn_802EAF4C(u32 arg0, s32 arg1);
- void **t = (void **)lbl_804DB6A0;
- void *f = (void*)fn_802EA5B4;
+ void **t;
+ void *f;
+ f = (void*)fn_802EA5B4;
+ t = (void **)lbl_804DB6A0;
  t[33]=f;
  t[34]=(void*)fn_802EA740;
  t[35]=0;
@@ -8307,18 +8309,18 @@ fn_802E96E8(p);return 1;
 s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    u8 *p;
+    struct { u16 event; u16 len; u16 offset; u16 layer; u8 data[4]; } *p;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
-    *(u16 *)(p + 2) = 4;
-    *(u16 *)(p + 4) = 0;
-    p[8] = 0x22;
-    p[9] = 0xC;
-    p[10] = 1;
-    p[11] = arg0;
+    p->len = 4;
+    p->offset = 0;
+    p->data[0] = 0x22;
+    p->data[1] = 0xC;
+    p->data[2] = 1;
+    p->data[3] = arg0;
     fn_802E96E8(p);
     return 1;
 }
@@ -16901,9 +16903,9 @@ u8 *features; u32 i;u8 *p; u8 *msg=lbl_8041B670;
 features=fn_802E2214();
 if(*arg1) {
 if((*arg1&1)&&!(features[0]&0x20)){*arg1&=0xfffe;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D87A0((void*)0xd0002,msg+0xbc,*arg1);}
-if((*arg1&2)&&!(features[0]&0x40)){*arg1&=~2;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D87A0((void*)0xd0002,msg+0xf8,*arg1);}
-if((*arg1&4)&&!(features[0]&0x80)){*arg1&=~4;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D87A0((void*)0xd0002,msg+0x130,*arg1);}
-if((*arg1&8)&&!(features[1]&1)){*arg1&=~8;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D87A0((void*)0xd0002,msg+0x170,*arg1);}
+if((*arg1&2)&&!(features[0]&0x40)){*arg1&=0xfffd;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D87A0((void*)0xd0002,msg+0xf8,*arg1);}
+if((*arg1&4)&&!(features[0]&0x80)){*arg1&=0xfffb;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D87A0((void*)0xd0002,msg+0x130,*arg1);}
+if((*arg1&8)&&!(features[1]&1)){*arg1&=0xfff7;if(lbl_804D8ED8[0x27c0]>=3U)fn_802D87A0((void*)0xd0002,msg+0x170,*arg1);}
 }
 p=BtmFindConnection802DFC58(arg0);
 if(p) return (u8)fn_802ECA8C(M2C_FIELD(p,u16*,0),*arg1)?1:3;
