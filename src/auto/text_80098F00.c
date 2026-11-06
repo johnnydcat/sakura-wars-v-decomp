@@ -1422,7 +1422,7 @@ Variant *arg1=(Variant *)value;
 M2C_UNK fn_803AC664(void **,const char *,...);
 s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);
 extern char lbl_803B8A98[];
-const char *p;void *obj;s32 n;
+const char *p;void *obj,*result;s32 n;
 *arg0=0;
 if(arg1->type==0)goto c0;
 if(arg1->type==1)goto c1;
@@ -1432,8 +1432,8 @@ c0: fn_803AC664(arg0,lbl_803B8A98,VariantInt(arg1));goto done;
 c1: fn_803AC664(arg0,lbl_803B8A98+3,VariantFormatFloat(arg1));goto done;
 c2: fn_803AC664(arg0,lbl_803B8A98+6,VariantFormatString(arg1));goto done;
 def: p=lbl_803B8A98+11;obj=*arg0;
-if(obj){n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(!n)fn_8037D0E8(obj,0);}
-if(p && *(s8 *)p){n=strlen(p);if(!p || n<=0)*arg0=0;else *arg0=(void *)fn_803ACD98(arg0,p,n,0);}else *arg0=0;
+if(obj){if(--M2C_FIELD(obj,s32 *,8)==0)fn_8037D0E8(obj,0);}
+if(p && *(s8 *)p){n=strlen(p);*arg0=StrRef_create(arg0,p,n);}else *arg0=0;
 done:;
 }
 
@@ -2274,9 +2274,11 @@ extern "C" s32 fn_8000ED4C(const char *,...);
 #pragma opt_loop_invariants off
 extern "C" s32 fn_8009D604(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern const char lbl_803B8AD8[];
+ s32 offset;
+ s32 hash;
  s32 count=M2C_FIELD(arg0,s32*,4);
- s32 offset=0;
- s32 hash=(arg1+(arg1>>8))%17;
+ offset=0;
+ hash=(arg1+(arg1>>8))%17;
  for(s32 i=0;i<count;++i,offset+=0x54){
  u8 *entry=M2C_FIELD(arg0,u8**,0)+offset;
  u32 key=M2C_FIELD(entry,u32*,8);
@@ -3274,21 +3276,22 @@ if(&c.obj!=0 && c.obj!=0){void *obj=c.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIE
 #pragma global_optimizer on
 void fn_8009FC2C(void *arg0) {
  Variant a,b;
+ Variant *vp;
  s32 t=M2C_FIELD(arg0,s32 *,0x38);
  if(M2C_FIELD(arg0,s32 *,0x24)==1 || t==1) {
  f32 x=VariantFloat((Variant *)((u8*)arg0+0x14));
  f32 y=VariantFloat((Variant *)((u8*)arg0+0x28));
- a.obj=0; a.value.i=x>y; a.type=0;
+ vp=VariantInitInt(&a,x>y);
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
- fn_8009AE54((s32)arg0+0x29C,&a);
- if(&a.obj!=0 && a.obj!=0){void *obj=a.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
+ fn_8009AE54((s32)arg0+0x29C,vp);
+ if(&vp->obj!=0 && vp->obj!=0){void *obj=vp->obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)((u8*)arg0+0x14));
  s32 y=VariantInt((Variant *)((u8*)arg0+0x28));
- b.obj=0;b.value.i=x>y;b.type=0;
+ vp=VariantInitInt(&b,x>y);
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
- fn_8009AE54((s32)arg0+0x29C,&b);
- if(&b.obj!=0 && b.obj!=0){void *obj=b.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
+ fn_8009AE54((s32)arg0+0x29C,vp);
+ if(&vp->obj!=0 && vp->obj!=0){void *obj=vp->obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
  }
 }
 void fn_8009FE24(void *arg0) {
@@ -4003,7 +4006,7 @@ if((s32)&v2.obj!=0){obj=v2.obj;if(obj!=NULL){count=M2C_FIELD(obj,s32*,8)-1;M2C_F
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma global_optimizer on
 M2C_UNK fn_800A19D4(void *arg0) {
     s32 fn_800A6B60(void);
     s32 fn_800A3B68(void *, s32, s32, s32, s32);
@@ -4016,7 +4019,7 @@ M2C_UNK fn_800A19D4(void *arg0) {
     void *p;
     s32 b;
     s32 a;
-    void *obj;
+    u32 obj;
     void *entry;
     void *obj2;
     void *id;
@@ -4046,10 +4049,10 @@ M2C_UNK fn_800A19D4(void *arg0) {
         M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
         fn_8009AE54((s32) arg0 + 0x29C, &v);
         if ((s32) &v.obj != 0) {
-            obj = v.obj;
-            if ((s32) obj != 0) {
-                if (--M2C_FIELD(obj, s32 *, 8) == 0) {
-                    fn_8037D0E8(obj, 0);
+            obj = (u32) v.obj;
+            if (obj != 0) {
+                if (--M2C_FIELD((void *) obj, s32 *, 8) == 0) {
+                    fn_8037D0E8((void *) obj, 0);
                 }
             }
         }
@@ -4067,10 +4070,10 @@ M2C_UNK fn_800A19D4(void *arg0) {
         M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
         fn_8009AE54((s32) arg0 + 0x29C, &v2);
         if ((s32) &v2.obj != 0) {
-            obj = v2.obj;
-            if ((s32) obj != 0) {
-                if (--M2C_FIELD(obj, s32 *, 8) == 0) {
-                    fn_8037D0E8(obj, 0);
+            obj = (u32) v2.obj;
+            if (obj != 0) {
+                if (--M2C_FIELD((void *) obj, s32 *, 8) == 0) {
+                    fn_8037D0E8((void *) obj, 0);
                 }
             }
         }
