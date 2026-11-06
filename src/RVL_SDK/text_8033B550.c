@@ -5686,6 +5686,15 @@ for(j=0;j<4;j++)if(j!=i){t=a[j][i];for(k=0;k<4;k++){a[j][k]-=t*a[i][k];dst[j][k]
 }
 return 1;
 }
+
+void fn_80346A60(void) {
+    M2C_ERROR(/* unknown instruction: ps_mul $f5, $f2, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_madd $f4, $f3, $f3, $f5 */);
+    M2C_ERROR(/* unknown instruction: ps_sum0 $f4, $f4, $f3, $f5 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f2, $f2, $f5 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f3, $f3, $f5 */);
+}
+
 #pragma fp_contract reset
 
 #pragma push
@@ -15496,20 +15505,22 @@ s32 fn_8035DB30(void) {
     return lbl_80570954;
 }
 
+#pragma opt_common_subs off
 void *fn_8035DB40(void) {
-    typedef struct { u8 pad[0x38]; } Entry;
-    extern s32 lbl_80570968;
-    extern u32 lbl_8057096C;
-    extern u32 lbl_80570970;
-    extern Entry *lbl_80570974;
-    Entry *entry;
-
-    if (lbl_80570968 != 0) {
-        entry = &lbl_80570974[lbl_8057096C];
-        lbl_8057096C = (lbl_8057096C + 1) % lbl_80570970;
-        return entry;
-    }
-    return NULL;
+typedef struct { u8 pad[0x38]; } Entry;
+extern s32 lbl_80570968;
+extern u32 lbl_8057096C, lbl_80570970;
+extern Entry *lbl_80570974;
+Entry *entry;
+s32 index;
+if(lbl_80570968) {
+index=lbl_8057096C;
+entry=&lbl_80570974[index];
+lbl_8057096C=(lbl_8057096C+1)%lbl_80570970;
+return entry;
 }
+return NULL;
+}
+#pragma opt_common_subs reset
 extern char lbl_80435558[17];
 extern u8 lbl_804E8080[128];
