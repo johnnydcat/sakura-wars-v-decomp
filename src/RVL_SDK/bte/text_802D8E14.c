@@ -3,9 +3,9 @@
 typedef struct BteLinkOptions { u16 value0, value2, value4, value6; u8 flags, reserved; } BteLinkOptions;
 extern u8 lbl_8041EC48[],lbl_8041EC60[];
 typedef s32 HidSendResult;
-#pragma pack(push, 1)
+#pragma options align=packed
 typedef struct BtePortParameters { u8 baud, dataBits, stopBits, parity, parityType, flow, xon, xoff, mask; } BtePortParameters;
-#pragma pack(pop)
+#pragma options align=reset
 typedef struct BtePortState { u8 id; u8 pad[0x50]; BtePortParameters params; } BtePortState;
 extern u8 lbl_8041ED50[];
 extern u8 lbl_8041D0F0[];
@@ -5119,9 +5119,10 @@ void fn_802EE2D8(void);
 extern u8 lbl_804DBA50[];
 u16 spA; u8 sp8; u16 interval; u8 *base=lbl_804DBA50;
 sp8=arg0;spA=arg2;
-if(base[0x140]) {
+if(!base[0x140]) return;
+{
 base[0x6e]=0;
-if((arg0 & 255)!=0) {
+if(sp8) {
 if(M2C_FIELD(base,void(**)(s32,u32,void*),0xc4)) M2C_FIELD(base,void(**)(s32,u32,void*),0xc4)(4,base[0x6f],&sp8);
 } else {
 interval=arg2;
