@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline void CameraSetPositionAB478(void *dst, f32 x, f32 y, f32 z) { M2C_FIELD(dst,f32*,0)=x;M2C_FIELD(dst,f32*,4)=y;M2C_FIELD(dst,f32*,8)=z; }
 static inline void Update_ClearPending_8019E22C(void *p) {
     M2C_FIELD(p, u32 *, 4) &= ~2U;
 }
@@ -12960,8 +12961,8 @@ s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *chunk;
     void *tbl;
     void *p;
-    void *gro;
     void *abd;
+    void *gro;
     void *mdl;
     u32 id;
 
@@ -12996,7 +12997,7 @@ s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         return 0;
     }
     if (mdl != NULL) {
-        struct Obj21C { u8 pad[0x10]; virtual void v0() = 0; virtual void Destroy(s32) = 0; };
+        struct Obj21C { u8 pad[0x10]; virtual void Destroy(s32) = 0; };
         struct Obj21C *o = M2C_FIELD(arg0, struct Obj21C **, 0x21C);
         if (o != NULL) {
             if (o != NULL) {
