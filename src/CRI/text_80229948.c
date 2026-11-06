@@ -15752,6 +15752,7 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_802494A4(s32 arg0) {
+    struct S802494A4 { s32 f0, f1, f2, f3, f4, f5, f6, f7; };
     M2C_UNK fn_80245CF0(void);
     void fn_80245854(s32, s32);
     void fn_80245868(s32, s32);
@@ -15768,21 +15769,21 @@ void fn_802494A4(s32 arg0) {
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         if (arg0 == 0) {
-            volatile s32 *settings = CriSettings802494A4();
-            M2C_FIELD(settings, s32 *, 0x14) = 0x10;
+            struct S802494A4 *settings = (struct S802494A4 *)((u8 *) base + 0x10);
+            settings->f5 = 0x10;
             base[4] = 1;
-            M2C_FIELD(settings, s32 *, 0x4) = 8;
-            M2C_FIELD(settings, s32 *, 0xC) = 0xC;
-            M2C_FIELD(settings, s32 *, 0x10) = 0xE;
-            M2C_FIELD(settings, s32 *, 0x18) = 0x18;
+            settings->f1 = 8;
+            settings->f3 = 0xC;
+            settings->f4 = 0xE;
+            settings->f6 = 0x18;
         } else {
-            volatile s32 *settings = CriSettings802494A4();
-            M2C_FIELD(settings, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x10);
+            struct S802494A4 *settings = (struct S802494A4 *)((u8 *) base + 0x10);
+            settings->f5 = M2C_FIELD(arg0, s32 *, 0x10);
             base[4] = M2C_FIELD(arg0, s32 *, 0);
-            M2C_FIELD(settings, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 4);
-            M2C_FIELD(settings, s32 *, 0xC) = M2C_FIELD(arg0, s32 *, 8);
-            M2C_FIELD(settings, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0xC);
-            M2C_FIELD(settings, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x14);
+            settings->f1 = M2C_FIELD(arg0, s32 *, 4);
+            settings->f3 = M2C_FIELD(arg0, s32 *, 8);
+            settings->f4 = M2C_FIELD(arg0, s32 *, 0xC);
+            settings->f6 = M2C_FIELD(arg0, s32 *, 0x14);
         }
         fn_8024935C();
         base[0x9E0 / 4] = 1;
@@ -32723,6 +32724,7 @@ void fn_80279B8C(void) {
 }
 
 #pragma opt_common_subs off
+#pragma opt_common_subs off
 void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern SavedState lbl_80489F58;
     SavedState *state = &lbl_80489F58;
@@ -32743,6 +32745,7 @@ void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
         }
     }
 }
+#pragma opt_common_subs reset
 #pragma opt_common_subs reset
 void fn_802799C8_placeholder_unused(void);
 s32 fn_80279D34(void) {
