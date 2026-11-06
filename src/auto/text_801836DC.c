@@ -133,13 +133,11 @@ static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C
 s32 fn_801B2D10(void *, s32);
 static inline void Actor_RoundHealth(void *p) {
  M2C_UNK fn_801BFED8(void*,s32);
- s16 divisor,hp; s32 rem,adjust;
+ s16 divisor,hp,rem;
  divisor=M2C_FIELD(p,s16*,0x7E);
  hp=M2C_FIELD(p,s16*,0x7A);
- adjust=divisor;
- rem=(s16)(hp%divisor);
- if(rem)adjust=rem;
- rem=(s16)(hp+(divisor-adjust));
+ rem=hp%divisor;
+ rem=(s16)(hp+(divisor-(rem?rem:divisor)));
  rem=rem/divisor;
  fn_801BFED8(p,(s16)(M2C_FIELD(p,s16*,0x7E)*rem));
 }
@@ -27535,18 +27533,18 @@ extern const struct Quat lbl_803C4928;
 u8 query[0x88],capsule[0x88];CapsuleCA56C shape;u32 flags[5];RayCA56C first,second;
 struct Quat dir,delta,normal;
 struct V4 sum,diff,added;
-void **list,**cursor; s32 count,i,id,mode;void *found=0,*world,*sub,*hit,*other; f32 threshold,margin;
+void *found=0;void **list,**cursor; struct V4 *dest; s32 count,i,id,mode;void *world,*sub,*hit,*other;u32 otherFlags; f32 threshold,margin;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 count=M2C_FIELD(lbl_8056FFBC,s32*,0x3B4);list=(void**)((u8*)lbl_8056FFBC+0x228);
 fn_803A1100(&dir,direction);
 threshold=lbl_805738D8;cursor=list;margin=lbl_805738C0;
-for(i=0;i<count;i++,cursor++){
+for(i=0;i<count;cursor++,i++){
 other=*cursor;
 if(other==actor)continue;
-if(!(M2C_FIELD(other,u32*,0x54)&0x40))continue;
+otherFlags=M2C_FIELD(other,u32*,0x54);if(!(otherFlags&0x40))continue;
 if(M2C_FIELD(other,u32*,0x454)!=M2C_FIELD(actor,u32*,0x454))continue;
-if(!(M2C_FIELD(other,u32*,0x54)&0x10000))continue;
+if(!(otherFlags&0x10000))continue;
 if(fn_80377728(point,(u8*)other+0xBC)>M2C_FIELD(actor,f32*,0x264)+M2C_FIELD(*cursor,f32*,0x264)-margin)continue;
 ((void(*)(void*,void*,void*))fn_803A1240)(&delta,(u8*)*cursor+0xBC,(u8*)actor+0xBC);
 fn_803A1100(&delta,&delta);
@@ -27570,7 +27568,7 @@ V4_CopyFloats((struct V4*)&second.delta,(struct V4*)&dir);
 *(RayCA56C*)query=second;M2C_FIELD(query,s32*,0x40)=4;fn_8006063C(query+0x4C,query);
 fn_80175364(flags,2);sub=world;if(world)sub=(u8*)world+0x104;
 if(fn_80060E00((u8*)world+0x48,sub,query,flags,1)){fn_80174E6C(query,-1);return 0;}
-V4_CopyFloats((struct V4*)((u8*)lbl_8056FFBC+0x74),(struct V4*)hit);
+dest=(struct V4*)((u8*)lbl_8056FFBC+0x74);dest->x=((struct V4*)hit)->x;dest->y=((struct V4*)hit)->y;dest->z=((struct V4*)hit)->z;dest->w=((struct V4*)hit)->w;
 if(!(M2C_FIELD(actor,u32*,0x58)&8)&&M2C_FIELD(lbl_8056FFBC,f32*,0x78)-M2C_FIELD(actor,f32*,0xC0)>M2C_FIELD(M2C_FIELD(actor,void**,0x238),f32*,0x790)){fn_80174E6C(query,-1);return 0;}
 if(fn_801BEDF0(actor,(f32*)((u8*)lbl_8056FFBC+0x74))>=M2C_FIELD(actor,s16*,0x7A)){
 mode=fn_801CC084(M2C_FIELD(actor,s32*,0x94))==8;
@@ -27585,7 +27583,7 @@ fn_801C8D28(actor);fn_801C8D28(actor);
 added=V4_Add((struct V4*)((u8*)lbl_8056FFBC+0x74),(struct V4*)((u8*)actor+0x254));
 diff=V4_Sub(&added,(u8*)actor+0x244);
 V4_CopyFloats((struct V4*)&shape.ray.delta,&diff);fn_801C8D28(actor);
-shape.radius=M2C_FIELD(actor,f32*,0x264);*(CapsuleCA56C*)capsule=shape;
+shape.radius=M2C_FIELD(actor,f32*,0x264);*(RayCA56C*)capsule=shape.ray;M2C_FIELD(capsule,f32*,32)=shape.radius;
 M2C_FIELD(capsule,s32*,0x40)=1;fn_8006063C(capsule+0x4C,capsule);
 fn_80175364(flags,6);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
 sub=world;if(world)sub=(u8*)world+0x104;
