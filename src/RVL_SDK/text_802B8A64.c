@@ -1,5 +1,8 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern void *lbl_804A6CD0[];
+extern char lbl_80419460[], lbl_80419470[], lbl_80419494[];
+extern s8 lbl_805703C4;
 extern char lbl_8041A5E0[];
 extern char lbl_8056F690[6];
 typedef struct TimerGlobals802D69D0 { u8 pad[0x28838]; s32 a,b; s32 table[5][8]; } TimerGlobals802D69D0;
