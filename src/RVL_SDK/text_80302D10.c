@@ -49,41 +49,6 @@ typedef struct DVDAsyncRequest {
     u32 magic;
     u8 reserved[16];
 } DVDAsyncRequest;
-#pragma push
-#pragma inline on
-static inline s32 DVDReserveAsyncRequest(void (*callback)(u32)) {
-extern char lbl_804210D0[];
-extern DVDAsyncRequest lbl_804E6160[4];
-extern s32 lbl_80570560;
-extern u8 lbl_80570558;
-M2C_UNK OSReport(const void *, ...);
-char *messages=lbl_804210D0;
-s32 index,offset;
-u32 requests;
-DVDAsyncRequest *entry;
-requests=(u32)lbl_804E6160;
-index=lbl_80570560;
-lbl_80570558=1;
-offset=index<<5;
-entry=(DVDAsyncRequest *)(requests+offset);
-if((u32)(entry->busy!=0)==1) {
-OSReport(messages+0x240,index);
-OSReport(messages+0x278);
-while(1) {}
-}
-if(entry->magic!=0xFEEBDAED) {
-OSReport(messages+0x2A8);
-while(1) {}
-}
-*(s32 *)((u32)requests+offset)=(s32)callback;
-entry->active=1;
-entry->busy=1;
-lbl_80570560=index+1;
-if(lbl_80570560>=4) lbl_80570560=0;
-
-return index;
-}
-#pragma pop
 
 typedef struct GXTevOrderRegs {
     u8 pad[0x150];
