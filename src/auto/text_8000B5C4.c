@@ -460,8 +460,8 @@ static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     c.r = r;
     c.g = g;
     c.b = b;
-    return ((u8)(s32)(lbl_8057102C * c.r) | ((u8)(s32)(lbl_8057102C * c.g) << 8)) |
-           (((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16));
+    return (((u8)(s32)(lbl_8057102C * c.g) << 8) | (u8)(s32)(lbl_8057102C * c.r)) |
+           (((u8)(s32)(lbl_8057102C * c.b) << 16) | ((u8)(s32)(lbl_8057102C * c.a) << 24));
 }
 
 static inline void LoadColor_8002F978(void *self, f32 *p) {
