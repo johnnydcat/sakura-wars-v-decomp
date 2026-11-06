@@ -792,7 +792,7 @@ s32 fn_80303CE0(s32 arg0, void *arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(3)
-inline u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
+u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
 extern FSTEntry *FstStart_80570490;
 extern char *FstStringStart_8057048C;
 char *name;
@@ -817,6 +817,7 @@ return len+(available-left);
 s32 fn_80303D50(const char *path,void *fileInfo){
 s32 fn_803039D0(const char*);
 u32 fn_80304040(s32,char*,u32);
+extern char *FstStringStart_8057048C;
 M2C_UNK OSReport(const void*,...);
 extern FSTEntry *FstStart_80570490;
 extern s32 lbl_80570478;
@@ -827,7 +828,40 @@ u32 length;
 s32 directory;
 if(entry<0){
 directory=lbl_80570478;
-length=fn_80304040(directory,current,128);
+if(directory==0)length=0;else {
+char *name0=FstStringStart_8057048C+(FstStart_80570490[directory].flagsAndName&0xffffff);
+s32 parent0=FstStart_80570490[directory].position;
+if(parent0==0)length=0;else {
+char *name1=FstStringStart_8057048C+(FstStart_80570490[parent0].flagsAndName&0xffffff);
+s32 parent1=FstStart_80570490[parent0].position;
+if(parent1==0)length=0;else {
+char *name2=FstStringStart_8057048C+(FstStart_80570490[parent1].flagsAndName&0xffffff);
+s32 parent2=FstStart_80570490[parent1].position;
+length=fn_80304040(parent2,current,128);
+if(length!=128){
+s32 available,left;char *out;
+current[length++]='/';
+available=128-length;out=current+length;left=available;
+while(left && *name2){*out++=*name2++;left--;}
+length+=available-left;
+}
+}
+if(length!=128){
+s32 available,left;char *out;
+current[length++]='/';
+available=128-length;out=current+length;left=available;
+while(left && *name1){*out++=*name1++;left--;}
+length+=available-left;
+}
+}
+if(length!=128){
+s32 available,left;char *out;
+current[length++]='/';
+available=128-length;out=current+length;left=available;
+while(left && *name0){*out++=*name0++;left--;}
+length+=available-left;
+}
+}
 if(length==128)current[127]=0;
 else{
 if(FstStart_80570490[directory].flagsAndName&0xff000000){
@@ -6165,11 +6199,13 @@ void GXSetGPFifo(void *arg0) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_803119E0(void);
+ void *gx;
  s32 enabled=OSDisableInterrupts();
- void *gx=__GXData;
  u32 reg;
+ u32 count,end,write,read,low,high,size,base;
+ gx=__GXData;
 
- GXFifoInfo *fifo;
+
  reg=M2C_FIELD(gx,u32*,8)&~1;
  M2C_FIELD(gx,u32*,8)=reg;
  M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
@@ -6184,41 +6220,38 @@ void GXSetGPFifo(void *arg0) {
  lbl_804E6A60[0x21]=0; lbl_804E6A60[0x22]=0;
  OSRestoreInterrupts(enabled); return;
  }
- fifo=(GXFifoInfo*)lbl_804E6A60;
- fifo->flags=((GXFifoInfo*)arg0)->flags;
- {
- u32 end=((GXFifoInfo*)arg0)->end;
- u32 size=((GXFifoInfo*)arg0)->size;
- u32 high=((GXFifoInfo*)arg0)->high;
- u32 low=((GXFifoInfo*)arg0)->low;
- u32 read=((GXFifoInfo*)arg0)->read;
- u32 write=((GXFifoInfo*)arg0)->write;
- u32 count=((GXFifoInfo*)arg0)->count;
- u32 base=((GXFifoInfo*)arg0)->base;
- fifo->end=end;
- fifo->size=size;
- fifo->high=high;
- fifo->low=low;
- fifo->read=read;
- fifo->write=write;
- fifo->count=count;
- fifo->base=base;
- }
+ ((GXFifoInfo*)lbl_804E6A60)->flags=((GXFifoInfo*)arg0)->flags;
+ end=((GXFifoInfo*)arg0)->end;
+ size=((GXFifoInfo*)arg0)->size;
+ high=((GXFifoInfo*)arg0)->high;
+ low=((GXFifoInfo*)arg0)->low;
+ read=((GXFifoInfo*)arg0)->read;
+ write=((GXFifoInfo*)arg0)->write;
+ count=((GXFifoInfo*)arg0)->count;
+ base=((GXFifoInfo*)arg0)->base;
+ ((GXFifoInfo*)lbl_804E6A60)->end=end;
+ ((GXFifoInfo*)lbl_804E6A60)->size=size;
+ ((GXFifoInfo*)lbl_804E6A60)->high=high;
+ ((GXFifoInfo*)lbl_804E6A60)->low=low;
+ ((GXFifoInfo*)lbl_804E6A60)->read=read;
+ ((GXFifoInfo*)lbl_804E6A60)->write=write;
+ ((GXFifoInfo*)lbl_804E6A60)->count=count;
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
- M2C_FIELD(__cpReg,volatile u16*,0x20)=fifo->base;
- M2C_FIELD(__cpReg,volatile u16*,0x24)=fifo->end;
- M2C_FIELD(__cpReg,volatile u16*,0x30)=fifo->count;
- M2C_FIELD(__cpReg,volatile u16*,0x34)=fifo->write;
- M2C_FIELD(__cpReg,volatile u16*,0x38)=fifo->read;
- M2C_FIELD(__cpReg,volatile u16*,0x28)=fifo->high;
- M2C_FIELD(__cpReg,volatile u16*,0x2C)=fifo->low;
- M2C_FIELD(__cpReg,volatile u16*,0x22)=(fifo->base>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x26)=(fifo->end>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x32)=(s32)fifo->count>>16;
- M2C_FIELD(__cpReg,volatile u16*,0x36)=(fifo->write>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x3A)=(fifo->read>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x2A)=fifo->high>>16;
- M2C_FIELD(__cpReg,volatile u16*,0x2E)=fifo->low>>16;
+ ((GXFifoInfo*)lbl_804E6A60)->base=base;
+ M2C_FIELD(__cpReg,volatile u16*,0x20)=((GXFifoInfo*)lbl_804E6A60)->base;
+ M2C_FIELD(__cpReg,volatile u16*,0x24)=((GXFifoInfo*)lbl_804E6A60)->end;
+ M2C_FIELD(__cpReg,volatile u16*,0x30)=((GXFifoInfo*)lbl_804E6A60)->count;
+ M2C_FIELD(__cpReg,volatile u16*,0x34)=((GXFifoInfo*)lbl_804E6A60)->write;
+ M2C_FIELD(__cpReg,volatile u16*,0x38)=((GXFifoInfo*)lbl_804E6A60)->read;
+ M2C_FIELD(__cpReg,volatile u16*,0x28)=((GXFifoInfo*)lbl_804E6A60)->high;
+ M2C_FIELD(__cpReg,volatile u16*,0x2C)=((GXFifoInfo*)lbl_804E6A60)->low;
+ M2C_FIELD(__cpReg,volatile u16*,0x22)=(((GXFifoInfo*)lbl_804E6A60)->base>>16)&0x3FFF;
+ M2C_FIELD(__cpReg,volatile u16*,0x26)=(((GXFifoInfo*)lbl_804E6A60)->end>>16)&0x3FFF;
+ M2C_FIELD(__cpReg,volatile u16*,0x32)=(s32)((GXFifoInfo*)lbl_804E6A60)->count>>16;
+ M2C_FIELD(__cpReg,volatile u16*,0x36)=(((GXFifoInfo*)lbl_804E6A60)->write>>16)&0x3FFF;
+ M2C_FIELD(__cpReg,volatile u16*,0x3A)=(((GXFifoInfo*)lbl_804E6A60)->read>>16)&0x3FFF;
+ M2C_FIELD(__cpReg,volatile u16*,0x2A)=((GXFifoInfo*)lbl_804E6A60)->high>>16;
+ M2C_FIELD(__cpReg,volatile u16*,0x2E)=((GXFifoInfo*)lbl_804E6A60)->low>>16;
  fn_802D5380();
  if((u8)fn_803119E0()) {
  lbl_80570600=1; lbl_804E6A60[0x21]=1;
