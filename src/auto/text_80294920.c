@@ -2021,14 +2021,14 @@ M2C_UNK fn_80298770(s32 arg0) {
     M2C_FIELD(arg0, f32 *, 0xA8) = b;
 }
 
-#pragma opt_unroll_loops off
+#pragma optimize_for_size on
 void *fn_80298840(void *arg0) {
     M2C_UNK fn_80298770(s32);
     extern u8 lbl_804158D0[];
     extern f32 lbl_80575018;
     extern f32 lbl_8057501C;
-    Color6 *p;
     Color6 *end;
+    Color6 *p;
     f32 one;
     f32 zero;
 
@@ -2038,15 +2038,17 @@ void *fn_80298840(void *arg0) {
     Color6_Init((Color6 *) ((u8 *) arg0 + 0x50), one, zero);
     p = (Color6 *) ((u8 *) arg0 + 0x68);
     end = (Color6 *) ((u8 *) arg0 + 0xB0);
-    for (; p < end; p++) {
-        Color6_Init(p, one, zero);
+    if (p < end) {
+        for (; p < end; p++) {
+            Color6_Init(p, one, zero);
+        }
     }
     fn_80298770((s32) arg0 + 4);
     M2C_FIELD(arg0, s32 *, 0xB0) = -1;
     fn_80298770((s32) arg0 + 4);
     return arg0;
 }
-#pragma opt_unroll_loops reset
+#pragma optimize_for_size reset
 void fn_80298900(s32 arg0) {
     M2C_UNK fn_80298770(s32);
     fn_80298770(arg0 + 4);
@@ -2581,6 +2583,8 @@ extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void *memcpy(void *, const void *, u32);
+#pragma push
+#pragma opt_common_subs off
 extern "C" void fn_80299DF0(void *arg0, void *arg1) {
     void *buf;
     s32 result;
@@ -2612,6 +2616,7 @@ extern "C" void fn_80299DF0(void *arg0, void *arg1) {
         }
     }
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus on
