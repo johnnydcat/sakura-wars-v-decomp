@@ -14901,17 +14901,10 @@ void fn_800C14B0(void *arg0, f32 farg0) {
 }
 
 void fn_800C1508(void *arg0) {
-    M2C_UNK fn_8001A974(s32);
-    u32 flags;
-
-    flags = M2C_FIELD(arg0, u32 *, 4);
-    if (flags & 0x40000000) {
-        return;
-    }
-    if (!(flags & 0x20000000)) {
-        return;
-    }
-    fn_8001A974(M2C_FIELD(arg0, s32 *, 0x1C));
+M2C_UNK fn_8001A974(s32);
+u32 flags=M2C_FIELD(arg0,u32 *,4);
+if ((flags&0x40000000) || !(flags&0x20000000)) return;
+fn_8001A974(M2C_FIELD(arg0,s32 *,0x1C));
 }
 
 void fn_800C152C(void *arg0) {
