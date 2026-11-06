@@ -3385,21 +3385,23 @@ u8 fn_802EE880(s32 arg0) {
 s32 fn_802EEB70(u32 idx) {
     M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
     extern u8 lbl_804DBB98[];
-    u8 *base = lbl_804DBB98; u8 *p; s32 offset; u8 *q;
+    u8 *base = lbl_804DBB98; u8 *p; s32 offset;
 
     if (!base[0x400]) return 1;
     if (idx > 16 || (offset = idx * 0x34, p = base + offset, !p[0])) return 5;
-    if (base[0x400] && idx <= 16 && p[0]) {
-        p[12] = 1; fn_802D8E00(p + 0x1C);
-        if (p[10] == 1) {
-            p[12] = 1; fn_802EF1FC(idx);
+    {
+        u8 *b2 = base; u8 *p2;
+        if (b2[0x400] && idx <= 16 && (p2 = b2 + offset, p2[0])) {
+            p2[12] = 1; fn_802D8E00(p2 + 0x1C);
+            if (p2[10] == 1) {
+                p2[12] = 1; fn_802EF1FC(idx);
+            }
         }
     }
     p[0] = 0;
-    q = lbl_804DBB98 + offset;
-    q[0x10] = 0;
-    *(u16 *)(q + 0x16) = 0;
-    *(u16 *)(q + 0x14) = 0;
+    lbl_804DBB98[offset + 0x10] = 0;
+    *(u16 *)(lbl_804DBB98 + offset + 0x16) = 0;
+    *(u16 *)(lbl_804DBB98 + offset + 0x14) = 0;
     return 0;
 }
 #pragma pop
@@ -3936,10 +3938,12 @@ s32 fn_802F6FC4(u8 *arg0) {
  void fn_802F541C(void *);
  extern u8 lbl_804DBFA0[],lbl_8041EBE8[];
  u8 v=*(u8*)fn_802E2214();
+ s32 bit;
  void *p;
  u8 a,b;
  s32 c;
  M2C_FIELD(arg0,s32*,4)=3;
+ bit=(v>>5)&1;
  p=(void*)((s16 *(*)(void *,u8))fn_802E35DC)(arg0+0x2A,v);
  if(p) {
   a=M2C_FIELD(p,u8*,0xB);
@@ -3950,7 +3954,7 @@ s32 fn_802F6FC4(u8 *arg0) {
   b=0;
   c=0;
  }
- if(fn_802EB864(arg0+0x2A,0x18,a,b,c,(v>>5)&1)==0) {
+ if(fn_802EB864(arg0+0x2A,0x18,a,b,c,bit)==0) {
   if(lbl_804DBFA0[0]>=1U) fn_802D8780((void*)0x80000,lbl_8041EBE8);
   fn_802F541C(arg0);
   return 0;
