@@ -259,21 +259,11 @@ if ((M2C_FIELD(arg0,u32 *,4)&0x40000000) || M2C_FIELD(arg0,s32 *,0x4c)==8) retur
 fn_8014B5B4(arg0);
 }
 
+#pragma opt_common_subs off
 void fn_80153D84(void *arg0) {
     s32 off;
     u32 i;
-
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 8) {
-        return;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        return;
-    }
-    goto do_call;
-do_call:
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || M2C_FIELD(arg0, s32 *, 0x4C) == 8 || M2C_FIELD(arg0, s32 *, 0x4C) == 0) return;
     fn_8014B6A0();
     for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x1A0); off += 4, i++) {
         if (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x334) + off, s32 *, 0) != 0) {
@@ -281,6 +271,7 @@ do_call:
         }
     }
 }
+#pragma opt_common_subs reset
 
 #pragma global_optimizer off
 void fn_80153E1C(void *arg0) {
