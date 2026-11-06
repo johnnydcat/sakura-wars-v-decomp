@@ -6,7 +6,7 @@ typedef struct CriTimeBlock76504 { s64 v[4]; } CriTimeBlock76504;
 typedef struct CriTimeRecord76504 { s32 v[11]; } CriTimeRecord76504;
 #pragma push
 #pragma dont_inline off
-static inline s32 CriStatus76504(void *self,s32 status,s32 bytes) {
+static inline s32 CriStatus76504(void *self,u32 status,s32 bytes) {
 s32 fn_80272BE8(s32,s32);
 switch(status){
 case 0:return 0;
