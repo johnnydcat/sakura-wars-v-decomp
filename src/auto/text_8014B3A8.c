@@ -1,6 +1,7 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 typedef enum EventMode8014 { EventModeIdle8014 = 1, EventModeActive8014 = 2 } EventMode8014;
+typedef struct EventBits8014 { u32 unk0; u32 high:28; u32 bit8:1; u32 low:3; } EventBits8014;
 typedef struct EventState8014 { u32 unk0; u32 flags; u8 pad8[0x44]; EventMode8014 state; } EventState8014;
 static inline int state150C(void *obj, int state) { return M2C_FIELD(obj, s32 *, 0x4C) == state; }
 static inline void set150C(void *mgr, u32 value) { void fn_80362BB0(void *); fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = value & 0xFFFF; }
@@ -797,12 +798,13 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
     extern const f32 lbl_80572F40;
     s32 flag;
     s32 temp;
+    u32 bits; void *mgr;
 
     switch (arg1) {
     case 0x16:
         if (M2C_FIELD(arg0, s32 *, 0x4C) != 1) {
             flag = 0;
-            temp = ((EventState8014 *)arg0)->state;
+            temp = M2C_FIELD(arg0, u32 *, 0x4C);
             if ((u32) (temp - 1) <= 0xE) {
                 flag = 1;
             }
@@ -814,7 +816,7 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
         break;
     case 0x19:
         if (M2C_FIELD(arg0, u32 *, 4) & 8) {
-            ((EventState8014 *)arg0)->flags &= ~8u;
+            M2C_FIELD(arg0, u32 *, 4) &= ~8u;
             M2C_FIELD(arg0, s32 *, 0x1E8) = -1;
             M2C_FIELD(arg0, s32 *, 0x4C) = 2;
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F30;
@@ -825,7 +827,8 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
         break;
     case 0x4A:
         fn_8014E4EC(arg0, 1);
-        M2C_FIELD(arg0, u32 *, 4) &= ~1u;
+        bits=M2C_FIELD(arg0,u32*,4);
+        M2C_FIELD(arg0,u32*,4)=bits&~1u;
         if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 1;
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F38;
@@ -834,7 +837,8 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
     case 0xF:
         goto doF;
     case 0x41:
-        if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) == 2) {
+        mgr=lbl_8056FFBC;
+        if (M2C_FIELD(mgr, s32 *, 0x10) == 2) {
             break;
         }
         goto doF;
