@@ -23585,7 +23585,7 @@ f32 fn_80049800(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 }
 
 M2C_UNK fn_8004989C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    void fn_80049DC0(void *, s32, f32);
+    s32 fn_80049DC0(void *, s32, f32);
     extern u8 lbl_803E6378[];
     extern const f32 lbl_80571410;
     extern const f32 lbl_80571414;
@@ -23681,7 +23681,7 @@ void fn_80049A04(void *arg0) {
 }
 
 void fn_80049B28(void *arg0,f32 farg0) {
-void fn_80049DC0(void *,s32,f32);
+s32 fn_80049DC0(void *,s32,f32);
 M2C_UNK fn_803A1308();
 f32 fn_800232F0(void *,s32,s32,f32,f32,f32);
 extern const f32 lbl_80571414;
@@ -23773,7 +23773,7 @@ f32 fn_8004A0F8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 void fn_8004A194(void *arg0,s32 arg1,s32 arg2) {
 #pragma opt_common_subs off
 #pragma global_optimizer on
- void fn_80049DC0(void *,s32,f32);
+ s32 fn_80049DC0(void *,s32,f32);
  u32 count;
  u32 raw;
  if(arg1==0) goto from_data;
