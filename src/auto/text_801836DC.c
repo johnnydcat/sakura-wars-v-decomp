@@ -522,6 +522,9 @@ struct SelectVt {
     virtual s32 v27(); virtual s32 v28(); virtual s32 v29(); virtual s32 v30(s32 arg0, s32 arg1);
     virtual s32 v31(); virtual s32 v32(s32 arg0, s32 arg1);
     virtual s32 v33(s32 arg0, s32 arg1, s32 arg2);
+virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+virtual void v42(); virtual s32 v43(void *);
 };
 
 struct PartnerVt {
@@ -6956,7 +6959,7 @@ extern u8 lbl_80405B10[];
 extern const f32 lbl_80573470,lbl_80573474,lbl_80573478,lbl_8057347C,lbl_80573480;
 u8 points[4][0x58];
 struct V4 delta;
-f32 scale,extra,y,extra2;
+f32 scale,extra,y;
 void *target;
 void *actor,*effect,*resource;
 fn_801BE204(arg0,arg1,arg2,arg3,arg4);
@@ -6979,9 +6982,9 @@ if(arg4==0){
 y=delta.y;
 extra=y>=lbl_80573470?lbl_80573470:lbl_80573478*fn_8039DF18(y);
 fn_8037ED84(points[1],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),(delta.y*scale+M2C_FIELD(actor,f32*,0xC0))+extra,delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
-y=delta.y;extra2=lbl_80573470;scale=lbl_8057347C;
-if(y>=extra2)extra2=lbl_80573478*fn_8039DF18(y);
-fn_8037ED84(points[2],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),(delta.y*scale+M2C_FIELD(actor,f32*,0xC0))+extra2,delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
+y=delta.y;extra=lbl_80573470;scale=lbl_8057347C;
+if(y>=extra)extra=lbl_80573478*fn_8039DF18(y);
+fn_8037ED84(points[2],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),(delta.y*scale+M2C_FIELD(actor,f32*,0xC0))+extra,delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 }else{
 fn_8037ED84(points[1],M2C_FIELD(arg0,f32*,0x8C)*scale,delta.x*scale+M2C_FIELD(actor,f32*,0xBC),lbl_80573480+M2C_FIELD(actor,f32*,0xC0),delta.z*scale+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
 fn_8037ED84(points[2],M2C_FIELD(arg0,f32*,0x8C)*lbl_8057347C,delta.x*lbl_8057347C+M2C_FIELD(actor,f32*,0xBC),lbl_80573480+M2C_FIELD(actor,f32*,0xC0),delta.z*lbl_8057347C+M2C_FIELD(actor,f32*,0xC4),lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470,lbl_80573470);
