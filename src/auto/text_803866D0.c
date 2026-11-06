@@ -3002,7 +3002,9 @@ s32 fn_8038FCA4(void *arg0, void *arg1, const void *arg2) {
 }
 
 #pragma dont_inline on
-s32 fn_8038FD28(s32 arg0, void *arg1, void *arg2, s32 *arg3, double farg0) {
+s32 fn_8038FD28(arg0,arg1,arg2,arg3,farg0)
+s32 arg0; void *arg1; void *arg2; s32 *arg3; f32 farg0;
+{
 extern f32 lbl_80575960,lbl_80575964,lbl_80575968,lbl_8057596C;
 s32 fn_8039006C(s32*,s32);
 f32 weights[2]; u8 *curves[2]; s32 missing[2]; s32 indices[2];
@@ -3049,7 +3051,6 @@ fn_8038F9DC((void*)arg0,i,0,lbl_8057596C);fn_8038F9DC((void*)arg0,i,1,weights[0]
 }
 return 1;
 }
-
 s32 fn_8039006C(s32 *arg0, s32 arg1) {
     s32 *var_r5 = arg0;
 
@@ -3798,7 +3799,8 @@ void fn_803922EC(void *arg0,void *cfg,u32 index,s32 matrix) {
  radius=(M2C_FIELD(cfg,f32*,0x60)-M2C_FIELD(cfg,f32*,0x64))+fn_8039E128(lbl_80575994*M2C_FIELD(cfg,f32*,0x64));
  other=(s32)((M2C_FIELD(cfg,f32*,0x68)-M2C_FIELD(cfg,f32*,0x6c))+fn_8039E128(lbl_80575994*M2C_FIELD(cfg,f32*,0x6c)));
  trig=fn_8039DFF4(angle);
- out[4]=trig*(radius*fn_8039DFF4(other));
+ value=radius*fn_8039DFF4(other);
+ out[4]=value*trig;
  out[5]=radius*fn_8039DFA8(other);
  trig=fn_8039DFA8(angle);
  value=radius*fn_8039DFF4(other);
