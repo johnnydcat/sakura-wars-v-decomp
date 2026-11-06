@@ -30446,40 +30446,28 @@ void fn_80052010(void) {
 
 #pragma global_optimizer off
 void fn_80052014(void *arg0, void *arg1) {
- void fn_80052E50(void *,void *,void *,f32);
- M2C_UNK fn_8036E2B0(void);
- M2C_UNK fn_8036E3A4(void);
- M2C_UNK fn_8036E4CC(s32,s32);
- M2C_UNK fn_8036E4D0(s32,u32);
- M2C_UNK fn_8036E664(s32);
- M2C_UNK fn_8036E948(void);
- M2C_UNK fn_8036E954(void);
- M2C_UNK fn_8039E270();
- M2C_UNK fn_8039E28C(void *);
- extern const f32 lbl_805714E8;
- f32 matrix[12];
- u32 raw;
- void *p;
- if(!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
- if(M2C_FIELD(arg0,void **,0x38)!=0) {
- if(arg1) {
- fn_8039E270(matrix,arg1);
- fn_8039E28C(arg1);
- }
- fn_8036E2B0();
- fn_8036E4CC(0x13,1);
- raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xB4);
- fn_8036E4D0(M2C_FIELD(arg0,s32 *,0x30),ABDA_SWAP32(raw));
- fn_8036E664(M2C_FIELD(arg0,s32 *,0x7C));
- fn_8036E948();
- for(p=M2C_FIELD(arg0,void **,0x38);p;p=M2C_FIELD(p,void **,0x58))
- fn_80052E50(arg0,p,arg1,M2C_FIELD(arg0,f32 *,0x98));
- fn_8036E954();
- fn_8036E3A4();
- M2C_FIELD(arg0,f32 *,0x98)=lbl_805714E8;
- if(arg1) fn_8039E270(arg1,matrix);
- } else return;
- }
+void fn_80052E50(void *,void *,void *,f32);
+M2C_UNK fn_8036E2B0(void);
+M2C_UNK fn_8036E3A4(void);
+M2C_UNK fn_8036E4CC(s32,s32);
+M2C_UNK fn_8036E4D0(s32,u32);
+M2C_UNK fn_8036E664(s32);
+M2C_UNK fn_8036E948(void);
+M2C_UNK fn_8036E954(void);
+M2C_UNK fn_8039E270();
+M2C_UNK fn_8039E28C(void *);
+extern const f32 lbl_805714E8;
+f32 matrix[12];u32 raw;void *p;
+if((M2C_FIELD(arg0,u32 *,0)&0x40000000)||!M2C_FIELD(arg0,void **,0x38))return;
+if(arg1){fn_8039E270(matrix,arg1);fn_8039E28C(arg1);}
+fn_8036E2B0();fn_8036E4CC(0x13,1);
+raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xB4);
+fn_8036E4D0(M2C_FIELD(arg0,s32 *,0x30),ABDA_SWAP32(raw));
+fn_8036E664(M2C_FIELD(arg0,s32 *,0x7C));fn_8036E948();
+for(p=M2C_FIELD(arg0,void **,0x38);p;p=M2C_FIELD(p,void **,0x58))fn_80052E50(arg0,p,arg1,M2C_FIELD(arg0,f32 *,0x98));
+fn_8036E954();fn_8036E3A4();
+M2C_FIELD(arg0,f32 *,0x98)=lbl_805714E8;
+if(arg1)fn_8039E270(arg1,matrix);
 }
 
 #pragma global_optimizer off
