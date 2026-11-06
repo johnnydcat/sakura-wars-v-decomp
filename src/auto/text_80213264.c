@@ -5,6 +5,9 @@ typedef union SaveWord137F0 { u64 value; struct { u32 hi, lo; } words; } SaveWor
 struct VSaveManager { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void *, const char *); };
 extern "C" static inline void SaveManagerPath(void *self, void *path, const char *name) { ((VSaveManager *)self)->v12(path,name); }
 #pragma cplusplus reset
+static inline SaveWord137F0 AssignSaveWord137F0(SaveWord137F0 *dest, SaveWord137F0 value) {
+ *dest=value;return *dest;
+}
 static inline u32 swapSaveWord(u32 v) {
  u32 a = (v >> 8) & 0xff00;
  u32 b = (v << 8) & 0xff0000;
