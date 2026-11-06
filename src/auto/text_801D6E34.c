@@ -52,6 +52,15 @@ static inline f32 FrameStep_801D7708(void) {
     return (f32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
 }
 
+typedef struct Config801D76C8 {
+    s32 count;
+    void *first;
+    void *second;
+    u32 color;
+    void *third;
+    f32 scale;
+} Config801D76C8;
+
 typedef struct {
     u8 pad[0x48];
     s32 unk48;
