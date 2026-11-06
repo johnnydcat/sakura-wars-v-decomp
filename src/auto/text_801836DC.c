@@ -764,22 +764,6 @@ void fn_801836E4(s32 arg0) {
     fn_801830B4(arg0 - 0x2C0);
 }
 
-static inline void *NewTask801836EC(void *owner, u8 *vtable) {
-    void *fn_8000D760(s32);
-    M2C_UNK fn_8019A248(s32, s32);
-    extern u8 lbl_803E7620[];
-    void *p = fn_8000D760(0x18);
-    if (p) {
-        s32 parent = (s32)owner;
-        if (owner) parent = (s32)owner + 0x34;
-        M2C_FIELD(p, void **, 0) = lbl_803E7620;
-        fn_8019A248((s32)p + 4, parent);
-        M2C_FIELD(p, void **, 0) = vtable;
-        M2C_FIELD(p, void **, 4) = vtable + 0x14;
-    }
-    return p;
-}
-
 #pragma global_optimizer off
 void *fn_801836EC(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_800177E8(void *, s32);
@@ -13724,34 +13708,35 @@ void *fn_801A8EBC(void *arg0) {
     void *found;
     void *tbl;
     u32 rate;
+    void *self = arg0;
 
     player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-    type = M2C_FIELD(arg0, s32 *, 0x94);
+    type = M2C_FIELD(self, s32 *, 0x94);
     enabled = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
-    group = M2C_FIELD(arg0, u32 *, 0x454);
-    if (player == arg0) return NULL;
+    group = M2C_FIELD(self, u32 *, 0x454);
+    if (player == self) return NULL;
     if (fn_801A9228(8) != 0) return NULL;
-    st = fn_8019F8C0((char *)arg0 + 0x34);
+    st = fn_8019F8C0((char *)self + 0x34);
     if (enabled == 0) return NULL;
     if (st == 5 && type == 4) return NULL;
     if (type == 7) return NULL;
-    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94)) && type != 0x69) return NULL;
-    if (M2C_FIELD(arg0, u32 *, 0xA4) & 0x01000000) return NULL;
+    if (!isUnset(M2C_FIELD(self, s32 *, 0x94)) && type != 0x69) return NULL;
+    if (M2C_FIELD(self, u32 *, 0xA4) & 0x01000000) return NULL;
     if (!(M2C_FIELD(player, u32 *, 0xA4) & 0x04000000)) return NULL;
     if (group != M2C_FIELD(player, u32 *, 0x454)) return NULL;
-    flags = M2C_FIELD(arg0, u32 *, 0xAC);
+    flags = M2C_FIELD(self, u32 *, 0xAC);
     if (flags & 4) return NULL;
     if (flags & 8) return NULL;
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
-    if (((s32 (*)(void *, void *, s32, s32))M2C_FIELD(arg0, void ***, 0x10)[0x70 / 4])(arg0, player, 0, 0) == 0) return NULL;
+    if (((s32 (*)(void *, void *, s32, s32))M2C_FIELD(self, void ***, 0x10)[0x70 / 4])(self, player, 0, 0) == 0) return NULL;
     found = NULL;
     {
         u32 n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         void **list = (void **)((char *)lbl_8056FFBC + 0x228);
         u32 i;
         void *e;
-        if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
+        if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
             for (i = 0; i < n; i++, list++) {
                 e = *list;
                 if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
@@ -20242,7 +20227,8 @@ s16 fn_801BEDF0(void *arg0, f32 *arg1) {
         ang = (s32)(lbl_80573838 * (f32)fn_80224578(fn_803A10FC((f32 *)&a, &b)));
         ang = (WrapAngle801BEDF0(ang) >= 0) ? WrapAngle801BEDF0(ang) : -WrapAngle801BEDF0(ang);
         s = lbl_8057383C * fn_80381560(ang);
-        angle = fn_8039DF9C(s * (lbl_80573840 * M2C_FIELD(fn_801C1198(arg0), f32 *, 0x20)) / lbl_80573844, d);
+        x = M2C_FIELD(fn_801C1198(arg0), f32 *, 0x20);
+        angle = fn_8039DF9C(lbl_80573840 * x * s / lbl_80573844, d);
         break;
     }
     }
