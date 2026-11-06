@@ -2557,6 +2557,8 @@ void fn_802C7410(s32 arg0) {
     lbl_80570368 = arg0;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_802C7420(s32 chan, s32 result) {
     s32 fn_802C6C10(void *, u32, u8, s32);
     s32 fn_802C6E80(void *, s32, s32, void (*)(s32, s32));
