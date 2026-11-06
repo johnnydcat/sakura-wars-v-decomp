@@ -2270,6 +2270,14 @@ void *fn_802D2C30(void) {
     return &lbl_804AACD8;
 }
 
+void fn_802D2D20(void) {
+s32 fn_80358F20(void *);
+void fn_803587B0(s32);
+if((s32)lbl_805703D4!=0 && fn_80358F20(lbl_804AAD38)!=0) {
+fn_803587B0(0);lbl_805703D4=0;
+}
+}
+
 void fn_802D2D70(u8 arg0, s32 arg1) {
     extern s32 lbl_804AB240[104];
 
