@@ -2206,8 +2206,8 @@ extern "C" s32 fn_802A5150(s32 arg0, s32 arg1_) {
     u32 idx;
     u32 arg1 = arg1_;
 
-    obj = M2C_FIELD(arg0, VLookup **, 0x1C);
-    if (obj != NULL) {
+    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
+        obj = M2C_FIELD(arg0, VLookup **, 0x1C);
         r = obj->get();
         if (r != 0) return r;
     }
@@ -3573,8 +3573,8 @@ void fn_802A7890(s32 *arg0, u8 *arg1, s32 arg2) {
     s32 fn_802977C0();
     s32 fn_802AF0F0();
     s32 fn_8029A4F0();
-    u8 *block, *base, *cursor;
     s32 size;
+    u8 *cursor, *base;
     u8 mode;
     if (!lbl_805701B0) {
         lbl_805701B0 = 1;
@@ -3596,14 +3596,18 @@ void fn_802A7890(s32 *arg0, u8 *arg1, s32 arg2) {
         base = cursor;
         cursor += arg0[1];
         lbl_805701B4 = fn_8035DB30();
-        block = cursor;
-        cursor += fn_802977C0(fn_802976A0(), lbl_805701B4);
-        size = fn_802977C0(fn_802976A0(), lbl_805701B4);
-        fn_802977D0(fn_802976A0(), block, size);
-        block = cursor;
-        cursor += fn_802AF0F0(fn_802AF000(), lbl_805701B4);
-        size = fn_802AF0F0(fn_802AF000(), lbl_805701B4);
-        fn_802AF100(fn_802AF000(), block, size);
+        {
+            u8 *block = cursor;
+            cursor += fn_802977C0(fn_802976A0(), lbl_805701B4);
+            size = fn_802977C0(fn_802976A0(), lbl_805701B4);
+            fn_802977D0(fn_802976A0(), block, size);
+        }
+        {
+            u8 *block = cursor;
+            cursor += fn_802AF0F0(fn_802AF000(), lbl_805701B4);
+            size = fn_802AF0F0(fn_802AF000(), lbl_805701B4);
+            fn_802AF100(fn_802AF000(), block, size);
+        }
         fn_8029A4F0(fn_8029A410(), lbl_805701B4);
         size = fn_8029A4F0(fn_8029A410(), lbl_805701B4);
         fn_8029A500(fn_8029A410(), cursor, size);
