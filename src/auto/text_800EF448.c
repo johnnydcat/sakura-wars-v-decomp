@@ -5,6 +5,9 @@ extern const f32 lbl_80572F04,lbl_80572F08;
 extern s32 lbl_8056F4D8;
 static inline s32 Range48220(s32 i,s32 start,s32 end) { s32 result=0; if(start<=i && i<end)result=1;return result; }
 static inline u32 SwapId48220(u32 id) {return __lwbrx(&id,0);}
+static inline s32 IsMiddle48220(s32 i,s32 start,s32 count) { s32 result=0; if(start+count<=i && i<start+count*2)result=1;return result; }
+static inline s32 IsLast48220(s32 i,s32 start,s32 count,s32 *e) { s32 result=0; s32 first=count*2+(e[7]+start); if(first<=i && i<e[8]+first)result=1;return result; }
+static inline void SetFloat48220(void *p,s32 offset,f32 value) { M2C_FIELD(p,f32*,offset)=value; M2C_FIELD(p,u32*,0xf0)|=0x80000000; }
 static inline s16 ActorHP46798(void *actor) { return M2C_FIELD(actor,s16*,0x7C); }
 
 static inline s16 ActorRoundedUnits46798(s16 hp, s16 unit) {
@@ -40930,7 +40933,7 @@ s32 fn_80143794(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_803A1100(void *, void *);
     extern s32 lbl_8056FFBC;
     Vec4 v20, v30, v40;
-    s16 x1, y1, x2, y2;
+    s16 x1, x2, y1, y2;
     s16 sx, sy, px, py;
     s16 cx1, cx2, cy1, cy2;
     s16 prevX, prevY;
@@ -40946,8 +40949,7 @@ s32 fn_80143794(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (flags & 0x20) return 1;
         if (((flags & 0xFF000000) | (flags & 0xE)) == 0) return 1;
     }
-    if (M2C_FIELD(arg1, s32 *, 0x40) != 1) return 1;
-
+    if (M2C_FIELD(arg1, s32 *, 0x40) == 1) {
     height = M2C_FIELD(arg1, f32 *, 0x20);
     posA = (u8 *)arg1 + 0x10;
     posB = arg1;
@@ -40957,12 +40959,12 @@ s32 fn_80143794(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     swap = 0;
     adx = (s16)__abs((s32)x2 - (s32)x1);
     ady = (s16)__abs((s32)y2 - (s32)y1);
-    if (adx < ady) {
+    count = adx;
+    if (adx >= ady) {
+        if (x1 > x2) swap = 1;
+    } else {
         count = ady;
         if (y1 > y2) swap = 1;
-    } else {
-        count = adx;
-        if (x1 > x2) swap = 1;
     }
     if (swap) {
         s32 t = (s32)posA ^ (s32)posB;
@@ -41058,6 +41060,7 @@ s32 fn_80143794(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
             if (y1 > y2) fn_80143EE0(arg0, (s32)arg1, arg2, arg3, arg4, cx1, cx2, cy1, cy1);
         }
         prevY = py;
+    }
     }
     return 1;
 }
@@ -43079,7 +43082,7 @@ break;
 #pragma push
 #pragma dont_inline off
 #pragma cplusplus reset
-void fn_80148220(void *arg0) {
+void fn_80148220(void *self) {
 s32 fn_8019F8C0(s32); M2C_UNK fn_8014BEA0(void*);M2C_UNK fn_8014B810(void*,s32,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);M2C_UNK fn_80165224(void*);M2C_UNK fn_80148AF0(void*,s32);M2C_UNK fn_80164F2C(void*,void*,s32);M2C_UNK fn_80149684(void*);
 s32 fn_8019F284(s32,s32);
@@ -43087,7 +43090,7 @@ extern Entry lbl_80401440[16];
 extern const f32 lbl_80572EF0,lbl_80572EF4,lbl_80572EF8,lbl_80572F00;
 s32 i,start,count,end,id,baseCount,secondCount,inside,otherStart,inside2;
 u32 j,ids[4];
-void *manager,*obj; void *self=arg0; void *root; s32 *e;
+s32 *e; void *obj,*root,*manager;
 M2C_FIELD(self,s32*,0x19c)=fn_8019F8C0((s32)self+0x34);
 fn_8014BEA0(self);
 for(i=1;i<10;i++)if(M2C_FIELD(&lbl_80401440[i],s32*,0)==M2C_FIELD(self,s32*,0x19c)){M2C_FIELD(self,s32*,0x198)=i;break;}
@@ -43112,9 +43115,9 @@ start=e[3]+1;count=e[5];
 for(i=0;i<M2C_FIELD(self,s32*,0x64);i++)if(!Range48220(i,start+count,start+count*2)){M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1f8)=lbl_80572F04;M2C_FIELD(M2C_FIELD(self,void***,0x60)[i],f32*,0x1fc)=lbl_80572F04;}
 break;
 case 2:
-start=e[3]+1;count=e[5];
+start=e[3]+1;
 obj=M2C_FIELD(self,void***,0x60)[0];
-M2C_FIELD(obj,f32*,0x9c)=lbl_80572EF4;M2C_FIELD(obj,u32*,0xf0)|=0x80000000;
+M2C_FIELD(obj,f32*,0x9c)=lbl_80572EF4;count=e[5];M2C_FIELD(obj,u32*,0xf0)|=0x80000000;
 M2C_FIELD(obj,f32*,0xa0)=lbl_80572EF8;M2C_FIELD(obj,u32*,0xf0)|=0x80000000;
 M2C_FIELD(M2C_FIELD(self,void***,0x60)[0],u32*,0xf0)|=0x8000;
 M2C_FIELD(M2C_FIELD(self,void***,0x60)[0],u16*,0x128)|=0x4000;
