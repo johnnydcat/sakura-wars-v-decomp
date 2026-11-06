@@ -25,9 +25,12 @@ static Vec3i lbl_803E9350 = { 1, 1, 1 };
 #pragma scheduling 750
 void fn_80083BC4(void) {
     extern const Vec3i lbl_803C9750;
-    lbl_803E9250.entries[0].v = lbl_803E9338;
-    lbl_803E9250.entries[1].v = lbl_803E9344;
-    lbl_803E9250.entries[2].v = lbl_803E9350;
-    lbl_803E9250.entries[3].v = lbl_803C9750;
+    Vec3i a = lbl_803E9338;
+    Vec3i b = lbl_803E9344;
+    Vec3i c = lbl_803E9350;
+    Vec3i d = lbl_803C9750;
+    lbl_803E9250.entries[0].v = a;
+    lbl_803E9250.entries[1].v = b;
+    lbl_803E9250.entries[2].v = c;
+    lbl_803E9250.entries[3].v = d;
 }
-#pragma pop
