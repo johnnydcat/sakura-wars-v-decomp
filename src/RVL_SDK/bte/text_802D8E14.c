@@ -2179,7 +2179,7 @@ s32 fn_802EEB70(u32); u32 fn_802EEC38(u32); s32 fn_802EEE7C(void*,u8);
 extern u8 lbl_8041AC80[],lbl_8041ACA0[],lbl_804D8CA8[],lbl_8056F6F8[8];
 u8 event[8];u8 status;
 if((u8)lbl_80570448>=5U)fn_802D87A0((void*)0x504,lbl_8041AC80,*arg1);
-memset(event,0,8);event[7]=arg0[0x16];fn_802D8E14(event,arg0+8);
+memset(event,0,8);event[7]=arg0[0x16];((void (*)(void*,const void*))fn_802D8E14)(event,arg0+8);
 status=*arg1;
 if(!status) {
 if(!arg0[0x19]){
@@ -2561,10 +2561,10 @@ void fn_802DD930(u8 *arg0, u16 *arg1) {
         fn_802DEC00();
         break;
     case 12:
-        ev.idx = arg1[3];
-        fn_802D8E14(&ev, &arg0[8]);
+        fn_802D8E14((ev.idx = arg1[3], ev.addr), arg0 + 8);
         if (arg0[0x1C] != 3 && !(u8)fn_802EEB70(ev.idx)) {
-            fn_802DEA70((ev.status = 0, arg0));
+            ev.status = 0;
+            fn_802DEA70(arg0);
         }
         break;
     default:
@@ -7231,8 +7231,6 @@ fn_802E96E8(0);
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
-static inline void bte_SendStatus(u16 opcode, u8 status) { fn_802E9BBC(opcode, &status, 1); }
-
 void fn_802EA154(void) {
  void *fn_802D6360(void*);
  void fn_802D8D90(void*,s16,s32);
@@ -9936,13 +9934,12 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
  void fn_802F62D8(void*,s32,s32,u32);
  M2C_UNK fn_802D5CB0(s32);
  u8 *callback;
- u32 state;
  if(lbl_804DBFA0[0]>=4U)fn_802D87A0((void*)0x80003,lbl_8041DF50,event);
  switch(event) {
  case 3:
  fn_802E7454((s32)(M2C_FIELD(arg0,u8**,0x10)+0x2a));fn_802F6854(arg0);break;
  case 7:
- state=4;M2C_FIELD(arg0,u32*,4)=state;fn_802D8D90((u8*)arg0+0x18,3,60);
+ M2C_FIELD(arg0,s32*,4)=4;fn_802D8D90((u8*)arg0+0x18,3,60);
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,lbl_8041DF78,M2C_FIELD(arg0,u16*,0x14));
  callback=M2C_FIELD(arg0,u8**,0x30);
  M2C_FIELD(callback,void (**)(void*,u16,u16,u8),4)(M2C_FIELD(arg0,u8**,0x10)+0x2a,M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(callback,u16*,2),M2C_FIELD(arg0,u8*,0x36));break;
