@@ -263,6 +263,8 @@ typedef struct SpriteInfo {
 } SpriteInfo;
 
 #pragma dont_inline on
+#pragma push
+#pragma dont_inline off
 f32 fn_8032F1D0(f32 arg0) {
     extern const f32 lbl_803D84D0[];
     extern const f32 lbl_803D84D4[];
@@ -283,6 +285,7 @@ f32 fn_8032F1D0(f32 arg0) {
     }
     return x;
 }
+#pragma pop
 
 #pragma push
 #pragma fp_contract off
@@ -550,11 +553,9 @@ p[19]=p[19]*p[0x42]/255;
 p[23]=p[23]*p[0x42]/255;
 }
 
-void fn_80330500(void *arg0, void *arg1, void *arg2) {
-u8 *p = arg0;
-u8 *s1 = arg1;
-u8 *s2 = arg2;
-u8 a0,a1,a2,a3,b0,b1,b2,b3;
+void fn_80330500(u8 *p, u8 *s1, u8 *s2) {
+u8 b3,b2,b1,b0,a3,a2,a1,a0;
+s32 mode;
 u8 *c;
 
 a0=s1[0]; a1=s1[1]; a2=s1[2]; a3=s1[3];
@@ -562,7 +563,8 @@ b0=s2[0]; b1=s2[1]; b2=s2[2]; b3=s2[3];
 p[0x18]=a0; p[0x19]=a1; p[0x1A]=a2; p[0x1B]=a3;
 p[0x1C]=b0; p[0x1D]=b1; p[0x1E]=b2; p[0x1F]=b3;
 p[8]=a0; p[9]=a1; p[0xA]=a2; p[0xB]=a3;
-c = M2C_FIELD(p,s32*,0x20)!=1 ? p+0x18 : p+0x1C;
+mode = M2C_FIELD(p,s32*,0x20);
+c = mode!=1 ? p+0x18 : p+0x1C;
 p[12]=c[0]; p[13]=c[1]; p[14]=c[2]; p[15]=c[3];
 c = M2C_FIELD(p,s32*,0x20)!=2 ? p+0x18 : p+0x1C;
 p[16]=c[0]; p[17]=c[1]; p[18]=c[2]; p[19]=c[3];
@@ -572,7 +574,7 @@ p[20]=c[0]; p[21]=c[1]; p[22]=c[2]; p[23]=c[3];
 p[11]=p[11]*p[0x42]/255;
 p[15]=p[15]*p[0x42]/255;
 p[19]=p[19]*p[0x42]/255;
-p[23]=c[3]*p[0x42]/255;
+p[23]=p[23]*p[0x42]/255;
 }
 
 f32 fn_80330680(void *arg0) {
