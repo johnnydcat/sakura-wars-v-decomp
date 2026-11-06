@@ -2513,6 +2513,10 @@ void PPCMtmmcr1(void) {
     M2C_ERROR(/* unknown instruction: mtspr MMCR1, $r3 */);
 }
 
+void PPCMtpmc4(void) {
+    M2C_ERROR(/* unknown instruction: mtspr PMC4, $r3 */);
+}
+
 s32 PPCMffpscr(void) {
     f64 f;
     f = __mffs();
@@ -2662,10 +2666,10 @@ void fn_802D6F60(void) {
     memset(lbl_804AC628, 0, 0x28AE0);
     fn_802D5750();
     fn_802D69D0();
-    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 1;
+    M2C_FIELD(lbl_804AC628, s8 *, 0x28802) = 1;
     M2C_FIELD(lbl_804AC628, s32 *, 0x287E8) = 0;
     M2C_FIELD(lbl_804AC628, s32 *, 0x28848) = 0;
-    M2C_FIELD(lbl_804AC628, u16 *, 0x2880C) = 0;
+    M2C_FIELD(lbl_804AC628, s16 *, 0x2880C) = 0;
     lbl_804AC628[0] = 0;
     ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSEnableInterrupts();
     lbl_804AC628[0]++;
@@ -2802,6 +2806,15 @@ void fn_802D85E0(void) {
     }
 }
 
+void fn_802D8650(void) {
+ extern void *lbl_80570430;
+ void (*cb)(void *);
+ if(lbl_80570430!=0) {
+ cb=M2C_FIELD(lbl_80570430,void (**)(void *),8);
+ if(cb!=0) cb(lbl_80570430);
+ }
+}
+
 void fn_802D8680(s32 arg0) {
     M2C_UNK fn_802D5E70(M2C_UNK, M2C_UNK, s32);
     fn_802D5E70(2, 0, arg0);
@@ -2909,6 +2922,8 @@ void fn_802D89A0(s8 arg0){
  else lbl_8057043C(1);
 }
 
+#pragma global_optimizer on
+#pragma dont_inline on
 void fn_802D89D0(void){
  void fn_802EA38C(s32);
  void fn_802D913C(void);
@@ -2916,7 +2931,8 @@ void fn_802D89D0(void){
  lbl_80570440=0;lbl_80570444=0;
  fn_802EA38C(1);fn_802D8690();fn_802D913C();
 }
-
+#pragma dont_inline reset
+#pragma global_optimizer reset
 void fn_802D8D90(void *arg0,s16 arg1,s32 arg2){
  void fn_802D6E30(void *,void *);
  void fn_802D6D40(void *,void *);
