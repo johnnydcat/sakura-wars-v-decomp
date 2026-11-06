@@ -1,6 +1,11 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline s32 StageHasPending193BB0(void *stage) {
+    s32 active=0;
+    if(M2C_FIELD(stage,s32*,4)!=0 || M2C_FIELD(stage,s32*,8)!=0)active=1;
+    return active;
+}
 
 typedef union Word801CE { s64 v; struct { s32 hi, lo; } i; } Word801CE;
 typedef struct Pose801CE { f32 x, y, z, w; s32 flag; } Pose801CE;
@@ -19977,10 +19982,12 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
         SEG_FLOATS(seg)
     }
-    for (j = 0, off = 0; j < M2C_FIELD(arg0, u32 *, 0x1B0); j++, off += 0xC) {
+    for (j = 0, off = 0; j < M2C_FIELD(arg0, u32 *, 0x1B0); off += 0xC, j++) {
         obj = *(void **)(M2C_FIELD(arg0, u8 **, 0x1AC) + off);
         if (obj != NULL) {
-            (*(void (**)(void *))(M2C_FIELD(obj, u8 **, 0x10) + 0x14))(obj);
+#pragma cplusplus on
+            ((Vt10Obj *)obj)->v03();
+#pragma cplusplus reset
             *(void **)(M2C_FIELD(arg0, u8 **, 0x1AC) + off) = NULL;
         }
     }
