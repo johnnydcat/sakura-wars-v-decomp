@@ -2972,14 +2972,14 @@ extern "C" void fn_80186FD8(void *arg0) {
  extern void *lbl_8056FFBC, *lbl_8056FFC8;
  extern s32 lbl_8056FF68;
  extern f32 lbl_8057330C;
- s32 ctx; u64 old; void *p; void *q; f32 w,z,y,x,delta; s32 idx; void *base;
+ s32 ctx; u64 old; u8 *p; void *q; f32 w,z,y,x,delta; u32 idx; u8 *base;
  if(M2C_FIELD(arg0,void **,0xB8)) {
  ctx=lbl_805709A0;
  old=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42);
  if(M2C_FIELD(arg0,s32 *,0x68) && M2C_FIELD(arg0,void **,0xC8)) {
  fn_80362BB0((s32)ctx);
  M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=0x157C;
- p=M2C_FIELD(lbl_8056FFBC,void **,0x50);
+ p=M2C_FIELD(lbl_8056FFBC,u8 **,0x50);
  if(p) p=(u8 *)M2C_FIELD(p,void **,0x20)+M2C_FIELD(lbl_8056FF68,s32 *,8)*0x17C; else p=0;
  q=M2C_FIELD(arg0,void **,0xC8);
  M2C_FIELD(q,s32 *,0x90)=1;
@@ -2995,8 +2995,8 @@ extern "C" void fn_80186FD8(void *arg0) {
  if(q) {
  f32 w2,z2,y2,x2;
  idx=M2C_FIELD(arg0,u32 *,0x64);
- base=M2C_FIELD(lbl_8056FFBC,void **,0x50);
- p=(u8 *)((u32)base+idx*16);
+ base=M2C_FIELD(lbl_8056FFBC,u8 **,0x50);
+ p=base+(idx<<4);
  M2C_FIELD(q,s32 *,0x90)=1;
  z2=M2C_FIELD(p,f32 *,0x9AC); y2=M2C_FIELD(p,f32 *,0x9A8); x2=M2C_FIELD(p,f32 *,0x9A4); w2=M2C_FIELD(p,f32 *,0x9B0);
  M2C_FIELD(q,f32 *,0xA0)=w2; M2C_FIELD(q,f32 *,0x94)=x2; M2C_FIELD(q,f32 *,0x98)=y2; M2C_FIELD(q,f32 *,0x9C)=z2;
@@ -6734,8 +6734,8 @@ extern "C" void fn_80191518(void *arg0) {
  s32 fn_80188810(void);
  s32 fn_801CC084(s32);
 
- void *actor;
  s32 special;
+ void *actor;
  s32 done;
  void *p;
  void *child;
@@ -6776,6 +6776,8 @@ extern "C" void fn_80191518(void *arg0) {
  }
  }
 #pragma pop
+#pragma opt_common_subs off
+#pragma opt_propagation off
 }
 
 #pragma cplusplus reset
@@ -9382,20 +9384,6 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
         return M2C_FIELD(entry, s32 *, 4);
     }
     return 0;
-}
-
-static inline void fn_80198684_GetMtx(void *obj, f32 *m, void *scale, s32 pos) {
-    M2C_UNK fn_8036AFF0(void *, void *, s32);
-    M2C_UNK fn_8039E414(void *, void *);
-    void *child = M2C_FIELD(obj, void **, 0x1A8);
-
-    if (child != NULL) {
-        fn_8036AFF0(child, m, pos);
-        fn_8039E414(m, m);
-        fn_8039E2A8((s32) m, (s32) m, scale);
-    } else {
-        fn_8039E28C((s32) m);
-    }
 }
 
 void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
@@ -19339,10 +19327,7 @@ if(fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xD8))==0)return;
 table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(table)entry=(s32*)(M2C_FIELD(table,s32*,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C);else entry=0;
 if(entry)type=*entry;else type=0;
-switch(type){
-case 0:
-return;
-default:
+if(type!=0){
 fn_8039E528((f32*)&pos,arg1);
 cam=M2C_FIELD(fn_8000FBB0(1),s32*,0x24);
 fn_8035EAF4(cam,mat);
@@ -19362,7 +19347,8 @@ fn_8039EBD0((s32)arg1,0,(s32)&x);
 fn_8039EBD0((s32)arg1,1,(s32)&y);
 fn_8039EBD0((s32)arg1,2,(s32)&z);
 fn_8039E544((s32)arg1,&pos);
-break;
+}else{
+return;
 }
 }
 
@@ -27171,11 +27157,11 @@ M2C_UNK fn_801BC0DC(void *arg0) {
     BOOL check;
 
     leader = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-    if (leader == NULL) return;
+    if ((s32)leader == 0) return;
     kind = M2C_FIELD(leader, s32 *, 0x3F8);
     if (leader == arg0 && M2C_FIELD(arg0, s32 *, 0x3F8) == 3) {
         p = M2C_FIELD(arg0, void **, 0x464);
-        if (p != NULL) {
+        if ((s32)p != 0) {
             if (fn_801B6A84(p) == 0) {
                 fn_801C123C(arg0);
             }
@@ -27209,7 +27195,7 @@ M2C_UNK fn_801BC0DC(void *arg0) {
                 }
                 if (fn_80377728((u8 *) leader + 0xBC, (u8 *) arg0 + 0xBC) < range) {
                     p = (void *) fn_801C11E8(arg0);
-                    if (p != NULL) fn_801B6AAC(p);
+                    if ((s32)p != 0) fn_801B6AAC(p);
                 } else {
                     fn_801C123C(arg0);
                 }
@@ -27218,8 +27204,9 @@ M2C_UNK fn_801BC0DC(void *arg0) {
             }
         }
     }
-#pragma global_optimizer reset
+
 }
+#pragma global_optimizer reset
 M2C_UNK fn_801BC2B8(void *arg0, s32 arg1) {
     void fn_801BC3E8(void);
     void fn_801BC3EC(void *);
@@ -35449,6 +35436,7 @@ void fn_801CFC7C(void *arg0) {
     f32 s2;
     f32 s1;
     f32 k;
+    f32 scale;
     s32 val;
     u32 flags;
 
@@ -35456,10 +35444,11 @@ void fn_801CFC7C(void *arg0) {
     if (!(flags & 0x20000000)) {
         return;
     }
-    switch (flags & 0x8000) {
-    case 0:
-        return;
+    if (flags & 0x8000) {
+        goto draw;
     }
+    return;
+draw:
     fn_800AED0C(state, 3, 0, 1, 1);
     ctx = lbl_805709A0;
     fn_8039E28C(fn_80362980(ctx));
