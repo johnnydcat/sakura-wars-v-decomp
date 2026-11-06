@@ -26357,7 +26357,7 @@ s32 fn_800576FC(void) {
 }
 
 void fn_80057704(void *arg0) {
-    M2C_UNK fn_80057884(void);
+    s32 fn_80057884();
     f32 fn_80022D94(void *);
 
     fn_80057884();
