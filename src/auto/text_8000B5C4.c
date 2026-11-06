@@ -22061,6 +22061,12 @@ void fn_8003D17C(void *arg0, void *arg1) {
 #pragma pop
 }
 
+static inline f32 Jitter_8003D2D0(f32 base, f32 *p) {
+    f32 fn_8039E128(f32);
+    extern const f32 lbl_8057124C;
+    return base - lbl_8057124C * SwapF32p_8004747C(p) + fn_8039E128(SwapF32p_8004747C(p));
+}
+
 #pragma opt_common_subs off
 s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     f32 fn_8003E13C(void *, f32, f32);
@@ -22091,7 +22097,8 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
         return 0;
     }
     M2C_FIELD(arg1, s32 *, 0x50) = 0;
-    if (SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x14)) != 0) {
+#define SWU(o) ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, (o)))
+    if (SWU(0x14) != 0) {
         cam = M2C_FIELD(lbl_805709A0, void **, 0x24);
         fn_803A1240(up, (u8 *)cam + 0xD0, (u8 *)cam + 0xC0);
         fn_803A1100((s32)up, (s32)up);
@@ -22116,7 +22123,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
 #define RNDV(v) SetVec4_80046DF0(v, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, lbl_80571234)
 #define JM(i, o) (pos[i] - lbl_8057124C * SWF(o))
 #define JP(i, o) (pos[i] + lbl_8057124C * SWF(o))
-#define JR(i, o) (pos[i] - lbl_8057124C * SWF(o) + fn_8039E128(SWF(o)))
+#define JR(i, o) (pos[i] - SWF(o) * lbl_8057124C + fn_8039E128(SWF(o)))
 #define OUT(xx, yy, zz) SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x20), xx, yy, zz, lbl_80571234)
     switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x0))) {
     default:
@@ -22158,7 +22165,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
         }
         break;
     }
-    if ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x4)) == 1 && arg2 != 0) {
+    if ((s32)SWU(0x4) == 1 && arg2 != 0) {
         ofs[2] = lbl_80571230;
         ofs[1] = lbl_80571230;
         ofs[0] = lbl_80571230;
@@ -22166,7 +22173,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
         fn_8039E5C8(ofs, (void *)arg2, ofs);
         fn_803A11D0((u8 *)arg1 + 0x20, (u8 *)arg1 + 0x20, ofs);
     }
-    if ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x70)) == 1) {
+    if ((s32)SWU(0x70) == 1) {
         fn_803A1240(dir, (u8 *)arg1 + 0x20, pos);
         fn_803A1100((s32)dir, (s32)dir);
         len = SWF(0x8C) + fn_8039E128(SWF(0x90) - SWF(0x8C));
@@ -22176,23 +22183,22 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
         }
         fn_803A12B0(dir, dir, len);
         fn_8039EBFC((s32)((u8 *)arg1 + 0x10), (s32)dir, 0x10);
-    } else if (SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x70)) == 0) {
+    } else if (SWU(0x70) == 0) {
         SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x10), fn_8003E13C(arg0, SWF(0x74), SWF(0x78)),
                          fn_8003E13C(arg0, SWF(0x7C), SWF(0x80)), fn_8003E13C(arg0, SWF(0x84), SWF(0x88)), lbl_80571234);
     }
     SetVec4_80046DF0((f32 *)arg1, fn_8003E13C(arg0, SWF(0x94), SWF(0x98)),
                      fn_8003E13C(arg0, SWF(0x9C), SWF(0xA0)), fn_8003E13C(arg0, SWF(0xA4), SWF(0xA8)), lbl_80571234);
-    len = fn_8003E13C(arg0, SWF(0x28), SWF(0x2C));
-    M2C_FIELD(arg1, f32 *, 0x40) = len;
-    if (SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x38)) == 0) {
+    M2C_FIELD(arg1, f32 *, 0x40) = fn_8003E13C(arg0, SWF(0x28), SWF(0x2C));
+    if (SWU(0x38) == 0) {
         M2C_FIELD(arg1, f32 *, 0x44) = fn_8003E13C(arg0, SWF(0x30), SWF(0x34));
     } else {
-        y = len / SWF(0x28);
+        y = M2C_FIELD(arg1, f32 *, 0x40) / SWF(0x28);
         M2C_FIELD(arg1, f32 *, 0x44) = y * SWF(0x30);
     }
     M2C_FIELD(arg1, s32 *, 0x4C) = fn_80381544(lbl_80571250 * fn_8003E13C(arg0, SWF(0x64), SWF(0x68)));
-    if (SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xE8)) == 0) {
-        M2C_FIELD(arg1, s32 *, 0x48) = SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xDC));
+    if (SWU(0xE8) == 0) {
+        M2C_FIELD(arg1, s32 *, 0x48) = SWU(0xDC);
         M2C_FIELD(arg1, f32 *, 0x3C) = SWF(0xCC);
     } else {
         M2C_FIELD(arg1, s32 *, 0x48) = fn_8003F070(arg0);
@@ -22209,6 +22215,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, void **, 0x9C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x7C)++;
     return 1;
+#undef SWU
 #undef SWF
 #undef RNDV
 #undef JM
