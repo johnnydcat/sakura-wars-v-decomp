@@ -3515,7 +3515,7 @@ u8 *base=lbl_804D8ED8;
 void (*callback)(void *)=M2C_FIELD(base,void (**)(void *),0x5FC);
 u8 *p=base+0x34;
 u16 handle;
-u8 i;
+u16 i;
 ((void (*)(void *))fn_802D8E00)(base+0x5C8);
 M2C_FIELD(base,void (**)(void *),0x5FC)=0;
 if(callback) {
@@ -5778,20 +5778,20 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
     M2C_FIELD(base, u16 *, 0x18F6) = arg1;
     v = M2C_FIELD(base, u16 *, 0x185C);
     if (v < 7) {
-        if (v < 2) goto next1;
-        n++;
+        if (v >= 2) n++;
+        else goto next1;
     }
 next1:
     v = M2C_FIELD(base, u16 *, 0x1890);
     if (v < 7) {
-        if (v < 2) goto next2;
-        n++;
+        if (v >= 2) n++;
+        else goto next2;
     }
 next2:
     v = M2C_FIELD(base, u16 *, 0x18C4);
     if (v < 7) {
-        if (v < 2) goto next3;
-        n++;
+        if (v >= 2) n++;
+        else goto next3;
     }
 next3:
     if (n <= 1) {
@@ -11748,7 +11748,6 @@ return result;
 void fn_802F6CB0(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x58)=M2C_FIELD(arg1,BteFlowSpec *,8); }
 #pragma scheduling reset
 
-#pragma scheduling 750
 void fn_802F6CF0(void *arg0, void *arg1) {
     typedef struct { s32 w[6]; } Blk24;
     void *fn_802D5BC0(s32);
@@ -11801,7 +11800,7 @@ if(p[0] && M2C_FIELD(p,u16 *,0x28)!=0xFFFF) fn_802F35CC(M2C_FIELD(p,u16 *,0x28),
 }
 }
 
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 s32 fn_802F6EAC(u8 *arg0) {
     s32 fn_802E60E4(void *);
     s32 fn_802DF1BC(void *,u8,s32);
@@ -11830,7 +11829,7 @@ s32 fn_802F6EAC(u8 *arg0) {
     }
     return fn_802F6FC4(arg0);
 }
-#pragma opt_common_subs reset
+#pragma opt_lifetimes reset
 s32 fn_802F6FC4(u8 *arg0) {
  void fn_802D8D90(void *,s16,s32);
  u8 fn_802EB864(void *,s32,u8,u8,s32,s32);
@@ -15835,7 +15834,8 @@ ConnEntry *fn_80300CC0(void *addr) {
     }
     conn->pad_01[0] |= 1;
     memcpy(conn->pad_01 + 1, addr, 6);
-    handle = fn_802F1310(conn->state = 1, addr);
+    conn->state = 1;
+    handle = fn_802F1310(conn->state, addr);
     if (handle != 0) {
         conn->handle = handle;
         return conn;
