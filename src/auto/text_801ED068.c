@@ -1,7 +1,11 @@
 /* Functions from 0x801ED068 to 0x801EDDF0, found by decomp-toolkit. */
 #include "common.h"
 typedef struct DebugMenuChoices { u8 first[0x30], second[0x58], third[0x18], fourth[0x1B0], fifth[0x70]; } DebugMenuChoices;
-u8 lbl_8044B898[704];
+u8 lbl_8044B898[0x30];
+static u8 debugChoicesSecond[0x58];
+static u8 debugChoicesThird[0x18];
+static u8 debugChoicesFourth[0x1B0];
+static u8 debugChoicesFifth[0x70];
 extern u8 lbl_80408950[];
 extern const char lbl_803C66C8[];
 extern const f32 lbl_80574390,lbl_80574394;
@@ -84,7 +88,7 @@ void fn_80065364(void*,void*,s32,const char*,void*,s32,s32);
 void fn_800659C0(void*,void*,s32,const char*,s32,s32);
 void fn_80065AAC(void*,void*,s32,const char*,s32,s32);
 void fn_80064CAC(void*,void*,s32,const char*,const char*,s32,s32,s32,s32,s32);
-u8 *choices=lbl_8044B898;
+DebugMenuChoices *choices=(DebugMenuChoices*)lbl_8044B898;
 void *group,*settings,*p;
 fn_800177E8(arg0,arg1);
 M2C_FIELD(arg0,void**,0x10)=lbl_80408950;
@@ -104,18 +108,18 @@ p=fn_8001787C(0x2b0);if(p)fn_8006633C(p,group,M2C_FIELD(fn_8000FBB0(1),void**,0x
 p=fn_8001787C(0x18c);if(p)fn_80066FA4(p,group,fn_8000FBB0(1),-1,lbl_803C66C8+0x35);
 p=fn_8001787C(0x144);if(p)fn_80068988(p,group,-1,lbl_803C66C8+0x42);
 settings=fn_8001787C(0xf4);if(settings)settings=fn_800636FC(settings,M2C_FIELD(arg0,void**,0x34),-1,lbl_803C66C8+0x50);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,1,lbl_803C66C8+87,choices+48,7,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,1,lbl_803C66C8+87,choices->second,7,1);
 p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,2,lbl_803C66C8+101,1,1);
 p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,3,lbl_803C66C8+112,0,1);
 p=fn_8001787C(0x140);if(p)fn_80065AAC(p,settings,4,lbl_803C66C8+123,-1,1);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,5,lbl_803C66C8+139,choices+0,4,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,5,lbl_803C66C8+139,choices->first,4,1);
 p=fn_8001787C(0xf0);if(p)fn_80064CAC(p,settings,6,lbl_803C66C8+0x94,lbl_803C66C8+0x9d,0,3,0,1,1);
 p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,7,lbl_803C66C8+160,0,1);
 p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,8,lbl_803C66C8+173,1,1);
 p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,9,lbl_803C66C8+185,1,1);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,10,lbl_803C66C8+199,choices+136,2,1);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,11,lbl_803C66C8+213,choices+160,36,1);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,12,lbl_803C66C8+218,choices+592,9,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,10,lbl_803C66C8+199,choices->third,2,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,11,lbl_803C66C8+213,choices->fourth,36,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,12,lbl_803C66C8+218,choices->fifth,9,1);
 if(M2C_FIELD(arg0,void**,0x34)) {
 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x38),s32*,0x48)=0;
 M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x38),s32*,0x4c)=0;
