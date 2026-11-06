@@ -563,6 +563,7 @@ void fn_802D98E0(u8 *arg0) {
  else fn_802E6560(arg0+8,0xB,0,0,data);
 }
 
+#pragma scheduling on
 void fn_802D9A50(u8 *arg0) {
  void fn_802E3890(s32);
  void fn_802E32C8(void*,void*,void*);
@@ -573,7 +574,7 @@ void fn_802D9A50(u8 *arg0) {
  M2C_FIELD(lbl_804D8AF8,s32*,8)=M2C_FIELD(arg0,s32*,0x14);
  fn_802E32C8(arg0+8,fn_802DA878,fn_802DA908);
 }
-
+#pragma scheduling reset
 void fn_802D9AB0(void) {
  void fn_802E3890(s32);
  u16 fn_802E31B0(void);
@@ -2228,6 +2229,15 @@ void fn_802EC640(u8 *p,u8 *a,u8 b) {
  fn_802E96E8(p);
 }
 
+s32 fn_802EC6A0(u8 *p,s32 a,s32 b,u32 c) {
+ void *fn_802D5BC0(s32);
+ void fn_802E96E8(void*);
+ if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
+ *(u16*)(p+2)=9;*(u16*)(p+4)=0;
+ p[8]=1;p[9]=8;p[10]=6;p[11]=a;p[12]=a>>8;p[13]=b;p[14]=b>>8;p[15]=c;p[16]=c>>8;
+ fn_802E96E8(p);return 1;
+}
+
 s32 fn_802EC9DC(void *arg0, s8 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -3338,11 +3348,14 @@ fn_802FD638(arg0,(s32)buffer);
 }
 }
 
+#pragma push
+#pragma optimization_level 4
 void fn_802FC1BC(void *arg0,s32 arg1,void *arg2) {
 void fn_802FBB48(void*,s32,void*);
-u16 offset=M2C_FIELD(arg2,u16 *,4);
-u8 *src,*dst,*p;
+u32 offset=M2C_FIELD(arg2,u16 *,4);
+u8 *src;
 u16 i;
+u8 *dst,*p;
 if(offset<16) {
 u16 len=M2C_FIELD(arg2,u16 *,2);
 src=(u8*)arg2+offset+len+7;
@@ -3352,12 +3365,13 @@ M2C_FIELD(arg2,u16 *,4)=16;
 }
 offset=M2C_FIELD(arg2,u16 *,4)-2;
 M2C_FIELD(arg2,u16 *,4)=offset;
-p=(u8*)arg2+offset;
+p=(u8*)arg2+(u16)offset;
 p[8]=(arg1?2:0)|0x21;
 p[9]=(M2C_FIELD(arg2,u16 *,2)*2)|1;
 M2C_FIELD(arg2,u16 *,2)+=2;
 fn_802FBB48(arg0,0,arg2);
 }
+#pragma pop
 
 #pragma global_optimizer off
 #pragma opt_propagation off
@@ -3365,7 +3379,7 @@ void fn_802FC264(void *arg0,s32 arg1,s8 arg2) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
 M2C_UNK fn_802FD638(void*,s32);
-u8 *p;
+u8 *out,*p;
 u32 flag;
 u32 command;
 flag=1;
@@ -3373,12 +3387,13 @@ if(M2C_FIELD(arg0,u8 *,0x6D)==0) flag=0;
 command=(flag*2)&0xFE;
 p=fn_802D5BC0(2);
 if(p) {
+out=p+0x11;
 M2C_FIELD(p,u16 *,4)=9;
-p[0x11]=command|1|((arg1*4)&0x3FC);
-p[0x12]=255;
-p[0x13]=1;
-p[0x14]=arg2;
-p[0x15]=fn_802FCEBC(2,p+M2C_FIELD(p,u16 *,4)+8,9);
+*out++=command|1|((arg1*4)&0x3FC);
+*out++=255;
+*out++=1;
+*out++=arg2;
+*out=fn_802FCEBC(2,p+M2C_FIELD(p,u16 *,4)+8,9);
 M2C_FIELD(p,u16 *,2)=5;
 fn_802FD638(arg0,(s32)p);
 }
