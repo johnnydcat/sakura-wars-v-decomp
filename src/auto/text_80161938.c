@@ -127,7 +127,7 @@ static inline s32 WrapAngle801746AC(s32 d) {
     }
     return r;
 }
-typedef struct InitPair { s32 a, b; } InitPair;
+typedef struct InitPair { s32 a, b; } __attribute__((aligned(8))) InitPair;
 typedef struct InitOwner { u8 pad[0x7C0]; InitPair pairs[53]; } InitOwner;
 #pragma cplusplus on
 struct InitPairs68DAC { InitPair pairs[53]; };
@@ -6464,13 +6464,14 @@ return 0;
 #pragma use_lmw_stmw reset
 
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" s32 fn_8016E3B4(void *arg0, void *arg1) {
 s32 *fn_800BE5A4(s32 *);
 extern const u8 lbl_803C0D70[];
 s32 offset;
 u32 end;
 u8 *p;
-u32 a,b,i,swap;
+u32 b,a,i;
 if(M2C_FIELD(arg1,u32*,0)==0x55475233){
 b=M2C_FIELD(arg1,u32*,8);
 a=M2C_FIELD(arg1,u32*,4);
@@ -6501,6 +6502,7 @@ if(M2C_FIELD(arg0,s32*,0x24)){fn_8000D82C(M2C_FIELD(arg0,s32*,0x24)); M2C_FIELD(
 }
 return 0;
 }
+#pragma opt_common_subs reset
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_8016E520(void *arg0, void *arg1) {
@@ -6564,11 +6566,11 @@ return 0;
 extern "C" s32 *fn_800BE5A4(s32 *);
 extern "C" s32 fn_8016E764(void *arg0,void *arg1) {
 extern const u8 lbl_803C0D70[];
-s32 raw,size; u8 *p,*end; u32 i; DelObj4 *obj;
+s32 raw; u32 size; u8 *p,*end; u32 i; DelObj4 *obj;
 if(M2C_FIELD(arg1,u32*,0)==0x55414352) {
 raw=M2C_FIELD(arg1,u32*,8); size=M2C_FIELD(arg1,u32*,4);
 raw=(((raw<<8)&0xFF0000)|(raw<<24)|((raw>>8)&0xFF00)|((u32)raw>>24));
-size=(((u32)size>>24)|((size>>8)&0xFF00)) | ((size<<24)|((size<<8)&0xFF0000));
+size=((size>>24)|((size>>8)&0xFF00)) | ((size<<24)|((size<<8)&0xFF0000));
 p=(u8*)arg1+raw;
 end=(u8*)size+(u32)p;
 if(M2C_FIELD(arg0,void**,0x2C)!=0) {
@@ -8479,6 +8481,7 @@ M2C_UNK fn_801727E0(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 
     fn_80174E6C(shape, -1);
 }
 #pragma dont_inline on
+#pragma opt_strength_reduction off
 M2C_UNK fn_80173150(void *arg0) {
 void *fn_8019F284(void *, s32);
 s32 *fn_801C116C(void *);
@@ -8513,6 +8516,7 @@ case 2: fn_8016F920(arg0,0); break;
 fn_8016F840(arg0,M2C_FIELD(M2C_FIELD(arg0,void**,0x54),s32*,4));
 }
 }
+#pragma opt_strength_reduction reset
 #pragma dont_inline reset
 void fn_801732D0(void *arg0) {
 extern const f32 lbl_80573260, lbl_8057325C;
