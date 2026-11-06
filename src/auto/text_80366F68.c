@@ -13723,7 +13723,7 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  CollVec4 edge1,edge2,delta,normal,cross1,cross2;
  CollVec4 t1,t2,t3,t4,t5,t6,t7;
  CollVec4 raw1,raw2,raw3,raw4,raw5,raw6,raw7;
- f32 distance,inv,u,v;
+ f32 distance,u,inv,v;
  fn_803A1240(&raw1,(s32)(arg1+1),(s32)arg1);
  t1=raw1;
  edge1.x=t1.x;edge1.y=t1.y;edge1.z=t1.z;edge1.w=t1.w;
@@ -13756,7 +13756,6 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  }
  return 0;
 }
-
 #pragma cplusplus on
 extern "C" s32 fn_803838E4(void *arg0, void *arg1) {
 extern Entry60 lbl_8056B770[64];
