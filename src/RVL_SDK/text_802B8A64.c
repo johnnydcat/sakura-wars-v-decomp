@@ -1,5 +1,8 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+static u16 lbl_804A65E8[60]={0};
+static u8 lbl_804A6660[120]={0};
+static u8 lbl_804A66D8[0x58]={0};
 typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,unk888,unk88A,unk88C,unk88E,unk890,unk892,unk894,unk896,unk898; u8 unk89A,unk89B; void (*unk89C)(s32,s32); void (*unk8A0)(s32,s32); u8 pad8A4[0x1D]; u8 unk8C1,unk8C2; u8 pad8C3[0x4E]; u8 unk911; u8 pad912[0x62]; u8 *unk974; u8 pad978[8]; u16 unk980; u8 pad982[14]; u8 unk990,unk991; } WpadCalibrationState;
 extern u8 lbl_8041A300[];
 #pragma push
@@ -226,18 +229,18 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-static u8 lbl_804AA480[1872];
-static u8 lbl_804AABD0[264];
-static u8 lbl_804AACD8[96];
-static u8 lbl_804AAD38[1128];
-static u8 lbl_804AB1A0[160];
-static s32 lbl_804AB240[16];
-static u8 lbl_804AB280[140];
-static u8 lbl_804AB30C[212];
-static u8 lbl_804AB3E0[4096];
-static u8 lbl_804AC3E0[520];
-static u16 lbl_804AC5E8[16];
-static u16 lbl_804AC608[16];
+static u8 lbl_804AA480[1872]={0};
+static u8 lbl_804AABD0[264]={0};
+static u8 lbl_804AACD8[96]={0};
+static u8 lbl_804AAD38[1128]={0};
+static u8 lbl_804AB1A0[160]={0};
+static s32 lbl_804AB240[16]={0};
+static u8 lbl_804AB280[140]={0};
+static u8 lbl_804AB30C[212]={0};
+static u8 lbl_804AB3E0[4096]={0};
+static u8 lbl_804AC3E0[520]={0};
+static u16 lbl_804AC5E8[16]={0};
+static u16 lbl_804AC608[16]={0};
 #pragma pop
 static inline s32 WudBusy802CFE00(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
@@ -311,9 +314,7 @@ extern u8 lbl_804AAD38[];
 extern u8 lbl_805703D4;
 extern s32 lbl_804AB240[];
 typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34]; } VideoRegisterBank;
-static u16 lbl_804A65E8[60];
-static u8 lbl_804A6660[120];
-static u8 lbl_804A66D8[0x58];
+
 static inline void VISetScaleBC100(u16 srcWidth,u16 dispWidth,s32 stereo) {
  extern volatile u32 lbl_80570278,lbl_8057027C;
  s32 width=srcWidth;u32 ratio,dirty;
@@ -1198,15 +1199,11 @@ void fn_802BAF50(void) {
     OSRestoreInterrupts(level);
     M2C_FIELD(lbl_804A66D8, u32 *, 0x24) = mode;
     format = (reg >> 8) & 3;
-    M2C_FIELD(lbl_804A66D8, u32 *, 0x28) = format;
-    switch (tvMode) {
-    case 5:
-        break;
-    case 1:
-        if (format == 0) {
-            M2C_FIELD(lbl_804A66D8, u32 *, 0x28) = 5;
-        }
-        break;
+    if (tvMode != 5) {
+        M2C_FIELD(lbl_804A66D8, u32 *, 0x28) = format;
+    }
+    if (tvMode == 1 && format == 0) {
+        M2C_FIELD(lbl_804A66D8, u32 *, 0x28) = 5;
     }
     timing = fn_802BAC30(M2C_FIELD(lbl_804A66D8, u32 *, 0x24) + ((M2C_FIELD(lbl_804A66D8, u32 *, 0x28) == 3) ? 0 : M2C_FIELD(lbl_804A66D8, u32 *, 0x28)) * 4);
     M2C_FIELD(lbl_804A6660, u16 *, 2) = reg;
@@ -1238,9 +1235,9 @@ void fn_802BAF50(void) {
     top2 = M2C_FIELD(lbl_804A66D8, s16 *, 2) + yo - parity;
     bottom2 = M2C_FIELD(lbl_804A66D8, s16 *, 6) + origin - limit;
     M2C_FIELD(lbl_804A66D8, u16 *, 0xA) = adjustedY;
-    M2C_FIELD(lbl_804A66D8, u16 *, 0xC) = ph + VINegativePart(top) - VINegativePart(bottom);
+    M2C_FIELD(lbl_804A66D8, u16 *, 0xC) = ph + VINegativePart(top) - VIPositivePart(bottom);
     M2C_FIELD(lbl_804A66D8, u16 *, 0xE) = M2C_FIELD(lbl_804A66D8, u16 *, 0x18) - VINegativePart(top2) / divisor;
-    M2C_FIELD(lbl_804A66D8, u16 *, 0x10) = M2C_FIELD(lbl_804A66D8, u16 *, 0x1C) + VINegativePart(top) / divisor - VINegativePart(bottom2) / divisor;
+    M2C_FIELD(lbl_804A66D8, u16 *, 0x10) = M2C_FIELD(lbl_804A66D8, u16 *, 0x1C) + VINegativePart(top) / divisor - VIPositivePart(bottom2) / divisor;
     M2C_FIELD(lbl_804A66D8, u16 *, 0x12) = 0x280;
     M2C_FIELD(lbl_804A66D8, u16 *, 0x14) = (M2C_FIELD(timing, u16 *, 2) * 2) & 0xFFFE;
     M2C_FIELD(lbl_804A66D8, u16 *, 0x16) = 0;
