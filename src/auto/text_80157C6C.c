@@ -591,11 +591,11 @@ extern "C" void fn_80158268(void *arg0) {
   data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
   step=M2C_FIELD(data,s16*,0x7E);
   count=M2C_FIELD(data,s16*,0x78);
-  pad=step;
-  rem=MotionRemainder(count,step);
-  if(rem) pad=rem;
+  rem=count%step;
+  pad=rem ? rem : step;
   n=fn_80381560((s16)((s16)(count+(step-pad))/step));
-  inv=lbl_8057305C/n;
+  inv=lbl_8057305C;
+  inv/=n;
   obj=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,0x24);
   x=M2C_FIELD(obj,f32*,0x9C);
   y=lbl_80573060*n;
@@ -603,8 +603,8 @@ extern "C" void fn_80158268(void *arg0) {
   motion.type=1;
   motion.x=x;
   motion.y=y;
-  motion.c=lbl_80573054;
   motion.b=inv;
+  motion.c=lbl_80573054;
   fn_8037EDD0((u8*)obj+0x16C,&motion,0x18);
   fn_80158A6C(arg0,0);
   fn_80158A6C(arg0,1);
@@ -897,7 +897,6 @@ M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
 
 #pragma push
 #pragma global_optimizer on
-#pragma opt_propagation off
 M2C_UNK fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
