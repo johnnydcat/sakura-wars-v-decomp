@@ -1,10 +1,9 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 static inline s32 ReadSlotBusy(u8 *slots) {
- s32 i,used,state; u8 *slot=slots;
+ s32 i; u8 *slot=slots;
  for(i=0;i<40;i++,slot+=0x64) {
-  used=slot[0]; state=slot[2];
-  if(used==1 && state==2) return 1;
+  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
  }
  return 0;
 }
@@ -2302,6 +2301,68 @@ void fn_8022D670(void *arg0) {
     fn_80235A74(M2C_FIELD(arg0, void **, 4));
     M2C_FIELD(arg0, s8 *, 1) = 0;
 }
+
+#pragma use_lmw_stmw on
+void fn_8022D6A8(void *arg0) {
+ s32 fn_802356A0(void *); s32 fn_802355B8(void *); s32 fn_80235478(void *, void *, s32);
+ s32 fn_802355B0(s32); s32 fn_802355C0(s32);
+ void fn_802449D0(BufRange *,s32,BufRange *,BufRange *);
+ M2C_UNK *fn_80234DF4(void); M2C_UNK fn_8023807C(s32,s32); void fn_802353C0(void *); M2C_UNK fn_802353CC(void *);
+ M2C_UNK memcpy();
+ extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C)(void *, s32);
+ BufRange range, rest;
+ void *stream; void *handle; s32 n; s32 a, b, c; s32 type;
+ stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
+ M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
+ if(range.size<=0){
+  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+  return;
+ }
+ if(M2C_FIELD(handle,s16*,0x9A)==0&&M2C_FIELD(handle,s16*,0x98)!=0xD){
+  char *p; s32 i;
+  for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
+  fn_802449D0(&range,i,&rest,&range);
+  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
+  if(range.size<0x10){
+   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+   return;
+  }
+ }
+ if(M2C_FIELD(handle,s16*,0x9A)==0&&M2C_FIELD(handle,s16*,0x98)!=0xD){
+  n=fn_80235478(handle,(void*)range.start,0);
+  if(n==0||n>range.size){
+   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+   return;
+  }
+  if(n<0){
+   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+   if(fn_80234DF4()==0) fn_8023807C((s32)lbl_803CB248,(s32)(lbl_803CB248+0x1E));
+   M2C_FIELD(arg0,u8*,1)=4;
+   return;
+  }
+ } else {
+  if(M2C_FIELD(handle,s16*,0x98)==0xD){ fn_802353CC(handle); n=0; }
+  else { fn_802353C0(handle); n=0; }
+ }
+ M2C_FIELD(arg0,s32*,0xA0)=n;
+ if(M2C_FIELD(arg0,void**,0x50)){
+  a=fn_802355B0((s32)handle);b=fn_802355C0((s32)handle);c=fn_802355B8(handle);
+  M2C_FIELD(arg0,void (**)(s32,s32,s32,s32,s32),0x50)(M2C_FIELD(arg0,s32*,0x54),a,b,c,fn_802356A0(handle));
+ }
+ if(fn_802355B0((s32)handle)==4) M2C_FIELD(arg0,u8*,3)=1;
+ if(fn_802355B0((s32)handle)==2) memcpy((u8*)arg0+0x60,(void*)range.start,range.size<0x40?range.size:0x40);
+ type=fn_802355B0((s32)handle);
+ if((u32)(type-10)<=3||type==20||type==15){
+  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
+ } else {
+  fn_802449D0(&range,n,&range,&rest);
+  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&range);
+  M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&rest);
+ }
+ if(M2C_FIELD(handle,s32*,0xE0)&&lbl_80451A9C) lbl_80451A9C(handle,M2C_FIELD(handle,s32*,0x14));
+ M2C_FIELD(arg0,u8*,1)=2;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
@@ -33994,7 +34055,7 @@ s32 fn_8028C42C(s32 *arg0,s32 arg1){
 extern void *lbl_80570108;extern s32 lbl_8057010C,lbl_80570110;extern u8 lbl_803D2B50[],lbl_8048A910[];
 void fn_8028C764(void);void *fn_80291C28(void);void fn_80291C20(s32);s32 fn_80290664(s32,s32,s32);void fn_802929BC(void);
 s32 *config=arg0;
-const u8 *a,*b; void *table; s32 voices,files,channels,bytes;void *driver; s32 err,i; s32 total,base;u8 *p;
+const u8 *a,*b; void *table; s32 voices,files,channels,bytes;void *driver; s32 err,i; s32 base,total;u8 *p;
 if(!config||!arg1)return -100;
 if(!config[3])return -100;
 if(config[0]<1)return -100;
