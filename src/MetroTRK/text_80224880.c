@@ -1746,10 +1746,7 @@ s32 fn_80226B5C(TRKBufferBody *buffer, u64 data) {
     return TRKAppendBufferInline(buffer, p, 8);
 }
 
-s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
- u8 *p=(u8*)arg1; s32 i; s32 err; TRKBufferBody *buffer=(TRKBufferBody*)arg0;
- i=0; err=0; while(err==0 && i<arg2) { u8 value=*p; if(buffer->position>=0x880) err=0x301; else { u32 pos=buffer->position; s32 length; buffer->data[pos]=value; length=buffer->length; buffer->position=pos+1; buffer->length=length+1; err=0; } ++i; ++p; } return err;
-}
+s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) { u8 *p=(u8*)arg1; u8 value; s32 i; s32 err; i=0; err=0; while(err==0 && i<arg2) { value=*p; err=TRKAppendByte((TRKBufferBody*)arg0,value); i++; p++; } return err; }
 
 #pragma use_lmw_stmw on
 s32 fn_80226CB4(TRKBufferBody *buffer, u32 *data, s32 count) {
