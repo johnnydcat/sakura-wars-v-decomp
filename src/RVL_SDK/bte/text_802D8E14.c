@@ -9282,7 +9282,6 @@ fn_802D85C0(arg1,0x2100);
 return 1;
 }
 
-#pragma scheduling off
 #pragma global_optimizer on
 void fn_802F3974(void *arg0, s32 arg1, void *arg2) {
 M2C_UNK fn_802D5CB0(s32);
@@ -14142,7 +14141,6 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
  void (*cb)(void *,void *,void *);
  void (*notify)(void *,void *,void *,void *,u8);
  void (*done)(void *,void *,u8);
- void (*complete)(void *,void *,u8);
  if(arg0) p=fn_802E0ED0((void*)arg0);
  else {
  p=lbl_804D8ED8+0x1F30;
@@ -14181,8 +14179,8 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
  } else {
  result=fn_802E8B20(p);
  if(result!=1) {
- complete=*(void (**)(void *,void *,u8))(p+4);
- if(complete) {complete(p+0x1C,*(void**)(p+8),result);*(void**)(p+4)=0;}
+ done=*(void (**)(void *,void *,u8))(p+4);
+ if(done) {done(p+0x1C,*(void**)(p+8),result);*(void**)(p+4)=0;}
  }
  }
  }
