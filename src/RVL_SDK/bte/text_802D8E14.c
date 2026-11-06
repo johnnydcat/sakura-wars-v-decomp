@@ -1268,7 +1268,9 @@ u8 fn_802E0BAC(s32 arg0) {
     s32 i;
     u8 *p = lbl_804D8ED8 + 0x1F30;
     for (i = 0; i < 16; i++, p += 0x88) {
-        if ((p[0x76] & 0x80) && fn_8021864C(p + 0x1C, (void *)arg0, 6) == 0) goto found;
+        if (p[0x76] & 0x80) {
+            if (fn_8021864C(p + 0x1C, (void *)arg0, 6) == 0) goto found;
+        }
     }
     p = NULL;
 found:
@@ -1711,7 +1713,7 @@ void fn_802E49E4(void) {
 
 void fn_802E4A5C(s32 arg0) {
     M2C_UNK memset(void *, s32, s32);
-    u8 *p = lbl_804D8ED8 + arg0 * 0x22 + 0x4CC;
+    u8 *p = (lbl_804D8ED8 + arg0 * 0x22) + 0x4CC;
     memset(p, 0, 0x22);
     p[0x20] = 0;
 }
@@ -1784,6 +1786,13 @@ s32 fn_802E60E4(void *arg0) {
         }
     }
     return 0;
+}
+
+s32 fn_802E616C(BteFlowSpec *arg0) {
+ extern u8 lbl_8041C240[];
+ *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
+ if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
+ return 1;
 }
 
 #pragma function_align 4
