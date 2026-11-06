@@ -1318,8 +1318,9 @@ void fn_8038B8B4(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
  int fn_803139F0(s32,s32,s32);
  int fn_80316E10(void*,u32);
  AttributeEmitters8038B8B4 list;
- s32 count,i,j;
+ s32 count;
  u16 index;
+ s32 i,j;
  fn_803127D0();
  fn_80312C00(9,arg0->vertices,16);
  if(arg0->vertices!=arg1->vertices) DCFlushRange(arg0->vertices,arg0->count*16);
@@ -1338,7 +1339,7 @@ void fn_8038B8B4(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
  fn_803139F0(lbl_8056FB60,0,(u16)count);
  for(i=0;i<count;i++){
  index=((u16*)arg0->unk20)[i];
- for(j=0;j<list.count;j++) list.emit[j]((s32)arg0,index);
+ for(j=0;j<list.count;j++) ((void (*)(s32,u16))list.emit[j])((s32)arg0,index);
  }
 }
 #pragma use_lmw_stmw reset
@@ -1596,7 +1597,6 @@ void fn_8038CDD8(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
     s32 q;
     s32 context;
     s32 off;
-    s32 ok;
 
     context = lbl_80570BB0 + 0xFC00;
     if (lbl_8056FB10 != -1) {
@@ -1606,8 +1606,9 @@ void fn_8038CDD8(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
             return;
         }
     } else if (arg4 == (void *)fn_8038CCEC) {
-        ok = 0;
-        if (lbl_8056E020[250] == 30 || lbl_8056E020[250] == 50) {
+        s32 ok = 0;
+        s32 *g = lbl_8056E020;
+        if (g[250] == 30 || g[250] == 50) {
             ok = 1;
         }
         if (ok) {
