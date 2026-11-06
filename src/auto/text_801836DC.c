@@ -16165,7 +16165,7 @@ void fn_801A5624(void *arg0) {
  if(M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),void**,4)==arg0 && *fn_801C116C(arg0)==2) {
  dt=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000?lbl_80573584:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
- if(p) { base=(void*)lbl_8056FF68; p=M2C_FIELD(p,void**,0x40); idx=M2C_FIELD(base,s32*,8); q=(u8*)p+(M2C_FIELD(base,u32*,(idx+0xB0)*4)&15)*0x28; }
+ if(p) { base=(void*)lbl_8056FF68; idx=M2C_FIELD(base,s32*,8); p=M2C_FIELD(p,void**,0x40); q=(u8*)p+(M2C_FIELD(base,u32*,(idx+0xB0)*4)&15)*0x28; }
  else q=0;
  fn_803A12B0(&v,(struct Quat*)((u8*)q+0x10),dt);
  copy=*(struct V4*)&v;
@@ -18602,7 +18602,7 @@ fn_801A9764(arg0,arg1);
 }
 }
 
-void fn_801AAAB8(void *arg0,u32 arg1) {
+void fn_801AAAB8(void *arg0,const u32 arg1) {
 #pragma dont_inline on
 #pragma optimization_level 0
 #pragma peephole off
@@ -35456,7 +35456,7 @@ void fn_801CFC7C(void *arg0) {
     }
 }
 
-#pragma optimization_level 1
+#pragma optimization_level 2
 void fn_801CFE44(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80096D40(s32, M2C_UNK, s32 *);
     struct Obj34 { s32 pad0; u32 flags; u8 pad8[0x2C]; s32 **sub; } *obj = (struct Obj34 *)arg0;
