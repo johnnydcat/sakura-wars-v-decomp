@@ -4350,7 +4350,7 @@ void *fn_8018F848(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    p = ((void *(*)()) fn_800A6B60)(0, 0x554B5441, (s32)(lbl_804055F0 + 0x38), (s32)lbl_804055F0);
+    p = ((void *(*)(void *, u32, void *, void *)) fn_800A6B60)(0, 0x554B5441, lbl_804055F0 + 0x38, lbl_804055F0);
     M2C_FIELD(p, u32 *, 0x18) |= 0x0EF08000;
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 1) {
         sel = M2C_FIELD(lbl_8056FF68, s32 *, 0x30);
@@ -20784,7 +20784,7 @@ fn_8000ED4C((char*)lbl_803C4670+0x19E);
 }
 
 #pragma cplusplus off
-s32 fn_801C355C(void *arg0) {
+VisibilityUpdateReturn fn_801C355C(void *arg0) {
  u32 n,i,count; void *first,*second,*p,*q;
  n=M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x1C0);
  for(i=0;i<n;i++){p=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+i*4,void**,0x34); M2C_FIELD(p,u32*,0xB0)|=1;}
@@ -24740,6 +24740,7 @@ s32 fn_801D0C5C(void *);
 void fn_801CFFB0(void *,s32,f32);
 Vec4Copy points[2];
 f32 scale, factor;
+f32 baseY;
 void *obj;
 void *node;
 void *size;
@@ -24751,10 +24752,11 @@ if(M2C_FIELD(obj,s32*,0x9C)==0) scale=lbl_8056F54C/(M2C_FIELD(arg1,f32*,12)-M2C_
 else scale=lbl_8056F550/(M2C_FIELD(arg1,f32*,12)-M2C_FIELD(arg2,f32*,8));
 factor=lbl_805739EC/(M2C_FIELD(arg1,f32*,12)-M2C_FIELD(arg2,f32*,8));
 node=M2C_FIELD(obj,void**,0xB8);
+baseY=lbl_805739F4;
 M2C_FIELD(node,f32*,172)=lbl_805739F0-M2C_FIELD(arg1,f32*,4);
 flags=M2C_FIELD(node,u32*,0xF0)|0x80000000;
 M2C_FIELD(node,u32*,0xF0)=flags;
-M2C_FIELD(node,f32*,176)=lbl_805739F4-M2C_FIELD(arg1,f32*,8);
+M2C_FIELD(node,f32*,176)=baseY-M2C_FIELD(arg1,f32*,8);
 M2C_FIELD(node,u32*,0xF0)=flags;
 M2C_FIELD(node,f32*,156)=M2C_FIELD(arg2,f32*,0)*factor+M2C_FIELD(arg1,f32*,4);
 M2C_FIELD(node,u32*,0xF0)=flags;
@@ -24765,12 +24767,12 @@ M2C_FIELD(node,u32*,0xF0)=flags;
 M2C_FIELD(node,f32*,192)=M2C_FIELD(arg1,f32*,16)*scale;
 M2C_FIELD(node,u32*,0xF0)=flags;
 fn_801CFFB0(M2C_FIELD(arg0,void**,0xCC),fn_801D0C5C(arg0),M2C_FIELD(arg0,f32*,0xB4));
-*arg3=*arg4=lbl_805739F8;
+*arg4=*arg3=lbl_805739F8;
 if(M2C_FIELD(arg1,s32*,0x154)) {
 #pragma cplusplus on
 ((ActorVt*)node)->v04();
 #pragma cplusplus reset
-Vec4Copy_Set(&points[0],lbl_805739F8,lbl_805739F8,lbl_805739F8,lbl_805739FC);
+points[0].x=lbl_805739F8; points[0].y=lbl_805739F8; points[0].z=lbl_805739F8; points[0].w=lbl_805739FC;
 size=M2C_FIELD(obj,void**,0xC8);
 Vec4Copy_Set(&points[1],M2C_FIELD(size,s16*,0xAC),M2C_FIELD(size,s16*,0xAE),lbl_805739F8,lbl_805739FC);
 fn_8039E6D0(points,(u8*)node+0x44,points,2);
