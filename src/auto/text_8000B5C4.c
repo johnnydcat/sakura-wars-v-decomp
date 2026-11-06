@@ -465,7 +465,7 @@ static inline s32 SwapAngle_80031FD4(f32 v) {
 static inline u32 PackClampedColor8005268C(void *obj,f32 r,f32 g,f32 a,f32 b) {
 f32 fn_80053ED4(void *,f32,f32,f32); s32 fn_8038155C();
 extern const f32 lbl_805714E8,lbl_80571508;
-return (u8)fn_8038155C(fn_80053ED4(obj,lbl_80571508*r,lbl_805714E8,lbl_80571508)) | ((u8)fn_8038155C(fn_80053ED4(obj,lbl_80571508*g,lbl_805714E8,lbl_80571508))<<8) | ((fn_8038155C(fn_80053ED4(obj,lbl_80571508*a,lbl_805714E8,lbl_80571508))<<24) | ((u8)fn_8038155C(fn_80053ED4(obj,lbl_80571508*b,lbl_805714E8,lbl_80571508))<<16));
+return (u8)fn_8038155C(fn_80053ED4(obj,lbl_80571508*r,lbl_805714E8,lbl_80571508)) | (((u8)fn_8038155C(fn_80053ED4(obj,lbl_80571508*g,lbl_805714E8,lbl_80571508))<<8) | ((fn_8038155C(fn_80053ED4(obj,lbl_80571508*a,lbl_805714E8,lbl_80571508))<<24) | ((u8)fn_8038155C(fn_80053ED4(obj,lbl_80571508*b,lbl_805714E8,lbl_80571508))<<16)));
 }
 static inline u32 PackColor8002EB20(f32 r,f32 g,f32 a,f32 b) {
 u8 fn_802158B4(f32);
@@ -30637,7 +30637,7 @@ f32 fn_8039E128(f32);M2C_UNK fn_8039E528();M2C_UNK fn_8039E5C8(f32*,void*,f32*);
 extern const f32 lbl_805715C0,lbl_805715C8,lbl_805715CC;extern f32 lbl_805715C4;
 f32 matrix[12];Vec4_8003EB0C position,offset,sum,temp;
 s32 tableOffset,vectorOffset,curveOffset;u32 i;f32 *data;f32 *point;void *handle;u8 *sample;
-f32 step,t;f32 one=lbl_805715C4;
+f32 one=lbl_805715C4;f32 step,t;
 for(i=0,tableOffset=0,vectorOffset=0,curveOffset=0;i<M2C_FIELD(arg0,u32*,0x64);tableOffset+=4,vectorOffset+=16,curveOffset+=0x58,i++){
 point=(f32*)(M2C_FIELD(arg0,u8**,0x68)+vectorOffset);
 data=M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),void**,0x30),u8**,4),void**,tableOffset),f32**,4);
