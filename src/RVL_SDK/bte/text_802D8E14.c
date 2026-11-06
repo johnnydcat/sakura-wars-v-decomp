@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef u8 HidSendResult;
 typedef struct BtePortParameters { u8 bytes[9]; } BtePortParameters;
 extern u8 lbl_8041ED50[];
 extern u8 lbl_8041D0F0[];
@@ -6783,6 +6784,46 @@ M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
  case 3: fn_802FA548(); return;
  case 4: fn_802FA854(); return;
  case 5: fn_802FAA40(); return;
+ }
+}
+
+void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
+ extern u8 lbl_804DC788[],lbl_8041F480[];
+ void fn_802F784C();
+ void fn_802FD418(void*);
+ void fn_802FB874(void*,s32);
+ M2C_UNK fn_802FD1EC(void*,s32);
+ void fn_802E7454(s32);
+ M2C_UNK fn_802D5CB0(s32);
+ u8 *str=lbl_8041F480;
+ switch(arg1) {
+ case 15:
+ if(arg2[0]) {
+ fn_802F784C(*(void**)(arg0+0x6C),arg0[0xD],0,0x70);
+ fn_802FD418(arg0);
+ }else{
+ fn_802FB874(*(void**)(arg0+0x6C),arg0[0xD]);
+ fn_802FD1EC(arg0,60);
+ arg0[0x68]=1;
+ }
+ break;
+ case 0:case 9:
+ if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,str+0x14,arg0[0x68],arg1);
+ break;
+ case 12:
+ fn_802E7454((s32)(*(u8**)(arg0+0x6C)+0x62));
+ fn_802FD418(arg0);
+ break;
+ case 14:
+ if(lbl_804DC788[0x414]>=1U) fn_802D8780((void*)0x90000,str+0x198);
+ fn_802D5CB0((s32)arg2);
+ break;
+ case 4:
+ fn_802D5CB0((s32)arg2);
+ break;
+ default:
+ if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,str+0x1C8,arg1);
+ break;
  }
 }
 
