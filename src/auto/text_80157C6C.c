@@ -1,5 +1,6 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
+static inline s16 MotionRemainder(s16 count, s16 step) { return count % step; }
 typedef struct GaugeRect8015 { s32 v[8]; } GaugeRect8015;
 typedef struct { s32 a,b,c,d; } Table8015;
 typedef struct Obj8015 { u8 pad[0x60]; void **nodes; u8 pad2[0x1B4]; s32 rot; s32 pad3; s32 dir; } Obj8015;
@@ -487,6 +488,7 @@ void fn_80157FBC(void *arg0) {
     }
 }
 
+#pragma opt_propagation off
 void fn_80158064(void *arg0) {
     f32 fn_8015A540(void *, f32);
     void fn_8015AEB4(void *);
@@ -512,8 +514,8 @@ void fn_80158064(void *arg0) {
     r = (void *) fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
     total = M2C_FIELD(r, s16 *, 0x7E);
     cur = M2C_FIELD(r, s16 *, 0x7A);
-    rem = cur % total;
     q = total;
+    rem = cur % total;
     if (rem != 0) {
         q = (s16) (cur + (total - rem)) / total;
     }
@@ -537,7 +539,7 @@ void fn_80158064(void *arg0) {
     fn_80159B94(arg0, 2, lbl_80573054);
     fn_80159B94(arg0, 3, lbl_80573054);
 }
-
+#pragma opt_propagation reset
 s32 fn_801581B0(void *arg0) {
     M2C_UNK fn_8014807C(void *, s32);
     M2C_UNK fn_80159F58(void *, f32);
