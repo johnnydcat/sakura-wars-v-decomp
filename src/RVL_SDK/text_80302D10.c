@@ -8319,6 +8319,7 @@ void fn_80312380(u32 arg0, u32 arg1) {
     }
 }
 
+#pragma opt_propagation off
 void fn_803125F0(void) {
     extern void *__GXData;
     u32 nrm;
@@ -8345,7 +8346,7 @@ void fn_803125F0(void) {
     *(volatile u32 *) 0xCC008000 = (tex << 4) | cols | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
-
+#pragma opt_propagation reset
 void fn_803126A0(void) {
 extern void *__GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
@@ -10109,11 +10110,10 @@ M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
 void fn_803153E0(void *arg0, s32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
-    void *gx = __GXData;
     u32 *p;
     u32 reg;
 
-    p = ((u32 *(*)(s32)) M2C_FIELD(gx, void **, 0x51C))(arg1);
+    p = (*(u32 *(**)(s32)) ((u8 *) __GXData + 0x51C))(arg1);
     __GXFlushTextureState();
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = M2C_FIELD(arg0, u32 *, 4);
@@ -10532,16 +10532,12 @@ void __GXFlushTextureState(void) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_80315F90(s32 arg0, s32 arg1) {
-    typedef struct {
-        u32 a[5];
-        u32 b[5];
-        u32 c[5];
-        u32 d[5];
-    } Tbl;
-    extern Tbl lbl_80422730;
+    extern u32 lbl_80422730[4][5];
     extern void *__GXData;
-    Tbl *tbl = &lbl_80422730;
+    u32 (*tbl)[5] = lbl_80422730;
     void *gx;
     u8 *regs;
     u32 *a;
@@ -10549,11 +10545,11 @@ void fn_80315F90(s32 arg0, s32 arg1) {
     u32 reg;
 
     if (arg0 == 0) {
-        a = &tbl->a[arg1];
-        b = &tbl->c[arg1];
+        a = (u32 *)((u32)&tbl[0][0] + arg1 * 4);
+        b = (u32 *)((u32)&tbl[2][0] + arg1 * 4);
     } else {
-        a = &tbl->b[arg1];
-        b = &tbl->d[arg1];
+        a = (u32 *)((u32)&tbl[1][0] + arg1 * 4);
+        b = (u32 *)((u32)&tbl[3][0] + arg1 * 4);
     }
     gx = __GXData;
     regs = (u8 *) gx + arg0 * 4;
@@ -10569,7 +10565,7 @@ void fn_80315F90(s32 arg0, s32 arg1) {
     M2C_FIELD(regs, u32 *, 0x1C0) = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
-
+#pragma pop
 void fn_80316030(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern void *__GXData;
     void *gx = __GXData;
@@ -11064,29 +11060,26 @@ void fn_80316A90(u32 arg0) {
 }
 
 void fn_80316AC0(s32 arg0, s32 arg1) {
-    extern void *__GXData;
-    extern u32 lbl_804227A8[8];
-    void *gx = __GXData;
-    u32 reg;
-    u32 old;
-
-    reg = M2C_FIELD(gx, u32 *, 0x22C);
-    old = reg;
-    reg = __rlwimi(reg, lbl_804227A8[arg0], 0, 29, 31);
-    reg = __rlwimi(reg, arg1, 3, 26, 28);
-    M2C_FIELD(gx, u32 *, 0x22C) = reg;
-    if (old != reg) {
-        *(volatile u8 *) 0xCC008000 = 0x61;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x22C);
-        M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), arg0 == 2, 9, 22, 22);
-        M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
-    }
-    if (lbl_804227A8[arg0] == 4) {
-        M2C_FIELD(gx, u32 *, 0x224) = __rlwimi(__rlwimi(M2C_FIELD(gx, u32 *, 0x224), arg0 - 4, 9, 21, 22), 0x42, 24, 0, 7);
-        *(volatile u8 *) 0xCC008000 = 0x61;
-        *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x224);
-    }
-    M2C_FIELD(gx, u16 *, 2) = 0;
+extern void *__GXData; extern u32 lbl_804227A8[8];
+u32 old, reg, format;
+u32 *gx=(u32*)__GXData;
+old=gx[139];
+format=lbl_804227A8[arg0];
+reg=__rlwimi(old,format,0,29,31);
+reg=__rlwimi(reg,arg1,3,26,28);
+gx[139]=reg;
+if(old!=reg){
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,0x22C);
+M2C_FIELD(gx,u32*,0x254)=__rlwimi(M2C_FIELD(gx,u32*,0x254),arg0==2,9,22,22);
+M2C_FIELD(gx,u32*,0x5FC)|=4;
+}
+if(lbl_804227A8[arg0]==4){
+M2C_FIELD(gx,u32*,0x224)=__rlwimi(__rlwimi(M2C_FIELD(gx,u32*,0x224),arg0-4,9,21,22),0x42,24,0,7);
+*(volatile u8*)0xCC008000=0x61;
+*(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,0x224);
+}
+M2C_FIELD(gx,u16*,2)=0;
 }
 
 M2C_UNK fn_80316B70(M2C_UNK arg0) {
