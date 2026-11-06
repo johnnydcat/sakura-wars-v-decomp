@@ -2935,7 +2935,8 @@ M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&w);
 if(&w.obj!=NULL) { obj=w.obj; if(obj) { count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0); } }
 } else {
-VariantInitInt(&x,VariantInt(a)==VariantInt(b));
+{s32 ia=VariantInt(a),ib=VariantInt(b);
+x.obj=NULL;x.value.i=ia==ib;x.type=0;}
 M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&x);
 if(&x.obj!=NULL) { obj=x.obj; if(obj) { count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0); } }
