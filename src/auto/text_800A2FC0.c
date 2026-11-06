@@ -39,9 +39,29 @@ static inline void BlendColor88B6D98(s32 dst, u32 c) {
 }
 static inline void BlendLoopB6D98(s32 dst, u32 *colors) {
     s32 i;
+    u32 a;
+    u32 c;
     for (i = 0; i < 2; i++) {
-        BlendColor84B6D98(dst, colors[0]);
-        BlendColor88B6D98(dst, colors[1]);
+        c = colors[0];
+        if (c != 0xFFFFFFFF) {
+            a = M2C_FIELD(dst, u32 *, 0x74);
+            M2C_FIELD(dst, u32 *, 0x84) = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
+                (((((a >> 16) & 0xFF) * ((c >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
+                (((((a >> 8) & 0xFF) * ((c >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
+                (((a & 0xFF) * (c & 0xFF) + 0xFF) >> 8);
+        } else {
+            M2C_FIELD(dst, u32 *, 0x84) = M2C_FIELD(dst, u32 *, 0x74);
+        }
+        c = colors[1];
+        if (c != 0xFFFFFFFF) {
+            a = M2C_FIELD(dst, u32 *, 0x78);
+            M2C_FIELD(dst, u32 *, 0x88) = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
+                (((((a >> 16) & 0xFF) * ((c >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
+                (((((a >> 8) & 0xFF) * ((c >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
+                (((a & 0xFF) * (c & 0xFF) + 0xFF) >> 8);
+        } else {
+            M2C_FIELD(dst, u32 *, 0x88) = M2C_FIELD(dst, u32 *, 0x78);
+        }
         colors += 2;
         dst += 8;
     }
@@ -9010,10 +9030,8 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
     extern s32 lbl_8056FE70;
     void *mgr;
     u8 *buf;
-    u32 *colors;
     u32 flags;
     s32 count;
-    s32 i;
     f32 sp18[12];
     u32 sp8[4];
 
@@ -9054,13 +9072,7 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
             fn_8039E270((u8 *) arg0 + 0x14, (u8 *) arg0 + 0x44);
         }
         out = arg0;
-        colors = (u32 *) arg3;
-        for (i = 0; i < 2; i++) {
-            BlendColor84B6D98(out, colors[0]);
-            BlendColor88B6D98(out, colors[1]);
-            colors += 2;
-            out += 8;
-        }
+        BlendLoopB6D98(out, (u32 *) arg3);
     } else {
         fn_8039E270((u8 *) arg0 + 0x14, (u8 *) arg0 + 0x44);
         fn_8037EDD0((s32) ((u8 *) arg0 + 0x84), (s32) ((u8 *) arg0 + 0x74), 0x10);
