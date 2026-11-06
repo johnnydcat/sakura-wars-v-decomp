@@ -1,5 +1,9 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_8057571C;
+static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
+ v[0]=x; v[1]=y; v[2]=z; v[3]=lbl_8057571C;
+}
 typedef struct { s32 words[3]; } CommandWords12;
 typedef void Fn_8037D88C_t(s32, s32);
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
