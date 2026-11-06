@@ -273,7 +273,7 @@ typedef struct Pair8 {
     u32 unk0;
     u32 unk4;
 } Pair8;
-typedef struct Field16 { unsigned short value : 16; } Field16;
+
 
 
 typedef struct Big72 {
@@ -18602,10 +18602,11 @@ fn_801A9764(arg0,arg1);
 }
 }
 
-void fn_801AAAB8(void *arg0,const u32 arg1) {
+void fn_801AAAB8(void *arg0,u32 arg1) {
 #pragma dont_inline on
 #pragma optimization_level 0
 #pragma peephole off
+#pragma global_optimizer off
 void fn_801AABD8(void *);
 void fn_801AA414(void *,s32);
 void fn_801AA7DC(void *,s32);
@@ -23161,7 +23162,7 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-s32 state; s32 level; void *next; void *e; void *prev; void *owner; s32 id; s32 mgr; f32 zero;
+u32 state; u32 level; void *next; void *e; void *prev; void *owner; s32 id; s32 mgr; f32 zero;
 owner=arg0; id=arg1;
 e=M2C_FIELD(owner,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
@@ -23185,9 +23186,9 @@ if(prev) M2C_FIELD(prev,void**,0xF4)=next; else M2C_FIELD(owner,void**,0x3E0)=ne
 delete (ListObj*)e;
 e=next;
 }
-if((u32)level!=fn_8000FCE0()) fn_8000FB90(level);
+if(level!=fn_8000FCE0()) fn_8000FB90(level);
 mgr=lbl_805709A0;
-if((u32)state!=M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)) {
+if(state!=M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)) {
 fn_80362BB0(mgr);
 M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=(u64)state&0xFFFF;
 }
@@ -33196,7 +33197,7 @@ s32 fn_80175AB8(void*,s32,void*,void*,void*,s32);
 extern void *lbl_8056FFBC;
 u8 obj[0x84];
 s32 flags[5];
-f32 pos[5];
+SphereC92AC shape;
 void *p;
 s32 result;
 s32 id;
@@ -33211,12 +33212,12 @@ id=(s16)id;
 if(M2C_FIELD(obj,s16*,0x82)<0) M2C_FIELD(obj,s16*,0x82)=id;
 x=arg1[0];y=arg1[1];z=arg1[2];w=arg1[3];
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
-pos[0]=x;pos[1]=y;pos[2]=z;
+shape.center.x=x;shape.center.y=y;shape.center.z=z;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
-pos[4]=M2C_FIELD(arg0,f32*,0x264);
-pos[3]=w;
-*(Vec4Copy*)obj=*(Vec4Copy*)pos;
-M2C_FIELD(obj,f32*,0x10)=pos[4];
+shape.radius=M2C_FIELD(arg0,f32*,0x264);
+shape.center.w=w;
+*(Vec4Copy*)obj=*(Vec4Copy*)&shape.center;
+M2C_FIELD(obj,f32*,0x10)=shape.radius;
 M2C_FIELD(obj,s32*,0x40)=0;
 fn_8006063C(obj+0x4C,obj);
 fn_80175364(flags,3);
