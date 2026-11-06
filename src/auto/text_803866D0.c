@@ -6574,30 +6574,32 @@ M2C_UNK fn_80393EFC(void) {
 
 #pragma push
 #pragma dont_inline on
+#pragma scheduling on
 void fn_803940E4(void) {
-    M2C_UNK fn_80316030(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316070(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803160B0(s32, M2C_UNK, M2C_UNK, s32, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316110(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316340(s32, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803164D0(s32, M2C_UNK, M2C_UNK, M2C_UNK);
-    extern u8 lbl_8056DE54[156];
-    extern s32 lbl_80570B7C;
-    extern s32 lbl_80570B80;
-    s32 temp_r30;
-    u8 *base;
-
-    if (lbl_80570B7C != 0) {
-        base = lbl_8056DE54;
-        temp_r30 = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
-        fn_803164D0(temp_r30, 0xFF, 0xFF, 0xFF);
-        fn_80316340(temp_r30, 0, 0);
-        fn_80316030(temp_r30, 0xF, 0, 0, 0xF);
-        fn_80316070(temp_r30, 7, 6, 0, 7);
-        fn_803160B0(temp_r30, 0, 0, lbl_80570B80, 1, 0);
-        fn_80316110(temp_r30, 0, 0, 0, 1, 0);
-        M2C_FIELD(base, s32 *, 0x94) += 1;
-    }
+#pragma scheduling on
+M2C_UNK fn_80316030(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK);
+M2C_UNK fn_80316070(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK);
+M2C_UNK fn_803160B0(s32,M2C_UNK,M2C_UNK,s32,M2C_UNK,M2C_UNK);
+M2C_UNK fn_80316110(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK);
+M2C_UNK fn_80316340(s32,M2C_UNK,M2C_UNK);
+M2C_UNK fn_803164D0(s32,M2C_UNK,M2C_UNK,M2C_UNK);
+extern u8 lbl_8056DE54[156];
+extern s32 lbl_80570B7C;
+extern s32 lbl_80570B80;
+s32 temp_r30;
+u8 *base;
+if(lbl_80570B7C != 0) {
+base=lbl_8056DE54;
+temp_r30=fn_80393BFC(0,M2C_FIELD(base,s32 *,0x94));
+fn_803164D0(temp_r30,255,255,255);
+fn_80316340(temp_r30,0,0);
+fn_80316030(temp_r30,15,0,0,15);
+fn_80316070(temp_r30,7,6,0,7);
+fn_803160B0(temp_r30,0,0,lbl_80570B80,1,0);
+fn_80316110(temp_r30,0,0,0,1,0);
+M2C_FIELD(base,s32 *,0x94)++;
+}
+#pragma scheduling reset
 }
 
 void fn_803941C8(void) {
@@ -9848,58 +9850,28 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     }
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
-    struct Sub1 { u8 pad[0xC]; u32 flags; };
-    struct Sub2 { u8 pad[0x38]; u32 mode; };
-    struct All { u8 pad0[0x5C]; s32 enabled; u8 pad1[0x480 - 0x60]; struct Sub1 s1; u8 pad2[0x538 - 0x490]; struct Sub2 s2; };
-    extern s32 lbl_8056EB40[];
-    extern s32 lbl_8056E020[];
-    struct All *p = (struct All *) lbl_8056E020;
-    struct Sub1 *s1;
-    struct Sub2 *s2;
-    s32 v;
-
-    *arg0 = lbl_8056EB40[0];
-    *arg1 = lbl_8056EB40[1];
-    v = lbl_8056EB40[2];
-    *arg2 = v;
-    if (p->enabled != 0) {
-        s1 = &p->s1;
-        if (s1->flags & 1) {
-            s2 = &p->s2;
-            if (s2->mode == 2) {
-                *arg1 = v;
-                *arg0 = v;
-            } else if (s2->mode == 1) {
-                v = *arg1;
-                *arg2 = v;
-                *arg0 = v;
-            } else {
-                v = *arg0;
-                *arg2 = v;
-                *arg1 = v;
-            }
-        } else {
-            v = *arg0;
-            *arg2 = v;
-            *arg1 = v;
-        }
-    } else {
-        s1 = &p->s1;
-        if (s1->flags & 1) {
-            s2 = &p->s2;
-            if (s2->mode == 2) {
-                *arg1 = v;
-                *arg0 = v;
-            } else if (s2->mode == 0) {
-                *arg2 = *arg0;
-            } else {
-                *arg2 = *arg1;
-            }
-        }
-    }
+extern s32 lbl_8056EB40[],lbl_8056E020[];
+u8 *p=(u8 *)lbl_8056E020;
+s32 v;u32 mode;
+*arg0=lbl_8056EB40[0];*arg1=lbl_8056EB40[1];v=lbl_8056EB40[2];*arg2=v;
+if(M2C_FIELD(p,s32 *,0x5C)!=0){
+if(M2C_FIELD(p+0x480,u32 *,0xC)&1){
+mode=M2C_FIELD(p+0x538,u32 *,0x38);
+if(mode==2){*arg1=v;*arg0=v;}
+else if(mode==1){v=*arg1;*arg2=v;*arg0=v;}
+else {v=*arg0;*arg2=v;*arg1=v;}
+}else{v=*arg0;*arg2=v;*arg1=v;}
+}else if(M2C_FIELD(p+0x480,u32 *,0xC)&1){
+mode=M2C_FIELD(p+0x538,u32 *,0x38);
+if(mode==2){*arg1=v;*arg0=v;}
+else if(mode==0){*arg2=*arg0;}
+else {*arg2=*arg1;}
 }
-
+}
+#pragma pop
 void fn_8039B5E8(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
     extern s32 lbl_80570BB8;
@@ -12728,47 +12700,26 @@ void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {
     fn_8039EBFC(arg0, arg1, 0x10);
 }
 
-void fn_803A1018(f32 *arg0, f32 *arg1, f32 *arg2) {
-    M2C_UNK fn_80346B20(f32 *, f32 *, f32 *);
-    f32 a[3];
-    f32 b[3];
-    f32 z1, y1, x1, z0, y0, x0;
-
-    if (arg2 != NULL) {
-        x0 = arg1[0];
-        y0 = arg1[1];
-        z0 = arg1[2];
-        x1 = arg2[0];
-        y1 = arg2[1];
-        z1 = arg2[2];
-        a[0] = x0;
-        a[1] = y0;
-        a[2] = z0;
-        b[0] = x1;
-        b[1] = y1;
-        b[2] = z1;
-        fn_80346B20(a, b, a);
-        arg0[0] = a[0];
-        arg0[1] = a[1];
-        arg0[2] = a[2];
-    } else {
-        a[0] = arg0[0];
-        x1 = arg1[0];
-        a[1] = arg0[1];
-        y1 = arg1[1];
-        z0 = arg0[2];
-        z1 = arg1[2];
-        a[2] = z0;
-        b[0] = x1;
-        b[1] = y1;
-        b[2] = z1;
-        fn_80346B20(a, b, a);
-        arg0[0] = a[0];
-        arg0[1] = a[1];
-        arg0[2] = a[2];
-    }
+#pragma push
+#pragma opt_common_subs off
+void fn_803A1018(f32 *arg0,f32 *arg1,f32 *arg2){
+M2C_UNK fn_80346B20(f32*,f32*,f32*);
+f32 a[3],b[3];
+f32 z1,y1,x1,z0,y0,x0;
+if(arg2!=NULL){
+x0=arg1[0];y0=arg1[1];z0=arg1[2];
+x1=arg2[0];y1=arg2[1];z1=arg2[2];
+a[0]=x0;a[1]=y0;a[2]=z0;b[0]=x1;b[1]=y1;b[2]=z1;
+fn_80346B20(a,b,a);
+arg0[0]=a[0];arg0[1]=a[1];arg0[2]=a[2];
+}else{
+a[0]=arg0[0];x1=arg1[0];a[1]=arg0[1];y1=arg1[1];z0=arg0[2];z1=arg1[2];
+a[2]=z0;b[0]=x1;b[1]=y1;b[2]=z1;
+fn_80346B20(a,b,a);
+arg0[0]=a[0];arg0[1]=a[1];arg0[2]=a[2];
 }
-
+}
+#pragma pop
 f32 fn_803A10FC(const f32 *arg0, const f32 *arg1) {
     f32 fn_80346B00(const f32 *, const f32 *);
     return fn_80346B00(arg0, arg1);
