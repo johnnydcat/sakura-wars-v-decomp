@@ -1739,6 +1739,7 @@ void fn_800F14E4(void *arg0) {
         }
     }
 }
+#pragma fp_contract reset
 
 #pragma dont_inline on
 s32 fn_800F1958(void *arg0, s32 arg1) {
