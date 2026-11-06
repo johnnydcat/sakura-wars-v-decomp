@@ -636,16 +636,16 @@ s32 fn_802DAD64(void) {
 s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,void *arg3) {
  void fn_802D8E14(void*,void*);
  void *memcpy(void*,const void*,u32);
- BtmPairingEvent event;
+ u8 event[0x110];
  void (*callback)(s32,void*);
- fn_802D8E14(event.address,arg0);
- memcpy(event.name,arg2,31);
- event.name[31]=0;
- memcpy(event.key,arg3,16);
- event.hasKey=1;
- event.valid=1;
+ fn_802D8E14(event,arg0);
+ memcpy(event+6,arg2,31);
+ event[0x25]=0;
+ memcpy(event+0xFF,arg3,16);
+ event[0xFE]=1;
+ event[0x10F]=1;
  callback=M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50);
- if(callback)callback(3,&event);
+ if(callback)callback(3,event);
  return 1;
 }
 
@@ -696,6 +696,21 @@ void fn_802DB870(void) {
 
 void fn_802DB88C(void) {
 
+}
+
+s32 fn_802DB8E0(s32 arg0) {
+extern u8 lbl_804D8B74[];
+extern const u8 lbl_805753A0[8],lbl_805753A8[8];
+M2C_UNK memset(void*,s32,s32);
+s16 *fn_802D5A20(s32);
+M2C_UNK fn_802D92C0(s32);
+void fn_802D70B0(void);void fn_802D70C0(void);
+s16 *p;
+memset(lbl_804D8B74,0,0x104);
+fn_802D70B0();fn_802D92AC(1,(s32)lbl_805753A0);fn_802D92AC(2,(s32)lbl_805753A8);fn_802D70C0();
+p=fn_802D5A20(12);
+if(p){p[0]=0x100;M2C_FIELD(p,s32*,8)=arg0;fn_802D92C0((s32)p);return 0;}
+return 1;
 }
 
 void fn_802DB968(void) {
@@ -2086,6 +2101,18 @@ M2C_FIELD(buffer,u16*,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
 }
+
+u8 fn_802FCEF4(u16 len, u8 *data, u8 rx) {
+    extern const u8 lbl_803D7EE0[256];
+    u8 fcs = 0xFF;
+
+    while (len--) {
+        fcs = lbl_803D7EE0[fcs ^ *data++];
+    }
+    fcs = lbl_803D7EE0[fcs ^ rx];
+    return fcs == 0xCF;
+}
+
 #pragma global_optimizer reset
 void fn_802FD5FC(void *arg0) {
     u16 temp_r4;
