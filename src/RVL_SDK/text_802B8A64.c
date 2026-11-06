@@ -2129,6 +2129,15 @@ M2C_FIELD(p,void **,0x988)=0;
 M2C_FIELD(p,u8 *,0x98C)=0;
 }
 
+void fn_802C3350(s32 arg0,s32 arg1) {
+M2C_UNK OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(M2C_UNK);extern s32 lbl_80570378;
+void *p=lbl_804A6CD0[arg0];s32 level=OSDisableInterrupts();
+if(M2C_FIELD(p,s32*,0x8BC)==-1){OSRestoreInterrupts(level);return;}
+if(lbl_80570378==0 && (arg1!=0 || M2C_FIELD(p,s32*,0x8D4)!=1)){OSRestoreInterrupts(level);return;}
+if((arg1==0 && M2C_FIELD(p,s32*,0x8D4)==0) || ((u32)arg1==1 && M2C_FIELD(p,s32*,0x8D4)==1)){OSRestoreInterrupts(level);return;}
+M2C_FIELD(p,s32*,0x8D4)=arg1!=0;M2C_FIELD(p,s32*,0x8D0)=1;OSRestoreInterrupts(level);
+}
+
 void fn_802C3420(s32 arg0) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
