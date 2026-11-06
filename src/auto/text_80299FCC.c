@@ -2809,16 +2809,15 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
-    u8 *obj;
     s32 level;
 
     level = OSDisableInterrupts();
-    obj = (u8 *)fn_8034B500(arg0);
-    if (obj[7] != 0) {
-        fn_8034B0C0(obj + 0x40);
-        obj[6] = 0;
+    arg0 = fn_8034B500(arg0);
+    if (((u8 *)arg0)[7] != 0) {
+        fn_8034B0C0((u8 *)arg0 + 0x40);
+        ((u8 *)arg0)[6] = 0;
     }
-    obj[7] = 0;
+    ((u8 *)arg0)[7] = 0;
     OSRestoreInterrupts(level);
 }
 
@@ -3682,16 +3681,14 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma dont_inline on
 void fn_802A0A50(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
-    u8 *sub;
-
-    sub = arg0 + 0x110;
-    fn_8029FA60(sub, arg1, arg2);
+    
+    fn_8029FA60(arg0 + 0x110, arg1, arg2);
     if (arg4 > 0) {
-        fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
+        fn_8029FD30(arg0 + 0x110, arg3, arg4);
     }
     arg0[0x289] = 1;
 }
-
+#pragma opt_common_subs reset
 #pragma dont_inline off
 #pragma cplusplus on
 extern "C" void fn_802A0AC0(FxObj *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
