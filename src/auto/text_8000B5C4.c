@@ -18336,11 +18336,11 @@ s32 fn_8003BB8C(void *arg0) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     s32 fn_8000D760(s32);
     extern const f32 lbl_805711C0;
-    u32 i;
-    u8 *out;
     u32 count;
     s32 offset;
+    u8 *out;
     u8 *buffer;
+    u32 i;
     f32 *entry;
     s32 obj;
 
@@ -18349,9 +18349,11 @@ s32 fn_8003BB8C(void *arg0) {
         f32 *e0;
         f32 *e1;
         void **tbl;
-        for (i = 0, offset = 0; i < count; i++, offset += 4) {
+        u32 n;
+        s32 ofs;
+        for (n = 0, ofs = 0; n < count; n++, ofs += 4) {
             void *table = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x5C);
-            entry = M2C_FIELD(M2C_FIELD((u8 *)M2C_FIELD(table, void **, 4) + offset, void **, 0), f32 **, 4);
+            entry = M2C_FIELD(M2C_FIELD((u8 *)M2C_FIELD(table, void **, 4) + ofs, void **, 0), f32 **, 4);
             M2C_FIELD(arg0, f32 *, 0xA8) += SwapF32p_8004747C(entry);
         }
         tbl = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x5C), void ***, 4);
