@@ -14317,6 +14317,56 @@ void fn_8010D25C(void *arg0) {
     }
 }
 
+void fn_8010D304(void *arg0) {
+u32 fn_801B2D10(void *,s32);
+void *fn_801B3700(void *,s32,s32,s32);
+M2C_UNK fn_801B3040(void *,s32,s32);
+M2C_UNK fn_801C8D28(void *);
+M2C_UNK fn_8039E270(void *,void *);
+M2C_UNK fn_8019F2E8(void*,s32,s32);
+M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
+extern s32 lbl_8056FFBC;
+extern const f32 lbl_80572780;
+void *table, *entry, *effect;
+u32 index;
+s32 value;
+if (M2C_FIELD(lbl_8056FFBC,void**,0x6c) == arg0) {
+if (!M2C_FIELD(arg0,void**,0x21c)) value = 0;
+else {
+index = fn_801B2D10(arg0,0x43);
+table = M2C_FIELD(arg0,void**,0x21c);
+if (index >= M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) entry = NULL;
+else entry = (u8*)M2C_FIELD(table,void**,0x1c) + index*12;
+if (entry) { if (M2C_FIELD(entry,u8*,9) == 0) value = 0; else value = M2C_FIELD(entry,s32*,4); }
+else value = 0;
+}
+effect = fn_801B3700(arg0,value,0x186A2,1);
+fn_801C8D28(arg0);
+fn_8039E270((u8*)effect+0x114,(u8*)arg0+0x150);
+M2C_FIELD(effect,u32*,0xe8) |= 2;
+if (!M2C_FIELD(arg0,void**,0x21c)) value = 0;
+else {
+index = fn_801B2D10(arg0,0x44);
+table = M2C_FIELD(arg0,void**,0x21c);
+if (index >= M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) entry = NULL;
+else entry = (u8*)M2C_FIELD(table,void**,0x1c) + index*12;
+if (entry) { if (M2C_FIELD(entry,u8*,9) == 0) value = 0; else value = M2C_FIELD(entry,s32*,4); }
+else value = 0;
+}
+effect = fn_801B3700(arg0,value,0x186A1,0);
+fn_801B3040(effect,M2C_FIELD(arg0,s32*,0x90),-1);
+#pragma cplusplus on
+if (fn_8019F2E8((void*)(lbl_8056FFBC+0x64),0x1b5f,0)) ((V4*)((u8*)effect+0x14))->v03(0x1450,1);
+if (fn_8019F2E8((void*)(lbl_8056FFBC+0x64),0x1b60,0)) ((V4*)((u8*)effect+0x14))->v03(0x13ec,1);
+if (fn_8019F2E8((void*)(lbl_8056FFBC+0x64),0x1b61,0)) ((V4*)((u8*)effect+0x14))->v03(0x1518,1);
+if (fn_8019F2E8((void*)(lbl_8056FFBC+0x64),0x1b62,0)) ((V4*)((u8*)effect+0x14))->v03(0x14b4,1);
+if (fn_8019F2E8((void*)(lbl_8056FFBC+0x64),0x1b63,0)) ((V4*)((u8*)effect+0x14))->v03(0x15e0,1);
+if (fn_8019F2E8((void*)(lbl_8056FFBC+0x64),0x1b64,0)) ((V4*)((u8*)effect+0x14))->v03(0x157c,1);
+#pragma cplusplus reset
+fn_801A1818(0x4f,0,1,-1,lbl_80572780);
+}
+}
+
 void fn_8010D5E4(s32 arg0) {
     extern s32 lbl_8056FFBC;
 
