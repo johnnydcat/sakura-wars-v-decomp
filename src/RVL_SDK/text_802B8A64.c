@@ -2878,12 +2878,12 @@ void *fn_802D1110(void *arg0) {
  level=OSDisableInterrupts();
  p=base+0x124;
  for(i=0;i<10;i++,p+=0x60) {
- if(fn_8021864C(p,arg0,6)==0) {result=&base[i*0x60+0xE4];break;}
+ if(fn_8021864C(p,arg0,6)==0) {result=base+i*0x60+0xE4;break;}
  }
  if(!result) {
  p=base+0x4E4;
  for(i=0;i<6;i++,p+=0x60) {
- if(fn_8021864C(p,arg0,6)==0) {result=&base[i*0x60+0x4A4];break;}
+ if(fn_8021864C(p,arg0,6)==0) {result=base+i*0x60+0x4A4;break;}
  }
  }
  OSRestoreInterrupts(level);
@@ -3628,7 +3628,7 @@ void fn_802D6FF0(void) {
     }
 }
 #pragma global_optimizer reset
-void fn_802D70A0(void) {
+void fn_802D70A0(s32 arg0) {
 
 }
 
