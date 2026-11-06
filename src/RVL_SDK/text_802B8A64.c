@@ -213,6 +213,47 @@ typedef struct DevLru10 { u8 pad[0x64]; DevLruNode *newest; DevLruNode *oldest; 
 typedef struct DevLru { u8 pad[0x14]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[6]; } DevLru;
 typedef struct DevLruTen { u8 pad[0x64]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[10]; } DevLruTen;
 extern void *lbl_804A6CD0[];
+extern u8 lbl_8057037E;
+#pragma dont_inline off
+static inline s8 WpadCount0AB0(u8 *q) {
+s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+s32 level=OSDisableInterrupts();s8 n=q[1]-q[0];if(n<0)n+=M2C_FIELD(q,s32*,8);OSRestoreInterrupts(level);return n;
+}
+static inline s32 WpadPeek0AB0(u8 *q,WudCommand7200 *out) {
+s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);M2C_UNK memcpy(void*,void*,s32);
+s32 level;if(WpadCount0AB0(q)==0)return 0;level=OSDisableInterrupts();memcpy(out,M2C_FIELD(q,u8**,4)+(s8)q[0]*0x30,0x30);OSRestoreInterrupts(level);return 1;
+}
+static inline void WpadPop0AB0(u8 *q) {
+s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);M2C_UNK memset(void*,s32,s32);
+s32 level=OSDisableInterrupts();s32 pos,end;
+if(WpadCount0AB0(q)==0){OSRestoreInterrupts(level);return;}
+memset(M2C_FIELD(q,u8**,4)+(s8)q[0]*0x30,0,0x30);
+pos=(s8)q[0];end=M2C_FIELD(q,s32*,8)-1;
+q[0]=(pos+1)&~(~((pos-end)|(end-pos))>>31);
+OSRestoreInterrupts(level);
+}
+static inline void WpadSend0AB0(s32 chan,WudCommand7200 cmd) {
+void fn_802BFC60(s32,void*);fn_802BFC60(chan,&cmd);
+}
+static inline s32 WpadDispatch0AB0(s32 chan,WudCommand7200 cmd) {
+s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+u64 __OSGetSystemTime(void);s32 fn_802D2AD0(u32);void fn_802E0748(void*);
+M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
+u8 address[6];u8 *p=lbl_804A6CD0[chan];s32 status; s32 level=OSDisableInterrupts();
+if(p[0x8C0])status=-2;
+else{u8 *q=lbl_804A6CD0[chan];s32 inner=OSDisableInterrupts();status=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(inner);}
+OSRestoreInterrupts(level);
+if(status==0)WpadSend0AB0(chan,cmd);
+if(status==-2){
+if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(p,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
+u8 *q;s32 h;u8 id;void *src;
+M2C_FIELD(p,u64*,0x908)=__OSGetSystemTime();
+q=lbl_804A6CD0[chan];level=OSDisableInterrupts();h=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
+if(h!=-1){q=lbl_804A6CD0[chan];level=OSDisableInterrupts();id=q[0x8C3];OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}
+}}
+return status;
+}
+#pragma dont_inline reset
 static inline s32 WudPeek26D0(u8 *p, WudCommand7200 *out) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);M2C_UNK memcpy(void*,void*,s32);
 s8 count;s32 level=OSDisableInterrupts();
@@ -3921,9 +3962,9 @@ s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
 u8 mask;
-s8 count0,count1,count2,count3;
-s32 countLast;
+s8 count0,countLast,count1,count2,count3;
 s32 levelLast;
+s32 endLast,posLast;
 s32 pos,end,diff,equal;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
@@ -3988,24 +4029,24 @@ memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
 cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
 copy4=cmd4;
 levelLast=OSDisableInterrupts();inner=OSDisableInterrupts();
-countLast=(s8)(p[0x161]-p[0x160]);if(countLast<0)countLast=(s8)(countLast+M2C_FIELD(p,s32*,0x168));
+countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy4,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
+posLast=(s8)p[0x161];endLast=M2C_FIELD(p,s32*,0x168)-1;
+p[0x161]=posLast==endLast?0:posLast+1;
 OSRestoreInterrupts(levelLast);}
 cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
 copy5=cmd5;
 levelLast=OSDisableInterrupts();inner=OSDisableInterrupts();
-countLast=(s8)(p[0x161]-p[0x160]);if(countLast<0)countLast=(s8)(countLast+M2C_FIELD(p,s32*,0x168));
+countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy5,0x30);
-pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=pos==end?0:pos+1;
+posLast=(s8)p[0x161];endLast=M2C_FIELD(p,s32*,0x168)-1;
+p[0x161]=posLast==endLast?0:posLast+1;
 OSRestoreInterrupts(levelLast);}
 }
 #pragma global_optimizer reset
