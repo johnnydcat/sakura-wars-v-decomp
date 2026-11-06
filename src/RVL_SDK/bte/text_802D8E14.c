@@ -8400,7 +8400,7 @@ s32 fn_802EE324(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling off
 void fn_802EE3EC(s32 arg0) {
     extern u8 lbl_804DBB98[];
     void *fn_802FDAD4(void **, u32);
@@ -8415,16 +8415,15 @@ void fn_802EE3EC(s32 arg0) {
     } req;
     void *rec;
     u8 *info;
-    u16 flags;
+    u16 flags = 0;
     void *handle;
     u8 *n;
     u8 *m;
     u32 len;
 
+    req.len = 2;
     info = lbl_804DBB98 + 0x38C;
     handle = M2C_FIELD(lbl_804DBB98, void **, 0x388);
-    flags = 0;
-    req.len = 2;
     req.uuid16 = 0x1124;
     lbl_804DBB98[0x380] = 0;
     if (arg0 != 0) {
