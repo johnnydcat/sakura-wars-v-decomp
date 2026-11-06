@@ -70,6 +70,7 @@ struct Vec2f8032 {
     f32 x;
     f32 y;
 
+    Vec2f8032(f32 a, f32 b) : x(a), y(b) {}
     Vec2f8032(const Vec2f8032 &o) {
         x = o.x;
         y = o.y;
