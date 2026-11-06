@@ -365,10 +365,10 @@ static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback
     cmd.callback = callback;
     WudPush802C(p, cmd);
 }
-static inline void WudSpeakerOnCmd802C(u8 *p, u8 data) {
+static inline void WudSpeakerOnCmd802C(u8 *p, u8 enabled) {
     WudCommand7200 cmd;
-    cmd.data[0] = data;
-    cmd.length = p[0x994];
+    cmd.data[0] = 4;
+    cmd.length = enabled;
     cmd.command = 0x13;
     cmd.callback = 0;
     WudPush802C(p, cmd);
