@@ -2871,12 +2871,15 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
     FontObj80336 *font;
     s32 h;
     s32 res;
+    const f32 *zero=lbl_803D8520;
     f32 x;
     f32 t;
     f32 y;
+ f32 width;
     u16 c;
     s32 flag;
 
+    h=0;
     ctx.a = 0;
     ctx.b = 0;
     ctx.c = 0;
@@ -2885,15 +2888,14 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
     {
         CharReadFn fn = ((FontObj80336 *)fn_8032FA00(arg0))->read;
         flag = 0;
-        x = lbl_803D8520[0];
+        x = *zero;
         it.pos = 0;
         it.read = fn;
     }
     rect[0] = x;
     rect[2] = x;
     font = (FontObj80336 *)fn_8032FA00(arg0);
-    h = 0;
-      if(font != NULL) h=font->lineHeight();
+    if(font != NULL) h=font->lineHeight();
     t = (f32)h * fn_80330690(arg0);
     y = M2C_FIELD(arg0, f32 *, 0x50) + t;
     rect[1] = lbl_803D8520[0] > y ? y : lbl_803D8520[0];
@@ -2923,12 +2925,12 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
             if (res == 4) {
                 return maxLen;
             } else if (res == 1) {
-                flag = 0;
+                flag = 0; goto next;
             } else if (res == 2) {
-                flag = 1;
-            } else if (res == 3) {
-                goto end;
-            }
+                flag = 1; goto next;
+            } else if (res != 3) {
+                goto next;
+            } else { goto end; }
         } else {
             if (flag) {
                 x += M2C_FIELD(arg0, f32 *, 0x4C);
@@ -2938,12 +2940,13 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
                 x += fn_803308D0(arg0);
             } else {
                 t = fn_80330680(arg0);
-                y = t * (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c);
-                x += y;
+                width=(f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c);
+ x += width*t;
             }
             rect[0] = rect[0] > x ? x : rect[0];
             rect[2] = rect[2] < x ? x : rect[2];
         }
+next:
         c = (it.*it.read)();
     }
 end:
@@ -3146,6 +3149,96 @@ s32 fn_803353B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
 }
 
+#pragma opt_propagation off
+#pragma scheduling off
+void fn_80336020(Obj80333770 *arg0,f32 *out,s32 text,s32 count){
+void fn_80336F20(void*,f32*,s32,s32);
+Obj80333770 obj;
+Obj80333770 *copy;
+s32 v5C;
+s32 v58;
+s32 v54;
+f32 v50;
+f32 v4C;
+s32 v48;
+f32 v44;
+u8 v43;
+u8 v42;
+u16 v40;
+s32 h15;
+s32 h14;
+s32 h13;
+s32 h12;
+s32 h11;
+s32 h10;
+s32 h9;
+s32 h8;
+s32 h7;
+s32 h6;
+s32 h5;
+s32 h4;
+s32 h3;
+s32 h2;
+s32 h1;
+s32 h0;
+h0=arg0->head[0];
+h1=arg0->head[1];
+h2=arg0->head[2];
+h3=arg0->head[3];
+h4=arg0->head[4];
+h5=arg0->head[5];
+h6=arg0->head[6];
+h7=arg0->head[7];
+h8=arg0->head[8];
+h9=arg0->head[9];
+h10=arg0->head[10];
+h11=arg0->head[11];
+h12=arg0->head[12];
+h13=arg0->head[13];
+h14=arg0->head[14];
+h15=arg0->head[15];
+v40=arg0->unk40;
+v42=arg0->unk42;
+v43=arg0->unk43;
+v44=arg0->unk44;
+v48=arg0->unk48;
+v4C=arg0->unk4C;
+v50=arg0->unk50;
+v54=arg0->unk54;
+v58=arg0->unk58;
+v5C=arg0->unk5C;
+copy=&obj;
+obj.head[0]=h0;
+obj.head[1]=h1;
+obj.head[2]=h2;
+obj.head[3]=h3;
+obj.head[4]=h4;
+obj.head[5]=h5;
+obj.head[6]=h6;
+obj.head[7]=h7;
+obj.head[8]=h8;
+obj.head[9]=h9;
+obj.head[10]=h10;
+obj.head[11]=h11;
+obj.head[12]=h12;
+obj.head[13]=h13;
+obj.head[14]=h14;
+obj.head[15]=h15;
+obj.unk40=v40;
+obj.unk42=v42;
+obj.unk43=v43;
+obj.unk44=v44;
+obj.unk48=v48;
+obj.unk4C=v4C;
+obj.unk50=v50;
+obj.unk54=v54;
+obj.unk58=v58;
+obj.unk5C=v5C;
+fn_80336F20(copy,out,text,count);
+fn_8032F9B0(&obj,0);
+}
+#pragma scheduling reset
+#pragma opt_propagation reset
 f32 fn_80336260(void *arg0, char *fmt, ...) {
     f32 fn_80337040();
     M2C_UNK fn_80220694();
@@ -3432,8 +3525,7 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
     y = M2C_FIELD(arg0, f32 *, 0x50) + t;
     rect[3] = lbl_803D8520[0] < y ? y : lbl_803D8520[0];
     it.pos = str;
-    c = (it.*it.read)();
-    while ((it.pos - str) / 2 <= maxLen) {
+    for (c = (it.*it.read)(); (it.pos - str) / 2 <= maxLen; c = (it.*it.read)()) {
         if ((s32)c < 0x20) {
             r[0] = x;
             r[1] = lbl_803D8520[0];
@@ -3451,29 +3543,29 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
             x = fn_80330A70(arg0);
             if (res == 4) {
                 return maxLen;
-            } else if (res == 1) {
+            }
+            if (res == 1) {
                 flag = 0;
             } else if (res == 2) {
                 flag = 1;
             } else if (res == 3) {
                 break;
             }
-        } else {
-            if (flag) {
-                x += M2C_FIELD(arg0, f32 *, 0x4C);
-            }
-            flag = 1;
-            if (fn_803308C0(arg0)) {
-                x += fn_803308D0(arg0);
-            } else {
-                t = fn_80330680(arg0);
-                y = t * (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c);
-                x += y;
-            }
-            rect[0] = rect[0] > x ? x : rect[0];
-            rect[2] = rect[2] < x ? x : rect[2];
+            continue;
         }
-        c = (it.*it.read)();
+        if (flag) {
+            x += M2C_FIELD(arg0, f32 *, 0x4C);
+        }
+        flag = 1;
+        if (fn_803308C0(arg0)) {
+            x += fn_803308D0(arg0);
+        } else {
+            t = fn_80330680(arg0);
+            h = ((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c);
+            x += (y = (f32)h * t);
+        }
+        rect[0] = rect[0] > x ? x : rect[0];
+        rect[2] = rect[2] < x ? x : rect[2];
     }
     return (it.pos - str) / 2;
 }
