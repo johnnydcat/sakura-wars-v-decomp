@@ -6089,6 +6089,7 @@ void fn_803941C8(void) {
     }
 }
 
+#pragma opt_common_subs off
 #pragma global_optimizer off
 #pragma dont_inline on
 void fn_803942C4(s32 arg0, s32 arg1, u32 arg2) {
@@ -6277,6 +6278,7 @@ t20=*(const TexSetupTriple*)(lbl_803DB500+0x48);context.settings=t20;} else {
 }
 #pragma dont_inline reset
 #pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 M2C_UNK fn_80394B80(s32 arg0) {
 void *fn_8039C840(void);
@@ -10552,7 +10554,7 @@ s32 fn_8039E0FC(s32 arg0) {
 }
 
 u64 fn_8039E10C(u64 arg0) {
-    extern s32 lbl_80570BD0;
+    extern u64 lbl_80570BD0;
     u64 old = *(u64 *) &lbl_80570BD0;
 
     *(u64 *) &lbl_80570BD0 = arg0;
@@ -10561,7 +10563,7 @@ u64 fn_8039E10C(u64 arg0) {
 
 f32 fn_8039E128(f32 farg0) {
     extern const f32 lbl_80575B70;
-    extern s32 lbl_80570BD0;
+    extern u64 lbl_80570BD0;
     s64 value;
 
     *(s64 *)&lbl_80570BD0 = *(s64 *)&lbl_80570BD0 * 0x5851F42D4C957F2DLL + 1;
