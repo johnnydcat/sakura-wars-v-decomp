@@ -18625,7 +18625,7 @@ M2C_UNK fn_801C19FC(s32 arg0) {
     return v;
 }
 
-#pragma cplusplus off
+#pragma cplusplus reset
 s32 fn_801C1A10(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
