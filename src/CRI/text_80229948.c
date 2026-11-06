@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s32 lbl_80453658[];
+extern s32 lbl_80453670[];
 #pragma push
 #pragma sdata_threshold 0
 extern void *lbl_80471D90[2];
@@ -6827,8 +6829,9 @@ s32 fn_8023C4C4(void *,u8 *);
 s32 fn_8023C594(void *);
 s32 fn_8023B5D0(void *);
 s32 first[2], rest[2];
+s32 wanted, stride;
 void *decoder;
-s32 wanted, stride, status, decoded, used, total, bytes;
+s32 status, decoded, used, total, bytes;
 void ***stream;
 decoder=M2C_FIELD(arg0,void **,0);
 wanted=((s32 (*)(void *))fn_8023C58C)(decoder);
@@ -9212,6 +9215,7 @@ s32 fn_80241118(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
+#pragma global_optimizer off
 s32 fn_80241178(void *arg0,s32 arg1,void *arg2) {
 extern s32 lbl_8045AB98[];
 extern u8 lbl_803CD9D4[];
@@ -9238,7 +9242,7 @@ cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4+0x136;
 if(cb) cb(base[1],msg,arg0);return 0;
 }
 if(!arg1) {M2C_FIELD(arg0,u8*,1)=1;return 0;}
-if(M2C_FIELD(arg0,u8*,1)==2) return 0;
+if((s32)M2C_FIELD(arg0,u8*,1)==2) return 0;
 fn_80244D08();
 M2C_FIELD(arg0,s32*,0x14)=0;
 count=M2C_FIELD(arg0,s32*,0xC)-M2C_FIELD(arg0,s32*,0x10);
@@ -9276,8 +9280,6 @@ M2C_FIELD(arg0,s32*,0x14)=bytes;
 fn_80244D70();
 return M2C_FIELD(arg0,s32*,0x18);
 }
-
-#pragma global_optimizer on
 void fn_80241410(void *arg0) {
 #pragma global_optimizer on
     extern s32 lbl_8045AB98[];
