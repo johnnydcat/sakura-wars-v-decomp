@@ -21,16 +21,6 @@ typedef union {
     struct { s32 hi; s32 lo; } i;
 } Word;
 typedef struct { s32 hi; s32 lo; } Pair;
-#pragma cplusplus on
-struct ScriptWordCopy {
-    s32 hi, lo;
-    ScriptWordCopy operator=(const ScriptWordCopy &src) { hi=src.hi; lo=src.lo; return *this; }
-};
-#pragma cplusplus reset
-static inline u64 AssignScriptWord(Word *dst, Word src) {
-    *dst = src;
-    return src.v;
-}
 static inline Word *SetWordValue(Word *dst, Word src) {
     *dst = src;
     return dst;
