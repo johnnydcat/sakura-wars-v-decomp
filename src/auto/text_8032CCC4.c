@@ -503,11 +503,9 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     qa[i2] = qc[i2] = startX;
     qa[i1] = qb[i1] = startY;
     x = startX + fx;
-    qb[i2] = x;
-    qd[i2] = x;
+    qd[i2] = qb[i2] = x;
     x = startY + fy;
-    qc[i1] = x;
-    qd[i1] = x;
+    qd[i1] = qc[i1] = x;
 }
 
 #pragma global_optimizer reset
