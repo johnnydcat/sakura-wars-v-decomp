@@ -3668,7 +3668,7 @@ fn_802F3974(arg0,0,p);
 void fn_802F62D8(void *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802F5644(u16,s32,s32,s32);
  void fn_802F3974(void*,s32,void*);
- M2C_UNK fn_802D60E0(void*);
+ M2C_UNK fn_802D60E0();
  u8 *p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),4,7,arg1);
  if(!p) {
  if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB44);
