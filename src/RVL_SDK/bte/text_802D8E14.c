@@ -536,6 +536,11 @@ void fn_802DFF84(void *arg0) {
  }
 }
 
+void *fn_802E2214(void) {
+extern u8 lbl_804D8ED8[];
+return lbl_804D8ED8+0x640;
+}
+
 void fn_802E2BA8(void) {
 
 }
