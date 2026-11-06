@@ -13577,8 +13577,8 @@ fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 4
-#pragma scheduling 7400
-void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
+#pragma scheduling 750
+void fn_802FAF50(void *arg0,u32 arg1,u8 *arg2) {
     void *fn_802F88B0(s32,u32);
     void fn_802F7BF8(void *,u8,void *);
     M2C_UNK fn_802FBED0(s32,s32,s32,s32);
@@ -13586,6 +13586,7 @@ void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
     u8 flags=arg2[9];
     u8 *p=fn_802F88B0((s32)arg0,arg2[0]);
     u8 data[5];
+    u32 send;
     if(p) {
         data[0]=0;
         if(flags&4) data[0]|=1;
@@ -13596,7 +13597,8 @@ void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
         data[1]=arg2[10]?arg2[11]:0;
         data[2]=0;
         data[3]=1;
-        if(arg1) {
+        send=arg1!=0U;
+        if(send) {
             fn_802FBED0((s32)arg0,arg2[0],0,(s32)data);
             if((*(u8 **)(p+0x6C))[0x72]!=2) {
                 u8 value=data[4];
@@ -15043,7 +15045,13 @@ void fn_802FED40(s32 arg0,s32 arg1,u32 arg2,u16 *arg3) {
 #pragma opt_common_subs off
 u8 fn_802FEE18(s32 arg0,u16 count,u16 *values) {
  u8 buffer[160];
- u8 *p=BteWriteUuidList(buffer,count,values);
+ u8 *p=buffer;
+ u16 i;
+ for(i=0;i<count;i++,values++) {
+ *p++=0x19;
+ *p++=*values>>8;
+ *p++=*values;
+ }
  return fn_802FE9A8(arg0,1,6,p-buffer,buffer);
 }
 #pragma pop
