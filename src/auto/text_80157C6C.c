@@ -259,16 +259,17 @@ static inline f32 GetFrameDelta8015(void) {
 }
 
 
-static inline f32 GetFrameStep8015(f32 period) {
+static inline f32 GetFrameStep8015(f32 *period) {
     extern const f32 lbl_805730D0;
-    return lbl_805730D0 / period * GetFrameDelta8015();
+    f32 dt = GetFrameDelta8015();
+    return lbl_805730D0 / *period * dt;
 }
 
 static inline void UpdateScroll8015(f32 *pos, f32 *out, f32 *period, f32 *base) {
     extern const f32 lbl_805730C8, lbl_805730CC, lbl_805730D0;
     f32 p;
     if (lbl_805730C8 != *period) {
-        *pos += GetFrameStep8015(*period);
+        *pos += GetFrameStep8015(period);
         if (*pos < lbl_805730D0) {
             *pos += lbl_805730CC;
         }
@@ -2024,9 +2025,7 @@ void *fn_8015C634(void *arg0) {
 #pragma dont_inline off
 void fn_8015C6F0(void *arg0) {
     s32 fn_8014B3B8(void *);
-    extern const f32 lbl_805730C8, lbl_805730CC, lbl_805730D0;
     Tween8015 *tw;
-    f32 v;
 
     tw = (Tween8015 *) ((u8 *) arg0 + 0x20);
     if (fn_8014B3B8(tw)) {
@@ -2062,22 +2061,8 @@ void fn_8015C6F0(void *arg0) {
         }
     }
     if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
-        if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x94)) {
-            M2C_FIELD(arg0, f32 *, 0x84) += GetFrameStep8015(M2C_FIELD(arg0, f32 *, 0x94));
-            if (M2C_FIELD(arg0, f32 *, 0x84) < lbl_805730D0) {
-                M2C_FIELD(arg0, f32 *, 0x84) += lbl_805730CC;
-            }
-            v = M2C_FIELD(arg0, f32 *, 0x84);
-            M2C_FIELD(arg0, f32 *, 0x88) = M2C_FIELD(arg0, f32 *, 0x1C) + v;
-        }
-        if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x98)) {
-            M2C_FIELD(arg0, f32 *, 0x8C) += GetFrameStep8015(M2C_FIELD(arg0, f32 *, 0x98));
-            if (M2C_FIELD(arg0, f32 *, 0x8C) < lbl_805730D0) {
-                M2C_FIELD(arg0, f32 *, 0x8C) += lbl_805730CC;
-            }
-            v = M2C_FIELD(arg0, f32 *, 0x8C);
-            M2C_FIELD(arg0, f32 *, 0x90) = M2C_FIELD(arg0, f32 *, 0x1C) + v;
-        }
+        UpdateScroll8015((f32 *) ((u8 *) arg0 + 0x84), (f32 *) ((u8 *) arg0 + 0x88), (f32 *) ((u8 *) arg0 + 0x94), (f32 *) ((u8 *) arg0 + 0x1C));
+        UpdateScroll8015((f32 *) ((u8 *) arg0 + 0x8C), (f32 *) ((u8 *) arg0 + 0x90), (f32 *) ((u8 *) arg0 + 0x98), (f32 *) ((u8 *) arg0 + 0x1C));
     }
 }
 #pragma pop
