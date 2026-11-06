@@ -14215,6 +14215,62 @@ void *fn_80382E3C(void *arg0, s32 arg1, void *arg2) {
 }
 
 #pragma cplusplus off
+s32 fn_80383484(void*,CollVec4*,CollVec4*,f32*);
+M2C_UNK fn_80385214(void*,M2C_UNK,s32,s32);
+#pragma cplusplus off
+s32 fn_80382F54(void *arg0, CollVec4 *arg1) {
+M2C_UNK fn_803A1240(void*,s32,s32);
+M2C_UNK fn_803A1018(s32,void*,void*);
+M2C_UNK fn_803A1100(f32*,f32*);
+M2C_UNK fn_803A11D0(f32*,void*,void*);
+f32 fn_803A10FC(f32*,f32*);
+f32 fn_8039DF20(f32);
+s32 fn_80384784(void*,CollVec4*,CollVec4*,CollVec4*,CollVec4*,f32);
+extern const f32 lbl_80575858,lbl_8057585C,lbl_80575860;
+CollVec4 normal,edge1,edge2,center,mid,delta,radial,diff;
+f32 lengths[3];
+CollVec4 t1,t2,t3,t4,t5,t6,t7,t8,t9,t10;
+CollVec4 raw1,raw2,raw3,raw4,raw5,raw6,raw7,raw8,raw9,raw10;
+CollVec4 *p;
+f32 *out;
+CollVec4 *a,*b,*radius;
+s32 i;
+f32 r1,r2,scale;
+a=M2C_FIELD(arg0,CollVec4**,0x78);b=a+1;radius=a+2;
+fn_803A1240(&raw1,(s32)(arg1+1),(s32)arg1);t1=raw1;edge1.x=t1.x;edge1.y=t1.y;edge1.z=t1.z;edge1.w=t1.w;
+fn_803A1240(&raw2,(s32)(arg1+2),(s32)arg1);t2=raw2;edge2.x=t2.x;edge2.y=t2.y;edge2.z=t2.z;edge2.w=t2.w;
+fn_803A1018((s32)&normal,&edge1,&edge2);normal.w=lbl_80575858;fn_803A1100(&normal.x,&normal.x);
+M2C_FIELD(arg0,f32*,24)=normal.x;M2C_FIELD(arg0,f32*,28)=normal.y;M2C_FIELD(arg0,f32*,32)=normal.z;M2C_FIELD(arg0,f32*,36)=normal.w;
+fn_803A11D0(&raw3.x,a,b);t4=raw3;
+scale=lbl_8057585C;
+raw4.x=t4.x*scale;raw4.y=t4.y*scale;raw4.z=t4.z*scale;raw4.w=t4.w;
+t3=raw4;mid.x=t3.x;mid.y=t3.y;mid.z=t3.z;mid.w=t3.w;
+fn_803A1240(&raw5,(s32)a,(s32)&mid);t5=raw5;radial.x=t5.x;radial.y=t5.y;radial.z=t5.z;radial.w=t5.w;
+r1=radius->x+fn_8039DF20(fn_803A10FC(&radial.x,&radial.x));
+fn_803A11D0(&raw6.x,arg1,arg1+1);t8=raw6;
+fn_803A11D0(&raw7.x,&t8,arg1+2);t7=raw7;
+scale=lbl_80575860;
+raw8.x=t7.x*scale;raw8.y=t7.y*scale;raw8.z=t7.z*scale;raw8.w=t7.w;
+t6=raw8;center.x=t6.x;center.y=t6.y;center.z=t6.z;center.w=t6.w;
+p=arg1;out=lengths;i=0;
+do {
+fn_803A1240(&raw9,(s32)p,(s32)&center);t9=raw9;diff.x=t9.x;diff.y=t9.y;diff.z=t9.z;diff.w=t9.w;
+*out=fn_803A10FC(&diff.x,&diff.x);
+++i;++p;++out;
+}while(i<3);
+r2=fn_8039DF20(lengths[0]>lengths[1]?lengths[0]:(lengths[1]>lengths[2]?lengths[1]:lengths[2]));
+fn_803A1240(&raw10,(s32)&mid,(s32)&center);t10=raw10;delta.x=t10.x;delta.y=t10.y;delta.z=t10.z;delta.w=t10.w;
+if(fn_8039DF20(fn_803A10FC(&delta.x,&delta.x))>r1+r2)return 0;
+if(fn_80385214(arg0,(s32)arg1,(s32)a,(s32)b))return 1;
+if(fn_80383484(arg0,arg1,a,&radius->x))return 1;
+if(fn_80383484(arg0,arg1,b,&radius->x))return 1;
+if(fn_80384784(arg0,arg1,arg1+1,a,b,radius->x))return 1;
+if(fn_80384784(arg0,arg1+1,arg1+2,a,b,radius->x))return 1;
+return fn_80384784(arg0,arg1+2,arg1,a,b,radius->x)!=0;
+}
+#pragma cplusplus reset
+
+#pragma cplusplus off
 s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  M2C_UNK fn_803A1240(void*,s32,s32);
  M2C_UNK fn_803A1018(s32,void*,void*);
