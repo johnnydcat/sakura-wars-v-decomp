@@ -39,6 +39,8 @@ static inline void VCall14_800B14F4(void *p) { ((VObj10_800B14F4 *)p)->v14(); }
 #pragma pop
 #pragma cplusplus reset
 static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(src,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(src,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
+static inline u32 TaskFlagsCDD40(void *p) { return M2C_FIELD(p,u32*,4); }
+static inline void TaskSetFlagCDD40(void *p) { M2C_FIELD(p,u32*,4)|=0x10000000; }
 M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800C91EC(void*);void fn_800C9264(void*,s32*,s32*);void fn_800C9520(void*);void fn_800C95B0(void*);void fn_800C93A0(void*);void fn_800C9640(void*);void fn_800C9A94(void*);void fn_800C9B68(void*);void fn_800C9C98(void*);
 s32 fn_800D8434(void*,s32);
@@ -10382,14 +10384,14 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
 }
 
 void fn_800B7980(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    f32 dy;
-    f32 dx;
     f32 y4, x4, y3, x3, y2, x2, y1, x1;
     f32 d;
+    f32 dx;
+    f32 dy;
 
     if (M2C_FIELD(arg0, s32 *, 0x1C) < M2C_FIELD(arg0, s32 *, 0x18)) {
-        dy = M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
         dx = M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
+        dy = M2C_FIELD(arg3, f32 *, 4) - M2C_FIELD(arg1, f32 *, 4);
         M2C_FIELD((u8 *) M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(arg0, s32 *, 0x1C) * 0x4C, s32 *, 0) = 0;
         d = fn_8039DF20(dx * dx + dy * dy);
         x1 = M2C_FIELD(arg1, f32 *, 0);
@@ -19154,12 +19156,14 @@ void fn_800CA368(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 fn_8000C308(void);
 #pragma cplusplus on
+#pragma opt_common_subs off
 #pragma opt_propagation off
 extern "C" void fn_800CA540(void *arg0) {
 #pragma dont_inline on
 s32 fn_8000C308(void);
 extern s32 lbl_803ECB90[3];
-Vec12 *src;
+s32 *src;
+s32 first, second;
 u8 *table=(u8 *)lbl_803ECB90;
 switch(M2C_FIELD(arg0,s32 *,0x4C)) {
 case 0:
@@ -19169,27 +19173,44 @@ break;
 case 1:
 switch(fn_800C9FA4(M2C_FIELD(arg0,void **,0x5C))) {
 case 1:
-src=(Vec12 *)(table+0x30);
-M2C_FIELD(arg0,Vec12 *,0x34)=*src;
+src=(s32 *)(table+0x30);
+first=src[0];
+second=src[1];
+M2C_FIELD(arg0,s32 *,0x38)=second;
+M2C_FIELD(arg0,s32 *,0x34)=first;
+M2C_FIELD(arg0,s32 *,0x3C)=src[2];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 3:
-src=(Vec12 *)(table+0x3C);
-M2C_FIELD(arg0,Vec12 *,0x34)=*src;
+src=(s32 *)(table+0x3C);
+first=src[0];
+second=src[1];
+M2C_FIELD(arg0,s32 *,0x38)=second;
+M2C_FIELD(arg0,s32 *,0x34)=first;
+M2C_FIELD(arg0,s32 *,0x3C)=src[2];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 2:
-src=(Vec12 *)(table+0x48);
-M2C_FIELD(arg0,Vec12 *,0x34)=*src;
+src=(s32 *)(table+0x48);
+first=src[0];
+second=src[1];
+M2C_FIELD(arg0,s32 *,0x38)=second;
+M2C_FIELD(arg0,s32 *,0x34)=first;
+M2C_FIELD(arg0,s32 *,0x3C)=src[2];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 default:
 if(fn_8000C308()) {
-src=(Vec12 *)(table+0x54);
-M2C_FIELD(arg0,Vec12 *,0x34)=*src;
+src=(s32 *)(table+0x54);
+first=src[0];
+second=src[1];
+M2C_FIELD(arg0,s32 *,0x38)=second;
+M2C_FIELD(arg0,s32 *,0x34)=first;
+M2C_FIELD(arg0,s32 *,0x3C)=src[2];
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 } break;
 }
 }
 #pragma opt_propagation reset
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 extern "C" s32 fn_800D6724(void);
 extern "C" void fn_800C9F20(void *, s32, s32);
