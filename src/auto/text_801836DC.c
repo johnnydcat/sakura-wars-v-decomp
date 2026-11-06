@@ -7284,7 +7284,6 @@ extern "C" void *fn_80192BB8(void *arg0) {
 extern u8 lbl_80405854[];
 extern s32 lbl_8056FF48;
 extern f32 lbl_80573420;
-f32 value;
 void *obj;
 ActorVt *child;
 fn_801BE204(arg0);
@@ -7292,12 +7291,11 @@ M2C_FIELD(arg0,u8**,0x10)=lbl_80405854;
 M2C_FIELD(arg0,u8**,0x34)=lbl_80405854+0x38;
 M2C_FIELD(arg0,s32*,0)=0x59525344;
 M2C_FIELD(arg0,s32*,4)|=0x80000000;
-value=lbl_80573420;
 lbl_8056FF48=(s32)arg0;
 M2C_FIELD(arg0,s32*,0x60)=0;
 M2C_FIELD(arg0,s32*,0x64)=0;
 M2C_FIELD(arg0,s32*,0x68)=0;
-M2C_FIELD(arg0,f32*,0x70)=value;
+M2C_FIELD(arg0,f32*,0x70)=0.0f;
 M2C_FIELD(arg0,s32*,0x6C)=0;
 fn_801B1148(M2C_FIELD(arg0,s32*,0x4C),2,0,-1);
 Actor_fn_801B3A84(M2C_FIELD(arg0,void**,0x4C),0x283C);
@@ -13454,8 +13452,8 @@ extern "C" const char lbl_803C2BB0[];
 extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     u8 *p;
     s32 i;
+    u32 flags;
     Vt10Obj *obj;
-
     fn_8000ECA8(lbl_803C2BB0 + 0x39, M2C_FIELD(arg0, s32 *, 0x4C));
     obj = M2C_FIELD(arg0, Vt10Obj **, 0x50);
     if (obj != NULL) {
@@ -13473,9 +13471,11 @@ extern "C" M2C_UNK fn_801A0730(s32 arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x11C) = -1;
     memset((u8 *) arg0 + 0x114, 0, 8);
-    M2C_FIELD(arg0, s32 *, 4) &= ~0x80000000;
+    flags = M2C_FIELD(arg0, u32 *, 4);
+    M2C_FIELD(arg0, u32 *, 4) = flags & ~0x80000000;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 4) &= ~0x20000000;
+    return flags;
 }
 #pragma cplusplus reset
 void fn_801A0810(void *arg0) {
