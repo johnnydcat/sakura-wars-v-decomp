@@ -4,6 +4,10 @@
 typedef struct Vec3_801DF368 { s32 x,y,z; } Vec3_801DF368;
 extern u8 lbl_804083F0[];
 extern Vec3_801DF368 lbl_803C9750;
+static inline void InitVectors_801DF368(u8 *dst, Vec3_801DF368 a, Vec3_801DF368 b, Vec3_801DF368 c, Vec3_801DF368 d) {
+*(Vec3_801DF368*)(dst+8)=a; *(Vec3_801DF368*)(dst+28)=b;
+*(Vec3_801DF368*)(dst+48)=c; *(Vec3_801DF368*)(dst+68)=d;
+}
 static inline void CopyVec3_801DF368(Vec3_801DF368 *dst,const Vec3_801DF368 *src) {
 s32 x=src->x,y=src->y,z=src->z;
 dst->y=y;dst->x=x;dst->z=z;
