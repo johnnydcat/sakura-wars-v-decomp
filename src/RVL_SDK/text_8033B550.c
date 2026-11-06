@@ -7993,7 +7993,15 @@ void OSDumpContext(void *input) {
  OSReport(*messages+0x174);
  for(frame=M2C_FIELD(arg0,void **,4),i=0;frame && frame!=(void *)-1 && i++<16;frame=*(void **)frame) OSReport(*messages+0x19C,frame,*(u32 *)frame,M2C_FIELD(frame,u32 *,4));
 }
-#pragma global_optimizer reset
+
+#pragma dont_inline on
+void __OSContextInit(void) {
+    void DBPrintf(const char *, ...);
+    __OSSetExceptionHandler(7, (void *)OSSwitchFPUContext);
+    *(s32 *)0x800000D8 = 0;
+    DBPrintf(lbl_804282C8);
+}
+#pragma dont_inline reset
 void OSReport(const char *fmt, ...) {
     M2C_UNK vprintf();
     va_list ap;
