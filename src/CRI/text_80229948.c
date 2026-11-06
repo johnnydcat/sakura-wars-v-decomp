@@ -5,6 +5,7 @@ extern const s16 lbl_803CBCC0[];
 extern s32 lbl_80570128;
 #pragma push
 #pragma dont_inline off
+#pragma always_inline on
 static inline s16 CriAdpcmRun2D8C0(const u8 *src,s32 n,s16 v) {
 s32 i;
 for(i=0;i<n;i++) {
@@ -29623,7 +29624,7 @@ s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel;
 s64 time;
 void (*callback)(s32,s32,s32);
 s32 cbarg;
-s32 *base,*last,*latest;
+CriTimeRecord76504 *base,*last,*latest;
 state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
 M2C_FIELD(self,s32*,0x3908)=0;
 fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
@@ -29678,11 +29679,11 @@ enabled=fn_8027E748((s32)self,0x34);
 if(!enabled){
 if(time<0&&M2C_FIELD(packet,s32*,0x30)!=0&&M2C_FIELD(packet,s8*,0x57)==0){
 if(changed){
-last=(s32*)((u8*)self+0xe00);
-if(!last[0])test=0;
+last=(CriTimeRecord76504*)((u8*)self+0xe00);
+if(!last->v[0])test=0;
 else{
 a=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);fn_8027F824((s32*)&a,&t0,&rate);
-fn_8027F824(last+1,&t1,&rate);
+fn_8027F824(last->v+1,&t1,&rate);
 limit=rate*fn_8027E748((s32)self,0x35);
 if(t0<=t1)test=1;else test=t1+limit<=t0;
 }
@@ -29694,17 +29695,17 @@ fn_8027E608((s32)self,0x34,1);enabled=1;
 }
 }
 if(enabled==1)fn_802775AC(self,packet,time,changed);
-base=(s32*)((u8*)self+0xdd4);
-if(!base[0]){
+base=(CriTimeRecord76504*)((u8*)self+0xdd4);
+if(!base->v[0]){
 b=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);((s32*)&b)[6]=0;
 fn_8027F824((s32*)&b,&n1,&n2);
-*(CriTimeBlock76504*)(base+1)=b;base[9]=n1;base[10]=n2;base[0]=1;
+*(CriTimeBlock76504*)(base->v+1)=b;base->v[9]=n1;base->v[10]=n2;base->v[0]=1;
 }
-last=(s32*)((u8*)self+0xe00);latest=(s32*)((u8*)self+0xe58);
+last=(CriTimeRecord76504*)((u8*)self+0xe00);latest=(CriTimeRecord76504*)((u8*)self+0xe58);
 c=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);
 fn_8027F824((s32*)&c,&n0,&n3);
-*(CriTimeBlock76504*)(latest+1)=c;latest[9]=n0-M2C_FIELD(self,s32*,0xdf8);latest[10]=n3;latest[0]=1;
-if(last[9]<=latest[9]){
+*(CriTimeBlock76504*)(latest->v+1)=c;latest->v[9]=n0-M2C_FIELD(self,s32*,0xdf8);latest->v[10]=n3;latest->v[0]=1;
+if(last->v[9]<=latest->v[9]){
 *(CriTimeRecord76504*)last=*(CriTimeRecord76504*)latest;
 }
 result=fn_802779F8(self,decoder,packet,(s32)input);
@@ -42036,6 +42037,17 @@ void *fn_80291C28(void) {
     extern u8 lbl_803D2D98[720];
 
     return &lbl_803D2D98;
+}
+
+void fn_80291C34(u8 *arg0, s32 arg1, u16 *arg2, u16 *arg3, u16 *arg4) {
+    if (lbl_80570128 == 0) lbl_80570128 = 1;
+    *arg2 = 0;
+    *arg3 = 0;
+    *arg4 = 0;
+    if (arg0 == 0 && arg1 <= 0) return;
+    *arg2 = CriAdpcmRun2D8C0(arg0, arg1, lbl_803CBCC0[0x100]);
+    *arg3 = CriAdpcmRun2D8C0(arg0, arg1, lbl_803CBCC0[0x200]);
+    *arg4 = CriAdpcmRun2D8C0(arg0, arg1, lbl_803CBCC0[0x300]);
 }
 
 void fn_802923D8(void *arg0, u8 *dst) {
