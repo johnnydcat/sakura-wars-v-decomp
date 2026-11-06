@@ -671,8 +671,8 @@ u8 *fn_802AFB70(u8,s32,void*);
 u8 *base;
 u8 *p;
 s32 count,i;
-base=((BankReaderHeader*)arg0)->data;
-p=fn_802AFB70(base[0x10],M2C_FIELD(base,s32*,0x14),base+8);
+base=((BankReaderHeader*)arg0)->data+8;
+p=fn_802AFB70(base[8],M2C_FIELD(base,s32*,12),base);
 if(arg2>=p[0])return 0;
 switch(p[1]){
 case 0:
@@ -1194,6 +1194,7 @@ M2C_FIELD(arg0,s32*,2852)=0;
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma optimization_level 3
+#pragma opt_strength_reduction off
 extern "C" s32 fn_802A99C0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
@@ -1218,11 +1219,11 @@ if(n>16)n=16;
 M2C_FIELD(arg0,s32 *,0x810)=n;
 }
 for(i=0,off=0;i<M2C_FIELD(arg0,s32 *,0x80C);i++,off+=0x38) {
-if(!fn_802A8950(reader,(u8*)arg0+off+0xB60,i)) { if(&lock != 0) fn_80351AB0(lock); return 0; }
+if(!fn_802A8950(reader,(void*)((s32)arg0+off+0xB60),i)) { if(&lock != 0) fn_80351AB0(lock); return 0; }
 }
-if((M2C_FIELD(arg0,s32 *,0xC0)==3)!=0) {
+if((u32)(M2C_FIELD(arg0,s32 *,0xC0)==3)) {
 for(i=0,off=0;i<M2C_FIELD(arg0,s32 *,0x810);i++,off+=0x34) {
-if(!fn_802A8990(reader,(u8*)arg0+off+0x81C,(u16*)((u8*)arg0+off+0x844),i)) { if(&lock != 0) fn_80351AB0(lock); return 0; }
+if(!fn_802A8990(reader,(void*)((s32)arg0+off+0x81C),(u16*)((s32)arg0+off+0x844),i)) { if(&lock != 0) fn_80351AB0(lock); return 0; }
 }
 if(arg3) {
 if(arg2==0) {} else if(arg2==1) arg3=(arg3*M2C_FIELD(arg0,s32 *,0xCC))/1000;
