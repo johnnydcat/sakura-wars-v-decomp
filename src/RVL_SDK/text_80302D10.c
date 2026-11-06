@@ -7093,7 +7093,7 @@ s32 ISFS_OpenAsync(const char *fname, s32 mode, s32 cb, s32 ctx)
 s32 fn_80310300(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_8033C5E0(s32, s32, s32, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
-    extern M2C_UNK _isfsFuncCb[];
+    extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
     void *temp_r3;
 
