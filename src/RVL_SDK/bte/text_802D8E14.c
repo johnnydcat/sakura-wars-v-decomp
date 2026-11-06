@@ -3473,8 +3473,6 @@ return 1;
 }
 return 7;
 }
-#pragma push
-#pragma scheduling 750
 void fn_802E0514(u8 *arg0) {
 M2C_UNK fn_802D8E00(void *);
 extern u8 lbl_8041B98C[];
