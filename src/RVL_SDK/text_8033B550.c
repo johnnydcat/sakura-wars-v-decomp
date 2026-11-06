@@ -7953,6 +7953,26 @@ s32 fn_8034C4D0(void) {
     return *(s32 *)0x800000D4;
 }
 
+#pragma use_lmw_stmw on
+s32 fn_8034C4E0(void *arg0) {
+ M2C_FIELD(arg0,u32*,0x1A8)=__mfspr(913);
+ M2C_FIELD(arg0,u32*,0x1AC)=__mfspr(914);
+ M2C_FIELD(arg0,u32*,0x1B0)=__mfspr(915);
+ M2C_FIELD(arg0,u32*,0x1B4)=__mfspr(916);
+ M2C_FIELD(arg0,u32*,0x1B8)=__mfspr(917);
+ M2C_FIELD(arg0,u32*,0x1BC)=__mfspr(918);
+ M2C_FIELD(arg0,u32*,0x1C0)=__mfspr(919);
+ M2C_FIELD(arg0,u32*,0x80)=__mfcr();
+ M2C_FIELD(arg0,u32*,0x84)=__mflr();
+ M2C_FIELD(arg0,u32*,0x198)=M2C_FIELD(arg0,u32*,0x84);
+ M2C_FIELD(arg0,u32*,0x19C)=__mfmsr();
+ M2C_FIELD(arg0,u32*,0x88)=__mfctr();
+ M2C_FIELD(arg0,u32*,0x8C)=__mfxer();
+ M2C_FIELD(arg0,u32*,0xC)=1;
+ return 0;
+}
+#pragma use_lmw_stmw reset
+
 void *OSGetStackPointer(void) {
     return (void *)__builtin_frame_address(0);
 }
@@ -10251,11 +10271,13 @@ return !error;
 }
 
 u16 fn_80352DD0(s32 arg0) {
-    M2C_UNK UnlockSram(s32, s32);
-    u16 value = M2C_FIELD(LockSramEx() + arg0 * 2, u16 *, 0x1C);
-
-    UnlockSram(0, 0x14);
-    return value;
+ M2C_UNK UnlockSram(s32,s32);
+ u8 *sram;
+ u16 value;
+ sram=LockSramEx();
+ value=*(u16 *)(sram+arg0*2+28);
+ UnlockSram(0,20);
+ return value;
 }
 
 void fn_80352E50(s32 arg0, u16 arg1) {
@@ -11232,27 +11254,19 @@ u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
     return arg0;
 }
 
+#pragma global_optimizer off
 u8 fn_80354F70(u32 arg0) {
-    extern u16 lbl_80429458[32];
-    s32 i;
-
-    if (arg0 > 0xFF) {
-        return 0;
-    }
-    if (!(arg0 >= 0x80 && arg0 <= 0x9F)) {
-        return arg0;
-    }
-    if (!(arg0 >= 0x152 && arg0 <= 0x2122)) {
-        return 0;
-    }
-    for (i = 0; i < 0x20; i++) {
-        if (arg0 == lbl_80429458[i]) {
-            return i + 0x80;
-        }
-    }
-    return 0;
+extern u16 lbl_80429458[32];
+u16 *p;
+s32 i;
+if(arg0>0xFF) return 0;
+if(!(arg0>=0x80 && arg0<=0x9F)) return arg0;
+if(arg0>=0x152 && arg0<=0x2122) {
+for(i=0,p=lbl_80429458;i<32;p++,i++) if(arg0==*p) return i+0x80;
 }
-
+return 0;
+}
+#pragma global_optimizer reset
 u16 fn_80354FF0(u32 arg0) {
     extern u16 *lbl_80434E98[256];
     u16 *table;
