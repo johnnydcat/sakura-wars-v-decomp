@@ -3502,6 +3502,7 @@ if(p[0x119] && handle==M2C_FIELD(p,u16 *,0)){memcpy(result+3,p+8,6);break;}
 }else result[0]=10;
 callback(result);
 }
+#pragma pop
 
 #pragma global_optimizer on
 void fn_802E0630(u8 *arg0) {
@@ -5774,20 +5775,23 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
 
     M2C_FIELD(base, u16 *, 0x18F6) = arg1;
     v = M2C_FIELD(base, u16 *, 0x185C);
-    if (v >= 7) goto skip1;
-    if (v < 2) goto skip1;
-    n++;
-skip1:
+    switch (v) {
+    case 2: case 3: case 4: case 5: case 6:
+        n++;
+        break;
+    }
     v = M2C_FIELD(base, u16 *, 0x1890);
-    if (v >= 7) goto skip2;
-    if (v < 2) goto skip2;
-    n++;
-skip2:
+    switch (v) {
+    case 2: case 3: case 4: case 5: case 6:
+        n++;
+        break;
+    }
     v = M2C_FIELD(base, u16 *, 0x18C4);
-    if (v >= 7) goto skip3;
-    if (v < 2) goto skip3;
-    n++;
-skip3:
+    switch (v) {
+    case 2: case 3: case 4: case 5: case 6:
+        n++;
+        break;
+    }
     if (n <= 1) {
         fn_802E0804(0);
     }
