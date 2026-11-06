@@ -1406,6 +1406,7 @@ void *fn_800F0778(void *arg0, s32 arg1) {
 }
 
 #pragma fp_contract off
+#pragma opt_lifetimes on
 void fn_800F07E4(void *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
@@ -1464,6 +1465,7 @@ void fn_800F07E4(void *arg0) {
         }
     }
 }
+#pragma opt_lifetimes reset
 #pragma fp_contract reset
 
 #pragma cplusplus on
@@ -32813,7 +32815,7 @@ void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 void *fn_8012DE60(void *arg0) {
-#pragma global_optimizer off
+#pragma opt_lifetimes off
     extern u8 lbl_803FEF88[];
     extern const f32 lbl_80572BC8, lbl_80572BCC, lbl_80572BD0, lbl_80572BD4;
     M2C_UNK fn_801A3E10();
@@ -32885,7 +32887,7 @@ void *fn_8012DE60(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x4E0) = 2;
     M2C_FIELD(arg0, s32 *, 0x4E4) = 1;
     M2C_FIELD(arg0, u32 *, 0x520) |= 2;
-#pragma global_optimizer reset
+#pragma opt_lifetimes reset
     return arg0;
 }
 
@@ -32943,7 +32945,7 @@ void fn_8012E114(void *arg0) {
 
     fn_803ABC68(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x548) != 0) {
-        fn_8012E650_new(arg0);
+        fn_8012E650(arg0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x544) == 0) {
         if (lbl_8056FF88 != 0) {
@@ -37266,8 +37268,8 @@ s32 fn_80137004(void *arg0) {
     s32 fn_80136CB0(void *, f32 *, f32 *);
     f32 fn_80381588(u32);
     extern const f32 lbl_80572D40;
-    f32 *vec;
     void *obj;
+    f32 *vec;
     u32 i;
     f32 dist, step;
     f32 tmp[4];
