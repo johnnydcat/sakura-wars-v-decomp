@@ -133,7 +133,7 @@ static inline BOOL Actor_IsZero(void *p) { s32 fn_801C113C(); return fn_801C113C
 s32 fn_801B2D10(void *, s32);
 static inline void Actor_RoundHealth(void *p) {
  M2C_UNK fn_801BFED8(void*,s32);
- s32 adjust; s16 divisor,hp,rem;
+ s16 divisor,hp; s32 rem,adjust;
  divisor=M2C_FIELD(p,s16*,0x7E);
  hp=M2C_FIELD(p,s16*,0x7A);
  adjust=divisor;
@@ -7434,7 +7434,7 @@ void fn_800B43DC(void*,s32,void*);void fn_800B4614(void*,s32,void*);
 void fn_801CBC9C(void*,const void*);void *fn_801B3700(void*,void*,s32,s32);
 s32 fn_801A2CF0(void*,s32,s32,f32);M2C_UNK fn_801B1148(s32,s32,s32,s32);void *fn_801B4334(void*,s32);void fn_801B3068(void*,s32);void fn_801C0CC0(void*);
 extern f32 lbl_80573440,lbl_80573444,lbl_80573448;extern const char lbl_803C24B0[];
-s32 textId;void *p,*part,*created,*handle,*resource,*loaderObj,*camera; s32 pressed,mode; s16 divisor,rem,adjust,hp;
+void *p,*part,*created; s32 textId;void *handle,*resource,*loaderObj,*camera; s32 pressed,mode; s16 divisor,rem,adjust,hp;
 fn_803ABC60();if(M2C_FIELD(arg0,u32*,0x48)&3)return;
 if(!lbl_8056FF40 || !fn_80188764())pressed=0;else pressed=(M2C_FIELD(lbl_8056FF40,u64*,0x80)&0x200020)!=0;
 if(pressed){Actor_RoundHealth(M2C_FIELD(lbl_8056FFBC,void**,0x68));fn_8019CE94(lbl_8056FF88,lbl_80573444,lbl_80573440);
