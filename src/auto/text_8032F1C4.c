@@ -136,8 +136,7 @@ struct FontObj80336 {
     CharReadFn read;
 };
 struct Tagger80336 {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual s32 process(f32 *, u16, void *);
+    virtual void s0(); virtual void s1(); virtual s32 process(f32 *, u16, void *);
 };
 #pragma cplusplus reset
 typedef struct TagCtx80336 {
