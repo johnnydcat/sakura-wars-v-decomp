@@ -4074,16 +4074,17 @@ s32 fn_80342420(s32 arg0) {
     return arg0;
 }
 
-#pragma opt_propagation off
+#pragma optimization_level 3
 u32 fn_80342450(void *arg0, u32 arg1, s32 arg2) {
 M2C_UNK fn_803519D0(void *);
 M2C_UNK fn_80351AB0(void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-u32 size = arg1;
+register u32 size = arg1;
 s32 align = arg2;
 if(size==0) size=1;
-size=(size+3)&~3;
+size += 3;
+size &= ~3;
 if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_803519D0((u8 *)arg0+0x20);
 if(align>=0) {
 u32 start=M2C_FIELD(arg0,u32 *,0x3C);
@@ -4108,7 +4109,7 @@ M2C_FIELD(arg0,u32 *,0x40)=align;
 if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_80351AB0((u8 *)arg0+0x20);
 return align;
 }
-#pragma opt_propagation reset
+#pragma optimization_level reset
 void fn_80342570(void *arg0, s32 arg1) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
@@ -11718,6 +11719,16 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
         return 1;
     }
     return 0;
+}
+
+static u32 StateFlagsCheckSum(u32 *state) {
+    u32 *ptr = state + 1;
+    u32 checkSum = 0;
+    int i;
+    for (i = 0; i < 7; i++) {
+        checkSum += *ptr++;
+    }
+    return checkSum;
 }
 
 s32 __OSReadStateFlags(void *arg0) {
