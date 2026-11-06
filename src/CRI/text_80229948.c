@@ -14346,21 +14346,18 @@ state->unk3F8=0;
 memset(&state->report,0,8);
 }
 }
+#pragma push
+#pragma opt_common_subs off
 s32 fn_80245E70(s32 *arg0) {
-#pragma global_optimizer off
-#pragma peephole off
-#pragma opt_propagation off
     extern const u8 lbl_803CE0E0[440];
     HookState *state=&lbl_80460E38;
     s32 result;
     s32 old;
-    s32 *arg;
     if (state->unk3F8) {
         result=((s32 (*)(s32 *))state->unk3F8)(arg0);
     } else {
         if(state->callbacks[0].fn) {
-            arg=(s32 *)((u8 *)state+0x10);
-            state->callbacks[0].fn(arg[1]);
+            HookCallback_Invoke(&state->callbacks[0]);
             if(state->depth==0) state->state=1;
             state->depth++;
         }
@@ -14373,12 +14370,12 @@ s32 fn_80245E70(s32 *arg0) {
                 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
                 state->state=0;
             }
-            arg=(s32 *)((u8 *)state+0x18);
-            state->callbacks[1].fn(arg[1]);
+            HookCallback_Invoke(&state->callbacks[1]);
         }
     }
     return result;
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer on
