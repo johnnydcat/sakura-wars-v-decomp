@@ -8071,7 +8071,9 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         fn_80396CB8((f32 *)out, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4));
         fn_80396CBC(out, M2C_FIELD(arg1, f32 *, 8));
         fn_80396D00(out, M2C_FIELD(arg1, f32 *, 0xC), M2C_FIELD(arg1, f32 *, 0x10));
-        ApplyFlags97450(out, M2C_FIELD(arg1,u32*,0x14), M2C_FIELD(arg1,u32*,0x18));
+        c = M2C_FIELD(arg1, u32 *, 0x14);
+        M2C_FIELD(out, u32 *, 0x94) = M2C_FIELD(out, u32 *, 0x94) | M2C_FIELD(arg1, u32 *, 0x18);
+        M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), c);
         arg3 += 4;
         arg4--;
         M2C_FIELD(out, s32 *, 0x9C) = arg2;
@@ -9659,9 +9661,12 @@ f32 fn_8039AE80(u32 arg0) {
 #pragma opt_propagation off
 void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
-    u32 base=(u64)(u32)arg0+offset;
+    s32 index;
     s32 displacement;
-    s32 index=0;
+    u32 base;
+    offset = (u32)arg0 + offset;
+    base=(u32)offset;
+    index=0;
     while(size>0 && p) {
         u32 b=*p++;
         u32 type=b&0xC0;
@@ -9673,17 +9678,17 @@ void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
             if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
             if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
         } else if(type==0x80) {
-            u32 delta=(value<<8)|*p++;
-            index+=delta;
+            value=(value<<8)|*p++;
+            index+=value;
             size--;
             displacement=index*4;
             if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
             if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
         } else if(type==0xC0) {
-            u32 delta=(value<<24)|(p[0]<<16)|(p[1]<<8)|p[2];
+            value=(value<<24)|(p[0]<<16)|(p[1]<<8)|p[2];
             p+=3;
             size-=3;
-            index+=delta;
+            index+=value;
             displacement=index*4;
             if(swap) { u32 v=M2C_FIELD(words,u32*,displacement); M2C_FIELD(words,u32*,displacement)=(v>>24)|((v>>8)&0xFF00)|((v<<24)|((v<<8)&0xFF0000)); }
             if(M2C_FIELD(words,u32*,displacement)) M2C_FIELD(words,u32*,displacement)+=base;
@@ -15983,10 +15988,10 @@ M2C_UNK fn_803A75E4(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, f32 *, 4) = *(f32 *) &t[1];
         M2C_FIELD(arg0, f32 *, 8) = *(f32 *) &t[2];
         {
-            f32 d = lbl_80575C2C;
-            M2C_FIELD(arg0, f32 *, 0x10) = (f32) (s32) t[4] / d;
-            M2C_FIELD(arg0, f32 *, 0x14) = (f32) (s32) t[5] / d;
-            M2C_FIELD(arg0, f32 *, 0x18) = (f32) (s32) t[6] / d;
+            f32 d = 32768.0f;
+            M2C_FIELD(arg0, f32 *, 0x10) = (f32) (s32) t[4] / 32768.0f;
+            M2C_FIELD(arg0, f32 *, 0x14) = (f32) (s32) t[5] / 32768.0f;
+            M2C_FIELD(arg0, f32 *, 0x18) = (f32) (s32) t[6] / 32768.0f;
         }
         fn_803A5824((void *) arg0, fn_803A326C((void *) arg2));
         M2C_FIELD(arg0, u32 *, 0x38) = ((t[8] & 0xFF) | ((t[9] & 0xFF) << 8)) | ((t[11] << 24) | ((t[10] & 0xFF) << 16));
@@ -19512,10 +19517,10 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
     }
     for(i=0;i<arg0->count;i++) {
         offset[i]=out-arg1;
-        node=table[i];
-        src=*(u8 **)node;
+        entry=(u8 **)table[i];
+        src=*(u8 **)entry;
         src=src ? src+12 : lbl_8056FC10;
-        node=(u8 *)*(s32 *)node;
+        node=(u8 *)*entry;
         length=node ? M2C_FIELD(node,s32 *,4) : 0;
         fn_8037EDD0(out,src,length+1);
         out=out+length+1;
