@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+extern const f32 lbl_805735E8;
 typedef struct ActionState8EA3C { u8 pad0[0x48]; u32 flags; } ActionState8EA3C;
 
 #pragma cplusplus on
@@ -13710,20 +13711,21 @@ void *fn_801A8EBC(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    void *p;
-    s32 enabled;
     s32 type;
     u32 group;
+    void *player;
+    s32 enabled;
     s32 st;
     u32 flags;
     void *found;
+    void *tbl;
     u32 rate;
 
-    p = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     type = M2C_FIELD(arg0, s32 *, 0x94);
     enabled = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
     group = M2C_FIELD(arg0, u32 *, 0x454);
-    if (p == arg0) return NULL;
+    if (player == arg0) return NULL;
     if (fn_801A9228(8) != 0) return NULL;
     st = fn_8019F8C0((char *)arg0 + 0x34);
     if (enabled == 0) return NULL;
@@ -13731,14 +13733,14 @@ void *fn_801A8EBC(void *arg0) {
     if (type == 7) return NULL;
     if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94)) && type != 0x69) return NULL;
     if (M2C_FIELD(arg0, u32 *, 0xA4) & 0x01000000) return NULL;
-    if (!(M2C_FIELD(p, u32 *, 0xA4) & 0x04000000)) return NULL;
-    if (group != M2C_FIELD(p, u32 *, 0x454)) return NULL;
+    if (!(M2C_FIELD(player, u32 *, 0xA4) & 0x04000000)) return NULL;
+    if (group != M2C_FIELD(player, u32 *, 0x454)) return NULL;
     flags = M2C_FIELD(arg0, u32 *, 0xAC);
     if (flags & 4) return NULL;
     if (flags & 8) return NULL;
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
-    if (((s32 (*)(void *, void *, s32, s32))M2C_FIELD(arg0, void ***, 0x10)[0x70 / 4])(arg0, p, 0, 0) == 0) return NULL;
+    if (Actor_CanPair(arg0, player) == 0) return NULL;
     found = NULL;
     {
         u32 n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
@@ -13769,7 +13771,7 @@ void *fn_801A8EBC(void *arg0) {
         }
     }
     if (found == NULL) return NULL;
-    p = (char *)M2C_FIELD(lbl_8056FFBC, void **, 0x50) + 0x198;
+    tbl = (char *)M2C_FIELD(lbl_8056FFBC, void **, 0x50) + 0x198;
     if (type == 6) {
         Variant v;
         void *obj;
@@ -13794,16 +13796,16 @@ void *fn_801A8EBC(void *arg0) {
             }
         }
         if (result == 0) {
-            rate = M2C_FIELD(p, u32 *, 0x18);
+            rate = M2C_FIELD(tbl, u32 *, 0x18);
             goto check;
         }
     }
     if (type == 0x69) {
-        rate = M2C_FIELD(p, u32 *, 0x1C);
+        rate = M2C_FIELD(tbl, u32 *, 0x1C);
     } else if (type == M2C_FIELD((void *)lbl_8056FF68, s32 *, 0x30)) {
-        rate = M2C_FIELD(p, u32 *, 0x14);
+        rate = M2C_FIELD(tbl, u32 *, 0x14);
     } else {
-        rate = ((u32 *)p)[fn_80169A2C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), type, M2C_FIELD(found, s32 *, 0x94))];
+        rate = ((u32 *)tbl)[fn_80169A2C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), type, M2C_FIELD(found, s32 *, 0x94))];
     }
 check:
     if (rate < (u32)fn_8039E1C8(100)) return NULL;
