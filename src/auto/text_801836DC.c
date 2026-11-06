@@ -279,6 +279,7 @@ struct PairBlock9 {
     Pair8 pairs[9];
     PairBlock9() : pairs() {}
 };
+extern "C" inline void InitPairBlock9(void *p) { new (p) PairBlock9(); }
 #pragma cplusplus reset
 
 typedef struct Big72 {
@@ -18611,6 +18612,7 @@ extern void *lbl_8056FFBC;
 void *p=M2C_FIELD(lbl_8056FFBC,void **,0x68);
 if(arg1>0x79) return;
 switch(arg1) {
+default: break;
 case 9: fn_801AABD8(arg0); break;
 case 2: fn_801AA7DC(arg0,1); break;
 case 3: fn_801AA7DC(arg0,0); break;
@@ -23190,13 +23192,10 @@ M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=(u64)state&0xFFFF;
 }
 }
 M2C_UNK fn_801B3DF0(void *arg0) {
-#pragma dont_inline on
-#pragma push
-#pragma global_optimizer off
 u32 fn_8000FCE0(void);
-M2C_UNK fn_8000FB90(s32);
+void fn_8000FB90(u32);
 void fn_801B33BC(void *,f32);
-M2C_UNK fn_80362BB0(s32);
+void fn_80362BB0(void *);
 extern s32 lbl_805709A0;
 u32 saved[4];
 f32 values[4];
@@ -23220,18 +23219,17 @@ for(i=0;i<4;i++) {
 fn_8000FB90(i);
 ctx=(void*)lbl_805709A0;
 if(saved[i]!=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)) {
-fn_80362BB0((s32)ctx);
-M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=saved[i]&0xffff;
+fn_80362BB0(ctx);
+M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=saved[i]&((1<<16)-1);
 }
 ctx=(void*)lbl_805709A0;
 value=values[i];
 if(value!=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),f32 *,0x3c)) {
-fn_80362BB0((s32)ctx);
+fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),f32 *,0x3c)=value;
 }
 }
 if(old!=fn_8000FCE0()) fn_8000FB90(old);
-#pragma pop
 }
 #pragma cplusplus reset
 extern "C" void fn_801B3F3C(void *arg0) {
@@ -27837,7 +27835,7 @@ void fn_801BD6F0(void *arg0) {
     if (temp == M2C_FIELD(arg0, s32 *, 0x94)) {
         if (fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, temp, 0) == arg0) {
             if (fn_801BD37C(arg0) != 0) {
-                if (!(M2C_FIELD(arg0, u32 *, 0xA4) & 0x400000)) {
+                if (!(M2C_FIELD(arg0, u8 *, 0xA5) & 0x40)) {
                     M2C_FIELD(arg0, u32 *, 0xA4) |= 0x400000;
                     p = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
                     fn_801A0C20(M2C_FIELD(p, s32 *, 0x48), 0x1C, 0, 1, -1, lbl_805737A0);
@@ -34190,7 +34188,8 @@ char *fn_801CD270(s32 arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-#pragma scheduling on
+#pragma optimization_level 4
+#pragma optimize_for_size off
 s32 fn_801CD344(s32 arg0, s32 arg1) {
     void fn_8021C474(s32,s32,s32);
     M2C_UNK fn_8021AD08(char*,s32,const char*,...);
@@ -34200,12 +34199,12 @@ s32 fn_801CD344(s32 arg0, s32 arg1) {
     s32 name;
     void *table;
     char *p;
-    table=M2C_FIELD(arg0,void *const *,0x18);
+    table=M2C_FIELD(arg0,void**,0x18);
     if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
     else name=M2C_FIELD(table,s32**,0)[(u8)arg1];
     fn_8021C474((s32)lbl_8044B738,name,0xFF);
     if ((s8)lbl_8044B738[0]==0) {
-        table=M2C_FIELD(arg0,void *const *,0x18);
+        table=M2C_FIELD(arg0,void**,0x18);
         if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
         else name=M2C_FIELD(table,s32**,4)[(u8)arg1];
         fn_8021C474((s32)lbl_8044B738,name,0xFF);
@@ -34220,7 +34219,8 @@ s32 fn_801CD344(s32 arg0, s32 arg1) {
     fn_8021AD08(lbl_8044B638,0xFF,lbl_803C4B0C+0xA4,lbl_8044B738);
     return (s32)lbl_8044B638;
 }
-#pragma scheduling reset
+#pragma optimize_for_size reset
+#pragma optimization_level reset
 char *fn_801CD488(s32 arg0) {
     M2C_UNK fn_8021AD08(char *, s32, const char *, ...);
     extern const char lbl_803C4B0C[];
