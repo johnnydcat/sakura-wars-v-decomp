@@ -4160,6 +4160,38 @@ i++;p+=0x34;
 }
 
 #pragma global_optimizer off
+void fn_802E56E0(u8 *arg0, void *arg1, u8 arg2) {
+s32 fn_8021864C(void*,void*,s32);
+void *memcpy(void*,const void*,u32);
+u8 event[12];
+u32 i;
+u8 *p;
+u16 j;
+u8 *q;
+i=0; p=lbl_804D8ED8+0x1854;
+for(;i<3;i++,p+=0x34) {
+u16 state=*(u16*)(p+8);
+if(((state==1 && p[13]) || state==3) && fn_8021864C(p+0x28,arg0,6)==0) {
+p[13]=1; p[0x2e]=arg2;
+memcpy(p+0x28,arg0,6);
+if(!*(void**)(p+16)){fn_802E5378((u16)i,0,arg0,0);return;}
+memcpy(event+2,arg0,6);memcpy(event+8,arg1,3);event[11]=arg2;
+*(u16*)(p+8)=2;*(u16*)event=i;
+(*(void(**)(s32,void*))(p+16))(2,event);return;
+}}
+if(*(void**)(lbl_804D8ED8+0x1850)){
+q=lbl_804D8ED8+0x1854;
+for(j=0;j<3;j++,q+=0x34){
+if(!*(u16*)(q+8)){q[12]=0;*(u16*)(q+8)=1;q[0x2e]=arg2;memcpy(q+0x28,arg0,6);q[13]=1;break;}
+}
+if(j<3){(*(void(**)(u16))(lbl_804D8ED8+0x1850))(j);return;}
+}
+if(lbl_804D8ED8[0x27c0]>=2)fn_802D8780((void*)0xd0001,lbl_8041C06C);
+fn_802E5378(3,13,arg0,0);
+}
+#pragma global_optimizer reset
+
+#pragma global_optimizer off
 void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     extern u8 lbl_804D8ED8[];
     s32 fn_8021864C(void *, void *, s32);
@@ -4997,8 +5029,9 @@ fn_802E9BBC(opcode,arg0+3,(u16)(arg1-3));
 fn_802E96E8(0);
 }
 
+#pragma global_optimizer on
 void fn_802E9E2C(u16 arg0,u8 arg1,void *arg2) {
-void fn_802DFD90(u8,u16,u8);
+void fn_802DFD90(u8, void *, u8);
 M2C_UNK fn_802E7508(s32,s32,s32);
 void fn_802E7DAC(void *,s32,u8,u8);
 void fn_802F32E0(u8,s32,void *);
@@ -5020,7 +5053,7 @@ case 0x80B:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 case 0x405:
 if(p){
 address[5]=p[1];address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
-fn_802E7DAC(address,0xFFFF,arg1,0);fn_802F32E0(arg1,0xFFFF,address);return;
+((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);return;
 }break;
 case 0x428:
 if(p){
@@ -5028,12 +5061,10 @@ handle=p[1]+(p[2]<<8);
 if((u8)fn_802E6014(handle)){fn_802E5F10(arg1,handle,0,0,0,0);return;}
 fn_802E58C0(arg1,0,handle,params);return;
 }break;
-default:if((arg0&0xFC00)==0xFC00)fn_802E2338((s32)p,arg0,1);break;
+default:if((arg0&0xFC00)==0xFC00)((void (*)(void *,u16,s32))fn_802E2338)(p,arg0,1);break;
 }
 }
 }
-
-#pragma global_optimizer on
 void fn_802EA02C(u8 *arg0) {
 void *fn_802D6360(void *);
 u8 fn_802D6500(void *);
@@ -5328,13 +5359,11 @@ void fn_802EAA58(u32 arg0,u16 *arg1) {
  void fn_802F1280(u32);
  u8 *p=BteFindChannel802EAE3C(arg0);
  u16 handle;
- u8 i;
- u32 flags;
+ u8 i,flags;
  u8 *q;
  if(p) {
  if(*arg1==0) {
- flags=p[1]|4;p[1]=flags;
- if(flags&2){p[0]=4;(*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100);}
+ if((p[1] |= 4)&2){p[0]=4;(*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100);}
  }else{
  (*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x101);
  handle=*(u16*)(p+0x10);
@@ -5600,27 +5629,29 @@ s32 fn_802EBCB4(u8 *a) {
 #pragma push
 s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     void *fn_802D5BC0(s32);
-    void fn_802E96E8();
-    u8 *p;
+    void fn_802E96E8(void *);
+    BteCommandHeader *p;
     u8 *pp;
+    u8 *key = arg2;
     s32 i;
-    if ((p = fn_802D5BC0(2)) == 0) return 0;
-    pp = p + 8;
-    *(u16 *)(p + 2) = 0x1A;
-    *(u16 *)(p + 4) = 0;
-    *pp++ = 0xD;
-    *pp++ = 4;
-    *pp++ = 0x17;
-    *pp++ = ((u8 *)arg0)[5];
-    *pp++ = ((u8 *)arg0)[4];
-    *pp++ = ((u8 *)arg0)[3];
-    *pp++ = ((u8 *)arg0)[2];
-    *pp++ = ((u8 *)arg0)[1];
-    *pp++ = ((u8 *)arg0)[0];
-    *pp++ = len;
-    for (i = 0; i < len; i++) *pp++ = *((u8 *)arg2)++;
+    p = fn_802D5BC0(2);
+    if (!p) return 0;
+    p->len = 0x1A;
+    p->offset = 0;
+    pp = &p->data[0x0A];
+    p->data[0] = 0xD;
+    p->data[1] = 4;
+    p->data[2] = 0x17;
+    p->data[3] = ((u8 *)arg0)[5];
+    p->data[4] = ((u8 *)arg0)[4];
+    p->data[5] = ((u8 *)arg0)[3];
+    p->data[6] = ((u8 *)arg0)[2];
+    p->data[7] = ((u8 *)arg0)[1];
+    p->data[8] = ((u8 *)arg0)[0];
+    p->data[9] = len;
+    for (i = 0; i < len; i++) *pp++ = *key++;
     for (; i < 16; i++) *pp++ = 0;
-    fn_802E96E8();
+    fn_802E96E8(p);
     return 1;
 }
 #pragma pop
