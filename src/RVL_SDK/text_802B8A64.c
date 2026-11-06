@@ -342,9 +342,9 @@ static inline void WudPush802C(u8 *p, WudCommand7200 cmd) {
 }
 static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback)(s32, s32)) {
     WudCommand7200 cmd;
+    cmd.command = command;
     cmd.data[0] = data;
     cmd.length = 1;
-    cmd.command = command;
     cmd.callback = callback;
     WudPush802C(p, cmd);
 }
@@ -4996,7 +4996,6 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
     s32 enabled;
     u8 cur;
     s32 status;
-    u8 one, val, val2;
     level = OSDisableInterrupts();
     attached = *(s32 *)(p + 0x838);
     cur = p[0x8CC];
@@ -5029,14 +5028,20 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
                 p[0x994] = 1;
                 WudSimpleCmd802C(p, 0x13, 4, 0);
                 WudCmd1A802C(p, 4, 0);
-                one = 1;
-                WudWriteReg802C(p, &one, 1, 0x04B00030, 0);
+                {
+                    u8 one = 1;
+                    WudWriteReg802C(p, &one, 1, 0x04B00030, 0);
+                }
                 WudWriteReg802C(p, lbl_803D7B20 + (lbl_8057037D - 1) * 9, 9, 0x04B00000, 0);
                 WudWriteReg802C(p, lbl_803D7B50 + (lbl_8057037D - 1) * 2, 2, 0x04B0001A, 0);
-                val = mode;
-                WudWriteReg802C(p, &val, 1, 0x04B00033, 0);
-                val2 = 8;
-                WudWriteReg802C(p, &val2, 1, 0x04B00030, (void (*)(s32, s32))fn_802C57F0);
+                {
+                    u8 val = mode;
+                    WudWriteReg802C(p, &val, 1, 0x04B00033, 0);
+                }
+                {
+                    u8 val2 = 8;
+                    WudWriteReg802C(p, &val2, 1, 0x04B00030, (void (*)(s32, s32))fn_802C57F0);
+                }
                 WudFinalCmd802C(p, callback);
                 OSRestoreInterrupts(level);
                 return 0;
