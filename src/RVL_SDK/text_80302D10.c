@@ -607,9 +607,8 @@ M2C_UNK fn_80302D40(M2C_UNK arg0) {
     u32 phys;
     void *ctx;
 
-    phys = *(u32 *) 0xC0;
-    ctx = (void *) (phys + 0x80000000);
-    OSReport(lbl_8041FFF0, ctx);
+    ctx = (void *) ((phys = *(u32 *) 0xC0) + 0x80000000);
+    OSReport(lbl_8041FFF0, phys);
     OSDumpContext(ctx);
     PPCHalt();
 }
@@ -3806,12 +3805,15 @@ void fn_803091B0(void) {
 
 void __DVDClearWaitingQueue(void) {
     extern DVDQueue WaitingQueue_804E5EB0[4];
-    u32 i;
 
-    for (i = 0; i < 4; i++) {
-        WaitingQueue_804E5EB0[i].next = &WaitingQueue_804E5EB0[i];
-        WaitingQueue_804E5EB0[i].prev = &WaitingQueue_804E5EB0[i];
-    }
+    WaitingQueue_804E5EB0[0].next = &WaitingQueue_804E5EB0[0];
+    WaitingQueue_804E5EB0[0].prev = &WaitingQueue_804E5EB0[0];
+    WaitingQueue_804E5EB0[1].next = &WaitingQueue_804E5EB0[1];
+    WaitingQueue_804E5EB0[1].prev = &WaitingQueue_804E5EB0[1];
+    WaitingQueue_804E5EB0[2].next = &WaitingQueue_804E5EB0[2];
+    WaitingQueue_804E5EB0[2].prev = &WaitingQueue_804E5EB0[2];
+    WaitingQueue_804E5EB0[3].next = &WaitingQueue_804E5EB0[3];
+    WaitingQueue_804E5EB0[3].prev = &WaitingQueue_804E5EB0[3];
 }
 
 s32 fn_80309200(s32 arg0, DVDQueue *arg1) {
@@ -7372,10 +7374,10 @@ void *GXInit(void *base, u32 size) {
         u32 dirtyState;
     } GXInitData;
     static s32 shutdownFuncRegistered;
+    GXTlutRegionInit *tlut;
     GXInitData *gx;
     GXInitData *g2;
     GXInitData *g;
-    GXTlutRegionInit *tlut;
     u32 i;
     u32 freqBase;
     u32 hid2;
@@ -9134,11 +9136,9 @@ void fn_80313CA0(u32 arg0, u32 arg1, u32 arg2) {
 void fn_80313CE0(u32 arg0) {
     extern void *__GXData;
     void *gx = __GXData;
-    u32 v;
 
-    v = (arg0 >> 1) & 1;
-    v = __rlwimi(v, arg0, 1, 30, 30);
-    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254), v, 14, 16, 17);
+    M2C_FIELD(gx, u32 *, 0x254) = __rlwimi(M2C_FIELD(gx, u32 *, 0x254),
+                                           __rlwimi((arg0 >> 1) & 1, arg0, 1, 30, 30), 14, 16, 17);
     M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
 }
 
@@ -9546,20 +9546,17 @@ if(changed) { *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=M2C_FIE
 M2C_FIELD(gx,u16*,2)=0;
 }
 
+#pragma opt_common_subs off
 void fn_803146F0(void) {
-    extern void *__GXData;
-    void *gx;
-    u32 reg0 = 0x550003FF;
-    u32 reg1 = 0x560003FF;
-
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
-    gx = __GXData;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+extern void *__GXData;
+*(volatile u8 *)0xCC008000 = 0x61;
+*(volatile u32 *)0xCC008000 = 0x550003FF;
+{ void *gx = __GXData;
+*(volatile u8 *)0xCC008000 = 0x61;
+*(volatile u32 *)0xCC008000 = 0x560003FF;
+M2C_FIELD(gx, u16 *, 2) = 0; }
 }
-
+#pragma opt_common_subs reset
 void fn_80314730(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
     M2C_FIELD(arg0, f32 *, 0x10) = farg0;
     M2C_FIELD(arg0, f32 *, 0x14) = farg1;
@@ -10800,10 +10797,10 @@ M2C_UNK fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_
     reg = __rlwimi(reg, arg1, 0, 24, 31);
     reg = __rlwimi(reg, arg4, 8, 16, 23);
     reg = __rlwimi(reg, arg0, 16, 13, 15);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
     reg = __rlwimi(reg, arg3, 19, 10, 12);
     reg = __rlwimi(reg, arg2, 22, 8, 9);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
@@ -11115,9 +11112,11 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    u32 reg;
+    u32 reg = 0;
 
-    reg = __rlwimi(__rlwimi(__rlwimi(0, arg1, 0, 31, 31), arg0, 1, 30, 30), 0x44, 24, 0, 7);
+    reg = __rlwimi(reg, arg1, 0, 31, 31);
+    reg = __rlwimi(reg, arg0, 1, 30, 30);
+    reg = __rlwimi(reg, 0x44, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
@@ -11223,24 +11222,23 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     *(volatile s32 *)0xCC008000 = arg1;
 }
 
+#pragma opt_common_subs off
 void fn_80316E90(void) {
-    extern void *__GXData;
-    const void *gx = __GXData;
-    const __vec2x32float__ *src = (const __vec2x32float__ *)((u8 *)gx + 0x52C);
-    volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
-    __vec2x32float__ a, b, c;
-
-    *(volatile u8 *)0xCC008000 = 0x10;
-    *(volatile u32 *)0xCC008000 = 0x61020;
-    a = src[0];
-    b = src[1];
-    c = src[2];
-    *dst = a;
-    *dst = b;
-    *dst = c;
-    *(volatile u32 *)0xCC008000 = M2C_FIELD(gx, u32 *, 0x528);
+ extern void *__GXData;
+ __vec2x32float__ c,b,a;
+ void *gx;
+ *(volatile u8 *)0xCC008000 = 0x10;
+ *(volatile u32 *)0xCC008000 = 0x61020;
+ gx = __GXData;
+ a=M2C_FIELD(gx,__vec2x32float__ *,0x52C);
+ b=M2C_FIELD(gx,__vec2x32float__ *,0x534);
+ c=M2C_FIELD(gx,__vec2x32float__ *,0x53C);
+ *(volatile __vec2x32float__ *)0xCC008000=a;
+ *(volatile __vec2x32float__ *)0xCC008000=b;
+ *(volatile __vec2x32float__ *)0xCC008000=c;
+ *(volatile u32 *)0xCC008000=M2C_FIELD(gx,u32 *,0x528);
 }
-
+#pragma opt_common_subs reset
 void fn_80316EE0(const f32 *mtx, s32 arg1) {
     extern void *__GXData;
     void *gx = __GXData;
@@ -11402,21 +11400,18 @@ void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg
     M2C_FIELD(gx, s32 *, 0x5FC) |= 0x10000000;
 }
 
-void fn_803171F0(void *arg0) {
+#pragma scheduling off
+void fn_803171F0(__vec2x32float__ *dst) {
     extern void *__GXData;
-    struct V { __vec2x32float__ a, b, c; } *dst = arg0;
-    __vec2x32float__ c;
-    __vec2x32float__ b;
-    __vec2x32float__ a;
-
+    __vec2x32float__ c, b, a;
     a = M2C_FIELD(__GXData, __vec2x32float__ *, 0x544);
     b = M2C_FIELD(__GXData, __vec2x32float__ *, 0x54C);
     c = M2C_FIELD(__GXData, __vec2x32float__ *, 0x554);
-    dst->a = a;
-    dst->b = b;
-    dst->c = c;
+    dst[0] = a;
+    dst[1] = b;
+    dst[2] = c;
 }
-
+#pragma scheduling reset
 void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     extern void *__GXData;
     void *gx;
@@ -11444,32 +11439,25 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 
 void fn_80317280(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    u32 reg;
-
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    arg1 += 0x156;
-    arg0 += 0x156;
-    reg = 0;
-    reg = (reg & ~0x3FF) | (((u32) arg0 >> 1) & 0x3FF);
-    reg = (reg & ~0xFFC00) | ((arg1 << 9) & 0xFFC00);
-    reg = (reg & ~0xFF000000) | 0x59000000;
-    *(volatile u32 *) 0xCC008000 = reg;
+    u32 reg = 0;
+    reg = __rlwimi(reg, (u32)(arg0 + 0x156) >> 1, 0, 22, 31);
+    reg = __rlwimi(reg, arg1 + 0x156, 9, 12, 21);
+    GXWriteFogRegID(reg, 0x59);
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
+#pragma global_optimizer off
 void fn_803172C0(u32 arg0) {
     extern void *__GXData;
+    u32 command = 0x1005;
     void *gx;
-    u32 val;
-
-    *(volatile u8 *) 0xCC008000 = 0x10;
+    *(volatile u8 *)0xCC008000 = 0x10;
     gx = __GXData;
-    val = arg0;
-    *(volatile u32 *) 0xCC008000 = 0x1005;
-    *(volatile u32 *) 0xCC008000 = val;
+    *(volatile u32 *)0xCC008000 = command;
+    *(volatile u32 *)0xCC008000 = arg0;
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
-
+#pragma global_optimizer reset
 void fn_803172F0(s32 arg0) {
     extern void *__GXData;
     volatile u32 *pipe = (volatile u32 *) 0xCC008000;
