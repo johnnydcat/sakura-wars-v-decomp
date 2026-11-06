@@ -8439,7 +8439,7 @@ for(i=0;i<8;i++,vertex++) {
  if(fn_80377728(vertex,arg1)<=arg1->radius)return 1;
 }
 normal=normals; dotNormal=normal; distance=&distances.x;
-for(face=0;face<6;face++,dotNormal++,normal++) {
+for(face=0;face<6;face++,normal++,dotNormal++) {
 if(face==0)fn_803793C8(triangle,arg0+0,arg0+1,arg0+2);
 if(face==1)fn_803793C8(triangle,arg0+4,arg0+6,arg0+5);
 if(face==2)fn_803793C8(triangle,arg0+0,arg0+4,arg0+1);
