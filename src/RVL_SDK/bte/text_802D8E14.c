@@ -1824,8 +1824,9 @@ void fn_802E49E4(void) {
 }
 
 void fn_802E4A5C(s32 arg0) {
+    typedef struct { u8 d[0x22]; } Ent;
     M2C_UNK memset(void *, s32, s32);
-    u8 *p = (lbl_804D8ED8 + arg0 * 0x22) + 0x4CC;
+    u8 *p = (u8 *)&((Ent *)(lbl_804D8ED8 + 0x4CC))[arg0];
     memset(p, 0, 0x22);
     p[0x20] = 0;
 }
