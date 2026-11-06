@@ -1615,8 +1615,7 @@ return;
 void fn_802DB7EC(void *arg0) {
  extern u8 lbl_804D8B74[];
  extern const u8 lbl_805753D0[8];
- void fn_802F1B90(const void*,u16);
- s32 fn_802F1AC8(s32,u16,s32);
+   s32 fn_802F1AC8(s32,u16,s32);
  u16 value=M2C_FIELD(arg0,u16*,6);
  lbl_804D8B74[0x101]=value;
  if((u8)value) {
