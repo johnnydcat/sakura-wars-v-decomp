@@ -928,7 +928,9 @@ s32 fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  return fn_802B9320(arg0,arg1,arg2,arg3,arg4,arg5,1);
 }
 
-s32 fn_802B9BA0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,u8 arg9) {
+static inline void StoreLE16_802B9BA0(u16 *p, u16 v) { __sthbrx(v, p, 0); }
+
+s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32 arg7,s32 arg8,u8 arg9) {
  void *iosAllocAligned(s32,u32,u32);
  s32 iosFree(s32,void*);
  M2C_UNK memset(void*,s32,s32);
@@ -938,7 +940,6 @@ s32 fn_802B9BA0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s
  extern char lbl_804160B8[];
  extern s32 lbl_8056F5E8;
  char *base=lbl_804160B8;
- s32 result;
  void *vectors;
  u8 *reqType;
  u8 *request;
@@ -949,7 +950,7 @@ s32 fn_802B9BA0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s
  void *req;
  s32 error;
  if((arg6==0 && arg5!=0) || (arg6&0x1F)) {
- fn_802B8D40(base+0x48C);result=-4;
+ arg0=-4;fn_802B8D40(base+0x48C);
  } else {
  vectors=iosAllocAligned(lbl_8056F5E8,0xE0,0x20);
  if(!vectors)fn_802B8D40(base+0x154,lbl_8056F5E8,0xE0,vectors);
@@ -966,12 +967,13 @@ s32 fn_802B9BA0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s
  length=iosAllocAligned(lbl_8056F5E8,0x20,0x20);
  if(!length)fn_802B8D40(base+0x154,lbl_8056F5E8,0x20,length);
  if(!reqType||!request||!pad||!value||!index||!length||!vectors) {
- fn_802B8D40(base+0x4A8);result=-22;goto cleanup;
+ fn_802B8D40(base+0x4A8);arg0=-22;goto cleanup;
  }
- *reqType=arg1;*request=arg2;
- __sthbrx((u32)arg3,value,0);
- __sthbrx((u32)arg4,index,0);
- __sthbrx((u32)arg5,length,0);
+ *reqType=arg1;
+ *request=arg2;
+ __sthbrx(arg3,value,0);
+ __sthbrx(arg4,index,0);
+ __sthbrx(arg5,length,0);
  *pad=0;
  M2C_FIELD(vectors,void**,0)=reqType;M2C_FIELD(vectors,u32*,4)=1;
  M2C_FIELD(vectors,void**,8)=request;M2C_FIELD(vectors,u32*,12)=1;
@@ -984,13 +986,13 @@ s32 fn_802B9BA0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s
  DCFlushRange((s32)value,0x20);DCFlushRange((s32)index,0x20);DCFlushRange((s32)length,0x20);
  DCFlushRange((s32)vectors,0xE0);
  if(!arg9) {
- result=IOS_Ioctlv(arg0,0,6,1,vectors);
+ arg0=IOS_Ioctlv(arg0,0,6,1,vectors);
  goto cleanup;
  }
  req=iosAllocAligned(lbl_8056F5E8,0x80,0x20);
  if(!req)fn_802B8D40(base+0x154,lbl_8056F5E8,0x80,req);
  if(!req) {
- fn_802B8D40(base+0x4C8);result=-22;goto cleanup;
+ fn_802B8D40(base+0x4C8);arg0=-22;goto cleanup;
  }
  memset(req,0,0x80);
  M2C_FIELD(req,s32*,0)=arg7;
@@ -1006,9 +1008,9 @@ s32 fn_802B9BA0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s
  M2C_FIELD(req,void**,0x2C)=vectors;
  M2C_FIELD(req,s32*,0x40)=arg6;
  M2C_FIELD(req,u16*,0x44)=arg5;
- result=fn_8033CA70(arg0,0,6,1,vectors,(void*)fn_802B8F00,req);
- fn_802B8C90(base+0x514,result);
- if(result<0) {
+ arg0=fn_8033CA70(arg0,0,6,1,vectors,(void*)fn_802B8F00,req);
+ fn_802B8C90(base+0x514,arg0);
+ if(arg0<0) {
  if(req) {error=iosFree(lbl_8056F5E8,req);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,req,error);}
 cleanup:
  if(reqType) {error=iosFree(lbl_8056F5E8,reqType);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,reqType,error);}
@@ -1020,9 +1022,9 @@ cleanup:
  if(vectors) {error=iosFree(lbl_8056F5E8,vectors);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,vectors,error);}
  }
  }
- return result;
+ return arg0;
 }
-
+#pragma scheduling reset
 s32 fn_802BA150(s32 arg0, u8 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, s32 arg6, s32 arg7, s32 arg8) {
     M2C_UNK DCFlushRange(s32, s32);
 
