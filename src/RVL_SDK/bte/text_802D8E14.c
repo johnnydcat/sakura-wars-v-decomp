@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
 extern char lbl_8041BBB0[], lbl_8041BBF0[];
 extern u8 lbl_804D8ED8[];
@@ -2469,8 +2470,7 @@ void fn_802FD3C4(void *arg0,void *arg1,s8 arg2) {
  s8 sp8=arg2; u8 v;
  if(M2C_FIELD(arg1,u8 *,1)) {
  v=M2C_FIELD(arg1,u8 *,0x68);
- if(v!=2 && v!=3) return;
- fn_802FA1A8(arg1,15,(s32)&sp8);
+ if(v==2 || v==3) fn_802FA1A8(arg1,15,(s32)&sp8);
  }
 }
 
