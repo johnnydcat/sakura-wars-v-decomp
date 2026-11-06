@@ -2,6 +2,28 @@
 #include "common.h"
 typedef struct TextureState3470 { s32 kind; u32 image; s32 wrapS,wrapT; } TextureState3470;
 #include "stdarg.h"
+typedef struct ColorBytes2B { u8 r,g,b,a; } ColorBytes2B;
+typedef union Color2B { u32 value; ColorBytes2B c; } Color2B;
+typedef struct TextState2B {
+ Color2B colors[8];
+ s32 gradient;
+ f32 scaleX,scaleY,x,y,z;
+ s32 wrapS,wrapT;
+ u16 unknown;
+ u8 alpha,flag;
+ f32 width;
+ void *font;
+} TextState2B;
+static inline void UpdateTextColors2B(TextState2B *s) {
+ s->colors[2].c=s->colors[6].c;
+ s->colors[3].c=(s->gradient!=1?s->colors[6].c:s->colors[7].c);
+ s->colors[4].c=(s->gradient!=2?s->colors[6].c:s->colors[7].c);
+ s->colors[5].c=(s->gradient==0?s->colors[6].c:s->colors[7].c);
+ s->colors[2].c.a=(s->colors[2].c.a*s->alpha)/255;
+ s->colors[3].c.a=(s->colors[3].c.a*s->alpha)/255;
+ s->colors[4].c.a=(s->colors[4].c.a*s->alpha)/255;
+ s->colors[5].c.a=(s->colors[5].c.a*s->alpha)/255;
+}
 #pragma cplusplus on
 struct Font802B3340 {
 virtual void v0();
