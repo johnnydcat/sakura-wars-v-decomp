@@ -33,6 +33,12 @@ virtual void SetEnabled(s32);
 #pragma sdata_threshold 0
 extern const f32 lbl_803D8424[];
 #pragma pop
+#pragma cplusplus on
+struct HBMRelease {
+    virtual void s0(); virtual void s1(); virtual void s2(s32); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(s32);
+};
+#pragma cplusplus reset
 typedef struct HBMPaneVisibility { u8 other : 7; u8 visible : 1; } HBMPaneVisibility;
 #pragma cplusplus on
 struct HBMAnimatedPane {
@@ -1159,6 +1165,7 @@ extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
 }
 
 extern "C" void fn_80318BB0(void *arg0,void *arg1){
+#pragma global_optimizer off
 void *fn_803427D0(s32,s32);void *fn_8000D760(s32);void fn_80331200(void*,void*);
 extern s32 lbl_804E71A8[];
 u8 *link=M2C_FIELD(arg1,u8**,4);
@@ -3691,7 +3698,7 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     }
 }
 
-void fn_803248E0(u8 *arg0,s32 arg1,u8 *arg2) {
+void fn_803248E0(void *arg0,s32 arg1,void *arg2) {
 u16 fn_80324050(FKey*,u32,f32);
 f32 fn_80324140(void*,u32,f32);
 void *fn_80328C80(void*);
@@ -3721,8 +3728,9 @@ colorIndex=0;
 if((s32)group[4]>0) {
 for(;colorIndex<group[4];tracks++,colorIndex++) {
 track=group+*tracks;
-color=(s16)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),colorFrame)+bias);
-low=color < -1024 ? -1024 : color;
+value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),colorFrame);
+color=(s16)(value+bias);
+low=-1024; if(color>=-1024) low=color;
 high=low > 1023 ? 1023 : low;
 fn_80329000(arg2,track[1],high);
 }}
