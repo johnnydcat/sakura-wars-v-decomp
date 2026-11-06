@@ -8449,6 +8449,8 @@ s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
 
 #pragma push
 #pragma dont_inline off
+#pragma global_optimizer on
+#pragma opt_propagation on
 s32 fn_80376954(f32 *arg0,f32 *arg1){
 f32 fn_803A1194(void*);M2C_UNK fn_803A1100(f32*,f32*);f32 fn_803796EC(const void*,const void*);
 M2C_UNK fn_803A1010(void*,void*);f32 fn_80377790(void*,void*,f32*);M2C_UNK fn_803A1240(void*,s32,s32);f32 fn_8039DF18(f32);
@@ -14335,6 +14337,47 @@ s32 fn_803846C0(s32 *arg0, void **arg1, void *arg2, s32 *arg3, s32 *arg4, s32 ar
     }
     return lbl_80570AC0;
 }
+
+s32 fn_80385214(void *arg0, s32 a1, s32 a2, s32 a3) {
+ M2C_UNK fn_803A1240(void*,s32,s32); M2C_UNK fn_803A1018(s32,void*,void*);
+ M2C_UNK fn_803A1100(f32*,f32*); f32 fn_803A10FC(f32*,f32*); f32 fn_8039DF18(f32);
+ void fn_803A12B0(void*,void*,f32); M2C_UNK fn_803A11D0(f32*,void*,void*);
+ extern const f32 lbl_80575874,lbl_80575878,lbl_8057587C;
+ CollVec4 *arg1=(CollVec4*)a1,*arg2=(CollVec4*)a2,*arg3=(CollVec4*)a3;
+ CollVec4 edge1,edge2,dir,delta,cross2,cross1,normal,scaled;
+ CollVec4 t1,t2,t3,t4,t5;
+ CollVec4 raw1,raw2,raw3,raw4,raw5,raw6;
+ f32 inv,distance,u,margin,v;
+ fn_803A1240(&raw1,(s32)(arg1+1),(s32)arg1);t1=raw1;
+ edge1.x=t1.x;edge1.y=t1.y;edge1.z=t1.z;edge1.w=t1.w;
+ fn_803A1240(&raw2,(s32)(arg1+2),(s32)arg1);t2=raw2;
+ edge2.x=t2.x;edge2.y=t2.y;edge2.z=t2.z;edge2.w=t2.w;
+ if(fn_8039DF18(fn_803A10FC(&edge1.x,&edge2.x))<M2C_FIELD(M2C_FIELD(arg0,void**,4),f32*,0x10))return 0;
+ fn_803A1240(&raw3,(s32)arg2,(s32)arg1);t3=raw3;
+ delta.x=t3.x;delta.y=t3.y;delta.z=t3.z;delta.w=t3.w;
+ fn_803A1240(&raw4,(s32)arg3,(s32)arg2);t4=raw4;
+ dir.x=t4.x;dir.y=t4.y;dir.z=t4.z;dir.w=t4.w;
+ fn_803A1018((s32)&cross1,&dir,&edge2);
+ fn_803A1018((s32)&normal,&edge1,&edge2);
+ inv=fn_803A10FC(&cross1.x,&edge1.x);
+ if(fn_8039DF18(inv)<lbl_80575874)return 0;
+ inv=lbl_8057587C/inv;
+ if(M2C_FIELD(M2C_FIELD(arg0,void**,4),s32*,4) && fn_803A10FC(&normal.x,&dir.x)>lbl_80575878)return 0;
+ distance=inv*fn_803A10FC(&normal.x,&delta.x);
+ if(distance<lbl_80575878 || distance>lbl_8057587C)return 0;
+ margin=M2C_FIELD(M2C_FIELD(arg0,void**,4),f32*,0x1C);
+ fn_803A1018((s32)&cross2,&dir,&edge1);
+ u=inv*fn_803A10FC(&cross1.x,&delta.x);
+ v=-(inv*fn_803A10FC(&cross2.x,&delta.x));
+ if(u>=-margin && v>=-margin && u+v<=lbl_8057587C+margin){
+ fn_803A12B0(&raw5,&dir,distance);scaled=raw5;
+ fn_803A11D0(&raw6.x,arg2,&scaled);t5=raw6;
+ M2C_FIELD(arg0,f32*,8)=t5.x;M2C_FIELD(arg0,f32*,12)=t5.y;M2C_FIELD(arg0,f32*,16)=t5.z;M2C_FIELD(arg0,f32*,20)=t5.w;
+ fn_803A1100((f32*)((u8*)arg0+24),&normal.x);
+ M2C_FIELD(arg0,f32*,44)=fn_803A10FC(&scaled.x,&scaled.x);return 1;
+ }return 0;
+}
+
 #pragma pop
 #pragma use_lmw_stmw reset
 
