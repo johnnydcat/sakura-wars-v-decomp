@@ -10667,13 +10667,11 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
     u8 *p;
-    s32 sp8;
-    s32 *q;
+    s32 sp8[2];
 
     p = lbl_804552B8;
-    q = &sp8;
-    *q = M2C_FIELD(p, s32 *, 0);
-    M2C_FIELD(p, s32 *, 0) = *q;
+    sp8[0] = M2C_FIELD(p, s32 *, 0);
+    M2C_FIELD(p, s32 *, 0) = sp8[0];
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
@@ -13857,13 +13855,13 @@ void fn_80244D04(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_propagation off
 M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
  HookCallback *cb = &state->callbacks[0];
  if (cb->fn) {
- HookCallback_Invoke(cb);
+ cb->fn(cb->arg);
  if (state->depth == 0) state->state = 1;
  state->depth++;
  }
@@ -36311,19 +36309,14 @@ loop_1:
     return var_r3;
 }
 
-#pragma push
-#pragma scheduling off
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     u8 *table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, u8 **, 0x1FE4);
-    s32 (*fn)(void *, s32 *, s32, s32);
 
     if (table == NULL) {
         return 0;
     }
-    fn = *(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4);
-    return fn(arg0, arg3, arg4, 0);
+    return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
 }
-#pragma pop
 
 void fn_80280CB0(void) {
 
