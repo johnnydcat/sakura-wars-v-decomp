@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BtmInquiryParams { u8 mode, duration, responses, filter; u8 address[6]; } BtmInquiryParams;
 typedef struct BteSyncOptions { u32 txBandwidth, rxBandwidth; u16 maxLatency, voice; u16 packetTypes; } BteSyncOptions;
 extern u8 lbl_8041EB64[];
 extern u8 lbl_8041E590[];
@@ -979,7 +980,7 @@ u16 attrs[2];
 s32 count=1;
 u8 *base=lbl_804D8AF8;
 attrs[0]=lbl_80575398;attrs[1]=lbl_8057539A;
-for(;base[0x70]<23;base[0x70]++) {
+for(;base[0x70]<23U;base[0x70]++) {
 if(M2C_FIELD(base,u32*,12)&(1<<base[0x70])) {
 u8 *p=(u8*)fn_802D5A20(250);
 M2C_FIELD(base,u8**,0x14)=p;
@@ -996,10 +997,10 @@ fn_802D5CB0(M2C_FIELD(base,s32*,0x14));M2C_FIELD(base,s32*,0x14)=0;base[0x70]=23
 }
 }
 }
-if(base[0x70]>=23) {
+if(base[0x70]>=23U) {
+u8 *name;
 u8 *p=(u8*)fn_802D5A20(0x110);
 if(p) {
-u8 *name;
 M2C_FIELD(p,u16*,0)=0x208;M2C_FIELD(p,u32*,0x108)=M2C_FIELD(base,u32*,0x10);
 fn_802D8E14(p+8,base+0x1a);
 name=base+0x20;
@@ -4306,16 +4307,16 @@ void fn_802E8424(u8 *arg0, u8 *arg1, u8 arg2) {
     else p[0x83] = arg2;
     p[0x76] |= 0x10;
     memcpy(p + 0x25, arg1, 0x10);
-    if ((p[0x76] & 8) && (!(p[0x81] & 0x40) || p[0x85] != 0)) {
-        if (M2C_FIELD(lbl_804D8ED8, Cb *, 0x1914))
-            M2C_FIELD(lbl_804D8ED8, Cb *, 0x1914)(arg0, p + 0x22, p + 0x35, arg1, p[0x83]);
-        for (i = 0; i < 2; i++) {
-            if (((Cb *)(lbl_804D8ED8 + 0x1924))[i])
-                ((Cb *)(lbl_804D8ED8 + 0x1924))[i](arg0, p + 0x22, p + 0x35, arg1, p[0x83]);
-        }
+    if (!(p[0x76] & 8) || ((p[0x81] & 0x40) && p[0x85] == 0)) {
+        p[0x82] = 1;
         return;
     }
-    p[0x82] = 1;
+    if (M2C_FIELD(lbl_804D8ED8, Cb *, 0x1914))
+        M2C_FIELD(lbl_804D8ED8, Cb *, 0x1914)(arg0, p + 0x22, p + 0x35, arg1, p[0x83]);
+    for (i = 0; i < 2; i++) {
+        if (((Cb *)(lbl_804D8ED8 + 0x1924))[i])
+            ((Cb *)(lbl_804D8ED8 + 0x1924))[i](arg0, p + 0x22, p + 0x35, arg1, p[0x83]);
+    }
 }
 #pragma pop
 
