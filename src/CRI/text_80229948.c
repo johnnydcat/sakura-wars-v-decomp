@@ -25906,11 +25906,11 @@ void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
     }
 }
 
+#pragma dont_inline off
+#pragma inline_depth 8
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
- f64 x,product;
- s32 v;
  s32 i,j;
  CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
  const f64 *c=lbl_803D1648;
@@ -25920,20 +25920,16 @@ void fn_8026B7B4(void) {
  products=&t->products[0][0];scaled1=&t->scaled1[0][0];scaled2=&t->scaled2[0][0];
  for(i=0;i<8;i++) {
  for(j=0;j<8;j++) {
- product=c[i]*c[j];
+ f64 product=c[i]*c[j];
  products[i*8+j]=product;
- x=c[11]*product+c[10];
- if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
- scaled1[i*8+j]=v;
- x=c[12]*product+c[10];
- if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
- scaled2[i*8+j]=v;
+ scaled1[i*8+j]=CriFloorCoefficient(c[11]*product+c[10]);
+ scaled2[i*8+j]=CriFloorCoefficient(c[12]*product+c[10]);
  }
  }
  fn_8026B944();
 }
-
-#pragma use_lmw_stmw reset
+#pragma inline_depth reset
+#pragma dont_inline reset
 void fn_8026B920(void *arg0) {
     M2C_UNK memcpy();
     extern u8 lbl_80474060[];
@@ -32453,6 +32449,7 @@ void fn_802790B4(u8 *arg0) {
  }
 #pragma global_optimizer reset
 }
+#pragma pop
 
 
 s32 fn_802791F0(s32 arg0,s32 arg1,s32 arg2) {
