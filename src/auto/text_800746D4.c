@@ -28,7 +28,9 @@ static Vec3 lbl_803E8368 = { 1, 1, 1 };
 static Vec3 lbl_803E8374 = { 1, 1, 1 };
 extern const Vec3 lbl_803C9750;
 
+#pragma push
 #pragma use_lmw_stmw on
+#pragma scheduling 750
 void fn_800746D4(void) {
     Entry *t = lbl_803E7FC0.entries;
     t[0].pos = lbl_803E8338;
@@ -39,4 +41,4 @@ void fn_800746D4(void) {
     t[5].pos = lbl_803E8374;
     t[6].pos = lbl_803C9750;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
