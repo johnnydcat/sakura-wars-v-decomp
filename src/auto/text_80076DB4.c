@@ -293,6 +293,7 @@ void *fn_80077424(void *arg0, s32 arg1) {
 
 
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
 void *fn_8007747C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_800177E8();
     extern u8 lbl_803E8698[];
@@ -369,7 +370,6 @@ extern "C" void fn_8001169C(s32);
 extern "C" void fn_8007761C(void *arg0) {
     extern s32 lbl_8056FDFC[1];
     VChild *child;
-
     child = M2C_FIELD(arg0, VChild **, 0x44);
     if (child != NULL) {
         child->destroy();
@@ -381,7 +381,7 @@ extern "C" void fn_8007761C(void *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
         lbl_8056FDFC[0] -= 1;
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFFDFFF;
+        M2C_FIELD(arg0, s32 *, 4) &= 0xFFFFDFFF;
     }
 }
 
