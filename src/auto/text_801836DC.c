@@ -4975,7 +4975,7 @@ p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,6,0);
  for(j=0,value=row;j<5;j++,value++) {
  s32 id=*value;
  item=items;
- for(k=0;k<count;k++,item++) {actorId=M2C_FIELD(*item,s32*,0x94); if(id==actorId) hits++;}
+ for(k=0;k<count;k++,item++) {actorId=M2C_FIELD(*item,s32*,0x94); if(actorId==id) hits++;}
  }
  if(hits==needed) {selected=row[6];break;}
  }
@@ -15150,7 +15150,6 @@ void fn_801AEE68(s32 arg0) {
 void fn_801AF258(s32 arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     M2C_UNK fn_801AB88C(void *, s32);
-    M2C_UNK fn_801AB8CC(void *, s32, s32, s32);
     M2C_UNK fn_801AF384(s32, s32);
     s32 fn_8019F284(void *, s32);
     s32 fn_801C113C();
