@@ -870,6 +870,7 @@ M2C_UNK fn_802029FC(s32 arg0, s32 arg1) {
     s8 *s;
     void *p;
     void *q;
+    void *o;
 
     e = (u8 *)arg0 + arg1 * 0x28;
     slot = e + 0xA4;
@@ -878,9 +879,10 @@ M2C_UNK fn_802029FC(s32 arg0, s32 arg1) {
     M2C_FIELD(slot, f32 *, 0x20) = lbl_8057485C;
     pp = (void **)slot;
     for (i = 0; i < 3; i++, pp++) {
-        if (pp[3] != NULL) {
-            if (pp[3] != NULL) {
-                CallObjV08(pp[3], 1);
+        o = pp[3];
+        if (o != NULL) {
+            if (o != NULL) {
+                CallObjV08(o, 1);
             }
             pp[3] = NULL;
         }
@@ -925,21 +927,22 @@ M2C_UNK fn_802029FC(s32 arg0, s32 arg1) {
         if (s != NULL) {
             RcStr_Assign(&str, s);
         } else {
-            RcStr_Assign(&str, (s8 *)lbl_803C9200 + 0x14);
+            s = (s8 *)lbl_803C9200 + 0x14;
+            RcStr_Assign(&str, s);
         }
     } else {
         fn_80099060(sp20);
         fn_8009906C(sp20, M2C_FIELD(M2C_FIELD(slot, void **, 0), s32 *, 8));
-        RcStr_Init(&t1C, fn_80099074(sp20, M2C_FIELD(M2C_FIELD(slot, void **, 0), s32 *, 0xC)));
+        RcStr_InitFlag(&t1C, fn_80099074(sp20, M2C_FIELD(M2C_FIELD(slot, void **, 0), s32 *, 0xC)));
         fn_8009008C(&t18, &t1C, 0);
         RcStr_Assign(&str, t18 != NULL ? (s8 *)t18 + 0xC : lbl_8056FC10);
         RcStr_Release(&t18);
         RcStr_Release(&t1C);
     }
     if (M2C_FIELD(M2C_FIELD(slot, void **, 0), s16 *, 2) == 1) {
-        RcStr_Init(&t14, (s8 *)lbl_803C9200 + 0x2D);
+        RcStr_InitFlag(&t14, (s8 *)lbl_803C9200 + 0x2D);
         fn_803AC57C(&t10, &t14, &str);
-        RcStr_Init(&tC, (s8 *)lbl_803C9200 + 0x32);
+        RcStr_InitFlag(&tC, (s8 *)lbl_803C9200 + 0x32);
         fn_803AC57C(&t8, &t10, &tC);
         RcStr_Release(&str);
         q = t8;
@@ -1120,7 +1123,6 @@ f32 fn_80203544(void *arg0, void *arg1, void *arg2) {
 
 void fn_80203600(void *arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
-    M2C_UNK fn_802029FC(s32, s32);
     void fn_80203324(s32);
     u8 sp8[0x1B8];
     s32 n;
