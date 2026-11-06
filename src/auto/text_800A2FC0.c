@@ -20376,9 +20376,9 @@ case 0: fn_800CED80(arg0); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 1:
 p=M2C_FIELD(arg0,void**,0x84);
 if(p==0) break;
-if(M2C_FIELD(p,u32*,4)&0x80000000) break;
+if(*(u32*)((u8*)p+4)&0x80000000) break;
 {
-M2C_FIELD(p,TaskFlags*,4).b3=1;
+M2C_FIELD(p,u32*,4)|=0x10000000;
 next=M2C_FIELD(arg0,s32*,0x4C)+1;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572008;
 M2C_FIELD(arg0,s32*,0x4C)=next;
@@ -27885,8 +27885,6 @@ case 5: M2C_FIELD(arg0,Triple*,0x34)=lbl_803EDA4C; M2C_FIELD(arg0,s32*,0x4c)=0; 
 }
 }
 #pragma opt_common_subs off
-#pragma opt_common_subs off
-#pragma global_optimizer off
 void fn_800DE0C0(void *arg0) {
     M2C_UNK fn_800DE768(void *);
     void fn_800DE9AC(void *);
