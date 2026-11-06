@@ -528,6 +528,7 @@ extern "C" void fn_8029A410();
 extern "C" void fn_8029A5A0();
 extern "C" void fn_802AFB40();
 extern "C" void fn_802AF410();
+#pragma opt_common_subs off
 extern "C" void fn_802A8020(void *arg0) {
     struct Link {
         VNode *next;
