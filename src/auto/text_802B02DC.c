@@ -164,15 +164,11 @@ arg1->unk10=lbl_805751E8;
 return 1;
 }
 #pragma cplusplus reset
-static inline void *TableEntry_802B05F0(u8 *table, s32 off) {
-    return table + off;
-}
-
 s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     void fn_802AFBA0(void *, s32);
     s32 fn_802AFC20(void *, u32);
     void fn_802AFCB0(void *, s32);
-    void fn_802AFCD0(void *, s32);
+    void fn_802AFCD0(void *, u32);
     s32 fn_802AFCE0(void *, s32, s32);
     struct {
         void *unk0;
@@ -180,9 +176,12 @@ s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     } reader;
     s32 entry;
     s32 file;
+    u32 *table;
     s32 offset;
+    u32 ptr;
 
-    if (M2C_FIELD(arg0, u8 **, 8) == NULL) {
+    table = M2C_FIELD(arg0, u32 **, 8);
+    if (table == NULL) {
         fn_802AFBA0(&reader, arg3);
         offset = fn_802AFC20(&reader, arg1);
         if (offset == 0) {
@@ -192,14 +191,14 @@ s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
         return fn_802AFCE0(&entry, arg2, 0);
     }
     if (M2C_FIELD(*(void **) arg0, u16 *, 6) >= 0x101) {
-        if (arg1 >= M2C_FIELD(M2C_FIELD(arg0, u8 **, 8), u32 *, 8)) {
+        if (arg1 >= table[2]) {
             return 0;
         }
-        offset = M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + arg1 * 4, s32 *, 0xC) + (s32) M2C_FIELD(arg0, u8 **, 8);
+        ptr = table[arg1 + 3] + (u32) table;
     } else {
-        offset = M2C_FIELD(M2C_FIELD(arg0, u8 **, 8) + arg1 * 4, s32 *, 8) + (s32) M2C_FIELD(arg0, u8 **, 8);
+        ptr = table[arg1 + 2] + (u32) table;
     }
-    fn_802AFCD0(&file, offset);
+    fn_802AFCD0(&file, ptr);
     return fn_802AFCE0(&file, arg2, arg3);
 }
 
@@ -708,19 +707,23 @@ s32 fn_802B1770(AdpcmState *arg0, u8 arg1) {
     s32 idx;
     s32 yn1;
     s32 ps;
+
     ps = arg0->ps;
     yn1 = arg0->yn1;
     idx = ps >> 4;
     c0 = arg0->coef[idx][0];
     c1 = arg0->coef[idx][1];
-    result = (s16) yn1 * c0;
+    result = c0 * (s16) yn1;
     result += c1 * arg0->yn2;
     result += (s16) (1 << (ps & 0xF)) * ((s16) (arg1 << 12) >> 1);
     result >>= 10;
     result += 1;
     result >>= 1;
-    if (result > 0x7FFF) result = 0x7FFF;
-    else if (result < -0x8000) result = -0x8000;
+    if (result > 0x7FFF) {
+        result = 0x7FFF;
+    } else if (result < -0x8000) {
+        result = -0x8000;
+    }
     arg0->yn2 = yn1;
     arg0->yn1 = result;
     return result;
