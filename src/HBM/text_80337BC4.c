@@ -9,7 +9,7 @@ extern f32 lbl_80426128[128];
 #pragma pool_data on
 static inline s32 EnvelopeTime39E80(s32 value,s32 scale,u8 key,const u8 *constants) {
 f64 fn_8022458C(f64,f64);
-f32 base,scaled,result;
+f32 scaled,base,result;
 if(value==(s32)0x80000000) return 0;
 if(scale==(s32)0x80000000) {
 result=(f32)fn_8022458C(2.0,(f32)value/78643200.0f);
@@ -1082,20 +1082,21 @@ void fn_80339E80(void *arg0) {
 const u8 *constants=lbl_803D8538;
 void *params=M2C_FIELD(arg0,void**,0x14);
 s32 value=M2C_FIELD(params,s32*,0x18);
-s32 time;
+s32 time,step;
+void *decayParams;
 if(value==(s32)0x80000000) {
 M2C_FIELD(arg0,u32*,0x30)=1;M2C_FIELD(arg0,s32*,0x34)=0;
 if(M2C_FIELD(params,s32*,0x1c)==(s32)0x80000000){M2C_FIELD(arg0,u32*,0x30)=2;M2C_FIELD(arg0,s32*,0x34)=M2C_FIELD(params,s32*,0x20);}
 } else {
 time=EnvelopeTime39E80(value,M2C_FIELD(params,s32*,0x28),M2C_FIELD(arg0,u8*,0xe),constants)/3;
 if(time) {
-time=0x640000/time;
-M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;M2C_FIELD(arg0,s32*,0x3c)=time;
+step=0x640000/time;
+M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;M2C_FIELD(arg0,s32*,0x3c)=step;
 } else {M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x3c)=0x640000;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;}
 }
 if(M2C_FIELD(arg0,u32*,0x30)<2) {
-params=M2C_FIELD(arg0,void**,0x14);
-time=EnvelopeTime39E80(M2C_FIELD(params,s32*,0x1c),M2C_FIELD(params,s32*,0x2c),M2C_FIELD(arg0,u8*,0xd),constants)/3;
+decayParams=M2C_FIELD(arg0,void**,0x14);
+time=EnvelopeTime39E80(M2C_FIELD(decayParams,s32*,0x1c),M2C_FIELD(decayParams,s32*,0x2c),M2C_FIELD(arg0,u8*,0xd),constants)/3;
 if(time)M2C_FIELD(arg0,s32*,0x40)=-0x3c00000/time;
 else M2C_FIELD(arg0,s32*,0x40)=-0x3c00000;
 }
