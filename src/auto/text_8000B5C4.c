@@ -22228,7 +22228,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
 #undef OUT
 }
 
-f32 fn_8003E13C_tmp(f32 farg0, f32 farg1);
+#undef fn_8003E13C
 f32 fn_8003E13C(f32 farg0, f32 farg1) {
     f32 fn_80023428();
     return ((farg1 - farg0) * fn_80023428()) + farg0;
