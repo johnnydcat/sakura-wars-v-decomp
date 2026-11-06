@@ -8,12 +8,16 @@ extern f32 lbl_80426128[128];
 #pragma pool_data on
 static inline s32 EnvelopeTime39E80(s32 value,s32 scale,u8 key,const u8 *constants) {
 f64 fn_8022458C(f64,f64);
-f32 scaled,base;
+f32 base,scaled,result;
 if(value==(s32)0x80000000) return 0;
-if(scale==(s32)0x80000000) return (s32)(1000.0f*(f32)fn_8022458C(2.0,(f32)value/78643200.0f));
+if(scale==(s32)0x80000000) {
+result=(f32)fn_8022458C(2.0,(f32)value/78643200.0f);
+return (s32)(1000.0f*result);
+}
 scaled=(f32)scale;
 base=(f32)value;
-return (s32)(1000.0f*(f32)fn_8022458C(2.0,(base+scaled*lbl_80426128[key])/78642000.0f));
+result=(f32)fn_8022458C(2.0,(base+scaled*lbl_80426128[key])/78642000.0f);
+return (s32)(1000.0f*result);
 }
 #pragma pop
 typedef struct MidiSequence { u8 pad[10]; s16 division; s32 tracks, done; } MidiSequence;
@@ -1068,6 +1072,11 @@ void fn_80339E10(void *arg0) {
     o->unk3FC = o->unkFC;
 }
 
+#pragma push
+#pragma fp_contract off
+#pragma sdata2_threshold 0
+#pragma pool_data on
+#pragma global_optimizer off
 void fn_80339E80(void *arg0) {
 const u8 *constants=lbl_803D8538;
 void *params=M2C_FIELD(arg0,void**,0x14);
@@ -1092,7 +1101,7 @@ params=M2C_FIELD(arg0,void**,0x14);
 M2C_FIELD(arg0,s32*,0x44)=M2C_FIELD(params,s32*,0x20);
 M2C_FIELD(arg0,s32*,0x48)=M2C_FIELD(params,s32*,0x24);
 }
-
+#pragma pop
 void fn_8033A150(void *ptr) {
 EnvelopeState *arg0=ptr;
 extern s32 lbl_80426528[];
