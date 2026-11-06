@@ -1955,7 +1955,7 @@ void fn_802C1AF0(s32 arg0,s32 arg1){
  u8 address[6];void *p=lbl_804A6CD0[arg0];s32 level,status;u8 id;void *src;
  if(arg1==0){M2C_FIELD(p,s32*,0x8dc)=1;if(M2C_FIELD(p,void(**)(s32),0x8a4))M2C_FIELD(p,void(**)(s32),0x8a4)(arg0);}
  else{level=OSDisableInterrupts();status=M2C_FIELD(p,s32*,0x8bc);OSRestoreInterrupts(level);
- if(status!=-1){p=lbl_804A6CD0[arg0];level=OSDisableInterrupts();arg0=M2C_FIELD(p,u8*,0x8c3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(arg0);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}}
+ if(status!=-1){p=lbl_804A6CD0[arg0];level=OSDisableInterrupts();p=(void*)(u32)M2C_FIELD(p,u8*,0x8c3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0((u32)p);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}}
 }
 
 void fn_802C2B90(s32 arg0, s32 arg1) {
