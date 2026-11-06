@@ -15289,18 +15289,14 @@ void fn_800C2438(void *arg0, s32 arg1, s32 arg2) {
         fn_800C26B8(arg0, arg1, arg2);
         return;
     }
-    if (M2C_FIELD(arg0, s32 **, 0x2C) != NULL) {
-        temp_r0 = M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2];
-        if (temp_r0 != 0) {
-            if (arg1 ? 0 : 1) {
-                return;
-            }
-            fn_800C3308(arg1, temp_r0);
-            M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2] = 0;
-            fn_800C1D2C(arg0, (s32) buf, arg2);
-            fn_80379D08((const char *) (lbl_803B97A8 + 0xCA), buf);
-        }
+    if (M2C_FIELD(arg0, s32 **, 0x2C) == NULL ||
+        (temp_r0 = M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2]) == 0 || arg1 == 0) {
+        return;
     }
+    fn_800C3308(arg1, temp_r0);
+    M2C_FIELD(arg0, s32 **, 0x2C)[arg2 * 2] = 0;
+    fn_800C1D2C(arg0, (s32) buf, arg2);
+    fn_80379D08((const char *) (lbl_803B97A8 + 0xCA), buf);
 }
 
 s32 fn_800C24F4(void *arg0, s32 arg1) {
