@@ -1294,7 +1294,7 @@ f32 fn_802B5220(void *arg0) {
 }
 
 void fn_802B5230(void *arg0, f32 *out, s32 text, s32 count) {
-M2C_UNK fn_802B4C60();
+M2C_UNK fn_802B4C60(void *, void *, void *, s32);
 extern const f32 lbl_80575244;
 f32 box[4]; s32 pos=text; s32 end=text+count; f32 x;
 out[0]=lbl_80575244;out[2]=lbl_80575244;out[1]=lbl_80575244;out[3]=lbl_80575244;
