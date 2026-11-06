@@ -2185,10 +2185,10 @@ u8 fn_802EE880(s32 arg0) {
 #pragma global_optimizer off
 u32 fn_802EEC38(u32 arg0) {
  u32 fn_802F0FBC(u32); extern u8 lbl_804DBB98[];
- u8 *p;
+ u8 *p; u32 offset;
  if(!lbl_804DBB98[0x400]) return 1;
- if(arg0>16 || !lbl_804DBB98[arg0*0x34]) return 5;
- p=lbl_804DBB98+arg0*0x34;
+ if(arg0>16 || !lbl_804DBB98[offset=arg0*0x34]) return 5;
+ p=lbl_804DBB98+offset;
  if(p[0xA]) return 10;
  p[0xC]=1;
  return fn_802F0FBC(arg0);
