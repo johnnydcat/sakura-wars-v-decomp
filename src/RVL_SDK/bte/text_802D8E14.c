@@ -4160,6 +4160,8 @@ s32 fn_802E1F6C(s32 arg0) {
 }
 #pragma pop
 
+#pragma push
+#pragma opt_common_subs off
 void fn_802E2024(u8 *arg0,s32 arg1) {
  M2C_UNK fn_802D8E00(void*);
  void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8);
@@ -4167,6 +4169,7 @@ void fn_802E2024(u8 *arg0,s32 arg1) {
  M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8)=0;
  if(callback) {if(*arg0==0)callback(arg0+1);else callback(0);}
 }
+#pragma pop
 s32 fn_802E20B0(void (*arg0)(u8 *, u8 *)) {
     extern u8 lbl_804D8ED8[];
 
