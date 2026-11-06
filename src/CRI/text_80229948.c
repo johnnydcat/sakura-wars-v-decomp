@@ -98,6 +98,16 @@ typedef struct {
     int unkC54;
 } CriColorTables;
 
+static inline u8 *CriFindFrameById(void *obj, s32 id) {
+ s32 i; u8 *p=(u8*)obj+0x27F8;
+ for(i=0;i<16;i++,p+=0x110) if(M2C_FIELD(p,s32*,0x64)==id) return p;
+ return 0;
+}
+static inline u8 *CriFindFrameForBuffer(void *obj, void *buffer) {
+ s32 i; u8 *frames=(u8*)obj+0x27F8; u8 *p=(u8*)obj+0x1758;
+ for(i=0;i<16;i++,p+=0x88) if(p+8==buffer) return frames+i*0x110;
+ return 0;
+}
 static inline u8 *CriFindFrameSlot(void *obj, void *frame) {
  s32 i, n=M2C_FIELD(obj,s32*,0x27EC); u8 *entry=(u8*)obj+0x27F8;
  for(i=0;i<n;i++,entry+=0x110) { if(entry==frame) return (u8*)obj+i*0x88+0x1758; }
@@ -1371,10 +1381,9 @@ M2C_FIELD(*(void **)p,void (**)(void *),12)(p);
 } return;
 }
 arg0[1]=fn_8022F074(M2C_FIELD(arg0,void **,4));
-n=fn_8022F108(M2C_FIELD(arg0,void **,4));
-old=M2C_FIELD(arg0,s32 *,16);n-=old;
+n=fn_8022F108(M2C_FIELD(arg0,void **,4))-M2C_FIELD(arg0,s32 *,16);
 M2C_FIELD(arg0,s32 *,28)=n;
-if((u8)(arg0[1]-3)<=1) {M2C_FIELD(arg0,s32 *,16)=old+n;if (M2C_FIELD(arg0, void **,8) && (s8)arg0[2]==0) {
+if((u8)(arg0[1]-3)<=1) {M2C_FIELD(arg0,s32 *,16)+=n;if (M2C_FIELD(arg0, void **,8) && (s8)arg0[2]==0) {
 if(lbl_8044ED5C==1) fn_8022CC38(M2C_FIELD(arg0,s32 *,0x20),M2C_FIELD(arg0,s32 *,0x24));
 p=M2C_FIELD(arg0,void **,8); M2C_FIELD(arg0,void **,8)=0;
 M2C_FIELD(*(void **)p,void (**)(void *),12)(p);
@@ -24254,15 +24263,15 @@ M2C_UNK fn_8027EDBC(void) {
     extern void *lbl_8047726C[];
     extern u8 lbl_80477270[804];
     extern u8 lbl_80415534[];
-    M2C_UNK lockA;
-    M2C_UNK lockB;
     s32 x;
     s32 y;
+    M2C_UNK lockB;
+    M2C_UNK lockA;
     s32 (*cb)(void *, s32 *, s32 *);
     void **slots;
+    s32 i;
     void *p;
     void *obj;
-    s32 i;
     s32 step;
     s32 ok;
     s32 n;
