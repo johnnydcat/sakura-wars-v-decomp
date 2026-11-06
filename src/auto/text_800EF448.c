@@ -70,6 +70,9 @@ static inline BOOL IsTypeCategory(s32 type, s32 category) {
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
 typedef struct { f32 v[4]; } Vec4f_ED64;
+typedef struct { s32 v[15]; } DirectionTable15860;
+extern const Vec4i_ED64 lbl_803BCFB8;
+extern const DirectionTable15860 lbl_803BCFC8;
 static inline Vec4f_ED64 ActorPositionFC6F0(void *obj) {
  Vec4f_ED64 pos;
  pos.v[0]=M2C_FIELD(obj,f32*,0xBC);
@@ -40203,7 +40206,6 @@ void *fn_80146714(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_common_subs off
 void fn_80146798(void *arg0) {
 void fn_801C04AC(void*,s32,s32);
 M2C_UNK fn_801A5B18(void*,s32,s32,s32,s32,f32);
@@ -40216,7 +40218,7 @@ void *baseFirst,*entryFirst,*base,*entry,*p1,*p2,*p3,*p4,*p5,*p6;u32 countFirst,
 void **walkFirst,**listFirst,**walk,**list;
 u32 iFirst,i,n;
 s32 state,kind,action;
-s16 hp,rem,rounded,unit;
+s16 unit,rem,rounded,hp;
 s32 part;
 f32 speed;
 state=M2C_FIELD(arg0,s32*,0x34);
@@ -40265,7 +40267,9 @@ if(M2C_FIELD(p6,s16*,0x7C)<=0){M2C_FIELD(arg0,s32*,0x34)=7;return;}
 unit=M2C_FIELD(p6,s16*,0x7E);hp=M2C_FIELD(p6,s16*,0x7C);
 rem=(s16)(hp%unit);part=rem?rem:unit;rounded=(s16)((s16)(hp+(unit-part))/unit);
 n=M2C_FIELD(arg0,u32*,0x38);
-n=n<(u32)rounded?n:(rem=(s16)(hp%unit),part=rem?rem:unit,(s16)((s16)(hp+(unit-part))/unit));
+if(n<(u32)rounded) goto countReady;
+rem=(s16)(hp%unit);part=rem?rem:unit;n=(s16)((s16)(hp+(unit-part))/unit);
+countReady:
 M2C_FIELD(arg0,u32*,0x38)=n;
 if((s32)n==0){M2C_FIELD(arg0,s32*,0x34)=7;return;}
 fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),9,n,M2C_FIELD(lbl_8056FFBC,s32*,0xD40),1,lbl_80572EE0);
