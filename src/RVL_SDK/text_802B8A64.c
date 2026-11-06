@@ -2028,6 +2028,28 @@ s32 fn_802C2E40(s32 chan, s32 val) {
     return old;
 }
 
+s32 fn_802C3010(s32 arg0,u32 arg1) {
+extern void *lbl_804A6CD0[];
+M2C_UNK OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 fn_802C6C10(void *,u32,u8,s32);
+u8 *p;
+s32 status,ready,level;
+u32 current;
+p=lbl_804A6CD0[arg0];
+level=OSDisableInterrupts();
+ready=M2C_FIELD(p,s32 *,0x8DC);
+status=M2C_FIELD(p,s32 *,0x8BC);
+current=M2C_FIELD(p,u32 *,0x8B8);
+OSRestoreInterrupts(level);
+if(status==-1) return -1;
+if(ready==0) return -2;
+if(current==arg1) return 0;
+if(fn_802C6C10(p+0x160,arg1,p[0x98E],0)!=0) {
+level=OSDisableInterrupts();M2C_FIELD(p,u32 *,0x8B8)=arg1;OSRestoreInterrupts(level);return 0;
+}
+return -2;
+}
+
 void fn_802C30D0(s32 arg0,s32 arg1) {
 extern void *lbl_804A6CD0[];
 void *p=lbl_804A6CD0[arg0];
