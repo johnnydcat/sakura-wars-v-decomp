@@ -81,6 +81,11 @@ static inline void *ScnElem1Cb(void *o, u32 i) {
     if (i >= M2C_FIELD(M2C_FIELD(o, void **, 0x14), u32 *, 0x1C)) return NULL;
     return M2C_FIELD(o, void ***, 0x1C)[i];
 }
+static inline bool ScnTrySetDepth(void *root, s32 idx, u32 depth) {
+    if (M2C_FIELD(root, u32 **, 0x20)[idx] != 0 && depth >= M2C_FIELD(root, u32 **, 0x20)[idx]) return 0;
+    M2C_FIELD(root, u32 **, 0x20)[idx] = depth;
+    return 1;
+}
 static inline void ScnSetDepth(void *arg0, void *root, void *group, s32 idx, u32 depth) {
     u32 i;
     void *entry, *t;
