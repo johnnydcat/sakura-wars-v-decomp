@@ -1,6 +1,21 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 typedef struct { u32 field[12]; } HeapBlockD510;
+static inline void InitBlockD510(u8 *blk, u8 *heap, s32 len) {
+    *(s32 *)(blk + 0x4) = 0;
+    *(s32 *)(blk + 0x0) = 0x485A49;
+    *(s32 *)(blk + 0x8) = 0;
+    *(s32 *)(blk + 0xC) = 0;
+    *(s32 *)(blk + 0x10) = 0;
+    *(s32 *)(blk + 0x14) = 0;
+    *(u8 **)(blk + 0x18) = heap;
+    *(s32 *)(blk + 0x1C) = len;
+    *(s32 *)(blk + 0x24) = 0;
+    *(s32 *)(blk + 0x20) = 0;
+    *(s32 *)(blk + 0x28) = 0;
+    *(s32 *)(blk + 0x2C) = 0;
+}
+
 typedef struct { u32 words[20]; } PadExtension80;
 typedef struct { u32 x,y; } PadCopyPair;
 static inline void CopyPadSample(void *dst, const void *src) {
@@ -4725,16 +4740,16 @@ s32 fn_8036ED9C(s32 arg0,s32 arg1,s32 arg2,f32 *outX,f32 *outY) {
  *outX=lbl_8057572C; *outY=lbl_8057572C; return 0;
  }
  if(lbl_8057572C!=p[2]) {
- f32 sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- f32 sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
- sx/=p[2]; sy/=p[2];
- x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*sx);
- y=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
+ x=p[0]*M2C_FIELD(arg0,f32*,0x5C);
+ y=p[1]*M2C_FIELD(arg0,f32*,0x5C);
+ x/=p[2]; y/=p[2];
+ x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*x);
+ y=M2C_FIELD(arg0,f32*,0x58)*y+M2C_FIELD(arg0,f32*,0x50);
  } else {
- f32 sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- f32 sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
- x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*sx);
- y=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
+ x=p[0]*M2C_FIELD(arg0,f32*,0x5C);
+ y=p[1]*M2C_FIELD(arg0,f32*,0x5C);
+ x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*x);
+ y=M2C_FIELD(arg0,f32*,0x58)*y+M2C_FIELD(arg0,f32*,0x50);
  }
  result=0;
  if(M2C_FIELD(arg0,f32*,0x3C)<=x && x<=M2C_FIELD(arg0,f32*,0x44) && M2C_FIELD(arg0,f32*,0x40)<=y && y<=M2C_FIELD(arg0,f32*,0x48)) result=1;
