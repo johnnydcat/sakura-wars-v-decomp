@@ -35098,6 +35098,8 @@ void fn_8005E368(void *arg0, void *arg1) {
     fn_800230DC(arg0, arg1, type, (void *) ((char *) arg0 + 0x30), type2);
 }
 
+#pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_8005E3B4(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 void fn_80022978(void *);
 void fn_8037E2BC(void *);
@@ -35107,6 +35109,7 @@ extern const f32 lbl_80571668;
 extern const f32 lbl_8057166C;
 void *data;
 u32 raw;
+s32 kind;
 fn_80022978(arg0);
 M2C_FIELD(arg0,u8**,4)=lbl_803E6EF8;
 fn_8037E2BC((u8 *)arg0+0x30);
@@ -35126,15 +35129,17 @@ M2C_FIELD(arg0,u32*,0x14)|=0x40;
 }
 if(fn_80022E30(arg0)!=0) M2C_FIELD(arg0,u32*,0x14)|=0x40;
 data=M2C_FIELD(arg0,void**,0x2C);
-switch((s32)ABDA_SWAP32(M2C_FIELD(data,u32*,8))) {
+kind=(s32)ABDA_SWAP32(M2C_FIELD(data,u32*,8));
+switch(kind) {
 case -1: M2C_FIELD(arg0,s32*,0x9C)=0; break;
 case 0: M2C_FIELD(arg0,s32*,0x9C)=2; break;
 case 1: M2C_FIELD(arg0,s32*,0x9C)=1; break;
-default: M2C_FIELD(arg0,s32*,0x9C)=(s32)ABDA_SWAP32(M2C_FIELD(data,s32*,8)); break;
+default: M2C_FIELD(arg0,s32*,0x9C)=(s32)ABDA_SWAP32(M2C_FIELD(data,u32*,8)); break;
 }
 return (s32)arg0;
 }
-
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 void *fn_8005E518(void *arg0, s32 arg1) {
     M2C_UNK fn_8037E394(void *, s32);
     M2C_UNK fn_80022A28(void *, s32);
