@@ -2403,6 +2403,7 @@ void *fn_800A736C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void fn_800A73C4(void *arg0,void *arg1){
 s32 fn_8021C530(void*,void*);
@@ -2491,6 +2492,7 @@ M2C_FIELD(arg1,void**,0x154)=0;}
 ((M2C_UNK(*)(s32,void*))fn_800A8084)((s32)arg0,arg1);return;
 #pragma cplusplus reset
 }
+#pragma global_optimizer reset
 
 #pragma use_lmw_stmw on
 #pragma cplusplus on
