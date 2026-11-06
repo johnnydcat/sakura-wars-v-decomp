@@ -2067,8 +2067,8 @@ u8 fn_802AB760(void *arg0) {
 }
 
 void fn_802AB770(s32 arg0) {
-    void fn_802AB730(void *);
-    fn_802AB730((void *)(arg0 - 0xB4));
+    M2C_UNK fn_802AB730(s32);
+    fn_802AB730(arg0 - 0xB4);
 }
 
 #pragma dont_inline on
