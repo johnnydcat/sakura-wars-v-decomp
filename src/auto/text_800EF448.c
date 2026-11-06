@@ -248,6 +248,7 @@ extern "C" static inline void ActorVt_v18(void *obj, s32 value) { ((ActorVt *) o
 extern "C" static inline s32 ActorVt_IsActive(void *obj) { return ((ActorVt *) obj)->v25(); }
 extern "C" static inline s32 ActorVt_v21(void *obj) { return ((ActorVt *) obj)->v21(); }
 extern "C" static inline void ActorVt_v45(void *obj, s32 arg) { ((ActorVt *) obj)->v45(arg); }
+extern "C" static inline void ActorVt_v48(void *obj) { ((ActorVt *) obj)->v48(); }
 
 extern "C" s32 fn_801CC084(s32);
 extern "C" s32 fn_801C113C(void *);
@@ -41255,8 +41256,8 @@ void *fn_8013E738(void *arg0) {
     f32 fn_800B4758(s32);
     extern u8 lbl_80400D68[];
     extern f32 lbl_80572E38;
-    f64 temp_f1;
     f32 temp_f2;
+    f64 temp_f1;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
