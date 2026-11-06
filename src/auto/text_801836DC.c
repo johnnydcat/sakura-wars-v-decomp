@@ -25,6 +25,7 @@ if(ratio<lbl_80573830)ratio=lbl_80573830;
 return ratio<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0xA8);
 }
 static inline f32 ScriptLerp855E0(f32 end, f32 start, f32 rate) { return (end - start) * rate + start; }
+static inline u8 *ScriptElemBase855E0(void *obj) { return (u8 *) M2C_FIELD(obj, u8 **, 0x40); }
 extern s8 lbl_8056FFD8;
 extern s32 lbl_8056FFE0[2];
 extern u8 lbl_80405310[];
@@ -4339,22 +4340,24 @@ void *fn_8018F848(void *arg0) {
     void *p;
     s32 sel;
     s32 v;
+    s32 zero;
     f32 d;
 
     fn_801BE204(arg0);
+    zero = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_804055F0;
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_804055F0 + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x554B5441;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x60) = zero;
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_805733D8;
     M2C_FIELD(arg0, void **, 0x68) = NULL;
     M2C_FIELD(arg0, void **, 0x78) = NULL;
     M2C_FIELD(arg0, void **, 0x74) = NULL;
     M2C_FIELD(arg0, s32 *, 0x70) = -1;
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    p = ((void *(*)(s32, s32, s32, s32)) fn_800A6B60)(M2C_FIELD(arg0, s32 *, 0x60), 0x554B5441, (s32)(lbl_804055F0 + 0x38), (s32)lbl_804055F0);
+    M2C_FIELD(arg0, s32 *, 0x80) = zero;
+    M2C_FIELD(arg0, s32 *, 0x7C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x84) = zero;
+    p = ((void *(*)(s32, s32, s32, s32)) fn_800A6B60)(zero, 0x554B5441, (s32)(lbl_804055F0 + 0x38), (s32)lbl_804055F0);
     M2C_FIELD(p, u32 *, 0x18) |= 0x0EF08000;
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 1) {
         sel = M2C_FIELD(lbl_8056FF68, s32 *, 0x30);
@@ -16752,9 +16755,8 @@ extern char lbl_803C3488[];
 extern s32 lbl_8056FF68;
 f32 fn_80381588(u32);
 Vec4Copy trial, out, pos;
-f64 z,y,x,w;
-f32 step,scale;
-f32 jitterZ,jitterY;
+f32 step,jitterZ,scale,x,y,z,w;
+f32 jitterY;
 u32 old, i;
 void *entry;
 old=M2C_FIELD(lbl_8056FF68,u32*,8);
@@ -16764,17 +16766,17 @@ jitterZ=pos.z+((f32(*)(f32))fn_8039E128)(lbl_805736AC)-lbl_805736B0;
 jitterY=pos.y+((f32(*)(f32))fn_8039E128)(lbl_805736AC)-lbl_805736B0;
 pos.x=pos.x+((f32(*)(f32))fn_8039E128)(lbl_805736AC)-lbl_805736B0;
 pos.y=jitterY; pos.z=jitterZ; pos.w=lbl_805736B4;
-x=pos.x;y=pos.y;z=pos.z;w=pos.w;
+x=(f32)pos.x;y=(f32)pos.y;z=(f32)pos.z;w=(f32)pos.w;
 step=lbl_805736B8*M2C_FIELD(arg0,f32*,0x264);
 for(i=1;i<6;i++){
 scale=fn_80381588(i);
-trial.x=(f32)x-step*scale;trial.y=(f32)y;trial.z=(f32)z;trial.w=(f32)w;
+trial.y=y;trial.z=z;trial.w=w;trial.x=x-step*scale;
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
-trial.x=(f32)x+step*scale;trial.y=(f32)y;trial.z=(f32)z;trial.w=(f32)w;
+trial.y=y;trial.z=z;trial.w=w;trial.x=x+step*scale;
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
-trial.x=(f32)x;trial.y=(f32)y;trial.z=(f32)z-step*scale;trial.w=(f32)w;
+trial.x=x;trial.y=y;trial.z=z-step*scale;trial.w=w;
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
-trial.x=(f32)x;trial.y=(f32)y;trial.z=(f32)z+step*scale;trial.w=(f32)w;
+trial.x=x;trial.y=y;trial.z=z+step*scale;trial.w=w;
 if(fn_801B447C(arg0,arg1,&out,&trial))goto found;
 }
 if(old!=M2C_FIELD(arg1,u32*,0x454))fn_8019C7D0(lbl_8056FF88,old,0);
