@@ -2927,7 +2927,7 @@ s32 fn_8000F2F4(s32 arg0) {
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_8000F39C(s32 arg0) {
 extern s32 lbl_8043B210[24];
 extern const f32 lbl_80570CA0,lbl_80570CA4,lbl_80570CA8;
@@ -2955,27 +2955,27 @@ u16 unk4;
 u32 unk0;
 
 dest=(Unk8000F39C*)lbl_8043B210;
-unk0=M2C_FIELD((const void*)arg0,u32*,0x0);
-unk4=M2C_FIELD((const void*)arg0,u16*,0x4);
-unk6=M2C_FIELD((const void*)arg0,u16*,0x6);
-unk8=M2C_FIELD((const void*)arg0,f32*,0x8);
-unkC=M2C_FIELD((const void*)arg0,f32*,0xC);
-unk10=M2C_FIELD((const void*)arg0,f32*,0x10);
-unk14=M2C_FIELD((const void*)arg0,f32*,0x14);
-unk18=M2C_FIELD((const void*)arg0,u32*,0x18);
-unk1C=M2C_FIELD((const void*)arg0,u32*,0x1C);
-unk20=M2C_FIELD((const void*)arg0,u32*,0x20);
-unk24=M2C_FIELD((const void*)arg0,u32*,0x24);
-unk28=M2C_FIELD((const void*)arg0,u32*,0x28);
-unk2C=M2C_FIELD((const void*)arg0,u32*,0x2C);
-unk30=M2C_FIELD((const void*)arg0,u32*,0x30);
-unk34=M2C_FIELD((const void*)arg0,u32*,0x34);
-unk38=M2C_FIELD((const void*)arg0,u32*,0x38);
-unk3C=M2C_FIELD((const void*)arg0,u32*,0x3C);
-unk50=M2C_FIELD((const void*)arg0,u32*,0x50);
-unk54=M2C_FIELD((const void*)arg0,u32*,0x54);
-unk58=M2C_FIELD((const void*)arg0,u32*,0x58);
-unk5C=M2C_FIELD((const void*)arg0,u32*,0x5C);
+unk0=M2C_FIELD(arg0,u32*,0x0);
+unk4=M2C_FIELD(arg0,u16*,0x4);
+unk6=M2C_FIELD(arg0,u16*,0x6);
+unk8=M2C_FIELD(arg0,f32*,0x8);
+unkC=M2C_FIELD(arg0,f32*,0xC);
+unk10=M2C_FIELD(arg0,f32*,0x10);
+unk14=M2C_FIELD(arg0,f32*,0x14);
+unk18=M2C_FIELD(arg0,u32*,0x18);
+unk1C=M2C_FIELD(arg0,u32*,0x1C);
+unk20=M2C_FIELD(arg0,u32*,0x20);
+unk24=M2C_FIELD(arg0,u32*,0x24);
+unk28=M2C_FIELD(arg0,u32*,0x28);
+unk2C=M2C_FIELD(arg0,u32*,0x2C);
+unk30=M2C_FIELD(arg0,u32*,0x30);
+unk34=M2C_FIELD(arg0,u32*,0x34);
+unk38=M2C_FIELD(arg0,u32*,0x38);
+unk3C=M2C_FIELD(arg0,u32*,0x3C);
+unk50=M2C_FIELD(arg0,u32*,0x50);
+unk54=M2C_FIELD(arg0,u32*,0x54);
+unk58=M2C_FIELD(arg0,u32*,0x58);
+unk5C=M2C_FIELD(arg0,u32*,0x5C);
 
 M2C_FIELD(lbl_8043B210,u32*,0)=unk0;
 dest->unk4=unk4;
@@ -3003,7 +3003,7 @@ dest->unk44=lbl_80570CA4;
 dest->unk48=lbl_80570CA8;
 dest->unk4C=lbl_80570CA8;
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 void fn_8000F4B0(s32 arg0) {
     s32 fn_8000F60C(u32);
     s32 fn_8000F660(u32);
@@ -29433,17 +29433,14 @@ s32 fn_8004F61C(void) {
 void fn_8004F624(void *arg0) {
  s32 fn_80022E70(void *);
  f32 fn_8039DF18(f32);
- void *p;
  M2C_FIELD(arg0,void **,0x30)=M2C_FIELD(arg0,void **,0x1C);
  while(M2C_FIELD(arg0,void **,0x30) && fn_80022E70(M2C_FIELD(arg0,void **,0x30))) {
  M2C_FIELD(arg0,void **,0x30)=M2C_FIELD(M2C_FIELD(arg0,void **,0x30),void **,0x1C);
  }
  if(M2C_FIELD(arg0,void **,0x30)) {
- p=M2C_FIELD(arg0,void **,0x2C);
- M2C_FIELD(arg0,f32 *,0x38)=lbl_805714B4/ReadSwapF32((f32 *)p+1);
- M2C_FIELD(arg0,f32 *,0x40)=lbl_805714B8*fn_8039DF18(ReadSwapF32((f32 *)p+2)-ReadSwapF32((f32 *)p+3));
- p=M2C_FIELD(arg0,void **,0x2C);
- M2C_FIELD(arg0,f32 *,0x3C)=lbl_805714B8*(ReadSwapF32((f32 *)p+2)+ReadSwapF32((f32 *)p+3));
+ M2C_FIELD(arg0,f32 *,0x38)=lbl_805714B4/ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,4));
+ M2C_FIELD(arg0,f32 *,0x40)=lbl_805714B8*fn_8039DF18(ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,8))-ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0xC)));
+ M2C_FIELD(arg0,f32 *,0x3C)=lbl_805714B8*(ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,8))+ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0xC)));
  M2C_FIELD(arg0,u32 *,0)|=0x10000000;
  } else M2C_FIELD(arg0,u32 *,0)|=0x40000000;
 }
@@ -33183,7 +33180,7 @@ void fn_80059708(void *arg0, s32 arg1) {
  }
  }
 }
-void fn_80059B48(void *arg0, f32 *out, f32 *base, f32 *spread) {
+void fn_80059B48(void *arg0, f32 *out, const f32 *base, const f32 *spread) {
 f32 fn_8039E128(f32);
 extern f32 lbl_805715C4;
 extern const f32 lbl_805715C8;
@@ -33198,7 +33195,7 @@ ow=base[3]+offset.w;
 oz=base[2]+offset.z;
 oy=base[1]+offset.y;
 ox=base[0]+offset.x;
-out[3]=ow; out[1]=oy; out[2]=oz; out[0]=ox;
+out[3]=ow; out[1]=oy; out[0]=ox; out[2]=oz;
 }
 #pragma global_optimizer reset
 void fn_80059C58(void *arg0, f32 *a, f32 *b) {
