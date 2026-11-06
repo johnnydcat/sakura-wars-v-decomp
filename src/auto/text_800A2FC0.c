@@ -6162,6 +6162,7 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #pragma use_lmw_stmw reset
 #pragma pop
+#pragma global_optimizer off
 s32 fn_800AEDE4(void *arg0, s32 arg1) {
 extern u8 lbl_803EC2B0[], lbl_803DF4E0[];
 extern void *lbl_805709A0;
@@ -6182,6 +6183,7 @@ if(arg1>0) fn_8000D810(arg0);
 }
 return (s32)arg0;
 }
+#pragma global_optimizer reset
 
 #pragma use_lmw_stmw on
 void *fn_800AEEC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
