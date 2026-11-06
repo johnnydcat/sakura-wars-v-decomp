@@ -13643,11 +13643,13 @@ void fn_80105B1C(void *arg0) {
     case 2:
         self->timer++;
         if (self->dir == 1) {
-            f32 z, y, x, k;
+            f32 z, y, x, k, bz, bx;
             obj = self->obj;
             k = lbl_80572668;
-            x = M2C_FIELD(obj, f32 *, 0xBC) + k;
-            z = M2C_FIELD(obj, f32 *, 0xC4) + lbl_80572634;
+            bx = M2C_FIELD(obj, f32 *, 0xBC);
+            bz = M2C_FIELD(obj, f32 *, 0xC4);
+            x = bx + k;
+            z = bz + lbl_80572634;
             y = M2C_FIELD(obj, f32 *, 0xC0) + lbl_80572634;
             M2C_FIELD(obj, f32 *, 0xBC) = x;
             M2C_FIELD(obj, f32 *, 0xC0) = y;
@@ -13656,11 +13658,13 @@ void fn_80105B1C(void *arg0) {
             M2C_FIELD(obj, u32 *, 0xA4) |= 0x2000000;
             M2C_FIELD(obj, u32 *, 0xB0) |= 0x40;
         } else {
-            f32 z, y, x, k;
+            f32 z, y, x, k, bz, bx;
             obj = self->obj;
             k = lbl_8057266C;
-            x = M2C_FIELD(obj, f32 *, 0xBC) + k;
-            z = M2C_FIELD(obj, f32 *, 0xC4) + lbl_80572634;
+            bx = M2C_FIELD(obj, f32 *, 0xBC);
+            bz = M2C_FIELD(obj, f32 *, 0xC4);
+            x = bx + k;
+            z = bz + lbl_80572634;
             y = M2C_FIELD(obj, f32 *, 0xC0) + lbl_80572634;
             M2C_FIELD(obj, f32 *, 0xBC) = x;
             M2C_FIELD(obj, f32 *, 0xC0) = y;
@@ -32248,10 +32252,10 @@ void fn_80131268(void *arg0) {
     extern const f32 lbl_80572C38, lbl_80572C3C, lbl_80572C44, lbl_80572C48, lbl_80572C4C, lbl_80572C50;
     extern const f32 lbl_80572C54, lbl_80572C58, lbl_80572C5C, lbl_80572C60, lbl_80572C64, lbl_80572C68, lbl_80572C6C;
     void *list[7];
-    u32 n;
     void *obj;
-    u32 i;
     void *p;
+    u32 n;
+    u32 i;
     f32 angle;
     obj = M2C_FIELD(arg0, void **, 0x2C);
     switch (M2C_FIELD(arg0, u32 *, 0x34)) {
@@ -32264,7 +32268,7 @@ void fn_80131268(void *arg0) {
     case 1:
         n = fn_801CC49C(list, 0);
         for (i = 0; i < n; i++) {
-            void *o2, *o1;
+            void *o1, *o2;
             p = list[i];
             fn_801C8D28(p);
             o1 = M2C_FIELD(arg0, void **, 0x2C);
