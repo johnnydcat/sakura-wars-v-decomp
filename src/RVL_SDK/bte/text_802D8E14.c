@@ -3498,6 +3498,8 @@ s32 fn_802E822C(s32 arg0,s8 arg1) {
  return 3;
 }
 
+#pragma push
+#pragma scheduling 7400
 void fn_802E82E8(void *arg0,u32 arg1) {
     void *fn_802E0E18(void *);
     s32 fn_8021864C(void *,void *,s32);
