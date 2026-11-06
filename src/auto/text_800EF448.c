@@ -5308,8 +5308,6 @@ void *fn_800F88F8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, void *ar
     return arg0;
 }
 
-#pragma global_optimizer reset
-
 void fn_800F8BBC(void *arg0) {
     M2C_UNK fn_801C8D28(void *);
     M2C_UNK fn_801965AC(void *);
