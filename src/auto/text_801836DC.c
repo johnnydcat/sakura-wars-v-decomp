@@ -27722,7 +27722,7 @@ extern const struct Quat lbl_803C4928;
 u8 query[0x88],capsule[0x88];CapsuleCA56C shape;u32 flags[5];RayCA56C first,second;
 struct Quat dir,delta,normal;
 struct V4 sum,diff,added;
-void *found=0;void **list,**cursor; struct V4 *dest; s32 count,i,id,mode;void *world,*sub,*hit,*other;u32 otherFlags; f32 threshold,margin;f32 vw,vz,vy,vx,py,pw,pz,px,otherRadius,radius;
+void *found=0;void **list,**cursor; struct V4 *dest; s32 count,i,id,mode;void *world,*sub,*hit,*other;u32 otherFlags; f32 threshold,margin;f32 baseY,height;f32 vw,vz,vy,vx,py,pw,pz,px,otherRadius,radius;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 count=M2C_FIELD(lbl_8056FFBC,s32*,0x3B4);list=(void**)((u8*)lbl_8056FFBC+0x228);
@@ -27752,7 +27752,7 @@ fn_80175364(flags,1);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
 sub=world;if(world)sub=(u8*)world+0x104;
 hit=fn_80060E00((u8*)world+0x48,sub,query,flags,1);
 if(!hit){fn_80174E6C(query,-1);return 0;}
-px=point->x;py=point->y;radius=M2C_FIELD(actor,f32*,0x264);py=py+radius;pz=point->z;pw=point->w;
+px=point->x;baseY=point->y;height=M2C_FIELD(actor,f32*,0x264);py=baseY+height;pz=point->z;pw=point->w;
 vx=((struct V4*)&dir)->x;vy=((struct V4*)&dir)->y;vz=((struct V4*)&dir)->z;vw=((struct V4*)&dir)->w;
 second.start.x=px;second.start.z=pz;second.start.w=pw;second.start.y=py;second.delta.x=vx;second.delta.y=vy;second.delta.z=vz;second.delta.w=vw;
 *(RayCA56C*)query=second;M2C_FIELD(query,s32*,0x40)=4;fn_8006063C(query+0x4C,query);
@@ -27778,7 +27778,7 @@ M2C_FIELD(capsule,s32*,0x40)=1;fn_8006063C(capsule+0x4C,capsule);
 fn_80175364(flags,6);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
 sub=world;if(world)sub=(u8*)world+0x104;
 if(fn_80060E00((u8*)world+0x48,sub,capsule,flags,-1)){fn_80174E6C(capsule,-1);fn_80174E6C(query,-1);return 0;}
-radius=M2C_FIELD(actor,f32*,0x264);M2C_FIELD(lbl_8056FFBC,f32*,0x78)-=radius;
+height=M2C_FIELD(actor,f32*,0x264);M2C_FIELD(lbl_8056FFBC,f32*,0x78)-=height;
 if(fn_801CA40C(actor,(f32*)((u8*)lbl_8056FFBC+0x74))){fn_80174E6C(capsule,-1);fn_80174E6C(query,-1);return 0;}
 fn_80174E6C(capsule,-1);fn_80174E6C(query,-1);return 1;
 }
