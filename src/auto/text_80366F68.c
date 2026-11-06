@@ -1597,6 +1597,7 @@ void fn_8036989C(void) {
 }
 
 #pragma global_optimizer off
+typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
 extern const f32 lbl_803D8D38[3][4]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
@@ -5138,15 +5139,13 @@ s32 fn_8036FA90(void *arg0, s32 arg1) {
 
 void fn_8039762C(void *);
 s32 fn_80397640(void *, s32);
-M2C_UNK fn_8036FAFC(void *arg0, void *arg1) {
+M2C_UNK fn_8036FAFC(void *arg0, void *) {
 RpshObj *obj=arg0;
-f32 one;
 f32 zero;
 obj->magic=0x52505348;
 fn_8039762C(&obj->body);
 zero=lbl_8057576C;
-one=lbl_80575768;
-obj->unk6C=one;
+obj->unk6C=lbl_80575768;
 obj->unk70=0;
 obj->unk68=zero;obj->unk5C=zero;obj->unk60=zero;obj->unk64=zero;
 obj->unk74=1;obj->unk78=0;obj->unk58=0;
