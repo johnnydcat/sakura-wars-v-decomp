@@ -1,14 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma opt_propagation off
-static inline void CopyPosition803932D0(f32 *dst, const f32 *src) {
-    f32 z, y, x;
-    x = src[0]; y = src[1]; z = src[2];
-    dst[0] = x; dst[1] = y; dst[2] = z;
-}
-#pragma pop
+
 
 
 typedef struct { f32 x, y, z, w; } V4M;
@@ -1119,11 +1111,11 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
     extern f32 lbl_805758D0;
     u8 *var_r31;
     u32 type;
+    f32 a;
     f32 one;
     f32 aa;
     f32 bb;
     f32 b;
-    f32 a;
 
     fn_8039EBF0((M2C_UNK) arg0, 0x50);
     M2C_FIELD(arg0, void **, 0x50) = NULL;
@@ -1142,11 +1134,9 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
                 b = M2C_FIELD(arg0, f32 *, 0x24);
                 aa = a * a;
                 bb = b * b;
-                a = one / a;
-                b = one / b;
                 M2C_FIELD(arg0, f32 *, 0x28) = aa;
-                M2C_FIELD(arg0, f32 *, 0x20) = a;
-                M2C_FIELD(arg0, f32 *, 0x24) = b;
+                M2C_FIELD(arg0, f32 *, 0x20) = one / a;
+                M2C_FIELD(arg0, f32 *, 0x24) = one / b;
                 M2C_FIELD(arg0, f32 *, 0x2C) = bb;
             }
             M2C_FIELD(arg0, void **, 0x50) = arg1;
@@ -3253,11 +3243,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 type=M2C_FIELD(arg0,const u32*,0)>>28;
-s32 mode;
-mode=0;
-lbl_80570AF0=type;
-switch(type) {
+s32 mode=0;
+u32 type=M2C_FIELD(arg0,u32*,0)>>28;
+switch(lbl_80570AF0=type) {
 case 0: case 1:
 if(lbl_8056FB10!=-1) return;
 break;
@@ -6150,7 +6138,7 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             for (j = 0; j < arg3; j++) {
                 src = &((V *)arg1)[k + j];
                 {
-                    f32 z, y, x;
+                    f64 z, y, x;
                     x = src->x;
                     y = src->y;
                     z = src->z;
@@ -8046,7 +8034,7 @@ void fn_8039740C(void *arg0, s32 arg1) {
     fn_80396C7C(arg0);
 }
 
-#pragma global_optimizer off
+#pragma dont_inline off
 M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void fn_8039EBFC();
     void fn_8039740C(void *, s32);
@@ -8085,9 +8073,7 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         fn_80396CB8((f32 *)out, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4));
         fn_80396CBC(out, M2C_FIELD(arg1, f32 *, 8));
         fn_80396D00(out, M2C_FIELD(arg1, f32 *, 0xC), M2C_FIELD(arg1, f32 *, 0x10));
-        c = M2C_FIELD(arg1, u32 *, 0x14);
-        M2C_FIELD(out, u32 *, 0x94) = M2C_FIELD(out, u32 *, 0x94) | M2C_FIELD(arg1, u32 *, 0x18);
-        M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), c);
+        ApplyFlags97450(out, M2C_FIELD(arg1,u32*,0x14), M2C_FIELD(arg1,u32*,0x18));
         arg3 += 4;
         arg4--;
         M2C_FIELD(out, s32 *, 0x9C) = arg2;
@@ -8097,7 +8083,7 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         arg1 += 0x40;
     }
 }
-#pragma global_optimizer reset
+#pragma dont_inline reset
 void fn_8039759C(void *arg0, const f32 *arg1) {
     void fn_8039EB40(void *arg0, const void *arg1);
     extern const f32 lbl_80575A10;
@@ -9676,12 +9662,13 @@ f32 fn_8039AE80(u32 arg0) {
 void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
     u32 base=(u64)(u32)arg0+offset;
+    u32 b, type, value;
     s32 displacement;
     s32 index=0;
     while(size>0 && p) {
-        u32 b=*p++;
-        u32 type=b&0xC0;
-        u32 value=b&0x3F;
+        b=*p++;
+        type=b&0xC0;
+        value=b&0x3F;
         size--;
         if(type==0x40) {
             index+=value;
