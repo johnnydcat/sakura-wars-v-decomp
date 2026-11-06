@@ -2805,7 +2805,6 @@ s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
     TRKDoStep();
     return 0;
 }
-#pragma global_optimizer reset
 
 s32 fn_80229258(void) {
     extern u8 gTRKCPUState[1072];
