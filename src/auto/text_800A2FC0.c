@@ -3895,7 +3895,7 @@ s32 fn_800A9A44(void) {
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
 #pragma opt_common_subs off
-#pragma opt_propagation off
+#pragma scheduling off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 *entry;
     s32 i;
@@ -3907,7 +3907,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     }
     return sum;
 }
-#pragma opt_propagation reset
+#pragma scheduling reset
 #pragma opt_common_subs reset
 
 s32 fn_800A9B78(void **arg0, s32 arg1) {
