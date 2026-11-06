@@ -3203,7 +3203,7 @@ void fn_8022FC10(void) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 fn_80245E70(s32 *);
-    M2C_UNK fn_8022F8CC(u8 *);
+    void fn_8022F8CC(void *);
     extern s32 lbl_804525E8[];
     extern u8 lbl_804525F0[];
     s32 var_r31;
@@ -35372,7 +35372,7 @@ s32 i,j,k,offset,blocks,base,empty;
 u32 state,selector;
 if(arg2%arg5!=0 || arg1%arg2!=0)return -100;
 if(key==NULL || arg5==0)return -100;
-if(CriKeyIsZero92680(key,arg5))return 0;
+if(CriKeyIsZero92680((u8*)arg4,arg5))return 0;
 blocks=arg1/arg2;offset=0;
 for(i=0;i<blocks;i++,offset+=arg2){
 state=key[5];base=arg3+i;
@@ -35389,7 +35389,7 @@ selector=(s16)a%9;
 if(key!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](key,params,output);
 state=selector+j;
 for(k=0;k<arg5;k++){
-dst[k]^=output[k];
+dst[k]=output[k]^dst[k];
 state*=output[k];
 }
 }
