@@ -16,6 +16,7 @@ typedef struct {
 extern u8 lbl_80415FB8[];
 #pragma cplusplus on
 typedef struct { u32 a,b,c,d,e,f,g,h,i,j,k,l,m,n,o; } FileInfo802B;
+extern "C" inline void CopyFileInfo802B(FileInfo802B *dst, const FileInfo802B *src) { *dst = *src; }
 #pragma cplusplus reset
 
 s32 fn_80304210(void *, void *, u32, u32, void *, s32);
@@ -57,6 +58,9 @@ struct VObj802B {
 extern "C" void *fn_802B2680(void *arg0, s32 arg1);
 extern "C" M2C_UNK fn_8000D810(void *);
 #pragma cplusplus reset
+void pad_03_802B242C_text(void) {
+}
+
 void fn_802B2430(s32 arg0, void *arg1) {
     void *p = M2C_FIELD(arg1, void **, 0x3C);
     void (*cb)(s32, void *, s32);
@@ -78,9 +82,11 @@ void fn_802B2460(s32 arg0, void *arg1) {
     }
 }
 
+#pragma opt_common_subs off
 Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     M2C_UNK fn_802B2390();
     s32 fn_80303CE0(s32, void *);
+    s32 state = 2;
     u8 *vt = lbl_80415FB8;
     arg0->unk6C = 0;
     *(u8 **) arg0 = vt;
@@ -89,7 +95,7 @@ Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 0x6D) = 0;
     M2C_FIELD(arg0, u8 *, 0x6E) = 0;
     M2C_FIELD(arg0, u8 *, 4) = 0;
-    arg0->unk68 = 2;
+    arg0->unk68 = state;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -109,7 +115,7 @@ Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     }
     return arg0;
 }
-
+#pragma opt_common_subs reset
 Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_UNK fn_802B2390();
  u8 *vt=lbl_80415FB8;
