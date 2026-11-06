@@ -1,5 +1,8 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern const u8 lbl_80575380[];
+extern const u16 lbl_80575388[];
+extern u8 lbl_8041A970[],lbl_8041A9AC[];
 static inline s32 VINegativePart(s32 value) { return value < 0 ? value : 0; }
 static inline s32 VIPositivePart(s32 value) { return value > 0 ? value : 0; }
 typedef struct GkiPoolEntry6510 { u8 *head, *tail; u16 size, count, used, peak; } GkiPoolEntry6510;
