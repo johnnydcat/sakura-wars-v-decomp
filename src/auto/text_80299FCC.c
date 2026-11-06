@@ -370,18 +370,6 @@ typedef struct AlarmOwner {
     u8 padA0[8];
 } AlarmOwner;
 
-void fn_8034B0C0(void *);
-
-static inline void AlarmOwner_Cancel0(AlarmOwner *o) {
-    fn_8034B0C0(o->alarm0);
-    o->flags[5 + 1] = 0;
-}
-
-static inline void AlarmOwner_Cancel1(AlarmOwner *o) {
-    fn_8034B0C0(o->alarm1);
-    M2C_FIELD(o, u8 *, 7) = 0;
-}
-
 typedef struct ListHead {
     s32 count;
     void *next;
