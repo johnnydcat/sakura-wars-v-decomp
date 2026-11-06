@@ -24461,6 +24461,7 @@ void *fn_800D7E14(void *arg0, s32 arg1) {
 
 void *fn_800D7E74(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
+    typedef struct { s32 a, b, c; } Vec12;
     extern const Triple lbl_803C9750;
     extern u8 lbl_803ED438[];
     extern const f32 lbl_80572090;
@@ -24468,7 +24469,7 @@ void *fn_800D7E74(void *arg0, s32 arg1) {
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 0) = 0x42544C53;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803ED438;
-    M2C_FIELD(arg0, Triple *, 0x34) = *(Triple *)&lbl_803C9750;
+    M2C_FIELD(arg0, Vec12 *, 0x34) = *(Vec12 *)&lbl_803C9750;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572090;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
