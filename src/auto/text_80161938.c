@@ -1879,13 +1879,15 @@ void fn_80164FE4(void *arg0, void *arg1) {
         M2C_FIELD(arg0, s32 *, 0x1D0) -= 1;
         return;
     }
-    while (p != NULL && (next = M2C_FIELD(p, void **, 0x134)) != NULL) {
+    while ((next = M2C_FIELD(p, void **, 0x134)) != NULL) {
         if (next == arg1) {
             M2C_FIELD(p, void **, 0x134) = M2C_FIELD(next, void **, 0x134);
             M2C_FIELD(arg0, s32 *, 0x1D0) -= 1;
             return;
         }
-        p = next;
+        if ((p = next) == NULL) {
+            return;
+        }
     }
 }
 
@@ -2313,17 +2315,12 @@ M2C_UNK fn_80165EDC(s32 arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80165F88(s32 arg0, s32 arg1) {
-    extern const char lbl_803C0978[];
-    s32 base;
-
-    base = arg0 + arg1 * 4;
-    if (M2C_FIELD(base, VChild **, 0x5C) != 0) {
-        fn_8000ECA8(lbl_803C0978 + 0xEE);
-    }
-    if (M2C_FIELD(base, VChild **, 0x5C) != 0) {
-        M2C_FIELD(base, VChild **, 0x5C)->destroy();
-        M2C_FIELD(base, VChild **, 0x5C) = 0;
-    }
+ extern const char lbl_803C0978[];
+ s32 base=arg0+arg1*4;
+ register VChild *child;
+ if(M2C_FIELD(base,VChild**,0x5C)) fn_8000ECA8(lbl_803C0978+0xEE);
+ child=M2C_FIELD(base,VChild**,0x5C);
+ if(child) { child->destroy(); M2C_FIELD(base,VChild**,0x5C)=0; }
 }
 
 #pragma cplusplus on
