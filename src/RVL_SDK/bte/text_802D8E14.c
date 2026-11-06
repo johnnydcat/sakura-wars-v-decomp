@@ -4452,7 +4452,7 @@ void *fn_802F7094(s32 arg0) {
 s32 fn_802F7124(void) {
  s32 result=0;
  u8 *p=lbl_804DBFA0+8;
- s32 i;
+ u8 i;
  for(i=0;i<4;i++,p+=0x5C) {
  if(p[0]) {
  u8 *q=M2C_FIELD(p,u8 **,8);
@@ -5091,6 +5091,23 @@ fn_802FD638(arg0,(s32)buffer);
 }
 }
 
+M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
+ void *fn_802D5BC0(s32); void fn_802FBB48(void *,s32,void *);
+ extern u8 lbl_804DC788[];
+ u8 *p=fn_802D5BC0(2);
+ u8 *out;
+ if(p) {
+ M2C_FIELD(p,u16 *,4)=12;
+ out=p+0x18;
+ p[0x14]=(arg2?2:0)|0x81;
+ p[0x15]=0x11;p[0x16]=arg1;p[0x17]=arg4;
+ if(arg2) *out++=0;else *out++=lbl_804DC788[11];
+ *out++=0;*out++=arg3;*out++=(u16)arg3>>8;*out++=0;*out++=arg5;
+ M2C_FIELD(p,u16 *,2)=10;
+ fn_802FBB48(arg0,0,p);
+ }
+}
+
 #pragma push
 #pragma scheduling on
 M2C_UNK fn_802FBDC8(void *arg0,s32 arg1) {
@@ -5503,11 +5520,11 @@ u32 fn_802FE7B4(void) {
             handle = 0x10000;
         }
         *(u32 *)(q + n * 0x298 + 8) = handle;
+        (*(u16 *)(q + 6))++;
         buf[0] = handle >> 24;
         buf[1] = handle >> 16;
         buf[2] = handle >> 8;
         buf[3] = handle;
-        (*(u16 *)(q + 6))++;
         fn_802FE9A8(handle, 0, 1, 4, buf);
         return *(u32 *)(q + (*(u16 *)(q + 6) - 1) * 0x298 + 8);
     }
@@ -5536,6 +5553,18 @@ void fn_802FED40(s32 arg0,s32 arg1,u32 arg2,u16 *arg3) {
  }
  fn_802FE9A8(arg0,arg1,6,p-buffer,buffer);
 }
+
+u8 *fn_802FF1D0(u8 *out,u32 count,u8 *entry) {
+ u8 *length;u8 *p;u32 i;s32 j;
+ *out++=0x35; length=out++;p=out;
+ for(i=0;i<count;i++,entry+=0x14){
+ if(M2C_FIELD(entry,u16*,0)==2){p[0]=0x19;p[1]=M2C_FIELD(entry,u16*,4)>>8;p[2]=M2C_FIELD(entry,u16*,4);p+=3;}
+ else if(M2C_FIELD(entry,u16*,0)==4){p[0]=0x1A;p[1]=M2C_FIELD(entry,u32*,4)>>24;p[2]=M2C_FIELD(entry,u32*,4)>>16;p[3]=M2C_FIELD(entry,u32*,4)>>8;p[4]=M2C_FIELD(entry,u32*,4);p+=5;}
+ else{*p++=0x1C;for(j=0;j<M2C_FIELD(entry,u16*,0);j++)*p++=entry[4+j];}
+ }
+ *length=p-length-1;return p;
+}
+
 #pragma pop
 #pragma pop
 
