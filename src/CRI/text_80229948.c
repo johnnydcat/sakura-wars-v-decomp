@@ -14391,7 +14391,6 @@ memset(&state->report,0,8);
 #pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
-#pragma optimization_level 1
 s32 fn_80245E70(s32 *arg0) {
     extern const u8 lbl_803CE0E0[440];
     HookState *state=&lbl_80460E38;
@@ -24693,7 +24692,7 @@ void fn_8025E518(void *,s32,s32 *,void *,void *);
 void fn_8025E83C(void *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
-s32 b8,b16,a16,a8;
+s32 a8,a16,b8,b16;
 s16 count;
 u8 *dst;
 a=M2C_FIELD(arg0,s32*,0xCDC);
@@ -24705,9 +24704,9 @@ fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0x
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
 a=M2C_FIELD(arg0,s32*,0xCDC);
 b=M2C_FIELD(arg0,s32*,0xCE0);
-a8=a*8; a*=16; b8=b*8; b16=b*16;
+a8=a*8; a*=16; b8=b*8; b*=16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
-offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
+offsets[1]=b+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
 dst=(u8*)arg0+0xAA0;
 c=M2C_FIELD(arg0,s32*,0xC38);
@@ -32799,6 +32798,7 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 *t = (s32 *)(arg0 + 0x38F8);
     s32 i;
     s32 addr;
+    s32 n;
 
     if (base == 0 || count == 0 || stride == 0) {
         t[0] = 0; t[1] = 0; t[2] = 0; t[3] = 0; t[4] = 0; t[5] = 0; t[6] = 0; t[7] = 0;
@@ -32811,16 +32811,17 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
+    n = 0;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
     t[3] = base;
-    t[4] = 0;
+    t[4] = n;
     addr = base + stride;
     for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
         t[5] = addr;
         addr += stride;
-        t[6] = 0;
+        t[6] = n;
         t += 2;
     }
     return 0;
@@ -41366,7 +41367,7 @@ void fn_8028AE84(void *arg0) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  s32 size;
  void fn_8028FE80(void);
@@ -41376,16 +41377,18 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  if(!arg0) return fn_8028FD98(lbl_803D28B0,0x12E,lbl_803D28B0+0x18,0,-101);
  if(M2C_FIELD(arg0,s16 *,0x34)!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
  size=M2C_FIELD(arg0,s32 *,0x18);
- switch(arg2) {
- case 0: break;
- case 1: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; break;
- case 2: arg1=size+arg1; break;
- default: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
- }
+ if(arg2==0) goto bounds;
+ if(arg2==1) goto current;
+ if(arg2==2) goto end;
+ goto invalid;
+ current: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; goto bounds;
+ end: arg1=size+arg1; goto bounds;
+ invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
+ bounds:
  if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
  M2C_FIELD(arg0,s32 *,0x14)=arg1; return arg1;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 s32 fn_8028B004(void *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
