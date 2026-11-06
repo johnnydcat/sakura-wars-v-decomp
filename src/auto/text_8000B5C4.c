@@ -2217,6 +2217,7 @@ extern "C" M2C_UNK fn_8000E018(u8 arg0, s32 arg1, s32 arg2) {
         buf[i] = lbl_803DF4F0[(i % 3) * 0x100 + buf[i]];
     }
 }
+#pragma use_lmw_stmw reset
 
 #pragma push
 #pragma dont_inline on
