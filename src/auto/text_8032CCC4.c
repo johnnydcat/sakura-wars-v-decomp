@@ -330,7 +330,7 @@ extern "C" void fn_8032D680(void *arg0, Vec2f8032 *arg1, void *arg2, Rect8032 *a
     void fn_80325540(s32, u8);
     void fn_80325B90(void *, void *, u8, s32, void *, u8);
     extern u8 lbl_80424138[];
-    extern const f32 lbl_803D84B8;
+    extern const f32 lbl_803D84B8[];
     f32 sp50[2];
     f32 sp48[2], sp40[2];
     f32 sp38[4], sp28[4], sp18[4], sp8[4];
@@ -359,8 +359,8 @@ extern "C" void fn_8032D680(void *arg0, Vec2f8032 *arg1, void *arg2, Rect8032 *a
     f5 = (f32)lbl_80424138[i2];
     f2 = (f32)lbl_80424138[i1];
     f8 = arg3->y0;
-    sp40[0] = lbl_803D84B8;
-    sp40[1] = lbl_803D84B8;
+    sp40[0] = lbl_803D84B8[0];
+    sp40[1] = lbl_803D84B8[0];
     sp48[0] = f11;
     sp48[1] = f10;
     sp38[0] = sp50[0];
@@ -499,22 +499,17 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     s32 fn_80325490(void *, u8);
     void fn_80325540(s32, u8);
     void fn_80325B90(void *, void *, u8, s32, void *, u8);
-    extern u8 lbl_80424138[];
-    extern const f32 lbl_803D84B8;
-    f32 src[2];
+    extern const f32 lbl_803D84B8[];
+    f32 q3[2], q2[2], q1[2], q0[2];
+    s32 colors[4];
     f32 pos[2];
     f32 size[2];
-    s32 colors[4];
-    f32 q0[2], q1[2], q2[2], q3[2];
     s32 base;
     s32 ret;
-    u8 *T;
-    u8 i1, i2;
-    f32 fx, fy;
 
     colors[0] = -1; colors[1] = -1; colors[2] = -1; colors[3] = -1;
-    size[0] = lbl_803D84B8;
-    size[1] = lbl_803D84B8;
+    size[0] = lbl_803D84B8[0];
+    size[1] = lbl_803D84B8[0];
     base = fn_80325490(0, arg4);
 
     ret = M2C_FIELD(arg2, Sub8032D570 **, 4)->v0C(base, arg4);
@@ -522,17 +517,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     pos[1] = arg1->y;
     size[0] = M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x1;
     size[1] = arg3->y0;
-    T = lbl_80424138 + arg2[0] * 10;
-    Vec2f8032 v1 = fn_8032A1C0(M2C_FIELD(arg2, void **, 4), 0);
-    src[0] = v1.x; src[1] = v1.y;
-    i1 = T[9];
-    i2 = T[8];
-    fx = size[0] / ((f32)(T[i2 + 2] - T[i2]) * src[i2]);
-    fy = size[1] / ((f32)(T[i1 + 4] - T[i1]) * src[i1]);
-    q2[i2] = T[i2]; q0[i2] = T[i2];
-    q1[i1] = T[i1]; q0[i1] = T[i1];
-    q1[i2] = q3[i2] = T[i2] + fx;
-    q2[i1] = q3[i1] = T[i1] + fy;
+    SetPieceUV8032(q0, q1, q2, q3, size, arg2[0], fn_8032A1C0(M2C_FIELD(arg2, void **, 4), 0), 0, 2, 4);
     fn_80325540(ret, 1);
     fn_80325B90(pos, size, 1, (s32)q0, ret != 0 ? (void *)colors : NULL, arg4);
 
@@ -541,17 +526,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     pos[1] = arg1->y;
     size[0] = arg3->x1;
     size[1] = M2C_FIELD(arg0, f32 *, 0x50) - arg3->y1;
-    T = lbl_80424138 + arg2[8] * 10;
-    Vec2f8032 v2 = fn_8032A1C0(M2C_FIELD(arg2, void **, 0xC), 0);
-    src[0] = v2.x; src[1] = v2.y;
-    i1 = T[9];
-    i2 = T[8];
-    fx = size[0] / ((f32)(T[i2] - T[i2 + 2]) * src[i2]);
-    fy = size[1] / ((f32)(T[i1 + 6] - T[i1 + 2]) * src[i1]);
-    q3[i2] = T[i2 + 2]; q1[i2] = T[i2 + 2];
-    q0[i1] = T[i1 + 2]; q1[i1] = T[i1 + 2];
-    q0[i2] = q2[i2] = T[i2 + 2] + fx;
-    q3[i1] = q2[i1] = T[i1 + 2] + fy;
+    SetPieceUV8032(q1, q0, q3, q2, size, arg2[8], fn_8032A1C0(M2C_FIELD(arg2, void **, 0xC), 0), 2, 0, 6);
     fn_80325540(ret, 1);
     fn_80325B90(pos, size, 1, (s32)q0, ret != 0 ? (void *)colors : NULL, arg4);
 
@@ -560,17 +535,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     pos[1] = arg1->y + M2C_FIELD(arg0, f32 *, 0x50) - arg3->y1;
     size[0] = M2C_FIELD(arg0, f32 *, 0x4C) - arg3->x0;
     size[1] = arg3->y1;
-    T = lbl_80424138 + arg2[0x18] * 10;
-    Vec2f8032 v3 = fn_8032A1C0(M2C_FIELD(arg2, void **, 0x1C), 0);
-    src[0] = v3.x; src[1] = v3.y;
-    i1 = T[9];
-    i2 = T[8];
-    fx = size[0] / ((f32)(T[i2 + 4] - T[i2 + 6]) * src[i2]);
-    fy = size[1] / ((f32)(T[i1 + 2] - T[i1 + 6]) * src[i1]);
-    q1[i2] = T[i2 + 6]; q3[i2] = T[i2 + 6];
-    q2[i1] = T[i1 + 6]; q3[i1] = T[i1 + 6];
-    q2[i2] = q0[i2] = T[i2 + 6] + fx;
-    q1[i1] = q0[i1] = T[i1 + 6] + fy;
+    SetPieceUV8032(q3, q2, q1, q0, size, arg2[0x18], fn_8032A1C0(M2C_FIELD(arg2, void **, 0x1C), 0), 6, 4, 2);
     fn_80325540(ret, 1);
     fn_80325B90(pos, size, 1, (s32)q0, ret != 0 ? (void *)colors : NULL, arg4);
 
@@ -579,17 +544,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     pos[1] = arg1->y + arg3->y0;
     size[0] = arg3->x0;
     size[1] = M2C_FIELD(arg0, f32 *, 0x50) - arg3->y0;
-    T = lbl_80424138 + arg2[0x10] * 10;
-    Vec2f8032 v4 = fn_8032A1C0(M2C_FIELD(arg2, void **, 0x14), 0);
-    src[0] = v4.x; src[1] = v4.y;
-    i1 = T[9];
-    i2 = T[8];
-    fx = size[0] / ((f32)(T[i2 + 6] - T[i2 + 4]) * src[i2]);
-    fy = size[1] / ((f32)(T[i1] - T[i1 + 4]) * src[i1]);
-    q0[i2] = T[i2 + 4]; q2[i2] = T[i2 + 4];
-    q3[i1] = T[i1 + 4]; q2[i1] = T[i1 + 4];
-    q3[i2] = q1[i2] = T[i2 + 4] + fx;
-    q0[i1] = q1[i1] = T[i1 + 4] + fy;
+    SetPieceUV8032(q2, q3, q0, q1, size, arg2[0x10], fn_8032A1C0(M2C_FIELD(arg2, void **, 0x14), 0), 4, 6, 0);
     fn_80325540(ret, 1);
     fn_80325B90(pos, size, 1, (s32)q0, ret != 0 ? (void *)colors : NULL, arg4);
 }
