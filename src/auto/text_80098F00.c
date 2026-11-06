@@ -2274,11 +2274,11 @@ extern "C" s32 fn_8000ED4C(const char *,...);
 #pragma opt_loop_invariants off
 extern "C" s32 fn_8009D604(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern const char lbl_803B8AD8[];
- s32 count=M2C_FIELD(arg0,const s32*,4);
+ s32 count=((s32*)arg0)[1];
  s32 offset=0;
  s32 hash=(arg1+(arg1>>8))%17;
  for(s32 i=0;i<count;++i,offset+=0x54){
- u8 *entry=M2C_FIELD(arg0,u8**,0)+offset;
+ u8 *entry=((u8**)arg0)[0]+offset;
  u32 key=M2C_FIELD(entry,u32*,8);
  if(key){
  s32 range=0;
@@ -3293,26 +3293,31 @@ void fn_8009FC2C(void *arg0) {
  }
 }
 #pragma opt_propagation reset
+#pragma push
+#pragma opt_propagation off
 void fn_8009FE24(void *arg0) {
  Variant a,b;
- Variant *p;
+Variant *p;
  s32 t=M2C_FIELD(arg0,s32 *,0x38);
  if(M2C_FIELD(arg0,s32 *,0x24)==1 || t==1) {
  f32 x=VariantFloat((Variant *)((u8*)arg0+0x14));
  f32 y=VariantFloat((Variant *)((u8*)arg0+0x28));
- p=&a; a.obj=0; a.value.i=x<y; a.type=0;
+ p=&a;
+ a.obj=0; a.value.i=x<y; a.type=0;
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
- fn_8009AE54((s32)arg0+0x29C,p);
- if(&p->obj!=0 && p->obj!=0){void *obj=p->obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
+fn_8009AE54((s32)arg0+0x29C,p);
+ if(&p->obj!=0 && a.obj!=0){void *obj=a.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)((u8*)arg0+0x14));
  s32 y=VariantInt((Variant *)((u8*)arg0+0x28));
- p=&b; b.obj=0;b.value.i=x<y;b.type=0;
+ p=&b;
+ b.obj=0;b.value.i=x<y;b.type=0;
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
- fn_8009AE54((s32)arg0+0x29C,p);
- if(&p->obj!=0 && p->obj!=0){void *obj=p->obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
+fn_8009AE54((s32)arg0+0x29C,p);
+ if(&p->obj!=0 && b.obj!=0){void *obj=b.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
  }
 }
+#pragma pop
 
 #pragma opt_propagation off
 void fn_800A001C(void *arg0) {
