@@ -112,6 +112,15 @@ extern "C" void fn_8000D810();
 u32 strlen(const char *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 
+static inline void PushInt8009B1B0(void *root,s32 value) {
+ void *fn_803AF448(void*);
+ void *p=fn_803AF448(root),*obj;
+ M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=0;M2C_FIELD(p,s32*,12)=value;
+ obj=M2C_FIELD(p,void**,8);
+ if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
+ M2C_FIELD(p,void**,8)=0;
+}
+
 static inline void StrRef_init(void **self, const char *s) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     u32 flag;
