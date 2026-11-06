@@ -26,6 +26,7 @@ static u8 lbl_8041F0F8[208] =
 "RFCOMM_BufDataInd LCID:0x%x\0"
 "RFCOMM_CongestionStatusInd dropped LCID:0x%x\0\0\0\0"
 "RFCOMM_CongestionStatusInd LCID:0x%x";
+#pragma options align=reset
 extern u8 lbl_8041F088[];
 extern u8 lbl_8041BDA0[];
 extern u8 *lbl_8056F6B0;
@@ -716,6 +717,8 @@ void fn_802D9AB0(void) {
 }
 
 #pragma push
+#pragma optimization_level 4
+#pragma scheduling on
 #pragma dont_inline on
 #pragma global_optimizer off
 void fn_802D9B34(void *arg0) {
@@ -2862,7 +2865,7 @@ void fn_802E5B18(s32 arg0) {
     }
 }
 
-#pragma opt_propagation off
+#pragma global_optimizer off
 void fn_802E5B9C(u32 arg0, s16 arg1) {
     void fn_802E0804(s32);
     u8 n = 0;
@@ -2899,7 +2902,7 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
         }
     }
 }
-#pragma opt_propagation reset
+#pragma global_optimizer reset
 void fn_802E5CB0(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
     extern u8 lbl_804D8ED8[];
@@ -5010,20 +5013,20 @@ void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
  }
 }
 
-void *fn_802F6748(void *arg0) {
+void *fn_802F6748(BteChannel6748 *arg0) {
 BteChannel6748 *p=M2C_FIELD(lbl_804DBFA0, BteChannel6748 **, 0x7B0);
 if(!p)return 0;
 M2C_FIELD(lbl_804DBFA0, void **, 0x7B0)=p->next;
 p->active=1;
 p->id=(u16)((p-(BteChannel6748 *)(lbl_804DBFA0+0x178)))+0x40;
 p->owner=arg0;
-if(!M2C_FIELD(arg0,void **,8)){
-M2C_FIELD(arg0,void **,12)=p; M2C_FIELD(arg0,void **,8)=p;
+if(!arg0->next){
+arg0->prev=p; arg0->next=p;
 p->next=0; p->prev=0;
 }else{
-p->next=0; p->prev=M2C_FIELD(arg0,void **,12);
-M2C_FIELD(M2C_FIELD(arg0,void **,12),void **,8)=p;
-M2C_FIELD(arg0,void **,12)=p;
+p->next=0; p->prev=arg0->prev;
+arg0->prev->next=p;
+arg0->prev=p;
 }
 p->unk3C=0xFFFF;
 p->unk3A=0x2A0; p->unk38=0x2A0;
