@@ -141,9 +141,8 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma auto_inline off
 #pragma use_lmw_stmw on
-#pragma always_inline on
 void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     typedef struct {
         void *vtable;
