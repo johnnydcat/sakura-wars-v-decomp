@@ -6561,18 +6561,18 @@ void fn_80348990(s32 arg0, s32 *arg1) {
     *arg1 = 1;
 }
 
+#pragma global_optimizer off
 s32 fn_803489A0(char *arg0) {
-    char *strcpy(char *, const char *);
-    s32 nandIsInitialized(void);
-    extern u8 s_homeDir_804EDC00[720];
-
-    if (nandIsInitialized() == 0) {
-        return -0x80;
-    }
-    strcpy(arg0, (char *) s_homeDir_804EDC00);
-    return 0;
+char *strcpy(char *,const char *);
+extern s32 s_libState_805706A8;
+extern u8 s_homeDir_804EDC00[720];
+s32 ready;
+if(s_libState_805706A8==2) ready=1; else ready=0;
+if(!ready) return -128;
+strcpy(arg0,(char*)s_homeDir_804EDC00);
+return 0;
 }
-
+#pragma global_optimizer reset
 M2C_UNK fn_80348A00(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
 
