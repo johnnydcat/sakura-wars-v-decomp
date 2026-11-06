@@ -16750,7 +16750,6 @@ void fn_8025B0C0(s32 arg0) {
     M2C_UNK fn_8025C3FC();
     M2C_UNK fn_8025C5A4();
     void fn_8025CCC8(void);
-extern s8 lbl_80472798[128];
     void fn_8025CEF4(void);
     M2C_UNK fn_8025D120();
     M2C_UNK fn_8025D5BC();
