@@ -1617,9 +1617,9 @@ void fn_802DCEAC(u8 *arg0,u8 *arg1) {
 M2C_UNK memset(void*,s32,s32); void fn_802DE3E0(void*,s32,void*); void fn_802DEA70(u8*); void fn_802DEC00(void);
 s32 fn_802EEB70(u32); u32 fn_802EEC38(u32); void fn_802EEE7C(void*,u8);
 extern u8 lbl_8041AC80[],lbl_8041ACA0[],lbl_804D8CA8[],lbl_8056F6F8[8];
-BteConnectionEvent event;u8 status;
+u8 event[8];u8 status;
 if((u8)lbl_80570448>=5U)fn_802D87A0((void*)0x504,lbl_8041AC80,*arg1);
-memset(&event,0,8);event.handle=arg0[0x16];fn_802D8E14(event.address,arg0+8);
+memset(event,0,8);event[7]=arg0[0x16];fn_802D8E14(event,arg0+8);
 status=*arg1;
 if(!status) {
 if(!arg0[0x19]){
@@ -1628,8 +1628,8 @@ if(status){if((u8)lbl_80570448>=5U)fn_802D87A0((void*)0x504,lbl_8041ACA0,status)
 }else fn_802DE3E0(arg0,0x170B,0);
 }
 if(status) {
-if(*arg1==255)event.status=10;else event.status=7;
-M2C_FIELD(lbl_804D8CA8,void(**)(s32,void*),0x224)(2,&event);
+if(*arg1==255)event[6]=10;else event[6]=7;
+M2C_FIELD(lbl_804D8CA8,void(**)(s32,void*),0x224)(2,event);
 fn_802DE3E0(arg0,0x1701,0);
 if(!arg0[0x15]&&!arg0[0x19])fn_802DEA70(arg0);
 fn_802DEC00();
@@ -5907,6 +5907,8 @@ s32 fn_802F3688(u32 arg0) {
     return 1;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802F36F8(void *arg0) {
     void fn_802F1CB0(void *, u32, void *);
     void fn_802F541C(void *);
@@ -5959,6 +5961,7 @@ void fn_802F36F8(void *arg0) {
         }
     }
 }
+#pragma pop
 
 #pragma global_optimizer off
 s32 fn_802F386C(void *arg0,void *arg1){
@@ -7625,14 +7628,14 @@ void fn_802FAB5C(void *arg0,s32 arg1,u8 *arg2) {
  }
 }
 
-void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
+void fn_802FAF50(void *arg0,u32 arg1,u8 *arg2) {
     void *fn_802F88B0(s32,u32);
     void fn_802F7BF8(void *,u8,void *);
     M2C_UNK fn_802FBED0(s32,s32,s32,s32);
     M2C_UNK fn_802FD26C(void *);
-    u8 data[5];
-    u32 flags=arg2[9];
+    u8 flags=arg2[9];
     u8 *p=fn_802F88B0((s32)arg0,arg2[0]);
+    u8 data[5];
     if(p) {
         data[0]=0;
         if(flags&4) data[0]|=1;
@@ -7643,7 +7646,7 @@ void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
         data[1]=arg2[10]?arg2[11]:0;
         data[2]=0;
         data[3]=1;
-        if(arg1) {
+        if(arg1 != 0U) {
             fn_802FBED0((s32)arg0,arg2[0],0,(s32)data);
             if((*(u8 **)(p+0x6C))[0x72]!=2) {
                 u8 value=data[4];
