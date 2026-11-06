@@ -16692,7 +16692,7 @@ void fn_8010C698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_8010C708(void *arg0) {
     s32 fn_801CC49C(void *, void *);
     void fn_801C16CC(void *, s32);
@@ -16706,7 +16706,8 @@ void fn_8010C708(void *arg0) {
         void *items[8];
         s32 spec[8];
     } buf;
-    f32 f31, f30, f3;
+    f32 f31, f30, f3, x, y, z;
+    void **cursor;
     u32 count, i;
     void *p;
     u8 *obj1;
@@ -16724,26 +16725,23 @@ void fn_8010C708(void *arg0) {
     count = fn_801CC49C(buf.items, buf.spec);
     f30 = lbl_80572780;
     f31 = lbl_80572784;
-    for (i = 0; i < count; i++) {
-        p = buf.items[i];
+    for (i = 0, cursor = buf.items; i < count; i++, cursor++) {
+        p = *cursor;
         state = M2C_FIELD(p, s32 *, 0x454);
-        switch (state) {
-        case 0:
-            t = 1;
-            break;
-        case 1:
-            t = 2;
-            break;
-        default:
-            continue;
-        }
+        if (state == 0) t = 1;
+        else if (state == 1U) t = 2;
+        else continue;
         obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
         obj2 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + t * 0x17C;
         fn_801C16CC(p, t);
         f3 = M2C_FIELD(obj2, f32 *, 0x94) - M2C_FIELD(obj1, f32 *, 0x94);
-        M2C_FIELD(p, f32 *, 0xBC) = M2C_FIELD(p, f32 *, 0xBC) + f30;
-        M2C_FIELD(p, f32 *, 0xC0) = M2C_FIELD(p, f32 *, 0xC0) + f3;
-        M2C_FIELD(p, f32 *, 0xC4) = M2C_FIELD(p, f32 *, 0xC4) + f30;
+        x = M2C_FIELD(p, f32 *, 0xBC);
+        y = M2C_FIELD(p, f32 *, 0xC0);
+        z = M2C_FIELD(p, f32 *, 0xC4);
+        x += f30; y += f3; z += f30;
+        M2C_FIELD(p, f32 *, 0xBC) = x;
+        M2C_FIELD(p, f32 *, 0xC0) = y;
+        M2C_FIELD(p, f32 *, 0xC4) = z;
         M2C_FIELD(p, f32 *, 0xC8) = f31;
         M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
@@ -45880,7 +45878,7 @@ void fn_801490C0(void *arg0, s32 arg1) {
     M2C_FIELD(target, u16 *, 0x128) = (u16)(M2C_FIELD(target, u16 *, 0x128) | 0x4000);
     fn_80164FE4(obj, target);
     sp8 = result;
-    fn_80164F2C(obj, target, ((s32 (*)(void *, s32))M2C_FIELD(M2C_FIELD(obj, void **, 0x10), void **, 0x14))(obj, M2C_FIELD(entry, s32 *, 8) + __lwbrx(&sp8, 0)));
+    fn_80164F2C(obj, target, ResolveNode48220(obj, M2C_FIELD(entry, s32 *, 8) + __lwbrx(&sp8, 0)));
 }
 
 #pragma use_lmw_stmw on
