@@ -32163,6 +32163,17 @@ s32 fn_8012CF28(void *arg0) {
     return var_r31;
 }
 
+static inline u8 *GetData8056FF88(void) {
+    extern M2C_UNK lbl_8056FF88;
+    u8 *mgr = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, u8 **, 0x8C) : NULL;
+    return M2C_FIELD(mgr, u8 **, 0x50);
+}
+static inline f32 *GetPos8056FF88(u8 *data) {
+    return M2C_FIELD(data, s32 *, 0xE8) != 0 ? (f32 *)(data + 0x100) : (f32 *)(data + 0x50);
+}
+static inline f32 *GetRot8056FF88(u8 *data) {
+    return M2C_FIELD(data, s32 *, 0xE8) != 0 ? (f32 *)(data + 0x110) : (f32 *)(data + 0x90);
+}
 void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     typedef struct Vec4f {
         f32 x, y, z, w;
