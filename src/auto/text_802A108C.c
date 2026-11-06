@@ -1560,6 +1560,178 @@ void *fn_802A3BB0(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_802A3BF0(void *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
+#pragma dont_inline on
+    struct { s32 unk0; void *path; s32 unk8; s32 unkC; s32 unk10; s32 unk14; } info;
+    Loader3BF0 *self;
+    VStream3BF0 *stream;
+    VStream3BF0 *stream2;
+    void *result;
+    void *result2;
+
+    self = (Loader3BF0 *) arg0;
+    fn_803519D0((s32) self);
+    stream = (VStream3BF0 *) fn_802A2930(self->fileSys, arg1, (s32) self->buf, 0x200);
+    if (stream == 0) {
+        if (stream != 0) {
+            stream->release();
+        }
+        fn_80351AB0((s32) self);
+        return 0;
+    }
+    if (stream->state() == 0 || stream->valid() == 0) {
+        if (stream != 0) {
+            stream->release();
+        }
+        fn_80351AB0((s32) self);
+        return 0;
+    }
+    result = ((VRequest3BF0 *) arg2)->slotC(stream->size());
+    if (result == 0) {
+        if (stream != 0) {
+            stream->release();
+        }
+        fn_80351AB0((s32) self);
+        return 0;
+    }
+    self->stream = stream;
+    if (arg4 == 0) {
+        if (stream->read(result, stream->size()) < 0) {
+            self->stream = 0;
+            if (stream != 0) {
+                stream->release();
+            }
+            fn_80351AB0((s32) self);
+            return 0;
+        }
+    } else {
+        void *buf;
+        u32 size;
+        s32 n;
+
+        buf = result;
+        size = stream->size();
+        while (size != 0) {
+            n = stream->read(buf, (u32) arg4 <= size ? (u32) arg4 : size);
+            if (n < 0) {
+                self->stream = 0;
+                if (stream != 0) {
+                    stream->release();
+                }
+                fn_80351AB0((s32) self);
+                return 0;
+            }
+            if (size > (u32) n) {
+                size -= (u32) n;
+                buf = (u8 *) buf + n;
+            } else {
+                size = 0;
+            }
+        }
+    }
+    self->stream = 0;
+    if (fn_802A26B0(self->fileSys, arg1, (s32 *) &info) == 0) {
+        if (stream != 0) {
+            stream->release();
+        }
+        fn_80351AB0((s32) self);
+        return 0;
+    }
+    if (info.unk14 != 0) {
+        stream2 = (VStream3BF0 *) fn_802A2A50(self->fileSys, arg1, (s32) self->buf, 0x200);
+        if (stream2 == 0) {
+            if (stream2 != 0) {
+                stream2->release();
+            }
+            if (stream != 0) {
+                stream->release();
+            }
+            fn_80351AB0((s32) self);
+            return 0;
+        }
+        if (stream2->state() == 0 || stream2->valid() == 0) {
+            if (stream2 != 0) {
+                stream2->release();
+            }
+            if (stream != 0) {
+                stream->release();
+            }
+            fn_80351AB0((s32) self);
+            return 0;
+        }
+        result2 = ((VRequest3BF0 *) arg2)->slotC(stream2->size());
+        if (result2 == 0) {
+            if (stream2 != 0) {
+                stream2->release();
+            }
+            if (stream != 0) {
+                stream->release();
+            }
+            fn_80351AB0((s32) self);
+            return 0;
+        }
+        self->stream = stream2;
+        if (arg4 == 0) {
+            if (stream2->read(result2, stream2->size()) < 0) {
+                self->stream = 0;
+                if (stream2 != 0) {
+                    stream2->release();
+                }
+                if (stream != 0) {
+                    stream->release();
+                }
+                fn_80351AB0((s32) self);
+                return 0;
+            }
+        } else {
+            void *buf2;
+            u32 size2;
+            s32 n2;
+
+            buf2 = result2;
+            size2 = stream2->size();
+            while (size2 != 0) {
+                n2 = stream2->read(buf2, (u32) arg4 <= size2 ? (u32) arg4 : size2);
+                if (n2 < 0) {
+                    self->stream = 0;
+                    if (stream2 != 0) {
+                        stream2->release();
+                    }
+                    if (stream != 0) {
+                        stream->release();
+                    }
+                    fn_80351AB0((s32) self);
+                    return 0;
+                }
+                if (size2 > (u32) n2) {
+                    size2 -= (u32) n2;
+                    buf2 = (u8 *) buf2 + n2;
+                } else {
+                    size2 = 0;
+                }
+            }
+        }
+        self->stream = 0;
+        if (arg3 != 0) {
+            *arg3 = (s32) result2;
+        }
+        if (stream2 != 0) {
+            stream2->release();
+        }
+    } else {
+        if (arg3 != 0) {
+            *arg3 = 0;
+        }
+    }
+    if (stream != 0) {
+        stream->release();
+    }
+    fn_80351AB0((s32) self);
+    return (s32) result;
+}
+#pragma cplusplus reset
+
 void *fn_802A41D0(void *arg0) {
     extern s32 lbl_80415D58[], lbl_80415D98[], lbl_80415D88[], lbl_80415C48[], lbl_80415C28[];
     M2C_UNK fn_80351990(void *);
@@ -2332,7 +2504,7 @@ s32 fn_802A63F0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5) 
 }
 
 s32 fn_802A6530(void *arg0,u32 arg1,s32 arg2,s32 arg3) {
-s32 fn_802A3BF0(void *,u32,s32,s32*,s32);
+s32 fn_802A3BF0();
 u8 loader[0x220]; s32 size;
 void *inner; RangeTable *table; s32 result; u32 value;
 inner=M2C_FIELD(arg0,void**,0x10);
