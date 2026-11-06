@@ -13379,7 +13379,7 @@ void fn_802499D0(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
 
 void fn_802499DC(s16 *arg0,s32 arg1,s16 *arg2,s32 arg3){
 M2C_UNK memcpy(void*,const void*,u32);
-s16 *src=arg0; s32 count,overlap,i,sample; s32 value,value2,sample2; s16 a,b;
+s16 *src=arg0; s32 count,overlap,i,sample; s32 value; s16 a,b;
 if(arg1<arg3){
 count=arg3-arg1;overlap=arg1-count;
 for(i=0;i<count;i++)arg2[i]=arg0[i];
@@ -13392,9 +13392,8 @@ for(i=0;i<count;i++)arg2[arg1+i]=arg0[overlap+i];
 }else if(arg1==arg3)memcpy(arg2,src,arg3*2);
 else if(arg1>arg3){
 for(i=0;i<arg3;i++){
-a=src[i]*(arg3-i)/arg3;b=i*arg0[arg1-arg3+i]/arg3;value2=a+b;
-if(value2>32767)sample2=32767;else if(value2< -32768)sample2=-32768;else sample2=value2;
-arg2[i]=sample2;
+a=src[i]*(arg3-i)/arg3;b=i*arg0[arg1-arg3+i]/arg3;value=a+b;
+arg2[i]=value>32767?32767:value< -32768?-32768:value;
 }
 }
 }
@@ -33954,7 +33953,7 @@ else fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-107,a,b,0x6C3);
 }
 lbl_8057010C=-107;return -107;
 }
-*arg2=(u32 *)((u8 *)(arg1+24)+(n-1)*48);return 0;
+*arg2=(u32 *)(&((u8 (*)[48])(arg1+24))[n-1]);return 0;
 }
 #pragma use_lmw_stmw reset
 
