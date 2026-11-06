@@ -17,14 +17,6 @@ extern s32 lbl_80454BF0[];
 #pragma sdata_threshold 0
 extern const f32 lbl_803CC6F0[];
 #pragma pop
-static inline s32 CriFindChunk_8023619C(s32 buf, s32 size, char *tag) {
-    M2C_UNK fn_8021864C(void *, void *, s32);
-    s32 i;
-    for (i = 0; i < size; i++) {
-        if (fn_8021864C((void *) (buf + i), tag, 4) == 0) break;
-    }
-    return i;
-}
 static inline s32 CriQueueState80240520(void *p) { return M2C_FIELD(p, signed char *, 1); }
 static inline s32 CriFindActiveTrack_8024D278(void *arg0) {
     s32 result=-1;
@@ -14709,6 +14701,7 @@ s32 fn_80253AC8(void);s32 fn_80253C20(s32);s32 fn_80253E64(s32);
 s32 config[8];
 u8 *g=lbl_8046E730;
 u8 *constants=lbl_803CFC88;
+u8 *state;
 void *obj;
 s32 *cfg;
 if(!arg0) {fn_8024E658((s32)lbl_803CFFB0);return;}
@@ -14728,7 +14721,8 @@ fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
-if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+state=g+16;
+if(fn_8024E7F0()!=0) {M2C_FIELD(state,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
 fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
