@@ -5475,10 +5475,10 @@ M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
         return;
     }
     arg0 = M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450);
-    if (arg0 == 0) {
-        return arg0;
+    if (arg0 != 0) {
+        arg0 = fn_80230D1C(arg0) == 5;
     }
-    return fn_80230D1C(arg0) == 5;
+    return arg0;
 }
 
 M2C_UNK fn_8001345C(s32 arg0, s32 arg1, f32 farg0) {
@@ -13093,17 +13093,11 @@ f32 fn_800233F0(s32 arg0) {
 
 #pragma push
 #pragma auto_inline off
-#pragma push
-#pragma scheduling 7400
 f32 fn_80023428(void) {
     extern u8 lbl_8056FDC0;
-    u8 i;
 
-    i = lbl_8056FDC0 + 1;
-    lbl_8056FDC0 = i;
-    return fn_80023428_sin(i);
+    return fn_80023428_sin(++lbl_8056FDC0);
 }
-#pragma pop
 
 void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
 #pragma dont_inline on
