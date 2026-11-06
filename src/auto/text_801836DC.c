@@ -1,6 +1,10 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline void ClearSlot19DB58(s32 *slot, s32 value) { if (*slot != 0) *slot = value; }
+#pragma pop
 #include "ActorSpawnVt.h"
 s32 fn_801CD344(s32, s32);
 void *fn_801CC8E8(void *, void *, const char *, s32);
@@ -11883,22 +11887,19 @@ fail:
     return 0;
 #pragma pop
 }
+#pragma push
+#pragma global_optimizer on
 void fn_8019DB58(void) {
-    void fn_8019DEB4(void);
-    extern s32 *lbl_8056FF90;
-    s32 *p;
-
-    fn_8019DEB4();
-    p = lbl_8056FF90;
-    if (p[0] != 0) {
-        p[0] = 0;
-    }
-    if (p[2] != 0) {
-        p[2] = 0;
-    }
-    lbl_8056FF90 = NULL;
+void fn_8019DEB4(void);
+extern s32 *lbl_8056FF90;
+s32 *p;
+fn_8019DEB4();
+p=lbl_8056FF90;
+if(p[0]) p[0]=0;
+if(p[2]) p[2]=0;
+lbl_8056FF90=NULL;
 }
-
+#pragma pop
 s32 fn_8019DBA8(s32 arg0) {
  M2C_UNK fn_8000ECA8(const char*,...);
  M2C_UNK fn_8000ED4C(char*,...);
@@ -14084,12 +14085,13 @@ void fn_801A1880(s32 arg0) {
 s32 fn_801A18C8(s32 arg0) {
     s32 fn_801A0F20(void *, s32);
     extern void *lbl_8056FF88;
+    void *a, *b;
+    void *mgr = lbl_8056FF88;
 
-    if ((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL) == NULL) {
-        return 0;
-    } else {
-        return fn_801A0F20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, void **, 0x48), arg0);
-    }
+    if (mgr) a = M2C_FIELD(mgr, void **, 0x9C); else a = NULL;
+    if (!a) return 0;
+    if (mgr) b = M2C_FIELD(lbl_8056FF88, void **, 0x9C); else b = NULL;
+    return fn_801A0F20(M2C_FIELD(b, void **, 0x48), arg0);
 }
 #pragma pop
 void fn_801A1914(void) {
@@ -20691,20 +20693,21 @@ void *fn_801AE7A8(void *arg0) {
 }
 
 
+#pragma push
+#pragma optimization_level 1
 void fn_801AE7EC(void *arg0) {
     s32 temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 4);
     if (temp_r4 & 0x20000000) {
-        switch (temp_r4 & 0x08000000) {
-        case 0:
-            fn_801ABB94(arg0);
-            fn_801AB478((s32) arg0);
-            break;
+        if (temp_r4 & 0x08000000) {
+            return;
         }
+        fn_801ABB94(arg0);
+        fn_801AB478((s32) arg0);
     }
 }
-
+#pragma pop
 void *fn_801AE838(void *arg0, void *arg1) {
     M2C_UNK fn_801AB1EC();
     M2C_UNK fn_801AEB78(void *);
