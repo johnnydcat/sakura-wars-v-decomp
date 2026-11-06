@@ -6546,7 +6546,7 @@ f32 fn_80015350(void *arg0, s32 arg1) {
 }
 
 void *fn_80015480(void *arg0) {
-    M2C_UNK fn_800177E8();
+    M2C_UNK fn_800177E8(void *);
     extern M2C_UNK lbl_803DFCF0[14];
 
     fn_800177E8(arg0);
