@@ -1,6 +1,5 @@
 /* Functions from 0x801FB044 to 0x801FE4FC, found by decomp-toolkit. */
 #include "common.h"
-static inline u32 SwapCode801F(u32 code) { return __lwbrx(&code,0); }
 #pragma push
 #pragma dont_inline off
 static inline s32 AnimationAtEnd801F(void *p) { return M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124); }
