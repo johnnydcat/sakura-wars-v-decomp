@@ -3,9 +3,9 @@
 #include "common.h"
 
 typedef struct UnkVec3 {
-    s32 thisDelta;
-    s32 vtableOffset;
-    void *func;
+    f32 thisDelta;
+    f32 vtableOffset;
+    f32 func;
 } UnkVec3;
 
 typedef struct UnkEntry80409FA0 {
