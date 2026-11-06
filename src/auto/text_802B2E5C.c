@@ -65,6 +65,21 @@ virtual s32 v11();
 virtual s32 v12();
 virtual s32 v13();
 };
+struct Font802B75C0 {
+virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
+virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
+virtual s32 v8(); virtual s32 v9(); virtual s32 v10(); virtual s32 v11();
+virtual s32 v12(); virtual s32 v13(); virtual s32 v14(); virtual s32 v15();
+virtual s32 charWidth(u16);
+};
+struct TagProc802B75C0 {
+virtual void v0(); virtual void v1();
+virtual s32 calcRect(f32 *rect, u16 code, void *ctx);
+};
+struct Reader802B75C0 {
+const char *pos;
+u16 (Reader802B75C0::*next)();
+};
 #pragma cplusplus reset
 
 typedef struct {
