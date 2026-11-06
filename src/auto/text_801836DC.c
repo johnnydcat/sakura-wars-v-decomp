@@ -300,7 +300,7 @@ M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return fn_803A11D0(a, (s32)b); }
 static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))fn_803A1240)(a, b); }
 static inline s32 WrapAngle801BEDF0(s32 v) {
-    s32 a = v % 0x10000;
+    s32 a = (v < 0) ? (s32)((v & 0xFFFF) | 0xFFFF0000) : (v & 0xFFFF);
     if (a >= 0x8000) {
         a -= 0xFFFF;
     } else if (a < -0x8000) {
