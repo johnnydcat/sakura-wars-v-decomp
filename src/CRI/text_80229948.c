@@ -16317,7 +16317,7 @@ extern u8 lbl_8046D908[3][0x400];
 extern u8 lbl_80412488[];
 extern const f32 lbl_803CE9A8[];
 void fn_8024BAC8(void *,void *);
-f32 *m,*a,*b,*c;
+f32 *a,*b,*c,*m;
 s32 i;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,lbl_8046D908[3]);
@@ -32435,7 +32435,7 @@ static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
 #pragma dont_inline off
 #pragma inline all
 #pragma inline_max_size 1000
-#pragma optimization_level 3
+#pragma global_optimizer off
 void fn_802790B4(u8 *arg0) {
  typedef struct { s32 v[8]; } Blk20;
  void fn_8027F824(s32 *, s32 *, s32 *);
@@ -32964,7 +32964,7 @@ slot=0;
 found:
 *(s32*)slot=1;
 M2C_FIELD(arg0,void**,0x27F4)=p;
-*arg1=slot+8;arg3(arg0,p,slot+8);
+*arg1=slot+8;arg3(arg0,p,*arg1);
 M2C_FIELD(arg0,s32*,0x1018)=M2C_FIELD(*arg1,s32*,0x14);
 M2C_FIELD(arg0,s32*,0x101C)=M2C_FIELD(*arg1,s32*,0x18);
 if(fn_8027FECC(arg0,*arg1)==0) {*arg1=0;return 0;}
@@ -34816,9 +34816,7 @@ void *q=p+0x13F0;
 CriQueueEntry *entries;
 u32 start,end;
 s32 wrapped,cap,next,found;
-s32 neg;
-M2C_FIELD(arg3,s32 *,4)=neg=-1;
-M2C_FIELD(arg3,s32 *,0)=neg;
+arg3->time=-1;
 entries=M2C_FIELD(p,CriQueueEntry **,0x13F0);
 start=M2C_FIELD(p,u32 *,0x13D0);
 end=M2C_FIELD(p,u32 *,0x13D4);
