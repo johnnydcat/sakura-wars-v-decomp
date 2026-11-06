@@ -6762,7 +6762,7 @@ if(names!=NULL) {
 *p2=*num; in=2; out=2;
 vec[4]=(u32)names; vec[5]=*num*13; vec[6]=(u32)p2; vec[7]=4;
 } else { in=1; out=1; }
-return fn_8033CA70(__fsFd_8056F7A8,4,in,out,vec,_isfsFuncCb,buf);
+return fn_8033CA70(__fsFd_8056F7A8,4,in,out,vec,(M2C_UNK *)_isfsFuncCb,buf);
 }
 
 s32 fn_8030F7D0(const char *src, s32 *a, u16 *b, s32 *c, s32 *d, s32 *e, s32 *f) {
