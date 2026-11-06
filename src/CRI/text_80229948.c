@@ -12510,7 +12510,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, offset, n;
+ s32 n, offset, remaining;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -19393,7 +19393,7 @@ static inline s32 fn_80251D28_inner(u8 *p) {
     return count;
 }
 
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
@@ -19448,7 +19448,7 @@ void fn_80251D28(void) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
 }
-#pragma opt_propagation reset
+#pragma opt_common_subs reset
 s32 fn_80251E60(s32 arg0) {
     M2C_FIELD(lbl_8046E740, s32 *, 0x68) = arg0;
     return arg0 == 0 ? 0 : arg0;
@@ -32409,7 +32409,6 @@ static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
  dst[10] = n;
  dst[0] = 1;
 }
-#pragma pop
 
 #pragma push
 #pragma opt_propagation off
@@ -32738,6 +32737,7 @@ void fn_80279B8C(void) {
     memset(s_saved30, 0, 0x40);
 }
 
+#pragma opt_common_subs off
 void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern SavedState lbl_80489F58;
     SavedState *state = &lbl_80489F58;
@@ -32758,7 +32758,7 @@ void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
         }
     }
 }
-
+#pragma opt_common_subs reset
 void fn_802799C8_placeholder_unused(void);
 s32 fn_80279D34(void) {
     s32 count = s_savedInfo[7];
