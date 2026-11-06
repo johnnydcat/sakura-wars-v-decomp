@@ -13741,15 +13741,16 @@ s32 fn_801061B8(void *arg0, s32 arg1) {
 
     if (arg1 == 0xA) {
         temp_r3 = (void *) fn_8000D760(0x44);
-        if (temp_r3 != NULL) {
-            temp_r4 = arg0;
-            if (arg0 != NULL) {
-                temp_r4 = (char *) arg0 + 0x34;
-            }
-            return fn_80105974(temp_r3, temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
+        if (temp_r3 == NULL) goto out;
+        temp_r4 = arg0;
+        if (arg0 != NULL) {
+            temp_r4 = (char *) arg0 + 0x34;
         }
+        return fn_80105974(temp_r3, temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
     }
     return 0;
+out:
+    return (s32) temp_r3;
 }
 
 #pragma dont_inline on
