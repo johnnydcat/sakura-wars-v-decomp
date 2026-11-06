@@ -1,6 +1,5 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
-typedef struct PathPoint41ED8 { f32 x,y,z,w; s32 duration,rotation; } PathPoint41ED8;
 extern u8 lbl_803E7510[];
 extern u8 lbl_8043BB28[];
 extern char lbl_803B8218[];
