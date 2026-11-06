@@ -16741,6 +16741,7 @@ void fn_801A694C(void *arg0) {
     }
 }
 
+#pragma opt_strength_reduction reset
 void fn_801A6A88(void *arg0) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_805709A0;
@@ -23191,7 +23192,7 @@ fn_80362BB0(mgr);
 M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=(u64)state&0xFFFF;
 }
 }
-M2C_UNK fn_801B3DF0(void *arg0) {
+extern "C" M2C_UNK fn_801B3DF0(void *arg0) {
 u32 fn_8000FCE0(void);
 void fn_8000FB90(u32);
 void fn_801B33BC(void *,f32);
@@ -23220,7 +23221,7 @@ fn_8000FB90(i);
 ctx=(void*)lbl_805709A0;
 if(saved[i]!=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)) {
 fn_80362BB0(ctx);
-M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=saved[i]&((1<<16)-1);
+M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=(u64)saved[i]&0xFFFF;
 }
 ctx=(void*)lbl_805709A0;
 value=values[i];
@@ -29293,14 +29294,9 @@ extern "C" ActorDeltaReturn fn_801C0774(ActorVt *actor) {
     }
 }
 
-void fn_801C0A04(void *arg0, s32 arg1) {
-    s32 fn_801CC084(s32);
-    M2C_UNK fn_801C3E70(void *);
-    void fn_801C04AC(void *, s32, s32);
-    extern void *lbl_8056FFBC;
-    extern s32 lbl_8056FF68;
-    extern s32 lbl_8056FF6C;
-    extern void *lbl_8056FF88;
+extern "C" void fn_801CC49C(void *, s32 *);
+extern "C" s32 lbl_8056FF6C;
+extern "C" void fn_801C0A04(void *arg0, s32 arg1) {
     void *list[8];
     void *actor;
     s32 team;
@@ -29310,7 +29306,7 @@ void fn_801C0A04(void *arg0, s32 arg1) {
     if (fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 0) {
         actor = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
         team = M2C_FIELD(actor, s32 *, 0x3B4);
-        count = 0;
+        count = ((u32 (*)(void *, s32 *))fn_801CC49C)(list, 0);
         p = list;
         for (i = 0; i < count; i++, p++) {
             switch (arg1) {
