@@ -543,6 +543,11 @@ struct ActorVt {
     virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
 };
 
+#pragma push
+#pragma dont_inline off
+extern "C" { static inline void ActorCommand951B4(void *p,s32 command) { ((ActorVt*)p)->v18(command); } }
+extern "C" { static inline void ActorFinish951B4(void *p) { ((ActorVt*)p)->v42(); } }
+#pragma pop
 struct SelectVt {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -9100,12 +9105,12 @@ extern "C" void fn_80199718(void *arg0) {
             s32 kind = M2C_FIELD(p, s32 *, 0x94);
             if (*(u32 *)(lbl_8056FF68 + (kind * 16 + 3) * 4) < M2C_FIELD(data, u32 *, 0x194)) {
                 inRange = 0;
-                if (kind >= 2) { if (kind < 7) inRange = 1; }
+                if (kind >= 2 && kind < 7) inRange = 1;
                 if (inRange) {
                     actor = M2C_FIELD((u8 *)list + M2C_FIELD(arg0, u32 *, 0x6C) * 4, void **, 0xB50);
                     if (p != actor) {
                         inRange = 0;
-                        if (M2C_FIELD(actor, s32 *, 0x94) >= 2) { if (M2C_FIELD(actor, s32 *, 0x94) < 7) inRange = 1; }
+                        if (M2C_FIELD(actor, s32 *, 0x94) >= 2 && M2C_FIELD(actor, s32 *, 0x94) < 7) inRange = 1;
                         if (inRange) {
                             id = fn_801A23B4(kind, M2C_FIELD(actor, s32 *, 0x94));
                             if (id >= 0) {
@@ -9147,7 +9152,7 @@ extern "C" void fn_80199718(void *arg0) {
             s32 kind = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94);
             if (*(u32 *)(lbl_8056FF68 + (kind * 16 + 3) * 4) < M2C_FIELD(data, u32 *, 0x194)) {
                 inRange = 0;
-                if (kind >= 2) { if (kind < 7) inRange = 1; }
+                if (kind >= 2 && kind < 7) inRange = 1;
                 if (inRange && M2C_FIELD(arg0, s32 *, 0x64) != 0 && lbl_8056FF6C == 0) {
                     (*(u32 *)(lbl_8056FF68 + (kind * 16 + 3) * 4))++;
                 }
