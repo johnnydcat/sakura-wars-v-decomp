@@ -7612,10 +7612,8 @@ s32 fn_80016F70(void *arg0) {
     s32 fn_800171F8(s32);
     void fn_80017BB8(void);
     s32 fn_8001067C(void);
-    extern s32 lbl_8043B210[24];
     extern void *lbl_8043B948[4];
-    void **p;
-    s32 i;
+    extern s32 lbl_8043B210[24];
 
     fn_80017C04();
     fn_80017370();
@@ -7623,11 +7621,10 @@ s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    p = lbl_8043B948;
-    for (i = 0; i < 4; i++) {
-        M2C_FIELD(*p, f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-        p++;
-    }
+    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
 
@@ -26159,6 +26156,8 @@ void fn_80047934(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_80047944(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     extern const f32 lbl_805713D0;
@@ -26171,10 +26170,9 @@ void fn_80047944(void *arg0) {
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
     src = M2C_FIELD(arg0, f32 **, 0x2C);
     scale = lbl_805713D4 * (t * t);
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), lbl_805713D0 + scale * SwapF32p_8004747C(&src[0]), lbl_805713D0 + scale * SwapF32p_8004747C(&src[1]), lbl_805713D0 + scale * SwapF32p_8004747C(&src[2]), lbl_805713D0);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), scale * SwapF32p_8004747C(&src[0]) + lbl_805713D0, scale * SwapF32p_8004747C(&src[1]) + lbl_805713D0, scale * SwapF32p_8004747C(&src[2]) + lbl_805713D0, lbl_805713D0);
 }
-
-#pragma dont_inline on
+#pragma pop
 void fn_80047A04(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
@@ -26248,13 +26246,16 @@ void fn_80047B8C(s32 *arg0) {
 #pragma push
 #pragma opt_common_subs off
 void fn_80047B9C(void *arg0) {
-f32 fn_80022DB8(void *,u32);
-extern const f32 lbl_805713D8;
-f32 *src;u32 raw;f32 t;
-raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC);
-t=fn_80022DB8(arg0,ABDA_SWAP32(raw));
-src=M2C_FIELD(arg0,f32 **,0x2C);
-SetVec4_80046DF0(&M2C_FIELD(arg0,f32 *,0x30),t*SwapF32p_8004747C(&src[0])+lbl_805713D8,t*SwapF32p_8004747C(&src[1])+lbl_805713D8,t*SwapF32p_8004747C(&src[2])+lbl_805713D8,lbl_805713D8);
+    f32 fn_80022DB8(void *, u32);
+    extern const f32 lbl_805713D8;
+    f32 *src;
+    u32 raw;
+    f32 t;
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
+    t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+    src = M2C_FIELD(arg0, f32 **, 0x2C);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), t * SwapF32p_8004747C(&src[0]) + lbl_805713D8, t * SwapF32p_8004747C(&src[1]) + lbl_805713D8, t * SwapF32p_8004747C(&src[2]) + lbl_805713D8, lbl_805713D8);
 }
 #pragma pop
 void fn_80047C50(void *arg0) {
@@ -26773,8 +26774,8 @@ void fn_80048E44(void *arg0) {
     void fn_8004908C(void *);
     extern const f32 lbl_805713F8;
     extern const f32 lbl_80571400;
-    f32 r;
     f32 scale;
+    f32 r;
     u32 raw;
     u32 swapped;
     f32 x;
@@ -32426,7 +32427,8 @@ M2C_UNK fn_80057598(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     p = M2C_FIELD(arg0, void **, 0x2C);
     M2C_FIELD(arg0, void **, 4) = lbl_803E6B38;
     raw = *M2C_FIELD(p, u32 **, 0);
-    count = (raw << 24) | ((raw << 8) & 0xFF0000);
+    count = (raw << 8) & 0xFF0000;
+    count = (count & ~0xFF000000) | (raw << 24);
     count = (count & ~0xFF00) | ((raw >> 8) & 0xFF00);
     count = (count & ~0xFF) | (raw >> 24);
     if (count == 0) {
@@ -37530,7 +37532,7 @@ M2C_FIELD(arg3,f32*,0)=x;M2C_FIELD(arg3,f32*,4)=y;M2C_FIELD(arg3,f32*,8)=z;M2C_F
 }
 #pragma pop
 
-f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
+f32 fn_80063374(void *arg0, f32 *arg1, void *arg2) {
     typedef struct {
         f32 x;
         f32 y;
@@ -37542,21 +37544,19 @@ f32 fn_80063374(void *arg0, void *arg1, void *arg2) {
     Vec4 out;
     Vec4 tmp;
     Vec4 in;
-    Vec4 rot;
-    f32 *src;
+    f32 rot[4];
 
-    src = (f32 *)arg1;
-    in.x = src[0];
-    in.y = src[1];
-    in.z = src[2];
-    in.w = src[3];
-    fn_803A1240(&out, src + 4, src);
+    in.x = arg1[0];
+    in.y = arg1[1];
+    in.z = arg1[2];
+    in.w = arg1[3];
+    fn_803A1240(&out, arg1 + 4, arg1);
     tmp = out;
-    rot.x = tmp.x;
-    rot.y = tmp.y;
-    rot.z = tmp.z;
-    rot.w = tmp.w;
-    return fn_803787CC(arg2, arg0, &in) - src[8];
+    rot[0] = tmp.x;
+    rot[1] = tmp.y;
+    rot[2] = tmp.z;
+    rot[3] = tmp.w;
+    return fn_803787CC(arg2, arg0, &in) - arg1[8];
 }
 
 #pragma push
