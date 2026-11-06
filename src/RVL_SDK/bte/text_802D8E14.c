@@ -5693,11 +5693,11 @@ void fn_802E7030(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, void (*arg5
     u8 fn_802E8B20(void *);
     void fn_802D87E0(void *, const void *, u32, u32, u32);
     u8 *p;
-    u8 *rec;
     u8 *srv;
     u8 r;
     u32 *q;
     s32 i;
+    u8 *rec;
 
     p = fn_802E0ED0(arg0);
     if (p == NULL && (p = fn_802E0CF8(arg0)) == NULL) {
