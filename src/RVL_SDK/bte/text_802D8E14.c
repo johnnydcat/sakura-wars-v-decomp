@@ -1037,6 +1037,20 @@ s32 fn_802DBD4C(u16 *arg0) {
     } while (i < 2);
     return 1;
 }
+
+s32 fn_802DBDE4(u16 *arg0) {
+ s32 i=0;
+ const u8 *table=lbl_803D7DF0[M2C_FIELD(lbl_804D8AF8,u16*,0x18)];
+ u8 action;
+ M2C_FIELD(lbl_804D8AF8,u16*,0x18)=table[(u8)*arg0*3+2];
+ for(;i<2;i++) {
+ action=table[(u8)*arg0*3+i];
+ if(action==0x12)break;
+ lbl_803D7D38[action](arg0);
+ }
+ return 1;
+}
+
 #pragma opt_strength_reduction reset
 #pragma dont_inline on
 void fn_802DBEAC(void) {
@@ -2590,6 +2604,8 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
  return 1;
 }
 
+#pragma push
+#pragma dont_inline off
 s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -2612,6 +2628,7 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
     fn_802E96E8(p);
     return 1;
 }
+#pragma pop
 
 #pragma global_optimizer reset
 #pragma scheduling reset
