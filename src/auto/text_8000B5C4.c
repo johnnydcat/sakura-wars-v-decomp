@@ -23770,7 +23770,7 @@ table=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0);
 {f32 w,z,y,x;x=M2C_FIELD(arg0,f32*,0x50);y=M2C_FIELD(arg0,f32*,0x54);z=M2C_FIELD(arg0,f32*,0x58);w=M2C_FIELD(arg0,f32*,0x5C);M2C_FIELD(arg0,f32*,0x40)=x;M2C_FIELD(arg0,f32*,0x44)=y;M2C_FIELD(arg0,f32*,0x48)=z;M2C_FIELD(arg0,f32*,0x4C)=w;}
 M2C_FIELD(arg0,f32**,0x64)=M2C_FIELD(M2C_FIELD(table,void***,4)[M2C_FIELD(arg0,s32*,0x60)],f32**,4);
 if(arg1) {f32 duration=fn_8004A0F8(arg0,off,SwapF32p_8004747C(M2C_FIELD(arg0,f32**,0x64)+7),SwapF32p_8004747C(M2C_FIELD(arg0,f32**,0x64)+8));M2C_FIELD(arg0,f32*,0x68)=duration;M2C_FIELD(arg0,f32*,0x6C)=M2C_FIELD(arg0,f32*,0x68);}
-if(ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0xC))) {
+if(SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0xC))) {
 t=fn_8004A0F8(arg0,off+1,SwapF32p_8004747C(M2C_FIELD(arg0,f32**,0x64)),SwapF32p_8004747C(M2C_FIELD(arg0,f32**,0x64)+1));
 SetVec4_80031B38((u8*)arg0+0x50,t,t,t,lbl_80571410);
 } else SetVec4_80031B38((u8*)arg0+0x50,
@@ -23785,7 +23785,6 @@ return 0;
 }
 return 1;
 }
-
 f32 fn_8004A0F8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     f32 fn_800233F0(s32);
     f32 fn_8039E128(f32);
@@ -30898,14 +30897,15 @@ void fn_8005F35C(void *arg0) {
     for (i = 0, off = 0; i < 2; i++, off += 4, pa++, out += 4) {
         f32 key;
         u32 j;
+        f32 *k;
         found = 0;
         total = lbl_80571688;
         node = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C) + off, u8 **, 0x10);
         key = fn_8039DF18(*pa);
         for (j = 0; j < SwapU32_80048E44(M2C_FIELD(node, u32 *, 0)); j++) {
-            f32 *k = M2C_FIELD(M2C_FIELD(node, u8 ***, 4)[j], f32 **, 4);
+            k = M2C_FIELD(M2C_FIELD(node, u8 ***, 4)[j], f32 **, 4);
             if (SwapF32p_8004747C(k) <= key && key <= SwapF32p_8004747C(k + 1)) {
-                M2C_FIELD(out, f32 *, 0x30) = total + (key - SwapF32p_8004747C(k)) * SwapF32p_8004747C(k + 2);
+                M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32p_8004747C(k)) * SwapF32p_8004747C(k + 2) + total;
                 if (*pa < zero) {
                     M2C_FIELD(out, f32 *, 0x30) = -M2C_FIELD(out, f32 *, 0x30);
                 }
