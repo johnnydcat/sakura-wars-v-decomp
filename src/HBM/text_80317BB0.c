@@ -4278,12 +4278,11 @@ M2C_UNK fn_80323C00(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
 extern "C" void fn_80323C20(void *arg0, u32 arg1) {
     HBMScale2 scale;
     u8 enabled = arg1 != 0;
-    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
     M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
+    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
     if (enabled) {
         void *config = M2C_FIELD(arg0, void **, 4);
         scale = HBMScale2(M2C_FIELD(config, f32 *, 0x34), M2C_FIELD(config, f32 *, 0x38));
@@ -4309,7 +4308,6 @@ p = M2C_FIELD(M2C_FIELD(arg0, void **, 584), void **, 0x10); M2C_FIELD(p, f32 *,
         }
     }
 }
-#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -4579,35 +4577,37 @@ void *fn_80324360(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *fn_803427D0(s32, s32);
 extern "C" void *memset(void *, int, unsigned long);
-extern "C" void fn_803243F0(void *arg0, void *arg1, ResAccessor *arg2) {
+#pragma cplusplus on
+extern "C" void fn_803243F0(void *arg0, const ResNameList *arg1, ResAccessor *arg2) {
     extern s32 lbl_804E73B8[];
     u16 n;
-    s32 *offsets;
     u8 *base;
+    s32 *offsets;
+    s32 dst;
     s32 i;
     u16 j;
     u8 *p;
 
-    M2C_FIELD(arg0, void **, 0xC) = arg1;
+    n = arg1->num;
+    M2C_FIELD(arg0, void **, 0xC) = (void*)arg1;
     M2C_FIELD(arg0, void **, 0x14) = NULL;
-    n = M2C_FIELD(arg1, u16 *, 0xC);
     if (n != 0) {
         M2C_FIELD(arg0, void **, 0x14) = fn_803427D0(lbl_804E73B8[0], n * 4);
         if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
             base = M2C_FIELD(arg0, u8 **, 0xC) + 0x14;
             offsets = (s32 *)base;
-            for (i = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u16 *, 0xC); i++) {
-                M2C_FIELD(arg0, void ***, 0x14)[i] = arg2->GetResource('timg', (const char *)(base + *offsets), 0);
+            for (i = 0, dst = 0; i < M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u16 *, 0xC); i++, dst += 4) {
+                *(void **)(M2C_FIELD(arg0, u8 **, 0x14)+dst) = arg2->GetResource('timg', (const char *)(base + *offsets), 0);
                 offsets++;
             }
         }
     }
-    M2C_FIELD(arg0, void **, 0x18) = fn_803427D0(lbl_804E73B8[0], M2C_FIELD(arg1, u16 *, 0xE) << 4);
+    M2C_FIELD(arg0, void **, 0x18) = fn_803427D0(lbl_804E73B8[0], arg1->num2 << 4);
     if (M2C_FIELD(arg0, void **, 0x18) != NULL) {
-        n = M2C_FIELD(arg1, u16 *, 0xE);
+        n = arg1->num2;
         M2C_FIELD(arg0, u16 *, 0x1C) = n;
         memset(M2C_FIELD(arg0, void **, 0x18), 0, n << 4);
-        for (j = 0; j < M2C_FIELD(arg1, u16 *, 0xE); j++) {
+        for (j = 0; j < arg1->num2; j++) {
             p = M2C_FIELD(arg0, u8 **, 0x18) + j * 16;
             if (p != NULL) {
                 M2C_FIELD(p, s32 *, 0) = 0;
@@ -4619,7 +4619,7 @@ extern "C" void fn_803243F0(void *arg0, void *arg1, ResAccessor *arg2) {
         }
     }
 }
-#pragma cplusplus reset
+#pragma cplusplus off
 
 void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     M2C_UNK fn_8032AF30(void *, void *);
