@@ -8,6 +8,11 @@ static inline s32 CriFindEmptyRegistration(u8 *entry) {
 }
 typedef struct CriInitConstants519EC { u8 table[84]; u8 pad[0x31C-84]; f32 bias, scale; } CriInitConstants519EC;
 extern const char lbl_803D1E90[];
+static inline s32 FindFreeSlot_8027C31C(s32 *slots) {
+ s32 i;
+ for (i=0;i<8;i++) if (slots[i]==0) return i;
+ return -1;
+}
 extern u8 lbl_80414640[];
 #pragma push
 #pragma sdata_threshold 0
@@ -7335,18 +7340,18 @@ u8 *entry;
 u8 *base=(u8*)lbl_80454E30;
 void *found;
 s32 slot;
-u32 n;
+u32 n,j;
 u8 *p;
 void (*cb)(s32,const u8*,s32);
 if(!arg0) {cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0,0);return;}
 if(!arg1) {cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x22,0);return;}
 n=strlen((s8*)arg0)+1;p=arg0;
-for(i=0;i<n;i++) {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32;p++;}
+for(j=0;j<n;j++) {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32;p++;}
 result=((void*(*)(void))arg1)();
 length=strlen((s8*)arg0);
 entry=base+0x150;i=0;
 for(;;) {
-if(fn_8021C64C(arg0,(s8*)entry+4,length)==0){found=*(void**)((u32)(i*16)+(base+0x150));break;}
+if(fn_8021C64C(arg0,(s8*)entry+4,length)==0){found=*(void**)((u32)(i*16)+(u32)(base+0x150));break;}
 i++;entry+=16;if(i>=32){found=0;break;}
 }
 if(!found) {
@@ -19359,6 +19364,91 @@ void fn_8026E5B8(void *arg0, void *arg1, s32 arg2, s32 *arg3) {
  M2C_FIELD(state,s32 *,0x48)+=count;
  *arg3=count;
 }
+
+#pragma use_lmw_stmw on
+void fn_8026E6C8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
+    s32 fn_8023223C(s32, s32, s32);
+    s32 fn_8027E748(s32, s32);
+    void fn_8027E608(s32, s32, s32);
+    s32 fn_8027F0E0(void *, s32);
+    s32 fn_8027F184(void *, s32, s32 *);
+    void fn_8027F1F8(void *, s32, s32);
+    s32 sp8, spC, sp10;
+    void *ctx, *base, *p;
+    u8 *buf, *ptr;
+    s32 channels, avail, status, flags, count;
+    s32 pos1, pos2, diff, chunk, left, amount, limit;
+
+    buf = (u8 *)arg0 + 0xD98;
+    *arg3 = 0;
+    base = M2C_FIELD(arg0, void **, 0x2670);
+    ctx = M2C_FIELD(arg0, void **, 0x20AC);
+    if (!base) p = NULL;
+    else if (M2C_FIELD(ctx, s32 *, 0x40) > 0) p = NULL;
+    else p = (u8 *)base + 0xD0C;
+    if (!p) status = -1;
+    else {
+        channels = M2C_FIELD(p, s32 *, 0xC);
+        status = 0;
+        avail = M2C_FIELD(p, s32 *, 0x10);
+    }
+    if (status != 0) {
+        M2C_FIELD(ctx, void **, 0x3C) = fn_8026E5B8;
+        return;
+    }
+    pos1 = fn_8027F0E0(buf, avail);
+    if (pos1 < 0) return;
+    if (fn_8027E748((s32)arg0, 5) == 0) {
+        fn_8027F1F8(buf, pos1, avail);
+        M2C_FIELD(ctx, void **, 0x3C) = fn_8026E5B8;
+        return;
+    }
+    pos2 = fn_8027F184(buf, avail, &spC);
+    if (pos2 < 0) return;
+    fn_8027F1F8(buf, pos2, avail);
+    count = 0;
+    diff = (pos2 - pos1) - M2C_FIELD(ctx, s32 *, 0x38);
+    if (diff >= 0) {
+        chunk = channels * 0x12;
+        left = (diff / 32) * chunk;
+        flags = 0;
+        if (left > 0) {
+            amount = left;
+            limit = (arg2 / chunk) * chunk;
+            if (limit < left) amount = limit;
+            ptr = arg1;
+            flags = 0;
+            count = 0;
+            while (count < amount) {
+                if (fn_8023220C((u16 *)ptr, 0x12, &sp8) != 0) {
+                    flags = 1;
+                    break;
+                }
+                ptr += 0x12;
+                count += 0x12;
+            }
+            left -= amount;
+            M2C_FIELD(ctx, s32 *, 0x38) += (count / chunk) << 5;
+        }
+        if (left <= 0 && spC != 0) {
+            M2C_FIELD(ctx, void **, 0x3C) = fn_8026E5B8;
+            flags = fn_8023220C((u16 *)arg1, arg2, &sp10);
+        }
+        if (flags != 0) fn_8027E608((s32)arg0, 6, 0);
+    } else if (spC != 0) {
+        amount = (-diff / 32) * 32;
+        if (amount > 0) {
+            limit = fn_8023223C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x20AC), s32 *, 0), channels, amount);
+            amount -= limit;
+            M2C_FIELD(ctx, s32 *, 0x38) -= limit;
+        }
+        if (amount <= 0) M2C_FIELD(ctx, void **, 0x3C) = fn_8026E5B8;
+    }
+    *arg3 = count;
+    M2C_FIELD(arg0, s64 *, 0x9D8) += count;
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -30536,7 +30626,6 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     s32 ret;
     s8 *a;
     s8 *s;
-    s8 *seps;
 
     end = (u8 *)arg1 + 0x800;
     cur = end;
@@ -30568,18 +30657,14 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
                 if (index != 1) {
                     arg4++;
                 }
-                a = (s8 *)arg4;
-                seps = (s8 *)lbl_803D2880 + 0x27;
                 len = 0;
-                while (*a != 0) {
-                    s = seps;
-                    while (*s != 0) {
-                        if (*a == *s) {
-                            goto next;
+                for (a = (s8 *)arg4; *a != 0; a++) {
+                    for (s = (s8 *)&lbl_803D2880[0x27]; *s != 0; s++) {
+                        if (*a != *s) {
+                            continue;
                         }
-                        s++;
+                        goto next;
                     }
-                    a++;
                     len++;
                 }
             }
