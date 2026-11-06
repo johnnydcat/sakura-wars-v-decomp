@@ -1864,7 +1864,7 @@ void fn_8038D0F4(void) {
 M2C_UNK fn_8038D124(void * __restrict arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038CDD8(void*,void*,void*,s32,void*);
-void fn_8038C8B4(void);
+void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
