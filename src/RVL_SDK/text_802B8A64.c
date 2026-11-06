@@ -2689,8 +2689,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
-    u16 buttons = (data[2] << 8) | data[1];
-    M2C_FIELD(out, u16 *, 0) = buttons & 0x9F1F;
+    M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) | data[1]) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
@@ -3842,6 +3841,53 @@ void fn_802D1310(u8 *arg0) {
  }
  OSRestoreInterrupts(level);
 }
+
+void fn_802D1430(u8 *arg0) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 fn_8021864C(void *, void *, s32);
+    DevLru *lru = (DevLru *)lbl_804AA480;
+    DevLruNode *head;
+    DevLruNode *p;
+    u8 *dev;
+    M2C_UNK level;
+    s32 i;
+
+    level = OSDisableInterrupts();
+    for (i = 0; i < 6; i++) {
+        if (fn_8021864C(lru->nodes[i].dev + 0x40, arg0 + 0x40, 6) == 0) {
+            head = lru->newest;
+            p = head;
+            while (p) {
+                dev = p->dev;
+                if (fn_8021864C(dev + 0x40, arg0 + 0x40, 6) == 0 && dev[0x59] <= 1) {
+                    if (fn_8021864C(head->dev + 0x40, lru->nodes[i].dev + 0x40, 6) == 0) {
+                        if (p == head->newer) break;
+                        lru->newest = lru->nodes[i].newer;
+                    } else {
+                        lru->nodes[i].older->newer = lru->nodes[i].newer;
+                    }
+                    lru->nodes[i].newer->older = lru->nodes[i].older;
+                    if (p != lru->newest) {
+                        lru->nodes[i].older = p->older;
+                        lru->nodes[i].newer = p;
+                        p->older->newer = &lru->nodes[i];
+                        p->older = &lru->nodes[i];
+                    } else {
+                        lru->nodes[i].older = p;
+                        lru->nodes[i].newer = p->newer;
+                        p->newer->older = &lru->nodes[i];
+                        p->newer = &lru->nodes[i];
+                    }
+                    break;
+                }
+                p = p->newer;
+            }
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+
 void fn_802D15A0(u8 *dev) {
  s32 fn_8021864C(void *,void *,s32);
  M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -4179,34 +4225,35 @@ void fn_802D3590(u32 arg0) {
     void fn_802D3710(s32, void *);
     void fn_802D3830(void);
     u32 ticks;
+    u32 zero;
     s32 level;
-    volatile u32 *ai = (volatile u32 *)0xCD006C00;
 
     if (lbl_805703D8 != 1) {
+        zero = 0;
         OSRegisterVersion(lbl_8056F688);
         ticks = *(u32 *)0x800000F8 / 4 / 125000;
-        lbl_80570400 = 0;
-        lbl_805703F8 = 0;
-        lbl_805703F0 = 0;
-        lbl_805703E8 = 0;
-        lbl_805703E0 = 0;
+        lbl_80570400 = zero;
+        lbl_805703F8 = zero;
+        lbl_805703F0 = zero;
+        lbl_805703E8 = zero;
+        lbl_805703E0 = zero;
         lbl_80570404 = ticks * 0x7B24 / 8000;
         lbl_805703FC = ticks * 0xA428 / 8000;
         lbl_805703F4 = ticks * 0xA410 / 8000;
         lbl_805703EC = ticks * 0xF618 / 8000;
         lbl_805703E4 = ticks * 0xBB8 / 8000;
-        ai[0] &= ~0x15;
-        ai[1] = 0;
-        ai[3] = 0;
-        ai[0] = (ai[0] & ~0x20) | 0x20;
-        if (((ai[0] >> 6) & 1) == 0) {
-            ai[0] &= ~0x40;
+        *(volatile u32 *)0xCD006C00 &= ~0x15;
+        *(volatile u32 *)0xCD006C04 = zero;
+        *(volatile u32 *)0xCD006C0C = zero;
+        *(volatile u32 *)0xCD006C00 = (*(volatile u32 *)0xCD006C00 & ~0x20) | 0x20;
+        if (((*(volatile u32 *)0xCD006C00 >> 6) & 1) ^ 1) {
+            *(volatile u32 *)0xCD006C00 &= ~0x40;
             level = OSDisableInterrupts();
             fn_802D3830();
-            ai[0] |= 0x40;
+            *(volatile u32 *)0xCD006C00 |= 0x40;
             OSRestoreInterrupts(level);
         }
-        lbl_80570410 = 0;
+        lbl_80570410 = zero;
         lbl_8057040C = arg0;
         __OSSetInterruptHandler(5, fn_802D3710);
         __OSUnmaskInterrupts(0x04000000);
@@ -4626,14 +4673,15 @@ void fn_802D5CB0(void *arg0) {
  void fn_802D71D0(void);
  void fn_802D71A0(void);
  extern u8 lbl_8041A828[];
- u8 *header=(u8 *)arg0-8;
+ u8 *msg=lbl_8041A828;
+ u8 *header;
  u8 *end;
  u16 size;
  u8 index,bad;
  void *node;
  u8 *entry;
- if(arg0==0) bad=1;
- else {
+ if(arg0==0) goto invalid;
+ header=(u8 *)arg0-8;
  if((u32)header&1)size=0;
  else {
  index=header[4];
@@ -4643,15 +4691,15 @@ void fn_802D5CB0(void *arg0) {
  end=(u8 *)arg0+size;
  if((u32)end&1)bad=1;
  else bad=*(u32 *)end!=0xDDBADDBA;
- }
  if(bad) {
- ((void (*)(u16,void *))fn_802D7220)(0xFFFF,lbl_8041A828+0x30);return;
+invalid:
+ ((void (*)(u16,void *))fn_802D7220)(0xFFFF,msg+0x30);return;
  }
  if(header[6]!=1) {
- ((void (*)(u16,void *))fn_802D7220)(0xFFFC,lbl_8041A828+0x48);return;
+ ((void (*)(u16,void *))fn_802D7220)(0xFFFC,msg+0x48);return;
  }
  if(header[4]>=9U) {
- ((void (*)(u16,void *))fn_802D7220)(0xFFFD,lbl_8041A828+0x5C);return;
+ ((void (*)(u16,void *))fn_802D7220)(0xFFFD,msg+0x5C);return;
  }
  fn_802D71D0();
  entry=lbl_804AC628+0x30000+header[4]*16;
