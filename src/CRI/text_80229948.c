@@ -1,8 +1,11 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 static inline s32 ReadSlotBusy(u8 *slots) {
- s32 i;
- for(i=0;i<40;i++,slots+=0x64) if((s32)slots[0]==1 && (s32)slots[2]==2) return 1;
+ s32 i; u8 *slot=slots;
+ for(i=0;i<40;i++,slot+=0x64) {
+  s32 used=slot[0]; s32 state=slot[2];
+  if(used==1 && state==2) return 1;
+ }
  return 0;
 }
 extern void (*lbl_80415790[10])(void *,void *,void *);
