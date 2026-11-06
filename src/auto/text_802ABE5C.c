@@ -7,11 +7,11 @@ typedef struct PrioLink802AF530 {
     struct PrioLink802AF530 *next;
     struct PrioLink802AF530 *prev;
 } PrioLink802AF530;
-static inline PrioLink802AF530 *FindPrioPos802AF530(PrioLink802AF530 *head, s32 pri) {
+static inline PrioLink802AF530 *FindPrioPos802AF530(PrioLink802AF530 *head, u8 *obj) {
     PrioLink802AF530 *p = head;
     while (p != head->next) {
         PrioLink802AF530 *prev = p->prev;
-        if (M2C_FIELD(prev, s32 *, -0x54) <= pri) {
+        if (M2C_FIELD(prev, s32 *, -0x54) <= M2C_FIELD(obj, s32 *, 0xA8)) {
             break;
         }
         p = prev;
