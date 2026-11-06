@@ -10453,7 +10453,7 @@ void fn_8037D0E8(s32,s32);
 u8 *arg1=(u8*)name;
 
 u8 buf[17];
-s32 n,i;
+s32 n,i,total;
 char *out;
 MountNode8037 *node;
 MountNode8037 **link;
@@ -10466,7 +10466,9 @@ fn_8037C4C8(buf,(char*)arg1);
 for(i=0;lbl_803DA1E8[i]!=6;i++) if(arg2==lbl_803DA1E8[i])break;
 if(lbl_803DA1E8[i]==6){fn_80379EB8(lbl_803DA1F8+0x6E);return 0;}
 n=strlen((s32)arg3);
-entry=fn_8037CF7C(strlen((s32)buf)+(n+0x16),0);
+total=strlen((s32)buf);
+total+=n;
+entry=fn_8037CF7C(total+0x16,0);
 if(!entry){fn_80379EB8(lbl_803DA1F8+0x83);return 0;}
 entry->name=(char*)(entry+1);
 entry->path=entry->name+strlen((s32)buf)+1;
