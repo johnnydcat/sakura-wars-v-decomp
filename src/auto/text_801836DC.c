@@ -24669,3 +24669,4 @@ case 7: return arg0-49796;
 }
 return 0;
 }
+s32 fn_801D0330(void *arg0, void *arg1, void *arg2, f32 *arg3, f32 *arg4) { return 1; }
