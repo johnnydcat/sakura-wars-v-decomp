@@ -60,7 +60,7 @@ typedef struct Color8_8032BD70 {
     u8 c[4];
 } Color8_8032BD70;
 
-static inline s32 clamp8032BD70(s32 v) {
+static inline s32 clamp8032BD70(s16 v) {
     if (v < 0) return 0;
     if (v > 0xFF) return 0xFF;
     return v;
