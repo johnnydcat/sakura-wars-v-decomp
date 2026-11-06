@@ -5685,6 +5685,7 @@ extern "C" void fn_801974BC(void *arg0) {
     void *mgr;
     u8 *p;
     s32 state;
+    s32 zero;
 
     fn_801977C8();
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x10, 0, -1);
@@ -5695,8 +5696,9 @@ extern "C" void fn_801974BC(void *arg0) {
         ((ActorVt *) M2C_FIELD(arg0, void **, 0x68))->v03();
     }
     M2C_FIELD(arg0, void **, 0x68) = NULL;
-    M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) = 0U;
-    M2C_FIELD(lbl_8056FFBC, u32 *, 0xD40) = 0U;
+    zero = 0;
+    M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) = zero;
+    M2C_FIELD(lbl_8056FFBC, u32 *, 0xD40) = zero;
     fn_801B8538(M2C_FIELD(arg0, s32 *, 0x4C));
     n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
@@ -6898,7 +6900,7 @@ u8 *p;
 if(lbl_8056FF6C==0) {
 if(arg0>0xFF) { fn_8000ED4C((char*)lbl_803C2540+0x4B); return; }
 p=(u8*)lbl_8056FF68+arg0;
-p[0x300]=arg1+p[0x300];
+p[0x300]=p[0x300]+arg1;
 }
 }
 
