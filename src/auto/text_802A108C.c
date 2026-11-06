@@ -1,5 +1,8 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct VoiceParams2120 { s32 data[9]; } VoiceParams2120;
+extern const VoiceParams2120 lbl_803D5638;
+extern const f32 lbl_80575108;
 #pragma cplusplus on
 struct Stream5ED0 {
 virtual void s0();
@@ -1778,11 +1781,11 @@ void fn_802A4D90(void *arg0) {
 void fn_802A6EF0(void*); M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
 M2C_UNK fn_803519D0(s32);M2C_UNK fn_80351AB0(s32);
-u32 i; s32 offset;
-for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x3C);i++,offset+=100)fn_802A6EF0((u8*)M2C_FIELD(arg0,void**,0x40)+offset);
+u8 *lock; s32 n; s32 *bucket;void *node; s32 priority;u32 i; s32 offset;
+for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x3C);offset+=100,i++)fn_802A6EF0((u8*)M2C_FIELD(arg0,void**,0x40)+offset);
 if(M2C_FIELD(arg0,u32*,72)>=2){
 s32 buckets[128][3];s32 end,removed,position,first;
-u8 *lock=(u8*)arg0+84;s32 n; s32 *bucket;void *node; s32 priority;
+lock=(u8*)arg0+84;
 fn_803519D0((s32)lock);
 fn_80215630(buckets,fn_802A4370,fn_802A4390,12,128);
 while(M2C_FIELD(arg0,s32*,72)){
@@ -1800,7 +1803,7 @@ fn_80215728(buckets,fn_802A4390,12,128);fn_80351AB0((s32)lock);
 }
 if(M2C_FIELD(arg0,u32*,112)>=2){
 s32 buckets[128][3];s32 end,removed,position,first;
-u8 *lock=(u8*)arg0+124;s32 n; s32 *bucket;void *node; s32 priority;
+lock=(u8*)arg0+124;
 fn_803519D0((s32)lock);
 fn_80215630(buckets,fn_802A43F0,fn_802A4410,12,128);
 while(M2C_FIELD(arg0,s32*,112)){
@@ -1818,7 +1821,7 @@ fn_80215728(buckets,fn_802A4410,12,128);fn_80351AB0((s32)lock);
 }
 if(M2C_FIELD(arg0,u32*,152)>=2){
 s32 buckets[128][3];s32 end,removed,position,first;
-u8 *lock=(u8*)arg0+164;s32 n; s32 *bucket;void *node; s32 priority;
+lock=(u8*)arg0+164;
 fn_803519D0((s32)lock);
 fn_80215630(buckets,fn_802A4470,fn_802A4490,12,128);
 while(M2C_FIELD(arg0,s32*,152)){
