@@ -769,6 +769,14 @@ void fn_802DAAA8(void) {
     fn_802E3564();
 }
 
+s32 fn_802DAAAC(void *arg0,s32 arg1,s32 arg2,s32 arg3,u32 arg4){
+ M2C_UNK fn_8021C474(void*,s32,s32);
+ u8 event[0x110];u8 i=1;
+ fn_802D8E14(event,arg0);fn_8021C474(event+6,arg2,32);
+ for(;i<=23;i++){if(arg4==lbl_803D7C60[i]){event[0xfe]=i;break;}}
+ if(M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50)&&i<=23){M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50)(4,event);return 1;}return 11;
+}
+
 void fn_802DAB74(void *arg0) {void *memcpy(void*,const void*,u32);u8 event[0x110];u16 n;fn_802D8E14(event,lbl_804D8B74+0xF8);event[0xFE]=lbl_804D8B74[0xFE];event[0xFF]=lbl_804D8B74[0xFF];event[0x100]=lbl_804D8B74[0x100];if(arg0 && M2C_FIELD(arg0,u16*,0)==0){n=M2C_FIELD(arg0,u16*,2);memcpy(event+6,(u8*)arg0+4,n<32?n:32);event[38]=0;}else event[6]=0;M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50)(2,event);}
 
 s32 fn_802DAD64(void) {
@@ -3344,26 +3352,26 @@ void *fn_802F5644(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
  s32 handle;
  s32 length;
  s32 payload;
- void *p;
+ BteCommandHeader *p;
  p=fn_802D5BC0(2);
  if(!p)return 0;
  handle=arg0|0x2000;
- M2C_FIELD(p,u16*,4)=0;
+ p->offset=0;
  length=arg1+8;
- M2C_FIELD(p,u16*,2)=arg1+12;
+ p->len=arg1+12;
  payload=arg1+4;
- M2C_FIELD(p,u8*,8)=handle;
- M2C_FIELD(p,u8*,9)=handle>>8;
- M2C_FIELD(p,u8*,10)=length;
- M2C_FIELD(p,u8*,11)=length>>8;
- M2C_FIELD(p,u8*,12)=payload;
- M2C_FIELD(p,u8*,13)=payload>>8;
- M2C_FIELD(p,u8*,14)=1;
- M2C_FIELD(p,u8*,15)=0;
- M2C_FIELD(p,u8*,16)=arg2;
- M2C_FIELD(p,u8*,17)=arg3;
- M2C_FIELD(p,u8*,18)=arg1;
- M2C_FIELD(p,u8*,19)=(u16)arg1>>8;
+ p->data[0]=handle;
+ p->data[1]=handle>>8;
+ p->data[2]=length;
+ p->data[3]=length>>8;
+ p->data[4]=payload;
+ p->data[5]=payload>>8;
+ p->data[6]=1;
+ p->data[7]=0;
+ p->data[8]=arg2;
+ p->data[9]=arg3;
+ p->data[10]=arg1;
+ p->data[11]=(u16)arg1>>8;
  return p;
 }
 
