@@ -6012,7 +6012,7 @@ M2C_UNK fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma push
 #pragma optimization_level 4
 #pragma switch_tables on
-#pragma scheduling 750
+#pragma scheduling 7400
 #pragma global_optimizer off
 void fn_802F9D34(M2C_UNK obj,M2C_UNK arg1,s16 *arg2){
 
