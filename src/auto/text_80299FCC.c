@@ -93,19 +93,6 @@ lbl_80570188=1;
 }
 return (NotifyList*)lbl_8048BF24;
 }
-static inline NotifyList *GetRangeListLocked(void) {
-NotifyList *result;
-s32 irq=OSDisableInterrupts();
-if(lbl_80570188==0){
-NotifyList *list=(NotifyList*)lbl_8048BF24;
-InitRangeList(list);
-__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
-lbl_80570188=1;
-}
-result=(NotifyList*)lbl_8048BF24;
-OSRestoreInterrupts(irq);
-return result;
-}
 static inline RangeNode *RangeBegin() { return (RangeNode*)GetRangeList()->next; }
 static inline RangeNode *RangeEnd() { return (RangeNode*)&GetRangeList()->next; }
 #pragma cplusplus reset
@@ -1207,19 +1194,22 @@ cur->notify(start,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
+#pragma push
+#pragma opt_loop_invariants off
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
 RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=(RangeNode*)GetRangeListLocked()->next;
-while(node!=(RangeNode*)&GetRangeListLocked()->next) {
+node=RangeBegin();
+while(node!=RangeEnd()) {
 RangeNode *cur=node;
 node=(RangeNode*)node->next;
 cur->notify(begin,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
+#pragma pop
 #pragma cplusplus off
 
 void *fn_8029B7C0(void *arg0) {
@@ -2983,17 +2973,20 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    u8 *base;
     s32 i;
+    M2C_UNK result;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
+    base = lbl_80415C70;
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
-    M2C_FIELD(arg0, void **, 0) = lbl_80415C70;
-    M2C_FIELD(arg0, void **, 0xBC) = lbl_80415C70 + 0x24;
-    M2C_FIELD(arg0, void **, 0xC8) = lbl_80415C70 + 0x38;
+    M2C_FIELD(arg0, void **, 0) = base;
+    M2C_FIELD(arg0, void **, 0xBC) = base + 0x24;
+    M2C_FIELD(arg0, void **, 0xC8) = base + 0x38;
     M2C_FIELD(arg0, s8 *, 0xCC) = 0;
     M2C_FIELD(arg0, s8 *, 0xCD) = 0;
     M2C_FIELD(arg0, s8 *, 0xCE) = 0;
@@ -3018,7 +3011,8 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0U;
     }
-    return (M2C_UNK) arg0;
+    result = (M2C_UNK) arg0;
+    return result;
 }
 
 #pragma scheduling reset
