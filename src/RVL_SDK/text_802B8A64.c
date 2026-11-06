@@ -1,6 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
-typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,unk888,unk88A,unk88C,unk88E,unk890,unk892,unk894,unk896,unk898; u8 unk89A,unk89B; void (*unk89C)(s32); void (*unk8A0)(s32); u8 pad8A4[0x1D]; u8 unk8C1,unk8C2; u8 pad8C3[0x4E]; u8 unk911; u8 pad912[0x62]; u8 *unk974; u8 pad978[8]; u16 unk980; u8 pad982[14]; u8 unk990,unk991; } WpadCalibrationState;
+typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,unk888,unk88A,unk88C,unk88E,unk890,unk892,unk894,unk896,unk898; u8 unk89A,unk89B; void (*unk89C)(s32,s32); void (*unk8A0)(s32,s32); u8 pad8A4[0x1D]; u8 unk8C1,unk8C2; u8 pad8C3[0x4E]; u8 unk911; u8 pad912[0x62]; u8 *unk974; u8 pad978[8]; u16 unk980; u8 pad982[14]; u8 unk990,unk991; } WpadCalibrationState;
 extern u8 lbl_8041A300[];
 extern u8 lbl_80419158[],lbl_804AA480[1872];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
@@ -1773,9 +1773,12 @@ s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern u32 lbl_8056F618;
 extern s32 lbl_805702F0;
-s32 i;
-u8 data;
+u8 *p;
+s32 count;
 s32 level;
+u8 data;
+s32 i;
+p=arg1;count=arg2;
 if(lbl_805702F0==0){lbl_8056F618=1;lbl_805702F0=1;}
 level=OSDisableInterrupts();
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
@@ -1784,8 +1787,8 @@ if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatil
 I2CWait(2);I2CWait(2);
 if(!fn_802BCC10(arg0)){OSRestoreInterrupts(level);return 0;}
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
-while(arg2!=0) {
-data=*arg1++;
+while(count!=0) {
+data=*p++;
     for (i = 0; i < 8; i++) {
         if (data & 0x80) {
             if (lbl_8056F618 == 0) {
@@ -1820,7 +1823,7 @@ data=*arg1++;
     }
     *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
     *(volatile u32 *)0xCD8000C0 &= ~0x4000;
---arg2;
+--count;
 }
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; } else { *(volatile u32 *)0xCD8000C0 &= ~0x8000; }
@@ -3936,7 +3939,7 @@ u8 *msg=(u8*)lbl_804178C0;
 WpadCalibrationState *temp_r30;
 s32 var_r0;
 u8 *temp_r5,*temp_r3_2,*temp_r3_3;
-void (*temp_r12)(s32);
+void (*temp_r12)(s32,s32);
 s32 var_r4, var_r6, var_r7, var_r8;
 u8 temp_r3;
     temp_r30 = lbl_804A6CD0[arg0];
@@ -3980,13 +3983,13 @@ u8 temp_r3;
                 temp_r30->unk896 = 0x2CC;
                 temp_r30->unk898 = 0x2CC;
             } else {
-                temp_r3_2 = var_r0 + temp_r5;
-                temp_r30->unk88E = (s16) ((((u8) temp_r3_2[0x3] >> 4U) & 3 & ~0x3FC) | ((*(temp_r5 + var_r0) << 2) & 0x3FC));
-                temp_r30->unk890 = (s16) ((((u8) temp_r3_2[0x3] >> 2U) & 3 & ~0x3FC) | ((temp_r3_2[0x1] << 2) & 0x3FC));
-                temp_r30->unk892 = (s16) ((temp_r3_2[0x3] & 3 & ~0x3FC) | ((temp_r3_2[0x2] << 2) & 0x3FC));
-                temp_r30->unk894 = (s16) ((((u8) temp_r3_2[0x7] >> 4U) & 3 & ~0x3FC) | ((temp_r3_2[0x4] << 2) & 0x3FC));
-                temp_r30->unk896 = (s16) ((((u8) temp_r3_2[0x7] >> 2U) & 3 & ~0x3FC) | ((temp_r3_2[0x5] << 2) & 0x3FC));
-                temp_r30->unk898 = (s16) ((temp_r3_2[0x7] & 3 & ~0x3FC) | ((temp_r3_2[0x6] << 2) & 0x3FC));
+                temp_r3_2 = (u8*)(var_r0 + (s32)temp_r5);
+                temp_r30->unk88E = (temp_r5[var_r0] << 2) | ((temp_r3_2[3] >> 4) & 3);
+                temp_r30->unk890 = (temp_r3_2[1] << 2) | ((temp_r3_2[3] >> 2) & 3);
+                temp_r30->unk892 = (temp_r3_2[2] << 2) | ((temp_r3_2[3] >> 0) & 3);
+                temp_r30->unk894 = (temp_r3_2[4] << 2) | ((temp_r3_2[7] >> 4) & 3);
+                temp_r30->unk896 = (temp_r3_2[5] << 2) | ((temp_r3_2[7] >> 2) & 3);
+                temp_r30->unk898 = (temp_r3_2[6] << 2) | ((temp_r3_2[7] >> 0) & 3);
                 temp_r30->unk886 = (s16) (s8) temp_r3_2[0x8];
                 temp_r30->unk884 = (s16) (s8) temp_r3_2[0x9];
                 temp_r30->unk88C = (s16) (s8) temp_r3_2[0xB];
@@ -4002,7 +4005,7 @@ u8 temp_r3;
             }
             break;
         case 2:                                     /* switch 2 */
-            temp_r3_3 = var_r0 + temp_r5;
+            temp_r3_3 = (u8*)(var_r0 + (s32)temp_r5);
             temp_r30->unk886 = (s16) (s8) *(temp_r5 + var_r0);
             temp_r30->unk884 = (s16) (s8) temp_r3_3[0x1];
             temp_r30->unk88C = (s16) (s8) temp_r3_3[0x3];
@@ -4028,9 +4031,9 @@ u8 temp_r3;
         }
     }
     if (((u8) temp_r30->unk8C1 != 3) || ((u16) temp_r30->unk980 != 1)) {
-        temp_r12 = temp_r30->unk89C;
+        temp_r12 = (void(*)(s32,s32))temp_r30->unk89C;
         if ((temp_r12) && ((u32) temp_r12 == (u32) temp_r30->unk8A0)) {
-            temp_r12(arg0);
+            temp_r12(arg0,temp_r30->unk8C1);
             temp_r30->unk89C = NULL;
         }
     }
@@ -5703,7 +5706,7 @@ void fn_802CF120(void) {
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma dont_inline off
 #pragma global_optimizer off
 #pragma use_lmw_stmw off
 u8 fn_802CF140(void) {
@@ -5726,19 +5729,21 @@ u8 fn_802CF140(void) {
     u8 *path=str+0x428;
     char *game=lbl_8056F678;
     s32 status=2;
-    s32 result;
+    s32 result,state;
     u32 sum,checksum,i;
     u16 inv;
     u16 *p;
-    u8 *config,*header;
+    u8 *config;
+    register u8 *header;
     base=lbl_804AA480;
     if(*(u8*)&lbl_805703C4)return 2;
     if(!lbl_805703B8 || (lbl_805703B8&31))OSPanic(lbl_8056F680,0xA90,(char*)str+0x610);
     switch(lbl_805703C0) {
     case 0:
         result=NANDInit();
-        if(result==0)lbl_805703C0=1;
-        else lbl_805703C0=255;
+        if(result==0)state=1;
+        else state=255;
+        lbl_805703C0=state;
         fn_802D33E0((s32)(str+0x668),result);
         break;
     case 1:
@@ -5760,13 +5765,8 @@ u8 fn_802CF140(void) {
         memcpy(base+0xD20,(u8*)lbl_805703B8+0x4AF18,128);
         memcpy(&stored,(u8*)lbl_805703B8+0x4AF98,4);
         fn_802D33E0((s32)(str+0x678),stored,stored);
-        p=(u16*)lbl_805703B8;sum=0;inv=0;
-        for(i=0;i<0x2578C;i++){sum+=*p;inv+=~*p;p++;}
-        lbl_805703BC=((u32)sum<<16)|inv;
-        p=(u16*)((u8*)lbl_805703B8+0x4AF18);
-        sum=lbl_805703BC>>16;inv=lbl_805703BC;
-        for(i=0;i<64;i++){sum+=*p;inv+=~*p;p++;}
-        checksum=((u32)sum<<16)|inv;
+        lbl_805703BC=RestoreChecksumCF140((void*)lbl_805703B8,0x4AF18,0);
+        checksum=RestoreChecksumCF140((u8*)lbl_805703B8+0x4AF18,128,lbl_805703BC);
         fn_802D33E0((s32)(str+0x688),checksum,checksum);
         if(stored!=checksum){lbl_805703C0=5;fn_802D33E0((s32)(str+0x698));break;}
         if(fn_8021864C(base+0xD20,empty,6)==0){lbl_805703C0=5;fn_802D33E0((s32)(str+0x6B8));break;}
@@ -6728,6 +6728,164 @@ void fn_802D1B90(s32 arg0) {
     fn_802D33E0((s32) lbl_80419BB4);
 }
 
+void fn_802D1BD0(u32 arg0, u8 *arg1) {
+    void fn_802D33E0(s32, ...);
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK memcpy(void *, void *, s32);
+    M2C_UNK memset(void *, s32, s32);
+    void fn_802D8960(void (*)(s32));
+    void fn_802DE010(s32, void *);
+    void OSCreateAlarm(void *);
+    s64 OSGetTime(void);
+    void fn_8034B030(void *, s64, s64, void (*)(void));
+    void fn_802D0F90(void *);
+    void fn_802E0748(void *);
+    void fn_802DBB50(void *, s32, s32, void *);
+    void *fn_802D1110(void *);
+    s32 fn_8021864C(void *, void *, s32);
+    void OSReport(const char *, ...);
+    void fn_802D2DF0(u32, u8 *);
+    void fn_802CE9E0(s32, s32);
+    extern u8 lbl_80419158[], lbl_804AA480[1872];
+    extern u8 lbl_805703D4;
+    u8 *str = lbl_80419158;
+    u8 *state = lbl_804AA480;
+    u8 *p;
+    u8 *q;
+    u8 *dev;
+    s32 i;
+    s32 level;
+    u32 v;
+    u8 tmp[6];
+
+    fn_802D33E0((s32) (str + 0xa7c));
+    switch (arg0) {
+    case 0:
+        memcpy(state + 0x702, arg1, 6);
+        fn_802D33E0((s32) (str + 0xa98));
+        fn_802D33E0((s32) (str + 0xaa8), state[0x702], state[0x703], state[0x704], state[0x705], state[0x706], state[0x707]);
+        fn_802DE010(0x12, (void *) fn_802D2DF0);
+        state[0xF] = 1;
+        OSCreateAlarm(state + 0x710);
+        fn_8034B030(state + 0x710, OSGetTime(), (u64) ((*(u32 *) 0x800000F8 / 4) / 1000 * 10), (void (*)(void)) fn_802CE9E0);
+        state[0x708] = 2;
+        return;
+    case 1:
+        fn_802D33E0((s32) (str + 0xad0));
+        fn_802D8960(fn_802D1B90);
+        return;
+    case 2:
+        fn_802D33E0((s32) (str + 0xae4));
+        if (state[0x6e9] == 0) {
+            p = state + 0x702;
+        } else {
+            p = arg1;
+        }
+        dev = state + 0x858;
+        if (dev[0x5b] == 4) {
+            fn_802D0F90(dev + 0x40);
+            fn_802E0748(dev + 0x40);
+        }
+        dev[0x5a] = 1;
+        level = OSDisableInterrupts();
+        for (i = 0; i < 6; i++) {
+            tmp[i] = p[5 - i];
+        }
+        OSRestoreInterrupts(level);
+        fn_802DBB50(arg1, 1, 6, tmp);
+        return;
+    case 3:
+        fn_802D33E0((s32) (str + 0xaf8));
+        fn_802D33E0((s32) (str + 0xb10), arg1[0], arg1[1], arg1[2], arg1[3], arg1[4], arg1[5]);
+        fn_802D33E0((s32) (str + 0xb38),
+            arg1[0xff], arg1[0x100], arg1[0x101], arg1[0x102], arg1[0x103], arg1[0x104], arg1[0x105],
+            arg1[0x106], arg1[0x107], arg1[0x108], arg1[0x109], arg1[0x10a], arg1[0x10b], arg1[0x10c],
+            arg1[0x10d], arg1[0x10e]);
+        fn_802D33E0((s32) (str + 0xb94), arg1[0x10f]);
+        if (arg1[0x10f] == 0) {
+            return;
+        }
+        q = (u8 *) fn_802D1110(arg1);
+        dev = state + 0x858;
+        if (fn_8021864C(dev + 0x40, arg1, 6) == 0) {
+            dev[0x59] = 0xc;
+            if (q == NULL) {
+                memcpy(dev + 0x46, arg1 + 0xff, 0x10);
+            }
+        }
+        return;
+    case 4:
+        fn_802D33E0((s32) (str + 0xba4));
+        return;
+    case 5:
+        fn_802D33E0((s32) (str + 0xbbc));
+        fn_802D33E0((s32) (str + 0xbd0), arg1[0], arg1[1], arg1[2], arg1[3], arg1[4], arg1[5]);
+        q = (u8 *) fn_802D1110(arg1);
+        dev = state + 0x858;
+        if (fn_8021864C(dev + 0x40, arg1, 6) == 0) {
+            q = dev;
+        }
+        if (q != NULL) {
+            level = OSDisableInterrupts();
+            v = state[0x6e5];
+            OSRestoreInterrupts(level);
+            if (v == 4) {
+                fn_802E0748(arg1);
+            }
+        }
+        if (q == NULL) {
+            fn_802D33E0((s32) (str + 0xbfc), (s32) (str + 0xc24), arg1[0], arg1[1], arg1[2], arg1[3], arg1[4], arg1[5]);
+        } else if (q[0x59] == 2) {
+            q[0x59] = 0xc;
+            state[0x6e5] = state[0x6e5] + 1;
+        } else {
+            state[0x6e5] = state[0x6e5] + 1;
+        }
+        return;
+    case 6:
+        fn_802D33E0((s32) (str + 0xc40));
+        fn_802D33E0((s32) (str + 0xbd0), arg1[0], arg1[1], arg1[2], arg1[3], arg1[4], arg1[5]);
+        fn_802D33E0((s32) (str + 0xc58), arg1[6]);
+        q = (u8 *) fn_802D1110(arg1);
+        dev = state + 0x858;
+        if (q != NULL) {
+            q[0x59] = 1;
+            v = state[0x6e5];
+            if (fn_8021864C(dev + 0x40, arg1, 6) == 0) {
+                state[0xc] = 0xff;
+                if (arg1[6] == 0x15) {
+                    for (i = 0; i < 4; i++) {
+                        p = state + 0x8b8 + (i + 0xa) * 0x46;
+                        if (fn_8021864C(p + 1, arg1, 6) == 0) {
+                            memset(p + 1, 0, 0x46);
+                            lbl_805703D4 = 1;
+                        }
+                    }
+                }
+            }
+            state[0x6e5] = v - 1;
+        } else {
+            if (fn_8021864C(dev + 0x40, arg1, 6) == 0) {
+                state[0xc] = 0xff;
+                state[0x6e5] = state[0x6e5] - 1;
+            }
+        }
+        fn_802D33E0((s32) (str + 0xc64));
+        if (state[0x6e5] >= 0xfa) {
+            OSReport((const char *) (str + 0xc80));
+            state[0x6e5] = 0;
+        }
+        return;
+    case 7:
+        fn_802D33E0((s32) (str + 0xca4));
+        return;
+    case 8:
+        fn_802D33E0((s32) (str + 0xcc0));
+        return;
+    }
+}
+
 #pragma push
 #pragma optimization_level 3
 void fn_802D2130(s32 arg0, u8 *arg1) {
@@ -7039,6 +7197,85 @@ void fn_802D2DD0(u8 arg0, u16 arg1) {
     lbl_804AC608[arg0] = arg1;
 }
 
+#pragma push
+#pragma optimization_level 4
+#pragma global_optimizer on
+void fn_802D2DF0(u32 event,u8 *data) {
+void OSReport(const char*,...);void fn_802D33E0(s32,...); void *fn_802D2C30(void); void *fn_802D1110(void*);
+s32 fn_8021864C(void*,void*,s32); s32 fn_802CC9D0(void);
+void fn_802D11F0(u8*);void fn_802D15A0(u8*);void fn_802D1310(u8*);void fn_802D16C0(u8*);void fn_802D1430(u8*);void fn_802D17E0(u8*);
+void fn_802D0F90(void*);void fn_802D00B0(s32,s16);
+void fn_802D2D70(u8,s32);s32 fn_802D2D90(u8);void fn_802D2DB0(u8,u16);void fn_802D2DD0(u8,u16);
+u8 *dev; u8 *str=lbl_8041A300; u8 *state=lbl_804AA480; s32 i; u8 *entry;
+void (*callback)(u8*,s32);
+switch(event) {
+case 0: fn_802D33E0((s32)(str)); M2C_FIELD(state,u32*,0x740)|=1; break;
+case 1: fn_802D33E0((s32)(str+0x14)); break;
+case 2:
+fn_802D33E0((s32)(str+0x28));
+fn_802D33E0((s32)(str+0x3c),data[7],data[0],data[1],data[2],data[3],data[4],data[5]);
+if(data[6]==0) {
+dev=fn_802D2C30();
+if(fn_8021864C(dev+0x40,data,6)!=0) dev=fn_802D1110(data);
+switch(dev[0x59]) {case 12: state[12]=18;break;case 2:state[12]=23;break;}
+dev[0x59]=8; dev[0x56]=data[7];state[0x6e4]++;
+dev=fn_802D1110(data);if(!dev)dev=fn_802D2C30();
+fn_802D2D70(data[7],(s32)(dev+0x40));fn_802D2DB0(data[7],0);fn_802D2DD0(data[7],0);
+if(dev[0x5b]==3 || dev[0x5b]==1)fn_802D11F0(dev);
+else if(!fn_802CC9D0() || (fn_802CC9D0() && fn_8021864C(dev,str+0x70,16)==0))fn_802D15A0(dev);
+fn_802D00B0((s32)(dev+0x40),8);
+callback=M2C_FIELD(state,void (**)(u8*,s32),0x6f0);if(callback)callback(dev,1);
+} else {
+fn_802D33E0((s32)(str+0x88),data[6]);
+if(state[12]) {
+u8 *pending=fn_802D2C30();
+if(fn_8021864C(data,pending+0x40,6)==0 && pending[0x59]==2) {
+if(fn_802D1110(data) && data[6]==12){fn_802D0F90(data);state[0x6e5]--;}
+state[12]=255;
+}
+} else if(fn_802D1110(data) && data[6]==12) {
+{u8 *removed=fn_802D1110(data);
+if(removed){if(removed[0x5b]==3 || removed[0x5b]==1)fn_802D1310(removed);else fn_802D16C0(removed);}}
+fn_802D0F90(data);state[0x6e5]--;
+}
+}break;
+case 3:
+fn_802D33E0((s32)(str+0x98)); state[0x6e4]--;
+fn_802D33E0((s32)(str+0xac),data[1],data[0]);
+dev=fn_802D1110((void*)fn_802D2D90(data[1]));
+if(dev) {
+if(dev[0x5b]==3 || dev[0x5b]==1)fn_802D1430(dev);
+else if(!fn_802CC9D0() || (fn_802CC9D0() && fn_8021864C(dev,str+0x70,16)==0))fn_802D17E0(dev);
+}
+fn_802D2D70(data[1],0);fn_802D2DB0(data[1],0);fn_802D2DD0(data[1],0);
+callback=M2C_FIELD(state,void (**)(u8*,s32),0x6f0);if(callback)callback(dev,0);break;
+case 11:
+fn_802D33E0((s32)(str+0xd0));
+fn_802D33E0((s32)(str+0xe4),data[6],data[7],data[0],data[1],data[2],data[3],data[4],data[5]);
+dev=fn_802D1110(data);dev[0x56]=data[7];
+fn_802D2D70(data[7],(s32)(dev+0x40));fn_802D2DB0(data[7],0);fn_802D2DD0(data[7],0);break;
+case 12:
+fn_802D33E0((s32)(str+0x124));
+fn_802D33E0((s32)(str+0xe4),data[6],data[7],data[0],data[1],data[2],data[3],data[4],data[5]);break;
+case 15:
+M2C_FIELD(state,u16*,0x744)=M2C_FIELD(data,u16*,0);
+M2C_FIELD(state,u16*,0x746)=M2C_FIELD(data,u16*,2);
+if(state[0x6e5]<M2C_FIELD(data,u16*,4))OSReport((char*)(str+0x138));
+state[0x6e5]=M2C_FIELD(data,u16*,4);
+for(i=0,entry=data;i<M2C_FIELD(data,u16*,4);entry+=6,i++) {
+if(entry[6]<16){fn_802D2DB0(entry[6],M2C_FIELD(entry,u16*,8));fn_802D2DD0(entry[6],M2C_FIELD(entry,u16*,10));}
+}break;
+case 5:fn_802D33E0((s32)(str+0x160));break;
+case 4:fn_802D33E0((s32)(str+0x174));break;
+case 7:fn_802D33E0((s32)(str+0x188));break;
+case 6:fn_802D33E0((s32)(str+0x1a0));break;
+case 9:fn_802D33E0((s32)(str+0x1b8));break;
+case 8:fn_802D33E0((s32)(str+0x1d0));break;
+case 10:fn_802D33E0((s32)(str+0x1e8));break;
+case 13:fn_802D33E0((s32)(str+0x200));break;
+}
+}
+#pragma pop
 void fn_802D3370(s32 a,s32 b,s32 c,s32 d,s32 e,u32 status) {
 extern u8 lbl_804AA480[1872],lbl_8041A558[];
 void fn_802D33E0(s32,...);
@@ -7667,10 +7904,10 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
     f32 outTmp[3];
     s32 *busIn[3];
     s32 *busOutL, *busOutR, *busOutS;
+    f32 inSample, early, preOut, fused, tmp, out, lpfIn;
+    f32 lpf, lpfInv, allpassCoef, fusedGain, crosstalk;
     u32 samp;
     s32 ch;
-    f32 crosstalk, allpassCoef, fusedGain, lpfInv, lpf;
-    f32 inSample, early, preOut, fused, tmp, out, lpfIn;
 
     if (rv->active != 0) {
         rv->active &= ~2;
@@ -7741,8 +7978,9 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             tmp = rv->lastAllpassLine[ch][rv->lastAllpassPos[ch]];
             out = lpfIn + tmp * allpassCoef;
             rv->lastAllpassLine[ch][rv->lastAllpassPos[ch]] = out;
+            rv->lastAllpassPos[ch]++;
             outTmp[ch] = tmp - out * allpassCoef;
-            if (++rv->lastAllpassPos[ch] >= rv->lastAllpassLength[ch]) {
+            if (rv->lastAllpassPos[ch] >= rv->lastAllpassLength[ch]) {
                 rv->lastAllpassPos[ch] = 0;
             }
             outTmp[ch] = outTmp[ch] * fusedGain + early;
@@ -7762,17 +8000,26 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
             *busOutS++ = (s32)(outBuf[2] * rv->sendGain);
         }
 
-        if (++rv->earlyPos[0] >= rv->earlyLength) rv->earlyPos[0] = 0;
-        if (++rv->earlyPos[1] >= rv->earlyLength) rv->earlyPos[1] = 0;
-        if (++rv->earlyPos[2] >= rv->earlyLength) rv->earlyPos[2] = 0;
+        rv->earlyPos[0]++;
+        if (rv->earlyPos[0] >= rv->earlyLength) rv->earlyPos[0] = 0;
+        rv->earlyPos[1]++;
+        if (rv->earlyPos[1] >= rv->earlyLength) rv->earlyPos[1] = 0;
+        rv->earlyPos[2]++;
+        if (rv->earlyPos[2] >= rv->earlyLength) rv->earlyPos[2] = 0;
         if (rv->preDelayLength != 0) {
-            if (++rv->preDelayPos >= rv->preDelayLength) rv->preDelayPos = 0;
+            rv->preDelayPos++;
+            if (rv->preDelayPos >= rv->preDelayLength) rv->preDelayPos = 0;
         }
-        if (++rv->combPos[0] >= rv->combLength[0]) rv->combPos[0] = 0;
-        if (++rv->combPos[1] >= rv->combLength[1]) rv->combPos[1] = 0;
-        if (++rv->combPos[2] >= rv->combLength[2]) rv->combPos[2] = 0;
-        if (++rv->allpassPos[0] >= rv->allpassLength[0]) rv->allpassPos[0] = 0;
-        if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = 0;
+        rv->combPos[0]++;
+        if (rv->combPos[0] >= rv->combLength[0]) rv->combPos[0] = 0;
+        rv->combPos[1]++;
+        if (rv->combPos[1] >= rv->combLength[1]) rv->combPos[1] = 0;
+        rv->combPos[2]++;
+        if (rv->combPos[2] >= rv->combLength[2]) rv->combPos[2] = 0;
+        rv->allpassPos[0]++;
+        if (rv->allpassPos[0] >= rv->allpassLength[0]) rv->allpassPos[0] = 0;
+        rv->allpassPos[1]++;
+        if (rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = 0;
     }
 }
 s32 fn_802D4BC0(void *arg0) {
