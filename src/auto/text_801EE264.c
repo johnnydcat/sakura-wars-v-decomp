@@ -4514,6 +4514,7 @@ void fn_801F932C(void *arg0) {
     }
 }
 
+#pragma dont_inline off
 void fn_801F93E8(void *arg0) {
     s32 fn_80095D1C(s32);
     M2C_UNK fn_8009AE54(s32, Variant *);
