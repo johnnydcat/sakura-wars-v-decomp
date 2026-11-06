@@ -5929,6 +5929,50 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
  for(i=1;i<count+1;i++) args[i]=arg2[i-1];
  fn_8034DED0(-1,arg1,a,b,0,count+1,args);
 }
+
+#pragma push
+#pragma global_optimizer off
+void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, u8 *text) {
+ void fn_8034FEF0(const u8*,s32,s32,s32,s32*);
+ u32 glyph[72];
+ s32 advance;
+ s32 x, y, rowOffset;
+ s32 col, currentX;
+ u32 row;
+ s32 shade;
+ u8 *dst;
+ u8 *pixel;
+ nextLine:
+ if(top>height-24) return;
+ {
+ x=left;dst=buffer+2*(left+top*width);
+ while((s8)*text) {
+ if((s8)*text==10){top+=lineHeight;text++;goto nextLine;}
+ if(width-48<x){top+=lineHeight;goto nextLine;}
+ for(row=0;row<24;row++){
+ glyph[(row&7)+(row>>3)*24]=0;
+ glyph[(row&7)+(row>>3)*24+8]=0;
+ glyph[(row&7)+(row>>3)*24+16]=0;
+ }
+ text=((u8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)(text,(s32)glyph,0,6,&advance);
+ for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
+ for(col=0,currentX=x;col<24;col++,currentX++){
+ shade=(glyph[(row&7)+(row>>3)*24+(col&~7)]>>((7-(col&7))*4))&15;
+ if(shade){
+ pixel=dst+2*(col+rowOffset);
+ *pixel=((color[0]*shade*239)/255)/15+16;
+ if(currentX&1){pixel[-1]=color[1];pixel[1]=color[2];}
+ else {pixel[-1]=color[2];pixel[1]=color[1];}
+ }
+ }
+ }
+ x+=advance;dst+=advance*2;
+ }
+ return;
+ }
+}
+#pragma pop
+
 #pragma pop
 void fn_8034EB40(s16 arg0, s16 arg1) {
     typedef struct VIConfig8034EB40 {
@@ -6219,54 +6263,22 @@ static inline u32 GetFontSize8034F800(u8 *buf) {
     return 0;
 }
 
-s32 fn_8034F800(s32 arg0, s32 encode, void *font) {
-    s32 fn_80352CA0(void *, s32, s32);
+s32 fn_8034F800(s32 arg0, s32 arg1, void *font) {
     extern const u32 lbl_805755B0;
     extern const u32 lbl_805755B4;
-    u8 *img = (u8 *)arg0;
-    s32 size;
-    u8 *p;
-    s32 off;
-    s32 len;
-    s32 n;
+    u32 size;
 
-    if (encode == 1) {
-        p = img;
-        off = 0x1AFF00;
-        len = 0x4D000;
-        while (len > 0) {
-            n = 0x100;
-            if (len <= 0x100) n = len;
-            len -= n;
-            while (!fn_80352CA0(p, n, off)) {
-            }
-            off += n;
-            p += n;
-        }
+    if ((u32)arg1 == 1) {
+        ReadROM8034F800((u8 *)arg0, 0x4D000, 0x1AFF00);
     } else {
-        p = img;
-        off = 0x1FCF00;
-        len = 0x3000;
-        while (len > 0) {
-            n = 0x100;
-            if (len <= 0x100) n = len;
-            len -= n;
-            while (!fn_80352CA0(p, n, off)) {
-            }
-            off += n;
-            p += n;
-        }
+        ReadROM8034F800((u8 *)arg0, 0x3000, 0x1FCF00);
     }
-    if (img[0] == 'Y' && img[1] == 'a' && img[2] == 'y') {
-        size = M2C_FIELD(img, s32 *, 4);
-    } else {
-        size = 0;
-    }
+    size = GetFontSize8034F800((u8 *)arg0);
     if (size == 0) {
         return 0;
     }
-    fn_8034F580(img, font);
-    if (encode == 1) {
+    fn_8034F580((u8 *)arg0, font);
+    if ((u32)arg1 == 1) {
         u32 mark[2];
         s32 code;
         s32 sheet, rem, row, col;
@@ -6274,13 +6286,11 @@ s32 fn_8034F800(s32 arg0, s32 encode, void *font) {
         s32 y;
         mark[0] = lbl_805755B0;
         mark[1] = lbl_805755B4;
-        code = fn_8034F440(encode, 0x54);
+        code = fn_8034F440(arg1, 0x54);
         sheet = code / (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
-        rem = code - sheet * (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
-        row = rem / M2C_FIELD(font, u16 *, 0x1A);
-        col = rem - row * M2C_FIELD(font, u16 *, 0x1A);
-        row *= M2C_FIELD(font, u16 *, 0x12);
-        col *= M2C_FIELD(font, u16 *, 0x10);
+        rem = code % (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
+        row = (rem / M2C_FIELD(font, u16 *, 0x1A)) * M2C_FIELD(font, u16 *, 0x12);
+        col = (rem % M2C_FIELD(font, u16 *, 0x1A)) * M2C_FIELD(font, u16 *, 0x10);
         image = (u8 *)font + M2C_FIELD(font, u32 *, 0x24) + (u32)(sheet * M2C_FIELD(font, u32 *, 0x14)) / 2;
         for (y = 4; y < 8; y++) {
             *(u16 *)(image + ((M2C_FIELD(font, u16 *, 0x1E) / 8) * 32 / 2) * ((row + y) / 8) + (col / 8) * 16 + ((row + y) % 8) * 2 + (col % 8) / 4) = ((u16 *)mark)[y - 4];
@@ -8515,6 +8525,43 @@ u64 fn_80354A50(u64 time) {
     return result;
 }
 
+void fn_80354AB0(s64 ticks,void *out){
+ extern s32 lbl_804293F8[],lbl_80429428[];
+ s64 seconds,fraction;
+ u32 frequency;
+ s32 days,daySeconds,year,yearDays,leaps,day,month,leap;
+ s32 *months;
+ frequency=*(u32*)0x800000F8>>2;
+ fraction=ticks%frequency;
+ if(fraction<0)fraction+=frequency;
+ M2C_FIELD(out,s32*,0x24)=((fraction*8)/(frequency/125000))%1000;
+ M2C_FIELD(out,s32*,0x20)=(fraction/((*(u32*)0x800000F8>>2)/1000))%1000;
+ seconds=(ticks-fraction)/(*(u32*)0x800000F8>>2);
+ days=seconds/86400+0xb2575;
+ daySeconds=seconds%86400;
+ if(daySeconds<0){days--;daySeconds+=86400;}
+ M2C_FIELD(out,s32*,0x18)=(days+6)%7;
+ year=days/365;
+ yearDays=year*365;
+ while(days < yearDays + (leaps=year>=1 ? (year+3)/4-(year-1)/100+(year-1)/400 : 0)){
+ yearDays-=365;year--;
+ }
+ M2C_FIELD(out,s32*,0x14)=year;
+ day=days-(yearDays+leaps);
+ M2C_FIELD(out,s32*,0x1c)=day;
+ leap=0;
+ if((year%4==0 && year%100!=0)||year%400==0)leap=1;
+ months=lbl_804293F8;
+ if(leap)months=lbl_80429428;
+ month=12;
+ do{month--;}while(day<months[month]);
+ M2C_FIELD(out,s32*,0x10)=month;
+ M2C_FIELD(out,s32*,0xc)=day-months[month]+1;
+ M2C_FIELD(out,s32*,8)=daySeconds/60/60;
+ M2C_FIELD(out,s32*,4)=(daySeconds/60)%60;
+ M2C_FIELD(out,s32*,0)=daySeconds%60;
+}
+
 #pragma global_optimizer off
 u8 *fn_80354DE0(u8 *arg0, u32 *arg1) {
  u32 ch, value, count, i;
@@ -10386,6 +10433,111 @@ arg0(status);
 OSRestoreInterrupts(level);
 }
 }
+
+#pragma global_optimizer off
+void fn_803589D0(s32 result, void *arg1) {
+    extern M2C_UNK Control_804EF140[100];
+    extern const char ConfFileName_803D86F0[];
+    extern const char lbl_803D86E0[];
+    extern u8 lbl_804F32E0[];
+    u8 *ctrl = (u8 *)Control_804EF140;
+    u8 *end;
+
+    switch (M2C_FIELD(ctrl, u8 *, 0x158)) {
+    case 0:
+        if (result == 0 && M2C_FIELD(ctrl, u8 *, 0x150) == 1) {
+            M2C_FIELD(ctrl, u8 *, 0x158) = 1;
+            if (fn_80347B50((void *)ConfFileName_803D86F0, ctrl + 0x150, (s32)fn_803589D0, ctrl + 0x94) != 0) {
+                goto error;
+            }
+            return;
+        }
+        goto create;
+    case 1:
+        if (result == 0) {
+            if (M2C_FIELD(ctrl, u8 *, 0x157) == 0x3F) {
+                goto write;
+            }
+            M2C_FIELD(ctrl, u8 *, 0x158) = 2;
+            if (fn_80347100(ConfFileName_803D86F0, (s32)fn_803589D0, ctrl + 0x94) != 0) {
+                goto error;
+            }
+            return;
+        }
+    case 2:
+    create:
+        M2C_FIELD(ctrl, u8 *, 0x158) = 3;
+        if (fn_80348D20((s32)lbl_803D86E0, (s32)(ctrl + 0x150), (s32)fn_803589D0, ctrl + 0x94) != 0) {
+            goto error;
+        }
+        return;
+    case 3:
+        if (result == 0) {
+            if (M2C_FIELD(ctrl, u8 *, 0x150) == 2) {
+                goto open;
+            }
+            M2C_FIELD(ctrl, u8 *, 0x158) = 4;
+            if (fn_80347450((void *)lbl_803D86E0, 0x3F, 0, fn_803589D0, ctrl + 0x94) != 0) {
+                goto error;
+            }
+            return;
+        }
+    case 4:
+        M2C_FIELD(ctrl, u8 *, 0x158) = 5;
+        if (fn_80346DD0((void *)ConfFileName_803D86F0, 0x3F, 0, (s32)fn_803589D0, ctrl + 0x94) != 0) {
+            goto error;
+        }
+        return;
+    case 5:
+    open:
+        M2C_FIELD(ctrl, u8 *, 0x158) = 6;
+        if (NANDPrivateOpenAsync((s32)ConfFileName_803D86F0, (s32)(ctrl + 8), 2, (s32)fn_803589D0, ctrl + 0x94) != 0) {
+            goto error;
+        }
+        return;
+    case 6:
+        if (result != 0) {
+            goto error;
+        }
+    write:
+        M2C_FIELD(ctrl, u8 *, 0x159) = 1;
+        M2C_FIELD(ctrl, u8 *, 0x158) = 7;
+        if (fn_80347320((s32 *)(ctrl + 8), (s32)lbl_804F32E0, M2C_FIELD(ctrl, s32 *, 0x18C), (s32)fn_803589D0, ctrl + 0x94) != 0) {
+            goto error;
+        }
+        return;
+    case 7:
+        if (result != M2C_FIELD(ctrl, s32 *, 0x18C)) {
+            goto error;
+        }
+        M2C_FIELD(ctrl, u8 *, 0x159) = 0;
+        M2C_FIELD(ctrl, u8 *, 0x158) = 8;
+        if (fn_80348000(ctrl + 8, (s32)fn_803589D0, ctrl + 0x94) != 0) {
+            goto error;
+        }
+        return;
+    case 8:
+        if (result != 0) {
+            goto error;
+        }
+        FinishConfSave587B0();
+        return;
+    error:
+        end = (u8 *)Control_804EF140;
+        M2C_FIELD(end, s32 *, 0x188) = 2;
+        if (M2C_FIELD(end, u8 *, 0x159)) {
+            M2C_FIELD(end, u8 *, 0x158) = 9;
+            if (fn_80348000(end + 8, (s32)fn_803589D0, end + 0x94) == 0) {
+                return;
+            }
+        }
+    case 9:
+        FinishConfSave587B0();
+        return;
+    }
+}
+#pragma global_optimizer reset
+
 #pragma global_optimizer reset
 s8 fn_80358D10(void) {
     s32 fn_803584D0(s8 *, M2C_UNK);
@@ -11898,6 +12050,72 @@ s32 fn_8035CBC0(void) {
     return lbl_80570958;
 }
 
+#pragma global_optimizer off
+void fn_8035D120(s32 arg0) {
+extern s32 lbl_80570948,lbl_8057094C,lbl_80570954,lbl_80570958,lbl_8057095C,lbl_80570960;
+void fn_8035CBD0(void*);
+M2C_UNK DCFlushRange(void*,s32);
+void DCInvalidateRange(void*,u32);
+u32 cycles;
+s32 priority;
+void *voice,*other,*p;
+u16 mode;
+u32 extra,ratio,flags;
+u16 flags2,mode2;
+lbl_80570958=0;
+DCInvalidateRange((void*)lbl_80570948,lbl_80570954*0x140);
+DCInvalidateRange((void*)lbl_8057094C,lbl_80570954<<6);
+cycles=fn_8035B3E0();
+cycles+=lbl_80570954*0x258;
+cycles=cycles+arg0+0x20;
+priority=31;
+do{
+voice=(void*)fn_8035A580(priority);
+while(voice){
+if(M2C_FIELD(voice,u16*,0x6C)==1)cycles+=0x81;
+if(M2C_FIELD(voice,s32*,0x20))fn_8035CA60((void*)(lbl_80570948+M2C_FIELD(voice,s32*,0x18)*0x140));
+if(M2C_FIELD(voice,u16*,0x38)==1){
+cycles+=0x183;
+if(M2C_FIELD(voice,u16*,0xE2))cycles+=0x135;
+if(M2C_FIELD(voice,u16*,0xEA))cycles+=0x400;
+if(M2C_FIELD(voice,u16*,0x6C)==1)cycles+=0x1B;
+mode=M2C_FIELD(voice,u16*,0x30);
+ratio=((u32)M2C_FIELD(voice,u16*,0xCE)<<16)|M2C_FIELD(voice,u16*,0xD0);
+if(mode==0)extra=(((ratio<<9)+0x8000)>>16)+0x619;
+else {extra=0x25D;if(mode==1)extra=(((ratio<<9)+0x8000)>>16)+0x5BA;}
+cycles+=extra;
+flags=M2C_FIELD(voice,u32*,0x34);
+cycles+=lbl_80435928[(flags>>26)&31]+lbl_80435928[(flags>>16)&31]+lbl_80435928[(flags>>21)&31]+lbl_80435928[flags&31];
+if(M2C_FIELD(voice,u16*,0xFE)==1){
+cycles+=0x265;
+mode2=M2C_FIELD(voice,u16*,0x13C);
+if(mode2==1)cycles+=0x76;else if(mode2==2)cycles+=0x342;
+flags2=M2C_FIELD(voice,u16*,0x100);
+cycles=lbl_804359A8[(flags2>>14)&3]+lbl_804359A8[(flags2>>12)&3]+(cycles+lbl_804359A8[(flags2>>10)&3])+(lbl_804359A8[(flags2>>8)&3]+lbl_804359A8[(flags2>>6)&3]+(lbl_804359A8[(flags2>>2)&3]+(lbl_804359A8[(flags2>>4)&3]+lbl_804359A8[flags2&3])));
+}
+if((u32)lbl_80570960>cycles)fn_8035CBD0(voice);
+else{
+other=(void*)(lbl_80570948+M2C_FIELD(voice,s32*,0x18)*0x140);
+if(M2C_FIELD(other,u16*,0x10)==1)fn_8035CA60(other);
+M2C_FIELD(voice,u16*,0x38)=0;M2C_FIELD(other,u16*,0x10)=0;fn_8035A7D0((AxVoice*)voice);
+}
+}else fn_8035CBD0(voice);
+M2C_FIELD(voice,s32*,0x1C)=0;M2C_FIELD(voice,s32*,0x20)=0;
+voice=M2C_FIELD(voice,void**,0);
+}
+}while(--priority);
+lbl_8057095C=cycles;
+p=(void*)fn_8035A580(0);
+while(p){
+if(M2C_FIELD(p,s32*,0x20))fn_8035CA60((void*)(lbl_80570948+M2C_FIELD(p,s32*,0x18)*0x140));
+M2C_FIELD(p,s32*,0x20)=0;
+M2C_FIELD(lbl_80570948+M2C_FIELD(p,s32*,0x18)*0x140,u16*,0x10)=0;
+p=M2C_FIELD(p,void**,0);
+}
+DCFlushRange((void*)lbl_80570948,lbl_80570954*0x140);
+DCFlushRange((void*)lbl_8057094C,lbl_80570954<<6);
+}
+#pragma global_optimizer reset
 s32 fn_8035D430(void) {
     extern s32 lbl_80570948;
     return lbl_80570948;
