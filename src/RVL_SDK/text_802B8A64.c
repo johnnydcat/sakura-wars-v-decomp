@@ -2799,11 +2799,12 @@ s32 fn_802D3A00(void *arg0,void *arg1) {
 s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
  u8 *table=M2C_FIELD(arg0,u8**,4);
  s32 offset;
+ u8 *entry;
  if(arg1<0 || (u32)arg1>=M2C_FIELD(arg0,u32*,0xC) || (M2C_FIELD(table,u32*,offset=arg1*12)&0xFF000000))return 0;
  M2C_FIELD(arg2,void**,0)=arg0;
- offset+=(s32)table;
- M2C_FIELD(arg2,s32*,4)=M2C_FIELD(offset,s32*,4);
- M2C_FIELD(arg2,s32*,8)=M2C_FIELD(offset,s32*,8);
+ entry=table+offset;
+ M2C_FIELD(arg2,s32*,4)=M2C_FIELD(entry,s32*,4);
+ M2C_FIELD(arg2,s32*,8)=M2C_FIELD(entry,s32*,8);
  return 1;
 }
 
@@ -2951,6 +2952,12 @@ void PPCDisableSpeculation(void) {
 
 void PPCSetFpNonIEEEMode(void) {
     M2C_ERROR(/* unknown instruction: mtfsb1 cr7gt */);
+}
+
+void PPCMthid4(u32 arg0) {
+void OSReport(const char *,...);
+if(arg0&0x80000000) {__mtspr(1011,arg0);}
+else {OSReport(lbl_8041A7F0);arg0|=0x80000000;__mtspr(1011,arg0);}
 }
 
 void fn_802D5A00(void *arg0) {
