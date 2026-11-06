@@ -2031,6 +2031,29 @@ s32 fn_802C2E40(s32 chan, s32 val) {
     return old;
 }
 
+s32 fn_802C2ED0(s32 chan, s32 val) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts();
+    void OSReport(const char *, ...);
+    extern void *lbl_804A6CD0[];
+    extern s32 lbl_80570368;
+    extern char lbl_80417708[];
+    extern char lbl_80417790[];
+    u8 *p = lbl_804A6CD0[chan];
+    s32 old;
+    M2C_UNK level;
+
+    if (lbl_80570368 != 0) {
+        OSReport(lbl_80417708);
+        OSReport(lbl_80417790);
+    }
+    level = OSDisableInterrupts();
+    old = *(s32 *)(p + 0x8A4);
+    *(s32 *)(p + 0x8A4) = val;
+    OSRestoreInterrupts(level);
+    return old;
+}
+
 s32 fn_802C2F60(s32 chan, s32 val) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts();
@@ -2759,9 +2782,9 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
  s32 offset;
  if(arg1<0 || (u32)arg1>=M2C_FIELD(arg0,u32*,0xC) || (M2C_FIELD(table,u32*,offset=arg1*12)&0xFF000000))return 0;
  M2C_FIELD(arg2,void**,0)=arg0;
- table+=offset;
- M2C_FIELD(arg2,s32*,4)=M2C_FIELD(table,s32*,4);
- M2C_FIELD(arg2,s32*,8)=M2C_FIELD(table,s32*,8);
+ offset+=(s32)table;
+ M2C_FIELD(arg2,s32*,4)=M2C_FIELD(offset,s32*,4);
+ M2C_FIELD(arg2,s32*,8)=M2C_FIELD(offset,s32*,8);
  return 1;
 }
 
@@ -2778,6 +2801,21 @@ s32 fn_802D4210(void *arg0) {
 s32 fn_802D4220(void *arg0) {
     return 1;
 }
+
+s32 fn_802D4230(u8 *arg0) {
+    s32 fn_802D3DA0();
+    s32 temp_r3;
+    s32 *table;
+
+    temp_r3 = fn_802D3DA0();
+    table = M2C_FIELD(arg0, s32 **, 4);
+    if (temp_r3 >= 0 && (table[temp_r3 * 3] & 0xFF000000) == 0) {
+        M2C_FIELD(arg0, s32 *, 0x18) = temp_r3;
+        return 1;
+    }
+    return 0;
+}
+
 #pragma pop
 
 s32 fn_802D43D0(void) {
@@ -2908,6 +2946,28 @@ if(p&1) return 0;
 index=M2C_FIELD(p,u8*,4);
 if(index<9U) return M2C_FIELD(lbl_804AC628+0x30000+((index*16)&0xff0),u16*,-0x7618);
 return 0;
+}
+
+void *fn_802D6030(u32 arg0) {
+s32 fn_802D7190(void);
+void fn_802D71D0(void);
+void fn_802D71A0(void);
+u8 index=fn_802D7190();
+void *result=0;
+u8 *table;
+void *node;
+if(index>=8U || arg0>=4U) return 0;
+fn_802D71D0();
+table=lbl_804AC628+0x30000+((index*16)&0xff0)-0x7720;
+node=((void**)table)[(u8)arg0];
+if(node) {
+((void**)table)[(u8)arg0]=M2C_FIELD(node,void**,0);
+result=(u8*)node+8;
+M2C_FIELD(node,s32*,0)=0;
+M2C_FIELD(node,u8*,6)=1;
+}
+fn_802D71A0();
+return result;
 }
 
 s32 fn_802D64D0(s32 *arg0) {
