@@ -1912,6 +1912,8 @@ static inline u32 LoaderBusy_8000A8E4(void *loader) {
 #pragma cplusplus on
 struct LoaderVt_8000A8E4 { u8 pad[0xC]; virtual void Delete(s32); };
 #pragma cplusplus reset
+#pragma push
+#pragma dont_inline off
 void fn_8000A8E4(void *arg0) {
     void *fn_8000D760(s32);
     void *fn_8037A0D0(void *, s32, s32, s32);
