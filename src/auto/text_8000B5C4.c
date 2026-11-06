@@ -4933,11 +4933,13 @@ s32 fn_80012054(s32 arg0) {
     s32 i;
     u32 temp_r3;
     u32 len;
+    char *p;
 
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
-    *(sp8 + len - 4) = '\0';
+    p = sp8 + len;
+    p[-4] = '\0';
     temp_r3 = fn_800145BC(sp8);
     for (i = 0; i < 0x180; i++) {
         if (temp_r3 == lbl_8043B348[i]) {
@@ -4960,12 +4962,12 @@ s32 fn_800120F4(s32 arg0) {
     u32 temp_r3;
     u32 len;
     char *p;
-
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
     p = sp8;
-    (p + len)[-4] = '\0';
+    len += (u32)p;
+    ((char *)len)[-4] = '\0';
     temp_r3 = fn_800145BC(p);
     for (i = 0; i < 0x180; i++) {
         if (temp_r3 == lbl_8043B348[i]) {
@@ -30874,7 +30876,7 @@ return fn_80381544(lbl_80571518*(angle-lbl_805714EC));
 #pragma push
 #pragma opt_common_subs off
 void fn_800537EC(void *arg0) {
-u32 raw; s32 off; u8 *base; s32 i;
+s32 off; u32 raw; u8 *base; s32 i;
 for(i=0,off=0; raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x48),i<(s32)ABDA_SWAP32(raw);off+=0x5C,i++){
 if(i==(s32)ABDA_SWAP32(raw)-1) M2C_FIELD(M2C_FIELD(arg0,u8 **,0x34)+off,s32 *,0x58)=0;
 else {base=M2C_FIELD(arg0,u8 **,0x34);M2C_FIELD(base+off,void **,0x58)=base+(u32)(i+1)*0x5C;}
