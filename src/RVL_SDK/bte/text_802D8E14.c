@@ -3223,7 +3223,7 @@ void fn_802EA2AC(u8 *arg0) {
 void fn_802EA38C(void) {
     void fn_802E2A78(void);
     M2C_UNK fn_802E4644();
-    M2C_UNK fn_802F4318();
+    void fn_802F4318(void);
     void fn_80300448(void);
     fn_802E4644();
     fn_802F4318();
