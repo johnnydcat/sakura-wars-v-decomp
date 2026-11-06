@@ -4464,9 +4464,8 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  u8 *p,*end,*result;
  s32 haveCommon,haveSound;
  p=(u8*)arg0;
- tag=((u32)p[0] | ((u32)p[1]<<8) | ((u32)p[2]<<16) | ((u32)p[3]<<24));rawSize=((u32)(p+4)[0] | ((u32)(p+4)[1]<<8) | ((u32)(p+4)[2]<<16) | ((u32)(p+4)[3]<<24));kind=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8) | ((u32)(p+8)[2]<<16) | ((u32)(p+8)[3]<<24));
+ tag=((u32)p[0] | ((u32)p[1]<<8) | ((u32)p[2]<<16) | ((u32)p[3]<<24));rawSize=((u32)(p+4)[0] | ((u32)(p+4)[1]<<8) | ((u32)(p+4)[2]<<16) | ((u32)(p+4)[3]<<24));size=(((rawSize<<24)|((rawSize<<8)&0xFF0000)) | ((rawSize>>24)|((rawSize>>8)&0xFF00)));kind=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8) | ((u32)(p+8)[2]<<16) | ((u32)(p+8)[3]<<24));
  p+=12;haveCommon=0;
- size=(((rawSize<<24)|((rawSize<<8)&0xFF0000)) | ((rawSize>>24)|((rawSize>>8)&0xFF00)));
  haveSound=0;result=0;
  if(tag!=0x4D524F46)return 0;
  if(kind!=0x46464941)return 0;
@@ -18740,7 +18739,6 @@ void fn_8026C508(void *arg0,u8 *arg1,s32 *arg2) {
  s32 bits;
  u32 word,next;
  u32 flag,rate,high,middle,low;
- u64 timestamp;
  u32 address=(u32)(arg1+4);
  p=(u32 *)(address&~3);
  bits=(address-(u32)p)*8;
@@ -18755,9 +18753,8 @@ if(bits>=17) { bits-=17; if(bits!=0) {word|=next>>(15-bits); low=word>>17; word=
 bits+=1; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=1;
 bits+=1; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=1;
 if(bits>=10) { bits-=10; if(bits!=0) {word|=next>>(22-bits); rate=word>>10; word=next<<bits;} else {rate=word>>10;word=next;} next=*p++;} else {rate=word>>10;word<<=22;bits+=22;}
-timestamp=((u64)high<<30)|((u64)middle<<15)|low;
+M2C_FIELD(arg0,u64 *,0x18)=((u64)high<<30)|((u64)middle<<15)|low;
  M2C_FIELD(arg0,s32 *,0x20)=flag==0;
- M2C_FIELD(arg0,u64 *,0x18)=timestamp;
  M2C_FIELD(arg0,u32 *,0x24)=rate;
  *arg2=12;
 }
