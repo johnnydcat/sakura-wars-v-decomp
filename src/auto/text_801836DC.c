@@ -296,8 +296,7 @@ M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 static inline struct V4 V4_Add(const struct V4 *a, const struct V4 *b) { return fn_803A11D0(a, (s32)b); }
 static inline struct V4 V4_Sub(const struct V4 *a, const void *b) { return ((struct V4 (*)(const void *, const void *))fn_803A1240)(a, b); }
 static inline s32 WrapAngle801BEDF0(s32 v) {
-    s32 lo = v & 0xFFFF;
-    s32 a = (v >= 0) ? lo : (s32)(lo | 0xFFFF0000);
+    s32 a = (v >= 0) ? (v & 0xFFFF) : (s32)((v & 0xFFFF) | 0xFFFF0000);
     if (a >= 0x8000) {
         a -= 0xFFFF;
     } else if (a < -0x8000) {
@@ -13657,7 +13656,6 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
 void *fn_801A8EBC(void *arg0) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
-    s32 fn_801CC084(s32);
     s32 fn_80169A2C(s32, s32, s32);
     s32 fn_8039E1C8(s32);
     M2C_UNK fn_800A6B68(void *, s32, s32);
@@ -13667,9 +13665,9 @@ void *fn_801A8EBC(void *arg0) {
     Variant v;
     void *obj;
     s32 count;
-    void *player;
-    s32 type;
     s32 enabled;
+    s32 type;
+    void *player;
     u32 group;
     s32 st;
     u32 flags;
@@ -13692,7 +13690,7 @@ void *fn_801A8EBC(void *arg0) {
     if (enabled == 0) return NULL;
     if (st == 5 && type == 4) return NULL;
     if (type == 7) return NULL;
-    if (fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) != 0 && type != 0x69) return NULL;
+    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94)) && type != 0x69) return NULL;
     if (M2C_FIELD(arg0, u32 *, 0xA4) & 0x01000000) return NULL;
     if (!(M2C_FIELD(player, u32 *, 0xA4) & 0x04000000)) return NULL;
     if (group != M2C_FIELD(player, u32 *, 0x454)) return NULL;
@@ -13705,10 +13703,10 @@ void *fn_801A8EBC(void *arg0) {
     found = NULL;
     n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
     list = (void **)((char *)lbl_8056FFBC + 0x228);
-    if (fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 0) {
+    if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
         for (i = 0; i < n; i++, list++) {
             e = *list;
-            if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && fn_801CC084(M2C_FIELD(e, s32 *, 0x94)) == 0
+            if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
                 && group == M2C_FIELD(e, u32 *, 0x454)) {
                 flags = M2C_FIELD(e, u32 *, 0xAC);
                 if (!(flags & 4) && !(flags & 8) && !(flags & 0x800) && !(flags & 0x1000)) {
