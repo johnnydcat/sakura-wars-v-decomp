@@ -1796,20 +1796,21 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,4)=weight*input[1]+M2C_FIEL
 }
 }
 }
-#pragma dont_inline reset
-void fn_803898D0(Mesh803898D0 *dst, Mesh803898D0 *src) {
+#pragma use_lmw_stmw on
+#pragma opt_common_subs off
+void fn_803898D0(Mesh803898D0 *dst, const Mesh803898D0 *src) {
 #pragma dont_inline on
 void fn_8039EBFC();
-Mesh803898D0 copy = *src;
-*dst=copy;
-if(src->vertices) { dst->vertices=(void*)fn_80388CF0(src->count*16); fn_8039EBFC(dst->vertices,src->vertices,src->count*16); }
+*dst=*src;
+if(dst->vertices) { void *vertices=dst->vertices; u32 count=dst->count; dst->vertices=(void*)fn_80388CF0(count*16); fn_8039EBFC(dst->vertices,vertices,count*16); }
 if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); fn_8039EBFC(dst->colors,src->colors,src->count*4); }
 if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->texcoords,src->texcoords,src->count*8); }
 if(src->unk14) { dst->unk14=(void*)fn_80388CF0(src->count*16); fn_8039EBFC(dst->unk14,src->unk14,src->count*16); }
 if(src->unk18) { dst->unk18=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->unk18,src->unk18,src->count*8); }
 if(src->items) { dst->items=(void*)fn_80388CAC(src->count24*24); fn_8039EBFC(dst->items,src->items,src->count24*24); }
 }
-
+#pragma opt_common_subs reset
+#pragma use_lmw_stmw reset
 void fn_80389A68(void *arg0, s32 arg1) {
 
  M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
@@ -3398,23 +3399,16 @@ M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
     M2C_UNK fn_8038D124(void *, void *, void *, s32);
     extern u8 lbl_8056EA30[48];
-    s32 count;
     u8 *buf;
     void *p, *q, *r;
-    ObjRef arg2, arg1, arg0;
-    s32 size, result1, result2, idx1, idx2;
-    s32 n;
+    ObjRef arg2 = a2, arg1 = a1, arg0 = a0;
+    s32 n, size, result1, result2, idx1, idx2;
     u8 *end;
-
-    arg0 = a0;
-    p = *arg0;
-    arg1 = a1;
-    q = *arg1;
-    arg2 = a2;
-    r = *arg2;
+    p = *(ObjRef)arg0;
+    q = *(ObjRef)arg1;
+    r = *(ObjRef)arg2;
     fn_80388C98();
-    count = M2C_FIELD(p,s16*,4);
-    n = count + M2C_FIELD(p,s16*,0x14);
+    n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
     buf = (u8*)fn_80388CAC(n * 0x60);
     end = buf + n * 0x30;
     size = (M2C_FIELD(p,s16*,4) * 2 + 63) & ~63;
@@ -4251,9 +4245,10 @@ u8 *p;
 s64 offset;
 u32 a,b;
 u8 *next;
-p=fn_8039B1D8(arg2);
+u8 *hdr;
+hdr=fn_8039B1D8(arg2);
 offset=(s64)(u32)arg2-(s64)arg1;
-p=fn_8039B1D8(p);
+p=fn_8039B1D8(hdr);
 while((u32)fn_8039B1D0((s32*)p)==0x48534850) {
 fn_8039B0F0(fn_8039B1D8(p),offset,1);
 b=M2C_FIELD(p,u32*,8); a=M2C_FIELD(p,u32*,4);
@@ -6871,11 +6866,11 @@ if(lbl_80570B6C) angle=lbl_805759C0;
 sx=lbl_8056FBC8*p[20]; sy=lbl_8056FBC4*p[19];
 ox=lbl_805759C4-lbl_8056FBC4/x;
 oy=lbl_805759C4-lbl_8056FBC8/y;
-dx=p[11]/sx; dy=p[10]/sy;
+x=p[11]/sx; y=p[10]/sy;
 ox=lbl_805759B4-ox;
 oy=lbl_805759B4-oy;
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
-lbl_8056DF30[2]=ox-dy; lbl_8056DF30[6]=oy-dx;
+lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
 fn_80316EE0((u8*)lbl_8056DF30,0);
 } else {
 fn_80346660((u8*)lbl_8056DEF0,lbl_805759B0,y,lbl_805759B0,x,lbl_8056FBB8,lbl_8056FBBC);
@@ -16137,6 +16132,14 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
+static inline u32 ReadSwapU32Null(u32 *p, u32 *tmp) {
+ u32 n = 0;
+ if (p) {
+  *tmp = *p;
+  n = __lwbrx(tmp, 0);
+ }
+ return n;
+}
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
  u32 *swap1=&v1;
@@ -16156,9 +16159,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; index+=4; q=arg1+index; n=0; if(q) {v2=*q; n=__lwbrx(swap2,0);} index=4*n+index; goto valid_command;}
+   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n; index+=8; q=arg1+index; n=0; if(q) {v3=*q; n=__lwbrx(&v3,0);} index=16*n+index; goto valid_command;}
+   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
