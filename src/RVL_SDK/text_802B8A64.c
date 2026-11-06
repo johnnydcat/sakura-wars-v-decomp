@@ -2970,6 +2970,24 @@ fn_802D71A0();
 return result;
 }
 
+void *fn_802D6360(void *arg0) {
+void fn_802D71D0(void);
+void fn_802D71A0(void);
+void *node;
+s32 next;
+fn_802D71D0();
+if(arg0==0 || (s32)M2C_FIELD(arg0,u16*,8)==0) {fn_802D71A0();return 0;}
+node=M2C_FIELD(arg0,void**,0);
+next=M2C_FIELD(node,s32*,-8);
+if(next) M2C_FIELD(arg0,s32*,0)=next+8;
+else {M2C_FIELD(arg0,s32*,0)=0;M2C_FIELD(arg0,s32*,4)=0;}
+M2C_FIELD(arg0,u16*,8)--;
+M2C_FIELD(node,s32*,-8)=0;
+M2C_FIELD(node,u8*,-2)=1;
+fn_802D71A0();
+return node;
+}
+
 s32 fn_802D64D0(s32 *arg0) {
     return *arg0;
 }
