@@ -7,6 +7,7 @@ typedef struct DrawVertex_800834D4 {
 } DrawVertex_800834D4;
 s32 fn_80083A9C(s32, s32, void **);
 
+typedef struct TextureRectObject { u8 pad[0x40]; f32 left,top,right,bottom; } TextureRectObject;
 static inline u32 RoundTextureSize(u32 n) {
  s32 bit;
  for(bit=30;bit>=0;bit--) {
@@ -178,11 +179,9 @@ extern "C" void fn_80082FCC(void *arg0) {
  if(child) {child->destroy();M2C_FIELD(arg0,void**,0x3C)=0;}
  fn_800B3E2C((u8*)arg0+0x40,0);
  n=fn_802158B4(M2C_FIELD(arg0,f32*,0x48)-M2C_FIELD(arg0,f32*,0x40));
- width=n;
- for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {width=1<<(bit+1);break;}}
+ width=RoundTextureSize(n);
  n=fn_802158B4(M2C_FIELD(arg0,f32*,0x4C)-M2C_FIELD(arg0,f32*,0x44));
- height=n;
- for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {height=1<<(bit+1);break;}}
+ height=RoundTextureSize(n);
  pixels=(u8*)fn_8001167C(width*height,0);
  palette=(u32*)fn_8001167C(0x400,0);
  if(pixels && palette) {
