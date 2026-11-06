@@ -1100,6 +1100,18 @@ s32 fn_80387F88(void *arg0, s32 arg1) {
     return 1;
 }
 
+static inline void SetInvScale2(void *arg0, f32 farg0, f32 farg1) {
+    extern f32 lbl_805758D0;
+    f32 one = lbl_805758D0;
+
+    M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
+    M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
+    farg0 = one / farg0;
+    M2C_FIELD(arg0, f32 *, 0x20) = farg0;
+    farg1 = one / farg1;
+    M2C_FIELD(arg0, f32 *, 0x24) = farg1;
+}
+
 s32 fn_80387FCC(void *arg0, u8 *arg1) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
     void fn_8039EBFC();
@@ -3244,7 +3256,7 @@ void fn_8038C8B4();
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
 s32 mode=0;
-u32 type=M2C_FIELD(arg0,const u32*,0)>>28;
+u32 type=M2C_FIELD(arg0,u32*,0)>>28;
 lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
@@ -8047,7 +8059,7 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     s32 fn_803A0DFC(const f32 *);
     u32 fn_803A0E70(u32, u32);
     void *out;
-    u32 c;
+    u32 c, flags;
 
     out = (void *)arg0;
     if (arg4 > 0) {
@@ -8073,8 +8085,9 @@ M2C_UNK fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
         fn_80396CB8((f32 *)out, M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 4));
         fn_80396CBC(out, M2C_FIELD(arg1, f32 *, 8));
         fn_80396D00(out, M2C_FIELD(arg1, f32 *, 0xC), M2C_FIELD(arg1, f32 *, 0x10));
+        flags = M2C_FIELD(out, u32 *, 0x94) | M2C_FIELD(arg1, u32 *, 0x18);
         c = M2C_FIELD(arg1, u32 *, 0x14);
-        M2C_FIELD(out, u32 *, 0x94) = M2C_FIELD(out, u32 *, 0x94) | M2C_FIELD(arg1, u32 *, 0x18);
+        M2C_FIELD(out, u32 *, 0x94) = flags;
         M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), c);
         arg3 += 4;
         arg4--;
@@ -11741,7 +11754,9 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  temp2=*values;
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
- if(*curves) *arg0+=fn_8039EDB4(*curves,index,time,scale);
+ if(*curves) {
+ *arg0+=fn_8039EDB4(*curves,index,*&time,scale);
+ }
  curves++; values++;
  }
  bits <<= 1; arg0++;
