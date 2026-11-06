@@ -12515,8 +12515,8 @@ void fn_8002970C(void *arg0, s32 arg1) {
  extern s32 lbl_805709A0;
  u8 spE0[0x30];
  Vec4_80048EF0 spD0, spC0, spB0, spA0, sp90, sp80, sp70, sp60, sp50, sp40, sp30, sp20, sp10;
- f32 v;
  u32 u;
+ f32 v;
  fn_8035E844(M2C_FIELD(lbl_805709A0,s32*,0x24),(f32*)&sp90);
  fn_8035E898(M2C_FIELD(lbl_805709A0,s32*,0x24),&sp70);
  fn_8039E528((f32 *)&spD0,(void *)arg1);
@@ -18730,6 +18730,40 @@ void fn_80044958(void *arg0) {
         }
     }
     M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
+}
+
+void fn_80044A7C(void *arg0, f32 farg0) {
+s32 fn_80044D10(void *);
+M2C_UNK fn_803A0F2C(void *,void *,void *);
+extern const f32 lbl_80571360;
+u32 start,n;
+s32 changed;
+void *p;
+f32 remain;
+if(!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
+start=M2C_FIELD(arg0,u32 *,0x60); changed=0;
+while(M2C_FIELD(arg0,f32 *,0x6C)>=M2C_FIELD(arg0,f32 *,0x68)) {
+n=M2C_FIELD(M2C_FIELD(arg0,void **,0x64),u32 *,0x1C);
+if((__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7))==0) {
+M2C_FIELD(arg0,Vec4_80048EF0 *,0x30)=M2C_FIELD(arg0,Vec4_80048EF0 *,0x50); return;
+}
+M2C_FIELD(arg0,f32 *,0x6C)-=M2C_FIELD(arg0,f32 *,0x68);
+n=**M2C_FIELD(arg0,u32 ***,0x2C);
+if(M2C_FIELD(arg0,u32 *,0x60)==(__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7))-1) M2C_FIELD(arg0,u32 *,0x60)=0;
+else M2C_FIELD(arg0,u32 *,0x60)++;
+changed|=fn_80044D10(arg0);
+if(start==M2C_FIELD(arg0,u32 *,0x60)&&changed==0) { M2C_FIELD(arg0,u32 *,0)|=0x40000000; return; }
+}
+remain=M2C_FIELD(arg0,f32 *,0x68)-M2C_FIELD(arg0,f32 *,0x6C);
+M2C_FIELD(arg0,f32 *,0x6C)=farg0;
+p=M2C_FIELD(arg0,void **,0x64);
+M2C_FIELD(arg0,f32 *,0x68)=remain;
+if(lbl_80571360==ReadSwapF32(&M2C_FIELD(p,f32 *,0x10))) {
+M2C_FIELD(arg0,Vec4_80048EF0 *,0x30)=M2C_FIELD(arg0,Vec4_80048EF0 *,0x50); return;
+}
+fn_800232F0(arg0,(__rlwimi((M2C_FIELD(p,u32 *,0xC)>>8)&0xFF00,M2C_FIELD(p,u32 *,0xC),8,24,31)|__rlwimi((M2C_FIELD(p,u32 *,0xC)<<8)&0xFF0000,M2C_FIELD(p,u32 *,0xC),24,0,7)),(__rlwimi((M2C_FIELD(p,u32 *,0x18)>>8)&0xFF00,M2C_FIELD(p,u32 *,0x18),8,24,31)|__rlwimi((M2C_FIELD(p,u32 *,0x18)<<8)&0xFF0000,M2C_FIELD(p,u32 *,0x18),24,0,7)),ReadSwapF32(&M2C_FIELD(p,f32 *,0x10))-remain,ReadSwapF32(&M2C_FIELD(p,f32 *,0x10)),ReadSwapF32(&M2C_FIELD(p,f32 *,0x14)));
+fn_803A0F2C((u8*)arg0+0x30,(u8*)arg0+0x40,(u8*)arg0+0x50);
+}
 }
 
 #pragma dont_inline on
