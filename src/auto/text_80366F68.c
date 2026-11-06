@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { f32 x,y,z,w; } V4_8036DB68;
 #pragma cplusplus on
 struct InitHeap726DC { u8 pad[16]; virtual void destroy(s32); };
 #pragma cplusplus reset
@@ -6479,9 +6480,9 @@ b=0x4000-a;
 {s32 p0=M2C_FIELD(arg0,s32*,0x24),p1=M2C_FIELD(arg0,s32*,0x34),p2=M2C_FIELD(arg0,s32*,0x2c),p3=M2C_FIELD(arg0,s32*,0x18),p4=M2C_FIELD(arg0,s32*,0x1c),p5=M2C_FIELD(arg0,s32*,0x20);params[0]=p0;params[1]=p1;params[2]=p2;params[3]=p3;params[4]=p4;params[5]=p5;}
 fn_803A0488(params,arg1,M2C_FIELD(arg0,s32*,0x28));fn_8038EB6C();base=fn_8039ADCC();
 size=(M2C_FIELD(arg0,s32*,0x34)+63)&~63;size2=(M2C_FIELD(arg0,s32*,0x30)+63)&~63;size3=(M2C_FIELD(arg0,s32*,0x3c)+63)&~63;
-M2C_FIELD(state,s32*,0x7c)=base;M2C_FIELD(state,s32*,0x8c)=base+size;
+M2C_FIELD(state,s32*,0x7c)=base;M2C_FIELD(state,s32*,0x8c)=base+=size;
 M2C_FIELD(state,s32*,0x80)=size;M2C_FIELD(state,s32*,0x90)=size2;
-M2C_FIELD(state,s32*,0xb8)=base+size+size2+64;M2C_FIELD(state,s32*,0xbc)=size3;
+M2C_FIELD(state,s32*,0xb8)=(base+=size2)+64;M2C_FIELD(state,s32*,0xbc)=size3;
 M2C_FIELD(state,f32*,0xc8)=lbl_80575788;
 fn_803A0504((s32)fn_80372610);fn_803A0514((s32)fn_8037264C);
 fn_8039D200(0,0);fn_8039D200(1,0);fn_8039D200(2,1);
@@ -6520,7 +6521,7 @@ result=ok&&result;
 fn_8037EEDC(root+0x478,0,36);
 {u8 *view=root+0x478; f32 w=(f32)M2C_FIELD(arg0,u32*,4),h=(f32)M2C_FIELD(arg0,u32*,8),f=M2C_FIELD(arg0,f32*,12);s32 x=M2C_FIELD(arg0,s32*,16),y=M2C_FIELD(arg0,s32*,20);M2C_FIELD(root,f32*,0x478)=f;M2C_FIELD(view,s32*,4)=x;M2C_FIELD(view,f32*,12)=w;M2C_FIELD(view,f32*,16)=h;M2C_FIELD(view,s32*,28)=y;M2C_FIELD(view,s32*,32)=0;}
 fn_8037EEDC(root,0,0x68);fn_8037EEDC(root+0xb0,0,0x68);
-time=fn_80382C50();{u64 *times=(u64*)(root+0x430);times[0]=times[1]=times[2]=times[3]=time;}
+time=fn_80382C50();{u32 *times=(u32*)(root+0x430);M2C_FIELD(root,u32*,0x430)=time>>32;times[7]=time;times[6]=time>>32;times[5]=time;times[4]=time>>32;times[3]=time;times[2]=time>>32;times[1]=time;}
 if(fn_80362470()){M2C_FIELD(state,s32*,0xa8)=1;}else{fn_8036A57C(4,5);return 0;}
 if(fn_80369678()){M2C_FIELD(state,s32*,0xac)=1;}else{fn_8036A57C(4,6);return 0;}
 fn_8036E288();if(!fn_80360FBC()){fn_8036A57C(4,7);return 0;}fn_8037059C();fn_80373558();fn_8036A41C();return result;
