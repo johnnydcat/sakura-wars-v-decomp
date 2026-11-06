@@ -6109,7 +6109,7 @@ void fn_8034FEF0(const u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 *arg4) {
 extern u16 lbl_8056F948;
 extern void *lbl_80570730;
 M2C_UNK fn_8034FC30();
-void *font;
+Font8034FEF0 *font;
 s32 glyph;
 s32 sheet, rem, stride;
 s32 ybase, xbase, x, y;
@@ -6117,14 +6117,14 @@ s32 sx, sy, dx;
 u8 *data, *palette;
 u16 enc = fn_8034F730();
 
-((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,&font,&glyph);
+((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,(void**)&font,&glyph);
 stride=((arg3*4)/8)<<5;
-sheet=M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
+sheet=font->columns*font->rows;
 rem=glyph%sheet;
-xbase=(rem%M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
-ybase=(rem/M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x12);
-data=(u8*)font+M2C_FIELD(font,u32*,0x24);
-data+=((u32)((glyph/sheet)*M2C_FIELD(font,u32*,0x14)))>>1;
+xbase=(rem%font->columns)*font->width;
+ybase=(rem/font->columns)*font->height;
+data=(u8*)font+font->imageOffset;
+data+=((u32)((glyph/sheet)*font->sheetSize))>>1;
 palette=(u8*)font+0x2C;
 y=0;
 goto check_y;
@@ -6139,17 +6139,17 @@ s32 mask;
 sx=xbase+x; sy=ybase+y; dx=arg2+x;
 dst=arg1+(y/8)*stride+(dx/8)*32+(y%8)*4;
 offset=(dx%8)/2;
-color=palette[(data[(s32)((M2C_FIELD(font,u16*,0x1E)*4)&~31)/2*(sy/8)+(sx/8)*16+(sy%8)*2+(sx%8)/4]>>(6-(sx%4)*2))&3];
+color=palette[(data[(s32)((font->sheetWidth*4)&~31)/2*(sy/8)+(sx/8)*16+(sy%8)*2+(sx%8)/4]>>(6-(sx%4)*2))&3];
 mask=0xF0;
 if(dx%2) mask=0xF;
 dst[offset]|=(u8)(color&mask);
 x++;
 }
-check_x: if(x<M2C_FIELD(font,u16*,0x10)) goto loop_x;
+check_x: if(x<font->width) goto loop_x;
 y++;
 }
-check_y: if(y<M2C_FIELD(font,u16*,0x12)) goto loop_y;
-if(arg4) *arg4=((u8*)font+M2C_FIELD(font,u16*,0x22))[glyph];
+check_y: if(y<font->height) goto loop_y;
+if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
 }
 
 void fn_8034BE40(void *, s32);
@@ -7465,7 +7465,7 @@ void __OSThreadInit(void) {
  extern volatile s32 RunQueueBits_80570780, RunQueueHint_8057077C;
  extern s32 Reschedule_80570778;
  u8 *base=DefaultThread_804EE358;
- u8 *thread=(u8 *)&((u8 (*)[0x318])base)[0];
+ u8 *thread=DefaultThread_804EE358;
  u32 *p,*end;
  void *tail;
  u8 *queue;
@@ -7494,7 +7494,7 @@ void __OSThreadInit(void) {
  for(;p<end;p++) *p=0;
  RunQueueBits_80570780=0;
  RunQueueHint_8057077C=0;
- queue=base+0x318;
+ queue=lbl_804EE670;
  for(i=0;i<32;i++) {
  M2C_FIELD(queue+i*8,void **,4)=NULL;
  M2C_FIELD(queue+i*8,void **,0)=NULL;
@@ -7507,7 +7507,7 @@ void __OSThreadInit(void) {
  M2C_FIELD(thread,void **,0x300)=tail;
  M2C_FIELD(thread,void **,0x2FC)=NULL;
  *(void **)0x800000E0=thread;
- OSClearContext(base+0x418);
+ OSClearContext(lbl_804EE770);
  Reschedule_80570778=0;
 }
 #pragma global_optimizer reset
@@ -10486,6 +10486,8 @@ for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}
 
 #pragma pop
 }
+#pragma optimization_level 4
+#pragma global_optimizer on
 M2C_UNK SIGetType(s32 chan) {
     extern u32 Type_80435838[4];
     extern s64 TypeTime_804F7380[4];
