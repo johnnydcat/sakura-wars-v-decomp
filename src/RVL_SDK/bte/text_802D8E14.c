@@ -1,5 +1,15 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline void BteInitCommandD63C(void *p, u16 length, u16 offset, u8 low, u8 high, u8 size) {
+M2C_FIELD(p,u16 *,2)=length;
+M2C_FIELD(p,u16 *,4)=offset;
+M2C_FIELD(p,u8 *,8)=low;
+M2C_FIELD(p,u8 *,9)=high;
+M2C_FIELD(p,u8 *,10)=size;
+}
+#pragma pop
 
 extern u8 lbl_8041F7A8[],lbl_8056F730[7],lbl_8056F738[7];
 typedef struct SdpDeviceIdResult { u16 spec, vendor, vendorSource, product, version; u8 primary; u8 url[80], description[80], documentation[80]; } SdpDeviceIdResult;
@@ -8105,6 +8115,20 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
     return 1;
 }
 
+s32 fn_802ECB20(void) {
+ void *fn_802D5BC0(s32);
+ void fn_802E96E8(void *);
+ BteCommandHeader *p = fn_802D5BC0(2);
+ if ((s32)p == 0) return 0;
+ p->len=3;
+ p->offset=0;
+ p->data[0]=3;
+ p->data[1]=12;
+ p->data[2]=0;
+ fn_802E96E8(p);
+ return 1;
+}
+
 #pragma scheduling 7400
 M2C_UNK fn_802ECB7C(void *arg0,s32 enabled,s32 type,void *arg3,s32 len) {
 void fn_802E96E8(void*);
@@ -14521,12 +14545,12 @@ void fn_802FD388(void *arg0) {
 void fn_802FD3C4(void *arg0,void *arg1,s8 arg2) {
  M2C_UNK fn_802FA1A8(void *,s32,s32);
  s8 sp8=arg2;
- if(M2C_FIELD(arg1,u8 *,1)) {
- if(M2C_FIELD(arg1,u8 *,0x68)==2) goto dispatch;
- if(M2C_FIELD(arg1,u8 *,0x68)==3) goto dispatch;
+ if(M2C_FIELD(arg1,u8 *,1) == 0) return;
+ if(M2C_FIELD(arg1,u8 *,0x68)==2 || M2C_FIELD(arg1,u8 *,0x68)==3) {
+ } else {
  return;
- dispatch: fn_802FA1A8(arg1,15,(s32)&sp8);
  }
+ fn_802FA1A8(arg1,15,(s32)&sp8);
 }
 
 #pragma scheduling on
