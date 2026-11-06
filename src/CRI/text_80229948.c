@@ -4455,20 +4455,19 @@ M2C_UNK fn_8022F270(void *arg0) {
 }
 
 void fn_8022F2E8(s32 arg0) {
- State8022F2E8 *p = (State8022F2E8 *)arg0;
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
- if(p->unk8 && !p->unk4A) fn_8023E184(p->unk8);
+ if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- p->unk1=1; p->unk28=p->unk2=0;
+ M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
- if((s32)p->unk1==2 && (s32)p->unk2==1) {
- s32 state = p->unk4B;
- p->unk4C=1;
- if(state==1) p->unk4B=0;
- } else p->unk1=1;
+ if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
+ u8 state = M2C_FIELD(arg0,u8 *,0x4B);
+ M2C_FIELD(arg0,u8 *,0x4C)=1;
+ if((s32)state==1) M2C_FIELD(arg0,u8 *,0x4B)=0;
+ } else M2C_FIELD(arg0,u8 *,1)=1;
  fn_802371E0(); fn_802371E8();
- for (;;) { if((s32)p->unk1==1 && p->unk28==0) break; fn_8022CC3C(); }
+ for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
 
@@ -9745,7 +9744,7 @@ M2C_UNK fn_8023C0FC(s32 arg0) {
  void *fn_8023A4D0(void *,s32);
  u8 *p=(u8 *)arg0;
  void *heap;
- s32 cur;
+ void *cur;
  heap=M2C_FIELD(p,void **,0x354);
  memset(p+0x358,0,0x30);
  memset(p+0x388,0,0x3C);
@@ -9754,12 +9753,12 @@ M2C_UNK fn_8023C0FC(s32 arg0) {
  memset(p+0x5C4,0,0x300);
  memset(M2C_FIELD(p,void **,0),0,0x300);
  memset(p+0x8C4,0,0x300);
- cur=M2C_FIELD(p,s32 *,0x354);
+ cur=M2C_FIELD(p,void **,0x354);
  M2C_FIELD(p,u8 *,0x349)=0;
  M2C_FIELD(p,s32 *,0x34C)=0;
  if(cur) {
  M2C_FIELD(p,s32 *,0x354)=0;
- fn_8023A534(cur);
+ fn_8023A534((s32)cur);
  M2C_FIELD(p,void **,0x354)=fn_8023A4D0(heap,0x101C);
  }
 }
@@ -14325,7 +14324,7 @@ memset(&state->callbacks[1],0,8);
 memset(&state->extra[0],0,8);
 memset(&state->extra[1],0,8);
 counts=state->counts;
-counts[0]=0; counts[1]=0; counts[2]=0; counts[3]=0; counts[4]=0; counts[5]=0;
+*counts++=0; *counts++=0; *counts++=0; *counts++=0; *counts++=0; *counts=0;
 state->unk3F8=0;
 memset(&state->report,0,8);
 }
@@ -23509,9 +23508,10 @@ u8 *dest;
 s32 i;
 s32 *table;
 if(arg0==0) {
+dest=(u8 *)(arg1*4);
 p=(u8 *)lbl_80471F20[0x16];
 count=lbl_80471F20[0x15];
-dest=(u8 *)((s32)(arg1*4)+(s32)p);
+dest=(u8 *)((s32)dest+(s32)p);
 for(i=0;i<count;i++) {
 if(M2C_FIELD(p,s32 *,0xB08)==2) M2C_FIELD(dest,s32 *,0xB10)=arg2;
 dest+=0xDC0;
@@ -24356,7 +24356,6 @@ void fn_8025D9C8(void) {
 #pragma global_optimizer reset
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
 void fn_8025DC58(void) {
 extern u8 lbl_80472390[], lbl_803D1550[];
 u8 *base = lbl_80472390;
@@ -24371,12 +24370,12 @@ u8 *tbl = lbl_803D1550;
 *(u8 **)(base + 0x6a8) = base + 0x6b0;
 *(u8 **)(base + 0x510) = base + 0x518;
 *(u8 **)(base + 0x618) = base + 0x620;
-*(u8 **)(base + 0x1648) = base + 0x0;
+*(u8 **)(base + 0x1648) = (u8 *)((PixRow8 *)base)->w;
 *(u8 **)(base + 0x400) = base + 0x408;
 *(u8 **)(base + 0x488) = base + 0x490;
 *(u8 **)(base + 0x164c) = base + 0xc30;
 *(u8 **)(base + 0x1650) = base + 0x1030;
-*(u8 **)(base + 0x1654) = tbl + 0x0;
+*(u8 **)(base + 0x1654) = (u8 *)((PixRow8 *)tbl)->w;
 *(u8 **)(base + 0x1658) = tbl + 0x20;
 *(u8 **)(base + 0x165c) = tbl + 0x40;
 *(u8 **)(base + 0x1660) = tbl + 0x60;
@@ -24384,7 +24383,6 @@ u8 *tbl = lbl_803D1550;
 *(u8 **)(base + 0x1668) = tbl + 0xa0;
 *(u8 **)(base + 0x166c) = base + 0x1430;
 }
-#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 void fn_8025DE08(void) {
     extern void fn_8025A3F0();
@@ -43517,16 +43515,14 @@ return dst;
 }
 
 void *fn_80290E2C(s32 arg0) {
-s32 *offset;
-u8 *dst;
+s32 *offset=lbl_80415778;
+u8 *dst=lbl_8048AA20;
 lbl_80570114=(u8 *)arg0;
-offset=lbl_80415778;
-dst=lbl_8048AA20;
-memcpy(dst+0, lbl_80570114+offset[0], offset[1]-offset[0]);
-memcpy(dst+1, lbl_80570114+offset[1], offset[2]-offset[1]);
-memcpy(dst+4, lbl_80570114+offset[2], offset[3]-offset[2]);
-memcpy(dst+8, lbl_80570114+offset[3], offset[4]-offset[3]);
-memcpy(dst+10, lbl_80570114+offset[4], offset[5]-offset[4]);
+memcpy(&dst[0], &lbl_80570114[offset[0]], offset[1]-offset[0]);
+memcpy(&dst[1], &lbl_80570114[offset[1]], offset[2]-offset[1]);
+memcpy(&dst[4], &lbl_80570114[offset[2]], offset[3]-offset[2]);
+memcpy(&dst[8], &lbl_80570114[offset[3]], offset[4]-offset[3]);
+memcpy(&dst[10], &lbl_80570114[offset[4]], offset[5]-offset[4]);
 return dst;
 }
 
