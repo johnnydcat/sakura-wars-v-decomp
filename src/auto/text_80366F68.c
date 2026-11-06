@@ -6459,7 +6459,7 @@ s32 fn_80372650(const s32 *arg0) {
     return size;
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 s32 fn_803726DC(void *arg0,s32 arg1) {
 #pragma dont_inline on
 extern u8 lbl_8050D480[];
@@ -6525,6 +6525,7 @@ if(fn_80362470()){M2C_FIELD(state,s32*,0xa8)=1;}else{fn_8036A57C(4,5);return 0;}
 if(fn_80369678()){M2C_FIELD(state,s32*,0xac)=1;}else{fn_8036A57C(4,6);return 0;}
 fn_8036E288();if(!fn_80360FBC()){fn_8036A57C(4,7);return 0;}fn_8037059C();fn_80373558();fn_8036A41C();return result;
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" void fn_803735D4(void);
