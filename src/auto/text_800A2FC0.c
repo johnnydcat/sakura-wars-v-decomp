@@ -26043,14 +26043,16 @@ return arg0;
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 extern "C" void *fn_800DA3B0(void *arg0, s32 arg1) {
-    struct Arr70 { u8 pad[0x70]; DelObj10 *arr[12]; };
     extern u8 lbl_803ED6F0[];
     extern s32 lbl_8056FED8;
-    s32 i;
     DelObj10 *p;
     VTask *q;
+    s32 offset;
+    s32 i;
     if (arg0) {
         p = M2C_FIELD(arg0, DelObj10 **, 0x50);
         M2C_FIELD(arg0, void **, 0x10) = lbl_803ED6F0;
@@ -26063,21 +26065,19 @@ extern "C" void *fn_800DA3B0(void *arg0, s32 arg1) {
         if (q) { q->v11(); M2C_FIELD(arg0, void **, 0x5C) = 0; }
         fn_8001BA3C(M2C_FIELD(arg0, s32 *, 0xC4));
         M2C_FIELD(arg0, s32 *, 0xC4) = 0;
-        i = 0;
-        do {
-            if (((Arr70 *)arg0)->arr[i]) { delete ((Arr70 *)arg0)->arr[i]; ((Arr70 *)arg0)->arr[i] = 0; }
-            i++;
-        } while (i < 12);
+        for (i = 0, offset = 0; i < 12; i++, offset += 4) {
+            if (M2C_FIELD((u8 *)arg0 + offset, DelObj10 **, 0x70)) { delete M2C_FIELD((u8 *)arg0 + offset, DelObj10 **, 0x70); M2C_FIELD((u8 *)arg0 + offset, DelObj10 **, 0x70) = 0; }
+        }
         if ((u32)lbl_8056FED8 == (u32)arg0) lbl_8056FED8 = 0;
         if (arg0) fn_80017824(arg0, 0);
         if (arg1 > 0) fn_80017884(arg0);
     }
     return arg0;
 }
-
+#pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
-#pragma cplusplus on
 extern "C" void fn_800DA50C(void *arg0) {
 s32 fn_800081A4(void); s32 fn_80008058(void);
 s32 fn_8021AD08(char*,s32,const char*,...);
