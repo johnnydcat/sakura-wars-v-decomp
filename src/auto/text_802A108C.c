@@ -1079,7 +1079,7 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma push
-#pragma opt_strength_reduction off
+#pragma peephole off
 extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];
@@ -1088,7 +1088,6 @@ extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     char *path;
     s32 len1;
     s32 len2;
-
     if (fn_802A3350(arg0->unk4, arg1, &info) == 0) {
         return 0;
     }
