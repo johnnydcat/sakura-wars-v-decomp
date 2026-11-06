@@ -3702,9 +3702,9 @@ fn_802E2474(0x8000);
 fn_802DF738(5);
 fn_802DFB04(0xC80);
 p=base;q=base+0x124;
-for(i=0;i<10;i++,q+=0x60,p+=0x60) if(p[0x13D]==1) fn_802D0E30(q);
+for(i=0;i<10;i++,p+=0x60,q+=0x60) if(p[0x13D]==1) fn_802D0E30(q);
 q=base;p=base+0x4E4;
-for(i=0;i<6;i++,p+=0x60,q+=0x60) if(q[0x4FD]==1) fn_802D0E30(p);
+for(i=0;i<6;i++,q+=0x60,p+=0x60) if(q[0x4FD]==1) fn_802D0E30(p);
 level=OSDisableInterrupts();
 base[0x708]=3;lbl_805703AC=1;
 OSRestoreInterrupts(level);
@@ -4840,13 +4840,13 @@ s32 fn_802D6A90(void) {
 }
 
 #pragma global_optimizer off
-void fn_802D6AB0(s32 arg0,s32 arg1,u32 arg2) {
+void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
-u32 bad;
 s32 index=fn_802D7190();
+s32 bad;
 s32 delta;
-s32 limit;
+u32 limit;
 s32 current;
 TimerGlobals802D69D0 *g;
 bad=0;
@@ -4872,7 +4872,7 @@ goto done;
 invalid:bad=1;
 done:
 if(!bad && arg1>0 && ((current=G(-0x77c4))==0 || (arg1<G(-0x77c8) && G(-0x77c8)>0))){
-G(-0x77c4)=current-G(-0x77c8)+arg1;
+G(-0x77c4)=arg1+(current-G(-0x77c8));
 G(-0x77c8)=arg1;
 }
 #undef G
