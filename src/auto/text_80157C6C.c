@@ -258,9 +258,17 @@ static inline f32 GetFrameDelta8015(void) {
     return M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
 }
 
-static inline BOOL IsZero8015(f64 value) {
-    extern const f32 lbl_805730C8;
-    return lbl_805730C8 == (f32) value;
+static inline void UpdateScroll8015(f32 *pos, f32 *out, f32 *period, f32 base) {
+    extern const f32 lbl_805730C8, lbl_805730CC, lbl_805730D0;
+    f32 dt;
+    if (lbl_805730C8 != *period) {
+        dt = GetFrameDelta8015();
+        *pos += lbl_805730D0 / *period * dt;
+        if (*pos < lbl_805730D0) {
+            *pos += lbl_805730CC;
+        }
+        *out = base + *pos;
+    }
 }
 
 static inline f32 GetFrameStep8015(f32 period) {
