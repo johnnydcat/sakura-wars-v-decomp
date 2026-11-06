@@ -14082,7 +14082,7 @@ void fn_8024BC74(void *arg0, void *arg1) {
     s32 fn_8024E94C(void *, void *);
     s32 fn_8024E9D0(void *, s32);
     void fn_8024ED78(void *);
-    M2C_UNK fn_8024EFDC(void *, void *, s32 *, s32 *);
+    void fn_8024EFDC(void *, void *, s32 *, s32 *);
     s32 fn_80253198(void *);
     s32 fn_80253358(s32 *);
     s32 fn_8027A8AC(void *);
@@ -18048,16 +18048,28 @@ void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
 u8 *perm;
 u8 *work;
+s8 *ip;
+u8 *t1;
+u8 *t2;
+s32 off;
 s32 i;
 s32 j;
 work=lbl_80471DA8;
 perm=lbl_803D1258;
 for(i=0;i<64;i++) tbl[i]=i;
-for(i=0;i<64;i+=8) {
+ip=tbl;
+t1=perm+0x20;
+t2=perm+0x60;
+off=0;
+for(i=0;i<8;i++) {
 for(j=0;j<8;j++) {
-((u8*)arg0)[0x1120+i+j]=tbl[perm[0x20+i+j]];
-work[tbl[i+j]]=perm[0x60+i+j];
+((u8*)arg0)[0x1120+off+j]=tbl[t1[j]];
+work[ip[j]]=t2[j];
 }
+off+=8;
+ip+=8;
+t1+=8;
+t2+=8;
 }
 M2C_FIELD(work+0x40,u8**,8)=(u8*)arg0+0x1120;
 M2C_FIELD(work+0x4C,u8**,8)=work;
