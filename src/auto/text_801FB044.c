@@ -213,6 +213,7 @@ s32 fn_801FB884(void *arg0) {
 
 #pragma push
 #pragma dont_inline on
+#pragma global_optimizer off
 void fn_801FBC30(void *arg0) {
  s32 fn_801E9438(s32,s32);
  void fn_8000CD34(s32,s32,s32);
@@ -223,18 +224,21 @@ void fn_801FBC30(void *arg0) {
  extern const f32 lbl_805745C8;
  s32 codes[5];
  s32 a,b,c,d,e;
- s32 previous,current,choice,mask;
  void *pad;
+ s32 previous,current,choice,mask;
+ u64 buttons;
  if(fn_801E9438(M2C_FIELD(arg0,s32*,0x34),2)==0 && fn_801E9438(M2C_FIELD(arg0,s32*,0x34),3)==0){
  if(fn_801FB870(arg0,6)==0)return;
  previous=M2C_FIELD(arg0,s32*,0xA4);pad=(void*)lbl_8043B948[0];
- if((M2C_FIELD(pad,u32*,0x64)&1)||(M2C_FIELD(pad,u32*,0x60)&1)){
+ buttons=M2C_FIELD(pad,u64*,0x60);
+ if(((u32)buttons&1)||((u32)(buttons>>32)&1)){
  do {
  if(--M2C_FIELD(arg0,s32*,0xA4)<0)M2C_FIELD(arg0,s32*,0xA4)=4;
  }while(!(M2C_FIELD(arg0,s32*,0xB4)&(1<<lbl_80409CFC[M2C_FIELD(arg0,s32*,0xA4)])));
  fn_8000CD34(7,0,0);
  }
- if((M2C_FIELD(pad,u32*,0x64)&2)||(M2C_FIELD(pad,u32*,0x60)&2)){
+ buttons=M2C_FIELD(pad,u64*,0x60);
+ if(((u32)buttons&2)||((u32)(buttons>>32)&2)){
  do {
  if(++M2C_FIELD(arg0,s32*,0xA4)>4)M2C_FIELD(arg0,s32*,0xA4)=0;
  }while(!(M2C_FIELD(arg0,s32*,0xB4)&(1<<lbl_80409CFC[M2C_FIELD(arg0,s32*,0xA4)])));
@@ -353,6 +357,7 @@ extern "C" void *fn_801FC480(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus reset
 void fn_801FC54C(void *arg0) {
 void *fn_8001787C(s32);void *fn_8000D760(s32);
 void *fn_800B8218(void*,void*,const void*,const void*,s32);
@@ -392,10 +397,11 @@ M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&0x7fffffff)|0x20000000;
 M2C_FIELD(arg0,s32*,0x4c)++;
 }
 flags=M2C_FIELD(arg0,s32*,4);
-if(!(flags&0x20000000) || !(flags&0x8000))return;
+if(!(flags&0x20000000))return;
+if(!(flags&0x8000))return;
 if(flags&0x80){
 p=M2C_FIELD(arg0,void**,0x54);
-if(M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124)){
+if((u8)(M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124))){
 s32 n=M2C_FIELD(arg0,s32*,0x40);
 if(n==0){
 M2C_FIELD(arg0,s32*,0x3c)=n;
@@ -417,7 +423,7 @@ M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&~0x80)|0x40;
 }}
 if(M2C_FIELD(arg0,u32*,4)&0x40){
 p=M2C_FIELD(arg0,void**,0x54);
-if(M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124)){
+if((u8)(M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124))){
 s32 n=M2C_FIELD(arg0,s32*,0x40);
 if(n==M2C_FIELD(p,s32*,0x114)){
 M2C_FIELD(arg0,s32*,0x3c)=n;
@@ -436,10 +442,6 @@ M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&~0x40)|0x80;
 }
 }}
 }
-
-#pragma cplusplus reset
-
-#pragma dont_inline on
 s32 fn_801FC84C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     void fn_800179FC(void *, const char *, ...);
     extern const s32 lbl_803C8D28[];
