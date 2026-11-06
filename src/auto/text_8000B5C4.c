@@ -21940,7 +21940,7 @@ s32 fn_8003C928(void) {
 void fn_8003CF78(void *arg0,s32 arg1,f32 dt) {
  void *fn_8003F614(void*);
  void fn_8003F64C(void*);
- void fn_8003D2D0(void*,void*,s32);
+ s32 fn_8003D2D0(void*,void*,s32);
  s32 fn_80381544(f32);
  M2C_UNK fn_803A1018(f32*,f32*,f32*);
  void fn_803A1100(s32,s32);
