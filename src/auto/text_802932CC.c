@@ -16,6 +16,13 @@ inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 #pragma cplusplus reset
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
+static inline f32 ClampFade80293C80(f32 v) {
+extern const f32 lbl_80574FB0,lbl_80574FB4;
+if(v>lbl_80574FB4) return lbl_80574FB4;
+if(v<lbl_80574FB0) return lbl_80574FB0;
+return v;
+}
+static inline s32 FadeDone80293C80(const Fade80294480 *fade) { return fade->cur >= fade->max; }
 static inline void AdvanceFade80293C80(Fade80294480 *fade) {
 if(fade->cur < fade->max) fade->cur++;
 }
@@ -392,16 +399,17 @@ f32 fn_80293C10(const u8 *arg0) {
 }
 
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_80293C80(void *arg0){
 void fn_802945E0(void*,s32);void *fn_802AF000(void);M2C_UNK fn_802AF640(void*,s32);
 void fn_8035BE80(u16);void fn_8035BEA0(u16);void fn_8035BEB0(u16);void fn_8035BEC0(u16);
 extern const f32 lbl_80574FB0,lbl_80574FB4,lbl_80574FC0;
 f32 scale=lbl_80574FC0,lo=lbl_80574FB0,hi=lbl_80574FB4;
-s32 i,changed,max,cur,volume;u8 *p;f32 v,w,total;
+u8 *p;s32 i,changed,max,cur,volume;f32 v,w,total;
 for(i=0,p=arg0;i<3;i++,p+=16){
 changed=0;
-if(M2C_FIELD(p,s32*,144)<M2C_FIELD(p,s32*,140)){if(M2C_FIELD(p,s32*,144)<M2C_FIELD(p,s32*,140))M2C_FIELD(p,s32*,144)++;changed=1;}
-if(M2C_FIELD(p,s32*,96)<M2C_FIELD(p,s32*,92)){if(M2C_FIELD(p,s32*,96)<M2C_FIELD(p,s32*,92))M2C_FIELD(p,s32*,96)++;
+if(M2C_FIELD(p,s32*,144)<M2C_FIELD(p,s32*,140)){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+132));changed=1;}
+if(M2C_FIELD(p,s32*,96)<M2C_FIELD(p,s32*,92)){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+84));
 if(M2C_FIELD(p,s32*,0x60)>=M2C_FIELD(p,s32*,0x5C))fn_802945E0(arg0,i);
 changed=1;}
 if(changed){
@@ -417,9 +425,9 @@ total*=v;
 volume=(s32)(scale*total);
 switch(i){case 0:fn_8035BEA0((u16)volume);break;case 1:fn_8035BEB0((u16)volume);break;case 2:fn_8035BEC0((u16)volume);break;}
 }}
-if(M2C_FIELD(arg0,s32*,40)<M2C_FIELD(arg0,s32*,36)){if(M2C_FIELD(arg0,s32*,40)<M2C_FIELD(arg0,s32*,36))M2C_FIELD(arg0,s32*,40)++;fn_802AF640(fn_802AF000(),8);}
-if(M2C_FIELD(arg0,s32*,72)<M2C_FIELD(arg0,s32*,68)){if(M2C_FIELD(arg0,s32*,72)<M2C_FIELD(arg0,s32*,68))M2C_FIELD(arg0,s32*,72)++;}
-if(M2C_FIELD(arg0,s32*,56)<M2C_FIELD(arg0,s32*,52)){if(M2C_FIELD(arg0,s32*,56)<M2C_FIELD(arg0,s32*,52))M2C_FIELD(arg0,s32*,56)++;}
+if(M2C_FIELD(arg0,s32*,40)<M2C_FIELD(arg0,s32*,36)){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+28));fn_802AF640(fn_802AF000(),8);}
+if(M2C_FIELD(arg0,s32*,72)<M2C_FIELD(arg0,s32*,68)){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+60));}
+if(M2C_FIELD(arg0,s32*,56)<M2C_FIELD(arg0,s32*,52)){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+44));}
 max=M2C_FIELD(arg0,s32*,52);cur=M2C_FIELD(arg0,s32*,56);
 if(cur>=max)w=M2C_FIELD(arg0,f32*,48);
 else w=M2C_FIELD(arg0,f32*,44)+(f32)cur*(M2C_FIELD(arg0,f32*,48)-M2C_FIELD(arg0,f32*,44))/(f32)max;
@@ -430,6 +438,7 @@ v=w*v;
 w=lbl_80574FB4;if(v>w){}else{w=lbl_80574FB0;if(v<w){}else w=v;}
 fn_8035BE80((u16)(s32)(lbl_80574FC0*w));
 }
+#pragma opt_propagation reset
 #pragma opt_common_subs reset
 
 s32 fn_80294050(void *arg0) {
