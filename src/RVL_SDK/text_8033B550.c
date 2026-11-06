@@ -2168,7 +2168,7 @@ void fn_8033DB60(void *arg0) {
 void fn_8033DD00(void *arg0) {
     extern f32 lbl_805754A8, lbl_805754C0, lbl_805754B4, lbl_8056F834;
     f64 fn_802247DC(f32);
-    f32 xy, h, z, len;
+    f32 xy, h, z, len, nx;
 
     xy = M2C_FIELD(arg0, f32 *, 0x4d8) * M2C_FIELD(arg0, f32 *, 0x4d8) +
          M2C_FIELD(arg0, f32 *, 0x4dc) * M2C_FIELD(arg0, f32 *, 0x4dc);
@@ -2178,13 +2178,13 @@ void fn_8033DD00(void *arg0) {
     if (lbl_805754A8 == len || len >= lbl_805754C0) {
         return;
     }
-    h /= len;
+    nx = h / len;
     z /= len;
     if (len > lbl_805754B4) {
         len = lbl_805754C0 - len;
     }
     len *= len * lbl_8056F834;
-    xy = M2C_FIELD(arg0, f32 *, 0x54) + len * (h - M2C_FIELD(arg0, f32 *, 0x54));
+    xy = M2C_FIELD(arg0, f32 *, 0x54) + len * (nx - M2C_FIELD(arg0, f32 *, 0x54));
     h = M2C_FIELD(arg0, f32 *, 0x58) + len * (z - M2C_FIELD(arg0, f32 *, 0x58));
     len = fn_802247DC(xy * xy + h * h);
     if (lbl_805754A8 != len) {
