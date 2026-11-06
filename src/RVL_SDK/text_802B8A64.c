@@ -2405,6 +2405,16 @@ void fn_802CCA80(s32 arg0) {
     }
 }
 
+void fn_802CD3A0(s32 arg0) {
+void fn_802D33E0(s32,...);
+extern u8 lbl_804AA480[1872];extern char lbl_80419480[];extern s8 lbl_805703C4;
+u8 value;
+if((s32)lbl_804AA480[12]!=0) {value=0x19;if(arg0==0x84)value=0x67;lbl_804AA480[12]=value;}
+if((s32)lbl_804AA480[13]!=0) {value=5;if(arg0==0x84)value=0x67;lbl_804AA480[13]=value;}
+lbl_805703C4=0;
+fn_802D33E0((s32)lbl_80419480,arg0);
+}
+
 void fn_802CE0E0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CD5F0();
