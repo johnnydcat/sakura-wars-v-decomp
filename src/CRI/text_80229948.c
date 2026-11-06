@@ -10693,7 +10693,8 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
     s32 (*fn)(s32 *, s32, s32, s32);
     s32 args[5];
     u8 *found;
-    u32 i;
+    u32 i, off;
+    u8 *slots;
     s32 len;
     u8 *entry;
 
@@ -10713,7 +10714,7 @@ s32 fn_8023E874(void *name, s32 arg1, s32 arg2, s32 arg3) {
         return -1;
     }
     len = strlen((s8 *)name); entry = base + 0x150; i = 0;
-    for (;;) { if (fn_8021C64C(name, (s8 *)entry + 4, len) == 0) { found = *(u8 **)((u32)(i * 16) + (base + 0x150)); break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
+    for (;;) { if (fn_8021C64C(name, (s8 *)entry + 4, len) == 0) { off = i << 4; slots = base + 0x150; found = *(u8 **)(slots + off); break; } i++; entry += 16; if (i >= 32) { found = 0; break; } }
     if (found == 0) {
         cb = M2C_FIELD(base, void (**)(s32, const u8 *, s32), 0);
         if (cb) cb(M2C_FIELD(base, s32 *, 4), lbl_803CC7D0 + 0x9E5, 0);
