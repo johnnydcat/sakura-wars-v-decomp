@@ -974,6 +974,7 @@ extern "C" s32 fn_800B8BF4(void *, s32);
 extern "C" void fn_8039759C(void *, s32);
 extern "C" void fn_8039E528(void *, void *);
 struct Rec8014 { s32 key; u32 count; s32 pad[2]; };
+typedef struct { u8 pad[0x1B8]; void *items[0x63]; s32 index; } Items532E4;
 struct RecTable8014 { u8 pad[0xB7C]; u32 num; Rec8014 *recs; };
 static inline Rec8014 *findRec8014(RecTable8014 *tbl, s32 key) {
     u32 i;
