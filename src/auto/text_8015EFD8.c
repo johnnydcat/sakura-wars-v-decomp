@@ -466,17 +466,12 @@ void fn_8015FE0C(void *arg0) {
     void fn_8014B6A0(void *);
     void fn_80164E5C(void *);
 
-    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x40000000)) {
-        switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
-        case 5:
-            break;
-        default:
-            fn_8014B6A0(arg0);
-            if (M2C_FIELD(arg0, void **, 0x194) != NULL) {
-                fn_80164E5C(M2C_FIELD(arg0, void **, 0x194));
-            }
-            break;
-        }
+    if ((M2C_FIELD(arg0, s32 *, 4) & 0x40000000) || M2C_FIELD(arg0, s32 *, 0x4C) == 5) {
+        return;
+    }
+    fn_8014B6A0(arg0);
+    if (M2C_FIELD(arg0, void **, 0x194) != NULL) {
+        fn_80164E5C(M2C_FIELD(arg0, void **, 0x194));
     }
 }
 
@@ -500,12 +495,11 @@ extern const f32 lbl_8057310C;
 s32 i,id;
 fn_8014B810(arg0,19,arg1,0);
 id=200;
-for(i=0;i<19;id++) {
+for(i=0;i<19;id++,i++) {
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xE8)=id;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xF0)|=0x1000;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1F8)=lbl_8057310C;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1FC)=lbl_8057310C;
-i++;
 }
 M2C_FIELD(arg0,s32 *,0x4C)=5;
 return 1;
@@ -679,14 +673,15 @@ UIInitColors colors;
 UIInitVec vec;
 u32 tag1,tag2,tag3,key;
 f32 ratio,denom;
-s32 color,index,n,resource,kind=0;
-u8 *table=lbl_80402F08;
+s32 mode,color,index,n,resource,kind=0;
+UIInitTable &table=*(UIInitTable*)lbl_80402F08;
 void *current,*p,*q;
 current=M2C_FIELD(lbl_8056FFBC, void * *, 0x68);
 M2C_FIELD(arg0, s32 *, 4) &= ~2;
 if(!current || !(p=M2C_FIELD(arg0, void * *, 0x198))) return;
 if(M2C_FIELD(current, s32 *, 0x3B4)==1) { bool valid=fn_801CC084(M2C_FIELD(p, s32 *, 0x94))==0; if(!valid) return; }
-switch(M2C_FIELD(arg0, s32 *, 0x19C)) {
+mode=M2C_FIELD(arg0, s32 *, 0x19C);
+switch(mode) {
 case 0:
 q=fn_8000FBB0(1);
 vec=*(UIInitVec*)lbl_8056B6A0;
@@ -698,27 +693,27 @@ if(*(f32*)&vec > lbl_80573110*fn_80372FDC()) kind=0; else kind=2;
 break;
 case 1:kind=2;break;
 case 2:kind=0;break;
-default:fn_8014BF38(arg0,lbl_803C0628+0x4D);break;
+default:fn_8014BF38(arg0,lbl_803C0628+0x4D,mode);break;
 }
 fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void * *, 0x60), void * *, 0), kind, 0, -1, lbl_80573114, lbl_80573114);
-fn_8014B938(arg0,table);
+fn_8014B938(arg0,&table.v[0]);
 fn_801610FC(arg0,(s32)lbl_8056FFBC+0xBB4,M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0));
 n=fn_80161720(arg0,M2C_FIELD(lbl_8056FFBC, void * *, 0x68));
 M2C_FIELD(arg0, s32 *, 0x48)=n;
 switch(n) {
 case 0:
 fn_8000ECA8(lbl_803C0628+0x87);
-fn_8014B938(arg0,table+0x118);
+fn_8014B938(arg0,table.v+0x118);
 bool valid=fn_801CC084(M2C_FIELD(current, s32 *, 0x94))==0;
 if(valid) {
-n=fn_80161574(arg0,M2C_FIELD(arg0, s32 *, 0x198));
+n=fn_80161574(arg0,(s32)M2C_FIELD(arg0, void * *, 0x198));
 if(n<0) {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(M2C_FIELD((u8*)M2C_FIELD(arg0, void * *, 0x60)+off, void **, 0x28), 0x1C, 0, -1, lbl_80573114, lbl_80573114);}}
 else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(M2C_FIELD((u8*)M2C_FIELD(arg0, void * *, 0x60)+off, void **, 0x28), (i <= n ? 0x1D : 0x1E), 0, -1, lbl_80573114, lbl_80573114);}}
 } else {s32 off,i; for(i=0,off=0;i<5;i++,off+=4) {fn_80165394(M2C_FIELD((u8*)M2C_FIELD(arg0, void * *, 0x60)+off, void **, 0x28), 0x1C, 0, -1, lbl_80573114, lbl_80573114);}}
 break;
-case 1:fn_8000ECA8(lbl_803C0628+0xB2);fn_8014B938(arg0,table+0x1C0);break;
-case 2:fn_8000ECA8(lbl_803C0628+0xDE);fn_8014B938(arg0,table+0x1C0);break;
-case 3:fn_8000ECA8(lbl_803C0628+0x107);fn_8014B938(arg0,table+0x230);break;
+case 1:fn_8000ECA8(lbl_803C0628+0xB2);fn_8014B938(arg0,table.v+0x1C0);break;
+case 2:fn_8000ECA8(lbl_803C0628+0xDE);fn_8014B938(arg0,table.v+0x1C0);break;
+case 3:fn_8000ECA8(lbl_803C0628+0x107);fn_8014B938(arg0,table.v+0x230);break;
 }
 if(M2C_FIELD(M2C_FIELD(arg0, void * *, 0x198), s32 *, 0xA4) &4) {fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void * *, 0x60), void * *, 0x14), 0x1F, 0, -1, lbl_80573114, lbl_80573114);}
 else {p=M2C_FIELD(M2C_FIELD(arg0, void * *, 0x60), void * *, 0x14);M2C_FIELD(p, s32 *, 0xF0)&=~0x8000;}
