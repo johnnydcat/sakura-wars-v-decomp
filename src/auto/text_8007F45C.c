@@ -329,18 +329,19 @@ return NULL;
 }
 #pragma pop
 
+#pragma push
+#pragma function_align 4
 #pragma dont_inline on
 void *fn_8007FA0C(void *arg0, void *arg1, s32 arg2) {
-    void *node;
-
-    node = M2C_FIELD(arg1, void **, 0x21C);
-    while (node != NULL) {
-        if ((u32) (arg2 + 0x10000) == 0xFFFF || (u32) arg2 == M2C_FIELD(node, u32 *, 0xA0)) return node;
-        node = M2C_FIELD(node, void **, 0x21C);
-    }
-    return NULL;
+void *node=M2C_FIELD(arg1,void**,0x21C);
+while(node != NULL) {
+if((u32)(arg2+0x10000)==0xFFFF || (u32)arg2==M2C_FIELD(node,u32*,0xA0)) return node;
+node=M2C_FIELD(node,void**,0x21C);
 }
-
+return NULL;
+}
+#pragma pop
+#pragma dont_inline on
 s32 fn_8007FA44(void *arg0) {
     void *fn_8007F9D4(void *, s32);
     void *fn_8007FA0C(void *, void *, s32);
