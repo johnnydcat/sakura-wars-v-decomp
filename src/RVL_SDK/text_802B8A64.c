@@ -1,5 +1,7 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern u64 __OSStartTime;
+extern s32 lbl_8056F638, lbl_805703C0;
 extern u8 lbl_804AA450[];
 extern const u8 lbl_803D7B60[];
 extern char lbl_80419970[24], lbl_80419988[27];
@@ -2398,6 +2400,27 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
     else M2C_FIELD(out, s8 *, 0x29) = -4;
     M2C_FIELD(p, s32 *, 0x848) = (data[1] >> 7) & 1;
 }
+
+void fn_802CAD90(s32 arg0,u8 *arg1,void *arg2) {
+void fn_802C9480(s32,void**,u8,void*,s32);
+void fn_802CC4E0(s32,void*,s32,s32);
+M2C_UNK memcpy(void*,void*,s32);
+s32 fn_8021864C(void*,void*,s32);
+u16 buttons;
+void *sp8=arg2;
+u8 *p=lbl_804A6CD0[(u8)arg0];
+buttons=arg1[1];
+buttons|=arg1[2]<<8;
+M2C_FIELD(arg2,u16*,0)=buttons&0x9F1F;
+M2C_FIELD(sp8,s8*,0x29)=-4;
+M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
+M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
+fn_802C9480(arg0,&sp8,p[0x8CB],arg1+3,10);
+memcpy(lbl_804AA450,arg1+13,9);
+fn_802CC4E0(arg0,arg1+13,9,0);
+if(M2C_FIELD(p,s32*,0x840) && fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
+}
+
 #pragma global_optimizer reset
 
 void fn_802CB6E0(void) {
@@ -2612,6 +2635,34 @@ void fn_802CE760(s32 arg0, s32 arg1) {
     fn_8034C680(arg0, arg1, 0, 0, fn_802CE410, lbl_804AB3E0 + 0x1000);
 }
 
+#pragma global_optimizer on
+s32 fn_802CE780(void) {
+ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+ void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
+ M2C_UNK memset(void *,s32,s32);
+ s32 i; u8 *base=lbl_804AA480; u8 *p; void *q; s32 level;
+ if(base[0xE]==0) {
+ for(i=0;i<16;i++) {
+ level=OSDisableInterrupts();
+ if((u32)i<=9) p=base+0xE4+i*0x60;
+ else p=base+0x4A4+((u32)i-10)*0x60;
+ OSRestoreInterrupts(level);
+ if(p[0x59]) {
+ if(p[0x5C]==1) {
+ base[0xE]=3;
+ fn_802E26BC(p+0x40,fn_802D2640);
+ p[0x5C]=0;return 2;
+ }
+ if(p[0x5C]!=3) {
+ q=fn_802D1110(p+0x40);
+ if(q) {level=OSDisableInterrupts();memset(q,0,0x60);OSRestoreInterrupts(level);}
+ }
+ }
+ }
+ return 3;
+ }
+ return 2;
+}
 void fn_802CE9E0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CE890();
