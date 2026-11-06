@@ -3397,9 +3397,9 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  extern u8 lbl_8041B8F4[];
  u8 data[28];
  void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618);
- ((void (*)(void*))fn_802D8E00)(lbl_804D8ED8+0x600);
+ fn_802D8E00(lbl_804D8ED8+0x600);
  M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618)=NULL;
- if(callback) {
+ if((s32)callback != 0) {
  data[26]=arg0; M2C_FIELD(data,u16*,24)=arg1;
  if(arg2) {
  data[0]=M2C_FIELD(arg2,u8*,0); data[1]=M2C_FIELD(arg2,u8*,1);
@@ -8937,12 +8937,11 @@ return 0;
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 s32 fn_802EEB70(u32 idx) {
     M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
     extern u8 lbl_804DBB98[];
     u8 *base = lbl_804DBB98; u8 *p; s32 offset;
-
     if (!base[0x400]) return 1;
     if (idx > 16 || (offset = idx * 0x34, p = base + offset, !p[0])) return 5;
     {
@@ -8955,9 +8954,9 @@ s32 fn_802EEB70(u32 idx) {
         }
     }
     p[0] = 0;
-    lbl_804DBB98[offset + 0x10] = 0;
-    *(u16 *)(lbl_804DBB98 + offset + 0x16) = 0;
-    *(u16 *)(lbl_804DBB98 + offset + 0x14) = 0;
+    base[offset + 0x10] = 0;
+    *(u16 *)(base + offset + 0x16) = 0;
+    *(u16 *)(base + offset + 0x14) = 0;
     return 0;
 }
 #pragma pop
@@ -12182,15 +12181,17 @@ void fn_802F7D70(void *arg0, u8 arg1, void *arg2) {
 #pragma global_optimizer reset
 void *fn_802F88B0(s32,u32);
 #pragma push
-#pragma opt_common_subs off
+#pragma scheduling 7400
 void fn_802F7E34(s32 a,s32 b,s32 flags) {
  u8 *p=fn_802F88B0(a,b);
  u32 events=0;
  extern u8 lbl_804DC788[];
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void*)0x90003,lbl_8041EE10);
  if(p) {
- p[0xF]|=flags;
- if(flags&2)events|=0x2000;
+ u32 old=p[0xF];
+ u32 test=flags&2;
+ p[0xF]=old|flags;
+ if(test)events|=0x2000;
  if(flags&1)events|=0x40;
  if(flags&0xFC)events|=0x80;
  if(M2C_FIELD(p,void(**)(u32,u8),0x8C)) {
@@ -14634,7 +14635,6 @@ void *fn_802FDAD4(void **arg0, u32 arg1) {
 }
 
 void *fn_802FDAFC(void *arg0, u16 arg1, void *arg2) {
-    u16 type;
     void *x;
     void *p;
 
@@ -14646,21 +14646,18 @@ void *fn_802FDAFC(void *arg0, u16 arg1, void *arg2) {
     while (x != 0) {
         p = M2C_FIELD(x, void **, 0);
         while (p != 0) {
-            type = M2C_FIELD(p, u16 *, 4);
-            if (type == 1) {
-                if ((M2C_FIELD(p, u16 *, 6) >> 12) == 6) {
-                    p = M2C_FIELD(p, void **, 8);
-                    while (p != 0) {
-                        if (((M2C_FIELD(p, u16 *, 6) >> 12) == 3) &&
-                            ((M2C_FIELD(p, u16 *, 6) & 0xFFF) == 2) &&
-                            (M2C_FIELD(p, u16 *, 8) == arg1)) {
-                            return x;
-                        }
-                        p = M2C_FIELD(p, void **, 0);
+            if (M2C_FIELD(p, u16 *, 4) == 1 && (M2C_FIELD(p, u16 *, 6) >> 12) == 6) {
+                p = M2C_FIELD(p, void **, 8);
+                while (p != 0) {
+                    if (((M2C_FIELD(p, u16 *, 6) >> 12) == 3) &&
+                        ((M2C_FIELD(p, u16 *, 6) & 0xFFF) == 2) &&
+                        (M2C_FIELD(p, u16 *, 8) == arg1)) {
+                        return x;
                     }
-                    break;
+                    p = M2C_FIELD(p, void **, 0);
                 }
-            } else if (type == 3) {
+                break;
+            } else if (M2C_FIELD(p, u16 *, 4) == 3) {
                 if (((M2C_FIELD(p, u16 *, 6) >> 12) == 3) &&
                     ((M2C_FIELD(p, u16 *, 6) & 0xFFF) == 2) &&
                     (M2C_FIELD(p, u16 *, 8) == arg1)) {
