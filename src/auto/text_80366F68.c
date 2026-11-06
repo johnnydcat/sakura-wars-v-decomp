@@ -1,30 +1,25 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 typedef struct { u32 words[20]; } PadExtension80;
+typedef struct { u32 x,y; } PadCopyPair;
 static inline void CopyPadSample(void *dst, const void *src) {
  M2C_FIELD(dst,s32*,0)=M2C_FIELD(src,s32*,0);
  M2C_FIELD(dst,s32*,4)=M2C_FIELD(src,s32*,4);
  M2C_FIELD(dst,s32*,8)=M2C_FIELD(src,s32*,8);
- M2C_FIELD(dst,s32*,12)=M2C_FIELD(src,s32*,12);
- M2C_FIELD(dst,s32*,16)=M2C_FIELD(src,s32*,16);
+ M2C_FIELD(dst,PadCopyPair*,12)=M2C_FIELD(src,PadCopyPair*,12);
  M2C_FIELD(dst,s32*,20)=M2C_FIELD(src,s32*,20);
  M2C_FIELD(dst,f32*,24)=M2C_FIELD(src,f32*,24);
  M2C_FIELD(dst,f32*,28)=M2C_FIELD(src,f32*,28);
- M2C_FIELD(dst,s32*,32)=M2C_FIELD(src,s32*,32);
- M2C_FIELD(dst,s32*,36)=M2C_FIELD(src,s32*,36);
- M2C_FIELD(dst,s32*,40)=M2C_FIELD(src,s32*,40);
- M2C_FIELD(dst,s32*,44)=M2C_FIELD(src,s32*,44);
+ M2C_FIELD(dst,PadCopyPair*,32)=M2C_FIELD(src,PadCopyPair*,32);
+ M2C_FIELD(dst,PadCopyPair*,40)=M2C_FIELD(src,PadCopyPair*,40);
  M2C_FIELD(dst,f32*,48)=M2C_FIELD(src,f32*,48);
- M2C_FIELD(dst,s32*,52)=M2C_FIELD(src,s32*,52);
- M2C_FIELD(dst,s32*,56)=M2C_FIELD(src,s32*,56);
- M2C_FIELD(dst,s32*,60)=M2C_FIELD(src,s32*,60);
- M2C_FIELD(dst,s32*,64)=M2C_FIELD(src,s32*,64);
+ M2C_FIELD(dst,PadCopyPair*,52)=M2C_FIELD(src,PadCopyPair*,52);
+ M2C_FIELD(dst,PadCopyPair*,60)=M2C_FIELD(src,PadCopyPair*,60);
  M2C_FIELD(dst,f32*,68)=M2C_FIELD(src,f32*,68);
  M2C_FIELD(dst,f32*,72)=M2C_FIELD(src,f32*,72);
  M2C_FIELD(dst,f32*,76)=M2C_FIELD(src,f32*,76);
  M2C_FIELD(dst,f32*,80)=M2C_FIELD(src,f32*,80);
- M2C_FIELD(dst,s32*,84)=M2C_FIELD(src,s32*,84);
- M2C_FIELD(dst,s32*,88)=M2C_FIELD(src,s32*,88);
+ M2C_FIELD(dst,PadCopyPair*,84)=M2C_FIELD(src,PadCopyPair*,84);
  M2C_FIELD(dst,u8*,92)=M2C_FIELD(src,u8*,92);
  M2C_FIELD(dst,u8*,93)=M2C_FIELD(src,u8*,93);
  M2C_FIELD(dst,u8*,94)=M2C_FIELD(src,u8*,94);
@@ -9358,11 +9353,11 @@ if(slope[2]*x[3]+intercept[2]<y[3]) return 0;
 return 1;
 }
 
-s32 fn_80378D00(void *p0, void *p1, f32 *arg2) {
+s32 fn_80378D00(void *p0, void *p1, f32 *p2) {
 f32 fn_8039DF18(f32);
 f32 fn_80377D60(s32,s32,void *,void *);
 M2C_UNK fn_803A1010(void *,void *);
-u8 *arg0=p0; u8 *arg1=p1;
+
     extern const f32 lbl_805757B0,lbl_805757B4,lbl_805757BC,lbl_805757C0;
     f32 edges[3][8], ray[8], plane[8], points[8], distances[8], testRay[8], edgeRay[8], fallback[8], normal[4], hit[4], hit2[4];
     f32 *var_r21;
@@ -9385,13 +9380,14 @@ u8 *arg0=p0; u8 *arg1=p1;
     f32 temp_f1_7;
     f32 temp_f1_8;
     f32 temp_f1_9;
+    f32 var_f31;
+    f32 temp_f30;
     f32 temp_f29;
     f32 temp_f2;
     f32 temp_f2_2;
     f32 temp_f2_3;
     f32 temp_f2_4;
     f32 temp_f2_5;
-    f32 temp_f30;
     f32 temp_f3;
     f32 temp_f3_2;
     f32 temp_f3_3;
@@ -9408,13 +9404,15 @@ u8 *arg0=p0; u8 *arg1=p1;
     f32 var_f0;
     f32 var_f1;
     f32 var_f2;
-    f32 var_f31;
     s32 var_ctr;
     s32 var_r20;
     s32 var_r20_2;
     s32 var_r21_3;
     s32 var_r30;
     s32 var_r31;
+    f32 *arg2=p2;
+    u8 *arg1=p1;
+    u8 *arg0=p0;
     u8 *var_r21_2;
 
     var_f31 = lbl_805757B0;
@@ -13254,7 +13252,8 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling 750
+#pragma scheduling on
+#pragma peephole off
 #pragma global_optimizer off
 #pragma use_lmw_stmw off
 #pragma dont_inline off
@@ -13309,13 +13308,13 @@ s32 fn_8037FF10(s32 arg0) {
  switch(M2C_FIELD(arg0,s8*,0x4ED)){
  case -7:break;
  case 0:
- CopyPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
+ SnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
  M2C_FIELD(arg0,s32*,0x120)=fn_8037FB84((u8*)arg0+0x490,M2C_FIELD(arg0,s32*,0x3090),&x,&y);
  M2C_FIELD(arg0,f32*,0x118)=x;M2C_FIELD(arg0,f32*,0x11C)=y;
  break;
  case -1:
  M2C_FIELD(arg0,s32*,0x120)=0;M2C_FIELD(arg0,u16*,0x1C)=0;M2C_FIELD(arg0,u8*,0x1A)=4;
- CopyPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
+ SnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
  break;
  }
  for(i=1,samples=0xB00,off=0x118;i<M2C_FIELD(arg0,s32*,0x478);i++,samples+=0xB00,off+=0x118){
