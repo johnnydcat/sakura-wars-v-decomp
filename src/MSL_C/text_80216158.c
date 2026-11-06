@@ -1185,11 +1185,13 @@ s32 _fseek(MslFile *file,u32 offset,s32 whence) {
  return 0;
 }
 #pragma pop
+#pragma dont_inline on
 s32 fn_80218330(u16 *arg0, u8 *arg1, s32 arg2) {
     extern u8 lbl_8040B970[72];
 
     return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), s32 (**)(u16 *, u8 *, s32), 0x20)(arg0, arg1, arg2);
 }
+#pragma dont_inline reset
 
 s32 fn_80218348(s16 *arg0, u8 *arg1, s32 arg2) {
     if (arg1 == NULL) {
@@ -2762,7 +2764,185 @@ char *fn_8021AED0(char *s, scan_format *format) {
     return s + 1;
 }
 
-#pragma use_lmw_stmw reset
+#pragma push
+#pragma auto_inline off
+s32 fn_8021B564(void *reader,void *context,const char *format,va_list args,s32 secure) {
+void *__va_arg(va_list,s32);
+char *fn_8021AED0(char*,scan_format*);
+u64 fn_8021DEBC(s32,s32,void*,void*,s32*,s32*,s32*);
+M2C_UNK fn_8021DAA8(s32,s32,void*,s32*,s32*,s32*,s32*);
+f64 fn_8021C728(s32,void*,void*,s32*,s32*);
+extern f32 lbl_8056F5A0[];
+s64 signed64=0;
+u64 unsigned64;
+void *original;
+void *originalString;
+scan_format spec;
+s32 scanned,negative,overflow;
+char c;
+s32 (*read)(void*,s32,s32)=(s32(*)(void*,s32,s32))reader;
+s32 failed=0,chars=0,assigned=0,converted=0;
+s32 ch,base,value,signedValue;
+void *destination;
+u32 capacity;
+s32 stringCapacity;
+s32 enough;
+while((ch=*format)!=0){
+if(MslIsSpace(ch)){
+do{format++;}while(MslIsSpace(*format));
+if(!failed){
+while((c=read(context,0,0),MslIsSpace(c)))chars++;
+read(context,c,1);
+}
+continue;
+}
+if(ch!='%' && !failed){
+c=read(context,0,0);
+if((u8)ch!=c){read(context,c,1);if(!secure)goto done;failed=1;format++;continue;}
+chars++;format++;continue;
+}
+format=fn_8021AED0((char*)format,&spec);
+if(!spec.suppress && spec.conversion_char!='%')destination=*(void**)__va_arg(args,1);else destination=0;
+if(spec.conversion_char!='n' && !failed && read(context,0,2)){if(!secure)goto done;failed=1;}
+switch(spec.conversion_char){
+case 'd':base=10;goto signed_conversion;
+case 'i':base=0;
+signed_conversion:
+if(failed){signed64=0;signedValue=0;}
+else{
+if(spec.argument_options==7 || spec.argument_options==4)unsigned64=fn_8021DEBC(base,spec.field_width,reader,context,&scanned,&negative,&overflow);
+else value=fn_8021DAA8(base,spec.field_width,reader,context,&scanned,&negative,&overflow);
+if(!scanned){if(!secure)goto done;signed64=0;failed=1;signedValue=0;}
+else{
+chars+=scanned;
+if(spec.argument_options==7 || spec.argument_options==4)signed64=negative?-unsigned64:unsigned64;
+else signedValue=negative?-value:value;
+}}
+if(destination){
+switch(spec.argument_options){
+case 0:*(s32*)destination=signedValue;break;
+case 1:*(s8*)destination=signedValue;break;
+case 2:*(s16*)destination=signedValue;break;
+case 3:*(s32*)destination=signedValue;break;
+case 4:*(s64*)destination=signed64;break;
+case 5:*(s32*)destination=signedValue;break;
+case 6:*(s32*)destination=signedValue;break;
+case 7:*(s64*)destination=signed64;break;
+}
+if(!failed)assigned++;
+}
+converted++;break;
+case 'o':base=8;goto unsigned_conversion;
+case 'u':base=10;goto unsigned_conversion;
+case 'x':case 'X':base=16;
+unsigned_conversion:
+if(failed){unsigned64=0;value=0;}
+else{
+if(spec.argument_options==7 || spec.argument_options==4)unsigned64=fn_8021DEBC(base,spec.field_width,reader,context,&scanned,&negative,&overflow);
+else value=fn_8021DAA8(base,spec.field_width,reader,context,&scanned,&negative,&overflow);
+if(!scanned){if(!secure)goto done;unsigned64=0;failed=1;value=0;}
+else{
+chars+=scanned;
+if(negative){if(spec.argument_options==7)unsigned64=-unsigned64;if(spec.argument_options!=7)value=-value;}
+}}
+if(destination){
+switch(spec.argument_options){
+case 0:*(u32*)destination=value;break;
+case 1:*(u8*)destination=value;break;
+case 2:*(u16*)destination=value;break;
+case 3:*(u32*)destination=value;break;
+case 4:*(u64*)destination=unsigned64;break;
+case 5:*(u32*)destination=value;break;
+case 6:*(u32*)destination=value;break;
+case 7:*(u64*)destination=unsigned64;break;
+}
+if(!failed)assigned++;
+}
+converted++;break;
+case 'a':case 'A':case 'e':case 'E':case 'f':case 'F':case 'g':case 'G':{
+f64 number;
+if(failed)number=lbl_8056F5A0[0];
+else{
+number=fn_8021C728(spec.field_width,reader,context,&scanned,&overflow);
+if(!scanned){if(!secure)goto done;failed=1;number=lbl_8056F5A0[0];}else chars+=scanned;
+}
+if(destination){
+switch(spec.argument_options){case 0:*(f32*)destination=number;break;case 8:*(f64*)destination=number;break;case 9:*(long double*)destination=number;break;}
+if(!failed)assigned++;
+}converted++;break;
+}
+case 'c':
+if(!spec.field_width_specified)spec.field_width=1;
+if(destination){
+if(secure){capacity=*(u32*)__va_arg(args,1);enough=1;}
+scanned=0;
+if(failed){if(capacity)*(char*)destination=0;break;}
+original=destination;
+while(spec.field_width-- && (!secure || (enough=capacity>scanned)) && (ch=read(context,0,0))!=-1){
+c=ch;
+if(spec.argument_options==10){fn_80218330(destination,(u8*)&c,1);destination=(u16*)destination+1;}
+else{*(char*)destination=c;destination=(char*)destination+1;}
+scanned++;
+}
+c=ch;
+if(!scanned || (secure&&!enough)){if(!secure)goto done;failed=1;if(capacity)*(char*)original=0;break;}
+chars+=scanned;assigned++;
+}else{
+scanned=0;while(spec.field_width-- && (ch=read(context,0,0))!=-1){c=ch;scanned++;}
+c=ch;if(!scanned)goto done;
+}
+converted++;break;
+case 's':
+if(!failed){c=read(context,0,0);while(MslIsSpace(c)){chars++;c=read(context,0,0);}read(context,c,1);}
+case '[':
+if(destination){
+if(secure){stringCapacity=*(u32*)__va_arg(args,1)-1;enough=1;}
+scanned=0;
+if(failed){if(stringCapacity)*(char*)destination=0;break;}
+originalString=destination;
+while(spec.field_width-- && (!secure || (enough=stringCapacity>scanned)) && (ch=read(context,0,0))!=-1){
+c=ch;
+if(!(spec.set[(u8)ch>>3] & (1<<(ch&7))))break;
+if(spec.argument_options==10){fn_80218330(destination,(u8*)&c,1);destination=(u16*)destination+1;}
+else{*(char*)destination=(u8)ch;destination=(char*)destination+1;}
+scanned++;
+}
+c=ch;
+if(!scanned || (secure&&!enough)){
+read(context,(char)ch,1);
+if(!secure)goto done;failed=1;if(stringCapacity)*(char*)originalString=0;break;
+}
+chars+=scanned;
+if(spec.argument_options==10)*(u16*)destination=0;else *(char*)destination=0;
+assigned++;
+}else{
+scanned=0;
+while(spec.field_width-- && (ch=read(context,0,0))!=-1){
+c=ch;
+if(!(spec.set[(u8)ch>>3] & (1<<(ch&7))))break;
+scanned++;
+}
+c=ch;if(!scanned){read(context,(char)ch,1);break;}
+chars+=scanned;
+}
+if(spec.field_width>=0)read(context,c,1);
+converted++;break;
+case '%':
+if(failed)break;
+while((c=read(context,0,0),MslIsSpace(c)))chars++;
+if(c!='%'){read(context,c,1);if(!secure)goto done;failed=1;}else chars++;
+break;
+case 'n':
+if(destination){switch(spec.argument_options){case 0:*(s32*)destination=chars;break;case 1:*(s8*)destination=chars;break;case 2:*(s16*)destination=chars;break;case 3:*(s32*)destination=chars;break;case 7:*(s64*)destination=chars;break;}}
+break;
+default:goto done;
+}
+}
+done:
+if(read(context,0,2) && !converted)return -1;
+return assigned;
+}
+#pragma pop
 
 #pragma pop
 
