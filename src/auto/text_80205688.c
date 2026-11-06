@@ -659,6 +659,7 @@ void fn_80206C74(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+#pragma global_optimizer off
 void fn_80206CB4(void *arg0) {
  u64 fn_803AD5E0(Pair *,s32);
  u64 fn_803AD394(Word *);
@@ -668,18 +669,20 @@ void fn_80206CB4(void *arg0) {
  s32 fn_80208E28(void *,s32);
  M2C_UNK fn_8009429C(void *,s32 *);
  extern const u8 lbl_803C92E8[176];
- Word t4;
+ Pair src;
  Word x;
  Word t1;
  Word t2;
  Word t3;
  Pair *p;
  s32 zero;
- Pair src;
+ Word t4;
  void *param;
  register void *obj;
- switch(M2C_FIELD(arg0,s32 *,0x58)) {
- case 0:
+ if(M2C_FIELD(arg0,s32 *,0x58)==0) goto first;
+ if(M2C_FIELD(arg0,s32 *,0x58)==1) goto second;
+ goto done;
+ first: {
  p=M2C_FIELD(arg0,Pair **,0x38);
  src.hi=p->hi; src.lo=p->lo;
  t1.v=fn_803AD5E0(&src,0);
@@ -697,11 +700,12 @@ void fn_80206CB4(void *arg0) {
  fn_8009497C(arg0,obj,3,&param);
  }
  M2C_FIELD(arg0,s32 *,0x58)++;
- break;
- case 1: zero=0; fn_8009429C(arg0,&zero); break;
+ goto done;
+ } second: { zero=0; fn_8009429C(arg0,&zero);
  }
+ done:;
 }
-
+#pragma global_optimizer reset
 void fn_80206DD4(void *arg0) {
     M2C_UNK fn_8009429C(void *, s32 *);
     void fn_800A6B68(void *, s32, s32);
