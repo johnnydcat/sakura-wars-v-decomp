@@ -640,7 +640,7 @@ extern "C" { static inline void ActorCommand951B4(void *p,s32 command) { ((Actor
 extern "C" { static inline void ActorFinish951B4(void *p) { ((ActorVt*)p)->v42(); } }
 extern "C" { static inline void ActorUpdate22(void *p) { ((ActorVt*)p)->v22(); } }
 extern "C" { static inline void ActorUpdate23(void *p) { ((ActorVt*)p)->v23(); } }
-extern "C" { static inline s32 ActorCheck23(void *p) { return ((ActorVt*)p)->v23(); } }
+extern "C" { static inline s32 ActorCheck25(void *p) { return ((ActorVt*)p)->v25(); } }
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -23206,30 +23206,27 @@ extern s32 lbl_805709A0;
 u32 saved[4];
 f32 values[4];
 u32 old;
-s32 i, j;
+s32 i;
 void *p=M2C_FIELD(arg0,void **,0x3e0);
-void *state;
 f32 value;
 old=fn_8000FCE0();
 for(i=0;i<4;i++) {
 fn_8000FB90(i);
-state=M2C_FIELD(lbl_805709A0,void **,0x120);
-saved[i]=M2C_FIELD(state,u16 *,0x42);
-values[i]=M2C_FIELD(state,f32 *,0x3c);
+saved[i]=M2C_FIELD(M2C_FIELD(lbl_805709A0,void **,0x120),u16 *,0x42);
+values[i]=M2C_FIELD(M2C_FIELD(lbl_805709A0,void **,0x120),f32 *,0x3c);
 }
-while(p) {
+for(;p;p=M2C_FIELD(p,void **,0xf4)) {
 fn_801B33BC(p,values[M2C_FIELD(p,s32 *,0x10c)]);
-p=M2C_FIELD(p,void **,0xf4);
 }
-for(j=0;j<4;j++) {
-fn_8000FB90(j);
+for(i=0;i<4;i++) {
+fn_8000FB90(i);
 p=(void*)lbl_805709A0;
-if(saved[j]!=M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)) {
+if(saved[i]!=M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)) {
 fn_80362BB0(p);
-M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)=(u64)saved[j]&0xFFFF;
+M2C_FIELD(M2C_FIELD(p,void **,0x120),u16 *,0x42)=(u64)saved[i]&0xFFFF;
 }
 p=(void*)lbl_805709A0;
-value=values[j];
+value=values[i];
 if(value!=M2C_FIELD(M2C_FIELD(p,void **,0x120),f32 *,0x3c)) {
 fn_80362BB0(p);
 M2C_FIELD(M2C_FIELD(p,void **,0x120),f32 *,0x3c)=value;
