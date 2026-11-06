@@ -5068,13 +5068,13 @@ fn_802E96E8(0);
 
 #pragma global_optimizer off
 void fn_802E9E2C(u16 arg0,u8 arg1,void *arg2) {
-void fn_802DFD90(u8,s32,u8);
+void fn_802DFD90(u8,void *,u8);
 M2C_UNK fn_802E7508(s32,s32,s32);
 void fn_802E7DAC(void *,s32,u8,u8);
 void fn_802F32E0(u8,s32,void *);
 void fn_802F418C(void);
-u8 address[6];
 u8 params[16];
+u8 address[6];
 u8 *p=arg2;
 u16 handle;
 s32 opcode=arg0;
@@ -5101,7 +5101,7 @@ c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
 address[5]=p[1];address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
-((void (*)(u8 *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,u8 *))fn_802F32E0)(arg1,0xFFFF,address);
+((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
 if(p){
