@@ -1539,34 +1539,23 @@ u32 fn_802ADE90(void *arg0) {
     u32 fn_80295DB0(s32, void *);
     M2C_UNK fn_80295400(s32, s32);
     M2C_UNK fn_802963D0(s32, void *);
-    s32 sp18[4];
-    s32 sp8[4];
-    void *p;
-    void *q;
-    u32 result;
-    s32 j;
-    s32 i;
-    s32 obj;
-
-    result = 0;
-    p = arg0;
-    for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
-        q = p;
-        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
-            obj = M2C_FIELD(q, s32 *, 0xC);
-            if (obj != 0) {
-                fn_802AE2F0(arg0, j, i, sp18, sp8);
-                result = 0 < (fn_80295DB0(obj, sp18) | result);
-                if (M2C_FIELD(arg0, u32 *, 0xBC) <= 1) {
-                    fn_80295400(obj, 0);
-                } else {
-                    fn_80295400(obj, 1);
-                    fn_802963D0(obj, sp8);
-                }
+    s32 sp18[4], sp8[4];
+    void *p; void *q;
+    s32 result; s32 j; s32 i; s32 obj;
+    result = 0; p = arg0;
+    for (j=0;j<M2C_FIELD(arg0,s32 *,0x8C);j++) {
+        q=p;
+        for(i=0;i<M2C_FIELD(arg0,s32 *,0x90);i++) {
+            obj=M2C_FIELD(q,s32 *,0xC);
+            if(obj!=0) {
+                fn_802AE2F0(arg0,j,i,sp18,sp8);
+                result = (result | fn_80295DB0(obj,sp18)) != 0;
+                if(M2C_FIELD(arg0,u32 *,0xBC)<=1) fn_80295400(obj,0);
+                else { fn_80295400(obj,1); fn_802963D0(obj,sp8); }
             }
-            q = (void *) ((char *) q + 4);
+            q=(char *)q+4;
         }
-        p = (void *) ((char *) p + 0x10);
+        p=(char *)p+0x10;
     }
     return result;
 }
@@ -2022,36 +2011,38 @@ void fn_802AF370(u8 *arg0, u8 *arg1) {
     OSRestoreInterrupts(level);
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_802AF410(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void fn_802AC980(void *);
     void fn_802ACA20(void *);
     M2C_UNK fn_802ACCB0(void *);
-    void **head = (void **) ((char *) arg0 + 8);
     void **it;
     void **cur;
     s32 level;
 
-    for (it = *head; it != head;) {
+    for (it = *(void ***) ((char *) arg0 + 8); it != (void **) ((char *) arg0 + 8);) {
         cur = it;
         it = *it;
         fn_802AC980((char *) cur - 0xFC);
     }
-    for (it = *head; it != head;) {
+    for (it = *(void ***) ((char *) arg0 + 8); it != (void **) ((char *) arg0 + 8);) {
         cur = it;
         it = *it;
         fn_802ACA20((char *) cur - 0xFC);
     }
     level = OSDisableInterrupts();
-    for (it = *head; it != head;) {
+    arg0 = (char *) arg0 + 8;
+    for (it = *(void ***) arg0; it != arg0;) {
         cur = it;
         it = *it;
         fn_802ACCB0((char *) cur - 0xFC);
     }
     OSRestoreInterrupts(level);
 }
-
+#pragma pop
 void fn_802AF4C0(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2198,16 +2189,14 @@ f32 fn_802AF8D0(void *arg0, f32 arg1) {
     return ClampF32(value, lbl_805751D8, lbl_805751BC);
 }
 
+#pragma global_optimizer off
 f32 fn_802AF9B0(s32 *arg0, f32 arg1) {
  f32 x = ClampF32(arg1, lbl_805751D8, lbl_805751BC);
  f32 half = x * lbl_805751C0;
  f32 scaled = lbl_805751D4 * half;
- f32 value = lbl_80415EE8[*arg0][(s32)(lbl_805751C0 + scaled)];
- if (value > lbl_805751BC) return lbl_805751BC;
- if (value < lbl_805751D8) return lbl_805751D8;
- return value;
+ return ClampF32(lbl_80415EE8[*arg0][(s32)(lbl_805751C0 + scaled)], lbl_805751D8, lbl_805751BC);
 }
-
+#pragma global_optimizer reset
 u16 fn_802AFA50(f32 arg0) {
     f32 x = ClampF32(arg0, lbl_805751D8, lbl_805751B8);
 
@@ -2456,27 +2445,35 @@ void fn_802B0160(s32 arg0) {
 }
 
 void fn_802B0170(void *arg0) {
+    typedef struct {
+        char *p;
+    } Iter;
+    typedef struct {
+        u8 pad[4];
+        s32 list;
+        Iter head;
+    } Queue;
     M2C_UNK fn_802B1930(void *, void **, void *);
+    Iter pos;
     s32 lock;
-    u8 *mgr;
+    Queue *list;
     s32 prio;
-    u8 *node;
-    ListNode *it;
-    void *pos;
+    s32 node;
+    Iter it;
 
-    prio = ClampIndex(M2C_FIELD(arg0, u8 *, 0x98) + M2C_FIELD(arg0, s32 *, 0x50));
-    mgr = M2C_FIELD(arg0, u8 **, 0x22C);
-    lock = (s32) (mgr + 0x10);
+    prio = GetPriority(arg0);
+    list = M2C_FIELD(arg0, Queue **, 0x22C);
+    lock = (s32) list + 0x10;
     fn_803519D0(lock);
-    node = (u8 *) arg0 + 0xF0;
-    fn_802B1960((s32) (mgr + 4), (s32) node);
-    for (it = ((ListNode *) (mgr + 8))->next; it != (ListNode *) (mgr + 8); it = it->next) {
-        if (prio < ClampIndex(M2C_FIELD(it, u8 *, -0x58) + M2C_FIELD(it, s32 *, -0xA0))) {
+    node = (s32) arg0 + 0xF0;
+    fn_802B1960((s32) &list->list, node);
+    for (it = list->head; (Iter *) it.p != &list->head; it.p = *(char **) it.p) {
+        if (prio < GetPriority(it.p - 0xF0)) {
             break;
         }
     }
     pos = it;
-    fn_802B1930(mgr + 4, &pos, node);
+    fn_802B1930(&list->list, (void **) &pos, (void *) node);
     fn_80351AB0(lock);
 }
 
