@@ -14,6 +14,7 @@ typedef struct Stream87C8 {
 static inline u32 SwapU32(u32);
 static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  u32 a,b,header,address,size,depth;
+ u8 *data;
  s32 kind;
  u8 **returns=s->returns;
  s->current=p;
@@ -25,17 +26,17 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  kind=header&0x70000000;
  size=(header&0xFFFF)<<4;
  s->kind=kind;
- address&=0x0FFFFFFF;
+ data=(u8*)(address&0x0FFFFFFF);
  switch(kind){
  case 0x10000000:s->data=p+16;s->size=size;s->next=(u8*)(size+(u32)p)+16;break;
- case 0x30000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
- case 0x40000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
- case 0:s->data=(u8*)address;s->size=size;s->done=1;break;
- case 0x20000000:s->data=p+16;s->size=size;s->next=(u8*)address;break;
+ case 0x30000000:s->data=data;s->size=size;s->next=p+16;break;
+ case 0x40000000:s->data=data;s->size=size;s->next=p+16;break;
+ case 0:s->data=data;s->size=size;s->done=1;break;
+ case 0x20000000:s->data=p+16;s->size=size;s->next=data;break;
  case 0x50000000:
  s->data=p+16;s->size=size;
  depth=s->depth;
- if(depth<=1){returns[depth]=p+size+16;s->depth=depth+1;s->next=(u8*)address;}else s->done=1;
+ if(depth<=1){returns[depth]=p+size+16;s->depth=depth+1;s->next=data;}else s->done=1;
  break;
  case 0x60000000:
  s->data=p+16;s->size=size;
@@ -14156,7 +14157,6 @@ checked_command: if(!valid) break;
 void fn_803A87C8(void *arg0,void *arg1){
  void fn_803A8004(void*,u8*,u32);
  Stream87C8 state;
- void *owner=arg0;
  state.depth=0;state.done=0;state.data=0;state.size=0;state.returns[0]=0;state.returns[1]=0;
  StreamParse87C8(&state,arg1);
  do{
@@ -14168,13 +14168,13 @@ if(state.kind==0x20000000)goto command4;
 if(state.kind==0x50000000)goto command5;
 if(state.kind==0x60000000)goto command6;
 goto next;
-command0: fn_803A8004(owner,state.data,state.size); goto next;
-command1: fn_803A8004(owner,state.data,state.size); goto next;
-command2: fn_803A8004(owner,state.data,state.size); goto next;
-command3: fn_803A8004(owner,state.data,state.size); goto next;
-command4: fn_803A8004(owner,state.data,state.size); goto next;
-command5: fn_803A8004(owner,state.data,state.size); goto next;
-command6: fn_803A8004(owner,state.data,state.size); goto next;
+command0: fn_803A8004(arg0,state.data,state.size); goto next;
+command1: fn_803A8004(arg0,state.data,state.size); goto next;
+command2: fn_803A8004(arg0,state.data,state.size); goto next;
+command3: fn_803A8004(arg0,state.data,state.size); goto next;
+command4: fn_803A8004(arg0,state.data,state.size); goto next;
+command5: fn_803A8004(arg0,state.data,state.size); goto next;
+command6: fn_803A8004(arg0,state.data,state.size); goto next;
 next:;
  }while(StreamNext87C8(&state));
 }
