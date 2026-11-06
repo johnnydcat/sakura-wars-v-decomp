@@ -975,17 +975,25 @@ else M2C_FIELD(arg0,u16*,0x34)=M2C_FIELD(arg0,u16*,0x34)+d34*0x60;
 return ret;
 }
 #pragma cplusplus reset
-void fn_802963D0(void *arg0, u16 *arg1) {
+void fn_802963D0(void *arg0, const u16 *arg1) {
  M2C_UNK fn_80297320(void *, u16 *);
  u16 buf[16];
- u32 v0=arg1[0];
- u32 v1=arg1[1];
- u32 v2=arg1[2];
- u32 v3=arg1[3];
- u32 v4=arg1[4];
- u32 v5=arg1[5];
- u32 v6=arg1[6];
- u32 v7=arg1[7];
+ u16 v7;
+ u16 v6;
+ u16 v5;
+ u16 v4;
+ u16 v3;
+ u16 v2;
+ u16 v1;
+ u16 v0;
+ v0=arg1[0];
+ v1=arg1[1];
+ v2=arg1[2];
+ v3=arg1[3];
+ v4=arg1[4];
+ v5=arg1[5];
+ v6=arg1[6];
+ v7=arg1[7];
  buf[0]=v0; buf[1]=0;
  buf[2]=v1; buf[3]=0;
  buf[4]=v2; buf[5]=0;
@@ -1620,25 +1628,33 @@ void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma global_optimizer off
 void fn_80297B50(void *arg0, void *arg1) {
- s32 OSDisableInterrupts(void);
- M2C_UNK OSRestoreInterrupts(s32);
- M2C_UNK fn_802B1960(void *, void *);
- M2C_UNK fn_802B1930(void *, void **, void *);
- M2C_UNK fn_8035A870(s32);
- void *sp8;
- s32 level;
- s32 level2;
- u8 *node;
- level=OSDisableInterrupts();
- if(M2C_FIELD(arg1,s32 *,0)!=0) fn_8035A870(M2C_FIELD(arg1,s32 *,0));
- fn_80294970(arg1,-1);
- level2=OSDisableInterrupts();
- if(M2C_FIELD(arg1,u8 *,0x1D)!=0) {node=(u8*)arg1+0x40; fn_802B1960((u8*)arg0+0x18,node);}
- else {node=(u8*)arg1+0x40; fn_802B1960(arg0,node);}
- sp8=(u8*)arg0+0x10;
- fn_802B1930((u8*)arg0+0xC,&sp8,node);
- OSRestoreInterrupts(level2);
- OSRestoreInterrupts(level);
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK fn_802B1960(void *, void *);
+    M2C_UNK fn_802B1930(void *, void **, void *);
+    M2C_UNK fn_8035A870(s32);
+    void *sp8;
+    s32 level;
+    s32 level2;
+    u8 *node;
+
+    level = OSDisableInterrupts();
+    if (M2C_FIELD(arg1, s32 *, 0) != 0) {
+        fn_8035A870(M2C_FIELD(arg1, s32 *, 0));
+    }
+    fn_80294970(arg1, -1);
+    level2 = OSDisableInterrupts();
+    if (M2C_FIELD(arg1, u8 *, 0x1D) != 0) {
+        node = (u8 *) arg1 + 0x40;
+        fn_802B1960((u8 *) arg0 + 0x18, node);
+    } else {
+        node = (u8 *) arg1 + 0x40;
+        fn_802B1960(arg0, node);
+    }
+    sp8 = (u8 *) arg0 + 0x10;
+    fn_802B1930((u8 *) arg0 + 0xC, &sp8, node);
+    OSRestoreInterrupts(level2);
+    OSRestoreInterrupts(level);
 }
 #pragma global_optimizer reset
 M2C_UNK fn_80297C20(void *arg0, void *arg1) {
@@ -2567,8 +2583,6 @@ extern "C" void fn_80299DB0(VObj *arg0, s32 arg1) {
 extern "C" void *memcpy(void *, const void *, u32);
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
-#pragma global_optimizer off
 extern "C" void fn_80299DF0(void *arg0, void *arg1) {
     void *buf;
     s32 result;
