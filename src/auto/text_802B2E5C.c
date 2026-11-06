@@ -1199,7 +1199,7 @@ f32 fn_802B47E0(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
 void fn_802B4920(s32 arg0, char *fmt, ...) {
     extern void *lbl_80570218;
     extern s32 lbl_8056F5D8;
-    f32 fn_802B5340();
+    f32 fn_802B5340(void *, char *, s32, s32);
     M2C_UNK vsnprintf();
     va_list ap;
     s32 n;
@@ -1214,7 +1214,7 @@ void fn_802B4920(s32 arg0, char *fmt, ...) {
         buf = (char *) __alloca(lbl_8056F5D8);
     }
     n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
-    fn_802B5340(arg0, buf, (n > lbl_8056F5D8 - 1) ? lbl_8056F5D8 - 1 : n, 1);
+    fn_802B5340((void *)arg0, buf, (n > lbl_8056F5D8 - 1) ? lbl_8056F5D8 - 1 : n, 1);
 }
 
 void fn_802B4A30(s32 arg0, char *fmt, void *ap) {
