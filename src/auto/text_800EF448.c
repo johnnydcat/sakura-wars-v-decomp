@@ -3245,10 +3245,7 @@ u32 flags = M2C_FIELD(save, u32 *, 0x248);
 flags |= entry[2];
 if (lbl_8056FF6C == 0) M2C_FIELD(save, u32 *, 0x248) = flags;
 selection = M2C_FIELD(arg0, void **, 0x4CC);
-if (selection) {
-void (**vtable)(void *, s32, s32) = M2C_FIELD(selection, void (***)(void *, s32, s32), 4);
-vtable[5](selection, entry[1], 1);
-}
+if (selection) CallUnk4CCV03(selection, entry[1], 1);
 }
 obj = fn_80175CC0(M2C_FIELD(lbl_8056FFBC, void **, 0x60), M2C_FIELD(arg0, s32 *, 0x454), 0);
 if (obj) fn_801752C8((void *)obj, (s16)entry[0], 0);
@@ -5328,8 +5325,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
     M2C_UNK fn_8019A3D0(void *, s32);
     M2C_UNK fn_801BC388(s32);
     void *obj;
+    u8 *mat;
     void *dst;
-    void *mat;
     f32 temp_f1;
     s32 index;
 
@@ -5341,8 +5338,9 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
-        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
+        mat = M2C_FIELD(arg0, u8 **, 0x238);
+        mat += index * 0x10;
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
