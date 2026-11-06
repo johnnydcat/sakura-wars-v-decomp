@@ -50,7 +50,7 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  default:s->done=1;break;
  }
 }
-static inline s32 StreamNext87C8(Stream87C8 *s){if(s->done)return 0;StreamParse87C8(s,s->next);return 1;}
+static inline s32 StreamNext87C8(Stream87C8 *s){u8 *next;if(s->done)return 0;next=s->next;StreamParse87C8(s,next);return 1;}
 #pragma pop
 static inline void EmitQuadA08C(s32 width,s32 height,f32 x,f32 y) {
 extern f32 lbl_80575A30,lbl_80575A38;
