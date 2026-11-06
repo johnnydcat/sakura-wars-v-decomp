@@ -1,6 +1,19 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 extern u8 lbl_80415104[],lbl_804152AC[];
+extern const s16 lbl_803CBCC0[];
+extern s32 lbl_80570128;
+#pragma push
+#pragma dont_inline off
+static inline s16 CriAdpcmRun2D8C0(const u8 *src,s32 n,s16 v) {
+s32 i;
+for(i=0;i<n;i++) {
+s32 p=(s32)v*(s32)lbl_803CBCC0[0x80+(s8)src[i]];
+v=lbl_803CBCC0[(u32)p&0x3FF];
+}
+return v;
+}
+#pragma pop
 extern const s32 lbl_803D1EE0[];
 typedef struct CriTimeBlock76504 { s64 v[4]; } CriTimeBlock76504;
 typedef struct CriTimeRecord76504 { s32 v[11]; } CriTimeRecord76504;
@@ -29587,6 +29600,7 @@ M2C_FIELD(state,s32*,8)=0xC0;return 0;
 
 #pragma push
 #pragma dont_inline off
+#pragma opt_propagation off
 #pragma use_lmw_stmw on
 s32 fn_80276504(void *self, s32 *input, s32 stream, s32 flags, s32 *status) {
 void fn_8027E608(s32,s32,s32);s32 fn_8027E748(s32,s32);
@@ -29600,16 +29614,17 @@ extern void *lbl_8047726C[];
 CriTimeBlock76504 a,b,c;
 CriQueueEntry queue;
 s64 outTime;
-s32 result,bytes,initial,t0,t1,rate,n0,n1,n2,n3;
-u8 *state=M2C_FIELD(self,u8**,0x2068);
-void *decoder=M2C_FIELD(state,void**,0);
-u8 *packet=state+0x14;
-void *logger,*other;
-s32 feature,mode,height,changed,found,codec,enabled,test,delta;
+s32 result,bytes,initial,t0,t1,rate,n2,n1,n3,n0;
+u8 *packet;
+void *decoder;
+u8 *state;
+void *logger,*other,*display;
+s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel;
 s64 time;
 void (*callback)(s32,s32,s32);
 s32 cbarg;
 s32 *base,*last,*latest;
+state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
 M2C_FIELD(self,s32*,0x3908)=0;
 fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
 initial=fn_80243920((void*)stream,0,1);
@@ -29635,8 +29650,8 @@ if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4)))
 mode=M2C_FIELD(packet,s32*,0x18);
 if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
 else if(M2C_FIELD(self,s32*,0x40)==3){
-other=M2C_FIELD(state,void**,0xec);
-if(other){height=M2C_FIELD(other,s32*,0x7c);
+display=M2C_FIELD(state,void**,0xec);
+if(display){height=M2C_FIELD(display,s32*,0x7c);
 if(mode==2){if(M2C_FIELD(packet,s32*,0x14)<height&&height<512)M2C_FIELD(state,s32*,0xfc)=1;}
 else if(mode==3&&M2C_FIELD(packet,s32*,0x14)>=height)M2C_FIELD(state,s32*,0xfc)=1;
 }}
@@ -29648,9 +29663,9 @@ callback=M2C_FIELD(self,void(**)(s32,s32,s32),0xd64);cbarg=M2C_FIELD(self,s32*,0
 if(callback){found=fn_80257470(input[0],input[1],1);if(found)callback(cbarg,input[0],found+4-input[0]);}
 }
 found=fn_80257470(input[0],input[1],4);changed=M2C_FIELD(state,s32*,0x98);other=M2C_FIELD(self,void**,0x2068);
-time=-1;outTime=-1;
+time=-1;outTime=-1;channel=M2C_FIELD(self,s32*,0x2070);
 if(found){
-fn_8027DB18(self,M2C_FIELD(self,s32*,0x2070),found,&queue);
+fn_8027DB18(self,channel,found,&queue);
 codec=lbl_803D1EE0[M2C_FIELD(packet,s32*,0x10)];
 if(M2C_FIELD(self,s32*,0x88)&&M2C_FIELD(self,s32*,0xf4)!=-1)codec=M2C_FIELD(self,s32*,0xf4);
 time=fn_80276C7C((u8*)self+0xd98,(u8*)other+0xa0,packet,&queue,changed,&outTime,codec);
@@ -29668,8 +29683,8 @@ if(!last[0])test=0;
 else{
 a=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);fn_8027F824((s32*)&a,&t0,&rate);
 fn_8027F824(last+1,&t1,&rate);
-n0=rate*fn_8027E748((s32)self,0x35);
-if(t0<=t1)test=1;else test=t1+n0<=t0;
+limit=rate*fn_8027E748((s32)self,0x35);
+if(t0<=t1)test=1;else test=t1+limit<=t0;
 }
 if(test)goto enable;
 }
