@@ -60,7 +60,7 @@ typedef struct Color8_8032BD70 {
     u8 c[4];
 } Color8_8032BD70;
 
-static inline s32 clamp8032BD70(s16 v) {
+static inline s32 clamp8032BD70(s32 v) {
     if (v < 0) return 0;
     if (v > 0xFF) return 0xFF;
     return v;
@@ -287,6 +287,7 @@ extern "C" void fn_80336660(void *, s32, s32);
 extern "C" void fn_803367C0(void *, char *);
 #pragma cplusplus on
 extern "C" void fn_8032BD70(void *arg0) {
+    const f32 *tbl;
     Obj8032BD70 state;
     Obj8032BD70 measure;
     Obj8032BD70 line;
@@ -302,11 +303,15 @@ extern "C" void fn_8032BD70(void *arg0) {
     u32 fgWord, bgWord;
     Color8_8032BD70 fg8, bg8;
     u8 overflow;
-    f32 f0, f1, f2, f3, f4, f5, f6, f7, f28, f29, f30, f31;
-    s32 result, count, flag;
+    f32 f0, f1, f2, f3, f4, f5, f6, f7, f29, f28, f30, f31;
+    s32 result, count, flag, idx, dv;
     u16 *text;
+    u16 *mtext;
+    s32 mcount;
+    f32 mscale;
     void *p;
 
+    tbl = lbl_803D84A0;
     if ((M2C_FIELD(arg0, u32 *, 0xD4) != 0) &&
         (M2C_FIELD(arg0, u32 *, 0xE0) != 0) &&
         (M2C_FIELD(arg0, u32 *, 0x28) != 0)) {
@@ -335,13 +340,13 @@ extern "C" void fn_8032BD70(void *arg0) {
         fg8.c[1] = clamp8032BD70(fg16.v[1]);
         fg8.c[2] = clamp8032BD70(fg16.v[2]);
         fg8.c[3] = clamp8032BD70(fg16.v[3]);
+        fgWord = *(u32 *)&fg8;
         p = M2C_FIELD(arg0, void **, 0x28);
         bg16 = *(Color16_8032BD70 *)((u8 *)p + 0x2C);
         bg8.c[0] = clamp8032BD70(bg16.v[0]);
         bg8.c[1] = clamp8032BD70(bg16.v[1]);
         bg8.c[2] = clamp8032BD70(bg16.v[2]);
         bg8.c[3] = clamp8032BD70(bg16.v[3]);
-        fgWord = *(u32 *)&fg8;
         bgWord = *(u32 *)&bg8;
         fn_80330360((u8 *)&state, (const u8 *)&fgWord, (const u8 *)&bgWord);
 
@@ -350,9 +355,12 @@ extern "C" void fn_8032BD70(void *arg0) {
         }
         fn_8032FA10(&state);
 
-        f31 = lbl_803D84A0[0];
+        f31 = tbl[0];
         box[0] = f31; box[1] = f31; box[2] = f31; box[3] = f31;
         fn_80330A20(&state, f31, f31);
+        mtext = (u16 *)M2C_FIELD(arg0, u32 *, 0xD4);
+        mcount = M2C_FIELD(arg0, u16 *, 0xFA);
+        mscale = M2C_FIELD(arg0, f32 *, 0x4C);
         measure.head[0] = state.head[0]; measure.head[1] = state.head[1];
         measure.head[2] = state.head[2]; measure.head[3] = state.head[3];
         measure.head[4] = state.head[4]; measure.head[5] = state.head[5];
@@ -365,73 +373,79 @@ extern "C" void fn_8032BD70(void *arg0) {
         measure.unk44 = state.unk44; measure.unk48 = state.unk48;
         measure.unk4C = state.unk4C; measure.unk50 = state.unk50;
         measure.unk54 = state.unk54; measure.unk58 = state.unk58; measure.unk5C = state.unk5C;
-        fn_8032CB30(box, &measure, (u16 *)M2C_FIELD(arg0, u32 *, 0xD4), M2C_FIELD(arg0, u16 *, 0xFA), M2C_FIELD(arg0, f32 *, 0x4C));
+        fn_8032CB30(box, &measure, mtext, mcount, mscale);
         fn_80335180(&measure, -1);
 
         packed = fn_8032B1C0(arg0);
-        *(u64 *)origin = packed;
+        ((u32 *)origin)[0] = ((u32 *)&packed)[0];
+        ((u32 *)origin)[1] = ((u32 *)&packed)[1];
 
-        if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 1) {
-            if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 2) f6 = lbl_803D84A0[0];
-            else f6 = lbl_803D84A0[5];
-        } else f6 = lbl_803D84A0[4];
-        if (M2C_FIELD(arg0, u8 *, 0xFC) / 3 != 1) {
-            if (M2C_FIELD(arg0, u8 *, 0xFC) / 3 != 2) f7 = lbl_803D84A0[0];
-            else f7 = lbl_803D84A0[5];
-        } else f7 = lbl_803D84A0[4];
+        idx = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) % 3);
+        if (idx != 1) {
+            if (idx != 2) f6 = tbl[0];
+            else f6 = tbl[5];
+        } else f6 = tbl[4];
+        dv = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) / 3);
+        if (dv != 1) {
+            if (dv != 2) f7 = tbl[0];
+            else f7 = tbl[5];
+        } else f7 = tbl[4];
 
         f4 = box[3] - box[1];
         f5 = box[2] - box[0];
-        f3 = (M2C_FIELD(arg0, f32 *, 0x50) - f4) * f7;
+        f3 = M2C_FIELD(arg0, f32 *, 0x50) - f4;
+        f1 = M2C_FIELD(arg0, f32 *, 0x4C) - f5;
+        f3 = f3 * f7;
+        f1 = f1 * f6;
         f2 = origin[1] + f3;
-        f3 = (M2C_FIELD(arg0, f32 *, 0x4C) - f5) * f6;
-        f1 = origin[0] + f3;
+        f1 = origin[0] + f1;
         box[1] = f2;
         box[3] = f2 + f4;
         box[0] = f1;
         box[2] = f1 + f5;
 
-        if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 1) {
-            if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 2) f28 = lbl_803D84A0[0];
-            else f28 = lbl_803D84A0[5];
-        } else f28 = lbl_803D84A0[4];
+        idx = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) % 3);
+        if (idx != 1) {
+            if (idx != 2) f28 = tbl[0];
+            else f28 = tbl[5];
+        } else f28 = tbl[4];
 
         text = (u16 *)M2C_FIELD(arg0, u32 *, 0xD4);
-        f29 = box[2] - box[0];
+        f1 = box[2];
+        f0 = box[0];
+        f29 = f1 - f0;
         fn_80330A20(&state, box[0], box[1]);
         count = M2C_FIELD(arg0, u16 *, 0xFA);
-        if (count > 0) {
-            f31 = lbl_803D84A0[0];
-            do {
-                f30 = M2C_FIELD(arg0, f32 *, 0x4C);
-                chunk[0] = f31; chunk[1] = f31; chunk[2] = f31; chunk[3] = f31;
-                line.head[0] = state.head[0]; line.head[1] = state.head[1];
-                line.head[2] = state.head[2]; line.head[3] = state.head[3];
-                line.head[4] = state.head[4]; line.head[5] = state.head[5];
-                line.head[6] = state.head[6]; line.head[7] = state.head[7];
-                line.head[8] = state.head[8]; line.head[9] = state.head[9];
-                line.head[10] = state.head[10]; line.head[11] = state.head[11];
-                line.head[12] = state.head[12]; line.head[13] = state.head[13];
-                line.head[14] = state.head[14]; line.head[15] = state.head[15];
-                line.unk40 = state.unk40; line.unk42 = state.unk42; line.unk43 = state.unk43;
-                line.unk44 = state.unk44; line.unk48 = state.unk48;
-                line.unk4C = state.unk4C; line.unk50 = state.unk50;
-                line.unk54 = state.unk54; line.unk58 = state.unk58; line.unk5C = state.unk5C;
-                fn_80330A20(&line, f31, f31);
-                result = fn_8032C490(chunk, &line, text, count, &overflow, f30);
-                f30 = chunk[2] - chunk[0];
-                fn_80335180(&line, -1);
-                f0 = f29 - f30;
-                f1 = f28 * f0;
-                f1 = box[0] + f1;
-                fn_80330A30(&state, f1);
-                fn_80336660(&state, (s32)text, result);
-                if (overflow != 0) {
-                    fn_803367C0(&state, (char *)lbl_80424088);
-                }
-                count -= result;
-                text += result;
-            } while (count > 0);
+        f31 = tbl[0];
+        while (count > 0) {
+            f30 = M2C_FIELD(arg0, f32 *, 0x4C);
+            chunk[0] = f31; chunk[1] = f31; chunk[2] = f31; chunk[3] = f31;
+            line.head[0] = state.head[0]; line.head[1] = state.head[1];
+            line.head[2] = state.head[2]; line.head[3] = state.head[3];
+            line.head[4] = state.head[4]; line.head[5] = state.head[5];
+            line.head[6] = state.head[6]; line.head[7] = state.head[7];
+            line.head[8] = state.head[8]; line.head[9] = state.head[9];
+            line.head[10] = state.head[10]; line.head[11] = state.head[11];
+            line.head[12] = state.head[12]; line.head[13] = state.head[13];
+            line.head[14] = state.head[14]; line.head[15] = state.head[15];
+            line.unk40 = state.unk40; line.unk42 = state.unk42; line.unk43 = state.unk43;
+            line.unk44 = state.unk44; line.unk48 = state.unk48;
+            line.unk4C = state.unk4C; line.unk50 = state.unk50;
+            line.unk54 = state.unk54; line.unk58 = state.unk58; line.unk5C = state.unk5C;
+            fn_80330A20(&line, f31, f31);
+            result = fn_8032C490(chunk, &line, text, count, &overflow, f30);
+            f30 = chunk[2] - chunk[0];
+            fn_80335180(&line, -1);
+            f1 = f29 - f30;
+            f1 = f28 * f1;
+            f1 = box[0] + f1;
+            fn_80330A30(&state, f1);
+            fn_80336660(&state, (s32)text, result);
+            if (overflow != 0) {
+                fn_803367C0(&state, (char *)lbl_80424088);
+            }
+            count -= result;
+            text += result;
         }
         fn_80335180(&state, -1);
     }
