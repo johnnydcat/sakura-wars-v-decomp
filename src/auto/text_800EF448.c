@@ -32170,16 +32170,14 @@ void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 fn_8039DF9C(f32, f32);
     extern u8 lbl_803FE9E4[92];
     extern s32 lbl_8056FFBC;
-    extern M2C_UNK lbl_8056FF88;
     extern const f32 lbl_80572BAC;
     extern const f32 lbl_80572BB0;
     extern const f32 lbl_80572BB4;
     void *other;
     void *src;
-    Vec4f *pos;
+    u8 *data;
     Vec4f *v;
     Vec4f *d;
-    u8 *data;
     s32 id;
     f32 ang;
     f32 lo;
@@ -32201,12 +32199,11 @@ void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         d = (Vec4f *)((u8 *)arg0 + 0xAC);
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
     } else if (id == 0x2722) {
-        data = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, u8 **, 0x8C) : NULL;
-        data = M2C_FIELD(data, u8 **, 0x50);
-        pos = M2C_FIELD(data, s32 *, 0xE8) != 0 ? (Vec4f *)(data + 0x100) : (Vec4f *)(data + 0x50);
+        data = GetData8056FF88();
+        v = (Vec4f *)GetPos8056FF88(data);
         d = (Vec4f *)((u8 *)arg0 + 0x8C);
-        d->x = pos->x; d->y = pos->y; d->z = pos->z; d->w = pos->w;
-        v = M2C_FIELD(data, s32 *, 0xE8) != 0 ? (Vec4f *)(data + 0x110) : (Vec4f *)(data + 0x90);
+        d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
+        v = (Vec4f *)GetRot8056FF88(data);
         d = (Vec4f *)((u8 *)arg0 + 0xAC);
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
         v = (Vec4f *)((u8 *)arg0 + 0x8C);
