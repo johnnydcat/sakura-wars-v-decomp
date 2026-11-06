@@ -32067,7 +32067,7 @@ void fn_80133B64(s32 arg0) {
 }
 
 void fn_80133B6C(s32 arg0) {
-    M2C_UNK fn_80133174(s32);
+    void fn_80133174();
     fn_80133174(arg0 - 0x34);
 }
 
