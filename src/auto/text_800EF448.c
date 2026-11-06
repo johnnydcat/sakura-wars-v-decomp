@@ -24825,9 +24825,9 @@ void fn_8011AFD0(void *arg0, f32 arg1) {
     z = M2C_FIELD(arg0, f32 *, 0xC8) + fn_8039E128(lbl_805728E4 * r) - r;
     y = M2C_FIELD(arg0, f32 *, 0xC4) + fn_8039E128(lbl_805728E4 * r) - r;
     x = M2C_FIELD(arg0, f32 *, 0xC0) + fn_8039E128(lbl_805728E4 * r) - r;
-    M2C_FIELD(arg0, f32 *, 0xCC) = lbl_805728D0;
-    M2C_FIELD(arg0, f32 *, 0xC8) = z;
     M2C_FIELD(arg0, f32 *, 0xC4) = y;
+    M2C_FIELD(arg0, f32 *, 0xC8) = z;
+    M2C_FIELD(arg0, f32 *, 0xCC) = lbl_805728D0;
     M2C_FIELD(arg0, f32 *, 0xC0) = x;
 }
 
