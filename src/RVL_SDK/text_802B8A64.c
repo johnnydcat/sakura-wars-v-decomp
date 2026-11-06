@@ -1993,10 +1993,10 @@ void fn_802BE720(void) {
     fn_802BCF60(0xE0, buf30, 5);
     fn_802BCB80(2);
 
-    for (i = 0; i < 0x1A; i++) {
-        buf38[i + 1] = lbl_804A6758[i];
-    }
     buf38[0] = 0x40;
+    for (i = 1; i < 0x1B; i++) {
+        buf38[i] = lbl_804A6758[i - 1];
+    }
     fn_802BCF60(0xE0, buf38, 0x1B);
     fn_802BCB80(2);
 
@@ -2931,7 +2931,7 @@ else{p[0x8c1]=251;M2C_FIELD(p,s32*,0x8b8)=0;}
 p[0x8c3]=id;M2C_FIELD(p,s32*,0x8d8)=1;M2C_FIELD(p,s32*,0x8bc)=0;p[0x983]=100;p[0x986]=0;p[0x98d]=0;p[0x990]=p[0x8c1];
 address=0x1770;size=1;cmd.command=0x17;cmd.length=6;cmd.callback=fn_802C1CB0;
 memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&size,2);
-cmd.size=size;cmd.buffer=(s32)p+0x934;cmd.address=address;copy=cmd;
+cmd.size=size;cmd.buffer=(s32)(p+0x934);cmd.address=address;copy=cmd;
 {
 s32 level,inner; s8 count; s32 pos,end;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
@@ -2945,7 +2945,7 @@ OSRestoreInterrupts(level);
 }}
 fn_802BCB70();
 }else{u8 *p;
-chan=(s8)lbl_804A7CE0[id];((s8*)lbl_804A7CE0)[id]=-1;
+chan=((s8*)lbl_804A7CE0)[id];((s8*)lbl_804A7CE0)[id]=-1;
 if(chan!=-1){
 void (*callback)(s32,s32);
 p=lbl_804A6CD0[chan];M2C_FIELD(p,s32*,0x8bc)=-1;
