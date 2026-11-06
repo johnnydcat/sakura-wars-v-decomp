@@ -80,6 +80,20 @@ struct Reader802B75C0 {
 const char *pos;
 u16 (Reader802B75C0::*next)();
 };
+struct Reader4C60 { const char *p; u16 (Reader4C60::*next)(); };
+struct Font4C60 {
+virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+virtual void v8(); virtual void v9(); virtual void v10(); virtual s32 height();
+virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+virtual s32 width(u16);
+};
+struct Rect4C60 { f32 l,t,r,b; };
+struct Writer4C60;
+struct Context4C60 { Writer4C60 *writer; const char *str; f32 x; f32 y; u32 flags; };
+struct Tag4C60 { virtual void v0(); virtual void v1(); virtual s32 calc(Rect4C60 *,u16,Context4C60 *); };
+struct Writer4C60 { TextState2B base; f32 limit,charSpace,lineSpace; s32 tab; u32 flags; Tag4C60 *tag; };
+extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
 typedef struct {
