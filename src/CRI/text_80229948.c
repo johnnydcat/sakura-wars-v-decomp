@@ -35524,7 +35524,6 @@ result=limit < delta/divisor;
 if(result) { fn_80272BE8(arg0,0xFF000222); return 1; }
 return 0;
 }
-#pragma pop
 
 s32 fn_8027F0E0(void *arg0, s32 arg1) {
     extern s64 lbl_80489FE8[];
