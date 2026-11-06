@@ -37,6 +37,13 @@ typedef struct Obj80071708 {
     s32 unk364;
 } Obj80071708;
 
+typedef struct Variant738BC {
+    union { s32 i; f32 f; } value;
+    void *obj;
+    u32 unk8, unkC;
+    s32 type;
+} Variant738BC;
+
 typedef struct Iter80073 {
     void *vtable;
     u8 unk4[8];
@@ -987,6 +994,8 @@ void fn_80074008(void *arg0) {
 }
 
 #pragma dont_inline off
+#pragma fp_contract off
+#pragma opt_common_subs off
 #pragma use_lmw_stmw off
 void fn_80074134(void *arg0) {
     M2C_UNK fn_800B9C4C(void *);
@@ -1081,7 +1090,6 @@ void fn_80074134(void *arg0) {
         break;
     }
 }
-
 void fn_80074690(void *arg0) {
     M2C_UNK fn_800B9C4C(void *);
     void fn_8009429C(void *, s32 *);
