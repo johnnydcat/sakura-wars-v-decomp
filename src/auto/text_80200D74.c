@@ -53,8 +53,14 @@ static inline void RcStr_Release(void **pstr) {
 static inline void RcStr_Set(void **pstr, s8 *s) {
     s32 len;
     if (s != NULL && *s != 0) {
+        void *r;
         len = strlen(s);
-        *pstr = (s == NULL || len <= 0) ? NULL : fn_803ACD98(pstr, s, len, 0);
+        if (s == NULL || len <= 0) {
+            r = NULL;
+        } else {
+            r = fn_803ACD98(pstr, s, len, 0);
+        }
+        *pstr = r;
     } else {
         *pstr = NULL;
     }
