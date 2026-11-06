@@ -1418,6 +1418,7 @@ void fn_80203600(void *arg0, s32 arg1) {
         fn_80203324((s32) arg0);
     }
 }
+#pragma pop
 
 #pragma cplusplus on
 extern "C" { static inline void CallObjV34(void *p) { ((ObjBase10 *) p)->v34(); } }
