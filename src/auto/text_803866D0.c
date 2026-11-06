@@ -9399,28 +9399,24 @@ void fn_8039AA18(void) {
     fn_8039AA14();
 }
 
-s32 fn_8039AA1C(void *arg0) {
-    void *fn_8039C840(void);
-    f32 fn_8039C84C(void);
-    f32 fn_8039C854(void);
-    s32 fn_80314B80(u16, u16, s32, u8, s32);
-    extern u8 lbl_8056EAF0[720];
-    u8 *base;
-    void *rmode;
-    s32 size;
-
-    rmode = fn_8039C840();
-    base = lbl_8056EAF0;
-    M2C_FIELD(base, s32 *, 8) = 6;
-    M2C_FIELD(base, s32 *, 0xC) = fn_80314B80(fn_8039C84C(), fn_8039C854(), M2C_FIELD(base, s32 *, 8), 0, 0);
-    size = M2C_FIELD(base, s32 *, 0xC);
-    size += ((M2C_FIELD(rmode, u16 *, 4) + 0xF) & 0xFFF0) * M2C_FIELD(rmode, u16 *, 8) * 4;
-    size += M2C_FIELD(arg0, s32 *, 4);
-    size += M2C_FIELD(arg0, s32 *, 8);
-    size += M2C_FIELD(arg0, s32 *, 0xC);
-    size += M2C_FIELD(arg0, s32 *, 0x10);
-    size += M2C_FIELD(arg0, s32 *, 0x14);
-    return size + 0x7400;
+s32 fn_8039AA1C(const s32 *arg0) {
+void *fn_8039C840(void);
+f32 fn_8039C84C(void);
+f32 fn_8039C854(void);
+s32 fn_80314B80(u16,u16,s32,u8,s32);
+extern u8 lbl_8056EAF0[720];
+u8 *base; void *rmode; s32 size;
+rmode=fn_8039C840();base=lbl_8056EAF0;
+M2C_FIELD(base,s32 *,8)=6;
+M2C_FIELD(base,s32 *,0xC)=fn_80314B80(fn_8039C84C(),fn_8039C854(),M2C_FIELD(base,s32 *,8),0,0);
+size=M2C_FIELD(base,s32 *,0xC);
+size += ((M2C_FIELD(rmode,u16 *,4)+0xF)&0xFFF0)*M2C_FIELD(rmode,u16 *,8)*4;
+size += arg0[1];
+size += arg0[2];
+size += arg0[3];
+size += arg0[4];
+size += arg0[5];
+return size+0x7400;
 }
 
 void fn_8039AAF8(void) {
@@ -11596,19 +11592,19 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
-#pragma optimization_level 4
+#pragma opt_common_subs off
 f32 fn_8039ECE0(u8 *arg0, s32 arg1) {
 extern f32 lbl_80575B98;
-f32 fv; u16 raw; union {u32 i; f32 f;} out; s32 v;
-switch((s32)arg0[1]) {
-case 2: { raw=M2C_FIELD(arg0,u16**,12)[arg1]; v=(u16)__lhbrx(&raw,0); if(v&0x8000)v|=0xFFFF8000; break; }
+u16 raw; f32 fv; union {u32 i; f32 f;} out; s32 v;
+switch(arg0[1]) {
+case 2: raw=M2C_FIELD(arg0,u16**,12)[arg1]; v=(u16)__lhbrx(&raw,0); if(v&0x8000)v|=0xFFFF8000; break;
 case 1: fv=M2C_FIELD(arg0,f32**,12)[arg1];out.i=__lwbrx(&fv,0);return out.f;
 case 3: v=M2C_FIELD(arg0,u8**,12)[arg1];if(v&0x80)v|=0xFFFFFF80;break;
 default:v=0;break;
 }
 v <<= 15-(s8)arg0[2];return lbl_80575B98*(f32)v;
 }
-#pragma optimization_level reset
+#pragma opt_common_subs reset
 f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
  extern f32 lbl_80575BA8,lbl_80575BAC;
