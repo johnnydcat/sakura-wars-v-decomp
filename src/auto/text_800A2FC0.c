@@ -14817,6 +14817,13 @@ s32 fn_800C136C(void) {
     return lbl_8056FE90;
 }
 
+inline s32 fn_800C1374_get(void *arg1, u32 idx) {
+    if (idx < M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u32 *, 0x10)) {
+        return M2C_FIELD(arg1, s32 **, 0x18)[idx];
+    }
+    return 0;
+}
+
 void *fn_800C1374(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 fn_800C15BC();
     extern u8 lbl_803ECA28[];
