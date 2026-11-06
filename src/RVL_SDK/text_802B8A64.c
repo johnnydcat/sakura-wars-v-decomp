@@ -1,5 +1,21 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+#pragma dont_inline off
+static inline s32 OpenUsbConfigured_802D7F00(u32 vid,u32 pid) {
+extern u32 lbl_80570420,lbl_8057041C;
+extern s32 lbl_8056F6A4;
+extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
+s32 fn_802B90A0(s32,s32,s32,s32*);
+s32 handle;
+if(lbl_80570420==1){
+if(lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,(u16)vid,(u16)pid);
+else if(lbl_8057041C==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,(u16)vid,(u16)pid);
+}else handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,(u16)vid,(u16)pid);
+if(handle>=0)lbl_8056F6A4=handle;
+return handle;
+}
+#pragma dont_inline reset
+
 typedef struct WudWriteHeader { s32 address; u8 size; } WudWriteHeader;
 typedef struct WudPatchData { u8 header[8]; u8 data[1]; } WudPatchData;
 typedef struct WudPatchBlock { u8 pad[0xE8]; u8 data[256]; } WudPatchBlock;
@@ -2717,8 +2733,7 @@ ret = M2C_FIELD(p, s32 *, 0x8bc);
 connected = M2C_FIELD(p, s32 *, 0x8dc);
 OSRestoreInterrupts(level);
 if (ret == -1) goto done;
-if (connected == 0) { ret = -2; goto done; }
-if (fn_802CC9D0() == 0) { ret = -2; goto done; }
+if (connected == 0 || fn_802CC9D0() == 0) { ret = -2; goto done; }
 buf[0] = 0xaa; buf[1] = 0xaa; buf[2] = 0xaa; buf[3] = 0x55;
 buf[4] = arg1; buf[5] = arg1; buf[6] = arg1;
 level = OSDisableInterrupts();
@@ -5445,22 +5460,23 @@ void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
 u32 aligned=(size+3)&~3;
 u16 stride=aligned+12;
 u8 *base=lbl_804AC628+0x54;
+u8 *table=base+0x30000;
 u8 *last=0;u16 i;
-M2C_FIELD(base,u8**,0x28a1c+index*4)=buffer;
-M2C_FIELD(base,u8**,0x28a40+index*4)=buffer+stride*count;
-M2C_FIELD(base,u16*,0x28a64+index*2)=stride;
-M2C_FIELD(base,u16*,0x28994+index*16)=aligned;
-M2C_FIELD(base,u16*,0x28996+index*16)=count;
-M2C_FIELD(base,u16*,0x28998+index*16)=0;
-M2C_FIELD(base,u16*,0x2899a+index*16)=0;
-M2C_FIELD(base,u8**,0x2898c+index*16)=buffer;
+M2C_FIELD(table,u8**,-0x75e4+index*4)=buffer;
+M2C_FIELD(table,u8**,-0x75c0+index*4)=buffer+stride*count;
+M2C_FIELD(table,u16*,-0x759c+index*2)=stride;
+M2C_FIELD(table,u16*,-0x766c+index*16)=aligned;
+M2C_FIELD(table,u16*,-0x766a+index*16)=count;
+M2C_FIELD(table,u16*,-0x7668+index*16)=0;
+M2C_FIELD(table,u16*,-0x7666+index*16)=0;
+M2C_FIELD(table,u8**,-0x7674+index*16)=buffer;
 for(i=0;i<count;i++){
 buffer[5]=0xf0;buffer[4]=index;buffer[6]=0;
 M2C_FIELD(buffer,u32*,aligned+8)=0xddbaddba;
 last=buffer;buffer+=stride;*(u8**)last=buffer;
 }
 *(u8**)last=0;
-M2C_FIELD(base,u8**,0x28990+index*16)=last;
+M2C_FIELD(table,u8**,-0x7670+index*16)=last;
 }
 
 void fn_802D5A00(void *arg0) {
