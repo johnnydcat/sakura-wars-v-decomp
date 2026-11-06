@@ -5336,7 +5336,7 @@ u8 fn_802E6338(s32 arg0, const u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
     if (found) {
         if ((u16)i >= 0x18) {
             i = selected;
-            p = (u8 *)((u32)lbl_804D8ED8 + selected * 0x3C) + 0x1990;
+            p = (u8 *)((u32)lbl_804D8ED8 + selected * 0x3C + 0x1990);
         }
         M2C_FIELD(p, u16 *, 0xC) = arg4;
         p[0xF] = arg2;
@@ -12311,7 +12311,7 @@ void fn_802FEE18(s32 arg0,u16 count,u16 *values) {
 
 s32 fn_802FEF94(u32 arg0,u32 arg1) {
 extern u8 lbl_804DCBA0[],lbl_8041F9D0[];
-u8 *base=lbl_804DCBA0;u8 *record=base+0x1224;SdpStoredAttribute *attr;u16 i,j,n;u8 *value;u32 length;
+u8 *base=lbl_804DCBA0;u8 *record=base+0x1224;SdpStoredAttribute *attr;u16 i,j,n;u32 length;u8 *value;
 for(i=0;i<M2C_FIELD(base,u16*,0x1222);i++,record+=0x298){
 if(M2C_FIELD(record,u32*,0)==arg0){
 attr=(SdpStoredAttribute*)(record+12);
