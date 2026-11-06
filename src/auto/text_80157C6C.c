@@ -3573,7 +3573,7 @@ extern "C" void fn_8015EE6C(void *arg0) {
 #pragma cplusplus off
 
 #pragma cplusplus on
-#pragma loop_align 4
+#pragma function_align 4
 extern "C" M2C_UNK fn_8015E5FC(void *arg0) {
     extern u32 lbl_8056F508;
     extern u32 lbl_8056F50C;
@@ -3612,6 +3612,6 @@ extern "C" M2C_UNK fn_8015E5FC(void *arg0) {
     }
     ((Model *) arg0)->slot21();
 }
-#pragma loop_align reset
+#pragma function_align reset
 #pragma cplusplus reset
 
