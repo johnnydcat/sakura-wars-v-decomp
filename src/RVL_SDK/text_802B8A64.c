@@ -2644,14 +2644,14 @@ void fn_802D7270(s32 arg0, s8 arg1) {
 }
 
 void fn_802D77E0(s8 arg0, s8 arg1, s16 arg2) {
-    extern M2C_UNK lbl_804D5108;
-    M2C_FIELD(&lbl_804D5108, s8 *, 0x1E) = 0;
-    M2C_FIELD(&lbl_804D5108, s8 *, 0x1A) = 0;
-    M2C_FIELD(&lbl_804D5108, s8 *, 0x1B) = 0;
-    M2C_FIELD(&lbl_804D5108, s8 *, 0x1C) = 0;
-    M2C_FIELD(&lbl_804D5108, s8 *, 0x1F) = arg0;
-    M2C_FIELD(&lbl_804D5108, s8 *, 0x20) = arg1;
-    M2C_FIELD(&lbl_804D5108, s16 *, 0x12) = arg2;
+    extern u8 lbl_804D5108[];
+    M2C_FIELD(lbl_804D5108, s8 *, 0x1E) = 0;
+    M2C_FIELD(lbl_804D5108, s8 *, 0x1A) = 0;
+    M2C_FIELD(lbl_804D5108, s8 *, 0x1B) = 0;
+    M2C_FIELD(lbl_804D5108, s8 *, 0x1C) = 0;
+    M2C_FIELD(lbl_804D5108, s8 *, 0x1F) = arg0;
+    M2C_FIELD(lbl_804D5108, s8 *, 0x20) = arg1;
+    M2C_FIELD(lbl_804D5108, s16 *, 0x12) = arg2;
 }
 
 s32 fn_802D7930(void) {
