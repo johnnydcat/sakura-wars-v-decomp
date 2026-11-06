@@ -1495,9 +1495,8 @@ void fn_801855E0(void *arg0) {
     s32 item;
     u32 flags;
     u32 kind;
-    s32 flag;
+    u32 index;
     s32 sum;
-    f32 temp_f1;
     f32 scale;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
@@ -1516,8 +1515,8 @@ void fn_801855E0(void *arg0) {
             if (M2C_FIELD(arg0, u32 *, 0x4C) & 4) fn_8018727C(arg0);
             if (M2C_FIELD(arg0, u32 *, 0x4C) & 8) fn_8018747C(arg0);
             if (M2C_FIELD(lbl_8056FFBC, void **, 0x50) != NULL) {
-                elem = (u8 *) M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), u8 **, 0x40)
-                    + ((M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) * 0x28);
+                index = (M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) * 0x28;
+                elem = (u8 *) M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x50), u8 **, 0x40) + index;
             } else {
                 elem = NULL;
             }
@@ -1531,9 +1530,7 @@ void fn_801855E0(void *arg0) {
                 ? lbl_805732FC : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50));
             sum = M2C_FIELD(arg0, s32 *, 0x94) + fn_80381544(lbl_80573300 * (M2C_FIELD(elem, f32 *, 8) * scale));
             M2C_FIELD(arg0, s32 *, 0x94) = sum;
-            flag = 0;
-            if (M2C_FIELD(arg0, s32 *, 0x8C) != 0 || M2C_FIELD(arg0, s32 *, 0x90) != 0 || sum != 0) flag = 1;
-            M2C_FIELD(arg0, s32 *, 0x88) = flag;
+            M2C_FIELD(arg0, s32 *, 0x88) = (M2C_FIELD(arg0, s32 *, 0x8C) != 0 || M2C_FIELD(arg0, s32 *, 0x90) != 0 || sum != 0);
         }
         scale = lbl_805732FC;
         if (scale != M2C_FIELD(arg0, f32 *, 0x74)) {
@@ -1545,9 +1542,8 @@ void fn_801855E0(void *arg0) {
                 M2C_FIELD(arg0, f32 *, 0x70) = lbl_805732F8;
                 M2C_FIELD(arg0, f32 *, 0x74) = lbl_805732FC;
             }
-            temp_f1 = M2C_FIELD(arg0, f32 *, 0x78);
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 8) =
-                M2C_FIELD(arg0, f32 *, 0x70) * (M2C_FIELD(arg0, f32 *, 0x7C) - temp_f1) + temp_f1;
+                M2C_FIELD(arg0, f32 *, 0x70) * (M2C_FIELD(arg0, f32 *, 0x7C) - M2C_FIELD(arg0, f32 *, 0x78)) + M2C_FIELD(arg0, f32 *, 0x78);
         }
     }
 }
@@ -4726,6 +4722,7 @@ void fn_8019252C(void *arg0) {
 
 #pragma push
 #pragma cplusplus reset
+#pragma global_optimizer off
 void fn_80192608(void *arg0) {
  s32 fn_801A2CF0(void *,s32,s32,f32);
  s32 fn_8019F208(void *,s32,s32);
@@ -16514,11 +16511,11 @@ void fn_801B6D88(void *arg0,u32 arg1,s32 arg2,s32 arg3) {
 
 #pragma global_optimizer off
 s32 fn_801B6EE0(void *arg0) {
- s16 a; s16 b; s32 state; s32 x; s32 id; s32 mode; s32 kind; s32 bits; s32 flag; s32 valid; void *q; void *manager; void *p; s32 other; void *context;
+ s16 a; s16 b; s32 state; s32 x; s32 id; s32 mode; s32 kind; s32 bits; s32 flag; s32 valid; void *q; void *manager; s32 other; u8 *p; u8 *context;
  manager=lbl_8056FFBC;
  p=M2C_FIELD(manager,void**,0x68);
  if(!p)return 1;
- context=(void*)lbl_8056FF68;
+ context=(u8*)lbl_8056FF68;
  state=M2C_FIELD(p,s32*,0x3F8); other=M2C_FIELD(p,s32*,0x3FC);
  if ((M2C_FIELD(context,s32*,0x3C)!=3 || M2C_FIELD(manager,s32*,0x10)!=2)
  && ((kind=M2C_FIELD(context,s32*,0),kind!=1)||M2C_FIELD(context,s32*,0xC)!=1)
@@ -18698,10 +18695,12 @@ extern "C" void fn_801C06D0(ActorVt *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801CC50C(void *,s32,s32 *);
-extern "C" M2C_UNK fn_801C0774(ActorVt *arg0) {
+extern "C" M2C_UNK fn_801C0774(ActorVt *actor) {
     void *list[99];
     s32 filter[8];
-    s16 dy, next, dx, limit, value, low;
+    s16 next, dy;
+    ActorVt *arg0=actor;
+    s16 dx, limit, value, low;
     s32 flag;
     f32 f, scale;
     u32 kind, count;
@@ -19122,6 +19121,7 @@ M2C_UNK fn_801C19FC(s32 arg0) {
     return v;
 }
 
+#pragma global_optimizer reset
 #pragma cplusplus reset
 s32 fn_801C1A10(void *arg0) {
     extern s32 lbl_8056FF68;
@@ -20031,6 +20031,7 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
 }
 
 #pragma dont_inline off
+#pragma scheduling on
 #pragma global_optimizer off
 void *fn_801C39F0(void *arg0, s32 arg1, u32 arg2, s32 arg3, Vec4Copy *arg4, Vec4Copy *arg5, s32 arg6) {
 
@@ -20099,6 +20100,7 @@ if(fn_801BFF68(resource,1)) ((ActorVt*)resource)->v48();
 return resource;
 }
 #pragma global_optimizer reset
+#pragma scheduling reset
 #pragma dont_inline reset
 
 f32 fn_801C3C78(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5, s32 arg6, s32 arg7) {
