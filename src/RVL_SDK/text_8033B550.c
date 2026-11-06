@@ -4027,7 +4027,8 @@ void fn_803421E0(void *arg0, void *arg1) {
 }
 
 u32 fn_803422B0(void *arg0, s32 arg1) {
-    return HeapFreeSizeAligned(__abs(arg1), arg0);
+    u32 align = __abs(arg1);
+    return HeapFreeSizeAligned(align, arg0);
 }
 
 #pragma pop
@@ -6329,8 +6330,8 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
     for (i = 0; i <= strlen(path); i++) {
         if (path[i] == '/') {
             fn_8021C474(dir, path, i);
-            *(dir + i) = 0;
-            q = path + i;
+            q = (const char *)(i + (u32)path);
+            dir[i] = 0;
             if (q[1] == 0) {
                 *rest = 0;
             } else {
@@ -12982,7 +12983,7 @@ s32 fn_80357C40(void *,u8 *); M2C_UNK memcpy(void *,void *,s32);
 extern u8 ConfBuf_804EF2E0[]; extern u32 ItemIDOffsetTblOffset_80570818; extern u32 lbl_80570814;
 u8 buf[0x20]; u8 *base; u32 level; s32 found; s32 result; u16 offset;
 found=0; level=OSDisableInterrupts(); base=ConfBuf_804EF2E0;
-if(arg1<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=*(u16 *)((-arg1<<1)+(base+ItemIDOffsetTblOffset_80570818)))!=0)
+if(arg1<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=*(u16 *)((-(u32)arg1<<1)+(base+ItemIDOffsetTblOffset_80570818)))!=0)
 result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
 else result=0;
 if(result!=0 && M2C_FIELD(buf,u8*,8)==0xA0) {memcpy(arg0,M2C_FIELD(buf,void**,0x18),M2C_FIELD(buf,s32*,0x10));found=1;}
