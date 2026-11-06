@@ -2715,8 +2715,8 @@ void fn_802E9ADC(u8 *arg0) {
  void fn_802E58C0(u8,void *,s32,void *);
  u8 info[14];
  u8 address[6];
- u16 handle;
  u8 status;
+ u16 handle;
  status=arg0[0];
  handle=arg0[1]+(arg0[2]<<8);
  address[5]=arg0[3];address[4]=arg0[4];address[3]=arg0[5];address[2]=arg0[6];address[1]=arg0[7];address[0]=arg0[8];
@@ -4312,6 +4312,7 @@ void fn_802F8004(u32 arg0) {
  }
 }
 
+#pragma global_optimizer off
 void fn_802F87D4(void *arg0) {
 void *fn_802D6360(void *);
 M2C_UNK fn_802D5CB0(s32);
@@ -4328,11 +4329,12 @@ M2C_FIELD(arg0,u8*,2)=0;
 if(M2C_FIELD(arg0,u8*,0x68)==0) {
 if(lbl_804DC788[0x414]>=5U) fn_802D8780((void*)0x90004,lbl_8041F040);
 p=M2C_FIELD(arg0,void**,0x6C);
-if(p) { M2C_FIELD(p,u8*,0x24+M2C_FIELD(arg0,u8*,0xD))=0; fn_802FD2C4(M2C_FIELD(arg0,void**,0x6C)); }
+if(p) { ((u8*)p + M2C_FIELD(arg0,u8*,0xD))[0x24]=0; fn_802FD2C4(M2C_FIELD(arg0,void**,0x6C)); }
 fn_802FD26C(arg0);
 memset(arg0,0,0xA4);
 }
 }
+#pragma global_optimizer reset
 
 #pragma dont_inline on
 #pragma global_optimizer off
