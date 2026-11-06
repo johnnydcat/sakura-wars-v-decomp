@@ -21,6 +21,7 @@ struct OwnerObj {
     u8 pad1[0x1D4 - 0x1B0];
     DelObj *list1D4[6];
 };
+static inline void DeleteSlot55A90(DelObj **slot) { if (*slot) { delete *slot; *slot = 0; } }
 extern "C" void fn_8000D82C(void *);
 extern "C" void fn_801559E4(void *arg0);
 extern "C" void fn_80155DF0(void *arg0);
