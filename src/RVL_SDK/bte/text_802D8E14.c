@@ -1,12 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline u16 BteDisconnectDelay36F8(void *p) {
-s32 fn_802E822C(s32,s8);
-u8 status=(u8)fn_802E822C(M2C_FIELD(p,u16*,0x28),0x13);
-if(status==1){M2C_FIELD(p,s32*,4)=5;return 30;}
-if(status==0){M2C_FIELD(p,s32*,4)=5;return 0xffff;}
-return 1;
-}
 
 typedef struct BteTransmitQueueView { u8 pad0[13]; u8 channel; u8 padE[26]; s32 queued; u8 pad2C[64]; s32 connection; } BteTransmitQueueView;
 static inline void BteBuildCommandC364(u8 *p, u16 value) {
@@ -12433,9 +12426,8 @@ if(lbl_804DC788[0x414]>=5U) fn_802D87A0((void*)0x90004,msg+0x58,0x695);
 }
 } else if(lbl_804DC788[0x414]>=5U) fn_802D87A0((void*)0x90004,msg+0x90,M2C_FIELD(arg0,u16*,0x12));
 divisor=M2C_FIELD(arg0,u16*,0x12);
-a=8000/(s32)divisor; b=5000/(s32)divisor;
+a=8000/(s32)divisor; b=5000/(s32)divisor; c=12000/(s32)divisor;
 M2C_FIELD(arg0,u16*,0x9c)=a;
-c=12000/(s32)divisor;
 M2C_FIELD(arg0,u16*,0x9e)=b; M2C_FIELD(arg0,u16*,0xa0)=c;
 if(lbl_804DC788[0x414]>=5U) fn_802D87E0((void*)0x90004,msg+0xb8,(u16)a,(u16)b,(u16)c);
 }
@@ -13586,7 +13578,6 @@ void fn_802FAF50(void *arg0,u32 arg1,u8 *arg2) {
     u8 flags=arg2[9];
     u8 *p=fn_802F88B0((s32)arg0,arg2[0]);
     u8 data[5];
-    u32 send;
     if(p) {
         data[0]=0;
         if(flags&4) data[0]|=1;
@@ -13597,8 +13588,7 @@ void fn_802FAF50(void *arg0,u32 arg1,u8 *arg2) {
         data[1]=arg2[10]?arg2[11]:0;
         data[2]=0;
         data[3]=1;
-        send=arg1!=0U;
-        if(send) {
+        if(arg1 != 0U) {
             fn_802FBED0((s32)arg0,arg2[0],0,(s32)data);
             if((*(u8 **)(p+0x6C))[0x72]!=2) {
                 u8 value=data[4];
@@ -15040,8 +15030,6 @@ void fn_802FED40(s32 arg0,s32 arg1,u32 arg2,u16 *arg3) {
  }
  fn_802FE9A8(arg0,arg1,6,p-buffer,buffer);
 }
-#pragma push
-#pragma dont_inline off
 #pragma opt_common_subs off
 u8 fn_802FEE18(s32 arg0,u16 count,u16 *values) {
  u8 buffer[160];
@@ -15054,7 +15042,7 @@ u8 fn_802FEE18(s32 arg0,u16 count,u16 *values) {
  }
  return fn_802FE9A8(arg0,1,6,p-buffer,buffer);
 }
-#pragma pop
+#pragma opt_common_subs reset
 s32 fn_802FEF94(u32 arg0,u32 arg1) {
 extern u8 lbl_804DCBA0[],lbl_8041F9D0[];
 u8 *base=lbl_804DCBA0;u8 *record=base+0x1224;SdpStoredAttribute *attr;u16 i,j,n;u32 length;u8 *value;
