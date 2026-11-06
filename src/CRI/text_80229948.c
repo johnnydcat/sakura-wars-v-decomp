@@ -1,5 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 CriAverage60324(u32 a,u32 b) { u32 x=a^b; u32 low=x&0x01010101; u32 common=a&b; u32 high=(x&0xFEFEFEFE)>>1; return high+(low+common); }
+#pragma pop
 extern u8 lbl_804151D8[];
 #pragma push
 #pragma dont_inline off
