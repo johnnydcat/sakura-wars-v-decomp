@@ -2007,13 +2007,7 @@ if(p[0] && M2C_FIELD(p,u16 *,2)==arg0) return p;
 return 0;
 }
 
-void fn_802F6CB0(void *arg0, void *arg1) {
-if(M2C_FIELD(arg1,u8 *,6)) {
-M2C_FIELD(arg0,u64 *,0x58)=M2C_FIELD(arg1,u64 *,8);
-M2C_FIELD(arg0,u64 *,0x60)=M2C_FIELD(arg1,u64 *,16);
-M2C_FIELD(arg0,u64 *,0x68)=M2C_FIELD(arg1,u64 *,24);
-}
-}
+void fn_802F6CB0(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x58)=M2C_FIELD(arg1,BteFlowSpec *,8); }
 
 void fn_802F6E00(void *arg0, void *arg1) {
  if (M2C_FIELD(arg1,u8*,6)) {
@@ -2390,7 +2384,7 @@ fn_802FA1A8(fn_802F88B0(),14,c);
 
 void fn_802FB874(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
-s8 fn_802FCEBC(s32,void*,s32);
+u8 fn_802FCEBC(u16,u8*,u8);
 M2C_UNK fn_802FD638(void*,s32);
 s32 flag=1;
 
@@ -2412,7 +2406,7 @@ fn_802FD638(arg0,(s32)buffer);
 #pragma global_optimizer off
 void fn_802FB924(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
-s8 fn_802FCEBC(s32,void*,s32);
+u8 fn_802FCEBC(u16,u8*,u8);
 M2C_UNK fn_802FD638(void*,s32);
 u8 *p,*buffer;
 u8 flag=1;
@@ -2432,10 +2426,8 @@ fn_802FD638(arg0,(s32)buffer);
 }
 }
 
-s8 fn_802FCEBC(s32 arg0, void *arg1, s32 arg2) {
+u8 fn_802FCEBC(u16 len, u8 *data, u8 unused) {
     extern const u8 lbl_803D7EE0[256];
-    u16 len = arg0;
-    u8 *data = arg1;
     u8 fcs = 0xFF;
 
     while (len--) {
