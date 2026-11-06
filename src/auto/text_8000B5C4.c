@@ -9308,7 +9308,7 @@ u32 fn_8001E1B4(s32 arg0) {
 
 #pragma use_lmw_stmw on
 s32 fn_8001DF18(s32);
-void fn_8001EADC(void *, s32, s32);
+s32 fn_8001EADC(void *, s32, s32);
 void *fn_8001E1F0(void *arg0, s32 arg1) {
  s32 n, i, value;
  fn_8001BAB4(arg0);
@@ -9338,7 +9338,7 @@ M2C_FIELD(arg0, s32 *, 52) = 0;
 void *fn_8001E2D0(void *arg0, s32 arg1) {
 void fn_8001BB1C();
 s32 fn_8001FDAC(void *,u32,s32);
-void fn_8001EADC(void *,s32,s32);
+s32 fn_8001EADC(void *,s32,s32);
 extern s32 lbl_8056FDA0;
 u32 i;
 if(arg0) {
@@ -18739,7 +18739,8 @@ extern const f32 lbl_80571360;
 u32 start,n;
 s32 changed;
 void *p;
-f32 remain;
+f32 remain,a,b,c;
+u32 mode,kind;
 if(!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
 start=M2C_FIELD(arg0,u32 *,0x60); changed=0;
 while(M2C_FIELD(arg0,f32 *,0x6C)>=M2C_FIELD(arg0,f32 *,0x68)) {
@@ -18761,7 +18762,12 @@ M2C_FIELD(arg0,f32 *,0x68)=remain;
 if(lbl_80571360==ReadSwapF32(&M2C_FIELD(p,f32 *,0x10))) {
 M2C_FIELD(arg0,Vec4_80048EF0 *,0x30)=M2C_FIELD(arg0,Vec4_80048EF0 *,0x50); return;
 }
-fn_800232F0(arg0,(__rlwimi((M2C_FIELD(p,u32 *,0xC)>>8)&0xFF00,M2C_FIELD(p,u32 *,0xC),8,24,31)|__rlwimi((M2C_FIELD(p,u32 *,0xC)<<8)&0xFF0000,M2C_FIELD(p,u32 *,0xC),24,0,7)),(__rlwimi((M2C_FIELD(p,u32 *,0x18)>>8)&0xFF00,M2C_FIELD(p,u32 *,0x18),8,24,31)|__rlwimi((M2C_FIELD(p,u32 *,0x18)<<8)&0xFF0000,M2C_FIELD(p,u32 *,0x18),24,0,7)),ReadSwapF32(&M2C_FIELD(p,f32 *,0x10))-remain,ReadSwapF32(&M2C_FIELD(p,f32 *,0x10)),ReadSwapF32(&M2C_FIELD(p,f32 *,0x14)));
+c=ReadSwapF32(&M2C_FIELD(p,f32 *,0x14));
+mode=M2C_FIELD(p,u32 *,0x18);
+b=ReadSwapF32(&M2C_FIELD(p,f32 *,0x10));
+a=ReadSwapF32(&M2C_FIELD(p,f32 *,0x10))-remain;
+kind=M2C_FIELD(p,u32 *,0xC);
+fn_800232F0(arg0,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),a,b,c);
 fn_803A0F2C((u8*)arg0+0x30,(u8*)arg0+0x40,(u8*)arg0+0x50);
 }
 }
