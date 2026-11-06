@@ -8310,6 +8310,7 @@ s32 fn_802ED320(s32 arg0) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     struct { u16 event; u16 len; u16 offset; u16 layer; u8 data[4]; } *p;
+    u8 *pp;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
@@ -8317,10 +8318,11 @@ s32 fn_802ED320(s32 arg0) {
     }
     p->len = 4;
     p->offset = 0;
-    p->data[0] = 0x22;
-    p->data[1] = 0xC;
-    p->data[2] = 1;
-    p->data[3] = arg0;
+    pp = (u8 *)(p) + 8 + p->offset;
+    *pp++ = 0x22;
+    *pp++ = 0xC;
+    *pp++ = 1;
+    *pp++ = arg0;
     fn_802E96E8(p);
     return 1;
 }
@@ -8392,8 +8394,8 @@ s32 fn_802ED4D8(s32 arg0,u16 arg1) {
 
 #pragma push
 #pragma scheduling 750
-#pragma optimization_level 2
-#pragma global_optimizer off
+#pragma optimization_level 3
+#pragma global_optimizer on
 void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
 void fn_802E96E8(void *);
 u16 len=((u8)arg1*4-arg1)+4;
