@@ -1226,12 +1226,11 @@ void fn_802DFF84(void *arg0) {
 s32 fn_802E0180(s32 arg0) {
     if (arg0 == 0) {
         M2C_FIELD(lbl_804D8ED8, s32 *, 0x4C8) = 0;
-        return 0;
-    }
-    if (M2C_FIELD(lbl_804D8ED8, s32 *, 0x4C8) != 0) {
+    } else if (M2C_FIELD(lbl_804D8ED8, s32 *, 0x4C8) != 0) {
         return 2;
+    } else {
+        M2C_FIELD(lbl_804D8ED8, s32 *, 0x4C8) = arg0;
     }
-    M2C_FIELD(lbl_804D8ED8, s32 *, 0x4C8) = arg0;
     return 0;
 }
 
