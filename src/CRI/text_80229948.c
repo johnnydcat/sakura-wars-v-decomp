@@ -19,7 +19,7 @@ static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
 #pragma dont_inline off
 static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
-u32 i;s32 len;u8 *entry;
+s32 len;u32 i;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
 for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return ((CriBackendTableE338*)base)->entries[i].backend;i++;entry+=16;if(i>=32)return 0;}
 }
@@ -20346,6 +20346,7 @@ void fn_8025B6D8(void) {
 extern s16 lbl_80472D40[128],lbl_80472E40[32];
 s32 v,i;
 u16 j,k;
+s32 last;
 s16 *q;
 s16 *p=lbl_80472D40;
 *p++=0x240;
@@ -20400,10 +20401,11 @@ q=lbl_80472E40;
 *q++=0x33;*q++=0x8835;*q++=-22476; *q++=-22476;
 *q++=0x23;*q++=0x8825;*q++=-22492; *q++=-22492;
 for(k=0x10;k>0;k-=16) {
+last=k|0xA802;
 *q++=k|1; *q++=k|1;
 *q++=k|0xA004; *q++=k|0xA004;
 *q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803;
-*q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802;
+*q++=last; *q++=last; *q++=last; *q++=last; *q++=last; *q++=last; *q++=last; *q++=last;
 }
 }
 #pragma use_lmw_stmw reset
