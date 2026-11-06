@@ -1171,7 +1171,7 @@ s32 fn_802E822C(s32 arg0,s8 arg1) {
 }
 
 void fn_802EA38C(void) {
-    M2C_UNK fn_802E2A78();
+    void fn_802E2A78(void);
     M2C_UNK fn_802E4644();
     M2C_UNK fn_802F4318();
     void fn_80300448(void);
