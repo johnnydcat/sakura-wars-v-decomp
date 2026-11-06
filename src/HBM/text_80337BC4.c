@@ -1253,8 +1253,7 @@ void fn_80339AC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80339CF0(void *arg0,u8 *arg1) {
 void fn_8033AB50(void*); void fn_80339AC0(void*,s32,s32,s32);
 extern s32 lbl_80426328[];
-u8 status=arg1[0]; u8 key=arg1[1];
-u8 type=status>>4; u8 channel=status&15;
+s32 type=arg1[0]>>4; s32 channel=arg1[0]&15; u8 key=arg1[1];
 u8 value; void *p;
 switch((u8)type) {
 case 8:
@@ -1385,25 +1384,24 @@ void fn_8033A300(SeqTrack *arg0) {
     fn_803388A0(arg0->unk4, arg0->unk8->unkEC[arg0->unkC]);
 }
 
-#pragma cplusplus on
-#pragma push
 #pragma dont_inline on
+#pragma opt_propagation off
 f32 fn_8033A3A0(void *arg0) {
 extern const f32 lbl_803D8558[];
 extern f32 lbl_804266B8[252];
 f32 *base=lbl_804266B8;
-s32 value;
-s32 whole;
 s32 fraction;
+s32 whole;
+s32 value;
 value=M2C_FIELD(arg0,s32 *,0x28)/65536;
 if(value>0) {
-f32 *fine=base;
-f32 *octave=base+100;
 f32 *semitone=base+112;
+f32 *octave=base+100;
+f32 *fine=base;
 s32 oct=value/1200;
 s32 semi=(value%1200)/100;
 f32 scale=octave[oct]*semitone[semi];
-return fine[value%100]*scale;
+return scale*fine[value%100];
 }
 if(value<0) {
 f32 *negative=base+124;
@@ -1415,8 +1413,8 @@ return negative[-whole]*fine[fraction];
 }
 return lbl_803D8558[0];
 }
-#pragma pop
-#pragma cplusplus reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
 
 #pragma push
 #pragma sdata2_threshold 0
@@ -1640,16 +1638,19 @@ void fn_8033AAA0(u8 *arg0) {
     void fn_803394E0(s32);
     void fn_803387F0(void *);
     extern s32 lbl_804E7AEC[8];
-    s32 temp_r29;
-    u8 *temp_r30;
     u8 *entry;
+    u8 *temp_r30;
+    s32 temp_r29;
+    u8 *orig;
     u8 *p;
 
-    temp_r30 = M2C_FIELD(arg0, u8 **, 0x14);
-    temp_r29 = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
+    entry = arg0;
+    temp_r30 = M2C_FIELD(entry, u8 **, 0x14);
+    temp_r29 = fn_803394C0(M2C_FIELD(entry, s32 *, 0x18));
     fn_803394E0(temp_r29);
+    orig = entry;
     entry = (u8 *)lbl_804E7AEC[0] + temp_r29 * 0x4C;
-    fn_803387F0(arg0);
+    fn_803387F0(orig);
     p = temp_r30 + (entry[0xC] << 9);
     p += entry[0xD] << 2;
     if (M2C_FIELD(p, u8 **, 0x408) == entry) {
@@ -1784,9 +1785,7 @@ fn_80339980(arg0,message);break;
 }
 if(track->cursor>=track->end) {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;}
 }
-#pragma global_optimizer reset
-#pragma pop
-#pragma opt_strength_reduction reset
+#pragma fp_contract on
 void fn_8033AF20(ModNode *arg0, u8 *arg1, u32 arg2) {
 u32 fn_802158B4(f32);
 u8 *track=(u8*)arg0+0x241C;
@@ -1794,6 +1793,7 @@ u8 *cursor=arg1;
 s32 size;
 u32 tag;
 s32 count=arg2;
+MidiDoubleBits converted;
 while(count!=0) {
 next_chunk:
 ;
@@ -1805,7 +1805,11 @@ M2C_FIELD(track,void **,0)=arg0;
 M2C_FIELD(track,u8 **,4)=cursor;
 M2C_FIELD(track,u8 **,8)=cursor+size;
 M2C_FIELD(track,u8 **,12)=cursor;
-{ f32 tempo = M2C_FIELD(lbl_803D8570,const f32 *,4)*(M2C_FIELD(lbl_803D8570,const f32 *,8)/(M2C_FIELD(lbl_803D8570,const f32 *,0x20)/(f32)M2C_FIELD(arg0,s16 *,10))); M2C_FIELD(track,s32 *,0x18)=fn_802158B4(tempo); }
+{ f32 ticks; f32 tempo;
+converted.words.hi=0x43300000;
+converted.words.lo=(u32)(s32)M2C_FIELD(arg0,s16 *,10)^0x80000000;
+ticks=converted.value-M2C_FIELD(lbl_803D8570,const f64 *,0x18);
+tempo = M2C_FIELD(lbl_803D8570,const f32 *,4)*(M2C_FIELD(lbl_803D8570,const f32 *,8)/(M2C_FIELD(lbl_803D8570,const f32 *,0x20)/ticks)); M2C_FIELD(track,s32 *,0x18)=fn_802158B4(tempo); }
 cursor+=size;
 M2C_FIELD(track,s32 *,0x24)=0;
 } else {cursor+=size;goto next_chunk;}
@@ -1813,7 +1817,7 @@ count--;
 track+=0x28;
 }
 }
-
+#pragma fp_contract reset
 #pragma dont_inline reset
 
 #pragma push
