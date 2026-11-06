@@ -58,6 +58,14 @@ void fn_803AD05C(Iter80073 *, void *);
 void fn_803AD110(Iter80073 *, s32);
 s32 fn_8021C530(void *, void *);
 extern u8 lbl_80439F78[];
+#pragma push
+#pragma dont_inline off
+static inline s32 StringEqual738BC(void *a,void *b) { return fn_8021C530(a,b)==0; }
+static inline void ReleaseString738BC(void *p) {
+    M2C_UNK fn_8037D0E8(void*,s32);
+    if(p && --M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);
+}
+#pragma pop
 
 void *fn_80070DA4(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
@@ -995,7 +1003,7 @@ void fn_80074008(void *arg0) {
 
 #pragma dont_inline off
 #pragma fp_contract off
-#pragma opt_common_subs off
+#pragma global_optimizer off
 #pragma use_lmw_stmw off
 void fn_80074134(void *arg0) {
     M2C_UNK fn_800B9C4C(void *);
