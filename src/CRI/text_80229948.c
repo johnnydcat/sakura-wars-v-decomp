@@ -15121,7 +15121,7 @@ void fn_802522BC(void *arg0) {
  void fn_80254558(void*); void fn_8025494C(s32*); void fn_80254AF4(s32*,s32); void fn_80254BE4(s32*,s32);
  void fn_80253178(void*,s32); void fn_80253188(void*,s32);
  extern const char lbl_803D0380[1552];
- s32 sp8; s32 handle; s32 state; u8 old; void (*callback)(s32);
+ s32 sp8; s32 state; s32 handle; u8 old; void (*callback)(s32);
  fn_802519D4(); M2C_FIELD(arg0,s32*,0x678)=0; fn_8024DF08(arg0,0);
  if(M2C_FIELD(arg0,s32*,0x58)!=0) {
  if(fn_80250974(arg0)) {fn_8024E658((s32)(lbl_803D0380+0x88));return;}
