@@ -2501,16 +2501,15 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
 #pragma push
 #pragma scheduling on
 #pragma cplusplus on
-extern "C" void fn_8038B770(s32 arg0, s32 arg1) {
+void fn_8038B770(s32 arg0, s32 arg1) {
 M2C_UNK fn_80345F70(s32,s32,s32);
 f64 fn_80223C80(f64);
 void fn_80346480(f32 *,f32,f32,f32,f32,f32,f32,f32,f32);
 void fn_80346380(f32 *,f32,f32,f32,f32,f32,f32);
 
-    s32 mode = lbl_8056FB54;
     f32 matrix[12];
-    f32 aspect,x,y;
-    if(!mode) {
+    f32 y,x,aspect;
+    if(lbl_8056FB54==0) {
         f32 h=lbl_8056FB50, g=lbl_8056FB4C, f=lbl_8056FB48, e=lbl_8056FB44;
         f32 d=lbl_8056FB40, c=lbl_8056FB3C, b=lbl_8056FB38, a=lbl_8056FB34;
         fn_80346480(matrix,a,b,c,d,e,f,g,h);
@@ -12097,7 +12096,7 @@ out[2]=sy*(-cz*sx)+cy*(sz*cx);
 
 #pragma global_optimizer off
 #pragma use_lmw_stmw off
-void fn_8039FD14(f32 *dst,s32 *angles) {
+void fn_8039FD14(f32 *dst, s32 * __restrict angles) {
 M2C_UNK fn_8039E040(f32*,f32*,s32);
 f32 cx,cy,cz,sx,sy,sz;
 fn_8039E040(&sx,&cx,angles[0]>>1);
