@@ -16339,8 +16339,8 @@ void fn_8002B340(void *arg0, void *arg1) {
     M2C_UNK fn_8039EBA4();
     extern f32 lbl_805710A8;
     extern f32 lbl_805710AC;
-    f32 v[16];
     f32 mtx[12];
+    f32 v[16];
     void *p;
     s32 obj;
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
