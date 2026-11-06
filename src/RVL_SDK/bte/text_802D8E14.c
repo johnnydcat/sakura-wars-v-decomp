@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041E768[];
 #pragma push
 #pragma dont_inline off
 static inline u8 *BtmFindStoredDevice0A24(void *address) {
@@ -7389,7 +7390,7 @@ void fn_802F84C4(void *arg0,s32 arg1) {
  if(p[2]==1 && p[0xc]){
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void*)0x90003,lbl_8041EEE4);
  fn_802FD26C(p); p[0x68]=0;
- if(peer){peer[p[0xd]+0x24]=0;fn_802FD2C4(peer);M2C_FIELD(p,void**,0x6c)=0;}
+ if(peer){(peer+p[0xd])[0x24]=0;fn_802FD2C4(peer);M2C_FIELD(p,void**,0x6c)=0;}
  p[0xd]&=0xfe;
  return;
  }
@@ -7398,7 +7399,7 @@ void fn_802F84C4(void *arg0,s32 arg1) {
  u8 a=p[0xf]|0x10;
  u8 b=old&~0xb;
  p[0xf]=a;p[0x5f]=b;
- events=((s32 (*)(void*))fn_802F89FC)(p);
+ events=((s32 (*)(void*,u32,u32,u32))fn_802F89FC)(p,old,b,a);
  if(M2C_FIELD(p,u32*,0x88)&0x8000)events|=0x8000;
  }
  if(lbl_804DC788[0x414]>=4U)fn_802D87C0((void*)0x90003,lbl_8041EF10,p[2],events);
