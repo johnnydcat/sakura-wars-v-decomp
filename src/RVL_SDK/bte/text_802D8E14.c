@@ -464,18 +464,29 @@ void fn_802DF84C(u8 *arg0) {
     u16 handle;
     int i;
 
-    if (arg0[0] != 0) {
-        return;
-    }
-    handle = arg0[1] + (arg0[2] << 8);
-    for (i = 0; i < 4; i++, p += 0x11C) {
-        if (p[0x119] != 0 && *(u16 *)p == handle) {
-            p[0x118] = arg0[3];
-            *(u16 *)(p + 0x10A) = arg0[4] + (arg0[5] << 8);
-            *(u16 *)(p + 0x10C) = arg0[6] + (arg0[7] << 8);
-            return;
+    if (arg0[0] == 0) {
+        handle = arg0[1] + (arg0[2] << 8);
+        for (i = 0; i < 4; i++) {
+            if (p[0x119] != 0 && *(u16 *)p == handle) {
+                p[0x118] = arg0[3];
+                *(u16 *)(p + 0x10A) = arg0[4] + (arg0[5] << 8);
+                *(u16 *)(p + 0x10C) = arg0[6] + (arg0[7] << 8);
+                return;
+            }
+            p += 0x11C;
         }
     }
+}
+
+u16 fn_802DFBEC(void) {
+    extern u8 lbl_804D8ED8[];
+    u8 *p = lbl_804D8ED8 + 0x34;
+    u16 n = 0;
+    int i;
+    for (i = 0; i < 4; i++, p += 0x11C) {
+        if (p[0x119] != 0) n++;
+    }
+    return n;
 }
 
 u8 fn_802DFC48(void) {
