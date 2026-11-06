@@ -862,7 +862,7 @@ s32 fn_800A34E4(u8 *arg0, const s32 *arg1) {
 #pragma use_lmw_stmw on
 s32 fn_800A3568(s32 arg0, s32 *arg1, u8 *arg2, u32 arg3) {
     M2C_UNK fn_8000ED4C(char *, ...);
-    s32 fn_8009BE50(s32, s32, s32, void *, s32, s32, s32, s32);
+    s32 fn_8009BE50(void *, s32 *, s32, void *, u32);
     s32 fn_80099F84(s32, void *, s32);
     s32 fn_800998A0(s32, void *, s32);
     extern const char lbl_803B8C60[];
@@ -876,7 +876,7 @@ s32 fn_800A3568(s32 arg0, s32 *arg1, u8 *arg2, u32 arg3) {
         M2C_FIELD(arg2, u16 *, 0xC) = 0;
         p = (u8 *)arg2 + (((M2C_FIELD(arg2, u32 *, 8) >> 24) | ((M2C_FIELD(arg2, u32 *, 8) >> 8) & 0xFF00)) | ((M2C_FIELD(arg2, u32 *, 8) << 24) | ((M2C_FIELD(arg2, u32 *, 8) << 8) & 0xFF0000)));
         arg3 -= 0x10;
-        if (fn_8009BE50(arg0 + 0x34, arg1[0], arg1[1], p, arg3, 0x10, 0, 0x10000000) >= 0) {
+        if (fn_8009BE50((void *)(arg0 + 0x34), (s32 *)arg1[0], arg1[1], p, arg3) >= 0) {
             t = M2C_FIELD(p, u32 *, 4);
             size = t << 24;
             size = ((t << 8) & 0xFF0000) | (size & ~0xFF0000);
@@ -4620,8 +4620,7 @@ ColorVertex v[4];
 s32 info[8];
 f32 width=lbl_80571D50;
 void *mgr=lbl_805709A0;
-register f32 y=ay;
-f32 used,ratio,x=ax,left;
+f32 denom,used,ratio,x=ax,y=ay,left;
 u32 color,i;
 if(arg0) {
 fn_8000FC28(); fn_8000FCF8(); fn_8037D40C(arg0,info,0);
@@ -4632,8 +4631,8 @@ fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=0xffff;
 fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
 fn_8039F0F0(lbl_803B9118,(s8)arg1,x-lbl_80571D50,lbl_80571D58+y);
 fn_80360EA0(); fn_8036E2B0(); fn_8036E4CC(4,0);
-used=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/used;
-used=fn_80381588(info[0]); used=fn_80381588(info[2])/used;
+denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
+denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
 v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D54;
 v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D54;
 v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*ratio; v[2].z=lbl_80571D54;
@@ -7744,6 +7743,7 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 
 #pragma push
 #pragma global_optimizer on
+#pragma scheduling on
 void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0) {
 extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
     s32 temp_r0_2;
