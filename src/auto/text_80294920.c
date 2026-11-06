@@ -12,21 +12,6 @@ typedef struct BankVoiceInfo {
  f32 pitch;
 } BankVoiceInfo;
 
-static inline s32 VoiceSampleOffset(void *arg0, u32 pos) {
-    u32 address, offset;
-    s32 format, result;
-    address=M2C_FIELD(arg0,u32 *,0x10);
-    format=M2C_FIELD(arg0,s32 *,0x14);
-    if(address) address+=0x80000000;
-    result=0;
-    switch(format) {
-    case 3: offset=pos-address*2; result=(offset&15)+(offset>>4)*14-2; break;
-    case 2: result=pos-address; break;
-    case 1: result=pos-(address>>1); break;
-    }
-    return result;
-}
-
 #pragma cplusplus on
 struct VoiceFilter { virtual void slot0(); virtual void calculate(s32,u16*,f32); };
 extern "C" VoiceFilter *lbl_8048BBA0[128];
@@ -511,11 +496,13 @@ void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802939F0(void);
  void *fn_80294050(void*);
- u32 base,end,address;
- s32 format,level;
+ u32 base;
  void *voice;
- level=OSDisableInterrupts();
+ s32 level;
+ u32 end,address;
+ s32 format;
  voice=arg0;
+ level=OSDisableInterrupts();
  if(!M2C_FIELD(voice,void**,0)) { OSRestoreInterrupts(level);return; }
  address=(u32)fn_80294050(fn_802939F0());
  format=M2C_FIELD(voice,s32*,0x14);
@@ -557,7 +544,7 @@ s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
     return result;
 }
 
-#pragma cplusplus off
+#pragma opt_lifetimes off
 s32 fn_80295100(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -580,10 +567,9 @@ s32 fn_80295100(void *arg0) {
         case 2: result=pos-address; break;
         case 1: result=pos-(address>>1); break;
         }
-        arg0=(void *)enabled;
-        enabled=result+1;
-        OSRestoreInterrupts((s32)arg0);
-        return enabled;
+        result++;
+        OSRestoreInterrupts(enabled);
+        return result;
     }
     p=M2C_FIELD(arg0,void **,0);
     if(p) pos=(M2C_FIELD(p,u16 *,0xA2)<<16)+M2C_FIELD(p,u16 *,0xA4); else pos=0;
@@ -599,6 +585,7 @@ s32 fn_80295100(void *arg0) {
     OSRestoreInterrupts(enabled);
     return result;
 }
+#pragma opt_lifetimes reset
 void fn_802952B0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
