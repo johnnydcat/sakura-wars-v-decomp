@@ -4588,7 +4588,7 @@ s32 fn_80235798(void *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
     void fn_80249940(s32, s32, s32, ...);
     M2C_UNK fn_80234664(char *, s32, s16 *, s16 *, s16 *);
     extern const u8 lbl_803CC4C0[];
-    extern s32 lbl_8040C400[2];
+    extern s32 lbl_8040C400[];
     extern s32 lbl_80453AA0[];
     char buf[0x10];
     s16 *def = (s16 *)lbl_80453AA0;
@@ -20062,8 +20062,9 @@ s32 fn_80273EA0(void *arg0, s32 arg1, void *arg2, s32 arg3, s64 arg4) {
     s32 spC, sp8;
     s32 sp10[8];
     void *t;
-    s32 mode, id, v, cond, ok;
+    s32 mode, id, cond, ok;
     u32 b;
+    s32 v;
 
     if (fn_8027E748((s32) arg0, 5) == 0) {
         return 1;
@@ -29016,16 +29017,18 @@ void *fn_8028C014(s8 *name, s32 value) {
 extern void *lbl_80570108;
 u32 strlen(s8 *);
 u8 *entry;
-s32 offset;
 s32 index;
+s32 channels;
+u8 *base;
+s32 count;
 void *work;
 void *handle;
 s32 arg1=value;
 s8 *arg0=name;
 if (strlen(arg0)-1>7U) return NULL;
-{const s32 count=M2C_FIELD(lbl_80570108,s32*,8);
-const s32 channels=M2C_FIELD(lbl_80570108,s32*,12);
-u8 *const base=M2C_FIELD(lbl_80570108,u8**,0x28);
+count=M2C_FIELD(lbl_80570108,s32*,8);
+channels=M2C_FIELD(lbl_80570108,s32*,12);
+base=M2C_FIELD(lbl_80570108,u8**,0x28);
 if(arg0) {
 s32 n=strlen(arg0)+1;
 u8 *p=(u8*)arg0;
@@ -29037,8 +29040,8 @@ u8 *p=base;
 for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
 }
 if(index>=count) return NULL;
-offset=index*0x34;
-entry=base+offset;
+count=index*0x34;
+entry=base+count;
 memset(entry,0,0x34);
 fn_80249920((s32)(entry+0x16),9,(s32)arg0,8);
 M2C_FIELD(entry,s32*,0)=arg1;
@@ -29055,7 +29058,7 @@ if(entry) memset(entry,0,0x34);
 if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=NULL;
 return NULL;
 }
-{u8 *dest=base+offset;
+{u8 *dest=base+count;
 handle=fn_8028AD60(work,channels);
 M2C_FIELD(dest,void**,0x10)=handle;
 }
@@ -29065,7 +29068,6 @@ if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=N
 return NULL;
 }
 return entry;
-}
 }
 #pragma use_lmw_stmw reset
 #pragma opt_propagation reset
