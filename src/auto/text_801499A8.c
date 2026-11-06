@@ -103,6 +103,14 @@ static inline GroupEntry *group_find(void *mgr, s32 id) {
     }
     return NULL;
 }
+static inline GroupEntry *group_find_n(void *mgr, s32 id, u32 count) {
+    u32 i;
+    for (i = 0; i < count; i++) {
+        if (id == M2C_FIELD(mgr, GroupEntry **, 0xB80)[i].id)
+            return &M2C_FIELD(mgr, GroupEntry **, 0xB80)[i];
+    }
+    return NULL;
+}
 static inline u32 group_count(void *mgr, s32 id) {
     GroupEntry *e = group_find(mgr, id);
     if (e != NULL) return e->count;
@@ -728,6 +736,7 @@ void fn_8014B02C(void *arg0, s32 arg1) {
     }
 }
 
+#pragma opt_common_subs on
 s32 fn_8014B0F8(void *arg0, u32 arg1) {
     s32 fn_8019F8C0(void *);
     extern void *lbl_8056FF68;
@@ -752,8 +761,7 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
     }
     return -1;
 }
-
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 void *fn_8014B2C0(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC(void *, s32);
     M2C_UNK fn_80017884(void *);
