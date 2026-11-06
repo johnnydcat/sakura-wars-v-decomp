@@ -4750,7 +4750,10 @@ s32 fn_80364318(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return 1;
 }
 
-s32 fn_803643B4(s32 arg0) {
+#pragma cplusplus on
+#pragma global_optimizer on
+#pragma dont_inline on
+extern "C" s32 fn_803643B4(s32 arg0) {
 s32 fn_80363DDC(s32);
 M2C_UNK fn_8037EEDC(void*,s32,s32);
 void fn_803648C0(void*);
@@ -4762,50 +4765,53 @@ void *fn_80370B34(void*,s32,s32,u32,s32,s32,s32);
 void *fn_8037CF7C(s32,s32); void fn_8037D0E8(void*,s32);
 M2C_UNK fn_803744FC(s32,s32);
 extern const f32 lbl_80575690;
-s32 rows,count,i,x,y,step; u8 *src; s32 offset; void *obj;
-if(!M2C_FIELD(arg0,void**,0xD9C))return 0;
-if(M2C_FIELD(arg0,void**,0xE40))return 0;
-if(M2C_FIELD(arg0,void**,0xE38))return 0;
+FontAtlas643B4 *self=(FontAtlas643B4*)arg0;
+s32 rows,i; s32 offset,count; u8 *src; s32 x,y,j,step; s32 rounded; f32 width,height; s32 bytes; void *obj;
+if(!self->data)return 0;
+if(self->texture)return 0;
+if(self->pixels)return 0;
 if(fn_80365758((void*)arg0)){rows=13;count=224;}else{rows=6;count=96;}
-if(!fn_80365460((void*)arg0)) M2C_FIELD(arg0,u16*,0xE54)=(M2C_FIELD(arg0,u16*,0xDDE)*rows+127)&0xff80;
-else { s32 yy=0,xx=0,j=0; s32 h=M2C_FIELD(arg0,u16*,0xDDE)+1;
-for(;j<count;j++){s32 w=M2C_FIELD(arg0,u8**,0xE4C)[j]+1;if(xx+w>M2C_FIELD(arg0,u16*,0xDE4)){xx=0;yy+=h;}xx+=w;}
-M2C_FIELD(arg0,u16*,0xE54)=yy+h;
+if(!fn_80365460((void*)arg0)) self->atlasHeight=(self->height*rows+127)&0xff80;
+else { s32 xx,yy,w,h,j; yy=0;xx=0;j=0;h=self->height+1;
+for(;j<count;j++){w=self->widths[j]+1;if(xx+w>self->atlasWidth){xx=0;yy+=h;}xx+=w;}
+yy+=h;self->atlasHeight=yy;
 }
-M2C_FIELD(arg0,u16*,0xE54)=fn_80363DDC(M2C_FIELD(arg0,u16*,0xE54));
-M2C_FIELD(arg0,f32*,0xE58)=lbl_80575690/(f32)M2C_FIELD(arg0,u16*,0xDE4);
-M2C_FIELD(arg0,f32*,0xE5C)=lbl_80575690/(f32)fn_80363DDC(M2C_FIELD(arg0,u16*,0xE54));
-M2C_FIELD(arg0,void**,0xE38)=fn_8037CF7C(M2C_FIELD(arg0,u16*,0xDE4)*M2C_FIELD(arg0,u16*,0xE54)/2,0);
-if(!M2C_FIELD(arg0,void**,0xE38))return 0;
-fn_8037EEDC(M2C_FIELD(arg0,void**,0xE38),0,M2C_FIELD(arg0,u16*,0xDE4)*M2C_FIELD(arg0,u16*,0xE54)/2);
-src=M2C_FIELD(arg0,u8**,0xD9C)+32;
+rounded=fn_80363DDC(self->atlasHeight);
+width=(f32)(u32)self->atlasWidth;
+self->atlasHeight=rounded;
+self->scaleX=lbl_80575690/width;
+height=(f32)fn_80363DDC((u16)rounded);
+bytes=self->atlasWidth*self->atlasHeight/2;
+self->scaleY=lbl_80575690/height;
+self->pixels=(u8*)fn_8037CF7C(bytes,0);
+if(!self->pixels)return 0;
+fn_8037EEDC(self->pixels,0,self->atlasWidth*self->atlasHeight/2);
+src=self->data+32;
 if(!fn_80365460((void*)arg0)) {
 for(i=0;i<count;i++){
-fn_80365474((void*)arg0,src,M2C_FIELD(arg0,s32*,0xDD4),M2C_FIELD(arg0,u16*,0xDDC),M2C_FIELD(arg0,u16*,0xDDE),M2C_FIELD(arg0,u8**,0xE38),M2C_FIELD(arg0,u16*,0xDDC)*(i%16),M2C_FIELD(arg0,u16*,0xDDE)*(i/16),0);
-src=(u8*)fn_80365744((void*)arg0,(s32)src,M2C_FIELD(arg0,s32*,0xDD4),M2C_FIELD(arg0,u16*,0xDDC),M2C_FIELD(arg0,u16*,0xDDE));
+fn_80365474((void*)arg0,src,self->mode,self->width,self->height,self->pixels,self->width*(i%16),self->height*(i/16),0);
+src=(u8*)fn_80365744((void*)arg0,(s32)src,self->mode,self->width,self->height);
 }
 } else {
-x=0;y=0;i=0;offset=0;
-for(;i<count;i++,offset+=16){
-u8 *widths=M2C_FIELD(arg0,u8**,0xE4C);f32 *uv=(f32*)(M2C_FIELD(arg0,u8**,0xE50)+offset);
-s32 h=M2C_FIELD(arg0,u16*,0xDDE)+1;step=widths[i]+1;
-if(x+step>M2C_FIELD(arg0,u16*,0xDE4)){x=0;y+=h;}
-uv[0]=(f32)x*M2C_FIELD(arg0,f32*,0xE58);uv[1]=(f32)y*M2C_FIELD(arg0,f32*,0xE5C);
-uv[2]=M2C_FIELD(arg0,f32*,0xE58)*(f32)(x+widths[i]);uv[3]=M2C_FIELD(arg0,f32*,0xE5C)*(f32)(y+M2C_FIELD(arg0,u16*,0xDDE));
-fn_80365474((void*)arg0,src,M2C_FIELD(arg0,s32*,0xDD4),M2C_FIELD(arg0,u16*,0xDDC),M2C_FIELD(arg0,u16*,0xDDE),M2C_FIELD(arg0,u8**,0xE38),x,y,widths[i]);
-src=(u8*)fn_80365744((void*)arg0,(s32)src,M2C_FIELD(arg0,s32*,0xDD4),M2C_FIELD(arg0,u16*,0xDDC),M2C_FIELD(arg0,u16*,0xDDE));x+=step;
+x=0;y=0;j=0;offset=0;
+for(;j<count;offset+=16,j++){
+u8 *widths=self->widths;f32 *uv=(f32*)((u8*)self->uv+offset);
+s32 h=self->height+1;step=widths[j]+1;
+if(x+step>self->atlasWidth){x=0;y+=h;}
+uv[0]=(f32)x*self->scaleX;uv[1]=(f32)y*self->scaleY;
+uv[2]=self->scaleX*(f32)(x+widths[j]);uv[3]=self->scaleY*(f32)(y+self->height);
+fn_80365474((void*)arg0,src,self->mode,self->width,self->height,self->pixels,x,y,widths[j]);
+src=(u8*)fn_80365744((void*)arg0,(s32)src,self->mode,self->width,self->height);x+=step;
 }
 }
 obj=(void*)fn_8000D760(64);
-if(obj)obj=fn_80370B34(obj,M2C_FIELD(arg0,u16*,0xDE4),M2C_FIELD(arg0,u16*,0xE54),0x2800,M2C_FIELD(arg0,s32*,0xE38),0,0);
-M2C_FIELD(arg0,void**,0xE40)=obj;
-if(!obj){fn_8037D0E8(M2C_FIELD(arg0,void**,0xE38),0);return 0;}
+if(obj)obj=fn_80370B34(obj,self->atlasWidth,self->atlasHeight,0x2800,(s32)self->pixels,0,0);
+self->texture=obj;
+if(!obj){fn_8037D0E8(self->pixels,0);return 0;}
 fn_803648C0((void*)arg0);
-fn_803744FC(M2C_FIELD(M2C_FIELD(arg0,void**,0xE40),s32*,0x3c),M2C_FIELD(arg0,s32*,0xE48));
-M2C_FIELD(arg0,s32*,0xD98)=1;return 1;
+fn_803744FC(M2C_FIELD(self->texture,s32*,0x3c),self->material);
+self->active=1;return 1;
 }
-
-#pragma cplusplus on
 extern "C" void *fn_80370B34(void *, s32, s32, u32, s32, s32, s32);
 extern "C" void *fn_8037CF7C(s32, s32);
 extern "C" M2C_UNK fn_8037EEDC(void *, s32, s32);
