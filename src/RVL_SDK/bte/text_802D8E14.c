@@ -1367,7 +1367,7 @@ void fn_802E23DC(s32 arg0,s32 arg1) {
  if(M2C_FIELD(base,void(**)(s32,s32),0x56C)) M2C_FIELD(base,void(**)(s32,s32),0x56C)(arg1,arg0);
 }
 
- s32 fn_802E2474(s32 arg0) {
+ s32 fn_802E2474(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802ED1BC(void*,u16);
  void *p;
