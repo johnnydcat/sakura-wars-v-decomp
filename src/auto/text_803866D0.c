@@ -13,7 +13,7 @@ typedef struct Stream87C8 {
 #pragma always_inline on
 static inline u32 SwapU32(u32);
 static inline void StreamParse87C8(Stream87C8 *s,u8 *source){
- u32 rawAddress,header,size,address,depth;
+ u32 rawAddress,header,size,depth;
  u32 a,b;
  u8 *p=source;
  s32 kind;
@@ -27,17 +27,17 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *source){
  kind=header&0x70000000;
  size=(header&0xFFFF)<<4;
  s->kind=kind;
- address=rawAddress&0x0FFFFFFF;
+ 
  switch(kind){
  case 0x10000000:s->data=p+16;s->size=size;s->next=(u8*)(size+(u32)p)+16;break;
- case 0x30000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
- case 0x40000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
- case 0:s->data=(u8*)address;s->size=size;s->done=1;break;
- case 0x20000000:s->data=p+16;s->size=size;s->next=(u8*)address;break;
+ case 0x30000000:s->data=(u8*)(rawAddress&0x0FFFFFFF);s->size=size;s->next=p+16;break;
+ case 0x40000000:s->data=(u8*)(rawAddress&0x0FFFFFFF);s->size=size;s->next=p+16;break;
+ case 0:s->data=(u8*)(rawAddress&0x0FFFFFFF);s->size=size;s->done=1;break;
+ case 0x20000000:s->data=p+16;s->size=size;s->next=(u8*)(rawAddress&0x0FFFFFFF);break;
  case 0x50000000:
  s->data=p+16;s->size=size;
  depth=s->depth;
- if(depth<=1){returns[depth]=p+size+16;s->depth=depth+1;s->next=(u8*)address;}else s->done=1;
+ if(depth<=1){returns[depth]=p+size+16;s->depth=depth+1;s->next=(u8*)(rawAddress&0x0FFFFFFF);}else s->done=1;
  break;
  case 0x60000000:
  s->data=p+16;s->size=size;
