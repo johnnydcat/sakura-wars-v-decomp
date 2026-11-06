@@ -982,7 +982,6 @@ extern "C" void fn_801E2520(void *arg0) {
         break;
     }
 }
-#pragma global_optimizer reset
 
 #pragma cplusplus reset
 
