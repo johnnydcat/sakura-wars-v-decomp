@@ -2535,79 +2535,7 @@ void fn_802DFCF4(u16 arg0,s16 arg1) {
  if(i<4) M2C_FIELD(lbl_804D8ED8+i*0x11C,s16*,0x3A)=arg1;
 }
 
-void fn_802DFD90(u8 arg0, void *arg1, u8 arg2) {
-    extern u8 lbl_804D8ED8[];
-    extern u8 lbl_8041B88C[];
-    s32 fn_8021864C(void *, void *, s32);
-    void *memcpy(void *, const void *, u32);
-    s32 fn_802EC0E4(u8, s8);
-    s32 fn_802ED4D8(s32, u16);
-    u8 *name;
-    u8 *p;
-    u8 *q;
-    u8 *out;
-    u16 value;
-    s32 i;
 
-    if (arg1 != NULL) {
-        name = (u8 *) arg1;
-    } else {
-        name = lbl_804D8ED8 + 0x27B4;
-    }
-    p = lbl_804D8ED8 + 0x34;
-    for (i = 0; i < 4; i++, p += 0x11C) {
-        if (p[0x119] != 0 && fn_8021864C(p + 8, name, 6) == 0) {
-            break;
-        }
-    }
-    if (i == 4) {
-        p = NULL;
-    }
-    out = lbl_804D8ED8 + 0x624;
-    if (p == NULL) {
-        return;
-    }
-    out[0] = arg0;
-    if (arg0 == 0) {
-        out[1] = arg2;
-        memcpy(out + 2, name, 6);
-        p[0x11A] = arg2;
-    }
-    if (arg1 != NULL) {
-        value = M2C_FIELD(p, u16 *, 0x10E);
-        q = lbl_804D8ED8 + 0x34;
-        for (i = 0; i < 4; i++, q += 0x11C) {
-            if (q[0x119] != 0 && fn_8021864C(q + 8, p + 8, 6) == 0) {
-                break;
-            }
-        }
-        if (i == 4) {
-            q = NULL;
-        }
-        if (q != NULL) {
-            M2C_FIELD(q, u16 *, 0x10E) = value;
-            if (q[0x11A] == 0) {
-                fn_802ED4D8(M2C_FIELD(q, u16 *, 0), value);
-            }
-        }
-    }
-    if (p[0x11B] == 3) {
-        if (fn_802EC0E4((u8) M2C_FIELD(p, u16 *, 0), 1)) {
-            p[0x11B] = 4;
-            return;
-        }
-    }
-    if (p != NULL && p[0x11B] == 5) {
-        p[0x11B] = 0;
-    }
-    if (M2C_FIELD(lbl_804D8ED8, void **, 0x62C) != NULL) {
-        ((void (*)(void *)) M2C_FIELD(lbl_804D8ED8, void **, 0x62C))(out);
-        M2C_FIELD(lbl_804D8ED8, void **, 0x62C) = NULL;
-    }
-    if (lbl_804D8ED8[0x27C0] >= 4U) {
-        fn_802D87C0((void *) 0xD0003, lbl_8041B88C, out[1], out[0]);
-    }
-}
 
 #pragma global_optimizer reset
 
