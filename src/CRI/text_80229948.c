@@ -1,8 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef struct CriAudioHeader7169C { u8 version, protection, bitrate, rate, padding, privateBit, mode, modeExt, copyrightBit, originalBit, emphasis; } CriAudioHeader7169C;
-typedef struct CriAudioScanWork7169C { s32 lengths[4],offset,flags; } CriAudioScanWork7169C;
-typedef struct CriAudioScanAll7169C { s32 lengths[4],offset,flags; CriAudioHeader7169C header; } CriAudioScanAll7169C;
 extern const s32 lbl_803D1850[],lbl_803D1860[];
 extern u8 lbl_804761B8[];
 extern CriAudioHeader7169C lbl_804769B8;
@@ -15,23 +13,19 @@ M2C_UNK memcpy();
 static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
  s32 count;
  u8 *p;
- count=size<0x800 ? size : 0x800;
+ count=0x800;if(size<0x800)count=size;
  memcpy(lbl_804761B8,src,count);
- for(p=lbl_804761B8;count>0;p+=4,count-=4){
+ p=lbl_804761B8;
+ while(count>0){
  if(fn_8026E040(p,count,length)){
  M2C_FIELD(out,const u8**,12)=lbl_803D1778;
  M2C_FIELD(out,u8*,0x28)=p[7];
  M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
  return 1;
  }
+ p+=4;count-=4;
  }
  return 0;
-}
-static inline s32 CriTryAdxWork7169C(u8 *src,s32 size,void *out,s32 *lengths){
- if(CriScanAdx7169C(src,size,out,&lengths[0]))return 1;
- if(CriScanAdx7169C(src+2,size-2,out,&lengths[1]))return 1;
- if(CriScanAdx7169C(src+1,size-1,out,&lengths[2]))return 1;
- return CriScanAdx7169C(src+3,size-3,out,&lengths[3])!=0;
 }
 static inline s32 CriTryAdxFour7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1,s32 *l2,s32 *l3){
  if(CriScanAdx7169C(src,size,out,l0))return 1;
@@ -39,7 +33,6 @@ static inline s32 CriTryAdxFour7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1,
  if(CriScanAdx7169C(src+1,size-1,out,l2))return 1;
  return CriScanAdx7169C(src+3,size-3,out,l3)!=0;
 }
-static inline s32 CriTryAdx7169C(u8 *src,s32 size,void *out){s32 lengths[4];return CriTryAdxWork7169C(src,size,out,lengths);}
 static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  for(;size>=4;p++,size--){
  if(p[0]==255 && (p[1]&0xF8)==0xF8){
@@ -25646,10 +25639,7 @@ void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
  else{fn_8026C298((void*)handle,(s32)p,end-p,&offset,&flags);fn_8026DFA8((s32*)handle);payload=p+offset;}
  available=end-payload;size=limit;if(available<limit)size=available;
  if(size>0){
- if(CriScanAdx7169C(payload,size,arg2,&l0))found=1;
- else if(CriScanAdx7169C(payload+2,size-2,arg2,&l1))found=1;
- else if(CriScanAdx7169C(payload+1,size-1,arg2,&l2))found=1;
- else found=CriScanAdx7169C(payload+3,size-3,arg2,&l3)!=0;
+ found=CriTryAdxFour7169C(payload,size,arg2,&l0,&l1,&l2,&l3);
  if(found)break;
  payload=CriScanMpeg7169C(payload,size,&header);
  if(payload){
