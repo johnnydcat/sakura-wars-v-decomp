@@ -26688,9 +26688,9 @@ void fn_80122818(s32 arg0) {
     fn_80122650(arg0 - 0x34);
 }
 
-void fn_80122820(s32 arg0) {
-    M2C_UNK fn_801200A4(s32);
-    fn_801200A4(arg0 - 0x34);
+void fn_80122820(s32 arg0, s32 arg1) {
+    M2C_UNK fn_801200A4(s32, s32);
+    fn_801200A4(arg0 - 0x34, arg1);
 }
 
 void fn_80122828(s32 arg0) {
