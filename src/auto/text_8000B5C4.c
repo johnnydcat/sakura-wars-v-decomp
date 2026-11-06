@@ -17879,7 +17879,7 @@ void fn_80030700(void *arg0) {
     u32 raw;
     s32 type;
     s32 off;
-    u16 base;
+    s32 base, converted;
     f32 f3;
     f32 f2;
     f32 f1;
@@ -17893,13 +17893,15 @@ void fn_80030700(void *arg0) {
         obj = M2C_FIELD(arg0, void **, 0x28);
         base = M2C_FIELD(obj, u16 *, 0x56);
         fn_80022D94(arg0);
-        off = fn_8038155C() + base;
+        converted = fn_8038155C();
+        off = converted + base;
         break;
     case 1:
         other = M2C_FIELD(arg0, void **, 0x24);
         obj = M2C_FIELD(arg0, void **, 0x28);
         base = M2C_FIELD(obj, u16 *, 0x56);
-        off = fn_8038155C(obj, other, M2C_FIELD(other, f32 *, 0x30)) + base;
+        converted = fn_8038155C(obj, other, M2C_FIELD(other, f32 *, 0x30));
+        off = converted + base;
         break;
     }
     SetColorRaw_800312B0(arg0, fn_800308DC(arg0, off, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4))), fn_800308DC(arg0, off + 1, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC))), fn_800308DC(arg0, off + 2, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14))), fn_800308DC(arg0, off + 3, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x18)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x1C))));
