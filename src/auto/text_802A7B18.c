@@ -609,22 +609,21 @@ void fn_802A8310(void *arg0) {
 }
 
 #pragma scheduling on
-s32 fn_802A8320(void *arg0, void *arg1) {
+s32 fn_802A8320(const void *arg0, void *arg1) {
 u8 *fn_802AFB70(u8, s32, void *);
-void *p = (u8*)M2C_FIELD(arg0, void **, 4)+8;
-void *q = p;
-void *r = fn_802AFB70(M2C_FIELD(p,u8*,0), M2C_FIELD(q,s32*,4), q);
+u8 *q = (u8*)M2C_FIELD(arg0, void **, 4) + 8;
+u8 *r = fn_802AFB70(q[0], M2C_FIELD(q,s32*,4), q);
 s32 type;
-switch (M2C_FIELD(r,u8*,0)) {
+switch (r[0]) {
 case 2: type=3; break;
 case 1: type=1; break;
 case 0: type=2; break;
 default: type=3; break;
 }
 M2C_FIELD(arg1,s32*,0)=type;
-M2C_FIELD(arg1,u8*,4)=M2C_FIELD(r,u8*,1)!=0;
-M2C_FIELD(arg1,s32*,8)=M2C_FIELD(r,u8*,2);
-M2C_FIELD(arg1,s32*,12)=(M2C_FIELD(r,u8*,3)<<16)+M2C_FIELD(r,u16*,4);
+M2C_FIELD(arg1,u8*,4)=r[1]!=0;
+M2C_FIELD(arg1,s32*,8)=r[2];
+M2C_FIELD(arg1,s32*,12)=(r[3]<<16)+M2C_FIELD(r,u16*,4);
 M2C_FIELD(arg1,u16*,16)=M2C_FIELD(r,u16*,6);
 M2C_FIELD(arg1,s32*,20)=M2C_FIELD(r,s32*,8);
 M2C_FIELD(arg1,s32*,24)=M2C_FIELD(r,s32*,12);
@@ -744,15 +743,13 @@ s32 fn_802A8950(void *arg0,void *arg1,s32 arg2) {
     return 1;
 }
 
-#pragma cplusplus on
-extern "C" s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
+#pragma cplusplus reset
+s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     u8 *p;
     u8 *q;
     char *b;
-    s32 v;
 
-    v = M2C_FIELD(arg0, s32 *, 4);
-    if (v == 0) {
+    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
         return 0;
     }
     b = M2C_FIELD(arg0, char **, 8) + 8;
@@ -774,7 +771,7 @@ extern "C" s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     }
     return 1;
 }
-
+#pragma cplusplus on
 extern "C" s32 fn_802A8AE0(void *arg0, u16 *arg1, u16 *arg2, s32 arg3, s32 arg4) {
     u16 buf[16] __attribute__((aligned(32)));
     void *p;
@@ -2126,8 +2123,8 @@ void fn_802AB870(void *arg0) {
  extern const f32 lbl_80575170, lbl_80575174;
  u32 i,j;
  fn_80298A90(arg0);
- for(i=0;i!=4;i++) {
- for(j=0;j!=2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
+ for(i=0;i<4;i++) {
+ SoundRampPairInit(((SoundRamps *)arg0)->ramps[i],lbl_80575170,lbl_80575174);
  }
 }
 #pragma pop
