@@ -3389,7 +3389,8 @@ s32 i;u16 *flag;u8 *entry;
 fn_8038E668((u16*)idx2,(u16*)idx1,p[2]);
 entry=M2C_FIELD(p,u8**,12);flag=(u16*)idx2;
 for(i=0;i<p[2];i++,entry+=96,flag++) {
-if((M2C_FIELD(node,u32*,16)|(M2C_FIELD(entry,u32*,0x54)&M2C_FIELD(node,u32*,12)))==M2C_FIELD(node,u32*,20)) *flag&=0xFFFB;
+u32 v=(M2C_FIELD(entry,u32*,0x54)&M2C_FIELD(node,u32*,12))|M2C_FIELD(node,u32*,16);
+if(v==M2C_FIELD(node,u32*,20)) *flag&=0xFFFB;
 else *flag|=4;
 }
 idx=idx2;
