@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_8041A8D8[], lbl_8041A8F4[];
 extern void (*lbl_804178C0[])(s32, u8 *, void *);
 typedef struct DevLruNode { u8 *dev; struct DevLruNode *older; struct DevLruNode *newer; } DevLruNode;
 typedef struct DevLru { u8 pad[0x14]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[6]; } DevLru;
@@ -2452,6 +2453,36 @@ void fn_802C7410(s32 arg0) {
     lbl_80570368 = arg0;
 }
 
+char *fn_802C8BA0(u32 arg0,s32 data) {
+s32 OSDisableInterrupts(void);
+s32 OSRestoreInterrupts(s32);
+M2C_UNK memset(void *,s32,s32);
+void fn_802C3B00(s32);
+u8 *arg1=(u8 *)data;
+u32 index=(u8)arg0;
+void *state=lbl_804A6CD0[index];
+s32 result=0;
+s32 level;
+u8 *buffer;
+void *p;
+if((u8)(*arg1+0xE0)<=0x1F) {
+level=OSDisableInterrupts();
+p=lbl_804A6CD0[index];
+buffer=(u8 *)p+M2C_FIELD(p,u8 *,0x8C8)*0x60+0xA0;
+if(*arg1!=0x3E && *arg1!=0x3F) memset(buffer,0,0x60);
+lbl_804178C0[*arg1-0x20](arg0,arg1,buffer);
+if(M2C_FIELD(state,s32 *,0x8DC)==0) buffer[0x29]=-4;
+if(*arg1!=0x3E && *arg1!=0x3F) {
+p=lbl_804A6CD0[index];
+M2C_FIELD(p,u8 *,0x8C8)=M2C_FIELD(p,u8 *,0x8C8)==0;
+}
+OSRestoreInterrupts(level);
+fn_802C39E0(arg0);
+fn_802C3B00(arg0);
+} else result=-1;
+return (char *)result;
+}
+
 #pragma global_optimizer off
 void fn_802CA230(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
@@ -2749,10 +2780,10 @@ s32 fn_802CE780(void) {
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
  u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
- if(base[0xE]==0) {
+ if(lbl_804AA480[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
- if((u32)i<=9) p=base+offset+0xE4;
+ if((u32)i<=9) p=base+0xE4+offset;
  else p=base+0x4A4+((u32)i-10)*0x60;
  OSRestoreInterrupts(level);
  if(p[0x59]) {
@@ -3258,12 +3289,13 @@ void fn_802D1310(u8 *arg0) {
 void fn_802D15A0(u8 *dev) {
  s32 fn_8021864C(void *,void *,s32);
  M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
- u8 **entry;
- u8 *base=lbl_804AA480;
- M2C_UNK level;
- u8 *row; s32 offset;
  u8 *scan;
+ u8 *row;
+ s32 offset;
+ M2C_UNK level;
+ u8 *base=lbl_804AA480;
  s32 i;
+ u8 **entry;
  level=OSDisableInterrupts();
  for(i=0,scan=base;i<10;i++,scan+=12) {
  if(fn_8021864C(*(u8**)(scan+0x6C)+0x40,dev+0x40,6)==0) {
@@ -3290,13 +3322,13 @@ void fn_802D16C0(u8 *dev) {
 s32 fn_8021864C(void *,void *,s32);
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 i;
 u8 *base=lbl_804AA480;
 M2C_UNK level;
-s32 i;
 #define ENT(n) ((u8 **)(base+0x6C+(n)*12))
 level=OSDisableInterrupts();
 for(i=0;i<10;i++){
-if(fn_8021864C(ENT(i)[0]+0x40,dev+0x40,6)==0){
+if(fn_8021864C(M2C_FIELD(base+i*12,u8 **,108)+0x40,dev+0x40,6)==0){
 if(fn_8021864C(**(u8 ***)(base+0x68)+0x40,ENT(i)[0]+0x40,6)!=0){
 ((u8 **)M2C_FIELD(base+i*12,u8 **,116))[1]=M2C_FIELD(base+i*12,u8 **,112);
 if(fn_8021864C(**(u8 ***)(base+0x64)+0x40,ENT(i)[0]+0x40,6)==0) *(u8 **)(base+0x64)=M2C_FIELD(base+i*12,u8 **,116);
@@ -3369,12 +3401,14 @@ void fn_802D29A0(u8 *arg0,s32 arg1,s32 arg2,u8 arg3) {
  p=fn_802D1110(arg0);
  if(!p){
  p=lbl_804AACD8;
- if(fn_8021864C(p+0x40,arg0,6)!=0){
+ if(fn_8021864C(p+0x40,arg0,6)==0) goto found;
+ {
  fn_802D33E0((s32)(base+0x108C));
  fn_802D33E0((s32)(base+0x10D0),arg0[0],arg0[1],arg0[2],arg0[3],arg0[4],arg0[5],arg1);
  return;
  }
  }
+found:
  switch(arg1) {
  case 0:p[0x59]=8;break;
  case 2:p[0x59]=9;break;
