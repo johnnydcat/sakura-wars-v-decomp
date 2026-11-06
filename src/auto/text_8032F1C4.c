@@ -851,8 +851,6 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 }
 
 #pragma dont_inline off
-#pragma push
-#pragma global_optimizer off
 void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
         Pair80333CA0 head;
@@ -886,7 +884,6 @@ void fn_80331020(void *arg0, s32 arg1) {
         return;
     }
 }
-#pragma pop
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
