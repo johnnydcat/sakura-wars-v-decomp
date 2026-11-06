@@ -100,19 +100,15 @@ extern "C" void fn_80079B64(void *);
 
 static inline void *GetBlendSource8007(void *arg0) {
     void *temp;
-    void *result;
 
     if (M2C_FIELD(arg0, void **, 0xB4) != NULL) {
-        result = M2C_FIELD(arg0, void **, 0xB4);
-    } else {
-        temp = M2C_FIELD(arg0, void **, 0x214);
-        if (temp != NULL && M2C_FIELD(arg0, u32 *, 0x9C) == 1) {
-            result = (u8 *)temp + 0x9C;
-        } else {
-            result = NULL;
-        }
+        return M2C_FIELD(arg0, void **, 0xB4);
     }
-    return result;
+    temp = M2C_FIELD(arg0, void **, 0x214);
+    if (temp != NULL && M2C_FIELD(arg0, u32 *, 0x9C) == 1) {
+        return (u8 *)temp + 0x9C;
+    }
+    return NULL;
 }
 
 static inline void SetPalette8007(void *arg0, void *arg1) {
