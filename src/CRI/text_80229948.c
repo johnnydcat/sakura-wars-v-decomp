@@ -2,7 +2,7 @@
 #include "common.h"
 static inline void CriParseSize_80240D88(u8 **end, s32 *out) {
     s32 fn_8021E364(s32, s32 *, s32);
-    if (out != NULL) *out = fn_8021E364((s32)*end, (s32*)end, 16);
+    if (out) *out = fn_8021E364((s32)*end, (s32*)end, 16);
 }
 static inline void CriFilter8_8026077C(u8 *a, u8 *b, u32 *out) {
     u32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
