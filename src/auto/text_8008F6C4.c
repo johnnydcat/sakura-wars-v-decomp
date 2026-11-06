@@ -90,8 +90,6 @@ s32 fn_8008F6C4(const void *arg0) {
     return -1;
 }
 
-#pragma push
-#pragma global_optimizer off
 void fn_8008F73C(s32 *arg0, Variant *arg1) {
     M2C_UNK fn_803AC664(s32 *, const char *, ...);
     M2C_UNK fn_803ACA8C(s32 *);
@@ -108,29 +106,27 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
     s32 count;
     s32 len;
     s32 ret;
-    s32 type;
     s32 v;
     f32 f;
 
-    type = arg1->type;
     *arg0 = 0;
-    switch (type) {
+    switch (arg1->type) {
     case 0:
-        if (type == 0) v = arg1->value.i;
-        else if (type == 1) v = (s32)arg1->value.f;
+        if (arg1->type == 0) v = arg1->value.i;
+        else if (arg1->type == 1) v = (s32)arg1->value.f;
         else v = 0;
         fn_803AC664(arg0, lbl_8056F3D8, v);
         fn_803ACA8C(arg0);
         break;
     case 1:
-        if (type == 0) f = (f32)arg1->value.i;
-        else if (type == 1) f = arg1->value.f;
+        if (arg1->type == 0) f = (f32)arg1->value.i;
+        else if (arg1->type == 1) f = arg1->value.f;
         else f = lbl_80571A18;
         fn_803AC664(arg0, lbl_8056F3DC, f);
         fn_803ACA8C(arg0);
         break;
     case 2:
-        if (type != 2) str = lbl_8056ED60;
+        if (arg1->type != 2) str = lbl_8056ED60;
         else if (arg1->obj != NULL) str = (const char *)arg1->obj + 0xC;
         else str = lbl_8056FC10;
         obj = (void *)*arg0;
@@ -155,7 +151,6 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
         break;
     }
 }
-#pragma pop
 
 #pragma push
 #pragma dont_inline on
