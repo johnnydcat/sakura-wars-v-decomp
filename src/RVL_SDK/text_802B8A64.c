@@ -201,11 +201,8 @@ extern u8 lbl_805703D4;
 extern s32 lbl_804AB240[];
 typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34]; } VideoRegisterBank;
 static u16 lbl_804A65E8[60];
-#pragma push
-#pragma pool_data off
 static u8 lbl_804A6660[120];
 static u8 lbl_804A66D8[0x58];
-#pragma pop
 
 #pragma cplusplus on
 struct VNode80325 {
@@ -5758,14 +5755,15 @@ void fn_802D2640(u8 *arg0) {
  M2C_UNK memcpy(void*,void*,s32);
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void OSPanic(const char*,s32,const char*,...);
- extern u8 lbl_80419158[]; extern u8 lbl_804AA480[1872]; extern char lbl_8056F680[6];
- s32 j;
+ extern u8 lbl_80419158[]; extern u8 lbl_804AA480[]; extern char lbl_8056F680[6];
+ s32 j; s32 type;
  u8 *str=lbl_80419158; u8 *p; u8 *base=lbl_804AA480;
  s32 i; s32 level; u8 *dev; u8 *q;
- if(arg0[0]==1) goto case1;
- if(arg0[0]==2) goto case2;
- if(arg0[0]==3) goto case3;
- if(arg0[0]==4) goto case4;
+ type=arg0[0];
+ if(type==1) goto case1;
+ if(type==2) goto case2;
+ if(type==3) goto case3;
+ if(type==4) goto case4;
  goto def;
 case1:
   fn_802D33E0((s32)(str+0xE7C));
@@ -6663,8 +6661,8 @@ s32 fn_802D4F90(void *arg0) {
 u32 mode = M2C_FIELD(arg0,u32*,0x110);
 f32 delay;
 u8 *base=lbl_8041A650;
-f32 gain;
 u8 *filters;
+f32 gain;
 u8 *p;
 s32 offset;
 u32 i;
@@ -6694,8 +6692,8 @@ t=(u32*)(delayTable+mode*12);
 gainTable=base+0x60;
 f=(f32*)(gainTable+mode*12);
 n=t[2]; M2C_FIELD(arg0,u32*,0x18)=n;
-M2C_FIELD(arg0,u32*,12)=n-t[0];
-M2C_FIELD(arg0,f32*,32)=lbl_8057534C*(gain*f[0]);
+M2C_FIELD(arg0,u32*,12)=n-(*(u32*)(delayTable+mode*12));
+M2C_FIELD(arg0,f32*,32)=lbl_8057534C*(gain*(*(f32*)(gainTable+mode*12)));
 M2C_FIELD(arg0,u32*,16)=n-t[1];
 M2C_FIELD(arg0,f32*,36)=lbl_8057534C*(gain*f[1]);
 M2C_FIELD(arg0,u32*,20)=n-t[2];
