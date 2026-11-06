@@ -15698,36 +15698,38 @@ extern "C" void fn_800D0A24(void *arg0, s32 arg1) {
         node = M2C_FIELD(arg0, void **, 0x50);
         if (__rlwnm(1, __cntlzw(M2C_FIELD(node, u32 *, 0x34)), 31, 31)) id = -1;
         else id = M2C_FIELD(fn_800D85C8(node, M2C_FIELD(node, s32 *, 0x1C)), s32 *, 0x14);
-        if (id != 7) {
-            if (id != 8) {
-                switch (M2C_FIELD(arg0, s32 *, 0x54)) {
-                default:
-                    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 7, 1, value + 3);
-                    break;
-                case 7:
-                    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 6);
-                    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 7, 1, 0xC);
-                    break;
-                case 8:
-                    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 8);
-                    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 7, 1, 0xD);
-                    break;
-                }
-            } else {
-                if (M2C_FIELD(arg0, s32 *, 0x54) == 7) {
-                    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 9);
-                } else {
-                    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 7);
-                    fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 7, 1, 0xE);
-                }
+        switch (id) {
+        default:
+            switch (M2C_FIELD(arg0, s32 *, 0x54)) {
+            default:
+                fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 7, 1, value + 3);
+                break;
+            case 7:
+                fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 6);
+                fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 7, 1, 0xC);
+                break;
+            case 8:
+                fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 8);
+                fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 7, 1, 0xD);
+                break;
             }
-        } else {
+            break;
+        case 7:
             if (M2C_FIELD(arg0, s32 *, 0x54) != 8) {
                 fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 5);
                 fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 7, 1, 0xB);
             } else {
                 fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 0xA);
             }
+            break;
+        case 8:
+            if (M2C_FIELD(arg0, s32 *, 0x54) == 7) {
+                fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 9);
+            } else {
+                fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 6, 1, 7);
+                fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 7, 1, 0xE);
+            }
+            break;
         }
         break;
     case 4:
