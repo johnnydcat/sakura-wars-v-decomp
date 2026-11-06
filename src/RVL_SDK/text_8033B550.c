@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 void __OSContextInit(void);
 void OSSwitchFPUContext(s32 exception, void *context);
 extern char lbl_804282C8[];
@@ -12231,11 +12232,11 @@ extern void (*__OSExpireCallback)(void);
 s32 fn_80354340(s32); void fn_803525C0(void);
 s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
 s32 fn_803540A0(void *);
-s32 thread; u8 *stack; u8 *top;
+s32 thread; u8 *stack;
 if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
 for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) fn_80354340(thread);
-top=*(u8**)0x80003128; stack=top-0x1320;
-if (((s32 (*)(void*,void*,void*,void*,u32,s32,u16))fn_80353A10)(stack,fn_80356B90,NULL,top,0x1000,0,0)==0) fn_803525C0();
+stack=(u8*)(*(s32*)0x80003128-0x1320);
+if (((s32 (*)(void*,void*,void*,void*,u32,s32,u16))fn_80353A10)(stack,fn_80356B90,NULL,(void*)*(s32*)0x80003128,0x1000,0,0)==0) fn_803525C0();
 fn_803540A0(stack);
 }
 
