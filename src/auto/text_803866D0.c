@@ -12,15 +12,16 @@ typedef struct Stream87C8 {
 #pragma dont_inline off
 #pragma always_inline on
 static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
- u32 a,b,header,address,size;
+ u32 a,b,header,size,address,depth;
  s->current=p;
  a=*(u32*)p;
  s->next=p;
  header=__lwbrx(&a,0);
  b=*(u32*)(p+4);
- address=__lwbrx(&b,0)&0x0FFFFFFF;
+ address=__lwbrx(&b,0);
  s->kind=header&0x70000000;
  size=(header&0xFFFF)<<4;
+ address&=0x0FFFFFFF;
  switch(s->kind){
  case 0x10000000:s->data=p+16;s->size=size;s->next=size+p+16;break;
  case 0x30000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
@@ -29,15 +30,15 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  case 0x20000000:s->data=p+16;s->size=size;s->next=(u8*)address;break;
  case 0x50000000:
  s->data=p+16;s->size=size;
- if(s->depth<=1){s->returns[s->depth]=p+size+16;s->depth++;s->next=(u8*)address;}else s->done=1;
+ depth=s->depth;
+ if(depth<=1){s->returns[depth]=p+size+16;s->depth=depth+1;s->next=(u8*)address;}else s->done=1;
  break;
  case 0x60000000:
  s->data=p+16;s->size=size;
- switch(s->depth){
- case 0:s->done=1;break;
- case 1:s->depth--;if(s->returns[s->depth]){s->next=s->returns[s->depth];s->returns[s->depth]=0;}else s->done=1;break;
- default:s->done=1;break;
- }break;
+ if(s->depth==0)s->done=1;
+ else if(s->depth==1){s->depth--;if(s->returns[s->depth]){s->next=s->returns[s->depth];s->returns[s->depth]=0;}else s->done=1;}
+ else s->done=1;
+ break;
  case 0x70000000:s->data=p+16;s->size=size;s->done=1;break;
  default:s->done=1;break;
  }
@@ -13999,6 +14000,29 @@ checked_command: if(!valid) break;
   if(!done && index<0x1000) again=1; else again=0;
  } while(again);
 }
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma global_optimizer off
+void fn_803A87C8(void *arg0,void *arg1){
+ void fn_803A8004(void*,u8*,u32);
+ Stream87C8 state;
+ state.depth=0;state.done=0;state.data=0;state.size=0;state.returns[0]=0;state.returns[1]=0;
+ StreamParse87C8(&state,arg1);
+ do{
+ if(state.kind==0x10000000)fn_803A8004(arg0,state.data,state.size);
+ else if(state.kind==0x30000000)fn_803A8004(arg0,state.data,state.size);
+ else if(state.kind==0x40000000)fn_803A8004(arg0,state.data,state.size);
+ else if(state.kind==0)fn_803A8004(arg0,state.data,state.size);
+ else if(state.kind==0x20000000)fn_803A8004(arg0,state.data,state.size);
+ else if(state.kind==0x50000000)fn_803A8004(arg0,state.data,state.size);
+ else if(state.kind==0x60000000)fn_803A8004(arg0,state.data,state.size);
+ }while(StreamNext87C8(&state));
+}
+#pragma use_lmw_stmw reset
+#pragma pop
+
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline off
