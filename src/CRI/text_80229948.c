@@ -31638,7 +31638,6 @@ fn_8021C284((void*)(q+stride*arg1),lbl_803D253C+0x29,&a,&b,&c);
 void fn_80288144(void *arg0, s32 lo, s32 hi, u8 *work) {
     u32 *t = (u32 *)work;
     s32 i;
-    u32 step;
 
     if (hi == (s32)0x80000000) hi = 0x7FFFFFFF;
     if (lo == (s32)0x80000000) lo = 0x7FFFFFFF;
@@ -31647,7 +31646,7 @@ void fn_80288144(void *arg0, s32 lo, s32 hi, u8 *work) {
     if ((u32)lo == (u32)hi) {
         for (i = 17; i < 224; i++) t[i] = lo;
     } else {
-        for (i = 17, step = (u32)(hi - lo) / 207; i < 224; i++) t[i] = lo + (i - 17) * step;
+        for (i = 17; i < 224; i++) t[i] = lo + (i - 17) * ((u32)(hi - lo) / 207);
     }
     for (i = 224; i < 240; i++) t[i] = hi;
     for (i = 240; i < 256; i++) t[i] = 0x7FFFFFFF;
