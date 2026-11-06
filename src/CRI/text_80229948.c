@@ -20138,7 +20138,7 @@ void fn_8026B920(void *arg0) {
 }
 
 void fn_8026B930(void *arg0, s32 arg1) {
-    M2C_UNK fn_8026BE60();
+    void fn_8026BE60();
     M2C_UNK fn_8026BCBC();
 
     if (arg1 < 0) {
