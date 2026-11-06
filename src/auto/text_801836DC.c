@@ -2994,8 +2994,7 @@ extern "C" void fn_80186FD8(void *arg0) {
  q=M2C_FIELD(arg0,s32 *,0x64)==3 ? M2C_FIELD(arg0,void **,0xCC):M2C_FIELD(arg0,void **,0xB8);
  if(q) {
  f32 w2,z2,y2,x2;
- p=M2C_FIELD(lbl_8056FFBC,void **,0x50);
- p=(void *)(M2C_FIELD(arg0,u32 *,0x64)*16+(u32)p);
+ p=(u8 *)M2C_FIELD(lbl_8056FFBC,void **,0x50)+M2C_FIELD(arg0,u32 *,0x64)*16;
  M2C_FIELD(q,s32 *,0x90)=1;
  z2=M2C_FIELD(p,f32 *,0x9AC); y2=M2C_FIELD(p,f32 *,0x9A8); x2=M2C_FIELD(p,f32 *,0x9A4); w2=M2C_FIELD(p,f32 *,0x9B0);
  M2C_FIELD(q,f32 *,0xA0)=w2; M2C_FIELD(q,f32 *,0x94)=x2; M2C_FIELD(q,f32 *,0x98)=y2; M2C_FIELD(q,f32 *,0x9C)=z2;
@@ -9378,6 +9377,20 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
         return M2C_FIELD(entry, s32 *, 4);
     }
     return 0;
+}
+
+static inline void fn_80198684_GetMtx(void *obj, f32 *m, void *scale, s32 pos) {
+    M2C_UNK fn_8036AFF0(void *, void *, s32);
+    M2C_UNK fn_8039E414(void *, void *);
+    void *child = M2C_FIELD(obj, void **, 0x1A8);
+
+    if (child != NULL) {
+        fn_8036AFF0(child, m, pos);
+        fn_8039E414(m, m);
+        fn_8039E2A8((s32) m, (s32) m, scale);
+    } else {
+        fn_8039E28C((s32) m);
+    }
 }
 
 void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
