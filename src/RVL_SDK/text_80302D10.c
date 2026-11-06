@@ -257,9 +257,9 @@ typedef struct Locale {
 
 static inline BOOL isSame(s8 *path, s8 *string) {
     extern Locale lbl_8040B970;
+    s32 a, b;
+    BOOL big;
     while (*string != '\0') {
-        s32 a, b;
-        BOOL big;
         a = *string++;
         big = TRUE;
         if ((u32)a <= 0xFF) big = FALSE;
@@ -825,14 +825,14 @@ s32 fn_803039D0(const char *pathPtr) {
     extern char lbl_8056F750[8];
     extern char lbl_804201C8[];
     void OSPanic(const char *, int, const char *, ...);
+    s32 isDir;
+    const char *ptr;
     u32 dirLookAt;
     u32 i;
     const char *origPathPtr = pathPtr;
     const char *extentionStart;
     BOOL illegal;
     BOOL extention;
-    const char *ptr;
-    s32 isDir;
     u32 length;
 
     dirLookAt = lbl_80570478;
@@ -902,7 +902,7 @@ s32 fn_803039D0(const char *pathPtr) {
         return -1;
 
     next_hier:
-        if (!isDir) {
+        if (isDir == FALSE) {
             return (s32)i;
         }
         dirLookAt = i;
@@ -2325,7 +2325,8 @@ block=fn_80309270();lbl_80570530=(s32)block;
 if(lbl_805704AC){M2C_FIELD(block,s32*,12)=-1;previous=(void*)lbl_80570530;lbl_80570530=(s32)lbl_804E5D20;callback=M2C_FIELD(previous,void(**)(s32,void*),0x28);if(callback)callback(-1,previous);fn_80307250();return;}
 lbl_80570524=M2C_FIELD(block,u32*,8);
 if(lbl_80570524==32 || lbl_80570524==14 || lbl_80570524==35)lbl_805704B4=0;
-if(lbl_805704B4){
+if(!lbl_805704B4)goto motor;
+{
 state=lbl_805704B4;
 if((u32)(state-6)<=1)goto resume;
 if(state==2)goto case2;
@@ -2348,6 +2349,7 @@ goto done;
 case5:fn_80309DF0(lbl_8057051C,(void(*)(s32,s32))fn_80304B00);
 done:lbl_805704B4=0;return;
 }
+motor:
 if((u32)MotorState_80570510==2)goto motor2;
 if(MotorState_80570510==0)goto motor0;
 goto motorOther;
