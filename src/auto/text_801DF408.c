@@ -146,7 +146,7 @@ void fn_801DF678(void *arg0) {
     M2C_FIELD(temp_r3_5, s32 *, 4) = (s32) (M2C_FIELD(temp_r3_5, s32 *, 4) | 0x1000);
 }
 
-s32 fn_801DF6F8(void) {
+s32 fn_801DF6F8(void *arg0) {
  void *fn_80095D1C(M2C_UNK);
  void *p;
  s32 ready;
