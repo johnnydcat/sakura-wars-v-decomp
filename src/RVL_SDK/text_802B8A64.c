@@ -2012,7 +2012,7 @@ void fn_802C1490(s32 arg0, s32 arg1) {
 
 void fn_802C1990(void) {
     void OSRegisterShutdownFunction(void *);
-    M2C_UNK fn_802C1730(void);
+    void fn_802C1730(void);
     s32 fn_802CFC80();
     extern M2C_UNK lbl_80417548[4];
     extern s32 lbl_8056F644;
@@ -3991,8 +3991,8 @@ M2C_UNK memset(void*,s32,s32); M2C_UNK memcpy(void*,void*,s32);
 u8 *base=lbl_804AA480;
 s32 level,inner,busy;
 u8 count;
-u8 *buf,*address,*name,*key;
 DevLruNode *node;
+u8 *key,*name,*address,*buf;
 fn_802D33E0((s32)lbl_804198F4);
 level=OSDisableInterrupts();
 inner=OSDisableInterrupts();
@@ -4010,7 +4010,7 @@ node=node->newer; address+=0x46;name+=0x46;
 }
 inner=OSDisableInterrupts();count=lbl_804AA480[0x12];OSRestoreInterrupts(inner);
 lbl_804AAD38[0]=count;
-buf=lbl_804AB3E0+0x1000;memset(buf+1,0,0x204);
+buf=lbl_804AC3E0;memset(buf+1,0,0x204);
 if(arg0) {
 node=*(DevLruNode**)(lbl_804AA480+0x14);
 address=buf+1;name=buf+7;key=buf+0x47;
@@ -4019,8 +4019,8 @@ memcpy(address,node->dev+0x40,6);memcpy(name,node->dev,0x40);memcpy(key,node->de
 node=node->newer;address+=0x56;name+=0x56;key+=0x56;
 }
 inner=OSDisableInterrupts();count=lbl_804AA480[0x13];OSRestoreInterrupts(inner);
-lbl_804AB3E0[0x1000]=count;
-} else lbl_804AB3E0[0x1000]=0;
+lbl_804AC3E0[0]=count;
+} else lbl_804AC3E0[0]=0;
 base[0x11]=1;OSCreateAlarm(base+0x710);
 fn_8034B030(base+0x710,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*10),(void(*)(void))fn_802CF8C0);
 base[0x708]=4;OSRestoreInterrupts(level);
@@ -5607,26 +5607,26 @@ else {OSReport(lbl_8041A7F0);arg0|=0x80000000;__mtspr(1011,arg0);}
 }
 
 void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
+u8 *last=0;u16 i;
 u32 aligned=(size+3)&~3;
 u16 stride=aligned+12;
 u8 *base=lbl_804AC628+0x54;
 u8 *table=base+0x30000;
-u8 *last=0;u16 i;
-M2C_FIELD(table,u8**,-0x75e4+index*4)=buffer;
-M2C_FIELD(table,u8**,-0x75c0+index*4)=buffer+stride*count;
-M2C_FIELD(table,u16*,-0x759c+index*2)=stride;
-M2C_FIELD(table,u16*,-0x766c+index*16)=aligned;
-M2C_FIELD(table,u16*,-0x766a+index*16)=count;
-M2C_FIELD(table,u16*,-0x7668+index*16)=0;
-M2C_FIELD(table,u16*,-0x7666+index*16)=0;
-M2C_FIELD(table,u8**,-0x7674+index*16)=buffer;
+M2C_FIELD(table+index*4,u8**,-0x75e4)=buffer;
+M2C_FIELD(table+index*4,u8**,-0x75c0)=buffer+stride*count;
+M2C_FIELD(table+index*2,u16*,-0x759c)=stride;
+M2C_FIELD(table+index*16,u16*,-0x766c)=aligned;
+M2C_FIELD(table+index*16,u16*,-0x766a)=count;
+M2C_FIELD(table+index*16,u16*,-0x7668)=0;
+M2C_FIELD(table+index*16,u16*,-0x7666)=0;
+M2C_FIELD(table+index*16,u8**,-0x7674)=buffer;
 for(i=0;i<count;i++){
 buffer[5]=0xf0;buffer[4]=index;buffer[6]=0;
-M2C_FIELD(buffer,u32*,aligned+8)=0xddbaddba;
+*(u32*)(buffer+aligned+8)=0xddbaddba;
 *(u8**)buffer=buffer+stride;last=buffer;buffer=*(u8**)buffer;
 }
 *(u8**)last=0;
-M2C_FIELD(table,u8**,-0x7670+index*16)=last;
+M2C_FIELD(base+0x30000+index*16,u8**,-0x7670)=last;
 }
 
 void fn_802D5A00(void *arg0) {
