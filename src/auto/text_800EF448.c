@@ -27168,7 +27168,7 @@ void fn_80122828(s32 arg0) {
 }
 
 void fn_80122830(s32 arg0) {
-    M2C_UNK fn_80120BCC(s32);
+    void fn_80120BCC();
     fn_80120BCC(arg0 - 0x34);
 }
 
