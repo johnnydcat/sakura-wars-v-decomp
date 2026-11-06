@@ -7913,9 +7913,8 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
     extern const s32 lbl_803CC5B8[];
     s32 j;
     s16 x;
-    s16 state;
-    s32 sample;
     s32 hi;
+    s32 sample;
     u8 *p;
     s16 *out;
     s16 *hist;
@@ -7935,9 +7934,9 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
         if (sample & 0x8000) {
             return i;
         }
-        state = statep[0];
-        x = ((sample ^ state) & 0x1FFF) + 1;
-        statep[0] = (arg_sp8 + state * arg7) & 0x7FFF;
+        hi = statep[0];
+        x = ((sample ^ hi) & 0x1FFF) + 1;
+        statep[0] = (arg_sp8 + hi * arg7) & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
             sample = *(s8 *)p++;
@@ -39430,7 +39429,7 @@ s32 fn_80287C20(s32,s32,s32);
 void fn_80287204(void *arg0, void *arg1, void *arg2, s32 arg3) {
 u8 info[0x64];
 s32 params[8];
-s32 value, offset, stride;
+s32 value;
 void (*callback)(void *,void *,void *);
 memset(info,0,0x64);
 fn_80287340(arg0,arg1,info);
@@ -39443,10 +39442,8 @@ fn_80287C20((s32)arg0,(s32)arg1,(s32)(lbl_803D2230+0xFA));
 } else params[6]=value;
 if(fn_80286AA8(arg0,arg1)==1) params[7]=1; else params[7]=0;
 if(fn_802869F0(arg0)==1) {
-stride=M2C_FIELD(arg2,s32*,0x10);
-value=stride*(M2C_FIELD(arg2,s32*,0xC)-1);
-M2C_FIELD(arg2,s32*,4)+=value;
-M2C_FIELD(arg2,s32*,0x10)=-stride;
+M2C_FIELD(arg2,s32*,4)+=M2C_FIELD(arg2,s32*,0x10)*(M2C_FIELD(arg2,s32*,0xC)-1);
+M2C_FIELD(arg2,s32*,0x10)=-M2C_FIELD(arg2,s32*,0x10);
 }
 callback=*(void (**)(void *,void *,void *))((u8*)arg0+0x68);
 if(callback) callback(info,arg2,params);
