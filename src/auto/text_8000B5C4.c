@@ -384,6 +384,12 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
+typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
+static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
+    *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
+    v->x = x; v->y = y; v->z = z;
+}
+
 static inline f32 ReadSwapF32(f32 *p) {
     f32 v = *p;
     u32 u = __lwbrx(&v, 0);
@@ -19279,15 +19285,14 @@ void fn_800440F4(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
 }
 
-#pragma global_optimizer off
-void fn_80044218(void *input, f32 farg0) {
+#pragma global_optimizer on
+void fn_80044218(Unk80044218 *arg0, f32 farg0) {
 void fn_80044504(void *);
 s32 fn_80381544(f32);
 M2C_UNK fn_803A1308(void *,void *,void *);
 extern const f32 lbl_80571350,lbl_80571354,lbl_80571358;
-u32 start,n;
-void *arg0=input;
-s32 x,y,z;
+s32 z,y,x;
+u32 n,start;
 void *p;
 u32 u24; f32 v20;
 u32 u1C; f32 v18;
@@ -19299,27 +19304,27 @@ f32 c;
 f32 a;
 f32 b;
 u32 kind,mode;
-if(!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
-start=M2C_FIELD(arg0,u32 *,0x70); 
-while(M2C_FIELD(arg0,f32 *,0x7C)>=M2C_FIELD(arg0,f32 *,0x78)) {
-n=M2C_FIELD(M2C_FIELD(arg0,void **,0x74),u32 *,0x1C);
+if(!(arg0->flags&0x40000000)) {
+start=arg0->index; 
+while(arg0->elapsed>=arg0->duration) {
+n=M2C_FIELD(arg0->key,u32 *,0x1C);
 if((__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7))==0) {
-{ xv=M2C_FIELD(arg0,f32 *,0x60);yv=M2C_FIELD(arg0,f32 *,0x64);zv=M2C_FIELD(arg0,f32 *,0x68);wv=M2C_FIELD(arg0,f32 *,0x6C); M2C_FIELD(arg0,f32 *,0x40)=xv;M2C_FIELD(arg0,f32 *,0x44)=yv;M2C_FIELD(arg0,f32 *,0x48)=zv;M2C_FIELD(arg0,f32 *,0x4C)=wv; } goto integrate;
+{ xv=arg0->end[0];yv=arg0->end[1];zv=arg0->end[2];wv=arg0->end[3]; arg0->current[0]=xv;arg0->current[1]=yv;arg0->current[2]=zv;arg0->current[3]=wv; } goto integrate;
 }
-M2C_FIELD(arg0,f32 *,0x7C)-=M2C_FIELD(arg0,f32 *,0x78);
+arg0->elapsed-=arg0->duration;
 n=**M2C_FIELD(arg0,u32 ***,0x2C);
-if(M2C_FIELD(arg0,u32 *,0x70)==(__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7))-1) M2C_FIELD(arg0,u32 *,0x70)=0;
-else M2C_FIELD(arg0,u32 *,0x70)++;
-if(start==M2C_FIELD(arg0,u32 *,0x70)) { M2C_FIELD(arg0,u32 *,0)|=0x40000000; return; }
+if(arg0->index==(__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7))-1) arg0->index=0;
+else arg0->index++;
+if(start==arg0->index) { arg0->flags|=0x40000000; return; }
 fn_80044504(arg0);
 }
-remain=M2C_FIELD(arg0,f32 *,0x78)-M2C_FIELD(arg0,f32 *,0x7C);
-M2C_FIELD(arg0,f32 *,0x7C)=lbl_80571354;
-p=M2C_FIELD(arg0,void **,0x74);
-M2C_FIELD(arg0,f32 *,0x78)=remain;
+remain=arg0->duration-arg0->elapsed;
+arg0->elapsed=lbl_80571354;
+p=arg0->key;
+arg0->duration=remain;
 v20=M2C_FIELD(p,f32 *,0x10); u24=__lwbrx(&v20,0);
 if(*(f32*)&u24==lbl_80571350) {
-{ xv=M2C_FIELD(arg0,f32 *,0x60);yv=M2C_FIELD(arg0,f32 *,0x64);zv=M2C_FIELD(arg0,f32 *,0x68);wv=M2C_FIELD(arg0,f32 *,0x6C); M2C_FIELD(arg0,f32 *,0x40)=xv;M2C_FIELD(arg0,f32 *,0x44)=yv;M2C_FIELD(arg0,f32 *,0x48)=zv;M2C_FIELD(arg0,f32 *,0x4C)=wv; } goto integrate;
+{ xv=arg0->end[0];yv=arg0->end[1];zv=arg0->end[2];wv=arg0->end[3]; arg0->current[0]=xv;arg0->current[1]=yv;arg0->current[2]=zv;arg0->current[3]=wv; } goto integrate;
 }
 v8=M2C_FIELD(p,f32 *,0x14); uC=__lwbrx(&v8,0); c=*(f32*)&uC;
 mode=M2C_FIELD(p,u32 *,0x18);
@@ -19329,12 +19334,12 @@ kind=M2C_FIELD(p,u32 *,0xC);
 fn_800232F0(arg0,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),a,b,c);
 fn_803A1308((u8*)arg0+0x40,(u8*)arg0+0x50,(u8*)arg0+0x60);
 integrate:
-z=M2C_FIELD(arg0,s32 *,0x38)+fn_80381544(lbl_80571358*(M2C_FIELD(arg0,f32 *,0x48)*farg0));
-y=M2C_FIELD(arg0,s32 *,0x34)+fn_80381544(lbl_80571358*(M2C_FIELD(arg0,f32 *,0x44)*farg0));
-x=fn_80381544(lbl_80571358*(M2C_FIELD(arg0,f32 *,0x40)*farg0));
-M2C_FIELD(arg0,s32 *,0x34)=y;
-M2C_FIELD(arg0,s32 *,0x30)+=x;
-M2C_FIELD(arg0,s32 *,0x38)=z;
+z=arg0->angles[2]+fn_80381544(lbl_80571358*(arg0->current[2]*farg0));
+y=arg0->angles[1]+fn_80381544(lbl_80571358*(arg0->current[1]*farg0));
+x=fn_80381544(lbl_80571358*(arg0->current[0]*farg0));
+arg0->angles[1]=y;
+arg0->angles[0]+=x;
+arg0->angles[2]=z;
 }
 }
 #pragma global_optimizer reset
