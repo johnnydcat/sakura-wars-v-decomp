@@ -4271,7 +4271,7 @@ s32 fn_803914B0(s32 *arg0) {
     return (*arg0 * 0x90) + 0x114;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer reset
 #pragma dont_inline off
 void fn_803914D0(void *arg0,void *arg1,s32 arg2) {
 f32 fn_8039E128(f32);
