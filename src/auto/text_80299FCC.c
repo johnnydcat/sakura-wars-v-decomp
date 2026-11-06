@@ -94,8 +94,8 @@ lbl_80570188=1;
 return (NotifyList*)lbl_8048BF24;
 }
 static inline NotifyList *GetRangeListLocked(void) {
-RangeInterruptGuard guard;
 NotifyList *result;
+s32 irq=OSDisableInterrupts();
 if(lbl_80570188==0){
 NotifyList *list=(NotifyList*)lbl_8048BF24;
 InitRangeList(list);
@@ -103,6 +103,7 @@ __register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
 lbl_80570188=1;
 }
 result=(NotifyList*)lbl_8048BF24;
+OSRestoreInterrupts(irq);
 return result;
 }
 static inline RangeNode *RangeBegin() { return (RangeNode*)GetRangeList()->next; }
