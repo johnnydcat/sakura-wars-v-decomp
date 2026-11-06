@@ -1,6 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef struct CriErrorHistory { s32 errors[16]; } CriErrorHistory;
+typedef struct CriErrorHistory { u8 pad[0x3518]; s32 errors[16]; } CriErrorHistory;
 static inline void CriCopySamples35CA8(s16 *dst, s16 *src, s32 count) { for (; count > 0; count--) *dst++ = *src++; }
 extern u8 lbl_8046E730[], lbl_803CFFB0[];
 extern __declspec(section ".rodata") const f32 lbl_803D2220, lbl_803D2224;
@@ -5839,8 +5839,8 @@ s32 mix2,j;
 s8 *p=(s8*)arg0;
 s16 *outA=(s16*)arg2,*outB=(s16*)arg4;
 s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
-blocks=arg1/2;
 hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
+blocks=arg1/2;
 for(i=0;i<blocks;i++) {
 if((sample1=*(s16*)p)&0x8000)return i*2;
 x1=((sample1^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
@@ -5856,7 +5856,7 @@ hist4=((arg6*hist3+arg7*hist4)>>12)+(b2>>4)*x2;
 if((u32)(hist4+0x8000)>0xFFFF) {if(hist4 < -0x8000) hist4=-0x8000;else if(hist4>0x7FFF) hist4=0x7FFF;}
 mix1=(hist2+hist4)*7/10;
 if((u32)(mix1+0x8000)>0xFFFF) {if(mix1 < -0x8000) mix1=-0x8000;else if(mix1>0x7FFF) mix1=0x7FFF;}
-*outB=mix1;*outA=mix1;
+outB[0]=mix1;outA[0]=mix1;
 lo2=lbl_803CC5B8[b2&15];lo1=lbl_803CC5B8[b1&15];
 hist1=((arg6*hist2+arg7*hist1)>>12)+lo1*x1;
 if((u32)(hist1+0x8000)>0xFFFF) {if(hist1 < -0x8000) hist1=-0x8000;else if(hist1>0x7FFF) hist1=0x7FFF;}
@@ -5864,7 +5864,7 @@ hist3=((arg6*hist4+arg7*hist3)>>12)+lo2*x2;
 if((u32)(hist3+0x8000)>0xFFFF) {if(hist3 < -0x8000) hist3=-0x8000;else if(hist3>0x7FFF) hist3=0x7FFF;}
 mix2=(hist1+hist3)*7/10;
 if((u32)(mix2+0x8000)>0xFFFF) {if(mix2 < -0x8000) mix2=-0x8000;else if(mix2>0x7FFF) mix2=0x7FFF;}
-outB[1]=mix2;outA[1]=mix2;outB+=2;outA+=2;
+outB[1]=mix2;outB+=2;outA[1]=mix2;outA+=2;
 }
 p+=0x12;
 }
@@ -12373,11 +12373,12 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  }else if(arg1==0) {
  
 
- for(i=0;i<M2C_FIELD(base,s8*,3);p+=4,i++) {
+ for(i=0;M2C_FIELD(base,s8*,3)>i;i++) {
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x68)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0x10b));return;}
+ p+=4;
  }
  base[1]&=2;
  }else fn_80247528((s32)(lbl_803CE2E0+0x142));
@@ -15867,7 +15868,7 @@ u8 *g=lbl_8046E730;
 s32 valid,w,h;
 if(arg0) {s32 handle=fn_80253198(arg0); M2C_FIELD(g,void**,0x350C)=arg0;M2C_FIELD(g,s32*,0x3510)=handle;}
 else {arg0=0; M2C_FIELD(g,void**,0x350C)=0;M2C_FIELD(g,s32*,0x3510)=0;}
-if(arg1) {s32 n=M2C_FIELD(g,s32*,0x3514); *(s32 *)((u32)(g+0x3518)+(u32)(n*4))=arg1; if(n<15) M2C_FIELD(g,s32*,0x3514)=n+1;}
+if(arg1) {s32 n=M2C_FIELD(g,s32*,0x3514); *(s32 *)((u32)(n*4)+(u32)(g+0x3518))=arg1; if(n<15) M2C_FIELD(g,s32*,0x3514)=n+1;}
 switch(arg1) {
 case -3: case -2: sprintf((char*)g+0x3558,(char*)lbl_803CFFB0+0xE0,arg1);break;
 case (s32)0xFF000431: case (s32)0xFF000F5B: sprintf((char*)g+0x3558,(char*)lbl_803CFFB0+0xF1,arg1,fn_802728C4());break;
@@ -33102,10 +33103,10 @@ M2C_UNK fn_8028BC40(void *arg0) {
 #pragma global_optimizer on
 s32 fn_8028BC74(u8 *arg0,u8 *arg1,s32 arg2,s32 arg3,u8 *arg4) {
 extern void *lbl_80570108;
-u32 strlen(s8*);
-M2C_UNK memcpy(void*,const void*,u32);
-M2C_UNK memset(void*,s32,s32);
-void fn_80249918(void*,s32,void*);
+u32 strlen(s8 *);
+M2C_UNK memcpy();
+M2C_UNK memset();
+void fn_80249918();
 s8 buf[512];
 s32 i,j,start,len,n;
 u8 *p;
@@ -33115,9 +33116,8 @@ if(arg2<1||arg3<1)return 0;
 if(strlen((s8*)arg4)>512)return 0;
 memset(buf,0,512);
 for(i=0;i<512;i++){
-u8 c=arg4[i];
-if((s8)c==':'||(s8)c==0)break;
-buf[i]=c;
+if((s8)arg4[i]==':'||(s8)arg4[i]==0)break;
+buf[i]=arg4[i];
 }
 len=strlen(buf)+1;
 if((s8)arg4[i]==0){
@@ -33134,9 +33134,8 @@ if(arg2<len)return 0;
 memcpy(arg0,buf,len);
 start=i+1;
 for(j=start;j<512;j++){
-u8 c=arg4[j];
-if((s8)c==':'||(s8)c==0)break;
-buf[j-start]=c;
+if((s8)arg4[j]==':'||(s8)arg4[j]==0)break;
+buf[j-start]=arg4[j];
 }
 buf[j-(i+1)]=0;
 len=strlen(buf)+1;
@@ -33146,8 +33145,7 @@ if(arg0){
 n=strlen((s8*)arg0)+1;
 p=arg0;
 for(j=0;j<n;j++){
-u8 c=*p;
-if((u8)(c-'a')<=25)*p=c-32;
+if((u8)(*p-'a')<=25)*p-=32;
 p++;
 }
 }
