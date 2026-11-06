@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct MeshBlock89A68 { u32 words[7]; } MeshBlock89A68;
 typedef struct AttributeEmitters8038B8B4 { s32 count; void (*emit[12])(s32,s16); } AttributeEmitters8038B8B4;
 extern s32 lbl_8056FB14, lbl_8056FB60;
 typedef struct PaletteDesc98D20 { u32 type,bits,count,size; } PaletteDesc98D20;
@@ -1117,6 +1118,68 @@ if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); fn_8039EBF
 if(src->unk14) { dst->unk14=(void*)fn_80388CF0(src->count*16); fn_8039EBFC(dst->unk14,src->unk14,src->count*16); }
 if(src->unk18) { dst->unk18=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->unk18,src->unk18,src->count*8); }
 if(src->items) { dst->items=(void*)fn_80388CAC(src->count24*24); fn_8039EBFC(dst->items,src->items,src->count24*24); }
+}
+
+void fn_80389A68(void *dst, s32 arg1) {
+ Mesh803898D0 *arg0=dst;
+ M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
+ void fn_803893C8(void*,void*,void*,u32,u32,u32,u32,u32);
+ extern f32 lbl_805758E8;
+ f32 weights[6][9];
+ Mesh803898D0 out;
+ u32 i,j,k,offset,pos,srcpos,flags;
+ void *node,*table,*entry,*part;
+ Mesh803898D0 *mesh;
+ fn_8039EBF0((s32)weights,0xD8);
+ {
+ u8 *base=(u8*)arg1;
+ f32 *w=&weights[0][0];
+ for(i=0;i<6;i++,base+=36,w+=9) {
+  u8 *p=(u8*)arg1,*v=base;
+  f32 *q=w;
+  for(j=0;j!=M2C_FIELD(arg1,u32*,4);j++,p+=4,v+=4,q++) {
+   if(**M2C_FIELD(p,u32***,8)&(1<<(i+8))) {
+    q[1]=M2C_FIELD(v,f32*,0x3C);
+    w[0]=M2C_FIELD(base,f32*,0x38);
+   } else { q[1]=lbl_805758E8; w[0]=lbl_805758E8; }
+  }
+  w[0]-=lbl_805758E8;
+ }
+ }
+ fn_803898D0(&out,arg0);
+ fn_803893C8(&out,arg0,weights,0xFF00,0,0,0,arg0->count);
+ for(i=0;i!=M2C_FIELD(arg1,u32*,4);i++) {
+  node=*M2C_FIELD(arg1,void***,8+i*4);
+  flags=M2C_FIELD(node,u32*,0);
+  table=M2C_FIELD(node,void***,8)[lbl_8056D620[1]];
+  if(table) {
+   table=M2C_FIELD(table,void**,12+lbl_8056D620[2]*4);
+   if(table) {
+    if(lbl_8056D620[4]>=M2C_FIELD(table,u32*,0)) return;
+    entry=M2C_FIELD(table,void***,4)[lbl_8056D620[4]];
+    if(entry) {
+     mesh=M2C_FIELD(entry,Mesh803898D0**,16);
+     if(arg0->count==mesh->count) fn_803893C8(&out,mesh,weights,flags,i+1,0,0,mesh->count);
+     else {
+      pos=0; srcpos=0;
+      for(k=0,offset=0;k<M2C_FIELD(entry,u16*,0);k++,offset+=20) {
+       part=M2C_FIELD(entry,u8**,4)+offset;
+       if(M2C_FIELD(part,u8*,7)) {
+        if(srcpos<mesh->count) {
+         u32 n=mesh->count-srcpos;
+         if(M2C_FIELD(part,u32*,16)<n) n=M2C_FIELD(part,u32*,16);
+         fn_803893C8(&out,mesh,weights,flags,i+1,pos,srcpos,n);
+        }
+        srcpos+=M2C_FIELD(part,u32*,16);
+       } else fn_803893C8(&out,arg0,weights,flags,i+1,pos,pos,M2C_FIELD(part,u32*,16));
+       pos+=M2C_FIELD(part,u32*,16);
+      }
+     }
+    }
+   }
+  } else fn_803893C8(&out,arg0,weights,flags,i+1,0,0,arg0->count);
+ }
+ *arg0=out;
 }
 
 void *fn_8038A62C(Mesh803898D0 *arg0, f32 (*arg1)[12]) {
@@ -3069,8 +3132,7 @@ extern f32 lbl_80575960,lbl_80575964,lbl_80575968,lbl_8057596C;
 s32 fn_8039006C(s32*,s32);
 u32 flags=M2C_FIELD(arg2,u32*,0);
 f32 weights[2]={1.0f,0.0f}; u8 *curves[2]; s32 missing[2]; s32 indices[2];
-s32 index; s32 frame; s32 **nodes; u32 mask;
-f32 *weight; u8 **curve; s32 n; u8 *data; s32 *times; f32 *values; u32 i; s32 slot; f32 span,t;
+s32 slot; u32 j; s32 *write; f32 *weight; u8 **curve; s32 n; s32 *times; u8 *data; f32 *values; u32 i; u32 mask; s32 **nodes; s32 frame; s32 index; f32 span,t;
 
 if((flags>>8)&3)return 0;
 data=M2C_FIELD(arg2,u8**,0xC);
@@ -3086,27 +3148,27 @@ t=(farg0-fn_8039AE58(times[n]))/span;
 *weight=t*(values[n+1]-values[n])+values[n];
 }
 nodes=M2C_FIELD(arg1,s32***,8);
-missing[0]=index==0?1:nodes[index-1]==0;
+missing[0]=index==0?1:M2C_FIELD(nodes,s32**,(u32)(index-1)*4)==0;
 missing[1]=nodes[index]==0;
-indices[0]=missing[0]?-1:index-1; indices[1]=missing[1]?-1:index;
+{s32 a; s32 b; a=-1; if(!missing[0])a=index-1; indices[0]=a; b=-1; if(!missing[1])b=index; indices[1]=b;}
 mask=0;
 if(!missing[0])mask=(*nodes[indices[0]]>>8)&255;
 if(!missing[1])mask|=(*nodes[indices[1]]>>8)&255;
 if(!fn_8038F4D8(arg0))return 0;
-slot=1;
-for(i=0;i<2;i++){
-if(!missing[i]){arg3[i]=(s32)nodes[indices[i]];fn_8038F9FC((void*)arg0,slot,(s32)&arg3[i]);slot++;}
+slot=1;write=arg3;
+for(i=0;i<2;i++,write++){
+if(!missing[i]){*write=(s32)nodes[indices[i]];fn_8038F9FC((void*)arg0,slot,(s32)&arg3[i]);slot++;}
 }
 fn_8038F950((void*)arg0,lbl_80575968);
-for(i=0;i!=6;i++){
-if(mask&(1<<i)){
+for(j=0;j!=6;j++){
+if(mask&(1<<j)){
 if(missing[0]){
 if(missing[1])return 0;
-fn_8038F9DC((void*)arg0,i,0,weights[0]);fn_8038F9DC((void*)arg0,i,1,weights[1]);
+fn_8038F9DC((void*)arg0,j,0,weights[0]);fn_8038F9DC((void*)arg0,j,1,weights[1]);
 }else if(missing[1]){
-fn_8038F9DC((void*)arg0,i,1,weights[0]);fn_8038F9DC((void*)arg0,i,0,weights[1]);
+fn_8038F9DC((void*)arg0,j,1,weights[0]);fn_8038F9DC((void*)arg0,j,0,weights[1]);
 }else{
-fn_8038F9DC((void*)arg0,i,0,lbl_8057596C);fn_8038F9DC((void*)arg0,i,1,weights[0]);fn_8038F9DC((void*)arg0,i,2,weights[1]);
+fn_8038F9DC((void*)arg0,j,0,lbl_8057596C);fn_8038F9DC((void*)arg0,j,1,weights[0]);fn_8038F9DC((void*)arg0,j,2,weights[1]);
 }
 }
 }
