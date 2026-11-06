@@ -1,5 +1,7 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_804AA450[];
+extern const u8 lbl_803D7B60[];
 extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
@@ -2882,6 +2884,35 @@ fn_802D33E0((s32)lbl_804199DC);
 fn_802D0CC0();
 }
 
+void fn_802D0650(s32 arg0) {
+ void fn_802D33E0(s32,...);
+ void fn_802E1240(void (*)(void));
+ void fn_802E223C(u16,u8,void*,void (*)(void));
+ M2C_UNK memcpy(void*,void*,s32);
+ void fn_802D0620(void);
+ extern u8 lbl_80419158[];
+ extern u8 lbl_805703C5,lbl_805703C6;
+ u8 *base=lbl_80419158;
+ u8 msg[0x100];
+ s32 n;
+ u8 count;
+ s32 bytes;
+ if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
+  fn_802D33E0((s32)(base+0x8B0));
+  fn_802E1240(fn_802D0620);
+  return;
+ }
+ n=0x13;
+ if((u8)lbl_805703C6-(u8)lbl_805703C5<0x13) n=(u8)lbl_805703C6-(u8)lbl_805703C5;
+ count=(u8)n;
+ msg[0]=(u8)n;
+ bytes=count*0xD;
+ memcpy(msg+1,base+0x1A4+(u8)lbl_805703C5*0xD+1,bytes);
+ lbl_805703C5=(u8)((u8)lbl_805703C5+count);
+ fn_802D33E0((s32)(base+0x8C0));
+ fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
+}
+
 void fn_802D0B60(void) {
 void fn_802D33E0(s32,...);void fn_802D09A0(void);
 void fn_802E223C(u16,u8,void *,void (*)(void));
@@ -2897,16 +2928,15 @@ void fn_802D0BC0(void) {
     void fn_802D0B60(void);
     void fn_802E223C(u16, u8, void *, void (*)(void));
     extern u8 lbl_80419158[];
+    extern u8 lbl_80419240[8];
     extern s32 __OSInIPL;
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
     extern s32 lbl_805703D0;
-    u8 *p;
 
     fn_802D33E0((s32)(lbl_80419158 + 0x938));
-    p = lbl_80419158 + 0xE8;
-    lbl_805703C8 = (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + lbl_80419158[0xE8];
-    lbl_805703D0 = (((((p[7] << 8) + p[6]) << 8) + p[5]) << 8) + p[4];
+    lbl_805703C8 = (((((lbl_80419240[3] << 8) + lbl_80419240[2]) << 8) + lbl_80419240[1]) << 8) + lbl_80419240[0];
+    lbl_805703D0 = (((((lbl_80419240[7] << 8) + lbl_80419240[6]) << 8) + lbl_80419240[5]) << 8) + lbl_80419240[4];
     if (__OSInIPL != 0) {
         fn_802D33E0((s32)(lbl_80419158 + 0x954));
         fn_802E223C(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
