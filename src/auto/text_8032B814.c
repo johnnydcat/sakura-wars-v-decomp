@@ -95,6 +95,77 @@ s32 fn_8032B870(void) {
 }
 
 #pragma push
+#pragma global_optimizer off
+#pragma cplusplus on
+extern "C" void *fn_8032B880(void *arg0,void *arg1,void *arg2) {
+extern u8 lbl_8042408C[];
+extern s32 lbl_804E73B8[];
+u16 count;
+u8 quotient,mode;
+void *font,*resource,*mem;
+const char *name;
+u8 *table;
+fn_8032A2D0(arg0,arg1,arg2);
+M2C_FIELD(arg0,void**,0)=lbl_8042408C;
+fn_80215630((u8*)arg0+0xD8,fn_80327390,fn_803250B0,4,2);
+M2C_FIELD(arg0,f32*,0xE4)=lbl_803D84A0[0];
+M2C_FIELD(arg0,f32*,0xE8)=lbl_803D84A0[0];
+count=(u32)M2C_FIELD(arg1,u16*,0x4C)>>1;
+if(count) count--;
+M2C_FIELD(arg0,s32*,0xD4)=0;
+M2C_FIELD(arg0,u16*,0xF8)=0;
+quotient=M2C_FIELD(arg0,u8*,0xFC)/3;
+M2C_FIELD(arg0,u16*,0xFA)=0;
+M2C_FIELD(arg0,void**,0xE0)=0;
+Size8032B814 zero(lbl_803D84A0[0],lbl_803D84A0[0]);
+M2C_FIELD(arg0,f32*,0xE4)=zero.x;
+M2C_FIELD(arg0,f32*,0xE8)=zero.y;
+M2C_FIELD(arg0,f32*,0xEC)=lbl_803D84A0[0];
+M2C_FIELD(arg0,f32*,0xF0)=lbl_803D84A0[0];
+M2C_FIELD(arg0,u32*,0xF4)=0;
+mode=(u8)(quotient*3+1)%3;
+M2C_FIELD(arg0,u8*,0xFC)=mode+3;
+memset((u8*)arg0+0xFD,0,1);
+if(count) ((Base8032B814*)arg0)->v5C(count);
+count=M2C_FIELD(arg1,u16*,0x4E);
+if(count>=2 && M2C_FIELD(arg0,void**,0xD4)) ((Base8032B814*)arg0)->fn70((s32)((u8*)arg1+M2C_FIELD(arg1,u32*,0x58)),0,(u16)((count>>1)-1));
+M2C_FIELD(arg0,u32*,0xD8)=M2C_FIELD(arg1,u32*,0x5C);
+M2C_FIELD(arg0,u32*,0xDC)=M2C_FIELD(arg1,u32*,0x60);
+M2C_FIELD(arg0,f32*,0xE4)=M2C_FIELD(arg1,f32*,0x64);
+M2C_FIELD(arg0,f32*,0xE8)=M2C_FIELD(arg1,f32*,0x68);
+M2C_FIELD(arg0,u8*,0xFC)=M2C_FIELD(arg1,u8*,0x54);
+M2C_FIELD(arg0,f32*,0xF0)=M2C_FIELD(arg1,f32*,0x6C);
+M2C_FIELD(arg0,f32*,0xEC)=M2C_FIELD(arg1,f32*,0x70);
+table=M2C_FIELD(arg2,u8**,4)+12;
+name=(const char *)(table+M2C_FIELD(table,u32*,M2C_FIELD(arg1,u16*,0x52)*8));
+font=M2C_FIELD(arg2,Resource8032B814**,12)->find(name);
+if(font) M2C_FIELD(arg0,void**,0xE0)=font;
+else {
+resource=M2C_FIELD(arg2,Resource8032B814**,12)->get(0x666F6E74,name,0);
+if(resource) {
+mem=fn_803427D0(lbl_804E73B8[0],0x18);
+if(mem) {
+font=mem;
+if(mem) font=fn_80331350(mem);
+fn_803313F0(font,resource);
+M2C_FIELD(arg0,void**,0xE0)=font;
+M2C_FIELD(arg0,u8*,0xFD)|=0x80;
+}
+}
+}
+mem=fn_803427D0(lbl_804E73B8[0],0x5C);
+if(mem) {
+table=M2C_FIELD(arg2,u8**,8);
+table+=M2C_FIELD(table,u32*,12+M2C_FIELD(arg1,u16*,0x50)*4);
+if(mem) mem=fn_803273A0(mem,table,arg2);
+M2C_FIELD(arg0,void**,0x28)=mem;
+}
+return arg0;
+#pragma cplusplus reset
+}
+#pragma pop
+
+#pragma push
 #pragma sdata_threshold 0
 #pragma sdata2_threshold 0
 #pragma cplusplus on
