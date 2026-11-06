@@ -2,6 +2,12 @@
 #include "common.h"
 
 #pragma cplusplus on
+struct QueryBase { u32 unk0; };
+struct QueryObj : QueryBase {
+    virtual s32 slot0(s32);
+    virtual s32 slot1(s32);
+    virtual s32 slot2(s32);
+};
 struct ObjBase {
     u8 pad[0x10];
 };
@@ -103,16 +109,12 @@ s32 fn_80097A10(void *arg0, void *arg1) {
     M2C_UNK fn_800AE038(s32, s32);
     s32 fn_800AEC00(s32, s32, M2C_UNK);
     s32 sp8;
-    s32 temp_r0;
-    s32 temp_r5;
 
-    temp_r0 = M2C_FIELD(arg1, s32 *, 8);
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x1C);
-    M2C_FIELD(arg0, s32 *, 0x24) = temp_r0;
-    if (temp_r5 != 0) {
-        fn_800AE038(temp_r5, temp_r0);
+    M2C_FIELD(arg0, s32 *, 0x24) = M2C_FIELD(arg1, s32 *, 8);
+    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
+        fn_800AE038(M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(arg0, s32 *, 0x24));
     } else {
-        M2C_FIELD(arg0, s32 *, 0x1C) = fn_800AEC00(M2C_FIELD(arg0, s32 *, 0x20), temp_r0, 0);
+        M2C_FIELD(arg0, s32 *, 0x1C) = fn_800AEC00(M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, s32 *, 0x24), 0);
     }
     if ((s32) M2C_FIELD(arg1, s32 *, 4) >= 2) {
         sp8 = M2C_FIELD(arg1, s32 *, 0xC);
