@@ -8581,6 +8581,66 @@ if(map!=255 && !(M2C_FIELD(gx,u32*,0x5E4)&(1<<coord)) && (M2C_FIELD(data,u32*,0x
 }
 }
 }
+
+void __GXSetTmemConfig(u32 config) {
+    switch (config) {
+    case 2:
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8C0D8000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x900DC000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8D0D8800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x910DC800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8E0D9000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x920DD000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8F0D9800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x930DD800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAC0DA000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB00DC400;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAD0DA800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB10DCC00;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAE0DB000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB20DD400;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAF0DB800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB30DDC00;
+        break;
+    case 1:
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8C0D8000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x900DC000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8D0D8800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x910DC800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8E0D9000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x920DD000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8F0D9800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x930DD800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAC0DA000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB00DE000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAD0DA800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB10DE800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAE0DB000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB20DF000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAF0DB800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB30DF800;
+        break;
+    default:
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8C0D8000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x900DC000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8D0D8400;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x910DC400;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8E0D8800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x920DC800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x8F0D8C00;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0x930DCC00;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAC0D9000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB00DD000;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAD0D9400;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB10DD400;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAE0D9800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB20DD800;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xAF0D9C00;
+        *(volatile u8 *)0xCC008000 = 0x61; *(volatile u32 *)0xCC008000 = 0xB30DDC00;
+        break;
+    }
+}
+
 #pragma dont_inline reset
 void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
     extern void *__GXData;
