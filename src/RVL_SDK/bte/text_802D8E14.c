@@ -12,6 +12,7 @@ return 0;
 #pragma pop
 typedef struct BteHidRecord { u8 active,address[6],pad7; u16 flags; u8 padA[6]; u8 state,unk11,unk12,pad13; u16 control,interrupt,unk18,unk1A; u8 rest[24]; } BteHidRecord;
 extern u8 lbl_8041E600[],lbl_8041E628[];
+typedef struct BteLinkControl { u32 flags; s32 state; u8 pad8[0x20]; u16 handle; } BteLinkControl;
 typedef struct SdpStoredAttribute { u32 length; u8 *value; u16 id; u16 type; } SdpStoredAttribute;
 extern u8 lbl_8041B6B0[];
 typedef struct BteU16Five { u16 a, b, c, d, e; } BteU16Five;
