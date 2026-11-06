@@ -3740,13 +3740,6 @@ fn_80151CFC(arg0,11,fn_801523E0(arg0,(s32)arg1,3));
 #pragma use_lmw_stmw reset
 
 #pragma push
-#pragma opt_strength_reduction off
-#pragma opt_propagation off
-static inline s32 Select52358(s32 flag) {
-    s32 which = 5;
-    if (flag) which = 4;
-    return which;
-}
 void fn_80152358(void *arg0, s32 arg1) {
     M2C_UNK fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
