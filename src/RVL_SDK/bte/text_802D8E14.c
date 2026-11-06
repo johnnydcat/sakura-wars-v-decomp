@@ -39,12 +39,15 @@ return p;
 }
 
 extern u8 lbl_8041D5C0[];
+#pragma push
+#pragma dont_inline off
 static inline u8 *BteHidEntryByIndex(u8 index) {
 extern u8 lbl_804DBB98[];
 u8 *entry;
 if(lbl_804DBB98[0x400] && index<=16 && *(entry=lbl_804DBB98+index*0x34)) return entry;
 return 0;
 }
+#pragma pop
 
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
@@ -1288,7 +1291,8 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
- p=fn_802D5A20((M2C_FIELD(lbl_804D8AF8,s32*,8)=0,0x110));
+ M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
+ p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
   fn_802D92C0((s32)p);
@@ -4706,6 +4710,7 @@ return result;
 }
 #pragma global_optimizer reset
 
+#pragma global_optimizer off
 void fn_802E347C(void *arg0, s32 arg1) {
     s32 fn_8021864C(void *, void *, s32);
     u8 fn_802E435C(void *, void *, s32, s32, s32);
@@ -4714,32 +4719,26 @@ void fn_802E347C(void *arg0, s32 arg1) {
     u8 *p;
     u32 i;
     u8 *found;
-
-    found = NULL;
+    found = 0;
     if (M2C_FIELD(lbl_804D8ED8, u8 *, 0x27C0) >= 3) {
         ((void (*)(void *, const void *, u8, u8, u8, u8, u8, u8)) fn_802D8840)
             ((void *) 0xd0002, lbl_8041BDF4, ((u8 *) arg0)[0], ((u8 *) arg0)[1],
              ((u8 *) arg0)[2], ((u8 *) arg0)[3], ((u8 *) arg0)[4], ((u8 *) arg0)[5]);
     }
     for (i = 0, p = lbl_804D8ED8 + 0x16E4; i < 0xC; i++, p += 0x1C) {
-        if (M2C_FIELD(p, u8 *, 0x1A) == 0) {
-            continue;
+        if (p[0x1A]) {
+            switch (fn_8021864C(p + 0xA, arg0, 6)) {
+            default: break;
+            case 0: goto found;
+            }
         }
-        if (fn_8021864C(p + 0xA, arg0, 6) != 0) {
-            continue;
-        }
-        goto found;
     }
-    p = NULL;
+    p = 0;
 found:
-    if (p != NULL) {
-        found = p + 8;
-    }
+    if (p) found = p + 8;
     fn_802E435C(arg0, found, 1, 0x28, arg1);
 }
-
-#pragma push
-#pragma global_optimizer on
+#pragma global_optimizer reset
 s32 fn_802E3564(void) {
  u8 fn_802EC248(void *); extern u8 lbl_804D8ED8[]; extern u8 lbl_8041BE34[];
  u8 *base=lbl_804D8ED8;
@@ -7017,7 +7016,7 @@ void fn_802E99DC(u8 *arg0) {
 #pragma dont_inline reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_802E9ADC(u8 *arg0) {
  void *memcpy(void *,const void *,u32);
  void fn_802E58C0(u8,void *,s32,void *);
@@ -7283,7 +7282,6 @@ s32 fn_802EA404(void) {
     u8 cfg[2];
     u16 mode;
     u16 *p;
-    u16 id;
 
     handle = 0;
     mode = 0x1002;
@@ -7301,8 +7299,7 @@ s32 fn_802EA404(void) {
     fn_802FED40(handle, 5, 1, &mode);
     cfg[0] = 0;
     cfg[1] = 1;
-    id = 0x8001;
-    fn_802FE9A8(handle, id, 1, 2, cfg);
+    fn_802FE9A8(handle, (u16)(handle + 0x8001 - handle), 1, 2, cfg);
     return 1;
 }
 #pragma pop
@@ -8889,20 +8886,22 @@ u8 fn_802EE8FC(void) {
     M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
     void fn_802F10B8(void);
     extern u8 lbl_804DBB98[];
-    u8 *base = lbl_804DBB98; u8 *p; s32 offset;
     u32 i;
-    if (!base[0x400]) return 1;
+    if (!lbl_804DBB98[0x400]) return 1;
     for (i = 0; i < 16; i++) {
-        u8 *b2 = base; u8 *p2;
-        if (b2[0x400] && i <= 16 && (p2 = b2 + (offset = i * 0x34), p2[0])) {
-            p2[12] = 1; fn_802D8E00(p2 + 0x1C);
-            if (p2[10] == 1) {
-                p2[12] = 1; fn_802EF1FC(i);
+        u8 *p = BteHidEntryByIndex(i);
+        if (p) {
+            u8 *q = BteHidEntryByIndex(i);
+            if (q) {
+                q[12] = 1; fn_802D8E00(q + 0x1C);
+                if (q[10] == 1) {
+                    q[12] = 1; fn_802EF1FC((u8)i);
+                }
             }
-            p2[0] = 0;
-            p2[0x10] = 0;
-            *(u16 *)(p2 + 0x16) = 0;
-            *(u16 *)(p2 + 0x14) = 0;
+            p[0] = 0;
+            p[0x10] = 0;
+            *(u16 *)(p + 0x16) = 0;
+            *(u16 *)(p + 0x14) = 0;
         }
     }
     fn_802F10B8();
