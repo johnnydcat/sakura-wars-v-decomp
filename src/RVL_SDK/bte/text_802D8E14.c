@@ -2341,6 +2341,7 @@ void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
         }
     }
 }
+#pragma pop
 
 s32 fn_802E7D6C(void) {
     void *fn_802E0E18();
@@ -3265,7 +3266,7 @@ u8 fn_802EEDDC(u32 arg0) {
  if(!base[0x400])return 1;
  if(arg0>16 || (offset=arg0*0x34,p=base+offset,!p[0]))return 5;
  p[12]=1;fn_802D8E00(p+0x1C);
- if(base[offset+10]!=1)return 4;
+ if(p[10]!=1)return 4;
  base[offset+12]=1;return fn_802EF1FC(arg0);
 }
 
@@ -4575,39 +4576,37 @@ void *fn_802FDAD4(void **arg0, u32 arg1) {
 
 void *fn_802FDAFC(void *arg0, u16 arg1, void *arg2) {
     void *x;
-    void *y;
-    void *z;
-    u16 v;
+    void *p;
 
-    if (arg2 != NULL) {
-        x = M2C_FIELD(arg2, void **, 4);
-    } else {
+    if (arg2 == 0) {
         x = M2C_FIELD(arg0, void **, 8);
+    } else {
+        x = M2C_FIELD(arg2, void **, 4);
     }
-    while (x != NULL) {
-        y = M2C_FIELD(x, void **, 0);
-        while (y != NULL) {
-            v = M2C_FIELD(y, u16 *, 4);
-            if (v == 1) {
-                if ((M2C_FIELD(y, u16 *, 6) >> 12) == 6) {
-                    z = M2C_FIELD(y, void **, 8);
-                    while (z != NULL) {
-                        v = M2C_FIELD(z, u16 *, 6);
-                        if (((v >> 12) == 3) && ((v & 0xFFF) == 2) &&
-                            ((u16) M2C_FIELD(z, u16 *, 8) == arg1)) {
+    while (x != 0) {
+        p = M2C_FIELD(x, void **, 0);
+        while (p != 0) {
+            if (M2C_FIELD(p, u16 *, 4) == 1) {
+                if ((M2C_FIELD(p, u16 *, 6) >> 12) == 6) {
+                    p = M2C_FIELD(p, void **, 8);
+                    while (p != 0) {
+                        if (((M2C_FIELD(p, u16 *, 6) >> 12) == 3) &&
+                            ((M2C_FIELD(p, u16 *, 6) & 0xFFF) == 2) &&
+                            (M2C_FIELD(p, u16 *, 8) == arg1)) {
                             return x;
                         }
-                        z = M2C_FIELD(z, void **, 0);
+                        p = M2C_FIELD(p, void **, 0);
                     }
+                    break;
                 }
-            } else if (v == 3) {
-                v = M2C_FIELD(y, u16 *, 6);
-                if (((v >> 12) == 3) && ((v & 0xFFF) == 2) &&
-                    ((u16) M2C_FIELD(y, u16 *, 8) == arg1)) {
+            } else if (M2C_FIELD(p, u16 *, 4) == 3) {
+                if (((M2C_FIELD(p, u16 *, 6) >> 12) == 3) &&
+                    ((M2C_FIELD(p, u16 *, 6) & 0xFFF) == 2) &&
+                    (M2C_FIELD(p, u16 *, 8) == arg1)) {
                     return x;
                 }
             }
-            y = M2C_FIELD(y, void **, 0);
+            p = M2C_FIELD(p, void **, 0);
         }
         x = M2C_FIELD(x, void **, 4);
     }
