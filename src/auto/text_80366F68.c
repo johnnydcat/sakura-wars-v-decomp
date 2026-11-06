@@ -7481,6 +7481,7 @@ return arg0;
 #pragma global_optimizer off
 #pragma peephole on
 #pragma opt_propagation on
+#pragma opt_strength_reduction on
 void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
  void fn_803981D4(void*);void fn_80398268(void*);void fn_8037195C(void*);void fn_8037404C(void*);
  s32 fn_80373BCC(s32,s32*,s32*,s32*,s32*);
@@ -7493,8 +7494,11 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  extern u8 lbl_803D9DF0[];
  extern s32 lbl_80570A20;
  s32 d,c,b,a;
- u32 type,dataSize;
- s32 headerSize,size,count,i,offset;
+ s32 count,headerSize;
+ u32 dataSize;
+ s32 size;
+ u32 type;
+ s32 i,offset,total;
  void *p,*slot;
  u64 id;
  M2C_FIELD(arg0,s32*,4)=0;
@@ -7527,7 +7531,7 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  if(!fn_80373BCC(arg4,&a,&c,&b,&d)){
  fn_80379EB8(lbl_803D9DF0);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
  }
- id=M2C_FIELD(&lbl_80570A20,u64*,0);M2C_FIELD(&lbl_80570A20,u64*,0)=id+1;
+ id=M2C_FIELD(&lbl_80570A20,u64*,0)++;
  M2C_FIELD(arg0,u32*,0x54)=(u32)id;M2C_FIELD(arg0,u32*,0x50)=id>>32;
  M2C_FIELD(arg0,u16*,0xDC)=d;M2C_FIELD(arg0,u16*,0xDE)=c;M2C_FIELD(arg0,u16*,0xE0)=b;
  if(!fn_803985B8((u8*)arg0+0x68,a,arg2,arg3,0)){
@@ -7542,16 +7546,17 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  fn_80379EB8(lbl_803D9DF0);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
  }
  headerSize=(d*b)/8;dataSize=(u32)(arg3*arg2*c)>>3;
- size=20;if(type!=0xF4000000)size=headerSize+dataSize;
- for(i=0,offset=0;i<count;i++,offset+=4){
- slot=(u8*)arg0+offset;
+ total=headerSize+dataSize;size=20;if(type!=0xF4000000)size=total;
+ for(i=0;i<count;i++){
+ slot=(u8*)arg0+i*4;
  p=((void*(*)(void*,s32))fn_80373AEC)(M2C_FIELD(arg0,void**,0x3C),size);
  M2C_FIELD(slot,void**,0x48)=p;
  if(!p){
+ offset=i*4;
  while(i>0){
- --i;offset-=4;slot=(u8*)arg0+offset;
- if(M2C_FIELD(slot,s32*,0x48)){
- fn_80373B0C(M2C_FIELD(arg0,s32*,0x3C),M2C_FIELD(slot,s32*,0x48)-M2C_FIELD(slot,s32*,0x58));
+ --i;offset-=4;
+ if(M2C_FIELD((u8*)arg0+offset,s32*,0x48)){
+ fn_80373B0C(M2C_FIELD(arg0,s32*,0x3C),M2C_FIELD((u8*)arg0+offset,s32*,0x48)-M2C_FIELD((u8*)arg0+offset,s32*,0x58));
  M2C_FIELD((u8*)arg0+offset,s32*,0x48)=0;
  }
  }
@@ -7559,7 +7564,7 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  }
  if(type==0xF4000000)M2C_FIELD(p,s32*,0x10)=0;
  }
- id=M2C_FIELD(&lbl_80570A20,u64*,0);M2C_FIELD(&lbl_80570A20,u64*,0)=id+1;
+ id=M2C_FIELD(&lbl_80570A20,u64*,0)++;
  M2C_FIELD(arg0,u32*,0x54)=(u32)id;M2C_FIELD(arg0,u32*,0x50)=id>>32;
  M2C_FIELD(arg0,u16*,0xDC)=d;M2C_FIELD(arg0,u16*,0xDE)=c;M2C_FIELD(arg0,u16*,0xE0)=b;
  if(!fn_803984B8((u8*)arg0+0x68,a,arg2,arg3,0,arg5)){
@@ -7578,6 +7583,7 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  M2C_FIELD(arg0,u32*,4)|=0x1000;
  return arg0;
 }
+#pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 #pragma peephole reset
 #pragma global_optimizer reset
@@ -8713,30 +8719,34 @@ extern const f32 lbl_805757B0,lbl_805757BC,lbl_805757C0;
 CollVec4 normals[6];
 CollVec4 edges[6];
 CollVec4 triangle[3];
-MatrixWords48 a=*(const MatrixWords48*)((u8*)lbl_803D9FC8+0);
-MatrixWords48 b=*(const MatrixWords48*)((u8*)lbl_803D9FC8+0x30);
-MatrixWords48 c=*(const MatrixWords48*)((u8*)lbl_803D9FC8+0x60);
+s32 a[12]={0,0,0,1,0,3,1,2,2,3,4,4};
+s32 b[12]={1,2,1,4,3,4,2,5,3,6,5,6};
+s32 c[12]={2,3,4,5,4,7,5,6,6,7,6,7};
 CollVec4 segment[2];
-CollVec4 delta2,delta1;
-f32 sphere[5];
+CollVec4 delta2;
+CollVec4 delta1;
+u8 sphere[20];
 f32 distance;
+CollVec4 *edge;
+CollVec4 *dotNormal;
+CollVec4 *normal;
 s32 i;
-CollVec4 *normal,*dotNormal,*edge;
 if(fn_80377728(arg1,&arg1->end)<lbl_805757BC){
-fn_8039EBFC(&sphere,(s32)arg1,16);sphere[4]=arg1->radius;
+fn_8039EBFC(&sphere,(s32)arg1,16);M2C_FIELD(sphere,f32*,16)=arg1->radius;
 return fn_80376F40(arg0,(CollSphere*)sphere);
 }
-{f32 x=arg1->start.x,y=arg1->start.y,z=arg1->start.z;
-f32 x2=arg1->end.x,y2=arg1->end.y,z2=arg1->end.z;
+{f32 z2,y2,x2,z,y,x;
+x=arg1->start.x;y=arg1->start.y;z=arg1->start.z;
+x2=arg1->end.x;y2=arg1->end.y;z2=arg1->end.z;
 segment[0].x=x;segment[0].y=y;segment[0].z=z;
 segment[1].x=x2;segment[1].y=y2;segment[1].z=z2;}
 for(i=0;i<12;i++){
-fn_803793C8(triangle,arg0+a.words[i],arg0+b.words[i],arg0+c.words[i]);
+fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
 fn_80378D00(segment,triangle,&distance);
 if(distance<=arg1->radius)return 1;
 }
 for(i=0;i<12;i+=2){
-fn_803793C8(triangle,arg0+a.words[i],arg0+b.words[i],arg0+c.words[i]);
+fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
 fn_8037860C((s32)&normals[i/2],(s32)triangle);
 }
 fn_803A1240(&delta1,(s32)arg1,(s32)arg0);
