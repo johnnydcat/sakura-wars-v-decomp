@@ -1181,6 +1181,9 @@ M2C_FIELD(arg0,s32*,2800)=0;
 M2C_FIELD(arg0,s32*,2852)=0;
 }
 
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
 s32 fn_802A99C0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
@@ -1231,6 +1234,7 @@ if(M2C_FIELD(arg0,u32 *,0xE0)<=2 && !M2C_FIELD(arg0,u8 *,0xC4)) fn_802AAD60(arg0
 if(&lock) fn_80351AB0(lock);
 return 1;
 }
+#pragma pop
 
 #pragma dont_inline on
 s32 fn_802A9F30(void *arg0) {
