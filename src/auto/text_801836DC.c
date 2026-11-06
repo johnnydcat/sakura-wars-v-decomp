@@ -15171,8 +15171,9 @@ void fn_8036B730(void *);
 M2C_UNK fn_8036B878(s32,void *);
 M2C_UNK fn_8039E28C(s32);
 extern s32 lbl_8056F518,lbl_8056FF78,lbl_805709A0;
-s32 special;
 void *head,*tail;
+s32 special;
+void *item;
 u32 i;
 void *node;
 s32 ctx;
@@ -15203,10 +15204,10 @@ ctx=lbl_805709A0;
 fn_80362BB0(ctx);
 fn_8035E06C(M2C_FIELD(ctx,s32 *,0x120),-1,0x800000);
 for(i=0;i<M2C_FIELD(arg0,u32 *,0x4d0);i++) {
-p=M2C_FIELD(arg0,void ***,0x4cc)[i];
-if(M2C_FIELD(p,u8 *,0)&1) {
-fn_8036298C(lbl_805709A0,(u8*)p+0x2c);
-fn_8036B730(M2C_FIELD(p,void **,0x24));
+item=M2C_FIELD(arg0,void ***,0x4cc)[i];
+if(M2C_FIELD(item,u8 *,0)&1) {
+fn_8036298C(lbl_805709A0,(u8*)item+0x2c);
+fn_8036B730(M2C_FIELD(item,void **,0x24));
 }
 }
 }
