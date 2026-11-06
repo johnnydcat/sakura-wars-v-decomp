@@ -891,10 +891,10 @@ void fn_800A311C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     sp8[2] = t[2];
     sp8[3] = arg2;
     sp8[4] = t[4];
-    sp8[5] = arg4;
     sp8[6] = t[6];
-    sp8[7] = arg3;
     sp8[8] = t[8];
+    sp8[5] = arg4;
+    sp8[7] = arg3;
     sp8[9] = arg3;
     fn_800A9274((char *) arg0 + 0x34, sp8, 5, 0x10000);
     fn_8009BBE4((char *) arg0 + 0x34);
@@ -11144,11 +11144,9 @@ void fn_800B9538(void *arg0) {
     M2C_UNK fn_800BBCE0(void *);
     M2C_UNK fn_80363EF4();
     void *var_r31;
-    s32 flags;
 
-    flags = M2C_FIELD(arg0, s32 *, 4);
     var_r31 = M2C_FIELD(arg0, void **, 0x1610);
-    if (flags & 0x8000) {
+    if (M2C_FIELD(arg0, u8 *, 6) & 0x80) {
         M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
         while (var_r31 != NULL) {
             fn_800BB8A8(var_r31);
