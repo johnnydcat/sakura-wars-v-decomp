@@ -129,6 +129,9 @@ static inline s32 WrapAngle801746AC(s32 d) {
 }
 typedef struct InitPair { s32 a, b; } InitPair;
 typedef struct InitOwner { u8 pad[0x7C0]; InitPair pairs[53]; } InitOwner;
+#pragma cplusplus on
+struct InitPairs68DAC { InitPair pairs[53]; };
+#pragma cplusplus reset
 #pragma function_align 4
 
 typedef struct YsasObj {
@@ -6471,8 +6474,8 @@ u32 a,b,i,swap;
 if(M2C_FIELD(arg1,u32*,0)==0x55475233){
 b=M2C_FIELD(arg1,u32*,8);
 a=M2C_FIELD(arg1,u32*,4);
-a=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U))); 
 swap=((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
+a=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U))); 
 p=(u8*)arg1+swap;
 end=a+(u32)p;
 if(M2C_FIELD(arg0,void**,0x24)){
