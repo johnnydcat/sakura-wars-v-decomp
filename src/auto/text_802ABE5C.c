@@ -3,6 +3,22 @@
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
 
+typedef struct PrioLink802AF530 {
+    struct PrioLink802AF530 *next;
+    struct PrioLink802AF530 *prev;
+} PrioLink802AF530;
+static inline PrioLink802AF530 *FindPrioPos802AF530(PrioLink802AF530 *head, s32 pri) {
+    PrioLink802AF530 *p = head;
+    while (p != head->next) {
+        PrioLink802AF530 *prev = p->prev;
+        if (M2C_FIELD(prev, s32 *, -0x54) <= pri) {
+            break;
+        }
+        p = prev;
+    }
+    return p;
+}
+
 
 typedef struct VoiceParamsScalar28 {
     u32 word0, word1, word2, word3, word4, word5, word6, word7;
@@ -2081,44 +2097,48 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_802B1930(void *, void **, void *);
+    s32 outer;
+    s32 level1;
+    s32 level2;
+    u8 *node;
     void *it1;
     void *it2;
-    Link *p;
-    u8 *obj;
-    s32 outer;
-    s32 inner;
-    u8 *node;
-    u8 *end;
 
     outer = OSDisableInterrupts();
-    inner = OSDisableInterrupts();
+    level1 = OSDisableInterrupts();
     node = arg1 + 0xFC;
     fn_802B1960((s32) arg0 + 4, (s32) node);
     it1 = arg0 + 0x14;
     fn_802B1930(arg0 + 0x10, &it1, node);
-    OSRestoreInterrupts(inner);
-    inner = OSDisableInterrupts();
+    OSRestoreInterrupts(level1);
+    level2 = OSDisableInterrupts();
     fn_802B1960((s32) arg0 + 0x10, (s32) node);
-    p = (Link *) (arg0 + 8);
-    while (p != ((Link *) (arg0 + 8))->next) {
-        if (M2C_FIELD(p->prev, s32 *, -0x54) <= M2C_FIELD(arg1, s32 *, 0xA8)) {
-            break;
+    {
+        Link *p = (Link *) (arg0 + 8);
+        while (p != ((Link *) (arg0 + 8))->next) {
+            Link *prev = p->prev;
+            s32 pri = M2C_FIELD(prev, s32 *, -0x54);
+            if (pri <= M2C_FIELD(arg1, s32 *, 0xA8)) {
+                break;
+            }
+            p = prev;
         }
-        p = p->prev;
+        it2 = p;
     }
-    it2 = p;
     fn_802B1930(arg0 + 4, &it2, node);
-    OSRestoreInterrupts(inner);
-    end = arg0 + 8;
-    while (node != end) {
-        obj = node - 0xFC;
-        if (M2C_FIELD(node, s32 *, -0x54) <= 1) {
-            break;
+    OSRestoreInterrupts(level2);
+    {
+        u8 *end = arg0 + 8;
+        while (node != end) {
+            u8 *obj = node - 0xFC;
+            if (M2C_FIELD(node, s32 *, -0x54) <= 1) {
+                break;
+            }
+            if (M2C_FIELD(node, s32 *, -0x54) != 0xFF) {
+                fn_802AD9D0(obj);
+            }
+            node = M2C_FIELD(node, u8 **, 0);
         }
-        if (M2C_FIELD(node, s32 *, -0x54) != 0xFF) {
-            fn_802AD9D0(obj);
-        }
-        node = M2C_FIELD(node, u8 **, 0);
     }
     OSRestoreInterrupts(outer);
 }
