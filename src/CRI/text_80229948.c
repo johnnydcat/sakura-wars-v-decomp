@@ -3,6 +3,17 @@
 extern u8 lbl_80415104[],lbl_804152AC[];
 extern const s32 lbl_803D1EE0[];
 typedef struct CriTimeBlock76504 { s64 v[4]; } CriTimeBlock76504;
+typedef struct CriTimeRecord76504 { s32 v[11]; } CriTimeRecord76504;
+#pragma push
+#pragma dont_inline off
+static inline s32 CriStatus76504(void *self,s32 status,s32 bytes) {
+s32 fn_80272BE8(s32,s32);
+if(status==0)return 0;
+if(status==-2){if(bytes>0)return 0;return fn_80272BE8((s32)self,-2);}
+if(status==-3){if(bytes>0)return 0;return fn_80272BE8((s32)self,-3);}
+return fn_80272BE8((s32)self,0xff000f04);
+}
+#pragma pop
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_8044ED60;
@@ -29569,6 +29580,125 @@ fn_8027ECB0((u8*)arg0+0xDD4,0x7FFFFFFF);
 fn_8027ECB0((u8*)arg0+0xE00,-1);
 M2C_FIELD(state,s32*,8)=0xC0;return 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_80276504(void *self, s32 *input, s32 stream, s32 flags, s32 *status) {
+void fn_8027E608(s32,s32,s32);s32 fn_8027E748(s32,s32);
+s32 fn_80272BE8(s32,s32);s32 fn_8027AB18(void*,s32,s32);
+s64 fn_80276C7C(void*,void*,void*,void*,s32,s64*,s32);
+void fn_80276F54(u8*,u8*,s32);void fn_802775AC(void*,void*,s64,s32);
+s32 fn_802779F8(void*,void*,void*,s32);
+s32 fn_8027DB18(void*,s32,u32,CriQueueEntry*);
+void fn_8027F824(s32*,s32*,s32*);
+extern void *lbl_8047726C[];
+CriTimeBlock76504 a,b,c;
+CriQueueEntry queue;
+s64 outTime;
+s32 result,bytes,initial,t0,t1,rate,n0,n1,n2,n3;
+u8 *state=M2C_FIELD(self,u8**,0x2068);
+void *decoder=M2C_FIELD(state,void**,0);
+u8 *packet=state+0x14;
+void *logger,*other;
+s32 feature,mode,height,changed,found,codec,enabled,test,delta;
+s64 time;
+void (*callback)(s32,s32,s32);
+s32 cbarg;
+s32 *base,*last,*latest;
+M2C_FIELD(self,s32*,0x3908)=0;
+fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
+initial=fn_80243920((void*)stream,0,1);
+logger=lbl_8047726C[0];if(logger){
+M2C_FIELD(lbl_80415104,void**,0xc)=decoder;M2C_FIELD(lbl_80415104,s32**,0x18)=&initial;
+M2C_FIELD(*(void**)logger,void(**)(void*,void*),0x24)(logger,lbl_80415104+4);
+}
+*status=fn_8025821C((s32)decoder,(void*)stream);
+bytes=fn_80243920((void*)stream,0,1)-initial;
+switch(*status){
+case 0:result=0;break;
+case -2:if(bytes>0)result=0;else result=fn_80272BE8((s32)self,-2);break;
+case -3:if(bytes>0)result=0;else result=fn_80272BE8((s32)self,-3);break;
+default:result=fn_80272BE8((s32)self,0xff000f04);break;
+}
+logger=lbl_8047726C[0];if(logger){
+M2C_FIELD(lbl_80415104,s32**,0x74)=&bytes;M2C_FIELD(lbl_80415104,s32**,0x80)=status;M2C_FIELD(lbl_80415104,s32**,0x8c)=&result;
+M2C_FIELD(*(void**)logger,void(**)(void*,void*),0x24)(logger,lbl_80415104+0x6c);
+}
+delta=bytes;fn_802708D4(self,M2C_FIELD(self,s32*,0x2070),delta);M2C_FIELD(self,s64*,0x9b8)+=delta;
+if(delta>0)M2C_FIELD(self,s32*,0x50)=1;
+if(result)return result;
+if(*status==-2)return 0;
+*status=fn_80257EB0(decoder,packet);
+if(*status)return fn_80272BE8((s32)self,0xff000f05);
+feature=flags&0x40;
+if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
+mode=M2C_FIELD(packet,s32*,0x18);
+if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
+else if(M2C_FIELD(self,s32*,0x40)==3){
+other=M2C_FIELD(state,void**,0xec);
+if(other){height=M2C_FIELD(other,s32*,0x7c);
+if(mode==2){if(M2C_FIELD(packet,s32*,0x14)<height&&height<512)M2C_FIELD(state,s32*,0xfc)=1;}
+else if(mode==3&&M2C_FIELD(packet,s32*,0x14)>=height)M2C_FIELD(state,s32*,0xfc)=1;
+}}
+fn_802581F8(decoder,0,(s32*)((u8*)self+0x3908));
+if(M2C_FIELD(state,s32*,0x94)!=M2C_FIELD(packet,s32*,0x30)){M2C_FIELD(state,s32*,0x94)=M2C_FIELD(packet,s32*,0x30);M2C_FIELD(state,s32*,0x98)=1;}
+else M2C_FIELD(state,s32*,0x98)=0;
+if(feature){
+callback=M2C_FIELD(self,void(**)(s32,s32,s32),0xd64);cbarg=M2C_FIELD(self,s32*,0xd68);
+if(callback){found=fn_80257470(input[0],input[1],1);if(found)callback(cbarg,input[0],found+4-input[0]);}
+}
+found=fn_80257470(input[0],input[1],4);changed=M2C_FIELD(state,s32*,0x98);other=M2C_FIELD(self,void**,0x2068);
+time=-1;outTime=-1;
+if(found){
+fn_8027DB18(self,M2C_FIELD(self,s32*,0x2070),found,&queue);
+codec=lbl_803D1EE0[M2C_FIELD(packet,s32*,0x10)];
+if(M2C_FIELD(self,s32*,0x88)&&M2C_FIELD(self,s32*,0xf4)!=-1)codec=M2C_FIELD(self,s32*,0xf4);
+time=fn_80276C7C((u8*)self+0xd98,(u8*)other+0xa0,packet,&queue,changed,&outTime,codec);
+}
+M2C_FIELD(state,s64*,0x100)=outTime;
+if(!(flags&M2C_FIELD(state,s32*,8)))return 0;
+fn_80276F54(self,packet,M2C_FIELD(state,s32*,0x98));
+changed=M2C_FIELD(state,s32*,0x98);
+enabled=fn_8027E748((s32)self,0x34);
+if(!enabled){
+if(time>=0&&M2C_FIELD(packet,s32*,0x30)!=0&&M2C_FIELD(packet,s8*,0x57)==0){
+if(changed){
+last=(s32*)((u8*)self+0xe00);
+if(!last[0])test=0;
+else{
+a=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);fn_8027F824((s32*)&a,&t0,&rate);
+fn_8027F824(last+1,&t1,&rate);
+n0=rate*fn_8027E748((s32)self,0x35);
+if(t0<=t1)test=1;else test=t1+n0<=t0;
+}
+if(test)goto enable;
+}
+}else{
+enable:
+fn_8027E608((s32)self,0x34,1);enabled=1;
+}
+}
+if(enabled==1)fn_802775AC(self,packet,time,changed);
+base=(s32*)((u8*)self+0xdd4);
+if(!base[0]){
+b=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);((s32*)&b)[6]=0;
+fn_8027F824((s32*)&b,&n1,&n2);
+*(CriTimeBlock76504*)(base+1)=b;base[9]=n1;base[10]=n2;base[0]=1;
+}
+last=(s32*)((u8*)self+0xe00);latest=(s32*)((u8*)self+0xe58);
+c=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);
+fn_8027F824((s32*)&c,&n0,&n3);
+*(CriTimeBlock76504*)(latest+1)=c;latest[9]=n0-M2C_FIELD(self,s32*,0xdf8);latest[10]=n3;latest[0]=1;
+if(last[9]<=latest[9]){
+last[0]=1;*(CriTimeBlock76504*)(last+1)=c;last[9]=latest[9];last[10]=n3;
+}
+result=fn_802779F8(self,decoder,packet,(s32)input);
+logger=lbl_8047726C[0];if(logger){
+M2C_FIELD(lbl_804152AC,void**,0xc)=packet+0x18;M2C_FIELD(lbl_804152AC,void**,0x18)=packet+0x30;M2C_FIELD(lbl_804152AC,void**,0x24)=packet+0x68;M2C_FIELD(lbl_804152AC,void**,0x30)=(u8*)self+0xe7c;
+M2C_FIELD(*(void**)logger,void(**)(void*,void*),0x24)(logger,lbl_804152AC+4);
+}
+return result;
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
