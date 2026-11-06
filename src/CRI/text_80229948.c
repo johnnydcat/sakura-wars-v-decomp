@@ -15090,7 +15090,7 @@ void fn_8024BC70(void) {
 
 #pragma use_lmw_stmw on
 void fn_8024BC74(void *arg0, void *arg1) {
-    M2C_UNK fn_8024BF14(void *, void *, void *, void *);
+    void fn_8024BF14(void *, void *, void *, void *);
     s32 fn_8024E94C(void *, void *);
     s32 fn_8024E9D0(void *, s32);
     void fn_8024ED78(void *);
@@ -20970,6 +20970,50 @@ void fn_8025A3C4(s32 *arg0) {
     arg0[1] = b;
     arg0[2] = c;
     arg0[3] = d;
+}
+
+#pragma dont_inline off
+void fn_8025A8D0(void *arg0) {
+u8 *a=M2C_FIELD(arg0,u8**,0x24), *b=M2C_FIELD(arg0,u8**,0x28);
+u32 align=(u32)a&3;
+u32 *out=M2C_FIELD(arg0,u32**,0x18);
+s32 stride=M2C_FIELD(arg0,s32*,0x20);
+s32 i;
+switch(align) {
+case 0: a-=0; b-=0; for(i=0;i<8;i++) {
+u32 a0,b0,a1,b1;
+a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
+out[0]=CriAverage60324(a0,b0); out[1]=CriAverage60324(a1,b1);
+a+=stride; b+=stride; out+=2;
+} break;
+case 1: a-=1; b-=1; for(i=0;i<8;i++) {
+u32 a0,b0,a1,b1;
+u32 am=*(u32*)(a+4), bm=*(u32*)(b+4);
+a0=(am>>24)|(*(u32*)a<<8);
+b0=(bm>>24)|(*(u32*)b<<8);
+a1=*(u8*)(a+8)|(am<<8); b1=*(u8*)(b+8)|(bm<<8);
+out[0]=CriAverage60324(a0,b0); out[1]=CriAverage60324(a1,b1);
+a+=stride; b+=stride; out+=2;
+} break;
+case 2: a-=2; b-=2; for(i=0;i<8;i++) {
+u32 a0,b0,a1,b1;
+u32 am=*(u32*)(a+4), bm=*(u32*)(b+4);
+a0=(am>>16)|(*(u16*)(a+2)<<16);
+b0=(bm>>16)|(*(u16*)(b+2)<<16);
+a1=*(u16*)(a+8)|(am<<16); b1=*(u16*)(b+8)|(bm<<16);
+out[0]=CriAverage60324(a0,b0); out[1]=CriAverage60324(a1,b1);
+a+=stride; b+=stride; out+=2;
+} break;
+case 3: a-=3; b-=3; for(i=0;i<8;i++) {
+u32 a0,b0,a1,b1;
+u32 am=*(u32*)(a+4), bm=*(u32*)(b+4);
+a0=(am>>8)|(*(u32*)a<<24);
+b0=(bm>>8)|(*(u32*)b<<24);
+a1=(*(u32*)(a+8)>>8)|(am<<24); b1=(*(u32*)(b+8)>>8)|(bm<<24);
+out[0]=CriAverage60324(a0,b0); out[1]=CriAverage60324(a1,b1);
+a+=stride; b+=stride; out+=2;
+} break;
+}
 }
 
 void fn_8025AD5C(void *arg0) {
@@ -29136,7 +29180,7 @@ status_done:
                 case 6: var_r3=M2C_FIELD(arg0,s32*,0x54);break;
                 }
                 M2C_FIELD(arg0,s32*,0x54) = var_r3;
-                fn_80281310((u8*)arg0 + 0x2740, fn_8028111C(arg0) - temp_ret);
+                fn_80281310(&M2C_FIELD(arg0,u8*,0x2740), fn_8028111C(arg0) - temp_ret);
             }
         }
     }
