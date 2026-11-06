@@ -2213,7 +2213,7 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer on
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
     M2C_UNK memset(void *,s32,s32);
     HidSendResult fn_802EEC9C(u8,s32,u8,s32,s32,s32);
@@ -5770,7 +5770,7 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
     void fn_802E0804(s32);
     u8 *base = lbl_804D8ED8;
     u8 n = 0;
-    u16 i;
+    s32 i;
     u8 *p;
 
     M2C_FIELD(base, u16 *, 0x18F6) = arg1;
@@ -5800,7 +5800,7 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
             M2C_FIELD(p, u16 *, 0xA) = 0xFFFF;
             M2C_FIELD(p, u8 *, 0xD) = 0;
             M2C_FIELD(p, u32 *, 0x10) = 0;
-            (*(void (**)(u16)) (p + 4))(i);
+            (*(void (**)(u16)) (p + 4))((u16)i);
             return;
         }
     }
@@ -12906,7 +12906,7 @@ M2C_UNK fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     switch ((u32)arg1) {
     case 6:
     case 9:
-        if (lbl_804DC788[0x414] >= 1U) fn_802D87C0((void *)0x90003, msg + 0x3C, M2C_FIELD(arg0, u8 *, 0x6C), arg1);
+        if (lbl_804DC788[0x414] >= 1U) fn_802D87C0((void *)0x90000, msg + 0x3C, M2C_FIELD(arg0, u8 *, 0x6C), arg1);
         break;
     case 12:
         fn_802FA0B8((void *)arg0, (void *)arg2);
@@ -12918,6 +12918,10 @@ M2C_UNK fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
         M2C_FIELD(arg0, u8 *, 0x6C) = 0;
         fn_802F7F64(arg0);
         break;
+    case 7:
+    case 8:
+    case 10:
+    case 13:
     default:
         if (lbl_804DC788[0x414] >= 4U) fn_802D87C0((void *)0x90003, msg + 0x70, arg1, M2C_FIELD(arg0, u8 *, 0x6C));
         break;
