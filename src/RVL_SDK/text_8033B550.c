@@ -1936,12 +1936,12 @@ void fn_8033D690(void *arg0) {
     u32 g0,g1;
     f32 sensitivity;
     extern u32 lbl_8057066C;
-    s8 *end;
+    u32 end;
     s32 invalid=-1;
     s8 *p;
-    s32 clear=0;
+    register s32 clear=0;
     minus=lbl_805754B0; one=lbl_805754B4; lo=lbl_805754B8;
-    end=(s8 *)arg0+0xf0;
+    end=(u32)arg0+0xf0;
     p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
@@ -1999,7 +1999,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
-    do { p[8]=invalid; p-=12; } while((u32)p >= (u32)end);
+    do { p[8]=invalid; p-=12; } while((u32)p >= end);
     p=(s8 *)arg0+0x12c;
     do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0x120);
     M2C_FIELD(arg0, u8 *, 0x13b)=clear;
@@ -8250,12 +8250,12 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  u32 strlen(const char *);
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
- s32 *entry;
+ s32 *dst;
  s32 *paths;
  s32 n;
  u8 *base;
  u8 *top;
- s32 *dst;
+ s32 *entry;
  u32 j;
  base=(u8*)arg0;
  paths=arg2;
@@ -8278,7 +8278,8 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  *entry=(s32)(top-base);
  }
  }
- dst=(s32*)(base+((u32)(top-base)&~3)-(n+1)*4);
+ top=base+((u32)(top-base)&~3);
+ dst=(s32*)top-(n+1);
  for(j=0;j<(u32)(n+1);j++) dst[j]=paths[j];
  dst[-1]=n;
  M2C_FIELD(base,s32*,8)=(s32)((u8*)dst-4-base);
@@ -13672,7 +13673,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     }
     if (now < delay) {
         OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay - now, fn_80359D50);
-    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)) {
+    } else if ((fn_80359B40)(chan, output, outputBytes, input, inputBytes, callback)) {
         OSRestoreInterrupts(enabled);
         return 1;
     }
