@@ -3339,6 +3339,7 @@ static inline void SndPlay(void *obj, s32 id, s32 ch) {
     fn_800B9CC8(obj, 0, 0, M2C_FIELD(obj, s32 *, 0x1C), M2C_FIELD(obj, s32 *, 0x20), id, ch);
 }
 #pragma push
+#pragma optimization_level 2
 M2C_UNK fn_801684B0(void *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_80362BB0(void *);
@@ -8486,10 +8487,12 @@ extern void *lbl_8056FF68;
 extern void *lbl_8056FFE8;
 extern const f32 lbl_80573200;
 s32 index;
+s32 slot;
 f32 *data;
 void *actor;
+slot=M2C_FIELD(arg0,s32*,0x64);
 index=M2C_FIELD(lbl_8056FF68,s32*,8);
-data=M2C_FIELD((char*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+((index & ~(index>>31))*0x17C+M2C_FIELD(arg0,s32*,0x64)*4),f32**,0x140);
+data=M2C_FIELD((char*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+(index & ~(index>>31))*0x17C+slot*4,f32**,0x140);
 M2C_FIELD(arg0,f32**,0x54)=data;
 if(data) {
 M2C_FIELD(M2C_FIELD(arg0,void**,0x50),f32*,0x20)=*data;
