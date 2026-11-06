@@ -3,6 +3,7 @@
 typedef struct TimerGlobals802D69D0 { u8 pad[0x28838]; s32 a,b; s32 table[5][8]; } TimerGlobals802D69D0;
 extern u8 lbl_804AC628[];
 #include "stdarg.h"
+extern u8 lbl_804D5108[56];
 extern u8 lbl_804199DC[];
 extern u8 lbl_804199C0[];
 extern u8 lbl_804199A4[];
@@ -2885,10 +2886,10 @@ void fn_802D85C0(s16 *arg0, s16 arg1) {
     void fn_802D5CB0(void);
 
     *arg0 = arg1;
-    if (lbl_80570430 == NULL) {
-        fn_802D5CB0();
-    } else {
+    if (lbl_80570430 != NULL) {
         M2C_FIELD(lbl_80570430, void (**)(void), 0xC)();
+    } else {
+        fn_802D5CB0();
     }
 }
 
