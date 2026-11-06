@@ -31,6 +31,12 @@ static inline s32 MslIsDigit(s32 c) {
     if (outside) return 0;
     return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x8;
 }
+static inline s32 MslIsUpper(s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return 0;
+    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x200;
+}
 struct decimal;
 void fn_80216344(struct decimal *, struct decimal *, struct decimal *);
 u64 fn_80215FCC(f64);
@@ -2031,6 +2037,202 @@ return_zero:
         goto return_zero;
     }
     dec[4] = new_length;
+}
+
+char *float2str(f64 value, char *buff, print_format format) {
+    M2C_UNK strcpy(void *, void *);
+    decimal dec;
+    decform form;
+    char *p;
+    u8 *q;
+    s32 n;
+    s32 digits;
+    s32 sign;
+    s32 int_digits;
+    s32 frac_digits;
+    s32 outside;
+    s32 upper;
+    u8 radix_marker;
+
+    radix_marker = *lbl_8040B7C0[0];
+    if (format.precision > 509) {
+        return 0;
+    }
+    form.style = 0;
+    form.digits = 0x20;
+    fn_802171F8(&form, value, &dec);
+    q = dec.sig.text + dec.sig.length;
+    while (dec.sig.length > 1 && *--q == '0') {
+        dec.sig.length--;
+        dec.exp++;
+    }
+    switch (dec.sig.text[0]) {
+    case '0':
+        dec.exp = 0;
+        break;
+    case 'I':
+        if (value < lbl_80574AB8) {
+            p = buff - 5;
+            outside = 1;
+            if ((u32)format.conversion_char <= 255) outside = 0;
+            if (outside) upper = 0;
+            else upper = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[format.conversion_char] & 0x200;
+            if (upper) strcpy(p, "-INF");
+            else strcpy(p, "-inf");
+        } else {
+            p = buff - 4;
+            outside = 1;
+            if ((u32)format.conversion_char <= 255) outside = 0;
+            if (outside) upper = 0;
+            else upper = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[format.conversion_char] & 0x200;
+            if (upper) strcpy(p, "INF");
+            else strcpy(p, "inf");
+        }
+        return p;
+    case 'N':
+        if (dec.sign) {
+            p = buff - 5;
+            outside = 1;
+            if ((u32)format.conversion_char <= 255) outside = 0;
+            if (outside) upper = 0;
+            else upper = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[format.conversion_char] & 0x200;
+            if (upper) strcpy(p, "-NAN");
+            else strcpy(p, "-nan");
+        } else {
+            p = buff - 4;
+            outside = 1;
+            if ((u32)format.conversion_char <= 255) outside = 0;
+            if (outside) upper = 0;
+            else upper = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[format.conversion_char] & 0x200;
+            if (upper) strcpy(p, "NAN");
+            else strcpy(p, "nan");
+        }
+        return p;
+    }
+
+    dec.exp += dec.sig.length - 1;
+    p = buff;
+    *--p = 0;
+
+    switch (format.conversion_char) {
+    case 'g':
+    case 'G':
+        if (dec.sig.length > format.precision) {
+            fn_80219880((u8 *)&dec, format.precision);
+        }
+        if (dec.exp < -4 || dec.exp >= format.precision) {
+            if (format.alternate_form) {
+                format.precision--;
+            } else {
+                format.precision = dec.sig.length - 1;
+            }
+            if (format.conversion_char == 'g') {
+                format.conversion_char = 'e';
+            } else {
+                format.conversion_char = 'E';
+            }
+            goto e_format;
+        }
+        if (format.alternate_form) {
+            format.precision -= dec.exp + 1;
+        } else if ((format.precision = dec.sig.length - (dec.exp + 1)) < 0) {
+            format.precision = 0;
+        }
+        goto f_format;
+
+    case 'e':
+    case 'E':
+    e_format:
+        if (dec.sig.length > format.precision + 1) {
+            fn_80219880((u8 *)&dec, format.precision + 1);
+        }
+        n = dec.exp;
+        sign = '+';
+        if (n < 0) {
+            n = -n;
+            sign = '-';
+        }
+        for (digits = 0; n || digits < 2; digits++) {
+            *--p = n % 10 + '0';
+            n /= 10;
+        }
+        *--p = sign;
+        *--p = format.conversion_char;
+        if (buff - p + format.precision > 509) {
+            return 0;
+        }
+        if (dec.sig.length < format.precision + 1) {
+            for (n = format.precision + 1 - dec.sig.length + 1; --n;) {
+                *--p = '0';
+            }
+        }
+        for (n = dec.sig.length, q = dec.sig.text + dec.sig.length; --n;) {
+            *--p = *--q;
+        }
+        if (format.precision || format.alternate_form) {
+            *--p = radix_marker;
+        }
+        *--p = dec.sig.text[0];
+        if (dec.sign) {
+            *--p = '-';
+        } else if (format.sign_options == 1) {
+            *--p = '+';
+        } else if (format.sign_options == 2) {
+            *--p = ' ';
+        }
+        break;
+
+    case 'f':
+    case 'F':
+    f_format:
+        if ((frac_digits = -dec.exp + dec.sig.length - 1) < 0) {
+            frac_digits = 0;
+        }
+        if (frac_digits > format.precision) {
+            fn_80219880((u8 *)&dec, dec.sig.length - (frac_digits - format.precision));
+            if ((frac_digits = -dec.exp + dec.sig.length - 1) < 0) {
+                frac_digits = 0;
+            }
+        }
+        if ((int_digits = dec.exp + 1) < 0) {
+            int_digits = 0;
+        }
+        if (int_digits + frac_digits > 509) {
+            return 0;
+        }
+        q = dec.sig.text + dec.sig.length;
+        for (digits = 0; digits < format.precision - frac_digits; digits++) {
+            *--p = '0';
+        }
+        for (digits = 0; digits < frac_digits && digits < dec.sig.length; digits++) {
+            *--p = *--q;
+        }
+        for (; digits < frac_digits; digits++) {
+            *--p = '0';
+        }
+        if (format.precision || format.alternate_form) {
+            *--p = radix_marker;
+        }
+        if (int_digits) {
+            for (digits = 0; digits < int_digits - dec.sig.length; digits++) {
+                *--p = '0';
+            }
+            for (; digits < int_digits; digits++) {
+                *--p = *--q;
+            }
+        } else {
+            *--p = '0';
+        }
+        if (dec.sign) {
+            *--p = '-';
+        } else if (format.sign_options == 1) {
+            *--p = '+';
+        } else if (format.sign_options == 2) {
+            *--p = ' ';
+        }
+        break;
+    }
+    return p;
 }
 
 void *__FileWrite(void *file, const void *buf, u32 size) {
