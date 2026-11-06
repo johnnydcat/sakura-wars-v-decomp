@@ -81,6 +81,20 @@ static inline void *ScnElem1Cb(void *o, u32 i) {
     if (i >= M2C_FIELD(M2C_FIELD(o, void **, 0x14), u32 *, 0x1C)) return NULL;
     return M2C_FIELD(o, void ***, 0x1C)[i];
 }
+static inline void ScnSetDepth(void *arg0, void *root, void *group, s32 idx, u32 depth) {
+    void *entry, *t;
+    u32 i, r;
+    s32 k;
+    M2C_FIELD(root, u32 **, 0x20)[idx] = depth;
+    for (i = 0; i < M2C_FIELD(M2C_FIELD(group, void **, 0x14), u32 *, 0x14); i++) {
+        entry = M2C_FIELD(ScnElem18(group, i), void **, 0x14);
+        t = ScnElem18b(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(entry, u32 *, 0x10));
+        r = M2C_FIELD(arg0, u32 *, 0x64) - depth + 1;
+        k = M2C_FIELD(M2C_FIELD(t, void **, 0x14), s32 **, 0x3C)[M2C_FIELD(entry, s32 *, 0x14)];
+        if (r > M2C_FIELD(t, u32 **, 0x24)[0]) M2C_FIELD(t, u32 **, 0x24)[0] = r;
+        if (k && r > M2C_FIELD(t, u32 **, 0x24)[k]) M2C_FIELD(t, u32 **, 0x24)[k] = r;
+    }
+}
 static inline bool TaskIsReady(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
 
 #pragma cplusplus reset
@@ -12744,8 +12758,8 @@ s32 fn_800C7494(void *arg0, void *arg1) {
 #pragma use_lmw_stmw on
 void fn_800C7504(void *arg0, s32 arg1, u32 arg2) {
  s32 fn_800C7E30(void*,s32);
- void *group,*entry,*t,*root;
- u32 i,r,d; s32 k;
+ void *group,*entry,*t;
+ u32 i,r; s32 k;
  if(arg1>=0 && arg2<=M2C_FIELD(arg0,u32 *,0x64)) {
  group=ScnElem1C(M2C_FIELD(arg0,void **,0x14),arg1);
  for(i=0;i<M2C_FIELD(M2C_FIELD(group,void **,0x14),u32 *,0x14);i++) {
@@ -12755,10 +12769,8 @@ void fn_800C7504(void *arg0, s32 arg1, u32 arg2) {
  M2C_FIELD(t,s32 **,0x20)[0]++;
  if(k) M2C_FIELD(t,s32 **,0x20)[k]++;
  }
- root=M2C_FIELD(arg0,void **,0x14);
- d=M2C_FIELD(root,u32 **,0x20)[arg1];
- if(d==0 || arg2<d) {
- M2C_FIELD(root,u32 **,0x20)[arg1]=arg2;
+ if(M2C_FIELD(M2C_FIELD(arg0,void **,0x14),u32 **,0x20)[arg1]!=0 && arg2>=M2C_FIELD(M2C_FIELD(arg0,void **,0x14),u32 **,0x20)[arg1]) return;
+ M2C_FIELD(M2C_FIELD(arg0,void **,0x14),u32 **,0x20)[arg1]=arg2;
  for(i=0;i<M2C_FIELD(M2C_FIELD(group,void **,0x14),u32 *,0x14);i++) {
  entry=M2C_FIELD(ScnElem18(group,i),void **,0x14);
  t=ScnElem18b(M2C_FIELD(arg0,void **,0x14),M2C_FIELD(entry,u32 *,0x10));
@@ -12774,7 +12786,6 @@ void fn_800C7504(void *arg0, s32 arg1, u32 arg2) {
  entry=M2C_FIELD(ScnElem1Cb(group,i),void **,0x14);
  if(M2C_FIELD(entry,s32 *,0x14)>=0)
  fn_800C7504(arg0,fn_800C7E30(arg0,M2C_FIELD(entry,s32 *,0x14)),arg2+1);
- }
  }
  }
  }
