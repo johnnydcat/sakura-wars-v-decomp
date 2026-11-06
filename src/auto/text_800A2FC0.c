@@ -9583,7 +9583,7 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
@@ -9622,15 +9622,15 @@ void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0
             record=M2C_FIELD(arg0,u8**,0x14)+off;
             if(M2C_FIELD(record,s32*,0)==0) {
                 if(arg4==0) {
-                    a=one-t0; b=one-t1;
-                    plain[0].x=a*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
-plain[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
-plain[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
-plain[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
-plain[2].x=b*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
-plain[2].y=b*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
-plain[3].x=b*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
-plain[3].y=b*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
+
+                    plain[0].x=M2C_FIELD(record,f32*,8)*(one-t0)+t0*M2C_FIELD(record,f32*,24);
+plain[0].y=M2C_FIELD(record,f32*,12)*(one-t0)+t0*M2C_FIELD(record,f32*,28);
+plain[1].x=M2C_FIELD(record,f32*,16)*(one-t0)+t0*M2C_FIELD(record,f32*,32);
+plain[1].y=M2C_FIELD(record,f32*,20)*(one-t0)+t0*M2C_FIELD(record,f32*,36);
+plain[2].x=M2C_FIELD(record,f32*,8)*(one-t1)+t1*M2C_FIELD(record,f32*,24);
+plain[2].y=M2C_FIELD(record,f32*,12)*(one-t1)+t1*M2C_FIELD(record,f32*,28);
+plain[3].x=M2C_FIELD(record,f32*,16)*(one-t1)+t1*M2C_FIELD(record,f32*,32);
+plain[3].y=M2C_FIELD(record,f32*,20)*(one-t1)+t1*M2C_FIELD(record,f32*,36);
 plain[0].z=plain[1].z=plain[2].z=plain[3].z=lbl_80571E00;
 plain[0].color=plain[1].color=c0;
 plain[2].color=plain[3].color=c1;
@@ -9643,15 +9643,15 @@ plain[2].color=plain[3].color=c1;
                     fn_80362410(plain,4,arg3);
                     fn_80362968(lbl_805709A0);
                 } else {
-                    a=one-t0; b=one-t1;
-                    textured[0].x=a*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
-textured[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
-textured[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
-textured[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
-textured[2].x=b*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
-textured[2].y=b*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
-textured[3].x=b*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
-textured[3].y=b*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
+
+                    textured[0].x=M2C_FIELD(record,f32*,8)*(one-t0)+t0*M2C_FIELD(record,f32*,24);
+textured[0].y=M2C_FIELD(record,f32*,12)*(one-t0)+t0*M2C_FIELD(record,f32*,28);
+textured[1].x=M2C_FIELD(record,f32*,16)*(one-t0)+t0*M2C_FIELD(record,f32*,32);
+textured[1].y=M2C_FIELD(record,f32*,20)*(one-t0)+t0*M2C_FIELD(record,f32*,36);
+textured[2].x=M2C_FIELD(record,f32*,8)*(one-t1)+t1*M2C_FIELD(record,f32*,24);
+textured[2].y=M2C_FIELD(record,f32*,12)*(one-t1)+t1*M2C_FIELD(record,f32*,28);
+textured[3].x=M2C_FIELD(record,f32*,16)*(one-t1)+t1*M2C_FIELD(record,f32*,32);
+textured[3].y=M2C_FIELD(record,f32*,20)*(one-t1)+t1*M2C_FIELD(record,f32*,36);
 textured[0].z=textured[1].z=textured[2].z=textured[3].z=lbl_80571E00;
 textured[0].color=textured[1].color=c0;
 textured[2].color=textured[3].color=c1;
@@ -16941,6 +16941,52 @@ extern "C" void fn_800C8680(void *arg0) {
   break;
  }
 }
+
+extern "C" void fn_800C8A48(void *arg0) {
+#pragma dont_inline on
+extern const f32 lbl_80571F98,lbl_80571F9C,lbl_80571FA0;
+extern u8 lbl_80570B6C;
+s32 a,b,count,direction,old,id;void *node;u32 flags;
+switch(M2C_FIELD(arg0,s32*,0x4c)){
+case 0:if(M2C_FIELD(arg0,s32*,0xa8)){fn_800C91EC(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F98;}M2C_FIELD(arg0,s32*,0x4c)++;break;
+case 1:
+if(M2C_FIELD(arg0,s32*,0x50)==0 && M2C_FIELD(arg0,s32*,0x54)==-1){((StateObj34*)arg0)->state=*(void (StateObj34::**)(void))&lbl_803C9750;M2C_FIELD(arg0,s32*,0x4c)=0;break;}
+M2C_FIELD(arg0,s32*,0x4c)++;break;
+case 2:
+if(M2C_FIELD(arg0,s32*,0x58)){
+fn_800C9264(arg0,&a,0);if(a!=M2C_FIELD(arg0,s32*,0x5c)){fn_800C9520(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}
+else{fn_800C9264(arg0,0,&b);if(b!=M2C_FIELD(arg0,s32*,0x60)){fn_800C95B0(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}}}
+M2C_FIELD(arg0,s32*,0x4c)++;break;
+case 3:if(!M2C_FIELD(arg0,s32*,0x58)){fn_800C93A0(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;}M2C_FIELD(arg0,s32*,0x4c)++;break;
+case 4:fn_800C9640(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F9C;M2C_FIELD(arg0,s32*,0x4c)++;break;
+case 5:
+node=M2C_FIELD(arg0,void**,0x68);count=M2C_FIELD(node,s32*,0x34);count=count<=0?0:count;
+if(!count){fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x1b),M2C_FIELD(arg0,s32*,0x54));((StateObj34*)arg0)->state=*(void (StateObj34::**)(void))&lbl_803C9750;M2C_FIELD(arg0,s32*,0x4c)=0;break;}
+switch(M2C_FIELD(arg0,s32*,0x50)){
+case 0:M2C_FIELD(arg0,s32*,0x7c)=fn_800B0A58(M2C_FIELD(arg0,void**,0xa4),M2C_FIELD(arg0,u32*,0x54),22,0)!=0;break;
+case 1:case 2:case 3:case 4:M2C_FIELD(arg0,s32*,0x7c)=1;break;
+case 5:M2C_FIELD(arg0,s32*,0x7c)=0;break;}
+M2C_FIELD(arg0,s32*,0x4c)++;break;
+case 6:
+if(M2C_FIELD(arg0,s32*,0xb0)){fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x2d),M2C_FIELD(arg0,s32*,0x54));fn_800C9A94(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F98;M2C_FIELD(arg0,s32*,0x4c)++;break;}
+if(M2C_FIELD(arg0,s32*,0x7c) && (M2C_FIELD(M2C_FIELD(arg0,void**,0x80),u32*,0x54)&0x02000000)){
+node=M2C_FIELD(arg0,void**,0x68);count=M2C_FIELD(node,s32*,0x34);count=count<=0?0:count;
+switch(count){case 1:M2C_FIELD(arg0,s32*,0x78)=1;break;case 2:case 3:M2C_FIELD(arg0,s32*,0x78)=2;break;}
+switch(M2C_FIELD(arg0,s32*,0x78)){case 1:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x42),M2C_FIELD(arg0,s32*,0x54));break;case 2:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x5f),M2C_FIELD(arg0,s32*,0x54));break;default:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x7f),M2C_FIELD(arg0,s32*,0x54));break;}
+fn_800C9A94(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F98;M2C_FIELD(arg0,s32*,0x4c)++;break;}
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x80),u32*,0x54)&0x01000000){
+node=M2C_FIELD(arg0,void**,0x68);
+if(__rlwnm(1,__cntlzw(M2C_FIELD(node,u32*,0x34)),31,31))id=-1;else id=M2C_FIELD(fn_800D85C8(node,M2C_FIELD(node,s32*,0x1c)),s32*,0x14);
+M2C_FIELD(arg0,s32*,0x78)=id;
+switch(id){case 1:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x42),M2C_FIELD(arg0,s32*,0x54));break;case 2:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x5f),M2C_FIELD(arg0,s32*,0x54));break;case 3:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x99),M2C_FIELD(arg0,s32*,0x54));break;default:fn_8001788C((s32)arg0,(void*)(lbl_803B9B58+0x7f),M2C_FIELD(arg0,s32*,0x54));break;}
+fn_800C9B68(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571F98;M2C_FIELD(arg0,s32*,0x4c)++;break;}
+direction=0;flags=M2C_FIELD(M2C_FIELD(arg0,void**,0x80),u32*,0x64);if(flags&0x10000000)direction=-1;if(flags&0x20000000)direction++;
+node=M2C_FIELD(arg0,void**,0x68);count=M2C_FIELD(node,s32*,0x34);count=count<=0?0:count;
+if(count>=2 && direction){old=M2C_FIELD(node,s32*,0x1c);fn_800D8434(node,direction);if(old!=M2C_FIELD(M2C_FIELD(arg0,void**,0x68),s32*,0x1c)){fn_800C9C98(arg0);M2C_FIELD(arg0,f32*,0x44)=lbl_80571FA0;}else goto reset;}break;
+case 7:reset:lbl_80570B6C &= 0x10;((StateObj34*)arg0)->state=*(void (StateObj34::**)(void))&lbl_803C9750;M2C_FIELD(arg0,s32*,0x4c)=0;break;
+}
+}
+
 #pragma cplusplus reset
 extern "C" const f32 lbl_80571F98;
 extern "C" const f32 lbl_80571F9C;
@@ -29125,7 +29171,7 @@ s32 v;
 u64 bits;
 u32 horizontal,vertical;
 DelObj4 *owned;
-if(TaskIsActive(arg0)) {
+if(M2C_FIELD(arg0,u64*,0)&0x40000000) return;
 switch(M2C_FIELD(arg0,u32*,0x34)) {
 case 1:
 if(fn_800D62DC()!=0 || !(M2C_FIELD(arg0,u32*,4)&0x10000000)) break;
@@ -29222,7 +29268,6 @@ if(M2C_FIELD(arg0,void**,0x48)) {
 fn_8000FC28();fn_8000FCF8();
 fn_8001A7F8(M2C_FIELD(arg0,s32*,0x48),(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44));
 fn_8000FC40();
-}
 }
 }
 #pragma cplusplus reset
