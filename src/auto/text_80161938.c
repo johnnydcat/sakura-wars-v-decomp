@@ -55,9 +55,9 @@ static inline s32 GetResource2816(void *obj, u32 n) {
 extern void *lbl_8056FF68;
 extern void *lbl_8056FFBC;
 static inline void *FindStageEntry2816(void) {
-    s32 key;
-    u32 i;
     void *t;
+    u32 i;
+    s32 key;
     t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     key = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
     for (i = 0; i < M2C_FIELD(t, u32 *, 0xB7C); i++) {
@@ -931,6 +931,7 @@ void *actor;
 s32 model;
 s32 type;
 s32 idx;
+BOOL ok;
 QuatA040 *a;
 QuatA040 *b;
 QuatA040 *c;
@@ -954,7 +955,7 @@ if (M2C_FIELD(arg0, void ***, 0x1A8) != NULL) {
         fn_8039E270(&a[1], (s32)mtx148);
         M2C_FIELD(a, s32 *, 0x90) = 1;
         a = (QuatA040 *)((u8 *)a + 0x94);
-        { f32 w, x, y, z; z = rot.z; y = rot.y; x = rot.x; w = rot.w; a->w = w; a->x = x; a->y = y; a->z = z; }
+        { f32 w, z, y, x; z = rot.z; y = rot.y; x = rot.x; w = rot.w; a->w = w; a->x = x; a->y = y; a->z = z; }
     }
 }
 cam = M2C_FIELD(fn_8000FBB0(1), void **, 0x24);
@@ -999,7 +1000,9 @@ for (i = 0, off = 0; i < count; i++, off += 4) {
             break;
         }
     }
-    if ((fn_801CC084(M2C_FIELD(actor, s32 *, 0x94)) == 3) != 0 && (fn_801C113C(actor) == 1) != 0) {
+    ok = fn_801CC084(M2C_FIELD(actor, s32 *, 0x94)) == 3;
+    if (ok) ok = fn_801C113C(actor) == 1;
+    if (ok) {
         QuatA040 *src;
         fn_801C8D28(actor);
         src = (QuatA040 *)((u8 *)actor + 0x29C);
@@ -1013,10 +1016,13 @@ for (i = 0, off = 0; i < count; i++, off += 4) {
     } else {
         fn_8039E270(mtx118, (s32)mtx148);
         if (M2C_FIELD(arg0, s32 *, 0x1D0) == 0) {
+            f32 y = lbl_80573144 + M2C_FIELD(actor, f32 *, 0xC0);
+            f32 z = M2C_FIELD(actor, f32 *, 0xC4);
+            f32 x = M2C_FIELD(actor, f32 *, 0xBC);
             *(u32 *)&v18.x = 0; *(u32 *)&v18.y = 0; *(u32 *)&v18.z = 0; *(u32 *)&v18.w = 0;
-            v18.x = M2C_FIELD(actor, f32 *, 0xBC);
-            v18.y = lbl_80573144 + M2C_FIELD(actor, f32 *, 0xC0);
-            v18.z = M2C_FIELD(actor, f32 *, 0xC4);
+            v18.x = x;
+            v18.y = y;
+            v18.z = z;
             fn_8039E338(mtx118, mtx118, &v18);
         } else {
             fn_801C8D28(actor);
@@ -1027,10 +1033,11 @@ for (i = 0, off = 0; i < count; i++, off += 4) {
     M2C_FIELD(b, s32 *, 0x90) = 1;
     {
         QuatA040 *d = (QuatA040 *)((u8 *)b + 0x94);
-        f32 w, x, y, z; z = rot.z; y = rot.y; x = rot.x; w = rot.w; d->w = w; d->x = x; d->y = y; d->z = z;
+        f32 w, z, y, x; z = rot.z; y = rot.y; x = rot.x; w = rot.w; d->w = w; d->x = x; d->y = y; d->z = z;
     }
     if (c != NULL) {
-        if ((fn_801C113C(actor) == 0) != 0) {
+        ok = fn_801C113C(actor) == 0;
+        if (ok) {
             *(u32 *)&v8.x = 0; *(u32 *)&v8.y = 0; *(u32 *)&v8.z = 0; *(u32 *)&v8.w = 0;
             v8.y = lbl_80573148;
             fn_8039E338(mtx118, mtx118, &v8);
@@ -1039,7 +1046,7 @@ for (i = 0, off = 0; i < count; i++, off += 4) {
         M2C_FIELD(c, s32 *, 0x90) = 1;
         {
             QuatA040 *d = (QuatA040 *)((u8 *)c + 0x94);
-            f32 w, x, y, z; z = rot.z; y = rot.y; x = rot.x; w = rot.w; d->w = w; d->x = x; d->y = y; d->z = z;
+            f32 w, z, y, x; z = rot.z; y = rot.y; x = rot.x; w = rot.w; d->w = w; d->x = x; d->y = y; d->z = z;
         }
     }
     if (M2C_FIELD(lbl_8056FFBC, void **, 0x68) == actor) {
@@ -1049,7 +1056,7 @@ for (i = 0, off = 0; i < count; i++, off += 4) {
             fn_8039E270(&c[1], (s32)mtx118);
             M2C_FIELD(c, s32 *, 0x90) = 1;
             d = (QuatA040 *)((u8 *)c + 0x94);
-            { f32 w, x, y, z; z = rot.z; y = rot.y; x = rot.x; w = rot.w; d->w = w; d->x = x; d->y = y; d->z = z; }
+            { f32 w, z, y, x; z = rot.z; y = rot.y; x = rot.x; w = rot.w; d->w = w; d->x = x; d->y = y; d->z = z; }
         }
     }
 }
