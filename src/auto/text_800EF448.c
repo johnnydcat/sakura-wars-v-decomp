@@ -9028,6 +9028,7 @@ void fn_800FDA78(void *arg0) {
     extern const f32 lbl_805724F0, lbl_805724F4;
     Vec4 q, tmp, result;
     void **list;
+    u32 j;
     void **cursor;
     void *actor;
     u32 count;
@@ -9059,7 +9060,6 @@ void fn_800FDA78(void *arg0) {
     tmp.z = M2C_FIELD(actor, f32 *, 0xC4);
     tmp.w = M2C_FIELD(actor, f32 *, 0xC8);
     fn_803A1240(&result, &q, &tmp);
-    { u32 j;
     for (j = 0; j < count; j++) {
         actor = list[j];
         tmp.x = M2C_FIELD(actor, f32 *, 0xBC);
@@ -9074,7 +9074,6 @@ void fn_800FDA78(void *arg0) {
         M2C_FIELD(actor, f32 *, 0xC8) = tmp.w;
         M2C_FIELD(actor, s32 *, 0xA4) |= 0x2000000;
         M2C_FIELD(actor, s32 *, 0xB0) |= 0x40;
-    }
     }
     fn_803ABC68(arg0);
 }
@@ -9599,7 +9598,6 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     void *p;
     u32 temp;
     u32 temp_a4;
-    f32 zero;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
@@ -9633,9 +9631,8 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    zero = lbl_80572528;
     *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
-    *(f32 *)(arg0 + 0x4DC) = zero;
+    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -32200,7 +32197,6 @@ void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *other;
     void *src;
     u8 *data;
-    u8 *mgr;
     Vec4f *v;
     Vec4f *d;
     s32 id;
@@ -32224,26 +32220,13 @@ void *fn_8012CF70(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         d = (Vec4f *)((u8 *)arg0 + 0xAC);
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
     } else if (id == 0x2722) {
-        if (lbl_8056FF88 != 0) {
-            mgr = M2C_FIELD(lbl_8056FF88, u8 **, 0x8C);
-        } else {
-            mgr = NULL;
-        }
-        data = M2C_FIELD(mgr, u8 **, 0x50);
-        if (M2C_FIELD(data, s32 *, 0xE8) != 0) {
-            v = (Vec4f *)(data + 0x100);
-        } else {
-            v = (Vec4f *)(data + 0x50);
-        }
-        M2C_FIELD(arg0, f32 *, 0x8C) = v->x;
-        M2C_FIELD(arg0, f32 *, 0x90) = v->y;
-        M2C_FIELD(arg0, f32 *, 0x94) = v->z;
-        M2C_FIELD(arg0, f32 *, 0x98) = v->w;
-        if (M2C_FIELD(data, s32 *, 0xE8) != 0) {
-            v = (Vec4f *)(data + 0x110);
-        } else {
-            v = (Vec4f *)(data + 0x90);
-        }
+        data = lbl_8056FF88 != 0 ? M2C_FIELD(lbl_8056FF88, u8 **, 0x8C) : NULL;
+        data = M2C_FIELD(data, u8 **, 0x50);
+        v = M2C_FIELD(data, s32 *, 0xE8) != 0 ? (Vec4f *)(data + 0x100) : (Vec4f *)(data + 0x50);
+        d = (Vec4f *)((u8 *)arg0 + 0x8C);
+        d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
+        data = M2C_FIELD(data, s32 *, 0xE8) != 0 ? data + 0x110 : data + 0x90;
+        v = (Vec4f *)data;
         d = (Vec4f *)((u8 *)arg0 + 0xAC);
         d->x = v->x; d->y = v->y; d->z = v->z; d->w = v->w;
         v = (Vec4f *)((u8 *)arg0 + 0x8C);
@@ -37287,14 +37270,14 @@ s32 fn_80137004(void *arg0) {
     s32 fn_80136CB0(void *, f32 *, f32 *);
     f32 fn_80381588(u32);
     extern const f32 lbl_80572D40;
-    s32 obj;
     f32 *vec;
+    void *obj;
     u32 i;
     f32 dist, step;
     f32 tmp[4];
     f32 v[4];
 
-    obj = M2C_FIELD(arg0, s32 *, 0x4C);
+    obj = M2C_FIELD(arg0, void **, 0x4C);
     vec = (f32 *) ((u8 *) obj + 0x4DC);
     if (fn_80136CB0(arg0, tmp, vec) == 0) {
         if (M2C_FIELD(obj, s32 *, 0x4CC) != 0x2715) {
@@ -37302,28 +37285,28 @@ s32 fn_80137004(void *arg0) {
             for (i = 0; i < 5; i++) {
                 dist = fn_80381588(i);
                 v[0] = vec[0];
-                v[0] = vec[0] - step * dist;
                 v[1] = vec[1];
                 v[2] = vec[2];
                 v[3] = vec[3];
-                if (fn_80136CB0(arg0, tmp, v) != 0) goto writeback;
-                v[0] = vec[0];
-                v[0] = step * dist + vec[0];
-                v[1] = vec[1];
-                v[2] = vec[2];
-                v[3] = vec[3];
+                v[0] -= step * dist;
                 if (fn_80136CB0(arg0, tmp, v) != 0) goto writeback;
                 v[0] = vec[0];
                 v[1] = vec[1];
                 v[2] = vec[2];
-                v[2] = vec[2] - step * dist;
                 v[3] = vec[3];
+                v[0] += step * dist;
                 if (fn_80136CB0(arg0, tmp, v) != 0) goto writeback;
                 v[0] = vec[0];
                 v[1] = vec[1];
                 v[2] = vec[2];
-                v[2] = step * dist + vec[2];
                 v[3] = vec[3];
+                v[2] -= step * dist;
+                if (fn_80136CB0(arg0, tmp, v) != 0) goto writeback;
+                v[0] = vec[0];
+                v[1] = vec[1];
+                v[2] = vec[2];
+                v[3] = vec[3];
+                v[2] += step * dist;
                 if (fn_80136CB0(arg0, tmp, v) != 0) goto writeback;
             }
         }
