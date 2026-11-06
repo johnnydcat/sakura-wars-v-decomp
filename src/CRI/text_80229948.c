@@ -4484,7 +4484,6 @@ void fn_8022F2E8(s32 arg0) {
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
-#pragma pop
 
 void fn_8022F3C8(void *arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
