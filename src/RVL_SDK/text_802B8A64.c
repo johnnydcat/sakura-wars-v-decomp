@@ -1300,8 +1300,6 @@ void fn_802BAF50(void) {
     }
 }
 
-#pragma pop
-
 void fn_802BB4A0(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
