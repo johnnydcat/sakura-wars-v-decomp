@@ -728,25 +728,27 @@ s32 fn_80099F74(void *arg0) {
 #pragma pop
 
 #pragma push
-s32 fn_80099F84(s32 *arg0, void *arg1, s32 arg2) {
+s32 fn_80099F84(s32 *arg0, u32 *arg1, s32 arg2) {
     M2C_UNK fn_8037EDD0(s32, void *, u32);
     M2C_UNK fn_8037EEDC(s32, s32, s32);
     s32 size;
-    s32 *body;
+    u32 len;
     u32 off;
+    s32 *body;
 
     size = fn_80099F74(arg0);
     if (size > arg2) {
         return -1;
     }
     fn_8037EEDC((s32) arg1, 0, size);
-    M2C_FIELD(arg1, u32 *, 0) = 0x53424152;
-    M2C_FIELD(arg1, u32 *, 4) = Swap32(size - 0x10);
-    M2C_FIELD(arg1, u32 *, 8) = 0x10000000;
+    len = size - 0x10;
+    arg1[0] = 0x53424152;
+    arg1[1] = ((len >> 24) | ((len >> 8) & 0xFF00)) | ((len << 24) | ((len << 8) & 0xFF0000));
+    arg1[2] = 0x10000000;
     M2C_FIELD(arg1, u16 *, 0xE) = 0;
     M2C_FIELD(arg1, u16 *, 0xC) = 0;
-    off = M2C_FIELD(arg1, u32 *, 8);
-    body = (s32 *) ((u8 *) arg1 + Swap32(off));
+    off = arg1[2];
+    body = (s32 *) ((u8 *) arg1 + (((off >> 24) | ((off >> 8) & 0xFF00)) | ((off << 24) | ((off << 8) & 0xFF0000))));
     body[0] = arg0[1];
     body[1] = arg0[2];
     fn_8037EDD0((s32) (body + 2), (void *) arg0[0], arg0[2]);
