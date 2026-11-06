@@ -9594,11 +9594,12 @@ void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0
     extern const f32 lbl_80571E00;
     extern f32 lbl_80571E18;
     extern void *lbl_805709A0;
+    s32 c0;
     QuadVertex textured[4];
     ColorVertex plain[4];
     s32 v[4], vt[4];
     f32 one, distance, t0, t1, a, b;
-    s32 i, c0, off, c1;
+    s32 i, off, c1;
     u8 *record;
     void *matrix;
     farg0=farg0*M2C_FIELD(arg0,f32*,0x20);
@@ -16942,7 +16943,7 @@ extern "C" void fn_800C8680(void *arg0) {
  }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 extern "C" void fn_800C8A48(void *arg0) {
 #pragma dont_inline off
 extern const f32 lbl_80571F98,lbl_80571F9C,lbl_80571FA0;
@@ -29174,7 +29175,7 @@ u64 bits;
 u32 horizontal,vertical;
 DelObj4 *owned;
 if(!TaskIsActive(arg0)) return;
-switch(M2C_FIELD(arg0,s32*,0x34)) {
+switch(M2C_FIELD(arg0,u32*,0x34)) {
 case 1:
 if(fn_800D62DC()!=0 || !(M2C_FIELD(arg0,u32*,4)&0x10000000)) break;
 M2C_FIELD(arg0,s32*,0x6C)=fn_800D6754();
@@ -29253,11 +29254,11 @@ M2C_FIELD(arg0,s32*,0x34)=5;
 M2C_FIELD(arg0,s32*,0x50)=15;
 } break;
 case 9:
-if(M2C_FIELD(arg0,s32*,0x50)>0) {M2C_FIELD(arg0,s32*,0x50)--;break;}
+if(M2C_FIELD(arg0,s32*,0x50)>0) {M2C_FIELD(arg0,s32*,0x50)--;} else {
 owned=M2C_FIELD(arg0,DelObj4**,0x48);
 M2C_FIELD(arg0,u32*,4)|=0x08000000;
 if(owned) {delete owned;M2C_FIELD(arg0,void**,0x48)=0;}
-M2C_FIELD(arg0,s32*,0x34)=0;break;
+M2C_FIELD(arg0,s32*,0x34)=0;} break;
 }
 if(lbl_805722D0!=M2C_FIELD(arg0,f32*,0x38)) {
 M2C_FIELD(arg0,f32*,0x38)-=(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44);
