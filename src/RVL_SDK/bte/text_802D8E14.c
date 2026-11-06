@@ -2852,6 +2852,8 @@ void fn_802EA3B8(void) {
 }
 
 #pragma global_optimizer off
+#pragma push
+#pragma optimization_level 2
 s32 fn_802EA404(void) {
     u16 fn_802FDCD0(void *, s32 *);
     u16 fn_802FE030(void *, s32 *);
