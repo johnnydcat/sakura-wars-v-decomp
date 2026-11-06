@@ -390,6 +390,7 @@ extern "C" s32 fn_8007816C(s32);
 extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_800AEEC0(void *, void *, void *, void *, u32, s32, s32);
 extern "C" void *fn_8007823C(void *, s32, u32, u32);
+#pragma dont_inline on
 extern "C" void fn_800776B4(void *arg0) {
     extern s32 lbl_8056FDF8;
     extern u8 lbl_8043BBF8[];
