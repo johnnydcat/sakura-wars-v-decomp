@@ -1437,38 +1437,39 @@ void *fn_800D9798();
 void *fn_800D980C();
 M2C_UNK fn_800D9CB4(s32);
 extern u8 lbl_803DDD20[];
-void *dst;
-void *src;
+register void *dst;
+register void *src;
+register u8 *p;
 s32 value;
 u32 size;
 if (arg0 == NULL) return 0;
-arg0 = (u8 *)arg0 + 0x40000;
-fn_8000ECA8(lbl_803DDD20 + 0x3E, M2C_FIELD(arg0, u16 *, 0x2A04));
-if (M2C_FIELD(arg0, u8 *, 0x2A08) == 0) return 0;
-fn_800D9CB4(M2C_FIELD(arg0, s32 *, 0x2A0C));
-if (M2C_FIELD(arg0, u8 *, 0x2A0B) == 0) {
-dst = (u8 *)arg0 + 0x2A14;
+p = (u8 *)arg0 + 0x40000;
+fn_8000ECA8(lbl_803DDD20 + 0x3E, M2C_FIELD(p, u16 *, 0x2A04));
+if (M2C_FIELD(p, u8 *, 0x2A08) == 0) return 0;
+fn_800D9CB4(M2C_FIELD(p, s32 *, 0x2A0C));
+if (M2C_FIELD(p, u8 *, 0x2A0B) == 0) {
+dst = p + 0x2A14;
 src = fn_800D9724();
 size = fn_800D9760();
 if (size > 0x106E0) return 0;
 fn_8037EDD0(src, dst, 0x106E0);
 } else {
-dst = (u8 *)arg0 + 0x2A14;
+dst = p + 0x2A14;
 src = fn_800D980C();
 size = fn_800D9848();
 if (size > 0x11C0) return 0;
 fn_8037EDD0(src, dst, 0x11C0);
-dst = (u8 *)arg0 + 0x3BD4;
+dst = p + 0x3BD4;
 if (fn_80213EA0() > 0x11C0) return 0;
 if (fn_80213DF0(dst) == 0) return 0;
-dst = (u8 *)arg0 + 0x4D94;
+dst = p + 0x4D94;
 src = fn_800D9798();
 size = fn_800D97D4();
 if (size > 0xE360) return 0;
 fn_8037EDD0(src, dst, 0xE360);
 fn_80008580();
 }
-if (M2C_FIELD(arg0, u8 *, 0x2A0B) != 0) value = M2C_FIELD(arg0, s32 *, 0x2A10);
+if (M2C_FIELD(p, u8 *, 0x2A0B) != 0) value = M2C_FIELD(p, s32 *, 0x2A10);
 else value = 0x76C;
 fn_800160A8(value);
 return 1;
@@ -6063,7 +6064,6 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 }
 
 #pragma opt_common_subs off
-#pragma scheduling on
 #pragma dont_inline on
 M2C_UNK fn_80014458(s32 arg0) {
     void OSPanic(void *, s32, void *, ...);
