@@ -2445,12 +2445,24 @@ void PPCMtmmcr1(void) {
     M2C_ERROR(/* unknown instruction: mtspr MMCR1, $r3 */);
 }
 
+void PPCMthid2(void) {
+    M2C_ERROR(/* unknown instruction: mtspr HID2, $r3 */);
+}
+
 u32 fn_802D5480(void) { __sync(); return __mfspr(921); }
+
+void PPCMtwpar(void) {
+    M2C_ERROR(/* unknown instruction: mtspr WPAR, $r3 */);
+}
 
 void PPCDisableSpeculation(void) {
     s32 PPCMfhid0();
     M2C_UNK fn_802D5340(s32);
     fn_802D5340(PPCMfhid0() | 0x200);
+}
+
+void PPCSetFpNonIEEEMode(void) {
+    M2C_ERROR(/* unknown instruction: mtfsb1 cr7gt */);
 }
 
 void fn_802D5A00(void *arg0) {
@@ -2478,6 +2490,21 @@ void fn_802D6C90(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+void fn_802D6FF0(void) {
+    extern u8 lbl_804AC628[];
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
+    lbl_804AC628[0]++;
+    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 0;
+    lbl_804AC628[0]--;
+    OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
+    while (lbl_804AC628[0] != 0) {
+        lbl_804AC628[0]--;
+        OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
+    }
+}
+
 void fn_802D70A0(void) {
 
 }
@@ -2492,6 +2519,21 @@ void fn_802D70C0(void) {
 
 void fn_802D70D0(void) {
 
+}
+
+s32 fn_802D70E0(u32 arg0, u16 arg1) {
+    extern u8 lbl_804AC628[];
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    if (arg0 >= 8) {
+        return 1;
+    }
+    ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
+    lbl_804AC628[0]++;
+    ((u16 *)(lbl_804AC628 + 0x28808))[(u8)arg0] |= arg1;
+    lbl_804AC628[0]--;
+    OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
+    return 0;
 }
 
 s32 fn_802D7190(void) {
