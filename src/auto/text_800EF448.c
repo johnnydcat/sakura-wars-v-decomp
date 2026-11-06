@@ -1621,6 +1621,25 @@ static inline u8 *GetBaseMtx_800F14E4(u8 *owner) {
     return owner + 0x150;
 }
 
+static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
+    u32 fn_801B2D10(void *, s32);
+    void *table;
+    void *entry;
+    u32 index;
+    if (M2C_FIELD(owner, void **, 0x21C) == NULL) {
+        return 0;
+    }
+    index = fn_801B2D10(owner, key);
+    table = M2C_FIELD(owner, void **, 0x21C);
+    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
+    else entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
+    if (entry) {
+        if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
+        return M2C_FIELD(entry, s32 *, 4);
+    }
+    return 0;
+}
+
 #pragma fp_contract off
 void fn_800F14E4(void *arg0) {
     typedef struct { s32 v[4]; } Vec4;
@@ -1632,7 +1651,6 @@ void fn_800F14E4(void *arg0) {
     u32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, s32, s32, s32);
     M2C_UNK fn_801B3040(void *, s32, s32);
-    M2C_UNK fn_801C8D28(void *);
     f32 fn_80381560(s32);
     f32 fn_8039DF18(f32);
     s32 fn_8039E0C4(f32, f32);
@@ -1655,7 +1673,6 @@ void fn_800F14E4(void *arg0) {
     u32 i;
     u8 *actor;
     Self *self;
-    u8 *p;
     void *table;
     void *entry;
     void *eff;
@@ -1683,26 +1700,10 @@ void fn_800F14E4(void *arg0) {
     kind = M2C_FIELD(owner, s32 *, 0x94);
     if ((kind == 0x68 && self->mode <= 1) || (kind == 0x70 && self->mode <= 3)) {
         if (self->mode == 0 || self->mode == 2) {
-            actor = M2C_FIELD(owner, u8 **, 0x46C);
-            if (actor != NULL) {
-                fn_801C8D28(actor);
-                p = actor + 0x150;
-            } else {
-                fn_801C8D28(owner);
-                p = owner + 0x150;
-            }
-            fn_8039E9C0(mtx, p, -0x4000);
+            fn_8039E9C0(mtx, GetBaseMtx_800F14E4(owner), -0x4000);
             fn_8039E414(mtx, mtx);
         } else {
-            actor = M2C_FIELD(owner, u8 **, 0x46C);
-            if (actor != NULL) {
-                fn_801C8D28(actor);
-                p = actor + 0x150;
-            } else {
-                fn_801C8D28(owner);
-                p = owner + 0x150;
-            }
-            fn_8039E414(mtx, p);
+            fn_8039E414(mtx, GetBaseMtx_800F14E4(owner));
         }
         owner = self->owner;
         mode = self->mode;
@@ -8162,7 +8163,7 @@ extern const f64 lbl_805724D8,lbl_805724E0;
 M2C_UNK fn_8036AEF4(s32,s32); f32 fn_8035FA74(s32);
 M2C_UNK fn_8039E750(void*,void*,void*); M2C_UNK fn_8039EBFC(void*,void*,s32);
 M2C_UNK fn_803A11D0(f32*,f32*,s32); M2C_UNK fn_801C19C8(void*,s32);
-Vec4f_ED64 oldpos,out,dir;
+Vec4f_ED64 dir,out;
 f32 x,y,z,w;
 u32 i,index; void **list; void *obj,*table,*entry;
 u8 *a,*b,*c,*d,*base;
@@ -8205,9 +8206,7 @@ list=(void**)((u8*)lbl_8056FFBC+0xbb4);
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&dir,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&dir);
 a=base;b=base+0x60;c=base+0xc0;d=base+0x120;
 for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);i++){
-obj=*list;
-x=M2C_FIELD(obj,f32*,0xbc);y=M2C_FIELD(obj,f32*,0xc0);z=M2C_FIELD(obj,f32*,0xc4);w=M2C_FIELD(obj,f32*,0xc8);
-VecSet80136CB0(out.v,x,y,z,w);
+Vec4f_ED64 oldpos=ActorPositionFC6F0(*list);
 if(dir.v[2]>lbl_805724D4)fn_8039EBFC(&out,a,16);
 else if(dir.v[0]>lbl_805724D8)fn_8039EBFC(&out,b,16);
 else if(dir.v[0]<lbl_805724E0)fn_8039EBFC(&out,c,16);
