@@ -427,13 +427,15 @@ s32 fn_801D3280(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     n=lbl_803C4F28[arg2];
     count=0;
     for(arg3=0;arg3<n;arg3++) if(fn_801D2958(arg0,arg2,arg3)) count++;
-    arg3=(count+0x17)&~0xF;
-    offset=0x10000000;
+    
+    
     M2C_FIELD(arg1,u32 *,0)=0x41504943;
-    table=(u8 *)arg1+BSWAP32(offset);
-    M2C_FIELD(arg1,u32 *,8)=offset;
+    
+    M2C_FIELD(arg1,u32 *,8)=0x10000000;
     M2C_FIELD(arg1,u16 *,14)=0;
     M2C_FIELD(arg1,u16 *,12)=0;
+    table=(u8 *)arg1+BSWAP32(M2C_FIELD(arg1,u32 *,8));
+    arg3=(count+0x17)&~0xF;
     memset(table,0,arg3);
     M2C_FIELD(table,s32 *,0)=arg3;
     p=table+arg3;
@@ -464,12 +466,12 @@ s32 fn_801D3280(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 #pragma use_lmw_stmw on
 s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  void fn_800943B0(void *,s32,s32 *);
- u8 *p;
- u8 *entry;
- void *self;
- s32 kind;
- u8 *table;
  s32 i;
+ u8 *table;
+ s32 kind;
+ void *self;
+ u8 *entry;
+ u8 *p;
  s32 id;
  u32 offset,a,b;
  kind=arg2;
@@ -487,7 +489,7 @@ s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  }
  a=M2C_FIELD(p,u32 *,4);
  b=M2C_FIELD(p,u32 *,8);
- p=BSWAP32(b)+(p+BSWAP32(a));
+ p=BSWAP32(b)+(BSWAP32(a)+p);
  }
  return 1;
 }
