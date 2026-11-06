@@ -201,6 +201,8 @@ typedef struct {
     u16 zero;
 } U16Pair;
 
+typedef struct { u16 a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11; } P12;
+
 static inline void CallWithPairs(void *arg0, u16 v0, u16 v1, u16 v2, u16 v3, u16 v4, u16 v5, u16 v6, u16 v7) {
     M2C_UNK fn_80297320();
     U16Pair buf[8];
@@ -887,6 +889,91 @@ void fn_80295CD0(void *arg0, u16 *arg1) {
     OSRestoreInterrupts(level);
 }
 
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80296FC0(void*,void*,s32);
+extern "C" s32 fn_80295DB0(void *arg0, void *arg1) {
+s32 d1e,d20,d22,d24,d26,d28,d2a,d2c,d2e,d30,d32,d34;
+s32 ret;
+s32 i;
+u16 *dst,*src;
+U16Pair buf[12];
+ScopedInterruptLock lock;
+if(M2C_FIELD(arg0,void**,0)==NULL)return 0;
+if(M2C_FIELD(arg0,u8*,0x1C)==0){
+s32 flag;
+flag=0;
+if(M2C_FIELD(arg0,void**,0)!=NULL&&M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0x38)==1)flag=1;
+if(flag)goto copied;
+}
+dst=(u16*)((u8*)arg0+0x1E);src=(u16*)arg1;
+for(i=0;i<12;i++)dst[i]=src[i];
+M2C_FIELD(arg0,u8*,0x1C)=0;
+copied:
+ret=fn_80295BA0(arg0,arg1);
+buf[0].value=M2C_FIELD(arg0,u16*,0x1E);
+buf[1].value=M2C_FIELD(arg0,u16*,0x20);
+buf[8].value=M2C_FIELD(arg0,u16*,0x22);
+buf[2].value=M2C_FIELD(arg0,u16*,0x24);
+buf[3].value=M2C_FIELD(arg0,u16*,0x26);
+buf[9].value=M2C_FIELD(arg0,u16*,0x28);
+buf[4].value=M2C_FIELD(arg0,u16*,0x2A);
+buf[5].value=M2C_FIELD(arg0,u16*,0x2C);
+buf[10].value=M2C_FIELD(arg0,u16*,0x2E);
+buf[6].value=M2C_FIELD(arg0,u16*,0x30);
+buf[7].value=M2C_FIELD(arg0,u16*,0x32);
+buf[11].value=M2C_FIELD(arg0,u16*,0x34);
+d1e=M2C_FIELD(arg0,u16*,0x1E)==M2C_FIELD(arg1,u16*,0x0)?0:(M2C_FIELD(arg1,u16*,0x0)-M2C_FIELD(arg0,u16*,0x1E))/96;
+d20=M2C_FIELD(arg0,u16*,0x20)==M2C_FIELD(arg1,u16*,0x2)?0:(M2C_FIELD(arg1,u16*,0x2)-M2C_FIELD(arg0,u16*,0x20))/96;
+d22=M2C_FIELD(arg0,u16*,0x22)==M2C_FIELD(arg1,u16*,0x4)?0:(M2C_FIELD(arg1,u16*,0x4)-M2C_FIELD(arg0,u16*,0x22))/96;
+d24=M2C_FIELD(arg0,u16*,0x24)==M2C_FIELD(arg1,u16*,0x6)?0:(M2C_FIELD(arg1,u16*,0x6)-M2C_FIELD(arg0,u16*,0x24))/96;
+d26=M2C_FIELD(arg0,u16*,0x26)==M2C_FIELD(arg1,u16*,0x8)?0:(M2C_FIELD(arg1,u16*,0x8)-M2C_FIELD(arg0,u16*,0x26))/96;
+d28=M2C_FIELD(arg0,u16*,0x28)==M2C_FIELD(arg1,u16*,0xA)?0:(M2C_FIELD(arg1,u16*,0xA)-M2C_FIELD(arg0,u16*,0x28))/96;
+d2a=M2C_FIELD(arg0,u16*,0x2A)==M2C_FIELD(arg1,u16*,0xC)?0:(M2C_FIELD(arg1,u16*,0xC)-M2C_FIELD(arg0,u16*,0x2A))/96;
+d2c=M2C_FIELD(arg0,u16*,0x2C)==M2C_FIELD(arg1,u16*,0xE)?0:(M2C_FIELD(arg1,u16*,0xE)-M2C_FIELD(arg0,u16*,0x2C))/96;
+d2e=M2C_FIELD(arg0,u16*,0x2E)==M2C_FIELD(arg1,u16*,0x10)?0:(M2C_FIELD(arg1,u16*,0x10)-M2C_FIELD(arg0,u16*,0x2E))/96;
+d30=M2C_FIELD(arg0,u16*,0x30)==M2C_FIELD(arg1,u16*,0x12)?0:(M2C_FIELD(arg1,u16*,0x12)-M2C_FIELD(arg0,u16*,0x30))/96;
+d32=M2C_FIELD(arg0,u16*,0x32)==M2C_FIELD(arg1,u16*,0x14)?0:(M2C_FIELD(arg1,u16*,0x14)-M2C_FIELD(arg0,u16*,0x32))/96;
+d34=M2C_FIELD(arg0,u16*,0x34)==M2C_FIELD(arg1,u16*,0x16)?0:(M2C_FIELD(arg1,u16*,0x16)-M2C_FIELD(arg0,u16*,0x34))/96;
+buf[0].zero=d1e;
+buf[1].zero=d20;
+buf[8].zero=d22;
+buf[2].zero=d24;
+buf[3].zero=d26;
+buf[9].zero=d28;
+buf[4].zero=d2a;
+buf[5].zero=d2c;
+buf[10].zero=d2e;
+buf[6].zero=d30;
+buf[7].zero=d32;
+buf[11].zero=d34;
+fn_80296FC0(arg0,buf,0);
+if(M2C_FIELD(arg1,u16*,0x0)==0||d1e==0)M2C_FIELD(arg0,u16*,0x1E)=M2C_FIELD(arg1,u16*,0x0);
+else M2C_FIELD(arg0,u16*,0x1E)=M2C_FIELD(arg0,u16*,0x1E)+d1e*0x60;
+if(M2C_FIELD(arg1,u16*,0x2)==0||d20==0)M2C_FIELD(arg0,u16*,0x20)=M2C_FIELD(arg1,u16*,0x2);
+else M2C_FIELD(arg0,u16*,0x20)=M2C_FIELD(arg0,u16*,0x20)+d20*0x60;
+if(M2C_FIELD(arg1,u16*,0x4)==0||d22==0)M2C_FIELD(arg0,u16*,0x22)=M2C_FIELD(arg1,u16*,0x4);
+else M2C_FIELD(arg0,u16*,0x22)=M2C_FIELD(arg0,u16*,0x22)+d22*0x60;
+if(M2C_FIELD(arg1,u16*,0x6)==0||d24==0)M2C_FIELD(arg0,u16*,0x24)=M2C_FIELD(arg1,u16*,0x6);
+else M2C_FIELD(arg0,u16*,0x24)=M2C_FIELD(arg0,u16*,0x24)+d24*0x60;
+if(M2C_FIELD(arg1,u16*,0x8)==0||d26==0)M2C_FIELD(arg0,u16*,0x26)=M2C_FIELD(arg1,u16*,0x8);
+else M2C_FIELD(arg0,u16*,0x26)=M2C_FIELD(arg0,u16*,0x26)+d26*0x60;
+if(M2C_FIELD(arg1,u16*,0xA)==0||d28==0)M2C_FIELD(arg0,u16*,0x28)=M2C_FIELD(arg1,u16*,0xA);
+else M2C_FIELD(arg0,u16*,0x28)=M2C_FIELD(arg0,u16*,0x28)+d28*0x60;
+if(M2C_FIELD(arg1,u16*,0xC)==0||d2a==0)M2C_FIELD(arg0,u16*,0x2A)=M2C_FIELD(arg1,u16*,0xC);
+else M2C_FIELD(arg0,u16*,0x2A)=M2C_FIELD(arg0,u16*,0x2A)+d2a*0x60;
+if(M2C_FIELD(arg1,u16*,0xE)==0||d2c==0)M2C_FIELD(arg0,u16*,0x2C)=M2C_FIELD(arg1,u16*,0xE);
+else M2C_FIELD(arg0,u16*,0x2C)=M2C_FIELD(arg0,u16*,0x2C)+d2c*0x60;
+if(M2C_FIELD(arg1,u16*,0x10)==0||d2e==0)M2C_FIELD(arg0,u16*,0x2E)=M2C_FIELD(arg1,u16*,0x10);
+else M2C_FIELD(arg0,u16*,0x2E)=M2C_FIELD(arg0,u16*,0x2E)+d2e*0x60;
+if(M2C_FIELD(arg1,u16*,0x12)==0||d30==0)M2C_FIELD(arg0,u16*,0x30)=M2C_FIELD(arg1,u16*,0x12);
+else M2C_FIELD(arg0,u16*,0x30)=M2C_FIELD(arg0,u16*,0x30)+d30*0x60;
+if(M2C_FIELD(arg1,u16*,0x14)==0||d32==0)M2C_FIELD(arg0,u16*,0x32)=M2C_FIELD(arg1,u16*,0x14);
+else M2C_FIELD(arg0,u16*,0x32)=M2C_FIELD(arg0,u16*,0x32)+d32*0x60;
+if(M2C_FIELD(arg1,u16*,0x16)==0||d34==0)M2C_FIELD(arg0,u16*,0x34)=M2C_FIELD(arg1,u16*,0x16);
+else M2C_FIELD(arg0,u16*,0x34)=M2C_FIELD(arg0,u16*,0x34)+d34*0x60;
+return ret;
+}
+#pragma cplusplus reset
 void fn_802963D0(void *arg0, u16 *arg1) {
     typedef struct {
         u16 value;
