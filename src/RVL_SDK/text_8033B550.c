@@ -5930,9 +5930,10 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
  fn_8034DED0(-1,arg1,a,b,0,count+1,args);
 }
 
-void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, u8 *text) {
+void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  void fn_8034FEF0(const u8*,s32,s32,s32,s32*);
  u32 glyph[72];
+ u32 *clear;
  s32 advance;
  s32 y, rowOffset;
  u8 *dst;
@@ -5949,11 +5950,10 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  if((s8)*text==10){top+=lineHeight;text++;goto nextLine;}
  if(width-48<x){top+=lineHeight;goto nextLine;}
  for(row=0;row<24;row++){
- glyph[(row&7)+(row>>3)*24]=0;
- glyph[(row&7)+(row>>3)*24+8]=0;
- glyph[(row&7)+(row>>3)*24+16]=0;
+ clear=&glyph[(row&7)+(row>>3)*24];
+ clear[0]=0;clear[8]=0;clear[16]=0;
  }
- text=((u8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)(text,(s32)glyph,0,6,&advance);
+ text=((s8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)((const u8*)text,(s32)glyph,0,6,&advance);
  for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
  for(col=0,currentX=x;col<24;col++,currentX++){
  shade=(*(u32*)((u8*)&glyph[(row&7)+(row>>3)*24]+((col*4)&~31))>>((7-(col&7))*4))&15;
@@ -6279,22 +6279,26 @@ s32 fn_8034F800(s32 arg0, s32 arg1, void *font) {
     if ((u32)arg1 == 1) {
         u16 mark[4];
         s32 code;
-        s32 sheet, rem, row, col;
         u8 *image;
+        s32 sheet, row, col;
         s32 y;
         *(u32 *)&mark[0] = lbl_805755B0;
         *(u32 *)&mark[2] = lbl_805755B4;
         code = fn_8034F440(arg1, 0x54);
         sheet = code / (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
-        rem = code % (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
-        row = M2C_FIELD(font, u16 *, 0x12) * (rem / M2C_FIELD(font, u16 *, 0x1A));
-        col = M2C_FIELD(font, u16 *, 0x10) * (rem % M2C_FIELD(font, u16 *, 0x1A));
-        image = (u8 *)font + M2C_FIELD(font, u32 *, 0x24) + (u32)(sheet * M2C_FIELD(font, u32 *, 0x14)) / 2;
+        code -= sheet * (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
+        row = code / M2C_FIELD(font, u16 *, 0x1A);
+        col = code - row * M2C_FIELD(font, u16 *, 0x1A);
+        row *= M2C_FIELD(font, u16 *, 0x12);
+        col *= M2C_FIELD(font, u16 *, 0x10);
+        image = (u8 *)font + M2C_FIELD(font, u32 *, 0x24);
+        image += (u32)(sheet * M2C_FIELD(font, u32 *, 0x14)) / 2;
         for (y = 4; y < 8; y++) {
             u8 *p = image + ((M2C_FIELD(font, u16 *, 0x1E) / 8) * 32 / 2) * ((row + y) / 8);
             p += (col / 8) * 16;
             p += ((row + y) % 8) * 2;
-            *(u16 *)(p + (col % 8) / 4) = mark[y - 4];
+            p += (col % 8) / 4;
+            *(u16 *)p = mark[y - 4];
         }
     }
     return size;
@@ -12085,11 +12089,13 @@ void *voice,*other,*p;
 u16 mode;
 u32 extra,ratio,flags;
 u16 flags2,mode2;
+u32 initial, total;
 lbl_80570958=0;
 DCInvalidateRange((void*)lbl_80570948,lbl_80570954*0x140);
 DCInvalidateRange((void*)lbl_8057094C,lbl_80570954<<6);
-cycles=fn_8035B3E0();
-cycles=lbl_80570954*0x258+arg0+cycles+0x20;
+initial=fn_8035B3E0();initial+=lbl_80570954*0x258;
+total=initial+arg0;
+cycles=total+0x20;
 priority=31;
 do{
 voice=(void*)fn_8035A580(priority);
@@ -12113,7 +12119,7 @@ cycles+=0x265;
 mode2=M2C_FIELD(voice,u16*,0x13C);
 if(mode2==1)cycles+=0x76;else if(mode2==2)cycles+=0x342;
 flags2=M2C_FIELD(voice,u16*,0x100);
-cycles=(cycles+lbl_804359A8[(flags2>>10)&3])+(lbl_804359A8[(flags2>>14)&3]+lbl_804359A8[(flags2>>12)&3])+(lbl_804359A8[(flags2>>8)&3]+lbl_804359A8[(flags2>>6)&3]+(lbl_804359A8[(flags2>>4)&3]+(lbl_804359A8[flags2&3]+lbl_804359A8[(flags2>>2)&3])));
+cycles=(lbl_804359A8[(flags2>>14)&3]+(lbl_804359A8[(flags2>>12)&3]+(cycles+lbl_804359A8[(flags2>>10)&3])))+(lbl_804359A8[(flags2>>8)&3]+lbl_804359A8[(flags2>>6)&3]+(lbl_804359A8[(flags2>>4)&3]+(lbl_804359A8[flags2&3]+lbl_804359A8[(flags2>>2)&3])));
 }
 if((u32)lbl_80570960>cycles)fn_8035CBD0(voice);
 else{
