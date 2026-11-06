@@ -4627,7 +4627,7 @@ void fn_802FD5FC(void *arg0) {
 
 #pragma opt_common_subs off
 M2C_UNK fn_802FD638(void *arg0, s32 arg1) {
-    M2C_UNK fn_802D60E0(void *);
+    M2C_UNK fn_802D60E0();
     void *fn_802D6360(void *);
     void fn_802F19A4(u16, void *);
     void *p;
