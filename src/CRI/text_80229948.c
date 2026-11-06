@@ -16192,7 +16192,7 @@ void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_8024B788(s32 arg0) {
  void fn_8024B7D4(void);
  void fn_8024B954(void *, void *, void *);
@@ -16200,7 +16200,7 @@ void fn_8024B788(s32 arg0) {
  *(s32 *)(lbl_8046D908[3]+0x48)=arg0;
  *(s32 *)(lbl_8046D908[3]+0x4C)=arg0+0x1000;
  *(s32 *)(lbl_8046D908[3]+0x50)=arg0+0x2000;
- fn_8024B954(&lbl_8046D908[0][0],lbl_8046D908[1],lbl_8046D908[2]);
+ fn_8024B954(lbl_8046D908[0],lbl_8046D908[1],lbl_8046D908[2]);
  fn_8024B7D4();
 }
 #pragma pop
@@ -21297,10 +21297,10 @@ void fn_80255FE8(s32 arg0) {
     fn_80256028(arg0);
 }
 
-#pragma global_optimizer off
+#pragma opt_propagation off
 M2C_UNK fn_80256028(s32 arg0) {
-register s32 *entries=(s32*)(arg0+0xAD8);
-register s32 buffer=arg0+0x380;
+s32 *entries=(s32*)(arg0+0xAD8);
+s32 buffer=arg0+0x380;
 s32 mode=4;
 if(M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
 M2C_FIELD(arg0,s32*,0xAD4)=mode;
@@ -21317,7 +21317,16 @@ entries[7]=8;
 entries[9]=8;
 entries[11]=8;
 }
-#pragma global_optimizer reset
+#pragma opt_propagation reset
+static inline void CriInitEntries_80256080(s32 *e, s32 width, s32 height) {
+    e[1] = width;
+    e[3] = width;
+    e[5] = height;
+    e[7] = height;
+    e[9] = height;
+    e[11] = height;
+}
+
 void fn_80256080(void *arg0) {
     s32 *entries = (s32 *) ((u8 *) arg0 + 0xAA4);
     s32 mode = 4;
