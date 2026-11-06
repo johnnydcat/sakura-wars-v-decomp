@@ -4250,8 +4250,8 @@ s32 fn_8039B1D0(s32 *);
 void fn_8039B0F0(void *,s64,s32);
 u32 a,b;
 u8 *next;
-s64 offset;
 u8 *p;
+s64 offset;
 p=fn_8039B1D8(arg2);
 offset=(s64)(u32)arg2-(s64)arg1;
 p=fn_8039B1D8(p);
@@ -6860,13 +6860,12 @@ f64 fn_80223C80(f64);
 void fn_80346570(void *,f32,f32,f32,f32);
 M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
 M2C_UNK fn_80316EE0(u8 *,s32);
-f32 x,y;
+f32 x,y,aspect,near,far,angle,ox,oy,sx,sy,dx,dy;
 f32 *p;
 fn_8039C840();
 p=(f32*)lbl_8056E500;
 x=p[2]/p[19]; y=p[3]/p[20];
 if(arg0) {
-f32 aspect,near,far,angle,ox,oy,sx,sy;
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
@@ -6874,8 +6873,8 @@ sx=lbl_8056FBC8*p[20]; sy=lbl_8056FBC4*p[19];
 ox=lbl_805759C4-lbl_8056FBC4/x;
 oy=lbl_805759C4-lbl_8056FBC8/y;
 x=p[11]/sx; y=p[10]/sy;
-ox=lbl_805759B4-ox;
 oy=lbl_805759B4-oy;
+ox=lbl_805759B4-ox;
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
 fn_80316EE0((u8*)lbl_8056DF30,0);
@@ -13882,7 +13881,6 @@ M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void
     s32 width;
     s32 count;
     s32 table;
-    s32 fallback;
     if (!arg0 || !obj1 || !obj2 || !arg3 || !callback4 || !callback5) return;
     {
         stream = arg3 + 4;
@@ -13903,10 +13901,8 @@ M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void
         do {
             for (i=0; i<width && remaining>0; i++,remaining--,dest+=16)
                 fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)callback5);
-            for (; i<count && remaining>0; i++,remaining--,dest+=16) {
-                fallback = (s32)fn_803A2C60;
-                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,fallback);
-            }
+            for (; i<count && remaining>0; i++,remaining--,dest+=16)
+                fn_803A2C8C(dest,obj1,obj2,(s32)&stream,table,i,callback4,(s32)fn_803A2C60);
         } while (remaining>0);
     }
 #pragma dont_inline reset
@@ -15853,6 +15849,8 @@ s32 fn_803A715C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 M2C_UNK fn_803A7214(s32 arg0, u32 *arg1, s32 arg2) {
 #pragma dont_inline on
 void fn_803A580C();
@@ -15866,7 +15864,7 @@ f32 x=M2C_FIELD(arg1,f32*,0), y=M2C_FIELD(arg1,f32*,4), z=M2C_FIELD(arg1,f32*,8)
 f32 a=(f32)M2C_FIELD(arg1,s32*,16)/lbl_80575C2C;
 f32 b=(f32)M2C_FIELD(arg1,s32*,20)/lbl_80575C2C;
 f32 c=(f32)M2C_FIELD(arg1,s32*,24)/lbl_80575C2C;
-u32 color=(M2C_FIELD(arg1,u32*,48)&255)|((M2C_FIELD(arg1,u32*,52)&255)<<8)|((M2C_FIELD(arg1,u32*,56)&255)<<16)|(M2C_FIELD(arg1,u32*,60)<<24);
+u32 color=((M2C_FIELD(arg1,u32*,48)&255)|((M2C_FIELD(arg1,u32*,52)&255)<<8))|(((M2C_FIELD(arg1,u32*,56)&255)<<16)|(M2C_FIELD(arg1,u32*,60)<<24));
 M2C_FIELD(arg0,f32*,0)=x; M2C_FIELD(arg0,f32*,4)=y; M2C_FIELD(arg0,f32*,8)=z;
 M2C_FIELD(arg0,f32*,16)=a;M2C_FIELD(arg0,u32*,56)=color;M2C_FIELD(arg0,f32*,24)=c;M2C_FIELD(arg0,f32*,20)=b;
 fn_803A580C(arg0);fn_803A57F4((void*)arg0);
@@ -15883,9 +15881,7 @@ count++;offset+=2;if(count>=2)break;
 }}
 M2C_FIELD(arg0,s32*,76)=M2C_FIELD(arg1,s32*,12);fn_803A5854((void*)arg0);
 }}
-
-#pragma push
-#pragma auto_inline off
+#pragma opt_strength_reduction reset
 M2C_UNK fn_803A73D0(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
     M2C_UNK fn_803A7214(s32, u32 *, s32);
