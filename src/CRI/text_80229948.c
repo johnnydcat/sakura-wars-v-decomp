@@ -9518,7 +9518,7 @@ s32 *base=lbl_8045AB98;
 void (*cb)(s32,u8*,void*);
 u8 *msg;
 s32 count,block,bytes,offset,addr,n,remain;
-s32 transferred,position,completed,blockSize;
+s32 transferred,position,completed;
 CriMemoryFile41178 *arg0=a0;
 s32 arg2=a2;
 if(!arg0) {
@@ -9564,11 +9564,10 @@ remain=arg0->bytes-n;
 if(remain>0)memset((u8*)arg2+n,0,remain);
 fn_80244D08();
 completed=arg0->requested;
-blockSize=arg0->block;
-transferred=completed*blockSize;
-position=arg0->position;
+transferred=completed*arg0->block;
+position=arg0->position+completed;
 arg0->state=1;
-arg0->position=position+completed;
+arg0->position=position;
 arg0->transferred=transferred;
 fn_80244D70();
 return arg0->requested;
@@ -17862,14 +17861,13 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     s32 e;
     s32 shift;
     s32 len;
-    s32 n;
     u32 v;
     u32 bit;
     u32 w;
     u32 next;
+    u32 buf;
     s32 pos;
     u32 *p;
-    u32 buf;
 
     p = (u32 *)(arg0 & ~3);
     pos = (arg0 - (s32)p) * 8;
@@ -17954,7 +17952,7 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     default:
         return 0;
     }
-    n = arg2 - 1;
+    arg2 = arg2 - 1;
     do {
         v = buf >> 21;
         if (pos > 21) {
@@ -17971,12 +17969,12 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         } else {
             buf <<= 11;
         }
-        n -= 33;
-    } while (n > 33);
-    if ((u32)(n - 1) > 32) {
+        arg2 -= 33;
+    } while (arg2 > 33);
+    if ((u32)(arg2 - 1) > 32) {
         return 0;
     }
-    e = lbl_803D1428[n];
+    e = lbl_803D1428[arg2];
     len = (u8)e;
     shift = 32 - len;
     if (pos >= shift) {
