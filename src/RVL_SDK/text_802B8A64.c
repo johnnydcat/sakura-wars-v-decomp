@@ -138,7 +138,6 @@ extern char *lbl_8056F640;
 extern void (*lbl_80570348)(void),(*lbl_8057034C)(void),(*lbl_80570350)(void),(*lbl_80570354)(void);
 
 
-typedef struct WudPacketBody { u8 command; u8 data[1]; } WudPacketBody;
 typedef struct WudWriteHeader { s32 address; u8 size; } WudWriteHeader;
 typedef struct WudPatchData { u8 header[8]; u8 data[1]; } WudPatchData;
 typedef struct WudPatchBlock { u8 pad[0xE8]; u8 data[256]; } WudPatchBlock;
@@ -11892,13 +11891,12 @@ void fn_802D79E0(s32 arg0, void *arg1) {
  M2C_UNK fn_8034C680(s32,s32,M2C_UNK,M2C_UNK,void (*)(),void *);
  u32 buffer;
  u8 *packet;
- void *invalid;
+ u32 invalid = 0;
  lbl_804D5140[0x2b]=0;
  if(lbl_804D5140[0x29]!=2) {
  fn_802D5CB0(arg1); fn_802D6860(lbl_804D5140[0x1c]); lbl_804D5140[0x1c]=255; return;
  }
- invalid=0;
- if(arg1!=invalid) {
+ if((u32)arg1!=invalid) {
  if(arg0<=0) fn_802D5CB0(arg1);
  else {
  packet=fn_802D5BC0(2);
