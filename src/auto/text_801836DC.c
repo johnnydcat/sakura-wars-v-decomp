@@ -12201,7 +12201,6 @@ M2C_UNK fn_801A9504(void *arg0, s32 arg1) {
     }
 }
 #pragma use_lmw_stmw reset
-#pragma global_optimizer reset
 
 void fn_801A94AC(void *arg0, s32 arg1) {
     extern M2C_UNK fn_801AA414(void *, s32);
