@@ -7750,9 +7750,9 @@ void *fn_800B5224(void *arg0, u32 arg1) {
 void fn_800B527C(void *arg0, s32 arg1, u32 arg2, u32 arg3, f32 farg0) {
 extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
     TransformB527C *obj=(TransformB527C*)arg1;
-    s32 temp_r0_2;
-    s32 temp_r3;
-    s32 temp_r5;
+
+
+
     s32 temp_r6;
     u32 temp_r0;
     TransformB527C *temp_r3_2;
@@ -7775,8 +7775,8 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
                 return;
             }
             break;
-        case 1:                                     /* switch 1 */
-            temp_r3 = (s32) ((lbl_80571DE4 * farg0) / lbl_80571DE8);
+        case 1: {                                     /* switch 1 */
+            s32 temp_r3 = (s32) ((lbl_80571DE4 * farg0) / lbl_80571DE8);
             switch (arg3) {                         /* switch 3; irregular */
             case 0:                                 /* switch 3 */
                 { u32 flags=obj->flags; obj->rotation[0] = temp_r3; obj->flags=flags|0x80000000; }
@@ -7789,7 +7789,7 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
                 return;
             }
             break;
-        case 2:                                     /* switch 1 */
+        } case 2:                                     /* switch 1 */
             switch (arg3) {                         /* switch 4; irregular */
             case 0:                                 /* switch 4 */
                 { u32 flags=obj->flags; obj->scale[0] = farg0; obj->flags=flags|0x80000000; }
@@ -7819,9 +7819,9 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
                 return;
             }
             break;
-        case 4: case 5: case 6: case 7:
+        case 4: case 5: case 6: case 7: {
 
-        temp_r5 = (s32) farg0;
+        s32 temp_r5 = (s32) farg0;
         switch (arg3) {                             /* switch 6; irregular */
         case 0:                                     /* switch 6 */
             temp_r3_2 = (TransformB527C*)((u8*)obj + (temp_r0 * 4));
@@ -7841,8 +7841,8 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
             return;
         }
  break;
-        case 8:                                     /* switch 1 */
-            temp_r0_2 = (s32) farg0;
+        } case 8: {                                     /* switch 1 */
+            s32 temp_r0_2 = (s32) farg0;
             switch (arg3) {                         /* switch 7; irregular */
             case 0:                                 /* switch 7 */
                 temp_r6 = temp_r0_2 << 0x18;
@@ -7879,7 +7879,7 @@ obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
                 return;
             }
             break;
- }
+ } }
  fn_8000ED4C(lbl_803B9430 + 0x52);
 }
 #pragma pop
@@ -12394,6 +12394,8 @@ void fn_800C05D8(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x74) = (arg1 << 0x10) / 360;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_800C0658(void *arg0) {
 #pragma dont_inline off
 s32 fn_8000D7B8(s32);
@@ -12457,6 +12459,7 @@ offset+=0x70;i++;q.x+=step.x;q.y+=step.y;
 }
 M2C_FIELD(arg0,f32*,0x84)=lbl_80571F4C;fn_800BF56C(arg0);
 }
+#pragma pop
 
 #pragma global_optimizer off
 void fn_800C0A58(void *arg0) {
