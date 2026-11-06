@@ -2421,8 +2421,8 @@ s32 fn_802C5320(s32 chan) {
     M2C_UNK OSRestoreInterrupts(s32);
     u8 fn_802D0060(void);
     s32 fn_802D2BF0(void);
-    u8 *p = lbl_804A6CD0[chan];
     s32 level;
+    u8 *p = lbl_804A6CD0[chan];
     u8 busy;
     u8 state;
     u8 link;
@@ -2442,11 +2442,11 @@ s32 fn_802C5320(s32 chan) {
     quality = fn_802D2BF0();
     OSRestoreInterrupts(level);
 
-    if (busy == 0 && credits <= 3 && link != 10 && link < (u8)quality * 2 + 2 &&
-        state != 0xFF && queued < 0x15 && pending < 1) {
-        return 0;
+    if (busy != 0 || credits > 3 || link == 10 || link >= (u8)quality * 2 + 2 ||
+        state == 0xFF || queued >= 0x15 || pending >= 1) {
+        return 1;
     }
-    return 1;
+    return 0;
 }
 s32 fn_802C5460(s32 chan) {
     M2C_UNK OSDisableInterrupts();
@@ -4411,6 +4411,38 @@ M2C_FIELD(lbl_804AC628,s32*,0x288dc)=0;
 s32 fn_802D6A90(void) {
     extern u8 lbl_804AC628[];
     return M2C_FIELD(lbl_804AC628, s32 *, 0x28828);
+}
+
+void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
+s32 fn_802D7190(void);
+void fn_802D71D0(void); void fn_802D71A0(void);
+s32 index=fn_802D7190();
+s32 bad=0;
+s32 delta,limit;
+if(arg1<=0)arg1=1;
+arg2=arg2?arg1:0;
+fn_802D71D0();
+#define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
+delta=G(-0x77c4)-G(-0x77c8);
+limit=0x7fffffff;
+if(0x7fffffff-delta>arg1)limit=arg1+delta;
+switch(arg0){
+case 0:
+M2C_FIELD(lbl_804AC628+0x30000+((index*4)&0x3fc),s32 *,-0x7780)=arg2;
+M2C_FIELD(lbl_804AC628+0x30000+((index*4)&0x3fc),s32 *,-0x77a0)=limit;
+break;
+case 1:
+M2C_FIELD(lbl_804AC628+0x30000+((index*4)&0x3fc),s32 *,-0x7740)=arg2;
+M2C_FIELD(lbl_804AC628+0x30000+((index*4)&0x3fc),s32 *,-0x7760)=limit;
+break;
+default:bad=1;break;
+}
+if(!bad && arg1>0 && (G(-0x77c4)==0 || (arg1<G(-0x77c8) && G(-0x77c8)>0))){
+G(-0x77c4)=arg1+(G(-0x77c4)-G(-0x77c8));
+G(-0x77c8)=arg1;
+}
+#undef G
+fn_802D71A0();
 }
 
 void fn_802D6C00(s32 arg0) {
