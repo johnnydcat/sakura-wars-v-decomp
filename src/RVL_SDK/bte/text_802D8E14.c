@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteChannel6748 { u8 active; u8 pad1[3]; u32 unk4; struct BteChannel6748 *next, *prev; void *owner; u16 id; u8 pad16[0x12]; struct BteChannel6748 *self; u8 pad2C[8]; u8 unk34; u8 pad35[2]; u8 unk37; u16 unk38, unk3A, unk3C; u8 pad3E[3]; u8 unk41; u8 pad42[2]; u32 unk44, unk48, unk4C; s32 unk50, unk54; u8 pad58; u8 unk59; u8 pad5A[2]; u32 unk5C, unk60, unk64; s32 unk68, unk6C; u8 pad70[12]; } BteChannel6748;
 static inline u8 *BteFindChannel802EAE3C(u32 handle) {
  extern u8 lbl_804DB6A0[944];
  u8 *p=lbl_804DB6A0+0xAC;
@@ -690,6 +691,8 @@ void fn_802D9AB0(void) {
  }else if(M2C_FIELD(lbl_804D8AF8,s32*,8)==0)fn_802E3564();
 }
 
+#pragma push
+#pragma dont_inline on
 #pragma global_optimizer off
 void fn_802D9B34(void *arg0) {
  s32 fn_802E61E4(s32); void fn_802DA954(s32,s32,s32); void fn_802DAA20(u8*);
@@ -697,7 +700,7 @@ void fn_802D9B34(void *arg0) {
  void fn_802E347C(void*,s32);
  u8 *p;
  M2C_FIELD(lbl_804D8AF8,s32*,0)=M2C_FIELD(arg0,s32*,0x14);
- M2C_FIELD(lbl_804D8AF8,s32*,8)=M2C_FIELD(lbl_804D8AF8,s32*,12)=M2C_FIELD(arg0,s32*,0x10);
+ {s32 value=M2C_FIELD(arg0,s32*,0x10); M2C_FIELD(lbl_804D8AF8,s32*,8)=value; M2C_FIELD(lbl_804D8AF8,s32*,12)=value;}
  lbl_804D8AF8[0x70]=0; M2C_FIELD(lbl_804D8AF8,s32*,0x10)=0; lbl_804D8AF8[0x20]=0;
  fn_802E61E4((s32)fn_802DA954);
  fn_802D8E14(lbl_804D8AF8+0x1a,(u8*)arg0+8);
@@ -709,7 +712,7 @@ void fn_802D9B34(void *arg0) {
  if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);p[14]=0;M2C_FIELD(p,u16*,0)=0x204;fn_802D92C0((s32)p);}
  }
 }
-#pragma global_optimizer reset
+#pragma pop
 
 #pragma global_optimizer on
 void fn_802D9FD8(void *arg0){
@@ -2585,13 +2588,13 @@ void *fn_802E3BD8(void *arg0) {
     extern u8 lbl_804D8ED8[];
     u8 *p=lbl_804D8ED8+0x16E4;
     u8 *old=p;
-    u16 i;
+    u8 i;
     u32 age=0xFFFFFFFF;
     for(i=0;i<12;i++,p+=0x1C) {
-        if(!p[0x1A]) {
+        if(p[0x1A]==0) {
             memset(p,0,0x1C);
             memcpy(p+0xA,arg0,6);
-            p[0x1A]=1;
+            *(s8 *)(p+0x1A)=1;
             return p;
         }
         if(*(u32 *)p<age) {old=p;age=*(u32 *)p;}
@@ -2600,7 +2603,7 @@ void *fn_802E3BD8(void *arg0) {
         (*(void (**)(void *,s32))(lbl_804D8ED8+0x16BC))(old+8,0);
     memset(old,0,0x1C);
     memcpy(old+0xA,arg0,6);
-    old[0x1A]=1;
+    *(s8 *)(old+0x1A)=1;
     return old;
 }
 #pragma pop
