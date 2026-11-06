@@ -476,7 +476,7 @@ struct ActorVt {
     virtual void v45(s32 arg);
     virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
     virtual void v50(); virtual s32 v51(void *arg);
-    virtual void v52(); virtual s32 v53(void *arg);
+    virtual s32 v52(void *arg); virtual s32 v53(void *arg); virtual s32 v54(void *arg);
 };
 
 struct SelectVt {
@@ -15332,6 +15332,7 @@ void fn_801AB468(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_propagation off
 #pragma auto_inline off
 void fn_801AB478(s32 self){
  void *arg0=(void*)self;
@@ -23558,12 +23559,11 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    s32 k;
-    u32 i;
     s32 *base;
     u32 count;
     s32 min;
     s32 *walk;
+    u32 i;
     s32 offset;
     void *obj;
     s32 height;
@@ -23577,6 +23577,7 @@ extern "C" void fn_801C4808(void *arg0) {
     void *b;
     s32 st;
     s32 v;
+    s32 k;
 
     k = 0x10;
     for (i = 0; i < 7; i++) {
@@ -24241,9 +24242,9 @@ s32 fn_803767F0(void*,void*);
 ReqB value;
 void *config;
 void **list1;
-u32 count1;
 void **list2;
 u32 count2;
+u32 count1;
 f32 distance, chance;
 config=M2C_FIELD(arg0,void**,0x23C);
 chance=M2C_FIELD(config,f32*,0x34);
@@ -24307,8 +24308,10 @@ if(M2C_FIELD(config,s32*,0x50)>=0 && !fn_8019AD50(M2C_FIELD(config,s32*,0x50)))r
  s32 found;
  u32 i;
  u32 mask;
+ found=0;
+ i=0;
  mask=0x01000000<<(kind-1);
- for(i=found=0;i<count2;list2++,i++){
+ for(;i<count2;list2++,i++){
  s32 id;
  void *param;
  void *obj=*list2;
