@@ -4098,7 +4098,7 @@ void fn_800AB744(void *arg0) {
 #pragma push
 #pragma dont_inline off
 s32 fn_800AB7B4(void *arg0) {
-u32 pos, length, offset;
+s32 pos, length, offset;
 u8 *dst;
 u8 a,b,c,bit;
 dst=M2C_FIELD(arg0,u8**,0x2c);pos=0;
@@ -4127,7 +4127,8 @@ offset-=0x100;
 }
 offset+=pos;
 while(length--){
-*dst++=M2C_FIELD((u8*)arg0+(pos++&0x1fff),u8*,0x34)=M2C_FIELD((u8*)arg0+(offset++&0x1fff),u8*,0x34);
+*dst++=M2C_FIELD((u8*)arg0+(pos&0x1fff),u8*,0x34)=M2C_FIELD((u8*)arg0+(offset&0x1fff),u8*,0x34);
+pos++;offset++;
 }
 }
 return 1;
@@ -11623,11 +11624,11 @@ void fn_800BF750(void *arg0) {
  s32 angle,k;
  f32 trig[30][2];
  f32 radius,w,h,dx,dy,inner,outer,left,x,y,s,c,top,u,v,umax,vmax;
- s32 i;
- u32 j;
  s32 offset;
+ s32 j;
  f32 *pair;
  QuadVertex *vertex;
+ s32 i;
  w=M2C_FIELD(self,f32*,0x44);dx=M2C_FIELD(self,f32*,0x74);
  if(dx<w*lbl_80571EE0)dx=w-dx;
  h=M2C_FIELD(self,f32*,0x48);dy=M2C_FIELD(self,f32*,0x78);
@@ -16173,6 +16174,8 @@ M2C_FIELD(arg0,u32*,4)&=0xFFFF0000;
 #pragma cplusplus on
 extern "C" void fn_800CCB2C(void *);
 #pragma cplusplus reset
+#pragma cplusplus on
+#pragma cplusplus reset
 void fn_800CCB2C(void *arg0) {
 extern void *lbl_8043B948[4];
 void *p; u32 flags; f32 dt;
@@ -16228,12 +16231,13 @@ M2C_FIELD(arg0,f32*,0x88)-=dt;
 M2C_FIELD(arg0,u8*,0x84)=(s32)(lbl_80571FE0*(lbl_80571FE4-M2C_FIELD(arg0,f32*,0x88)/lbl_80571FD8)); break;
 }
 M2C_FIELD(arg0,u8*,0x84)=255;
+case 12:
 M2C_FIELD(arg0,s32*,0x34)=20;
 case 20:
 if(!(M2C_FIELD(lbl_8043B948[0],u64*,0x50)&0x200020)) break;
 M2C_FIELD(arg0,s32*,0x34)=30;
-case 30:
 if((u32)(M2C_FIELD(arg0,s32*,0x38)-4)<=2 || M2C_FIELD(arg0,s32*,0x38)==13) fn_8000CD34(2,0,0);
+case 30:
 M2C_FIELD(arg0,f32*,0x88)=lbl_80571FD8;
 M2C_FIELD(arg0,u8*,0x84)=255;
 M2C_FIELD(arg0,s32*,0x34)++;
@@ -16244,6 +16248,7 @@ M2C_FIELD(arg0,f32*,0x88)-=dt;
 M2C_FIELD(arg0,u8*,0x84)=(s32)(lbl_80571FE0*(M2C_FIELD(arg0,f32*,0x88)/lbl_80571FD8)); break;
 }
 M2C_FIELD(arg0,u8*,0x84)=0;
+case 32:
 M2C_FIELD(arg0,s32*,0x34)=40;
 case 40:
 ((void (*)(void*))fn_800CC95C)(arg0);
