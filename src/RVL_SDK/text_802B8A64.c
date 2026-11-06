@@ -2838,6 +2838,21 @@ void fn_802D77E0(s8 arg0, s8 arg1, s16 arg2) {
     M2C_FIELD(lbl_804D5108, s16 *, 0x12) = arg2;
 }
 
+s32 fn_802D7810(u16 *arg0){
+ void fn_802D7F00(void*);
+ void fn_802D8110(void*,void (*)(s32,s8));
+ u8 data[12];
+ data[11]=0;
+ M2C_FIELD(data,u16*,4)=arg0[0];
+ M2C_FIELD(data,u16*,6)=arg0[1];
+ M2C_FIELD(data,u16*,8)=lbl_804D5108[0x1F];
+ lbl_804D5108[0x1E]=2;
+ fn_802D7F00(data);
+ fn_802D8110(data,fn_802D7270);
+ return 1;
+}
+#pragma dont_inline reset
+
 #pragma dont_inline on
 s32 fn_802D78C0(s32 arg0){
  void fn_802D7630(void*,s32);
