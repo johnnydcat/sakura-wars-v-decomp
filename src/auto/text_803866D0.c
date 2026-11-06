@@ -16036,7 +16036,7 @@ return 1;
 #pragma use_lmw_stmw reset
 
 extern const f32 lbl_80575C20, lbl_80575C24;
-M2C_UNK fn_803A7A7C(void *arg0) {
+void fn_803A7A7C(void *arg0) {
     s32 i;
     u8 (*e)[0xb4];
 
