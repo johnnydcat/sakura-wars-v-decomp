@@ -1,6 +1,22 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+s32 fn_801CD344(s32, s32);
+void *fn_801CC8E8(void *, void *, const char *, s32);
+s32 fn_800116AC(void);
+void fn_801CCE20(void *, s32, s32);
+s32 fn_801CCFB4(void *, u32);
+void *fn_8037CF7C(s32, s32);
+M2C_UNK fn_8037EDD0(s32, s32, s32);
+void *fn_800AF588(void *, void *, void *);
+s32 fn_8001BB14(s32);
+void *fn_8001E1F0(void *, void *);
+M2C_UNK fn_8001FB40(s32, s32, s32);
+void fn_800B43DC(void *, s32, void *);
+void fn_800B4614(void *, s32, void *);
+void fn_801B3040(void *, s32, s32);
+s32 fn_8019F208(void *, s32, s32);
+s32 fn_8019F284(void *, s32);
 static inline s32 StageHasPending193BB0(void *stage) {
     s32 active=0;
     if(M2C_FIELD(stage,s32*,4)!=0 || M2C_FIELD(stage,s32*,8)!=0)active=1;
@@ -14777,11 +14793,6 @@ M2C_UNK fn_8000ECA8(const char*,...);M2C_UNK fn_8000ED4C(char*,...);
 extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_80573580,lbl_80573584,lbl_80573588;
 
     BOOL ordinary;
-    s32 *temp_r4_11;
-    s32 *temp_r4_8;
-    s32 *temp_r4_9;
-    s32 *temp_r5_2;
-    s32 *temp_r5_3;
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r31;
@@ -14792,7 +14803,6 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     s32 temp_r3_4;
     s32 temp_r3_5;
     s32 temp_r4_2;
-    s32 temp_r4_3;
     s32 temp_r4_5;
     s32 temp_r4_6;
     s32 temp_r4_7;
@@ -14813,17 +14823,23 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     u32 temp_r3;
     u32 temp_r3_12;
     u32 temp_r3_13;
+    s32 temp_r4_3;
     u32 temp_r3_2;
     u32 var_r25;
     void **temp_r4;
     void **temp_r4_4;
     void **var_r0;
     void *temp_r30;
+    s32 *temp_r4_8;
     void *temp_r3_6;
+    s32 *temp_r4_9;
     void *temp_r3_7;
+    s32 *temp_r4_11;
     void *temp_r3_8;
     void *temp_r3_9;
+    s32 *temp_r5_2;
     void *temp_r4_10;
+    s32 *temp_r5_3;
     void *temp_r4_12;
     void *temp_r5_4;
     void *temp_r5_5;
