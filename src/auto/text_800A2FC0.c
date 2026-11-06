@@ -25971,30 +25971,15 @@ extern s32 lbl_803ED5F8[3];
 extern const f32 lbl_80572098,lbl_8057209C;
 extern s32 lbl_8056FED8;
 void *p;
+s32 i;
 fn_800D7E74(arg0,arg1);
 M2C_FIELD(arg0,void **,0x10)=lbl_803ED6F0;
 M2C_FIELD(arg0,s32 *,0x54)=arg3;
 M2C_FIELD(arg0,s32 *,0x58)=arg2;
 M2C_FIELD(arg0,s32 *,4)=0;
-M2C_FIELD(arg0,s32 *,80)=0;
-M2C_FIELD(arg0,s32 *,92)=0;
-M2C_FIELD(arg0,s32 *,96)=0;
-M2C_FIELD(arg0,s32 *,100)=0;
-M2C_FIELD(arg0,s32 *,104)=0;
-M2C_FIELD(arg0,s32 *,112)=0;
-M2C_FIELD(arg0,s32 *,116)=0;
-M2C_FIELD(arg0,s32 *,120)=0;
-M2C_FIELD(arg0,s32 *,124)=0;
-M2C_FIELD(arg0,s32 *,128)=0;
-M2C_FIELD(arg0,s32 *,132)=0;
-M2C_FIELD(arg0,s32 *,136)=0;
-M2C_FIELD(arg0,s32 *,140)=0;
-M2C_FIELD(arg0,s32 *,144)=0;
-M2C_FIELD(arg0,s32 *,148)=0;
-M2C_FIELD(arg0,s32 *,152)=0;
-M2C_FIELD(arg0,s32 *,156)=0;
-M2C_FIELD(arg0,s32 *,160)=0;
-M2C_FIELD(arg0,s32 *,164)=0;
+M2C_FIELD(arg0,s32 *,0x50)=0;
+for(i=0;i<4;i++) M2C_FIELD(arg0,s32 *,0x5C+i*4)=0;
+for(i=0;i<14;i++) M2C_FIELD(arg0,s32 *,0x70+i*4)=0;
 M2C_FIELD(arg0,s32 *,0xA8)=arg4;
 M2C_FIELD(arg0,s32 *,0xC4)=0;
 M2C_FIELD(arg0,s32 *,0xC8)=0;
@@ -27832,12 +27817,11 @@ M2C_FIELD(arg0,s32*,0x4C)=next;
 break;
 case 1:
 p=M2C_FIELD(arg0,void**,0x68);
-if(p && !(M2C_FIELD(p,u32*,4)&0x80000000)) {
-M2C_FIELD((unsigned short)p,u32*,4)|=0x10000000;
+if(p && TaskFlags0DDDD8(p)) break;
+M2C_FIELD(p,u32*,4)|=0x10000000;
 next=M2C_FIELD(arg0,s32*,0x4C)+1;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572128;
 M2C_FIELD(arg0,s32*,0x4C)=next;
-}
 break;
 case 2:
 fn_800DEBEC(arg0); M2C_FIELD(arg0,s32*,0x4C)++;
@@ -31225,7 +31209,9 @@ break;
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void fn_800E5C68(s32 arg0) {
     struct Str { u8 pad[8]; s32 ref; };
     void fn_8000ECA8(const void *, ...);
@@ -31238,6 +31224,7 @@ void fn_800E5C68(s32 arg0) {
     extern void *lbl_8056FC10;
     u8 *tbl;
     struct Str *str;
+    struct Str *p;
     s32 ko;
     s32 offset;
     const ItemTable803BB5B8 *e;
@@ -31260,13 +31247,16 @@ void fn_800E5C68(s32 arg0) {
                 }
             }
             fn_8000ECA8(lbl_803BB628 + 0x51, str ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
-            if (str && --str->ref == 0) {
-                fn_8037D0E8(str, 0);
+            p = str;
+            if (p && --p->ref == 0) {
+                fn_8037D0E8(p, 0);
             }
         }
     }
     fn_8000ECA8(lbl_803BB628 + 0x54);
 }
+#pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 void *fn_800E5DE8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
