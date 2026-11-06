@@ -387,6 +387,8 @@ void fn_802D90A0(u32 a,u32 b,u32 c) { extern s32 lbl_804D8A38[104]; void (*cb)(u
 
 void fn_802D90D4(u32 a,u32 b,u32 c) { extern s32 lbl_804D8A38[104]; void (*cb)(u32,u32,u32,u32)=(void (*)(u32,u32,u32,u32))lbl_804D8A38[33]; if(cb) cb(6,a,b,c); }
 
+void fn_802D9108(u32 a,u32 b,u32 c) { extern s32 lbl_804D8A38[104]; void (*cb)(u32,u32,u32,u32)=(void (*)(u32,u32,u32,u32))lbl_804D8A38[33]; if(cb) cb(7,a,b,c); }
+
 void fn_802D913C(void) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
 void fn_802D9380(void *,s32,u8);s32 fn_802D7190(void);
@@ -627,19 +629,19 @@ s32 fn_802DAD64(void) {
     return 0xB;
 }
 
-s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,s32 arg3) {
+s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,void *arg3) {
  void fn_802D8E14(void*,void*);
  void *memcpy(void*,const void*,u32);
- u8 event[0x110];
+ BtmPairingEvent event;
  void (*callback)(s32,void*);
- fn_802D8E14(event,arg0);
- memcpy(event+6,arg2,31);
- event[0x25]=0;
- memcpy(event+0xFF,(void*)arg3,16);
- event[0xFE]=1;
- event[0x10F]=1;
+ fn_802D8E14(event.address,arg0);
+ memcpy(event.name,arg2,31);
+ event.name[31]=0;
+ memcpy(event.key,arg3,16);
+ event.hasKey=1;
+ event.valid=1;
  callback=M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50);
- if(callback)callback(3,event);
+ if(callback)callback(3,&event);
  return 1;
 }
 
@@ -780,16 +782,16 @@ void fn_802DD914(s32 arg0) {
 
 #pragma push
 #pragma dont_inline on
-void fn_802DE010(u8 arg0,void *arg1) {
+void fn_802DE010(s8 arg0,s32 arg1) {
  void fn_802D70B0(void); void fn_802D70C0(void);
  M2C_UNK fn_802D92C0(s32);
  s16 *fn_802D5A20(s32);
  M2C_UNK memset(void *,s32,s32);
  extern const u8 lbl_805753B0[8];
- void *p;
+ s16 *p;
  fn_802D70B0(); fn_802D92AC(0x17,(s32)lbl_805753B0); fn_802D70C0();
  p=fn_802D5A20(0x34);
- if(p) {memset(p,0,0x34); M2C_FIELD(p,u16 *,0)=0x170C; M2C_FIELD(p,void **,0x30)=arg1; M2C_FIELD(p,s8 *,8)=arg0; fn_802D92C0((s32)p);}
+ if(p) {memset(p,0,0x34); *p=0x170C; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,s8 *,8)=arg0; fn_802D92C0((s32)p);}
 }
 #pragma pop
 
