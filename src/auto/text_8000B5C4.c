@@ -20,7 +20,6 @@ static inline void inline_80069CFC(void *arg0, s32 temp5) {
         fn_80069D28(arg0, lbl_805709A0, temp5);
     }
 }
-static inline void SetTailFloats13A44(void *p, f32 a, f32 b) { M2C_FIELD(p, f32 *, 0x68C) = a; M2C_FIELD(p, f32 *, 0x694) = b; }
 extern const f32 lbl_80571794,lbl_80571798,lbl_8057179C,lbl_805717A0,lbl_805717A8,lbl_805717AC,lbl_805717B0;
 extern const f32 lbl_80571560;
 extern const f64 lbl_80571568,lbl_80571570;
