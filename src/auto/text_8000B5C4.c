@@ -28391,7 +28391,7 @@ void fn_80052014(void *arg0, void *arg1) {
  }
 }
 #pragma global_optimizer reset
-f32 fn_8005263C(f32 farg0, f32 farg1) {
+f32 fn_8005263C(void *arg0, f32 farg0, f32 farg1) {
     f32 fn_80023428();
     return ((farg1 - farg0) * fn_80023428()) + farg0;
 }
