@@ -1,14 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline void Report802436D4(u8 *message, u8 *prefix) {
-    void fn_80244D04(void *);
-    void fn_80249918(void *,s32,void *);
-    void fn_8024992C(void *,s32,void *);
-    u8 buffer[64];
-    fn_80249918(buffer,64,prefix);
-    fn_8024992C(buffer,64,message);
-    fn_80244D04(buffer);
-}
+
 
 typedef struct { u32 w[2]; } PixRow8;
 typedef struct CriInitOptions49794 { s32 value; } CriInitOptions49794;
@@ -15599,6 +15591,8 @@ void fn_80249230(void) {
     p[0x9E4 / 4] = 1;
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
 void fn_80249288(void) {
  s32 fn_80245BD0(void);
@@ -15628,6 +15622,7 @@ void fn_80249288(void) {
  p[0x390/4]=1;
 }
 #pragma use_lmw_stmw reset
+#pragma pop
 
 void fn_80249358(void) {
     M2C_UNK fn_80245764();
@@ -43520,12 +43515,10 @@ return dst;
 }
 
 void *fn_80290E2C(s32 arg0) {
-s32 *offset=lbl_80415778;
 u8 *dst=lbl_8048AA20;
-s32 begin=offset[0];
-s32 size=offset[1]-begin;
+s32 *offset=lbl_80415778;
 lbl_80570114=(u8 *)arg0;
-memcpy(dst+0, (u8 *)(arg0+begin), size);
+memcpy(dst+0, (u8 *)arg0+offset[0], offset[1]-offset[0]);
 memcpy(dst+1, lbl_80570114+offset[1], offset[2]-offset[1]);
 memcpy(dst+4, lbl_80570114+offset[2], offset[3]-offset[2]);
 memcpy(dst+8, lbl_80570114+offset[3], offset[4]-offset[3]);
