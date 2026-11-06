@@ -20096,7 +20096,6 @@ void fn_80271E0C(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
 s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     void fn_8026C190(void *, const void *, u32);
     void *fn_80282778(s32, s32, void *);
@@ -20108,10 +20107,12 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     u8 buffer1[0x18];
     u8 buffer2[0x18];
     s32 sp8;
-    u8 *p;
-    u8 *q;
     void *temp;
+    u8 *q;
+    u8 *p;
     u8 *state;
+    void (*cb)(s32, void *, void *);
+    s32 ctx;
     s32 dec;
     s32 flag;
     s32 mark;
@@ -20124,11 +20125,15 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     }
     p = (u8 *)arg2 - 6;
     q = (u8 *)arg3 + 6;
-    mark = ((p[0] << 8 | p[1]) << 8 | p[2]) << 8 | p[3];
+    mark = (p[0] << 8) + p[1];
+    mark = (mark << 8) + p[2];
+    mark = (mark << 8) + p[3];
     if (mark != 0x1BF) {
         p -= 2;
         q += 2;
-        mark = ((p[0] << 8 | p[1]) << 8 | p[2]) << 8 | p[3];
+        mark = (p[0] << 8) + p[1];
+        mark = (mark << 8) + p[2];
+        mark = (mark << 8) + p[3];
         if (mark != 0x1BF) {
             return 0;
         }
@@ -20146,8 +20151,10 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     if (dec == 0) {
         return 0;
     }
-    if (M2C_FIELD(arg0, void **, 0xD3C) != 0) {
-        ((void (*)(s32, void *, void *)) M2C_FIELD(arg0, void **, 0xD3C))(M2C_FIELD(arg0, s32 *, 0xD40), (void *)(p - 0xC), (void *)(q + 0xC));
+    cb = (void (*)(s32, void *, void *)) M2C_FIELD(arg0, void **, 0xD3C);
+    ctx = M2C_FIELD(arg0, s32 *, 0xD40);
+    if (cb != 0) {
+        cb(ctx, (void *)(p - 0xC), (void *)(q + 0xC));
     }
     if (M2C_FIELD(arg0, s32 *, 0x88) != 0) {
         flag = 0;
@@ -20184,7 +20191,6 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     *arg4 = flag;
     return 1;
 }
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 s32 fn_80272050(s32 arg0, s32 arg1) {
@@ -22518,34 +22524,25 @@ if(M2C_FIELD(arg0,s32*,0x6C)<0) M2C_FIELD(arg0,s32*,0x6C)=0;
 } return 0;
 }
 
+#pragma dont_inline off
 s32 fn_8027A3B4(void *arg0, void *arg1, s32 *arg2) {
  M2C_UNK fn_80272DCC(M2C_UNK *);
  M2C_UNK fn_80272DD0(M2C_UNK *);
  M2C_UNK lock;
- u8 *frame=arg1;
  s32 *slot=arg2;
+ u8 *frame=arg1;
  s32 status,result;
  s32 i;
  u8 *p;
  fn_80272DCC(&lock);
  if(M2C_FIELD(arg0,s32 *,0x68)==2) {
- frame=(u8*)arg0+0x27F8;
- for(i=0;i<16;i++,frame+=0x110) {
- if(M2C_FIELD(frame,s32 *,0x64)==*slot) goto found;
- }
- frame=0;
- found:
+ frame=CriFindFrameById(arg0,*slot);
  if(frame==0) { status=fn_80272BE8((s32)arg0,0xFF000F1F);goto checked; }
  slot=(s32*)CriFindFrameSlot(arg0,frame);
  } else {
  slot=(s32*)(frame-8);
  if(*slot!=1) {status=fn_80272BE8((s32)arg0,0xFF000F0E);goto checked;}
- p=(u8*)arg0+0x1758;
- for(i=0;i<16;i++,p+=0x88) {
- if(p+8==frame) {frame=(u8*)arg0+0x27F8+i*0x110;goto mapped;}
- }
- frame=0;
- mapped:
+ frame=CriFindFrameForBuffer(arg0,frame);
  if(M2C_FIELD(arg0,void **,0x27F4)!=frame) {status=fn_80272BE8((s32)arg0,0xFF000F0F);goto checked;}
  }
  status=0;
@@ -22563,8 +22560,7 @@ s32 fn_8027A3B4(void *arg0, void *arg1, s32 *arg2) {
  fn_80272DD0(&lock);
  return result;
 }
-
-#pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 void fn_8027A600(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x27F0) = 1;
@@ -27047,7 +27043,7 @@ s32 fn_80284D18(void *arg0,s32 *arg1) {
 extern u8 lbl_803D21E8[];
 s32 fn_802824F0();
 u8 buf[64];
-s32 major,minor,ok,c;
+s32 minor,major,ok,c;
 s8 *p,*q;
 s32 digit,digit2;
 s32 a,b,x,y;
