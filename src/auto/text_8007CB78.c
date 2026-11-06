@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern u8 lbl_803E8C10[];
-static inline u32 ChunkSwap32(u32 value) { u32 lo=(value>>8)&0xFF00,hi=(value<<8)&0xFF0000; lo|=value>>24;hi|=value<<24;return lo|hi; }
+static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
 static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);return ChunkSwap32(size)+(ChunkSwap32(offset)+p); }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
