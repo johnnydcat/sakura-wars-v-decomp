@@ -2455,6 +2455,7 @@ fn_80307570((void*)lbl_80570530);
 break;
 case 1:case 2:
 if(__OSInIPL!=0)break;
+case 0:case 3:case 6:case 7:case 8:case 9:case 10:case 11:case 12:case 14:case 16:case 17:case 18:case 19:case 20:case 21:case 22:case 23:case 24:case 25:case 26:case 27:case 28:case 29:case 30:case 31:case 32:case 33:case 34:case 35:case 36:case 37:case 38:case 39:case 40:case 41:
 default:
 MotorState_80570510=0;
 fn_8030BA40(1);
@@ -7224,10 +7225,11 @@ u8 *fn_80310660(s32 arg0, s32 arg1) {
             }
             return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
         }
-        if ((u8)ret != 0) {
-            return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
-        }
+    } else {
         return (u8 *)__GXData + arg1 * 0x10 + 0x258;
+    }
+    if ((u8)ret != 0) {
+        return (u8 *)__GXData + arg1 * 0x10 + 0x2D8;
     }
     return (u8 *)__GXData + arg1 * 0x10 + 0x258;
 }
@@ -8315,6 +8317,7 @@ void fn_803125F0(void) {
     extern void *__GXData;
     u32 nrm;
     u32 cols;
+    volatile GXWritePipe *pipe;
     u32 tex;
     void *gx;
 
@@ -8333,9 +8336,10 @@ void fn_803125F0(void) {
     cols = (u32) (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
     tex = (u32) (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
     tex = (tex << 4) | cols;
-    ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
-    ((volatile GXWritePipe *)0xCC008000)->word = 0x1008;
-    ((volatile GXWritePipe *)0xCC008000)->word = tex | (nrm << 2);
+    pipe = (volatile GXWritePipe *)0xCC008000;
+    pipe->byte = 0x10;
+    pipe->word = 0x1008;
+    pipe->word = tex | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 #pragma optimization_level reset
@@ -8806,33 +8810,39 @@ void fn_80313320(void) {
     extern void *__GXData;
     extern u8 lbl_80570610;
     extern M2C_UNK lbl_80570608;
-    M2C_UNK level;
-    void *gx;
+    {
+        M2C_UNK level;
+        void *gx;
 
-    level = OSDisableInterrupts();
-    *(volatile u8 *)0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *)0xCC008000 = 0x45000002;
-    if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
-        fn_80313770();
+        level = OSDisableInterrupts();
+        *(volatile u8 *)0xCC008000 = 0x61;
+        gx = __GXData;
+        *(volatile u32 *)0xCC008000 = 0x45000002;
+        if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
+            fn_80313770();
+        }
+        *(volatile s32 *)0xCC008000 = 0;
+        *(volatile s32 *)0xCC008000 = 0;
+        *(volatile s32 *)0xCC008000 = 0;
+        *(volatile s32 *)0xCC008000 = 0;
+        *(volatile s32 *)0xCC008000 = 0;
+        *(volatile s32 *)0xCC008000 = 0;
+        *(volatile s32 *)0xCC008000 = 0;
+        *(volatile s32 *)0xCC008000 = 0;
+        fn_802D5380();
+        lbl_80570610 = 0;
+        OSRestoreInterrupts(level);
+        M2C_FIELD(gx, u16 *, 2) = 0;
     }
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    *(volatile s32 *)0xCC008000 = 0;
-    fn_802D5380();
-    lbl_80570610 = 0;
-    OSRestoreInterrupts(level);
-    M2C_FIELD(gx, u16 *, 2) = 0;
-    level = OSDisableInterrupts();
-    while (lbl_80570610 == 0) {
-        OSSleepThread(&lbl_80570608);
+    {
+        M2C_UNK level;
+
+        level = OSDisableInterrupts();
+        while (lbl_80570610 == 0) {
+            OSSleepThread(&lbl_80570608);
+        }
+        OSRestoreInterrupts(level);
     }
-    OSRestoreInterrupts(level);
 }
 
 void fn_803133F0(void) {
