@@ -5087,8 +5087,8 @@ u8 *msg=(u8*)lbl_804178C0;
 f32 *cal=lbl_804AA400;
 s32 channelOffset=arg0*4;
 u8 *state,*data,*block;u8 i,k;
-s32 start,j,sum;
-f32 offY,offX,angleY,angleX,base;
+s32 sum,j,start;
+f32 offY,offX,base,angleY,angleX;
 state=*(void**)((u8*)lbl_804A6CD0+channelOffset);
 *(u32*)dx=lbl_805752D0;*(u32*)dy=lbl_805752D8;
 data=M2C_FIELD(state,u8**,0x974);
@@ -6610,6 +6610,7 @@ s32 fn_802CCB00(void) {
  s32 offset;
  s32 i;
  s32 level;
+ u8 *lb;
  level=OSDisableInterrupts();
  base[0x6EB]=0; base[0x6EA]=0;
  OSRestoreInterrupts(level);
@@ -6624,7 +6625,7 @@ s32 fn_802CCB00(void) {
  loopbase=lbl_804AA480;
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
- if((u32)i<=9) dev=(u8*)((u32)(loopbase+offset)+0xE4);
+ if((u32)i<=9) { lb=(u8*)((u32)loopbase+offset); dev=(u8*)((u32)lb+0xE4); }
  else dev=(u8*)((u32)loopbase+(i-10)*0x60+0x4A4);
  OSRestoreInterrupts(level);
  if(dev[0x59]==9) {
@@ -6935,7 +6936,7 @@ extern s32 lbl_8056F638;
     s32 var_r3_2;
     s8 var_r0_2;
     s8 var_r0_5;
-    u8 temp_r0_2;
+    s32 temp_r0_2;
     u8 temp_r25;
     u8 temp_r25_2;
     u8 temp_r25_3;
@@ -7146,7 +7147,7 @@ extern s32 lbl_8056F638;
         temp_r27 = OSDisableInterrupts();
         if ((s32) temp_r29_5[0x6E9] == 0) {
             var_r25 = 0;
-            for (var_r26=0;var_r26!=10;++var_r26) {
+            for (var_r26=0;var_r26<10;var_r26++) {
                 if (!(temp_r29_5+var_r26*0x60)[0x13D]) {
                     fn_802D33E0((s32)(str+0x2CC),var_r26);
                     var_r25=temp_r29_5+(var_r26*0x60+0xE4);
