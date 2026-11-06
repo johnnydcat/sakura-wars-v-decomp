@@ -879,14 +879,12 @@ s32 fn_803039D0(const char *pathPtr) {
         isDir = (*ptr == '\0') ? FALSE : TRUE;
         length = (u32)(ptr - pathPtr);
 
-        ptr = pathPtr;
-
         for (i = dirLookAt + 1; i < FstStart_80570490[dirLookAt].length;
              i = (FstStart_80570490[i].flagsAndName & 0xFF000000) ? FstStart_80570490[i].length : (i + 1)) {
             if (((FstStart_80570490[i].flagsAndName & 0xFF000000) == 0) && (isDir == TRUE)) {
                 continue;
             }
-            if (isSame((s8 *)ptr, (s8 *)(FstStringStart_8057048C + (FstStart_80570490[i].flagsAndName & 0xFFFFFF))) == TRUE) {
+            if (isSame((s8 *)pathPtr, (s8 *)(FstStringStart_8057048C + (FstStart_80570490[i].flagsAndName & 0xFFFFFF))) == TRUE) {
                 goto next_hier;
             }
         }
@@ -1599,6 +1597,7 @@ void fn_80305500(u32 arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_80305740(void) {
 M2C_UNK fn_8030B5C0(s32,s32,void*);
 void *memcpy(void*,const void*,unsigned long);
@@ -1609,15 +1608,16 @@ s32 fn_8030C880(s32); s32 DVDLowUnencryptedRead(void*,u32,u32,void(*)(u32));
 void fn_80305A80(u32); void fn_803063A0(u32);
 extern volatile u32 lbl_805704A0;
 extern u32 lbl_80570524; extern s32 lbl_80570530,lbl_805704D4;
-u8 *base=__DVDTicketViewBuffer_804E1200;
-switch(lbl_80570524) {
+u8 *info; u8 *base; u8 *errorInfo; M2C_UNK level; s32 tick, offset;
+base=__DVDTicketViewBuffer_804E1200;
+switch((s32)lbl_80570524) {
 case 3:
 lbl_805704D4=0;
 if(fn_80309E60((char*)base+0x4BC0,M2C_FIELD(lbl_80570530,char**,0x24))) {
 memcpy((void*)IDShouldBe_8057052C,base+0x4BC0,0x20);
 M2C_FIELD(lbl_80570530,s32*,0xC)=1;
 DCInvalidateRange(base+0x4B00,0x20);
-lbl_805704B8=0;fn_8030C880(0);{ M2C_UNK level; u8 *info; s32 tick, offset;
+lbl_805704B8=0;fn_8030C880(0);{
 level=OSDisableInterrupts();
 if(lbl_805704A0>=5)lbl_805704A0=0;
 info=__ErrorInfo;
@@ -1626,27 +1626,27 @@ M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x20)=0x10000;
 M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x24)=0x20;
 tick=OSGetTick();offset=lbl_805704A0*0x14;lbl_805704A0=lbl_805704A0+1;
 M2C_FIELD(info+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }DVDLowUnencryptedRead(base+0x4BE0,0x20,0x10000,fn_80305A80);
-} else {{ M2C_UNK level; u8 *info; s32 tick, offset;
+} else {{
 level=OSDisableInterrupts();
 if(lbl_805704A0>=5)lbl_805704A0=0;
-info=__ErrorInfo;
-M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x1C)=0x10;
-M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x20)=0;
-M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x24)=0;
+errorInfo=__ErrorInfo;
+M2C_FIELD(errorInfo+lbl_805704A0*0x14,s32*,0x1C)=0x10;
+M2C_FIELD(errorInfo+lbl_805704A0*0x14,s32*,0x20)=0;
+M2C_FIELD(errorInfo+lbl_805704A0*0x14,s32*,0x24)=0;
 tick=OSGetTick();offset=lbl_805704A0*0x14;lbl_805704A0=lbl_805704A0+1;
-M2C_FIELD(info+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }fn_8030B5C0(0,0,fn_803063A0);}
+M2C_FIELD(errorInfo+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }fn_8030B5C0(0,0,fn_803063A0);}
 break;
 default:
-if(fn_8021864C(base+0x4BC0,IDShouldBe_8057052C,0x20)) {{ M2C_UNK level; u8 *info; s32 tick, offset;
+if(fn_8021864C(base+0x4BC0,IDShouldBe_8057052C,0x20)) {{
 level=OSDisableInterrupts();
 if(lbl_805704A0>=5)lbl_805704A0=0;
-info=__ErrorInfo;
-M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x1C)=0x10;
-M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x20)=0;
-M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x24)=0;
+errorInfo=__ErrorInfo;
+M2C_FIELD(errorInfo+lbl_805704A0*0x14,s32*,0x1C)=0x10;
+M2C_FIELD(errorInfo+lbl_805704A0*0x14,s32*,0x20)=0;
+M2C_FIELD(errorInfo+lbl_805704A0*0x14,s32*,0x24)=0;
 tick=OSGetTick();offset=lbl_805704A0*0x14;lbl_805704A0=lbl_805704A0+1;
-M2C_FIELD(info+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }fn_8030B5C0(0,0,fn_803063A0);}
-else {lbl_805704B8=0;fn_8030C880(0);{ M2C_UNK level; u8 *info; s32 tick, offset;
+M2C_FIELD(errorInfo+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }fn_8030B5C0(0,0,fn_803063A0);}
+else {lbl_805704B8=0;fn_8030C880(0);{
 level=OSDisableInterrupts();
 if(lbl_805704A0>=5)lbl_805704A0=0;
 info=__ErrorInfo;
@@ -1658,7 +1658,7 @@ M2C_FIELD(info+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }DVDLowUnencr
 break;
 }
 }
-
+#pragma global_optimizer reset
 void fn_80305A80(u32 arg0) {
 #pragma dont_inline on
  M2C_UNK OSDisableInterrupts(void);
