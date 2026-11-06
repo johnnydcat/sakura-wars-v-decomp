@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void CriStoreSwap16(u16 *dst, u16 value) { __sthbrx(value,dst,0); }
 #pragma push
 #pragma dont_inline off
 static inline u8 *CriFindPrefix(u8 *data,s32 size) {
@@ -1367,7 +1368,7 @@ s32 sp14,sp10,spC,sp8;
 u8 *device;
 void *handle,*entry; s32 index; u16 serial;s32 status;void *p;
 fn_802371E4();
-{ u8 *entry; s32 index; u16 serial;
+{ void *entry; register s32 index; u16 serial;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 serial=M2C_FIELD(lbl_8044ED38,u16*,4)+1;M2C_FIELD(lbl_8044ED38,u16*,4)=serial;
 M2C_FIELD(entry,u8*,0)=2;M2C_FIELD(entry,u8*,1)=0;
@@ -1385,7 +1386,7 @@ fn_8022ED38(M2C_FIELD(p,void**,4),(s32)(device+16),M2C_FIELD(p,s32*,0x30),sp14,(
 if(fn_8022F074(M2C_FIELD(p,void**,4))==4){fn_8022EE88(M2C_FIELD(p,void**,4));status=-1;}else status=0;
 }
 if(status<0){
-{ u8 *entry; s32 index; u16 serial;
+{ void *entry; register s32 index; u16 serial;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 serial=M2C_FIELD(lbl_8044ED38,u16*,6)+1;
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=0;
@@ -1403,7 +1404,7 @@ fn_8022CC3C();
 if((s32)M2C_FIELD(p,u8*,1)==2)fn_8022BF7C(p);
 if(M2C_FIELD(p,void**,4)){M2C_FIELD(p,u8*,0)=0;handle=M2C_FIELD(p,void**,4);M2C_FIELD(p,void**,4)=0;fn_8022EE88(handle);fn_8022EA50(handle);}
 memset(p,0,0x34);
-{ u8 *entry; s32 index; u16 serial;
+{ void *entry; register s32 index; u16 serial;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=1;
@@ -1415,7 +1416,7 @@ M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
 }
 p=0;
 }}
-{ u8 *entry; s32 index; u16 serial;
+{ void *entry; register s32 index; u16 serial;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 
 M2C_FIELD(entry,u8*,0)=2;M2C_FIELD(entry,u8*,1)=1;
