@@ -20124,7 +20124,6 @@ s32 fn_80258B68(void *arg0, void **arg1) {
  return 0;
 }
 
-#pragma global_optimizer reset
 s32 fn_80258D30(void *arg0, void **arg1) {
     void fn_802449D0(BufRange *, s32, BufRange *, BufRange *);
     extern u8 lbl_803D1470[];
