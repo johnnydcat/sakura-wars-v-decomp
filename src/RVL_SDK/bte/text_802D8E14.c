@@ -3448,8 +3448,7 @@ if(p){
 fn_802D8D90(lbl_804D8ED8+0x5C8,9,3);
 M2C_FIELD(lbl_804D8ED8,void (**)(u8 *),0x5E0)=arg1;
 if(!(u8)fn_802ED79C(M2C_FIELD(p,u16 *,0))){
-M2C_FIELD(lbl_804D8ED8,u8 *,0x5E3)=0;
-M2C_FIELD(lbl_804D8ED8,void (**)(u8 *),0x5E0)=NULL;
+M2C_FIELD(lbl_804D8ED8,u32 *,0x5E0)=0;
 fn_802D8E00(lbl_804D8ED8+0x5C8);
 return 3;
 }
