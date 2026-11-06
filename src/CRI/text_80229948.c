@@ -18733,15 +18733,15 @@ s32 fn_8026C428(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
 }
 
 void fn_8026C508(void *arg0,u8 *arg1,s32 *arg2) {
- u32 low, middle, high, rate, flag;
- u32 next,word;
- s32 bits;
  u32 *p;
+ s32 bits;
+ u32 word,next;
+ u32 flag,rate,high,middle,low;
  u32 address=(u32)(arg1+4);
  p=(u32 *)(address&~3);
  bits=(address-(u32)p)*8;
  word=*p++; next=*p++; word<<=bits;
-if(bits>=30) { bits-=30; if(bits!=0) {word|=next>>(2-bits); flag=word>>30; word=next<<bits;} else {flag=word>>30;word=next;} next=*p++;} else {flag=word>>30;word<<=2;bits+=2;}
+if(bits>=30) { bits-=30; if(bits!=0) {word|=next>>1; flag=word>>30; word=next<<1;} else {flag=word>>30;word=next;} next=*p++;} else {flag=word>>30;word<<=2;bits+=2;}
 bits+=2; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=2;
 if(bits>=29) { bits-=29; if(bits!=0) {word|=next>>(3-bits); high=word>>29; word=next<<bits;} else {high=word>>29;word=next;} next=*p++;} else {high=word>>29;word<<=3;bits+=3;}
 bits+=1; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=1;
@@ -23015,6 +23015,15 @@ if(M2C_FIELD(arg0,s32*,0x6C)<0) M2C_FIELD(arg0,s32*,0x6C)=0;
 
 #pragma dont_inline off
 #pragma global_optimizer off
+static inline s32 CriClearReleasedFrame(s32 *slot, u8 *frame) {
+ *slot=0;
+ if(frame) {
+ if(M2C_FIELD(frame,s32*,0)==4) M2C_FIELD(frame,s32*,0)=3;
+ else M2C_FIELD(frame,s32*,0)=0;
+ M2C_FIELD(frame,s32*,0x64)=-1;
+ }
+ return 0;
+}
 static inline s32 CriReleaseFrame_8027A3B4(void *input, void *arg1, s32 *arg2) {
  u8 *frame=arg1;
  void *arg0=input;
