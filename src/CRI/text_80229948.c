@@ -1,9 +1,11 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline s32 ReadSlotBusy(u8 *slots) {
- s32 i; u8 *slot=slots;
- for(i=0;i<40;i++,slot+=0x64) {
+static inline s32 ReadSlotBusy(void) {
+ extern u8 lbl_804552B8[];
+ s32 i=0; u8 *slot=lbl_804552B8+0x18;
+ while(i<40) {
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  i++; slot+=0x64;
  }
  return 0;
 }
@@ -3274,8 +3276,8 @@ void fn_8022F8CC(void *arg0) {
     s32 fn_8023E278(void *);
     M2C_UNK fn_8023807C(s32, s32);
     extern u8 lbl_803CB2D8[];
-    s32 count;
     s64 value;
+    s32 count;
     s32 flag;
     void *p;
 
