@@ -12,11 +12,7 @@ M2C_UNK memcpy();
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
- u8 *p=lbl_804761B8;
- s32 count;
- count=0x800;if(size<0x800)count=size;
- memcpy(p,src,count);
+static inline s32 CriScanAdxBuffer7169C(u8 *p,s32 count,void *out,s32 *length){
  while(count>0){
  if(fn_8026E040(p,count,length)){
  M2C_FIELD(out,const u8**,12)=lbl_803D1778;
@@ -27,6 +23,12 @@ static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
  p+=4;count-=4;
  }
  return 0;
+}
+static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
+ s32 count=0x800;
+ if(size<0x800)count=size;
+ memcpy(lbl_804761B8,src,count);
+ return CriScanAdxBuffer7169C(lbl_804761B8,count,out,length);
 }
 static inline s32 CriTryAdxWork7169C(u8 *src,s32 size,void *out,s32 *lengths){
  if(CriScanAdx7169C(src,size,out,&lengths[0]))return 1;
@@ -21396,7 +21398,7 @@ void fn_8025A3F0(void *arg0) {
 #pragma dont_inline off
 void fn_8025A8D0(void *arg0) {
 u32 *out; u8 *a,*b; s32 stride,i; u32 align;
-u32 lo0,lo1,x,a1,b1,y,a0,b0,am,bm;
+u32 lo0,lo1,x,am,bm,a0,b0,y,a1,b1;
 a=M2C_FIELD(arg0,u8**,0x24); b=M2C_FIELD(arg0,u8**,0x28);
 align=(u32)a&3; out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 switch(align) {
@@ -21414,11 +21416,10 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<8)|(am>>24);
 b0=(*(u32*)b<<8)|(bm>>24);
 a1=(am<<8)|*(u8*)(a+8); b1=(bm<<8)|*(u8*)(b+8);
-a+=stride; b+=stride;
 x=a0^b0; y=a1^b1;
 lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
-out+=2;
+a+=stride; b+=stride; out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
 
@@ -21426,11 +21427,10 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u16*)(a+2)<<16)|(am>>16);
 b0=(*(u16*)(b+2)<<16)|(bm>>16);
 a1=(am<<16)|*(u16*)(a+8); b1=(bm<<16)|*(u16*)(b+8);
-a+=stride; b+=stride;
 x=a0^b0; y=a1^b1;
 lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
-out+=2;
+a+=stride; b+=stride; out+=2;
 } break;
 case 3: a-=3; b-=3; for(i=0;i<8;i++) {
 
@@ -21438,11 +21438,10 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<24)|(am>>8);
 b0=(*(u32*)b<<24)|(bm>>8);
 a1=(am<<24)|(*(u32*)(a+8)>>8); b1=(bm<<24)|(*(u32*)(b+8)>>8);
-a+=stride; b+=stride;
 x=a0^b0; y=a1^b1;
 lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
-out+=2;
+a+=stride; b+=stride; out+=2;
 } break;
 }
 }
