@@ -294,7 +294,7 @@ static inline void TRKStepDecrement(void) {
     extern u8 lbl_8044DF58[24];
     u8 *s = lbl_8044DF58;
 
-    if (M2C_FIELD(s, s32 *, 4) == 0 || M2C_FIELD(s, s32 *, 4) == 1) {
+    if (M2C_FIELD(s, s32 *, 4) == 0) {
         M2C_FIELD(s, s32 *, 8)--;
     }
 }
