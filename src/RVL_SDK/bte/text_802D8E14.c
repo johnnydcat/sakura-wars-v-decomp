@@ -1578,6 +1578,7 @@ fn_802D9560((void**)(lbl_804D8CA8+0x228));
 fn_802DE3E0(p,0x1707,&sp8);
 }
 
+#pragma global_optimizer off
 void fn_802DCEAC(u8 *arg0,u8 *arg1) {
 M2C_UNK memset(void*,s32,s32); void fn_802DE3E0(void*,s32,void*); void fn_802DEA70(u8*); void fn_802DEC00(void);
 s32 fn_802EEB70(u32); u32 fn_802EEC38(u32); void fn_802EEE7C(void*,u8);
@@ -1600,6 +1601,7 @@ if(!arg0[0x15]&&!arg0[0x19])fn_802DEA70(arg0);
 fn_802DEC00();
 }
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer reset
 
