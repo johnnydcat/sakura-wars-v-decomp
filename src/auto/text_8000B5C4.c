@@ -5459,10 +5459,10 @@ M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
         return;
     }
     arg0 = M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450);
-    if (arg0 == 0) {
-        return;
+    if (arg0 != 0) {
+        arg0 = fn_80230D1C(arg0) == 3;
     }
-    return fn_80230D1C(arg0) == 3;
+    return arg0;
 }
 
 M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
@@ -5474,7 +5474,8 @@ M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     if (arg1 >= 2) {
         return;
     }
-    arg0 = M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450);
+    arg0 += arg1 * 0x118;
+    arg0 = M2C_FIELD(arg0, s32 *, 0x450);
     if (arg0 == 0) {
         return;
     }
@@ -5801,9 +5802,10 @@ if(arg0!=0) fn_80231B9C(arg0,arg1);
 
 M2C_UNK fn_80013C34(s32 arg0, s32 arg1) {
 s32 fn_80231B9C(s32,s32);
+void *obj;
 if (arg1 == 0) {
-arg0 = M2C_FIELD((u8*)arg0+arg1*0x118,s32*,0x680);
-if (arg0 != 0) fn_80231B9C(arg0,1);
+obj = M2C_FIELD((u8*)arg0+arg1*0x118,void**,0x680);
+if (obj != NULL) fn_80231B9C((s32)obj,1);
 }
 }
 
@@ -40431,21 +40433,15 @@ void fn_80069CFC(void *arg0) {
     s32 temp4;
 
     temp5 = M2C_FIELD(arg0, s32 *, 0x40);
-    if (temp5 != 0) {
-        temp4 = M2C_FIELD(arg0, s32 *, 0x3C);
-        if (temp4 != 0) {
-            fn_80069D28(arg0, temp4, temp5);
-        } else {
-            fn_80069D28(arg0, lbl_805709A0, temp5);
-        }
-    } else {
+    if (temp5 == 0) {
         temp5 = lbl_805709A0;
-        temp4 = M2C_FIELD(arg0, s32 *, 0x3C);
-        if (temp4 != 0) {
-            fn_80069D28(arg0, temp4, temp5);
-        } else {
-            fn_80069D28(arg0, lbl_805709A0, temp5);
-        }
+    } else {
+    }
+    temp4 = M2C_FIELD(arg0, s32 *, 0x3C);
+    if (temp4 != 0) {
+        fn_80069D28(arg0, temp4, temp5);
+    } else {
+        fn_80069D28(arg0, lbl_805709A0, temp5);
     }
 }
 
@@ -40868,8 +40864,8 @@ void fn_8006A878(void *arg0) {
     s32 fn_80095D08();
     extern const u8 lbl_803B83F4[];
 
-    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x8000)) {
-        M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x8000)) {
+        M2C_FIELD(arg0, volatile u32 *, 4) |= 0x8000;
         if (fn_80095D08() != 0) {
             fn_80095BD4(fn_80095D08(), lbl_803B83F4, 0x13);
         }
