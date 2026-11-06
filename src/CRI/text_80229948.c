@@ -26672,6 +26672,7 @@ s32 fn_80284FB0(void *arg0, s32 arg1, s32 *arg2) {
 void *fn_8028507C(void *arg0,s32 arg1) {
 s32 fn_802824F0();
 s32 count1,count2;
+s32 entry_e;
 s32 direct;
 s32 base;
 u8 *result;
@@ -26701,14 +26702,13 @@ case 0xC0: {
  }
 break; }
 case 0xE0: {
- s32 entry;
  if(direct) {
- entry=base+index*64+0x3C0;
- value=fn_802824F0(entry,fn_80282748(0,1));
- if(value==(u32)arg1) result=(u8*)entry;
+ entry_e=base+index*64+0x3C0;
+ value=fn_802824F0(entry_e,fn_80282748(0,1));
+ if(value==(u32)arg1) result=(u8*)entry_e;
  } else {
  s32 i;
- entry=base+0x3C0;
+ s32 entry=base+0x3C0;
  i=0;
  for(;i<count2;entry+=64,i++) {
  value=fn_802824F0(entry,fn_80282748(0,1));
