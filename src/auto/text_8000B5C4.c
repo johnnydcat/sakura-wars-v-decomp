@@ -5631,6 +5631,8 @@ M2C_UNK fn_800137A0(s32 arg0) {
     fn_800194F4();
 }
 
+#pragma push
+#pragma scheduling off
 void fn_8001382C(s32 arg0, s32 arg1) {
     M2C_UNK fn_803B25D8(s32, s32);
     s32 *p = M2C_FIELD(arg0, s32 **, 0x6C);
@@ -5641,6 +5643,7 @@ void fn_8001382C(s32 arg0, s32 arg1) {
     }
     fn_803B25D8(*p, arg1);
 }
+#pragma pop
 
 M2C_UNK fn_80013848(s32 arg0) {
     M2C_FIELD((void *) arg0, s32 *, 0xC4) = 1;
