@@ -425,7 +425,7 @@ void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3);
 void fn_802D87E0(void *arg0);
 void fn_802D8800(void *arg0);
 void fn_802D8820(void *arg0);
-void fn_802D8840(void *arg0);
+void fn_802D8840(void *arg0, const void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7);
 #pragma dont_inline on
 void fn_802D8E14(void *arg0,void *arg1) { u8 *d=arg0,*s=arg1; u8 g,f,e,c,b,a; a=s[0];b=s[1];c=s[2];e=s[3];f=s[4];g=s[5]; d[0]=a;d[1]=b;d[2]=c;d[3]=e;d[4]=f;d[5]=g; }
 #pragma dont_inline reset
