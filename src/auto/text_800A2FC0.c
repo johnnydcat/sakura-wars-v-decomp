@@ -3189,16 +3189,12 @@ return 1;
 s32 fn_800A8400(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 M2C_UNK fn_8021C474(void *,s32,s32);
 extern void *lbl_8056FE40;
-if(M2C_FIELD(arg0,u32 *,4)&0x80000000) {
-return 0;
-} else if(!lbl_8056FE40) {
-M2C_FIELD(arg0,u32 *,4)|=0x40000000;
-return 0;
-} else {
+if(M2C_FIELD(arg0,u32 *,4)&0x80000000) return 0;
+if(!lbl_8056FE40) {M2C_FIELD(arg0,u32 *,4)|=0x40000000; return 0;}
 M2C_FIELD(arg0,s32 *,0x34)=arg3;
 M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)|0x80000000)&0x9fffffff;
 M2C_FIELD(arg0,s32 *,0x38)=arg4;
-M2C_FIELD(arg0,u8 *,0x13B)=0;
+M2C_FIELD(arg0,s8 *,0x13B)=0;
 fn_8021C474((u8 *)arg0+0x3C,arg2,0xFF);
 M2C_FIELD(arg0,s32 *,0x13C)=2;
 M2C_FIELD(arg0,s32 *,0x140)=0;
@@ -3209,7 +3205,6 @@ M2C_FIELD(arg0,s32 *,0x150)=0;
 M2C_FIELD(arg0,s32 *,0x154)=0;
 fn_800A809C(lbl_8056FE40,arg0);
 return 1;
-}
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -6133,7 +6128,9 @@ void fn_800AECB8(void *arg0, u32 arg1) {
     }
 }
 
+#pragma push
 #pragma use_lmw_stmw on
+#pragma optimization_level 3
 M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FB90(s32);
@@ -6143,32 +6140,29 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern u8 lbl_803EC2B0[];
     extern void *lbl_805709A0;
     void *mgr;
-    s32 rotation = arg2;
-    s32 flag1 = arg3;
-    s32 flag2 = arg4;
-    void *self = arg0;
-    M2C_FIELD(self, s32 *, 4) = 0;
-    M2C_FIELD(self, s32 *, 8) = 0;
-    M2C_FIELD(self, s32 *, 0xC) = 0;
-    M2C_FIELD(self, void **, 0x10) = lbl_803EC2B0;
-    M2C_FIELD(self, s32 *, 0) = 0x47484347;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC2B0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x47484347;
     fn_8000FC28();
     fn_8000FB90(arg1);
-    M2C_FIELD(self, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
+    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
     mgr = lbl_805709A0;
     fn_80362BB0(mgr);
-    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = rotation & 0xFFFF;
-    if (flag1) {
-        M2C_FIELD(self, s32 *, 4) |= 0x8000;
+    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = arg2 & 0xFFFF;
+    if (arg3) {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         fn_80362950(lbl_805709A0);
     }
-    if (flag2) {
-        M2C_FIELD(self, s32 *, 4) |= 0x4000;
+    if (arg4) {
+        M2C_FIELD(arg0, s32 *, 4) |= 0x4000;
         fn_80363004(lbl_805709A0);
     }
-    return (s32)self;
+    return (s32)arg0;
 }
 #pragma use_lmw_stmw reset
+#pragma pop
 s32 fn_800AEDE4(void *arg0, s32 arg1) {
 extern u8 lbl_803EC2B0[], lbl_803DF4E0[];
 extern void *lbl_805709A0;
@@ -34198,16 +34192,16 @@ s32 fn_800ED5C4(s32 arg0, s32 arg1, const void *arg2, s32 arg3, s32 arg4, u32 ar
     return 1;
 }
 
-s32 fn_800ED670(s32 arg0, s32 arg1, void *arg2) {
+s32 fn_800ED670(s32 arg0, s32 arg1, const void *arg2) {
     s32 fn_800ED0C0();
     s32 sum;
     s32 mask;
     s32 sp8[3];
 
-    sp8[2] = M2C_FIELD(arg2, s32 *, 8);
-    sp8[1] = 7;
-    sp8[0] = 0;
     sum = 0;
+    sp8[0] = 0;
+    sp8[1] = 7;
+    sp8[2] = M2C_FIELD(arg2, s32 *, 8);
     while ((u32)sp8[0] < (u32)arg1) {
         sum += fn_800ED1C8((u8 *)arg0, arg1, (u32 *)sp8);
         sp8[1] -= sp8[2];
@@ -34223,7 +34217,7 @@ s32 fn_800ED670(s32 arg0, s32 arg1, void *arg2) {
 
 M2C_UNK fn_800ED740(s32 arg0, M2C_UNK arg1, void *arg2) {
     M2C_UNK fn_800ED274(s32, s32, void *, u32);
-    s32 fn_800ED670(s32, s32, void *);
+    s32 fn_800ED670(s32, s32, const void *);
     s32 fn_800ED7C0(s32, s32, void *);
     s32 temp;
 
@@ -34237,7 +34231,7 @@ M2C_UNK fn_800ED740(s32 arg0, M2C_UNK arg1, void *arg2) {
 
 s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
     s32 fn_800ED0C0();
-    s32 fn_800ED670(s32, s32, void *);
+    s32 fn_800ED670(s32, s32, const void *);
     s32 temp_r31;
 
     temp_r31 = fn_800ED0C0(M2C_FIELD(arg2, s32 *, 8));
