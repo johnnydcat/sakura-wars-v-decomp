@@ -9970,7 +9970,7 @@ void fn_8001CB5C(void *arg0, void *arg1, void *arg2, s32 arg3) {
 #pragma use_lmw_stmw reset
 
 void fn_8001CD14(void *arg0, void *arg1, void *arg2, u32 arg3) {
-    M2C_UNK fn_80021654(void *, void *);
+    void fn_80021654(void *, void *);
 
     for (; arg1 != NULL; arg1 = M2C_FIELD(arg1, void **, 0x9C)) {
         fn_8001F110(M2C_FIELD(arg0, void **, 0x8C), arg3);
@@ -13227,7 +13227,6 @@ s32 fn_80024FD8(void) {
 
 #pragma push
 #pragma dont_inline off
-#pragma global_optimizer off
 void fn_80024FE0(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32); s32 fn_8037E314(s32,s32,s32);
 void fn_8036EB8C(s32,void*,void*); void fn_8002576C(void*,f32);
