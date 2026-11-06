@@ -405,7 +405,6 @@ void fn_8007DF10(void *arg0) {
         break;
     }
 }
-#pragma cplusplus reset
 void *fn_8007E4F0(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
 
