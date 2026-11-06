@@ -1,15 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-static inline void BteInitCommandD63C(void *p, u16 length, u16 offset, u8 low, u8 high, u8 size) {
-M2C_FIELD(p,u16 *,2)=length;
-M2C_FIELD(p,u16 *,4)=offset;
-M2C_FIELD(p,u8 *,8)=low;
-M2C_FIELD(p,u8 *,9)=high;
-M2C_FIELD(p,u8 *,10)=size;
-}
-#pragma pop
+
 
 extern u8 lbl_8041F7A8[],lbl_8056F730[7],lbl_8056F738[7];
 typedef struct SdpDeviceIdResult { u16 spec, vendor, vendorSource, product, version; u8 primary; u8 url[80], description[80], documentation[80]; } SdpDeviceIdResult;
@@ -3011,14 +3002,14 @@ void fn_802DEAF0(void *arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4, s32 arg5)
 s32 fn_802DEBAC(void *arg0, u32 arg1) {
 extern u8 *lbl_8056F6D0;
 u8 *entries;
-u8 count;
 u32 index;
 u8 *table;
+u8 count;
 u8 i;
 u32 key;
-count=lbl_8056F6D0[0];
-key=(arg1>>2)&0x3F;
 table=lbl_8056F6D0;
+key=(arg1>>2)&0x3F;
+count=table[0];
 for(i=0;i<count;i++) {
 entries=(u8*)M2C_FIELD(table,void**,4);
 index=i*2;
@@ -7708,10 +7699,10 @@ s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
 #pragma global_optimizer on
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ u8 *p=fn_802D5BC0(2); if(p==NULL){return 0;}else{
  M2C_FIELD(p,u16*,2)=3; M2C_FIELD(p,u16*,4)=0;
- p[8]=2;p[9]=4;p[10]=M2C_FIELD(p,u16*,4);
- fn_802E96E8(p);return 1;
+ p[8]=2;p[9]=4;p[10]=0;
+ fn_802E96E8(p);return 1;}
 }
 
 #pragma global_optimizer on
@@ -14521,13 +14512,12 @@ void fn_802FD388(void *arg0) {
 
 void fn_802FD3C4(void *arg0,void *arg1,s8 arg2) {
  M2C_UNK fn_802FA1A8(void *,s32,s32);
- s8 sp8=arg2;
- if(M2C_FIELD(arg1,u8 *,1) == 0) return;
- if(M2C_FIELD(arg1,u8 *,0x68)==2 || M2C_FIELD(arg1,u8 *,0x68)==3) {
- } else {
- return;
- }
+ s8 sp8=arg2; u8 v;
+ if(M2C_FIELD(arg1,u8 *,1)) {
+ v=M2C_FIELD(arg1,u8 *,0x68);
+ if(v!=2 && v!=3) return;
  fn_802FA1A8(arg1,15,(s32)&sp8);
+ }
 }
 
 #pragma scheduling on
