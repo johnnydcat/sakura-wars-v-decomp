@@ -907,6 +907,8 @@ static inline void LoaderSetState191A08(void *p,s32 state) { ((StateHolder*)p)->
 static inline void LoaderDestroy191A08(void *p) { ((Vt10Obj*)p)->v0B(); }
 static inline void LoaderNotify191A08(void *p,s32 state) { ((VtStageUnit*)p)->v12(state); }
 static inline void LoaderStart191A08(void *p) { ((VtStageUnit*)p)->v2A(); }
+static inline void ActorBegin96AF4(void *p) { ((VtStageUnit*)p)->v16(); }
+static inline void ActorDelete96AF4(void *p) { ((Vt10Obj*)p)->v03(); }
 static inline void *LoaderChild191A08(void *p) { return ((LoaderStageActor*)p)->v2E(); }
 }
 #pragma pop
