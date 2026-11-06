@@ -19,8 +19,8 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  header=__lwbrx(&a,0);
  b=*(u32*)(p+4);
  address=__lwbrx(&b,0);
- s->kind=header&0x70000000;
  size=(header&0xFFFF)<<4;
+ s->kind=header&0x70000000;
  address&=0x0FFFFFFF;
  switch(s->kind){
  case 0x10000000:s->data=p+16;s->size=size;s->next=(u8*)(size+(u32)p)+16;break;
@@ -35,11 +35,12 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  break;
  case 0x60000000:
  s->data=p+16;s->size=size;
- switch((s32)s->depth){
- case 0:s->done=1;break;
- case 1:s->depth--;if(s->returns[s->depth]){s->next=s->returns[s->depth];s->returns[s->depth]=0;}else s->done=1;break;
- default:s->done=1;break;
- }break;
+ if(s->depth==0)goto empty;
+ if(s->depth==1)goto pop;
+ goto invalid;
+ empty:s->done=1;break;
+ pop:s->depth--;if(s->returns[s->depth]){s->next=s->returns[s->depth];s->returns[s->depth]=0;}else s->done=1;break;
+ invalid:s->done=1;break;
  case 0x70000000:s->data=p+16;s->size=size;s->done=1;break;
  default:s->done=1;break;
  }
@@ -14154,21 +14155,22 @@ void fn_803A87C8(void *arg0,void *arg1){
  state.depth=0;state.done=0;state.data=0;state.size=0;state.returns[0]=0;state.returns[1]=0;
  StreamParse87C8(&state,arg1);
  do{
-if(state.kind!=0x10000000){
-if(state.kind!=0x30000000){
-if(state.kind!=0x40000000){
-if(state.kind!=0){
-if(state.kind!=0x20000000){
-if(state.kind!=0x50000000){
-if(state.kind!=0x60000000){
-}else{fn_803A8004(arg0,state.data,state.size);}
-}else{fn_803A8004(arg0,state.data,state.size);}
-}else{fn_803A8004(arg0,state.data,state.size);}
-}else{fn_803A8004(arg0,state.data,state.size);}
-}else{fn_803A8004(arg0,state.data,state.size);}
-}else{fn_803A8004(arg0,state.data,state.size);}
-}else{fn_803A8004(arg0,state.data,state.size);}
-
+if(state.kind==0x10000000)goto command0;
+if(state.kind==0x30000000)goto command1;
+if(state.kind==0x40000000)goto command2;
+if(state.kind==0)goto command3;
+if(state.kind==0x20000000)goto command4;
+if(state.kind==0x50000000)goto command5;
+if(state.kind==0x60000000)goto command6;
+goto next;
+command0: fn_803A8004(arg0,state.data,state.size); goto next;
+command1: fn_803A8004(arg0,state.data,state.size); goto next;
+command2: fn_803A8004(arg0,state.data,state.size); goto next;
+command3: fn_803A8004(arg0,state.data,state.size); goto next;
+command4: fn_803A8004(arg0,state.data,state.size); goto next;
+command5: fn_803A8004(arg0,state.data,state.size); goto next;
+command6: fn_803A8004(arg0,state.data,state.size); goto next;
+next:;
  }while(StreamNext87C8(&state));
 }
 #pragma use_lmw_stmw reset
