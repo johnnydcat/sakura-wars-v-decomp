@@ -23772,7 +23772,6 @@ s32 fn_800D6770(u32 arg0) {
     s32 fn_800D62DC(void);
     s32 fn_800D63D8(void);
     extern s32 lbl_8056FEB0;
-    extern u32 lbl_8056FEB4;
 
     if (fn_800D62DC() != 0) {
         return 0;
@@ -23781,7 +23780,7 @@ s32 fn_800D6770(u32 arg0) {
         fn_800D6068(lbl_8056FEB0);
         return 0;
     }
-    if (lbl_8056FEB4 == arg0) {
+    if ((u32) lbl_8056FEB4 == arg0) {
         lbl_8056FEB4 = 0;
     }
     return 1;
