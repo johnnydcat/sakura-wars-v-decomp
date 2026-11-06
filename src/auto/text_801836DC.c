@@ -3,6 +3,7 @@
 #include "common.h"
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801C2A04(s32);
+extern "C" M2C_UNK fn_8018609C(s32);
 extern "C" M2C_UNK fn_801757AC(s32);
 extern "C" void fn_801C2DEC(s32);
 extern "C" void fn_8019DFC4(s32);
@@ -1643,6 +1644,69 @@ s32 fn_80185FC4(void *arg0, s32 arg1) {
     fn_8000ED4C((char *) lbl_803C20B8 + 0xB9);
     fn_8018609C(arg0);
     return 0;
+}
+
+M2C_UNK fn_8018609C(s32 arg0) {
+ void fn_801867F0(void*);
+ M2C_UNK fn_8000D82C(void*);
+ M2C_UNK fn_8000D810(void*);
+ void fn_80187B08(void*);
+ M2C_UNK fn_8037D0E8(void*,s32);
+ void *a0=(void*)arg0;
+ u32 i;
+ void *p;
+ fn_801867F0(a0);
+ if(M2C_FIELD(a0,void**,0x54)) {fn_8000D82C(M2C_FIELD(a0,void**,0x54));M2C_FIELD(a0,void**,0x54)=0;}
+ if(M2C_FIELD(a0,void**,0x58)) {fn_8000D82C(M2C_FIELD(a0,void**,0x58));M2C_FIELD(a0,void**,0x58)=0;}
+ if(M2C_FIELD(a0,void**,0x60)) {
+  if(M2C_FIELD(a0,void**,0x60)) ((void(*)(void*,s32))(*(void***)((u8*)M2C_FIELD(a0,void**,0x60)+4))[2])(M2C_FIELD(a0,void**,0x60),1);
+  M2C_FIELD(a0,void**,0x60)=0;
+ }
+ M2C_FIELD(a0,s32*,0x5c)=0;
+ if(M2C_FIELD(M2C_FIELD(a0,void**,0x48),void**,0)) {
+  if(M2C_FIELD(M2C_FIELD(a0,void**,0x48),void**,0)) ((void(*)(void*,s32))(*(void***)((u8*)M2C_FIELD(M2C_FIELD(a0,void**,0x48),void**,0)+0x10))[2])(M2C_FIELD(M2C_FIELD(a0,void**,0x48),void**,0),1);
+  M2C_FIELD(M2C_FIELD(a0,void**,0x48),void**,0)=0;
+ }
+ if(M2C_FIELD(a0,void***,0x84)) {
+  for(i=0;i<M2C_FIELD(a0,u32*,0x80);i++) {
+   p=M2C_FIELD(a0,void***,0x84)[i];
+   if(p) {fn_8000D810(p);M2C_FIELD(a0,void***,0x84)[i]=0;}
+  }
+  if(M2C_FIELD(a0,void**,0x84)) {fn_8000D82C(M2C_FIELD(a0,void**,0x84));M2C_FIELD(a0,void**,0x84)=0;}
+  M2C_FIELD(a0,u32*,0x80)=0;
+ }
+ if(M2C_FIELD(a0,void***,0xd4)) {
+  for(i=0;i<M2C_FIELD(a0,u32*,0xd0);i++) {
+   p=M2C_FIELD(a0,void***,0xd4)[i];
+   if(p) {((void(*)(void*))(*(void***)((u8*)p+0x10))[5])(p);M2C_FIELD(a0,void***,0xd4)[i]=0;}
+  }
+  if(M2C_FIELD(a0,void**,0xd4)) {fn_8000D82C(M2C_FIELD(a0,void**,0xd4));M2C_FIELD(a0,void**,0xd4)=0;}
+  M2C_FIELD(a0,u32*,0xd0)=0;
+ }
+ if(M2C_FIELD(a0,void**,0xd8)) {fn_80187B08(M2C_FIELD(a0,void**,0xd8));M2C_FIELD(a0,void**,0xd8)=0;}
+ if(M2C_FIELD(a0,void***,0xe0)) {
+  for(i=0;i<M2C_FIELD(a0,u32*,0xdc);i++) {
+   p=M2C_FIELD(a0,void***,0xe0)[i];
+   if(p) {
+    if(p) ((void(*)(void*,s32))(*(void***)p)[2])(p,1);
+    M2C_FIELD(a0,void***,0xe0)[i]=0;
+   }
+  }
+  if(M2C_FIELD(a0,void**,0xe0)) {fn_8000D82C(M2C_FIELD(a0,void**,0xe0));M2C_FIELD(a0,void**,0xe0)=0;}
+ }
+ if(M2C_FIELD(a0,void**,0xe4)) {fn_8037D0E8(M2C_FIELD(a0,void**,0xe4),0);M2C_FIELD(a0,void**,0xe4)=0;}
+ M2C_FIELD(a0,s32*,0xdc)=0;
+ if(M2C_FIELD(a0,void***,0xf0)) {
+  for(i=0;i<M2C_FIELD(a0,u32*,0xec);i++) {
+   p=M2C_FIELD(a0,void***,0xf0)[i];
+   if(p) {((void(*)(void*))(*(void***)((u8*)p+0x10))[13])(p);M2C_FIELD(a0,void***,0xf0)[i]=0;}
+  }
+  if(M2C_FIELD(a0,void**,0xf0)) {fn_8000D82C(M2C_FIELD(a0,void**,0xf0));M2C_FIELD(a0,void**,0xf0)=0;}
+ }
+ M2C_FIELD(a0,s32*,0xe8)=0;
+ M2C_FIELD(a0,s32*,0xec)=0;
+ if(M2C_FIELD(a0,void**,0x6c)) {fn_8037D0E8(M2C_FIELD(a0,void**,0x6c),0);M2C_FIELD(a0,void**,0x6c)=0;}
+ M2C_FIELD(a0,u32*,4)&=0xDFFFFFFF;
 }
 
 void fn_801863A4(void *arg0, u32 arg1) {
@@ -8625,16 +8689,17 @@ s32 fn_8019DBA8(s32 arg0) {
  used+=((u32)buf[3]+0x3F)&~0x3F;
  if(used>limit) { fn_8000ED4C((char*)lbl_803C2668+0x9D); return 0; }
  if(fn_8000F1B8()!=0) {
-  fn_8000ECA8(lbl_803C2668+0xCE);
-  fn_8000ECA8(lbl_803C2668+0xF3,lbl_8056FFAC);
-  fn_8000ECA8(lbl_803C2668+0x101,used-lbl_8056FFA4);
-  fn_8000ECA8(lbl_803C2668+0x10F,lbl_8056FFAC-(used-lbl_8056FFA4));
-  fn_8000ECA8(lbl_803C2668+0x11E,lbl_8056FF90[0],lbl_8056FF90[1]);
-  fn_8000ECA8(lbl_803C2668+0x13E,lbl_8056FF90[2],lbl_8056FF90[3]);
-  fn_8000ECA8(lbl_803C2668+0x15E,M2C_FIELD(entry,s32*,0),M2C_FIELD(entry,s32*,4));
-  fn_8000ECA8(lbl_803C2668+0x17E,M2C_FIELD(entry,s32*,8),M2C_FIELD(entry,s32*,0xC));
-  fn_8000ECA8(lbl_803C2668+0x19E,M2C_FIELD(entry,s32*,0x10),M2C_FIELD(entry,s32*,0x14));
-  fn_8000ECA8(lbl_803C2668+0x1BE,M2C_FIELD(entry,s32*,0x18),M2C_FIELD(entry,s32*,0x1C));
+  const char *str=lbl_803C2668;
+  fn_8000ECA8(str+0xCE);
+  fn_8000ECA8(str+0xF3,lbl_8056FFAC);
+  fn_8000ECA8(str+0x101,used-lbl_8056FFA4);
+  fn_8000ECA8(str+0x10F,lbl_8056FFAC-(used-lbl_8056FFA4));
+  fn_8000ECA8(str+0x11E,lbl_8056FF90[0],lbl_8056FF90[1]);
+  fn_8000ECA8(str+0x13E,lbl_8056FF90[2],lbl_8056FF90[3]);
+  fn_8000ECA8(str+0x15E,M2C_FIELD(entry,s32*,0),M2C_FIELD(entry,s32*,4));
+  fn_8000ECA8(str+0x17E,M2C_FIELD(entry,s32*,8),M2C_FIELD(entry,s32*,0xC));
+  fn_8000ECA8(str+0x19E,M2C_FIELD(entry,s32*,0x10),M2C_FIELD(entry,s32*,0x14));
+  fn_8000ECA8(str+0x1BE,M2C_FIELD(entry,s32*,0x18),M2C_FIELD(entry,s32*,0x1C));
  }
  if(M2C_FIELD(entry,s32*,0xC)!=0) {
   p=fn_8000D760(0x24);
@@ -19236,6 +19301,8 @@ s32 fn_801BECA8(void *arg0) {
     return 1;
 }
 
+#pragma push
+#pragma dont_inline off
 s16 fn_801BEDF0(void *arg0, f32 *arg1) {
     s32 *fn_801C116C(void *);
     s32 fn_801C1198(void *);
@@ -19248,9 +19315,13 @@ s16 fn_801BEDF0(void *arg0, f32 *arg1) {
     s32 fn_80381544(f32);
     extern const f32 lbl_80573830, lbl_80573834, lbl_80573838, lbl_8057383C, lbl_80573840, lbl_80573844;
     f32 angle;
-    s32 state = *fn_801C116C(arg0);
 
-    if (state == 1 || state == 2) {
+    switch (*fn_801C116C(arg0)) {
+    case 0:
+        angle = fn_8039DF9C(arg1[0] - M2C_FIELD(arg0, f32 *, 0xCC), arg1[2] - M2C_FIELD(arg0, f32 *, 0xD4));
+        break;
+    case 1:
+    case 2: {
         struct V4 a, b;
         u8 *m;
         u8 *p;
@@ -19280,13 +19351,12 @@ s16 fn_801BEDF0(void *arg0, f32 *arg1) {
         ang = (WrapAngle801BEDF0(ang) >= 0) ? WrapAngle801BEDF0(ang) : -WrapAngle801BEDF0(ang);
         s = lbl_8057383C * fn_80381560(ang);
         angle = fn_8039DF9C(lbl_80573840 * M2C_FIELD(fn_801C1198(arg0), f32 *, 0x20) * s / lbl_80573844, d);
-    } else if (state == 0) {
-        angle = fn_8039DF9C(arg1[0] - M2C_FIELD(arg0, f32 *, 0xCC), arg1[2] - M2C_FIELD(arg0, f32 *, 0xD4));
+        break;
+    }
     }
     return fn_80381544(angle / M2C_FIELD(arg0, f32 *, 0x3D0));
 }
-
-#pragma cplusplus reset
+#pragma pop
 
 #pragma cplusplus reset
 
