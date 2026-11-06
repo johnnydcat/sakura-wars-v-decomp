@@ -805,7 +805,7 @@ s32 fn_800A8A70(void*,u32);s32 fn_800A8AD0(void*,void*,u32,void*);
 void fn_801C8D28(void*);s32 fn_803767F0(void*,void*);
 extern void *lbl_8056FFBC,*lbl_8056FF88;
 u8 box[36];Variant e,d,c,b,a;void *obj;s32 count;
-void *value,*actor,*sys; s32 id,manager,mask;u32 n,i;s32 base;
+void *value,*actor,*sys; s32 id,manager,mask,flags;u32 i,n;void *base;
 value=fn_8019F284((u8*)lbl_8056FFBC+0x64,GetIntValue(arg0));
 if(!value){e.obj=0;e.value.i=0;e.type=0;
 if(e.obj){if(--M2C_FIELD(e.obj,s32*,8)==0)fn_8037D0E8(0,0);}
@@ -831,13 +831,16 @@ M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
 fn_8009AE54((u8*)arg0+0x29C,&c);
 if((char*)&c+4!=0){obj=c.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
 return;}
-mask=0x1000000<<(GetIntValue((u8*)arg0+0x14)-1);
+mask=GetIntValue((u8*)arg0+0x14);
+id*=0x17C;
+mask=0x1000000<<(mask-1);
 n=M2C_FIELD(actor,u32*,0x30);
 for(i=0;i<n;i++){
-if(fn_800A8A70((u8*)actor+0x14,i)&mask){
+flags=fn_800A8A70((u8*)actor+0x14,i);
+if(flags&mask){
 sys=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-base=sys?M2C_FIELD(sys,s32*,0x20)+id*0x17C:0;
-if(fn_800A8AD0((u8*)actor+0x14,box,i,(void*)(base?base+0xD0:0))){
+base=sys?(u8 *)M2C_FIELD(sys,void**,0x20)+id:0;
+if(fn_800A8AD0((u8*)actor+0x14,box,i,base?(u8*)base+0xD0:0)){
 fn_801C8D28(value);
 if(fn_803767F0((u8*)value+0x244,box)){b.obj=0;b.value.i=1;b.type=0;
 if(b.obj){if(--M2C_FIELD(b.obj,s32*,8)==0)fn_8037D0E8(0,0);}
