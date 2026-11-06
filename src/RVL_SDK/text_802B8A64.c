@@ -26,29 +26,6 @@ typedef struct WudPatchData { u8 header[8]; u8 data[1]; } WudPatchData;
 typedef struct WudPatchBlock { u8 pad[0xE8]; u8 data[256]; } WudPatchBlock;
 typedef struct WudCommand7200 { u32 command; u8 data[22]; u16 length; s32 buffer; u16 size; u16 pad22; u32 address; u32 unk28; void (*callback)(s32,s32); } WudCommand7200;
 extern u8 lbl_80570388[4], lbl_8057038C[4];
-static inline void CalcFrameAddrB500(u32 stride, u16 y, s32 mode, u16 x, u32 base, u16 odd, u32 *top, u32 *bottom) {
-    u32 addr;
-    u32 addr2;
-    u32 tmp;
-    addr = stride * y + (base + ((x << 1) & ~0x1F));
-    *top = addr;
-    addr2 = addr;
-    switch (mode) {
-    case 0:
-        break;
-    default:
-        addr2 += stride;
-        break;
-    }
-    *bottom = addr2;
-    if (odd % 2 == 1) {
-        tmp = *top;
-        *top = *bottom;
-        *bottom = tmp;
-    }
-    *top &= 0x3FFFFFFF;
-    *bottom &= 0x3FFFFFFF;
-}
 static inline s32 WudPush6E80(void *queue, WudCommand7200 copy) {
 M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
@@ -1867,9 +1844,9 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
 
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
-AdpcmScaleTable table=lbl_803D7AE0;
+f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
+s32 i,sign,b2,b1,b0,difference,negative,qpart,spart,hpart,base;
 s32 predictor,step,delta,remainder,half,quarter;
-s32 i,sign,b2,b1,b0,difference;
 memset(output,0,(count+1)/2);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
 else {predictor=state[0];step=state[1];delta=state[2];remainder=state[3];half=state[4];quarter=state[5];}
@@ -1878,15 +1855,16 @@ s16 sample=*input++;
 b0=0;b1=0;b2=0;sign=0;
 if(sample<predictor)sign=1;
 difference=sample-predictor;
-remainder=((difference>>31)^difference)-(difference>>31);
+negative=difference>>31;remainder=(negative^difference)-negative;
 if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-delta=(1-sign*2)*((quarter*b0)+(step*b2)+(quarter/2+half*b1));
+qpart=quarter*b0;spart=step*b2;hpart=half*b1;base=quarter/2;
+delta=(1-sign*2)*((qpart+spart)+(base+hpart));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
 output[i/2]|=(u8)(sign*8+(b0+(b1*2+b2*4)))<<(((i&1)-1)&4);
-step=(s32)((f64)step*table.scale[b1*2+(b0+b2*4)]);
+step=(s32)((f64)step*table[b1*2+(b0+b2*4)]);
 if(step<=127)step=127;if(step>=0x6000)step=0x6000;
 }
 state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half;state[5]=quarter;
@@ -5484,7 +5462,7 @@ void OSReport(const char*,...);
 u8 buf[128];
 u8 *p1,*p0,*table,*base,*e,*p2,*dst;
 s8 *src;
-u32 r,n,current,start,left,remaining;
+u32 r,n,current,start,left,remaining,off;
 s32 entry;
 table=M2C_FIELD(arg0,u8**,4);
 entry=fn_802D3DA0(arg0,arg1);
@@ -5493,15 +5471,15 @@ current=M2C_FIELD(arg0,u32*,0x18);
 table=M2C_FIELD(arg0,u8**,4);
 if(current==0) r=0;
 else {
-e=table+current*12; base=M2C_FIELD(arg0,u8**,0x10);
-p0=base+(M2C_FIELD(e,u32*,0)&0xFFFFFF); n=M2C_FIELD(e,u32*,4);
+off=current*12; base=M2C_FIELD(arg0,u8**,0x10);
+p0=base+(M2C_FIELD(table,u32*,off)&0xFFFFFF); n=M2C_FIELD(table,u32*,off+4);
 if(n==0) r=0;
 else {
-e=table+n*12; p1=base+(M2C_FIELD(e,u32*,0)&0xFFFFFF); n=M2C_FIELD(e,u32*,4);
+off=n*12; p1=base+(M2C_FIELD(table,u32*,off)&0xFFFFFF); n=M2C_FIELD(table,u32*,off+4);
 if(n==0) r=0;
 else {
-e=table+n*12; p2=base+(M2C_FIELD(e,u32*,0)&0xFFFFFF);
-r=fn_802D4020(arg0,M2C_FIELD(e,u32*,4),buf,128);
+off=n*12; p2=base+(M2C_FIELD(table,u32*,off)&0xFFFFFF);
+r=fn_802D4020(arg0,M2C_FIELD(table,u32*,off+4),buf,128);
 r=AppendArchivePath(buf,r,(s8*)p2,128);
 }
 r=AppendArchivePath(buf,r,(s8*)p1,128);
@@ -5516,9 +5494,10 @@ else {buf[r++]='/';goto terminate;}
 OSReport(lbl_8041A604,arg1,buf);
 return 0;
 }
-e=table+entry*12;
-if(M2C_FIELD(e,u32*,0)&0xFF000000) return 0;
+off=entry*12;
+if(M2C_FIELD(table,u32*,off)&0xFF000000) return 0;
 M2C_FIELD(arg2,void**,0)=arg0;
+e=table+off;
 M2C_FIELD(arg2,u32*,4)=M2C_FIELD(e,u32*,4);
 M2C_FIELD(arg2,u32*,8)=M2C_FIELD(e,u32*,8);
 return 1;
@@ -6122,8 +6101,9 @@ void fn_802D5750(void) {
  fn_802D5530(2,0x294,0x2D,base+0x1C78);
  fn_802D5530(3,0x708,0x1E,base+0x9298);
  fn_802D5530(4,0x2000,9,base+0x166F0);
- for(i=0;i<5;i++) base[0x28A7E + i]=i;
- base[0x28A87]=i;
+ base[0x28A7E]=0;
+ for(i=1;i<5;i++) base[0x28A7E + i]=i;
+ base[0x28A87]=5;
 }
 
 void fn_802D5A00(void *arg0) {
