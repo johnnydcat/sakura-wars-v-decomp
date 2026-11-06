@@ -26267,6 +26267,7 @@ s32 fn_801BA994(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" M2C_UNK fn_801BAA1C(void *arg0) {
     void fn_801BAAD8(void *);
     extern const char lbl_803C3550[];
@@ -26286,6 +26287,7 @@ extern "C" M2C_UNK fn_801BAA1C(void *arg0) {
         fn_8000ECA8(lbl_803C3550 + 0x6C);
     }
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -28399,13 +28401,13 @@ s32 fn_801BEBE8(void *arg0) {
     s32 fn_801C0C48(void *);
     extern void *lbl_8056FFBC;
     s32 offset;
-    s16 base;
+    s32 base;
     s16 height;
+    s32 total;
+    void *cfg;
     s16 width;
     s16 rem;
-    s16 pad;
-    void *cfg;
-    s32 total;
+    s32 pad;
 
     offset = M2C_FIELD(arg0, s16 *, 0x8A) + fn_80169618(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), M2C_FIELD(arg0, s32 *, 0x94));
     base = M2C_FIELD(arg0, s16 *, 0x84);
@@ -28414,11 +28416,8 @@ s32 fn_801BEBE8(void *arg0) {
     height = M2C_FIELD(arg0, s16 *, 0x7C);
     cfg = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     total = M2C_FIELD(cfg, s32 *, 0x1D4) - total;
-    pad = width;
     rem = height % width;
-    if (rem != 0) {
-        pad = rem;
-    }
+    pad = rem != 0 ? rem : width;
     return (total + M2C_FIELD(arg0, s32 *, 0xA0)) - (s16) ((s16) (height + (width - pad)) / width) / M2C_FIELD(cfg, s32 *, 0x1DC);
 }
 
