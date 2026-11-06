@@ -31704,6 +31704,7 @@ M2C_FIELD(state,s32*,0x24) = fn_80381544(lbl_80572D90 * (f32) fn_8022457C(e.x, e
 }
 return 1;
 }
+#pragma pop
 
 void fn_8013A438(void *arg0) {
     M2C_UNK fn_80193BB0();
