@@ -12,6 +12,35 @@ static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64
 M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800C91EC(void*);void fn_800C9264(void*,s32*,s32*);void fn_800C9520(void*);void fn_800C95B0(void*);void fn_800C93A0(void*);void fn_800C9640(void*);void fn_800C9A94(void*);void fn_800C9B68(void*);void fn_800C9C98(void*);
 s32 fn_800D8434(void*,s32);
+void *fn_803AF448();
+void *fn_803ACD98();
+void fn_8037D0E8();
+s32 strlen();
+#pragma push
+#pragma dont_inline off
+static inline void ReleaseValueB5738(void *node) {
+void *p=M2C_FIELD(node,void**,8);
+if(p && --M2C_FIELD(p,s32*,8)==0) fn_8037D0E8(p,0);
+}
+static inline void AppendIntB5738(void *parent,s32 value) {
+void *node=fn_803AF448(parent);
+M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,s32*,0x10)=0; M2C_FIELD(node,s32*,0xC)=value;
+ReleaseValueB5738(node); M2C_FIELD(node,void**,8)=0;
+}
+static inline void AppendFloatB5738(void *parent,f32 value) {
+void *node=fn_803AF448(parent);
+M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,s32*,0x10)=1; M2C_FIELD(node,f32*,0xC)=value;
+ReleaseValueB5738(node); M2C_FIELD(node,void**,8)=0;
+}
+static inline void *AppendGroupB5738(void *parent,const char *name) {
+void *node=fn_803AF448(parent); void *str; s32 len;
+M2C_FIELD(node,s32*,4)=1; M2C_FIELD(node,s32*,0x10)=2;
+ReleaseValueB5738(node);
+if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=fn_803ACD98((u8*)node+8,name,len,0); M2C_FIELD(node,void**,8)=str; }
+else M2C_FIELD(node,void**,8)=0;
+return node;
+}
+#pragma pop
 
 #pragma cplusplus on
 struct VNodeB6D98 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(s32); virtual s32 v03(); virtual void v04(); virtual s32 v05(); virtual void v06(); };
@@ -31312,10 +31341,13 @@ void fn_800EB2A8(void *arg0) {
     void fn_800EE1B8(u8 *, u32, void *);
     M2C_UNK fn_8037EEDC(s32, u8, s32);
     void fn_800A6B68(void *, s32, s32);
+    void fn_8037D0E8(void *, s32);
     u8 key[0x20];
     u8 digits[0x20];
     Variant v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11;
     s32 value;
+    u16 id;
+    void *obj;
     s32 total;
     u32 count;
     u32 i;
@@ -31325,63 +31357,25 @@ void fn_800EB2A8(void *arg0) {
 
     fn_800A6B68(&v0, 0, 0xB0);
     if (v0.type == 0) value = v0.value.i; else if (v0.type == 1) value = (s32)v0.value.f; else value = 0;
-    releaseRef(&v0.obj);
-    fn_800EC664((s32)key, 0, 1, (u16)value);
+    id = value;
+    if (&v0.obj != NULL) { obj = v0.obj; if (obj != NULL && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
+    fn_800EC664((s32)key, 0, 1, id);
 
-    fn_800A6B68(&v1, 0, 0x38);
-    if (v1.type == 0) value = v1.value.i; else if (v1.type == 1) value = (s32)v1.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 5, value != 0);
-    releaseRef(&v1.obj);
-
-    fn_800A6B68(&v2, 0, 0x11);
-    if (v2.type == 0) value = v2.value.i; else if (v2.type == 1) value = (s32)v2.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 6, value & 1);
-    releaseRef(&v2.obj);
-
-    fn_800A6B68(&v3, 0, 0x11);
-    if (v3.type == 0) value = v3.value.i; else if (v3.type == 1) value = (s32)v3.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 7, (value >> 1) & 1);
-    releaseRef(&v3.obj);
-
-    fn_800A6B68(&v4, 0, 0x11);
-    if (v4.type == 0) value = v4.value.i; else if (v4.type == 1) value = (s32)v4.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 8, (value >> 2) & 1);
-    releaseRef(&v4.obj);
-
-    fn_800A6B68(&v5, 0, 0x11);
-    if (v5.type == 0) value = v5.value.i; else if (v5.type == 1) value = (s32)v5.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 9, (value >> 3) & 1);
-    releaseRef(&v5.obj);
-
-    fn_800A6B68(&v6, 0, 0x11);
-    if (v6.type == 0) value = v6.value.i; else if (v6.type == 1) value = (s32)v6.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 10, (value >> 4) & 1);
-    releaseRef(&v6.obj);
-
-    fn_800A6B68(&v7, 0, 0x11);
-    if (v7.type == 0) value = v7.value.i; else if (v7.type == 1) value = (s32)v7.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 11, (value >> 5) & 1);
-    releaseRef(&v7.obj);
-
-    fn_800A6B68(&v8, 0, 0x11);
-    if (v8.type == 0) value = v8.value.i; else if (v8.type == 1) value = (s32)v8.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 12, (value >> 6) & 1);
-    releaseRef(&v8.obj);
-
-    fn_800A6B68(&v9, 0, 0x11);
-    if (v9.type == 0) value = v9.value.i; else if (v9.type == 1) value = (s32)v9.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 13, (value >> 7) & 1);
-    releaseRef(&v9.obj);
-
-    fn_800A6B68(&v10, 0, 0x11);
-    if (v10.type == 0) value = v10.value.i; else if (v10.type == 1) value = (s32)v10.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 14, (value >> 8) & 1);
-    releaseRef(&v10.obj);
-
-    fn_800A6B68(&v11, 0, 0x14);
-    if (v11.type == 0) value = v11.value.i; else if (v11.type == 1) value = (s32)v11.value.f; else value = 0;
-    fn_800EC664((s32)key, 0, 15, value >= 10);
-    releaseRef(&v11.obj);
+#define READ_VAR(v, k) fn_800A6B68(&v, 0, k); if (v.type == 0) value = v.value.i; else if (v.type == 1) value = (s32)v.value.f; else value = 0;
+#define FREE_VAR(v) if (&v.obj != NULL) { obj = v.obj; if (obj != NULL && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
+    READ_VAR(v1, 0x38) fn_800EC664((s32)key, 0, 5, value != 0); FREE_VAR(v1)
+    READ_VAR(v2, 0x11) fn_800EC664((s32)key, 0, 6, value & 1); FREE_VAR(v2)
+    READ_VAR(v3, 0x11) fn_800EC664((s32)key, 0, 7, (value >> 1) & 1); FREE_VAR(v3)
+    READ_VAR(v4, 0x11) fn_800EC664((s32)key, 0, 8, (value >> 2) & 1); FREE_VAR(v4)
+    READ_VAR(v5, 0x11) fn_800EC664((s32)key, 0, 9, (value >> 3) & 1); FREE_VAR(v5)
+    READ_VAR(v6, 0x11) fn_800EC664((s32)key, 0, 10, (value >> 4) & 1); FREE_VAR(v6)
+    READ_VAR(v7, 0x11) fn_800EC664((s32)key, 0, 11, (value >> 5) & 1); FREE_VAR(v7)
+    READ_VAR(v8, 0x11) fn_800EC664((s32)key, 0, 12, (value >> 6) & 1); FREE_VAR(v8)
+    READ_VAR(v9, 0x11) fn_800EC664((s32)key, 0, 13, (value >> 7) & 1); FREE_VAR(v9)
+    READ_VAR(v10, 0x11) fn_800EC664((s32)key, 0, 14, (value >> 8) & 1); FREE_VAR(v10)
+    READ_VAR(v11, 0x14) fn_800EC664((s32)key, 0, 15, value >= 10); FREE_VAR(v11)
+#undef READ_VAR
+#undef FREE_VAR
 
     fn_800EC7AC((s32)key, 0);
     fn_800EC6D4((s32)key, 0);
