@@ -205,6 +205,35 @@ typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34];
 static u16 lbl_804A65E8[60];
 static u8 lbl_804A6660[120];
 static u8 lbl_804A66D8[0x58];
+static inline void VIAdjustPositionBC100(u16 active) {
+ extern s16 lbl_8057026C,lbl_8057026E;
+ s32 top,top2;
+ s32 x,maxX,y,parity,divisor,bottom2,bottom,limit,adjustedY,fieldMode;
+ u16 py,ph; s16 yo;
+ x=M2C_FIELD(lbl_804A66D8,s16*,0)+lbl_8057026C;
+ maxX=720-M2C_FIELD(lbl_804A66D8,u16*,4);
+ maxX=x>maxX?maxX:(x<0?0:x);
+ M2C_FIELD(lbl_804A66D8,u16*,8)=maxX;
+ py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
+ parity=py&1;
+ y=(s16)py+yo;
+ fieldMode=M2C_FIELD(lbl_804A66D8,s32*,0x20);
+ divisor=((u32)__cntlzw(fieldMode)>>5)+1;
+ adjustedY=y>parity?y:parity;
+ py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
+ limit=(s16)active*2-parity;
+ y=yo+(s16)py;
+ top=y-parity;
+ bottom=(s16)ph+y-limit;
+ top2=M2C_FIELD(lbl_804A66D8,s16*,2)+yo-parity;
+ bottom2=M2C_FIELD(lbl_804A66D8,s16*,6)+y-limit;
+ M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
+ M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
+ M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top2)/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom2)/divisor;
+
+}
+
 
 #pragma cplusplus on
 struct VNode80325 {
@@ -1214,9 +1243,9 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  top2=M2C_FIELD(lbl_804A66D8,s16*,2)+yo-parity;
  bottom2=M2C_FIELD(lbl_804A66D8,s16*,6)+y-limit;
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
- M2C_FIELD(lbl_804A66D8,u16*,12)=ph+(top<0?top:0)-(bottom>0?bottom:0);
- M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-(top2<0?top2:0)/divisor;
- M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+(top<0?top:0)/divisor-(bottom2>0?bottom2:0)/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
+ M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top2)/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom2)/divisor;
  srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);dispWidth=M2C_FIELD(lbl_804A66D8,u16*,4);width=srcWidth;
  if(M2C_FIELD(lbl_804A66D8,s32*,0x44)) width*=2;
  if(width<dispWidth) {
@@ -5758,10 +5787,12 @@ void fn_802D2640(u8 *arg0) {
  M2C_UNK memcpy(void*,void*,s32);
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void OSPanic(const char*,s32,const char*,...);
- extern u8 lbl_80419158[]; extern u8 lbl_804AA480[]; extern char lbl_8056F680[6];
- s32 j; s32 type;
- u8 *str=lbl_80419158; u8 *p; u8 *base=(u8*)(u32)lbl_804AA480;
+ extern u8 lbl_80419158[]; extern u8 lbl_804AA480[1872]; extern char lbl_8056F680[6];
+ s32 j; s32 type; u32 baseaddr;
+ u8 *str=lbl_80419158; u8 *p; u8 *base;
  s32 i; s32 level; u8 *dev; u8 *q;
+ baseaddr=(u32)lbl_804AA480;
+ base=(u8*)baseaddr;
  type=arg0[0];
  if(type==1) goto case1;
  if(type==2) goto case2;
@@ -6661,7 +6692,7 @@ void fn_802D4E70(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 s32 fn_802D4F90(void *arg0) {
-s32 mode = M2C_FIELD(arg0,u32*,0x110);
+u32 mode = M2C_FIELD(arg0,u32*,0x110);
 f32 delay;
 u8 *base=lbl_8041A650;
 f32 gain;
@@ -6669,15 +6700,15 @@ u8 *filters;
 u8 *p;
 s32 offset;
 u32 i;
+u32 n;
 f32 *f;
 u32 *t;
-u8 *gainTable;
 u8 *delayTable;
-u32 n;
+u8 *gainTable;
 u32 sample;
 u32 filterIndex;
 f32 mix, damping;
-if((u32)mode>=8) return 0;
+if(mode>=8) return 0;
 delay=M2C_FIELD(arg0,f32*,0x118);
 if(delay<lbl_80575344 || delay>M2C_FIELD(arg0,f32*,0x114)) return 0;
 if(M2C_FIELD(arg0,u32*,0x11c)>=6) return 0;
