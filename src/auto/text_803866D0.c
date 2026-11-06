@@ -1312,7 +1312,7 @@ void fn_8038BBF8(void) {
     fn_8038B8B4();
 }
 
-void fn_8038BBFC(void *arg0) {
+void fn_8038BBFC(void *arg0, void *original) {
     M2C_UNK fn_80313CE0(s32);
     int fn_803139F0(s32, s32, s32);
     u8 *v;
@@ -1553,12 +1553,12 @@ void fn_8038CDD8(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
     M2C_UNK fn_8038CCEC();
     s32 saved[3];
     s32 m;
+    s32 n;
     s32 *idx;
     u8 *p;
     s32 count;
     s32 q;
     s32 context;
-    s32 n;
     s32 off;
     s32 ok;
 
