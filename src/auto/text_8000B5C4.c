@@ -1,6 +1,5 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
-typedef struct Matrix8002B340 { f32 a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p; } Matrix8002B340;
 extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
 #pragma push
