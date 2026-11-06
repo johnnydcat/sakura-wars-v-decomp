@@ -2642,6 +2642,7 @@ void fn_802D6C90(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+#pragma global_optimizer reset
 s32 fn_802D6CB0(void *arg0,s32 arg1) {
 void *p=M2C_FIELD(arg0,void**,0);
 s32 count=0,remaining,old;
