@@ -32423,6 +32423,10 @@ static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
 
 
 
+#pragma push
+#pragma dont_inline off
+#pragma inline all
+#pragma inline_max_size 1000
 void fn_802790B4(u8 *arg0) {
 #pragma global_optimizer off
  typedef struct { s32 v[8]; } Blk20;
