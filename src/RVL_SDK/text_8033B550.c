@@ -4,13 +4,13 @@ typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, addr
 
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
-static inline void ClearMEM2ArenaRange(u32 size, u32 start) {
+static inline void ClearMEM2ArenaRange(u32 start, u32 size) {
     u32 len, flush;
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
     len = size;
-    if (len > 0x40000) flush = start + (len - 0x40000); else flush = start;
     DCZeroRange((u8*)start, len);
+    if (len > 0x40000) flush = start + (len - 0x40000); else flush = start;
     DCFlushRange((void*)flush, 0x40000);
 }
 void __OSContextInit(void);
@@ -6962,16 +6962,16 @@ void ClearMEM2Arena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
-u32 start,size;
-if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
+u32 size,start;
+if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
 if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
-size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);
+if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
+size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetMEM2ArenaHi()>start){
 size=(u32)OSGetMEM2ArenaHi()-start;
-ClearMEM2ArenaRange(start,size);
+ClearMEM2ArenaRange(size,start);
 }
 }
 }
@@ -11651,10 +11651,10 @@ void __OSStopPlayRecord(void) {
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
     extern u8 lbl_804EEE20[];
-    PlayRecordWork *work=(PlayRecordWork*)lbl_804EEE20;
+    u8 *base=lbl_804EEE20;
     s32 enabled;
     s64 start;
-    u32 sum, *p;
+    u32 sum, *p, *cursor;
     s32 i;
     enabled=OSDisableInterrupts();
     PlayRecordTerminate_805707C0=1;
@@ -11667,19 +11667,21 @@ void __OSStopPlayRecord(void) {
         goto done;
     }
     if(PlayRecordState_8056F960==4) {
-        fn_8034B0C0(work->alarm);
+        fn_8034B0C0(base+0x80);
         OSRestoreInterrupts(enabled);
-        M2C_FIELD(work->record,u64*,0x60)=OSGetTime();
-        p=work->record+1;
+        start=OSGetTime();
+        p=&((u32*)base)[0];
+        M2C_FIELD(p,s64*,0x60)=start;
+        cursor=p+1;
         sum=0;
-        for(i=31;i;i--) sum+=*p++;
-        work->record[0]=sum;
-        fn_803472B0((s32*)work->file,(s32)work->record,0x80);
-        fn_80347F90(work->file);
+        for(i=31;i;i--) sum+=*cursor++;
+        M2C_FIELD(base,u32*,0)=sum;
+        fn_803472B0((s32*)(base+0xB0),(s32)&((u32*)base)[0],0x80);
+        fn_80347F90(base+0xB0);
         goto done;
     }
     if(PlayRecordRetry_805707C8) {
-        fn_8034B0C0(work->alarm);
+        fn_8034B0C0(base+0x80);
         OSRestoreInterrupts(enabled);
     } else {
         OSRestoreInterrupts(enabled);
@@ -11694,9 +11696,9 @@ void __OSStopPlayRecord(void) {
     }
     switch(PlayRecordState_8056F960) {
     case 4: break;
-    case 2: case 3: case 5: fn_80347F90(work->file); break;
-    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) fn_80347F90(work->file); break;
-    case 6: if(PlayRecordRetry_805707C8) fn_80347F90(work->file); break;
+    case 2: case 3: case 5: fn_80347F90(base+0xB0); break;
+    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) fn_80347F90(base+0xB0); break;
+    case 6: if(PlayRecordRetry_805707C8) fn_80347F90(base+0xB0); break;
     }
 done:
     PlayRecordState_8056F960=9;
