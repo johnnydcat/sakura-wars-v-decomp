@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct TransformB527C { u8 pad0[0x74]; u32 colors[4]; u8 pad84[0x18]; f32 position[4]; f32 offset[4]; f32 scale[4]; s32 rotation[3]; u8 padD8[0x18]; u32 flags; } TransformB527C;
 typedef struct PointC0658 { f32 x,y; } PointC0658;
 extern const f32 lbl_80571D50,lbl_80571D54,lbl_80571D58,lbl_80571D5C,lbl_80571D60,lbl_80571D64,lbl_80571D68,lbl_80571D6C;
 extern const char lbl_803B9118[];
@@ -16318,6 +16319,7 @@ void fn_800CAB0C(void *arg0) {
     fn_800D7F0C(arg0);
 }
 
+#pragma global_optimizer off
 void *fn_800CAB6C(void *arg0,void *arg1,s32 arg2,s32 arg3) {
  M2C_UNK fn_800177E8(void*,s32);
  s32 fn_800078C4(s32);
@@ -16352,8 +16354,9 @@ void *fn_800CAB6C(void *arg0,void *arg1,s32 arg2,s32 arg3) {
  M2C_FIELD(arg0,s32*,120)=fn_800078C4(5);
  M2C_FIELD(arg0,s32*,124)=fn_800078C4(6);
  for(i=0,offset=0;i<5;i++,offset+=4) {
- M2C_FIELD(arg0,s32*,offset+0x80)=0;
- if(M2C_FIELD(arg0,s32*,offset+0x6c)) M2C_FIELD(arg0,s32*,offset+0x80)=fn_800CB008((s32)arg0,1,i+2)+1;
+ void *item=(u8*)arg0+offset;
+ M2C_FIELD(item,s32*,0x80)=0;
+ if(M2C_FIELD(item,s32*,0x6c)) M2C_FIELD(arg0,s32*,offset+0x80)=fn_800CB008((s32)arg0,1,i+2)+1;
  }
  M2C_FIELD(arg0,s32*,148)=0;
  if(M2C_FIELD(arg0,s32*,108) && M2C_FIELD(arg0,s32*,112)) M2C_FIELD(arg0,s32*,148)=fn_800CB008((s32)arg0,2,3)+1;
@@ -16386,14 +16389,16 @@ void *fn_800CAB6C(void *arg0,void *arg1,s32 arg2,s32 arg3) {
  p=fn_8000D760(0x218);
  if(p) p=fn_8001480C(p,0);
  M2C_FIELD(arg0,void**,0x40)=p;
- M2C_FIELD(p,f32*,0x30)=lbl_80571FD0;
- M2C_FIELD(p,f32*,0x34)=lbl_80571FD0;
+ { f32 value=lbl_80571FD0;
+ M2C_FIELD(p,f32*,0x30)=value;
+ M2C_FIELD(p,f32*,0x34)=value; }
  M2C_FIELD(M2C_FIELD(arg0,void**,0x40),void**,0x1B0)=fn_800D88EC();
- M2C_FIELD(arg0,u32*,4)=0x80000000;
+ M2C_FIELD(arg0,u32*,4)=0;
+ M2C_FIELD(arg0,u32*,4)|=0x80000000;
  return arg0;
-}
-
 #pragma cplusplus on
+}
+#pragma global_optimizer reset
 extern "C" void *fn_800CAF2C(void *arg0,s32 arg1) {
 extern u8 lbl_803ECCA0[];
 DelObj10 *p;
