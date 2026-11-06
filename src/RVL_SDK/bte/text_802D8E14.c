@@ -3,6 +3,7 @@
 extern u8 lbl_8041D550[],lbl_8041D588[];
 typedef struct BteRfcommPort { u8 pad0[0xD]; u8 dlci; u8 padE[0x5A]; u8 state; u8 flags; u8 pad6A[2]; void *connection; } BteRfcommPort;
 extern u8 lbl_8041C06C[];
+typedef struct BteSyncRequest { u16 index; u8 address[6]; u8 deviceClass[3]; u8 type; } BteSyncRequest;
 extern u8 lbl_8041E180[];
 #pragma options align=packed
 typedef struct BtmInquiryParams { u8 mode, duration, responses, filter; u8 address[6]; } BtmInquiryParams;
