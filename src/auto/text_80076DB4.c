@@ -574,6 +574,7 @@ extern "C" void fn_800776B4(void *arg0) {
     }
 }
 
+#pragma dont_inline off
 #pragma cplusplus off
 
 s32 fn_80077FA8(void *arg0) {
