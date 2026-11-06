@@ -8538,19 +8538,18 @@ void fn_80019338(void) {
 }
 #pragma dont_inline off
 
+#pragma peephole off
 s32 fn_8001936C(void) {
     M2C_UNK fn_80017D64();
     extern void *lbl_8056FD70;
-    s32 present;
 
-    present = lbl_8056FD70 != NULL;
-    if (present != 0) {
+    if (lbl_8056FD70 != NULL) {
         fn_80017D64();
         return 1;
     }
     return 0;
 }
-
+#pragma peephole reset
 s32 fn_800193A4(void) {
     extern void *lbl_8056FD70;
     if ((void *) lbl_8056FD70 != NULL) {
@@ -18972,7 +18971,6 @@ return;
 
 #pragma global_optimizer off
 void *fn_80032E5C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
- void fn_80022978();
  M2C_UNK fn_8039E270();
  extern M2C_UNK lbl_803E59E0[16];
  extern char lbl_804396A0[];
@@ -19000,7 +18998,7 @@ void *fn_80032E5C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  M2C_FIELD(arg0,f32*,0x58)=lbl_8057116C / (f32)*(f32*)&u;
  fn_8039E270((u8*)arg0+0x68, lbl_804396A0);
  fn_8039E270((u8*)arg0+0x98, lbl_804396A0);
- M2C_FIELD(M2C_FIELD(arg0,u8**,4),void(**)(void*),0x3C)(arg0);
+ VBase4_v13(arg0);
  M2C_FIELD(arg0,s32*,0xC8)=0;
  if(M2C_FIELD(arg0,u32*,0x34)!=0) return arg0;
  M2C_FIELD(arg0,u32*,0)|=0x40000000;
@@ -22101,13 +22099,16 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
         fn_803A12B0(side, side, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)));
         fn_803A12B0(up, up, -SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10)));
         fn_8039EBFC((s32)pos, (s32)((u8 *)cam + 0xC0), 0x10);
-        pos[0] += side[0];
-        pos[1] += side[1];
-        pos[2] += side[2];
+        pos[0] = pos[0] + side[0];
+        pos[1] = pos[1] + side[1];
+        pos[2] = pos[2] + side[2];
         y = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC));
-        pos[0] = pos[0] + lbl_80571230 + up[0];
-        pos[2] = pos[2] + lbl_80571230 + up[2];
-        pos[1] = pos[1] + y + up[1];
+        pos[0] = pos[0] + lbl_80571230;
+        pos[1] = pos[1] + y;
+        pos[2] = pos[2] + lbl_80571230;
+        pos[0] = pos[0] + up[0];
+        pos[1] = pos[1] + up[1];
+        pos[2] = pos[2] + up[2];
     } else {
         SetVec4_80046DF0(pos, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)),
                          SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC)),
@@ -22117,7 +22118,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
 #define RNDV(v) SetVec4_80046DF0(v, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, lbl_80571234)
 #define JM(i, o) (pos[i] - lbl_8057124C * SWF(o))
 #define JP(i, o) (pos[i] + lbl_8057124C * SWF(o))
-#define JR(i, o) (pos[i] - SWF(o) * lbl_8057124C + fn_8039E128(SWF(o)))
+#define JR(i, o) (pos[i] - lbl_8057124C * SWF(o) + fn_8039E128(SWF(o)))
 #define OUT(xx, yy, zz) SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x20), xx, yy, zz, lbl_80571234)
     switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x0))) {
     default:
@@ -42101,6 +42102,10 @@ M2C_FIELD(arg0, void **, 0x104) = obj;
 }
 return arg0;
 }
+
+extern "C" void fn_8006D4F8(void *arg0) {
+}
+
 #pragma cplusplus reset
 #pragma pop
 
