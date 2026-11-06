@@ -6517,7 +6517,7 @@ if(M2C_FIELD(state,s32*,12)!=0) return;
 src=(u8*)M2C_FIELD(state,u8**,20);dst=(u8*)(((u32)src+31)&~31);
 M2C_FIELD(state,u8**,4)=dst;
 for(i=0x800;i>=0;i--) dst[i]=src[i];
-for(i=0;i<512;i++) M2C_FIELD(state,f32**,4)[i]*=lbl_803CC6F0;
+for(i=0;i<512;i++) M2C_FIELD(state,f32**,4)[i]*=*(const f32*)&lbl_803CC6F0;
 src=(u8*)M2C_FIELD(state,u8**,16);dst=(u8*)(((u32)src+31)&~31);
 M2C_FIELD(state,u8**,0)=dst;
 for(i=0x2000;i>=0;i--) dst[i]=src[i];
@@ -10033,10 +10033,11 @@ fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
 return;
 }
-do {
-if(M2C_FIELD(arg2,s32*,4)<=0) break;
+if(M2C_FIELD(arg2,s32*,4)>0) {
 total=M2C_FIELD(arg2,s32*,0);
-if(total==0) break;
+if(0==total) {
+return;
+}
 if(arg1==0) {
 x=(M2C_FIELD(arg0,s32*,0x14)+count-M2C_FIELD(arg2,s32*,4))%count;
 y=(total-M2C_FIELD(arg0,s32*,0x1c))%count;
@@ -10065,7 +10066,7 @@ M2C_FIELD(arg2,s32*,0)=0;
 cb=M2C_FIELD(arg0,void (**)(s32,s32),0x38);
 if(cb) cb(M2C_FIELD(arg0,s32*,0x3c),-3);
 }
-} while(0);
+}
 }
 #pragma global_optimizer reset
 
@@ -13181,8 +13182,8 @@ void fn_8024CF28(void *arg0) {
  void fn_80253178(void *,s32);
  void fn_802532D8(void *,s32,s32);
  s32 fn_8027E6B4(s32,s32,s32 *);
- s32 index, type, a, valid, b, second, first, i;
- s32 handle;
+ s32 index, type, valid, a, handle, first, second, i;
+ s32 b;
  u8 *p;
  handle=fn_80253198(arg0);
  first=0; b=-1;
@@ -14659,6 +14660,7 @@ s32 config[8];
 u8 *g=lbl_8046E730;
 u8 *constants=lbl_803CFC88;
 void *obj;
+s32 *cfg;
 if(!arg0) {fn_8024E658((s32)lbl_803CFFB0);return;}
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+4);
@@ -14670,13 +14672,14 @@ config[4]=M2C_FIELD(arg0,s32 *,16);
 config[5]=M2C_FIELD(arg0,s32 *,20);
 config[6]=M2C_FIELD(arg0,s32 *,24);
 config[7]=M2C_FIELD(arg0,s32 *,28);
+cfg=config;
 M2C_FIELD(g,void **,0x3508)=constants;
 fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
 if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
-fn_80251C54(config);
+fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
 M2C_FIELD(g,s32 *,4)=1;
@@ -18784,6 +18787,31 @@ s32 fn_8026C428(void *arg0, u8 *arg1, s32 arg2, s32 *arg3, s32 *arg4) {
         break;
     }
     return result;
+}
+
+void fn_8026C508(void *arg0,u8 *arg1,s32 *arg2) {
+ u32 low, middle, high, rate, flag;
+ u32 next,word;
+ s32 bits;
+ u32 *p;
+ u32 address=(u32)(arg1+4);
+ p=(u32 *)(address&~3);
+ bits=(address-(u32)p)*8;
+ word=*p++; next=*p++; word<<=bits;
+if(bits>=30) { bits-=30; if(bits!=0) {word|=next>>(2-bits); flag=word>>30; word=next<<bits;} else {flag=word>>30;word=next;} next=*p++;} else {flag=word>>30;word<<=2;bits+=2;}
+bits+=2; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=2;
+if(bits>=29) { bits-=29; if(bits!=0) {word|=next>>(3-bits); high=word>>29; word=next<<bits;} else {high=word>>29;word=next;} next=*p++;} else {high=word>>29;word<<=3;bits+=3;}
+bits+=1; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=1;
+if(bits>=17) { bits-=17; if(bits!=0) {word|=next>>(15-bits); middle=word>>17; word=next<<bits;} else {middle=word>>17;word=next;} next=*p++;} else {middle=word>>17;word<<=15;bits+=15;}
+bits+=1; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=1;
+if(bits>=17) { bits-=17; if(bits!=0) {word|=next>>(15-bits); low=word>>17; word=next<<bits;} else {low=word>>17;word=next;} next=*p++;} else {low=word>>17;word<<=15;bits+=15;}
+bits+=1; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=1;
+bits+=1; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=1;
+if(bits>=10) { bits-=10; if(bits!=0) {word|=next>>(22-bits); rate=word>>10; word=next<<bits;} else {rate=word>>10;word=next;} next=*p++;} else {rate=word>>10;word<<=22;bits+=22;}
+M2C_FIELD(arg0,s32 *,0x20)=flag==0;
+ M2C_FIELD(arg0,u64 *,0x18)=((u64)high<<30)|((u64)middle<<15)|low;
+ M2C_FIELD(arg0,u32 *,0x24)=rate;
+ *arg2=12;
 }
 
 #pragma pop
