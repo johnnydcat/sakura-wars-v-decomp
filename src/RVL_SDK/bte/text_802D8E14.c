@@ -7061,7 +7061,7 @@ void fn_802FBE4C(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma scheduling on
 s32 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
   void *fn_802D5BC0(s32);
   void fn_802FBB48(void*,s32,void*);
@@ -7461,15 +7461,14 @@ void *fn_802FE504(u8 *arg0,void *input){
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
 u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
 extern u8 lbl_804DCBA0[];
-u16 i;
-u8 *end;
-u16 *arg1;
+register u16 i;
+register u8 *end;
+u16 *arg1=input;
 u8 *record;
 u8 *query,*uuid;
 u16 j;
 u8 *entry;
 end=lbl_804DCBA0+M2C_FIELD(lbl_804DCBA0,u16 *,0x1222)*0x298+0x1224;
-arg1=input;
 if(!arg0)record=lbl_804DCBA0+0x1224;
 else record=arg0+0x298;
 for(;record<end;record+=0x298){
