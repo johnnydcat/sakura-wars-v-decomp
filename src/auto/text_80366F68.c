@@ -7238,12 +7238,8 @@ extern "C" s32 fn_803744FC(void *arg0, void *arg1) {
     return 1;
 }
 
-#pragma cplusplus off
-#pragma push
-#pragma opt_propagation on
+#pragma global_optimizer off
 void *fn_803745D0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-#pragma push
-#pragma opt_propagation on
 M2C_UNK fn_8036A57C(s32,s32);
 void fn_803981D4(void*);void fn_80398268(void*);
 void fn_8037195C(void*);void fn_8037404C(void*);
@@ -7256,7 +7252,8 @@ extern s32 lbl_80570A20;
 void *p;
 s32 size;
 u32 a,b,magic,a2,b2;
-u64 id;
+u32 low,high;
+extern s32 lbl_80570A24;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,s32*,8)=0;
 M2C_FIELD(arg0,s32*,12)=0;
@@ -7301,19 +7298,18 @@ fn_8037EDD0(p,(void*)arg2,size);
 }
 M2C_FIELD(arg0,s32*,0xE4)=0;
 fn_803733D0((s32)arg0,M2C_FIELD(arg0,s32*,0x48));
-id=M2C_FIELD(&lbl_80570A20,u64*,0);
-M2C_FIELD(&lbl_80570A20,s64*,0)=id+1ULL;
-M2C_FIELD(arg0,s32*,0x54)=(s32)id;
-M2C_FIELD(arg0,s32*,0x50)=(s32)(id>>32);
+low=lbl_80570A24;high=lbl_80570A20;
+lbl_80570A24=low+1;
+lbl_80570A20=high+(low==0xFFFFFFFF);
+M2C_FIELD(arg0,u32*,0x54)=low;
+M2C_FIELD(arg0,u32*,0x50)=high;
 if(arg3)M2C_FIELD(arg0,u32*,4)|=0x2000;
 else M2C_FIELD(arg0,u32*,4)&=~0x2000;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x3C),s32*,0x38)++;
 M2C_FIELD(arg0,u32*,4)|=0x1000;
 return arg0;
-#pragma pop
 }
-
-#pragma cplusplus on
+#pragma global_optimizer reset
 extern "C" void *fn_80374CF4(void *arg0, s32 arg1) {
     void fn_80398398(void *);
     void fn_803983A0(void *);
@@ -8028,7 +8024,7 @@ void *fn_80376110(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     extern void *lbl_80570A60;
     void *fn_8037CF7C(s32, s32);
     s32 fn_8037BF84(void);
-    s32 fn_8037CBC0(s32, s32, s32, s32);
+    s32 fn_8037CBC0();
     M2C_UNK fn_80379EB8(void *, ...);
     s32 strlen(s32);
     M2C_UNK strcpy(void *, s32);
@@ -11608,12 +11604,13 @@ extern const f32 lbl_805757FC,lbl_80575800;
 u8 *config,*base,*axis,*entry;
 s16 neutral;
 const u8 *table;
-s32 enabled,active,i;
+s32 enabled,active,i,index;
 u64 mask,trigger;
 f32 oldRepeat;
 if(M2C_FIELD(arg0,u32*,4)&0x40000000) return 0;
 enabled=0;
-entry=M2C_FIELD(arg0,u8**,0x14)+M2C_FIELD(arg0,s32*,0x20)*0x118;
+index=M2C_FIELD(arg0,s32*,0x20);
+entry=M2C_FIELD(arg0,u8**,0x14)+index*0x118;
 config=entry+0x18;
 if(M2C_FIELD(arg0,s32*,0x1B4)<=M2C_FIELD(entry,s32*,0x60) && M2C_FIELD(arg0,s32*,0x40)) enabled=1;
 active=enabled|M2C_FIELD(arg0,s32*,0x44);
