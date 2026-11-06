@@ -389,6 +389,7 @@ static inline void CameraAccumulatePositionAB478(void *dst, struct Quat step) {
 struct V4 {
     f32 x, y, z, w;
 };
+typedef struct SphereC92AC { struct V4 center; f32 radius; } SphereC92AC;
 struct V4 fn_803A11D0(const struct V4 *, s32);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
