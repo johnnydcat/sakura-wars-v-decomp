@@ -10145,7 +10145,7 @@ static inline u16 GetGbsModeInline(void) {
 }
 static inline void SetGbsModeInline(u16 mode) {
     u8 *sram;
-    if ((mode & 0x7C00) == 0x5000 || (mode & 0xC0) == 0xC0) {
+    if ((u32)(mode & 0x7C00) == 0x5000 || (u32)(mode & 0xC0) == 0xC0) {
         mode = 0;
     }
     sram = LockSramEx();
