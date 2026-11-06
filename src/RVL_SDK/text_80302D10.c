@@ -7087,7 +7087,7 @@ s32 ISFS_OpenAsync(const char *fname, s32 mode, s32 cb, s32 ctx)
     M2C_FIELD(buf, s32 *, 0x104) = ctx;
     M2C_FIELD(buf, s32 *, 0x108) = 0;
     memcpy(buf, fname, len + 1);
-    return IOS_OpenAsync(buf, mode, _isfsFuncCb, buf);
+    return IOS_OpenAsync(buf, mode, (M2C_UNK *)_isfsFuncCb, buf);
 }
 
 s32 fn_80310300(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
