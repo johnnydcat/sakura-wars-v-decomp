@@ -2713,21 +2713,21 @@ void fn_802DE098(void) {
     }
 }
 
-#pragma global_optimizer off
+#pragma push
+#pragma scheduling 750
 void fn_802DE0D0(s16 arg0) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
     M2C_UNK memset(void *, s32, s32);
-    struct { u16 event; u16 len; u16 offset; s16 val; } *p;
-    p = (void *)fn_802D5A20(8);
+    s16 *p = fn_802D5A20(8);
     if (p) {
         memset(p, 0, 8);
-        p->event = 0x1701;
-        p->val = arg0;
+        M2C_FIELD(p, s16 *, 0) = 0x1701;
+        M2C_FIELD(p, s16 *, 6) = arg0;
         fn_802D92C0((s32) p);
     }
 }
-
+#pragma pop
 void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
     void fn_802D8780(void *, const void *);
     void fn_802D8E14(void *, void *);
@@ -5888,6 +5888,8 @@ s32 fn_802E6014(u32 arg0) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline off
 static inline s32 count_active_802E6084(s32 n, s32 v) {
 if(v >= 7) return n;
 if(2 <= v) return n+1;
@@ -5908,6 +5910,7 @@ if(v<7) { if(2<=v) n++; }
 return n;
 }
 #pragma opt_strength_reduction reset
+#pragma pop
 
 s32 fn_802E60E4(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
