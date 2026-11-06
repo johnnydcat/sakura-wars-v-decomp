@@ -3,6 +3,7 @@
 extern u8 lbl_8056CF70[1536];
 extern const f32 lbl_80575870;
 void fn_8038B6A8(void *, void *, void *);
+void *fn_80388CAC(s32);
 static inline void ClearTextureSlots(void **p, s32 n) { while(n>0){ *p++=0; --n; } }
 extern s32 lbl_803DA1E8[];
 typedef struct MountNode8037 { char *name; s32 type, mode; char *path; struct MountNode8037 *next; } MountNode8037;
