@@ -1523,6 +1523,7 @@ void fn_802AD820(s32, f32);                            /* extern */
 void fn_802AD860(s32, s32, f32);                       /* extern */
 void fn_802AD8A0(s32, s32, f32);                       /* extern */
 void fn_802AD8E0(s32, s32, void *);                    /* extern */
+#pragma global_optimizer off
 void fn_802AA3E0(void *arg0, void *arg1) {
     extern const f32 lbl_80575148, lbl_80575160, lbl_80575164, lbl_80575168;
     f32 sp18[3];
@@ -1635,6 +1636,7 @@ loop_15:
         OSRestoreInterrupts(temp_r30);
     }
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" void fn_802AAA00(void*);
