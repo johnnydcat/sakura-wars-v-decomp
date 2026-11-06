@@ -10493,7 +10493,7 @@ void fn_802F9548(void *arg0, u16 arg1) {
 #pragma optimization_level 4
 #pragma switch_tables on
 M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
-    void fn_802F95A8(s32, s32, s16 *);
+    void fn_802F95A8(void *, s32, s16 *);
     void fn_802F97BC(s32, s32, s16 *);
     M2C_UNK fn_802F9978(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9AA0(M2C_UNK, M2C_UNK, s16 *);
@@ -10501,7 +10501,7 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     void fn_802F9D34(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9E4C(M2C_UNK, M2C_UNK, s16 *);
     switch (M2C_FIELD(arg0, u8 *, 0x6C)) {
-    case 0: fn_802F95A8(arg0, arg1, arg2); break;
+    case 0: fn_802F95A8((void *)arg0, arg1, arg2); break;
     case 1: fn_802F97BC(arg0, arg1, arg2); break;
     case 2: fn_802F9978(arg0, arg1, arg2); break;
     case 3: fn_802F9AA0(arg0, arg1, arg2); break;
@@ -10513,7 +10513,7 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 
 #pragma push
 #pragma switch_tables on
-void fn_802F95A8(s32 arg0, s32 arg1, s16 *arg2) {
+void fn_802F95A8(void *arg0, s32 arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     M2C_UNK memset(void*,s32,s32);
     void fn_802D87A0(void *, const void *, u32);
