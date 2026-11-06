@@ -5,6 +5,7 @@ static inline s32 RingCopyCount(s32 count, s32 available) {
     return count;
 }
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
+static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
 void __OSContextInit(void);
 void OSSwitchFPUContext(s32 exception, void *context);
 extern char lbl_804282C8[];
@@ -9157,7 +9158,7 @@ void __OSInterruptInit(void) {
     mask = global & ~(prev | current);
     global |= prev;
     *(u32 *) 0x800000C4 = global;
-    current |= global;
+    current = global | current;
     while (mask != 0) {
         mask = SetInterruptMask(mask, current);
     }
