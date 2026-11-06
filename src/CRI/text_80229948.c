@@ -20061,8 +20061,8 @@ void fn_8025B0C0(s32 arg0) {
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
 void fn_8025B6D8(void) {
-extern u16 lbl_80472D40[128],lbl_80472E40[32];
-u16 *p=lbl_80472D40;
+extern s16 lbl_80472D40[128],lbl_80472E40[32];
+s16 *p=lbl_80472D40;
 s32 i,v;
 p[0]=0x240;
 p[8]=0x23B;
@@ -20108,16 +20108,16 @@ v=0x160; *p++=v|11;
 *p++=0x11a; *p++=-22245;
 *p++=0x10a; *p++=-22261;
 for(v=0xF0;v>=0xA0;v-=16) {
-p[0]=v|8; p[1]=v|-24565;
+p[0]=v|8; p[1]=v|0xA00B;
 p[2]=v|0x880A; p[3]=v|0x880A;
-p[4]=v|-22519; p[5]=v|-22519; p[6]=v|-22519; p[7]=v|-22519;
+p[4]=v|0xA809; p[5]=v|0xA809; p[6]=v|0xA809; p[7]=v|0xA809;
 p+=8;
 }
 for(v=0x90;v>=0x80;v-=16) {
 p[0]=v|7; p[1]=v|7;
-p[2]=v|-24566; p[3]=v|-24566;
+p[2]=v|0xA00A; p[3]=v|0xA00A;
 p[4]=v|0x8809; p[5]=v|0x8809; p[6]=v|0x8809; p[7]=v|0x8809;
-p[8]=v|-22520; p[9]=v|-22520; p[10]=v|-22520; p[11]=v|-22520; p[12]=v|-22520; p[13]=v|-22520; p[14]=v|-22520; p[15]=v|-22520;
+p[8]=v|0xA808; p[9]=v|0xA808; p[10]=v|0xA808; p[11]=v|0xA808; p[12]=v|0xA808; p[13]=v|0xA808; p[14]=v|0xA808; p[15]=v|0xA808;
 p+=16;
 }
 p=lbl_80472E40;
@@ -20129,10 +20129,42 @@ p[8]=0x33;p[9]=0x8835;p[10]=-22476; p[11]=-22476;
 p[12]=0x23;p[13]=0x8825;p[14]=-22492; p[15]=-22492;
 v=0x10;
 p[16]=v|1; p[17]=v|1;
-p[18]=v|-24572; p[19]=v|-24572;
+p[18]=v|0xA004; p[19]=v|0xA004;
 p[20]=v|0x8803; p[21]=v|0x8803; p[22]=v|0x8803; p[23]=v|0x8803;
-p[24]=v|-22526; p[25]=v|-22526; p[26]=v|-22526; p[27]=v|-22526; p[28]=v|-22526; p[29]=v|-22526; p[30]=v|-22526; p[31]=v|-22526;
+p[24]=v|0xA802; p[25]=v|0xA802; p[26]=v|0xA802; p[27]=v|0xA802; p[28]=v|0xA802; p[29]=v|0xA802; p[30]=v|0xA802; p[31]=v|0xA802;
 }
+
+#pragma use_lmw_stmw on
+void fn_8025BA74(void) {
+s32 i, value; u16 *p;
+p=lbl_80472E80;
+for(i=0;i<24;i++) *p++=0x240;
+lbl_80472E80[8]=0x23B; lbl_80472E80[15]=0x22B;
+for(value=0x210;value>=0x160;value-=16) *p++=value|11;
+for(value=0x150;value>=0x100;value-=16) {p[0]=p[1]=value|10;p+=2;}
+for(value=0xF0;value>=0xA0;value-=16) {
+p[0]=p[1]=value|8;p[2]=value|0x900B;p[3]=value|0x980B;
+p[4]=p[5]=value|0xB00A;p[6]=p[7]=value|0xB80A;p+=8;
+}
+for(value=0x90;value>=0x80;value-=16) {
+p[0]=p[1]=value|7;p[2]=value|0xA00B;p[3]=value|0xA80B;
+p[4]=p[5]=value|0x900A;p[6]=p[7]=value|0x980A;
+p[8]=p[9]=p[10]=p[11]=value|0xB009;p[12]=p[13]=p[14]=p[15]=value|0xB809;p+=16;
+}
+p=lbl_80472F80;
+p[0]=p[1]=0x240;p[2]=0x75;p[3]=0x65;
+p[4]=p[5]=0x54;p[6]=p[7]=0x44;
+p[8]=p[9]=0x33;p[10]=0xB035;p[11]=0xB835;
+p[12]=p[13]=0x23;p[14]=0xB025;p[15]=0xB825;
+p+=16;
+for(value=0x10;value>=0x10;value-=16) {
+p[0]=p[1]=value|1;p[2]=value|0xA005;p[3]=value|0xA805;
+p[4]=p[5]=value|0x9004;p[6]=p[7]=value|0x9804;
+p[8]=p[9]=p[10]=p[11]=value|0xB003;p[12]=p[13]=p[14]=p[15]=value|0xB803;p+=16;
+}
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
 
@@ -25288,7 +25320,7 @@ ret0:
 
 #pragma use_lmw_stmw on
 s32 fn_802755C0(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
-#pragma dont_inline on
+#pragma dont_inline off
 s32 fn_80270350(s32,s32,s32);
 void fn_80270728(void*,s32,s32*,s32*);
 void fn_8027078C(void*,s32,s32,s32);
@@ -25328,10 +25360,7 @@ end=limit;next=(s32)fn_80275C88(info,0xCC,&kind);
 fn_8027078C(arg0,stream,next,end);
 }}
 if(next==0){
-current=M2C_FIELD(arg0,s32*,0x2070);
-available=fn_802707E8((s32)arg0,current);
-if(available-fn_802709F8((s32)arg0,current)<M2C_FIELD(arg0,s32*,0x2C))return fn_80272BE8((s32)arg0,0xFF000F1C);
-return 0;
+return CriCheckPending755C0(arg0);
 }
 kind=fn_802573D0((u8*)next);
 switch(kind){
@@ -25339,17 +25368,13 @@ case 8:
 if(flags&0x40){
 found=fn_80275B40(info,8,&flags);
 if(!found || found==(u32)next){
-current=M2C_FIELD(arg0,s32*,0x2070);available=fn_802707E8((s32)arg0,current);
-if(available-fn_802709F8((s32)arg0,current)<M2C_FIELD(arg0,s32*,0x2C))return fn_80272BE8((s32)arg0,0xFF000F1C);
-return 0;
+return CriCheckPending755C0(arg0);
 }}break;
 case 4:
 if(flags&0x48){
 found=fn_80275B40(info,4,&flags);
 if(!found || found==(u32)next){
-current=M2C_FIELD(arg0,s32*,0x2070);available=fn_802707E8((s32)arg0,current);
-if(available-fn_802709F8((s32)arg0,current)<M2C_FIELD(arg0,s32*,0x2C))return fn_80272BE8((s32)arg0,0xFF000F1C);
-return 0;
+return CriCheckPending755C0(arg0);
 }}break;
 }
 found=next;
