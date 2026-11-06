@@ -975,9 +975,9 @@ s32 fn_802A26A0(void *arg0, s32 arg1, void *arg2) {
     return fn_802A31E0(M2C_FIELD(arg0, s32 *, 4), arg1, arg2);
 }
 
-void fn_802A26B0(void *arg0) {
+s32 fn_802A26B0(void *arg0, s32 arg1, s32 *arg2) {
     M2C_UNK fn_802A3350();
-    fn_802A3350(M2C_FIELD(arg0, s32 *, 4));
+    return fn_802A3350(M2C_FIELD(arg0, s32 *, 4), arg1, arg2);
 }
 
 s32 fn_802A26C0(void *arg0, u32 arg1, u32 arg2, void *out) {
