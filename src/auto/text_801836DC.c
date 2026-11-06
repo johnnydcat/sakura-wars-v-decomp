@@ -794,7 +794,7 @@ static inline s32 IsAtIndex(void *arg0, s32 arg1) {
         return 0;
     }
     state = M2C_FIELD(arg0, s32 *, 0x4C);
-    if (!InRange(state, 0, 2)) {
+    if (!(0 <= state && state <= 2)) {
         return 0;
     }
     return M2C_FIELD(arg0, s32 *, 0x48) == fn_80161720(arg0, arg1);
