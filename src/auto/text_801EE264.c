@@ -1056,6 +1056,75 @@ s32 fn_801F083C(s32 arg0) {
     }
 }
 
+s32 fn_801F0B34(s32 arg0,s32 arg1) {
+ s32 value;
+ switch(arg0) {
+ case 100: return -1;
+case 101: value=0;break;
+case 102: value=1;break;
+case 103: value=2;break;
+case 104: value=3;break;
+case 105: value=4;break;
+case 106: return -1;
+case 200: return -1;
+case 201: value=5;break;
+case 202: value=6;break;
+case 203: value=7;break;
+case 204: value=8;break;
+case 205: value=9;break;
+case 300: return -1;
+case 301: value=10;break;
+case 302: value=11;break;
+case 303: value=12;break;
+case 304: value=13;break;
+case 400: return -1;
+case 401: value=14;break;
+case 402: value=15;break;
+case 403: value=16;break;
+case 404: value=17;break;
+case 405: value=18;break;
+case 500: return -1;
+case 501: value=19;break;
+case 502: value=20;break;
+case 503: value=21;break;
+case 504: value=22;break;
+case 505: value=23;break;
+case 506: value=24;break;
+case 600: return -1;
+case 601: value=25;break;
+case 602: value=26;break;
+case 603: value=27;break;
+case 604: value=28;break;
+case 605: value=29;break;
+ default:return -1;
+ }
+ switch(arg1) {
+ case 0:case 1:case 99:
+ if(value==7)return 30;
+ if(value==9)return 31;
+ if(value==13)return 32;
+ break;
+ case 2:case 3:
+ if(value==9)return 31;
+ if(value==13)return 32;
+ break;
+ case 4:
+ if(value==9)return 31;
+ if(value==18)return 33;
+ break;
+ case 5:case 6:case 7:
+ if(value==9)return 31;
+ break;
+ case 20:
+ switch(value) {
+ case 19:return 34;case 20:return 35;case 21:return 36;case 22:return 37;
+ case 24:return 38;case 25:return 39;case 26:return 40;case 27:return 41;case 28:return 42;
+ }
+ break;
+ }
+ return value;
+}
+
 void *fn_801F0ED0(s32 arg0, s32 arg1) {
     s32 fn_801F083C();
     extern u8 lbl_80408AF0[][0x30];
