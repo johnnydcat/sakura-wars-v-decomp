@@ -9261,11 +9261,11 @@ one:
 
 #pragma push
 #pragma global_optimizer off
-s32 fn_8037ABB4(void *arg0) {
+#pragma cplusplus on
+extern "C" s32 fn_8037ABB4(void *arg0) {
 extern Cmd12 lbl_80439428;
 extern u8 lbl_803DA160[];
-Cmd12 cmd1,cmd2,cmd3,cmd4;
-Cmd12 *command;
+StreamMethod cmd1,cmd2,cmd3,cmd4;
 u8 *base=(u8*)&lbl_80439428;
 s32 state=M2C_FIELD(arg0,s32 *,0x38);
 if(state==0)goto zero;
@@ -9277,8 +9277,7 @@ return fn_8037AA3C(arg0,1);
 zero:
 if(M2C_FIELD(arg0,s16 *,0x16)==0){
 M2C_FIELD(arg0,s32 *,0x38)=state+1;
-command=(Cmd12*)(base+24);
-cmd1=*command;
+cmd1=*(StreamMethod*)(base+24);
 if(!fn_8037A984(arg0,&cmd1,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54)))return fn_8037AA3C(arg0,3);
 return 0;
 }
@@ -9286,14 +9285,13 @@ one:
 M2C_FIELD(arg0,s32 *,0x38)=1;
 if(M2C_FIELD(arg0,s32 *,0x28)<0){
 M2C_FIELD(arg0,s32 *,0x38)=2;
-command=(Cmd12*)(base+36);
-cmd2=*command;
+cmd2=*(StreamMethod*)(base+36);
 if(!fn_8037A984(arg0,&cmd2,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54)))return fn_8037AA3C(arg0,3);
 return 0;
 }
 two:
 M2C_FIELD(arg0,s32 *,0x38)=2;
-if(M2C_FIELD(arg0,u32 *,0x28)<=M2C_FIELD(arg0,u32 *,0x50)){
+if(M2C_FIELD(arg0,u32 *,0x50)>=M2C_FIELD(arg0,u32 *,0x28)){
 fn_80379EB8(lbl_803DA160+0x28);
 return fn_8037AA3C(arg0,13);
 }
@@ -9304,17 +9302,16 @@ M2C_FIELD(arg0,u32 *,0x54)=M2C_FIELD(arg0,u32 *,0x28)-M2C_FIELD(arg0,u32 *,0x50)
 }
 }else M2C_FIELD(arg0,u32 *,0x54)=M2C_FIELD(arg0,u32 *,0x28)-M2C_FIELD(arg0,u32 *,0x50);
 M2C_FIELD(arg0,s32 *,0x38)++;
-command=(Cmd12*)(base+48);
-cmd3=*command;
+cmd3=*(StreamMethod*)(base+48);
 if(!fn_8037A984(arg0,&cmd3,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54)))return fn_8037AA3C(arg0,3);
 return 0;
 three:
 M2C_FIELD(arg0,s32 *,0x38)=state+1;
-command=(Cmd12*)(base+60);
-cmd4=*command;
+cmd4=*(StreamMethod*)(base+60);
 if(!fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54)))return fn_8037AA3C(arg0,3);
 return 0;
 }
+#pragma cplusplus reset
 #pragma pop
 
 #pragma global_optimizer off
