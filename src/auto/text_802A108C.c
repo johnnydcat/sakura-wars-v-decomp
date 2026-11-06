@@ -1057,31 +1057,29 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 c;
     char *path;
     s32 len2;
-
-    if (fn_802A3350(arg0->unk4, arg1, &info) == 0) {
-        return 0;
+    if (fn_802A3350(arg0->unk4, arg1, &info) == 0) return 0;
+    path=info.path;
+    if(path!=NULL) {
+      c=info.c; b=info.b;
+      switch(*path == '/') {
+      default: break;
+      case 0:
+        len1=strlen(path); len2=strlen(arg0->root);
+        if((u32)(len1+len2)>=0x100) return 0;
+        fn_8021C474(buf,arg0->root,len2+1);
+        fn_8021C4E4(buf,path,len1+1);
+        path=buf;
+        break;
+      
+      }
+      return arg0->openPath(arg2,arg3,path,b,c);
     }
-    path = info.path;
-    if (path != NULL) {
-        c = info.c;
-        b = info.b;
-        if (*path == '/') {
-        } else {
-            len1 = strlen(path);
-            len2 = strlen(arg0->root);
-            if ((u32) (len1 + len2) >= 0x100) {
-                return 0;
-            }
-            fn_8021C474(buf, arg0->root, len2 + 1);
-            fn_8021C4E4(buf, path, len1 + 1);
-            path = buf;
-        }
-        return arg0->openPath(arg2, arg3, path, b, c);
-    }
-    return arg0->openId(arg2, arg3, info.b, info.c);
+    return arg0->openId(arg2,arg3,info.b,info.c);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
+#pragma push
+#pragma opt_strength_reduction off
 extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];
@@ -1113,6 +1111,7 @@ extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return arg0->openId(arg2, arg3, info.d, info.e);
 }
+#pragma pop
 #pragma cplusplus reset
 
 void fn_802A2B70(s32 arg0, s32 arg1) {
