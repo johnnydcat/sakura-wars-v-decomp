@@ -7720,7 +7720,7 @@ void fn_80312380(u32 arg0, u32 arg1) {
             M2C_FIELD(gx, u8 *, 0x524) = 0;
         }
         break;
-    case 11:
+    case 25:
         if (arg1 != 0) {
             void *gx = __GXData;
             M2C_FIELD(gx, u8 *, 0x525) = 1;
@@ -7731,52 +7731,52 @@ void fn_80312380(u32 arg0, u32 arg1) {
             M2C_FIELD(gx, u8 *, 0x525) = 0;
         }
         break;
-    case 12: {
+    case 11: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x14) = __rlwimi(M2C_FIELD(gx, u32 *, 0x14), arg1, 13, 17, 18);
         break;
     }
-    case 13: {
+    case 12: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x14) = __rlwimi(M2C_FIELD(gx, u32 *, 0x14), arg1, 15, 15, 16);
         break;
     }
-    case 14: {
+    case 13: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x18) = __rlwimi(M2C_FIELD(gx, u32 *, 0x18), arg1, 0, 30, 31);
         break;
     }
-    case 15: {
+    case 14: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x18) = __rlwimi(M2C_FIELD(gx, u32 *, 0x18), arg1, 2, 28, 29);
         break;
     }
-    case 16: {
+    case 15: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x18) = __rlwimi(M2C_FIELD(gx, u32 *, 0x18), arg1, 4, 26, 27);
         break;
     }
-    case 17: {
+    case 16: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x18) = __rlwimi(M2C_FIELD(gx, u32 *, 0x18), arg1, 6, 24, 25);
         break;
     }
-    case 18: {
+    case 17: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x18) = __rlwimi(M2C_FIELD(gx, u32 *, 0x18), arg1, 8, 22, 23);
         break;
     }
-    case 19: {
+    case 18: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x18) = __rlwimi(M2C_FIELD(gx, u32 *, 0x18), arg1, 10, 20, 21);
         break;
     }
-    case 20: {
+    case 19: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x18) = __rlwimi(M2C_FIELD(gx, u32 *, 0x18), arg1, 12, 18, 19);
         break;
     }
-    case 21: {
+    case 20: {
         void *gx = __GXData;
         M2C_FIELD(gx, u32 *, 0x18) = __rlwimi(M2C_FIELD(gx, u32 *, 0x18), arg1, 14, 16, 17);
         break;
@@ -7786,8 +7786,6 @@ void fn_80312380(u32 arg0, u32 arg1) {
     case 23:
         break;
     case 24:
-        break;
-    case 25:
         break;
     }
     {
