@@ -2887,6 +2887,14 @@ void fn_802D5A00(void *arg0) {
     M2C_FIELD(arg0, s16 *, 8) = 0;
 }
 
+u16 fn_802D5E20(s32 arg0) {
+s32 p=arg0-8; u8 index;
+if(p&1) return 0;
+index=M2C_FIELD(p,u8*,4);
+if(index<9U) return M2C_FIELD(lbl_804AC628+0x30000+((index*16)&0xff0),u16*,-0x7618);
+return 0;
+}
+
 s32 fn_802D64D0(s32 *arg0) {
     return *arg0;
 }
