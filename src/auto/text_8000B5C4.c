@@ -9721,7 +9721,7 @@ void fn_8001C848(void *arg0,s32 arg1,s32 arg2,s32 arg3){
 u32 fn_8001C524(void*,void*);s32 fn_80020070(void*,void*);
 void *fn_80020754(void*,void*,void*,void*);M2C_UNK fn_80021CB0(void*,s32);
 void fn_8036C174(void*,void*);
-u32 count; void *desc,*node;u32 offset,i;void *tail,*parent,*entry,*next;u32 id;
+u32 count; void *desc,*node;u32 offset,i;void *tail,*parent,*entry,*first,*next;u32 id;
 void (*callback)(f32,s32,s32,s32);
 if((u32)arg2>M2C_FIELD(arg0,u32*,0xAC)-1)return;
 fn_8001F110(M2C_FIELD(arg0,void**,0x8C),arg2);
@@ -9738,12 +9738,12 @@ offset=arg2*12;
 for(i=0;i<count;i++){
 if(!fn_80020070(M2C_FIELD(arg0,void**,0x8C),M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),void**,0x14)))continue;
 M2C_FIELD(lbl_8043BA18,u32*,0)=count;M2C_FIELD(lbl_8043BA18,u32*,4)=i;M2C_FIELD(lbl_8043BA18,u32*,8)=arg2;
-entry=(u8*)M2C_FIELD(arg0,void**,0xB0)+offset;
-M2C_FIELD(lbl_8043BA18,u8*,12)=M2C_FIELD(entry,u8*,8);M2C_FIELD(lbl_8043BA18,u8*,13)=M2C_FIELD(entry,u8*,9);
+first=(void*)(offset+M2C_FIELD(arg0,u32*,0xB0));
+M2C_FIELD(lbl_8043BA18,u8*,12)=M2C_FIELD(first,u8*,8);M2C_FIELD(lbl_8043BA18,u8*,13)=M2C_FIELD(first,u8*,9);
 node=(void*)fn_8001BB14(0xDC);
 if(node)node=fn_80020754(node,M2C_FIELD(arg0,void**,0x88),(u8*)arg0+0x38,lbl_8043BA18);
 if(!node)continue;
-entry=(u8*)M2C_FIELD(arg0,void**,0xB0)+offset;
+entry=(void*)(offset+M2C_FIELD(arg0,u32*,0xB0));
 if(M2C_FIELD(entry,u32*,0)==M2C_FIELD(M2C_FIELD(node,void**,0x94),u32*,4))fn_80021CB0(node,M2C_FIELD(entry,s32*,4));
 if(!*(void**)arg1){
 *(void**)arg1=node;M2C_FIELD(node,void**,0x98)=0;M2C_FIELD(*(void**)arg1,void**,0x9C)=0;M2C_FIELD(*(void**)arg1,void**,0xA0)=(void*)arg3;tail=*(void**)arg1;
@@ -9771,8 +9771,8 @@ if(M2C_FIELD(parent,void**,0x58))fn_8036C174(M2C_FIELD(parent,void**,0x58),M2C_F
 }
 }
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x90),u32*,0)&0x100){
-node=*(void**)arg1;while(node){fn_8001C848(arg0,(s32)node+0xA4,arg2+1,(s32)node);node=M2C_FIELD(node,void**,0x9C);}
-}else if(arg2+1<=M2C_FIELD(arg0,u32*,0xAC)-1)fn_8001C848(arg0,(s32)((void**)M2C_FIELD(arg0,void**,0x98)+arg2+1),arg2+1,0);
+arg1=*(s32*)arg1;while(arg1){fn_8001C848(arg0,arg1+0xA4,arg2+1,arg1);arg1=M2C_FIELD(arg1,s32*,0x9C);}
+}else if(arg2+1<=M2C_FIELD(arg0,u32*,0xAC)-1)fn_8001C848(arg0,(s32)((void**)M2C_FIELD(arg0,void**,0x98)+(arg2+1)),arg2+1,0);
 }
 #pragma dont_inline reset
 #pragma global_optimizer reset
