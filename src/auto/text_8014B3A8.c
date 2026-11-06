@@ -2300,35 +2300,16 @@ p=M2C_FIELD(arg0,ChildA**,864);if(p){p->destroy();M2C_FIELD(arg0,void**,864)=0;}
 }
 #pragma cplusplus reset
 
+#pragma opt_common_subs off
 void fn_8014F55C(Obj50E50 *arg0) {
-    s32 fn_8014F5EC();
-    s32 fn_8014FE34(void *);
-    M2C_UNK fn_80150158(void *);
-    s32 fn_80150234(void *);
-    s32 v;
-
-    if (arg0->unk04 & 0x40000000) {
-        return;
-    }
-    v = arg0->unk4C;
-    if (v == 3) {
-        return;
-    }
-    if (arg0->unk4C == 1) {
-        return;
-    }
-    switch (v) {
-    case 9:
-        if (fn_8014F5EC() == 0 && fn_8014FE34(arg0) == 0) {
-            fn_80150158(arg0);
-        }
-        break;
-    case 5:
-        fn_80150234(arg0);
-        break;
-    }
+s32 fn_8014F5EC(); s32 fn_8014FE34(void *); M2C_UNK fn_80150158(void *); s32 fn_80150234(void *);
+if ((arg0->unk04 & 0x40000000) || arg0->unk4C == 3 || arg0->unk4C == 1) return;
+switch (arg0->unk4C) {
+case 9: if (fn_8014F5EC() == 0 && fn_8014FE34(arg0) == 0) fn_80150158(arg0); break;
+case 5: fn_80150234(arg0); break;
 }
-
+}
+#pragma opt_common_subs reset
 s32 fn_8014F5EC(void *arg0) {
     s32 fn_80188764(void);
     void fn_80151718(void *);
@@ -3763,6 +3744,8 @@ fn_80151CFC(arg0,11,fn_801523E0(arg0,(s32)arg1,3));
 }
 #pragma use_lmw_stmw reset
 
+#pragma push
+#pragma opt_strength_reduction off
 void fn_80152358(void *arg0, s32 arg1) {
     M2C_UNK fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
@@ -3775,6 +3758,7 @@ void fn_80152358(void *arg0, s32 arg1) {
         fn_80151CFC(arg0, 0xC, 9);
     }
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 s32 fn_801523E0(void *arg0,s32 arg1,s32 arg2) {
