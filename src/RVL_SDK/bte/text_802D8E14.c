@@ -488,8 +488,23 @@ void fn_802F6AA0(void *arg0) {
     M2C_FIELD(arg0, s16 *, 2) = 0;
 }
 
+void *fn_802F8904(u32 arg0) {
+extern u8 lbl_804DC788[];
+u16 i=0; s32 n;
+for(n=0;n<5;n++,i++) {
+u8 *base=lbl_804DC788+i*0xA4;
+u8 *p=base+0x68;
+if(base[0x69] && M2C_FIELD(p,s32*,0x6C)==0) {
+u8 value=p[0xD];
+if(value==arg0) return p;
+if((arg0&1) && (s32)value==(s32)(arg0-1)) { p[0xD]=value+1; return p; }
+}
+}
+return 0;
+}
+
 s32 fn_802F898C(void *arg0) {
-u32 flag=0; void *p;
+void *p; u32 flag=0;
 if(M2C_FIELD(arg0,u8*,0x24)!=0 || !(p=M2C_FIELD(arg0,void**,0x6C)) || M2C_FIELD(p,u8*,0x71)==0 || M2C_FIELD(arg0,u32*,0x28)>8000 || M2C_FIELD(arg0,u16*,0x20)>16) flag=1;
 if(M2C_FIELD(arg0,u8*,0x25)==flag) return 0;
 M2C_FIELD(arg0,u8*,0x25)=flag;
