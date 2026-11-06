@@ -16620,7 +16620,6 @@ return (s32)lbl_8056FFE0;
 
 #pragma cplusplus reset
 
-#pragma opt_propagation off
 s32 fn_801A672C(void *arg0) {
     s32 fn_800116AC();
     void *fn_8001787C(s32);
@@ -16630,7 +16629,7 @@ s32 fn_801A672C(void *arg0) {
     extern const char lbl_803C2EF8[];
     s32 temp_r31;
     void *var_r3;
-    if (M2C_FIELD(arg0, s32 *, 0xB4) & 8) return 1;
+    if (M2C_FIELD(arg0, u32 *, 0xB4) & 8) return 1;
     M2C_FIELD(arg0, s32 *, 0xB4) |= 8;
     temp_r31 = fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 8);
     var_r3 = fn_8001787C(0x58);
@@ -16640,7 +16639,6 @@ s32 fn_801A672C(void *arg0) {
     fn_801CCE20(M2C_FIELD(arg0, void **, 0x4BC), fn_800116AC(), 0);
     return 1;
 }
-#pragma opt_propagation reset
 #pragma cplusplus on
 extern "C" void fn_801A67E0(void *arg0) {
     ActorVt *obj;
@@ -26273,7 +26271,7 @@ extern "C" M2C_UNK fn_801BAA1C(void *arg0) {
     extern const f32 lbl_80573760;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x08000000)) {
-        if (fn_801B4334(M2C_FIELD(arg0, void **, 0x48), 0x2904) != NULL) {
+        if (fn_801B4334(M2C_FIELD(arg0, void **, 0x48), 0x2904)) {
             ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x5E);
             ((StateObj *) ((u8 *) arg0 + 0x34))->SetState(0x5F);
         }
