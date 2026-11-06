@@ -2,6 +2,9 @@
 #include "common.h"
 
 extern u8 lbl_803E8C10[];
+static inline u32 ChunkSwap32(u32 value) { return ((value>>8)&0xFF00 | value>>24) | ((value<<8)&0xFF0000 | value<<24); }
+static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);return ChunkSwap32(size)+(ChunkSwap32(offset)+p); }
+static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
 #pragma cplusplus on
 struct Base8007E { u8 pad[0x10]; };
@@ -307,9 +310,8 @@ void fn_8007DF10(void *arg0) {
         M2C_FIELD(arg0, void **, 0x538) = p;
         M2C_FIELD(arg0, s32 *, 0x58) += 1;
     case 3:
-        p = M2C_FIELD(arg0, void **, 0x538);
-        if (M2C_FIELD(p, u32 *, 4) & 0x80000000) return;
-        if (M2C_FIELD(p, u32 *, 4) & 0x40000000) {
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4) & 0x80000000) return;
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4) & 0x40000000) {
             fn_800179FC(arg0, lbl_803E8B5C);
             p = M2C_FIELD(arg0, void **, 0x538);
             if (p != NULL) {
@@ -342,8 +344,9 @@ void fn_8007DF10(void *arg0) {
             f5 = M2C_FIELD(q, f32 *, 0x24); M2C_FIELD(q, u32 *, 0x24) = __lwbrx(&f5, 0);
             v2 = M2C_FIELD(q, u32 *, 0x28); M2C_FIELD(q, u32 *, 0x28) = __lwbrx(&v2, 0);
             v3 = M2C_FIELD(q, u32 *, 0x2C); M2C_FIELD(q, u32 *, 0x2C) = __lwbrx(&v3, 0);
+            chunk = fn_800A8C9C(q + M2C_FIELD(q, u32 *, 4), 0x4D4E4341, 0, raw);
             found = NULL;
-            for (chunk = fn_800A8C9C(q + M2C_FIELD(q, u32 *, 4), 0x4D4E4341, 0, raw); chunk != NULL; chunk = fn_800A8D38(chunk, 0x4D4E4341, 1, 0)) {
+            while (chunk != NULL) {
                 raw = M2C_FIELD(chunk, u32 *, 8);
                 p = (u8 *) chunk + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
                 a = M2C_FIELD(p, u32 *, 0); M2C_FIELD(p, u32 *, 0) = __lwbrx(&a, 0);
@@ -367,6 +370,7 @@ void fn_8007DF10(void *arg0) {
                     found = p;
                     break;
                 }
+                chunk = fn_800A8D38(chunk, 0x4D4E4341, 1, 0);
             }
             if (found == NULL) {
                 p = M2C_FIELD(arg0, void **, 0x538);
