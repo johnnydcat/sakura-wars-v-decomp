@@ -258,6 +258,11 @@ static inline f32 GetFrameDelta8015(void) {
     return M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
 }
 
+static inline f32 GetFrameStep8015(f32 period) {
+    extern const f32 lbl_805730D0;
+    return lbl_805730D0 / period * GetFrameDelta8015();
+}
+
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
