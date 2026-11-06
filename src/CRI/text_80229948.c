@@ -18197,22 +18197,22 @@ void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
 s8 tbl[64];
 u8 *perm;
 u8 *work;
-s32 off;
-u8 *t1;
-u8 *t2;
 s8 *ip;
+s8 *t1;
+s8 *t2;
+s32 off;
 s32 i;
 s32 j;
 work=lbl_80471DA8;
 perm=lbl_803D1258;
 for(i=0;i<64;i++) tbl[i]=i;
 ip=tbl;
-t1=perm+0x20;
-t2=perm+0x60;
+t1=(s8*)(perm+0x20);
+t2=(s8*)(perm+0x60);
 off=0;
 for(i=0;i<8;i++) {
 for(j=0;j<8;j++) {
-*(u8*)(arg0+0x1120+off+j)=tbl[t1[j]];
+*(u8*)(arg0+0x1120+off+j)=(u8)tbl[t1[j]];
 lbl_80471DA8[ip[j]]=t2[j];
 }
 off+=8;
@@ -18740,8 +18740,8 @@ s32 fn_802577A4(s32 arg0, s32 arg1, s32 arg2) {
     s32 e;
     s32 shift;
     s32 len;
-    u32 buf;
     u32 w;
+    u32 buf;
     u32 next;
     u32 bit;
     u32 v;
@@ -20982,9 +20982,9 @@ row[j]=-v;
 }
 {
 src=row;dst=temp;
-for(j=0;j<64;j++) { s16 sample=*src++; *dst++=sample; }
+for(j=64;j>0;j--) { s16 sample=*src++; *dst++=sample; }
 dst=temp;
-for(j=0;j<64;j++) *--src=*dst++;
+for(j=64;j>0;j--) *--src=*dst++;
 }
 }
 }
@@ -21303,6 +21303,7 @@ s32 fn_8026D440(u8 *arg0) {
 #pragma global_optimizer on
 s32 fn_8026D4B4(s32 arg0,s32 size,s32 mask) {
 u8 *data=(u8*)arg0;
+u8 *result;
 if(mask==-1) goto any;
 if((u32)mask==0x80000) goto endcode;
 if((u32)mask==0x10000) goto pack;
@@ -21310,13 +21311,13 @@ if((u32)mask==0x20000) goto system;
 if((u32)mask==0xffff0000) goto all;
 if((u32)mask==0x40000) goto packet;
 goto general;
-any:return (s32)CriFindPrefix(data,size);
-endcode:return (s32)CriFindCode(data,size,0xb9);
-pack:return (s32)CriFindCode(data,size,0xba);
-system:return (s32)CriFindCode(data,size,0xbb);
-all:return (s32)CriFindPacketRange(data,size,0xb9);
-packet:return (s32)CriFindPacketRange(data,size,0xbc);
-general:return (s32)CriFindPacketMask(data,size,mask);
+any:result=CriFindPrefix(data,size);return (s32)result;
+endcode:result=CriFindCode(data,size,0xb9);return (s32)result;
+pack:result=CriFindCode(data,size,0xba);return (s32)result;
+system:result=CriFindCode(data,size,0xbb);return (s32)result;
+all:result=CriFindPacketRange(data,size,0xb9);return (s32)result;
+packet:result=CriFindPacketRange(data,size,0xbc);return (s32)result;
+general:result=CriFindPacketMask(data,size,mask);return (s32)result;
 }
 #pragma pop
 
@@ -25698,10 +25699,9 @@ s32 fn_80278CE0(void *arg0, void *arg1, void *arg2, void **arg3) {
  M2C_FIELD(*arg3,s32*,0x14)=M2C_FIELD(arg1,s32*,0x18);
  *(CriWords128*)((u8*)*arg3+0x68)=*(CriWords128*)arg1;
  {
-  u32 e8v=M2C_FIELD(s,s32*,0x100);
-  u32 ecv=M2C_FIELD(s,s32*,0x104);
-  M2C_FIELD(*arg3,s32*,0xec)=ecv;
-  M2C_FIELD(*arg3,s32*,0xe8)=e8v;
+  u32 *dp=(u32*)*arg3;
+  dp[0xec/4]=M2C_FIELD(s,s32*,0x104);
+  dp[0xe8/4]=M2C_FIELD(s,s32*,0x100);
  }
  M2C_FIELD(*arg3,s32*,0xf0)=M2C_FIELD(arg1,s32*,0x34);
  M2C_FIELD(*arg3,s32*,0xf4)=M2C_FIELD(arg1,s32*,0x30);
@@ -25722,16 +25722,16 @@ s32 fn_80278CE0(void *arg0, void *arg1, void *arg2, void **arg3) {
   if(!p2) p2=p1;
   aw=((w+0xf)/16)*16;
   stride=((aw+0x1f)/32)*32;
-  M2C_FIELD(arg2,u16*,0xe)=stride;
+  M2C_FIELD(arg2,s16*,0xe)=stride;
   halfw=((aw/2+0x1f)/32)*32;
-  M2C_FIELD(arg2,u16*,0xc)=halfw;
+  M2C_FIELD(arg2,s16*,0xc)=halfw;
   ah=((h+0xf)/16)*16;
-  halfh=ah/2;
   base=M2C_FIELD(p2,s32*,8);
   size=ah*stride;
   M2C_FIELD(arg2,s32*,8)=base;
-  M2C_FIELD(arg2,u16*,0x1c)=halfw;
-  M2C_FIELD(arg2,u16*,0x1e)=stride;
+  halfh=ah/2;
+  M2C_FIELD(arg2,s16*,0x1c)=halfw;
+  M2C_FIELD(arg2,s16*,0x1e)=stride;
   M2C_FIELD(arg2,s32*,0)=base+size;
   halfsize=halfh*halfw;
   M2C_FIELD(arg2,s32*,4)=base+size+halfsize;
@@ -25766,7 +25766,7 @@ s32 fn_80278CE0(void *arg0, void *arg1, void *arg2, void **arg3) {
  M2C_FIELD(arg2,void**,0x34)=(u8*)*arg3+0x68;
  M2C_FIELD(arg2,s32*,0x38)=0;
  M2C_FIELD(arg2,s32*,0x3c)=0;
- M2C_FIELD(arg2,u16*,0x40)=0;
+ M2C_FIELD(arg2,s16*,0x40)=0;
  M2C_FIELD(arg0,s32*,0x98c)=0;
  return 0;
 }
