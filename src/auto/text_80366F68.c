@@ -3679,8 +3679,8 @@ s32 fn_8036D84C(void *arg0,s32 arg1) {
 s32 fn_80372F34(s32); M2C_UNK fn_8039EBFC(void *,s32,s32);
 s32 fn_80362440(void *,s32,s32); s32 fn_80362438(void *,s32,s32,s32); void fn_80362BB0(void *);
 extern s32 lbl_805709A0;
-f32 low[4],high[4]; s32 ctx; s32 color,saved,r1,r2; f32 *buf;
-ctx=lbl_805709A0;
+f32 low[4],high[4]; void *ctx; s32 color,saved,r1,r2; f32 *buf;
+ctx=(void *)lbl_805709A0;
 buf=(f32 *)fn_80372F34(256);
 if(!buf) return 0;
 fn_8039EBFC(low,(s32)arg0,16);
@@ -3719,11 +3719,11 @@ buf[59]=lbl_8057571C;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
 buf[63]=lbl_8057571C;
 saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
-fn_80362BB0((void *)ctx);
+fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
 r1=fn_80362440(buf,10,arg1);
 r2=fn_80362438(buf+40,6,2,arg1);
-fn_80362BB0((void *)ctx);
+fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=saved;
 if(r1 && r2) return 1;
 return 0;
@@ -9231,7 +9231,7 @@ s32 fn_8037A468(void **arg0) {
 void *fn_8037A490(void *arg0, s32 arg1, s32 arg2) {
 extern u8 lbl_804395E4[], lbl_803DA160[];
 s32 fn_8037BF84(void);
-s32 fn_8037CBC0(s32,s32,s32,s32);
+s32 fn_8037CBC0();
 void fn_8037C460(void*,void*);
 M2C_UNK fn_80379EB8(void*,...);
 s32 ctx, result;
