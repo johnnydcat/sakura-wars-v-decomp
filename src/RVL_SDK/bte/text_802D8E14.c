@@ -1349,7 +1349,7 @@ void fn_802DAB74(void *arg0) {void *memcpy(void*,const void*,u32);u8 event[0x110
 
 #pragma global_optimizer off
 #pragma push
-#pragma scheduling 750
+#pragma scheduling off
 u8 fn_802DAC34(void *arg0,u8 *arg1,u8 *arg2) {
 void fn_802E347C(void *,s32);
 M2C_UNK fn_8021C474(void *,s32,s32);
@@ -3147,7 +3147,7 @@ void fn_802DF738(u16 arg0) {
 void fn_802DF748(u8 *arg0) {
  M2C_UNK fn_802D8E00(void *);
  void *memcpy(void*,const void*,u32);
- u8 event[10];
+ struct { u8 event; u8 status; u8 addr[6]; u16 h; } ev;
  u8 *base=lbl_804D8ED8;
  void (*callback)(void*);
  u8 *p=base+0x34;
@@ -3157,15 +3157,16 @@ void fn_802DF748(u8 *arg0) {
  fn_802D8E00(base+0x5AC);
  *(void (**)(void*))(base+0x5C4)=0;
  if(callback) {
- if((event[1]=arg0[0])==0) {
- event[0]=0;
+ ev.status=arg0[0];
+ if(ev.status==0) {
+ ev.event=0;
  handle=arg0[1]+(arg0[2]<<8);
- *(u16*)(event+8)=arg0[3]+(arg0[4]<<8);
+ ev.h=arg0[3]+(arg0[4]<<8);
  for(i=0;i<4;i++,p+=0x11C) {
- if(p[0x119] && handle==*(u16*)p) {memcpy(event+2,p+8,6);break;}
+ if(p[0x119] && handle==*(u16*)p) {memcpy(ev.addr,p+8,6);break;}
  }
- } else event[0]=10;
- callback(event);
+ } else ev.event=10;
+ callback(&ev);
  }
 }
 #pragma function_align 4
@@ -14051,9 +14052,9 @@ s32 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  u8 *p;
  u8 f0=a3[0];
  u8 t=a3[1];
- u32 n;
+ s32 n;
  u8 *q;
- u8 d;
+ u32 d;
  p=fn_802D5BC0(2);
  if(p) {
   M2C_FIELD(p,u16*,4)=12;
@@ -14063,7 +14064,7 @@ s32 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
   *q++=((u8)n*2)|1;
   *q++=((arg1&255)<<2)|3;
   d=a3[4];
-  *q++=(((f0&2)?8:0)|1)|(((f0&1)?4:0)|(d?2:0)|((f0&4)?0x40:0)|((f0&8)?0x80:0));
+  *q++=((f0&1)?4:0)|(d?2:0)|((f0&4)?0x40:0)|((f0&8)?0x80:0)|(((f0&2)?8:0)|1);
   if(t) *q=(t<<4)|3;
   M2C_FIELD(p,u16*,2)=(u8)n+2;
   ((void (*)(void*,s32,void*))fn_802FBB48)((void*)arg0,0,p);
