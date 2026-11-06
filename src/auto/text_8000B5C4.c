@@ -4208,6 +4208,17 @@ s32 fn_80011568(s32 arg0) {
  }
  return 0;
 }
+
+s32 fn_8001167C(s32 arg0, s32 arg1) {
+    s32 fn_8037D2CC(s32, s32, s32);
+    extern s32 lbl_8056FCC0;
+
+    if (arg1 == 0) {
+        arg1 = 0;
+    }
+    return fn_8037D2CC(lbl_8056FCC0, arg0, arg1);
+}
+
 #pragma pop
 void fn_8001169C(s32 arg0) {
     M2C_UNK fn_8037D388(s32, s32, s32);
