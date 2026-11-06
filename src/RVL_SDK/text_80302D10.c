@@ -293,14 +293,7 @@ typedef struct NandState {
         u8 pad_1C[0x64];
     } bufs[2];
 } NandState;
-#pragma push
-#pragma dont_inline off
-#pragma inline all
-#pragma global_optimizer off
-static inline void SetNandIndex(void *buf, u32 count) {
-    *(u32 *)((u8 *)buf + 0x18) = count % 7;
-}
-#pragma pop
+
 typedef struct ConnEntry {
     u8 state;
     u8 pad_01[0x17];
@@ -5121,7 +5114,6 @@ extern u8 Ecb_804E6320[];
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
 u64 OSGetTime(void);
-u64 __div2i(u64,u64);
 u8 *exi=Ecb_804E6320+(chan<<6);
 s32 level, present;
 u32 status;
@@ -5142,8 +5134,8 @@ M2C_FIELD(regs,volatile u32 *,0x6800)=(M2C_FIELD(regs,volatile u32 *,0x6800)&0x7
 M2C_FIELD(exi,s32 *,0x20)=0;
 offset=chan<<2;
 base=0x80000000;
-regs=(u8 *)(base+offset);
-M2C_FIELD(regs,s32 *,0x30C0)=0;
+cached=(u8 *)(base+offset);
+M2C_FIELD(cached,s32 *,0x30C0)=0;
 }
 if(status&0x1000) {
 { s64 time=OSGetTime();
@@ -5158,16 +5150,16 @@ if(now-M2C_FIELD(regs,s32 *,0x30C0)<3) present=0;
 M2C_FIELD(exi,s32 *,0x20)=0;
 offset=chan<<2;
 base=0x80000000;
-regs=(u8 *)(base+offset);
-M2C_FIELD(regs,s32 *,0x30C0)=0;
+cached=(u8 *)(base+offset);
+M2C_FIELD(cached,s32 *,0x30C0)=0;
 present=0;
 }
 } else if(!(status&0x1000) || (status&0x800)) {
 M2C_FIELD(exi,s32 *,0x20)=0;
 offset=chan<<2;
 base=0x80000000;
-regs=(u8 *)(base+offset);
-M2C_FIELD(regs,s32 *,0x30C0)=0;
+cached=(u8 *)(base+offset);
+M2C_FIELD(cached,s32 *,0x30C0)=0;
 present=0;
 }
 OSRestoreInterrupts(level);
@@ -5477,14 +5469,14 @@ u8 *block;
 s32 index,offset;
 u8 *requests=(u8*)lbl_804E6160;
 u8 *entry;
-s32 active=1;
 char *messages=lbl_804210D0;
-index=lbl_80570560;lbl_80570558=active;offset=index<<5;
+index=lbl_80570560;offset=index<<5;
 entry=requests+offset;
+lbl_80570558=1;
 if((u32)(entry[8]!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(M2C_FIELD(entry,u32*,12)!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
 ((s32 *)lbl_804E6160)[index*8]=arg1;
-M2C_FIELD(entry,s32*,4)=active;entry[8]=active;
+M2C_FIELD(entry,s32*,4)=1;entry[8]=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
 block=(u8*)lbl_804E6160+(index<<5);
