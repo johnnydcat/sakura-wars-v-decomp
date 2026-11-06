@@ -4927,7 +4927,7 @@ s32 fn_800AC080(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_800AC0A4(void *arg0) {
+extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
     if (child != NULL) {
         delete child;
@@ -4967,7 +4967,7 @@ return ((b>>24)|((b>>8)&0xff00)|((b<<24)|((b<<8)&0xff0000)))+((c>>24)|((c>>8)&0x
 void *fn_800AC1F0(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
-    M2C_UNK fn_800AC0A4();
+    void fn_800AC0A4();
     extern M2C_UNK lbl_803EC190[14];
 
     if (arg0 != NULL) {
@@ -8640,22 +8640,18 @@ fail:
 
 M2C_UNK fn_800B4350(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
-    s32 temp;
 
-    temp = M2C_FIELD(arg0, s32 *, 0x14);
-    if (temp != 0) {
-        fn_8000D82C(temp);
+    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
+        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x14));
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        temp = M2C_FIELD(arg0, s32 *, 0x20);
-        if (temp) {
-            fn_8000D82C(temp);
+        if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
+            fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x20));
             M2C_FIELD(arg0, s32 *, 0x20) = 0;
         }
-        temp = M2C_FIELD(arg0, s32 *, 0x24);
-        if (temp) {
-            fn_8000D82C(temp);
+        if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
+            fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x24));
             M2C_FIELD(arg0, s32 *, 0x24) = 0;
         }
     }
@@ -14814,12 +14810,10 @@ s32 fn_800C136C(void) {
 }
 
 void *fn_800C1374(void *arg0, void *arg1, void *arg2, s32 arg3) {
-    s32 fn_800C15BC(void *);
+    s32 fn_800C15BC();
     extern u8 lbl_803ECA28[];
-    s32 var_r9;
     u32 temp_r7;
 
-    var_r9 = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
@@ -14827,14 +14821,7 @@ void *fn_800C1374(void *arg0, void *arg1, void *arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0) = 0x54534241;
     M2C_FIELD(arg0, void **, 0x18) = arg2;
     temp_r7 = M2C_FIELD(M2C_FIELD(arg2, void **, 0x14), u32 *, 0x10);
-    if (temp_r7 < M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u32 *, 0x10)) {
-        goto found;
-    }
-    goto done;
-found:
-    var_r9 = M2C_FIELD(arg1, s32 **, 0x18)[temp_r7];
-done:
-    M2C_FIELD(arg0, s32 *, 0x14) = var_r9;
+    M2C_FIELD(arg0, s32 *, 0x14) = (temp_r7 < M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u32 *, 0x10)) ? M2C_FIELD(arg1, s32 **, 0x18)[temp_r7] : 0;
     M2C_FIELD(arg0, s32 *, 0x20) = arg3;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     fn_800C15BC(arg0);
