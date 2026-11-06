@@ -9295,6 +9295,7 @@ fn_802D85C0(arg1,0x2100);
 return 1;
 }
 
+#pragma global_optimizer on
 void fn_802F3974(void *arg0, s32 arg1, void *arg2) {
 M2C_UNK fn_802D5CB0(s32);
 void fn_802D8D90(void*,s16,s32);
@@ -9357,6 +9358,7 @@ if(p[0x41] && M2C_FIELD(p,u16*,0x4c)<=M2C_FIELD(p,u16*,0x3c)) {
  }
 }
 }
+#pragma global_optimizer off
 
 void fn_802F3C40(u16 arg0, void *arg1) {
  u32 i;
@@ -9830,6 +9832,84 @@ p[0x18]=arg3;p[0x19]=arg3>>8;
 p[0x1a]=0;p[0x1b]=0;
 fn_802F3974(arg0,0,p);
 }
+}
+
+void fn_802F5A60(void *a0, void *a1) {
+void fn_802F3974(void *,s32,void *);
+void fn_802D8780(void *,const void *);
+u8 *arg0=a0;
+u8 *arg1=a1;
+u16 len=0;
+u8 *p;
+u8 *pkt;
+u8 id;
+id=++M2C_FIELD(M2C_FIELD(arg0,u8**,0x10),u8*,0x31);
+arg0[0x35]=id;
+if(arg1[2]) len=4;
+if(arg1[0x20]) len+=4;
+if(arg1[6]) len+=0x18;
+if(arg1[0x24]) len+=0xB;
+pkt=(u8*)fn_802F5644(M2C_FIELD(M2C_FIELD(arg0,u8**,0x10),u16*,0x28),(u16)(len+4),4,arg0[0x35]);
+if(!pkt) {
+if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB44);
+return;
+}
+p=pkt+0x18;
+pkt[0x14]=M2C_FIELD(arg0,u16*,0x16);
+pkt[0x15]=M2C_FIELD(arg0,u16*,0x16)>>8;
+pkt[0x16]=0;
+pkt[0x17]=0;
+if(arg1[2]) {
+p[0]=1;p[1]=2;
+p[2]=M2C_FIELD(arg1,u16*,4);
+p[3]=M2C_FIELD(arg1,u16*,4)>>8;
+p+=4;
+}
+if(arg1[0x20]) {
+p[0]=2;p[1]=2;
+p[2]=M2C_FIELD(arg1,u16*,0x22);
+p[3]=M2C_FIELD(arg1,u16*,0x22)>>8;
+p+=4;
+}
+if(arg1[6]) {
+p[0]=3;p[1]=0x16;
+p[2]=arg1[8];
+p[3]=arg1[9];
+p[4]=M2C_FIELD(arg1,u32*,0xC);
+p[5]=M2C_FIELD(arg1,u32*,0xC)>>8;
+p[6]=M2C_FIELD(arg1,u32*,0xC)>>16;
+p[7]=M2C_FIELD(arg1,u32*,0xC)>>24;
+p[8]=M2C_FIELD(arg1,u32*,0x10);
+p[9]=M2C_FIELD(arg1,u32*,0x10)>>8;
+p[10]=M2C_FIELD(arg1,u32*,0x10)>>16;
+p[11]=M2C_FIELD(arg1,u32*,0x10)>>24;
+p[12]=M2C_FIELD(arg1,u32*,0x14);
+p[13]=M2C_FIELD(arg1,u32*,0x14)>>8;
+p[14]=M2C_FIELD(arg1,u32*,0x14)>>16;
+p[15]=M2C_FIELD(arg1,u32*,0x14)>>24;
+p[16]=M2C_FIELD(arg1,u32*,0x18);
+p[17]=M2C_FIELD(arg1,u32*,0x18)>>8;
+p[18]=M2C_FIELD(arg1,u32*,0x18)>>16;
+p[19]=M2C_FIELD(arg1,u32*,0x18)>>24;
+p[20]=M2C_FIELD(arg1,u32*,0x1C);
+p[21]=M2C_FIELD(arg1,u32*,0x1C)>>8;
+p[22]=M2C_FIELD(arg1,u32*,0x1C)>>16;
+p[23]=M2C_FIELD(arg1,u32*,0x1C)>>24;
+p+=0x18;
+}
+if(arg1[0x24]) {
+p[0]=4;p[1]=9;
+p[2]=arg1[0x26];
+p[3]=arg1[0x27];
+p[4]=arg1[0x28];
+p[5]=M2C_FIELD(arg1,u16*,0x2A);
+p[6]=M2C_FIELD(arg1,u16*,0x2A)>>8;
+p[7]=M2C_FIELD(arg1,u16*,0x2C);
+p[8]=M2C_FIELD(arg1,u16*,0x2C)>>8;
+p[9]=M2C_FIELD(arg1,u16*,0x2E);
+p[10]=M2C_FIELD(arg1,u16*,0x2E)>>8;
+}
+fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,pkt);
 }
 
 #pragma push
