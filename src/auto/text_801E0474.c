@@ -2489,7 +2489,7 @@ s32 fn_801E7B1C(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_801E7B80(void *arg0) {
-    s32 fn_801F1B7C(void *);
+    s32 fn_801F1B7C();
     void *temp = M2C_FIELD(arg0, void **, 0x98);
 
     if (temp != NULL) {
