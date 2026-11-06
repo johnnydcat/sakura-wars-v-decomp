@@ -1,5 +1,13 @@
 /* Functions from 0x80337BC4 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
 #include "common.h"
+extern const u8 lbl_803D8538[32];
+extern f32 lbl_80426128[128];
+static inline s32 EnvelopeTime39E80(s32 value,s32 scale,u8 key,const u8 *constants) {
+f64 fn_8022458C(f64,f64);
+if(value==(s32)0x80000000) return 0;
+if(scale==(s32)0x80000000) return (s32)(M2C_FIELD(constants,const f32*,12)*(f32)fn_8022458C(M2C_FIELD(constants,const f64*,0),(f32)value/M2C_FIELD(constants,const f32*,8)));
+return (s32)(M2C_FIELD(constants,const f32*,12)*(f32)fn_8022458C(M2C_FIELD(constants,const f64*,0),((f32)value+(f32)scale*lbl_80426128[key])/M2C_FIELD(constants,const f32*,16)));
+}
 typedef struct MidiSequence { u8 pad[10]; s16 division; s32 tracks, done; } MidiSequence;
 typedef struct MidiTrack { MidiSequence *sequence; u8 *start,*end,*cursor; u8 status,pad11[3]; f32 tempo; u32 unk18,tick; u32 unk20,active; } MidiTrack;
 extern u8 lbl_80426AA8[];
