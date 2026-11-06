@@ -22022,10 +22022,7 @@ void fn_8003D17C(void *arg0, void *arg1) {
  void *p;
  s32 result;
  u32 raw;
- if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
- if(M2C_FIELD(arg0,void**,0x9C)) goto draw;
- return;
- draw:
+ if((M2C_FIELD(arg0,u32*,0)&0x40000000) || !M2C_FIELD(arg0,void**,0x9C)) return;
  result=fn_800241D8(M2C_FIELD(arg0,void**,0x28));
  M2C_FIELD(arg0,s32*,0x94)=result;
  if(!result) {M2C_FIELD(arg0,u32*,0)|=0x40000000;return;}
@@ -22043,8 +22040,6 @@ void fn_8003D17C(void *arg0, void *arg1) {
  M2C_FIELD(arg0,f32*,0x50)=lbl_80571230;
  raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,4);
  if((s32)ABDA_SWAP32(raw)==1 && arg1) fn_8039E270(arg1,saved);
- }
-#pragma pop
 }
 
 #pragma opt_common_subs off
