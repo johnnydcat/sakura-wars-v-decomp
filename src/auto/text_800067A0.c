@@ -62,6 +62,7 @@ struct VarTmp08BB0 {
     Variant data;
     VarTmp08BB0() {}
     VarTmp08BB0(s32 v) { data.obj = 0; data.value.i = v; data.type = 0; }
+    VarTmp08BB0(s32 kind, s32 id) { fn_800A6B68(&data, kind, id); }
     ~VarTmp08BB0() {
         if (&data.obj != 0 && data.obj != 0) {
             void *p = data.obj;
