@@ -1177,12 +1177,12 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  extern u8 lbl_804A6660[];
  s32 enabled;
  void *timing;
- s32 x,maxX,y,parity,divisor,top,bottom,limit,extra;
+ s32 x,maxX,y,parity,divisor,bottom2,bottom,limit,extra;
  s32 stride,words;
  u16 active,py,ph; s16 yo;
  u32 dirty;
- s32 top2,bottom2;
- u16 width;
+ s32 top2,top;
+ u16 width,srcWidth,dispWidth;
  u8 pitch,offset;
  enabled=OSDisableInterrupts();
  M2C_FIELD(lbl_804A66D8,u16*,0x16)=arg0;
@@ -1194,7 +1194,7 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  timing=M2C_FIELD(lbl_804A66D8,void**,0x54);active=M2C_FIELD(timing,u16*,2);
  x=M2C_FIELD(lbl_804A66D8,s16*,0)+lbl_8057026C;
  maxX=720-M2C_FIELD(lbl_804A66D8,u16*,4);
- if(x>maxX) {} else { maxX=x<0?0:x; }
+ maxX=x>maxX?maxX:(x<0?0:x);
  M2C_FIELD(lbl_804A66D8,u16*,8)=maxX;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
  parity=py&1;
@@ -1211,11 +1211,11 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  M2C_FIELD(lbl_804A66D8,u16*,12)=ph+(top&(top>>31))-(bottom&((-bottom&~bottom)>>31));
  M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-(top2&(top2>>31))/divisor;
  M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+(top&(top>>31))/divisor-(bottom2&((-bottom2&~bottom2)>>31))/divisor;
- width=M2C_FIELD(lbl_804A66D8,u16*,0x1A);
+ srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);dispWidth=M2C_FIELD(lbl_804A66D8,u16*,4);width=srcWidth;
  if(M2C_FIELD(lbl_804A66D8,s32*,0x44)) width*=2;
- if(width<M2C_FIELD(lbl_804A66D8,u16*,4)) {
+ if(width<dispWidth) {
  dirty=lbl_80570278;lbl_8057027C|=0x04000000;lbl_80570278=dirty;
- M2C_FIELD(lbl_804A6660,u16*,0x4A)=(((u32)(width<<8)+M2C_FIELD(lbl_804A66D8,u16*,4)-1)/M2C_FIELD(lbl_804A66D8,u16*,4))|0x1000;
+ M2C_FIELD(lbl_804A6660,u16*,0x4A)=(((u32)(width<<8)+dispWidth-1)/dispWidth)|0x1000;
  dirty=lbl_80570278;lbl_8057027C|=0x80;lbl_80570278=dirty;
  M2C_FIELD(lbl_804A6660,u16*,0x70)=width;
  } else {
@@ -1226,7 +1226,7 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  M2C_FIELD(lbl_804A66D8,u8*,0x2C)=stride;
  if(M2C_FIELD(lbl_804A66D8,s32*,0x20)==0) pitch=stride;else pitch=stride*2;
  offset=M2C_FIELD(lbl_804A66D8,u16*,0x16)%16;
- words=(M2C_FIELD(lbl_804A66D8,u16*,0x1A)+offset+15)/16;
+ words=(srcWidth+offset+15)/16;
  M2C_FIELD(lbl_804A66D8,u8*,0x2D)=pitch;
  M2C_FIELD(lbl_804A66D8,u8*,0x3C)=offset;
  M2C_FIELD(lbl_804A66D8,u8*,0x2E)=words;
@@ -3562,12 +3562,12 @@ u8 *p=lbl_804A6CD0[(u8)chan];
 s32 level;
 s32 old=M2C_FIELD(p,s32*,0x840);
 u8 *q;
-u16 buttons;
+u32 buttons;
 void (*callback)(s32,s32);
 fn_802CC980((s32)lbl_80417CF8);
 level=OSDisableInterrupts();
 if(!M2C_FIELD(p,s32*,0x8DC)) { OSRestoreInterrupts(level);return; }
-M2C_FIELD(p,s32*,0x840)=(data[3]&2)/2;
+M2C_FIELD(p,s32*,0x840)=((s32)(data[3]&2))>>1;
 M2C_FIELD(p,s32*,0x844)=data[3]&1;
 p[0x84D]=(data[3]>>4)&15;
 p[0x84E]=0;
@@ -3612,7 +3612,7 @@ if(M2C_FIELD(p,void**,0x850)) {
 }
 q=lbl_804A6CD0[(u8)chan];
 memcpy(out,q+((u32)__cntlzw(q[0x8C8])>>5)*0x60+0xA0,0x60);
-buttons=data[1]; buttons|=data[2]<<8; buttons&=0x9F1F;
+buttons=data[2]; buttons=(buttons<<8)|data[1]; buttons&=0x9F1F;
 M2C_FIELD(out,u16*,0)=buttons|(M2C_FIELD(out,u16*,0)&0x6000);
 if(out[0x28]!=p[0x8C1]) { out[0x28]=p[0x8C1];M2C_FIELD(out,s8*,0x29)=-4; }
 callback=M2C_FIELD(p,void (**)(s32,s32),0x89C);
@@ -3623,7 +3623,6 @@ if(callback && p[0x8C0]) {
 p[0x8C0]=0;
 OSRestoreInterrupts(level);
 }
-#pragma pop
 #pragma push
 #pragma global_optimizer on
 void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
@@ -3631,9 +3630,10 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
  void fn_802CC4E0(s32,void*,u16,s32);
  void fn_802C7580(s32,s32);void fn_802C8070(s32,s32);void fn_802C85B0(s32,s32);void fn_802C89F0(s32,s32,s32);
- u8 *strings=(u8*)lbl_804178C0;
- s32 index=(u8)arg0*4;
- u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
+ s32 index;
+ u8 *strings;
+
+ u8 *p;
  s32 level;
  u32 high,word;
  u16 low,address;
@@ -3641,6 +3641,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s16 offset;
  u8 *q;
  void (*callback)(s32,s32);
+ index=(u8)arg0*4;strings=(u8*)lbl_804178C0;p=*(u8**)((u8*)lbl_804A6CD0+index);
  level=OSDisableInterrupts();
  if(arg1[3]&15){
  fn_802CC980((s32)(strings+0x464));M2C_FIELD(p,s32*,0x97c)=-1;
@@ -3651,7 +3652,7 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  }
  M2C_FIELD(p,s32*,0x8bc)=0;
  }
- word=M2C_FIELD(p,u32*,0x978);low=word;high=word>>16;
+ high=M2C_FIELD(p,u32*,0x978);low=high;high>>=16;
  count=(arg1[3]>>4)+1;address=(arg1[4]<<8)|arg1[5];
  offset=address-low;
  if(address>=low && address<=low+M2C_FIELD(p,u16*,0x980)){
@@ -4258,8 +4259,8 @@ u8 *dev,*found,*data;
 u8 *str=lbl_80419158;
 DevLruNode *node;
 s32 level,i;
-u8 count;
-u16 lo;
+u32 count;
+u16 lo,v;
 u32 hi;
 u16 *words;
 if(lbl_8056F638 && fn_8021864C(lbl_804AACD8,str+0x268,16)==0){
@@ -4297,7 +4298,7 @@ if(dev+0x46)memcpy(lbl_804AB1A0+6,dev+0x46,16);
 if(dev)memcpy(lbl_804AB1A0+0x16,dev,0x40);
 hi=lbl_805703BC>>16;lo=lbl_805703BC;
 words=(u16*)lbl_804AB1A0;
-for(i=0;i<64;i++){u16 v=*words++;hi+=v;lo+=~v;}
+for(i=0;i<64;i++){v=*words++;hi+=v;lo+=~v;}
 checksum=(hi<<16)|lo;
 memcpy(lbl_804AB1A0+0x80,&checksum,4);
 }
@@ -7212,16 +7213,17 @@ u8 fn_802D6510(u16 arg0,u16 arg1,u8 arg2,u8 *arg3){
  u8 *base=lbl_804AC628+0x54;
  u8 *b;
  s32 i,j;
- u32 bytes;
+ u32 bytes; u16 size;
  if(arg0>0xFFF3)return 255;
- for(index=0;index<9;index++)if(!M2C_FIELD(base,u32*,(u32)(0x28A1C+index*4)))break;
+ for(index=0;index<9;index++)if(!((GkiPoolState6510*)base)->buffers[index])break;
  if(index==9)return 255;
  bytes=(((arg0+3)&~3)+12)*arg1;
  if(!arg3)arg3=(u8*)fn_802D7230(bytes);
  if(arg3){
  fn_802D5530(index,arg0,arg1,arg3);
  b=lbl_804AC628+0x54;
- for(i=0;i<b[0x28A87];i++)if(M2C_FIELD(b,u16*,(u32)(0x28994+index*16))<=M2C_FIELD(b,u16*,(u32)(0x28994+b[0x28A7E + i]*16)))break;
+ size=((GkiPoolState6510*)b)->pools[index].size;
+ for(i=0;i<b[0x28A87];i++)if(size<=((GkiPoolState6510*)b)->pools[b[0x28A7E + i]].size)break;
  for(j=b[0x28A87];j>i;j--)b[0x28A7E + j]=b[0x28A7D+j];
  b[0x28A7E + i]=index;
  b=lbl_804AC628+0x54;
