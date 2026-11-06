@@ -367,7 +367,6 @@ void *fn_8007752C(u8 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8001169C(s32);
-#pragma global_optimizer off
 extern "C" void fn_8007761C(void *arg0) {
     extern s32 lbl_8056FDFC[1];
     VChild *child;
@@ -385,7 +384,6 @@ extern "C" void fn_8007761C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 4) &= 0xFFFFDFFF;
     }
 }
-#pragma global_optimizer reset
 
 extern "C" void fn_8008EE00(void *, ...);
 extern "C" void fn_8008F074(void *, s32);
