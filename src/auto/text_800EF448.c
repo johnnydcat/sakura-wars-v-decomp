@@ -4196,6 +4196,7 @@ void fn_800F66E4(u8 *arg0) {
         u8 *obj = *(u8 **)(*(u8 **)(arg0 + 0x2C) + 0x46C);
         u8 *anim = *(u8 **)(obj + 0x1A8);
         s32 idx;
+        f32 end;
         if (*(f32 *)(arg0 + 0x38) <= lbl_8057241C) {
             fn_800F6AAC(arg0);
         }
@@ -4212,7 +4213,8 @@ void fn_800F66E4(u8 *arg0) {
             }
         }
         idx = fn_800F4C0C(*(u8 **)(arg0 + 0x2C));
-        if (((f32 *)(*(u8 **)(*(u8 **)(arg0 + 0x2C) + 0x238) + 0x32C))[idx] > *(f32 *)(arg0 + 0x38)) {
+        end = ((f32 *)(*(u8 **)(*(u8 **)(arg0 + 0x2C) + 0x238) + 0x32C))[idx];
+        if (*(f32 *)(arg0 + 0x38) < end) {
             break;
         }
         (*(s32 *)(arg0 + 0x34))++;
