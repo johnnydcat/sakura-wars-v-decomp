@@ -673,7 +673,7 @@ void fn_8029A500(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8029A5A0(ListHead *arg0) {
-    M2C_UNK fn_8029A710(void *, s32);
+    void fn_8029A710(void *, s32);
     void *head;
     void *node;
 
@@ -1857,19 +1857,20 @@ extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  s32 mode=0, override=0, active=1, type;
  u32 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
  s32 a,b,value,note,velocity;
+ s32 duration; u8 vel;
  if(cmd==0xA2) {active=M2C_FIELD(arg1,u8*,0x24)!=0; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
  if(cmd==0xA3){mode=2; cmd=*M2C_FIELD(arg1,u8**,0x20)++;} else if(cmd==0xA4){mode=4; cmd=*M2C_FIELD(arg1,u8**,0x20)++;} else if(cmd==0xA5){mode=5; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
  if(cmd==0xA0){type=4; override=1; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
  else if(cmd==0xA1){type=5; override=1; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
  if(!(cmd&0x80)){
- velocity=*M2C_FIELD(arg1,u8**,0x20)++;
- value=fn_8029E1F0(arg0,(u8**) ((u8*)arg1+0x20),bank,arg1,override?type:3);
+ vel=*M2C_FIELD(arg1,u8**,0x20)++;
+ duration=fn_8029E1F0(arg0,(u8**) ((u8*)arg1+0x20),bank,arg1,override?type:3);
  note=cmd+M2C_FIELD(arg1,s8*,0x8C);
  if(!active)return 0;
  note=note>127?127:note<0?0:note;
  if(!M2C_FIELD(arg1,u8*,0x48)&&arg2)
- ((SeqCommandParser*)arg0)->note(arg1,note,velocity,value>0?value:-1,M2C_FIELD(arg1,u8*,0x26));
- if(M2C_FIELD(arg1,u8*,0x25)){M2C_FIELD(arg1,s32*,0x44)=value;if(value==0)M2C_FIELD(arg1,u8*,0x4A)=1;}
+ ((SeqCommandParser*)arg0)->note(arg1,note,vel,duration>0?duration:-1,M2C_FIELD(arg1,u8*,0x26));
+ if(M2C_FIELD(arg1,u8*,0x25)){M2C_FIELD(arg1,s32*,0x44)=duration;if(duration==0)M2C_FIELD(arg1,u8*,0x4A)=1;}
  } else {
  a=0;b=0;
  {
