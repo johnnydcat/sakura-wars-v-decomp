@@ -2155,7 +2155,7 @@ void *fn_800A812C(void*,ResKey*);
 s32 fn_800A7DD4(void*,u32,void*,u32,void*);
 void *fn_8000D760(s32);void *fn_800B3900(void*,s32,s32,s32);
 M2C_UNK fn_8037EDD0(void*,void*,s32);
-u32 hdr[0x46];s32 part;u8 *tail,*base,*dst,*src,*node,*buffer,*end;void *p; s32 n,overflow,offset,state,next;
+u32 hdr[0x46];s32 part;u8 *tail,*base,*dst,*src,*node,*buffer,*end;void *p; s32 n,overflow,offset,state,next,second;
 state=M2C_FIELD(arg1,s32*,0x140);
 if(state==0)goto state0;
 if(state==1)goto state1;
@@ -2170,8 +2170,9 @@ tail=M2C_FIELD(arg0,u8**,0x3C);
 if(!tail)base=M2C_FIELD(arg0,u8**,0x34);
 else{
 while((next=M2C_FIELD(tail,s32*,0))!=0)tail+=next;
-if(!M2C_FIELD(tail,s32*,8)){end=tail+M2C_FIELD(tail,s32*,4);base=end+0x118;}
-else base=(u8*)(M2C_FIELD(tail,s32*,12)+(M2C_FIELD(tail,s32*,8)+(u32)tail));
+second=M2C_FIELD(tail,s32*,8);
+if(!second){end=tail+M2C_FIELD(tail,s32*,4);base=end+0x118;}
+else base=(u8*)(M2C_FIELD(tail,s32*,12)+(second+(u32)tail));
 buffer=M2C_FIELD(arg0,u8**,0x34);
 if(base+0x118>buffer+M2C_FIELD(arg0,s32*,0x38))base=buffer;
 }
@@ -3419,9 +3420,11 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  void fn_800AA45C(void*);
  s32 fn_8000D7B8(s32);
  M2C_UNK fn_8000D82C(s32);
- u32 i,v;
  s32 offset;
- u8 *source,*record;
+ u8 *source;
+ u32 i,v;
+ u8 *record;
+ s32 j;
  fn_800AA45C(arg0);
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
  v=M2C_FIELD(arg1,u32*,4);
@@ -3435,18 +3438,9 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  source=(u8*)arg1+v;
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
- M2C_FIELD(record,f32*,0)=M2C_FIELD(source,f32*,0);
- M2C_FIELD(record,f32*,4)=M2C_FIELD(source,f32*,4);
- M2C_FIELD(record,f32*,8)=M2C_FIELD(source,f32*,8);
- M2C_FIELD(record,f32*,12)=M2C_FIELD(source,f32*,12);
- M2C_FIELD(record,u32*,16)=M2C_FIELD(source,u32*,16);
- M2C_FIELD(record,u32*,20)=M2C_FIELD(source,u32*,20);
- M2C_FIELD(record,u32*,24)=M2C_FIELD(source,u32*,24);
- M2C_FIELD(record,u32*,28)=M2C_FIELD(source,u32*,28);
- M2C_FIELD(record,f32*,32)=M2C_FIELD(source,f32*,32);
- M2C_FIELD(record,f32*,36)=M2C_FIELD(source,f32*,36);
- M2C_FIELD(record,f32*,40)=M2C_FIELD(source,f32*,40);
- M2C_FIELD(record,f32*,44)=M2C_FIELD(source,f32*,44);
+ for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
+ for(j=0;j<4;j++)((u32*)(record+16))[j]=((u32*)(source+16))[j];
+ for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];
  M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
  M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
@@ -3478,7 +3472,6 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(arg0,u32*,4)|=0x40000000;
  return 0;
 }
-
 void fn_800AA45C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
