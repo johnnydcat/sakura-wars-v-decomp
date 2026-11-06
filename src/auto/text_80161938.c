@@ -2,6 +2,8 @@
 #include "common.h"
 #include "stdarg.h"
 extern const char lbl_803C0CA8[];
+extern s32 lbl_8056FF6C;
+extern void *lbl_805709A0;
 extern const f32 lbl_805731D0, lbl_805731D4, lbl_805731D8, lbl_805731DC;
 typedef union ScriptWord16D1F8 { u64 v; struct { s32 hi, lo; } i; } ScriptWord16D1F8;
 typedef struct ScriptPair16D1F8 { s32 hi, lo; } ScriptPair16D1F8;
