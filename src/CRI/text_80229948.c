@@ -8067,11 +8067,11 @@ void fn_80249940(s32,s32,s32,...);
 u32 strlen(s8 *);
 s32 size;
 u8 *end;
-u8 *slot;
+u8 *slot,*slots;
 s32 i;
 u8 *p;
 s32 *base;
-s32 block;
+s32 block,parsed;
 void (*cb)(s32,u8 *,s32);
 u8 *msg;
 base=lbl_8045AB98;
@@ -8090,7 +8090,7 @@ return 0;
 slot=0;
 p=(u8*)base+0x138;
 for(i=0;i<40;p+=0x38,i++) {
-if(*(s8*)p==0) {slot=((u8*)base+0x138)+i*0x38; break;}
+if(*(s8*)p==0) {i*=0x38; slots=(u8*)base+0x138; slot=slots+i; break;}
 }
 if(!slot) {
 cb=(void(*)(s32,u8 *,s32))base[0];
@@ -8109,9 +8109,10 @@ end=slot+0x1C;
 fn_80240C2C(end,&end,16);
 if(*(s8*)end) end++;
 CriParseSize_80240D88(&end,&size);
-M2C_FIELD(slot,s32 *,8)=size;
+parsed=size;
+M2C_FIELD(slot,s32 *,8)=parsed;
 block=M2C_FIELD(slot,s32 *,4);
-M2C_FIELD(slot,s32 *,0xC)=(block+size-1)/block;
+M2C_FIELD(slot,s32 *,0xC)=(block+parsed-1)/block;
 M2C_FIELD(slot,s32 *,0x10)=0;
 M2C_FIELD(slot,s32 *,0x18)=0;
 M2C_FIELD(slot,s32 *,0x14)=0;
@@ -27052,6 +27053,55 @@ src++; dst++;
 }
 }
 }
+
+void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
+    extern s32 lbl_8048A698[];
+    extern const f32 lbl_803D2500[];
+    s32 fn_802158B4(f64);
+    u32 *src = (u32 *) arg1;
+    s32 *dst = (s32 *) arg2;
+    f64 nearValue = M2C_FIELD(arg0, f32 *, 0x3C);
+    f64 farValue = M2C_FIELD(arg0, f32 *, 0x40);
+    f64 scale, a, b;
+    const f32 *constants = lbl_803D2500;
+    u32 i;
+
+    if (lbl_8048A698[1] == 1) {
+        for (i = 0; i < 16; i++) {
+            dst[0] = (s32) ((src[0] << 1) & 0xFF000000);
+            dst[1] = (s32) ((src[1] << 1) & 0xFF000000);
+            dst[2] = (s32) ((src[2] << 1) & 0xFF000000);
+            dst[3] = (s32) ((src[3] << 1) & 0xFF000000);
+            dst[4] = (s32) ((src[4] << 1) & 0xFF000000);
+            dst[5] = (s32) ((src[5] << 1) & 0xFF000000);
+            dst[6] = (s32) ((src[6] << 1) & 0xFF000000);
+            dst[7] = (s32) ((src[7] << 1) & 0xFF000000);
+            dst[8] = (s32) ((src[8] << 1) & 0xFF000000);
+            dst[9] = (s32) ((src[9] << 1) & 0xFF000000);
+            dst[10] = (s32) ((src[10] << 1) & 0xFF000000);
+            dst[11] = (s32) ((src[11] << 1) & 0xFF000000);
+            dst[12] = (s32) ((src[12] << 1) & 0xFF000000);
+            dst[13] = (s32) ((src[13] << 1) & 0xFF000000);
+            dst[14] = (s32) ((src[14] << 1) & 0xFF000000);
+            dst[15] = (s32) ((src[15] << 1) & 0xFF000000);
+            src += 16;
+            dst += 16;
+        }
+    } else {
+        scale = M2C_FIELD(constants, const f64 *, 0x10) / (farValue - nearValue);
+        a = scale * (M2C_FIELD(constants, const f64 *, 0x30) * farValue);
+        b = farValue * (nearValue * (M2C_FIELD(constants, const f64 *, 0x30) * scale));
+        for (i = 0; i < 0x100; i++) {
+            if (*src == 0) {
+                *src = 1;
+            }
+            *dst = fn_802158B4(a - b / (farValue * (*src) / M2C_FIELD(constants, const f64 *, 0x20)));
+            src++;
+            dst++;
+        }
+    }
+}
+
 #pragma global_optimizer reset
 void fn_80289068(void) {
     void fn_80289070();
