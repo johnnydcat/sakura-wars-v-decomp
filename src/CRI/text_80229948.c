@@ -1,5 +1,14 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void Report802436D4(u8 *message, u8 *prefix) {
+    void fn_80244D04(void *);
+    void fn_80249918(void *,s32,void *);
+    void fn_8024992C(void *,s32,void *);
+    u8 buffer[64];
+    fn_80249918(buffer,64,prefix);
+    fn_8024992C(buffer,64,message);
+    fn_80244D04(buffer);
+}
 
 typedef struct { u32 w[2]; } PixRow8;
 typedef struct CriInitOptions49794 { s32 value; } CriInitOptions49794;
@@ -11278,26 +11287,24 @@ s32 fn_802404C0(s32,s32,s32,s32,s32);
 void fn_80240B80(void);
 #pragma use_lmw_stmw on
 void fn_8023FF6C(void *arg0) {
-u8 *self=(u8 *)arg0;
-s32 a=0;
-s32 b=0;
-s32 c=0;
-s32 d=0;
-u8 *p;
-if(M2C_FIELD(self,s32 *,0x28)) {
-if((s32)M2C_FIELD(self,u8 *,3)==1) {
-p=self+(M2C_FIELD(self,s32 *,0x20)<<5);
-a=M2C_FIELD(p,s32 *,0x3C);
-b=M2C_FIELD(p,s32 *,0x44);
-c=M2C_FIELD(p,s32 *,0x48);
-d=M2C_FIELD(p,s32 *,0x4C);
+s32 a,b,c,d;
+s32 *e;
+a=0;b=0;c=0;d=0;
+if(M2C_FIELD(arg0,s32 *,0x28)) {
+if((s32)M2C_FIELD(arg0,u8 *,3)==1) {
+e=(s32 *)((u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x20)<<5)+0x3C);
+a=e[0];
+b=e[2];
+c=e[3];
+d=e[4];
 }
-M2C_FIELD(self,s32 *,0x20)=(M2C_FIELD(self,s32 *,0x20)+1)%16;
-if(--M2C_FIELD(self,s32 *,0x24)<=0) {
+M2C_FIELD(arg0,s32 *,0x20)=(M2C_FIELD(arg0,s32 *,0x20)+1)%16;
+M2C_FIELD(arg0,s32 *,0x24)--;
+if(M2C_FIELD(arg0,s32 *,0x24)<=0) {
 fn_80240B80();
-M2C_FIELD(self,u8 *,1)=1;
+M2C_FIELD(arg0,u8 *,1)=1;
 }
-if((s32)M2C_FIELD(self,u8 *,3)==1) fn_802404C0((s32)self,a,b,c,d);
+if((s32)M2C_FIELD(arg0,u8 *,3)==1) fn_802404C0((s32)arg0,a,b,c,d);
 }
 }
 #pragma use_lmw_stmw reset
