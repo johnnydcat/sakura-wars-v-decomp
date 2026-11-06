@@ -801,7 +801,7 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
     case 0x16:
         if (M2C_FIELD(arg0, s32 *, 0x4C) != 1) {
             flag = 0;
-            temp = M2C_FIELD(arg0, s32 *, 0x4C);
+            temp = ((EventState8014 *)arg0)->state;
             if ((u32) (temp - 1) <= 0xE) {
                 flag = 1;
             }
@@ -813,7 +813,7 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
         break;
     case 0x19:
         if (M2C_FIELD(arg0, u32 *, 4) & 8) {
-            M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFFFFF7;
+            ((EventState8014 *)arg0)->flags &= ~8u;
             M2C_FIELD(arg0, s32 *, 0x1E8) = -1;
             M2C_FIELD(arg0, s32 *, 0x4C) = 2;
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F30;
@@ -3769,26 +3769,27 @@ void fn_80152358(void *arg0, s32 arg1) {
 #pragma pop
 
 #pragma use_lmw_stmw on
-#pragma peephole off
+#pragma peephole on
 s32 fn_801523E0(void *arg0,s32 arg1,s32 arg2) {
  s32 fn_801CC1D4(s32); s32 fn_801CC084(s32);
  s32 fn_801535BC(void*,void*); s32 fn_80153604(s32,void*);
  s32 fn_800B0A58(void*,s32,s32,s32);
  s32 last=M2C_FIELD(arg1,s32*,0x94);
  s32 first;
- s32 n=fn_801CC1D4(last);
+ s32 ordinal=fn_801CC1D4(last);
+ s32 n;
  s32 found,result;
  if((u32)(arg2-4)<=1){if(fn_801535BC(arg0,(void*)arg1))return 17;if(fn_80153604((s32)arg0,(void*)arg1))return 16;}
- if(n==0)return -1;
+ if(ordinal==0)return -1;
  switch(fn_801CC084(last)){
- case 0:first=10;last=52;break;
- case 1:n=n-7;first=52;last=88;break;
- case 2:n=n-23;first=88;last=92;break;
- case 3:n=n-24;first=92;last=357;break;
- case 4:n=n-110;first=357;last=405;break;
- case 5:n=n-134;first=405;last=479;break;
- case 6:n=n-203;first=479;last=480;break;
- case 7:n=n-204;first=480;last=515;break;
+ case 0:n=ordinal;first=10;last=52;break;
+ case 1:n=ordinal-7;first=52;last=88;break;
+ case 2:n=ordinal-23;first=88;last=92;break;
+ case 3:n=ordinal-24;first=92;last=357;break;
+ case 4:n=ordinal-110;first=357;last=405;break;
+ case 5:n=ordinal-134;first=405;last=479;break;
+ case 6:n=ordinal-203;first=479;last=480;break;
+ case 7:n=ordinal-204;first=480;last=515;break;
  default:return -1;
  }
  result=0;found=0;
