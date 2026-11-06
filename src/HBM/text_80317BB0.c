@@ -1,5 +1,29 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma cplusplus on
+struct HBMControl {
+virtual void s0();
+virtual void s1();
+virtual void s2();
+virtual void s3();
+virtual void s4();
+virtual void s5();
+virtual void s6();
+virtual void s7();
+virtual void s8();
+virtual void s9();
+virtual void s10();
+virtual void s11();
+virtual void s12();
+virtual void s13();
+virtual void s14();
+virtual void s15();
+virtual void s16();
+virtual HBMControl *FindControl(void *);
+virtual void SetEnabled(s32);
+};
+#pragma cplusplus reset
+
 #pragma push
 #pragma sdata_threshold 0
 extern const f32 lbl_803D8424[];
@@ -1623,8 +1647,8 @@ void fn_8034B4F0(void *,s32);
 M2C_UNK fn_8034B0C0(void *);
 void OSSetAlarm(void *,s64,void (*)(void *,void *));
 void fn_803198B0(void);
-void *alarm;
 s32 channel;
+void *alarm;
 channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
@@ -1636,11 +1660,7 @@ M2C_FIELD(arg0, u8 *, 0x42) = 0;
 M2C_FIELD(arg0, u8 *, 0x43) = 0;
 }
 }
-return;
-}
-if (M2C_FIELD(arg0, u8 *, 0x42)) {
-M2C_FIELD(arg0, u8 *, 0x43) = 0;
-if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x34)) / (*(u32*)0x800000F8/4/1000) >= 480000) {
+} else if (M2C_FIELD(arg0, u8 *, 0x42) && (M2C_FIELD(arg0, u8 *, 0x43) = 0, ((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x34)) / (*(u32*)0x800000F8/4/1000) >= 480000)) {
 channel = M2C_FIELD(arg0, s32 *, 0);
 M2C_FIELD(arg0, u8 *, 0x42) = 0;
 M2C_FIELD(arg0, u8 *, 0x43) = 0;
@@ -1652,11 +1672,7 @@ fn_8034B0C0(alarm);
 OSSetAlarm(alarm, (*(u32*)0x800000F8/4/1000)*1000, (void (*)(void *,void *))fn_803198B0);
 M2C_FIELD(arg0, u8 *, 0x41) = 1;
 }
-return;
-}
-}
-if (M2C_FIELD(arg0, u8 *, 0x41)) return;
-if (fn_802C1A60(channel) > 0x55) return;
+} else if (!M2C_FIELD(arg0, u8 *, 0x41) && fn_802C1A60(channel) <= 0x55) {
 channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_802C3C40(channel) != 0) {
 fn_802C3C90(channel, 2, 0);
@@ -1665,6 +1681,7 @@ fn_8034B4F0(alarm, channel);
 fn_8034B0C0(alarm);
 OSSetAlarm(alarm, (*(u32*)0x800000F8/4/1000)*1000, (void (*)(void *,void *))fn_803198B0);
 M2C_FIELD(arg0, u8 *, 0x41) = 1;
+}
 }
 }
 
@@ -2815,8 +2832,8 @@ void fn_8031D380(void *arg0, s32 *arg1) {
     extern void *lbl_80422FB8;
     extern const s32 lbl_803D8110[];
     extern void *lbl_80423A50[];
-    s32 i, j, k;
-    void **names;
+    s32 i, k, j;
+    void **row, **names;
     void *p;
 
     for (i = 0; i < 4; i++) {
@@ -2843,8 +2860,9 @@ void fn_8031D380(void *arg0, s32 *arg1) {
             M2C_FIELD(arg0, u8 *, i + 0x80) = 0;
         }
     }
-    for (j = 0; j < 4; j++) {
-        names = lbl_80423A50 + j * 4;
+    row = lbl_80423A50;
+    for (j = 0; j < 4; j++, row += 4) {
+        names = row;
         for (k = 0; k < 4; k++) {
             p = CallBinder13(M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10), names[k], 1);
             M2C_FIELD(p, u8 *, 0xCF) = M2C_FIELD(p, u8 *, 0xCF) & 0xFE;
