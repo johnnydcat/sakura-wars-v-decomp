@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
@@ -1007,6 +1008,22 @@ void fn_802DBEAC(void) {
 void fn_802DBF14(void) {
     s32 fn_802E46A0(u8, u8 *, void *);
     fn_802E46A0(4, lbl_804D8B74 + 0x95, 0);
+}
+
+void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
+    s16 *fn_802D5A20(s32);
+    void fn_802D8E14(void *, void *);
+    M2C_UNK fn_802D92C0(s32);
+    u8 *p = (u8 *)fn_802D5A20(0x14);
+
+    if (p != NULL) {
+        *(u16 *)p = 0x109;
+        p[0xE] = arg1;
+        *(u16 *)(p + 0x10) = arg2;
+        p[0x12] = arg3;
+        fn_802D8E14(p + 8, arg0);
+        fn_802D92C0((s32)p);
+    }
 }
 
 void fn_802DC8BC(s32 arg0) {
@@ -2253,8 +2270,8 @@ void fn_802EBAB8(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u1
 
 s32 fn_802EBCB4(u8 *a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,u16*,2)=9; M2C_FIELD(p,u16*,4)=0;
+ BtePacket *packet=fn_802D5BC0(2); u8 *p=(u8*)packet; if(!p)return 0;
+ packet->length=9; packet->offset=0;
  p[8]=12;p[9]=4;p[10]=6;
  p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];
  fn_802E96E8(p);return 1;
@@ -2341,6 +2358,22 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
     fn_802E96E8(p);
     return 1;
 }
+
+s32 fn_802ECD38(u8 b) {
+    void *fn_802D5BC0(s32);
+    void fn_802E96E8(void *);
+    u8 *p = fn_802D5BC0(2);
+    if (!p) return 0;
+    *(u16 *)(p + 2) = 4;
+    *(u16 *)(p + 4) = 0;
+    p[8] = 0xA;
+    p[9] = 0xC;
+    p[10] = 1;
+    p[11] = b;
+    fn_802E96E8(p);
+    return 1;
+}
+
 #pragma pop
 void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
     void fn_802E96E8(void *);
@@ -2360,12 +2393,10 @@ void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
 }
 
 s32 fn_802ECFCC(u8 *a, u8 b) {
-    void fn_802E96E8(void *);
     void *fn_802D5BC0(s32);
+    void fn_802E96E8(void *);
     u8 *p = fn_802D5BC0(2);
-    if (p == NULL) {
-        return 0;
-    }
+    if (!p) return 0;
     *(u16 *)(p + 2) = 10;
     *(u16 *)(p + 4) = 0;
     p[8] = 0x12;
