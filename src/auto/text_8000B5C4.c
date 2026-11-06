@@ -1437,32 +1437,32 @@ void *fn_800D9798();
 void *fn_800D980C();
 M2C_UNK fn_800D9CB4(s32);
 extern u8 lbl_803DDD20[];
-register void *dst;
-register void *src;
-register u8 *p;
+void *dst;
+void *src;
 s32 value;
 u32 size;
+s32 p;
 if (arg0 == NULL) return 0;
-p = (u8 *)arg0 + 0x40000;
+p = (s32)arg0 + 0x40000;
 fn_8000ECA8(lbl_803DDD20 + 0x3E, M2C_FIELD(p, u16 *, 0x2A04));
 if (M2C_FIELD(p, u8 *, 0x2A08) == 0) return 0;
 fn_800D9CB4(M2C_FIELD(p, s32 *, 0x2A0C));
 if (M2C_FIELD(p, u8 *, 0x2A0B) == 0) {
-dst = p + 0x2A14;
+dst = (void *)(p + 0x2A14);
 src = fn_800D9724();
 size = fn_800D9760();
 if (size > 0x106E0) return 0;
 fn_8037EDD0(src, dst, 0x106E0);
 } else {
-dst = p + 0x2A14;
+dst = (void *)(p + 0x2A14);
 src = fn_800D980C();
 size = fn_800D9848();
 if (size > 0x11C0) return 0;
 fn_8037EDD0(src, dst, 0x11C0);
-dst = p + 0x3BD4;
+dst = (void *)(p + 0x3BD4);
 if (fn_80213EA0() > 0x11C0) return 0;
 if (fn_80213DF0(dst) == 0) return 0;
-dst = p + 0x4D94;
+dst = (void *)(p + 0x4D94);
 src = fn_800D9798();
 size = fn_800D97D4();
 if (size > 0xE360) return 0;
@@ -6083,7 +6083,6 @@ M2C_UNK fn_80014458(s32 arg0) {
     s32 t2;
     s32 s;
     s32 y;
-    s32 h440;
 
     if (lbl_8056FD04 == 0) {
         lbl_8056FD04 = 1;
@@ -6099,8 +6098,7 @@ M2C_UNK fn_80014458(s32 arg0) {
         M2C_FIELD(arg0, s32 *, 0x440) = fn_8000D7B8(t1);
         s = fn_8000D7B8(t2);
         M2C_FIELD(arg0, s32 *, 0x444) = s;
-        h440 = M2C_FIELD(arg0, s32 *, 0x440);
-        fn_802A45B0((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154, h440, t1, s, t2);
+        fn_802A45B0((u8 *) arg0 + 0x2E0, (u8 *) arg0 + 0x154, M2C_FIELD(arg0, s32 *, 0x440), t1, s, t2);
         if (fn_802A25B0((u8 *) arg0 + 0x154) == 0) {
             OSPanic(lbl_803B6F6C + 0x91, 0xEB0, lbl_803B6F6C + 0xD3);
         }
@@ -6111,9 +6109,6 @@ M2C_UNK fn_80014458(s32 arg0) {
     }
 }
 #pragma dont_inline off
-#pragma scheduling reset
-#pragma opt_propagation reset
-#pragma global_optimizer reset
 #pragma opt_common_subs reset
 
 u32 fn_800145BC(char *arg0) {
