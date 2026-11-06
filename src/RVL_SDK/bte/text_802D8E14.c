@@ -1,5 +1,17 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline u8 *BtmFindStoredDevice0A24(void *address) {
+extern u8 lbl_804D8ED8[];
+s32 fn_8021864C(void*,void*,s32);
+s32 i;
+u8 *p=lbl_804D8ED8+0x1f30;
+for(i=0;i<16;i++,p+=0x88)
+if((p[0x76]&0x80) && fn_8021864C(p+0x1c,address,6)==0) return p;
+return 0;
+}
+#pragma pop
 extern u8 lbl_8041BFCC[],lbl_8041C01C[];
 #pragma push
 #pragma global_optimizer off
@@ -1634,6 +1646,8 @@ fn_802D9560((void**)(lbl_804D8CA8+0x228));
 fn_802DE3E0(p,0x1707,&sp8);
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802DCD18(void *arg0, void *arg1) {
     extern u8 lbl_804D8CA8[], lbl_8041AC00[], lbl_8041AC30[];
     extern u8 *lbl_8056F6D0;
@@ -1678,8 +1692,7 @@ void fn_802DCD18(void *arg0, void *arg1) {
     }
     if (status != 0) fn_802DE3E0(p, 0x1707, &status);
 }
-
-#pragma global_optimizer off
+#pragma pop
 void fn_802DCEAC(u8 *arg0,u8 *arg1) {
 M2C_UNK memset(void*,s32,s32); void fn_802DE3E0(void*,s32,void*); void fn_802DEA70(u8*); void fn_802DEC00(void);
 s32 fn_802EEB70(u32); u32 fn_802EEC38(u32); void fn_802EEE7C(void*,u8);
