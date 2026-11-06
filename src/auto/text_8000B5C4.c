@@ -37830,12 +37830,12 @@ void fn_80063B44(void *arg0) {
  flags=M2C_FIELD(q,s32*,0x64);
  if(flags&1) { fn_80063A94(arg0,M2C_FIELD(arg0,s32*,0xF0)-1); return; }
  if(flags&2) { fn_80063A94(arg0,M2C_FIELD(arg0,s32*,0xF0)+1); return; }
- if((M2C_FIELD(q,s32*,0x54)&0x200020) && M2C_FIELD(arg0,s32*,0x34)) {
+ if(((u64)M2C_FIELD(q,u32*,0x54)&0x200020) && M2C_FIELD(arg0,s32*,0x34)) {
  void *parent=M2C_FIELD(arg0,void**,0xE0);
  fn_80063A94(parent,M2C_FIELD(parent,s32*,0xF0));
  fn_80063A78((struct VTask *)parent);
  }
- } else if((M2C_FIELD(M2C_FIELD(p,void**,0x28),s32*,0x54)&0x100010) && M2C_FIELD(arg0,s32*,0x34)) {
+ } else if(((u64)M2C_FIELD(M2C_FIELD(p,void**,0x28),u32*,0x54)&0x100010) && M2C_FIELD(arg0,s32*,0x34)) {
  fn_80063A94(arg0,0);
  fn_80063A78((struct VTask *)arg0);
  }
