@@ -1880,11 +1880,14 @@ void fn_80369EA0(void *arg0, s32 arg1, void *arg2) {
 #pragma optimization_level 3
 #pragma opt_propagation off
 void fn_80369F88(Struct80369F88 *arg0) {
-    s32 a = 4;
-    s32 b = 7;
-    s32 max = 6;
-    s32 i;
     void *obj;
+    s32 i;
+    s32 b;
+    s32 a;
+    s32 max;
+    a = 4;
+    b = 7;
+    max = 6;
     for (i = 0; i < 8; i++) {
         obj = M2C_FIELD((u8 *)arg0 + i * 4, void **, 0xC);
         if (obj != NULL) {
