@@ -7280,11 +7280,13 @@ void fn_80192BB0(s32 arg0) {
 }
 
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" void *fn_80192BB8(void *arg0) {
 extern u8 lbl_80405854[];
 extern s32 lbl_8056FF48;
 extern f32 lbl_80573420;
-
+void *obj;
+ActorVt *child;
 fn_801BE204(arg0);
 M2C_FIELD(arg0,u8**,0x10)=lbl_80405854;
 M2C_FIELD(arg0,u8**,0x34)=lbl_80405854+0x38;
@@ -7298,13 +7300,13 @@ M2C_FIELD(arg0,f32*,0x70)=0.0f;
 M2C_FIELD(arg0,s32*,0x6C)=0;
 fn_801B1148(M2C_FIELD(arg0,s32*,0x4C),2,0,-1);
 Actor_fn_801B3A84(M2C_FIELD(arg0,void**,0x4C),0x283C);
-{ void *obj=M2C_FIELD(arg0,void**,0x4C);
-ActorVt *child=M2C_FIELD(obj,ActorVt**,0x468);
+obj=M2C_FIELD(arg0,void**,0x4C);
+child=M2C_FIELD(obj,ActorVt**,0x468);
 if(child!=0) { child->v11(); M2C_FIELD(obj,s32*,0x468)=0; }
-}
 M2C_FIELD(arg0,ActorVt**,0x4C)->v18(0x43);
 return arg0;
 }
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 void fn_80192CA0(void *arg0) {
