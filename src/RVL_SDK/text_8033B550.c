@@ -6197,6 +6197,97 @@ u16 OSSetFontEncode(u16 encode) {
     return old;
 }
 
+s32 fn_80352CA0(void *arg0, s32 arg1, s32 arg2);
+
+static inline void ReadROM8034F800(void *buf, s32 length, s32 offset) {
+    s32 len;
+    while (length > 0) {
+        len = (length <= 0x100) ? length : 0x100;
+        length -= len;
+        while (!fn_80352CA0(buf, len, offset)) {
+        }
+        offset += len;
+        buf = (u8 *)buf + len;
+    }
+}
+
+static inline u32 GetFontSize8034F800(u8 *buf) {
+    if (buf[0] == 'Y' && buf[1] == 'a' && buf[2] == 'y') {
+        return *(u32 *)(buf + 4);
+    }
+    return 0;
+}
+
+s32 fn_8034F800(s32 arg0, s32 encode, void *font) {
+    s32 fn_80352CA0(void *, s32, s32);
+    extern const u32 lbl_805755B0;
+    extern const u32 lbl_805755B4;
+    u8 *img = (u8 *)arg0;
+    s32 size;
+    u8 *p;
+    s32 off;
+    s32 len;
+    s32 n;
+
+    if (encode == 1) {
+        p = img;
+        off = 0x1AFF00;
+        len = 0x4D000;
+        while (len > 0) {
+            n = 0x100;
+            if (len <= 0x100) n = len;
+            len -= n;
+            while (!fn_80352CA0(p, n, off)) {
+            }
+            off += n;
+            p += n;
+        }
+    } else {
+        p = img;
+        off = 0x1FCF00;
+        len = 0x3000;
+        while (len > 0) {
+            n = 0x100;
+            if (len <= 0x100) n = len;
+            len -= n;
+            while (!fn_80352CA0(p, n, off)) {
+            }
+            off += n;
+            p += n;
+        }
+    }
+    if (img[0] == 'Y' && img[1] == 'a' && img[2] == 'y') {
+        size = M2C_FIELD(img, s32 *, 4);
+    } else {
+        size = 0;
+    }
+    if (size == 0) {
+        return 0;
+    }
+    fn_8034F580(img, font);
+    if (encode == 1) {
+        u32 mark[2];
+        s32 code;
+        s32 sheet, rem, row, col;
+        u8 *image;
+        s32 y;
+        mark[0] = lbl_805755B0;
+        mark[1] = lbl_805755B4;
+        code = fn_8034F440(encode, 0x54);
+        sheet = code / (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
+        rem = code - sheet * (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
+        row = rem / M2C_FIELD(font, u16 *, 0x1A);
+        col = rem - row * M2C_FIELD(font, u16 *, 0x1A);
+        row *= M2C_FIELD(font, u16 *, 0x12);
+        col *= M2C_FIELD(font, u16 *, 0x10);
+        image = (u8 *)font + M2C_FIELD(font, u32 *, 0x24) + (u32)(sheet * M2C_FIELD(font, u32 *, 0x14)) / 2;
+        for (y = 4; y < 8; y++) {
+            *(u16 *)(image + ((M2C_FIELD(font, u16 *, 0x1E) / 8) * 32 / 2) * ((row + y) / 8) + (col / 8) * 16 + ((row + y) % 8) * 2 + (col % 8) / 4) = ((u16 *)mark)[y - 4];
+        }
+    }
+    return size;
+}
+
 s32 fn_8034FB10(void *arg0, s32 arg1) {
  M2C_UNK fn_8034FC30();
  extern u16 lbl_8056F948;
