@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct LoggingBuffersAsync { char message[256]; char header[256]; char record[256]; } LoggingBuffersAsync;
 extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_80570858,*lbl_80570854;
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
@@ -4968,6 +4969,85 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     }
 }
 
+#pragma push
+#pragma global_optimizer off
+#pragma opt_common_subs off
+#pragma dont_inline on
+void asyncRoutine(s32 result) {
+s32 fn_80310300(s32,s32,s32,void *,void *);
+M2C_UNK fn_803103B0(s32,s32,s32,void *,void *);
+M2C_UNK fn_80310480(s32,s32,s32,void *,void *);
+s32 fn_80310540(s32,void *,void *);
+s32 fn_8021E40C(void *);
+s32 fn_8021AD08(char *,u32,const char *,...);
+void fn_8021C474(char *,const char *,s32);
+void *fn_80348DF0(void);
+u64 OSGetTime(void);
+void fn_80354AB0(s64,void *);
+M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
+extern char s_message_804EDC40[],lbl_80427974[];
+extern s32 s_stage_805706B4,lbl_8056F8E0;
+extern void (*s_callback_805706B0)(s32);
+s32 calendar[10];
+char name[64];
+s32 len,stage;
+char *header,*record;
+char *base=s_message_804EDC40;
+stage=++s_stage_805706B4;
+if(stage==2){
+if(result>=0){
+lbl_8056F8E0=result;
+if(fn_80310300(result,0,0,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+}else if(s_callback_805706B0)s_callback_805706B0(0);
+}
+else if(stage==3){
+if(result==0){
+if(fn_803103B0(lbl_8056F8E0,(s32)(base+0x100),0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+}else if(s_callback_805706B0)s_callback_805706B0(0);
+}
+else if(stage==4){
+if(result==0x100){
+if(fn_80310300(lbl_8056F8E0,0,0,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+}else if(s_callback_805706B0)s_callback_805706B0(0);
+}
+else if(stage==5){
+if(result==0){
+header=base+0x100;
+header[0xff]=0;
+result=fn_8021E40C(header);
+memset(base+0x200,0x20,0xfe);
+fn_80354AB0(OSGetTime(),calendar);
+fn_8021C474(name,(char *)fn_80348DF0()+7,0x11);
+name[8]='-';name[17]=0;
+len=fn_8021AD08(base+0x200,0x100,lbl_80427974,result%63+1,calendar[5],calendar[4]+1,calendar[3],calendar[2],calendar[1],calendar[0],name,s_message_804EDC40);
+if(len<0x100){record=base+0x200;record[len]=' ';}
+record=base+0x200;
+record[0xfe]=13;record[0xff]=10;
+if(fn_80310480(lbl_8056F8E0,(s32)(base+0x200),0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+}else if(s_callback_805706B0)s_callback_805706B0(0);
+}
+else if(stage==6){
+if(result==0x100){
+if(fn_80310300(lbl_8056F8E0,fn_8021E40C(base+0x100)<<8,0,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+}else if(s_callback_805706B0)s_callback_805706B0(0);
+}
+else if(stage==7){
+if(result==(fn_8021E40C(base+0x100)<<8)){
+if(fn_80310480(lbl_8056F8E0,(s32)(base+0x200),0x100,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+}else if(s_callback_805706B0)s_callback_805706B0(0);
+}
+else if(stage==8){
+if(result==0x100){
+if(fn_80310540(lbl_8056F8E0,(void *)asyncRoutine,0)!=0){if(s_callback_805706B0)s_callback_805706B0(0);}
+}else if(s_callback_805706B0)s_callback_805706B0(0);
+}
+else if(stage==9){
+if(result==0){lbl_8056F8E0=-255;if(s_callback_805706B0)s_callback_805706B0(1);}
+else if(s_callback_805706B0)s_callback_805706B0(0);
+}
+}
+#pragma pop
+
 void __OSGetIOSRev(void *arg0)
 {
   u32 temp_r9;
@@ -9317,6 +9397,78 @@ void fn_80355780(void) {
     void PlayRecordCallback_80355790(M2C_UNK, M2C_UNK);
     PlayRecordCallback_80355790(0, 0);
 }
+
+#pragma push
+#pragma dont_inline on
+#pragma use_lmw_stmw off
+#pragma optimization_level 4
+#pragma global_optimizer off
+#pragma use_frame_pointer off
+#pragma opt_unroll_loops off
+void PlayRecordCallback_80355790(s32 result,s32 unused){
+extern u8 lbl_804EEE20[],lbl_80435360[];
+extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
+extern u32 lbl_805707D0,lbl_805707D4;
+u8 *base=lbl_804EEE20;
+s32 error=0;
+u32 sum,i;
+PlayRecordLastError_805707CC=result;
+if(PlayRecordTerminate_805707C0){PlayRecordTerminated_805707C4=1;return;}
+if(!PlayRecordRetry_805707C8){
+switch(PlayRecordState_8056F960){
+case 0:PlayRecordState_8056F960=1;break;
+case 1:
+if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(base+0x80);OSSetAlarm(base+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);return;}
+if(result==0){if(!PlayRecordGet_805707B8)PlayRecordState_8056F960=2;else PlayRecordState_8056F960=4;}
+else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=7;return;}break;
+case 2:
+if((u32)result==128){PlayRecordGet_805707B8=1;{u64 time=M2C_FIELD(base,u64*,0x60);lbl_805707D4=(u32)time;lbl_805707D0=(u32)(time>>32);}PlayRecordState_8056F960=3;}
+else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
+case 3:
+if(!result)PlayRecordState_8056F960=4;else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
+case 4:PlayRecordState_8056F960=5;break;
+case 5:
+if((u32)result==128){
+if((s64)(OSGetTime()-(((u64)lbl_805707D0<<32)|lbl_805707D4))>(s64)((u64)(*(u32*)0x800000F8>>2)*300))PlayRecordState_8056F960=6;
+else PlayRecordState_8056F960=3;
+}else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
+case 6:
+if(PlayRecordError_805707BC){PlayRecordState_8056F960=7;return;}
+if(!result){{u64 time=M2C_FIELD(base,u64*,0x60);lbl_805707D4=(u32)time;lbl_805707D0=(u32)(time>>32);}PlayRecordState_8056F960=1;}
+else{PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;}break;
+default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
+}
+}
+PlayRecordRetry_805707C8=0;
+switch(PlayRecordState_8056F960){
+case 1:error=fn_80347E10((s32)lbl_80435360,(s32)(base+0xB0),3,(s32)PlayRecordCallback_80355790,base+0x13C);break;
+case 2:error=fn_80347230((s32*)(base+0xB0),(s32)base,128,(s32)PlayRecordCallback_80355790,base+0x13C);break;
+case 3:error=fn_803473A0((s32*)(base+0xB0),0,0,(s32)PlayRecordCallback_80355790,base+0x13C);break;
+case 4:OSCreateAlarm(base+0x80);OSSetAlarm(base+0x80,(u64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
+case 5:
+M2C_FIELD(base,u64*,0x60)=OSGetTime();
+sum=0;for(i=1;i<32;i++)sum+=((u32*)base)[i];
+*(u32*)base=sum;
+error=fn_80347320((s32*)(base+0xB0),(s32)base,128,(s32)PlayRecordCallback_80355790,base+0x13C);break;
+case 6:error=fn_80348000(base+0xB0,(s32)PlayRecordCallback_80355790,base+0x13C);break;
+}
+if(error){
+if(error==-3){OSCreateAlarm(base+0x80);OSSetAlarm(base+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);PlayRecordRetry_805707C8=1;}
+else{
+PlayRecordError_805707BC=1;
+switch(PlayRecordState_8056F960){
+case 2:case 3:case 5:
+PlayRecordState_8056F960=6;
+error=fn_80348000(base+0xB0,(s32)PlayRecordCallback_80355790,base+0x13C);
+if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm(base+0x80);OSSetAlarm(base+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);}
+break;
+default:PlayRecordState_8056F960=7;break;
+}
+}
+}
+PlayRecordLastError_805707CC=error;
+}
+#pragma pop
 
 void __OSStartPlayRecord(void) {
     s32 NANDInit(void);
