@@ -4074,6 +4074,7 @@ s32 fn_80342420(s32 arg0) {
     return arg0;
 }
 
+#pragma opt_propagation off
 u32 fn_80342450(void *arg0, u32 arg1, s32 arg2) {
 M2C_UNK fn_803519D0(void *);
 M2C_UNK fn_80351AB0(void *);
@@ -4107,7 +4108,7 @@ M2C_FIELD(arg0,u32 *,0x40)=align;
 if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_80351AB0((u8 *)arg0+0x20);
 return align;
 }
-
+#pragma opt_propagation reset
 void fn_80342570(void *arg0, s32 arg1) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
@@ -7351,11 +7352,10 @@ void fn_8034B0C0(void *alarm) {
     u64 __OSGetSystemTime(void);
     void PPCMtdec(u32);
     extern OSAlarmQueue AlarmQueue_80570700;
-    register s32 enabled;
-    AlarmLink *item=(AlarmLink *)alarm;
     AlarmLink *next;
     AlarmLink *prev;
-    s64 now;
+    s32 enabled;
+    AlarmLink *item=(AlarmLink *)alarm;
     enabled=OSDisableInterrupts();
     if(item->handler==0) { OSRestoreInterrupts(enabled); return; }
     next=item->next;
@@ -10309,6 +10309,7 @@ s32 __OSGetRTCFlags(s32 *arg0) {
     s32 EXISelect(M2C_UNK, M2C_UNK, M2C_UNK);
     s32 EXISync(M2C_UNK);
     M2C_UNK EXIUnlock(M2C_UNK);
+    s32 *out = arg0;
     s32 sp8;
     s32 temp_r31;
     s32 temp_r31_2;
@@ -10330,7 +10331,7 @@ s32 __OSGetRTCFlags(s32 *arg0) {
     temp_r31_5 = temp_r31_4 | (EXISync(0) == 0);
     temp_r31 = temp_r31_5 | (EXIDeselect(0) == 0);
     EXIUnlock(0);
-    *arg0 = sp8;
+    *out = sp8;
     return temp_r31 == 0;
 }
 
