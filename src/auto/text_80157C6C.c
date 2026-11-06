@@ -850,15 +850,11 @@ M2C_UNK fn_801590DC(void *arg0,f32 arg1) {
  if((M2C_FIELD(data,u32*,0x60)&0x10) && !(M2C_FIELD(data,u32*,0xA4)&2) && M2C_FIELD(data,s16*,0x74)<M2C_FIELD(data,s16*,0x72)) {
  s16 divisor=M2C_FIELD(data,s16*,0x7e);
  s16 rem=M2C_FIELD(data,s16*,0x7c)%divisor;
- s16 used=divisor;
- if(rem) used=rem;
- if(level <= (s16)((s16)(M2C_FIELD(data,s16*,0x7c)+(divisor-used))/divisor)) {
+ if(level <= (s16)((s16)(M2C_FIELD(data,s16*,0x7c)+(divisor-(rem ? rem : divisor)))/divisor)) {
  fn_80159420(arg0,0,1,arg1); return;
  }
- used=divisor;
  rem=M2C_FIELD(data,s16*,0x7a)%divisor;
- if(rem)used=rem;
- if(level <= (s16)((s16)(M2C_FIELD(data,s16*,0x7a)+(divisor-used))/divisor)) {
+ if(level <= (s16)((s16)(M2C_FIELD(data,s16*,0x7a)+(divisor-(rem ? rem : divisor)))/divisor)) {
  fn_80159420(arg0,0,3,arg1);return;
  }
  fn_80159420(arg0,0,2,arg1);return;
@@ -909,10 +905,8 @@ M2C_UNK fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     struct Entry804027B8 *e;
 
     e = &lbl_804027B8[arg1];
-    arg0=M2C_FIELD(arg0,void **,0x60);
-    arg1=M2C_FIELD(e,s32 *,8);
-    obj1=((void **)arg0)[arg1];
-    obj2=((void **)arg0)[M2C_FIELD(e,s32 *,0x14)];
+    obj1 = M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(e, s32 *, 0x8)];
+    obj2 = M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(e, s32 *, 0x14)];
     if (e->enabled == 0) {
         return;
     }
