@@ -32,11 +32,10 @@ static inline void CalcFrameAddrB500(u32 stride, u16 y, s32 mode, u16 x, u32 bas
     u32 tmp;
     addr = stride * y + (base + ((x << 1) & ~0x1F));
     *top = addr;
-    if (mode == 0) {
-        addr2 = addr;
-    } else {
-        addr2 = addr + stride;
+    if (mode != 0) {
+        addr += stride;
     }
+    addr2 = addr;
     *bottom = addr2;
     if (odd % 2 == 1) {
         tmp = *top;
