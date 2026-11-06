@@ -5,6 +5,7 @@ extern char lbl_8056F690[6];
 typedef struct TimerGlobals802D69D0 { u8 pad[0x28838]; s32 a,b; s32 table[5][8]; } TimerGlobals802D69D0;
 extern u8 lbl_804AC628[];
 #include "stdarg.h"
+extern const char lbl_8041A7F0[];
 extern u8 lbl_804D5108[56];
 extern u8 lbl_804199DC[];
 extern u8 lbl_804199C0[];
