@@ -26,13 +26,7 @@ now=fn_8028111C(p);
 M2C_FIELD(p,u32*,0x2768)=now>>32;
 M2C_FIELD(p,u32*,0x276C)=now;
 duration=fn_802811F4(p);
-{
-u32 low=M2C_FIELD(p,u32*,0x276C);
-u32 startLow=M2C_FIELD(p,u32*,0x2764);
-u32 high=M2C_FIELD(p,u32*,0x2768);
-u32 startHigh=M2C_FIELD(p,u32*,0x2760);
-elapsed=(((u64)high<<32)|low)-(((u64)startHigh<<32)|startLow);
-}
+elapsed=M2C_FIELD(p,s64*,0x2768)-M2C_FIELD(p,s64*,0x2760);
 rate=M2C_FIELD(p,s32*,0x978);
 M2C_FIELD(p,u64*,0x2770)=duration;
 M2C_FIELD(p,s32*,0x2778)=rate;
