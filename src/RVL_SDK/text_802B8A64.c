@@ -1,6 +1,15 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma force_active on
 static u8 lbl_804AA480[1872];
+static u8 lbl_804AABD0[264];
+static u8 lbl_804AACD8[96];
+static u8 lbl_804AAD38[1128];
+static u8 lbl_804AB1A0[160];
+static s32 lbl_804AB240[104];
+static u8 lbl_804AB3E0[4616];
+#pragma pop
 extern void *lbl_804A6CD0[];
 extern char lbl_80419460[], lbl_80419470[], lbl_80419494[];
 extern s8 lbl_805703C4;
