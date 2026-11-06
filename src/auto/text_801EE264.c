@@ -103,6 +103,8 @@ typedef struct {
     s32 type;
 } Variant;
 
+#define VARIANT_INT(v) ((v)->type == 0 ? (v)->value.i : ((v)->type == 1 ? (s32)(v)->value.f : 0))
+
 static inline s32 VariantInt2E3C(const Variant *v) {
     if (v->type == 0) return v->value.i;
     if (v->type == 1) return (s32)v->value.f;
