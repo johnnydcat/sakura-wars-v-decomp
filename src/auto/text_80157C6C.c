@@ -390,9 +390,9 @@ void fn_80157C6C(s32 arg0) {
     fn_8015709C(arg0 - 0x34);
 }
 
-void fn_80157C74(s32 arg0) {
-    M2C_UNK fn_8015B674(s32);
-    fn_8015B674(arg0 - 0x34);
+void fn_80157C74(s32 arg0, s32 arg1) {
+    void fn_8015B674(void *, s32);
+    fn_8015B674((void *)(arg0 - 0x34), arg1);
 }
 
 #pragma cplusplus on
