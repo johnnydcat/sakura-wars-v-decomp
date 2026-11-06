@@ -232,10 +232,7 @@ void fn_801FBC30(void *arg0) {
  void *pad;
  s32 previous,selected,mask,current,choice;
  u64 buttons;
- if(fn_801E9438(M2C_FIELD(arg0,s32*,0x34),2)==0 && fn_801E9438(M2C_FIELD(arg0,s32*,0x34),3)==0){
- if(fn_801FB870(arg0,6)!=0) goto process_input;
- return;
- process_input:
+ if(fn_801E9438(M2C_FIELD(arg0,s32*,0x34),2) || fn_801E9438(M2C_FIELD(arg0,s32*,0x34),3) || !fn_801FB870(arg0,6))return;
  previous=M2C_FIELD(arg0,s32*,0xA4);pad=(void*)lbl_8043B948[0];
  buttons=M2C_FIELD(pad,u64*,0x60);
  if(((u32)buttons&1)||((u32)(buttons>>32)&1)){
@@ -268,7 +265,6 @@ void fn_801FBC30(void *arg0) {
  fn_801FB838(arg0,6,0);fn_8000CD34(0xF,0,0);
  }
  if(M2C_FIELD(pad,u64*,0x50)&0x82000)fn_801E9030(M2C_FIELD(arg0,s32*,0x34));
- }
 }
 #pragma pop
 
