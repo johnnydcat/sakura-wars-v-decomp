@@ -7513,7 +7513,7 @@ fn_801B3040(result,M2C_FIELD(M2C_FIELD(arg0,void**,0x46c),s32*,0x90),-1);
 break;
 case 14:
 if(M2C_FIELD(arg0,void**,0x4d0)) {fn_801B3A84((s32)arg0,0x4e20);M2C_FIELD(arg0,void**,0x4d0)=0;}
-allocated=(s32)fn_8001787C(0x94);if(allocated)return (s32)fn_800FEF04((void*)allocated,arg0,arg1,arg2,arg3);return allocated;
+allocated=(s32)fn_8001787C(0x94);if(allocated)allocated=(s32)fn_800FEF04((void*)allocated,arg0,arg1,arg2,arg3);return allocated;
 case 21:allocated=(s32)fn_8001787C(0x84);if(allocated)return (s32)fn_800FF1FC((void*)allocated,arg0,arg1,arg2,arg3);return allocated;
 }
 return 0;
