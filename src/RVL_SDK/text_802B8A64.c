@@ -1231,13 +1231,13 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  extern u8 lbl_804A6660[];
  s32 enabled;
  void *timing;
- s32 x,maxX,y,parity,divisor,bottom2,bottom,origin,extra;
+ s32 x,maxX,y,parity,divisor,bottom2,bottom,limit,extra;
  s32 stride,words,adjustedY,fieldMode;
  u16 active,py,ph; s16 yo;
  u32 dirty,ratio,changed;
- s32 limit,top2,top;
+ s32 top,top2,origin;
  s32 width;
- u16 srcWidth,dispWidth,panX;
+ u16 srcWidth,dispWidth,panX,scaledWidth;
  u8 pitch,offset;
  enabled=OSDisableInterrupts();
  M2C_FIELD(lbl_804A66D8,u16*,0x16)=arg0;
@@ -1270,14 +1270,15 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom2)/divisor;
  srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);dispWidth=M2C_FIELD(lbl_804A66D8,u16*,4);width=srcWidth;
  if(M2C_FIELD(lbl_804A66D8,s32*,0x44)) width=(u16)width*2;
- if((u16)width<dispWidth) {
- ratio=(((u32)(u16)width<<8)+dispWidth-1)/dispWidth;
+ scaledWidth=width;
+ if(scaledWidth<dispWidth) {
+ ratio=(((u32)scaledWidth<<8)+dispWidth-1)/dispWidth;
  dirty=lbl_80570278;
  lbl_8057027C|=0x04000000;lbl_80570278=dirty;
  dirty=lbl_80570278;
  M2C_FIELD(lbl_804A6660,u16*,0x4A)=ratio|0x1000;
  lbl_8057027C|=0x80;
- M2C_FIELD(lbl_804A6660,u16*,0x70)=width;
+ M2C_FIELD(lbl_804A6660,u16*,0x70)=scaledWidth;
  lbl_80570278=dirty;
  } else {
  dirty=lbl_80570278;
@@ -7806,7 +7807,7 @@ s32 fn_802D78C0(s32 arg0){
 }
 
 s32 fn_802D78F0(s32 arg0){
- void fn_802D7290(u16);
+ s32 fn_802D7290();
  fn_802D7290((u16)(arg0-8-M2C_FIELD(lbl_804D5108,u16*,0x12)));return 0;
 }
 
