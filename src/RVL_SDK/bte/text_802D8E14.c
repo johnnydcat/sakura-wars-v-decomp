@@ -1521,7 +1521,6 @@ void fn_802DC8BC(s32 arg0) {
 }
 
 #pragma push
-#pragma scheduling 750
 void fn_802DC8C8(u8 *arg0) {
  void fn_802EE83C(void);
  u8 fn_802EE880(s32);
