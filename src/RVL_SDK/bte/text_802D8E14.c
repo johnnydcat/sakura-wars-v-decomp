@@ -12777,7 +12777,7 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     void fn_802F97BC(s32, s32, s16 *);
     M2C_UNK fn_802F9978(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9AA0(M2C_UNK, M2C_UNK, s16 *);
-    M2C_UNK fn_802F9C14(M2C_UNK, M2C_UNK, s16 *);
+    void fn_802F9C14(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9D34(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9E4C(M2C_UNK, M2C_UNK, s16 *);
     u32 state;
@@ -12978,7 +12978,7 @@ void fn_802F9AA0(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma push
 #pragma scheduling on
 #pragma global_optimizer off
-M2C_UNK fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
+void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], lbl_8041F364[], lbl_8041F238[];
     void fn_802FB9D4(void *, s32, s32);
     void fn_802FB924(void *, s32);
