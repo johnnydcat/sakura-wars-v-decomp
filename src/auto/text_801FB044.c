@@ -698,6 +698,9 @@ void fn_801FCCD0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
 }
 
+typedef struct { s32 hi, lo; } Pair801FDDD4;
+typedef union { u64 v; Pair801FDDD4 i; } Value801FDDD4;
+
 void fn_801FCCDC(Table801FCCDC *arg0, s32 arg1, s16 arg2) {
     void fn_800179FC(void *, const char *, ...);
     extern const char lbl_803C8D50[];
