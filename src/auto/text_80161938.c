@@ -885,8 +885,23 @@ M2C_FIELD(arg0,u32*,0x1AC)=0;
 for(s32 i=0;i<4;++i) { VChild *p=M2C_FIELD(arg0,VChild**,0x198); if(p) {p->destroy(); M2C_FIELD(arg0,VChild**,0x198)=0;} arg0=(u8*)arg0+4; }
 return 1;
 }
+extern "C" void *fn_8000FBB0(s32);
+extern "C" s32 fn_801C113C(void *);
+extern "C" M2C_UNK fn_801C8F18(void *);
+extern "C" s32 fn_801CC084(s32);
+extern "C" s32 fn_801CC6C0(s32);
+extern "C" s32 fn_801CC724(s32);
+extern "C" void fn_8039E270(void *, s32);
+extern "C" M2C_UNK fn_8039E28C(void *);
+extern "C" M2C_UNK fn_8039E338(void *, void *, void *);
+extern "C" M2C_UNK fn_8039E3D0(void *, void *, void *);
+extern "C" M2C_UNK fn_8039E544(void *, void *);
+extern "C" M2C_UNK fn_803A0ED0(void *, void *, void *);
+extern "C" void fn_803A11D0(void *, void *, void *);
+extern "C" void fn_803A1100(void *, void *);
+extern "C" void fn_803A12B0(void *, void *, f32);
 
-void fn_80162FC8(void *arg0) {
+extern "C" void fn_80162FC8(void *arg0) {
 extern QuatA040 lbl_803C4968, lbl_803C4958;
 extern const f32 lbl_80573138, lbl_8057313C, lbl_80573140, lbl_80573144, lbl_80573148;
 void *fn_8000FBB0(s32);
