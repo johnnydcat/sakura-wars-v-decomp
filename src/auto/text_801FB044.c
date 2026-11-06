@@ -3,6 +3,41 @@
 static inline u32 SwapWord801FB(u32 value) { return __rlwimi(__rlwimi(__rlwimi(value<<24,value,8,8,15),value,24,16,23),value,8,24,31); }
 #pragma push
 #pragma dont_inline off
+void *fn_803AF448(void *);
+void fn_8037D0E8(void *, s32);
+s32 fn_803ACD98(s32 *, s32, s32, s32);
+s32 strlen(s32);
+static inline void PushIntArg801FD(void *list, s32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
+static inline void PushFloatArg801FD(void *list, f32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 1; M2C_FIELD(q, f32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
+static inline void *PushStringArg801FD(void *list, const s8 *name) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    s32 len;
+    M2C_FIELD(q, s32 *, 4) = 1; M2C_FIELD(q, s32 *, 0x10) = 2;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (name && *name) {
+        len = strlen((s32)name);
+        if (!name || len <= 0) str = NULL;
+        else str = (void *)fn_803ACD98((s32 *)(q + 8), (s32)name, len, 0);
+        M2C_FIELD(q, void **, 8) = str;
+    } else M2C_FIELD(q, void **, 8) = NULL;
+    return q;
+}
 static inline s32 AnimationAtEnd801F(void *p) { return M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124); }
 #pragma pop
 
@@ -166,7 +201,8 @@ s32 fn_801E6190(s32);void fn_801E7A70(s32);void fn_801FB8AC(void*);void fn_801FB
 M2C_UNK fn_8037EDD0(void*,void*,s32);
 extern const f32 lbl_805745C8,lbl_805745CC,lbl_805745D0,lbl_805745D4;
 extern const char lbl_803C8CD8[];extern s32 lbl_8043B948[];
-u32 state,a,sb,sa,b,flags;
+u32 state,a,sa,flags;
+s32 b,sb;
 void *part,*p,*obj,*resource;
 s32 size,i;
 void *cursor;
@@ -181,8 +217,8 @@ if(obj){part=fn_800BE474(resource,1);obj=fn_800B82D0(obj,arg0,fn_800BE474(resour
 M2C_FIELD(arg0,void**,0x38)=obj;if(!obj)goto error;
 a=M2C_FIELD(fn_800BE474(resource,3),u32*,8);
 b=M2C_FIELD(fn_800BE474(resource,3),u32*,4);
-sa=__rlwimi(__rlwimi(__rlwimi(a<<24,a,8,8,15),a,24,16,23),a,8,24,31);
-b=__rlwimi(__rlwimi(__rlwimi(b<<24,b,8,8,15),b,24,16,23),b,8,24,31);
+sa=SwapWord801FB(a);
+b=SwapWord801FB(b);
 size=b+sa;
 obj=fn_80010E2C(size,0);M2C_FIELD(arg0,void**,0x98)=obj;if(!obj)goto error;
 fn_8037EDD0(M2C_FIELD(arg0,void**,0x98),fn_800BE474(resource,3),size);
