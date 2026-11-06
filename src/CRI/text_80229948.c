@@ -17,7 +17,7 @@ static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
 #pragma dont_inline off
 static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
-u8 *entry;s32 len;u32 i;
+u32 i;s32 len;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
 for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return *(u8**)((u32)(i*16)+(base+0x150));i++;entry+=16;if(i>=32)return 0;}
 }
@@ -20378,12 +20378,12 @@ p[2]=v|0x880A; p[3]=v|0x880A;
 p[4]=v|0xA809; p[5]=v|0xA809; p[6]=v|0xA809; p[7]=v|0xA809;
 p+=8;
 }
-for(j=0x90;j>=0x80;j-=16) {
-*p++=j|7; *p++=j|7;
-*p++=j|0xA00A; *p++=j|0xA00A;
-*p++=j|0x8809; *p++=j|0x8809; *p++=j|0x8809; *p++=j|0x8809;
-*p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808;
-
+for(i=0,j=0x90;i<2;i++,j-=16) {
+p[0]=j|7; p[1]=j|7;
+p[2]=j|0xA00A; p[3]=j|0xA00A;
+p[4]=j|0x8809; p[5]=j|0x8809; p[6]=j|0x8809; p[7]=j|0x8809;
+p[8]=j|0xA808; p[9]=j|0xA808; p[10]=j|0xA808; p[11]=j|0xA808; p[12]=j|0xA808; p[13]=j|0xA808; p[14]=j|0xA808; p[15]=j|0xA808;
+p+=16;
 }
 q=lbl_80472E40;
 *q++=0x240; *q++=0x240;
@@ -20392,14 +20392,15 @@ q=lbl_80472E40;
 *q++=0x44;*q++=-22459;
 *q++=0x33;*q++=0x8835;*q++=-22476; *q++=-22476;
 *q++=0x23;*q++=0x8825;*q++=-22492; *q++=-22492;
-for(k=0x10;k>0;k-=16) {
+for(i=0,k=0x10;i<1;i++,k-=16) {
 *q++=k|1; *q++=k|1;
 *q++=k|0xA004; *q++=k|0xA004;
 *q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803;
 *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802;
 }
 }
-#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
 void fn_8025BA74(void) {
 s32 i; u32 value; s16 *p;
 p=(s16*)lbl_80472E80;
