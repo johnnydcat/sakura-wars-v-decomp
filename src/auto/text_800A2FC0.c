@@ -1,5 +1,20 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct D3F94Pad { unsigned pad; };
+struct D3F94Vt {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8(int);
+};
+struct D3F94Obj : D3F94Pad, D3F94Vt {};
+#pragma cplusplus reset
 extern u8 lbl_8056F4B0[8];
 #pragma push
 #pragma dont_inline off
@@ -1098,11 +1113,12 @@ s32 fn_800A3568(s32 arg0, s32 *arg1, u8 *arg2, u32 arg3) {
     u32 size, t, u;
 
     if (arg3 >= 0x10) {
+        u = 0x10000000;
         M2C_FIELD(arg2, u32 *, 0) = 0x53504552;
-        M2C_FIELD(arg2, u32 *, 8) = 0x10000000;
+        M2C_FIELD(arg2, u32 *, 8) = u;
         M2C_FIELD(arg2, u16 *, 0xE) = 0;
         M2C_FIELD(arg2, u16 *, 0xC) = 0;
-        p = (u8 *)arg2 + (((M2C_FIELD(arg2, u32 *, 8) >> 24) | ((M2C_FIELD(arg2, u32 *, 8) >> 8) & 0xFF00)) | ((M2C_FIELD(arg2, u32 *, 8) << 24) | ((M2C_FIELD(arg2, u32 *, 8) << 8) & 0xFF0000)));
+        p = (u8 *)arg2 + (((u >> 24) | ((u >> 8) & 0xFF00)) | ((u << 24) | ((u << 8) & 0xFF0000)));
         arg3 -= 0x10;
         if (fn_8009BE50((void *)(arg0 + 0x34), (s32 *)arg1[0], arg1[1], p, arg3) >= 0) {
             u = M2C_FIELD(p, u32 *, 8);
@@ -13211,6 +13227,7 @@ void fn_800BD648(void *arg0) {
     s32 fn_802C3460(void);
     s32 fn_8037F874(s32);
     u8 fn_8037F970(s32);
+    const u32 *timing = (const u32 *)lbl_8043B210;
     s32 state;
     s32 i;
     u32 interval;
@@ -13237,7 +13254,7 @@ void fn_800BD648(void *arg0) {
         M2C_FIELD(arg0,u8*,0x7E) = 1;
         M2C_FIELD(arg0,u32*,0x78) = 2;
     case 2:
-        interval = 6U / (u32)lbl_8043B210[0];
+        interval = 6U / timing[0];
         if (interval == 0) interval = 1;
         if (M2C_FIELD(arg0,s32*,0x88) != 0) interval = 1;
         if (M2C_FIELD(arg0,u8*,0x7C) % interval == 0) {
@@ -13252,8 +13269,8 @@ void fn_800BD648(void *arg0) {
             next = M2C_FIELD(arg0,u8*,0x7D) + 1;
             M2C_FIELD(arg0,u8*,0x7D) = next;
             if ((s32)next >= M2C_FIELD(arg0,u16*,0x34)) {
-                round = M2C_FIELD(arg0,u8*,0x7E) + 1;
                 M2C_FIELD(arg0,u8*,0x7D) = 0;
+                round = M2C_FIELD(arg0,u8*,0x7E) + 1;
                 M2C_FIELD(arg0,u8*,0x7E) = round;
                 if ((s32)round > M2C_FIELD(arg0,u16*,0x36)) fn_800BDAF4(arg0);
             }
