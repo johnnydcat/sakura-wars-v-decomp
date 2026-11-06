@@ -625,7 +625,7 @@ if(multiply) SetColF_8003E18C(out,a*other.a,r*other.r,g*other.g,b*other.b);
 else SetColF_8003E18C(out,a+other.a,r+other.r,g+other.g,b+other.b);
 }
 
-static inline void CombineColorShared8003AC5C(ColF_8003E18C *out,ColF_8003E18C *other, f32 a,f32 r,f32 g,f32 b,u32 packed,s32 multiply) {
+static inline void CombineColorShared8003AC5C(ColF_8003E18C *out,ColF_8003E18C *other, f32 a,f32 b,f32 g,f32 r,u32 packed,s32 multiply) {
 UnpackColor8003AC5C(other,packed);
 if(multiply) SetColF_8003E18C(out,a*other->a,r*other->r,g*other->g,b*other->b);
 else SetColF_8003E18C(out,a+other->a,r+other->r,g+other->g,b+other->b);
@@ -21057,7 +21057,7 @@ void fn_8003ABE4(void *arg0, void *arg1) {
 #pragma push
 #pragma dont_inline off
 u32 fn_8003AC5C(void *arg0,f32 time) {
-ColF_8003E18C color;
+ColF_8003E18C color,other;
 void *data=M2C_FIELD(arg0,void**,0x2c);
 s32 count,i;
 f32 *prev,*next;
@@ -21083,12 +21083,12 @@ SetColF_8003E18C(&color,ReadSwapF32(&next[4]),ReadSwapF32(&next[1]),ReadSwapF32(
 }
 done:
 mode=M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),u32*,0x64);
-if(ABDA_SWAP32(mode)==2){
-CombineColor8003AC5C(&color,color.a,color.r,color.g,color.b,PackColor8003AC5C(M2C_FIELD(arg0,ColF_8003E18C**,0x28)),0);
-}else if(ABDA_SWAP32(mode)==3){
-CombineColor8003AC5C(&color,color.a,color.r,color.g,color.b,PackColor8003AC5C(M2C_FIELD(arg0,ColF_8003E18C**,0x28)),1);
+if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),u32*,0x64))==2){
+CombineColorShared8003AC5C(&color,&other,color.a,color.r,color.g,color.b,PackColor8003AC5C(M2C_FIELD(arg0,ColF_8003E18C**,0x28)),0);
+}else if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),u32*,0x64))==3){
+CombineColorShared8003AC5C(&color,&other,color.a,color.r,color.g,color.b,PackColor8003AC5C(M2C_FIELD(arg0,ColF_8003E18C**,0x28)),1);
 }
-if(ABDA_SWAP32(mode)!=0){
+if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),u32*,0x64))!=0){
 if(color.a>lbl_805711C8)color.a=lbl_805711C8;
 if(color.a<lbl_805711C0)color.a=lbl_805711C0;
 if(color.r>lbl_805711C8)color.r=lbl_805711C8;
