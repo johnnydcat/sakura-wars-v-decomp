@@ -1,7 +1,9 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef u8 HidSendResult;
+#pragma pack(push, 1)
 typedef struct BtePortParameters { u8 bytes[9]; } BtePortParameters;
+#pragma pack(pop)
 extern u8 lbl_8041ED50[];
 extern u8 lbl_8041D0F0[];
 typedef struct BteClassOfDevice { u8 bytes[3]; } BteClassOfDevice;
@@ -5285,6 +5287,43 @@ case 6: fn_802F2A4C(p,event,data); break;
 case 7: fn_802F2CA8(p,event,data); break;
 case 8: fn_802F2E8C(p,event,data); break; } }
 
+void fn_802F318C(void *arg0) {
+    void *fn_802D5BC0(s32);
+    M2C_UNK fn_802D5CB0(s32);
+    u8 *fn_802F551C(void *);
+    u8 *fn_802F5348(void *);
+    u8 fn_802F5634(void);
+    void fn_802D8D90(void *,s16,s32);
+    extern u8 lbl_804DBFA0[],lbl_8041E5B8[],lbl_8041E5D8[];
+    u8 *buffer;
+    u8 *p;
+    buffer=fn_802D5BC0(2);
+    if(buffer) {
+        p=fn_802F551C(arg0);
+        if(!p) {
+            p=fn_802F5348(arg0);
+            if(!p) {
+                fn_802EBAB8(buffer,arg0,0x14);
+                if(lbl_804DBFA0[0]>=1) fn_802D8780((void *)0x80000,lbl_8041E5B8);
+            } else {
+                u8 mode=fn_802F5634();
+                p[0x30]=mode;
+                fn_802EBA58(buffer,arg0,mode);
+                *(s32 *)(p+4)=3;
+                fn_802D8D90(p+0x10,2,60);
+            }
+        } else if(*(s32 *)(p+4)==3 || *(s32 *)(p+4)==1) {
+            fn_802EBA58(buffer,arg0,p[0x30]);
+            *(s32 *)(p+4)=3;
+        } else if(*(s32 *)(p+4)==5) {
+            fn_802EBAB8(buffer,arg0,0x15);
+        } else {
+            if(lbl_804DBFA0[0]>=1) fn_802D8780((void *)0x80000,lbl_8041E5D8);
+            fn_802D5CB0((s32)buffer);
+        }
+    }
+}
+
 #pragma push
 #pragma opt_loop_invariants off
 void fn_802F3518(void *arg0, s32 arg1, u8 arg2) {
@@ -6875,6 +6914,7 @@ void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
  case 4:
  fn_802D5CB0((s32)arg2);
  break;
+ case 1:case 2:case 3:case 5:case 6:case 7:case 8:case 10:case 11:case 13:
  default:
  if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,str+0x1C8,arg1);
  break;
