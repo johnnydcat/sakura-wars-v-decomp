@@ -16,6 +16,7 @@ struct VObj10_800B14F4 {
     virtual void v10();
     virtual void v14();
 };
+static inline void VCall14_800B14F4(void *p) { ((VObj10_800B14F4 *)p)->v14(); }
 #pragma cplusplus reset
 static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(src,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(src,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
 M2C_UNK fn_8001788C(s32,void*,...);
@@ -12169,8 +12170,8 @@ M2C_UNK fn_800BBD30(s32 arg0) {
     f32 fn_800BB714(void *, u8 *, BB714Arg, s32, s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     u8 *first;
-    s32 i;
     s32 n;
+    s32 i;
 
     i = M2C_FIELD(arg0, s32 *, 0x84);
     M2C_FIELD(M2C_FIELD(arg0, ElemBBD30 **, 0x18)[i].unk0, u8 *, M2C_FIELD(arg0, s32 *, 0x88) * 2) = 0xA;
