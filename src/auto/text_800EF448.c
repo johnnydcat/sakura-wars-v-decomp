@@ -14088,6 +14088,32 @@ void fn_8010692C(void *arg0) {
     }
 }
 
+static inline void Actor_SetColor69BC(void *p, f32 r, f32 g, f32 b, f32 a) {
+    M2C_FIELD(p, f32 *, 0xBC) = r;
+    M2C_FIELD(p, f32 *, 0xC0) = g;
+    M2C_FIELD(p, f32 *, 0xC4) = b;
+    M2C_FIELD(p, f32 *, 0xC8) = a;
+    M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+}
+
+static inline void Actor_SetRot69BC(void *p, s32 x, s32 y, s32 z) {
+    M2C_FIELD(p, s32 *, 0xEC) = x;
+    M2C_FIELD(p, s32 *, 0xF0) = y;
+    M2C_FIELD(p, s32 *, 0xF4) = z;
+    M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+}
+
+static inline void Actor_SetRot4_69BC(void *p, s32 x, s32 y, s32 z, s32 w) {
+    M2C_FIELD(p, s32 *, 0xEC) = x;
+    M2C_FIELD(p, s32 *, 0xF0) = y;
+    M2C_FIELD(p, s32 *, 0xF4) = z;
+    M2C_FIELD(p, s32 *, 0xF8) = w;
+    M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
+}
+
 void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer off
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
