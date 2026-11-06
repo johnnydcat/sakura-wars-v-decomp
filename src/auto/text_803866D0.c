@@ -3751,7 +3751,7 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
 }
 
 void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
- f32 *out=(f32 *)arg0, *a=(f32 *)arg1, *b=(f32 *)arg2;
+ f32 *out=(f32 *)arg0; const f32 *a=(const f32 *)arg1, *b=(const f32 *)arg2;
  extern const f32 lbl_80575958, lbl_8057595C;
  f32 s;
  if(t>lbl_8057595C) t=lbl_8057595C; else if(t<lbl_80575958) t=lbl_80575958;
@@ -6114,8 +6114,6 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  return total;
 }
 
-#pragma opt_propagation off
-#pragma opt_propagation off
 s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     typedef struct { f32 x, y, z; u32 c; } V;
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
@@ -6138,7 +6136,7 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             for (j = 0; j < arg3; j++) {
                 src = &((V *)arg1)[k + j];
                 {
-                    f64 z, y, x;
+                    f32 z, y, x;
                     x = src->x;
                     y = src->y;
                     z = src->z;
@@ -6157,8 +6155,6 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return total;
 }
-#pragma opt_propagation reset
-#pragma opt_propagation reset
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
@@ -9658,17 +9654,16 @@ f32 fn_8039AE80(u32 arg0) {
     return (f32) arg0;
 }
 
-#pragma dont_inline on
+#pragma opt_propagation off
 void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
     u32 base=(u64)(u32)arg0+offset;
-    u32 b, type, value;
     s32 displacement;
     s32 index=0;
     while(size>0 && p) {
-        b=*p++;
-        type=b&0xC0;
-        value=b&0x3F;
+        u32 b=*p++;
+        u32 type=b&0xC0;
+        u32 value=b&0x3F;
         size--;
         if(type==0x40) {
             index+=value;
@@ -9693,7 +9688,7 @@ void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
         }
     }
 }
-#pragma dont_inline reset
+#pragma opt_propagation reset
 void fn_8039AFEC(u8 *arg0, s32 arg1) {
     void fn_80382D68(s32, s32);
     void fn_8039AEA4(void *, u8 *, s32, s64, s32);
