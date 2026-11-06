@@ -9,8 +9,8 @@ static inline void ClearMEM2ArenaRange(u32 start, u32 size) {
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
     len = size;
-    DCZeroRange((u8*)start, len);
     if (len > 0x40000) flush = start + (len - 0x40000); else flush = start;
+    DCZeroRange((u8*)start, len);
     DCFlushRange((void*)flush, 0x40000);
 }
 void __OSContextInit(void);
