@@ -2895,6 +2895,7 @@ extern "C" void fn_802A0320(void *arg0, s32 arg1) {
  M2C_FIELD(arg0,f32*,0xD8) = t * rate;
 }
 
+#pragma opt_strength_reduction off
 #pragma cplusplus on
 extern "C" void fn_802A0590(void *arg0) {
 s32 fn_802A7B20(void);
@@ -2907,9 +2908,10 @@ M2C_UNK fn_802A1450(void *);
 M2C_UNK fn_802A1780(void *,s32);
 M2C_UNK fn_802A1E30(void *);
 extern f32 lbl_805750E8,lbl_805750EC,lbl_805750F8;
-s32 i,offset;
+s32 i;
 void *p,*part,*part2,*walk;
-s32 first,count;
+s32 first;
+s32 offset,count;
 
 offset=0;first=0;
 do{
@@ -2955,6 +2957,7 @@ count++;M2C_FIELD(arg0,s32*,0x160)++;
 M2C_FIELD(arg0,f32*,0xE0)=lbl_805750EC;
 }
 #pragma cplusplus reset
+#pragma opt_strength_reduction reset
 
 #pragma cplusplus reset
 
