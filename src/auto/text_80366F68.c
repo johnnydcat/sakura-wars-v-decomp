@@ -8435,8 +8435,8 @@ extern "C" void fn_80375A18(ObjVt18 *arg0) {
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-extern "C" void fn_80375A28(V2Derived68 *arg0) {
-    arg0->b10();
+extern "C" void fn_80375A28(Obj *arg0) {
+    arg0->slot8();
 }
 #pragma cplusplus reset
 
