@@ -252,11 +252,11 @@ static inline BOOL isSame(s8 *path, s8 *string) {
         a = *string++;
         big = TRUE;
         if ((u32)a <= 0xFF) big = FALSE;
-        if (!big) a = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[a];
+        a = big ? a : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[a];
         b = *path++;
         big = TRUE;
         if ((u32)b <= 0xFF) big = FALSE;
-        if (!big) b = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[b];
+        b = big ? b : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[b];
         if (a != b) {
             return FALSE;
         }
@@ -803,6 +803,101 @@ void __DVDFSInit(void) {
     if (FstStart_80570490 != NULL) {
         MaxEntryNum_80570488 = FstStart_80570490[0].length;
         FstStringStart_8057048C = (char *) &FstStart_80570490[MaxEntryNum_80570488];
+    }
+}
+
+s32 fn_803039D0(const char *pathPtr) {
+    extern FSTEntry *FstStart_80570490;
+    extern char *FstStringStart_8057048C;
+    extern s32 lbl_80570478;
+    extern s32 __DVDLongFileNameFlag;
+    extern char lbl_8056F750[8];
+    extern char lbl_804201C8[];
+    void OSPanic(const char *, int, const char *, ...);
+    u32 dirLookAt;
+    u32 i;
+    const char *origPathPtr = pathPtr;
+    const char *extentionStart;
+    BOOL illegal;
+    BOOL extention;
+    const char *ptr;
+    s32 isDir;
+    u32 length;
+
+    dirLookAt = lbl_80570478;
+
+    while (1) {
+        if (*pathPtr == '\0') {
+            return (s32)dirLookAt;
+        } else if (*pathPtr == '/') {
+            dirLookAt = 0;
+            pathPtr++;
+            continue;
+        } else if (*pathPtr == '.') {
+            if (*(pathPtr + 1) == '.') {
+                if (*(pathPtr + 2) == '/') {
+                    dirLookAt = FstStart_80570490[dirLookAt].position;
+                    pathPtr += 3;
+                    continue;
+                } else if (*(pathPtr + 2) == '\0') {
+                    return (s32)FstStart_80570490[dirLookAt].position;
+                }
+            } else if (*(pathPtr + 1) == '/') {
+                pathPtr += 2;
+                continue;
+            } else if (*(pathPtr + 1) == '\0') {
+                return (s32)dirLookAt;
+            }
+        }
+
+        if (__DVDLongFileNameFlag == 0) {
+            extention = FALSE;
+            illegal = FALSE;
+            for (ptr = pathPtr; (*ptr != '\0') && (*ptr != '/'); ptr++) {
+                if (*ptr == '.') {
+                    if ((ptr - pathPtr > 8) || (extention == TRUE)) {
+                        illegal = TRUE;
+                        break;
+                    }
+                    extention = TRUE;
+                    extentionStart = ptr + 1;
+                } else if (*ptr == ' ') {
+                    illegal = TRUE;
+                }
+            }
+            if ((extention == TRUE) && (ptr - extentionStart > 3)) {
+                illegal = TRUE;
+            }
+            if (illegal) {
+                OSPanic(lbl_8056F750, 0x1BB, lbl_804201C8, origPathPtr);
+            }
+        } else {
+            for (ptr = pathPtr; (*ptr != '\0') && (*ptr != '/'); ptr++) {
+            }
+        }
+
+        isDir = (*ptr == '\0') ? FALSE : TRUE;
+        length = (u32)(ptr - pathPtr);
+
+        ptr = pathPtr;
+
+        for (i = dirLookAt + 1; i < FstStart_80570490[dirLookAt].length;
+             i = (FstStart_80570490[i].flagsAndName & 0xFF000000) ? FstStart_80570490[i].length : (i + 1)) {
+            if (((FstStart_80570490[i].flagsAndName & 0xFF000000) == 0) && (isDir == TRUE)) {
+                continue;
+            }
+            if (isSame((s8 *)ptr, (s8 *)(FstStringStart_8057048C + (FstStart_80570490[i].flagsAndName & 0xFFFFFF))) == TRUE) {
+                goto next_hier;
+            }
+        }
+        return -1;
+
+    next_hier:
+        if (!isDir) {
+            return (s32)i;
+        }
+        dirLookAt = i;
+        pathPtr += length + 1;
     }
 }
 
@@ -1504,6 +1599,66 @@ void fn_80305500(u32 arg0) {
     }
 }
 
+void fn_80305740(void) {
+M2C_UNK fn_8030B5C0(s32,s32,void*);
+void *memcpy(void*,const void*,unsigned long);
+M2C_UNK DCInvalidateRange(void*,u32);
+M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 OSGetTick(void); s32 fn_80309E60(const char*,const char*); s32 fn_8021864C(void*,s32,s32);
+s32 fn_8030C880(s32); s32 DVDLowUnencryptedRead(void*,u32,u32,void(*)(u32));
+void fn_80305A80(u32); void fn_803063A0(u32);
+extern volatile u32 lbl_805704A0;
+extern u32 lbl_80570524; extern s32 lbl_80570530,lbl_805704D4;
+u8 *base=__DVDTicketViewBuffer_804E1200;
+switch(lbl_80570524) {
+case 3:
+lbl_805704D4=0;
+if(fn_80309E60((char*)base+0x4BC0,M2C_FIELD(lbl_80570530,char**,0x24))) {
+memcpy((void*)IDShouldBe_8057052C,base+0x4BC0,0x20);
+M2C_FIELD(lbl_80570530,s32*,0xC)=1;
+DCInvalidateRange(base+0x4B00,0x20);
+lbl_805704B8=0;fn_8030C880(0);{ M2C_UNK level; u8 *info; s32 tick, offset;
+level=OSDisableInterrupts();
+if(lbl_805704A0>=5)lbl_805704A0=0;
+info=__ErrorInfo;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x1C)=0x21;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x20)=0x10000;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x24)=0x20;
+tick=OSGetTick();offset=lbl_805704A0*0x14;lbl_805704A0=lbl_805704A0+1;
+M2C_FIELD(info+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }DVDLowUnencryptedRead(base+0x4BE0,0x20,0x10000,fn_80305A80);
+} else {{ M2C_UNK level; u8 *info; s32 tick, offset;
+level=OSDisableInterrupts();
+if(lbl_805704A0>=5)lbl_805704A0=0;
+info=__ErrorInfo;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x1C)=0x10;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x20)=0;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x24)=0;
+tick=OSGetTick();offset=lbl_805704A0*0x14;lbl_805704A0=lbl_805704A0+1;
+M2C_FIELD(info+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }fn_8030B5C0(0,0,fn_803063A0);}
+break;
+default:
+if(fn_8021864C(base+0x4BC0,IDShouldBe_8057052C,0x20)) {{ M2C_UNK level; u8 *info; s32 tick, offset;
+level=OSDisableInterrupts();
+if(lbl_805704A0>=5)lbl_805704A0=0;
+info=__ErrorInfo;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x1C)=0x10;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x20)=0;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x24)=0;
+tick=OSGetTick();offset=lbl_805704A0*0x14;lbl_805704A0=lbl_805704A0+1;
+M2C_FIELD(info+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }fn_8030B5C0(0,0,fn_803063A0);}
+else {lbl_805704B8=0;fn_8030C880(0);{ M2C_UNK level; u8 *info; s32 tick, offset;
+level=OSDisableInterrupts();
+if(lbl_805704A0>=5)lbl_805704A0=0;
+info=__ErrorInfo;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x1C)=0x21;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x20)=0x10000;
+M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x24)=0x20;
+tick=OSGetTick();offset=lbl_805704A0*0x14;lbl_805704A0=lbl_805704A0+1;
+M2C_FIELD(info+offset,s32*,0x2C)=tick; OSRestoreInterrupts(level); }DVDLowUnencryptedRead(base+0x4BE0,0x20,0x10000,fn_80305A80);}
+break;
+}
+}
+
 void fn_80305A80(u32 arg0) {
 #pragma dont_inline on
  M2C_UNK OSDisableInterrupts(void);
@@ -2162,17 +2317,27 @@ if(lbl_80570524==32 || lbl_80570524==14 || lbl_80570524==35)lbl_805704B4=0;
 if(lbl_805704B4){
 state=lbl_805704B4;
 if((u32)(state-6)<=1)goto resume;
-if(state==2){M2C_FIELD(block,s32*,12)=11;MotorState_80570510=1;
+if(state==2)goto case2;
+if(state==3)goto case3;
+if(state==4)goto case4;
+if(state==1)goto resume;
+if(state==5)goto case5;
+goto done;
+case2:{M2C_FIELD(block,s32*,12)=11;MotorState_80570510=1;
 if(!lbl_805704C8 && !lbl_805704CC) {lbl_805704C8=1;OSCreateAlarm(lbl_804E5D80);fn_8034B030(lbl_804E5D80,(u32)OSGetTick(),(*(u32*)0x800000F8/4/1000)*100,(void*)fn_80307220);}}
-else if(state==3){M2C_FIELD(block,s32*,12)=4;MotorState_80570510=1;
+goto done;
+case3:{M2C_FIELD(block,s32*,12)=4;MotorState_80570510=1;
 if(!lbl_805704C8 && !lbl_805704CC) {lbl_805704C8=1;OSCreateAlarm(lbl_804E5D80);fn_8034B030(lbl_804E5D80,(u32)OSGetTick(),(*(u32*)0x800000F8/4/1000)*100,(void*)fn_80307220);}}
-else if(state==4){M2C_FIELD(block,s32*,12)=5;MotorState_80570510=1;
+goto done;
+case4:{M2C_FIELD(block,s32*,12)=5;MotorState_80570510=1;
 if(!lbl_805704C8 && !lbl_805704CC) {lbl_805704C8=1;OSCreateAlarm(lbl_804E5D80);fn_8034B030(lbl_804E5D80,(u32)OSGetTick(),(*(u32*)0x800000F8/4/1000)*100,(void*)fn_80307220);}}
-else if(state==1){resume:M2C_FIELD(block,s32*,12)=3;fn_80306710();}
-else if(state==5)fn_80309DF0(lbl_8057051C,(void(*)(s32,s32))fn_80304B00);
-lbl_805704B4=0;return;
+goto done;
+resume:{M2C_FIELD(block,s32*,12)=3;fn_80306710();}
+goto done;
+case5:fn_80309DF0(lbl_8057051C,(void(*)(s32,s32))fn_80304B00);
+done:lbl_805704B4=0;return;
 }
-switch(MotorState_80570510){
+switch((u32)MotorState_80570510){
 case 2:if(lbl_805704D0){M2C_FIELD(block,s32*,12)=12;return;}M2C_FIELD(block,s32*,12)=3;fn_80306710();return;
 case 0:M2C_FIELD(block,s32*,12)=1;fn_80307570((void*)lbl_80570530);return;
 default:fn_80306710();return;
