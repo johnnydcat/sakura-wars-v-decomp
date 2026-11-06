@@ -1625,11 +1625,39 @@ void fn_802E4604(void) {
     fn_802E7508(0, 0, 0x1F);
 }
 
+void fn_802E49E4(void) {
+    void (*cb)(void *, s32, s32, s32) = NULL;
+    u8 i = lbl_804D8ED8[0x565];
+
+    if (i != 0x80 && (lbl_804D8ED8[0x558 + i * 8] & 2)) {
+        cb = *(void (**)(void *, s32, s32, s32))(lbl_804D8ED8 + 0x554 + i * 8);
+    }
+    lbl_804D8ED8[0x558] = 0;
+    lbl_804D8ED8[0x564] = 4;
+    lbl_804D8ED8[0x560] = 0;
+    if (cb != NULL) {
+        cb(lbl_804D8ED8 + 0x3C + lbl_804D8ED8[0x564] * 0x11C, 5, 12, 0);
+    }
+}
+
 void fn_802E4A5C(s32 arg0) {
     M2C_UNK memset(void *, s32, s32);
     u8 *p = lbl_804D8ED8 + arg0 * 0x22 + 0x4CC;
     memset(p, 0, 0x22);
     p[0x20] = 0;
+}
+
+void fn_802E5334(void) {
+    extern u8 lbl_803D7E98[];
+    extern u8 lbl_804D8ED8[];
+    s32 *p = (s32 *) lbl_803D7E98;
+
+    M2C_FIELD(lbl_804D8ED8, u16 *, 0x18F6) = 0xFFFF;
+    M2C_FIELD(lbl_804D8ED8, s32 *, 0x18F8) = p[0];
+    M2C_FIELD(lbl_804D8ED8, s32 *, 0x18FC) = p[1];
+    M2C_FIELD(lbl_804D8ED8, s32 *, 0x1900) = p[2];
+    M2C_FIELD(lbl_804D8ED8, s32 *, 0x1904) = p[3];
+    M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
 }
 
 void fn_802E5D64(void) {
@@ -1827,6 +1855,25 @@ void fn_802ED268(void *arg0, u16 arg1, u16 arg2) {
     M2C_FIELD(arg0, u8 *, 0xD) = arg2;
     M2C_FIELD(arg0, u8 *, 0xE) = arg2 >> 8;
     fn_802E96E8(arg0);
+}
+
+s32 fn_802ED320(s32 arg0) {
+    void *fn_802D5BC0(s32);
+    void fn_802E96E8(void *);
+    void *p;
+
+    p = fn_802D5BC0(2);
+    if (p == NULL) {
+        return 0;
+    }
+    M2C_FIELD(p, u16 *, 2) = 4;
+    M2C_FIELD(p, u16 *, 4) = 0;
+    M2C_FIELD(p, u8 *, 8) = 0x22;
+    M2C_FIELD(p, u8 *, 9) = 0xC;
+    M2C_FIELD(p, u8 *, 0xA) = 1;
+    M2C_FIELD(p, u8 *, 0xB) = arg0;
+    fn_802E96E8(p);
+    return 1;
 }
 
 void fn_802ED394(void *arg0, void *arg1) {
@@ -2028,6 +2075,8 @@ u8 fn_802EE880(s32 arg0) {
  return 0;
 }
 
+#pragma push
+#pragma global_optimizer off
 u32 fn_802EEC38(u32 arg0) {
  u32 fn_802F0FBC(u32); extern u8 lbl_804DBB98[];
  u8 *p;
@@ -2038,6 +2087,7 @@ u32 fn_802EEC38(u32 arg0) {
  p[0xC]=1;
  return fn_802F0FBC(arg0);
 }
+#pragma pop
 
 void fn_802F10B8(void) {
     M2C_UNK fn_802F1280(M2C_UNK);
