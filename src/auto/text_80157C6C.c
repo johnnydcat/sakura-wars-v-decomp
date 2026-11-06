@@ -262,7 +262,7 @@ static inline f32 GetFrameDelta8015(void) {
 static inline f32 GetFrameStep8015(f32 *period) {
     extern const f32 lbl_805730D0;
     f32 dt = GetFrameDelta8015();
-    return lbl_805730D0 / *period * dt;
+    return dt * (lbl_805730D0 / *period);
 }
 
 static inline void UpdateScroll8015(f32 *pos, f32 *out, f32 *period, f32 *base) {
