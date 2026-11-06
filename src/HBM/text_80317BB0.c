@@ -1301,11 +1301,11 @@ void fn_80331270(void *,void *);
 M2C_UNK fn_803427E0(s32,s32);
 M2C_UNK fn_8000D810(void *);
 extern s32 lbl_804E71A8[];
-u8 *end=(u8*)&arg1->next;
+u8 **end=&arg1->next;
 u8 *it=arg1->next;
 u8 *key;
 void *p;
-while(it!=end) {
+while(it!=(u8*)end) {
 p=fn_803312E0(&arg0->list18,NULL);
 key=it-4;
 while(p!=NULL) {
@@ -1609,8 +1609,8 @@ M2C_FIELD(arg0,u8*,0x44)=1;
 if(arg1<4) {
 offset=arg1*0x30;
 base[arg1]=0;
-OSCreateAlarm((base+8)+offset);
-OSCreateAlarm((base+0xc8)+offset);
+{ u8 *alarm = base + 8; OSCreateAlarm(&alarm[offset]); }
+{ u8 *alarm = base + 0xc8; OSCreateAlarm(&alarm[offset]); }
 ((void **)(base+0x188))[arg1]=arg0;
 }
 return arg0;
@@ -2521,7 +2521,8 @@ void fn_8031B700(s32 arg0) {
     fn_803427E0(*(s32 *) lbl_80422F5C, arg0);
 }
 
-void fn_8031B710(HBMSource8031 *arg0) {
+#pragma opt_common_subs off
+void fn_8031B710(const HBMSource8031 *arg0) {
 void fn_8031C0A0(s32);
 s32 fn_8031C140(void);
 void fn_8031C150();
@@ -2559,7 +2560,7 @@ fn_8031C0A0((s32)arg0);
 fn_8031C140();
 fn_8031C150();
 }
-
+#pragma opt_common_subs reset
 void fn_8031B830(void) {
     M2C_UNK fn_8031C140(void);
     M2C_UNK fn_8031C0F0(void);
@@ -3591,7 +3592,7 @@ u8 *obj; u32 data; u8 *p; long chan; u16 val;
 data=((u32 (*)(void *))fn_8034B500)(alarm);
 chan=data>>16;obj=*(u8 **)lbl_804E7368;val=data;
 if(fn_802C3C40(chan)==0 || fn_8031A0D0(M2C_FIELD(obj+chan*4,void **,0x2AC))==0){
-p=obj+chan*0x30+0x528;
+p=0x528+(obj+chan*0x30);
 fn_8034B4F0(p,(chan<<16)|(chan+2));fn_8034B0C0(p);
 OSSetAlarm(p,(*(u32 *)0x800000F8/4/1000)*50,fn_8031F660);
 }else{fn_80319D80(M2C_FIELD(obj+chan*4,void **,0x2AC),val);}
@@ -4276,9 +4277,8 @@ M2C_UNK fn_80323C00(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xB8);
 }
 
-#pragma push
-#pragma sdata_threshold 0
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" void fn_80323C20(void *arg0, u32 arg1) {
     HBMScale2 scale;
     u8 enabled = arg1 != 0;
@@ -4309,8 +4309,8 @@ p = M2C_FIELD(M2C_FIELD(arg0, void **, 584), void **, 0x10); M2C_FIELD(p, f32 *,
         }
     }
 }
+#pragma opt_common_subs reset
 #pragma cplusplus reset
-#pragma pop
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80320D60(s32, s32, void *);
