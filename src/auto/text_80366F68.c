@@ -9233,8 +9233,8 @@ f32 fn_803778A8(f32 *arg0, f32 *arg1, s32 output) {
 }
 #pragma pop
 
-#pragma pop
-f32 fn_80377A4C(f32 *arg0, f32 *arg1, f32 *arg2) {
+#pragma opt_common_subs off
+f32 fn_80377A4C(const f32 *arg0, f32 *arg1, f32 *arg2) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
     f32 fn_803A10FC(f32 *, f32 *);
     f32 fn_8039DF18(f32);
@@ -9253,10 +9253,10 @@ f32 fn_80377A4C(f32 *arg0, f32 *arg1, f32 *arg2) {
 
     fn_803A1100(sp8, arg1 + 4);
     d0 = fn_803A10FC(sp8, arg1);
-    d1 = fn_803A10FC(sp8, arg0);
-    d2 = fn_803A10FC(sp8, arg0 + 4);
+    d1 = fn_803A10FC(sp8, (f32*)arg0);
+    d2 = fn_803A10FC(sp8, (f32*)arg0 + 4);
     if (fn_8039DF18(d2) < lbl_805757BC) {
-        return fn_803778A8(arg0, arg1, 0);
+        return fn_803778A8((f32*)arg0, arg1, 0);
     }
     if (arg2 != NULL) {
         t = (d0 - d1) / d2;
@@ -9270,7 +9270,7 @@ f32 fn_80377A4C(f32 *arg0, f32 *arg1, f32 *arg2) {
     }
     return lbl_805757B0;
 }
-
+#pragma opt_common_subs reset
 f32 fn_80377B68(f32 *arg0, f32 *arg1, f32 *arg2) {
     s32 fn_80379434(s32, s32);
     M2C_UNK fn_803A1018(s32, void *, void *);
