@@ -6089,13 +6089,13 @@ void fn_80015A54(void) {
 }
 
 #pragma cplusplus on
-s32 fn_80015A9C(void) {
+extern "C" void fn_803B0F10(void);
+extern "C" void fn_803AB6AC(s32);
+extern "C" void fn_803AB704(s32);
+extern "C" void fn_800BC71C(void);
+extern "C" void fn_8035FCF4(u32);
+extern "C" s32 fn_80015A9C(void) {
     void fn_8000E96C(void);
-    void fn_803B0F10(void);
-    void fn_803AB6AC(s32);
-    void fn_803AB704(s32);
-    void fn_800BC71C(void);
-    void fn_8035FCF4(u32);
     void fn_803AB75C(s32);
     void fn_800BC730(void);
     void fn_8038C2B0(void);
@@ -14517,10 +14517,10 @@ void fn_8002F328(void *arg0, f32 dt) {
  raw=M2C_FIELD(data,f32*,8);
  if(lbl_80571104==ReadSwapF32(&raw)) M2C_FIELD(state,f32*,4)=M2C_FIELD(state,f32*,0xC);
  else {
- curve=ReadSwapF32(&M2C_FIELD(data,f32*,0xC));
+ curve=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));
  shape=M2C_FIELD(data,u32*,0x10);
- duration=ReadSwapF32(&raw);
- elapsed=ReadSwapF32(&raw)-M2C_FIELD(state,f32*,0x14);
+ duration=SwapF32p_8004747C(&raw);
+ elapsed=SwapF32p_8004747C(&raw)-M2C_FIELD(state,f32*,0x14);
  kind=M2C_FIELD(data,u32*,4);
  scale=fn_800232F0(arg0,SwapU32_80048E44(kind),SwapU32_80048E44(shape),elapsed,duration,curve);
  
@@ -24558,18 +24558,18 @@ void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     }
     id = ((u32 *)p)[1];
     fn_8036AFF0(arg2, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24));
-    rz = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[7]));
-    ry = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[6]));
+    rz = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[7])),
+    ry = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[6])),
     rx = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[5]));
-    z = SwapF32p_8004747C(&p[4]);
-    y = SwapF32p_8004747C(&p[3]);
+    z = SwapF32p_8004747C(&p[4]),
+    y = SwapF32p_8004747C(&p[3]),
     x = SwapF32p_8004747C(&p[2]);
     *(s32 *)&t.y = 0; *(s32 *)&t.x = 0; *(s32 *)&t.z = 0; t.w = 0;
     t.x = x; t.y = y; t.z = z;
     fn_8039E338((s32)mtx, (s32)mtx, (s32)&t);
     fn_8039EA48((s32)mtx, (s32)mtx, rx, ry, rz);
-    z = SwapF32p_8004747C(&p[10]);
-    y = SwapF32p_8004747C(&p[9]);
+    z = SwapF32p_8004747C(&p[10]),
+    y = SwapF32p_8004747C(&p[9]),
     x = SwapF32p_8004747C(&p[8]);
     *(s32 *)&s.y = 0; *(s32 *)&s.x = 0; *(s32 *)&s.z = 0; s.w = 0;
     s.x = x; s.y = y; s.z = z;
@@ -32281,6 +32281,7 @@ void fn_80067E64(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma global_optimizer on
+#pragma dont_inline off
 #pragma use_lmw_stmw off
 void fn_80067EE0(void *arg0,s32 arg1) {
 extern u8 lbl_8043BA68[192];
@@ -32339,9 +32340,6 @@ sp10.unk0=((VSelect65AAC*)obj)->v15(&sp8);sp10.unk4=1;
 }
 }
 }
-#pragma dont_inline on
-#pragma global_optimizer reset
-#pragma use_lmw_stmw reset
 
 
 #pragma push
