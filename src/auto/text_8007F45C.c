@@ -264,44 +264,44 @@ extern "C" void *fn_8007F9D4(void *,s32);
 extern "C" void *fn_8007FA0C(void *,void *,s32);
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus on
 extern "C" void fn_8007FD54(void *arg0,void *arg1,s8 *arg2) {
 s32 len,v;
-void *q;
-void *p;
+ScriptEvent *q;
+ScriptEvent *p;
 void *str;
 s32 count,i;
 Obj **list;
 void *node;
-p=fn_803AF448(arg1);
-M2C_FIELD(p,s32*,4)=1; M2C_FIELD(p,s32*,0x10)=2;
-str=M2C_FIELD(p,void**,8);
+p=(ScriptEvent*)fn_803AF448(arg1);
+p->unk4=1; p->unk10=2;
+str=p->str;
 if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
 if(arg2 && *arg2) {
 len=strlen(arg2);
 if(!arg2 || len<=0) str=0;
-else str=fn_803ACD98((u8*)p+8,arg2,len,0);
-M2C_FIELD(p,void**,8)=str;
-} else M2C_FIELD(p,void**,8)=0;
+else str=fn_803ACD98(&p->str,arg2,len,0);
+p->str=str;
+} else p->str=0;
 v=M2C_FIELD(arg0,s32*,0x3D0);
-q=fn_803AF448(p);
-M2C_FIELD(q,s32*,4)=0; M2C_FIELD(q,s32*,0x10)=0; M2C_FIELD(q,s32*,0xC)=v;
-str=M2C_FIELD(q,void**,8);
+q=(ScriptEvent*)fn_803AF448(p);
+q->unk4=0; q->unk10=0; q->unkC=v;
+str=q->str;
 if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
-M2C_FIELD(q,void**,8)=0;
+q->str=0;
 v=M2C_FIELD(arg0,s32*,0x98);
-q=fn_803AF448(p);
-M2C_FIELD(q,s32*,4)=0; M2C_FIELD(q,s32*,0x10)=0; M2C_FIELD(q,s32*,0xC)=v;
-str=M2C_FIELD(q,void**,8);
+q=(ScriptEvent*)fn_803AF448(p);
+q->unk4=0; q->unk10=0; q->unkC=v;
+str=q->str;
 if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
-M2C_FIELD(q,void**,8)=0;
+q->str=0;
 v=(u16)M2C_FIELD(arg0,u32*,4);
-q=fn_803AF448(p);
-M2C_FIELD(q,s32*,4)=0; M2C_FIELD(q,s32*,0x10)=0; M2C_FIELD(q,s32*,0xC)=v;
-str=M2C_FIELD(q,void**,8);
+q=(ScriptEvent*)fn_803AF448(p);
+q->unk4=0; q->unk10=0; q->unkC=v;
+str=q->str;
 if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
-M2C_FIELD(q,void**,8)=0;
+q->str=0;
 fn_80093760((u8*)arg0+0x9C,p);
 count=fn_8007FAB4(arg0);
 list=(Obj**)__alloca(count*4);
@@ -536,6 +536,48 @@ M2C_FIELD(arg0,s32*,0x58)++;break;
 case 1:f=0;fn_8009429C(arg0,&f);break;
 }
 }
+
+#pragma global_optimizer off
+void fn_800805CC(void *arg0) {
+ void *fn_8007F9D4(void*,s32);void *fn_8007FA0C(void*,void*,s32);void fn_8007F7F8(void*,u32);
+ void fn_8009429C(void*,s32*);void fn_80094904(void*,void*,s32);void fn_8009497C(void*,void*,s32,s32*);
+ void fn_80094A08(void*,void*,s32,s32*,s32*);void fn_80094A88(void*,void*,s32,s32*,s32*,s32*);
+ void *fn_800A6B60(void);void *fn_800A3CB4(void*,s32);
+ s32 a,b,c,d,e,f,zero;
+ void *node,*next,*object;
+ s32 handle;
+ switch(M2C_FIELD(arg0,s32*,0x58)){
+ case 0:
+ if(M2C_FIELD(arg0,s32*,0x34)<4)M2C_FIELD(arg0,s32*,0x44)=-1;
+ if(M2C_FIELD(arg0,s32*,0x34)<5)M2C_FIELD(arg0,s32*,0x48)=0;
+ for(node=fn_8007F9D4(arg0,M2C_FIELD(arg0,s32*,0x44));node;node=fn_8007FA0C(arg0,node,M2C_FIELD(arg0,s32*,0x44)))
+ if(M2C_FIELD(node,u32*,4)&0x80000000)return;
+ fn_8007FB18(arg0,M2C_FIELD(arg0,s32*,0x3c)!=0);
+ for(node=fn_8007F9D4(arg0,M2C_FIELD(arg0,s32*,0x44));node;node=fn_8007FA0C(arg0,node,M2C_FIELD(arg0,s32*,0x44))){
+ if(M2C_FIELD(node,u32*,4)&0x8000){
+ M2C_FIELD(node,u32*,4)|=0x4000;
+ switch(M2C_FIELD(arg0,s32*,0x34)){
+ case 0:fn_80094904(arg0,node,0x1061005);break;
+ case 1:a=M2C_FIELD(arg0,s32*,0x38);fn_8009497C(arg0,node,0x1061005,&a);break;
+ case 2:c=M2C_FIELD(arg0,s32*,0x3c);b=M2C_FIELD(arg0,s32*,0x38);fn_80094A08(arg0,node,0x1061005,&b,&c);break;
+ default:f=M2C_FIELD(arg0,s32*,0x40);e=M2C_FIELD(arg0,s32*,0x3c);d=M2C_FIELD(arg0,s32*,0x38);fn_80094A88(arg0,node,0x1061005,&d,&e,&f);break;
+ }
+ }
+ }
+ M2C_FIELD(arg0,s32*,0x58)++;break;
+ case 1:
+ node=fn_8007F9D4(arg0,-1);
+ while(node){
+ if((M2C_FIELD(node,u32*,4)&0x40)&&(M2C_FIELD(node,u32*,4)&0x4000)){
+ next=fn_8007FA0C(arg0,node,-1);fn_8007F7F8(arg0,M2C_FIELD(node,u32*,0xa0));node=next;
+ }else{M2C_FIELD(node,u32*,4)&=~0x4000;node=fn_8007FA0C(arg0,node,-1);}
+ }
+ handle=M2C_FIELD(arg0,s32*,0x48);
+ if(handle){object=fn_800A3CB4(fn_800A6B60(),handle);if(object)M2C_FIELD(object,s32*,0x1c)--;}
+ zero=0;fn_8009429C(arg0,&zero);break;
+ }
+}
+#pragma global_optimizer reset
 
 #pragma dont_inline on
 void fn_80080854(void *arg0) {
