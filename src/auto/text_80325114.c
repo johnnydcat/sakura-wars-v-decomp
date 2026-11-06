@@ -217,6 +217,7 @@ void fn_80327390(s32 *);
 M2C_UNK fn_80325E70(u8 *, s32, s32);
 M2C_UNK fn_803150E0(u8 *, s32, s32);
 void fn_803285E0(void *, u32, u32, u32, u32, u32, u32, u32, u8, u8, u8, u8);
+M2C_UNK memset(void *, s32, s32);
 extern void (*lbl_80423F20[])(void *);
 }
 
