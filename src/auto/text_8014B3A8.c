@@ -956,7 +956,170 @@ extern "C" s32 fn_801CC49C(void *, void *);
 extern "C" s32 fn_800B8BF4(void *, s32);
 extern "C" void fn_8039759C(void *, s32);
 extern "C" void fn_8039E528(void *, void *);
+struct Rec8014 { s32 key; u32 count; s32 pad[2]; };
+struct RecTable8014 { u8 pad[0xB7C]; u32 num; Rec8014 *recs; };
+static inline Rec8014 *findRec8014(RecTable8014 *tbl, s32 key) {
+    u32 i;
+    for (i = 0; i < tbl->num; i++) {
+        if (tbl->recs[i].key == key) {
+            return &tbl->recs[i];
+        }
+    }
+    return 0;
+}
 extern "C" void fn_8014D63C(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+    extern void *lbl_8056FF68;
+    extern const f32 lbl_80572F30, lbl_80572F44, lbl_80572F4C, lbl_80572F50;
+    struct Rec { s32 key; u32 count; s32 pad[2]; };
+    s32 q[8];
+    u8 buf[0x20];
+    f32 mtx[3][4];
+    f32 vec[4];
+    u32 tag;
+    SceneObj8014 *scene;
+    s32 busy;
+    s32 r;
+    void *tbl;
+    struct Rec *e;
+    u32 n;
+    u32 i;
+    s32 key;
+    s32 count;
+    u32 id;
+    s32 j;
+    s32 k;
+    AttachObj8014 *obj;
+    void *child;
+
+    busy = 0;
+    scene = M2C_FIELD(lbl_8056FFBC, SceneObj8014 **, 0x68);
+    if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
+        busy = 1;
+    }
+    if (busy) {
+        M2C_FIELD(arg0, u32 *, 4) |= 2;
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F30;
+        return;
+    }
+    M2C_FIELD(arg0, u32 *, 4) &= ~2;
+    fn_8014E5D0(arg0);
+    if (scene == NULL) {
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F30;
+        return;
+    }
+    M2C_FIELD(arg0, s32 *, 0x194) = 0;
+    M2C_FIELD(arg0, s32 *, 0x198) = 0;
+    M2C_FIELD(arg0, s32 *, 0x19C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1A0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1A4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1A8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1AC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
+    if (arg1 == -1) {
+        M2C_FIELD(arg0, f32 *, 0x1F8) = lbl_80572F44;
+        arg1 = M2C_FIELD(arg0, s32 *, 0x50);
+    }
+    r = scene->v40(1);
+    if (M2C_FIELD(scene, s32 *, 0x94) == 1) {
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        if (M2C_FIELD(lbl_8056FF68, s32 *, 0) == 0 || M2C_FIELD(lbl_8056FF68, s32 *, 0) == 0x63) {
+            M2C_FIELD(arg0, s32 *, 0x48) = 1;
+        }
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x48) = 1;
+    }
+    if (M2C_FIELD(scene, u32 *, 0xAC) & 0x400) {
+        M2C_FIELD(arg0, s32 *, 0x19C) = 1;
+    }
+    tbl = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    key = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
+    for (i = 0; i < M2C_FIELD(tbl, u32 *, 0xB7C); i++) {
+        if (key == M2C_FIELD(tbl, struct Rec **, 0xB80)[i].key) {
+            e = &M2C_FIELD(tbl, struct Rec **, 0xB80)[i];
+            goto found;
+        }
+    }
+    e = 0;
+found:
+    if (e != 0) {
+        n = e->count;
+    } else {
+        n = 0;
+    }
+    if (n <= 1) {
+        M2C_FIELD(arg0, s32 *, 0x194) = 2;
+    } else if (r == 0) {
+        M2C_FIELD(arg0, s32 *, 0x194) = 1;
+    }
+    if (arg1 == 2 || M2C_FIELD(scene, s16 *, 0x7A) <= 0) {
+        M2C_FIELD(arg0, s32 *, 0x198) = 1;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x48) == 1) {
+        M2C_FIELD(arg0, s32 *, 0x1AC) = 1;
+        M2C_FIELD(arg0, s32 *, 0x1A8) = 1;
+        M2C_FIELD(arg0, s32 *, 0x1B0) = 1;
+    } else {
+        q[0] = 0;
+        q[1] = 0;
+        q[2] = -1;
+        q[3] = 8;
+        q[4] = -1;
+        q[5] = 0;
+        q[6] = -1;
+        q[7] = 4;
+        fn_801CC03C(q, 0);
+        if (fn_801CC49C(buf, q) == 0) {
+            M2C_FIELD(arg0, s32 *, 0x1B0) = 1;
+        }
+    }
+    count = fn_8014E7C0(arg0);
+    tag = 0x534C4342;
+    id = __lwbrx(&tag, 0);
+    for (j = 0; j < 8; j++) {
+        fn_80165394(*M2C_FIELD(arg0, void ***, 0x60), 8, lbl_80572F30, 0, -1, lbl_80572F30);
+        obj = *M2C_FIELD(arg0, AttachObj8014 ***, 0x60);
+        fn_8039759C(mtx, fn_800B8BF4(obj, obj->getAttach(id)));
+        fn_8039E528(vec, mtx);
+        M2C_FIELD((u8 *)arg0 + j * 4, f32 *, 0x1B4) = vec[1];
+        id += 0x01000000;
+    }
+    k = 0;
+    for (j = 0; j < count; j++) {
+        f32 f;
+        f32 a;
+        a = M2C_FIELD((u8 *)arg0 + k * 4, f32 *, 0x1B4);
+        if (M2C_FIELD((u8 *)arg0 + k * 4, s32 *, 0x194) == 2) {
+            f = lbl_80572F4C;
+        } else {
+            f = lbl_80572F30;
+        }
+        child = M2C_FIELD(arg0, void ***, 0x60)[j];
+        M2C_FIELD(child, f32 *, 0x9C) = f;
+        M2C_FIELD(child, f32 *, 0xA0) = a;
+        M2C_FIELD(child, u32 *, 0xF0) |= 0x80000000;
+        if (j % 2 == 0) {
+            fn_80165394(M2C_FIELD(arg0, void ***, 0x60)[j], k != arg1 ? 0 : 9, lbl_80572F30, 0, -1, lbl_80572F30);
+        } else {
+            fn_80165394(M2C_FIELD(arg0, void ***, 0x60)[j], (M2C_FIELD((u8 *)arg0 + k * 4, s32 *, 0x194) == 2) + 3, lbl_80572F30, 0, -1, lbl_80572F30);
+            k++;
+        }
+    }
+    fn_8014DC88(arg0);
+    M2C_FIELD(arg0, s32 *, 0x4C) = 3;
+    M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F50;
+    M2C_FIELD(arg0, u32 *, 4) &= ~1;
+    M2C_FIELD(arg0, s32 *, 0x50) = arg1;
+    if (M2C_FIELD(scene, s32 *, 0x3F8) != 6 && !(M2C_FIELD(scene, u32 *, 0xAC) & 0x400)) {
+        fn_801A5B18(scene, 6, 0, 0, 1, lbl_80572F30);
+    }
+    if (M2C_FIELD(scene, u32 *, 0xAC) & 0x400) {
+        M2C_FIELD(scene, u32 *, 0xB0) |= 0x04000000;
+    }
+    ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x60);
+    fn_801A1818(0, 0, 1, -1, lbl_80572F30);
 }
 #pragma cplusplus reset
 
