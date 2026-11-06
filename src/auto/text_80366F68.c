@@ -185,11 +185,6 @@ typedef struct {
 
 void fn_8039289C(s32, s32, s32);
 
-static inline s32 SoundLoopMode(s32 loop) {
-    s32 mode = 0;
-    if (loop) mode = 2;
-    return mode;
-}
 
 static inline s32 EntryOwned(void *entry) {
     return M2C_FIELD(entry, u8 *, 0x1A) & 0x80;
