@@ -1,5 +1,15 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u8 *BtmFindConnection802DFC58(void *address) {
+ extern u8 lbl_804D8ED8[];
+ s32 fn_8021864C(void*,void*,s32);
+ u32 i;
+ u8 *p=lbl_804D8ED8+0x34;
+ for(i=0;i<4;i++,p+=0x11C) {
+ if(p[0x119] && fn_8021864C(p+8,address,6)==0)return p;
+ }
+ return 0;
+}
 extern u8 lbl_804D8AF8[124];
 extern s8 lbl_80570448;
 extern char lbl_8041AA38[29];
