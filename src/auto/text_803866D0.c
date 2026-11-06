@@ -6344,23 +6344,26 @@ idxp+=2;count--;
 }
 }
 
-static void fn_80396190_knr(arg0, arg1, nodes, flagsTbl, indices, count, arg6, z)
-    s32 arg0; void *arg1; u8 *nodes; u32 *flagsTbl; s16 *indices; s32 count; s32 arg6; f32 z;
-{
+#pragma dont_inline on
+void fn_80396190(void *arg0, void **arg1, s32 arg2, s32 arg3, s32 arg4, s32 count, s32 arg6, f32 z) {
     extern const s32 lbl_803DB588[];
-    struct { f32 x, y, z, u, v; u32 c; } vt[4];
-    f32 r[4];
-    f32 s[4];
-    u32 cfg;
+    const s32 *tbl;
     s32 noCull;
-    s32 noSrc;
-    s32 noDst;
-    s32 noOp;
+    u32 tex;
     s32 cull;
     s32 src;
     s32 dst;
     s32 op;
-    u32 tex;
+    s32 noSrc;
+    s32 noDst;
+    s32 noOp;
+    struct { f32 x, y, z, u, v; u32 c; } vt[4];
+    f32 r[4];
+    f32 s[4];
+    u32 kw;
+    f32 a0; u32 b0; f32 a1; u32 b1; f32 a2; u32 b2; f32 a3; u32 b3;
+    f32 a4; u32 b4; f32 a5; u32 b5; f32 a6; u32 b6; f32 a7; u32 b7;
+    u32 cfg;
     u32 flags;
     u8 *node;
     u8 *anim;
@@ -6370,15 +6373,17 @@ static void fn_80396190_knr(arg0, arg1, nodes, flagsTbl, indices, count, arg6, z
     f32 t;
     f32 tmp;
     u32 c;
+    u32 c0, c1, c2, c3;
     u32 m;
     u32 key;
     s32 v;
 
+    tbl = lbl_803DB588;
     cfg = M2C_FIELD(arg1, u32 *, 8);
-    vt[0].z = z;
-    vt[1].z = z;
-    vt[2].z = z;
     vt[3].z = z;
+    vt[2].z = z;
+    vt[1].z = z;
+    vt[0].z = z;
     tex = -0x80;
     if ((noCull = cfg & 1)) {
         cull = M2C_FIELD(arg1, s32 *, 0xC);
@@ -6400,47 +6405,48 @@ static void fn_80396190_knr(arg0, arg1, nodes, flagsTbl, indices, count, arg6, z
     } else {
         op = 3;
     }
-    fn_8039281C(arg0, dst);
-    fn_80392830(arg0, src);
-    fn_80392858(arg0, op);
-    fn_80392844(arg0, cull);
-    for (; count > 0; indices++, count--) {
-        flags = flagsTbl[*indices];
-        node = nodes + *indices * 0xA0;
+    fn_8039281C((s32)arg0, dst);
+    fn_80392830((s32)arg0, src);
+    fn_80392858((s32)arg0, op);
+    fn_80392844((s32)arg0, cull);
+    for (; count > 0; arg4 += 2, count--) {
+        flags = ((u32 *)arg3)[*(s16 *)arg4];
+        node = (u8 *)arg2 + *(s16 *)arg4 * 0xA0;
         if (M2C_FIELD(node, s32 *, 0x94) != 0 || (flags & 0x04000000)) {
             continue;
         }
-        key = SwapU32(*(u32 *)(M2C_FIELD(M2C_FIELD(node, u8 **, 0x9C), u8 **, 0x14) + M2C_FIELD(M2C_FIELD(node, u8 **, 0x98), u16 *, 0x1C) * 8));
+        kw = *(u32 *)(M2C_FIELD(M2C_FIELD(node, u8 **, 0x9C), u8 **, 0x14) + M2C_FIELD(M2C_FIELD(node, u8 **, 0x98), u16 *, 0x1C) * 8);
+        key = __lwbrx(&kw, 0);
         if (key != tex) {
             tex = key;
-            fn_80392C64(arg0, key);
+            fn_80392C64((s32)arg0, key);
         }
         if (noDst == 0) {
-            v = lbl_803DB588[(flags >> 13) & 3];
+            v = (tbl + 0)[(flags >> 13) & 3];
             if (v != dst) {
                 dst = v;
-                fn_8039281C(arg0, v);
+                fn_8039281C((s32)arg0, v);
             }
         }
         if (noSrc == 0) {
-            v = lbl_803DB588[4 + ((flags >> 16) & 0xF)];
+            v = (tbl + 4)[(flags >> 16) & 0xF];
             if (v != src) {
                 src = v;
-                fn_80392830(arg0, v);
+                fn_80392830((s32)arg0, v);
             }
         }
         if (noOp == 0) {
-            v = lbl_803DB588[12 + ((flags >> 21) & 3)];
+            v = (tbl + 12)[(flags >> 21) & 3];
             if (v != op) {
                 op = v;
-                fn_80392858(arg0, v);
+                fn_80392858((s32)arg0, v);
             }
         }
         if (noCull == 0) {
             v = (flags >> 20) & 1;
             if (v != cull) {
                 cull = v;
-                fn_80392844(arg0, v);
+                fn_80392844((s32)arg0, v);
             }
         }
         anim = M2C_FIELD(node, u8 **, 0x9C);
@@ -6455,10 +6461,10 @@ static void fn_80396190_knr(arg0, arg1, nodes, flagsTbl, indices, count, arg6, z
         seq = M2C_FIELD(node, u8 **, 0x98);
         frame = M2C_FIELD(anim, u8 **, 0x14);
         uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1C) * 8 + 4);
-        r[0] = SwapF32p(&uv[0]);
-        r[2] = SwapF32p(&uv[2]);
-        r[1] = SwapF32p(&uv[1]);
-        r[3] = SwapF32p(&uv[3]);
+        a0 = uv[0]; b0 = __lwbrx(&a0, 0); r[0] = *(f32 *)&b0;
+        a1 = uv[2]; b1 = __lwbrx(&a1, 0); r[2] = *(f32 *)&b1;
+        a2 = uv[1]; b2 = __lwbrx(&a2, 0); r[1] = *(f32 *)&b2;
+        a3 = uv[3]; b3 = __lwbrx(&a3, 0); r[3] = *(f32 *)&b3;
         if (!(flags & 1)) {
             vt[1].u = vt[0].u = r[0];
             vt[3].u = vt[2].u = r[2];
@@ -6466,10 +6472,10 @@ static void fn_80396190_knr(arg0, arg1, nodes, flagsTbl, indices, count, arg6, z
             vt[3].v = vt[1].v = r[3];
         } else {
             uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
-            s[0] = SwapF32p(&uv[0]);
-            s[2] = SwapF32p(&uv[2]);
-            s[1] = SwapF32p(&uv[1]);
-            s[3] = SwapF32p(&uv[3]);
+            a4 = uv[0]; b4 = __lwbrx(&a4, 0); s[0] = *(f32 *)&b4;
+            a5 = uv[2]; b5 = __lwbrx(&a5, 0); s[2] = *(f32 *)&b5;
+            a6 = uv[1]; b6 = __lwbrx(&a6, 0); s[1] = *(f32 *)&b6;
+            a7 = uv[3]; b7 = __lwbrx(&a7, 0); s[3] = *(f32 *)&b7;
             t = M2C_FIELD(seq, f32 *, 0x3C);
             vt[1].u = vt[0].u = r[0] + t * (s[0] - r[0]);
             vt[3].u = vt[2].u = r[2] + t * (s[2] - r[2]);
@@ -6486,15 +6492,20 @@ static void fn_80396190_knr(arg0, arg1, nodes, flagsTbl, indices, count, arg6, z
         }
         seq = M2C_FIELD(node, u8 **, 0x98);
         c = M2C_FIELD(node, u32 *, 0x90);
-#define MULC(m) ((((c & 0xFF) * ((m) & 0xFF) + 0xFF) >> 8) | ((((c >> 8) & 0xFF) * (((m) >> 8) & 0xFF) + 0xFF) & 0xFFFFFF00) | ((((c >> 24) * ((m) >> 24) + 0xFF) << 16) & 0xFF000000) | (((((c >> 16) & 0xFF) * (((m) >> 16) & 0xFF) + 0xFF) << 8) & 0xFF0000))
+        c0 = c & 0xFF;
+        c1 = (c >> 8) & 0xFF;
+        c3 = c >> 24;
+        c2 = (c >> 16) & 0xFF;
+#define MULC(m) (((((c0 * ((m) & 0xFF) + 0xFF) >> 8) | ((c1 * (((m) >> 8) & 0xFF) + 0xFF) & 0xFFFFFF00))) | ((((c3 * ((m) >> 24) + 0xFF) << 16) & 0xFF000000) | (((c2 * (((m) >> 16) & 0xFF) + 0xFF) << 8) & 0xFFFF0000)))
         m = M2C_FIELD(seq, u32 *, 0x20); vt[0].c = MULC(m);
         m = M2C_FIELD(seq, u32 *, 0x24); vt[1].c = MULC(m);
         m = M2C_FIELD(seq, u32 *, 0x28); vt[2].c = MULC(m);
         m = M2C_FIELD(seq, u32 *, 0x2C); vt[3].c = MULC(m);
 #undef MULC
-        fn_8039318C(arg0, (s32)vt, 4, 4, arg6);
+        fn_8039318C((s32)arg0, (s32)vt, 4, 4, arg6);
     }
 }
+#pragma dont_inline reset
 
 #pragma use_lmw_stmw on
 void fn_803967D4(void *arg0, void *const *arg1, s32 arg2, s32 arg3, f32 farg0, f32 farg1) {
