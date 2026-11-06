@@ -228,7 +228,7 @@ void fn_8007EC78(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0xA8) -= 1;
     }
 }
-#pragma opt_common_subs reset
+#pragma opt_propagation reset
 
 void fn_8007ECA8(void) {
 
