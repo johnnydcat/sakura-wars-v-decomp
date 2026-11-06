@@ -5683,16 +5683,17 @@ s32 fn_80370FD8(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma dont_inline off
 #pragma use_lmw_stmw on
-#pragma cplusplus on
-extern "C" void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
+#pragma cplusplus off
+void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  M2C_UNK fn_8035F2E4(void*,s32);
  M2C_UNK fn_8036A57C(s32,s32);
  void *fn_8037CF7C(s32,s32);
  void *fn_8000D760(s32);
- void *fn_803745D0(void*,void*,void*,s32);
+ void *fn_803745D0(void*,void*,s32,s32);
  extern u8 lbl_80439350[32];extern void *lbl_80570A28;
- void **p; s32 i; void **q; s32 remaining; u8 *scan,*src; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk,a0,b0,a1,b1,a2,b2;
+ void **p; s32 i; void **q; s32 remaining; u8 *scan,*src; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,magic,chunk,a0,b0,b1,a1,b2,a2;
  fn_8035F2E4(arg0,0);
  zero=0;vtable=lbl_80439350;tag=0x58455448;
  M2C_FIELD(arg0,void**,0x10)=vtable;
@@ -5713,15 +5714,19 @@ extern "C" void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  p=(void**)fn_8037CF7C(n*8,0);M2C_FIELD(arg0,void***,0x40)=p;
  if(!p){fn_8036A57C(3,0x20);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
  p+=n;M2C_FIELD(arg0,s32*,0x3C)=n;M2C_FIELD(arg0,void***,0x44)=p;
- while(n>0){ *p++=0; --n; }
+ while(n-- > 0)*p++=0;
  owner=lbl_80570A28;
  p=M2C_FIELD(arg0,void***,0x44);q=M2C_FIELD(arg0,void***,0x40);
  for(i=0;i<M2C_FIELD(arg0,s32*,0x3C);i++,p++,q++){
- obj=fn_8000D760(0xE8);if(obj)obj=fn_803745D0(obj,owner,src,arg2);
+ obj=fn_8000D760(0xE8);if(obj)obj=fn_803745D0(obj,owner,(s32)src,arg2);
  *p=obj;
  if(!obj){fn_8036A57C(3,0x21);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
  if(M2C_FIELD(obj,u32*,4)&0x40000000){
- fn_8036A57C(3,0x24);delete (DelObj10*)*p;*p=0;
+ fn_8036A57C(3,0x24);
+#pragma cplusplus on
+ delete (DelObj10*)*p;
+#pragma cplusplus off
+ *p=0;
  M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
  }
  M2C_FIELD(obj,s32*,0x38)++;
@@ -8451,7 +8456,7 @@ s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
 
 #pragma push
 #pragma dont_inline off
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma opt_propagation on
 #pragma opt_prologue reset
 #pragma scheduling reset
@@ -8461,7 +8466,7 @@ M2C_UNK fn_803A1010(void*,void*);f32 fn_80377790(void*,void*,f32*);M2C_UNK fn_80
 extern const f32 lbl_805757B4,lbl_805757B8;
 f32 copy2[4],copy1[4],center[4],mid[4],delta[4],axis1[4],axis2[4],axis3[4],edge1[4],edge2[4],edge3[4],extent[4],hit[4];
 f32 len1,len2,len3,d,total;
-f32 ax,ay,az,bx,by,bz,cx,cy,cz;f32 ox,oy,oz,mx,my,mz,ex,ey,ez,dx,dy,dz;
+f32 ax,ay,az,bx,by,bz,cx,cy,cz;
 az=arg0[6]*lbl_805757B8;ay=arg0[5]*lbl_805757B8;ax=arg0[4]*lbl_805757B8;
 bz=arg0[10]*lbl_805757B8;by=arg0[9]*lbl_805757B8;bx=arg0[8]*lbl_805757B8;
 cz=arg0[14]*lbl_805757B8;cy=arg0[13]*lbl_805757B8;cx=arg0[12]*lbl_805757B8;
@@ -8469,10 +8474,10 @@ edge1[0]=ax;edge1[1]=ay;edge1[2]=az;edge1[3]=lbl_805757B4;
 edge2[0]=bx;edge2[1]=by;edge2[2]=bz;edge2[3]=lbl_805757B4;
 edge3[0]=cx;edge3[1]=cy;edge3[2]=cz;edge3[3]=lbl_805757B4;
 len1=fn_803A1194(edge1);len2=fn_803A1194(edge2);len3=fn_803A1194(edge3);
-oz=(arg0[14]+(arg0[6]+arg0[10]))*lbl_805757B8+arg0[2];oy=(arg0[13]+(arg0[5]+arg0[9]))*lbl_805757B8+arg0[1];ox=(arg0[12]+(arg0[4]+arg0[8]))*lbl_805757B8+arg0[0];mz=(arg1[2]+arg1[6])*lbl_805757B8;my=(arg1[1]+arg1[5])*lbl_805757B8;mx=(arg1[0]+arg1[4])*lbl_805757B8;ez=(arg1[6]-arg1[2])*lbl_805757B8;ey=(arg1[5]-arg1[1])*lbl_805757B8;ex=(arg1[4]-arg1[0])*lbl_805757B8;dz=mz-oz;dy=my-oy;dx=mx-ox;center[0]=ox;center[1]=oy;center[2]=oz;center[3]=lbl_805757B4;
-mid[0]=mx;mid[1]=my;mid[2]=mz;mid[3]=lbl_805757B4;
-extent[0]=ex;extent[1]=ey;extent[2]=ez;extent[3]=lbl_805757B4;
-delta[0]=dx;delta[1]=dy;delta[2]=dz;delta[3]=lbl_805757B4;
+az=(arg0[14]+(arg0[6]+arg0[10]))*lbl_805757B8+arg0[2];ay=(arg0[13]+(arg0[5]+arg0[9]))*lbl_805757B8+arg0[1];ax=(arg0[12]+(arg0[4]+arg0[8]))*lbl_805757B8+arg0[0];bz=(arg1[2]+arg1[6])*lbl_805757B8;by=(arg1[1]+arg1[5])*lbl_805757B8;bx=(arg1[0]+arg1[4])*lbl_805757B8;cz=(arg1[6]-arg1[2])*lbl_805757B8;cy=(arg1[5]-arg1[1])*lbl_805757B8;cx=(arg1[4]-arg1[0])*lbl_805757B8;center[0]=ax;center[1]=ay;center[2]=az;center[3]=lbl_805757B4;
+mid[0]=bx;mid[1]=by;mid[2]=bz;mid[3]=lbl_805757B4;
+extent[0]=cx;extent[1]=cy;extent[2]=cz;extent[3]=lbl_805757B4;
+delta[0]=bx-ax;delta[1]=by-ay;delta[2]=bz-az;delta[3]=lbl_805757B4;
 fn_803A1100(axis1,arg0+4);fn_803A1100(axis2,arg0+8);fn_803A1100(axis3,arg0+12);
 d=fn_803796EC(axis1,delta);if(d>fn_803796EC(axis1,extent)+(len1+arg1[8]))return 0;
 d=fn_803796EC(axis2,delta);if(d>fn_803796EC(axis2,extent)+(len2+arg1[8]))return 0;
