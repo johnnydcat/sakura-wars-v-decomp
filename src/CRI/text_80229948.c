@@ -16334,17 +16334,17 @@ a=(f32*)lbl_8046D908[0];
 b=(f32*)lbl_8046D908[1];
 c=(f32*)lbl_8046D908[2];
 m=(f32*)lbl_8046D908[3];
-for(i=0;i<1024;i+=4) {
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i+1]=m[0]**a+k[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i+2]=m[3]**a+k[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i+3]=m[6]**a+k[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i]=k[2];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i+1]=m[1]*(*b-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i+2]=m[4]*(*b-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i+3]=m[7]*(*b-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i+1]=m[2]*(*c-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i+2]=m[5]*(*c-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i+3]=m[8]*(*c-k[4]);
+for(i=0;i<256;i++) {
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+1]=m[0]**a+k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+2]=m[3]**a+k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+3]=m[6]**a+k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4]=k[2];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+1]=m[1]*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+2]=m[4]*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+3]=m[7]*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+1]=m[2]*(*c-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+2]=m[5]*(*c-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=m[8]*(*c-k[4]);
 a++; b++; c++;
 }
 }
@@ -32409,37 +32409,6 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 }
 
 
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
-static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
- typedef struct { s32 v[8]; } Blk20;
- void fn_8027F824(s32 *, s32 *, s32 *);
- Blk20 tmp;
- s32 t, n;
- s32 flag;
- flag = 0;
- tmp = *(Blk20 *)&src[1];
- switch (M2C_FIELD(M2C_FIELD(self, u8 **, 0x2068), s32 *, 4)) {
- case 2: flag = 1; break;
- case 3: flag = 1; break;
- }
- if (flag == 0 && M2C_FIELD(self, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
- fn_8027F824(tmp.v, &t, &n);
- *(Blk20 *)&dst[1] = tmp;
- dst[9] = t - base[9];
- dst[10] = n;
-  dst[0] = 1;
-}
-#pragma pop
-
-
-
-#pragma push
-#pragma dont_inline off
-#pragma inline all
-#pragma inline_max_size 1000
-#pragma peephole off
 void fn_802790B4(u8 *arg0) {
  typedef struct { s32 v[8]; } Blk20;
  void fn_8027F824(s32 *, s32 *, s32 *);
