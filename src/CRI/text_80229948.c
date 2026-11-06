@@ -13142,7 +13142,7 @@ void fn_8024CF28(void *arg0) {
  if(second!=1){a=-1;fn_802548E0(arg0,1);}
  }
  valid=0;fn_8027E6B4(handle,30,&index);
- if(index==-1){for(i=0,p=arg0;i<32;i++,p+=16){if(M2C_FIELD(p,s32*,0x2A4)==1 && i!=b && i!=a){index=i;break;}}}
+ if(index==-1){for(i=0,p=arg0;i<32;p+=16,i++){if(M2C_FIELD(p,s32*,0x2A4)==1 && i!=b && i!=a){index=i;break;}}}
  if(index!=-1 && index!=b && index!=a){
  type=M2C_FIELD((u8*)arg0+index*16,s32*,0x2A8);
  if(type==1)valid=1;
