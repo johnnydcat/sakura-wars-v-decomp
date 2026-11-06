@@ -3894,6 +3894,7 @@ s32 fn_800A9A44(void) {
 
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
+#pragma global_optimizer off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
@@ -3905,6 +3906,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     }
     return sum;
 }
+#pragma global_optimizer reset
 
 s32 fn_800A9B78(void **arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
@@ -34368,21 +34370,21 @@ s32 arg0;
     return lbl_803BC040[arg0];
 }
 
-void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
+#pragma cplusplus on
+extern "C" void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
     u32 bit;
     u32 base;
     u32 result;
     u32 v;
     u32 exp;
     u32 mod;
-    u32 i;
 
     if (arg1 < 1) {
         return;
     }
     exp = M2C_FIELD(arg2, u32 *, 0);
     mod = M2C_FIELD(arg2, u32 *, 4);
-    for (i = 0; i < arg1; i++, arg0++) {
+    for (u32 i = 0; i < arg1; i++, arg0++) {
         v = *arg0 + 1;
         result = 1;
         if (exp & 1) {
@@ -34401,7 +34403,7 @@ void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
         }
     }
 }
-
+#pragma cplusplus reset
 void fn_800EE2A0(u8 *arg0, u32 arg1, void *arg2) {
     u32 i;
     u32 bit;
