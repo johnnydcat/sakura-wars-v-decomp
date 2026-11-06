@@ -2148,16 +2148,14 @@ void fn_8033DB60(void *arg0) {
     if (lbl_805754A8 == len) {
         return;
     }
-    c = c / len;
-    s = s / len;
-    M2C_FIELD(arg0, f32 *, 0x4ec) = c;
-    M2C_FIELD(arg0, f32 *, 0x4f0) = s;
-    x = M2C_FIELD(arg0, f32 *, 0x4f4) + lbl_8056F83C * (c - M2C_FIELD(arg0, f32 *, 0x4f4));
+    M2C_FIELD(arg0, f32 *, 0x4ec) = c / len;
+    M2C_FIELD(arg0, f32 *, 0x4f0) = s / len;
+    x = M2C_FIELD(arg0, f32 *, 0x4f4) + lbl_8056F83C * (M2C_FIELD(arg0, f32 *, 0x4ec) - M2C_FIELD(arg0, f32 *, 0x4f4));
     M2C_FIELD(arg0, f32 *, 0x4f4) = x;
-    y = M2C_FIELD(arg0, f32 *, 0x4f8) + lbl_8056F83C * (s - M2C_FIELD(arg0, f32 *, 0x4f8));
+    y = M2C_FIELD(arg0, f32 *, 0x4f8) + lbl_8056F83C * (M2C_FIELD(arg0, f32 *, 0x4f0) - M2C_FIELD(arg0, f32 *, 0x4f8));
     M2C_FIELD(arg0, f32 *, 0x4f8) = y;
-    x = c - x;
-    y = s - y;
+    x = M2C_FIELD(arg0, f32 *, 0x4ec) - x;
+    y = M2C_FIELD(arg0, f32 *, 0x4f0) - y;
     if (x * x + y * y <= M2C_FIELD(arg0, f32 *, 0x540)) {
         if (M2C_FIELD(arg0, u16 *, 0x4fc) != 0) {
             M2C_FIELD(arg0, u16 *, 0x4fc)--;
@@ -12732,10 +12730,10 @@ void fn_80357DC0(u32 arg0) {
  item=(u16*)(base+offset);
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
- p=item;
  size=item[1]-item[0]+2;
  end=*last;
- memmove(item,(u8*)p+2,item[0]-(offset+2));
+ p=item;
+ memmove(p,p+1,item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
  }
