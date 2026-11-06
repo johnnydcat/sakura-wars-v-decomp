@@ -2412,6 +2412,42 @@ M2C_UNK fn_802CF090(s32 arg0) {
     return arg0;
 }
 
+void fn_802CF0A0(s32 arg0) {
+    extern s32 lbl_805703C0;
+    extern s8 lbl_805703C4;
+    s32 state;
+    s32 v;
+
+    state = lbl_805703C0;
+    lbl_805703C4 = 0;
+    switch (state) {
+    case 1:
+        v = 0xFF;
+        if (arg0 == 0) {
+            v = state + 1;
+        }
+        lbl_805703C0 = v;
+        return;
+    case 2:
+        v = 5;
+        if (arg0 == 0) {
+            v = state + 1;
+        }
+        lbl_805703C0 = v;
+        return;
+    case 3:
+        v = 5;
+        if ((u32) (arg0 - 0x40000) == 0xB000) {
+            v = state + 1;
+        }
+        lbl_805703C0 = v;
+        return;
+    default:
+        lbl_805703C0 = 6;
+        return;
+    }
+}
+
 void fn_802CF120(void) {
     extern s32 lbl_805703C0;
     extern s8 lbl_805703C4;
