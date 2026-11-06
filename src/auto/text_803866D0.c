@@ -435,6 +435,7 @@ typedef struct Color4b {
 typedef struct MaterialState89E04 { u8 unk_0[0x18]; u32 modeHi,modeLo; u8 unk_20[0x13]; u8 blend,cull; u8 unk_35[0xB]; Color4f ambient,diffuse,specular,emission; } MaterialState89E04;
 #pragma push
 #pragma dont_inline off
+static inline u32 MaterialCount89E04(void){return M2C_FIELD(lbl_8056D8B8,u32*,0);}
 static inline s32 MaterialBlocked89E04(void) { s32 value=0; if(lbl_8056E020[250]==30||lbl_8056E020[250]==50)value=1;return value; }
 static inline void MaterialFlags89E04(void) {
 s32 var_r9;u32 var_r10,temp_r0_4;void *temp_r6;
@@ -1518,37 +1519,39 @@ extern u8 lbl_8056E558[96];
     Color4f sp38;
     Color4f outB,outA;
     Color4b zeroColor,sp10,spC,sp8;
+    u8 *var_r25;
     u8 *var_r24;
     u8 *var_r23;
-    u8 *var_r25;
     u8 *var_r4;
     s32 temp_r0_3;
     u32 var_r30;
     s32 temp_r29;
     s32 var_r3;
+    s32 *engineState;
+    void *temp_r6;
+    u8 *flagsBase;
+    u32 *flagCount;
     s32 var_r9;
     s8 temp_r0_5;
     s8 temp_r7;
     u16 temp_r0;
-    u32 var_r21_2;
     u32 temp_r0_2;
     u32 temp_r0_4;
     u32 temp_r3;
     u32 var_r10;
     void *temp_r22;
-    u32 var_r21;
     u32 var_r22;
-    u32 var_r22_2;
+    u32 var_r21;
+    u32 var_r21_2;
     u32 var_r5;
-    void *temp_r6;
 
     temp_r31 = M2C_FIELD(arg2,void**,0xC);
     renderState=lbl_8056E4A0;renderOptions=lbl_8056E558;
     if (temp_r31 == 0) {
         return -1U;
     }
-    var_r3 = 0;
-    if (((s32) M2C_FIELD(lbl_8056E020,s32*,0x3E8) == 0x1E) || ((s32) M2C_FIELD(lbl_8056E020,s32*,0x3E8) == 0x32)) {
+    engineState=lbl_8056E020;var_r3 = 0;
+    if (((s32) M2C_FIELD(engineState,s32*,0x3E8) == 0x1E) || ((s32) M2C_FIELD(engineState,s32*,0x3E8) == 0x32)) {
         var_r3 = 1;
     }
     if (var_r3 != 0) {
@@ -1698,17 +1701,18 @@ texDone:
             var_r5 += 1;
             }
     }
+    flagsBase=lbl_8056D8B8;flagCount=(u32*)lbl_8056D8B8;
     var_r9 = 0;
-    M2C_FIELD(lbl_8056D8B8,u32*,0x24) = 0;
+    M2C_FIELD(flagsBase,u32*,0x24) = 0;
     var_r10 = 0U;
-    M2C_FIELD(lbl_8056D8B8,u32*,0x28) = 0;
-    while (var_r10 < (u32) M2C_FIELD(lbl_8056D8B8,u32*,0x0)) {
-        temp_r6 = lbl_8056D8B8 + var_r9;
-        M2C_FIELD(lbl_8056D8B8,u32*,0x24) = (s32) (M2C_FIELD(lbl_8056D8B8,u32*,0x24) | M2C_FIELD(temp_r6,u32*,0x14));
+    M2C_FIELD(flagsBase,u32*,0x28) = 0;
+    while (var_r10 < *flagCount) {
+        temp_r6 = flagsBase + var_r9;
+        M2C_FIELD(flagsBase,u32*,0x24) = (s32) (M2C_FIELD(flagsBase,u32*,0x24) | M2C_FIELD(temp_r6,u32*,0x14));
         temp_r0_4 = M2C_FIELD(temp_r6,u32*,0x14);
         if(temp_r0_4==0x20)goto white;if((s32)temp_r0_4==0)goto normal;goto flagsDone;
 white:M2C_FIELD(temp_r6,u32*,4)=(u32)lbl_8056D570;goto flagsDone;
-normal:M2C_FIELD(temp_r6,u32*,0x14)=1;M2C_FIELD(lbl_8056D8B8,u32*,0x28)++;
+normal:M2C_FIELD(temp_r6,u32*,0x14)=1;M2C_FIELD(flagsBase,u32*,0x28)++;
 flagsDone:
         var_r10 += 1;
         var_r9 += 4;
@@ -1776,10 +1780,10 @@ flagsDone:
         fn_80314AD0(4, var_r30, 0, 1, temp_r29, 2, 1);
     }
     fn_80394EDC(M2C_FIELD(lbl_8056D8B8,u32*,0x0), (s32*)(lbl_8056D8B8 + 4), (u32*)(lbl_8056D8B8 + 0x14));
-    var_r22_2 = 0U;
-    while (var_r22_2 < arg1) {
-        fn_80394FE8(var_r22_2, 1);
-        var_r22_2 += 1;
+    var_r22 = 0U;
+    while (var_r22 < arg1) {
+        fn_80394FE8(var_r22, 1);
+        var_r22 += 1;
     }
     fn_80394FFC(1);
     return M2C_FIELD(lbl_8056D8B8,u32*,0x0);
