@@ -9691,6 +9691,7 @@ void fn_800BCFCC(void *arg0) {
     s32 var_r30;
     s32 temp_r29;
     s32 temp_r28;
+    u8 *ep;
     ScriptValue a, b, c;
     ScriptValue d, e, f, g;
     ScriptValue t0, t1, t2, t3;
@@ -9736,7 +9737,8 @@ void fn_800BCFCC(void *arg0) {
                     M2C_FIELD(arg0, u32 *, 4) |= 0x4000;
                 }
                 if ((lbl_8056FE84 != 0) && (temp_r28 >= 0)) {
-                    u0.value = fn_803AD6E0((u8 *) arg0 + var_r31 * 8 + 0x38, (s32) lbl_803B9708 + 0x35, temp_r28);
+                    ep = (u8 *) arg0 + var_r31 * 8 + 0x38;
+                    u0.value = fn_803AD6E0(ep, (s32) (lbl_803B9708 + 0x35), temp_r28);
                     d = u0;
                     u1.value = fn_803AD5E0(&d, 0);
                     e = u1;
@@ -25899,7 +25901,7 @@ void fn_800EE7F8(void *arg0) {
         }
         for (i = 0; i < 8; i++) {
             p = (u8 *) arg0 + 0xA8 + i * 0xA0;
-            fn_800BC1CC((void *)((s32) arg0 + 0x5A8), p);
+            fn_800BC1CC((u8 *) arg0 + 0x5A8, p);
             fn_800B9C4C(p);
         }
         fn_800BC29C((s32) arg0 + 0x468, M2C_FIELD(arg0, s32 *, 0xA4), 0x32);
@@ -25937,4 +25939,4 @@ void fn_800EF3B8(void *arg0) {
     sp8 = 0;
     fn_8009429C(arg0, &sp8);
 }
-
+typedef struct UnkEE7F8Obj { u8 pad[0x5A8]; u8 mgr[0x80]; } UnkEE7F8Obj;
