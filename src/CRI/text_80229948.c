@@ -7913,8 +7913,6 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
     s32 i;
     s32 j;
     s16 x;
-    s32 out1;
-    s32 out2;
     s16 state;
     s32 hist1;
     s32 hist2;
@@ -7946,21 +7944,19 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
             b = *(s8 *)p++;
             hi = (s8)b >> 4;
             
-            out1 = ((arg4 * hist1 + arg5 * hist2) >> 12) + hi * x;
-            if ((u32)(out1 + 0x8000) > 0xFFFF) {
-                if (out1 < -0x8000) out1 = -0x8000;
-                else if (out1 > 0x7FFF) out1 = 0x7FFF;
+            hist2 = ((arg4 * hist1 + arg5 * hist2) >> 12) + hi * x;
+            if ((u32)(hist2 + 0x8000) > 0xFFFF) {
+                if (hist2 < -0x8000) hist2 = -0x8000;
+                else if (hist2 > 0x7FFF) hist2 = 0x7FFF;
             }
-            hist2 = out1;
-            out[0] = out1;
+            out[0] = hist2;
             lo = lbl_803CC5B8[b & 15];
-            out2 = ((arg4 * out1 + arg5 * hist1) >> 12) + lo * x;
-            if ((u32)(out2 + 0x8000) > 0xFFFF) {
-                if (out2 < -0x8000) out2 = -0x8000;
-                else if (out2 > 0x7FFF) out2 = 0x7FFF;
+            hist1 = ((arg4 * hist2 + arg5 * hist1) >> 12) + lo * x;
+            if ((u32)(hist1 + 0x8000) > 0xFFFF) {
+                if (hist1 < -0x8000) hist1 = -0x8000;
+                else if (hist1 > 0x7FFF) hist1 = 0x7FFF;
             }
-            hist1 = out2;
-            out[1] = out2;
+            out[1] = hist1;
             out += 2;
         }
     }
@@ -15471,12 +15467,14 @@ void fn_803459B0(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void fn_8035DAE0(s32,s32);
 #pragma use_lmw_stmw on
 void fn_80248E40(void *arg0, s32 arg1) {
- u8 *p; s32 m16,m1,m2,m4,m8,m15; u32 i; s32 a,b,c,d;
+ u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
- while((s32)i<M2C_FIELD(arg0,s8*,2)) {
+ p=arg0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ i=0;
+ goto check;
+ loop: {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
  if(m16) fn_803442E0(M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,s32*,0x98));
@@ -15492,6 +15490,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  }
  fn_80247510(); p+=4; i++;
  }
+ check: if(i<M2C_FIELD(arg0,s8*,2)) goto loop;
  }
 }
 #pragma use_lmw_stmw reset
@@ -19374,6 +19373,24 @@ s32 fn_80251D08(void) {
 
 s32 fn_80251D18(void) {
     return M2C_FIELD(lbl_8046E740, s32 *, 0x3C);
+}
+
+static inline s32 fn_80251D28_inner(u8 *p) {
+    s32 *entry;
+    s32 i, count;
+
+    entry = (s32 *) (p + 0x70);
+    count = 0;
+    i = 0;
+    do {
+        if (*entry == 1) {
+            fn_80251514(entry);
+            count++;
+        }
+        i++;
+        entry = (s32 *) ((u8 *) entry + 0x690);
+    } while (i < 8);
+    return count;
 }
 
 void fn_80251D28(void) {
