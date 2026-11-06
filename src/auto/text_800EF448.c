@@ -26723,6 +26723,20 @@ extern "C" void fn_80120868(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" {
+void fn_80121C18(M2C_UNK, Vec4 *);
+void fn_80121D7C(void);
+M2C_UNK fn_801B4074(s32, s32, s32, s32);
+M2C_UNK fn_801B4100(s32, s32, s32);
+M2C_UNK fn_801B417C(s32, s32);
+M2C_UNK fn_801B3040(void *, s32, s32);
+s32 fn_801C1A10(void *);
+s32 fn_80381544(f32);
+s32 fn_8039E0C4(f32, f32);
+s32 fn_8039E1C8(s32);
+M2C_UNK fn_8039E338(void *, void *, void *);
+M2C_UNK fn_8039EBA4(void *);
+}
 extern "C" void fn_80120950(void *arg0) {
     extern const f32 lbl_80572994;
     u8 *p;
