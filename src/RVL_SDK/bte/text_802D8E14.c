@@ -3810,6 +3810,16 @@ void fn_802EAE3C(u32 arg0, s32 arg1) {
  }
  fn_802D5CB0(arg1);
 }
+
+void fn_802EAF4C(u32 arg0, s32 arg1) {
+    extern u8 lbl_804DB6A0[944];
+    extern char lbl_8041CD78[];
+    u8 *p;
+    if (lbl_804DB6A0[0x28] >= 4U) fn_802D87C0((void *)0xe0003, lbl_8041CD78, arg1, arg0);
+    p = BteFindChannel802EAE3C(arg0);
+    if (p) (*(void (**)(u16, u16))(p + 0x20))(*(u16 *)(p + 4), arg1 ? 0x103 : 0x104);
+}
+
 #pragma pop
 void fn_802EB258(s32 arg0) {
     M2C_UNK fn_802EB080(M2C_UNK, s32);
@@ -6124,6 +6134,31 @@ void fn_802F9050(u32 arg0,s32 arg1) {
  if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,"RFCOMM_DisconnectInd LCID:0x%x",arg0);
  } else fn_802F9564((s32)p,14,0);
 }
+
+void fn_802F9414(u32 arg0, s32 arg1) {
+ extern u8 lbl_804DC788[],lbl_8041F088[];
+ void fn_802FB21C(void *,s32);
+ u8 *str=lbl_8041F088;
+ s32 index=arg0-0x40;
+ void *p;
+ if(index>=10) {
+ if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,str+0,arg0);
+ p=0;
+ } else {
+ p=M2C_FIELD(lbl_804DC788+index*4,void **,0x3C);
+ if(p && M2C_FIELD(p,u16 *,0x68)!=arg0) {
+ if(lbl_804DC788[0x414]>=2U) fn_802D87C0((void*)0x90001,str+0x1C,arg0,M2C_FIELD(p,u16 *,0x68));
+ p=0;
+ }
+ }
+ if(!p) {
+ if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,str+0xE4,arg0);
+ } else {
+ if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void*)0x90003,str+0x114,arg0);
+ fn_802FB21C(p,arg1);
+ }
+}
+
 #pragma global_optimizer reset
 
 void fn_802F9548(void *arg0, u16 arg1) {
