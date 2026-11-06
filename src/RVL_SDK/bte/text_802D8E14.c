@@ -1,5 +1,14 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u8 *BteWriteUuidList(u8 *p,u16 count,u16 *values) {
+ u16 i;
+ for(i=0;i<count;i++) {
+ *p++=0x19;
+ *p++=*values>>8;
+ *p++=*values++;
+ }
+ return p;
+}
 extern u8 lbl_8041EF40[];
 u16 fn_802DFFE0(void *);
 extern u8 lbl_8041EDB0[], lbl_8041EDC0[], lbl_804DC788[];
