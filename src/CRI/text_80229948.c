@@ -32433,7 +32433,6 @@ void fn_802790B4(u8 *arg0) {
   dst[0] = 1;
  }
 }
-#pragma pop
 
 
 s32 fn_802791F0(s32 arg0,s32 arg1,s32 arg2) {
