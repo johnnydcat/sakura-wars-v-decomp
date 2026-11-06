@@ -16,6 +16,10 @@ static inline s32 VariantInt(const Variant *v) {
  if(v->type==1) return (s32)v->value.f;
    return 0;
  }
+static inline void ReleaseObject09AF4(void *obj) {
+M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+if(obj) {s32 count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}
+}
 static inline void VariantClear09AF4(Variant *v) {
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 void *obj=v->obj;
