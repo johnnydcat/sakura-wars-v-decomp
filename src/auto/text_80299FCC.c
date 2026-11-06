@@ -1136,9 +1136,9 @@ void fn_8029B410(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma global_optimizer off
+#pragma optimization_level 3
 extern "C" void *fn_8029B430(void) { return GetRangeList(); }
-#pragma global_optimizer reset
+#pragma optimization_level reset
 #pragma cplusplus off
 void *fn_8029B4C0(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
@@ -3266,8 +3266,8 @@ void fn_8029FCA0(void *arg0, u8 arg1) {
     fn_803519D0(fn_802A7B20() + 0x354);
     M2C_FIELD(arg0, u8 *, 0xCE) = arg1;
     for (i = 0; i < 0x10; i++) {
-        if (((s32 *) ((u8 *) arg0 + 0x100))[i] != 0) {
-            fn_802A1810(((s32 *) ((u8 *) arg0 + 0x100))[i], arg1);
+        if (M2C_FIELD(arg0, s32 *, 0x100 + i * 4) != 0) {
+            fn_802A1810(M2C_FIELD(arg0, s32 *, 0x100 + i * 4), arg1);
         }
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
@@ -3628,23 +3628,23 @@ void fn_802A0880(s32 arg0, s32 arg1) {
 #pragma scheduling 750
 void *fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_802989B0(void *, s32, s32);
-    M2C_UNK fn_8029F3C0(void *);
     extern u8 lbl_80415CD8[];
-    extern const u8 lbl_80415D10[];
+    M2C_UNK fn_8029F3C0(void *);
+    extern u8 lbl_80415D10[];
 
     fn_802989B0(arg0, arg2, arg3);
     M2C_FIELD(arg0, u8 **, 0) = lbl_80415CD8;
     fn_8029F3C0((u8 *) arg0 + 0x110);
     M2C_FIELD(arg0, u8 *, 0x288) = 0;
     M2C_FIELD(arg0, u8 *, 0x289) = 0;
+    M2C_FIELD(arg0, s32 *, 0x278) = (unsigned short)arg1;
     M2C_FIELD(arg0, s32 *, 0x274) = 0;
-    M2C_FIELD(arg0, s32 *, 0x278) = arg1;
     M2C_FIELD(arg0, s32 *, 0x284) = 0;
     M2C_FIELD(arg0, s32 *, 0x28C) = 0;
     M2C_FIELD(arg0, s32 *, 0x494) = 0;
     M2C_FIELD(arg0, s32 *, 0x498) = 0;
     M2C_FIELD(arg0, u8 *, 0x49C) = 0;
-    M2C_FIELD(arg0, const u8 **, 0x490) = lbl_80415D10;
+    M2C_FIELD(arg0, u8 **, 0x490) = lbl_80415D10;
     M2C_FIELD(arg0, s32 *, 0x4A0) = 0;
     M2C_FIELD(arg0, s32 *, 0x4A4) = 0;
     M2C_FIELD(arg0, s32 *, 0x4AC) = 0;
