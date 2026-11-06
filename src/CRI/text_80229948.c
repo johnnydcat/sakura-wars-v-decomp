@@ -20922,7 +20922,7 @@ s32 fn_80255200(s32 *arg0, s32 *arg1, s32 *arg2) {
     *arg0 = 0x291E4;
     *arg1 = 0x34BC;
     *arg2 = 0x800;
-    return *arg1 + *arg0 + *arg2;
+    return *arg0 + *arg1 + *arg2;
 }
 
 #pragma push
