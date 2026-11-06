@@ -1140,6 +1140,7 @@ void fn_8007BB54(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
+#pragma loop_align 4
 extern "C" void fn_8007BB70(void *arg0, VNode8007 *arg1) {
     VNode8007 *cur;
     VNode8007 *prev;
