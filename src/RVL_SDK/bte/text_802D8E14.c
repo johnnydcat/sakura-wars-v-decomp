@@ -1649,6 +1649,13 @@ void *fn_802FDAD4(void **arg0, u32 arg1) {
     return NULL;
 }
 
+u8 fn_802FE4E0(u8 arg0) {
+    if (arg0 != 0xFF) {
+        lbl_804DCBA0[0x4630] = arg0;
+    }
+    return lbl_804DCBA0[0x4630];
+}
+
 void *fn_802FFE10(void *arg0, const void *addr) {
     void *memcpy(void *, const void *, u32);
     void *node;
