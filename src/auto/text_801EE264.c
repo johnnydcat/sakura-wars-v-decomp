@@ -1,5 +1,6 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
+typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
