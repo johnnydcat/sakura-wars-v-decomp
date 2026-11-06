@@ -20989,29 +20989,21 @@ M2C_UNK fn_801AF384(s32 arg0, s32 arg1) {
 
 extern void *lbl_8056FF88;
 
+#pragma push
+#pragma opt_common_subs off
 void fn_801AF46C(void) {
-    void *a;
-    void *b;
-
-    if (lbl_8056FF88 != NULL) {
-        a = M2C_FIELD(lbl_8056FF88, void **, 0x88);
-    } else {
-        a = NULL;
-    }
-    if (a != NULL) {
-        if (lbl_8056FF88 != NULL) {
-            b = M2C_FIELD(lbl_8056FF88, void **, 0x88);
-        } else {
-            b = NULL;
-        }
-        b = M2C_FIELD(b, void **, 0x90);
-        if (b != NULL && M2C_FIELD(b, s32 *, 0x4C) != 4 && M2C_FIELD(b, s32 *, 0x4C) != 5) {
-            M2C_FIELD(b, s32 *, 0x4C) = 3;
-        }
-    }
+extern void *lbl_8056FF88;
+void *mgr=lbl_8056FF88;
+void *a,*b;
+if(mgr) a=M2C_FIELD(mgr,void**,0x88); else a=NULL;
+if(a) {
+if(mgr) b=M2C_FIELD(lbl_8056FF88,void**,0x88); else b=NULL;
+b=M2C_FIELD(b,void**,0x90);
+if(b && M2C_FIELD(b,s32*,0x4C)!=4 && M2C_FIELD(b,s32*,0x4C)!=5)
+M2C_FIELD(b,s32*,0x4C)=3;
 }
-
-#pragma dont_inline on
+}
+#pragma pop
 M2C_UNK fn_801AF4D0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8019A2F0(void *, s32);
     M2C_UNK fn_80017824(void *, s32);
