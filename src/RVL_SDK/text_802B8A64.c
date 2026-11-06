@@ -2394,6 +2394,47 @@ fn_802D33E0((s32)lbl_804199DC);
 fn_802D0CC0();
 }
 
+s32 fn_802D1B10(void) {
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    extern u8 lbl_804AA480[1872];
+    s32 level;
+
+    level = OSDisableInterrupts();
+    if (lbl_804AA480[0xC] == 0 && lbl_804AA480[0xD] == 0 && lbl_804AA480[0xF] == 4 && lbl_804AA480[0x10] == 6) {
+        OSRestoreInterrupts(level);
+        return 0;
+    }
+    OSRestoreInterrupts(level);
+    return 1;
+}
+
+void fn_802D1B90(s32 arg0) {
+    void fn_802D33E0(s32, ...);
+    extern u8 lbl_804AA480[1872];
+    extern s32 lbl_805703A8;
+    extern u8 lbl_80419BB4[];
+
+    if (arg0 == 0) {
+        lbl_805703A8 = 0;
+        lbl_804AA480[0x708] = 0;
+        return;
+    }
+    fn_802D33E0((s32) lbl_80419BB4);
+}
+
+void fn_802D25F0(u32 arg0) {
+    void fn_802D33E0(s32, ...);
+    void OSReport(const char *, ...);
+    extern u8 lbl_80419F84[];
+    extern u8 lbl_80419FAC[];
+
+    fn_802D33E0((s32) lbl_80419F84);
+    if (arg0 == 2) {
+        OSReport((const char *) lbl_80419FAC);
+    }
+}
+
 u16 fn_802D2B30(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
