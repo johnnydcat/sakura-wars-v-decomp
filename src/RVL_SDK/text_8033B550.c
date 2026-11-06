@@ -2108,12 +2108,13 @@ void fn_8033DD00(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_8033DE30(void *arg0, void *arg1) {
 f64 fn_802247DC(f32);
 void fn_80346510(void *,void *,void *);
 Vec3D690 acc, old, oldExt;
 u8 type = M2C_FIELD(arg1, u8 *, 0x36);
-if ((u32)(type-1)<=1 || (u32)(type-4)<=1 || (u32)(type-7)<=1 || type==11) {
+if ((u32)(type-1)<=1 || (u32)(type-4)<=1 || (u32)(type-7)<=1 || (s32)type==11) {
 M2C_FIELD(arg0, f32 *, 0x4d8)=ClampAcceleration((f32)-M2C_FIELD(arg1, s16 *, 0x2)*M2C_FIELD(arg0, f32 *, 0x510),lbl_8056F87C);
 M2C_FIELD(arg0, f32 *, 0x4dc)=ClampAcceleration((f32)-M2C_FIELD(arg1, s16 *, 0x6)*M2C_FIELD(arg0, f32 *, 0x518),lbl_8056F87C);
 M2C_FIELD(arg0, f32 *, 0x4e0)=ClampAcceleration((f32)M2C_FIELD(arg1, s16 *, 0x4)*M2C_FIELD(arg0, f32 *, 0x514),lbl_8056F87C);
@@ -2141,6 +2142,7 @@ M2C_FIELD(arg0, f32 *, 0x78)=(f32)fn_802247DC(oldExt.z*oldExt.z+(oldExt.x*oldExt
 }
 }
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer off
 #pragma fp_contract off
