@@ -5980,7 +5980,7 @@ void fn_8023A5EC(void) {
 #pragma use_lmw_stmw on
 s32 fn_8023A62C(s32 arg0,s32 count,s32 values,s32 work,s32 size){
 void *fn_8023B0E0(void**,u32,s32);void fn_8023B1B8(void*);void *fn_8023BFE0(void*,u32);
-u8 *self;u32 end,next,aligned;void *handle,*decoder;s32 i;
+u8 *self;u32 next,end,aligned;void *handle,*decoder;s32 i;
 self=(u8*)((work+7)&~7);end=work+size;
 memset(self,0,0x5C);
 aligned=((u32)self+0x63)&~7;next=aligned+0x34;
@@ -5992,7 +5992,7 @@ if(aligned+0x1BF0>end){fn_8023B1B8(handle);return 0;}
 decoder=fn_8023BFE0((void*)aligned,0x1BF0);M2C_FIELD(self,void**,0)=decoder;
 if(!decoder){fn_8023B1B8(M2C_FIELD(self,void**,4));return 0;}
 M2C_FIELD(self,u8*,0xA)=count;M2C_FIELD(self,s32*,0x10)=arg0;
-for(i=0;i<count;i++)M2C_FIELD(self,s32*,0x14+i*4)=((s32*)values)[i];
+for(i=0;i<count;i++)((s32*)self)[i+5]=((s32*)values)[i];
 M2C_FIELD(self,u8*,9)=0;
 M2C_FIELD(self,s32*,12)=0;
 M2C_FIELD(self,s32*,28)=0;
