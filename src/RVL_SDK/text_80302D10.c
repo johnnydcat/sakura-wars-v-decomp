@@ -5,6 +5,7 @@ volatile u32 __EXIRegsTC[0x1A10] : 0xCD000000;
 extern s32 lbl_80570580, lbl_80570584, lbl_8057058C;
 extern const s32 lbl_805753E8;
 typedef struct GXFifoInfo { u32 base, end, size, high, low, read, write, count, flags; } GXFifoInfo;
+typedef struct GXFifoCopy { u32 w[8]; u8 wrap, bind_cpu, bind_gp, pad; } GXFifoCopy;
 extern u8 lbl_804E6A60[], lbl_804E6A84[];
 extern u8 lbl_805705E9, lbl_80570600;
 extern s32 lbl_805705F0;
