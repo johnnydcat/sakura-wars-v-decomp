@@ -349,7 +349,7 @@ void *fn_802A10E0(void *arg0) {
 }
 
 void *fn_802A1180(void *arg0, s32 arg1) {
-    M2C_UNK fn_802A18B0(void *);
+    void fn_802A18B0(void *);
     M2C_UNK fn_8029AE70(void *);
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_80415D28[];
@@ -461,7 +461,7 @@ void fn_802A1430(void *arg0) {
 }
 
 void fn_802A1450(void *arg0) {
-    M2C_UNK fn_802A18B0(void *);
+    void fn_802A18B0(void *);
     M2C_UNK fn_8029AE70(void *);
     void *node;
 
@@ -567,7 +567,7 @@ void fn_802A1780(void *arg0, s32 arg1) {
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
-    M2C_UNK fn_802A18B0(void *);
+    void fn_802A18B0(void *);
     M2C_UNK fn_8029C140(void *, u8);
     M2C_UNK fn_8029AE70(void *);
     void *node;
@@ -648,7 +648,7 @@ void fn_802A1EA0(void *arg0, s32 arg1, void *arg2) {
 }
 
 void fn_802A1F90(void *arg0, s32 arg1) {
-    M2C_UNK fn_802A18B0(void *);
+    void fn_802A18B0(void *);
     M2C_UNK fn_8029AE70(void *);
     M2C_UNK fn_8029AF60(void *);
     void *node;
