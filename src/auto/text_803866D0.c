@@ -1,5 +1,7 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct AttributeEmitters8038B8B4 { s32 count; void (*emit[12])(s32,s16); } AttributeEmitters8038B8B4;
+extern s32 lbl_8056FB14, lbl_8056FB60;
 typedef struct PaletteDesc98D20 { u32 type,bits,count,size; } PaletteDesc98D20;
 extern const PaletteDesc98D20 lbl_803DB600[];
 extern const f32 lbl_80575A20,lbl_80575A24;
@@ -1555,8 +1557,8 @@ void fn_8038CDD8(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
     u8 *p;
     s32 count;
     s32 q;
-    s32 n;
     s32 context;
+    s32 n;
     s32 off;
     s32 ok;
 
@@ -3233,6 +3235,109 @@ s32 fn_803908F0(void *arg0, const void *arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(entry, s32 *, 0xC) != 0) {
         fn_803907B8(base, M2C_FIELD(entry, s32 *, 0xC), p2, M2C_FIELD(arg0, s32 *, 8), p);
     }
+    return 1;
+}
+
+s32 fn_8039099C(void *arg0, void *const *arg1, void *arg2, f32 t) {
+    void fn_8039EBFC();
+    void fn_8039FBA4(f32 *, f32 *);
+    s32 fn_80382DEC(u32);
+    void fn_80382E20(s32);
+    extern const f32 lbl_80575970, lbl_80575974;
+    f32 m[12];
+    f32 *buf;
+    u8 *data;
+    u8 *sw;
+    u32 a, b;
+    u32 *bits;
+    u8 *keys;
+    s32 idx;
+    s32 count;
+    u8 *mat;
+    u16 *flag;
+    u32 mask;
+    u32 word;
+    f32 *out;
+    f32 *src;
+    u16 *outFlag;
+    u16 *srcFlag;
+    f32 scale;
+    f32 zero, one;
+    f32 w, inv;
+
+    buf = (f32 *)fn_80382DEC(0x10);
+    data = *arg1;
+    mask = 0;
+    sw = M2C_FIELD(data, u8 **, 0x14);
+    word = 0;
+    scale = M2C_FIELD(data, f32 *, 8);
+    a = M2C_FIELD(sw, u32 *, 4);
+    count = M2C_FIELD(data, s16 *, 4);
+    bits = (u32 *)__lwbrx(&a, 0);
+    b = M2C_FIELD(sw, u32 *, 0xC);
+    keys = (u8 *)__lwbrx(&b, 0);
+    idx = 0x40;
+    out = M2C_FIELD(arg0, f32 **, 4);
+    src = M2C_FIELD(arg2, f32 **, 4);
+    mat = M2C_FIELD(data, u8 **, 0xC);
+    flag = M2C_FIELD(data, u16 **, 0x10);
+    outFlag = M2C_FIELD(arg0, u16 **, 8);
+    srcFlag = M2C_FIELD(arg2, u16 **, 8);
+    zero = lbl_80575970;
+    one = lbl_80575974;
+    for (; count > 0; count--) {
+        if (mask == 0) {
+            word = *bits;
+            mask = 1;
+            bits++;
+        }
+        if (!(word & mask)) {
+            fn_8039EBFC(out, src, 0x30);
+            *outFlag = *srcFlag;
+        } else {
+            if (idx >= 0x40) {
+                fn_8039EF84((s32)buf, (s32)keys, t, scale);
+                idx = 0;
+                keys += 0x10;
+            }
+            w = buf[idx];
+            idx++;
+            m[0] = zero; m[1] = zero; m[2] = zero;
+            m[4] = zero; m[5] = zero; m[6] = zero;
+            m[7] = one; m[8] = one; m[9] = one; m[10] = one;
+            fn_8039EF84((s32)m, (s32)mat, t, scale);
+            if (!(*flag & 0x1000)) {
+                fn_8039FBA4(m + 4, m + 4);
+            }
+            inv = one - w;
+            out[0] = src[0] * inv + m[0] * w;
+            out[1] = src[1] * inv + m[1] * w;
+            out[2] = src[2] * inv + m[2] * w;
+            if (src[4] * m[4] + src[5] * m[5] + src[6] * m[6] + src[7] * m[7] > zero) {
+                out[4] = src[4] * inv + m[4] * w;
+                out[5] = src[5] * inv + m[5] * w;
+                out[6] = src[6] * inv + m[6] * w;
+                out[7] = src[7] * inv + m[7] * w;
+            } else {
+                out[4] = src[4] * inv - m[4] * w;
+                out[5] = src[5] * inv - m[5] * w;
+                out[6] = src[6] * inv - m[6] * w;
+                out[7] = src[7] * inv - m[7] * w;
+            }
+            out[8] = src[8] * inv + m[8] * w;
+            out[9] = src[9] * inv + m[9] * w;
+            out[10] = src[10] * inv + m[10] * w;
+            *outFlag = *srcFlag | *flag;
+        }
+        mask <<= 1;
+        out += 12;
+        src += 12;
+        outFlag++;
+        srcFlag++;
+        mat += 0x10;
+        flag++;
+    }
+    fn_80382E20((s32)buf);
     return 1;
 }
 
