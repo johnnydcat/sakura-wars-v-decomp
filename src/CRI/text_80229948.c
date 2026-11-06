@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u16 lbl_80472AC0[256], lbl_80472CC0[64];
 typedef struct CriAudioHeader7169C { u8 version, protection, bitrate, rate, padding, privateBit, mode, modeExt, copyrightBit, originalBit, emphasis; } CriAudioHeader7169C;
 extern const s32 lbl_803D1850[],lbl_803D1860[];
 extern u8 lbl_804761B8[];
@@ -21396,9 +21397,9 @@ case 0: a-=0; b-=0; for(i=0;i<8;i++) {
 u32 y;
 
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
-x=a0^b0; 
-lo0=(x&0x01010101)+(a0&b0); 
-out[0]=lo0+((x&0xFEFEFEFE)>>1); y=a1^b1; lo1=(y&0x01010101)+(a1&b1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
+x=a0^b0; y=a1^b1;
+lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
+out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 1: a-=1; b-=1; for(i=0;i<8;i++) {
@@ -21408,9 +21409,9 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<8)|(am>>24);
 b0=(*(u32*)b<<8)|(bm>>24);
 a1=(am<<8)|*(u8*)(a+8); b1=(bm<<8)|*(u8*)(b+8);
-x=a0^b0; 
-lo0=(x&0x01010101)+(a0&b0); 
-out[0]=lo0+((x&0xFEFEFEFE)>>1); y=a1^b1; lo1=(y&0x01010101)+(a1&b1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
+x=a0^b0; y=a1^b1;
+lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
+out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
@@ -21420,9 +21421,9 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u16*)(a+2)<<16)|(am>>16);
 b0=(*(u16*)(b+2)<<16)|(bm>>16);
 a1=(am<<16)|*(u16*)(a+8); b1=(bm<<16)|*(u16*)(b+8);
-x=a0^b0; 
-lo0=(x&0x01010101)+(a0&b0); 
-out[0]=lo0+((x&0xFEFEFEFE)>>1); y=a1^b1; lo1=(y&0x01010101)+(a1&b1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
+x=a0^b0; y=a1^b1;
+lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
+out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 3: a-=3; b-=3; for(i=0;i<8;i++) {
@@ -21432,9 +21433,9 @@ am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<24)|(am>>8);
 b0=(*(u32*)b<<24)|(bm>>8);
 a1=(am<<24)|(*(u32*)(a+8)>>8); b1=(bm<<24)|(*(u32*)(b+8)>>8);
-x=a0^b0; 
-lo0=(x&0x01010101)+(a0&b0); 
-out[0]=lo0+((x&0xFEFEFEFE)>>1); y=a1^b1; lo1=(y&0x01010101)+(a1&b1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
+x=a0^b0; y=a1^b1;
+lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
+out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 }
