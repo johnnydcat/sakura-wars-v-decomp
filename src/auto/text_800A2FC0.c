@@ -8910,7 +8910,7 @@ M2C_UNK fn_800B6C20(s32 arg0) {
     extern const u8 lbl_803B94B0[];
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
-    M2C_UNK fn_800B6D98(s32, s32, s32, const void *, s32, s32);
+    void fn_800B6D98(s32, s32, s32, const void *, s32, s32);
 
     fn_80362950(lbl_805709A0);
     fn_800B6D98(arg0, 1, 0, lbl_803B94B0, 3, 0);
@@ -8926,7 +8926,7 @@ extern const char lbl_803B94C0[];
 M2C_UNK fn_80362950(void *); M2C_UNK fn_80362968(void *);
 M2C_UNK fn_80362BB0(void *);
 M2C_UNK fn_8000FC28(void); M2C_UNK fn_8000FC40(void); M2C_UNK fn_8000FB90(s32);
-M2C_UNK fn_800B6D98(s32,s32,s32,const void *,s32,s32);
+void fn_800B6D98(s32,s32,s32,const void *,s32,s32);
 s32 value;
 u16 saved;
 fn_80362950(lbl_805709A0);
