@@ -16623,13 +16623,8 @@ return (s32)lbl_8056FFE0;
 
 #pragma cplusplus reset
 
+#pragma opt_common_subs off
 s32 fn_801A672C(void *arg0) {
-    typedef struct {
-        u8 pad[0xB4];
-        u32 hi : 28;
-        u32 active : 1;
-        u32 lo : 3;
-    } FlagObj;
     s32 fn_800116AC();
     void *fn_8001787C(s32);
     void *fn_801CC8E8(void *, void *, const char *, s32);
@@ -16638,24 +16633,17 @@ s32 fn_801A672C(void *arg0) {
     extern const char lbl_803C2EF8[];
     s32 temp_r31;
     void *var_r3;
-
-    if (M2C_FIELD(arg0, s32 *, 0xB4) & 8) {
-        return 1;
-    }
-    ((FlagObj *) arg0)->active = 1;
+    if (M2C_FIELD(arg0, s32 *, 0xB4) & 8) return 1;
+    M2C_FIELD(arg0, s32 *, 0xB4) |= 8;
     temp_r31 = fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 8);
     var_r3 = fn_8001787C(0x58);
-    if (var_r3 != NULL) {
-        var_r3 = fn_801CC8E8(var_r3, arg0, lbl_803C2EF8 + 0x27, temp_r31);
-    }
+    if (var_r3 != NULL) var_r3 = fn_801CC8E8(var_r3, arg0, lbl_803C2EF8 + 0x27, temp_r31);
     M2C_FIELD(arg0, void **, 0x4BC) = var_r3;
-    if (var_r3 == NULL) {
-        return 0;
-    }
+    if (var_r3 == NULL) return 0;
     fn_801CCE20(M2C_FIELD(arg0, void **, 0x4BC), fn_800116AC(), 0);
     return 1;
 }
-
+#pragma opt_common_subs reset
 #pragma cplusplus on
 extern "C" void fn_801A67E0(void *arg0) {
     ActorVt *obj;
@@ -22789,11 +22777,8 @@ void fn_801B354C(void *arg0) {
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x14);
     temp_f2 = M2C_FIELD(arg0, f32 *, 0xF8) + var_f1;
     M2C_FIELD(arg0, f32 *, 0xF8) = temp_f2;
-    if (temp_r4 & 0x40000000) {
+    if ((temp_r4 & 0x40000000) || !(temp_r4 & 0x20000000)) {
         return;
-    }
-    if ((temp_r4 & 0x20000000) == 0) {
-        goto end;
     }
     temp_f1 = M2C_FIELD(arg0, f32 *, 0x100);
     var_r0 = 0;
@@ -22808,8 +22793,6 @@ void fn_801B354C(void *arg0) {
     }
     fn_801B3670(arg0);
     fn_8001AAF0((s32) arg0 + 0x14);
-end:
-    return;
 }
 
 void fn_801B3608(void *arg0, s32 arg1) {
