@@ -3,7 +3,10 @@
 extern u8 lbl_803E7510[];
 #pragma push
 #pragma pool_data on
-u8 lbl_8043BB28[208];
+u8 lbl_8043BB28[0x18];
+static u8 selectionOptions8006CD08[0x40];
+static u8 selectionMode8006CD08[0x18];
+static u8 selectionBlend8006CD08[0x60];
 #pragma pop
 extern char lbl_803B8218[];
 extern const f32 lbl_80571794,lbl_80571798,lbl_8057179C,lbl_805717A0,lbl_805717A8,lbl_805717AC,lbl_805717B0;
@@ -41895,7 +41898,7 @@ M2C_FIELD(arg0, s32 *, 0x160) = 0;
 {
 void *obj;
 obj = fn_8001787C(0x140);
-if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E6A, (s32) &lbl_8056EDD0, (const Unk80065930 *) lbl_8043BB28, 2, 1);
+if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E6A, (s32) &lbl_8056EDD0, &((const Unk80065930 *) table)[0], 2, 1);
 M2C_FIELD(arg0, void **, 0x15C) = obj;
 if (lbl_8056FDF8 == 0) {
 a0[0] = 0; a0[1] = 1;
