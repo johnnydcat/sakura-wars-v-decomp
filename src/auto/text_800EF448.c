@@ -42007,7 +42007,9 @@ s32 fn_8013FE0C(void *arg0) {
         entries = M2C_FIELD(table, void ***, 0x84);
         if (entries && entries[index]) fn_8039E270(entries[index], matrix);
     }
-    if (!(lbl_8056FF6C != 0)) M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = value;
+    if (lbl_8056FF6C == 0) {
+switch (lbl_8056FF6C) { case 0: M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = value; break; }
+}
     fn_8013F95C();
 }
 
