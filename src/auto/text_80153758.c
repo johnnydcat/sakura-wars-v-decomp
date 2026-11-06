@@ -564,9 +564,12 @@ void fn_801552D0(void *arg0) {
  f32 matrix[12];
  Vec4_801552D0 pos,delta,temp;
  void *actor,*data,*info,*context;
- u32 flags,color0,color1,color;
- s32 fixed,count,i;
- s32 saved;
+ s32 fixed;
+ u32 flags,color0,color1;
+ s32 count;
+ u64 saved;
+ u32 color;
+ s32 i;
  f32 size,length,step,spacing,phase,depth,t,dt,screen,nearPlane,half,scale;
  if(!M2C_FIELD(arg0,s32*,0x4C)) return;
  info=fn_801C116C(M2C_FIELD(arg0,void**,0x48));
