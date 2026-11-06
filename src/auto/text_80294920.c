@@ -201,7 +201,10 @@ typedef struct {
     u16 zero;
 } U16Pair;
 
+#pragma push
+#pragma pack(1)
 typedef struct { u16 a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11; } P12;
+#pragma pop
 
 static inline void CallWithPairs(void *arg0, u16 v0, u16 v1, u16 v2, u16 v3, u16 v4, u16 v5, u16 v6, u16 v7) {
     M2C_UNK fn_80297320();
@@ -894,8 +897,6 @@ extern "C" M2C_UNK fn_80296FC0(void*,void*,s32);
 extern "C" s32 fn_80295DB0(void *arg0, void *arg1) {
 s32 d1e,d20,d22,d24,d26,d28,d2a,d2c,d2e,d30,d32,d34;
 s32 ret;
-s32 i;
-u16 *dst,*src;
 U16Pair buf[12];
 ScopedInterruptLock lock;
 if(M2C_FIELD(arg0,void**,0)==NULL)return 0;
@@ -905,8 +906,7 @@ flag=0;
 if(M2C_FIELD(arg0,void**,0)!=NULL&&M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0x38)==1)flag=1;
 if(flag)goto copied;
 }
-dst=(u16*)((u8*)arg0+0x1E);src=(u16*)arg1;
-for(i=0;i<12;i++)dst[i]=src[i];
+*(P12*)((u8*)arg0+0x1E)=*(P12*)arg1;
 M2C_FIELD(arg0,u8*,0x1C)=0;
 copied:
 ret=fn_80295BA0(arg0,arg1);
