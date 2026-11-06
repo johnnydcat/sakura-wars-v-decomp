@@ -489,8 +489,6 @@ s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  }
  return 1;
 }
-#pragma cplusplus reset
-
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
