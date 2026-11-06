@@ -1810,6 +1810,19 @@ void fn_802ED268(void *arg0, u16 arg1, u16 arg2) {
     fn_802E96E8(arg0);
 }
 
+void fn_802ED394(void *arg0, void *arg1) {
+    void fn_802E96E8(void *);
+    M2C_FIELD(arg0, u16 *, 2) = 6;
+    M2C_FIELD(arg0, u16 *, 4) = 0;
+    M2C_FIELD(arg0, u8 *, 8) = 0x24;
+    M2C_FIELD(arg0, u8 *, 9) = 0xC;
+    M2C_FIELD(arg0, u8 *, 0xA) = 3;
+    M2C_FIELD(arg0, u8 *, 0xB) = ((u8 *) arg1)[2];
+    M2C_FIELD(arg0, u8 *, 0xC) = ((u8 *) arg1)[1];
+    M2C_FIELD(arg0, u8 *, 0xD) = ((u8 *) arg1)[0];
+    fn_802E96E8(arg0);
+}
+
 void fn_802ED3D8(void *arg0, u16 arg1, u16 arg2) {
     void fn_802E96E8(void *);
     M2C_FIELD(arg0, u16 *, 2) = 7;
