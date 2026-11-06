@@ -7479,6 +7479,8 @@ return arg0;
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
+#pragma peephole on
+#pragma opt_propagation on
 void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7) {
  void fn_803981D4(void*);void fn_80398268(void*);void fn_8037195C(void*);void fn_8037404C(void*);
  s32 fn_80373BCC(s32,s32*,s32*,s32*,s32*);
@@ -7576,6 +7578,8 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  M2C_FIELD(arg0,u32*,4)|=0x1000;
  return arg0;
 }
+#pragma opt_propagation reset
+#pragma peephole reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -8709,21 +8713,23 @@ extern const f32 lbl_805757B0,lbl_805757BC,lbl_805757C0;
 CollVec4 normals[6];
 CollVec4 edges[6];
 CollVec4 triangle[3];
-MatrixWords48 a=lbl_803D9FC8[0];
-MatrixWords48 b=lbl_803D9FC8[1];
-MatrixWords48 c=lbl_803D9FC8[2];
+MatrixWords48 a=*(const MatrixWords48*)((u8*)lbl_803D9FC8+0);
+MatrixWords48 b=*(const MatrixWords48*)((u8*)lbl_803D9FC8+0x30);
+MatrixWords48 c=*(const MatrixWords48*)((u8*)lbl_803D9FC8+0x60);
 CollVec4 segment[2];
 CollVec4 delta2,delta1;
-CollSphere sphere;
+f32 sphere[5];
 f32 distance;
 s32 i;
 CollVec4 *normal,*dotNormal,*edge;
 if(fn_80377728(arg1,&arg1->end)<lbl_805757BC){
-fn_8039EBFC(&sphere,(s32)arg1,16);sphere.radius=arg1->radius;
-return fn_80376F40(arg0,&sphere);
+fn_8039EBFC(&sphere,(s32)arg1,16);sphere[4]=arg1->radius;
+return fn_80376F40(arg0,(CollSphere*)sphere);
 }
-segment[0].x=arg1->start.x;segment[0].y=arg1->start.y;segment[0].z=arg1->start.z;
-segment[1].x=arg1->end.x;segment[1].y=arg1->end.y;segment[1].z=arg1->end.z;
+{f32 x=arg1->start.x,y=arg1->start.y,z=arg1->start.z;
+f32 x2=arg1->end.x,y2=arg1->end.y,z2=arg1->end.z;
+segment[0].x=x;segment[0].y=y;segment[0].z=z;
+segment[1].x=x2;segment[1].y=y2;segment[1].z=z2;}
 for(i=0;i<12;i++){
 fn_803793C8(triangle,arg0+a.words[i],arg0+b.words[i],arg0+c.words[i]);
 fn_80378D00(segment,triangle,&distance);
