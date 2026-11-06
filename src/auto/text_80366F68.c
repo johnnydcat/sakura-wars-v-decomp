@@ -5648,7 +5648,7 @@ void fn_80370F14(void) {
 
 }
 
-void fn_80370F18(void) {
+s32 fn_80370F18(void) {
     M2C_UNK fn_803723F0();
     extern s32 lbl_80570A20;
     extern s32 lbl_80570A24;
@@ -5657,7 +5657,7 @@ void fn_80370F18(void) {
     lbl_80570A24 = 0xA;
     lbl_80570A20 = 0;
     lbl_80570A28 = NULL;
-    fn_803723F0();
+    return fn_803723F0();
 }
 
 void fn_80370F30(void) {
