@@ -37446,7 +37446,7 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     Vec4_80048EF0 sp28;
     Vec4_80048EF0 sp18;
     Vec4_80048EF0 sp8;
-    s32 rot;
+    f32 len;
 
     if (fn_80377D60(&sp38, &sp28, arg0, arg1) > lbl_805716F4) {
         return 0;
@@ -37462,9 +37462,9 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
         M2C_FIELD(arg3, f32 *, 4) = sp38.y;
         M2C_FIELD(arg3, f32 *, 8) = sp38.z;
         M2C_FIELD(arg3, f32 *, 0xC) = sp38.w;
-        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((f32 *) arg3 + 0x18);
-        rot = (s32) ((u8 *) arg3 + 0x60);
-        fn_803A1100(rot, rot);
+        len = fn_803A1194((f32 *) arg3 + 0x18);
+        M2C_FIELD(arg3, f32 *, 0x70) = len;
+        fn_803A1100((s32) ((f32 *) arg3 + 0x18), (s32) ((f32 *) arg3 + 0x18));
         M2C_FIELD(arg3, s32 *, 0x78) = arg1;
     }
     return 1;
@@ -38052,47 +38052,35 @@ void *fn_8006418C(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
-extern "C" void fn_800641FC(void *arg0) {
-    VTask *child;
-    VTask *next;
-    void *p;
-
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 4) == arg0) {
-        p = M2C_FIELD(arg0, void **, 0xEC);
-        if (p != NULL) {
-            M2C_FIELD(M2C_FIELD(p, void **, 0x38), void **, 4) = p;
-        } else {
-            p = M2C_FIELD(arg0, void **, 0xE8);
-            if (p != NULL) {
-                M2C_FIELD(M2C_FIELD(p, void **, 0x38), void **, 4) = p;
-            } else {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 4) = NULL;
-            }
-        }
-    }
-    for (child = M2C_FIELD(arg0, VTask **, 0xE4); child != NULL; child = next) {
-        next = M2C_FIELD(child, VTask **, 0xEC);
-        child->v11();
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-        p = M2C_FIELD(arg0, void **, 0xE0);
-        if (M2C_FIELD(p, void **, 0xE4) == arg0) {
-            M2C_FIELD(p, void **, 0xE4) = M2C_FIELD(arg0, void **, 0xEC);
-        } else {
-            p = M2C_FIELD(arg0, void **, 0xE8);
-            if (p != NULL) {
-                M2C_FIELD(p, void **, 0xEC) = M2C_FIELD(arg0, void **, 0xEC);
-            }
-            p = M2C_FIELD(arg0, void **, 0xEC);
-            if (p != NULL) {
-                M2C_FIELD(p, void **, 0xE8) = M2C_FIELD(arg0, void **, 0xE8);
-            }
-        }
-    }
-    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+static inline void ClearTaskOwner_800641FC(void *self) {
+ M2C_FIELD(M2C_FIELD(self, void **, 0x38), void **, 4) = NULL;
 }
-#pragma opt_common_subs reset
+extern "C" void fn_800641FC(void *arg0) {
+VTask *child;VTask *next;void *p;
+if(M2C_FIELD(M2C_FIELD(arg0,void **,0x38),void **,4)==arg0){
+p=M2C_FIELD(arg0,void **,0xEC);
+if(p){M2C_FIELD(M2C_FIELD(p,void **,0x38),void **,4)=p;goto children;}
+else {
+p=M2C_FIELD(arg0,void **,0xE8);
+if(p){M2C_FIELD(M2C_FIELD(p,void **,0x38),void **,4)=p;goto children;}
+}
+M2C_FIELD(M2C_FIELD(arg0,void **,0x38),void **,4)=NULL;
+}
+children:
+for(child=M2C_FIELD(arg0,VTask **,0xE4);child!=NULL;child=next){
+next=M2C_FIELD(child,VTask **,0xEC);child->v11();}
+if(M2C_FIELD(arg0,s32 *,0x34)!=0){
+p=M2C_FIELD(arg0,void **,0xE0);
+if(M2C_FIELD(p,void **,0xE4)==arg0){
+M2C_FIELD(p,void **,0xE4)=M2C_FIELD(arg0,void **,0xEC);
+}else{
+p=M2C_FIELD(arg0,void **,0xE8);
+if(p!=NULL)M2C_FIELD(p,void **,0xEC)=M2C_FIELD(arg0,void **,0xEC);
+p=M2C_FIELD(arg0,void **,0xEC);
+if(p!=NULL)M2C_FIELD(p,void **,0xE8)=M2C_FIELD(arg0,void **,0xE8);
+}}
+M2C_FIELD(arg0,u32 *,0x18)|=0x80000000;
+}
 #pragma cplusplus reset
 
 void fn_800642FC(void *arg0) {
