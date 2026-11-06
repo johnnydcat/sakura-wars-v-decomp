@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041EC48[],lbl_8041EC60[];
 typedef s32 HidSendResult;
 #pragma pack(push, 1)
 typedef struct BtePortParameters { u8 baud, dataBits, stopBits, parity, parityType, flow, xon, xoff, mask; } BtePortParameters;
@@ -7897,7 +7898,7 @@ void fn_802FD418(void *arg0) {
  }
  if(link[0x74]) {
  link[0x74]=0;
- fn_802F9564((M2C_UNK)link,8,0);
+ ((void (*)(void *,s32,s16 *))fn_802F9564)(link,8,0);
  } else {
  if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void*)0x90003,str+0x10,2);
  M2C_FIELD(link,void **,0x10)=link;
