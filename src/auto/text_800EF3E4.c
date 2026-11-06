@@ -23,6 +23,10 @@ static inline void Vec800EF3E4_copy(Vec800EF3E4 *dst, const Vec800EF3E4 *src) {
     dst->z = src->z;
 }
 
+static inline void InitEntriesEF3E4(Ent800EF3E4 *dst, Vec800EF3E4 a, Vec800EF3E4 b, Vec800EF3E4 c) {
+ dst[0].v=a; dst[1].v=b; dst[2].v=c;
+}
+
 void fn_800EF3E4(void) {
     extern Obj800EF3E4 lbl_803F7990;
     extern const Vec800EF3E4 lbl_803C9750;
@@ -40,6 +44,4 @@ void fn_800EF3E4(void) {
     entries[2].v.y = c->y;
     entries[2].v.z = c->z;
 }
-static inline void InitEntriesEF3E4(Ent800EF3E4 *dst, Vec800EF3E4 a, Vec800EF3E4 b, Vec800EF3E4 c) {
- dst[0].v=a; dst[1].v=b; dst[2].v=c;
-}
+
