@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+typedef struct GkiBufferHeader { struct GkiBufferHeader *next; u8 pool, status, type, reserved; } GkiBufferHeader;
 extern u8 lbl_80417600[];
 extern u8 lbl_80570338,lbl_8057033C,lbl_80570374,lbl_80570376,lbl_80570384;
 extern u16 lbl_80570336;
@@ -5299,17 +5300,17 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
 
 s32 fn_802D3DA0(char *handle, char *pathPtr) {
     extern u8 lbl_8040B970[72];
-    s8 *path = (s8 *)pathPtr;
     s8 *ptr;
     s8 *str;
-    s8 *p;
-    s8 *s;
     BOOL isDir;
     s32 length;
     u32 dir;
     u32 i;
+    s8 *path = (s8 *)pathPtr;
     u32 *fst;
     BOOL same;
+    s8 *p;
+    s8 *s;
     u8 *loc;
 
     dir = M2C_FIELD(handle, u32 *, 0x18);
@@ -5807,9 +5808,10 @@ else {OSReport(lbl_8041A7F0);arg0|=0x80000000;__mtspr(1011,arg0);}
 }
 
 void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
-u8 *last=0;u16 i;
+u16 i;u8 *last=0;
 u32 aligned=(size+3)&~3;
 u16 stride=aligned+12;
+u32 *sentinel;
 u8 *base=lbl_804AC628+0x54;
 u8 *table=base+0x30000;
 M2C_FIELD(table+index*4,u8**,-0x75e4)=buffer;
@@ -5822,7 +5824,7 @@ M2C_FIELD(table+index*16,u16*,-0x7666)=0;
 M2C_FIELD(table+index*16,u8**,-0x7674)=buffer;
 for(i=0;i<count;i++){
 buffer[5]=0xf0;buffer[4]=index;buffer[6]=0;
-*(u32*)(buffer+8+aligned)=0xddbaddba;
+sentinel=(u32*)(buffer+aligned+8);*sentinel=0xddbaddba;
 *(u8**)buffer=buffer+stride;last=buffer;buffer=*(u8**)buffer;
 }
 *(u8**)last=0;
