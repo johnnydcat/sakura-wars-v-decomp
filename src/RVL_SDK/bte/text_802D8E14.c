@@ -2019,7 +2019,7 @@ M2C_UNK fn_802D8E00(void *);
 extern u8 lbl_8041B98C[];
 void *memcpy(void *,const void *,unsigned long);
 u8 result[9];
-u8 mode, status;
+u8 status, mode;
 void (*callback)(void *);
 u8 *p=lbl_804D8ED8+0x34;
 u16 handle;
@@ -2027,14 +2027,13 @@ u8 i;
 callback=M2C_FIELD(lbl_804D8ED8,void (**)(void *),0x5E0);
 ((void (*)(void *))fn_802D8E00)(lbl_804D8ED8+0x5C8);
 M2C_FIELD(lbl_804D8ED8,void (**)(void *),0x5E0)=0;
-if(callback){
+if(callback != 0){
 status=*arg0++;
-result[1]=status;
-if(status==0){
+if((result[1]=status)==0){
 result[0]=0;
-mode=arg0[2];
 handle=arg0[0]+(arg0[1]<<8);
-arg0+=3;
+arg0+=2;
+mode=*arg0++;
 result[2]=mode;
 if(lbl_804D8ED8[0x27C0]>=4)((void (*)(u32,void *,s32))fn_802D87C0)(0xD0003,lbl_8041B98C,(s8)mode);
 for(i=0;i<4;i++,p+=0x11C){
@@ -7281,7 +7280,7 @@ void fn_802FF3EC(ConnEntry *arg0) {
         fn_802FF950(arg0, NULL, NULL);
     } else {
         *(&arg0->status - 3) = 0;
-        fn_802FF2BC(arg0, NULL, NULL);
+        fn_802FF2BC(arg0, 0, NULL);
     }
 }
 
