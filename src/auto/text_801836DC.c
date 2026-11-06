@@ -13713,10 +13713,10 @@ void fn_8036E950(void);
 void fn_8036E958(u32,f32,f32,f32,f32,f32);
 void fn_8036E95C(u32,void*,f32,f32,f32,f32,f32);
 u32 fn_803A0C8C(f32,s32,u32);
-const u32 *indices;
-u32 color2;
-u32 color1;
-u32 color;
+const u32 (*indices)[4];
+s32 color2;
+s32 color1;
+s32 color;
 f32 one;
 f32 offset;
 f32 spacing;
@@ -13768,12 +13768,12 @@ fn_8036E4CC(1,1);
 fn_8036E4D0(M2C_FIELD(arg0,s32*,0x48),0);
 fn_8036E664(4);fn_8036E93C(4);
 vertices=(u8*)lbl_8056FFBC+0x2FC8;
-indices=lbl_803C2F30;
-for(i=0;i<6;i++,indices+=4){
-{u32 index=indices[0];struct V4 *v; color=color2;if(index<4)color=color1;v=(struct V4*)vertices+index;fn_8036E958(color,v->x,v->y,v->z,lbl_805735AC,lbl_805735AC);}
-{u32 index=indices[1];struct V4 *v; color=color2;if(index<4)color=color1;v=(struct V4*)vertices+index;fn_8036E958(color,v->x,v->y,v->z,lbl_805735AC,lbl_805735A8);}
-{u32 index=indices[2];struct V4 *v; color=color2;if(index<4)color=color1;v=(struct V4*)vertices+index;fn_8036E958(color,v->x,v->y,v->z,lbl_805735A8,lbl_805735AC);}
-{u32 index=indices[3];struct V4 *v; color=color2;if(index<4)color=color1;v=(struct V4*)vertices+index;fn_8036E958(color,v->x,v->y,v->z,lbl_805735A8,lbl_805735A8);}
+indices=(const u32 (*)[4])lbl_803C2F30;
+for(i=0;i<6;i++,indices++){
+{u32 index=(*indices)[0];void *v; color=color2;if(index<4)color=color1;v=(u8*)vertices+index*16;fn_8036E958(color,M2C_FIELD(v,f32*,0),M2C_FIELD(v,f32*,4),M2C_FIELD(v,f32*,8),lbl_805735AC,lbl_805735AC);}
+{u32 index=(*indices)[1];void *v; color=color2;if(index<4)color=color1;v=(u8*)vertices+index*16;fn_8036E958(color,M2C_FIELD(v,f32*,0),M2C_FIELD(v,f32*,4),M2C_FIELD(v,f32*,8),lbl_805735AC,lbl_805735A8);}
+{u32 index=(*indices)[2];void *v; color=color2;if(index<4)color=color1;v=(u8*)vertices+index*16;fn_8036E958(color,M2C_FIELD(v,f32*,0),M2C_FIELD(v,f32*,4),M2C_FIELD(v,f32*,8),lbl_805735A8,lbl_805735AC);}
+{u32 index=(*indices)[3];void *v; color=color2;if(index<4)color=color1;v=(u8*)vertices+index*16;fn_8036E958(color,M2C_FIELD(v,f32*,0),M2C_FIELD(v,f32*,4),M2C_FIELD(v,f32*,8),lbl_805735A8,lbl_805735A8);}
 }fn_8036E950();fn_8036E3A4();
 ((void (*)(void))fn_8036E2B0)();fn_8036E4CC(1,1);
 fn_8036E4D0(M2C_FIELD(arg0,s32*,0x48),1);
@@ -15325,7 +15325,7 @@ void fn_801AB468(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma auto_inline off
-M2C_UNK fn_801AB478(s32 self){
+void fn_801AB478(s32 self){
  void *arg0=(void*)self;
  void fn_801AC5E4(void*);void fn_801ABF18(void*,void*);s32 fn_801AC0AC(void*,void*);
  void *fn_8000FBB0(s32); M2C_UNK fn_801C8D28(void*);
@@ -15338,8 +15338,8 @@ M2C_UNK fn_801AB478(s32 self){
  extern void *lbl_8056FFBC,*lbl_8056FFC8,*lbl_8056FFE8;
  extern const f32 lbl_805735D8,lbl_805735DC;
  u8 state[0x18];
- struct V4 direction,step,copy,delta,result;
- void *cam,*actor,*table,*row;
+ struct Quat direction,step,copy,delta,result;
+ void *cam,*actor,*table,*row,*scene;
  s32 mode,active;u32 flags;
  f32 speed,rate,distance,factor,x,y,z,finalSpeed;
  M2C_FIELD(arg0,u32*,0xD4)&=~1;
@@ -15355,11 +15355,11 @@ M2C_UNK fn_801AB478(s32 self){
  }
  if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)speed=lbl_805735D8;else speed=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
- fn_803A1240((struct Quat*)&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
- fn_803A12B0((struct Quat*)&result,(struct Quat*)&copy,distance);step=result;
- x=M2C_FIELD(arg0,f32*,0x4C)+step.x;
- y=M2C_FIELD(arg0,f32*,0x50)+step.y;
- z=M2C_FIELD(arg0,f32*,0x54)+step.z;
+ fn_803A1240(&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
+ fn_803A12B0(&result,&copy,distance);step.v[0]=result.v[0];step.v[1]=result.v[1];step.v[2]=result.v[2];step.v[3]=result.v[3];
+ x=M2C_FIELD(arg0,f32*,0x4C)+M2C_FIELD(&step,f32*,0);
+ y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
+ z=M2C_FIELD(arg0,f32*,0x54)+M2C_FIELD(&step,f32*,8);
  M2C_FIELD(arg0,f32*,0x4C)=x;M2C_FIELD(arg0,f32*,0x50)=y;M2C_FIELD(arg0,f32*,0x54)=z;
  fn_800AED0C(state,1,0x1B59,0,0);
  table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
@@ -15369,13 +15369,14 @@ M2C_UNK fn_801AB478(s32 self){
  cam=M2C_FIELD(fn_8000FBB0(1),void**,0x24);
  actor=M2C_FIELD(lbl_8056FFBC,void**,0x68);
  if(M2C_FIELD(lbl_8056FFBC,s32*,0x90)){
- if(lbl_8056FFE8)active=M2C_FIELD(lbl_8056FFE8,s32*,0x140);else active=0;
- if(active){if(lbl_8056FFE8)actor=M2C_FIELD(lbl_8056FFE8,void**,0x140);else actor=0;}
+ scene=lbl_8056FFE8;
+ if(scene)active=M2C_FIELD(scene,s32*,0x140);else active=0;
+ if(active){if(scene)actor=M2C_FIELD(lbl_8056FFE8,void**,0x140);else actor=0;}
  }
  fn_801C8D28(actor);
  distance=fn_80377728((u8*)cam+0xC0,(u8*)actor+0x4AC);
  if(distance<fn_80377728((u8*)cam+0xC0,(u8*)arg0+0x4C)){
- fn_803A1240((struct Quat*)&direction,(s32)arg0+0x4C,(s32)cam+0xC0);fn_803A1100((struct Quat*)&direction,(struct Quat*)&direction);
+ fn_803A1240(&direction,(s32)arg0+0x4C,(s32)cam+0xC0);fn_803A1100(&direction,&direction);
  factor=lbl_805735E8*distance;
  M2C_FIELD(&direction,f32*,0)*=factor;M2C_FIELD(&direction,f32*,4)*=factor;M2C_FIELD(&direction,f32*,8)*=factor;
  ((void (*)(void*,void*,void*))fn_803A11D0)((u8*)arg0+0x4C,&direction,(u8*)cam+0xC0);
@@ -16627,7 +16628,7 @@ void fn_801AE0DC(void *arg0) {
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
     M2C_UNK fn_8039E750(void *, void *, void *);
     void fn_8039E5C8(void *, void *, void *);
-    M2C_UNK fn_801AB478(s32);
+    void fn_801AB478(s32);
     f32 m[12];
     struct V4 d;
     S3_801AE0DC s;
@@ -17058,7 +17059,7 @@ M2C_UNK fn_8039E544(s32,void*);
 M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
 M2C_UNK fn_8039E750(void*,void*,void*);
 void fn_8039E5C8(void*,void*,void*);
-M2C_UNK fn_801AB478(s32);
+void fn_801AB478(s32);
 S3_801AE0DC fn_80371F58(void*);
 f32 m[12]; struct V4 d; S3_801AE0DC angles; struct Quat b,a; struct V4 c;
 void *actor,*other,*p,*source,*manager,*config; void **ref; s32 active,check;
@@ -23550,11 +23551,11 @@ extern "C" void fn_801C4808(void *arg0) {
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
     s32 k;
-    s32 *walk;
-    s32 min;
-    u32 count;
-    s32 *base;
     u32 i;
+    s32 *base;
+    u32 count;
+    s32 min;
+    s32 *walk;
     s32 offset;
     void *obj;
     s32 height;
