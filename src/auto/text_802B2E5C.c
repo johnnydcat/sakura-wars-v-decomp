@@ -96,6 +96,8 @@ struct Writer4C60 { TextState2B base; f32 limit,charSpace,lineSpace; s32 tab; u3
 extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
+extern const f32 lbl_80575240, lbl_80575244;
+
 typedef struct {
     s32 v[16];
 } Head802B42E0;
