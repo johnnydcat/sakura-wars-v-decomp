@@ -406,6 +406,7 @@ s32 fn_802AC360(void *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_802B1890(void *, void **);
 extern "C" M2C_UNK OSSleepThread(void *);
+#pragma global_optimizer off
 extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
     typedef struct {
         u32 count;
