@@ -1,5 +1,24 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void CriValidateRange_802704B0(s32 state) {
+ s32 second[2], first[2];
+ s32 total;
+ void ***other;
+ u32 pos;
+ other=M2C_FIELD(state,void ****,4);
+ total=((s32 (*)(void*,s32))(*other)[9])(other,1);
+ ((void (*)(void*,s32,s32,s32*))(*other)[6])(other,1,0x7FFFFFFF,first);
+ if(first[1]<total){
+ ((void (*)(void*,s32,s32,s32*))(*other)[6])(other,1,0x7FFFFFFF,second);
+ ((void (*)(void*,s32,s32*))(*other)[7])(other,1,second);
+ }else{second[0]=0;second[1]=0;}
+ ((void (*)(void*,s32,s32*))(*other)[7])(other,1,first);
+ pos=M2C_FIELD(state,u32*,0x18);
+ if((pos<(u32)first[0] || pos>=(u32)(first[0]+first[1])) && (pos<(u32)second[0] || pos>=(u32)(second[0]+second[1]))){
+ M2C_FIELD(state,u32*,0x18)=0;M2C_FIELD(state,s32*,0x1C)=0;
+ }
+}
+
 typedef struct CriInitConfig519EC { f32 rate; s32 channels, voices, flags, unk10, unk14, unk18, unk1C; } CriInitConfig519EC;
 static inline s32 CriFindEmptyRegistration(u8 *entry) {
  s32 i;
@@ -6472,9 +6491,8 @@ void fn_8023A224(void) {
 
 void fn_8023A264(void) {
 void *state=lbl_80454BF0;
-u8 *dst,*src;
-const u8 *src2;
-s32 i,j;
+u8 *src2,*dst,*src;
+s32 j,i;
 if(M2C_FIELD(state,s32*,12)!=0) return;
 src=(u8*)M2C_FIELD(state,u8**,20);dst=(u8*)(((u32)src+31)&~31);
 M2C_FIELD(state,u8**,4)=dst;
