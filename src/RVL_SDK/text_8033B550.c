@@ -3310,6 +3310,7 @@ void fn_80345A00(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma dont_inline on
+#pragma global_optimizer off
 void fn_80345A60(s32 arg0, void *arg1) {
     s32 temp_r0;
     s32 temp_r3;
