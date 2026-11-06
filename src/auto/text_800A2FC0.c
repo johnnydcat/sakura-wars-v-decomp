@@ -18564,6 +18564,7 @@ extern "C" const f32 lbl_80571F9C;
 extern "C" const Triple lbl_803C9750;
 extern "C" void fn_800C91EC(void *);
 extern "C" void fn_800C9520(void *);
+#pragma scheduling off
 extern "C" void fn_800C8F70(void *arg0) {
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
     case 0:
