@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Unk80025458 { u32 flags; u8 pad4[0x20]; void *owner; u32 unk28; void *data; u8 pad30[0x1C]; f32 time; } Unk80025458;
 extern const s16 lbl_803B77E0[4][2];
 typedef struct ConfigTable_8006633C { u32 words[84]; } ConfigTable_8006633C;
 extern const f32 lbl_80571590;
@@ -7535,6 +7536,70 @@ M2C_FIELD(arg0,u32*,0x24)=0;
 M2C_FIELD(arg0,void**,0x28)=0;
 }
 
+void fn_80019A58(void *arg0) {
+void fn_80019C60(void *,void *,u32);
+void fn_80019D98(f32,f32);
+void fn_80315350(void *,u32);
+void fn_803139F0(u32,u32,u32);
+u32 tex[8];
+s16 width,height,left,right,top,bottom;
+s32 halfw,halfh; u8 alpha;
+if(M2C_FIELD(arg0,s32*,4)) {
+switch(M2C_FIELD(arg0,u32*,8)) {
+case 0: fn_80019C60(tex,M2C_FIELD(arg0,void**,0x2C),0); break;
+case 1: fn_80019C60(tex,M2C_FIELD(arg0,void**,0x30),0); break;
+default: return;
+}
+if(!M2C_FIELD(arg0,u8*,0xC)) {width=lbl_803B77E0[M2C_FIELD(arg0,u32*,8)][0]; height=lbl_803B77E0[M2C_FIELD(arg0,u32*,8)][1];}
+else {width=lbl_803B77E0[M2C_FIELD(arg0,u32*,8)+2][0]; height=lbl_803B77E0[M2C_FIELD(arg0,u32*,8)+2][1];}
+fn_80019D98(width,height);
+fn_80315350(tex,0);
+halfw=width/2; halfh=height/2;
+left=320-halfw; right=320+halfw; top=240-halfh; bottom=240+halfh;
+fn_803139F0(0x80,0,4);
+*(volatile s16*)0xCC008000=left;
+*(volatile s16*)0xCC008000=top;
+*(volatile s16*)0xCC008000=0;
+alpha=M2C_FIELD(arg0,u8*,0xD);
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=alpha;
+*(volatile s16*)0xCC008000=0;
+*(volatile s16*)0xCC008000=0;
+*(volatile s16*)0xCC008000=right;
+*(volatile s16*)0xCC008000=top;
+*(volatile s16*)0xCC008000=0;
+alpha=M2C_FIELD(arg0,u8*,0xD);
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=alpha;
+*(volatile s16*)0xCC008000=width;
+*(volatile s16*)0xCC008000=0;
+*(volatile s16*)0xCC008000=right;
+*(volatile s16*)0xCC008000=bottom;
+*(volatile s16*)0xCC008000=0;
+alpha=M2C_FIELD(arg0,u8*,0xD);
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=alpha;
+*(volatile s16*)0xCC008000=width;
+*(volatile s16*)0xCC008000=height;
+*(volatile s16*)0xCC008000=left;
+*(volatile s16*)0xCC008000=bottom;
+*(volatile s16*)0xCC008000=0;
+alpha=M2C_FIELD(arg0,u8*,0xD);
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=alpha;
+*(volatile s16*)0xCC008000=0;
+*(volatile s16*)0xCC008000=height;
+}
+}
+
 void fn_80019C60(void *arg0, void *arg1, u32 arg2) {
     void *fn_802B8B90(void *, u32);
     M2C_UNK fn_80314D70(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
@@ -11255,13 +11320,14 @@ void fn_800264C8(void *);
 extern const f32 lbl_80571028,lbl_80571008;
 void *owner;
 void *data;
+void *startData;
+f32 current;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
 owner=M2C_FIELD(M2C_FIELD(arg0,void**,0x24),void**,0x40);
-if(owner && SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0))) {
-f32 time=M2C_FIELD(owner,f32*,0x4C);
-data=M2C_FIELD(arg0,void**,0x2C);
-if(time<SwapF32p_8004747C(&M2C_FIELD(data,f32*,4))) return;
-if(time<=lbl_80571028+SwapF32p_8004747C(&M2C_FIELD(data,f32*,4))) fn_8002576C(arg0);
+if(owner && (startData=M2C_FIELD(arg0,void**,0x2C), SwapU32_80048E44(M2C_FIELD(startData,u32*,0)))) {
+current=M2C_FIELD(owner,f32*,0x4C);
+if(current<SwapF32p_8004747C(&M2C_FIELD(startData,f32*,4))) return;
+if(current<=lbl_80571028+SwapF32p_8004747C(&M2C_FIELD(startData,f32*,4))) fn_8002576C(arg0);
 } else {
 f32 time=fn_80022D94(arg0);
 data=M2C_FIELD(arg0,void**,0x2C);
