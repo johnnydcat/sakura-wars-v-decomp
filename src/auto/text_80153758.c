@@ -30,6 +30,12 @@ extern "C" void fn_80156BDC(void *arg0);
 extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" M2C_UNK fn_8014B6A0(void);
 extern "C" M2C_UNK fn_80164E5C(s32);
+struct TagObj : ObjBase {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void *find(u32);
+};
 #pragma cplusplus off
 
 extern const char lbl_803C01DC[];
