@@ -42,6 +42,8 @@ extern u8 lbl_8043A210[4096];
 extern char lbl_803DE080[];
 extern u8 lbl_803E7338[];
 extern u8 lbl_803E5E38[];
+f32 fn_80372FDC(void);
+f32 fn_80372FEC(void);
 extern const f32 lbl_80571790, lbl_805717B4, lbl_805717B8, lbl_805717A4, lbl_805717BC;
 
 
