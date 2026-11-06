@@ -7,6 +7,7 @@ void *fn_800D88EC(void);
 struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
 struct VAtC { u8 pad[0xC]; virtual void v01(s32); };
 struct VAt4 { u8 pad[4]; virtual void v00(s32); };
+typedef struct ScnPair { s32 a, b; } ScnPair;
 struct VAt10b { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v13(); };
 #pragma cplusplus reset
 typedef struct TextPropertiesBC29C { u32 unk0,flags; u8 pad8[0x1C]; f32 bounds[4]; f32 scale,unk38,unk3C; u32 color,shadowColor; u8 unk48,unk49,pad4A[10]; f32 value; } TextPropertiesBC29C;
@@ -9459,8 +9460,8 @@ M2C_FIELD(arg0,u32*,0x1600)=0;
 M2C_FIELD(arg0,u32*,0x15fc)=0;
 M2C_FIELD(arg0,u16*,0x15fa)=0;
 for(i=1;i<125;i++) {
-owner->nodes[i].prev=&owner->nodes[i-1];
-owner->nodes[i].next=&owner->nodes[i+1];
+owner->nodes[i].prev=&owner->nodes[(u32)i-1];
+owner->nodes[i].next=&owner->nodes[(u32)i+1];
 owner->nodes[i].unk20=0;
 owner->nodes[i].unk1E=0;
 }
@@ -15241,10 +15242,11 @@ extern "C" M2C_UNK fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 i, j;
     u32 v;
     s32 k;
+    s32 n;
     s32 flag26, flag27;
     void *item, *elem;
 
-    if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
+    if (M2C_FIELD(arg0, void **, 0x14)) {
         fn_8037EEDC((s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x20), 0,
                     M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), s32 *, 0x18) * 4);
         for (i = 0; i < M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void **, 0x14), u32 *, 0x10); i++) {
@@ -15299,20 +15301,22 @@ extern "C" M2C_UNK fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     }
                 }
                 if (M2C_FIELD(elem, u32 **, 0x20)[j] == 0 || (arg2 != 0 && M2C_FIELD(elem, u32 **, 0x24)[j] <= M2C_FIELD(arg0, u32 *, 0x64))) {
-                    if (j < M2C_FIELD(M2C_FIELD(elem, void **, 0x14), u32 *, 0x30)) {
-                        k = M2C_FIELD(elem, s32 **, 0x2C)[j * 2];
-                    } else {
+                    if (j >= M2C_FIELD(M2C_FIELD(elem, void **, 0x14), u32 *, 0x30)) {
                         k = 0;
+                    } else {
+                        k = M2C_FIELD(elem, s32 **, 0x2C)[j * 2];
                     }
                     if (k != 0) fn_800C2438(elem, (s32) arg0 + 0x30, j);
-                    if (j < M2C_FIELD(M2C_FIELD(elem, void **, 0x14), u32 *, 0x30)) {
-                        k = M2C_FIELD(elem, s32 **, 0x2C)[j * 2 + 1];
-                    } else {
+                    if (j >= M2C_FIELD(M2C_FIELD(elem, void **, 0x14), u32 *, 0x30)) {
                         k = 0;
+                    } else {
+                        k = M2C_FIELD(elem, s32 **, 0x2C)[j * 2 + 1];
                     }
                     if (k != 0) fn_800C2588(elem, (s32) arg0 + 0x30, j);
                     if (arg3 != 0) {
-                        fn_800C4170(M2C_FIELD(arg0, s32 *, 0x7C), elem, j == 0 ? 1 : 2, j);
+                        n = 2;
+                        if (j == 0) n = 1;
+                        fn_800C4170(M2C_FIELD(arg0, s32 *, 0x7C), elem, n, j);
                     }
                 } else {
                     flag27 = 1;
@@ -15321,7 +15325,7 @@ extern "C" M2C_UNK fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             if (flag26 == 0) {
                 if (M2C_FIELD(elem, void **, 0x18) != NULL) {
                     if (M2C_FIELD(elem, void **, 0x18) != NULL) {
-                        ((VEntry *) M2C_FIELD(elem, void **, 0x18))->v02(1);
+                        ((VAt4 *) M2C_FIELD(elem, void **, 0x18))->v00(1);
                     }
                     M2C_FIELD(elem, void **, 0x18) = NULL;
                 }
@@ -15336,7 +15340,6 @@ extern "C" M2C_UNK fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
         }
     }
-    return 0;
 }
 #pragma global_optimizer reset
 #pragma cplusplus reset
