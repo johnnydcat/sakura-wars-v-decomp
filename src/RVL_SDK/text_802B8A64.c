@@ -367,12 +367,13 @@ static inline void WudFinalCmd802C(u8 *p, void (*callback)(s32, s32)) {
 }
 static inline void WudWriteReg802C(u8 *p, void *data, u8 size, u32 address, void (*callback)(s32, s32)) {
     M2C_UNK memcpy(void*,void*,s32);
+    u8 len = size;
     WudCommand7200 cmd;
     cmd.command = 0x16;
     cmd.length = 0x15;
     cmd.callback = callback;
     memcpy(cmd.data, &address, 4);
-    memcpy(cmd.data + 4, &size, 1);
+    memcpy(cmd.data + 4, &len, 1);
     memcpy(cmd.data + 5, data, size);
     WudPush802C(p, cmd);
 }
