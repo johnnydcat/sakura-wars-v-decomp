@@ -189,6 +189,21 @@ typedef struct {
 } Obj80333770;
 
 typedef struct { s32 v[2]; } Pair80333CA0;
+
+typedef struct Ctx3BF0 {
+    void *printer;
+    s32 pos;
+    f32 x;
+    f32 y;
+    s32 flag;
+} Ctx3BF0;
+
+#pragma cplusplus on
+struct Tagger3BF0 {
+    virtual void s0();
+    virtual s32 process(u16, Ctx3BF0 *);
+};
+#pragma cplusplus reset
 #pragma cplusplus on
 extern "C" f32 fn_80334C10(Obj80333770 *,f32 *,f32 *,s32,s32);
 #pragma cplusplus reset
