@@ -1487,9 +1487,9 @@ s32 fn_800A4858(void *arg0, void *arg1) {
     return temp_r3;
 }
 
-void fn_800A490C(void *arg0, s32 arg1) {
+void *fn_800A490C(void *arg0, s32 arg1) {
     void *fn_800A8D38(u32 *, u32, s32, s32);
-    fn_800A8D38(M2C_FIELD(arg0, u32 **, 0x4C), 0x53464C47, arg1, 0);
+    return fn_800A8D38(M2C_FIELD(arg0, u32 **, 0x4C), 0x53464C47, arg1, 0);
 }
 
 #pragma use_lmw_stmw on
