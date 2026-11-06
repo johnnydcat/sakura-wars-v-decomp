@@ -5,7 +5,7 @@ typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, addr
 
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
-static inline void ClearMEM2ArenaRange(u32 start, u32 size) {
+static inline void ClearMEM2ArenaRange(u32 size, u32 start) {
     u32 flush;
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
@@ -1946,11 +1946,9 @@ void fn_8033D690(void *arg0) {
     u32 g0,g1;
     f32 sensitivity;
     extern u32 lbl_8057066C;
-    u32 end;
     s32 clear=0;
     s8 *p;
     minus=lbl_805754B0; one=lbl_805754B4; lo=lbl_805754B8;
-    end=(u32)arg0+0xf0;
     p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
@@ -2008,7 +2006,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
-    do { p[8]=-1; p-=12; } while((u32)p >= end);
+    do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0xf0);
     p=(s8 *)arg0+0x12c;
     do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0x120);
     M2C_FIELD(arg0, u8 *, 0x13b)=clear;
@@ -6940,7 +6938,7 @@ void ClearArena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
-u32 size, start;
+u32 start, size;
 if(!(OSGetResetCode()>>31)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
 if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
@@ -6956,28 +6954,16 @@ void ClearMEM2Arena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
-void DCZeroRange(u8*,u32);
-M2C_UNK DCFlushRange(void*,s32);
-u32 size,flush;
-u8 *start;
-if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();start=(u8*)(u32)OSGetMEM2ArenaLo();
-if(size>0x40000)flush=(u32)start+(size-0x40000);else flush=(u32)start;
-DCZeroRange(start,size);DCFlushRange((void*)flush,0x40000);return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();start=(u8*)(u32)OSGetMEM2ArenaLo();
-if(size>0x40000)flush=(u32)start+(size-0x40000);else flush=(u32)start;
-DCZeroRange(start,size);DCFlushRange((void*)flush,0x40000);return;}
+u32 size,start;
+if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
 if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();start=(u8*)(u32)OSGetMEM2ArenaLo();
-if(size>0x40000)flush=(u32)start+(size-0x40000);else flush=(u32)start;
-DCZeroRange(start,size);DCFlushRange((void*)flush,0x40000);return;}
-size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();start=(u8*)(u32)OSGetMEM2ArenaLo();
-if(size>0x40000)flush=(u32)start+(size-0x40000);else flush=(u32)start;
-DCZeroRange(start,size);DCFlushRange((void*)flush,0x40000);
-start=(u8*)(u32)__OSRebootParams[4];
-if((u32)OSGetMEM2ArenaHi()>(u32)start){
-size=(u32)OSGetMEM2ArenaHi()-(u32)start;
-if(size>0x40000)flush=(u32)start+(size-0x40000);else flush=(u32)start;
-DCZeroRange(start,size);DCFlushRange((void*)flush,0x40000);
+if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
+size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);
+start=(u32)__OSRebootParams[4];
+if((u32)OSGetMEM2ArenaHi()>start){
+size=(u32)OSGetMEM2ArenaHi()-start;
+ClearMEM2ArenaRange(start,size);
 }
 }
 }
@@ -13805,8 +13791,7 @@ s32 fn_80359B40(s32 chan, void *output, s32 outputBytes, void *input, s32 inputB
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
-void *inputBuffer = input;
-    u32 i, count, in, out;
+    u32 count, i, out, in;
 SIControlRegister rReg;
 volatile u32 *regs;
     enabled = OSDisableInterrupts();
@@ -13818,19 +13803,18 @@ volatile u32 *regs;
     Si_80435820[0] = chan;
     Si_80435820[4] = (s32)callback;
     Si_80435820[2] = inputBytes;
-    Si_80435820[3] = (s32)inputBuffer;
+    Si_80435820[3] = (s32)input;
     regs = (volatile u32 *)0xCD006400;
 count = ((u32)outputBytes + 3) >> 2;
     for(i=0;i<count;i++) {
         regs[i+32] = ((u32 *)output)[i];
     }
-    out = outputBytes == 128 ? 0 : outputBytes;
-    in = inputBytes == 128 ? 0 : inputBytes;
+    
     rReg.word = *(volatile u32 *)0xCD006434;
     rReg.bits.tcint = 1;
     rReg.bits.tcintmsk = callback != NULL;
-    rReg.bits.outlength = out;
-    rReg.bits.inlength = in;
+    rReg.bits.outlength = outputBytes == 128 ? 0 : outputBytes;
+    rReg.bits.inlength = inputBytes == 128 ? 0 : inputBytes;
     rReg.bits.channel = chan;
     rReg.bits.start = 1;
     *(volatile u32 *)0xCD006434 = rReg.word;
@@ -14750,7 +14734,7 @@ void fn_8035C270(void) {
 }
 
 #pragma global_optimizer off
-#pragma opt_propagation off
+#pragma dont_inline off
 void fn_8035C360(s32 arg0) {
     extern u8 lbl_804FA880[];
     extern u32 lbl_805708F0,lbl_805708EC,lbl_805708C8,lbl_805708D8;
@@ -14779,14 +14763,14 @@ void fn_8035C360(s32 arg0) {
     fn_802D3430((s32)fn_8035C130);
     buffers[0]=base+0x40; buffers[1]=(u8*)buffers[0]+0x168; buffers[2]=(u8*)buffers[0]+0x2d0; buffers[3]=(u8*)buffers[0]+0x438;
     lbl_805708BC=18; lbl_805708C0=18; lbl_805708C4=180;
-    if(lbl_805708C8==1) { output=base+0x8e0; fn_8035B420(base+0x5e0,output+0x300,buffers); }
-    else { output=base+0x8e0; fn_8035B420(base+0x5e0,output+0x180,buffers); }
+    if(lbl_805708C8==1) { output=base+0x8e0; fn_8035B420(base+0x5e0,AudioOutputBuffer(output,2),buffers); }
+    else { output=base+0x8e0; fn_8035B420(base+0x5e0,AudioOutputBuffer(output,1),buffers); }
     lbl_805708E8=1; lbl_805708E4=0;
-    if(lbl_805708C8==1) { output=base+0x8e0; fn_802D3480(output+lbl_805708EC*0x180,0x180); lbl_805708EC++; }
-    else { output=base+0x8e0; fn_802D3480(output+lbl_805708F0*0x180,0x180); }
+    if(lbl_805708C8==1) { output=base+0x8e0; fn_802D3480(AudioOutputBuffer(output,lbl_805708EC),0x180); lbl_805708EC++; }
+    else { output=base+0x8e0; fn_802D3480(AudioOutputBuffer(output,lbl_805708F0),0x180); }
     fn_802D3500(); lbl_805708B8=0;
 }
-#pragma opt_propagation reset
+#pragma dont_inline reset
 #pragma global_optimizer reset
 
 #pragma push
