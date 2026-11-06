@@ -49,7 +49,7 @@ static u8 lbl_804A66D8[0x58]={0};
 #pragma global_optimizer off
 static inline s16 WpadDecodeIR7580(s16 low,s32 high) { return low|high; }
 #pragma global_optimizer reset
-typedef struct WpadIRCalibrationPoint { s16 x,y; u16 size; u8 index,pad; } WpadIRCalibrationPoint;
+typedef struct WpadIRCalibrationPoint { s16 x,y; u16 size; u8 index; } WpadIRCalibrationPoint;
 typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,unk888,unk88A,unk88C,unk88E,unk890,unk892,unk894,unk896,unk898; u8 unk89A,unk89B; void (*unk89C)(s32,s32); void (*unk8A0)(s32,s32); u8 pad8A4[0x1D]; u8 unk8C1,unk8C2; u8 pad8C3[0x4E]; u8 unk911; u8 pad912[0x62]; u8 *unk974; u8 pad978[8]; u16 unk980; u8 pad982[14]; u8 unk990,unk991; } WpadCalibrationState;
 extern u8 lbl_8041A300[];
 #pragma push
@@ -5145,21 +5145,21 @@ angleX=(f32)fn_80223C80((lbl_805752E8+offX)/lbl_805752EC)-base;
 base=(f32)fn_80223C80(lbl_80575300);
 angleY=(f32)fn_80223C80((lbl_805752F8+offY)/lbl_805752FC)-base;
 cal[arg0]=lbl_805752EC*(lbl_80575308*(f32)fn_80224500(angleX));
-cal[4+arg0]=lbl_805752FC*(lbl_80575308*(f32)fn_80224500(angleY));
+lbl_804AA410[arg0]=lbl_805752FC*(lbl_80575308*(f32)fn_80224500(angleY));
 fn_802CC980((s32)msg+0x130,offX,offY);
 fn_802CC980((s32)msg+0x150,angleX,angleY);
-fn_802CC980((s32)msg+0x170,cal[arg0],cal[4+arg0]);
-cal[12+arg0]=lbl_805752E0;cal[8+arg0]=lbl_805752E0;
-for(j=0;j<4;j++){x[j]+=cal[arg0];y[j]+=cal[4+arg0];cal[8+arg0]+=x[j];cal[12+arg0]+=y[j];}
-cal[8+arg0]*=lbl_805752E4;cal[12+arg0]*=lbl_805752E4;
-fn_802CC980((s32)msg+0x1A4,cal[8+arg0],cal[12+arg0]);
-cal[16+arg0]=lbl_805752E0;
+fn_802CC980((s32)msg+0x170,cal[arg0],lbl_804AA410[arg0]);
+lbl_804AA430[arg0]=lbl_805752E0;lbl_804AA420[arg0]=lbl_805752E0;
+for(j=0;j<4;j++){x[j]+=cal[arg0];y[j]+=lbl_804AA410[arg0];lbl_804AA420[arg0]+=x[j];lbl_804AA430[arg0]+=y[j];}
+lbl_804AA420[arg0]*=lbl_805752E4;lbl_804AA430[arg0]*=lbl_805752E4;
+fn_802CC980((s32)msg+0x1A4,lbl_804AA420[arg0],lbl_804AA430[arg0]);
+lbl_804AA440[arg0]=lbl_805752E0;
 for(i=0;i<4;i++){
-angles[(u8)i]=(f32)fn_80223C80((y[(u8)i]-cal[12+arg0])/(x[(u8)i]-cal[8+arg0]));
+angles[(u8)i]=(f32)fn_80223C80((y[(u8)i]-lbl_804AA430[arg0])/(x[(u8)i]-lbl_804AA420[arg0]));
 nominal[(u8)i]=(f32)fn_80223C80(((f32)dy[(u8)i]-lbl_8057530C)/((f32)dx[(u8)i]-lbl_80575310));
-cal[16+arg0]+=angles[(u8)i]-nominal[(u8)i];
+lbl_804AA440[arg0]+=angles[(u8)i]-nominal[(u8)i];
 }
-cal[16+arg0]*=lbl_805752E4;fn_802CC980((s32)msg+0x1C0,cal[16+arg0]);
+lbl_804AA440[arg0]*=lbl_805752E4;fn_802CC980((s32)msg+0x1C0,lbl_804AA440[arg0]);
 for(k=0;k<2;k++){
 start=(u8)k*10;sum=0;if(!M2C_FIELD(state,s32*,0x8e0))start+=22;
 for(j=start;j<start+9;j++)sum+=data[j];
@@ -6965,7 +6965,6 @@ extern s32 lbl_8056F638;
     u8 *temp_r28;
     u8 *state=lbl_804AA480;
     u8 *temp_r29_5;
-    u8 *temp_r29_6;
     u8 *temp_r29_7;
     u8 *temp_r3;
     u8 *var_r25;
@@ -7095,17 +7094,17 @@ extern s32 lbl_8056F638;
         state[0xC] = var_r0_4;
         return;
     case 0x11:                                      
-        temp_r29_6 = lbl_804AACD8;
-        M2C_FIELD(temp_r29_6,u8*,0x59) = 1;
+        temp_r29_5 = lbl_804AACD8;
+        M2C_FIELD(temp_r29_5,u8*,0x59) = 1;
         if ((s32) state[0x6E9] == 0) {
             var_r0_5 = 0;
         } else {
             var_r0_5 = 1;
         }
-        M2C_FIELD(temp_r29_6,u8*,0x5B) = var_r0_5;
-        memcpy(temp_r29_6 + 0x40, lbl_804AABD0, 6);
-        memcpy(temp_r29_6, lbl_804AABD0 + 6, 0x40);
-        memset(temp_r29_6 + 0x46, 0, 0x10);
+        M2C_FIELD(temp_r29_5,u8*,0x5B) = var_r0_5;
+        memcpy(temp_r29_5 + 0x40, lbl_804AABD0, 6);
+        memcpy(temp_r29_5, lbl_804AABD0 + 6, 0x40);
+        memset(temp_r29_5 + 0x46, 0, 0x10);
         state[0xC] = 0xFU;
         return;
     case 0xF:                                       
@@ -7147,9 +7146,9 @@ extern s32 lbl_8056F638;
         if ((s32) temp_r29_5[0x6E9] == 0) {
             var_r25 = 0;
             for (var_r26=0;var_r26<10;var_r26++) {
-                if (!temp_r29_5[0x13D+var_r26*0x60]) {
+                if (!(temp_r29_5+var_r26*0x60)[0x13D]) {
                     fn_802D33E0((s32)(str+0x2CC),var_r26);
-                    var_r25=temp_r29_5+var_r26*0x60+0xE4;
+                    var_r25=temp_r29_5+(var_r26*0x60+0xE4);
                     break;
                 }
             }
