@@ -57,7 +57,7 @@ typedef struct {
     s32 unk48;
 } Obj801D7628;
 
-void *fn_801D6E34(void *arg0) {
+void *fn_801D6E34(void *arg0, void *owner) {
     void fn_801D6EE4(void *);
     M2C_UNK fn_800177E8();
     extern M2C_UNK lbl_80407A10[14];
