@@ -26736,6 +26736,7 @@ s32 fn_8039E0C4(f32, f32);
 s32 fn_8039E1C8(s32);
 M2C_UNK fn_8039E338(void *, void *, void *);
 M2C_UNK fn_8039EBA4(void *);
+f32 fn_80381560(s32);
 }
 extern "C" void fn_80120950(void *arg0) {
     extern const f32 lbl_80572994;
