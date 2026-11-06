@@ -1,6 +1,11 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 void *fn_800D88EC(void);
+#pragma cplusplus on
+struct VAt10 { u8 pad[0x10]; virtual void v00(); virtual void v01(s32); };
+struct VAtC { u8 pad[0xC]; virtual void v00(); virtual void v01(s32); };
+struct VAt10b { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); };
+#pragma cplusplus reset
 typedef struct TextPropertiesBC29C { u32 unk0,flags; u8 pad8[0x1C]; f32 bounds[4]; f32 scale,unk38,unk3C; u32 color,shadowColor; u8 unk48,unk49,pad4A[10]; f32 value; } TextPropertiesBC29C;
 static inline void SetTextValueBC29C(void *obj, f32 value) { M2C_FIELD(obj,f32*,0x54)=value; M2C_FIELD(obj,u32*,4)|=0x4000; }
 static inline u32 TextColorBC29C(u32 color) { u32 result=color&0xFF000000; result=(result&~0xFF00)|(color&0xFF00); result=(result&~0xFF0000)|((color<<16)&0xFF0000); return (result&~0xFF)|((color>>16)&0xFF); }
@@ -2041,6 +2046,7 @@ s32 i,offset;
 u8 *str;
 s32 len;
 s32 count,n,idx;
+s32 v;
 s32 collection[4];
 Val t1f0,t1fa,t205,t20c,t160;
 s32 range[2];
@@ -2068,7 +2074,7 @@ if(&t1fa.str) { ref=t1fa.str; if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(
 t205.value=M2C_FIELD(arg0,s32*,0x38); t205.str=NULL; t205.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60+0x205),&t205);
 if(&t205.str) { ref=t205.str; if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(ref,0); }
-t20c.value=(u16)M2C_FIELD(arg0,u32*,4); t20c.str=NULL; t20c.flags=0;
+v=M2C_FIELD(arg0,u32*,4); t20c.value=(u16)v; t20c.str=NULL; t20c.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60+0x20C),&t20c);
 if(&t20c.str) { ref=t20c.str; if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(ref,0); }
 fn_8009B1B0((void*)(arg0+0x20),ev,lbl_803B8C60+0x13E);
@@ -7936,36 +7942,36 @@ extern char lbl_803B9430[]; extern const f32 lbl_80571DE4,lbl_80571DE8;
             switch (arg3) {                         /* switch 7; irregular */
             case 0:                                 /* switch 7 */
                 temp_r6 = temp_r0_2 << 0x18;
-                { u32 c3,c2,c1,c0;
-c1 = (s32) ((temp_r6 & ~0xFFFFFF) | (obj->colors[1] & 0xFFFFFF));
-c2 = (s32) ((temp_r6 & ~0xFFFFFF) | (obj->colors[2] & 0xFFFFFF));
-c3 = (s32) (((temp_r0_2 << 0x18) & ~0xFFFFFF) | (obj->colors[3] & 0xFFFFFF));
-c0 = (s32) ((obj->colors[0] & 0xFFFFFF & ~0xFF000000) | (temp_r0_2 << 0x18));
-obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
+                { u32 colors[4];
+colors[0] = (s32) ((obj->colors[0] & 0xFFFFFF & ~0xFF000000) | (temp_r0_2 << 0x18));
+colors[1] = (s32) ((temp_r6 & ~0xFFFFFF) | (obj->colors[1] & 0xFFFFFF));
+colors[2] = (s32) ((temp_r6 & ~0xFFFFFF) | (obj->colors[2] & 0xFFFFFF));
+colors[3] = (s32) (((temp_r0_2 << 0x18) & ~0xFFFFFF) | (obj->colors[3] & 0xFFFFFF));
+obj->colors[0]=colors[0]; obj->colors[1]=colors[1]; obj->colors[2]=colors[2]; obj->colors[3]=colors[3]; }
                 return;
             case 1:                                 /* switch 7 */
-                { u32 c3,c2,c1,c0;
-c1 = (s32) (((u8) temp_r0_2 & ~0xFFFFFF00) | (obj->colors[1] & 0xFFFFFF00));
-c2 = (s32) (((u8) temp_r0_2 & ~0xFFFFFF00) | (obj->colors[2] & 0xFFFFFF00));
-c3 = (s32) (((u8) temp_r0_2 & ~0xFFFFFF00) | (obj->colors[3] & 0xFFFFFF00));
-c0 = (s32) ((obj->colors[0] & 0xFFFFFF00 & ~0xFF) | (temp_r0_2 & 0xFF));
-obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
+                { u32 colors[4];
+colors[0] = (s32) ((obj->colors[0] & 0xFFFFFF00 & ~0xFF) | (temp_r0_2 & 0xFF));
+colors[1] = (s32) (((u8) temp_r0_2 & ~0xFFFFFF00) | (obj->colors[1] & 0xFFFFFF00));
+colors[2] = (s32) (((u8) temp_r0_2 & ~0xFFFFFF00) | (obj->colors[2] & 0xFFFFFF00));
+colors[3] = (s32) (((u8) temp_r0_2 & ~0xFFFFFF00) | (obj->colors[3] & 0xFFFFFF00));
+obj->colors[0]=colors[0]; obj->colors[1]=colors[1]; obj->colors[2]=colors[2]; obj->colors[3]=colors[3]; }
                 return;
             case 2:                                 /* switch 7 */
-                { u32 c3,c2,c1,c0;
-c1 = (s32) ((obj->colors[1] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
-c2 = (s32) ((obj->colors[2] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
-c3 = (s32) ((obj->colors[3] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
-c0 = (s32) ((obj->colors[0] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
-obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
+                { u32 colors[4];
+colors[0] = (s32) ((obj->colors[0] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
+colors[1] = (s32) ((obj->colors[1] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
+colors[2] = (s32) ((obj->colors[2] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
+colors[3] = (s32) ((obj->colors[3] & 0xFFFF00FF & ~0xFF00) | ((temp_r0_2 << 8) & 0xFF00));
+obj->colors[0]=colors[0]; obj->colors[1]=colors[1]; obj->colors[2]=colors[2]; obj->colors[3]=colors[3]; }
                 return;
             case 3:                                 /* switch 7 */
-                { u32 c3,c2,c1,c0;
-c1 = (s32) ((obj->colors[1] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
-c2 = (s32) ((obj->colors[2] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
-c3 = (s32) ((obj->colors[3] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
-c0 = (s32) ((obj->colors[0] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
-obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
+                { u32 colors[4];
+colors[0] = (s32) ((obj->colors[0] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
+colors[1] = (s32) ((obj->colors[1] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
+colors[2] = (s32) ((obj->colors[2] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
+colors[3] = (s32) ((obj->colors[3] & 0xFF00FFFF & ~0xFF0000) | ((temp_r0_2 << 0x10) & 0xFF0000));
+obj->colors[0]=colors[0]; obj->colors[1]=colors[1]; obj->colors[2]=colors[2]; obj->colors[3]=colors[3]; }
                 return;
             }
             break;
@@ -12522,15 +12528,8 @@ M2C_FIELD(arg0,s32*,0x7C)=i-1;
 M2C_FIELD(arg0,s32*,0x80)=fn_8000D7B8((i-1)*0x70);
 q=start;j=0;offset=0;
 while(fn_800C0DF0(arg0,(f32*)&q,(f32*)&dir,hits)){
-f32 dv,du,v0,u0,h,w,y0,x0;
-x0=M2C_FIELD(arg0,f32*,0x3C);y0=M2C_FIELD(arg0,f32*,0x40);
-w=M2C_FIELD(arg0,f32*,0x44)-x0;h=M2C_FIELD(arg0,f32*,0x48)-y0;
-u0=M2C_FIELD(arg0,f32*,0x50);v0=M2C_FIELD(arg0,f32*,0x54);
-du=M2C_FIELD(arg0,f32*,0x58)-u0;dv=M2C_FIELD(arg0,f32*,0x5C)-v0;
-v[0].x=hits[0];v[0].y=hits[1];v[0].z=lbl_80571F4C;
-v[0].u=du*((hits[0]-x0)/w)+u0;v[0].v=dv*((hits[1]-y0)/h)+v0;v[0].color=-1;
-v[1].x=hits[2];v[1].y=hits[3];v[1].z=lbl_80571F4C;
-v[1].u=du*((hits[2]-x0)/w)+u0;v[1].v=dv*((hits[3]-y0)/h)+v0;v[1].color=-1;
+InitQuadC0658(&v[0],arg0,hits[0],hits[1]);
+InitQuadC0658(&v[1],arg0,hits[2],hits[3]);
 if(j>=0 && j<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset);
 CopyQuadC0658(dst,&v[0]);
