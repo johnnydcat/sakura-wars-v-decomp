@@ -13092,11 +13092,14 @@ f32 fn_800233F0(s32 arg0) {
 
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma scheduling off
 f32 fn_80023428(void) {
     extern u8 lbl_8056FDC0;
 
     return fn_80023428_sin(++lbl_8056FDC0);
 }
+#pragma pop
 
 void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
 #pragma dont_inline on
@@ -40429,14 +40432,20 @@ void fn_80069CFC(void *arg0) {
 
     temp5 = M2C_FIELD(arg0, s32 *, 0x40);
     if (temp5 != 0) {
+        temp4 = M2C_FIELD(arg0, s32 *, 0x3C);
+        if (temp4 != 0) {
+            fn_80069D28(arg0, temp4, temp5);
+        } else {
+            fn_80069D28(arg0, lbl_805709A0, temp5);
+        }
     } else {
         temp5 = lbl_805709A0;
-    }
-    temp4 = M2C_FIELD(arg0, s32 *, 0x3C);
-    if (temp4 != 0) {
-        fn_80069D28(arg0, temp4, temp5);
-    } else {
-        fn_80069D28(arg0, lbl_805709A0, temp5);
+        temp4 = M2C_FIELD(arg0, s32 *, 0x3C);
+        if (temp4 != 0) {
+            fn_80069D28(arg0, temp4, temp5);
+        } else {
+            fn_80069D28(arg0, lbl_805709A0, temp5);
+        }
     }
 }
 
