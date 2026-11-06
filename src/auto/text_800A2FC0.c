@@ -548,6 +548,28 @@ typedef struct Triple {
 } Triple;
 extern Triple lbl_803ED0D8, lbl_803ED0E4;
 #pragma cplusplus on
+extern "C" {
+extern const f32 lbl_80571F90,lbl_80571F94;
+extern const char lbl_803B9B58[];
+extern const Triple lbl_803C9750;
+void *fn_8000D760(s32);
+void *fn_8001480C(void *,s32);
+void *fn_8037A0D0(void *,const char *,s32,s32);
+s32 fn_8037A394(void *);
+void fn_8037A3D8(void *);
+void fn_8037A3FC(void *,s32,s32,s32);
+s32 fn_8037A468(void *);
+s32 fn_8037D2CC(s32,s32,s32);
+M2C_UNK fn_8037D388(s32,s32,s32);
+M2C_UNK fn_8000D810(void *);
+M2C_UNK fn_800B071C(void *,void *);
+void *fn_8001787C(s32);
+void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
+void fn_8000B440(void *,s32);
+s32 fn_8000B214(s32,s32);
+}
+#pragma cplusplus reset
+#pragma cplusplus on
 extern "C" static inline void SetStateDA7B8(void *obj, const Triple *state) {
  typedef void (StateObj34::*State)();
  ((StateObj34*)obj)->state=*(const State*)state;
@@ -15621,7 +15643,7 @@ void fn_800C8680(void *arg0) {
  M2C_UNK fn_8000D810(void *);
  M2C_UNK fn_800B071C(void *,void *);
  void *fn_8001787C(s32);
- void *fn_8000A7C0(void *,void *,void *,const void *,const void *,s32);
+ void *fn_8000A7C0(void *,void *,s32,const char *,const char *,s32);
  void fn_8000B440(void *,s32);
  s32 fn_8000B214(s32,s32);
  void *o;
@@ -15705,7 +15727,7 @@ void fn_800C8680(void *arg0) {
    M2C_FIELD(arg0,void**,0x88)=0;
   }
   o=fn_8001787C(0x80);
-  if(o) o=fn_8000A7C0(o,arg0,M2C_FIELD(arg0,void**,0x84),lbl_803B9B58,lbl_803B9B58+0xf,3);
+  if(o) o=fn_8000A7C0(o,arg0,M2C_FIELD(arg0,s32*,0x84),lbl_803B9B58,lbl_803B9B58+0xf,3);
   M2C_FIELD(arg0,void**,0x88)=o;
   fn_8000B440(o,0xfc17);
   M2C_FIELD(arg0,s32*,0x4c)++;
