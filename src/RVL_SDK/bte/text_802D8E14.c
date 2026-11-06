@@ -5524,15 +5524,12 @@ void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
 #pragma pop
 
 void fn_802E5334(void) {
+    typedef struct { s32 a, b, c, d; } Blk16;
     extern u8 lbl_803D7E98[];
     extern u8 lbl_804D8ED8[];
-    s32 *p = (s32 *) lbl_803D7E98;
 
     M2C_FIELD(lbl_804D8ED8, u16 *, 0x18F6) = 0xFFFF;
-    M2C_FIELD(lbl_804D8ED8, s32 *, 0x18F8) = p[0];
-    M2C_FIELD(lbl_804D8ED8, s32 *, 0x18FC) = p[1];
-    M2C_FIELD(lbl_804D8ED8, s32 *, 0x1900) = p[2];
-    M2C_FIELD(lbl_804D8ED8, s32 *, 0x1904) = p[3];
+    M2C_FIELD(lbl_804D8ED8, Blk16 *, 0x18F8) = *(Blk16 *)lbl_803D7E98;
     M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
 }
 
@@ -15128,6 +15125,8 @@ fn_802D8D90((u8*)arg0+8,5,30);
 #pragma pop
 #pragma pop
 
+#pragma push
+#pragma scheduling 750
 void fn_802FF3EC(ConnEntry *arg0) {
     void fn_802FF950(ConnEntry *, void *, void *);
     void fn_802FF2BC(ConnEntry *, u8, void *);
