@@ -1,5 +1,6 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
+#include "stdarg.h"
 extern void *lbl_8056FFC8;
 extern const f32 lbl_80573258;
 static inline f32 Rate732D0(void) {
@@ -2534,6 +2535,17 @@ void fn_80168740(void *arg0, u32 arg1) {
         M2C_FIELD(arg0, u32 *, 0xB8) = arg1;
         M2C_FIELD(arg0, s32 *, 0xA4) = (s32) (M2C_FIELD(arg0, s32 *, 0xA4) | 8);
     }
+}
+
+s32 fn_80168760(void *arg0, void *fmt, ...) {
+M2C_UNK fn_8021AC84(char *, void *, va_list);
+va_list ap;
+char buf[0x200];
+__builtin_va_info(&ap);
+fn_8021AC84(buf,fmt,ap);
+fn_8000ED4C(buf);
+M2C_FIELD(arg0,u32*,4)|=0x40000000;
+return 0;
 }
 
 void *fn_80168818(void *arg0, s32 arg1, s32 arg2) {
@@ -5341,7 +5353,7 @@ extern void *lbl_8056FFC8,*lbl_8056FF30;
 s32 fn_80381544(f32); M2C_UNK fn_800B167C(s32,void*); M2C_UNK fn_800B15F8(s32,void*); void fn_80171F90(void*,void*,void*,void*);
 s32 fn_8037F970(s32); s32 fn_801887C4(void);
 f32 pos[4],rot[4];
-void *target; s32 changed,active,held,angle,wrapped,delta; u8 mode; f32 scale,axis,rate,value;
+void *clock; void *target; u32 flags; f32 *axisPtr; s32 changed,active,held,angle,wrapped,delta; u8 mode; f32 scale,rate,axis,value,zero;
 if(!(M2C_FIELD(arg0,u32*,4)&0x20000000))return;
 active=lbl_8056FF30?M2C_FIELD(lbl_8056FF30,u32*,0x4c)&8:0;
 if(!active)return;
@@ -5370,20 +5382,22 @@ angle=M2C_FIELD(target,s32*,0xf0)-32768;
 wrapped=(angle&65535)|0xffff0000;if(angle>=0)wrapped=angle&65535;if(wrapped>=32768)wrapped=wrapped-65536+1;else if(wrapped< -32768)wrapped=wrapped+65536-1;
 angle=wrapped-M2C_FIELD(arg0,s32*,0x70);
 delta=(angle&65535)|0xffff0000;if(angle>=0)delta=angle&65535;if(delta>=32768)delta=delta-65536+1;else if(delta< -32768)delta=delta+65536-1;
-scale=lbl_8057325C>lbl_80573260/(((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_80573258:M2C_FIELD(lbl_8056FFC8,f32*,0x50))?lbl_8057325C:lbl_80573260/(((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_80573258:M2C_FIELD(lbl_8056FFC8,f32*,0x50));
+clock=lbl_8056FFC8; flags=M2C_FIELD(M2C_FIELD(clock,void**,0x5c),u32*,0x18)&0xed00000;
+scale=lbl_8057325C>lbl_80573260/(((flags)==0xed00000)?lbl_80573258:M2C_FIELD(clock,f32*,0x50))?lbl_8057325C:lbl_80573260/(((flags)==0xed00000)?lbl_80573258:M2C_FIELD(clock,f32*,0x50));
 M2C_FIELD(arg0,s32*,0x70)+=fn_80381544(fn_80381560(delta)/scale);changed=1;
 }
 }
 }else{
 if(lbl_80573258!=M2C_FIELD(lbl_8056FFBC,f32*,0x3094)){
-f32 *axisPtr=(f32*)((u8*)lbl_8056FFBC+0x3094);
+axisPtr=(f32*)((u8*)lbl_8056FFBC+0x3094);
 rate=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_80573258:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,s32*,0x70)+=fn_80381544(lbl_80573264*((M2C_FIELD(M2C_FIELD(arg0,void**,0x58),f32*,0)*rate)* *axisPtr));changed=1;
 }}
-if(lbl_80573258!=(axis=M2C_FIELD(lbl_8056FFBC,f32*,0x3098))){
+zero=lbl_80573258; axis=M2C_FIELD(lbl_8056FFBC,f32*,0x3098);
+if(zero!=axis){
 value=M2C_FIELD(M2C_FIELD(arg0,void**,0x58),f32*,4)*axis+M2C_FIELD(arg0,f32*,0x7c);
 M2C_FIELD(arg0,f32*,0x7c)=value;
-if(value<lbl_80573258)M2C_FIELD(arg0,f32*,0x7c)=lbl_80573258;
+if(value<zero)M2C_FIELD(arg0,f32*,0x7c)=zero;
 else if(value>lbl_8057325C)M2C_FIELD(arg0,f32*,0x7c)=lbl_8057325C;
 changed=1;
 }
