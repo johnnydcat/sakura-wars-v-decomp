@@ -16228,9 +16228,8 @@ M2C_FIELD(arg0,f32*,0x88)-=dt;
 M2C_FIELD(arg0,u8*,0x84)=(s32)(lbl_80571FE0*(lbl_80571FE4-M2C_FIELD(arg0,f32*,0x88)/lbl_80571FD8)); break;
 }
 M2C_FIELD(arg0,u8*,0x84)=255;
-case 12:
-M2C_FIELD(arg0,s32*,0x34)=20;
 case 20:
+M2C_FIELD(arg0,s32*,0x34)=20;
 if(!(M2C_FIELD(lbl_8043B948[0],u64*,0x50)&0x200020)) break;
 M2C_FIELD(arg0,s32*,0x34)=30;
 if((u32)(M2C_FIELD(arg0,s32*,0x38)-4)<=2 || M2C_FIELD(arg0,s32*,0x38)==13) fn_8000CD34(2,0,0);
