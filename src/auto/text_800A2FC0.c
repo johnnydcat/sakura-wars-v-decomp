@@ -14826,10 +14826,10 @@ inline s32 fn_800C1374_get(void *arg1, u32 idx) {
     return 0;
 }
 
+#pragma dont_inline off
 void *fn_800C1374(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 fn_800C15BC();
     extern u8 lbl_803ECA28[];
-    u32 temp_r7;
 
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -14837,13 +14837,13 @@ void *fn_800C1374(void *arg0, void *arg1, void *arg2, s32 arg3) {
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ECA28;
     M2C_FIELD(arg0, s32 *, 0) = 0x54534241;
     M2C_FIELD(arg0, void **, 0x18) = arg2;
-    temp_r7 = M2C_FIELD(M2C_FIELD(arg2, void **, 0x14), u32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x14) = (temp_r7 < M2C_FIELD(M2C_FIELD(arg1, void **, 0x14), u32 *, 0x10)) ? M2C_FIELD(arg1, s32 **, 0x18)[temp_r7] : 0;
+    M2C_FIELD(arg0, s32 *, 0x14) = fn_800C1374_get(arg1, M2C_FIELD(M2C_FIELD(arg2, void **, 0x14), u32 *, 0x10));
     M2C_FIELD(arg0, s32 *, 0x20) = arg3;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     fn_800C15BC(arg0);
     return arg0;
 }
+#pragma dont_inline on
 
 #pragma cplusplus on
 extern "C" void *fn_800C140C(void *arg0, s32 arg1) {
