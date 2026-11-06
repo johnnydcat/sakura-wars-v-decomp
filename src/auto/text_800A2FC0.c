@@ -13593,6 +13593,7 @@ extern "C" void *fn_800BE734(void *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
+#pragma cplusplus off
 #pragma global_optimizer off
 void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
     struct Str { u8 pad[8]; s32 ref; };
@@ -27176,7 +27177,7 @@ break;
 case 1:
 p=M2C_FIELD(arg0,void**,0x60);
 if((bool)(M2C_FIELD(p,u32*,4)&0x20000000)) {
-M2C_FIELD(p,u32*,4)|=0x10000000;
+M2C_FIELD(p,u32*,4) = (M2C_FIELD(p,u32*,4) & ~0x10000000) | 0x10000000;
 M2C_FIELD(arg0,s32*,0x4C)++;
 }
 break;
@@ -30735,6 +30736,7 @@ void fn_800E4550(void *arg0) {
     fn_800AEDE4(sp8, -1);
 }
 
+#pragma opt_common_subs off
 #pragma use_lmw_stmw on
 void fn_800E45D0(u8 *arg0, s32 arg1) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
@@ -30742,6 +30744,8 @@ void fn_800E45D0(u8 *arg0, s32 arg1) {
     s32 fn_800E49F4(void *arg0, s32 arg1, s32 arg2);
     extern const s32 lbl_803BAA10[3];
     s32 res;
+    const s32 *table;
+    s32 nine, four, column, rowoff;
     s32 i;
     s32 j;
     s32 row;
@@ -30755,18 +30759,19 @@ void fn_800E45D0(u8 *arg0, s32 arg1) {
     } else {
         res = 0;
     }
-    for (i = 0; i < 3; i++) {
-        row = arg1 + lbl_803BAA10[i];
+    for (i = 0, table = lbl_803BAA10, nine = 0, four = 0; i < 3; i++, table++, nine += 9, four += 4) {
+        row = arg1 + *table;
         if (row < 0) {
             row = M2C_FIELD(arg0, s32 *, 0xB8) - 1;
         }
         if (row >= M2C_FIELD(arg0, s32 *, 0xB8)) {
             row = 0;
         }
-        for (j = 0; j < 9; j++) {
-            entry = M2C_FIELD(arg0, s32 (**)[9], 0xBC)[row][j];
-            index = j + i * 9;
-            id = j + M2C_FIELD(arg0, s32 **, 0x21C)[i];
+        rowoff = row * 36;
+        for (j = 0, column = 0; j < 9; j++, column += 4) {
+            entry = *(s32 *)(M2C_FIELD(arg0, u8 **, 0xBC) + rowoff + column);
+            index = j + nine;
+            id = j + *(s32 *)(four + M2C_FIELD(arg0, u8 **, 0x21C));
             if (entry != 0) {
                 fn_8001FFA0(res, entry, 0x48544558, index, 0, 0);
                 obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98), void **, 0x120);
@@ -30794,6 +30799,7 @@ void fn_800E45D0(u8 *arg0, s32 arg1) {
     }
 }
 #pragma use_lmw_stmw reset
+#pragma opt_common_subs reset
 
 void fn_800E476C(void *arg0) {
     M2C_UNK fn_800BC65C(s32, s32, s32);
