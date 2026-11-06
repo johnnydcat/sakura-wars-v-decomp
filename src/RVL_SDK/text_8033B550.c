@@ -10000,7 +10000,7 @@ void __OSReturnToMenu(u8 arg0) {
     result = flags[6];
     if (__DVDGetCoverStatus() != 2) {
         result = 3;
-    } else if (result == 1 && __OSGetRTCFlags(&rtc) != 0 && rtc == 0) {
+    } else if (result == 1 && (__OSGetRTCFlags)(&rtc) != 0 && rtc == 0) {
         result = 1;
     } else {
         result = 2;
@@ -11430,42 +11430,19 @@ M2C_UNK __OSHotReset(void) {
     }
 }
 
-s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    s32 IOS_IoctlAsync(s32, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK);
-    s32 fn_803555F0(void);
-    extern s32 StmReady_80570794;
-    extern s32 StmImDesc_80570798;
-    extern s32 StmVdInUse_805707A4;
-    extern s32 lbl_804EEDE0[8];
-    extern u8 lbl_804EEE00[0x20];
-    M2C_UNK level;
-    s32 ret;
-
-    if (StmReady_80570794 == 0) {
-        return -10;
-    }
-    level = OSDisableInterrupts();
-    if (StmVdInUse_805707A4 != 0) {
-        OSRestoreInterrupts(level);
-        return 0;
-    }
-    StmVdInUse_805707A4 = 1;
-    OSRestoreInterrupts(level);
-    lbl_804EEDE0[0] = (arg1 << 3) | arg2 | (arg0 << 7);
-    lbl_804EEDE0[1] = 0;
-    lbl_804EEDE0[2] = 0;
-    lbl_804EEDE0[3] = 0;
-    lbl_804EEDE0[4] = 0;
-    lbl_804EEDE0[5] = -1;
-    lbl_804EEDE0[6] = 0xFFFF0000;
-    lbl_804EEDE0[7] = 0;
-    ret = IOS_IoctlAsync(StmImDesc_80570798, 0x5001, lbl_804EEDE0, 0x20, lbl_804EEE00, 0x20, (void *) fn_803555F0, 0);
-    if (ret == 0) {
-        ret = 1;
-    }
-    return ret;
+s32 fn_80355470(s32 arg0,u32 arg1,u32 arg2) {
+M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 IOS_IoctlAsync(s32,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK); s32 fn_803555F0(void);
+extern s32 StmReady_80570794,StmImDesc_80570798,StmVdInUse_805707A4,lbl_804EEDE0[8]; extern u8 lbl_804EEE00[0x20];
+M2C_UNK level; s32 ret;
+if(StmReady_80570794==0)return -10;
+level=OSDisableInterrupts();
+if(StmVdInUse_805707A4!=0){OSRestoreInterrupts(level);return 0;}
+StmVdInUse_805707A4=1; OSRestoreInterrupts(level);
+lbl_804EEDE0[0]=(arg1<<3)|arg2|(arg0<<7);
+lbl_804EEDE0[1]=0;lbl_804EEDE0[2]=0;lbl_804EEDE0[3]=0;lbl_804EEDE0[4]=0;lbl_804EEDE0[5]=-1;lbl_804EEDE0[6]=0xFFFF0000;lbl_804EEDE0[7]=0;
+ret=IOS_IoctlAsync(StmImDesc_80570798,0x5001,lbl_804EEDE0,0x20,lbl_804EEE00,0x20,(void*)fn_803555F0,0);
+if(ret) { } else {ret=1;} return ret;
 }
 
 s32 __OSUnRegisterStateEvent(void) {
@@ -12144,6 +12121,7 @@ void fn_80356890(void) {
 }
 
 #pragma dont_inline on
+#pragma opt_propagation off
 s32 fn_80356A50(void) {
 extern char lbl_80435558[17];
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -12173,6 +12151,7 @@ if(opened) fn_80347F90(file);
 if(ret==0) return 1;
 return 0;
 }
+#pragma opt_propagation reset
 #pragma dont_inline reset
 s32 __OSWriteExpiredFlagIfSet(void) {
     if (__OSExpireSetExpiredFlag != 0) {
@@ -13025,6 +13004,8 @@ s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     return found;
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_80358690(s32 arg0,u32 arg1) {
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -13042,11 +13023,10 @@ u8 *base;
 s32 level;
 s32 result;
 s32 found;
-u16 offset;
-u16 *table;
+u32 offset;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
-if(arg1<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (table=(u16*)(base+ItemIDOffsetTblOffset_80570818),offset=table[-arg1])!=0)
+if(arg1<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=*((u16 *)(base + ItemIDOffsetTblOffset_80570818) + (0 - arg1)))!=0)
 result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
 else result=0;
 if(result) {
@@ -13065,8 +13045,7 @@ done:
 OSRestoreInterrupts(level);
 return found;
 }
-
-#pragma dont_inline off
+#pragma pop
 
 void fn_803587A0(void) {
     M2C_UNK fn_803545C0(M2C_UNK *);
