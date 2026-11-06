@@ -11440,7 +11440,6 @@ void fn_8035D480(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
 void fn_8035D4B0(void) {
 extern s32 lbl_80570948,lbl_8057094C,lbl_80570950,lbl_80570954,lbl_8057095C,lbl_80570960;
 M2C_UNK DCFlushRange(void *,s32);
