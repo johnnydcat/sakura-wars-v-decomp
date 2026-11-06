@@ -2052,7 +2052,6 @@ void fn_802DDA94(void) {
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
-#pragma switch_tables off
 void fn_802DDBB0(u8 *arg0, u8 *arg1) {
 extern s8 lbl_80570448;
 extern u8 lbl_8041AF10[], lbl_8041AF2C[], lbl_804D8CA8[];
