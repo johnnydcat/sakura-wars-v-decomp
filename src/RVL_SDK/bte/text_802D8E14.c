@@ -762,7 +762,9 @@ M2C_UNK fn_802D92C0(s32);
 void fn_802D70B0(void);void fn_802D70C0(void);
 s16 *p;
 memset(lbl_804D8B74,0,0x104);
-fn_802D70B0();fn_802D92AC(1,(s32)lbl_805753A0);fn_802D92AC(2,(s32)lbl_805753A8);fn_802D70C0();
+fn_802D70B0();
+{void (*registerCb)(u8,s32)=fn_802D92AC;registerCb(1,(s32)lbl_805753A0);registerCb(2,(s32)lbl_805753A8);}
+fn_802D70C0();
 p=fn_802D5A20(12);
 if(p){p[0]=0x100;M2C_FIELD(p,s32*,8)=arg0;fn_802D92C0((s32)p);return 0;}
 
