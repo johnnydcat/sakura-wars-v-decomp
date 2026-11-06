@@ -17370,7 +17370,6 @@ void fn_800CF0F4(void) {
 }
 
 void fn_800CF0F8(void *arg0) {
-    M2C_UNK fn_800CE564(void *);
     void fn_800CE920(void *);
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
