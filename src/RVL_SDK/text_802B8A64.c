@@ -6688,6 +6688,8 @@ s32 fn_802D82A0(void) {
     return 0;
 }
 
+#pragma push
+#pragma global_optimizer off
 u16 fn_802D82B0(s32 type,u8 *data,u16 size,u16 *unused) {
  M2C_UNK memcpy(void *,void *,s32);
  extern u8 lbl_804D5140[];
@@ -6724,6 +6726,7 @@ u16 fn_802D82B0(s32 type,u8 *data,u16 size,u16 *unused) {
  }
  return result;
 }
+#pragma pop
 
 void fn_802D84C0(void) {
     extern u8 lbl_804D5140[];
