@@ -865,7 +865,7 @@ void fn_801595B4(void *arg0) {
     }
 }
 
-#pragma opt_strength_reduction off
+#pragma global_optimizer off
 s32 fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
     f32 fn_8039DF18(f32);
     M2C_UNK fn_8000ED4C(const char *,...);
@@ -891,10 +891,7 @@ s32 fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
         if (rem) adjust = rem;
         M2C_FIELD(slot, s32 *, 0x14) = (s16)((s16)(count + (step - adjust)) / step);
     }
-    if (M2C_FIELD(slot, s32 *, 0x14) < 0) goto clamp;
-    if (M2C_FIELD(slot, s32 *, 0x14) <= 0xA) goto after_clamp;
-clamp:
-    {
+    if (M2C_FIELD(slot, s32 *, 0x14) < 0 || M2C_FIELD(slot, s32 *, 0x14) > 0xA) {
         s32 clamped;
         fn_8000ED4C(lbl_803C0480 + 0x1F);
         clamped = M2C_FIELD(slot, s32 *, 0x14);
@@ -902,7 +899,6 @@ clamp:
         if (clamped < 0) clamped = 0;
         M2C_FIELD(slot, s32 *, 0x14) = clamped;
     }
-after_clamp:
     if (M2C_FIELD(slot, s32 *, 0x18) != M2C_FIELD(slot, s32 *, 0x14)) {
         cur = fn_80381560(M2C_FIELD(slot, s32 *, 0x14));
         dur = fn_8039DF18(fn_80381560(M2C_FIELD(slot, s32 *, 0x18)) - cur);
