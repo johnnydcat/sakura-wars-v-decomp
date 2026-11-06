@@ -115,7 +115,8 @@ static u8 lbl_804AACD8[96];
 static u8 lbl_804AAD38[1128];
 static u8 lbl_804AB1A0[160];
 static s32 lbl_804AB240[104];
-static u8 lbl_804AB3E0[4616];
+static u8 lbl_804AB3E0[4096];
+static u8 lbl_804AC3E0[520];
 #pragma pop
 extern void *lbl_804A6CD0[];
 extern char lbl_80419460[], lbl_80419470[], lbl_80419494[];
