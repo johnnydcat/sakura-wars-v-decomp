@@ -554,12 +554,15 @@ static inline u64 SwapU64Array(u64 v) {
 }
 
 static inline u64 SwapU64Words(u64 v) {
-    u32 t[2];
     union { u64 q; u32 w[2]; } r;
-    t[0] = ((u32 *)&v)[0];
-    t[1] = ((u32 *)&v)[1];
-    r.w[1] = __lwbrx(t, 0);
-    r.w[0] = __lwbrx(t + 1, 0);
+    u32 a;
+    u32 b;
+    u32 *pa;
+    a = ((u32 *)&v)[0];
+    pa = &a;
+    r.w[1] = __lwbrx(pa, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(pa + 1, 0);
     return r.q;
 }
 
@@ -13074,6 +13077,7 @@ void fn_803A15F8(void *arg0) {
 }
 
 #pragma global_optimizer on
+#pragma optimization_level 3
 s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  s32 fn_8039B1D0(s32 *); u8 *fn_8039B1D8(u8 *); void fn_8039AFEC(u8 *, s32); void fn_80382D68(s32,s32);
  u8 *header; u8 *data; u32 x; f32 y; u64 *p;
@@ -13085,11 +13089,12 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64Words(*p);
+ p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64(*p);
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
 }
+#pragma optimization_level reset
 #pragma global_optimizer reset
 
 void fn_803A1734(void *arg0) {
