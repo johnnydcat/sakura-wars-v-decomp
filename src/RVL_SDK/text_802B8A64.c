@@ -3670,6 +3670,53 @@ void fn_802D0BC0(void) {
     }
 }
 
+M2C_UNK fn_802D0CC0(void) {
+void fn_802D33E0(s32,...);
+void fn_802DB9D8(void *);
+void fn_802E2184(void *);
+void fn_802E23A4(void *);
+void fn_802E2224(void *);
+void fn_802E46A0(s32,void *,void *);
+void fn_802E2474(u16);
+void fn_802DF738(s32);
+void fn_802DFB04(s32);
+void fn_802D2340(void);
+void fn_802D25F0(u32);
+void fn_802D29A0(u8 *,s32,s32,u8);
+void fn_802D0E30(void *);
+s32 OSDisableInterrupts(void);
+s32 OSRestoreInterrupts(s32);
+M2C_UNK fn_802DBA3C(s32,s32);
+u32 value=lbl_80575330;
+InitBytes802D bytes;
+u8 *base=lbl_804AA480;
+s32 i,level;
+u8 *p,*q;
+bytes.a=lbl_80575334; bytes.b=lbl_80575336;
+fn_802D33E0((s32)lbl_80419ABC);
+fn_802DB9D8(&value);
+fn_802E2184(&bytes);
+fn_802E23A4((void *)fn_802D2340);
+fn_802E2224((void *)fn_802D25F0);
+fn_802E46A0(3,base+0x70A,(void *)fn_802D29A0);
+fn_802E2474(0x8000);
+fn_802DF738(5);
+fn_802DFB04(0xC80);
+p=base;q=base+0x124;
+for(i=0;i<10;i++,q+=0x60,p+=0x60) if(p[0x13D]==1) fn_802D0E30(q);
+p=base;q=base+0x4E4;
+for(i=0;i<6;i++,q+=0x60,p+=0x60) if(p[0x4FD]==1) fn_802D0E30(q);
+level=OSDisableInterrupts();
+base[0x708]=3;lbl_805703AC=1;
+OSRestoreInterrupts(level);
+level=OSDisableInterrupts();
+lbl_804AA480[0x6EB]=0;lbl_804AA480[0x6EA]=1;
+OSRestoreInterrupts(level);
+fn_802DBA3C(0,1);
+}
+
+#pragma push
+#pragma global_optimizer off
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
@@ -3681,7 +3728,7 @@ void fn_802D0E30(void *arg0) {
  level=OSDisableInterrupts();
  p=fn_802D1110(arg0);
  fn_802D33E0((s32)(str+0x97C),fn_802DBBDC(p+0x40,p+0x46,0,0));
- if((fn_8021864C(p,str+0x268,16)==0 || fn_8021864C(p,str+0x27C,16)==0) && lbl_8056F638) {
+ if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
  config.value=0xD9; config.data=str;
  fn_802D33E0((s32)(str+0x998));
  copy=config;
@@ -3691,6 +3738,7 @@ void fn_802D0E30(void *arg0) {
  else base[0x13]++;
  OSRestoreInterrupts(level);
 }
+#pragma pop
 
 #pragma global_optimizer reset
 #pragma global_optimizer reset
