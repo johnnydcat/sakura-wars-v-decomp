@@ -93,6 +93,16 @@ lbl_80570188=1;
 }
 return (NotifyList*)lbl_8048BF24;
 }
+static inline NotifyList *GetRangeListLocked(void) {
+RangeInterruptGuard guard;
+NotifyList *list=(NotifyList*)lbl_8048BF24;
+if(lbl_80570188==0){
+InitRangeList(list);
+__register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
+lbl_80570188=1;
+}
+return list;
+}
 static inline RangeNode *RangeBegin() { return (RangeNode*)GetRangeList()->next; }
 static inline RangeNode *RangeEnd() { return (RangeNode*)&GetRangeList()->next; }
 #pragma cplusplus reset
@@ -1211,15 +1221,14 @@ extern "C" M2C_UNK fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
-NotifyNode *node;
 s32 end=start+size;
-s32 begin=start;
+NotifyNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(NotifyNode*)GetRangeList()->next;
 while(node!=(NotifyNode*)&GetRangeList()->next) {
 NotifyNode *cur=node;
 node=node->next;
-cur->notify(begin,end);
+cur->notify(start,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
@@ -1914,7 +1923,7 @@ s32 pos1,pos2;void *block,*newNode;GroupLink *link;CallbackNode *node;CallbackGr
 if(arg1==0){if(arg0->count!=0){link=arg0->count ? &arg0->head : NULL;while(arg0->count!=0){group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block){newNode=block;if(block){InitCallbackLinks((GroupLink*)block);InitCallbackList((NotifyList*)((u8*)block+8));}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,newNode);}}
 else {if(arg1<arg0->count){link=arg0->count ? &arg0->head : NULL;while(arg1<arg0->count){group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}}fn_803426F0(arg0->handle,arg1);fn_80342610(arg0->handle,arg0->count);block=fn_80342450(arg0->handle,0x14,4);if(block){newNode=block;if(block){InitCallbackLinks((GroupLink*)block);InitCallbackList((NotifyList*)((u8*)block+8));}pos2=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos2,newNode);}}
 }
-#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **list = (void **)arg0;
     s32 level;
@@ -1929,15 +1938,17 @@ s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     elemSize = (arg3 + 3) & ~3;
     count = (u32)(arg2 - (start - arg1)) / elemSize;
     p = (void **)start;
-    for (i = 0; i < count; i++) {
+    i=0;
+    while (i < count) {
         *p = *list;
         *list = p;
         p = (void **)((u8 *)p + elemSize);
+        ++i;
     }
     OSRestoreInterrupts(level);
     return count;
 }
-#pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
 void fn_8029CD70(void **arg0, u32 arg1, s32 arg2) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2327,6 +2338,7 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     s16 lo;
     u16 hi;
     s32 val;
+    s32 prod;
     u8 c;
     s32 idx;
     s16 *p;
@@ -2364,8 +2376,8 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         c = *(*arg1)++;
         hi = (u16)((c << 8) | *(*arg1)++);
         val = fn_802AFB40();
-        val = (val * ((s16)hi - lo + 1)) >> 16;
-        return val + lo;
+        prod = val * ((s16)hi - lo + 1);
+        return (prod >> 16) + lo;
     }
     return arg0;
 }
@@ -3434,6 +3446,7 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  s32 fn_802A7B20(void);
  M2C_UNK fn_803519D0(s32);
@@ -3475,6 +3488,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  fn_80351AB0(fn_802A7B20()+0x354);
  return 0;
 }
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 u16 *fn_802A01D0(void *arg0, s32 arg1) {
     if (arg1 < 0x10) {
