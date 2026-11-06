@@ -21,7 +21,7 @@ extern "C" void fn_8035D890(void *, u16 *);
 extern "C" void *memcpy(void*,const void*,u32);
 struct SoundState {
  virtual void s2(); virtual void s3();
- virtual void stop(); virtual void s5(); virtual s32 active(); virtual s32 finish(); virtual s32 s8();
+ virtual void stop(); virtual s32 s5(); virtual s32 active(); virtual s32 finish(); virtual s32 s8();
   virtual SoundState *state(); virtual void s10(); virtual void s11();
  virtual void s12(); virtual void s13();
  };
