@@ -4,9 +4,10 @@ typedef struct AdpcmScaleTable { f64 scale[8]; } AdpcmScaleTable;
 extern const AdpcmScaleTable lbl_803D7AE0;
 extern char lbl_8041A604[];
 static inline u32 AppendArchivePath(u8 *buf,u32 length,const s8 *src,u32 capacity) {
-u32 left,remaining; u8 *dst;
+u8 *dst; u32 remaining,left;
 if(length==capacity) return length;
-buf[length++]='/';
+buf[length]='/';
+length++;
 left=capacity-length; dst=buf+length; remaining=left;
 while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; }
 return length+(left-remaining);
@@ -862,52 +863,12 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     u32 *arg2 = p2;
     u32 *arg3 = p3;
     u32 *arg4 = p4;
-    u32 stride;
-    u32 addr;
-    u32 addr2;
-    u32 tmp;
     s32 big;
     u32 flags;
-    s32 mode;
-    s32 odd;
 
-    stride = M2C_FIELD(arg0, u8 *, 0x2C) << 5;
-    mode = M2C_FIELD(arg0, s32 *, 0x20);
-    odd = M2C_FIELD(arg0, u16 *, 0xA);
-    addr = stride * M2C_FIELD(arg0, u16 *, 0xE) + (M2C_FIELD(arg0, u32 *, 0x30) + ((M2C_FIELD(arg0, u16 *, 0x16) << 1) & ~0x1F));
-    *arg1 = addr;
-    if (mode == 0) {
-        addr2 = addr;
-    } else {
-        addr2 = addr + stride;
-    }
-    *arg2 = addr2;
-    if (odd % 2 == 1) {
-        tmp = *arg1;
-        *arg1 = addr2;
-        *arg2 = tmp;
-    }
-    *arg1 &= 0x3FFFFFFF;
-    *arg2 &= 0x3FFFFFFF;
+    CalcFrameAddrB500(M2C_FIELD(arg0, u8 *, 0x2C) << 5, M2C_FIELD(arg0, u16 *, 0xE), M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, u16 *, 0x16), M2C_FIELD(arg0, u32 *, 0x30), M2C_FIELD(arg0, u16 *, 0xA), arg1, arg2);
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
-        stride = M2C_FIELD(arg0, u8 *, 0x2C) << 5;
-        mode = M2C_FIELD(arg0, s32 *, 0x20);
-        odd = M2C_FIELD(arg0, u16 *, 0xA);
-        addr = stride * M2C_FIELD(arg0, u16 *, 0xE) + (M2C_FIELD(arg0, u32 *, 0x48) + ((M2C_FIELD(arg0, u16 *, 0x16) << 1) & ~0x1F));
-        *arg3 = addr;
-        if (mode == 0) {
-            addr2 = addr;
-        } else {
-            addr2 = addr + stride;
-        }
-        *arg4 = addr2;
-        if (odd % 2 == 1) {
-            tmp = *arg3;
-            *arg3 = addr2;
-            *arg4 = tmp;
-        }
-        *arg3 &= 0x3FFFFFFF;
-        *arg4 &= 0x3FFFFFFF;
+        CalcFrameAddrB500(M2C_FIELD(arg0, u8 *, 0x2C) << 5, M2C_FIELD(arg0, u16 *, 0xE), M2C_FIELD(arg0, s32 *, 0x20), M2C_FIELD(arg0, u16 *, 0x16), M2C_FIELD(arg0, u32 *, 0x48), M2C_FIELD(arg0, u16 *, 0xA), arg3, arg4);
     }
     if (*arg1 < 0x01000000 && *arg2 < 0x01000000 && *arg3 < 0x01000000 && *arg4 < 0x01000000) {
         big = 0;
@@ -6158,8 +6119,12 @@ void fn_802D5750(void) {
  fn_802D5530(2,0x294,0x2D,base+0x1C78);
  fn_802D5530(3,0x708,0x1E,base+0x9298);
  fn_802D5530(4,0x2000,9,base+0x166F0);
- for(i=0;i<5;i++) base[0x28A7E + i]=i;
- base[0x28A87]=5;
+ base[0x28A7E]=0;
+ base[0x28A7F]=base[0x28A7E] +1;
+ base[0x28A80]=base[0x28A7F]+1;
+ base[0x28A81]=base[0x28A80]+1;
+ base[0x28A82]=base[0x28A81]+1;
+ base[0x28A87]=base[0x28A82]+1;
 }
 
 void fn_802D5A00(void *arg0) {
