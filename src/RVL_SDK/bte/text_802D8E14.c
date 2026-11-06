@@ -8219,6 +8219,8 @@ if (*(u16*)(q+0x14) || *(u16*)(q+0x16)) { q[0x10]=5; if(*(u16*)(q+0x16)) fn_802F
 }
 }
 
+#pragma push
+#pragma scheduling reset
 void fn_802EF988(u32 arg0,s32 arg1) {
 s32 fn_802F185C(u16);
 extern u8 lbl_804DBB98[],lbl_8041D208[];
@@ -8255,6 +8257,7 @@ fn_802E7030(q+1,17,1,6,-((*(u16*)(q+8)>>15)&1)+2,(void(*)(void*,void*,s8))fn_802
 if(lbl_804DBB98[0x401]>=4U)fn_802D87A0((void*)0x1e0003,messages+0x1e8,arg0);
 }
 }
+#pragma pop
 
 #pragma global_optimizer off
 void fn_802EFCD0(u32 handle, void *arg1) {
