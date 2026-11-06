@@ -1,5 +1,8 @@
 /* Functions from 0x8007E81C to 0x8007F3BC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct RenderQuad7ECAC { f32 v[4][4]; } RenderQuad7ECAC;
+extern const RenderQuad7ECAC lbl_803B85B8;
+extern void *lbl_805709A0;
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *, s32);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
