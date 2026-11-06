@@ -3515,12 +3515,14 @@ u8 *base=lbl_804D8ED8;
 void (*callback)(void *)=M2C_FIELD(base,void (**)(void *),0x5FC);
 u8 *p=base+0x34;
 u16 handle;
-u16 i;
+u8 status;
+u8 i;
 ((void (*)(void *))fn_802D8E00)(base+0x5C8);
 M2C_FIELD(base,void (**)(void *),0x5FC)=0;
 if(callback) {
-event[1]=arg0[0];
-if(event[1]==0) {
+status=arg0[0];
+event[1]=status;
+if(status==0) {
 event[0]=0;
 handle=arg0[1]+(arg0[2]<<8);
 event[2]=arg0[3];
@@ -11573,14 +11575,14 @@ void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
 }
 
 void *fn_802F6748(void *arg0) {
+u8 *p;
 u8 *base=lbl_804DBFA0;
-u8 *p=M2C_FIELD(base, u8 **, 0x7B0);
-if(!p)return 0;
+if(!(p=M2C_FIELD(base, u8 **, 0x7B0)))return 0;
 M2C_FIELD(base, void **, 0x7B0)=M2C_FIELD(p, void **,8);
 p[0]=1;
-M2C_FIELD(p,u16 *,0x14)=(u16)((p-(base+0x178))/124)+0x40;
+M2C_FIELD(p,u16 *,0x14)=(u16)((s32)(p-(base+0x178))/124)+0x40;
 M2C_FIELD(p,void **,0x10)=arg0;
-if(!M2C_FIELD(arg0,void **,8)){
+if(M2C_FIELD(arg0,void **,8)==0){
 M2C_FIELD(arg0,void **,12)=p; M2C_FIELD(arg0,void **,8)=p;
 M2C_FIELD(p,void **,8)=0; M2C_FIELD(p,void **,12)=0;
 }else{
@@ -11814,7 +11816,8 @@ s32 fn_802F6EAC(u8 *arg0) {
     ((u32 *)arg0)[1]=3U;
     p=lbl_804DBFA0+8;
     for(i=0;i<4;i++,p+=0x5C) {
-        if(p!=arg0 && p[0] && p[0x30]==1) {
+        if (p==arg0 || !p[0] || p[0x30]!=1) continue;
+        {
             result=fn_802E60E4(p+0x2A);
             if(lbl_804DBFA0[0]>=3)
                 fn_802D87A0((void *)0x80002,lbl_8041EBA4,(u32)((u8)result==1?lbl_8056F720:lbl_8056F728));
@@ -13027,8 +13030,7 @@ if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void *)0x90003,lbl_8041F388,arg1);
 switch(arg1){
 case 5:case 8:
 fn_802FD120((u8 *)obj,3);
-M2C_FIELD(obj,u8 *,0x6c)=6;
-fn_802FBA98((void *)obj,0);
+fn_802FBA98((void *)obj,(M2C_FIELD(obj,u8 *,0x6c)=6,0));
 break;
 case 14:
 M2C_FIELD(obj,u8 *,0x6c)=0;
@@ -13845,7 +13847,7 @@ void fn_802FB778(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 #pragma pop
-void fn_802FB810(void) {
+void fn_802FB810(void *arg0, s32 arg1) {
 void *fn_802F88B0();
 M2C_UNK fn_802FA1A8(void*,s32,s32);
 fn_802FA1A8(fn_802F88B0(),12,0);
