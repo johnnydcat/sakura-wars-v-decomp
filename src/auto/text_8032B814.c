@@ -61,7 +61,9 @@ typedef struct Color8_8032BD70 {
 } Color8_8032BD70;
 
 static inline s32 clamp8032BD70(s16 v) {
-    return v < 0 ? 0 : (v > 0xFF ? 0xFF : v);
+    if (v < 0) return 0;
+    if (v > 0xFF) return 0xFF;
+    return v;
 }
 
 #pragma cplusplus on
@@ -283,6 +285,7 @@ extern "C" s32 fn_8032C490(f32 *, void *, u16 *, s32, u8 *, f32);
 extern "C" void fn_8032CB30(f32 *, void *, u16 *, s32, f32);
 extern "C" void fn_80336660(void *, s32, s32);
 extern "C" void fn_803367C0(void *, char *);
+#pragma cplusplus on
 extern "C" void fn_8032BD70(void *arg0) {
     Obj8032BD70 state;
     Obj8032BD70 measure;
@@ -299,15 +302,15 @@ extern "C" void fn_8032BD70(void *arg0) {
     u32 fgWord, bgWord;
     Color8_8032BD70 fg8, bg8;
     u8 overflow;
-    f32 f4, f5, f6, f7, f28, f29, f30, f31;
-    s32 result, count;
+    f32 f0, f1, f2, f3, f4, f5, f6, f7, f28, f29, f30, f31;
+    s32 result, count, flag;
     u16 *text;
     void *p;
 
     if ((M2C_FIELD(arg0, u32 *, 0xD4) != 0) &&
         (M2C_FIELD(arg0, u32 *, 0xE0) != 0) &&
         (M2C_FIELD(arg0, u32 *, 0x28) != 0)) {
-        ((Base8032B814 *)arg0)->fn68();
+        ((Base8032B814 *)arg0)->v58();
 
         fn_80335120(&state);
         fn_8032F9F0(&state, M2C_FIELD(arg0, s32 *, 0xE0));
@@ -320,7 +323,9 @@ extern "C" void fn_8032BD70(void *arg0) {
         bg0 = M2C_FIELD(arg0, u32 *, 0xDC);
         fn_80325500(&bg, &bg0, M2C_FIELD(arg0, u8 *, 0xCE));
 
-        fn_803303B0(&state, fg != bg ? 2 : 0);
+        flag = 0;
+        if (fg != bg) flag = 2;
+        fn_803303B0(&state, flag);
         fg1 = fg; bg1 = bg;
         fn_80330500(&state, &fg1, &bg1);
 
@@ -348,7 +353,18 @@ extern "C" void fn_8032BD70(void *arg0) {
         f31 = lbl_803D84A0[0];
         box[0] = f31; box[1] = f31; box[2] = f31; box[3] = f31;
         fn_80330A20(&state, f31, f31);
-        measure = state;
+        measure.head[0] = state.head[0]; measure.head[1] = state.head[1];
+        measure.head[2] = state.head[2]; measure.head[3] = state.head[3];
+        measure.head[4] = state.head[4]; measure.head[5] = state.head[5];
+        measure.head[6] = state.head[6]; measure.head[7] = state.head[7];
+        measure.head[8] = state.head[8]; measure.head[9] = state.head[9];
+        measure.head[10] = state.head[10]; measure.head[11] = state.head[11];
+        measure.head[12] = state.head[12]; measure.head[13] = state.head[13];
+        measure.head[14] = state.head[14]; measure.head[15] = state.head[15];
+        measure.unk40 = state.unk40; measure.unk42 = state.unk42; measure.unk43 = state.unk43;
+        measure.unk44 = state.unk44; measure.unk48 = state.unk48;
+        measure.unk4C = state.unk4C; measure.unk50 = state.unk50;
+        measure.unk54 = state.unk54; measure.unk58 = state.unk58; measure.unk5C = state.unk5C;
         fn_8032CB30(box, &measure, (u16 *)M2C_FIELD(arg0, u32 *, 0xD4), M2C_FIELD(arg0, u16 *, 0xFA), M2C_FIELD(arg0, f32 *, 0x4C));
         fn_80335180(&measure, -1);
 
@@ -366,10 +382,14 @@ extern "C" void fn_8032BD70(void *arg0) {
 
         f4 = box[3] - box[1];
         f5 = box[2] - box[0];
-        box[1] = origin[1] + (M2C_FIELD(arg0, f32 *, 0x50) - f4) * f7;
-        box[0] = origin[0] + (M2C_FIELD(arg0, f32 *, 0x4C) - f5) * f6;
-        box[3] = box[1] + f4;
-        box[2] = box[0] + f5;
+        f3 = (M2C_FIELD(arg0, f32 *, 0x50) - f4) * f7;
+        f2 = origin[1] + f3;
+        f3 = (M2C_FIELD(arg0, f32 *, 0x4C) - f5) * f6;
+        f1 = origin[0] + f3;
+        box[1] = f2;
+        box[3] = f2 + f4;
+        box[0] = f1;
+        box[2] = f1 + f5;
 
         if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 1) {
             if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 2) f28 = lbl_803D84A0[0];
@@ -385,12 +405,26 @@ extern "C" void fn_8032BD70(void *arg0) {
             do {
                 f30 = M2C_FIELD(arg0, f32 *, 0x4C);
                 chunk[0] = f31; chunk[1] = f31; chunk[2] = f31; chunk[3] = f31;
-                line = state;
+                line.head[0] = state.head[0]; line.head[1] = state.head[1];
+                line.head[2] = state.head[2]; line.head[3] = state.head[3];
+                line.head[4] = state.head[4]; line.head[5] = state.head[5];
+                line.head[6] = state.head[6]; line.head[7] = state.head[7];
+                line.head[8] = state.head[8]; line.head[9] = state.head[9];
+                line.head[10] = state.head[10]; line.head[11] = state.head[11];
+                line.head[12] = state.head[12]; line.head[13] = state.head[13];
+                line.head[14] = state.head[14]; line.head[15] = state.head[15];
+                line.unk40 = state.unk40; line.unk42 = state.unk42; line.unk43 = state.unk43;
+                line.unk44 = state.unk44; line.unk48 = state.unk48;
+                line.unk4C = state.unk4C; line.unk50 = state.unk50;
+                line.unk54 = state.unk54; line.unk58 = state.unk58; line.unk5C = state.unk5C;
                 fn_80330A20(&line, f31, f31);
                 result = fn_8032C490(chunk, &line, text, count, &overflow, f30);
                 f30 = chunk[2] - chunk[0];
                 fn_80335180(&line, -1);
-                fn_80330A30(&state, box[0] + f28 * (f29 - f30));
+                f0 = f29 - f30;
+                f1 = f28 * f0;
+                f1 = box[0] + f1;
+                fn_80330A30(&state, f1);
                 fn_80336660(&state, (s32)text, result);
                 if (overflow != 0) {
                     fn_803367C0(&state, (char *)lbl_80424088);
