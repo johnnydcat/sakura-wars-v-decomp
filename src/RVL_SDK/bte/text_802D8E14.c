@@ -1113,7 +1113,7 @@ void fn_802DCB40(void) {
 }
 
 void fn_802DD014(u8 *arg0, u8 *arg1) {
-    u8 fn_802EEDDC(void);
+    u8 fn_802EEDDC();
     extern u8 lbl_804D8CA8[];
     u8 evt[2];
 
@@ -2610,7 +2610,7 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
 s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    BteCommandHeader *p;
+    void *p;
 
     p = arg0;
     if ((s32) p == 0) {
@@ -2619,12 +2619,13 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
             return 0;
         }
     }
-    BteSetHdr802E(p, 5, 0);
-    p->data[0] = 6;
-    p->data[1] = 8;
-    p->data[2] = 2;
-    p->data[3] = (u8) arg1;
-    p->data[4] = (u8) (arg1 >> 8);
+    M2C_FIELD(p, u16 *, 2) = 5;
+    M2C_FIELD(p, u16 *, 4) = 0;
+    M2C_FIELD(p, u8 *, 8) = 6;
+    M2C_FIELD(p, u8 *, 9) = 8;
+    M2C_FIELD(p, u8 *, 0xA) = 2;
+    M2C_FIELD(p, u8 *, 0xB) = (u8) arg1;
+    M2C_FIELD(p, u8 *, 0xC) = (u8) (arg1 >> 8);
     fn_802E96E8(p);
     return 1;
 }
@@ -3559,6 +3560,7 @@ void fn_802F7D70(void) {
     extern u8 lbl_8041EE00[];
     u8 *p;
     u32 evt;
+    u32 flags;
     void (*cb)(u32, u8);
 
     p = fn_802F88B0();
@@ -3567,13 +3569,15 @@ void fn_802F7D70(void) {
         fn_802D8780((void *) 0x90003, lbl_8041EE00);
     }
     if (p != NULL) {
-        if (!(p[0x64] & 2)) {
-            p[0x64] |= 2;
-            if (p[0x64] & 4) {
+        flags = p[0x64];
+        if (!(flags & 2)) {
+            flags |= 2;
+            p[0x64] = flags;
+            if (flags & 4) {
                 evt = *(u32 *) (p + 0x88) & 0x200;
             }
         }
-        if (p[0x64] & 4) {
+        if (flags & 4) {
             evt |= fn_802F83CC(p);
         }
         if (evt != 0) {
@@ -4039,7 +4043,7 @@ void fn_802FB9D4(void *arg0, s32 arg1, s32 arg2) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
 M2C_UNK fn_802FD638(void*,s32);
-u8 flag; void *buffer; u8 *p; s32 enabled;
+u8 *p; void *buffer; u32 flag; s32 enabled;
 enabled=1;
 if(M2C_FIELD(arg0,u8*,0x6D)) enabled=0;
 flag=(enabled<<1)&0xFE;
@@ -4048,7 +4052,7 @@ if(buffer) {
 M2C_FIELD(buffer,u16*,4)=9;
 p=(u8*)buffer+0x11;
 p[0]=(flag|1)|((arg1<<2)&0x3FC);
-p[1]=(((-arg2 | arg2) >> 31) & 0x10)|0xF;
+p[1]=arg2 ? 0x1F : 0x0F;
 p[2]=1;
 p[3]=fn_802FCEBC(3,p,flag|1);
 M2C_FIELD(buffer,u16*,2)=4;
@@ -4094,12 +4098,12 @@ fn_802FBB48(arg0,0,p);
 M2C_UNK fn_802FBE4C(void *arg0, s32 arg1) {
  void *fn_802D5BC0(s32);
  void fn_802FBB48(void *,s32,void *);
- u8 *p=fn_802D5BC0(2);
+ void *p=fn_802D5BC0(2);
  if(p) {
- M2C_FIELD(p,u16 *,4)=12;
- p[0x14]=(arg1?2:0)|0x61;
- p[0x15]=1;
- M2C_FIELD(p,u16 *,2)=2;
+ M2C_FIELD(p,s16 *,4)=12;
+ M2C_FIELD(p,s8 *,0x14)=(arg1?2:0)|0x61;
+ M2C_FIELD(p,s8 *,0x15)=1;
+ M2C_FIELD(p,s16 *,2)=2;
  fn_802FBB48(arg0,0,p);
  }
 }
