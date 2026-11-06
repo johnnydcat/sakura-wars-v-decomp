@@ -773,7 +773,7 @@ void fn_802D9870(u8 *arg0) {
  s32 fn_802E90FC();
  void *memcpy(void*,const void*,u32);
  M2C_UNK memset(void*,s32,s32);
- void fn_802E6800(void*,u8,void*,void*);
+ s32 fn_802E6800(void*,u8,void*,void*);
  u8 data[8];
  void *p=(void*)fn_802E90FC(arg0+8);
  if(p)memcpy(data,p,8);else memset(data,0,8);
