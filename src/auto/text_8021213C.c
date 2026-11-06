@@ -48,6 +48,7 @@ static inline void Reset12240(void *self,f32 value) {
     M2C_FIELD(self,s32*,0xB0)=0;
     fn_8007655C(self,value);
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 static inline void ScriptRelease12240(ScriptValue12240 *v) {
     if(&v->obj) {
@@ -141,7 +142,6 @@ s32 setup[7];ScriptValue12240 v1,v2,v3,v4,v5;
 void *a;
 s32 id,flag,test,active,out;
 void *c,*b,*p;
-s32 finalTest;
 a=fn_80095D1C(0x115);b=fn_80095D1C(0x100B);c=fn_80095D1C(0x11B);
 switch(M2C_FIELD(arg0,s32*,0x34)){
 case 0:
@@ -185,17 +185,18 @@ case 12:
 if(M2C_FIELD(a,u32*,4)&0x80000000)return;
 state20:M2C_FIELD(arg0,s32*,0x34)=20;
 case 20:
-M2C_FIELD(c,s32*,0xB0)=0;fn_8007655C(c,0.0f);
+M2C_FIELD(c,f32*,0xB0)=0.0f;fn_8007655C(c,0.0f);
 fn_800A6B68(&v4,2,0);fn_80076590(c,255.0f,ScriptFloat12240(&v4));ReleaseValue12E34((PlainValue12E34*)&v4.obj);
 M2C_FIELD(arg0,s32*,0x34)++;break;
-case 21:
+case 21:{
 if(M2C_FIELD(c,u32*,4)&0x8000)return;
 if(fn_800160C8()==0x3EF){((void(*)(s32))fn_800160A8)(200);}
 else{
-fn_800A6B68(&v5,1,0);finalTest=ScriptInt12240(&v5)>0;ReleaseValue12E34((PlainValue12E34*)&v5.obj);
+fn_800A6B68(&v5,1,0);bool finalTest=ScriptInt12240(&v5)>0;ReleaseValue12E34((PlainValue12E34*)&v5.obj);
 if(finalTest)((void(*)(s32))fn_800160A8)(100);else ((void(*)(s32))fn_800160A8)(1);
 }
 fn_8001595C();M2C_FIELD(arg0,s32*,0x34)++;break;
+}
 }
 #pragma cplusplus off
 }
