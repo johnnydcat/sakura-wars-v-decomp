@@ -761,6 +761,7 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
     return -1;
 }
 
+#pragma global_optimizer reset
 void *fn_8014B2C0(void *arg0, s32 arg1) {
     M2C_UNK fn_8014B4FC(void *, s32);
     M2C_UNK fn_80017884(void *);
