@@ -6657,6 +6657,7 @@ lbl_8056F6A0=1;
 }
 #pragma global_optimizer reset
 
+#pragma dont_inline on
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
