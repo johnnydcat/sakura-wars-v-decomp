@@ -3,12 +3,19 @@
 #include "common.h"
 typedef struct MethodEntry11860 { s32 adjustment; s32 offset; void *function; } MethodEntry11860;
 extern u8 jumptable_8040A7C8[];
+static inline void CopyMethod11860(MethodEntry11860 *dst, const MethodEntry11860 *src) {
+ dst->adjustment=src->adjustment;
+ dst->offset=src->offset;
+ dst->function=src->function;
+}
 #pragma cplusplus on
 struct MethodOwner11860;
 typedef void (MethodOwner11860::*MethodPointer11860)();
 #pragma cplusplus reset
 
+#pragma push
 #pragma use_lmw_stmw on
+#pragma peephole off
 void fn_80211860(void) {
 u8 *base=jumptable_8040A7C8;
 u8 *table=base+0x38;
@@ -79,3 +86,4 @@ u8 *table=base+0x38;
 *(MethodEntry11860*)(table+0x708)=*(MethodEntry11860*)(base+0xaa0);
 }
 #pragma use_lmw_stmw reset
+#pragma pop
