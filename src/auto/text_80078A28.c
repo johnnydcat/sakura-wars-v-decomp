@@ -169,6 +169,30 @@ void fn_80078D50(void *arg0) {
     }
 }
 
+void fn_80078F1C(void *arg0, void *arg1, s8 *arg2) {
+    u8 *p;
+    void *str;
+    s32 len;
+    p = (u8 *)fn_803AF448(arg1);
+    M2C_FIELD(p, s32 *, 4) = 1; M2C_FIELD(p, s32 *, 0x10) = 2;
+    str = M2C_FIELD(p, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (arg2 && *arg2) {
+        len = strlen((s32)arg2);
+        if (!arg2 || len <= 0) str = NULL;
+        else str = (void *)fn_803ACD98((s32 *)(p + 8), (s32)arg2, len, 0);
+        M2C_FIELD(p, void **, 8) = str;
+    } else M2C_FIELD(p, void **, 8) = NULL;
+    PushIntArg80078F1C(p, (u16)M2C_FIELD(arg0, s32 *, 4));
+    PushIntArg80078F1C(p, M2C_FIELD(arg0, s32 *, 0x94));
+    PushIntArg80078F1C(p, M2C_FIELD(arg0, s32 *, 0x98));
+    PushFloatArg80078F1C(p, M2C_FIELD(arg0, f32 *, 0x9C));
+    PushFloatArg80078F1C(p, M2C_FIELD(arg0, f32 *, 0xA0));
+    PushFloatArg80078F1C(p, M2C_FIELD(arg0, f32 *, 0xA4));
+    PushFloatArg80078F1C(p, M2C_FIELD(arg0, f32 *, 0xA8));
+    PushFloatArg80078F1C(p, M2C_FIELD(arg0, f32 *, 0xAC));
+}
+
 void fn_80079254(void *arg0) {
 void fn_803AD26C(void *);
 u64 fn_803AD394(Value82114 *);
