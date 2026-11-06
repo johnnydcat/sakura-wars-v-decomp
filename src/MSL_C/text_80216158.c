@@ -1,6 +1,7 @@
 /* Functions from 0x80216158 to 0x80224880, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+extern const char lbl_803C9778[];
 s32 fn_80218968(f64);
 s32 fn_80218980(f64);
 f64 fn_80224240(f64, s32 *);
