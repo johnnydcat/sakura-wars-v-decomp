@@ -54,6 +54,18 @@ struct Base8032B814 {
     virtual void fn6C();
     virtual void fn70(s32, s32, u16);
 };
+struct Resource8032B814 {
+virtual void reserved();
+virtual void *get(u32,const char *,u32);
+virtual void *find(const char *);
+};
+extern "C" void fn_8032A2D0(void *,void *,void *);
+extern "C" void fn_80327390(void *);
+extern "C" void fn_80215630(void *,void (*)(void *),void (*)(void *),s32,s32);
+extern "C" void *fn_80331350(void *);
+extern "C" void fn_803313F0(void *,void *);
+extern "C" void *fn_803273A0(void *,void *,void *);
+extern "C" void *memset(void *,s32,u32);
 extern "C" void fn_8000D810();
 extern "C" M2C_UNK fn_803427E0(s32,s32);
 extern "C" void fn_803250B0(void *);
