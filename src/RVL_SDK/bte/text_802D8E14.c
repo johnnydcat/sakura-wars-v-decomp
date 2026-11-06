@@ -52,6 +52,12 @@ typedef struct BteWordPair { u32 first, second; } BteWordPair;
 typedef struct BtePacket { u16 event, length, offset, layer; u8 data[1]; } BtePacket;
 extern char lbl_8041BBB0[], lbl_8041BBF0[];
 extern u8 lbl_804D8ED8[];
+typedef struct BteState802E {
+    u8 pad0[0x16DC];
+    void *entry;
+    u16 count;
+    u16 limit;
+} BteState802E;
 typedef struct BtmPairingEvent { u8 address[6]; u8 name[248]; u8 hasKey; u8 key[16]; u8 valid; } BtmPairingEvent;
 extern u8 lbl_804DBA50[328];
 void fn_802EDEE0(void);
