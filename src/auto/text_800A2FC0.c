@@ -2311,7 +2311,7 @@ extern "C" void *fn_800A5FB4(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 void fn_800A60B4(void *arg0) {
-    M2C_UNK fn_800A5274(void *, s32);
+    void fn_800A5274(void *, s32);
     M2C_UNK fn_8009AE54(void *, Elem14 *);
     s32 flags;
     void *temp;
@@ -11535,9 +11535,7 @@ void fn_800B9CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     u8 *rowPtr;
     s32 col;
     s32 type;
-    s32 var_r4, var_r4_2, var_r5, var_r0;
-    s32 var_r6, var_r7;
-    u8 ch;
+    s32 var_r6, var_r7, var_r0, var_r5;
 
     var_r6 = arg3;
     var_r7 = arg4;
@@ -11561,42 +11559,44 @@ void fn_800B9CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     for (; y < yEnd; y++, rowOff += 0x18) {
         rowPtr = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18) + rowOff, u8 **, 0);
         for (col = x; col < xEnd; col++) {
-            ch = rowPtr[col * 2];
-            var_r4 = 0;
+            u8 *cell = &rowPtr[col * 2];
+            u8 ch = rowPtr[col * 2];
+            s32 a, b, c, d;
+            a = 0;
             if ((u8) (ch + 0xE0) <= 0x5E) {
-                var_r4 = 1;
+                a = 1;
             }
-            if (var_r4 != 0) {
+            if (a != 0) {
                 type = 0;
             } else {
-                var_r4_2 = 1;
-                var_r5 = 0;
+                b = 1;
+                c = 0;
                 if ((u8) (ch + 0x7F) <= 0x1E) {
-                    var_r5 = 1;
+                    c = 1;
                 }
-                if (var_r5 == 0) {
-                    var_r0 = 0;
+                if (c == 0) {
+                    d = 0;
                     if (ch >= 0xE0) {
-                        var_r0 = 1;
+                        d = 1;
                     }
-                    if (var_r0 == 0) {
-                        var_r4_2 = 0;
+                    if (d == 0) {
+                        b = 0;
                     }
                 }
                 type = 3;
-                if (var_r4_2 != 0) {
+                if (b != 0) {
                     type = 1;
                 }
             }
             if (type != 3) {
-                fn_8037EDD0((s32) &buf, fn_800B97B0(lbl_8056FE78, (s8) rowPtr[col * 2 + 1]), 0x1C);
-                fn_800B972C((void *) lbl_8056FE78, (s8) rowPtr[col * 2 + 1]);
+                fn_8037EDD0((s32) &buf, fn_800B97B0(lbl_8056FE78, (s8) cell[1]), 0x1C);
+                fn_800B972C((void *) lbl_8056FE78, (s8) cell[1]);
                 if (arg6 != 0) {
                     M2C_FIELD(&buf, s32 *, 0x18) = arg5;
                 } else {
                     M2C_FIELD(&buf, s32 *, 0xC) = arg5;
                 }
-                rowPtr[col * 2 + 1] = fn_800B95F0((void *) lbl_8056FE78, &buf, 0x1C);
+                cell[1] = fn_800B95F0((void *) lbl_8056FE78, &buf, 0x1C);
                 if (type == 1) {
                     col++;
                 }
