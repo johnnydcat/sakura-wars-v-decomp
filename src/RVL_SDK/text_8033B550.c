@@ -4349,9 +4349,10 @@ M2C_UNK fn_80348A00(s32 arg0, void *arg1) {
     M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
 }
 
+#pragma cplusplus on
 #pragma global_optimizer off
 #pragma dont_inline off
-s32 fn_80348A40(const char *arg0,s8 *arg1,void *arg2,s32 arg3,s32 arg4) {
+extern "C" s32 fn_80348A40(const char *arg0,s8 *arg1,void *arg2,s32 arg3,s32 arg4) {
 u32 strlen(const char*);
 s32 fn_8030F520(const char*,s32,u32*);
 s32 fn_8030F680(const char*,s32,void*,void (*)(s32,void*),void*);
@@ -4377,7 +4378,7 @@ if(len!=0 && (((char*)arg2+0x34))[len-1]=='/' && len-1!=0) (((char*)arg2+0x34))[
 if(!arg4 && fn_803484D0((char*)arg2+0x34)) return -102;
 M2C_FIELD(arg2,s8**,0x88)=arg1;
 return fn_8030F680((char*)arg2+0x34,0,(u8*)arg2+0x30,fn_80348D70,arg2);
-} else {
+}
 char path[64]={0};
 u32 count;
 {
@@ -4400,8 +4401,8 @@ if(result==0 || result==-102) {*arg1=2;return 0;}
 if(result==-101) {*arg1=1;return 0;}
 return result;
 }
-}
 #pragma global_optimizer reset
+#pragma cplusplus reset
 s32 fn_80348D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 nandConvertErrorCode();
     s32 fn_80348A40();
@@ -5640,6 +5641,99 @@ fpscr&=~0xF8;msr&=~0x900;
 PPCMtfpscr(fpscr&0x6005F8FF);PPCMtmsr(msr);
 }
 OSRestoreInterrupts(enabled);return old;
+}
+
+void __OSUnhandledException(s16 type, void *context, u32 cause, u32 addr) {
+    void OSReport(const char *, ...);
+    void OSDumpContext(void *);
+    void PPCHalt(void);
+    u64 OSGetTime(void);
+    u32 PPCMfmsr(void);
+    void PPCMtmsr(u32);
+    u32 PPCMffpscr(void);
+    void PPCMtfpscr(u32);
+    s32 OSDisableScheduler(void);
+    s32 OSEnableScheduler(void);
+    void __OSReschedule(void);
+    void OSLoadContext(void *);
+    void OSSaveFPUContext();
+    extern void (*__OSErrorTable[])(s16, void *, ...);
+    extern s16 __OSLastInterrupt;
+    extern u64 __OSLastInterruptTime;
+    extern u32 __OSLastInterruptSrr0;
+    extern char lbl_804282F0[];
+    extern char lbl_8056F92C[2];
+    char *messages = lbl_804282F0;
+    u64 time;
+    u32 msr;
+    void *thread;
+
+    time = OSGetTime();
+    if (!(M2C_FIELD(context, u32 *, 0x19C) & 2)) {
+        OSReport(messages + 0x5C, type);
+    } else {
+        if ((u32) type == 6 && (M2C_FIELD(context, u32 *, 0x19C) & 0x100000) && __OSErrorTable[16] != NULL) {
+            type = 0x10;
+            msr = PPCMfmsr();
+            PPCMtmsr(msr | 0x2000);
+            thread = *(void **) 0x800000D8;
+            if (thread != NULL) {
+                OSSaveFPUContext(thread);
+            }
+            PPCMtfpscr(PPCMffpscr() & 0x6005F8FF);
+            PPCMtmsr(msr);
+            if (*(void **) 0x800000D8 == context) {
+                OSDisableScheduler();
+                __OSErrorTable[16](0x10, context, cause, addr);
+                M2C_FIELD(context, u32 *, 0x19C) &= 0xFFFFDFFF;
+                *(u32 *) 0x800000D8 = 0;
+                M2C_FIELD(context, u32 *, 0x194) &= 0x6005F8FF;
+                OSEnableScheduler();
+                __OSReschedule();
+            } else {
+                M2C_FIELD(context, u32 *, 0x19C) &= 0xFFFFDFFF;
+                *(u32 *) 0x800000D8 = 0;
+            }
+            OSLoadContext(context);
+        }
+        if (__OSErrorTable[(u8) type] != NULL) {
+            OSDisableScheduler();
+            __OSErrorTable[(u8) type](type, context, cause, addr);
+            OSEnableScheduler();
+            __OSReschedule();
+            OSLoadContext(context);
+        }
+        if ((u32) type == 8) {
+            OSLoadContext(context);
+        }
+        OSReport(messages + 0x7C, type);
+    }
+    OSReport(lbl_8056F92C);
+    OSDumpContext(context);
+    OSReport(messages + 0x94, cause, addr);
+    OSReport(messages + 0xC8, time);
+    switch (type) {
+    case 2:
+        OSReport(messages + 0xD8, M2C_FIELD(context, u32 *, 0x198), addr);
+        break;
+    case 3:
+        OSReport(messages + 0x138, M2C_FIELD(context, u32 *, 0x198));
+        break;
+    case 5:
+        OSReport(messages + 0x184, M2C_FIELD(context, u32 *, 0x198), addr);
+        break;
+    case 6:
+        OSReport(messages + 0x1E8, M2C_FIELD(context, u32 *, 0x198), addr);
+        break;
+    case 15:
+        OSReport(lbl_8056F92C);
+        OSReport(messages + 0x248, *(u16 *) 0xCC005030, *(u16 *) 0xCC005032);
+        OSReport(messages + 0x268, *(u16 *) 0xCC005020, *(u16 *) 0xCC005022);
+        OSReport(messages + 0x288, *(u32 *) 0xCD006014);
+        break;
+    }
+    OSReport(messages + 0x2A4, __OSLastInterrupt, __OSLastInterruptSrr0, __OSLastInterruptTime);
+    PPCHalt();
 }
 
 s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
