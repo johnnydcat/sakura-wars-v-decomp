@@ -1,14 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
-static inline void ReserveMEM2Region(u32 amount) {
-extern void *lbl_80570BEC;
-extern s32 lbl_80570C18, lbl_80570C1C;
-s32 remaining=lbl_80570C1C;
-u8 *base=(u8 *)lbl_80570C18;
-lbl_80570BEC=(void *)base;
-lbl_80570C18=(s32)(base+amount);
-lbl_80570C1C=remaining-amount;
-}
+
 
 
 
@@ -2423,17 +2415,17 @@ void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
     normal = arg0->unk14;
     dst = vertices;
     for (i = 0; i < arg0->count; i++) {
-        f32 dx,dy,dz,ox,oy,oz;
-        f32 *m = arg1 + ((s32 *)src)[3]*12;
+        f32 (*m)[4] = (f32 (*)[4])(arg1 + ((s32 *)src)[3]*12);
         f32 x = src[0], y = src[1], z = src[2];
         f32 nx = normal[0], ny = normal[1], nz = normal[2];
+        f32 dx,dy,dz,ox,oy,oz;
         src += 4;
-        dx = m[3] + (m[2]*z + (m[0]*x + m[1]*y));
-        dy = m[7] + (m[6]*z + (m[4]*x + m[5]*y));
-        dz = m[11] + (m[10]*z + (m[8]*x + m[9]*y));
-        ox = nz*m[2] + (nx*m[0] + ny*m[1]);
-        oy = nz*m[6] + (nx*m[4] + ny*m[5]);
-        oz = nz*m[10] + (nx*m[8] + ny*m[9]);
+        dx = m[0][3] + (m[0][2]*z + (m[0][0]*x + m[0][1]*y));
+        dy = m[1][3] + (m[1][2]*z + (m[1][0]*x + m[1][1]*y));
+        dz = m[2][3] + (m[2][2]*z + (m[2][0]*x + m[2][1]*y));
+        ox = nz*m[0][2] + (nx*m[0][0] + ny*m[0][1]);
+        oy = nz*m[1][2] + (nx*m[1][0] + ny*m[1][1]);
+        oz = nz*m[2][2] + (nx*m[2][0] + ny*m[2][1]);
         dst[0]=dx; dst[1]=dy; dst[2]=dz;
         dst += 4;
         out[0]=ox; out[1]=oy; out[2]=oz;
@@ -12310,8 +12302,6 @@ void fn_803A0070(void) {
 }
 
 #pragma global_optimizer off
-#pragma dont_inline off
-#pragma inline on
 void fn_803A0088(void) {
     void DVDInit();
     s32 OSGetMEM1ArenaHi(), OSGetMEM1ArenaLo(), OSGetMEM2ArenaHi(), OSGetMEM2ArenaLo();
@@ -12344,14 +12334,21 @@ void fn_803A0088(void) {
     fn_803427F0(sp8,lo,32);
     lbl_80570C1C=fn_803422B0(lo,4);
     lbl_80570C18=fn_803427D0(sp8,lbl_80570C1C);
-    if(fn_8034F730()==1) ReserveMEM2Region(0x120F00);
-    else ReserveMEM2Region(0x20120);
+    if(fn_8034F730()==1) {
+        base=lbl_80570C18;
+        remaining=lbl_80570C1C;
+        lbl_80570BEC=(void *)base;
+        lbl_80570C18=base+0x120F00; lbl_80570C1C=remaining-0x120F00;
+    } else {
+        base=lbl_80570C18;
+        remaining=lbl_80570C1C;
+        lbl_80570BEC=(void *)base;
+        lbl_80570C18=base+0x20120; lbl_80570C1C=remaining-0x20120;
+    }
     fn_803503F0(); fn_8039C770();
 }
-#pragma inline reset
-#pragma dont_inline reset
 #pragma global_optimizer reset
-void fn_803A0234(s32 *arg0, s32 arg1, s32 arg2) {
+void fn_803A0234(const s32 *arg0, s32 arg1, s32 arg2) {
     struct Q16 { s32 v[4]; };
     struct Sizes { s32 ptr[3]; s32 size[3]; };
     void *fn_8039C840(void);
@@ -19554,7 +19551,7 @@ s32 fn_803AE4B4(void *arg0, void *arg1) {
     }
     {
         u8 *empty = lbl_8056FC10;
-        while (p = (s32 *)node[0], fn_8021C530(p ? (u8 *)p + 0xC : empty, (s32)str) != 0) {
+        while (p = (s32 *)node[0], (u32)(fn_8021C530(p ? (u8 *)p + 0xC : empty, (s32)str) != 0) == 1) {
             if (node[1] == 0) {
                 s32 *nn = fn_8000D760(0xC);
                 if (nn != NULL) {
