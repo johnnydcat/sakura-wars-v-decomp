@@ -2759,8 +2759,8 @@ static inline void SendGammaTable(const void *table) {
     s32 i;
 
     buf[0] = 0x40;
-    for (i = 0; i < 0x1A; i++) {
-        buf[i + 1] = ((const u8 *) table)[i];
+    for (i = 1; i < 0x1B; i++) {
+        buf[i] = ((const u8 *) table)[i - 1];
     }
     fn_802BCF60(0xE0, buf, 0x1B);
     fn_802BCB80(2);
