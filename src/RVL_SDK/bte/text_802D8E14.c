@@ -598,6 +598,23 @@ s32 fn_802DAD64(void) {
     return 0xB;
 }
 
+s32 fn_802DAE08(void *arg0,s32 arg1,void *arg2,s32 arg3) {
+ void fn_802D8E14(void*,void*);
+ void *memcpy(void*,const void*,u32);
+ u8 event[0x110];
+ void (*callback)(s32,void*);
+ if(arg3) {
+ fn_802D8E14(event,arg0);
+ memcpy(event+6,arg2,31);
+ event[0x25]=0;
+ event[0x10F]=0;
+ event[0xFE]=0;
+ callback=M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50);
+ if(callback)callback(3,event);
+ }
+ return 0;
+}
+
 void fn_802DAE8C(s32 arg0) {
  void (*callback)(s32,s32)=M2C_FIELD(lbl_804D8B74,void(**)(s32,s32),0x50);
  if(callback)callback(0,arg0);
