@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+#include "ActorSpawnVt.h"
 s32 fn_801CD344(s32, s32);
 void *fn_801CC8E8(void *, void *, const char *, s32);
 s32 fn_800116AC(void);
@@ -8687,14 +8688,13 @@ Vec4Copy vec; f32 matrix[12];
 void **target=(void**)arg1;
 void *p,*resource,*entry,*table;
 u32 index,choice; s32 mode; BOOL test;
-void *candidate; u32 i; s32 old1,old0,special; void **list;u32 *count;void **walk;u32 n,limit;
+u32 limit,n;void **walk;u32 *count;void **list;s32 special,old0,old1;u32 i;void *candidate;
 s16 sound;
 fn_801977C8();
 p=M2C_FIELD(arg0,void**,0x4C);
 switch(M2C_FIELD(p,s32*,0x3B4)){case 0:fn_801B1148((s32)p,16,0,-1);break;case 3:fn_801B1148((s32)p,17,0,-1);break;case 2:fn_801B1148((s32)p,18,0,-1);break;}
 if(Actor_IsOne(M2C_FIELD(arg0,void**,0x4C)))M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=0x08000000;
-p=lbl_8056FFBC; M2C_FIELD(p,s32*,0xBB0)=0;
-count=(u32*)((u8*)p+0xBB0);list=(void**)((u8*)p+0xBB4);
+count=(u32*)((u8*)lbl_8056FFBC+0xBB0);*count=0;list=(void**)(count+1);
 M2C_FIELD(lbl_8056FFBC,s32*,0xD40)=arg1;
 if(!target)return;
 p=M2C_FIELD(arg0,void**,0x4C);
@@ -8705,6 +8705,8 @@ p=*target;special=-1;M2C_FIELD(p,u32*,0xA4)|=0x01000000;
 *list=*target;(*count)++;
 test=fn_801CC084(M2C_FIELD(*target,s32*,0x94))==3;if(test)special=0;
 p=M2C_FIELD(arg0,void**,0x4C);if(!M2C_FIELD(p,void**,0x398) && M2C_FIELD(p,s32*,0x3B8)!=3)return;
+{
+void *candidate; u32 i; s32 old1,old0; void **walk; u32 n,limit;
 old0=fn_8035F198();old1=fn_8035F190();limit=99;
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xA4)&0x40000000)limit=1;
 i=0;n=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);walk=(void**)((u8*)lbl_8056FFBC+0x228);
@@ -8724,6 +8726,7 @@ if(special<0){test=fn_801CC084(M2C_FIELD(candidate,s32*,0x94))==3;if(test)specia
 list[*count]=candidate;(*count)++;
 }
 fn_8035F194(old0);fn_8035F18C(old1);
+}
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x94)==6 && Actor_IsOne(M2C_FIELD(arg0,void**,0x4C)) && M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x3B8)==1 && *count>3){
 for(walk=list+1,i=1;i<*count-1;i++,walk++){index=i+fn_8039E1C8(*count-i-1)+1;p=*walk;*walk=list[index];list[index]=p;}
 for(walk=list+3,i=3;i<*count;i++,walk++)M2C_FIELD(*walk,u32*,0xA4)&=~0x01000000;
