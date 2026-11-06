@@ -4938,7 +4938,7 @@ s32 fn_80012054(s32 arg0) {
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
-    p = sp8 + len;
+    p = &sp8[len];
     p[-4] = '\0';
     temp_r3 = fn_800145BC(sp8);
     for (i = 0; i < 0x180; i++) {
@@ -12439,9 +12439,11 @@ s32 fn_80021FC4(UnkStack80021FC4 *arg0) {
 
 s32 fn_80022054(UnkStack80021FC4 *arg0) {
     void fn_80022728(void *, u8 *, s32);
+    void fn_80379EB8(u8 *, ...);
+    extern u8 lbl_803B78F8[];
     s32 n;
 
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
+    if (arg0->flags & 0x40000000) {
         return 0;
     }
     if (arg0->count == 0) {
@@ -12449,7 +12451,8 @@ s32 fn_80022054(UnkStack80021FC4 *arg0) {
     }
     n = ++arg0->count;
     if (n >= arg0->max) {
-        UnkStack_Overflow(arg0);
+        *(volatile u32 *)&arg0->flags |= 0x40000000;
+        fn_80379EB8(lbl_803B78F8);
         return 0;
     }
     arg0->cur = arg0->base + n * 0x6C;
