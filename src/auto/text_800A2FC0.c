@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct UnkEE7F8Obj { u8 pad[0x5A8]; u8 mgr[0x80]; } UnkEE7F8Obj;
 extern const char lbl_803BBC90[];
 M2C_UNK fn_8000FC28();
 M2C_UNK fn_8000FCF8();
