@@ -35502,6 +35502,8 @@ M2C_UNK fn_8027EDBC(void) {
 }
 #pragma use_lmw_stmw reset
 
+#pragma push
+#pragma opt_propagation off
 s32 fn_8027EFFC(void *arg0) {
 M2C_UNK fn_80272BE8();
 extern u8 lbl_80477270[804];
@@ -35525,6 +35527,7 @@ result=limit < delta/divisor;
 if(result) { fn_80272BE8(arg0,0xFF000222); return 1; }
 return 0;
 }
+#pragma pop
 
 s32 fn_8027F0E0(void *arg0, s32 arg1) {
     extern s64 lbl_80489FE8[];
