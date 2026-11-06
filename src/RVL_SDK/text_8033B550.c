@@ -3339,7 +3339,7 @@ void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
 }
 
 #pragma fp_contract off
-extern f32 lbl_80575538, lbl_80575540;
+extern const f32 lbl_80575538, lbl_80575540;
 void fn_80346700(const f32 (*)[4], f32 (*)[4]);
 s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
 f32 a[4][4];
@@ -4240,6 +4240,31 @@ M2C_UNK fn_80348A00(s32 arg0, void *arg1) {
     s32 nandConvertErrorCode();
 
     M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0), arg1);
+}
+
+#pragma dont_inline off
+s32 fn_80348A40(const char *arg0,s8 *arg1,void *arg2,s32 arg3,s32 arg4) {
+u32 strlen(const char*);
+s32 fn_8030F520(const char*,s32,u32*);
+s32 fn_8030F680(const char*,s32,void*,void (*)(s32,void*),void*);
+void fn_80348D70(s32,void*);
+s32 result;
+if(strlen(arg0)==0) return -101;
+if(arg3) {
+nandGenerateAbsPath((char*)arg2+0x34,arg0);
+if(!arg4 && fn_803484D0((char*)arg2+0x34)) return -102;
+M2C_FIELD(arg2,s8**,0x88)=arg1;
+return fn_8030F680((char*)arg2+0x34,0,(u8*)arg2+0x30,fn_80348D70,arg2);
+} else {
+char path[64]={0};
+u32 count=0;
+nandGenerateAbsPath(path,arg0);
+if(!arg4 && fn_803484D0(path)) return -102;
+result=fn_8030F520(path,0,&count);
+if(result==0 || result==-102) {*arg1=2;return 0;}
+if(result==-101) {*arg1=1;return 0;}
+return result;
+}
 }
 
 s32 fn_80348D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
@@ -10211,6 +10236,8 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     return 1;
 }
 
+#pragma push
+#pragma global_optimizer off
 void GetTypeCallback(s32 chan,s32 error){
 extern u32 Type_80435838[4],lbl_8057082C;
 u64 __OSGetSystemTime(void);
@@ -10240,8 +10267,9 @@ SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeC
 }else fn_80352E50(chan,0);
 type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0+chan*16);
 for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}
-}
 
+#pragma pop
+}
 M2C_UNK SIGetType(s32 chan) {
     extern u32 Type_80435838[4];
     extern s64 TypeTime_804F7380[4];
