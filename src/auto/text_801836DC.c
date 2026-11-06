@@ -843,6 +843,7 @@ fail:
     M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
     return arg0;
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" void fn_800A40AC(void *, s32);
@@ -19322,6 +19323,7 @@ void fn_801BD3B4(void *arg0, s32 arg1) {
  s32 otherValid,firstValid,range,value,id;
  u32 i;
  f32 total;
+ void *state;
  if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,0x284)=0;
  if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,0x288)=0;
  if(!(M2C_FIELD(arg0,u32*,0xA4)&0x08000000)) return;
@@ -19332,27 +19334,30 @@ void fn_801BD3B4(void *arg0, s32 arg1) {
  otherValid=0;firstValid=0;
  if(other && fn_8019F648((u8*)lbl_8056FFBC+0x64,M2C_FIELD(other,u32*,0x90))>=0) otherValid=1;
  if(first && fn_8019F648((u8*)lbl_8056FFBC+0x64,M2C_FIELD(first,u32*,0x90))>=0) firstValid=1;
- if(M2C_FIELD(lbl_8056FF68,s32*,0x28)>0 && first && !(M2C_FIELD(first,u32*,0xAC)&0x190D) && other){
- range=0;if(M2C_FIELD(other,s32*,0x94)>=2 && M2C_FIELD(other,s32*,0x94)<8)range=1;
+ state=(void*)lbl_8056FF68;
+ if(M2C_FIELD(state,s32*,0x28)>0 && first && !(M2C_FIELD(first,u32*,0xAC)&0x190D) && other){
+ id=M2C_FIELD(other,s32*,0x94);
+ range=0;if(id>=2){if(id<8)range=1;}
  if(range && otherValid){
  value=M2C_FIELD(first,s32*,0x94);
- if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x284)=value;
+ if(!lbl_8056FF6C)M2C_FIELD(state,s32*,0x284)=value;
  value=M2C_FIELD(other,s32*,0x94);
  if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x288)=value;
  goto finish;
  }
  }
  if(first && firstValid){
- if(M2C_FIELD(lbl_8056FF68,s32*,0x298))return;
+ if(M2C_FIELD(state,s32*,0x298))return;
  total=lbl_805737A0;
- switch(M2C_FIELD(arg0,s32*,0x3B8)){
- case 0:
+ if(M2C_FIELD(arg0,s32*,0x3B8)==0)goto mode0;
+ if(M2C_FIELD(arg0,s32*,0x3B8)==1)goto mode1;
+ goto modeDone;
+ mode0:
  for(i=0;i<(u32)arg1;i++)total+=fn_801AFD10(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,s32*,0x88):0,arg0,first,0,i,0);
- break;
- case 1:
+ goto modeDone;
+ mode1:
  total+=fn_801AFD10(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,s32*,0x88):0,arg0,first,1,0,0);
- break;
- }
+ modeDone:
  if(total+(f32)M2C_FIELD(first,s16*,0x6E)<=lbl_805737A0){
  selected=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,M2C_FIELD(lbl_8056FF68,s32*,0x30),0);
  if(selected && !(M2C_FIELD(selected,u32*,0xAC)&0x190D)){
