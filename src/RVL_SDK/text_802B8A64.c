@@ -2974,6 +2974,17 @@ void fn_802D8690(void) {
     fn_802EE83C();
 }
 
+void fn_802D86C0(void *arg0,const void *fmt,...) {
+ int fn_8021AC84(char *,const char *,va_list);
+ int sprintf(char *,const char *,...);
+ void OSReport(const char *,...);
+ va_list ap;
+ __builtin_va_info(&ap);
+ fn_8021AC84(lbl_804D71A0,fmt,ap);
+ sprintf(lbl_804D71A0,lbl_8056F6E0,lbl_804D71A0);
+ OSReport(lbl_804D71A0);
+}
+
 void fn_802D8780(void *arg0, const void *fmt) {
     void fn_802D86C0(void *, const void *, ...);
     extern u8 lbl_80570438;
