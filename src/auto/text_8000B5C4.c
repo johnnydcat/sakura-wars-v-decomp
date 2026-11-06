@@ -15507,6 +15507,7 @@ s32 fn_80032AB0(void) {
 void fn_80032AB8(void *arg0) {
  s32 fn_8037D2CC(s32,s32,s32);
  extern s32 lbl_8056FDA0;
+ struct Ent14 { u32 id; f32 a, b; s32 n; u8 *list; };
  void *node;
  void *sub;
  u8 *e;
@@ -15532,12 +15533,12 @@ void fn_80032AB8(void *arg0) {
   raw = *M2C_FIELD(M2C_FIELD(arg0,void**,0x30),u32**,0xC);
   M2C_FIELD(e,u32*,0xC) = ABDA_SWAP32(raw);
   M2C_FIELD(M2C_FIELD(arg0,u8**,0x48)+i*0x14,s32*,0x10) = fn_8037D2CC(lbl_8056FDA0,M2C_FIELD(M2C_FIELD(arg0,u8**,0x48)+i*0x14,s32*,0xC)*8,0);
-  for (j = 0; j < M2C_FIELD(i*0x14+M2C_FIELD(arg0,u8**,0x48),s32*,0xC); j++) {
+  for (j = 0; j < M2C_FIELD(arg0,struct Ent14 **,0x48)[i].n; j++) {
    sub = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void**,0xC),void***,4)[j],void**,4);
    M2C_FIELD(arg0,void**,0x34) = sub;
    raw = M2C_FIELD(sub,u32*,0);
-   M2C_FIELD(M2C_FIELD(i*0x14+M2C_FIELD(arg0,u8**,0x48),u8**,0x10)+j*8,u32*,0) = ABDA_SWAP32(raw);
-   M2C_FIELD(M2C_FIELD(i*0x14+M2C_FIELD(arg0,u8**,0x48),u8**,0x10)+j*8,f32*,4) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x34),f32*,4));
+   M2C_FIELD(M2C_FIELD(arg0,struct Ent14 **,0x48)[i].list+j*8,u32*,0) = ABDA_SWAP32(raw);
+   M2C_FIELD(M2C_FIELD(arg0,struct Ent14 **,0x48)[i].list+j*8,f32*,4) = SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void**,0x34),f32*,4));
   }
  }
 }
