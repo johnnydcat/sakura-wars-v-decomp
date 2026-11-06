@@ -909,6 +909,7 @@ void fn_8014CDCC(void *arg0) {
     void *p;
     void *q;
     void *r;
+    void *base;
     s32 valid;
     f32 step;
 
@@ -987,7 +988,7 @@ void fn_8014CDCC(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 4;
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F30;
             fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(arg0, s32 *, 0x50) * 2], 0xA, 0, lbl_80572F48, lbl_80572F30, lbl_80572F30);
-            fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(arg0, s32 *, 0x50) * 2 + 1], 5, 0, lbl_80572F48, lbl_80572F30, lbl_80572F30);
+            fn_801654C8(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, (M2C_FIELD(arg0, s32 *, 0x50) * 2 + 1) * 4), 5, 0, lbl_80572F48, lbl_80572F30, lbl_80572F30);
         }
         break;
     case 7:
@@ -995,7 +996,7 @@ void fn_8014CDCC(void *arg0) {
         if (M2C_FIELD(p, s32 *, 0x4C) == 3) {
             if (p != NULL) {
                 #pragma cplusplus on
-                ((ChildV34 *)p)->destroy();
+                ((ChildA *)p)->destroy();
                 #pragma cplusplus reset
                 M2C_FIELD(arg0, void **, 0x1D4) = NULL;
             }
@@ -1012,7 +1013,7 @@ void fn_8014CDCC(void *arg0) {
         if (valid) {
             if (p != NULL) {
                 #pragma cplusplus on
-                ((ChildV34 *)p)->destroy();
+                ((ChildA *)p)->destroy();
                 #pragma cplusplus reset
                 M2C_FIELD(arg0, void **, 0x1D8) = NULL;
             }
@@ -1029,7 +1030,7 @@ void fn_8014CDCC(void *arg0) {
         } else if (M2C_FIELD(p, s32 *, 0x4C) == 9) {
             if (p != NULL) {
                 #pragma cplusplus on
-                ((ChildV34 *)p)->destroy();
+                ((ChildA *)p)->destroy();
                 #pragma cplusplus reset
                 M2C_FIELD(arg0, void **, 0x1E0) = NULL;
             }
@@ -1042,7 +1043,7 @@ void fn_8014CDCC(void *arg0) {
         if (M2C_FIELD(p, s32 *, 0x4C) == 9) {
             if (p != NULL) {
                 #pragma cplusplus on
-                ((ChildV34 *)p)->destroy();
+                ((ChildA *)p)->destroy();
                 #pragma cplusplus reset
                 M2C_FIELD(arg0, void **, 0x1E0) = NULL;
             }
@@ -1060,7 +1061,7 @@ void fn_8014CDCC(void *arg0) {
         } else if (M2C_FIELD(p, s32 *, 0x4C) == 7) {
             if (p != NULL) {
                 #pragma cplusplus on
-                ((ChildV34 *)p)->destroy();
+                ((ChildA *)p)->destroy();
                 #pragma cplusplus reset
                 M2C_FIELD(arg0, void **, 0x1DC) = NULL;
             }
@@ -1073,7 +1074,7 @@ void fn_8014CDCC(void *arg0) {
         if (M2C_FIELD(p, s32 *, 0x4C) == 7) {
             if (p != NULL) {
                 #pragma cplusplus on
-                ((ChildV34 *)p)->destroy();
+                ((ChildA *)p)->destroy();
                 #pragma cplusplus reset
                 M2C_FIELD(arg0, void **, 0x1DC) = NULL;
             }
@@ -1082,11 +1083,13 @@ void fn_8014CDCC(void *arg0) {
                 M2C_FIELD(arg0, s32 *, 0x4C) = 2;
                 M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F30;
             } else {
-                if (M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x3B4) == 1) {
+                p = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+                base = (u8 *)lbl_8056FFBC + 0x64;
+                if (M2C_FIELD(p, s32 *, 0x3B4) == 1) {
                     q = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
                     r = M2C_FIELD(q, void **, 0x90);
                     if (r != NULL) {
-                        fn_801605A4(r, (s32)fn_8019F630((u8 *)lbl_8056FFBC + 0x64, 0), 1, 0, 1);
+                        fn_801605A4(r, (s32)fn_8019F630(base, 0), 1, 0, 1);
                     }
                 }
                 M2C_FIELD(arg0, s32 *, 0x4C) = 1;
@@ -1107,7 +1110,7 @@ void fn_8014CDCC(void *arg0) {
             if (M2C_FIELD(p, s32 *, 0x4C) == 7) {
                 if (p != NULL) {
                     #pragma cplusplus on
-                    ((ChildV34 *)p)->destroy();
+                    ((ChildA *)p)->destroy();
                     #pragma cplusplus reset
                     M2C_FIELD(arg0, void **, 0x1E4) = NULL;
                 }
@@ -1121,7 +1124,7 @@ void fn_8014CDCC(void *arg0) {
             p = M2C_FIELD(arg0, void **, 0x1E4);
             if (p != NULL) {
                 #pragma cplusplus on
-                ((ChildV34 *)p)->destroy();
+                ((ChildA *)p)->destroy();
                 #pragma cplusplus reset
                 M2C_FIELD(arg0, void **, 0x1E4) = NULL;
             }
@@ -2403,21 +2406,20 @@ extern "C" s32 fn_80150234(void *arg0) {
     extern void *lbl_8056FF40, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FFBC;
     extern s32 lbl_8056FFE8;
     extern const f32 lbl_80572F68, lbl_80572F6C, lbl_80572F78, lbl_80572F7C;
+    u32 cur;
+    s32 dir;
+    s32 locked;
+    s32 count;
     s32 var_r0;
     s32 mode;
     void *target;
     void *obj;
-    s32 dir;
-    s32 locked;
-    Rec8014 *rec;
     Rec8014 *r2;
-    u32 count;
     u32 n;
     u32 *list;
-    u32 cur;
     s32 idx;
-    s32 i;
     s32 next;
+    Rec8014 *rec;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
@@ -2442,8 +2444,9 @@ extern "C" s32 fn_80150234(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F6C;
             fn_8016FB80(1);
             fn_8015351C(arg0, M2C_FIELD(lbl_8056FFBC, void **, 0x68));
-            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454)) {
-                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454), 0);
+            obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(obj, u32 *, 0x454)) {
+                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
             }
             ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x78);
         }
@@ -2534,15 +2537,8 @@ extern "C" s32 fn_80150234(void *arg0) {
     n = r2 != NULL ? r2->count : 0;
     r2 = findRec8014((RecTable8014 *)M2C_FIELD(lbl_8056FFBC, void **, 0x50), M2C_FIELD(lbl_8056FF68, s32 *, 0xC));
     list = r2 != NULL ? (u32 *)r2->pad[0] : (u32 *)NULL;
-    for (i = 0; i < n; i++) {
-        if (cur == list[i]) {
-            goto found;
-        }
-    }
-    i = -1;
-found:
-    idx = i;
-    if (count <= 1 || idx < 0) {
+    idx = findIndexU32(list, n, cur);
+    if ((u32)count <= 1 || idx < 0) {
         fn_801A1818(4, 0, 1, -1, lbl_80572F68);
         return 1;
     }
@@ -2567,7 +2563,7 @@ found:
         fn_801A1818(4, 0, 1, -1, lbl_80572F68);
         return 1;
     }
-    if (next == cur) {
+    if (next == (s32)cur) {
         return 1;
     }
     fn_801A1818(5, 0, 1, -1, lbl_80572F68);
