@@ -1,5 +1,10 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#ifndef GXCOLOR_DEFINED
+#define GXCOLOR_DEFINED
+typedef struct GXColor { u8 r, g, b, a; } GXColor;
+#endif
+void OSFatal(GXColor, GXColor, const char *);
 extern s32 AreWeInitialized_805706C4, __DVDLongFileNameFlag, __PADSpec, __OSInIPL, __OSInNandBoot, __OSInReboot, __OSIsGcam;
 extern u32 BI2DebugFlagHolder_805706E8;
 extern u64 __OSStartTime;
