@@ -497,8 +497,8 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     s32 i1 = T[9];
     s32 i2 = T[8];
     u32 startX = T[a + i2], startY = T[a + i1];
-    f32 fx = size[0] / ((f32)(T[bx + i2] - startX) * s[i2]);
-    f32 fy = size[1] / ((f32)(T[by + i1] - startY) * s[i1]);
+    f32 fx = size[0] / ((f32)((s32)T[bx + i2] - (s32)startX) * s[i2]);
+    f32 fy = size[1] / ((f32)((s32)T[by + i1] - (s32)startY) * s[i1]);
     f32 x;
     qa[i2] = qc[i2] = startX;
     qa[i1] = qb[i1] = startY;
