@@ -440,6 +440,12 @@ void fn_802D9378(s8 arg0) {
     lbl_80570448 = arg0;
 }
 
+void fn_802D9380(void *arg0,s32 arg1,u8 arg2) {
+void fn_802D6C90(void *);
+fn_802D6C90(arg0);
+M2C_FIELD(arg0,s32 *,12)=arg1;M2C_FIELD(arg0,u8 *,16)=arg2;
+}
+
 void fn_802D9520(void *arg0) {
     M2C_UNK fn_802D6C00(u8);
     M2C_UNK fn_802D6E30();
@@ -603,7 +609,7 @@ void fn_802DBD14(void) {
 s32 fn_802DBD4C(u16 *arg0) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        u8 action = lbl_803D7D0C[(u8)*arg0 * 3 + i];
+        u8 action = (i + lbl_803D7D0C)[(u8)*arg0 * 3];
         if (action == 13) break;
         lbl_803D7CD8[action](arg0);
     }
