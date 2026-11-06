@@ -26066,7 +26066,7 @@ void fn_80125AD4(void) {
     fn_803ABC68();
 }
 
-s32 fn_80125AD8(void *arg0,s32 arg1) {
+s32 fn_80125AD8_old(void *arg0,s32 arg1) {
  M2C_UNK fn_801B3040(void*,s32,s32); M2C_UNK fn_801C8D28(void*);
  void *fn_801B3700(void*,s32,s32,s32);
  M2C_UNK fn_801B444C(void*,s32,f32);
