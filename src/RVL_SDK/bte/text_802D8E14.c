@@ -3638,7 +3638,7 @@ fn_802E96E8(0);
 }
 
 #pragma global_optimizer on
-void fn_802EA02C(void *arg0) {
+void fn_802EA02C(u8 *arg0) {
 void *fn_802D6360(void *);
 u8 fn_802D6500(void *);
 void fn_802D8D90(void *,s16,s32);
@@ -3652,11 +3652,11 @@ u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-status=M2C_FIELD(arg0,u8*,0);
+status=*arg0++;
 packet=0;
 data=0;
-M2C_FIELD(lbl_804D89B0,u16*,0x80)=M2C_FIELD(arg0,u8*,1);
-opcode=M2C_FIELD(arg0,u8*,2)+(M2C_FIELD(arg0,u8*,3)<<8);
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=*arg0++;
+opcode=arg0[0]+(arg0[1]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
@@ -5251,7 +5251,7 @@ event4:
 
 #pragma push
 #pragma dont_inline on
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_802F521C(s32 arg0) {
  extern char lbl_8041EAFC[],lbl_8041EB10[];
  void *fn_802D64E0(void*);
@@ -5262,14 +5262,14 @@ void fn_802F521C(s32 arg0) {
  u8 *p;
  u8 *next;
  u8 *queue=lbl_804DBFA0+0x7c0;
- u16 timeout;
+ u32 timeout;
  if(M2C_FIELD(queue,u16*,8)) {
  if(!arg0) {fn_802D8E00(lbl_804DBFA0+0x7cc);if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EAFC);}
  else if(lbl_804DBFA0[0]>=2U)fn_802D8780((void*)0x80001,lbl_8041EB10);
  p=(u8*)fn_802D64D0((s32*)queue);
  while(p) {
  next=fn_802D64E0(p);
- if(!arg0 || !M2C_FIELD(p,u16*,6) || (timeout=M2C_FIELD(p,u16*,6)-1,M2C_FIELD(p,u16*,6)=timeout,timeout==0)) {
+ if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,u16*,6)=timeout,(u16)timeout==0)) {
  fn_802D6400(queue,p);M2C_FIELD(p,u16*,6)=0xffff;fn_802F442C(p);
  }
  p=next;
@@ -5992,7 +5992,7 @@ void fn_802F8C30(void) {
     void fn_802F9050(u32,s32);
     void fn_802F904C(void);
     void fn_802F9174(void);
-    void fn_802F9414(void);
+    void fn_802F9414();
     extern u8 lbl_804DC788[];
     void **p;
     void *f = fn_802F8CAC;
