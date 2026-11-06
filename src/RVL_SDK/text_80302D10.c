@@ -6858,7 +6858,7 @@ done:
 s32 fn_8030FB50(const char *fname, s32 cb, s32 ctx) {
     extern s32 hId_805705BC;
     extern s32 __fsFd_8056F7A8;
-    extern M2C_UNK _isfsFuncCb[];
+    extern M2C_UNK _isfsFuncCb(s32, void *);
     u32 strnlen(const char *, u32);
     void *iosAllocAligned(s32, s32, s32);
     s32 IOS_IoctlAsync(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, void *);
