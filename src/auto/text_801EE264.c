@@ -1016,6 +1016,7 @@ void fn_801F03B8(void *arg0) {
     }
 }
 
+#pragma opt_propagation off
 void fn_801F0420(void *arg0,s32 arg1){
  s32 fn_8001787C(s32);
  s32 fn_800AEEC0(s32,void*,void*,s32,s32,s32,s32);
@@ -1025,27 +1026,29 @@ void fn_801F0420(void *arg0,s32 arg1){
  extern u8 lbl_803C6EC8[];
  u8 *tables=(u8*)lbl_80408A38;
  s32 kind;
+ u32 offset;
+ u32 slots;
  if(M2C_FIELD(arg0,s32*,0x3C)){fn_800179FC(arg0,lbl_803C6EC8+13);return;}
  kind=fn_801E7A80(M2C_FIELD(arg0,s32*,0x34));
  switch(kind){
  case 0:{
  s32 p=fn_8001787C(0x168);
- if(p)p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)(tables+(arg1*4)),0,0,0);
+ if(p) { offset=arg1<<2; slots=(u32)tables+0; p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)(slots+offset),0,0,0); }
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 1:{
  s32 p=fn_8001787C(0x168);
- if(p)p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)((tables+0x1C)+(arg1*4)),0,0,0);
+ if(p) { offset=arg1<<2; slots=(u32)tables+0x1C; p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)(slots+offset),0,0,0); }
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 2:{
  s32 p=fn_8001787C(0x168);
- if(p)p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)((tables+0x38)+(arg1*4)),0,0,0);
+ if(p) { offset=arg1<<2; slots=(u32)tables+0x38; p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)(slots+offset),0,0,0); }
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
  default:M2C_FIELD(arg0,s32*,0x3C)=0;fn_800179FC(arg0,lbl_803C6EC8+0x2E);break;
  }
  if(M2C_FIELD(arg0,s32*,0x3C))fn_8001788C(arg0,lbl_803C6EC8+0x41,arg1,kind);
  else fn_800179FC(arg0,lbl_803C6EC8+0x6F,arg1,kind);
 }
-
+#pragma opt_propagation reset
 void fn_801F05E8(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8001787C(s32);
     s32 fn_800AEEC0(s32, void *, void *, s32, s32, s32, s32);
@@ -1484,8 +1487,12 @@ void *fn_801F1338(void *arg0, s32 arg1) {
     void fn_801E417C(void *, s32);
     extern s32 lbl_804096C8[];
     void *p;
+    s32 off3;
+    s32 k;
+    s32 j;
+    s32 off;
     s32 i;
-    u32 offset;
+    s32 offset;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0x10) = lbl_804096C8;
@@ -1504,49 +1511,39 @@ void *fn_801F1338(void *arg0, s32 arg1) {
             CallVChildV3(p);
             M2C_FIELD(arg0, void **, 0x1D4) = NULL;
         }
-        offset = 0;
-        i = 0;
-        do {
+        for (i = 0, offset = 0; i < 2; i++, offset += 4) {
             p = M2C_FIELD((u8 *) arg0 + offset, void **, 0x1D8);
             if (p != NULL) {
                 CallVChildV3(p);
                 M2C_FIELD((u8 *) arg0 + offset, void **, 0x1D8) = NULL;
             }
-            i++;
-            offset += 4;
-        } while (i < 2);
+        }
         p = M2C_FIELD(arg0, void **, 0x6C);
         if (p != NULL) {
             fn_801E417C(p, 1);
             M2C_FIELD(arg0, void **, 0x6C) = NULL;
         }
-        offset = 0;
-        i = 0;
-        do {
-            p = M2C_FIELD((u8 *) arg0 + offset, void **, 0x5C);
+        for (j = 0, off = 0; j < 4; j++, off += 4) {
+            u8 *base = (u8 *) arg0 + off;
+            p = M2C_FIELD(base, void **, 0x5C);
             if (p != NULL) {
                 DeleteObj4(p);
-                M2C_FIELD((u8 *) arg0 + offset, void **, 0x5C) = NULL;
+                base = (u8 *) arg0 + off;
+                M2C_FIELD(base, void **, 0x5C) = NULL;
             }
-            p = M2C_FIELD((u8 *) arg0 + offset, void **, 0x3C);
+            p = M2C_FIELD(base, void **, 0x3C);
             if (p != NULL) {
                 DeleteObj4(p);
-                M2C_FIELD((u8 *) arg0 + offset, void **, 0x3C) = NULL;
+                M2C_FIELD((u8 *) arg0 + off, void **, 0x3C) = NULL;
             }
-            i++;
-            offset += 4;
-        } while (i < 4);
-        offset = 0;
-        i = 0;
-        do {
-            p = M2C_FIELD((u8 *) arg0 + offset, void **, 0x4C);
+        }
+        for (k = 0, off3 = 0; k < 4; k++, off3 += 4) {
+            p = M2C_FIELD((u8 *) arg0 + off3, void **, 0x4C);
             if (p != NULL) {
                 fn_80010E90((s32) p, 0);
-                M2C_FIELD((u8 *) arg0 + offset, void **, 0x4C) = NULL;
+                M2C_FIELD((u8 *) arg0 + off3, void **, 0x4C) = NULL;
             }
-            i++;
-            offset += 4;
-        } while (i < 4);
+        }
         fn_80017824(arg0, 0);
         if (arg1 > 0) {
             fn_80017884(arg0);
