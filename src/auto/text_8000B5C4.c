@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern const Vec4Init8000FD50_dummy_placeholder;
 typedef struct Names8006C694 { const char *names[6]; } Names8006C694;
 typedef struct Params8006C694 { u32 kind; f32 values[6]; u32 flags; } Params8006C694;
 typedef struct FloatValue8006C694 { f32 value; s32 type; } FloatValue8006C694;
@@ -33579,55 +33580,55 @@ extern "C" void fn_8006905C(void *arg0) {
 
     v0.value = M2C_FIELD(lbl_8043B210, u16 *, 0x4);
     v0.type = 1;
-    M2C_FIELD(arg0, VValue **, 0xFC)->v16(&v0);
+    M2C_FIELD(arg0, VValue **, 0xFC)->v14(&v0);
     v1.value = M2C_FIELD(lbl_8043B210, u16 *, 0x6);
     v1.type = 1;
-    M2C_FIELD(arg0, VValue **, 0x100)->v16(&v1);
+    M2C_FIELD(arg0, VValue **, 0x100)->v14(&v1);
     *(f32 *) &v2.value = lbl_805717B4;
     v2.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x104)->v16(&v2);
+    M2C_FIELD(arg0, VValue **, 0x104)->v14(&v2);
     *(f32 *) &v3.value = lbl_805717B8 * fn_80372FDC();
     v3.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x108)->v16(&v3);
+    M2C_FIELD(arg0, VValue **, 0x108)->v14(&v3);
     *(f32 *) &v4.value = lbl_805717B8 * fn_80372FEC();
     v4.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x10C)->v16(&v4);
+    M2C_FIELD(arg0, VValue **, 0x10C)->v14(&v4);
     *(f32 *) &v5.value = lbl_80571790;
     v5.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x110)->v16(&v5);
+    M2C_FIELD(arg0, VValue **, 0x110)->v14(&v5);
     *(f32 *) &v6.value = lbl_80571790;
     v6.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x114)->v16(&v6);
+    M2C_FIELD(arg0, VValue **, 0x114)->v14(&v6);
     *(f32 *) &v7.value = lbl_80571790;
     v7.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x118)->v16(&v7);
+    M2C_FIELD(arg0, VValue **, 0x118)->v14(&v7);
     *(f32 *) &v8.value = lbl_80571790;
     v8.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x11C)->v16(&v8);
+    M2C_FIELD(arg0, VValue **, 0x11C)->v14(&v8);
     *(f32 *) &v9.value = fn_80372FDC();
     v9.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x120)->v16(&v9);
+    M2C_FIELD(arg0, VValue **, 0x120)->v14(&v9);
     *(f32 *) &v10.value = fn_80372FEC();
     v10.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x124)->v16(&v10);
+    M2C_FIELD(arg0, VValue **, 0x124)->v14(&v10);
     *(f32 *) &v11.value = M2C_FIELD(lbl_8043B210, f32 *, 0x8);
     v11.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x128)->v16(&v11);
+    M2C_FIELD(arg0, VValue **, 0x128)->v14(&v11);
     *(f32 *) &v12.value = M2C_FIELD(lbl_8043B210, f32 *, 0xC);
     v12.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x12C)->v16(&v12);
+    M2C_FIELD(arg0, VValue **, 0x12C)->v14(&v12);
     *(f32 *) &v13.value = M2C_FIELD(lbl_8043B210, f32 *, 0x10);
     v13.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x130)->v16(&v13);
+    M2C_FIELD(arg0, VValue **, 0x130)->v14(&v13);
     *(f32 *) &v14.value = M2C_FIELD(lbl_8043B210, f32 *, 0x14);
     v14.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x134)->v16(&v14);
+    M2C_FIELD(arg0, VValue **, 0x134)->v14(&v14);
     *(f32 *) &v15.value = lbl_805717A4;
     v15.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x138)->v16(&v15);
+    M2C_FIELD(arg0, VValue **, 0x138)->v14(&v15);
     *(f32 *) &v16.value = lbl_805717BC;
     v16.type = 2;
-    M2C_FIELD(arg0, VValue **, 0x13C)->v16(&v16);
+    M2C_FIELD(arg0, VValue **, 0x13C)->v14(&v16);
 }
 #pragma cplusplus reset
 
