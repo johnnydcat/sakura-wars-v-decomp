@@ -34878,7 +34878,7 @@ void fn_8006C4A4(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void fn_8006C970(void *arg0, s32 arg1, M2C_UNK arg_sp0) {
-M2C_UNK fn_8006C694(void *, s32, f32 *);
+void fn_8006C694(void *, s32, f32 *);
 s32 fn_803AECAC();
 f32 fn_803AED40(s32);
 s32 fn_803AF2B4(s32, M2C_UNK);
