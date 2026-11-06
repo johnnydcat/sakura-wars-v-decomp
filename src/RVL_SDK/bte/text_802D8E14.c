@@ -7949,6 +7949,44 @@ s32 fn_802ED79C(u16 arg0) {
  p->opcodeLow=5;p->opcodeHigh=0x14;p->parameterLength=2;p->parameters[0]=arg0;p->parameters[1]=arg0>>8;
  fn_802E96E8(p);return 1;
 }
+
+u8 fn_802ED814(u8 lo, u8 hi) {
+    void *fn_802D5BC0(s32);
+    void fn_802E96E8(void *);
+    typedef struct { u8 b[10]; } Mask10;
+    extern const Mask10 lbl_803D7EA8;
+    Mask10 mask = lbl_803D7EA8;
+    u8 *p;
+    s32 i;
+
+    p = fn_802D5BC0(2);
+    if (p == NULL) {
+        return 0;
+    }
+    *(u16 *)(p + 2) = 13;
+    *(u16 *)(p + 4) = 0;
+    p[8] = 0x3F;
+    p[9] = 0x0C;
+    p[10] = 0x0A;
+    if (lo <= hi && hi <= 0x4E) {
+        for (i = lo; i <= hi; i++) {
+            mask.b[i / 8] &= ~(1 << (i % 8));
+        }
+    }
+    p[11] = mask.b[0];
+    p[12] = mask.b[1];
+    p[13] = mask.b[2];
+    p[14] = mask.b[3];
+    p[15] = mask.b[4];
+    p[16] = mask.b[5];
+    p[17] = mask.b[6];
+    p[18] = mask.b[7];
+    p[19] = mask.b[8];
+    p[20] = mask.b[9];
+    fn_802E96E8(p);
+    return 1;
+}
+
 #pragma pop
 
 #pragma pop
@@ -14670,6 +14708,7 @@ void fn_80300FB4(ConnEntry *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer on
+#pragma opt_strength_reduction on
 void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  u8 *fn_80302260(u8 *,u32,u16 *);
  void *fn_802FE504(s32,void *);
@@ -14727,6 +14766,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  M2C_FIELD(buffer,u16*,2)=out-start;
  fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
+#pragma opt_strength_reduction off
 #pragma global_optimizer off
 
 void fn_80301518(void *arg0, u16 arg1, u16 arg2, u8 *arg3, u8 *arg4) {
@@ -14842,13 +14882,13 @@ void *memcpy(void*,const void*,u32);
 extern u8 lbl_804DCBA0[],lbl_8041FEDC[];
 SdpUuidSequence uuids;
 SdpAttributeRanges ranges,saved;
-u8 *range;
+u8 *lengthField,*range;
 u16 maximum;
 u8 *out;
 u16 i;
 u8 *record,*attr;
 s32 full=0;
-u8 *start,*packet,*header,*lengthField,*p;
+u8 *start,*p;
 u16 size,remaining;
 s32 available,length;
 p=fn_80302260(input,limit,&uuids.count);
@@ -14888,26 +14928,26 @@ M2C_FIELD(arg0,u16*,0x24)=size;
 if(size>255){M2C_FIELD(arg0,u8*,0x26)=0x36;M2C_FIELD(arg0,u8*,0x27)=(size-3)>>8;M2C_FIELD(arg0,u8*,0x28)=size-3;}
 else {M2C_FIELD(arg0,u16*,0x476)=1;M2C_FIELD(arg0,u8*,0x27)=0x35;M2C_FIELD(arg0,u8*,0x28)=size-3;M2C_FIELD(arg0,u16*,0x24)=size-1;}
 }
-packet=fn_802D5BC0(2);
-if(!packet){if(lbl_804DCBA0[0x4630]>=1)fn_802D8780((void*)0xA0000,lbl_8041FEDC);return;}
-header=packet+0x11;
-M2C_FIELD(packet,u16*,4)=9;
-p=header+3;
-header[0]=7;header[1]=id>>8;header[2]=id;
-lengthField=p;
+attr=fn_802D5BC0(2);
+if(!attr){if(lbl_804DCBA0[0x4630]>=1)fn_802D8780((void*)0xA0000,lbl_8041FEDC);return;}
+out=attr+0x11;
+M2C_FIELD(attr,u16*,4)=9;
+range=out+3;
+out[0]=7;out[1]=id>>8;out[2]=id;
+lengthField=range;
 if(M2C_FIELD(arg0,u16*,0x24)<=maximum)maximum=M2C_FIELD(arg0,u16*,0x24);
-p[2]=maximum>>8;p[3]=maximum;p+=4;
-memcpy(p,(u8*)arg0+M2C_FIELD(arg0,u16*,0x476)+0x26,maximum);
-p+=maximum;
+range[2]=maximum>>8;range[3]=maximum;range+=4;
+memcpy(range,(u8*)arg0+M2C_FIELD(arg0,u16*,0x476)+0x26,maximum);
+range+=maximum;
 remaining=M2C_FIELD(arg0,u16*,0x24)-maximum;
 M2C_FIELD(arg0,u16*,0x24)=remaining;
 M2C_FIELD(arg0,u16*,0x476)+=maximum;
-if(remaining){p[0]=2;p[1]=M2C_FIELD(arg0,u16*,0x476)>>8;p[2]=M2C_FIELD(arg0,u16*,0x476);p+=3;}
-else {*p++=0;}
-length=p-lengthField-2;
+if(remaining){range[0]=2;range[1]=M2C_FIELD(arg0,u16*,0x476)>>8;range[2]=M2C_FIELD(arg0,u16*,0x476);range+=3;}
+else {*range++=0;}
+length=range-lengthField-2;
 lengthField[0]=(u16)length>>8;lengthField[1]=length;
-M2C_FIELD(packet,u16*,2)=p-header;
-fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),packet);
+M2C_FIELD(attr,u16*,2)=range-out;
+fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),attr);
 }
 
 #pragma global_optimizer reset
