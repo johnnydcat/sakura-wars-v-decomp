@@ -2291,6 +2291,18 @@ M2C_UNK fn_802D02D0(void) {
     return fn_802D0180(1, -1, 0, 1);
 }
 
+void fn_802D05C0(s32 arg0,s32 arg1) {
+s32 OSDisableInterrupts(void);
+s32 OSRestoreInterrupts(s32);
+M2C_UNK fn_802DBA3C(s32,s32);
+extern u8 lbl_804AA480[1872];
+s32 level=OSDisableInterrupts();
+lbl_804AA480[0x6eb]=arg0;
+lbl_804AA480[0x6ea]=arg1;
+OSRestoreInterrupts(level);
+fn_802DBA3C(arg0,arg1);
+}
+
 void fn_802D0620(void) {
 void fn_802D33E0(s32,...);
 M2C_UNK fn_802D0CC0(void);
