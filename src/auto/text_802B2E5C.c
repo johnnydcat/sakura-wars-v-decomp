@@ -222,21 +222,23 @@ void *fn_802B3750(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_802B37B0(void *arg0, f32 value) {
-    void *obj;
-    s32 (*fn)(void *);
+void fn_802B37B0(void *arg0, f32 farg0) {
     s32 var_r3;
-    f32 temp;
+    void *temp_r0;
+    f32 f;
+    f32 m;
 
-    if (M2C_FIELD(arg0, void **, 0x48) != NULL) {
-        obj = M2C_FIELD(arg0, void **, 0x48);
-        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0), s32 (**)(void *), 0x34);
-        var_r3 = fn(obj);
+    temp_r0 = M2C_FIELD(arg0, void **, 0x48);
+    if (temp_r0 != NULL) {
+#pragma cplusplus on
+        var_r3 = ((Font802B6110 *) temp_r0)->v11();
+#pragma cplusplus reset
     } else {
         var_r3 = 0;
     }
-    temp = (f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28);
-    M2C_FIELD(arg0, f32 *, 0x54) = value - temp;
+    f = (f32) var_r3;
+    m = M2C_FIELD(arg0, f32 *, 0x28);
+    M2C_FIELD(arg0, f32 *, 0x54) = farg0 - (f * m);
 }
 
 f32 fn_802B3840(void *arg0) {
