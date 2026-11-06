@@ -6693,8 +6693,8 @@ M2C_FIELD(arg0,f32*,0xfc)=lbl_80575344;
 M2C_FIELD(arg0,f32*,0x100)=lbl_80575344;
 M2C_FIELD(arg0,f32*,0x104)=lbl_80575344;
 return 1;
-#pragma pop
 }
+#pragma pop
 void fn_802D52C0(s32 arg0) {
     M2C_UNK fn_8034B680(s32, s32);
     extern s32 lbl_8056F918;
