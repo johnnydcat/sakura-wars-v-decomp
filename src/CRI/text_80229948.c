@@ -9138,6 +9138,8 @@ static inline s32 CriParseHex_80240CB8(u8 *arg0) {
     return result;
 }
 s32 fn_80241620(void *arg0, s32 arg1) {
+    extern s32 lbl_8045AB98[];
+    s32 *base = lbl_8045AB98;
     if (arg0 == NULL) {
         return 0;
     }
