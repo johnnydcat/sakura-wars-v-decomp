@@ -7158,7 +7158,7 @@ s32 fn_80235478(void *arg0, void *arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 fn_802350A0(void *, void *, s32);
     s32 fn_802464B0(void *);
-    s32 fn_802460A4(u8 *, s32, s32);
+    s32 fn_802460A4();
     s32 fn_80237044(s32);
     s32 fn_80236408(Unk80236408 *, s32, s32);
     s32 fn_80233D38(s32);
@@ -9864,8 +9864,7 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- status=1;
- self[0x349]=status;
+ M2C_FIELD(self,s8 *,0x349)=1;
  M2C_FIELD(self,s32 *,0x34C)=0;
  return 0;
 }
@@ -25011,9 +25010,8 @@ void fn_8025F704(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xCD8) = limit - arg1;
     M2C_FIELD(arg0, s32 *, 0xCE0) -= arg1;
     cb = M2C_FIELD(arg0, void (**)(void *), 0xC74);
-    while (M2C_FIELD(arg0, s32 *, 0xCE0) < 0) {
+    for (; M2C_FIELD(arg0, s32 *, 0xCE0) < 0; M2C_FIELD(arg0, s32 *, 0xCE0) += M2C_FIELD(arg0, s32 *, 0xB64)) {
         M2C_FIELD(arg0, s32 *, 0xCDC)--;
-        M2C_FIELD(arg0, s32 *, 0xCE0) += M2C_FIELD(arg0, s32 *, 0xB64);
     }
     while (M2C_FIELD(arg0, s32 *, 0xCD8) < limit) {
         cb(arg0);
