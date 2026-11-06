@@ -243,6 +243,29 @@ typedef struct FSTEntry {
     u32 position;
     u32 length;
 } FSTEntry;
+
+static inline BOOL isSame(s8 *path, s8 *string) {
+    extern u8 lbl_8040B970[72];
+    while (*string != '\0') {
+        s32 a, b;
+        BOOL big;
+        a = *string++;
+        big = TRUE;
+        if ((u32)a <= 0xFF) big = FALSE;
+        if (!big) a = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[a];
+        b = *path++;
+        big = TRUE;
+        if ((u32)b <= 0xFF) big = FALSE;
+        if (!big) b = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[b];
+        if (a != b) {
+            return FALSE;
+        }
+    }
+    if (*path == '/' || *path == '\0') {
+        return TRUE;
+    }
+    return FALSE;
+}
 typedef struct {
     u32 reserved : 28;
     u32 second : 2;
@@ -832,42 +855,47 @@ extern char lbl_80420290[];
 char current[128];
 s32 entry=fn_803039D0(path);
 u32 length;
+char *name1;
+char *name0;
 u32 directory;
+char *name2;
+FSTEntry *parents;
 extern char *FstStringStart_8057048C;
 if(entry<0){
 directory=lbl_80570478;
-{s32 parent0;char *name;u32 len0;s32 left,available;char *out;
+{u32 len0,prefix0;s32 left,available;char *out;s32 parent0;
 if(directory==0){length=0;}else {
-name=FstStringStart_8057048C+(FstStart_80570490[(s32)directory].flagsAndName&0xffffff);
-parent0=FstStart_80570490[(s32)directory].position;
-{s32 parent1;char *name;u32 len1;s32 left,available;char *out;
+parents=(FSTEntry*)((u8*)FstStart_80570490+4);
+name0=FstStringStart_8057048C+(FstStart_80570490[(s32)directory].flagsAndName&0xffffff);
+parent0=parents[(s32)directory].flagsAndName;
+{u32 len1,prefix1;s32 left,available;char *out;s32 parent1;
 if(parent0==0){len0=0;}else {
-name=FstStringStart_8057048C+(FstStart_80570490[(s32)parent0].flagsAndName&0xffffff);
-parent1=FstStart_80570490[(s32)parent0].position;
-{s32 parent2;char *name;u32 len2;s32 left,available;char *out;
+name1=FstStringStart_8057048C+(FstStart_80570490[(s32)parent0].flagsAndName&0xffffff);
+parent1=parents[parent0].flagsAndName;
+{u32 len2;s32 left,available;char *out;s32 parent2;
 if(parent1==0){len1=0;}else {
-name=FstStringStart_8057048C+(FstStart_80570490[(s32)parent1].flagsAndName&0xffffff);
-parent2=FstStart_80570490[(s32)parent1].position;
+name2=FstStringStart_8057048C+(FstStart_80570490[(s32)parent1].flagsAndName&0xffffff);
+parent2=parents[parent1].flagsAndName;
 len2=fn_80304040(parent2,current,128);
 if(len2==128){len1=len2;}else {
 current[len2++]='/';
 available=128-len2;out=current+len2;left=available;
-while(left && *name){*out++=*name++;left--;}
+while(left && *name2){*out++=*name2++;left--;}
 len1=len2+(available-left);
 }
 }}
 if(len1==128){len0=len1;}else {
-current[len1++]='/';
-available=128-len1;out=current+len1;left=available;
-while(left && *name){*out++=*name++;left--;}
-len0=len1+(available-left);
+prefix1=len1+1;current[len1]='/';
+available=128-prefix1;out=current+prefix1;left=available;
+while(left && *name1){*out++=*name1++;left--;}
+len0=prefix1+(available-left);
 }
 }}
 if(len0==128){length=len0;}else {
-current[len0++]='/';
-available=128-len0;out=current+len0;left=available;
-while(left && *name){*out++=*name++;left--;}
-length=len0+(available-left);
+prefix0=len0+1;current[len0]='/';
+available=128-prefix0;out=current+prefix0;left=available;
+while(left && *name0){*out++=*name0++;left--;}
+length=prefix0+(available-left);
 }
 }}
 if(length==128)current[127]=0;
