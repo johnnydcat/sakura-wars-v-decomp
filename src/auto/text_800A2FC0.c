@@ -81,10 +81,6 @@ static inline void *ScnElem1Cb(void *o, u32 i) {
     if (i >= M2C_FIELD(M2C_FIELD(o, void **, 0x14), u32 *, 0x1C)) return NULL;
     return M2C_FIELD(o, void ***, 0x1C)[i];
 }
-static inline bool ScnDepthCloser(void *root, s32 i, u32 d) {
-    u32 cur = M2C_FIELD(root, u32 **, 0x20)[i];
-    return cur == 0 || d < cur;
-}
 static inline bool TaskIsReady(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
 
 #pragma cplusplus reset
