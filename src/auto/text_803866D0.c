@@ -14,15 +14,15 @@ typedef struct Stream87C8 {
 static inline u32 SwapU32(u32);
 static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  u32 rawAddress,header,size,address,depth;
- u32 words[2];
+ u32 a,b;
  s32 kind;
  u8 **returns=s->returns;
  s->current=p;
- words[0]=*(u32*)p;
+ a=*(u32*)p;
  s->next=p;
- header=__lwbrx(words,0);
- words[1]=*(u32*)(p+4);
- rawAddress=__lwbrx(words+1,0);
+ header=__lwbrx(&a,0);
+ b=*(u32*)(p+4);
+ rawAddress=__lwbrx(&b,0);
  kind=header&0x70000000;
  size=(header&0xFFFF)<<4;
  s->kind=kind;
