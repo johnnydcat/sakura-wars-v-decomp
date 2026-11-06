@@ -3650,6 +3650,7 @@ void *fn_802E0ED0(void *arg0) {
  return 0;
 }
 
+#pragma pop
 #pragma function_align 4
 void *fn_802E0F58(void) {
 u32 oldest=0xFFFFFFFF;u8 *p=lbl_804D8ED8+0x1F30;u8 *best=p;s32 i;
