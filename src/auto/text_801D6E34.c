@@ -406,17 +406,17 @@ config->scale=scale;
 void fn_801D7708(void *arg0) {
     extern f32 lbl_80573BE0;
     f32 z;
-    f32 v;
+    f32 t;
 
-    v = M2C_FIELD(arg0, f32 *, 0x44) - FrameStep_801D7708();
+    t = FrameStep_801D7708();
     z = lbl_80573BE0;
-    M2C_FIELD(arg0, f32 *, 0x44) = v;
-    if (v < z) {
+    M2C_FIELD(arg0, f32 *, 0x44) = M2C_FIELD(arg0, f32 *, 0x44) - t;
+    if (z > M2C_FIELD(arg0, f32 *, 0x44)) {
         M2C_FIELD(arg0, f32 *, 0x44) = z;
     }
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x8000) {
-        v = FrameStep_801D7708();
-        M2C_FIELD(arg0, f32 *, 0x3C) += v;
+        t = FrameStep_801D7708();
+        M2C_FIELD(arg0, f32 *, 0x3C) += t;
         if (M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x38)) {
             M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x38);
         }
@@ -538,7 +538,7 @@ void fn_801D7AA0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80011F78(void *);
 extern "C" void fn_800121FC(void *);
-#pragma global_optimizer off
+#pragma opt_common_subs off
 extern "C" M2C_UNK fn_801D7ACC(void *arg0) {
     VObj *p;
 
@@ -570,7 +570,7 @@ extern "C" M2C_UNK fn_801D7ACC(void *arg0) {
     fn_800121FC((u8 *)arg0 + 0xF0);
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 void fn_801D7BC8(void *arg0, s32 *arr, s32 n) {
