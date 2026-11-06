@@ -17,8 +17,6 @@ static inline void NameEntry_init(NameEntry *e, char *name, s32 id, s32 flag) {
 }
 
 #pragma use_lmw_stmw on
-#pragma push
-#pragma scheduling 7400
 void fn_801FF168(void) {
     extern char lbl_803C8DD8[];
 
@@ -44,5 +42,4 @@ void fn_801FF168(void) {
     lbl_8044BB58[6].id = 7;
     lbl_8044BB58[6].flag = 1;
 }
-#pragma pop
 #pragma use_lmw_stmw reset
