@@ -5509,7 +5509,7 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
     extern const f32 lbl_80570E4C;
     extern const f32 lbl_80570E5C;
 
-    if (arg1 >= 0 && arg1 < 2) {
+    if (0 <= arg1 && arg1 < 2) {
         s32 t = fn_80231638(M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450));
         return lbl_80570E4C - fn_8039DF20((f32) (t - M2C_FIELD(arg0, s32 *, 0x79C)) / (f32) (M2C_FIELD(arg0, s32 *, 0x798) - M2C_FIELD(arg0, s32 *, 0x79C)));
     }
