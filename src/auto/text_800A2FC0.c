@@ -1,5 +1,14 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+void *fn_800CF168(void *, s32);
+void *fn_8000E708(void *, s8, s32, s32);
+void fn_8000BF74(s32, s32, s32 *, s32 *);
+s32 fn_8000CB44(void *);
+s32 fn_8000C10C(void);
+s32 fn_8000C150(void);
+void fn_800D6480(s32);
+s32 fn_800D8794(s32, s32);
+s32 fn_8039E1C8(s32);
 extern s32 lbl_8056FEE8;
 extern const char lbl_803BA640[];
 extern s32 lbl_803ECCD8[14];
@@ -24435,7 +24444,7 @@ s32 i;
 void *atlas;
 s32 col;
 s32 base;
-void *file,*p,*entry,*tex;
+void *file,*p,*entry;
 u32 flags,raw;
 s32 id,type,slot,size;
 if(M2C_FIELD(arg0,u32*,4)&0x8000) return;
@@ -24468,9 +24477,12 @@ case 1: base=M2C_FIELD(arg0,s32*,0x214);if(base>=0) id=base+M2C_FIELD(entry,s32*
 case 2: base=M2C_FIELD(arg0,s32*,0x218);if(base>=0) id=base;break;
 }
 if(id>=0) {
+{
+void *tex;
 tex=fn_800A8D38((u32*)chunks,0x48544558,id,0);
 p=fn_8000D760(0x48);
 if(p) p=fn_80370FFC(p,(s32)tex,0);
+}
 slot=row+col*4;
 M2C_FIELD(M2C_FIELD(arg0,void**,0xbc),void**,slot)=p;
 while(!fn_803718D8(*(void**)(slot+(u8*)M2C_FIELD(arg0,void**,0xbc)))) fn_80354900((u64)((*(u32*)0x800000f8/4)/1000000));
