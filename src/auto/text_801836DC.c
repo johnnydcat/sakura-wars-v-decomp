@@ -22329,12 +22329,26 @@ void fn_801B27DC(void *arg0, s32 arg1) {
 }
 
 void fn_801B28A4(void *arg0) {
+    M2C_UNK fn_8036AEF4(void *, s32);
+    M2C_UNK fn_8036AF3C(s32, f32);
+    extern const f32 lbl_80573674;
     s32 temp_r4;
+    void *temp_r5;
+    s32 flags;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x1E0);
-    if (temp_r4 != 0) {
-        stopMotion(arg0, temp_r4);
+    if (temp_r4 == 0 || (temp_r5 = M2C_FIELD(arg0, void **, 0x1A8)) == NULL) {
+        return;
     }
+    M2C_FIELD(arg0, s32 *, 0xB0) = M2C_FIELD(arg0, s32 *, 0x1E8) & 0x2C000000;
+    fn_8036AEF4(temp_r5, temp_r4);
+    M2C_FIELD(arg0, s32 *, 0x1E0) = 0;
+    fn_8036AF3C(M2C_FIELD(arg0, s32 *, 0x1A8), lbl_80573674);
+    flags = M2C_FIELD(arg0, s32 *, 0xB0);
+    M2C_FIELD(arg0, f32 *, 0x1C8) = lbl_80573674;
+    M2C_FIELD(arg0, f32 *, 0x1D0) = lbl_80573674;
+    M2C_FIELD(arg0, s32 *, 0xA4) |= 0x02000000;
+    M2C_FIELD(arg0, s32 *, 0xB0) = flags | 0xC0;
 }
 
 void fn_801B2934(void *arg0, void *arg1) {
