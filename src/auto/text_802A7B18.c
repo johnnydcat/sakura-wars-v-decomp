@@ -722,7 +722,7 @@ fn_802AFB70(*(u8*)data,M2C_FIELD(data,s32*,4),data);
 return 1;
 }
 #pragma cplusplus reset
-u8 fn_802A88C0(void *arg0) {
+s32 fn_802A88C0(void *arg0) {
     u8 *fn_802AFB70(u8, s32, void *);
     void *temp_r4;
 
