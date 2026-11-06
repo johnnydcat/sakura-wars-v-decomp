@@ -1495,13 +1495,11 @@ s32 fn_80226794(void *arg0) {
     extern u16 lbl_805700C8;
     extern u8 lbl_8040C318[40];
     s32 err;
-    s32 seq;
 
-    seq = lbl_805700C8;
-    if (seq == 0) {
-        seq = 1;
+    if (lbl_805700C8 == 0) {
+        lbl_805700C8 = 1;
     }
-    lbl_805700C8 = (M2C_FIELD(arg0, u16 *, 0x12) = seq) + 1;
+    M2C_FIELD(arg0, u16 *, 0x12) = lbl_805700C8++;
     err = ((s32 (*)(void *, s32)) fn_80225864)((u8 *) arg0 + 0xC, M2C_FIELD(arg0, s32 *, 4));
     if (err != 0) {
         ((s32 (*)(const char *, s32)) OSReport)((const char *) lbl_8040C318, err);
@@ -1743,18 +1741,8 @@ s32 fn_80226B5C(TRKBufferBody *buffer, u64 data) {
 }
 
 s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
-    u8 *p = (u8 *) arg1;
-    s32 i;
-    s32 err;
-
-    i = 0;
-    err = 0;
-    while (err == 0 && i < arg2) {
-        err = TRKAppendByte((TRKBufferBody *) arg0, *p);
-        i++;
-        p++;
-    }
-    return err;
+ u8 *p=(u8*)arg1; s32 i=0; s32 err=0;
+ while(err==0 && i<arg2) { u32 pos=M2C_FIELD(arg0,u32*,8); u8 value=*p; if(pos>=0x880) err=0x301; else { u32 length; M2C_FIELD(arg0,u8*,pos+12)=value; length=M2C_FIELD(arg0,u32*,4); M2C_FIELD(arg0,u32*,8)=pos+1; err=0; M2C_FIELD(arg0,u32*,4)=length+1; } ++i; ++p; } return err;
 }
 
 #pragma use_lmw_stmw on
@@ -2911,12 +2899,12 @@ void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
     fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) code);
 }
 
+#pragma push
+#pragma optimization_level 0
 void fn_80229618(f64 *arg0) {
-    register f64 f = __mffs();
-
-    *arg0 = f;
+    *arg0 = __mffs();
 }
-
+#pragma pop
 void fn_8022963C(f64 *arg0) {
     register f64 f = *arg0;
 
