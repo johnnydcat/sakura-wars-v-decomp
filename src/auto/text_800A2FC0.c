@@ -2998,14 +2998,13 @@ s32 fn_800A7DD4(void *arg0, u32 arg1, void *arg2, u32 arg3, void *arg4) {
 s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
     u32 dataEnd;
     u32 start;
-    u8 *hdr = arg3 + M2C_FIELD(arg3, s32 *, 4);
-    u8 *hdrEnd = hdr + 0x118;
     u32 end = arg1 + arg2;
+    u32 hdrEnd = (u32) (arg3 + M2C_FIELD(arg3, s32 *, 4) + 0x118);
 
     if ((u32) arg3 < arg1) {
         return 0;
     }
-    if (end < (u32) hdrEnd) {
+    if (end < hdrEnd) {
         return 0;
     }
     if (M2C_FIELD(arg3, s32 *, 0xC) == 0) {
@@ -3756,6 +3755,7 @@ s32 fn_800A9720(s32 arg0) {
     return arg0;
 }
 
+#pragma opt_propagation off
 M2C_UNK fn_800A9750(void *arg0) {
  M2C_UNK fn_8000D82C(s32);
  s32 temp;
@@ -3763,12 +3763,12 @@ M2C_UNK fn_800A9750(void *arg0) {
  if(temp != 0) {fn_8000D82C(temp);M2C_FIELD(arg0,s32*,0)=0;}
  temp=M2C_FIELD(arg0,s32*,8);
  if(temp != 0) {
- if((u32)temp != 0) {temp -= 16; fn_8000D82C(temp);}
+ if((u32)temp != 0) {fn_8000D82C(temp-16);}
  M2C_FIELD(arg0,s32*,8)=0;
  }
  M2C_FIELD(arg0,s32*,4)=0;
 }
-
+#pragma opt_propagation reset
 void *fn_800A97BC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ED4C(char *, ...);
     void *fn_800A99EC(void *, s32);
@@ -13391,12 +13391,11 @@ if(arg1>=(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000)))) return NULL;
 x=M2C_FIELD(arg0,u32*,0x14);
 p=(u32*)((u8*)arg0+(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000))));
 x=p[arg1];
-off=__rlwinm(x,24,0,7);
+off=x<<24;
 off=__rlwimi(off,x,8,8,15);
 off=__rlwimi(off,x,24,16,23);
 off=__rlwimi(off,x,8,24,31);
-if(off!=0) return (u8*)arg0+off;
-return NULL;
+return off ? (u8*)arg0+off : NULL;
 }
 
 u32 fn_800BE4E4(void *arg0, u32 arg1) {
@@ -15240,10 +15239,7 @@ extern "C" void fn_800C23C0(void *arg0, s32 arg1) {
     s32 temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x28);
-    if (temp_r0 == 0) {
-        return;
-    }
-    if (arg1 == 0) {
+    if (temp_r0 == 0 || arg1 == 0) {
         return;
     }
     fn_800C3308(arg1, temp_r0);
@@ -20949,23 +20945,23 @@ break;
 #pragma cplusplus reset
 
 void fn_800CF910(void *arg0) {
-    extern Triple lbl_803ECFB8;
-    s32 temp_r5;
-
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x4C);
-    switch (temp_r5) {
-    case 0:
-        M2C_FIELD(arg0, s32 *, 0x4C) = temp_r5 + 1;
-        M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF & 0xEFFFFFFF;
-        return;
-    case 1:
-        if (M2C_FIELD(arg0, u32 *, 4) & 0x10000000) {
-            M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
-            M2C_FIELD(arg0, Triple *, 0x34) = lbl_803ECFB8;
-            M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-        }
-        return;
-    }
+ extern Triple lbl_803ECFB8;
+ s32 state=M2C_FIELD(arg0,s32*,0x4C);
+ s32 flags;
+ switch(state) {
+ case 0:
+ flags=M2C_FIELD(arg0,s32*,4);
+ M2C_FIELD(arg0,s32*,0x4C)=state+1;
+ M2C_FIELD(arg0,s32*,4)=flags&0x7FFFFFFF&0xEFFFFFFF;
+ return;
+ case 1:
+ if(M2C_FIELD(arg0,u32*,4)&0x10000000) {
+ M2C_FIELD(arg0,u32*,4)|=0x80000000;
+ M2C_FIELD(arg0,Triple*,0x34)=lbl_803ECFB8;
+ M2C_FIELD(arg0,s32*,0x4C)=0;
+ }
+ return;
+ }
 }
 
 #pragma cplusplus on
@@ -24528,11 +24524,11 @@ M2C_UNK fn_800D8064(s32 arg0, void *arg1, s32 arg2) {
 }
 
 M2C_UNK fn_800D80E4(void *arg0, s32 arg1) {
-    s32 __ptmf_test(s32);
+    s32 fn_80215820(s32);
     extern const Triple lbl_803C9750;
 
-    if (__ptmf_test((s32) arg0 + 0x50) != 0) {
-        M2C_FIELD(arg0, Vec12 *, 0x50) = *(const Vec12 *) &lbl_803C9750;
+    if (fn_80215820((s32) arg0 + 0x50) != 0) {
+        M2C_FIELD(arg0, Id12 *, 0x50) = *(const Id12 *) &lbl_803C9750;
         M2C_FIELD(arg0, s32 *, 0x60) = arg1;
     }
 }
@@ -24809,20 +24805,17 @@ s32 fn_800D8640(void *arg0, s32 arg1) {
     return -1;
 }
 
+#pragma opt_propagation off
 void *fn_800D8670(void *arg0, void *arg1) {
-    void *fn_800D85C8(void *, s32);
-
-    if (M2C_FIELD(arg0, s32 *, 0x34) <= 0) {
-        M2C_FIELD(arg0, void **, 0x30) = arg1;
-    } else {
-        M2C_FIELD(fn_800D85C8(arg0, M2C_FIELD(arg0, s32 *, 0x34) - 1), void **, 0x3C) = arg1;
-    }
-    M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + 1;
-    M2C_FIELD(arg1, void **, 0x38) = arg0;
-    M2C_FIELD(arg1, s32 *, 0x3C) = 0;
-    return arg1;
+void *fn_800D85C8(void *,s32);
+if(M2C_FIELD(arg0,s32 *,0x34)<=0) M2C_FIELD(arg0,void **,0x30)=arg1;
+else M2C_FIELD(fn_800D85C8(arg0,M2C_FIELD(arg0,s32 *,0x34)-1),void **,0x3C)=arg1;
+M2C_FIELD(arg0,s32 *,0x34)++;
+M2C_FIELD(arg1,void **,0x38)=arg0;
+M2C_FIELD(arg1,s32 *,0x3C)=0;
+return arg1;
 }
-
+#pragma opt_propagation reset
 void fn_800D86E4(void *arg0, void *arg1) {
     void *next;
     void *node;
