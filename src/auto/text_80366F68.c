@@ -418,10 +418,6 @@ extern "C" void fn_80382704(void *arg0);
 #pragma cplusplus reset
 
 typedef struct { s32 a, b, c; } Cmd12;
-#pragma cplusplus on
-struct CommandReceiver {};
-typedef void (CommandReceiver::*CommandMethod)();
-#pragma cplusplus reset
 
 typedef struct {
     u8 pad[0x54];
@@ -3672,6 +3668,7 @@ s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma dont_inline off
+#pragma global_optimizer off
 s32 fn_8036D84C(void *arg0,s32 arg1) {
 s32 fn_80372F34(s32); M2C_UNK fn_8039EBFC(void *,s32,s32);
 s32 fn_80362440(void *,s32,s32); s32 fn_80362438(void *,s32,s32,s32); void fn_80362BB0(void *);
@@ -7235,6 +7232,7 @@ extern "C" s32 fn_803744FC(void *arg0, void *arg1) {
     return 1;
 }
 
+#pragma cplusplus off
 void *fn_803745D0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 M2C_UNK fn_8036A57C(s32,s32);
 void fn_803981D4(void*);void fn_80398268(void*);
@@ -7277,7 +7275,7 @@ fn_8036A57C(3,0x1D);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
 fn_8039B1D8((void*)arg2);
 if(fn_8039B1D0()==0x47424958) {
 b=M2C_FIELD(arg2,u32*,8);a=M2C_FIELD(arg2,u32*,4);
-size=((((a>>8)&0xFF00)|(a>>24))|(((a<<8)&0xFF0000)|(a<<24)))+((((b>>8)&0xFF00)|(b>>24))|(((b<<8)&0xFF0000)|(b<<24)))+32;
+size=((((a>>8)&0xFF00&~0xFF)|(a>>24))|(((a<<8)&0xFF0000&~0xFF000000)|(a<<24)))+((((b>>8)&0xFF00&~0xFF)|(b>>24))|(((b<<8)&0xFF0000&~0xFF000000)|(b<<24)))+32;
 p=((void*(*)(void*,s32))fn_80373AEC)(M2C_FIELD(arg0,void**,0x3C),size);
 M2C_FIELD(arg0,void**,0x48)=p;
 if(!p){fn_8036A57C(3,0x20);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
@@ -7285,7 +7283,7 @@ p=(u8*)p+16;M2C_FIELD(arg0,void**,0x48)=p;M2C_FIELD(arg0,s32*,0x58)=16;
 fn_803983C8(p,(void*)arg2,size-16);
 } else {
 b=M2C_FIELD(arg2,u32*,8);a=M2C_FIELD(arg2,u32*,4);
-size=((((a>>8)&0xFF00)|(a>>24))|(((a<<8)&0xFF0000)|(a<<24)))+((((b>>8)&0xFF00)|(b>>24))|(((b<<8)&0xFF0000)|(b<<24)));
+size=((((a>>8)&0xFF00&~0xFF)|(a>>24))|(((a<<8)&0xFF0000&~0xFF000000)|(a<<24)))+((((b>>8)&0xFF00&~0xFF)|(b>>24))|(((b<<8)&0xFF0000&~0xFF000000)|(b<<24)));
 p=((void*(*)(void*,s32))fn_80373AEC)(M2C_FIELD(arg0,void**,0x3C),size);
 M2C_FIELD(arg0,void**,0x48)=p;
 if(!p){fn_8036A57C(3,0x20);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
@@ -7303,8 +7301,6 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x3C),s32*,0x38)++;
 M2C_FIELD(arg0,u32*,4)|=0x1000;
 return arg0;
 }
-
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void *fn_80374CF4(void *arg0, s32 arg1) {
@@ -8638,6 +8634,10 @@ s32 fn_80379434(s32 arg0, s32 arg1) {
     f32 rz, ry, rx, ax, ay, az, bx, by, bz;
     s8 count;
 
+    rz = lbl_805757B0;
+    ry = rz;
+    rx = rz;
+    count = 0;
     ax = fn_8039DF18(M2C_FIELD(arg0, f32 *, 0));
     ay = fn_8039DF18(M2C_FIELD(arg0, f32 *, 4));
     az = fn_8039DF18(M2C_FIELD(arg0, f32 *, 8));
@@ -8649,10 +8649,6 @@ s32 fn_80379434(s32 arg0, s32 arg1) {
         || (az < lbl_805757BC && (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 8) || (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 8) && bz < lbl_805757BC)))) {
         return 0;
     }
-    rx = lbl_805757B0;
-    ry = rx;
-    rz = rx;
-    count = 0;
     if (ax < lbl_805757BC && bx < lbl_805757BC) {
         count = 1;
     } else {
@@ -10166,21 +10162,17 @@ void fn_8037CAE8(char *dst, char *path, char *tail, s32 absolute) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8037CBC0(s32 context,s32 result,s32 path,s32 tail) {
-void *arg0=(void*)context;
-char **arg1=(char**)result;
-char *arg2=(char*)path;
-char *arg3=(char*)tail;
+s32 fn_8037CBC0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 strlen(s32);
 M2C_UNK strcpy(void *,s32);
 s32 fn_8021C530(s32,u8 *);
 void *fn_8037CF7C(s32,s32);
 M2C_UNK fn_80379EB8(void *,...);
 extern u8 lbl_803DA1F8[];
-char buf[17];
 u8 key[17];
+char buf[17];
 s32 n=0;
-char *src=arg2;
+char *src=(char*)arg2;
 char *dst=buf;
 void *node;
 s32 a,b,size,absolute;
@@ -10189,13 +10181,13 @@ while(n<=16 && *src && *src!='+'){
 *dst=*src;
 dst++;n++;src++;
 }
-if(n>16){*arg1=NULL;return -1;}
-if(arg2[n]==0){
+if(n>16){*(char**)arg1=NULL;return -1;}
+if(((char*)arg2)[n]==0){
 a=strlen((s32)arg3);
 out=fn_8037CF7C(strlen((s32)arg2)+a+3,0);
-*arg1=out;
+*(char**)arg1=out;
 if(!out){fn_80379EB8(lbl_803DA1F8+0x151);return -1;}
-fn_8037CAE8(out,arg2,arg3,1);
+fn_8037CAE8(out,(char*)arg2,(char*)arg3,1);
 return 0;
 }
 buf[n]=0;
@@ -10203,19 +10195,19 @@ arg2=arg2+n+1;
 fn_8037C4C8(key,buf);
 node=M2C_FIELD(arg0,void**,0x18);
 while(node){if(fn_8021C530(M2C_FIELD(node,s32*,0),key)==0)break;node=M2C_FIELD(node,void**,0x10);}
-if(!node){fn_80379EB8(lbl_803DA1F8+0x16B);*arg1=NULL;return -1;}
+if(!node){fn_80379EB8(lbl_803DA1F8+0x16B);*(char**)arg1=NULL;return -1;}
 if(M2C_FIELD(node,s32*,4)==5)size=32;
 else if(M2C_FIELD(node,s32*,8)==2){a=strlen((s32)arg3);size=strlen(M2C_FIELD(node,s32*,0xC))+a+3;}
 else {a=strlen((s32)arg2);b=strlen(M2C_FIELD(node,s32*,0xC));size=strlen((s32)arg3)+(b+a)+3;}
 out=fn_8037CF7C(size,0);
-*arg1=out;
+*(char**)arg1=out;
 if(!out){fn_80379EB8(lbl_803DA1F8+0x151);return -1;}
 dst=out;
 if(M2C_FIELD(node,s32*,8)==2){
 strcpy(out,M2C_FIELD(node,s32*,0));
 while(*dst)dst++;
 *dst=':';dst++;
-while(*arg3){*dst=*arg3;arg3++;dst++;}
+while(*(char*)arg3){*dst=*(char*)arg3;arg3++;dst++;}
 *dst=0;
 }else{
 strcpy(out,M2C_FIELD(node,s32*,0xC));
@@ -10223,7 +10215,7 @@ while(*dst)dst++;
 if((u32)(M2C_FIELD(node,s32*,8)-1)>1)absolute=1;
 else if(strlen(M2C_FIELD(node,s32*,0xC))==0 || M2C_FIELD(node,s32*,4)==5)absolute=0;
 else absolute=1;
-fn_8037CAE8(dst,arg2,arg3,absolute);
+fn_8037CAE8(dst,(char*)arg2,(char*)arg3,absolute);
 }
 return M2C_FIELD(node,s32*,4);
 }
@@ -11594,7 +11586,8 @@ extern const f32 lbl_805757FC,lbl_80575800;
 u8 *config,*base,*axis,*entry;
 s16 neutral;
 const u8 *table;
-s32 enabled,active,i;
+s32 active,i;
+u32 enabled;
 u64 mask,trigger;
 f32 oldRepeat;
 if(M2C_FIELD(arg0,u32*,4)&0x40000000) return 0;
@@ -11626,7 +11619,7 @@ base+=0x28;axis+=0x28;table+=12;
 }
 mask|=((u64(*)(void*,u64))fn_8037F52C)(arg0,M2C_FIELD(arg0,u64*,0x48)|mask);
 M2C_FIELD(arg0,u64*,0x48)|=mask;
-if(config[2]&0x20) {
+if(M2C_FIELD(config,s8*,2)&0x20) {
 config[2]&=0xDF;
 M2C_FIELD(arg0,u64*,0x58)=0;
 M2C_FIELD(arg0,u64*,0x50)=0;
