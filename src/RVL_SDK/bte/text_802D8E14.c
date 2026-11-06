@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteWordPair { u32 first, second; } BteWordPair;
 extern char lbl_8041BBB0[], lbl_8041BBF0[];
 extern u8 lbl_804D8ED8[];
 typedef struct BtmPairingEvent { u8 address[6]; u8 name[248]; u8 hasKey; u8 key[16]; u8 valid; } BtmPairingEvent;
@@ -503,6 +504,13 @@ void fn_802D9520(void *arg0) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0) == 0) {
         fn_802D6C00(M2C_FIELD(arg0, u8 *, 0x10));
     }
+}
+
+void fn_802D96B4(void) {
+extern const u8 lbl_805753D0[8]; void fn_802F1B90(const void*,s32); M2C_UNK fn_802E2BAC(u8,M2C_UNK,M2C_UNK); M2C_UNK fn_802E3028(u8,M2C_UNK,M2C_UNK); void fn_802DBF14(void);u16 fn_802DFBEC(void);void fn_802DB2D4(void);void fn_802D9764(void);
+fn_802F1B90(lbl_805753D0,0);fn_802D9310();fn_802E2BAC(0,0,0);fn_802E3028(0,0,0);fn_802DBF14();
+if(fn_802DFBEC()==0) { M2C_FIELD(lbl_804D8B74,void(**)(void),0x7C)=fn_802DB2D4;fn_802D92DC((s32)(lbl_804D8B74+0x74),0,1000); }
+else {lbl_804D8B74[0x72]=1;M2C_FIELD(lbl_804D8B74,void(**)(void),0x7C)=fn_802D9764;fn_802D92DC((s32)(lbl_804D8B74+0x74),0,5000);}
 }
 
 void fn_802D9820(s32 arg0) {
