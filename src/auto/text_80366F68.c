@@ -164,6 +164,7 @@ class HitTest { public: virtual s32 test(void *); };
 #pragma cplusplus on
 struct HashBucket { void *head, *used, *free; };
 class HashCache { public: u8 pad[16]; virtual void v0(); virtual s32 load(u32, u32, u32); };
+static inline s32 HashCacheLoad(void *cache, u32 id, u32 key, u32 value) { return ((HashCache*)cache)->load(id,key,value); }
 #pragma cplusplus reset
 #pragma cplusplus on
 class StreamTarget;
@@ -663,7 +664,7 @@ s32 fn_8036734C(u8 *arg0, u32 arg1, u32 arg2) {
     void *node;
     void *scan;
     s32 index = (s32)arg1 % 32;
-    bucket = (void **)(arg0 + index * 12 + 0xC14);
+    bucket = (void **)((u8*)((struct HashBucket*)(arg0+0xC14)+index));
     first = bucket;
     link = bucket;
     while ((scan = *link) != NULL) {
@@ -691,7 +692,7 @@ move:
             goto move;
         }
         index=(index+1)%32;
-        bucket=(void **)(arg0+index*12+0xC14);
+        bucket=(void **)((u8*)((struct HashBucket*)(arg0+0xC14)+index));
     } while(bucket!=first);
     return -1;
 }
@@ -4746,16 +4747,16 @@ s32 fn_8036ED9C(s32 arg0,s32 arg1,s32 arg2,f32 *outX,f32 *outY) {
  *outX=lbl_8057572C; *outY=lbl_8057572C; return 0;
  }
  if(lbl_8057572C!=p[2]) {
- x=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- y=p[1]*M2C_FIELD(arg0,f32*,0x5C);
- x/=p[2]; y/=p[2];
- x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*x);
- y=M2C_FIELD(arg0,f32*,0x58)*y+M2C_FIELD(arg0,f32*,0x50);
+ f32 sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
+ f32 sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
+ sx/=p[2]; sy/=p[2];
+ x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*sx);
+ y=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
  } else {
- x=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- y=p[1]*M2C_FIELD(arg0,f32*,0x5C);
- x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*x);
- y=M2C_FIELD(arg0,f32*,0x58)*y+M2C_FIELD(arg0,f32*,0x50);
+ f32 sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
+ f32 sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
+ x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*sx);
+ y=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
  }
  result=0;
  if(M2C_FIELD(arg0,f32*,0x3C)<=x && x<=M2C_FIELD(arg0,f32*,0x44) && M2C_FIELD(arg0,f32*,0x40)<=y && y<=M2C_FIELD(arg0,f32*,0x48)) result=1;
@@ -5391,7 +5392,7 @@ if(M2C_FIELD(arg0,s32*,0x78)&&M2C_FIELD(arg0,s32*,0x74)){
 M2C_FIELD(arg0,s32*,0x74)=0;fn_8036FDE4(arg0);}
 if(!(M2C_FIELD(arg0,u32*,4)&0x20000000))return 0;
 handle=fn_80372F34(0x58);if(!handle)return 0;
-Sound_start(handle,3,arg1);
+fn_8039289C(handle,3,SoundLoopMode(arg1));
 if(!M2C_FIELD(arg0,void**,0x78))
 fn_803967D4((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x70),(u8*)arg0+0x5C,M2C_FIELD(arg0,f32*,0x6C),lbl_80575768);
 else fn_80396A64((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x78),lbl_80575768);
@@ -12795,7 +12796,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    Key58 *src;
+    const Key58 *src;
     u32 i;
     s32 *d;
     s32 *s;
@@ -12808,7 +12809,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         return 0;
     }
-    src = (Key58 *)arg1;
+    src = (const Key58 *)arg1;
     for (i = 0; i != (u32)arg2; i++, src++) {
         Key58 *dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
