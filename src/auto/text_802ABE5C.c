@@ -694,15 +694,19 @@ void fn_802AE000(void *,s32,void *);
 void *fn_802AF000(void);
 M2C_UNK fn_80295380(s32,s32);
 s32 entries[8];
-s32 rows,cols,total,i,remaining,entry;
-s32 j,k,j1,j2;
-s32 level;
-u32 priority,steal;
-s32 *dst,*src;
-void *list,*link,*row,*slot;
+s32 rows,cols;
+s32 *dst;
+u32 priority;
+s32 total,i,remaining,entry;
+s32 k,j,j1,j2;
+u32 steal;
+s32 *src1,*src2,*src;
+InterruptState802ACF70 irq;
+void *link,*slot,*row;
+u32 end;
 if(arg1>2) rows=2;else {rows=1;if(arg1>=1) rows=arg1;}
 if(arg2>4) cols=4;else {cols=1;if(arg2>=1) cols=arg2;}
-level=OSDisableInterrupts();
+irq.level=OSDisableInterrupts();
 priority=16;if(arg3==255) priority=31;
 total=rows*cols;
 dst=entries;
@@ -711,26 +715,26 @@ entry=fn_80297890(fn_802976A0(),priority,fn_802AE000,arg0);
 if(!entry) {
 remaining=total-i;
 link=fn_802AF000();
-list=(u8 *)link+8;
+end=(u32)link+8;
 link=M2C_FIELD(link,void **,8);
-while(link!=list) {
+while((u32)link!=end) {
 if(arg3<M2C_FIELD(link,s32 *,-0x54)) break;
 remaining-=M2C_FIELD(link,s32 *,-0x70)*M2C_FIELD(link,s32 *,-0x6C);
 if(remaining<=0) break;
 link=M2C_FIELD(link,void **,0);
 }
 if(remaining>0) {
-src=entries;
-for(j1=0;j1<i;j1++) { fn_80297B50(fn_802976A0(),*src); src++; }
-OSRestoreInterrupts(level);return 0;
+src1=entries;
+for(j1=0;j1<i;j1++) { fn_80297B50(fn_802976A0(),*src1); src1++; }
+OSRestoreInterrupts(irq.level);return 0;
 }
 steal=17;if(priority==31) steal=31;
 entry=fn_80297890(fn_802976A0(),steal,fn_802AE000,arg0);
 }
 if(!entry) {
-src=entries;
-for(j2=0;j2<i;j2++) { fn_80297B50(fn_802976A0(),*src); src++; }
-OSRestoreInterrupts(level);return 0;
+src2=entries;
+for(j2=0;j2<i;j2++) { fn_80297B50(fn_802976A0(),*src2); src2++; }
+OSRestoreInterrupts(irq.level);return 0;
 }
 *dst++=entry;
 }
@@ -747,7 +751,7 @@ row=(u8 *)row+16;
 }
 fn_802AC8F0(arg0,rows,cols,arg4,arg5);
 M2C_FIELD(arg0,u8 *,0x9C)=1;
-OSRestoreInterrupts(level);return 1;
+OSRestoreInterrupts(irq.level);return 1;
 }
 
 void fn_802AD1B0(void *arg0) {
@@ -1663,7 +1667,7 @@ void fn_802AF410(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void fn_802AC980(void *);
-    M2C_UNK fn_802ACA20(void *);
+    void fn_802ACA20(void *);
     M2C_UNK fn_802ACCB0(void *);
     void **head = (void **) ((char *) arg0 + 8);
     void **it;
