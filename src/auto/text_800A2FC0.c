@@ -1,6 +1,12 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 typedef struct UnkEE7F8Obj { u8 pad[0xA8]; u8 items[8][0xA0]; u8 mgr[0x80]; } UnkEE7F8Obj;
+static inline void UnkEE7F8_Destroy(UnkEE7F8Obj *obj, u8 *p) {
+    void fn_800BC1CC(void *, void *);
+    void fn_800B9C4C();
+    fn_800BC1CC(obj->mgr, p);
+    fn_800B9C4C(p);
+}
 extern const char lbl_803BBC90[];
 M2C_UNK fn_8000FC28();
 M2C_UNK fn_8000FCF8();
@@ -25833,8 +25839,8 @@ void fn_800EE7F8(void *arg0) {
     void *fn_800ABAC8();
     UnkEE7F8Obj *obj;
     u32 f;
-    void *a;
     void *b;
+    void *a;
     void *c;
     s32 i;
     s32 err;
