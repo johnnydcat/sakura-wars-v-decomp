@@ -6113,6 +6113,7 @@ M2C_UNK fn_80014458(s32 arg0) {
 #pragma scheduling reset
 #pragma opt_propagation reset
 #pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 u32 fn_800145BC(char *arg0) {
     u32 strlen(const char *);
