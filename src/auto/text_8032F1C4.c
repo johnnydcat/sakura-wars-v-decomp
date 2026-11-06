@@ -130,7 +130,7 @@ struct CharIter {
 };
 struct FontObj80336 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s4(); virtual s32 s5(); virtual void s6(); virtual void s7();
     virtual void s8(); virtual void s9(); virtual void s10(); virtual s32 lineHeight();
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual s32 charWidth(u16);
@@ -2977,6 +2977,62 @@ out[2]=out[2]<box[2]?box[2]:out[2];
 out[3]=out[3]<box[3]?box[3]:out[3];
 }while(count>0);
 }
+
+f32 fn_80334660(Obj80333770 *arg0, s32 arg1, s32 arg2) {
+#pragma cplusplus on
+extern const f32 lbl_803D8520[4];
+extern const f32 lbl_803D8530[];
+extern const f64 lbl_803D8528;
+Obj80333770 obj1,obj2;
+TagCtx80336 ctx;
+CharIter it;
+f32 x,y,f28,f29,f30,t;
+s32 flag,res;
+void *font;
+u16 c;
+x=fn_80330A70(arg0);
+y=fn_80330A80(arg0);
+flag=0;
+f29=fn_80334C10(arg0,&x,&y,arg1,arg2);
+fn_80330A70(arg0);
+fn_80330A80(arg0);
+ctx.printer=arg0; ctx.pos=arg1; ctx.a=0; ctx.b=0; ctx.c=0;
+M2C_FIELD(&ctx,f32*,8)=x; M2C_FIELD(&ctx,f32*,12)=y; M2C_FIELD(&ctx,s32*,16)=flag;
+it.pos=0;
+it.read=((FontObj80336*)fn_8032FA00(arg0))->read;
+c=(it.*it.read)();
+while((it.pos-arg1)<=arg2){
+if((s32)c<0x20){
+it.pos=ctx.pos;
+res=((s32(*)(void*,s32,void*))M2C_FIELD(M2C_FIELD(arg0,void**,0x5C),void**,0xC))(M2C_FIELD(arg0,void**,0x5C),(s32)c,&ctx);
+it.pos=ctx.pos;
+if(res==1){flag=0;}
+else if(res==2){flag=1;}
+else if(res==4){break;}
+}else{
+f30=fn_80330A80(arg0);
+if(flag!=0){fn_80330A50(arg0,M2C_FIELD(arg0,f32*,0x4C));}
+flag=1;
+font=(void*)fn_8032FA00(arg0);
+t=fn_80330690(arg0);
+res=((s32(*)(void*))M2C_FIELD(font,void**,0x1C))(font);
+fn_80330A60(arg0,-(f32)res*t);
+fn_803308E0(arg0,(s32)c);
+fn_80330A40(arg0,f30);
+}
+c=(it.*it.read)();
+}
+if((M2C_FIELD(arg0,s32*,0x58)&0x300)==0x100){
+fn_80330A40(arg0,f28);
+}else if((M2C_FIELD(arg0,s32*,0x58)&0x300)==0x200){
+fn_80330A40(arg0,f30);
+}else{
+fn_80330A60(arg0,f28-y);
+}
+return f29;
+#pragma cplusplus reset
+}
+
 #pragma dont_inline reset
 
 #pragma dont_inline on
