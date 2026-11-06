@@ -161,13 +161,14 @@ void *fn_80082F18(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80082FCC(void *arg0) {
+extern "C" void fn_80082FCC(TextureRectObject *arg0) {
+ s32 rowOffset;
+ u8 *dst;
+ s32 y,x;
+ u32 height;
  u32 width;
  u8 *pixels;
  u32 *palette;
- s32 rowOffset,y,x;
- u8 *dst;
- u32 height;
  u32 n;
  s32 bit,i;
  s32 color;
@@ -177,19 +178,23 @@ extern "C" void fn_80082FCC(void *arg0) {
  if(child) {child->destroy();M2C_FIELD(arg0,void**,0x38)=0;}
  child=M2C_FIELD(arg0,Obj**,0x3C);
  if(child) {child->destroy();M2C_FIELD(arg0,void**,0x3C)=0;}
- fn_800B3E2C((u8*)arg0+0x40,0);
- n=fn_802158B4(M2C_FIELD(arg0,f32*,0x48)-M2C_FIELD(arg0,f32*,0x40));
- width=RoundTextureSize(n);
- n=fn_802158B4(M2C_FIELD(arg0,f32*,0x4C)-M2C_FIELD(arg0,f32*,0x44));
- height=RoundTextureSize(n);
+ fn_800B3E2C(&arg0->left,0);
+ n=fn_802158B4(arg0->right-arg0->left);
+ for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {width=1<<(bit+1);goto widthDone;}}
+ width=n;
+widthDone:
+ n=fn_802158B4(arg0->bottom-arg0->top);
+ for(bit=30;bit>=0;bit--) {if(n>(u32)(1<<bit)) {height=1<<(bit+1);goto heightDone;}}
+ height=n;
+heightDone:
  pixels=(u8*)fn_8001167C(width*height,0);
  palette=(u32*)fn_8001167C(0x400,0);
  if(pixels && palette) {
  fn_80083878((s32)arg0);
- for(y=0,rowOffset=0;(f32)y<M2C_FIELD(arg0,f32*,0x4C)-M2C_FIELD(arg0,f32*,0x44);y++,rowOffset+=width) {
+ for(y=0,rowOffset=0;(f32)y<arg0->bottom-arg0->top;rowOffset+=width,y++) {
  dst=pixels+rowOffset;
- for(x=0;(f32)x<M2C_FIELD(arg0,f32*,0x48)-M2C_FIELD(arg0,f32*,0x40);x++,dst++) {
- color=fn_80083740(arg0,x+(s32)M2C_FIELD(arg0,f32*,0x40),y+(s32)M2C_FIELD(arg0,f32*,0x44));
+ for(x=0;(f32)x<arg0->right-arg0->left;dst++,x++) {
+ color=fn_80083740(arg0,x+(s32)arg0->left,y+(s32)arg0->top);
  *dst=color;fn_80083888((s32)arg0,color);
  }
  }
