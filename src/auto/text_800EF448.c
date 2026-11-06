@@ -2579,31 +2579,32 @@ s32 fn_800F2820(void *arg0) {
 }
 
 void *fn_800F283C(void *arg0, void *arg1) {
-M2C_UNK fn_80192BB8(void *);
-M2C_UNK fn_801C8D28(void *);
-M2C_UNK fn_801CBE8C(s32);
-extern u8 lbl_803F8498[];
-extern s32 lbl_8056FFBC;
-void *obj;
-fn_80192BB8(arg0);
-M2C_FIELD(arg0,void **,0x10)=lbl_803F8498;
-M2C_FIELD(arg0,void **,0x34)=lbl_803F8498+0x38;
-if(M2C_FIELD(arg1,s32 *,0x4CC)>=0){
-obj=(void *)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg1,s32 *,0x4CC));
-M2C_FIELD(arg1,s32 *,0x4CC)=-1;
-M2C_FIELD(obj,f32 *,0xBC)=M2C_FIELD(arg1,f32 *,0xBC);
-M2C_FIELD(obj,f32 *,0xC0)=M2C_FIELD(arg1,f32 *,0xC0);
-M2C_FIELD(obj,f32 *,0xC4)=M2C_FIELD(arg1,f32 *,0xC4);
-M2C_FIELD(obj,f32 *,0xC8)=M2C_FIELD(arg1,f32 *,0xC8);
-M2C_FIELD(obj,u32 *,0xA4)|=0x2000000;
-M2C_FIELD(obj,u32 *,0xB0)|=0x40;
-fn_801CBE8C((s32)obj);
-M2C_FIELD(obj,u32 *,0x54)|=0x10002;
-fn_801C8D28(obj);
-(*(void (**)(void *))((u8 *)M2C_FIELD(obj,void **,0x10)+0xC8))(obj);
-M2C_FIELD(obj,u32 *,0xB0)&=~4;
-}
-return arg0;
+    M2C_UNK fn_80192BB8(void *);
+    M2C_UNK fn_801C8D28(void *);
+    M2C_UNK fn_801CBE8C(s32);
+    extern u8 lbl_803F8498[];
+    extern s32 lbl_8056FFBC;
+    void *obj;
+
+    fn_80192BB8(arg0);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803F8498;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803F8498 + 0x38;
+    if (M2C_FIELD(arg1, s32 *, 0x4CC) >= 0) {
+        obj = (void *) fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg1, s32 *, 0x4CC));
+        M2C_FIELD(arg1, s32 *, 0x4CC) = -1;
+        M2C_FIELD(obj, f32 *, 0xBC) = M2C_FIELD(arg1, f32 *, 0xBC);
+        M2C_FIELD(obj, f32 *, 0xC0) = M2C_FIELD(arg1, f32 *, 0xC0);
+        M2C_FIELD(obj, f32 *, 0xC4) = M2C_FIELD(arg1, f32 *, 0xC4);
+        M2C_FIELD(obj, f32 *, 0xC8) = M2C_FIELD(arg1, f32 *, 0xC8);
+        M2C_FIELD(obj, u32 *, 0xA4) |= 0x2000000;
+        M2C_FIELD(obj, u32 *, 0xB0) |= 0x40;
+        fn_801CBE8C((s32) obj);
+        M2C_FIELD(obj, u32 *, 0x54) |= 0x10002;
+        fn_801C8D28(obj);
+        ActorVt_v48(obj);
+        M2C_FIELD(obj, u32 *, 0xB0) &= ~4;
+    }
+    return arg0;
 }
 
 void fn_800F292C(void) {
