@@ -1,5 +1,6 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+typedef struct BankReaderHeader { void *stream; u8 *data; } BankReaderHeader;
 typedef struct BankRegionInfo { u8 volume, pan; u8 pad[2]; s32 count; u8 entries[32]; } BankRegionInfo;
 #pragma cplusplus on
 struct VPlayback802AB660 {
