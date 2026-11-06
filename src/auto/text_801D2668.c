@@ -214,7 +214,6 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
 }
 
 void fn_801D2BC0(void *arg0, f32 *arg1, u32 arg2) {
-    typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
     void fn_80362428(Vert *, s32, s32);
     void fn_803629A8(s32, s32, s32);
     extern s32 lbl_805709A0;
