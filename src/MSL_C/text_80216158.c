@@ -1,6 +1,8 @@
 /* Functions from 0x80216158 to 0x80224880, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #include "stdarg.h"
+extern u8 *lbl_8040B7C0[];
+extern const f64 lbl_80574AB8;
 extern const char lbl_803C9778[];
 extern const f64 lbl_803CA3C8[2];
 s32 fn_80218968(f64);
@@ -778,7 +780,7 @@ s32 __flush_buffer(MslFile *file, u32 *bytes_flushed) {
 }
 
 #pragma dont_inline on
-u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *arg3) {
+u32 __fwrite(const u8 *arg0, u32 arg1, u32 arg2, MslFile *file) {
     s32 fwide(void *, s32);
     M2C_UNK memcpy();
     void *__memrchr(const void *, s32, u32);
@@ -789,25 +791,17 @@ u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *arg3) {
     s32 always_buffer;
     u32 total;
     u32 written;
-    u32 nmemb;
-    const u8 *ptr;
-    u32 size;
-    MslFile *file;
     u32 bytes;
     u32 n;
-    const void *line;
+    const u8 *line;
     u8 *saved_buffer;
     u32 saved_size;
     s32 ioresult;
 
-    nmemb = arg2;
-    ptr = arg0;
-    size = arg1;
-    file = arg3;
     if (fwide(file, 0) == 0) {
         fwide(file, -1);
     }
-    total = size * nmemb;
+    total = arg2 * arg1;
     if (total == 0 || file->error != 0 || file->file_kind == 0) {
         return 0;
     }
@@ -853,14 +847,14 @@ u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *arg3) {
                     bytes = total;
                 }
                 if (file->buffer_mode == 1 && n != 0) {
-                    line = __memrchr(ptr, '\n', n);
+                    line = __memrchr(arg0, '\n', n);
                     if (line != 0) {
-                        bytes = (const u8 *)line + 1 - ptr;
+                        bytes = line + 1 - arg0;
                     }
                 }
                 if (bytes != 0) {
-                    memcpy(file->buffer_ptr, ptr, bytes);
-                    ptr += bytes;
+                    memcpy(file->buffer_ptr, arg0, bytes);
+                    arg0 += bytes;
                     file->buffer_ptr += bytes;
                     total -= bytes;
                     file->buffer_len -= bytes;
@@ -880,9 +874,9 @@ u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *arg3) {
     if (total != 0 && !always_buffer) {
         saved_buffer = file->buffer;
         saved_size = file->buffer_size;
-        file->buffer = (u8 *)ptr;
+        file->buffer = (u8 *)arg0;
         file->buffer_size = total;
-        file->buffer_ptr = (u8 *)(ptr + total);
+        file->buffer_ptr = (u8 *)(arg0 + total);
         if (__flush_buffer(file, &bytes) != 0) {
             file->error = 1;
             file->buffer_len = 0;
@@ -898,7 +892,7 @@ u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *arg3) {
         file->buffer_len = 0;
     }
 #pragma dont_inline reset
-    return written / size;
+    return written / arg1;
 }
 
 s32 fn_80217ED0(MslFile *file) {
@@ -2710,6 +2704,52 @@ y=(s32)(k+i);
 z=lbl_80574C58*y+lbl_80574C60*fn_80221248(x);
 return z+lbl_80574C68*y;
 }
+
+#pragma fp_contract off
+s32 fn_80221E24(f64 x,f64 *y){
+extern const f64 lbl_80574D88,lbl_80574D90,lbl_80574D98,lbl_80574DA0,lbl_80574DA8,lbl_80574DB0,lbl_80574DB8,lbl_80574DC0,lbl_80574DC8,lbl_80574DD0;
+extern const s32 lbl_803CA510[],lbl_803CA408[];
+s32 fn_802222B8(f64*,f64*,s32,s32,s32,const s32*);
+f64 z,tx[3],t,r,w,fn;
+s32 hx,ix,n,j,i,e0,nx;
+hx=*(s32*)&x;ix=hx&0x7fffffff;
+if(ix<=0x3fe921fb){y[0]=x;y[1]=lbl_80574D88;return 0;}
+if(ix<0x4002d97c){
+if(hx>0){
+z=x-lbl_80574D90;
+if(ix!=0x3ff921fb){y[0]=z-lbl_80574D98;y[1]=(z-y[0])-lbl_80574D98;}
+else{z-=lbl_80574DA0;y[0]=z-lbl_80574DA8;y[1]=(z-y[0])-lbl_80574DA8;}
+return 1;
+}else{
+z=lbl_80574D90+x;
+if(ix!=0x3ff921fb){y[0]=lbl_80574D98+z;y[1]=lbl_80574D98+(z-y[0]);}
+else{z+=lbl_80574DA0;y[0]=lbl_80574DA8+z;y[1]=lbl_80574DA8+(z-y[0]);}
+return -1;
+}}
+if(ix<=0x413921fb){
+t=__fabs(x);n=(s32)(lbl_80574DB8*t+lbl_80574DB0);fn=(f64)n;
+r=t-lbl_80574D90*fn;w=lbl_80574D98*fn;
+if(n<32 && ix!=lbl_803CA510[n-1])y[0]=r-w;
+else{
+j=ix>>20;y[0]=r-w;i=j-((*(u32*)&y[0]>>20)&0x7ff);
+if(i>16){
+t=r;w=lbl_80574DA0*fn;r=t-w;w=lbl_80574DA8*fn-((t-r)-w);y[0]=r-w;
+i=j-((*(u32*)&y[0]>>20)&0x7ff);
+if(i>49){t=r;w=lbl_80574DC0*fn;r=t-w;w=lbl_80574DC8*fn-((t-r)-w);y[0]=r-w;}
+}}
+y[1]=(r-y[0])-w;
+if(hx<0){y[0]=-y[0];y[1]=-y[1];return -n;}return n;
+}
+if(ix>=0x7ff00000){y[0]=y[1]=x-x;return 0;}
+e0=(ix>>20)-1046;
+((s32*)&z)[1]=((s32*)&x)[1];((s32*)&z)[0]=ix-(e0<<20);
+for(i=0;i<2;i++){tx[i]=(f64)(s32)z;z=(z-tx[i])*lbl_80574DD0;}
+tx[2]=z;nx=3;while(tx[nx-1]==lbl_80574D88)nx--;
+n=fn_802222B8(tx,y,e0,nx,2,lbl_803CA408);
+if(hx<0){y[0]=-y[0];y[1]=-y[1];return -n;}return n;
+}
+#pragma fp_contract reset
+
 #pragma fp_contract reset
 
 #pragma fp_contract off
