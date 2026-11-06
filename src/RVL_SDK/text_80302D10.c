@@ -268,7 +268,7 @@ static inline BOOL isSame(s8 *path, s8 *string) {
         big = TRUE;
         if ((u32)b <= 0xFF) big = FALSE;
         b = big ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
-        if (a != b) {
+        if (b != a) {
             return FALSE;
         }
     }
@@ -2348,11 +2348,12 @@ goto done;
 case5:fn_80309DF0(lbl_8057051C,(void(*)(s32,s32))fn_80304B00);
 done:lbl_805704B4=0;return;
 }
-switch((u32)MotorState_80570510){
-case 2:if(lbl_805704D0){M2C_FIELD(block,s32*,12)=12;return;}M2C_FIELD(block,s32*,12)=3;fn_80306710();return;
-case 0:M2C_FIELD(block,s32*,12)=1;fn_80307570((void*)lbl_80570530);return;
-default:fn_80306710();return;
-}
+if((u32)MotorState_80570510==2)goto motor2;
+if(MotorState_80570510==0)goto motor0;
+goto motorOther;
+motor2:if(lbl_805704D0){M2C_FIELD(block,s32*,12)=12;return;}M2C_FIELD(block,s32*,12)=3;fn_80306710();return;
+motor0:M2C_FIELD(block,s32*,12)=1;fn_80307570((void*)lbl_80570530);return;
+motorOther:fn_80306710();return;
 }
 #pragma global_optimizer reset
 
