@@ -12125,7 +12125,7 @@ fn_802FB610(arg0,arg1,(s32)arg2,arg3);
 #pragma global_optimizer reset
 #pragma dont_inline reset
 
-void fn_802F7AE0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041EC10[];
     void *fn_802F88B0();
     void fn_802FB810(void *, s32);
@@ -12133,14 +12133,16 @@ void fn_802F7AE0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_802FB630();
     u8 *str = lbl_8041EC10;
     u8 *p = fn_802F88B0(arg0, arg1);
+    void *a;
     if (lbl_804DC788[0x414] >= 4U) fn_802D8780((void *)0x90003, str + 0x150);
     if (p == NULL) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x160);
         return;
     }
     if (arg3) {
+        a = arg0;
         p[0xE] = 0xE;
-        fn_802FB810(arg0, p[0xD]);
+        fn_802FB810(a, p[0xD]);
         fn_802F84C4(p, 0xE);
         return;
     }
@@ -12975,6 +12977,7 @@ void fn_802F9AA0(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 }
 #pragma push
 #pragma scheduling on
+#pragma global_optimizer off
 M2C_UNK fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], lbl_8041F364[], lbl_8041F238[];
     void fn_802FB9D4(void *, s32, s32);
@@ -14099,11 +14102,13 @@ s32 fn_802FC0A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
    addr=(u8*)arg3;
    *p++=0x11;
    *p++=((arg1<<2)&0x3FC)|3;
-   *p++=addr[0];
-   *p++=addr[1]|(addr[2]<<2)|(addr[3]<<3)|(addr[4]<<4);
-   *p++=addr[5];
-   *p++=addr[7];
-   *p++=addr[8];
+   *p++=*addr++;
+   *p++=addr[0]|(addr[1]<<2)|(addr[2]<<3)|(addr[3]<<4);
+   addr+=4;
+   *p++=*addr++;
+   addr++;
+   *p++=*addr++;
+   *p++=*addr++;
    *p++=arg4;
    *p++=(arg4>>8)&0xFF;
    M2C_FIELD(buffer,u16 *,2)=0xA;
