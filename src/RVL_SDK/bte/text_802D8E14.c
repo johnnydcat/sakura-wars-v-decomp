@@ -626,6 +626,13 @@ void fn_802DA830(s16 arg0){
  if(p){p[0]=0x206;p[4]=arg0;fn_802D92C0((s32)p);}
 }
 
+void fn_802DA908(u8 *arg0) {
+ s16 *fn_802D5A20(s32);
+ M2C_UNK fn_802D92C0(s32);
+ u8 *p=(u8*)fn_802D5A20(0x110);
+ if(p){*(u16*)p=0x203;p[8]=arg0[1];fn_802D92C0((s32)p);}
+}
+
 void fn_802DA954(s32 arg0, s32 arg1, s32 arg2) {
  M2C_UNK fn_8021C474(void*,s32,s32);
  M2C_UNK fn_802E6234(void (*)(s32,s32,s32));
