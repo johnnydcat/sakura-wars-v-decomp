@@ -9497,7 +9497,7 @@ one:
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" s32 fn_8037ABB4(void *arg0) {
 extern Cmd12 lbl_80439428;
@@ -10173,33 +10173,35 @@ M2C_UNK fn_80379EB8(void *,...);
 extern u8 lbl_803DA1F8[];
 u8 key[17];
 char buf[17];
-s32 n=0;
-char *src=(char*)arg2;
-char *dst=buf;
+char *dst;
+char *src;
+s32 n;
+s8 ch;
 void *node;
 s32 a,b,size,absolute;
 char *out;
-while(n<=16 && *src && *src!='+'){
-*dst=*src;
+n=0;src=(char*)arg2;dst=buf;
+while(n<=16 && (ch=*src)!=0 && ch!='+'){
+*dst=ch;
 dst++;n++;src++;
 }
 if(n>16){*(char**)arg1=NULL;return -1;}
 if(((char*)arg2)[n]==0){
 a=strlen((s32)arg3);
-out=fn_8037CF7C(strlen((s32)arg2)+a+3,0);
+out=fn_8037CF7C(a+strlen((s32)arg2)+3,0);
 *(char**)arg1=out;
 if(!out){fn_80379EB8(lbl_803DA1F8+0x151);return -1;}
 fn_8037CAE8(out,(char*)arg2,(char*)arg3,1);
 return 0;
 }
 buf[n]=0;
-arg2=arg2+n+1;
+arg2=n+arg2+1;
 fn_8037C4C8(key,buf);
 node=M2C_FIELD(arg0,void**,0x18);
 while(node){if(fn_8021C530(M2C_FIELD(node,s32*,0),key)==0)break;node=M2C_FIELD(node,void**,0x10);}
 if(!node){fn_80379EB8(lbl_803DA1F8+0x16B);*(char**)arg1=NULL;return -1;}
 if(M2C_FIELD(node,s32*,4)==5)size=32;
-else if(M2C_FIELD(node,s32*,8)==2){a=strlen((s32)arg3);size=strlen(M2C_FIELD(node,s32*,0xC))+a+3;}
+else if(M2C_FIELD(node,s32*,8)==2){a=strlen((s32)arg3);size=a+strlen(M2C_FIELD(node,s32*,0xC))+3;}
 else {a=strlen((s32)arg2);b=strlen(M2C_FIELD(node,s32*,0xC));size=strlen((s32)arg3)+(b+a)+3;}
 out=fn_8037CF7C(size,0);
 *(char**)arg1=out;
@@ -10209,7 +10211,7 @@ if(M2C_FIELD(node,s32*,8)==2){
 strcpy(out,M2C_FIELD(node,s32*,0));
 while(*dst)dst++;
 *dst=':';dst++;
-while(*(char*)arg3){*dst=*(char*)arg3;arg3++;dst++;}
+while(*(s8*)arg3){*dst=*(u8*)arg3;arg3++;dst++;}
 *dst=0;
 }else{
 strcpy(out,M2C_FIELD(node,s32*,0xC));
