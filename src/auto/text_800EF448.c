@@ -2242,19 +2242,15 @@ void *fn_800F1EBC(void *arg0) {
     return arg0;
 }
 
-s32 fn_800F1F00(s32 arg0, s32 arg1) {
-    s32 fn_801A7E28(s32, s32);
-    s32 temp_r0;
-
-    if (M2C_FIELD(arg0, s32 *, 0x94) == 0x73) {
-        temp_r0 = M2C_FIELD(arg1, s32 *, 0x94);
-        if (temp_r0 < 0x4E3B) {
-        } else if (temp_r0 > 0x4E3E) {
-        } else {
-            return 0;
-        }
-    }
-    return fn_801A7E28(arg0, arg1);
+s32 fn_800F1F00(s32 arg0,s32 arg1) {
+ s32 fn_801A7E28(s32,s32);
+ s32 id;
+ if(M2C_FIELD(arg0,s32*,148)!=115) goto fallback;
+ id=M2C_FIELD(arg1,s32*,148);
+ if(id<20027) goto fallback;
+ if(id>20030) goto fallback;
+ return 0;
+ fallback: return fn_801A7E28(arg0,arg1);
 }
 
 #pragma dont_inline on
@@ -3955,31 +3951,21 @@ void fn_800F4BA8(void *arg0) {
 
 #pragma push
 #pragma auto_inline off
+#pragma global_optimizer off
 s32 fn_800F4C0C(void *arg0) {
     extern void *lbl_8056FF68;
     s32 id;
     s32 v;
-
     id = M2C_FIELD(arg0, s32 *, 0x94);
     v = M2C_FIELD(lbl_8056FF68, s32 *, 0x240);
     if (id == 0x138C) {
-        switch (v) {
-        case 4:
-        case 5:
-        case 6:
-            return v - 4;
-        }
+        if (v >= 4 && v <= 6) return v - 4;
     } else if (id == 0x138D) {
-        switch (v) {
-        case 1:
-        case 2:
-        case 3:
-            return v - 1;
-        }
+        if (v >= 1 && v <= 3) return v - 1;
     }
     return -1;
 }
-
+#pragma global_optimizer reset
 M2C_UNK fn_800F4C60(void) {
     M2C_UNK fn_8019F2E8();
     s32 fn_801B4334(s32, s32);
@@ -18046,7 +18032,7 @@ void fn_8010EA5C(void *arg0) {
     fn_8010C708(arg0);
 }
 
-#pragma peephole on
+#pragma global_optimizer on
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
  s32 fn_801C8284(void *, s32);
  switch(arg1) {
@@ -18055,7 +18041,7 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
  default: return fn_801C8284(arg0,arg1);
  }
 }
-#pragma peephole reset
+#pragma global_optimizer reset
 void fn_8010ED2C(s32 arg0, s32 arg1) {
 #pragma dont_inline on
     M2C_UNK fn_8010E7F8(void *, s32);
@@ -26457,18 +26443,11 @@ void *fn_8011FCE4(void *arg0) {
 #pragma push
 #pragma auto_inline off
 #pragma cplusplus on
-extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
-    switch (arg1) {
-    default:
-        return;
-    case 0x2A:
-        M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
-        return;
-    case 0x2B:
-        M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
-        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-        return;
-    }
+extern "C" s32 fn_8011FD28(void *arg0, s32 arg1) {
+ switch(arg1) {
+ case 0x2A: M2C_FIELD(arg0,s32*,0x48) &= ~0x10; break;
+ case 0x2B: M2C_FIELD(arg0,s32*,0x48) |= 0x10; return M2C_FIELD(arg0,ActorVt**,0x4C)->v44(3,1,-1);
+ }
 }
 #pragma cplusplus reset
 #pragma pop
