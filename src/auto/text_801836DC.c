@@ -26836,7 +26836,7 @@ extern "C" void fn_801BE51C(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0xAC) &= ~2;
     M2C_FIELD(arg0, u32 *, 0x54) |= 0x10000;
     if (fn_801BFF68(arg0, 1) != 0) {
-        (*(void (**)(void *)) (*(u8 **) ((u8 *) arg0 + 0x10) + 0xC8))((void *) arg0);
+        ((ActorVt *) arg0)->v48();
     }
     fn_801BE388(arg0, 0);
     fn_801CBE8C(arg0);
