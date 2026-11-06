@@ -783,7 +783,7 @@ void fn_80155A90(void *arg0) {
  M2C_UNK fn_8014B810(void*,s32,void*,s32);
  M2C_UNK fn_8014BF38(void*,const char*,...);
  s32 fn_8014BFF0(void*);
- M2C_UNK fn_80155F00();
+ void fn_80155F00();
  void fn_80156A84(void*);
  void fn_80156C54(void*,s32);
  void *fn_8000D760(u32);
@@ -901,7 +901,7 @@ void fn_80155E9C(void *arg0) {
 }
 
 void fn_80155EC8(void *arg0, s32 arg1) {
-    M2C_UNK fn_80155F00();
+    void fn_80155F00();
     M2C_FIELD(arg0, s32 *, 0x1B0) = arg1;
     fn_80155F00();
     M2C_FIELD(arg0, s32 *, 0x4C) = 2;
