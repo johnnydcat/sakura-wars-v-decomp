@@ -1,6 +1,7 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
 typedef struct VoiceParams2120 { s32 data[9]; } VoiceParams2120;
+typedef struct VoiceFade2120 { u8 pad[0xa0]; u8 start, end; u16 duration, elapsed; } VoiceFade2120;
 extern const VoiceParams2120 lbl_803D5638;
 extern const f32 lbl_80575108;
 #pragma cplusplus on
@@ -687,6 +688,54 @@ s16 *fn_802A2100(struct { u8 pad[0xA4]; s16 unkA4[16]; } *arg0, s32 arg1) {
     return NULL;
 }
 
+#pragma global_optimizer on
+void *fn_802A2120(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+M2C_UNK fn_8029AE70(void*); M2C_UNK fn_8029AF60(void*);
+void fn_8029C050(void*,u8); void fn_8029C090(void*,u8); void fn_8029C130(void*,u8); M2C_UNK fn_8029C140(void*,u8); void fn_8029C070(void*,s16);
+void fn_8029B0B0(void*,s32,s32,f32);
+void *fn_802A0830(void*,s32,VoiceParams2120*);
+extern const f32 lbl_80575104;
+VoiceParams2120 params;
+void *owner; void *voice; void *node;
+f32 value, magnitude, volume;
+s32 active; u16 duration,elapsed; u8 level;
+fn_803519D0(fn_802A7B20()+0x354);
+owner=M2C_FIELD(arg0,void**,0xc4);voice=0;
+arg2=arg2*M2C_FIELD(arg0,u8*,0x89)/127;
+if(arg4){voice=M2C_FIELD(arg0,void**,0xc8);if(voice){M2C_FIELD(voice,s32*,0xa8)=(u8)arg1;volume=(f32)arg2/lbl_80575108;M2C_FIELD(voice,f32*,0x90)=volume*volume;}}
+if(M2C_FIELD(arg0,u8*,0x27)){voice=M2C_FIELD(arg0,void**,0xc8);if(voice){if(M2C_FIELD(voice,s32*,0)==4){fn_8029AF60(voice);voice=0;}else{M2C_FIELD(voice,s32*,0xa8)=(u8)arg1;volume=(f32)arg2/lbl_80575108;M2C_FIELD(voice,f32*,0x90)=volume*volume;M2C_FIELD(voice,s32*,0xb0)=arg3;}}}
+if(!voice){
+params=lbl_803D5638;
+params.data[0]=M2C_FIELD(arg0,s32*,0x54);params.data[1]=arg1;params.data[2]=arg2;params.data[3]=arg4?-1:arg3;
+params.data[4]=(s8)M2C_FIELD(arg0,u8*,0x8b);
+params.data[5]=M2C_FIELD(owner,u8*,0xe9)+M2C_FIELD(arg0,u8*,0x8d);
+params.data[6]=M2C_FIELD(M2C_FIELD(arg0,void**,0xc4),s32*,0xe4);params.data[8]=(s32)arg0;
+voice=fn_802A0830(M2C_FIELD(arg0,void**,0xc4),M2C_FIELD(arg0,s32*,0x50),&params);
+if(!voice){fn_80351AB0(fn_802A7B20()+0x354);return 0;}
+if(M2C_FIELD(voice,s32*,0xbc)>0){for(node=M2C_FIELD(arg0,void**,0xc8);node;node=M2C_FIELD(node,void**,0xd4))if(M2C_FIELD(node,s32*,0xbc)==M2C_FIELD(voice,s32*,0xbc))fn_8029AE70(node);}
+fn_803519D0(fn_802A7B20()+0x354);M2C_FIELD(voice,void**,0xd4)=M2C_FIELD(arg0,void**,0xc8);M2C_FIELD(arg0,void**,0xc8)=voice;fn_80351AB0(fn_802A7B20()+0x354);
+}
+if(M2C_FIELD(arg0,u8*,0x90)<=127U)fn_8029C050(voice,M2C_FIELD(arg0,u8*,0x90));
+if(M2C_FIELD(arg0,u8*,0x91)<=127U)fn_8029C090(voice,M2C_FIELD(arg0,u8*,0x91));
+if(M2C_FIELD(arg0,u8*,0x92)<=127U)fn_8029C130(voice,M2C_FIELD(arg0,u8*,0x92));
+if(M2C_FIELD(arg0,u8*,0x93)<=127U)fn_8029C140(voice,M2C_FIELD(arg0,u8*,0x93));
+if(M2C_FIELD(arg0,s16*,0x94)<=127)fn_8029C070(voice,M2C_FIELD(arg0,s16*,0x94));
+value=M2C_FIELD(arg0,f32*,0x6c);
+if(M2C_FIELD(arg0,u8*,0x4b))value+=(f32)(M2C_FIELD(arg0,u8*,0x8e)-arg1);
+if(M2C_FIELD(arg0,u8*,0x8f)==0)fn_8029B0B0(voice,arg3,0,value);
+else{ s32 rate=M2C_FIELD(arg0,u8*,0x8f);rate*=rate;magnitude=value>=lbl_80575104?value:-value;fn_8029B0B0(voice,((s32)((f32)rate*magnitude)>>5)*5,1,value);}
+M2C_FIELD(arg0,u8*,0x8e)=arg1;
+active=M2C_FIELD(arg0,u8*,0x49)!=0;duration=M2C_FIELD(voice,u16*,0xa2);elapsed=M2C_FIELD(voice,u16*,0xa4);
+if(elapsed>=duration)level=M2C_FIELD(voice,u8*,0xa1);
+else{u8 start=M2C_FIELD(voice,u8*,0xa0);level=start+elapsed*(M2C_FIELD(voice,u8*,0xa1)-start)/duration;}
+M2C_FIELD(voice,u8*,0xa0)=level;M2C_FIELD(voice,u8*,0xa1)=active?0:255;
+M2C_FIELD(voice,u16*,0xa2)=0;M2C_FIELD(voice,u16*,0xa4)=0;
+M2C_FIELD(voice,u8*,0x39)=M2C_FIELD(M2C_FIELD(arg0,void**,0xc4),u8*,0xcf);
+M2C_FIELD(voice,s32*,0xb4)=M2C_FIELD(M2C_FIELD(arg0,void**,0xc4),s32*,0x2c);
+M2C_FIELD(voice,s32*,0xb8)=M2C_FIELD(M2C_FIELD(arg0,void**,0xc4),s32*,0x30);
+fn_80351AB0(fn_802A7B20()+0x354);return voice;
+}
+#pragma global_optimizer reset
 void fn_802A2530(void *arg0) {
     void fn_802A2620();
     fn_802A2620(M2C_FIELD(arg0, s32 *, 0x10));
