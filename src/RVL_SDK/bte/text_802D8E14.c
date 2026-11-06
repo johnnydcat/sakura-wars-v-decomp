@@ -2441,5 +2441,10 @@ void fn_802E73F8(s8 arg0) {
  lbl_804D8ED8[0x1978]=arg0;
  memset(lbl_804D8ED8+0x1954,255,6);
 }
-void fn_802E7414(void) { }
+void fn_802E7414(void) {
+ void fn_802ED2AC(s32);
+ void fn_802ED320(s32);
+ extern u8 lbl_804D8ED8[];
+ if(lbl_804D8ED8[0x1978]==3) { fn_802ED2AC(1); fn_802ED320(1); }
+}
 void fn_802E7454(s32 arg0) { }
