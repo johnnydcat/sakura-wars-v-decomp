@@ -449,6 +449,8 @@ M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&~0x40)|0x80;
 }
 #pragma dont_inline on
 s32 fn_801FC84C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
+#pragma global_optimizer reset
+#pragma dont_inline on
     void fn_800179FC(void *, const char *, ...);
     extern const s32 lbl_803C8D28[];
     extern const char lbl_803C8D50[];
