@@ -60,6 +60,8 @@ extern "C" void fn_80007DF4(s32);
 extern "C" void fn_8000868C(s32, s32);
 struct VarTmp08BB0 {
     Variant data;
+    VarTmp08BB0() {}
+    VarTmp08BB0(s32 v) { data.obj = 0; data.value.i = v; data.type = 0; }
     ~VarTmp08BB0() {
         if (&data.obj != 0 && data.obj != 0) {
             void *p = data.obj;
