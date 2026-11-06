@@ -1734,6 +1734,9 @@ extern "C" s32 fn_800A440C(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus off
+#pragma opt_common_subs off
+#pragma dont_inline off
+#pragma inline_depth 8
 #pragma use_lmw_stmw on
 void *fn_800A4684(void *arg0) {
 void fn_803AEEB8(void *);
@@ -1760,6 +1763,9 @@ key=fn_8009A570(M2C_FIELD(arg0,s32 *,0x48),key);
 return root;
 }
 #pragma use_lmw_stmw reset
+#pragma inline_depth reset
+#pragma dont_inline reset
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -11517,7 +11523,8 @@ void fn_800B9CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     UnkBB714 buf;
     s32 var_r4, var_r4_2, var_r5, var_r0;
     s32 var_r6, var_r7;
-    s32 x, y, rowOff, xEnd, yEnd, rowPtr, colOff, col, type;
+    s32 x, y, rowOff, xEnd, yEnd, colOff, col, type;
+    u8 *rowPtr;
     u8 *cell;
     u8 ch;
 
@@ -11541,10 +11548,10 @@ void fn_800B9CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     xEnd = x + var_r6;
     yEnd = y + var_r7;
     for (; y < yEnd; y++, rowOff += 0x18) {
-        rowPtr = M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x18) + rowOff, s32 *, 0);
-        for (col = x, colOff = x * 2; col < xEnd; col++, colOff += 2) {
-            ch = M2C_FIELD(rowPtr + colOff, u8 *, 0);
-            cell = (u8 *) (rowPtr + colOff);
+        rowPtr = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x18) + rowOff, u8 **, 0);
+        for (col = x; col < xEnd; col++) {
+            ch = rowPtr[col * 2];
+            cell = &rowPtr[col * 2];
             var_r4 = 0;
             if ((u8) (ch + 0xE0) <= 0x5E) {
                 var_r4 = 1;
@@ -11582,7 +11589,6 @@ void fn_800B9CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
                 cell[1] = fn_800B95F0((void *) lbl_8056FE78, &buf, 0x1C);
                 if (type == 1) {
                     col++;
-                    colOff += 2;
                 }
             }
         }
@@ -13234,7 +13240,9 @@ s32 fn_800BDBBC(void) {
     return M2C_FIELD(lbl_8056FE88, s32 *, 0x84);
 }
 
-#pragma scheduling off
+#pragma push
+#pragma scheduling on
+#pragma opt_strength_reduction off
 M2C_UNK fn_800BDBD8(M2C_UNK arg0, M2C_UNK arg1) {
     void fn_800BD5F4(void *);
     u8 *p;
@@ -13258,8 +13266,8 @@ M2C_UNK fn_800BDBD8(M2C_UNK arg0, M2C_UNK arg1) {
     fn_800BD5F4(p);
     M2C_FIELD(p, s32 *, 0x84) = 1;
     M2C_FIELD(p, s32 *, 0x88) = 1;
-    #pragma scheduling reset
 }
+#pragma pop
 s32 fn_800BDDB8(s32 arg0) {
     M2C_UNK fn_800BDBD8(M2C_UNK, M2C_UNK);
     extern s32 lbl_8056FE88;
@@ -30796,9 +30804,9 @@ void fn_800E45D0(u8 *arg0, s32 arg1) {
         }
         rowoff = row * 36;
         for (j = 0, column = 0; j < 9; j++, column += 4) {
-            entry = *(s32 *)(column + rowoff + M2C_FIELD(arg0, u8 **, 0xBC));
+            id = j + M2C_FIELD(four, s32 *, M2C_FIELD(arg0, s32 *, 0x21C));
             index = j + nine;
-            id = j + *(s32 *)(four + M2C_FIELD(arg0, u8 **, 0x21C));
+            entry = *(s32 *)(M2C_FIELD(arg0, u8 **, 0xBC) + rowoff + column);
             if (entry != 0) {
                 fn_8001FFA0(res, entry, 0x48544558, index, 0, 0);
                 obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98), void **, 0x120);
