@@ -1423,7 +1423,7 @@ Variant *arg1=(Variant *)value;
 M2C_UNK fn_803AC664(void **,const char *,...);
 s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);
 extern char lbl_803B8A98[];
-s32 result,n;void *obj;const char *p;
+const char *p;void *obj,*result;s32 n;
 *arg0=0;
 if(arg1->type==0)goto c0;
 if(arg1->type==1)goto c1;
@@ -1434,7 +1434,7 @@ c1: fn_803AC664(arg0,lbl_803B8A98+3,VariantFormatFloat(arg1));goto done;
 c2: fn_803AC664(arg0,lbl_803B8A98+6,VariantFormatString(arg1));goto done;
 def: p=lbl_803B8A98+11;obj=*arg0;
 if(obj){if(--M2C_FIELD(obj,s32 *,8)==0)fn_8037D0E8(obj,0);}
-if(p && *(s8 *)p){n=strlen(p);result=(s32)StrRef_create(arg0,p,n);*arg0=(void *)result;}else *arg0=0;
+if(p && *(s8 *)p){n=strlen(p);result=StrRef_create(arg0,p,n);*arg0=result;}else *arg0=0;
 done:;
 }
 #pragma opt_propagation reset
@@ -2274,10 +2274,10 @@ extern "C" s32 fn_8000ED4C(const char *,...);
 #pragma opt_loop_invariants off
 extern "C" s32 fn_8009D604(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern const char lbl_803B8AD8[];
+ s32 count=M2C_FIELD(arg0,const s32*,4);
  s32 offset=0;
  s32 hash=(arg1+(arg1>>8))%17;
- s32 count;
- for(s32 i=0,count=M2C_FIELD(arg0,s32*,4);i<count;++i,offset+=0x54){
+ for(s32 i=0;i<count;++i,offset+=0x54){
  u8 *entry=M2C_FIELD(arg0,u8**,0)+offset;
  u32 key=M2C_FIELD(entry,u32*,8);
  if(key){
@@ -3341,21 +3341,24 @@ fn_8009AE54((s32)arg0+0x29C,p);
 #pragma opt_propagation off
 void fn_800A0214(void *arg0) {
  Variant a,b;
+ Variant *p;
  s32 t=M2C_FIELD(arg0,s32 *,0x38);
  if(M2C_FIELD(arg0,s32 *,0x24)==1 || t==1) {
  f32 x=VariantFloat((Variant *)((u8*)arg0+0x14));
  f32 y=VariantFloat((Variant *)((u8*)arg0+0x28));
+ p=&a;
  a.obj=0; a.value.i=x<=y; a.type=0;
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
- fn_8009AE54((s32)arg0+0x29C,&a);
- VariantRelease(&a);
+ fn_8009AE54((s32)arg0+0x29C,p);
+ if(&p->obj!=0 && a.obj!=0){void *obj=a.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
  } else {
  s32 x=VariantInt((Variant *)((u8*)arg0+0x14));
  s32 y=VariantInt((Variant *)((u8*)arg0+0x28));
+ p=&b;
  b.obj=0;b.value.i=x<=y;b.type=0;
  M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
- fn_8009AE54((s32)arg0+0x29C,&b);
- VariantRelease(&b);
+ fn_8009AE54((s32)arg0+0x29C,p);
+ if(&p->obj!=0 && b.obj!=0){void *obj=b.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
  }
 }
 
