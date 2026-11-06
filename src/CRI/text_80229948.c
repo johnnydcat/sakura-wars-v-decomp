@@ -2,6 +2,13 @@
 #include "common.h"
 #pragma push
 #pragma dont_inline off
+static inline void CriInitSlotsDest8026DA70(void *entries, s32 count) {
+ s32 i;
+ for(i=0;i<count;i++) M2C_FIELD(entries,s32*,i*0x130)=1;
+}
+#pragma pop
+#pragma push
+#pragma dont_inline off
 static inline void CriInitSlots8026DA70(s32 count, void *entries) {
  s32 i;
  for(i=0;i<count;i++) M2C_FIELD(entries,s32*,i*0x130)=1;
@@ -16317,25 +16324,26 @@ extern u8 lbl_8046D908[3][0x400];
 extern u8 lbl_80412488[];
 extern const f32 lbl_803CE9A8[];
 void fn_8024BAC8(void *,void *);
-f32 *a,*b,*c,*m;
+f32 *a,*b,*c;
+u32 m;
 s32 i;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,lbl_8046D908[3]);
 a=(f32*)lbl_8046D908[0];
 b=(f32*)lbl_8046D908[1];
 c=(f32*)lbl_8046D908[2];
-m=(f32*)lbl_8046D908[3];
+m=(u32)lbl_8046D908[3];
 for(i=0;i<256;i++) {
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+1]=m[0]**a+k[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+2]=m[3]**a+k[5];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+3]=m[6]**a+k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+1]=M2C_FIELD(m,f32*,0*4)**a+k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+2]=M2C_FIELD(m,f32*,3*4)**a+k[5];
+M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+3]=M2C_FIELD(m,f32*,6*4)**a+k[5];
 M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4]=k[2];
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+1]=m[1]*(*b-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+2]=m[4]*(*b-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+3]=m[7]*(*b-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+1]=m[2]*(*c-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+2]=m[5]*(*c-k[4]);
-M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=m[8]*(*c-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+1]=M2C_FIELD(m,f32*,1*4)*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+2]=M2C_FIELD(m,f32*,4*4)*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x4C)[i*4+3]=M2C_FIELD(m,f32*,7*4)*(*b-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+1]=M2C_FIELD(m,f32*,2*4)*(*c-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+2]=M2C_FIELD(m,f32*,5*4)*(*c-k[4]);
+M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=M2C_FIELD(m,f32*,8*4)*(*c-k[4]);
 a++; b++; c++;
 }
 }
@@ -25923,12 +25931,11 @@ void fn_8026B7B4(void) {
  s32 i,j;
  CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
  const f64 *c=lbl_803D1648;
- f64 *products;
- s16 *scaled1,*scaled2;
  t->handle=fn_8026C168();
- products=&t->products[0][0];scaled1=&t->scaled1[0][0];scaled2=&t->scaled2[0][0];
  scale1=c[11];bias=c[10];scale2=c[12];
  for(i=0;i<8;i++) {
+ f64 *products=&t->products[0][0];
+ s16 *scaled1=&t->scaled1[0][0],*scaled2=&t->scaled2[0][0];
  row=c[i];
  for(j=0;j<8;j++) {
  product=row*c[j];
@@ -34811,11 +34818,13 @@ return 0;
 #pragma global_optimizer reset
 s32 fn_8027DC7C(void *, u32, u32, s32);
 s32 fn_8027DB18(void *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3) {
-u8 *p=(u8*)arg0+arg1*0x74;
-void *q=p+0x13F0;
+u8 *p=(u8*)arg0;
+void *q;
 CriQueueEntry *entries;
 u32 start,end;
 s32 wrapped,cap,next,found;
+p+=arg1*0x74;
+q=p+0x13F0;
 arg3->time=-1;
 entries=M2C_FIELD(p,CriQueueEntry **,0x13F0);
 start=M2C_FIELD(p,u32 *,0x13D0);
