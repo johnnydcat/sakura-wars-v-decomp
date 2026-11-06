@@ -3025,7 +3025,7 @@ void fn_802DED80(void *arg0,void *arg1,void *arg2,s32 arg3,u8 arg4) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 void fn_802E4A5C(s32);u8 fn_802EC2E8(u16);u8 fn_802EC364(u16);s32 fn_802EC3E0(u32);
 void *memcpy(void*,const void*,u32);
-u8 *found,*p,*q,*dev;u32 allowed,supported;u16 mask,value;u8 index,k,version;
+u8 *found,*p,*q,*dev;u32 allowed,supported,mask;u16 value;u8 index,k,version;
 found=BtmFindConnection802DFC58(arg0);
 if(found){
 *(u16*)found=arg3;found[0x11A]=arg4;
@@ -3045,9 +3045,9 @@ if(dev){
 for(k=0;k<8;k++){
 if((dev+k)[0x77]){
 memcpy(p+0x110,dev+0x77,8);
-version=lbl_804D8ED8[0x636];supported=*(u16*)(lbl_804D8ED8+0x654);allowed=supported&0xCC18;mask=allowed&~0x3306;
-if(version>=3)mask=allowed|(supported&0x3306);
-if(lbl_804D8ED8[0x27C0]>=4)fn_802D87A0((void*)0xD0003,lbl_8041B6B0,mask);
+supported=*(u16*)(lbl_804D8ED8+0x654);version=lbl_804D8ED8[0x636];allowed=supported&0xCC18;mask=(u16)(allowed&~0x3306);
+if(version>=3)mask=(u16)(allowed|(supported&0x3306));
+if(lbl_804D8ED8[0x27C0]>=4)fn_802D87A0((void*)0xD0003,lbl_8041B6B0,(u16)mask);
 if((u8)fn_802EBFD8(*(u16*)p,mask))*(u16*)(p+2)=mask;
 if(*(u16*)(lbl_804D8ED8+0x4C4))fn_802DF548(p+8,(u16*)(lbl_804D8ED8+0x4C4));
 value=*(u16*)(lbl_804D8ED8+0x4C6);q=BtmFindConnection802DFC58(p+8);
@@ -12408,6 +12408,8 @@ void fn_802FAB5C(void *arg0,s32 arg1,u8 *arg2) {
  }
 }
 
+#pragma push
+#pragma scheduling 750
 void fn_802FAC44(void *arg0,s32 arg1,s32 arg2,u8 *arg3) {
 void *fn_802F88B0(s32,u32);
 void fn_802FB2A4(void*,void*);
@@ -12490,6 +12492,7 @@ break;
 }
 }
 }
+#pragma pop
 
 void fn_802FAF50(void *arg0,u32 arg1,u8 *arg2) {
     void *fn_802F88B0(s32,u32);
