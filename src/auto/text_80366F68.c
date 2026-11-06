@@ -371,9 +371,6 @@ typedef struct RpshObj {
     s32 unk74;
     s32 unk78;
 } RpshObj;
-static inline void ResetRpshValues(RpshObj *obj, f32 zero) {
-obj->unk68=zero; obj->unk5C=zero; obj->unk60=zero; obj->unk64=zero;
-}
 extern const f32 lbl_80575898;
 
 extern u8 lbl_804392E0[];
@@ -5146,7 +5143,8 @@ s32 fn_8036FA90(void *arg0, s32 arg1) {
 
 void fn_8039762C(void *);
 s32 fn_80397640(void *, s32);
-M2C_UNK fn_8036FAFC(void *arg0, void *) {
+#pragma opt_common_subs off
+M2C_UNK fn_8036FAFC(void *arg0, void *arg1) {
 RpshObj *obj=arg0;
 f32 zero;
 obj->magic=0x52505348;
@@ -5162,7 +5160,7 @@ obj->flags|=0x40000000;fn_8036A57C(3,0x70);
 }else{obj->unk1C=0;obj->flags|=0x20000000;}
 }
 }
-
+#pragma opt_common_subs reset
 void *fn_8036FBC0(void *arg0) {
     M2C_UNK fn_8036FAFC(void *, void *);
     M2C_UNK fn_8035F2E4();
@@ -6415,22 +6413,21 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     f32 x;
     f32 y;
     f32 z;
-    f32 t;
+    f32 c;
+    f32 b;
+    f32 a;
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
-    t = sp8[0];
+    a = sp8[0];
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    x = (t * farg0) + x;
-    out[0] = x;
-    t = sp8[1];
-    y = (t * farg0) + y;
-    out[1] = y;
-    t = sp8[2];
-    z = (t * farg0) + z;
-    out[2] = z;
+    out[0] = (a * farg0) + x;
+    b = sp8[1];
+    out[1] = (b * farg0) + y;
+    c = sp8[2];
+    out[2] = (c * farg0) + z;
 }
 
 #pragma use_lmw_stmw on
