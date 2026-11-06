@@ -23104,8 +23104,7 @@ s32 fn_80259508(void *arg0, u8 *arg1, s32 arg2) {
  s32 i;
  ret = 0;
  for (i = 0; i < arg2 - 4; i++) {
-  p = &(arg1 + i)[4];
-  p = (arg1 + i) + 4;
+  p = &i[arg1 + 4];
   if (fn_8021C64C(p, lbl_803D1488, 7) == 0) {
    if (fn_8021E40C(p + 0x10) == 0) M2C_FIELD(arg0, s32 *, 0xD38) = 0;
    else M2C_FIELD(arg0, s32 *, 0xD38) = 3;
