@@ -22565,9 +22565,9 @@ s32 fn_8003F26C(void *arg0, f32 *arg1) {
 #pragma opt_common_subs off
 void fn_8003F57C(void *arg0) {
     s32 off;
+    u32 raw;
     s32 i;
     u8 *base;
-    u32 raw;
 
     for (i = 0, off = 0; raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x50), i < (s32) ABDA_SWAP32(raw); off += 0x5C, i++) {
         if (i == (s32) ABDA_SWAP32(raw) - 1) {
