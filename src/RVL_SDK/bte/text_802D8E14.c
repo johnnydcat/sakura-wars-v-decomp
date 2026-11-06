@@ -7953,12 +7953,21 @@ s32 fn_802ED79C(u16 arg0) {
 u8 fn_802ED814(u8 lo, u8 hi) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    typedef struct { u8 b[10]; } Mask10;
-    extern const Mask10 lbl_803D7EA8;
-    Mask10 mask = lbl_803D7EA8;
+    extern const u8 lbl_803D7EA8[];
+    u8 mask[10];
     u8 *p;
     s32 i;
 
+    mask[0] = lbl_803D7EA8[0];
+    mask[1] = lbl_803D7EA8[1];
+    mask[2] = lbl_803D7EA8[2];
+    mask[3] = lbl_803D7EA8[3];
+    mask[4] = lbl_803D7EA8[4];
+    mask[5] = lbl_803D7EA8[5];
+    mask[6] = lbl_803D7EA8[6];
+    mask[7] = lbl_803D7EA8[7];
+    mask[8] = lbl_803D7EA8[8];
+    mask[9] = lbl_803D7EA8[9];
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
@@ -7970,19 +7979,19 @@ u8 fn_802ED814(u8 lo, u8 hi) {
     p[10] = 0x0A;
     if (lo <= hi && hi <= 0x4E) {
         for (i = lo; i <= hi; i++) {
-            mask.b[i / 8] &= ~(1 << (i % 8));
+            mask[i / 8] &= ~(1 << (i % 8));
         }
     }
-    p[11] = mask.b[0];
-    p[12] = mask.b[1];
-    p[13] = mask.b[2];
-    p[14] = mask.b[3];
-    p[15] = mask.b[4];
-    p[16] = mask.b[5];
-    p[17] = mask.b[6];
-    p[18] = mask.b[7];
-    p[19] = mask.b[8];
-    p[20] = mask.b[9];
+    p[11] = mask[0];
+    p[12] = mask[1];
+    p[13] = mask[2];
+    p[14] = mask[3];
+    p[15] = mask[4];
+    p[16] = mask[5];
+    p[17] = mask[6];
+    p[18] = mask[7];
+    p[19] = mask[8];
+    p[20] = mask[9];
     fn_802E96E8(p);
     return 1;
 }
@@ -14709,6 +14718,9 @@ void fn_80300FB4(ConnEntry *arg0, s32 arg1) {
 
 #pragma global_optimizer on
 #pragma opt_strength_reduction on
+#pragma push
+#pragma optimization_level 4
+#pragma optimize_for_size off
 void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  u8 *fn_80302260(u8 *,u32,u16 *);
  void *fn_802FE504(s32,void *);
@@ -14766,6 +14778,7 @@ void fn_80301108(void *arg0,u16 arg1,u16 arg2,u8 *arg3,u8 *arg4) {
  M2C_FIELD(buffer,u16*,2)=out-start;
  fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
+#pragma pop
 #pragma opt_strength_reduction off
 #pragma global_optimizer off
 
