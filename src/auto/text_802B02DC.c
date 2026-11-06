@@ -491,9 +491,9 @@ void fn_802B1610(s32 arg0, s32 arg1, void *arg2) {
     fn_80351AB0(fn_802A7B20() + 0x354);
 }
 
-void fn_802B1680(void) {
-    M2C_UNK fn_802B0D90();
-    fn_802B0D90();
+void fn_802B1680(void *arg0) {
+    void fn_802B0D90(void *);
+    fn_802B0D90(arg0);
 }
 
 void fn_802B16A0(s32 arg0) {
