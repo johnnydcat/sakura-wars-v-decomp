@@ -25709,6 +25709,11 @@ extern "C" void fn_8011DE20(void *arg0) {
     }
     fn_8018CEA4(arg0);
 }
+
+M2C_UNK fn_8011DEB4(s32 arg0) {
+    return 0;
+}
+
 #pragma cplusplus reset
 
 void fn_8011ECAC(M2C_UNK arg0, Vec4 *arg1) {
@@ -35286,7 +35291,7 @@ s32 fn_80136CB0(void *arg0, f32 *out, f32 *in) {
  void **list; u32 i;
  void *other;
  s32 type,slot;
- VecSet80136CB0(out,in[0],in[1],in[2],in[3]);
+ CopyVec80136CB0(out,in);
  if(M2C_FIELD(actor,s32*,0x4d8)==1){
  row=(u8*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+kind*0x17c;
  fn_803787CC(&origin,in,(u8*)row+0x70);
@@ -40436,6 +40441,146 @@ void fn_80140C60(s32 arg0) {
     fn_80140BE8(arg0 - 0x34);
 }
 
+M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 *arg4, s32 arg5) {
+    void *fn_8001787C(s32);
+    M2C_UNK fn_801A3E10();
+    M2C_UNK fn_801A3494();
+    void **table;
+    u32 index;
+    void *entry;
+    void *obj;
+#define CALL(f) ((void (*)(void *, s32, s32, s32 *)) (f))(arg0, arg1, arg2, arg4); break
+
+    table = M2C_FIELD(arg3, void ***, 0x38);
+    index = arg4[arg5 + 2];
+    if (table == NULL || index >= M2C_FIELD(arg3, u32 *, 0x3C)) {
+        entry = NULL;
+    } else {
+        entry = table[index];
+    }
+    switch (M2C_FIELD(entry, s32 *, 0x1C)) {
+    case 1: case 0xC351: CALL(fn_80128C8C);
+    case 2: case 0xC352: CALL(fn_8011D690);
+    case 3: case 0xC353: CALL(fn_80122850);
+    case 4: case 0xC354: CALL(fn_8011FE7C);
+    case 5: case 0xC355: CALL(fn_8011B3E0);
+    case 6: case 0xC356: CALL(fn_80124F90);
+    case 7: CALL(fn_8011F7CC);
+    case 0x64: case 0x6C: CALL(fn_800F0498);
+    case 0x65: case 0x6D: CALL(fn_800F05E4);
+    case 0x66: case 0x6E: CALL(fn_800F0B30);
+    case 0x67: case 0x6F: CALL(fn_800F0E24);
+    case 0x68: case 0x70: CALL(fn_800F1360);
+    case 0x69: case 0x71: CALL(fn_800F1A50);
+    case 0x6A: case 0x72: CALL(fn_800F1B84);
+    case 0x6B: case 0x73: CALL(fn_800F1E4C);
+    case 0x74: CALL(fn_800F1FB0);
+    case 0x75: CALL(fn_800EF600);
+    case 0x1F4: case 0x1F5: CALL(fn_800F2B5C);
+    case 0x3E8: CALL(fn_800FAEF8);
+    case 0x3E9: CALL(fn_800FBAD8);
+    case 0x3EA: CALL(fn_800FD778);
+    case 0x3EB: CALL(fn_800FFC94);
+    case 0x3EC: CALL(fn_80101908);
+    case 0x3ED: CALL(fn_80100678);
+    case 0x3EF: CALL(fn_800FBEE4);
+    case 0x3F1: CALL(fn_800FBEE4);
+    case 0x3F2: CALL(fn_800FBEE4);
+    case 0x3F0: CALL(fn_800FD2F4);
+    case 0x3F3: CALL(fn_800FE41C);
+    case 0x3F4: CALL(fn_80100FFC);
+    case 0x3F5: CALL(fn_800FBD74);
+    case 0x7D0: CALL(fn_80104DD4);
+    case 0x7D1: CALL(fn_80106414);
+    case 0x7D2: CALL(fn_80106E90);
+    case 0x7D3: CALL(fn_80108810);
+    case 0x7D4: CALL(fn_8010787C);
+    case 0x7D5: CALL(fn_801082C8);
+    case 0x7D6: CALL(fn_801082C8);
+    case 0x7D7: CALL(fn_801082C8);
+    case 0x7D8: CALL(fn_801082C8);
+    case 0x7D9: CALL(fn_801082C8);
+    case 0xBB8: CALL(fn_801027D8);
+    case 0xBB9: CALL(fn_80102C4C);
+    case 0xBBA: case 0xBBB: CALL(fn_80104554);
+    case 0xBBC: CALL(fn_801043A8);
+    case 0xFA0: CALL(fn_8011435C);
+    case 0xFA1: CALL(fn_80118054);
+    case 0xFA2: CALL(fn_80119554);
+    case 0xFA3: case 0xFA4: CALL(fn_80119DA8);
+    case 0xFA6: case 0xFA7: case 0xFA8: case 0xFA9: case 0xFAA: case 0xFAB: case 0xFAC: case 0xFAD:
+        CALL(fn_8011565C);
+    case 0xFAE: case 0xFAF: case 0xFB0: CALL(fn_80116D1C);
+    case 0xFB1: case 0xFB2: case 0xFB3: case 0xFB4: CALL(fn_80115EB8);
+    case 0x1388: CALL(fn_800F2F88);
+    case 0x1389: CALL(fn_800F7F44);
+    case 0x138A: case 0x138B: CALL(fn_800F6E9C);
+    case 0x138C: case 0x138D: CALL(fn_800F476C);
+    case 0x138E: CALL(fn_800F9270);
+    case 0x138F: CALL(fn_800FAA68);
+    case 0x1770: CALL(fn_8010B3CC);
+    case 0x1771: CALL(fn_8010A4D0);
+    case 0x1772: CALL(fn_8010A4D0);
+    case 0x1B58: CALL(fn_8010C698);
+    case 0x1B59: case 0x1B5A: case 0x1B5B: case 0x1B5C: case 0x1B5D: case 0x1B5E:
+        CALL(fn_8010ED3C);
+    case 0x1B5F: case 0x1B60: case 0x1B61: case 0x1B62: case 0x1B63: case 0x1B64:
+        CALL(fn_80111044);
+    case 0x1B65: CALL(fn_80111AA0);
+    case 0x1B66: CALL(fn_8010F8E4);
+    case 0x1F40: CALL(fn_80112548);
+    case 0x2711: case 0x271C: CALL(fn_801320F8);
+    case 0x2712: CALL(fn_8013008C);
+    case 0x2715: CALL(fn_801383CC);
+    case 0x2716: CALL(fn_80139140);
+    case 0x2717: CALL(fn_801373CC);
+    case 0x2718: CALL(fn_8013A6DC);
+    case 0x2719: case 0x2722: CALL(fn_8012C4A4);
+    case 0x271A: CALL(fn_80133B84);
+    case 0x271B: CALL(fn_80137CAC);
+    case 0x2723: case 0x2724: case 0x2725: case 0x2726: CALL(fn_80132A14);
+    case 0x2727: CALL(fn_8012D7AC);
+    case 0x2729: CALL(fn_8012DDF0);
+    case 0x271D: case 0x271E: CALL(fn_8013088C);
+    case 0x271F: CALL(fn_8013416C);
+    case 0x2714: case 0x2720: case 0x2721: case 0x2728: CALL(fn_8013533C);
+    case 0x4E21: CALL(fn_8013B904);
+    case 0x4E5B: case 0x4E5C: case 0x4E5D: case 0x4E5E: case 0x4E5F: case 0x4E60: case 0x4E61: case 0x4E62: case 0x4E63: case 0x4E64:
+        CALL(fn_8013CC80);
+    case 0x4E4C: CALL(fn_8013D9E0);
+    case 0x4E39: CALL(fn_8013E6C8);
+    case 0x4E40: case 0x4E41: case 0x4E42: case 0x4E43: case 0x4E44: case 0x4E45: case 0x4E46: case 0x4E47:
+        CALL(fn_8013E114);
+    case 0x4E3A: CALL(fn_8013F75C);
+    case 0x4E3B: case 0x4E3C: case 0x4E3D: case 0x4E3E: case 0x4E3F:
+        CALL(fn_80140784);
+    case 0x4E23: case 0x4E25: CALL(fn_8013B468);
+    case 0x4E26: CALL(fn_8013DE60);
+    case 0x13883: CALL(fn_801409BC);
+    case 0x7530: CALL(fn_8013A904);
+    case 0x7531: case 0x7533: CALL(fn_8012BFF0);
+    case 0x7532: CALL(fn_8012BC3C);
+    case 0x7534: CALL(fn_8012B6C4);
+    case 0x7535: CALL(fn_8012B3BC);
+    default:
+        if (*arg4 == 0) {
+            obj = fn_8001787C(0x4CC);
+            if (obj != NULL) {
+                fn_801A3E10(obj, arg0, arg1, arg2, arg4);
+            }
+        } else if (*arg4 == 1) {
+            obj = fn_8001787C(0x4D4);
+            if (obj != NULL) {
+                fn_801A3494(obj, arg0, arg1, arg2, arg4);
+            }
+        } else {
+            return 0;
+        }
+        break;
+    }
+#undef CALL
+}
+
 void *fn_80141A98(void *arg0) {
     M2C_UNK fn_801CD6E4(void *);
     extern u8 lbl_80401190[];
@@ -43877,3 +44022,4 @@ s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
+
