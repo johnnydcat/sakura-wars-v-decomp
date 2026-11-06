@@ -1385,10 +1385,10 @@ s32 fn_8000C884(void *arg0, s32 arg1) {
  s32 fn_80213CA4(void*,s32);
  u32 fn_80213EA0();
  M2C_UNK fn_8037EDD0(void *, void *, s32);
- u8 *p;
  void *dst;
  void *src;
  u32 size;
+ u8 *p;
  if (arg0 == NULL) return 0;
  p = (u8*)arg0 + 0x40000;
  M2C_FIELD(p, s16*, 0x2A04) = 0x11;
@@ -15458,14 +15458,14 @@ void fn_800294B4(void *arg0) {
  extern u8 lbl_803B7B08[];
  extern const f32 lbl_80571064;
  f32 sp48[4], sp38[4], sp28[4];
- f32 *p;
+ u32 p;
  u32 u3; f32 v3; u32 u2; f32 v2; u32 u1; f32 v1; u32 u0; f32 v0;
  f32 z,y,x;
  fn_8035E844(M2C_FIELD(lbl_805709A0,s32*,0x24),sp48);
- p=M2C_FIELD(arg0,f32 **,0x2C)+2;
- v1=p[2]; u1=__lwbrx(&v1,0); z=*(f32 *)&u1;
- v2=p[1]; u2=__lwbrx(&v2,0); y=*(f32 *)&u2;
- v3=p[0]; u3=__lwbrx(&v3,0); x=*(f32 *)&u3;
+ p=M2C_FIELD(arg0,u32 *,0x2C);
+ v1=M2C_FIELD(p,f32*,4*4); u1=__lwbrx(&v1,0); z=*(f32 *)&u1;
+ v2=M2C_FIELD(p,f32*,3*4); u2=__lwbrx(&v2,0); y=*(f32 *)&u2;
+ v3=M2C_FIELD(p,f32*,2*4); u3=__lwbrx(&v3,0); x=*(f32 *)&u3;
  sp38[0]=x; sp38[1]=y; sp38[2]=z; sp38[3]=lbl_80571064;
  fn_803A1240(sp28,sp38,sp48);
  fn_803A1100((s32)sp28,(s32)sp28);
@@ -18290,7 +18290,7 @@ s32 fn_800317E8(void) {
 }
 
 #pragma global_optimizer off
-M2C_UNK fn_800317F0(s32 *arg0) {
+void fn_800317F0(void *arg0) {
 extern f32 lbl_8057113C;
 extern f32 lbl_80571140;
 u32 u0; f32 v0;
@@ -18303,9 +18303,9 @@ u32 u3; f32 v3;
 u32 u2; f32 v2;
 u32 u1; f32 v1;
 f32 d,c,b,a;
-void *p;
+const f32 *p;
 f32 f0,f1,f2,f3,f4,f5,f6,f7,f8;
-p=M2C_FIELD(arg0,void **,0x2C);
+p=M2C_FIELD(arg0,const f32 **,0x2C);
 v0=M2C_FIELD(p,f32 *,0); u0=__lwbrx(&v0,0); f0=*(f32 *)&u0;
 M2C_FIELD(arg0,f32 *,0x40)=lbl_8057113C / f0;
 v1=M2C_FIELD(p,f32 *,0x20); u1=__lwbrx(&v1,0); f1=*(f32 *)&u1;
@@ -28295,18 +28295,23 @@ s32 fn_8004C6A4(void) {
 void fn_8004C6AC(void *arg0) {
  f32 fn_80381588(u32);
  extern const f32 lbl_8057146C;
- void *o; u32 m; u32 n;
- f32 diff, d;
+ u32 ub; f32 vb; u32 ua; f32 va; u32 uc; f32 vc;
+ f32 diff, d, a, b;
+ void *o; void *p; u16 m; u16 n;
  M2C_FIELD(arg0,void **,0x30)=M2C_FIELD(arg0,void **,0x1C);
  while(M2C_FIELD(arg0,void **,0x30) && fn_80022E70(M2C_FIELD(arg0,void **,0x30)))
   M2C_FIELD(arg0,void **,0x30)=M2C_FIELD(M2C_FIELD(arg0,void **,0x30),void **,0x1C);
  if(M2C_FIELD(arg0,void **,0x30)) {
-  diff=ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,8))-ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,4));
-  M2C_FIELD(arg0,f32 *,0x34)=ReadSwapF32(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,4));
+  p=M2C_FIELD(arg0,void **,0x2C);
+  va=M2C_FIELD(p,f32 *,4); ua=__lwbrx(&va,0); a=*(f32 *)&ua;
+  vb=M2C_FIELD(p,f32 *,8); ub=__lwbrx(&vb,0); b=*(f32 *)&ub;
+  diff=b-a;
+  vc=M2C_FIELD(p,f32 *,4); uc=__lwbrx(&vc,0);
+  M2C_FIELD(arg0,f32 *,0x34)=*(f32 *)&uc;
   o=M2C_FIELD(arg0,void **,0x28);
   n=M2C_FIELD(o,u16 *,0x54);
   if(n<=1) {
-   M2C_FIELD(arg0,f32 *,0x34)=lbl_8057146C*diff+M2C_FIELD(arg0,f32 *,0x34);
+   M2C_FIELD(arg0,f32 *,0x34)=lbl_8057146C*diff+*(f32 *)&uc;
   } else {
    m=M2C_FIELD(o,u16 *,0x56);
    d=fn_80381588(n-1);
@@ -29431,7 +29436,6 @@ s32 fn_8004F61C(void) {
     return 0x2BF;
 }
 
-#pragma opt_lifetimes off
 void fn_8004F624(void *arg0) {
  s32 fn_80022E70(void *);
  f32 fn_8039DF18(f32);
@@ -33911,7 +33915,16 @@ void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  }
  break;
  }
- case 0: case 1: x=arg3->x; y=arg3->y; z=arg3->z; w=arg3->w; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break;
+ case 0: case 1:
+ x = M2C_FIELD(arg3, f32 *, 0);
+ y = M2C_FIELD(arg3, f32 *, 4);
+ z = M2C_FIELD(arg3, f32 *, 8);
+ w = M2C_FIELD(arg3, f32 *, 12);
+ M2C_FIELD(arg1, f32 *, 0) = x;
+ M2C_FIELD(arg1, f32 *, 4) = y;
+ M2C_FIELD(arg1, f32 *, 8) = z;
+ M2C_FIELD(arg1, f32 *, 12) = w;
+ break;
  case 2:
  fn_8039E528((f32 *)arg1,(void *)arg2);
  x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=arg3->z+arg1->z;
@@ -34651,7 +34664,7 @@ void fn_8005D03C(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  }
  break;
  }
- case 0: case 1: { f32 w,z,y,x; w=arg3->w; z=arg3->z; y=arg3->y; x=arg3->x; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
+ case 0: case 1: { const Vec4_8003EB0C *src=arg3; f32 w,z,y,x; x=src->x; y=src->y; z=src->z; w=src->w; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
  case 2: {
  f32 z,y,x;
  fn_8039E528((f32 *)arg1,(void *)arg2);
