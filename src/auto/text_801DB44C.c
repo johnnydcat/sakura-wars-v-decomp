@@ -642,8 +642,8 @@ void fn_801DE120(void *arg0, s32 *arg1, s32 *arg2, f32 x) {
 }
 
 void fn_801DE210(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801DE220(s32, s32);
-    fn_801DE220(arg1, arg0);
+    void fn_801DE220(void *, s32);
+    fn_801DE220((void *)arg1, arg0);
 }
 
 #pragma push
