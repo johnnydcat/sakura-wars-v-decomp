@@ -822,6 +822,82 @@ if(StringEquals(t5.i.lo,str)) return item.v;
 }}}
 return result.v;
 }
+
+u32 fn_801EFBF8(void *arg0, Word *arg1) {
+u64 fn_803AD5E0(s32,s32);
+u64 fn_803AD394(Word *);
+u64 fn_803ADAB8(u64 *,void *);
+M2C_UNK fn_800A6B68(Variant *,s32,s32);
+M2C_UNK fn_8009AE54(s32,Variant *);
+M2C_UNK fn_8037D0E8(void *,s32);
+extern u8 lbl_803C6B18[];
+Variant v,v0,v1,v2;
+Word w1,t1,w2,t2,w3,t3,w4,t4,entry;
+s32 major,val,cond,operand,mode;
+s32 i,pos;
+s32 result;
+void *obj;
+v.value.i=0;
+v.obj=0;
+v.type=0;
+result=1;
+i=0;
+pos=0;
+while(entry.v=fn_803ADAB8((u64 *)arg1,lbl_803C6B18+0x13E),i<entry.i.lo){
+t1.v=fn_803AD5E0((s32)arg1,pos);
+w1.v=fn_803AD394(&t1);
+val=w1.i.lo;
+t2.v=fn_803AD5E0((s32)arg1,pos+1);
+w2.v=fn_803AD394(&t2);
+cond=w2.i.lo;
+t3.v=fn_803AD5E0((s32)arg1,pos+2);
+w3.v=fn_803AD394(&t3);
+operand=w3.i.lo;
+t4.v=fn_803AD5E0((s32)arg1,pos+3);
+w4.v=fn_803AD394(&t4);
+mode=w4.i.lo;
+major=val/1000;
+val=val%1000;
+if(major==0){
+fn_800A6B68(&v0,0,val);
+fn_8009AE54((s32)&v,&v0);
+if(&v0.obj!=NULL){obj=v0.obj;if(obj && (M2C_FIELD(obj,s32*,8)-=1)==0)fn_8037D0E8(obj,0);}
+}else if(major==1){
+fn_800A6B68(&v1,1,val);
+fn_8009AE54((s32)&v,&v1);
+if(&v1.obj!=NULL){obj=v1.obj;if(obj && (M2C_FIELD(obj,s32*,8)-=1)==0)fn_8037D0E8(obj,0);}
+}else if(major==2){
+fn_800A6B68(&v2,4,val);
+fn_8009AE54((s32)&v,&v2);
+if(&v2.obj!=NULL){obj=v2.obj;if(obj && (M2C_FIELD(obj,s32*,8)-=1)==0)fn_8037D0E8(obj,0);}
+}
+if((u32)major<=2){
+switch(cond){
+case 0: result=operand==VariantInt2E3C(&v); break;
+case 1: result=VariantInt2E3C(&v)>operand; break;
+case 2: result=VariantInt2E3C(&v)<operand; break;
+case 3: result=operand!=VariantInt2E3C(&v); break;
+case 4: result=((operand|VariantInt2E3C(&v))!=0); break;
+case 5: result=((operand&VariantInt2E3C(&v))!=0); break;
+case 6: result=((operand|VariantInt2E3C(&v))==0); break;
+case 7: result=((operand&VariantInt2E3C(&v))==0); break;
+}
+}else if(major==3){
+result=(operand==0 && M2C_FIELD(arg0,u8**,0x40)[val]==0) || (operand==1 && M2C_FIELD(arg0,u8**,0x40)[val]!=0);
+}
+switch(mode){
+case 0: goto done;
+case 1: if(result==0) goto done; break;
+case 2: if(result==1) goto done; break;
+}
+pos+=4;
+i++;
+}
+done:
+if(&v.obj!=NULL){obj=v.obj;if(obj && (M2C_FIELD(obj,s32*,8)-=1)==0)fn_8037D0E8(obj,0);}
+return result;
+}
+
 #pragma use_lmw_stmw reset
 
 s32 fn_801F0184(s32 arg0, s32 arg1, s32 arg2) {
@@ -4516,8 +4592,6 @@ void fn_801F932C(void *arg0) {
     }
 }
 
-#pragma dont_inline off
-#pragma auto_inline off
 void fn_801F93E8(void *arg0) {
     s32 fn_80095D1C(s32);
     M2C_UNK fn_8009AE54(s32, Variant *);
