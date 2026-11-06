@@ -483,10 +483,6 @@ extern const f32 lbl_80571160;
 static inline s32 SwapAngle_80032560(f32 v) {
 return fn_80381544(lbl_80571160 * v);
 }
-static inline void ApplyAngles80032560(s32 out, s32 x, s32 y, s32 z) {
-M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
-fn_8039EA48(out,out,x,y,z);
-}
 
 static inline s32 SwapAngle_80031FD4(f32 v) {
     return fn_80381544(lbl_80571158 * v);
