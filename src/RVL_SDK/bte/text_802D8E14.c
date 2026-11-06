@@ -710,8 +710,9 @@ void fn_802DA830(s16 arg0){
  if(p){p[0]=0x206;p[4]=arg0;fn_802D92C0((s32)p);}
 }
 
+#pragma global_optimizer off
 void fn_802DA878(void *arg0) {void *memcpy(void*,const void*,u32);s16 *fn_802E35DC(void*);u8 event[0x110];s16 *p;fn_802D8E14(event,(u8*)arg0+2);memcpy(event+6,(u8*)arg0+8,3);event[9]=M2C_FIELD(arg0,u8*,14);p=fn_802E35DC((u8*)arg0+2);if(p)event[10]=0;M2C_FIELD(lbl_804D8AF8,void(**)(s32,void*),0)(0,event);if(p)M2C_FIELD(p,u8*,16)=event[10];}
-
+#pragma global_optimizer reset
 void fn_802DA908(u8 *arg0) {
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
@@ -2345,6 +2346,8 @@ u8 fn_802EC248(void *arg0) {
  return 1;
 }
 
+#pragma scheduling on
+#pragma global_optimizer on
 u8 fn_802EC2E8(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
@@ -2360,7 +2363,8 @@ u8 fn_802EC2E8(u16 arg0) {
  fn_802E96E8(p);
  return 1;
 }
-
+#pragma global_optimizer reset
+#pragma scheduling reset
 u8 fn_802EC364(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
@@ -3732,9 +3736,7 @@ fn_802FBB48(arg0,0,arg2);
 #pragma pop
 
 #pragma push
-#pragma optimization_level 4
 #pragma scheduling on
-#pragma global_optimizer off
 void fn_802FC264(void *arg0,s32 arg1,s8 arg2) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
@@ -3747,8 +3749,8 @@ if(M2C_FIELD(arg0,u8 *,0x6D)==0) flag=0;
 command=(flag*2)&0xFE;
 p=fn_802D5BC0(2);
 if(p) {
-out=p+0x11;
 M2C_FIELD(p,u16 *,4)=9;
+out=p+0x11;
 *out++=command|1|((arg1*4)&0x3FC);
 *out++=255;
 *out++=1;
