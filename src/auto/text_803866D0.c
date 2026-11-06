@@ -1,5 +1,9 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline u32 StrNodeDifferent(u8 *a, s32 b) { s32 fn_8021C530(u8 *,s32); return fn_8021C530(a,b)!=0; }
+#pragma pop
 
 
 
@@ -2415,25 +2419,25 @@ void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
     normal = arg0->unk14;
     dst = vertices;
     for (i = 0; i < arg0->count; i++) {
-        f32 (*m)[4] = (f32 (*)[4])(arg1 + ((s32 *)src)[3]*12);
+        f32 *m = arg1 + ((s32 *)src)[3]*12;
         f32 x = src[0], y = src[1], z = src[2];
         f32 nx = normal[0], ny = normal[1], nz = normal[2];
         f32 dx,dy,dz,ox,oy,oz;
         src += 4;
-        dx = m[0][3] + (m[0][2]*z + (m[0][0]*x + m[0][1]*y));
-        dy = m[1][3] + (m[1][2]*z + (m[1][0]*x + m[1][1]*y));
-        dz = m[2][3] + (m[2][2]*z + (m[2][0]*x + m[2][1]*y));
-        ox = nz*m[0][2] + (nx*m[0][0] + ny*m[0][1]);
-        oy = nz*m[1][2] + (nx*m[1][0] + ny*m[1][1]);
-        oz = nz*m[2][2] + (nx*m[2][0] + ny*m[2][1]);
+        dx = m[3] + (m[2]*z + (m[0]*x + m[1]*y));
+        dy = m[7] + (m[6]*z + (m[4]*x + m[5]*y));
+        dz = m[11] + (m[10]*z + (m[8]*x + m[9]*y));
+        ox = nz*m[2] + (nx*m[0] + ny*m[1]);
+        oy = nz*m[6] + (nx*m[4] + ny*m[5]);
+        oz = nz*m[10] + (nx*m[8] + ny*m[9]);
         dst[0]=dx; dst[1]=dy; dst[2]=dz;
-        dst += 4;
         out[0]=ox; out[1]=oy; out[2]=oz;
         normal += 4;
+        dst += 4;
         out += 4;
     }
-    arg0->unk14 = normals;
     arg0->vertices = vertices;
+    arg0->unk14 = normals;
     OSRestoreInterrupts(level);
 }
 
@@ -3652,7 +3656,7 @@ h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**
 for(i=0,off=0;i<M2C_FIELD(data,s16*,6);i++,off+=16) {
 u8 *p=M2C_FIELD(data,u8**,24)+off;
 h3=M2C_FIELD(p,s16*,0); M2C_FIELD(p,s16*,0)=__lhbrx(&h3,0);
-/* The remaining fourteen byte fields require no endian conversion. */
+for(j=0;j<14;j++) { p[j+2]=*&p[j+2]; }
 }
 *(void**)arg0=data; M2C_FIELD(arg0,void**,4)=arg1;
 return 1;
@@ -12374,55 +12378,55 @@ void fn_803A0234(const s32 *arg0, s32 arg1, s32 arg2) {
     s32 i;
 
     rmode = fn_8039C840();
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0x14) = arg1;
-    addr = arg1 + M2C_FIELD(lbl_8056EAF0, s32 *, 0xC);
+    ((s32 *)lbl_8056EAF0)[5] = arg1;
+    addr = arg1 + ((s32 *)lbl_8056EAF0)[3];
     size = ((M2C_FIELD(rmode, u16 *, 4) + 15) & 0xFFF0) * M2C_FIELD(rmode, u16 *, 8) * sizeof(u16);
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0) = addr;
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0x18) = arg2;
+    ((s32 *)lbl_8056EAF0)[0] = addr;
+    ((s32 *)lbl_8056EAF0)[6] = arg2;
     addr += size;
-    M2C_FIELD(lbl_8056EAF0, s32 *, 4) = addr;
+    ((s32 *)lbl_8056EAF0)[1] = addr;
     addr += size;
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0x20) = addr;
+    ((s32 *)lbl_8056EAF0)[8] = addr;
     addr += arg0[2];
     if (arg0[3] > 0) {
-        M2C_FIELD(lbl_8056EAF0, s32 *, 0x24) = addr;
+        ((s32 *)lbl_8056EAF0)[9] = addr;
         addr += arg0[3];
     } else {
-        M2C_FIELD(lbl_8056EAF0, s32 *, 0x24) = 0;
+        ((s32 *)lbl_8056EAF0)[9] = 0;
     }
     if (arg0[4] > 0) {
-        M2C_FIELD(lbl_8056EAF0, s32 *, 0x28) = addr;
+        ((s32 *)lbl_8056EAF0)[10] = addr;
         addr += arg0[4];
     } else {
-        M2C_FIELD(lbl_8056EAF0, s32 *, 0x28) = 0;
+        ((s32 *)lbl_8056EAF0)[10] = 0;
     }
     if (arg0[5] > 0) {
-        M2C_FIELD(lbl_8056EAF0, s32 *, 0x2C) = addr;
+        ((s32 *)lbl_8056EAF0)[11] = addr;
         addr += arg0[5];
     } else {
-        M2C_FIELD(lbl_8056EAF0, s32 *, 0x2C) = 0;
+        ((s32 *)lbl_8056EAF0)[11] = 0;
     }
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0x34) = addr + 0x3000;
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0x30) = addr;
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0x38) = addr + 0x6000;
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0x3C) = addr + 0x6400;
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0x1C) = addr + 0x7400;
-    GXInit(M2C_FIELD(lbl_8056EAF0, s32 *, 0x18), arg0[0]);
+    ((s32 *)lbl_8056EAF0)[13] = addr + 0x3000;
+    ((s32 *)lbl_8056EAF0)[12] = addr;
+    ((s32 *)lbl_8056EAF0)[14] = addr + 0x6000;
+    ((s32 *)lbl_8056EAF0)[15] = addr + 0x6400;
+    ((s32 *)lbl_8056EAF0)[7] = addr + 0x7400;
+    GXInit(((s32 *)lbl_8056EAF0)[6], arg0[0]);
     fn_80386300();
     q = lbl_803DB880;
     fn_803864E0(&q);
-    fn_80314450(M2C_FIELD(lbl_8056EAF0, s32 *, 4), 1);
+    fn_80314450(((s32 *)lbl_8056EAF0)[1], 1);
     fn_80314430(0);
-    fn_802BC580(M2C_FIELD(lbl_8056EAF0, s32 *, 4));
+    fn_802BC580(((s32 *)lbl_8056EAF0)[1]);
     fn_802BC460();
     for (i = 0; i < 100; i++) {
         fn_802BB4A0();
     }
-    M2C_FIELD(lbl_8056EAF0, s32 *, 0x10) = fn_802BC670();
+    ((s32 *)lbl_8056EAF0)[4] = fn_802BC670();
     fn_8039AAF8();
-    s.ptr[0] = M2C_FIELD(lbl_8056EAF0, s32 *, 0x24);
-    s.ptr[1] = M2C_FIELD(lbl_8056EAF0, s32 *, 0x28);
-    s.ptr[2] = M2C_FIELD(lbl_8056EAF0, s32 *, 0x2C);
+    s.ptr[0] = ((s32 *)lbl_8056EAF0)[9];
+    s.ptr[1] = ((s32 *)lbl_8056EAF0)[10];
+    s.ptr[2] = ((s32 *)lbl_8056EAF0)[11];
     s.size[0] = arg0[3];
     s.size[1] = arg0[4];
     s.size[2] = arg0[5];
@@ -19515,10 +19519,10 @@ s32 fn_803AE4B4(void *arg0, void *arg1) {
     s32 fn_8021C530(u8 *, s32);
     unsigned long strlen(const char *);
     extern u8 *lbl_8056FC10;
-    s32 *node;
     s32 *slot;
     s32 hash;
     s32 *p;
+    s32 *node;
 #define str ((const char *)arg1)
 
     if (str[0] == 0) {
