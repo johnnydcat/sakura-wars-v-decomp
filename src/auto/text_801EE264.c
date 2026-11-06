@@ -155,6 +155,75 @@ extern "C" void *fn_801EE31C(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma use_lmw_stmw on
+extern "C" s32 fn_801EE7A8(void *arg0, void **arg1, s32 arg2, s32 arg3) {
+M2C_UNK fn_803AD26C(void *);
+u64 fn_803AD5E0(s32,s32);
+u64 fn_803AD7F8(u64 *);
+u64 fn_803ADAB8(u64 *,void *);
+s32 fn_803AD4A0(u64 *);
+u32 fn_801EFBF8(void *, Word *);
+M2C_UNK fn_8037D0E8(void *,s32);
+void *fn_803ACD98(void **, char *, s32, s32);
+s32 strlen(const char *);
+extern u8 lbl_803C6B18[];
+Word root, year, month, item;
+Word t1,t2,t3,t4,t5,t6,t7,t8,copy,t9,t10,t11,t12,t13,t14;
+s32 count;
+s32 y;
+s32 n;
+s32 prio;
+s32 result;
+s32 i;
+s32 len;
+void *p;
+void *q;
+fn_803AD26C(&root); fn_803AD26C(&year); fn_803AD26C(&month); fn_803AD26C(&item);
+y=arg2/100;
+arg2=arg2%100;
+if(arg2>=90)arg2=90;
+t1.v=fn_803AD5E0((s32)arg0+0x48,0); root=t1;
+t2.v=fn_803AD5E0((s32)&root,0); year=t2;
+n=0;
+while(t4.v=fn_803ADAB8(&year.v,lbl_803C6B18+0x78), y!=t4.i.lo){
+t3.v=fn_803AD7F8(&year.v); n++; year=t3;
+if(n==fn_803AD4A0(&root.v)) return -1;
+}
+t5.v=fn_803AD5E0((s32)&year,0); month=t5;
+n=0;
+while(t7.v=fn_803ADAB8(&month.v,lbl_803C6B18+0x7E), arg2!=t7.i.lo){
+t6.v=fn_803AD7F8(&month.v); n++; month=t6;
+if(n==fn_803AD4A0(&year.v)) return -1;
+}
+count=fn_803AD4A0(&month.v);
+prio=-1;
+result=-1;
+for(i=0;i<count;i++){
+t8.v=fn_803AD5E0((s32)&month,i); item=t8; copy=t8;
+if(fn_801EFBF8(arg0,&copy)){
+y=0; n=0;
+t9.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x85);
+if(t9.i.lo<=arg3){t10.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x8C);if(t10.i.lo>=arg3)n=1;}
+if(n){t11.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91);if(t11.i.lo>prio)y=1;}
+if(y){
+t12.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x96); result=t12.i.lo;
+t13.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x91); prio=t13.i.lo;
+t14.v=fn_803ADAB8(&item.v,lbl_803C6B18+0x9B); y=t14.i.lo;
+p=*arg1;
+if(p && (M2C_FIELD(p,s32*,8)-=1)==0) fn_8037D0E8(p,0);
+if(y && *(char *)y){
+len=strlen((char *)y);
+if(y==0 || len<=0) q=NULL; else q=fn_803ACD98(arg1,(char *)y,len,0);
+*arg1=q;
+} else *arg1=NULL;
+}
+}
+}
+return result;
+}
+#pragma use_lmw_stmw reset
+
 #pragma cplusplus off
 u32 fn_801EEAF0(void *arg0, void **arg1) {
     typedef union {
