@@ -13455,7 +13455,7 @@ M2C_UNK fn_800BDBD8(M2C_UNK arg0, M2C_UNK arg1) {
     }
     i = 0;
     while (i < n) {
-        M2C_FIELD(p, u8 *, 0x56 + i++) = 1;
+        M2C_FIELD(p + i++, u8 *, 0x56) = 1;
     }
     fn_800BD5F4(p);
     M2C_FIELD(p, s32 *, 0x84) = 1;
