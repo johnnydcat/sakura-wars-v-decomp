@@ -333,12 +333,7 @@ void *fn_8007FA0C(void *arg0, void *arg1, s32 arg2) {
 
     node = M2C_FIELD(arg1, void **, 0x21C);
     while (node != NULL) {
-        if ((u32) (arg2 + 0x10000) == 0xFFFF) {
-            return node;
-        }
-        if ((u32) arg2 == M2C_FIELD(node, u32 *, 0xA0)) {
-            return node;
-        }
+        if ((u32) (arg2 + 0x10000) == 0xFFFF || (u32) arg2 == M2C_FIELD(node, u32 *, 0xA0)) return node;
         node = M2C_FIELD(node, void **, 0x21C);
     }
     return NULL;
