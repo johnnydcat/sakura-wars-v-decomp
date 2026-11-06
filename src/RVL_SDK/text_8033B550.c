@@ -2325,7 +2325,7 @@ void fn_80340080(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 
 void fn_803407C0(void) {
-    M2C_UNK fn_803407D0(M2C_UNK, M2C_UNK);
+    void fn_803407D0(s32, u32);
     fn_803407D0(0, 0);
 }
 
@@ -10828,6 +10828,98 @@ u32 fn_80359390(void) {
 #pragma dont_inline reset
 }
 
+void SIInterruptHandler(s32 arg0, s32 arg1) {
+ extern SiPacket Packet_804F72E0[4];
+ extern s32 Si_80435820[];
+ extern u32 Type_80435838[4];
+ extern u32 lbl_80570820;
+ u32 fn_802BC680(void);
+ u32 fn_80359390(void);
+ s32 fn_80359B40(s32,void *,s32,void *,s32,void *);
+ void fn_8034B0C0(void *);
+ s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
+ void GetTypeCallback(s32,s32);
+ u64 __OSGetSystemTime(void);
+ s32 OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(s32);
+ u8 *packet=(u8 *)Packet_804F72E0;
+ u32 status=*(volatile u32 *)0xCD006434;
+ s32 i;
+ if((status&0xC0000000U)==0xC0000000U) {
+  s32 oldChan=Si_80435820[0];
+  u32 result=fn_80359390();
+  void (*cb)(s32,u32,s32)=(void (*)(s32,u32,s32))Si_80435820[4];
+  s32 chan=oldChan;
+  Si_80435820[4]=0;
+  for(i=0;i<4;i++) {
+   SiPacket *p;
+   chan++;
+   chan%=4;
+   p=&Packet_804F72E0[chan];
+   if(p->chan!=-1) {
+    s64 now=(s64)((u64 (*)(void))__OSGetSystemTime)();
+    s64 fire=*(s64 *)((u8 *)p+0x18);
+    if(now>=fire) {
+     if(fn_80359B40(p->chan,p->output,p->outputBytes,p->input,p->inputBytes,p->callback)!=0) {
+      fn_8034B0C0(packet+0xC0+chan*0x30);
+      p->chan=-1;
+     }
+     break;
+    }
+   }
+  }
+  if(cb) cb(oldChan,result,arg1);
+  *(volatile u32 *)0xCD006438&=0x0F000000>>(oldChan*8);
+  if(Type_80435838[oldChan]==0x80U) {
+   s32 busy=0;
+   if(Packet_804F72E0[oldChan].chan!=-1) busy=1;
+   else if(Si_80435820[0]==oldChan) busy=1;
+   if(!busy) SITransfer(oldChan,&lbl_80570820,1,&Type_80435838[oldChan],3,(void *)GetTypeCallback,(s64)(u32)((((*(u32 *)0x800000F8>>2)/125000)*65)/8));
+  }
+ }
+ if((status&0x18000000U)==0x18000000U) {
+  u32 count=fn_802BC680()+1;
+  u32 mask=(Si_80435820[1]>>16)&0x3FF;
+  u32 *counts=(u32 *)(packet+0x1B0);
+  u32 *types=Type_80435838;
+  u32 *regs=(u32 *)0xCD006400;
+  u32 *rec=(u32 *)(packet+0x180);
+  u32 *flag=(u32 *)(packet+0x1A0);
+  for(i=0;i<4;i++) {
+   u32 irq;
+   s32 level;
+   s32 got;
+   level=OSDisableInterrupts();
+   irq=(*(volatile u32 *)0xCD006438)>>((3-i)*8);
+   if((irq&8)&&!(*types&0x80)) *types=8;
+   OSRestoreInterrupts(level);
+   got=0;
+   if(irq&0x20) {
+    rec[0]=regs[1];
+    rec[1]=regs[2];
+    *flag=1;
+    got=1;
+   }
+   if(got) *counts=count;
+   types++;
+   regs+=3;
+   rec+=2;
+   flag++;
+   counts++;
+  }
+  counts=(u32 *)(packet+0x1B0);
+  if((Si_80435820[1]&(0x80000000U>>24))&&(counts[0]==0||(mask>>1)+counts[0]<count)) return;
+  if((Si_80435820[1]&(0x80000000U>>25))&&(counts[1]==0||(mask>>1)+counts[1]<count)) return;
+  if((Si_80435820[1]&(0x80000000U>>26))&&(counts[2]==0||(mask>>1)+counts[2]<count)) return;
+  if((Si_80435820[1]&(0x80000000U>>27))&&(counts[3]==0||(mask>>1)+counts[3]<count)) return;
+  counts[0]=0;counts[1]=0;counts[2]=0;counts[3]=0;
+  {
+   void (**cbs)(s32,s32)=(void (**)(s32,s32))(packet+0x1C0);
+   for(i=0;i<4;i++) if(cbs[i]) cbs[i](arg0,arg1);
+  }
+ }
+}
+
 #pragma push
 #pragma dont_inline on
 #pragma cplusplus on
@@ -11452,12 +11544,10 @@ M2C_UNK DCFlushRangeNoSync(void*,u32);
 
 void DCInvalidateRange(void*,u32);
 M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
-s32 first=lbl_80570850*0x600;
-s32 second=lbl_8057084C*0x600;
-lbl_80570868=lbl_804F7600+first;
-lbl_80570860=lbl_804F8800+first;
-lbl_80570864=lbl_804F7600+second;
-lbl_8057085C=lbl_804F8800+second;
+lbl_80570868=lbl_804F7600+lbl_80570850*0x600;
+lbl_80570860=lbl_804F8800+lbl_80570850*0x600;
+lbl_80570864=lbl_804F7600+lbl_8057084C*0x600;
+lbl_8057085C=lbl_804F8800+lbl_8057084C*0x600;
 lbl_80570858=lbl_804F9A00+lbl_80570850*0x480;
 lbl_80570854=lbl_804F9A00+lbl_8057084C*0x480;
 if(lbl_80570880) {if((u32)lbl_805708A8==2) {void *channels[4];u8 *p=lbl_804F7600+0+lbl_80570848*1536;
