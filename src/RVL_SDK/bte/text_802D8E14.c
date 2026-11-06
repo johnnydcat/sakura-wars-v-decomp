@@ -1990,6 +1990,28 @@ M2C_FIELD(lbl_804D8ED8,s32*,0x568)=arg0;
 return old;
 }
 
+s32 fn_802E223C(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
+ extern u8 lbl_8041BB2C[];
+ extern u8 lbl_8041BB6C[];
+ s16 *fn_802D5A20(s32);
+ void fn_802EDCC4(BteCommandPacket *,s32,s32,u8 *);
+ s16 *p;
+ if(lbl_804D8ED8[0x27C0]>=4U) fn_802D87C0((void*)0xD0003,lbl_8041BB2C,arg0,arg1);
+ if(lbl_804D8ED8[0x650]!=0) {
+  if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void*)0xD0003,lbl_8041BB6C);
+  return 2;
+ }
+ p=fn_802D5A20((u16)(arg1+0xB));
+ if(p) {
+  M2C_FIELD(lbl_804D8ED8,s32*,0x61C)=arg3;
+  if(arg3!=0) lbl_804D8ED8[0x650]=1;
+  fn_802EDCC4((BteCommandPacket*)p,arg0,arg1,(u8*)arg2);
+  if(arg3!=0) return 1;
+  return 0;
+ }
+ return 3;
+}
+
 void *fn_802E2338(s32 arg0, s16 arg1, s32 arg2) {
     void *memcpy(void *, const void *, u32);
     extern u8 lbl_804D8ED8[];
