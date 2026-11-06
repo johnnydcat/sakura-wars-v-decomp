@@ -4776,7 +4776,7 @@ void fn_802E9950(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 9) == 1) {
         fn_802E72CC(a, b);
     } else {
-        fn_802E56E0(a, b);
+        fn_802E56E0(a, b, M2C_FIELD(arg0, u8 *, 9));
     }
 }
 
@@ -7421,7 +7421,8 @@ void *fn_802F3ED0(u8 *arg0) {
     len = hdr[10] + (hdr[11] << 8);
     M2C_FIELD(lbl_804DBFA0, void **, 0x7BC) = 0;
     flag = (handle >> 12) & 3;
-    if (!(link = fn_802F55A4(handle & 0xFFF))) {
+    link = fn_802F55A4(handle & 0xFFF);
+    if (!link) {
         return arg0;
     }
     if (flag == 2) {
@@ -7432,28 +7433,31 @@ void *fn_802F3ED0(u8 *arg0) {
         M2C_FIELD(link, u8 **, 0x50) = arg0;
         ret = arg0;
         M2C_FIELD(lbl_804DBFA0, void **, 0x7BC) = link;
-    } else if ((ret = M2C_FIELD(link, u8 **, 0x50)) != 0) {
-        ohdr = ret + M2C_FIELD(ret, u16 *, 4);
-        olen = ohdr[10] + (ohdr[11] << 8);
-        if (olen + len <= 0x69F) {
-            M2C_FIELD(lbl_804DBFA0, void **, 0x7BC) = link;
-            if (M2C_FIELD(arg0, u16 *, 2) > 4U) {
-                memcpy(ret + 8 + M2C_FIELD(ret, u16 *, 4) + M2C_FIELD(ret, u16 *, 2),
-                       arg0 + 0xC + M2C_FIELD(arg0, u16 *, 4), M2C_FIELD(arg0, u16 *, 2) - 4);
-                M2C_FIELD(ret, u16 *, 2) = M2C_FIELD(arg0, u16 *, 2) + M2C_FIELD(ret, u16 *, 2) - 4;
-            }
-            fn_802D5CB0((s32)arg0);
-            olen += len;
-            ohdr[10] = olen;
-            ohdr[11] = olen >> 8;
-        } else {
-            if (lbl_804DBFA0[0] >= 2U) fn_802D8780((void *)0x80001, lbl_8041E7D0);
-            fn_802D5CB0(M2C_FIELD(link, s32 *, 0x50));
-            ret = 0;
-            M2C_FIELD(link, void **, 0x50) = 0;
-        }
     } else {
-        ret = 0;
+        ret = M2C_FIELD(link, u8 **, 0x50);
+        if (ret) {
+            ohdr = ret + M2C_FIELD(ret, u16 *, 4);
+            olen = ohdr[10] + (ohdr[11] << 8);
+            if (olen + len <= 0x69F) {
+                M2C_FIELD(lbl_804DBFA0, void **, 0x7BC) = link;
+                if (M2C_FIELD(arg0, u16 *, 2) > 4U) {
+                    memcpy(ret + 8 + M2C_FIELD(ret, u16 *, 4) + M2C_FIELD(ret, u16 *, 2),
+                           arg0 + 0xC + M2C_FIELD(arg0, u16 *, 4), M2C_FIELD(arg0, u16 *, 2) - 4);
+                    M2C_FIELD(ret, u16 *, 2) = M2C_FIELD(arg0, u16 *, 2) + M2C_FIELD(ret, u16 *, 2) - 4;
+                }
+                fn_802D5CB0((s32)arg0);
+                olen += len;
+                ohdr[10] = olen;
+                ohdr[11] = olen >> 8;
+            } else {
+                if (lbl_804DBFA0[0] >= 2U) fn_802D8780((void *)0x80001, lbl_8041E7D0);
+                fn_802D5CB0(M2C_FIELD(link, s32 *, 0x50));
+                ret = 0;
+                M2C_FIELD(link, void **, 0x50) = 0;
+            }
+        } else {
+            ret = 0;
+        }
     }
     if (!ret) {
         fn_802D5CB0((s32)arg0);
@@ -9951,12 +9955,11 @@ fn_802FD638(arg0,(s32)buffer);
 void fn_802FBB48(void *arg0,s32 arg1,void *arg2) {
 u8 fn_802FCEBC(u16,u8 *,u8);
 M2C_UNK fn_802FD638(void *,s32);
-u32 len;
 u32 credit;
+u32 len;
 s32 direction;
 u8 flag;
 u8 *tail,*out,*header;
-s32 channel=arg1;
 BtePacket *p=arg2;
 direction=M2C_FIELD(arg0,u8 *,0x6D);
 if(direction)direction=1;
@@ -9964,12 +9967,12 @@ flag=(direction<<1)&0xFE;
 len=p->offset-3;
 p->offset=len;
 if(p->length>127)p->offset=len-1;
-if(channel)credit=(u8)p->layer;
+if(arg1)credit=(u8)p->layer;
 else credit=0;
 if(credit){len=p->offset-1;p->offset=len;}
-header=(u8 *)p+p->offset;
+header=p->data+p->offset-8;
 out=header+8;
-*out++=flag|1|((channel&255)<<2);
+*out++=flag|1|((arg1&255)<<2);
 *out++=(credit?0x10:0)|0xEF;
 
 len=p->length;
