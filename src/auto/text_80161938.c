@@ -4,7 +4,6 @@ typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
 static inline QuatA040 conjugateA040(const QuatA040 *q) {
  QuatA040 r; r.x=-q->x; r.y=-q->y; r.z=-q->z; r.w=q->w; return r;
 }
-static inline void setA040(QuatA040 *q, f32 w, f32 x, f32 y, f32 z) { q->z=z; q->y=y; q->x=x; q->w=w; }
 static inline void assignA040(QuatA040 *q, const QuatA040 *r) { q->x=r->x; q->y=r->y; q->z=r->z; q->w=r->w; }
 extern void *lbl_8056FFE8;
 void *fn_8019F284(void *, s32);
@@ -4023,7 +4022,8 @@ void *manager;
 s32 active;
 u32 index;
 void *lookup;
-f32 one,zero;
+f32 one;
+f64 zero;
 manager=lbl_8056FFBC;
 data=M2C_FIELD(manager,void**,0x50);
 if(data)entry=M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C;else entry=NULL;
@@ -4053,7 +4053,7 @@ fn_80170FD4(arg0,0);
 } else goto reset;
 } else {
 reset:
-one=lbl_80573204;zero=lbl_80573200;
+zero=lbl_80573200;one=lbl_80573204;
 M2C_FIELD(arg0,f32*,0x90)=zero;
 M2C_FIELD(arg0,f32*,0x8C)=zero;
 M2C_FIELD(arg0,f32*,0x88)=zero;
@@ -4612,6 +4612,97 @@ void fn_801744FC(void *arg0) {
     M2C_FIELD(t, f32 *, 0x48) = a[2];
     M2C_FIELD(t, f32 *, 0x4C) = a[3];
     M2C_FIELD(t, s32 *, 0x6C) = 1;
+}
+
+void fn_801746AC(void *arg0) {
+    extern const f32 lbl_80573278;
+    M2C_UNK fn_8039E5C8(void *, void *, void *);
+    M2C_UNK fn_8039E750(void *, void *, void *);
+    M2C_UNK fn_803A1240();
+    f32 fn_80377728(void *, void *);
+    void fn_80371F58(void *, void *);
+    void *g;
+    void *s;
+    u8 *base;
+    u8 *p;
+    void *m;
+    QuatA040 qa;
+    QuatA040 qb;
+    QuatA040 t1;
+    QuatA040 t2;
+    s32 d;
+    s32 r;
+
+    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80573278;
+    fn_8016F920(arg0, 0);
+    M2C_FIELD(arg0, s32 *, 0x60) = 5;
+    if (M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x3B8) == 3) {
+        return;
+    }
+    p = M2C_FIELD(arg0, u8 **, 0x50);
+    base = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u8 **, 0x238) + 0x348;
+    {
+        f32 *v = (f32 *)(M2C_FIELD(p, s32 *, 0xE8) ? p + 0x110 : p + 0x90);
+        M2C_FIELD(arg0, f32 *, 0xD0) = v[0];
+        M2C_FIELD(arg0, f32 *, 0xD4) = v[1];
+        M2C_FIELD(arg0, f32 *, 0xD8) = v[2];
+        M2C_FIELD(arg0, f32 *, 0xDC) = v[3];
+    }
+    g = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    s = M2C_FIELD(g, void **, 0x46C);
+    if (s != NULL) {
+        fn_801C8D28(s);
+        m = (u8 *)s + 0x150;
+    } else {
+        fn_801C8D28(g);
+        m = (u8 *)g + 0x150;
+    }
+    fn_8039E5C8((u8 *)arg0 + 0xE0, m, base + 0x10);
+    p = M2C_FIELD(arg0, u8 **, 0x50);
+    M2C_FIELD(arg0, f32 *, 0xC8) = fn_80377728(M2C_FIELD(p, s32 *, 0xE8) ? p + 0x100 : p + 0x50,
+                                               M2C_FIELD(p, s32 *, 0xE8) ? p + 0x110 : p + 0x90);
+    M2C_FIELD(arg0, f32 *, 0xCC) = fn_80377728(base, base + 0x10);
+    p = M2C_FIELD(arg0, u8 **, 0x50);
+    fn_803A1240(&t1, M2C_FIELD(p, s32 *, 0xE8) ? p + 0x100 : p + 0x50,
+                     M2C_FIELD(p, s32 *, 0xE8) ? p + 0x110 : p + 0x90);
+    qa = t1;
+    fn_803A1240(&t2, base, base + 0x10);
+    qb = t2;
+    g = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    s = M2C_FIELD(g, void **, 0x46C);
+    if (s != NULL) {
+        fn_801C8D28(s);
+        m = (u8 *)s + 0x150;
+    } else {
+        fn_801C8D28(g);
+        m = (u8 *)g + 0x150;
+    }
+    fn_8039E750(&qb, m, &qb);
+    fn_80371F58((u8 *)arg0 + 0x98, &qa);
+    fn_80371F58((u8 *)arg0 + 0xA8, &qb);
+    if (!fn_801C113C(M2C_FIELD(lbl_8056FFBC, void **, 0x68))) {
+        d = M2C_FIELD(arg0, s32 *, 0xAC) - M2C_FIELD(arg0, s32 *, 0x9C);
+        r = (d < 0) ? ((d & 0xFFFF) | 0xFFFF0000) : (d & 0xFFFF);
+        if (r >= 0x8000) {
+            r = r - 0x10000 + 1;
+        } else if (r < -0x8000) {
+            r = r + 0x10000 - 1;
+        }
+        if (r >= 0) {
+            M2C_FIELD(arg0, s32 *, 0xBC) = r - 0x10000;
+        } else {
+            M2C_FIELD(arg0, s32 *, 0xBC) = r + 0x10000;
+        }
+    } else {
+        d = M2C_FIELD(arg0, s32 *, 0xAC) - M2C_FIELD(arg0, s32 *, 0x9C);
+        r = (d < 0) ? ((d & 0xFFFF) | 0xFFFF0000) : (d & 0xFFFF);
+        if (r >= 0x8000) {
+            r = r - 0x10000 + 1;
+        } else if (r < -0x8000) {
+            r = r + 0x10000 - 1;
+        }
+        M2C_FIELD(arg0, s32 *, 0xBC) = r;
+    }
 }
 
 #pragma dont_inline reset
