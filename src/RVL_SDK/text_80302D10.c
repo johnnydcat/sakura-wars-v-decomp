@@ -6739,7 +6739,7 @@ return result;
 s32 fn_8030F680(const char *dname, void *names, u32 *num, s32 cb, s32 ctx) {
 extern s32 hId_805705BC;
 extern s32 __fsFd_8056F7A8;
-extern M2C_UNK _isfsFuncCb[];
+extern M2C_UNK _isfsFuncCb(s32, void *);
 u32 strnlen(const char *, u32);
 void *iosAllocAligned(s32, s32, s32);
 s32 fn_8033CA70(s32,s32,s32,s32,void *,M2C_UNK *,void *);
