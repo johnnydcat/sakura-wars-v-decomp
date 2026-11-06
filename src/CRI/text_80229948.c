@@ -15356,7 +15356,7 @@ void fn_8024EA40(void *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void fn_8024EAFC(void *arg0) {
-    M2C_UNK fn_802868F8(s32);
+    M2C_UNK fn_802868F8();
     fn_802868F8(M2C_FIELD(arg0, s32 *, 0xC8));
 }
 
