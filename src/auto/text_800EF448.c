@@ -29296,6 +29296,8 @@ void fn_80128138(void *arg0) {
     fn_801AF97C(obj, 0);
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_80128244(void *arg0) {
     extern const f32 lbl_80572A90;
     extern const f32 lbl_80572A6C;
@@ -29348,6 +29350,7 @@ void fn_80128244(void *arg0) {
         }
     }
 }
+#pragma pop
 
 static inline void *fn_8012841C_GetTarget(void *sub) {
     void *p = *(void **)((u8 *)sub + 0x28);
