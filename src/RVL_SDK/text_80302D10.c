@@ -2462,6 +2462,7 @@ fn_8030C880(0);
 fn_8030C0A0(M2C_FIELD(bootInfo_80570528,void**,0x38),((lbl_804E5D00[2]<< (~__DVDLayoutFormat&2))+31)&~31,lbl_804E5D00[1]>>__DVDLayoutFormat,(void(*)(void))fn_80304850);
 }else{((void(*)(s32,s32,s32))fn_803044A0)(0x27,0,0);DVDLowRequestError(fn_80304D30);}
 }
+#pragma opt_common_subs reset
 
 #pragma push
 #pragma switch_tables on
