@@ -2,6 +2,29 @@
 #include "common.h"
 extern const f32 lbl_803D84A0[];
 extern u16 lbl_80424088[];
+#pragma cplusplus on
+struct Rect32 { f32 l,t,r,b; };
+struct Reader32 { u16 *p; u16 (Reader32::*next)(); };
+struct Context32 { void *writer; u16 *p; s32 a,b,first; };
+struct Font32 {
+virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+virtual s32 width(u16);
+u16 (Reader32::*next)();
+};
+struct Processor32 { virtual void v00(); virtual void v04(); virtual s32 process(Rect32 *,u16,Context32 *); };
+extern "C" Font32 *fn_8032FA00(void *);
+extern "C" Processor32 *fn_803353B0(void *);
+extern "C" f32 fn_80335280(void *);
+extern "C" f32 fn_80335340(void *);
+extern "C" f32 fn_80330680(void *);
+extern "C" s32 fn_803308C0(void *);
+extern "C" f32 fn_803308D0(void *);
+extern "C" void fn_80330A30(void *,f32);
+extern "C" f32 fn_80330A70(void *);
+#pragma cplusplus reset
 
 typedef struct Color8032B814 {
     u8 c[4];
