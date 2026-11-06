@@ -10439,7 +10439,7 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
 extern const f32 lbl_80571E40,lbl_80571E80;
-void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
+void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 packed,flags,color;u8 ch; f32 d,c,b,a;
 fn_800B071C(table,arg1);
 if(index<0 || index>=(s32)fn_800B0960(table))return 0;
 width=0;lines=1;maxwidth=0;
@@ -12556,8 +12556,8 @@ M2C_FIELD(arg0,s32*,0x7C)=i-1;
 M2C_FIELD(arg0,s32*,0x80)=fn_8000D7B8((i-1)*0x70);
 q=start;j=0;offset=0;
 while(fn_800C0DF0(arg0,(f32*)&q,(f32*)&dir,hits)){
-{ f32 x=hits[0],y=hits[1]; InitQuadC0658(&v[0],arg0,x,y); }
-{ f32 x=hits[2],y=hits[3]; InitQuadC0658(&v[1],arg0,x,y); }
+{ f32 y=hits[1],x=hits[0]; InitQuadC0658(&v[0],arg0,x,y); }
+{ f32 y=hits[3],x=hits[2]; InitQuadC0658(&v[1],arg0,x,y); }
 if(j>=0 && j<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset);
 CopyQuadC0658(dst,&v[0]);
@@ -18769,6 +18769,27 @@ void fn_800D1F78(void *arg0) {
     }
 }
 
+#pragma dont_inline off
+#pragma global_optimizer off
+void fn_800D1FEC(void *arg0) {
+extern Triple lbl_803ED078;
+s32 state=M2C_FIELD(arg0,s32*,0x4C);
+switch(state) {
+case 0:
+M2C_FIELD(arg0,s32*,0x4C)=state+1;
+M2C_FIELD(arg0,u32*,4)&=~0x80000000;
+M2C_FIELD(arg0,u32*,4)&=~0x10000000;
+M2C_FIELD(arg0,u32*,4)|=0x20000000;
+break;
+case 1:
+if(M2C_FIELD(arg0,u32*,4)&0x10000000) {
+M2C_FIELD(arg0,u32*,4)|=0x80000000;
+SetStateDA7B8(arg0,&lbl_803ED078);
+}
+break;
+}
+}
+#pragma global_optimizer reset
 void fn_800D2064(void *arg0) {
     s32 fn_800D63D8(void);
     void fn_800D2E1C(void *);
