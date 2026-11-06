@@ -18614,10 +18614,9 @@ extern void *lbl_8056FFBC;
 void *p=M2C_FIELD(lbl_8056FFBC,void **,0x68);
 if(arg1>0x79) return;
 switch(arg1) {
-default: break;
-case 9: fn_801AABD8(arg0); break;
 case 2: fn_801AA7DC(arg0,1); break;
 case 3: fn_801AA7DC(arg0,0); break;
+case 9: fn_801AABD8(arg0); break;
 case 10: fn_801AA414(arg0,7); break;
 }
 }
@@ -27813,6 +27812,8 @@ void fn_801BD3B4(void *arg0, s32 arg1) {
 #pragma pop
 
 #pragma opt_common_subs off
+typedef struct Flag801BD6F0 { unsigned int high : 9; unsigned int active : 1; unsigned int low : 22; } Flag801BD6F0;
+
 void fn_801BD6F0(void *arg0) {
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FF88;
