@@ -2602,6 +2602,7 @@ void fn_802C7420(s32 chan, s32 result) {
         cb(chan);
     }
 }
+#pragma pop
 
 #pragma global_optimizer on
 char *fn_802C8BA0(u32 arg0,s32 data) {
