@@ -1217,11 +1217,11 @@ void fn_800B8B6C(void *,f32);
 extern f32 lbl_8057485C,lbl_80574860,lbl_80574864;
 void *p=M2C_FIELD(arg1,void **,0);
 void *q;
-if(p!=NULL) {
+if(p!=0) {
 switch(M2C_FIELD(p,s16 *,2)) {
  default: break;
  case 0:
-if(M2C_FIELD(arg1,void **,12)==NULL) {
+if(M2C_FIELD(arg1,void **,12)==0) {
 q=fn_8000D760(0x134);
 if(q) q=fn_800B8988(q,M2C_FIELD(M2C_FIELD(arg0,void **,0x1140),void **,0x38));
 M2C_FIELD(arg1,void **,12)=q;
