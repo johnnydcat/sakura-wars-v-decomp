@@ -635,7 +635,9 @@ void fn_802946E0(void *arg0) {
 }
 
 #pragma push
-#pragma peephole off
+#pragma global_optimizer off
+#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_802947B0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK fn_80293760(void *);
