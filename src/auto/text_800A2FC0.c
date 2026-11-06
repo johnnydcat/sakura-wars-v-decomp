@@ -32144,7 +32144,7 @@ s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
 }
 
 #pragma use_lmw_stmw on
-void fn_800ED830(u8 *src, s32 count, u8 *dst) {
+void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
     extern M2C_UNK lbl_803BC040[18];
     extern s32 lbl_803BBFBC[];
     extern u8 *lbl_803F77F0[];
