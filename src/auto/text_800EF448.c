@@ -88,6 +88,7 @@ typedef struct { s32 a; s32 b; } Pair;
 typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
 
 typedef struct { f32 x, y, z, w; } UnkVec4_1045;
+typedef struct { UnkVec4_1045 a, b; f32 offset; } Bounds80136CB0;
 extern const UnkVec4_1045 lbl_803BD4B0, lbl_803BD4C0;
 extern const UnkVec4_1045 lbl_803BCF60;
 typedef struct { u8 pad[0x4D4]; u32 kind; } KindView80114908;
@@ -37470,7 +37471,78 @@ static inline u8 *GetMapCell80145F0C(void *map, s16 x, s16 y) {
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 s32 fn_80145F0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    return 0;
+    s16 dx = arg3 - arg1;
+    s16 dy = arg4 - arg2;
+    s16 adx = dx < 0 ? -dx : dx;
+    s16 ady = dy < 0 ? -dy : dy;
+    s16 sx = dx == 0 ? 0 : (dx > 0 ? 1 : -1);
+    s16 sy = dy == 0 ? 0 : (dy > 0 ? 1 : -1);
+    s16 step;
+    s16 x;
+    s16 y;
+    s16 other;
+    s16 cnt;
+    u8 *c1;
+    u8 *c2;
+
+    if (adx >= ady) {
+        step = ady == 0 ? 0 : adx / ady;
+        x = arg1;
+        y = arg2;
+        other = arg2 + sy;
+        cnt = 0;
+        while (x != arg3) {
+            if (cnt == step) {
+                y += sy;
+                other += sy;
+                cnt = 0;
+                c1 = GetMapCell80145F0C(M2C_FIELD(arg0, void **, 0x20), x, y);
+                if (M2C_FIELD(c1, u32 *, 4) & 0x04000000) {
+                    return 0;
+                }
+            } else {
+                cnt++;
+                c1 = GetMapCell80145F0C(M2C_FIELD(arg0, void **, 0x20), x, y);
+                c2 = GetMapCell80145F0C(M2C_FIELD(arg0, void **, 0x20), x, other);
+                if (M2C_FIELD(c1, u32 *, 4) & 0x04000000) {
+                    return 0;
+                }
+                if (M2C_FIELD(c2, u32 *, 4) & 0x04000000) {
+                    return 0;
+                }
+            }
+            x += sx;
+        }
+    } else {
+        step = adx == 0 ? 0 : ady / adx;
+        y = arg2;
+        x = arg1;
+        other = arg1 + sx;
+        cnt = 0;
+        while (y != arg4) {
+            if (cnt == step) {
+                x += sx;
+                other += sx;
+                cnt = 0;
+                c1 = GetMapCell80145F0C(M2C_FIELD(arg0, void **, 0x20), x, y);
+                if (M2C_FIELD(c1, u32 *, 4) & 0x04000000) {
+                    return 0;
+                }
+            } else {
+                cnt++;
+                c1 = GetMapCell80145F0C(M2C_FIELD(arg0, void **, 0x20), x, y);
+                c2 = GetMapCell80145F0C(M2C_FIELD(arg0, void **, 0x20), other, y);
+                if (M2C_FIELD(c1, u32 *, 4) & 0x04000000) {
+                    return 0;
+                }
+                if (M2C_FIELD(c2, u32 *, 4) & 0x04000000) {
+                    return 0;
+                }
+            }
+            y += sy;
+        }
+    }
+    return 1;
 }
 #pragma pop
 
