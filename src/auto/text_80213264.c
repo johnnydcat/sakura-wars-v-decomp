@@ -413,7 +413,7 @@ s32 fn_8021419C(const s32 *arg0) {
 }
 #pragma optimization_level 4
 #pragma opt_prologue reset
-s32 fn_802141F4(u8 *arg0) {
+s32 fn_802141F4(const u32 *arg0) {
     u8 *fn_800A8C9C(u8 *, s32, s32);
     s32 fn_800A6B18();
     s32 fn_800A34C0(s32, u8 *);
@@ -422,10 +422,10 @@ s32 fn_802141F4(u8 *arg0) {
     u32 hi;
     u8 *temp_r31;
 
-    size = M2C_FIELD(arg0, u32 *, 8);
+    size = arg0[2];
     lo = (size >> 24) | ((size >> 8) & 0xFF00);
     hi = (size << 24) | ((size << 8) & 0xFF0000);
-    temp_r31 = fn_800A8C9C(arg0 + (lo | hi) + 0x10, 0x53504552, 0);
+    temp_r31 = fn_800A8C9C((u8 *)arg0 + (lo | hi) + 0x10, 0x53504552, 0);
     return fn_800A34C0(fn_800A6B18(), temp_r31) != 0;
 }
 
