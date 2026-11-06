@@ -1524,6 +1524,8 @@ if(p){delete p;M2C_FIELD(arg0,DelObj ***,0x60)[index]=0;}
 }
 #pragma cplusplus reset
 
+#pragma push
+#pragma scheduling 7400
 extern "C" s32 fn_80156D7C(void *arg0, s32 arg1) {
     extern const s32 lbl_803C01C8[5];
     s32 i;
@@ -1535,6 +1537,7 @@ extern "C" s32 fn_80156D7C(void *arg0, s32 arg1) {
     }
     return -1;
 }
+#pragma pop
 
 #pragma cplusplus reset
 
