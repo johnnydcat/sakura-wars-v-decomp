@@ -130,9 +130,9 @@ struct CharIter {
 struct FontObj80336 {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual s32 lineHeight(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual s32 charWidth(u16);
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual s32 lineHeight();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual s32 charWidth(u16);
     CharReadFn read;
 };
 struct Tagger80336 {
@@ -3261,6 +3261,90 @@ f32 fn_803369B0(void *arg0, s32 arg1, s32 arg2) {
     fn_8032F9B0(&obj, 0);
     return ret;
 }
+
+#pragma cplusplus on
+extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
+    extern const f32 lbl_803D8520[4];
+    TagCtx80336 ctx;
+    CharIter it;
+    f32 r[4];
+    FontObj80336 *font;
+    s32 h;
+    s32 res;
+    f32 x;
+    f32 t;
+    f32 y;
+    u16 c;
+    s32 flag;
+
+    ctx.a = 0;
+    ctx.b = 0;
+    ctx.c = 0;
+    ctx.printer = arg0;
+    ctx.pos = str;
+    {
+        CharReadFn fn = ((FontObj80336 *)fn_8032FA00(arg0))->read;
+        flag = 0;
+        x = lbl_803D8520[0];
+        it.pos = 0;
+        it.read = fn;
+    }
+    rect[0] = x;
+    rect[2] = x;
+    font = (FontObj80336 *)fn_8032FA00(arg0);
+    h = font != NULL ? font->lineHeight() : 0;
+    y = M2C_FIELD(arg0, f32 *, 0x50) + (f32)h * fn_80330690(arg0);
+    rect[1] = lbl_803D8520[0] > y ? y : lbl_803D8520[0];
+    font = (FontObj80336 *)fn_8032FA00(arg0);
+    h = font != NULL ? font->lineHeight() : 0;
+    y = M2C_FIELD(arg0, f32 *, 0x50) + (f32)h * fn_80330690(arg0);
+    rect[3] = lbl_803D8520[0] < y ? y : lbl_803D8520[0];
+    it.pos = str;
+    c = (it.*it.read)();
+    while ((it.pos - str) / 2 <= maxLen) {
+        if (c < 0x20) {
+            r[0] = x;
+            r[1] = lbl_803D8520[0];
+            r[2] = lbl_803D8520[0];
+            r[3] = lbl_803D8520[0];
+            ctx.pos = it.pos;
+            ctx.c = flag == 0;
+            fn_80330A30(arg0, x);
+            res = M2C_FIELD(arg0, Tagger80336 **, 0x5C)->process(r, c, &ctx);
+            it.pos = ctx.pos;
+            rect[0] = rect[0] > r[0] ? r[0] : rect[0];
+            rect[1] = rect[1] > r[1] ? r[1] : rect[1];
+            rect[2] = rect[2] < r[2] ? r[2] : rect[2];
+            rect[3] = rect[3] < r[3] ? r[3] : rect[3];
+            x = fn_80330A70(arg0);
+            if (res == 4) {
+                return maxLen;
+            } else if (res == 1) {
+                flag = 0;
+            } else if (res == 2) {
+                flag = 1;
+            } else if (res == 3) {
+                break;
+            }
+        } else {
+            if (flag) {
+                x += M2C_FIELD(arg0, f32 *, 0x4C);
+            }
+            flag = 1;
+            if (fn_803308C0(arg0)) {
+                x += fn_803308D0(arg0);
+            } else {
+                t = fn_80330680(arg0);
+                x += (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c) * t;
+            }
+            if (rect[0] > x) rect[0] = x;
+            if (rect[2] < x) rect[2] = x;
+        }
+        c = (it.*it.read)();
+    }
+    return (it.pos - str) / 2;
+}
+#pragma cplusplus reset
 
 void fn_80336F20(void *arg0, f32 *out, s32 text, s32 count) {
 extern const f32 lbl_803D8520[4];
