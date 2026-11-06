@@ -427,6 +427,10 @@ void fn_802D9828(void *arg0) {
     fn_802E3028(M2C_FIELD(arg0, u8 *, 9), 0, 0);
 }
 
+void fn_802DA2A4(void) {
+ M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(3,0);
+}
+
 void fn_802DA424(void *arg0) {
  extern u8 lbl_804D8AF8[124];
  s16 *fn_802D5A20(M2C_UNK);
