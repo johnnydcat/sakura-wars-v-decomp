@@ -14257,6 +14257,24 @@ break;
 }
 #pragma cplusplus on
 }
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline BOOL Battle_IsSpecialMode(void *mgr) {
+    void *r = M2C_FIELD(mgr, void **, 0x80);
+    BOOL result;
+    if (r == NULL) {
+        result = FALSE;
+    } else {
+        result = FALSE;
+        if ((u32) (M2C_FIELD(r, s32 *, 0x4C) - 5) <= 0xA) {
+            result = TRUE;
+        }
+    }
+    return result;
+}
+#pragma pop
+
 extern "C" s32 fn_801A1DEC(void) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FFC8;
@@ -16161,12 +16179,13 @@ void fn_801A5624(void *arg0) {
  f32 dt;
  void *p;
  void *q;
+ void *seg;
  if (ActorCheck25(arg0)) {
  if(M2C_FIELD(arg0,s32*,0x46C)|| (M2C_FIELD(arg0,u32*,0xA4)&0x02000000)) fn_801C8D28(arg0);
  if(M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),void**,4)==arg0 && *fn_801C116C(arg0)==2) {
  dt=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000?lbl_80573584:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
- if(p) { q=(u8*)M2C_FIELD(p,void**,0x40)+(M2C_FIELD(lbl_8056FF68,u32*,(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)*4)&15)*0x28; }
+ if(p) { seg=M2C_FIELD(p,void**,0x40); q=(u8*)seg+(M2C_FIELD(lbl_8056FF68,u32*,(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)*4)&15)*0x28; }
  else q=0;
  fn_803A12B0(&v,(struct Quat*)((u8*)q+0x10),dt);
  copy=*(struct V4*)&v;
@@ -18613,7 +18632,7 @@ void fn_801AA7DC(void *,s32);
 extern void *lbl_8056FFBC;
 void *p=M2C_FIELD(lbl_8056FFBC,void **,0x68);
 if(arg1>0x79) return;
-switch(arg1) {
+switch((s32)arg1) {
 case 0: case 1: case 4: case 5: case 6: case 7: case 8: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: break;
 case 9: fn_801AABD8(arg0); break;
 case 2: fn_801AA7DC(arg0,1); break;
@@ -23162,7 +23181,7 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-void *owner; s32 id; u32 state; u32 level; void *next; void *e; void *prev; s32 mgr; f32 zero;
+unsigned int state; unsigned int level; void *next; void *e; void *prev; void *owner; s32 id; s32 mgr; f32 zero;
 owner=arg0; id=arg1;
 e=M2C_FIELD(owner,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
