@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern void (*lbl_804178C0[])(s32, u8 *, void *);
 typedef struct DevLruNode { u8 *dev; struct DevLruNode *older; struct DevLruNode *newer; } DevLruNode;
 typedef struct DevLru { u8 pad[0x14]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[6]; } DevLru;
 extern s32 lbl_805703A8;
@@ -3263,19 +3264,20 @@ void fn_802D15A0(u8 *dev) {
  M2C_UNK level;
  u8 *scan;
  u8 **entry;
- u8 *row;
+ u8 *row; s32 offset;
  level=OSDisableInterrupts();
  for(i=0,scan=base;i<10;i++,scan+=12) {
  if(fn_8021864C(*(u8**)(scan+0x6C)+0x40,dev+0x40,6)==0) {
- entry=(u8**)(base+0x6C+i*12);
+ offset=i*12; entry=(u8**)(base+0x6C+offset);
  if(fn_8021864C(**(u8 ***)(base+0x64)+0x40,entry[0]+0x40,6)!=0) {
- ((u8**)entry[1])[2]=entry[2];
- if(fn_8021864C(**(u8 ***)(base+0x68)+0x40,entry[0]+0x40,6)==0) *(u8**)(base+0x68)=entry[1];
- else ((u8**)entry[2])[1]=entry[1];
- entry[2]=*(u8**)(base+0x64);
+ row=base+offset;
+ ((u8**)M2C_FIELD(row,u8**,0x70))[2]=M2C_FIELD(row,u8**,0x74);
+ if(fn_8021864C(**(u8 ***)(base+0x68)+0x40,entry[0]+0x40,6)==0) *(u8**)(base+0x68)=M2C_FIELD(row,u8**,0x70);
+ else ((u8**)M2C_FIELD(row,u8**,0x74))[1]=M2C_FIELD(row,u8**,0x70);
+ M2C_FIELD(row,u8**,0x74)=*(u8**)(base+0x64);
  (*(u8***)(base+0x64))[1]=(u8*)entry;
  *(u8***)(base+0x64)=entry;
- entry[1]=0;
+ M2C_FIELD(row,u8**,0x70)=0;
  }
  break;
  }
