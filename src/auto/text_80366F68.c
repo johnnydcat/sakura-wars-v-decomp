@@ -8931,10 +8931,6 @@ s32 fn_803767F0(void *arg0, void *arg1) {
     return fn_80377D60(0, 0, sp28, sp8) <= M2C_FIELD(arg0, f32 *, 0x20) + M2C_FIELD(arg1, f32 *, 0x20);
 }
 
-#pragma optimization_level 4
-#pragma scheduling on
-#pragma opt_prologue on
-#pragma global_optimizer on
 s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
  f32 fn_80377728(const void *,const void *);
  f32 fn_80377790(void *,void *,f32 *);
