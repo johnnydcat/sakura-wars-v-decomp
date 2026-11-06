@@ -1,5 +1,12 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_80417E30[];
+extern u8 lbl_805703A0,lbl_805703A1,lbl_805703A2,lbl_805703A3;
+u32 OSGetTick(void);
+#pragma push
+#pragma dont_inline off
+static inline u8 WpadRotateByte(s32 value,u8 shift) { return (value<<shift)|(value>>(8-shift)); }
+#pragma pop
 static u16 lbl_804A65E8[60]={0};
 static u8 lbl_804A6660[120]={0};
 static u8 lbl_804A66D8[0x58]={0};
@@ -1617,6 +1624,173 @@ void fn_802BB890(u16 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
 }
 
 #pragma global_optimizer off
+void fn_802BBA30(u8 *rm) {
+ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+ void OSReport(const char *, ...);
+ void OSPanic(const char *, s32, const char *, ...);
+ char *fn_802BAC30(u32);
+ extern char lbl_804168E8[];
+ extern char lbl_8056F610[];
+ extern s32 lbl_805702A4;
+ extern s16 lbl_8057026C,lbl_8057026E;
+ extern volatile u32 lbl_80570270,lbl_80570278,lbl_8057027C;
+ extern s32 lbl_80570290;
+ char *msg = lbl_804168E8;
+ s32 enabled;
+ u32 nonInter;
+ u32 tvInBootrom,tvInGame;
+ void *timing;
+ s32 x,maxX,y,parity,divisor,bottom2,bottom,limit;
+ s32 stride,words,adjustedY,fieldMode;
+ u16 active,py,ph; s16 yo;
+ u32 dirty,ratio,hct,hbe;
+ u16 reg,dcr;
+ s32 top,top2,origin;
+ s32 width;
+ u16 srcWidth,dispWidth,panX,scaledWidth;
+ u8 pitch,offset;
+ enabled=OSDisableInterrupts();
+ nonInter=M2C_FIELD(rm,u32*,0)&3;
+ if(M2C_FIELD(lbl_804A66D8,u32*,0x24)!=nonInter){
+ lbl_80570270=1;
+ M2C_FIELD(lbl_804A66D8,u32*,0x24)=nonInter;
+ }
+ tvInBootrom=*(u32*)0x800000CC;
+ tvInGame=M2C_FIELD(rm,u32*,0)>>2;
+ if(tvInGame==4&&lbl_805702A4==0){
+ lbl_805702A4=1;
+ OSReport(msg+0x3BC);
+ OSReport(msg+0x3E8);
+ OSReport(msg+0x414);
+ OSReport(msg+0x440);
+ OSReport(msg+0x46C);
+ OSReport(msg+0x498);
+ OSReport(msg+0x3BC);
+ }
+ if(((tvInBootrom!=1&&tvInBootrom!=5)&&(tvInGame==1||tvInGame==5))||((tvInBootrom==1||tvInBootrom==5)&&(tvInGame!=1&&tvInGame!=5))){
+ OSPanic(lbl_8056F610,0xA5B,msg+0x4C4,tvInBootrom,tvInGame);
+ }
+ if(tvInGame==0||tvInGame==2) M2C_FIELD(lbl_804A66D8,u32*,0x28)=tvInBootrom;
+ else M2C_FIELD(lbl_804A66D8,u32*,0x28)=tvInGame;
+ M2C_FIELD(lbl_804A66D8,u16*,0)=M2C_FIELD(rm,u16*,0xA);
+ M2C_FIELD(lbl_804A66D8,u16*,2)=M2C_FIELD(lbl_804A66D8,u32*,0x24)==1?(u16)(M2C_FIELD(rm,u16*,0xC)*2):M2C_FIELD(rm,u16*,0xC);
+ M2C_FIELD(lbl_804A66D8,u16*,4)=M2C_FIELD(rm,u16*,0xE);
+ M2C_FIELD(lbl_804A66D8,u16*,0x12)=M2C_FIELD(rm,u16*,4);
+ M2C_FIELD(lbl_804A66D8,u16*,0x14)=M2C_FIELD(rm,u16*,8);
+ M2C_FIELD(lbl_804A66D8,u32*,0x20)=M2C_FIELD(rm,u32*,0x14);
+ M2C_FIELD(lbl_804A66D8,u16*,0x1A)=M2C_FIELD(lbl_804A66D8,u16*,0x12);
+ M2C_FIELD(lbl_804A66D8,u16*,0x1C)=M2C_FIELD(lbl_804A66D8,u16*,0x14);
+ M2C_FIELD(lbl_804A66D8,u16*,0x16)=0;
+ M2C_FIELD(lbl_804A66D8,u16*,0x18)=0;
+ M2C_FIELD(lbl_804A66D8,u16*,6)=M2C_FIELD(lbl_804A66D8,u32*,0x24)==2 ? M2C_FIELD(lbl_804A66D8,u16*,0x1C) : M2C_FIELD(lbl_804A66D8,u32*,0x24)==3 ? M2C_FIELD(lbl_804A66D8,u16*,0x1C) : M2C_FIELD(lbl_804A66D8,s32*,0x20)==0 ? (u16)(M2C_FIELD(lbl_804A66D8,u16*,0x1C)*2) : M2C_FIELD(lbl_804A66D8,u16*,0x1C);
+ M2C_FIELD(lbl_804A66D8,s32*,0x44)=M2C_FIELD(lbl_804A66D8,u32*,0x24)==3;
+ timing=fn_802BAC30(M2C_FIELD(lbl_804A66D8,u32*,0x28)*4+M2C_FIELD(lbl_804A66D8,u32*,0x24));
+ M2C_FIELD(lbl_804A66D8,void**,0x54)=timing;
+ active=M2C_FIELD(timing,u16*,2);
+ x=M2C_FIELD(lbl_804A66D8,s16*,0)+lbl_8057026C;
+ maxX=720-M2C_FIELD(lbl_804A66D8,u16*,4);
+ maxX=x>maxX?maxX:(x<0?0:x);
+ M2C_FIELD(lbl_804A66D8,u16*,8)=maxX;
+ py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
+ parity=py&1;
+ y=(s16)py+yo;
+ fieldMode=M2C_FIELD(lbl_804A66D8,s32*,0x20);
+ divisor=((u32)__cntlzw(fieldMode)>>5)+1;
+ adjustedY=y>parity?y:parity;
+ py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
+ limit=(s16)active*2-parity;
+ origin=yo+(s16)py;
+ top=origin-parity;
+ bottom=(s16)ph+origin-limit;
+ top2=M2C_FIELD(lbl_804A66D8,s16*,2)+yo-parity;
+ bottom2=M2C_FIELD(lbl_804A66D8,s16*,6)+origin-limit;
+ M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
+ M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
+ M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top2)/divisor;
+ M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom2)/divisor;
+ hct=M2C_FIELD(timing,u16*,0x18);
+ hbe=(hct%2)?M2C_FIELD(timing,u16*,0x1A):0;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x32)=hbe+1;
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x40;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x30)=(u16)(hct/2+1)|0x1000;
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x80;
+ reg=M2C_FIELD(lbl_804A6660,u16*,2);
+ dcr=M2C_FIELD(lbl_804A6660,u16*,0x6C);
+ if((u32)(M2C_FIELD(lbl_804A66D8,u32*,0x24)-2)<=1){
+ reg=(reg&~4)|4;
+ if(M2C_FIELD(lbl_804A66D8,u32*,0x28)==8) dcr=dcr&~1;
+ else dcr=(dcr&~1)|1;
+ } else {
+ reg=(reg&~4)|((M2C_FIELD(lbl_804A66D8,u32*,0x24)<<2)&4);
+ dcr=dcr&~1;
+ }
+ reg=(reg&~8)|(M2C_FIELD(lbl_804A66D8,s32*,0x44)<<3);
+ reg=reg&~0x300;
+ if((u32)(M2C_FIELD(lbl_804A66D8,u32*,0x28)-1)<=2) reg|=M2C_FIELD(lbl_804A66D8,u32*,0x28)<<8;
+ dirty=lbl_80570278;
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x40000000;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,2)=reg;
+ lbl_8057027C|=0x200;
+ M2C_FIELD(lbl_804A6660,u16*,0x6C)=dcr;
+ lbl_80570278=dirty;
+ srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);dispWidth=M2C_FIELD(lbl_804A66D8,u16*,4);width=srcWidth;
+ if(M2C_FIELD(lbl_804A66D8,s32*,0x44)) width=(u16)width*2;
+ scaledWidth=width;
+ if(scaledWidth<dispWidth) {
+ ratio=(((u32)scaledWidth<<8)+dispWidth-1)/dispWidth;
+ dirty=lbl_80570278;
+ lbl_8057027C|=0x04000000;lbl_80570278=dirty;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x4A)=ratio|0x1000;
+ lbl_8057027C|=0x80;
+ M2C_FIELD(lbl_804A6660,u16*,0x70)=scaledWidth;
+ lbl_80570278=dirty;
+ } else {
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x4A)=0x100;
+ lbl_8057027C|=0x04000000;lbl_80570278=dirty;
+ }
+ fn_802BB7B0(timing,M2C_FIELD(lbl_804A66D8,u16*,8),M2C_FIELD(lbl_804A66D8,u16*,4));
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x16)=M2C_FIELD(timing,u8*,0xC)|(M2C_FIELD(timing,u16*,0x10)<<5);
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x100000;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x14)=M2C_FIELD(timing,u8*,0xE)|(M2C_FIELD(timing,u16*,0x14)<<5);
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x200000;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x1A)=M2C_FIELD(timing,u8*,0xD)|(M2C_FIELD(timing,u16*,0x12)<<5);
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x40000;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x18)=M2C_FIELD(timing,u8*,0xF)|(M2C_FIELD(timing,u16*,0x16)<<5);
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x80000;
+ stride=(M2C_FIELD(lbl_804A66D8,u16*,0x12)+15)/16;
+ panX=M2C_FIELD(lbl_804A66D8,u16*,0x16);
+ M2C_FIELD(lbl_804A66D8,u8*,0x2C)=stride;
+ if(M2C_FIELD(lbl_804A66D8,s32*,0x20)==0) pitch=stride;else pitch=stride*2;
+ offset=panX%16;
+ words=(srcWidth+offset+15)/16;
+ dirty=lbl_80570278;
+ lbl_8057027C|=0x08000000;
+ M2C_FIELD(lbl_804A66D8,u8*,0x2D)=pitch;
+ M2C_FIELD(lbl_804A66D8,u8*,0x3C)=offset;
+ M2C_FIELD(lbl_804A66D8,u8*,0x2E)=words;
+ M2C_FIELD(lbl_804A6660,u16*,0x48)=((words<<8)&0xff00)|pitch;
+ lbl_80570278=dirty;
+ if(lbl_80570290) fn_802BB500(lbl_804A66D8,lbl_804A66D8+0x34,lbl_804A66D8+0x38,lbl_804A66D8+0x4C,lbl_804A66D8+0x50);
+ fn_802BB890(M2C_FIELD(lbl_804A66D8,u16*,10),M2C_FIELD(lbl_804A66D8,u16*,12),M2C_FIELD(timing,u8*,0),M2C_FIELD(timing,u16*,2),M2C_FIELD(timing,u16*,4),M2C_FIELD(timing,u16*,6),M2C_FIELD(timing,u16*,8),M2C_FIELD(timing,u16*,10),M2C_FIELD(lbl_804A66D8,s32*,0x40));
+ OSRestoreInterrupts(enabled);
+}
+#pragma global_optimizer reset
 void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  extern s16 lbl_8057026C,lbl_8057026E;
@@ -7495,6 +7669,8 @@ void fn_802D25F0(u32 arg0) {
     }
 }
 
+#pragma push
+#pragma peephole on
 void fn_802D2640(u8 *arg0) {
  void fn_802D33E0(s32,...);
  void *fn_802D1110(void*);
@@ -7503,7 +7679,7 @@ void fn_802D2640(u8 *arg0) {
  void OSPanic(const char*,s32,const char*,...);
  extern u8 lbl_80419158[]; extern u8 lbl_804AA480[1872]; extern char lbl_8056F680[6];
  s32 j; s32 type;
- u8 *str=lbl_80419158; u8 *p; u8 *base=&lbl_804AA480[0];
+ const u8 *str=lbl_80419158; u8 *p; u8 *base=lbl_804AA480;
  s32 i; s32 level; u8 *dev; u8 *q;
  type=arg0[0];
  if(type==1) goto case1;
@@ -7519,20 +7695,21 @@ case1:
    fn_802D33E0((s32)(str+0xE9C),p[0],p[1],p[2],p[3],p[4],p[5]);
    fn_802D33E0((s32)(str+0xEC8),p[6],p[7],p[8],p[9],p[10],p[11],p[12],p[13],p[14],p[15],p[16],p[17],p[18],p[19],p[20],p[21]);
    if(dev==0) {
+    u8 *allocated;
     fn_802D33E0((s32)(str+0xF24));
     level=OSDisableInterrupts();
     if(base[0x6E9]==0) {
-     q=base; dev=0;
-     for(j=0;j<10;q+=0x60,j++) if(q[0x13D]==0) {fn_802D33E0((s32)(str+0x2CC),j);q=base+j*0x60;dev=q+0xE4;break;}
-    } else dev=*M2C_FIELD(base,u8***,0x18);
+     q=base; allocated=0;
+     for(j=0;j<10;q+=0x60,j++) if(q[0x13D]==0) {fn_802D33E0((s32)(str+0x2CC),j);allocated=(base+0xE4)+j*0x60;break;}
+    } else allocated=*M2C_FIELD(base,u8***,0x18);
     OSRestoreInterrupts(level);
-    if(dev==0) {
+    if(allocated==0) {
      q=base;
-     for(i=0;i<6;q+=0x60,i++) if(q[0x4FD]==0) {q=base+i*0x60;dev=q+0x4A4;break;}
+     for(i=0;i<6;q+=0x60,i++) if(q[0x4FD]==0) {allocated=(base+0x4A4)+i*0x60;break;}
     }
-    if(dev) {
-     dev[0x5C]=1; dev[0x59]=1;
-     memcpy(dev+0x40,p,6); memcpy(dev+0x46,p+6,0x10);
+    if(allocated) {
+     allocated[0x5C]=1; allocated[0x59]=1;
+     memcpy(allocated+0x40,p,6); memcpy(allocated+0x46,p+6,0x10);
     }
    } else {
     memcpy(dev+0x40,p,6); memcpy(dev+0x46,p+6,0x10);
@@ -7564,8 +7741,7 @@ def:
 end:
   ;
 }
-
-#pragma dont_inline on
+#pragma pop
 void fn_802D29A0(u8 *arg0,s32 arg1,s32 arg2,u8 arg3) {
  void fn_802D33E0(s32,...);
  s32 fn_8021864C(void*,void*,s32);
