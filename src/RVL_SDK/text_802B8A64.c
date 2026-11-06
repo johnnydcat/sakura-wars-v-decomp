@@ -2290,6 +2290,13 @@ M2C_UNK fn_802D02D0(void) {
     return fn_802D0180(1, -1, 0, 1);
 }
 
+void fn_802D0620(void) {
+void fn_802D33E0(s32,...);
+M2C_UNK fn_802D0CC0(void);
+fn_802D33E0((s32)lbl_804199DC);
+fn_802D0CC0();
+}
+
 u16 fn_802D2B30(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -2677,12 +2684,10 @@ s32 fn_802D7190(void);
 s32 i=fn_802D7190();
 switch(arg0) {
 case 0: {
-u8 *p=lbl_804AC628+0x30000+((i&255)*4);
-M2C_FIELD(p,s32*,-0x77A0)=M2C_FIELD(p,s32*,-0x7780)=0;break;
+M2C_FIELD(lbl_804AC628+0x30000+((i&255)*4),s32*,-0x7780)=0;M2C_FIELD(lbl_804AC628+0x30000+((i&255)*4),s32*,-0x77A0)=0;break;
 }
 case 1: {
-u8 *p=lbl_804AC628+0x30000+((i&255)*4);
-M2C_FIELD(p,s32*,-0x7760)=M2C_FIELD(p,s32*,-0x7740)=0;break;
+M2C_FIELD(lbl_804AC628+0x30000+((i&255)*4),s32*,-0x7740)=0;M2C_FIELD(lbl_804AC628+0x30000+((i&255)*4),s32*,-0x7760)=0;break;
 }
 }
 }
