@@ -21,8 +21,9 @@ static inline void CriValidateRange_802704B0(s32 state) {
 }
 
 typedef struct CriInitConfig519EC { f32 rate; s32 channels, voices, flags, unk10, unk14, unk18, unk1C; } CriInitConfig519EC;
-static inline s32 CriFindEmptyRegistration(u8 *entry) {
+static inline s32 CriFindEmptyRegistration(u8 *base) {
  s32 i;
+ u8 *entry=base;
  for(i=0;i<32;entry+=16,i++) if(!M2C_FIELD(entry,s8*,4)) break;
  return i;
 }
