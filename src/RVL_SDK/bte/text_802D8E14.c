@@ -8,6 +8,7 @@ extern void (*lbl_803D7D38[18])(u16 *);
 extern const u32 lbl_803D7C60[24];
 typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
+typedef struct BteSlot802E { u32 tag; u8 data[8]; } BteSlot802E;
 static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
     p->offset = offset;
@@ -764,8 +765,8 @@ void fn_802DA750(void) {
  v=fn_802E3754(M2C_FIELD(lbl_804D8AF8,s32*,4));
  M2C_FIELD(lbl_804D8AF8,s32*,4)=v;
  if(v) {
-  if((u8)fn_802DFB14((void*)(v+2))==0) lbl_804D8AF8[0x78]=1;
-  else lbl_804D8AF8[0x78]=0;
+  if((u8)fn_802DFB14((void*)(v+2))!=0) lbl_804D8AF8[0x78]=0;
+  else lbl_804D8AF8[0x78]=1;
   lbl_804D8AF8[0x79]=0;
   fn_802E61E4((s32)fn_802DA954);
   lbl_804D8AF8[0x70]=0;
@@ -2666,7 +2667,7 @@ void fn_802E9874(u8 *arg0) {
  u8 data[14];
  u8 addr[6];
  u8 status;
- s32 handle;
+ u16 handle;
  u8 kind, encryption;
  status=arg0[0];
  handle=arg0[1]+(arg0[2]<<8);
@@ -2734,29 +2735,30 @@ void fn_802EA2AC(u8 *arg0) {
  M2C_UNK fn_802E8424(u8 *, u8 *, u8);
  u8 key[16];
  u8 addr[6];
- addr[5] = *arg0++;
- addr[4] = *arg0++;
- addr[3] = *arg0++;
- addr[2] = *arg0++;
- addr[1] = *arg0++;
- addr[0] = *arg0++;
- key[15] = *arg0++;
- key[14] = *arg0++;
- key[13] = *arg0++;
- key[12] = *arg0++;
- key[11] = *arg0++;
- key[10] = *arg0++;
- key[9] = *arg0++;
- key[8] = *arg0++;
- key[7] = *arg0++;
- key[6] = *arg0++;
- key[5] = *arg0++;
- key[4] = *arg0++;
- key[3] = *arg0++;
- key[2] = *arg0++;
- key[1] = *arg0++;
- key[0] = *arg0++;
- fn_802E8424(addr, key, *arg0);
+ u8 *type = arg0 + 22;
+ addr[5] = arg0[0];
+ addr[4] = arg0[1];
+ addr[3] = arg0[2];
+ addr[2] = arg0[3];
+ addr[1] = arg0[4];
+ addr[0] = arg0[5];
+ key[15] = arg0[6];
+ key[14] = arg0[7];
+ key[13] = arg0[8];
+ key[12] = arg0[9];
+ key[11] = arg0[10];
+ key[10] = arg0[11];
+ key[9] = arg0[12];
+ key[8] = arg0[13];
+ key[7] = arg0[14];
+ key[6] = arg0[15];
+ key[5] = arg0[16];
+ key[4] = arg0[17];
+ key[3] = arg0[18];
+ key[2] = arg0[19];
+ key[1] = arg0[20];
+ key[0] = arg0[21];
+ fn_802E8424(addr, key, *type);
 }
 #pragma global_optimizer reset
 void fn_802EA38C(void) {
@@ -2775,6 +2777,37 @@ void fn_802EA3B8(void) {
  memset(lbl_804D89B0,0,0x84);
  M2C_FIELD(lbl_804D89B0,u16*,0x7E)=0x2A4;
  M2C_FIELD(lbl_804D89B0,u16*,0x80)=1;
+}
+
+s32 fn_802EA404(void) {
+    u16 fn_802FDCD0(void *, s32 *);
+    u16 fn_802FE030(void *, s32 *);
+    void fn_802FE9A8(s32, s32, s32, s32, void *);
+    void fn_802FED40(s32, s32, u32, u16 *);
+    M2C_UNK memset(void *, s32, s32);
+    u16 sp8;
+    u8 spC[2];
+    s32 sp10;
+    u16 sp14;
+    u16 buf[0x7D];
+
+    sp10 = 0;
+    sp8 = 0x1002;
+    if (fn_802FE030(&sp14, &sp10) != 0) {
+        memset(buf, 0, 0xFA);
+        buf[0] = 0xF;
+        buf[1] = 1;
+        ((u8 *)buf)[8] = 1;
+        if (fn_802FDCD0(buf, &sp10) != 0) {
+            sp10 = 0;
+            return 0;
+        }
+    }
+    fn_802FED40(sp10, 5, 1, &sp8);
+    spC[0] = 0;
+    spC[1] = 1;
+    fn_802FE9A8(sp10, (u16)0x8001, 1, 2, spC);
+    return 1;
 }
 
 #pragma global_optimizer off
@@ -3585,8 +3618,8 @@ s32 fn_802EEB70(u32 idx) {
     if (!base[0x400]) return 1;
     if (idx > 16 || (offset = idx * 0x34, p = base + offset, !p[0])) return 5;
     {
-        u8 *b2 = lbl_804DBB98; u8 *p2; s32 o2;
-        if (b2[0x400] && idx <= 16 && (o2 = idx * 0x34, p2 = b2 + o2, p2[0])) {
+        u8 *b2 = base; u8 *p2;
+        if (b2[0x400] && idx <= 16 && (p2 = b2 + offset, p2[0])) {
             p2[12] = 1; fn_802D8E00(p2 + 0x1C);
             if (p2[10] == 1) {
                 p2[12] = 1; fn_802EF1FC(idx);
@@ -3668,7 +3701,7 @@ if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041D968,arg0);
 return 0;
 }
-M2C_FIELD(arg1,u8 *,0x24)=0;
+((u8*)arg1)[0x24]=0;
 fn_802F1CB0(p,0x17,arg1);
 return 1;
 }
