@@ -245,6 +245,14 @@ zero=0; fn_8009429C(arg0,&zero); break;
 }
 }
 
+void *fn_803ACD98(void *, s8 *, s32, s32);
+static inline void *StrCreate(void *owner, s8 *s, s32 len) {
+    if (s == NULL || len <= 0) {
+        return NULL;
+    }
+    return fn_803ACD98(owner, s, len, 0);
+}
+
 #pragma use_lmw_stmw on
 void fn_8008D8F0(void *arg0) {
     typedef struct Pair { s32 a, b; } Pair;
@@ -332,7 +340,7 @@ void fn_8008D8F0(void *arg0) {
         if (name && *name) {
             len = strlen(name);
             if (!name || len <= 0) str = NULL;
-            else str = fn_803ACD98((u8 *)arg0 + 0xB0, name, len, 0);
+            else str = fn_803ACD98((void **)arg0 + 0x2C, name, len, 0);
             M2C_FIELD(arg0, void **, 0xB0) = str;
         } else M2C_FIELD(arg0, void **, 0xB0) = NULL;
         M2C_FIELD(arg0, s32 *, 0x58)++;
