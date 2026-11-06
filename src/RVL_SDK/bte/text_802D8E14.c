@@ -9348,6 +9348,7 @@ if(((u8*)arg0)[0x41] && M2C_FIELD(arg0,u16*,0x4c)<=M2C_FIELD(arg0,u16*,0x3c)) {
  }
 }
 }
+#pragma pop
 #pragma global_optimizer off
 
 void fn_802F3C40(u16 arg0, void *arg1) {
@@ -14174,7 +14175,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
  }
  if(p[0x7F]==3) {
  p[0x7F]=0;
- if(arg2 != 0) {
+ if(arg2) {
  done=*(void (**)(void *,void *,u8))(p+4);
  if(done) {done(p+0x1C,*(void**)(p+8),10);*(void**)(p+4)=0;}
  } else {
