@@ -98,14 +98,14 @@ typedef struct {
     s32 v[2];
 } Pair802B47E0;
 
-#pragma dont_inline on
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus off
 M2C_UNK fn_802B2E60(TextState2B *s) {
  extern TextureState3470 lbl_804A65C0;
  extern const f32 lbl_80575220,lbl_80575224;
- Color2B black,white,top;
+ Color2B top,white,black;
+ ColorBytes2B *primary=&s->colors[6].c;
  s->colors[0].value=-1;
  s->colors[1].value=-1;
  s->colors[2].value=-1;
@@ -117,18 +117,25 @@ M2C_UNK fn_802B2E60(TextState2B *s) {
  s->alpha=255;s->flag=0;s->width=lbl_80575220;s->font=0;
  lbl_804A65C0.kind=255;lbl_804A65C0.image=0;
  black.value=0;white.value=-1;
- s->colors[0].c=black.c;s->colors[1].c=white.c;
+ CopyColor2B(&s->colors[0].c,&black.c);CopyColor2B(&s->colors[1].c,&white.c);
  s->gradient=0;
- UpdateTextColors2B(s);
+ CopyColor2B(&s->colors[2].c,primary);
+ CopyColor2B(&s->colors[3].c,s->gradient!=1?primary:&s->colors[7].c);
+ CopyColor2B(&s->colors[4].c,s->gradient!=2?&s->colors[6].c:&s->colors[7].c);
+ CopyColor2B(&s->colors[5].c,s->gradient==0?&s->colors[6].c:&s->colors[7].c);
+ s->colors[2].c.a=(s->colors[2].c.a*s->alpha)/255;
+ s->colors[3].c.a=(s->colors[3].c.a*s->alpha)/255;
+ s->colors[4].c.a=(s->colors[4].c.a*s->alpha)/255;
+ s->colors[5].c.a=(s->colors[5].c.a*s->alpha)/255;
  top.value=-1;
- s->colors[6].c=top.c;
+ CopyColor2B(&s->colors[6].c,&top.c);
  UpdateTextColors2B(s);
- s->wrapS=1;s->wrapT=1;
  s->scaleX=lbl_80575224;s->scaleY=lbl_80575224;
  s->x=lbl_80575220;s->y=lbl_80575220;s->z=lbl_80575220;
+ s->wrapS=1;s->wrapT=1;
  return (M2C_UNK)s;
 }
-#pragma dont_inline reset
+#pragma dont_inline on
 #pragma global_optimizer reset
 
 M2C_UNK fn_802B31E0(void *arg0, s32 arg1) {
