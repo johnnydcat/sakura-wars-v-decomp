@@ -120,6 +120,8 @@ static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
     return 1;
 }
 
+#pragma push
+#pragma scheduling off
 s32 EXIGetID(s32 chan,s32 dev,u32 *id) {
 extern u8 Ecb_804E6320[]; extern s32 IDSerialPort1_80570590;
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
@@ -173,6 +175,7 @@ if(chan<2 && dev==0){
  return M2C_FIELD(exi,s32*,0x20);
 }return !err;
 }
+#pragma pop
 extern volatile s32 lbl_805704B8;
 
 #pragma cplusplus on
