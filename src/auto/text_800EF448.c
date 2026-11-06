@@ -17446,7 +17446,7 @@ void fn_8010DC68(void) {
     }
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void fn_8010DD08(void *arg0) {
     void fn_8018DF0C(void);
     void fn_8010DFFC(void *);
@@ -17468,15 +17468,15 @@ void fn_8010DD08(void *arg0) {
             count = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0x3B4);
             base = (void **) (lbl_8056FFBC + 0x228);
             if (f1 >= lbl_80572794) {
-                for (i = 0; i < count; base++, i++) {
-                    void *obj = *base;
+                for (i = 0; i < count; i++) {
+                    void *obj = base[i];
                     if (fn_801CC724(M2C_FIELD(obj, s32 *, 0x94)) == 6) {
                         M2C_FIELD(obj, u32 *, 0xB0) &= ~4;
                     }
                 }
             } else if (f1 >= lbl_80572798) {
-                for (i = 0; i < count; base++, i++) {
-                    void *obj = *base;
+                for (i = 0; i < count; i++) {
+                    void *obj = base[i];
                     if (fn_801CC724(M2C_FIELD(obj, s32 *, 0x94)) == 6) {
                         M2C_FIELD(obj, u32 *, 0xB0) |= 4;
                     }
@@ -17502,7 +17502,7 @@ void fn_8010DD08(void *arg0) {
         }
     }
 }
-#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
 void fn_8010DE98(void *arg0) {
     M2C_UNK fn_8018E600();
     extern void *lbl_8056FFC8;
@@ -38259,8 +38259,7 @@ extern "C" void *fn_80138B60(void *arg0, void *arg1, s32 arg2) {
         if ((u32) count == 1) {
             a = 0x19;
         }
-        obj = M2C_FIELD(arg0, void **, 0x2C);
-        ((ActorVt *) obj)->v44(a, 1, -1);
+        ((ActorVt *) M2C_FIELD(arg0, void **, 0x2C))->v44(a, 1, -1);
     }
     fn_8000ECA8(lbl_803BF468);
     return arg0;
@@ -41768,8 +41767,8 @@ void fn_8013F7CC(void) {
                 result = fn_80381544(buf.b);
                 if (lbl_8056FF6C == 0) {
                     M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = result;
-                    fn_8013F95C();
                 }
+                fn_8013F95C();
             }
         }
     }
