@@ -391,7 +391,9 @@ void fn_801D4A54(void *arg0, f32 t) {
     void *obj;
     void *o;
     f32 x0, y0, s0;
-    f32 s;
+ f32 x1,y1,s1;
+    f32 x,y,s;
+ u32 flags;
 
     if (M2C_FIELD(arg0, s32 *, 0x1D4) != 0) {
         mgr = fn_80095D1C(0x105);
@@ -401,16 +403,19 @@ void fn_801D4A54(void *arg0, f32 t) {
             Entry *e = (Entry *)(p + 0xF4);
             obj = fn_8007F8AC(mgr, e->id);
             if (obj != NULL) {
-                x0 = e->x0;
-                y0 = e->y0;
-                s0 = e->s0;
+                x1=e->x1; x0=e->x0;
+                x = t * (x1 - x0) + x0;
+                y1=e->y1; y0=e->y0;
+                y = t * (y1 - y0) + y0;
+                s1=e->s1; s0=e->s0;
+                s = t * (s1 - s0) + s0;
                 o = M2C_FIELD(obj, void **, 0xB8);
-                M2C_FIELD(o, f32 *, 0x9C) = t * (e->x1 - x0) + x0;
-                M2C_FIELD(o, f32 *, 0xA0) = t * (e->y1 - y0) + y0;
-                s = t * (e->s1 - s0) + s0;
+                M2C_FIELD(o, f32 *, 0x9C) = x;
+                flags = M2C_FIELD(o, u32 *, 0xF0);
+                M2C_FIELD(o, f32 *, 0xA0) = y;
                 M2C_FIELD(o, f32 *, 0xBC) = s;
                 M2C_FIELD(o, f32 *, 0xC0) = s;
-                M2C_FIELD(o, u32 *, 0xF0) |= 0x80000000;
+                M2C_FIELD(o, u32 *, 0xF0)=flags|0x80000000;
             }
         }
     }
