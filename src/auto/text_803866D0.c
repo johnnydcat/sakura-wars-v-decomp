@@ -445,6 +445,11 @@ typedef struct Color4f {
     f32 b;
     f32 a;
 } Color4f;
+#pragma push
+#pragma dont_inline off
+static inline Color4f ScaleColor893C8(const Color4f *c, f32 w) { Color4f r; r.r=c->r*w; r.g=c->g*w; r.b=c->b*w; r.a=c->a*w; return r; }
+static inline Color4f AddColor893C8(const Color4f *a, const Color4f *b) { Color4f r; r.r=a->r+b->r; r.g=a->g+b->g; r.b=a->b+b->b; r.a=a->a+b->a; return r; }
+#pragma pop
 static inline u32 PackColor4f(const Color4f *c) {
  extern const f32 lbl_80575C38;
  return ((u8)(s32)(lbl_80575C38*c->r) | ((u8)(s32)(lbl_80575C38*c->g)<<8)) | (((u8)(s32)(lbl_80575C38*c->b)<<16) | ((s32)(lbl_80575C38*c->a)<<24));
@@ -1315,7 +1320,7 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
-#pragma opt_strength_reduction reset
+#pragma opt_strength_reduction on
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
 extern f32 lbl_805758F0,lbl_805758F8,lbl_805758EC;
 f32 scale, range;
@@ -1396,6 +1401,7 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,4)=weight*input[1]+M2C_FIEL
 }
 }
 }
+#pragma opt_strength_reduction reset
 void fn_803898D0(Mesh803898D0 *dst, Mesh803898D0 *src) {
 #pragma dont_inline on
 void fn_8039EBFC();
