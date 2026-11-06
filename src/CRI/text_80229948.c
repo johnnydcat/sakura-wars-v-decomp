@@ -1,5 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CriRegisterVersion47584(const char *version) { (void)version; }
+#pragma pop
 typedef struct { u32 w[2]; } PixRow8;
 typedef struct { u32 w[4]; } PixRow16;
 typedef struct CriInitB48 { u32 w[19]; } CriInitB48;
