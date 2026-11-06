@@ -3987,7 +3987,6 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     fn_80362684(arg0);
     return 1;
 }
-#pragma peephole reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80362898(Obj80362 *arg0) {
