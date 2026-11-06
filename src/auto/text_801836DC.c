@@ -16786,7 +16786,7 @@ return 1;
 }
 
 #pragma global_optimizer reset
-#pragma dont_inline reset
+#pragma dont_inline on
 void *fn_801B49EC(void *arg0) {
     void *fn_801CD6E4(void *);
     void fn_8037EEDC(void *, s32, s32);
