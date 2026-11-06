@@ -20294,19 +20294,22 @@ s32 fn_80256B2C(void*,s32*,s32*,s32*);
 BufRange sp10,sp8;
 s32 bits;
 u32 acc,next;
-u32 *p,*aligned,*refill;
-s32 mask,run,start,width,flag;
-u32 addr,v,value,peek,delta,total;
+u32 *p;
+s32 skip,mask,run,start,delta,width,flag,total;
+u32 *aligned,*refill;
+u32 addr,v,value,peek;
 s16 entry;
-s32 skip,length;
+s32 length;
 flag=1;
 M2C_FIELD(*arg1,void (**)(void*,s32,s32,void*),0x18)(arg1,1,0x7fffffff,(u8*)arg0+0xD2C);
-addr=M2C_FIELD(arg0,u32*,0xD2C);
 skip=M2C_FIELD(arg0,s32*,0xD34);
+addr=M2C_FIELD(arg0,u32*,0xD2C);
 aligned=(u32*)(addr&~3);
+acc=aligned[0];
 bits=(addr-(u32)aligned)*8;
-acc=aligned[0]<<bits;
-next=aligned[1];p=aligned+2;
+next=aligned[1];
+acc<<=bits;
+p=aligned+2;
 bits+=skip;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=skip;
 for(;;){
@@ -20339,8 +20342,8 @@ if(M2C_FIELD(arg0,s32*,0xCE0)>=width)goto wrap_width;
 }
 break;
 }
-if(delta+0x10000==0xfffe)break;
-if(flag==0&&delta>1){
+if((u32)(delta+0x10000)==0xfffe)break;
+if(flag==0&&(u32)delta>1){
 M2C_FIELD(arg0,void (**)(void*),0xC64)(arg0);
 M2C_FIELD(arg0,s32*,0xCA0)=0;M2C_FIELD(arg0,s32*,0xCA4)=0;
 M2C_FIELD(arg0,s32*,0xCA8)=0;M2C_FIELD(arg0,s32*,0xCAC)=0;
@@ -20402,8 +20405,13 @@ M2C_FIELD(*arg1,void (**)(void*,s32,void*),0x20)(arg1,0,(u8*)arg0+0xD2C);
 M2C_FIELD(*arg1,void (**)(void*,s32,void*),0x1C)(arg1,1,&sp10);
 M2C_FIELD(*arg1,void (**)(void*,s32,s32,void*),0x18)(arg1,1,0x7fffffff,(u8*)arg0+0xD2C);
 addr=M2C_FIELD(arg0,u32*,0xD2C);refill=(u32*)(addr&~3);
-bits=(addr-(u32)refill)*8;acc=refill[0]<<bits;next=refill[1];p=refill+2;
-bits+=mask;if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=mask;
+acc=refill[0];
+bits=(addr-(u32)refill)*8;
+next=refill[1];
+acc<<=bits;
+p=refill+2;
+bits+=mask;
+if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=mask;
 }
 flag=0;
 }
@@ -21238,6 +21246,236 @@ s32 fn_802584D4(void *arg0, void *arg1) {
     }
     return M2C_FIELD(arg0, s32 *, 0xCFC);
 }
+
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
+s32 fn_80258594(void *arg0, void **arg1) {
+    void fn_802449D0(BufRange *, s32, BufRange *, BufRange *);
+    void fn_802864A0(s32 *, s32 *, u32);
+    void fn_80286564(void *, s32, u32);
+    extern s32 *lbl_80471DE8[];
+    extern s32 *lbl_80471DF4[];
+    BufRange sp8;
+    u32 next;
+    s32 bits;
+    u32 acc;
+    u32 *p;
+    u32 v;
+    u32 b;
+    u32 *aligned;
+    u32 first;
+    u32 addr;
+    s32 i;
+    M2C_FIELD(arg0, s32 *, 0xD58) = 1;
+    M2C_FIELD(arg0, s32 *, 0xD00) = 0;
+    M2C_FIELD(arg0, s32 *, 0xD38) = 0;
+    M2C_FIELD(arg0, s32 **, 0x9AC) = lbl_80471DE8[2];
+    M2C_FIELD(arg0, s32 *, 0xB90)++;
+    M2C_FIELD(arg0, s32 *, 0xD9C) = 0;
+    M2C_FIELD(arg0, s32 *, 0xDA0) = 0;
+    M2C_FIELD(arg0, s32 *, 0xBC4) = 0;
+    M2C_FIELD(*arg1, void (**)(void *, s32, s32, void *), 0x18)(arg1, 1, 0x7FFFFFFF, (u8 *) arg0 + 0xD2C);
+    addr = M2C_FIELD(arg0, u32 *, 0xD2C);
+    aligned = (u32 *) (addr & ~3);
+    first = aligned[1];
+    bits = (addr - (u32) aligned) * 8;
+    if (bits != 0) {
+        first <<= bits;
+    }
+    next = aligned[2];
+    p = aligned + 3;
+    if (bits >= 0x14) {
+        bits -= 0x14;
+        if (bits != 0) {
+            acc = first | (next >> (0xC - bits));
+            M2C_FIELD(arg0, u32 *, 0xB5C) = acc >> 0x14;
+            acc = next << bits;
+        } else {
+            M2C_FIELD(arg0, u32 *, 0xB5C) = first >> 0x14;
+            acc = next;
+        }
+        next = *p++;
+    } else {
+        M2C_FIELD(arg0, u32 *, 0xB5C) = first >> 0x14;
+        acc = first << 0xC;
+        bits += 0xC;
+    }
+    if (bits >= 0x14) {
+        bits -= 0x14;
+        if (bits != 0) {
+            acc = acc | (next >> (0xC - bits));
+            M2C_FIELD(arg0, u32 *, 0xB60) = acc >> 0x14;
+            acc = next << bits;
+        } else {
+            M2C_FIELD(arg0, u32 *, 0xB60) = acc >> 0x14;
+            acc = next;
+        }
+        next = *p++;
+    } else {
+        M2C_FIELD(arg0, u32 *, 0xB60) = acc >> 0x14;
+        acc = acc << 0xC;
+        bits += 0xC;
+    }
+    if (bits >= 0x1C) {
+        bits -= 0x1C;
+        if (bits != 0) {
+            acc = acc | (next >> (4 - bits));
+            M2C_FIELD(arg0, u32 *, 0xC44) = acc >> 0x1C;
+            acc = next << bits;
+        } else {
+            M2C_FIELD(arg0, u32 *, 0xC44) = acc >> 0x1C;
+            acc = next;
+        }
+        next = *p++;
+    } else {
+        M2C_FIELD(arg0, u32 *, 0xC44) = acc >> 0x1C;
+        acc = acc << 4;
+        bits += 4;
+    }
+    if (bits >= 0x1C) {
+        bits -= 0x1C;
+        if (bits != 0) {
+            acc = acc | (next >> (4 - bits));
+            v = acc >> 0x1C;
+            acc = next << bits;
+        } else {
+            v = acc >> 0x1C;
+            acc = next;
+        }
+        next = *p++;
+    } else {
+        v = acc >> 0x1C;
+        acc = acc << 4;
+        bits += 4;
+    }
+    M2C_FIELD(arg0, u32 *, 0xB6C) = v;
+    if (bits >= 0xE) {
+        bits -= 0xE;
+        if (bits != 0) {
+            acc = acc | (next >> (0x12 - bits));
+            M2C_FIELD(arg0, u32 *, 0xC48) = acc >> 0xE;
+            acc = next << bits;
+        } else {
+            M2C_FIELD(arg0, u32 *, 0xC48) = acc >> 0xE;
+            acc = next;
+        }
+        next = *p++;
+    } else {
+        M2C_FIELD(arg0, u32 *, 0xC48) = acc >> 0xE;
+        acc = acc << 0x12;
+        bits += 0x12;
+    }
+    bits += 1;
+    if (bits >= 0x20) {
+        bits -= 0x20;
+        acc = next << bits;
+        next = *p++;
+    } else {
+        acc = acc << 1;
+    }
+    if (bits >= 0x16) {
+        bits -= 0x16;
+        if (bits != 0) {
+            acc = acc | (next >> (0xA - bits));
+            M2C_FIELD(arg0, u32 *, 0xC4C) = acc >> 0x16;
+            acc = next << bits;
+        } else {
+            M2C_FIELD(arg0, u32 *, 0xC4C) = acc >> 0x16;
+            acc = next;
+        }
+        next = *p++;
+    } else {
+        M2C_FIELD(arg0, u32 *, 0xC4C) = acc >> 0x16;
+        acc = acc << 0xA;
+        bits += 0xA;
+    }
+    M2C_FIELD(arg0, u32 *, 0xC50) = acc >> 0x1F;
+    if (bits == 0x1F) {
+        acc = next;
+        next = *p++;
+        bits = 0;
+    } else {
+        acc = acc << 1;
+        bits += 1;
+    }
+    v = acc >> 0x1F;
+    if (bits == 0x1F) {
+        acc = next;
+        next = *p++;
+        bits = 0;
+    } else {
+        acc = acc << 1;
+        bits += 1;
+    }
+    if (v != 0) {
+        for (i = 0; i < 0x40; i++) {
+            if (bits >= 0x18) {
+                bits -= 0x18;
+                if (bits != 0) {
+                    acc = acc | (next >> (8 - bits));
+                    b = acc >> 0x18;
+                    acc = next << bits;
+                } else {
+                    b = acc >> 0x18;
+                    acc = next;
+                }
+                next = *p++;
+            } else {
+                b = acc >> 0x18;
+                acc = acc << 8;
+                bits += 8;
+            }
+            *((u8 *) arg0 + M2C_FIELD(arg0, s8 **, 0x9AC)[i] + 0x300) = b;
+        }
+    } else {
+        fn_802864A0((s32 *) ((u8 *) arg0 + 0x300), lbl_80471DF4[2], 0x10);
+    }
+    v = acc >> 0x1F;
+    if (bits == 0x1F) {
+        acc = next;
+        next = *p++;
+        bits = 0;
+    } else {
+        acc = acc << 1;
+        bits += 1;
+    }
+    if (v != 0) {
+        for (i = 0; i < 0x40; i++) {
+            if (bits >= 0x18) {
+                bits -= 0x18;
+                if (bits != 0) {
+                    acc = acc | (next >> (8 - bits));
+                    b = acc >> 0x18;
+                    acc = next << bits;
+                } else {
+                    b = acc >> 0x18;
+                    acc = next;
+                }
+                next = *p++;
+            } else {
+                b = acc >> 0x18;
+                acc = acc << 8;
+                bits += 8;
+            }
+            *((u8 *) arg0 + M2C_FIELD(arg0, s8 **, 0x9AC)[i] + 0x340) = b;
+        }
+    } else {
+        fn_80286564((u8 *) arg0 + 0x340, 0x10101010, 0x10);
+    }
+    M2C_FIELD(arg0, s32 *, 0xB64) = (M2C_FIELD(arg0, s32 *, 0xB5C) + 0xF) >> 4;
+    M2C_FIELD(arg0, s32 *, 0xB68) = (M2C_FIELD(arg0, s32 *, 0xB60) + 0xF) >> 4;
+    M2C_FIELD(arg0, s32 *, 0xCE4) = M2C_FIELD(arg0, s32 *, 0xB68) * M2C_FIELD(arg0, s32 *, 0xB64) - 1;
+    M2C_FIELD(arg0, s32 *, 0xBA4) = M2C_FIELD(arg0, s32 *, 0xC48);
+    M2C_FIELD(arg0, s32 *, 0xBA8) = M2C_FIELD(arg0, s32 *, 0xC4C);
+    M2C_FIELD(arg0, u8 *, 0xBB5) = M2C_FIELD(arg0, s32 *, 0xC44);
+    M2C_FIELD(arg0, u8 *, 0xBB6) = M2C_FIELD(arg0, s32 *, 0xC50);
+    fn_802449D0((BufRange *) ((u8 *) arg0 + 0xD2C), (u32) p + ((bits + 7) >> 3) - 8 - M2C_FIELD(arg0, u32 *, 0xD2C), (BufRange *) ((u8 *) arg0 + 0xD2C), &sp8);
+    M2C_FIELD(*arg1, void (**)(void *, s32, void *), 0x20)(arg1, 0, (u8 *) arg0 + 0xD2C);
+    M2C_FIELD(*arg1, void (**)(void *, s32, void *), 0x1C)(arg1, 1, &sp8);
+    return 0;
+}
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 
 #pragma global_optimizer off
 s32 fn_80258B68(void *arg0, void **arg1) {
