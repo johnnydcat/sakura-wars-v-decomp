@@ -1,5 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 ReadSlotBusy(u8 *slots) {
+ s32 i;
+ for(i=0;i<40;i++,slots+=0x64) if((s32)slots[0]==1 && (s32)slots[2]==2) return 1;
+ return 0;
+}
 extern void (*lbl_80415790[10])(void *,void *,void *);
 typedef struct CriErrorHistory { u8 pad[0x3518]; s32 errors[16]; } CriErrorHistory;
 static inline void CriCopySamples35CA8(s16 *dst, s16 *src, s32 count) { for (; count > 0; count--) *dst++ = *src++; }
@@ -23306,10 +23311,10 @@ BufRange first,second;
 void *cbarg=arg0;
 s32 status;
 s32 ret=0;
-void *state;
 s32 id,size,type,extra,hi,lo;
-s32 obj,result,remaining;
+s32 obj,remaining;
 void (*cb)(void*,s32);
+void *state;
 *arg3=0; *arg4=0;
 state=M2C_FIELD(cbarg,void**,0x2024);
 if(fn_8026D9C8(M2C_FIELD(state,void**,0),info)!=0) ret=fn_80272BE8((s32)cbarg,0xFF000D06);
@@ -23331,12 +23336,12 @@ obj=M2C_FIELD((u8*)state+(id-0xBC)*4,s32*,0x40);
 if(obj) {
 cbarg=M2C_FIELD(state,void**,0x154);
 cb=M2C_FIELD(state,void(**)(void*,s32),0x150);
-if(((s32(*)(s32,s32))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x24))(obj,0)<size) result=0;
+if(((s32(*)(s32,s32))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x24))(obj,0)<size) remaining=0;
 else {
 ((void(*)(s32,s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x18))(obj,0,size,&first);
 fn_8026C190((void*)first.start,(void*)arg1,first.size);
 ((void(*)(s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x20))(obj,1,&first);
-if(first.size==0) result=0;
+if(first.size==0) remaining=0;
 else {
 remaining=size-first.size;arg1+=first.size;
 if(remaining>0) {
@@ -23345,11 +23350,11 @@ fn_8026C190((void*)second.start,(void*)arg1,second.size);
 ((void(*)(s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x20))(obj,1,&second);
 if(second.size!=remaining) lbl_80477F28[0]++;
 }
-result=1;
+remaining=1;
 }
 }
-if(result==1 && cb) cb(cbarg,id);
-*arg4=result;
+if(remaining==1 && cb) cb(cbarg,id);
+*arg4=remaining;
 } else *arg4=lbl_803D1C18[type](cbarg,extra,arg1,size,hi,lo,work);
 status=*arg4;
 switch(status) {
@@ -33671,7 +33676,7 @@ void fn_8028C410(s32 arg0) {
 s32 fn_8028C42C(s32 *config,s32 arg1){
 extern void *lbl_80570108;extern s32 lbl_8057010C,lbl_80570110;extern u8 lbl_803D2B50[],lbl_8048A910[];
 void fn_8028C764(void);void *fn_80291C28(void);void fn_80291C20(s32);s32 fn_80290664(s32,s32,s32);void fn_802929BC(void);
-void *table; s32 channels,files,voices,bytes;void *driver; s32 err,i;u8 *p;
+const u8 *a,*b; void *table; s32 files,channels,bytes,voices;void *driver; s32 err,i;u8 *p;
 if(!config||!arg1)return -100;
 if(!config[3])return -100;
 if(config[0]<1)return -100;
@@ -33698,7 +33703,7 @@ M2C_FIELD(lbl_80570108,s32*,0x2c)=0;
 M2C_FIELD(lbl_80570108,u8**,0x30)=M2C_FIELD(lbl_80570108,u8**,0x28)+files*0x34;
 driver=fn_80289DC0();
 if(!driver){
-const u8 *a=lbl_803D2B50+5,*b=lbl_803D2B50+0x1a;
+a=lbl_803D2B50+5;b=lbl_803D2B50+0x1a;
 if(!lbl_80570108){lbl_8057010C=-203;err=-203;}
 else{
 if(M2C_FIELD(lbl_80570108,s32*,0x40)){
@@ -34069,8 +34074,8 @@ extern u8 lbl_8048A910[],lbl_803D2B50[];
 extern void *lbl_80570108;
 u8 sp18[32];u8 sp8[16];
 u8 *p;
-s32 n;
 u32 *entries;
+s32 n;
 if(!fn_8028BC74(sp8,sp18,9,32,(u8 *)arg0)) {
 const u8 *a=lbl_803D2B50+0xD8, *b=lbl_803D2B50+0x1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
