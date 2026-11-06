@@ -527,8 +527,8 @@ void fn_802DFCF4(u16 arg0,s16 arg1) {
  if(lbl_804D8ED8[0x14D+i*0x11C] && arg0==M2C_FIELD(lbl_804D8ED8,u16*,0x34+i*0x11C))break;
  }
  if(i<4) M2C_FIELD(lbl_804D8ED8+i*0x11C,s16*,0x3A)=arg1;
-#pragma global_optimizer reset
 }
+#pragma global_optimizer reset
 
 void fn_802DFF84(void *arg0) {
  extern u8 lbl_804D8ED8[];
@@ -694,6 +694,23 @@ void fn_802F3EBC(u16 arg0) {
     extern u8 lbl_804DBFA0[];
     *(u16 *)(lbl_804DBFA0 + 2) = arg0;
     *(u16 *)(lbl_804DBFA0 + 4) = arg0;
+}
+
+s32 fn_802F40A0(void) {
+    extern u8 lbl_804DBFA0[];
+    u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
+    u8 *buf;
+    u8 *q;
+
+    if (obj == NULL || (buf = *(u8 **)(obj + 0x50)) == NULL) {
+        return 1;
+    }
+    q = buf + *(u16 *)(buf + 4);
+    if ((u16)(q[0xC] + (q[0xD] << 8)) > *(u16 *)(buf + 2) - 8) {
+        return 0;
+    }
+    *(u8 **)(obj + 0x50) = NULL;
+    return 1;
 }
 
 u8 *fn_802F551C(void *arg0) {
