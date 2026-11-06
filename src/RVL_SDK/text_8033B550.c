@@ -5,13 +5,11 @@ typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, addr
 
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
-static inline void ClearMEM2ArenaRange(u32 size, u32 start) {
-    u32 flush;
+static inline void ClearMEM2ArenaRange(u32 start, u32 size) {
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
-    if (size > 0x40000) flush = start + (size - 0x40000); else flush = start;
     DCZeroRange((u8*)start, size);
-    DCFlushRange((void*)flush, 0x40000);
+    DCFlushRange((void*)((size > 0x40000) ? start + (size - 0x40000) : start), 0x40000);
 }
 void __OSContextInit(void);
 void OSSwitchFPUContext(s32 exception, void *context);
@@ -14763,7 +14761,8 @@ void fn_8035C270(void) {
 }
 
 #pragma global_optimizer off
-#pragma dont_inline off
+#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_8035C360(s32 arg0) {
     extern u8 lbl_804FA880[];
     extern u32 lbl_805708F0,lbl_805708EC,lbl_805708C8,lbl_805708D8;
@@ -14777,7 +14776,7 @@ void fn_8035C360(s32 arg0) {
     void fn_802D3500(void);
     void fn_8035B420(void*,void*,void*);
     void *buffers[4];
-    u32 i;
+    u32 i, offset;
     u32 *p,*q,*r;
     u8 *output;
     u8 *base=lbl_804FA880;
@@ -14792,14 +14791,15 @@ void fn_8035C360(s32 arg0) {
     fn_802D3430((s32)fn_8035C130);
     buffers[0]=base+0x40; buffers[1]=(u8*)buffers[0]+0x168; buffers[2]=(u8*)buffers[0]+0x2d0; buffers[3]=(u8*)buffers[0]+0x438;
     lbl_805708BC=18; lbl_805708C0=18; lbl_805708C4=180;
-    if(lbl_805708C8==1) { output=base+0x8e0; fn_8035B420(base+0x5e0,AudioOutputBuffer(output,2),buffers); }
-    else { output=base+0x8e0; fn_8035B420(base+0x5e0,AudioOutputBuffer(output,1),buffers); }
+    if(lbl_805708C8==1) { output=base+0x8e0; fn_8035B420(base+0x5e0,output+0x300,buffers); }
+    else { output=base+0x8e0; fn_8035B420(base+0x5e0,output+0x180,buffers); }
     lbl_805708E8=1; lbl_805708E4=0;
-    if(lbl_805708C8==1) { output=base+0x8e0; fn_802D3480(AudioOutputBuffer(output,lbl_805708EC),0x180); lbl_805708EC++; }
-    else { output=base+0x8e0; fn_802D3480(AudioOutputBuffer(output,lbl_805708F0),0x180); }
+    if(lbl_805708C8==1) { offset=lbl_805708EC*0x180; output=base+0x8e0; fn_802D3480(output+offset,0x180); lbl_805708EC++; }
+    else { offset=lbl_805708F0*0x180; output=base+0x8e0; fn_802D3480(output+offset,0x180); }
     fn_802D3500(); lbl_805708B8=0;
 }
-#pragma dont_inline reset
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 #pragma global_optimizer reset
 
 #pragma push
