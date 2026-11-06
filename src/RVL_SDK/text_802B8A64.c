@@ -2468,6 +2468,15 @@ lbl_805703C4=0;
 fn_802D33E0((s32)lbl_80419480,arg0);
 }
 
+void fn_802CD420(s32 arg0) {
+    void fn_802D33E0(s32, ...);
+    if (lbl_804AA480[0xC]) lbl_804AA480[0xC] = 0x19;
+    if (lbl_804AA480[0xD]) lbl_804AA480[0xD] = 5;
+    lbl_805703C4 = 0;
+    fn_802D33E0((s32)lbl_80419494, arg0);
+}
+#pragma global_optimizer reset
+
 void fn_802CE0E0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CD5F0();
