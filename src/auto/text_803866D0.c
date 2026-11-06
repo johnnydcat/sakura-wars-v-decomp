@@ -14883,7 +14883,7 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
-void fn_803A7E60(void *arg0, u32 *arg1) {
+void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
  u32 *swap1=&v1;
  u32 *swap2=&v2;
@@ -15556,6 +15556,8 @@ return valid;
 }
 #pragma pop
 
+#pragma dont_inline off
+#pragma use_lmw_stmw on
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values;
@@ -15563,7 +15565,7 @@ s32 kind,num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 hdr,low,mask;
 if(count>0) {
 if(!data) return 0;
-M2C_FIELD(state,const u8 **,0x54)=data; M2C_FIELD(state,u32*,0x58)=count*4;
+bytes=count*4; M2C_FIELD(state,const u8 **,0x54)=data; M2C_FIELD(state,u32*,0x58)=bytes;
 M2C_FIELD(state,const u8 **,0x5C)=data; M2C_FIELD(state,const u8 **,0x60)=data;
 do {
 p=M2C_FIELD(state,const u8 **,0x5C); word=*(u32*)p; hdr=__lwbrx(&word,0);
