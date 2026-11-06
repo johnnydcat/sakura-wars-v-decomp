@@ -694,13 +694,14 @@ buf[11].value=M2C_FIELD(arg0,u16 *,0x34); buf[11].zero=0;
  OSRestoreInterrupts(outer);
 }
 
-#pragma push
+#pragma cplusplus on
 #pragma optimization_level 4
-void fn_802955B0(VoiceAddressState *arg0, s16 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
-void *fn_80294050(void*); void fn_8035D890(void*,u16*);
-u16 mode; u16 params[8]; u32 start,loop,end,p,base; s32 format; InterruptLock lock;
-lock.enabled=OSDisableInterrupts();
-if(!arg0->voice){OSRestoreInterrupts(lock.enabled);return;}
+#pragma global_optimizer on
+extern "C" void fn_802955B0(VoiceAddressState *arg0, s16 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
+
+u16 mode; u16 params[8]; u32 start,loop,end,p,base; s32 format; ScopedInterruptLock lock;
+
+if(!arg0->voice){return;}
 if(arg3>arg5){base=(u32)fn_80294050(fn_802939F0());format=arg0->format;arg1=0;
 p=base; if(p) p+=0x80000000; start=0; switch(format){case 3: start=p*2+(0)%14+((0)/14)*16+2; break; case 2:start=p+(0);break;case 1:start=(p>>1)+(0);break;}p=base; if(p) p+=0x80000000; loop=0; switch(format){case 3: loop=p*2+(0)%14+((0)/14)*16+2; break; case 2:loop=p+(0);break;case 1:loop=(p>>1)+(0);break;}p=base; if(p) p+=0x80000000; end=0; switch(format){case 3: end=p*2+(1)%14+((1)/14)*16+2; break; case 2:end=p+(1);break;case 1:end=(p>>1)+(1);break;}
 }else{
@@ -711,9 +712,8 @@ params[0]=arg1;format=arg0->format;
 switch(format){case 3:mode=0;break;case 2:mode=0x19;break;case 1:mode=0xA;break;default:mode=0;break;}
 params[1]=mode;params[2]=loop>>16;params[3]=loop;params[4]=end>>16;params[5]=end;params[6]=start>>16;params[7]=start;
 if(arg0->voice)fn_8035D890(arg0->voice,params);
-OSRestoreInterrupts(lock.enabled);
+
 }
-#pragma pop
 
 #pragma pop
 void fn_80295970(void *arg0, s32 arg1, f32 arg2) {
