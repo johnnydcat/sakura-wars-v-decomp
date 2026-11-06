@@ -160,6 +160,31 @@ static inline void ClearGroupList(GroupList *arg0) {
 }
 #pragma pop
 
+static inline void ClearGroupListFrom(GroupList *arg0, GroupLink *link) {
+ M2C_UNK fn_802B1800(void*,s32);
+ M2C_UNK fn_802B1960(s32,s32);
+ M2C_UNK fn_80342420(s32);
+ M2C_UNK fn_80342570(s32,s32);
+ CallbackGroup *group;
+ CallbackNode *node;
+ if(arg0->handle!=0) {
+ while(arg0->count!=0) {
+ group=link->next;
+ if(group!=0) {
+ node=&group->head;
+ while(node!=group->head.prev) {
+ node=node->next;
+ if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+ }
+ if(&group->count!=0)fn_802B1800(&group->count,0);
+ }
+ fn_802B1960((s32)&arg0->count,(s32)group);
+ }
+ fn_80342570(arg0->handle,3);
+ fn_80342420(arg0->handle);
+ arg0->handle=0;
+ }
+}
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
@@ -1182,23 +1207,23 @@ void fn_8029B550(void) {
 }
 
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" M2C_UNK fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
-NotifyNode *node;
 s32 end=start+size;
-s32 begin=start;
+NotifyNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=(NotifyNode*)GetNotifyList()->next;
-while(node!=(NotifyNode*)&GetNotifyList()->next) {
-NotifyNode *next=node->next;
-node->notify(begin,end);
-node=next;
+node=(NotifyNode*)GetRangeList()->next;
+while(node!=(NotifyNode*)&GetRangeList()->next) {
+NotifyNode *cur=node;
+node=node->next;
+cur->notify(start,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
-#pragma cplusplus on
+#pragma opt_common_subs reset
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
@@ -2016,14 +2041,15 @@ block_4:
 #pragma push
 #pragma optimization_level 4
 #pragma scheduling 750
+#pragma global_optimizer off
 f32 fn_8029D000(void *arg0) {
  extern const f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
  extern const u8 lbl_803D5610[];
  s32 phase;
  s8 value;
- f32 result; const f32 *amplitude = (const f32 *)arg0;
- if(lbl_80575098==*amplitude) return lbl_80575098;
+ f32 result;
+ if(lbl_80575098==M2C_FIELD(arg0,f32 *,0)) return lbl_80575098;
  if(M2C_FIELD(arg0,u32 *,0x10)<M2C_FIELD(arg0,u32 *,8)) return lbl_80575098;
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
@@ -2031,10 +2057,11 @@ f32 fn_8029D000(void *arg0) {
  else if(phase<0x60) value=-*(const u8 *)(phase+(u32)lbl_803D5610-0x40);
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
- result*=*amplitude;
+ result*=M2C_FIELD(arg0,f32 *,0);
  result*=(f32)M2C_FIELD(arg0,u8 *,0xC);
  return result;
 }
+#pragma pop
 void fn_8029D120(void) {
     void fn_802A0210();
     fn_802A0210();
@@ -3066,7 +3093,6 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s16 fill;
     s32 i;
 
     fn_80298900();
@@ -3086,13 +3112,11 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
     M2C_FIELD(arg0, s32 *, 0xF0) = arg2;
     M2C_FIELD(arg0, f32 *, 0xD8) = value2;
-    fill = -1;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = fill;
+        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    fill = 0;
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = fill;
+        M2C_FIELD(arg0, void **, 0x100 + i * 4) = (void *)0;
     }
 }
 
