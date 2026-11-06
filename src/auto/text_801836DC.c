@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline f32 MotionHeight95D74(f32 delta, f32 scale, f32 origin, f32 offset) { return delta*scale+origin+offset; }
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -5450,43 +5451,13 @@ void fn_80190DF4(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x78), u32 *, 0xB0) &= ~1;
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x78), u32 *, 0xB4) |= 2;
     }
-    {
-        void *q = M2C_FIELD(arg0, void **, 0x74);
-        M2C_FIELD(q, f32 *, 0xC4) = lbl_805733D8;
-        M2C_FIELD(q, f32 *, 0xC0) = lbl_805733D8;
-        M2C_FIELD(q, f32 *, 0xBC) = lbl_805733D8;
-        M2C_FIELD(q, f32 *, 0xC8) = lbl_805733E8;
-    }
-    {
-        void *q = M2C_FIELD(arg0, void **, 0x74);
-        M2C_FIELD(q, s32 *, 0xF4) = 0;
-        M2C_FIELD(q, s32 *, 0xF0) = 0;
-        M2C_FIELD(q, s32 *, 0xEC) = 0;
-    }
-    {
-        void *q = M2C_FIELD(arg0, void **, 0x74);
-        M2C_FIELD(q, u32 *, 0xA4) |= 0x02000000;
-        M2C_FIELD(q, u32 *, 0xB0) |= 0x40;
-    }
+    Actor_SetScaleXYZW(M2C_FIELD(arg0, void **, 0x74), lbl_805733D8, lbl_805733D8, lbl_805733D8, lbl_805733E8);
+    Actor_SetRotXYZ(M2C_FIELD(arg0, void **, 0x74), 0, 0, 0);
+    Actor_MarkDirty(M2C_FIELD(arg0, void **, 0x74));
     if (M2C_FIELD(arg0, void **, 0x78)) {
-        {
-            void *q = M2C_FIELD(arg0, void **, 0x78);
-            M2C_FIELD(q, f32 *, 0xC4) = lbl_805733D8;
-            M2C_FIELD(q, f32 *, 0xC0) = lbl_805733D8;
-            M2C_FIELD(q, f32 *, 0xBC) = lbl_805733D8;
-            M2C_FIELD(q, f32 *, 0xC8) = lbl_805733E8;
-        }
-        {
-            void *q = M2C_FIELD(arg0, void **, 0x78);
-            M2C_FIELD(q, s32 *, 0xF4) = 0;
-            M2C_FIELD(q, s32 *, 0xF0) = 0;
-            M2C_FIELD(q, s32 *, 0xEC) = 0;
-        }
-        {
-            void *q = M2C_FIELD(arg0, void **, 0x78);
-            M2C_FIELD(q, u32 *, 0xA4) |= 0x02000000;
-            M2C_FIELD(q, u32 *, 0xB0) |= 0x40;
-        }
+        Actor_SetScaleXYZW(M2C_FIELD(arg0, void **, 0x78), lbl_805733D8, lbl_805733D8, lbl_805733D8, lbl_805733E8);
+        Actor_SetRotXYZ(M2C_FIELD(arg0, void **, 0x78), 0, 0, 0);
+        Actor_MarkDirty(M2C_FIELD(arg0, void **, 0x78));
     }
     p = M2C_FIELD(arg0, void **, 0x74);
     if (M2C_FIELD(arg0, void **, 0x4C) != p) {
@@ -6968,9 +6939,7 @@ extern u8 lbl_80405B10[];
 extern const f32 lbl_80573470,lbl_80573474,lbl_80573478,lbl_8057347C,lbl_80573480;
 u8 points[4][0x58];
 struct V4 delta;
-f32 extra;
-f32 y;
-f32 scale;
+f32 scale,extra,y;
 void *target;
 void *actor,*effect,*resource;
 fn_801BE204(arg0,arg1,arg2,arg3,arg4);
