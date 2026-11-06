@@ -9831,8 +9831,8 @@ void fn_800B6B20(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0xAC) = M2C_FIELD(arg0, f32 *, 0xB0) = M2C_FIELD(arg0, f32 *, 0xB4) = lbl_80571DF8;
     M2C_FIELD(arg0, f32 *, 0xB8) = lbl_80571DFC;
     M2C_FIELD(arg0, f32 *, 0xBC) = M2C_FIELD(arg0, f32 *, 0xC0) = M2C_FIELD(arg0, f32 *, 0xC4) = M2C_FIELD(arg0, f32 *, 0xC8) = lbl_80571DFC;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0xCC) = M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 1;
     M2C_FIELD(arg0, s32 *, 0x74) = -1;
     M2C_FIELD(arg0, s32 *, 0x78) = -1;
     M2C_FIELD(arg0, s32 *, 0x7C) = -1;
@@ -17078,11 +17078,14 @@ M2C_UNK fn_800C6094(void *arg0) {
     if (entry) id = M2C_FIELD(M2C_FIELD(entry, void **, 0x14), s32 *, 0x10);
     else id = -1;
     fn_80379D08((const char *)lbl_803B9A80 + 0xA0, id);
+    idx = M2C_FIELD(arg0, s32 *, 0x4C);
     flags = M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    {
+        s32 zero = 0;
+        M2C_FIELD(arg0, s32 *, 0x54) = zero;
+    }
     M2C_FIELD(arg0, f32 *, 0x60) = lbl_80571F78;
     M2C_FIELD(arg0, s32 *, 4) = flags | 4;
-    idx = M2C_FIELD(arg0, s32 *, 0x4C);
     if (idx >= 0)
         fn_800C3A38(M2C_FIELD(arg0, s32 *, 0x7C), M2C_FIELD(arg0, void **, 0x14), idx);
 }
@@ -33281,6 +33284,7 @@ void fn_800EB1A4(void *arg0) {
     u64 saved;
     void *ptr;
     void *temp_r4;
+    void *ptr2;
     void *self = arg0;
     if (M2C_FIELD(self, s32 *, 0x3C) != 0) {
         fn_8000FC28();
@@ -33293,9 +33297,9 @@ void fn_800EB1A4(void *arg0) {
         fn_80362BB0(ptr, temp_r4);
         M2C_FIELD(M2C_FIELD(ptr, void **, 0x120), u16 *, 0x42) = 0xFFFF;
         fn_800BA014(M2C_FIELD(self, void **, 0x48));
-        ptr = lbl_805709A0;
-        fn_80362BB0(ptr);
-        M2C_FIELD(M2C_FIELD(ptr, void **, 0x120), u16 *, 0x42) = saved & 0xFFFF;
+        ptr2 = lbl_805709A0;
+        fn_80362BB0(ptr2);
+        M2C_FIELD(M2C_FIELD(ptr2, void **, 0x120), u16 *, 0x42) = saved & 0xFFFF;
         fn_8000FC40();
     }
 }
