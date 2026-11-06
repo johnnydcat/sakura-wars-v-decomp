@@ -6493,14 +6493,16 @@ void fn_8023A224(void) {
 
 void fn_8023A264(void) {
 void *state=lbl_80454BF0;
-u8 *src2,*dst,*src;
-s32 j,i;
+u8 *dst,*src,*src2;
+s32 i,j;
 if(M2C_FIELD(state,s32*,12)!=0) return;
 src=(u8*)M2C_FIELD(state,u8**,20);dst=(u8*)(((u32)src+31)&~31);
 M2C_FIELD(state,u8**,4)=dst;
 for(i=0x800;i>=0;i--) dst[i]=src[i];
 for(i=0;i<512;i++) M2C_FIELD(state,f32**,4)[i]*=lbl_803CC6F0[0];
-src2=(u8*)M2C_FIELD(state,u8**,16);dst=(u8*)(((u32)src2+31)&~31);
+src2=(u8*)M2C_FIELD(state,u8**,16);
+M2C_FIELD(state,u8**,0)=(u8*)(((u32)src2+31)&~31);
+dst=M2C_FIELD(state,u8**,0);
 M2C_FIELD(state,u8**,0)=dst;
 for(j=0x2000;j>=0;j--) dst[j]=src2[j];
 M2C_FIELD(state,s32*,12)=1;
