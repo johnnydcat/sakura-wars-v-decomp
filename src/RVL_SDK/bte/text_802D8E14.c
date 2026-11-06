@@ -3617,6 +3617,14 @@ loop:
     return 1;
 }
 
+static inline u8 *fn_802E0C58_find(void *arg0) {
+    s32 fn_8021864C(void *, void *, s32);
+    u8 *p; s32 i;
+    p = lbl_804D8ED8 + 0x1F30;
+    for (i = 0; i < 16; i++, p += 0x88) if ((p[0x76] & 0x80) && fn_8021864C(p + 0x1C, arg0, 6) == 0) return p;
+    return 0;
+}
+
 void *fn_802E0C58(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
     s32 i = 0;
