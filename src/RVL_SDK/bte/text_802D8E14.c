@@ -8390,7 +8390,7 @@ s32 i;
 M2C_FIELD(arg0,u16 *,2)=len; M2C_FIELD(arg0,u16 *,4)=0;
 M2C_FIELD(arg0,u8 *,8)=0x3A; M2C_FIELD(arg0,u8 *,9)=12;
 M2C_FIELD(arg0,u8 *,10)=len-3; M2C_FIELD(arg0,u8 *,11)=arg1;
-for(i=arg1;i>0;i--) {dst[0]=arg2[2];dst[1]=arg2[1];dst[2]=arg2[0];arg2+=3;dst+=3;}
+for(i=0;i<arg1;i++) {dst[0]=arg2[2];dst[1]=arg2[1];dst[2]=arg2[0];arg2+=3;dst+=3;}
 fn_802E96E8(arg0);
 }
 #pragma pop
@@ -10811,6 +10811,8 @@ void *fn_802F3ED0(u8 *arg0) {
 }
 #pragma pop
 /* probe */
+#pragma push
+#pragma pop
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
     u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
