@@ -23670,6 +23670,7 @@ void fn_801C6608(void *arg0) {
 
 #pragma push
 #pragma opt_loop_invariants off
+#pragma opt_common_subs off
 #pragma dont_inline on
 s32 fn_801C6B74(void *arg0) {
 extern const f32 lbl_80573884,lbl_80573888,lbl_8057388C;
