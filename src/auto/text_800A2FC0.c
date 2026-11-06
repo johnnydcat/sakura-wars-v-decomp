@@ -21398,7 +21398,7 @@ node=M2C_FIELD(M2C_FIELD(arg0,void **,0x50),void **,0x30);
 while(node) {
 if(arg1==1) {
 list=M2C_FIELD(arg0,void **,0x50);
-if(M2C_FIELD(list,s32 *,0x34)==0) id=-1;
+if(M2C_FIELD(list,s32 *,0x34)<=0) id=-1;
 else id=M2C_FIELD(fn_800D85C8(list,M2C_FIELD(list,s32 *,0x1C)),s32 *,0x14);
 if(M2C_FIELD(node,s32 *,0x14)==id) fn_800D0DDC(arg0,M2C_FIELD(node,s32 *,0x14),1);
 else fn_800D0DDC(arg0,M2C_FIELD(node,s32 *,0x14),2);
@@ -25060,7 +25060,6 @@ void *fn_800D8CA8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma scheduling off
 extern "C" void fn_800D8D14(void *arg0) {
     extern u8 lbl_803ED47C[];
     extern u8 lbl_803ED470[];
