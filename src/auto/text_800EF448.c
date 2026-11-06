@@ -18707,9 +18707,13 @@ extern "C" M2C_UNK fn_801A2FA0(s32, s32);
 #pragma push
 #pragma opt_common_subs off
 extern "C" void fn_8010FD84(void *arg0) {
+    void *mgr;
+
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x19);
-    if (GetFieldA8() != 0) {
-        fn_801A2FA0(GetFieldA8(), M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), s32 *, 0x5E4));
+    mgr = (void *) lbl_8056FF88;
+    if ((mgr ? M2C_FIELD(mgr, s32 *, 0xA8) : 0) != 0) {
+        fn_801A2FA0(mgr ? M2C_FIELD((void *) lbl_8056FF88, s32 *, 0xA8) : 0,
+                    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x238), s32 *, 0x5E4));
     }
     fn_80194C38((s32) arg0);
 }
