@@ -1961,11 +1961,11 @@ void fn_802C1AF0(s32 arg0,s32 arg1){
 
 void fn_802C1BC0(s32 arg0,s32 arg1) {
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);s32 fn_802D2AD0(u32);void fn_802E0748(void*);
-u8 address[6];s32 level,status;u8 id;void *q;void *src;void *p=lbl_804A6CD0[arg0];
+u8 address[6];s32 level,status;u8 id;void *q;void *q2;void *src;void *p=lbl_804A6CD0[arg0];
 if(arg1){
 level=OSDisableInterrupts();M2C_FIELD(p,u8*,0x160)=0;M2C_FIELD(p,u8*,0x161)=0;memset(M2C_FIELD(p,void**,0x164),0,M2C_FIELD(p,s32*,0x168)*48);OSRestoreInterrupts(level);
 q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();status=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
-if(status!=-1){q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();id=M2C_FIELD(q,u8*,0x8C3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}
+if(status!=-1){q2=lbl_804A6CD0[arg0];level=OSDisableInterrupts();id=M2C_FIELD(q2,u8*,0x8C3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}
 }}
 
 void fn_802C2B90(s32 arg0, s32 arg1) {
@@ -2824,7 +2824,7 @@ s32 fn_802D0380(void){ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupt
 s32 fn_802D0410(s32 arg0){
  void fn_802D33E0(s32,...);u8 fn_802E13A0(u8,u8);
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
- u8 *base=lbl_804AA480;s32 result=0; s32 level; s8 state; s32 low,high,center;u8 status;
+ s32 result=0;u8 *base=lbl_804AA480; s32 level; s8 state; s32 low,high,center;u8 status;
  fn_802D33E0((s32)lbl_80419970);
  if((u8)arg0>13)return 0;
  level=OSDisableInterrupts();state=(s8)base[0x708];OSRestoreInterrupts(level);
@@ -3446,7 +3446,7 @@ void fn_802D5A00(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_common_subs off
 void *fn_802D5BC0(u32 arg0) {
 void fn_802D71D0(void);
 void fn_802D71A0(void);
@@ -3672,7 +3672,7 @@ void fn_802D6D40(void *arg0,void *arg1) {
  M2C_FIELD(arg0,s32*,8)=delay;
  } else {
  node=M2C_FIELD(arg0,void**,0);
- while(M2C_FIELD(arg1,s32*,0xC)>(delay=M2C_FIELD(node,s32*,0xC))) {
+ while((delay=M2C_FIELD(node,s32*,0xC))<M2C_FIELD(arg1,s32*,0xC)) {
  if(delay>0)M2C_FIELD(arg1,s32*,0xC)-=delay;
  node=M2C_FIELD(node,void**,0);
  }
