@@ -1,5 +1,6 @@
 /* Functions from 0x801D4150 to 0x801D6D70, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Vtx801D6B94 { f32 x, y, z; u32 color; } Vtx801D6B94;
 s32 strlen(const char *);
 s32 fn_803ACD98(void **, const char *, s32, s32);
 void fn_8037D0E8(void *, s32);
