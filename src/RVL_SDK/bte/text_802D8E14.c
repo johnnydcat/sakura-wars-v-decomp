@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041EB64[];
 extern u8 lbl_8041E590[];
 s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
@@ -4959,16 +4960,11 @@ void fn_802EBAB8(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u1
 
 s32 fn_802EBB14(u8 *address,u8 *key) {
 void *fn_802D5BC0(s32);void fn_802E96E8(void*);
-BteCommandHeader *p=fn_802D5BC0(2);s32 i;
+u8 *p=fn_802D5BC0(2);s32 i;
 if(!p)return 0;
-p->len=0x19;p->offset=0;p->data[0]=0xB;p->data[1]=4;p->data[2]=0x16;
-p->data[3]=address[5];
-p->data[4]=address[4];
-p->data[5]=address[3];
-p->data[6]=address[2];
-p->data[7]=address[1];
-p->data[8]=address[0];
-for(i=0;i<16;i++)p->data[9+i]=key[15-i];
+M2C_FIELD(p,u16*,2)=0x19;M2C_FIELD(p,u16*,4)=0;(p+8)[0]=0xB;(p+8)[1]=4;(p+8)[2]=0x16;
+for(i=0;i<6;i++)(p+8)[3+i]=address[5-i];
+for(i=0;i<16;i++)(p+8)[9+i]=key[15-i];
 fn_802E96E8(p);return 1;
 }
 
@@ -7120,7 +7116,7 @@ return p;
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802F6854(void *arg0) {
     extern u8 lbl_804DBFA0[];
     M2C_UNK fn_802D8E00(void *);
@@ -8473,7 +8469,7 @@ void fn_802F784C(void *,s32,u32,s32);
 M2C_UNK fn_802FD1EC(void*,s32);
 M2C_UNK fn_802FD26C(void*);
 M2C_UNK fn_802D5CB0(s32);
-void *p;
+u16 *p;
 switch(arg1){
 case 9: case 11:
 if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,lbl_8041F494,M2C_FIELD(arg0,u8*,0x68),arg1);
@@ -8488,9 +8484,9 @@ case 13: fn_802FD418(arg0);break;
 case 14: fn_802D5CB0((s32)arg2);goto invalid;
 case 1:
 fn_802FD26C(arg0);
+p=M2C_FIELD(arg0,u16**,0x6c);
 M2C_FIELD(arg0,u8*,0x68)=4;
-p=M2C_FIELD(arg0,void**,0x6c);
-fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(p,u16*,0x6a),0);
+fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),p[0x35],0);
 break;
 case 2:
 fn_802F784C(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(M2C_FIELD(arg0,void**,0x6c),u16*,0x6a),1);
@@ -8505,8 +8501,8 @@ break;
 case 4: fn_802D5CB0((s32)arg2);break;
 case 5:
 M2C_FIELD(arg0,u8*,0x68)=0;
-p=M2C_FIELD(arg0,void**,0x6c);
-fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),M2C_FIELD(p,u16*,0x6a),1);
+p=M2C_FIELD(arg0,u16**,0x6c);
+fn_802F784C(p,M2C_FIELD(arg0,u8*,0xd),p[0x35],1);
 break;
 default:
 invalid:
