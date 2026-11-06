@@ -463,6 +463,29 @@ static inline s32 GetFieldA8(void) {
 }
 #pragma cplusplus reset
 
+static inline void ClearField248Store(void *p, s32 cur, s32 mask) {
+    extern s32 lbl_8056FF6C;
+    s32 flag = lbl_8056FF6C;
+    s32 sum;
+
+    if (flag == 0) {
+        sum = -mask + cur;
+        if (flag == 0) {
+            M2C_FIELD(p, s32 *, 0x248) = sum;
+        }
+    }
+}
+
+static inline void ClearField248Bits2(s32 mask) {
+    extern void *lbl_8056FF68;
+    void *p = lbl_8056FF68;
+    s32 cur = M2C_FIELD(p, s32 *, 0x248);
+
+    if (cur & mask) {
+        ClearField248Store(p, cur, mask);
+    }
+}
+
 static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
@@ -1558,17 +1581,15 @@ void fn_800F0CA8(void *arg0, s32 arg1) {
     void *obj;
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
-    switch (M2C_FIELD(obj, s32 *, 0x94)) {
-    case 0x66:
+    if (M2C_FIELD(obj, s32 *, 0x94) == 0x66) {
         if (arg1 != 0x2E) {
             return;
         }
-        break;
-    case 0x6E:
+    }
+    if (M2C_FIELD(obj, s32 *, 0x94) == 0x6E) {
         if (arg1 != 0x30) {
             return;
         }
-        break;
     }
     p = (void *) lbl_8056FF88;
     other = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
@@ -12297,7 +12318,9 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
 M2C_UNK fn_801CBE8C(s32);
 extern const f32 lbl_80572608, lbl_8057260C, lbl_805725F8;
 u32 a4, ac, b0;
+f32 x,y,z;
 if(arg1) {
+x=lbl_80572608; y=lbl_8057260C; z=lbl_805725F8;
 b0=M2C_FIELD(arg1,u32*,0xB0);
 ac=M2C_FIELD(arg1,u32*,0xAC);
 a4=M2C_FIELD(arg1,u32*,0xA4);
@@ -26423,20 +26446,14 @@ void *fn_8011FCE4(void *arg0) {
     return arg0;
 }
 
-#pragma push
-#pragma auto_inline off
 #pragma cplusplus on
-extern "C" s32 fn_8011FD28(void *arg0, s32 arg1) {
+extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
  switch(arg1) {
- case 0x2A: goto clear;
- case 0x2B: goto set;
- default: return (s32)arg0;
+ case 0x2A: M2C_FIELD(arg0,s32*,0x48) &= ~0x10; return;
+ case 0x2B: M2C_FIELD(arg0,s32*,0x48) |= 0x10; M2C_FIELD(arg0,ActorVt**,0x4C)->v44(3,1,-1); return;
  }
-clear: M2C_FIELD(arg0,s32*,0x48) &= ~0x10; return (s32)arg0;
-set: M2C_FIELD(arg0,s32*,0x48) |= 0x10; return M2C_FIELD(arg0,ActorVt**,0x4C)->v44(3,1,-1);
 }
 #pragma cplusplus reset
-#pragma pop
 
 void fn_8011FD78(void) {
 
