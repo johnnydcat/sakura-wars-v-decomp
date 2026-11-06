@@ -6,7 +6,7 @@ typedef struct BteChannel6748 { u8 active; u8 pad1[3]; u32 unk4; struct BteChann
 static inline u8 *BteFindChannel802EAE3C(u32 handle) {
  extern u8 lbl_804DB6A0[944];
  u8 *p=lbl_804DB6A0+0xAC;
- u32 i;
+ u8 i;
  for(i=0;i<8;i++,p+=0x60) {
  if(p[0] && *(u16*)(p+6)==handle) return p;
  }
