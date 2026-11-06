@@ -1,5 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041EF40[];
+u16 fn_802DFFE0(void *);
 extern u8 lbl_8041EDB0[], lbl_8041EDC0[];
 extern u8 jumptable_8041DD80[];
 typedef struct BteConnectionEvent { u8 address[6]; u8 status; u8 handle; } BteConnectionEvent;
@@ -5916,9 +5918,9 @@ void fn_802F36F8(void *arg0) {
     u8 *next;
 
     switch (M2C_FIELD(arg0, s32 *, 4)) {
-    case 1:
     case 2:
     case 3:
+    case 1:
     case 5:
         for (p = M2C_FIELD(arg0, u8 **, 8); p != NULL; p = next) {
             next = M2C_FIELD(p, u8 **, 8);
@@ -8187,8 +8189,8 @@ M2C_UNK memset(void *,s32,s32);
 u8 *base=lbl_804DC788;
 s32 i;
 u8 *p;
-u8 *address;
-for(i=0,address=base+0x3FE;i<1;i++,address+=0x78){
+u8 *address=lbl_804DC788+0x3FE;
+for(i=0;i<1;i++,address+=0x78){
 if(base[0x408+i*0x78] && fn_8021864C(address,arg0,6)==0){
 if(base[0x414]>=4)fn_802D8780((void *)0x90003,lbl_8041F880);
 base=lbl_804DC788+0x39C+i*0x78;
