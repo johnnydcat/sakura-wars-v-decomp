@@ -1,5 +1,135 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ParticleSettings914D0 {
+ s32 unk0;
+ f32 unk4;
+ f32 unk8;
+ f32 unkc;
+ f32 unk10;
+ s32 unk14;
+ f32 unk18;
+ f32 unk1c;
+ f32 unk20;
+ f32 unk24;
+ f32 unk28;
+ s32 unk2c;
+ f32 unk30;
+ f32 unk34;
+ f32 unk38;
+ f32 unk3c;
+ f32 unk40;
+ f32 unk44;
+ f32 unk48;
+ f32 unk4c;
+ f32 unk50;
+ f32 unk54;
+ f32 unk58;
+ f32 unk5c;
+ f32 unk60;
+ f32 unk64;
+ f32 unk68;
+ f32 unk6c;
+ f32 unk70;
+ s32 unk74;
+ f32 unk78;
+ f32 unk7c;
+ s32 unk80;
+ s32 unk84;
+ s32 unk88;
+ s32 unk8c;
+ f32 unk90;
+ f32 unk94;
+ f32 unk98;
+ f32 unk9c;
+ f32 unka0;
+ f32 unka4;
+ f32 unka8;
+ f32 unkac;
+ f32 unkb0;
+ f32 unkb4;
+ f32 unkb8;
+ f32 unkbc;
+ f32 unkc0;
+ f32 unkc4;
+ f32 unkc8;
+ f32 unkcc;
+ f32 unkd0;
+ f32 unkd4;
+ f32 unkd8;
+ f32 unkdc;
+} ParticleSettings914D0;
+typedef struct ParticleState914D0 {
+ void *unk0;
+ s32 unk4;
+ void *unk8;
+ s32 unkc;
+ f32 unk10;
+ f32 unk14;
+ f32 unk18;
+ f32 unk1c;
+ s32 unk20;
+ s32 unk24;
+ f32 unk28;
+ f32 unk2c;
+ f32 unk30;
+ f32 unk34;
+ f32 unk38;
+ s32 unk3c;
+ f32 unk40;
+ f32 unk44;
+ f32 unk48;
+ f32 unk4c;
+ f32 unk50;
+ f32 unk54;
+ f32 unk58;
+ f32 unk5c;
+ f32 unk60;
+ f32 unk64;
+ f32 unk68;
+ f32 unk6c;
+ f32 unk70;
+ f32 unk74;
+ f32 unk78;
+ f32 unk7c;
+ f32 unk80;
+ f32 unk84;
+ s32 unk88;
+ s32 unk8c;
+ s32 unk90;
+ s32 unk94;
+ f32 unk98;
+ s32 unk9c;
+ s32 unka0;
+ f32 unka4;
+ f32 unka8;
+ f32 unkac;
+ f32 unkb0;
+ f32 unkb4;
+ f32 unkb8;
+ f32 unkbc;
+ f32 unkc0;
+ f32 unkc4;
+ f32 unkc8;
+ f32 unkcc;
+ f32 unkd0;
+ f32 unkd4;
+ f32 unkd8;
+ f32 unkdc;
+ f32 unke0;
+ f32 unke4;
+ f32 unke8;
+ f32 unkec;
+ f32 unkf0;
+ s32 unkf4;
+ f32 unkf8;
+ f32 unkfc;
+ f32 unk100;
+ f32 unk104;
+ f32 unk108;
+ f32 unk10c;
+ s32 unk110;
+} ParticleState914D0;
+
 typedef struct Stream87C8 {
  u8 *current,*next;
  u32 depth;
@@ -1185,12 +1315,12 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_strength_reduction reset
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
 extern f32 lbl_805758F0,lbl_805758F8,lbl_805758EC;
 f32 scale, range;
 u32 i;
-u32 off16,off4,off8;
+s32 off16,off4,off8;
 f32 *weights;
 if(!M2C_FIELD(arg0,void **,8) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,36)) flags&=~512U;
 if(!M2C_FIELD(arg0,void **,20) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,0)) flags&=~256U;
@@ -1203,17 +1333,21 @@ scale=lbl_805758F8;range=lbl_805758EC;
 off16=off4=off8=0;
 for(i=0;i<count;i++) {
 if(flags&512) {
-f32 *input=(f32*)((u8*)M2C_FIELD(arg1,void **,8)+off16+src*16);
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,8);
+s32 sourceIndex=off16+src*16;
+f32 *input=(f32*)(sourceBase+sourceIndex);
 u32 index=off16+dst*16;
 f32 weight=weights[9];
-M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,0) = weight*input[0]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,0);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,0) = weight*M2C_FIELD(sourceBase+sourceIndex,f32*,0)+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,0);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,4) = weight*input[1]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,4);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,8) = weight*input[2]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,8)+index,f32*,8);
 }if(flags&256) {
-f32 *input=(f32*)((u8*)M2C_FIELD(arg1,void **,20)+off16+src*16);
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,20);
+s32 sourceIndex=off16+src*16;
+f32 *input=(f32*)(sourceBase+sourceIndex);
 u32 index=off16+dst*16;
 f32 weight=weights[0];
-M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,0) = weight*input[0]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,0);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,0) = weight*M2C_FIELD(sourceBase+sourceIndex,f32*,0)+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,0);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,4) = weight*input[1]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,4);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,8) = weight*input[2]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,20)+index,f32*,8);
 }if(flags&0x800) {
@@ -1221,7 +1355,7 @@ u32 *out=(u32*)((u8*)M2C_FIELD(arg0,void **,12)+off4+dst*4);
 u32 a=*out;
 u32 b=M2C_FIELD((u8*)M2C_FIELD(arg1,void **,12)+off4+src*4,u32*,0);
 Color4f result, input, product, scaled;
-f32 baseA,baseB,baseG,baseR;
+f32 baseR,baseG,baseB,baseA;
 f32 weight=weights[27];
 baseA=scale*(f32)(a>>24); baseB=scale*(f32)((a>>16)&255);
 baseG=scale*(f32)((a>>8)&255); baseR=scale*(f32)(a&255);
@@ -1233,30 +1367,35 @@ result.r=baseR+product.r; result.g=baseG+product.g; result.b=baseB+product.b; re
 *out=((u8)(s32)(range*result.r)|((u8)(s32)(range*result.g)<<8))|(((u8)(s32)(range*result.b)<<16)|((s32)(range*result.a)<<24));
 }
 if(flags&4096) {
-f32 *input=(f32*)((u8*)M2C_FIELD(arg1,void **,16)+off8+src*8);
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,16);
+s32 sourceIndex=off8+src*8;
+f32 *input=(f32*)(sourceBase+sourceIndex);
 u32 index=off8+dst*8;
 f32 weight=weights[36];
-M2C_FIELD((u8*)M2C_FIELD(arg0,void **,16)+index,f32*,0) = weight*input[0]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,16)+index,f32*,0);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,16)+index,f32*,0) = weight*M2C_FIELD(sourceBase+sourceIndex,f32*,0)+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,16)+index,f32*,0);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,16)+index,f32*,4) = weight*input[1]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,16)+index,f32*,4);
 }if(flags&8192) {
-f32 *input=(f32*)((u8*)M2C_FIELD(arg1,void **,24)+off8+src*8);
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,24);
+s32 sourceIndex=off8+src*8;
+f32 *input=(f32*)(sourceBase+sourceIndex);
 u32 index=off8+dst*8;
 f32 weight=weights[45];
-M2C_FIELD((u8*)M2C_FIELD(arg0,void **,24)+index,f32*,0) = weight*input[0]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,24)+index,f32*,0);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,24)+index,f32*,0) = weight*M2C_FIELD(sourceBase+sourceIndex,f32*,0)+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,24)+index,f32*,0);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,24)+index,f32*,4) = weight*input[1]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,24)+index,f32*,4);
 }off16+=16;off4+=4;off8+=8;
 }
 if((flags&0x400) && M2C_FIELD(arg0,u32*,0)==M2C_FIELD(arg1,u32*,0)) {
-for(i=0;i<M2C_FIELD(arg0,u32*,36);i++) {
-f32 *input=(f32*)((u8*)M2C_FIELD(arg1,void **,40)+(i+src)*24);
-u32 index=(i+dst)*24;
+for(i=0,off16=0;i<M2C_FIELD(arg0,u32*,36);i++,off16+=24) {
+u8 *sourceBase=M2C_FIELD(arg1,u8 **,40);
+s32 sourceIndex=off16+src*24;
+f32 *input=(f32*)(sourceBase+sourceIndex);
+u32 index=off16+dst*24;
 f32 weight=weights[18];
-M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,0)=weight*input[0]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,0);
+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,0)=weight*M2C_FIELD(sourceBase+sourceIndex,f32*,0)+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,0);
 M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,4)=weight*input[1]+M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,4);
 }
 }
 }
-#pragma opt_strength_reduction reset
 void fn_803898D0(Mesh803898D0 *dst, Mesh803898D0 *src) {
 #pragma dont_inline on
 void fn_8039EBFC();
