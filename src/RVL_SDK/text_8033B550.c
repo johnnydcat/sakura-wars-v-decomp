@@ -4258,19 +4258,16 @@ s32 fn_80342910(void *arg0, s32 arg1) {
 
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
-    extern AiTables lbl_80426B88;
-    u8 *base = (u8 *) &lbl_80426B88;
+    AiTables *tables = &lbl_80426B88;
     s32 left = M2C_FIELD(arg0, s32 *, 0x18);
     s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
     s32 invLeft = 0x7F - left;
     s32 invRight = 0x7F - right;
-    s16 *vol;
-    s16 *sur;
-    s32 *vol32;
 
     if (lbl_8057069C == 3) {
-        vol = (s16 *) (base + 0x990);
-        sur = (s16 *) (base + 0xA90);
+        s16 *vol = tables->volume16;
+        s16 *sur = tables->surround;
+
         M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
         M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
@@ -4278,11 +4275,12 @@ void fn_80342930(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = sur[invLeft];
         M2C_FIELD(arg0, s32 *, 0x38) = sur[left];
     } else {
-        vol32 = (s32 *) (base + 0x790);
-        M2C_FIELD(arg0, s32 *, 0x24) = vol32[left];
-        M2C_FIELD(arg0, s32 *, 0x28) = vol32[invLeft];
-        M2C_FIELD(arg0, s32 *, 0x2C) = vol32[invRight];
-        M2C_FIELD(arg0, s32 *, 0x30) = vol32[right];
+        s32 *vol = tables->volume;
+
+        M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
+        M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
+        M2C_FIELD(arg0, s32 *, 0x30) = vol[right];
         M2C_FIELD(arg0, s32 *, 0x34) = 0;
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
@@ -6325,10 +6323,10 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
     const char *q;
 
     for (i = 0; i <= strlen(path); i++) {
-        if (*(path + i) == '/') {
+        if (path[i] == '/') {
             fn_8021C474(dir, path, i);
+            *(dir + i) = 0;
             q = path + i;
-            dir[i] = 0;
             if (q[1] == 0) {
                 *rest = 0;
             } else {
@@ -6336,7 +6334,7 @@ void fn_803481D0(char *dir, char *rest, const char *path) {
             }
             return;
         }
-        if (*(path + i) == 0) {
+        if (path[i] == 0) {
             fn_8021C474(dir, path, i);
             dir[i] = 0;
             *rest = 0;
@@ -6462,20 +6460,27 @@ static inline s32 nandIsRelativePath(const char *path) {
     return ret;
 }
 
+#pragma push
+#pragma global_optimizer off
 void nandGenerateAbsPath(char *absPath, const char *path) {
 extern char s_currentDir_80427780[];
 u32 strlen(const char *);
 char *strcpy(char *, const char *);
 void nandConvertPath(char *,const char *,const char *);
-u8 relative;
+s32 relative;
 s32 len;
+char *end;
 if(strlen(path)==0) { strcpy(absPath,""); return; }
 if(*path=='/') relative=0; else relative=1;
 if(relative!=0) { nandConvertPath(absPath,s_currentDir_80427780,path); return; }
 strcpy(absPath,path);
 len=strlen(absPath);
-if(len!=0 && (len+absPath)[-1]=='/' && len-1!=0) (len+absPath)[-1]=0;
+if (len != 0) {
+end = (char *)((u32)len + (u32)absPath);
+if(end[-1]=='/' && len-1 != 0) end[-1]=0;
 }
+}
+#pragma pop
 
 #pragma global_optimizer off
 s32 NANDInit(void) {
@@ -9158,7 +9163,7 @@ void __OSInterruptInit(void) {
     mask = global & ~(prev | current);
     global |= prev;
     *(u32 *) 0x800000C4 = global;
-    current = global | current;
+    current = current | global;
     while (mask != 0) {
         mask = SetInterruptMask(mask, current);
     }
@@ -12968,34 +12973,16 @@ s32 fn_803583F0(u8 *arg0, M2C_UNK arg1) {
 }
 
 s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    s32 fn_80357C40(void *, u8 *);
-    M2C_UNK memcpy(void *, void *, s32);
-    extern u8 ConfBuf_804EF2E0[];
-    extern u32 ItemIDOffsetTblOffset_80570818;
-    extern u32 lbl_80570814;
-    u8 buf[0x20];
-    u8 *base;
-    u32 level;
-    s32 found;
-    s32 result;
-    u16 offset;
-
-    found = 0;
-    level = OSDisableInterrupts();
-    base = ConfBuf_804EF2E0;
-    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg1 << 1))) != 0)) {
-        result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
-    } else {
-        result = 0;
-    }
-    if ((result != 0) && (M2C_FIELD(buf, u8 *, 8) == 0xA0)) {
-        memcpy(arg0, M2C_FIELD(buf, void **, 0x18), M2C_FIELD(buf, s32 *, 0x10));
-        found = 1;
-    }
-    OSRestoreInterrupts(level);
-    return found;
+M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 fn_80357C40(void *,u8 *); M2C_UNK memcpy(void *,void *,s32);
+extern u8 ConfBuf_804EF2E0[]; extern u32 ItemIDOffsetTblOffset_80570818; extern u32 lbl_80570814;
+u8 buf[0x20]; u8 *base; u32 level; s32 found; s32 result; u16 offset;
+found=0; level=OSDisableInterrupts(); base=ConfBuf_804EF2E0;
+if(arg1<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=*(u16 *)((-arg1<<1)+(base+ItemIDOffsetTblOffset_80570818)))!=0)
+result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
+else result=0;
+if(result!=0 && M2C_FIELD(buf,u8*,8)==0xA0) {memcpy(arg0,M2C_FIELD(buf,void**,0x18),M2C_FIELD(buf,s32*,0x10));found=1;}
+OSRestoreInterrupts(level); return found;
 }
 
 s32 fn_80358690(s32 arg0,u32 arg1) {
