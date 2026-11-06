@@ -11035,28 +11035,30 @@ return i;
 
 #pragma use_lmw_stmw reset
 
+#pragma opt_propagation off
 M2C_UNK fn_802451B4(M2C_UNK arg0, s32 arg1) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8 *, ...);
 HookState *state = &lbl_80460E38;
 struct HookSlot *slots;
+struct HookSlot *row;
 HookCallback *cb;
-u32 category=arg0, index=arg1;
 if (state->callbacks[0].fn != NULL) {
 cb=&state->callbacks[0]; cb->fn(cb->arg);
 if (state->depth == 0) state->state = 1;
-++state->depth;
+state->depth = state->depth + 1;
 }
-if ((u32)arg1 > 5) HookReportSlot(state, lbl_803CE0E0 + 0xA3);
-else if ((u32)arg0 > 7) HookReportSlot(state, lbl_803CE0E0 + 0xC3);
+if ((u32)arg1 > 5) HookReport(state, lbl_803CE0E0 + 0xA3);
+else if ((u32)arg0 > 7) HookReport(state, lbl_803CE0E0 + 0xC3);
 else {
 slots=state->slots[0];
-(slots+index)[category*6].fn=0;
-(slots+index)[category*6].arg=0;
-(slots+index)[category*6].unk8=0;
+(slots+arg1)[arg0*6].fn=0;
+row=slots+arg0*6;
+row[arg1].arg=0;
+row[arg1].unk8=0;
 }
 if (state->callbacks[1].fn != NULL) {
---state->depth;
+state->depth = state->depth - 1;
 if (state->depth == 0) {
 if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
 state->state = 0;
@@ -11064,8 +11066,7 @@ state->state = 0;
 cb=&state->callbacks[1]; cb->fn(cb->arg);
 }
 }
-
-#pragma use_lmw_stmw on
+#pragma opt_propagation reset
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
@@ -20425,9 +20426,9 @@ s32 fn_802704A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma pop
 
-void fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
+s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802704B0();
-    fn_802704B0(arg0, arg1, arg2, 1);
+    return fn_802704B0(arg0, arg1, arg2, 1);
 }
 
 #pragma use_lmw_stmw on
