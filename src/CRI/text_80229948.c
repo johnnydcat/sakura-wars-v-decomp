@@ -6843,7 +6843,8 @@ status=fn_8023C3CC((s32)decoder);
 if(status==1){
 if(!M2C_FIELD(arg0,s32 *,0x38)){M2C_FIELD(arg0,u8 *,9)=3;return;}
 M2C_FIELD(arg0,s32 *,0x20)=0;
-M2C_FIELD(arg0,s32 *,0x2C)+=M2C_FIELD(arg0,s32 *,0x28);
+status=M2C_FIELD(arg0,s32 *,0x2C)+M2C_FIELD(arg0,s32 *,0x28);
+M2C_FIELD(arg0,s32 *,0x2C)=status;
 M2C_FIELD(arg0,s32 *,0x28)=0;return;
 }
 if(status==-1)return;
@@ -13909,9 +13910,9 @@ M2C_FIELD(arg0,s32 *,0x640)=1;
 if(M2C_FIELD(arg0,s32 *,0x644)==0) M2C_FIELD(arg0,s32 *,0x64C)=1;
 }
 
-s32 fn_8024DEC8() {
-    s32 fn_80240A34();
-    return (fn_80240A34() - 3) == 0;
+s32 fn_8024DEC8(void *arg0) {
+    s32 fn_80240A34(void *);
+    return (fn_80240A34(arg0) - 3) == 0;
 }
 
 #pragma dont_inline on
