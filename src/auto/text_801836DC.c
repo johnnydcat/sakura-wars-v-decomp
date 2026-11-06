@@ -628,6 +628,8 @@ struct ActorVt {
 #pragma dont_inline off
 extern "C" { static inline void ActorCommand951B4(void *p,s32 command) { ((ActorVt*)p)->v18(command); } }
 extern "C" { static inline void ActorFinish951B4(void *p) { ((ActorVt*)p)->v42(); } }
+extern "C" { static inline void ActorUpdate22(void *p) { ((ActorVt*)p)->v22(); } }
+extern "C" { static inline void ActorUpdate23(void *p) { ((ActorVt*)p)->v23(); } }
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -9240,6 +9242,8 @@ s32 fn_8019773C(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x5C) >= lbl_8057349C;
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_801977C8(void) {
 extern void *lbl_8056FFBC;
 void *mgr;
@@ -9251,7 +9255,7 @@ n=M2C_FIELD(mgr,u32*,0x3B4);
 list=(void **)((u8*)mgr+0x228);
 for(i=0;i<n;i++) M2C_FIELD(list[i],u32*,0xA4)&=~0x01000000;
 }
-
+#pragma pop
 void fn_801978C4(s32 arg0) {
     M2C_UNK fn_800F5A4C(s32);
     fn_800F5A4C(arg0 - 0x34);
@@ -29958,28 +29962,27 @@ void fn_801C220C(void *arg0) {
 #pragma use_lmw_stmw on
 void fn_801C2254(void *arg0) {
     extern void *lbl_8056FFBC;
+    void *obj;
     void **base;
-    void **p;
     u32 n;
-    u32 i;
+    s32 i;
     u32 j;
-    s32 k;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
-        void *obj = M2C_FIELD(arg0, void **, 0x48);
+        obj = M2C_FIELD(arg0, void **, 0x48);
         base = (void **) ((u8 *) obj + 0x34);
         n = M2C_FIELD(obj, u32 *, 0x1C0);
-        for (i = 0, p = base; i < n; i++, p++) {
-            fn_801B3C70(*p, 1);
+        for (i = 0; i < n; i++) {
+            fn_801B3C70(base[i], 1);
         }
-        for (p = base, i = 0; i < n; i++, p++) {
-            fn_801B0EA0(*p);
+        for (i = 0; i < n; i++) {
+            fn_801B0EA0(base[i]);
         }
-        for (k = 1; k >= 0; k--) {
-            if (k != 1) {
-                for (p = base, j = 0; j < n; j++, p++) {
-                    if (M2C_FIELD(*p, u32 *, 0xB0) & 0x800) {
-                        fn_801B3C70(*p, k);
+        for (i = 1; i >= 0; i--) {
+            if (i != 1) {
+                for (j = 0; j < n; j++) {
+                    if (M2C_FIELD(base[j], u32 *, 0xB0) & 0x800) {
+                        fn_801B3C70(base[j], i);
                     }
                 }
             }
