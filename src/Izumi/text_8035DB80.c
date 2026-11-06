@@ -3592,6 +3592,7 @@ return 1;
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
+#pragma opt_propagation off
 s32 fn_80361F30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -3628,6 +3629,7 @@ M2C_FIELD(M2C_FIELD(node,void**,8),void**,4)=(void*)fn_80361B54;
 M2C_FIELD(M2C_FIELD(node,void**,8),s32*,0)=obj;
 return 1;
 }
+#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
@@ -4100,10 +4102,10 @@ s32 fn_803629D8(void *arg0) {
 s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  Obj80362 *arg0=(Obj80362*)arg;
  M2C_UNK fn_8039E270();
+ u32 mask;
  void *p;
  s32 m;
  u32 flags;
- u32 mask;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
  p=(void*)(arg0->unk1A4+arg0->unk1B0*16);
  M2C_FIELD(p,s32*,4)=0;
@@ -4112,7 +4114,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,12)=m;
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
- arg0->unk1B0=arg0->unk1B0+1;
+ arg0->unk1B0++;
  mask=0xFFFF;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)|=M2C_FIELD(arg0->unk120,u32*,0x10);
@@ -4470,7 +4472,7 @@ void fn_803634F0(s32 arg0,s32 low,s32 high) {
 SortEntry803634 *a=(SortEntry803634*)arg0;
 u64 pivot=a[low+(high-low)/2].key;
 s32 i=low,j=high;
-SortEntry803634 tmp;
+register SortEntry803634 tmp;
 while(i<j) {
 if(a[i].key<pivot) {i++; continue;}
 if(a[j].key>pivot) {j--; continue;}
