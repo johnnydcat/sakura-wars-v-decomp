@@ -128,6 +128,9 @@ typedef struct GroupList {
     GroupLink head;
 } GroupList;
 
+#pragma push
+#pragma global_optimizer off
+#pragma opt_strength_reduction off
 static inline void ClearGroupList(GroupList *arg0) {
  M2C_UNK fn_802B1800(void*,s32);
  M2C_UNK fn_802B1960(s32,s32);
@@ -139,7 +142,7 @@ static inline void ClearGroupList(GroupList *arg0) {
  if(arg0->handle!=0) {
  link=&arg0->head;
  while(arg0->count!=0) {
- group=((GroupLink *)((u8 *)arg0+8))->next;
+ group=link->next;
  if(group!=0) {
  node=&group->head;
  while(node!=group->head.prev) {
@@ -155,6 +158,7 @@ static inline void ClearGroupList(GroupList *arg0) {
  arg0->handle=0;
  }
 }
+#pragma pop
 
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
@@ -2018,8 +2022,8 @@ f32 fn_8029D000(void *arg0) {
  extern const u8 lbl_803D5610[];
  s32 phase;
  s8 value;
- f32 result;
- if(lbl_80575098==M2C_FIELD(arg0,f32 *,0)) return lbl_80575098;
+ f32 result; const f32 *amplitude = (const f32 *)arg0;
+ if(lbl_80575098==*amplitude) return lbl_80575098;
  if(M2C_FIELD(arg0,u32 *,0x10)<M2C_FIELD(arg0,u32 *,8)) return lbl_80575098;
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
@@ -2027,11 +2031,10 @@ f32 fn_8029D000(void *arg0) {
  else if(phase<0x60) value=-*(const u8 *)(phase+(u32)lbl_803D5610-0x40);
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
- result*=M2C_FIELD(arg0,f32 *,0);
+ result*=*amplitude;
  result*=(f32)M2C_FIELD(arg0,u8 *,0xC);
  return result;
 }
-#pragma pop
 void fn_8029D120(void) {
     void fn_802A0210();
     fn_802A0210();
