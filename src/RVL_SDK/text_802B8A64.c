@@ -2204,6 +2204,28 @@ else if(arg0) ((void (*)(s32))arg0)(2);
 return result;
 }
 
+void fn_802C3740(s32 arg0,void *arg1) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+M2C_UNK memcpy(void*,void*,s32);
+u8 *p=lbl_804A6CD0[arg0];
+s32 level=OSDisableInterrupts();
+u8 *src=p+0xA0+(u8)(p[0x8C8]==0)*0x60;
+s32 len;
+switch(M2C_FIELD(p,u32 *,0x8B8)) {
+case 3: case 4: case 5: len=0x32; break;
+case 6: case 7: case 8: case 11: case 15: len=0x36; break;
+case 10: len=0x2E; break;
+case 12: len=0x34; break;
+case 13: case 14: len=0x4A; break;
+case 9: len=0x5A; break;
+default: len=0x2A; break;
+}
+if((s8)src[0x29]!=0) len=0x2A;
+memcpy(arg1,src,len);
+OSRestoreInterrupts(level);
+}
+
 s32 fn_802C3C40(s32 chan) {
  M2C_UNK OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts();
  extern void *lbl_804A6CD0[];
@@ -2849,19 +2871,19 @@ void *fn_802D1110(void *arg0) {
  M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_8021864C(void*,void*,s32);
  u8 *base=lbl_804AA480;
- u8 *result=NULL;
+ void *result=NULL;
  s32 level;
  s32 i;
  u8 *p;
  level=OSDisableInterrupts();
  p=base+0x124;
  for(i=0;i<10;i++,p+=0x60) {
- if(fn_8021864C(p,arg0,6)==0) {result=base+i*0x60+0xE4;break;}
+ if(fn_8021864C(p,arg0,6)==0) {result=&base[i*0x60+0xE4];break;}
  }
  if(!result) {
  p=base+0x4E4;
  for(i=0;i<6;i++,p+=0x60) {
- if(fn_8021864C(p,arg0,6)==0) {result=base+i*0x60+0x4A4;break;}
+ if(fn_8021864C(p,arg0,6)==0) {result=&base[i*0x60+0x4A4];break;}
  }
  }
  OSRestoreInterrupts(level);
