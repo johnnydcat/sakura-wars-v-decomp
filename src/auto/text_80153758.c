@@ -505,6 +505,7 @@ void fn_80155DF0(void *arg0) {
     }
 }
 #pragma cplusplus reset
+#pragma cplusplus off
 void fn_80155E9C(void *arg0) {
     M2C_UNK fn_8014B7F0();
     s32 v;
