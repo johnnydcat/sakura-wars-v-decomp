@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriInitConfig519EC { f32 rate; s32 channels, voices, flags, unk10, unk14, unk18, unk1C; } CriInitConfig519EC;
 static inline s32 CriFindEmptyRegistration(u8 *entry) {
  s32 i;
  for(i=0;i<32;entry+=16,i++) if(!M2C_FIELD(entry,s8*,4)) break;
