@@ -1433,7 +1433,7 @@ void fn_802DAEB4(void *arg0) {
  } else fn_802D92FC((s32)(lbl_804D8B74+0x54));
 }
 
-#pragma global_optimizer off
+#pragma scheduling on
 void fn_802DAEF0(s32 arg0) {
  void fn_802DB2F0(u8 *); void fn_802DB35C(u8 *);
  s32 fn_802E029C(void *, void (*)(u8 *)); s32 fn_802E03D8(void *, void (*)(u8 *));
@@ -1448,7 +1448,7 @@ void fn_802DAEF0(s32 arg0) {
  ((void (*)(s32,s32,s32,void (*)(s32),void *))fn_802D92DC)((s32)(lbl_804D8B74+0x54),0,M2C_FIELD(lbl_804D8B74,u16 *,0x70)*1000,M2C_FIELD(lbl_804D8B74,void (**)(s32),0x5C)=fn_802DAEF0,lbl_804D8B74);
  }
 }
-#pragma global_optimizer reset
+#pragma scheduling reset
 
 void fn_802DAFE4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s8 arg4) {s16 *fn_802D5A20(s32); u8 *p=(u8*)fn_802D5A20(18);if(p){fn_802D8E14(p+11,arg0);p[10]=arg4;M2C_FIELD(p,u16*,0)=0x105;fn_802D92C0((s32)p);}}
 
@@ -4874,7 +4874,6 @@ void fn_802E3960(void) {
 
 #pragma global_optimizer reset
 
-#pragma scheduling 7400
 void fn_802E3AF8(void *arg0) {
 
 }
@@ -4887,7 +4886,6 @@ s32 fn_802E3AFC(void *arg0) {
     u16 count;
     BteSlot802E *entry;
     u16 i;
-    u32 tag;
 
     base = lbl_804D8ED8;
     entry = M2C_FIELD(base, BteSlot802E **, 0x16DC);
@@ -4905,8 +4903,7 @@ s32 fn_802E3AFC(void *arg0) {
         entry++;
     }
     if (i < M2C_FIELD(base, u16 *, 0x16E2)) {
-        tag = M2C_FIELD(base, u32 *, 0x16C0);
-        entry->tag = tag;
+        entry->tag = M2C_FIELD(base, u32 *, 0x16C0);
         memcpy(entry->data, arg0, 6);
         M2C_FIELD(base, u16 *, 0x16E0) = M2C_FIELD(base, u16 *, 0x16E0) + 1;
     }
@@ -15029,7 +15026,7 @@ return 0;
 #pragma scheduling 7400
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
  u16 i;u8 *length;s32 j;
- *out=0x35; out++; length=out++;
+ *out++=0x35; length=out++;
  for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
