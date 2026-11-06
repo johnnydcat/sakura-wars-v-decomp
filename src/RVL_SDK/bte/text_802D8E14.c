@@ -1456,15 +1456,18 @@ void fn_802DDA94(void) {
  void *fn_802F69F8(s32,s32);
  M2C_UNK memset(void *,s32,s32);
  extern u8 lbl_804D8CA8[],lbl_804DBB98[],lbl_804DBFA0[];
- u16 data[15]; u8 count=0; u32 i; u8 *entry; u8 *out; void *link; u8 *channel;
+ u16 data[15]; u8 count=0; u8 *b; u8 *a; u8 *out; u32 i; u8 *entry; void *link; u8 *channel; u8 id; s32 offset;
+
  memset(data,0,30);
+ b=lbl_804DBB98; a=lbl_804D8CA8;
  for(i=0;i<16;i++) {
- entry=lbl_804D8CA8+(u8)i*32;
+ entry=a+(u8)i*32;
  if(entry[0x28] && entry[0x2C]==3) {
- u8 id=entry[0x26];
- out=(u8*)data+count*6;
+ id=entry[0x26];
+ offset=count*6;
+ out=(u8*)data+offset;
  out[6]=id;
- link=fn_802F69F8(0,M2C_FIELD(lbl_804DBB98+id*0x34,u16 *,0x16));
+ link=fn_802F69F8(0,M2C_FIELD(b+id*0x34,u16 *,0x16));
  if(link) {
  channel=M2C_FIELD(link,u8 **,0x10);
  if(channel && channel[0]) {
@@ -1872,6 +1875,7 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  }
 }
 
+#pragma global_optimizer on
 void fn_802E0630(u8 *arg0) {
 M2C_UNK fn_802D8E00(void *);
 void *memcpy(void *,const void *,u32);
@@ -1897,8 +1901,6 @@ if(p[0x119] && handle==*(u16 *)p) {memcpy(event+3,p+8,6);break;}
 callback(event);
 }
 }
-
-#pragma global_optimizer reset
 s32 fn_802E0748(void *arg0) {
     u8 fn_802EB944(s32, s8);
     u8 *p = BtmFindConnection802DFC58(arg0);
@@ -2535,7 +2537,7 @@ return result;
 
 void fn_802E347C(void *arg0, s32 arg1) {
     s32 fn_8021864C(void *, void *, s32);
-    void fn_802E435C(void *, void *, s32, s32, s32);
+    u8 fn_802E435C(void *, void *, s32, s32, s32);
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041BDF4[];
     u8 *p;
@@ -5201,9 +5203,13 @@ void fn_802F6CF0(void *arg0, void *arg1) {
         }
     }
     if (M2C_FIELD(arg1, u8 *, 6) != 0) {
-        M2C_FIELD(arg0, u64 *, 0x58) = M2C_FIELD(arg1, u64 *, 8);
-        M2C_FIELD(arg0, u64 *, 0x60) = M2C_FIELD(arg1, u64 *, 0x10);
-        M2C_FIELD(arg0, u64 *, 0x68) = M2C_FIELD(arg1, u64 *, 0x18);
+        u32 b, a;
+        a = M2C_FIELD(arg1, u32 *, 8); b = M2C_FIELD(arg1, u32 *, 12);
+        M2C_FIELD(arg0, u32 *, 0x5C) = b; M2C_FIELD(arg0, u32 *, 0x58) = a;
+        a = M2C_FIELD(arg1, u32 *, 16); b = M2C_FIELD(arg1, u32 *, 20);
+        M2C_FIELD(arg0, u32 *, 0x64) = b; M2C_FIELD(arg0, u32 *, 0x60) = a;
+        a = M2C_FIELD(arg1, u32 *, 24); b = M2C_FIELD(arg1, u32 *, 28);
+        M2C_FIELD(arg0, u32 *, 0x6C) = b; M2C_FIELD(arg0, u32 *, 0x68) = a;
     }
     if (M2C_FIELD(arg1, u8 *, 0x20) != 0 && M2C_FIELD(arg1, u16 *, 0x22) != 0) {
         M2C_FIELD(arg0, u16 *, 0x3C) = M2C_FIELD(arg1, u16 *, 0x22);
