@@ -22998,7 +22998,7 @@ extern const f32 lbl_805728C8,lbl_805728CC;
     void *var_r3_8;
 
     fn_803ABC68(arg0);
-    if ((u32) ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18) & 0x0ED00000) + 0xF1300000) == 0U) {
+    if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18) & 0x0ED00000) == 0x0ED00000U) {
         var_f1 = lbl_805728C8;
     } else {
         var_f1 = M2C_FIELD(lbl_8056FFC8,f32*,0x50);
