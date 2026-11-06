@@ -1106,18 +1106,6 @@ s32 fn_80387F88(void *arg0, s32 arg1) {
     return 1;
 }
 
-static inline void SetInvScale2(void *arg0, f32 farg0, f32 farg1) {
-    extern f32 lbl_805758D0;
-    f32 one = lbl_805758D0;
-
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
-    M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
-    farg0 = one / farg0;
-    M2C_FIELD(arg0, f32 *, 0x20) = farg0;
-    farg1 = one / farg1;
-    M2C_FIELD(arg0, f32 *, 0x24) = farg1;
-}
-
 s32 fn_80387FCC(void *arg0, u8 *arg1) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
     void fn_8039EBFC();
