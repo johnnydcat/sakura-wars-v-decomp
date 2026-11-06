@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041CC34[];
 s32 fn_802F16D4(u16, void *);
 extern u8 lbl_8041EE10[];
 extern const u8 *lbl_803D7DF0[4];
@@ -2180,24 +2181,23 @@ s32 fn_802E3AFC(void *arg0) {
     void *memcpy(void *, const void *, u32);
     extern u8 lbl_804D8ED8[];
     u8 *base;
-    u8 *entry;
     u16 count;
+    u8 *entry;
     u16 i;
 
     base = lbl_804D8ED8;
-    if (M2C_FIELD(base, u8 *, 0x1848) & 4) {
-        return 0;
-    }
     entry = M2C_FIELD(base, u8 **, 0x16DC);
-    if ((s32) entry == 0) {
+    if ((M2C_FIELD(base, u8 *, 0x1848) & 4) || ((s32) entry == 0)) {
         return 0;
     }
     count = M2C_FIELD(base, u16 *, 0x16E0);
-    for (i = 0; i < count; i++) {
+    i = 0;
+    while (i < count) {
         if (fn_8021864C(entry + 4, arg0, 6) == 0 &&
             M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(base, u32 *, 0x16C0)) {
             return 1;
         }
+        i++;
         entry += 0xC;
     }
     if (i < M2C_FIELD(base, u16 *, 0x16E2)) {
@@ -2599,6 +2599,34 @@ s32 fn_802E90FC() {
     return 0;
 }
 
+void fn_802E9874(u8 *arg0) {
+ void fn_802E58C0(u8,void *,s32,void *);
+ void fn_802E7DAC(void *,s32,u8,u8);
+ void fn_802F32E0(u8,s32,void *);
+ M2C_UNK memset(void *,s32,s32);
+ void *memcpy(void *,const void *,u32);
+ u8 data[14];
+ u8 addr[6];
+ s32 handle;
+ u8 status;
+ status=arg0[0];
+ addr[5]=arg0[3];
+ handle=(arg0[1]+(arg0[2]<<8))&0xFFF;
+ addr[4]=arg0[4];
+ addr[3]=arg0[5];
+ addr[2]=arg0[6];
+ addr[1]=arg0[7];
+ addr[0]=arg0[8];
+ if(arg0[9]==1) {
+ fn_802E7DAC(addr,handle,status,arg0[10]);
+ fn_802F32E0(status,handle,addr);
+ } else {
+ memset(data,0,14);
+ memcpy(data+4,addr,6);
+ fn_802E58C0(status,addr,handle,data);
+ }
+}
+
 void fn_802E9950(void *arg0) {
     void fn_802E56E0(u8 *, u8 *);
     void fn_802E72CC(u8 *, u8 *);
@@ -2619,6 +2647,35 @@ void fn_802E9950(void *arg0) {
     } else {
         fn_802E56E0(a, b);
     }
+}
+
+void fn_802EA2AC(u8 *arg0) {
+ M2C_UNK fn_802E8424(u8 *, u8 *, u8);
+ u8 key[16];
+ u8 addr[6];
+ addr[5] = arg0[0];
+ addr[4] = arg0[1];
+ addr[3] = arg0[2];
+ addr[2] = arg0[3];
+ addr[1] = arg0[4];
+ addr[0] = arg0[5];
+ key[15] = arg0[6];
+ key[14] = arg0[7];
+ key[13] = arg0[8];
+ key[12] = arg0[9];
+ key[11] = arg0[10];
+ key[10] = arg0[11];
+ key[9] = arg0[12];
+ key[8] = arg0[13];
+ key[7] = arg0[14];
+ key[6] = arg0[15];
+ key[5] = arg0[16];
+ key[4] = arg0[17];
+ key[3] = arg0[18];
+ key[2] = arg0[19];
+ key[1] = arg0[20];
+ key[0] = arg0[21];
+ fn_802E8424(addr, key, *(arg0 + 22));
 }
 
 void fn_802EA38C(void) {
@@ -3759,9 +3816,9 @@ void fn_802F418C(void) {
     } while (i < 4);
 }
 
-void fn_802F41F8(void *arg0) {
+void fn_802F41F8(u8 *arg0) {
  M2C_UNK fn_802D5CB0(s32);
- void fn_802D6220(void *,void *);
+ s32 fn_802D6220(void *,void *);
  void *fn_802F55A4(u32);
  void fn_802F3974(void*,s32,void*);
  extern u8 lbl_8041E7F0[];
@@ -3816,23 +3873,20 @@ u8 *fn_802F5348(void *arg0) {
     u8 *p = lbl_804DBFA0 + 8;
     u32 i;
     u16 count;
-    u32 zero = 0;
-    u32 mask;
 
     for (i = 0; i < 4; i++, p += 0x5c) {
         if (p[0] == 0) {
             memset(p, 0, 0x5c);
             p[0] = 1;
             memcpy(p + 0x2a, arg0, 6);
-            mask = 0xFFFF;
-            M2C_FIELD(p, u32 *, 4) = zero;
-            M2C_FIELD(p, u16 *, 0x28) = mask;
-            M2C_FIELD(p, u32 *, 0x50) = zero;
-            M2C_FIELD(p, u16 *, 0x32) = mask;
+            M2C_FIELD(p, u32 *, 4) = 0;
+            M2C_FIELD(p, u16 *, 0x28) = 0xFFFF;
+            M2C_FIELD(p, u32 *, 0x50) = 0;
+            M2C_FIELD(p, u16 *, 0x32) = 0xFFFF;
             M2C_FIELD(p, void **, 0x20) = p;
-            M2C_FIELD(p, u16 *, 0x38) = zero;
+            M2C_FIELD(p, u16 *, 0x38) = 0;
             M2C_FIELD(p, u16 *, 0x58) = M2C_FIELD(lbl_804DBFA0, u16 *, 0x7ba);
-            p[0x31] = zero;
+            p[0x31] = 0;
             count = M2C_FIELD(lbl_804DBFA0, u16 *, 0x7b8);
             M2C_FIELD(lbl_804DBFA0, u16 *, 0x7b8) = count + 1;
             fn_802F3C40(count, lbl_804DBFA0);
@@ -5042,8 +5096,8 @@ u8 *fn_802FE774(u8 *arg0, u16 arg1, u16 arg2) {
 void fn_802FED40(s32 arg0,s32 arg1,u32 arg2,u16 *arg3) {
  void fn_802FE9A8(s32,s32,s32,s32,void *);
  extern u8 lbl_8041F99C[];
- u8 buffer[0xA8];
- u8 *p=buffer;
+ s8 buffer[0xA8];
+ s8 *p=buffer;
  u16 i=0;
  u32 count;
  for(count=0;count<arg2;count++) {
