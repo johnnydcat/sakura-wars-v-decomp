@@ -13,7 +13,8 @@ typedef struct Stream87C8 {
 #pragma always_inline on
 static inline u32 SwapU32(u32);
 static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
- u32 words[2],header,address,size,depth;
+ u32 words[2],size,address,depth;
+ u32 header;
  s32 kind;
  u8 **returns=s->returns;
  s->current=p;
@@ -14152,7 +14153,7 @@ checked_command: if(!valid) break;
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_803A87C8(void *arg0,void *arg1){
  void fn_803A8004(void*,u8*,u32);
  Stream87C8 state;
