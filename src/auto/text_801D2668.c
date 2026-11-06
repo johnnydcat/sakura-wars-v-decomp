@@ -1,5 +1,6 @@
 /* Functions from 0x801D2668 to 0x801D406C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
 void fn_800943B0(void *,s32,s32 *);
 typedef union ScriptWord { u64 v; struct { u32 hi, lo; } i; struct { u32 hi; f32 lo; } f; } ScriptWord;
 static inline ScriptWord *SetScriptWord(ScriptWord *dst, ScriptWord src) { *dst = src; return dst; }
