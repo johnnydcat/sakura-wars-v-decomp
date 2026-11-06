@@ -1040,7 +1040,7 @@ void fn_802D9E6C(u8 *arg0) {
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
+#pragma scheduling on
 void fn_802D9FD8(void *arg0) {
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
@@ -1689,7 +1689,7 @@ s16 *fn_802D5A20(s32);
 M2C_UNK fn_802D92C0(s32);
 M2C_UNK fn_8021C474(void*,s32,s32);
 s16 *p=fn_802D5A20(0x28);
-if(p){u8 *d=(u8*)p+8;p[0]=0x102;fn_8021C474(d,arg0,32);fn_802D92C0((s32)p);}
+if(p!=NULL){*(u16*)p=0x102;fn_8021C474(&p[4],arg0,32);fn_802D92C0((s32)p);}
 }
 
 void fn_802DBA3C(s8 arg0,s8 arg1) {
@@ -8405,7 +8405,7 @@ void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
 #pragma pop
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling on
 #pragma optimization_level 4
 s32 fn_802ED5DC(void) {
     void *fn_802D5BC0(s32);
