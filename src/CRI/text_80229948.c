@@ -4473,8 +4473,6 @@ static inline void CriFinish8022F270(void *arg0) {
 }
 #pragma pop
 
-#pragma push
-#pragma global_optimizer off
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
@@ -35930,17 +35928,14 @@ s32 fn_802865DC(s32,s32,s32);
 M2C_UNK lock1, lock2;
 s32 scale, rate, result;
 s32 index;
-s32 *counter;
 if(arg1==2) {
 index=M2C_FIELD(arg0,s32 *,0x930);
 if(index==0) {scale=0;rate=0x7512;}
 else {scale=1000;rate=lbl_803D1EE0[index];}
 result=fn_802865DC(M2C_FIELD(lbl_80477270,s32 *,0x1A8),scale,rate);
 fn_80272DCC(&lock1);
-counter=(s32 *)((u8 *)arg0+0x1044);
-*counter += result;
-counter += 10;
-*counter += result;
+M2C_FIELD(arg0,s32 *,0x1044)=M2C_FIELD(arg0,s32 *,0x1044)+result;
+M2C_FIELD(arg0,s32 *,0x106C)+=result;
 fn_80272DD0(&lock1);
 result=fn_802865DC(M2C_FIELD(arg0,s32 *,0x1088),scale,rate);
 fn_80272DCC(&lock2);
