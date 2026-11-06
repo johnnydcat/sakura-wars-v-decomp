@@ -10436,7 +10436,8 @@ void fn_800BC238(void *arg0, void *arg1) {
 #pragma dont_inline off
 #pragma auto_inline off
 #pragma global_optimizer on
-s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
+#pragma cplusplus on
+extern "C" s32 fn_800BC29C(s32 a0,s32 a1,s32 index){
 extern const f32 lbl_80571E40,lbl_80571E80;
 void *arg0=(void*)a0;void *arg1=(void*)a1;u8 table[16];s32 width,lines,maxwidth; s32 ascii,lead,low,high; s8 *p;u32 color,packed,flags;u8 ch; f32 a,b,c,d;
 fn_800B071C(table,arg1);
@@ -10481,6 +10482,7 @@ M2C_FIELD(arg0,u8*,0x48)=fn_800B0A58(table,index,16,0);
 fn_800BB284(arg0,1,fn_800B0ADC(table,index,17,lbl_80571E40),fn_800B0ADC(table,index,18,lbl_80571E40));
 return 1;
 }
+#pragma cplusplus reset
 #pragma global_optimizer reset
 #pragma pop
 
@@ -12554,8 +12556,8 @@ M2C_FIELD(arg0,s32*,0x7C)=i-1;
 M2C_FIELD(arg0,s32*,0x80)=fn_8000D7B8((i-1)*0x70);
 q=start;j=0;offset=0;
 while(fn_800C0DF0(arg0,(f32*)&q,(f32*)&dir,hits)){
-InitQuadC0658(&v[0],arg0,hits[0],hits[1]);
-InitQuadC0658(&v[1],arg0,hits[2],hits[3]);
+{ f32 x=hits[0],y=hits[1]; InitQuadC0658(&v[0],arg0,x,y); }
+{ f32 x=hits[2],y=hits[3]; InitQuadC0658(&v[1],arg0,x,y); }
 if(j>=0 && j<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset);
 CopyQuadC0658(dst,&v[0]);
@@ -15633,6 +15635,7 @@ extern "C" void *fn_800C84E4(void *arg0,s32 arg1) {
 extern "C" void fn_800C8680(void *arg0) {
  void *o;
  s32 v;
+ u32 w;
  switch(M2C_FIELD(arg0,s32*,0x4c)) {
  case 0:
   o=M2C_FIELD(arg0,void**,0x80);
@@ -15721,7 +15724,9 @@ extern "C" void fn_800C8680(void *arg0) {
    s32 n=fn_8000B214(M2C_FIELD(arg0,s32*,0x88),0);
    M2C_FIELD(arg0,void**,0x8c)=(void *)n;
    ((VEntry *)(void *)n)->v06(-1);
-   M2C_FIELD(arg0,u32*,4)=M2C_FIELD(arg0,u32*,4)|0x20000000;
+   w=M2C_FIELD(arg0,u32*,4);
+   w|=0x20000000;
+   M2C_FIELD(arg0,u32*,4)=w;
    M2C_FIELD(arg0,u64*,0x34)=M2C_FIELD(&lbl_803C9750,u64*,0);
    M2C_FIELD(arg0,s32*,0x3c)=lbl_803C9750.unk8;
    M2C_FIELD(arg0,s32*,0x4c)=0;
