@@ -3100,6 +3100,7 @@ u8 *base=lbl_804D8ED8;
 s32 start=1;
 s32 success=1;
 s32 result=1;
+s32 sent;
 if(fn_802E1384()==0)return 6;
 if(!(base[0x16AE]&arg2)){
 if((u32)arg2==1){
@@ -3112,8 +3113,9 @@ M2C_FIELD(base,s32 *,0x167C)=arg4;
 if(start){
 memcpy(base+0x16A8,arg0,6);
 fn_802D8D90(base+0x1680,10,arg3);
-if(arg1)success=fn_802EC170(arg0,M2C_FIELD(arg1,u8 *,11),M2C_FIELD(arg1,u8 *,13),M2C_FIELD(arg1,u16 *,0)|0x8000);
-else success=fn_802EC170(arg0,1,0,0);
+if(arg1)sent=fn_802EC170(arg0,M2C_FIELD(arg1,u8 *,11),M2C_FIELD(arg1,u8 *,13),M2C_FIELD(arg1,u16 *,0)|0x8000);
+else sent=fn_802EC170(arg0,1,0,0);
+success=sent;
 }
 if((u8)success)base[0x16AE]|=arg2;
 else result=3;
