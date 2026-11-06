@@ -7170,7 +7170,7 @@ void fn_80310530(void) {
 s32 fn_80310540(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8033C050(s32, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
-    extern M2C_UNK _isfsFuncCb[];
+    extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
     void *temp_r3;
 
