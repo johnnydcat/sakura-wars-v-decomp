@@ -2668,21 +2668,23 @@ void fn_8036B2EC(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
 }
 
 void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
-    extern const f32 lbl_805756F0;
     extern const f32 lbl_805756F4;
-    f32 temp_f4;
+    extern const f32 lbl_805756F0;
     f32 temp_f5;
-    u32 temp_r5;
+    register f32 temp_f3;
+    unsigned long temp_r5;
+    f32 temp_f4;
 
+    temp_f3 = (f32) farg1;
     temp_r5 = M2C_FIELD(arg0, u32 *, 0x60);
     temp_f4 = M2C_FIELD(arg0, f32 *, 0x64);
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
     M2C_FIELD(arg0, f32 *, 0x68) = farg1;
-    if ((f32) farg1 < lbl_805756F0) {
+    if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
-    } else if ((f32) farg1 > lbl_805756F4) {
+    } else if (temp_f3 > lbl_805756F4) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F4;
     }
     if (M2C_FIELD(arg0, u32 *, 0x60) != temp_r5 || M2C_FIELD(arg0, f32 *, 0x64) != temp_f4 || M2C_FIELD(arg0, f32 *, 0x68) != temp_f5) {
@@ -4955,8 +4957,9 @@ s32 fn_8036F290(void *arg0, void *arg1, s32 arg2) {
     return ret;
 }
 
-void fn_8036F4A4(void *arg0, u8 *arg1) { void fn_803959D4(s32); extern f32 lbl_80575758; u32 flags; f32 value; M2C_FIELD(arg0,s32*,0)=0x4D435348; fn_803959D4((s32)arg0+0x3C); flags=M2C_FIELD(arg0,u32*,4); value=lbl_80575758; M2C_FIELD(arg0,u32*,4)=flags&~0x20000000; M2C_FIELD(arg0,f32*,0x44)=value; }
-
+#pragma scheduling on
+void fn_8036F4A4(void *arg0, u8 *arg1) { void fn_803959D4(s32); extern f32 lbl_80575758; u32 flags; M2C_FIELD(arg0,s32*,0)=0x4D435348; fn_803959D4((s32)arg0+0x3C); flags=M2C_FIELD(arg0,u32*,4)&~0x20000000; M2C_FIELD(arg0,f32*,0x44)=lbl_80575758; M2C_FIELD(arg0,u32*,4)=flags; }
+#pragma scheduling reset
 void *fn_8036F4F4(void *arg0, s32 arg1) {
     M2C_UNK fn_8035F2E4(void *, s32);
     void fn_8036F4A4(void *, u8 *);
@@ -6960,8 +6963,8 @@ void fn_80372F2C(s32 arg0) {
 
 s32 fn_80372F34(s32 arg0) {
     M2C_UNK fn_8036A57C(s32, s32);
-    u32 end;
     u32 used;
+    u32 end;
 
     used = M2C_FIELD(lbl_8050D7E0, u32 *, 0xC4);
     end = used + ((arg0 + 0x3F) & ~0x3F);
@@ -12693,8 +12696,6 @@ f32 *fn_8037E240(f32 *arg0) {
     } Row;
     Row *m = (Row *)arg0;
     const f32 *src;
-    f32 e;
-    f32 f;
     f32 d;
     f32 c;
     f32 b;
@@ -12717,14 +12718,12 @@ f32 *fn_8037E240(f32 *arg0) {
     m[3].v[1] = y;
     m[3].v[2] = z;
     m[3].v[3] = w;
-    e = m[0].v[2] + m[1].v[2];
-    f = m[1].v[2] + m[2].v[2];
     arg0[0] = a;
     arg0[4] = b;
     arg0[1] = c;
     arg0[5] = d;
-    arg0[2] = e;
-    arg0[6] = f;
+    arg0[2] = m[0].v[2] + m[1].v[2];
+    arg0[6] = m[1].v[2] + m[2].v[2];
     return arg0 + 12;
 }
 #pragma dont_inline reset
