@@ -24,6 +24,7 @@ if(ratio>lbl_80573860)ratio=lbl_80573860;
 if(ratio<lbl_80573830)ratio=lbl_80573830;
 return ratio<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0xA8);
 }
+static inline f32 ScriptLerp855E0(f32 end, f32 start, f32 rate) { return start + (end - start) * rate; }
 extern s8 lbl_8056FFD8;
 extern s32 lbl_8056FFE0[2];
 extern u8 lbl_80405310[];
@@ -19485,7 +19486,7 @@ extern "C" void fn_801C06D0(ActorVt *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801CC50C(void *,s32,s32 *);
-extern "C" M2C_UNK fn_801C0774(ActorVt *actor) {
+extern "C" ActorDeltaReturn fn_801C0774(ActorVt *actor) {
     void *settings;
     void *list[99];
     s32 filter[8];
