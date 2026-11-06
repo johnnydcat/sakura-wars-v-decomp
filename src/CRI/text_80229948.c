@@ -5760,6 +5760,17 @@ void fn_80237F68(void) {
     *(p + 1) = 0;
 }
 
+void fn_80237FB0(void) {
+    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_80454AC8[];
+    void *p;
+
+    p = lbl_80454AC8;
+    memset((u8 *) p + 8, 0, 0x100);
+    M2C_FIELD(p, s32 *, 0) = 0;
+    M2C_FIELD(p, s32 *, 4) = 0;
+}
+
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_80237FF8(s32 arg0) {
