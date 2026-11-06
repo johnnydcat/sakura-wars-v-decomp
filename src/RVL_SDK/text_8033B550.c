@@ -6931,10 +6931,11 @@ s32 OSGetConsoleType(void) {
 
 #pragma push
 #pragma global_optimizer off
-static inline void ClearArenaRange(u32 start, u32 size) {
+static inline void ClearArenaRange(u32 size, u32 start) {
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
-    u32 flush = size > 0x40000 ? start + (size - 0x40000) : start;
+    u32 flush;
+    if (size > 0x40000) flush = start + (size - 0x40000); else flush = start;
     DCZeroRange((u8*)start, size);
     DCFlushRange((void*)flush, 0x40000);
 }
