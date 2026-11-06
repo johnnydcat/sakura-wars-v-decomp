@@ -23273,21 +23273,16 @@ void *fn_801B4334(void *arg0, s32 arg1) {
 }
 
 void *fn_801B437C(void *arg0) {
-    void *p;
-
-    p = M2C_FIELD(arg0, void **, 0x3E8);
-    if (p == NULL) {
-        return NULL;
-    }
-    for (p = M2C_FIELD(p, void **, 0xF4); p != NULL; p = M2C_FIELD(p, void **, 0xF4)) {
-        s32 id = M2C_FIELD(arg0, s32 *, 0x3E4);
-        if (id < 0 || id == M2C_FIELD(p, s32 *, 0xEC)) {
-            M2C_FIELD(arg0, void **, 0x3E8) = p;
-            return p;
-        }
-    }
-    M2C_FIELD(arg0, void **, 0x3E8) = NULL;
-    return NULL;
+ s32 id;
+ void *p;
+ void *cur=M2C_FIELD(arg0,void**,0x3E8);
+ if(cur==NULL) return NULL;
+ for(p=M2C_FIELD(cur,void**,0xF4);p!=NULL;p=M2C_FIELD(p,void**,0xF4)) {
+ id=M2C_FIELD(arg0,s32*,0x3E4);
+ if(id<0 || id==M2C_FIELD(p,s32*,0xEC)) {M2C_FIELD(arg0,void**,0x3E8)=p;return p;}
+ }
+ M2C_FIELD(arg0,void**,0x3E8)=NULL;
+ return NULL;
 }
 
 #pragma cplusplus on
@@ -32401,7 +32396,10 @@ return total;
 extern "C" M2C_UNK fn_801C7F0C(ActorVt *, s32);
 #pragma cplusplus on
 extern "C" void fn_801C7EB0(ActorVt *arg0,s32 arg1) {
- switch(arg0->v17()) {case 0: fn_801C7F0C(arg0,arg1); break; default: break;}
+ do {
+ if(arg0->v17()!=0) break;
+ fn_801C7F0C(arg0,arg1);
+ } while(0);
 }
 
 extern "C" void *fn_80146298(void*,void*,void*);
@@ -33613,27 +33611,18 @@ s32 fn_801CC724(s32 arg0) {
 }
 
 s32 fn_801CC804(s32 arg0) {
-    s32 var_r4;
-    s32 var_r5;
-    s32 var_r6;
-    u32 temp_r7;
-
-    var_r4 = 1;
-    var_r5 = 1;
-    if ((u32) (arg0 - 0xBB8) > 1U) {
-        temp_r7 = arg0 - 0x2713;
-        var_r6 = 0;
-        if ((temp_r7 <= 0xEU) && ((1 << temp_r7) & 0x4009)) {
-            var_r6 = 1;
-        }
-        if (var_r6 == 0) {
-            var_r5 = 0;
-        }
-    }
-    if ((var_r5 == 0) && ((u32) (arg0 - 0x4E40) > 7U)) {
-        var_r4 = 0;
-    }
-    return var_r4;
+u32 temp_r7;
+s32 var_r6;
+s32 var_r5;
+s32 var_r4;
+var_r4=1;var_r5=1;
+if((u32)(arg0-0xBB8)>1U) {
+temp_r7=arg0-0x2713;var_r6=0;
+if(temp_r7<=0xEU && ((1<<temp_r7)&0x4009)) var_r6=1;
+if(var_r6==0) var_r5=0;
+}
+if(var_r5==0 && (u32)(arg0-0x4E40)>7U) var_r4=0;
+return var_r4;
 }
 
 s32 fn_801CC868(s32 arg0, s32 arg1) {
