@@ -3818,34 +3818,44 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
 
 #pragma pop
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
-s32 fn_80341B00(void *,void *,u32,u32,s32);
-struct { u8 pad[0x12]; u16 rsv:15; u16 mode:1; } *list;
-u32 mask;
-u32 data;
-u32 size;
-s32 firstFit;
-u8 *blk;
-u8 *found;
-u32 best;
-u32 addr;
-u32 candidate;
+    s32 fn_80341B00(void *, void *, u32, u32, s32);
+    struct {
+        u8 pad[0x12];
+        u16 rsv : 15;
+        u16 mode : 1;
+    } *list;
+    u32 data;
+    u32 size;
+    s32 firstFit;
+    u8 *blk;
+    u8 *found;
+    u32 best;
+    u32 addr;
+    u32 candidate;
 
-list=(void *)((u8 *)arg0+0x3C);
-found=NULL; best=-1; addr=0;
-firstFit=list->mode==0;
+    list = (void *) ((u8 *) arg0 + 0x3C);
+    found = NULL;
+    best = -1;
+    addr = 0;
+    firstFit = list->mode == 0;
+    for (blk = M2C_FIELD(list, u8 **, 0); blk != NULL; blk = M2C_FIELD(blk, u8 **, 0xC)) {
+        data = (u32) (blk + 0x10);
+        size = M2C_FIELD(blk, u32 *, 4);
+        candidate = (arg2 + data - 1) & ~(arg2 - 1);
 
-for(blk=M2C_FIELD(list,u8 **,0);blk!=NULL;blk=M2C_FIELD(blk,u8 **,0xC)) {
-mask=~(arg2-1);
-data=(u32)(blk+0x10);
-size=M2C_FIELD(blk,u32 *,4);
-candidate=mask&(arg2+data-1);
-if(size>=candidate-data+arg1 && best>size) {
-found=blk; best=size; addr=candidate;
-if(firstFit || size==arg1) break;
-}
-}
-if(found!=NULL) return fn_80341B00(list,found,addr,arg1,0);
-return 0;
+        if (size >= candidate - data + arg1 && best > size) {
+            found = blk;
+            best = size;
+            addr = candidate;
+            if (firstFit || size == arg1) {
+                break;
+            }
+        }
+    }
+    if (found != NULL) {
+        return fn_80341B00(list, found, addr, arg1, 0);
+    }
+    return 0;
 }
 
 s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
@@ -11413,6 +11423,8 @@ M2C_UNK __OSHotReset(void) {
     extern u8 lbl_804EEDC0[];
 
     *(volatile u16 *)0xCC002002 = 0;
+#pragma push
+#pragma opt_common_subs off
     if (StmReady_80570794 == 0) {
         OSPanic(lbl_804352C0, 0x19C, lbl_80435304);
     }
@@ -11450,6 +11462,7 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     lbl_804EEDE0[1] = 0;
     lbl_804EEDE0[2] = 0;
     lbl_804EEDE0[3] = 0;
+#pragma pop
     lbl_804EEDE0[4] = 0;
     lbl_804EEDE0[5] = -1;
     lbl_804EEDE0[6] = 0xFFFF0000;
