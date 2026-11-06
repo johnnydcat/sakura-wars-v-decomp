@@ -1329,9 +1329,8 @@ return 1;
 #pragma opt_common_subs off
 s32 fn_802A9F30(void *arg0) {
     s32 fn_802AB140(void *arg0, s32 *arg1, u32 *arg2, s32 *arg3);
-    s32 zero;
+    register s32 level;
     s32 sp10;
-    u32 level;
     s32 j;
     u32 spC;
     s32 id;
@@ -1346,6 +1345,7 @@ s32 fn_802A9F30(void *arg0) {
     s32 start;
     u32 numerator;
     u32 divisor;
+    s32 size;
     u32 quotient;
 
     elem = M2C_FIELD(M2C_FIELD(arg0, BitPool **, 0x804), s32 *, 8);
@@ -1357,14 +1357,16 @@ s32 fn_802A9F30(void *arg0) {
     }
     numerator=M2C_FIELD(arg0,u32 *,0xD4);
     divisor=M2C_FIELD(arg0,u32 *,0xE8);
-    M2C_FIELD(arg0, s32 *, 0x11C) = M2C_FIELD(arg0,s32 *,0xE4);
+    numerator/=divisor;
+    size=M2C_FIELD(arg0,s32 *,0xE4);
+    M2C_FIELD(arg0, s32 *, 0x11C) = size;
     end=M2C_FIELD(arg0,s32 *,0xE0)-1;
     M2C_FIELD(arg0, s32 *, 0x144) = end;
-    M2C_FIELD(arg0, s32 *, 0x140) = numerator/divisor;
-    if (M2C_FIELD(arg0,s32 *,0xE4) > 0x2000) {
+    M2C_FIELD(arg0, s32 *, 0x140) = numerator;
+    if (size > 0x2000) {
         return 0;
     }
-    M2C_FIELD(arg0, u32 *, 0x120) = (u32) elem / M2C_FIELD(arg0,u32 *,0xE4);
+    M2C_FIELD(arg0, u32 *, 0x120) = (u32)elem/(u32)size;
     if (M2C_FIELD(arg0, s32 *, 0x120) < 4) {
         return 0;
     }
@@ -1397,11 +1399,10 @@ s32 fn_802A9F30(void *arg0) {
         while (i < M2C_FIELD(arg0, s32 *, 0x810)) {
             voice = fn_802A81A0(M2C_FIELD(arg0, BitPool **, 0x804));
             if (voice == 0) {
-                zero=0;
                 p = arg0;
                 for (j = 0; j < i; j++) {
                     fn_802A8290(M2C_FIELD(arg0, BitPool **, 0x804), M2C_FIELD(p, s32 *, 0x818));
-                    M2C_FIELD(p, s32 *, 0x818) = zero;
+                    M2C_FIELD(p, s32 *, 0x818) = 0;
                     p += 0x34;
                 }
                 success = 0;
@@ -1573,18 +1574,6 @@ extern "C" void fn_802AAA00(void*);
 extern "C" void fn_802AAE50(void*);
 extern "C" u32 fn_802ADAE0(void*);
 #pragma global_optimizer off
-static inline bool SoundVoiceHasData(void *voice) {
-bool valid=false;
-void **ref=M2C_FIELD(voice,void***,0xC);
-if(ref) {
-bool inner=false;
-void *data=*ref;
-if(data && M2C_FIELD(data,u16*,0x38)==1) inner=true;
-if(inner) valid=true;
-}
-return valid;
-}
-
 extern "C" void fn_802AA710(void *arg0) {
 if(M2C_FIELD(arg0,u8*,0x102) && M2C_FIELD(arg0,u8*,0xB58)) {
 void *voice=M2C_FIELD(arg0,void**,0xB5C);
