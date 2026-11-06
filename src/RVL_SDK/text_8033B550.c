@@ -1,5 +1,7 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct OSIOSVersion { u8 major, minor, micro, build, month, day; u16 year; } OSIOSVersion;
+extern u32 lbl_80575568, lbl_8057556C;
 #ifndef GXCOLOR_DEFINED
 #define GXCOLOR_DEFINED
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
@@ -5259,6 +5261,72 @@ void ReportOSInfo(void) {
     OSReport(messages + 0x1A8, (u32)(OSGetConsoleSimulatedMem1Size() + OSGetConsoleSimulatedMem2Size()) >> 20);
     OSReport(messages + 0x1B8, OSGetMEM1ArenaLo(), OSGetMEM1ArenaHi());
     OSReport(messages + 0x1D4, OSGetMEM2ArenaLo(), OSGetMEM2ArenaHi());
+}
+
+void OSInit(void) {
+ void SIInit(void);
+ void __OSInitAlarm(void); void __OSInitAudioSystem(void); void __OSInitMemoryProtection(void); void __OSInitSram(void); void __OSInitSystemCall(void); void __OSThreadInit(void); void __OSInitIPCBuffer(void);
+ s32 __OSInitSTM(void); void SCInit(void); void __OSInitNet(void); void __OSInitPlayTime(void); void __OSStartPlayRecord(void); void OSReturnToMenu(void);
+ M2C_UNK memcpy(void *,void *,s32);
+ s32 OSDisableInterrupts(void); s32 OSEnableInterrupts(void);
+ void OSExceptionInit(void); void __OSCacheInit(void); void __OSInterruptInit(void); void __OSModuleInit(void); void DCInvalidateRange(void *,u32);
+ void OSPanic(const char *,s32,const char *,...);
+ u64 __OSGetSystemTime(void);
+ u32 PPCMfhid2(void);
+ void PPCMthid2(u32);
+ void OSSetMEM1ArenaLo(s32); void OSSetMEM1ArenaHi(s32);
+ void OSSetMEM2ArenaLo(s32); void OSSetMEM2ArenaHi(s32);
+ void __OSGetExecParams(s32 *);
+ void OSReport(const char *, ...);
+ void InquiryCallback(s32,void *);
+ void *p; void *bi;
+ u32 version, date, required;
+ GXColor fg, bg;
+ if(AreWeInitialized_805706C4) return;
+ AreWeInitialized_805706C4=1;
+ __OSStartTime=__OSGetSystemTime();
+ OSDisableInterrupts();
+ __OSGetExecParams(__OSRebootParams);
+ PPCMtmmcr0(0); PPCMtmmcr1(0); PPCMtpmc1(0); PPCMtpmc2(0); PPCMtpmc3(0); PPCMtpmc4(0);
+ PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
+ BootInfo_805706F0=(void *)0x80000000;
+ BI2DebugFlag_805706EC=0; __DVDLongFileNameFlag=0;
+ bi=*(void **)0x800000F4;
+ if(bi) { BI2DebugFlag_805706EC=(u32 *)((u8 *)bi+12); __PADSpec=M2C_FIELD(bi,s32 *,0x24); *(u8 *)0x800030E8=M2C_FIELD(bi,u32 *,12); *(u8 *)0x800030E9=__PADSpec; }
+ else if(*(u32 *)0x80000034) { BI2DebugFlagHolder_805706E8=*(u8 *)0x800030E8; BI2DebugFlag_805706EC=&BI2DebugFlagHolder_805706E8; __PADSpec=*(u8 *)0x800030E9; }
+ __DVDLongFileNameFlag=1;
+ p=*(void **)0x8000310C;
+ if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { if(M2C_FIELD(BootInfo_805706F0,void **,0x30)) p=M2C_FIELD(BootInfo_805706F0,void **,0x30);
+ if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)&&BI2DebugFlag_805706EC&&*BI2DebugFlag_805706EC<2) p=(void *)(((u32)_stack_addr+31)&~31);
+ } else p=(void *)memcpy; }
+ OSSetMEM1ArenaLo((s32)p);
+ p=*(void **)0x80003110; if(!p) { p=M2C_FIELD(BootInfo_805706F0,void **,0x34); if(!p) p=__ArenaHi; } OSSetMEM1ArenaHi((s32)p);
+ p=*(void **)0x80003124;
+ if(p) { if(((u32)__ArenaLo&0x30000000)==0x10000000) { p=__ArenaLo; if(BI2DebugFlag_805706EC&&*BI2DebugFlag_805706EC<2) p=(void *)(((u32)_stack_addr+31)&~31); }
+ else if((u32)p>=0x90000000&&(u32)p<0x90000800) p=(void *)0x90000800; OSSetMEM2ArenaLo((s32)p); }
+ p=*(void **)0x80003128; if(p) OSSetMEM2ArenaHi((s32)p);
+ __OSInitIPCBuffer(); OSExceptionInit(); __OSInitSystemCall(); __OSInitAlarm(); __OSModuleInit(); __OSInterruptInit(); __OSContextInit(); __OSCacheInit(); EXIInit(); SIInit(); __OSInitSram(); __OSThreadInit(); __OSInitAudioSystem();
+ PPCMthid2(PPCMfhid2()&0xBFFFFFFF);
+ if(!__OSInIPL) __OSInitMemoryProtection();
+ ReportOSInfo(); OSReport("%s\n",__OSVersion);
+ if(BI2DebugFlag_805706EC&&*BI2DebugFlag_805706EC>=2) EnableMetroTRKInterrupts();
+ if(!__OSInNandBoot&&!__OSInReboot) { ClearArena(); ClearMEM2Arena(); }
+ OSEnableInterrupts(); IPCCltInit();
+ if(!__OSInNandBoot&&!__OSInReboot) { __OSInitSTM(); SCInit(); while(SCCheckStatus()==1) {} __OSInitNet(); }
+ if(!__OSInIPL) {
+ switch(*(u8 *)0x8000315C) { case 0x81: OSReport(OSMessages_804279A0+0x1F0); OSPanic("OS.c",0x481,OSMessages_804279A0+0x240); break; }
+ switch(*(u8 *)0x8000315D) { case 0x81: OSReport(OSMessages_804279A0+0x258); OSPanic("OS.c",0x493,OSMessages_804279A0+0x240); break; }
+ date=*(u32 *)0xC0003144; version=*(u32 *)0xC0003140; required=*(u32 *)0x80003188;
+ fg.r=255; fg.g=255; fg.b=255; fg.a=255; bg.r=0; bg.g=0; bg.b=0; bg.a=255;
+ if(((version>>16)&255)!=(required>>16)||(((version>>16)&255)==(required>>16)&&(version&0xFFFFFF)<required)) {
+ OSReport(OSMessages_804279A0+0x2B0); OSFatal(bg,fg,OSMessages_804279A0+0x310); OSPanic("OS.c",0x4D4,OSMessages_804279A0+0x240); }
+ DVDInit();
+ if(__OSIsGcam) *(u16 *)0x800030E6=0x9000;
+ else if(!*(u16 *)0x800030E6) { DCInvalidateRange((u8 *)__OSRebootParams+0x20,0x20); DVDInquiryAsync((u8 *)__OSRebootParams+0x40,(u8 *)__OSRebootParams+0x20,InquiryCallback); }
+ if((__OSInIPL?0x40:*(u8 *)0x80003184)==0x80&&!__OSInReboot&&!__DVDCheckDevice()) OSReturnToMenu();
+ }
+ if(!__OSInIPL&&!__OSInNandBoot) __OSInitPlayTime();
+ if(!__OSInIPL&&!__OSInNandBoot&&!__OSInReboot) __OSStartPlayRecord();
 }
 
 void OSExceptionInit(void) {
