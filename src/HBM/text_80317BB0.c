@@ -38,6 +38,10 @@ struct HBMRelease {
     virtual void s0(); virtual void s1(); virtual void s2(s32); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(s32);
 };
+struct HBMRelease2 {
+    virtual void s0(s32); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(s32); virtual void s6(); virtual void s7();
+};
 #pragma cplusplus reset
 typedef struct HBMPaneVisibility { u8 other : 7; u8 visible : 1; } HBMPaneVisibility;
 #pragma cplusplus on
@@ -3796,12 +3800,12 @@ void *fn_80328CC0(void*);
 void fn_80328F10(void*,u8,void*);
 void fn_80329000(void*,u8,s16);
 f32 bias,frame,value;
-u8 *resource,*group,*animation,*track;
-u32 *offsets,*tracks;
+u8 *resource,*track,*group,*animation;
+u32 *tracks,*offsets;
 s32 colorIndex;
 s32 j,i;
 void **textures;
-u32 index,component;
+u32 component,index;
 s16 color,low,high;
 resource=M2C_FIELD(arg0,u8**,0xC);
 bias=lbl_803D8424[0];
