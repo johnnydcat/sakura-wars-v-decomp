@@ -2346,135 +2346,149 @@ return 1;
 
 extern f32 lbl_805754AC;
 #pragma global_optimizer on
-void fn_8033E9F0(void *kp, s8 valid) {
+void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
     Vec2D690 pos, vec;
     f32 f, vlen;
 
     if (valid == 0) {
-        M2C_FIELD(kp, s8 *, 0x5E) = 0;
+        kp->dpd_valid = 0;
         return;
     }
-    pos.x = KPF(0xDC) * KPF(0x4C8) + KPF(0xE0) * KPF(0x4CC);
-    pos.y = KPF(0xE0) * KPF(0x4C8) - KPF(0xDC) * KPF(0x4CC);
-    if (M2C_FIELD(kp, s8 *, 0x5E) == 0) {
-        KPV(0x34) = pos;
-        KPV(0x3C) = lbl_80570668;
-        KPF(0x44) = lbl_805754A8;
+    pos.x = kp->accHori.x * kp->dpd_hori.x + kp->accHori.y * kp->dpd_hori.y;
+    pos.y = kp->accHori.y * kp->dpd_hori.x - kp->accHori.x * kp->dpd_hori.y;
+    if (kp->dpd_valid == 0) {
+        kp->horizon = pos;
+        kp->hori_vec = lbl_80570668;
+        kp->hori_speed = 0.0f;
     } else {
-        vec.x = pos.x - KPV(0x34).x;
-        vec.y = pos.y - KPV(0x34).y;
+        vec.x = pos.x - kp->horizon.x;
+        vec.y = pos.y - kp->horizon.y;
         vlen = (f32)fn_802247DC(vec.x * vec.x + vec.y * vec.y);
-        if (M2C_FIELD(kp, s32 *, 0x564) == 0) {
-            if (vlen >= KPF(0xB8)) {
-                f = lbl_805754B4;
+        if (kp->hori_mode == 0) {
+            if (vlen >= kp->hori_play_radius) {
+                f = 1.0f;
             } else {
-                f = vlen / KPF(0xB8);
+                f = vlen / kp->hori_play_radius;
                 f *= f;
                 f *= f;
             }
-            f *= KPF(0xBC);
-            vec.x = KPV(0x34).x + f * vec.x;
-            vec.y = KPV(0x34).y + f * vec.y;
+            f *= kp->hori_sensitivity;
+            vec.x = kp->horizon.x + f * vec.x;
+            vec.y = kp->horizon.y + f * vec.y;
             vlen = (f32)fn_802247DC(vec.x * vec.x + vec.y * vec.y);
             vec.x /= vlen;
             vec.y /= vlen;
-            KPV(0x3C).x = vec.x - KPV(0x34).x;
-            KPV(0x3C).y = vec.y - KPV(0x34).y;
-            KPF(0x44) = (f32)fn_802247DC(KPV(0x3C).x * KPV(0x3C).x + KPV(0x3C).y * KPV(0x3C).y);
-            KPV(0x34) = vec;
-        } else if (vlen > KPF(0xB8)) {
-            f = KPF(0xBC) * ((vlen - KPF(0xB8)) / vlen);
-            vec.x = KPV(0x34).x + vec.x * f;
-            vec.y = KPV(0x34).y + vec.y * f;
+            kp->hori_vec.x = vec.x - kp->horizon.x;
+            kp->hori_vec.y = vec.y - kp->horizon.y;
+            kp->hori_speed = (f32)fn_802247DC(kp->hori_vec.x * kp->hori_vec.x + kp->hori_vec.y * kp->hori_vec.y);
+            kp->horizon = vec;
+        } else if (vlen > kp->hori_play_radius) {
+            f = kp->hori_sensitivity * ((vlen - kp->hori_play_radius) / vlen);
+            vec.x = kp->horizon.x + vec.x * f;
+            vec.y = kp->horizon.y + vec.y * f;
             vlen = (f32)fn_802247DC(vec.x * vec.x + vec.y * vec.y);
             vec.x /= vlen;
             vec.y /= vlen;
-            KPV(0x3C).x = vec.x - KPV(0x34).x;
-            KPV(0x3C).y = vec.y - KPV(0x34).y;
-            KPF(0x44) = (f32)fn_802247DC(KPV(0x3C).x * KPV(0x3C).x + KPV(0x3C).y * KPV(0x3C).y);
-            KPV(0x34) = vec;
+            kp->hori_vec.x = vec.x - kp->horizon.x;
+            kp->hori_vec.y = vec.y - kp->horizon.y;
+            kp->hori_speed = (f32)fn_802247DC(kp->hori_vec.x * kp->hori_vec.x + kp->hori_vec.y * kp->hori_vec.y);
+            kp->horizon = vec;
         } else {
-            KPV(0x3C) = lbl_80570668;
-            KPF(0x44) = lbl_805754A8;
+            kp->hori_vec = lbl_80570668;
+            kp->hori_speed = 0.0f;
         }
     }
 
     {
-        f32 r = KPF(0x544) / KPF(0x4C4);
+        f32 r = kp->dpd_dist / kp->dpd_scale;
         f32 d, ad;
-        if (M2C_FIELD(kp, s8 *, 0x5E) == 0) {
-            KPF(0x48) = r;
-            KPF(0x4C) = KPF(0x50) = lbl_805754A8;
+        if (kp->dpd_valid == 0) {
+            kp->dist = r;
+            kp->dist_vec = 0.0f;
+            kp->dist_speed = 0.0f;
         } else {
-            d = r - KPF(0x48);
-            ad = d < lbl_805754A8 ? -d : d;
-            if (M2C_FIELD(kp, s32 *, 0x568) == 0) {
-                if (ad >= KPF(0xC0)) {
-                    ad = lbl_805754B4;
+            d = r - kp->dist;
+            ad = d < 0.0f ? -d : d;
+            if (kp->dist_mode == 0) {
+                if (ad >= kp->dist_play_radius) {
+                    ad = 1.0f;
                 } else {
-                    ad /= KPF(0xC0);
+                    ad /= kp->dist_play_radius;
                     ad *= ad;
                     ad *= ad;
                 }
-                ad *= KPF(0xC4);
-                KPF(0x4C) = ad * d;
-                KPF(0x50) = KPF(0x4C) < lbl_805754A8 ? -KPF(0x4C) : KPF(0x4C);
-                KPF(0x48) += KPF(0x4C);
-            } else if (ad > KPF(0xC0)) {
-                KPF(0x4C) = KPF(0xC4) * ((ad - KPF(0xC0)) / ad) * d;
-                KPF(0x50) = KPF(0x4C) < lbl_805754A8 ? -KPF(0x4C) : KPF(0x4C);
-                KPF(0x48) += KPF(0x4C);
+                ad *= kp->dist_sensitivity;
+                kp->dist_vec = ad * d;
+                if (kp->dist_vec < 0.0f) {
+                    kp->dist_speed = -kp->dist_vec;
+                } else {
+                    kp->dist_speed = kp->dist_vec;
+                }
+                kp->dist += kp->dist_vec;
+            } else if (ad > kp->dist_play_radius) {
+                f = kp->dist_sensitivity * ((ad - kp->dist_play_radius) / ad);
+                kp->dist_vec = f * d;
+                if (kp->dist_vec < 0.0f) {
+                    kp->dist_speed = -kp->dist_vec;
+                } else {
+                    kp->dist_speed = kp->dist_vec;
+                }
+                kp->dist += kp->dist_vec;
             } else {
-                KPF(0x4C) = KPF(0x50) = lbl_805754A8;
+                kp->dist_vec = 0.0f;
+                kp->dist_speed = 0.0f;
             }
         }
     }
 
     {
-        f32 hx = KPF(0x4C8) * KPF(0xDC) + KPF(0x4CC) * KPF(0xE0);
-        f32 hy = -KPF(0x4CC) * KPF(0xDC) + KPF(0x4C8) * KPF(0xE0);
-        f32 cx = lbl_805754AC * (KPF(0x120) + KPF(0x12C));
-        f32 cy = lbl_805754AC * (KPF(0x124) + KPF(0x130));
-        vec.x = KPF(0xEC) * (KPF(0xE4) - (hx * cx - hy * cy));
-        vec.y = KPF(0xEC) * (KPF(0xE8) - (hy * cx + hx * cy));
-        pos.x = -KPF(0xD8) * vec.x + KPF(0xD4) * vec.y;
-        pos.y = -KPF(0xD4) * vec.x - KPF(0xD8) * vec.y;
+        f32 hx, hy, cx, cy, tx, ty;
+        hx = kp->dpd_hori.x * kp->accHori.x + kp->dpd_hori.y * kp->accHori.y;
+        hy = -kp->dpd_hori.y * kp->accHori.x + kp->dpd_hori.x * kp->accHori.y;
+        cx = 0.5f * (kp->obj[0].x + kp->obj[1].x);
+        cy = 0.5f * (kp->obj[0].y + kp->obj[1].y);
+        ty = hy * cx + hx * cy;
+        tx = hx * cx - hy * cy;
+        vec.x = kp->scale * (kp->center.x - tx);
+        vec.y = kp->scale * (kp->center.y - ty);
+        pos.x = -kp->accXY.y * vec.x + kp->accXY.x * vec.y;
+        pos.y = -kp->accXY.x * vec.x - kp->accXY.y * vec.y;
     }
-    if (M2C_FIELD(kp, s8 *, 0x5E) == 0) {
-        KPV(0x20) = pos;
-        KPV(0x28) = lbl_80570668;
-        KPF(0x30) = lbl_805754A8;
+    if (kp->dpd_valid == 0) {
+        kp->pos = pos;
+        kp->vec = lbl_80570668;
+        kp->speed = 0.0f;
     } else {
-        vec.x = pos.x - KPV(0x20).x;
-        vec.y = pos.y - KPV(0x20).y;
+        vec.x = pos.x - kp->pos.x;
+        vec.y = pos.y - kp->pos.y;
         vlen = (f32)fn_802247DC(vec.x * vec.x + vec.y * vec.y);
-        if (M2C_FIELD(kp, s32 *, 0x560) == 0) {
-            if (vlen >= KPF(0xB0)) {
-                f = lbl_805754B4;
+        if (kp->pos_mode == 0) {
+            if (vlen >= kp->pos_play_radius) {
+                f = 1.0f;
             } else {
-                f = vlen / KPF(0xB0);
+                f = vlen / kp->pos_play_radius;
                 f *= f;
                 f *= f;
             }
-            f *= KPF(0xB4);
-            KPV(0x28).x = f * vec.x;
-            KPV(0x28).y = f * vec.y;
-            KPF(0x30) = (f32)fn_802247DC(KPV(0x28).x * KPV(0x28).x + KPV(0x28).y * KPV(0x28).y);
-            KPV(0x20).x += KPV(0x28).x;
-            KPV(0x20).y += KPV(0x28).y;
-        } else if (vlen > KPF(0xB0)) {
-            f = KPF(0xB4) * ((vlen - KPF(0xB0)) / vlen);
-            KPV(0x28).x = f * vec.x;
-            KPV(0x28).y = f * vec.y;
-            KPF(0x30) = (f32)fn_802247DC(KPV(0x28).x * KPV(0x28).x + KPV(0x28).y * KPV(0x28).y);
-            KPV(0x20).x += KPV(0x28).x;
-            KPV(0x20).y += KPV(0x28).y;
+            f *= kp->pos_sensitivity;
+            kp->vec.x = f * vec.x;
+            kp->vec.y = f * vec.y;
+            kp->speed = (f32)fn_802247DC(kp->vec.x * kp->vec.x + kp->vec.y * kp->vec.y);
+            kp->pos.x += kp->vec.x;
+            kp->pos.y += kp->vec.y;
+        } else if (vlen > kp->pos_play_radius) {
+            f = kp->pos_sensitivity * ((vlen - kp->pos_play_radius) / vlen);
+            kp->vec.x = f * vec.x;
+            kp->vec.y = f * vec.y;
+            kp->speed = (f32)fn_802247DC(kp->vec.x * kp->vec.x + kp->vec.y * kp->vec.y);
+            kp->pos.x += kp->vec.x;
+            kp->pos.y += kp->vec.y;
         } else {
-            KPV(0x28) = lbl_80570668;
-            KPF(0x30) = lbl_805754A8;
+            kp->vec = lbl_80570668;
+            kp->speed = 0.0f;
         }
     }
-    M2C_FIELD(kp, s8 *, 0x5E) = valid;
+    kp->dpd_valid = valid;
 }
 #pragma global_optimizer reset
 void fn_8033EFC0(void *arg0, void *arg1) {
@@ -3646,9 +3660,8 @@ void fn_803442E0(void *arg0, s32 arg1) {
 
 void fn_803459B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     s32 idx = M2C_FIELD(arg0, s32 *, 0x18);
-    s32 mask = arg1 & 0xF;
     s32 *e = (s32 *) ((u8 *) lbl_805706A0 + idx * 0x44);
-    s32 v = (e[0] | mask) | 0x40000000;
+    s32 v = e[0] | (arg1 & 0xF);
 
     e[1] = arg2;
     e[2] = arg3;
@@ -3658,6 +3671,7 @@ void fn_803459B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     e[6] = arg7;
     e[7] = arg8;
     e[8] = arg9;
+    v |= 0x40000000;
     e[0] = v;
 }
 
