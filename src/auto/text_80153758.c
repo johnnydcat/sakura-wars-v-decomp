@@ -40,12 +40,6 @@ struct TagObj : ObjBase {
 
 extern const char lbl_803C01DC[];
 
-static inline BOOL IsIdle539C8(void *arg0) {
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) return TRUE;
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 8) return TRUE;
-    return FALSE;
-}
-
 extern const f32 lbl_80573008;
 static inline f32 GaugeRatio801566A4(s16 *p, f32 hi, f32 lo) {
     f32 fn_80381560(s32);
@@ -833,9 +827,9 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
     Rect801566A4 rect;
     u32 tagA, tagB, tagC, tagD;
     s32 offset;
+    s32 idx;
     s32 i;
     s32 count;
-    s32 idx;
     s32 key;
     void *res;
     f32 lo, hi, ratio;
