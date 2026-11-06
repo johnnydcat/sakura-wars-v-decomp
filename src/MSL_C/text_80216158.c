@@ -1503,7 +1503,7 @@ return_zero:
 }
 
 void *__FileWrite(void *file, const void *buf, u32 size) {
-    u32 __fwrite(const void *, u32, u32, void *);
+    u32 __fwrite(const void *, u32, u32, MslFile *);
 
     return size == __fwrite(buf, 1, size, file) ? file : NULL;
 }
@@ -2464,6 +2464,58 @@ case 1: *(u32 *)&z ^= 0x80000000; return z;
 case 2:return lbl_80574B70-(z-lbl_80574BC0);
 default:return (z-lbl_80574BC0)-lbl_80574B70;
 }
+}
+
+f64 fn_80220EC8(f64 x,f64 y) {
+ s32 n,hx,hy,hz,ix,iy,i;
+ u32 sx,lx,ly,lz;
+ s32 shift;
+ u32 tail;
+ hy=*(s32*)&y;ly=((u32*)&y)[1];
+ hx=*(s32*)&x;lx=((u32*)&x)[1];
+ sx=hx&0x80000000;hx^=sx;hy&=0x7fffffff;
+ if((hy|ly)==0 || hx>=0x7ff00000 || (u32)(hy|((ly|-ly)>>31))>0x7ff00000) return (x*y)/(x*y);
+ if(hx<=hy) { if(hx<hy || lx<ly) return x; if(lx==ly) return lbl_803CA3C8[sx>>31]; }
+ if(hx<0x100000) {
+ if(hx==0) {ix=-1043;for(i=lx;i>0;i<<=1) ix--;}
+ else {ix=-1022;for(i=hx<<11;i>0;i<<=1) ix--;}
+ } else ix=(hx>>20)-1023;
+ if(hy<0x100000) {
+ if(hy==0) {iy=-1043;for(i=ly;i>0;i<<=1) iy--;}
+ else {iy=-1022;for(i=hy<<11;i>0;i<<=1) iy--;}
+ } else iy=(hy>>20)-1023;
+ if(ix>=-1022) hx=(hx&0xfffff)|0x100000;
+ else {n=-1022-ix;if(n<=31) {hx=(hx<<n)|(lx>>(32-n));lx<<=n;} else {hx=lx<<(n-32);lx=0;}}
+ if(iy>=-1022) hy=(hy&0xfffff)|0x100000;
+ else {n=-1022-iy;if(n<=31) {hy=(hy<<n)|(ly>>(32-n));ly<<=n;} else {hy=ly<<(n-32);ly=0;}}
+ n=ix-iy;shift=n+2;tail=ly>>shift;
+ while(n--) {
+ hz=hx-hy;lz=lx-ly;
+ if(hz==0 && tail==(lx>>shift)) return lbl_803CA3C8[sx>>31];
+ if(lx<ly) hz--;
+ if(hz<0) {hx=hx+hx+(lx>>31);lx=lx+lx;}
+ else {
+ if((hz|lz)==0) return lbl_803CA3C8[sx>>31];
+ hx=hz+hz+(lz>>31);lx=lz+lz;
+ }
+ }
+ hz=hx-hy;lz=lx-ly;
+ if(hz==0 && tail==(lx>>shift)) return lbl_803CA3C8[sx>>31];
+ if(lx<ly) hz--;
+ if(hz>=0) {hx=hz;lx=lz;}
+ if((hx|lx)==0) return lbl_803CA3C8[sx>>31];
+ while(hx<0x100000) {hx=hx+hx+(lx>>31);lx=lx+lx;iy--;}
+ if(iy>=-1022) {
+ *(s32*)&x=sx|((hx-0x100000)|((iy+1023)<<20));
+ ((u32*)&x)[1]=lx;
+ } else {
+ n=-1022-iy;
+ if(n<=20) {lx=(lx>>n)|(hx<<(32-n));hx>>=n;}
+ else if(n<=31) {lx=(hx<<(32-n))|(lx>>n);hx=sx;}
+ else {lx=hx>>(n-32);hx=sx;}
+ *(s32*)&x=hx|sx;((u32*)&x)[1]=lx;
+ }
+ return x;
 }
 
 #pragma push
