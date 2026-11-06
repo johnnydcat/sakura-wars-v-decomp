@@ -1157,6 +1157,7 @@ done:
 #pragma opt_strength_reduction reset
 
 #pragma use_lmw_stmw reset
+#pragma auto_inline off
 void fn_80159EE8(void *arg0, f32 farg0) {
     M2C_UNK fn_801590DC(void *, f32);
     M2C_UNK fn_8015927C(void *, f32);
@@ -1170,6 +1171,7 @@ void fn_80159EE8(void *arg0, f32 farg0) {
     fn_801590DC(arg0, lbl_80573054);
     fn_8015927C(arg0, lbl_80573054);
 }
+#pragma auto_inline reset
 
 M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
     s32 fn_8015B594(const void *);
