@@ -931,16 +931,10 @@ void fn_803394E0(s32 arg0) {
 #pragma push
 #pragma auto_inline off
 void fn_80339510(void *arg0) {
-    extern s8 lbl_804E7428[16];
-    extern s8 lbl_804E7438[96];
-    s32 v;
-
-    v = lbl_804E7438[(s32) arg0];
-    if (v < 0) {
-        return;
-    }
-    lbl_804E7438[(s32) arg0] = -1;
-    lbl_804E7428[v] = -1;
+ extern s8 lbl_804E7428[16];
+ extern s8 lbl_804E7438[96];
+ s32 v = lbl_804E7438[(s32)arg0];
+ if (v >= 0) { lbl_804E7438[(s32)arg0] = lbl_804E7428[v] = -1; }
 }
 
 M2C_UNK fn_80339540(void *arg0) {
@@ -980,7 +974,7 @@ void fn_803395D0(void) {
     s32 i;
 
     if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = (AlarmEntry *) &lbl_804E7AE8[2];
+        table->unk4 = table->unk8;
         for (i = 0; i < 16; i++) {
             table->unk4[i].unk8 = 0;
         }
@@ -1830,7 +1824,8 @@ void fn_8033B040(ModNode *node, ModHeader *hdr) {
 
     base = hdr->data;
     type = hdr->unk8;
-    end = hdr->unk4 + base;
+    base = (u8 *)(hdr->unk4 + (u32)base);
+    end = base;
     node->unk8 = hdr->unkA;
     data = end - 6;
     node->unkA = hdr->unkC;
