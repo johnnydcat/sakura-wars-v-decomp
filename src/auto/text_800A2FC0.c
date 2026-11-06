@@ -3164,6 +3164,7 @@ void fn_800A809C(void *, void *);
 M2C_UNK fn_8021C474(void *, s32, s32);
 extern void *lbl_8056FE40;
 if (M2C_FIELD(arg0,u32 *,4) & 0x80000000) return 0;
+else {
 if (lbl_8056FE40 == 0) { M2C_FIELD(arg0,u32 *,4) |= 0x40000000; return 0; }
 M2C_FIELD(arg0,s32 *,0x34) = arg4;
 M2C_FIELD(arg0,u32 *,4) = (M2C_FIELD(arg0,u32 *,4) | 0x80000000) & 0x9FFFFFFF;
@@ -3179,6 +3180,7 @@ M2C_FIELD(arg0,s32 *,0x150)=0;
 M2C_FIELD(arg0,s32 *,0x154)=0;
 fn_800A809C(lbl_8056FE40,arg0);
 return 1;
+}
 }
 #pragma opt_common_subs reset
 
@@ -9355,7 +9357,7 @@ obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
