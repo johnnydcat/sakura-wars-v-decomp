@@ -2570,6 +2570,13 @@ s32 fn_802D7190(void) {
     return 2;
 }
 
+void fn_802D71D0(void) {
+    extern u8 lbl_804AC628[];
+    s32 OSDisableInterrupts(void);
+    ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
+    lbl_804AC628[0]++;
+}
+
 void fn_802D7220(void) {
 
 }
