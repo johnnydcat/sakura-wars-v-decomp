@@ -2972,6 +2972,7 @@ void fn_802CB250(s32 arg0,u8 *arg1,void *arg2) {
 }
 
 #pragma global_optimizer off
+#pragma global_optimizer off
 void fn_802CB370(s32 arg0,u8 *arg1,s8 *arg2) {
 M2C_UNK memset(void*,s32,s32);void fn_802C9920(s32,void**,s32,void*,s32);
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
@@ -2993,6 +2994,7 @@ M2C_FIELD(p,u8*,0x8C8)=(M2C_FIELD(p,u8*,0x8C8)==0);lbl_8057038C[arg0]=0;flags[ar
 }
 OSRestoreInterrupts(level);
 }
+#pragma global_optimizer reset
 #pragma global_optimizer off
 #pragma dont_inline on
 void fn_802CB530(s32 arg0,u8 *arg1,s32 arg2) {
@@ -5852,7 +5854,7 @@ void fn_802D7630(void *arg0, s32 arg1) {
     s32 type;
     u16 *m = (u16 *)arg1;
     u16 ev = m[0];
-    u8 *p = (u8 *)m + m[2] + 8;
+    u8 *p = (u8 *)(m + 4) + m[2];
     if (ev == 0x2100) type = 2;
     else if (ev == 0x2200) type = 3;
     else if (ev == 0x2000) type = 0;
@@ -5861,10 +5863,12 @@ void fn_802D7630(void *arg0, s32 arg1) {
         p += 2;
         hi = h >> 8;
         while (m[1] > M2C_FIELD(b, u16 *, 0x7E)) {
+            u16 len;
             fn_802D82B0(type, p, M2C_FIELD(b, u16 *, 0x7E), m);
+            len = m[1];
             m[2] += M2C_FIELD(b, u16 *, 0x7C);
-            p = (u8 *)m + m[2] + 8;
-            m[1] = m[1] - M2C_FIELD(b, u16 *, 0x7C);
+            p = (u8 *)(m + 4) + m[2];
+            m[1] = len - M2C_FIELD(b, u16 *, 0x7C);
             *p++ = h;
             *p++ = hi;
             if (m[1] > M2C_FIELD(b, u16 *, 0x7E)) {
