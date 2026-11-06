@@ -40441,6 +40441,15 @@ void fn_80140C60(s32 arg0) {
     fn_80140BE8(arg0 - 0x34);
 }
 
+static inline void *GetTableEntry_80140C68(void *list, u32 index) {
+    void **table = M2C_FIELD(list, void ***, 0x38);
+
+    if (table == NULL || index >= M2C_FIELD(list, u32 *, 0x3C)) {
+        return NULL;
+    }
+    return table[index];
+}
+
 M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 *arg4, s32 arg5) {
     void *fn_8001787C(s32);
     M2C_UNK fn_801A3E10();
