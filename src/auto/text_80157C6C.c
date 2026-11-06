@@ -594,17 +594,9 @@ extern "C" void fn_80158268(void *arg0) {
   rem=count%step;
   pad=rem ? rem : step;
   n=fn_80381560((s16)((s16)(count+(step-pad))/step));
-  inv=lbl_8057305C;
-  inv/=n;
   obj=M2C_FIELD(M2C_FIELD(arg0,void**,0x60),void**,0x24);
   x=M2C_FIELD(obj,f32*,0x9C);
-  y=lbl_80573060*n;
-  motion.a=lbl_80573054;
-  motion.type=1;
-  motion.x=x;
-  motion.y=y;
-  motion.b=inv;
-  motion.c=lbl_80573054;
+  InitMotion8015(&motion,lbl_8057305C/n,x,lbl_80573060*n);
   fn_8037EDD0((u8*)obj+0x16C,&motion,0x18);
   fn_80158A6C(arg0,0);
   fn_80158A6C(arg0,1);
