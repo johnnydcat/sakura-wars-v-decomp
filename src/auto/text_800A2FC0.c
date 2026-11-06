@@ -2403,6 +2403,7 @@ void *fn_800A736C(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" void fn_800A73C4(void *arg0,void *arg1){
 s32 fn_8021C530(void*,void*);
 M2C_UNK fn_800A806C(s32,void*);
@@ -2488,6 +2489,7 @@ if(p){
 delete (DelObj10*)p;
 M2C_FIELD(arg1,void**,0x154)=0;}
 ((M2C_UNK(*)(s32,void*))fn_800A8084)((s32)arg0,arg1);return;
+#pragma global_optimizer reset
 #pragma cplusplus reset
 }
 
@@ -29486,6 +29488,7 @@ extern "C" void fn_800EC310(void *);
 extern "C" void fn_800EC334(void *);
 extern "C" void fn_800EC28C(void *,s32);
 extern "C" s32 fn_800EC200(void *,s32);
+#pragma cplusplus on
 extern "C" void fn_800EBC44(void *arg0) {
 void *fn_8001BB14(s32);
 void *fn_8001A024(f32);
@@ -29493,7 +29496,7 @@ void *fn_8001787C(s32);
 M2C_UNK fn_8001AC78(void *,s32,s32,s32,s32,s32);
 M2C_UNK fn_8001A7F8(s32,f32);
 extern const f32 lbl_80572318;
-void *p,*q; s32 v; u32 flags;
+u32 flags; s32 v; void *q,*p;
 switch (M2C_FIELD(arg0,s32*,0x34)) {
 case 1:
 fn_800EAB58();
@@ -29541,7 +29544,7 @@ else if(flags&0x10000000) fn_800EC28C(arg0,fn_800EC200(arg0,1));
 break;
 case 4:
 if(M2C_FIELD(arg0,s32*,0x4C)>0) --M2C_FIELD(arg0,s32*,0x4C);
-else {M2C_FIELD(arg0,s32*,0x34)=0; M2C_FIELD(arg0,u32*,4)|=0x8000000;}
+else {u32 stateFlags=M2C_FIELD(arg0,u32*,4); M2C_FIELD(arg0,s32*,0x34)=0; M2C_FIELD(arg0,u32*,4)=stateFlags|0x8000000;}
 break;
 case 5:
 if(M2C_FIELD(arg0,s32*,0x4C)>0) --M2C_FIELD(arg0,s32*,0x4C);
@@ -29580,8 +29583,8 @@ fn_8000FC28(); fn_8000FCF8();
 fn_8001A7F8(M2C_FIELD(arg0,s32*,0x44),(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44));
 fn_8000FC40();
 }
-}
 #pragma cplusplus off
+}
 
 void fn_800EC114(void *arg0) {
     extern void *lbl_805709A0;
