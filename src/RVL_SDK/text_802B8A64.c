@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+static u8 lbl_804AA480[1872];
 extern void *lbl_804A6CD0[];
 extern char lbl_80419460[], lbl_80419470[], lbl_80419494[];
 extern s8 lbl_805703C4;
@@ -2304,6 +2305,7 @@ void fn_802C7410(s32 arg0) {
     lbl_80570368 = arg0;
 }
 
+#pragma global_optimizer off
 void fn_802CA230(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     M2C_FIELD(out, u16 *, 0) = (data[1] | (data[2] << 8)) & 0x9F1F;
@@ -2312,8 +2314,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
     else M2C_FIELD(out, s8 *, 0x29) = -4;
     M2C_FIELD(p, s32 *, 0x848) = (data[1] >> 7) & 1;
 }
-
-#pragma pop
+#pragma global_optimizer reset
 
 void fn_802CB6E0(void) {
 
