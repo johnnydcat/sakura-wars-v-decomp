@@ -2317,10 +2317,8 @@ M2C_UNK fn_80165EDC(s32 arg0, s32 arg1) {
 extern "C" M2C_UNK fn_80165F88(s32 arg0, s32 arg1) {
  extern const char lbl_803C0978[];
  s32 base=arg0+arg1*4;
- register VChild *child;
  if(M2C_FIELD(base,VChild**,0x5C)) fn_8000ECA8(lbl_803C0978+0xEE);
- child=M2C_FIELD(base,VChild**,0x5C);
- if(child) { child->destroy(); M2C_FIELD(base,VChild**,0x5C)=0; }
+ if(VChild *child=M2C_FIELD(base,VChild**,0x5C)) { child->destroy(); M2C_FIELD(base,VChild**,0x5C)=0; }
 }
 
 #pragma cplusplus on
@@ -2427,20 +2425,9 @@ void fn_8016615C(void) {
     }
 }
 
-s32 fn_801661D0(s32 arg0) {
-    void *obj;
-    u32 flags;
-
-    if (Mgr_getSub2() == NULL) {
-        return 0;
-    }
-    obj = *(void **) ((u8 *) Mgr_getSub2() + arg0 * 4 + 0x5C);
-    if (obj == NULL) {
-        return 0;
-    }
-    flags = M2C_FIELD(obj, u32 *, 4);
-    return (flags & 0x40000000) ? 0 : (flags & 0x20000000);
-}
+#pragma opt_common_subs off
+s32 fn_801661D0(s32 arg0) { void *mgr=lbl_8056FF88; void *sub; void *obj; u32 flags; sub=mgr?M2C_FIELD(mgr,void**,0x90):NULL; if(sub==NULL) return 0; sub=mgr?M2C_FIELD(lbl_8056FF88,void**,0x90):NULL; obj=*(void**)((u8*)sub+arg0*4+0x5C); if(obj==NULL) return 0; flags=M2C_FIELD(obj,u32*,4); return (flags & 0x40000000)?0:(flags & 0x20000000); }
+#pragma opt_common_subs reset
 
 #pragma opt_common_subs off
 s32 fn_80166244(s32 arg0) {
@@ -9717,12 +9704,18 @@ static inline void fn_80175A34_inline(void *arg0) {
 }
 
 void fn_80175A34(void *arg0, s32 arg1) {
+    void fn_80175A60(void *, u32);
+    extern void *lbl_8056FF68;
+
     if (arg1 != 0xB) {
         return;
     } else {
-        fn_80175A34_inline(arg0);
+        if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
+            fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
+        }
         return;
     }
+    return;
 }
 
 void fn_80175A60(void *arg0, u32 arg1);
