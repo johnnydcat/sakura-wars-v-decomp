@@ -6828,7 +6828,7 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 *table;
 u32 end;
 s32 *p;
-u32 offset,b,size;
+u32 b,offset,size;
 s32 index=0;
 void *obj;
 s32 count;
@@ -7002,13 +7002,13 @@ if(!M2C_FIELD(arg0,s32 *,0x78)) goto fail;
 table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x74),(s32)table,M2C_FIELD(arg0,s32 *,0x68)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x78),(s32)table+M2C_FIELD(arg0,s32 *,0x68)*4,M2C_FIELD(arg0,s32 *,0x68)*4);
-a=arg1[1];b=arg1[2];
+b=arg1[2];
+size=(((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00))|(((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000));
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);
 offset=(b>>24)|(offset&0xffffff00);
 p=(s32 *)((u8 *)arg1+offset);
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 end=size+(u32)p;
 for(index=0;p && (u32)p<end;) {
 if(*p==0x4E554C4C) {
@@ -27808,6 +27808,7 @@ void fn_800DDBB4(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma opt_propagation off
 extern "C" void fn_800DDDD8(void *arg0) {
 M2C_UNK fn_800160A8(s32);
 M2C_UNK fn_800DE768(void*);
