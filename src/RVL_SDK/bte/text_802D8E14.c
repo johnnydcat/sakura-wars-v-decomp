@@ -1488,7 +1488,8 @@ void fn_802DCB40(void) {
     memset(lbl_804D8CA8, 0, 0x230);
 }
 
-#pragma global_optimizer on
+#pragma scheduling 750
+#pragma global_optimizer off
 void fn_802DCBE4(s32 arg0,u16 arg1,u8 *arg2) {
 extern u8 lbl_804D8CA8[],lbl_8041ABA8[];
 void fn_802DE3E0(void*,s32,void*);
@@ -5783,6 +5784,37 @@ if(p[0] && M2C_FIELD(p,u16 *,2)==arg0) return p;
 }
 return 0;
 }
+
+s32 fn_802F6B68(void *arg0,void *arg1) {
+s32 mtuOk=1,qosOk=1,flushOk=1;
+s32 result;
+u16 mtu;
+if(M2C_FIELD(arg1,u8 *,2)) {
+mtu=M2C_FIELD(arg1,u16 *,4);
+if(mtu>=0x30) {
+M2C_FIELD(arg0,u16 *,0x3A)=mtu;
+if(mtu>0x69B) {M2C_FIELD(arg1,u16 *,4)=0x69B;M2C_FIELD(arg0,u16 *,0x3A)=0x69B;}
+} else {mtuOk=0;M2C_FIELD(arg1,u16 *,4)=0x30;}
+}
+if(M2C_FIELD(arg1,u8 *,0x20) && !M2C_FIELD(arg1,u16 *,0x22)) {
+flushOk=0;M2C_FIELD(arg1,u16 *,0x22)=0xFFFF;
+}
+if(M2C_FIELD(arg1,u8 *,6)) {
+if(M2C_FIELD(arg1,u8 *,9)<=2) {
+M2C_FIELD(arg0,BteFlowSpec *,0x40)=M2C_FIELD(arg1,BteFlowSpec *,8);
+} else {qosOk=0;M2C_FIELD(arg1,u8 *,9)=1;}
+}
+result=(mtuOk && flushOk && qosOk)?1:0;
+if(!result) {
+M2C_FIELD(arg1,u16 *,0)=1;
+if(mtuOk) M2C_FIELD(arg1,u8 *,2)=0;
+if(flushOk) M2C_FIELD(arg1,u8 *,0x20)=0;
+if(qosOk) M2C_FIELD(arg1,u8 *,6)=0;
+M2C_FIELD(arg1,u8 *,0x24)=0;
+}
+return result;
+}
+
 #pragma optimization_level reset
 #pragma scheduling off
 void fn_802F6CB0(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x58)=M2C_FIELD(arg1,BteFlowSpec *,8); }
@@ -6131,7 +6163,7 @@ void fn_802F8004(u32 arg0) {
 
 #pragma push
 #pragma global_optimizer on
-void fn_802F829C(void *owner, s32 channel, s32 enabled) {
+void fn_802F829C(void *arg0, s32 arg1, u8 arg2) {
  extern u8 lbl_804DC788[];
  void *fn_802F88B0(s32,u32);
  s32 fn_802F898C(void*);
@@ -6140,9 +6172,6 @@ void fn_802F829C(void *owner, s32 channel, s32 enabled) {
  u8 *scan;
  u8 *p=0;
  s32 i;
- void *arg0=owner;
- s32 arg1=channel;
- s32 arg2=enabled;
  if(lbl_804DC788[0x414]>=4U) ((void (*)())fn_802D87A0)((void*)0x90003,lbl_8041EEB8);
  if(arg1==0) ((u8*)arg0)[0x71]=arg2;
  else {
@@ -6157,7 +6186,8 @@ void fn_802F829C(void *owner, s32 channel, s32 enabled) {
  if(!scan[1] || *(u8**)(scan+0x6C)!=arg0 || scan[0x68]!=4) continue;
  }
  events=fn_802F898C(p);
- events=(events|fn_802F83CC(p)) & *(s32*)(p+0x88);
+ events|=fn_802F83CC(p);
+ events &= *(s32*)(p+0x88);
  if(*(void**)(p+0x8C) && events) (*(void (**)(s32,u8))(p+0x8C))(events,p[0]);
  if(arg1) break;
  }
