@@ -2548,6 +2548,18 @@ u16 fn_802D2B90(u32 arg0) {
     return var_r31;
 }
 
+s32 fn_802D2BF0(void) {
+ M2C_UNK OSDisableInterrupts();
+ M2C_UNK OSRestoreInterrupts();
+ extern u8 lbl_804AA480[1872];
+ s32 level;
+ u8 value;
+ level=OSDisableInterrupts();
+ value=lbl_804AA480[0x6E5];
+ OSRestoreInterrupts(level);
+ return value;
+}
+
 void *fn_802D2C30(void) {
     extern u8 lbl_804AACD8[720];
 
