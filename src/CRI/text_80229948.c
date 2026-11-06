@@ -2,6 +2,11 @@
 #include "common.h"
 #pragma push
 #pragma dont_inline off
+#pragma always_inline on
+static inline void CriSetEntryActive(void *entry) { M2C_FIELD(entry,s32*,0x50)=1; }
+#pragma pop
+#pragma push
+#pragma dont_inline off
 static inline void CriInitSlotsDest8026DA70(void *entries, s32 count) {
  s32 i;
  s32 *base=(s32*)entries;
@@ -14154,8 +14159,8 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma use_lmw_stmw on
 M2C_UNK fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
-    HookState *state = &lbl_80460E38;
     struct HookSlot *slot;
+    HookState *state = &lbl_80460E38;
 
     if ((u32)arg1 > 5) {
         HookReportSlot(state, lbl_803CE0E0 + 0xE9);
@@ -44411,6 +44416,7 @@ extern u8 lbl_80570140,lbl_8056F5B0;
 extern char lbl_804157B8[],lbl_8056F5B4[2];
 extern u8 lbl_8048BA60[];
 va_list ap;
+u32 n;
 void *p;
 u32 delay;
 void *alarm;
@@ -44419,11 +44425,9 @@ p=lbl_8057013C;
 if(p) {
 fn_80292FE0((s32)p,(s32)lbl_804157B8,arg0,arg1);
 fn_80292FE0((s32)lbl_8057013C,(s32)lbl_8056F5B4);
-{
-void *buffer=lbl_8057013C;
-u16 n=M2C_FIELD(buffer,u16*,0x20);
-if(fn_80293048(buffer)-n<0) M2C_FIELD(buffer,s32*,0x18)=0;
-}
+alarm=lbl_8057013C;
+n=M2C_FIELD(alarm,u16*,0x20);
+if((s32)(fn_80293048(alarm)-n)<0) M2C_FIELD(alarm,s32*,0x18)=0;
 if(lbl_8056F5B0) {
 delay=lbl_80570138;
 if(lbl_8057013C) {
