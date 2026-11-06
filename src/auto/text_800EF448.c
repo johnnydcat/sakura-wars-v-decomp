@@ -95,7 +95,7 @@ typedef struct { u8 pad[0x28]; Pair pairs[10]; } Entry;
 
 typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 typedef struct { UnkVec4_1045 a, b; f32 offset; } Bounds80136CB0;
-static inline void VecSet80136CB0(f32 *out, f32 w, f32 z, f32 y, f32 x) { out[0]=x; out[1]=y; out[2]=z; out[3]=w; }
+static inline void VecSet80136CB0(f32 *out, f32 x, f32 y, f32 z, f32 w) { out[0]=x; out[1]=y; out[2]=z; out[3]=w; }
 extern const UnkVec4_1045 lbl_803BD4B0, lbl_803BD4C0;
 extern const UnkVec4_1045 lbl_803BCF60;
 typedef struct { u8 pad[0x4D4]; u32 kind; } KindView80114908;
@@ -36703,7 +36703,8 @@ u32 f;
 s16 g,h,j,k;
 u32 x,y,off,offset;
 u8 *src,*dst;
-s32 i,n,total;
+register s32 i;
+s32 n,total;
 u8 *hdr,*data;
 void *obj;
 f32 scale;
