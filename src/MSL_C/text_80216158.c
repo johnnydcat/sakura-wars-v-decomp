@@ -508,9 +508,9 @@ void fn_80216268(u8 *d, u64 x) {
 void fn_80216344(void *arg0,void *arg1,void *arg2) {
 decimal *out=arg0; decimal *a=arg1; decimal *b=arg2;
 u8 buffer[72]; u32 carry=0; s32 k=a->sig.length+b->sig.length-1;
-u8 *p=buffer+k+1; u8 *end=p;
+u8 *p=buffer+k+1; u8 *q; u8 *end=p;
 s32 j,i,n; u8 *pa,*pb; s32 len;
-out->sign=0;
+M2C_FIELD(arg0,u8 *,0)=0;
 while(k>0) {
 j=b->sig.length-1;
 i=k-j-1;
@@ -529,13 +529,11 @@ for(len=0;len<36 && p<end;len++,p++) out->sig.text[len]=*p;
 out->sig.length=len;
 if(p<end && *p>=5) {
 if(*p==5) {
-u8 *q;
 for(q=p+1;q<end;q++) if(*q) goto round_up;
 if(!(p[-1]&1)) return;
 }
 round_up:
 {
-u8 *q;
 p=out->sig.text;
 q=p+out->sig.length-1;
 for(;;) {
@@ -2825,7 +2823,7 @@ f64 fn_80224500(f64 x) {
 }
 
 void fn_80224578(void) {
-    M2C_UNK fn_802209A4();
+    f64 fn_802209A4();
     fn_802209A4();
 }
 
