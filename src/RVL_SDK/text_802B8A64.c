@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_8041A300[];
 extern u8 lbl_80419158[],lbl_804AA480[1872];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
 extern s32 lbl_805703B8,lbl_805703C0;
@@ -5689,6 +5690,101 @@ void fn_802CF120(void) {
     lbl_805703C4 = 0;
     lbl_805703C0 += 1;
 }
+
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma use_lmw_stmw off
+u8 fn_802CF140(void) {
+    void fn_80347E10(void *,void *,s32,void (*)(s32),void *);
+    void fn_803473A0(void *,s32,s32,void (*)(s32),void *);
+    void fn_80348000(void *,void (*)(s32),void *);
+    void fn_802D33E0(s32,...);
+    s32 fn_8021864C(void*,void*,s32);
+    M2C_UNK memcpy(void*,void*,s32);
+    M2C_UNK memset(void*,s32,s32);
+    void OSPanic(const char*,s32,const char*,...);
+    s8 fn_80359300(void);
+    s32 fn_8034AC50(void);
+    s32 fn_80358F20(void *);
+    void fn_803587B0(s32);
+    u32 empty[4]={0,0,0,0};
+    u32 stored;
+    u8 *str=lbl_80419158;
+    u8 *base=lbl_804AA480;
+    u8 *path=str+0x428;
+    char *game=lbl_8056F678;
+    s32 status=2;
+    s32 result;
+    u32 sum,checksum,i;
+    u16 inv;
+    u16 *p;
+    u8 *config,*header;
+    if(*(u8*)&lbl_805703C4)return 2;
+    if(!lbl_805703B8 || (lbl_805703B8&31))OSPanic(lbl_8056F680,0xA90,(char*)str+0x610);
+    switch(lbl_805703C0) {
+    case 0:
+        result=NANDInit();
+        lbl_805703C0=result==0?1:255;
+        fn_802D33E0((s32)(str+0x668),result);
+        break;
+    case 1:
+        if(fn_80359300()==0) {
+            fn_802D33E0((s32)(str+0x454),path);
+            lbl_805703C4=1;lbl_805703BC=0;
+            fn_80347E10(path,base+0xE00,1,fn_802CF0A0,base+0xE8C);
+        }else lbl_805703C0=6;
+        break;
+    case 2:
+        lbl_805703C4=1;
+        fn_803473A0(base+0xE00,0,0,fn_802CF0A0,base+0xE8C);
+        break;
+    case 3:
+        lbl_805703C4=1;
+        fn_80347230(base+0xE00,(void*)lbl_805703B8,0x4B000,fn_802CF0A0,base+0xE8C);
+        break;
+    case 4:
+        memcpy(base+0xD20,(u8*)lbl_805703B8+0x4AF18,128);
+        memcpy(&stored,(u8*)lbl_805703B8+0x4AF98,4);
+        fn_802D33E0((s32)(str+0x678),stored,stored);
+        p=(u16*)lbl_805703B8;sum=0;inv=0;
+        for(i=0;i<0x2578C;i++){sum+=*p;inv+=~*p;p++;}
+        lbl_805703BC=((u32)sum<<16)|inv;
+        p=(u16*)((u8*)lbl_805703B8+0x4AF18);
+        sum=lbl_805703BC>>16;inv=lbl_805703BC;
+        for(i=0;i<64;i++){sum+=*p;inv+=~*p;p++;}
+        checksum=((u32)sum<<16)|inv;
+        fn_802D33E0((s32)(str+0x688),checksum,checksum);
+        if(stored!=checksum){lbl_805703C0=5;fn_802D33E0((s32)(str+0x698));break;}
+        if(fn_8021864C(base+0xD20,empty,6)==0){lbl_805703C0=5;fn_802D33E0((s32)(str+0x6B8));break;}
+        if(fn_8021864C((void*)fn_8034AC50(),game,4)!=0 &&
+           fn_8021864C(base+0xD20+6,empty,16)==0){lbl_805703C0=5;fn_802D33E0((s32)(str+0x6DC));break;}
+        memset((void*)lbl_805703B8,0,0x4B000);
+        memset(base+0x8B8,0,0x461);
+        fn_80358F10(base+0x8B8);
+        config=base+0x8B8;
+        memcpy(config+0x3D5,base+0xD20,6);
+        header=base+0xD20;
+        memcpy(config+0x3DB,header+0x16,0x40);
+        memcpy(config+0x3EF,header+6,16);
+        fn_802D33E0((s32)(str+0x70C));
+        fn_802D33E0((s32)(str+0x478),header[0],header[1],header[2],header[3],header[4],header[5]);
+        fn_802D33E0((s32)(str+0x498),header[6],header[7],header[8],header[9],header[10],header[11],header[12],header[13]);
+        fn_802D33E0((s32)(str+0x498),header[14],header[15],header[16],header[17],header[18],header[19],header[20],header[21]);
+        fn_802D33E0((s32)lbl_8056F670,header+22);
+        fn_80358F20(config);
+        lbl_805703C4=1;
+        fn_803587B0((s32)fn_802CF120);
+        break;
+    case 5:
+        lbl_805703C4=1;
+        fn_80348000(base+0xE00,fn_802CF0A0,base+0xE8C);
+        break;
+    default:status=3;break;
+    }
+    return status;
+}
+#pragma pop
 
 void fn_802CF670(void) {
  u64 __OSGetSystemTime(void);
