@@ -3423,6 +3423,8 @@ void *fn_800AA090(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma global_optimizer off
 #pragma dont_inline off
 s32 fn_800AA110(void *arg0, void *arg1) {
  void fn_800AA45C(void*);
@@ -3491,6 +3493,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(arg0,u32*,4)|=0x40000000;
  return 0;
 }
+#pragma pop
 void fn_800AA45C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
@@ -4095,6 +4098,7 @@ void fn_800AB744(void *arg0) {
 #pragma push
 #pragma dont_inline off
 s32 fn_800AB7B4(void *arg0) {
+u8 first;
 s32 pos, length, offset;
 u8 *dst;
 u8 a,b,c,bit;
@@ -4116,14 +4120,13 @@ length=__rlwinm(length,0,29,31);
 if(length)length+=2;
 else { length=(u8)~*M2C_FIELD(arg0,u8**,0x20)++;length++; }
 }else{
-a=ReadBitAB7B4(arg0);
-b=ReadBitAB7B4(arg0);
-length=(a<<1)+b+2;
+first=ReadBitAB7B4(arg0);
+length=ReadBitAB7B4(arg0)+(first<<1)+2;
 offset=(u8)~*M2C_FIELD(arg0,u8**,0x20)++;
 offset-=0x100;
 }
 offset+=pos;
-for(;length;length--){
+while(length--){
 *dst++=M2C_FIELD((u8*)arg0+(pos++&0x1fff),u8*,0x34)=M2C_FIELD((u8*)arg0+(offset++&0x1fff),u8*,0x34);
 }
 }
@@ -4457,8 +4460,8 @@ group=M2C_FIELD(arg0,u8**,0x38)+M2C_FIELD(M2C_FIELD(arg0,u8**,0x38),s32*,0x10);
 for(i=0;i<M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xC);group+=8,i++) {
 id=M2C_FIELD(group,u16*,0);M2C_FIELD(group,u16*,0)=__lhbrx(&id,0);
 count=M2C_FIELD(group,s16*,2);M2C_FIELD(group,s16*,2)=__lhbrx(&count,0);
-offset=M2C_FIELD(group,u32*,4);
-{ s32 recordOffset=__lwbrx(&offset,0); M2C_FIELD(group,s32*,4)=recordOffset; record=group+recordOffset; }
+offset=M2C_FIELD(group,u32*,4);M2C_FIELD(group,u32*,4)=__lwbrx(&offset,0);
+record=group+M2C_FIELD(group,u32*,4);
 j=0;
 if(M2C_FIELD(group,s16*,2)>0) {
 for(;j<M2C_FIELD(group,s16*,2);j++) {
@@ -16651,7 +16654,7 @@ case 300:fn_800CED80(arg0);M2C_FIELD(arg0,s32*,0x4C)++;break;
 case 301:
 p=M2C_FIELD(arg0,void**,0x80);
 if(p && !(M2C_FIELD(p,u32*,4)&0x80000000)){
-M2C_FIELD(p,u32*,4)|=0x10000000;
+M2C_FIELD(p,TaskFlags*,4).b3=1;
 next=M2C_FIELD(arg0,s32*,0x4C)+1;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572008;
 M2C_FIELD(arg0,s32*,0x4C)=next;
@@ -24427,10 +24430,14 @@ void *fn_8000D760(s32);
 void *fn_80370FFC(void*,s32,s32);
 void fn_800E4040(void*);
 extern const char lbl_803BAA1C[];
-void *data,*rs,*map,*atlas,*file,*p,*entry,*tex;
-u32 flags,raw;
-s32 col,i,row,off,id,type,base,slot,size;
+s32 off,row;
 u8 *chunks;
+s32 i;
+void *atlas;
+s32 col;
+void *data,*rs,*map,*file,*p,*entry,*tex;
+u32 flags,raw;
+s32 id,type,base,slot,size;
 if(M2C_FIELD(arg0,u32*,4)&0x8000) return;
 file=M2C_FIELD(arg0,void**,0xc0);
 flags=M2C_FIELD(file,u32*,4);
