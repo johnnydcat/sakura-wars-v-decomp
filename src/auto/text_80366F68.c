@@ -416,6 +416,10 @@ extern "C" void fn_80382704(void *arg0);
 #pragma cplusplus reset
 
 typedef struct { s32 a, b, c; } Cmd12;
+#pragma cplusplus on
+struct CommandReceiver {};
+typedef void (CommandReceiver::*CommandMethod)();
+#pragma cplusplus reset
 
 typedef struct {
     u8 pad[0x54];
@@ -11447,12 +11451,14 @@ void *fn_8037F1A8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma global_optimizer off
 s32 fn_8037F260(void *arg0) {
 u64 fn_8037F52C(void*,s32,u64);
 u64 fn_8037F598(void*);
 void fn_8037F6C8(void*,s32);
 extern const f32 lbl_805757FC,lbl_80575800;
-u8 *config,*axis,*base;
+u8 *config,*base,*axis;
+s16 neutral;
 const u8 *table;
 s32 enabled,active,i;
 u64 mask;
@@ -11477,8 +11483,9 @@ M2C_FIELD(base,s16*,0x88)=((PadVirtual8037*)arg0)->axis(i);
 #pragma cplusplus off
 mask|=fn_8037F598(axis);
 } else {
-M2C_FIELD(base,s16*,0x8A)=M2C_FIELD(base,s16*,0x70);
-M2C_FIELD(base,s16*,0x88)=M2C_FIELD(base,s16*,0x70);
+neutral=M2C_FIELD(base,s16*,0x70);
+M2C_FIELD(base,s16*,0x8A)=neutral;
+M2C_FIELD(base,s16*,0x88)=neutral;
 }
 fn_8037F6C8(axis,(s32)table);
 axis+=0x28;table+=12;base+=0x28;
@@ -11514,7 +11521,7 @@ M2C_FIELD(arg0,f32*,0x28)=lbl_80575800;
 }
 return 1;
 }
-
+#pragma global_optimizer reset
 u64 fn_8037F52C(void *arg0, s32 arg1, u64 mask) {
     u64 result = 0;
     u64 *entry = M2C_FIELD(arg0, u64 **, 0x1B0);
