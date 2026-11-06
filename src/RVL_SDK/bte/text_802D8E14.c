@@ -2311,6 +2311,7 @@ void fn_802E6288(u8 arg0, void *arg1, u8 arg2) {
   memcpy(lbl_804D8ED8+0x22,arg1,arg2);
  }
 
+#pragma scheduling 750
 void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     M2C_UNK fn_802D8E00(void *);
     void fn_802EBD54(void *, u8, void *);
@@ -2336,7 +2337,6 @@ void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
         }
     }
 }
-
 
 s32 fn_802E7D6C(void) {
     void *fn_802E0E18();
@@ -2652,7 +2652,7 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
 }
 
 #pragma optimization_level 4
-s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
+s32 fn_802EC754(void *arg0,s16 a,s16 b,s16 c,s16 d,u16 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  s32 dh,ch,bh,ah; u8 *p=arg0;
  if(!p) { p=fn_802D5BC0(2); if(!p)return 0; }
@@ -3945,7 +3945,7 @@ M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
 
 #pragma global_optimizer off
 void fn_802FB0BC(s32 arg0,s32 arg1,u8 *arg2) {
-M2C_UNK fn_802F7E34(s32,s32,s32);
+void fn_802F7E34(s32,s32,s32);
 M2C_UNK fn_802FBFF0(s32,s32,s32,s32);
 M2C_UNK fn_802FD26C(void*);
 void *p; u8 flags;
@@ -4210,17 +4210,17 @@ void fn_802FB9D4(void *arg0, s32 arg1, s32 arg2) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
 M2C_UNK fn_802FD638(void*,s32);
-u8 *p; void *buffer; u32 flag; s32 enabled;
+u8 *p; void *buffer; u8 flag; s32 enabled; u8 control;
 enabled=1;
 if(M2C_FIELD(arg0,u8*,0x6D)) enabled=0;
 flag=(enabled<<1)&0xFE;
 buffer=fn_802D5BC0(2);
 if(buffer) {
+control=(arg2 ? 0x10 : 0)|0xF;
 M2C_FIELD(buffer,u16*,4)=9;
 p=(u8*)buffer+0x11;
-arg2 = (arg2 != 0) << 4;
 p[0]=(flag|1)|((arg1<<2)&0x3FC);
-p[1]=arg2|0xF;
+p[1]=control;
 p[2]=1;
 p[3]=fn_802FCEBC(3,p,flag|1);
 M2C_FIELD(buffer,u16*,2)=4;
@@ -4256,10 +4256,12 @@ M2C_UNK fn_802FBDC8(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
 u8 *p=fn_802D5BC0(2);
+u8 *out;
 if(p) {
 M2C_FIELD(p,u16 *,4)=12;
-p[20]=(arg1?2:0)|0xA1;
-p[21]=1;
+out=p+20;
+*out++=(arg1?2:0)|0xA1;
+*out=1;
 M2C_FIELD(p,u16 *,2)=2;
 fn_802FBB48(arg0,0,p);
 }
