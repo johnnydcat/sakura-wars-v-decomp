@@ -23161,7 +23161,7 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-u32 state; u32 level; void *next; void *e; void *prev; void *owner; s32 id; s32 mgr; f32 zero;
+s32 state; s32 level; void *next; void *e; void *prev; void *owner; s32 id; s32 mgr; f32 zero;
 owner=arg0; id=arg1;
 e=M2C_FIELD(owner,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
@@ -23185,11 +23185,11 @@ if(prev) M2C_FIELD(prev,void**,0xF4)=next; else M2C_FIELD(owner,void**,0x3E0)=ne
 delete (ListObj*)e;
 e=next;
 }
-if(level!=fn_8000FCE0()) fn_8000FB90(level);
-owner=(void *)lbl_805709A0;
-if(state!=M2C_FIELD(M2C_FIELD(owner,void**,0x120),u16*,0x42)) {
-fn_80362BB0((s32)owner);
-M2C_FIELD(M2C_FIELD(owner,void**,0x120),u16*,0x42)=(u64)state&0xFFFF;
+if((u32)level!=fn_8000FCE0()) fn_8000FB90(level);
+mgr=lbl_805709A0;
+if((u32)state!=M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)) {
+fn_80362BB0(mgr);
+M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=(u64)state&0xFFFF;
 }
 }
 extern "C" M2C_UNK fn_801B3DF0(void *arg0) {
@@ -35459,6 +35459,7 @@ void fn_801CFC7C(void *arg0) {
 #pragma optimization_level 1
 void fn_801CFE44(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80096D40(s32, M2C_UNK, s32 *);
+    struct Obj34 { s32 pad0; u32 flags; u8 pad8[0x2C]; s32 **sub; } *obj = (struct Obj34 *)arg0;
     s32 sp1C;
     s32 sp18;
     s32 sp14;
@@ -35468,33 +35469,33 @@ void fn_801CFE44(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 v;
 
     if (arg1 != 0) {
-        M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
+        obj->flags |= 0x8000;
         v = 0;
         sp1C = v;
-        fn_80096D40(*M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), s32 **, 0x38), 3, &sp1C);
+        fn_80096D40(((s32 *)obj->sub[0xE])[0], 3, &sp1C);
         sp18 = v;
-        fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 8), 3, &sp18);
+        fn_80096D40(((s32 *)obj->sub[0xE])[2], 3, &sp18);
     } else {
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+        obj->flags &= ~0x8000;
         v = 3;
         sp14 = v;
-        fn_80096D40(*M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), s32 **, 0x38), 3, &sp14);
+        fn_80096D40(((s32 *)obj->sub[0xE])[0], 3, &sp14);
         sp10 = v;
-        fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 8), 3, &sp10);
+        fn_80096D40(((s32 *)obj->sub[0xE])[2], 3, &sp10);
     }
     if (arg2 != 0) {
-        M2C_FIELD(arg0, u32 *, 4) |= 0x1000;
+        obj->flags |= 0x1000;
         spC = 0;
-        fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x24), 3, &spC);
+        fn_80096D40(((s32 *)obj->sub[0xE])[9], 3, &spC);
     } else {
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x1000;
+        obj->flags &= ~0x1000;
         sp8 = 3;
-        fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x24), 3, &sp8);
+        fn_80096D40(((s32 *)obj->sub[0xE])[9], 3, &sp8);
     }
     if (arg3 != 0) {
-        M2C_FIELD(arg0, u32 *, 4) |= 0x2000;
+        obj->flags |= 0x2000;
     } else {
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x2000;
+        obj->flags &= ~0x2000;
     }
 #pragma optimization_level reset
 #pragma global_optimizer reset
