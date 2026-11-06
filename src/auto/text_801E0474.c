@@ -3711,7 +3711,6 @@ void fn_801ECC68(void) {
 
 #pragma push
 #pragma use_lmw_stmw on
-#pragma optimize_for_size on
 #pragma cplusplus on
 extern "C" s32 fn_801ECC70(void *arg0) {
     void *fn_8000D760(s32);
