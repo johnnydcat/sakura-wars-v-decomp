@@ -4678,6 +4678,12 @@ u8 fn_80363F64(s32 arg0) {
     return ((u8 *) &sp8)[idx];
 }
 
+u8 fn_80363F84(s32 arg0) {
+extern const s32 lbl_80575684;
+s32 table=lbl_80575684;
+return ((u8*)&table)[arg0&3];
+}
+
 u8 fn_80363FA4(s32 arg0) {
     extern const s32 lbl_80575688;
     extern const s32 lbl_8057568C;
