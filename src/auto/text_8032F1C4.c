@@ -2826,7 +2826,7 @@ void fn_80333FE0(void) {
 }
 
 f32 fn_80333FF0(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80334160();
+    s32 fn_80334160(void *, f32 *, u8 *, s32);
     extern const f32 lbl_803D8520[4];
     Obj80333770 obj;
     f32 f[4];
@@ -2859,7 +2859,7 @@ f32 fn_80333FF0(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(&obj, s32 *, 88) = M2C_FIELD(arg0, s32 *, 88);
     M2C_FIELD(&obj, s32 *, 92) = M2C_FIELD(arg0, s32 *, 92);
     fn_80330A20(&obj, lbl_803D8520[0], lbl_803D8520[0]);
-    fn_80334160(&obj, f, arg1, arg2);
+    fn_80334160(&obj, f, (u8*)arg1, arg2);
     ret = f[2] - f[0];
     fn_8032F9B0(&obj, 0);
     return ret;
@@ -2889,7 +2889,7 @@ out[3]=out[3]<box[3]?box[3]:out[3];
 #pragma dont_inline on
 f32 fn_80334C10(Obj80333770 *arg0, f32 *x, f32 *y, s32 arg3, s32 arg4) {
 M2C_UNK fn_80334540();
-M2C_UNK fn_80334160();
+s32 fn_80334160(void *, f32 *, u8 *, s32);
 f32 fn_80330850(void *);
 extern const f32 lbl_803D8520[4];
 extern const f32 lbl_803D8530[];
@@ -2949,7 +2949,7 @@ obj2.unk40 = arg0->unk40; obj2.unk42 = arg0->unk42; obj2.unk43 = arg0->unk43; ob
 obj2.unk48 = arg0->unk48; obj2.unk4C = arg0->unk4C; obj2.unk50 = arg0->unk50; obj2.unk54 = arg0->unk54;
 obj2.unk58 = arg0->unk58; obj2.unk5C = arg0->unk5C;
 fn_80330A20(&obj2, lbl_803D8520[0], lbl_803D8520[0]);
-fn_80334160(&obj2, r2, arg3, arg4);
+fn_80334160(&obj2, r2, (u8*)arg3, arg4);
 d = r2[2] - r2[0];
 fn_8032F9B0(&obj2, 0);
 d = w - d;
@@ -2968,7 +2968,7 @@ obj3.unk40 = arg0->unk40; obj3.unk42 = arg0->unk42; obj3.unk43 = arg0->unk43; ob
 obj3.unk48 = arg0->unk48; obj3.unk4C = arg0->unk4C; obj3.unk50 = arg0->unk50; obj3.unk54 = arg0->unk54;
 obj3.unk58 = arg0->unk58; obj3.unk5C = arg0->unk5C;
 fn_80330A20(&obj3, lbl_803D8520[0], lbl_803D8520[0]);
-fn_80334160(&obj3, r3, arg3, arg4);
+fn_80334160(&obj3, r3, (u8*)arg3, arg4);
 d = r3[2] - r3[0];
 fn_8032F9B0(&obj3, 0);
 fn_80330A30(arg0, *x + (w - d));
