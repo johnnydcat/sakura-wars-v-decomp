@@ -22,8 +22,10 @@ static inline void *GetCell74134(void *p) {
     s32 row=M2C_FIELD(p,s32*,0x360);
     s32 col=M2C_FIELD(p,s32*,0x35C);
     s32 width;
-    if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))return 0;
-    return data+(col+row*width)*12;
+    void *result;
+    if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))result=0;
+    else result=data+(col+row*width)*12;
+    return result;
 }
 #pragma pop
 
@@ -795,10 +797,10 @@ u32 equal;
 str=0;
 fn_803AD000(&it);
 input=*(void**)arg1;
-chosen=0;
 it.vtable=lbl_80439F78;
+chosen=0;
 empty=(void*)&lbl_8056EFC0;
-if(input)text=(char*)input+0xC;else text=lbl_8056FC10;
+text=input ? (char*)input+0xC : lbl_8056FC10;
 equal=fn_8021C530(text,empty)==0;
 if(equal){fn_803AD01C(&it,0);
 ReleaseString738BC(str);
@@ -1117,9 +1119,8 @@ void fn_80074134(void *arg0) {
         M2C_FIELD(arg0,s32*,0x58)=2;
         if(fn_80073678(arg0)>0)return;
         flags=M2C_FIELD(arg0,u32*,4);
-        M2C_FIELD(arg0,s32*,0x38C)=0;
+        M2C_FIELD(arg0,u64*,0x388)=0;
         M2C_FIELD(arg0,u32*,4)=flags&~0x6000;
-        M2C_FIELD(arg0,s32*,0x388)=0;
         zero=0;
         fn_8009429C(arg0,&zero);
 }
