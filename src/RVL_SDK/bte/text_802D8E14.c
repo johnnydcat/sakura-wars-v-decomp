@@ -33,7 +33,7 @@ static inline u8 *BteWriteUuidList(u8 *out,u16 count,u16 *values) {
 }
 #pragma pop
 extern u8 lbl_8041EF40[];
-u16 fn_802DFFE0(void *);
+u32 fn_802DFFE0(void *);
 extern u8 lbl_8041EDB0[], lbl_8041EDC0[], lbl_804DC788[];
 extern u8 jumptable_8041DD80[];
 typedef struct BteConnectionEvent { u8 address[6]; u8 status; u8 handle; } BteConnectionEvent;
