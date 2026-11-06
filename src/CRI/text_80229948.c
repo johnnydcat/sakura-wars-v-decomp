@@ -9110,16 +9110,13 @@ s32 fn_802415C0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
 
-static inline s32 CriGetRuntimeValue_802415C0(void *arg0) {
-    extern s32 lbl_8045AB98[];
+static inline s32 CriGetRuntimeValue_802415C0(s32 *base, void *arg0) {
     extern u8 lbl_803CD9D4[];
     void (*cb)(s32, u8 *, s32);
     u8 *msg;
-    s32 *base;
 
     if (arg0 == NULL) {
         msg = lbl_803CD9D4 + 0xB4;
-        base = lbl_8045AB98;
         cb = (void (*)(s32, u8 *, s32)) base[0];
         if (cb != NULL) {
             cb(base[1], msg, 0);
@@ -9128,17 +9125,14 @@ static inline s32 CriGetRuntimeValue_802415C0(void *arg0) {
     }
     return M2C_FIELD(arg0, s32 *, 0x14);
 }
-static inline s32 CriParseHex_80240CB8(u8 *arg0) {
-    extern s32 lbl_8045AB98[];
+static inline s32 CriParseHex_80240CB8(s32 *base, u8 *arg0) {
     extern u8 lbl_803CD9D4[];
     u32 strlen(s8 *);
     void fn_80249940(s32, s32, s32, ...);
     void (*cb)(s32, u8 *, s32);
     s32 result;
     u8 *p;
-    s32 *base;
 
-    base = lbl_8045AB98;
     if (strlen((s8 *) arg0) >= 0x12) {
         fn_80249940((s32) (base + 2), 0x12C, (s32) lbl_803CD9D4, arg0, 0x12);
         cb = (void (*)(s32, u8 *, s32)) base[0];
@@ -9172,15 +9166,15 @@ s32 fn_80241620(void *arg0, s32 arg1) {
     case 0xC8:
         return 0;
     case 0xC9:
-        return CriGetRuntimeValue_802415C0(arg0);
+        return CriGetRuntimeValue_802415C0(base, arg0);
     case 0xCA:
         return 0;
     case 0xCB:
-        return CriParseHex_80240CB8((u8 *) arg0);
+        return CriParseHex_80240CB8(base, (u8 *) arg0);
     case 0xCC:
         return 0;
     case 0xCD:
-        return CriParseHex_80240CB8((u8 *) arg0);
+        return CriParseHex_80240CB8(base, (u8 *) arg0);
     case 0x12B:
         return 0;
     case 0x258:
