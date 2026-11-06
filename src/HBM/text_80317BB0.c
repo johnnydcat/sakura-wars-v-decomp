@@ -1,5 +1,9 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[8],lbl_804E73D8[8];
+#pragma cplusplus on
+struct HBMNodeRegistrar { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void AddNode(void*); };
+#pragma cplusplus reset
 #pragma cplusplus on
 struct HBMControl {
 virtual void s0();
