@@ -3571,18 +3571,21 @@ if((s32)&v2.obj != 0) { obj=v2.obj; if((s32)obj != 0) { count=M2C_FIELD(obj,s32*
 #pragma global_optimizer off
 void fn_800A0C5C(void *arg0) {
 Variant v, v2;
-s32 other, value;
+s32 value;
+u32 value2;
 void *obj;
 s32 count;
 if (M2C_FIELD(arg0,s32*,0x24)==0 || M2C_FIELD(arg0,s32*,0x38)==0) {
-if (M2C_FIELD(arg0,s32*,0x24)==0) value=M2C_FIELD(arg0,s32*,0x14);
-else if(M2C_FIELD(arg0,s32*,0x24)==1) value=(s32)M2C_FIELD(arg0,f32*,0x14);
+value=M2C_FIELD(arg0,s32*,0x24);
+if (value==0) value=M2C_FIELD(arg0,s32*,0x14);
+else if(value==1) value=(s32)M2C_FIELD(arg0,f32*,0x14);
 else value=0;
-if(M2C_FIELD(arg0,s32*,0x38)==0) other=M2C_FIELD(arg0,s32*,0x28);
-else if(M2C_FIELD(arg0,s32*,0x38)==1) other=(s32)M2C_FIELD(arg0,f32*,0x28);
-else other=0;
+value2=M2C_FIELD(arg0,s32*,0x38);
+if (value2==0) value2=M2C_FIELD(arg0,s32*,0x28);
+else if((s32)value2==1) value2=(s32)M2C_FIELD(arg0,f32*,0x28);
+else value2=0;
 v.obj=NULL;
-v.value.i=other & value;
+v.value.i=value & value2;
 v.type=0;
 M2C_FIELD(arg0,u16*,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&v);
