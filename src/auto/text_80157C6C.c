@@ -124,9 +124,6 @@ M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
 static inline void SetGaugeScale(void *self, s32 index, f32 scale) {
 M2C_FIELD(M2C_FIELD(self,void***,0x60)[index],f32*,0x150)=scale;
 }
-static inline void *GaugeObj(void *self, s32 index) {
-return M2C_FIELD(self,void***,0x60)[index];
-}
 static inline BOOL GaugeSelectionChanged(void *self) {
 return M2C_FIELD(self,u32*,0x19C)!=M2C_FIELD(self,u32*,0x198);
 }
@@ -778,13 +775,12 @@ extern struct Entry804027B8 lbl_804027B8[];
 extern const f32 lbl_80573068;
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
 struct Entry804027B8 *e=&lbl_804027B8[arg1];
-void *obj;
+void *obj=((void**)M2C_FIELD(arg0,s32*,0x60))[e->index];
 s32 fn_801C0B18(s32);
 s32 level;
 void *data;
 s16 total,n,d,r;
 s32 adjust;
-obj=M2C_FIELD(arg0,void***,0x60)[e->index];
 SetGaugeScale(arg0,e->index,lbl_80573068);
 SetGaugeScale(arg0,M2C_FIELD(e,s32*,8),lbl_80573068);
 SetGaugeScale(arg0,M2C_FIELD(e,s32*,0x14),lbl_80573068);
@@ -2527,18 +2523,18 @@ void fn_8015CCC0(void *arg0) {
 
 #pragma opt_propagation off
 #pragma opt_common_subs off
-void fn_8015CD40(s32 arg0) {
+void fn_8015CD40(void *arg0) {
 extern void *lbl_805709A0;
 void fn_800B7CC8(s32, f32, f32, s32, s32, s32, void *, f32);
 void fn_80362950(void *);
 void fn_80362968(void *);
 void fn_8036298C(void *, void *);
 void fn_80362BB0(void *);
-s32 saved;
+u32 self=(u32)arg0;
 s32 off;
 void *g;
 u32 i;
-void *self=(void *)arg0;
+s32 saved;
 s32 mode;
 u32 mask;
 s32 old;
@@ -2910,14 +2906,16 @@ extern "C" void fn_8015E938(CycleList *,s32);
 extern "C" M2C_UNK fn_801A1818(M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,f32);
 #pragma cplusplus off
 #pragma opt_propagation off
-#pragma peephole on
+#pragma optimize_for_size on
 void fn_8015D824(void *arg0) {
  extern void *lbl_8056FF40;
  extern const f32 lbl_805730D8;
+ s32 n;
  void *self=arg0;
- s32 v,n;
+ s32 v;
  u32 mask;
  u32 bits;
+ u32 first,second;
  if(M2C_FIELD(self,u32*,4)&0x40000000)return;
  if(M2C_FIELD(self,s32*,0x4C)==7) { return; } else if(M2C_FIELD(self,s32*,0x4C)!=4) return;
  if(!lbl_8056FF40 || !fn_80188764())v=0;
@@ -2929,14 +2927,14 @@ void fn_8015D824(void *arg0) {
  if(M2C_FIELD(self,s32*,0x19C))return;
  n=0;
  if(!lbl_8056FF40 || !fn_80188764())v=0;
- else v=((M2C_FIELD(lbl_8056FF40,u32*,0x94)&8)|(M2C_FIELD(lbl_8056FF40,u32*,0x90)&8))>0U;
+ else { first=M2C_FIELD(lbl_8056FF40,u32*,0x90)&8; second=M2C_FIELD(lbl_8056FF40,u32*,0x94)&8; v=(second|first)!=0; }
  if(v)n=1;
  if(!lbl_8056FF40 || !fn_80188764())v=0;
- else v=((M2C_FIELD(lbl_8056FF40,u32*,0x94)&4)|(M2C_FIELD(lbl_8056FF40,u32*,0x90)&4))>0U;
+ else { first=M2C_FIELD(lbl_8056FF40,u32*,0x90)&4; second=M2C_FIELD(lbl_8056FF40,u32*,0x94)&4; v=(second|first)!=0; }
  if(v)n--;
  if(n)fn_8015E938((CycleList *)self,n>0);
 }
-#pragma peephole reset
+#pragma optimize_for_size reset
 #pragma opt_propagation reset
 #pragma cplusplus on
 extern "C" s32 fn_801661D0(s32);
