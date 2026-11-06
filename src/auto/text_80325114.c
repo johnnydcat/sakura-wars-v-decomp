@@ -366,6 +366,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
         v1 = lbl_804E7398->v[3].x;
         v0 = lbl_804E7398->v[3].y;
         i = arg0->unk1;
+        #pragma unroll(1)
         while (i < arg1) {
             dst = arg0->unk4[i].v;
             dst[0].x = v7;
@@ -2247,11 +2248,11 @@ void fn_8032A580(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, f32 *, 8) = lbl_803D8478[0];
     M2C_FIELD(arg0, f32 *, 0xC) = lbl_803D8478[0];
     r = fn_8032B1C0(arg1);
-    d = M2C_FIELD(arg2, f32 *, 0x40) - M2C_FIELD(arg2, f32 *, 0x38);
-    a.u = r;
     b.u = r;
+    a = b;
+    d = M2C_FIELD(arg2, f32 *, 0x40) - M2C_FIELD(arg2, f32 *, 0x38);
     x = a.f[0];
-    y = b.f[1];
+    y = a.f[1];
     M2C_FIELD(arg0, f32 *, 0) = x;
     M2C_FIELD(arg0, f32 *, 4) = y;
     M2C_FIELD(arg0, f32 *, 8) = x + M2C_FIELD(arg1, f32 *, 0x4C);
@@ -2627,8 +2628,6 @@ void fn_8032B0B0(void *arg0, void *arg1) {
  fn_80316FA0(p,0);fn_80317050(0);
 }
 #pragma cplusplus reset
-#pragma push
-#pragma opt_common_subs off
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
@@ -2664,7 +2663,6 @@ u64 fn_8032B1C0(void *arg0) {
     }
     return *(u64 *) v;
 }
-#pragma pop
 
 #pragma cplusplus reset
 
