@@ -1,5 +1,9 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_804D8AF8[124];
+extern s8 lbl_80570448;
+extern char lbl_8041AA38[29];
+void fn_802DA394(void);
 extern u8 lbl_804D8B74[260];
 extern u8 lbl_804D8C78[48];
 extern u8 *lbl_8056F6B8;
