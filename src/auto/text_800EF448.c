@@ -320,6 +320,15 @@ static inline void CallUnk4CCV06(void *obj, s32 arg) {
     ((Unk4CC *) obj)->v06(arg);
 }
 
+struct Unk4CCSel {
+    u8 pad[4];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(s32 arg, s32 flag);
+};
+
+static inline void CallUnk4CCV03(void *obj, s32 arg, s32 flag) {
+    ((Unk4CCSel *) obj)->v03(arg, flag);
+}
+
 extern "C" M2C_UNK fn_801A47CC(s32);
 extern "C" M2C_UNK fn_8000ECA8(void *, ...);
 extern "C" M2C_UNK fn_80147574(void *, s32);
@@ -44746,8 +44755,9 @@ void fn_801473C4(void *arg0) {
     case 1:
         {
             s32 temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FF68, s32 *, 0x20));
+            s32 manager = lbl_8056FFBC;
             f32 duration = lbl_80572EE0;
-            M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0) = 1;
+            M2C_FIELD(manager, s32 *, 0xBB0) = 1;
             M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB4) = temp_r3;
             fn_801A5B18(M2C_FIELD(arg0, void **, 0x2C), 0xE, 1, 1, 1, duration);
         }
