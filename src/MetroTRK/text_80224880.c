@@ -2302,15 +2302,7 @@ s32 fn_80227EBC(void *arg0) {
     void fn_80229938(s8);
     extern s32 lbl_805700D0;
     extern char lbl_8040C3A0[];
-    struct {
-        s32 len;
-        u8 cmd;
-        u8 pad[3];
-        u8 err;
-        u8 pad2[3];
-        s32 id;
-        u8 rest[0x30];
-    } buf;
+    u8 sp8[0x40];
     s32 temp_r6;
     u8 flag;
 
@@ -2324,14 +2316,14 @@ s32 fn_80227EBC(void *arg0) {
         }
         ((void (*)(u8)) fn_80229938)(flag);
     }
-    fn_8022502C((s32 *) &buf, 0, 0x40);
+    fn_8022502C((s32 *) sp8, 0, 0x40);
     temp_r6 = lbl_805700D0 + 1;
-    buf.cmd = 0x80;
-    buf.len = 0x40;
-    buf.err = 0;
-    buf.id = temp_r6;
+    M2C_FIELD(sp8, u8 *, 4) = 0x80;
+    M2C_FIELD(sp8, s32 *, 0) = 0x40;
+    M2C_FIELD(sp8, u8 *, 8) = 0;
+    M2C_FIELD(sp8, s32 *, 0xC) = temp_r6;
     lbl_805700D0 = temp_r6; lbl_805700D0 += 1;
-    fn_80225864((s32 *) &buf, 0x40, buf.err, temp_r6);
+    ((s32 (*)(s32 *,s32))fn_80225864)((s32 *) sp8, 0x40);
     return 0;
 }
 
