@@ -1207,6 +1207,8 @@ HBMVisitChildren(arg0,obj);
 
 #pragma cplusplus reset
 void fn_80318E50(void *arg0, s32 arg1) {
+#pragma global_optimizer reset
+#pragma opt_common_subs reset
     M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
 }
 
@@ -3696,13 +3698,13 @@ void *fn_80328C80(void*);
 void *fn_80328CC0(void*);
 void fn_80328F10(void*,u8,void*);
 void fn_80329000(void*,u8,s16);
-f32 value,frame,bias;
+f32 bias,frame,value;
 u8 *resource,*track,*animation,*group;
 u32 *offsets,*tracks;
 s32 i,j;
 s32 colorIndex;
 void **textures;
-u8 index,component;
+u32 index,component;
 s16 color,low,high;
 resource=M2C_FIELD(arg0,u8**,0xC);
 bias=lbl_803D8424[0];
