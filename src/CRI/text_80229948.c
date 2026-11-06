@@ -15759,7 +15759,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
- if(((volatile s32 *)(p+4))[5]!=0x10) {
+ if(*(s32 *)((s32)(p+4)+0x14)!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
@@ -25763,24 +25763,29 @@ f64 fn_80224028(f64);
 typedef struct {s32 handle; s32 pad; f64 fwd[8][8]; f64 inv[8][8];} DctTable;
 extern DctTable lbl_80473A50;
 extern const f64 lbl_803D1620[];
-DctTable *t=&lbl_80473A50;
 const f64 *k=lbl_803D1620;
+DctTable *t=&lbl_80473A50;
+f64 *forward;
+f64 *inverse;
 f64 *row;
 f64 *col;
 f64 scale,v;
 s32 i,j;
 t->handle=fn_8026C168();
+forward=&t->fwd[0][0];
+inverse=&t->inv[0][0];
 
 for(i=0;i<8;i++){
 scale=i==0?k[0]:k[1];
-row=&t->fwd[i][0];
-col=&t->inv[0][i];
+row=forward;
+col=inverse+i;
 for(j=0;j<8;j++){
 v=scale*fn_80224028(k[2]*i*(k[1]+j));
 *row++=v;
 *col=v;
 col+=8;
 }
+forward+=8;
 }
 }
 #pragma global_optimizer reset
@@ -35520,7 +35525,6 @@ result=limit < delta/divisor;
 if(result) { fn_80272BE8(arg0,0xFF000222); return 1; }
 return 0;
 }
-#pragma pop
 
 s32 fn_8027F0E0(void *arg0, s32 arg1) {
     extern s64 lbl_80489FE8[];
