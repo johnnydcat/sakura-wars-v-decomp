@@ -4669,13 +4669,9 @@ s32 fn_80363F2C(void) {
 #pragma dont_inline off
 
 u8 fn_80363F64(s32 arg0) {
-    extern u32 lbl_80575680;
-    u32 sp8;
-    u32 idx;
-
-    idx = arg0 & 3;
-    sp8 = lbl_80575680;
-    return ((u8 *) &sp8)[idx];
+extern const s32 lbl_80575680;
+s32 table=lbl_80575680;
+return ((u8*)&table)[arg0&3];
 }
 
 u8 fn_80363F84(s32 arg0) {
