@@ -151,7 +151,7 @@ typedef struct CriBackendEntryE338 { u8 *backend; s8 name[12]; } CriBackendEntry
 typedef struct CriBackendTableE338 { u8 pad[0x150]; CriBackendEntryE338 entries[32]; } CriBackendTableE338;
 #pragma push
 #pragma sdata_threshold 0
-extern s16 *lbl_804739C0, *lbl_804739C4;
+extern s16 *lbl_804739C0, *lbl_804739C4, *lbl_804739C8, *lbl_804739CC, *lbl_804739D8, *lbl_804729F0;
 static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
     int i;
     for (i = 0; i < cnt; i++) {
