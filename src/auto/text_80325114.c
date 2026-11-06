@@ -1,5 +1,6 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct LayoutGroupList8032 { u32 count; void *next; void *prev; } LayoutGroupList8032;
 typedef struct { u32 a, b, c, d; } Resource80326;
 typedef struct { u32 words[12]; } MatrixWords8032;
 static inline f32 ByteFloat8032(u8 value, const f64 *bias) {
@@ -736,6 +737,64 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+
+#pragma global_optimizer reset
+#pragma cplusplus off
+#pragma push
+#pragma dont_inline on
+s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
+ void *fn_80326E60(u32,void*,Resource80326*);
+ void fn_8032A530(u8*,u8*);
+ Resource80326 res;
+ void *parent, *last;
+ s32 group, depth;
+ u8 *block;
+ s32 i;
+ void *node, *p;
+ s32 tag;
+ if(!fn_803251B0(arg1,0x524C5954))return 0;
+ res.a=0;res.b=0;res.c=0;res.d=arg2;
+ parent=0;last=0;group=0;depth=0;i=0;
+ block=(u8*)arg1+M2C_FIELD(arg1,u16*,0xC);
+ for(;i<M2C_FIELD(arg1,u16*,0xE);i++,block+=M2C_FIELD(block,u32*,4)){
+ tag=*(s32*)block;
+ switch(tag){
+ case 'lyt1':
+ M2C_FIELD(arg0,u8*,0x20)=M2C_FIELD(block,u8*,8)!=0;
+ M2C_FIELD(arg0,f32*,0x18)=M2C_FIELD(block,f32*,0xC);
+ M2C_FIELD(arg0,f32*,0x1C)=M2C_FIELD(block,f32*,0x10);break;
+ case 'txl1':res.a=(u32)block;break;
+ case 'fnl1':res.b=(u32)block;break;
+ case 'mat1':res.c=(u32)block;break;
+ case 'wnd1':case 'txt1':case 'pic1':case 'pan1':case 'bnd1':
+ node=fn_80326E60(tag,block,&res);
+ if(node){if(!M2C_FIELD(arg0,void**,0x10))M2C_FIELD(arg0,void**,0x10)=node;
+ if(parent)fn_8032A530((u8*)parent,(u8*)node);last=node;}break;
+ case 'pas1':parent=last;break;
+ case 'pae1':last=parent;parent=M2C_FIELD(parent,void**,0xC);break;
+ case 'grp1':
+ if(!group){
+ group=1;p=(void*)fn_803427D0(lbl_804E73B8[0],12);
+ if(p){if(p){
+ M2C_FIELD(p,void**,4)=0;M2C_FIELD(p,void**,8)=0;M2C_FIELD(p,u32*,0)=0;
+ M2C_FIELD(p,u32*,4)=(u32)p+4;M2C_FIELD(p,u32*,8)=(u32)p+4;
+ }}else p=0;
+ M2C_FIELD(arg0,void**,0x14)=p;
+ }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
+ void *allocated;
+ node=M2C_FIELD(arg0,void**,0x10);allocated=(void*)fn_803427D0(lbl_804E73B8[0],44);
+ if(allocated){p=allocated;if(p)p=fn_80326070(p,block,node);}else p=0;
+ if(p)fn_80326300(M2C_FIELD(arg0,s32*,0x14),(s32)p);
+ }break;
+ case 'grs1':depth++;break;
+ case 'gre1':depth--;break;
+ }}
+ return 1;
+}
+#pragma pop
+#pragma global_optimizer reset
+#pragma cplusplus off
+
 #pragma global_optimizer reset
 #pragma cplusplus off
 void *fn_803269E0(s32 arg0, void *arg1, s32 arg2) {
@@ -1520,7 +1579,7 @@ else if ((M2C_FIELD(arg1,u8*,0x50)>>7)&1) {
 M2C_FIELD(arg0,MatrixWords8032*,0x84)=M2C_FIELD(arg0,MatrixWords8032*,0x54);
 } else fn_80345F70((u8*)arg1+4,(u8*)arg0+0x54,(u8*)arg0+0x84);
 if (((M2C_FIELD(arg1,u8*,0x50)>>6)&1) && M2C_FIELD(arg0,s32*,0xC))
-M2C_FIELD(arg0,u8*,0xCE)=(s32)(M2C_FIELD(arg1,f32*,0x4C)*(f32)M2C_FIELD(arg0,u8*,0xCD));
+M2C_FIELD(arg0,u8*,0xCE)=(u8)(M2C_FIELD(arg1,f32*,0x4C)*(f32)M2C_FIELD(arg0,u8*,0xCD));
 else M2C_FIELD(arg0,u8*,0xCE)=M2C_FIELD(arg0,u8*,0xCD);
 changed=0;
 alpha=M2C_FIELD(arg1,f32*,0x4C);
