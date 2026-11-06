@@ -1,5 +1,10 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
+void fn_802D8D90(void*,s16,s32);
+M2C_FIELD(timer,void(**)(void),0x10)=callback;
+fn_802D8D90(timer,event,timeout);
+}
 void fn_802FE9A8(s32,s32,s32,s32,void*);
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
@@ -1785,23 +1790,23 @@ void fn_802DBF14(void) {
     fn_802E46A0(4, lbl_804D8B74 + 0x95, 0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802DBF2C(u8 arg0,u8 arg1,u8 arg2,void *arg3) {
 extern u8 *lbl_8056F6BC; extern u8 lbl_8041AB58[];
 s32 fn_802E2138(u16*); s32 fn_802DF548(void*,u16*); M2C_UNK fn_802DC2AC(s32,s32);
 void *memcpy(void*,const void*,u32);
-u16 info[4]; u16 mask; s32 off,mode; u32 n; u8 i,j,k; u8 *p;
+u16 info[5]; u16 mask; s32 mode,off; u32 n; u8 i,j,k; u8 *p;
 if((u8)fn_802E2138(info)==0 && info[3]==15 && *(u8*)info<3U) {
 if(arg0==4){mask=*(u16*)(lbl_803D7B90+4)&11;fn_802DF548(arg3,&mask);}
 else if(arg0==5){mask=*(u16*)(lbl_803D7B90+4);fn_802DF548(arg3,&mask);}
 }
 for(i=1;i<=lbl_8056F6B8[1];i++){p=lbl_8056F6B8+i*3;if(arg1==p[0] && (p[1]==255 || arg2==p[1]))break;}
 if(i>lbl_8056F6B8[1])return;
-for(n=0;n<3;n++){p=lbl_804D8B74+(u8)n*32;if(p[0xB6] && fn_802D8E48(p+0xB0,arg3)==0){fn_802D92FC((s32)p+0x98);p[0xB6]=0;break;}}
+for(n=0;n<3;n++){off=(u8)n*32;p=lbl_804D8B74+off;if(p[0xB6] && fn_802D8E48(p+0xB0,arg3)==0){fn_802D92FC((s32)(lbl_804D8B74+off)+0x98);p[0xB6]=0;break;}}
 off=i*3;mode=arg0*8;
-if(!lbl_8056F6BC[lbl_8056F6B8[off+2]*74+mode+2])return;
-for(j=0;j<lbl_804D8C78[0];j++){p=lbl_804D8C78+j*9;if(p[7]==arg1 && p[8]==arg2 && fn_802D8E48(p+1,arg3)==0)break;}
-if(lbl_8056F6BC[lbl_8056F6B8[off+2]*74+mode+2]==16){
+if(!(lbl_8056F6BC+lbl_8056F6B8[off+2]*74)[mode+2])return;
+for(j=0;j<lbl_804D8C78[0];j++){p=lbl_804D8C78+j*9;if(arg1==p[7] && arg2==p[8] && fn_802D8E48(p+1,arg3)==0)break;}
+if((lbl_8056F6BC+lbl_8056F6B8[off+2]*74)[mode+2]==16){
 if(j!=lbl_804D8C78[0]){for(;j<lbl_804D8C78[0];j++)memcpy(lbl_804D8C78+j*9+1,lbl_804D8C78+(j+1)*9+1,9);lbl_804D8C78[0]--;}
 }else if(j==lbl_804D8C78[0]){
 if(lbl_804D8C78[0]==5){if(lbl_80570448>=2)fn_802D8780((void*)0x501,lbl_8041AB58);return;}
