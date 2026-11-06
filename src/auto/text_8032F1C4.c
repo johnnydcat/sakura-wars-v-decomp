@@ -1280,7 +1280,7 @@ static inline u8 *GetCharWidthsInl(void *font, u16 code) {
     return (u8 *)font + 4;
 }
 
-static inline void GetGlyphInl(void *font, s32 out, u16 code) {
+static inline void GetGlyphInl_unused(void *font, s32 out, u16 code) {
     u8 *widths;
     u32 py;
     u32 px;
@@ -1307,21 +1307,23 @@ static inline void GetGlyphInl(void *font, s32 out, u16 code) {
 }
 
 M2C_UNK fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
-    u8 *widths;
     u32 py;
     u32 px;
+    u32 sheetNo;
     u32 rem;
     u32 cellsPerSheet;
     u8 *sheet;
     void *font;
+    u8 *widths;
 
     font = M2C_FIELD(arg0, void **, 0x14);
     sheet = M2C_FIELD(font, u8 **, 8);
     cellsPerSheet = M2C_FIELD(sheet, u16 *, 0xC) * M2C_FIELD(sheet, u16 *, 0xE);
+    sheetNo = arg2 / cellsPerSheet;
     rem = arg2 % cellsPerSheet;
     px = (rem % M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[0] + 1);
     py = (rem / M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[1] + 1);
-    M2C_FIELD(arg1, u32 *, 0) = M2C_FIELD(sheet, u32 *, 0x14) + (arg2 / cellsPerSheet) * M2C_FIELD(sheet, u32 *, 4);
+    M2C_FIELD(arg1, u32 *, 0) = M2C_FIELD(sheet, u32 *, 0x14) + sheetNo * M2C_FIELD(sheet, u32 *, 4);
     widths = GetCharWidthsInl(font, arg2);
     M2C_FIELD(arg1, u8 *, 4) = widths[0];
     M2C_FIELD(arg1, u8 *, 5) = widths[1];
