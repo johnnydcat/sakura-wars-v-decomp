@@ -3721,7 +3721,7 @@ void fn_8036D040(s32 arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
-#pragma opt_propagation off
+#pragma opt_common_subs off
 extern "C" s32 fn_8036D058(s32 arg0,s32 arg1,s32 arg2){
 void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -3732,15 +3732,11 @@ extern s32 lbl_805709A0;
 s32 temp_r31;
 s32 temp_r30;
 void *temp_r3;
-s32 mode;
-s32 id;
 temp_r31=lbl_805709A0;
 if(arg0==0)return 0;
 temp_r30=fn_80372F34(0x54);
 if(temp_r30==0)return 0;
-id=0x13;mode=0;
-if(arg1!=0) mode=2;
-fn_8039289C(temp_r30,id,mode);
+fn_8039289C(temp_r30,0x13,Sound_mode(arg1));
 fn_803914A0(temp_r30,arg0);
 fn_80392908(temp_r30);
 M2C_FIELD(temp_r31,s32*,0x124)=1;
