@@ -22211,13 +22211,28 @@ u32 i;
 void *stage,*transform,*entry,*res,*collision;
 u32 j;
 s32 previous,result;
-u32 packed,rg,ba,n;
-s32 red,green,blue,alpha;
+u32 packed,n,index;
+void *table,*motion;
 opacity=fn_801BC04C(arg0);
 distance=M2C_FIELD(arg1,f32*,0x20)*(lbl_80573670*M2C_FIELD(arg0,f32*,0x264)+fn_8039DF18(M2C_FIELD(arg0,f32*,0x258)-M2C_FIELD(arg0,f32*,0x248)));
 fn_80174E00(query,0);
-if(Actor_MotionRes(arg0,0) && M2C_FIELD(Actor_MotionRes(arg0,0),u32*,0)==M2C_FIELD(M2C_FIELD(arg0,void**,0x1A8),u32*,0x40))resource=M2C_FIELD(arg0,void**,0x3F0);
-else resource=M2C_FIELD(arg0,void**,0x3F4);
+table=M2C_FIELD(arg0,void**,0x21C);
+if(!table)motion=0;else{index=fn_801B2D10(arg0,0);
+table=M2C_FIELD(arg0,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8))entry=0;
+else entry=M2C_FIELD(table,u8**,0x1C)+index*12;
+if(entry){if(!M2C_FIELD(entry,u8*,8))motion=0;else motion=M2C_FIELD(entry,void**,0);}else motion=0;}
+if(motion){
+if(!table)motion=0;else{index=fn_801B2D10(arg0,0);
+table=M2C_FIELD(arg0,void**,0x21C);
+if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8))entry=0;
+else entry=M2C_FIELD(table,u8**,0x1C)+index*12;
+if(entry){if(!M2C_FIELD(entry,u8*,8))motion=0;else motion=M2C_FIELD(entry,void**,0);}else motion=0;}
+n=M2C_FIELD(motion,u32*,0);
+if(n==M2C_FIELD(M2C_FIELD(arg0,void**,0x1A8),u32*,0x40))resource=M2C_FIELD(arg0,void**,0x3F0);
+else goto alternate;
+}else{alternate:resource=M2C_FIELD(arg0,void**,0x3F4);}
+
 if(!resource){fn_80174E6C(query,-1);return;}
 tag=0x53484457;fn_800A89D4(resource,fn_8037EF34(__lwbrx(&tag,0)));
 count=M2C_FIELD(resource,u32*,0x1C);
@@ -22276,8 +22291,9 @@ i=0;if(count){matrix=(u8*)arg0+0x150;defaultPlane=lbl_803C3430;defaultHit=lbl_80
  if(offset>distance)continue;
  fn_803A0ED0(&color,lbl_803C4948,(s32)arg3,opacity*((distance-offset)/distance));
  color.w*=scale;
- red=(s32)(lbl_80573688*color.x);green=(s32)(lbl_80573688*color.y);alpha=(s32)(lbl_80573688*color.w);blue=(s32)(lbl_80573688*color.z);
-rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);ba=(blue<<16)&0xFF0000;ba=(alpha<<24)|(ba&~0xFF000000);packed=ba|rg;
+ {u32 rg,ba;s32 red,green,blue,alpha;
+red=(s32)(lbl_80573688*color.x);green=(s32)(lbl_80573688*color.y);alpha=(s32)(lbl_80573688*color.w);blue=(s32)(lbl_80573688*color.z);
+rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);ba=(blue<<16)&0xFF0000;ba=(alpha<<24)|(ba&~0xFF000000);packed=ba|rg;}
  t170=V4_Add((struct V4*)hit,(struct V4*)((u8*)hit+0x10));V4_CopyFloats(&plane[0],&t170);
 {
  f32 dw,dz,dy,dx,sw,sz,sy,sx,nw;
@@ -33490,12 +33506,11 @@ s32 fn_801CD8C4(void *arg0, s32 arg1, const char *arg2) {
     return count;
 }
 
-void fn_801CD99C(void) {
+s32 fn_801CD99C(void *arg0) {
     M2C_UNK fn_801CD7AC();
-    M2C_UNK fn_8021E40C(void);
+    s32 fn_8021E40C(s32);
 
-    fn_801CD7AC();
-    fn_8021E40C();
+    return fn_8021E40C(fn_801CD7AC(arg0));
 }
 
 f32 fn_801CD9C0(void *arg0) {
