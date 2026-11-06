@@ -1,5 +1,8 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriConfig8027C594 { u32 words[20]; } CriConfig8027C594;
+extern s32 lbl_80489FDC;
+extern const f32 lbl_803D1E8C;
 static inline void CriSetInitError519EC(u8 *state, s32 error) { M2C_FIELD(state,s32 *,0x68)=error; }
 static inline void CriValidateRange_802704B0(s32 state) {
  s32 second[2], first[2];
