@@ -244,19 +244,30 @@ typedef struct FSTEntry {
     u32 length;
 } FSTEntry;
 
+typedef struct CtypeCmpt {
+    u8 pad[0x10];
+    u8 *lower_map_ptr;
+} CtypeCmpt;
+
+typedef struct Locale {
+    u8 pad[0x38];
+    CtypeCmpt *ctype_cmpt_ptr;
+    u8 pad3C[0xC];
+} Locale;
+
 static inline BOOL isSame(s8 *path, s8 *string) {
-    extern u8 lbl_8040B970[72];
+    extern Locale lbl_8040B970;
     while (*string != '\0') {
         s32 a, b;
         BOOL big;
         a = *string++;
         big = TRUE;
         if ((u32)a <= 0xFF) big = FALSE;
-        a = big ? a : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[a];
+        a = big ? a : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
         b = *path++;
         big = TRUE;
         if ((u32)b <= 0xFF) big = FALSE;
-        b = big ? b : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[b];
+        b = big ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
         if (a != b) {
             return FALSE;
         }
