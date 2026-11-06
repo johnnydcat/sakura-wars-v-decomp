@@ -1503,6 +1503,8 @@ p+=0x60;q+=0x30;
 }
 #pragma use_lmw_stmw reset
 
+#pragma push
+#pragma opt_common_subs off
 void fn_80388968(void **arg0) {
 void fn_80388C98(void);
 s32 fn_80388CAC(s32);
@@ -1535,6 +1537,7 @@ if(M2C_FIELD(p,u32*,0)&0x8000) fn_803887BC(p,buf,end);
 else fn_803885D4(p,buf,end);
 ((f32*)lbl_8056E500)[16]=saved;
 }
+#pragma pop
 
 #pragma global_optimizer off
 void fn_80388A78(void **arg0, s32 arg1, s32 arg2) {
