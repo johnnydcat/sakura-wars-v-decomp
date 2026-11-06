@@ -7420,6 +7420,121 @@ one:
     fn_800B3584(arg0, 1);
 }
 
+#pragma opt_common_subs off
+void fn_800B24E8(void *arg0){
+void fn_800B1898(void*);s32 fn_803489A0(void*);s32 fn_800B379C(void*,s32);void fn_800B3568(void*);void fn_800B3584(void*,s32);M2C_UNK fn_8001788C(s32,void*,...);
+void fn_800B36EC(s32);void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B378C(s32);
+void fn_800B3604(void*,void*,void**);
+s32 fn_80346CB0(void*,s32,s32,void*,void*);
+s32 fn_80347700(void*,void*,void*,void*);
+s32 fn_80347E10(void*,void*,s32,void*,void*);s32 fn_80347320(void*,void*,s32,void*,void*);s32 fn_80348000(void*,void*,void*);
+M2C_UNK sprintf(s32,void*,...);
+extern const char lbl_803B91E0[];extern char lbl_8043BD00[],lbl_8043BD40[];extern s32 lbl_8056FE64,lbl_8056FE68,lbl_8056FE6C;
+switch(M2C_FIELD(arg0,s32*,0x3C)){
+case 0:
+fn_800B1898(arg0);
+if(!M2C_FIELD(arg0,s32*,0x1E8)){fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x158));goto error;}
+if(fn_800B379C(arg0,fn_803489A0(lbl_8043BD00)))goto error;
+case 20: M2C_FIELD(arg0,s32*,0x3C)=20;
+lbl_8056FE64=-128;
+{char path[64]={0};
+lbl_8056FE6C=0;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x191),M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x10));
+if(fn_800B379C(arg0,fn_80346CB0(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+}
+case 21: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
+if(lbl_8056FE64==-12)goto error;
+case 30: M2C_FIELD(arg0,s32*,0x3C)=30;
+lbl_8056FE64=-128;
+{char path[64]={0};
+lbl_8056FE6C=0;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x191),M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x10));
+if(fn_800B379C(arg0,fn_80347E10(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+}
+case 31: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
+case 40: M2C_FIELD(arg0,s32*,0x3C)=40;
+lbl_8056FE64=-128;lbl_8056FE6C=0;
+if(fn_800B379C(arg0,fn_80347320((u8*)arg0+0x40,M2C_FIELD(arg0,void**,0x1B8),M2C_FIELD(arg0,s32*,0x1E0),fn_800B371C,(u8*)arg0+0xD0)))goto closeError;
+M2C_FIELD(arg0,s32*,0x3C)++;
+
+case 41: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
+case 50: M2C_FIELD(arg0,s32*,0x3C)=50;
+lbl_8056FE64=-128;lbl_8056FE6C=0;
+if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+
+case 51: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
+case 60: M2C_FIELD(arg0,s32*,0x3C)=60;
+lbl_8056FE64=-128;
+{char path[64]={0};
+lbl_8056FE6C=0;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x191),M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x10));
+if(fn_800B379C(arg0,fn_80347700(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+}
+case 61: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
+if(lbl_8056FE64==-12)goto error;
+case 120: M2C_FIELD(arg0,s32*,0x3C)=120;
+if(M2C_FIELD(arg0,s32*,0x1EC))goto success;
+lbl_8056FE64=-128;
+{char path[64]={0};
+lbl_8056FE6C=0;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
+if(fn_800B379C(arg0,fn_80346CB0(path,0x30,0,fn_800B36EC,(u8*)arg0+0xD0)))goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+}
+case 121: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
+if(lbl_8056FE64==-12)goto error;
+case 130: M2C_FIELD(arg0,s32*,0x3C)=130;
+lbl_8056FE64=-128;
+{char path[64]={0};
+lbl_8056FE6C=0;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
+if(fn_800B379C(arg0,fn_80347E10(path,(u8*)arg0+0x40,2,fn_800B36FC,(u8*)arg0+0xD0)))goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+}
+case 131: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
+case 140: M2C_FIELD(arg0,s32*,0x3C)=140;
+lbl_8056FE64=-128;lbl_8056FE6C=0;
+fn_800B3604(lbl_8043BD40,M2C_FIELD(arg0,void**,0x34),(void**)((u8*)arg0+0x194));
+if(fn_800B379C(arg0,fn_80347320((u8*)arg0+0x40,lbl_8043BD40,M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x1C),fn_800B371C,(u8*)arg0+0xD0)))goto closeError;
+M2C_FIELD(arg0,s32*,0x3C)++;
+
+case 141: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto closeError;
+case 150: M2C_FIELD(arg0,s32*,0x3C)=150;
+lbl_8056FE64=-128;lbl_8056FE6C=0;
+if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+
+case 151: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
+case 160: M2C_FIELD(arg0,s32*,0x3C)=160;
+lbl_8056FE64=-128;
+{char path[64]={0};
+lbl_8056FE6C=0;
+sprintf((s32)path,(void*)(lbl_803B91E0+0x191),lbl_803B91E0+0x1F);
+if(fn_800B379C(arg0,fn_80347700(path,lbl_8043BD00,fn_800B378C,(u8*)arg0+0xD0)))goto error;
+M2C_FIELD(arg0,s32*,0x3C)++;
+}
+case 161: if(lbl_8056FE6C!=1)break;if(fn_800B379C(arg0,lbl_8056FE64))goto error;
+if(lbl_8056FE64==-12)goto error;
+case 200:success:
+M2C_FIELD(arg0,s32*,0x3C)=200;M2C_FIELD(arg0,s32*,0x1E8)=1;M2C_FIELD(arg0,s32*,0x1EC)=1;M2C_FIELD(arg0,u32*,0x1F0)=0;fn_800B3584(arg0,1);break;
+case 100:error:
+M2C_FIELD(arg0,s32*,0x3C)=100;fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x199));fn_800B3568(arg0);fn_800B3584(arg0,0);break;
+case 300:closeError:
+M2C_FIELD(arg0,s32*,0x3C)=300;lbl_8056FE68=lbl_8056FE64;lbl_8056FE64=-128;lbl_8056FE6C=0;
+if(fn_800B379C(arg0,fn_80348000((u8*)arg0+0x40,fn_800B371C,(u8*)arg0+0xD0)))goto doneError;
+M2C_FIELD(arg0,s32*,0x3C)++;
+case 301:
+if(lbl_8056FE6C!=1)break;fn_800B379C(arg0,lbl_8056FE64);
+case 302:doneError:
+M2C_FIELD(arg0,s32*,0x3C)=302;fn_800B379C(arg0,lbl_8056FE68);fn_8001788C((s32)arg0,(void*)(lbl_803B91E0+0x1AE));
+if(M2C_FIELD(arg0,u32*,0x1F0)!=1){M2C_FIELD(arg0,s32*,0x1EC)=0;M2C_FIELD(arg0,s32*,0x1E8)=0;M2C_FIELD(arg0,s32*,0x1E4)=1;}
+fn_800B3584(arg0,0);break;
+}}
+#pragma opt_common_subs reset
 void fn_800B2EC4(void *arg0){
 void fn_800B1898(void*);s32 fn_803489A0(void*);s32 fn_800B379C(void*,s32);void fn_800B3568(void*);void fn_800B3584(void*,s32);M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800B36FC(s32);void fn_800B371C(s32);void fn_800B3744(s32);
@@ -33612,3 +33727,7 @@ void fn_800CFB4C(void *arg0) {
         break;
     }
 }
+#pragma push
+#pragma dont_inline off
+static inline void ResetAsyncB24E8(void) { extern s32 lbl_8056FE64,lbl_8056FE6C; lbl_8056FE64=-128;lbl_8056FE6C=0; }
+#pragma pop
