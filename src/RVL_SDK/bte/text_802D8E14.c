@@ -1537,16 +1537,16 @@ void fn_802DDA94(void) {
  void *fn_802F69F8(s32,s32);
  M2C_UNK memset(void *,s32,s32);
  extern u8 lbl_804D8CA8[],lbl_804DBB98[],lbl_804DBFA0[];
- u16 data[15]; u8 count=0; u8 *b; u8 *a; u8 *out; u32 i; u8 *entry; void *link; u8 *channel; u8 id; s32 offset; void (*callback)(s32,void *);
+ BteLinkReport data; u8 count=0; u8 *b; u8 *a; u8 *out; u32 i; u8 *entry; void *link; u8 *channel; u8 id; s32 offset;
 
- memset(data,0,30);
+ memset(&data,0,30);
  b=lbl_804DBB98; a=lbl_804D8CA8;
  for(i=0;i<16;i++) {
  entry=a+(u8)i*32;
  if(entry[0x28] && entry[0x2C]==3) {
  id=entry[0x26];
  offset=count*6;
- out=(u8*)data+offset;
+ out=(u8*)&data+offset;
  out[6]=id;
  link=fn_802F69F8(0,M2C_FIELD(b+id*0x34,u16 *,0x16));
  if(link) {
@@ -1559,11 +1559,10 @@ void fn_802DDA94(void) {
  count++;
  }
  }
- data[0]=M2C_FIELD(lbl_804DBFA0,u16 *,4);
- data[1]=M2C_FIELD(lbl_804DBFA0,u16 *,2);
- data[2]=count;
- callback=M2C_FIELD(lbl_804D8CA8,void (**)(s32,void *),0x224);
- callback(15,data);
+ data.first=M2C_FIELD(lbl_804DBFA0,u16 *,4);
+ data.second=M2C_FIELD(lbl_804DBFA0,u16 *,2);
+ data.count=count;
+ M2C_FIELD(lbl_804D8CA8,void (**)(s32,void *),0x224)(15,&data);
 }
 #pragma pop
 
@@ -6010,6 +6009,8 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     }
 }
 
+#pragma push
+#pragma scheduling on
 M2C_UNK fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], lbl_8041F364[], lbl_8041F238[];
     void fn_802FB9D4(void *, s32, s32);
