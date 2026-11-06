@@ -1929,12 +1929,13 @@ void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
     void fn_802D8E14(void *, void *);
     M2C_UNK fn_802D92C0(s32);
     u8 *p = (u8 *)fn_802D5A20(0x14);
+    void *src = arg0;
     if (p != NULL) {
-        *(s16 *)p = 0x109;
+        *(u16 *)p = 0x109;
         p[0xE] = arg1;
         *(u16 *)(p + 0x10) = arg2;
         p[0x12] = arg3;
-        fn_802D8E14(p + 8, arg0);
+        fn_802D8E14(p + 8, src);
         fn_802D92C0((s32)p);
     }
 }
@@ -10809,6 +10810,8 @@ void *fn_802F3ED0(u8 *arg0) {
 /* probe */
 #pragma push
 #pragma pop
+#pragma push
+#pragma scheduling 7400
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
     u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
@@ -10822,8 +10825,10 @@ s32 fn_802F40A0(void) {
     if ((u16)(q[0xC] + (q[0xD] << 8)) > M2C_FIELD(buf, u16 *, 2) - 8) {
         return 0;
     }
-    return (M2C_FIELD(obj, u8 **, 0x50) = NULL, 1);
+    M2C_FIELD(obj, u8 **, 0x50) = NULL;
+    return 1;
 }
+#pragma pop
 
 void fn_802F410C(void *arg0, u8 arg1) {
     u8 *fn_802F551C(void *);
