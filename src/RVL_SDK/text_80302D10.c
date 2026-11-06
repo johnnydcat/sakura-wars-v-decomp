@@ -7199,7 +7199,7 @@ s32 fn_803105D0(s32 arg0, s32 arg1) {
     M2C_FIELD(temp_r3, s32 *, 0x100) = arg0;
     M2C_FIELD(temp_r3, s32 *, 0x104) = arg1;
     M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
-    return IOS_IoctlAsync(__fsFd_8056F7A8, 0xD, 0, 0, 0, 0, _isfsFuncCb, temp_r3);
+    return IOS_IoctlAsync(__fsFd_8056F7A8, 0xD, 0, 0, 0, 0, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 
 u8 *fn_80310660(s32 arg0, s32 arg1) {
