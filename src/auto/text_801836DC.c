@@ -4087,6 +4087,7 @@ void fn_801909B8(void *arg0) {
         }
     }
 }
+#pragma pop
 
 void fn_80190C30(void *arg0, s32 arg1) {
     void fn_801A0DC8(s32, s32);
@@ -5624,6 +5625,7 @@ extern "C" void fn_801974BC(void *arg0) {
     void *mgr;
     u8 *p;
     s32 state;
+    s32 zero;
 
     fn_801977C8();
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x10, 0, -1);
@@ -5633,7 +5635,8 @@ extern "C" void fn_801974BC(void *arg0) {
     if (M2C_FIELD(arg0, void **, 0x68) != NULL) {
         ((ActorVt *) M2C_FIELD(arg0, void **, 0x68))->v03();
     }
-    M2C_FIELD(arg0, void **, 0x68) = NULL;
+    zero = 0;
+    M2C_FIELD(arg0, s32 *, 0x68) = zero;
     M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) = 0;
     M2C_FIELD(lbl_8056FFBC, u32 *, 0xD40) = 0;
     fn_801B8538(M2C_FIELD(arg0, s32 *, 0x4C));
