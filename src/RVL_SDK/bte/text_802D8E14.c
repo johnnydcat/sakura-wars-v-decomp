@@ -16,11 +16,6 @@ typedef struct BteLinkReport { u16 first, second, count; u8 links[24]; } BteLink
 typedef struct BtmEvent0630 { u8 status; u8 reason; u8 mode; u8 address[6]; } BtmEvent0630;
 extern char lbl_8041B9BC[];
 typedef struct BteChannel6748 { u8 active; u8 pad1[3]; u32 unk4; struct BteChannel6748 *next, *prev; void *owner; u16 id; u8 pad16[0x12]; struct BteChannel6748 *self; u8 pad2C[8]; u8 unk34; u8 pad35[2]; u8 unk37; u16 unk38, unk3A, unk3C; u8 pad3E[3]; u8 unk41; u8 pad42[2]; u32 unk44, unk48, unk4C; s32 unk50, unk54; u8 pad58; u8 unk59; u8 pad5A[2]; u32 unk5C, unk60, unk64; s32 unk68, unk6C; u8 pad70[12]; } BteChannel6748;
-static inline u8 BteOrByte802EA91C(u8 *p, u8 v) {
-    u8 r = *p | v;
-    *p = r;
-    return r;
-}
 static inline u8 *BteFindChannel802EAE3C(u32 handle) {
  extern u8 lbl_804DB6A0[944];
  u8 *p=lbl_804DB6A0+0xAC;
@@ -1649,7 +1644,7 @@ void fn_802DD930(u8 *arg0, u8 *arg1) {
                 ev.status = 0;
                 ev.idx = sp8;
                 fn_802DEAF0(arg0, sp8, M2C_FIELD(arg1, u16 *, 0xE), 0, arg1[0x12], arg1[0x13]);
-                lbl_804D8CA8[sp8 + 0x214] = arg0[0x12];
+                (lbl_804D8CA8 + sp8)[0x214] = arg0[0x12];
             }
         } else {
             ev.idx = h;
@@ -1665,6 +1660,7 @@ void fn_802DD930(u8 *arg0, u8 *arg1) {
             fn_802DEA70(arg0);
         }
         break;
+    case 13:
     default:
         if ((u8)lbl_80570448 >= 5U) fn_802D8780((void *)0x504, lbl_8041AF00);
         break;
@@ -3983,7 +3979,7 @@ void fn_802E9BBC(u16 arg0, void *arg1, u16 arg2) {
  case 0x1403: fn_802E0630((u8 *)arg1); return;
  case 0x1405: fn_802E0514((u8 *)arg1); return;
  }
- if((arg0&0xFC00)==0xFC00) fn_802E2338((s32)arg1,(s16)arg0,arg2);
+ if((arg0&0xFC00)==0xFC00) fn_802E2338((s32)arg1,arg0,arg2);
 }
 
 #pragma global_optimizer on
@@ -8180,30 +8176,29 @@ u8 fn_802FE4E0(u8 arg0) {
 
 #pragma push
 #pragma global_optimizer off
-void *fn_802FE504(s32 arg0,void *input){
+void *fn_802FE504(s32 arg0,const void *input){
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
 u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
 extern u8 lbl_804DCBA0[];
 u8 *end;
 u8 *base;
-u16 *arg1=input;
+const u16 *arg1=input;
 u16 i;
-u16 *search;
 u8 *record;
-u8 *query,*uuid;
+const u8 *query;
+u8 *uuid;
 u16 j;
 u8 *entry;
 base=lbl_804DCBA0+M2C_FIELD(lbl_804DCBA0,u16 *,0x1222)*0x298;
 end=base+0x1224;
 if(!arg0)record=lbl_804DCBA0+0x1224;
 else record=(u8 *)arg0+0x298;
-search=arg1;
 for(;record<end;record+=0x298){
 i=0;
-while(i<*search){
+while(i<*arg1){
 entry=record+12;
-query=(u8 *)search+i*18;
-uuid=query+4;
+query=(u8 *)arg1+i*18;
+uuid=(u8 *)query+4;
 for(j=0;j<M2C_FIELD(record,u16 *,8);j++,entry+=12){
 if(entry[10]==3){
 if(fn_803029B0(M2C_FIELD(entry,u8 **,4),M2C_FIELD(entry,u32 *,0),uuid,M2C_FIELD(query,u16 *,2)))break;
@@ -8214,7 +8209,7 @@ if(fn_802FE640(M2C_FIELD(entry,u8 **,4),M2C_FIELD(entry,u32 *,0),uuid,M2C_FIELD(
 if(j==M2C_FIELD(record,u16 *,8))break;
 i++;
 }
-if(i==*search)return record;
+if(i==*arg1)return record;
 }
 return 0;
 }
