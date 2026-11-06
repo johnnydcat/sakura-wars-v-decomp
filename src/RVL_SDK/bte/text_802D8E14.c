@@ -3707,6 +3707,8 @@ s32 fn_802E46A0(u8 flags, u8 *idx, void *cb) {
     return 3;
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  extern const u8 lbl_805753C0[4],lbl_805753C4[4];
  s32 fn_8021864C(void*,void*,s32);s32 fn_802E4E28(u32,u8,void*);
@@ -3731,6 +3733,7 @@ s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  if(state[0x20]==1 || state[0x20]==4 || lbl_804D8ED8[0x564]!=4)return 13;
  return fn_802E4E28(arg0,index,arg2);
 }
+#pragma pop
 
 s32 fn_802E492C(void *arg0, u8 *arg1) {
     s32 fn_8021864C(void *, void *, s32);
@@ -6884,20 +6887,20 @@ void *fn_802F3ED0(u8 *arg0) {
     void fn_802D8780(void *, const void *);
     extern u8 lbl_804DBFA0[];
     extern char lbl_8041E7B0[], lbl_8041E7D0[];
+    u8 *link;
+    u8 *ohdr;
+    u32 flag;
+    u16 olen;
+    u8 *ret;
+    u16 len;
     u8 *hdr;
     u32 handle;
-    u16 len;
-    u32 flag;
-    u8 *link;
-    u8 *ret;
-    u8 *ohdr;
-    u16 olen;
 
     M2C_FIELD(arg0, u16 *, 6) = 0;
     hdr = arg0 + M2C_FIELD(arg0, u16 *, 4);
     handle = hdr[8] + (hdr[9] << 8);
-    M2C_FIELD(lbl_804DBFA0, void **, 0x7BC) = 0;
     len = hdr[10] + (hdr[11] << 8);
+    M2C_FIELD(lbl_804DBFA0, void **, 0x7BC) = 0;
     flag = (handle >> 12) & 3;
     link = fn_802F55A4(handle & 0xFFF);
     if (link == NULL) {
