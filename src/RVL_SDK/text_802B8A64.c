@@ -2085,6 +2085,33 @@ s32 fn_802CC7E0(s32 chan, s32 arg1, s32 arg2, s32 arg3, void (*cb)(s32, s32)) {
     return ret;
 }
 
+s32 fn_802CC8B0(s32 chan, s32 arg1, s32 arg2, s32 arg3, void (*cb)(s32, s32)) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 fn_802C7200(void *, s32, s32, s32, void (*)(s32, s32));
+    extern void *lbl_804A6CD0[];
+    u8 *p = lbl_804A6CD0[chan];
+    M2C_UNK level;
+    s32 connected;
+    s32 ret;
+
+    level = OSDisableInterrupts();
+    ret = M2C_FIELD(p, s32 *, 0x8BC);
+    connected = M2C_FIELD(p, s32 *, 0x8DC);
+    OSRestoreInterrupts(level);
+    if (ret != -1) {
+        if (connected == 0) {
+            ret = -2;
+        } else {
+            ret = fn_802C7200(p + 0x160, arg1, arg2, arg3 | 0x04A40000, cb) ? 0 : -2;
+        }
+    }
+    if (ret != 0 && cb != NULL) {
+        cb(chan, ret);
+    }
+    return ret;
+}
+
 void fn_802CC980(s32 arg0, ...) {
 
 }
