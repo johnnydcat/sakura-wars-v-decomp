@@ -1436,7 +1436,7 @@ void fn_80229948(void) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8022B988(void);
@@ -14239,7 +14239,7 @@ s32 fn_80245BD0(void) {
 s32 fn_80245C60(void) {
  HookState *state;
  s32 result;
- s32 i;
+ u32 i;
  struct HookSlot *slot;
  s32 *running;
  s32 (*fn)(s32);
@@ -14251,11 +14251,11 @@ s32 fn_80245C60(void) {
  slots = state->slots;
  running = state->running;
  slot = slots[7];
- for (i=0;i<6;i++) {
+ for (i=0;i!=6;i++) {
  slot = &slots[7][i]; fn=slot->fn; arg=slot->arg;
- if(fn) { state->running[7]=1; result |= fn(arg); state->running[7]=0; }
+ if(fn) { running[7]=1; result |= fn(arg); running[7]=0; }
  }
- state->counts[7]++;
+ counts=state->counts; counts[7]++;
  return result;
 }
 #pragma opt_strength_reduction reset
@@ -15519,6 +15519,7 @@ void fn_80249158(void) {
     p[0x9D4 / 4] = 1;
 }
 
+#pragma opt_propagation off
 void fn_80249188(void) {
     typedef struct Cb {
         void (*func)(s32);
@@ -15548,7 +15549,7 @@ void fn_80249188(void) {
     }
     p[0x9DC / 4] = 1;
 }
-
+#pragma opt_propagation reset
 void fn_80249230(void) {
     M2C_UNK fn_802BB4A0(void);
     M2C_UNK fn_80245AB0(s32);
@@ -35501,7 +35502,7 @@ if(value==sub[12]) {
 return 0;
 }
 #pragma global_optimizer reset
-#pragma global_optimizer off
+#pragma opt_common_subs off
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
     s32 *sub;
@@ -35521,7 +35522,7 @@ s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     }
     return 0;
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 s32 fn_8027F368(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
@@ -39075,9 +39076,9 @@ M2C_UNK fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
     extern const u8 lbl_803D2210[16];
+    void *temp_r31;
     s32 sp10[2];
     s32 sp8[2];
-    void *temp_r31;
 
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
