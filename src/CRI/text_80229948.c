@@ -9216,7 +9216,7 @@ s32 fn_80241118(void *arg0) {
 }
 
 #pragma global_optimizer off
-s32 fn_80241178(void *arg0,s32 arg1,s32 arg2) {
+s32 fn_80241178(void *a0,s32 arg1,s32 a2) {
 extern s32 lbl_8045AB98[];
 extern u8 lbl_803CD9D4[];
 M2C_UNK fn_80244D08(); M2C_UNK fn_80244D70();
@@ -9228,7 +9228,9 @@ u8 *end;
 s32 *base=lbl_8045AB98;
 void (*cb)(s32,u8*,void*);
 u8 *msg;
-s32 offset,bytes,count,addr,n,remain;
+s32 count,bytes,offset,addr,n,remain;
+s32 arg2=a2;
+void *arg0=a0;
 if(!arg0) {
 cb=(void(*)(s32,u8*,void*))base[0];msg=lbl_803CD9D4+0xFE;
 if(cb) cb(base[1],msg,0);return 0;
@@ -16240,8 +16242,8 @@ s32 fn_802541D8(void *arg0) {
  break;
  case 2:fn_80253A08(arg0);break;
  }
- if(M2C_FIELD(arg0,void**,0x5C) && ((s32 (*)(void *))fn_8024E800)(M2C_FIELD(arg0,void**,0x5C))!=0)M2C_FIELD(arg0,s32*,4)=4;
- if(M2C_FIELD(arg0,void**,0x64) && ((s32 (*)(void *))fn_8024DEC8)(M2C_FIELD(arg0,void**,0x64))==1)M2C_FIELD(arg0,s32*,4)=4;
+ if(M2C_FIELD(arg0,void**,0x5C) && fn_8024E800(M2C_FIELD(arg0,void**,0x5C))!=0)M2C_FIELD(arg0,s32*,4)=4;
+ if(M2C_FIELD(arg0,void**,0x64) && fn_8024DEC8(M2C_FIELD(arg0,void**,0x64))==1)M2C_FIELD(arg0,s32*,4)=4;
  if((u32)(M2C_FIELD(arg0,s32*,4)-1)<=1) {
  if((s32)M2C_FIELD(arg0,u8*,0x91)==1 && fn_80240A94(M2C_FIELD(arg0,void**,0x64))==0) {
  fn_8025227C(arg0);M2C_FIELD(arg0,u8*,0x91)=0;
@@ -32110,7 +32112,8 @@ M2C_UNK memcpy(void*,const void*,u32);
 M2C_UNK memset(void*,s32,s32);
 void fn_80249918(void*,s32,void*);
 s8 buf[512];
-s32 i,j,start,len,n;
+s32 j,start,len,n;
+s32 i;
 u8 *p;
 void *obj;
 if(!arg0||!arg1||!arg4)return 0;
@@ -32118,8 +32121,8 @@ if(arg2<1||arg3<1)return 0;
 if(strlen((s8*)arg4)>512)return 0;
 memset(buf,0,512);
 for(i=0;i<512;i++){
-s8 c=arg4[i];
-if(c==':'||c==0)break;
+u8 c=arg4[i];
+if((s8)c==':'||(s8)c==0)break;
 buf[i]=c;
 }
 len=strlen(buf)+1;
@@ -32137,8 +32140,8 @@ if(arg2<len)return 0;
 memcpy(arg0,buf,len);
 start=i+1;
 for(j=start;j<512;j++){
-s8 c=arg4[j];
-if(c==':'||c==0)break;
+u8 c=arg4[j];
+if((s8)c==':'||(s8)c==0)break;
 buf[j-start]=c;
 }
 buf[j-(i+1)]=0;
