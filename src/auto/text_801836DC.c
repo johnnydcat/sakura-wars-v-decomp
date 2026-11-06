@@ -4933,7 +4933,6 @@ void fn_80193BB0(void *arg0) {
     void *obj;
     s32 flag;
     s32 value;
-    s32 chk;
     void *p;
     s32 state;
 
@@ -5009,11 +5008,8 @@ void fn_80193BB0(void *arg0) {
         }
         goto block_43;
     case 4:
-        chk = 0;
-        if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
-            chk = 1;
-        }
-        if (chk != 0) {
+        value = M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0;
+        if (value != 0) {
             fn_801C0CC0(M2C_FIELD(arg0, void **, 0x4C));
             break;
         }
@@ -19227,6 +19223,7 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)++;
 M2C_FIELD(arg0,u32*,4)|=0x20000000;return 1;
 }
 
+#pragma global_optimizer reset
 #pragma cplusplus on
 extern "C" void fn_8037EEDC(void *, s32, s32);
 extern "C" void fn_801C2DEC(s32 arg0) {
