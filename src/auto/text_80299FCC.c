@@ -217,13 +217,15 @@ static inline BOOL appendListNode(void *arg0) {
     }
     node = block;
     if (node != NULL) {
-        M2C_FIELD(node, s32 *, 0) = 0;
-        M2C_FIELD(node, s32 *, 4) = 0;
-        M2C_FIELD(node, s32 *, 0xC) = 0;
-        M2C_FIELD(node, s32 *, 0x10) = 0;
-        M2C_FIELD(node, s32 *, 8) = 0;
-        M2C_FIELD(node, s32 *, 0xC) = (s32) node + 0xC;
-        M2C_FIELD(node, s32 *, 0x10) = (s32) node + 0xC;
+        struct ALink { void *next; void *prev; };
+        struct ANode { s32 a; s32 b; s32 count; struct ALink link; } *n = node;
+        n->a = 0;
+        n->b = 0;
+        n->link.next = 0;
+        n->link.prev = 0;
+        n->count = 0;
+        n->link.next = &n->link;
+        n->link.prev = &n->link;
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1806,16 +1808,16 @@ void fn_8029C780(GroupList *arg0) {
     CallbackNode *node;
     if (arg0->handle != 0) {
         if (arg0->count != 0) {
-            link = arg0->count ? &arg0->head : NULL;
+            link = &arg0->head;
             while (arg0->count != 0) {
                 group = link->next;
-                if (group != NULL) {
+                if (group != 0) {
                     node = &group->head;
                     while (node != group->head.prev) {
                         node = node->next;
-                        if (node != NULL && node->func != NULL) node->func(node->arg0, node->arg1, node->arg2);
+                        if (node != 0 && node->func != 0) node->func(node->arg0, node->arg1, node->arg2);
                     }
-                    if (&group->count != NULL) fn_802B1800(&group->count, 0);
+                    if (&group->count != 0) fn_802B1800(&group->count, 0);
                 }
                 fn_802B1960((s32) &arg0->count, (s32) group);
             }
