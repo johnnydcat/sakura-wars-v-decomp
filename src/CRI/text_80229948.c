@@ -7317,10 +7317,10 @@ extern const u8 lbl_803CC7D0[];
 s32 fn_8021C64C(void*,s8*,s32);
 u32 strlen(s8*);
 M2C_UNK memcpy(void*,const void*,u32);
-u8 *entry;
-void *result;
-u32 i;
 s32 length;
+u32 i;
+void *result;
+u8 *entry;
 u8 *base=(u8*)lbl_80454E30;
 void *found;
 s32 slot;
@@ -7339,15 +7339,14 @@ if(fn_8021C64C(arg0,(s8*)entry+4,length)==0){found=*(void**)((u32)(i*16)+(base+0
 i++;entry+=16;if(i>=32){found=0;break;}
 }
 if(!found) {
-for(slot=0;slot<32;slot++) if(!M2C_FIELD(base+0x150,s8*,slot*16+4)) break;
+p=base+0x150;
+for(slot=0;slot<32;slot++,p+=16) if(!M2C_FIELD(p,s8*,4)) break;
 if(slot==32)result=0;
 else {entry=base+0x150+slot*16;M2C_FIELD(entry,void**,0)=result;memcpy(entry+4,arg0,strlen((s8*)arg0)+1);}
 }
 if(!result){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x46,0);}
 else {void (*set)(void(*)(void),s32)=M2C_FIELD(result,void(**)(void(*)(void),s32),4);if(set)set(fn_8023D33C,0);}
 }
-
-#pragma use_lmw_stmw on
 void fn_8023D5C8(s32 arg0) {
     struct Slot {
         s32 unk0;
@@ -21536,7 +21535,7 @@ void fn_80280CD4(s32,s32,s32);
 void *p31;
 s32 t30;
 s32 state;
-BOOL flag;
+BOOL flag,ok;
 p31=M2C_FIELD(arg0,void**,0x2024);
 t30=M2C_FIELD(arg0,s32*,0x202c);
 if(arg2>=4) {
@@ -21552,7 +21551,14 @@ M2C_FIELD(p31,s32*,0x3c)=0;
 } else {
 state=0;
 }
-if((state==0x80000)&&(fn_80270BDC((s32)arg0)==0)&&(fn_80270C0C((s32)arg0)==0)) {
+if(state!=0x80000) {
+ok=0;
+} else if((fn_80270BDC((s32)arg0)!=0)||(fn_80270C0C((s32)arg0)!=0)) {
+ok=0;
+} else {
+ok=1;
+}
+if(ok) {
 fn_80280CD4((s32)arg0,1,1);
 if(M2C_FIELD(arg0,s32*,0x2034)!=8) fn_802709C0((s32)arg0,M2C_FIELD(arg0,s32*,0x2034),1);
 if(M2C_FIELD(arg0,s32*,0x2030)!=8) fn_802709C0((s32)arg0,M2C_FIELD(arg0,s32*,0x2030),1);
