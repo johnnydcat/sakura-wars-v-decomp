@@ -2429,6 +2429,7 @@ void fn_803063A0(u32 arg0) {
     }
 }
 
+#pragma opt_common_subs off
 void fn_80306570(u32 arg0){
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -5322,11 +5323,11 @@ extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 char *messages=lbl_804210D0;
+s32 active=1;
 s32 result, next, offset, index;
 DVDAsyncRequest *block;
 u32 requests;
 DVDAsyncRequest *entry;
-s32 active=1;
 entry=&lbl_804E6160[lbl_80570560];
 requests=(u32)lbl_804E6160;
 index=lbl_80570560;
