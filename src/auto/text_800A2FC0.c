@@ -540,6 +540,14 @@ static inline void ReleaseChild(void *p) {
     }
 }
 
+static inline void ReleaseEntryA5C9C(void **ref) {
+    void fn_8037D0E8(void *, s32);
+    void *ptr;
+    if (ref && (ptr = *ref)) {
+        if (--M2C_FIELD(ptr, s32 *, 8) == 0) fn_8037D0E8(ptr, 0);
+    }
+}
+
 static inline void fn_800A3FE8_release(void **ref) {
     void fn_8037D0E8(void *, s32);
     void *ptr;
@@ -3425,6 +3433,8 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  u32 i,v;
  u8 *record;
  s32 j;
+ f32 b,a;
+ u32 d,c;
  fn_800AA45C(arg0);
  if(M2C_FIELD(arg1,u32*,0)==0x47434F44){
  v=M2C_FIELD(arg1,u32*,4);
@@ -3438,11 +3448,20 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  source=(u8*)arg1+v;
  for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x14);offset+=128,i++,source+=64){
  record=M2C_FIELD(arg0,u8**,0x18)+offset;
- for(j=0;j<4;j++)((f32*)record)[j]=((f32*)source)[j];
- for(j=0;j<4;j++)((u32*)(record+16))[j]=((u32*)(source+16))[j];
- for(j=0;j<4;j++)((f32*)(record+32))[j]=((f32*)(source+32))[j];
- M2C_FIELD(record,u32*,0x60)=M2C_FIELD(source,u32*,0x30);
- M2C_FIELD(record,u32*,0x64)=M2C_FIELD(source,u32*,0x34);
+ a=M2C_FIELD(source,f32*,0);M2C_FIELD(record,f32*,0)=a;
+ b=M2C_FIELD(source,f32*,4);M2C_FIELD(record,f32*,4)=b;
+ a=M2C_FIELD(source,f32*,8);M2C_FIELD(record,f32*,8)=a;
+ b=M2C_FIELD(source,f32*,12);M2C_FIELD(record,f32*,12)=b;
+ c=M2C_FIELD(source,u32*,16);M2C_FIELD(record,u32*,16)=c;
+ d=M2C_FIELD(source,u32*,20);M2C_FIELD(record,u32*,20)=d;
+ c=M2C_FIELD(source,u32*,24);M2C_FIELD(record,u32*,24)=c;
+ d=M2C_FIELD(source,u32*,28);M2C_FIELD(record,u32*,28)=d;
+ a=M2C_FIELD(source,f32*,32);M2C_FIELD(record,f32*,32)=a;
+ b=M2C_FIELD(source,f32*,36);M2C_FIELD(record,f32*,36)=b;
+ a=M2C_FIELD(source,f32*,40);M2C_FIELD(record,f32*,40)=a;
+ b=M2C_FIELD(source,f32*,44);M2C_FIELD(record,f32*,44)=b;
+ d=M2C_FIELD(source,u32*,0x30);M2C_FIELD(record,u32*,0x60)=d;
+ c=M2C_FIELD(source,u32*,0x34);M2C_FIELD(record,u32*,0x64)=c;
  M2C_FIELD(record,u32*,0x68)=0;M2C_FIELD(record,u32*,0x6C)=0;M2C_FIELD(record,u32*,0x70)=0;M2C_FIELD(record,u32*,0x74)=0;
  M2C_FIELD(record,f32*,0x78)=lbl_80571CF8;
  SwapFloatAD508((f32*)(record+0));
