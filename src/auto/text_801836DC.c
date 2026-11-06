@@ -19677,6 +19677,8 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x8c),s32*,0xce0)%=count;
 return (s32)list[M2C_FIELD(M2C_FIELD(arg0,void**,0x8c),s32*,0xce0)];
 }
 
+#pragma push
+#pragma dont_inline off
 void fn_801B7C8C(s32 arg) {
     typedef struct { f32 v[9]; } Sph;
     s32 fn_801887C4(void);
@@ -20437,166 +20439,166 @@ void *fn_801BAF78(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     switch (arg1) {
     case 1:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80195B7C)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80195B7C)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 2:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80199E2C)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80199E2C)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 3:
         p = fn_8001787C(0x170);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80191708)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80191708)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 4:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_801913E0)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_801913E0)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 5:
         p = fn_8001787C(0x68);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80193AF0)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80193AF0)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 6:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80198840)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80198840)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 7:
         p = fn_8001787C(0x64);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_801978CC)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_801978CC)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 8:
         p = fn_8001787C(0xA0);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80195D74)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80195D74)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 9:
         p = fn_8001787C(0x70);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_801963BC)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_801963BC)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 10:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80194D98)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80194D98)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 11:
         p = fn_8001787C(0x70);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80199648)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80199648)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 12:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80199F04)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80199F04)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 14:
         p = fn_8001787C(0x88);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_8018C9F0)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_8018C9F0)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 15:
         p = fn_8001787C(0xA4);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_8018D934)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_8018D934)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 16:
         p = fn_8001787C(0x88);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_8018F848)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_8018F848)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 17:
         p = fn_8001787C(0xA0);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80189FE0)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80189FE0)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 18:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_8018C8FC)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_8018C8FC)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 19:
         p = fn_8001787C(0x6C);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80193FC0)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80193FC0)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 20:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_801929E8)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_801929E8)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 21:
         p = fn_8001787C(0x74);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80192BB8)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80192BB8)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 22:
         p = fn_8001787C(0x68);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80192420)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80192420)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 23:
         p = fn_8001787C(0x6C);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80198E78)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80198E78)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 24:
         p = fn_8001787C(0x8C);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80188938)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80188938)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 25:
         p = fn_8001787C(0x78);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80195064)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80195064)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 26:
         p = fn_8001787C(0x64);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80194B70)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80194B70)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 27:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_8019291C)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_8019291C)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 28:
         p = fn_8001787C(0x60);
-        if (p == NULL) {
-            return p;
+        if (p != NULL) {
+            return ((CreateFn) fn_80193EFC)(p, arg0, arg1, arg2, arg3);
         }
-        return ((CreateFn) fn_80193EFC)(p, arg0, arg1, arg2, arg3);
+        return p;
     case 0:
     default:
         fn_8000ED4C(lbl_803C35E0, arg1);
