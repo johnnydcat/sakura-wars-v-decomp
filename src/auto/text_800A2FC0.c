@@ -104,6 +104,7 @@ static inline void ScnSetDepth(void *arg0, void *root, void *group, s32 idx, u32
         if (k && r > M2C_FIELD(t, u32 **, 0x24)[k]) M2C_FIELD(t, u32 **, 0x24)[k] = r;
     }
 }
+static inline bool TaskIsActive(void *p) { return !(M2C_FIELD(p,u32*,4)&0x40000000); }
 static inline bool TaskIsReady(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
 
 #pragma cplusplus reset
