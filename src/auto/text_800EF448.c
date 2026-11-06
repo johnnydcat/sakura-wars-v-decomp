@@ -1610,6 +1610,17 @@ void *fn_800F1494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
+static inline u8 *GetBaseMtx_800F14E4(u8 *owner) {
+    M2C_UNK fn_801C8D28(void *);
+    u8 *src = M2C_FIELD(owner, u8 **, 0x46C);
+    if (src != NULL) {
+        fn_801C8D28(src);
+        return src + 0x150;
+    }
+    fn_801C8D28(owner);
+    return owner + 0x150;
+}
+
 #pragma fp_contract off
 void fn_800F14E4(void *arg0) {
     typedef struct { s32 v[4]; } Vec4;
