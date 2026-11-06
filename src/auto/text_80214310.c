@@ -384,6 +384,7 @@ s32 fn_80214F44(s32 arg0, void *arg1, s32 arg2) {
 #pragma global_optimizer reset
 #pragma global_optimizer off
 #pragma opt_loop_align off
+#pragma loop_align 4
 s32 fn_80215068(s32 arg0, s32 *arg1, s32 arg2) {
     s32 err;
     u32 data;
