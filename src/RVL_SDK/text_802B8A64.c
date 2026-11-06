@@ -1933,6 +1933,28 @@ void fn_802C0850(u32 arg0, void *arg1) {
     }
 }
 
+void fn_802C0910(s32 arg0) {
+s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+u64 __OSGetSystemTime(void);s32 fn_802BFF50(void*,void*,void*);void fn_802C0850(u32,void*);
+s32 fn_802D2AD0(u32);void fn_802E0748(void*);s32 fn_802BCB70(void);
+M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
+extern u8 lbl_80570334,lbl_8057037E;
+u8 address[6];u8 *p=lbl_804A6CD0[arg0];s32 changed=0;u8 *buf; s32 result; s32 level;u8 *q;s32 handle;u8 id;void *src;
+if(lbl_80570334==5){
+level=OSDisableInterrupts();buf=p+(u8)(p[0x8C8]==0)*0x60+0xA0;OSRestoreInterrupts(level);
+result=fn_802BFF50(p,buf,p+0x40);fn_802C0850(arg0,buf);
+if(result){changed=1;M2C_FIELD(p,u64*,0x8F0)=__OSGetSystemTime();memcpy(p+0x40,buf,0x60);}
+else if(lbl_8057037E){
+if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(p,u64*,0x8F0))/(u32)(*(u32*)0x800000F8>>2))>lbl_8057037E*60){
+q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();handle=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
+if(handle!=-1){q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();id=q[0x8C3];OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}
+}
+}
+if((s8)p[0x69]!=0 && (s8)p[0x69]!=-7)memcpy(p+0x40,buf,0x60);
+if(changed)fn_802BCB70();
+}
+}
+
 void fn_802C1490(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802C0AB0();
@@ -4015,6 +4037,62 @@ p=p->newer;
 }
 OSRestoreInterrupts(level);
 }
+
+void fn_802D1970(u8 *arg0) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 fn_8021864C(void *,void *,s32);
+    DevLruNode *node;
+    DevLruTen *lru;
+    s32 i;
+    s32 level;
+    DevLruNode *p;
+    u8 *dev;
+    u8 *address;
+    DevLruNode *head;
+    lru=(DevLruTen *)lbl_804AA480;
+    level=OSDisableInterrupts();
+    for(i=0;i<10;i++) {
+        node=&lru->nodes[i];
+        address=lru->nodes[i].dev+0x40;
+        if(fn_8021864C(address,arg0+0x40,6)==0) {
+            head=lru->newest;
+            p=head;
+            while(p) {
+                dev=p->dev;
+                if(fn_8021864C(dev+0x40,arg0+0x40,6)!=0 && (!dev[0x59] || p==lru->oldest)) {
+                    if(fn_8021864C(head->dev+0x40,address,6)==0) {
+                        if(p==head->newer) break;
+                        lru->newest=lru->nodes[i].newer;
+                    } else {
+                        lru->nodes[i].older->newer=lru->nodes[i].newer;
+                    }
+                    lru->nodes[i].newer->older=lru->nodes[i].older;
+                    if(p==lru->oldest && p->dev[0x59]) {
+                        lru->nodes[i].older=p;
+                        lru->nodes[i].newer=0;
+                        p->newer=node;
+                        lru->oldest=node;
+                    } else if(p!=lru->newest) {
+                        lru->nodes[i].older=p->older;
+                        lru->nodes[i].newer=p;
+                        p->older->newer=node;
+                        p->older=node;
+                    } else {
+                        lru->nodes[i].older=p;
+                        lru->nodes[i].newer=p->newer;
+                        p->newer->older=node;
+                        p->newer=node;
+                    }
+                    break;
+                }
+                p=p->newer;
+            }
+        }
+    }
+    OSRestoreInterrupts(level);
+}
+
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
@@ -4470,7 +4548,7 @@ s32 fn_802D43D0(void) {
 void fn_802D43E0(void *arg0) {
     extern const f32 lbl_80575338;
     extern const f32 lbl_8057533C;
-    void fn_802D4490(void *);
+    s32 fn_802D4490(void *);
 
     M2C_FIELD(arg0, s32 *, 0x110) = 5;
     M2C_FIELD(arg0, f32 *, 0x114) = M2C_FIELD(arg0, f32 *, 0x158);
