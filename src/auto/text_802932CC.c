@@ -16,7 +16,6 @@ inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 #pragma cplusplus reset
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
-typedef struct { void *node; } CallbackIterator;
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
 if(v>lbl_80574FB4) return lbl_80574FB4;
@@ -572,21 +571,23 @@ M2C_FIELD(p,void (**)(void *),0x14)(p);
 void fn_80294480(void *arg0,s32 arg1,s32 arg2) {
 extern const f32 lbl_80574FB0;
 void fn_802945E0(void *,s32);
-if(arg2==0) {
-Fade80294480 *p;
 s32 max, cur;
+Fade80294480 *p;
+f32 v;
+if(arg2==0) {
 fn_802945E0(arg0,arg1);
 p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
 max=p->max; cur=p->cur;
 if(cur < max) {
-f32 v;
 if(cur>=max) v=p->end; else v=p->start+(f32)cur*(p->end-p->start)/(f32)max;
 p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
 p->start=v; p->end=lbl_80574FB0; p->max=0; p->cur=0;
 }
 } else {
-f32 v=fn_lerpCurrent54((u8 *)arg0+arg1*16);
-Fade80294480 *p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
+p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
+max=p->max; cur=p->cur;
+if(cur>=max) v=p->end; else v=p->start+(f32)cur*(p->end-p->start)/(f32)max;
+p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
 p->start=v; p->end=lbl_80574FB0; p->max=(arg2+2)/3; p->cur=0;
 }
 }
