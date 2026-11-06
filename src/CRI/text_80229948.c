@@ -848,9 +848,7 @@ typedef struct HookCallback {
     /* 0x04 */ s32 arg;
 } HookCallback;
 static inline void HookCallback_Invoke(HookCallback *cb) {
-    void (*fn)(s32) = cb->fn;
-    s32 arg = cb->arg;
-    fn(arg);
+    cb->fn(cb->arg);
 }
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
@@ -14056,25 +14054,23 @@ state->callbacks[1].fn(lbl_80460E48[3]);
 }
 }
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     M2C_UNK fn_80245488(s32, s32, s32, s32, s32);
     HookState *state;
-    HookCallback *cb;
 
     state = &lbl_80460E38;
-    cb = &state->callbacks[0];
-    if (cb->fn != NULL) {
-        cb->fn(cb->arg);
+    if (state->callbacks[0].fn != NULL) {
+        HookCallback_Invoke(&state->callbacks[0]);
         if (state->depth == 0) {
             state->state = 1;
         }
         state->depth = state->depth + 1;
     }
     fn_80245488(arg0, arg1, arg2, arg3, arg4);
-    cb = &state->callbacks[1];
-    if (cb->fn != NULL) {
+    if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14082,9 +14078,10 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             }
             state->state = 0;
         }
-        cb->fn(cb->arg);
+        HookCallback_Invoke(&state->callbacks[1]);
     }
 }
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 M2C_UNK fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
