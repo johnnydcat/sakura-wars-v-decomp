@@ -2070,6 +2070,15 @@ void fn_802F418C(void) {
     } while (i < 4);
 }
 
+void fn_802F42D4(void *arg0) {
+    u8 *fn_802F551C(void *);
+    void fn_802D8D90(void *, s16, s32);
+    u8 *p = fn_802F551C(arg0);
+    if (p != NULL && *(s32 *)(p + 8) == 0) {
+        fn_802D8D90(p + 0x10, 2, 0x78);
+    }
+}
+
 u8 *fn_802F551C(void *arg0) {
 s32 fn_8021864C(void *,void *,s32);
 s32 i;
