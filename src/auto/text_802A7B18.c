@@ -662,6 +662,8 @@ return 1;
 }
 
 #pragma cplusplus reset
+#pragma opt_strength_reduction off
+#pragma scheduling 750
 s32 fn_802A8430(void *arg0,void *arg1,s32 arg2){
 u8 *fn_802AFB70(u8,s32,void*);
 u8 *base=M2C_FIELD(arg0,u8**,4);
@@ -677,7 +679,7 @@ M2C_FIELD(arg1,u8*,0)=127;M2C_FIELD(arg1,u8*,1)=64;
 count=p[0];
 M2C_FIELD(arg1,s32*,4)=count;
 count=count>32?32:count;
-for(i=0;i<count;i++)M2C_FIELD(arg1,u8*,i+8)=(p+i)[1];
+for(i=0;i<count;i++){u8 *dst=(u8*)arg1+i;u8 *src=p+i;dst[8]=src[1];}
 break;
 case 1:
 p+=arg2*8;
@@ -687,7 +689,7 @@ M2C_FIELD(arg1,u8*,0)=p[0];M2C_FIELD(arg1,u8*,1)=p[1];
 count=p[8];
 M2C_FIELD(arg1,s32*,4)=count;
 count=count>32?32:count;
-for(i=0;i<count;i++)M2C_FIELD(arg1,u8*,i+8)=(p+i)[9];
+for(i=0;i<count;i++){u8 *dst=(u8*)arg1+i;u8 *src=p+i;dst[8]=src[9];}
 break;
 }
 return 1;
@@ -736,7 +738,7 @@ s32 fn_802A88C0(void *arg0) {
     return *fn_802AFB70(M2C_FIELD(temp_r4, u8 *, 0x18), M2C_FIELD(temp_r4, s32 *, 0x1C), (char *) temp_r4 + 8);
 }
 
-s32 fn_802A8910(void *arg0) {
+s32 fn_802A8910(void *arg0, void *arg1) {
     M2C_UNK fn_802A8320();
     s32 *p;
 
