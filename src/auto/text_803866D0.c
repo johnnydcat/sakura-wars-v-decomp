@@ -541,6 +541,9 @@ static inline f32 SwapF32p(f32 *p) {
     return *(f32 *) &w;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void ApplyFlags97450(void *out, u32 color, u32 flags) {
  u32 fn_803A0E70(u32,u32);
  M2C_FIELD(out,u32*,0x94) |= flags;
@@ -6103,7 +6106,7 @@ void fn_80393184(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  M2C_UNK fn_8039E5C8(f32 *,s32,f32 *);
  Vertex8039318C *dst; Vertex8039318C *src; s32 total; s32 k; s32 i; s32 j;
- f32 v[3]; Vertex8039318C buf[256];
+ f32 v[3]; f32 *vp; Vertex8039318C buf[256];
  total=0;
  if(arg4==0) {
  for(k=0;k<arg2;k+=arg3) { total+=fn_803930D4((void *)arg0,(void *)arg1,arg3,0x18,1); arg1+=arg3*0x18; }
@@ -6112,7 +6115,7 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  dst=buf;
  for(j=0;j<arg3;j++) {
  src=&((Vertex8039318C *)arg1)[i+j];
- { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; v[0]=x; v[1]=y; v[2]=z; }
+ { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; vp=v; vp[0]=x; vp[1]=y; vp[2]=z; }
  fn_8039E5C8(v,arg4,v);
  dst->x=v[0]; dst->y=v[1]; dst->z=v[2]; dst->u=src->u; dst->v=src->v; dst->c=src->c; dst++;
  }
@@ -11731,30 +11734,27 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  u64 bits=M2C_FIELD(arg1,u64*,0);
  s32 *curves=M2C_FIELD(arg1,s32**,8);
  f32 *values=M2C_FIELD(arg1,f32**,12);
- f32 sc=scale;
  fn_8039ADDC(&index,&time);
  if(curves==0) {
- while(bits != 0) {
+ for(;bits != 0;bits <<= 1, arg0++) {
  if(bits & 0x8000000000000000ULL) {
  temp1=*values;
  swap1.i=__lwbrx(&temp1,0);
  *arg0=swap1.f;
  values++;
  }
- bits <<= 1; arg0++;
  }
  } else {
- while(bits != 0) {
+ for(;bits != 0;bits <<= 1, arg0++) {
  if(bits & 0x8000000000000000ULL) {
  temp2=*values;
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  if(*curves) {
- *arg0+=fn_8039EDB4(*curves,index,time,sc);
+ *arg0+=fn_8039EDB4(*curves,index,time,scale);
  }
  curves++; values++;
  }
- bits <<= 1; arg0++;
  }
  }
 }
