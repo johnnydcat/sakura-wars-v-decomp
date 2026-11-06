@@ -11284,25 +11284,26 @@ void fn_80240B80(void);
 #pragma use_lmw_stmw on
 void fn_8023FF6C(void *arg0) {
 s32 a,b,c,d;
+u8 *self=(u8 *)arg0;
 u8 *p;
 a=0;b=0;c=0;d=0;
-if(M2C_FIELD(arg0,s32 *,0x28)) {
-if((s32)M2C_FIELD(arg0,u8 *,3)==1) {
-p=(u8 *)arg0+(M2C_FIELD(arg0,s32 *,0x20)<<5);
+if(M2C_FIELD(self,s32 *,0x28)) {
+if((s32)M2C_FIELD(self,u8 *,3)==1) {
+p=self+(M2C_FIELD(self,s32 *,0x20)<<5);
 a=M2C_FIELD(p,s32 *,0x3C);
 b=M2C_FIELD(p,s32 *,0x44);
 c=M2C_FIELD(p,s32 *,0x48);
 d=M2C_FIELD(p,s32 *,0x4C);
 }
-M2C_FIELD(arg0,s32 *,0x20)=(M2C_FIELD(arg0,s32 *,0x20)+1)%16;
-if(--M2C_FIELD(arg0,s32 *,0x24)<=0) {
+M2C_FIELD(self,s32 *,0x20)=(M2C_FIELD(self,s32 *,0x20)+1)%16;
+if(--M2C_FIELD(self,s32 *,0x24)<=0) {
 fn_80240B80();
-M2C_FIELD(arg0,u8 *,1)=1;
+M2C_FIELD(self,u8 *,1)=1;
 }
-if((s32)M2C_FIELD(arg0,u8 *,3)==1) fn_802404C0((s32)arg0,a,b,c,d);
+if((s32)M2C_FIELD(self,u8 *,3)==1) fn_802404C0((s32)self,a,b,c,d);
 }
 }
-
+#pragma use_lmw_stmw reset
 void fn_80240038(u8 *arg0) {
 void fn_8023FDC0(void *);
 extern u8 lbl_803CD5B0[88];
@@ -15806,8 +15807,8 @@ void fn_80249794(s32 *arg0) {
  void fn_8023D360(void *,void *,M2C_UNK);
  void fn_8023D67C(void *);
  extern u8 lbl_803CE8D8[];
- extern s32 lbl_803CE8D4;
- s32 options=lbl_803CE8D4;
+ extern CriInitOptions49794 lbl_803CE8D4;
+ CriInitOptions49794 options=lbl_803CE8D4;
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
  fn_8023E840((s32)fn_8024978C,0);
@@ -32661,8 +32662,10 @@ extern SavedState lbl_80489F58;
 M2C_UNK memcpy();
 M2C_UNK fn_80272BE8();
 SavedState *state=&lbl_80489F58;
+SavedInfo *info;
 if(fn_80279D34()) return fn_80272BE8(0,0xFF000F15);
-*(SavedInfo *)((u8 *)arg0+0x2780)=state->info;
+info=&state->info;
+*(SavedInfo *)((u8 *)arg0+0x2780)=*info;
 memcpy((u8 *)arg0+0x27A4,state->unk28,8);
 memcpy((u8 *)arg0+0x27AC,state->unk30,0x40);
 return 0;
@@ -35588,7 +35591,6 @@ s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     }
     return 0;
 }
-#pragma pop
 
 s32 fn_8027F368(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
