@@ -15560,6 +15560,7 @@ void fn_801ABB94(void *arg0) {
     void *a;
     f32 z;
     f32 m;
+    f32 h;
 
     if (fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)) != 0) {
         base = lbl_8056FFBC;
@@ -15608,7 +15609,8 @@ void fn_801ABB94(void *arg0) {
             box[5] = M2C_FIELD(a, f32 *, 0x28C);
             box[6] = M2C_FIELD(a, f32 *, 0x290);
             box[7] = M2C_FIELD(a, f32 *, 0x294);
-            box[8] = M2C_FIELD(a, f32 *, 0x298) + M2C_FIELD(obj, f32 *, 0x298);
+            h = M2C_FIELD(obj, f32 *, 0x298);
+            box[8] = M2C_FIELD(a, f32 *, 0x298) + h;
             fn_801C8D28(obj);
             q2.x = M2C_FIELD(obj, f32 *, 0x29C);
             q2.y = M2C_FIELD(obj, f32 *, 0x2A0);
