@@ -1,5 +1,11 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+
+static inline s32 TextureFlags(s32 enabled) {
+    s32 flags = 0;
+    if (enabled) flags = 2;
+    return flags;
+}
 typedef struct FontAtlas643B4 {
 u8 pad0[0xD98]; s32 active; u8 *data;
 u8 padDA0[0x34]; s32 mode; u32 unkDD8; u16 width,height; u32 unkDE0; u16 atlasWidth; u8 padDE6[0x52];
@@ -4096,8 +4102,8 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_UNK fn_8039E270();
  void *p;
  s32 m;
- u32 mask;
  u32 flags;
+ u32 mask;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
  p=(void*)(arg0->unk1A4+arg0->unk1B0*16);
  M2C_FIELD(p,s32*,4)=0;
@@ -4106,7 +4112,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,12)=m;
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
- arg0->unk1B0++;
+ arg0->unk1B0=arg0->unk1B0+1;
  mask=0xFFFF;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)|=M2C_FIELD(arg0->unk120,u32*,0x10);
