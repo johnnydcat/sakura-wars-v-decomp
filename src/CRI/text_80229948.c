@@ -3,9 +3,11 @@
 #pragma push
 #pragma dont_inline off
 static inline void CriInitSlotsDest8026DA70(void *entries, s32 count) {
- s32 i;
+ s32 i=0;
  s32 *base=(s32*)entries;
- for(i=0;i<count;i++) base[i*0x4C]=1;
+ if(count>0) {
+  do { base[i*0x4C]=1; ++i; } while(i<count);
+ }
 }
 #pragma pop
 #pragma push
@@ -27094,7 +27096,7 @@ s32 fn_8026D9C8(void *arg0, void *arg1) {
     return 0;
 }
 
-#pragma global_optimizer on
+#pragma opt_dead_code off
 s32 fn_8026DA70(s32 arg0, void *arg1) {
     extern void *lbl_80476170[];
     extern void *lbl_80476174[];
@@ -27126,7 +27128,7 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     fn_8026D804();
     return 0;
 }
-#pragma global_optimizer reset
+#pragma opt_dead_code reset
 void fn_8026DBE0(void) {
  extern void *lbl_80476174[];
  s32 *p;
@@ -32410,28 +32412,28 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 
 
 void fn_802790B4(u8 *arg0) {
- typedef struct { s32 v[8]; } Blk20;
- void fn_8027F824(s32 *, s32 *, s32 *);
- s32 *src = (s32 *)(arg0 + 0xE58);
- s32 *base = (s32 *)(arg0 + 0xDD4);
- s32 *dst = (s32 *)(arg0 + 0xEB0);
- Blk20 tmp;
- s32 t, n;
- s32 flag;
- if (*dst == 0) {
-  flag = 0;
-  tmp = *(Blk20 *)&src[1];
-  switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
-  case 2: flag = 1; break;
-  case 3: flag = 1; break;
-  }
-  if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
-  fn_8027F824(tmp.v, &t, &n);
-  *(Blk20 *)&dst[1] = tmp;
-  dst[9] = t - base[9];
-  dst[10] = n;
-  dst[0] = 1;
- }
+typedef struct { s32 v[8]; } Blk20;
+void fn_8027F824(s32 *, s32 *, s32 *);
+u8 *src = arg0 + 0xE58;
+u8 *base = arg0 + 0xDD4;
+u8 *dst = arg0 + 0xEB0;
+Blk20 tmp;
+s32 t, n;
+s32 flag;
+if (M2C_FIELD(dst, s32 *, 0) == 0) {
+flag = 0;
+tmp = *(Blk20 *)(src + 4);
+switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
+case 2: flag = 1; break;
+case 3: flag = 1; break;
+}
+if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
+fn_8027F824(tmp.v, &t, &n);
+*(Blk20 *)(dst + 4) = tmp;
+M2C_FIELD(dst, s32 *, 0x24) = t - M2C_FIELD(base, s32 *, 0x24);
+M2C_FIELD(dst, s32 *, 0x28) = n;
+M2C_FIELD(dst, s32 *, 0) = 1;
+}
 }
 
 
@@ -32927,9 +32929,8 @@ void fn_8027A1A0(void *arg0) {
 #pragma use_lmw_stmw on
 s32 fn_8027A23C(void *arg0,void **arg1,s32 *arg2,void (*arg3)(void*,void*,void*)) {
 void *fn_8027A7E8(void*); s32 fn_8027FECC(void*,void*); s32 fn_80280398(void*);
-if(fn_8027E748((s32)arg0,15)==0 && M2C_FIELD(arg0,s32*,0x5C)==1) {*arg1=0; return 0;}
-{
 void *p; s32 i,n; u8 *entry; u8 *slot;
+if(fn_8027E748((s32)arg0,15)==0 && M2C_FIELD(arg0,s32*,0x5C)==1) {*arg1=0; return 0;}
 p=fn_8027A7E8(arg0);if(!p) {*arg1=0;return 0;}
 n=M2C_FIELD(arg0,s32*,0x27EC);entry=(u8*)arg0+0x27F8;
 for(i=0;i<n;i++,entry+=0x110) {if(entry==p) {slot=(u8*)arg0+i*0x88+0x1758;goto found;}}
@@ -32937,7 +32938,7 @@ slot=0;
 found:
 *(s32*)slot=1;
 M2C_FIELD(arg0,void**,0x27F4)=p;
-*arg1=slot+8;arg3(arg0,p,*arg1);
+*arg1=slot+8;arg3(arg0,p,slot+8);
 M2C_FIELD(arg0,s32*,0x1018)=M2C_FIELD(*arg1,s32*,0x14);
 M2C_FIELD(arg0,s32*,0x101C)=M2C_FIELD(*arg1,s32*,0x18);
 if(fn_8027FECC(arg0,*arg1)==0) {*arg1=0;return 0;}
@@ -32948,7 +32949,6 @@ M2C_FIELD(arg0,s32*,0x6C)=old+1;
 if(M2C_FIELD(arg0,s32*,0x6C)<0) M2C_FIELD(arg0,s32*,0x6C)=0;
 *arg2=old;M2C_FIELD(p,s32*,0x64)=old;
 } return 0;
-}
 }
 
 #pragma dont_inline off
