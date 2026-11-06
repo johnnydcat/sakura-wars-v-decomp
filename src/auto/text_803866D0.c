@@ -3067,21 +3067,22 @@ s32 fn_8038FCA4(void *arg0, void *arg1, const void *arg2, f32 farg0) {
 s32 fn_8038FD28(s32 arg0, void *arg1, void *arg2, s32 *arg3, f32 farg0) {
 extern f32 lbl_80575960,lbl_80575964,lbl_80575968,lbl_8057596C;
 s32 fn_8039006C(s32*,s32);
+u32 flags=M2C_FIELD(arg2,u32*,0);
 f32 weights[2]={1.0f,0.0f}; u8 *curves[2]; s32 missing[2]; s32 indices[2];
-u32 i; s32 slot; s32 frame; s32 index; u8 mask; s32 **nodes;
-u8 *data; u8 **curve; f32 *weight;
+s32 index; s32 frame; s32 **nodes; u32 mask;
+f32 *weight; u8 **curve; s32 n; u8 *data; s32 *times; f32 *values; u32 i; s32 slot; f32 span,t;
 
-if((M2C_FIELD(arg2,u32*,0)>>8)&3)return 0;
+if((flags>>8)&3)return 0;
 data=M2C_FIELD(arg2,u8**,0xC);
 frame=fn_8039AE3C(farg0);index=fn_8039006C(M2C_FIELD(arg2,s32**,0x10),frame);
 curves[0]=data+index*16;curves[1]=curves[0]+16;
 curve=curves;weight=weights;
 for(i=0;i<2;i++,curve++,weight++){
-s32 *times=M2C_FIELD(*curve,s32**,4);
-f32 *values=M2C_FIELD(*curve,f32**,8);
-s32 n=fn_8039006C(times,frame);
-f32 span=fn_8039AE58(times[n+1]-times[n]);
-f32 t=(farg0-fn_8039AE58(times[n]))/span;
+times=M2C_FIELD(*curve,s32**,4);
+values=M2C_FIELD(*curve,f32**,8);
+n=fn_8039006C(times,frame);
+span=fn_8039AE58(times[n+1]-times[n]);
+t=(farg0-fn_8039AE58(times[n]))/span;
 *weight=t*(values[n+1]-values[n])+values[n];
 }
 nodes=M2C_FIELD(arg1,s32***,8);
@@ -3089,8 +3090,8 @@ missing[0]=index==0?1:nodes[index-1]==0;
 missing[1]=nodes[index]==0;
 indices[0]=missing[0]?-1:index-1; indices[1]=missing[1]?-1:index;
 mask=0;
-if(!missing[0])mask=(u8)(*nodes[indices[0]]>>8);
-if(!missing[1])mask|=(u8)(*nodes[indices[1]]>>8);
+if(!missing[0])mask=(*nodes[indices[0]]>>8)&255;
+if(!missing[1])mask|=(*nodes[indices[1]]>>8)&255;
 if(!fn_8038F4D8(arg0))return 0;
 slot=1;
 for(i=0;i<2;i++){
@@ -12187,11 +12188,13 @@ s32 fn_803A4B80(u32 arg0, const u16 *arg1, s32 arg2) {
 
 #pragma use_lmw_stmw on
 s32 fn_803A4BB0(void *arg0) {
-    typedef struct EntryA4BB0 { s32 v0; u8 rest[0x50]; } EntryA4BB0;
+    typedef struct Block50A4BB0 { s32 w[20]; } Block50A4BB0;
+    typedef struct EntryA4BB0 { s32 v0; Block50A4BB0 rest; } EntryA4BB0;
     EntryA4BB0 buf[2];
     EntryA4BB0 *entries;
-    s32 result, count, index, start;
-    s32 i, j, kept, s, found;
+    EntryA4BB0 *d;
+    s32 i, kept, result;
+    s32 count, index, start, j, s, found;
     u16 v;
 
     result = 0;
@@ -12208,7 +12211,8 @@ s32 fn_803A4BB0(void *arg0) {
                 found = (u16)fn_803A4B80(v, &M2C_FIELD(arg0, u16 **, 0xC)[start], i);
                 if (found == i) {
                     entries = M2C_FIELD(arg0, EntryA4BB0 **, 4);
-                    buf[kept] = entries[v];
+                    buf[kept].v0 = entries[v].v0;
+                    buf[kept].rest = entries[v].rest;
                     M2C_FIELD(arg0, u16 **, 0xC)[i] = (u16)kept;
                     kept++;
                 } else {
@@ -12216,8 +12220,9 @@ s32 fn_803A4BB0(void *arg0) {
                 }
             }
             for (j = 0; j < kept; j++) {
-                entries = M2C_FIELD(arg0, EntryA4BB0 **, 4);
-                entries[j] = buf[j];
+                d = M2C_FIELD(arg0, EntryA4BB0 **, 4) + j;
+                d->v0 = buf[j].v0;
+                d->rest = buf[j].rest;
             }
             M2C_FIELD(arg0, s32 *, 8) = kept;
             M2C_FIELD(arg0, s32 *, 0x10) = 2;
