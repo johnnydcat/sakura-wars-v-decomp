@@ -460,8 +460,8 @@ static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     c.r = r;
     c.g = g;
     c.b = b;
-    return (u8)(s32)(lbl_8057102C * c.r) | ((u8)(s32)(lbl_8057102C * c.g) << 8) |
-           ((u8)(s32)(lbl_8057102C * c.b) << 16) | ((u8)(s32)(lbl_8057102C * c.a) << 24);
+    return ((u8)(s32)(lbl_8057102C * c.r) | ((u8)(s32)(lbl_8057102C * c.g) << 8)) |
+           (((u8)(s32)(lbl_8057102C * c.b) << 16) | ((u8)(s32)(lbl_8057102C * c.a) << 24));
 }
 
 static inline void LoadColor_8002F978(void *self, f32 *p) {
@@ -29410,11 +29410,11 @@ if (M2C_FIELD(arg0,u32*,0) & 2) fn_80059B48(arg0,(f32*)((u8*)arg0+0x84),(f32*)((
 if (M2C_FIELD(arg0,u32*,0) & 4) fn_80059B48(arg0,(f32*)((u8*)arg0+0xB4),(f32*)((u8*)arg0+0xC4),(f32*)((u8*)arg0+0xD4));
 if (M2C_FIELD(arg0,u32*,0) & 8) fn_80059B48(arg0,(f32*)((u8*)arg0+0xE4),(f32*)((u8*)arg0+0xF4),(f32*)((u8*)arg0+0x104));
 d1.x=(M2C_FIELD(arg0,f32*,0xB4)-M2C_FIELD(arg0,f32*,0x84))/M2C_FIELD(arg0,f32*,0x178);
+d2.x=(M2C_FIELD(arg0,f32*,0xE4)-M2C_FIELD(arg0,f32*,0xB4))/M2C_FIELD(arg0,f32*,0x17C);
 d1.y=(M2C_FIELD(arg0,f32*,0xB8)-M2C_FIELD(arg0,f32*,0x88))/M2C_FIELD(arg0,f32*,0x178);
+d2.y=(M2C_FIELD(arg0,f32*,0xE8)-M2C_FIELD(arg0,f32*,0xB8))/M2C_FIELD(arg0,f32*,0x17C);
 d1.z=(M2C_FIELD(arg0,f32*,0xBC)-M2C_FIELD(arg0,f32*,0x8C))/M2C_FIELD(arg0,f32*,0x178);
 d1.w=(M2C_FIELD(arg0,f32*,0xC0)-M2C_FIELD(arg0,f32*,0x90))/M2C_FIELD(arg0,f32*,0x178);
-d2.x=(M2C_FIELD(arg0,f32*,0xE4)-M2C_FIELD(arg0,f32*,0xB4))/M2C_FIELD(arg0,f32*,0x17C);
-d2.y=(M2C_FIELD(arg0,f32*,0xE8)-M2C_FIELD(arg0,f32*,0xB8))/M2C_FIELD(arg0,f32*,0x17C);
 d2.z=(M2C_FIELD(arg0,f32*,0xEC)-M2C_FIELD(arg0,f32*,0xBC))/M2C_FIELD(arg0,f32*,0x17C);
 d2.w=(M2C_FIELD(arg0,f32*,0xF0)-M2C_FIELD(arg0,f32*,0xC0))/M2C_FIELD(arg0,f32*,0x17C);
 pos=M2C_FIELD(arg0,Vec4_80048EF0 *,0x84);
