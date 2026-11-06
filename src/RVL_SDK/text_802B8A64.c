@@ -367,10 +367,10 @@ static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback
 }
 static inline void WudSpeakerOnCmd802C(u8 *p, u8 data) {
     WudCommand7200 cmd;
-    p[0x994] = 1;
-    cmd.data[0] = data;
-    cmd.length = 1;
     cmd.command = 0x13;
+    cmd.data[0] = data;
+    p[0x994] = 1;
+    cmd.length = 1;
     cmd.callback = 0;
     WudPush802C(p, cmd);
 }
@@ -5081,8 +5081,7 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
             level = OSDisableInterrupts();
             if ((u32)(WudQueueCount802C(p) + 8) <= (u32)(*(s32 *)(p + 0x168) - 1)) {
                 p[0x8CC] = mode;
-                p[0x994] = 1;
-                WudSimpleCmd802C(p, 0x13, 4, 0);
+                WudSpeakerOnCmd802C(p, 4);
                 WudCmd1A802C(p, 4, 0);
                 WudWriteByte802C(p, 1, 0x04B00030, 0);
                 WudWriteRegV802C(p, lbl_803D7B20 + (lbl_8057037D - 1) * 9, 9, 0x04B00000, 0);
