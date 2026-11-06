@@ -5972,6 +5972,44 @@ M2C_UNK fn_80231F3C(void *arg0) {
     fn_802371E8();
 }
 
+s32 fn_80231F74(void *arg0, s32 arg1) {
+    void fn_802371E4();
+    void fn_802371E8();
+    void fn_80231920();
+    s32 fn_802498D8(s32, s32);
+    void fn_80230F34(void *, s32 *, s32 *);
+    s32 fn_802158B4(f64);
+    extern s32 lbl_80450E24[];
+    s32 sp8;
+    s32 spC;
+    s32 temp_r29;
+    s32 var_r28;
+    CriIntFloat80231BE4 ua, ub, uc;
+    fn_802371E4();
+    if (M2C_FIELD(arg0, s8 *, 0x72) == 0) {
+        var_r28 = 0;
+    } else {
+        var_r28 = fn_802498D8(M2C_FIELD(arg0, s32 *, 0xC), arg1);
+        fn_802371E4();
+        fn_80231920();
+        fn_802371E8();
+        temp_r29 = lbl_80453658[0];
+        lbl_80453658[0] = 0;
+        fn_80230F34(arg0, &sp8, &spC);
+        ua.words[0] = 0x43300000;
+        ua.words[1] = sp8 ^ 0x80000000;
+        ub.words[0] = 0x43300000;
+        ub.words[1] = spC ^ 0x80000000;
+        uc.words[0] = 0x43300000;
+        uc.words[1] = lbl_80453670[0] ^ 0x80000000;
+        lbl_80453658[0] = temp_r29;
+        M2C_FIELD(arg0, s32 *, 0x9C) = fn_802158B4((f32)(uc.d - lbl_803CB468[0]) * ((f32)(ua.d - lbl_803CB468[0]) / (f32)(ub.d - lbl_803CB468[0])));
+        M2C_FIELD(arg0, s32 *, 0xA0) = lbl_80450E24[0];
+    }
+    fn_802371E8();
+    return var_r28;
+}
+
 void fn_8023208C(void *arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -14351,6 +14389,7 @@ memset(&state->report,0,8);
 #pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
+#pragma optimization_level 1
 s32 fn_80245E70(s32 *arg0) {
     extern const u8 lbl_803CE0E0[440];
     HookState *state=&lbl_80460E38;
@@ -22443,7 +22482,7 @@ s32 fn_80258054(void *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-#pragma opt_strength_reduction off
+#pragma global_optimizer off
 void fn_802580C8(void) {
     extern void fn_8025DFF0();
     extern void fn_8025E1F4();
@@ -22476,7 +22515,7 @@ void fn_802580C8(void) {
     ((Unk802580C8Entry*)table802580C8D)->unkC = fn_8025E2F8;
     ((Unk802580C8Entry*)table802580C8E)->unkC = fn_8025E3FC;
 }
-#pragma opt_strength_reduction reset
+#pragma global_optimizer reset
 void fn_802581CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *p = (u8 *)arg0 + (arg1 * 0xC);
     M2C_FIELD(p, s32 *, 0xD5C) = arg2;
@@ -23872,7 +23911,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(&M2C_FIELD(base, s32 *, 0));
+    fn_8025C3FC(&lbl_80472390[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -24657,13 +24696,17 @@ s32 a,b,c,e,d;
 s32 a8,a16,b8,b16;
 s16 count;
 u8 *dst;
-CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xBFC));
+a=M2C_FIELD(arg0,s32*,0xCDC);
+b=M2C_FIELD(arg0,s32*,0xCE0);
+a8=a*8; a16=a*16; b8=b*8; b16=b*16;
+offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xBFC);
+offsets[1]=b16+a16*M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
 a=M2C_FIELD(arg0,s32*,0xCDC);
 b=M2C_FIELD(arg0,s32*,0xCE0);
 a8=a*8; a*=16; b8=b*8; b16=b*16;
-offsets[0]=a8*M2C_FIELD(arg0,s16*,0xC40)+b8;
+offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
 offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
 dst=(u8*)arg0+0xAA0;
@@ -41322,7 +41365,7 @@ void fn_8028AE84(void *arg0) {
     }
 }
 
-#pragma opt_propagation off
+#pragma opt_dead_code off
 s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  s32 size;
  void fn_8028FE80(void);
@@ -41334,14 +41377,14 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  size=M2C_FIELD(arg0,s32 *,0x18);
  switch(arg2) {
  case 0: break;
- case 1: arg1+=M2C_FIELD(arg0,s32 *,0x14); break;
- case 2: arg1+=size; break;
+ case 1: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; break;
+ case 2: arg1=size+arg1; break;
  default: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
  }
  if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
  M2C_FIELD(arg0,s32 *,0x14)=arg1; return arg1;
 }
-#pragma opt_propagation reset
+#pragma opt_dead_code reset
 s32 fn_8028B004(void *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
