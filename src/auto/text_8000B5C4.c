@@ -6264,7 +6264,8 @@ void *fn_803ABBE4(void *, u32, void *);
 
  u32 index;
  if (M2C_FIELD(arg0,s32*,0x34)==0 && M2C_FIELD(arg0,s32*,0x38)==0) return;
- if (!M2C_FIELD(arg0,void**,0x40) || M2C_FIELD(arg0,u32*,0x54)==2) return;
+ if (!M2C_FIELD(arg0,void**,0x40)) return;
+ if (M2C_FIELD(arg0,u32*,0x54)==2) return;
  index=M2C_FIELD(arg0,u32*,0x5C);
  switch(M2C_FIELD(arg0,u32*,0x50)) {
  case 0: fn_8001741C(); M2C_FIELD(arg0,u32*,0x50)=1;
