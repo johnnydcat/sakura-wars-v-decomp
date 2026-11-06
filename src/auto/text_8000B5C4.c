@@ -22061,12 +22061,6 @@ void fn_8003D17C(void *arg0, void *arg1) {
 #pragma pop
 }
 
-static inline f32 Jitter_8003D2D0(f32 base, f32 *p) {
-    f32 fn_8039E128(f32);
-    extern const f32 lbl_8057124C;
-    return base - lbl_8057124C * SwapF32p_8004747C(p) + fn_8039E128(SwapF32p_8004747C(p));
-}
-
 #pragma opt_common_subs off
 s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     f32 fn_8003E13C(void *, f32, f32);
