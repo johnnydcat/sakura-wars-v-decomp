@@ -10,6 +10,16 @@ static u8 selectionMode8006CD08[0x18];
 static u8 selectionBlend8006CD08[0x60];
 #pragma pop
 extern char lbl_803B8218[];
+extern s32 lbl_805709A0;
+M2C_UNK fn_80069D28(void *, s32, s32);
+static inline void inline_80069CFC(void *arg0, s32 temp5) {
+    s32 temp4 = M2C_FIELD(arg0, s32 *, 0x3C);
+    if (temp4 != 0) {
+        fn_80069D28(arg0, temp4, temp5);
+    } else {
+        fn_80069D28(arg0, lbl_805709A0, temp5);
+    }
+}
 extern const f32 lbl_80571794,lbl_80571798,lbl_8057179C,lbl_805717A0,lbl_805717A8,lbl_805717AC,lbl_805717B0;
 extern const f32 lbl_80571560;
 extern const f64 lbl_80571568,lbl_80571570;
@@ -5822,27 +5832,21 @@ s32 fn_80013C5C(void *arg0, s32 arg1) {
 }
 
 s32 fn_80013C84(s32 arg0, s32 arg1) {
-    s32 fn_80230D1C(s32);
-    s32 fn_80231E98(s32);
-    s32 var_r30;
-    s32 var_r3;
-    s32 temp_r31;
-
-    var_r3 = arg0;
-    if (arg1 < 0) {
-    } else if (arg1 >= 2) {
-    } else {
-        temp_r31 = var_r3 + arg1 * 0x118;
-        var_r3 = M2C_FIELD(temp_r31, s32 *, 0x680);
-        if (var_r3 != 0) {
-            var_r30 = fn_80230D1C(var_r3);
-            var_r3 = fn_80231E98(M2C_FIELD(temp_r31, s32 *, 0x680));
-        }
-    }
-    if (var_r3 == 1 && var_r30 == 3) {
-        return 1;
-    }
-    return 0;
+s32 fn_80230D1C(s32);
+s32 fn_80231E98(s32);
+s32 state;
+s32 result = arg0;
+s32 p;
+if (arg1 >= 0 && (u32)arg1 < 2) {
+p=arg0+arg1*0x118;
+result=M2C_FIELD(p,s32*,0x680);
+if(result) {
+state=fn_80230D1C(result);
+result=fn_80231E98(M2C_FIELD(p,s32*,0x680));
+}
+}
+if(result==1 && state==3) return 1;
+return 0;
 }
 
 #pragma push
