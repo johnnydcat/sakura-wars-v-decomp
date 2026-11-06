@@ -43,6 +43,20 @@ static inline void String_AppendCStr(s32 *str, const char *s) {
     }
 }
 
+static inline void String_AppendN(s32 *str, const char *s, s32 len) {
+    s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+    s32 fn_803ACF1C(s32 *, s32, const char *);
+    s32 cur = *str;
+    if (s != NULL && len > 0) {
+        if (cur == 0) {
+            cur = fn_803ACD98(str, (s32) s, len, 0);
+        } else {
+            cur = fn_803ACF1C(str, cur, s);
+        }
+    }
+    *str = cur;
+}
+
 static inline void String_Release(s32 *str) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     void *obj = (void *) *str;
@@ -144,6 +158,194 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
 #pragma dont_inline on
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
+void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
+    typedef struct {
+        void *vtable;
+        u8 pad4[8];
+        u8 ch;
+        u8 padD[3];
+        s32 state;
+        u8 pad14[4];
+    } Iter;
+    M2C_UNK fn_803AD000(void *);
+    M2C_UNK fn_803AD01C(void *, s32);
+    M2C_UNK fn_803AD05C(void *, s32);
+    M2C_UNK fn_803AD110(void *, s32);
+    s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+    s32 fn_803ACF1C(s32 *, s32, const char *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    s32 fn_80090750(void *, s32);
+    s32 fn_8009094C(void *);
+    M2C_UNK fn_8009AE54(Variant *, Variant *);
+    M2C_UNK fn_800A5464(Variant *, s32, s32, s32);
+    void fn_800A6B68(void *, s32, s32);
+    s32 strlen(s32);
+    extern u8 lbl_80439F78[];
+    extern char lbl_8056F3E0[3];
+    extern char lbl_8056F3E4[1];
+    extern char lbl_8056F3E8[3];
+    extern char lbl_8056F3EC[1];
+    extern char lbl_8056F3F0[8];
+    extern char lbl_8056F3F8[1];
+    extern char lbl_8056F3FC[1];
+    extern char lbl_8056F400[1];
+    extern char lbl_8056F404[1];
+    extern char *lbl_8056FC10;
+    Iter it;
+    Variant var;
+    Variant tmp1;
+    Variant tmp2;
+    s32 str;
+    s32 tag;
+    s32 num;
+    s32 cur;
+    s32 len;
+    const char *s;
+    void *obj;
+    s32 count;
+
+#define APPEND_BODY(L) \
+        len = strlen((s32) s); \
+        cur = *arg0; \
+        if (s == NULL) goto L##_skip; \
+        if (len > 0) goto L##_body; \
+        goto L##_skip; \
+    L##_body: \
+        if (cur == 0) { \
+            cur = fn_803ACD98(arg0, (s32) s, len, 0); \
+        } else { \
+            cur = fn_803ACF1C(arg0, cur, s); \
+        } \
+    L##_skip: \
+        *arg0 = cur;
+#define APPEND(src, L) \
+    s = (src); \
+    if (s != NULL && *s != 0) { APPEND_BODY(L) }
+#define APPEND_CH(L) \
+    if ((s8) it.ch != 0) { \
+        s = (const char *) &it.ch; \
+        APPEND_BODY(L) \
+    }
+#define RELEASE(o) \
+    obj = (o); \
+    if (obj != NULL) { \
+        count = M2C_FIELD(obj, s32 *, 8) - 1; \
+        M2C_FIELD(obj, s32 *, 8) = count; \
+        if (count == 0) { \
+            fn_8037D0E8(obj, 0); \
+        } \
+    }
+
+    *arg0 = 0;
+    fn_803AD000(&it);
+    it.vtable = lbl_80439F78;
+    fn_803AD05C(&it, arg1);
+    if (it.state != 2) {
+        while (it.state != 2) {
+            if (fn_80090750(&it, (s32) lbl_8056F3E0)) {
+                APPEND(lbl_8056F3E4, a1)
+            } else if (fn_80090750(&it, (s32) lbl_8056F3E8)) {
+                APPEND(lbl_8056F3EC, a2)
+            } else if ((s8) it.ch == 0x3C) {
+                fn_803AD110(&it, 1);
+                if (it.ch == 0x63) {
+                    APPEND(lbl_8056F3F0, a3)
+                    fn_803AD110(&it, 1);
+                    while (it.state != 2 && it.ch != 0x3E) {
+                        APPEND_CH(a4)
+                        fn_803AD110(&it, 1);
+                    }
+                    APPEND(lbl_8056F3F8, a5)
+                    fn_803AD110(&it, 1);
+                } else {
+                    tag = fn_8008F6C4(&it);
+                    if (tag == -1) {
+                        APPEND(lbl_8056F3FC, a6)
+                        while (it.state != 2 && it.ch != 0x3E) {
+                            APPEND_CH(a7)
+                            fn_803AD110(&it, 1);
+                        }
+                        APPEND(lbl_8056F400, a8)
+                        fn_803AD110(&it, 1);
+                    } else {
+                        num = fn_8009094C(&it);
+                        var.obj = NULL;
+                        var.value.i = 0;
+                        var.type = 0;
+                        if (arg2 != 0) {
+                            fn_800A5464(&tmp1, arg2, tag, num);
+                            fn_8009AE54(&var, &tmp1);
+                            if (&tmp1.obj != NULL) {
+                                RELEASE(tmp1.obj)
+                            }
+                        } else {
+                            fn_800A6B68(&tmp2, tag, num);
+                            fn_8009AE54(&var, &tmp2);
+                            if (&tmp2.obj != NULL) {
+                                RELEASE(tmp2.obj)
+                            }
+                        }
+                        fn_8008F73C(&str, &var);
+                        cur = *arg0;
+                        if (cur != 0 && M2C_FIELD(cur, s32 *, 4) > 0) {
+                            if (str != 0) {
+                                len = M2C_FIELD(str, s32 *, 4);
+                            } else {
+                                len = 0;
+                            }
+                            if (str != 0) {
+                                s = (const char *) str + 0xC;
+                            } else {
+                                s = lbl_8056FC10;
+                            }
+                            if (s == NULL) goto v_skip;
+                            if (len > 0) goto v_body;
+                            goto v_skip;
+                        v_body:
+                            if (cur == 0) {
+                                cur = fn_803ACD98(arg0, (s32) s, len, 0);
+                            } else {
+                                cur = fn_803ACF1C(arg0, cur, s);
+                            }
+                        v_skip:
+                            *arg0 = cur;
+                        } else {
+                            if (str != 0) {
+                                M2C_FIELD(str, s32 *, 8) = M2C_FIELD(str, s32 *, 8) + 1;
+                            }
+                            *arg0 = str;
+                        }
+                        RELEASE((void *) str)
+                        while (it.state != 2 && it.ch != 0x3E) {
+                            fn_803AD110(&it, 1);
+                        }
+                        fn_803AD110(&it, 1);
+                        if (&var.obj != NULL) {
+                            RELEASE(var.obj)
+                        }
+                    }
+                }
+            } else if ((s8) it.ch == 0x40) {
+                APPEND(lbl_8056F404, a9)
+                fn_803AD110(&it, 1);
+            } else {
+                APPEND_CH(a10)
+                fn_803AD110(&it, 1);
+            }
+        }
+    }
+    fn_803AD01C(&it, 0);
+#undef APPEND
+#undef APPEND_CH
+#undef APPEND_BODY
+#undef RELEASE
+}
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
 void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     typedef struct {
         void *vtable;
@@ -197,13 +399,16 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                 if (s != NULL && *s != 0) {
                     len = strlen((s32) s);
                     cur = *arg0;
-                    if (s != NULL && len > 0) {
-                        if (cur == 0) {
-                            cur = fn_803ACD98(arg0, (s32) s, len, 0);
-                        } else {
-                            cur = fn_803ACF1C(arg0, cur, s);
-                        }
+                    if (s == NULL) goto skip1;
+                    if (len > 0) goto body1;
+                    goto skip1;
+                body1:
+                    if (cur == 0) {
+                        cur = fn_803ACD98(arg0, (s32) s, len, 0);
+                    } else {
+                        cur = fn_803ACF1C(arg0, cur, s);
                     }
+                skip1:
                     *arg0 = cur;
                 }
             } else if (fn_80090750(&it, (s32) lbl_8056F3E8)) {
