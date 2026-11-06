@@ -40651,13 +40651,15 @@ void fn_8013D62C(void *arg0,s32 arg1) {
  void **list;
  void *entry;
  s32 flags,i,count;
+ s32 *reg;
  fn_801BC2B8((s32)arg0);
  switch(arg1) {
  case 8:
- flags=M2C_FIELD(lbl_8056FF68,s32*,0x248);
+ reg=(s32*)lbl_8056FF68;
+ flags=M2C_FIELD(reg,s32*,0x248);
  if(flags&0x100) {
  if(lbl_8056FF6C==0) {
- if(!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,0x248)=flags-0x100;
+ if(!lbl_8056FF6C) M2C_FIELD(reg,s32*,0x248)=flags-0x100;
  }
  }
  break;
@@ -42001,8 +42003,6 @@ void *fn_80140420(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma push
-#pragma peephole off
 extern "C" void fn_801404FC(void *arg0) {
  f32 t, dt;
  void *p;
@@ -43594,12 +43594,13 @@ s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s32 fn_80145B7C(void *const *,s32,s32,u32);
  extern s32 lbl_8056FF20;
  s16 ymax,y,x,xmin,xmax;
- void *map; void *cell; s32 n, flag;
- if(++lbl_8056FF20==0) lbl_8056FF20++;
+ void *map; void *cell; s32 n;
+ n=lbl_8056FF20+1;
+ lbl_8056FF20=n;
+ if(n==0) lbl_8056FF20=n+1;
  map=M2C_FIELD(arg0,void **,0x34);
- flag=M2C_FIELD(map,s32 *,0x7C);
  xmin=arg1-arg3; xmax=arg1+arg3;
- if(flag==0) {
+ if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
