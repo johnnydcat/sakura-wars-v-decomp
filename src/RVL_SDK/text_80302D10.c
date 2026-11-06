@@ -6677,6 +6677,61 @@ if(fd<0) result=-22;
 return result;
 }
 
+s32 _isfsFuncCb(s32 ret, void *ctx) {
+    extern s32 hId_805705BC;
+    extern s32 lbl_805705B0;
+    extern s32 iosFree(s32, void *);
+    extern void *memcpy(void *, const void *, u32);
+    s32 (*cb)(s32, s32);
+    u8 *p;
+    u8 *q;
+
+    if (ret >= 0) {
+        switch (M2C_FIELD(ctx, u32 *, 0x108)) {
+        case 1:
+            if (ret == 0) memcpy(M2C_FIELD(ctx, void **, 0x10C), ctx, 0x1C);
+            break;
+        case 2:
+            if (ret == 0) {
+                p = (u8 *)(((((u32)ctx + 0x3F) & ~0x1F) + 0x5F) & ~0x1F);
+                *(u32 *)M2C_FIELD(ctx, void **, 0x10C) = *(u32 *)p;
+            }
+            break;
+        case 3:
+            if (ret == 0) {
+                p = (u8 *)(((u32)ctx + 0x5F) & ~0x1F);
+                *(u32 *)M2C_FIELD(ctx, void **, 0x10C) = *(u32 *)p;
+                *(u16 *)M2C_FIELD(ctx, void **, 0x110) = *(u16 *)(p + 4);
+                *(u32 *)M2C_FIELD(ctx, void **, 0x114) = p[0x49];
+                *(u32 *)M2C_FIELD(ctx, void **, 0x118) = p[0x46];
+                *(u32 *)M2C_FIELD(ctx, void **, 0x11C) = p[0x47];
+                *(u32 *)M2C_FIELD(ctx, void **, 0x120) = p[0x48];
+            }
+            break;
+        case 4:
+            if (ret == 0) {
+                p = (u8 *)(((((u32)ctx + 0x3F) & ~0x1F) + 0x5F) & ~0x1F);
+                q = (u8 *)(((u32)p + 0x23) & ~0x1F);
+                *(u32 *)M2C_FIELD(ctx, void **, 0x10C) = *(u32 *)p;
+                *(u32 *)M2C_FIELD(ctx, void **, 0x110) = *(u32 *)q;
+            }
+            break;
+        case 5:
+            if (ret == 0) memcpy(M2C_FIELD(ctx, void **, 0x10C), ctx, 8);
+            break;
+        }
+    }
+    lbl_805705B0 = 0;
+    cb = M2C_FIELD(ctx, s32 (**)(s32, s32), 0x100);
+    if (cb != NULL) {
+        cb(ret, M2C_FIELD(ctx, s32 *, 0x104));
+    }
+    if (ctx != NULL) {
+        iosFree(hId_805705BC, ctx);
+    }
+    return ret;
+}
+
 s32 fn_8030F420(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 otherPerm, s32 cb, s32 ctx) {
     extern s32 hId_805705BC;
     extern s32 __fsFd_8056F7A8;
