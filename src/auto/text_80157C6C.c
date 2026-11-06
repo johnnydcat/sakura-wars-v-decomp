@@ -245,6 +245,15 @@ static inline u32 Tween_StepColor(Tween8015 *tw) {
     }
 }
 
+static inline void Tween_StartFloat(Tween8015 *tw, f32 from, f32 to, f32 speed, f32 delay) {
+ tw->t=lbl_80573054;
+ tw->active=1;
+ tw->from.f=from;
+ tw->to.f=to;
+ tw->speed=speed;
+ tw->unkC=delay;
+}
+
 static inline void Tween_StartColor(Tween8015 *tw, u32 from, u32 to, f32 speed) {
     extern const f32 lbl_805730C8;
     tw->t = lbl_805730C8;
