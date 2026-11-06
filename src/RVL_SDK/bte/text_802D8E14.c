@@ -6705,35 +6705,37 @@ fn_802FBB48((void*)arg0,0,p);
 }
 }
 
+#pragma global_optimizer on
 s32 fn_802FC0A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
- void *fn_802D5BC0(s32);
- void fn_802FBB48(void*,s32,void*);
- u8 *p,*buffer,*addr;
- buffer=fn_802D5BC0(2);
- if(buffer) {
-  M2C_FIELD(buffer,u16 *,4)=12;
-  p=buffer+0x15;
-  buffer[0x14]=(arg2?2:0)|0x91;
-  if(arg3==0) {
-   p[0]=3;
-   p[1]=((arg1<<2)&0x3FC)|3;
-   M2C_FIELD(buffer,u16 *,2)=3;
-  } else {
-   addr=(u8*)arg3;
-   p[0]=0x11;
-   p[1]=((arg1<<2)&0x3FC)|3;
-   p[2]=addr[0];
-   p[3]=addr[1]|(addr[2]<<2)|(addr[3]<<3)|(addr[4]<<4);
-   p[4]=addr[5];
-   p[5]=addr[7];
-   p[6]=addr[8];
-   p[7]=arg4;
-   p[8]=(arg4>>8)&0xFF;
-   M2C_FIELD(buffer,u16 *,2)=0xA;
+  void *fn_802D5BC0(s32);
+  void fn_802FBB48(void*,s32,void*);
+  u8 *p,*buffer,*addr;
+  buffer=fn_802D5BC0(2);
+  if(buffer) {
+   M2C_FIELD(buffer,u16 *,4)=12;
+   p=buffer+0x15;
+   buffer[0x14]=(arg2?2:0)|0x91;
+   if(arg3==0) {
+    p[0]=3;
+    p[1]=((arg1<<2)&0x3FC)|3;
+    M2C_FIELD(buffer,u16 *,2)=3;
+   } else {
+    addr=(u8*)arg3;
+    p[0]=0x11;
+    p[1]=((arg1<<2)&0x3FC)|3;
+    p[2]=addr[0];
+    p[3]=addr[1]|(addr[2]<<2)|(addr[3]<<3)|(addr[4]<<4);
+    p[4]=addr[5];
+    p[5]=addr[7];
+    p[6]=addr[8];
+    p[7]=arg4;
+    p[8]=(arg4>>8)&0xFF;
+    M2C_FIELD(buffer,u16 *,2)=0xA;
+   }
+   fn_802FBB48(arg0,0,buffer);
   }
-  fn_802FBB48(arg0,0,buffer);
- }
 }
+#pragma global_optimizer off
 
 #pragma push
 #pragma optimization_level 4
