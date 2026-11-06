@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
@@ -1129,7 +1130,7 @@ void fn_802DE1E8(s16 arg0, s32 arg1) {
 }
 
 void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);void *p=fn_802D5A20(28);if(p){memset(p,0,28);M2C_FIELD(p,u16*,0)=0x170A;M2C_FIELD(p,u16*,16)=11;M2C_FIELD(p,u16*,6)=255;M2C_FIELD(p,u16*,14)=arg1;M2C_FIELD(p,s8*,18)=arg2;M2C_FIELD(p,s8*,19)=arg3;memcpy((u8*)p+20,arg4,8);fn_802D8E14((u8*)p+8,arg0);fn_802D92C0((s32)p);}}
-#pragma global_optimizer reset
+#pragma scheduling reset
 void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);void *p=fn_802D5A20(28);if(p){memset(p,0,28);M2C_FIELD(p,s16*,0)=0x170A;M2C_FIELD(p,s16*,16)=12;M2C_FIELD(p,s16*,6)=arg0;fn_802D92C0((s32)p);}}
 
 #pragma dont_inline on
