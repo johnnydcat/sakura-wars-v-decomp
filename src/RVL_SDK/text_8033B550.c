@@ -3264,7 +3264,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
         OSRegisterVersion(lbl_8056F818);
     }
 }
-#pragma opt_common_subs off
+#pragma opt_pointer_results off
 void fn_80340C20(s32 arg0, s32 arg1) {
     extern u8 lbl_804E8200[];
     extern f64 lbl_805754E0;
@@ -3335,7 +3335,7 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         cb(arg0, arg1);
     }
 }
-#pragma opt_common_subs reset
+#pragma opt_pointer_results reset
 void fn_80340D90(s32 arg0, s32 arg1) {
     extern u8 lbl_8057067D;
     extern u8 lbl_8057067E;
@@ -8023,19 +8023,19 @@ void fn_8034CB60(void) {
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_propagation off
+#pragma opt_strength_reduction off
 void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK vprintf();
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- const char *messages = lbl_804282F0;
+ char *messages = lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport((const char *)((u32)messages + 0),file,line);
+ OSReport(messages,file,line);
  OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
@@ -8045,7 +8045,7 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  }
  PPCHalt();
 }
-#pragma opt_propagation reset
+#pragma opt_strength_reduction reset
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...) {
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
@@ -8183,38 +8183,37 @@ void __OSUnhandledException(s16 type, void *context, u32 cause, u32 addr) {
     PPCHalt();
 }
 
-s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
+s32 fn_8034D230(register void *arg0, s32 arg1, register s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    u8 *base;
-    s32 *paths;
-    u8 *s;
+    register u8 *s;
     u8 *top;
-    s32 n;
-    u32 j;
     s32 *dst;
+    u32 j;
+    s32 n;
+ u32 offset;
 
-    base = (u8 *)arg0;
-    paths = arg2;
     memset(arg0, 0, 0x2000);
     if (arg1 == 0) {
-        M2C_FIELD(base, s32 *, 8) = 0;
+        M2C_FIELD(arg0, s32 *, 8) = 0;
     } else {
+        top = (u8 *)arg0 + 0x2000;
         n = arg1;
-        top = base + 0x2000;
         while (--arg1 >= 0) {
-            s = (u8 *)paths[arg1];
+            s = (u8 *)arg2[arg1];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
-            paths[arg1] = (s32)(top - base);
+            arg2[arg1] = (s32)(top - (u8 *)arg0);
         }
-        dst = (s32 *)(base + (((u32)(top - base)) & ~3)) - (n + 1);
-        for (j = 0; j < (u32)n + 1; j++) {
-            dst[j] = paths[j];
+        offset=(u32)(top-(u8 *)arg0)&~3;
+ dst=(s32 *)((u8 *)arg0+offset);
+ dst-=n+1;
+        for (j = 0; j < n + 1; j++) {
+            dst[j] = arg2[j];
         }
         dst[-1] = n;
-        M2C_FIELD(base, s32 *, 8) = (s32)((u8 *)dst - 4 - base);
+        M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - (u8 *)arg0);
     }
     return 1;
 }
@@ -9126,7 +9125,7 @@ s32 fn_803503F0(void *arg0) {
 
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 glyph; s32 rem, row, sheet; M2C_UNK result;
+void *font; s32 glyph; s32 sheet, rem, row; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
@@ -12543,7 +12542,6 @@ SCControl *end;
 u8 *buf;
 SCControl *ctrl=(SCControl *)Control_804EF140;
 u8 status;
-void (*finish)(s32);
 void (*callback)(s32)=OpenCallbackFromReload;
 u32 index;
 again:
@@ -12565,9 +12563,8 @@ status=3;
 }
 *(u8 *)0x800038FF=0;
 end=(SCControl *)Control_804EF140;
-finish=(void (*)(s32))M2C_FIELD(end,void **,0x15C);
-if (finish) {
-finish(end->unk160);
+if (M2C_FIELD(end,void **,0x15C)) {
+((void (*)(s32))M2C_FIELD(end,void **,0x15C))(end->unk160);
 M2C_FIELD(end,void **,0x15C)=0;
 }
 BgJobStatus_80570808=status;
@@ -13650,6 +13647,7 @@ void fn_80359D50(void *alarm, void *context) {
 
 #pragma push
 #pragma dont_inline on
+/* SI transfer compilation settings. */
 s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBytes, void *callback, s64 delay) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
