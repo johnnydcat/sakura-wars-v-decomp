@@ -106,23 +106,22 @@ extern "C" void fn_801FF910(void *arg0) {
 void fn_801FF9C4(void *arg0) {
     M2C_UNK fn_800B6C20(s32);
     extern const f32 lbl_805746F8;
-    void *p;
     s32 cond;
+    void *p;
+    s32 id;
 
-    if (M2C_FIELD(arg0, s32 *, 0xB0) == 0) {
+    id = M2C_FIELD(arg0, s32 *, 0xB0);
+    if (id == 0) {
         return;
     }
     p = (void *) M2C_FIELD(arg0, s32 *, 0x9C);
     cond = 0;
-    if (M2C_FIELD(p, u32 *, 4) & 0x40) {
-        if (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0x98) >= lbl_805746F8) {
-            cond = 1;
-        }
+    if ((M2C_FIELD(p, u32 *, 4) & 0x40) && M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0x98) >= lbl_805746F8) {
+        cond = 1;
     }
-    if (!cond) {
-        return;
+    if (cond) {
+        fn_800B6C20(id);
     }
-    fn_800B6C20(M2C_FIELD(arg0, s32 *, 0xB0));
 }
 
 void fn_801FFA18(void *arg0, void **arg1) {
