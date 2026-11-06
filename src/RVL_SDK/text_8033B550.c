@@ -5,10 +5,13 @@ typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, addr
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
 static inline void ClearMEM2ArenaRange(u32 start, u32 size) {
+    u32 flush, len;
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
-    DCZeroRange((u8*)start, size);
-    DCFlushRange((void*)((size > 0x40000) ? start + (size - 0x40000) : start), 0x40000);
+    len = size;
+    if (len > 0x40000) flush = start + (len - 0x40000); else flush = start;
+    DCZeroRange((u8*)start, len);
+    DCFlushRange((void*)flush, 0x40000);
 }
 void __OSContextInit(void);
 void OSSwitchFPUContext(s32 exception, void *context);
@@ -10189,36 +10192,9 @@ static inline void SetGbsModeInline(u16 mode) {
 }
 #pragma global_optimizer off
 void __OSInitSram(void) {
-    s32 EXIDeselect(s32);
-    s32 EXIDma(s32, void *, s32, s32, s32);
-    s32 EXIImm(s32, s32 *, s32, s32, s32);
-    s32 EXILock(s32, s32, s32);
-    s32 EXISelect(s32, s32, s32);
-    s32 EXISync(s32);
-    s32 EXIUnlock(s32);
-    void DCInvalidateRange(void *, u32);
-    s32 sp8;
-    s32 error;
-    s32 success;
-
     M2C_FIELD(Scb_804EE300, s32 *, 0x44) = 0;
     M2C_FIELD(Scb_804EE300, s32 *, 0x48) = 0;
-    DCInvalidateRange(Scb_804EE300, 0x40);
-    if (EXILock(0, 1, 0) == 0) {
-        success = 0;
-    } else if (EXISelect(0, 1, 3) == 0) {
-        EXIUnlock(0);
-        success = 0;
-    } else {
-        sp8 = 0x20000100;
-        error = (EXISync(0) == 0) | (EXIImm(0, &sp8, 4, 1, 0) == 0);
-        error |= EXIDma(0, Scb_804EE300, 0x40, 0, 0) == 0;
-        error |= EXISync(0) == 0;
-        error |= EXIDeselect(0) == 0;
-        EXIUnlock(0);
-        success = error == 0;
-    }
-    M2C_FIELD(Scb_804EE300, s32 *, 0x4C) = success;
+    M2C_FIELD(Scb_804EE300, s32 *, 0x4C) = ReadSramInline(Scb_804EE300);
     M2C_FIELD(Scb_804EE300, s32 *, 0x40) = 0x40;
     SetGbsModeInline(GetGbsModeInline());
 }
@@ -13831,11 +13807,11 @@ s32 fn_80359B40(s32 chan, void *output, s32 outputBytes, void *input, s32 inputB
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
-    u32 i;
+    volatile u32 *regs;
+SIControlRegister rReg;
 u32 status;
 u32 count;
-SIControlRegister rReg;
-volatile u32 *regs;
+u32 i;
     enabled = OSDisableInterrupts();
     if (Si_80435820[0] != -1) {
         OSRestoreInterrupts(enabled);
