@@ -30039,7 +30039,7 @@ M2C_UNK fn_8028B660(s32 arg0) {
     fn_8028FD98(lbl_803D2958, 0xB2, lbl_803D2958 + 0x2C, 0, -0xCB);
 }
 
-void fn_8028B6C8(s32 arg0) {
+M2C_UNK fn_8028B6C8(s32 arg0) {
     void fn_8028FE80(void);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const void *lbl_80570100;
