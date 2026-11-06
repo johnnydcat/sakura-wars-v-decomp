@@ -284,17 +284,17 @@ s32 fn_8006F794(u8 **arg0) {
     return (*p >> 5) & 7;
 }
 
+#pragma global_optimizer off
 s32 fn_8006F7E4(s32 *arg0, s32 arg1) {
     void fn_8000ED4C(void *, ...);
     extern u8 lbl_803E7C10[23];
     u8 *p;
-    s32 i;
-    s32 n;
-    s32 len;
-    s32 type;
     u8 v;
+    s32 i;
+    s32 type;
+    s32 len;
 
-    if (arg0 == NULL || arg0[0] == 0) {
+    if ((s32)arg0 == 0 || arg0[0] == 0) {
         fn_8000ED4C(lbl_803E7C10);
         return 0;
     }
@@ -309,15 +309,13 @@ s32 fn_8006F7E4(s32 *arg0, s32 arg1) {
                 arg0[1] = 0;
                 return 0;
             }
-            n = arg0[1];
-            if (n >= len) {
-                arg0[1] = n - len;
-                arg0[0] = (s32) (p + 1);
-            } else {
+            if (arg0[1] < len) {
                 break;
             }
+            arg0[1] -= len;
+            arg0[0] = (s32) (p + 1);
         }
     }
     return 0;
 }
-
+#pragma global_optimizer reset
