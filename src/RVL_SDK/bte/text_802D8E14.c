@@ -334,7 +334,7 @@ void fn_802D2DB0(u8 arg0, u16 arg1);
 void fn_802D2DD0(u8 arg0, u16 arg1);
 void fn_802D33B0(void);
 void fn_802D33C0(void);
-s32 fn_802D33D0(void);
+s32 fn_802D33D0();
 void fn_802D33E0(s32 arg0, ...);
 s32 fn_802D3430(s32 arg0);
 void fn_802D3500(void);
