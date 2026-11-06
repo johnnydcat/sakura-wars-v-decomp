@@ -1516,8 +1516,8 @@ void fn_803887BC(void *,void *,void *);
 extern s32 lbl_8056E500[];
 extern u8 lbl_8056EA30[48];
 extern f32 lbl_8056FB08;
-u8 *end;
 u8 *buf;
+u8 *end;
 s32 n;
 u16 *idx;
 void *p;
@@ -2956,7 +2956,7 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  extern s32 lbl_8056E500[];
  extern f32 lbl_80439BD8[4],lbl_80439BE8[4];
  extern f32 lbl_8056FB64,lbl_8056FB68,lbl_805758E8,lbl_805758F0;
- f32 angle,limit,scale,one,value,neg,ratio,length,dot;
+ f32 angle,limit,scale,one,value,neg,ratio,length,dot,zero;
  fn_8039E528(lbl_8056DC08,arg1);
  fn_803A1100(lbl_8056DC08+4,(f32*)(lbl_8056E558+0x50));
  length=fn_803A1194((f32*)(lbl_8056E558+0x50));
@@ -2967,15 +2967,16 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  lbl_8056DC08[3]=ratio;
  lbl_8056DC08[10]=fn_803A10FC(lbl_8056DC08+4,lbl_80439BD8);
  dot=fn_803A10FC(lbl_8056DC08+4,lbl_80439BE8);
- limit=lbl_8056DC08[7]*lbl_8056FB64;
  angle=lbl_8056DC08[10];
+ zero=lbl_805758F0;
  one=lbl_805758E8;
  scale=M2C_FIELD(arg0,f32*,0x3C);
+ limit=lbl_8056DC08[7]*lbl_8056FB64;
  lbl_8056DC08[11]=dot;
  lbl_8056DC08[12]=one;
  lbl_8056DC08[13]=scale;
  lbl_8056DC08[8]=limit;
- if(angle>lbl_805758F0) {
+ if(angle>zero) {
  value=(one/angle)*(scale*(lbl_8056FB68*angle+one));
  lbl_8056DC08[12]=value;
  if(value<limit) lbl_8056DC08[8]=value;
