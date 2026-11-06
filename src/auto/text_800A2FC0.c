@@ -16220,10 +16220,9 @@ void fn_800C4170(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" void fn_800C4224(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-void *end=(u8*)arg0+0x54;
-s32 remainder=arg2%3;
 void *node=M2C_FIELD(arg0,void**,0x50);
-while(node!=end) {
+s32 remainder=arg2%3;
+while(node!=(u8*)arg0+0x54) {
 if(M2C_FIELD(node,void**,0x14)==arg1 &&
 M2C_FIELD(node,void**,0x18)==(void*)arg3 &&
 M2C_FIELD(node,s32*,0x20)==arg4 &&
@@ -21400,13 +21399,11 @@ void *node;
 void *list;
 s32 id;
 u32 one = 1;
-u32 n;
 node=M2C_FIELD(M2C_FIELD(arg0,void **,0x50),void **,0x30);
 while(node) {
 if(arg1==1) {
 list=M2C_FIELD(arg0,void **,0x50);
-n = __cntlzw(M2C_FIELD(list,u32 *,0x34));
-if(((one << n) | (one >> (32 - n))) & 1) id=-1;
+if(__rlwnm(one, __cntlzw(M2C_FIELD(list,u32 *,0x34)), 31, 31)) id=-1;
 else id=M2C_FIELD(fn_800D85C8(list,M2C_FIELD(list,s32 *,0x1C)),s32 *,0x14);
 if(M2C_FIELD(node,s32 *,0x14)==id) fn_800D0DDC(arg0,M2C_FIELD(node,s32 *,0x14),1);
 else fn_800D0DDC(arg0,M2C_FIELD(node,s32 *,0x14),2);
