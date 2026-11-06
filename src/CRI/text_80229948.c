@@ -6557,10 +6557,10 @@ void fn_8023B294(void *arg0) {
  }
  n=M2C_FIELD(arg0,s32*,0x24);if(capacity<n)n=capacity;
  
-if(n==3) { p=M2C_FIELD(arg0,u8**,0x28);value=(p[2]|((p[1]|((p[0]|(M2C_FIELD(arg0,u32*,8)<<8))<<8))<<8));p+=3;M2C_FIELD(arg0,u8**,0x28)=p;M2C_FIELD(arg0,u32*,8)=value;M2C_FIELD(arg0,s32*,0xC)+=24;M2C_FIELD(arg0,s32*,0x24)-=3;}
-else if(n==2) { p=M2C_FIELD(arg0,u8**,0x28);value=(p[1]|((p[0]|(M2C_FIELD(arg0,u32*,8)<<8))<<8));p+=2;M2C_FIELD(arg0,u8**,0x28)=p;M2C_FIELD(arg0,u32*,8)=value;M2C_FIELD(arg0,s32*,0xC)+=16;M2C_FIELD(arg0,s32*,0x24)-=2;}
-else if(n==1) { p=M2C_FIELD(arg0,u8**,0x28);value=(p[0]|(M2C_FIELD(arg0,u32*,8)<<8));p+=1;M2C_FIELD(arg0,u8**,0x28)=p;M2C_FIELD(arg0,u32*,8)=value;M2C_FIELD(arg0,s32*,0xC)+=8;M2C_FIELD(arg0,s32*,0x24)-=1;}
-else if(n==4) { p=M2C_FIELD(arg0,u8**,0x28);value=(p[3]|((p[2]|((p[1]|((p[0]|(M2C_FIELD(arg0,u32*,8)<<8))<<8))<<8))<<8));p+=4;M2C_FIELD(arg0,u8**,0x28)=p;M2C_FIELD(arg0,u32*,8)=value;M2C_FIELD(arg0,s32*,0xC)+=32;M2C_FIELD(arg0,s32*,0x24)-=4;}
+if(n==3) { p=M2C_FIELD(arg0,u8**,0x28);value=M2C_FIELD(arg0,u32*,8);value=(value<<8)|*p++;value=(value<<8)|*p++;value=(value<<8)|*p++;M2C_FIELD(arg0,u8**,0x28)=p;M2C_FIELD(arg0,u32*,8)=value;M2C_FIELD(arg0,s32*,0xC)+=24;M2C_FIELD(arg0,s32*,0x24)-=3;}
+else if(n==2) { p=M2C_FIELD(arg0,u8**,0x28);value=M2C_FIELD(arg0,u32*,8);value=(value<<8)|*p++;value=(value<<8)|*p++;M2C_FIELD(arg0,u8**,0x28)=p;M2C_FIELD(arg0,u32*,8)=value;M2C_FIELD(arg0,s32*,0xC)+=16;M2C_FIELD(arg0,s32*,0x24)-=2;}
+else if(n==1) { p=M2C_FIELD(arg0,u8**,0x28);value=M2C_FIELD(arg0,u32*,8);value=(value<<8)|*p++;M2C_FIELD(arg0,u8**,0x28)=p;M2C_FIELD(arg0,u32*,8)=value;M2C_FIELD(arg0,s32*,0xC)+=8;M2C_FIELD(arg0,s32*,0x24)-=1;}
+else if(n==4) { p=M2C_FIELD(arg0,u8**,0x28);value=M2C_FIELD(arg0,u32*,8);value=(value<<8)|*p++;value=(value<<8)|*p++;value=(value<<8)|*p++;value=(value<<8)|*p++;M2C_FIELD(arg0,u8**,0x28)=p;M2C_FIELD(arg0,u32*,8)=value;M2C_FIELD(arg0,s32*,0xC)+=32;M2C_FIELD(arg0,s32*,0x24)-=4;}
 }
 s32 fn_8023B4D8(void *arg0, s32 arg1) {
     void fn_8023B294();
@@ -29556,6 +29556,9 @@ void *fn_8028AD60(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
 s32 fn_8028ADD4(void *arg0, u32 arg1) {
     u32 *p;
     u8 *owner;
