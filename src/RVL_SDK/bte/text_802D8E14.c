@@ -1846,6 +1846,9 @@ void fn_802DD25C(void *arg0, void *arg1) {
  fn_802D9560(&sp8);
 }
 
+#pragma push
+#pragma global_optimizer on
+#pragma dont_inline on
 void fn_802DD51C(void *arg0,void *arg1) {
 extern u8 lbl_8041ABA8[],lbl_804D8CA8[];
 extern s8 lbl_80570448;
@@ -1856,8 +1859,8 @@ void fn_802D9560(void**);
 u8 ev[10];
 void *packet;
 u8 *payload;
-u8 *msg=lbl_8041ABA8;
 u8 *name;
+u8 *msg=lbl_8041ABA8;
 packet=M2C_FIELD(arg1,void**,12);
 payload=(u8*)packet+M2C_FIELD(packet,u16*,4);
 if((u8)lbl_80570448>=5U) {
@@ -1869,7 +1872,10 @@ case 7:name=msg+0x1ac;break;
 case 8:name=msg+0x1c4;break;
 case 9:name=msg+0x1d8;break;
 case 2:name=msg+0x1f0;break;
-case 0:case 1:case 3:default:name=msg+0x200;break;
+case 0:name=msg+0x200;break;
+case 1:name=msg+0x200;break;
+case 3:name=msg+0x200;break;
+default:name=msg+0x200;break;
 }
 fn_802D87A0((void*)0x504,msg+0x2a8,(u32)name);
 }
@@ -1878,6 +1884,7 @@ switch(M2C_FIELD(arg0,u16*,0x10)) {
 case 8:ev[2]=payload[8];break;
 case 4:memcpy(ev+2,packet,8);break;
 case 6:ev[2]=payload[8];break;
+case 5:case 7:case 9:
 default:if((u8)lbl_80570448>=5U) {
 switch(M2C_FIELD(arg0,u16*,0x10)) {
 case 4:name=msg+0x16c;break;
@@ -1887,7 +1894,10 @@ case 7:name=msg+0x1ac;break;
 case 8:name=msg+0x1c4;break;
 case 9:name=msg+0x1d8;break;
 case 2:name=msg+0x1f0;break;
-case 0:case 1:case 3:default:name=msg+0x200;break;
+case 0:name=msg+0x200;break;
+case 1:name=msg+0x200;break;
+case 3:name=msg+0x200;break;
+default:name=msg+0x200;break;
 }
 fn_802D87A0((void*)0x504,msg+0x2cc,(u32)name);
 }break;
@@ -1898,6 +1908,7 @@ M2C_FIELD(lbl_804D8CA8,void (**)(u32,void*),0x224)(M2C_FIELD(arg0,u16*,0x10),ev)
 M2C_FIELD(arg0,u16*,0x10)=0;
 fn_802D9560(&packet);
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
@@ -8569,6 +8580,54 @@ void fn_802F73BC(u32 arg0) {
  fn_802FB348(arg0,1);
 }
 
+void fn_802F7458(void *arg0,s32 arg1,u16 arg2,u8 arg3,u8 arg4) {
+ void *fn_802F88B0(s32,u32);
+ void *fn_802F8904(u32);
+ void fn_802F8658(void*);
+ void fn_802FB52C(void*,s32,s32,s32,s32);
+ void fn_802FB9D4(void*,s32,s32);
+ void fn_802FD2C4(void*);
+ void *memcpy(void*,const void*,u32);
+ extern u8 lbl_804DC788[],lbl_8041EC90[],lbl_8041ECB0[];
+ u8 *p;
+ u16 v;
+ s32 x;
+ u8 y;
+ p=fn_802F88B0((s32)arg0,arg1);
+ if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,lbl_8041EC90,arg1,arg2);
+ if(!p) {
+  p=fn_802F8904(arg1);
+  if(!p) {
+   fn_802FB9D4(arg0,arg1,0);
+   fn_802FD2C4(arg0);
+   if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,lbl_8041ECB0);
+   return;
+  }
+  M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p[0];
+ }
+ memcpy(p+6,(u8*)arg0+0x62,6);
+ fn_802F8658(p);
+ M2C_FIELD(p,void**,0x6C)=arg0;
+ v=M2C_FIELD(p,u16*,0x12);
+ if(v<arg2) arg2=v;
+ M2C_FIELD(p,u16*,0x12)=arg2;
+ M2C_FIELD(p,u16*,0x14)=arg2;
+ if(((u8*)arg0)[0x72]==0) {
+  if(arg3==0) ((u8*)arg0)[0x72]=1;
+  else ((u8*)arg0)[0x72]=2;
+ }
+ if(arg3==0) { x=0; y=0; }
+ else if(((u8*)arg0)[0x72]==2) {
+  M2C_FIELD(p,u16*,0x98)=arg4;
+  if(arg4==0) p[0x24]=1;
+  v=M2C_FIELD(p,u16*,0x9C);
+  x=0xE0;
+  y=(u8)(v<7?v:7);
+  M2C_FIELD(p,u16*,0x9A)=y;
+ } else { x=0; y=0; }
+ fn_802FB52C(arg0,arg1,M2C_FIELD(p,u16*,0x12),x,y);
+}
+
 void fn_802F7608(void *arg0, s32 arg1, u16 arg2, u8 arg3, u8 arg4) {
     void *fn_802F88B0();
     void fn_802FB374(void *, s32);
@@ -9075,11 +9134,9 @@ struct RfFlowFields {
  u8 pad0[0xD]; u8 channel; u8 padE[0x2A]; u16 count; u8 pad3A[2]; u8 blocked; u8 paused; u8 pad3E[2]; u32 queued; u8 pad44[0x28]; void *link; u8 pad70[0x24]; u32 pending; u8 pad98[2]; u16 credits; u16 limit; u16 threshold;
 };
 void fn_802F8A64(void *arg0, s32 arg1, u32 arg2) {
-#pragma push
-#pragma global_optimizer on
 void fn_802FC264(void *,s32,u8); void fn_802FB6D4(s32,s32,s32); void fn_802D8780(void *,const void *);
 extern u8 lbl_804DC788[]; extern u8 lbl_8041F058[];
-u16 a,b,c; u8 channel; struct RfFlowFields *p=arg0; void *link=p->link;
+u16 a,b,c; u8 channel; void *next; struct RfFlowFields *p=arg0; void *link=p->link;
 if(link) {
 if(M2C_FIELD(link,u8 *,0x72)==2) {
 if(arg1) {
@@ -9100,11 +9157,10 @@ p->blocked=0; if(!p->paused) fn_802FB6D4((s32)link,p->channel,1);
 if(p->pending) {p->blocked=1;fn_802FB6D4((s32)link,p->channel,0);return;}
 if((p->queued>8000 || p->count>16) && !p->blocked) {
 if(lbl_804DC788[0x414]>=4) fn_802D8780((void *)0x90003,lbl_8041F058);
-p->blocked=1; fn_802FB6D4((s32)p->link,p->channel,0);
+next=p->link; channel=p->channel; p->blocked=1; fn_802FB6D4((s32)next,channel,0);
 }
 }
 }
-#pragma pop
 }
 #pragma pop
 void fn_802F8C30(void) {
