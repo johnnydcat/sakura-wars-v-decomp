@@ -5072,7 +5072,6 @@ void fn_802C7420(s32 chan, s32 result) {
 
 #pragma push
 #pragma dont_inline off
-#pragma global_optimizer off
 void fn_802C7580(s32 arg0,s32 arg1) {
 f64 fn_80223C80(f64);f64 fn_80224500(f64);
 void fn_802CC980(s32,...);
@@ -5178,7 +5177,6 @@ fn_802CC980((s32)msg+0x218,M2C_FIELD(state,s16*,0x87a),M2C_FIELD(state,s16*,0x87
 fn_802CC980((s32)msg+0x240,state[0x881],state[0x880]);
 }
 }
-#pragma global_optimizer reset
 #pragma pop
 
 #pragma push
@@ -7038,20 +7036,22 @@ extern s32 lbl_8056F638;
                 var_r29 = 1;
             }
         }
-        if (((s32) state[0x6E9] == 0) && (var_r29 == 1)) {
+        temp_r29_5=lbl_804AA480;
+        if (((s32) temp_r29_5[0x6E9] == 0) && (var_r29 == 1)) {
             var_r29 = 0x18;
             level = OSDisableInterrupts();
-            temp_r30 = state[0x6E5];
+            temp_r30 = temp_r29_5[0x6E5];
             OSRestoreInterrupts(level);
             if (temp_r30 == 3) {
                 var_r0_3 = 0xC8;
             } else {
                 var_r0_3 = 0x64;
             }
-            M2C_FIELD(state,s16*,0x74A) = var_r0_3;
+            temp_r29_5=lbl_804AA480;
+            M2C_FIELD(temp_r29_5,s16*,0x74A) = var_r0_3;
             level = OSDisableInterrupts();
-            state[0x6EB] = 0;
-            state[0x6EA] = 1;
+            temp_r29_5[0x6EB] = 0;
+            temp_r29_5[0x6EA] = 1;
             OSRestoreInterrupts(level);
             fn_802DBA3C(0, 1);
         }
