@@ -21329,7 +21329,7 @@ fail:
 #pragma dont_inline off
 void fn_80039524(void *arg0,s32 arg1,f32 dt) {
 void *fn_8003A98C(void *); void fn_8003A9C4(void *);
-void fn_800398CC(void *,void *,s32);
+s32 fn_800398CC(void *,void *,s32);
 M2C_UNK fn_8035EAF4(); M2C_UNK fn_8039E290(); M2C_UNK fn_8039E508();
 M2C_UNK fn_803A1018(); void fn_803A1100(s32,s32);
 s32 fn_80381544(f32);
