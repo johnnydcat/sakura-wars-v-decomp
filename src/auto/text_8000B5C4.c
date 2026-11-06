@@ -19294,6 +19294,18 @@ void fn_800440F4(void *arg0) {
 }
 
 #pragma global_optimizer on
+static inline f32 Interpolate80044218(void *self, void *key, f32 remain) {
+ f32 fn_800232F0(void *,s32,s32,f32,f32,f32);
+ u32 kind,mode;
+ f32 a,b,c;
+ c=ReadSwapF32(&M2C_FIELD(key,f32 *,0x14));
+ mode=M2C_FIELD(key,u32 *,0x18);
+ b=ReadSwapF32(&M2C_FIELD(key,f32 *,0x10));
+ a=ReadSwapF32(&M2C_FIELD(key,f32 *,0x10))-remain;
+ kind=M2C_FIELD(key,u32 *,0xC);
+ return fn_800232F0(self,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),a,b,c);
+}
+
 void fn_80044218(Unk80044218 *arg0, f32 farg0) {
 void fn_80044504(void *);
 s32 fn_80381544(f32);
