@@ -330,6 +330,7 @@ void fn_8020A5E0(s32 arg0) {
     fn_8020A5E8(arg0, 1);
 }
 
+#pragma opt_common_subs off
 void fn_8020A5E8(void *arg0, s32 arg1) {
 s32 fn_80095D1C(s32);
 M2C_UNK fn_80094348(s32,s32);
