@@ -2492,6 +2492,7 @@ else if(arg1[9]==4) fn_802D9108(0x17,arg0[0x15],(u32)(arg0+8));
 #pragma push
 #pragma cplusplus reset
 #pragma dont_inline on
+#pragma function_align 4
 void fn_802DDD78(u32 arg0,u32 arg1,u32 arg2,void *arg3) {
  extern u8 lbl_8041ABA8[],lbl_804D8CA8[];
  s16 *fn_802D5A20(s32);
@@ -5706,7 +5707,9 @@ void fn_802E7030(void *arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, void (*arg5
     rec = lbl_804D8ED8 + 0x1990;
     for (i = 0; i < 0x18; i++, rec += 0x3C) {
         if ((rec[0xE] & 0x80) && (u32)M2C_FIELD(rec, u16 *, 0xC) == (u32)arg1 && M2C_FIELD(rec, u32 *, 0) == (u32)arg3) {
-            if ((arg2 != 0 && M2C_FIELD(rec, u32 *, 4) == arg4) || (arg2 == 0 && M2C_FIELD(rec, u32 *, 8) == arg4)) goto found;
+            if (arg2 != 0 && M2C_FIELD(rec, u32 *, 4) == arg4) goto found;
+            if (arg2 != 0 || M2C_FIELD(rec, u32 *, 8) != arg4) continue;
+            goto found;
         }
     }
     rec = NULL;
@@ -5732,7 +5735,7 @@ found:
             q = M2C_FIELD(p, u32 **, 0);
             if (q != 0 && q[0] == 3) q[1] = 0;
         }
-        arg5(arg0, arg6, r);
+        ((void (*)(void *, void *, u8))arg5)(arg0, arg6, r);
         M2C_FIELD(p, void **, 4) = NULL;
     }
 }
