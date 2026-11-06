@@ -40,6 +40,23 @@ struct TagObj : ObjBase {
 
 extern const char lbl_803C01DC[];
 
+extern const f32 lbl_80573008;
+static inline f32 GaugeRatio801566A4(s16 *p, f32 hi, f32 lo) {
+    f32 fn_80381560(s32);
+    s32 maximum = p[0];
+    f32 ratio;
+    if (maximum <= 0) {
+        ratio = lbl_80573008;
+    } else {
+        s32 current = p[1];
+        f32 denom = fn_80381560(maximum);
+        ratio = fn_80381560(current) / denom;
+        if (ratio > hi) ratio = hi;
+        if (ratio < lo) ratio = lo;
+    }
+    return ratio;
+}
+
 
 void fn_80153758(s32 arg0) {
     M2C_UNK fn_8014F2FC(s32);
@@ -806,6 +823,7 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
     Rect801566A4 rect;
     u32 tagA, tagB, tagC, tagD;
     s32 offset;
+    s32 current;
     s32 i;
     s32 count;
     s32 idx;
@@ -830,9 +848,11 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
                 s32 maximum = M2C_FIELD(arg1, s16 *, 0x6C);
                 if (maximum <= 0) ratio = lbl_80573008;
                 else {
-                    s32 current = M2C_FIELD(arg1, s16 *, 0x6E);
-                    f32 denom = fn_80381560(maximum);
-                    ratio = fn_80381560(current) / denom;
+                    current = M2C_FIELD(arg1, s16 *, 0x6E);
+                    {
+                        f32 denom = fn_80381560(maximum);
+                        ratio = fn_80381560(current) / denom;
+                    }
                     if (ratio > hi) ratio = hi;
                     if (ratio < lo) ratio = lo;
                 }
@@ -842,9 +862,11 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
                 s32 maximum = M2C_FIELD(arg1, s16 *, 0x72);
                 if (maximum <= 0) ratio = lbl_80573008;
                 else {
-                    s32 current = M2C_FIELD(arg1, s16 *, 0x74);
-                    f32 denom = fn_80381560(maximum);
-                    ratio = fn_80381560(current) / denom;
+                    current = M2C_FIELD(arg1, s16 *, 0x74);
+                    {
+                        f32 denom = fn_80381560(maximum);
+                        ratio = fn_80381560(current) / denom;
+                    }
                     if (ratio > hi) ratio = hi;
                     if (ratio < lo) ratio = lo;
                 }
@@ -867,9 +889,11 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
                 s32 maximum = M2C_FIELD(*arg2, s16 *, 0x6C);
                 if (maximum <= 0) ratio = lbl_80573008;
                 else {
-                    s32 current = M2C_FIELD(*arg2, s16 *, 0x6E);
-                    f32 denom = fn_80381560(maximum);
-                    ratio = fn_80381560(current) / denom;
+                    current = M2C_FIELD(*arg2, s16 *, 0x6E);
+                    {
+                        f32 denom = fn_80381560(maximum);
+                        ratio = fn_80381560(current) / denom;
+                    }
                     if (ratio > hi) ratio = hi;
                     if (ratio < lo) ratio = lo;
                 }
@@ -879,9 +903,11 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
                 s32 maximum = M2C_FIELD(*arg2, s16 *, 0x72);
                 if (maximum <= 0) ratio = lbl_80573008;
                 else {
-                    s32 current = M2C_FIELD(*arg2, s16 *, 0x74);
-                    f32 denom = fn_80381560(maximum);
-                    ratio = fn_80381560(current) / denom;
+                    current = M2C_FIELD(*arg2, s16 *, 0x74);
+                    {
+                        f32 denom = fn_80381560(maximum);
+                        ratio = fn_80381560(current) / denom;
+                    }
                     if (ratio > hi) ratio = hi;
                     if (ratio < lo) ratio = lo;
                 }
