@@ -44,6 +44,7 @@ static inline s32 ScriptPositive12240(ScriptValue12240 *v) {
     return result;
 }
 extern "C" void fn_8007655C(void*, f32);
+#pragma global_optimizer off
 static inline void Reset12240(void *self,f32 value) {
     M2C_FIELD(self,s32*,0xB0)=0;
     fn_8007655C(self,value);
