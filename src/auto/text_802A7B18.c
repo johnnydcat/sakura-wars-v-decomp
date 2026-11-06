@@ -4,17 +4,7 @@
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
 #pragma cplusplus reset
 typedef struct StreamPair92E0 { u32 a,b; } StreamPair92E0;
-void fn_802A8290(void *, s32);
-static inline void ReleaseChannels92E0(u8 *obj) {
-    s32 i;
-    u8 *ch;
-    for (ch = obj, i = 0; i < M2C_FIELD(obj, s32 *, 0x810); ch += 0x34, i++) {
-        if (M2C_FIELD(ch, s32 *, 0x818)) {
-            fn_802A8290(M2C_FIELD(obj, void **, 0x804), M2C_FIELD(ch, s32 *, 0x818));
-            M2C_FIELD(ch, void **, 0x818) = 0;
-        }
-    }
-}
+
 typedef struct StreamChannel92E0 { u8 *data; s32 w4,w8,wC,w10,w14,w18,w1C,w20; u16 s24,s26,s28,s2A,s2C,s2E,s30; } StreamChannel92E0;
 #pragma push
 #pragma global_optimizer off
