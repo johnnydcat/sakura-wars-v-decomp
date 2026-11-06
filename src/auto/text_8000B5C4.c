@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Dialog80066FA4 { u8 pad[0xF4]; void *controls[19]; } Dialog80066FA4;
 extern u8 lbl_803E74C0[];
 extern f32 lbl_803E74B0[4];
 extern s8 lbl_8056FDD8;
@@ -26365,6 +26366,7 @@ void fn_80057704(void *arg0) {
 }
 
 #pragma dont_inline off
+#pragma global_optimizer off
 s32 fn_80057884(void *arg0) {
 void *fn_8001FE80(void*,s32);
 M2C_UNK fn_8036AF20(s32,s32);
@@ -26402,6 +26404,7 @@ fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),s32*,0x20),ABDA_SWAP32(frame2)
 M2C_FIELD(arg0,u32*,0)&=0xBFFFFFFF;
 return lbl_805715B0!=M2C_FIELD(arg0,f32*,0x38);
 }
+#pragma global_optimizer reset
 #pragma dont_inline reset
 
 void *fn_80057E08(void *arg0, s32 arg1) {
