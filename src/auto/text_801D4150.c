@@ -1,5 +1,6 @@
 /* Functions from 0x801D4150 to 0x801D6D70, found by decomp-toolkit. */
 #include "common.h"
+static inline f32 InterpolateEntry(f32 end, f32 start, f32 t) { return t * (end - start) + start; }
 s32 strlen(const char *);
 s32 fn_803ACD98(void **, const char *, s32, s32);
 void fn_8037D0E8(void *, s32);
@@ -677,6 +678,7 @@ u32 fn_801D6838(void *arg0, f32 farg0) {
     return color;
 }
 
+#pragma optimization_level 3
 u32 fn_801D6934(void *arg0) {
     u32 fn_803A0C8C(u32, u32, f32);
     extern M2C_UNK lbl_8043B210[24];
@@ -698,7 +700,7 @@ u32 fn_801D6934(void *arg0) {
     t = M2C_FIELD(arg0, f32 *, 0xC4);
     return fn_803A0C8C(0xFF5B5BCC, 0xFFC62A7E, t < 30.0f ? t / 30.0f : (60.0f - t) / 30.0f);
 }
-
+#pragma optimization_level reset
 void fn_801D6A14(Obj801D4150 *arg0, f32 arg1) {
     M2C_UNK fn_80096C94(s32);
     extern const f32 lbl_80573B88;
