@@ -1561,16 +1561,16 @@ void fn_802DDA94(void) {
  void *fn_802F69F8(s32,s32);
  M2C_UNK memset(void *,s32,s32);
  extern u8 lbl_804D8CA8[],lbl_804DBB98[],lbl_804DBFA0[];
- BteLinkReport data; u8 count=0; u8 *b; u8 *a; u8 *out; u32 i; u8 *entry; void *link; u8 *channel; u8 id; s32 offset;
+ u16 data[15]; u8 count=0; u8 *b; u8 *a; u8 *out; u32 i; u8 *entry; void *link; u8 *channel; u8 id; s32 offset; u16 first,second;
 
- memset(&data,0,30);
+ memset(data,0,30);
  b=lbl_804DBB98; a=lbl_804D8CA8;
  for(i=0;i<16;i++) {
  entry=a+(u8)i*32;
  if(entry[0x28] && entry[0x2C]==3) {
  id=entry[0x26];
  offset=count*6;
- out=(u8*)&data+offset;
+ out=(u8*)data+offset;
  out[6]=id;
  link=fn_802F69F8(0,M2C_FIELD(b+id*0x34,u16 *,0x16));
  if(link) {
@@ -1583,10 +1583,12 @@ void fn_802DDA94(void) {
  count++;
  }
  }
- data.first=M2C_FIELD(lbl_804DBFA0,u16 *,4);
- data.second=M2C_FIELD(lbl_804DBFA0,u16 *,2);
- data.count=count;
- M2C_FIELD(lbl_804D8CA8,void (**)(s32,void *),0x224)(15,&data);
+ first=M2C_FIELD(lbl_804DBFA0,u16 *,4);
+ second=M2C_FIELD(lbl_804DBFA0,u16 *,2);
+ data[0]=first;
+ data[1]=second;
+ data[2]=count;
+ M2C_FIELD(lbl_804D8CA8,void (**)(s32,void *),0x224)(15,data);
 }
 #pragma pop
 
@@ -2086,6 +2088,7 @@ loop:
 }
 
 #pragma dont_inline on
+#pragma global_optimizer off
 void *fn_802E0CF8(void *arg0) {
 M2C_UNK memset(void*,s32,s32); void *memcpy(void*,const void*,u32);
 u16 fn_802DFC58(void*); void *fn_802E0F58(void); s16 *fn_802E35DC(void*);
@@ -2101,6 +2104,7 @@ memcpy(p+0x1C,arg0,6); M2C_FIELD(p,s16*,0x18)=fn_802DFC58(arg0);
 M2C_FIELD(p,u32*,0xC)=M2C_FIELD(lbl_804D8ED8,u32*,0x1974)++;
 return p;
 }
+#pragma global_optimizer reset
 #pragma dont_inline off
 
 void *fn_802E0ED0(void *arg0) {
@@ -3616,9 +3620,9 @@ u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
+packet=0;
+data=0;
 status=arg0[0];
-packet=NULL;
-data=NULL;
 M2C_FIELD(lbl_804D89B0,u16*,0x80)=arg0[1];
 opcode=arg0[2]+(arg0[3]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
@@ -5215,7 +5219,7 @@ event4:
 
 #pragma push
 #pragma dont_inline on
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802F521C(s32 arg0) {
  extern char lbl_8041EAFC[],lbl_8041EB10[];
  void *fn_802D64E0(void*);
