@@ -126,7 +126,7 @@ void *fn_801D9DC4(void *arg0, s32 arg1) {
     M2C_UNK fn_80093D04(void *, s32);
     M2C_UNK fn_80017884(void *);
     M2C_UNK fn_80215728(void *, void *, s32, s32);
-    M2C_UNK fn_801D9E6C(void *);
+    void fn_801D9E6C(void *);
     void *fn_801D9D4C(void *, s32);
     extern M2C_UNK lbl_80408008[26];
 
@@ -154,7 +154,7 @@ void fn_801D9E48(void *arg0) {
 #pragma auto_inline off
 #pragma cplusplus on
 #pragma global_optimizer off
-extern "C" M2C_UNK fn_801D9E6C(void *arg0) {
+extern "C" void fn_801D9E6C(void *arg0) {
     ActorOwner *self = (ActorOwner *)arg0;
     if (self->child94) { self->child94->v11(); self->child94 = 0; }
     if (self->child98) { self->child98->v11(); self->child98 = 0; }
@@ -259,7 +259,7 @@ extern "C" void fn_801DA120(void *arg0) {
  void fn_800972B8(void*,s32,void*,s32,s32);
  void *fn_80098C14(void*,void*,void*,s32);
  void *fn_800B82D0(void*,void*,void*,void*);
- M2C_UNK fn_801D9E6C(void*);
+ void fn_801D9E6C(void*);
  void fn_801D9E48(void*);
  void *fn_801D6E34(void*,void*);
  void fn_801D6F6C(void*,void*,s32);
@@ -366,7 +366,7 @@ void fn_801DA574(void *arg0) {
 #pragma use_lmw_stmw reset
 
 void fn_801DA690(void *arg0) {
-    M2C_UNK fn_801D9E6C(void *);
+    void fn_801D9E6C(void *);
     M2C_UNK fn_8009429C(void *, s32 *);
     s32 sp8;
 
