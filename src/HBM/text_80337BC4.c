@@ -17,7 +17,7 @@ return (s32)(1000.0f*result);
 }
 scaled=(f32)scale;
 base=(f32)value;
-result=(f32)fn_8022458C(2.0,(base+scaled*lbl_80426128[key])/78642000.0f);
+result=(f32)fn_8022458C(2.0,(scaled*lbl_80426128[key]+base)/78642000.0f);
 return (s32)(1000.0f*result);
 }
 #pragma pop
@@ -1525,14 +1525,14 @@ void fn_8033AC50(void *arg0,void *arg1) {
 MidiTrack *track=arg1;
 void fn_80339980(void *,u8 *);
 u32 fn_802158B4(f32);
-u8 message[3]; const u8 *constants=lbl_803D8570;
+u8 message[3]; MidiDoubleBits unsignedValue,signedValue; const u8 *constants=lbl_803D8570;
 u8 b=*track->cursor;
 if(b>=0x80) {track->status=b;track->cursor++;}
 switch(track->status) {
 case 0xf0:case 0xf7: {
-u8 b=*track->cursor;u32 length=b&0x7f;
+s32 length;u8 b=*track->cursor;length=b&0x7f;
 while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}
-track->cursor=track->cursor+1+length;break;
+track->cursor+=1;track->cursor+=length;break;
 }
 case 0xff:
 b=*track->cursor;track->cursor++;
@@ -1545,11 +1545,13 @@ track->cursor++;
 value=*track->cursor<<8;track->cursor++;
 value=(value+*track->cursor)<<8;track->cursor++;
 value+=*track->cursor;track->cursor++;
-track->tempo=*(f32*)(constants+0)/(f32)value;
-track->tick=fn_802158B4(*(f32*)(constants+4)*(*(f32*)(constants+8)/((*(f32*)(constants+12)/track->tempo)/(f32)track->sequence->division)));
+unsignedValue.words.hi=0x43300000;unsignedValue.words.lo=value;
+track->tempo=*(f32*)(constants+0)/(f32)(unsignedValue.value-*(f64*)(constants+16));
+signedValue.words.hi=0x43300000;signedValue.words.lo=(u32)(s32)track->sequence->division^0x80000000;
+track->tick=fn_802158B4(*(f32*)(constants+4)*(*(f32*)(constants+8)/((*(f32*)(constants+12)/track->tempo)/(f32)(signedValue.value-*(f64*)(constants+24)))));
 break;
 }
-default: {u8 b=*track->cursor;u32 length=b&0x7f;while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}track->cursor=track->cursor+1+length;break;}
+default: {s32 length;u8 b=*track->cursor;length=b&0x7f;while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}track->cursor+=1;track->cursor+=length;break;}
 }
 break;
 default:
