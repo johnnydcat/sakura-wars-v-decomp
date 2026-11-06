@@ -2446,7 +2446,7 @@ extern "C" void fn_8032AB60(VNode8032A *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" u64 fn_8032B1C0(void *);
-extern "C" void fn_80325CD0(u64 *, void *, s32 *);
+
 extern "C" void fn_8032ABF0(VNode8032A *arg0, void *arg1) {
     s32 color;
     u64 ret;
