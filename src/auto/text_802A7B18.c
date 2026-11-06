@@ -1,5 +1,6 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ChannelSlotAAD60 { u8 pad[0x818]; s32 value; } ChannelSlotAAD60;
 #pragma cplusplus on
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
 #pragma cplusplus reset
@@ -846,16 +847,18 @@ void *fn_802A8CA0(void *arg0) {
     extern u8 lbl_805701C0;
     Self *self;
     s32 zero;
+    u8 *vtbl;
     void *list;
 
     self = arg0;
     fn_80298840(self);
     zero = 0;
+    vtbl = lbl_80415E00;
     list = &self->head;
-    M2C_FIELD(self, void **, 0) = lbl_80415E00;
+    M2C_FIELD(self, void **, 0) = vtbl;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
-    M2C_FIELD(self, void **, 0xBC) = lbl_80415E00 + 0x24;
+    M2C_FIELD(self, void **, 0xBC) = vtbl + 0x24;
     M2C_FIELD(self, u8 *, 0x100) = zero;
     M2C_FIELD(self, u8 *, 0x101) = zero;
     M2C_FIELD(self, s32 *, 0x158) = zero;
@@ -876,7 +879,7 @@ void *fn_802A8CA0(void *arg0) {
         lbl_805701C0 = 1;
     }
     fn_8029CC20(&self->count, self->pool, 0x680, 0x34);
-    return arg0;
+    return self;
 }
 
 void *fn_802A8D90(void *arg0, s32 arg1) {
@@ -1020,9 +1023,11 @@ extern "C" M2C_UNK fn_802AC3E0(s32, s32);
 extern "C" M2C_UNK fn_802AD4A0(s32);
 extern "C" M2C_UNK fn_802AD1B0(s32);
 extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    u8 *q;
     s32 c;
     s32 b;
     s32 a;
+    s32 p;
 
     fn_803519D0(fn_802A7B20() + 0x354);
     M2C_FIELD(arg0, s32 *, 0x808) = arg1;
@@ -1032,24 +1037,20 @@ extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, u8 *, 0x105) = 0;
     M2C_FIELD(arg0, u8 *, 0x106) = 0;
     M2C_FIELD(arg0, u8 *, 0x101) = 1;
-    {
-        u8 *p = (u8 *)arg0;
-        if (p != 0) {
-            p = (u8 *)arg0 + 0xB4;
-        }
-        fn_802A7F50(fn_802A7B20(), (s32)p);
+    p = arg0;
+    if (arg0 != 0) {
+        p = arg0 + 0xB4;
     }
-    {
-        u8 *q = (u8 *)arg0 + 0x154;
-        a = M2C_FIELD(arg0, s32 *, 0x808);
-        b = M2C_FIELD(arg0, s32 *, 0x14C);
-        c = M2C_FIELD(arg0, s32 *, 0x150);
-        M2C_FIELD(q, s32 *, 0x10) = arg0;
-        M2C_FIELD(q, s32 *, 0x14) = a;
-        M2C_FIELD(q, s32 *, 0x18) = b;
-        M2C_FIELD(q, s32 *, 0x1C) = c;
-        fn_802AC070(fn_802ABEE0(), (s32)q, 1);
-    }
+    fn_802A7F50(fn_802A7B20(), p);
+    q = (u8 *)arg0 + 0x154;
+    a = M2C_FIELD(arg0, s32 *, 0x808);
+    b = M2C_FIELD(arg0, s32 *, 0x14C);
+    c = M2C_FIELD(arg0, s32 *, 0x150);
+    M2C_FIELD(q, s32 *, 0x10) = arg0;
+    M2C_FIELD(q, s32 *, 0x14) = a;
+    M2C_FIELD(q, s32 *, 0x18) = b;
+    M2C_FIELD(q, s32 *, 0x1C) = c;
+    fn_802AC070(fn_802ABEE0(), (s32)q, 1);
     fn_80351AB0(fn_802A7B20() + 0x354);
     return 1;
 }
@@ -1443,7 +1444,7 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
     s32 fn_802AF000();
     void *fn_802AF1B0(s32, s32, s32, s32, void *, void *);
     void fn_802AB250(s32, u32, void *);
-    register s32 level;
+    s32 level;
     u8 *entry;
     u8 *start;
     s32 i;
@@ -1752,13 +1753,14 @@ else { s32 index = entry[0x10+j]; if(index>=16) p=0; else p=(u32)arg0 + index*0x
     } else fn_802AAD60(arg0,arg1);
 }
 
-void fn_802AAD60(void *arg0, register s32 arg1) {
+void fn_802AAD60(void *arg0, s32 arg1) {
     M2C_UNK fn_802ADC90(void *, s32, s32, s32);
-    register s32 i;
     unsigned level;
     char *entry;
     register s32 j;
     void *obj;
+    s32 i;
+    s32 buffer;
 
     level = OSDisableInterrupts();
     entry = (char *) arg0 + 0xB58;
@@ -1767,7 +1769,15 @@ void fn_802AAD60(void *arg0, register s32 arg1) {
             obj = M2C_FIELD(entry, void **, 4);
             if (obj != NULL) {
                 for (i = 0; i < M2C_FIELD(entry, s32 *, 0xC); i++) {
-                    fn_802ADC90(obj, i, *GetChannelSlot(arg0, entry, i), M2C_FIELD(arg0, s32 *, 0xF0) + arg1 * M2C_FIELD(arg0, s32 *, 0xE8));
+                    s32 *slot;
+                    if (i >= 2) slot = NULL;
+                    else {
+                        s32 index = (u8)entry[0x10+i];
+                        if (index >= 16) slot = NULL;
+                        else slot = (s32 *)((u32)arg0 + (index * 0x34 + 0x818));
+                    }
+                    buffer = M2C_FIELD(arg0, s32 *, 0xF0) + arg1 * M2C_FIELD(arg0, s32 *, 0xE8);
+                    fn_802ADC90(obj,i,*slot,buffer);
                 }
             }
         }
