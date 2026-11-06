@@ -1961,6 +1961,28 @@ void fn_802C2B90(s32 arg0, s32 arg1) {
     }
 }
 
+void fn_802C2BE0(s32 arg0,u32 arg1,s16 *arg2) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+void *p=lbl_804A6CD0[arg0];
+s32 level=OSDisableInterrupts();
+if(arg2) {
+switch(arg1) {
+case 0:
+arg2[0]=M2C_FIELD(p,s16 *,0x87A)-M2C_FIELD(p,s16 *,0x874);
+arg2[1]=M2C_FIELD(p,s16 *,0x87C)-M2C_FIELD(p,s16 *,0x876);
+arg2[2]=M2C_FIELD(p,s16 *,0x87E)-M2C_FIELD(p,s16 *,0x878);
+break;
+case 1:
+arg2[0]=M2C_FIELD(p,s16 *,0x894)-M2C_FIELD(p,s16 *,0x88E);
+arg2[1]=M2C_FIELD(p,s16 *,0x896)-M2C_FIELD(p,s16 *,0x890);
+arg2[2]=M2C_FIELD(p,s16 *,0x898)-M2C_FIELD(p,s16 *,0x892);
+break;
+}
+}
+OSRestoreInterrupts(level);
+}
+
 void fn_802C2CC0(s32 arg0, s32 arg1) {
     extern void *lbl_804A6CD0[];
     void fn_802DE0D0(u8);
