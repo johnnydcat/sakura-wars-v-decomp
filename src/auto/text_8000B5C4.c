@@ -41887,10 +41887,10 @@ extern u8 lbl_8056EE18, lbl_8056EE20, lbl_8056EE28, lbl_8056EE30, lbl_8056EE38;
 extern u8 lbl_8056EE40, lbl_8056EE48, lbl_8056EE50, lbl_8056EE58, lbl_8056EE60;
 extern u8 lbl_8056EE68, lbl_8056EE70, lbl_8056EE78, lbl_8056EE80, lbl_8056EE88;
 extern u8 lbl_8056EE90, lbl_8056EE98, lbl_8056EEA0, lbl_8056EEA8, lbl_8056EEB0, lbl_8056EEB8;
-u8 *table;
+
 s32 a2[2], a0[2], a1[2];
 
-table = lbl_8043BB28;
+
 fn_800636FC(arg0, arg1, arg2, arg3);
 M2C_FIELD(arg0, void **, 0x10) = lbl_803E79AC;
 M2C_FIELD(arg0, u32 *, 0) = 0x4353444D;
@@ -41898,7 +41898,7 @@ M2C_FIELD(arg0, s32 *, 0x160) = 0;
 {
 void *obj;
 obj = fn_8001787C(0x140);
-if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E6A, (s32) &lbl_8056EDD0, &((const Unk80065930 *) table)[0], 2, 1);
+if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E6A, (s32) &lbl_8056EDD0, (const Unk80065930 *)lbl_8043BB28, 2, 1);
 M2C_FIELD(arg0, void **, 0x15C) = obj;
 if (lbl_8056FDF8 == 0) {
 a0[0] = 0; a0[1] = 1;
@@ -42009,7 +42009,7 @@ if (obj) fn_80064BD8(obj, (s32) arg0, -1, (s32) &lbl_8056EDC8);
 {
 void *obj;
 obj = fn_8001787C(0x140);
-if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E7E, (s32) &lbl_8056EE50, (const Unk80065930 *) (table + 0x18), 5, 1);
+if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E7E, (s32) &lbl_8056EE50, (const Unk80065930 *) selectionOptions8006CD08, 5, 1);
 M2C_FIELD(arg0, void **, 0x10C) = obj;
 }
 {
@@ -42039,13 +42039,13 @@ M2C_FIELD(arg0, void **, 0x11C) = obj;
 {
 void *obj;
 obj = fn_8001787C(0x140);
-if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E79, (s32) &lbl_8056EE78, (const Unk80065930 *) (table + 0x58), 2, 1);
+if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E79, (s32) &lbl_8056EE78, (const Unk80065930 *) selectionMode8006CD08, 2, 1);
 M2C_FIELD(arg0, void **, 0x120) = obj;
 }
 {
 void *obj;
 obj = fn_8001787C(0x140);
-if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E78, (s32) lbl_803E7808, (const Unk80065930 *) (table + 0x70), 8, 1);
+if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E78, (s32) lbl_803E7808, (const Unk80065930 *) selectionBlend8006CD08, 8, 1);
 M2C_FIELD(arg0, void **, 0x124) = obj;
 }
 {
