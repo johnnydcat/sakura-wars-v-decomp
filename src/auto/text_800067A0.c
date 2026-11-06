@@ -1051,7 +1051,7 @@ if(&a.obj!=NULL){obj=a.obj; if(obj){count=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj
 t=fn_800094F8()!=0; b.obj=0; b.value.i=t; b.type=0; fn_800A6BDC(3,12,&b);
 if(&b.obj!=NULL){obj=b.obj; if(obj){count=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=count;if(!count)fn_8037D0E8(obj,0);}}
 c.value.f=lbl_803B32D4[x][y]; c.obj=0; c.type=1; fn_800A6BDC(3,9,&c);
-if(&c.obj==NULL) return; obj=c.obj; if(!obj) return; count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count) return; fn_8037D0E8(obj,0);
+if(&c.obj!=NULL){obj=c.obj; if(obj){count=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=count;if(!count)fn_8037D0E8(obj,0);}}
 }
 
 #pragma dont_inline on
