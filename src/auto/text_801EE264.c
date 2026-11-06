@@ -1,6 +1,7 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
+typedef struct RouteWords7ADC { u32 words[10]; } RouteWords7ADC;
 typedef struct { s32 x, y, z, w; } MoveVector3848;
 extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
@@ -3370,7 +3371,8 @@ extern f32 lbl_80574598;
 void fn_801F7FE8(void *);
 void fn_801F7A9C(void *);
 void fn_801F7588(s32 arg0, s32 arg1, s32 arg2) {
-    struct { f32 x, y, z; } pos;
+    f32 pos[3];
+    s32 *p;
 
     fn_801F7A9C((void *)arg0);
     M2C_FIELD(arg0, s32 *, 0x5C) = arg1;
@@ -3418,35 +3420,36 @@ void fn_801F7588(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0x64);
     } else {
         M2C_FIELD(arg0, s32 *, 0x8C) = 1;
-        fn_801F52EC(M2C_FIELD(arg0, s32 *, 0x34), (s32)&pos);
+        p = (s32 *)pos;
+        fn_801F52EC(M2C_FIELD(arg0, s32 *, 0x34), (s32)p);
         switch (arg2) {
         case 0:
-            if (pos.x < lbl_8057458C) {
+            if (pos[0] < lbl_8057458C) {
                 M2C_FIELD(arg0, s32 *, 0x60) = 0xC;
-            } else if (pos.x > lbl_80574590) {
+            } else if (pos[0] > lbl_80574590) {
                 M2C_FIELD(arg0, s32 *, 0x60) = 0xD;
             } else {
                 M2C_FIELD(arg0, s32 *, 0x60) = 0xB;
             }
             break;
         case 1:
-            if (pos.x < lbl_80574594) {
+            if (pos[0] < lbl_80574594) {
                 M2C_FIELD(arg0, s32 *, 0x60) = 0xD;
-            } else if (pos.z < lbl_80574598) {
+            } else if (pos[2] < lbl_80574598) {
                 M2C_FIELD(arg0, s32 *, 0x60) = 0xB;
             } else {
                 M2C_FIELD(arg0, s32 *, 0x60) = 3;
             }
             break;
         case 2:
-            if (pos.z > lbl_80574594) {
+            if (pos[2] > lbl_80574594) {
                 M2C_FIELD(arg0, s32 *, 0x60) = 1;
             } else {
                 M2C_FIELD(arg0, s32 *, 0x60) = 0xF;
             }
             break;
         case 3:
-            if (pos.z > lbl_80574594) {
+            if (pos[2] > lbl_80574594) {
                 M2C_FIELD(arg0, s32 *, 0x60) = 1;
             } else {
                 M2C_FIELD(arg0, s32 *, 0x60) = 0x13;
@@ -3511,9 +3514,9 @@ s32 fn_801E7ABC(s32); void fn_801F52EC(s32,s32);
 f32 fn_80377728(void*,void*); M2C_UNK fn_803A1010();
 extern const f32 lbl_803C7AF8[];
 extern const f32 lbl_80574578,lbl_8057457C,lbl_8057459C,lbl_805745A0;
-RouteNode7ADC other;
+RouteNode7ADC node,other;
 f32 point[4],position[4],goal[4],candidate[4];
-const RouteNode7ADC *table; s32 i,index,current,newGoal; f32 distance,best;
+const RouteNode7ADC *table; s32 i,index,current,newGoal; f32 distance,best,x,z;
 const u8 *base=(const u8*)lbl_803C7AF8;
 switch(arg1) {
 case 0: table=(const RouteNode7ADC*)(base+16); break;
@@ -3524,10 +3527,10 @@ case 4: table=(const RouteNode7ADC*)(base+2616); break;
 case 5: table=(const RouteNode7ADC*)(base+3336); break;
 default: M2C_FIELD(arg0,u32*,4)|=0x40000000; return;
 }
-{
-RouteNode7ADC node=table[M2C_FIELD(arg0,s32*,0x68)];
+node=table[M2C_FIELD(arg0,s32*,0x68)];
+x=node.x; z=node.z;
 *(u32*)&point[0]=0; *(u32*)&point[2]=0; *(u32*)&point[1]=0; *(u32*)&point[3]=0;
-point[0]=node.x; point[2]=node.z;
+point[0]=x; point[2]=z;
 ((M2C_UNK(*)(void*,void*))fn_803A1010)((u8*)arg0+0x4C,point);
 if(fn_80377728((u8*)arg0+0x3C,(u8*)arg0+0x4C)>lbl_8057459C) { M2C_FIELD(arg0,s32*,0x7C)=0; return; }
 M2C_FIELD(arg0,s32*,0x7C)=1; if(M2C_FIELD(arg0,s32*,0x68)==M2C_FIELD(arg0,s32*,0x60)) M2C_FIELD(arg0,s32*,0x80)=1;
@@ -3539,7 +3542,7 @@ newGoal=M2C_FIELD(arg0,s32*,0x64); M2C_FIELD(arg0,s32*,0x84)=1; if(newGoal!=M2C_
 }
 if(M2C_FIELD(arg0,s32*,0x80)==0) {
 *(u32*)&goal[0]=0; *(u32*)&goal[1]=0; *(u32*)&goal[2]=0; *(u32*)&goal[3]=0;
-goal[0]=table[M2C_FIELD(arg0,s32*,0x60)].x; goal[2]=table[M2C_FIELD(arg0,s32*,0x60)].z;
+{ const RouteNode7ADC *dest=table+M2C_FIELD(arg0,s32*,0x60); goal[0]=dest->x; goal[2]=dest->z; }
 best=lbl_805745A0;
 M2C_FIELD(arg0,s32*,0x70)=M2C_FIELD(arg0,s32*,0x6C); M2C_FIELD(arg0,s32*,0x6C)=M2C_FIELD(arg0,s32*,0x68); M2C_FIELD(arg0,s32*,0x68)=-1;
 for(i=0;i<6;i++) {
@@ -3571,10 +3574,10 @@ if(index==M2C_FIELD(arg0,s32*,0x60)) { M2C_FIELD(arg0,s32*,0x68)=M2C_FIELD(arg0,
 if(index<0) { if(M2C_FIELD(arg0,s32*,0x68)<0) M2C_FIELD(arg0,u32*,4)|=0x40000000; return; }
 if(index!=M2C_FIELD(arg0,s32*,0x70)) {
 other=table[index];
-candidate[0]=other.x; candidate[1]=lbl_80574578; candidate[2]=other.z; candidate[3]=lbl_8057457C;
+z=other.z; x=other.x;
+candidate[0]=x; candidate[1]=lbl_80574578; candidate[2]=z; candidate[3]=lbl_8057457C;
 distance=fn_80377728(candidate,goal);
 if(distance<best) { best=distance; M2C_FIELD(arg0,s32*,0x68)=index; }
-}
 }
 }
 }
