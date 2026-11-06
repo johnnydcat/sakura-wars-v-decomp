@@ -1449,16 +1449,20 @@ s32 fn_802ED63C(void) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     void *p;
+    u16 v2;
+    u16 v4;
 
     p = fn_802D5BC0(2);
     if (p == NULL) {
         return 0;
     }
-    M2C_FIELD(p, u16 *, 2) = 3;
-    M2C_FIELD(p, u16 *, 4) = 0;
-    M2C_FIELD(p, u8 *, 8) = 3;
+    v2 = 3;
+    v4 = 0;
+    M2C_FIELD(p, u16 *, 2) = v2;
+    M2C_FIELD(p, u16 *, 4) = v4;
+    M2C_FIELD(p, u8 *, 8) = v2;
     M2C_FIELD(p, u8 *, 9) = 0x10;
-    M2C_FIELD(p, u8 *, 0xA) = 0;
+    M2C_FIELD(p, u8 *, 0xA) = v4;
     fn_802E96E8(p);
     return 1;
 }
@@ -1528,6 +1532,17 @@ void fn_802E96E8(void *);
 M2C_FIELD(arg0,s16 *,2)=4;
 M2C_FIELD(arg0,s16 *,4)=0;
 M2C_FIELD(arg0,s8 *,8)=69;
+M2C_FIELD(arg0,s8 *,9)=12;
+M2C_FIELD(arg0,s8 *,10)=1;
+M2C_FIELD(arg0,s8 *,11)=arg1;
+fn_802E96E8(arg0);
+}
+
+void fn_802EDC94(void *arg0, u8 arg1) {
+void fn_802E96E8(void *);
+M2C_FIELD(arg0,s16 *,2)=4;
+M2C_FIELD(arg0,s16 *,4)=0;
+M2C_FIELD(arg0,s8 *,8)=71;
 M2C_FIELD(arg0,s8 *,9)=12;
 M2C_FIELD(arg0,s8 *,10)=1;
 M2C_FIELD(arg0,s8 *,11)=arg1;
@@ -1739,19 +1754,18 @@ void fn_802F8C30(void) {
     void fn_802F9174(void);
     void fn_802F9414(void);
     extern u8 lbl_804DC788[];
-    void **p = (void **)(lbl_804DC788 + 0x14);
 
-    p[0] = fn_802F8CAC;
-    p[1] = fn_802F8D38;
-    p[2] = NULL;
-    p[3] = fn_802F8E3C;
-    p[4] = fn_802F8F44;
-    p[5] = fn_802F9050;
-    p[6] = NULL;
-    p[7] = fn_802F904C;
-    p[8] = fn_802F9174;
-    p[9] = fn_802F9414;
-    fn_802F10E4(3, p);
+    M2C_FIELD(lbl_804DC788, void **, 0x14) = fn_802F8CAC;
+    M2C_FIELD(lbl_804DC788, void **, 0x18) = fn_802F8D38;
+    M2C_FIELD(lbl_804DC788, void **, 0x1C) = NULL;
+    M2C_FIELD(lbl_804DC788, void **, 0x20) = fn_802F8E3C;
+    M2C_FIELD(lbl_804DC788, void **, 0x24) = fn_802F8F44;
+    M2C_FIELD(lbl_804DC788, void **, 0x28) = fn_802F9050;
+    M2C_FIELD(lbl_804DC788, void **, 0x2C) = NULL;
+    M2C_FIELD(lbl_804DC788, void **, 0x30) = fn_802F904C;
+    M2C_FIELD(lbl_804DC788, void **, 0x34) = fn_802F9174;
+    M2C_FIELD(lbl_804DC788, void **, 0x38) = fn_802F9414;
+    fn_802F10E4(3, lbl_804DC788 + 0x14);
 }
 
 void fn_802F8CAC(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
