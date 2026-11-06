@@ -1,9 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-static inline M2C_UNK BufferAddressB1FC(u8 *base, u32 offset) { return (M2C_UNK)(base + offset); }
-#pragma pop
+
 typedef struct { f32 x, y, z, w; } V4M;
 void fn_803A1240(f32 *, const f32 *, const f32 *);
 void fn_803A12B0(f32 *, const f32 *, f32);
@@ -8738,12 +8735,13 @@ void fn_803987C8(s32 arg0, u8 *arg1, s32 arg2, u32 arg3, void (*arg4)(s32, s32, 
 
 #pragma use_lmw_stmw on
 void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, s32)) {
-    u8 *p = arg1;
+    u8 *p;
     u32 count;
     u32 i;
     s32 n;
 
     count = (u32) (arg3 * arg2) >> 1;
+    p = arg1;
     i = 0;
     n = 0;
     while (i < count) {
@@ -9727,11 +9725,13 @@ void fn_8039B1F8(void) {
 
 }
 
+#pragma push
+#pragma global_optimizer off
 M2C_UNK fn_8039B1FC(void) {
 extern s32 lbl_8056E020[];
 M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
 void fn_8039CDAC(void);void fn_8039C85C(void);void fn_8039B5E8(void);void fn_8039BF98(void);void fn_8039B950(void);
-u32 p=(u32)lbl_8056E020;
+u8 *p=(u8*)lbl_8056E020;
 fn_8039EBF0((M2C_UNK)(p+0),0x400);
 fn_8039EBF0((M2C_UNK)(p+0x400),0x80);
 fn_8039EBF0((M2C_UNK)(p+0x480),0x60);
@@ -9741,7 +9741,7 @@ fn_8039EBF0((M2C_UNK)(p+0x598),0xC0);
 fn_8039EBF0((M2C_UNK)(p+0x658),0x378);
 fn_8039CDAC();fn_8039C85C();fn_8039B5E8();fn_8039BF98();fn_8039B950();
 }
-
+#pragma pop
 void fn_8039B290(void) {
     void fn_8039BA48();
     void fn_8039BFA0();
@@ -12854,6 +12854,32 @@ void fn_803A1018(f32 *arg0, f32 *arg1, f32 *arg2) {
 f32 fn_803A10FC(const f32 *arg0, const f32 *arg1) {
     f32 fn_80346B00(const f32 *, const f32 *);
     return fn_80346B00(arg0, arg1);
+}
+
+M2C_UNK fn_803A1100(f32 *arg0, f32 *arg1) {
+    void fn_80346A60(f32 *, f32 *);
+    extern f32 lbl_80575C10;
+    f32 input[3];
+    f32 output[3];
+    f32 z;
+    f32 y;
+    f32 x;
+    x = arg1[0];
+    y = arg1[1];
+    z = arg1[2];
+    input[0] = x;
+    input[1] = y;
+    input[2] = z;
+    if ((x*x + z*z) + y*y > lbl_80575C10) {
+        fn_80346A60(input, output);
+        arg0[0] = output[0];
+        arg0[1] = output[1];
+        arg0[2] = output[2];
+    } else {
+        arg0[0] = x;
+        arg0[1] = y;
+        arg0[2] = z;
+    }
 }
 
 f32 fn_803A1194(const f32 *arg0) {
