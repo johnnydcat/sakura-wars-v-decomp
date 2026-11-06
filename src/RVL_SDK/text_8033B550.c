@@ -1951,6 +1951,7 @@ void fn_8033D690(void *arg0) {
     minus=lbl_805754B0; one=lbl_805754B4; lo=lbl_805754B8;
     p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
+    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     hi=lbl_805754BC;
     zero=lbl_805754A8;
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
@@ -1963,7 +1964,6 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x548)=lbl_80570684;
     sensitivity=lbl_80570680;
     M2C_FIELD(arg0, f32 *, 0x544)=sensitivity;
-    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     inv=sensitivity/scale;
     M2C_FIELD(arg0,s32 *,8)=clear;
     M2C_FIELD(arg0,s32 *,4)=clear;
@@ -6962,15 +6962,15 @@ extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
 u32 size,start;
-if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
+if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
 if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
-size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);
+if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
+size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetMEM2ArenaHi()>start){
 size=(u32)OSGetMEM2ArenaHi()-start;
-ClearMEM2ArenaRange(start,size);
+ClearMEM2ArenaRange(size,start);
 }
 }
 }
@@ -10137,6 +10137,28 @@ if(success) M2C_FIELD(scb,s32 *,0x40)=64;
 }
 }
 
+s32 UnlockSram(s32 commit, s32 arg1);
+static inline u16 GetGbsModeInline(void) {
+    u8 *sram;
+    u16 gbs;
+    sram = LockSramEx();
+    gbs = M2C_FIELD(sram, u16 *, 0x28);
+    UnlockSram(0, 0x14);
+    return gbs;
+}
+static inline void SetGbsModeInline(u16 mode) {
+    u8 *sram;
+    if ((mode & 0x7C00) == 0x5000 || (mode & 0xC0) == 0xC0) {
+        mode = 0;
+    }
+    sram = LockSramEx();
+    if (mode == M2C_FIELD(sram, u16 *, 0x28)) {
+        UnlockSram(0, 0x14);
+        return;
+    }
+    M2C_FIELD(sram, u16 *, 0x28) = mode;
+    UnlockSram(1, 0x14);
+}
 #pragma global_optimizer off
 void __OSInitSram(void) {
     s32 EXIDeselect(s32);
