@@ -118,6 +118,13 @@ typedef struct Unk80065930 {
     Unk80065930Pair unk4;
 } Unk80065930;
 
+static inline void InitSelectionEntry(Unk80065930 *entry, const void *name, s32 value) {
+ entry->unk0=(s32)name;
+ entry->unk4.unk0=value;
+ entry->unk4.unk4=1;
+}
+
+
 extern const f64 lbl_805716A8;
 extern const f32 lbl_805716B0;
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
