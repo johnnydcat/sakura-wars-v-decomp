@@ -1061,7 +1061,8 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     path=info.path;
     if(path!=NULL) {
       c=info.c; b=info.b;
-      if (*path != '/') {
+      if (*path == '/') goto open_path;
+      {
         len1=strlen(path); len2=strlen(arg0->root);
         if((u32)(len1+len2)>=0x100) return 0;
         fn_8021C474(buf,arg0->root,len2+1);
@@ -1069,6 +1070,7 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
         path=buf;
 
       }
+      open_path:
       return arg0->openPath(arg2,arg3,path,b,c);
     }
     return arg0->openId(arg2,arg3,info.b,info.c);
@@ -1076,8 +1078,6 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus reset
 #pragma cplusplus on
 #pragma push
-#pragma global_optimizer off
-#pragma opt_strength_reduction off
 extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];
