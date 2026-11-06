@@ -2968,6 +2968,42 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  p[15]=c2;p[16]=c1;p[17]=c0;p[18]=d;p[19]=e;
  fn_802E96E8(p);return 1;
 }
+
+u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
+    void *fn_802D5BC0(s32);
+    void fn_802E96E8(void *);
+    void *p;
+    s32 temp_r4;
+    u8 temp_r5;
+
+    p = fn_802D5BC0(2);
+    if (p == NULL) {
+        return 0;
+    }
+    M2C_FIELD(p, u16 *, 2) = 0x10;
+    M2C_FIELD(p, u16 *, 4) = 0;
+    temp_r4 = arg1 >> 8;
+    M2C_FIELD(p, u8 *, 8) = 5;
+    M2C_FIELD(p, u8 *, 9) = 4;
+    M2C_FIELD(p, u8 *, 0xA) = 0xD;
+    M2C_FIELD(p, u8 *, 0xB) = M2C_FIELD(arg0, u8 *, 5);
+    M2C_FIELD(p, u8 *, 0xC) = M2C_FIELD(arg0, u8 *, 4);
+    M2C_FIELD(p, u8 *, 0xD) = M2C_FIELD(arg0, u8 *, 3);
+    M2C_FIELD(p, u8 *, 0xE) = M2C_FIELD(arg0, u8 *, 2);
+    M2C_FIELD(p, u8 *, 0xF) = M2C_FIELD(arg0, u8 *, 1);
+    temp_r5 = M2C_FIELD(arg0, u8 *, 0);
+    M2C_FIELD(p, u8 *, 0x10) = temp_r5;
+    M2C_FIELD(p, u8 *, 0x11) = arg1;
+    M2C_FIELD(p, u8 *, 0x12) = temp_r4;
+    M2C_FIELD(p, u8 *, 0x13) = arg2;
+    M2C_FIELD(p, u8 *, 0x14) = arg3;
+    M2C_FIELD(p, u8 *, 0x15) = arg4;
+    M2C_FIELD(p, u8 *, 0x16) = (u8) (arg4 >> 8);
+    M2C_FIELD(p, u8 *, 0x17) = arg5;
+    ((void (*)(void *, s32, u8, s32, s32)) fn_802E96E8)(p, temp_r4, temp_r5, 4, 5);
+    return 1;
+}
+
 u8 fn_802EB944(s32 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->offset=0;p->len=6;p->data[0]=6;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=(u32)a>>8;p->data[5]=b;fn_802E96E8(p);return 1;}
 
 s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=7;p->offset=0;p->data[0]=7;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;fn_802E96E8(p);return 1;}
@@ -3713,6 +3749,8 @@ u8 fn_802EE880(s32 arg0) {
  return 0;
 }
 
+#pragma push
+#pragma global_optimizer off
 u8 fn_802EE8FC(void) {
     M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
     void fn_802F10B8(void);
@@ -3737,6 +3775,7 @@ u8 fn_802EE8FC(void) {
     lbl_804DBB98[0x400] = 0;
     return 0;
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
@@ -4406,7 +4445,7 @@ void *fn_802F7094(s32 arg0) {
 s32 fn_802F7124(void) {
  s32 result=0;
  u8 *p=lbl_804DBFA0+8;
- u32 i;
+ s32 i;
  for(i=0;i<4;i++,p+=0x5C) {
  if(p[0]) {
  u8 *q=M2C_FIELD(p,u8 **,8);
