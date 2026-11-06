@@ -409,7 +409,8 @@ static inline void WudWriteRegV802C(u8 *p, void *data, u8 size, u32 address, voi
     WudPush802C(p, cmd);
 }
 static inline void WudWriteByte802C(u8 *p, u8 value, u32 address, void (*callback)(s32, s32)) {
-    WudWriteReg802C(p, &value, 1, address, callback);
+    u8 v = value;
+    WudWriteReg802C(p, &v, 1, address, callback);
 }
 extern s32 lbl_805703A8;
 extern u8 lbl_805703B5;
@@ -5063,8 +5064,8 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
                     u8 one = 1;
                     WudWriteReg802C(p, &one, 1, 0x04B00030, 0);
                 }
-                WudWriteReg802C(p, lbl_803D7B20 + (lbl_8057037D - 1) * 9, 9, 0x04B00000, 0);
-                WudWriteReg802C(p, lbl_803D7B50 + (lbl_8057037D - 1) * 2, 2, 0x04B0001A, 0);
+                WudWriteRegV802C(p, lbl_803D7B20 + (lbl_8057037D - 1) * 9, 9, 0x04B00000, 0);
+                WudWriteRegV802C(p, lbl_803D7B50 + (lbl_8057037D - 1) * 2, 2, 0x04B0001A, 0);
                 {
                     u8 val = mode;
                     WudWriteReg802C(p, &val, 1, 0x04B00033, 0);
