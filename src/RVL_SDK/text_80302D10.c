@@ -126,8 +126,8 @@ static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    ((volatile u32 (*)[5])0xCD006800)[chan][0] =
-        (((volatile u32 (*)[5])0xCD006800)[chan][0] & 0x7F5) | 2;
+    M2C_FIELD(0xCD000000 | (u32)(chan * 20), volatile u32 *, 0x6800) =
+        (M2C_FIELD(0xCD000000 | (u32)(chan * 20), volatile u32 *, 0x6800) & 0x7F5) | 2;
     M2C_FIELD(exi, s32 *, 8) = callback;
     __OSUnmaskInterrupts(0x100000U >> (chan * 3));
     M2C_FIELD(exi, u32 *, 0xC) |= 8;
@@ -2512,12 +2512,10 @@ if(lbl_80570524==0x28) {
 s32 cancelled;
 lbl_805704B8=0;
 if(*(volatile s32*)&lbl_805704B0) {
-void *def;
 void *block=(void*)lbl_80570530;
 void (*cb)(s32,void *);
-lbl_805704B4=0;lbl_805704B0=0;
-def=&lbl_804E5D20[0];
-lbl_80570530=(s32)def;
+lbl_805704B0=lbl_805704B4=0;
+lbl_80570530=(s32)lbl_804E5D20;
 M2C_FIELD(block,s32*,0xC)=10;
 cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
 if(cb) cb(-3,block);
@@ -3805,15 +3803,16 @@ void fn_803091B0(void) {
 
 void __DVDClearWaitingQueue(void) {
     extern DVDQueue WaitingQueue_804E5EB0[4];
+    DVDQueue *q = &WaitingQueue_804E5EB0[0];
 
-    WaitingQueue_804E5EB0[0].next = &WaitingQueue_804E5EB0[0];
-    WaitingQueue_804E5EB0[0].prev = &WaitingQueue_804E5EB0[0];
-    WaitingQueue_804E5EB0[1].next = &WaitingQueue_804E5EB0[1];
-    WaitingQueue_804E5EB0[1].prev = &WaitingQueue_804E5EB0[1];
-    WaitingQueue_804E5EB0[2].next = &WaitingQueue_804E5EB0[2];
-    WaitingQueue_804E5EB0[2].prev = &WaitingQueue_804E5EB0[2];
-    WaitingQueue_804E5EB0[3].next = &WaitingQueue_804E5EB0[3];
-    WaitingQueue_804E5EB0[3].prev = &WaitingQueue_804E5EB0[3];
+    q[0].next = &q[0];
+    q[0].prev = &q[0];
+    q[1].next = &q[1];
+    q[1].prev = &q[1];
+    q[2].next = &q[2];
+    q[2].prev = &q[2];
+    q[3].next = &q[3];
+    q[3].prev = &q[3];
 }
 
 s32 fn_80309200(s32 arg0, DVDQueue *arg1) {
@@ -4373,9 +4372,9 @@ s32 DVDSetAutoFatalMessaging(s32 arg0) {
     s32 old;
 
     level = OSDisableInterrupts();
-    func = 0;
     prev = FatalFunc_80570548;
     old = prev != 0;
+    func = 0;
     if (arg0 != 0) {
         func = (s32) __DVDShowFatalMessage;
     }
@@ -8672,13 +8671,13 @@ void GXSetMisc(s32 arg0, u32 arg1) {
     }
 }
 
+#pragma opt_common_subs off
 void fn_80312F50(void) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_802D5380(void);
-    const void *gx = __GXData;
 
-    if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
+    if (M2C_FIELD(__GXData, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
     *(volatile s32 *)0xCC008000 = 0;
@@ -8691,7 +8690,7 @@ void fn_80312F50(void) {
     *(volatile s32 *)0xCC008000 = 0;
     fn_802D5380();
 }
-
+#pragma opt_common_subs reset
 void fn_80312FB0(void) {
     M2C_UNK PPCMtwpar(M2C_UNK);
     s32 fn_802D5480();
@@ -9376,6 +9375,7 @@ u32 fn_803140F0(f32 farg0) {
     return lines;
 }
 
+#pragma opt_common_subs off
 void fn_803141C0(u8 *arg0, u32 arg1) {
     extern void *__GXData;
     void *gx;
@@ -9403,7 +9403,7 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
     *(volatile u32 *) 0xCC008000 = reg2;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
-
+#pragma opt_common_subs reset
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
 void *gx;
@@ -10084,9 +10084,11 @@ M2C_FIELD(gx,u16*,2)=0;
 M2C_UNK fn_80315350(u8 *arg0, s32 arg1) {
     M2C_UNK fn_803151E0(u8 *, s32, s32);
     extern void *__GXData;
-    s32 (*cb)(u8 *, s32) = M2C_FIELD(__GXData, s32 (**)(u8 *, s32), 0x518);
+    s32 r;
+    void *const gx = __GXData;
 
-    fn_803151E0(arg0, cb(arg0, arg1), arg1);
+    r = M2C_FIELD(gx, s32 (**)(u8 *, s32), 0x518)(arg0, arg1);
+    fn_803151E0(arg0, r, arg1);
 }
 
 M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
@@ -10329,12 +10331,12 @@ void __GXSetTmemConfig(u32 config) {
     }
 }
 
-#pragma dont_inline reset
+#pragma global_optimizer off
 void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
     extern void *__GXData;
-    void *gx;
     u32 reg;
     s32 id = arg0 + 0x10;
+    void *gx;
 
     reg = 0;
     reg = __rlwimi(reg, arg1, 0, 30, 31);
@@ -10352,7 +10354,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
-
+#pragma global_optimizer reset
 void fn_80315BA0(s32 arg0, f32 *arg1, s32 arg2) {
     extern void *__GXData;
     extern const f32 lbl_80575458;
@@ -10775,9 +10777,9 @@ void fn_80316340(u32 arg0, u32 arg1, u32 arg2) {
 
 void fn_80316380(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern void *__GXData;
-    u32 *kcol;
     s32 idx1 = arg0 * 2 + 1;
     s32 idx0 = arg0 * 2;
+    u32 *kcol;
     void *gx = __GXData;
 
     kcol = (u32 *) ((u8 *) gx + 0x200);
@@ -11131,11 +11133,11 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
 void fn_80316C30(u32 arg0, u32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
-    void *gx = __GXData;
+    u32 *reg = (u32 *)((u8 *)__GXData + 0x7C);
 
-    ((struct { u8 pad[0x7C]; u32 a : 9; u32 b : 1; u32 c : 22; } *) gx)->b = arg1;
+    *reg = __rlwimi(*reg, arg1, 22, 9, 9);
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x7C);
+    *(volatile u32 *) 0xCC008000 = *reg;
     __GXFlushTextureState();
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = arg0 | 0x68000000;
@@ -11208,12 +11210,12 @@ s32 fn_80316D60(void) {
     }
     return 0;
 }
-#pragma pop
+#pragma dont_inline on
 void fn_80316E10(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
-    void *gx = *(void *const *)&__GXData;
+    register void *gx = __GXData;
 
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
@@ -11225,8 +11227,7 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     *(volatile s32 *)0xCC008000 = arg0;
     *(volatile s32 *)0xCC008000 = arg1;
 }
-
-#pragma opt_common_subs off
+#pragma dont_inline off
 void fn_80316E90(void) {
  extern void *__GXData;
  __vec2x32float__ a,b,c;
@@ -11266,13 +11267,13 @@ void fn_80316F50(f32 *arg0) {
     extern void *__GXData;
     extern const f32 lbl_80575498;
     void *gx;
-    __vec2x32float__ a, b, c;
+    __vec2x32float__ c, b, a;
 
     gx = __GXData;
-    M2C_FIELD(gx, s32 *, 0x528) = (lbl_80575498 != *arg0) ? 1 : 0;
-    a = *(__vec2x32float__ *)(arg0 + 1);
-    b = *(__vec2x32float__ *)(arg0 + 3);
+    M2C_FIELD(gx, s32 *, 0x528) = (lbl_80575498 == *arg0) ? 0 : 1;
     c = *(__vec2x32float__ *)(arg0 + 5);
+    b = *(__vec2x32float__ *)(arg0 + 3);
+    a = *(__vec2x32float__ *)(arg0 + 1);
     M2C_FIELD(gx, __vec2x32float__ *, 0x52C) = a;
     M2C_FIELD(gx, __vec2x32float__ *, 0x534) = b;
     M2C_FIELD(gx, __vec2x32float__ *, 0x53C) = c;
@@ -11281,44 +11282,49 @@ void fn_80316F50(f32 *arg0) {
 
 M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
     __vec2x32float__ *src = (__vec2x32float__ *)arg0;
+    volatile __vec2x32float__ *wg;
     __vec2x32float__ a, b, c, d, e, f;
 
-    ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
-    ((volatile GXWritePipe *)0xCC008000)->word = (arg1 * 4) | 0xB0000;
+    *(volatile u8 *)0xCC008000 = 0x10;
+    *(volatile u32 *)0xCC008000 = (arg1 * 4) | 0xB0000;
+    wg = (volatile __vec2x32float__ *)0xCC008000;
     a = src[0];
     b = src[1];
     c = src[2];
     d = src[3];
     e = src[4];
     f = src[5];
-    *(volatile __vec2x32float__ *)&((volatile GXWritePipe *)0xCC008000)->word = a;
-    *(volatile __vec2x32float__ *)&((volatile GXWritePipe *)0xCC008000)->word = b;
-    *(volatile __vec2x32float__ *)&((volatile GXWritePipe *)0xCC008000)->word = c;
-    *(volatile __vec2x32float__ *)&((volatile GXWritePipe *)0xCC008000)->word = d;
-    *(volatile __vec2x32float__ *)&((volatile GXWritePipe *)0xCC008000)->word = e;
-    *(volatile __vec2x32float__ *)&((volatile GXWritePipe *)0xCC008000)->word = f;
+    *wg = a;
+    *wg = b;
+    *wg = c;
+    *wg = d;
+    *wg = e;
+    *wg = f;
 }
 
+#pragma scheduling off
 void fn_80316FF0(const f32 *arg0, u32 arg1) {
     const __vec2x32float__ *src = (const __vec2x32float__ *)arg0;
     volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
-    __vec2x32float__ a = src[0];
-    f32 b = arg0[2];
-    __vec2x32float__ c = src[2];
-    f32 d = arg0[6];
-    __vec2x32float__ e = src[4];
-    f32 f = arg0[10];
-
     *(volatile u8 *)0xCC008000 = 0x10;
     *(volatile u32 *)0xCC008000 = (arg1 * 3 + 0x400) | 0x80000;
+    {
+    f32 f;
+    __vec2x32float__ e;
+    f32 d;
+    __vec2x32float__ c;
+    f32 b;
+    __vec2x32float__ a;
+    a = src[0]; b = arg0[2]; c = src[2]; d = arg0[6]; e = src[4]; f = arg0[10];
     *dst = a;
     *(volatile f32 *)0xCC008000 = b;
     *dst = c;
     *(volatile f32 *)0xCC008000 = d;
     *dst = e;
     *(volatile f32 *)0xCC008000 = f;
+    }
 }
-
+#pragma scheduling reset
 M2C_UNK fn_80317050(M2C_UNK arg0) {
     extern void *__GXData;
     void *gx = __GXData;
