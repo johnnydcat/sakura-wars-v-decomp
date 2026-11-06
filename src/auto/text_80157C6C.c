@@ -1791,6 +1791,7 @@ static inline void clearFlag10IfFree(void *arg0) {
         }
     }
 }
+#pragma always_inline reset
 
 void fn_8015B60C(void *arg0) {
     void *temp_r4;
