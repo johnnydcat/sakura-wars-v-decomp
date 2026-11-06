@@ -3222,7 +3222,7 @@ void fn_803369A0(void) {
 }
 
 f32 fn_803369B0(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80336B20();
+    s32 fn_80336B20(void *, f32 *, s32, s32);
     extern const f32 lbl_803D8520[4];
     Obj80333770 obj;
     f32 f[4];
