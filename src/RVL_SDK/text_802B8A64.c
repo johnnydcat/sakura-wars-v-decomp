@@ -3468,6 +3468,35 @@ s32 fn_802CE160(void) {
     return 3;
 }
 
+s32 fn_802CE200(void) {
+ s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+ void fn_802D0F90(void*);
+ s8 fn_80359300(void);M2C_UNK memcpy(void*,void*,s32);
+ extern u32 lbl_805703BC;
+ u32 zero[4];u32 checksum;
+ s32 i,offset,level;u32 busy;
+ u8 *base=lbl_804AA480;
+ level=OSDisableInterrupts();busy=base[0x6e5];OSRestoreInterrupts(level);
+ if(busy)return 3;
+ for(i=0,offset=0;i<10;i++,offset+=0x60)if((base+offset)[0x13d]==1)fn_802D0F90(base+offset+0x124);
+ for(i=0,offset=0;i<6;i++,offset+=0x60)if((base+offset)[0x4fd]==1)fn_802D0F90(base+offset+0x4e4);
+ if(lbl_8056F638){
+ if(fn_80359300()==0){
+ u16 *p=(u16*)lbl_804AB1A0;
+ u32 sum;u16 inverse;
+ zero[0]=zero[1]=zero[2]=zero[3]=0;
+ memcpy(lbl_804AB1A0+6,zero,16);
+ sum=lbl_805703BC>>16;inverse=lbl_805703BC;
+ for(i=0;i<64;i++){sum+=*p;inverse+=~*p;p++;}
+ checksum=(sum<<16)|inverse;
+ memcpy(lbl_804AB1A0+0x80,&checksum,4);
+ return 100;
+ }
+ return 5;
+ }
+ return 5;
+}
+
 void fn_802CE760(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CE410();
@@ -5973,7 +6002,7 @@ void fn_802D7270(s32 arg0, s8 arg1) {
 }
 
 void fn_802D7630(void *arg0, s32 arg1) {
-    void fn_802D82B0(s32, u8 *, u16, u16 *);
+    u16 fn_802D82B0(s32, u8 *, u16, u16 *);
     void fn_802D5CB0(void *);
     s32 h;
     u8 *b;
