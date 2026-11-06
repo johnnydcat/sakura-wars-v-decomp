@@ -112,6 +112,34 @@ extern "C" void fn_8000D810();
 u32 strlen(const char *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 
+#pragma push
+#pragma dont_inline off
+static inline void StrRef_appendRange(void **self,const char *text,s32 len) {
+s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
+void *fn_803ACF1C(void*,void*,const char*,s32);
+void *p=*self;
+if(text && len>0) {
+if(!p)p=(void*)fn_803ACD98(self,text,len,0);
+else p=fn_803ACF1C(self,p,text,len);
+}
+*self=p;
+}
+static inline void StrRef_appendText(void **self,const char *text) {
+if(text && *(const s8*)text)StrRef_appendRange(self,text,strlen(text));
+}
+static inline void StrRef_appendRef(void **self,void *other) {
+void *p=*self;
+if(p && M2C_FIELD(p,s32*,4)>0) {
+s32 len=other?M2C_FIELD(other,s32*,4):0;
+const char *text=other?(const char*)other+12:(const char*)lbl_8056FC10;
+StrRef_appendRange(self,text,len);
+} else {
+if(other)M2C_FIELD(other,s32*,8)++;
+*self=other;
+}
+}
+#pragma pop
+
 static inline void PushInt8009B1B0(void *root,s32 value) {
  void *fn_803AF448(void*);
  void *p=fn_803AF448(root),*obj;
@@ -1394,7 +1422,6 @@ if(p && *(s8 *)p){n=strlen(p);if(!p || n<=0)*arg0=0;else {s32 fn_803ACD98(void *
 done:;
 }
 
-#pragma global_optimizer off
 #pragma dont_inline off
 void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  void *fn_803AF448(void*);s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
@@ -1411,29 +1438,18 @@ void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  if(arg0->type==2)goto c2;
  return;
  c0: {
- value=VariantInt(arg0);
- PushInt8009B1B0(root,value);
+ PushInt8009B1B0(root,VariantInt(arg0));
  return; }
  c1: {
- f=VariantFormatFloat(arg0);
- p=fn_803AF448(root);
- M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=1;M2C_FIELD(p,f32*,12)=f;
- obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);M2C_FIELD(p,void**,8)=0;
+ PushFloat8009B1B0(root,VariantFormatFloat(arg0));
  return; }
  c2: {
- str=VariantFormatString(arg0);
- p=fn_803AF448(root);
- M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=2;
- obj=M2C_FIELD(p,void**,8);if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
- if(str && *(s8*)str) {len=strlen(str);if(!str || len<=0)obj=0;else obj=(void*)fn_803ACD98((u8*)p+8,str,len,0);M2C_FIELD(p,void**,8)=obj;}else M2C_FIELD(p,void**,8)=0;
- value=arg0->unk8;
- PushInt8009B1B0(root,value);
- value=arg0->unkC;
- PushInt8009B1B0(root,value);
+ PushString8009B1B0(root,VariantFormatString(arg0));
+ PushInt8009B1B0(root,arg0->unk8);
+ PushInt8009B1B0(root,arg0->unkC);
  }
 }
 #pragma dont_inline reset
-#pragma global_optimizer reset
 
 #pragma pop
 #pragma push
@@ -1902,6 +1918,43 @@ void fn_8009C748(void *arg0) {
     M2C_UNK fn_800A55E8();
     fn_800A55E8(M2C_FIELD(arg0, s32 *, 0x294));
 }
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma inline_depth 8
+#pragma global_optimizer off
+void fn_8009C750(void *arg0,s32 arg1,s32 arg2) {
+M2C_UNK fn_803AC664(void**,const char*,...);
+M2C_UNK fn_803AC148(void**,s32,s32);
+M2C_UNK fn_8009AFF8(void**,s32);
+s32 fn_800A6B60(void);
+M2C_UNK fn_800A40B4(s32,const char*);
+extern const char lbl_803B8AD8[];
+void *msg,*item;
+void *p=M2C_FIELD(arg0,void**,0x2B0);
+s32 len=p?M2C_FIELD(p,s32*,4):0;
+u8 *entry;
+const char *text;
+if(len>0) {
+msg=0;
+fn_803AC664(&msg,lbl_803B8AD8,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x294),void**,0x650),s32*,0x34));
+fn_803AC148(&msg,arg1,0x23);
+StrRef_appendRef(&msg,M2C_FIELD(arg0,void**,0x2B0));
+StrRef_appendText(&msg,lbl_803B8AD8+4);
+for(entry=(u8*)arg0+arg2*0x14+0x14;arg2<M2C_FIELD(arg0,s32*,0x10);entry+=0x14,arg2++) {
+fn_8009AFF8(&item,(s32)entry);
+StrRef_appendRef(&msg,item);
+StrRef_release(item);
+if(arg2!=M2C_FIELD(arg0,s32*,0x10)-1)StrRef_appendText(&msg,lbl_803B8AD8+6);
+}
+StrRef_appendText(&msg,lbl_803B8AD8+8);
+text=(const char*)ScriptEntryName(msg);
+fn_800A40B4(fn_800A6B60(),text);
+StrRef_release(msg);
+}
+}
+#pragma pop
 
 #pragma dont_inline off
 void fn_8009CB30(void *arg0) {
