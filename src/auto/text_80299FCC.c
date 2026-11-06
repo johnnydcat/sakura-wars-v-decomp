@@ -2015,13 +2015,11 @@ void fn_8029D120(void) {
     fn_802A0210();
 }
 
-M2C_UNK fn_8029D130(s32 arg0) {
-    s32 (*func)(s32);
-
-    func = *(s32 (**)(s32))((char *)(*(void **)arg0) + 0x10);
-    return func(arg0);
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8029D130(s32 arg0) {
+    return ((SeqCommandParser *)arg0)->slot2();
 }
-
+#pragma cplusplus reset
 void fn_8029D140(s32 arg0) {
 
 }
