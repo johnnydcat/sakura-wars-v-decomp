@@ -14181,6 +14181,7 @@ void fn_8002576C(void *arg0, f32 farg0) {
     }
 }
 
+#pragma opt_loop_invariants off
 void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
     void fn_800265B4(void *, s32, s32);
     void fn_800266FC(void *, s32, s32, s32);
@@ -14346,13 +14347,9 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
         width -= t->unk58;
         fn_803A1100((s32)&dir, (s32)&dir);
         fn_803A12B0(&dir, &dir, width);
-        a.z = ((Vec3_80025B28 *)(t->unk88 + off))->z - dir.z;
-        a.y = ((Vec3_80025B28 *)(t->unk88 + off))->y - dir.y;
-        a.x = ((Vec3_80025B28 *)(t->unk88 + off))->x - dir.x;
+        Vec3Sub_80025B28((Vec3_80025B28 *)&a, (Vec3_80025B28 *)(t->unk88 + off), (Vec3_80025B28 *)&dir);
         a.w = one;
-        b.z = dir.z + ((Vec3_80025B28 *)(t->unk88 + off))->z;
-        b.y = dir.y + ((Vec3_80025B28 *)(t->unk88 + off))->y;
-        b.x = dir.x + ((Vec3_80025B28 *)(t->unk88 + off))->x;
+        Vec3Add_80025B28((Vec3_80025B28 *)&b, (Vec3_80025B28 *)&dir, (Vec3_80025B28 *)(t->unk88 + off));
         b.w = one;
         if (abda_swap32s(t->unk2C[0xC]) == 1) {
             if (i > 0) {
@@ -14419,8 +14416,7 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
         col++;
     }
 }
-
-#pragma use_lmw_stmw reset
+#pragma opt_loop_invariants reset
 
 #pragma push
 #pragma fp_contract off
@@ -41973,9 +41969,10 @@ buffer[5]=')';buffer[6]='/';buffer[7]=0;
 len=strlen(buffer);
 __builtin_va_info(&list);
 vsnprintf(buffer+len,510-len,(const char*)fmt,list);
-end=(char*)strlen(buffer);
-buffer[(u32)end]='\n';
-end+=(u32)buffer;
+len=strlen(buffer);
+buffer[len]='\n';
+end=buffer;
+end=(char*)((s32)len+(s32)end);
 end[1]=0;
 fn_8000EC04(1,(s32)buffer);
 }
