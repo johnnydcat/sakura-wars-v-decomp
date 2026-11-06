@@ -6722,18 +6722,6 @@ s32 fn_802E90FC() {
     return 0;
 }
 
-static inline void BtuHcifDisconnectCompEvt(u8 *p) {
-    s32 fn_802F35CC(u16, u8);
-    u16 handle;
-    u8 reason;
-    p++;
-    handle = (p[0] + (p[1] << 8)) & 0xFFF;
-    reason = p[2];
-    if (!((u8 (*)(u16, u8))fn_802F35CC)(handle, reason)) {
-        ((void (*)(u16, u8))fn_802E5B9C)(handle, reason);
-    }
-    ((void (*)(u16, u8))fn_802E82E8)(handle, reason);
-}
 void fn_802E9130(u8 *msg) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041CC50[];
@@ -15144,13 +15132,16 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     char *strings = lbl_8041F9F8;
     u8 *p, *next, *cur, *end;
     u8 *out;
+    u8 type;
     u32 len;
-    s32 field, size, i, flag, depth, tag, d;
+    s32 field, size, i, flag, depth, d;
 
-    tag = arg3;
-    p = fn_80302800(arg0 + 1, *arg0, &len);
+    type = *arg0;
+    flag = arg5 & 0x80;
+    depth = arg5 & 0x7F;
+    p = fn_80302800(arg0 + 1, type, &len);
     next = p;
-    field = (*arg0 >> 3) & 0xF;
+    field = (type >> 3) & 0xF;
     len &= 0xFFF;
     size = 0xC;
     if (len > 4) size = (s32)len + 8;
@@ -15160,9 +15151,6 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     M2C_FIELD(out, u16 *, 4) = arg3;
     M2C_FIELD(out, u16 *, 6) = (u16)len | (u16)(field << 12);
     M2C_FIELD(out, u32 *, 0) = 0;
-
-    flag = arg5 & 0x80;
-    depth = arg5 & 0x7F;
 
     switch (field) {
     case 0:
@@ -15253,7 +15241,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
             if (lbl_804DCBA0[0x4630] >= 1) fn_802D8780((void *)0xA0000, strings + 0xD8);
             return end;
         }
-        if (flag != 0 || tag == 0xD) depth |= 0x80;
+        if (flag != 0 || arg3 == 0xD) depth |= 0x80;
         d = (depth & 0xFF) + 1;
         while (next < end) {
             next = fn_802FFEB0(next, arg1, arg2, 0, (s32)out, d);
