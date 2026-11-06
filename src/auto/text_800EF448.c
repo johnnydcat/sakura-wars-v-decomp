@@ -4048,9 +4048,9 @@ void fn_800F69DC(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void fn_800F6AA4(void) {
-    M2C_UNK fn_8039E1C8(M2C_UNK);
-    fn_8039E1C8(3);
+s32 fn_800F6AA4(void) {
+    s32 fn_8039E1C8(s32);
+    return fn_8039E1C8(3);
 }
 
 #pragma cplusplus on
@@ -4505,6 +4505,7 @@ void fn_800F77C4(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+#pragma dont_inline on
 #pragma use_lmw_stmw on
 void fn_800F780C(void *arg0,s32 arg1) {
 s32 fn_800F6F0C(void *); M2C_UNK fn_801B27DC(void*,s32);
@@ -4549,6 +4550,7 @@ fn_801B3040(effect,M2C_FIELD(owner,s32*,0x90),-1);
 }
 }
 #pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 void *fn_800F7AA8(void *arg0) {
     M2C_UNK fn_80192BB8();
