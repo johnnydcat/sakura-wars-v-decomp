@@ -7696,9 +7696,9 @@ void fn_802FF420(ConnEntry *arg0, s32 arg1) {
  void fn_802FF950(ConnEntry*,void*,void*);
  void fn_80300DD4(ConnEntry*,u16);
  extern char lbl_8041F9F8[];
- s32 invalid=1;
- u16 length;
  u8 opcode;
+ u32 length;
+ s32 invalid=1;
  u8 *base;
  fn_802D8E00((u8*)arg0+8);
  base=(u8*)arg1+M2C_FIELD(arg1,u16*,4);
@@ -7706,9 +7706,9 @@ void fn_802FF420(ConnEntry *arg0, s32 arg1) {
  length=M2C_FIELD(arg1,u16*,2)-1;
  M2C_FIELD(arg1,u16*,2)=length;
  switch((s32)opcode) {
- case 3:if(M2C_FIELD(arg0,u8*,0x474)==1){fn_802FF560(arg0,base+9,length);invalid=0;}break;
- case 5:if(M2C_FIELD(arg0,u8*,0x474)==2){fn_802FF6A8(arg0,base+9,length);invalid=0;}break;
- case 7:if(M2C_FIELD(arg0,u8*,0x474)==3){fn_802FF950(arg0,base+9,(void*)(u32)length);invalid=0;}break;
+ case 3:if(M2C_FIELD(arg0,u8*,0x474)==1){fn_802FF560(arg0,base+9,(u16)length);invalid=0;}break;
+ case 5:if(M2C_FIELD(arg0,u8*,0x474)==2){fn_802FF6A8(arg0,base+9,(u16)length);invalid=0;}break;
+ case 7:if(M2C_FIELD(arg0,u8*,0x474)==3){fn_802FF950(arg0,base+9,(void*)(u32)(u16)length);invalid=0;}break;
  }
  if(invalid) {
  if(lbl_804DCBA0[0x4630]>=2U)fn_802D87C0((void*)0xa0001,lbl_8041F9F8,opcode,M2C_FIELD(arg0,u8*,0x474));
