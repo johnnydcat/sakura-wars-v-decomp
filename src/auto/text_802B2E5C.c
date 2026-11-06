@@ -24,6 +24,22 @@ virtual void v16();
 virtual void v17();
 virtual void glyph(void *,s32);
 };
+struct Font802B6110 {
+virtual s32 v0();
+virtual s32 v1();
+virtual s32 v2();
+virtual s32 v3();
+virtual s32 v4();
+virtual s32 v5();
+virtual s32 v6();
+virtual s32 v7();
+virtual s32 v8();
+virtual s32 v9();
+virtual s32 v10();
+virtual s32 v11();
+virtual s32 v12();
+virtual s32 v13();
+};
 #pragma cplusplus reset
 
 typedef struct {
@@ -1352,6 +1368,19 @@ void *fn_802B60B0(void *arg0, s32 arg1) {
         }
     }
     return arg0;
+}
+
+void fn_802B6110(void *arg0, f32 farg0) {
+    s32 var_r3;
+    void **temp_r0;
+
+    temp_r0 = M2C_FIELD(arg0, void ***, 0x48);
+    if (temp_r0 != NULL) {
+        var_r3 = M2C_FIELD(*temp_r0, s32 (**)(void **), 0x34)(temp_r0);
+    } else {
+        var_r3 = 0;
+    }
+    M2C_FIELD(arg0, f32 *, 0x54) = (f32) (farg0 - ((f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28)));
 }
 
 f32 fn_802B6D60(Obj802B42E0 *arg0, char *fmt, ...) {
