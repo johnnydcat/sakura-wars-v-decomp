@@ -9009,12 +9009,12 @@ void fn_80239FFC(f32 *arg0, f32 *arg1, s16 *arg2) {
 
 extern void (*lbl_8040E498[])(void *,s32,u8 *);
 M2C_UNK fn_8023A148(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
-void *slot;
-char *base;
-s32 n, input;
 void *dest;
+s32 n, input;
+char *base;
+void *slot;
 slot=(char *)arg0+arg2*4;
-base=(char *)((s32 (*)[1024])(arg0+20))[arg2];
+base=(char *)(arg0+(arg2<<12)+20);
 n=M2C_FIELD(slot,s32 *,4)-64;
 M2C_FIELD(slot,s32 *,4)=n&1023;
 input=M2C_FIELD(arg0,s32 *,12);
@@ -13173,16 +13173,19 @@ extern u8 lbl_803CDD58[552];
 u8 sp48[64],sp8[64];
 s32 result;
 u8 *message;
+u8 *prefix;
 fn_80244C90();
 if(!arg0) {
 message=lbl_803CDD58+12;
-fn_80249918(sp8,64,lbl_803CDD58+0x1AB);
+prefix=message+0x19F;
+fn_80249918(sp8,64,prefix);
 fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
 result=0;
 } else if(!M2C_FIELD(arg0,s32 *,4)) {
 message=lbl_803CDD58+0x77;
-fn_80249918(sp48,64,lbl_803CDD58+0x1B7);
+prefix=message+0x140;
+fn_80249918(sp48,64,prefix);
 fn_8024992C(sp48,64,message);
 fn_80244D04(sp48);
 result=0;
@@ -15796,23 +15799,22 @@ void fn_8024978C(s32 arg0, s32 arg1) {
     fn_80237FF8(arg1);
 }
 
+#pragma global_optimizer off
 void fn_80249794(s32 *arg0) {
-    void fn_8023D360(void *, void *, M2C_UNK);
-    void fn_8023D67C(void *);
-    extern u8 lbl_803CE8D8[];
-
-    fn_8023E840((s32) fn_8024978C, 0);
-    fn_8023D360(lbl_803CE8D8, fn_80240C18, 0);
-    fn_8023E840((s32) fn_8024978C, 0);
-    fn_8023D360(lbl_803CE8D8 + 4, fn_8023ED88, 0);
-    fn_8023D67C(lbl_803CE8D8 + 4);
-    if (arg0 != NULL) {
-        fn_8023FBA8(0, 0, 0, *arg0);
-    } else {
-        fn_8023FBA8(0, 0, 0, 0);
-    }
+ void fn_8023D360(void *,void *,M2C_UNK);
+ void fn_8023D67C(void *);
+ extern u8 lbl_803CE8D8[];
+ extern s32 lbl_803CE8D4;
+ s32 options=lbl_803CE8D4;
+ fn_8023E840((s32)fn_8024978C,0);
+ fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
+ fn_8023E840((s32)fn_8024978C,0);
+ fn_8023D360(lbl_803CE8D8+4,fn_8023ED88,0);
+ fn_8023D67C(lbl_803CE8D8+4);
+ if(arg0!=NULL) fn_8023FBA8(0,0,0,*arg0);
+ else fn_8023FBA8(0,0,0,0);
 }
-
+#pragma global_optimizer reset
 void fn_8024985C(void) {
     void fn_80247584(void);
     fn_80247584();
@@ -22411,13 +22413,16 @@ return 0;
 s32 fn_80257F8C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  s32 fn_8025A390();
  Unk80257F8C *self=(Unk80257F8C*)arg0;
+ s32 *o3=arg3;
+ s32 *o2=arg2;
+ s32 *o1=arg1;
  s32 rate;
- if(fn_8025A390()!=0) return fn_80257BE8(0,0xFF03020F);
- *arg1=self->blocks<<11;
- *arg2=self->count;
+ if(fn_8025A390(self)!=0) return fn_80257BE8(0,0xFF03020F);
+ *o1=self->blocks<<11;
+ *o2=self->count;
  rate=self->rate;
- if(rate==0x3FFFF) *arg3=-1;
- else *arg3=(self->count*rate)/1800;
+ if(rate==0x3FFFF) *o3=-1;
+ else *o3=(self->count*rate)/1800;
  return 0;
 }
 #pragma dont_inline reset
