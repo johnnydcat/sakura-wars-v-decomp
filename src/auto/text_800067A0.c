@@ -1016,6 +1016,9 @@ void fn_8000905C(s32 arg0) {
 }
 #pragma use_lmw_stmw reset
 
+#pragma push
+#pragma function_align 4
+#pragma loop_align 4
 s32 fn_80009128(const IdPair *arg0, s32 arg1) {
     s32 i;
 
@@ -1026,7 +1029,7 @@ s32 fn_80009128(const IdPair *arg0, s32 arg1) {
     }
     return arg0[0].unk4;
 }
-
+#pragma pop
 s32 fn_80009168(const IdPair *arg0, s32 arg1) {
     s32 i;
 
