@@ -551,68 +551,28 @@ p[23]=p[23]*p[0x42]/255;
 }
 
 void fn_80330500(void *arg0, void *arg1, void *arg2) {
-    u8 a0;
-    u8 a1;
-    u8 a2;
-    u8 a3;
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u8 m;
-    void *p;
+u8 *p = arg0;
+u8 *s1 = arg1;
+u8 *s2 = arg2;
+u8 a0,a1,a2,a3,b0,b1,b2,b3;
+u8 *c;
 
-    a0 = M2C_FIELD(arg1, u8 *, 0);
-    a1 = M2C_FIELD(arg1, u8 *, 1);
-    a2 = M2C_FIELD(arg1, u8 *, 2);
-    a3 = M2C_FIELD(arg1, u8 *, 3);
-    b0 = M2C_FIELD(arg2, u8 *, 0);
-    b1 = M2C_FIELD(arg2, u8 *, 1);
-    b2 = M2C_FIELD(arg2, u8 *, 2);
-    b3 = M2C_FIELD(arg2, u8 *, 3);
-    M2C_FIELD(arg0, u8 *, 0x18) = a0;
-    M2C_FIELD(arg0, u8 *, 0x19) = a1;
-    M2C_FIELD(arg0, u8 *, 0x1A) = a2;
-    M2C_FIELD(arg0, u8 *, 0x1B) = a3;
-    M2C_FIELD(arg0, u8 *, 0x1C) = b0;
-    M2C_FIELD(arg0, u8 *, 0x1D) = b1;
-    M2C_FIELD(arg0, u8 *, 0x1E) = b2;
-    M2C_FIELD(arg0, u8 *, 0x1F) = b3;
-    M2C_FIELD(arg0, u8 *, 0x8) = a0;
-    M2C_FIELD(arg0, u8 *, 0x9) = a1;
-    M2C_FIELD(arg0, u8 *, 0xA) = a2;
-    M2C_FIELD(arg0, u8 *, 0xB) = a3;
-    if (M2C_FIELD(arg0, s32 *, 0x20) == 1) {
-        p = (u8 *) arg0 + 0x1C;
-    } else {
-        p = (u8 *) arg0 + 0x18;
-    }
-    M2C_FIELD(arg0, u8 *, 0xC) = M2C_FIELD(p, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0xD) = M2C_FIELD(p, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0xE) = M2C_FIELD(p, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0xF) = M2C_FIELD(p, u8 *, 3);
-    if (M2C_FIELD(arg0, s32 *, 0x20) == 2) {
-        p = (u8 *) arg0 + 0x1C;
-    } else {
-        p = (u8 *) arg0 + 0x18;
-    }
-    M2C_FIELD(arg0, u8 *, 0x10) = M2C_FIELD(p, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x11) = M2C_FIELD(p, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0x12) = M2C_FIELD(p, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x13) = M2C_FIELD(p, u8 *, 3);
-    if (M2C_FIELD(arg0, s32 *, 0x20) == 0) {
-        p = (u8 *) arg0 + 0x18;
-    } else {
-        p = (u8 *) arg0 + 0x1C;
-    }
-    M2C_FIELD(arg0, u8 *, 0x14) = M2C_FIELD(p, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x15) = M2C_FIELD(p, u8 *, 1);
-    m = M2C_FIELD(arg0, u8 *, 0x42);
-    M2C_FIELD(arg0, u8 *, 0x16) = M2C_FIELD(p, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0xB) = (u8) ((M2C_FIELD(arg0, u8 *, 0xB) * m) / 255);
-    M2C_FIELD(arg0, u8 *, 0xF) = (u8) ((M2C_FIELD(arg0, u8 *, 0xF) * m) / 255);
-    M2C_FIELD(arg0, u8 *, 0x13) = (u8) ((M2C_FIELD(arg0, u8 *, 0x13) * m) / 255);
-    M2C_FIELD(arg0, u8 *, 0x17) = (u8) ((M2C_FIELD(p, u8 *, 3) * m) / 255);
+a0=s1[0]; a1=s1[1]; a2=s1[2]; a3=s1[3];
+b0=s2[0]; b1=s2[1]; b2=s2[2]; b3=s2[3];
+p[0x18]=a0; p[0x19]=a1; p[0x1A]=a2; p[0x1B]=a3;
+p[0x1C]=b0; p[0x1D]=b1; p[0x1E]=b2; p[0x1F]=b3;
+p[8]=a0; p[9]=a1; p[0xA]=a2; p[0xB]=a3;
+c = M2C_FIELD(p,s32*,0x20)!=1 ? p+0x18 : p+0x1C;
+p[12]=c[0]; p[13]=c[1]; p[14]=c[2]; p[15]=c[3];
+c = M2C_FIELD(p,s32*,0x20)!=2 ? p+0x18 : p+0x1C;
+p[16]=c[0]; p[17]=c[1]; p[18]=c[2]; p[19]=c[3];
+c = M2C_FIELD(p,s32*,0x20)==0 ? p+0x18 : p+0x1C;
+p[20]=c[0]; p[21]=c[1]; p[22]=c[2]; p[23]=c[3];
+
+p[11]=p[11]*p[0x42]/255;
+p[15]=p[15]*p[0x42]/255;
+p[19]=p[19]*p[0x42]/255;
+p[23]=c[3]*p[0x42]/255;
 }
 
 f32 fn_80330680(void *arg0) {
@@ -672,17 +632,18 @@ f32 fn_803308D0(void *arg0) {
 extern "C" f32 fn_803308E0(void *arg0,s32 arg1) {
 void fn_80330A90(void *,void *,f32,f32,f32);
 extern const f32 lbl_803D8508[4];
-s8 glyph[24]; f32 advance; f32 centered; f32 offset; f32 width; VObj80331 *font;
+u8 glyph[24]; f32 advance; f32 centered; f32 offset; f32 width; VObj80331 *font;
 font=M2C_FIELD(arg0,VObj80331 **,0x48);
 font->slot18(glyph,arg1);
 if(M2C_FIELD(arg0,u8 *,0x43)) {
-advance=(f32)glyph[6];
+const f32 *half=lbl_803D8508;
+advance=(f32)(s8)glyph[6];
 width=M2C_FIELD(arg0,f32 *,0x44);
 centered=width-(f32)advance*M2C_FIELD(arg0,f32 *,0x24);
-offset=centered*lbl_803D8508[0]+(f32)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
+offset=centered*(*half)+(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
 } else {
-width=(f32)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
-offset=(f32)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
+width=(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
+offset=(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
 }
 fn_80330A90(arg0,glyph,M2C_FIELD(arg0,f32 *,0x2C)+offset,M2C_FIELD(arg0,f32 *,0x30),M2C_FIELD(arg0,f32 *,0x34));
 M2C_FIELD(arg0,f32 *,0x2C)+=width;
@@ -1319,13 +1280,38 @@ static inline u8 *GetCharWidthsInl(void *font, u16 code) {
     return (u8 *)font + 4;
 }
 
-M2C_UNK fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
+static inline void GetGlyphInl(void *font, s32 out, u16 code) {
+    u8 *widths;
+    u32 py;
+    u32 px;
     u32 rem;
     u32 cellsPerSheet;
-    u32 px;
-    u32 py;
-    void *blk;
+    u8 *sheet;
+
+    sheet = M2C_FIELD(font, u8 **, 8);
+    cellsPerSheet = M2C_FIELD(sheet, u16 *, 0xC) * M2C_FIELD(sheet, u16 *, 0xE);
+    rem = code % cellsPerSheet;
+    px = (rem % M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[0] + 1);
+    py = (rem / M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[1] + 1);
+    M2C_FIELD(out, u32 *, 0) = M2C_FIELD(sheet, u32 *, 0x14) + (code / cellsPerSheet) * M2C_FIELD(sheet, u32 *, 4);
+    widths = GetCharWidthsInl(font, code);
+    M2C_FIELD(out, u8 *, 4) = widths[0];
+    M2C_FIELD(out, u8 *, 5) = widths[1];
+    M2C_FIELD(out, u8 *, 6) = widths[2];
+    M2C_FIELD(out, u8 *, 7) = sheet[1];
+    M2C_FIELD(out, u32 *, 8) = M2C_FIELD(sheet, u16 *, 0xA);
+    M2C_FIELD(out, u16 *, 0xC) = M2C_FIELD(sheet, u16 *, 0x10);
+    M2C_FIELD(out, u16 *, 0xE) = M2C_FIELD(sheet, u16 *, 0x12);
+    M2C_FIELD(out, u16 *, 0x10) = px + 1;
+    M2C_FIELD(out, u16 *, 0x12) = py + 1;
+}
+
+M2C_UNK fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     u8 *widths;
+    u32 py;
+    u32 px;
+    u32 rem;
+    u32 cellsPerSheet;
     u8 *sheet;
     void *font;
 
@@ -1336,14 +1322,7 @@ M2C_UNK fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     px = (rem % M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[0] + 1);
     py = (rem / M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[1] + 1);
     M2C_FIELD(arg1, u32 *, 0) = M2C_FIELD(sheet, u32 *, 0x14) + (arg2 / cellsPerSheet) * M2C_FIELD(sheet, u32 *, 4);
-    for (blk = M2C_FIELD(font, void **, 0xC); blk != NULL; blk = M2C_FIELD(blk, void **, 4)) {
-        if (M2C_FIELD(blk, u16 *, 0) <= arg2 && arg2 <= M2C_FIELD(blk, u16 *, 2)) {
-            widths = (u8 *)blk + (arg2 - M2C_FIELD(blk, u16 *, 0)) * 3 + 8;
-            goto found;
-        }
-    }
-    widths = (u8 *)font + 4;
-found:
+    widths = GetCharWidthsInl(font, arg2);
     M2C_FIELD(arg1, u8 *, 4) = widths[0];
     M2C_FIELD(arg1, u8 *, 5) = widths[1];
     M2C_FIELD(arg1, u8 *, 6) = widths[2];
