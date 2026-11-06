@@ -211,6 +211,9 @@ M2C_UNK fn_803427E0(s32, s32);
 M2C_UNK fn_80215728(void *, void *, s32, s32);
 M2C_UNK fn_803310D0(void *, s32);
 void fn_803250B0(void);
+M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
+void fn_8021C474(void *, void *, s32);
+void fn_80327390(s32 *);
 extern void (*lbl_80423F20[])(void *);
 }
 
