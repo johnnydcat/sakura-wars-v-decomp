@@ -7239,7 +7239,8 @@ extern "C" s32 fn_803744FC(void *arg0, void *arg1) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma peephole on
+#pragma opt_propagation on
 void *fn_803745D0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 M2C_UNK fn_8036A57C(s32,s32);
 void fn_803981D4(void*);void fn_80398268(void*);
@@ -7253,8 +7254,7 @@ extern s32 lbl_80570A20;
 void *p;
 s32 size;
 u32 a,b,magic,a2,b2;
-u32 low,high;
-extern s32 lbl_80570A24;
+u64 id;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,s32*,8)=0;
 M2C_FIELD(arg0,s32*,12)=0;
@@ -7299,18 +7299,18 @@ fn_8037EDD0(p,(void*)arg2,size);
 }
 M2C_FIELD(arg0,s32*,0xE4)=0;
 fn_803733D0((s32)arg0,M2C_FIELD(arg0,s32*,0x48));
-low=lbl_80570A24;high=lbl_80570A20;
-lbl_80570A24=low+1;
-lbl_80570A20=high+(low==0xFFFFFFFF);
-M2C_FIELD(arg0,u32*,0x54)=low;
-M2C_FIELD(arg0,u32*,0x50)=high;
+id=M2C_FIELD(&lbl_80570A20,u64*,0);
+M2C_FIELD(&lbl_80570A20,s64*,0)=id+1ULL;
+M2C_FIELD(arg0,s32*,0x54)=(s32)id;
+M2C_FIELD(arg0,s32*,0x50)=(s32)(id>>32);
 if(arg3)M2C_FIELD(arg0,u32*,4)|=0x2000;
 else M2C_FIELD(arg0,u32*,4)&=~0x2000;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x3C),s32*,0x38)++;
 M2C_FIELD(arg0,u32*,4)|=0x1000;
 return arg0;
 }
-#pragma global_optimizer reset
+#pragma opt_propagation reset
+#pragma peephole reset
 extern "C" void *fn_80374CF4(void *arg0, s32 arg1) {
     void fn_80398398(void *);
     void fn_803983A0(void *);
@@ -10176,7 +10176,7 @@ void fn_8037CAE8(char *dst, char *path, char *tail, s32 absolute) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-s32 fn_8037CBC0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
+s32 fn_8037CBC0(void *arg0,char **arg1,char *arg2,char *arg3) {
 s32 strlen(s32);
 M2C_UNK strcpy(void *,s32);
 s32 fn_8021C530(s32,u8 *);
@@ -10187,7 +10187,7 @@ u8 key[17];
 char buf[17];
 u8 ch;
 char *write;
-s32 src;
+char *src;
 s32 n;
 char *dst;
 void *node;
@@ -10208,7 +10208,7 @@ fn_8037CAE8(out,(char*)arg2,(char*)arg3,1);
 return 0;
 }
 buf[n]=0;
-arg2=(s32)(n+(char*)arg2+1);
+arg2=n+arg2+1;
 fn_8037C4C8(key,buf);
 node=M2C_FIELD(arg0,void**,0x18);
 while(node){if(fn_8021C530(M2C_FIELD(node,s32*,0),key)==0)break;node=M2C_FIELD(node,void**,0x10);}
@@ -11605,15 +11605,13 @@ extern const f32 lbl_805757FC,lbl_80575800;
 u8 *config,*base,*axis,*entry;
 s16 neutral;
 const u8 *table;
-s32 enabled,active,i,index;
+s32 enabled,active,i;
 u64 mask,trigger;
 f32 oldRepeat;
 if(M2C_FIELD(arg0,u32*,4)&0x40000000) return 0;
-enabled=0;
-index=M2C_FIELD(arg0,s32*,0x20);
-entry=M2C_FIELD(arg0,u8**,0x14)+index*0x118;
+entry=M2C_FIELD(arg0,u8**,0x14)+M2C_FIELD(arg0,s32*,0x20)*0x118;
 config=entry+0x18;
-if(M2C_FIELD(arg0,s32*,0x1B4)<=M2C_FIELD(entry,s32*,0x60) && M2C_FIELD(arg0,s32*,0x40)) enabled=1;
+enabled=M2C_FIELD(arg0,s32*,0x1B4)<=M2C_FIELD(entry,s32*,0x60) && M2C_FIELD(arg0,s32*,0x40);
 active=enabled|M2C_FIELD(arg0,s32*,0x44);
 M2C_FIELD(arg0,u64*,0x68)=M2C_FIELD(arg0,u64*,0x48);
 if(active) {
