@@ -2345,15 +2345,11 @@ void fn_8015C5D8(void *arg0) {
     s32 temp_r0;
 
     temp_r0 = M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x3F8);
-    switch (temp_r0) {
-    case 5:
-        break;
-    case 0xB:
-        break;
-    default:
-        fn_80159EE8(arg0, lbl_805730A4);
-        break;
+    if (temp_r0 == 5 || temp_r0 == 0xB) {
+        goto end;
     }
+    fn_80159EE8(arg0, lbl_805730A4);
+end:;
 }
 
 void *fn_8015C634(void *arg0) {
@@ -2998,7 +2994,8 @@ s32 v;
 if(M2C_FIELD(arg0,u32*,4)&0x40000000)return;
 v=M2C_FIELD(arg0,s32*,0x4c);
 if(v==7)return;
-switch(v){case 0:case 1:break;default:fn_8014B7F0();break;}
+if((u32)v<=1) return;
+else fn_8014B7F0();
 }
 
 #pragma cplusplus on
