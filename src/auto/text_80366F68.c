@@ -215,6 +215,7 @@ typedef struct CollVec4 {
     f32 z;
     f32 w;
 } CollVec4;
+static inline CollVec4 MakeCollisionVector(f32 x,f32 y,f32 z) { CollVec4 v; extern const f32 lbl_805757B4; v.x=x;v.y=y;v.z=z;v.w=lbl_805757B4;return v; }
 
 typedef struct CollSphere {
     CollVec4 center;
@@ -8460,25 +8461,25 @@ s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
 #pragma opt_propagation on
 #pragma opt_prologue reset
 #pragma scheduling reset
-s32 fn_80376954(f32 *arg0,f32 *arg1){
+s32 fn_80376954(CollVec4 *arg0,f32 *arg1){
 f32 fn_803A1194(void*);M2C_UNK fn_803A1100(f32*,f32*);f32 fn_803796EC(const void*,const void*);
 M2C_UNK fn_803A1010(void*,void*);f32 fn_80377790(void*,void*,f32*);M2C_UNK fn_803A1240(void*,s32,s32);f32 fn_8039DF18(f32);
 extern const f32 lbl_805757B4,lbl_805757B8;
 f32 copy2[4],copy1[4],center[4],mid[4],delta[4],axis1[4],axis2[4],axis3[4],edge1[4],edge2[4],edge3[4],extent[4],hit[4];
 f32 len1,len2,len3,d,total;
 f32 ax,ay,az,bx,by,bz,cx,cy,cz;
-az=arg0[6]*lbl_805757B8;ay=arg0[5]*lbl_805757B8;ax=arg0[4]*lbl_805757B8;
-bz=arg0[10]*lbl_805757B8;by=arg0[9]*lbl_805757B8;bx=arg0[8]*lbl_805757B8;
-cz=arg0[14]*lbl_805757B8;cy=arg0[13]*lbl_805757B8;cx=arg0[12]*lbl_805757B8;
+az=arg0[1].z*lbl_805757B8;ay=arg0[1].y*lbl_805757B8;ax=arg0[1].x*lbl_805757B8;
+bz=arg0[2].z*lbl_805757B8;by=arg0[2].y*lbl_805757B8;bx=arg0[2].x*lbl_805757B8;
+cz=arg0[3].z*lbl_805757B8;cy=arg0[3].y*lbl_805757B8;cx=arg0[3].x*lbl_805757B8;
 edge1[0]=ax;edge1[1]=ay;edge1[2]=az;edge1[3]=lbl_805757B4;
 edge2[0]=bx;edge2[1]=by;edge2[2]=bz;edge2[3]=lbl_805757B4;
 edge3[0]=cx;edge3[1]=cy;edge3[2]=cz;edge3[3]=lbl_805757B4;
 len1=fn_803A1194(edge1);len2=fn_803A1194(edge2);len3=fn_803A1194(edge3);
-az=(arg0[14]+(arg0[6]+arg0[10]))*lbl_805757B8+arg0[2];ay=(arg0[13]+(arg0[5]+arg0[9]))*lbl_805757B8+arg0[1];ax=(arg0[12]+(arg0[4]+arg0[8]))*lbl_805757B8+arg0[0];bz=(arg1[2]+arg1[6])*lbl_805757B8;by=(arg1[1]+arg1[5])*lbl_805757B8;bx=(arg1[0]+arg1[4])*lbl_805757B8;cz=(arg1[6]-arg1[2])*lbl_805757B8;cy=(arg1[5]-arg1[1])*lbl_805757B8;cx=(arg1[4]-arg1[0])*lbl_805757B8;center[0]=ax;center[1]=ay;center[2]=az;center[3]=lbl_805757B4;
+az=(arg0[3].z+(arg0[1].z+arg0[2].z))*lbl_805757B8+arg0[0].z;ay=(arg0[3].y+(arg0[1].y+arg0[2].y))*lbl_805757B8+arg0[0].y;ax=(arg0[3].x+(arg0[1].x+arg0[2].x))*lbl_805757B8+arg0[0].x;bz=(arg1[2]+arg1[6])*lbl_805757B8;by=(arg1[1]+arg1[5])*lbl_805757B8;bx=(arg1[0]+arg1[4])*lbl_805757B8;cz=(arg1[6]-arg1[2])*lbl_805757B8;cy=(arg1[5]-arg1[1])*lbl_805757B8;cx=(arg1[4]-arg1[0])*lbl_805757B8;center[0]=ax;center[1]=ay;center[2]=az;center[3]=lbl_805757B4;
 mid[0]=bx;mid[1]=by;mid[2]=bz;mid[3]=lbl_805757B4;
 extent[0]=cx;extent[1]=cy;extent[2]=cz;extent[3]=lbl_805757B4;
 delta[0]=bx-ax;delta[1]=by-ay;delta[2]=bz-az;delta[3]=lbl_805757B4;
-fn_803A1100(axis1,arg0+4);fn_803A1100(axis2,arg0+8);fn_803A1100(axis3,arg0+12);
+fn_803A1100(axis1,&arg0[1].x);fn_803A1100(axis2,&arg0[2].x);fn_803A1100(axis3,&arg0[3].x);
 d=fn_803796EC(axis1,delta);if(d>fn_803796EC(axis1,extent)+(len1+arg1[8]))return 0;
 d=fn_803796EC(axis2,delta);if(d>fn_803796EC(axis2,extent)+(len2+arg1[8]))return 0;
 d=fn_803796EC(axis3,delta);if(d>fn_803796EC(axis3,extent)+(len3+arg1[8]))return 0;
