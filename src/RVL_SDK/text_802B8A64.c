@@ -11020,7 +11020,7 @@ u8 *queue;
 u8 *tail;
 u8 *table;
 u8 *rowptr;
-if((u32)arg0>=8U || (u32)arg1>=4U || M2C_FIELD((base+0x30000)+arg0,u8*,-0x7854)==0) {
+if((u32)arg0>=8U || (u32)arg1>=4U || (&(base+0x30000)[arg0])[-0x7854]==0) {
 ((void (*)(u16,void *))fn_802D7220)(0xfffb,msg+0x68);
 fn_802D5CB0((void*)arg2);return;
 }
