@@ -13840,7 +13840,7 @@ M2C_UNK fn_80244C90(void) {
     if (lbl_80460E28[0] == 0) {
         lbl_80460E2C[0] = OSDisableInterrupts();
     }
-    lbl_80460E28[0] = lbl_80460E28[0] + 1;
+    lbl_80460E28[0]++;
 }
 
 M2C_UNK fn_80244CD8(void) {
@@ -13848,7 +13848,7 @@ M2C_UNK fn_80244CD8(void) {
     extern s32 lbl_80460E2C[];
     M2C_UNK OSRestoreInterrupts(s32);
 
-    lbl_80460E28[0] = lbl_80460E28[0] - 1;
+    lbl_80460E28[0]--;
     if (lbl_80460E28[0] == 0) {
         OSRestoreInterrupts(lbl_80460E2C[0]);
     }
@@ -14695,19 +14695,18 @@ void fn_80247580(void) {
     fn_80247514();
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_80247584(void) {
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80461348[];
-    extern const char *const lbl_803CE2DC;
-    extern u8 lbl_80461350[];
-
-    (void)lbl_803CE2DC;
-    if (lbl_80461348[0] == 0) {
-        memset(lbl_80461350, 0, 0xE40);
-    }
-    lbl_80461348[0] += 1;
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+extern s32 lbl_80461348[];
+extern const char *const lbl_803CE2DC;
+extern u8 lbl_80461350[];
+const char *version = lbl_803CE2DC;
+if (lbl_80461348[0] == 0) memset(lbl_80461350,0,0xE40);
+lbl_80461348[0]++;
 }
-
+#pragma pop
 void fn_802475DC(void) {
     M2C_UNK fn_80247B38(s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -16187,18 +16186,19 @@ void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
     fn_8024B4D8(&sp20, &sp8, (u8 *) arg2);
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_8024B788(s32 arg0) {
-    void fn_8024B7D4(void);
-    void fn_8024B954(void *, void *, void *);
-    extern u8 lbl_8046D908[3][0x400];
-
-    *(s32 *) (lbl_8046D908[3] + 0x48) = arg0;
-    *(s32 *) (lbl_8046D908[3] + 0x4C) = arg0 + 0x1000;
-    *(s32 *) (lbl_8046D908[3] + 0x50) = arg0 + 0x2000;
-    fn_8024B954(lbl_8046D908[0], lbl_8046D908[1], lbl_8046D908[2]);
-    fn_8024B7D4();
+ void fn_8024B7D4(void);
+ void fn_8024B954(void *, void *, void *);
+ extern u8 lbl_8046D908[3][0x400];
+ *(s32 *)(lbl_8046D908[3]+0x48)=arg0;
+ *(s32 *)(lbl_8046D908[3]+0x4C)=arg0+0x1000;
+ *(s32 *)(lbl_8046D908[3]+0x50)=arg0+0x2000;
+ fn_8024B954(lbl_8046D908[0],lbl_8046D908[1],lbl_8046D908[2]);
+ fn_8024B7D4();
 }
-
+#pragma pop
 void fn_8024B7D4(void) {
 extern u8 lbl_8046D908[3][0x400];
 extern u8 lbl_80412488[];
@@ -17708,13 +17708,13 @@ void fn_8024E50C(void) {
     M2C_UNK fn_80245CF0();
     extern s32 lbl_8046E568[];
     s32 *p;
-    s32 i;
 
     p = lbl_8046E568;
     fn_80245CF0();
-    for (i = 0; i < 4; i++) {
-        p[i] = 0;
-    }
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
 }
 
 #pragma dont_inline off
@@ -21290,29 +21290,29 @@ void fn_80255FE8(s32 arg0) {
     fn_80256028(arg0);
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_80256028(s32 arg0) {
-    s32 *entries;
-    s32 *buffer;
-    s32 mode;
-    s32 i;
-
-    entries = (s32 *)(arg0 + 0xAD8);
-    buffer = (s32 *)(arg0 + 0x380);
-    mode = 4;
-    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
-        mode = -1;
-    }
-    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
-    for (i = 0; i < 12; i += 2) {
-        M2C_FIELD(entries + i, s32 **, 0) = buffer;
-    }
-    for (i = 1; i < 12; i += 2) {
-        entries[i] = 8;
-    }
+s32 *entries=(s32*)(arg0+0xAD8);
+s32 buffer=arg0+0x380;
+s32 mode=4;
+if(M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
+M2C_FIELD(arg0,s32*,0xAD4)=mode;
+entries[0]=buffer;
+entries[2]=buffer;
+entries[4]=buffer;
+entries[6]=buffer;
+entries[8]=buffer;
+entries[10]=buffer;
+entries[1]=8;
+entries[3]=8;
+entries[5]=8;
+entries[7]=8;
+entries[9]=8;
+entries[11]=8;
 }
-
+#pragma global_optimizer reset
 void fn_80256080(void *arg0) {
-    void *entries = (u8 *)arg0 + 0xAA4;
+    s32 *entries = (s32 *) ((u8 *) arg0 + 0xAA4);
     s32 mode = 4;
     s32 height;
     s32 width;
@@ -21323,12 +21323,12 @@ void fn_80256080(void *arg0) {
     height = M2C_FIELD(arg0, s16 *, 0xC0E);
     width = M2C_FIELD(arg0, s16 *, 0xC0C);
     M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    M2C_FIELD(entries, s32 *, 4) = width;
-    M2C_FIELD(entries, s32 *, 0xC) = width;
-    M2C_FIELD(entries, s32 *, 0x14) = height;
-    M2C_FIELD(entries, s32 *, 0x1C) = height;
-    M2C_FIELD(entries, s32 *, 0x24) = height;
-    M2C_FIELD(entries, s32 *, 0x2C) = height;
+    entries[1] = width;
+    entries[3] = width;
+    entries[5] = height;
+    entries[7] = height;
+    entries[9] = height;
+    entries[11] = height;
 }
 
 void fn_802560C0(void *arg0) {
@@ -29261,6 +29261,8 @@ s32 fn_80272868(void *arg0) {
 }
 
 #pragma dont_inline off
+#pragma push
+#pragma global_optimizer off
 s32 fn_80272890(void *arg0) {
     void *temp_r3;
 
@@ -29273,6 +29275,7 @@ s32 fn_80272890(void *arg0) {
     }
     return -1;
 }
+#pragma pop
 void *fn_802728C4(void) {
     extern u8 lbl_80477270[];
     return lbl_80477270 + 0x21C;
@@ -36288,13 +36291,12 @@ loop_1:
 }
 
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
-    s32 (**table)(void *, s32 *, s32, s32);
+    u8 *table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, u8 **, 0x1FE4);
 
-    table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, s32 (***)(void *, s32 *, s32, s32), 0x1FE4);
     if (table == NULL) {
         return 0;
     }
-    return table[arg2](arg0, arg3, arg4, 0);
+    (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
 }
 
 void fn_80280CB0(void) {
@@ -40129,23 +40131,21 @@ void fn_80289254(void) {
 
 s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_8028AEDC(s32, s32, s32);
-    s32 var_r5;
 
     switch (arg2) {
     case 0:
-        var_r5 = 0;
-        goto call;
+        arg2 = 0;
+        break;
     case 1:
-        var_r5 = 1;
-        goto call;
+        arg2 = 1;
+        break;
     case 2:
-        var_r5 = 2;
-        goto call;
+        arg2 = 2;
+        break;
     default:
         return -0xCD;
-    call:
-        return fn_8028AEDC(arg0, arg1, var_r5);
     }
+    return fn_8028AEDC(arg0, arg1, arg2);
 }
 
 void fn_80289298(void) {
@@ -44583,3 +44583,5 @@ return id;
 }
 #pragma use_lmw_stmw reset
 #pragma opt_strength_reduction reset
+extern volatile s32 lbl_8048A028[];
+extern s32 lbl_8048A02C;
