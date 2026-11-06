@@ -416,6 +416,7 @@ s32 fn_80215068(s32 arg0, s32 *arg1, s32 arg2) {
     *(volatile u32 *)0xCD006828 = data & 0x405;
     return ret == 0;
 }
+#pragma scheduling reset
 #pragma loop_align reset
 #pragma opt_loop_align reset
 #pragma global_optimizer reset
