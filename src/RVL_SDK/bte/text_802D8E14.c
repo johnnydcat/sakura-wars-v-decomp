@@ -39,17 +39,6 @@ return p;
 }
 
 extern u8 lbl_8041D5C0[];
-#pragma push
-#pragma dont_inline off
-static inline u8 *BteHidEntryByIndex(u8 index) {
-extern u8 lbl_804DBB98[];
-u8 *entry;
-if(!lbl_804DBB98[0x400] || index>16) return 0;
-entry=lbl_804DBB98+index*0x34;
-if(!entry[0]) return 0;
-return entry;
-}
-#pragma pop
 
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
