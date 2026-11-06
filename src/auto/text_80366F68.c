@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+M2C_UNK fn_80379EB8(void *, ...);
 extern u8 lbl_8056CF70[1536];
 typedef struct { u32 words[12]; } MatrixWords48;
 extern const MatrixWords48 lbl_803D9FC8[3];
@@ -8589,6 +8590,68 @@ if(face==5)fn_803793C8(triangle,arg0+2,arg0+6,arg0+5);
 }
 return arg1->radius*arg1->radius >= distances.z*distances.z+(distances.x*distances.x+distances.y*distances.y);
 }
+
+#pragma dont_inline on
+s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
+f32 fn_80377728(const void*,const void*);
+void fn_8037860C(s32,s32);
+void fn_80378D00(void*,void*,f32*);
+void fn_803793C8(void*,const void*,const void*,const void*);
+M2C_UNK fn_8039EBFC(void*,s32,s32);
+f32 fn_803A10FC(f32*,f32*);
+M2C_UNK fn_803A1240(void*,s32,s32);
+void fn_803A12B0(void*,void*,f32);
+extern const f32 lbl_805757B0,lbl_805757BC,lbl_805757C0;
+CollVec4 normals[6];
+CollVec4 edges[6];
+CollVec4 triangle[3];
+MatrixWords48 a=lbl_803D9FC8[0];
+MatrixWords48 b=lbl_803D9FC8[1];
+MatrixWords48 c=lbl_803D9FC8[2];
+CollVec4 segment[2];
+CollVec4 delta2,delta1;
+CollSphere sphere;
+f32 distance;
+s32 i;
+CollVec4 *normal,*dotNormal,*edge;
+if(fn_80377728(arg1,&arg1->end)<lbl_805757BC){
+fn_8039EBFC(&sphere,(s32)arg1,16);sphere.radius=arg1->radius;
+return fn_80376F40(arg0,&sphere);
+}
+segment[0].x=arg1->start.x;segment[0].y=arg1->start.y;segment[0].z=arg1->start.z;
+segment[1].x=arg1->end.x;segment[1].y=arg1->end.y;segment[1].z=arg1->end.z;
+for(i=0;i<12;i++){
+fn_803793C8(triangle,arg0+a.words[i],arg0+b.words[i],arg0+c.words[i]);
+fn_80378D00(segment,triangle,&distance);
+if(distance<=arg1->radius)return 1;
+}
+for(i=0;i<12;i+=2){
+fn_803793C8(triangle,arg0+a.words[i],arg0+b.words[i],arg0+c.words[i]);
+fn_8037860C((s32)&normals[i/2],(s32)triangle);
+}
+fn_803A1240(&delta1,(s32)arg1,(s32)arg0);
+fn_803A1240(&edges[0],(s32)(arg0+4),(s32)arg0);
+fn_803A1240(&edges[1],(s32)(arg0+3),(s32)arg0);
+fn_803A1240(&edges[2],(s32)(arg0+1),(s32)arg0);
+normal=normals;dotNormal=normal;edge=edges;
+for(i=0;i<3;i++,normal++,dotNormal++,edge++){
+if(fn_803A10FC(&normal->x,&edge->x)<lbl_805757B0){
+dotNormal->x*=lbl_805757C0;dotNormal->y*=lbl_805757C0;dotNormal->z*=lbl_805757C0;
+}
+if(fn_803A10FC(&normal->x,&delta1.x)<lbl_805757B0)return 0;
+}
+fn_803A1240(&delta2,(s32)arg1,(s32)(arg0+6));
+fn_803A1240(&edges[3],(s32)(arg0+7),(s32)(arg0+6));
+fn_803A1240(&edges[4],(s32)(arg0+5),(s32)(arg0+6));
+fn_803A1240(&edges[5],(s32)(arg0+2),(s32)(arg0+6));
+normal=normals+3;dotNormal=normal;edge=edges+3;
+for(i=3;i<6;i++,normal++,dotNormal++,edge++){
+if(fn_803A10FC(&normal->x,&edge->x)<lbl_805757B0)fn_803A12B0(dotNormal,dotNormal,lbl_805757C0);
+if(fn_803A10FC(&normal->x,&delta2.x)<lbl_805757B0)return 0;
+}
+return 1;
+}
+#pragma dont_inline reset
 
 void fn_8037771C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379434(s32, s32);
