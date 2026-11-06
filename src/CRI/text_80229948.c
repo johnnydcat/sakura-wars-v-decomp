@@ -1070,7 +1070,7 @@ void fn_802299FC(void) {
     }
 }
 void fn_80229AA0(void) {
-    M2C_UNK fn_8023D360(void *, void *, M2C_UNK);
+    void fn_8023D360(void *, void *, M2C_UNK);
     extern M2C_UNK fn_80289220[];
     extern u8 lbl_803CA7C0[];
 
@@ -4513,7 +4513,7 @@ void fn_80233AB4(void *arg0) {
 #pragma global_optimizer on
 s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  u32 tag,rawSize,kind,raw32;
- u16 mantissa,raw16,exponent;
+ u16 raw16,exponent,mantissa;
  s32 size;
  u8 *p,*end,*result;
  s32 haveCommon,haveSound;
@@ -7367,7 +7367,7 @@ void fn_8023D33C(void) {
 }
 
 #pragma global_optimizer on
-M2C_UNK fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2) {
+void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2) {
 extern s32 lbl_80454E30[];
 extern const u8 lbl_803CC7D0[];
 s32 fn_8021C64C(void*,s8*,s32);
@@ -7375,7 +7375,7 @@ u32 strlen(s8*);
 M2C_UNK memcpy(void*,const void*,u32);
 s32 length;
 u32 i;
-void *result;
+s32 result;
 u8 *entry;
 u8 *base=(u8*)lbl_80454E30;
 void *found;
@@ -7387,8 +7387,8 @@ if(!arg0) {cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(b
 if(!arg1) {cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x22,0);return;}
 n=strlen((s8*)arg0)+1;p=arg0;
 for(j=0;j<n;j++) {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32;p++;}
-result=((void*(*)(void))arg1)();
-result=CriRegisterNamedEntry(base,arg0,result);
+result=((s32(*)(void))arg1)();
+result=(s32)CriRegisterNamedEntry(base,arg0,(void*)result);
 if(!result){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x46,0);}
 else {void (*set)(void(*)(void),s32)=M2C_FIELD(result,void(**)(void(*)(void),s32),4);if(set)set(fn_8023D33C,0);}
 }
@@ -12552,7 +12552,7 @@ void fn_8024978C(s32 arg0, s32 arg1) {
 }
 
 void fn_80249794(s32 *arg0) {
-    M2C_UNK fn_8023D360(void *, void *, M2C_UNK);
+    void fn_8023D360(void *, void *, M2C_UNK);
     void fn_8023D67C(void *);
     extern u8 lbl_803CE8D8[];
 
@@ -19398,7 +19398,7 @@ void fn_8026E6C8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     void fn_8027F1F8(void *, s32, s32);
     s32 sp10, spC, sp8;
     void *ctx, *base, *p;
-    s32 count, channels;
+    s32 channels, count;
     s32 pos1, pos2;
     u8 *buf, *ptr;
     s32 avail, status, flags, diff, chunk, left, amount, limit;
@@ -29953,7 +29953,7 @@ void fn_80289344(void) {
 
 s32 fn_80289348(void *arg0, s32 arg1) {
     s32 fn_8021C530(const s8 *, s32);
-    M2C_UNK fn_8023D360(void *, void *, M2C_UNK);
+    void fn_8023D360(void *, void *, M2C_UNK);
     void fn_8023D5C8(s32);
     s32 fn_8028B5B4(s32, s32, s32);
     s32 fn_8028B660(s32);
