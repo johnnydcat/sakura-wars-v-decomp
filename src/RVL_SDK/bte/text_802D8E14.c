@@ -1,6 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-extern u8 lbl_8041F7A8[],lbl_8056F730[],lbl_8056F738[];
+extern u8 lbl_8041F7A8[],lbl_8056F730[7],lbl_8056F738[7];
 typedef struct SdpDeviceIdResult { u16 spec, vendor, vendorSource, product, version; u8 primary; u8 url[80], description[80], documentation[80]; } SdpDeviceIdResult;
 typedef struct BteSecurityState { void *service; u8 pad4[12]; u32 mask[2]; u16 handle; u8 pad1A[0x5C]; u8 flags; u8 pad77[8]; u8 state, origin, requirements; } BteSecurityState;
 extern u8 lbl_8041C240[];
@@ -13821,6 +13821,55 @@ M2C_FIELD(p,u16 *,2)=5;
 fn_802FD638(arg0,(s32)p);
 }
 }
+
+u8 fn_802FC324(void *a,void *b,void *arg2) {
+ u8 *arg0=a,*arg1=b;
+ u8 fn_802FCEF4(u16,u8 *,u8);
+ u8 *str=lbl_8041F7A8;
+ u8 *p=(u8 *)arg2+M2C_FIELD(arg2,u16 *,4)+8;
+ u8 *start=p;
+ s32 ea,lea,extra;
+ u16 len;
+ u8 fcs; u8 direction;
+ if(M2C_FIELD(arg2,u16 *,2)<3U) { if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void *)0x90000,str,M2C_FIELD(arg2,u16 *,2)); return 0x32; }
+ ea=*p&1; arg1[2]=(*p&2)>>1; arg1[0]=*p++>>2;
+ if(!ea) arg1[0]+=*p++<<6;
+ arg1[1]=*p&~0x10; arg1[4]=(*p++&0x10)>>4;
+ lea=*p&1; len=*p++>>1; if(!lea) len+=*p++<<7;
+ extra=(lea==0)+(ea==0);
+ M2C_FIELD(arg2,u16 *,2)-=extra+4;
+ M2C_FIELD(arg2,u16 *,4)+=extra+3;
+ if(arg0[0x72]==2&&arg1[1]==0xEF&&arg1[0]!=0&&arg1[4]==1) {
+ arg1[5]=*p++; M2C_FIELD(arg2,u16 *,2)--; M2C_FIELD(arg2,u16 *,4)++;
+ } else arg1[5]=0;
+ if(M2C_FIELD(arg2,u16 *,2)!=(u16)len) { if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void *)0x90000,str+0x10,M2C_FIELD(arg2,u16 *,2),len); return 0x32; }
+ fcs=p[len];
+ switch(arg1[1]) {
+case 47:
+ direction=arg0[0x6D];
+ if((direction!=0&&arg1[2]!=0)||(direction==0&&arg1[2]==0)||arg1[4]==0||(u16)len!=0||(arg1[0]!=0&&(arg1[0]<2U||arg1[0]>0x3DU))||!fn_802FCEF4(3,start,fcs)) {
+ if(lbl_804DC788[0x414]>=1U) fn_802D8780((void *)0x90000,str+0x24); return 0x32; } return 0;
+case 99:
+ direction=arg0[0x6D];
+ if((direction!=0&&arg1[2]==0)||(direction==0&&arg1[2]!=0)||arg1[4]==0||(u16)len!=0||(arg1[0]!=0&&(arg1[0]<2U||arg1[0]>0x3DU))||!fn_802FCEF4(3,start,fcs)) {
+ if(lbl_804DC788[0x414]>=1U) fn_802D8780((void *)0x90000,lbl_8056F730); return 0x32; } return 1;
+case 15:
+ direction=arg0[0x6D];
+ if((direction!=0&&arg1[2]==0)||(direction==0&&arg1[2]!=0)||(u16)len!=0||(arg1[0]!=0&&(arg1[0]<2U||arg1[0]>0x3DU))||!fn_802FCEF4(3,start,fcs)) {
+ if(lbl_804DC788[0x414]>=1U) fn_802D8780((void *)0x90000,lbl_8056F738); return 0x32; } return 2;
+case 67:
+ direction=arg0[0x6D];
+ if((direction!=0&&arg1[2]!=0)||(direction==0&&arg1[2]==0)||arg1[4]==0||(u16)len!=0||(arg1[0]!=0&&(arg1[0]<2U||arg1[0]>0x3DU))||!fn_802FCEF4(3,start,fcs)) {
+ if(lbl_804DC788[0x414]>=1U) fn_802D8780((void *)0x90000,str+0x30); return 0x32; } return 3;
+case 0xEF:
+ if(arg1[0]!=0&&(arg1[0]<2U||arg1[0]>0x3DU)) { if(lbl_804DC788[0x414]>=1U) fn_802D8780((void *)0x90000,str+0x3C); return 0x32; }
+ if(!fn_802FCEF4(2,start,fcs)) { if(lbl_804DC788[0x414]>=1U) fn_802D8780((void *)0x90000,str+0x54); return 0x32; }
+ direction=arg0[0x6D];
+ if((direction!=0&&arg1[2]!=0)||(direction==0&&arg1[2]==0)) { if(lbl_804DC788[0x414]>=1U) fn_802D8780((void *)0x90000,str+0x64); return 4; } return 4;
+ default:return 0x32;
+ }
+}
+
 #pragma pop
 u8 fn_802FCEBC(u16 len, u8 *data, u8 unused) {
     extern const u8 lbl_803D7EE0[256];
