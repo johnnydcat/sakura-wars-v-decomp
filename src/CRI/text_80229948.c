@@ -13,11 +13,10 @@ M2C_UNK memcpy();
 #pragma dont_inline off
 #pragma always_inline on
 static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
+ u8 *p=lbl_804761B8;
  s32 count;
- u8 *p;
  count=0x800;if(size<0x800)count=size;
- memcpy(lbl_804761B8,src,count);
- p=lbl_804761B8;
+ memcpy(p,src,count);
  while(count>0){
  if(fn_8026E040(p,count,length)){
  M2C_FIELD(out,const u8**,12)=lbl_803D1778;
@@ -21414,33 +21413,36 @@ case 1: a-=1; b-=1; for(i=0;i<8;i++) {
 am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<8)|(am>>24);
 b0=(*(u32*)b<<8)|(bm>>24);
-a1=*(u8*)(a+8)|(am<<8); b1=*(u8*)(b+8)|(bm<<8);
+a1=(am<<8)|*(u8*)(a+8); b1=(bm<<8)|*(u8*)(b+8);
+a+=stride; b+=stride;
 x=a0^b0; y=a1^b1;
 lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
-a+=stride; b+=stride; out+=2;
+out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
 
 am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u16*)(a+2)<<16)|(am>>16);
 b0=(*(u16*)(b+2)<<16)|(bm>>16);
-a1=*(u16*)(a+8)|(am<<16); b1=*(u16*)(b+8)|(bm<<16);
+a1=(am<<16)|*(u16*)(a+8); b1=(bm<<16)|*(u16*)(b+8);
+a+=stride; b+=stride;
 x=a0^b0; y=a1^b1;
 lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
-a+=stride; b+=stride; out+=2;
+out+=2;
 } break;
 case 3: a-=3; b-=3; for(i=0;i<8;i++) {
 
 am=*(u32*)(a+4); bm=*(u32*)(b+4);
 a0=(*(u32*)a<<24)|(am>>8);
 b0=(*(u32*)b<<24)|(bm>>8);
-a1=(*(u32*)(a+8)>>8)|(am<<24); b1=(*(u32*)(b+8)>>8)|(bm<<24);
+a1=(am<<24)|(*(u32*)(a+8)>>8); b1=(bm<<24)|(*(u32*)(b+8)>>8);
+a+=stride; b+=stride;
 x=a0^b0; y=a1^b1;
 lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
-a+=stride; b+=stride; out+=2;
+out+=2;
 } break;
 }
 }
@@ -25629,8 +25631,7 @@ void fn_80271598(s32 arg0, s32 arg1, void *arg2) {
 #pragma dont_inline off
 void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
  CriAudioHeader7169C header;
- s32 flags,offset;
- s32 lengths[4];
+ s32 flags,offset,l3,l2,l1,l0;
  u8 *payload;
  s32 size;
  u8 *end=(u8*)(arg0+arg1),*p;
@@ -25645,7 +25646,7 @@ void fn_8027169C(s32 arg0,s32 arg1,void *arg2){
  else{fn_8026C298((void*)handle,(s32)p,end-p,&offset,&flags);fn_8026DFA8((s32*)handle);payload=p+offset;}
  available=end-payload;size=limit;if(available<limit)size=available;
  if(size>0){
- found=CriTryAdxWork7169C(payload,size,arg2,lengths);
+ found=CriTryAdxFour7169C(payload,size,arg2,&l0,&l1,&l2,&l3);
  if(found)break;
  payload=CriScanMpeg7169C(payload,size,&header);
  if(payload){
