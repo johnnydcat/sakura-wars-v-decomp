@@ -5739,7 +5739,7 @@ void fn_803940E4(void) {
 }
 
 void fn_803941C8(void) {
-    typedef struct { u8 r, g, b, a; } Color803941C8;
+    typedef Color4b Color803941C8;
     M2C_UNK fn_80316030(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316070(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803160B0(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
