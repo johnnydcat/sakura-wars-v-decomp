@@ -822,6 +822,15 @@ void *fn_801E234C(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_801E2A64(void *);
+void fn_801E2B7C(void *);
+void fn_801E2CC8(void *);
+void fn_801E2D8C(void *, s32);
+s32 fn_801E6190(void *);
+void fn_801E68A0(s32, M2C_UNK *);
+s32 fn_801E6AE8(void *);
+s32 fn_801E9508(void *);
+
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80010E90(void *, s32);
 extern "C" M2C_UNK fn_80017824(void *, s32);
