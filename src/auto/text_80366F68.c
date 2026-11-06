@@ -8934,32 +8934,24 @@ s32 fn_803767F0(void *arg0, void *arg1) {
 }
 
 #pragma scheduling on
+#pragma opt_prologue on
 s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
-    f32 fn_80377728(const void *, const void *);
-    f32 fn_80377790(void *, void *, f32 *);
-    f32 fn_8037872C(const void *, const void *);
-    M2C_UNK fn_80378884(void *, void *);
-    extern const f32 lbl_805757B0;
-    extern const f32 lbl_805757B4;
-    f32 sp18[8];
-    f32 sp8[4];
-    f32 temp_f1;
-    f32 radius = arg0->radius + arg1->radius;
-
-    fn_80378884(sp18, arg1);
-    if (fn_80377790(arg0, sp18, sp8) <= radius) {
-        temp_f1 = fn_8037872C(sp8, sp18);
-        if (temp_f1 < lbl_805757B0) {
-            if (fn_80377728(arg0, &arg1->start) <= radius) {
-                return 1;
-            }
-        } else if (temp_f1 <= lbl_805757B4) {
-            return 1;
-        } else if (fn_80377728(arg0, &arg1->end) <= radius) {
-            return 1;
-        }
-    }
-    return 0;
+ f32 fn_80377728(const void *,const void *);
+ f32 fn_80377790(void *,void *,f32 *);
+ f32 fn_8037872C(const void *,const void *);
+ M2C_UNK fn_80378884(void *,void *);
+ extern const f32 lbl_805757B0, lbl_805757B4;
+ f32 sp18[8], sp8[4], temp_f1;
+ f32 radius=arg0->radius+arg1->radius;
+ fn_80378884(sp18,arg1);
+ if(fn_80377790(arg0,sp18,sp8)<=radius) {
+ temp_f1=fn_8037872C(sp8,sp18);
+ if(temp_f1<lbl_805757B0) {
+ if(fn_80377728(arg0,&arg1->start)<=radius) return 1;
+ } else if(temp_f1<=lbl_805757B4) return 1;
+ else if(fn_80377728(arg0,&arg1->end)<=radius) return 1;
+ }
+ return 0;
 }
 
 #pragma push
@@ -10140,6 +10132,8 @@ void *fn_80379718(void *arg0, void *arg1) {
     s32 v11, v10, v9, v8, v7, v6, v5, v4, v3, v2, v1, v0, eight, zero;
 
     fn_80379AF8(&self->inner);
+    zero = 0;
+    eight = 8;
     v0 = src->unk0[0];
     v1 = src->unk0[1];
     v2 = src->unk0[2];
@@ -10152,8 +10146,6 @@ void *fn_80379718(void *arg0, void *arg1) {
     v9 = src->unk14[5];
     v10 = src->unk14[6];
     v11 = src->unk14[7];
-    zero = 0;
-    eight = 8;
     self->inner.unk34 = zero;
     self->inner.unk38 = zero;
     self->inner.unk3C = eight;
@@ -11939,7 +11931,7 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     s32 var_r30;
 
     var_r30 = arg1;
-    if (var_r30 == 0) {
+    if (arg1 == 0) {
         var_r30 = 0;
     }
     if (lbl_80570A94 != 0) {
