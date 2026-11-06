@@ -151,12 +151,22 @@ static inline void *Actor_MotionEntry(void *p, s32 id) {
     return M2C_FIELD(table, u8 **, 0x1C) + index * 12;
 }
 static inline void *Actor_MotionRes(void *p, s32 id) {
-    void *entry = Actor_MotionEntry(p, id);
-    if (entry) {
-        if (M2C_FIELD(entry, u8 *, 8) == 0) return NULL;
-        return M2C_FIELD(entry, void **, 0);
+    void *table;
+    void *entry;
+    void *result;
+    u32 index;
+    if (!M2C_FIELD(p, void **, 0x21C)) result = NULL;
+    else {
+        index = fn_801B2D10(p, id);
+        table = M2C_FIELD(p, void **, 0x21C);
+        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
+        else entry = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
+        if (entry) {
+            if (M2C_FIELD(entry, u8 *, 8) == 0) result = NULL;
+            else result = M2C_FIELD(entry, void **, 0);
+        } else result = NULL;
     }
-    return NULL;
+    return result;
 }
 static inline s32 Actor_ListAt(void *p, u32 n) {
     void *list = M2C_FIELD(p, void **, 0x220);
@@ -19882,10 +19892,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sel;
     u32 id;
     s32 old;
-    void *table;
     u8 *entry;
-    void *res;
-    u32 index;
     u8 *seg;
     s32 first;
     u32 n58, n48;
@@ -19896,22 +19903,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *slot;
     u32 flags;
     void *obj;
-    void *list;
-    s32 v;
 
-#define LOOKUP(x) \
-    if (M2C_FIELD(arg0, void **, 0x21C) == NULL) { res = NULL; } else { \
-        index = fn_801B2D10((void *)arg0, x); \
-        table = M2C_FIELD(arg0, void **, 0x21C); \
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL; \
-        else entry = M2C_FIELD(table, u8 **, 0x1C) + index * 12; \
-        if (entry) { if (M2C_FIELD(entry, u8 *, 8) == 0) res = NULL; else res = M2C_FIELD(entry, void **, 0); } \
-        else res = NULL; \
-    }
-#define LIST(n) \
-    list = M2C_FIELD(arg0, void **, 0x220); \
-    if (M2C_FIELD(list, void **, 0x58) == NULL || M2C_FIELD(list, u32 *, 0x54) <= n) v = 0; \
-    else v = M2C_FIELD(list, s32 **, 0x58)[n];
 #define SEG_FLOATS(s) \
     if (M2C_FIELD(s, s32 *, 0) != 0) { \
         for (i = 0, off = 0; i < 2; i++, off += 4) { \
@@ -19927,16 +19919,8 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x1DC) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1A8), s32 *, 0x40);
     fn_801B39C0(arg0, old);
     M2C_FIELD(arg0, void **, 0x1C0) = M2C_FIELD(arg0, void **, 0x1BC);
-    if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
-        entry = NULL;
-    } else {
-        index = fn_801B2D10((void *)arg0, id);
-        table = M2C_FIELD(arg0, void **, 0x21C);
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
-        else entry = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
-    }
-    M2C_FIELD(arg0, void **, 0x1BC) = entry;
-    if (entry == NULL) {
+    M2C_FIELD(arg0, void **, 0x1BC) = Actor_MotionEntry((void *)arg0, id);
+    if (M2C_FIELD(arg0, void **, 0x1BC) == NULL) {
         return 0;
     }
     M2C_FIELD(arg0, u32 *, 0xB0) &= 0xFFFF;
@@ -19978,31 +19962,19 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             M2C_FIELD(arg0, f32 *, 0x1D0) = lbl_80573674;
             fn_8036AF68(M2C_FIELD(arg0, s32 *, 0x1A8), lbl_80573674);
         }
-        if (seg == NULL) goto other;
-        LOOKUP(0)
-        if (res == NULL) goto other;
-        LOOKUP(0)
-        if (M2C_FIELD(seg, u32 *, 0) != *(u32 *)res) goto other;
-        if (M2C_FIELD(arg0, u32 *, 0x1DC) != M2C_FIELD(seg, u32 *, 0) && M2C_FIELD(arg0, void **, 0x3EC) != NULL) {
-            LIST(0)
-            if (v != 0) {
+        if (seg != NULL && Actor_MotionRes((void *)arg0, 0) != NULL
+            && M2C_FIELD(seg, u32 *, 0) == *(u32 *)Actor_MotionRes((void *)arg0, 0)) {
+            if (M2C_FIELD(arg0, u32 *, 0x1DC) != M2C_FIELD(seg, u32 *, 0) && M2C_FIELD(arg0, void **, 0x3EC) != NULL
+                && Actor_ListAt((void *)arg0, 0) != 0) {
                 fn_800AA45C(M2C_FIELD(arg0, void **, 0x3EC));
-                LIST(0)
-                fn_800AA110(M2C_FIELD(arg0, void **, 0x3EC), v);
+                fn_800AA110(M2C_FIELD(arg0, void **, 0x3EC), Actor_ListAt((void *)arg0, 0));
             }
+        } else if (Actor_MotionRes((void *)arg0, M2C_FIELD(arg0, s32 *, 0x1B4)) != NULL
+            && M2C_FIELD(arg0, u32 *, 0x1DC) != M2C_FIELD(seg, u32 *, 0) && M2C_FIELD(arg0, void **, 0x3EC) != NULL
+            && Actor_ListAt((void *)arg0, 1) != 0) {
+            fn_800AA45C(M2C_FIELD(arg0, void **, 0x3EC));
+            fn_800AA110(M2C_FIELD(arg0, void **, 0x3EC), Actor_ListAt((void *)arg0, 1));
         }
-        goto done;
-    other:
-        LOOKUP(M2C_FIELD(arg0, s32 *, 0x1B4))
-        if (res != NULL && M2C_FIELD(arg0, u32 *, 0x1DC) != M2C_FIELD(seg, u32 *, 0) && M2C_FIELD(arg0, void **, 0x3EC) != NULL) {
-            LIST(1)
-            if (v != 0) {
-                fn_800AA45C(M2C_FIELD(arg0, void **, 0x3EC));
-                LIST(1)
-                fn_800AA110(M2C_FIELD(arg0, void **, 0x3EC), v);
-            }
-        }
-    done:
         SEG_FLOATS(seg)
     }
     for (j = 0, off = 0; j < M2C_FIELD(arg0, u32 *, 0x1B0); j++, off += 0xC) {
@@ -20070,8 +20042,6 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 fail:
     fn_8000ED4C(lbl_803C3450, M2C_FIELD(arg0, s32 *, 0x90), id);
     return 0;
-#undef LOOKUP
-#undef LIST
 #undef SEG_FLOATS
 }
 #pragma opt_strength_reduction reset
