@@ -5893,6 +5893,35 @@ void fn_802F8004(u32 arg0) {
  }
 }
 
+M2C_UNK fn_802F829C(void *arg0, s32 arg1, s32 arg2) {
+ extern u8 lbl_804DC788[];
+ void *fn_802F88B0(s32,u32);
+ s32 fn_802F898C(void*);
+ s32 fn_802F83CC(void*);
+ u8 *p=0;
+ u8 *scan;
+ s32 i;
+ s32 events;
+ if(lbl_804DC788[0x414]>=4U) ((void (*)())fn_802D87A0)((void*)0x90003,lbl_8041EEB8);
+ if(arg1==0) ((u8*)arg0)[0x71]=arg2;
+ else {
+ p=fn_802F88B0((s32)arg0,arg1);
+ if(!p) return;
+ p[0x24]=arg2==0;
+ }
+ scan=lbl_804DC788+0x68;
+ for(i=0;i<5;i++,scan+=0xA4) {
+ if(arg1==0) {
+ p=scan;
+ if(!scan[1] || *(u8**)(scan+0x6C)!=arg0 || scan[0x68]!=4) continue;
+ }
+ events=fn_802F898C(p);
+ events=(events|fn_802F83CC(p)) & *(s32*)(p+0x88);
+ if(*(void**)(p+0x8C) && events) (*(void (**)(s32,u8))(p+0x8C))(events,p[0]);
+ if(arg1) break;
+ }
+}
+
 #pragma global_optimizer off
 s32 fn_802F83CC(void *arg0) {
  void *fn_802D6360(void *);
@@ -6120,7 +6149,7 @@ void fn_802F9050(u32 arg0,s32 arg1) {
  s32 index=arg0-0x40;
  void *p;
  if(index>=10) {
- if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,"rfc_find_lcid_mcb LCID:0x%x",arg0);
+ if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,lbl_8041F088,arg0);
  p=0;
  } else {
  p=M2C_FIELD(lbl_804DC788+index*4,void**,0x3C);
@@ -6134,7 +6163,7 @@ void fn_802F9050(u32 arg0,s32 arg1) {
  if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,"RFCOMM_DisconnectInd LCID:0x%x",arg0);
  } else fn_802F9564((s32)p,14,0);
 }
-
+#pragma global_optimizer reset
 void fn_802F9414(u32 arg0, s32 arg1) {
  extern u8 lbl_804DC788[],lbl_8041F088[];
  void fn_802FB21C(void *,s32);
@@ -7311,7 +7340,7 @@ u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
 
 void fn_802FF3EC(ConnEntry *arg0) {
     void fn_802FF950(ConnEntry *, void *, void *);
-    void fn_802FF2BC(ConnEntry *, void *, void *);
+    void fn_802FF2BC(ConnEntry *, u8, void *);
     if (*((u8 *)&arg0->status + 3)) {
         *((u8 *)&arg0->status + 2) = 3;
         fn_802FF950(arg0, NULL, NULL);
