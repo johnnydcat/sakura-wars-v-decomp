@@ -1937,10 +1937,12 @@ s32 fn_802E2514(s32 arg0, s32 arg1) {
  if(!arg0) {mode=1;arg0=(s32)address;}
  if(lbl_804D8ED8[0x27C0]>=4U) fn_802D87A0((void *)0xD0003,lbl_8041BC60,(u32)(mode?lbl_8056F704:lbl_8056F70C));
  p=fn_802D5BC0(2);
- if(!p) return 3;
- M2C_FIELD(lbl_804D8ED8,u32 *,0x570)=arg1;
- fn_802ECDAC((u8*)p,(u8*)arg0,mode);
- return 0;
+ if(p) {
+  M2C_FIELD(lbl_804D8ED8,u32 *,0x570)=arg1;
+  fn_802ECDAC((u8*)p,(u8*)arg0,mode);
+  return 0;
+ }
+ return 3;
 }
 #pragma pop
 
@@ -2220,29 +2222,27 @@ s32 fn_802E3AFC(void *arg0) {
     extern u8 lbl_804D8ED8[];
     u8 *base;
     u16 count;
-    u8 *entry;
+    BteSlot802E *entry;
     u16 i;
-    u8 *pdst;
 
     base = lbl_804D8ED8;
-    entry = M2C_FIELD(base, u8 **, 0x16DC);
+    entry = M2C_FIELD(base, BteSlot802E **, 0x16DC);
     if ((M2C_FIELD(base, u8 *, 0x1848) & 4) || ((s32) entry == 0)) {
         return 0;
     }
     count = M2C_FIELD(base, u16 *, 0x16E0);
     i = 0;
     while (i < count) {
-        if (fn_8021864C(entry + 4, arg0, 6) == 0 &&
-            M2C_FIELD(entry, u32 *, 0) == M2C_FIELD(base, u32 *, 0x16C0)) {
+        if (fn_8021864C(entry->data, arg0, 6) == 0 &&
+            entry->tag == M2C_FIELD(base, u32 *, 0x16C0)) {
             return 1;
         }
         i++;
-        entry += 0xC;
+        entry++;
     }
     if (i < M2C_FIELD(base, u16 *, 0x16E2)) {
-        pdst = entry + 4;
-        M2C_FIELD(entry, u32 *, 0) = M2C_FIELD(base, u32 *, 0x16C0);
-        memcpy(pdst, arg0, 6);
+        entry->tag = M2C_FIELD(base, u32 *, 0x16C0);
+        memcpy(entry->data, arg0, 6);
         M2C_FIELD(base, u16 *, 0x16E0) = M2C_FIELD(base, u16 *, 0x16E0) + 1;
     }
     return 0;
@@ -2669,17 +2669,18 @@ void fn_802E9874(u8 *arg0) {
  u8 status;
  u16 handle;
  u8 kind, encryption;
- status=arg0[0];
- handle=arg0[1]+(arg0[2]<<8);
- addr[5]=arg0[3];
+ status=*arg0++;
+ handle=*arg0++;
+ handle+=*arg0++ << 8;
+ addr[5]=arg0[0];
  handle &= 0xFFF;
- addr[4]=arg0[4];
- addr[3]=arg0[5];
- addr[2]=arg0[6];
- addr[1]=arg0[7];
- addr[0]=arg0[8];
- kind=arg0[9];
- encryption=arg0[10];
+ addr[4]=arg0[1];
+ addr[3]=arg0[2];
+ addr[2]=arg0[3];
+ addr[1]=arg0[4];
+ addr[0]=arg0[5];
+ kind=arg0[6];
+ encryption=arg0[7];
  if(kind==1) {
  fn_802E7DAC(addr,handle,status,encryption);
  fn_802F32E0(status,handle,addr);
@@ -2785,28 +2786,30 @@ s32 fn_802EA404(void) {
     void fn_802FE9A8(s32, s32, s32, s32, void *);
     void fn_802FED40(s32, s32, u32, u16 *);
     M2C_UNK memset(void *, s32, s32);
-    u16 sp8;
-    u8 spC[2];
-    s32 sp10;
-    u16 sp14;
-    u16 buf[0x7D];
+    struct {
+        u16 hdr;
+        u16 data[0x7D];
+    } req;
+    s32 handle;
+    u8 cfg[2];
+    u16 mode;
 
-    sp10 = 0;
-    sp8 = 0x1002;
-    if (fn_802FE030(&sp14, &sp10) != 0) {
-        memset(buf, 0, 0xFA);
-        buf[0] = 0xF;
-        buf[1] = 1;
-        ((u8 *)buf)[8] = 1;
-        if (fn_802FDCD0(buf, &sp10) != 0) {
-            sp10 = 0;
+    handle = 0;
+    mode = 0x1002;
+    if (fn_802FE030(&req, &handle) != 0) {
+        memset(req.data, 0, 0xFA);
+        req.data[0] = 0xF;
+        req.data[1] = 1;
+        ((u8 *)req.data)[8] = 1;
+        if (fn_802FDCD0(req.data, &handle) != 0) {
+            handle = 0;
             return 0;
         }
     }
-    fn_802FED40(sp10, 5, 1, &sp8);
-    spC[0] = 0;
-    spC[1] = 1;
-    fn_802FE9A8(sp10, (u16)0x8001, 1, 2, spC);
+    fn_802FED40(handle, 5, 1, &mode);
+    cfg[0] = 0;
+    cfg[1] = 1;
+    fn_802FE9A8(handle, (u16)0x8001, 1, 2, cfg);
     return 1;
 }
 
