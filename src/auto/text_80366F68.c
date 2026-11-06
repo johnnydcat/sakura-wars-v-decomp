@@ -235,7 +235,7 @@ typedef struct CollCapsule {
     f32 radius;
 } CollCapsule;
 static inline void SetCollisionSegment(CollVec4 *p,f32 ez,f32 ey,f32 ex,f32 z,f32 y,f32 x) {
-p[0].x=x;p[0].y=y;p[0].z=z;p[1].x=ex;p[1].y=ey;p[1].z=ez;
+p[1].z=ez;p[0].x=x;p[0].y=y;p[0].z=z;p[1].x=ex;p[1].y=ey;
 }
 
 typedef struct Color4f {
@@ -8729,13 +8729,16 @@ CollVec4 segment[2];
 CollVec4 delta[2];
 f32 sphere[5];
 f32 distance;
-s32 i,j;
-CollVec4 *normal,*dotNormal,*edge;
+s32 i;
+CollVec4 *edge,*normal,*dotNormal;
+s32 j;
+CollVec4 *edge2,*normal2,*dotNormal2;
+s32 k;
 if(fn_80377728(arg1,&arg1->end)<lbl_805757BC){
 fn_8039EBFC(&sphere,(s32)arg1,16);sphere[4]=arg1->radius;
 return fn_80376F40(arg0,(CollSphere*)sphere);
 }
-SetCollisionSegment(segment,arg1->start.x,arg1->start.y,arg1->start.z,arg1->end.x,arg1->end.y,arg1->end.z);
+SetCollisionSegment(segment,arg1->end.z,arg1->end.y,arg1->end.x,arg1->start.z,arg1->start.y,arg1->start.x);
 for(i=0;i<12;i++){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
 fn_80378D00(segment,triangle,&distance);
@@ -8750,7 +8753,7 @@ fn_803A1240(&edges[0],(s32)(arg0+4),(s32)arg0);
 fn_803A1240(&edges[1],(s32)(arg0+3),(s32)arg0);
 fn_803A1240(&edges[2],(s32)(arg0+1),(s32)arg0);
 normal=normals;dotNormal=normal;edge=edges;
-for(j=0;j<3;j++,normal++,dotNormal++,edge++){
+for(j=0;j<3;j++,edge++,normal++,dotNormal++){
 if(fn_803A10FC(&normal->x,&edge->x)<lbl_805757B0){
 dotNormal->x*=lbl_805757C0;dotNormal->y*=lbl_805757C0;dotNormal->z*=lbl_805757C0;
 }
@@ -8760,10 +8763,10 @@ fn_803A1240(&delta[1],(s32)arg1,(s32)(arg0+6));
 fn_803A1240(&edges[3],(s32)(arg0+7),(s32)(arg0+6));
 fn_803A1240(&edges[4],(s32)(arg0+5),(s32)(arg0+6));
 fn_803A1240(&edges[5],(s32)(arg0+2),(s32)(arg0+6));
-normal=normals+3;dotNormal=normal;edge=edges+3;
-for(j=3;j<6;j++,normal++,dotNormal++,edge++){
-if(fn_803A10FC(&normal->x,&edge->x)<lbl_805757B0)fn_803A12B0(dotNormal,dotNormal,lbl_805757C0);
-if(fn_803A10FC(&normal->x,&delta[1].x)<lbl_805757B0)return 0;
+normal2=normals+3;dotNormal2=normal2;edge2=edges+3;
+for(k=3;k<6;k++,edge2++,normal2++,dotNormal2++){
+if(fn_803A10FC(&normal2->x,&edge2->x)<lbl_805757B0)fn_803A12B0(dotNormal2,dotNormal2,lbl_805757C0);
+if(fn_803A10FC(&normal2->x,&delta[1].x)<lbl_805757B0)return 0;
 }
 return 1;
 }
