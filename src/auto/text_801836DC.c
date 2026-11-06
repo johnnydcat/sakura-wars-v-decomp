@@ -19202,6 +19202,8 @@ s32 fn_801BD37C(void *arg0) {
     return 0;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_801BD3B4(void *arg0, s32 arg1) {
  f32 fn_801AFD10(s32,void*,void*,s32,s32,s32);
  extern s32 lbl_8056FF6C;
@@ -19259,6 +19261,7 @@ void fn_801BD3B4(void *arg0, s32 arg1) {
  finish:
  if(M2C_FIELD(lbl_8056FF68,s32*,0x284))fn_801BD224(selected);
 }
+#pragma pop
 
 void fn_801BD6F0(void *arg0) {
     extern s32 lbl_8056FF68;
