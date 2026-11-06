@@ -8910,6 +8910,7 @@ u8 fn_802EE8FC(void) {
     lbl_804DBB98[0x400] = 0;
     return 0;
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
