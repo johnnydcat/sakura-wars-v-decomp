@@ -3423,8 +3423,6 @@ void *fn_800AA090(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma push
-#pragma global_optimizer off
 #pragma dont_inline off
 s32 fn_800AA110(void *arg0, void *arg1) {
  void fn_800AA45C(void*);
@@ -3493,7 +3491,6 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(arg0,u32*,4)|=0x40000000;
  return 0;
 }
-#pragma pop
 void fn_800AA45C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
@@ -11623,7 +11620,7 @@ void fn_800BF750(void *arg0) {
  f32 *tp;
  s32 angle,k;
  f32 trig[30][2];
- f32 radius,w,h,dx,dy,inner,outer,left,x,y,s,c,top,u,v,umax,vmax;
+ f32 radius,w,h,dx,dy,inner,outer,left,x,u,umax,y,s,c,top,v,vmax;
  s32 offset;
  s32 j;
  f32 *pair;
@@ -24439,9 +24436,7 @@ s32 i;
 void *atlas;
 s32 col;
 s32 base;
-void *data,*rs,*map,*file,*p,*entry,*tex;
-void *object;
-void *buffer;
+void *file,*p,*entry,*tex;
 u32 flags,raw;
 s32 id,type,slot,size;
 if(M2C_FIELD(arg0,u32*,4)&0x8000) return;
@@ -24449,6 +24444,8 @@ file=M2C_FIELD(arg0,void**,0xc0);
 flags=M2C_FIELD(file,u32*,4);
 if(flags&0x80000000) return;
 if((flags&0x40000000) || !(flags&0x20000000)) {fn_800179FC((s32)arg0,(void*)lbl_803BAA1C);goto error;}
+{
+void *data,*rs,*map;
 data=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41424441,M2C_FIELD(file,s32*,0x4c));
 file=M2C_FIELD(arg0,void**,0xc0);
 rs=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x41425253,M2C_FIELD(file,s32*,0x4c));
@@ -24457,10 +24454,11 @@ map=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x4c54484d,
 file=M2C_FIELD(arg0,void**,0xc0);
 atlas=((void*(*)(u32*,u32,s32))fn_800A8C9C)(M2C_FIELD(file,u32**,0x48),0x47545041,M2C_FIELD(file,s32*,0x4c));
 if(!data || !rs || !map) {fn_800179FC((s32)arg0,(void*)(lbl_803BAA1C+9));goto error;}
-object=fn_8001787C(0x164);
-if(object) object=fn_800AE3C4(object,(s32)arg0,(u32*)data,(u32*)rs);
-M2C_FIELD(arg0,void**,0x94)=object;
+p=fn_8001787C(0x164);
+if(p) p=fn_800AE3C4(p,(s32)arg0,(u32*)data,(u32*)rs);
+M2C_FIELD(arg0,void**,0x94)=p;
 chunks=(u8*)map+Swap32_B071C(M2C_FIELD(map,u32*,8));
+}
 for(col=0,i=0,off=0,row=0;i<M2C_FIELD(arg0,s32*,0xa8);off+=16,i++) {
 entry=(u8*)M2C_FIELD(arg0,void**,0xac)+off;
 id=-1;
@@ -24483,10 +24481,10 @@ if(col>=9) {row+=36;col-=9;}
 }
 if(atlas) {
 size=Swap32_B071C(M2C_FIELD(atlas,u32*,4))+Swap32_B071C(M2C_FIELD(atlas,u32*,8));
-buffer=(void*)fn_80010E2C(size,0);
-M2C_FIELD(arg0,void**,0xc8)=buffer;
-if(!buffer) {fn_800179FC((s32)arg0,(void*)(lbl_803BAA1C+0x15));goto error;}
-fn_8037EDD0((s32)buffer,(s32)atlas,size);
+p=(void*)fn_80010E2C(size,0);
+M2C_FIELD(arg0,void**,0xc8)=p;
+if(!p) {fn_800179FC((s32)arg0,(void*)(lbl_803BAA1C+0x15));goto error;}
+fn_8037EDD0((s32)p,(s32)atlas,size);
 }
 file=M2C_FIELD(arg0,void**,0xc0);
 if(file) {((VTask*)file)->v11();M2C_FIELD(arg0,void**,0xc0)=0;}
@@ -25209,15 +25207,17 @@ void fn_800E6F10(void *arg0) {
     s32 fn_800C136C(void);
     void fn_8009429C(void *, s32 *);
     extern f32 lbl_80572298;
+    typedef struct { s16 a; s16 b; s16 c; s8 snd; s8 d; } Ent;
     s32 obj121;
     s32 obj120;
-    const s16 *entry;
+    const Ent *rows;
     s32 sp24, sp20, sp1C, sp18;
     f32 sp14, sp10;
     s32 spC, sp8;
     s32 v;
     s32 w;
     s32 snd;
+    s32 idx;
 
     obj121 = fn_80095D1C(0x121);
     obj120 = fn_80095D1C(0x120);
@@ -25237,20 +25237,17 @@ void fn_800E6F10(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x32C) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x31C), s32 *, 0x80);
         if (M2C_FIELD(arg0, s32 *, 0x32C) < 0) goto finish;
         fn_80094348((void *)obj120, 0x1201001);
-        entry = (const s16 *)((const u8 *)lbl_803BB958[M2C_FIELD(arg0, s32 *, 0x318)][0] + M2C_FIELD(arg0, s32 *, 0x32C) * 8);
-        snd = ((const s8 *)entry)[6];
+        snd = ((const Ent *)lbl_803BB958[M2C_FIELD(arg0, s32 *, 0x318)][0])[M2C_FIELD(arg0, s32 *, 0x32C)].snd;
         if (snd >= 0) fn_800106B8(snd);
         M2C_FIELD(arg0, s32 *, 0x58)++;
     case 12:
         if (M2C_FIELD(fn_80095D1C(0x100F), u32 *, 4) & 0x80000000) break;
         if (M2C_FIELD(fn_80095D1C(0x120), u32 *, 4) & 0x80000000) break;
         if (fn_80011C24() == 0) break;
-        {
-            const u8 *t = (const u8 *)lbl_803BB958[M2C_FIELD(arg0, s32 *, 0x318)][0];
-            s32 off = M2C_FIELD(arg0, s32 *, 0x32C) * 8;
-            v = *(const s16 *)(t + off);
-            w = ((const s16 *)(t + off))[1];
-        }
+        rows = (const Ent *)lbl_803BB958[M2C_FIELD(arg0, s32 *, 0x318)][0];
+        idx = M2C_FIELD(arg0, s32 *, 0x32C);
+        v = rows[idx].a;
+        w = rows[idx].b;
         M2C_FIELD(arg0, s32 *, 0x328) = v;
         if (w < 0) {
             sp20 = v;
