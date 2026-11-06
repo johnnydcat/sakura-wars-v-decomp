@@ -204,6 +204,14 @@ static inline void rotateY(void *mtx, f32 angle) {
     fn_8039E338(mtx, mtx, &rot);
 }
 
+#pragma push
+#pragma always_inline on
+#pragma opt_propagation off
+static inline s32 TestFlag84(u32 mask) {
+ if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
+ return (M2C_FIELD(lbl_8056FF40,u32*,0x84)&mask)!=0;
+}
+#pragma pop
 static inline s32 isFlagged84(void) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
@@ -899,8 +907,10 @@ M2C_UNK fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     struct Entry804027B8 *e;
 
     e = &lbl_804027B8[arg1];
-    obj1 = M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(e, s32 *, 0x8)];
-    obj2 = M2C_FIELD(arg0, void ***, 0x60)[M2C_FIELD(e, s32 *, 0x14)];
+    arg0=M2C_FIELD(arg0,void **,0x60);
+    arg1=M2C_FIELD(e,s32 *,8);
+    obj1=((void **)arg0)[arg1];
+    obj2=((void **)arg0)[M2C_FIELD(e,s32 *,0x14)];
     if (e->enabled == 0) {
         return;
     }
