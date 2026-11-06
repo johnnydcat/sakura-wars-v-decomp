@@ -31349,6 +31349,7 @@ owned=M2C_FIELD(arg0,DelObj **,0x7C); if(owned) {delete owned; M2C_FIELD(arg0,vo
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
+#pragma opt_strength_reduction off
 s32 fn_801C5910(void *arg0) {
     s32 temp_r0;
     void *temp_r3;
