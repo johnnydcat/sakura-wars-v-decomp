@@ -198,6 +198,58 @@ static inline s32 isFlagged84(void) {
     return !!(M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & 1);
 }
 
+typedef struct Tween8015 {
+    s32 active;
+    f32 t, speed, unkC;
+    union { f32 f; u32 c; } from, to;
+} Tween8015;
+
+static inline BOOL Tween_IsDone(Tween8015 *tw) {
+    extern const f32 lbl_805730CC, lbl_805730D0;
+    if (tw->t >= lbl_805730CC || tw->t <= lbl_805730D0) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline f32 Tween_StepF(Tween8015 *tw) {
+    tw->t += tw->speed;
+    if (Tween_IsDone(tw)) {
+        tw->active = 0;
+        return tw->to.f;
+    }
+    return tw->t * (tw->to.f - tw->from.f) + tw->from.f;
+}
+
+static inline u32 Tween_StepColor(Tween8015 *tw) {
+    u32 fn_803A0C8C(u32, u32, f32);
+    tw->t += tw->speed;
+    if (Tween_IsDone(tw)) {
+        tw->active = 0;
+        return tw->to.c;
+    }
+    return fn_803A0C8C(tw->from.c, tw->to.c, tw->t);
+}
+
+static inline void Tween_StartColor(Tween8015 *tw, u32 from, u32 to, f32 speed) {
+    extern const f32 lbl_805730C8;
+    tw->t = lbl_805730C8;
+    tw->active = 1;
+    tw->from.c = from;
+    tw->to.c = to;
+    tw->speed = speed;
+    tw->unkC = lbl_805730C8;
+}
+
+static inline f32 GetFrameDelta8015(void) {
+    extern const f32 lbl_805730C8;
+    extern void *lbl_8056FFC8;
+    if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
+        return lbl_805730C8;
+    }
+    return M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
+}
+
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
@@ -1024,9 +1076,9 @@ M2C_UNK fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     extern const f32 lbl_80573054;
     Rot8015 base;
     Rot8015 sub;
+    void *node;
     s32 angle;
     s32 i;
-    void *node;
 
     if (delta == 0) {
         return;
@@ -1037,8 +1089,8 @@ M2C_UNK fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         } else if (self->rot + delta <= -360) {
             fn_8015A0F0(self, 360, 0, lbl_8057305C);
         }
-        node = self->nodes[12];
         angle = ((self->rot + delta) << 16) / 360;
+        node = self->nodes[12];
         base.cur = M2C_FIELD(node, s32 *, 0xD4);
         base.a = lbl_80573054;
         base.type = 1;
@@ -1051,14 +1103,14 @@ M2C_UNK fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
             sub.cur = M2C_FIELD(node, s32 *, 0xD4);
             sub.a = lbl_80573054;
             sub.type = 1;
-            sub.angle = angle + (lbl_803C0250[i - 13][0] << 16) / 360;
+            sub.angle = (lbl_803C0250[i - 13][0] << 16) / 360 + angle;
             sub.b = speed;
             sub.c = lbl_80573054;
             fn_8037EDD0((u8 *)node + 0x19C, &sub, 0x18);
         }
     } else {
-        node = self->nodes[12];
         angle = ((self->rot + delta) << 16) / 360;
+        node = self->nodes[12];
         M2C_FIELD(node, s32 *, 0xD4) = angle;
         M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
         for (i = 13; i < 21; i++) {
