@@ -292,18 +292,13 @@ s32 fn_80084218(void *arg0) {
     return 1;
 }
 
-s32 fn_800842A0(void *arg0) {
-    s32 temp_cr0_eq;
-    void *temp_r0;
-
-    temp_r0 = M2C_FIELD(arg0, void **, 0xB8);
-    temp_cr0_eq = temp_r0 == NULL;
-    if (temp_cr0_eq == 0) {
-        if (temp_cr0_eq == 0) {
-            M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x10), M2C_UNK (**)(void *, M2C_UNK), 8)(temp_r0, 1);
-        }
-        M2C_FIELD(arg0, void **, 0xB8) = NULL;
-    }
-    return 1;
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" s32 fn_800842A0(void *arg0) {
+Child842A0 *child=M2C_FIELD(arg0,Child842A0**,0xB8);
+if(child) { delete child; M2C_FIELD(arg0,void**,0xB8)=NULL; }
+return 1;
 }
-
+#pragma cplusplus reset
+#pragma pop
