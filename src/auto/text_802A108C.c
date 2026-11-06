@@ -2195,7 +2195,6 @@ fn_80215728(buckets,fn_802A4490,12,128);fn_80351AB0((s32)lock);
 #pragma scheduling on
 extern "C" s32 fn_802A5150(s32 arg0, s32 arg1_) {
 #pragma dont_inline on
-#pragma scheduling on
     u32 sp20[8];
     u32 sp10[4];
     u32 sp8[2];
@@ -3036,7 +3035,6 @@ s32 fn_802A6850(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 
 s32 fn_802A6980(void *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s32 fn_802A52E0(void *, s32);
     void fn_802B0320(void *, s32);
     s32 fn_802B03B0(void *, s32, s32);
     s32 fn_802B04D0(void *, s32 *, s32, s32);
