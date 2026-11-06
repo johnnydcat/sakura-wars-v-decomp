@@ -23,6 +23,21 @@ typedef struct {
     Variant b;
     Variant c;
 } VarObj802105AC;
+static inline void AddFlagValue802105AC(s32 id, const Variant *delta) {
+    Variant fn_800A6B68(s32, s32);
+    void fn_800A6BDC(s32, s32, Variant *);
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    Variant value, out;
+    s32 a, b, count;
+    void *obj;
+    value = fn_800A6B68(1, id);
+    a = VariantInt(&value);
+    b = VariantInt(delta);
+    out.obj = 0; out.value.i = a + b; out.type = 0;
+    fn_800A6BDC(1, id, &out);
+    if (&out.obj != NULL) { obj = out.obj; if (obj) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
+    if (&value.obj != NULL) { obj = value.obj; if (obj) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
+}
 static inline void ReleaseObject09AF4(void *obj) {
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 if(obj) {s32 count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}
@@ -2276,7 +2291,7 @@ void fn_802104E4(void *arg0) {
     }
 }
 
-void fn_802105AC(void *arg0) {
+void fn_802105AC(VarObj802105AC *arg0) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     extern char lbl_803C962C[];
     Variant fn_800A6B68(s32, s32);
@@ -2285,64 +2300,48 @@ void fn_802105AC(void *arg0) {
     void fn_8000CD34(s32, s32, s32);
     void fn_802143DC(s32, s32, s32);
     Variant err, value1, out1, value2, out2, empty;
-    s32 a, t;
-    s32 id1, id2, sound, b, handle, count;
+    s32 id1, id2, sound, a, b, handle, count;
     void *obj;
-#define VA(r) t=M2C_FIELD(arg0,s32*,0x24); if(t==0)r=M2C_FIELD(arg0,s32*,0x14);else if(t==1)r=(s32)M2C_FIELD(arg0,f32*,0x14);else r=0
-#define VB(r) t=M2C_FIELD(arg0,s32*,0x38); if(t==0)r=M2C_FIELD(arg0,s32*,0x28);else if(t==1)r=(s32)M2C_FIELD(arg0,f32*,0x28);else r=0
-#define VC(r) t=M2C_FIELD(arg0,s32*,0x4C); if(t==0)r=M2C_FIELD(arg0,s32*,0x3C);else if(t==1)r=(s32)M2C_FIELD(arg0,f32*,0x3C);else r=0
 #define REL(v) if (&v.obj != NULL) { obj = v.obj; if (obj) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
 
-    VA(a);
-    if (a >= 2) {
-        VA(a);
-        if (a <= 9) goto ok;
+    if (VariantInt(&arg0->a) < 2 || VariantInt(&arg0->a) > 9) {
+        fn_8000ED4C(lbl_803C962C + 0x22);
+        err.obj = 0; err.value.i = -1; err.type = 0;
+        M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+        fn_8009AE54((s32)arg0 + 0x29C, &err);
+        REL(err)
+    } else {
+        if (arg0->count < 3 || VariantInt(&arg0->c) == 0) {
+            sound = 0;
+            if (VariantInt(&arg0->b) <= -3) sound = 0xB;
+            else if (VariantInt(&arg0->b) < 0) sound = 0xA;
+            else if (VariantInt(&arg0->b) >= 3) sound = 0xD;
+            else if (VariantInt(&arg0->b) > 0) sound = 0xC;
+            if (sound != 0) fn_8000CD34(sound, 0, 0);
+        }
+        id1 = VariantInt(&arg0->a) * 16;
+        id2 = VariantInt(&arg0->a) * 16 + 1;
+        value1 = fn_800A6B68(1, id1);
+        a = VariantInt(&value1);
+        b = VariantInt(&arg0->b);
+        out1.obj = 0; out1.value.i = a + b; out1.type = 0;
+        fn_800A6BDC(1, id1, &out1);
+        REL(out1)
+        REL(value1)
+        value2 = fn_800A6B68(1, id2);
+        a = VariantInt(&value2);
+        b = VariantInt(&arg0->b);
+        out2.obj = 0; out2.value.i = a + b; out2.type = 0;
+        fn_800A6BDC(1, id2, &out2);
+        REL(out2)
+        REL(value2)
+        handle = fn_80095D1C(0x1011);
+        fn_802143DC(handle, VariantInt(&arg0->a), VariantInt(&arg0->b));
+        empty.obj = 0; empty.value.i = 0; empty.type = 0;
+        M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
+        fn_8009AE54((s32)arg0 + 0x29C, &empty);
+        REL(empty)
     }
-    fn_8000ED4C(lbl_803C962C + 0x22);
-    err.obj = 0; err.value.i = -1; err.type = 0;
-    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
-    fn_8009AE54((s32)arg0 + 0x29C, &err);
-    REL(err)
-    return;
-ok:
-    if (M2C_FIELD(arg0, s32 *, 0x10) >= 3) {
-        VC(a);
-        if (a != 0) goto skip;
-    }
-    sound = 0;
-    VB(a);
-    if (a <= -3) sound = 0xB;
-    else { VB(a); if (a < 0) sound = 0xA;
-    else { VB(a); if (a >= 3) sound = 0xD;
-    else { VB(a); if (a > 0) sound = 0xC; } } }
-    if (sound != 0) fn_8000CD34(sound, 0, 0);
-skip:
-    VA(a); id1 = a * 16;
-    VA(a); id2 = a * 16 + 1;
-    value1 = fn_800A6B68(1, id1);
-    a = VariantInt(&value1);
-    VB(b);
-    out1.obj = 0; out1.value.i = a + b; out1.type = 0;
-    fn_800A6BDC(1, id1, &out1);
-    REL(out1)
-    REL(value1)
-    value2 = fn_800A6B68(1, id2);
-    a = VariantInt(&value2);
-    VB(b);
-    out2.obj = 0; out2.value.i = a + b; out2.type = 0;
-    fn_800A6BDC(1, id2, &out2);
-    REL(out2)
-    REL(value2)
-    handle = fn_80095D1C(0x1011);
-    VA(a); VB(b);
-    fn_802143DC(handle, a, b);
-    empty.obj = 0; empty.value.i = 0; empty.type = 0;
-    M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
-    fn_8009AE54((s32)arg0 + 0x29C, &empty);
-    REL(empty)
-#undef VA
-#undef VB
-#undef VC
 #undef REL
 }
 
