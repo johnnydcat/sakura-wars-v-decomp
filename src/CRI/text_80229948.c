@@ -1,5 +1,9 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void CriParseSize_80240D88(u8 **end, s32 *out) {
+    s32 fn_8021E364(s32, s32 *, s32);
+    if (out != NULL) *out = fn_8021E364((s32)*end, (s32*)end, 16);
+}
 static inline void CriFilter8_8026077C(u8 *a, u8 *b, u32 *out) {
     u32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
     u32 a0=a[0], b0=b[0];
@@ -8054,6 +8058,7 @@ s32 fn_80240CB8(u8 *arg0) {
     return result;
 }
 
+#pragma global_optimizer off
 void *fn_80240D88(void *arg0, s32 arg1, s32 arg2) {
 extern s32 lbl_8045AB98[];
 extern u8 lbl_803CD9D4[];
@@ -8111,7 +8116,6 @@ M2C_FIELD(slot,s32 *,0x14)=0;
 slot[1]=0; slot[0]=1;
 return slot;
 }
-
 void fn_80240F8C(void *arg0) {
 #pragma global_optimizer reset
     extern s32 lbl_8045AB98[];
@@ -15635,6 +15639,48 @@ void fn_802581F8(void *arg0, s32 *arg1, s32 *arg2) {
         *arg2 = M2C_FIELD(arg0, s32 *, 0xD94);
     }
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8025821C(s32 arg0p,void *arg1p) {
+void *arg0=(void*)arg0p;
+s32 fn_8025A390();
+s32 fn_802584D4(void *,void *);
+s32 fn_80260998();
+s32 fn_8025975C(void *,s32,void **);
+s32 fn_80258594(void *,void **);
+s32 fn_80258B68(void *,void **);
+s32 fn_80258D30(void *,void **);
+s32 fn_80259190(CriBufferOwner *,void **);
+s32 fn_80259260(CriBufferOwner *,void **);
+BufRange range,copy;
+s32 last,ret,kind;
+void **arg1=(void**)arg1p;
+if(fn_8025A390(arg0)) return fn_80257BE8(NULL,0xFF03020C);
+M2C_FIELD(arg0,s32 *,0xD94)=0;
+M2C_FIELD(*arg1,void (**)(void **,s32,s32,void *),0x18)(arg1,1,0x7FFFFFFF,&range);
+M2C_FIELD(*arg1,void (**)(void **,s32,void *),0x1C)(arg1,1,&range);
+copy=range;
+if(fn_802584D4(arg0,&copy)==2) return fn_80260998(arg0,arg1);
+last=0;
+for(;;) {
+ret=fn_8025975C(arg0,-1,arg1);
+if(ret) return fn_80257BE8(arg0,ret);
+M2C_FIELD(*arg1,void (**)(void **,s32,s32,void *),0x18)(arg1,1,0x7FFFFFFF,&range);
+M2C_FIELD(*arg1,void (**)(void **,s32,void *),0x1C)(arg1,1,&range);
+if(range.size<4) kind=0; else kind=fn_802573D0((u8*)range.start);
+if(!kind || (kind&3)) break;
+if(kind&0x80) { ret=-2; break; }
+switch(kind) {
+case 0x40: last=0x40; fn_80258594(arg0,arg1); break;
+case 8: last=8; fn_80258B68(arg0,arg1); break;
+case 4: last=4; fn_80258D30(arg0,arg1); break;
+case 0x10: ((s32(*)(void*,void**,s32))fn_80259190)(arg0,arg1,last); break;
+case 0x20: ((s32(*)(void*,void**,s32))fn_80259260)(arg0,arg1,last); break;
+}
+}
+return ret;
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_80258420(s32 arg0, s32 *arg1, s32 *arg2) {
     s32 fn_8025821C(s32, void *);
