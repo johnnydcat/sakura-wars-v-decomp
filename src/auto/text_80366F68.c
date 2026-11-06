@@ -9289,7 +9289,7 @@ f32 fn_803787CC(void *arg0, void *arg1, void *arg2) {
     if (arg0 != NULL) {
         fn_803A1010(arg0, sp8);
     }
-    fn_80377728(arg1, sp8);
+    return fn_80377728(arg1, sp8);
 }
 #pragma dont_inline reset
 
