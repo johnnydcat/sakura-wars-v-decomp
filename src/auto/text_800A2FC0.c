@@ -29331,7 +29331,9 @@ void fn_800EC114(void *arg0) {
     }
 }
 
-s32 fn_800EC200(struct { u8 pad[0x38]; s32 unk38; } *arg0, s32 arg1) {
+s32 fn_800EC200(void *obj, s32 arg1) {
+    struct StateEC200 { u8 pad[0x38]; s32 unk38; };
+    struct StateEC200 *arg0 = (struct StateEC200 *)obj;
     M2C_UNK fn_8000CD34(s32, s32, s32);
 
     fn_8000CD34(7, 0, 0);
