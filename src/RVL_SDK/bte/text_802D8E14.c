@@ -9348,6 +9348,7 @@ if(((u8*)arg0)[0x41] && M2C_FIELD(arg0,u16*,0x4c)<=M2C_FIELD(arg0,u16*,0x3c)) {
  }
 }
 }
+#pragma scheduling reset
 #pragma global_optimizer off
 
 void fn_802F3C40(u16 arg0, void *arg1) {
@@ -14139,7 +14140,6 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
  void (*cb)(void *,void *,void *);
  void (*notify)(void *,void *,void *,void *,u8);
  void (*done)(void *,void *,u8);
- void (*complete)(void *,void *,u8);
  if(arg0) p=fn_802E0ED0((void*)arg0);
  else {
  p=lbl_804D8ED8+0x1F30;
@@ -14171,16 +14171,15 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
  p[0x81]&=~0x50;fn_802EB944(*(u16*)(p+0x18),0x13);return;
  }
  if(p[0x7F]==3) {
- s32 zero=0;
- p[0x7F]=zero;
+ p[0x7F]=0;
  if(arg2) {
  done=*(void (**)(void *,void *,u8))(p+4);
- if(done) {done(p+0x1C,*(void**)(p+8),10);*(s32*)(p+4)=zero;}
+ if(done) {done(p+0x1C,*(void**)(p+8),10);*(void**)(p+4)=0;}
  } else {
  result=fn_802E8B20(p);
  if(result!=1) {
- complete=*(void (**)(void *,void *,u8))(p+4);
- if(complete) {complete(p+0x1C,*(void**)(p+8),result);*(s32*)(p+4)=zero;}
+ done=*(void (**)(void *,void *,u8))(p+4);
+ if(done) {done(p+0x1C,*(void**)(p+8),result);*(void**)(p+4)=0;}
  }
  }
  }
