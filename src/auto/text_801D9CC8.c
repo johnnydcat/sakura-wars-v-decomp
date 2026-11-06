@@ -364,7 +364,7 @@ void fn_801DA574(void *arg0) {
         b=0;
         fn_80096D40(M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(arg0,void **,0x94),void **,0x38)+offset,s32 *,0x10),3,&b);
         obj=(void *)fn_80096C94(M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(arg0,void **,0x94),void **,0x38)+offset,s32 *,0x10));
-        c=M2C_FIELD((offset+M2C_FIELD(arg0,s32 *,0x9C)*12)+(u8 *)lbl_8044B870,s32 *,-12);
+        c=M2C_FIELD(((u8 (*)[12])lbl_8044B870)[M2C_FIELD(arg0,s32 *,0x9C)]+offset,s32 *,-12);
         M2C_FIELD(obj,s32 *,0xDC)=fn_80096D40(root,0x102,&c);
     }
 }
