@@ -25896,8 +25896,7 @@ void fn_8011EE10(void) {
     s32 fn_801CC084(s32);
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572970;
-
-    if (!(fn_801CC084(M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4), s32 *, 0x94)) == 3)) {
+    if (!IsTypeCategory(M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4), s32 *, 0x94), 3)) {
         f32 temp_f31;
         void **var_r31;
         s32 temp_r3;
@@ -25905,7 +25904,6 @@ void fn_8011EE10(void) {
         u32 var_r29;
         void *temp_r3_2;
         void *temp_r3_3;
-
         var_r29 = 0U;
         temp_f31 = lbl_80572970;
         temp_r30 = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0xBB0);
@@ -31982,6 +31980,7 @@ M2C_FIELD(arg0,u32*,0x54)&=~0x80000;
 M2C_FIELD(arg0,s32*,0x48)=2;
 M2C_FIELD(arg0,s32*,0x4CC)=0;
 M2C_FIELD(arg0,s32*,0x4D0)=0;
+return M2C_FIELD(arg0,u32*,0x54);
 }
 #pragma cplusplus reset
 
