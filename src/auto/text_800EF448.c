@@ -14105,7 +14105,11 @@ static inline void Actor_SetRot69BC(void *p, s32 x, s32 y, s32 z) {
     M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
 }
 
-static inline void Actor_SetRot4_69BC(void *p, s32 x, s32 y, s32 z, s32 w) {
+static inline void Actor_SetRot4_69BC(void *p, const f32 *c, s32 x, s32 y, s32 z, s32 w) {
+    M2C_FIELD(p, f32 *, 0xBC) = c[0];
+    M2C_FIELD(p, f32 *, 0xC0) = c[1];
+    M2C_FIELD(p, f32 *, 0xC4) = c[2];
+    M2C_FIELD(p, f32 *, 0xC8) = c[3];
     M2C_FIELD(p, s32 *, 0xEC) = x;
     M2C_FIELD(p, s32 *, 0xF0) = y;
     M2C_FIELD(p, s32 *, 0xF4) = z;
@@ -17586,8 +17590,7 @@ void fn_8010DFFC(void *arg0) {
     f32 c3, c2, c1, c0;
 
     flags = M2C_FIELD(arg0, u32 *, 4);
-    if (flags & 1) return;
-    {
+    switch (flags & 1) { case 0:
         q = M2C_FIELD(arg0, void **, 0x4C);
         M2C_FIELD(arg0, u32 *, 4) |= 1;
         M2C_FIELD(q, u32 *, 0xB0) |= 4;
