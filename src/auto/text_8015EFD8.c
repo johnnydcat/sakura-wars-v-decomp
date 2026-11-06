@@ -413,6 +413,7 @@ extern "C" const f32 lbl_80573108;
 static inline BOOL fn_8015FCAC_isDone(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x4C) == 5;
 }
+#pragma opt_common_subs off
 extern "C" void fn_8015FCAC(void *arg0) {
     DelObj *owned;
     s32 i;
@@ -420,7 +421,10 @@ extern "C" void fn_8015FCAC(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    if (fn_8015FCAC_isDone(arg0)) {
+    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    default:
+        break;
+    case 5:
         return;
     }
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
