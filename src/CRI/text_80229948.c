@@ -16223,8 +16223,8 @@ void fn_8024B348(s32 *arg0, s32 *arg1) {
  u32 *dest; u32 *src;
  s32 stride, inner, outer, extra, i, j, r;
  u32 w, a, b;
- inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  stride=arg0[3]>>2;
+ inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner;i++) {
@@ -18005,11 +18005,11 @@ s32 fn_8024E8F0(s32 arg0) {
     return fn_8022F074(arg0);
 }
 
-void fn_8024E8F4(void) {
+void fn_8024E8F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 }
 
-void fn_8024E8F8(void) {
+void fn_8024E8F8(void *arg0, s32 arg1, s32 arg2) {
 
 }
 
@@ -30287,7 +30287,6 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     BufRange sp10;
     BufRange sp8;
     s32 obj;
-    s32 remaining;
     s32 result;
     s32 cbarg;
     void (*cb1)(void *, s32);
@@ -30297,9 +30296,9 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80270314((void *)arg0, M2C_FIELD(arg0, s32 *, 0x2038), arg1, &sp18);
     obj = sp18.unk0;
     cb1 = (void (*)(void *, s32))sp18.unk4;
-    if (obj == 0) return 1;
     cb2 = (void (*)(s32, s32))sp18.unk8;
     cbarg = sp18.unkC;
+    if (obj == 0) return 1;
     if (((s32 (*)(void *, s32))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x24))((void *)obj, 0) < arg3) {
         result = 0;
     } else {
@@ -30309,13 +30308,13 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (sp8.size == 0) {
             result = 0;
         } else {
-            remaining = arg3 - sp8.size;
+            arg3 -= sp8.size;
             arg2 += sp8.size;
-            if (remaining > 0) {
-                ((void (*)(void *, s32, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x18))((void *)obj, 0, remaining, &sp10);
+            if (arg3 > 0) {
+                ((void (*)(void *, s32, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x18))((void *)obj, 0, arg3, &sp10);
                 fn_8026C190((void *)sp10.start, (void *)arg2, sp10.size);
                 ((void (*)(void *, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x20))((void *)obj, 1, &sp10);
-                if (sp10.size != remaining) lbl_80477F28[0]++;
+                if (sp10.size != arg3) lbl_80477F28[0]++;
             }
             result = 1;
         }
