@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct { f32 x, y, z, u, v; s32 color; } Vert;
 static inline void SetQuadVertices(Vert *v, f32 *r, f32 u, f32 t, f32 width, f32 height, u32 color) {
-f32 t1, x0=r[0], y0, y1, x1;
+f32 x1,y1,y0,x0=r[0],t1;
 v[0].x=x0;y0=r[1];v[0].y=y0;y1=r[3];t1=t+height;v[0].z=0.0f;x1=r[2];
 v[0].u=u;v[0].v=t;v[0].color=color;
 v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=u;v[1].v=t1;v[1].color=color;
@@ -273,44 +273,38 @@ void fn_801D2BC0(void *arg0, f32 *arg1, u32 arg2) {
     }
 }
 
+#pragma dont_inline off
 void fn_801D2CA8(void *arg0,s32 arg1,f32 width,f32 height,f32 spread) {
 void fn_80362428(Vert*,s32,s32);
 s32 fn_802158B4(f32);void fn_80362420(Vert*,s32,s32,s32);
 void fn_80363004(s32);void fn_80362BB0(s32);void fn_80363074(s32);
 extern s32 lbl_805709A0;extern f32 lbl_80573AD0,lbl_80573ADC,lbl_80573AE0,lbl_80573AE4;
-register f32 zero,u;
 Vert vertices[64];Vert *v=vertices;s32 mgr;u8 *state;s32 count,x,y;
 fn_80363004(lbl_805709A0);mgr=lbl_805709A0;fn_80362BB0(mgr);
-state=M2C_FIELD(mgr,u8**,0x120);zero=0.0f;state[0x4d]=(state[0x4d]&0xc7)|0x18;
-if(zero!=spread){
+state=M2C_FIELD(mgr,u8**,0x120);state[0x4d]=(state[0x4d]&0xc7)|0x18;
+if(0.0f!=spread){
 count=0;
 for(x=0;x<4;x++){
-f32 u1;
-u=((f32)x-1.5f)*spread/256.0f;
-u1=u+width;
+f32 u=((f32)x-1.5f)*spread/256.0f;
+f32 u1=u+width;
 for(y=0;y<4;y++){
 f32 t=((f32)y-1.5f)*spread*0.00390625f;
 u32 color=(fn_802158B4(255.0f/(f32)++count)<<24)|0xffffff;
-f32 t1,x0=M2C_FIELD(arg1,f32*,0),y0,y1,x1;
-v[0].x=x0;y0=M2C_FIELD(arg1,f32*,4);v[0].y=y0;y1=M2C_FIELD(arg1,f32*,12);t1=t+height;v[0].z=zero;x1=M2C_FIELD(arg1,f32*,8);v[0].u=u;v[0].v=t;v[0].color=color;
-v[1].x=x0;v[1].y=y1;v[1].z=zero;v[1].u=u;v[1].v=t1;v[1].color=color;
-v[2].x=x1;v[2].y=y0;v[2].z=zero;v[2].u=u1;v[2].v=t;v[2].color=color;
-v[3].x=x1;v[3].y=y1;v[3].z=zero;v[3].u=u1;v[3].v=t1;v[3].color=color;
+SetQuadVertices(v,(f32*)arg1,u,t,width,height,color);
 v+=4;
 }
 }
 fn_80362420(vertices,64,4,1);
 }else{
 f32 y0=M2C_FIELD(arg1,f32*,4),x0=M2C_FIELD(arg1,f32*,0),y1=M2C_FIELD(arg1,f32*,12),x1=M2C_FIELD(arg1,f32*,8);
-v[0].x=x0;v[0].y=y0;v[0].z=zero;v[0].u=zero;v[0].v=zero;v[0].color=-1;
-v[1].x=x0;v[1].y=y1;v[1].z=zero;v[1].u=zero;v[1].v=height;v[1].color=-1;
-v[2].x=x1;v[2].y=y0;v[2].z=zero;v[2].u=width;v[2].v=zero;v[2].color=-1;
-v[3].x=x1;v[3].y=y1;v[3].z=zero;v[3].u=width;v[3].v=height;v[3].color=-1;
+v[0].x=x0;v[0].y=y0;v[0].z=0.0f;v[0].u=0.0f;v[0].v=0.0f;v[0].color=-1;
+v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=0.0f;v[1].v=height;v[1].color=-1;
+v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=width;v[2].v=0.0f;v[2].color=-1;
+v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=width;v[3].v=height;v[3].color=-1;
 fn_80362428(v,4,1);
 }
 fn_80363074(lbl_805709A0);
 }
-
 void fn_801D2F90(void *arg0) {
 #pragma global_optimizer on
     void fn_8007E92C(void *, s32, f32, f32);
