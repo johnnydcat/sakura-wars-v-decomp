@@ -134,6 +134,13 @@ extern s32 lbl_8046E67C;
 extern s32 lbl_8046E680[];
 extern s32 lbl_804124B0[];
 static inline s32 CriFloorCoefficient(f64 x) { if ((f64)(s32)x > x) return (s32)x-1; return (s32)x; }
+static inline s32 CriRead32_80271E20(const u8 *p) {
+    s32 v;
+    v = p[0] << 8 | p[1];
+    v = (v << 8) | p[2];
+    v = (v << 8) | p[3];
+    return v;
+}
 extern const f32 lbl_803CE9C0[12];
 typedef struct CriCoefficientTables { s32 handle; s32 pad4; f64 products[8][8]; s16 scaled1[8][8]; s16 scaled2[8][8]; } CriCoefficientTables;
 extern u8 lbl_80473E58[];
@@ -4459,7 +4466,7 @@ void fn_80233AB4(void *arg0) {
 }
 
 s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
- u32 tag,rawSize,kind,raw16,raw32,exponent,mantissa;
+ u32 tag,kind,rawSize,raw16,exponent,raw32,mantissa;
  s32 size;
  u8 *p,*end,*result;
  s32 haveCommon,haveSound;
@@ -6458,15 +6465,15 @@ void fn_8023A224(void) {
 void fn_8023A264(void) {
 void *state=lbl_80454BF0;
 u8 *dst,*src;
-s32 i;
+s32 i,j;
 if(M2C_FIELD(state,s32*,12)!=0) return;
 src=(u8*)M2C_FIELD(state,u8**,20);dst=(u8*)(((u32)src+31)&~31);
 M2C_FIELD(state,u8**,4)=dst;
 for(i=0x800;i>=0;i--) dst[i]=src[i];
-for(i=0;i<512;i++) M2C_FIELD(state,f32**,4)[i]*=*(const f32*)&lbl_803CC6F0;
+for(i=0;i<512;i++) M2C_FIELD(state,f32**,4)[i]*=lbl_803CC6F0[0];
 src=(u8*)M2C_FIELD(state,u8**,16);dst=(u8*)(((u32)src+31)&~31);
 M2C_FIELD(state,u8**,0)=dst;
-for(i=0x2000;i>=0;i--) dst[i]=src[i];
+for(j=0x2000;j>=0;j--) dst[j]=src[j];
 M2C_FIELD(state,s32*,12)=1;
 }
 
@@ -9074,6 +9081,39 @@ s32 fn_802415C0(void *arg0) {
         return 0;
     }
     return M2C_FIELD(arg0, s32 *, 0x14);
+}
+
+s32 fn_80241620(void *arg0, s32 arg1) {
+    if (arg0 == NULL) {
+        return 0;
+    }
+    switch (arg1) {
+    case 0xC8:
+        return 0;
+    case 0xC9:
+        return fn_802415C0(arg0);
+    case 0xCA:
+        return 0;
+    case 0xCB:
+        return fn_80240CB8((u8 *) arg0);
+    case 0xCC:
+        return 0;
+    case 0xCD:
+        return fn_80240CB8((u8 *) arg0);
+    case 0x12B:
+        return 0;
+    case 0x12C:
+        return M2C_FIELD(arg0, s32 *, 8);
+    case 0x12D:
+        return 0;
+    case 0x12E:
+        return M2C_FIELD(arg0, s32 *, 8);
+    case 0x190:
+        return 0;
+    case 0x258:
+        return 1;
+    }
+    return -1;
 }
 
 void fn_80241898(void) {
@@ -20090,21 +20130,23 @@ void fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 s32 fn_802704B0(void *arg0,s32 arg1,s32 arg2,s32 arg3){
  s32 range[2], extra[2], second[2], first[2];
- s32 left,total,result;
+ s32 left,total,result,opposite;
  u32 pos;
  void ***obj, ***other;
  u8 *base,*state;
  base=(u8*)arg0+arg1*0x74;state=base+0x13C8;result=0;obj=M2C_FIELD(base,void ****,0x13CC);
  if(arg2==0)return 0;
  if(M2C_FIELD(base,s32*,0x13BC)==0 || obj==0)return 0;
+ opposite=arg3==0;
  ((void (*)(void*,s32,s32,s32*))(*obj)[6])(obj,arg3,arg2,range);
- ((void (*)(void*,s32,s32*))(*obj)[8])(obj,arg3==0,range);
+ ((void (*)(void*,s32,s32*))(*obj)[8])(obj,opposite,range);
  if(range[1]<arg2){
  left=arg2-range[1];
  ((void (*)(void*,s32,s32,s32*))(*obj)[6])(obj,arg3,left,extra);
- ((void (*)(void*,s32,s32*))(*obj)[8])(obj,arg3==0,extra);
+ ((void (*)(void*,s32,s32*))(*obj)[8])(obj,opposite,extra);
  if(extra[1]<left)result=fn_80272BE8((s32)arg0,0xFF00040B);
  }
  if(arg3==1 && arg1==1){
@@ -20126,6 +20168,7 @@ s32 fn_802704B0(void *arg0,s32 arg1,s32 arg2,s32 arg3){
  M2C_FIELD(arg0,s32*,0x50)=1;
  return result;
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 void fn_80270728(void *arg0, s32 arg1, s32 *arg2, s32 *arg3) {
