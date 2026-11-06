@@ -13,10 +13,10 @@ extern const u8 lbl_803D7B90[12], lbl_803D7CC0[24];
 extern u8 lbl_804D8AC8[];
 void fn_802DB4AC(void);
 typedef struct BteLink386C { u8 pad[0x36]; u16 available, pending; u8 pad3a[6]; u8 congested; } BteLink386C;
-static u8 lbl_8041F088[320] =
-"rfc_find_lcid_mcb LCID:0x%x\0"
-"rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x\0\0\0\0"
-"RFCOMM_ConnectCnf LCID:0x%x\0"
+static u8 lbl_8041F088[28] = "rfc_find_lcid_mcb LCID:0x%x";
+static u8 lbl_8041F0A4[56] = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
+static u8 lbl_8041F0DC[28] = "RFCOMM_ConnectCnf LCID:0x%x";
+static u8 lbl_8041F0F8[208] =
 "RFCOMM_ConfigInd LCID:0x%x\0\0"
 "RFCOMM_ConfigCnf LCID:0x%x\0\0"
 "RFCOMM_DisconnectInd LCID:0x%x\0\0"
