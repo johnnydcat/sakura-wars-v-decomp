@@ -1296,6 +1296,8 @@ void fn_802F10B8(void) {
     fn_802F1280(0x13);
 }
 
+s32 fn_802F1900(u32 arg0) { void fn_802F1CB0(void*,u32,void*); void *fn_802F69F8(s32,s32); extern u8 lbl_8041DA3C[],lbl_8041DA60[]; void *p; if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,lbl_8041DA3C,arg0); p=fn_802F69F8(0,arg0); if(p==0) { if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041DA60,arg0); return 0; } fn_802F1CB0(p,27,0); return 1; }
+
 #pragma global_optimizer off
 u8 fn_802F1C90(u8 arg0) { if(arg0 != 255) lbl_804DBFA0[0]=arg0; return lbl_804DBFA0[0]; }
 #pragma global_optimizer reset
