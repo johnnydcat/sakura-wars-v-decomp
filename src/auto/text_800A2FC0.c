@@ -31451,6 +31451,73 @@ void fn_800EA23C(void *arg0, s32 arg1) {
     }
 }
 
+s32 fn_800EA2E0(u8 *arg0) {
+    M2C_UNK fn_800EC560();
+    s32 fn_800EC5AC();
+    s32 fn_800EC5D0(s32);
+    void *fn_800EC918();
+    void fn_800EC5FC(s32, s32, s32);
+    void fn_800EC740(s32, s32);
+    s32 fn_800EC864(s32, s32);
+    void fn_800ED184(u8 *, s32, s32, u8);
+    s32 fn_800EE138(s32, s32, u8 *, s32);
+    void fn_800EE2A0(u8 *, u32, void *);
+    void fn_800EAB58(void);
+    void fn_800A6B68(void *, s32, s32);
+    void fn_800A6BDC(s32, s32, void *);
+    void fn_8037D0E8(void *, s32);
+    u8 digits[0x100];
+    u8 key[0x20];
+    Variant v0, r1, w1, r2, w2, r3, w3, r4, w4, r5, w5, r6, w6, v7, v8, v9, v10;
+    s32 value;
+    void *obj;
+    s32 total;
+    u32 count;
+    s32 i;
+
+    total = fn_800EC5AC(1);
+    count = fn_800EC5D0(1);
+    for (i = 0; i < count; i++) {
+        digits[i] = arg0[i + 0x58];
+    }
+    fn_800EE2A0(digits, count, fn_800EC918(1));
+    fn_800ED184(digits, total, total - count, 0);
+    fn_800EE138((s32)digits, total, key, fn_800EC560(1));
+    if (((s32 (*)(s32, s32))fn_800EC740)((s32)key, 1) == 0 || fn_800EC864((s32)key, 1) == 0) {
+        return 0;
+    }
+    fn_800EAB58();
+
+#define GET(id) ((s32 (*)(s32, s32, s32))fn_800EC5FC)((s32)key, 1, id)
+#define FREE_VAR(v) if (&v.obj != NULL) { obj = v.obj; if (obj != NULL && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
+#define SET_VAR(v, k, val) v.value.i = (val); v.obj = NULL; v.type = 0; fn_800A6BDC(4, k, &v); FREE_VAR(v)
+#define FLAG_VAR(r, w, id, bit) \
+    if (GET(id) != 0) { \
+        fn_800A6B68(&r, 4, 0x36); \
+        if (r.type == 0) value = r.value.i; else if (r.type == 1) value = (s32)r.value.f; else value = 0; \
+        w.obj = NULL; w.value.i = value | bit; w.type = 0; \
+        fn_800A6BDC(4, 0x36, &w); \
+        FREE_VAR(w) \
+        FREE_VAR(r) \
+    }
+    SET_VAR(v0, 0x32, GET(0x10))
+    FLAG_VAR(r1, w1, 0x11, 1)
+    FLAG_VAR(r2, w2, 0x12, 2)
+    FLAG_VAR(r3, w3, 0x13, 4)
+    FLAG_VAR(r4, w4, 0x14, 8)
+    FLAG_VAR(r5, w5, 0x15, 0x10)
+    FLAG_VAR(r6, w6, 0x16, 0x20)
+    SET_VAR(v7, 0x37, GET(0x17))
+    SET_VAR(v8, 0x33, GET(0x18))
+    SET_VAR(v9, 0x35, GET(0x19))
+    SET_VAR(v10, 0x34, GET(0x1A))
+#undef FLAG_VAR
+#undef SET_VAR
+#undef FREE_VAR
+#undef GET
+    return 1;
+}
+
 void fn_800EAB58(void) {
 void fn_800A6BDC(s32,s32,void*);
 void fn_8037D0E8(void*,s32);
