@@ -41423,11 +41423,10 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  if(!arg0) return fn_8028FD98(lbl_803D28B0,0x12E,lbl_803D28B0+0x18,0,-101);
  if(M2C_FIELD(arg0,s16 *,0x34)!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
  size=M2C_FIELD(arg0,s32 *,0x18);
- if(arg2==0) goto absolute;
+ if(arg2==0) goto bounds;
  if(arg2==1) goto current;
  if(arg2==2) goto end;
  goto invalid;
- absolute: goto bounds;
  current: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
  invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
@@ -44763,3 +44762,19 @@ return id;
 #pragma opt_strength_reduction reset
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
+s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
+ f64 fn_80224028(f64);
+ f32 a,b,c;
+ CriDoubleWords first,second;
+ f32 x,y;
+ first.words[0]=0x43300000;first.words[1]=(u32)arg0^0x80000000;
+ second.words[0]=0x43300000;second.words[1]=(u32)arg1^0x80000000;
+ x=(f32)(first.value-lbl_803CC5F8.bias);
+ y=(f32)(second.value-lbl_803CC5F8.bias);
+ a=(f32)fn_80224028((lbl_803CC5F8.angle*x)/y);
+ a=(f32)fn_802247DC(lbl_803CC5F8.root)-a;
+ b=(f32)fn_802247DC(lbl_803CC5F8.root)-lbl_803CC5F8.one;
+ c=(a-(f32)fn_802247DC((a+b)*(a-b)))/b;
+ *(s16*)arg2=(s16)(lbl_803CC5F8.scale*(lbl_803CC5F8.two*c));
+ *(s16*)arg3=(s16)(lbl_803CC5F8.scale*(-c*c));
+}
