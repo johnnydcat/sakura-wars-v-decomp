@@ -4006,6 +4006,7 @@ void fn_801907C8(void *arg0) {
  }
 }
 
+#pragma push
 void fn_801909B8(void *arg0) {
     void *fn_801AF724(s32,s32,s32,s32,s32,f32,f32,f32);
     f32 fn_801AFD10(s32,void*,void*,s32,s32,s32);
@@ -12058,7 +12059,7 @@ void fn_801A9494(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_801A9504(void *arg0, void *arg1) {
+M2C_UNK fn_801A9504(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF88;
     s32 fn_8019F284(void *, s32);
@@ -12080,7 +12081,7 @@ M2C_UNK fn_801A9504(void *arg0, void *arg1) {
         count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
         p = list;
         for (i = 0; i < count; p++, i++) {
-            if (*p != NULL && *p != arg1) {
+            if (*p != NULL && *p != (void *) arg1) {
                 found = 0;
                 for (j = 0; j < 0x63; j++) {
                     o = M2C_FIELD((u8 *) arg0 + j * 4, void **, 0x1E8);
@@ -12102,7 +12103,7 @@ M2C_UNK fn_801A9504(void *arg0, void *arg1) {
             o = M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x1E8);
             if (o != NULL) {
                 res = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(o, s32 *, 0xD8));
-                if (res != NULL && res != arg1) {
+                if (res != NULL && res != (void *) arg1) {
                     found = 0;
                     for (j = 0; j < count; j++) {
                         if (list[j] != NULL && M2C_FIELD(res, u32 *, 0x90) == M2C_FIELD(list[j], u32 *, 0x90)) {
@@ -13134,7 +13135,6 @@ void fn_801ACBC8(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
 void fn_801ACBDC(void *arg0) {
  s32 fn_801887C4(void);
  void fn_801ACEB4(void *, void *);
@@ -13185,7 +13185,7 @@ void fn_801ACBDC(void *arg0) {
   }
   M2C_FIELD(arg0,s32 *,0x4DC) = flag;
   if (flag == 0) {
-   f32 dz, dx;
+   f32 dx, dz;
    dz = pos.z - M2C_FIELD(arg0,f32 *,0xC4);
    dx = pos.x - M2C_FIELD(arg0,f32 *,0xBC);
    M2C_FIELD(arg0,f32 *,0x3C0) = lbl_80573600;
