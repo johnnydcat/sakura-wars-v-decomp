@@ -18405,6 +18405,21 @@ s32 fn_80259A68(void) {
     return 0;
 }
 
+#pragma dont_inline on
+void fn_80259B20(void) {
+ extern u8 lbl_80471F80[];
+#pragma push
+#pragma sdata_threshold 0
+ extern s32 lbl_80472380;
+#pragma pop
+ u8 *p=lbl_80471F80;
+ s32 i;
+ for(i=0;i<384;i++) *p++=0;
+ for(i=0;i<256;i++) *p++=i;
+ for(i=0;i<384;i++) *p++=255;
+ lbl_80472380=(s32)(lbl_80471F80+384);
+}
+
 void fn_80259DFC(void *arg0) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
 memset(arg0,0,4);
