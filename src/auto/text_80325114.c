@@ -331,6 +331,8 @@ void fn_80325260(void *arg0, u8 arg1) {
     }
 }
 
+#pragma push
+#pragma optimization_level 3
 #pragma opt_unroll_loops off
 void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     extern const f32 lbl_803D8428[];
@@ -382,7 +384,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
         arg0->unk1 = arg1;
     }
 }
-#pragma optimization_level 3
+#pragma pop
 void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, s32 arg2) {
 s32 i; s32 count=arg2;
 arg0->unk1=arg0->unk1<(u32)arg2?arg2:arg0->unk1;
@@ -2626,7 +2628,7 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 #pragma push
-#pragma optimization_level 3
+#pragma opt_common_subs off
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
