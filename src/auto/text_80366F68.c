@@ -1438,17 +1438,14 @@ void fn_80369B24(s32 arg0, s32 arg1) {
     fn_80388220(arg1, arg0 + 0x3C, arg0);
 }
 
-void fn_80369B34(s32 arg0, void *arg1) {
-    M2C_UNK fn_8038810C(s32, f32 *);
-    f32 temp_f0 = M2C_FIELD(arg1, f32 *, 8);
-    f32 temp_f1 = M2C_FIELD(arg1, f32 *, 4);
-    f32 temp_f2 = M2C_FIELD(arg1, f32 *, 0);
-    f32 sp8[4] = { 0.0f };
-
-    sp8[0] = temp_f2;
-    sp8[1] = temp_f1;
-    sp8[2] = temp_f0;
-    fn_8038810C(arg0 + 0x3C, sp8);
+void fn_80369B34(void *arg0,const void *arg1) {
+void fn_8038810C(void*,void*);
+CollVec4 vec;
+f32 z,y,x;
+x=M2C_FIELD(arg1,f32*,0);y=M2C_FIELD(arg1,f32*,4);z=M2C_FIELD(arg1,f32*,8);
+((u32*)&vec)[0]=0;((u32*)&vec)[1]=0;((u32*)&vec)[2]=0;((u32*)&vec)[3]=0;
+vec.x=x;vec.y=y;vec.z=z;
+fn_8038810C((u8*)arg0+0x3C,&vec);
 }
 
 void fn_80369B88(s32 arg0, void *arg1) {
