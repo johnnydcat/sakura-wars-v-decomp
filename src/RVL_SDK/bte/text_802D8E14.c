@@ -4916,6 +4916,26 @@ s32 fn_802E3AFC(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
+typedef struct {
+    u32 age;
+    u8 unk4[4];
+    u8 unk8[2];
+    u8 addr[6];
+    u8 unk10[10];
+    u8 used;
+    u8 unk1B;
+} Unk802E3BD8Ent;
+
+static inline Unk802E3BD8Ent *fn_802E3BD8_init2(Unk802E3BD8Ent *p, void *addr) {
+    void *memcpy(void *, const void *, unsigned long);
+    M2C_UNK memset(void *, s32, s32);
+
+    memset(p, 0, sizeof(Unk802E3BD8Ent));
+    memcpy(p->addr, addr, 6);
+    p->used = 1;
+    return p;
+}
+
 static inline void *fn_802E3BD8_init(u8 *p, void *addr) {
     void *memcpy(void *, const void *, unsigned long);
     M2C_UNK memset(void *, s32, s32);
@@ -4926,29 +4946,24 @@ static inline void *fn_802E3BD8_init(u8 *p, void *addr) {
     return p;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
 void *fn_802E3BD8(void *arg0) {
-    void *memcpy(void *, const void *, unsigned long);
-    M2C_UNK memset(void *, s32, s32);
     extern u8 lbl_804D8ED8[];
     u8 *p=lbl_804D8ED8+0x16E4;
     u8 *old=p;
     u8 i;
     u32 age=0xFFFFFFFF;
     for(i=0;i<12;i++,p+=0x1C) {
-        if(p[0x1A]==0) {
-            memset(p,0,0x1C);
-            memcpy(p+0xA,arg0,6);
-            *(s8 *)(p+0x1A)=1;
-            return p;
+        if(!p[0x1A]) {
+            return fn_802E3BD8_init(p, arg0);
         }
         if(*(u32 *)p<age) {old=p;age=*(u32 *)p;}
     }
     if(*(void **)(lbl_804D8ED8+0x16BC))
         (*(void (**)(void *,s32))(lbl_804D8ED8+0x16BC))(old+8,0);
-    memset(old,0,0x1C);
-    memcpy(old+0xA,arg0,6);
-    *(s8 *)(old+0x1A)=1;
-    return old;
+    return fn_802E3BD8_init(old, arg0);
 }
 #pragma pop
 
