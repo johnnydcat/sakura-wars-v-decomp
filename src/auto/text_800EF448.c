@@ -26465,10 +26465,7 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
         return;
     case 0x2B:
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
-        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-        return;
-    default:
-        return;
+        return (void)M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
     }
 }
 #pragma cplusplus reset
@@ -36673,27 +36670,33 @@ s32 fn_80135400(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_80135870(void *, void *, s32, s32, s32);
     void *fn_80135D70();
     void *obj;
+    s32 id;
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return 0;
     }
     if (arg1 == 0x1A) {
-        switch(M2C_FIELD(arg0, s32 *, 0x94)) {
-        case 0x2714:
-        case 0x2720:
-        case 0x2721:
-            obj = fn_8001787C(0x74);
-            if (obj != NULL) {
-                obj = fn_80135870(obj, arg0, arg1, arg2, arg3);
-            }
-            return (s32)obj;
-        case 0x2728:
-            obj = fn_8001787C(0x78);
-            if (obj != NULL) {
-                obj = fn_80135D70(obj, arg0, arg1, arg2, arg3);
-            }
-            return (s32)obj;
+        id = M2C_FIELD(arg0, s32 *, 0x94);
+        if ((0x2720 <= id && id <= 0x2721) || id == 0x2714) {
+            goto make_a;
         }
+        if (id == 0x2728) {
+            goto make_b;
+        }
+        goto done;
+    make_a:
+        obj = fn_8001787C(0x74);
+        if (obj != NULL) {
+            obj = fn_80135870(obj, arg0, arg1, arg2, arg3);
+        }
+        return (s32)obj;
+    make_b:
+        obj = fn_8001787C(0x78);
+        if (obj != NULL) {
+            obj = fn_80135D70(obj, arg0, arg1, arg2, arg3);
+        }
+        return (s32)obj;
     }
+done:
     return 0;
 }
 #pragma opt_strength_reduction reset
