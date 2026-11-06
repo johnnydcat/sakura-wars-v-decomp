@@ -2,6 +2,7 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct InitTriple801FABD8 { u32 a, b, c; } InitTriple801FABD8;
+typedef struct InitWords801FABD8 { u32 words[3]; } InitWords801FABD8;
 extern u8 lbl_80409770[];
 static inline void CopyTriple801FABD8(InitTriple801FABD8 *dst, const InitTriple801FABD8 *src) { *dst = *src; }
 #pragma cplusplus on
@@ -11,7 +12,7 @@ typedef void (InitObject801FABD8::*InitMember801FABD8)();
 
 #pragma push
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma optimization_level 3
 void fn_801FABD8(void) {
  *(InitTriple801FABD8*)(lbl_80409770+8)=*(InitTriple801FABD8*)(lbl_80409770+1000);
  *(InitTriple801FABD8*)(lbl_80409770+36)=*(InitTriple801FABD8*)(lbl_80409770+1012);
