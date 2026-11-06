@@ -4,8 +4,9 @@ extern void *fn_803ACD98(void **, char *, s32, s32);
 extern void *fn_803ACF1C(void **, void *, char *, s32);
 static inline void *Append_801D98C0(void **self, void *value, char *str, s32 n) {
     if (!str || n <= 0) return value;
-    if (!value) return fn_803ACD98(self,str,n,0);
-    return fn_803ACF1C(self,value,str,n);
+    if (!value) value = fn_803ACD98(self,str,n,0);
+    else value = fn_803ACF1C(self,value,str,n);
+    return value;
 }
 
 #pragma cplusplus on
