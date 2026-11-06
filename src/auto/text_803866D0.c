@@ -553,16 +553,14 @@ static inline u64 SwapU64Array(u64 v) {
  return r.q;
 }
 
-static inline u64 SwapU64Words(u64 v) {
+static u64 SwapU64Words(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a;
     u32 b;
-    u32 *pa = &a;
-    u32 *pb = &b;
     a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(&a, 0);
     b = ((u32 *)&v)[1];
-    r.w[1] = __lwbrx(pa, 0);
-    r.w[0] = __lwbrx(pb, 0);
+    r.w[0] = __lwbrx(&b, 0);
     return r.q;
 }
 
@@ -16422,6 +16420,7 @@ s32 fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
 s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
     s32 fn_803A942C(s32 *, s32);
@@ -16470,6 +16469,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     }
     return 1;
 }
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
