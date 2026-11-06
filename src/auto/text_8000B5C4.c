@@ -9088,17 +9088,18 @@ void fn_8001A298(void *arg0) {
     void *temp_r5;
     u32 i;
 
-    if (!(M2C_FIELD(arg0, s32 *, 0) & 0x08000000)) {
-        temp_r5 = M2C_FIELD(arg0, void **, 0x70);
-        M2C_FIELD(arg0, s32 *, 0) |= 0x08000000;
-        if (temp_r5 != 0) {
-            fn_8001EA6C(temp_r5, M2C_FIELD(arg0, u32 *, 8));
-            for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xB0); i++) {
-                fn_8001A3EC(arg0, i);
-            }
-            fn_8001A768(arg0);
-            fn_8001A7B0(arg0);
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x08000000) {
+        return;
+    }
+    temp_r5 = M2C_FIELD(arg0, void **, 0x70);
+    *(volatile u32 *)arg0 |= 0x08000000;
+    if (temp_r5 != 0) {
+        fn_8001EA6C(temp_r5, M2C_FIELD(arg0, u32 *, 8));
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0xB0); i++) {
+            fn_8001A3EC(arg0, i);
         }
+        fn_8001A768(arg0);
+        fn_8001A7B0(arg0);
     }
 }
 #pragma pop
@@ -12411,20 +12412,26 @@ void fn_80021F4C(void *arg0, s32 arg1) {
 
 s32 fn_80021FC4(UnkStack80021FC4 *arg0) {
     void fn_800225F0(void *, u8 *, u8 *);
-    s32 *count;
+    void fn_80379EB8(u8 *, ...);
+    extern u8 lbl_803B78F8[];
     s32 n;
+    u8 *base;
+    u8 *cur;
 
-    if (arg0->flags & 0x40000000) {
+    if (M2C_FIELD(arg0, s32 *, 0) & 0x40000000) {
         return 0;
     }
-    count = &arg0->count;
-    n = ++*count;
-    if (n >= arg0->max) {
-        UnkStack_Overflow(arg0);
+    n = M2C_FIELD(arg0, s32 *, 0x14) + 1;
+    M2C_FIELD(arg0, s32 *, 0x14) = n;
+    if (n >= M2C_FIELD(arg0, s32 *, 0x10)) {
+        M2C_FIELD(arg0, u32 *, 0) = M2C_FIELD(arg0, u32 *, 0) & ~0x40000000 | 0x40000000;
+        fn_80379EB8(lbl_803B78F8);
         return 0;
     }
-    arg0->cur = arg0->base + n * 0x6C;
-    fn_800225F0(arg0, arg0->cur, arg0->base + (n - 1) * 0x6C);
+    base = M2C_FIELD(arg0, u8 **, 8);
+    cur = base + n * 0x6C;
+    M2C_FIELD(arg0, u8 **, 0xC) = cur;
+    fn_800225F0(arg0, cur, base + (n - 1) * 0x6C);
     return 1;
 }
 
@@ -30867,7 +30874,7 @@ return fn_80381544(lbl_80571518*(angle-lbl_805714EC));
 #pragma push
 #pragma opt_common_subs off
 void fn_800537EC(void *arg0) {
-s32 off; s32 i; u8 *base; u32 raw;
+u32 raw; s32 off; u8 *base; s32 i;
 for(i=0,off=0; raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0x48),i<(s32)ABDA_SWAP32(raw);off+=0x5C,i++){
 if(i==(s32)ABDA_SWAP32(raw)-1) M2C_FIELD(M2C_FIELD(arg0,u8 **,0x34)+off,s32 *,0x58)=0;
 else {base=M2C_FIELD(arg0,u8 **,0x34);M2C_FIELD(base+off,void **,0x58)=base+(u32)(i+1)*0x5C;}
