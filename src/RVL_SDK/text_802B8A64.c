@@ -2329,8 +2329,9 @@ void fn_802D3370(s32 a,s32 b,s32 c,s32 d,s32 e,u32 status) {
 extern u8 lbl_804AA480[1872],lbl_8041A558[];
 void fn_802D33E0(s32,...);
 void (*callback)(s32,s32,s32);
+u8 *base=lbl_804AA480;
 if(status==3) {
-callback=M2C_FIELD(lbl_804AA480,void (**)(s32,s32,s32),0x6EC);
+callback=M2C_FIELD(base,void (**)(s32,s32,s32),0x6EC);
 if(callback) callback(a,b,c);
 } else fn_802D33E0((s32)lbl_8041A558,status);
 }
