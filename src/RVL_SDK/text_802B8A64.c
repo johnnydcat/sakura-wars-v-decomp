@@ -475,13 +475,13 @@ void fn_802B9A60(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     fn_802B9320(arg0, arg1, arg2, arg3, arg4, arg5, 1);
 }
 #pragma use_lmw_stmw off
-void fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  M2C_UNK DCFlushRange(s32,s32);
  M2C_UNK fn_802B9680(s32,s32,s32,s32,M2C_UNK,s32,s32,M2C_UNK);
  M2C_UNK fn_802B9320(s32,s32,u32,s32,s32,s32,M2C_UNK);
  DCFlushRange(arg3,arg2);
- if(arg2<=0xFFFFU){fn_802B9680(arg0,arg1,arg2,arg3,1,arg4,arg5,1);return;}
- fn_802B9320(arg0,arg1,arg2,arg3,arg4,arg5,1);
+ if(arg2<=0xFFFFU){return fn_802B9680(arg0,arg1,arg2,arg3,1,arg4,arg5,1);}
+ return fn_802B9320(arg0,arg1,arg2,arg3,arg4,arg5,1);
 }
 
 void fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
@@ -1952,10 +1952,10 @@ void fn_802C1AF0(s32 arg0,s32 arg1){
  M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_802D2AD0(u32); void fn_802E0748(void*);
- u8 address[6];void *p=lbl_804A6CD0[arg0];u8 id;s32 level,status;void *src;
+ u8 address[6];void *p=lbl_804A6CD0[arg0];s32 level,status;u8 id;void *src;
  if(arg1==0){M2C_FIELD(p,s32*,0x8dc)=1;if(M2C_FIELD(p,void(**)(s32),0x8a4))M2C_FIELD(p,void(**)(s32),0x8a4)(arg0);}
  else{level=OSDisableInterrupts();status=M2C_FIELD(p,s32*,0x8bc);OSRestoreInterrupts(level);
- if(status!=-1){p=lbl_804A6CD0[arg0];level=OSDisableInterrupts();id=M2C_FIELD(p,u8*,0x8c3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}}
+ if(status!=-1){p=lbl_804A6CD0[arg0];level=OSDisableInterrupts();arg0=M2C_FIELD(p,u8*,0x8c3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(arg0);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}}
 }
 
 void fn_802C2B90(s32 arg0, s32 arg1) {
@@ -2848,9 +2848,9 @@ void *fn_802D1110(void *arg0) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
  s32 fn_8021864C(void*,void*,s32);
+ u8 *base=lbl_804AA480;
  u8 *result=NULL;
  s32 level;
- u8 *base=lbl_804AA480;
  s32 i;
  u8 *p;
  level=OSDisableInterrupts();
