@@ -32243,6 +32243,62 @@ u8 *fn_8028D954(void) {
     return p + 0x16;
 }
 
+void *fn_8028DDD8(s32 arg0,s32 arg1,s32 arg2){
+u8 *fn_8028BF1C(s32,s32);
+extern s32 lbl_8057010C;
+extern u8 lbl_8048A910[], lbl_803D2B50[];
+extern void *lbl_80570108;
+u8 *p,*entry; s32 n;
+if(arg2<0 || arg1<0){{
+const u8 *a=lbl_803D2B50+0x132; const u8 *b=lbl_803D2B50+0x1A;
+if(!lbl_80570108)lbl_8057010C=-203;
+else {
+if(M2C_FIELD(lbl_80570108,s32 *,0x40)){
+fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-100,a,b,0x54A);
+((void (*)(s32,void *,s32))M2C_FIELD(lbl_80570108,void **,0x40))(M2C_FIELD(lbl_80570108,s32 *,0x44),lbl_8048A910,-100);
+}lbl_8057010C=-100;
+}
+}return 0;}
+entry=fn_8028BF1C(arg0,1);
+if(!entry){{
+const u8 *a=lbl_803D2B50+0xBA; const u8 *b=lbl_803D2B50+0x1A;
+if(!lbl_80570108)lbl_8057010C=-203;
+else {
+if(M2C_FIELD(lbl_80570108,s32 *,0x40)){
+fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-105,a,b,0x551);
+((void (*)(s32,void *,s32))M2C_FIELD(lbl_80570108,void **,0x40))(M2C_FIELD(lbl_80570108,s32 *,0x44),lbl_8048A910,-105);
+}lbl_8057010C=-105;
+}
+}return 0;}
+p=M2C_FIELD(lbl_80570108,u8 **,0x24);
+for(n=M2C_FIELD(lbl_80570108,s32 *,4)-1;n>0;n--,p+=0x3C){
+if(M2C_FIELD(p,s16 *,0x34)==0){
+((void *(*)(void *,s32,s32,s64,void *))fn_8028AC9C)(p,0,arg1,(s64)(arg2<<11),entry);
+if(!p){
+const u8 *a=lbl_803D2B50+0x117; const u8 *b=lbl_803D2B50+0x1A;
+if(!lbl_80570108)lbl_8057010C=-203;
+else {
+if(M2C_FIELD(lbl_80570108,s32 *,0x40)){
+fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-102,a,b,0x55C);
+((void (*)(s32,void *,s32))M2C_FIELD(lbl_80570108,void **,0x40))(M2C_FIELD(lbl_80570108,s32 *,0x44),lbl_8048A910,-102);
+}lbl_8057010C=-102;
+}
+}
+return p;
+}}
+{
+const u8 *a=lbl_803D2B50+0x132; const u8 *b=lbl_803D2B50+0x1A;
+if(!lbl_80570108)lbl_8057010C=-203;
+else {
+if(M2C_FIELD(lbl_80570108,s32 *,0x40)){
+fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-102,a,b,0x563);
+((void (*)(s32,void *,s32))M2C_FIELD(lbl_80570108,void **,0x40))(M2C_FIELD(lbl_80570108,s32 *,0x44),lbl_8048A910,-102);
+}lbl_8057010C=-102;
+}
+}
+return 0;
+}
+
 void fn_8028E3D0(void) {
 void fn_8028E07C(void *);
 void fn_80291C18(void);
