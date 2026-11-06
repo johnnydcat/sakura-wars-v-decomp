@@ -2,7 +2,7 @@
 #include "common.h"
 #pragma cplusplus on
 struct D3F94Pad { unsigned pad; };
-struct D3F94Vt {
+struct D3F94Obj : D3F94Pad {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -13,7 +13,6 @@ struct D3F94Vt {
     virtual void s7();
     virtual void s8(int);
 };
-struct D3F94Obj : D3F94Pad, D3F94Vt {};
 #pragma cplusplus reset
 extern u8 lbl_8056F4B0[8];
 #pragma push
