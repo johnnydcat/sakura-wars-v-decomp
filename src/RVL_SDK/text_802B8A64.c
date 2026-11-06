@@ -1645,7 +1645,7 @@ s32 fn_802BFA90(s32 arg0,s32 arg1) {
  s32 fn_802D1B10(void); void fn_802D02F0(void);
  M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
  void fn_802D05C0(s32,s32); void fn_802D2C40(s32,s32);
- void fn_8034B0C0(void *); void fn_802D0500(s32); void fn_802CFE00(s32);
+ void fn_8034B0C0(void *); s32 fn_802D0500(s32); void fn_802CFE00(s32);
  void fn_802CC980(s32,...);
  extern s32 lbl_8057076C,lbl_80570340,lbl_80570344,lbl_8056F644;
  extern u8 lbl_80570375;
