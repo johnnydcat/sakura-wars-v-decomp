@@ -6247,8 +6247,8 @@ if(q)M2C_FIELD(q,u32*,0xE8)&=~8;
 type=M2C_FIELD(lbl_8056FF68,s32*,0x284);
 if(type){p=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,type,0);if(p)fn_801BD6F0(p);}
 }
-}
 #pragma global_optimizer reset
+}
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80362950(s32);
