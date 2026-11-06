@@ -8399,7 +8399,7 @@ void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
 #pragma pop
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7400
 #pragma optimization_level 4
 s32 fn_802ED5DC(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
