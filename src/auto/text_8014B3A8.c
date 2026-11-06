@@ -1,5 +1,6 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
+typedef struct EventState8014 { u32 unk0; u32 flags; u8 pad8[0x44]; s32 state; } EventState8014;
 static inline int state150C(void *obj, int state) { return M2C_FIELD(obj, s32 *, 0x4C) == state; }
 static inline void set150C(void *mgr, u32 value) { void fn_80362BB0(void *); fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = value & 0xFFFF; }
 typedef struct Vec4_150C { f32 x,y,z,w; } Vec4_150C;
