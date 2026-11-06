@@ -3,7 +3,7 @@
 
 extern u8 lbl_803E8C10[];
 static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
-static inline u8 *ChunkNext(u8 *p) { u32 offset=ChunkSwap32(M2C_FIELD(p,u32*,8));u32 size=ChunkSwap32(M2C_FIELD(p,u32*,4));return size+(offset+p); }
+static inline u8 *ChunkNext(u8 *p) { u32 offset=ChunkSwap32(M2C_FIELD(p,u32*,8));u32 size=ChunkSwap32(M2C_FIELD(p,u32*,4));return (offset+p)+size; }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
 #pragma cplusplus on
@@ -237,6 +237,7 @@ void fn_8007D070(void *arg0) {
 
 #pragma dont_inline off
 #pragma auto_inline off
+#pragma global_optimizer on
 void fn_8007D0B8(void *obj){
 void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_80010E2C(s32,s32);void *fn_80077FA8(void*);
 void *fn_8007747C(void*,void*,s32,s32,s32,s32);void *fn_800AC25C(void*,void*,void*);void *fn_800AE3C4(void*,void*,void*,void*);
@@ -247,11 +248,12 @@ extern M2C_UNK lbl_803E8AF8[25];
 s32 resultError,resultEarly,resultDone;
 u32 v0,v1;f32 f0,f1,f2,f3,f4,f5;u32 v2,v3,a,b,c,d;f32 f6,f7;
 s16 h0,h1,h2,h3,j0,j1,j2,j3;u16 h4,h5;
-u8 *header,*chunk,*end,*entry,*items,*found,*node,*p,*prev;
+u8 *header,*entry,*items,*found,*node,*p,*prev;
 s16 *shorts;
 s32 size,id1,id2,i,j,index,count;
 u32 flags;
 u8 *messages=(u8*)lbl_803E8AF8;
+u8 *chunk,*end;
 switch(M2C_FIELD(obj,s32*,0x58)){
 case -1:
 error:
@@ -421,6 +423,7 @@ M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 }
 #pragma auto_inline reset
 #pragma dont_inline reset
+#pragma global_optimizer reset
 
 void fn_8007DF10(void *arg0) {
     void *fn_8001787C(s32);
