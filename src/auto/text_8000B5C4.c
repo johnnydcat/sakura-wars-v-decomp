@@ -38052,21 +38052,16 @@ void *fn_8006418C(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-static inline void ClearTaskOwner_800641FC(void *self) {
- M2C_FIELD(M2C_FIELD(self, void **, 0x38), void **, 4) = NULL;
-}
+#pragma cplusplus on
 extern "C" void fn_800641FC(void *arg0) {
 VTask *child;VTask *next;void *p;
 if(M2C_FIELD(M2C_FIELD(arg0,void **,0x38),void **,4)==arg0){
 p=M2C_FIELD(arg0,void **,0xEC);
-if(p){M2C_FIELD(M2C_FIELD(p,void **,0x38),void **,4)=p;goto children;}
-else {
-p=M2C_FIELD(arg0,void **,0xE8);
-if(p){M2C_FIELD(M2C_FIELD(p,void **,0x38),void **,4)=p;goto children;}
-}
-M2C_FIELD(M2C_FIELD(arg0,void **,0x38),void **,4)=NULL;
-}
-children:
+if(p!=NULL){M2C_FIELD(M2C_FIELD(p,void **,0x38),void **,4)=p;}
+else {p=M2C_FIELD(arg0,void **,0xE8);
+if(p!=NULL){M2C_FIELD(M2C_FIELD(p,void **,0x38),void **,4)=p;}
+else {p=arg0; M2C_FIELD(M2C_FIELD(p,void **,0x38),void **,4)=NULL;}
+}}
 for(child=M2C_FIELD(arg0,VTask **,0xE4);child!=NULL;child=next){
 next=M2C_FIELD(child,VTask **,0xEC);child->v11();}
 if(M2C_FIELD(arg0,s32 *,0x34)!=0){
@@ -38081,7 +38076,7 @@ if(p!=NULL)M2C_FIELD(p,void **,0xE8)=M2C_FIELD(arg0,void **,0xE8);
 }}
 M2C_FIELD(arg0,u32 *,0x18)|=0x80000000;
 }
-#pragma cplusplus reset
+#pragma cplusplus off
 
 void fn_800642FC(void *arg0) {
     u32 strlen(const char *);
@@ -42198,17 +42193,17 @@ extern char lbl_803E7708[];
 s32 y;
 void *p;
 s32 x;
-DebugTableLayout8006 *base=(DebugTableLayout8006 *)lbl_803E7708;
+char *base=lbl_803E7708;
 s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=&base->a[0];
-b=&base->b[0];
+a=(s32 *)base;
+b=(s32 *)(base+0x10);
 while(p) {
-fn_8039F0F0((f32)x,(f32)y,&base->rest[0x1E8],
+fn_8039F0F0((f32)x,(f32)y,base+0x208,
 M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
 M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
 b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
