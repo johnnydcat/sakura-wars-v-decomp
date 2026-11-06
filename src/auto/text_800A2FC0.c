@@ -15337,6 +15337,7 @@ extern "C" M2C_UNK fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 0;
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
