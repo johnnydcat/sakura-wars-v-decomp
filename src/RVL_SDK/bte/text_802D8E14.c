@@ -1070,6 +1070,24 @@ void fn_802DE1E8(s16 arg0, s32 arg1) {
     }
 }
 
+char *fn_802DE880(u32 arg0) {extern char lbl_8041B0D0[];char *p=lbl_8041B0D0;switch(arg0){case 5888:return p+264;
+case 5889:return p+288;
+case 5890:return p+312;
+case 5891:return p+332;
+case 5892:return p+356;
+case 5893:return p+376;
+case 5894:return p+400;
+case 5895:return p+424;
+case 5896:return p+444;
+case 5897:return p+468;
+case 5898:return p+496;
+case 5899:return p+516;
+case 5900:return p+540;
+case 5901:return p+568;
+case 5902:return p+592;
+case 5903:return p+616;default:return p+0x284;}}
+#pragma dont_inline reset
+
 #pragma pop
 
 #pragma global_optimizer off
