@@ -1649,6 +1649,27 @@ static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
 }
 
 #pragma fp_contract off
+static inline void AimByHeight_800F14E4(void *self, void *obj, void **list, u32 count) {
+    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+    f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
+    f32 fn_80377728(void *, void *);
+    extern const f32 lbl_803BC2B8[];
+    extern const f32 lbl_805723E0, lbl_805723E4;
+    u32 i;
+    u8 *actor;
+    f32 scale, base, distance, height;
+    scale = lbl_805723E4;
+    base = lbl_803BC2B8[4];
+    for (i = 0; i < count; list++, i++) {
+        actor = *list;
+        distance = fn_801AFD10(obj, M2C_FIELD(self, void **, 0x4C), actor, 0, M2C_FIELD(self, s32 *, 0x60), 1);
+        height = M2C_FIELD(actor, f32 *, 0x264);
+        fn_801AF724(obj, M2C_FIELD(M2C_FIELD(self, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
+            base + scale * (fn_80377728(M2C_FIELD(self, u8 **, 0x4C) + 0xBC, actor + 0xBC) - height),
+            distance, lbl_805723E0);
+    }
+}
+
 void fn_800F14E4(void *arg0) {
     typedef struct { s32 v[4]; } Vec4;
     typedef struct { u8 pad[0x4C]; u8 *owner; u8 pad2[0x10]; u32 mode; } Self;
@@ -1665,7 +1686,6 @@ void fn_800F14E4(void *arg0) {
     void fn_8039E9C0(void *, void *, s32);
     M2C_UNK fn_8039E750(void *, void *, void *);
     M2C_UNK fn_803A1240(void *, void *, void *);
-    extern M2C_UNK lbl_8056FF88;
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_803BC2B8[];
     extern const f32 lbl_805723D0, lbl_805723D4, lbl_805723D8, lbl_805723DC, lbl_805723E0, lbl_805723E4;
@@ -1688,11 +1708,7 @@ void fn_800F14E4(void *arg0) {
     self = arg0;
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
     list = (void **) (lbl_8056FFBC + 0xBB4);
-    if ((void *) lbl_8056FF88 != NULL) {
-        obj = M2C_FIELD((void *) lbl_8056FF88, void **, 0x88);
-    } else {
-        obj = NULL;
-    }
+    obj = GetCamera_800F14E4();
     if (obj == NULL) {
         return;
     }
@@ -8149,11 +8165,11 @@ extern const f64 lbl_805724D8,lbl_805724E0;
 M2C_UNK fn_8036AEF4(s32,s32); f32 fn_8035FA74(s32);
 M2C_UNK fn_8039E750(void*,void*,void*); M2C_UNK fn_8039EBFC(void*,void*,s32);
 M2C_UNK fn_803A11D0(f32*,f32*,s32); M2C_UNK fn_801C19C8(void*,s32);
-Vec4f_ED64 oldpos; Vec4i_ED64 initial; Vec4f_ED64 out;
+Vec4f_ED64 dir,out,oldpos;
 f32 x,y,z,w;
 u32 i,index; void **list; void *obj,*table,*entry;
 u8 *a,*b,*c,*d,*base;
-f32 rate;
+f32 rate; u32 v3,v2,v1,v0;
 base=lbl_803BC680;
 fn_803ABC68(arg0);
 c=M2C_FIELD(arg0,void**,0x4c);
@@ -8187,15 +8203,16 @@ fn_8036AEF4(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x46c),s32*,0
 rate=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_805724D0:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x88)+=rate;
 if(M2C_FIELD(arg0,f32*,0x88)>=fn_8035FA74(M2C_FIELD(c,s32*,4)))M2C_FIELD(arg0,f32*,0x88)=lbl_805724D0;
-initial=*(const Vec4i_ED64*)(base+0x180);
+v0=M2C_FIELD(base,u32*,0x180);v1=M2C_FIELD(base,u32*,0x184);v2=M2C_FIELD(base,u32*,0x188);v3=M2C_FIELD(base,u32*,0x18c);
+((u32*)&dir)[0]=v0;((u32*)&dir)[1]=v1;((u32*)&dir)[2]=v2;((u32*)&dir)[3]=v3;
 list=(void**)((u8*)lbl_8056FFBC+0xbb4);
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&initial,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&initial);
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184))fn_8039E750(&dir,M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x184),&dir);
 a=base;b=base+0x60;c=base+0xc0;d=base+0x120;
 for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);i++){
 oldpos=ActorPositionFC6F0(*list);
-if(((f32*)&initial)[2]>lbl_805724D4)fn_8039EBFC(&out,a,16);
-else if(((f32*)&initial)[0]>lbl_805724D8)fn_8039EBFC(&out,b,16);
-else if(((f32*)&initial)[0]<lbl_805724E0)fn_8039EBFC(&out,c,16);
+if(dir.v[2]>lbl_805724D4)fn_8039EBFC(&out,a,16);
+else if(dir.v[0]>lbl_805724D8)fn_8039EBFC(&out,b,16);
+else if(dir.v[0]<lbl_805724E0)fn_8039EBFC(&out,c,16);
 else fn_8039EBFC(&out,d,16);
 fn_803A11D0(out.v,out.v,(s32)M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x46c)+0xbc);
 obj=*list++;
