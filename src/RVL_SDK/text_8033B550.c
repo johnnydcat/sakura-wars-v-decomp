@@ -1,6 +1,10 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 static u8 lbl_804FA880[64];
+extern u32 lbl_80429150[];
+extern s16 __OSLastInterrupt;
+extern u64 __OSLastInterruptTime;
+extern u32 __OSLastInterruptSrr0;
 static s16 lbl_804FA8C0[4][180];
 static u8 lbl_804FAE60[0x300];
 static u8 lbl_804FB160[0x480];
@@ -5935,7 +5939,9 @@ extern void *lbl_80570730;
 M2C_UNK fn_8034FC30();
 void *font;
 s32 glyph;
-s32 sheet, rem, xbase, ybase, stride, y, x;
+s32 sheet, rem, stride;
+s32 ybase, xbase, x, y;
+s32 sx, sy, dx;
 u8 *data, *palette;
 u16 enc = lbl_8056F948;
 if (enc != 0xFFFF) {} else {
@@ -5955,11 +5961,15 @@ data+=((u32)((glyph/sheet)*M2C_FIELD(font,u32*,0x14)))>>1;
 palette=(u8*)font+0x2C;
 for(y=0;y<M2C_FIELD(font,u16*,0x12);y++) {
 for(x=0;x<M2C_FIELD(font,u16*,0x10);x++) {
-s32 sx=xbase+x, sy=ybase+y, dx=arg2+x;
-u8 *dst=arg1+(y/8)*stride+(dx/8)*32+(y%8)*4;
-s32 offset=(dx%8)/2;
-u8 color=palette[(data[((M2C_FIELD(font,u16*,0x1E)*4)&~31)/2*(sy/8)+(sx/8)*16+(sy%8)*2+(sx%8)/4]>>(6-(sx%4)*2))&3];
-s32 mask=0xF0;
+u8 *dst;
+s32 offset;
+u8 color;
+s32 mask;
+sx=xbase+x; sy=ybase+y; dx=arg2+x;
+dst=arg1+(y/8)*stride+(dx/8)*32+(y%8)*4;
+offset=(dx%8)/2;
+color=palette[(data[(s32)((M2C_FIELD(font,u16*,0x1E)*4)&~31)/2*(sy/8)+(sx/8)*16+(sy%8)*2+(sx%8)/4]>>(6-(sx%4)*2))&3];
+mask=0xF0;
 if(dx%2) mask=0xF;
 dst[offset]|=(u8)(color&mask);
 }
@@ -7166,12 +7176,12 @@ void __OSThreadInit(void) {
  OSSetCurrentContext(thread);
  M2C_FIELD(thread,void **,0x304)=_stack_addr;
  M2C_FIELD(thread,void **,0x308)=_stack_end;
- *(u32 *)_stack_end=0xDEADBABE;
+ *M2C_FIELD(thread,u32 **,0x308)=0xDEADBABE;
  SwitchThreadCallback_8056F950(*(void **)0x800000E4,thread);
  *(void **)0x800000E4=thread;
  end=OSGetStackPointer();
  p=M2C_FIELD(*(void **)0x800000E4,u32 **,0x308)+1;
- while(p<end) *p++=0;
+ for(;p<end;p++) *p=0;
  RunQueueBits_80570780=0;
  RunQueueHint_8057077C=0;
  for(i=0;i<32;i++) {
@@ -11263,6 +11273,63 @@ void fn_8035D480(void) {
     lbl_8057094C = (s32)lbl_80502F00;
     lbl_80570950 = (s32)lbl_80504700;
     fn_8035D4B0();
+}
+
+void fn_8035D4B0(void) {
+extern s32 lbl_80570948,lbl_8057094C,lbl_80570950,lbl_80570954,lbl_8057095C,lbl_80570960;
+M2C_UNK DCFlushRange(void *,s32);
+u32 *p;
+u32 n,i;
+u32 offA,offB,offC;
+u8 *voice,*a,*b;
+u32 addr;
+lbl_80570960=*(u32*)0x800000F8/667;
+lbl_8057095C=0;
+p=(u32*)lbl_80570948;
+for(n=lbl_80570954*0x50;n!=0;n--) *p++=0;
+p=(u32*)lbl_8057094C;
+for(n=lbl_80570954*0x10;n!=0;n--) *p++=0;
+p=(u32*)lbl_80570950;
+for(n=lbl_80570954*0x5A;n!=0;n--) *p++=0;
+for(i=0,offA=0,offB=0,offC=0;i<(u32)lbl_80570954;offA+=0x140,offB+=0x40,offC+=0x168,i++){
+voice=(u8*)lbl_80570950+offC;
+a=(u8*)lbl_80570948+offA;
+b=(u8*)lbl_8057094C+offB;
+M2C_FIELD(voice,u32 *,0x18)=i;
+M2C_FIELD(voice,void **,0x24)=b;
+M2C_FIELD(voice,u16 *,0x38)=0;
+M2C_FIELD(voice,u16 *,0x6C)=0;
+M2C_FIELD(voice,u32 *,0x1C)=0x18A80024;
+M2C_FIELD(voice,u16 *,226)=0;
+M2C_FIELD(voice,u16 *,234)=0;
+M2C_FIELD(voice,u16 *,254)=0;
+M2C_FIELD(voice,u16 *,316)=0;
+M2C_FIELD(voice,u16 *,306)=0;
+M2C_FIELD(voice,u16 *,308)=0;
+M2C_FIELD(voice,u16 *,310)=0;
+M2C_FIELD(voice,u16 *,312)=0;
+M2C_FIELD(voice,u16 *,314)=0;
+if(i==(u32)lbl_80570954-1){
+M2C_FIELD(a,u16 *,2)=0;M2C_FIELD(a,u16 *,0)=0;M2C_FIELD(voice,u16 *,0x2A)=0;M2C_FIELD(voice,u16 *,0x28)=0;
+}else{
+addr=(u32)(a+0x140);
+M2C_FIELD(voice,u16 *,0x28)=addr>>16;
+M2C_FIELD(voice,u16 *,0x2A)=addr;
+M2C_FIELD(a,u16 *,0)=addr>>16;
+M2C_FIELD(a,u16 *,2)=addr;
+}
+M2C_FIELD(voice,u16 *,0x2C)=(u32)a>>16;
+M2C_FIELD(voice,u16 *,0x2E)=(u32)a;
+M2C_FIELD(a,u16 *,4)=(u32)a>>16;
+M2C_FIELD(a,u16 *,6)=(u32)a;
+M2C_FIELD(voice,u16 *,0x6E)=(u32)b>>16;
+M2C_FIELD(voice,u16 *,0x70)=(u32)b;
+M2C_FIELD(a,u16 *,0x46)=(u32)b>>16;
+M2C_FIELD(a,u16 *,0x48)=(u32)b;
+M2C_FIELD(voice,u32 *,0xC)=1;
+fn_8035A7B0((AxVoice*)voice);
+}
+DCFlushRange((void*)lbl_80570948,lbl_80570954*0x140);
 }
 
 void fn_8035D740(void) {
