@@ -248,7 +248,7 @@ void fn_8007FCF0(void *arg0) {
     void *fn_8007FA0C(void *, void *, s32);
     void *node;
 
-    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = fn_8007FA0C(arg0, node, -1)) {
+    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = (fn_8007FA0C)(arg0, node, -1)) {
         fn_80079B64(node);
     }
 }
