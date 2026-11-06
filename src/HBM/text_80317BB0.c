@@ -2714,6 +2714,7 @@ void *fn_8031BC70(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_8031BD80(void *arg0, s32 arg1) {
     M2C_UNK fn_8034B0C0(void *);
     M2C_UNK fn_80326030(void *, s32);
@@ -3792,7 +3793,7 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     }
 }
 
-void fn_803248E0(u8 *arg0,s32 arg1,u8 *arg2) {
+void fn_803248E0(u8 *arg0,u32 arg1,u8 *arg2) {
 u16 fn_80324050(FKey*,u32,f32);
 f32 fn_80324140(void*,u32,f32);
 void *fn_80328C80(void*);
@@ -3800,7 +3801,7 @@ void *fn_80328CC0(void*);
 void fn_80328F10(void*,u8,void*);
 void fn_80329000(void*,u8,s16);
 f32 bias,frame,value;
-u8 *resource,*track,*group,*animation;
+u8 *resource,*group,*animation,*track;
 u32 *tracks,*offsets;
 s32 colorIndex;
 s32 j,i;
@@ -3823,7 +3824,7 @@ if((s32)group[4]>0) {
 for(;colorIndex<group[4];tracks++,colorIndex++) {
 track=group+*tracks;
 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),colorFrame);
-color=(s16)(value+bias);
+color=(s16)(s32)(value+bias);
 low=-1024; if(color>=-1024) low=color;
 high=low > 1023 ? 1023 : low;
 fn_80329000(arg2,track[1],high);
