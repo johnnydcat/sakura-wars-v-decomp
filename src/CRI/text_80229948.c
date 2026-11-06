@@ -35995,6 +35995,7 @@ s32 fn_8027FF24(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma optimization_level 2
+#pragma opt_common_subs off
 s32 fn_8027FF64(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
 void fn_80280070(void *, s32, s32, s32, s32, s32 *);
 s32 fn_80286470(s32, s32, s32, s32);
@@ -36037,6 +36038,7 @@ return;
 }
 *arg3 = 0;
 }
+#pragma opt_common_subs reset
 #pragma optimization_level reset
 void fn_80280070(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 *arg5) {
 s32 fn_80286470(s32,s32,s32,s32);
