@@ -18039,34 +18039,23 @@ M2C_FIELD(arg0,f32 *,0x38)+=dt;
 }
 #pragma peephole reset
 void fn_8010EA5C(void *arg0) {
-#pragma peephole on
-    void fn_8010C708(void *);
-
-    if (Obj_IsStarted(arg0)) {
+    if (M2C_FIELD(arg0, u32 *, 4) & 1) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 4) |= 1;
+    M2C_FIELD(arg0, u32 *, 4) |= 1;
     fn_8010C708(arg0);
 }
 
+#pragma peephole on
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
-    s32 fn_801C8284(void *, s32);
-    s32 ret;
-
-    switch (arg1) {
-    case 10:
-        ret = 0;
-        break;
-    case 11:
-        ret = 0;
-        break;
-    default:
-        ret = fn_801C8284(arg0, arg1);
-        break;
-    }
-    return ret;
+ s32 fn_801C8284(void *, s32);
+ switch(arg1) {
+ case 10: return 0;
+ case 11: return 0;
+ default: return fn_801C8284(arg0,arg1);
+ }
 }
-
+#pragma peephole reset
 void fn_8010ED2C(s32 arg0, s32 arg1) {
 #pragma dont_inline on
     M2C_UNK fn_8010E7F8(void *, s32);
@@ -26540,7 +26529,6 @@ void fn_8011FE6C(s32 arg0) {
 }
 
 void fn_8011FE74(s32 arg0, s32 arg1) {
-    void fn_8011FD28(void *, s32);
     fn_8011FD28((void *) (arg0 - 0x34), arg1);
 }
 
@@ -36413,7 +36401,7 @@ extern "C" void fn_80134BDC(void *arg0, s32 arg1) {
     }
 }
 
-#pragma dont_inline off
+#pragma opt_propagation off
 extern "C" void fn_80134CB0(void *arg0) {
 u32 fn_801B2D10(void *,s32);
 M2C_UNK fn_801AF97C(void *,s32);
@@ -36461,8 +36449,7 @@ heading=lbl_80572CE4*angle;
 fn_801AF724(owner,M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90),M2C_FIELD(actor,s32*,0x90),0,1,heading,distance,lbl_80572CCC);
 obj=fn_801B38B0(M2C_FIELD(arg0,void**,0x4C),handle,M2C_FIELD(arg0,s32*,0x60)+0x2774,actor);
 if(obj) M2C_FIELD(obj,f32*,0xFC)=heading;
-src=M2C_FIELD(arg0,void**,0x4C);
-table=(u8*)M2C_FIELD(src,void**,0x238)+(M2C_FIELD(arg0,s32*,0x60)+15)*12;
+table=((u8 (*)[12])M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x238))[M2C_FIELD(arg0,s32*,0x60)+15];
 if(M2C_FIELD(table,s32*,0x3B0)>=0) {
 ctx=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x9C):0;
 fn_801A0C20(M2C_FIELD(ctx,s32*,0x4C),M2C_FIELD(table,s32*,0x3B0),M2C_FIELD(table,s32*,0x3B8),0,-1,heading);
@@ -36470,7 +36457,7 @@ fn_801A0C20(M2C_FIELD(ctx,s32*,0x4C),M2C_FIELD(table,s32*,0x3B0),M2C_FIELD(table
 }
 }
 }
-#pragma dont_inline reset
+#pragma opt_propagation reset
 extern "C" void *fn_80134EB4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80193AF0(void *);
     s32 fn_80381544(f32);
