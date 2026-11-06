@@ -1,6 +1,6 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
-typedef struct StreamChannel92E0 { u8 *data; s32 words[8]; u16 state[7]; } StreamChannel92E0;
+typedef struct StreamChannel92E0 { u8 *data; s32 w4,w8,wC,w10,w14,w18,w1C,w20; u16 s24,s26,s28,s2A,s2C,s2E,s30; } StreamChannel92E0;
 #pragma push
 #pragma global_optimizer off
 static inline s32 StreamIsAdpcm99C0(void *p) { return M2C_FIELD(p,s32 *,0xC0)==3; }
