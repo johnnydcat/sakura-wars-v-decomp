@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041BDA0[];
 extern u8 *lbl_8056F6B0;
 extern u8 lbl_8041EECC[];
 extern u8 lbl_8041F780[];
@@ -992,6 +993,26 @@ s32 fn_802DB3C8(u8 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s
  }while(i<5);
  return result;
 }
+
+void fn_802DB6E4(s32 arg0,u32 arg1,u32 arg2,u8 *arg3) {
+u8 i,j;
+if(arg0==0) {
+for(i=0;i<lbl_804D8B74[0x4D];i++) {
+if(fn_802D8E48(lbl_804D8B74+i*11,arg3)==0) {
+lbl_804D8B74[i*11+6]=1;
+for(j=1;j<=lbl_8056F6B0[1];j++) {
+u8 *entry=lbl_8056F6B0+j*3;
+if((arg2==entry[1] || entry[1]==0xFF) && arg1==entry[0]) {
+if(entry[2]>lbl_804D8B74[i*11+7]) lbl_804D8B74[i*11+7]=entry[2];
+return;
+}
+}
+return;
+}
+}
+}
+}
+
 #pragma dont_inline reset
 void fn_802DB7EC(void *arg0) {
  extern u8 lbl_804D8B74[];
@@ -2717,6 +2738,7 @@ void fn_802E5D64(void) {
     fn_802D5CB0();
 }
 
+#pragma scheduling 750
 void fn_802E5F10(u8 arg0,u32 arg1,u8 arg2,u8 arg3,u16 arg4,u16 arg5) {
  extern u8 lbl_8041C204[];
  void *memcpy(void *,const void *,u32);
@@ -2742,7 +2764,7 @@ void fn_802E5F10(u8 arg0,u32 arg1,u8 arg2,u8 arg3,u16 arg4,u16 arg5) {
  }
  }
 }
-
+#pragma scheduling reset
 s32 fn_802E6014(u32 arg0) {
     extern u8 lbl_804D8ED8[];
     u8 *p = lbl_804D8ED8;
@@ -4359,6 +4381,34 @@ s32 fn_802F3688(u32 arg0) {
         }
     }
     return 1;
+}
+
+s32 fn_802F386C(void *arg0,void *arg1){
+void fn_802D85C0(void *,s32);
+u16 n;
+if(M2C_FIELD(arg1,u16 *,2)<=M2C_FIELD(lbl_804D89B0,u16 *,0x7e)){
+M2C_FIELD(arg0,u16 *,0x36)--;
+M2C_FIELD(arg0,u16 *,0x38)++;
+M2C_FIELD(lbl_804DBFA0,u16 *,4)--;
+fn_802D85C0(arg1,0x2100);
+}else{
+n=(M2C_FIELD(arg1,u16 *,2)+M2C_FIELD(lbl_804D89B0,u16 *,0x7c)-5)/M2C_FIELD(lbl_804D89B0,u16 *,0x7c);
+if(n>M2C_FIELD(lbl_804DBFA0,u16 *,4)){
+M2C_FIELD(arg1,u16 *,6)=M2C_FIELD(lbl_804DBFA0,u16 *,4);
+n=M2C_FIELD(lbl_804DBFA0,u16 *,4);
+M2C_FIELD(arg0,u8 *,0x40)=1;
+}
+if(n>M2C_FIELD(arg0,u16 *,0x36)){
+M2C_FIELD(arg1,u16 *,6)=M2C_FIELD(arg0,u16 *,0x36);
+n=M2C_FIELD(arg0,u16 *,0x36);
+M2C_FIELD(arg0,u8 *,0x40)=1;
+}
+M2C_FIELD(lbl_804DBFA0,u16 *,4)-=n;
+M2C_FIELD(arg0,u16 *,0x36)-=n;
+M2C_FIELD(arg0,u16 *,0x38)+=n;
+fn_802D85C0(arg1,0x2100);
+}
+return 1;
 }
 
 #pragma push
