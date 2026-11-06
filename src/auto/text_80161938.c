@@ -2442,13 +2442,17 @@ s32 fn_801661D0(s32 arg0) {
     return (flags & 0x40000000) ? 0 : (flags & 0x20000000);
 }
 
+#pragma opt_common_subs off
 s32 fn_80166244(s32 arg0) {
-    if (Mgr_getSub2() == NULL) {
-        return 0;
-    }
-    return *(s32 *) ((u8 *) Mgr_getSub2() + arg0 * 4 + 0x5C);
+extern void *lbl_8056FF88;
+s32 a,b;
+void *mgr=lbl_8056FF88;
+if(mgr) a=M2C_FIELD(mgr,s32*,0x90);else a=0;
+if(!a)return 0;
+if(mgr)b=M2C_FIELD(lbl_8056FF88,s32*,0x90);else b=0;
+return M2C_FIELD(b+arg0*4,s32*,0x5c);
 }
-
+#pragma opt_common_subs reset
 #pragma cplusplus on
 void fn_80166294(void) {
 extern void *lbl_8056FFBC;
