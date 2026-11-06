@@ -1056,14 +1056,17 @@ ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {
     extern u8 lbl_8043A088[];
     extern const char lbl_803DBEC0[];
     extern u8 lbl_803DF4E0[];
-    s32 i;
+    s32 off;
+    u32 i;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_8043A088;
-        for (i = 0; i < arg0->count; i++) {
-            if (M2C_FIELD(arg0, s32 *, 0x18 + i * 4) != 0) {
+        off = 0;
+        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
+            if (M2C_FIELD((char *) arg0 + off, s32 *, 0x18) != 0) {
                 fn_80379EB8(lbl_803DBEC0 + 0x79);
             }
+            off += 4;
         }
         fn_80251D28();
         if (arg0 != NULL) {
@@ -1850,8 +1853,6 @@ return 1;
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-#pragma push
-#pragma scheduling 7400
 extern "C" s32 fn_803B296C(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8037EEDC(void *, M2C_UNK, M2C_UNK);
     void *temp_r3;
@@ -1896,7 +1897,6 @@ extern "C" s32 fn_803B296C(void *arg0, void *arg1, void *arg2) {
     }
     return 1;
 }
-#pragma pop
 
 #pragma cplusplus on
 extern "C" s32 fn_802551E0(void);
