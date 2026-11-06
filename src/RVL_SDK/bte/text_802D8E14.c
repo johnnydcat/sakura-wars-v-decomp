@@ -2,7 +2,7 @@
 #include "common.h"
 typedef s32 HidSendResult;
 #pragma pack(push, 1)
-typedef struct BtePortParameters { u8 bytes[9]; } BtePortParameters;
+typedef struct BtePortParameters { u8 baud, dataBits, stopBits, parity, parityType, flow, xon, xoff, mask; } BtePortParameters;
 #pragma pack(pop)
 extern u8 lbl_8041ED50[];
 extern u8 lbl_8041D0F0[];
@@ -5169,7 +5169,8 @@ u8 fn_802EF0A4(void) {
         if (lbl_804DBB98[0x401] >= 1U) fn_802D8780((void *)0x1E0000, lbl_8041D228);
         return 0xE;
     }
-    for (p = lbl_804DBB98, i = 0; i < 16; i++, p += 0x34) {
+    for (i = 0; i < 16; i++) {
+        p = lbl_804DBB98 + i * 0x34;
         p[0] = 0;
         p[0x10] = 0;
     }
