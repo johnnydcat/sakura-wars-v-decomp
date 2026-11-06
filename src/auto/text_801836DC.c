@@ -17412,7 +17412,7 @@ if(flags&0x1000){
 zero=isUnset(id);
 if(!zero){
 id=M2C_FIELD(arg0,s32*,0x94);
-if(id!=100000 && (id<0x2723 || (u32)id>0x2726))return 0;
+if(id!=100000 && (id<0x2723 || 0x2726<id))return 0;
 }
 }
 switch(M2C_FIELD(arg1,s32*,0x48)){
@@ -35456,14 +35456,15 @@ void fn_801CFC7C(void *arg0) {
     if (!(flags & 0x20000000)) {
         return;
     }
-    if (!(flags & 0x8000)) {
+    switch (flags & 0x8000) {
+    case 0:
         return;
     }
     fn_800AED0C(state, 3, 0, 1, 1);
     ctx = lbl_805709A0;
     fn_8039E28C(fn_80362980(ctx));
-    s1 = M2C_FIELD(arg0, f32 *, 0x4C) * (M2C_FIELD(arg0, f32 *, 0x58) / lbl_80573988);
-    s2 = M2C_FIELD(arg0, f32 *, 0x4C) * (M2C_FIELD(arg0, f32 *, 0x54) / lbl_80573988);
+    s1 = M2C_FIELD(arg0, f32 *, 0x58) / lbl_80573988 * M2C_FIELD(arg0, f32 *, 0x4C);
+    s2 = M2C_FIELD(arg0, f32 *, 0x54) / lbl_80573988 * M2C_FIELD(arg0, f32 *, 0x4C);
     mat = (void *)fn_80362980(ctx);
     Vec4Copy_Init(&vec, s2, s1, lbl_80573970);
     fn_8039E338(mat, mat, &vec);
