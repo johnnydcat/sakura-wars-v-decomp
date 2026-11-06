@@ -229,7 +229,7 @@ s32 level=OSDisableInterrupts();s32 pos,end;
 if(WpadCount0AB0(q)==0){OSRestoreInterrupts(level);return;}
 memset(M2C_FIELD(q,u8**,4)+(s8)q[0]*0x30,0,0x30);
 pos=(s8)q[0];end=M2C_FIELD(q,s32*,8)-1;
-q[0]=(pos+1)&~(~((pos-end)|(end-pos))>>31);
+q[0]=pos==end ? 0 : pos+1;
 OSRestoreInterrupts(level);
 }
 static inline void WpadSend0AB0(s32 chan,WudCommand7200 cmd) {
@@ -3757,26 +3757,61 @@ if(pending)return;
 if(lbl_80570336==60000){DCInvalidateRange((s32)0x800031A2,1);fn_802CC980((s32)(strings+0x128));fn_802CC980((s32)(strings+0x150),*(u8*)0x800031A2);if((s8)lbl_80570374!=*(u8*)0x800031A2){s32 level=OSDisableInterrupts();lbl_80570374=*(u8*)0x800031A2;OSRestoreInterrupts(level);fn_802D0410((s8)lbl_80570374);}}
 if(SCCheckStatus()==0){fn_802D2D20();if(lbl_80570376){u32 setting=fn_80358F50();u8 v,volume;if(setting<1)setting=1;if(setting>5)setting=5;lbl_8057037D=setting;lbl_8057037C=fn_80359030()==1;lbl_80570378=fn_80358FC0()==1;v=fn_80359090();volume=v;if(v==0)volume=0;if(v>=127)volume=127;lbl_80570377=volume;lbl_80570376=0;}}
 {
-s32 chan=0;u8 *tick=&lbl_80570338;u8 *idle=&lbl_8057033C;
+s32 sent,dispatchStatus; u8 *dev; u8 *p; u8 *q; void **slot;u8 *tick;u8 *idle;s32 chan;
+chan=0;slot=lbl_804A6CD0;tick=&lbl_80570338;idle=&lbl_8057033C;
 do{
-u8 *p=lbl_804A6CD0[chan];
+p=*slot;
 if(M2C_FIELD(p,s32*,0x8D8)){
-s32 sent=0; s32 sent2;
-if(*tick==5){sent=WpadPriority0AB0(chan);if(sent)*tick=0;}
+s32 sent2;sent=0;
+if(*tick==5){WudCommand7200 sendCopy,copy,cmd;u8 address[6];if(WpadPeek0AB0(p+0x5EC,&cmd) && (cmd.command==0x12 || M2C_FIELD(p,s32*,0x840))){copy=cmd;{s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+u64 __OSGetSystemTime(void);s32 fn_802D2AD0(u32);void fn_802E0748(void*);
+M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
+s32 level;dev=*slot;level=OSDisableInterrupts();
+if(dev[0x8C0])dispatchStatus=-2;
+else{u8 *q=*slot;s32 inner=OSDisableInterrupts();dispatchStatus=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(inner);}
+OSRestoreInterrupts(level);
+if(dispatchStatus==0){void fn_802BFC60(s32,void*);sendCopy=copy;fn_802BFC60(chan,&sendCopy);}
+if(dispatchStatus==-2){
+if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(dev,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
+u8 *q;s32 h;u8 id;void *src;
+M2C_FIELD(dev,u64*,0x908)=__OSGetSystemTime();
+q=*slot;level=OSDisableInterrupts();h=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
+if(h!=-1){q=*slot;level=OSDisableInterrupts();id=q[0x8C3];OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}
+}}
+if(dispatchStatus==0){WpadPop0AB0(p+0x5EC);sent=1;*tick=0;}}}}
 *tick=*tick==5?*tick:*tick+1;
-sent2=WpadNormal0AB0(chan,sent);
-if((sent|sent2)==1 || WpadCount0AB0((u8*)lbl_804A6CD0[chan]+0x160)>0)M2C_FIELD(lbl_804A6CD0[chan],s32*,0x8D0)=0;
-else if(*idle==5)WpadIdle0AB0(chan);
-*idle=M2C_FIELD(lbl_804A6CD0[chan],s32*,0x8D0)?*idle+1:0;
+{WudCommand7200 sendCopy,copy,cmd;u8 address[6];
+q=*slot;if(sent)sent2=1;else{
+if(WpadPeek0AB0(q+0x160,&cmd)){copy=cmd;{s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
+u64 __OSGetSystemTime(void);s32 fn_802D2AD0(u32);void fn_802E0748(void*);
+M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
+s32 level;dev=*slot;level=OSDisableInterrupts();
+if(dev[0x8C0])dispatchStatus=-2;
+else{u8 *q=*slot;s32 inner=OSDisableInterrupts();dispatchStatus=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(inner);}
+OSRestoreInterrupts(level);
+if(dispatchStatus==0){void fn_802BFC60(s32,void*);sendCopy=copy;fn_802BFC60(chan,&sendCopy);}
+if(dispatchStatus==-2){
+if((s32)((s64)(__OSGetSystemTime()-M2C_FIELD(dev,u64*,0x908))/(u32)(*(u32*)0x800000F8>>2))>1 && lbl_8057037E){
+u8 *q;s32 h;u8 id;void *src;
+M2C_FIELD(dev,u64*,0x908)=__OSGetSystemTime();
+q=*slot;level=OSDisableInterrupts();h=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
+if(h!=-1){q=*slot;level=OSDisableInterrupts();id=q[0x8C3];OSRestoreInterrupts(level);src=(void*)fn_802D2AD0(id);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}
+}}
+if(dispatchStatus==0){WpadPop0AB0(q+0x160);sent2=1;}else goto normal_fail;}}
+else {normal_fail: sent2=0;}
+}}
+if((sent|sent2)==1 || WpadCount0AB0((u8*)*slot+0x160)>0)M2C_FIELD(*slot,s32*,0x8D0)=0;
+else if(*idle==5){void fn_802BFC60(s32,void*);WudCommand7200 copy,cmd;cmd.command=0x10;cmd.length=1;M2C_FIELD(*slot,s32*,0x8D0)=0;cmd.data[0]=0;cmd.callback=0;copy=cmd;fn_802BFC60(chan,&copy);}
+*idle=M2C_FIELD(*slot,s32*,0x8D0)?*idle+1:0;
 fn_802C0910(chan);fn_802BFE40(chan);
 }
-p=lbl_804A6CD0[chan];if(p[0x991]){s16 n=M2C_FIELD(p,s16*,0x992);M2C_FIELD(p,s16*,0x992)=n-1;if(n<0)((u8*)lbl_804A6CD0[chan])[0x991]=0;}
-chan++;tick++;idle++;
+p=*slot;if(p[0x991]){s16 n=M2C_FIELD(p,s16*,0x992);M2C_FIELD(p,s16*,0x992)=n-1;if(n<0)((u8*)*slot)[0x991]=0;}
+chan++;tick++;idle++;slot++;
 }while(chan<4);
 }
-lbl_80570332=(lbl_80570332+1)&~(~((lbl_80570332-10)|(10-lbl_80570332))>>31);
-lbl_80570334=(lbl_80570334+1)&~(~((lbl_80570334-5)|(5-lbl_80570334))>>31);
-lbl_80570336=(lbl_80570336+1)&~(~((lbl_80570336-60000)|(60000-lbl_80570336))>>31);
+lbl_80570332=lbl_80570332==10?0:lbl_80570332+1;
+lbl_80570334=lbl_80570334==5?0:lbl_80570334+1;
+lbl_80570336=lbl_80570336==(u16)60000?0:lbl_80570336+1;
 fn_802DE38C();
 }
 }
