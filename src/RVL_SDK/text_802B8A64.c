@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 static u8 lbl_804AA480[1872];
@@ -1957,6 +1958,15 @@ void fn_802C1AF0(s32 arg0,s32 arg1){
  else{level=OSDisableInterrupts();status=M2C_FIELD(p,s32*,0x8bc);OSRestoreInterrupts(level);
  if(status!=-1){p=lbl_804A6CD0[arg0];level=OSDisableInterrupts();p=(void*)(u32)M2C_FIELD(p,u8*,0x8c3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0((u32)p);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}}
 }
+
+void fn_802C1BC0(s32 arg0,s32 arg1) {
+M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);s32 fn_802D2AD0(u32);void fn_802E0748(void*);
+u8 address[6];s32 level,status;void *q;void *src;void *p=lbl_804A6CD0[arg0];
+if(arg1){
+level=OSDisableInterrupts();M2C_FIELD(p,u8*,0x160)=0;M2C_FIELD(p,u8*,0x161)=0;memset(M2C_FIELD(p,void**,0x164),0,M2C_FIELD(p,s32*,0x168)*48);OSRestoreInterrupts(level);
+q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();status=M2C_FIELD(q,s32*,0x8BC);OSRestoreInterrupts(level);
+if(status!=-1){q=lbl_804A6CD0[arg0];level=OSDisableInterrupts();q=(void*)(u32)M2C_FIELD(q,u8*,0x8C3);OSRestoreInterrupts(level);src=(void*)fn_802D2AD0((u32)q);if(src)memcpy(address,src,6);else memset(address,0,6);fn_802E0748(address);}
+}}
 
 void fn_802C2B90(s32 arg0, s32 arg1) {
     char *fn_802C8BA0(u32, s32);
@@ -3971,6 +3981,43 @@ void fn_802D8860(void) {
  void fn_8034C650(void (*)(void),void *);
  fn_8034C650(fn_802D8A10,lbl_804D7980+4096);
 }
+
+#pragma push
+#pragma dont_inline on
+s32 fn_802D8880(void) {
+    void OSCreateAlarm(void *);
+    s64 OSGetTime(void);
+    void fn_802D89D0(void);
+    u8 fn_802DB9A0(void);
+    void fn_802EA3B8(void);
+    void fn_8034B030(void *, s64, s64, void (*)(void));
+    extern const u8 lbl_803D7B78[];
+    extern u8 lbl_804D8980[];
+    extern s32 lbl_8056F6A0;
+    extern u8 lbl_8056F6E8[];
+    extern void *lbl_80570430;
+    extern s32 lbl_80570434;
+
+    lbl_8057043C = NULL;
+    fn_802D6F60();
+    fn_802D71A0();
+    fn_802EA3B8();
+    lbl_80570430 = (void *)lbl_803D7B78;
+    lbl_80570434 = (s32)lbl_8056F6E8;
+    fn_802D85E0(0);
+    while (lbl_8056F6A0 != 0) {
+        fn_802D70D0(100);
+    }
+    fn_802D89D0();
+    OSCreateAlarm(lbl_804D8980);
+    fn_8034B030(lbl_804D8980, OSGetTime(), (s64)((*(u32 *)0x800000F8 / 4) / 16000 * 2), fn_802D8860);
+    fn_802D70A0(0);
+    while (!fn_802DB9A0()) {
+        fn_802D70D0(2000);
+    }
+    return 0;
+}
+#pragma pop
 
 void fn_802D8960(void (*arg0)(s32)) {
  void fn_8034B0C0(void *);
