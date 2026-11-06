@@ -1616,13 +1616,13 @@ void fn_802DF748(u8 *arg0) {
  void (*callback)(void*);
  u8 *p=base+0x34;
  u16 handle;
- s32 i;
+ u32 i;
  callback=*(void (**)(void*))(base+0x5C4);
  fn_802D8E00(base+0x5AC);
  *(void (**)(void*))(base+0x5C4)=0;
  if(callback) {
  event[1]=arg0[0];
- if(event[1]==0) {
+ if(arg0[0]==0) {
  event[0]=0;
  handle=arg0[1]+(arg0[2]<<8);
  *(u16*)(event+8)=arg0[3]+(arg0[4]<<8);
@@ -5152,7 +5152,7 @@ return M2C_FIELD(arg0,s32*,0x88)&result;
 void fn_802F8C30(void) {
     u8 fn_802F10E4(s32, void *);
     void fn_802F8CAC(void *, u16, s32, u8);
-    void fn_802F8D38();
+    void fn_802F8D38(u16, s16);
     void fn_802F8E3C(void);
     void fn_802F8F44(void);
     void fn_802F9050(void);
