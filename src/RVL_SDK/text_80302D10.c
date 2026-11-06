@@ -3756,33 +3756,28 @@ void __DVDPrepareReset(void) {
     extern s32 lbl_80570530;
     extern void (*lbl_80570520)(s32, void *);
     extern volatile s32 lbl_805704A4, lbl_805704A8;
-    s32 outer;
+    s32 inner, level2, outer, level1;
+    void *block;
 
     OSDisableInterrupts();
     lbl_805704E8 = 0;
     outer = OSDisableInterrupts();
     __DVDClearWaitingQueue();
-    if (lbl_805704B0 != 0) lbl_80570520 = (void (*)(s32, void *))fn_80309030;
+    if (lbl_805704B0) lbl_80570520 = (void (*)(s32, void *))fn_80309030;
     else {
-        s32 inner;
-        void *block;
         if (lbl_80570530 != 0) M2C_FIELD(lbl_80570530, s32 *, 0x28) = 0;
         inner = OSDisableInterrupts();
-        {
-            s32 l = OSDisableInterrupts();
-            lbl_805704A4 = 1;
-            if (lbl_80570530 == 0) lbl_805704A8 = 1;
-            OSRestoreInterrupts(l);
-        }
+        level1 = OSDisableInterrupts();
+        lbl_805704A4 = 1;
+        if (lbl_80570530 == 0) lbl_805704A8 = 1;
+        OSRestoreInterrupts(level1);
         while ((block = (void *)fn_80309270()) != 0) fn_803088A0(block, 0);
         if (lbl_80570530 != 0) fn_803088A0((void *)lbl_80570530, fn_80309030);
         else if (fn_80309030) lbl_805704E8 = 1;
-        {
-            s32 l = OSDisableInterrupts();
-            lbl_805704A4 = 0;
-            if (lbl_805704A8 != 0) { lbl_805704A8 = 0; fn_80307250(); }
-            OSRestoreInterrupts(l);
-        }
+        level2 = OSDisableInterrupts();
+        lbl_805704A4 = 0;
+        if (lbl_805704A8 != 0) { lbl_805704A8 = 0; fn_80307250(); }
+        OSRestoreInterrupts(level2);
         OSRestoreInterrupts(inner);
     }
     OSRestoreInterrupts(outer);
