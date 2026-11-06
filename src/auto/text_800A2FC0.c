@@ -8764,6 +8764,38 @@ void fn_800B5660(void *arg0) {
     }
 }
 
+void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
+    extern char lbl_803B9430[];
+    void *group, *item, *node;
+    s32 i;
+
+    group = AppendGroupB5738(arg1, arg2);
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x3C));
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x40));
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x44));
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x48));
+    AppendIntB5738(group, M2C_FIELD(arg0,s32*,0x4C));
+    AppendIntB5738(group, M2C_FIELD(arg0,s32*,0x50));
+    AppendIntB5738(group, (u16)M2C_FIELD(arg0,u32*,4));
+    for(item=M2C_FIELD(arg0,void**,0x34); item; item=M2C_FIELD(item,void**,0x24)) {
+        node=AppendGroupB5738(group, lbl_803B9430+0x6E);
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
+        AppendFloatB5738(node, M2C_FIELD(item,f32*,4));
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0x14));
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
+        for(i=0;i<M2C_FIELD(item,s32*,0x10);i++) {
+            void *child=AppendGroupB5738(node, lbl_803B9430+0x75);
+            AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0));
+            AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,4));
+            AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,8));
+            AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0xC));
+            AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0x10));
+        }
+    }
+}
+
 void fn_800B5EAC(void *arg0,void *arg1) {
 u64 fn_803AD394(void*);
 u64 fn_803AD5E0(void*,s32);
@@ -26203,7 +26235,6 @@ void *fn_800DCE94(void *arg0, s32 arg1) {
     s32 fn_800D6754();
     extern u8 lbl_803EDAB0[];
     extern u8 lbl_803ED8F8[];
-#define lbl_803ED8F8 (*(struct Vec3i *)lbl_803ED8F8)
     extern const f32 lbl_80572120;
     extern const f32 lbl_80572124;
     void *p;
@@ -26232,8 +26263,7 @@ void *fn_800DCE94(void *arg0, s32 arg1) {
     M2C_FIELD(p, f32 *, 0x34) = lbl_80572124;
     M2C_FIELD(arg0, s32 *, 0x74) = fn_800D6754();
     M2C_FIELD(arg0, s32 *, 0x40) = 1;
-    M2C_FIELD(arg0, struct Vec3i *, 0x34) = lbl_803ED8F8;
-#undef lbl_803ED8F8
+    M2C_FIELD(arg0, struct Vec3i *, 0x34) = *(struct Vec3i *)lbl_803ED8F8;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
     M2C_FIELD(arg0, u32 *, 4) &= ~0x30000000;
