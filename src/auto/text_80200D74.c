@@ -716,11 +716,11 @@ extern "C" void *fn_80201FF8(u8 *arg0, s32 arg1) {
 void fn_802020D4(void *arg0) {
     void fn_8006AADC(void);
     void fn_80095BD4(s32, const char *, s32);
-    s32 fn_80095D08(void);
     void *child;
+    s32 fn_80095D08(void);
 
-    if (!fn_getFlag8000(arg0)) {
-        M2C_FIELD(arg0, u32 *, 4) |= 0x8000;
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x8000)) {
+        M2C_FIELD((short)arg0, u32 *, 4) |= 0x8000;
         if (fn_80095D08() != 0) {
             fn_80095BD4(fn_80095D08(), lbl_803C91C8, 0x13);
         }
@@ -732,6 +732,8 @@ void fn_802020D4(void *arg0) {
     }
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_80202154(void *arg0) {
     typedef struct { u32 pad0 : 16; u32 flag : 1; u32 pad1 : 15; } Flags;
     void fn_8006AAF0(void);
@@ -740,7 +742,7 @@ void fn_80202154(void *arg0) {
     void *child;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        M2C_FIELD(arg0, Flags *, 4).flag = 0;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
         if (fn_80095D08() != 0) {
             fn_80095C58(fn_80095D08(), lbl_803C91C8, 0x13);
         }
@@ -751,6 +753,7 @@ void fn_80202154(void *arg0) {
         }
     }
 }
+#pragma pop
 void fn_802021D8(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80201274(void *, s32);
@@ -1203,6 +1206,7 @@ void fn_802029FC(s32 arg0, s32 arg1) {
     RcStr_Release(&str);
 }
 
+#pragma global_optimizer off
 void fn_802030EC(void *arg0, void *arg1) {
 void *fn_8000D760(s32);
 s32 fn_80096C94(s32);
@@ -1214,7 +1218,9 @@ extern f32 lbl_8057485C,lbl_80574860,lbl_80574864;
 void *p=M2C_FIELD(arg1,void **,0);
 void *q;
 if(p!=NULL) {
-if(M2C_FIELD(p,s16 *,2)==0) {
+switch(M2C_FIELD(p,s16 *,2)) {
+ default: break;
+ case 0:
 if(M2C_FIELD(arg1,void **,12)==NULL) {
 q=fn_8000D760(0x134);
 if(q) q=fn_800B8988(q,M2C_FIELD(M2C_FIELD(arg0,void **,0x1140),void **,0x38));
@@ -1236,9 +1242,11 @@ M2C_FIELD(q,u16 *,0x128)|=0x4000;
 }
 M2C_FIELD(arg1,f32 *,0x20)=lbl_80574864;
 M2C_FIELD(arg1,s32 *,0x24)=1;
+ break;
+ }
 }
 }
-}
+#pragma global_optimizer reset
 
 #pragma global_optimizer off
 void fn_80203208(void *arg0,void *arg1) {
