@@ -2,6 +2,10 @@
 #include "common.h"
 extern u8 lbl_80415104[],lbl_804152AC[];
 extern const s16 lbl_803CBCC0[];
+#pragma push
+#pragma sdata_threshold 0
+extern s32 lbl_80454C18;
+#pragma pop
 extern s32 lbl_80570128;
 #pragma push
 #pragma dont_inline off
@@ -6326,41 +6330,41 @@ void fn_80234650(void *arg0) {
     fn_80233FB0(arg0);
 }
 
+#pragma use_lmw_stmw on
 s32 fn_80234664(char *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
     extern s32 lbl_80453AA0[];
-    s32 i, v, p;
+    s32 i;
+    s16 v0, v1, v2;
 
-    if (lbl_80453AA0[0] == 0) {
-        lbl_80453AA0[0] = 1;
-        *arg2 = 0;
-        *arg3 = 0;
-        *arg4 = 0;
-    }
+    if (lbl_80453AA0[0] == 0) lbl_80453AA0[0] += 1;
+    *arg2 = 0;
+    *arg3 = 0;
+    *arg4 = 0;
     if (arg0 == 0 && arg1 <= 0) return 0;
 
-    v = 0x4A1D;
+    v0 = 0x4A1D;
     for (i = 0; i < arg1; i++) {
-        p = v * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
-        v = lbl_803CBCC0[(u32) p & 0x3FF];
+        s32 p = (s32) v0 * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
+        v0 = lbl_803CBCC0[(u32) p & 0x3FF];
     }
-    *arg2 = v;
+    *arg2 = v0;
 
-    v = 0x53FF;
+    v1 = 0x53FF;
     for (i = 0; i < arg1; i++) {
-        p = v * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
-        v = lbl_803CBCC0[(u32) p & 0x3FF];
+        s32 p = (s32) v1 * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
+        v1 = lbl_803CBCC0[(u32) p & 0x3FF];
     }
-    *arg3 = v;
+    *arg3 = v1;
 
-    v = 0x5DC1;
+    v2 = 0x5DC1;
     for (i = 0; i < arg1; i++) {
-        p = v * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
-        v = lbl_803CBCC0[(u32) p & 0x3FF];
+        s32 p = (s32) v2 * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
+        v2 = lbl_803CBCC0[(u32) p & 0x3FF];
     }
-    *arg4 = v;
+    *arg4 = v2;
     return 0;
 }
-
+#pragma use_lmw_stmw reset
 M2C_UNK *fn_80234DF4(void) {
     extern M2C_UNK lbl_80453AB8[24];
 
@@ -25371,6 +25375,414 @@ loop_52:
         temp_r12(M2C_FIELD(arg0,s32*,0xE8), (CriHeaderC77C *)sp8);
     }
 }
+
+void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
+    s32 *o = (s32 *)arg0;
+    s32 t0, aligned, bp;
+    u32 buf, nx, t;
+    u8 *rp;
+    s32 h, f1, f2, st, k;
+    u32 v;
+
+    t0 = (s32)arg1 + 3;
+    aligned = t0 & 0xFFFFFFFC;
+    bp = (t0 - aligned) * 8;
+    buf = *(u32 *)aligned;
+    nx = *(u32 *)(aligned + 4);
+    rp = (u8 *)(aligned + 8);
+    t = buf << bp;
+    if (bp >= 0x18) {
+        bp -= 0x18;
+        if (bp != 0) {
+            v = (u32)(t | (nx >> (8 - bp))) >> 0x18;
+            buf = nx << bp;
+        } else {
+            v = t >> 0x18;
+            buf = nx;
+        }
+        nx = *(u32 *)rp;
+        rp += 4;
+    } else {
+        v = t >> 0x18;
+        buf = t << 8;
+        bp += 8;
+    }
+    h = v;
+    o[0x2E] = h;
+    if ((u32)(h - 0xE0) <= 0xF) {
+        f1 = 1;
+    } else if ((u32)(h - 0xC0) <= 0x1F) {
+        f1 = 0;
+    } else if (h == 0xBD) {
+        f1 = 2; f2 = 1;
+    } else if (h == 0xBF) {
+        f1 = 2; f2 = 2;
+    } else if (h == 0xBE) {
+        f1 = 3; f2 = 0;
+    } else {
+        f1 = 4; f2 = 0;
+    }
+    o[0x2F] = f1;
+    o[0x30] = f2;
+    if (arg3 == 2) {
+        if (bp >= 0x10) {
+            bp -= 0x10;
+            if (bp != 0) {
+                o[0x31] = (u32)(buf | (nx >> (0x10 - bp))) >> 0x10;
+                buf = nx << bp;
+            } else {
+                o[0x31] = buf >> 0x10;
+                buf = nx;
+            }
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            o[0x31] = buf >> 0x10;
+            buf = buf << 0x10;
+            bp += 0x10;
+        }
+        k = 6;
+    } else {
+        if (bp != 0) {
+            o[0x31] = buf | (nx >> (0x20 - bp));
+            buf = nx << bp;
+        } else {
+            o[0x31] = buf;
+            buf = nx;
+        }
+        nx = *(u32 *)rp;
+        k = 8;
+        rp += 4;
+    }
+    if ((u32)(h - 0xBE) <= 1) {
+        *arg2 = k;
+        o[0x33] = o[0x31];
+        return;
+    }
+    for (;;) {
+        v = buf >> 0x18;
+        if (bp > 0x18) v |= nx >> (0x38 - bp);
+        if (v == 0xFF) {
+            bp += 8;
+            if (bp >= 0x20) {
+                bp -= 0x20;
+                buf = nx << bp;
+                nx = *(u32 *)rp;
+                rp += 4;
+            } else {
+                buf <<= 8;
+            }
+            continue;
+        }
+        break;
+    }
+    v = buf >> 0x1E;
+    if (bp > 0x1E) v |= nx >> (0x3E - bp);
+    if (v == 1) {
+        bp += 2;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 4;
+        }
+        if (bp == 0x1F) {
+            buf = nx;
+            nx = *(u32 *)rp;
+            bp = 0;
+            rp += 4;
+        } else {
+            buf *= 2;
+            bp += 1;
+        }
+        if (bp >= 0x13) {
+            bp -= 0x13;
+            if (bp != 0) {
+                f1 = (u32)(buf | (nx >> (0xD - bp))) >> 0x13;
+                buf = nx << bp;
+            } else {
+                f1 = buf >> 0x13;
+                buf = nx;
+            }
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            f1 = buf >> 0x13;
+            buf = buf << 0xD;
+            bp += 0xD;
+        }
+        f1 = f1 << 7;
+        if ((s32)(buf >> 0x1F) != 0) {
+            f1 *= 8;
+        }
+        o[0x32] = f1;
+    }
+    v = buf >> 0x1C;
+    if (bp > 0x1C) v |= nx >> (0x3C - bp);
+    if (v == 2) {
+        bp += 4;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 0x10;
+        }
+        if (bp >= 0x1D) {
+            bp -= 0x1D;
+            if (bp != 0) {
+                f1 = (u32)(buf | (nx >> (3 - bp))) >> 0x1D;
+                buf = nx << bp;
+            } else {
+                f1 = buf >> 0x1D;
+                buf = nx;
+            }
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            f1 = buf >> 0x1D;
+            buf = buf * 8;
+            bp += 3;
+        }
+        bp += 1;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 2;
+        }
+        if (bp >= 0x11) {
+            bp -= 0x11;
+            if (bp != 0) {
+                f2 = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf = nx << bp;
+            } else {
+                f2 = buf >> 0x11;
+                buf = nx;
+            }
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            f2 = buf >> 0x11;
+            buf = buf << 0xF;
+            bp += 0xF;
+        }
+        bp += 1;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 2;
+        }
+        if (bp >= 0x11) {
+            bp -= 0x11;
+            if (bp != 0) {
+                st = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+            } else {
+                st = buf >> 0x11;
+            }
+            rp += 4;
+        } else {
+            st = buf >> 0x11;
+            bp += 0xF;
+        }
+        bp += 1;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            rp += 4;
+        }
+        o[0x2B] = st | (f1 << 0x1E) | (f2 << 0xF);
+        o[0x2A] = (f1 >> 2) | (f2 >> 0x11);
+        o[0x2D] = -1;
+        o[0x2C] = -1;
+    } else if (v == 3) {
+        bp += 4;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 0x10;
+        }
+        if (bp >= 0x1D) {
+            bp -= 0x1D;
+            if (bp != 0) {
+                f1 = (u32)(buf | (nx >> (3 - bp))) >> 0x1D;
+                buf = nx << bp;
+            } else {
+                f1 = buf >> 0x1D;
+                buf = nx;
+            }
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            f1 = buf >> 0x1D;
+            buf = buf * 8;
+            bp += 3;
+        }
+        bp += 1;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 2;
+        }
+        if (bp >= 0x11) {
+            bp -= 0x11;
+            if (bp != 0) {
+                f2 = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf = nx << bp;
+            } else {
+                f2 = buf >> 0x11;
+                buf = nx;
+            }
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            f2 = buf >> 0x11;
+            buf = buf << 0xF;
+            bp += 0xF;
+        }
+        bp += 1;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 2;
+        }
+        if (bp >= 0x11) {
+            bp -= 0x11;
+            if (bp != 0) {
+                st = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf = nx << bp;
+            } else {
+                st = buf >> 0x11;
+                buf = nx;
+            }
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            st = buf >> 0x11;
+            buf = buf << 0xF;
+            bp += 0xF;
+        }
+        bp += 1;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 2;
+        }
+        bp += 4;
+        o[0x2B] = st | (f1 << 0x1E) | (f2 << 0xF);
+        o[0x2A] = (f1 >> 2) | (f2 >> 0x11);
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 0x10;
+        }
+        if (bp >= 0x1D) {
+            bp -= 0x1D;
+            if (bp != 0) {
+                f1 = (u32)(buf | (nx >> (3 - bp))) >> 0x1D;
+                buf = nx << bp;
+            } else {
+                f1 = buf >> 0x1D;
+                buf = nx;
+            }
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            f1 = buf >> 0x1D;
+            buf = buf * 8;
+            bp += 3;
+        }
+        bp += 1;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 2;
+        }
+        if (bp >= 0x11) {
+            bp -= 0x11;
+            if (bp != 0) {
+                f2 = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf = nx << bp;
+            } else {
+                f2 = buf >> 0x11;
+                buf = nx;
+            }
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            f2 = buf >> 0x11;
+            buf = buf << 0xF;
+            bp += 0xF;
+        }
+        bp += 1;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            buf = nx << bp;
+            nx = *(u32 *)rp;
+            rp += 4;
+        } else {
+            buf *= 2;
+        }
+        if (bp >= 0x11) {
+            bp -= 0x11;
+            if (bp != 0) {
+                st = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+            } else {
+                st = buf >> 0x11;
+            }
+            rp += 4;
+        } else {
+            st = buf >> 0x11;
+            bp += 0xF;
+        }
+        bp += 1;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            rp += 4;
+        }
+        o[0x2D] = st | (f1 << 0x1E) | (f2 << 0xF);
+        o[0x2C] = (f1 >> 2) | (f2 >> 0x11);
+    } else {
+        bp += 8;
+        if (bp >= 0x20) {
+            bp -= 0x20;
+            rp += 4;
+        }
+        o[0x2B] = -1;
+        o[0x2A] = -1;
+        o[0x2D] = -1;
+        o[0x2C] = -1;
+    }
+    t0 = (rp + ((bp + 7) >> 3) - 8) - arg1;
+    *arg2 = t0;
+    o[0x33] = o[0x31] + k - t0;
+}
+
 #pragma pop
 
 #pragma dont_inline off
@@ -29674,16 +30086,17 @@ CriTimeBlock76504 a,b,c;
 CriQueueEntry queue;
 s64 outTime;
 s32 result,bytes,initial,t0,t1,rate,n2,n1,n3,n0;
-s64 time;
-u8 *packet;
-void *decoder;
+s32 *base,*last,*latest;
 u8 *state;
+s64 time;
+void *decoder;
+u8 *packet;
 void *logger,*other,*display;
 s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel;
 
 void (*callback)(s32,s32,s32);
 s32 cbarg;
-s32 *base,*last,*latest;
+
 state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
 M2C_FIELD(self,s32*,0x3908)=0;
 fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
@@ -29716,7 +30129,7 @@ if(mode==2){if(M2C_FIELD(packet,s32*,0x14)<height&&height<512)M2C_FIELD(state,s3
 else if(mode==3&&M2C_FIELD(packet,s32*,0x14)>=height)M2C_FIELD(state,s32*,0xfc)=1;
 }}
 fn_802581F8(decoder,0,(s32*)((u8*)self+0x3908));
-if(M2C_FIELD(state,s32*,0x94)!=M2C_FIELD(packet,s32*,0x30)){M2C_FIELD(state,s32*,0x94)=M2C_FIELD(packet,s32*,0x30);M2C_FIELD(state,s32*,0x98)=1;}
+if(M2C_FIELD(packet,s32*,0x30)!=M2C_FIELD(state,s32*,0x94)){M2C_FIELD(state,s32*,0x94)=M2C_FIELD(packet,s32*,0x30);M2C_FIELD(state,s32*,0x98)=1;}
 else M2C_FIELD(state,s32*,0x98)=0;
 if(feature){
 callback=M2C_FIELD(self,void(**)(s32,s32,s32),0xd64);cbarg=M2C_FIELD(self,s32*,0xd68);
@@ -29743,7 +30156,7 @@ if(!last[0])test=0;
 else{
 a=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);fn_8027F824((s32*)&a,&t0,&rate);
 fn_8027F824(last+1,&t1,&rate);
-limit=fn_8027E748((s32)self,0x35);limit=rate*limit;
+limit=rate*fn_8027E748((s32)self,0x35);
 if(t0<=t1)test=1;else test=t1+limit<=t0;
 }
 if(test)goto enable;
