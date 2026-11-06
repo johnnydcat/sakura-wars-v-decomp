@@ -4,6 +4,17 @@ typedef struct VoiceParams2120 { s32 data[9]; } VoiceParams2120;
 typedef struct VoiceFade2120 { u8 pad[0xa0]; u8 start, end; u16 duration, elapsed; } VoiceFade2120;
 extern const VoiceParams2120 lbl_803D5638;
 extern const f32 lbl_80575108;
+#pragma push
+#pragma dont_inline off
+static inline void VoiceSetFade2120(void *voice, s32 active) {
+u8 level; u16 duration=M2C_FIELD(voice,u16*,0xa2); u16 elapsed=M2C_FIELD(voice,u16*,0xa4);
+if(elapsed>=duration)level=M2C_FIELD(voice,u8*,0xa1);
+else {u8 start=M2C_FIELD(voice,u8*,0xa0);level=start+elapsed*(M2C_FIELD(voice,u8*,0xa1)-start)/duration;}
+M2C_FIELD(voice,u8*,0xa0)=level;M2C_FIELD(voice,u8*,0xa1)=active?0:255;
+M2C_FIELD(voice,u16*,0xa2)=0;M2C_FIELD(voice,u16*,0xa4)=0;
+}
+#pragma pop
+
 #pragma cplusplus on
 struct Stream5ED0 {
 virtual void s0();
@@ -725,11 +736,11 @@ if(M2C_FIELD(arg0,u8*,0x4b))value+=(f32)(M2C_FIELD(arg0,u8*,0x8e)-arg1);
 if(M2C_FIELD(arg0,u8*,0x8f)==0)fn_8029B0B0(voice,arg3,0,value);
 else{ s32 rate=M2C_FIELD(arg0,u8*,0x8f);rate*=rate;magnitude=value>=lbl_80575104?value:-value;fn_8029B0B0(voice,((s32)((f32)rate*magnitude)>>5)*5,1,value);}
 M2C_FIELD(arg0,u8*,0x8e)=arg1;
-active=M2C_FIELD(arg0,u8*,0x49)!=0;duration=M2C_FIELD(voice,u16*,0xa2);elapsed=M2C_FIELD(voice,u16*,0xa4);
-if(elapsed>=duration)level=M2C_FIELD(voice,u8*,0xa1);
-else{u8 start=M2C_FIELD(voice,u8*,0xa0);level=start+elapsed*(M2C_FIELD(voice,u8*,0xa1)-start)/duration;}
-M2C_FIELD(voice,u8*,0xa0)=level;M2C_FIELD(voice,u8*,0xa1)=active?0:255;
-M2C_FIELD(voice,u16*,0xa2)=0;M2C_FIELD(voice,u16*,0xa4)=0;
+active=M2C_FIELD(arg0,u8*,0x49)!=0;duration=((VoiceFade2120*)voice)->duration;elapsed=((VoiceFade2120*)voice)->elapsed;
+if(elapsed>=duration)level=((VoiceFade2120*)voice)->end;
+else{u8 start=((VoiceFade2120*)voice)->start;level=start+elapsed*(((VoiceFade2120*)voice)->end-start)/duration;}
+((VoiceFade2120*)voice)->start=level;((VoiceFade2120*)voice)->end=active?0:255;
+((VoiceFade2120*)voice)->duration=0;((VoiceFade2120*)voice)->elapsed=0;
 M2C_FIELD(voice,u8*,0x39)=M2C_FIELD(M2C_FIELD(arg0,void**,0xc4),u8*,0xcf);
 M2C_FIELD(voice,s32*,0xb4)=M2C_FIELD(M2C_FIELD(arg0,void**,0xc4),s32*,0x2c);
 M2C_FIELD(voice,s32*,0xb8)=M2C_FIELD(M2C_FIELD(arg0,void**,0xc4),s32*,0x30);
