@@ -1,7 +1,7 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 int fn_8031AB70(s32,s32,s32);
-extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[8],lbl_804E73D8[8];
+extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[],lbl_804E73D8[];
 #pragma cplusplus on
 struct HBMNodeRegistrar { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void AddNode(void*); };
 #pragma cplusplus reset
@@ -1157,6 +1157,54 @@ extern "C" void fn_80318B60(VNode *arg0, void *arg1) {
 extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
     arg0->v21(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
+
+extern "C" void fn_80318BB0(void *arg0,void *arg1){
+void *fn_803427D0(s32,s32);void *fn_8000D760(s32);void fn_80331200(void*,void*);
+extern s32 lbl_804E71A8[];
+u8 *link=M2C_FIELD(arg1,u8**,4);
+u8 *end=(u8*)arg1+4;
+void *node;
+void *entry;
+void *obj;
+void **t;
+int found;
+for(;link!=end;link=M2C_FIELD(link,u8**,0)){
+if(M2C_FIELD(arg0,s32*,0x14)){
+node=fn_803427D0(M2C_FIELD(arg0,s32*,0x14),0x30);
+entry=fn_803427D0(M2C_FIELD(arg0,s32*,0x14),0x10);
+if(node){M2C_FIELD(node,u8**,0)=lbl_80422AD8;
+M2C_FIELD(node,u8*,0x18)=0;M2C_FIELD(node,s32*,0x1c)=0;M2C_FIELD(node,s32*,0x20)=lbl_804E71A8[0];
+M2C_FIELD(node,u8*,0x24)=0;M2C_FIELD(node,s32*,0x28)=0;
+HBMInitializeNode(node);
+M2C_FIELD(node,u8**,0)=lbl_80422920;M2C_FIELD(node,s32*,0x2c)=0;}
+if(entry){M2C_FIELD(entry,void**,0)=link-4;M2C_FIELD(entry,void**,4)=node;}
+}else{
+node=fn_8000D760(0x30);
+if(node){M2C_FIELD(node,u8**,0)=lbl_80422AD8;
+M2C_FIELD(node,u8*,0x18)=0;M2C_FIELD(node,s32*,0x1c)=0;M2C_FIELD(node,s32*,0x20)=lbl_804E71A8[0];
+M2C_FIELD(node,u8*,0x24)=0;M2C_FIELD(node,s32*,0x28)=0;
+HBMInitializeNode(node);
+M2C_FIELD(node,u8**,0)=lbl_80422920;M2C_FIELD(node,s32*,0x2c)=0;}
+entry=fn_8000D760(0x10);
+if(entry){M2C_FIELD(entry,void**,0)=link-4;M2C_FIELD(entry,void**,4)=node;}
+}
+fn_80331200((u8*)arg0+0x18,entry);
+lbl_804E71A8[0]++;
+obj=(void*)(link-4);
+HBMBindNode(node,obj);
+for(t=HBMGetNodeType(obj);t;t=(void**)*t){if(t==(void**)lbl_804E73C8){found=1;goto found1;}}
+found=0;
+found1:
+if(found?obj:(void*)0)HBMEnableNode(node);
+for(t=HBMGetNodeType(obj);t;t=(void**)*t){if(t==(void**)lbl_804E73D8){found=1;goto found2;}}
+found=0;
+found2:
+if(found?obj:(void*)0)HBMEnableNode(node);
+HBMRegisterNode(arg0,node);
+HBMVisitChildren(arg0,obj);
+}
+}
+
 #pragma cplusplus reset
 void fn_80318E50(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
@@ -3641,17 +3689,18 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     }
 }
 
-void fn_803248E0(void *arg0,s32 arg1,void *arg2) {
+void fn_803248E0(u8 *arg0,s32 arg1,u8 *arg2) {
 u16 fn_80324050(FKey*,u32,f32);
 f32 fn_80324140(void*,u32,f32);
 void *fn_80328C80(void*);
 void *fn_80328CC0(void*);
 void fn_80328F10(void*,u8,void*);
 void fn_80329000(void*,u8,s16);
-f32 bias,frame,value;
+f32 value,frame,bias;
 u8 *resource,*track,*animation,*group;
 u32 *offsets,*tracks;
 s32 i,j;
+s32 colorIndex;
 void **textures;
 u8 index,component;
 s16 color,low,high;
@@ -3666,9 +3715,9 @@ switch(*(u32*)group-0x524C0000) {
 case 0x4D43: {
 f32 colorFrame;
 colorFrame=M2C_FIELD(arg0,f32*,0x10);
-j=0;
+colorIndex=0;
 if((s32)group[4]>0) {
-for(;j<group[4];tracks++,j++) {
+for(;colorIndex<group[4];tracks++,colorIndex++) {
 track=group+*tracks;
 color=(s16)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),colorFrame)+bias);
 low=color < -1024 ? -1024 : color;
