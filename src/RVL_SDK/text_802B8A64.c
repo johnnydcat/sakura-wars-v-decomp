@@ -4,6 +4,26 @@ extern u16 lbl_8056F648[4],lbl_8056F650[4];
 #pragma push
 #pragma dont_inline off
 static inline s32 WpadAbsDeltaFF50(s32 a,s32 b){s32 delta=a-b;if(delta<0)delta=b-a;return delta;}
+static inline s32 WpadMotionFF50(void *current,void *previous,s32 offset,s32 limit) {
+s32 y,x,z;
+y=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,offset+2),M2C_FIELD(previous,s16*,offset+2))>limit;
+x=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,offset),M2C_FIELD(previous,s16*,offset))>limit;
+z=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,offset+4),M2C_FIELD(previous,s16*,offset+4))>limit;
+return z|(x|y);
+}
+static inline s32 WpadIRFF50(void *current,void *previous) {
+s32 ay,ax,bx,by,cx,cy,dx,dy;
+ay=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0xa),M2C_FIELD(previous,s16*,0xa))>2;
+ax=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,8),M2C_FIELD(previous,s16*,8))>2;
+bx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x10),M2C_FIELD(previous,s16*,0x10))>2;
+by=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x12),M2C_FIELD(previous,s16*,0x12))>2;
+cx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x18),M2C_FIELD(previous,s16*,0x18))>2;
+cy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x1a),M2C_FIELD(previous,s16*,0x1a))>2;
+dx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x20),M2C_FIELD(previous,s16*,0x20))>2;
+dy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x22),M2C_FIELD(previous,s16*,0x22))>2;
+
+return dy|((bx|ax|cy|dx)|(by|ay|cx));
+}
 static inline s32 WpadFilterFF50(void *state,s32 index,s32 changed){
 u16 *count=(u16*)((u8*)state+0x8F8)+index;
 u16 *phase=(u16*)((u8*)state+0x8FE)+index;
@@ -1872,7 +1892,7 @@ void fn_802BB7B0(u8 *arg0, s32 arg1, s32 arg2) {
     lbl_80570278 = flags | 0x08000000;
 }
 
-void fn_802BB890(u16 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 arg6, u16 arg7, s32 arg8) {
+void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 arg6, u16 arg7, s32 arg8) {
     extern volatile u32 lbl_80570278;
     extern volatile u32 lbl_8057027C;
     extern u8 lbl_804A6660[];
@@ -3901,10 +3921,11 @@ u16 size;
 s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
+s8 countLast;
 u8 mask;
 s8 count0,count1,count2,count3;
-s32 level4,level5;
-s8 count4,count5;
+s32 levelLast;
+
 s32 pos,end,diff,equal;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
@@ -3968,26 +3989,26 @@ address4=address;size4=size;cmd4.command=0x17;cmd4.length=6;cmd4.callback=fn_802
 memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
 cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
 copy4=cmd4;
-level4=OSDisableInterrupts();inner=OSDisableInterrupts();
-count4=p[0x161]-p[0x160];if(count4<0)count4+=M2C_FIELD(p,s32*,0x168);
+levelLast=OSDisableInterrupts();inner=OSDisableInterrupts();
+countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count4){OSRestoreInterrupts(level4);}else {
+if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy4,0x30);
 pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
 p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level4);}
+OSRestoreInterrupts(levelLast);}
 cmd5.data[0]=0;cmd5.length=1;cmd5.command=0x15;cmd5.callback=0;cmd5.unk28=0;
 copy5=cmd5;
-level5=OSDisableInterrupts();inner=OSDisableInterrupts();
-count5=p[0x161]-p[0x160];if(count5<0)count5+=M2C_FIELD(p,s32*,0x168);
+levelLast=OSDisableInterrupts();inner=OSDisableInterrupts();
+countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count5){OSRestoreInterrupts(level5);}else {
+if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy5,0x30);
 pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
 p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level5);}
+OSRestoreInterrupts(levelLast);}
 }
 #pragma global_optimizer reset
 
