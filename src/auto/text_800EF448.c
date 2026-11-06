@@ -16,6 +16,20 @@ if(ratio>lbl_80572EA4) ratio=lbl_80572EA4;
 if(ratio<lbl_80572EA0) ratio=lbl_80572EA0;
 return ratio;
 }
+static inline f32 F92E0Ratio(void *actor, f32 fallback) {
+f32 fn_80381560(s32);
+extern const f32 lbl_80572450,lbl_80572454;
+s32 max,current;
+f32 denom,ratio;
+max=M2C_FIELD(actor,s16*,0x6C);
+if(max<=0) return fallback;
+current=M2C_FIELD(actor,s16*,0x6E);
+denom=fn_80381560(max);
+ratio=fn_80381560(current)/denom;
+if(ratio>lbl_80572454) ratio=lbl_80572454;
+if(ratio<lbl_80572450) ratio=lbl_80572450;
+return ratio;
+}
 
 extern u8 lbl_803FC1E0[];
 
