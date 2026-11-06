@@ -2723,10 +2723,9 @@ void fn_802D6FF0(void) {
     extern u8 lbl_804AC628[];
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
-    u8 *p = lbl_804AC628;
     ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
     lbl_804AC628[0]++;
-    p[0x28802] = 0;
+    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 0;
     lbl_804AC628[0]--;
     OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
     while (lbl_804AC628[0] != 0) {
@@ -2826,6 +2825,29 @@ void fn_802D77E0(s8 arg0, s8 arg1, s16 arg2) {
 
 s32 fn_802D7930(void) {
     return 0x14A78;
+}
+
+void fn_802D7940(s8 arg0) {
+    extern u8 lbl_804D5140[];
+    extern u8 lbl_80570418, lbl_80570419;
+    void (*func)(s32, s8);
+
+    M2C_FIELD(lbl_804D5140, s32 *, 0) = 0;
+    M2C_FIELD(lbl_804D5140, u8 *, 0x10) = 0;
+    M2C_FIELD(lbl_804D5140, u8 *, 0x11) = 0;
+    M2C_FIELD(lbl_804D5140, u8 *, 0x12) = 0;
+    M2C_FIELD(lbl_804D5140, u8 *, 0x13) = 0;
+    lbl_80570418 = 0;
+    fn_802B8EF0();
+    fn_802D71D0();
+    M2C_FIELD(lbl_804D5140, u8 *, 0x29) = 5;
+    M2C_FIELD(lbl_804D5140, u8 *, 0x28) = 0;
+    lbl_80570419 = 0;
+    fn_802D71A0();
+    func = M2C_FIELD(lbl_804D5140, void (**)(s32, s8), 0x20);
+    if (func != NULL) {
+        func(4, arg0);
+    }
 }
 
 s32 fn_802D82A0(void) {
