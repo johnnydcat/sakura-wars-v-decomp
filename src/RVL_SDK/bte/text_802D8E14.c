@@ -670,6 +670,7 @@ if(M2C_FIELD(a,u8*,0x6C)!=5) return;
 fn_802FC0A0(a,b,0,c,d);
 }
 
+#pragma opt_dead_code off
 void fn_802FB630(s32 a,s32 b,s32 c) {
 M2C_UNK fn_802FBED0(s32,s32,s32,s32);
 M2C_UNK fn_802FD1EC(void*,s32);
@@ -685,7 +686,6 @@ break;
 }
 }
 }
-
 #pragma opt_dead_code reset
 void fn_802FB6D4(s32 a,s32 b,s32 c) {
 M2C_UNK fn_802FBED0(s32,s32,s32,s32);
@@ -704,6 +704,7 @@ break;
 }
 
 #pragma global_optimizer off
+#pragma opt_dead_code reset
 void fn_802FB778(s32 arg0,s32 arg1,s32 arg2) {
 void *fn_802F88B0();
 M2C_UNK fn_802FBFF0(s32,s32,s32,s32);
