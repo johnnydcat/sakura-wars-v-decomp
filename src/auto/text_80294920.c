@@ -12,6 +12,21 @@ typedef struct BankVoiceInfo {
  f32 pitch;
 } BankVoiceInfo;
 
+static inline s32 VoiceSampleOffset(void *arg0, u32 pos) {
+    u32 address, offset;
+    s32 format, result;
+    address=M2C_FIELD(arg0,u32 *,0x10);
+    format=M2C_FIELD(arg0,s32 *,0x14);
+    if(address) address+=0x80000000;
+    result=0;
+    switch(format) {
+    case 3: offset=pos-address*2; result=(offset&15)+(offset>>4)*14-2; break;
+    case 2: result=pos-address; break;
+    case 1: result=pos-(address>>1); break;
+    }
+    return result;
+}
+
 #pragma cplusplus on
 struct VoiceFilter { virtual void slot0(); virtual void calculate(s32,u16*,f32); };
 extern "C" VoiceFilter *lbl_8048BBA0[128];
@@ -563,12 +578,8 @@ s32 fn_80295100(void *arg0) {
         case 2: result=pos-address; break;
         case 1: result=pos-(address>>1); break;
         }
-        {
-            s32 old = enabled;
-            enabled = result + 1;
-            OSRestoreInterrupts(old);
-        }
-        return enabled;
+        OSRestoreInterrupts(enabled);
+        return result+1;
     }
     p=M2C_FIELD(arg0,void **,0);
     if(p) pos=(M2C_FIELD(p,u16 *,0xA2)<<16)+M2C_FIELD(p,u16 *,0xA4); else pos=0;
@@ -992,8 +1003,9 @@ u32 fn_802158B4(f32);
 void *memcpy(void *,const void *,u32);
 extern const f32 lbl_80574FC8,lbl_80574FE0,lbl_80574FE4,lbl_80574FE8;
 u16 params[7];
-s32 outer,inner;
+s32 inner;
 void *obj;
+s32 outer;
 u32 value;
 f32 ratio,clamped;
 outer=OSDisableInterrupts();
@@ -1260,10 +1272,9 @@ void fn_80296DE0(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0,void **,0),s16 *,0x94) = var_r6;
     }
     temp_r6 = M2C_FIELD(arg0,void **,0);
-    temp_r0_2 = M2C_FIELD(arg0,u16 *,8) + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60);
-    if (temp_r0_2 < 0) {
+    if (M2C_FIELD(arg0,u16 *,8) + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60) < 0) {
         M2C_FIELD(temp_r6,s16 *,0x94) = (s16) (-(s32) M2C_FIELD(arg0,u16 *,8) / 96);
-    } else if (temp_r0_2 > 0xFFFF) {
+    } else if (M2C_FIELD(arg0,u16 *,8) + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60) > 0xFFFF) {
         M2C_FIELD(temp_r6,s16 *,0x94) = (s16) ((0xFFFF - M2C_FIELD(arg0,u16 *,8)) / 96);
     }
     temp_r4 = M2C_FIELD(arg0,void **,0);
