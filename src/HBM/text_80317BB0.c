@@ -1216,6 +1216,7 @@ HBMVisitChildren(arg0,obj);
 void fn_80318E50(void *arg0, s32 arg1) {
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
     M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
 }
 
@@ -3698,7 +3699,7 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     }
 }
 
-void fn_803248E0(void *arg0,s32 arg1,void *arg2) {
+void fn_803248E0(u8 *arg0,s32 arg1,u8 *arg2) {
 u16 fn_80324050(FKey*,u32,f32);
 f32 fn_80324140(void*,u32,f32);
 void *fn_80328C80(void*);
@@ -3707,7 +3708,7 @@ void fn_80328F10(void*,u8,void*);
 void fn_80329000(void*,u8,s16);
 f32 bias,frame,value;
 u8 *resource,*track,*animation,*group;
-u32 *offsets,*tracks;
+s32 *offsets,*tracks;
 s32 i,j;
 s32 colorIndex;
 void **textures;
@@ -3716,10 +3717,10 @@ s16 color,low,high;
 resource=M2C_FIELD(arg0,u8**,0xC);
 bias=lbl_803D8424[0];
 animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
-offsets=(u32*)(animation+0x18);
+offsets=(s32*)(animation+0x18);
 for(i=0;i<animation[0x14];offsets++,i++) {
 group=animation+*offsets;
-tracks=(u32*)(group+8);
+tracks=(s32*)(group+8);
 switch(*(u32*)group-0x524C0000) {
 case 0x4D43: {
 f32 colorFrame;
