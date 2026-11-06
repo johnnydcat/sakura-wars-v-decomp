@@ -21218,9 +21218,11 @@ return;
 }
 data=M2C_FIELD(arg0,void**,0x64);
 {
-u32 kind=M2C_FIELD(data,u32*,0x18);
-u32 mode=M2C_FIELD(data,u32*,0x2C);
-fn_800232F0(arg0,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),total-remain,total,M2C_FIELD(arg0,f32*,0x74));
+u32 kind;
+u32 mode;
+mode=M2C_FIELD(data,u32*,0x2C);
+kind=M2C_FIELD(data,u32*,0x18);
+fn_800232F0(arg0,(s32)ABDA_SWAP32(kind),(s32)ABDA_SWAP32(mode),total-remain,total,M2C_FIELD(arg0,f32*,0x74));
 fn_803A1308((u8*)arg0+0x30,(u8*)arg0+0x40,(u8*)arg0+0x50);
 }
 }
