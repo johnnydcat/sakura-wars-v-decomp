@@ -943,6 +943,44 @@ s32 fn_80367D90(void *arg0, s32 *arg1, s32 arg2) {
     return 1;
 }
 
+#pragma global_optimizer off
+s32 fn_80367E34(void *arg0) {
+s16 fn_8037F754(s32);
+s32 fn_8037F8BC(void*,M2C_UNK);
+s16 axis;
+if(fn_8037F8BC(M2C_FIELD(arg0,void**,0x1F4),1)) {
+axis=((s16(*)(void*,s32))fn_8037F754)(M2C_FIELD(arg0,void**,0x1F4),1);
+if(axis>96) M2C_FIELD(arg0,s32*,0x1FC)+=6;
+else if(axis<=96 && axis>64) M2C_FIELD(arg0,s32*,0x1FC)+=1;
+else if(axis<=-64 && axis>-96) M2C_FIELD(arg0,s32*,0x1FC)-=1;
+else if(axis<=-96 && axis>=-128) M2C_FIELD(arg0,s32*,0x1FC)-=6;
+}
+if(fn_8037F8BC(M2C_FIELD(arg0,void**,0x1F4),0)) {
+axis=((s16(*)(void*,s32))fn_8037F754)(M2C_FIELD(arg0,void**,0x1F4),0);
+if(axis>96) M2C_FIELD(arg0,s32*,0x200)-=6;
+else if(axis<=96 && axis>64) M2C_FIELD(arg0,s32*,0x200)-=1;
+else if(axis<=-64 && axis>-96) M2C_FIELD(arg0,s32*,0x200)+=1;
+else if(axis<=-96 && axis>=-128) M2C_FIELD(arg0,s32*,0x200)+=6;
+}
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x48)&0x440) {
+if((M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x50)&0xA00) && M2C_FIELD(arg0,s32*,0x210)>0) --M2C_FIELD(arg0,s32*,0x210);
+if((M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x50)&0x41000) && M2C_FIELD(arg0,s32*,0x210)<4) ++M2C_FIELD(arg0,s32*,0x210);
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x48)&1) M2C_FIELD(arg0,s32*,0x200)-=6;
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x48)&2) M2C_FIELD(arg0,s32*,0x200)+=6;
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x48)&4) M2C_FIELD(arg0,s32*,0x1FC)-=6;
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x48)&8) M2C_FIELD(arg0,s32*,0x1FC)+=6;
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x60)&0x10080) ++M2C_FIELD(arg0,u32*,0x204);
+if((M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x60)&0x20100) && M2C_FIELD(arg0,u32*,0x204)>1) --M2C_FIELD(arg0,u32*,0x204);
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x1F4),u64*,0x50)&0x200020) {
+M2C_FIELD(arg0,u32*,0x204)=12;
+M2C_FIELD(arg0,s32*,0x1FC)=0;
+M2C_FIELD(arg0,s32*,0x200)=0;
+}
+}
+return 1;
+}
+#pragma global_optimizer reset
+
 #pragma dont_inline on
 void fn_803680E0(void *arg0, s32 *arg1) {
     void fn_803677D4(s32, s32, s32, s32, s32, s32);
