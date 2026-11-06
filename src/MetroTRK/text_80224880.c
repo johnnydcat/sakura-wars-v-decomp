@@ -2793,7 +2793,6 @@ s32 fn_8022915C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-#pragma global_optimizer off
 s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8044DF58[24];
 
