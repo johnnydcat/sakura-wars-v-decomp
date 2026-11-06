@@ -3615,7 +3615,8 @@ if(callback && p[0x8C0]) {
 p[0x8C0]=0;
 OSRestoreInterrupts(level);
 }
-#pragma pop
+#pragma push
+#pragma global_optimizer on
 void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
  void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
@@ -3625,10 +3626,11 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  s32 index=(u8)arg0*4;
  u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);
  s32 level;
+ s32 error;
  u32 high,word;
  u16 low,address;
  u8 count;
- s32 error; s16 offset;
+ s16 offset;
  u8 *q;
  void (*callback)(s32,s32);
  level=OSDisableInterrupts();
@@ -3672,12 +3674,12 @@ void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
  }
  }else fn_802CC980((s32)(strings+0x500));
  q=*(u8**)((u8*)lbl_804A6CD0+index);
- memcpy(arg2,q+(q[0x8c8]==0)*0x60+0xa0,0x60);
- M2C_FIELD(arg2,u16*,0)=(((arg1[2]<<8)|arg1[1])&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
- if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];arg2[0x29]=-4;}
+ memcpy(arg2,q+(__cntlzw(q[0x8c8])>>5)*0x60+0xa0,0x60);
+ M2C_FIELD(arg2,u16*,0)=((arg1[1]|(arg1[2]<<8))&0x9f1f)|(M2C_FIELD(arg2,u16*,0)&0x6000);
+ if(arg2[0x28]!=p[0x8c1]){arg2[0x28]=p[0x8c1];M2C_FIELD(arg2,s8*,0x29)=-4;}
  OSRestoreInterrupts(level);
 }
-#pragma global_optimizer reset
+#pragma pop
 
 #pragma global_optimizer off
 void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
@@ -7684,7 +7686,7 @@ fn_802D71D0();lbl_804D5140[0x38]++;fn_802D71A0();
 void fn_802D7F00(void *arg0){
 M2C_UNK memset(void*,s32,s32);
 s32 IPCCltInit(void);
-u8 fn_802D6510(s32,s32,s32,s32);
+u8 fn_802D6510(u16,u16,u8,u8*);
 extern u8 lbl_804D5140[];
 extern u8 lbl_80570419,lbl_80570424;
 extern u32 lbl_80570420,lbl_8057041C;
