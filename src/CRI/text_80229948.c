@@ -7912,9 +7912,10 @@ void fn_802371E8(void) {
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
     s32 j;
-    s32 hi;
-    s32 sample;
     s16 x;
+    s32 hi;
+    s16 state;
+    s32 sample;
     u8 *p;
     s16 *out;
     s16 *hist;
@@ -7934,9 +7935,9 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
         if (sample & 0x8000) {
             return i;
         }
-        hi = statep[0];
-        x = ((sample ^ hi) & 0x1FFF) + 1;
-        statep[0] = (arg_sp8 + hi * arg7) & 0x7FFF;
+        state = statep[0];
+        x = ((sample ^ state) & 0x1FFF) + 1;
+        statep[0] = (arg_sp8 + state * arg7) & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
             sample = *(s8 *)p++;
@@ -15687,6 +15688,8 @@ void fn_80249358(void) {
     fn_80245764();
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_8024935C(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
@@ -15726,6 +15729,7 @@ void fn_8024935C(void) {
         OSRestoreInterrupts(enabled);
     }
 }
+#pragma pop
 
 static inline volatile s32 *CriSettings802494A4(void) {
     extern volatile s32 lbl_80462198[];
