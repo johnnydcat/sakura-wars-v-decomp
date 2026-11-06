@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern void *lbl_80471D90[2];
 typedef struct CriConfig8027C594 { u32 words[20]; } CriConfig8027C594;
 extern __declspec(section ".data") s32 lbl_80489FDC;
 extern __declspec(section ".rodata") const f32 lbl_803D1E8C;
@@ -24382,8 +24383,8 @@ s32 fn_8027B6A0(void *arg0) {
     s32 fn_80280C78(void *, s32, s32, s32 *, s32);
     extern void *lbl_8047726C[];
     extern u8 lbl_80415318[];
-    s32 var_r30;
     s32 var_r31;
+    s32 var_r30;
     s32 var_r0;
     void *obj;
 
@@ -24422,34 +24423,35 @@ s32 fn_8027B6A0(void *arg0) {
         M2C_FIELD(lbl_80415318, void **, 0x3C) = (u8 *) arg0 + 0xA80;
         M2C_FIELD(*(void **) obj, void (**)(void *, void *), 0x24)(obj, lbl_80415318 + 4);
     }
-    switch (var_r31) {
-    case 2:
-        var_r30 = 2;
-        break;
-    case 3:
-        var_r30 = 3;
-        break;
-    case 4:
-    case 6:
-        if (M2C_FIELD(arg0, s32 *, 0xA54) == 0) {
-            var_r0 = 1;
-        } else if (M2C_FIELD(arg0, s32 *, 0xA30) == 0) {
-            var_r0 = 1;
-        } else if (M2C_FIELD(arg0, s32 *, 0x1050) != 0) {
-            var_r0 = 1;
-        } else if (M2C_FIELD(arg0, s32 *, 0x106C) >= M2C_FIELD(arg0, s32 *, 0xAD0)) {
-            var_r0 = 1;
-        } else {
-            var_r0 = fn_8027BFA4((s32) arg0) != 0;
-        }
-        if (var_r0 != 0) {
-            fn_80280C78(arg0, 7, 6, 0, 0);
-            var_r30 = 4;
-        } else {
-            var_r30 = 3;
-        }
-        break;
+    if (var_r31 == 2) goto case2;
+    if (var_r31 == 3) goto case3;
+    if (var_r31 == 4 || var_r31 == 6) goto case46;
+    goto done;
+case2:
+    var_r30 = 2;
+    goto done;
+case3:
+    var_r30 = 3;
+    goto done;
+case46:
+    if (M2C_FIELD(arg0, s32 *, 0xA54) == 0) {
+        var_r0 = 1;
+    } else if (M2C_FIELD(arg0, s32 *, 0xA30) == 0) {
+        var_r0 = 1;
+    } else if (M2C_FIELD(arg0, s32 *, 0x1050) != 0) {
+        var_r0 = 1;
+    } else if (M2C_FIELD(arg0, s32 *, 0x106C) >= M2C_FIELD(arg0, s32 *, 0xAD0)) {
+        var_r0 = 1;
+    } else {
+        var_r0 = fn_8027BFA4((s32) arg0) != 0;
     }
+    if (var_r0 != 0) {
+        fn_80280C78(arg0, 7, 6, 0, 0);
+        var_r30 = 4;
+    } else {
+        var_r30 = 3;
+    }
+done:
     return var_r30;
 }
 #pragma global_optimizer reset
