@@ -11892,11 +11892,10 @@ fail:
 void fn_8019DB58(void) {
 void fn_8019DEB4(void);
 extern s32 *lbl_8056FF90;
-s32 *p;
+s32 *p; s32 i;
 fn_8019DEB4();
 p=lbl_8056FF90;
-ClearSlot19DB58(p,0);
-ClearSlot19DB58(p+2,0);
+for(i=0;i<4;i+=2) { if(p[i]) p[i]=0; }
 lbl_8056FF90=NULL;
 }
 #pragma pop
