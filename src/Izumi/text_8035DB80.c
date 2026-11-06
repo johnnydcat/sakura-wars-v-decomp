@@ -1533,7 +1533,7 @@ void *fn_8035E644(void *arg0, s32 arg1) {
  u8 pad14[8]; s32 unk1C; s32 unk20; u8 pad24[0x18];
  f32 mtx[0x21]; f32 unkC0[4]; f32 unkD0[4]; f32 unkE0[4]; s32 unkF0;
  } *a=arg0;
- f32 sp8[4]; f32 z; u32 flags;
+ f32 sp8[4]; f32 z; u32 flags; s32 zero;
  fn_8035F2E4(arg0,arg1);
  a->unk10=lbl_804389C0;
  fn_8035EF20(a,lbl_804389C0);
@@ -1546,10 +1546,11 @@ void *fn_8035E644(void *arg0, s32 arg1) {
  fn_803A15E0(a->unkE0,a->mtx);
  fn_803A15EC(sp8,a->mtx);
  z=-sp8[2];
+ zero=0;
  flags=a->flags;
  a->flags=flags|0x20000000;
  a->unkF0=lbl_80575600*z;
- a->unk1C=0;
+ a->unk1C=zero;
  return a;
 }
 
@@ -4174,8 +4175,6 @@ s32 fn_80362CB8(void *arg0, void *arg1) {
 
 #pragma push
 #pragma dont_inline on
-#pragma push
-#pragma scheduling 7400
 s32 fn_80362D40(s32 arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     void *v = (void *)arg1;
@@ -4194,7 +4193,6 @@ s32 fn_80362D40(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma pop
 #pragma pop
 
 #pragma push
