@@ -3731,6 +3731,29 @@ s32 fn_802D4630(void *arg0) {
     OSRestoreInterrupts(state);
 }
 
+void fn_802D4D40(void *arg0) {
+M2C_UNK memset(void*,s32,s32);
+u32 i,j;
+u8 *a,*b,*c,*d,*e;
+i=0;a=arg0;b=arg0;c=arg0;
+do {
+if(M2C_FIELD(a,void**,0)) memset(M2C_FIELD(a,void**,0),0,M2C_FIELD(arg0,u32*,0x1C)*4);
+if(M2C_FIELD(a,void**,0x2C)) memset(M2C_FIELD(a,void**,0x2C),0,M2C_FIELD(arg0,u32*,0x40)*4);
+d=b;e=arg0;j=0;
+do {
+if(M2C_FIELD(d,void**,0x44)) memset(M2C_FIELD(d,void**,0x44),0,M2C_FIELD(e,u32*,0x80)*4);
+j++;e+=4;d+=4;
+}while(j<3);
+e=c;d=arg0;j=0;
+do {
+if(M2C_FIELD(e,void**,0x98)) memset(M2C_FIELD(e,void**,0x98),0,M2C_FIELD(d,u32*,0xC0)*4);
+j++;d+=4;e+=4;
+}while(j<2);
+if(M2C_FIELD(a,void**,0xC8)) memset(M2C_FIELD(a,void**,0xC8),0,M2C_FIELD(a,u32*,0xEC)*4);
+i++;b+=12;c+=8;a+=4;
+}while(i<3);
+}
+
 #pragma global_optimizer off
 void fn_802D4E70(void *arg0) {
  extern s32 lbl_8056F69C;
@@ -3739,7 +3762,7 @@ void fn_802D4E70(void *arg0) {
  p=arg0;
  a=arg0;
  b=arg0;
- for(i=0;i<3;i++,b+=8,p+=4,a+=12) {
+ for(i=0;i<3;i++,p+=4,a+=12,b+=8) {
  if(M2C_FIELD(p,void **,0)) {((void (*)(void *))lbl_8056F69C)(M2C_FIELD(p,void **,0));M2C_FIELD(p,void **,0)=0;}
  if(M2C_FIELD(p,void **,0x2C)) {((void (*)(void *))lbl_8056F69C)(M2C_FIELD(p,void **,0x2C));M2C_FIELD(p,void **,0x2C)=0;}
  for(q=a,j=0;j<3;j++,q+=4) {
