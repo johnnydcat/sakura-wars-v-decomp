@@ -7915,6 +7915,7 @@ void fn_802371E8(void) {
 
 }
 
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
@@ -7973,6 +7974,7 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
     return arg1;
 }
 #pragma use_lmw_stmw reset
+#pragma global_optimizer reset
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
@@ -14427,7 +14429,6 @@ memset(&state->report,0,8);
 #pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
-#pragma optimization_level 3
 s32 fn_80245E70(s32 *arg0) {
     extern const u8 lbl_803CE0E0[440];
     HookState *state=&lbl_80460E38;
