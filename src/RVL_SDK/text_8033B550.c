@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void *AudioOutputBuffer(u8 *base, u32 index) { return base + index * 0x180; }
 typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, address; void *data; u32 dataLength, priority; u16 start, resume; void *init, *resumed, *done, *request; } DSPTaskC270;
 
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
@@ -1945,7 +1946,6 @@ void fn_8033D690(void *arg0) {
     u32 g0,g1;
     f32 sensitivity;
     extern u32 lbl_8057066C;
-    s32 invalid=-1;
     u32 end;
     s32 clear=0;
     s8 *p;
@@ -2008,7 +2008,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, Vec2D690 *, 0x4f4)=M2C_FIELD(arg0, Vec2D690 *, 0x4ec);
     M2C_FIELD(arg0, u16 *, 0x4fc)=lbl_8056F840;
     M2C_FIELD(arg0, u16 *, 0x138)=clear;
-    do { p[8]=invalid; p-=12; } while((u32)p >= end);
+    do { p[8]=-1; p-=12; } while((u32)p >= end);
     p=(s8 *)arg0+0x12c;
     do { p[8]=-1; p-=12; } while((u32)p >= (u32)arg0+0x120);
     M2C_FIELD(arg0, u8 *, 0x13b)=clear;
@@ -6940,13 +6940,15 @@ void ClearArena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
-if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
+u32 size, start;
+if(!(OSGetResetCode()>>31)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
-ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)__OSRebootParams[3]-(u32)OSGetArenaLo());
-if((u32)OSGetArenaHi()>(u32)__OSRebootParams[4]){
-ClearMEM2ArenaRange((u32)__OSRebootParams[4],(u32)OSGetArenaHi()-(u32)__OSRebootParams[4]);
+if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
+size=(u32)__OSRebootParams[3]-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);
+start=(u32)__OSRebootParams[4];
+if((u32)OSGetArenaHi()>start){
+ClearMEM2ArenaRange(start,(u32)OSGetArenaHi()-start);
 }
 }
 }
@@ -8257,7 +8259,6 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
  n=arg1;
- {
  top=base+0x2000;
  entry=paths+arg1;
  while(--arg1, --entry, arg1>=0) {
@@ -8271,7 +8272,6 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  top-=fn_80220720(s)*4+1;
  fn_8034D3B0((s8*)top,(s8*)s);
  *entry=(s32)(top-base);
- }
  }
  }
  dst=(s32*)(base+((u32)(top-base)&~3));
@@ -8785,14 +8785,14 @@ s32 i, from, out, link, count, bits;
 s32 flags;
 s32 pair;
 s32 data;
-u32 *mask;
-mask=(u32*)(src+16);
+s32 mask;
+mask=4;
 data=M2C_FIELD(src,u32*,12);
 size=M2C_FIELD(src,s32*,4);
 link=M2C_FIELD(src,s32*,8);
 out=0; bits=0;
 do {
-if(bits==0) { flags=*mask++; bits=32; }
+if(bits==0) { flags=((u32*)src)[mask++]; bits=32; }
 if(flags & 0x80000000) dst[out++]=src[data++];
 else {
 pair=(src[link]<<8)|src[link+1];
@@ -13805,7 +13805,9 @@ s32 fn_80359B40(s32 chan, void *output, s32 outputBytes, void *input, s32 inputB
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
-    u32 count, i, out, in, rReg;
+void *inputBuffer = input;
+    u32 i, count, in, out;
+SIControlRegister rReg;
 volatile u32 *regs;
     enabled = OSDisableInterrupts();
     if (Si_80435820[0] != -1) {
@@ -13816,7 +13818,7 @@ volatile u32 *regs;
     Si_80435820[0] = chan;
     Si_80435820[4] = (s32)callback;
     Si_80435820[2] = inputBytes;
-    Si_80435820[3] = (s32)input;
+    Si_80435820[3] = (s32)inputBuffer;
     regs = (volatile u32 *)0xCD006400;
 count = ((u32)outputBytes + 3) >> 2;
     for(i=0;i<count;i++) {
@@ -13824,13 +13826,14 @@ count = ((u32)outputBytes + 3) >> 2;
     }
     out = outputBytes == 128 ? 0 : outputBytes;
     in = inputBytes == 128 ? 0 : inputBytes;
-    rReg = *(volatile u32 *)0xCD006434;
-    rReg |= 0x80000000;
-    rReg = (rReg & ~0x40000000) | ((callback != NULL) << 30);
-    rReg = (rReg & ~0x007F0000) | ((out & 127) << 16);
-    rReg = (rReg & ~0x00007F00) | ((in & 127) << 8);
-    rReg = (rReg & ~6) | ((chan & 3) << 1);
-    *(volatile u32 *)0xCD006434 = rReg | 1;
+    rReg.word = *(volatile u32 *)0xCD006434;
+    rReg.bits.tcint = 1;
+    rReg.bits.tcintmsk = callback != NULL;
+    rReg.bits.outlength = out;
+    rReg.bits.inlength = in;
+    rReg.bits.channel = chan;
+    rReg.bits.start = 1;
+    *(volatile u32 *)0xCD006434 = rReg.word;
     OSRestoreInterrupts(enabled);
     return 1;
 }
