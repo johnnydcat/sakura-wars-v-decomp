@@ -18843,7 +18843,7 @@ extern "C" void fn_801BE6E0(ActorVt *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_801C0774(ActorVt *);
+extern "C" ActorDeltaReturn fn_801C0774(ActorVt *);
 extern "C" void fn_801BE754(ActorVt *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xAC) & 0x100) {
         fn_801C16CC(arg0, M2C_FIELD(arg0, s32 *, 0x458));
