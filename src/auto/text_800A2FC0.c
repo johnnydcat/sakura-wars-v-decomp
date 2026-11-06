@@ -1,5 +1,7 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+extern s32 lbl_8056FEE8;
+extern const char lbl_803BA640[];
 extern s32 lbl_803ECCD8[14];
 extern char lbl_803B9E10[], lbl_803B9E24[];
 extern const f32 lbl_80571FD8, lbl_80571FE0;
