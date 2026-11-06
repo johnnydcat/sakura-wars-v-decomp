@@ -1,6 +1,9 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
 static inline M2C_UNK BufferAddressB1FC(u8 *base, u32 offset) { return (M2C_UNK)(base + offset); }
+#pragma pop
 typedef struct { f32 x, y, z, w; } V4M;
 void fn_803A1240(f32 *, const f32 *, const f32 *);
 void fn_803A12B0(f32 *, const f32 *, f32);
