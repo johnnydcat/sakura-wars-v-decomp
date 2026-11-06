@@ -15578,6 +15578,7 @@ extern const f32 lbl_80571078;
 s32 offset;
 s32 i;
 u32 raw,count;
+u32 n;
 s32 mem;
 void *p;
 void *q;
@@ -15585,13 +15586,13 @@ fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
 raw=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
-count=raw<<24;
-count=__rlwimi(count,raw,8,8,15);
-count=__rlwimi(count,raw,24,16,23);
-count=__rlwimi(count,raw,8,24,31);
-if(count>=1) {
-M2C_FIELD(arg0,u32 *,0x34)=count;
-mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
+n=raw<<24;
+n=__rlwimi(n,raw,8,8,15);
+n=__rlwimi(n,raw,24,16,23);
+n=__rlwimi(n,raw,8,24,31);
+if(n>=1) {
+M2C_FIELD(arg0,u32 *,0x34)=n;
+mem=fn_8037D2CC(lbl_8056FDA0,n*16,0);
 M2C_FIELD(arg0,s32 *,0x40)=mem;
 if(mem) {
 M2C_FIELD(arg0,s32 *,0x30)=mem;
@@ -39019,7 +39020,7 @@ void *fn_8006652C(void *arg0, s32 arg1) {
 void fn_80066588(void *arg0) {
 s32 fn_8000F1B8(void);
 void fn_80063770(void *); void fn_80066C74(void *,s32); void fn_80066F48(void *);
-f32 fn_80066D3C(); f32 fn_80066EA0(void *,void *,s32);
+f32 fn_80066D3C(const void *,void *,s32); f32 fn_80066EA0(void *,void *,s32);
 s32 fn_800B4718(void *);
 M2C_UNK fn_8035E844(s32,f32 *); M2C_UNK fn_8035E898(s32,void *);
 M2C_UNK fn_8035E8BC(s32,s32); M2C_UNK fn_8035E8CC(s32,void *); s32 fn_8035E8D8(s32);
