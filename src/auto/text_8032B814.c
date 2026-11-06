@@ -60,8 +60,8 @@ typedef struct Color8_8032BD70 {
     u8 c[4];
 } Color8_8032BD70;
 
-static inline u8 clamp8032BD70(s16 v) {
-    return v < 0 ? 0 : (v > 0xFF ? 0xFF : (u8)v);
+static inline s32 clamp8032BD70(s16 v) {
+    return v < 0 ? 0 : (v > 0xFF ? 0xFF : v);
 }
 
 #pragma cplusplus on
@@ -263,6 +263,146 @@ u8 fn_8032BD30(Obj8032B814 *arg0, u32 arg1) {
 void fn_8032BD50(Obj8032B814 *arg0, u32 arg1, u8 arg2) {
     arg0->colors[arg1 >> 3].c[arg1 & 3] = arg2;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80335120(void *);
+extern "C" void fn_80335180(void *, s32);
+extern "C" void fn_8032F9F0(void *, s32);
+extern "C" void fn_803306A0(void *, f32, f32);
+extern "C" void fn_80335310(void *, f32);
+extern "C" void fn_80335320(void *, f32);
+extern "C" void fn_80325500(void *, void *, u8);
+extern "C" void fn_803303B0(void *, s32);
+extern "C" void fn_80330500(void *, void *, void *);
+extern "C" void fn_80330360(u8 *, const u8 *, const u8 *);
+extern "C" void fn_80335390(void *, s32);
+extern "C" void fn_8032FA10(void *);
+extern "C" void fn_80330A20(void *, f32, f32);
+extern "C" u64 fn_8032B1C0(void *);
+extern "C" s32 fn_8032C490(f32 *, void *, u16 *, s32, u8 *, f32);
+extern "C" void fn_8032CB30(f32 *, void *, u16 *, s32, f32);
+extern "C" void fn_80336660(void *, s32, s32);
+extern "C" void fn_803367C0(void *, char *);
+extern "C" void fn_8032BD70(void *arg0) {
+    Obj8032BD70 state;
+    Obj8032BD70 measure;
+    Obj8032BD70 line;
+    f32 box[4];
+    f32 chunk[4];
+    Color16_8032BD70 fg16;
+    Color16_8032BD70 bg16;
+    u64 packed;
+    f32 origin[2];
+    u32 fg, bg;
+    u32 fg0, bg0;
+    u32 fg1, bg1;
+    u32 fgWord, bgWord;
+    Color8_8032BD70 fg8, bg8;
+    u8 overflow;
+    f32 f4, f5, f6, f7, f28, f29, f30, f31;
+    s32 result, count;
+    u16 *text;
+    void *p;
+
+    if ((M2C_FIELD(arg0, u32 *, 0xD4) != 0) &&
+        (M2C_FIELD(arg0, u32 *, 0xE0) != 0) &&
+        (M2C_FIELD(arg0, u32 *, 0x28) != 0)) {
+        ((Base8032B814 *)arg0)->fn68();
+
+        fn_80335120(&state);
+        fn_8032F9F0(&state, M2C_FIELD(arg0, s32 *, 0xE0));
+        fn_803306A0(&state, M2C_FIELD(arg0, f32 *, 0xE4), M2C_FIELD(arg0, f32 *, 0xE8));
+        fn_80335310(&state, M2C_FIELD(arg0, f32 *, 0xEC));
+        fn_80335320(&state, M2C_FIELD(arg0, f32 *, 0xF0));
+
+        fg0 = M2C_FIELD(arg0, u32 *, 0xD8);
+        fn_80325500(&fg, &fg0, M2C_FIELD(arg0, u8 *, 0xCE));
+        bg0 = M2C_FIELD(arg0, u32 *, 0xDC);
+        fn_80325500(&bg, &bg0, M2C_FIELD(arg0, u8 *, 0xCE));
+
+        fn_803303B0(&state, fg != bg ? 2 : 0);
+        fg1 = fg; bg1 = bg;
+        fn_80330500(&state, &fg1, &bg1);
+
+        p = M2C_FIELD(arg0, void **, 0x28);
+        fg16 = *(Color16_8032BD70 *)((u8 *)p + 0x24);
+        fg8.c[0] = clamp8032BD70(fg16.v[0]);
+        fg8.c[1] = clamp8032BD70(fg16.v[1]);
+        fg8.c[2] = clamp8032BD70(fg16.v[2]);
+        fg8.c[3] = clamp8032BD70(fg16.v[3]);
+        p = M2C_FIELD(arg0, void **, 0x28);
+        bg16 = *(Color16_8032BD70 *)((u8 *)p + 0x2C);
+        bg8.c[0] = clamp8032BD70(bg16.v[0]);
+        bg8.c[1] = clamp8032BD70(bg16.v[1]);
+        bg8.c[2] = clamp8032BD70(bg16.v[2]);
+        bg8.c[3] = clamp8032BD70(bg16.v[3]);
+        fgWord = *(u32 *)&fg8;
+        bgWord = *(u32 *)&bg8;
+        fn_80330360((u8 *)&state, (const u8 *)&fgWord, (const u8 *)&bgWord);
+
+        if (M2C_FIELD(arg0, u32 *, 0xF4) != 0) {
+            fn_80335390(&state, M2C_FIELD(arg0, s32 *, 0xF4));
+        }
+        fn_8032FA10(&state);
+
+        f31 = lbl_803D84A0[0];
+        box[0] = f31; box[1] = f31; box[2] = f31; box[3] = f31;
+        fn_80330A20(&state, f31, f31);
+        measure = state;
+        fn_8032CB30(box, &measure, (u16 *)M2C_FIELD(arg0, u32 *, 0xD4), M2C_FIELD(arg0, u16 *, 0xFA), M2C_FIELD(arg0, f32 *, 0x4C));
+        fn_80335180(&measure, -1);
+
+        packed = fn_8032B1C0(arg0);
+        *(u64 *)origin = packed;
+
+        if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 1) {
+            if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 2) f6 = lbl_803D84A0[0];
+            else f6 = lbl_803D84A0[5];
+        } else f6 = lbl_803D84A0[4];
+        if (M2C_FIELD(arg0, u8 *, 0xFC) / 3 != 1) {
+            if (M2C_FIELD(arg0, u8 *, 0xFC) / 3 != 2) f7 = lbl_803D84A0[0];
+            else f7 = lbl_803D84A0[5];
+        } else f7 = lbl_803D84A0[4];
+
+        f4 = box[3] - box[1];
+        f5 = box[2] - box[0];
+        box[1] = origin[1] + (M2C_FIELD(arg0, f32 *, 0x50) - f4) * f7;
+        box[0] = origin[0] + (M2C_FIELD(arg0, f32 *, 0x4C) - f5) * f6;
+        box[3] = box[1] + f4;
+        box[2] = box[0] + f5;
+
+        if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 1) {
+            if (M2C_FIELD(arg0, u8 *, 0xFC) % 3 != 2) f28 = lbl_803D84A0[0];
+            else f28 = lbl_803D84A0[5];
+        } else f28 = lbl_803D84A0[4];
+
+        text = (u16 *)M2C_FIELD(arg0, u32 *, 0xD4);
+        f29 = box[2] - box[0];
+        fn_80330A20(&state, box[0], box[1]);
+        count = M2C_FIELD(arg0, u16 *, 0xFA);
+        if (count > 0) {
+            f31 = lbl_803D84A0[0];
+            do {
+                f30 = M2C_FIELD(arg0, f32 *, 0x4C);
+                chunk[0] = f31; chunk[1] = f31; chunk[2] = f31; chunk[3] = f31;
+                line = state;
+                fn_80330A20(&line, f31, f31);
+                result = fn_8032C490(chunk, &line, text, count, &overflow, f30);
+                f30 = chunk[2] - chunk[0];
+                fn_80335180(&line, -1);
+                fn_80330A30(&state, box[0] + f28 * (f29 - f30));
+                fn_80336660(&state, (s32)text, result);
+                if (overflow != 0) {
+                    fn_803367C0(&state, (char *)lbl_80424088);
+                }
+                count -= result;
+                text += result;
+            } while (count > 0);
+        }
+        fn_80335180(&state, -1);
+    }
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 fn_8032C490(f32 *arg0,void *writer,u16 *start,s32 count,u8 *overflow,f32 limit) {
