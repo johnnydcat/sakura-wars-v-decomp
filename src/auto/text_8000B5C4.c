@@ -7050,7 +7050,7 @@ case 5: strcpy(arg1,(char *)lbl_803B7618+361); break;
 
 void fn_8001895C(void *arg0) {
     M2C_UNK fn_80018F30();
-    M2C_UNK fn_8001906C(void *, u8);
+    void fn_8001906C(void *, u8);
     M2C_UNK fn_8031B910();
     if ((s32) M2C_FIELD(arg0, s32 *, 0x2F68) != 0) {
         fn_80018F30();
