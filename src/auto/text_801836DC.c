@@ -23478,17 +23478,17 @@ void *fn_801B49EC(void *arg0) {
     void *fn_801CD6E4(void *);
     void fn_8037EEDC(void *, s32, s32);
     extern u32 lbl_80406AE0[];
-    Pair8 *p;
+    u8 *p;
 
     fn_801CD6E4(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80406AE0;
     M2C_FIELD(arg0, s32 *, 0x7AC) = 0;
     M2C_FIELD(arg0, s32 *, 0x7B0) = 0;
-    p = (Pair8 *) ((u8 *) arg0 + 0x7B4);
-    while (p < (Pair8 *) ((u8 *) arg0 + 0x7FC)) {
-        p->unk0 = 0;
-        p->unk4 = 0;
-        p++;
+    p = (u8 *) ((u8 *) arg0 + 0x7B4);
+    while (p < (u8 *) ((u8 *) arg0 + 0x7FC)) {
+        *(u32 *)p = 0;
+        *(u32 *)(p + 4) = 0;
+        p += 8;
     }
     fn_8037EEDC((u8 *) arg0 + 0x98, 0, 0xF0);
     fn_8037EEDC((u8 *) arg0 + 0x188, 0, 0xF0);
@@ -27806,6 +27806,8 @@ void fn_801BD3B4(void *arg0, s32 arg1) {
 #pragma pop
 
 #pragma opt_common_subs off
+#pragma push
+#pragma global_optimizer off
 void fn_801BD6F0(void *arg0) {
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FF88;
@@ -27851,6 +27853,7 @@ void fn_801BD6F0(void *arg0) {
         }
     }
 }
+#pragma pop
 #pragma opt_common_subs reset
 s32 fn_801BD820(void *arg0) {
     extern s32 lbl_8056FF68;
