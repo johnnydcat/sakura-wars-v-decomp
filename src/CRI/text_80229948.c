@@ -9,8 +9,8 @@ typedef struct CriTimeRecord76504 { s32 v[11]; } CriTimeRecord76504;
 static inline s32 CriStatus76504(void *self,s32 status,s32 bytes) {
 s32 fn_80272BE8(s32,s32);
 if(status==0)goto ok;
-if(status==(u32)-2)goto error2;
-if(status==(u32)-3)goto error3;
+if(status==-2)goto error2;
+if(status==-3)goto error3;
 goto other;
 ok:return 0;
 error2:if(bytes>0)return 0;return fn_80272BE8((s32)self,-2);
