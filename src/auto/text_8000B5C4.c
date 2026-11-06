@@ -238,7 +238,7 @@ struct VValue {
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual u64 v13();
-    virtual void v14(); virtual void v15(); virtual void v16(void *);
+    virtual void v14(void *); virtual void v15(); virtual void v16(void *);
 };
 extern "C" void fn_80013358(s32, s32);
 extern "C" void fn_80013BF8(void *, s32);
