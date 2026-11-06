@@ -7,7 +7,13 @@ typedef void (OwnerCB24::*MethodCB24)();
 #pragma cplusplus reset
 typedef struct HandlerCB24 { u32 a, b, c; } HandlerCB24;
 typedef struct EntryCB24 { u32 id, name; HandlerCB24 handler; u32 data[2]; } EntryCB24;
+static inline void SetHandlerCB24(HandlerCB24 *dst, const HandlerCB24 *src) {
+u32 a=src->a,b=src->b,c=src->c;
+dst->a=a; dst->b=b; dst->c=c;
+}
 
+#pragma push
+#pragma opt_common_subs off
 #pragma use_lmw_stmw on
 void fn_8008CB24(void) {
 extern u8 lbl_803E9570[];
@@ -69,3 +75,4 @@ table[53].handler=*(HandlerCB24 *)(lbl_803E9570+0xca4);
 table[54].handler=*(HandlerCB24 *)(lbl_803E9570+0xcb0);
 }
 #pragma use_lmw_stmw reset
+#pragma pop
