@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, address; void *data; u32 dataLength, priority; u16 start, resume; void *init, *resumed, *done, *request; } DSPTaskC270;
 
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
@@ -3817,7 +3818,8 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_80341B00(void *,void *,u32,u32,s32);
 struct { u8 pad[0x12]; u16 rsv:15; u16 mode:1; } *list;
-u8 *data;
+u32 mask;
+u32 data;
 u32 size;
 s32 firstFit;
 u8 *blk;
@@ -3831,10 +3833,11 @@ found=NULL; best=-1; addr=0;
 firstFit=list->mode==0;
 
 for(blk=M2C_FIELD(list,u8 **,0);blk!=NULL;blk=M2C_FIELD(blk,u8 **,0xC)) {
-data=blk+0x10;
+mask=~(arg2-1);
+data=(u32)(blk+0x10);
 size=M2C_FIELD(blk,u32 *,4);
-candidate=~(arg2-1)&(arg2+(u32)data-1);
-if(size>=candidate-(u32)data+arg1 && best>size) {
+candidate=mask&(arg2+data-1);
+if(size>=candidate-data+arg1 && best>size) {
 found=blk; best=size; addr=candidate;
 if(firstFit || size==arg1) break;
 }
@@ -6774,11 +6777,11 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     s_stage_805706B4 = 1;
     ret = ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0);
     if (ret == 0) {
-        goto ok;
+        ret = 1;
+    } else {
+        ret = 0;
     }
-    return 0;
-ok:
-    return 1;
+    return ret;
 }
 
 #pragma push
@@ -11710,14 +11713,12 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     M2C_UNK memcpy(void *, void *, s32);
     u8 file[0x8C];
     u32 sum;
-    u32 *p;
     s32 i;
 
     memcpy(lbl_804EF020, arg0, 0x20);
-    p = &lbl_804EF020[1];
     sum = 0;
-    for (i = 0; i < 7; i++) {
-        sum += *p++;
+    for (i = 1; i < 8; i++) {
+        sum += lbl_804EF020[i];
     }
     lbl_804EF020[0] = sum;
     if (fn_80347CF0((s32) lbl_804353A8, file, 2) == 0) {
@@ -11725,12 +11726,13 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
             fn_80347F90(file);
             return 0;
         }
-        if (fn_80347F90(file) == 0) {
-            return 1;
+        if (fn_80347F90(file) != 0) {
+            return 0;
         }
+    } else {
         return 0;
     }
-    return 0;
+    return 1;
 }
 
 s32 __OSReadStateFlags(void *arg0) {
