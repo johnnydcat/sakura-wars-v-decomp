@@ -1,5 +1,30 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct VPlayback802AB660 {
+virtual void slot0();
+virtual void slot1();
+virtual void slot2();
+virtual void slot3();
+virtual void slot4();
+virtual void slot5();
+virtual void slot6();
+virtual void slot7();
+virtual s32 slot8();
+virtual void slot9();
+virtual void slot10();
+virtual void slot11();
+virtual void slot12();
+virtual void slot13();
+virtual void slot14();
+virtual void slot15();
+virtual void slot16();
+virtual void slot17(s32,s32);
+virtual void slot18();
+virtual s32 slot19();
+};
+#pragma cplusplus reset
+
 extern u8 lbl_804A2520[0x4000];
 extern u8 lbl_804A6520[];
 void DCInvalidateRange(void *, u32);
@@ -1489,7 +1514,6 @@ void fn_802AAE50(void *arg0) {
     M2C_UNK fn_802B1930(s32, s32 *, s32);
     s32 fn_802ABEE0();
     M2C_UNK fn_802AC070(s32, s32, s32);
-    extern M2C_UNK lbl_80415E48[6];
     void *sp8;
     void *node;
     s32 temp_r27;
@@ -1516,24 +1540,7 @@ void fn_802AAE50(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x12C) == 0 && M2C_FIELD(arg0, s32 *, 0xC0) == 3) {
         var_r30 = 1;
     }
-    node = fn_8029CE60((u8 *) arg0 + 0x180);
-    if (node == NULL) {
-        node = NULL;
-    } else {
-        M2C_FIELD(node, s32 *, 4) = 0;
-        M2C_FIELD(node, s32 *, 8) = 0;
-        M2C_FIELD(node, s8 *, 0xC) = 0;
-        M2C_FIELD(node, M2C_UNK **, 0) = lbl_80415E48;
-        M2C_FIELD(node, s32 *, 0x10) = 0;
-        M2C_FIELD(node, s32 *, 0x14) = 0;
-        M2C_FIELD(node, s32 *, 0x18) = 0;
-        M2C_FIELD(node, s32 *, 0x1C) = 0;
-        M2C_FIELD(node, s32 *, 0x20) = 0;
-        M2C_FIELD(node, s32 *, 0x24) = -1;
-        M2C_FIELD(node, s8 *, 0x28) = 0;
-        M2C_FIELD(node, s32 *, 0x2C) = 0;
-        M2C_FIELD(node, s32 *, 0x30) = 0;
-    }
+    node = CriInitNodeAAE50(fn_8029CE60((u8 *) arg0 + 0x180));
     M2C_FIELD(node, s32 *, 0x10) = (s32) arg0;
     M2C_FIELD(node, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x808);
     M2C_FIELD(node, s32 *, 0x18) = temp_r27;
