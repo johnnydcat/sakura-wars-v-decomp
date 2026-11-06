@@ -11148,25 +11148,6 @@ void fn_802F9050(u32 arg0,s32 arg1) {
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma global_optimizer on
-#pragma push
-#pragma dont_inline off
-static inline void *FindLcid_802F9174(u32 arg0) {
- extern u8 lbl_804DC788[];
- s32 index=arg0-0x40;
- void *p;
-if(index>=10) {
- if(lbl_804DC788[0x414]>=1)fn_802D87A0((void*)0x90000,lbl_8041F088,arg0);
- p=0;
- } else {
- p=*(u8**)(lbl_804DC788+index*4+0x3c);
- if(p && M2C_FIELD(p,u16*,0x68)!=arg0) {
- if(lbl_804DC788[0x414]>=2)fn_802D87C0((void*)0x90001,lbl_8041F0A4,arg0,M2C_FIELD(p,u16*,0x68));
- p=0;
- }
- }
- return p;
-}
-#pragma pop
 void fn_802F9174(u32 arg0,register void *arg1) {
  extern u8 lbl_804DC788[];
  M2C_UNK fn_802D5CB0(s32);
