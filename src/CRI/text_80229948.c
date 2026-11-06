@@ -15599,37 +15599,35 @@ void fn_80249230(void) {
     p[0x9E4 / 4] = 1;
 }
 
-#pragma global_optimizer off
 #pragma use_lmw_stmw on
 void fn_80249288(void) {
-s32 fn_80245BD0(void);
-M2C_UNK fn_803540A0(volatile void *);
-M2C_UNK fn_80354340(void *);
-M2C_UNK fn_803546C0(s32,s32);
-extern volatile s32 lbl_80462198[];
-volatile s32 *p=lbl_80462198;
-volatile s32 *settings=p+4;
-volatile s32 *callback=p+0x68/4;
-s32 result;
-void (*func)(s32);
-while(p[0x9E8/4]==1) {
-p[0x54/4]++;
-result=fn_80245BD0();
-if(result==0 || p[0x44/4]==1) {
-if(p[0x44/4]==1) {
-p[0x44/4]=0;
-fn_803546C0((s32)(p+0x398/4),settings[6]);
-}
-func=(void (*)(s32))p[0x68/4];
-if(func) func(callback[1]);
-if(result==0 && p[8/4]==1) fn_803540A0(p+0x6B8/4);
-fn_80354340((void *)(p+0x398/4));
-}
-}
-p[0x390/4]=1;
+ s32 fn_80245BD0(void);
+ M2C_UNK fn_803540A0(volatile void *);
+ M2C_UNK fn_80354340(void *);
+ M2C_UNK fn_803546C0(s32,s32);
+ extern volatile s32 lbl_80462198[];
+ volatile s32 *p=lbl_80462198;
+ volatile s32 *settings=p+4;
+ volatile s32 *callback=p+0x68/4;
+ s32 result;
+ void (*func)(s32);
+ while(p[0x9E8/4]==1) {
+ p[0x54/4]++;
+ result=fn_80245BD0();
+ if(result==0 || p[0x44/4]==1) {
+ if(p[0x44/4]==1) {
+ p[0x44/4]=0;
+ fn_803546C0((s32)(p+0x398/4),settings[6]);
+ }
+ func=(void (*)(s32))p[0x68/4];
+ if(func) func(callback[1]);
+ if(result==0 && p[8/4]==1) fn_803540A0(p+0x6B8/4);
+ fn_80354340((void *)(p+0x398/4));
+ }
+ }
+ p[0x390/4]=1;
 }
 #pragma use_lmw_stmw reset
-#pragma global_optimizer on
 
 void fn_80249358(void) {
     M2C_UNK fn_80245764();
@@ -15812,7 +15810,7 @@ void fn_8024978C(s32 arg0, s32 arg1) {
     fn_80237FF8(arg1);
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_80249794(s32 *arg0) {
  void fn_8023D360(void *,void *,M2C_UNK);
  void fn_8023D67C(void *);
