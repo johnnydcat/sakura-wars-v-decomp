@@ -5209,7 +5209,7 @@ void fn_802EA544(void) {
    void fn_802EA740();
     void fn_802EA91C(u32,u8 *);
  void fn_802EAA58(u32,u16 *);
- void fn_802EAC44(void);
+ void fn_802EAC44(u32,s32);
  void fn_802EAE3C(u32,s32);
  void fn_802EAF4C(u32 arg0, s32 arg1);
  M2C_FIELD(lbl_804DB6A0,s32*,0x84)=(s32)fn_802EA5B4;
@@ -7086,6 +7086,8 @@ case 29: return;
 }
 #pragma pop
 
+#pragma push
+#pragma dont_inline on
 #pragma global_optimizer off
 void fn_802F2CA8(void *arg0,u32 arg1,void *arg2){
 void fn_802F6854(void*);
@@ -7110,23 +7112,26 @@ closed(id,0);
 break;
 case 18:
 fn_802F6854(arg0);
-if(!disconnected)break;
+if(disconnected){
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x6d8,id);
 disconnected(id,0);
+}
 break;
 case 17:
 fn_802F62D8(M2C_FIELD(arg0,void**,0x10),M2C_FIELD(arg0,u8*,0x36),M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(arg0,u16*,0x16));
 fn_802F6854(arg0);
-if(!disconnected)break;
+if(disconnected){
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x6d8,id);
 disconnected(id,0);
+}
 break;
 case 30:
 fn_802F6854(arg0);
-if(!disconnected)break;
+if(disconnected){
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x6d8,id);
 reason=0xeeee;
 disconnected(id,reason);
+}
 break;
 case 19: fn_802D5CB0((s32)arg2);break;
 case 4: return;
@@ -7154,7 +7159,7 @@ case 28: return;
 case 29: return;
 }
 }
-#pragma global_optimizer reset
+#pragma pop
 
 #pragma pop
 
