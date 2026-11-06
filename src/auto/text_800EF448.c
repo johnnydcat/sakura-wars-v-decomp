@@ -9296,8 +9296,8 @@ void fn_80100660(s32 arg0, s32 arg1) {
 }
 
 void fn_80100668(s32 arg0) {
-    M2C_UNK fn_80100050(s32);
-    fn_80100050(arg0 - 0x34);
+    M2C_UNK fn_80100050(void*,s32);
+    ((M2C_UNK (*)(s32))fn_80100050)(arg0 - 0x34);
 }
 
 void fn_80100670(s32 arg0) {
@@ -32468,8 +32468,8 @@ M2C_UNK fn_801B3688(s32,s32);
 M2C_UNK fn_801B1148(s32,s32,s32,s32);
 extern s32 lbl_8056FF88, lbl_8056FFBC;
 extern const f32 lbl_80572D50,lbl_80572D54;
-s32 *count;
 void **scan;
+s32 *count;
 void **selected;
 u32 total;
 u32 i;
