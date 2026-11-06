@@ -116,8 +116,6 @@ Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     return arg0;
 }
 #pragma opt_common_subs reset
-#pragma push
-#pragma global_optimizer off
 Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_UNK fn_802B2390();
  u32 o,n,m,l,k,j,i,h,g,f,e,d,c,b,a;
@@ -175,7 +173,6 @@ M2C_FIELD(arg0,u32*,96)=o;
  M2C_FIELD(arg0,u8*,4)=1;
  return arg0;
 }
-#pragma pop
 
 #pragma cplusplus on
 void *fn_802B2680(void *arg0, s32 arg1) {
