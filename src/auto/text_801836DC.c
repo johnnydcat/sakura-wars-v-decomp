@@ -12989,7 +12989,7 @@ void fn_8019FB7C(void *arg0) {
     f32 v;
     f32 var_f3;
 
-    for (i = 0; i < 4; i++, e += 0x14) {
+    for (i = 0; i < 4; e += 0x14, i++) {
         var_f3 = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000)
                      ? lbl_8057352C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
         v = M2C_FIELD(e, f32 *, 4) * var_f3 + M2C_FIELD(e, f32 *, 0);
@@ -28395,8 +28395,8 @@ s32 fn_801BEBE8(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 offset;
     s32 base;
+    s32 height;
     s32 total;
-    s16 height;
     void *cfg;
     s16 width;
     s16 rem;
