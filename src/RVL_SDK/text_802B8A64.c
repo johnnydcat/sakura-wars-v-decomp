@@ -2657,6 +2657,17 @@ void fn_802C7420(s32 chan, s32 result) {
         M2C_FIELD(p, void (**)(s32), 0x8A0)(chan);
     }
 }
+
+void fn_802C89F0(s32 chan, s32 result, s32 index) {
+M2C_UNK memcpy(void *, void *, s32);
+u8 *p=lbl_804A6CD0[chan]; u8 *data=*(u8**)(p+0x974); u32 sum=0; s32 i;
+if(result==0) {
+for(i=0;i<47;i++) sum+=data[i];
+if(data[47]==(u8)(sum+0x55)) {memcpy(p,data,0x38); ((s32*)(p+0x38))[(u8)index]=0;}
+else ((s32*)(p+0x38))[(u8)index]=-4;
+} else ((s32*)(p+0x38))[(u8)index]=-4;
+}
+
 #pragma pop
 
 #pragma global_optimizer on
@@ -4047,8 +4058,8 @@ void fn_802D1970(u8 *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_8021864C(void *,void *,s32);
-    DevLruNode *node;
     DevLruTen *lru;
+    DevLruNode *node;
     s32 i;
     s32 level;
     DevLruNode *p;
@@ -4832,6 +4843,43 @@ void fn_802D5A00(void *arg0) {
     M2C_FIELD(arg0, s16 *, 8) = 0;
 }
 
+void *fn_802D5A20(u32 arg0) {
+void fn_802D7220(void);
+void fn_802D71D0(void);
+void fn_802D71A0(void);
+s32 fn_802D7190(void);
+extern u8 lbl_8041A828[],lbl_8041A840[];
+u8 *base=lbl_804AC628+0x54;
+u8 i,index;
+u8 *entry,*buffer;
+u16 count;
+if(!arg0){((void (*)(u16,void *))fn_802D7220)(0xFFF6,lbl_8041A828);return 0;}
+for(i=0;i<base[0x28A87];i++){
+index=base[0x28A7E + i];
+if(arg0<=M2C_FIELD(base,u16 *,0x28994+index*16))break;
+}
+if(i==base[0x28A87]){((void (*)(u16,void *))fn_802D7220)(0xFFF7,lbl_8041A840);return 0;}
+fn_802D71D0();
+for(;i<base[0x28A87];i++){
+index=base[0x28A7E + i];
+if(M2C_FIELD(base,u16 *,0x28A7C)&(1<<index))continue;
+entry=base+0x30000+index*16;
+if(M2C_FIELD(entry,u16 *,-0x7668)<M2C_FIELD(entry,u16 *,-0x766A)){
+buffer=M2C_FIELD(entry,u8 **,-0x7674);
+M2C_FIELD(entry,void **,-0x7674)=M2C_FIELD(buffer,void **,0);
+if(!M2C_FIELD(entry,void **,-0x7674))M2C_FIELD(entry,void **,-0x7670)=0;
+count=M2C_FIELD(entry,u16 *,-0x7668)+1;
+M2C_FIELD(entry,u16 *,-0x7668)=count;
+if(count>M2C_FIELD(entry,u16 *,-0x7666))M2C_FIELD(entry,u16 *,-0x7666)=M2C_FIELD(entry,u16 *,-0x7668);
+fn_802D71A0();
+buffer[5]=fn_802D7190();buffer[6]=1;
+M2C_FIELD(buffer,void **,0)=0;buffer[7]=0;
+return buffer+8;
+}
+}
+fn_802D71A0();return 0;
+}
+
 #pragma push
 #pragma opt_common_subs off
 void *fn_802D5BC0(u32 arg0) {
@@ -5576,7 +5624,7 @@ fn_802D71D0();lbl_804D5140[0x38]++;fn_802D71A0();
 void fn_802D8110(void *arg0,void (*arg1)(s32,s8)) {
  extern u8 lbl_804D5140[];
  extern s32 lbl_8056F6A0;
- void fn_802D79E0(void);void fn_802D7B90(void);
+ void fn_802D79E0(void);void fn_802D7B90(s16, void *);
  u8 *buffer1;
  u8 *packet1;
  u8 *buffer2;
