@@ -3423,6 +3423,8 @@ void *fn_800AA090(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma global_optimizer off
 #pragma dont_inline off
 s32 fn_800AA110(void *arg0, void *arg1) {
  void fn_800AA45C(void*);
@@ -3491,6 +3493,7 @@ s32 fn_800AA110(void *arg0, void *arg1) {
  M2C_FIELD(arg0,u32*,4)|=0x40000000;
  return 0;
 }
+#pragma pop
 void fn_800AA45C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp_r0;
