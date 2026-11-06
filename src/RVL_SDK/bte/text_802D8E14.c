@@ -1324,13 +1324,12 @@ void fn_802DA994(u8 *arg0) {
 
 void fn_802DAA20(u8 *arg0) {
 #pragma dont_inline on
-#pragma global_optimizer off
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
  s16 *p;
+ s16 *q;
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=fn_802D5A20(0x110);
- if(p) {fn_802D8E14((u8*)p+8,lbl_804D8AF8+0x1a); fn_8021C474((u8*)p+14,(s32)(arg0+4),32); *p=0x204; fn_802D92C0((s32)p);}
-#pragma global_optimizer reset
+ if(p) {fn_802D8E14((u8*)p+8,lbl_804D8AF8+0x1a); fn_8021C474((u8*)p+14,(s32)(arg0+4),32); q=p; *p=0x204; fn_802D92C0((s32)q);}
 #pragma dont_inline reset
 }
 #pragma dont_inline reset
@@ -7980,6 +7979,8 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  fn_802E96E8(p);return 1;
 }
 #pragma optimization_level reset
+#pragma push
+#pragma optimization_level 3
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandPacket *pk;
@@ -7994,6 +7995,7 @@ s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  pk->parameters[1]=a>>8;
  fn_802E96E8(p);return 1;
 }
+#pragma pop
 
 #pragma scheduling on
 #pragma global_optimizer on
