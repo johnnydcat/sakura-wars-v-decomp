@@ -28916,7 +28916,7 @@ s32 fn_800544A0(void) {
 void fn_80054B8C(void *arg0, s32 arg1, f32 farg0) {
     f32 fn_80022D94(void *);
     void fn_80054214(void *, s32, f32);
-    M2C_UNK fn_80054C94(void *, s32, s32);
+    void fn_80054C94(void *, s32, s32);
     extern const f32 lbl_80571548;
     s32 var_r31;
     s32 temp_r30;
