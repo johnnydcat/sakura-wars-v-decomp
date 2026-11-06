@@ -605,6 +605,13 @@ void fn_802DA598(void) {
  M2C_FIELD(lbl_804D8AF8,void (**)(s32,s32),0)(4,0);
 }
 
+void fn_802DA830(s16 arg0){
+ s16 *fn_802D5A20(s32);
+ M2C_UNK fn_802D92C0(s32);
+ s16 *p=fn_802D5A20(10);
+ if(p){p[0]=0x206;p[4]=arg0;fn_802D92C0((s32)p);}
+}
+
 void fn_802DAAA8(void) {
     M2C_UNK fn_802E3564();
     fn_802E3564();
@@ -614,7 +621,7 @@ s32 fn_802DAD64(void) {
     return 0xB;
 }
 
-s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,void *arg3) {
+s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,s32 arg3) {
  void fn_802D8E14(void*,void*);
  void *memcpy(void*,const void*,u32);
  u8 event[0x110];
@@ -622,7 +629,7 @@ s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,void *arg3) {
  fn_802D8E14(event,arg0);
  memcpy(event+6,arg2,31);
  event[0x25]=0;
- memcpy(event+0xFF,arg3,16);
+ memcpy(event+0xFF,(void*)arg3,16);
  event[0xFE]=1;
  event[0x10F]=1;
  callback=M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50);
