@@ -777,6 +777,124 @@ s32 __flush_buffer(MslFile *file, u32 *bytes_flushed) {
     return 0;
 }
 
+#pragma dont_inline on
+u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *file) {
+    s32 fwide(void *, s32);
+    M2C_UNK memcpy();
+    void *__memrchr(const void *, s32, u32);
+    void __prep_buffer(MslFile *);
+    s32 __flush_buffer(MslFile *, u32 *);
+    void __stdio_atexit(void);
+    s32 _fseek(MslFile *, u32, s32);
+    u32 total;
+    u32 written;
+    u32 bytes;
+    u32 n;
+    u8 *ptr;
+    u8 *line;
+    u8 *saved_buffer;
+    u32 saved_size;
+    s32 always_buffer;
+    s32 ioresult;
+
+    ptr = (u8 *)arg0;
+    if (fwide(file, 0) == 0) {
+        fwide(file, -1);
+    }
+    total = arg1 * arg2;
+    if (total == 0 || file->error != 0 || file->file_kind == 0) {
+        return 0;
+    }
+    if (file->file_kind == 2) {
+        __stdio_atexit();
+    }
+    always_buffer = 1;
+    ioresult = 0;
+    if (file->binary_io) {
+        if (file->buffer_mode == 2) {
+            ioresult = 1;
+        }
+    }
+    if (ioresult == 0) {
+        if (file->buffer_mode != 1) {
+            always_buffer = 0;
+        }
+    }
+    if (file->io_state == 0 && (file->io_mode & 2)) {
+        if (file->io_mode & 4) {
+            if (_fseek(file, 0, 2) != 0) {
+                return 0;
+            }
+        }
+        file->io_state = 1;
+        __prep_buffer(file);
+    }
+    if (file->io_state != 1) {
+        file->error = 1;
+        file->buffer_len = 0;
+        return 0;
+    }
+    written = 0;
+    if (total != 0) {
+        if (file->buffer_ptr != file->buffer || always_buffer) {
+            file->buffer_len = file->buffer_size - (file->buffer_ptr - file->buffer);
+            do {
+                n = file->buffer_len;
+                line = 0;
+                bytes = n;
+                if (n > total) {
+                    n = total;
+                    bytes = total;
+                }
+                if (file->buffer_mode == 1 && n != 0) {
+                    line = __memrchr(ptr, '\n', n);
+                    if (line != 0) {
+                        bytes = line + 1 - ptr;
+                    }
+                }
+                if (bytes != 0) {
+                    memcpy(file->buffer_ptr, ptr, bytes);
+                    ptr += bytes;
+                    file->buffer_ptr += bytes;
+                    total -= bytes;
+                    file->buffer_len -= bytes;
+                }
+                if (file->buffer_len == 0 || line != 0 || file->buffer_mode == 0) {
+                    if (__flush_buffer(file, 0) != 0) {
+                        file->error = 1;
+                        total = 0;
+                        file->buffer_len = 0;
+                        break;
+                    }
+                }
+                written += bytes;
+            } while (total != 0 && always_buffer);
+        }
+    }
+    if (total != 0 && !always_buffer) {
+        saved_buffer = file->buffer;
+        saved_size = file->buffer_size;
+        file->buffer = ptr;
+        file->buffer_size = total;
+        file->buffer_ptr = ptr + total;
+        if (__flush_buffer(file, &bytes) != 0) {
+            file->error = 1;
+            file->buffer_len = 0;
+        } else {
+            written += bytes;
+        }
+        file->buffer = saved_buffer;
+        file->buffer_size = saved_size;
+        __prep_buffer(file);
+        file->buffer_len = 0;
+    }
+    if (file->buffer_mode != 2) {
+        file->buffer_len = 0;
+    }
+#pragma dont_inline reset
+    return written / arg1;
+}
+
 s32 fn_80217ED0(MslFile *file) {
     void fn_8000D744(void *);
     s32 fn_80217F8C(MslFile *);
@@ -2467,10 +2585,10 @@ default:return (z-lbl_80574BC0)-lbl_80574B70;
 }
 
 f64 fn_80220EC8(f64 x,f64 y) {
- s32 n,hx,hy,hz,ix,iy,i;
- u32 sx,lx,ly,lz;
+ s32 tail;
  s32 shift;
- u32 tail;
+ s32 n,hx,hy,hz,ix,iy,i;
+ u32 sx,lx,ly,lz,lowBits;
  hy=*(s32*)&y;ly=((u32*)&y)[1];
  hx=*(s32*)&x;lx=((u32*)&x)[1];
  sx=hx&0x80000000;hx^=sx;hy&=0x7fffffff;
@@ -2491,7 +2609,7 @@ f64 fn_80220EC8(f64 x,f64 y) {
  n=ix-iy;shift=n+2;tail=ly>>shift;
  while(n--) {
  hz=hx-hy;lz=lx-ly;
- if(hz==0 && tail==(lx>>shift)) return lbl_803CA3C8[sx>>31];
+ if(hz==0 && (lowBits=lx>>shift, lowBits==(u32)tail)) return lbl_803CA3C8[sx>>31];
  if(lx<ly) hz--;
  if(hz<0) {hx=hx+hx+(lx>>31);lx=lx+lx;}
  else {
@@ -2500,13 +2618,14 @@ f64 fn_80220EC8(f64 x,f64 y) {
  }
  }
  hz=hx-hy;lz=lx-ly;
- if(hz==0 && tail==(lx>>shift)) return lbl_803CA3C8[sx>>31];
+ if(hz==0 && (lowBits=lx>>shift, lowBits==(u32)tail)) return lbl_803CA3C8[sx>>31];
  if(lx<ly) hz--;
  if(hz>=0) {hx=hz;lx=lz;}
  if((hx|lx)==0) return lbl_803CA3C8[sx>>31];
  while(hx<0x100000) {hx=hx+hx+(lx>>31);lx=lx+lx;iy--;}
  if(iy>=-1022) {
- *(s32*)&x=sx|((hx-0x100000)|((iy+1023)<<20));
+ hx=(hx-0x100000)|((iy+1023)<<20);
+ *(s32*)&x=hx|sx;
  ((u32*)&x)[1]=lx;
  } else {
  n=-1022-iy;
