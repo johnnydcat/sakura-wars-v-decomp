@@ -167,6 +167,22 @@ struct VNode : VNodeBase {
     virtual void destroy();
 };
 static inline void NotifyNode(void *node) { ((VNode *)node)->slot2(); }
+static inline void VList_Call1(VNode **head) {
+    VNode *it = *head;
+    while (it != (VNode *) head) {
+        VNode *cur = it;
+        it = *(VNode **) it;
+        cur->slot1();
+    }
+}
+static inline void VList_Call2(VNode **head) {
+    VNode *it = *head;
+    while (it != (VNode *) head) {
+        VNode *cur = it;
+        it = *(VNode **) it;
+        cur->slot2();
+    }
+}
 extern "C" {
 void *fn_802939F0(void);
 void fn_80294060(void *, void *, void *);
@@ -585,41 +601,21 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
 
 s32 OSRestoreInterrupts(s32);
 s32 fn_802A81A0(BitPool *arg0) {
-    s32 offset;
-    u8 bits;
-    u8 *p;
-    s32 level;
-    s32 count;
-    s32 i;
-    u32 mask;
-    s32 j;
-
-    level = OSDisableInterrupts();
-    if (arg0->used >= arg0->capacity) {
-        OSRestoreInterrupts(level);
-        return 0;
-    }
-    count = ((arg0->capacity + 7) & ~7) / 8;
-    for (i = 0; i < count; i++) {
-        p = &arg0->bits[i];
-        bits = *p;
-        if (bits != 0xFF) {
-            mask = 1;
-            for (j = 0; j < 8; j++) {
-                if ((bits & mask) == 0) {
-                    *p |= mask;
-                    offset = arg0->elemSize * (j + i * 8);
-                    arg0->used++;
-                    arg0 = (BitPool *)(offset + arg0->base);
-                    OSRestoreInterrupts(level);
-                    return (s32)arg0;
-                }
-                mask = (u8)(mask << 1);
-            }
-        }
-    }
-    OSRestoreInterrupts(level);
-    return 0;
+s32 offset; u8 bits; u8 *p; s32 level; s32 count; s32 i; u32 mask; s32 j;
+level=OSDisableInterrupts();
+if(arg0->used>=arg0->capacity){OSRestoreInterrupts(level);return 0;}
+count=((arg0->capacity+7)&~7)/8;
+for(i=0;i<count;i++){
+p=&arg0->bits[i]; bits=*p;
+if(bits!=0xFF){mask=1;for(j=0;j<8;j++){
+if((bits&mask)==0){
+*p|=mask; arg0->used++;
+offset=arg0->elemSize*(j+i*8);
+arg0=(BitPool *)(offset+arg0->base);
+OSRestoreInterrupts(level);return (s32)arg0;
+}mask=(u8)(mask<<1);
+}}}
+OSRestoreInterrupts(level);return 0;
 }
 
 void fn_802A8290(void *arg0, s32 arg1) {
@@ -850,18 +846,16 @@ void *fn_802A8CA0(void *arg0) {
     extern u8 lbl_805701C0;
     Self *self;
     s32 zero;
-    u8 *vtbl;
     void *list;
 
     self = arg0;
     fn_80298840(self);
     zero = 0;
-    vtbl = lbl_80415E00;
     list = &self->head;
-    M2C_FIELD(self, void **, 0) = vtbl;
+    M2C_FIELD(self, void **, 0) = lbl_80415E00;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
-    M2C_FIELD(self, void **, 0xBC) = vtbl + 0x24;
+    M2C_FIELD(self, void **, 0xBC) = lbl_80415E00 + 0x24;
     M2C_FIELD(self, u8 *, 0x100) = zero;
     M2C_FIELD(self, u8 *, 0x101) = zero;
     M2C_FIELD(self, s32 *, 0x158) = zero;
@@ -1026,8 +1020,6 @@ extern "C" M2C_UNK fn_802AC3E0(s32, s32);
 extern "C" M2C_UNK fn_802AD4A0(s32);
 extern "C" M2C_UNK fn_802AD1B0(s32);
 extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 p;
-    u8 *q;
     s32 c;
     s32 b;
     s32 a;
@@ -1040,17 +1032,24 @@ extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, u8 *, 0x105) = 0;
     M2C_FIELD(arg0, u8 *, 0x106) = 0;
     M2C_FIELD(arg0, u8 *, 0x101) = 1;
-    p = arg0 != 0 ? arg0 + 0xB4 : arg0;
-    fn_802A7F50(fn_802A7B20(), p);
-    q = (u8 *)arg0 + 0x154;
-    a = M2C_FIELD(arg0, s32 *, 0x808);
-    b = M2C_FIELD(arg0, s32 *, 0x14C);
-    c = M2C_FIELD(arg0, s32 *, 0x150);
-    M2C_FIELD(q, s32 *, 0x10) = arg0;
-    M2C_FIELD(q, s32 *, 0x14) = a;
-    M2C_FIELD(q, s32 *, 0x18) = b;
-    M2C_FIELD(q, s32 *, 0x1C) = c;
-    fn_802AC070(fn_802ABEE0(), (s32)q, 1);
+    {
+        u8 *p = (u8 *)arg0;
+        if (p != 0) {
+            p = (u8 *)arg0 + 0xB4;
+        }
+        fn_802A7F50(fn_802A7B20(), (s32)p);
+    }
+    {
+        u8 *q = (u8 *)arg0 + 0x154;
+        a = M2C_FIELD(arg0, s32 *, 0x808);
+        b = M2C_FIELD(arg0, s32 *, 0x14C);
+        c = M2C_FIELD(arg0, s32 *, 0x150);
+        M2C_FIELD(q, s32 *, 0x10) = arg0;
+        M2C_FIELD(q, s32 *, 0x14) = a;
+        M2C_FIELD(q, s32 *, 0x18) = b;
+        M2C_FIELD(q, s32 *, 0x1C) = c;
+        fn_802AC070(fn_802ABEE0(), (s32)q, 1);
+    }
     fn_80351AB0(fn_802A7B20() + 0x354);
     return 1;
 }
@@ -1444,7 +1443,7 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
     s32 fn_802AF000();
     void *fn_802AF1B0(s32, s32, s32, s32, void *, void *);
     void fn_802AB250(s32, u32, void *);
-    s32 level;
+    register s32 level;
     u8 *entry;
     u8 *start;
     s32 i;
@@ -1753,13 +1752,13 @@ else { s32 index = entry[0x10+j]; if(index>=16) p=0; else p=(u32)arg0 + index*0x
     } else fn_802AAD60(arg0,arg1);
 }
 
-void fn_802AAD60(void *arg0, s32 arg1) {
+void fn_802AAD60(void *arg0, register s32 arg1) {
     M2C_UNK fn_802ADC90(void *, s32, s32, s32);
-    s32 i;
-    void *obj;
-    s32 j;
+    register s32 i;
+    unsigned level;
     char *entry;
-    s32 level;
+    register s32 j;
+    void *obj;
 
     level = OSDisableInterrupts();
     entry = (char *) arg0 + 0xB58;
@@ -1768,7 +1767,7 @@ void fn_802AAD60(void *arg0, s32 arg1) {
             obj = M2C_FIELD(entry, void **, 4);
             if (obj != NULL) {
                 for (i = 0; i < M2C_FIELD(entry, s32 *, 0xC); i++) {
-                    fn_802ADC90(obj, i, *GetChannelSlot(arg0, entry, i), GetVoiceBuffer(arg0, arg1));
+                    fn_802ADC90(obj, i, *GetChannelSlot(arg0, entry, i), M2C_FIELD(arg0, s32 *, 0xF0) + arg1 * M2C_FIELD(arg0, s32 *, 0xE8));
                 }
             }
         }
@@ -2109,25 +2108,31 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_802989B0(void *, s32, s32);
     void *fn_802A8CA0(void *);
     extern u8 lbl_80415E78[];
+    extern const f32 lbl_80575170;
     Item *p;
     Item *end;
+    u32 n;
 
     fn_802989B0(arg0, arg2, arg3);
     M2C_FIELD(arg0, void **, 0) = lbl_80415E78;
     fn_802A8CA0((char *) arg0 + 0x110);
     M2C_FIELD(arg0, s32 *, 0xE28) = 0;
     M2C_FIELD(arg0, s32 *, 0xE2C) = arg1;
-    M2C_FIELD(arg0, f32 *, 0xE30) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0xE34) = 0.0f;
+    M2C_FIELD(arg0, f32 *, 0xE30) = lbl_80575170;
+    M2C_FIELD(arg0, f32 *, 0xE34) = lbl_80575170;
     M2C_FIELD(arg0, s32 *, 0xE38) = 0;
     M2C_FIELD(arg0, s32 *, 0xE3C) = 0;
     p = (Item *) ((char *) arg0 + 0xE40);
     end = (Item *) ((char *) arg0 + 0xEB0);
-    for (; p < end; p++) {
-        p->a = 0.0f;
-        p->b = 0.0f;
-        p->c = 0;
-        p->d = 0;
+    if (p < end) {
+        n = ((u32) (char *) end + 0xF - (u32) (char *) p) >> 4;
+        do {
+            p->a = lbl_80575170;
+            p->b = lbl_80575170;
+            p->c = 0;
+            p->d = 0;
+            p++;
+        } while (--n != 0);
     }
     return arg0;
 }
