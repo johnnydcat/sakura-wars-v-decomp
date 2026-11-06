@@ -495,6 +495,7 @@ static inline s32 GetFieldA8(void) {
 static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
+    s32 flag;
     s32 neg;
     s32 sum;
     s32 cur;
@@ -503,10 +504,11 @@ static inline void ClearField248Bits(s32 mask) {
     p = lbl_8056FF68;
     cur = M2C_FIELD(p, s32 *, 0x248);
     if (cur & mask) {
+        flag = lbl_8056FF6C;
         neg = -mask;
-        if (lbl_8056FF6C == 0) {
+        if (flag == 0) {
             sum = neg + cur;
-            if (lbl_8056FF6C == 0) {
+            if (flag == 0) {
                 M2C_FIELD(p, s32 *, 0x248) = sum;
             }
         }
