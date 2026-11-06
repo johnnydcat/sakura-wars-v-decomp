@@ -792,7 +792,7 @@ s32 fn_80303CE0(s32 arg0, void *arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(3)
-u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
+inline u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
 extern FSTEntry *FstStart_80570490;
 extern char *FstStringStart_8057048C;
 char *name;
@@ -846,7 +846,6 @@ M2C_FIELD(fileInfo,s32*,0x38)=0;
 M2C_FIELD(fileInfo,s32*,0xc)=0;
 return 1;
 }
-
 s32 fn_80304010(void) {
     M2C_UNK fn_80308C10();
     fn_80308C10();
@@ -6169,7 +6168,7 @@ void GXSetGPFifo(void *arg0) {
  s32 enabled=OSDisableInterrupts();
  void *gx=__GXData;
  u32 reg;
- GXFifoInfo copy;
+
  GXFifoInfo *fifo;
  reg=M2C_FIELD(gx,u32*,8)&~1;
  M2C_FIELD(gx,u32*,8)=reg;
@@ -6187,15 +6186,24 @@ void GXSetGPFifo(void *arg0) {
  }
  fifo=(GXFifoInfo*)lbl_804E6A60;
  fifo->flags=((GXFifoInfo*)arg0)->flags;
- copy=*(GXFifoInfo*)arg0;
- fifo->end=copy.end;
- fifo->size=copy.size;
- fifo->high=copy.high;
- fifo->low=copy.low;
- fifo->read=copy.read;
- fifo->write=copy.write;
- fifo->count=copy.count;
- fifo->base=copy.base;
+ {
+ u32 end=((GXFifoInfo*)arg0)->end;
+ u32 size=((GXFifoInfo*)arg0)->size;
+ u32 high=((GXFifoInfo*)arg0)->high;
+ u32 low=((GXFifoInfo*)arg0)->low;
+ u32 read=((GXFifoInfo*)arg0)->read;
+ u32 write=((GXFifoInfo*)arg0)->write;
+ u32 count=((GXFifoInfo*)arg0)->count;
+ u32 base=((GXFifoInfo*)arg0)->base;
+ fifo->end=end;
+ fifo->size=size;
+ fifo->high=high;
+ fifo->low=low;
+ fifo->read=read;
+ fifo->write=write;
+ fifo->count=count;
+ fifo->base=base;
+ }
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
  M2C_FIELD(__cpReg,volatile u16*,0x20)=fifo->base;
  M2C_FIELD(__cpReg,volatile u16*,0x24)=fifo->end;
