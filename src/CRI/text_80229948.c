@@ -7393,6 +7393,8 @@ result=(s32)CriRegisterNamedEntry(base,arg0,(void*)result);
 if(!result){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x46,0);}
 else {void (*set)(void(*)(void),s32)=M2C_FIELD(result,void(**)(void(*)(void),s32),4);if(set)set(fn_8023D33C,0);}
 }
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 void fn_8023D5C8(s32 arg0) {
     struct Slot {
         s32 unk0;
@@ -19399,13 +19401,14 @@ void fn_8026E6C8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     void fn_8027F1F8(void *, s32, s32);
     s32 sp10, spC, sp8;
     void *ctx, *base, *p;
-    s32 channels, count;
+    s32 count, channels;
     s32 pos1, pos2;
     u8 *buf, *ptr;
     s32 avail, status, flags, diff, chunk, left, amount, limit;
 
     buf = (u8 *)arg0 + 0xD98;
     *arg3 = 0;
+    count = 0;
     base = M2C_FIELD(arg0, void **, 0x2670);
     ctx = M2C_FIELD(arg0, void **, 0x20AC);
     if (!base) p = NULL;
