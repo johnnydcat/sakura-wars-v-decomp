@@ -572,6 +572,7 @@ typedef struct {
 
 extern u8 lbl_803F7BF0[];
 extern u8 lbl_803FBAF0[];
+typedef struct State8010E278 { u8 pad0[0x10]; u8 *vtable10; u8 *vtable14; u8 pad18[0x14]; s32 actor; s32 unk30; s32 unk34; f32 unk38; } State8010E278;
 extern u8 lbl_803BCBA0[];
 extern u8 lbl_803FFE1C[];
 extern u8 lbl_803BF418[];
@@ -41714,7 +41715,6 @@ void fn_8013F7CC(void) {
     f32 fn_80381560(s32);
     s32 fn_80381544(f32);
     void fn_8013F95C(void);
-    extern s32 lbl_8056FF88;
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FFBC;
     extern s32 lbl_8056FF6C;
@@ -41731,8 +41731,8 @@ void fn_8013F7CC(void) {
     f32 temp_f31;
     s32 result;
 
-    if ((lbl_8056FF88 != 0 ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x80) : NULL) != NULL) {
-        cur = lbl_8056FF88 != 0 ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x80) : NULL;
+    if (GetFF88Field80() != NULL) {
+        cur = GetFF88Field80();
         index = M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF;
         if (index >= (u32) M2C_FIELD(cur, u32 *, 0x80)) {
             slot = 0;
@@ -45850,15 +45850,14 @@ void fn_801490C0(void *arg0, s32 arg1) {
     u32 j;
     void *target;
     void *obj;
-    s32 count;
     s32 result;
     s32 sp8;
 
     if (M2C_FIELD(arg0, s32 *, 0x19C) != 0x12) return;
     obj = M2C_FIELD(arg0, void ***, 0x60)[0];
     entry = (u8 *)&lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
-    target = *(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + ((M2C_FIELD(entry, s32 *, 0xC) + M2C_FIELD(entry, s32 *, 0x14) * 2) + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C)) + 1) * 4);
-    count = M2C_FIELD(entry, s32 *, 0xC) + 1;
+    target = *(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (M2C_FIELD(entry, s32 *, 0xC) + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
+    { s32 count = M2C_FIELD(entry, s32 *, 0xC) + 1;
     i = 1;
     j = 0;
     n = 4;
@@ -45868,6 +45867,7 @@ void fn_801490C0(void *arg0, s32 arg1) {
         n += 4;
         i += 1;
         j += 1;
+    }
     }
     result = fn_80148A1C(arg0, arg1);
     if (result < 0) return;
