@@ -2395,7 +2395,7 @@ s32 fn_802D3540(void) {
 s32 fn_802D3550(void) {
 u32 hi=*(volatile u16 *)0xCC005030;
 u32 lo=*(volatile u16 *)0xCC005032;
-return (lo & 0xFFE0) | ((hi << 16)&0x1FFF0000);
+return __rlwimi(lo & 0xFFE0, hi, 16, 3, 15);
 }
 
 s32 fn_802D3570(void) {
@@ -2625,11 +2625,11 @@ s32 fn_802D7190(void);
 s32 i=fn_802D7190();
 switch(arg0) {
 case 0: {
-u8 *p=lbl_804AC628+0x30000+((i&255)*4);
+s32 p=(s32)lbl_804AC628+0x30000+((i&255)*4);
 M2C_FIELD(p,s32*,-0x7780)=0;M2C_FIELD(p,s32*,-0x77A0)=0;break;
 }
 case 1: {
-u8 *p=lbl_804AC628+0x30000+((i&255)*4);
+s32 p=(s32)lbl_804AC628+0x30000+((i&255)*4);
 M2C_FIELD(p,s32*,-0x7740)=0;M2C_FIELD(p,s32*,-0x7760)=0;break;
 }
 }
@@ -2922,17 +2922,15 @@ void fn_802D89A0(s8 arg0){
  else lbl_8057043C(1);
 }
 
-#pragma global_optimizer on
 #pragma dont_inline on
 void fn_802D89D0(void){
- void fn_802EA38C(s32);
+ void fn_802EA38C(void);
  void fn_802D913C(void);
  lbl_8056F6F0=1;lbl_8056F6F4=1;
  lbl_80570440=0;lbl_80570444=0;
- fn_802EA38C(1);fn_802D8690();fn_802D913C();
+ fn_802EA38C();fn_802D8690();fn_802D913C();
 }
 #pragma dont_inline reset
-#pragma global_optimizer reset
 void fn_802D8D90(void *arg0,s16 arg1,s32 arg2){
  void fn_802D6E30(void *,void *);
  void fn_802D6D40(void *,void *);
