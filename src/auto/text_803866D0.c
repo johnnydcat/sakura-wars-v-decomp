@@ -432,7 +432,7 @@ typedef struct Color4b {
     u8 b;
     u8 a;
 } Color4b;
-extern Color4b lbl_80570B04;
+extern Color4b lbl_80570B04,lbl_80570B00;
 
 typedef union PackedColor32 { u32 value; struct { u32 a:8, b:8, g:8, r:8; } channels; } PackedColor32;
 
