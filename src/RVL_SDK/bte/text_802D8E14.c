@@ -7517,13 +7517,13 @@ case 9:
 M2C_FIELD(arg0,u8 *,0x68)=2;
 fn_802E7030(M2C_FIELD(arg0,u8 **,0x6c)+0x62,3,1,3,(u32)M2C_FIELD(arg0,u8 *,0xd)>>1,fn_802FD3C4,arg0);
 break;
-case 13:break;
+case 13:return;
 case 14:fn_802D5CB0((s32)arg2);goto invalid;
 case 0:
 M2C_FIELD(arg0,u8 *,0x68)=3;
 fn_802E7030(M2C_FIELD(arg0,u8 **,0x6c)+0x62,3,0,3,(u32)M2C_FIELD(arg0,u8 *,0xd)>>1,fn_802FD3C4,arg0);
 break;
-case 1:break;
+case 1:return;
 case 2:fn_802FD418(arg0);break;
 case 4:
 fn_802D5CB0((s32)arg2);
