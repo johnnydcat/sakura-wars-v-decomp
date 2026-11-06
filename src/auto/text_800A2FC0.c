@@ -28180,7 +28180,7 @@ extern "C" void fn_800DEBEC(void *arg0) {
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer reset
+#pragma opt_common_subs off
 extern "C" void fn_800DECD8(void *arg0) {
  s32 i, id;
  u32 shift;
@@ -28196,8 +28196,7 @@ extern "C" void fn_800DECD8(void *arg0) {
  M2C_FIELD(arg0,VSwitch **,0x58)->v05(40);
  M2C_FIELD(arg0,VSwitch **,0x58)->v05(41);
 }
-
-#pragma use_lmw_stmw on
+#pragma opt_common_subs reset
 void fn_800DEDC4(void *arg0) {
     void fn_800DF420(void *);
     void *list;
@@ -34363,13 +34362,13 @@ s32 arg0;
 }
 
 void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
-    u32 i;
     u32 bit;
     u32 base;
     u32 result;
     u32 v;
     u32 exp;
     u32 mod;
+    u32 i;
 
     if (arg1 < 1) {
         return;
