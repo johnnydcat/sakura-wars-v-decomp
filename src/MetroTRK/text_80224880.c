@@ -853,6 +853,14 @@ s32 TRKDispatchMessage(TRKMessageBuffer *msg) {
     return result;
 }
 
+#pragma use_lmw_stmw on
+void InitMetroTRK(s32 arg0, s32 arg1, s32 channel) {
+ s32 InitMetroTRKCommTable(s32);
+ void TRK_main(void);
+ if (InitMetroTRKCommTable(channel) != 1) TRK_main();
+}
+#pragma use_lmw_stmw reset
+
 #pragma pop
 
 void EnableMetroTRKInterrupts(void) {
@@ -1104,15 +1112,15 @@ s32 fn_80225A74(void *arg0) {
     extern s32 lbl_8044C578[];
     extern char lbl_8040C290[];
     s32 result = 0;
-    u8 *ev;
+    int off;
 
     if (lbl_8044C578[0] == 2) {
         result = 0x100;
         OSReport(lbl_8040C290);
     } else {
-        ev = (u8 *) lbl_8044C578 + ((lbl_8044C578[1] + lbl_8044C578[0]) % 2) * 0xC;
-        fn_80224EF0(ev + 8, arg0, 0xC);
-        *(u32 *) (ev + 0xC) = lbl_8044C578[8];
+        off = ((lbl_8044C578[1] + lbl_8044C578[0]) % 2) * 0xC;
+        fn_80224EF0((u8 *) lbl_8044C578 + off + 8, arg0, 0xC);
+        *(u32 *) ((u8 *) lbl_8044C578 + off + 0xC) = lbl_8044C578[8];
         if ((u32) ++lbl_8044C578[8] < 0x100) {
             lbl_8044C578[8] = 0x100;
         }
@@ -2888,14 +2896,12 @@ s32 fn_80229494(s32 arg0, u32 spr, s32 isRead) {
 }
 
 void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
-    u32 code[10] = {
-        0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000,
-        0x60000000, 0x60000000, 0x60000000, 0x60000000, 0x60000000,
-    };
-
-    code[0] = arg2 != 0 ? ((u32) arg1 << 21) | 0xF0030000 : ((u32) arg1 << 21) | 0xE0030000;
-    fn_80229828(arg0, (M2C_UNK (*)(s32, M2C_UNK *)) code);
+ s32 fn_80229828(s32, M2C_UNK (*)(s32,M2C_UNK *));
+ extern const u32 lbl_803CA718[10];
+ struct Instrs { u32 data[10]; } instr;
+ instr = *(const struct Instrs *)lbl_803CA718;
+ instr.data[0] = arg2 ? ((u32)arg1 << 21) | 0xF0030000 : ((u32)arg1 << 21) | 0xE0030000;
+ ((s32 (*)(s32,u32 *,s32))fn_80229828)(arg0,instr.data,arg2);
 }
 
 #pragma push
