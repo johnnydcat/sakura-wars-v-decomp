@@ -793,7 +793,6 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
     M2C_UNK fn_80316630(M2C_UNK);
     M2C_UNK fn_80316660(M2C_UNK, s32 *, f32, f32, f32, f32);
     M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    extern f32 lbl_803D84F8[];
     extern u8 lbl_804E73E0[];
     extern s32 lbl_804E73E4[];
     f32 f;
