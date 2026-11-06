@@ -74,6 +74,16 @@ extern u8 lbl_804AC628[];
 #include "stdarg.h"
 extern u8 lbl_804AA480[1872];
 extern s32 lbl_805703B0;
+static inline u8 *WudGetDev802C(u32 i) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level = OSDisableInterrupts();
+    u8 *dev;
+    if (i <= 9) dev = lbl_804AA480 + i * 0x60 + 0xE4;
+    else dev = lbl_804AA480 + (i - 10) * 0x60 + 0x4A4;
+    OSRestoreInterrupts(level);
+    return dev;
+}
 extern const char lbl_8041A7F0[];
 extern u8 lbl_804D5108[56];
 extern u8 lbl_804199DC[];
@@ -3429,18 +3439,19 @@ void OSCreateAlarm(void *);
 s64 OSGetTime(void);
 void fn_8034B030(void *,s64,s64,void (*)(void));
 
+ u8 *base=lbl_804AA480;
  s32 result=0; s8 state; s32 level; s32 busy;
- level=OSDisableInterrupts(); state=(s8)lbl_804AA480[0x708]; OSRestoreInterrupts(level);
+ level=OSDisableInterrupts(); state=*(s8*)(base+0x708); OSRestoreInterrupts(level);
  if ((u32)state==3) {
  level=OSDisableInterrupts();
- if (!lbl_804AA480[12] && !lbl_804AA480[13] && lbl_804AA480[15]==4 && lbl_804AA480[16]==6) { OSRestoreInterrupts(level); busy=0; }
+ if (!base[12] && !base[13] && base[15]==4 && base[16]==6) { OSRestoreInterrupts(level); busy=0; }
  else { OSRestoreInterrupts(level); busy=1; }
  if (!busy) {
  level=OSDisableInterrupts();
- lbl_805703D5=c; lbl_804AA480[12]=1; lbl_804AA480[0x6e8]=b; lbl_804AA480[0x6e9]=a; lbl_804AA480[0x6e7]=d!=0; lbl_804AA480[0x6e6]=0;
- *(u16*)(lbl_804AA480+0x748)=50; *(u16*)(lbl_804AA480+0x74a)=200;
- OSCreateAlarm(lbl_804AA480+0x710);
- fn_8034B030(lbl_804AA480+0x710,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))fn_802CE0E0);
+ lbl_805703D5=c; base[12]=1; base[0x6e8]=b; base[0x6e9]=a; base[0x6e7]=d!=0; base[0x6e6]=0;
+ *(u16*)(base+0x748)=50; *(u16*)(base+0x74a)=200;
+ OSCreateAlarm(base+0x710);
+ fn_8034B030(base+0x710,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))fn_802CE0E0);
  OSRestoreInterrupts(level); result=1;
  }
  } return result;
@@ -3613,8 +3624,8 @@ void fn_802D0E30(void *arg0) {
  void fn_802D33E0(s32,...); u8 fn_802DBBDC(void *,void *,s32,s32);
  void fn_802DE278(void *,u16,u8,u8,BteDeviceConfig *);
  extern u8 lbl_80419158[];
- BteDeviceConfig copy,config;
- s32 level; u8 *p; u8 *base=lbl_804AA480; u8 *str=lbl_80419158;
+ BteDeviceConfig config,copy;
+ u8 *str=lbl_80419158; u8 *base=lbl_804AA480; u8 *p; s32 level;
  level=OSDisableInterrupts();
  p=fn_802D1110(arg0);
  fn_802D33E0((s32)(str+0x97C),fn_802DBBDC(p+0x40,p+0x46,0,0));
@@ -4623,9 +4634,9 @@ s32 fn_802D6A90(void) {
 void fn_802D6AB0(u8 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
-s32 bad;
+u8 bad;
 s32 index=fn_802D7190();
-s32 delta,limit;
+s32 limit,delta;
 s32 current;
 bad=0;
 if(arg1<=0)arg1=1;
@@ -4635,17 +4646,19 @@ fn_802D71D0();
 delta=G(-0x77c4)-G(-0x77c8);
 limit=0x7fffffff;
 if(0x7fffffff-delta>arg1)limit=arg1+delta;
-switch(arg0){
-case 0:
+if(arg0==0)goto timer0;
+if(arg0==1)goto timer1;
+goto invalid;
+timer0:
 M2C_FIELD(lbl_804AC628+0x30000+((index*4)&0x3fc),s32 *,-0x7780)=arg2;
 M2C_FIELD(lbl_804AC628+0x30000+((index*4)&0x3fc),s32 *,-0x77a0)=limit;
-break;
-case 1:
+goto done;
+timer1:
 M2C_FIELD(lbl_804AC628+0x30000+((index*4)&0x3fc),s32 *,-0x7740)=arg2;
 M2C_FIELD(lbl_804AC628+0x30000+((index*4)&0x3fc),s32 *,-0x7760)=limit;
-break;
-default:bad=1;break;
-}
+goto done;
+invalid:bad=1;
+done:
 if(!bad && arg1>0 && ((current=G(-0x77c4))==0 || (arg1<G(-0x77c8) && G(-0x77c8)>0))){
 G(-0x77c4)=arg1+(current-G(-0x77c8));
 G(-0x77c8)=arg1;
