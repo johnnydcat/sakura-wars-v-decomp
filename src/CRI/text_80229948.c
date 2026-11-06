@@ -30572,7 +30572,7 @@ void fn_80286CF0(s32 arg0) {
  u8 *a=(u8*)arg0;
  s32 i;
  for(i=0;i<0x10;i++) a[i]=0;
- for(i=0x10;i<0xEC;i++) a[i]=(s8)(1.164f*(f32)(i-0x10)+0.5f);
+ for(i=0x10;i<0xEC;i++) a[i]=(s8)(lbl_803D2224*(f32)(i-0x10)+lbl_803D2220);
  for(i=0xEC;i<0x100;i++) a[i]=0xFF;
 }
 
@@ -31948,7 +31948,7 @@ s32 fn_80289DCC(u8 *arg0, void *arg1) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_80289F34(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
+s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  s32 fn_8021C530(const s8*,s32);
  void fn_80249918(void*,s32,void*);
  s32 fn_8028F9B0(void*,s32,s32,s32*);
@@ -31964,13 +31964,9 @@ s32 fn_80289F34(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
  u8 *entry,*cur;
  s32 capacity;
  s64 remaining;
- void *arg3;
- s32 arg2;
- u8 *arg1;
- void *arg0;
  void *cache;
  s32 result,len;
- arg0=(void*)a0;arg1=(u8*)a1;arg2=a2;arg3=(void*)a3;remaining=arg4;
+ remaining=arg4;
  if(!arg0 || !arg1 || !arg3) {
  fn_8028FD98((const char*)lbl_803D2880,0x14A,(const char*)lbl_803D2880+11,0,-100);return -100;
  }
@@ -31989,24 +31985,24 @@ s32 fn_80289F34(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
  }
  M2C_FIELD(arg3,s32*,8)=arg2;
  fn_80249918((u8*)arg3+12,9,(u8*)arg0+22);
- count=0;capacity=M2C_FIELD(arg3,s32*,4);cur=arg1;entry=(u8*)arg3+24;
+ count=0;capacity=M2C_FIELD(arg3,s32*,4);cur=(u8*)arg1;entry=(u8*)arg3+24;
  while(remaining>0) {
  blocks=2;
  if((s32)(((u32)remaining+2047)>>11)<2) blocks=((u32)remaining+2047)>>11;
- result=fn_8028F9B0(arg0,arg2,blocks,(s32*)arg1);
+ result=fn_8028F9B0((void*)arg0,arg2,blocks,(s32*)arg1);
  if(result!=blocks) {
  M2C_FIELD(arg3,s32*,8)=0;fn_80290738(0,2,&mode);
  if(mode==1) return fn_8028FD98((const char*)lbl_803D2880,0x18C,(const char*)lbl_803D2880+11,0,result);
  return result;
  }
  fn_802900A0((s32)arg0,(s32)arg1,result,arg2);
- bytes=blocks<<11;cur=arg1;end=arg1+bytes;
+ bytes=blocks<<11;cur=(u8*)arg1;end=(u8*)arg1+bytes;
  while(count<capacity) {
  len=fn_80289DCC(cur,entry);
  if(len<=0) {
  if(len!=-1) break;
- {u32 offset=((cur-arg1)&~2047)+2048;
- cur=arg1+offset;
+ {u32 offset=((cur-(u8*)arg1)&~2047)+2048;
+ cur=(u8*)arg1+offset;
  if(cur>=end || remaining-offset<=0) break;}
  } else {
  if(count==0 && (u32)M2C_FIELD(entry,s32*,0)!=remaining) remaining=M2C_FIELD(entry,s32*,0);
@@ -32020,7 +32016,7 @@ s32 fn_80289F34(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4) {
  M2C_FIELD(arg3,s32*,0)=count;
  if(count==capacity && remaining!=0) {
  if(remaining!=2048) {M2C_FIELD(arg3,s32*,8)=0;return -109;}
- if(cur<arg1+2048 && *(s8*)cur!=0) {M2C_FIELD(arg3,s32*,8)=0;return -109;}
+ if(cur<(u8*)arg1+2048 && *(s8*)cur!=0) {M2C_FIELD(arg3,s32*,8)=0;return -109;}
  }
  return 0;
 }
