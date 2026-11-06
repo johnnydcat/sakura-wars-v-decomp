@@ -5974,6 +5974,8 @@ M2C_UNK fn_80231F3C(void *arg0) {
     fn_802371E8();
 }
 
+#pragma push
+#pragma fp_relaxed on
 s32 fn_80231F74(void *arg0, s32 arg1) {
     void fn_802371E4();
     void fn_802371E8();
@@ -6011,6 +6013,7 @@ s32 fn_80231F74(void *arg0, s32 arg1) {
     fn_802371E8();
     return var_r28;
 }
+#pragma pop
 
 void fn_8023208C(void *arg0, s32 arg1) {
     void fn_802371E4(void);
