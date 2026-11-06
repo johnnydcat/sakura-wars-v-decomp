@@ -474,27 +474,44 @@ extern "C" void fn_8032D680(void *arg0, Vec2f8032 *arg1, void *arg2, Rect8032 *a
     fn_80325B90(&sp48[0], &sp40[0], 1, (s32)&a68[0], p, arg4);
 }
 
+#pragma global_optimizer on
+extern const f64 lbl_803D84C0[], lbl_803D84C8[];
+static inline f64 UnsignedToDouble8032(u32 x) {
+    union { f64 d; u32 w[2]; } u;
+    u.w[0] = 0x43300000;
+    u.w[1] = x;
+    return u.d - lbl_803D84C0[0];
+}
+static inline f64 SignedToDouble8032(s32 x) {
+    union { f64 d; u32 w[2]; } u;
+    u.w[0] = 0x43300000;
+    u.w[1] = (u32)x ^ 0x80000000;
+    return u.d - lbl_803D84C8[0];
+}
 static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
     f32 *s = &tex.x;
     u8 i1 = T[9];
     u8 i2 = T[8];
-    f32 fx = size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
-    f32 fy = size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
+    f32 fx = size[0] / (SignedToDouble8032(T[bx + i2] - T[a + i2]) * s[i2]);
+    f32 fy = size[1] / (SignedToDouble8032(T[by + i1] - T[a + i1]) * s[i1]);
     f32 x;
-    qc[i2] = T[a + i2];
-    qa[i2] = T[a + i2];
-    qb[i1] = T[a + i1];
-    qa[i1] = T[a + i1];
-    x = T[a + i2] + fx;
+    qc[i2] = UnsignedToDouble8032(T[a + i2]);
+    qa[i2] = UnsignedToDouble8032(T[a + i2]);
+    qb[i1] = UnsignedToDouble8032(T[a + i1]);
+    qa[i1] = UnsignedToDouble8032(T[a + i1]);
+    x = UnsignedToDouble8032(T[a + i2]) + fx;
     qb[i2] = x;
     qd[i2] = x;
-    x = T[a + i1] + fy;
+    x = UnsignedToDouble8032(T[a + i1]) + fy;
     qc[i1] = x;
     qd[i1] = x;
 }
 
+#pragma global_optimizer reset
+
+#pragma global_optimizer on
 extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg3, u8 arg4) {
     s32 fn_80325490(void *, u8);
     void fn_80325540(s32, u8);
@@ -548,7 +565,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     fn_80325540(ret, 1);
     fn_80325B90(pos, size, 1, (s32)q0, ret != 0 ? (void *)colors : NULL, arg4);
 }
-
+#pragma global_optimizer reset
 extern "C" Rect8032 fn_8032F060(void *arg0, s32 arg1, void *arg2) {
     Rect8032 r = {0.0f, 0.0f, 0.0f, 0.0f};
 
