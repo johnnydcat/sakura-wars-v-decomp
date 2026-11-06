@@ -6016,6 +6016,7 @@ s32 fn_80231F74(void *arg0, s32 arg1) {
     fn_802371E8();
     return var_r28;
 }
+#pragma pop
 
 void fn_8023208C(void *arg0, s32 arg1) {
     void fn_802371E4(void);
@@ -24703,7 +24704,8 @@ void fn_8025E3FC(void *arg0) {
 void fn_8025E518(void *,s32,s32 *,void *,void *);
 void fn_8025E83C(void *,void *,s32);
 s32 offsets[2];
-s32 a,b,c,e,d;
+s32 a,c,e,d;
+u32 b;
 s32 a8,a16,b8,b16;
 s16 count;
 u8 *dst;
@@ -24716,7 +24718,7 @@ fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0x
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
 a=M2C_FIELD(arg0,s32*,0xCDC);
 b=M2C_FIELD(arg0,s32*,0xCE0);
-b8=b*8; b16=b*16; a8=a*8; a*=16;
+a8=a*8; a*=16; b8=b*8; b16=b*16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
 offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
