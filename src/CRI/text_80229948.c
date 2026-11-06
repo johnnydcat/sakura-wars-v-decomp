@@ -39594,6 +39594,7 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[0] = 1;
 }
 
+#pragma scheduling off
 void fn_80287BC4(s32 *arg0) {
     void fn_80287EEC(s32 *);
     void fn_80287D44(s32 *);
@@ -39610,6 +39611,7 @@ void fn_80287BC4(s32 *arg0) {
         M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
     }
 }
+#pragma scheduling reset
 
 s32 fn_80287C20(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8048A048[1320];
