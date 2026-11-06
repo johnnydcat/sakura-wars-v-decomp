@@ -5114,6 +5114,33 @@ u8 fn_802EEDDC(u32 arg0) {
  if(p[10]!=1)return 4;
  base[offset+12]=1;return fn_802EF1FC(arg0);
 }
+
+u8 fn_802EF0A4(void) {
+    extern u8 lbl_804DBB98[], lbl_803D7EB8[], lbl_8041D208[], lbl_8041D228[];
+    u8 fn_802F10E4(s32, void *);
+    void fn_802F1280(u32);
+    s32 i;
+
+    lbl_804DBB98[0x346] = 1;
+    M2C_FIELD(lbl_804DBB98, u16 *, 0x348) = 0x280;
+    lbl_804DBB98[0x364] = 1;
+    M2C_FIELD(lbl_804DBB98, u16 *, 0x366) = 0xFFFF;
+    if (!fn_802F10E4(0x11, lbl_803D7EB8)) {
+        if (lbl_804DBB98[0x401] >= 1U) fn_802D8780((void *)0x1E0000, lbl_8041D208);
+        return 0xE;
+    }
+    if (!fn_802F10E4(0x13, lbl_803D7EB8)) {
+        fn_802F1280(0x11);
+        if (lbl_804DBB98[0x401] >= 1U) fn_802D8780((void *)0x1E0000, lbl_8041D228);
+        return 0xE;
+    }
+    for (i = 0; i < 16; i++) {
+        lbl_804DBB98[i * 0x34] = 0;
+        lbl_804DBB98[i * 0x34 + 0x10] = 0;
+    }
+    return 0;
+}
+
 #pragma pop
 
 u8 fn_802EF1FC(u32 arg0) {
@@ -5324,6 +5351,8 @@ case 6: fn_802F2A4C(p,event,data); break;
 case 7: fn_802F2CA8(p,event,data); break;
 case 8: fn_802F2E8C(p,event,data); break; } }
 
+#pragma push
+#pragma scheduling 7400
 void fn_802F318C(void *arg0) {
     void *fn_802D5BC0(s32);
     M2C_UNK fn_802D5CB0(s32);
@@ -5360,6 +5389,7 @@ void fn_802F318C(void *arg0) {
         }
     }
 }
+#pragma pop
 
 #pragma push
 #pragma opt_loop_invariants off
