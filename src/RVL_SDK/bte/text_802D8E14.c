@@ -2244,11 +2244,13 @@ void fn_802E347C(void *arg0, s32 arg1) {
              ((u8 *) arg0)[2], ((u8 *) arg0)[3], ((u8 *) arg0)[4], ((u8 *) arg0)[5]);
     }
     for (i = 0, p = lbl_804D8ED8 + 0x16E4; i < 0xC; i++, p += 0x1C) {
-        if (M2C_FIELD(p, u8 *, 0x1A) != 0) {
-            if (fn_8021864C(p + 0xA, arg0, 6) == 0) {
-                goto found;
-            }
+        if (M2C_FIELD(p, u8 *, 0x1A) == 0) {
+            continue;
         }
+        if (fn_8021864C(p + 0xA, arg0, 6) != 0) {
+            continue;
+        }
+        goto found;
     }
     p = NULL;
 found:
@@ -5152,6 +5154,7 @@ fn_802FD638(arg0,(s32)buffer);
 }
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  void *fn_802D5BC0(s32); void fn_802FBB48(void *,s32,void *);
  extern u8 lbl_804DC788[];
@@ -5168,6 +5171,7 @@ M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  fn_802FBB48(arg0,0,p);
  }
 }
+#pragma global_optimizer reset
 
 #pragma push
 #pragma scheduling on
