@@ -9282,7 +9282,6 @@ fn_802D85C0(arg1,0x2100);
 return 1;
 }
 
-#pragma scheduling on
 #pragma global_optimizer on
 void fn_802F3974(void *arg0, s32 arg1, void *arg2) {
 M2C_UNK fn_802D5CB0(s32);
@@ -9334,7 +9333,9 @@ while(M2C_FIELD(lbl_804DBFA0,u16*,4) && M2C_FIELD(arg0,u16*,0x36)) {
 if(((u8*)arg0)[0x40]) return;
 if(M2C_FIELD(arg0,u16*,0x4c) && M2C_FIELD(arg0,u16*,0x36)) fn_802D8D90(p+0x10,2,2);
 if(((u8*)arg0)[0x41] && M2C_FIELD(arg0,u16*,0x4c)<=M2C_FIELD(arg0,u16*,0x3c)) {
- for(p[0x41]=0,resume=M2C_FIELD(arg0,u8**,8);resume;resume=M2C_FIELD(resume,u8**,8)) {
+ resume=M2C_FIELD(arg0,u8**,8);
+ ((u8*)arg0)[0x41]=0;
+ for(;resume;resume=M2C_FIELD(resume,u8**,8)) {
   if(M2C_FIELD(M2C_FIELD(resume,void**,0x30),void**,0x28)) {
    if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,str+0x170,M2C_FIELD(resume,u16*,0x14));
    ((void(*)(u16,s32))M2C_FIELD(M2C_FIELD(resume,void**,0x30),void**,0x28))(M2C_FIELD(resume,u16*,0x14),0);
