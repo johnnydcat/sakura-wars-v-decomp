@@ -5062,7 +5062,7 @@ fn_802E96E8(0);
 
 #pragma global_optimizer off
 void fn_802E9E2C(u16 arg0,u8 arg1,void *arg2) {
-void fn_802DFD90(u8,void *,u8);
+void fn_802DFD90(u8,s32,u8);
 M2C_UNK fn_802E7508(s32,s32,s32);
 void fn_802E7DAC(void *,s32,u8,u8);
 void fn_802F32E0(u8,s32,void *);
