@@ -34,6 +34,15 @@ struct Obj : ObjBase {
 struct DelObj : ObjBase {
     virtual ~DelObj();
 };
+struct DelObjAt0 {
+    virtual ~DelObjAt0();
+};
+struct ScriptMgr : ObjBase {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(void *, const char *);
+};
 extern "C" s32 *fn_801D2A28(void *, u32, s32);
 extern "C" void fn_801D299C(void *, s32, s32);
 extern "C" void fn_801D3028(void *);
