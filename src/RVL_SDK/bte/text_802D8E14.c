@@ -1350,16 +1350,14 @@ void *fn_802E0C58(void *arg0) {
     s32 i = 0;
     u8 *p = lbl_804D8ED8 + 0x1F30;
     u8 *result = NULL;
-    while (i < 16) {
-        if (!(p[0x76] & 0x80)) goto next;
-        if (fn_8021864C(p + 0x1C, arg0, 6) != 0) goto next;
-        goto found;
-next:
+loop:
+    if ((p[0x76] & 0x80) && fn_8021864C(p + 0x1C, arg0, 6) == 0) {
+    } else {
         i++;
         p += 0x88;
+        if (i >= 16) p = NULL;
+        else goto loop;
     }
-    p = NULL;
-found:
     if (p != NULL) result = p + 0x35;
     return result;
 }
@@ -1848,6 +1846,7 @@ s32 fn_802E492C(void *arg0, u8 *arg1) {
 }
 
 void fn_802E49E4(void) {
+    typedef struct { u8 d[0x11C]; } Dev;
     void (*cb)(void *, s32, s32, s32) = NULL;
     u8 i = lbl_804D8ED8[0x565];
 
@@ -1858,7 +1857,7 @@ void fn_802E49E4(void) {
     lbl_804D8ED8[0x564] = 4;
     lbl_804D8ED8[0x560] = 0;
     if (cb) {
-        cb(lbl_804D8ED8 + 0x3C + lbl_804D8ED8[0x564] * 0x11C, 5, 12, 0);
+        cb(((Dev *)(lbl_804D8ED8 + 0x34))[lbl_804D8ED8[0x564]].d + 8, 5, 12, 0);
     }
 }
 
@@ -1989,10 +1988,9 @@ s32 fn_802E60E4(void *arg0) {
     return 0;
 }
 
-s32 fn_802E616C(BteWordPair *arg0) {
+s32 fn_802E616C(BteFlowSpec *arg0) {
  extern u8 lbl_8041C240[];
- BteWordPair *dst=(BteWordPair *)(lbl_804D8ED8+0x190C);
- dst[0]=arg0[0]; dst[1]=arg0[1]; dst[2]=arg0[2];
+ *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
  if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
  return 1;
 }
@@ -2204,6 +2202,9 @@ s32 fn_802EB744(void) {
  p[8]=2;p[9]=4;p[10]=0;
  fn_802E96E8(p);return 1;
 }
+
+u8 fn_802EB944(s32 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);u8 *p=fn_802D5BC0(2);if(!p)return 0;*(u16*)(p+2)=6;*(u16*)(p+4)=0;p[8]=6;p[9]=4;p[10]=3;p[11]=a;p[12]=(u32)a>>8;p[13]=b;fn_802E96E8(p);return 1;}
+
 s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);u8 *p=fn_802D5BC0(2);if(!p)return 0;*(u16*)(p+2)=7;*(u16*)(p+4)=0;p[8]=7;p[9]=4;p[10]=4;p[11]=a;p[12]=a>>8;p[13]=b;p[14]=b>>8;fn_802E96E8(p);return 1;}
 
 void fn_802EBA58(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u16*)(p+4)=0;p[8]=9;p[9]=4;p[10]=7;p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];p[17]=b;fn_802E96E8(p);}
@@ -2272,6 +2273,23 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
     M2C_FIELD(p, u8 *, 0xE) = (u8) (arg1 >> 8);
     fn_802E96E8(p);
     return 1;
+}
+
+void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
+    void fn_802E96E8(void *);
+    *(u16 *)(p + 2) = 10;
+    *(u16 *)(p + 4) = 0;
+    p[8] = 0xD;
+    p[9] = 0xC;
+    p[10] = 7;
+    p[11] = a[5];
+    p[12] = a[4];
+    p[13] = a[3];
+    p[14] = a[2];
+    p[15] = a[1];
+    p[16] = a[0];
+    p[17] = b;
+    fn_802E96E8(p);
 }
 
 void fn_802ED1BC(void *arg0, u16 arg1) {
