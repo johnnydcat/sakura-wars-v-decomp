@@ -744,6 +744,7 @@ s32 fn_802A8950(void *arg0,void *arg1,s32 arg2) {
 }
 
 #pragma cplusplus reset
+#pragma scheduling 750
 s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     u8 *p;
     u8 *q;
