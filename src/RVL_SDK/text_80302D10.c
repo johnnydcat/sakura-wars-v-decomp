@@ -7181,7 +7181,7 @@ s32 fn_80310540(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_r3, s32 *, 0x100) = arg1;
     M2C_FIELD(temp_r3, s32 *, 0x104) = arg2;
     M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
-    return fn_8033C050(arg0, _isfsFuncCb, temp_r3);
+    return fn_8033C050(arg0, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
 
 s32 fn_803105D0(s32 arg0, s32 arg1) {
