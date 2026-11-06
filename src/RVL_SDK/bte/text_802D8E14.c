@@ -952,6 +952,26 @@ s32 fn_802DAAAC(void *arg0,s32 arg1,s32 arg2,s32 arg3,u32 arg4){
 
 void fn_802DAB74(void *arg0) {void *memcpy(void*,const void*,u32);u8 event[0x110];u16 n;fn_802D8E14(event,lbl_804D8B74+0xF8);event[0xFE]=lbl_804D8B74[0xFE];event[0xFF]=lbl_804D8B74[0xFF];event[0x100]=lbl_804D8B74[0x100];if(arg0 && M2C_FIELD(arg0,u16*,0)==0){n=M2C_FIELD(arg0,u16*,2);memcpy(event+6,(u8*)arg0+4,n<32?n:32);event[38]=0;}else event[6]=0;M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50)(2,event);}
 
+s32 fn_802DAC34(void *arg0,u8 *arg1,u8 *arg2) {
+void fn_802E347C(void *,s32);
+M2C_UNK fn_8021C474(void *,s32,s32);
+u8 event[0x110];
+u8 *base=lbl_804D8B74;
+if(M2C_FIELD(base,void (**)(s32,void *),0x50)==0) return 11;
+if(arg2[0]==0) {
+fn_802D8E14(base+0xF8,arg0);
+base[0xFE]=arg1[0];base[0xFF]=arg1[1];base[0x100]=arg1[2];
+if(((u8 (*)(void *,s32))fn_802E347C)(arg0,(s32)fn_802DAB74)==1) return 1;
+if((u8)lbl_80570448>=2) fn_802D8780((void *)0x501,lbl_8041AA58);
+}
+fn_802D8E14(event,arg0);
+event[0xFE]=arg1[0];event[0xFF]=arg1[1];event[0x100]=arg1[2];
+fn_8021C474(event+6,(s32)arg2,32);
+event[0x26]=0;
+M2C_FIELD(lbl_804D8B74,void (**)(s32,void *),0x50)(2,event);
+return 1;
+}
+
 s32 fn_802DAD64(void) {
     return 0xB;
 }
@@ -3336,6 +3356,37 @@ s32 fn_802E822C(s32 arg0,s8 arg1) {
  if(fn_802EB944(arg0,arg1))return 1;
  p[0x7F]=old;
  return 3;
+}
+
+void fn_802E85D0(u8 *arg0) {
+    extern char lbl_8041C998[];
+    void fn_802EBB14(u8 *, u8 *);
+    s32 fn_802EBCB4(u8 *);
+    u8 sp8[0x10];
+    u8 *p;
+    u8 (*cb)(u8 *, u8 *);
+    p = fn_802E0ED0(arg0);
+    if (lbl_804D8ED8[0x27c0] >= 4U)
+        fn_802D8840((void *)0xd0003, lbl_8041C998, arg0[0], arg0[1], arg0[2], arg0[3], arg0[4], arg0[5]);
+    if (p != NULL && (p[0x76] & 0x10)) {
+        fn_802EBB14(arg0, p + 0x25);
+        return;
+    }
+    if (p == NULL) p = fn_802E0CF8(arg0);
+    if (!(p[0x81] & 0x40) && (cb = M2C_FIELD(lbl_804D8ED8, u8 (**)(u8 *, u8 *), 0x1918)) != NULL) {
+        if (p != NULL) {
+            if (!cb(arg0, p + 0x25)) {
+                fn_802EBB14(arg0, p + 0x25);
+                return;
+            }
+        } else {
+            if (!cb(arg0, sp8)) {
+                fn_802EBB14(arg0, sp8);
+                return;
+            }
+        }
+    }
+    fn_802EBCB4(arg0);
 }
 
 #pragma global_optimizer off
