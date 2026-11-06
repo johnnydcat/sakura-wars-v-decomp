@@ -1567,6 +1567,7 @@ s32 fn_802E822C(s32 arg0,s8 arg1) {
  return 3;
 }
 
+#pragma global_optimizer off
 void fn_802E8700(void) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041C9D8[];
@@ -1581,6 +1582,7 @@ void fn_802E8700(void) {
     memset(lbl_804D8ED8 + 0x1954, 0xFF, 6);
     fn_802EBF38(lbl_804D8ED8 + 0x27B4);
 }
+#pragma global_optimizer reset
 
 void fn_802E8AD0(void *arg0, s32 arg1) {
     void *fn_802E0E18(void *);
