@@ -506,12 +506,14 @@ return lbl_804DC788+(index-1)*0xA4+0x68;
 #pragma global_optimizer reset
 void *fn_802F8904(u32 arg0) {
 extern u8 lbl_804DC788[];
+s32 value;
 u16 i=0; s32 n;
+u8 *base,*p;
 for(n=0;n<5;n++,i++) {
-u8 *base=lbl_804DC788+i*0xA4;
-u8 *p=base+0x68;
+base=lbl_804DC788+i*0xA4;
+p=base+0x68;
 if(base[0x69] && M2C_FIELD(p,s32*,0x6C)==0) {
-u8 value=p[0xD];
+value=p[0xD];
 if(value==arg0) return p;
 if((arg0&1) && (s32)value==(s32)(arg0-1)) { p[0xD]=value+1; return p; }
 }
@@ -1380,6 +1382,52 @@ u16 i;
 for(i=4;i<16;i++) {if(lbl_803D7FE0[i]!=arg0[i]) return 0;}
 return 1;
 }
+
+u8 fn_803029B0(u8 *arg0, u32 arg1, u8 *arg2, u32 arg3) {
+    s32 fn_8021864C(void *, void *, s32);
+    void *memcpy(void *, const void *, u32);
+    extern const u8 lbl_803D7FE0[];
+    u8 a[16];
+    u8 b[16];
+
+    if (arg1 == arg3) {
+        if (arg1 == 2) {
+            return arg0[0] == arg2[0] && arg0[1] == arg2[1];
+        }
+        if (arg1 == 4) {
+            return arg0[0] == arg2[0] && arg0[1] == arg2[1] &&
+                   arg0[2] == arg2[2] && arg0[3] == arg2[3];
+        }
+        return fn_8021864C(arg0, arg2, arg1) == 0;
+    }
+    if (arg1 > arg3) {
+        if (arg1 == 4) {
+            return arg0[0] == 0 && arg0[1] == 0 &&
+                   arg0[2] == arg2[0] && arg0[3] == arg2[1];
+        }
+        memcpy(a, arg0, 0x10);
+        memcpy(b, lbl_803D7FE0, 0x10);
+        if (arg3 == 4) {
+            memcpy(b, arg2, arg3);
+        } else {
+            memcpy(b + 2, arg2, arg3);
+        }
+        return fn_8021864C(a, b, 0x10) == 0;
+    }
+    if (arg3 == 4) {
+        return arg2[0] == 0 && arg2[1] == 0 &&
+               arg2[2] == arg0[0] && arg2[3] == arg0[1];
+    }
+    memcpy(b, arg2, 0x10);
+    memcpy(a, lbl_803D7FE0, 0x10);
+    if (arg1 == 4) {
+        memcpy(a, arg0, arg1);
+    } else {
+        memcpy(a + 2, arg0, arg1);
+    }
+    return fn_8021864C(a, b, 0x10) == 0;
+}
+
 #pragma function_align reset
 u8 fn_80302C24(void *arg0, void *arg1) {
     s32 fn_8021864C(void *, void *, s32);
