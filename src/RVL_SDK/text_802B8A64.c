@@ -4611,6 +4611,8 @@ void fn_802D1B90(s32 arg0) {
     fn_802D33E0((s32) lbl_80419BB4);
 }
 
+#pragma push
+#pragma switch_tables off
 void fn_802D2130(s32 arg0, u8 *arg1) {
     extern u8 lbl_80419158[], lbl_805703D6, lbl_805703D7;
     void fn_802D33E0(s32, ...);
@@ -4668,6 +4670,7 @@ void fn_802D2130(s32 arg0, u8 *arg1) {
         return;
     }
 }
+#pragma pop
 
 void fn_802D25F0(u32 arg0) {
     void fn_802D33E0(s32, ...);
