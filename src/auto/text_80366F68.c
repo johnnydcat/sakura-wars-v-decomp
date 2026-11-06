@@ -9422,6 +9422,7 @@ one:
 
 #pragma push
 #pragma global_optimizer off
+#pragma peephole off
 #pragma cplusplus on
 extern "C" s32 fn_8037ABB4(void *arg0) {
 extern Cmd12 lbl_80439428;
