@@ -267,6 +267,13 @@ typedef struct { s32 f0, f4, f8, fC, f10, f14; } CriStreamInfo;
 
 s32 fn_80242770(s32, s32, s32);
 s32 fn_80272BE8();
+s32 fn_8027A60C(void *);
+static inline BOOL CriIsPlayEnd(void *p, s32 n) {
+    if (fn_8027A60C(p) == 0) return FALSE;
+    if (n == 0) return TRUE;
+    if (M2C_FIELD(p, s32 *, 0x68) == 1 && n == 1 && M2C_FIELD(p, s32 *, 0x978) > M2C_FIELD(p, s32 *, 0x97C)) return TRUE;
+    return FALSE;
+}
 
 static inline void CriSetPlaybackError(void *p, s16 error, s8 state) { M2C_FIELD(p,s16*,0x60)=error; M2C_FIELD(p,s8*,1)=state; }
 typedef struct CriPlaybackStatus { s8 unk0, state, mode; u8 pad3[0x5D]; s16 error; } CriPlaybackStatus;
