@@ -120,6 +120,59 @@ static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
     return 1;
 }
 
+s32 EXIGetID(s32 chan,s32 dev,u32 *id) {
+extern u8 Ecb_804E6320[]; extern s32 IDSerialPort1_80570590;
+s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+s32 EXISelect(s32,s32,s32); s32 EXIImm(s32,s32*,s32,s32,M2C_UNK); s32 EXISync(s32);
+void __OSMaskInterrupts(u32); void SetExiInterruptMask(s32,void*); void *memmove(void*,void*,u32);
+void UnlockedHandler(s32,void*);s32 EXILock(s32,s32,M2C_UNK);s32 EXIDeselect(s32);s32 __EXIProbe(s32);
+u32 cmd; s32 level,err,time; u8 *exi=Ecb_804E6320+(chan<<6);
+if(chan==0 && (u32)dev==2 && IDSerialPort1_80570590){*id=IDSerialPort1_80570590;return 1;}
+if(chan<2 && dev==0){
+ if(!__EXIProbe(chan))return 0;
+ if(M2C_FIELD(exi,s32*,0x20)==((s32*)0x800030C0)[chan]){*id=M2C_FIELD(exi,u32*,0x1C);return M2C_FIELD(exi,s32*,0x20);}
+ if(!EXIAttachInternal(chan,0))return 0;
+ time=((s32*)0x800030C0)[chan];
+}
+level=OSDisableInterrupts();
+err=!EXILock(chan,dev,(chan<2 && dev==0)?(s32)UnlockedHandler:0);
+if(!err){
+ err=!EXISelect(chan,dev,0);
+ if(!err){
+ cmd=0;
+ err|=!EXIImm(chan,(s32*)&cmd,2,1,0);err|=!EXISync(chan);
+ err|=!EXIImm(chan,(s32*)id,4,0,0);err|=!EXISync(chan);
+ err|=!EXIDeselect(chan);
+ }
+ {
+ s32 inner=OSDisableInterrupts();s32 count;void (*callback)(s32,s32);
+ if(!(M2C_FIELD(exi,volatile u32*,0xC)&0x10)){OSRestoreInterrupts(inner);}
+ else {
+ M2C_FIELD(exi,volatile u32*,0xC)&=~0x10;
+ SetExiInterruptMask(chan,exi);
+ count=M2C_FIELD(exi,s32*,0x24);
+ if(count>0){callback=M2C_FIELD(exi,void (**)(s32,s32),0x2C);
+ count--;M2C_FIELD(exi,s32*,0x24)=count;
+ if(count>0)memmove(exi+0x28,exi+0x30,M2C_FIELD(exi,s32*,0x24)<<3);
+ callback(chan,0);}
+ OSRestoreInterrupts(inner);
+ }}
+}
+OSRestoreInterrupts(level);
+if(chan<2 && dev==0){
+ {s32 inner=OSDisableInterrupts();
+ if(!(M2C_FIELD(exi,volatile u32*,0xC)&8)){OSRestoreInterrupts(inner);}
+ else if((M2C_FIELD(exi,volatile u32*,0xC)&0x10) && M2C_FIELD(exi,s32*,0x18)==0){OSRestoreInterrupts(inner);}
+ else{M2C_FIELD(exi,volatile u32*,0xC)&=~8;__OSMaskInterrupts(0x500000U>>(chan*3));OSRestoreInterrupts(inner);}
+ }
+ level=OSDisableInterrupts();
+ err|=time!=((s32*)0x800030C0)[chan];
+ if(!err){M2C_FIELD(exi,u32*,0x1C)=*id;M2C_FIELD(exi,s32*,0x20)=time;}
+ OSRestoreInterrupts(level);
+ if(err)return 0;
+ return M2C_FIELD(exi,s32*,0x20);
+}return !err;
+}
 extern volatile s32 lbl_805704B8;
 
 #pragma cplusplus on
@@ -825,7 +878,6 @@ s32 fn_803039D0(const char *pathPtr) {
     extern char lbl_8056F750[8];
     extern char lbl_804201C8[];
     void OSPanic(const char *, int, const char *, ...);
-    s32 isDir;
     const char *ptr;
     u32 dirLookAt;
     u32 i;
@@ -833,7 +885,8 @@ s32 fn_803039D0(const char *pathPtr) {
     const char *extentionStart;
     BOOL illegal;
     BOOL extention;
-    u32 length;
+    s32 isDir;
+    s32 length;
 
     dirLookAt = lbl_80570478;
 
@@ -888,7 +941,7 @@ s32 fn_803039D0(const char *pathPtr) {
         }
 
         isDir = (*ptr == '\0') ? FALSE : TRUE;
-        length = (u32)(ptr - pathPtr);
+        length = ptr - pathPtr;
 
         for (i = dirLookAt + 1; i < FstStart_80570490[dirLookAt].length;
              i = (FstStart_80570490[i].flagsAndName & 0xFF000000) ? FstStart_80570490[i].length : (i + 1)) {
@@ -2325,8 +2378,7 @@ block=fn_80309270();lbl_80570530=(s32)block;
 if(lbl_805704AC){M2C_FIELD(block,s32*,12)=-1;previous=(void*)lbl_80570530;lbl_80570530=(s32)lbl_804E5D20;callback=M2C_FIELD(previous,void(**)(s32,void*),0x28);if(callback)callback(-1,previous);fn_80307250();return;}
 lbl_80570524=M2C_FIELD(block,u32*,8);
 if(lbl_80570524==32 || lbl_80570524==14 || lbl_80570524==35)lbl_805704B4=0;
-if(!lbl_805704B4)goto motor;
-{
+if(lbl_805704B4){
 state=lbl_805704B4;
 if((u32)(state-6)<=1)goto resume;
 if(state==2)goto case2;
@@ -2349,7 +2401,6 @@ goto done;
 case5:fn_80309DF0(lbl_8057051C,(void(*)(s32,s32))fn_80304B00);
 done:lbl_805704B4=0;return;
 }
-motor:
 if((u32)MotorState_80570510==2)goto motor2;
 if(MotorState_80570510==0)goto motor0;
 goto motorOther;
