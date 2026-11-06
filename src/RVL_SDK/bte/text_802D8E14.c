@@ -9283,6 +9283,7 @@ return 1;
 }
 
 #pragma global_optimizer on
+#pragma global_optimizer off
 void fn_802F3974(void *arg0, s32 arg1, void *arg2) {
 M2C_UNK fn_802D5CB0(s32);
 void fn_802D8D90(void*,s16,s32);
@@ -9345,6 +9346,7 @@ if(p[0x41] && M2C_FIELD(p,u16*,0x4c)<=M2C_FIELD(p,u16*,0x3c)) {
  }
 }
 }
+#pragma global_optimizer reset
 #pragma global_optimizer off
 
 void fn_802F3C40(u16 arg0, void *arg1) {
@@ -14125,7 +14127,7 @@ void fn_802E7454(s32 arg0) {
  }
 }
 
-#pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
  extern u8 lbl_804D8ED8[];
  void *fn_802E0ED0(void *);
@@ -14184,7 +14186,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
  }
  }
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 void fn_802E7B34(s32 arg0, s32 arg1, s32 arg2) {
     void *fn_802E0E18(void *);
     extern u8 lbl_8041C880[];
