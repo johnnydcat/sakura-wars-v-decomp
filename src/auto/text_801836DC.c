@@ -16164,7 +16164,7 @@ void fn_801A5624(void *arg0) {
  void *p;
  void *q;
  s32 index;
- if (((s32 (*)(void *))M2C_FIELD(M2C_FIELD(arg0,void**,0x10),void**,0x6C))(arg0)) {
+ if (ActorCheck23(arg0)) {
  if(M2C_FIELD(arg0,s32*,0x46C)|| (M2C_FIELD(arg0,u32*,0xA4)&0x02000000)) fn_801C8D28(arg0);
  if(M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),void**,4)==arg0 && *fn_801C116C(arg0)==2) {
  dt=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000?lbl_80573584:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
@@ -16687,6 +16687,7 @@ void fn_801A6914(void *arg0) {
 }
 
 #pragma opt_strength_reduction off
+#pragma optimization_level 3
 void fn_801A694C(void *arg0) {
     void fn_801A6BC8(void *, s32);
     void fn_801A6D88(void *);
@@ -27840,7 +27841,7 @@ void fn_801BD6F0(void *arg0) {
     if (temp == M2C_FIELD(arg0, s32 *, 0x94)) {
         if (fn_8019F2E8((u8 *) lbl_8056FFBC + 0x64, temp, 0) == arg0) {
             if (fn_801BD37C(arg0) != 0) {
-                if (!(M2C_FIELD(arg0, u8 *, 0xA5) & 0x40)) {
+                if (!(M2C_FIELD(arg0, u16 *, 0xA4) & 0x40)) {
                     M2C_FIELD(arg0, u32 *, 0xA4) |= 0x400000;
                     p = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL;
                     fn_801A0C20(M2C_FIELD(p, s32 *, 0x48), 0x1C, 0, 1, -1, lbl_805737A0);
@@ -31362,19 +31363,18 @@ s32 fn_801C548C(void *arg0) {
  s32 fn_801C8D28(void *);
  s32 fn_803767F0(void *,void *);
  s32 fn_80377264(void *,void *);
- s32 *count;
- void **out;
  void *actor;
+ struct HitList { s32 n; void *items[1]; } *list;
+ void **out;
  u32 n,i;
  void **p;
  void *other;
- void *global=lbl_8056FFBC;
- actor=M2C_FIELD(global,void **,0x68);
+ actor=M2C_FIELD(lbl_8056FFBC,void **,0x68);
  if(actor && M2C_FIELD(actor,s32 *,0x3B4)==1) {
  s32 enabled=0;
- count=(s32 *)((u8 *)global+0xBB0);
- out=(void **)((u8 *)global+0xBB4);
- *count=0;
+ list=(struct HitList *)((u8 *)lbl_8056FFBC+0xBB0);
+ list->n=0;
+ out=list->items;
  if(lbl_80570010) enabled=M2C_FIELD(lbl_80570010,u32 *,0x58)&1;
  if(enabled) {
  n=M2C_FIELD(lbl_8056FFBC,u32 *,0x3B4);
@@ -31389,7 +31389,7 @@ s32 fn_801C548C(void *arg0) {
  fn_801C8D28(other);
  if(!fn_80377264((u8 *)M2C_FIELD(arg0,void **,0x48)+0x2F64,(u8 *)other+0x278)) continue;
  }
- out[*count]=other; ++*count;
+ out[list->n]=other; list->n++;
  }
  }
  }
