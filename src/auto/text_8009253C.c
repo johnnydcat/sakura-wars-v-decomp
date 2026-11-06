@@ -1,5 +1,9 @@
 /* Functions from 0x8009253C to 0x800954E0, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_803EAAD8[];
+#pragma cplusplus on
+struct EventMachine93E54 { u8 pad[0x70]; void (EventMachine93E54::*handler)(); };
+#pragma cplusplus reset
 
 typedef struct Event80093760 {
     s32 unk0, unk4;
