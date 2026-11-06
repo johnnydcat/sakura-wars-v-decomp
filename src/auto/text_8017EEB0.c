@@ -809,45 +809,27 @@ fn_8009AE54((u8*)arg0+0x29C,&a);
 if (&a.obj != NULL) { obj=a.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } }
 }
 
+#pragma function_align 4
 void fn_80181390(void *arg0) {
-    M2C_UNK fn_8009AE54(void *, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    extern void *lbl_8056FFBC;
-    Variant v;
-    void *obj;
-    s32 count;
-    s32 total;
-    void *item;
-    u32 i;
-
-    total = 0;
-    for (i = 0; i < M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4); i++) {
-        item = ((void **) ((char *) lbl_8056FFBC + 0x228))[i];
-        if (M2C_FIELD(item, s32 *, 0x94) == GetIntValue(arg0)) {
-            total++;
-        }
-    }
-    v.obj = NULL;
-    v.value.i = total;
-    v.type = 0;
-    if (v.obj != NULL) {
-        if (--M2C_FIELD(v.obj, s32 *, 8) == 0) {
-            fn_8037D0E8(NULL, 0);
-        }
-    }
-    v.obj = NULL;
-    M2C_FIELD(arg0, u16 *, 0x2BC) = (u16) (M2C_FIELD(arg0, u16 *, 0x2BC) | 0x80);
-    fn_8009AE54((char *) arg0 + 0x29C, &v);
-    if (((char *) &v + 4 != NULL) && (v.obj != NULL)) {
-        obj = v.obj;
-        count = M2C_FIELD(obj, s32 *, 8) - 1;
-        M2C_FIELD(obj, s32 *, 8) = count;
-        if (count == 0) {
-            fn_8037D0E8(obj, 0);
-        }
-    }
+M2C_UNK fn_8009AE54(void *, void *); M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+extern void *lbl_8056FFBC;
+Variant v; void *obj; s32 count; s32 total; void *item; u32 i;
+total=0;
+for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);i++){
+item=((void**)((char*)lbl_8056FFBC+0x228))[i];
+if(M2C_FIELD(item,s32*,0x94)==GetIntValue(arg0))total++;
 }
-
+v.obj=NULL;v.value.i=total;v.type=0;
+if(v.obj!=NULL){if(--M2C_FIELD(v.obj,s32*,8)==0){fn_8037D0E8(NULL,0);}}
+v.obj=NULL;
+M2C_FIELD(arg0,u16*,0x2BC)=(u16)(M2C_FIELD(arg0,u16*,0x2BC)|0x80);
+fn_8009AE54((char*)arg0+0x29C,&v);
+if(((char*)&v+4!=NULL)&&(v.obj!=NULL)){
+obj=v.obj;count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;
+if(count==0)fn_8037D0E8(obj,0);
+}
+}
+#pragma function_align reset
 void fn_80181490(void *arg0) {
     typedef struct {
         s32 f0;
