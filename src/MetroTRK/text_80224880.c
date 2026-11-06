@@ -2388,9 +2388,10 @@ static inline u8 TRKReadByteAligned(u32 addr) {
 static inline void TRKWriteByteAligned(u32 addr, u8 b) {
     u32 base = addr & ~3;
     u32 offset = addr - base;
+    u32 word = *(u32 *) base;
     u32 mask = 0xFF << ((3 - offset) * 8);
     u32 val = (u32) b << ((3 - offset) * 8);
-    *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
+    *(u32 *) base = (word & ~mask) | (mask & val);
 }
 
 s32 fn_80228114(void) {
@@ -2436,18 +2437,23 @@ s32 fn_80228124(const void *addr, u32 length, s32 readWrite)
 void fn_8022821C(u32 dst, u32 src, s32 n, s32 dstMsr, s32 srcMsr) {
     s32 msr;
     u8 b;
+    u32 s = src;
+    u32 d = dst;
+    s32 sm = srcMsr;
+    s32 dm = dstMsr;
+    s32 count = n;
 
     msr = fn_80228114();
-    while (n != 0) {
-        ((void (*)(s32)) fn_8022811C)(srcMsr);
-        b = TRKReadByteAligned(src);
+    while (count != 0) {
+        ((void (*)(s32)) fn_8022811C)(sm);
+        b = TRKReadByteAligned(s);
         __sync();
-        ((void (*)(s32)) fn_8022811C)(dstMsr);
-        TRKWriteByteAligned(dst, b);
+        ((void (*)(s32)) fn_8022811C)(dm);
+        TRKWriteByteAligned(d, b);
         __sync();
-        src++;
-        dst++;
-        n--;
+        s++;
+        d++;
+        count--;
     }
     ((void (*)(s32)) fn_8022811C)(msr);
 }
