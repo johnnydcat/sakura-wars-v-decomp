@@ -1,5 +1,7 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 count; void *next; void *prev; } VoicePoolList;
+typedef struct { VoicePoolList active, free, pending; u8 initialized; } VoicePool;
 typedef struct BankVoiceInfo {
  s32 type, address;
  u8 attack, decay, sustain, release, hold;
@@ -1411,6 +1413,91 @@ void fn_802977D0(u8 *arg0, u8 *arg1, u32 arg2) {
         }
         arg0[0x24] = 1;
     }
+}
+
+void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+ M2C_UNK __register_global_object(void *, void *, void *);
+ M2C_UNK fn_802B1960(void *, void *);
+ M2C_UNK fn_802B1930(void *, void **, void *);
+ M2C_UNK fn_8035A870(s32);
+ s32 OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(s32);
+ extern u8 lbl_8048BEBC[], lbl_8048BEB0[];
+ extern s8 lbl_80570170;
+ M2C_UNK fn_802B1890(void *, void **);
+ s32 fn_8035A8F0(s32, void *, void *);
+ void *sp14, *sp10, *spC, *sp8;
+ s32 result;
+ u8 *voice, *link;
+ s32 outer, inner, level, level2;
+ u8 *self;
+ u8 *node;
+ void (*callback)(void *, s32, s32);
+ outer=OSDisableInterrupts();
+ inner=OSDisableInterrupts();
+ if(M2C_FIELD(arg0,s32 *,0x18)) {
+ while(M2C_FIELD(arg0,s32 *,0x18)) {
+ { u8 *link=M2C_FIELD(arg0,u8 **,0x1C);
+ callback=M2C_FIELD(link,void (**)(void *,s32,s32),-8);
+ node=link-0x40; }
+ if(callback) callback(node,1,M2C_FIELD(node,s32 *,0x3C));
+ self=lbl_8048BEBC;
+ if(lbl_80570170==0) {
+ M2C_FIELD(self,s32 *,0)=0;
+ M2C_FIELD(self,void **,4)=self+4;
+ M2C_FIELD(self,void **,8)=self+4;
+ M2C_FIELD(self,s32 *,0xC)=0;
+ M2C_FIELD(self,void **,0x10)=self+0x10;
+ M2C_FIELD(self,void **,0x14)=self+0x10;
+ M2C_FIELD(self,s32 *,0x18)=0;
+ M2C_FIELD(self,void **,0x1C)=self+0x1C;
+ M2C_FIELD(self,void **,0x20)=self+0x1C;
+ M2C_FIELD(self,u8 *,0x24)=0;
+ __register_global_object(self,fn_80297730,lbl_8048BEB0);
+ lbl_80570170=1;
+ }
+ level=OSDisableInterrupts();
+ if(M2C_FIELD(node,s32 *,0)) fn_8035A870(M2C_FIELD(node,s32 *,0));
+ fn_80294970(node,-1);
+ level2=OSDisableInterrupts();
+ if(node[0x1D]) { node+=0x40; fn_802B1960(self+0x18,node); }
+ else { node+=0x40; fn_802B1960(self,node); }
+ spC=self+0x10;
+ fn_802B1930(self+0xC,&spC,node);
+ OSRestoreInterrupts(level2);
+ OSRestoreInterrupts(level);
+ }
+ }
+
+ if(!M2C_FIELD(arg0,s32 *,0xC)) { OSRestoreInterrupts(inner); voice=NULL; }
+ else {
+ sp10=M2C_FIELD(arg0,void **,0x10);
+ link=(u8 *)sp10-0x40;
+ fn_802B1890((u8 *)arg0+0xC,&sp10);
+ voice=link;
+ if(link) voice=fn_80294920(link);
+ sp14=(u8 *)arg0+4;
+ fn_802B1930(arg0,&sp14,link+0x40);
+ OSRestoreInterrupts(inner);
+ }
+ if(!voice) { OSRestoreInterrupts(outer); return NULL; }
+ result=fn_8035A8F0(arg1,fn_802952B0,voice);
+ if(!result) {
+ fn_80294970(voice,-1);
+ level2=OSDisableInterrupts();
+ if(voice[0x1D]) { link=voice+0x40; fn_802B1960((u8 *)arg0+0x18,link); }
+ else { link=voice+0x40; fn_802B1960(arg0,link); }
+ sp8=(u8 *)arg0+0x10;
+ fn_802B1930((u8 *)arg0+0xC,&sp8,link);
+ OSRestoreInterrupts(level2);
+ OSRestoreInterrupts(outer);
+ return NULL;
+ }
+ fn_80296F90(voice,result);
+ M2C_FIELD(voice,s32 *,0x38)=arg2;
+ M2C_FIELD(voice,s32 *,0x3C)=arg3;
+ OSRestoreInterrupts(outer);
+ return voice;
 }
 
 void fn_80297B50(void *arg0, void *arg1) {
