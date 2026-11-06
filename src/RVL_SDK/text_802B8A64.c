@@ -32,6 +32,7 @@ extern u32 lbl_805703BC;
 extern s8 lbl_805703C4;
 #pragma push
 #pragma dont_inline off
+static inline u8 *RestoreHeaderCF140(u8 *base) { return base+0xD20; }
 static inline u32 RestoreChecksumCF140(void *data,u32 bytes,u32 initial) {
     u16 *p=(u16*)data;
     u32 sum=initial>>16;
@@ -1141,9 +1142,8 @@ void fn_802BAF50(void) {
     u8 fn_80358E10(void);
     void fn_802BE720();
     void fn_802BA380(void);
-    u16 *f;
     void *timing;
-    s32 mode, level;
+    s32 mode, level, reset;
     u32 tvMode, reg, format, curMode, tvMode2, tv;
     s32 x, maxX;
     u16 active;
@@ -1159,7 +1159,6 @@ void fn_802BAF50(void) {
     if ((*(volatile u16 *)0xCC002002 & 1) == 0) {
         fn_802BAD50(0);
     }
-    f = (u16 *)lbl_80416AD4;
     lbl_805702EC = 0;
     lbl_8057027C = 0;
     lbl_80570278 = 0;
@@ -1169,20 +1168,20 @@ void fn_802BAF50(void) {
     lbl_80570280 = 0;
     lbl_805702E8 = 0;
     lbl_805702E4 = 0;
-    *(volatile u16 *)0xCC00204E = f[0] | (f[1] << 10);
-    *(volatile u16 *)0xCC00204C = (f[1] >> 6) | (f[2] << 4);
-    *(volatile u16 *)0xCC002052 = f[3] | (f[4] << 10);
-    *(volatile u16 *)0xCC002050 = (f[4] >> 6) | (f[5] << 4);
-    *(volatile u16 *)0xCC002056 = f[6] | (f[7] << 10);
-    *(volatile u16 *)0xCC002054 = (f[7] >> 6) | (f[8] << 4);
-    *(volatile u16 *)0xCC00205A = f[9] | (f[10] << 8);
-    *(volatile u16 *)0xCC002058 = f[11] | (f[12] << 8);
-    *(volatile u16 *)0xCC00205E = f[13] | (f[14] << 8);
-    *(volatile u16 *)0xCC00205C = f[15] | (f[16] << 8);
-    *(volatile u16 *)0xCC002062 = f[17] | (f[18] << 8);
-    *(volatile u16 *)0xCC002060 = f[19] | (f[20] << 8);
-    *(volatile u16 *)0xCC002066 = f[21] | (f[22] << 8);
-    *(volatile u16 *)0xCC002064 = f[23] | (f[24] << 8);
+    *(volatile u16 *)0xCC00204E = lbl_80416AD4[0] | ((lbl_80416AD4[1] & 0x3F) << 10);
+    *(volatile u16 *)0xCC00204C = (lbl_80416AD4[1] >> 6) | (lbl_80416AD4[2] << 4);
+    *(volatile u16 *)0xCC002052 = lbl_80416AD4[3] | ((lbl_80416AD4[4] << 10) & 0xFFFFFC00);
+    *(volatile u16 *)0xCC002050 = (lbl_80416AD4[4] >> 6) | (lbl_80416AD4[5] << 4);
+    *(volatile u16 *)0xCC002056 = lbl_80416AD4[6] | ((lbl_80416AD4[7] << 10) & 0xFFFF);
+    *(volatile u16 *)0xCC002054 = (lbl_80416AD4[7] >> 6) | (lbl_80416AD4[8] << 4);
+    *(volatile u16 *)0xCC00205A = lbl_80416AD4[9] | (lbl_80416AD4[10] << 8);
+    *(volatile u16 *)0xCC002058 = lbl_80416AD4[11] | (lbl_80416AD4[12] << 8);
+    *(volatile u16 *)0xCC00205E = lbl_80416AD4[13] | (lbl_80416AD4[14] << 8);
+    *(volatile u16 *)0xCC00205C = lbl_80416AD4[15] | (lbl_80416AD4[16] << 8);
+    *(volatile u16 *)0xCC002062 = lbl_80416AD4[17] | (lbl_80416AD4[18] << 8);
+    *(volatile u16 *)0xCC002060 = lbl_80416AD4[19] | (lbl_80416AD4[20] << 8);
+    *(volatile u16 *)0xCC002066 = lbl_80416AD4[21] | (lbl_80416AD4[22] << 8);
+    *(volatile u16 *)0xCC002064 = lbl_80416AD4[23] | (lbl_80416AD4[24] << 8);
     *(volatile u16 *)0xCC002070 = 0x280;
     lbl_8057026C = (s8)fn_80358D10();
     lbl_8057026E = 0;
@@ -1198,19 +1197,20 @@ void fn_802BAF50(void) {
     M2C_FIELD(lbl_804A66D8, u32 *, 0x24) = mode;
     format = (reg >> 8) & 3;
     M2C_FIELD(lbl_804A66D8, u32 *, 0x28) = format;
-    if (tvMode == 1 && format == 0) {
-        M2C_FIELD(lbl_804A66D8, u32 *, 0x28) = 5;
+    if (tvMode != 5) {
+        if (tvMode == 1 && format == 0) {
+            M2C_FIELD(lbl_804A66D8, u32 *, 0x28) = 5;
+        }
     }
     curMode = M2C_FIELD(lbl_804A66D8, u32 *, 0x28);
-    timing = fn_802BAC30(M2C_FIELD(lbl_804A66D8, u32 *, 0x24) + (curMode != 3 ? curMode : 0) * 4);
+    timing = fn_802BAC30(M2C_FIELD(lbl_804A66D8, u32 *, 0x24) + ((curMode == 3) ? 0 : curMode) * 4);
     M2C_FIELD(lbl_804A6660, u16 *, 2) = reg;
     M2C_FIELD(lbl_804A66D8, void **, 0x54) = timing;
     lbl_805702B4 = timing;
     CurrTvMode_805702B0 = curMode;
     M2C_FIELD(lbl_804A66D8, u16 *, 4) = 0x280;
-    active = M2C_FIELD(timing, u16 *, 2);
-    M2C_FIELD(lbl_804A66D8, u16 *, 6) = (active * 2) & 0xFFFE;
-    M2C_FIELD(lbl_804A66D8, s16 *, 0) = (0x2D0 - 0x280) / 2;
+    M2C_FIELD(lbl_804A66D8, u16 *, 6) = (M2C_FIELD(timing, u16 *, 2) * 2) & 0xFFFE;
+    M2C_FIELD(lbl_804A66D8, s16 *, 0) = (0x2D0 - M2C_FIELD(lbl_804A66D8, u16 *, 4)) / 2;
     M2C_FIELD(lbl_804A66D8, u16 *, 2) = 0;
     x = M2C_FIELD(lbl_804A66D8, s16 *, 0) + lbl_8057026C;
     maxX = 0x2D0 - M2C_FIELD(lbl_804A66D8, u16 *, 4);
@@ -1225,6 +1225,7 @@ void fn_802BAF50(void) {
     adjustedY = y > parity ? y : parity;
     py = M2C_FIELD(lbl_804A66D8, u16 *, 2);
     ph = M2C_FIELD(lbl_804A66D8, u16 *, 6);
+    active = M2C_FIELD(timing, u16 *, 2);
     limit = (s16)active * 2 - parity;
     origin = yo + (s16)py;
     top = origin - parity;
@@ -1236,8 +1237,7 @@ void fn_802BAF50(void) {
     M2C_FIELD(lbl_804A66D8, u16 *, 0xE) = M2C_FIELD(lbl_804A66D8, u16 *, 0x18) - VINegativePart(top2) / divisor;
     M2C_FIELD(lbl_804A66D8, u16 *, 0x10) = M2C_FIELD(lbl_804A66D8, u16 *, 0x1C) + VINegativePart(top) / divisor - VINegativePart(bottom2) / divisor;
     M2C_FIELD(lbl_804A66D8, u16 *, 0x12) = 0x280;
-    active = M2C_FIELD(timing, u16 *, 2);
-    M2C_FIELD(lbl_804A66D8, u16 *, 0x14) = (active * 2) & 0xFFFE;
+    M2C_FIELD(lbl_804A66D8, u16 *, 0x14) = (M2C_FIELD(timing, u16 *, 2) * 2) & 0xFFFE;
     M2C_FIELD(lbl_804A66D8, u16 *, 0x16) = 0;
     M2C_FIELD(lbl_804A66D8, u16 *, 0x18) = 0;
     M2C_FIELD(lbl_804A66D8, u16 *, 0x1A) = 0x280;
@@ -1291,9 +1291,11 @@ void fn_802BAF50(void) {
     lbl_805702D8 = 0;
     lbl_8057024C = 1;
     lbl_80570264 = 0;
+    reset = 1;
     (void)*(volatile s32 *)&lbl_805702E0;
     if (fn_80358E10() == 0) {
-        lbl_805702E0 = 0;
+        reset = 0;
+        lbl_805702E0 = reset;
         oldDc = lbl_805702DC;
         lbl_805702DC = 0;
         fn_802BE720(oldDc);
