@@ -1769,7 +1769,7 @@ s32 fn_802DBDE4(u16 *arg0) {
 #pragma dont_inline on
 void fn_802DBEAC(void) {
     M2C_UNK memset(void *, s32, s32);
-    void fn_802DBF2C(void);
+    void fn_802DBF2C(u8,u8,u8,void*);
     void fn_802DC62C(void *, u8, u16, u8);
     s32 fn_802E46A0(u8, u8 *, void *);
     memset(lbl_804D8C78, 0, 0x2E);
