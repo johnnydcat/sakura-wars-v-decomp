@@ -10806,7 +10806,7 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  bytes=total*M2C_FIELD(arg0,s32*,0x10);
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
- if(bytes>limit) {
+ if(limit<bytes) {
  excess=bytes-limit;
  tail=M2C_FIELD(arg0,u8**,8)+size-excess;
  memset(tail,0,excess);
@@ -35789,6 +35789,7 @@ void fn_8027F514(void) {
 
 }
 
+#pragma global_optimizer off
 s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
     s32 spC;
     s32 sp8;
