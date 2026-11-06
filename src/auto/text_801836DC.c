@@ -12224,7 +12224,7 @@ void fn_801A3E08(s32 arg0, s32 arg1) {
 
 void fn_801A47CC(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
-    M2C_UNK fn_801A4820();
+    void fn_801A4820(void *);
     extern const char lbl_803C2E68[];
 
     fn_801A4820(arg0);
