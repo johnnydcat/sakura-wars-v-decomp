@@ -3027,12 +3027,6 @@ void fn_802A0990(void *arg0) {
 }
 
 #pragma cplusplus on
-struct FxChannelHost {
-    virtual void slot0();
-    virtual void *acquire(void *owner);
-    virtual void slot2();
-    virtual s32 getCount();
-};
 extern "C" s32 fn_80299C00(FxObj *);
 extern "C" M2C_UNK fn_8029F7C0(void *, s32, s32, s32, s32);
 extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
