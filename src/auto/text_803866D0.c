@@ -253,6 +253,13 @@ static inline s32 StrAppendBuffer(s32 *out, s32 rep, char *data, s32 length) {
     if (rep == 0) return fn_803ACD98(out, data, length, 0);
     return fn_803ACF1C(out, rep, data, length);
 }
+static inline void StrNode_init(s32 *node, const char *str, s32 index) {
+ s32 fn_803ACD98(); unsigned long strlen(const char *);
+ u32 flag = str != NULL; s32 len, res;
+ if(flag) flag = *str != 0;
+ if(flag) { len=strlen(str); if(str==NULL || len<=0) res=0; else res=fn_803ACD98(node,str,len,0); } else res=0;
+ node[0]=res; node[1]=0; node[2]=index;
+}
 static inline s32 *StrNode_new(const char *str, void *owner) {
     void *fn_8000D760(s32);
     s32 fn_803ACD98();
@@ -3656,7 +3663,7 @@ h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**
 for(i=0,off=0;i<M2C_FIELD(data,s16*,6);i++,off+=16) {
 u8 *p=M2C_FIELD(data,u8**,24)+off;
 h3=M2C_FIELD(p,s16*,0); M2C_FIELD(p,s16*,0)=__lhbrx(&h3,0);
-for(j=0;j<14;j++) { p[j+2]=*&p[j+2]; }
+for(j=0;j<14;j++) { p[j+2]=p[j+2]; }
 }
 *(void**)arg0=data; M2C_FIELD(arg0,void**,4)=arg1;
 return 1;
@@ -12324,7 +12331,7 @@ void fn_803A0088(void) {
     u8 sp18[16], sp8[16];
     u32 size;
     s32 lo, hi;
-    s32 base, remaining;
+    register s32 base, remaining;
     DVDInit(); fn_802BAF50(); fn_802BB4A0();
     lo=OSGetMEM1ArenaLo(); hi=OSGetMEM1ArenaHi(); size=hi-lo;
     fn_8021AAB4(lbl_803DB890,lo,hi,size,size>>20);
@@ -19519,10 +19526,10 @@ s32 fn_803AE4B4(void *arg0, void *arg1) {
     s32 fn_8021C530(u8 *, s32);
     unsigned long strlen(const char *);
     extern u8 *lbl_8056FC10;
+    register s32 *node;
     s32 *slot;
     s32 hash;
     s32 *p;
-    s32 *node;
 #define str ((const char *)arg1)
 
     if (str[0] == 0) {
@@ -19555,7 +19562,7 @@ s32 fn_803AE4B4(void *arg0, void *arg1) {
     }
     {
         u8 *empty = lbl_8056FC10;
-        while (p = (s32 *)node[0], (u32)(fn_8021C530(p ? (u8 *)p + 0xC : empty, (s32)str) != 0) == 1) {
+        while (p = (s32 *)node[0], StrNodeDifferent(p ? (u8 *)p + 0xC : empty, (s32)str)) {
             if (node[1] == 0) {
                 s32 *nn = fn_8000D760(0xC);
                 if (nn != NULL) {
