@@ -3977,7 +3977,7 @@ extern u8 lbl_8041BF40[];
 u8 *p=0,*packet;u16 flags,a,b;s32 both;
 packet=fn_802D5BC0(2);
 if(!packet){if(lbl_804D8ED8[0x27c0]>=1)fn_802D8780((void*)0xd0000,lbl_8041BF40);return;}
-if(arg0<3)p=lbl_804D8ED8+arg0*0x34+0x1854;
+if(arg0<3)p=(u8*)((u32)lbl_804D8ED8+arg0*0x34)+0x1854;
 if(arg1){
 if(p)M2C_FIELD(p,u16*,8)=(M2C_FIELD(p,u16*,8)==2);
 if(!lbl_804D8ED8[0x1908])fn_802EBAB8(packet,arg2,arg1);
@@ -3985,7 +3985,7 @@ else fn_802EC640(packet,arg2,arg1);return;
 }
 fn_802E0804(1);M2C_FIELD(p,u16*,8)=3;
 if(lbl_804D8ED8[0x1908] && p[0x2e]==2){
-if(arg3)*(BteSyncOptions*)(p+0x14)=*arg3;
+if(arg3){M2C_FIELD(p,u64*,0x14)=M2C_FIELD(arg3,u64*,0);M2C_FIELD(p,u64*,0x1c)=M2C_FIELD(arg3,u64*,8);}
 a=M2C_FIELD(lbl_804D8ED8,u16*,0x1904);M2C_FIELD(p,u16*,0x20)=a;
 b=M2C_FIELD(lbl_804D8ED8,u16*,0x656);both=a&b;flags=both&0x3f;
 if(!(both&0x38))flags|=8;
@@ -4354,7 +4354,7 @@ void fn_802E6288(u8 arg0, void *arg1, u8 arg2) {
 #pragma scheduling 7400
 void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
     M2C_UNK fn_802D8E00(void *);
-    void fn_802EBD54(void *, u8, void *);
+    s32 fn_802EBD54(void *, u8, void *);
     s32 fn_802EBF38(void *);
     M2C_UNK memset(void *, s32, s32);
     void *temp_r3;
