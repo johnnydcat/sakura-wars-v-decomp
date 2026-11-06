@@ -31100,7 +31100,7 @@ s32 fn_8005A31C(void) {
 
 #pragma dont_inline off
 void fn_8005A324(void *arg0) {
-LoadVec3_8005F2E4(arg0, M2C_FIELD(arg0, f32 **, 0x2C));
+LoadVec3_8005A324(arg0,M2C_FIELD(arg0,f32**,0x2C));
 }
 #pragma dont_inline reset
 
