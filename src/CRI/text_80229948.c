@@ -6575,10 +6575,10 @@ void fn_802332A0(s32 arg) {
  }
  }
  if(M2C_FIELD(arg0,void**,8)!=0 && fn_8022F074(M2C_FIELD(arg0,void**,8))==4) {
- ((CriPlaybackStatus*)arg0)->error = -1; ((CriPlaybackStatus*)arg0)->state = 6;
+ arg=-1; state=6; M2C_FIELD(arg0,s16*,0x60)=arg;M2C_FIELD(arg0,s8*,1)=state;
  }
  if(M2C_FIELD(arg0,void**,0x94)!=0 && fn_80240A34(M2C_FIELD(arg0,void**,0x94))==3) {
- ((CriPlaybackStatus*)arg0)->error = -1; ((CriPlaybackStatus*)arg0)->state = 6;
+ arg=-1; state=6; M2C_FIELD(arg0,s16*,0x60)=arg;M2C_FIELD(arg0,s8*,1)=state;
  }
 }
 #pragma opt_lifetimes reset
@@ -10724,7 +10724,7 @@ s32 params[5]; u8 *base=(u8*)lbl_80454E30; u32 i; void *found; s32 len; u8 *entr
 if(!arg0) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2569,0); return -1; }
 if(!arg1) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2606,0); return -1; }
 len=strlen((s8*)arg0); entry=base+0x150; i=0;
-for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {found=M2C_FIELD(base+0x150,void**,i*16);break;} i++;entry+=16;if(i>=32) {found=0;break;} }
+for(;;) { if(fn_8021C64C((void*)arg0,(s8*)entry+4,len)==0) {found=((void**)(base+0x150))[i*4];break;} i++;entry+=16;if(i>=32) {found=0;break;} }
 if(!found) { if(M2C_FIELD(base,void**,0)) ((void(*)(s32,const u8*,s32))M2C_FIELD(base,void**,0))(M2C_FIELD(base,s32*,4),lbl_803CC7D0+2643,0); return -1; }
 memset(params,0,20);params[1]=arg1;
 if(M2C_FIELD(found,void**,0x60)) return ((s32(*)(void*,s32,s32,s32))M2C_FIELD(found,void**,0x60))(params,3,0,0);
@@ -25903,8 +25903,8 @@ void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
  s32 i,j;
- CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
  const f64 *c=lbl_803D1648;
+ CriCoefficientTables *t=(CriCoefficientTables*)lbl_80473E58;
  f64 *products;
  s16 *scaled1,*scaled2;
  t->handle=fn_8026C168();
@@ -34340,7 +34340,13 @@ s32 fn_8027CC84(void *arg0) {
         fn_802709C0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), 0);
         result = 0;
     } else {
-        if (state != 4 || (v = fn_80280C78(arg0, 7, 7, NULL, 0)) == 0) {
+        if (state == 4) {
+            v = fn_80280C78(arg0, 7, 7, NULL, 0);
+            if (v == 0) {
+                goto set1;
+            }
+        } else {
+        set1:
             M2C_FIELD(arg0, s32 *, 0x54) = 1;
             v = 0;
             M2C_FIELD(arg0, s32 *, 0x58) = 1;
@@ -35819,7 +35825,6 @@ void fn_8027F514(void) {
 
 }
 
-#pragma scheduling off
 s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
     s32 spC;
     s32 sp8;
