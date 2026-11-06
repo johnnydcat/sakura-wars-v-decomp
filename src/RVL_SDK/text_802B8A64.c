@@ -2465,7 +2465,6 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 #pragma global_optimizer off
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
-    void *q;
     s16 v;
 
     M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) | data[1]) & 0x9F1F;
@@ -2473,19 +2472,19 @@ void fn_802CA290(u8 chan, u8 *data, void *out) {
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
     M2C_FIELD(p, s32 *, 0x848) = (data[1] >> 7) & 1;
-    q = lbl_804A6CD0[chan];
+    p = lbl_804A6CD0[chan];
     v = data[3] << 2;
     v = v & ~3;
     v = v | ((data[1] >> 5) & 3);
-    M2C_FIELD(out, s16 *, 2) = v - M2C_FIELD(q, s16 *, 0x874);
+    M2C_FIELD(out, s16 *, 2) = v - M2C_FIELD(p, s16 *, 0x874);
     v = data[4] << 2;
     v = v & ~3;
     v = v | ((data[2] >> 4) & 2);
-    M2C_FIELD(out, s16 *, 4) = v - M2C_FIELD(q, s16 *, 0x876);
+    M2C_FIELD(out, s16 *, 4) = v - M2C_FIELD(p, s16 *, 0x876);
     v = data[5] << 2;
     v = v & ~3;
     v = v | ((data[2] >> 5) & 2);
-    M2C_FIELD(out, s16 *, 6) = v - M2C_FIELD(q, s16 *, 0x878);
+    M2C_FIELD(out, s16 *, 6) = v - M2C_FIELD(p, s16 *, 0x878);
 }
 #pragma global_optimizer reset
 
@@ -3236,7 +3235,7 @@ void fn_802D11F0(u8 *dev) {
 #pragma global_optimizer off
 void fn_802D1310(u8 *arg0) {
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);s32 fn_8021864C(void*,void*,s32);
- u8 *scan;u8 *slot;s32 offset;s32 level;u8 *base;u8 *node;s32 i;
+ u8 *scan;u8 *slot;s32 offset;s32 level;u8 *base;u8 *node;register s32 i;
  base=lbl_804AA480;
  level=OSDisableInterrupts();scan=base;
  for(i=0;i<6;i++,scan+=12){
@@ -3259,12 +3258,12 @@ void fn_802D1310(u8 *arg0) {
 void fn_802D15A0(u8 *dev) {
  s32 fn_8021864C(void *,void *,s32);
  M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
- s32 i;
+ u8 **entry;
  u8 *base=lbl_804AA480;
  M2C_UNK level;
- u8 *scan;
- u8 **entry;
  u8 *row; s32 offset;
+ u8 *scan;
+ s32 i;
  level=OSDisableInterrupts();
  for(i=0,scan=base;i<10;i++,scan+=12) {
  if(fn_8021864C(*(u8**)(scan+0x6C)+0x40,dev+0x40,6)==0) {
@@ -3299,13 +3298,13 @@ level=OSDisableInterrupts();
 for(i=0;i<10;i++){
 if(fn_8021864C(ENT(i)[0]+0x40,dev+0x40,6)==0){
 if(fn_8021864C(**(u8 ***)(base+0x68)+0x40,ENT(i)[0]+0x40,6)!=0){
-((u8 **)ENT(i)[2])[1]=ENT(i)[1];
-if(fn_8021864C(**(u8 ***)(base+0x64)+0x40,ENT(i)[0]+0x40,6)==0) *(u8 **)(base+0x64)=ENT(i)[2];
-else ((u8 **)ENT(i)[1])[2]=ENT(i)[2];
-ENT(i)[1]=*(u8 **)(base+0x68);
+((u8 **)M2C_FIELD(base+i*12,u8 **,116))[1]=M2C_FIELD(base+i*12,u8 **,112);
+if(fn_8021864C(**(u8 ***)(base+0x64)+0x40,ENT(i)[0]+0x40,6)==0) *(u8 **)(base+0x64)=M2C_FIELD(base+i*12,u8 **,116);
+else ((u8 **)M2C_FIELD(base+i*12,u8 **,112))[2]=M2C_FIELD(base+i*12,u8 **,116);
+M2C_FIELD(base+i*12,u8 **,112)=*(u8 **)(base+0x68);
 (*(u8 ***)(base+0x68))[2]=(u8 *)ENT(i);
 *(u8 ***)(base+0x68)=ENT(i);
-ENT(i)[2]=NULL;
+M2C_FIELD(base+i*12,u8 **,116)=NULL;
 }
 break;
 }
@@ -3357,6 +3356,32 @@ void fn_802D25F0(u32 arg0) {
         OSReport((const char *) lbl_80419FAC);
     }
 }
+
+#pragma dont_inline on
+void fn_802D29A0(u8 *arg0,s32 arg1,s32 arg2,u8 arg3) {
+ void fn_802D33E0(s32,...);
+ s32 fn_8021864C(void*,void*,s32);
+ extern u8 lbl_80419158[];
+ u8 *base=lbl_80419158;
+ u8 *p;
+ fn_802D33E0((s32)(base+0x1054));
+ fn_802D33E0((s32)(base+0x1078),arg3);
+ p=fn_802D1110(arg0);
+ if(!p){
+ p=lbl_804AACD8;
+ if(fn_8021864C(p+0x40,arg0,6)!=0){
+ fn_802D33E0((s32)(base+0x108C));
+ fn_802D33E0((s32)(base+0x10D0),arg0[0],arg0[1],arg0[2],arg0[3],arg0[4],arg0[5],arg1);
+ return;
+ }
+ }
+ switch(arg1) {
+ case 0:p[0x59]=8;break;
+ case 2:p[0x59]=9;break;
+ }
+ fn_802D33E0((s32)(base+0x10D0),p[0x40],p[0x41],p[0x42],p[0x43],p[0x44],p[0x45],p[0x59]);
+}
+#pragma dont_inline reset
 
 s32 fn_802D2AD0(u32 arg0) {
     s32 OSDisableInterrupts(void);
@@ -3733,10 +3758,11 @@ s32 fn_802D4630(void *arg0) {
     OSRestoreInterrupts(state);
 }
 
+#pragma global_optimizer off
 void fn_802D4D40(void *arg0) {
 M2C_UNK memset(void*,s32,s32);
-u32 i,j;
-u8 *a,*b,*c,*d,*e;
+u8 *a,*b,*c,*e,*d;
+u32 j,i;
 i=0;a=arg0;b=arg0;c=arg0;
 do {
 if(M2C_FIELD(a,void**,0)) memset(M2C_FIELD(a,void**,0),0,M2C_FIELD(arg0,u32*,0x1C)*4);
@@ -3755,6 +3781,7 @@ if(M2C_FIELD(a,void**,0xC8)) memset(M2C_FIELD(a,void**,0xC8),0,M2C_FIELD(a,u32*,
 i++;b+=12;c+=8;a+=4;
 }while(i<3);
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer off
 void fn_802D4E70(void *arg0) {
