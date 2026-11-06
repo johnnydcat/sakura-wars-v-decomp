@@ -75,11 +75,6 @@ struct VarTmp08BB0 {
         return 0;
     }
 };
-static inline VarTmp08BB0 GetVar08BB0(s32 id) {
-    VarTmp08BB0 t;
-    fn_800A6B68(&t.data, 0, id);
-    return t;
-}
 #pragma cplusplus reset
 
 static inline void InitVariant087B0(Variant *v, s32 value) {
