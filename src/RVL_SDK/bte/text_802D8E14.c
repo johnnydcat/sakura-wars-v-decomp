@@ -1898,6 +1898,72 @@ M2C_FIELD(arg0,u16*,0x10)=0;
 fn_802D9560(&packet);
 }
 
+#pragma push
+#pragma global_optimizer off
+void fn_802DD714(u8 *arg0, u8 *arg1) {
+    void fn_802D8E14(void *, void *);
+    void fn_802D8FDC(s32, s32, s32);
+    void fn_802D9560(void **);
+    void fn_802DEA70(u8 *);
+    void fn_802DEC00(void);
+    u8 fn_802EE8FC(void);
+    s32 fn_802EEB70(u32);
+    u8 fn_802EEDDC();
+    M2C_UNK memset(void *, s32, s32);
+    extern u8 lbl_804D8CA8[];
+    struct { u8 status; u8 idx; } res = {0};
+    u8 buf[8];
+    u8 st;
+    u32 reason;
+    u8 evt;
+    u8 i;
+
+    evt = 3;
+    reason = M2C_FIELD(arg1, u32 *, 8);
+    if (arg0[0x17]) {
+        evt = 0xD;
+    }
+    res.idx = arg0[0x16];
+    res.status = M2C_FIELD(arg1, u32 *, 8);
+    if (!(reason & 0x700) && reason != 0xF && reason != 0xE && arg0[0x1A] == 0) {
+        buf[7] = arg0[0x16];
+        buf[6] = (reason == 0xF) ? 0xC : 6;
+        fn_802D8E14(buf, arg0 + 8);
+        fn_802EEDDC(arg0[0x16]);
+        M2C_FIELD(lbl_804D8CA8, void (**)(u8, void *), 0x224)(2, buf);
+        fn_802DEC00();
+        return;
+    }
+    ((void (*)(u8, u8))fn_802D33C0)(arg0[0x16], arg0[0x15]);
+    fn_802D8FDC(0x17, arg0[0x15], (s32)(arg0 + 8));
+    lbl_804D8CA8[0x22D]--;
+    arg0[0x1A] = 0;
+    if (res.status) {
+        res.status = 6;
+    }
+    M2C_FIELD(lbl_804D8CA8, void (**)(u8, void *), 0x224)(evt, &res);
+    if (arg0[0x17]) {
+        fn_802EEB70(arg0[0x16]);
+        fn_802DEA70(arg0);
+    }
+    fn_802DEC00();
+    arg0[0x17] = 0;
+    M2C_FIELD(arg0, u16 *, 0x10) = 0;
+    if (lbl_804D8CA8[0x22D] == 0 && lbl_804D8CA8[0x22E] != 0) {
+        st = 0;
+        if (fn_802EE8FC()) {
+            st = 6;
+        }
+        for (i = 0; i < 16; i++) {
+            fn_802D9560((void **)(lbl_804D8CA8 + i * 32 + 0x14));
+        }
+        fn_802D9560((void **)(lbl_804D8CA8 + 0x228));
+        M2C_FIELD(lbl_804D8CA8, void (**)(u8, void *), 0x224)(1, &st);
+        memset(lbl_804D8CA8, 0, 0x230);
+    }
+}
+#pragma pop
+
 void fn_802DD914(s32 arg0) {
  extern u8 lbl_804D8CA8[];
  M2C_FIELD(lbl_804D8CA8, void (**)(s32,s32),0x224)(10,arg0);
@@ -9593,7 +9659,7 @@ void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802FA854(void *arg0,u32 arg1,void *arg2) {
 extern u8 lbl_804DC788[],lbl_8041F494[],lbl_8041F6B8[];
 M2C_UNK fn_802FD1EC(void*,s32);
