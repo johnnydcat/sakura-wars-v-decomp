@@ -546,6 +546,10 @@ struct VObj10 {
     virtual void v10();
     virtual void v11();
 };
+extern "C" s32 fn_80092BDC(s32, u32);
+static inline s32 PadTrigger(u32 mask) {
+    return fn_80092BDC(0, mask);
+}
 static inline void ReleaseVObj10(VObj10 **slot) {
     if (*slot != 0) {
         (*slot)->v11();
