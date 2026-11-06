@@ -143,7 +143,6 @@ extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
 extern void *lbl_80570A60;
 typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
 typedef struct { u32 words[9]; f32 distance; u32 id, tag; u32 triangle[12]; } HitRecord60;
-typedef struct { u32 reserved[4]; u32 count; u32 reserved14; u32 offset; } HitMeshHeader;
 #pragma cplusplus on
 class HitTest { public: virtual s32 test(void *); };
 #pragma cplusplus reset
@@ -7196,7 +7195,7 @@ void fn_80373558(void) {
     fn_803540A0((s32)lbl_80510138);
 }
 
-#pragma use_lmw_stmw on
+#pragma global_optimizer on
 void fn_803735D4(void) {
 void fn_80354900(u64);
 s32 fn_80353460(s32);
@@ -7208,13 +7207,11 @@ extern void *lbl_80570A4C;
 extern s32 lbl_80570A50;
 s32 busy;
 s32 i;
-s32 n;
 fn_803540A0((s32)lbl_80510138);
-n=512;
 busy=1;
 while(busy) {
 busy=0;
-for(i=0;i<n;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
+for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
 lbl_80570A50=0;
@@ -7222,7 +7219,6 @@ while(!fn_80353460((s32)lbl_80510138))
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 fn_8037D0E8((s32)lbl_80570A4C,0);
 }
-#pragma use_lmw_stmw reset
 
 static inline s32 fn_80373770_init(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8000D760(s32);
@@ -15309,16 +15305,16 @@ s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
  return 0;
 }
 #pragma cplusplus on
-extern "C" s32 fn_803838E4(void *arg0, const void *arg1) {
+extern "C" s32 fn_803838E4(void *arg0, void *arg1) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
-u32 count=((const u32 *)arg1)[4];
+u32 count=M2C_FIELD(arg1,u32*,0x10);
 f32 *tri;
 u32 i;
 HitRecord60 *dst;
 lbl_80570AC0=0;
 i=0;
-tri=(f32*)((const u8*)arg1+((const u32 *)arg1)[6]*16);
+tri=(f32*)((u8*)arg1+M2C_FIELD(arg1,u32*,0x18)*16);
 for(;i<count;tri+=12,i++) {
 if(((HitTest*)arg0)->test(tri)) {
 f32 v11;
