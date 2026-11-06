@@ -435,6 +435,33 @@ typedef struct {
     s32 start;
     s32 size;
 } BufRange;
+#pragma push
+#pragma dont_inline off
+static inline s32 CopyPacket_802739F4(s32 obj,s32 arg1,s32 size) {
+extern s32 lbl_80477F28[];
+void fn_8026C190(void*,const void*,u32);
+BufRange first,second;
+s32 remaining;
+if(((s32(*)(s32,s32))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x24))(obj,0)<size) remaining=0;
+else {
+((void(*)(s32,s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x18))(obj,0,size,&first);
+fn_8026C190((void*)first.start,(void*)arg1,first.size);
+((void(*)(s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x20))(obj,1,&first);
+if(first.size==0) remaining=0;
+else {
+remaining=size-first.size;arg1+=first.size;
+if(remaining>0) {
+((void(*)(s32,s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x18))(obj,0,remaining,&second);
+fn_8026C190((void*)second.start,(void*)arg1,second.size);
+((void(*)(s32,s32,void*))M2C_FIELD(M2C_FIELD(obj,void**,0),void**,0x20))(obj,1,&second);
+if(second.size!=remaining) lbl_80477F28[0]++;
+}
+remaining=1;
+}
+}
+return remaining;
+}
+#pragma pop
 typedef struct {
     u8 pad[0xD2C];
     BufRange range;
