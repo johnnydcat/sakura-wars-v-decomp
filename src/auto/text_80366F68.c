@@ -9353,7 +9353,7 @@ if(slope[2]*x[3]+intercept[2]<y[3]) return 0;
 return 1;
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 s32 fn_80378D00(void *p0, void *p1, f32 *p2) {
 f32 fn_8039DF18(f32);
 f32 fn_80377D60(s32,s32,void *,void *);
@@ -9381,9 +9381,9 @@ M2C_UNK fn_803A1010(void *,void *);
     f32 temp_f1_7;
     f32 temp_f1_8;
     f32 temp_f1_9;
-    f32 var_f31;
-    f32 temp_f30;
     f32 temp_f29;
+    f32 temp_f30;
+    f32 var_f31;
     f32 temp_f2;
     f32 temp_f2_2;
     f32 temp_f2_3;
@@ -9460,7 +9460,7 @@ M2C_UNK fn_803A1010(void *,void *);
         if (lbl_805757B0 < var_f31) {
                 if (var_f31 <= lbl_805757B4) {
                 if (fn_803788CC(&points[0], arg1) != 0) {
-                    if (arg2 != NULL) {
+                    if ((s32)arg2 != 0) {
                         *arg2 = lbl_805757B0;
                     }
                     return 1;
@@ -9470,21 +9470,19 @@ M2C_UNK fn_803A1010(void *,void *);
             }
         }
         var_r31 = 2;
-        points[0] = M2C_FIELD(arg0,f32 *,0x0);
-        points[1] = M2C_FIELD(arg0,f32 *,0x4);
-        points[2] = M2C_FIELD(arg0,f32 *,0x8);
-        points[4] = M2C_FIELD(arg0,f32 *,0x10);
-        points[5] = M2C_FIELD(arg0,f32 *,0x14);
-        points[6] = M2C_FIELD(arg0,f32 *,0x18);
+        {
+        f32 a=M2C_FIELD(arg0,f32 *,0), b=M2C_FIELD(arg0,f32 *,4), c=M2C_FIELD(arg0,f32 *,8);
+        f32 d=M2C_FIELD(arg0,f32 *,16), e=M2C_FIELD(arg0,f32 *,20), f=M2C_FIELD(arg0,f32 *,24);
+        points[0]=a; points[1]=b; points[2]=c; points[4]=d; points[5]=e; points[6]=f;
+        }
 block_25:
-        if (arg2 != NULL) {
+        if ((s32)arg2 != 0) {
             var_f31 = lbl_805757B0;
             var_r25 = &points[0];
             temp_f30 = lbl_805757C0;
             var_r30 = 0;
             temp_f29 = lbl_805757B4;
-loop_62:
-            if (var_r30 < var_r31) {
+            for (; var_r30 < var_r31; var_r30++, var_r25 += 4) {
                 var_r24 = &edges[0][0];
                 var_r21_2 = arg1;
                 var_r22 = var_r24;
@@ -9534,9 +9532,10 @@ loop_62:
                 }
                 temp_f2 = M2C_FIELD(arg0,f32 *,0x10);
                 temp_f1 = M2C_FIELD(arg0,f32 *,0x14);
+                temp_f0=M2C_FIELD(arg0,f32 *,0x18);
                 testRay[0] = temp_f2;
                 testRay[1] = temp_f1;
-                testRay[2] = M2C_FIELD(arg0,f32 *,0x18);
+                testRay[2] = temp_f0;
                 fn_80377A4C(&testRay[0], &plane[0], &hit[0]);
                 if (fn_803788CC(&hit[0], arg1) != 0) {
                     distances[4] = fn_803778A8((f32 *)(arg0 + 0x10), &plane[0], 0);
@@ -9554,36 +9553,15 @@ loop_62:
                 if (var_r30 == 0) {
                     *arg2 = distances[7];
                 }
-                var_r3 = &distances[7];
-                var_ctr = 2;
-                do {
-                    temp_f1_3 = M2C_FIELD(var_r3,f32 *,0x0);
-                                if ((temp_f1_3 >= var_f31) && (temp_f1_3 < *arg2)) {
-                        *arg2 = temp_f1_3;
-                    }
-                    temp_f1_4 = M2C_FIELD(var_r3,f32 *,-0x4);
-                                if ((temp_f1_4 >= var_f31) && (temp_f1_4 < *arg2)) {
-                        *arg2 = temp_f1_4;
-                    }
-                    temp_f1_5 = M2C_FIELD(var_r3,f32 *,-0x8);
-                                if ((temp_f1_5 >= var_f31) && (temp_f1_5 < *arg2)) {
-                        *arg2 = temp_f1_5;
-                    }
-                    temp_f1_6 = M2C_FIELD(var_r3,f32 *,-0xC);
-                                if ((temp_f1_6 >= var_f31) && (temp_f1_6 < *arg2)) {
-                        *arg2 = temp_f1_6;
-                    }
-                    var_r3 -= 4;
-                    var_ctr -= 1;
-                } while (var_ctr != 0);
-                var_r25 += 4;
-                var_r30 += 1;
-                goto loop_62;
+                for (var_r21_3=7;var_r21_3>=0;--var_r21_3) {
+                    f32 d=distances[var_r21_3];
+                    if(d>=var_f31 && d<*arg2) *arg2=d;
+                }
             }
         }
         goto block_73;
     }
-    if (arg2 != NULL) {
+    if ((s32)arg2 != 0) {
         temp_f5_2 = M2C_FIELD(arg0,f32 *,0x0);
         temp_f4_2 = M2C_FIELD(arg0,f32 *,0x4);
         temp_f3_3 = M2C_FIELD(arg0,f32 *,0x8);
@@ -9600,9 +9578,10 @@ loop_62:
         }
         temp_f2_2 = M2C_FIELD(arg0,f32 *,0x10);
         temp_f1_7 = M2C_FIELD(arg0,f32 *,0x14);
+        temp_f0=M2C_FIELD(arg0,f32 *,0x18);
         fallback[0] = temp_f2_2;
         fallback[1] = temp_f1_7;
-        fallback[2] = M2C_FIELD(arg0,f32 *,0x18);
+        fallback[2] = temp_f0;
         fn_80377A4C(&fallback[0], &plane[0], &hit2[0]);
         if (fn_803788CC(&hit2[0], arg1) != 0) {
             *arg2 = fn_803778A8((f32 *)(arg0 + 0x10), &plane[0], 0);
@@ -13274,10 +13253,10 @@ s32 fn_8037FF10(s32 arg0) {
  s32 fn_8038068C(void*);
  extern u8 lbl_805106A0[],lbl_803DA708[];
  extern const f32 lbl_80575830,lbl_80575834;
- f32 x,y;
- s32 linked,result,all,index,samples,off,i;
+ f32 y,x;
+ s32 i, off, samples, index, all, linked, result;
  void *node;
- u8 *dst,*src;
+ u8 *src,*dst;
  switch(M2C_FIELD(arg0,s32*,0x480)){
  default:M2C_FIELD(arg0,s32*,0x480)=-1;break;
  case 0:case 500:
