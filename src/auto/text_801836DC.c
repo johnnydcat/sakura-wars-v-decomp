@@ -21,6 +21,9 @@ extern "C" M2C_UNK fn_801757AC(s32);
 extern "C" void fn_801C2DEC(s32);
 extern "C" void fn_8019DFC4(s32);
 extern "C" s32 fn_801C2B50(void *);
+extern "C" s32 fn_8016C93C(void *, u32, void *, void *, void *, void **, void **);
+extern "C" void *fn_800B3FA8(void *);
+extern "C" void fn_800B4068(void *, void *);
 #pragma cplusplus reset
 M2C_UNK fn_803ABC68();
 extern s32 lbl_8056FF68;
