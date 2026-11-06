@@ -1109,6 +1109,8 @@ if(mode<=1){
 }
 }
 
+#pragma pop
+
 void fn_802BAF50(void) {
     extern u32 lbl_80570240;
     extern s32 lbl_8056F5F8;
@@ -2034,9 +2036,9 @@ data=*p++;
     } else {
         *(volatile u32 *)0xCD8000C0 &= ~0x8000;
     }
-    --count;
     *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
     *(volatile u32 *)0xCD8000C0 &= ~0x4000;
+--count;
 }
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; } else { *(volatile u32 *)0xCD8000C0 &= ~0x8000; }
