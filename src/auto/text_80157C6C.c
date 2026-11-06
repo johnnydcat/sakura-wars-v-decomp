@@ -1868,13 +1868,11 @@ void fn_8015B674(void *arg0, s32 arg1) {
     void fn_8015C5D8(void *);
     s32 fn_801A216C(void);
     s32 fn_801C128C(s32);
-    s32 fn_801CC084(s32);
     M2C_UNK fn_801480E4(void *, s32);
     extern s32 lbl_8056FF88;
     extern const f32 lbl_805730A0;
     extern f32 lbl_805730A4;
     s32 data;
-    BOOL busy;
 
     data = fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
     if (arg1 != 8 && arg1 != 2 && data == 0) {
@@ -1916,32 +1914,37 @@ void fn_8015B674(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x10;
         break;
     case 33:
-        CLEAR_FLAG10_IF_FREE_B(arg0, busy);
+        clearFlag10IfFree(arg0);
         break;
     case 34:
-        CLEAR_FLAG10_IF_FREE_B(arg0, busy);
+        clearFlag10IfFree(arg0);
         fn_8015A540(arg0, lbl_805730A0);
         break;
     case 3:
         if (M2C_FIELD(arg0, s32 *, 0x4C) == 6 && !(M2C_FIELD(arg0, u32 *, 4) & 0x80) && M2C_FIELD(data, s32 *, 0x3F8) == 9) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 7;
         }
-        CLEAR_FLAG10_IF_FREE_B(arg0, busy);
+        clearFlag10IfFree(arg0);
         fn_8015A98C(arg0, 0);
         fn_8015AAB8(arg0, 0);
         fn_8015A540(arg0, lbl_805730A0);
         break;
-    case 35:
-        if (M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x3F8) != 0x19) {
-            CLEAR_FLAG10_IF_FREE_B(arg0, busy);
+    case 35: {
+        s32 mgr = lbl_8056FFBC;
+        s32 list = mgr + 0x64;
+        if (M2C_FIELD(M2C_FIELD(mgr, void **, 0x68), s32 *, 0x3F8) != 0x19 && !isBusy((void *)mgr) &&
+            (fn_8019F284(list, M2C_FIELD(arg0, s32 *, 0x198)) == 0 ||
+             (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), u32 *, 0x54) & 0x100000))) {
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x10;
         }
         break;
+    }
     case 36:
         fn_80159EE8(arg0, lbl_805730A0);
         fn_801480E4(M2C_FIELD(arg0, void **, 0x224), M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x454));
         fn_8015A540(arg0, lbl_805730A0);
         if (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), u32 *, 0xAC) & 0x100) {
-            CLEAR_FLAG10_IF_FREE_B(arg0, busy);
+            clearFlag10IfFree(arg0);
         }
         break;
     case 37:
@@ -1956,22 +1959,19 @@ void fn_8015B674(void *arg0, s32 arg1) {
     case 17:
         fn_8015C39C(arg0);
         break;
-    case 39: {
-        BOOL unset;
-
-        unset = fn_801CC084(M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x94)) == 0;
-        if (!unset && fn_801C128C(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198))) != 0 &&
+    case 39:
+        if (!isUnset(M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x94)) &&
+            fn_801C128C(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198))) != 0 &&
             M2C_FIELD(arg0, s32 *, 0x4C) == 6) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 7;
         }
         break;
-    }
     case 40:
         if (M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, u32 *, 4) & 0x40)) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 7;
         }
         if (fn_801A216C() == 0) {
-            CLEAR_FLAG10_IF_FREE_B(arg0, busy);
+            clearFlag10IfFree(arg0);
         }
         break;
     case 41:
@@ -1981,10 +1981,12 @@ void fn_8015B674(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40;
         break;
     case 42:
-        if ((M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, u32 *, 4) & 0x40)) && !(M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
-            M2C_FIELD(arg0, s32 *, 0x4C) = 7;
+        if (M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (((u32 *)arg0)[1] & 0x40)) {
+            if (!(((u32 *)arg0)[1] & 0x80)) {
+                M2C_FIELD(arg0, s32 *, 0x4C) = 7;
+            }
         }
-        CLEAR_FLAG10_IF_FREE_B(arg0, busy);
+        clearFlag10IfFree(arg0);
         M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
         break;
     case 43:
@@ -2094,10 +2096,10 @@ f32 fn_8015BF14(void *arg0) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_805730A0;
 
-    if ((M2C_FIELD(arg0, u32 *, 4) & 0x80) == 0) {
+    if (!(((const u32 *) &M2C_FIELD(arg0, u32 *, 4))[0] & 0x80)) {
         return fn_8015A540(arg0, lbl_805730A0);
     }
-    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) | 1;
+    M2C_FIELD(arg0, u32 *, 4) |= 1;
 }
 
 void fn_8015BF38(void *arg0) {
