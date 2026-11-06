@@ -15234,6 +15234,7 @@ s32 fn_800C6740(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void fn_800C7504(void *, s32, u32);
 extern "C" M2C_UNK fn_800C685C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
