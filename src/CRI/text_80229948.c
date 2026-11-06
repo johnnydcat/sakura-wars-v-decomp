@@ -18614,9 +18614,9 @@ void fn_8026B214(void *arg0, void **arg1, void *arg2, s16 arg3) {
     s32 bits;
     u32 *p;
     s32 t27,t26;
+    u32 w1,first,addr,word;
+    s32 val,mask;
     u32 *aligned;
-    u32 word,first,addr,w1;
-    s32 val;
     M2C_FIELD(arg2,s32*,0)=0;
     M2C_FIELD(arg2,s32*,4)=0;
     M2C_FIELD(arg2,s32*,8)=0;
@@ -18676,9 +18676,9 @@ void fn_8026B214(void *arg0, void **arg1, void *arg2, s16 arg3) {
         else acc<<=9;
         if(M2C_FIELD(arg0,s32*,0xD30)<=(s32)(((u32)p+((bits+7)>>3)-8)-M2C_FIELD(arg0,u32*,0xD2C))) return;
     }
-    val=bits&7;
-    M2C_FIELD(arg0,s32*,0xD34)=val;
-    fn_802449D0((BufRange*)((u8*)arg0+0xD2C),((u32)p+(((bits-val)+7)>>3)-8)-M2C_FIELD(arg0,u32*,0xD2C),(BufRange*)((u8*)arg0+0xD2C),&sp8);
+    mask=bits&7;
+    M2C_FIELD(arg0,s32*,0xD34)=mask;
+    fn_802449D0((BufRange*)((u8*)arg0+0xD2C),((u32)p+((bits-mask+7)>>3)-8)-M2C_FIELD(arg0,u32*,0xD2C),(BufRange*)((u8*)arg0+0xD2C),&sp8);
     M2C_FIELD(*arg1,void (**)(void*,s32,void*),0x20)(arg1,0,(u8*)arg0+0xD2C);
     M2C_FIELD(*arg1,void (**)(void*,s32,void*),0x1C)(arg1,1,&sp8);
     M2C_FIELD(arg0,void (**)(void*,void**),0xC60)(arg0,arg1);
