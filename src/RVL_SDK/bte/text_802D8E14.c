@@ -1396,6 +1396,8 @@ u8 fn_802E1384(void) {
     return (u8) ((M2C_FIELD(lbl_804D8ED8, u8 *, 0x64E) - 5) == 0);
 }
 
+#pragma push
+#pragma global_optimizer on
 s32 fn_802E1F6C(s32 arg0) {
  void *fn_802D5BC0(s32); M2C_UNK memset(void *,s32,s32);
  M2C_UNK fn_8021C474(void *,s32,s32); void fn_802ED07C(void *,void *);
@@ -1410,6 +1412,7 @@ s32 fn_802E1F6C(s32 arg0) {
  }
  return 3;
 }
+#pragma pop
 
 #pragma global_optimizer off
 void fn_802E2024(u8 *arg0) {
