@@ -1779,7 +1779,6 @@ case 5901:return p+568;
 case 5902:return p+592;
 case 5903:return p+616;default:return p+0x284;}}
 
-#pragma global_optimizer on
 u8 fn_802DE934(u8 *name) {
     extern u8 lbl_8041B3B0[];
     extern u8 lbl_80575CB0;
