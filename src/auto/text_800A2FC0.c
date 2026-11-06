@@ -3681,10 +3681,9 @@ void fn_800AAAB8(void *arg0) {
  extern s32 *lbl_8056F498;
  extern u8 lbl_803EC118[];
  u8 sp8[0x10];
- u8 *base;
  void *p;
  f32 f31,f30;
- s32 i,off,off2;
+ s32 off,off2,i;
  fn_800AA900(arg0);
  fn_800B3E2C(sp8,0);
  f31=M2C_FIELD(sp8,f32*,8)-lbl_80571D00;
@@ -3700,8 +3699,9 @@ void fn_800AAAB8(void *arg0) {
   M2C_FIELD(M2C_FIELD(arg0,void**,0x50),s32*,0xf0)|=0x1000;
  }
  p=fn_8000D760(0x114);
- if(p) M2C_FIELD(arg0,void**,0x3c)=(void*)fn_800BBE38(p);
- fn_800B6BC4(M2C_FIELD(arg0,void**,0x3c),M2C_FIELD(arg0,void**,0x50));
+ if(p) p=(void*)fn_800BBE38(p);
+ M2C_FIELD(arg0,void**,0x3c)=p;
+ fn_800B6BC4(p,M2C_FIELD(arg0,void**,0x50));
  M2C_FIELD(M2C_FIELD(arg0,void**,0x3c),f32*,0xb4)=lbl_80571D0C;
  M2C_FIELD(M2C_FIELD(arg0,void**,0x3c),f32*,0xa4)=lbl_80571D0C;
  M2C_FIELD(M2C_FIELD(arg0,void**,0x3c),s32*,0xf0)|=0x80000000;
@@ -3734,16 +3734,17 @@ void fn_800AAAB8(void *arg0) {
  fn_800BC1CC(M2C_FIELD(arg0,void**,0x3c),M2C_FIELD(arg0,void**,0x38));
  fn_800BC1CC(M2C_FIELD(arg0,void**,0x3c),M2C_FIELD(arg0,void**,0x34));
  M2C_FIELD(arg0,void**,0x40)=(void*)fn_8000D7B8(lbl_8056F49C*0x1c);
- for(i=0,off=0,off2=0;i<lbl_8056F49C;i++,off+=0x1c,off2+=0xc) {
-  base=(u8*)M2C_FIELD(arg0,void**,0x40)+off;
-  M2C_FIELD(base,s32*,4)=M2C_FIELD(arg0,s32*,0x44);
-  M2C_FIELD(base,s32*,8)=M2C_FIELD((u8*)lbl_8056F498+off2,s32*,8);
-  M2C_FIELD(base,s32*,0xc)=0;
-  M2C_FIELD(base,s32*,0x10)=0;
-  M2C_FIELD(base,s32*,0x14)=0;
-  M2C_FIELD(base,s32*,0x18)=0;
-  M2C_FIELD(base,s32*,0)=fn_8000D7B8((M2C_FIELD(base,s32*,4)+1)*M2C_FIELD(base,s32*,8));
-  fn_8037EEDC(M2C_FIELD(base,s32*,0),0,(M2C_FIELD(base,s32*,4)+1)*M2C_FIELD(base,s32*,8));
+ for(i=0;i<lbl_8056F49C;i++) {
+  off=i*0x1c;
+  off2=i*0xc;
+  M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,4)=M2C_FIELD(arg0,s32*,0x44);
+  M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,8)=M2C_FIELD((u8*)lbl_8056F498+off2,s32*,8);
+  M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,0xc)=0;
+  M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,0x10)=0;
+  M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,0x14)=0;
+  M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,0x18)=0;
+  M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,0)=fn_8000D7B8((M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,4)+1)*M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,8));
+  fn_8037EEDC(M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,0),0,(M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,4)+1)*M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x40)+off,s32*,8));
  }
  M2C_FIELD(arg0,f32*,0x54)=lbl_80571D1C;
 }
@@ -4406,6 +4407,7 @@ s32 fn_800AD4D0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma dont_inline off
 void fn_800AD508(void *arg0,void *data) {
+#pragma scheduling off
 s32 fn_8000D7B8(s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 ScriptValue original,swapped;
@@ -4461,20 +4463,18 @@ f1=M2C_FIELD(record,f32*,20);M2C_FIELD(record,u32*,20)=__lwbrx(&f1,0);
 f2=M2C_FIELD(record,f32*,24);M2C_FIELD(record,u32*,24)=__lwbrx(&f2,0);
 f3=M2C_FIELD(record,f32*,28);M2C_FIELD(record,u32*,28)=__lwbrx(&f3,0);
 px=(u32*)(record+0x20);py=(u32*)(record+0x24);pz=(u32*)(record+0x28);pw=(u32*)(record+0x2C);
-for(k=0,v=record;k<M2C_FIELD(record,s32*,4);) {
+for(k=0,v=record;k<M2C_FIELD(record,s32*,4);py+=4,pz+=4,pw+=4,k++,v+=16,px+=4) {
 v0=*(f32*)px;*px=__lwbrx(&v0,0);
 v1=M2C_FIELD(v,f32*,36);*py=__lwbrx(&v1,0);
 v2=M2C_FIELD(v,f32*,40);*pz=__lwbrx(&v2,0);
-v3=M2C_FIELD(v,f32*,44);
-v+=16;
-*pw=__lwbrx(&v3,0);
-py+=4;pz+=4;pw+=4;k++;px+=4;
+v3=M2C_FIELD(v,f32*,44);*pw=__lwbrx(&v3,0);
 }
 record=record+(M2C_FIELD(record,s32*,4)-1)*16;
 record+=0x30;
 }
 }
 }
+#pragma scheduling reset
 }
 s32 fn_800AD814(f32 arg0, f32 arg1) {
     s32 table[5][5] = {
@@ -22031,7 +22031,8 @@ void fn_800DD168(void *arg0) {
     s32 i;
 
     list = M2C_FIELD(arg0, void **, 0x60);
-    node = (M2C_FIELD(list, s32 *, 0x34) > 0) ? fn_800D861C(list, 1) : NULL;
+    if (M2C_FIELD(list, s32 *, 0x34) <= 0) node = NULL;
+    else node = fn_800D861C(list, 1);
 #pragma cplusplus on
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
     case 0:
