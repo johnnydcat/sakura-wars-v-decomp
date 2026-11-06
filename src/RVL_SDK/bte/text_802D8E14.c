@@ -840,6 +840,23 @@ void fn_802D9B34(void *arg0) {
 #pragma dont_inline on
 #pragma scheduling reset
 
+static inline void BtaDmStartDevice9C48(u8 *v) {
+    s32 fn_802DFB14(void *);
+    s32 fn_802E61E4(s32);
+    void fn_802DA5B0(s32);
+    void fn_802DA954(s32,s32,s32);
+    if ((u8)fn_802DFB14(v + 2) != 0) lbl_804D8AF8[0x78] = 0;
+    else lbl_804D8AF8[0x78] = 1;
+    lbl_804D8AF8[0x79] = 0;
+    fn_802E61E4((s32)fn_802DA954);
+    lbl_804D8AF8[0x70] = 0;
+    M2C_FIELD(lbl_804D8AF8, s32 *, 0x10) = 0;
+    M2C_FIELD(lbl_804D8AF8, s32 *, 0xC) = M2C_FIELD(lbl_804D8AF8, s32 *, 8);
+    lbl_804D8AF8[0x20] = 0;
+    fn_802D8E14(lbl_804D8AF8 + 0x1A, M2C_FIELD(lbl_804D8AF8, u8 **, 4) + 2);
+    fn_802DA5B0((s32)(M2C_FIELD(lbl_804D8AF8, u8 **, 4) + 2));
+}
+
 void fn_802D9C48(u8 *arg0) {
     u8 *fn_802E369C(void);
     s32 fn_802E3754(s32);
