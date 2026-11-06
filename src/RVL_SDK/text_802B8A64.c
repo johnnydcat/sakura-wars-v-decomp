@@ -2467,6 +2467,11 @@ u8 fn_802D6500(void *arg0) {
     return (u8) (M2C_FIELD(arg0, u16 *, 8) == 0);
 }
 
+s32 fn_802D6A90(void) {
+    extern u8 lbl_804AC628[];
+    return M2C_FIELD(lbl_804AC628, s32 *, 0x28828);
+}
+
 void fn_802D6C90(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
