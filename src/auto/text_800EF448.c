@@ -16165,7 +16165,7 @@ s32 fn_8010B9B8(void *arg0, s32 *arg1) {
         temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, *arg1);
         flag = M2C_FIELD(arg0, s32 *, 0xAC) & 2;
         if (flag && temp_r3 != 0) {
-            M2C_FIELD(arg0, s32 *, 0xAC) &= ~2;
+            M2C_FIELD(arg0, u32 *, 0xAC) &= ~2;
             fn_801BE438((s32) arg0, temp_r3);
         } else {
             fn_8000ED4C((char *) (lbl_803BCA90 + 0x32), *arg1);
@@ -18030,15 +18030,16 @@ void fn_8010EA5C(void *arg0) {
 }
 #pragma opt_common_subs reset
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
-    M2C_UNK fn_801C8284();
+    s32 fn_801C8284(void *, s32);
 
     switch (arg1) {
-    case 0xA:
+    case 10:
         return 0;
-    case 0xB:
+    case 11:
         return 0;
+    default:
+        return fn_801C8284(arg0, arg1);
     }
-    return fn_801C8284();
 }
 #pragma global_optimizer reset
 void fn_8010ED2C(s32 arg0, s32 arg1) {
@@ -37426,6 +37427,13 @@ s32 fn_80137934(s32 arg0) {
     return 0;
 }
 
+static inline s32 fn_801379A4_IsReady(s32 mgr, s32 list) {
+    if (M2C_FIELD(mgr, s32 *, 0x224) == 0) {
+        return 0;
+    }
+    return M2C_FIELD(list, s32 *, 0x34);
+}
+
 M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     s32 i;
@@ -43409,9 +43417,11 @@ void fn_8014425C(s32 arg0, s32 arg1) {
     fn_801423C4((void *) (arg0 - 0x34), arg1);
 }
 
-s32 fn_80144264(s32 arg0, void *arg1) {
+#pragma cplusplus on
+extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000D868(s32, s32);
+    M2C_UNK fn_8000ECA8(void *, ...);
     extern u8 lbl_80401200[];
     extern const u8 lbl_803BF800[];
     s32 base;
@@ -43439,7 +43449,7 @@ s32 fn_80144264(s32 arg0, void *arg1) {
     fn_8000ECA8((void *) lbl_803BF800);
     return arg0;
 }
-
+#pragma cplusplus reset
 void *fn_80144310(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_8000D95C();
