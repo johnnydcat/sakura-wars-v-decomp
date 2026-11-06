@@ -2833,6 +2833,7 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
         fn_802D87E0((void *)0x504, msg + 0xAC, (u32)oldName, (u32)newName, (u32)fn_802DE880((u8)arg1));
     }
 }
+#pragma global_optimizer reset
 
 #pragma push
 #pragma dont_inline on
