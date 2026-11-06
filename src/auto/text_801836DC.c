@@ -4322,7 +4322,6 @@ void fn_8018F840(s32 arg0) {
 void *fn_8018F848(void *arg0) {
     extern u8 lbl_804055F0[];
     extern const f32 lbl_805733D8;
-    extern const f64 lbl_805733E0;
     extern s32 lbl_8056FF6C;
     M2C_UNK fn_801BE204();
     void *fn_8019F2E8(void *, s32, s32);
@@ -4399,8 +4398,9 @@ void *fn_8018F848(void *arg0) {
     }
     p = M2C_FIELD(arg0, void **, 0x4C);
     M2C_FIELD(p, u32 *, 0xA4) |= 0x10;
+    v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x3B8);
     if (lbl_8056FF6C == 0) {
-        M2C_FIELD(lbl_8056FF68, s32 *, 0x3C) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x3B8);
+        M2C_FIELD(lbl_8056FF68, s32 *, 0x3C) = v;
     }
     fn_801CBE8C(M2C_FIELD(arg0, void **, 0x4C));
 #pragma cplusplus on
@@ -13742,7 +13742,11 @@ M2C_UNK fn_801AB8CC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *owner;
     void *data;
     f32 ratio;
+    f32 divisor;
+    s16 num;
+    s16 den;
     s32 mode;
+    BOOL zero;
 
     if (arg1 < 0) {
         return;
@@ -13780,19 +13784,21 @@ M2C_UNK fn_801AB8CC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         owner = M2C_FIELD((u8 *) lbl_8056FFBC + 0x64, void **, 4);
         data = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8));
         if (!data) {
-            obj = M2C_FIELD(arg0, void **, 0xD0);
-            if (obj) {
+            if (M2C_FIELD(arg0, void **, 0xD0)) {
 #pragma cplusplus on
-                delete (DelObj4 *) obj;
+                delete (DelObj4 *) M2C_FIELD(arg0, void **, 0xD0);
 #pragma cplusplus reset
                 M2C_FIELD(arg0, void **, 0xD0) = NULL;
             }
             return;
         }
-        if (M2C_FIELD(data, s16 *, 0x6C) <= 0) {
+        num = M2C_FIELD(data, s16 *, 0x6C);
+        if (num <= 0) {
             ratio = lbl_805735D8;
         } else {
-            ratio = fn_80381560(M2C_FIELD(data, s16 *, 0x6E)) / fn_80381560(M2C_FIELD(data, s16 *, 0x6C));
+            den = M2C_FIELD(data, s16 *, 0x6E);
+            divisor = fn_80381560(num);
+            ratio = fn_80381560(den) / divisor;
             if (ratio > lbl_805735DC) {
                 ratio = lbl_805735DC;
             }
@@ -13800,7 +13806,8 @@ M2C_UNK fn_801AB8CC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 ratio = lbl_805735D8;
             }
         }
-        if (fn_801CC084(M2C_FIELD(owner, s32 *, 0x94)) == 0) {
+        zero = fn_801CC084(M2C_FIELD(owner, s32 *, 0x94)) == 0;
+        if (zero) {
             if (ratio < lbl_805735EC) {
                 mode = 4;
             } else if (ratio <= lbl_805735F0) {
@@ -16882,7 +16889,7 @@ void fn_801B6D88(void *arg0,u32 arg1,s32 arg2,s32 arg3) {
 
 #pragma global_optimizer off
 s32 fn_801B6EE0(void *arg0) {
- s32 a; s32 b; s32 state; s32 x; s32 id; s32 mode; s32 kind; s32 bits; s32 flag; s32 valid; void *q; void *manager; s32 other; register void *p; void *context;
+ s16 a; s16 b; s32 state; s32 x; s32 id; s32 mode; s32 kind; s32 bits; s32 flag; s32 valid; void *q; void *manager; s32 other; void *p; void *context;
  manager=lbl_8056FFBC;
  p=M2C_FIELD(manager,void**,0x68);
  if(!p)return 1;
@@ -20422,7 +20429,7 @@ void *resource;
 void *manager;
 void *initial;
 void *game;
-void *base;
+u8 *base;
 void *entry;
 s32 enabled;
 f32 w,z,y,x;
@@ -20431,11 +20438,11 @@ initial=M2C_FIELD(arg0,void**,0x48);
 if((u32)(M2C_FIELD(initial,u32*,0x1C0)-1)>=99) return NULL;
 game=lbl_8056FFBC;
 table=M2C_FIELD(game,void**,0x64);
-base=M2C_FIELD(table,void**,0x54);
+base=M2C_FIELD(table,u8**,0x54);
 if(!base || arg2>=M2C_FIELD(table,u32*,0x58)) entry=NULL;
 else entry=(u8*)base+arg2*16;
 if(!entry) { fn_8000ED4C((char*)lbl_803C4670+0x1CD,arg2); return NULL; }
-base=M2C_FIELD(game,void**,0x50);
+base=M2C_FIELD(game,u8**,0x50);
 if(base) resource=(u8*)M2C_FIELD(base,void**,0x20)+arg3*0x17C; else resource=NULL;
 fn_8037EEDC(((u8*)&data),0,0x54);
 data.zero=0;
@@ -24050,6 +24057,7 @@ extern f32 lbl_805736C4, lbl_805736C8;
 s32 fn_801CC1D4(s32 arg0) {
 s32 fn_801CC084(s32);
 extern s32 lbl_8056FF68;
+s32 result;
 switch(fn_801CC084(arg0)) {
 case 0: return arg0;
 case 1: return arg0-92;
@@ -24171,7 +24179,7 @@ case 1007: return 40;
 case 1009: return 41;
 case 1010: return 42;
 case 1013: return 44;
-case 1008: return 43;
+case 1008:
 case 1012: return 43;
 } } else { switch(arg0) {
 case 1000: return 25;
@@ -24201,12 +24209,13 @@ case 3002:
 case 3003:
 case 3004:
 case 3005:
-if(arg0==3000) return M2C_FIELD(lbl_8056FF68,s32*,0x4B0)?57:56;
-if(arg0==3001) return 58;
-if(arg0==3002) return 59;
-if(arg0==3003) return 60;
-if(arg0==3004) return 61;
-break;
+switch(arg0) {
+case 3000: result=57; if(M2C_FIELD(lbl_8056FF68,s32*,0x4B0)==0) result=56; return result;
+case 3001: return 58;
+case 3002: return 59;
+case 3003: return 60;
+case 3004: return 61;
+} break;
 case 4000:
 case 4001:
 case 4002:
