@@ -7474,18 +7474,19 @@ void *fn_802D5BC0(s32);
 void fn_80300DD4(ConnEntry*,u16);
 void fn_802D8D90(void*,s16,s32);
 void *memcpy(void*,const void*,u32);
+u16 n;
 u8 *len;
 u8 *start;
 u8 *buffer;
 u8 *p;
 u8 *req;
-u16 n;
 buffer=fn_802D5BC0(2);
 if(!buffer) { fn_80300DD4(arg0,6); return; }
 start=buffer+0x11;
 M2C_FIELD(buffer,u16*,4)=9;
-len=start+3;
-start[0]=2;
+p=start;
+*p++=2;
+len=p+2;
 start[1]=M2C_FIELD(arg0,u16*,0x470)>>8;
 start[2]=M2C_FIELD(arg0,u16*,0x470);
 M2C_FIELD(arg0,u16*,0x470)++;
@@ -8267,6 +8268,7 @@ void fn_802E7B34(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+#pragma global_optimizer off
 void fn_802E7C30(void *arg0,u32 arg1) {
 void *fn_802E0E18(void*); u8 fn_802E8B20(void*); void fn_802E901C(void); void fn_802D8D90(void*,s16,s32);
 extern u8 lbl_8041C8B0[];
@@ -8295,6 +8297,7 @@ M2C_FIELD(p,u32*,4)=0;
 }
 }
 }
+#pragma global_optimizer reset
 
 #pragma dont_inline on
 void fn_802DF158(void) {
