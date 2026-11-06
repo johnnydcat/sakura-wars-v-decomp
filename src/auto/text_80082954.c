@@ -46,6 +46,16 @@ void *fn_800829D4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" void fn_80082A40(void *arg0) {
+Child82A40 *child=M2C_FIELD(arg0,Child82A40**,0xB8);
+if(child) { delete child; M2C_FIELD(arg0,void**,0xB8)=NULL; }
+}
+#pragma cplusplus reset
+#pragma pop
+
 void fn_80082A98(void *arg0) {
     s32 var_r4;
     void *temp_r3;
