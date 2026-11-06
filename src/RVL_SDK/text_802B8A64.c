@@ -2573,6 +2573,18 @@ void fn_802C7410(s32 arg0) {
     lbl_80570368 = arg0;
 }
 
+static inline void fn_802C7420_finish(s32 chan, u8 status, u8 *p) {
+    void (*cb)(s32);
+
+    p[0x8C1] = status;
+    p[0x990] = status;
+    p[0x991] = 0;
+    cb = M2C_FIELD(p, void (**)(s32), 0x8A0);
+    if (cb != NULL) {
+        cb(chan);
+    }
+}
+
 #pragma push
 #pragma dont_inline on
 void fn_802C7420(s32 chan, s32 result) {
