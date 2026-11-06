@@ -17601,7 +17601,7 @@ done:
 return;
 }
 
-void fn_800CC09C(void *arg0, s32 arg1){
+extern "C" void fn_800CC09C(void *arg0, s32 arg1){
 fn_8001B480(M2C_FIELD(arg0,s32*,0x54),3,1,2);
 if(arg1)fn_8001B480(M2C_FIELD(arg0,s32*,0x54),300,1,2);
 fn_8001B480(M2C_FIELD(arg0,s32*,0x54),30,1,M2C_FIELD(arg0,s32*,148)*2+1);
@@ -17650,12 +17650,10 @@ fn_8001B480(M2C_FIELD(arg0,s32*,0x54),M2C_FIELD(arg0,s32*,0x68)*4+41,1,M2C_FIELD
 fn_8001B480(M2C_FIELD(arg0,s32*,0x54),M2C_FIELD(arg0,s32*,0x68)*4+42,1,M2C_FIELD(arg0,s32*,180)*2+1);
 fn_8001B480(M2C_FIELD(arg0,s32*,0x54),M2C_FIELD(arg0,s32*,0x68)*4+43,1,M2C_FIELD(arg0,s32*,184)*2+1);
 done:
-#pragma cplusplus on
 M2C_FIELD(arg0,VEntry**,0x54)->v06(M2C_FIELD(arg0,s32*,0x68)*4+40);
 M2C_FIELD(arg0,VEntry**,0x54)->v06(M2C_FIELD(arg0,s32*,0x68)*4+41);
 M2C_FIELD(arg0,VEntry**,0x54)->v06(M2C_FIELD(arg0,s32*,0x68)*4+42);
 M2C_FIELD(arg0,VEntry**,0x54)->v06(M2C_FIELD(arg0,s32*,0x68)*4+43);
-#pragma cplusplus reset
 return;
 }
 
