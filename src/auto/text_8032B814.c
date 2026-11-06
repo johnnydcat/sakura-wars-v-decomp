@@ -49,7 +49,7 @@ struct Base8032B814 {
     virtual void v50();
     virtual void v54();
     virtual void v58();
-    virtual void v5C();
+    virtual void v5C(s32);
     virtual void fn68();
     virtual void fn6C();
     virtual void fn70(s32, s32, u16);
