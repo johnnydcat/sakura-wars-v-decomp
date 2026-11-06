@@ -816,6 +816,28 @@ s32 fn_802F40A0(void) {
     return 1;
 }
 
+void fn_802F410C(void *arg0, u8 arg1) {
+    u8 *fn_802F551C(void *);
+    void fn_802F6FC4(u8 *);
+    extern u8 lbl_804DBFA0[];
+    u8 *p;
+    s32 i;
+
+    p = fn_802F551C(arg0);
+    if (p != NULL) {
+        p[0x30] = arg1;
+    }
+    i = 0;
+    p = lbl_804DBFA0 + 8;
+    do {
+        if (p[0] != 0 && *(s32 *)(p + 4) == 2) {
+            fn_802F6FC4(p);
+        }
+        i++;
+        p += 0x5C;
+    } while (i < 4);
+}
+
 void fn_802F418C(void) {
     void fn_802F6FC4(u8 *);
     extern u8 lbl_804DBFA0[];
