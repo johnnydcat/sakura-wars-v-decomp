@@ -9,8 +9,6 @@ struct D3F94Obj : D3F94Pad {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
-    virtual void s7();
     virtual void s8(int);
 };
 #pragma cplusplus reset
@@ -23101,7 +23099,8 @@ void fn_800D3F40(void *arg0) {
     fn_800D3C6C(arg0, 0);
 }
 
-void fn_800D3F94(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_800D3F94(void *arg0) {
 extern const char lbl_803B9FB0[],lbl_803B9FD4[];
 u32 i;
 s32 off;
@@ -23133,9 +23132,9 @@ fn_8001B480(M2C_FIELD(arg0,s32 *,0x6C),19,0,5);
 fn_800D8C1C(M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,s32 *,0x5C),void **,0x450),lbl_803B9FD4,1,-1,5);
 M2C_FIELD(arg0,s32 *,0x5C)=(M2C_FIELD(arg0,s32 *,0x5C)+1)%2;
 child=M2C_FIELD((s32*)arg0+M2C_FIELD(arg0,s32 *,0x5C),void **,0x450);
-((void (*)(void *,s32))M2C_FIELD(M2C_FIELD(child,void **,4),void **,0x20))(child,-1);
+((D3F94Obj*)child)->s8(-1);
 }
-
+#pragma cplusplus reset
 void fn_800D4190(void) {
     M2C_UNK fn_800D1E4C();
     fn_800D1E4C();
