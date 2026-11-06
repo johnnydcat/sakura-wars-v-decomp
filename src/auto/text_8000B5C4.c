@@ -37828,11 +37828,11 @@ void *fn_80063CA8(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4) {
             M2C_FIELD(p, void **, 0xEC) = arg0;
             M2C_FIELD(arg0, void **, 0xE8) = p;
         }
-            p = M2C_FIELD(M2C_FIELD(arg0, void **, 0xE0), void **, 0x38);
-    M2C_FIELD(arg0, void **, 0x38) = p;
-    if (M2C_FIELD(p, void **, 0x4) == NULL) {
-        M2C_FIELD(p, void **, 0x4) = arg0;
-    }
+        p = M2C_FIELD(M2C_FIELD(arg0, void **, 0xE0), void **, 0x38);
+        M2C_FIELD(arg0, void **, 0x38) = p;
+        if (M2C_FIELD(p, void **, 0x4) == NULL) {
+            M2C_FIELD(p, void **, 0x4) = arg0;
+        }
     }
     return arg0;
 }
