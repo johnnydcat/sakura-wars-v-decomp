@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteClassOfDevice { u8 bytes[3]; } BteClassOfDevice;
 extern u8 lbl_8041EEB8[];
 extern char lbl_8041AA58[];
 typedef struct BteLinkReport { u16 first, second, count; u8 links[24]; } BteLinkReport;
@@ -2049,6 +2050,30 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  if(lbl_804D8ED8[0x27C0]>=5U) fn_802D87A0((void*)0xD0004,lbl_8041B8F4,M2C_FIELD(arg2,u32*,20));
  callback(data);
  }
+}
+
+s32 fn_802E029C(void *arg0, void (*arg1)(u8 *)) {
+extern u8 lbl_8041B91C[];
+void fn_802D8D90(void *,s16,s32);
+M2C_UNK fn_802D8E00(void *);
+s32 fn_802ED79C(u16);
+u8 *a=arg0;
+u8 *p;
+if(lbl_804D8ED8[0x27C0]>=3)
+((void (*)(void *,const void *,u8,u8,u8,u8,u8,u8))fn_802D8840)((void *)0xD0002,lbl_8041B91C,a[0],a[1],a[2],a[3],a[4],a[5]);
+if(M2C_FIELD(lbl_804D8ED8,void **,0x5E0))return 2;
+p=BteFindLinkByAddr(arg0);
+if(p){
+fn_802D8D90(lbl_804D8ED8+0x5C8,9,3);
+M2C_FIELD(lbl_804D8ED8,void (**)(u8 *),0x5E0)=arg1;
+if((u8)fn_802ED79C(M2C_FIELD(p,u16 *,0))==0){
+M2C_FIELD(lbl_804D8ED8,void **,0x5E0)=0;
+fn_802D8E00(lbl_804D8ED8+0x5C8);
+return 3;
+}
+return 1;
+}
+return 7;
 }
 
 #pragma global_optimizer off
@@ -6874,6 +6899,28 @@ void fn_802FBE4C(void *arg0, s32 arg1) {
  M2C_FIELD(p,s8 *,0x15)=1;
  M2C_FIELD(p,s16 *,2)=2;
  fn_802FBB48(arg0,0,p);
+ }
+}
+
+s32 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+ void *fn_802D5BC0(s32);
+ void fn_802FBB48(void*,s32,void*);
+ u8 *a3=(u8*)arg3;
+ u8 *p;
+ u8 f0=a3[0];
+ u8 t=a3[1];
+ u8 n;
+ p=fn_802D5BC0(2);
+ if(p) {
+  M2C_FIELD(p,u16*,4)=12;
+  n=2+(t!=0);
+  p[20]=(arg2?2:0)|0xE1;
+  p[21]=(n*2)|1;
+  p[22]=((arg1&255)<<2)|3;
+  p[23]=(M2C_FIELD(a3,u8*,4)?2:0)|((f0&1)?4:0)|((f0&4)?0x40:0)|((f0&8)?0x80:0)|((f0&2)?9:1);
+  if(t) p[24]=(t<<4)|3;
+  M2C_FIELD(p,u16*,2)=n+2;
+  fn_802FBB48((void*)arg0,0,p);
  }
 }
 
