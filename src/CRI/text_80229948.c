@@ -14872,8 +14872,8 @@ s32 fn_80253C20(s32 arg0) {
  extern void *lbl_8046E738[];
  s32 scratch[2];
  s32 result,inner;
- u8 *base,*p;
  s32 i;
+ u8 *base,*p;
  void *obj;
  obj=lbl_8046E738[0];
  if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804132CC+4);
@@ -29356,12 +29356,16 @@ M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
     if (arg0 == NULL) {
         busy = 0;
     } else {
+        u32 key;
         u32 *p;
-        u8 *entry = M2C_FIELD(arg0, u8 **, 8);
-        u32 key = *M2C_FIELD(arg0, u32 **, 0x1C);
-        s32 count = M2C_FIELD(entry, s32 *, 4);
+        u8 *owner;
+        u8 *entry;
+        s32 count;
         s32 i;
-        entry += 0x108C;
+        key = *M2C_FIELD(arg0, u32 **, 0x1C);
+        owner = M2C_FIELD(arg0, u8 **, 8);
+        count = M2C_FIELD(owner, s32 *, 4);
+        entry = owner + 0x108C;
         for (i = 0; i < count; i++) {
             if (M2C_FIELD(entry, s16 *, 0x36) == 1) {
                 p = M2C_FIELD(entry, u32 **, 0x1C);
