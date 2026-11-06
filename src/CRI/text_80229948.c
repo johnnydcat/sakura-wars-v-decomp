@@ -1,5 +1,13 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma pool_data on
+u8 lbl_80471E28[0x28];
+static u8 table802580C8B[0x50];
+static u8 table802580C8C[0x28];
+static u8 table802580C8D[0x28];
+static u8 table802580C8E[0x28];
+#pragma pop
 
 
 typedef struct { u32 w[2]; } PixRow8;
@@ -14097,9 +14105,6 @@ M2C_UNK fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-#pragma push
-#pragma global_optimizer off
-#pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
@@ -14110,7 +14115,9 @@ HookCallback *entry;
 void (*unlock)(s32);
 s32 offset;
 if(state->callbacks[0].fn) {
-HookCallback_Invoke(&state->callbacks[0]);
+cb=&state->callbacks[0];
+unlock=cb->fn;
+unlock(cb->arg);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
@@ -14126,10 +14133,11 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-HookCallback_Invoke(&state->callbacks[1]);
+cb=&state->callbacks[1];
+cb->fn(cb->arg);
 }
 }
-#pragma pop
+#pragma opt_common_subs reset
 
 M2C_UNK fn_80245738(M2C_UNK arg0) {
     if (lbl_804611A0[arg0].fn != NULL) {
