@@ -978,6 +978,7 @@ return ret;
 void fn_802963D0(void *arg0, const u16 *arg1) {
  M2C_UNK fn_80297320(void *, u16 *);
  u16 buf[16];
+ u16 v0;
  u16 v7;
  u16 v6;
  u16 v5;
@@ -985,23 +986,14 @@ void fn_802963D0(void *arg0, const u16 *arg1) {
  u16 v3;
  u16 v2;
  u16 v1;
- u16 v0;
- v0=arg1[0];
- v1=arg1[1];
- v2=arg1[2];
- v3=arg1[3];
- v4=arg1[4];
- v5=arg1[5];
- v6=arg1[6];
- v7=arg1[7];
- buf[0]=v0; buf[1]=0;
- buf[2]=v1; buf[3]=0;
- buf[4]=v2; buf[5]=0;
- buf[6]=v3; buf[7]=0;
- buf[8]=v4; buf[9]=0;
- buf[10]=v5; buf[11]=0;
- buf[12]=v6; buf[13]=0;
- buf[14]=v7; buf[15]=0;
+ buf[0]=arg1[0]; buf[1]=0;
+ buf[2]=arg1[1]; buf[3]=0;
+ buf[4]=arg1[2]; buf[5]=0;
+ buf[6]=arg1[3]; buf[7]=0;
+ buf[8]=arg1[4]; buf[9]=0;
+ buf[10]=arg1[5]; buf[11]=0;
+ buf[12]=arg1[6]; buf[13]=0;
+ buf[14]=arg1[7]; buf[15]=0;
  fn_80297320(arg0,buf);
 }
 
@@ -2024,8 +2016,8 @@ void *fn_80298840(void *arg0) {
     extern u8 lbl_804158D0[];
     extern f32 lbl_80575018;
     extern f32 lbl_8057501C;
-    Color6 *end;
     Color6 *p;
+    Color6 *end;
     f32 zero;
     f32 one;
 
@@ -2584,13 +2576,13 @@ extern "C" void *memcpy(void *, const void *, u32);
 #pragma push
 #pragma opt_common_subs off
 extern "C" void fn_80299DF0(void *arg0, void *arg1) {
+    register VAlloc *a;
+    s32 c;
+    register u32 z;
+    unsigned long d;
+    unsigned int b;
     void *buf;
     s32 result;
-    VAlloc *a;
-    s32 d;
-    s32 c;
-    s32 b;
-    s32 z;
 
     buf = M2C_FIELD(arg1, VAlloc **, 8)->alloc(M2C_FIELD(arg1, s32 *, 0x10));
     if (buf != NULL) {
@@ -2602,10 +2594,10 @@ extern "C" void fn_80299DF0(void *arg0, void *arg1) {
         d = M2C_FIELD(arg1, s32 *, 0x10);
         M2C_FIELD(arg0, VAlloc **, 0x1C) = a;
         M2C_FIELD(arg0, s32 *, 0x20) = b;
-        M2C_FIELD(arg0, s32 *, 0x24) = c;
-        M2C_FIELD(arg0, s32 *, 0x2C) = d;
+        M2C_FIELD(arg0, s32 *, 0x24) = (short)c;
         M2C_FIELD(arg0, void **, 0x28) = buf;
-        if (z != 0) {
+        M2C_FIELD(arg0, s32 *, 0x2C) = d;
+        if (z) {
             result = a->align(buf, M2C_FIELD(arg0, s32 *, 0x9C));
             if (result > 4) {
                 result = 4;
