@@ -9445,7 +9445,6 @@ extern "C" void fn_8019E1B0(void *arg0) {
 #pragma cplusplus reset
 #pragma dont_inline off
 #pragma global_optimizer off
-#pragma opt_propagation off
 void fn_8019E22C(void *arg0) {
 extern f32 lbl_80573508;
 extern const char lbl_803C2878[];
@@ -9496,7 +9495,7 @@ M2C_FIELD(arg0,s32*,0x58)=0;M2C_FIELD(arg0,s32*,0x4)|=0x20000002;
 update:
 if(M2C_FIELD(arg0,s32*,0x4)&2) {
 mode=M2C_FIELD(arg0,s32*,0x60);
-Update_ClearPending_8019E22C(arg0);
+((u32*)arg0)[1]&=~2U;
 if(mode==0)goto play;
 if(mode==1)goto show;
 goto finish;
@@ -12964,8 +12963,8 @@ s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *chunk;
     void *tbl;
     void *p;
-    void *abd;
     void *gro;
+    void *abd;
     void *mdl;
     u32 id;
 
@@ -12978,7 +12977,7 @@ s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x22C) = 0;
     abd = NULL;
     n = M2C_FIELD(arg1, u32 *, 0x10);
-    n = ((n >> 24) | ((n >> 8) & 0xFF00)) | (((n << 8) & 0xFF0000) | (n << 24));
+    n = ((n >> 24) | ((n >> 8) & 0xFF00)) | ((n << 24) | ((n << 8) & 0xFF0000));
     for (i = 0; i < n; i++) {
         chunk = fn_800BE474(arg1, i);
         if (chunk != NULL) {
@@ -12989,8 +12988,8 @@ s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
             }
         }
     }
-    tbl = M2C_FIELD(lbl_8056FFBC, void **, 0x64);
     idx = M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x240) + arg2 * 4, u32 *, 8);
+    tbl = M2C_FIELD(lbl_8056FFBC, void **, 0x64);
     if (M2C_FIELD(tbl, void ***, 0x38) == NULL || idx >= M2C_FIELD(tbl, u32 *, 0x3C)) p = NULL;
     else p = M2C_FIELD(tbl, void ***, 0x38)[idx];
     M2C_FIELD(arg0, void **, 0x238) = p;
@@ -13019,7 +13018,7 @@ s32 fn_801A5D48(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         fn_800B4614(M2C_FIELD(arg0, void **, 0x21C), 0, M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x64), void **, 0x70));
     }
     n = M2C_FIELD(arg1, u32 *, 0x10);
-    n = ((n >> 24) | ((n >> 8) & 0xFF00)) | (((n << 8) & 0xFF0000) | (n << 24));
+    n = ((n >> 24) | ((n >> 8) & 0xFF00)) | ((n << 24) | ((n << 8) & 0xFF0000));
     for (i = 0; i < n; i++) {
         chunk = fn_800BE474(arg1, i);
         if (chunk != NULL) {
@@ -23537,11 +23536,11 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    u32 i;
-    s32 *base;
-    u32 count;
-    s32 min;
     s32 *walk;
+    s32 min;
+    u32 count;
+    s32 *base;
+    u32 i;
     s32 offset;
     void *obj;
     s32 height;
@@ -24207,7 +24206,7 @@ void fn_801C6608(void *arg0) {
 }
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants on
 #pragma opt_common_subs off
 #pragma dont_inline on
 s32 fn_801C6B74(void *arg0) {
