@@ -10656,11 +10656,11 @@ M2C_UNK fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
     M2C_UNK fn_8039E750();
     void fn_80023824(void *, f32, f32, f32);
     extern s32 lbl_805709A0;
-    f32 v8[4];
-    s32 v18[4];
-    f32 v28[4];
-    f32 v38[4];
     f32 v48[4];
+    f32 v38[4];
+    f32 v28[4];
+    s32 v18[4];
+    f32 v8[4];
     f32 mtx[12];
     void *obj;
     s32 i;
@@ -10685,6 +10685,10 @@ M2C_UNK fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
         }
         if (obj != NULL) {
             switch (fn_80369D44(obj)) {
+            case 2:
+            case 3:
+                fn_80369B88((s32) obj, v28);
+                break;
             case 4:
             case 5:
             case 6:
@@ -10693,10 +10697,6 @@ M2C_UNK fn_800230DC(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
                 v28[0] -= v38[0];
                 v28[1] -= v38[1];
                 v28[2] -= v38[2];
-                break;
-            case 2:
-            case 3:
-                fn_80369B88((s32) obj, v28);
                 break;
             default:
                 return;
@@ -19294,7 +19294,7 @@ f32 fn_80045CC8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 
 M2C_UNK fn_80045D64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
-    void fn_80046294(void *, s32);
+    s32 fn_80046294(void *, s32);
     extern u8 lbl_803E60B8[];
     extern const f32 lbl_80571390;
     u32 raw;
@@ -19419,7 +19419,7 @@ f32 fn_80046558(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 #pragma global_optimizer off
 #pragma dont_inline on
 void fn_800465F4(void *arg0,s32 arg1,s32 arg2) {
- void fn_80046294(void *, s32);
+ s32 fn_80046294(void *, s32);
  u32 count;
  u32 raw;
  if(arg1 == 0) goto first;
@@ -28831,7 +28831,7 @@ s32 fn_8035F214(s32,void *,void *,s32);
 s32 fn_8035F198(void);
 f32 fn_803A10FC(void *,void *);
 extern const f32 lbl_805716F0;
-f32 sphere[5];
+f32 sphere[8];
 Vec4_80048EF0 copy,tmp;
 s32 handle=M2C_FIELD(arg1,s32*,0x30);
 void *p;
