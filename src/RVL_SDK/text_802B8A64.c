@@ -2706,6 +2706,22 @@ M2C_UNK fn_802D02D0(void) {
     return fn_802D0180(1, -1, 0, 1);
 }
 
+s32 fn_802D02F0(void){ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+ void fn_802DBB18(void);
+ s32 level,result;
+ u8 *base=lbl_804AA480;
+ result=0;
+ lbl_805703B0=1;
+ level=OSDisableInterrupts();
+ if((s32)base[0x708]==3){
+ if((s8)base[0x6E8]!=0){
+ if((u32)base[0xC]==3)fn_802DBB18();
+ base[0x6E8]=0;
+ }result=1;
+ }
+ OSRestoreInterrupts(level);return result;
+}
+
 s32 fn_802D0380(void){ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void fn_802DBB18(void);
  s32 level,result;
