@@ -1,6 +1,9 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
+extern u8 lbl_804AAD38[];
+extern u8 lbl_805703D4;
+extern s32 lbl_804AB240[104];
 typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34]; } VideoRegisterBank;
 static u16 lbl_804A65E8[60];
 static u8 lbl_804A6660[120];
@@ -2397,6 +2400,42 @@ void fn_802D52F0(s32 *arg0, s32 *arg1) {
     *arg0 = lbl_8056F698;
     *arg1 = lbl_8056F69C;
 }
+
+s32 PPCMfhid0(void) {
+    return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */);
+}
+
+s32 PPCMfl2cr(void) {
+    return M2C_ERROR(/* unknown instruction: mfspr $r3, L2CR */);
+}
+
+void PPCMtl2cr(void) {
+    M2C_ERROR(/* unknown instruction: mtspr L2CR, $r3 */);
+}
+
+s32 PPCMtdec(void) {
+    return M2C_ERROR(/* unknown instruction: mtdec $r3 */);
+}
+
+void fn_802D5380(void) {
+    M2C_ERROR(/* unknown instruction: sc */);
+}
+
+void PPCHalt(void) {
+    M2C_SYNC();
+loop_1:
+    goto loop_1;
+}
+
+void PPCMtmmcr0(void) {
+    M2C_ERROR(/* unknown instruction: mtspr MMCR0, $r3 */);
+}
+
+void PPCMtmmcr1(void) {
+    M2C_ERROR(/* unknown instruction: mtspr MMCR1, $r3 */);
+}
+
+u32 fn_802D5480(void) { __sync(); return __mfspr(921); }
 
 void PPCDisableSpeculation(void) {
     s32 PPCMfhid0();
