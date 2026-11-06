@@ -4309,6 +4309,8 @@ if(j<3){(*(void(**)(u16))(lbl_804D8ED8+0x1850))(j);return;}
 if(lbl_804D8ED8[0x27c0]>=2)fn_802D8780((void*)0xd0001,lbl_8041C06C);
 fn_802E5378(3,13,arg0,0);
 }
+#pragma scheduling reset
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 
 #pragma global_optimizer off
