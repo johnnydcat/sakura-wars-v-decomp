@@ -1,9 +1,13 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline s32 RingCopyCount(s32 count, s32 available) {
     if (count > available) return available;
     return count;
 }
+#pragma pop
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
 void __OSContextInit(void);
@@ -3863,12 +3867,12 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_80341E10(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_80341B00(void*,void*,u32,u32,s32);
 struct {u8 pad[0x12];u16 rsv:15;u16 mode:1;} *list;
-u32 data; u32 mask; u32 size; s32 firstFit; u8 *blk; u8 *found; u32 best; u32 addr; u32 candidate;
+u32 mask; u32 data; u32 size; s32 firstFit; u8 *blk; u8 *found; u32 best; u32 addr; u32 candidate;
 list=(void*)((u8*)arg0+0x3C);found=NULL;best=-1;addr=0;
 firstFit=list->mode==0;
+mask=~(arg2-1);
 for(blk=M2C_FIELD(list,u8**,4);blk!=NULL;blk=M2C_FIELD(blk,u8**,8)) {
 size=M2C_FIELD(blk,u32*,4);data=(u32)(blk+0x10);
-mask=~(arg2-1);
 candidate=(size+data-arg1)&mask;
 if((s32)(candidate-data)>=0 && best>size) {
 found=blk;best=size;addr=candidate;if(firstFit||size==arg1)break;
