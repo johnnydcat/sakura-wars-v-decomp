@@ -657,6 +657,7 @@ typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
 typedef struct CriInfo44 { s32 words[11]; } CriInfo44;
 typedef struct { u8 data[0x894]; } Unk802720B4Copy;
 typedef struct { s32 unk0; s32 unk4; } Unk8027E224Sub;
+static inline s32 GetState8027E224(const Unk8027E224Sub *p) { return p->unk4; }
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_804761A0;
@@ -3509,8 +3510,7 @@ void fn_8022D6A8(void *arg0) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
-void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+void fn_8022D9F4(register void *arg0, s32 *arg1, register s32 *arg2, register s32 *arg3) {
  s32 fn_802355A8(void *);
  s32 fn_802355C0(s32);
  s32 fn_802436D4(void *);
@@ -3538,7 +3538,6 @@ void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  else *arg3=0x1FFFFFFF;
  fn_802355A8(M2C_FIELD(arg0,void **,4));
 }
-#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -13999,7 +13998,7 @@ s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
  }
  return result;
 }
-
+#pragma use_lmw_stmw reset
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
@@ -25006,10 +25005,10 @@ void fn_8025F704(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xCE0) -= arg1;
     cb = M2C_FIELD(arg0, void (**)(void *), 0xC74);
     while (M2C_FIELD(arg0, s32 *, 0xCE0) < 0) {
-        s32 c = M2C_FIELD(arg0, s32 *, 0xCDC);
         s32 t = M2C_FIELD(arg0, s32 *, 0xCE0);
-        M2C_FIELD(arg0, s32 *, 0xCDC) = c - 1;
-        M2C_FIELD(arg0, s32 *, 0xCE0) = t + M2C_FIELD(arg0, s32 *, 0xB64);
+        M2C_FIELD(arg0, s32 *, 0xCDC)--;
+        t += M2C_FIELD(arg0, s32 *, 0xB64);
+        M2C_FIELD(arg0, s32 *, 0xCE0) = t;
     }
     while (M2C_FIELD(arg0, s32 *, 0xCD8) < limit) {
         cb(arg0);
@@ -25757,35 +25756,35 @@ void fn_8026B214(void *arg0, void **arg1, void *arg2, s16 arg3) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 void fn_8026B490(void) {
-    s32 fn_8026C168(void);
-    f64 fn_80224028(f64);
-    typedef struct {
-        s32 handle;
-        s32 pad;
-        f64 fwd[8][8];
-        f64 inv[8][8];
-    } DctTable;
-    extern DctTable lbl_80473A50;
-    extern const f64 lbl_803D1620[];
-    DctTable *t;
-    f64 scale;
-    f64 v;
-    s32 i;
-    s32 j;
+s32 fn_8026C168(void);
+f64 fn_80224028(f64);
+typedef struct {s32 handle; s32 pad; f64 fwd[8][8]; f64 inv[8][8];} DctTable;
+extern DctTable lbl_80473A50;
+extern const f64 lbl_803D1620[];
+DctTable *t=&lbl_80473A50;
+const f64 *k=lbl_803D1620;
+f64 *row;
+f64 *col;
+f64 scale,v;
+s32 i,j;
+t->handle=fn_8026C168();
 
-    t = &lbl_80473A50;
-    t->handle = fn_8026C168();
-    for (i = 0; i < 8; i++) {
-        scale = (i == 0) ? lbl_803D1620[0] : lbl_803D1620[1];
-        for (j = 0; j < 8; j++) {
-            v = scale * fn_80224028(lbl_803D1620[2] * i * (lbl_803D1620[1] + j));
-            t->fwd[i][j] = v;
-            t->inv[j][i] = v;
-        }
-    }
+for(i=0;i<8;i++){
+scale=i==0?k[0]:k[1];
+row=&t->fwd[i][0];
+col=&t->inv[0][i];
+for(j=0;j<8;j++){
+v=scale*fn_80224028(k[2]*i*(k[1]+j));
+*row++=v;
+*col=v;
+col+=8;
 }
-
+}
+}
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
     extern const f64 lbl_803D1640[];
     f64 tmp[64];
@@ -36669,6 +36668,7 @@ u64 fn_802811F4(void *arg0) {
     extern u8 lbl_80477270[804];
     s32 sp8;
     s32 spC;
+    s32 t;
     void (*cb)(s32, s32 *, s32 *);
 
     if (lbl_8048A000 == 0) {
@@ -36681,7 +36681,7 @@ u64 fn_802811F4(void *arg0) {
             lbl_8048A000 = (u64)sp8;
         } else {
             lbl_8048A000 = (u64)M2C_FIELD(lbl_80477270, s32 *, 0x1A8);
-            M2C_FIELD(lbl_80477270, s32 *, 0x19C) * M2C_FIELD(lbl_80477270, s32 *, 0x1AC);
+            t = M2C_FIELD(lbl_80477270, s32 *, 0x19C);
         }
     }
     return lbl_8048A000;
