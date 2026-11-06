@@ -8434,9 +8434,11 @@ extern "C" void fn_80375A18(ObjVt18 *arg0) {
     arg0->s4();
 }
 #pragma cplusplus reset
-void fn_80375A28(void *arg0) {
-    (*(void (**)(void *))((char *) M2C_FIELD(arg0, void **, 0x10) + 0x28))(arg0);
+#pragma cplusplus on
+extern "C" void fn_80375A28(V2Derived68 *arg0) {
+    arg0->b10();
 }
+#pragma cplusplus reset
 
 s32 fn_80375A38(void *arg0) {
 s32 fn_8037AA3C(void *,s32);
