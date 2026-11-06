@@ -6966,7 +6966,6 @@ void fn_802E9874(u8 *arg0) {
  fn_802E58C0(status,addr,handle,data);
  }
 }
-#pragma global_optimizer reset
 void fn_802E9950(void *arg0) {
     void fn_802E56E0(u8 *, void *, u8);
     void fn_802E72CC(u8 *, u8 *);
@@ -11166,7 +11165,7 @@ u8 *fn_802F5348(void *arg0) {
     return 0;
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_802F541C(void *arg) {
  M2C_UNK fn_802D8E00(void *); M2C_UNK fn_802D5CB0(s32);
  void *fn_802D6360(void *); void fn_802F3C40(u16, void *); void fn_802F6854(void *);
@@ -11184,7 +11183,7 @@ void fn_802F541C(void *arg) {
  cb=M2C_FIELD(arg0,void (**)(s32),0x54);
  if(cb!=0){M2C_FIELD(arg0,void (**)(s32),0x54)=0;cb(1);}
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 
 #pragma scheduling reset
 u8 *fn_802F551C(void *arg0) {
