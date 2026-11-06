@@ -16,6 +16,7 @@ inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 #pragma cplusplus reset
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
+typedef struct { void *node; } CallbackIterator;
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
 if(v>lbl_80574FB4) return lbl_80574FB4;
@@ -50,29 +51,62 @@ void pad_03_802932CC_text(void) {
 f32 fn_802932D0(f32 farg0) {
     extern f32 lbl_80574F78;
     extern f32 lbl_80574F7C;
-    f32 temp_f0;
+    f32 r = __frsqrte(farg0);
+    f32 result;
 
-    temp_f0 = __frsqrte(farg0);
-    return -((temp_f0 * temp_f0 * farg0) - lbl_80574F7C) * (temp_f0 * lbl_80574F78);
+    result = (lbl_80574F7C - r * r * farg0) * (r * lbl_80574F78);
+    return result;
 }
 
-f32 fn_80293370(f32 farg0) {
-    extern M2C_UNK lbl_803D2EC8;
+f32 fn_80293300(f32 farg0) {
+    extern f32 lbl_803D2EC8[];
     extern f32 lbl_80574F80;
-    u16 spC;
-    u16 sp8;
-    f32 var_f1;
-    void *temp_r3;
+    extern const f32 lbl_80574F84;
+    u8 spC[4];
+    u8 sp8[4];
+    f32 x;
+    f32 base;
+    f32 *e;
 
-    var_f1 = fabs(farg0);
-loop_2:
-    if (var_f1 > lbl_80574F80) {
-        var_f1 -= lbl_80574F80;
-        goto loop_2;
+    x = __fabsf(farg0);
+    while (x > lbl_80574F80) {
+        x -= lbl_80574F80;
     }
-    sp8 = spC;
-    temp_r3 = &lbl_803D2EC8 + ((spC * 0x10) & 0xFF0);
-    return M2C_FIELD(temp_r3, f32 *, 4) + ((var_f1 - M2C_ERROR(/* psq_l unimplemented */)) * M2C_FIELD(temp_r3, f32 *, 0xC));
+    __psq_st0(spC, x, 1, 3);
+    *(u16 *) sp8 = *(u16 *) spC;
+    base = __psq_l(sp8, 0, 1, 3);
+    e = (f32 *) ((u8 *) lbl_803D2EC8 + ((spC[0] & 0xFF) << 4));
+    x = e[0] + (x - base) * e[2];
+    if (farg0 < lbl_80574F84) {
+        x = -x;
+    }
+    return x;
+}
+
+f32 fn_80293370(f32 x) {
+extern f32 lbl_803D2EC8[];
+extern f32 lbl_80574F80;
+u16 index;
+f32 fraction;
+x = __fabsf(x);
+while (x > lbl_80574F80) x -= lbl_80574F80;
+index = (u16)x;
+fraction = x - (f32)index;
+{ f32 *entry = lbl_803D2EC8 + (index & 255)*4; return entry[1] + fraction * entry[3]; }
+}
+
+void fn_802933D0(f32 *arg0, f32 *arg1, f32 angle) {
+ extern f32 lbl_80574F80;
+ extern f32 lbl_803D2EC8[];
+ f32 magnitude = angle < 0.0f ? -angle : angle;
+ u32 index;
+ f32 fraction;
+ while (magnitude > lbl_80574F80) magnitude -= lbl_80574F80;
+ index = (u32)magnitude;
+ fraction = magnitude - index;
+ *arg1 = lbl_803D2EC8[(index & 255)*4+1] + lbl_803D2EC8[(index & 255)*4+3]*fraction;
+ *arg0 = lbl_803D2EC8[(index & 255)*4] + lbl_803D2EC8[(index & 255)*4+2]*fraction;
+ if (angle < 0.0f) *arg0 = -*arg0;
 }
 
 #pragma fp_contract off
@@ -508,9 +542,9 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
 }
 
 void fn_80294320(void) {
-void *current; void *node; void *p;
+void *current; void *p; void *node;
 node=M2C_FIELD(fn_802939F0(),void **,0xC);
-while(node!=(void *)(fn_802939F0()+0xC)){
+for(;node!=(void *)(fn_802939F0()+0xC);){
 current=node; node=M2C_FIELD(node,void **,0);
 M2C_FIELD(current,void (**)(void *),8)(current);
 }
