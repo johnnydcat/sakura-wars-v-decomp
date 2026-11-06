@@ -1,5 +1,29 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+static inline void EmitQuadA08C(s32 width,s32 height,f32 x,f32 y) {
+extern f32 lbl_80575A30,lbl_80575A38;
+*(volatile f32*)0xCC008000=x;
+*(volatile f32*)0xCC008000=y;
+*(volatile f32*)0xCC008000=lbl_80575A30;
+*(volatile f32*)0xCC008000=lbl_80575A38;
+*(volatile f32*)0xCC008000=lbl_80575A38;
+*(volatile f32*)0xCC008000=(f32)width+x;
+*(volatile f32*)0xCC008000=y;
+*(volatile f32*)0xCC008000=lbl_80575A30;
+*(volatile f32*)0xCC008000=lbl_80575A30;
+*(volatile f32*)0xCC008000=lbl_80575A38;
+*(volatile f32*)0xCC008000=(f32)width+x;
+*(volatile f32*)0xCC008000=(f32)height+y;
+*(volatile f32*)0xCC008000=lbl_80575A30;
+*(volatile f32*)0xCC008000=lbl_80575A30;
+*(volatile f32*)0xCC008000=lbl_80575A30;
+*(volatile f32*)0xCC008000=x;
+*(volatile f32*)0xCC008000=(f32)height+y;
+*(volatile f32*)0xCC008000=lbl_80575A30;
+*(volatile f32*)0xCC008000=lbl_80575A38;
+*(volatile f32*)0xCC008000=lbl_80575A30;
+}
+
 static inline void EmitPositionA08C(f32 x,f32 y,f32 z) { *(volatile f32*)0xCC008000=x; *(volatile f32*)0xCC008000=y; *(volatile f32*)0xCC008000=z; }
 static inline void EmitTexCoordA08C(f32 u,f32 v) { *(volatile f32*)0xCC008000=u; *(volatile f32*)0xCC008000=v; }
 typedef struct MeshBlock89A68 { u32 words[7]; } MeshBlock89A68;
