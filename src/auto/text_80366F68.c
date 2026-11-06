@@ -2681,7 +2681,7 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x68) = farg1;
+    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -8498,7 +8498,7 @@ fn_803814D0(a,(s32)b,arg1,arg0->flags); fn_8022CDB0(); fn_80249358(fn_80375EE8,0
 if(arg0->enabled) {
 n=arg0->n; cfg.n=n; m=arg0->m; cfg.m=m; k=arg0->k; cfg.k=k;
 if(arg0->memory) {cfg.memory=arg0->memory; lbl_80570A5C=1;}
-else {lbl_80570A5C=0; count=n+1; size=(k*48+76)*m; size=count*60+size; cfg.memory=fn_8037CF7C(size+0x10D0,0);
+else {lbl_80570A5C=0; count=n+1; size=m*(k*48+76); size=size+count*60; cfg.memory=fn_8037CF7C(size+0x10D0,0);
 if(!cfg.memory) {fn_80379EB8(lbl_803D9ED8+0x1A); return 0;}
 ((Init75B94 *)(&init75B94))->memory=cfg.memory;
 }
@@ -9229,34 +9229,34 @@ f32 fn_80377790(void *a,void *b,f32 *arg2) {
 f32 fn_803778A8(f32 *arg0, f32 *arg1, s32 output) {
     f32 fn_8039DF18(f32);
     extern const f32 lbl_805757B4, lbl_805757BC;
-    f32 dir[4], delta[4], point[4];
+    CollVec4 dir, delta, point;
     f32 length, distance;
     f32 x, y, z;
     f32 *arg2=(f32 *)output;
     length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
-    dir[1]=arg1[5]/length;
-    dir[0]=arg1[4]/length;
-    dir[2]=arg1[6]/length;
-    dir[3]=lbl_805757B4;
+    dir.y=arg1[5]/length;
+    dir.x=arg1[4]/length;
+    dir.z=arg1[6]/length;
+    dir.w=lbl_805757B4;
     y=arg0[1]-arg1[1];
     x=arg0[0]-arg1[0];
     z=arg0[2]-arg1[2];
-    delta[3]=lbl_805757B4;
-    delta[1]=y; delta[0]=x; delta[2]=z;
-    distance=__fabs(dir[0]*x+dir[1]*y+dir[2]*z);
+    delta.w=lbl_805757B4;
+    delta.y=y; delta.x=x; delta.z=z;
+    distance=__fabs(dir.x*x+dir.y*y+dir.z*z);
     if(arg2) {
-        y=dir[1]*distance+arg0[1];
-        x=dir[0]*distance+arg0[0];
-        z=dir[2]*distance+arg0[2];
-        point[3]=lbl_805757B4;
-        point[1]=y; point[0]=x; point[2]=z;
+        y=dir.y*distance+arg0[1];
+        x=dir.x*distance+arg0[0];
+        z=dir.z*distance+arg0[2];
+        point.w=lbl_805757B4;
+        point.y=y; point.x=x; point.z=z;
         x-=arg1[0]; y-=arg1[1]; z-=arg1[2];
         if(fn_8039DF18(arg1[4]*x+arg1[5]*y+arg1[6]*z)<lbl_805757BC) {
-            arg2[0]=point[0]; arg2[1]=point[1]; arg2[2]=point[2]; arg2[3]=lbl_805757B4;
+            arg2[0]=point.x; arg2[1]=point.y; arg2[2]=point.z; arg2[3]=lbl_805757B4;
         } else {
-            z=-dir[2]*distance+arg0[2];
-            y=-dir[1]*distance+arg0[1];
-            x=-dir[0]*distance+arg0[0];
+            z=-dir.z*distance+arg0[2];
+            y=-dir.y*distance+arg0[1];
+            x=-dir.x*distance+arg0[0];
             arg2[3]=lbl_805757B4;
             arg2[1]=y; arg2[0]=x; arg2[2]=z;
         }
@@ -14889,6 +14889,7 @@ void fn_803825F4(s32 arg0, void *arg1) {
 #pragma dont_inline reset
 
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" void fn_80382704(void *arg0) {
     extern s32 lbl_80570AAC;
 
