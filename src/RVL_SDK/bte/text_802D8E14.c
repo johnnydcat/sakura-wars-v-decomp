@@ -1891,8 +1891,10 @@ void fn_802EA4E4(void) {
  void fn_802EB258(s32);
  void fn_802EB264(s32);
  void fn_802EA544(void);
+ void (*callback)(s32);
  memset(lbl_804DB6A0,0,0x3AC);
- M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x20)=fn_802EB258;
+ callback=fn_802EB258;
+ M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x20)=callback;
  M2C_FIELD(lbl_804DB6A0,void(**)(s32),0x24)=fn_802EB264;
  lbl_804DB6A0[0x28]=5;
  fn_802EA544();
@@ -3028,6 +3030,13 @@ void fn_802FD120(u8 *arg0, s32 arg1) {
     }
     *(u8 **)(arg0 + 0x10) = arg0;
     fn_802D8D90(arg0, 0xB, arg1);
+}
+
+void fn_802FD194(void *arg0) {
+M2C_UNK fn_802D8E00(void *);
+extern u8 lbl_804DC788[],lbl_8041F880[];
+if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,lbl_8041F880);
+fn_802D8E00(arg0);
 }
 
 M2C_UNK fn_802FD1EC(void *arg0,s32 arg1) {
