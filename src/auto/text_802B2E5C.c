@@ -83,7 +83,7 @@ u16 (Reader802B75C0::*next)();
 struct Reader4C60 { const char *p; u16 (Reader4C60::*next)(); };
 struct Font4C60 {
 virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+virtual void v4(); virtual s32 advance(); virtual void v6(); virtual void v7();
 virtual void v8(); virtual void v9(); virtual void v10(); virtual s32 height();
 virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
 virtual s32 width(u16);
