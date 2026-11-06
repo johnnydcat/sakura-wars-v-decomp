@@ -6454,8 +6454,8 @@ void fn_802F725C(void *arg0,u16 arg1) {
  void fn_802FD098(u8*);
  void fn_802F87D4(void*);
  void fn_802FD2C4(void*);
- s32 i;
  u8 *p;
+ s32 i;
  s32 missing=1;
  if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,lbl_8041EC48,arg1);
  p=lbl_804DC788+0x68;
