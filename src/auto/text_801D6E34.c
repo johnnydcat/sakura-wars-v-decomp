@@ -406,17 +406,17 @@ config->scale=scale;
 void fn_801D7708(void *arg0) {
     extern f32 lbl_80573BE0;
     f32 z;
-    f32 t;
+    f32 v;
 
-    t = FrameStep_801D7708();
+    v = M2C_FIELD(arg0, f32 *, 0x44) - FrameStep_801D7708();
     z = lbl_80573BE0;
-    M2C_FIELD(arg0, f32 *, 0x44) -= t;
-    if (M2C_FIELD(arg0, f32 *, 0x44) < z) {
+    M2C_FIELD(arg0, f32 *, 0x44) = v;
+    if (v < z) {
         M2C_FIELD(arg0, f32 *, 0x44) = z;
     }
     if (M2C_FIELD(arg0, u32 *, 0x4) & 0x8000) {
-        t = FrameStep_801D7708();
-        M2C_FIELD(arg0, f32 *, 0x3C) += t;
+        v = FrameStep_801D7708();
+        M2C_FIELD(arg0, f32 *, 0x3C) += v;
         if (M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x38)) {
             M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x38);
         }
@@ -538,6 +538,7 @@ void fn_801D7AA0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80011F78(void *);
 extern "C" void fn_800121FC(void *);
+#pragma global_optimizer off
 extern "C" M2C_UNK fn_801D7ACC(void *arg0) {
     VObj *p;
 
@@ -565,10 +566,11 @@ extern "C" M2C_UNK fn_801D7ACC(void *arg0) {
         p->destroy();
         M2C_FIELD(arg0, void **, 0xEC) = NULL;
     }
-    ((VOwner2 *)arg0)->sub.stop();
-    ((VOwner2 *)arg0)->sub.clear();
+    fn_80011F78((u8 *)arg0 + 0xF0);
+    fn_800121FC((u8 *)arg0 + 0xF0);
     M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 void fn_801D7BC8(void *arg0, s32 *arr, s32 n) {
