@@ -3780,7 +3780,7 @@ void fn_802EA544(void) {
  void fn_802EAA58(void);
  void fn_802EAC44(void);
  void fn_802EAE3C(u32,s32);
- void fn_802EAF4C(void);
+ void fn_802EAF4C(u32 arg0, s32 arg1);
  M2C_FIELD(lbl_804DB6A0,s32*,0x84)=(s32)fn_802EA5B4;
  M2C_FIELD(lbl_804DB6A0,s32*,0x88)=(s32)fn_802EA740;
  M2C_FIELD(lbl_804DB6A0,s32*,0x8C)=0;
