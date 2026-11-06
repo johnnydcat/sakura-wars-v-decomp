@@ -2936,9 +2936,9 @@ s32 fn_802EA404(void) {
     if (fn_802FE030(&req, &handle) != 0) {
         p = req.data;
         memset(p, 0, 0xFA);
-        p[0] = 0xF;
-        p[1] = 1;
-        ((u8 *)p)[8] = 1;
+        req.data[0] = 0xF;
+        req.data[1] = 1;
+        ((u8 *)req.data)[8] = 1;
         if (fn_802FDCD0(p, &handle) != 0) {
             handle = 0;
             return 0;
@@ -2947,7 +2947,7 @@ s32 fn_802EA404(void) {
     fn_802FED40(handle, 5, 1, &mode);
     cfg[0] = 0;
     cfg[1] = 1;
-    fn_802FE9A8(handle, (u16)(0x8000 | 1), 1, 2, cfg);
+    fn_802FE9A8(handle, (u16)(0x10000 - 0x7FFF), 1, 2, cfg);
     return 1;
 }
 #pragma pop
@@ -3815,8 +3815,6 @@ u8 fn_802EE880(s32 arg0) {
  return 0;
 }
 
-#pragma push
-#pragma global_optimizer off
 u8 fn_802EE8FC(void) {
     M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
     void fn_802F10B8(void);
@@ -3841,7 +3839,6 @@ u8 fn_802EE8FC(void) {
     lbl_804DBB98[0x400] = 0;
     return 0;
 }
-#pragma pop
 
 #pragma push
 #pragma global_optimizer off
