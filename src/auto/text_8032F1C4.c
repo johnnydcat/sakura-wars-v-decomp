@@ -189,6 +189,9 @@ typedef struct {
 } Obj80333770;
 
 typedef struct { s32 v[2]; } Pair80333CA0;
+#pragma cplusplus on
+extern "C" f32 fn_80334C10(Obj80333770 *,f32 *,f32 *,s32,s32);
+#pragma cplusplus reset
 
 typedef struct CMapEntry {
     u16 code;
