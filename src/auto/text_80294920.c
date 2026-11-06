@@ -694,21 +694,21 @@ buf[11].value=M2C_FIELD(arg0,u16 *,0x34); buf[11].zero=0;
 
 #pragma push
 #pragma optimization_level 4
-void fn_802955B0(void *arg0, s16 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
+void fn_802955B0(VoiceAddressState *arg0, s16 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
 void *fn_80294050(void*); void fn_8035D890(void*,u16*);
 s32 enabled; u16 params[8]; u32 start,loop,end,p,base; s32 format;
 enabled=OSDisableInterrupts();
-if(!M2C_FIELD(arg0,void**,0)){OSRestoreInterrupts(enabled);return;}
-if(arg3>arg5){base=(u32)fn_80294050(fn_802939F0());format=M2C_FIELD(arg0,s32*,0x14);arg1=0;
+if(!arg0->voice){OSRestoreInterrupts(enabled);return;}
+if(arg3>arg5){base=(u32)fn_80294050(fn_802939F0());format=arg0->format;arg1=0;
 p=base; if(p) p+=0x80000000; start=0; switch(format){case 3: start=p*2+(0)%14+((0)/14)*16+2; break; case 2:start=p+(0);break;case 1:start=(p>>1)+(0);break;}p=base; if(p) p+=0x80000000; loop=0; switch(format){case 3: loop=p*2+(0)%14+((0)/14)*16+2; break; case 2:loop=p+(0);break;case 1:loop=(p>>1)+(0);break;}p=base; if(p) p+=0x80000000; end=0; switch(format){case 3: end=p*2+(1)%14+((1)/14)*16+2; break; case 2:end=p+(1);break;case 1:end=(p>>1)+(1);break;}
 }else{
-if(arg1){format=M2C_FIELD(arg0,s32*,0x14);p=arg2; if(p) p+=0x80000000; loop=0; switch(format){case 3: loop=p*2+(arg4)%14+((arg4)/14)*16+2; break; case 2:loop=p+(arg4);break;case 1:loop=(p>>1)+(arg4);break;}}else{base=(u32)fn_80294050(fn_802939F0());format=M2C_FIELD(arg0,s32*,0x14);p=base; if(p) p+=0x80000000; loop=0; switch(format){case 3: loop=p*2+(0)%14+((0)/14)*16+2; break; case 2:loop=p+(0);break;case 1:loop=(p>>1)+(0);break;}}
+if(arg1){format=arg0->format;p=arg2; if(p) p+=0x80000000; loop=0; switch(format){case 3: loop=p*2+(arg4)%14+((arg4)/14)*16+2; break; case 2:loop=p+(arg4);break;case 1:loop=(p>>1)+(arg4);break;}}else{base=(u32)fn_80294050(fn_802939F0());format=arg0->format;p=base; if(p) p+=0x80000000; loop=0; switch(format){case 3: loop=p*2+(0)%14+((0)/14)*16+2; break; case 2:loop=p+(0);break;case 1:loop=(p>>1)+(0);break;}}
 p=arg2; if(p) p+=0x80000000; start=0; switch(format){case 3: start=p*2+(arg3)%14+((arg3)/14)*16+2; break; case 2:start=p+(arg3);break;case 1:start=(p>>1)+(arg3);break;}p=arg2; if(p) p+=0x80000000; end=0; switch(format){case 3: end=p*2+(arg5-1)%14+((arg5-1)/14)*16+2; break; case 2:end=p+(arg5-1);break;case 1:end=(p>>1)+(arg5-1);break;}
 }
-params[0]=arg1;format=M2C_FIELD(arg0,s32*,0x14);
+params[0]=arg1;format=arg0->format;
 switch(format){case 3:params[1]=0;break;case 2:params[1]=0x19;break;case 1:params[1]=0xA;break;default:params[1]=0;break;}
 params[2]=loop>>16;params[3]=loop;params[4]=end>>16;params[5]=end;params[6]=start>>16;params[7]=start;
-if(M2C_FIELD(arg0,void**,0))fn_8035D890(M2C_FIELD(arg0,void**,0),params);
+if(arg0->voice)fn_8035D890(arg0->voice,params);
 OSRestoreInterrupts(enabled);
 }
 #pragma pop
@@ -1954,7 +1954,7 @@ f32 fn_80298920(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), f32 *, 0x34);
 }
 
-void fn_80298930(void *arg0, s8 arg1, f32 farg0) {
+void fn_80298930(void *arg0, s32 arg1, f32 farg0) {
     M2C_FIELD(arg0, s8 *, 0x1C) = arg1;
     M2C_FIELD(arg0, f32 *, 0x18) = farg0;
 }
@@ -2182,18 +2182,19 @@ void fn_80299610(void *arg0) {
 #pragma cplusplus on
 extern "C" f32 fn_802A6F70(void *,s32);
 #pragma cplusplus on
+#pragma dont_inline on
 extern "C" void fn_80299650(SoundState *arg0) {
 extern const f32 lbl_80575020, lbl_80575024;
 f32 a[4], b[3];
 f32 volume, pan, surround, pitch, send, amount, gain, extra;
+f32 *p; u8 *walk;
 s32 mode, kind, i;
-u8 *walk; f32 *p;
 void *parent; SoundState *out;
 parent=M2C_FIELD(arg0,void**,0x10);
 volume=lbl_80575020; volume*=M2C_FIELD(arg0,f32*,0xB0); volume*=M2C_FIELD(parent,f32*,0x2C);
-volume*=SoundRampValue((SoundRamp*)((u8*)arg0+0xA0));
-volume*=SoundRampValue((SoundRamp*)((u8*)arg0+0x64));
-volume*=SoundRampValue((SoundRamp*)((u8*)arg0+0x74));
+{ SoundRamp *r=(SoundRamp*)((u8*)arg0+0xA0); f32 v; if(r->elapsed>=r->duration) v=r->end; else v=r->start+(f32)r->elapsed*(r->end-r->start)/(f32)r->duration; volume*=v; }
+{ SoundRamp *r=(SoundRamp*)((u8*)arg0+0x64); f32 v; if(r->elapsed>=r->duration) v=r->end; else v=r->start+(f32)r->elapsed*(r->end-r->start)/(f32)r->duration; volume*=v; }
+{ SoundRamp *r=(SoundRamp*)((u8*)arg0+0x74); f32 v; if(r->elapsed>=r->duration) v=r->end; else v=r->start+(f32)r->elapsed*(r->end-r->start)/(f32)r->duration; volume*=v; }
 volume*=M2C_FIELD(arg0,f32*,0x30);
 volume*=M2C_FIELD(arg0,f32*,0x58);
 pan=lbl_80575024; pan+=M2C_FIELD(arg0,f32*,0xB4); pan+=M2C_FIELD(arg0,f32*,0x38); pan+=M2C_FIELD(arg0,f32*,0x60);
@@ -2210,7 +2211,6 @@ b[1]=lbl_80575024; b[1]+=M2C_FIELD(arg0,f32*,0xD8); b[1]+=M2C_FIELD(parent,f32*,
 b[2]=lbl_80575024; b[2]+=M2C_FIELD(arg0,f32*,0xDC); b[2]+=M2C_FIELD(parent,f32*,0x60);
 b[0]=lbl_80575024; b[0]+=M2C_FIELD(arg0,f32*,0xD4); b[0]+=M2C_FIELD(parent,f32*,0x58); b[0]+=M2C_FIELD(arg0,f32*,0x40);
 extra=lbl_80575024; extra+=M2C_FIELD(arg0,f32*,0xD0); extra+=M2C_FIELD(parent,f32*,0x54);
-#pragma dont_inline on
 out=arg0->state();
 M2C_FIELD(out,f32*,4)=volume;
 M2C_FIELD(out,f32*,12)=pan;
@@ -2223,7 +2223,7 @@ M2C_FIELD(out,f32*,36)=gain;
 for(i=0;i<4;i++)fn_80298950((s32)out,i,a[i]);
 M2C_FIELD(out,f32*,40)=extra;
 for(i=0;i<3;i++)fn_80298910((s32)out,i,b[i]);
-#pragma dont_inline reset
+#pragma dont_inline off
 #pragma cplusplus off
 }
 #pragma cplusplus on
