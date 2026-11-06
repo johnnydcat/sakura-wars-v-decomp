@@ -187,6 +187,85 @@ extern "C" void fn_8015F3C8(void *arg0) {
     }
 }
 
+#pragma opt_propagation off
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
+s32 fn_8015F510(void *arg0,void *arg1) {
+void *fn_800BE5A4(void*);
+void *fn_8000D7B8(s32);void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_8001BB14(s32);
+void *fn_800B82D0(void*,void*,s32,s32);void *fn_800AF588(void*,s32,s32);void *fn_8001E1F0(void*,s32);
+void fn_8001FB40(void*,s32,s32);s32 fn_80020690(void*,s32,s32);s32 fn_800B065C(void*);void fn_80354900(s64);
+void *fn_8037EEDC(void*,s32,u32);
+void *p=arg1,*next,*obj,*scan;
+s32 a,b,c,d;
+for(scan=p;scan;scan=fn_800BE5A4(scan)) {
+switch(*(u32*)scan) {
+case 0x48535052:scan=fn_800BE5A4(scan);M2C_FIELD(arg0,s32*,0x40)++;break;
+case 0x47524F33:M2C_FIELD(arg0,s32*,0x48)++;break;
+case 0x41424441:scan=fn_800BE5A4(scan);M2C_FIELD(arg0,s32*,0x50)++;break;
+default:M2C_FIELD(arg0,s32*,0x58)++;break;
+}
+}
+if(M2C_FIELD(arg0,s32*,64)) {
+obj=fn_8000D7B8(M2C_FIELD(arg0,s32*,64)*4);
+M2C_FIELD(arg0,void**,60)=obj;
+if(!obj)goto fail;
+fn_8037EEDC(obj,0,M2C_FIELD(arg0,s32*,64)*4);
+}
+if(M2C_FIELD(arg0,s32*,72)) {
+obj=fn_8000D7B8(M2C_FIELD(arg0,s32*,72)*4);
+M2C_FIELD(arg0,void**,68)=obj;
+if(!obj)goto fail;
+fn_8037EEDC(obj,0,M2C_FIELD(arg0,s32*,72)*4);
+}
+if(M2C_FIELD(arg0,s32*,80)) {
+obj=fn_8000D7B8(M2C_FIELD(arg0,s32*,80)*4);
+M2C_FIELD(arg0,void**,76)=obj;
+if(!obj)goto fail;
+fn_8037EEDC(obj,0,M2C_FIELD(arg0,s32*,80)*4);
+}
+if(M2C_FIELD(arg0,s32*,88)) {
+obj=fn_8000D7B8(M2C_FIELD(arg0,s32*,88)*4);
+M2C_FIELD(arg0,void**,84)=obj;
+if(!obj)goto fail;
+fn_8037EEDC(obj,0,M2C_FIELD(arg0,s32*,88)*4);
+}
+a=0;b=0;c=0;d=0;
+while(p) {
+switch(*(u32*)p) {
+case 0x48535052:
+next=fn_800BE5A4(p);
+obj=fn_8001787C(0x5C);
+if(obj)obj=fn_800B82D0(obj,arg0,(s32)p,(s32)next);
+M2C_FIELD(arg0,void***,0x3C)[a]=obj;
+if(!M2C_FIELD(arg0,void***,0x3C)[a])goto fail;
+p=next;a++;break;
+case 0x47524F33:
+obj=fn_8000D760(0x7C);
+if(obj)obj=fn_800AF588(obj,(s32)p,0);
+M2C_FIELD(arg0,void***,0x44)[b]=obj;
+while(!fn_800B065C(M2C_FIELD(arg0,void***,0x44)[b]))fn_80354900((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
+b++;break;
+case 0x41424441:
+next=fn_800BE5A4(p);
+obj=fn_8001BB14(0x3C);
+if(obj)obj=fn_8001E1F0(obj,(s32)p);
+M2C_FIELD(arg0,void***,0x4C)[c]=obj;
+if(!M2C_FIELD(arg0,void***,0x4C)[c])goto fail;
+fn_8001FB40(M2C_FIELD(arg0,void***,0x4C)[c],(s32)next,0);
+p=next;
+while(!fn_80020690(M2C_FIELD(arg0,void***,0x4C)[c],(s32)next,1))fn_80354900((s64)((*(u32*)0x800000F8/4)/125000)*5/8);
+c++;break;
+default:M2C_FIELD(arg0,void***,0x54)[d]=p;d++;break;
+}
+p=fn_800BE5A4(p);
+}
+return 1;
+fail:fn_8000ED4C(lbl_803C05A0+0x33);return 0;
+}
+#pragma use_lmw_stmw reset
+#pragma opt_propagation reset
+
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
 s32 fn_8015F8A0(void *arg0,s32 arg1,s32 arg2) {
@@ -520,6 +599,236 @@ u32 fn_8016125C(void *arg0, u32 arg1) {
 
 u32 fn_80161278(void *arg0, u32 arg1) {
     return (arg1 - fn_8016125C(arg0, arg1)) / 10;
+}
+
+s32 fn_801612B8(void *arg0,s32 id) {
+s32 fn_801CC084(s32); extern s32 *lbl_8056FF68;
+s32 result=-1; s32 index=-1; s32 kind=fn_801CC084(id);
+switch(kind) {
+case 0: result=id+12;break;
+case 1: result=id-80;break;
+case 2: result=id-462;break;
+case 3: {
+switch(id) {
+case 1000:
+case 1001:
+case 1002:
+case 1003:
+case 1004:
+case 1005:
+case 1006:
+case 1007:
+case 1008:
+case 1009:
+case 1010:
+case 1011:
+case 1012:
+case 1013:
+case 1014:
+case 1015:
+case 1016:
+case 1017:
+case 1018:
+case 1019:
+case 1020:
+case 1021:
+case 1022:
+case 1023:
+case 1024:
+case 1025:
+case 1026:
+case 1027:
+case 1028:
+case 1029:
+case 1030:
+case 1031:
+case 1032:
+case 1033:
+case 1034:
+case 1035:
+case 1036:
+case 1037:
+case 1038:
+case 1039:
+case 1040:
+case 1041:
+case 1042:
+case 1043:
+case 1044:
+case 1045:
+case 1046:
+case 1047:
+case 1048:
+case 1049:
+case 1050:
+case 1051:
+case 1052:
+case 1053:
+case 1054:
+case 1055:
+case 1056:
+case 1057:
+case 1058:
+case 1059:
+case 1060:
+case 1061:
+case 1062:
+case 1063:
+case 1064:
+case 1065:
+case 1066:
+case 1067:
+case 1068:
+case 1069:
+case 1070:
+case 1071:
+case 1072:
+case 1073:
+case 1074:
+case 1075:
+case 1076:
+case 1077:
+case 1078:
+case 1079:
+case 1080:
+case 1081:
+case 1082:
+case 1083:
+case 1084:
+case 1085:
+case 1086:
+case 1087:
+case 1088:
+case 1089:
+case 1090:
+case 1091:
+case 1092:
+case 1093:
+case 1094:
+case 1095:
+case 1096:
+case 1097:
+case 1098:
+case 1099:
+case 1100:
+case 1101:
+if(*lbl_8056FF68==7) break;
+if(*lbl_8056FF68==6) {
+switch(id) {
+case 1000:index=0;break;
+case 1001:index=1;break;
+case 1002:index=2;break;
+case 1011:index=3;break;
+case 1004:index=4;break;
+case 1005:index=5;break;
+case 1006:index=6;break;
+case 1007:index=7;break;
+case 1008:index=8;break;
+case 1009:index=9;break;
+case 1010:index=10;break;
+case 1013:index=11;break;
+}
+if(index!=-1) result=index+46;
+} else {
+switch(id) {
+case 1000:index=0;break;
+case 1001:index=1;break;
+case 1002:index=2;break;
+case 1003:index=3;break;
+case 1004:index=4;break;
+case 1008:index=5;break;
+}
+if(index!=-1) result=index+40;
+}
+break;
+case 2000:
+case 2001:
+case 2002:
+case 2003:
+case 2004:
+case 2005:
+case 2006:
+case 2007:
+case 2008:
+case 2009:
+case 2010:
+result=id-1942;break;
+case 3000:
+case 3001:
+case 3002:
+case 3003:
+case 3004:
+case 3005:
+result=id-2932;break;
+case 4000:
+case 4001:
+case 4002:
+case 4003:
+case 4004:
+case 4005:
+case 4006:
+case 4007:
+case 4008:
+case 4009:
+case 4010:
+case 4011:
+case 4012:
+case 4013:
+case 4014:
+case 4015:
+case 4016:
+case 4017:
+case 4018:
+case 4019:
+case 4020:
+case 4021:
+case 4022:
+case 4023:
+result=id-3927;break;
+case 5000:
+case 5001:
+case 5002:
+case 5003:
+case 5004:
+case 5005:
+case 5006:
+case 5007:
+case 5008:
+result=id-4905;break;
+case 6000:
+case 6001:
+case 6002:
+case 6003:
+result=id-5897;break;
+case 7000:
+case 7001:
+case 7002:
+case 7003:
+case 7004:
+case 7005:
+case 7006:
+case 7007:
+case 7008:
+case 7009:
+case 7010:
+case 7011:
+case 7012:
+case 7013:
+case 7014:
+case 7015:
+result=id-6894;break;
+case 8000:
+case 8001:
+result=id-7879;break;
+}
+}
+break;
+case 4: result=id-0x2697;break;
+case 5: result=id-0x4D8E;break;
+case 7: result=id-0xC27A;break;
+}
+if(result<13 || (u32)result>221) return -1;
+return result;
 }
 
 s32 fn_80161574(void *arg0, s32 arg1) {
