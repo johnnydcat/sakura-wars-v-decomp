@@ -26245,10 +26245,12 @@ f32 *entry;
 s32 obj;
 count=ABDA_SWAP32(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x38),u32*,0));
 if(count==2) {
-for(i=0,offset=0;i<count;offset+=4,i++) {
+u32 j;
+s32 off;
+for(j=0,off=0;j<count;off+=4,j++) {
 void *table=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x38);
-entry=M2C_FIELD(M2C_FIELD((u8*)M2C_FIELD(table,void**,4)+offset,void**,0),f32**,4);
-M2C_FIELD(arg0,f32*,0xA0)+=SwapF32p_8004747C(entry);
+f32 *e=M2C_FIELD(M2C_FIELD((u8*)M2C_FIELD(table,void**,4)+off,void**,0),f32**,4);
+M2C_FIELD(arg0,f32*,0xA0)+=SwapF32p_8004747C(e);
 }
 {
 void **nodes=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x38),void***,4);
