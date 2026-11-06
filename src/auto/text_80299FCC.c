@@ -4,6 +4,7 @@
 struct SeqCommandParser {
  virtual void command(void *, s32, s32, s32);
  virtual void note(void *, s32, s32, s32, s32);
+ virtual s32 slot2();
 };
 #pragma cplusplus reset
 static inline u8 SoundAlpha(void *snd) {
@@ -797,9 +798,6 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     f32 fn_802AF6C0(s32);
     void fn_8029CF60(void *, s32);
     void fn_8029BEF0(void *, s32);
-    M2C_UNK fn_802AD4A0(s32);
-    M2C_UNK fn_802AD1B0(s32);
-    M2C_UNK fn_802B1960(void *, void *);
     void fn_802AD680(s32, s32);
     void fn_802AD6A0(s32, s32);
     void fn_802AD5B0(s32, f32);
@@ -819,8 +817,6 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     f32 pos[3];
     f32 scale[4];
     s32 i;
-    void (*cb)(void *, s32, s32);
-    LiveObj *obj;
     f32 fade;
     f32 vol;
     f32 pan;
@@ -837,7 +833,6 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     s32 cur, max;
     u16 total, count;
     u8 mode;
-    char *pool;
 
     if (M2C_FIELD(arg0, u8 *, 0x36) == 0) {
         return;
@@ -868,55 +863,11 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0) == 4) {
         if (M2C_FIELD(arg0, void **, 0xC0) != NULL) {
             if (lbl_80575040 == vol) {
-                if (M2C_FIELD(arg0, s32 *, 0xD0) != 0) {
-                    fn_802AD4A0(M2C_FIELD(arg0, s32 *, 0xD0));
-                    fn_802AD1B0(M2C_FIELD(arg0, s32 *, 0xD0));
-                    cb = M2C_FIELD(arg0, void (**)(void *, s32, s32), 0xC0);
-                    M2C_FIELD(arg0, s32 *, 0xD0) = 0;
-                    M2C_FIELD(arg0, u8 *, 0x35) = 0;
-                    M2C_FIELD(arg0, u8 *, 0x36) = 0;
-                    if (cb != NULL) {
-                        cb(arg0, 0, M2C_FIELD(arg0, s32 *, 0xC4));
-                    }
-                    obj = M2C_FIELD(arg0, LiveObj **, 0xC8);
-                    if (obj != NULL) {
-                        obj->release(M2C_FIELD(arg0, s32 *, 0xCC));
-                    }
-                    if (M2C_FIELD(arg0, u8 *, 0x37) != 0) {
-                        M2C_FIELD(arg0, u8 *, 0x37) = 0;
-                        pool = (char *)fn_8029A410();
-                        fn_802B1960(pool + 4, (char *)arg0 + 0xD8);
-                        if (arg0 != NULL) {
-                            fn_8029CEC0((s32)pool, arg0);
-                        }
-                    }
-                }
+                SoundStop(arg0);
                 return;
             }
         } else if (lbl_80575040 == fade * vol) {
-            if (M2C_FIELD(arg0, s32 *, 0xD0) != 0) {
-                fn_802AD4A0(M2C_FIELD(arg0, s32 *, 0xD0));
-                fn_802AD1B0(M2C_FIELD(arg0, s32 *, 0xD0));
-                cb = M2C_FIELD(arg0, void (**)(void *, s32, s32), 0xC0);
-                M2C_FIELD(arg0, s32 *, 0xD0) = 0;
-                M2C_FIELD(arg0, u8 *, 0x35) = 0;
-                M2C_FIELD(arg0, u8 *, 0x36) = 0;
-                if (cb != NULL) {
-                    cb(arg0, 0, M2C_FIELD(arg0, s32 *, 0xC4));
-                }
-                obj = M2C_FIELD(arg0, LiveObj **, 0xC8);
-                if (obj != NULL) {
-                    obj->release(M2C_FIELD(arg0, s32 *, 0xCC));
-                }
-                if (M2C_FIELD(arg0, u8 *, 0x37) != 0) {
-                    M2C_FIELD(arg0, u8 *, 0x37) = 0;
-                    pool = (char *)fn_8029A410();
-                    fn_802B1960(pool + 4, (char *)arg0 + 0xD8);
-                    if (arg0 != NULL) {
-                        fn_8029CEC0((s32)pool, arg0);
-                    }
-                }
-            }
+            SoundStop(arg0);
             return;
         }
     }
@@ -948,12 +899,20 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     mode = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    for (i = 0; i < 3; i++) {
-        pos[i] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64 + i * 4);
-    }
-    for (i = 0; i < 4; i++) {
-        scale[i] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x70 + i * 4);
-    }
+    pos[0] = lbl_80575040;
+    pos[1] = lbl_80575040;
+    pos[2] = lbl_80575040;
+    pos[0] += M2C_FIELD(arg0, f32 *, 0x64);
+    pos[1] += M2C_FIELD(arg0, f32 *, 0x68);
+    pos[2] += M2C_FIELD(arg0, f32 *, 0x6C);
+    scale[0] = lbl_80575044;
+    scale[1] = lbl_80575044;
+    scale[2] = lbl_80575044;
+    scale[3] = lbl_80575044;
+    scale[0] *= M2C_FIELD(arg0, f32 *, 0x70);
+    scale[1] *= M2C_FIELD(arg0, f32 *, 0x74);
+    scale[2] *= M2C_FIELD(arg0, f32 *, 0x78);
+    scale[3] *= M2C_FIELD(arg0, f32 *, 0x7C);
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -2057,9 +2016,9 @@ void fn_8029D120(void) {
 }
 
 M2C_UNK fn_8029D130(s32 arg0) {
-    M2C_UNK (*func)();
+    s32 (*func)(s32);
 
-    func = M2C_FIELD(M2C_FIELD((void *) arg0, void ***, 0), M2C_UNK (**)(), 0x10);
+    func = *(s32 (**)(s32))((char *)(*(void **)arg0) + 0x10);
     return func(arg0);
 }
 
