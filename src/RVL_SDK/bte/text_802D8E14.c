@@ -1,5 +1,11 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void BteBuildCommandC364(u8 *p, u16 value) {
+    M2C_FIELD(p,u16*,2)=5;
+    M2C_FIELD(p,u16*,4)=0;
+    p[8]=29; p[9]=4; p[10]=2;
+    p[11]=value; p[12]=value>>8;
+}
 
 
 extern u8 lbl_8041F7A8[],lbl_8056F730[7],lbl_8056F738[7];
@@ -5924,9 +5930,9 @@ s32 fn_802E60E4(void *arg0) {
 
 s32 fn_802E616C(BteFlowSpec *arg0) {
  extern u8 lbl_8041C240[];
- u32 *d = (u32 *)(lbl_804D8ED8+0x190C);
  u32 *s = (u32 *)arg0;
- u32 a, b;
+ u32 *d = (u32 *)(lbl_804D8ED8+0x190C);
+ u32 b, a;
  a=s[0]; b=s[1]; d[0]=a; d[1]=b;
  a=s[2]; b=s[3]; d[2]=a; d[3]=b;
  a=s[4]; b=s[5]; d[4]=a; d[5]=b;
