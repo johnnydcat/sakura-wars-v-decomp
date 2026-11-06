@@ -6326,6 +6326,41 @@ void fn_80234650(void *arg0) {
     fn_80233FB0(arg0);
 }
 
+s32 fn_80234664(char *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
+    extern s32 lbl_80453AA0[];
+    s32 i, v, p;
+
+    if (lbl_80453AA0[0] == 0) {
+        lbl_80453AA0[0] = 1;
+        *arg2 = 0;
+        *arg3 = 0;
+        *arg4 = 0;
+    }
+    if (arg0 == 0 && arg1 <= 0) return 0;
+
+    v = 0x4A1D;
+    for (i = 0; i < arg1; i++) {
+        p = v * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
+        v = lbl_803CBCC0[(u32) p & 0x3FF];
+    }
+    *arg2 = v;
+
+    v = 0x53FF;
+    for (i = 0; i < arg1; i++) {
+        p = v * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
+        v = lbl_803CBCC0[(u32) p & 0x3FF];
+    }
+    *arg3 = v;
+
+    v = 0x5DC1;
+    for (i = 0; i < arg1; i++) {
+        p = v * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
+        v = lbl_803CBCC0[(u32) p & 0x3FF];
+    }
+    *arg4 = v;
+    return 0;
+}
+
 M2C_UNK *fn_80234DF4(void) {
     extern M2C_UNK lbl_80453AB8[24];
 
@@ -9106,7 +9141,7 @@ extern s32 lbl_80454C18;
 extern const u8 lbl_803CC7C8[];
 #pragma pop
 s32 fn_8023AE48(u8 *, s32, s32 *, void *);
-void fn_8023B7C4(const u8 *, s32, void *, void *, void *);
+s32 fn_8023B7C4(const u8 *, s32, void *, void *, void *);
 void fn_8023C20C(s32 arg0) {
     M2C_UNK memcpy();
     void *handle;
