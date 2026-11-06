@@ -2461,10 +2461,10 @@ extern "C" void fn_80168C94(void *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_80168D1C(void) {
+s32 fn_80168D1C(void *arg0) {
     M2C_UNK fn_800BE474(s32, M2C_UNK);
     extern void *lbl_8056FF90;
-    fn_800BE474(M2C_FIELD(lbl_8056FF90, s32 *, 8), 2);
+    return fn_800BE474(M2C_FIELD(lbl_8056FF90, s32 *, 8), 2);
 }
 
 void fn_80168D2C(void) {
