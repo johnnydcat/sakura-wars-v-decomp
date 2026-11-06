@@ -912,8 +912,7 @@ static HookCallback lbl_804611A0[8];
 static s32 s_running[8];
 static s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
-    s32 *r = (s32 *)report;
-    ((void (*)(s32, void *))r[0])(r[1], message);
+    ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
 }
 static inline void HookReportSlot(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
@@ -11117,9 +11116,9 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=&p[12]; ((s32*)sub)[2]=1;
+sub=(u8*)((u32)p+12); M2C_FIELD(sub,s32*,8)=1;
 result=fn_80308C10((u8*)arg0+0x28);
-((s32*)sub)[2]=0;
+M2C_FIELD(sub,s32*,8)=0;
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -11139,7 +11138,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; sub=&p[12]; sub[4]=0;
+M2C_FIELD(arg0,u8*,2)=0; sub=(u8*)((u32)p+12); M2C_FIELD(sub,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -28400,13 +28399,15 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     u8 *entry;
+    s32 offset;
     CfgSlot_80270088 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
     }
-    entry = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74;
-    dst = (CfgSlot_80270088 *)((u32)entry + 0x13C8);
+    offset = SelectSlot_80270088(arg0) * 0x74;
+    entry = (u8 *)arg0 + offset;
+    dst = (CfgSlot_80270088 *)((u8 *)arg0 + (offset + 0x13C8));
     if (M2C_FIELD(entry, s32 *, 0x13B8) != 4) {
         return fn_80272BE8(arg0, 0xFF000409);
     }
@@ -30275,7 +30276,7 @@ s32 fn_802740B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma global_optimizer off
 s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 lbl_80477F28[];
     Unk10 sp18;
@@ -30319,7 +30320,7 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return arg2;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 s32 fn_80274308(void) {
