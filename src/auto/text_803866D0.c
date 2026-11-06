@@ -9659,12 +9659,13 @@ f32 fn_8039AE80(u32 arg0) {
 #pragma opt_propagation off
 void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
-    s32 index;
-    s32 displacement;
     u32 base;
-    offset = (u32)arg0 + offset;
-    base=(u32)offset;
-    index=0;
+    u64 address;
+    s32 displacement;
+    s32 index=0;
+    address=(u32)arg0;
+    address+=offset;
+    base=(u32)address;
     while(size>0 && p) {
         u32 b=*p++;
         u32 type=b&0xC0;
