@@ -6817,6 +6817,67 @@ void fn_8023A944(void *arg0) {
     M2C_FIELD(arg0, s8 *, 9) = 0;
 }
 
+#pragma use_lmw_stmw on
+void fn_8023A97C(void *arg0) {
+s32 fn_8023C58C(void);
+s32 fn_8023C580(void *);
+s32 fn_8023C4B0(void *);
+s32 fn_8023C3CC(s32);
+s32 fn_8023C4C4(void *,u8 *);
+s32 fn_8023C594(void *);
+s32 fn_8023B5D0(void *);
+s32 first[2], rest[2];
+void *decoder;
+s32 wanted, stride, status, decoded, used, total, bytes;
+void ***stream;
+decoder=M2C_FIELD(arg0,void **,0);
+wanted=((s32 (*)(void *))fn_8023C58C)(decoder);
+stride=fn_8023C580(M2C_FIELD(arg0,void **,0))/8;
+stream=M2C_FIELD(arg0,void ****,0x14);
+if(((s32 (*)(void *,s32))(*stream)[9])(stream,0)/stride < wanted)return;
+if(fn_8023C4B0(decoder)){
+status=fn_8023C3CC((s32)decoder);
+if(status==1){
+if(!M2C_FIELD(arg0,s32 *,0x38)){M2C_FIELD(arg0,u8 *,9)=3;return;}
+M2C_FIELD(arg0,s32 *,0x20)=0;
+M2C_FIELD(arg0,s32 *,0x2C)+=M2C_FIELD(arg0,s32 *,0x28);
+M2C_FIELD(arg0,s32 *,0x28)=0;return;
+}
+if(status==-1)return;
+}
+stream=M2C_FIELD(arg0,void ****,0x14);
+((void (*)(void *,s32,s32,s32 *))(*stream)[6])(stream,0,wanted*stride,first);
+if(wanted!=first[1]/stride){
+stream=M2C_FIELD(arg0,void ****,0x14);
+((void (*)(void *,s32,s32 *))(*stream)[7])(stream,0,first);return;
+}
+decoded=((s32 (*)(void *,s32,s32,s32))fn_8023C4C4)(decoder,first[0],0,wanted);
+used=M2C_FIELD(arg0,s32 *,0x20)<480?0:decoded;
+total=fn_8023C594(M2C_FIELD(arg0,void **,0));
+if(used+M2C_FIELD(arg0,s32 *,0x28)>total)used=total-M2C_FIELD(arg0,s32 *,0x28);
+bytes=used*stride;
+rest[1]=first[1];
+if(first[1]>bytes)first[1]=bytes;
+rest[1]-=first[1];
+rest[0]=rest[1]==0?0:first[0]+first[1];
+if(M2C_FIELD(arg0,void **,0x54) && used>0)
+((void (*)(s32,s32,s32,s32))M2C_FIELD(arg0,void **,0x54))(M2C_FIELD(arg0,s32 *,0x58),0,first[0],first[1]);
+stream=M2C_FIELD(arg0,void ****,0x14);
+((void (*)(void *,s32,s32 *))(*stream)[8])(stream,1,first);
+stream=M2C_FIELD(arg0,void ****,0x14);
+((void (*)(void *,s32,s32 *))(*stream)[7])(stream,0,rest);
+M2C_FIELD(arg0,s32 *,0x20)+=decoded;
+M2C_FIELD(arg0,s32 *,0x24)=(fn_8023B5D0(M2C_FIELD(arg0,void **,4))+7)/8;
+M2C_FIELD(arg0,s32 *,0x28)+=used;
+M2C_FIELD(arg0,s32 *,0x30)+=decoded;
+M2C_FIELD(arg0,s32 *,0x40)+=decoded;
+if(M2C_FIELD(arg0,s32 *,0x3C)>=0 && M2C_FIELD(arg0,s32 *,0x40)>=M2C_FIELD(arg0,s32 *,0x3C)){
+if(M2C_FIELD(arg0,void **,0x4C))((void (*)(s32))M2C_FIELD(arg0,void **,0x4C))(M2C_FIELD(arg0,s32 *,0x50));
+}
+if(!M2C_FIELD(arg0,s32 *,0x38) && M2C_FIELD(arg0,s32 *,0x28)>=total)M2C_FIELD(arg0,u8 *,9)=3;
+}
+#pragma use_lmw_stmw reset
+
 void fn_8023AC24(void *arg0) {
     void fn_8023A97C(void *);
     void fn_8023C20C(s32);
@@ -9218,6 +9279,7 @@ return M2C_FIELD(arg0,s32*,0x18);
 
 #pragma global_optimizer on
 void fn_80241410(void *arg0) {
+#pragma global_optimizer on
     extern s32 lbl_8045AB98[];
     extern s32 lbl_8045AB9C[];
     extern u8 lbl_803CD9D4[];
