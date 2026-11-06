@@ -437,6 +437,46 @@ void fn_802B0C30(void *arg0, u32 arg1, u32 arg2) {
     fn_80351AB0(fn_802A7B20() + 0x354);
 }
 
+void fn_802B0D90(void *arg0) {
+s32 fn_802A7B20(void);M2C_UNK fn_803519D0(s32);M2C_UNK fn_80351AB0(s32);M2C_UNK fn_802A7FC0(s32,void*);
+s32 fn_8029B430(void);M2C_UNK fn_8029B550(s32,void*);M2C_UNK fn_802B1200(void*);M2C_UNK fn_8029AE70(void*);M2C_UNK fn_8029B410(s32);
+s32 fn_802B1040(void*,s32,s32);
+void *part,*node;s32 flag;u8 state;
+fn_803519D0(fn_802A7B20()+0x354);
+if(!M2C_FIELD(arg0,u8*,0xCC)){fn_80351AB0(fn_802A7B20()+0x354);return;}
+if(!M2C_FIELD(arg0,u8*,0xCD)){fn_80351AB0(fn_802A7B20()+0x354);return;}
+if(!M2C_FIELD(arg0,u8*,0xCE)){
+state=M2C_FIELD(arg0,u8*,0xCF);
+if(state && !M2C_FIELD(arg0,void**,0x114)){fn_803519D0(fn_802A7B20()+0x354);
+if(M2C_FIELD(arg0,u8*,0xCD)) {part=arg0;if(arg0)part=(u8*)arg0+0xC0;fn_802A7FC0(fn_802A7B20(),part);M2C_FIELD(arg0,u8*,0xCD)=0;}
+if(M2C_FIELD(arg0,u8*,0xCC)) {part=arg0;if(arg0)part=(u8*)arg0+0xB4;fn_8029B550(fn_8029B430(),part);M2C_FIELD(arg0,u8*,0xCC)=0;}
+fn_803519D0(fn_802A7B20()+0x354);
+node=M2C_FIELD(arg0,void**,0x114);flag=0;
+if(node && M2C_FIELD(node,u8*,0x36))flag=1;
+if(flag){fn_802B1200(arg0);fn_8029AE70(M2C_FIELD(arg0,void**,0x114));}
+if(M2C_FIELD(arg0,void**,0x114))fn_8029B410(M2C_FIELD(arg0,s32*,0x114));
+M2C_FIELD(arg0,void**,0x114)=0;
+fn_80351AB0(fn_802A7B20()+0x354);
+fn_80351AB0(fn_802A7B20()+0x354);
+fn_80351AB0(fn_802A7B20()+0x354);
+return;}
+if(!state && !fn_802B1040(arg0,M2C_FIELD(arg0,s32*,0xE0),M2C_FIELD(arg0,s32*,0xE4))){fn_803519D0(fn_802A7B20()+0x354);
+if(M2C_FIELD(arg0,u8*,0xCD)) {part=arg0;if(arg0)part=(u8*)arg0+0xC0;fn_802A7FC0(fn_802A7B20(),part);M2C_FIELD(arg0,u8*,0xCD)=0;}
+if(M2C_FIELD(arg0,u8*,0xCC)) {part=arg0;if(arg0)part=(u8*)arg0+0xB4;fn_8029B550(fn_8029B430(),part);M2C_FIELD(arg0,u8*,0xCC)=0;}
+fn_803519D0(fn_802A7B20()+0x354);
+node=M2C_FIELD(arg0,void**,0x114);flag=0;
+if(node && M2C_FIELD(node,u8*,0x36))flag=1;
+if(flag){fn_802B1200(arg0);fn_8029AE70(M2C_FIELD(arg0,void**,0x114));}
+if(M2C_FIELD(arg0,void**,0x114))fn_8029B410(M2C_FIELD(arg0,s32*,0x114));
+M2C_FIELD(arg0,void**,0x114)=0;
+fn_80351AB0(fn_802A7B20()+0x354);
+fn_80351AB0(fn_802A7B20()+0x354);
+fn_80351AB0(fn_802A7B20()+0x354);
+return;}
+}
+fn_802B1200(arg0);fn_80351AB0(fn_802A7B20()+0x354);
+}
+
 #pragma cplusplus on
 extern "C" s32 fn_802B1040(void *arg0, WsdSource *arg1, u32 arg2) {
     s32 fn_802A7B20(void);
