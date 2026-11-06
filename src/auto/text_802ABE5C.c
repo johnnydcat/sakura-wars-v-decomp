@@ -175,10 +175,14 @@ f32 fn_802AF8D0(void *, f32);
 f32 fn_802AF9B0(s32 *, f32);
 #define VOL_U16(x) ((u16) ((x) <= lbl_80575184 ? 0 : (fn_802158B4(lbl_805751B0 * (x)) < 0xFFFF ? fn_802158B4(lbl_805751B0 * (x)) : 0xFFFF)))
 static inline u16 VolToU16(f32 x) {
+    u16 r;
+
     if (x <= lbl_80575184) {
-        return 0;
+        r = 0;
+    } else {
+        r = fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF;
     }
-    return fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF;
+    return r;
 }
 
 static inline f32 ClampF32(f32 x, f32 lo, f32 hi) {
@@ -1637,15 +1641,15 @@ void fn_802AE150(void *arg0, f32 *arg1, f32 *arg2, f32 farg0, f32 farg1) {
 M2C_UNK fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     M2C_UNK fn_802939F0();
     s32 fn_80294240();
-    f32 send[4];
-    f32 sendOut[4];
-    struct { s32 type; u8 a; u8 b; } mode;
-    f32 x;
-    f32 y;
     f32 v[6];
+    f32 y;
+    f32 x;
+    struct { s32 type; u8 a; u8 b; } mode;
+    f32 sendOut[4];
+    f32 send[4];
     f32 a0, a1, a2, a3;
     f32 l0, r0, l1, r1, l2, r2;
-    f32 L, R, front, t, center, sub;
+    f32 L, R, front, rear, center, sub, ofs;
     f32 gain, g0, g1, g2, g3;
     u32 flags;
     s32 i;
@@ -1690,38 +1694,38 @@ M2C_UNK fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     default: mode.type = 0; break;
     }
     if (M2C_FIELD(arg0, s32 *, 0x8C) > 1 && M2C_FIELD(arg0, s32 *, 0xF4) == 1) {
-        f32 pan = M2C_FIELD(arg0, f32 *, 0xAC) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x34);
-        t = M2C_FIELD(arg0, f32 *, 0xB0) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x38);
+        f32 px = M2C_FIELD(arg0, f32 *, 0xAC) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x34);
+        f32 py = M2C_FIELD(arg0, f32 *, 0xB0) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x38);
         if (arg1 == 0) {
-            L = fn_802AF8D0(&mode, pan);
+            L = fn_802AF8D0(&mode, px);
             R = lbl_80575184;
         } else if (arg1 == 1) {
             L = lbl_80575184;
-            R = fn_802AF8D0(&mode, -pan);
+            R = fn_802AF8D0(&mode, -px);
         }
-        front = fn_802AF9B0((s32 *) &mode, t);
-        t = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - t);
+        front = fn_802AF9B0((s32 *) &mode, py);
+        rear = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - py);
     } else {
-        t = lbl_80575184;
+        ofs = lbl_80575184;
         if (M2C_FIELD(arg0, s32 *, 0x8C) == 2) {
             if (arg1 == 0) {
-                t = lbl_805751A8;
+                ofs = lbl_805751A8;
             }
             if (arg1 == 1) {
-                t = lbl_80575180;
+                ofs = lbl_80575180;
             }
         }
         if (fn_80294240(fn_802939F0()) == 2) {
-            fn_802AE150(arg0, &x, &y, M2C_FIELD(arg0, f32 *, 0xAC) + t + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x34),
+            fn_802AE150(arg0, &x, &y, M2C_FIELD(arg0, f32 *, 0xAC) + ofs + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x34),
                         M2C_FIELD(arg0, f32 *, 0xB0) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x38));
         } else {
-            x = M2C_FIELD(arg0, f32 *, 0xAC) + t + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x34);
+            x = M2C_FIELD(arg0, f32 *, 0xAC) + ofs + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x34);
             y = M2C_FIELD(arg0, f32 *, 0xB0) + M2C_FIELD((u8 *) arg0 + idx * 0x18, f32 *, 0x38);
         }
         L = fn_802AF8D0(&mode, x);
         R = fn_802AF8D0(&mode, -x);
         front = fn_802AF9B0((s32 *) &mode, y);
-        t = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - y);
+        rear = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - y);
     }
     sub = fn_802AF870(lbl_805751AC);
     center = lbl_80575190 * (L + R);
@@ -1739,15 +1743,15 @@ M2C_UNK fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
         v[2] = v[1] = a3 * center; v[0] = lbl_80575184;
         break;
     case 1:
-        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (sub * t);
-        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (sub * t);
-        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (sub * t);
-        v[2] = a3 * (L * front); v[1] = a3 * (R * front); v[0] = a3 * (sub * t);
+        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (sub * rear);
+        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (sub * rear);
+        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (sub * rear);
+        v[2] = a3 * (L * front); v[1] = a3 * (R * front); v[0] = a3 * (sub * rear);
         break;
     case 2:
-        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (L * t); v[2] = a0 * (R * t);
-        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (L * t); v[1] = a1 * (R * t);
-        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (L * t); v[0] = a2 * (R * t);
+        l0 = a0 * (L * front); r0 = a0 * (R * front); v[5] = a0 * (L * rear); v[2] = a0 * (R * rear);
+        l1 = a1 * (L * front); r1 = a1 * (R * front); v[4] = a1 * (L * rear); v[1] = a1 * (R * rear);
+        l2 = a2 * (L * front); r2 = a2 * (R * front); v[3] = a2 * (L * rear); v[0] = a2 * (R * rear);
         break;
     }
     for (i = 0; i < 4; i++) {
