@@ -19383,28 +19383,31 @@ void fn_80251D28(void) {
     typedef void (*Fn)(void *, void *);
     extern u8 lbl_8046E730[];
     extern u8 lbl_8041258C[];
-    Unk80251D28G *g;
-    Unk80251D28Sub *s;
-    Unk80251D28Ent *e;
+    u8 *g;
+    s32 *entry;
     s32 i, count;
     void *obj;
+    s32 *p;
 
-    g = (Unk80251D28G *) lbl_8046E730;
-    obj = g->obj;
+    g = lbl_8046E730;
+    obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    s = &g->sub;
-    if (--g->count == 0) {
-        g->flag = 0;
-        e = s->ent;
+    p = (s32 *) (g + 0x10);
+    if (--M2C_FIELD(g, s32 *, 0) == 0) {
+        M2C_FIELD(g, s32 *, 4) = 0;
+        entry = (s32 *) ((u8 *) p + 0x70);
         count = 0;
-        for (i = 0; i < 8; i++, e++) {
-            if (e->state == 1) {
-                fn_80251514(e);
+        i = 0;
+        do {
+            if (*entry == 1) {
+                fn_80251514(entry);
                 count++;
             }
-        }
+            i++;
+            entry = (s32 *) ((u8 *) entry + 0x690);
+        } while (i < 8);
         if (count == 0) {
             fn_80254510(0, 1);
             fn_8024E774();
@@ -19423,7 +19426,7 @@ void fn_80251D28(void) {
         fn_80242720();
         fn_8024E550();
     }
-    obj = g->obj;
+    obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
@@ -32390,33 +32393,31 @@ static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
  dst[0] = 1;
 }
 
-#pragma push
-#pragma opt_propagation off
 void fn_802790B4(u8 *arg0) {
-typedef struct { s32 v[8]; } Blk20;
-void fn_8027F824(s32 *, s32 *, s32 *);
-s32 *src = (s32 *)(arg0 + 0xE58);
-s32 *base = (s32 *)(arg0 + 0xDD4);
-s32 *dst = (s32 *)(arg0 + 0xEB0);
-Blk20 tmp;
-s32 t, n;
-s32 flag;
-if (*dst == 0) {
-flag = 0;
-tmp = *(Blk20 *)&src[1];
-switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
-case 2: flag = 1; break;
-case 3: flag = 1; break;
+ typedef struct { s32 v[8]; } Blk20;
+ void fn_8027F824(s32 *, s32 *, s32 *);
+ s32 *src = (s32 *)(arg0 + 0xE58);
+ s32 *base = (s32 *)(arg0 + 0xDD4);
+ s32 *dst = (s32 *)(arg0 + 0xEB0);
+ Blk20 tmp;
+ s32 t, n;
+ s32 flag;
+ if (*dst == 0) {
+ flag = 0;
+ tmp = *(Blk20 *)&src[1];
+ switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
+ case 2: flag = 1; break;
+ case 3: flag = 1; break;
+ }
+ if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
+ fn_8027F824(tmp.v, &t, &n);
+ *(Blk20 *)&dst[1] = tmp;
+ dst[9] = t - base[9];
+ dst[10] = n;
+ dst[0] = 1;
+ }
 }
-if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
-fn_8027F824(tmp.v, &t, &n);
-*(Blk20 *)&dst[1] = tmp;
-dst[9] = t - base[9];
-dst[10] = n;
-dst[0] = 1;
-}
-#pragma pop
-}
+
 
 s32 fn_802791F0(s32 arg0,s32 arg1,s32 arg2) {
  s32 info[7]; s32 found;
@@ -32726,11 +32727,9 @@ void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
     s32 *sizes = (s32 *) state->unk28;
     s32 *out = (s32 *) state->unk30;
     s32 i;
-    *(u64 *)head = *(u64 *)arg0;
-    ((u64 *)head)[1] = ((u64 *)arg0)[1];
-    ((u64 *)head)[2] = ((u64 *)arg0)[2];
-    ((u64 *)head)[3] = ((u64 *)arg0)[3];
-    head->words[4] = 0;
+    s32 zero=0;
+    *head = *(SavedHead *) arg0;
+    head->words[4] = zero;
     state->info.words[8] = 0;
     sizes[0] = (arg1[0] + 0x1F) & ~0x1F;
     sizes[1] = (arg1[1] + 0x1F) & ~0x1F;
