@@ -5894,7 +5894,7 @@ M2C_FIELD(p,f32*,0x690)=farg0*M2C_FIELD(arg0,f32*,0x150);
 prev=M2C_FIELD(p,f32*,0x68C);
 scale=(f32)(u32)lbl_8043B210[0];
 denom=scale*M2C_FIELD(lbl_8043B210,f32*,0x44);
-M2C_FIELD((u8*)arg0+off,f32*,0x694)=(M2C_FIELD(p,f32*,0x690)-prev)/(f32)(u32)fn_8038155C(lbl_8043B210,(lbl_80570E78*farg1)/denom,scale);
+M2C_FIELD((u8*)arg0+off,f32*,0x694)=(M2C_FIELD(p,f32*,0x690)-prev)/(f32)(u32)fn_8038155C(lbl_8043B210,lbl_80570E78*farg1/denom,scale);
 }
 }
 }
@@ -14102,10 +14102,7 @@ s32 slot;
 void *ctx;
 s32 old;
 void *restore,*state;
-if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
-switch(M2C_FIELD(M2C_FIELD(arg0,void**,0x80),s32*,4)) {
-case 0: break;
-default:
+if((M2C_FIELD(arg0,u32*,0)&0x40000000) || M2C_FIELD(M2C_FIELD(arg0,void**,0x80),s32*,4)==0) return;
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
 fn_803629A8(ctx,M2C_FIELD(arg0,s32*,0x70),M2C_FIELD(arg0,s32*,0x44));
@@ -14126,8 +14123,6 @@ fn_80362968((void*)lbl_805709A0);
 restore=(void*)lbl_805709A0;
 SetSlot_800373F4(restore,old);
 fn_80363074(ctx);
-break;
-}
 }
 
 void fn_8002576C(void *arg0, f32 farg0) {
