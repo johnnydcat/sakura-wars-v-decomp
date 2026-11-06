@@ -3,10 +3,10 @@
 static inline void ReserveMEM2Region(u32 amount) {
 extern void *lbl_80570BEC;
 extern s32 lbl_80570C18, lbl_80570C1C;
-s32 base=lbl_80570C18;
 s32 remaining=lbl_80570C1C;
+u8 *base=(u8 *)lbl_80570C18;
 lbl_80570BEC=(void *)base;
-lbl_80570C18=base+amount;
+lbl_80570C18=(s32)(base+amount);
 lbl_80570C1C=remaining-amount;
 }
 
@@ -15869,9 +15869,9 @@ s32 offset;
 u8 i;
 if(arg0 && arg1 && arg2){
 f32 z=M2C_FIELD(arg1,f32*,8), y=M2C_FIELD(arg1,f32*,4), x=M2C_FIELD(arg1,f32*,0);
-f32 a=(f32)M2C_FIELD(arg1,s32*,16)/lbl_80575C2C;
-f32 b=(f32)M2C_FIELD(arg1,s32*,20)/lbl_80575C2C;
 f32 c=(f32)M2C_FIELD(arg1,s32*,24)/lbl_80575C2C;
+f32 b=(f32)M2C_FIELD(arg1,s32*,20)/lbl_80575C2C;
+f32 a=(f32)M2C_FIELD(arg1,s32*,16)/lbl_80575C2C;
 u32 color=((M2C_FIELD(arg1,u32*,48)&255)|((M2C_FIELD(arg1,u32*,52)&255)<<8))|((M2C_FIELD(arg1,u32*,60)<<24)|((M2C_FIELD(arg1,u32*,56)&255)<<16));
 M2C_FIELD(arg0,f32*,0)=x; M2C_FIELD(arg0,f32*,4)=y; M2C_FIELD(arg0,f32*,8)=z;
 M2C_FIELD(arg0,f32*,16)=a;M2C_FIELD(arg0,u32*,56)=color;M2C_FIELD(arg0,f32*,24)=c;M2C_FIELD(arg0,f32*,20)=b;
