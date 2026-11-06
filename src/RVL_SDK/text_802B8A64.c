@@ -2933,9 +2933,9 @@ address=0x1770;size=1;cmd.command=0x17;cmd.length=6;cmd.callback=fn_802C1CB0;
 memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&size,2);
 cmd.size=size;cmd.buffer=(s32)(p+0x934);cmd.address=address;copy=cmd;
 {
-s32 inner; s8 count; s32 level; s32 end,pos;
+s32 level,inner; s8 count; s32 pos,end;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count=p[0x161]-p[0x160];if(count<0)count+=M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
+count=(s8)(p[0x161]-p[0x160]);if(count<0)count=(s8)(count+M2C_FIELD(p,s32*,0x168));OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count)OSRestoreInterrupts(level);
 else{
 memset(M2C_FIELD(p,u8**,0x164)+(s8)p[0x161]*0x30,0,0x30);
@@ -4143,7 +4143,7 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
  OSRestoreInterrupts(level);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma fp_contract off
 #pragma opt_strength_reduction off
 void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
