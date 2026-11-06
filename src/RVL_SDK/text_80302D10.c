@@ -2550,15 +2550,15 @@ extern u8 lbl_804E5E20[];
 extern s32 lbl_805704B4, lbl_80570514;
 extern s64 lbl_80570508;
 extern u32 lbl_8057050C;
-s64 time;
+u64 time;
 if(arg0==0x10)fn_80309DF0(0x01234568,(void (*)(s32,s32))fn_80304B20);
 else if(arg0==0x20)fn_80309DF0(0x01234569,(void (*)(s32,s32))fn_80304B20);
 else if(arg0&1){
 time=__OSGetSystemTime();
 lbl_8057050C=(u32)time;
-((u32*)&lbl_80570508)[0]=(u32)(time>>32);
-lbl_805704B4=0;
+M2C_FIELD(&lbl_80570508,u32*,0)=time>>32;
 lbl_80570514=0;
+lbl_805704B4=0;
 OSCreateAlarm(lbl_804E5E20);
 OSSetAlarm(lbl_804E5E20,(u64)((*(u32*)0x800000F8/4)/1000*100),fn_803067E0);
 }else{
@@ -9337,8 +9337,6 @@ void fn_803140C0(u32 arg0) {
     M2C_FIELD(gx, u32 *, 0x24C) = reg;
 }
 
-#pragma push
-#pragma scheduling on
 u32 fn_803140F0(f32 farg0) {
     extern void *__GXData;
     extern f32 lbl_80575418;
