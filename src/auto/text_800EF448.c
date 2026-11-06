@@ -3910,7 +3910,7 @@ M2C_FIELD(p,u32*,0xE8)|=2;
 }
 }
 
-void *fn_800F5CA0(void *arg0) {
+void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
     M2C_UNK fn_8018C9F0(void *);
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
     extern u8 lbl_803F8A78[];
