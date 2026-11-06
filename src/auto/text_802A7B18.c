@@ -674,24 +674,25 @@ p+=arg2*8;
 p=fn_802AFB70(p[4],M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,u8**,4)+8);
 if(!p)return 0;
 M2C_FIELD(arg1,u8*,0)=127;M2C_FIELD(arg1,u8*,1)=64;
-M2C_FIELD(arg1,s32*,4)=p[0];
-count=p[0]>32?32:p[0];
-for(i=0;i<count;i++)M2C_FIELD(arg1,u8*,i+8)=p[i+1];
+count=p[0];
+M2C_FIELD(arg1,s32*,4)=count;
+count=count>32?32:count;
+for(i=0;i<count;i++)M2C_FIELD(arg1,u8*,i+8)=(p+i)[1];
 break;
 case 1:
 p+=arg2*8;
 p=fn_802AFB70(p[4],M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,u8**,4)+8);
 if(!p)return 0;
 M2C_FIELD(arg1,u8*,0)=p[0];M2C_FIELD(arg1,u8*,1)=p[1];
-M2C_FIELD(arg1,s32*,4)=p[8];
-count=p[8]>32?32:p[8];
-for(i=0;i<count;i++)M2C_FIELD(arg1,u8*,i+8)=p[i+9];
+count=p[8];
+M2C_FIELD(arg1,s32*,4)=count;
+count=count>32?32:count;
+for(i=0;i<count;i++)M2C_FIELD(arg1,u8*,i+8)=(p+i)[9];
 break;
 }
 return 1;
-}
-
 #pragma cplusplus on
+}
 extern "C" s32 fn_802A86F0(void *arg0, void *arg1, u32 arg2) {
 u8 buffer[0x60];
 void *header;
@@ -1183,7 +1184,6 @@ M2C_FIELD(arg0,s32*,2852)=0;
 
 #pragma push
 #pragma dont_inline on
-#pragma global_optimizer off
 s32 fn_802A99C0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
