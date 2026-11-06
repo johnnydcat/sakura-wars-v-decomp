@@ -20663,10 +20663,7 @@ void *fn_801AE7A8(void *arg0) {
 
 
 void fn_801AE7EC(void *arg0) {
-    s32 flags;
-
-    flags = M2C_FIELD(arg0, s32 *, 4);
-    if (!(flags & 0x20000000) || (flags & 0x08000000)) {
+    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x20000000) || (M2C_FIELD(arg0, s32 *, 4) & 0x08000000)) {
         return;
     }
     fn_801ABB94(arg0);
