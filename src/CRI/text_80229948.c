@@ -26646,6 +26646,10 @@ void fn_80277B28(void *arg0, s32 arg1, s32 arg2raw) {
  }
 }
 
+static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
+    return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
+}
+
 #pragma use_lmw_stmw on
 s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 fn_80272BE8(s32, s32);
