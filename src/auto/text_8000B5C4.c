@@ -4950,7 +4950,6 @@ s32 fn_80012054(s32 arg0) {
     return var_r31;
 }
 
-#pragma opt_strength_reduction off
 s32 fn_800120F4(s32 arg0) {
     u32 fn_800145BC(char *);
     char *strcpy(char *, const char *);
@@ -4977,7 +4976,6 @@ s32 fn_800120F4(s32 arg0) {
     }
     return var_r31;
 }
-#pragma opt_strength_reduction reset
 
 s32 fn_80012194(u32 arg0) {
     extern const Unk803B5D08 lbl_803B5D08[0x180];
