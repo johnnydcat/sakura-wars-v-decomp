@@ -49,6 +49,7 @@ static u8 lbl_804A66D8[0x58]={0};
 #pragma global_optimizer off
 static inline s16 WpadDecodeIR7580(s16 low,s32 high) { return low|high; }
 #pragma global_optimizer reset
+static inline s16 WpadIRLowByte7580(u8 value) { s16 result=value; return result; }
 typedef struct WpadIRCalibrationPoint { s16 x,y; u16 size; u8 index; } WpadIRCalibrationPoint;
 typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,unk888,unk88A,unk88C,unk88E,unk890,unk892,unk894,unk896,unk898; u8 unk89A,unk89B; void (*unk89C)(s32,s32); void (*unk8A0)(s32,s32); u8 pad8A4[0x1D]; u8 unk8C1,unk8C2; u8 pad8C3[0x4E]; u8 unk911; u8 pad912[0x62]; u8 *unk974; u8 pad978[8]; u16 unk980; u8 pad982[14]; u8 unk990,unk991; } WpadCalibrationState;
 extern u8 lbl_8041A300[];
@@ -6936,7 +6937,7 @@ extern s32 lbl_8056F638;
     s32 var_r3_2;
     s8 var_r0_2;
     s8 var_r0_5;
-    s32 temp_r0_2;
+    u8 temp_r0_2;
     u8 temp_r25;
     u8 temp_r25_2;
     u8 temp_r25_3;
@@ -6962,13 +6963,13 @@ extern s32 lbl_8056F638;
     u8 var_r29;
     u8 var_r29_2;
     u8 var_r5;
-    u8 *temp_r25_6;
     u8 *temp_r28;
     u8 *state=lbl_804AA480;
     u8 *temp_r29_5;
     u8 *temp_r29_6;
     u8 *temp_r29_7;
     u8 *temp_r3;
+    u8 *temp_r25_6;
     u8 *var_r25;
 
     switch ((s32) state[0xC]) {              
