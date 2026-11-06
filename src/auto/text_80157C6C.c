@@ -3528,7 +3528,7 @@ extern "C" void fn_8015EE58(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8019E74C(void *, void *, s32, void *, s32);
+extern "C" M2C_UNK fn_8019E74C(void *, void *);
 extern "C" M2C_UNK fn_80164FE4(void *, void *);
 #pragma cplusplus on
 extern "C" void fn_8015EE6C(void *arg0) {
@@ -3541,21 +3541,17 @@ extern "C" void fn_8015EE6C(void *arg0) {
     s32 idx;
     s32 idx2;
     s32 temp_r31;
-    s32 temp_r7;
-    void *temp_r6;
     Model *model;
     u32 key;
 
-    temp_r7 = M2C_FIELD(arg0, s32 *, 0x1D0);
-    temp_r6 = M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x1C8) * 4, void **, 0x1A8);
-    temp_r31 = M2C_FIELD(temp_r6, s32 *, 0x94);
+    temp_r31 = M2C_FIELD(M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x1C8) * 4, void **, 0x1A8), s32 *, 0x94);
     buf[0] = 1;
-    buf[1] = temp_r7;
+    buf[1] = M2C_FIELD(arg0, s32 *, 0x1D0);
     buf[2] = temp_r31;
     M2C_FIELD(buf, f32 *, 0xC) = lbl_805730D8;
     buf[4] = 1;
     buf[5] = 0;
-    fn_8019E74C(lbl_8056FFB0, buf, 1, temp_r6, temp_r7);
+    fn_8019E74C(lbl_8056FFB0, buf);
     idx = M2C_FIELD(arg0, s32 *, 0x1D4) * 3 + 7;
     fn_80164FE4(M2C_FIELD(arg0, void ***, 0x60)[idx], M2C_FIELD(arg0, void ***, 0x60)[6]);
     idx2 = M2C_FIELD(arg0, s32 *, 0x1C8) * 3 + 7;
