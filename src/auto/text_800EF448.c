@@ -26765,7 +26765,7 @@ void fn_80128C54(s32 arg0, s32 arg1) {
 }
 
 void fn_80128C5C(s32 arg0) {
-    M2C_UNK fn_80125AD8();
+    void fn_80125AD8();
     fn_80125AD8(arg0 - 0x34);
 }
 
