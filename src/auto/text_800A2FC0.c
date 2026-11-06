@@ -18592,10 +18592,11 @@ extern "C" void fn_800C8F70(void *arg0) {
         break;
     case 3:
         M2C_FIELD(arg0, Triple *, 0x34) = lbl_803C9750;
-        M2C_FIELD(arg0, u8 *, 0x4C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         break;
     }
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -27868,7 +27869,7 @@ void *p;
 switch(state) {
 case 0: fn_800DE768(arg0); M2C_FIELD(arg0,f32*,0x44)=lbl_80572130; M2C_FIELD(arg0,s32*,0x4c)++; break;
 case 1: p=M2C_FIELD(arg0,void**,0x6c);
-if(p && TaskIsReady(p)) {
+if(p && !(M2C_FIELD(p,u8*,4)&0x80)) {
 M2C_FIELD(p,u32*,4)|=0x10000000;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572128; M2C_FIELD(arg0,s32*,0x4c)++;
 } break;
