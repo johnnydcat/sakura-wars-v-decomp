@@ -499,6 +499,7 @@ void fn_80158064(void *arg0) {
     void *r;
     s16 cur;
     s16 total;
+    s16 rem;
     s32 q;
     f32 scale;
     void *obj;
@@ -511,9 +512,10 @@ void fn_80158064(void *arg0) {
     r = (void *) fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
     total = M2C_FIELD(r, s16 *, 0x7E);
     cur = M2C_FIELD(r, s16 *, 0x7A);
+    rem = cur % total;
     q = total;
-    if ((s16) (cur % total) != 0) {
-        q = (s16) (cur + (total - (s16) (cur % total))) / total;
+    if (rem != 0) {
+        q = (s16) (cur + (total - rem)) / total;
     }
     q = (s16) q;
     scale = fn_80381560(q) / lbl_80573058;
@@ -3541,12 +3543,16 @@ extern "C" void fn_8015EE6C(void *arg0) {
     s32 idx;
     s32 idx2;
     s32 temp_r31;
+    s32 temp_r7;
+    void *temp_r6;
     Model *model;
     u32 key;
 
-    temp_r31 = M2C_FIELD(M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x1C8) * 4, void **, 0x1A8), s32 *, 0x94);
+    temp_r7 = M2C_FIELD(arg0, s32 *, 0x1D0);
+    temp_r6 = M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x1C8) * 4, void **, 0x1A8);
+    temp_r31 = M2C_FIELD(temp_r6, s32 *, 0x94);
     buf[0] = 1;
-    buf[1] = M2C_FIELD(arg0, s32 *, 0x1D0);
+    buf[1] = temp_r7;
     buf[2] = temp_r31;
     M2C_FIELD(buf, f32 *, 0xC) = lbl_805730D8;
     buf[4] = 1;
@@ -3567,7 +3573,7 @@ extern "C" void fn_8015EE6C(void *arg0) {
 #pragma cplusplus off
 
 #pragma cplusplus on
-#pragma optimization_level 3
+#pragma loop_align 4
 extern "C" M2C_UNK fn_8015E5FC(void *arg0) {
     extern u32 lbl_8056F508;
     extern u32 lbl_8056F50C;
@@ -3578,10 +3584,8 @@ extern "C" M2C_UNK fn_8015E5FC(void *arg0) {
     s32 i;
     void *leaf;
 
-    i = 0;
-    while (i < M2C_FIELD(arg0, u32 *, 0x1C4)) {
+    for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x1C4); i++) {
         M2C_FIELD(M2C_FIELD(arg0, void ***, 0x1A4)[i], u32 *, 0x74) = lbl_8056F508;
-        i++;
     }
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x6C); i++) {
         if (i % 2 == 0) {
@@ -3608,6 +3612,6 @@ extern "C" M2C_UNK fn_8015E5FC(void *arg0) {
     }
     ((Model *) arg0)->slot21();
 }
-#pragma optimization_level reset
+#pragma loop_align reset
 #pragma cplusplus reset
 
