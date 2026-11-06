@@ -2725,10 +2725,10 @@ void fn_802D6F60(void) {
     memset(lbl_804AC628, 0, 0x28AE0);
     fn_802D5750();
     fn_802D69D0();
-    M2C_FIELD(lbl_804AC628, s8 *, 0x28802) = 1;
+    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 1;
     M2C_FIELD(lbl_804AC628, s32 *, 0x287E8) = 0;
     M2C_FIELD(lbl_804AC628, s32 *, 0x28848) = 0;
-    M2C_FIELD(lbl_804AC628, s16 *, 0x2880C) = 0;
+    M2C_FIELD(lbl_804AC628, u16 *, 0x2880C) = 0;
     lbl_804AC628[0] = 0;
     ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSEnableInterrupts();
     lbl_804AC628[0]++;
@@ -2836,6 +2836,12 @@ void fn_802D77E0(s8 arg0, s8 arg1, s16 arg2) {
     M2C_FIELD(lbl_804D5108, s8 *, 0x1F) = arg0;
     M2C_FIELD(lbl_804D5108, s8 *, 0x20) = arg1;
     M2C_FIELD(lbl_804D5108, s16 *, 0x12) = arg2;
+}
+
+#pragma dont_inline on
+s32 fn_802D78C0(s32 arg0){
+ void fn_802D7630(void*,s32);
+ fn_802D7630(lbl_804D5108,arg0);return 1;
 }
 
 s32 fn_802D7930(void) {
