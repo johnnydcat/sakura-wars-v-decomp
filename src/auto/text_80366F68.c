@@ -5,6 +5,16 @@ static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
  v[0]=x; v[1]=y; v[2]=z; v[3]=lbl_8057571C;
 }
 typedef struct { s32 words[3]; } CommandWords12;
+extern const u8 lbl_803DA678[];
+#pragma cplusplus on
+struct PadVirtual8037 {
+u8 pad[16];
+virtual void v0();
+virtual void v1();
+virtual u64 buttons();
+virtual s16 axis(s32);
+};
+#pragma cplusplus reset
 typedef void Fn_8037D88C_t(s32, s32);
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 #pragma force_active on
