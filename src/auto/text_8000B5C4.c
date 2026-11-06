@@ -16937,7 +16937,6 @@ s32 fn_80038D9C(void) {
 }
 
 #pragma dont_inline off
-#pragma global_optimizer off
 void fn_80039524(void *arg0,s32 arg1,f32 dt) {
 void *fn_8003A98C(void *); void fn_8003A9C4(void *);
 void fn_800398CC(void *,void *,s32);
@@ -16947,8 +16946,9 @@ s32 fn_80381544(f32);
 extern s32 lbl_805709A0;
 extern const f32 lbl_805711C0,lbl_805711C8;
 f32 mat[12],vec[4];
+u32 raw;
 void *world,*data,*p;
-s32 i; u32 raw;
+s32 i;
 f32 time,limit;
 if(M2C_FIELD(arg0,u32 *,0)&0x40000000) return;
 world=(void*)lbl_805709A0;
@@ -16996,7 +16996,6 @@ fn_803A1100((s32)arg0+0x70,(s32)arg0+0x70);
 }
 fn_8003A9C4(arg0);
 }
-#pragma global_optimizer reset
 
 void fn_80039774(void *arg0, void *arg1) {
     void fn_80038CA8(void *, void *);
@@ -17153,6 +17152,52 @@ void fn_8003B354(void *arg0,s32 arg1,f32 *arg2,f32 *arg3) {
  arg3[2]=arg3[0];
  arg2[3]=arg2[2];
  arg3[3]=arg3[1];
+}
+
+void fn_8003B430(void *arg0, void *arg1, f32 *arg2, f32 *arg3) {
+    s32 mode = M2C_FIELD(arg0,s32*,0x8C);
+    void *data;
+ u32 loop;
+    switch(mode) {
+case 0:
+ ++M2C_FIELD(arg1,s32*,0x64);
+data=M2C_FIELD(arg0,void**,0x2C);
+if(M2C_FIELD(arg1,s32*,0x64) > (s32)ABDA_SWAP32(M2C_FIELD(data,u32*,0xFC)) || M2C_FIELD(arg1,s32*,0x64)>=M2C_FIELD(arg0,s32*,0x88)) {
+loop=ABDA_SWAP32(M2C_FIELD(data,u32*,0xEC));
+if(loop) M2C_FIELD(arg1,s32*,0x64)=ABDA_SWAP32(M2C_FIELD(data,u32*,0xF8));
+else --M2C_FIELD(arg1,s32*,0x64);
+}
+break;
+case 1:
+ ++M2C_FIELD(arg1,s32*,0x64);
+if(M2C_FIELD(arg1,s32*,0x64)>=M2C_FIELD(arg0,s32*,0x88)) M2C_FIELD(arg1,s32*,0x64)=0;
+data=M2C_FIELD(arg0,void**,0x2C);
+if(M2C_FIELD(arg1,s32*,0x64) == (s32)ABDA_SWAP32(M2C_FIELD(data,u32*,0xFC))+1) {
+loop=ABDA_SWAP32(M2C_FIELD(data,u32*,0xEC));
+if(loop) M2C_FIELD(arg1,s32*,0x64)=ABDA_SWAP32(M2C_FIELD(data,u32*,0xF8));
+else --M2C_FIELD(arg1,s32*,0x64);
+}
+break;
+case 2:
+ --M2C_FIELD(arg1,s32*,0x64);
+if(M2C_FIELD(arg1,s32*,0x64)<0) M2C_FIELD(arg1,s32*,0x64)=M2C_FIELD(arg0,s32*,0x88)-1;
+data=M2C_FIELD(arg0,void**,0x2C);
+if(M2C_FIELD(arg1,s32*,0x64) == (s32)ABDA_SWAP32(M2C_FIELD(data,u32*,0xFC))-1) {
+loop=ABDA_SWAP32(M2C_FIELD(data,u32*,0xEC));
+if(loop) M2C_FIELD(arg1,s32*,0x64)=ABDA_SWAP32(M2C_FIELD(data,u32*,0xF8));
+else ++M2C_FIELD(arg1,s32*,0x64);
+}
+break;
+case 3:
+ --M2C_FIELD(arg1,s32*,0x64);
+data=M2C_FIELD(arg0,void**,0x2C);
+if(M2C_FIELD(arg1,s32*,0x64) < (s32)ABDA_SWAP32(M2C_FIELD(data,u32*,0xFC))) {
+loop=ABDA_SWAP32(M2C_FIELD(data,u32*,0xEC));
+if(loop) M2C_FIELD(arg1,s32*,0x64)=ABDA_SWAP32(M2C_FIELD(data,u32*,0xF8));
+else ++M2C_FIELD(arg1,s32*,0x64);
+}
+break;
+} fn_8003B354(arg0,M2C_FIELD(arg1,s32*,0x64),arg2,arg3);
 }
 
 #pragma opt_common_subs off
@@ -17475,7 +17520,7 @@ void fn_8003E804(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
     arg3[1] = arg3[0] + M2C_FIELD(arg0, f32 *, 0x6C);
 }
 
-void fn_8003E8BC(void *arg0, void *arg1) {
+void fn_8003E8BC(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void fn_8003E804();
     s32 i;
 
