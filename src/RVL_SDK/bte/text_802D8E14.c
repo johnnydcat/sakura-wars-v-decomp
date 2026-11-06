@@ -470,6 +470,14 @@ void fn_802DA30C(void *arg0){
  }
 }
 
+void fn_802DA394(void){
+ void fn_802D8780(void*,const void*);
+ void fn_802DA750(void);
+ if((u8)lbl_80570448>=4U)fn_802D8780((void*)0x503,lbl_8041AA38);
+ lbl_804D8AF8[0x78]=0;
+ fn_802DA750();
+}
+
 void fn_802DA424(void *arg0) {
  extern u8 lbl_804D8AF8[124];
  s16 *fn_802D5A20(M2C_UNK);
