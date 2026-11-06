@@ -1795,7 +1795,7 @@ s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
 #pragma cplusplus reset
 #pragma global_optimizer reset
 
-#pragma optimization_level 3
+#pragma global_optimizer off
 void fn_8029C780(GroupList *arg0) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_802B1960(s32, s32);
@@ -3628,23 +3628,23 @@ void fn_802A0880(s32 arg0, s32 arg1) {
 
 void *fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_802989B0(void *, s32, s32);
-    M2C_UNK fn_8029F3C0(void *);
     extern u8 lbl_80415CD8[];
-    extern const u8 lbl_80415D10[];
+    M2C_UNK fn_8029F3C0(void *);
+    extern u8 lbl_80415D10[];
 
     fn_802989B0(arg0, arg2, arg3);
     M2C_FIELD(arg0, u8 **, 0) = lbl_80415CD8;
     fn_8029F3C0((u8 *) arg0 + 0x110);
     M2C_FIELD(arg0, u8 *, 0x288) = 0;
     M2C_FIELD(arg0, u8 *, 0x289) = 0;
+    M2C_FIELD(arg0, s32 *, 0x278) = (unsigned short)arg1;
     M2C_FIELD(arg0, s32 *, 0x274) = 0;
-    M2C_FIELD(arg0, s32 *, 0x278) = arg1;
     M2C_FIELD(arg0, s32 *, 0x284) = 0;
     M2C_FIELD(arg0, s32 *, 0x28C) = 0;
     M2C_FIELD(arg0, s32 *, 0x494) = 0;
     M2C_FIELD(arg0, s32 *, 0x498) = 0;
     M2C_FIELD(arg0, u8 *, 0x49C) = 0;
-    M2C_FIELD(arg0, const u8 **, 0x490) = lbl_80415D10;
+    M2C_FIELD(arg0, u8 **, 0x490) = lbl_80415D10;
     M2C_FIELD(arg0, s32 *, 0x4A0) = 0;
     M2C_FIELD(arg0, s32 *, 0x4A4) = 0;
     M2C_FIELD(arg0, s32 *, 0x4AC) = 0;
