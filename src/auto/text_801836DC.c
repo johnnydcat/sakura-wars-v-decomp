@@ -378,7 +378,8 @@ struct ReadyActor {
 };
 extern "C" { static inline s32 ReadyActor_IsReady(void *p) { return ((ReadyActor *)p)->IsReady(); } }
 struct ActorVt;
-extern "C" M2C_UNK fn_801C0774(ActorVt *);
+typedef M2C_UNK ActorDeltaReturn;
+extern "C" ActorDeltaReturn fn_801C0774(ActorVt *);
 struct ActorVt {
     u8 pad[0x10];
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
