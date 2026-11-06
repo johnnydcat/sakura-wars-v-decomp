@@ -59,6 +59,14 @@ typedef struct print_format {
     s32 field_width;
     s32 precision;
 } print_format;
+typedef struct scan_format {
+    u8 suppress;
+    u8 field_width_specified;
+    u8 argument_options;
+    u8 conversion_char;
+    s32 field_width;
+    u8 set[32];
+} scan_format;
 static inline s32 countTrailingBits(u32 value) {
     return 32 - __cntlzw((value - 1) & ~value);
 }
