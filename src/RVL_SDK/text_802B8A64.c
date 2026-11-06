@@ -2105,6 +2105,25 @@ u8 fn_802C5290(void) {
     return temp_r31;
 }
 
+s32 fn_802C5460(s32 chan) {
+    M2C_UNK OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts();
+    s32 fn_802C5320(s32);
+    extern void *lbl_804A6CD0[];
+    void *p = lbl_804A6CD0[chan];
+    s32 a;
+    s32 b;
+
+    OSDisableInterrupts();
+    a = M2C_FIELD(p, s32 *, 0x8BC);
+    b = M2C_FIELD(p, s32 *, 0x8DC);
+    OSRestoreInterrupts();
+    if (a == -1 || b == 0 || fn_802C5320(chan) != 0) {
+        return 0;
+    }
+    return 1;
+}
+
 u8 fn_802C5700(void) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
