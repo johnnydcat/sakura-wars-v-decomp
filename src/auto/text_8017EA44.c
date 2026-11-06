@@ -2,6 +2,10 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct Record17EA44 { u32 a,b,c; } Record17EA44;
+#pragma cplusplus on
+class TableOwner17EA44 {};
+typedef void (TableOwner17EA44::*Member17EA44)();
+#pragma cplusplus reset
 extern u8 lbl_80404398[];
 
 #pragma use_lmw_stmw on
