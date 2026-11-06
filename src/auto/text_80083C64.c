@@ -3,6 +3,7 @@
 #pragma cplusplus on
 struct ChildBase842A0 { u8 pad[0x10]; };
 struct Child842A0 : ChildBase842A0 { virtual ~Child842A0(); };
+extern "C" static inline void DeleteChild83D58(void *p) { delete (Child842A0 *)p; }
 #pragma cplusplus reset
 
 #pragma dont_inline on
