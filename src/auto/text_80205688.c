@@ -27,6 +27,10 @@ struct ScriptWordCopy {
     ScriptWordCopy operator=(const ScriptWordCopy &src) { hi=src.hi; lo=src.lo; return *this; }
 };
 #pragma cplusplus reset
+static inline u64 AssignScriptWord(Word *dst, Word src) {
+    *dst = src;
+    return src.v;
+}
 static inline Word *SetWordValue(Word *dst, Word src) {
     *dst = src;
     return dst;
@@ -375,11 +379,12 @@ void fn_8006F7E4(void *, s32);
 void *mgr;
 void *p;
 s32 id, value, delta;
-f32 old, next;
+f32 old, next, step;
 if (M2C_FIELD(arg0,u32 *,4)&8) {
 mgr=fn_80095D1C(0x105);
+step=(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
 old=M2C_FIELD(arg0,f32 *,0xA0);
-next=old+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+next=old+step;
 M2C_FIELD(arg0,f32 *,0xA0)=next;
 delta=(s32)next-(s32)old;
 if(delta>0) fn_8006F7E4((u8*)arg0+0xCC,delta);
