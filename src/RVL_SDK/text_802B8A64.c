@@ -2414,10 +2414,11 @@ void fn_802D1B90(s32 arg0) {
     extern u8 lbl_804AA480[1872];
     extern s32 lbl_805703A8;
     extern u8 lbl_80419BB4[];
+    u8 *base = lbl_804AA480;
 
     if (arg0 == 0) {
         lbl_805703A8 = 0;
-        lbl_804AA480[0x708] = 0;
+        base[0x708] = 0;
         return;
     }
     fn_802D33E0((s32) lbl_80419BB4);
