@@ -5388,7 +5388,7 @@ case 7: fn_802F2CA8(p,event,data); break;
 case 8: fn_802F2E8C(p,event,data); break; } }
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling 750
 void fn_802F318C(void *arg0) {
     void *fn_802D5BC0(s32);
     M2C_UNK fn_802D5CB0(s32);
