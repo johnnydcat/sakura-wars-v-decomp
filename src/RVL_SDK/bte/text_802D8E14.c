@@ -6111,6 +6111,7 @@ s32 fn_802E7D6C(void) {
     return 0;
 }
 
+#pragma global_optimizer off
 void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
     void *fn_802E0ED0(void *);
     void *fn_802E0CF8(void *);
