@@ -229,6 +229,12 @@ struct ChannelOwner {
  virtual void release(void *);
 };
 static inline void ReleaseChannel(void *owner, void *channel) { ((ChannelOwner *)owner)->release(channel); }
+struct FxChannelHost {
+    virtual void slot0();
+    virtual void *acquire(void *owner);
+    virtual void slot2();
+    virtual s32 getCount();
+};
 
 struct LiveObj {
     virtual void slot0();
