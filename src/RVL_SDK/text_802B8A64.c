@@ -3740,9 +3740,9 @@ void fn_802CA3A0(u8 chan,u8 *data,void *arg2) {
  void fn_802C9BA0(s32,void**,u8,void*,s32);
  void *out=arg2;
  u8 *p=lbl_804A6CD0[chan],*q;
- void *dst;
+ void *dst,*dst2,*dst3;
  u32 state;
- s16 x,y;
+ s16 y,x,y2,x2;
  M2C_FIELD(arg2,u16*,0)=((data[2]<<8)|data[1])&0x9f1f;
  state=M2C_FIELD(p,u32*,0x8b8);
  if(state==0 || state==3 || state==6 || state==10)M2C_FIELD(arg2,s8*,0x29)=0;
@@ -3767,14 +3767,14 @@ void fn_802CA3A0(u8 chan,u8 *data,void *arg2) {
  dst=out;
  x=M2C_FIELD(dst,u8*,0x30)-(u8)M2C_FIELD(q,s16*,0x882);
  y=x; if(x<-128)y=-128; if(x>127)y=127; M2C_FIELD(dst,u8*,0x30)=y;
- dst=out;
- x=M2C_FIELD(dst,u8*,0x31)-(u8)M2C_FIELD(q,s16*,0x888);
- y=x; if(x<-128)y=-128; if(x>127)y=127; M2C_FIELD(dst,u8*,0x31)=y;
+ dst2=out;
+ x2=M2C_FIELD(dst2,u8*,0x31)-(u8)M2C_FIELD(q,s16*,0x888);
+ y2=x2; if(x2<-128)y2=-128; if(x2>127)y2=127; M2C_FIELD(dst2,u8*,0x31)=y2;
  }else if(p[0x8c1]==2)fn_802C9BA0(chan,&out,p[0x8c2],data+3,8);
  else if(p[0x8c1]==16) {
- dst=out;
- M2C_FIELD(dst,u8*,0x2c)=data[5];M2C_FIELD(dst,u8*,0x2d)=data[6];
- M2C_FIELD(dst,u16*,0x2a)=((data[9]<<8)|data[10])^0xffff;
+ dst3=out;
+ M2C_FIELD(dst3,u8*,0x2c)=data[5];M2C_FIELD(dst3,u8*,0x2d)=data[6];
+ M2C_FIELD(dst3,u16*,0x2a)=((data[9]<<8)|data[10])^0xffff;
  }
  if(fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,8)==0 && M2C_FIELD(arg2,s8*,0x29)==0)M2C_FIELD(arg2,s8*,0x29)=-7;
  }
@@ -6432,7 +6432,7 @@ void fn_802D4E70(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_propagation off
 s32 fn_802D4F90(void *arg0) {
 u32 mode = M2C_FIELD(arg0,u32*,0x110);
 f32 delay;
@@ -6494,7 +6494,6 @@ M2C_FIELD(arg0,f32*,0x104)=lbl_80575344;
 return 1;
 #pragma pop
 }
-
 void fn_802D52C0(s32 arg0) {
     M2C_UNK fn_8034B680(s32, s32);
     extern s32 lbl_8056F918;
