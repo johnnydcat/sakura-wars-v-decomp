@@ -1,5 +1,6 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_80573258, lbl_80573264;
 typedef struct ResourceUpdate64154 { u32 unk0, flags; u8 pad8[0x40]; s32 state; void *child; void **items; u32 count; s32 *keys; } ResourceUpdate64154;
 #pragma cplusplus on
 extern "C" void fn_80164F2C(void *, void *, s32);
