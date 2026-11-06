@@ -1,5 +1,15 @@
 /* Functions from 0x80224880 to 0x80229948, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void TrkSend80227B80(s32 *buf, s32 code, s32 id) {
+    extern s32 lbl_805700D0;
+    M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
+    *(u8 *)&buf[1] = 0x80;
+    buf[0] = 0x40;
+    *(u8 *)&buf[2] = code;
+    buf[3] = id;
+    lbl_805700D0 = id; lbl_805700D0 += 1;
+    fn_80225864(buf, 0x40, code, id);
+}
 extern char lbl_8040C1A8[];
 #include "stdarg.h"
 static inline void TRKStoreByte(s32 addr, u8 b) {
@@ -2112,6 +2122,106 @@ s32 fn_80227ABC(void) {
         ((s32 (*)(void *, s32)) fn_80225864)(buf, 0x40);
         return TRKTargetContinue();
     }
+}
+
+s32 fn_80227B80(void *arg0) {
+    extern s32 lbl_805700D0;
+    s32 fn_80226928(void *, u32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
+    s32 TRKTargetStopped(void);
+    s32 fn_80229258(void);
+    s32 fn_8022915C(s32, s32);
+    s32 fn_802291E4(s32, s32, s32);
+    s32 buf1[0x10], buf2[0x10], buf3[0x10], buf4[0x10], buf5[0x10];
+    u8 flags;
+    u8 len;
+    u32 temp;
+    s32 id;
+    s32 code;
+
+    fn_80226928(arg0, 0);
+    flags = M2C_FIELD(arg0, u8 *, 0x14);
+    {
+        u32 addr, length;
+        addr = M2C_FIELD(arg0, u32 *, 0x1C);
+        length = M2C_FIELD(arg0, u32 *, 0x20);
+        switch (flags) {
+        case 0:
+        case 0x10:
+            len = M2C_FIELD(arg0, u8 *, 0x18);
+            if (len < 1) {
+                code = 0x11;
+                fn_8022502C(buf1, 0, 0x40);
+                id = lbl_805700D0 + 1;
+                *(u8 *) &buf1[1] = 0x80;
+                buf1[0] = 0x40;
+                *(u8 *) &buf1[2] = code;
+                buf1[3] = id;
+                lbl_805700D0 = id; lbl_805700D0 += 1;
+                fn_80225864(buf1, 0x40, code, id);
+                return 0;
+            }
+            break;
+        case 1:
+        case 0x11:
+            temp = fn_80229258();
+            if (temp < addr || temp > length) {
+                code = 0x11;
+                fn_8022502C(buf2, 0, 0x40);
+                id = lbl_805700D0 + 1;
+                *(u8 *) &buf2[1] = 0x80;
+                buf2[0] = 0x40;
+                *(u8 *) &buf2[2] = code;
+                buf2[3] = id;
+                lbl_805700D0 = id; lbl_805700D0 += 1;
+                fn_80225864(buf2, 0x40, code, id);
+                return 0;
+            }
+            break;
+        default:
+            code = 0x12;
+            fn_8022502C(buf3, 0, 0x40);
+            id = lbl_805700D0 + 1;
+            *(u8 *) &buf3[1] = 0x80;
+            buf3[0] = 0x40;
+            *(u8 *) &buf3[2] = code;
+            buf3[3] = id;
+            lbl_805700D0 = id; lbl_805700D0 += 1;
+            fn_80225864(buf3, 0x40, code, id);
+            return 0;
+        }
+        if (TRKTargetStopped() == 0) {
+            code = 0x16;
+            fn_8022502C(buf4, 0, 0x40);
+            id = lbl_805700D0 + 1;
+            *(u8 *) &buf4[1] = 0x80;
+            buf4[0] = 0x40;
+            *(u8 *) &buf4[2] = code;
+            buf4[3] = id;
+            lbl_805700D0 = id; lbl_805700D0 += 1;
+            fn_80225864(buf4, 0x40, code, id);
+            return 0;
+        }
+        code = 0;
+        fn_8022502C(buf5, 0, 0x40);
+        id = lbl_805700D0 + 1;
+        *(u8 *) &buf5[1] = 0x80;
+        buf5[0] = 0x40;
+        *(u8 *) &buf5[2] = code;
+        buf5[3] = id;
+        lbl_805700D0 = id; lbl_805700D0 += 1;
+        fn_80225864(buf5, 0x40, code, id);
+        switch (flags) {
+        case 0:
+        case 0x10:
+            return fn_8022915C(len, flags == 0x10);
+        case 1:
+        case 0x11:
+            return fn_802291E4(addr, length, flags == 0x11);
+        }
+    }
+    return 0;
 }
 
 s32 fn_80227E04(void) {
