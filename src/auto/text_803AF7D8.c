@@ -1061,12 +1061,14 @@ ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_8043A088;
+        i = 0;
         off = 0;
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x14); i++) {
+        while (i < M2C_FIELD(arg0, u32 *, 0x14)) {
             if (M2C_FIELD((char *) arg0 + off, s32 *, 0x18) != 0) {
                 fn_80379EB8(lbl_803DBEC0 + 0x79);
             }
             off += 4;
+            i++;
         }
         fn_80251D28();
         if (arg0 != NULL) {
