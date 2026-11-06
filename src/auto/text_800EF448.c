@@ -16152,7 +16152,7 @@ s32 fn_8010B93C(void *arg0, s32 *arg1) {
     return 4;
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 s32 fn_8010B9B8(void *arg0, s32 *arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_8019F284(s32, s32);
@@ -16174,7 +16174,7 @@ s32 fn_8010B9B8(void *arg0, s32 *arg1) {
     }
     return 4;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 s32 fn_8010BA78(void *arg0) {
     extern s32 lbl_8056FFBC;
     s32 fn_801CC084(s32);
@@ -18029,15 +18029,15 @@ void fn_8010EA5C(void *arg0) {
 }
 #pragma opt_common_subs reset
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
-    s32 fn_801C8284(void *, s32);
+    M2C_UNK fn_801C8284();
 
     switch (arg1) {
-    case 10:
+    case 0xA:
         return 0;
-    case 11:
+    case 0xB:
         return 0;
     }
-    fn_801C8284(arg0, arg1);
+    return fn_801C8284();
 }
 #pragma global_optimizer reset
 void fn_8010ED2C(s32 arg0, s32 arg1) {
@@ -28211,7 +28211,6 @@ void *fn_801247D4(void *arg0) {
     }
     return arg0;
 }
-#pragma opt_propagation reset
 
 #pragma cplusplus on
 extern "C" void fn_80124870(void *arg0) {
@@ -31969,21 +31968,20 @@ M2C_UNK fn_8012CAC0(s32 arg0) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8012CB4C(void *arg0) {
-    M2C_UNK fn_801B2C3C(s32, s32, s32);
-
-    fn_801B2C3C((s32) arg0, 6, 0x43);
-    fn_801B2C3C((s32) arg0, 7, 0x45);
-    fn_801B2C3C((s32) arg0, 8, 0x44);
-    fn_801B2C3C((s32) arg0, 9, 0x44);
-    fn_801B2C3C((s32) arg0, 0x10, 0x44);
-    fn_801B2C3C((s32) arg0, 2, 2);
-    M2C_FIELD(arg0, s32 *, 0x54) &= ~0x10000;
-    ((ActorVt *) arg0)->v49();
-    M2C_FIELD(arg0, s32 *, 0x54) &= ~0x2000;
-    M2C_FIELD(arg0, s32 *, 0x54) &= ~0x80000;
-    M2C_FIELD(arg0, s32 *, 0x48) = 2;
-    M2C_FIELD(arg0, s32 *, 0x4CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4D0) = 0;
+M2C_UNK fn_801B2C3C(s32,s32,s32);
+fn_801B2C3C((s32)arg0,6,0x43);
+fn_801B2C3C((s32)arg0,7,0x45);
+fn_801B2C3C((s32)arg0,8,0x44);
+fn_801B2C3C((s32)arg0,9,0x44);
+fn_801B2C3C((s32)arg0,0x10,0x44);
+fn_801B2C3C((s32)arg0,2,2);
+M2C_FIELD(arg0,s32*,0x54)&=~0x10000;
+((ActorVt*)arg0)->v49();
+M2C_FIELD(arg0,u32*,0x54)&=~0x2000;
+M2C_FIELD(arg0,u32*,0x54)&=~0x80000;
+M2C_FIELD(arg0,s32*,0x48)=2;
+M2C_FIELD(arg0,s32*,0x4CC)=0;
+M2C_FIELD(arg0,s32*,0x4D0)=0;
 }
 #pragma cplusplus reset
 
