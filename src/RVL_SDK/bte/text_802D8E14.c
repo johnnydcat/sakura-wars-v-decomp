@@ -1343,6 +1343,14 @@ void *fn_802E2338(s32 arg0, s16 arg1, s32 arg2) {
     return ret;
 }
 
+#pragma global_optimizer off
+s32 fn_802E23A4(s32 arg0) {
+ if (M2C_FIELD(lbl_804D8ED8,s32*,0x56C) && arg0) return 2;
+ M2C_FIELD(lbl_804D8ED8,s32*,0x56C)=arg0;
+ return 0;
+}
+#pragma global_optimizer reset
+
 void fn_802E23DC(s32 arg0,s32 arg1) {
  if(M2C_FIELD(lbl_804D8ED8,u16*,0x63C)!=0x12 && lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void*)0xD0003,lbl_8041BBB0);
  M2C_FIELD(lbl_804D8ED8,s32*,0x61C)=0;
