@@ -1993,6 +1993,70 @@ void *fn_8015C634(void *arg0) {
     return arg0;
 }
 
+#pragma push
+#pragma dont_inline off
+void fn_8015C6F0(void *arg0) {
+    s32 fn_8014B3B8(void *);
+    extern const f32 lbl_805730C8, lbl_805730CC, lbl_805730D0;
+    Tween8015 *tw;
+    f32 dt;
+    f32 v;
+
+    tw = (Tween8015 *) ((u8 *) arg0 + 0x20);
+    if (fn_8014B3B8(tw)) {
+        M2C_FIELD(arg0, f32 *, 0x1C) = Tween_StepF(tw);
+    }
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 1)) {
+        tw = (Tween8015 *) ((u8 *) arg0 + 0x50);
+        if (fn_8014B3B8(tw)) {
+            M2C_FIELD(arg0, u32 *, 0x38) = Tween_StepColor(tw);
+        }
+        tw = (Tween8015 *) ((u8 *) arg0 + 0x68);
+        if (fn_8014B3B8(tw)) {
+            M2C_FIELD(arg0, u32 *, 0x3C) = Tween_StepColor(tw);
+        }
+    } else {
+        tw = (Tween8015 *) ((u8 *) arg0 + 0x50);
+        if (fn_8014B3B8(tw)) {
+            M2C_FIELD(arg0, u32 *, 0x38) = Tween_StepColor(tw);
+            if (Tween_IsDone(tw) && (!(M2C_FIELD(arg0, u32 *, 4) & 2) || M2C_FIELD(arg0, u32 *, 0x38) == M2C_FIELD(arg0, u32 *, 0x44))) {
+                Tween_StartColor(tw, M2C_FIELD(arg0, u32 *, 0x38),
+                    M2C_FIELD(arg0, u32 *, 0x38) == M2C_FIELD(arg0, u32 *, 0x40) ? M2C_FIELD(arg0, u32 *, 0x44) : M2C_FIELD(arg0, u32 *, 0x40),
+                    tw->speed);
+            }
+        }
+        tw = (Tween8015 *) ((u8 *) arg0 + 0x68);
+        if (fn_8014B3B8(tw)) {
+            M2C_FIELD(arg0, u32 *, 0x3C) = Tween_StepColor(tw);
+            if (Tween_IsDone(tw) && (!(M2C_FIELD(arg0, u32 *, 4) & 2) || M2C_FIELD(arg0, u32 *, 0x38) == M2C_FIELD(arg0, u32 *, 0x44))) {
+                Tween_StartColor(tw, M2C_FIELD(arg0, u32 *, 0x3C),
+                    M2C_FIELD(arg0, u32 *, 0x3C) == M2C_FIELD(arg0, u32 *, 0x48) ? M2C_FIELD(arg0, u32 *, 0x4C) : M2C_FIELD(arg0, u32 *, 0x48),
+                    tw->speed);
+            }
+        }
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
+        if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x94)) {
+            dt = GetFrameDelta8015();
+            v = M2C_FIELD(arg0, f32 *, 0x84) + lbl_805730D0 / M2C_FIELD(arg0, f32 *, 0x94) * dt;
+            M2C_FIELD(arg0, f32 *, 0x84) = v;
+            if (v < lbl_805730D0) {
+                M2C_FIELD(arg0, f32 *, 0x84) = v + lbl_805730CC;
+            }
+            M2C_FIELD(arg0, f32 *, 0x88) = M2C_FIELD(arg0, f32 *, 0x1C) + M2C_FIELD(arg0, f32 *, 0x84);
+        }
+        if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x98)) {
+            dt = GetFrameDelta8015();
+            v = M2C_FIELD(arg0, f32 *, 0x8C) + lbl_805730D0 / M2C_FIELD(arg0, f32 *, 0x98) * dt;
+            M2C_FIELD(arg0, f32 *, 0x8C) = v;
+            if (v < lbl_805730D0) {
+                M2C_FIELD(arg0, f32 *, 0x8C) = v + lbl_805730CC;
+            }
+            M2C_FIELD(arg0, f32 *, 0x90) = M2C_FIELD(arg0, f32 *, 0x1C) + M2C_FIELD(arg0, f32 *, 0x8C);
+        }
+    }
+}
+
 void *fn_8015CBAC(void *arg0) {
     extern u8 lbl_80402D58[];
 
