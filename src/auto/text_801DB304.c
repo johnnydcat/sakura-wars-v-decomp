@@ -1,6 +1,10 @@
 // Code of main that had no source file yet: decompdecomp gave it this one.
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
+#pragma cplusplus on
+struct TagOwner;
+typedef void (TagOwner::*TagMethod)();
+#pragma cplusplus reset
 typedef struct { u32 a, b, c; } TagTriple;
 extern u8 lbl_80407DE0[];
 extern u32 lbl_8044B870[];
@@ -9,7 +13,7 @@ typedef struct { u32 id, flags; TagTriple action; } TagEntry;
 static inline void InitTagEntry(TagEntry *entry, const TagTriple *action) { entry->action = *action; }
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_801DB304(void) {
 u32 v0,v1,v2,v3,v4,v5,v6,v7,v8;
 v0=0x4E464142; lbl_8044B870[0]=__lwbrx(&v0,0);
@@ -21,10 +25,10 @@ v5=0x58585858; lbl_8044B870[5]=__lwbrx(&v5,0);
 v6=0x4E464141; lbl_8044B870[6]=__lwbrx(&v6,0);
 v7=0x4E464142; lbl_8044B870[7]=__lwbrx(&v7,0);
 v8=0x4E464143; lbl_8044B870[8]=__lwbrx(&v8,0);
-*(TagTriple*)(lbl_80407DE0+0x178)=*(TagTriple*)(lbl_80407DE0+0x268);
-*(TagTriple*)(lbl_80407DE0+0x18c)=*(TagTriple*)(lbl_80407DE0+0x274);
-*(TagTriple*)(lbl_80407DE0+0x1a0)=*(TagTriple*)(lbl_80407DE0+0x280);
-*(TagTriple*)(lbl_80407DE0+0x1b4)=lbl_803C9750;
+InitTagEntry((TagEntry*)(lbl_80407DE0+0x170), (TagTriple*)(lbl_80407DE0+0x268));
+InitTagEntry((TagEntry*)(lbl_80407DE0+0x184), (TagTriple*)(lbl_80407DE0+0x274));
+InitTagEntry((TagEntry*)(lbl_80407DE0+0x198), (TagTriple*)(lbl_80407DE0+0x280));
+InitTagEntry((TagEntry*)(lbl_80407DE0+0x1ac), &lbl_803C9750);
 }
-#pragma opt_common_subs reset
+#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
