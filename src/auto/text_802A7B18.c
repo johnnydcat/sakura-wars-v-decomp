@@ -2061,7 +2061,7 @@ void fn_802AB720(s32 arg0) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" M2C_UNK fn_802AB730(s32 arg0) {
-return ((M2C_UNK (**)(s32))(*(u32*)arg0))[4](arg0);
+return ((SoundCommandB730*)arg0)->slot2();
 }
 #pragma cplusplus reset
 #pragma pop
