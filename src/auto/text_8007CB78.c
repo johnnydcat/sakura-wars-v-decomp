@@ -2,7 +2,7 @@
 #include "common.h"
 
 extern u8 lbl_803E8C10[];
-static inline u32 ChunkSwap32(u32 value) { return ((value>>8)&0xFF00 | value>>24) | ((value<<8)&0xFF0000 | value<<24); }
+static inline u32 ChunkSwap32(u32 value) { u32 lo=(value>>8)&0xFF00,hi=(value<<8)&0xFF0000; lo=(lo&~0xFF)|(value>>24);hi=(hi&~0xFF000000)|(value<<24);return lo|hi; }
 static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);return ChunkSwap32(size)+(ChunkSwap32(offset)+p); }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
@@ -297,14 +297,23 @@ if(M2C_FIELD(header,s32*,0x2c)){
 fn_8037EDD0((u8*)obj+0x128,header+M2C_FIELD(header,s32*,0),M2C_FIELD(header,s32*,0x2c));
 M2C_FIELD(obj,s32*,0x528)=0;
 flags=M2C_FIELD(header,u32*,0x28)&0xf00;
-if(flags==0x100||flags==0x800)M2C_FIELD(obj,s32*,0x528)=16;
-else if(flags==0x200||flags==0x900)M2C_FIELD(obj,s32*,0x528)=256;
+if(flags==0x100||flags==0x800)goto pal16;
+if(flags==0x200||flags==0x900)goto pal256;
+goto palEnd;
+pal16:M2C_FIELD(obj,s32*,0x528)=16;goto palEnd;
+pal256:M2C_FIELD(obj,s32*,0x528)=256;
+palEnd:;
 }
 chunk=header+M2C_FIELD(header,s32*,4);end=ChunkNext(M2C_FIELD(obj,u8**,0x540));
 for(;chunk<end;chunk=ChunkNext(chunk)){
 flags=M2C_FIELD(chunk,u32*,0);
-if(flags==0x4d444347){p=(u8*)fn_8001787C(0x50);if(p)p=(u8*)fn_800AC25C(p,obj,chunk);M2C_FIELD(obj,void**,0xd0)=p;}
-else if(flags==0x4d4e4341){
+if(flags==0x4d444347)goto graphic;
+if(flags==0x4d4e4341)goto animation;
+if(flags==0x454f4643)break;
+goto unknown;
+graphic:{p=(u8*)fn_8001787C(0x50);if(p)p=(u8*)fn_800AC25C(p,obj,chunk);M2C_FIELD(obj,void**,0xd0)=p;}
+continue;
+animation:{
 entry=ChunkPayload(chunk);
 a=M2C_FIELD(entry,u32*,0);M2C_FIELD(entry,u32*,0)=__lwbrx(&a,0);
 b=M2C_FIELD(entry,u32*,4);M2C_FIELD(entry,u32*,4)=__lwbrx(&b,0);
@@ -341,8 +350,8 @@ M2C_FIELD(node,s32*,12)=0;M2C_FIELD(node,void**,16)=M2C_FIELD(obj,void**,0xd4);M
 }
 }
 M2C_FIELD(obj,s32*,0xe4)++;
-}else if(flags==0x454f4643)break;
-else{fn_800179FC(obj,messages+0x78);break;}
+}continue;
+unknown:fn_800179FC(obj,messages+0x78);break;
 }
 M2C_FIELD(obj,s32*,0x58)++;break;
 case 21:
