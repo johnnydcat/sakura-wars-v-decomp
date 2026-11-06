@@ -820,7 +820,7 @@ void fn_802DBB18(void) {
 }
 
 #pragma scheduling on
-void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
+void fn_802DBB50(s32 arg0,u8 arg1,u8 arg2,void *arg3) {
  s16 *fn_802D5A20(s32);
  void fn_802D8E14(void*,void*);
  M2C_UNK fn_802D92C0(s32);
@@ -828,7 +828,7 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
  u8 *p=(u8*)fn_802D5A20(0x20);
  if(p) {
  M2C_FIELD(p,u16*,0)=0x107;
- fn_802D8E14(p+8,arg0);
+ fn_802D8E14(p+8,(void*)arg0);
  p[0xE]=arg1;
  if(arg1) {p[0xF]=arg2;memcpy(p+0x10,arg3,arg2);}
  fn_802D92C0((s32)p);
@@ -1983,6 +1983,15 @@ u8 *p=lbl_804DBFA0+8;
 for(i=0;i<4;i++,p+=0x5C) {
 if(p[0] && M2C_FIELD(p,u16 *,0x28)!=0xFFFF) fn_802F35CC(M2C_FIELD(p,u16 *,0x28),255);
 }
+}
+
+void *fn_802F7094(s32 arg0) {
+ u8 *p=lbl_804DBFA0+8;
+ s32 i;
+ for(i=0;i<4;i++,p+=0x5C) {
+ if(p[0] && M2C_FIELD(p,s32*,4)==arg0) return p;
+ }
+ return NULL;
 }
 
 #pragma dont_inline on
