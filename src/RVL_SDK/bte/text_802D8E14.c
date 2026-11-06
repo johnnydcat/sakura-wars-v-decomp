@@ -770,6 +770,7 @@ void fn_802DE010(s8 arg0,s32 arg1) {
 #pragma pop
 
 #pragma global_optimizer off
+#pragma opt_propagation off
 void fn_802DEAF0(void *arg0, s32 arg1, s16 arg2, void *arg3, s32 arg4, s32 arg5) {
     void fn_802D87A0(void *, const void *, u32);
     void fn_802D9560(void **);
@@ -799,6 +800,7 @@ void fn_802DEAF0(void *arg0, s32 arg1, s16 arg2, void *arg3, s32 arg4, s32 arg5)
         }
     }
 }
+#pragma opt_propagation reset
 #pragma global_optimizer reset
 s32 fn_802DEBAC(void *arg0, u32 arg1) {
     extern u8 *lbl_8056F6D0;
@@ -1329,6 +1331,26 @@ s32 fn_802ED6C0(void) {
     M2C_FIELD(p, u8 *, 8) = 9;
     M2C_FIELD(p, u8 *, 9) = 0x10;
     M2C_FIELD(p, u8 *, 0xA) = 0;
+    fn_802E96E8(p);
+    return 1;
+}
+
+s32 fn_802ED720(u16 arg0) {
+    void *fn_802D5BC0(s32);
+    void fn_802E96E8(void *);
+    void *p;
+
+    p = fn_802D5BC0(2);
+    if (p == NULL) {
+        return 0;
+    }
+    M2C_FIELD(p, u16 *, 2) = 5;
+    M2C_FIELD(p, u16 *, 4) = 0;
+    M2C_FIELD(p, u8 *, 8) = 3;
+    M2C_FIELD(p, u8 *, 9) = 0x14;
+    M2C_FIELD(p, u8 *, 0xA) = 2;
+    M2C_FIELD(p, u8 *, 0xB) = (u8) arg0;
+    M2C_FIELD(p, u8 *, 0xC) = (u8) (arg0 >> 8);
     fn_802E96E8(p);
     return 1;
 }
