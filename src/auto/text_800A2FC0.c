@@ -3895,19 +3895,19 @@ s32 fn_800A9A44(void) {
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
 #pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
-    SumEntry *entry;
+    s32 *entry;
     s32 i;
     s32 sum;
-    s32 value;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
-    for (i = 0; i < entry->count; i++) {
-        value = entry->items[i].value;
-        sum += value;
+    for (i = 0; i < entry[1]; i++) {
+        sum += ((s32 *)entry[3])[i * 2];
     }
     return sum;
 }
+#pragma opt_propagation reset
 #pragma opt_common_subs reset
 
 s32 fn_800A9B78(void **arg0, s32 arg1) {
@@ -23613,8 +23613,7 @@ M2C_FIELD(p,void **,0x10)=lbl_803ED250;
 M2C_FIELD(p,u32 *,0)=0x494C5353;
 fn_8001788C((s32)p,lbl_803ED2C0);
 fn_800D5FA4(lbl_8056FEB0,arg1,arg2);
-old=(VTask *)lbl_8056FEB4;
-if(old) old->v11();
+if(lbl_8056FEB4) { old=(VTask *)lbl_8056FEB4; old->v11(); }
 lbl_8056FEB4=(void *)p;
 M2C_FIELD(p,u32 *,4)|=0x80000000;
 }
