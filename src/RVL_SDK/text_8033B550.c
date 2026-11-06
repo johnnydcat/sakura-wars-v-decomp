@@ -1,5 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s64 lbl_804F7360[4];
 static u8 lbl_804FA880[64];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
