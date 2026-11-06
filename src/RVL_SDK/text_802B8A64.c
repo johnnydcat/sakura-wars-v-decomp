@@ -3672,7 +3672,7 @@ void fn_802D6D40(void *arg0,void *arg1) {
  M2C_FIELD(arg0,s32*,8)=delay;
  } else {
  node=M2C_FIELD(arg0,void**,0);
- while((delay=M2C_FIELD(node,s32*,0xC))<M2C_FIELD(arg1,s32*,0xC)) {
+ while((delay=M2C_FIELD(node,s32*,0xC), M2C_FIELD(arg1,s32*,0xC)>delay)) {
  if(delay>0)M2C_FIELD(arg1,s32*,0xC)-=delay;
  node=M2C_FIELD(node,void**,0);
  }
