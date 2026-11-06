@@ -1132,8 +1132,9 @@ void fn_80369160(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg5) {
  extern const f32 lbl_805756CC,lbl_805756D0;
  TexturedQuadVertex v[4];
  f32 width,height;
- s32 w,h,mode,flags;
- s32 savedMode,savedFlags;
+ s32 h,w;
+ s32 savedFlags,savedMode;
+ s32 mode,flags;
  void *state;
  width=M2C_FIELD(arg0,f32*,0x218)*fn_80381588(M2C_FIELD(arg5,u32*,12));
  height=M2C_FIELD(arg0,f32*,0x218)*fn_80381588(M2C_FIELD(arg5,u32*,16));
@@ -1150,8 +1151,8 @@ void fn_80369160(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg5) {
  v[3].v=fn_80381560(arg4+h)/height;
  v[1].u=v[0].u;v[2].u=v[3].u;v[1].v=v[3].v;v[2].v=v[0].v;
  v[1].x=v[0].x;v[2].x=v[3].x;v[1].y=v[3].y;v[2].y=v[0].y;
- v[3].z=v[2].z=v[1].z=v[0].z=lbl_805756D0;
- v[3].color=v[2].color=v[1].color=v[0].color=-1;
+ v[0].z=v[1].z=v[2].z=v[3].z=lbl_805756D0;
+ v[0].color=v[1].color=v[2].color=v[3].color=-1;
  state=M2C_FIELD(arg0,void**,0x120);
  savedMode=M2C_FIELD(state,s8*,0x4C);savedFlags=M2C_FIELD(state,u8*,0x4D)&7;
  mode=M2C_FIELD(arg0,s32*,0x224);
@@ -1160,14 +1161,14 @@ void fn_80369160(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg5) {
  flags=M2C_FIELD(arg0,s32*,0x220);
  fn_80362BB0(arg0);
  state=M2C_FIELD(arg0,void**,0x120);
- M2C_FIELD(state,u8*,0x4D)=(M2C_FIELD(state,u8*,0x4D)&0xF8)|(flags&7);
+ ((QuadRenderFlags*)state)->mode=flags;
  fn_803629C0(arg0,M2C_FIELD(arg5,s32*,0x24));
  fn_80362428(v,4,M2C_FIELD(arg0,s32*,0x21C));
  fn_80362BB0(arg0);
  M2C_FIELD(M2C_FIELD(arg0,void**,0x120),u8*,0x4C)=savedMode;
  fn_80362BB0(arg0);
  state=M2C_FIELD(arg0,void**,0x120);
- M2C_FIELD(state,u8*,0x4D)=(M2C_FIELD(state,u8*,0x4D)&0xF8)|(savedFlags&7);
+ ((QuadRenderFlags*)state)->mode=savedFlags;
 }
 
 s32 fn_80369468(void *arg0) {
@@ -12560,7 +12561,7 @@ void *fn_80380FF4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  if(!M2C_FIELD(arg0,void**,0x20)){
  fn_803765CC(arg0,1,lbl_803DA888+15);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
  }
- for(i=0;i<arg4-1;i++)((u32 (*)[7])M2C_FIELD(arg0,void**,0x20))[i][4]=(u32)&((u32 (*)[7])M2C_FIELD(arg0,void**,0x20))[i+1];
+ for(i=0;i<arg4-1;i++)M2C_FIELD(M2C_FIELD(arg0,u8**,0x20)+i*28,void**,16)=M2C_FIELD(arg0,u8**,0x20)+((u32)i+1)*28;
  M2C_FIELD(M2C_FIELD(arg0,u8**,0x20)+(arg4-1)*28,void**,16)=0;
  M2C_FIELD(arg0,void**,0x24)=M2C_FIELD(arg0,void**,0x20);
  }
@@ -13707,6 +13708,53 @@ void *fn_80382E3C(void *arg0, s32 arg1, void *arg2) {
         M2C_FIELD(result, f32 *, 0x24) = fn_8039DF20(M2C_FIELD(result, f32 *, 0x24));
     }
     return result;
+}
+
+#pragma cplusplus off
+s32 fn_80383484(void *arg0,CollVec4 *arg1,CollVec4 *arg2,f32 *arg3) {
+ M2C_UNK fn_803A1240(void*,s32,s32);
+ M2C_UNK fn_803A1018(s32,void*,void*);
+ M2C_UNK fn_803A1100(f32*,f32*);
+ f32 fn_803A10FC(f32*,f32*);
+ f32 fn_8039DF18(f32);
+ void fn_803A12B0(void*,void*,f32);
+ M2C_UNK fn_803A11D0(f32*,void*,void*);
+ extern const f32 lbl_80575858,lbl_80575864;
+ CollVec4 edge1,edge2,delta,normal,cross1,cross2;
+ CollVec4 t1,t2,t3,t4,t5,t6,t7;
+ CollVec4 raw1,raw2,raw3,raw4,raw5,raw6,raw7;
+ f32 distance,inv,u,v;
+ fn_803A1240(&raw1,(s32)(arg1+1),(s32)arg1);
+ t1=raw1;
+ edge1.x=t1.x;edge1.y=t1.y;edge1.z=t1.z;edge1.w=t1.w;
+ fn_803A1240(&raw2,(s32)(arg1+2),(s32)arg1);
+ t2=raw2;
+ edge2.x=t2.x;edge2.y=t2.y;edge2.z=t2.z;edge2.w=t2.w;
+ fn_803A1240(&raw3,(s32)arg2,(s32)arg1);
+ t3=raw3;
+ delta.x=t3.x;delta.y=t3.y;delta.z=t3.z;delta.w=t3.w;
+ fn_803A1018((s32)&normal,&edge1,&edge2);
+ fn_803A1100(&normal.x,&normal.x);
+ distance=fn_803A10FC(&normal.x,&delta.x);
+ if(fn_8039DF18(distance)>*arg3)return 0;
+ fn_803A1018((s32)&cross1,&normal,&edge1);
+ fn_803A1018((s32)&cross2,&normal,&edge2);
+ inv=lbl_80575858/fn_803A10FC(&cross2.x,&edge1.x);
+ u=inv*fn_803A10FC(&cross2.x,&delta.x);
+ v=-(inv*fn_803A10FC(&cross1.x,&delta.x));
+ if(lbl_80575864<=u && lbl_80575864<=v && u+v<=lbl_80575858) {
+ fn_803A12B0(&raw5,&edge2,v);t7=raw5;
+ fn_803A12B0(&raw4,&edge1,u);t6=raw4;
+ fn_803A11D0(&raw6.x,&t6,&t7);t5=raw6;
+ fn_803A11D0(&raw7.x,&t5,arg1);t4=raw7;
+ M2C_FIELD(arg0,f32*,8)=t4.x;M2C_FIELD(arg0,f32*,12)=t4.y;
+ M2C_FIELD(arg0,f32*,16)=t4.z;M2C_FIELD(arg0,f32*,20)=t4.w;
+ M2C_FIELD(arg0,f32*,24)=normal.x;M2C_FIELD(arg0,f32*,28)=normal.y;
+ M2C_FIELD(arg0,f32*,32)=normal.z;M2C_FIELD(arg0,f32*,36)=normal.w;
+ M2C_FIELD(arg0,f32*,44)=distance*distance;
+ return 1;
+ }
+ return 0;
 }
 
 #pragma cplusplus on
