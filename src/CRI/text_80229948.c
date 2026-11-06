@@ -14,6 +14,14 @@ static u8 table802580C8E[0x28];
 #pragma pop
 
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 Scale8027C1F0(s32 n) {
+if (n >= 0x3E8) return (1 - (0x7FFFFFFF / n)) * -0x3E8;
+return 0x7FFFFC17;
+}
+#pragma pop
 typedef struct { u32 w[2]; } PixRow8;
 typedef struct CriInitOptions49794 { s32 value; } CriInitOptions49794;
 typedef struct { u32 w[4]; } PixRow16;
@@ -8108,6 +8116,23 @@ void fn_80237848(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     }
 }
 
+s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
+ f64 fn_80224028(f64);
+ f32 a,b,c;
+ CriDoubleWords first,second;
+ f32 x,y;
+ first.words[0]=0x43300000;first.words[1]=(u32)arg0^0x80000000;
+ second.words[0]=0x43300000;second.words[1]=(u32)arg1^0x80000000;
+ x=(f32)(first.value-lbl_803CC5F8.bias);
+ y=(f32)(second.value-lbl_803CC5F8.bias);
+ a=(f32)fn_80224028((lbl_803CC5F8.angle*x)/y);
+ a=(f32)fn_802247DC(lbl_803CC5F8.root)-a;
+ b=(f32)fn_802247DC(lbl_803CC5F8.root)-lbl_803CC5F8.one;
+ c=(a-(f32)fn_802247DC((a+b)*(a-b)))/b;
+ *(s16*)arg2=(s16)(lbl_803CC5F8.scale*(lbl_803CC5F8.two*c));
+ *(s16*)arg3=(s16)(lbl_803CC5F8.scale*(-c*c));
+}
+
 s32 fn_802379C8(u8 *arg0, s32 arg1, s16 *arg2) {
     s32 i;
     s32 best;
@@ -14408,13 +14433,11 @@ s32 fn_80245E70(s32 *arg0) {
     HookState *state=&lbl_80460E38;
     s32 result;
     s32 old;
-    HookCallback *cb;
     if (state->unk3F8) {
         result=((s32 (*)(s32 *))state->unk3F8)(arg0);
     } else {
         if(state->callbacks[0].fn) {
-            cb=&state->callbacks[0];
-            cb->fn(cb->arg);
+            HookCallback_Invoke(&state->callbacks[0]);
             if(state->depth==0) state->state=1;
             state->depth++;
         }
@@ -14427,8 +14450,7 @@ s32 fn_80245E70(s32 *arg0) {
                 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
                 state->state=0;
             }
-            cb=&state->callbacks[1];
-            cb->fn(cb->arg);
+            HookCallback_Invoke(&state->callbacks[1]);
         }
     }
     return result;
