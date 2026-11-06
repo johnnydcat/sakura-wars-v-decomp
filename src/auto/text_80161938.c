@@ -6472,9 +6472,9 @@ u32 a,b,i,swap;
 if(M2C_FIELD(arg1,u32*,0)==0x55475233){
 b=M2C_FIELD(arg1,u32*,8);
 a=M2C_FIELD(arg1,u32*,4);
-end=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U))); 
+a=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U))); 
 p=(u8*)arg1+((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
-end=end+(u32)p;
+end=a+(u32)p;
 if(M2C_FIELD(arg0,void**,0x24)){
 offset=0;
 while(p && (u32)p<end){
@@ -6498,7 +6498,6 @@ if(M2C_FIELD(arg0,s32*,0x24)){fn_8000D82C(M2C_FIELD(arg0,s32*,0x24)); M2C_FIELD(
 }
 return 0;
 }
-
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" s32 fn_8016E520(void *arg0, void *arg1) {
@@ -6562,11 +6561,11 @@ return 0;
 extern "C" s32 *fn_800BE5A4(s32 *);
 extern "C" s32 fn_8016E764(void *arg0,void *arg1) {
 extern const u8 lbl_803C0D70[];
-s32 raw,size; u8 *p,*end; u32 i; DelObj4 *obj;
+s32 raw; u32 size; u8 *p,*end; u32 i; DelObj4 *obj;
 if(M2C_FIELD(arg1,u32*,0)==0x55414352) {
 raw=M2C_FIELD(arg1,u32*,8); size=M2C_FIELD(arg1,u32*,4);
-p=(u8*)arg1+((raw<<24)|((raw<<8)&0xFF0000)|((raw>>8)&0xFF00)|((u32)raw>>24));
-end=(((size>>8)&0xFF00)|((u32)size>>24)|((size<<8)&0xFF0000)|(size<<24))+p;
+p=(u8*)arg1+(((raw<<8)&0xFF0000)|(raw<<24)|((raw>>8)&0xFF00)|((u32)raw>>24));
+end=(u8*)(((size>>24)|((size>>8)&0xFF00)) | ((size<<24)|((size<<8)&0xFF0000)))+(u32)p;
 if(M2C_FIELD(arg0,void**,0x2C)!=0) {
 i=0;
 while(p!=0 && p<end) {
@@ -7376,7 +7375,7 @@ data=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(data!=NULL) entry=(s32 *)(M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C);
 else entry=NULL;
 if(entry!=NULL) type=*entry; else type=0;
-if(type<1 || (u32)type>2) {
+if(type<1 || 2<type) {
 if(type==0) fn_80171598(arg0,actor,pos,rot);
 } else fn_801718B8(arg0,actor,pos,rot);
 fn_800B167C(M2C_FIELD(arg0,s32*,0x50),rot);
@@ -8474,7 +8473,7 @@ M2C_UNK fn_801727E0(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 
     }
     fn_80174E6C(shape, -1);
 }
-#pragma opt_propagation reset
+#pragma dont_inline on
 M2C_UNK fn_80173150(void *arg0) {
 void *fn_8019F284(void *, s32);
 s32 *fn_801C116C(void *);
@@ -8507,10 +8506,7 @@ case 2: fn_8016F920(arg0,0); break;
 fn_8016F840(arg0,M2C_FIELD(M2C_FIELD(arg0,void**,0x54),s32*,4));
 }
 }
-
-#pragma push
-#pragma dont_inline on
-#pragma global_optimizer on
+#pragma dont_inline reset
 void fn_801732D0(void *arg0) {
 extern const f32 lbl_80573260, lbl_8057325C;
 extern void *lbl_8056FFC8,*lbl_8056FF30;
