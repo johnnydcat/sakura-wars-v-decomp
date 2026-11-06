@@ -5387,7 +5387,8 @@ if(M2C_FIELD(arg0,s32*,0x78)&&M2C_FIELD(arg0,s32*,0x74)){
 M2C_FIELD(arg0,s32*,0x74)=0;fn_8036FDE4(arg0);}
 if(!(M2C_FIELD(arg0,u32*,4)&0x20000000))return 0;
 handle=fn_80372F34(0x58);if(!handle)return 0;
-fn_8039289C(handle,3,SoundLoopMode(arg1));
+mode=0;if(arg1)mode=2;
+fn_8039289C(handle,3,mode);
 if(!M2C_FIELD(arg0,void**,0x78))
 fn_803967D4((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x70),(u8*)arg0+0x5C,M2C_FIELD(arg0,f32*,0x6C),lbl_80575768);
 else fn_80396A64((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x78),lbl_80575768);
@@ -9183,9 +9184,6 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
     return dx * dx + dy * dy + dz * dz;
 }
 
-#pragma push
-#pragma opt_prologue on
-#pragma opt_propagation on
 f32 fn_80377790(void *a,void *b,f32 *arg2) {
  f32 *arg0=(f32*)a,*arg1=(f32*)b;
  M2C_UNK fn_803A1100(f32 *,f32 *);
@@ -12788,13 +12786,17 @@ void fn_8037E42C(void *arg0) {
 }
 
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
+    typedef struct Key58 {
+        f32 f0;
+        s32 i[16];
+        f32 f[5];
+    } Key58;
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
     Key58 *src;
+    Key58 *dst;
     u32 i;
-    s32 *d;
-    s32 *s;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x14));
@@ -12806,18 +12808,28 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     }
     src = (Key58 *)arg1;
     for (i = 0; i != (u32)arg2; i++, src++) {
-        Key58 *dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
+        dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
-        dst->i[0] = src->i[0]; *(u32 *)&dst->i[1] = *(u32 *)&src->i[1];
-        dst->i[2] = src->i[2]; *(u32 *)&dst->i[3] = *(u32 *)&src->i[3];
-        dst->i[4] = src->i[4]; *(u32 *)&dst->i[5] = *(u32 *)&src->i[5];
-        dst->i[6] = src->i[6]; *(u32 *)&dst->i[7] = *(u32 *)&src->i[7];
-        dst->i[8] = src->i[8]; *(u32 *)&dst->i[9] = *(u32 *)&src->i[9];
-        dst->i[10] = src->i[10]; *(u32 *)&dst->i[11] = *(u32 *)&src->i[11];
-        dst->i[12] = src->i[12]; *(u32 *)&dst->i[13] = *(u32 *)&src->i[13];
-        dst->i[14] = src->i[14]; *(u32 *)&dst->i[15] = *(u32 *)&src->i[15];
-        dst->f[0] = src->f[0]; dst->f[1] = src->f[1];
-        dst->f[2] = src->f[2]; dst->f[3] = src->f[3];
+        dst->i[0] = src->i[0];
+        dst->i[1] = src->i[1];
+        dst->i[2] = src->i[2];
+        dst->i[3] = src->i[3];
+        dst->i[4] = src->i[4];
+        dst->i[5] = src->i[5];
+        dst->i[6] = src->i[6];
+        dst->i[7] = src->i[7];
+        dst->i[8] = src->i[8];
+        dst->i[9] = src->i[9];
+        dst->i[10] = src->i[10];
+        dst->i[11] = src->i[11];
+        dst->i[12] = src->i[12];
+        dst->i[13] = src->i[13];
+        dst->i[14] = src->i[14];
+        dst->i[15] = src->i[15];
+        dst->f[0] = src->f[0];
+        dst->f[1] = src->f[1];
+        dst->f[2] = src->f[2];
+        dst->f[3] = src->f[3];
         dst->f[4] = src->f[4];
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
@@ -12873,7 +12885,7 @@ l=one-M2C_FIELD(arg2,f32*,0x44);
 j=one-m;
 k=l*(one-temp_f3);
 temp_f2_2=l*(one+temp_f3);
-temp_f12_2=one+M2C_FIELD(arg2,f32*,0x4C);
+temp_f12_2=one+m;
 dx=M2C_FIELD(arg3,f32*,0x8)-g;
 b=j*temp_f2_2;
 d=j*k;
