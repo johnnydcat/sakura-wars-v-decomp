@@ -778,7 +778,7 @@ s32 __flush_buffer(MslFile *file, u32 *bytes_flushed) {
 }
 
 #pragma dont_inline on
-u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *file) {
+u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *arg3) {
     s32 fwide(void *, s32);
     M2C_UNK memcpy();
     void *__memrchr(const void *, s32, u32);
@@ -786,22 +786,28 @@ u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *file) {
     s32 __flush_buffer(MslFile *, u32 *);
     void __stdio_atexit(void);
     s32 _fseek(MslFile *, u32, s32);
+    s32 always_buffer;
     u32 total;
     u32 written;
+    u32 nmemb;
+    const u8 *ptr;
+    u32 size;
+    MslFile *file;
     u32 bytes;
     u32 n;
-    u8 *ptr;
-    u8 *line;
+    const void *line;
     u8 *saved_buffer;
     u32 saved_size;
-    s32 always_buffer;
     s32 ioresult;
 
-    ptr = (u8 *)arg0;
+    nmemb = arg2;
+    ptr = arg0;
+    size = arg1;
+    file = arg3;
     if (fwide(file, 0) == 0) {
         fwide(file, -1);
     }
-    total = arg1 * arg2;
+    total = size * nmemb;
     if (total == 0 || file->error != 0 || file->file_kind == 0) {
         return 0;
     }
@@ -849,7 +855,7 @@ u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *file) {
                 if (file->buffer_mode == 1 && n != 0) {
                     line = __memrchr(ptr, '\n', n);
                     if (line != 0) {
-                        bytes = line + 1 - ptr;
+                        bytes = (const u8 *)line + 1 - ptr;
                     }
                 }
                 if (bytes != 0) {
@@ -874,9 +880,9 @@ u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *file) {
     if (total != 0 && !always_buffer) {
         saved_buffer = file->buffer;
         saved_size = file->buffer_size;
-        file->buffer = ptr;
+        file->buffer = (u8 *)ptr;
         file->buffer_size = total;
-        file->buffer_ptr = ptr + total;
+        file->buffer_ptr = (u8 *)(ptr + total);
         if (__flush_buffer(file, &bytes) != 0) {
             file->error = 1;
             file->buffer_len = 0;
@@ -892,7 +898,7 @@ u32 __fwrite(const void *arg0, u32 arg1, u32 arg2, MslFile *file) {
         file->buffer_len = 0;
     }
 #pragma dont_inline reset
-    return written / arg1;
+    return written / size;
 }
 
 s32 fn_80217ED0(MslFile *file) {
@@ -1621,7 +1627,7 @@ return_zero:
 }
 
 void *__FileWrite(void *file, const void *buf, u32 size) {
-    u32 __fwrite(const void *, u32, u32, MslFile *);
+    u32 __fwrite();
 
     return size == __fwrite(buf, 1, size, file) ? file : NULL;
 }
