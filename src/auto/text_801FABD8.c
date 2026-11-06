@@ -3,12 +3,15 @@
 #include "common.h"
 typedef struct InitTriple801FABD8 { u32 a, b, c; } InitTriple801FABD8;
 extern u8 lbl_80409770[];
+static inline void CopyTriple801FABD8(InitTriple801FABD8 *dst, const InitTriple801FABD8 *src) { *dst = *src; }
 #pragma cplusplus on
 struct InitObject801FABD8;
 typedef void (InitObject801FABD8::*InitMember801FABD8)();
 #pragma cplusplus reset
 
+#pragma push
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 void fn_801FABD8(void) {
  *(InitTriple801FABD8*)(lbl_80409770+8)=*(InitTriple801FABD8*)(lbl_80409770+1000);
  *(InitTriple801FABD8*)(lbl_80409770+36)=*(InitTriple801FABD8*)(lbl_80409770+1012);
@@ -44,4 +47,4 @@ void fn_801FABD8(void) {
  *(InitTriple801FABD8*)(lbl_80409770+876)=*(InitTriple801FABD8*)(lbl_80409770+1372);
  *(InitTriple801FABD8*)(lbl_80409770+904)=*(InitTriple801FABD8*)(lbl_80409770+1384);
 }
-#pragma use_lmw_stmw reset
+#pragma pop
