@@ -741,6 +741,7 @@ s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     }
     return 1;
 }
+#pragma optimization_level reset
 #pragma cplusplus on
 extern "C" s32 fn_802A8AE0(void *arg0, u16 *arg1, u16 *arg2, s32 arg3, s32 arg4) {
     u16 buf[16] __attribute__((aligned(32)));
