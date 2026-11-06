@@ -22,14 +22,13 @@ typedef struct BteLink386C { u8 pad[0x36]; u16 available, pending; u8 pad3a[6]; 
 #pragma options align=mac68k
 static u8 lbl_8041F088[] = "rfc_find_lcid_mcb LCID:0x%x";
 static char lbl_8041F0A4[] = "rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x";
-static u8 lbl_8041F0DC[28] = "RFCOMM_ConnectCnf LCID:0x%x";
-static u8 lbl_8041F0F8[208] =
-"RFCOMM_ConfigInd LCID:0x%x\0\0"
-"RFCOMM_ConfigCnf LCID:0x%x\0\0"
-"RFCOMM_DisconnectInd LCID:0x%x\0\0"
-"RFCOMM_BufDataInd LCID:0x%x\0"
-"RFCOMM_CongestionStatusInd dropped LCID:0x%x\0\0\0\0"
-"RFCOMM_CongestionStatusInd LCID:0x%x";
+static u8 lbl_8041F0DC[] = "RFCOMM_ConnectCnf LCID:0x%x";
+static u8 lbl_8041F0F8[] = "RFCOMM_ConfigInd LCID:0x%x";
+static u8 lbl_8041F114[] = "RFCOMM_ConfigCnf LCID:0x%x";
+static u8 lbl_8041F130[] = "RFCOMM_DisconnectInd LCID:0x%x";
+static u8 lbl_8041F150[] = "RFCOMM_BufDataInd LCID:0x%x";
+static u8 lbl_8041F16C[] = "RFCOMM_CongestionStatusInd dropped LCID:0x%x";
+static u8 lbl_8041F19C[] = "RFCOMM_CongestionStatusInd LCID:0x%x";
 #pragma options align=reset
 extern u8 lbl_8041F088[];
 extern u8 lbl_8041BDA0[];
@@ -5953,10 +5952,10 @@ M2C_UNK fn_802F829C(void *arg0, s32 arg1, s32 arg2) {
  void *fn_802F88B0(s32,u32);
  s32 fn_802F898C(void*);
  s32 fn_802F83CC(void*);
- u8 *p=0;
- u8 *scan;
- s32 i;
  s32 events;
+ u8 *scan;
+ u8 *p=0;
+ s32 i;
  if(lbl_804DC788[0x414]>=4U) ((void (*)())fn_802D87A0)((void*)0x90003,lbl_8041EEB8);
  if(arg1==0) ((u8*)arg0)[0x71]=arg2;
  else {
@@ -7398,7 +7397,7 @@ u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
 }
 
 #pragma dont_inline on
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802FF2BC(ConnEntry *arg0,u8 arg1,void *arg2) {
 void *fn_802D5BC0(s32);
 void fn_80300DD4(ConnEntry*,u16);
@@ -7409,7 +7408,7 @@ u8 *start;
 u8 *buffer;
 u8 *p;
 u8 *req;
-s32 n;
+u16 n;
 buffer=fn_802D5BC0(2);
 if(!buffer) { fn_80300DD4(arg0,6); return; }
 start=buffer+0x11;
@@ -8195,6 +8194,35 @@ void fn_802E7B34(s32 arg0, s32 arg1, s32 arg2) {
         if (p == NULL) M2C_FIELD(lbl_804D8ED8, void (**)(void *, s32, s32), 0x27B0)(sp8, arg1, arg2);
         else M2C_FIELD(lbl_804D8ED8, void (**)(void *, s32, s32), 0x27B0)((u8 *)p + 0x1C, arg1, arg2);
     }
+}
+
+void fn_802E7C30(void *arg0,u32 arg1) {
+void *fn_802E0E18(void*); u8 fn_802E8B20(void*); void fn_802E901C(void); void fn_802D8D90(void*,s16,s32);
+extern u8 lbl_8041C8B0[];
+u8 *p=fn_802E0E18(arg0); u8 result;
+if(lbl_804D8ED8[0x27C0]>=4U)fn_802D87C0((void*)0xD0003,lbl_8041C8B0,arg1,p?p[0x7F]:0);
+if(p) {
+if(arg1==0x23) {
+M2C_FIELD(lbl_804D8ED8,void**,0x1938)=p;
+M2C_FIELD(lbl_804D8ED8,void(**)(void),0x196C)=fn_802E901C;
+fn_802D8D90(lbl_804D8ED8+0x195C,0x16,1);
+} else if(arg1) {
+if(M2C_FIELD(p,void(**)(void*,u32,u8),4)) {
+M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),10);
+M2C_FIELD(p,u32*,4)=0;
+}
+} else {
+p[0x76]|=6;
+if(p[0x7F]==2) {
+p[0x7F]=0;
+result=fn_802E8B20(p);
+if(result!=1 && M2C_FIELD(p,void(**)(void*,u32,u8),4)) {
+M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),result);
+M2C_FIELD(p,u32*,4)=0;
+}
+}
+}
+}
 }
 
 #pragma dont_inline on
