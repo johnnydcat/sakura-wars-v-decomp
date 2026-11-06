@@ -504,7 +504,7 @@ fn_80325630(arg0,arg1,arg2,arg3,(Color32 *)(colors ? (u32)out : 0));
 }
 
 #pragma global_optimizer off
-void fn_80325CD0(u64 *arg0, void *arg1, s32 *arg2) {
+void fn_80325CD0(const u64 *arg0, const void *arg1, s32 *arg2) {
     M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
     M2C_UNK fn_803127D0();
     M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
