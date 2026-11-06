@@ -264,7 +264,7 @@ if ((M2C_FIELD(arg0,u32 *,4)&0x40000000) || M2C_FIELD(arg0,s32 *,0x4c)==8) retur
 fn_8014B5B4(arg0);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_80153D84(void *arg0) {
     s32 off;
     u32 i;
