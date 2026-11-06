@@ -1,5 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_804DBFA0[];
+extern u8 lbl_8041EB44[];
 static inline u16 SdpReadU16(u8 **stream) {
  u8 *p=*stream;
  u16 value=(p[0]<<8)+p[1];
