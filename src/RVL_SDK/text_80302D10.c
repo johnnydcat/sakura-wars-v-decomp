@@ -11372,7 +11372,7 @@ void fn_80317130(void) {
     extern const f32 lbl_8057549C;
     extern const f32 lbl_805754A0;
     void *gx = __GXData;
-    f32 oz, sz, ox, oy, sy, hh, left, half, sx, zmin, zmax;
+    f32 oz, sz, ox, oy, hh, left, sy, half, sx, zmin, zmax;
 
     half = lbl_8057549C;
     sx = M2C_FIELD(gx, f32 *, 0x54C) * half;
