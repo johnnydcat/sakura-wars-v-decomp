@@ -1597,6 +1597,9 @@ s32 fn_8009BDB0(void *arg0, s32 *arg1, s32 arg2) {
     return (size + 0xF) & ~0xF;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
 s32 fn_8009BE50(void *arg0, s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     s32 fn_800A9A44(void *, s32);
@@ -1663,6 +1666,7 @@ s32 fn_8009BE50(void *arg0, s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     }
     return Swap32(M2C_FIELD(base, u32 *, 4)) + Swap32(M2C_FIELD(base, u32 *, 8));
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma dont_inline off
