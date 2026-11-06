@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriWords128 { u32 w[32]; } CriWords128;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  for(i=0;i<40;i++) {
