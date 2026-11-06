@@ -2933,7 +2933,7 @@ address=0x1770;size=1;cmd.command=0x17;cmd.length=6;cmd.callback=fn_802C1CB0;
 memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&size,2);
 cmd.size=size;cmd.buffer=(s32)(p+0x934);cmd.address=address;copy=cmd;
 {
-s32 level,inner; s8 count; s32 pos,end;
+s32 inner; s8 count; s32 level; s32 end,pos;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
 count=p[0x161]-p[0x160];if(count<0)count+=M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count)OSRestoreInterrupts(level);
@@ -4143,7 +4143,7 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
  OSRestoreInterrupts(level);
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma fp_contract off
 #pragma opt_strength_reduction off
 void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
@@ -4197,9 +4197,10 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  for(j=0;j<4;j++){
  s32 off=(u8)j*8;u8 *p=(u8*)*out+off;s16 x=M2C_FIELD(p,s16*,8);
  if(x!=0 || M2C_FIELD(p,s16*,10)!=0x2ff) {
+ f32 dy, tmp;
  f32 dx=(f32)x+xo[chan]-xc[chan];
- f32 dy=(f32)M2C_FIELD(p,s16*,10)+yo[chan]-yc[chan];
- f32 tmp=dy*(f32)fn_80224434(lbl_80575308*angle[chan]);
+ dy=(f32)M2C_FIELD(p,s16*,10)+yo[chan]-yc[chan];
+ tmp=dy*(f32)fn_80224434(lbl_80575308*angle[chan]);
  M2C_FIELD(p,s16*,8)=(s16)(s32)(xc[chan]+(dx*(f32)fn_80224028(lbl_80575308*angle[chan])-tmp));
  tmp=dy*(f32)fn_80224028(lbl_80575308*angle[chan]);
  M2C_FIELD((u8*)*out+off,s16*,10)=(s16)(s32)(yc[chan]+(dx*(f32)fn_80224434(lbl_80575308*angle[chan])+tmp));
