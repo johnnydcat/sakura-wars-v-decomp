@@ -8231,6 +8231,7 @@ M2C_FIELD(arg0,s32*,0x4C)=2;
 }
 return changed;
 }
+#pragma exceptions on
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
