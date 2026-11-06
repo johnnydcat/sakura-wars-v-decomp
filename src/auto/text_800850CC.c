@@ -1,6 +1,6 @@
 /* Functions from 0x800850CC to 0x8008CB24, found by decomp-toolkit. */
 #include "common.h"
-static inline f32 VariantFloat86A50(void *p) { if(M2C_FIELD(p,s32*,0x10)==0) return (f32)M2C_FIELD(p,s32*,0); if(M2C_FIELD(p,s32*,0x10)==1) return M2C_FIELD(p,f32*,0); return 0.0f; }
+static inline f32 VariantFloat86A50(void *p) { if(M2C_FIELD(p,s32*,0x4C)==0) return (f32)M2C_FIELD(p,s32*,0x3C); if(M2C_FIELD(p,s32*,0x4C)==1) return M2C_FIELD(p,f32*,0x3C); return 0.0f; }
 extern f32 lbl_805719D0;
 extern const f32 lbl_805719E0;
 
@@ -518,12 +518,7 @@ s32 i;
         return;
     }
     params.type=lbl_803B85F8[VariantInt((Variant*)((u8*)arg0+0x28))];
-for(i=0;i<6;i++) {
-Variant *a=(Variant*)((u8*)arg0+0x3C)+i;
-if(a->type==0) params.values[i]=(f32)a->value.i;
-else if(a->type==1) params.values[i]=a->value.f;
-else params.values[i]=lbl_805719D0;
-}
+for(i=0;i<6;i++) params.values[i]=VariantFloat86A50((u8*)arg0+0x3C+i*20);
 handle=fn_80095D1C(0x105);
     if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x294),void **,0x650),s32 *,0x1C)>0) {
         node=(s32)fn_8007F9D4(handle,x);
