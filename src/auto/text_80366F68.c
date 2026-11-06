@@ -1,5 +1,7 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+extern s32 lbl_803DA1E8[];
+typedef struct MountNode8037 { char *name; s32 type, mode; char *path; struct MountNode8037 *next; } MountNode8037;
 typedef struct TexturedQuadVertex { f32 x,y,z,u,v; u32 color; } TexturedQuadVertex;
 typedef struct QuadRenderFlags { u8 pad[0x4D]; u8 upper:5; u8 mode:3; } QuadRenderFlags;
 extern u8 lbl_803D89E0[];
@@ -5688,7 +5690,7 @@ extern "C" void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  void *fn_8000D760(s32);
  void *fn_803745D0(void*,void*,void*,s32);
  extern u8 lbl_80439350[32];extern void *lbl_80570A28;
- void **p; s32 n,i; void **q; u8 *src,*scan; s32 remaining; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,a,b;
+ void **p; s32 i; void **q; s32 remaining; u8 *scan,*src; s32 n; void *owner,*obj; s32 zero;u8 *vtable;u32 tag,a,b;
  fn_8035F2E4(arg0,0);
  zero=0;vtable=lbl_80439350;tag=0x58455448;
  M2C_FIELD(arg0,void**,0x10)=vtable;
@@ -5700,9 +5702,7 @@ extern "C" void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  if(tag!=fn_8037EF34(0x48544558)){fn_8036A57C(3,0x1C);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
  a=M2C_FIELD(arg1,u32*,8);b=M2C_FIELD(arg1,u32*,4);
  n=0;src=(u8*)arg1+(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));scan=src;remaining=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
- while(remaining>0){
- tag=M2C_FIELD(scan,u32*,0);
- if(tag!=fn_8037EF34(0x48545346))break;
+ while(remaining>0 && M2C_FIELD(scan,u32*,0)==fn_8037EF34(0x48545346)){
  a=M2C_FIELD(scan,u32*,8);b=M2C_FIELD(scan,u32*,4);
  n++;remaining-=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))+(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));
  scan=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))+((((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+scan);
@@ -8455,9 +8455,13 @@ M2C_UNK fn_803A1010(void*,void*);f32 fn_80377790(void*,void*,f32*);M2C_UNK fn_80
 extern const f32 lbl_805757B4,lbl_805757B8;
 f32 copy2[4],copy1[4],center[4],mid[4],delta[4],axis1[4],axis2[4],axis3[4],edge1[4],edge2[4],edge3[4],extent[4],hit[4];
 f32 len1,len2,len3,d,total;
-SetBoxVertex(edge1,arg0[4]*lbl_805757B8,arg0[5]*lbl_805757B8,arg0[6]*lbl_805757B8);edge1[3]=lbl_805757B4;
-SetBoxVertex(edge2,arg0[8]*lbl_805757B8,arg0[9]*lbl_805757B8,arg0[10]*lbl_805757B8);edge2[3]=lbl_805757B4;
-SetBoxVertex(edge3,arg0[12]*lbl_805757B8,arg0[13]*lbl_805757B8,arg0[14]*lbl_805757B8);edge3[3]=lbl_805757B4;
+f32 ax,ay,az,bx,by,bz,cx,cy,cz;
+az=arg0[6]*lbl_805757B8;ay=arg0[5]*lbl_805757B8;ax=arg0[4]*lbl_805757B8;
+bz=arg0[10]*lbl_805757B8;by=arg0[9]*lbl_805757B8;bx=arg0[8]*lbl_805757B8;
+cz=arg0[14]*lbl_805757B8;cy=arg0[13]*lbl_805757B8;cx=arg0[12]*lbl_805757B8;
+edge1[0]=ax;edge1[1]=ay;edge1[2]=az;edge1[3]=lbl_805757B4;
+edge2[0]=bx;edge2[1]=by;edge2[2]=bz;edge2[3]=lbl_805757B4;
+edge3[0]=cx;edge3[1]=cy;edge3[2]=cz;edge3[3]=lbl_805757B4;
 len1=fn_803A1194(edge1);len2=fn_803A1194(edge2);len3=fn_803A1194(edge3);
 SetBoxVertex(center,(arg0[12]+(arg0[4]+arg0[8]))*lbl_805757B8+arg0[0],(arg0[13]+(arg0[5]+arg0[9]))*lbl_805757B8+arg0[1],(arg0[14]+(arg0[6]+arg0[10]))*lbl_805757B8+arg0[2]);center[3]=lbl_805757B4;
 SetBoxVertex(mid,(arg1[0]+arg1[4])*lbl_805757B8,(arg1[1]+arg1[5])*lbl_805757B8,(arg1[2]+arg1[6])*lbl_805757B8);mid[3]=lbl_805757B4;
