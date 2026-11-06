@@ -175,10 +175,7 @@ f32 fn_802AF8D0(void *, f32);
 f32 fn_802AF9B0(s32 *, f32);
 #define VOL_U16(x) ((u16) ((x) <= lbl_80575184 ? 0 : (fn_802158B4(lbl_805751B0 * (x)) < 0xFFFF ? fn_802158B4(lbl_805751B0 * (x)) : 0xFFFF)))
 static inline u16 VolToU16(f32 x) {
-    if (x <= lbl_80575184) {
-        return 0;
-    }
-    return fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF;
+    return x <= lbl_80575184 ? 0 : (fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF);
 }
 
 static inline f32 ClampF32(f32 x, f32 lo, f32 hi) {
@@ -1633,15 +1630,16 @@ void fn_802AE150(void *arg0, f32 *arg1, f32 *arg2, f32 farg0, f32 farg1) {
     *arg2 += 1.0f;
 }
 
+#pragma dont_inline off
 M2C_UNK fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     M2C_UNK fn_802939F0();
     s32 fn_80294240();
-    f32 v[6];
-    f32 y;
-    f32 x;
-    struct { s32 type; u8 a; u8 b; } mode;
-    f32 sendOut[4];
     f32 send[4];
+    f32 sendOut[4];
+    struct { s32 type; u8 a; u8 b; } mode;
+    f32 x;
+    f32 y;
+    f32 v[6];
     f32 a0, a1, a2, a3;
     f32 l0, r0, l1, r1, l2, r2;
     f32 L, R, front, t, center, sub;
@@ -1667,7 +1665,11 @@ M2C_UNK fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     a2 = gain * (g2 > lbl_80575180 ? lbl_80575180 : (g2 < lbl_80575184 ? lbl_80575184 : g2));
     a3 = gain * (g3 > lbl_80575180 ? lbl_80575180 : (g3 < lbl_80575184 ? lbl_80575184 : g3));
     for (i = 0; i < 4; i++) {
-        send[i] = (flags & (2 << i)) ? M2C_FIELD(arg0, f32 *, 0xD4 + i * 4) : lbl_80575184;
+        if (flags & (2 << i)) {
+            send[i] = M2C_FIELD(arg0, f32 *, 0xD4 + i * 4);
+        } else {
+            send[i] = lbl_80575184;
+        }
     }
     mode.type = 0;
     mode.a = 0;
@@ -1748,29 +1750,28 @@ M2C_UNK fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     for (i = 0; i < 4; i++) {
         sendOut[i] = center * send[i];
     }
-    ((u16 *) arg3)[0] = VOL_U16(l0);
-    ((u16 *) arg3)[1] = VOL_U16(r0);
-    ((u16 *) arg3)[2] = VOL_U16(v[5]);
-    ((u16 *) arg3)[3] = VOL_U16(l1);
-    ((u16 *) arg3)[4] = VOL_U16(r1);
-    ((u16 *) arg3)[5] = VOL_U16(v[4]);
-    ((u16 *) arg3)[6] = VOL_U16(l2);
-    ((u16 *) arg3)[7] = VOL_U16(r2);
-    ((u16 *) arg3)[8] = VOL_U16(v[3]);
-    ((u16 *) arg3)[9] = VOL_U16(v[2]);
-    ((u16 *) arg3)[10] = VOL_U16(v[1]);
-    ((u16 *) arg3)[11] = VOL_U16(v[0]);
-    ((u16 *) arg4)[0] = VOL_U16(sendOut[0]);
+    ((u16 *) arg3)[0] = VolToU16(l0);
+    ((u16 *) arg3)[1] = VolToU16(r0);
+    ((u16 *) arg3)[2] = VolToU16(v[5]);
+    ((u16 *) arg3)[3] = VolToU16(l1);
+    ((u16 *) arg3)[4] = VolToU16(r1);
+    ((u16 *) arg3)[5] = VolToU16(v[4]);
+    ((u16 *) arg3)[6] = VolToU16(l2);
+    ((u16 *) arg3)[7] = VolToU16(r2);
+    ((u16 *) arg3)[8] = VolToU16(v[3]);
+    ((u16 *) arg3)[9] = VolToU16(v[2]);
+    ((u16 *) arg3)[10] = VolToU16(v[1]);
+    ((u16 *) arg3)[11] = VolToU16(v[0]);
+    ((u16 *) arg4)[0] = VolToU16(sendOut[0]);
     ((u16 *) arg4)[1] = 0;
-    ((u16 *) arg4)[2] = VOL_U16(sendOut[1]);
+    ((u16 *) arg4)[2] = VolToU16(sendOut[1]);
     ((u16 *) arg4)[3] = 0;
-    ((u16 *) arg4)[4] = VOL_U16(sendOut[2]);
+    ((u16 *) arg4)[4] = VolToU16(sendOut[2]);
     ((u16 *) arg4)[5] = 0;
-    ((u16 *) arg4)[6] = VOL_U16(sendOut[3]);
+    ((u16 *) arg4)[6] = VolToU16(sendOut[3]);
     ((u16 *) arg4)[7] = 0;
 }
-
-#pragma fp_contract reset
+#pragma dont_inline reset
 void fn_802AEEA0(void *arg0, u32 arg1, u32 arg2) {
     s32 fn_80295060(void *, u32, u32);
     M2C_UNK fn_8035D820(void *, s32);
