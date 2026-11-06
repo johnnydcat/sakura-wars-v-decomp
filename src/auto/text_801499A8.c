@@ -463,6 +463,67 @@ if(mode && !M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return 0;
 return M2C_FIELD(lbl_8056FFBC,s32 *,0x10)==0;
 }
 
+#pragma push
+#pragma cplusplus on
+extern "C" s32 fn_8014AAD4(void*,s32,s32);
+extern "C" s32 fn_8014AF38(void*,s32);
+extern "C" s32 fn_8019F8C0(void*);
+extern "C" void fn_801A1818(s32,s32,s32,s32,f32);
+extern "C" void *fn_801A60F4(void*);
+extern "C" void *lbl_8056FF68;
+extern "C" void fn_8014A4C4(void *arg0) {
+s32 fn_8019F184(void); void fn_801A1818(s32,s32,s32,s32,f32);
+s32 prev,next; s32 changed,removed,enabled; u32 count;
+s32 id,index,ret; void *mgr,*p; GroupEntry *entry;
+id=M2C_FIELD(lbl_8056FF68,s32*,0xC);
+entry=group_find(M2C_FIELD(lbl_8056FFBC,void**,0x50),id);
+removed=0;enabled=1;
+if(M2C_FIELD(arg0,void**,0x194)) {
+if(fn_8019F8C0((u8*)arg0+0x34)==4 && M2C_FIELD(lbl_8056FF68,s32*,0x248)==0)enabled=0;
+count=entry->count;
+if(count>=2 && enabled) {
+if(M2C_FIELD(lbl_8056FFBC,s32*,0x90)) {
+u32 n,*list,i,value;
+mgr=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+value=M2C_FIELD(lbl_8056FF68,u32*,8);
+n=group_count(mgr,id);list=group_list(mgr,id);
+for(i=0;i<n;i++,list++) {if(value==*list)break;}
+index=i<n?i:-1;
+prev=index-1;next=index+1;
+if(fn_8019F8C0((u8*)arg0+0x34)==0x12)count=3;
+if(prev<0)prev=count-1;
+if(next>=(s32)count)next=0;
+ret=fn_8014AAD4(arg0,0,entry->list[prev]);
+changed=ret|fn_8014AAD4(arg0,1,entry->list[index]);
+changed|=fn_8014AAD4(arg0,2,entry->list[next]);
+} else if(((Actor801499A8*)M2C_FIELD(arg0,void**,0x194))->test(1)) {
+p=fn_801A60F4(M2C_FIELD(arg0,void**,0x194));
+M2C_FIELD(arg0,u32*,4)|=2;
+ret=fn_8014AAD4(arg0,0,M2C_FIELD(p,s32*,0x84));
+changed=ret|fn_8014AAD4(arg0,1,M2C_FIELD(p,s32*,0x80));
+removed=fn_8014AF38(arg0,2);
+} else {
+M2C_FIELD(arg0,u32*,4)&=~2;
+ret=fn_8014AF38(arg0,0);
+changed=fn_8014AAD4(arg0,1,M2C_FIELD(M2C_FIELD(arg0,void**,0x194),s32*,0x454));
+removed=ret|fn_8014AF38(arg0,2);
+}
+} else {
+M2C_FIELD(arg0,u32*,4)|=2;
+changed=fn_8014AAD4(arg0,1,M2C_FIELD(M2C_FIELD(arg0,void**,0x194),s32*,0x454));
+}
+M2C_FIELD(arg0,f32*,0x198)=lbl_80572F10;
+M2C_FIELD(arg0,u32*,4)&=~8;
+if((changed && removed)||(changed && !removed))fn_801A1818(0,0,1,-1,lbl_80572F14);
+else if(!changed && removed && fn_8019F184()!=5) fn_801A1818(1,0,1,-1,lbl_80572F14);
+if(enabled) {p=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x80):NULL;M2C_FIELD(p,u32*,0x4C)|=8;}
+if(changed)((VObj801499A8*)((u8*)arg0+0x34))->slot1(0x7A);
+}
+}
+#pragma cplusplus reset
+#pragma global_optimizer reset
+#pragma pop
+
 #pragma cplusplus on
 extern "C" s32 fn_8019F8C0(void *);
 extern "C" void fn_8014A8C8(void *arg0) {
