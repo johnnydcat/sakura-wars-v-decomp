@@ -9886,7 +9886,7 @@ value=value*16+lbl_80412048[p[11]];
 value=value*16+lbl_80412048[p[12]];
 value=value*16+lbl_80412048[p[13]];
 value=value*16+lbl_80412048[p[14]];
-p=(s8*)(value+(u32)p+16);
+p=(s8*)(value+(u32)p)+16;
 }
 if(p<end) return (s32)p;
 return 0;
@@ -11738,7 +11738,7 @@ M2C_UNK fn_8024B348(s32 *arg0, s32 *arg1) {
 
 void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
     M2C_UNK fn_8024B348(s32 *, s32 *);
-    M2C_UNK fn_8024B4D8(s32 *, s32 *);
+    void fn_8024B4D8(s32 *, s32 *, u8 *);
     s32 sp34;
     s32 sp30;
     s32 sp2C;
@@ -11764,7 +11764,7 @@ void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
         fn_8024B348(&sp20, &sp8);
         return;
     }
-    fn_8024B4D8(&sp20, &sp8);
+    fn_8024B4D8(&sp20, &sp8, (u8 *) arg2);
 }
 
 void fn_8024B788(s32 arg0) {
@@ -13053,8 +13053,8 @@ s32 fn_8024F868(void *arg0) {
  size=h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32;
  size=count*size;extra=(h*((w+31)/32*32)+(h/2)*((w/2+31)/32*32)*2+32)*2;
  }
- size=a+extra+size+e;
- total=b+c+d;
+ size=(u32)a+(u32)extra+(u32)size+(u32)e;
+ total=(u32)b+(u32)c+(u32)d;
  size=total+size;
  size=f+size;
  total=size+0x5060;
@@ -28603,13 +28603,14 @@ void *fn_8028C014(s8 *arg0, s32 arg1) {
 extern void *lbl_80570108;
 u32 strlen(s8 *);
 u8 *entry;
-s32 offset;
-s32 index;
+register s32 offset;
+register s32 index;
 s32 channels;
 u8 *base;
-s32 count;
+register s32 count;
 void *work;
 void *handle;
+u8 *dest;
 if (strlen(arg0)-1>7U) return NULL;
 count=M2C_FIELD(lbl_80570108,s32*,8);
 channels=M2C_FIELD(lbl_80570108,s32*,12);
@@ -28636,14 +28637,16 @@ memset(entry+0x24,0,8);
 s32 n=M2C_FIELD(lbl_80570108,s32*,8);
 s32 c=M2C_FIELD(lbl_80570108,s32*,12);
 if(index<0 || index>n) work=NULL;
-else work=M2C_FIELD(lbl_80570108,u8**,0x28)+(index*(c*0x30+0x18)+n*0x34);
+else work=M2C_FIELD(lbl_80570108,u8**,0x28)+n*0x34+index*(c*0x30+0x18);
 }
 if(!work) {
 if(entry) memset(entry,0,0x34);
 if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=NULL;
 return NULL;
 }
-handle=M2C_FIELD(base+offset,void**,0x10)=fn_8028AD60(work,channels);
+dest=base+offset;
+handle=fn_8028AD60(work,channels);
+M2C_FIELD(dest,void**,0x10)=handle;
 if(!handle) {
 if(entry) memset(entry,0,0x34);
 if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=NULL;
