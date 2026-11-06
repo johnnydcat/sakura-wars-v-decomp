@@ -1906,8 +1906,7 @@ void *fn_8000A88C(void *arg0, s32 arg1) {
 }
 
 static inline u32 LoaderBusy_8000A8E4(void *loader) {
-    void *sub = *(void **)loader;
-    return sub ? M2C_FIELD(sub, u32 *, 4) & 0x80000000 : 0;
+    return *(void **)loader ? M2C_FIELD(*(void **)loader, u32 *, 4) & 0x80000000 : 0;
 }
 #pragma cplusplus on
 struct LoaderVt_8000A8E4 { u8 pad[0xC]; virtual void Delete(s32); };
@@ -1938,7 +1937,6 @@ void fn_8000A8E4(void *arg0) {
     extern char lbl_803DCDD8[];
     typedef struct { u32 busy : 1; u32 error : 1; u32 ready : 1; u32 rest : 29; } Flags;
     void *p;
-    void *q;
     u32 n;
     u32 a, b;
     Flags f;
@@ -1959,9 +1957,7 @@ void fn_8000A8E4(void *arg0) {
             f = M2C_FIELD(arg0, Flags *, 4); M2C_FIELD(arg0, s32 *, 0x38) = 6; f.error = 1; M2C_FIELD(arg0, Flags *, 4) = f;
             break;
         }
-        p = M2C_FIELD(arg0, void **, 0x4C);
-        q = *(void **)p;
-        if ((q ? M2C_FIELD(q, u32 *, 4) & 0x80000000 : 0) != 0) break;
+        if (LoaderBusy_8000A8E4(M2C_FIELD(arg0, void **, 0x4C))) break;
         p = fn_8037A468();
         M2C_FIELD(arg0, void **, 0x50) = p;
         if (p == NULL) {
@@ -1981,9 +1977,10 @@ void fn_8000A8E4(void *arg0) {
             break;
         }
         p = M2C_FIELD(arg0, void **, 0x4C);
-        q = *(void **)p;
-        if ((q ? M2C_FIELD(q, u32 *, 4) & 0x80000000 : 0) != 0) break;
-        if (p) (*M2C_FIELD(M2C_FIELD(p, void ***, 0xC), void (**)(void *, s32), 8))(p, 1);
+        if (LoaderBusy_8000A8E4(p)) break;
+#pragma cplusplus on
+        if (p) ((LoaderVt_8000A8E4 *)p)->Delete(1);
+#pragma cplusplus reset
         M2C_FIELD(arg0, void **, 0x4C) = NULL;
         M2C_FIELD(arg0, s32 *, 0x38) = 4;
     case 4:
@@ -2060,9 +2057,7 @@ void fn_8000A8E4(void *arg0) {
             f = M2C_FIELD(arg0, Flags *, 4); M2C_FIELD(arg0, s32 *, 0x6C) = 4; f.error = 1; M2C_FIELD(arg0, Flags *, 4) = f;
             break;
         }
-        p = M2C_FIELD(arg0, void **, 0x4C);
-        q = *(void **)p;
-        if ((q ? M2C_FIELD(q, u32 *, 4) & 0x80000000 : 0) != 0) break;
+        if (LoaderBusy_8000A8E4(M2C_FIELD(arg0, void **, 0x4C))) break;
         p = fn_8037A468();
         M2C_FIELD(arg0, void **, 0x50) = p;
         if (p == NULL) {
@@ -2083,9 +2078,10 @@ void fn_8000A8E4(void *arg0) {
             break;
         }
         p = M2C_FIELD(arg0, void **, 0x4C);
-        q = *(void **)p;
-        if ((q ? M2C_FIELD(q, u32 *, 4) & 0x80000000 : 0) != 0) break;
-        if (p) (*M2C_FIELD(M2C_FIELD(p, void ***, 0xC), void (**)(void *, s32), 8))(p, 1);
+        if (LoaderBusy_8000A8E4(p)) break;
+#pragma cplusplus on
+        if (p) ((LoaderVt_8000A8E4 *)p)->Delete(1);
+#pragma cplusplus reset
         {
             void *zero = NULL;
             M2C_FIELD(arg0, void **, 0x4C) = zero;
