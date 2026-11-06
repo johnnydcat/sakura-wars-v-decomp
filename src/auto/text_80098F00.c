@@ -1561,7 +1561,7 @@ s32 fn_8009BDB0(void *arg0, s32 *arg1, s32 arg2) {
 s32 fn_8009C12C(void *arg0,s32 arg1) {
  M2C_UNK fn_8000ED4C(const char *,...);
  s32 fn_800A9D0C(s32,void *);
- M2C_UNK fn_8009B8D8(s32,s16,s16,Variant *);
+ void fn_8009B8D8(s32,s32,s32,Variant *);
  extern char lbl_803B8A98[];
  Variant v;
  void *str;
