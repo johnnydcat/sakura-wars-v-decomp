@@ -553,14 +553,13 @@ static inline u64 SwapU64Array(u64 v) {
  return r.q;
 }
 
-static u64 SwapU64Words(u64 v) {
+static inline u64 SwapU64Words(u64 v) {
+    u32 t[2];
     union { u64 q; u32 w[2]; } r;
-    u32 a;
-    u32 b;
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(&a, 0);
-    b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(&b, 0);
+    t[0] = ((u32 *)&v)[0];
+    t[1] = ((u32 *)&v)[1];
+    r.w[1] = __lwbrx(t, 0);
+    r.w[0] = __lwbrx(t + 1, 0);
     return r.q;
 }
 
@@ -13086,7 +13085,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64(*p);
+ p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64Words(*p);
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
@@ -15458,7 +15457,7 @@ M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
         c.r = *(f32 *) &t[8];
         c.g = *(f32 *) &t[9];
         c.b = *(f32 *) &t[10];
-        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
+        M2C_FIELD(arg0, u32 *, 0x38) = ((((u8)(s32)(lbl_80575C38 * c.g)) << 8) | (u8)(s32)(lbl_80575C38 * c.r)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((u8)(s32)(lbl_80575C38 * c.b)) << 16));
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
@@ -16421,7 +16420,6 @@ s32 fn_803A8EA8(M2C_UNK arg0, M2C_UNK arg1) {
 }
 
 #pragma use_lmw_stmw on
-#pragma opt_common_subs off
 s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
     s32 fn_803A942C(s32 *, s32);
@@ -16431,19 +16429,21 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     u32 buf[24];
     s32 n;
     u32 *p;
-    s32 t2, t1, t0;
 
     if (arg0 == 0 || arg1 == 0 || arg2 < 0 || (M2C_FIELD(arg1, u16 *, 0) & 0xFFF) <= arg2) {
         return 0;
     }
-    t0 = M2C_FIELD(arg1, s32 *, 4);
-    t1 = M2C_FIELD(arg1, s32 *, 8);
-    t2 = M2C_FIELD(arg1, s32 *, 0xC);
-    c = arg2;
-    p = buf;
-    a = t0;
-    b = t1;
-    d = t2;
+    {
+        s32 t2, t1, t0;
+        t0 = M2C_FIELD(arg1, s32 *, 4);
+        t1 = M2C_FIELD(arg1, s32 *, 8);
+        t2 = M2C_FIELD(arg1, s32 *, 0xC);
+        c = arg2;
+        p = buf;
+        a = t0;
+        b = t1;
+        d = t2;
+    }
     for (; c > 0; c--) {
         if (fn_803A922C(p, &a, &b, &d) == 0) {
             return 0;
@@ -16470,7 +16470,6 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
     }
     return 1;
 }
-#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
@@ -19505,9 +19504,11 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
     u8 **table;
     u8 *node;
     u8 *src;
+    u8 *base;
     offset=(s32 *)(arg1+4);
     *(s32 *)arg1=arg0->count;
-    out=arg1+arg0->count*4+4;
+    base=arg1+arg0->count*4;
+    out=base+4;
     table=(u8 **)fn_8000D7B8(arg0->count*4);
     for(i=0;i<64;i++) {
         node=arg0->buckets[i];
@@ -19518,10 +19519,10 @@ s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
     }
     for(i=0;i<arg0->count;i++) {
         offset[i]=out-arg1;
-        entry=(u8 **)table[i];
-        src=*(u8 **)entry;
+        node=table[i];
+        src=*(u8 **)node;
         src=src ? src+12 : lbl_8056FC10;
-        node=(u8 *)*entry;
+        node=(u8 *)*(s32 *)node;
         length=node ? M2C_FIELD(node,s32 *,4) : 0;
         fn_8037EDD0(out,src,length+1);
         out=out+length+1;
