@@ -1,5 +1,8 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_80415104[],lbl_804152AC[];
+extern const s32 lbl_803D1EE0[];
+typedef struct CriTimeBlock76504 { s64 v[4]; } CriTimeBlock76504;
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_8044ED60;
