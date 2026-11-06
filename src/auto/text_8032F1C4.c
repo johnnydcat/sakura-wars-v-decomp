@@ -284,22 +284,18 @@ f32 fn_8032F1D0(f32 arg0) {
     return x;
 }
 
+#pragma push
+#pragma fp_contract off
 f32 fn_8032F250(f32 arg0) {
-    extern const f32 lbl_803D84D0[];
-    extern SinEntry lbl_80424220[];
-    f32 x;
-    f32 limit;
-    u16 i;
-
-    x = __fabsf(arg0);
-    limit = lbl_803D84D0[0];
-    while (x >= limit) {
-        x -= limit;
-    }
-    i = x;
-    return lbl_80424220[(u8) i].b + (x - (f32) i) * lbl_80424220[(u8) i].d;
+ extern const f32 lbl_803D84D0[]; extern SinEntry lbl_80424220[];
+ f32 x; u16 i; f32 fraction; SinEntry *e;
+ arg0=__fabsf(arg0); x=arg0;
+ while(x>=lbl_803D84D0[0]) x-=lbl_803D84D0[0];
+ i=x; fraction=x-(f32)i; e=&lbl_80424220[(u8)i];
+ x = fraction * e->d;
+ return e->b+x;
 }
-
+#pragma pop
 f32 fn_8032F2C0(f32 farg0, f32 farg1) {
     typedef struct {
         f32 a;
@@ -418,23 +414,23 @@ s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg3 <= M2C_FIELD(arg0, u16 *, 0xE);
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 u16 fn_8032F500(u8 **arg0) {
     u8 *s = *arg0;
     u16 c = *s;
 
     if (!(c & 0x80)) {
-        *arg0 += 1;
+        *(s32 *)arg0 += 1;
     } else if ((c & 0xE0) == 0xC0) {
         c = ((c & 0x1F) << 6) | (s[1] & 0x3F);
-        *arg0 += 2;
+        *(s32 *)arg0 += 2;
     } else {
         c = ((c & 0x1F) << 12) | ((s[1] & 0x3F) << 6) | (s[2] & 0x3F);
-        *arg0 += 3;
+        *(s32 *)arg0 += 3;
     }
     return c;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 u16 fn_8032F580(u16 **arg0) {
     u16 v = **arg0;
     (*arg0)++;
@@ -443,9 +439,11 @@ u16 fn_8032F580(u16 **arg0) {
 
 #pragma opt_common_subs off
 u8 fn_8032F5A0(u8 **arg0) {
-    u8 c = **arg0;
+    u8 *s = *arg0;
+    u8 c = *s;
+    u8 **p = arg0;
 
-    *arg0 = *arg0 + 1;
+    *p = *arg0 + 1;
     return c;
 }
 #pragma opt_common_subs reset
@@ -853,6 +851,8 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 }
 
 #pragma dont_inline off
+#pragma push
+#pragma opt_propagation off
 void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
         Pair80333CA0 head;
@@ -886,6 +886,7 @@ void fn_80331020(void *arg0, s32 arg1) {
         return;
     }
 }
+#pragma pop
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
@@ -2880,7 +2881,6 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
     FontObj80336 *font;
     s32 h;
     s32 res;
-    const f32 *zero=lbl_803D8520;
     f32 x;
     f32 t;
     f32 y;
@@ -2888,7 +2888,6 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
     u16 c;
     s32 flag;
 
-    h=0;
     ctx.a = 0;
     ctx.b = 0;
     ctx.c = 0;
@@ -2897,14 +2896,14 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
     {
         CharReadFn fn = ((FontObj80336 *)fn_8032FA00(arg0))->read;
         flag = 0;
-        x = *zero;
+        x = lbl_803D8520[0];
         it.pos = 0;
         it.read = fn;
     }
     rect[0] = x;
     rect[2] = x;
     font = (FontObj80336 *)fn_8032FA00(arg0);
-    if(font != NULL) h=font->lineHeight();
+    h = font != NULL ? font->lineHeight() : 0;
     t = (f32)h * fn_80330690(arg0);
     y = M2C_FIELD(arg0, f32 *, 0x50) + t;
     rect[1] = lbl_803D8520[0] > y ? y : lbl_803D8520[0];
