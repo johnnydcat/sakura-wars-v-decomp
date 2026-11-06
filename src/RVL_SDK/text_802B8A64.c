@@ -2953,7 +2953,7 @@ void fn_802D85C0(s16 *arg0, s16 arg1) {
 
     *arg0 = arg1;
     if (lbl_80570430 != NULL) {
-        M2C_FIELD(lbl_80570430, void (**)(void), 0xC)();
+        M2C_FIELD(lbl_80570430, void (**)(s16 *), 0xC)(arg0);
     } else {
         fn_802D5CB0();
     }
