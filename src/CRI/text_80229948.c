@@ -21767,7 +21767,7 @@ void fn_8025B0C0(s32 arg0) {
 
 void fn_8025B1C4(void) {
 u16 *p=lbl_80472AC0;
-s32 i,j,k;
+u32 i,j,k;
 for(i=0;i<16;i++) *p++=0x240;
 for(i=0;i<2;i++) *p++=0x23B;
 for(i=0;i<12;i++) *p++=0x240;
@@ -28129,6 +28129,7 @@ return 0;
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 s32 fn_80275DD0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 *arg4){
 #pragma dont_inline on
 s32 fn_80276340(void*);s32 fn_80276504(void*,s32*,s32,s32,s32*);s32 fn_80278088(void*,s32*);s32 fn_802786A8(void*,s32);s32 fn_80278874(void*,s32);s32 fn_802791F0(s32,s32,s32);void fn_8027A600(void*);void fn_8027A614(void*);
@@ -28176,6 +28177,8 @@ if(fn_80278088(arg0,pos)){result=fn_802786A8(arg0,stream);if(!result)*arg4=1;}el
 }else if(arg2!=0x80 && fn_802791F0((s32)arg0,stream,0xcc)>0)*arg4=1;
 done:return result;
 }
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
 #pragma global_optimizer off
