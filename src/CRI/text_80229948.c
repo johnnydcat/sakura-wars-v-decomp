@@ -32,7 +32,9 @@ M2C_FIELD(p,u64*,0x2770)=duration;
 M2C_FIELD(p,s32*,0x2778)=rate;
 if(elapsed!=0){
 seconds=fn_80215E78(elapsed);
-M2C_FIELD(p,f32*,0x277C)=fn_80215E78(M2C_FIELD(p,u64*,0x2770)*M2C_FIELD(p,s32*,0x2778))/seconds;
+rate=M2C_FIELD(p,s32*,0x2778);
+duration=M2C_FIELD(p,u64*,0x2770);
+M2C_FIELD(p,f32*,0x277C)=fn_80215E78(duration*rate)/seconds;
 }
 return 0;
 }
