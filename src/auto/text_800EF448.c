@@ -9629,8 +9629,9 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
     *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
+    *(s32 *)(arg0 + 0x4CC) = 0;
+    *(s32 *)(arg0 + 0x4D8) = 0;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -17652,7 +17653,7 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma scheduling on
+#pragma opt_common_subs off
 extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
     extern void *lbl_8056FF68;
@@ -17709,7 +17710,7 @@ State8010E278 *state = (State8010E278 *)self;
     fn_8000ECA8(lbl_803BCBA0);
     return self;
 }
-#pragma scheduling reset
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 void fn_8010EAA4(void) {
 
@@ -17943,8 +17944,8 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     u32 index;
     void *entry;
     void *p;
-    void *res;
     void *obj;
+    void *res;
 
     fn_801474CC((void *) self, (s32) arg1, 0xB, arg2);
     M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
@@ -24570,8 +24571,8 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
     void *p;
     void *cfg;
     void *list;
-    u32 idx;
     void *item;
+    u32 idx;
     void *buf;
     ActorVt *child;
     f32 one;
@@ -38242,7 +38243,10 @@ extern "C" void *fn_80138B60(void *arg0, void *arg1, s32 arg2) {
     }
     if ((u32) count == 3) {
         if (lbl_8056FF6C == 0) {
-            M2C_FIELD(lbl_8056FF68, s32 *, 0x240)++;
+            s32 v = M2C_FIELD(lbl_8056FF68, s32 *, 0x240) + 1;
+            if (lbl_8056FF6C == 0) {
+                M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = v;
+            }
         }
         if (lbl_8056FF6C == 0) {
             M2C_FIELD(lbl_8056FF68, s32 *, 0x250) = 1;
@@ -38258,10 +38262,11 @@ extern "C" void *fn_80138B60(void *arg0, void *arg1, s32 arg2) {
     } else {
         s32 a;
         a = 0x1A;
+        obj = M2C_FIELD(arg0, void **, 0x2C);
         if ((u32) count == 1) {
             a = 0x19;
         }
-        ((ActorVt *) M2C_FIELD(arg0, void **, 0x2C))->v44(a, 1, -1);
+        ((ActorVt *) obj)->v44(a, 1, -1);
     }
     fn_8000ECA8(lbl_803BF468);
     return arg0;
