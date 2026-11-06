@@ -38,6 +38,7 @@ extern const f32 lbl_80572A10,lbl_80572A14,lbl_80572A18,lbl_80572A1C,lbl_80572A2
 extern const s32 lbl_80572A5C,lbl_80572A60;
 extern const f32 lbl_80572F04,lbl_80572F08;
 extern s32 lbl_8056F4D8;
+typedef struct UiNodeRange490C0 { s32 begin, end; } UiNodeRange490C0;
 static inline s32 Range48220(s32 i,s32 start,s32 end) { s32 result=0; if(start<=i && i<end)result=1;return result; }
 static inline u32 SwapId48220(u32 id) {return __lwbrx(&id,0);}
 #pragma cplusplus on
@@ -16708,10 +16709,11 @@ void fn_8010C708(void *arg0) {
     } buf;
     f32 f31, f30, f3, x, y, z;
     void **cursor;
-    u32 count, i;
-    void *p;
-    u8 *obj1;
     u8 *obj2;
+    u8 *obj1;
+    u32 count;
+    void *p;
+    u32 i;
     u32 state, t;
 
     buf.spec[0] = 0;
@@ -16728,9 +16730,7 @@ void fn_8010C708(void *arg0) {
     for (i = 0, cursor = buf.items; i < count; i++, cursor++) {
         p = *cursor;
         state = M2C_FIELD(p, s32 *, 0x454);
-        if (state == 0) t = 1;
-        else if (state == 1U) t = 2;
-        else continue;
+        switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
         obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
         obj2 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + t * 0x17C;
         fn_801C16CC(p, t);
@@ -16738,10 +16738,9 @@ void fn_8010C708(void *arg0) {
         x = M2C_FIELD(p, f32 *, 0xBC);
         y = M2C_FIELD(p, f32 *, 0xC0);
         z = M2C_FIELD(p, f32 *, 0xC4);
-        x += f30; y += f3; z += f30;
-        M2C_FIELD(p, f32 *, 0xBC) = x;
-        M2C_FIELD(p, f32 *, 0xC0) = y;
-        M2C_FIELD(p, f32 *, 0xC4) = z;
+        M2C_FIELD(p, f32 *, 0xBC) = x + f30;
+        M2C_FIELD(p, f32 *, 0xC0) = y + f3;
+        M2C_FIELD(p, f32 *, 0xC4) = z + f30;
         M2C_FIELD(p, f32 *, 0xC8) = f31;
         M2C_FIELD(p, u32 *, 0xA4) |= 0x02000000;
         M2C_FIELD(p, u32 *, 0xB0) |= 0x40;
@@ -45853,32 +45852,35 @@ void fn_801490C0(void *arg0, s32 arg1) {
     u32 j;
     void *target;
     void *obj;
+    s32 value=arg1;
+    void *self=arg0;
     s32 count;
     s32 result;
     s32 sp8;
 
-    if (M2C_FIELD(arg0, s32 *, 0x19C) != 0x12) return;
-    obj = M2C_FIELD(arg0, void ***, 0x60)[0];
-    entry = (u8 *)&lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
-    target = *(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (M2C_FIELD(entry, s32 *, 0xC) + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
+    if (M2C_FIELD(self, s32 *, 0x19C) != 0x12) return;
+    obj = M2C_FIELD(self, void ***, 0x60)[0];
+    entry = (u8 *)&lbl_80401440[M2C_FIELD(self, s32 *, 0x198)];
+    target = *(void **)((u8 *)M2C_FIELD(self, void ***, 0x60) + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (M2C_FIELD(entry, s32 *, 0xC) + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
     count = M2C_FIELD(entry, s32 *, 0xC) + 1;
     i = 1;
     j = 0;
     n = 4;
     while (i < count) {
-        if (j <= 1) fn_80165394(*(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + n), 0x14, 0, -1, lbl_80572EF0, lbl_80572EF0);
-        else fn_80165394(*(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + n), 0, 0, -1, lbl_80572EF0, lbl_80572EF0);
+        if (j <= 1) fn_80165394(*(void **)((u8 *)M2C_FIELD(self, void ***, 0x60) + n), 0x14, 0, -1, lbl_80572EF0, lbl_80572EF0);
+        else fn_80165394(*(void **)((u8 *)M2C_FIELD(self, void ***, 0x60) + n), 0, 0, -1, lbl_80572EF0, lbl_80572EF0);
         n += 4;
         i += 1;
         j += 1;
     }
-    result = fn_80148A1C(arg0, arg1);
+    result = fn_80148A1C(self, value);
     if (result < 0) return;
     if (M2C_FIELD(target, s32 *, 0x114) != 1) fn_80165394(target, 1, 0, -1, lbl_80572EF0, lbl_80572EF0);
     M2C_FIELD(target, u16 *, 0x128) = (u16)(M2C_FIELD(target, u16 *, 0x128) | 0x4000);
     fn_80164FE4(obj, target);
     sp8 = result;
-    fn_80164F2C(obj, target, ResolveNode48220(obj, M2C_FIELD(entry, s32 *, 8) + __lwbrx(&sp8, 0)));
+    result = __lwbrx(&sp8,0);
+    fn_80164F2C(obj, target, ResolveNode48220(obj, M2C_FIELD(entry, s32 *, 8) + result));
 }
 
 #pragma use_lmw_stmw on
