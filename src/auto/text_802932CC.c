@@ -634,10 +634,7 @@ void fn_802946E0(void *arg0) {
     }
 }
 
-#pragma push
-#pragma global_optimizer off
-#pragma opt_common_subs off
-#pragma opt_propagation off
+static inline void DecrementCountdown947B0(u8 *p) { M2C_FIELD(p,s32*,0x50)--; }
 void fn_802947B0(void) {
     M2C_UNK __register_global_object(void *, void *, void *);
     M2C_UNK fn_80293760(void *);
