@@ -13569,7 +13569,7 @@ fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 #pragma push
 #pragma global_optimizer on
 #pragma optimization_level 4
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_802FAF50(void *arg0,u32 arg1,u8 *arg2) {
     void *fn_802F88B0(s32,u32);
     void fn_802F7BF8(void *,u8,void *);
@@ -15758,11 +15758,12 @@ void fn_80300978(u32 handle, u16 *arg1) {
             fn_802D87A0((void *) 0xA0001, msg + 0x138, handle);
         }
     } else if (*arg1 == 0) {
-        u8 *flags = conn->pad_01;
-        *flags |= 4;
-        if (*flags & 2) {
+        u8 f = conn->pad_01[0] | 4;
+        s32 set = f & 2;
+        conn->pad_01[0] = f;
+        if (set) {
             conn->state = 3;
-            if (*flags & 1) {
+            if (conn->pad_01[0] & 1) {
                 fn_802FF3EC(conn);
             } else {
                 fn_802D8D90((u8 *) conn + 8, 5, 0x1E);
