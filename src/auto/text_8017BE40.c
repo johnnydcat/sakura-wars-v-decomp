@@ -22,6 +22,12 @@ typedef struct Tbl7 {
     Src12 src[21];
 } Tbl7;
 
+static inline void CopyEntry8017(Dst28 *d, const Src12 *s) {
+    d->a = s->a;
+    d->b = s->b;
+    d->c = s->c;
+}
+
 #pragma use_lmw_stmw on
 void fn_8017BE40(void) {
     extern Tbl7 lbl_80403FD8;
