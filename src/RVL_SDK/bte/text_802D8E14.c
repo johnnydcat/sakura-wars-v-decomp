@@ -7880,13 +7880,14 @@ u8 fn_802EC364(u16 arg0) {
  return 1;
 }
 #pragma dont_inline reset
-#pragma scheduling 750
+#pragma scheduling 7400
 s32 fn_802EC3E0(u32 a) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
+ u16 len=5, off=0;
  u8 *p=fn_802D5BC0(2);
  if(!p)return 0;
- *(u16*)(p+2)=5;*(u16*)(p+4)=0;
+ *(u16*)(p+2)=len;*(u16*)(p+4)=off;
  p[8]=0x1F;p[9]=4;p[10]=2;p[11]=a;p[12]=a>>8;
  fn_802E96E8(p);return 1;
 }
@@ -10799,14 +10800,14 @@ s32 fn_802F40A0(void) {
     u8 *buf;
     u8 *q;
 
-    if (obj == NULL || (buf = M2C_FIELD(obj, u8 **, 0x50)) == NULL) {
+    if (obj == NULL || (buf = *(u8 **)(obj + 0x50)) == NULL) {
         return 1;
     }
-    q = buf + M2C_FIELD(buf, u16 *, 4);
-    if ((u16)(q[0xC] + (q[0xD] << 8)) > M2C_FIELD(buf, u16 *, 2) - 8) {
+    q = buf + *(u16 *)(buf + 4);
+    if ((u16)(q[0xC] + (q[0xD] << 8)) > *(u16 *)(buf + 2) - 8) {
         return 0;
     }
-    M2C_FIELD(obj, u8 **, 0x50) = NULL;
+    *(u8 **)(obj + 0x50) = NULL;
     return 1;
 }
 
@@ -12534,9 +12535,11 @@ void fn_802F8C30(void) {
     void fn_802F9174(u32,void*);
     void fn_802F9414();
     extern u8 lbl_804DC788[];
+    void *f;
     void **p;
 
-    (p = (void **)(lbl_804DC788 + 0x14))[0] = (void *)fn_802F8CAC;
+    f = (void *)fn_802F8CAC;
+    *(p = (void **)(lbl_804DC788 + 0x14)) = f;
     p[1] = (void *)fn_802F8D38;
     p[2] = NULL;
     p[3] = (void *)fn_802F8E3C;
