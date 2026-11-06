@@ -1244,7 +1244,7 @@ void fn_802BAF50(void) {
     s32 OSRestoreInterrupts(s32);
     u8 fn_80358E10(void);
     void fn_802BE720();
-    void fn_802BA380(void);
+    void fn_802BA380(s16 intr, void *context);
     void *timing;
     s32 mode, level, reset;
     u32 tvMode, reg, format, tvMode2, tv;
