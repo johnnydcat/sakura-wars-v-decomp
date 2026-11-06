@@ -1,5 +1,11 @@
 /* Functions from 0x8017C100 to 0x8017EA44, found by decomp-toolkit. */
 #include "common.h"
+extern const f64 lbl_805732D0;
+static inline f32 VariantSignedFloat8017(s32 value) {
+ union { f64 d; u32 words[2]; } bits;
+ bits.words[0]=0x43300000; bits.words[1]=(u32)value^0x80000000;
+ return (f32)(bits.d-lbl_805732D0);
+}
 static inline s32 AnyPendingSlots8017E0D8(void **slots) {
  s32 i;
  for(i=0;i<4;i++) {if(slots[i] && M2C_FIELD(slots[i],u32*,0x3C)==1 && M2C_FIELD(slots[i],s32*,0x40)==0)return 1;}
