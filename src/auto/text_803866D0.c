@@ -8944,7 +8944,7 @@ s32 fn_8039E1C8(u32 arg0) {
 
 #pragma dont_inline on
 void fn_8039E234(void) {
-    M2C_UNK fn_8039E1AC(u64);
+    u64 fn_8039E1AC(u64);
 
     fn_8039E0FC(0);
     fn_8039E10C(0);
