@@ -9431,7 +9431,7 @@ void fn_80243068(void *arg0,s32 mode,void *arg2) {
 void fn_8024324C(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80244C90();
     M2C_UNK fn_80244CD8();
-    M2C_UNK fn_802432A4(s32, s32, s32);
+    void fn_802432A4(s32, s32, s32);
 
     fn_80244C90();
     fn_802432A4(arg0, arg1, arg2);
