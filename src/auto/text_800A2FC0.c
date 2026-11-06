@@ -3894,6 +3894,7 @@ s32 fn_800A9A44(void) {
 
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
+#pragma opt_common_subs off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
@@ -3901,10 +3902,11 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
-        sum = entry->items[i].value + sum;
+        sum += entry->items[i].value;
     }
     return sum;
 }
+#pragma opt_common_subs reset
 
 s32 fn_800A9B78(void **arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
