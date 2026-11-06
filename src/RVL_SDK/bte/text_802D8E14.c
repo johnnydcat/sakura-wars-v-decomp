@@ -6727,7 +6727,6 @@ static inline void BtuHcifDisconnectCompEvt(u8 *p) {
     u16 handle;
     u8 reason;
     p++;
-    STREAM_SKIP_U8_DUMMY:
     handle = (p[0] + (p[1] << 8)) & 0xFFF;
     reason = p[2];
     if (!((u8 (*)(u16, u8))fn_802F35CC)(handle, reason)) {
