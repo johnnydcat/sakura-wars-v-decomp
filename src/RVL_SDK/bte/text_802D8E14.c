@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct SdpAttributeRanges { u16 count; u16 ranges[16][2]; } SdpAttributeRanges;
 extern u8 lbl_804DCBA0[];
 extern u8 lbl_8041FEB8[];
 #pragma cplusplus on
@@ -614,7 +615,7 @@ M2C_UNK fn_802FD1EC(void*,s32);
 void *p=fn_802F88B0();
 if(M2C_FIELD(p,u8*,2)==2) {
 switch((u32)M2C_FIELD(p,u8*,0x68)) {
-case 4:
+case 4U:
 M2C_FIELD(p,u8*,0x69)|=0x10;
 fn_802FBFF0(arg0,arg1,1,arg2);
 fn_802FD1EC(p,0x3C);
@@ -1248,9 +1249,12 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
 }
 
+#pragma global_optimizer off
 u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
  u32 length,size;
- s32 type;
+ s32 type,innerType;
+u8 innerHeader;
+u32 a,b,c,d,value;
  u8 *p,*end;
  u8 header;
  *arg2=0;
@@ -1260,16 +1264,16 @@ u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
  switch(type) {
  case 5: length=arg0[1];p=arg0+2;break;
  case 6: length=(u16)((arg0[1]<<8)+arg0[2]);p=arg0+3;break;
- case 7: length=((arg0[2]<<16)+arg0[4])+((arg0[1]<<24)+(arg0[3]<<8));p=arg0+5;break;
+ case 7: a=arg0[1];b=arg0[2];c=arg0[3];d=arg0[4];length=((b<<16)+d)+((a<<24)+(c<<8));p=arg0+5;break;
  default:return arg0+1;
  }
  if(length>arg1) return p;
  end=p+length;
  while(p<end) {
- header=*p++;
- type=header&7;
- if((u32)(header>>3)!=1) return p;
- switch(type) {
+ innerHeader=*p++;
+ innerType=innerHeader&7;
+ if((u32)(innerHeader>>3)!=1) return p;
+ switch(innerType) {
  case 1:size=2;break;
  case 2:size=4;break;
  case 5:size=*p++;break;
@@ -1278,17 +1282,16 @@ u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
  default:return 0;
  }
  if(size==2) {
- arg2[*arg2*2+1]=(p[0]<<8)+p[1];p+=2;
- arg2[*arg2*2+2]=arg2[*arg2*2+1];
+ value=(p[0]<<8)+p[1];M2C_FIELD((u8*)arg2+*arg2*4,u16*,2)=value;p+=2;
+ M2C_FIELD((u8*)arg2+*arg2*4,u16*,4)=M2C_FIELD((u8*)arg2+*arg2*4,u16*,2);
  } else if(size==4) {
- arg2[*arg2*2+1]=(p[0]<<8)+p[1];
- arg2[*arg2*2+2]=(p[2]<<8)+p[3];p+=4;
+ value=(p[0]<<8)+p[1];M2C_FIELD((u8*)arg2+*arg2*4,u16*,2)=value;
+ value=(p[2]<<8)+p[3];M2C_FIELD((u8*)arg2+*arg2*4,u16*,4)=value;p+=4;
  } else return 0;
  if(++*arg2>=16) return 0;
  }
  return p;
 }
-
 #pragma global_optimizer reset
 u8 *fn_80302800(u8 *p, u8 type, u32 *len) {
     switch (type & 7) {
