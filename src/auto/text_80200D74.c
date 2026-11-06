@@ -820,7 +820,7 @@ void fn_80202930(u8 *arg0) {
 }
 
 void fn_802029A8(s32 arg0) {
-    M2C_UNK fn_802029FC(s32, s32);
+    void fn_802029FC(s32, s32);
     void fn_80203324(s32);
     s32 var_r31;
 
@@ -832,7 +832,7 @@ void fn_802029A8(s32 arg0) {
     fn_80203324(arg0);
 }
 
-M2C_UNK fn_802029FC(s32 arg0, s32 arg1) {
+void fn_802029FC(s32 arg0, s32 arg1) {
     void fn_800B9C4C(void *);
     s32 fn_800711FC(s32);
     void *fn_80071224(s32, s32);
