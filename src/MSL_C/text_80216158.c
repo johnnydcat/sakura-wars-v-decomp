@@ -17,6 +17,12 @@ static inline s32 MslCtypeUpper(s32 c) {
     if (outside) return c;
     return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c];
 }
+static inline s32 MslIsDigit(s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return 0;
+    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x8;
+}
 struct decimal;
 void fn_80216344(struct decimal *, struct decimal *, struct decimal *);
 u64 fn_80215FCC(f64);
