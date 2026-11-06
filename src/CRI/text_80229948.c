@@ -657,15 +657,7 @@ typedef struct CriInfo64 { u32 words[16]; } CriInfo64;
 typedef struct CriInfo44 { s32 words[11]; } CriInfo44;
 typedef struct { u8 data[0x894]; } Unk802720B4Copy;
 typedef struct { s32 unk0; s32 unk4; } Unk8027E224Sub;
-static inline s32 GetState8027E224(const Unk8027E224Sub *p) { return p->unk4; }
-static inline s32 GetOffset8027E224(void *p) {
- s32 result=-1;
- u8 *base=(u8 *)p+0x1FD8;
- s32 index=M2C_FIELD((u8 *)p+M2C_FIELD(p,s32 *,0x1FEC)*0x74,s32 *,0x1408);
- s32 value=M2C_FIELD(base+index*0x44,s32 *,0x20);
- if(value>=0) result=value;
- return result;
-}
+
 #pragma push
 #pragma sdata_threshold 0
 extern s32 lbl_804761A0;
@@ -3145,7 +3137,8 @@ if(state->count<=0) {
 fn_80244ED8((s32)(lbl_803CAFF8+0x33));
 return;
 }
-if(--state->count==0) {
+state->count--;
+if(state->count==0) {
 fn_80230878();
 fn_80249860();
 fn_802299FC();
@@ -3163,16 +3156,14 @@ fn_80242720();
 fn_80243A74();
 fn_802371E0();
 fn_802371B0();
-p=state->records[0];
-i=0;
-do {
+p=(u8 *)state->records;
+for(i=0;i<16;i++) {
 if((s8)*p!=0) {
 fn_80244ED8((s32)(lbl_803CAFF8+0x7E));
 fn_802305E0((s32)p);
 }
-i++;
 p+=0xC4;
-} while(i<16);
+}
 }
 }
 #pragma pop
@@ -25782,7 +25773,7 @@ scale=i==0?k[0]:k[1];
 row=forward;
 col=(f64 *)((u8 *)inverse+offset);
 for(j=0;j<8;j++){
-v=scale*fn_80224028(k[2]*(f64)i*(k[1]+(f64)j));
+v=scale*fn_80224028(k[2]*i*(k[1]+j));
 *row++=v;
 *col=v;
 col+=8;
@@ -34931,9 +34922,7 @@ s32 fn_8027E1B4(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma dont_inline off
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 M2C_UNK fn_8027E224(void *arg0) {
  s32 fn_80270BDC(s32);
  void fn_8027E31C(void *);
@@ -34945,10 +34934,13 @@ M2C_UNK fn_8027E224(void *arg0) {
  if(fn_80270BDC((s32)arg0)==0) {
  var_r5=0;
  if(M2C_FIELD(temp_r30,s32 *,0xDAC)<=0) {
- if(GetState8027E224(temp_r29)==-3) var_r6=0;
- else var_r6=M2C_FIELD(temp_r30,s32 *,0xDD4);
+ var_r6=temp_r29->unk4==-3 ? 0 : M2C_FIELD(temp_r30,s32 *,0xDD4);
  if(var_r6>=0) {
- var_r0=GetOffset8027E224(arg0);
+ var_r0=-1;
+ temp_r4=(s32)arg0+0x1FD8;
+ temp_r3=M2C_FIELD((s32)arg0+M2C_FIELD(arg0,s32 *,0x1FEC)*0x74,s32 *,0x1408);
+ temp_r3=M2C_FIELD(temp_r4+temp_r3*0x44,s32 *,0x20);
+ if(temp_r3>=0) var_r0=temp_r3;
  if(var_r0!=-1) {
  M2C_FIELD(temp_r30,s32 *,0xDAC)=var_r6+var_r0;
  var_r5=1;
