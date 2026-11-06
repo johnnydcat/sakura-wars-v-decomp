@@ -1765,6 +1765,16 @@ extern "C" void fn_802AB5D0(VDtorObj *arg0) {
     }
     OSRestoreInterrupts(level);
 }
+
+extern "C" void fn_802AB660(void *arg0) {
+M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u8*,0x105)=1;
+if(M2C_FIELD(arg0,VPlayback802AB660**,0x14) && M2C_FIELD(arg0,VPlayback802AB660**,0x14)->slot19()) {
+if(M2C_FIELD(arg0,VPlayback802AB660**,0x14)->slot8())
+M2C_FIELD(arg0,VPlayback802AB660**,0x14)->slot17(0,0);
+else M2C_FIELD(arg0,VPlayback802AB660**,0x14)->slot16();
+}
+}
+
 #pragma cplusplus reset
 
 void fn_802AB710(s32 arg0) {
