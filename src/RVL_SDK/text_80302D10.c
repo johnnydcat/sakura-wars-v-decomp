@@ -836,15 +836,15 @@ u32 directory;
 extern char *FstStringStart_8057048C;
 if(entry<0){
 directory=lbl_80570478;
-{char *name;u32 len0;s32 left,available;char *out;s32 parent0;
+{s32 parent0;char *name;u32 len0;s32 left,available;char *out;
 if(directory==0){length=0;}else {
 name=FstStringStart_8057048C+(FstStart_80570490[(s32)directory].flagsAndName&0xffffff);
 parent0=FstStart_80570490[(s32)directory].position;
-{char *name;u32 len1;s32 left,available;char *out;s32 parent1;
+{s32 parent1;char *name;u32 len1;s32 left,available;char *out;
 if(parent0==0){len0=0;}else {
 name=FstStringStart_8057048C+(FstStart_80570490[(s32)parent0].flagsAndName&0xffffff);
 parent1=FstStart_80570490[(s32)parent0].position;
-{char *name;u32 len2;s32 left,available;char *out;s32 parent2;
+{s32 parent2;char *name;u32 len2;s32 left,available;char *out;
 if(parent1==0){len1=0;}else {
 name=FstStringStart_8057048C+(FstStart_80570490[(s32)parent1].flagsAndName&0xffffff);
 parent2=FstStart_80570490[(s32)parent1].position;
@@ -889,6 +889,8 @@ M2C_FIELD(fileInfo,s32*,0xc)=0;
 return 1;
 }
 s32 fn_80304010(void) {
+#pragma global_optimizer reset
+#pragma scheduling reset
     M2C_UNK fn_80308C10();
     fn_80308C10();
     return 1;
@@ -6217,10 +6219,10 @@ void GXSetGPFifo(void *arg0) {
  gx=__GXData;
 
 
- reg=M2C_FIELD(gx,u32*,8)&~1;
+ reg=__rlwimi(M2C_FIELD(gx,u32*,8),0,0,31,31);
  M2C_FIELD(gx,u32*,8)=reg;
  M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- reg=M2C_FIELD(gx,u32*,8)&~12;
+ reg=__rlwimi(M2C_FIELD(gx,u32*,8),0,2,28,29);
  M2C_FIELD(gx,u32*,8)=reg;
  M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
  if(!arg0) {
@@ -6241,7 +6243,6 @@ void GXSetGPFifo(void *arg0) {
  write=((GXFifoInfo*)arg0)->write;
  count=((GXFifoInfo*)arg0)->count;
  base=((GXFifoInfo*)arg0)->base;
- fifo->base=base;
  fifo->end=end;
  fifo->size=size;
  fifo->high=high;
@@ -6250,6 +6251,7 @@ void GXSetGPFifo(void *arg0) {
  fifo->write=write;
  fifo->count=count;
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
+ fifo->base=base;
  cp=__cpReg;
  M2C_FIELD(cp,volatile u16*,0x20)=((GXFifoInfo*)lbl_804E6A60)->base;
  cp=__cpReg;
@@ -6272,7 +6274,7 @@ void GXSetGPFifo(void *arg0) {
  M2C_FIELD(__cpReg,volatile u16*,0x2A)=((GXFifoInfo*)lbl_804E6A60)->high>>16;
  M2C_FIELD(__cpReg,volatile u16*,0x2E)=((GXFifoInfo*)lbl_804E6A60)->low>>16;
  fn_802D5380();
- if((u8)fn_803119E0()) {
+ if((u8)fn_803119E0()!=0) {
  lbl_80570600=1; lbl_804E6A60[0x21]=1;
  reg=(M2C_FIELD(gx,u32*,8)|4)&~8;
  M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
