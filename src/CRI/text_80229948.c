@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s8 lbl_80472798[128];
 extern s8 lbl_80472820[128];
 static inline s32 CriStopState_8027C940(void *arg0) {
     s32 fn_80280C78(void *, s32, s32, s32 *, s32);
@@ -13314,7 +13315,7 @@ s32 fn_8024F868(void *arg0) {
  s32 fn_8024EBDC(void *);
  s32 f,e,d,c,b,a;
  s32 count,h,w,size,extra,result,total;
- s32 type, frame, sum;
+ s32 type, frame, sum, sum2;
  if(!arg0) {fn_8024E658((s32)(lbl_803CF5AC+0x25));return 0;}
  type=M2C_FIELD(arg0,s32 *,0);
  if(type==7 || type==6 || type==10) {fn_8024E658((s32)(lbl_803CF5AC+0x52));return 0;}
@@ -13332,8 +13333,8 @@ s32 fn_8024F868(void *arg0) {
  size=count*frame;extra=frame*2;
  }
  sum=a; sum+=extra; sum+=size; sum+=e; size=sum;
- total=b; total+=c; total+=d;
- size=(u32)total+(u32)size;
+ sum2=b; sum2+=c; sum2+=d;
+ size=(u32)sum2+(u32)size;
  size=(u32)f+(u32)size;
  total=size+0x5060;
  result=fn_8024E93C(M2C_FIELD(arg0,s32 *,8),M2C_FIELD(arg0,s32 *,12));
@@ -17519,25 +17520,26 @@ void fn_8026B490(void) {
 
 void fn_8026B588(f64 *arg0, f64 *arg1) {
     extern f64 lbl_80473A58[];
-    extern const f64 lbl_803D1640;
+    extern const f64 lbl_803D1640[];
+    f64 *mtx = lbl_80473A58;
     f64 tmp[64];
     s32 i, j, k;
     f64 sum;
 
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 8; j++) {
-            sum = lbl_803D1640;
+            sum = lbl_803D1640[0];
             for (k = 0; k < 8; k++) {
-                sum += lbl_80473A58[j * 8 + k] * arg0[i * 8 + k];
+                sum += mtx[k * 8 + j] * arg0[i * 8 + k];
             }
             tmp[i * 8 + j] = sum;
         }
     }
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 8; j++) {
-            sum = lbl_803D1640;
+            sum = lbl_803D1640[0];
             for (k = 0; k < 8; k++) {
-                sum += lbl_80473A58[k * 8 + j] * tmp[k * 8 + i];
+                sum += mtx[k * 8 + j] * tmp[k * 8 + i];
             }
             arg1[i * 8 + j] = sum;
         }
