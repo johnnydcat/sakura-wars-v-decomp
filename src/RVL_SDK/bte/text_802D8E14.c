@@ -1,5 +1,13 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u16 BteDisconnectDelay36F8(void *p) {
+s32 fn_802E822C(s32,s8);
+u8 status=(u8)fn_802E822C(M2C_FIELD(p,u16*,0x28),0x13);
+if(status==1){M2C_FIELD(p,s32*,4)=5;return 30;}
+if(status==0){M2C_FIELD(p,s32*,4)=5;return 0xffff;}
+return 1;
+}
+
 typedef struct BteTransmitQueueView { u8 pad0[13]; u8 channel; u8 padE[26]; s32 queued; u8 pad2C[64]; s32 connection; } BteTransmitQueueView;
 static inline void BteBuildCommandC364(u8 *p, u16 value) {
     M2C_FIELD(p,u16*,2)=5;
@@ -12405,14 +12413,15 @@ void fn_802F84C4(void *arg0,s32 arg1) {
 void fn_802F8658(void *arg0) {
 extern u8 lbl_804DC788[];
 u8 *msg=lbl_8041EF40;
-u16 mtu; s32 a,b,c; u16 divisor; u32 size;
+s32 a,b,c; u16 mtu, divisor; s32 size; s32 raw;
 if ((s32)M2C_FIELD(arg0,u16*,0x12)==0) {
-mtu=fn_802DFFE0((u8*)arg0+6);
-if((u16)mtu==0) {
-if(lbl_804DC788[0x414]>=2U) fn_802D8780((void*)0x90001,&msg[0]);
+raw=fn_802DFFE0((u8*)arg0+6);
+mtu=raw;
+if(mtu==0) {
+if(lbl_804DC788[0x414]>=2U) fn_802D8780((void*)0x90001,msg);
 M2C_FIELD(arg0,u16*,0x12)=0x7f;
-} else if((u16)mtu<=0x69fU) {
-size=(0x69f/(s32)mtu)*mtu-10;
+} else if(mtu<=0x69fU) {
+size=(0x69f/(s32)mtu)*raw-10;
 M2C_FIELD(arg0,u16*,0x12)=size;
 if(lbl_804DC788[0x414]>=5U) fn_802D87A0((void*)0x90004,msg+0x20,(u16)size);
 } else {
@@ -12422,8 +12431,8 @@ if(lbl_804DC788[0x414]>=5U) fn_802D87A0((void*)0x90004,msg+0x58,0x695);
 } else if(lbl_804DC788[0x414]>=5U) fn_802D87A0((void*)0x90004,msg+0x90,M2C_FIELD(arg0,u16*,0x12));
 divisor=M2C_FIELD(arg0,u16*,0x12);
 a=8000/(s32)divisor; b=5000/(s32)divisor;
-c=12000/(s32)divisor;
 M2C_FIELD(arg0,u16*,0x9c)=a;
+c=12000/(s32)divisor;
 M2C_FIELD(arg0,u16*,0x9e)=b; M2C_FIELD(arg0,u16*,0xa0)=c;
 if(lbl_804DC788[0x414]>=5U) fn_802D87E0((void*)0x90004,msg+0xb8,(u16)a,(u16)b,(u16)c);
 }
