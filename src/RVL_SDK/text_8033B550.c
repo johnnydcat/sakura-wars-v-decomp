@@ -6946,15 +6946,15 @@ void ClearArena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
-u32 start, size;
-if(!(OSGetResetCode()>>31)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearArenaRange(size,(u32)OSGetArenaLo());return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearArenaRange(size,(u32)OSGetArenaLo());return;}
+u32 size, start;
+if(!(OSGetResetCode()>>31)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearArenaRange(size,(u32)OSGetArenaLo());return;}
-size=(u32)__OSRebootParams[3]-(u32)OSGetArenaLo();ClearArenaRange(size,(u32)OSGetArenaLo());
+if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
+size=(u32)__OSRebootParams[3]-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetArenaHi()>start){
-ClearArenaRange((u32)OSGetArenaHi()-start,start);
+ClearMEM2ArenaRange(start,(u32)OSGetArenaHi()-start);
 }
 }
 }
@@ -6963,15 +6963,15 @@ extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
 u32 size,start;
-if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
+if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
 if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
-size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());
+if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
+size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetMEM2ArenaHi()>start){
 size=(u32)OSGetMEM2ArenaHi()-start;
-ClearMEM2ArenaRange(size,start);
+ClearMEM2ArenaRange(start,size);
 }
 }
 }
@@ -10139,6 +10139,19 @@ if(success) M2C_FIELD(scb,s32 *,0x40)=64;
 }
 
 s32 UnlockSram(s32 commit, s32 arg1);
+static inline void *LockSramAt(u32 offset) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    M2C_UNK enabled = OSDisableInterrupts();
+
+    if (M2C_FIELD(Scb_804EE300, s32 *, 0x48) != 0) {
+        OSRestoreInterrupts(enabled);
+        return NULL;
+    }
+    M2C_FIELD(Scb_804EE300, s32 *, 0x44) = enabled;
+    M2C_FIELD(Scb_804EE300, s32 *, 0x48) = 1;
+    return (void *)((u32)Scb_804EE300 + offset);
+}
 static inline s32 ReadSramInline(void *buffer) {
     s32 EXIDeselect(s32);
     s32 EXIDma(s32, void *, s32, s32, s32);
@@ -13807,18 +13820,18 @@ s32 fn_80359B40(s32 chan, void *output, s32 outputBytes, void *input, s32 inputB
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
-    volatile u32 *regs;
-SIControlRegister rReg;
+    u32 i;
 u32 status;
 u32 count;
-u32 i;
+SIControlRegister rReg;
+volatile u32 *regs;
     enabled = OSDisableInterrupts();
     if (Si_80435820[0] != -1) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
     status = *(volatile u32 *)0xCD006438;
-status &= 0x0F000000 >> (chan * 8);
+status = (0x0F000000 >> (chan * 8)) & status;
 *(volatile u32 *)0xCD006438 = status;
     Si_80435820[0] = chan;
     Si_80435820[4] = (s32)callback;
@@ -13827,7 +13840,7 @@ status &= 0x0F000000 >> (chan * 8);
     regs = (volatile u32 *)0xCD006400;
 count = ((u32)outputBytes + 3) >> 2;
     for(i=0;i<count;i++) {
-        regs[i+32] = ((u32 *)output)[i];
+        regs[32+i] = ((u32 *)output)[i];
     }
     
     rReg.word = *(volatile u32 *)0xCD006434;
