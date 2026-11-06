@@ -7188,7 +7188,7 @@ s32 fn_803105D0(s32 arg0, s32 arg1) {
     s32 IOS_IoctlAsync(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, void *);
     void *iosAllocAligned(s32, M2C_UNK, M2C_UNK);
     extern s32 __fsFd_8056F7A8;
-    extern M2C_UNK _isfsFuncCb[];
+    extern M2C_UNK _isfsFuncCb(s32, void *);
     extern s32 hId_805705BC;
     void *temp_r3;
 
