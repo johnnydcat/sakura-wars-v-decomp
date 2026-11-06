@@ -3007,7 +3007,7 @@ u32 fn_802EEC38(u32 arg0) {
 #pragma pop
 
 void fn_802F10B8(void) {
-    M2C_UNK fn_802F1280(M2C_UNK);
+    void fn_802F1280(u32);
     fn_802F1280(0x11);
     fn_802F1280(0x13);
 }
