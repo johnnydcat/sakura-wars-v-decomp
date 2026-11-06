@@ -13561,8 +13561,8 @@ void fn_80243EF0(s32 arg0) {
     }
     offset = i * sizeof(struct Entry);
     M2C_FIELD(ptr, void **, offset) = 0;
-    M2C_FIELD(ptr, s32 *, offset + 8) = 0;
-    M2C_FIELD(ptr, s32 *, offset + 12) = 0;
+    M2C_FIELD((u8 *)ptr + offset, s32 *, 8) = 0;
+    M2C_FIELD((u8 *)ptr + offset, s32 *, 12) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
@@ -41366,7 +41366,7 @@ void fn_8028AE84(void *arg0) {
     }
 }
 
-#pragma opt_dead_code off
+#pragma opt_common_subs off
 s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  s32 size;
  void fn_8028FE80(void);
@@ -41385,7 +41385,7 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
  M2C_FIELD(arg0,s32 *,0x14)=arg1; return arg1;
 }
-#pragma opt_dead_code reset
+#pragma opt_common_subs reset
 s32 fn_8028B004(void *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     void fn_8028FE80();
