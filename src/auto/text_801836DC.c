@@ -30619,7 +30619,6 @@ fn_801B7C8C((s32)actor);
 #pragma dont_inline reset
 
 #pragma pop
-static inline s32 AngWrap(s32 v) { s32 r; r = (v < 0) ? ((v & 0xFFFF) | 0xFFFF0000) : (v & 0xFFFF); if (r >= 0x8000) r = r - 0xFFFF; else if (r < -0x8000) r = r + 0xFFFF; return r; }
 s32 fn_801C9A28(void *actor, void *point, void *direction) { return 0; }
 s32 fn_801CA40C(void *arg0, f32 *arg1) {
 void fn_80174E00(void*,s32);
