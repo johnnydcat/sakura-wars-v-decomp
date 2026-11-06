@@ -100,9 +100,7 @@ typedef struct BteLinkOptions { u16 value0, value2, value4, value6; u8 flags, re
 extern u8 lbl_8041EC48[],lbl_8041EC60[];
 typedef s32 HidSendResult;
 #pragma options align=packed
-#pragma pack(push, 1)
 typedef struct BtePortParameters { u8 baud, dataBits, stopBits, parity, parityType, flow, xon, xoff, mask; } BtePortParameters;
-#pragma pack(pop)
 #pragma options align=reset
 typedef struct BtePortState { u8 id; u8 pad[0x50]; BtePortParameters params; } BtePortState;
 extern u8 lbl_8041ED50[];
