@@ -2401,6 +2401,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
     M2C_FIELD(p, s32 *, 0x848) = (data[1] >> 7) & 1;
 }
 
+#pragma global_optimizer off
 void fn_802CAD90(s32 arg0,u8 *arg1,void *arg2) {
 void fn_802C9480(s32,void**,u8,void*,s32);
 void fn_802CC4E0(s32,void*,s32,s32);
@@ -2420,6 +2421,7 @@ memcpy(lbl_804AA450,arg1+13,9);
 fn_802CC4E0(arg0,arg1+13,9,0);
 if(M2C_FIELD(p,s32*,0x840) && fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer reset
 
