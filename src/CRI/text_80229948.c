@@ -4028,7 +4028,7 @@ void fn_8022E7F8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void **arg4) {
     M2C_FIELD(arg0, s8 *, 0x0) = 1;
     fn_802371E0();
 }
-#pragma use_lmw_stmw reset
+#pragma opt_strength_reduction off
 void fn_8022E908(s32 arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
@@ -4077,7 +4077,7 @@ void fn_8022E908(s32 arg0, s32 arg1) {
     }
     fn_802371E8();
 }
-
+#pragma opt_strength_reduction reset
 s32 fn_8022EA50(arg0)
 void *arg0;
 {
@@ -19393,6 +19393,7 @@ static inline s32 fn_80251D28_inner(u8 *p) {
     return count;
 }
 
+#pragma opt_propagation off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
@@ -19413,14 +19414,17 @@ void fn_80251D28(void) {
     p = g + 0x10;
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
-        count = 0;
         entry = (s32 *) (p + 0x70);
-        for (i = 0; i < 8; i++, entry = (s32 *) ((u8 *) entry + 0x690)) {
+        count = 0;
+        i = 0;
+        do {
             if (*entry == 1) {
                 fn_80251514(entry);
                 count++;
             }
-        }
+            i++;
+            entry = (s32 *) ((u8 *) entry + 0x690);
+        } while (i < 8);
         if (count == 0) {
             fn_80254510(0, 1);
             fn_8024E774();
@@ -19444,7 +19448,7 @@ void fn_80251D28(void) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
 }
-
+#pragma opt_propagation reset
 s32 fn_80251E60(s32 arg0) {
     M2C_FIELD(lbl_8046E740, s32 *, 0x68) = arg0;
     return arg0 == 0 ? 0 : arg0;
@@ -32386,9 +32390,6 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 }
 
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
  typedef struct { s32 v[8]; } Blk20;
  void fn_8027F824(s32 *, s32 *, s32 *);
@@ -32868,9 +32869,9 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
+    addr = base + stride;
     t[4] = 0;
     t[0] = base;
-    addr = base + stride;
     t[1] = count;
     t[2] = stride;
     t[3] = base;
@@ -34018,11 +34019,19 @@ M2C_UNK fn_8027C1F0(void *arg0, s32 arg1) {
     s32 t;
 
     if ((fn_8027E748((s32) arg0, 0x36) == -1) && (arg1 != 1)) {
-        v = (arg1 >= 0x3E8) ? (1 - (0x7FFFFFFF / arg1)) * -0x3E8 : 0x7FFFFC17;
+        if (arg1 >= 0x3E8) {
+            v = (1 - (0x7FFFFFFF / arg1)) * -0x3E8;
+        } else {
+            v = 0x7FFFFC17;
+        }
         if (M2C_FIELD(arg0, s32 *, 0xDD4) != 0) {
             t = M2C_FIELD(arg0, s32 *, 0xDFC);
             if (t != 1) {
-                v2 = (t >= 0x3E8) ? (1 - (0x7FFFFFFF / t)) * -0x3E8 : 0x7FFFFC17;
+                if (t >= 0x3E8) {
+                    v2 = (1 - (0x7FFFFFFF / t)) * -0x3E8;
+                } else {
+                    v2 = 0x7FFFFC17;
+                }
                 if (v > v2) {
                     v = v2;
                 }
@@ -34030,7 +34039,11 @@ M2C_UNK fn_8027C1F0(void *arg0, s32 arg1) {
         }
         if (fn_8027E748((s32) arg0, 0xF) == 2) {
             t = M2C_FIELD(lbl_80477270, s32 *, 0x1A4);
-            v2 = (t >= 0x3E8) ? (1 - (0x7FFFFFFF / t)) * -0x3E8 : 0x7FFFFC17;
+            if (t >= 0x3E8) {
+                v2 = (1 - (0x7FFFFFFF / t)) * -0x3E8;
+            } else {
+                v2 = 0x7FFFFC17;
+            }
             if (v > v2) {
                 v = v2;
             }
@@ -44762,13 +44775,7 @@ extern s32 lbl_8048A02C;
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  f64 fn_80224028(f64);
  f32 a,b,c;
- CriDoubleWords first,second;
- f32 x,y;
- first.words[0]=0x43300000;first.words[1]=(u32)arg0^0x80000000;
- second.words[0]=0x43300000;second.words[1]=(u32)arg1^0x80000000;
- x=(f32)(first.value-lbl_803CC5F8.bias);
- y=(f32)(second.value-lbl_803CC5F8.bias);
- a=(f32)fn_80224028((lbl_803CC5F8.angle*x)/y);
+ a=(f32)fn_80224028((lbl_803CC5F8.angle*(f32)arg0)/(f32)arg1);
  a=(f32)fn_802247DC(lbl_803CC5F8.root)-a;
  b=(f32)fn_802247DC(lbl_803CC5F8.root)-lbl_803CC5F8.one;
  c=(a-(f32)fn_802247DC((a+b)*(a-b)))/b;
