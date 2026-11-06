@@ -726,7 +726,7 @@ void fn_802D9B34(void *arg0) {
  s32 fn_802E61E4(s32); void fn_802DA954(s32,s32,s32); void fn_802DAA20(u8*);
  void fn_802DA5B0(s32); s16 *fn_802D5A20(s32);
  void fn_802E347C(void*,s32);
- BteCommandHeader *p;
+ u8 *p;
  s32 value;
  value=M2C_FIELD(arg0,s32*,0x14); M2C_FIELD(lbl_804D8AF8,s32*,0)=value;
  value=M2C_FIELD(arg0,s32*,0x10); M2C_FIELD(lbl_804D8AF8,s32*,8)=value; M2C_FIELD(lbl_804D8AF8,s32*,12)=value;
@@ -737,8 +737,8 @@ void fn_802D9B34(void *arg0) {
  if(M2C_FIELD(lbl_804D8ED8,u16*,0x64c)<30000)fn_802D92DC((s32)(lbl_804D8AF8+0x58),0x205,M2C_FIELD(lbl_804D8ED8,u16*,0x64c)+100);
  if(((u8 (*)(void*,s32))fn_802E347C)(lbl_804D8AF8+0x1a,(s32)fn_802DAA20)!=1) {
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
- p=(BteCommandHeader*)fn_802D5A20(0x110);
- if(p){fn_802D8E14(p->data,lbl_804D8AF8+0x1a);p->data[6]=0;fn_802D92C0((p->event=0x204,(s32)p));}
+ p=(u8*)fn_802D5A20(0x110);
+ if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);fn_802D92C0((p[14]=0,M2C_FIELD(p,u16*,0)=0x204,(s32)p));}
  }
 }
 #pragma pop
@@ -3035,23 +3035,23 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
     M2C_FIELD(base, u16 *, 0x18F6) = arg1;
     v = M2C_FIELD(base, u16 *, 0x185C);
     if (v < 7) {
-        if (v >= 2) {
-            n++;
+        if (v < 2) {
         } else {
+            n++;
         }
     }
     v = M2C_FIELD(base, u16 *, 0x1890);
     if (v < 7) {
-        if (v >= 2) {
-            n++;
+        if (v < 2) {
         } else {
+            n++;
         }
     }
     v = M2C_FIELD(base, u16 *, 0x18C4);
     if (v < 7) {
-        if (v >= 2) {
-            n++;
+        if (v < 2) {
         } else {
+            n++;
         }
     }
     if (n <= 1) {
@@ -5869,6 +5869,11 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 
 #pragma switch_tables on
 #pragma scheduling on
+#pragma push
+#pragma optimization_level 4
+#pragma switch_tables on
+#pragma scheduling 750
+#pragma global_optimizer off
 void fn_802F9D34(M2C_UNK obj,M2C_UNK arg1,s16 *arg2){
 
 extern u8 lbl_804DC788[],lbl_8041F388[],lbl_8041F238[];
@@ -5901,6 +5906,7 @@ if(lbl_804DC788[0x414]>=4U)fn_802D87C0((void *)0x90003,lbl_8041F238,arg1,M2C_FIE
 break;
 }
 }
+#pragma pop
 void fn_802F9FC4(void *arg0,u16 *arg1) {
 void fn_802F725C(void *,u16);
 s32 fn_802F185C(u16);
