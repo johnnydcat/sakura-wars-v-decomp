@@ -2474,15 +2474,15 @@ void fn_802CA290(u8 chan, u8 *data, void *out) {
     M2C_FIELD(p, s32 *, 0x848) = (data[1] >> 7) & 1;
     q = lbl_804A6CD0[chan];
     v = data[3] << 2;
-    v = v & 0xFFFC;
+    v = v & ~3;
     v = v | ((data[1] >> 5) & 3);
     M2C_FIELD(out, s16 *, 2) = v - M2C_FIELD(q, s16 *, 0x874);
     v = data[4] << 2;
-    v = v & 0xFFFC;
+    v = v & ~3;
     v = v | ((data[2] >> 4) & 2);
     M2C_FIELD(out, s16 *, 4) = v - M2C_FIELD(q, s16 *, 0x876);
     v = data[5] << 2;
-    v = v & 0xFFFC;
+    v = v & ~3;
     v = v | ((data[2] >> 5) & 2);
     M2C_FIELD(out, s16 *, 6) = v - M2C_FIELD(q, s16 *, 0x878);
 }
@@ -3284,7 +3284,7 @@ void fn_802D15A0(u8 *dev) {
 }
 
 #pragma global_optimizer reset
-#pragma global_optimizer off
+#pragma global_optimizer reset
 void fn_802D16C0(u8 *dev) {
 s32 fn_8021864C(void *,void *,s32);
 M2C_UNK OSDisableInterrupts(void);
