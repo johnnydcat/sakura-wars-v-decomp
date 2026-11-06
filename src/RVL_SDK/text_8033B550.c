@@ -6934,6 +6934,13 @@ s32 OSGetConsoleType(void) {
 
 #pragma push
 #pragma global_optimizer off
+static inline void ClearArenaRange(u32 start, u32 size) {
+    void DCZeroRange(u8*,u32);
+    M2C_UNK DCFlushRange(void*,s32);
+    u32 flush = size > 0x40000 ? start + (size - 0x40000) : start;
+    DCZeroRange((u8*)start, size);
+    DCFlushRange((void*)flush, 0x40000);
+}
 void ClearArena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
@@ -13799,12 +13806,12 @@ volatile u32 *regs;
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    *(volatile u32 *)0xCD006438 &= 0x0F000000 >> (chan * 8);
+    regs = (volatile u32 *)0xCD006400;
+    regs[14] &= 0x0F000000 >> (chan * 8);
     Si_80435820[0] = chan;
     Si_80435820[4] = (s32)callback;
     Si_80435820[2] = inputBytes;
     Si_80435820[3] = (s32)input;
-    regs = (volatile u32 *)0xCD006400;
 count = ((u32)outputBytes + 3) >> 2;
     for(i=0;i<count;i++) {
         regs[i+32] = ((u32 *)output)[i];
