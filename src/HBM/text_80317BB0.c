@@ -3027,6 +3027,75 @@ void fn_8031F850(s32 arg0, s32 arg1) {
     }
 }
 
+void fn_80320AA0(void *arg0) {
+extern s32 lbl_804238F8[];
+s32 i;
+s32 *p;
+void *pane;
+switch(M2C_FIELD(arg0,s32*,0)) {
+case 0:
+p=lbl_804238F8;
+for(i=0;i<10;i++,p++) {
+if(i<2 || i==9) {
+pane=M2C_FIELD(M2C_FIELD(arg0,void**,0x238),void**,0x10);
+#pragma cplusplus on
+pane=((VBinder*)pane)->s13((void*)*p,1);
+M2C_FIELD(arg0,HBMControl**,0x250)->FindControl(pane)->SetEnabled(1);
+#pragma cplusplus reset
+
+} else {
+pane=M2C_FIELD(M2C_FIELD(arg0,void**,0x238),void**,0x10);
+#pragma cplusplus on
+pane=((VBinder*)pane)->s13((void*)*p,1);
+M2C_FIELD(arg0,HBMControl**,0x250)->FindControl(pane)->SetEnabled(0);
+#pragma cplusplus reset
+
+}
+}
+break;
+case 1:
+p=lbl_804238F8;
+for(i=0;i<10;i++,p++) {
+if((u32)(i-1)<=5 || i==9) {
+pane=M2C_FIELD(M2C_FIELD(arg0,void**,0x238),void**,0x10);
+#pragma cplusplus on
+pane=((VBinder*)pane)->s13((void*)*p,1);
+M2C_FIELD(arg0,HBMControl**,0x250)->FindControl(pane)->SetEnabled(1);
+#pragma cplusplus reset
+
+} else {
+pane=M2C_FIELD(M2C_FIELD(arg0,void**,0x238),void**,0x10);
+#pragma cplusplus on
+pane=((VBinder*)pane)->s13((void*)*p,1);
+M2C_FIELD(arg0,HBMControl**,0x250)->FindControl(pane)->SetEnabled(0);
+#pragma cplusplus reset
+
+}
+}
+break;
+case 2:
+p=lbl_804238F8;
+for(i=0;i<10;i++,p++) {
+if(i<7 || i==9) {
+pane=M2C_FIELD(M2C_FIELD(arg0,void**,0x238),void**,0x10);
+#pragma cplusplus on
+pane=((VBinder*)pane)->s13((void*)*p,1);
+M2C_FIELD(arg0,HBMControl**,0x250)->FindControl(pane)->SetEnabled(0);
+#pragma cplusplus reset
+
+} else {
+pane=M2C_FIELD(M2C_FIELD(arg0,void**,0x238),void**,0x10);
+#pragma cplusplus on
+pane=((VBinder*)pane)->s13((void*)*p,1);
+M2C_FIELD(arg0,HBMControl**,0x250)->FindControl(pane)->SetEnabled(1);
+#pragma cplusplus reset
+
+}
+}
+break;
+}
+}
+
 #pragma global_optimizer off
 #pragma dont_inline off
 void fn_803238E0(void *arg0) {
@@ -3557,6 +3626,74 @@ void fn_80324700(void *arg0,s32 arg1,void *arg2) {
             break;
         }
     }
+}
+
+void fn_803248E0(void *arg0,s32 arg1,void *arg2) {
+u16 fn_80324050(FKey*,u32,f32);
+f32 fn_80324140(void*,u32,f32);
+void *fn_80328C80(void*);
+void *fn_80328CC0(void*);
+void fn_80328F10(void*,u8,void*);
+void fn_80329000(void*,u8,s16);
+f32 frame,bias,value;
+u8 *resource,*track,*animation,*group;
+u32 *offsets,*tracks;
+s32 i,j;
+void **textures;
+u8 index,component;
+s16 color,low,high;
+resource=M2C_FIELD(arg0,u8**,0xC);
+bias=lbl_803D8424[0];
+animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
+offsets=(u32*)(animation+0x18);
+for(i=0;i<animation[0x14];offsets++,i++) {
+group=animation+*offsets;
+tracks=(u32*)(group+8);
+switch(*(u32*)group-0x524C0000) {
+case 0x4D43:
+frame=M2C_FIELD(arg0,f32*,0x10);
+j=0;
+if(group[4]>0) {
+for(;j<group[4];tracks++,j++) {
+track=group+*tracks;
+color=(s16)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
+low=-1024; if(color>=-1024) low=color;
+high=1023; if(low<=1023) high=low;
+fn_80329000(arg2,track[1],high);
+}}
+break;
+case 0x5453:
+frame=M2C_FIELD(arg0,f32*,0x10);
+for(j=0;j<group[4];tracks++,j++) {
+track=group+*tracks;
+if(track[0]<((M2C_FIELD(arg2,u32*,0x4C)>>24)&15)) {
+value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
+component=track[1]; index=track[0];
+M2C_FIELD(fn_80328C80(arg2),f32*,index*20+component*4)=value;
+}}
+break;
+case 0x5450:
+textures=M2C_FIELD(arg0,void***,0x14);
+if(textures) {
+frame=M2C_FIELD(arg0,f32*,0x10);
+for(j=0;j<group[4];tracks++,j++) {
+track=group+*tracks;
+if(track[0]<(M2C_FIELD(arg2,u32*,0x50)>>28)&&track[1]==0)
+fn_80328F10(arg2,track[0],textures[fn_80324050((FKey*)(track+M2C_FIELD(track,u32*,8)),M2C_FIELD(track,u16*,4),frame)]);
+}}
+break;
+case 0x494D:
+frame=M2C_FIELD(arg0,f32*,0x10);
+for(j=0;j<group[4];tracks++,j++) {
+track=group+*tracks;
+if(track[0]<((M2C_FIELD(arg2,u32*,0x4C)>>18)&3)) {
+value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
+component=track[1]; index=track[0];
+M2C_FIELD(fn_80328CC0(arg2),f32*,index*20+component*4)=value;
+}}
+break;
+}
+}
 }
 
 void *fn_80324BC0(struct { u8 pad0[4]; void *next; } *arg0, u32 arg1) {
