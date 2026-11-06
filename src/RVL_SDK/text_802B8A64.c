@@ -3623,6 +3623,7 @@ if(callback && p[0x8C0]) {
 p[0x8C0]=0;
 OSRestoreInterrupts(level);
 }
+#pragma pop
 #pragma push
 #pragma global_optimizer on
 void fn_802C9010(s32 arg0,u8 *arg1,u8 *arg2){
