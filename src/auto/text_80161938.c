@@ -913,6 +913,8 @@ extern "C" void fn_803A11D0(void *, void *, void *);
 extern "C" void fn_803A1100(void *, void *);
 extern "C" void fn_803A12B0(void *, void *, f32);
 extern "C" M2C_UNK fn_803A1240(void *, void *, void *);
+static inline bool IsModelKind3_62FC8(void *actor) { return fn_801CC084(M2C_FIELD(actor, s32 *, 0x94)) == 3; }
+static inline bool IsMode_62FC8(void *actor, s32 m) { return fn_801C113C(actor) == m; }
 
 extern "C" void fn_80162FC8(void *arg0) {
 extern QuatA040 lbl_803C4968, lbl_803C4958;
