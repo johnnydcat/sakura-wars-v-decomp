@@ -111,6 +111,16 @@ static inline GroupEntry *group_find_n(void *mgr, s32 id, u32 count) {
     }
     return NULL;
 }
+static inline u32 group_count_n(void *mgr, s32 id, u32 count) {
+    GroupEntry *e = group_find_n(mgr, id, count);
+    if (e) return e->count;
+    return 0;
+}
+static inline u32 *group_list_n(void *mgr, s32 id, u32 count) {
+    GroupEntry *e = group_find_n(mgr, id, count);
+    if (e) return e->list;
+    return NULL;
+}
 static inline u32 group_count(void *mgr, s32 id) {
     GroupEntry *e = group_find(mgr, id);
     if (e != NULL) return e->count;
@@ -742,21 +752,38 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
     extern void *lbl_8056FF68;
     extern const s32 lbl_803BFC10[26][2];
     s32 kind;
+    s32 n;
     s32 idx;
+    const s32 (*entry)[2];
     s32 i;
+    u32 count;
     void *mgr;
     s32 id;
 
     kind = fn_8019F8C0((u8 *)arg0 + 0x34);
-    mgr = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     id = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
-    idx = group_index(mgr, id, arg1);
+    mgr = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    if (group_count(mgr,id) <= 1) idx = 0;
+    else {
+        u32 *list;
+        u32 j;
+
+        GroupEntry *e;
+        count = M2C_FIELD(mgr,u32 *,0xB7C);
+        e = group_find_n(mgr,id,count);
+        n = e ? e->count : 0;
+        e = group_find_n(mgr,id,count);
+        list = e ? e->list : NULL;
+        for(j=0;j<n;list++,j++) if(arg1==*list) { idx=j; goto found; }
+        idx = -1;
+        found:;
+    }
     if (idx < 0) {
         return -1;
     }
-    for (i = 0; i < 26; i++) {
-        if (lbl_803BFC10[i][0] == kind) {
-            return lbl_803BFC10[i][1] + idx;
+    for (entry = lbl_803BFC10, i = 0; i < 26; i++, entry++) {
+        if ((*entry)[0] == kind) {
+            return (*entry)[1] + idx;
         }
     }
     return -1;
