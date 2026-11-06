@@ -41995,6 +41995,8 @@ void *fn_80140420(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma peephole off
 extern "C" void fn_801404FC(void *arg0) {
  f32 t, dt;
  void *p;
@@ -42020,6 +42022,7 @@ extern "C" void fn_801404FC(void *arg0) {
  else dt=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  M2C_FIELD(arg0,f32*,0x38)+=dt;
 }
+#pragma pop
 #pragma cplusplus reset
 s32 fn_80140608(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
