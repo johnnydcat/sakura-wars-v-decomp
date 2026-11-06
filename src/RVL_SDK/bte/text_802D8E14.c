@@ -690,8 +690,8 @@ void fn_802F1CAC(void) {
 
 u8 *fn_802F551C(void *arg0) {
 s32 fn_8021864C(void *,void *,s32);
-u8 *p=lbl_804DBFA0+8;
 s32 i;
+u8 *p=lbl_804DBFA0+8;
 for(i=0;i<4;i++,p+=0x5c) {
 if((s32)p[0]!=0 && fn_8021864C(p+0x2a,arg0,6)==0) return p;
 }
