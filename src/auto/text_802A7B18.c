@@ -1,6 +1,5 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
-typedef struct ChannelSlotAAD60 { u8 pad[0x818]; s32 value; } ChannelSlotAAD60;
 #pragma cplusplus on
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
 #pragma cplusplus reset
@@ -852,9 +851,8 @@ void *fn_802A8CA0(void *arg0) {
 
     self = arg0;
     fn_80298840(self);
-    zero = 0;
     vtbl = lbl_80415E00;
-    list = &self->head;
+    zero = 0;
     M2C_FIELD(self, void **, 0) = vtbl;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
@@ -869,6 +867,7 @@ void *fn_802A8CA0(void *arg0) {
     M2C_FIELD(self, s32 *, 0x168) = zero;
     M2C_FIELD(self, s32 *, 0x170) = zero;
     M2C_FIELD(self, s32 *, 0x174) = zero;
+    list = &self->head;
     self->head = list;
     self->tail = list;
     self->count = zero;
@@ -879,7 +878,7 @@ void *fn_802A8CA0(void *arg0) {
         lbl_805701C0 = 1;
     }
     fn_8029CC20(&self->count, self->pool, 0x680, 0x34);
-    return self;
+    return arg0;
 }
 
 void *fn_802A8D90(void *arg0, s32 arg1) {
@@ -1772,9 +1771,9 @@ void fn_802AAD60(void *arg0, s32 arg1) {
                     s32 *slot;
                     if (i >= 2) slot = NULL;
                     else {
-                        s32 index = (u8)entry[0x10+i];
-                        if (index >= 16) slot = NULL;
-                        else slot = (s32 *)((u32)arg0 + (index * 0x34 + 0x818));
+                        u32 index = (u8)entry[0x10+i];
+                        if ((s32)index >= 16) slot = NULL;
+                        else slot = (s32 *)((u8 *)arg0 + (index * 0x34 + 0x818));
                     }
                     buffer = M2C_FIELD(arg0, s32 *, 0xF0) + arg1 * M2C_FIELD(arg0, s32 *, 0xE8);
                     fn_802ADC90(obj,i,*slot,buffer);
