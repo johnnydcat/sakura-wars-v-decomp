@@ -3897,7 +3897,7 @@ void fn_802EA154(void) {
  M2C_UNK fn_802D5CB0(s32);
  void fn_802E96E8(void*);
  extern char lbl_8041CC90[],lbl_8041CCB0[];
- u8 status;
+ u8 status[1];
  u8 *base;
  u8 *packet;
  u16 opcode;
@@ -3911,7 +3911,7 @@ void fn_802EA154(void) {
  switch((s32)opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
- default:fn_802E9BBC(opcode,(status=31,&status),1);break;
+ default:fn_802E9BBC(opcode,(status[0]=31,status),1);break;
  }
  fn_802D5CB0((s32)packet);
  fn_802E2A58((void*)2);
@@ -5353,7 +5353,7 @@ case 7: fn_802F2CA8(p,event,data); break;
 case 8: fn_802F2E8C(p,event,data); break; } }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling off
 void fn_802F318C(void *arg0) {
     void *fn_802D5BC0(s32);
     M2C_UNK fn_802D5CB0(s32);
