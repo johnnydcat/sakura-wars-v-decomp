@@ -40442,12 +40442,10 @@ void fn_80140C60(s32 arg0) {
 }
 
 static inline void *GetTableEntry_80140C68(void *list, u32 index) {
-    void **table = M2C_FIELD(list, void ***, 0x38);
-
-    if (table == NULL || index >= M2C_FIELD(list, u32 *, 0x3C)) {
+    if (M2C_FIELD(list, void ***, 0x38) == NULL || index >= M2C_FIELD(list, u32 *, 0x3C)) {
         return NULL;
     }
-    return table[index];
+    return M2C_FIELD(list, void ***, 0x38)[index];
 }
 
 #pragma scheduling on
