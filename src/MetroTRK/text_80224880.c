@@ -121,8 +121,14 @@ static inline s32 TRKAppendByte(TRKBufferBody *buffer, u8 value) {
     if (buffer->position >= 0x880) {
         return 0x301;
     }
-    buffer->data[buffer->position++] = value;
-    buffer->length++;
+    {
+        u32 position = buffer->position;
+        s32 length;
+        buffer->data[position] = value;
+        length = buffer->length;
+        buffer->position = position + 1;
+        buffer->length = length + 1;
+    }
     return 0;
 }
 TRKMessageBuffer *TRKGetBuffer(u32 index);
@@ -1741,8 +1747,8 @@ s32 fn_80226B5C(TRKBufferBody *buffer, u64 data) {
 }
 
 s32 fn_80226C50(s32 arg0, s32 *arg1, M2C_UNK arg2) {
- u8 *p=(u8*)arg1; s32 i=0; s32 err=0;
- while(err==0 && i<arg2) { u32 pos=M2C_FIELD(arg0,u32*,8); u8 value=*p; if(pos>=0x880) err=0x301; else { u32 length; M2C_FIELD(arg0,u8*,pos+12)=value; length=M2C_FIELD(arg0,u32*,4); M2C_FIELD(arg0,u32*,8)=pos+1; err=0; M2C_FIELD(arg0,u32*,4)=length+1; } ++i; ++p; } return err;
+ u8 *p=(u8*)arg1; s32 i; s32 err; TRKBufferBody *buffer=(TRKBufferBody*)arg0;
+ i=0; err=0; while(err==0 && i<arg2) { u8 value=*p; if(buffer->position>=0x880) err=0x301; else { u32 pos=buffer->position; s32 length; buffer->data[pos]=value; length=buffer->length; buffer->position=pos+1; buffer->length=length+1; err=0; } ++i; ++p; } return err;
 }
 
 #pragma use_lmw_stmw on
