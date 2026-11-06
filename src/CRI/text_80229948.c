@@ -35513,7 +35513,8 @@ if(value==sub[12]) {
 return 0;
 }
 #pragma global_optimizer reset
-#pragma opt_common_subs off
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
     s32 *sub;
@@ -35533,7 +35534,7 @@ s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     }
     return 0;
 }
-#pragma opt_common_subs reset
+#pragma pop
 
 s32 fn_8027F368(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
