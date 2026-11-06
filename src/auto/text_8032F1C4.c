@@ -451,6 +451,47 @@ u16 fn_8032F5C0(u8 **arg0) {
     return v;
 }
 
+#pragma global_optimizer off
+#pragma dont_inline off
+M2C_UNK fn_8032F620(TextState32F *s) {
+ extern f32 lbl_803D84F8[];
+ extern f32 lbl_803D84FC[];
+ extern TexKeyFields lbl_804E73E8;
+ TextColor32F top,white,black;
+ TextColorBytes32F *primary=&s->colors[6].c;
+ s->colors[0].value=-1;
+ s->colors[1].value=-1;
+ s->colors[2].value=-1;
+ s->colors[3].value=-1;
+ s->colors[4].value=-1;
+ s->colors[5].value=-1;
+ s->colors[6].value=-1;
+ s->colors[7].value=-1;
+ s->alpha=255;s->flag=0;s->width=lbl_803D84F8[0];s->font=0;
+ lbl_804E73E8.a=255;
+ lbl_804E73E8.b=0;
+ black.value=0;white.value=-1;
+ CopyTextColor32F(&s->colors[0].c,&black.c);CopyTextColor32F(&s->colors[1].c,&white.c);
+ s->gradient=0;
+ CopyTextColor32F(&s->colors[2].c,primary);
+ CopyTextColor32F(&s->colors[3].c,s->gradient!=1?primary:&s->colors[7].c);
+ CopyTextColor32F(&s->colors[4].c,s->gradient!=2?&s->colors[6].c:&s->colors[7].c);
+ CopyTextColor32F(&s->colors[5].c,s->gradient==0?&s->colors[6].c:&s->colors[7].c);
+ s->colors[2].c.a=(s->colors[2].c.a*s->alpha)/255;
+ s->colors[3].c.a=(s->colors[3].c.a*s->alpha)/255;
+ s->colors[4].c.a=(s->colors[4].c.a*s->alpha)/255;
+ s->colors[5].c.a=(s->colors[5].c.a*s->alpha)/255;
+ top.value=-1;
+ CopyTextColor32F(&s->colors[6].c,&top.c);
+ UpdateTextColors32F(s);
+ s->scaleX=lbl_803D84FC[0];s->scaleY=lbl_803D84FC[0];
+ s->x=lbl_803D84F8[0];s->y=lbl_803D84F8[0];s->z=lbl_803D84F8[0];
+ s->wrapS=1;s->wrapT=1;
+ return (M2C_UNK)s;
+}
+#pragma global_optimizer reset
+#pragma dont_inline on
+
 s32 fn_8032F9B0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
 
@@ -3292,16 +3333,18 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
     rect[2] = x;
     font = (FontObj80336 *)fn_8032FA00(arg0);
     h = font != NULL ? font->lineHeight() : 0;
-    y = M2C_FIELD(arg0, f32 *, 0x50) + (f32)h * fn_80330690(arg0);
+    t = (f32)h * fn_80330690(arg0);
+    y = M2C_FIELD(arg0, f32 *, 0x50) + t;
     rect[1] = lbl_803D8520[0] > y ? y : lbl_803D8520[0];
     font = (FontObj80336 *)fn_8032FA00(arg0);
     h = font != NULL ? font->lineHeight() : 0;
-    y = M2C_FIELD(arg0, f32 *, 0x50) + (f32)h * fn_80330690(arg0);
+    t = (f32)h * fn_80330690(arg0);
+    y = M2C_FIELD(arg0, f32 *, 0x50) + t;
     rect[3] = lbl_803D8520[0] < y ? y : lbl_803D8520[0];
     it.pos = str;
     c = (it.*it.read)();
     while ((it.pos - str) / 2 <= maxLen) {
-        if (c < 0x20) {
+        if ((s32)c < 0x20) {
             r[0] = x;
             r[1] = lbl_803D8520[0];
             r[2] = lbl_803D8520[0];
@@ -3323,7 +3366,7 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
             } else if (res == 2) {
                 flag = 1;
             } else if (res == 3) {
-                break;
+                goto end;
             }
         } else {
             if (flag) {
@@ -3334,13 +3377,15 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
                 x += fn_803308D0(arg0);
             } else {
                 t = fn_80330680(arg0);
-                x += (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c) * t;
+                y = t * (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c);
+                x += y;
             }
-            if (rect[0] > x) rect[0] = x;
-            if (rect[2] < x) rect[2] = x;
+            rect[0] = rect[0] > x ? x : rect[0];
+            rect[2] = rect[2] < x ? x : rect[2];
         }
         c = (it.*it.read)();
     }
+end:
     return (it.pos - str) / 2;
 }
 #pragma cplusplus reset
