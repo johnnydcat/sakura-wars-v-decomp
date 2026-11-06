@@ -1,11 +1,5 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
-static inline s16 WpadClampStick(s16 value) {
- s16 result=value;
- if(value < -128) result=-128;
- if(value > 127) result=127;
- return result;
-}
 extern const f32 lbl_80575348, lbl_8057534C, lbl_80575360, lbl_80575370;
 extern const f64 lbl_80575368;
 s32 fn_802158B4(f32);
