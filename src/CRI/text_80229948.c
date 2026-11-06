@@ -6,6 +6,10 @@ static inline s32 ReadSlotBusy(u8 *slots) {
  return 0;
 }
 extern void (*lbl_80415790[10])(void *,void *,void *);
+static inline s32 CriKeyIsZero92680(u8 *key,s32 size) {
+while(size>0) { if(*key!=0)return 0; key++;size--; }
+return 1;
+}
 typedef struct CriErrorHistory { u8 pad[0x3518]; s32 errors[16]; } CriErrorHistory;
 static inline void CriCopySamples35CA8(s16 *dst, s16 *src, s32 count) { for (; count > 0; count--) *dst++ = *src++; }
 extern u8 lbl_8046E730[], lbl_803CFFB0[];
@@ -23260,6 +23264,113 @@ void fn_802734F8(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x39A4) = arg2;
     }
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8027350C(void *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 *arg4, s32 arg5)
+{
+    s32 fn_802744DC(void *, s32, s32, s32);
+    void fn_80273898(void *, u8 *, s32, s32 *);
+    void fn_80280CD4(s32, s32, s32);
+    s32 fn_802739F4(void *, s32, s32, s32 *, s32 *);
+    void fn_80273844(void *, u8, s64);
+    void fn_80274968(void *, void *, void *, s32);
+    s32 done;
+    s32 n;
+    s32 len;
+    s32 flags;
+    s32 ret;
+    u8 *work;
+    void *h;
+    s32 big;
+    s32 size;
+    s32 ok;
+
+    ret = 0;
+    *arg3 = 0;
+    *arg4 = 0;
+    work = M2C_FIELD(arg0, u8 **, 0x2024);
+    h = *(void **)work;
+    if (fn_802744DC(arg0, arg1, arg2, arg5) == 0) {
+        return 0;
+    }
+    if (arg2 >= 4) {
+        big = fn_8026D440((u8 *)arg1);
+    } else {
+        big = 0;
+    }
+    fn_8026C1F0(h, M2C_FIELD(arg0, s32 *, 0xD4C), M2C_FIELD(arg0, s32 *, 0xD50));
+    if (M2C_FIELD(arg0, s32 *, 0xD5C) != 0) {
+        fn_8026C244(h, (s32)fn_80273844, (s32)arg0);
+    } else {
+        fn_8026C244(h, 0, 0);
+    }
+    if (((s32 (*)(void *, s32, s32, s32 *, s32 *))fn_8026C298)(h, arg1, arg2, &len, &flags) != 0) {
+        ret = fn_80272BE8((s32)arg0, 0xFF000D03);
+    }
+    if (flags & 0x20000) {
+        fn_80274968(arg0, h, (void *)arg1, arg2);
+    }
+    size = fn_8027E748((s32)arg0, 0x56);
+    if (M2C_FIELD(arg0, s32 *, 0x39A0) != 0) {
+        size = 0x800;
+    }
+    if (flags == 0x80000 && fn_80270BDC((s32)arg0) != 0) {
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2024), s32 *, 0x20)++;
+        *arg3 = size;
+        M2C_FIELD(work, s32 *, 0x158) = size;
+    } else if (flags == 0x80000 && fn_80270C0C((s32)arg0) != 0) {
+        *arg3 = size;
+        M2C_FIELD(work, s32 *, 0x158) = size;
+    } else if (big == 0) {
+        fn_80273898(arg0, (u8 *)arg1, arg2, arg4);
+        *arg3 = *arg4;
+        if (*arg4 > 0) {
+            s32 pos = M2C_FIELD(work, s32 *, 0x158);
+            if (pos >= 0) {
+                s32 lim = M2C_FIELD(arg0, s32 *, 0x2C);
+                if (pos >= lim) {
+                    M2C_FIELD(work, s32 *, 0x158) = pos + *arg4;
+                } else if (pos + *arg4 > lim) {
+                    *arg4 = *arg4 - (lim - pos);
+                    M2C_FIELD(work, s32 *, 0x158) = M2C_FIELD(arg0, s32 *, 0x2C) + *arg4;
+                } else {
+                    M2C_FIELD(work, s32 *, 0x158) = pos + *arg4;
+                    *arg4 = 0;
+                }
+            }
+        }
+    } else if (!(flags & 0x40000)) {
+        if (fn_802709D8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x202C)) == 1) {
+            fn_80280CD4((s32)arg0, 1, 1);
+            if (M2C_FIELD(arg0, s32 *, 0x2034) != 8)
+                fn_802709C0((s32)arg0, M2C_FIELD(arg0, s32 *, 0x2034), 1);
+            if (M2C_FIELD(arg0, s32 *, 0x2030) != 8)
+                fn_802709C0((s32)arg0, M2C_FIELD(arg0, s32 *, 0x2030), 1);
+            if (M2C_FIELD(arg0, s32 *, 0x2038) != 8)
+                fn_802709C0((s32)arg0, M2C_FIELD(arg0, s32 *, 0x2038), 1);
+            ok = 1;
+        } else {
+            ok = 0;
+        }
+        if (ok == 0 && arg2 > M2C_FIELD(arg0, s32 *, 0x2C)) {
+            if (len > 0) {
+                *arg3 = len;
+                *arg4 = len;
+            } else {
+                *arg3 = 1;
+                *arg4 = 1;
+            }
+        }
+    } else {
+        ret = fn_802739F4(arg0, arg1 + len, arg2 - len, &n, &done);
+        if (done == 1) {
+            *arg3 = len + n;
+        }
+        M2C_FIELD(work, s32 *, 0x158) = -1;
+    }
+    return ret;
+}
+#pragma use_lmw_stmw reset
 
 void fn_80273844(void *arg0, u8 arg1, s64 arg2) {
     struct {
