@@ -764,8 +764,8 @@ s32 fn_8016281C(void *arg0) {
         switch (fn_801CC084(id)) {
         case 0:
             if (!(M2C_FIELD(ent, u32 *, 0xAC) & 0x100)) {
-                M2C_FIELD(arg0, s32 *, 0x1D4) = 1;
                 i = M2C_FIELD(ent, s32 *, 0x94) + 2;
+                M2C_FIELD(arg0, s32 *, 0x1D4) = 1;
             }
             break;
         case 1:
@@ -5697,7 +5697,7 @@ void fn_80170358(void *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_8039E28C(void *);
     M2C_UNK fn_8039E544(void *, void *);
-    M2C_UNK fn_803A1240(Vec4f *, void *, void *);
+    M2C_UNK fn_803A1240(void *, void *, void *);
     M2C_UNK fn_800B3EF0(s32 *, f32, f32, f32);
     M2C_UNK fn_8039EA48(void *, void *, s32, s32, s32);
     Vec4f v;
