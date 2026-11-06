@@ -5277,7 +5277,7 @@ void fn_802D8570(void) {
 
 void fn_802D85C0(s16 *arg0, s16 arg1) {
     extern void *lbl_80570430;
-    void fn_802D5CB0(void);
+    void fn_802D5CB0();
 
     *arg0 = arg1;
     if (lbl_80570430 != NULL) {
