@@ -246,6 +246,7 @@ zero=0; fn_8009429C(arg0,&zero); break;
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 void fn_8008D8F0(void *arg0) {
     typedef struct Pair { s32 a, b; } Pair;
     typedef union Wide { u64 v; Pair p; } Wide;
