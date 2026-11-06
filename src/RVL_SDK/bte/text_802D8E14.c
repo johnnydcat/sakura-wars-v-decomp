@@ -358,7 +358,7 @@ void fn_802D8800(void *arg0);
 void fn_802D8820(void *arg0);
 void fn_802D8840(void *arg0);
 #pragma dont_inline on
-void fn_802D8E14(void *arg0,void *arg1) { u8 *d=arg0,*s=arg1; u8 g,f,e,c,b,a; a=s[0];b=s[1];c=s[2];e=s[3];f=s[4];g=s[5]; d[0]=a;d[1]=b;d[2]=c;d[3]=e;d[4]=f;d[5]=g; }
+void fn_802D8E14(void *arg0,void *arg1) { u8 *d=arg0,*s=arg1; u32 g,f,e,c,b,a; a=s[0];b=s[1];c=s[2];e=s[3];f=s[4];g=s[5]; d[0]=a;d[1]=b;d[2]=c;d[3]=e;d[4]=f;d[5]=g; }
 #pragma dont_inline reset
 
 s32 fn_802D8E48(u8 *a, u8 *b) {
@@ -730,6 +730,17 @@ void fn_802DBB18(void) {
  M2C_UNK fn_802D92C0(s32);
  s16 *p=fn_802D5A20(8);
  if(p) {*p=0x201;fn_802D92C0((s32)p);}
+}
+
+u8 fn_802DBCCC(s32 arg0) {
+ u8 fn_802E0BAC(s32);
+ void fn_802D70B0(void);
+ void fn_802D70C0(void);
+ u8 result;
+ fn_802D70B0();
+ result=fn_802E0BAC(arg0);
+ fn_802D70C0();
+ return (u8)(result==0);
 }
 
 void fn_802DBD14(void) {
