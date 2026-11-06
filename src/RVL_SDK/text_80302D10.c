@@ -9372,7 +9372,6 @@ u32 fn_803140F0(f32 farg0) {
     }
     return lines;
 }
-#pragma pop
 
 #pragma opt_common_subs off
 void fn_803141C0(u8 *arg0, u32 arg1) {
