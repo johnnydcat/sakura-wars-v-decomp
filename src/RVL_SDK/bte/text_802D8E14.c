@@ -1889,9 +1889,9 @@ s16 *fn_802E35DC(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
     extern u8 lbl_8041BE54[];
     extern u8 lbl_804D8ED8[];
+    u32 i;
     u8 *p = lbl_804D8ED8 + 0x16e4;
     u8 *a = arg0;
-    u32 i;
 
     if (M2C_FIELD(lbl_804D8ED8, u8 *, 0x27c0) >= 3) {
         ((void (*)(void *, const void *, u8, u8, u8, u8, u8, u8)) fn_802D8840)
@@ -3276,6 +3276,34 @@ return 0;
 
 u8 fn_802F5634(void) { return lbl_804DBFA0[1]; }
 
+void *fn_802F5644(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
+ void *fn_802D5BC0(s32);
+ s32 handle;
+ s32 length;
+ s32 payload;
+ void *p;
+ p=fn_802D5BC0(2);
+ if(!p)return 0;
+ handle=arg0|0x2000;
+ M2C_FIELD(p,u16*,4)=0;
+ length=arg1+8;
+ M2C_FIELD(p,u16*,2)=arg1+12;
+ payload=arg1+4;
+ M2C_FIELD(p,u8*,8)=handle;
+ M2C_FIELD(p,u8*,9)=handle>>8;
+ M2C_FIELD(p,u8*,10)=length;
+ M2C_FIELD(p,u8*,11)=length>>8;
+ M2C_FIELD(p,u8*,12)=payload;
+ M2C_FIELD(p,u8*,13)=payload>>8;
+ M2C_FIELD(p,u8*,14)=1;
+ M2C_FIELD(p,u8*,15)=0;
+ M2C_FIELD(p,u8*,16)=arg2;
+ M2C_FIELD(p,u8*,17)=arg3;
+ M2C_FIELD(p,u8*,18)=arg1;
+ M2C_FIELD(p,u8*,19)=(u16)arg1>>8;
+ return p;
+}
+
 void fn_802F5804(void *arg0){
  void *fn_802F5644(u16,s32,s32,s32);void fn_802F3974(void*,s32,void*);
  u8 *link=M2C_FIELD(arg0,u8**,0x10);u8 seq;u8 *p;
@@ -3867,6 +3895,39 @@ p[3]=fn_802FCEBC(3,p,0x73);
 M2C_FIELD(buffer,u16*,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
+}
+
+void fn_802FB9D4(void *arg0, s32 arg1, s32 arg2) {
+void *fn_802D5BC0(s32);
+u8 fn_802FCEBC(u16,u8*,u8);
+M2C_UNK fn_802FD638(void*,s32);
+u8 *p; void *buffer; u8 flag;
+flag = !M2C_FIELD(arg0,u8*,0x6D);
+flag = (flag << 1) & 0xFE;
+buffer = fn_802D5BC0(2);
+if(buffer) {
+M2C_FIELD(buffer,u16*,4)=9;
+p=(u8*)buffer+0x11;
+p[0]=(flag|1)|((arg1<<2)&0x3FC);
+p[1]=(arg2 ? 0x10 : 0)|0xF;
+p[2]=1;
+p[3]=fn_802FCEBC(3,p,flag|1);
+M2C_FIELD(buffer,u16*,2)=4;
+fn_802FD638(arg0,(s32)buffer);
+}
+}
+
+M2C_UNK fn_802FBE4C(void *arg0, s32 arg1) {
+ void *fn_802D5BC0(s32);
+ void fn_802FBB48(void *,s32,void *);
+ u8 *p=fn_802D5BC0(2);
+ if(p) {
+ M2C_FIELD(p,u16 *,4)=12;
+ p[0x14]=(arg1?2:0)|0x61;
+ p[0x15]=1;
+ M2C_FIELD(p,u16 *,2)=2;
+ fn_802FBB48(arg0,0,p);
+ }
 }
 
 #pragma push
