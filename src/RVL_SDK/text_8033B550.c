@@ -10195,7 +10195,7 @@ static inline void SetGbsModeInline(u16 mode) {
     if ((u32)(mode & 0x7C00) == 0x5000 || (u32)(mode & 0xC0) == 0xC0) {
         mode = 0;
     }
-    sram = LockSramEx();
+    sram = LockSramAt(0x14);
     if (mode == M2C_FIELD(sram, u16 *, 0x28)) {
         UnlockSram(0, 0x14);
         return;
