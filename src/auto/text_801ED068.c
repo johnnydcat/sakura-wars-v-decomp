@@ -154,6 +154,7 @@ static inline void *getChild38(void *obj) {
 }
 
 #pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_801ED598(void *arg0) {
     u32 fn_8000EF38();
     s32 fn_801E9438(void *, s32);
