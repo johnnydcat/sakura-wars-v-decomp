@@ -1864,16 +1864,16 @@ void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const v
 #pragma dont_inline on
 #pragma global_optimizer off
 s32 fn_802DE734(void *arg0) {
- void fn_802DC8C8(void); void fn_802DCA3C(void); void fn_802DCB40(void); void fn_802DDA94(void);
- void fn_802DE3E0(void*,s32,void*);
- u8 fn_802DE934(u8*);
- extern u8 lbl_804D8CA8[];
- extern char lbl_8041B1AC[];
- u8 index=16;
- void *p=0;
- u16 event=M2C_FIELD(arg0,u16*,0);
- switch((s32)event) {
- case 0x170c:fn_802DC8C8();break;
+    void fn_802DC8C8(u8 *); void fn_802DCA3C(void); void fn_802DCB40(void); void fn_802DDA94(void);
+   void fn_802DE3E0(void*,s32,void*);
+   u8 fn_802DE934(u8*);
+   extern u8 lbl_804D8CA8[];
+   extern char lbl_8041B1AC[];
+   u8 index=16;
+   void *p=0;
+   u16 event=M2C_FIELD(arg0,u16*,0);
+   switch((s32)event) {
+   case 0x170c:fn_802DC8C8((u8*)arg0);break;
  case 0x170d:fn_802DCA3C();break;
  case 0x170f:fn_802DCB40();break;
  case 0x170e:fn_802DDA94();break;
