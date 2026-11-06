@@ -2776,7 +2776,7 @@ void fn_802DE1E8(s16 arg0, s32 arg1) {
  }
 }
 #pragma pop
-void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);void *p=fn_802D5A20(28);if(p){memset(p,0,28);M2C_FIELD(p,u16*,0)=0x170A;M2C_FIELD(p,u16*,16)=11;M2C_FIELD(p,u16*,6)=255;M2C_FIELD(p,u16*,14)=arg1;M2C_FIELD(p,s8*,18)=arg2;M2C_FIELD(p,s8*,19)=arg3;memcpy((u8*)p+20,arg4,8);fn_802D8E14((u8*)p+8,arg0);fn_802D92C0((s32)p);}}
+void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);u16 *p=(u16*)fn_802D5A20(28);if(p==NULL)return;memset(p,0,28);p[0]=0x170A;p[8]=11;p[3]=255;p[7]=arg1;((u8*)p)[18]=arg2;((u8*)p)[19]=arg3;memcpy(p+10,arg4,8);fn_802D8E14(p+4,arg0);fn_802D92C0((s32)p);}
 #pragma push
 #pragma opt_propagation off
 void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(28);if(p){memset(p,0,28);p[0]=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}}
@@ -7758,7 +7758,7 @@ for(i=0;i<16;i++)p->data[9+i]=key[15-i];
 fn_802E96E8(p);return 1;
 }
 #pragma scheduling reset
-s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(p==NULL){return 0;}else{p->len=9;p->offset=0;p->data[0]=12;p->data[1]=4;p->data[2]=6;p->data[3]=a[5];p->data[4]=a[4];p->data[5]=a[3];p->data[6]=a[2];p->data[7]=a[1];p->data[8]=a[0];fn_802E96E8(p);return 1;}}
+s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);u8 *q;if(!p)return 0;q=p->data;p->len=9;p->offset=0;q[0]=12;q[1]=4;q[2]=6;q[3]=a[5];q[4]=a[4];q[5]=a[3];q[6]=a[2];q[7]=a[1];q[8]=a[0];fn_802E96E8(p);return 1;}
 
 #pragma push
 s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
@@ -7827,8 +7827,8 @@ u8 fn_802EC248(void *arg0) {
  u8 *a=arg0;
  BteCommandPacket *p=fn_802D5BC0(2);
  if(p==NULL)return 0;
- p->length=9;
  p->offset=0;
+ p->length=9;
  p->opcodeLow=26;
  p->opcodeHigh=4;
  p->parameterLength=6;
@@ -9006,7 +9006,7 @@ HidSendResult fn_802EEC9C(u8 arg0,s32 arg1,u8 arg2,s32 arg3,s32 arg4,s32 arg5) {
 #pragma pop
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7400
  u8 fn_802EEDDC(u32 arg0) {
  M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
  extern u8 lbl_804DBB98[];
