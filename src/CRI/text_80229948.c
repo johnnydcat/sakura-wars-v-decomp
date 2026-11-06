@@ -8067,9 +8067,11 @@ void fn_80249940(s32,s32,s32,...);
 u32 strlen(s8 *);
 s32 size;
 u8 *end;
-u8 *slot,*p;
+u8 *slot;
+s32 i;
+u8 *p;
 s32 *base;
-s32 i,block;
+s32 block;
 void (*cb)(s32,u8 *,s32);
 u8 *msg;
 base=lbl_8045AB98;
@@ -8087,8 +8089,8 @@ return 0;
 }
 slot=0;
 p=(u8*)base+0x138;
-for(i=0;i<40;i++,p+=0x38) {
-if(*(s8*)p==0) {slot=(u8*)base+0x138+i*0x38; break;}
+for(i=0;i<40;p+=0x38,i++) {
+if(*(s8*)p==0) {slot=((u8*)base+0x138)+i*0x38; break;}
 }
 if(!slot) {
 cb=(void(*)(s32,u8 *,s32))base[0];
@@ -8106,7 +8108,7 @@ if(cb) cb(base[1],(u8*)base+8,0);
 end=slot+0x1C;
 fn_80240C2C(end,&end,16);
 if(*(s8*)end) end++;
-if(&size) size=fn_8021E364((s32)end,(s32*)&end,16);
+CriParseSize_80240D88(&end,&size);
 M2C_FIELD(slot,s32 *,8)=size;
 block=M2C_FIELD(slot,s32 *,4);
 M2C_FIELD(slot,s32 *,0xC)=(block+size-1)/block;
@@ -15653,7 +15655,7 @@ s32 fn_80258D30(void *,void **);
 s32 fn_80259190(CriBufferOwner *,void **);
 s32 fn_80259260(CriBufferOwner *,void **);
 BufRange range,copy;
-s32 last,ret,kind;
+s32 ret,last,kind;
 void **arg1=(void**)arg1p;
 if(fn_8025A390(arg0)) return fn_80257BE8(NULL,0xFF03020C);
 M2C_FIELD(arg0,s32 *,0xD94)=0;
