@@ -963,6 +963,9 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
 } SavedState;
+static inline void CopySavedInfoFrom(SavedState *state, const void *src) {
+    state->info = *(const SavedInfo *) src;
+}
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 unk4;
@@ -9482,23 +9485,25 @@ void fn_8023B1B8(void *arg0) {
 }
 
 typedef struct Unk8023B1D0 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; } Unk8023B1D0;
-void fn_8023B1D0(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    s32 total;
-
-    if (arg0 != 0) {
-        memset((void *)arg0, 0, 0x2C);
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
-        M2C_FIELD(arg0, s32 *, 4) = arg1;
-        total = M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 1) + M2C_FIELD(*(void **)arg1, s32 (**)(s32, s32), 0x24)(arg1, 0);
-        M2C_FIELD(arg0, s32 *, 0x14) = total;
-        M2C_FIELD(arg0, s32 *, 0x18) = total / 4;
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
-        M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x20) = 0;
-        M2C_FIELD(arg0, s32 *, 0x28) = 0;
-        M2C_FIELD(arg0, s32 *, 0) = 1;
-    }
+void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
+ M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
+ s32 first,second,total,quarter;
+ if(arg0!=0) {
+ memset((void *)arg0,0,0x2C);
+ M2C_FIELD(arg0,s32 *,0x10)=0;
+ M2C_FIELD(arg0,s32 *,4)=arg1;
+ first=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,0);
+ second=M2C_FIELD(*(void **)arg1,s32 (**)(s32,s32),0x24)(arg1,1);
+ total=second+first;
+ quarter=total/4;
+ M2C_FIELD(arg0,s32 *,0x14)=total;
+ M2C_FIELD(arg0,s32 *,0x18)=quarter;
+ M2C_FIELD(arg0,s32 *,0x24)=0;
+ M2C_FIELD(arg0,s32 *,0x1C)=0;
+ M2C_FIELD(arg0,s32 *,0x20)=0;
+ M2C_FIELD(arg0,s32 *,0x28)=0;
+ M2C_FIELD(arg0,s32 *,0)=1;
+ }
 }
 
 #pragma global_optimizer on
