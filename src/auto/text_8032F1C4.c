@@ -458,8 +458,6 @@ M2C_UNK fn_8032F620(TextState32F *s) {
  extern TexKeyFields lbl_804E73E8;
  TextColor32F top,white,black;
  TextColorBytes32F *primary=&s->colors[6].c;
- f32 fw;
- fw=lbl_803D84F8[0];
  s->colors[0].value=-1;
  s->colors[1].value=-1;
  s->colors[2].value=-1;
@@ -468,7 +466,7 @@ M2C_UNK fn_8032F620(TextState32F *s) {
  s->colors[5].value=-1;
  s->colors[6].value=-1;
  s->colors[7].value=-1;
- s->alpha=255;s->flag=0;s->width=fw;s->font=0;
+ s->alpha=255;s->flag=0;s->width=lbl_803D84F8[0];s->font=0;
  lbl_804E73E8.a=255;
  lbl_804E73E8.b=0;
  black.value=0;white.value=-1;
