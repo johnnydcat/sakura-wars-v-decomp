@@ -1,5 +1,10 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_804D8B74[260];
+extern u8 lbl_804D8C78[48];
+extern u8 *lbl_8056F6B8;
+extern void (*const lbl_803D7CD8[13])(u16 *);
+extern const u8 lbl_803D7D0C[44];
 #pragma pack(push, 2)
 typedef struct BteLocalInfo2138 { u16 values[5]; } BteLocalInfo2138;
 #pragma pack(pop)
