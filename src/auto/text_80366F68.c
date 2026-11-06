@@ -8,6 +8,8 @@ static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
 typedef struct { s32 words[3]; } CommandWords12;
 extern const u8 lbl_803DA678[];
 typedef struct { u8 pad[2]; u8 top:2; u8 reset:1; u8 rest:5; } PadFlags8037;
+static inline s32 PadReset8037(const u8 *config) { return config[2]&0x20; }
+static inline void PadClearReset8037(u8 *config) { config[2]&=0xDF; }
 #pragma cplusplus on
 struct PadVirtual8037 {
 u8 pad[16];
@@ -3668,50 +3670,49 @@ s32 fn_8036D7F0(const f32 *arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma dont_inline off
-#pragma global_optimizer off
 s32 fn_8036D84C(void *arg0,s32 arg1) {
 s32 fn_80372F34(s32); M2C_UNK fn_8039EBFC(void *,s32,s32);
 s32 fn_80362440(void *,s32,s32); s32 fn_80362438(void *,s32,s32,s32); void fn_80362BB0(void *);
 extern s32 lbl_805709A0;
-f32 low[4],high[4]; void *ctx; s32 color,saved,r1,r2; f32 *buf;
+f32 low[4],high[4]; void *ctx; s32 color,saved,r1,r2; f32 *buf; f32 w;
 ctx=(void *)lbl_805709A0;
 buf=(f32 *)fn_80372F34(256);
 if(!buf) return 0;
 fn_8039EBFC(low,(s32)arg0,16);
 fn_8039EBFC(high,(s32)arg0+16,16);
 SetBoxVertex(buf+0,low[0],low[1],low[2]);
-buf[3]=lbl_8057571C;
+w=lbl_8057571C;buf[3]=w;
 SetBoxVertex(buf+4,low[0],low[1],high[2]);
-buf[7]=lbl_8057571C;
+buf[7]=w;
 SetBoxVertex(buf+8,low[0],high[1],high[2]);
-buf[11]=lbl_8057571C;
+buf[11]=w;
 SetBoxVertex(buf+12,low[0],high[1],low[2]);
-buf[15]=lbl_8057571C;
+buf[15]=w;
 SetBoxVertex(buf+16,low[0],low[1],low[2]);
-buf[19]=lbl_8057571C;
+buf[19]=w;
 SetBoxVertex(buf+20,high[0],low[1],low[2]);
-buf[23]=lbl_8057571C;
+buf[23]=w;
 SetBoxVertex(buf+24,high[0],low[1],high[2]);
-buf[27]=lbl_8057571C;
+buf[27]=w;
 SetBoxVertex(buf+28,high[0],high[1],high[2]);
-buf[31]=lbl_8057571C;
+buf[31]=w;
 SetBoxVertex(buf+32,high[0],high[1],low[2]);
-buf[35]=lbl_8057571C;
+buf[35]=w;
 SetBoxVertex(buf+36,high[0],low[1],low[2]);
-buf[39]=lbl_8057571C;
+buf[39]=w;
 SetBoxVertex(buf+40,low[0],low[1],high[2]);
-buf[43]=lbl_8057571C;
+buf[43]=w;
 SetBoxVertex(buf+44,high[0],low[1],high[2]);
-buf[47]=lbl_8057571C;
+buf[47]=w;
 SetBoxVertex(buf+48,low[0],high[1],low[2]);
 color=M2C_FIELD(arg0,s32 *,32);
-buf[51]=lbl_8057571C;
+buf[51]=w;
 SetBoxVertex(buf+52,high[0],high[1],low[2]);
-buf[55]=lbl_8057571C;
+buf[55]=w;
 SetBoxVertex(buf+56,low[0],high[1],high[2]);
-buf[59]=lbl_8057571C;
+buf[59]=w;
 SetBoxVertex(buf+60,high[0],high[1],high[2]);
-buf[63]=lbl_8057571C;
+buf[63]=w;
 saved=M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32);
 fn_80362BB0(ctx);
 M2C_FIELD(M2C_FIELD(ctx,void **,0x120),s32 *,32)=color;
@@ -8631,12 +8632,13 @@ void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg
 s32 fn_80379434(s32 arg0, s32 arg1) {
     f32 fn_8039DF18(f32);
     extern const f32 lbl_805757B0, lbl_805757BC;
-    f32 rz, ry, rx, ax, ay, az, bx, by, bz;
+    f32 ax, ay, az, bx, by, bz;
+    f32 rx, ry, rz;
     s8 count;
 
-    rz = lbl_805757B0;
-    ry = rz;
-    rx = rz;
+    rx = lbl_805757B0;
+    ry = rx;
+    rz = rx;
     count = 0;
     ax = fn_8039DF18(M2C_FIELD(arg0, f32 *, 0));
     ay = fn_8039DF18(M2C_FIELD(arg0, f32 *, 4));
