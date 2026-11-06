@@ -1001,8 +1001,8 @@ for(i=0;i<lbl_804D8B74[0x4D];i++) {
 if(fn_802D8E48(lbl_804D8B74+i*11,arg3)==0) {
 (lbl_804D8B74+i*11)[6]=1;
 for(j=1;j<=lbl_8056F6B0[1];j++) {
-u8 *entry=lbl_8056F6B0+j*3;
-if((arg2==entry[1] || entry[1]==0xFF) && arg1==entry[0]) {
+
+if((arg2==(lbl_8056F6B0+j*3)[1] || (lbl_8056F6B0+j*3)[1]==0xFF) && arg1==(lbl_8056F6B0+j*3)[0]) {
 if((lbl_8056F6B0+j*3)[2]>(lbl_804D8B74+i*11)[7]) (lbl_804D8B74+i*11)[7]=(lbl_8056F6B0+j*3)[2];
 return;
 }
@@ -2739,7 +2739,7 @@ void fn_802E5D64(void) {
     fn_802D5CB0();
 }
 
-#pragma scheduling 7400
+#pragma function_align 4
 void fn_802E5F10(u8 arg0,u32 arg1,u8 arg2,u8 arg3,u16 arg4,u16 arg5) {
  extern u8 lbl_8041C204[];
  void *memcpy(void *,const void *,u32);
@@ -2765,7 +2765,7 @@ void fn_802E5F10(u8 arg0,u32 arg1,u8 arg2,u8 arg3,u16 arg4,u16 arg5) {
  }
  }
 }
-#pragma scheduling reset
+#pragma function_align reset
 s32 fn_802E6014(u32 arg0) {
     extern u8 lbl_804D8ED8[];
     u8 *p = lbl_804D8ED8;
