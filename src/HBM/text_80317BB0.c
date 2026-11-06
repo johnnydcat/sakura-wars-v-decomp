@@ -1683,7 +1683,7 @@ void fn_80319D50(void *arg0) {
     fn_8031AA20(M2C_FIELD(arg0, void **, 0x20), M2C_FIELD(arg0, s32 *, 0));
 }
 
-void fn_80319D60(void) {
+void fn_80319D60(void *arg0) {
 
 }
 
