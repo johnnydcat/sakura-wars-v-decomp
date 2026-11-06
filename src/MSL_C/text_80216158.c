@@ -91,6 +91,7 @@ typedef struct decimal {
 #pragma push
 #pragma dont_inline off
 static inline void CopyDecimal(decimal *dst, decimal value) { *dst = value; }
+static inline decimal ReadDecimal(const decimal *src) { return *src; }
 #pragma pop
 typedef struct decform {
     char style;
@@ -851,9 +852,9 @@ void fn_802171F8(const decform *f, f64 x, decimal *d) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma cplusplus on
 f64 fn_8021739C(decimal *src) {
-decimal d,limit,current,adjacent,delta1,delta2;
+decimal limit,current,adjacent,delta1,delta2;
 union {f64 d;u64 u;u32 w[2];} nan,value,candidate;
 f64 x,scaled,sum,tmp;
 u8 *p,*end;
@@ -869,7 +870,8 @@ if(src->sign){nan.u=0x8000000000000000ULL;nan.w[0]|=0x7ff00000;}
 nan.w[0]|=0x80000;
 return nan.d;
 }
-d=*src;
+{
+decimal d=*src;
 p=d.sig.text;
 end=p+d.sig.length;
 for(;p<end;p++)*p-='0';
@@ -920,6 +922,7 @@ if(value.w[1]&1)x=candidate.d;
 finish:
 if(d.sign)x=-x;
 return x;
+}
 }
 #pragma pop
 void __prep_buffer(MslFile *file) {
