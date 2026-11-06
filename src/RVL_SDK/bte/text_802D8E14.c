@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteLocalInfo2138 { u16 values[5]; } BteLocalInfo2138;
 extern u8 lbl_804DBFA0[];
 extern u8 lbl_8041EB44[];
 static inline u16 SdpReadU16(u8 **stream) {
@@ -520,7 +521,7 @@ void fn_802DFCF4(u16 arg0,s16 arg1) {
  extern u8 lbl_804D8ED8[];
  u32 i;
  for(i=0;i<4;i++) {
- if(lbl_804D8ED8[0x14D+i*0x11C] && M2C_FIELD(lbl_804D8ED8,u16*,0x34+i*0x11C)==arg0)break;
+ if(lbl_804D8ED8[0x14D+i*0x11C] && arg0==M2C_FIELD(lbl_804D8ED8,u16*,0x34+i*0x11C))break;
  }
  if(i<4) M2C_FIELD(lbl_804D8ED8+i*0x11C,s16*,0x3A)=arg1;
 }
@@ -685,6 +686,16 @@ void fn_802F10B8(void) {
 
 void fn_802F1CAC(void) {
 
+}
+
+u8 *fn_802F551C(void *arg0) {
+s32 fn_8021864C(void *,void *,s32);
+u8 *p=lbl_804DBFA0+8;
+s32 i;
+for(i=0;i<4;i++,p+=0x5c) {
+if((s32)p[0]!=0 && fn_8021864C(p+0x2a,arg0,6)==0) return p;
+}
+return 0;
 }
 
 void *fn_802F55A4(u32 arg0) {
