@@ -5527,8 +5527,9 @@ void fn_802E5334(void) {
     typedef struct { s32 a, b, c, d; } Blk16;
     extern u8 lbl_803D7E98[];
     extern u8 lbl_804D8ED8[];
+    u32 ff = 0xFFFF;
 
-    M2C_FIELD(lbl_804D8ED8, u16 *, 0x18F6) = 0xFFFF;
+    M2C_FIELD(lbl_804D8ED8, u16 *, 0x18F6) = ff;
     M2C_FIELD(lbl_804D8ED8, Blk16 *, 0x18F8) = *(Blk16 *)lbl_803D7E98;
     M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
 }
@@ -11793,7 +11794,17 @@ void fn_802F6CF0(void *arg0, void *arg1) {
     }
 }
 
-void fn_802F6E00(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x40)=M2C_FIELD(arg1,BteFlowSpec *,8); }
+void fn_802F6E00(void *arg0,void *arg1) {
+ if(M2C_FIELD(arg1,u8 *,6)) {
+  u32 a0, b0, a1, b1, a2, b2;
+  a0 = M2C_FIELD(arg1,u32*,8); b0 = M2C_FIELD(arg1,u32*,12);
+  M2C_FIELD(arg0,u32*,0x40)=a0; M2C_FIELD(arg0,u32*,0x44)=b0;
+  a1 = M2C_FIELD(arg1,u32*,16); b1 = M2C_FIELD(arg1,u32*,20);
+  M2C_FIELD(arg0,u32*,0x48)=a1; M2C_FIELD(arg0,u32*,0x4C)=b1;
+  a2 = M2C_FIELD(arg1,u32*,24); b2 = M2C_FIELD(arg1,u32*,28);
+  M2C_FIELD(arg0,u32*,0x50)=a2; M2C_FIELD(arg0,u32*,0x54)=b2;
+ }
+}
 
 void fn_802F6E40(void) {
 s32 fn_802F35CC(u16,u8);
@@ -15139,6 +15150,7 @@ void fn_802FF3EC(ConnEntry *arg0) {
     }
 }
 
+#pragma pop
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
