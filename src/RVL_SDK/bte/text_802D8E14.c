@@ -5766,8 +5766,6 @@ void fn_802E5B18(s32 arg0) {
 }
 
 #pragma global_optimizer off
-#pragma push
-#pragma scheduling off
 void fn_802E5B9C(u32 arg0, s16 arg1) {
     void fn_802E0804(s32);
     u8 *base = lbl_804D8ED8;
@@ -5807,7 +5805,6 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
         }
     }
 }
-#pragma pop
 #pragma global_optimizer reset
 void fn_802E5CB0(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
@@ -14052,13 +14049,13 @@ s32 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  u8 *p;
  u8 f0=a3[0];
  u8 t=a3[1];
- s32 n;
+ u32 n;
  u8 *q;
- u32 d;
+ u8 d;
  p=fn_802D5BC0(2);
  if(p) {
   M2C_FIELD(p,u16*,4)=12;
-  n=2+(t!=0);
+  n=t?3:2;
   q=p+20;
   *q++=(arg2?2:0)|0xE1;
   *q++=((u8)n*2)|1;
