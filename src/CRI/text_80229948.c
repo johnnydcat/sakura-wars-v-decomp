@@ -26,7 +26,13 @@ now=fn_8028111C(p);
 M2C_FIELD(p,u32*,0x2768)=now>>32;
 M2C_FIELD(p,u32*,0x276C)=now;
 duration=fn_802811F4(p);
-elapsed=M2C_FIELD(p,s64*,0x2768)-M2C_FIELD(p,s64*,0x2760);
+{
+u32 low=M2C_FIELD(p,u32*,0x276C);
+u32 startLow=M2C_FIELD(p,u32*,0x2764);
+u32 high=M2C_FIELD(p,u32*,0x2768);
+u32 startHigh=M2C_FIELD(p,u32*,0x2760);
+elapsed=(((u64)high<<32)|low)-(((u64)startHigh<<32)|startLow);
+}
 rate=M2C_FIELD(p,s32*,0x978);
 M2C_FIELD(p,u64*,0x2770)=duration;
 M2C_FIELD(p,s32*,0x2778)=rate;
@@ -28983,8 +28989,6 @@ s32 fn_8027B170(s32 arg0) {
 }
 
 #pragma dont_inline off
-#pragma opt_common_subs off
-#pragma opt_loop_invariants off
 void fn_8027B220(s32 arg) {
 void *arg0=(void*)arg;
 f32 fn_80215E78(s64);
@@ -29075,17 +29079,17 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
                     }
                     var_r3 = temp_r28;
                     break;
-                case 4:                             /* switch 1 */
-                    temp_r27 = M2C_FIELD(arg0,s32*,0xA6C);
-                    temp_r28 = M2C_FIELD(arg0,s32*,0xA70);
-                    if (temp_r27 == -4) {
+                case 4: { s32 numerator,denominator;
+                    numerator = M2C_FIELD(arg0,s32*,0xA6C);
+                    denominator = M2C_FIELD(arg0,s32*,0xA70);
+                    if (numerator == -4) {
                         var_r0_2 = 0;
                     } else {
                         fn_8027F368(arg0, &sp8, &spC);
                         if (sp8 < 0) {
                             var_r0_2 = 0;
                         } else {
-                            var_r0_2 = fn_80286470(sp8, spC, temp_r27, temp_r28) == 0;
+                            var_r0_2 = fn_80286470(sp8, spC, numerator, denominator) == 0;
                         }
                     }
                     if(var_r0_2 != 0 || fn_8027BFA4((s32)arg0)!=0) goto block_50;
@@ -29135,6 +29139,7 @@ status_done:
                         }
                     }
                     break;
+                }
                 case 6: var_r3=M2C_FIELD(arg0,s32*,0x54);break;
                 }
                 M2C_FIELD(arg0,s32*,0x54) = var_r3;
@@ -29144,8 +29149,6 @@ status_done:
         }
     }
 }
-#pragma opt_common_subs reset
-#pragma opt_loop_invariants reset
 #pragma dont_inline on
 #pragma global_optimizer off
 s32 fn_8027B6A0(void *arg0, s32 arg1) {
