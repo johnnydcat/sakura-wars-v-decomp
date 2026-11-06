@@ -9246,10 +9246,12 @@ s32 fn_8019773C(void *arg0) {
 #pragma opt_common_subs off
 void fn_801977C8(void) {
 extern void *lbl_8056FFBC;
-u32 n=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
-void *mgr=lbl_8056FFBC;
+void *mgr;
+s32 n;
 void **list;
 u32 i;
+mgr=lbl_8056FFBC;
+n=M2C_FIELD(mgr,s32*,0x3B4);
 list=(void **)((u8*)mgr+0x228);
 for(i=0;i<n;i++) M2C_FIELD(list[i],u32*,0xA4)&=~0x01000000;
 }
@@ -13604,36 +13606,41 @@ extern "C" void *fn_8000D224(s32, s32, const char *, s32);
 extern "C" s32 fn_80012054(s32);
 extern "C" s32 fn_800121E8();
 extern "C" void *fn_8001787C(s32);
-#pragma global_optimizer off
 extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
+    struct Flags {
+        u32 busy : 1;
+        u32 pad1 : 1;
+        u32 failed : 1;
+        u32 pad2 : 28;
+        u32 ready : 1;
+    };
     extern const char lbl_803C2BB0[];
     ActorVt *child;
     void *obj;
 
     fn_801A0730(arg0);
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 1)) {
-        M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
+    if (!M2C_FIELD(arg0, struct Flags *, 4).ready) {
+        M2C_FIELD(arg0, struct Flags *, 4).failed = 1;
         M2C_FIELD(arg0, s32 *, 0x48) = 0;
         return 0;
     }
     child = M2C_FIELD(arg0, ActorVt **, 0x50);
-    if (child) {
+    if (child != NULL) {
         child->v11();
         M2C_FIELD(arg0, void **, 0x50) = NULL;
     }
     M2C_FIELD(arg0, s32 *, 0x11C) = fn_800121E8();
     obj = fn_8001787C(0x68);
-    if (obj) {
+    if (obj != NULL) {
         obj = fn_8000D224((s32) obj, arg0, lbl_803C2BB0 + 0x5B, arg1);
     }
     M2C_FIELD(arg0, void **, 0x50) = obj;
     M2C_FIELD(arg0, s32 *, 0x114) = arg1;
     M2C_FIELD(arg0, s32 *, 0x118) = fn_80012054(arg1);
-    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+    M2C_FIELD(arg0, struct Flags *, 4).busy = 1;
     M2C_FIELD(arg0, s32 *, 0x48) = 1;
     return 1;
 }
-#pragma global_optimizer reset
 #pragma cplusplus reset
 
 s32 fn_801A0BFC(void *arg0) {
@@ -20814,6 +20821,34 @@ M2C_UNK fn_801AEB78(void *arg0) {
     fn_801AB8CC(arg0, a, b, 1);
 }
 
+M2C_UNK fn_801AEC50(void *arg0, void *arg1, void *arg2) {
+    void *fn_8000FBB0(s32);
+    M2C_UNK fn_801C8D28(void *);
+    f64 fn_8022457C(f32, f32);
+    void *fn_8035EB38(void *);
+    M2C_UNK fn_8036EEEC(s32, void *, void *, void *);
+    s32 fn_80381544(f32);
+    extern void *lbl_8056FFBC;
+    extern f32 lbl_80573630;
+    struct V4 a;
+    struct V4 b;
+    struct V4 d;
+    void *temp_r30;
+    s32 temp_r31;
+
+    temp_r31 = M2C_FIELD(fn_8000FBB0(1), s32 *, 0x28);
+    temp_r30 = M2C_FIELD(fn_8000FBB0(1), void **, 0x24);
+    fn_801C8D28(arg1);
+    fn_8036EEEC(temp_r31, fn_8035EB38(temp_r30), (u8 *)arg1 + 0x29C, &a);
+    fn_801C8D28(arg2);
+    fn_8036EEEC(temp_r31, fn_8035EB38(temp_r30), (u8 *)arg2 + 0x29C, &b);
+    d = V4_Sub(&a, &b);
+    M2C_FIELD(arg0, s32 *, 0x74) = fn_80381544(lbl_80573630 * (f32) fn_8022457C(d.x, d.y)) + 0x4000;
+    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x70) = 0;
+    fn_801AC3BC(arg0, (struct V4 *)((u8 *)arg0 + 0x5C), (void *)fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)));
+}
+
 extern u8 lbl_80406940[];
 void *fn_801AED48(void *arg0) {
     M2C_UNK fn_801AB1EC();
@@ -20983,18 +21018,13 @@ void fn_801AF258(s32 arg0, s32 arg1) {
 M2C_UNK fn_801AF384(s32 arg0, s32 arg1) {
     M2C_UNK fn_801605A4(void *, s32, s32, s32, s32);
     extern void *lbl_8056FF88;
-    void *obj;
-    void *unk;
     void *mgr;
+    void *obj;
 
-    mgr = lbl_8056FF88;
-    if ((mgr != NULL ? M2C_FIELD(mgr, void **, 0x88) : NULL) != NULL) {
-        unk = mgr != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
-        obj = M2C_FIELD(unk, void **, 0x90);
-        if (obj != NULL) {
-            if (arg1 == 0 || !IsAtIndex(obj, arg0)) {
-                fn_801605A4(obj, arg0, 0, 1, 1);
-            }
+    if (((mgr = lbl_8056FF88) != NULL ? M2C_FIELD(mgr, void **, 0x88) : NULL) != NULL
+        && (obj = M2C_FIELD(mgr != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL, void **, 0x90)) != NULL) {
+        if (arg1 == 0 || !IsAtIndex(obj, arg0)) {
+            fn_801605A4(obj, arg0, 0, 1, 1);
         }
     }
 }
