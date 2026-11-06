@@ -15742,13 +15742,9 @@ void fn_803AC57C(s32 *out, const s32 *src, const s32 *other) {
 void fn_803AC664(s32 arg0, s32 arg1, ...) {
     void fn_803AC6F0(s32, s32, void *);
     va_list ap;
-    __va_list *p = (__va_list *) &ap;
 
-    *(u32 *) &ap = 0x02000000;
-    ap->overflow_arg_area = (char *) &ap + 0x20;
-    ap->reg_save_area = (char *) &ap - 0x60;
-    fn_803AC6F0(arg0, arg1, p);
-    va_end(ap);
+    __builtin_va_info(&ap);
+    fn_803AC6F0(arg0, arg1, ap);
 }
 
 #pragma use_lmw_stmw on
