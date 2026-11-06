@@ -3791,23 +3791,15 @@ s32 fn_8036D154(void *arg0, s32 arg1) {
     return 1;
 }
 
-void fn_8036D1E4(u32 *arg0, u32 *arg1) {
+void fn_8036D1E4(u32 *arg0, const u32 *arg1) {
     if (arg1 == NULL) {
-        u32 a = 0xFF3333FF;
-        u32 b = 0xFF33FF33;
-        u32 c = 0xFFFF3333;
-
-        arg0[0] = a;
-        arg0[1] = b;
-        arg0[2] = c;
+        arg0[0] = 0xFF3333FF;
+        arg0[1] = 0xFF33FF33;
+        arg0[2] = 0xFFFF3333;
     } else {
-        u32 c = arg1[0];
-        u32 b = arg1[1];
-        u32 a = arg1[2];
-
-        arg0[0] = c;
-        arg0[1] = b;
-        arg0[2] = a;
+        arg0[0] = arg1[0];
+        arg0[1] = arg1[1];
+        arg0[2] = arg1[2];
     }
 }
 
@@ -8801,24 +8793,20 @@ void *fn_803762A4(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma opt_common_subs off
 void fn_8037638C(void *arg0) {
-    M2C_UNK fn_80229C04(s32, s32, s32, s32);
-    s32 a;
-    s32 b;
-    u32 flags;
-
-    if (ReqIsDone(arg0)) {
-        return;
-    }
-    flags = M2C_FIELD(arg0, u32 *, 4);
-    a = M2C_FIELD(arg0, s32 *, 0x20);
-    flags |= 0x80000000;
-    b = M2C_FIELD(arg0, s32 *, 0x30);
-    flags &= ~0x40000000;
-    M2C_FIELD(arg0, u32 *, 4) = flags;
-    fn_80229C04(M2C_FIELD(arg0, s32 *, 0x28), a, 0, b);
+M2C_UNK fn_80229C04(s32,s32,s32,s32);
+s32 a,b;u32 flags;
+if(M2C_FIELD(arg0,u32*,4)&0x20000000)return;
+flags=M2C_FIELD(arg0,u32*,4);
+a=M2C_FIELD(arg0,s32*,0x20);
+flags|=0x80000000;
+b=M2C_FIELD(arg0,s32*,0x30);
+flags&=~0x40000000;
+M2C_FIELD(arg0,u32*,4)=flags;
+fn_80229C04(M2C_FIELD(arg0,s32*,0x28),a,0,b);
 }
-
+#pragma opt_common_subs reset
 s32 fn_803763C0(void *arg0) {
     return !(M2C_FIELD(arg0, s32 *, 4) & 0x80000000);
 }
@@ -14975,15 +14963,16 @@ static inline s32 fn_80382880_flag(void *arg0, s32 mask) {
     return M2C_FIELD(arg0, s32 *, 0x68) & mask;
 }
 
+#pragma global_optimizer off
 void fn_80382880(void *arg0) {
     M2C_UNK fn_803540A0(s32);
 
-    if (fn_80382880_flag(arg0, 4) && !fn_80382880_flag(arg0, 0x10)) {
-        M2C_FIELD(arg0, s32 *, 0x68) |= 0x10;
+    if ((M2C_FIELD(arg0, u32 *, 0x68) & 4) && !(M2C_FIELD(arg0, s32 *, 0x68) & 0x10)) {
+        M2C_FIELD(arg0, u32 *, 0x68) |= 0x10;
         fn_803540A0(M2C_FIELD(arg0, s32 *, 0x54));
     }
 }
-
+#pragma global_optimizer reset
 void fn_803828B0(void *arg0) {
     M2C_UNK fn_8000D744(s32);
     M2C_UNK fn_8021AAB4(void *, ...);
