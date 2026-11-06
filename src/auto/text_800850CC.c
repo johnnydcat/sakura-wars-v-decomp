@@ -1222,6 +1222,7 @@ v3=M2C_FIELD(arg0,s32 *,116);
  if(&v.obj!=NULL) {obj=v.obj;if(obj) {count=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=count;if(count==0) fn_8037D0E8(obj,0);}}
 }
 
+#pragma opt_strength_reduction off
 void fn_80088CD0(void *arg0) {
  s32 fn_80095D1C(s32);
  void *fn_8007F9D4(s32,s32);
@@ -1233,17 +1234,19 @@ void fn_80088CD0(void *arg0) {
  M2C_UNK fn_8037D0E8(void*,M2C_UNK);
  Variant v;
  s32 a,b,c,d;
- s32 handle, inner;
+ s32 handle;
  void *outer;
+ s32 inner;
  void *obj;
- s32 count;
+ s32 count, t;
  handle=fn_80095D1C(0x105);
  outer=fn_8007F9D4(handle,VariantInt((Variant*)((u8*)arg0+0x14)));
  while(outer) {
   inner=fn_80079A30(outer,3);
   while(inner) {
-   c=VariantInt((Variant*)((u8*)arg0+0x28));
+   t=VariantInt((Variant*)((u8*)arg0+0x28));
    d=VariantInt((Variant*)((u8*)arg0+0x3C));
+   c=t;
    b=4; a=3;
    fn_80094540(inner,0x010B1000,&a,&b,&c,&d);
    inner=fn_80079A64(outer,inner,3);
@@ -1262,7 +1265,7 @@ void fn_80088CD0(void *arg0) {
   }
  }
 }
-
+#pragma opt_strength_reduction reset
 void fn_80088EC0(void *arg0) {
 s32 fn_80095D1C(s32);
 M2C_UNK fn_8009466C(s32,s32,s32*,s32*,s32*,s32*,s32*,s32*);
