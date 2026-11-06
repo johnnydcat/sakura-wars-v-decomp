@@ -216,14 +216,14 @@ static inline BOOL appendListNode(void *arg0) {
         return 0;
     }
     node = block;
-    if (block != NULL) {
-        M2C_FIELD(block, s32 *, 0) = 0;
-        M2C_FIELD(block, s32 *, 4) = 0;
-        M2C_FIELD(block, s32 *, 0xC) = 0;
-        M2C_FIELD(block, s32 *, 0x10) = 0;
-        M2C_FIELD(block, s32 *, 8) = 0;
-        ((s32 *) block)[3] = (s32) ((s32 *) block + 3);
-        ((s32 *) block)[4] = (s32) ((s32 *) block + 3);
+    if (node != NULL) {
+        M2C_FIELD(node, s32 *, 0) = 0;
+        M2C_FIELD(node, s32 *, 4) = 0;
+        M2C_FIELD(node, s32 *, 0xC) = 0;
+        M2C_FIELD(node, s32 *, 0x10) = 0;
+        M2C_FIELD(node, s32 *, 8) = 0;
+        M2C_FIELD(node, s32 *, 0xC) = (s32) node + 0xC;
+        M2C_FIELD(node, s32 *, 0x10) = (s32) node + 0xC;
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1806,7 +1806,7 @@ void fn_8029C780(GroupList *arg0) {
     CallbackNode *node;
     if (arg0->handle != 0) {
         if (arg0->count != 0) {
-            link = &arg0->head;
+            link = arg0->count ? &arg0->head : NULL;
             while (arg0->count != 0) {
                 group = link->next;
                 if (group != NULL) {
