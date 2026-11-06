@@ -20357,7 +20357,6 @@ case 5: {M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)lbl_803ECE90; M2C_FIELD(arg0,s32
 break;
 }
 }
-#pragma opt_propagation reset
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
