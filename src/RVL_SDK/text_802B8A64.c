@@ -2389,6 +2389,22 @@ s32 fn_802D3580(void) {
     return lbl_805703D8;
 }
 
+void fn_802D3710(s32 arg0,void *arg1) {
+M2C_UNK OSClearContext(void *);M2C_UNK OSSetCurrentContext(void *);
+void fn_802D37C0(s32);
+extern s32 lbl_80570410,lbl_805703DC,lbl_8057040C;
+u8 context[0x2C8];
+*(volatile u16 *)0xCC00500A=(*(volatile u16 *)0xCC00500A & ~0xA0) | 8;
+OSClearContext(context);OSSetCurrentContext(context);
+if(lbl_80570410 && !lbl_805703DC) {
+lbl_805703DC=1;
+if(lbl_8057040C) fn_802D37C0(lbl_80570410);
+else ((void (*)(void))lbl_80570410)();
+lbl_805703DC=0;
+}
+OSClearContext(context);OSSetCurrentContext(arg1);
+}
+
 #pragma push
 #pragma auto_inline off
 s32 fn_802D41F0(void *arg0) {
