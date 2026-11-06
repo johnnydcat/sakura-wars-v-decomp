@@ -4150,7 +4150,7 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
 }
 
 #pragma global_optimizer on
-void fn_802C9480(u8 chan, void **out, u8 mode, void *arg3, s32 len) {
+void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  extern f32 lbl_804AA400[];
  extern const f32 lbl_80575320, lbl_80575308;
  f64 fn_80224434(f64); f64 fn_80224028(f64);
@@ -4446,7 +4446,7 @@ void fn_802CA3A0(u8 chan,u8 *data,void *arg2) {
 
 #pragma global_optimizer reset
 void fn_802CA6C0(u8 chan,u8 *data,void *arg2) {
-void fn_802C9480(u8,void**,u8,void*,s32);
+void fn_802C9480(s32,void**,u32,void*,s32);
 void *out=arg2;
 void *p=lbl_804A6CD0[chan];
 void *q;
@@ -4567,7 +4567,7 @@ memcpy(lbl_804AA450,data+6,16);
 
 #pragma global_optimizer off
 void fn_802CAD90(u8 arg0,u8 *arg1,u16 *arg2) {
-void fn_802C9480(u8,void**,u8,void*,s32);
+void fn_802C9480(s32,void**,u32,void*,s32);
 void fn_802CC4E0(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
@@ -4588,7 +4588,7 @@ if(M2C_FIELD(p,s32*,0x840) && fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,9)==0
 
 #pragma global_optimizer on
 void fn_802CAEA0(u8 chan,u8 *data,void *arg2) {
- void fn_802C9480(u8,void**,u8,void*,s32);
+ void fn_802C9480(s32,void**,u32,void*,s32);
  M2C_UNK memcpy(void*,void*,s32);
  s32 fn_8021864C(void*,void*,s32);
  void fn_802CC4E0(s32,void*,u16,s32);
