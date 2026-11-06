@@ -23221,7 +23221,7 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         memcpy(M2C_FIELD(arg0, s32 *, 0xD8C), arg1, size);
     }
     if (found != 0) {
-        ret = found;
+        return found;
     }
     return ret;
 }
@@ -27943,8 +27943,9 @@ static inline s32 SelectSlot_80270088(s32 arg0) {
     } else if (fn_80280CF4(arg0, 2) != 0) {
         slot = 1;
     } else {
+        s32 found = fn_80280CF4(arg0, 3);
         slot = 0;
-        if (fn_80280CF4(arg0, 3) != 0) {
+        if (found != 0) {
             slot = 2;
         }
     }
@@ -44423,18 +44424,18 @@ extern u8 lbl_80570140,lbl_8056F5B0;
 extern char lbl_804157B8[],lbl_8056F5B4[2];
 extern u8 lbl_8048BA60[];
 va_list ap;
-u32 n;
+u16 n;
 void *p;
 u32 delay;
 void *alarm;
 __builtin_va_info(&ap);
+if(lbl_8057013C) {
 p=lbl_8057013C;
-if(p) {
 fn_80292FE0((s32)p,(s32)lbl_804157B8,arg0,arg1);
 fn_80292FE0((s32)lbl_8057013C,(s32)lbl_8056F5B4);
-alarm=lbl_8057013C;
-n=M2C_FIELD(alarm,u16*,0x20);
-if((s32)(fn_80293048(alarm)-n)<0) M2C_FIELD(alarm,s32*,0x18)=0;
+p=lbl_8057013C;
+n=M2C_FIELD(p,u16*,0x20);
+if(fn_80293048(p)-n<0) M2C_FIELD(p,s32*,0x18)=0;
 if(lbl_8056F5B0) {
 delay=lbl_80570138;
 if(lbl_8057013C) {
