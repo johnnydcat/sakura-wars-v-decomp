@@ -1,5 +1,7 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_803D89E0[];
+M2C_UNK fn_8039F0F0(void *, ...);
 u32 fn_8037EF34(u32);
 extern const f32 lbl_8057571C;
 static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
@@ -10176,7 +10178,7 @@ void fn_8037CAE8(char *dst, char *path, char *tail, s32 absolute) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-s32 fn_8037CBC0(void *arg0,char **arg1,char *arg2,char *arg3) {
+s32 fn_8037CBC0(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 s32 strlen(s32);
 M2C_UNK strcpy(void *,s32);
 s32 fn_8021C530(s32,u8 *);
@@ -10193,8 +10195,8 @@ char *dst;
 void *node;
 s32 a,b,size,absolute;
 char *out;
-n=0;src=arg2;write=buf;
-while(n<=16 && (s8)(ch=*(u8*)src)!=0 && (s8)ch!='+'){
+n=0;src=(char*)arg2;write=buf;
+while(n<=16 && (s8)(ch=*src)!=0 && (s8)ch!='+'){
 *write=ch;
 write++;n++;src++;
 }
@@ -10208,7 +10210,7 @@ fn_8037CAE8(out,(char*)arg2,(char*)arg3,1);
 return 0;
 }
 buf[n]=0;
-arg2=n+arg2+1;
+arg2=(s32)(n+(char*)arg2+1);
 fn_8037C4C8(key,buf);
 node=M2C_FIELD(arg0,void**,0x18);
 while(node){if(fn_8021C530(M2C_FIELD(node,s32*,0),key)==0)break;node=M2C_FIELD(node,void**,0x10);}
