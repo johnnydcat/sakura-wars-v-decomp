@@ -37160,7 +37160,7 @@ s32 fn_8006234C(s32 arg0, s32 arg1) {
 s32 fn_80062384(void *arg0, s32 arg1, s32 arg2, void *arg3) {
 void fn_803A1100(s32,s32);
 Vec4_80048EF0 sp28, sp18, sp8;
-register void *self=arg0;
+register f32 *self=(f32*)arg0;
 f32 dist = fn_803787CC(&sp28,self,arg1);
 if (dist > M2C_FIELD(self,f32 *,0x10)) return 0;
 if (arg3 != NULL) {
