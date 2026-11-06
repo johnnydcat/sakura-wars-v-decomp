@@ -173,7 +173,9 @@ u32 fn_802158B4(f32);
 f32 fn_802AF870(f32);
 f32 fn_802AF8D0(void *, f32);
 f32 fn_802AF9B0(s32 *, f32);
-#define VOL_U16(x) ((x) <= lbl_80575184 ? 0 : (fn_802158B4(lbl_805751B0 * (x)) < 0xFFFF ? fn_802158B4(lbl_805751B0 * (x)) : 0xFFFF))
+static inline u16 VolToU16(f32 x) {
+    return x <= lbl_80575184 ? 0 : (fn_802158B4(lbl_805751B0 * x) < 0xFFFF ? fn_802158B4(lbl_805751B0 * x) : 0xFFFF);
+}
 
 static inline f32 ClampF32(f32 x, f32 lo, f32 hi) {
     if (x > hi) {
@@ -1626,6 +1628,141 @@ void fn_802AE150(void *arg0, f32 *arg1, f32 *arg2, f32 farg0, f32 farg1) {
     }
     *arg2 += 1.0f;
 }
+
+M2C_UNK fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
+    M2C_UNK fn_802939F0();
+    s32 fn_80294240();
+    u8 *self = arg0;
+    u16 *out = arg3;
+    u16 *aux = arg4;
+    struct { s32 type; u8 a; u8 b; } mode;
+    f32 send[4];
+    f32 sendOut[4];
+    f32 x, y;
+    f32 v8, vc, v10, v14, v18, v1c;
+    f32 a0, a1, a2, a3;
+    f32 l0, r0, l1, r1, l2, r2;
+    f32 L, R, front, rear, center, sub, ofs;
+    f32 gain, g0, g1, g2, g3;
+    u32 flags;
+    s32 i;
+
+    gain = lbl_80575184;
+    g0 = gain; g1 = gain; g2 = gain; g3 = gain;
+    flags = M2C_FIELD(self, u32 *, 0xBC);
+    if (flags & 1) {
+        gain = M2C_FIELD(self, f32 *, 0xC0);
+        g0 = M2C_FIELD(self, f32 *, 0xC4);
+        g1 = M2C_FIELD(self, f32 *, 0xC8) + M2C_FIELD(self + idx * 0x18, f32 *, 0x3C);
+        if (g1 < g3) {
+            g1 = g3;
+        }
+        g2 = M2C_FIELD(self, f32 *, 0xCC);
+        g3 = M2C_FIELD(self, f32 *, 0xD0);
+    }
+    a0 = gain * ClampF32(g0, lbl_80575184, lbl_80575180);
+    a1 = gain * ClampF32(g1, lbl_80575184, lbl_80575180);
+    a2 = gain * ClampF32(g2, lbl_80575184, lbl_80575180);
+    a3 = gain * ClampF32(g3, lbl_80575184, lbl_80575180);
+    for (i = 0; i < 4; i++) {
+        send[i] = (flags & (2 << i)) ? M2C_FIELD(self, f32 *, 0xD4 + i * 4) : lbl_80575184;
+    }
+    mode.type = 0;
+    mode.a = 0;
+    mode.b = 0;
+    switch (M2C_FIELD(self, u32 *, 0xF8)) {
+    case 0: mode.type = 0; break;
+    case 1: mode.type = 0; mode.a = 1; break;
+    case 2: mode.type = 0; mode.a = 1; mode.b = 1; break;
+    case 3: mode.type = 1; break;
+    case 4: mode.type = 1; mode.a = 1; break;
+    case 5: mode.type = 1; mode.a = 1; mode.b = 1; break;
+    case 6: mode.type = 2; break;
+    case 7: mode.type = 2; mode.a = 1; break;
+    case 8: mode.type = 2; mode.a = 1; mode.b = 1; break;
+    default: mode.type = 0; break;
+    }
+    if (M2C_FIELD(self, s32 *, 0x8C) > 1 && M2C_FIELD(self, s32 *, 0xF4) == 1) {
+        x = M2C_FIELD(self, f32 *, 0xAC) + M2C_FIELD(self + idx * 0x18, f32 *, 0x34);
+        y = M2C_FIELD(self, f32 *, 0xB0) + M2C_FIELD(self + idx * 0x18, f32 *, 0x38);
+        if (arg1 == 0) {
+            L = fn_802AF8D0(&mode, x);
+            R = lbl_80575184;
+        } else if (arg1 == 1) {
+            L = lbl_80575184;
+            R = fn_802AF8D0(&mode, -x);
+        }
+        front = fn_802AF9B0((s32 *) &mode, y);
+        rear = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - y);
+    } else {
+        ofs = lbl_80575184;
+        if (M2C_FIELD(self, s32 *, 0x8C) == 2) {
+            if (arg1 == 0) {
+                ofs = lbl_805751A8;
+            }
+            if (arg1 == 1) {
+                ofs = lbl_80575180;
+            }
+        }
+        if (fn_80294240(fn_802939F0()) == 2) {
+            fn_802AE150(self, &x, &y, M2C_FIELD(self, f32 *, 0xAC) + ofs + M2C_FIELD(self + idx * 0x18, f32 *, 0x34),
+                        M2C_FIELD(self, f32 *, 0xB0) + M2C_FIELD(self + idx * 0x18, f32 *, 0x38));
+        } else {
+            x = M2C_FIELD(self, f32 *, 0xAC) + ofs + M2C_FIELD(self + idx * 0x18, f32 *, 0x34);
+            y = M2C_FIELD(self, f32 *, 0xB0) + M2C_FIELD(self + idx * 0x18, f32 *, 0x38);
+        }
+        L = fn_802AF8D0(&mode, x);
+        R = fn_802AF8D0(&mode, -x);
+        front = fn_802AF9B0((s32 *) &mode, y);
+        rear = fn_802AF9B0((s32 *) &mode, lbl_805751A0 - y);
+    }
+    sub = fn_802AF870(lbl_805751AC);
+    center = lbl_80575190 * (L + R);
+    switch (fn_80294240(fn_802939F0())) {
+    case 0:
+        l0 = a0 * L; r0 = a0 * R; v1c = lbl_80575184;
+        l1 = a1 * L; r1 = a1 * R; v18 = lbl_80575184;
+        l2 = a2 * L; r2 = a2 * R; v14 = lbl_80575184;
+        v10 = a3 * L; vc = a3 * R; v8 = lbl_80575184;
+        break;
+    case 3:
+        l0 = r0 = a0 * center; v1c = lbl_80575184;
+        l1 = r1 = a1 * center; v18 = lbl_80575184;
+        l2 = r2 = a2 * center; v14 = lbl_80575184;
+        v10 = vc = a3 * center; v8 = lbl_80575184;
+        break;
+    case 1:
+        l0 = a0 * (L * front); r0 = a0 * (R * front); v1c = a0 * (sub * rear);
+        l1 = a1 * (L * front); r1 = a1 * (R * front); v18 = a1 * (sub * rear);
+        l2 = a2 * (L * front); r2 = a2 * (R * front); v14 = a2 * (sub * rear);
+        v10 = a3 * (L * front); vc = a3 * (R * front); v8 = a3 * (sub * rear);
+        break;
+    case 2:
+        l0 = a0 * (L * front); r0 = a0 * (R * front); v1c = a0 * (L * rear); v10 = a0 * (R * rear);
+        l1 = a1 * (L * front); r1 = a1 * (R * front); v18 = a1 * (L * rear); vc = a1 * (R * rear);
+        l2 = a2 * (L * front); r2 = a2 * (R * front); v14 = a2 * (L * rear); v8 = a2 * (R * rear);
+        break;
+    }
+    for (i = 0; i < 4; i++) {
+        sendOut[i] = center * send[i];
+    }
+    out[0] = VOL_U16(l0);
+    out[1] = VOL_U16(r0);
+    out[2] = VOL_U16(v1c);
+    out[3] = VOL_U16(l1);
+    out[4] = VOL_U16(r1);
+    out[5] = VOL_U16(v18);
+    out[6] = VOL_U16(l2);
+    out[7] = VOL_U16(r2);
+    out[8] = VOL_U16(v14);
+    out[9] = VOL_U16(v10);
+    out[10] = VOL_U16(vc);
+    out[11] = VOL_U16(v8);
+    for (i = 0; i < 4; i++) {
+        aux[i] = VOL_U16(sendOut[i]);
+    }
+}
+
 #pragma fp_contract reset
 void fn_802AEEA0(void *arg0, u32 arg1, u32 arg2) {
     s32 fn_80295060(void *, u32, u32);
