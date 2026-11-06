@@ -29363,7 +29363,7 @@ s32 tbl=(s32)lbl_803BE200;
 fn_8018D934(arg0);
 M2C_FIELD(arg0,void **,0x10)=lbl_803FE050;
 M2C_FIELD(arg0,void **,0x34)=lbl_803FE050+0x38;
-M2C_FIELD(arg0,s32 *,0x68)=tbl;
+M2C_FIELD(arg0,const s32 **,0x68)=&((const s32 *)tbl)[0];
 M2C_FIELD(arg0,s32 *,0x6C)=5;
 M2C_FIELD(arg0,s32 *,0x70)=tbl+0x8C;
 M2C_FIELD(arg0,s32 *,0x74)=0x39;
@@ -30792,7 +30792,6 @@ M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
 
 #pragma push
-#pragma global_optimizer off
 void *fn_8012AB4C(void *arg0) {
 M2C_UNK fn_8018D934();extern const u8 lbl_803BE940[];extern u8 lbl_803FE3B8[];
 const u8 *tbl=lbl_803BE940;
