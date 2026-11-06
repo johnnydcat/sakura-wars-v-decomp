@@ -28186,9 +28186,9 @@ extern "C" void fn_800DEBEC(void *arg0) {
 }
 #pragma global_optimizer reset
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 extern "C" void fn_800DECD8(void *arg0) {
- s32 j, i, id;
+ s32 i, id;
  u32 shift;
  void *list;
  for(i=0;i<5;i++){
@@ -28198,11 +28198,11 @@ extern "C" void fn_800DECD8(void *arg0) {
  else id=M2C_FIELD(fn_800D85C8(list,M2C_FIELD(list,s32 *,0x1c)),s32 *,0x14);
  if(i!=id) M2C_FIELD(arg0,VSwitch **,0x58)->v05(i+1);
  }
- for(j=0;j<5;j++) M2C_FIELD(arg0,VSwitch **,0x58)->v05(j+11);
+ for(i=0;i<5;i++) M2C_FIELD(arg0,VSwitch **,0x58)->v05(i+11);
  M2C_FIELD(arg0,VSwitch **,0x58)->v05(40);
  M2C_FIELD(arg0,VSwitch **,0x58)->v05(41);
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_800DEDC4(void *arg0) {
     void fn_800DF420(void *);
     void *list;
@@ -33575,16 +33575,16 @@ void fn_800EC114(void *arg0) {
     M2C_UNK fn_8039E338(void *, void *, void *);
     s32 sp8[4];
     void *m;
-    u64 saved;
+    void *ptr2;
     void *ptr;
     void *temp_r4;
-    void *self = arg0;
+    u64 saved;
 
-    if (M2C_FIELD(self, s32 *, 0x44) != 0) {
+    if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
         fn_8000FC28();
         fn_8000FCF8();
-        fn_8001A974(M2C_FIELD(self, s32 *, 0x44));
-        fn_8001AAF0(M2C_FIELD(self, s32 *, 0x44));
+        fn_8001A974(M2C_FIELD(arg0, s32 *, 0x44));
+        fn_8001AAF0(M2C_FIELD(arg0, s32 *, 0x44));
         ptr = lbl_805709A0;
         temp_r4 = M2C_FIELD(ptr, void **, 0x120);
         saved = M2C_FIELD(temp_r4, u16 *, 0x42);
@@ -33601,9 +33601,9 @@ void fn_800EC114(void *arg0) {
         M2C_FIELD(sp8, f32 *, 8) = lbl_80572328;
         fn_8039E338(m, m, sp8);
         fn_80362968(lbl_805709A0);
-        self = lbl_805709A0;
-        fn_80362BB0(self);
-        M2C_FIELD(M2C_FIELD(self, void **, 0x120), u16 *, 0x42) = saved & 0xFFFF;
+        ptr2 = lbl_805709A0;
+        fn_80362BB0(ptr2);
+        M2C_FIELD(M2C_FIELD(ptr2, void **, 0x120), u16 *, 0x42) = saved & 0xFFFF;
         fn_8000FC40();
     }
 }
