@@ -30525,8 +30525,7 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
 
     if (farg1 <= lbl_80573874) {
         f32 zero = lbl_8057386C;
-        f32 one = lbl_80573868;
-        M2C_FIELD(arg0, f32 *, 0xA4) = one;
+        M2C_FIELD(arg0, f32 *, 0xA4) = lbl_80573868;
         M2C_FIELD(arg0, f32 *, 0xA8) = zero;
         M2C_FIELD(arg0, f32 *, 0xAC) = farg0;
         M2C_FIELD(arg0, f32 *, 0xB0) = farg0;
@@ -30671,7 +30670,10 @@ return fn_80377728(arg4,arg5);
 M2C_UNK fn_801C3E70(void *arg0) {
 s32 fn_801C3EDC(void*,s32,void*);
 void *p=M2C_FIELD(arg0,void**,0x48);
-M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F0C)=fn_801C3EDC(arg0,M2C_FIELD(p,s32*,4),(u8*)p+0x2EF0);
+s32 result;
+result=fn_801C3EDC(arg0,M2C_FIELD(p,s32*,4),(u8*)p+0x2EF0);
+p=M2C_FIELD(arg0,void**,0x48);
+M2C_FIELD(p,s32*,0x2F0C)=result;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F14)=0;
 p=M2C_FIELD(arg0,void**,0x48);
 if(M2C_FIELD(p,s32*,0x2F0C)) M2C_FIELD(p,s32*,0x2F18)=M2C_FIELD(p,s32*,0x2EF0);
@@ -31301,22 +31303,15 @@ owned=M2C_FIELD(arg0,DelObj **,0x7C); if(owned) {delete owned; M2C_FIELD(arg0,vo
 #pragma use_lmw_stmw reset
 
 s32 fn_801C5910(void *arg0) {
-    s32 temp_r0;
     void *temp_r3;
+    s32 v;
 
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x50) != 0) {
-        goto decomp_shared_return;
-    }
+    if (M2C_FIELD(arg0, s32 *, 0x50) != 0) return 0;
     temp_r3 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 4);
-    if (temp_r3 == NULL) {
-        return 0;
-    }
-    temp_r0 = M2C_FIELD(temp_r3, s32 *, 0x3F8);
-    if ((temp_r0 >= 5) && (temp_r0 <= 9)) {
-        return 1;
-    }
-    decomp_shared_return:
-return 0;
+    if (temp_r3 == 0) return 0;
+    v = M2C_FIELD(temp_r3, s32 *, 0x3F8);
+    if (5 <= v && v <= 9) return 1;
+    return 0;
 }
 
 #pragma global_optimizer on
