@@ -1,6 +1,8 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+extern const s32 lbl_803C22B0[16][7];
+extern const char lbl_803C2470[];
 
 typedef void ActorUpdateReturn;
 extern s8 lbl_8056FFD8;
@@ -18156,6 +18158,47 @@ extern "C" void fn_801C16CC(ActorVt *arg0, s32 arg1) {
         arg0->v49();
     }
 }
+
+#pragma dont_inline off
+s32 fn_801C173C(void *arg0) {
+extern const f32 lbl_80573860, lbl_80573830;
+s32 fn_80007BA4(void);
+s16 n; s32 check; s32 result;
+n = M2C_FIELD(arg0,s16*,0x6C);
+if(n < 1) check=0;
+else { s16 value=M2C_FIELD(arg0,s16*,0x6E); f32 max=fn_80381560(n); f32 ratio=fn_80381560(value)/max;
+if(ratio>lbl_80573860) ratio=lbl_80573860;
+if(ratio<lbl_80573830) ratio=lbl_80573830;
+check=ratio<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0xA8); }
+if(check) {result=M2C_FIELD(M2C_FIELD(arg0,void**,0x238),s32*,0x28); if(result>=0)return result;}
+result=M2C_FIELD(M2C_FIELD(arg0,void**,0x238),s32*,0x24); if(result>=0)return result;
+if(isUnset(M2C_FIELD(arg0,s32*,0x94))) {
+n = M2C_FIELD(arg0,s16*,0x6C);
+if(n < 1) check=0;
+else { s16 value=M2C_FIELD(arg0,s16*,0x6E); f32 max=fn_80381560(n); f32 ratio=fn_80381560(value)/max;
+if(ratio>lbl_80573860) ratio=lbl_80573860;
+if(ratio<lbl_80573830) ratio=lbl_80573830;
+check=ratio<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0xA8); }
+if(check) return 1;
+if(M2C_FIELD(arg0,s32*,0x94)==1) {
+#pragma cplusplus on
+if(((ActorVt*)arg0)->v37(0,1,1)||((ActorVt*)arg0)->v38(0,1,1)) return 2;
+#pragma cplusplus reset
+return 0;}
+result=fn_80007BA4(); return ((s32)~((result-2)|(2-result))>>31)&2;
+}
+if(Actor_IsType3(M2C_FIELD(arg0,s32*,0x94))) {
+n = M2C_FIELD(arg0,s16*,0x6C);
+if(n < 1) check=0;
+else { s16 value=M2C_FIELD(arg0,s16*,0x6E); f32 max=fn_80381560(n); f32 ratio=fn_80381560(value)/max;
+if(ratio>lbl_80573860) ratio=lbl_80573860;
+if(ratio<lbl_80573830) ratio=lbl_80573830;
+check=ratio<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0xA8); }
+if(check)return 1; return 0;
+}
+return 0;
+}
+
 #pragma cplusplus reset
 
 void fn_801C19C8(void *arg0, s32 arg1) {
