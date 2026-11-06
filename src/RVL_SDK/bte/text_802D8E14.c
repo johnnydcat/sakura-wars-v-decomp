@@ -2538,13 +2538,13 @@ void fn_802E505C(s32 arg0) {
     u8 state = lbl_804D8ED8[0x564];
     u8 *p;
     u8 *q;
-    u8 status;
+    s32 status;
 
     if (state >= 4) return;
     p = lbl_804D8ED8 + state * 0x22;
     if (arg0 == 0) {
         status = 4;
-        p[0x4EC] = 4;
+        p[0x4EC] = 4U;
     } else {
         status = 5;
     }
@@ -2910,10 +2910,10 @@ void fn_802E9950(void *arg0) {
 #pragma dont_inline on
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
- u8 status=arg0[0];
  u16 handle;
- handle=arg0[1];
- handle+=(arg0[2]<<8);
+ u8 status;
+ status=arg0[0];
+ handle=arg0[1]+(arg0[2]<<8);
  M2C_FIELD(&spec,u8*,0)=arg0[3];
  M2C_FIELD(&spec,u8*,1)=arg0[4];
  spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
@@ -4030,12 +4030,13 @@ u32 fn_802F0FBC(u32 arg0) {
     u8 *p = base + arg0 * 0x34;
     u16 handle;
     u8 one = 1;
-    u32 zero = 0;
+    u32 zero;
     u32 idx;
 
     if (p[0x10] != 0) {
         return 9;
     }
+    zero = 0;
     M2C_FIELD(p, u16 *, 0x14) = zero;
     M2C_FIELD(p, u16 *, 0x16) = zero;
     M2C_FIELD(p, u16 *, 0x1A) = 0x100;
@@ -4433,7 +4434,7 @@ u8 *fn_802F5348(void *arg0) {
 }
 
 #pragma push
-#pragma scheduling on
+#pragma scheduling 7400
 void fn_802F541C(void *arg) {
     M2C_UNK fn_802D8E00(void *);
     M2C_UNK fn_802D5CB0(s32);
@@ -4539,8 +4540,8 @@ void fn_802F5708(void *arg0,u16 arg1,s32 arg2,u16 arg3,u16 arg4) {
  if(!p) {
   if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB28);
  } else {
-  p[0x14]=arg1; p[0x15]=arg1>>8;
   q=p+0x16;
+  p[0x14]=arg1; p[0x15]=arg1>>8;
   if((u16)len>=2U) { *q++=arg3; *q++=arg3>>8; }
   if((u16)len>=4U) { *q++=arg4; *q++=arg4>>8; }
   fn_802F3974(arg0,0,p);
