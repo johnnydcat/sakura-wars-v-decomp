@@ -16743,6 +16743,7 @@ void fn_801A694C(void *arg0) {
     }
 }
 
+#pragma optimization_level reset
 #pragma opt_strength_reduction reset
 void fn_801A6A88(void *arg0) {
     extern void *lbl_8056FFBC;
