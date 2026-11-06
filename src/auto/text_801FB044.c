@@ -218,7 +218,6 @@ s32 fn_801FB884(void *arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
-#pragma peephole off
 void fn_801FBC30(void *arg0) {
  s32 fn_801E9438(s32,s32);
  void fn_8000CD34(s32,s32,s32);
