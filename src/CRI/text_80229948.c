@@ -14171,6 +14171,7 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 i;
     s32 diff;
     f32 v;
+    f32 maximum=255.0f;
 
     r9 = (u8 *)arg3;
     r10 = (u8 *)arg3 + 0x1000;
@@ -14193,12 +14194,12 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
         r11 += 0x10;
     }
     diff = arg2 - arg1;
-    v = 255.0f / (f32)diff;
+    v = maximum / (f32)diff;
     p = (u8 *)arg3;
     if (arg0 == 1) {
         for (i = 0; i < 0x100; i++) {
             if (i < arg1) {
-                M2C_FIELD(p, f32 *, 0x0) = 255.0f;
+                M2C_FIELD(p, f32 *, 0x0) = maximum;
             } else if (i > arg2) {
                 M2C_FIELD(p, f32 *, 0x0) = 0.0f;
             } else {
@@ -14211,7 +14212,7 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
             if (i < arg1) {
                 M2C_FIELD(p, f32 *, 0x0) = 0.0f;
             } else if (i > arg2) {
-                M2C_FIELD(p, f32 *, 0x0) = 255.0f;
+                M2C_FIELD(p, f32 *, 0x0) = maximum;
             } else {
                 M2C_FIELD(p, f32 *, 0x0) = v * (f32)(i - arg1);
             }
