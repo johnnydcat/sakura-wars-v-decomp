@@ -2902,6 +2902,56 @@ M2C_UNK fn_80360774(void *arg0) {
     fn_8036050C(arg0, -1, x, y, h2, w);
 }
 
+s32 fn_80360928(void *arg0,s32 arg1,s32 arg2) {
+f32 fn_80381560(s32);
+extern const f32 lbl_8057563C;
+f32 x,y,width,height,start,end,span;
+u32 value,columns;
+s32 first,last;
+u16 flags;
+if(M2C_FIELD(arg0,s32*,0x1F8)) {
+value=((u32 (*)(void*,s32))fn_80360324)(arg0,arg2);
+x=fn_80381560(M2C_FIELD(arg0,s32*,0x214));
+y=fn_80381560(M2C_FIELD(arg0,s32*,0x218));
+span=fn_80381560(M2C_FIELD(arg0,s32*,0x20C));
+columns=M2C_FIELD(arg0,u32*,0x20C);
+last=value/columns;
+width=M2C_FIELD(arg0,f32*,0x220)*span;
+first=M2C_FIELD(arg0,u32*,0x208)/columns;
+height=(f32)M2C_FIELD(arg0,s32*,0x21C);
+start=M2C_FIELD(arg0,f32*,0x220)*fn_80381560(M2C_FIELD(arg0,u32*,0x208)%columns);
+end=M2C_FIELD(arg0,f32*,0x220)*fn_80381560(value%columns);
+flags=M2C_FIELD(arg0,u16*,0x1F4);
+if(flags&0x40) {start*=lbl_8057563C;end*=lbl_8057563C;width*=lbl_8057563C;}
+if(flags&0x20) {
+if(first==last) {
+fn_803603D8(arg0,arg1,x+start,height*(f32)first+y,x+end,height*(f32)(first+1)+y);
+} else if(last-first==1) {
+fn_803603D8(arg0,arg1,x+start,height*(f32)first+y,x+width,height*(f32)(first+1)+y);
+fn_803603D8(arg0,arg1,x,height*(f32)last+y,y+end,height*(f32)(last+1)+y);
+} else {
+fn_803603D8(arg0,arg1,x+start,height*(f32)first+y,x+width,height*(f32)(first+1)+y);
+fn_803603D8(arg0,arg1,x,height*(f32)(first+1)+y,x+width,height*(f32)last+y);
+fn_803603D8(arg0,arg1,x,height*(f32)last+y,y+end,height*(f32)(last+1)+y);
+}
+} else {
+if(first==last) {
+fn_803603D8(arg0,arg1,height*(f32)first+x,y+start,height*(f32)(first+1)+x,y+end);
+} else if(last-first==1) {
+fn_803603D8(arg0,arg1,height*(f32)first+x,y+start,height*(f32)(first+1)+x,y+width);
+fn_803603D8(arg0,arg1,height*(f32)last+x,y,height*(f32)(last+1)+x,y+end);
+} else {
+fn_803603D8(arg0,arg1,height*(f32)first+x,y+start,height*(f32)(first+1)+x,y+width);
+fn_803603D8(arg0,arg1,height*(f32)(first+1)+x,y,height*(f32)last+x,y+width);
+fn_803603D8(arg0,arg1,height*(f32)last+x,y,height*(f32)(last+1)+x,y+end);
+}
+}
+M2C_FIELD(arg0,u32*,0x208)=value;
+M2C_FIELD(arg0,u32*,0x228)=value/M2C_FIELD(arg0,u32*,0x20C);
+return value;
+}return 0;
+}
+
 #pragma dont_inline reset
 void fn_80360E08(void) {
     M2C_UNK fn_8039F204();
