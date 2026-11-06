@@ -4,7 +4,7 @@ void *fn_803AF448(void *);
 void fn_8037D0E8(void *,s32);
 void *fn_803ACD98(void *,const char *,s32,s32);
 s32 strlen(const char *);
-extern char lbl_803E891C[],lbl_8056F0E0[];
+extern char lbl_803E891C[12],lbl_8056F0E0[8];
 #pragma push
 #pragma dont_inline off
 static inline void ReleaseValue79(void *node) {
@@ -445,6 +445,47 @@ extern "C" void fn_80079CF0(void *arg0) {
         M2C_FIELD(arg0, void **, 0x224) = NULL;
     }
 }
+
+#pragma global_optimizer off
+#pragma dont_inline off
+extern "C" void fn_80079D74(void *arg0,void *arg1,const char *arg2) {
+void fn_80090B48(void *,s32); void fn_80093760(void *,void *);
+void *group,*node,*item;
+group=AppendGroup79(arg1,arg2);
+AppendInt79(group,(u8)M2C_FIELD(arg0,u32*,4));
+AppendInt79(group,M2C_FIELD(arg0,s32*,148));
+AppendInt79(group,M2C_FIELD(arg0,s32*,152));
+AppendInt79(group,M2C_FIELD(arg0,s32*,156));
+AppendInt79(group,M2C_FIELD(arg0,s32*,160));
+AppendInt79(group,M2C_FIELD(arg0,s32*,164));
+AppendInt79(group,M2C_FIELD(arg0,s32*,168));
+AppendInt79(group,M2C_FIELD(arg0,s32*,172));
+AppendInt79(group,M2C_FIELD(arg0,s32*,176));
+fn_80090B48(group,M2C_FIELD(arg0,s32*,0xB8));
+fn_80090B48(group,M2C_FIELD(arg0,s32*,0xBC));
+fn_80090B48(group,M2C_FIELD(arg0,s32*,0xC0));
+if(M2C_FIELD(arg0,void**,0xB4)) fn_80093760(M2C_FIELD(arg0,void**,0xB4),group);
+for(item=(void*)fn_80079A30(arg0,-1);item;item=(void*)fn_80079A64(arg0,(s32)item,-1)) {
+switch(M2C_FIELD(item,s32*,0xA0)) {
+case 2:
+node=AppendGroup79(group,lbl_8056F0E0);
+AppendInt79(node,M2C_FIELD(item,s32*,180));
+AppendInt79(node,M2C_FIELD(item,s32*,184));
+AppendInt79(node,M2C_FIELD(item,s32*,188));
+AppendInt79(node,M2C_FIELD(item,s32*,192));
+AppendFloat79(node,M2C_FIELD(item,void**,0xE4)?M2C_FIELD(M2C_FIELD(item,void**,0xE4),f32*,0x3C):lbl_805718EC);
+break;
+case 3:
+node=AppendGroup79(group,lbl_803E891C);
+AppendInt79(node,M2C_FIELD(item,s32*,0xC0));
+AppendInt79(node,M2C_FIELD(item,s32*,0xB8)!=0);
+break;
+}
+}
+}
+#pragma dont_inline reset
+#pragma global_optimizer reset
+
 #pragma cplusplus reset
 
 void fn_8007A490(void *arg0) {
