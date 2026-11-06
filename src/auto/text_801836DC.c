@@ -1,6 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline void *ActorSelectionBA068(void *base, s32 slot) { return (u8 *)base + slot * 8 + 0x554; }
 static inline s32 StageHasPending193BB0(void *stage) {
     s32 active=0;
     if(M2C_FIELD(stage,s32*,4)!=0 || M2C_FIELD(stage,s32*,8)!=0)active=1;
@@ -22487,9 +22488,9 @@ extern "C" void fn_801BA068(void *arg0) {
     extern const char lbl_803C3550[];
     extern void *lbl_8056FF88;
     struct Sub14Vt { u8 pad[4]; virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0; };
+    void *obj;
     void *actor;
     void *cfg;
-    void *obj;
     s32 slot;
     void *res;
     void *p;
@@ -22602,8 +22603,7 @@ extern "C" void fn_801BA068(void *arg0) {
         ((Sub14Vt *)((u8 *)obj + 0x14))->v03(mode, 1);
         if (M2C_FIELD(arg0, s32 *, 0x4C) == 1 && slot >= 0) {
             s32 st;
-            res = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), u8 **, 0x238) + slot * 8;
-            p = (u8 *)res + 0x554;
+            p = (u8 *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), u8 **, 0x238) + slot * 8 + 0x554;
             st = fn_8019F8C0((u8 *)arg0 + 0x34);
             if (p && st != 0x15 && st != 0x16) {
                 fn_801A2CF0(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0, M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
@@ -28752,6 +28752,16 @@ height=M2C_FIELD(actor,f32*,0x264);M2C_FIELD(lbl_8056FFBC,f32*,0x78)-=height;
 if(fn_801CA40C(actor,(f32*)((u8*)lbl_8056FFBC+0x74))){fn_80174E6C(capsule,-1);fn_80174E6C(query,-1);return 0;}
 fn_80174E6C(capsule,-1);fn_80174E6C(query,-1);return 1;
 }
+
+s32 fn_801CAD48(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
+    (void) arg0;
+    (void) arg1;
+    (void) arg2;
+    (void) arg3;
+    (void) arg4;
+    return 1;
+}
+
 #pragma pop
 
 #pragma push
