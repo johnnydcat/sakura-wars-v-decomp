@@ -22755,6 +22755,37 @@ if(M2C_FIELD(arg0,s32*,0x6C)<0) M2C_FIELD(arg0,s32*,0x6C)=0;
 
 #pragma dont_inline off
 #pragma global_optimizer off
+static inline s32 CriReleaseFrame_8027A3B4(void *input, void *arg1, s32 *arg2) {
+ u8 *frame=arg1;
+ void *arg0=input;
+ s32 *slot=arg2;
+ s32 status,result;
+ s32 i;
+ u8 *p;
+ if(M2C_FIELD(arg0,s32 *,0x68)==2) {
+ frame=CriFindFrameById(arg0,*slot);
+ if(frame==0) { status=fn_80272BE8((s32)arg0,0xFF000F1F);goto checked; }
+ slot=(s32*)CriFindFrameSlot(arg0,frame);
+ } else {
+ slot=(s32*)(frame-8);
+ if(*slot!=1) {status=fn_80272BE8((s32)arg0,0xFF000F0E);goto checked;}
+ frame=CriFindFrameForBuffer(arg0,frame);
+ if(M2C_FIELD(arg0,void **,0x27F4)!=frame) {status=fn_80272BE8((s32)arg0,0xFF000F0F);goto checked;}
+ }
+ status=0;
+ checked:
+ if(status) return status;
+ else {
+ *slot=0;
+ if(frame) {
+ if(M2C_FIELD(frame,s32 *,0)==4) M2C_FIELD(frame,s32 *,0)=3;
+ else M2C_FIELD(frame,s32 *,0)=0;
+ M2C_FIELD(frame,s32 *,0x64)=-1;
+ }
+ result=0;
+ }
+ return result;
+}
 s32 fn_8027A3B4(void *input, void *arg1, s32 *arg2) {
  M2C_UNK fn_80272DCC(M2C_UNK *);
  M2C_UNK fn_80272DD0(M2C_UNK *);
