@@ -25,18 +25,19 @@ typedef struct WudPatchData { u8 header[8]; u8 data[1]; } WudPatchData;
 typedef struct WudPatchBlock { u8 pad[0xE8]; u8 data[256]; } WudPatchBlock;
 typedef struct WudCommand7200 { u32 command; u8 data[22]; u16 length; s32 buffer; u16 size; u16 pad22; u32 address; u32 unk28; void (*callback)(s32,s32); } WudCommand7200;
 extern u8 lbl_80570388[4], lbl_8057038C[4];
-static inline void CalcFrameAddrB500(u8 *obj, u32 base, u32 *top, u32 *bottom) {
-    u32 stride = M2C_FIELD(obj, u8 *, 0x2C) << 5;
+static inline void CalcFrameAddrB500(u32 stride, u16 y, s32 mode, u16 x, u32 base, u16 odd, u32 *top, u32 *bottom) {
     u32 addr;
+    u32 addr2;
     u32 tmp;
-    addr = stride * M2C_FIELD(obj, u16 *, 0xE) + (base + ((M2C_FIELD(obj, u16 *, 0x16) << 1) & ~0x1F));
+    addr = stride * y + (base + ((x << 1) & ~0x1F));
     *top = addr;
-    if (M2C_FIELD(obj, s32 *, 0x20) == 0) {
-        *bottom = addr;
+    if (mode == 0) {
+        addr2 = addr;
     } else {
-        *bottom = addr + stride;
+        addr2 = addr + stride;
     }
-    if (M2C_FIELD(obj, u16 *, 0xA) % 2 == 1) {
+    *bottom = addr2;
+    if (odd % 2 == 1) {
         tmp = *top;
         *top = *bottom;
         *bottom = tmp;
@@ -5510,6 +5511,8 @@ s32 fn_802D3A00(void *arg0,void *arg1) {
  return 1;
 }
 
+#pragma dont_inline off
+#pragma global_optimizer off
 s32 fn_802D3AA0(char *arg0,char *arg1,void *arg2) {
 s32 fn_802D3DA0(char*,char*);
 u32 fn_802D4020(void*,u32,u8*,u32);
@@ -5535,11 +5538,11 @@ if(n==0) r=0;
 else {
 e=table+n*12; p2=base+(M2C_FIELD(e,u32*,0)&0xFFFFFF);
 r=fn_802D4020(arg0,M2C_FIELD(e,u32*,4),buf,128);
-if(r!=128) { buf[r]='/'; start=r+1; left=128-start; dst=buf+start; remaining=left; src=(s8*)p2; while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; } r=start+(left-remaining); }
+r=AppendArchivePath(buf,r,(s8*)p2,128);
 }
-if(r!=128) { buf[r]='/'; start=r+1; left=128-start; dst=buf+start; remaining=left; src=(s8*)p1; while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; } r=start+(left-remaining); }
+r=AppendArchivePath(buf,r,(s8*)p1,128);
 }
-if(r!=128) { buf[r]='/'; start=r+1; left=128-start; dst=buf+start; remaining=left; src=(s8*)p0; while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; } r=start+(left-remaining); }
+r=AppendArchivePath(buf,r,(s8*)p0,128);
 }
 if(r==128) buf[127]=0;
 else if(M2C_FIELD(table,u32*,current*12)&0xFF000000) {
@@ -5556,7 +5559,7 @@ M2C_FIELD(arg2,u32*,4)=M2C_FIELD(e,u32*,4);
 M2C_FIELD(arg2,u32*,8)=M2C_FIELD(e,u32*,8);
 return 1;
 }
-
+#pragma global_optimizer reset
 s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
  u8 *table=M2C_FIELD(arg0,u8**,4);
  s32 offset;
@@ -6155,8 +6158,8 @@ void fn_802D5750(void) {
  fn_802D5530(2,0x294,0x2D,base+0x1C78);
  fn_802D5530(3,0x708,0x1E,base+0x9298);
  fn_802D5530(4,0x2000,9,base+0x166F0);
- base[0x28A7E]=0; base[0x28A7F]=1; base[0x28A80]=2;
- base[0x28A81]=3; base[0x28A82]=4; base[0x28A87]=5;
+ for(i=0;i<5;i++) base[0x28A7E + i]=i;
+ base[0x28A87]=5;
 }
 
 void fn_802D5A00(void *arg0) {
