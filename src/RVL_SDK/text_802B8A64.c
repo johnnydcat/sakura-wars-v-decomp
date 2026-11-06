@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+typedef struct ReverbTables { u32 delay[8][3]; f32 gain[8][3]; u32 filter[6][8]; } ReverbTables;
 extern const f32 lbl_80575348, lbl_8057534C, lbl_80575360, lbl_80575370;
 extern const f64 lbl_80575368;
 s32 fn_802158B4(f32);
@@ -3553,11 +3554,12 @@ u8 *p=lbl_804A6CD0[(u8)chan];
 s32 level;
 s32 old=M2C_FIELD(p,s32*,0x840);
 u8 *q;
+u16 buttons;
 void (*callback)(s32,s32);
 fn_802CC980((s32)lbl_80417CF8);
 level=OSDisableInterrupts();
 if(!M2C_FIELD(p,s32*,0x8DC)) { OSRestoreInterrupts(level);return; }
-M2C_FIELD(p,s32*,0x840)=(s32)(data[3]&2)>>1;
+M2C_FIELD(p,s32*,0x840)=(data[3]&2)/2;
 M2C_FIELD(p,s32*,0x844)=data[3]&1;
 p[0x84D]=(data[3]>>4)&15;
 p[0x84E]=0;
@@ -3601,9 +3603,10 @@ if(M2C_FIELD(p,void**,0x850)) {
  M2C_FIELD(p,void**,0x850)=NULL;
 }
 q=lbl_804A6CD0[(u8)chan];
-memcpy(out,q+(q[0x8C8]==0)*0x60+0xA0,0x60);
-M2C_FIELD(out,u16*,0)=((data[1]|data[2]<<8)&0x9F1F)|(M2C_FIELD(out,u16*,0)&0x6000);
-if(out[0x28]!=p[0x8C1]) { out[0x28]=p[0x8C1];out[0x29]=-4; }
+memcpy(out,q+((u32)__cntlzw(q[0x8C8])>>5)*0x60+0xA0,0x60);
+buttons=data[1]; buttons|=data[2]<<8; buttons&=0x9F1F;
+M2C_FIELD(out,u16*,0)=buttons|(M2C_FIELD(out,u16*,0)&0x6000);
+if(out[0x28]!=p[0x8C1]) { out[0x28]=p[0x8C1];M2C_FIELD(out,s8*,0x29)=-4; }
 callback=M2C_FIELD(p,void (**)(s32,s32),0x89C);
 if(callback && p[0x8C0]) {
  callback(chan,0);
