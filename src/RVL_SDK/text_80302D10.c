@@ -6709,7 +6709,7 @@ s32 fn_8030F420(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 other
 s32 fn_8030F520(const char *dname, void *names, u32 *num) {
 extern s32 hId_805705BC;
 extern s32 __fsFd_8056F7A8;
-extern M2C_UNK _isfsFuncCb[];
+extern M2C_UNK _isfsFuncCb(s32, void *);
 u32 strnlen(const char *, u32);
 void *iosAllocAligned(s32, s32, s32);
 s32 IOS_Ioctlv(s32,s32,s32,s32,void *);
