@@ -5,6 +5,13 @@ typedef union CriIntFloat80231BE4 { f64 d; u32 words[2]; } CriIntFloat80231BE4;
 extern const f64 lbl_803CB468[];
 extern const u8 lbl_803CB460[];
 extern u32 lbl_8040C3FC;
+static inline s32 adxClip16(s32 v) {
+    if ((u32)(v + 0x8000) > 0xFFFF) {
+        if (v < -0x8000) v = -0x8000;
+        else if (v > 0x7FFF) v = 0x7FFF;
+    }
+    return v;
+}
 typedef struct CriMemoryFile41178 { u8 active, state; u8 pad2[2]; s32 block, size, blocks, position, transferred, requested; u8 name[20]; s32 offset, bytes; } CriMemoryFile41178;
 extern s32 lbl_80453658[];
 extern s32 lbl_80453670[];
@@ -12296,7 +12303,7 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  u8 *base=(u8*)arg0;
  u8 *p=base;
  u8 *a,*b,*c;
- s32 i,state;
+ s32 i,k,j,state;
  u8 flags;
  void *obj;
  void **vt;
@@ -12319,7 +12326,8 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  p[1]=flags|1; }
  fn_80247510();
  }else if(arg1==0) {
- s32 j,k;
+ 
+
  for(k=0;k<(s8)base[3];p+=4,k++) {
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
@@ -23835,9 +23843,10 @@ M2C_FIELD(state,s32*,8)=0xC0;return 0;
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 s64 fn_80276C7C(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s64 *arg5, s32 arg6) {
  s64 value, result, offset;
- s32 maximum, delta, previous, extra, oldCount, oldExtra;
+ s32 maximum, delta, previous, extra;
  s32 count=M2C_FIELD(arg2,s32*,0x14);
  if(M2C_FIELD(arg0,s64*,0x150)<0) {
  value=M2C_FIELD(arg3,s64*,0);
@@ -23860,10 +23869,10 @@ s64 fn_80276C7C(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s64 *a
  result=M2C_FIELD(arg1,s64*,0x10)-M2C_FIELD(arg0,s64*,0x150);
  result=result>0?result:0;
  if(arg4) {
- oldCount=M2C_FIELD(arg1,s32*,4);
- oldExtra=M2C_FIELD(arg1,s32*,8);
+ previous=M2C_FIELD(arg1,s32*,4);
+ extra=M2C_FIELD(arg1,s32*,8);
  M2C_FIELD(arg1,s32*,0)=0;
- M2C_FIELD(arg1,s32*,4)=oldExtra+oldCount+1;
+ M2C_FIELD(arg1,s32*,4)=extra+previous+1;
  M2C_FIELD(arg1,s32*,8)=0;
  }
  previous=M2C_FIELD(arg1,s32*,0);
@@ -23877,6 +23886,7 @@ s64 fn_80276C7C(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s64 *a
  }
  return result;
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 #pragma global_optimizer reset
