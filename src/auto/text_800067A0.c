@@ -55,6 +55,9 @@ typedef struct {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8037D0E8(void *, s32);
 extern "C" M2C_UNK fn_800A6B68(void *, s32, s32);
+extern "C" M2C_UNK fn_800A6BDC(s32, s32, Variant *);
+extern "C" void fn_80007DF4(s32);
+extern "C" void fn_8000868C(s32, s32);
 struct VarTmp08BB0 {
     Variant data;
     ~VarTmp08BB0() {
