@@ -138,7 +138,9 @@ static inline void Actor_RoundHealth(void *p) {
  s16 adjust=divisor;
  s16 rem=hp%divisor;
  if(rem)adjust=rem;
- fn_801BFED8(p,(s16)(M2C_FIELD(p,s16*,0x7E)*(s16)((s16)(hp+(divisor-adjust))/divisor)));
+ rem=(s16)(hp+(divisor-adjust));
+ rem=rem/divisor;
+ fn_801BFED8(p,(s16)(M2C_FIELD(p,s16*,0x7E)*rem));
 }
 static inline void *Actor_SubResource(void *p, s32 id) {
     void *table;
