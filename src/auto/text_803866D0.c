@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct VifStateA9C20 { s32 cl,wl,cycleSet,mode,modeSet; u32 mask; u8 selectors[16]; s32 maskSet; u32 row[4]; s32 rowSet; u32 col[4]; s32 colSet; const u8 *data; u32 size; const u8 *current,*next; s32 kind,num; u32 immediate; } VifStateA9C20;
 #pragma push
 #pragma dont_inline off
 static inline s32 UnpackBytesA9C20(s32 cl,s32 wl,s32 vn,s32 vl,s32 n) {
@@ -15464,7 +15465,7 @@ s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
-s32 out[9]; u32 rowWord,colWord,maskWord,word;
+s32 out[9]; u32 colWord,rowWord,maskWord,word;
 const u8 *p,*src; u8 *dst; s32 *values;
 s32 kind,num,valid,more,bytes,i,cl,wl,vn,vl,n,q,r,bits,rem;
 u32 hdr,low,mask;
@@ -15530,7 +15531,7 @@ low=M2C_FIELD(state,u32*,0x6C);n=M2C_FIELD(state,s32*,0x68);
 out[0]=kind&0x10000000;out[1]=kind&0x0F000000;
 vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;out[2]=vn;out[3]=vl;
 out[4]=low&0x8000;out[5]=low&0x4000;out[6]=low&1023;out[7]=(low<<2)&0xFFC;out[8]=n;
-bytes=UnpackBytesA9C20(M2C_FIELD(state,s32*,0),M2C_FIELD(state,s32*,4),vn,vl,n);
+bytes=UnpackStateBytesA9C20(state,vn,vl,n);
 switch(out[1]){
 case 0:fn_803A2EE8((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
 case 16777216:fn_803A2EFC((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
