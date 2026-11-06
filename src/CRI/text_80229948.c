@@ -6382,6 +6382,40 @@ s32 fn_8023B1D0(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
+s32 fn_8023B294(void *arg0) {
+ s32 first[2],rest[2];
+ s32 capacity,n,size,used;
+ void *stream,*vt;
+ u8 *p;
+ capacity=(32-M2C_FIELD(arg0,s32*,0xC))/8;
+ used=M2C_FIELD(arg0,s32*,0x24);
+ if(used<4) {
+ size=M2C_FIELD(arg0,s32*,0x20);
+ first[0]=M2C_FIELD(arg0,s32*,0x1C);first[1]=size;
+ if(size) {
+ rest[1]=size;
+ if(size>size-used) first[1]=size-used;
+ rest[1]-=first[1];
+ rest[0]=rest[1]==0?0:first[0]+first[1];
+ stream=M2C_FIELD(arg0,void**,4);vt=*(void**)stream;
+ M2C_FIELD(vt,void(**)(void*,s32,void*),0x20)(stream,0,first);
+ stream=M2C_FIELD(arg0,void**,4);vt=*(void**)stream;
+ M2C_FIELD(vt,void(**)(void*,s32,void*),0x1C)(stream,1,rest);
+ }
+ stream=M2C_FIELD(arg0,void**,4);vt=*(void**)stream;
+ M2C_FIELD(vt,void(**)(void*,s32,s32,void*),0x18)(stream,1,M2C_FIELD(arg0,s32*,0x18),(u8*)arg0+0x1C);
+ M2C_FIELD(arg0,s32*,0x28)=M2C_FIELD(arg0,s32*,0x1C);
+ M2C_FIELD(arg0,s32*,0x24)=M2C_FIELD(arg0,s32*,0x20);
+ }
+ n=M2C_FIELD(arg0,s32*,0x24);if(capacity<n)n=capacity;
+ switch(n) {
+case 3: p=M2C_FIELD(arg0,u8**,0x28);M2C_FIELD(arg0,u8**,0x28)=p+3;M2C_FIELD(arg0,u32*,8)=(p[2]|((p[1]|((p[0]|(M2C_FIELD(arg0,u32*,8)<<8))<<8))<<8));M2C_FIELD(arg0,s32*,0xC)+=24;M2C_FIELD(arg0,s32*,0x24)-=3;break;
+case 2: p=M2C_FIELD(arg0,u8**,0x28);M2C_FIELD(arg0,u8**,0x28)=p+2;M2C_FIELD(arg0,u32*,8)=(p[1]|((p[0]|(M2C_FIELD(arg0,u32*,8)<<8))<<8));M2C_FIELD(arg0,s32*,0xC)+=16;M2C_FIELD(arg0,s32*,0x24)-=2;break;
+case 1: p=M2C_FIELD(arg0,u8**,0x28);M2C_FIELD(arg0,u8**,0x28)=p+1;M2C_FIELD(arg0,u32*,8)=(p[0]|(M2C_FIELD(arg0,u32*,8)<<8));M2C_FIELD(arg0,s32*,0xC)+=8;M2C_FIELD(arg0,s32*,0x24)-=1;break;
+case 4: p=M2C_FIELD(arg0,u8**,0x28);M2C_FIELD(arg0,u8**,0x28)=p+4;M2C_FIELD(arg0,u32*,8)=(p[3]|((p[2]|((p[1]|((p[0]|(M2C_FIELD(arg0,u32*,8)<<8))<<8))<<8))<<8));M2C_FIELD(arg0,s32*,0xC)+=32;M2C_FIELD(arg0,s32*,0x24)-=4;break;
+}
+}
+
 s32 fn_8023B4D8(void *arg0, s32 arg1) {
     M2C_UNK fn_8023B294();
     if ((s32) M2C_FIELD(arg0, s32 *, 0xC) < arg1) {
@@ -25348,7 +25382,7 @@ if(!fn_802831D4(arg0,(s32)&sp20,&sp1C)) return 0;
 if(!fn_80283394(arg0,&sp18,&sp14)) return 0;
 if(!fn_802833AC(arg0,&sp10,&spC)) {sp10=0;spC=0;}
 M2C_FIELD(arg0,s32 *,0)=2;
-} else if(fn_80284D18(arg0,&sp8)) {
+} else if (fn_80284D18(arg0,&sp8) != 0) {
 fn_802852A8(arg0,(s32)&sp20,&sp1C);
 if(!fn_8028541C(arg0,&sp18,&sp14)) return 0;
 if(!fn_802854AC(arg0,&sp10,&spC)) return 0;
