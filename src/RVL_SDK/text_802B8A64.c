@@ -414,7 +414,7 @@ static inline s32 WudTryWriteByte802C(u8 *p, u8 value, u32 address, void (*callb
     memcpy(cmd.data + 4, &len, 1);
     memcpy(cmd.data + 5, &v, 1);
     copy = cmd;
-    return WudPush6E80(p + 0x160, cmd);
+    return WudPush6E80(p + 0x160, copy);
 }
 static inline void WudFinalCmd802C(u8 *p, void (*callback)(s32, s32)) {
     WudCommand7200 cmd;
