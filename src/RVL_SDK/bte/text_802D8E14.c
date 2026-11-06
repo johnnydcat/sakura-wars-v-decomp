@@ -9282,6 +9282,7 @@ fn_802D85C0(arg1,0x2100);
 return 1;
 }
 
+#pragma scheduling on
 #pragma global_optimizer on
 void fn_802F3974(void *arg0, s32 arg1, void *arg2) {
 M2C_UNK fn_802D5CB0(s32);
