@@ -1730,6 +1730,8 @@ void fn_8029C4B0(void *arg0) {
 
 #pragma global_optimizer off
 #pragma cplusplus off
+#pragma push
+#pragma opt_common_subs off
 void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  M2C_UNK fn_802B1800(void*,s32);
  M2C_UNK fn_8000D810(void*);
@@ -1740,6 +1742,7 @@ void *fn_8029C4D0(GroupList *arg0,s32 arg1) {
  }
  return arg0;
 }
+#pragma pop
 
 #pragma opt_strength_reduction off
 s32 fn_8029C5E0(GroupList *arg0, u32 arg1, u32 arg2) {
@@ -1902,21 +1905,20 @@ s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **list = (void **)arg0;
     s32 level;
     u32 start;
-    u32 count;
     u32 elemSize;
+    u32 count;
     u32 i;
     void **p;
 
     level = OSDisableInterrupts();
     start = (arg1 + 3) & ~3;
     elemSize = (arg3 + 3) & ~3;
-    arg3 = (u32)(arg2 - (start - arg1)) / elemSize;
-    count = arg3;
+    count = (u32)(arg2 - (start - arg1)) / elemSize;
     p = (void **)start;
     for (i = 0; i < count; i++) {
         *p = *list;
         *list = p;
-        p = (void **)((u8 *)p + elemSize);
+        p = (void **)((u32)p + elemSize);
     }
     OSRestoreInterrupts(level);
     return count;
