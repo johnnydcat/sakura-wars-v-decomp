@@ -1,5 +1,12 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s32 lbl_8044ED60;
+extern void *lbl_8044ED64;
+extern s32 lbl_8044ED68;
+extern s32 lbl_8044ED6C;
+extern s32 lbl_8044ED70;
+extern s32 lbl_8044ED74;
+extern u8 *lbl_8044E838[];
 extern const u8 lbl_803D1BD8[];
 #pragma push
 #pragma dont_inline off
@@ -23695,55 +23702,83 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
     arg0[16] = d;
 }
 
+#pragma opt_unroll_loops on
 void fn_8025F81C(void *arg0) {
-    u32 *dst;
     u8 *a;
-    s32 stride;
-    s32 i;
-    u32 a0, a1, a2, a3;
-    u32 x0, x1, x2, x3;
 
     a = M2C_FIELD(arg0, u8 **, 0x24);
     __dcbt(a, 0);
     switch ((u32) a & 7) {
-    case 0:
-        dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~7;
-        for (i = 0; i < 16; i++) {
+    case 0: {
+        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
+        s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~7;
+        s32 i;
+        u32 a0, a1, a2, a3;
+        for (i = 0; i < 8; i++) {
             a0 = M2C_FIELD(a, u32 *, 0);
             a1 = M2C_FIELD(a, u32 *, 4);
             a2 = M2C_FIELD(a, u32 *, 8);
             a3 = M2C_FIELD(a, u32 *, 12);
+            a += stride;
             dst[0] = a0;
             dst[1] = a1;
             dst[16] = a2;
             dst[17] = a3;
-            a += stride;
             dst += 2;
-            if (i == 7) dst += 16;
         }
-        return;
-    case 4:
-        dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~3;
-        for (i = 0; i < 16; i++) {
+        dst += 16;
+        for (i = 0; i < 8; i++) {
             a0 = M2C_FIELD(a, u32 *, 0);
             a1 = M2C_FIELD(a, u32 *, 4);
             a2 = M2C_FIELD(a, u32 *, 8);
             a3 = M2C_FIELD(a, u32 *, 12);
+            a += stride;
             dst[0] = a0;
             dst[1] = a1;
             dst[16] = a2;
             dst[17] = a3;
-            a += stride;
             dst += 2;
-            if (i == 7) dst += 16;
         }
         return;
+    }
+    case 4: {
+        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
+        s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~3;
+        s32 i;
+        u32 a0, a1, a2, a3;
+        for (i = 0; i < 8; i++) {
+            a0 = M2C_FIELD(a, u32 *, 0);
+            a1 = M2C_FIELD(a, u32 *, 4);
+            a2 = M2C_FIELD(a, u32 *, 8);
+            a3 = M2C_FIELD(a, u32 *, 12);
+            a += stride;
+            dst[0] = a0;
+            dst[1] = a1;
+            dst[16] = a2;
+            dst[17] = a3;
+            dst += 2;
+        }
+        dst += 16;
+        for (i = 0; i < 8; i++) {
+            a0 = M2C_FIELD(a, u32 *, 0);
+            a1 = M2C_FIELD(a, u32 *, 4);
+            a2 = M2C_FIELD(a, u32 *, 8);
+            a3 = M2C_FIELD(a, u32 *, 12);
+            a += stride;
+            dst[0] = a0;
+            dst[1] = a1;
+            dst[16] = a2;
+            dst[17] = a3;
+            dst += 2;
+        }
+        return;
+    }
     case 2:
-    case 6:
-        dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
+    case 6: {
+        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
+        s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~1;
+        s32 i;
+        u32 a1, a2, a3, x0, x1, x2, x3;
         for (i = 0; i < 16; i++) {
             a1 = M2C_FIELD(a, u32 *, 2);
             a2 = M2C_FIELD(a, u32 *, 6);
@@ -23761,10 +23796,13 @@ void fn_8025F81C(void *arg0) {
             if (i == 7) dst += 16;
         }
         return;
+    }
     case 1:
-    case 5:
-        dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20);
+    case 5: {
+        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
+        s32 stride = M2C_FIELD(arg0, s32 *, 0x20);
+        s32 i;
+        u32 a0, a1, a2, a3, x0, x1, x2, x3;
         for (i = 0; i < 16; i++) {
             __dcbt(a, stride);
             a0 = M2C_FIELD(a, u32 *, -1);
@@ -23784,10 +23822,13 @@ void fn_8025F81C(void *arg0) {
             if (i == 7) dst += 16;
         }
         return;
+    }
     case 3:
-    case 7:
-        dst = M2C_FIELD(arg0, u32 **, 0x18);
-        stride = M2C_FIELD(arg0, s32 *, 0x20);
+    case 7: {
+        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
+        s32 stride = M2C_FIELD(arg0, s32 *, 0x20);
+        s32 i;
+        u32 a0, a1, a2, a3, x0, x1, x2, x3;
         for (i = 0; i < 16; i++) {
             __dcbt(a, stride);
             a0 = M2C_FIELD(a, u32 *, -3);
@@ -23807,13 +23848,11 @@ void fn_8025F81C(void *arg0) {
             if (i == 7) dst += 16;
         }
         return;
+    }
     default:
         return;
     }
 }
-
-#pragma push
-#pragma use_lmw_stmw on
 void fn_8025FE6C(void *arg0) {
     u32 *dst;
     u8 *a;
