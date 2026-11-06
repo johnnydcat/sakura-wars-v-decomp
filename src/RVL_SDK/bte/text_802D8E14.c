@@ -1311,7 +1311,9 @@ void fn_802DA954(s32 arg0, s32 arg1, s32 arg2) {
  fn_802E6234(fn_802DA954);
 }
 
+#pragma push
 #pragma dont_inline on
+#pragma opt_common_subs off
 void fn_802DA994(u8 *arg0) {
 #pragma dont_inline on
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
@@ -1321,6 +1323,7 @@ void fn_802DA994(u8 *arg0) {
  if(p) {fn_802D8E14(p+8,*(u8**)(lbl_804D8AF8+4)+2); fn_8021C474(p+14,(s32)(arg0+4),32); *(u16*)p=0x204; fn_802D92C0((s32)p);}
 #pragma dont_inline reset
 }
+#pragma pop
 void fn_802DAA20(u8 *arg0) {
 #pragma dont_inline on
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
@@ -1729,20 +1732,18 @@ void fn_802DBB18(void) {
 
 #pragma scheduling on
 void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
-#pragma scheduling off
  s16 *fn_802D5A20(s32);
  void fn_802D8E14(void*,void*);
  M2C_UNK fn_802D92C0(s32);
  void *memcpy(void*,const void*,u32);
- u8 *p=(u8*)fn_802D5A20(0x20);
+ u16 *p=(u16*)fn_802D5A20(0x20);
  if(p) {
- M2C_FIELD(p,u16*,0)=0x107;
- fn_802D8E14(p+8,arg0);
- p[0xE]=arg1;
- if(arg1) {p[0xF]=arg2;memcpy(p+0x10,arg3,arg2);}
+ p[0]=0x107;
+ fn_802D8E14(p+4,arg0);
+ ((u8*)p)[0xE]=arg1;
+ if(arg1) {((u8*)p)[0xF]=arg2;memcpy((u8*)p+0x10,arg3,arg2);}
  fn_802D92C0((s32)p);
  }
-#pragma scheduling reset
 }
 
 u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
@@ -3161,28 +3162,24 @@ void fn_802DF748(u8 *arg0) {
  callback(event);
  }
 }
-#pragma pop
+#pragma function_align 4
 void fn_802DF84C(u8 *arg0) {
     extern u8 lbl_804D8ED8[];
     u8 *p = lbl_804D8ED8 + 0x34;
     u16 handle;
     int i;
-
-    if (arg0[0] == 0) {
-        handle = arg0[1] + (arg0[2] << 8);
-        for (i = 0; i < 4; i++) {
-            if (p[0x119] != 0 && *(u16 *)p == handle) {
-                p[0x118] = arg0[3];
-                *(u16 *)(p + 0x10A) = arg0[4] + (arg0[5] << 8);
-                *(u16 *)(p + 0x10C) = arg0[6] + (arg0[7] << 8);
-                return;
-            }
-            p += 0x11C;
+    if (arg0[0] != 0) return;
+    handle = arg0[1] + (arg0[2] << 8);
+    for (i = 0; i < 4; i++, p += 0x11C) {
+        if (p[0x119] != 0 && *(u16 *)p == handle) {
+            p[0x118] = arg0[3];
+            *(u16 *)(p + 0x10A) = arg0[4] + (arg0[5] << 8);
+            *(u16 *)(p + 0x10C) = arg0[6] + (arg0[7] << 8);
+            return;
         }
     }
 }
-
-#pragma global_optimizer off
+#pragma function_align reset
 void fn_802DF8D8(u8 *arg0) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 s32 fn_8021864C(void*,void*,s32);void *memcpy(void*,const void*,u32);
@@ -12467,11 +12464,10 @@ void *fn_802F8904(u32 arg0) {
 extern u8 lbl_804DC788[];
 s32 value;
 u16 i=0; s32 n;
-u8 *base,*p;
+u8 *p;
 for(n=0;n<5;n++,i++) {
-base=lbl_804DC788+i*0xA4;
-p=base+0x68;
-if(base[0x69] && M2C_FIELD(p,s32*,0x6C)==0) {
+p=lbl_804DC788+i*0xA4+0x68;
+if(p[1] && M2C_FIELD(p,s32*,0x6C)==0) {
 value=p[0xD];
 if(value==arg0) return p;
 if((arg0&1) && (s32)value==(s32)(arg0-1)) { p[0xD]=value+1; return p; }
