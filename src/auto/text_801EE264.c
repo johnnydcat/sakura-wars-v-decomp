@@ -929,10 +929,12 @@ void *fn_801F0194(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 extern "C" void *fn_801F0210(void *arg0, s32 arg1) {
     VChild *obj;
+    s32 offset;
     s32 i;
-
     if (arg0 != NULL) {
         obj = M2C_FIELD(arg0, VChild **, 0x38);
         M2C_FIELD(arg0, void **, 0x10) = lbl_80408AB8;
@@ -945,22 +947,22 @@ extern "C" void *fn_801F0210(void *arg0, s32 arg1) {
             obj->destroy();
             M2C_FIELD(arg0, void **, 0x3C) = NULL;
         }
-        for (i = 0; i < 3; i++) {
-            obj = ((VChild **) ((u8 *) arg0 + 0x40))[i];
+        for (i = 0, offset = 0; i < 3; i++, offset += 4) {
+            obj = M2C_FIELD((u8 *)arg0 + offset, VChild **, 0x40);
             if (obj != NULL) {
                 obj->destroy();
-                ((VChild **) ((u8 *) arg0 + 0x40))[i] = 0;
+                M2C_FIELD((u8 *)arg0 + offset, VChild **, 0x40) = 0;
             }
         }
         fn_80017824(arg0, 0);
-        if (arg1 > 0) {
-            fn_80017884(arg0);
-        }
+        if (arg1 > 0) fn_80017884(arg0);
     }
     return arg0;
 }
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
-#pragma cplusplus off
+#pragma cplusplus reset
 
 s32 fn_801F0300(void *arg0) {
     void *temp_r3;
