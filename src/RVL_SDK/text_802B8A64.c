@@ -4839,7 +4839,7 @@ s32 fn_802D6A90(void) {
     return M2C_FIELD(lbl_804AC628, s32 *, 0x28828);
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_802D6AB0(s32 arg0,s32 arg1,u32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
