@@ -113,7 +113,7 @@ extern "C" void *fn_80212198(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer reset
 #pragma cplusplus on
 extern "C" void fn_80212240(void *arg0) {
 void *fn_80095D1C(s32);
