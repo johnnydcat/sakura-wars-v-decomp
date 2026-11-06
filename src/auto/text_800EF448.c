@@ -17457,7 +17457,7 @@ void fn_8010DD08(void *arg0) {
     extern void *lbl_8056FFC8;
     extern M2C_UNK lbl_8056FF88;
     extern const f32 lbl_80572780, lbl_8057278C, lbl_80572794, lbl_80572798, lbl_8057279C, lbl_805727A0;
-    u32 i;
+    s32 i;
     void **base;
     u32 count;
     f32 f1, f2;
@@ -17469,15 +17469,15 @@ void fn_8010DD08(void *arg0) {
             count = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0x3B4);
             base = (void **) (lbl_8056FFBC + 0x228);
             if (f1 >= lbl_80572794) {
-                for (i = 0; i < count; base++, i++) {
-                    void *obj = *base;
+                for (i = 0; i < count; i++) {
+                    void *obj = base[i];
                     if (fn_801CC724(M2C_FIELD(obj, s32 *, 0x94)) == 6) {
                         M2C_FIELD(obj, u32 *, 0xB0) &= ~4;
                     }
                 }
             } else if (f1 >= lbl_80572798) {
-                for (i = 0; i < count; base++, i++) {
-                    void *obj = *base;
+                for (i = 0; i < count; i++) {
+                    void *obj = base[i];
                     if (fn_801CC724(M2C_FIELD(obj, s32 *, 0x94)) == 6) {
                         M2C_FIELD(obj, u32 *, 0xB0) |= 4;
                     }
@@ -41705,7 +41705,7 @@ void fn_8013F75C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 static inline void *GetFF88Field80(void) {
     extern s32 lbl_8056FF88;
-    return lbl_8056FF88 != 0 ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x80) : NULL;
+    return lbl_8056FF88 != 0 ? M2C_FIELD(*(void **) &lbl_8056FF88, void **, 0x80) : NULL;
 }
 
 void fn_8013F7CC(void) {
