@@ -1440,7 +1440,8 @@ loop:
 
 void *fn_802E0ED0(void *arg0) {
  s32 fn_8021864C(void *,void *,s32);
- s32 i; u8 *p=lbl_804D8ED8+0x1F30;
+ u8 *p; s32 i;
+ p=lbl_804D8ED8+0x1F30;
  for(i=0;i<16;i++,p+=0x88) if((p[0x76]&0x80) && fn_8021864C(p+0x1C,arg0,6)==0) return p;
  return 0;
 }
