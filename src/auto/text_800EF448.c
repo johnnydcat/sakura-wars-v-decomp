@@ -1,6 +1,14 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline s16 ActorRoundHPFF940(void *p) {
+ s16 b=M2C_FIELD(p,s16*,0x7E);
+ s16 a=M2C_FIELD(p,s16*,0x7C);
+ s16 v=b;
+ s16 rem=a%b;
+ if(rem) v=rem;
+ return a+(b-v);
+}
 static inline void SetActorFlagsFD644(void *p, s32 value) {
  s32 a = M2C_FIELD(p,s32*,0xA4) | 0x02000000;
  s32 b = M2C_FIELD(p,s32*,0xB0) | 0x40;
@@ -45833,19 +45841,16 @@ s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Entry lbl_80401440[];
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572EF0;
-    s32 idx = M2C_FIELD(arg0, s32 *, 0x198);
-    Entry *e = &lbl_80401440[idx];
-
-    if ((e->pairs[arg1].a == arg2 && e->pairs[arg1].b == arg3) || (e->pairs[arg1].b == arg2 && e->pairs[arg1].a == arg3)) {
+    s32 a;
+    s32 offset = arg1 * 8;
+    Entry *e = &lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
+    a = *(s32 *)((u8 *)e + offset + 0x28);
+    if ((arg2 == a && arg3 == *(s32 *)((u8 *)e + offset + 0x2C)) || (arg2 == *(s32 *)((u8 *)e + offset + 0x2C) && arg3 == a)) {
         if (M2C_FIELD(arg0, s32 *, 0x19C) == 0x12) {
             if (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x194)), f32 *, 0xC0) >= lbl_80572EF0) {
-                if (arg1 == 0) {
-                    return 0;
-                }
+                if (arg1 == 0) return 0;
             } else {
-                if (arg1 == 1) {
-                    return 0;
-                }
+                if (arg1 == 1) return 0;
             }
         }
         return 1;
