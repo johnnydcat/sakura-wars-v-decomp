@@ -69,6 +69,7 @@ static inline u32 DVDLayoutOffset(u32 offset) {
 return offset >> __DVDLayoutFormat;
 }
 
+typedef struct GXColor { u8 r, g, b, a; } GXColor;
 typedef union GXWritePipe { u8 byte; u32 word; } GXWritePipe;
 static inline void GXWriteFogRegID(u32 value, u32 id) {
  value=__rlwimi(value,id,24,0,7);
@@ -7217,6 +7218,257 @@ void *GXInit(void *base, u32 size) {
     __GXSetTmemConfig(2);
     __GXInitGX();
     return FifoObj_804E63E0;
+}
+
+extern u8 lbl_80422060[];
+extern RenderMode80313 lbl_80422418, lbl_80422490, lbl_804224CC, lbl_80422454;
+extern const u32 lbl_805753FC, lbl_80575400;
+void __GXInitGX(void) {
+    void fn_803127D0(void);
+    void fn_803129B0(u32, u8 *);
+    void fn_80312C00(s32, u32, u32);
+    void fn_80312C40(void);
+    void fn_80312C50(s32, s32, s32, u32, u32, s32);
+    M2C_UNK fn_80312EA0(M2C_UNK);
+    void fn_80313420(u32, u8);
+    void fn_80313430(u32);
+    void fn_80313450(s32);
+    void fn_80313470(s32, u32, u32, u32);
+    void fn_803134D0(s32);
+    void fn_803134F0(u32, u32);
+    void fn_80313510(s32);
+    void fn_80313530(u32, u32, u32);
+    void fn_80313C20(u32, u32);
+    void fn_80313C60(u32, u32);
+    void fn_80313CA0(u32, u32, u32);
+    void fn_80313CE0(u32);
+    void fn_80313D10(u32);
+    void fn_80313D50(void);
+    void fn_80313EE0(u32, u32, s32, s32);
+    void fn_80313F60(u32);
+    void fn_803140A0(u32);
+    void fn_803140C0(u32);
+    u32 fn_803140F0(f32);
+    void fn_803141C0(u8 *, u32);
+    void fn_80314240(s32, u8 *, s32, u8 *);
+    void fn_80314430(s32);
+    void fn_803146F0(void);
+    void fn_803148E0(s32, u32 *);
+    void fn_803149C0(s32, u32 *);
+    M2C_UNK fn_80314AA0(M2C_UNK);
+    M2C_UNK fn_80314AD0(s32, s32, s32, s32, s32, s32, s32);
+    void fn_80314D70(void *, s32, s32, s32, s32, s32, s32, s32);
+    M2C_UNK fn_80315350(u8 *, s32);
+    void fn_80315550(void);
+    s32 fn_803155A0(s32);
+    s32 fn_803155C0(s32);
+    void fn_80315CE0(s32, s32, s32);
+    M2C_UNK fn_80315EB0(M2C_UNK);
+    void fn_80315ED0(s32);
+    void fn_80315F90(s32, s32);
+    void fn_803162A0(u32, u32);
+    void fn_803162F0(u32, u32);
+    void fn_80316340(u32, u32, u32);
+    void fn_80316380(s32, s32, s32, s32, s32);
+    M2C_UNK fn_80316400(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    void fn_80316440(s32, s32, s32);
+    void fn_803164D0(s32, s32, s32, s32);
+    void fn_80316630(s32);
+    void fn_80316660(u32, u32 *, f32, f32, f32, f32);
+    void fn_80316890(s32, s32, const u16 *__restrict);
+    void fn_803169A0(s32, s32, s32, s32);
+    void fn_803169F0(u32);
+    void fn_80316A20(s32);
+    void fn_80316A50(s32, s32, s32);
+    void fn_80316A90(u32);
+    void fn_80316AC0(s32, s32);
+    M2C_UNK fn_80316B70(M2C_UNK);
+    M2C_UNK fn_80316BC0(M2C_UNK, M2C_UNK);
+    void fn_80316BF0(s32, s32);
+    void fn_80316C30(u32, u32);
+    void fn_80316F50(f32 *);
+    M2C_UNK fn_80316FA0(M2C_UNK *, M2C_UNK);
+    void fn_80316FF0(const f32 *, u32);
+    M2C_UNK fn_80317050(M2C_UNK);
+    void fn_80317070(const f32 *, u32, s32);
+    void fn_803171C0(f32, f32, f32, f32, f32, f32);
+    void fn_80317210(u32, u32, u32, u32);
+    void fn_80317280(s32, s32);
+    void fn_803172C0(u32);
+    void fn_80317380(u32, u32);
+    void fn_80317BA0(void);
+    u32 clear;
+    u32 black;
+    u32 white;
+    u8 *data;
+    RenderMode80313 *rm;
+    u32 i;
+    f32 identity[3][4];
+    u8 texObj[0x20];
+    u32 clearClr;
+    u32 tevC4;
+    u32 tevK4;
+    u32 tevC5;
+    u32 tevK5;
+    u32 fogClr;
+
+    data = lbl_80422060;
+    clear = lbl_805753FC;
+    black = 0;
+    white = lbl_80575400;
+    switch ((s32)VIGetTvFormat()) {
+    case 0:
+        rm = &lbl_80422418;
+        break;
+    case 1:
+        rm = &lbl_80422490;
+        break;
+    case 5:
+        rm = &lbl_804224CC;
+        break;
+    case 2:
+        rm = &lbl_80422454;
+        break;
+    default:
+        rm = &lbl_80422418;
+        break;
+    }
+    clearClr = clear;
+    fn_803141C0((u8 *)&clearClr, 0xFFFFFF);
+    fn_80312C50(0, 1, 4, 0x3C, 0, 0x7D);
+    fn_80312C50(1, 1, 5, 0x3C, 0, 0x7D);
+    fn_80312C50(2, 1, 6, 0x3C, 0, 0x7D);
+    fn_80312C50(3, 1, 7, 0x3C, 0, 0x7D);
+    fn_80312C50(4, 1, 8, 0x3C, 0, 0x7D);
+    fn_80312C50(5, 1, 9, 0x3C, 0, 0x7D);
+    fn_80312C50(6, 1, 10, 0x3C, 0, 0x7D);
+    fn_80312C50(7, 1, 11, 0x3C, 0, 0x7D);
+    fn_80312EA0(1);
+    fn_803127D0();
+    fn_80312C40();
+    for (i = 9; i <= 0x18; i++) {
+        fn_80312C00(i, (u32)__GXData, 0);
+    }
+    for (i = 0; i < 8; i++) {
+        fn_803129B0(i, data + 0x80);
+    }
+    fn_80313C20(6, 0);
+    fn_80313C60(6, 0);
+    fn_80313CA0(0, 0, 0);
+    fn_80313CA0(1, 0, 0);
+    fn_80313CA0(2, 0, 0);
+    fn_80313CA0(3, 0, 0);
+    fn_80313CA0(4, 0, 0);
+    fn_80313CA0(5, 0, 0);
+    fn_80313CA0(6, 0, 0);
+    fn_80313CA0(7, 0, 0);
+    identity[0][0] = 1.0f; identity[0][1] = 0.0f; identity[0][2] = 0.0f; identity[0][3] = 0.0f;
+    identity[1][0] = 0.0f; identity[1][1] = 1.0f; identity[1][2] = 0.0f; identity[1][3] = 0.0f;
+    identity[2][0] = 0.0f; identity[2][1] = 0.0f; identity[2][2] = 1.0f; identity[2][3] = 0.0f;
+    fn_80316FA0((void *)identity, 0);
+    fn_80316FF0((const f32 *)identity, 0);
+    fn_80317050(0);
+    fn_80317070((const f32 *)identity, 0x3C, 0);
+    fn_80317070((const f32 *)identity, 0x7D, 0);
+    fn_803171C0(0.0f, 0.0f, rm->fbWidth, rm->xfbHeight, 0.0f, 1.0f);
+    fn_80316F50((f32 *)(data + 0x150));
+    fn_80313D50();
+    fn_80313D10(0);
+    fn_80313CE0(2);
+    fn_803172C0(0);
+    fn_80317210(0, 0, rm->fbWidth, rm->efbHeight);
+    fn_80317280(0, 0);
+    fn_80314AA0(0);
+    fn_80314AD0(4, 0, 0, 1, 0, 0, 2);
+    tevC4 = black;
+    fn_803148E0(4, &tevC4);
+    tevK4 = white;
+    fn_803149C0(4, &tevK4);
+    fn_80314AD0(5, 0, 0, 1, 0, 0, 2);
+    tevC5 = black;
+    fn_803148E0(5, &tevC5);
+    tevK5 = white;
+    fn_803149C0(5, &tevK5);
+    fn_80315550();
+    fn_803155A0((s32)fn_80310660);
+    fn_803155C0((s32)fn_80310750);
+    fn_80314D70(texObj, (s32)(data + 0x60), 4, 4, 3, 0, 0, 0);
+    fn_80315350(texObj, 0);
+    fn_80315350(texObj, 1);
+    fn_80315350(texObj, 2);
+    fn_80315350(texObj, 3);
+    fn_80315350(texObj, 4);
+    fn_80315350(texObj, 5);
+    fn_80315350(texObj, 6);
+    fn_80315350(texObj, 7);
+    fn_803164D0(0, 0, 0, 4);
+    fn_803164D0(1, 1, 1, 4);
+    fn_803164D0(2, 2, 2, 4);
+    fn_803164D0(3, 3, 3, 4);
+    fn_803164D0(4, 4, 4, 4);
+    fn_803164D0(5, 5, 5, 4);
+    fn_803164D0(6, 6, 6, 4);
+    fn_803164D0(7, 7, 7, 4);
+    fn_803164D0(8, 0xFF, 0xFF, 0xFF);
+    fn_803164D0(9, 0xFF, 0xFF, 0xFF);
+    fn_803164D0(10, 0xFF, 0xFF, 0xFF);
+    fn_803164D0(11, 0xFF, 0xFF, 0xFF);
+    fn_803164D0(12, 0xFF, 0xFF, 0xFF);
+    fn_803164D0(13, 0xFF, 0xFF, 0xFF);
+    fn_803164D0(14, 0xFF, 0xFF, 0xFF);
+    fn_803164D0(15, 0xFF, 0xFF, 0xFF);
+    fn_80316630(1);
+    fn_80315F90(0, 3);
+    fn_80316400(7, 0, 0, 7, 0);
+    fn_80316440(0, 0x11, 0);
+    for (i = 0; i < 16; i++) {
+        fn_803162A0(i, 6);
+        fn_803162F0(i, 0);
+        fn_80316340(i, 0, 0);
+    }
+    fn_80316380(0, 0, 1, 2, 3);
+    fn_80316380(1, 0, 0, 0, 3);
+    fn_80316380(2, 1, 1, 1, 3);
+    fn_80316380(3, 2, 2, 2, 3);
+    for (i = 0; i < 16; i++) {
+        fn_80315ED0(i);
+    }
+    fn_80315EB0(0);
+    fn_80315CE0(0, 0, 0);
+    fn_80315CE0(1, 0, 0);
+    fn_80315CE0(2, 0, 0);
+    fn_80315CE0(3, 0, 0);
+    fogClr = black;
+    fn_80316660(0, &fogClr, 0.0f, 1.0f, 0.1f, 1.0f);
+    fn_80316890(0, 0, NULL);
+    fn_803169A0(0, 4, 5, 0);
+    fn_803169F0(1);
+    fn_80316A20(1);
+    fn_80316A50(1, 3, 1);
+    fn_80316A90(1);
+    fn_80316B70(1);
+    fn_80316BC0(0, 0);
+    fn_80316AC0(0, 0);
+    fn_80316BF0(1, 1);
+    fn_80316C30(rm->aa, rm->viHeight == rm->xfbHeight * 2 ? 1 : 0);
+    fn_80313EE0(0, 0, rm->fbWidth, rm->efbHeight);
+    ((void (*)(u32, u32))fn_80313F60)(rm->fbWidth, rm->efbHeight);
+    fn_803140F0((f32)rm->xfbHeight / (f32)rm->efbHeight);
+    fn_803140C0(3);
+    fn_80314240(rm->aa, rm->samplePattern[0], 1, rm->vfilter);
+    fn_80314430(0);
+    fn_803140A0(0);
+    fn_803146F0();
+    fn_803134D0(1);
+    fn_80313450(1);
+    fn_80313510(0);
+    fn_80313470(0, 0, 1, 0xF);
+    fn_80313420(7, 0);
+    fn_80313430(1);
+    fn_803134F0(0, 0);
+    fn_80313530(1, 7, 1);
+    fn_80317380(0x23, 0x16);
+    fn_80317BA0();
 }
 
 void fn_803117F0(s32 interrupt, void *context) {
