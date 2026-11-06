@@ -2319,10 +2319,10 @@ s32 fn_802EB744(void) {
  fn_802E96E8(p);return 1;
 }
 
-#pragma scheduling on
+#pragma global_optimizer on
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 c0,c1,c2,bhi; s32 hi; u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ s32 hi; u8 bhi,c2,c1,c0; u8 *p=fn_802D5BC0(2); if(!p)return 0;
  M2C_FIELD(p,s16*,2)=12; M2C_FIELD(p,s16*,4)=0;
  hi=a>>8;bhi=b>>8;c2=c[2]; p[8]=3; c1=c[1]; p[9]=4; c0=c[0]; p[10]=9;
  p[11]=a;p[12]=hi;p[13]=b;p[14]=bhi;
@@ -2378,15 +2378,17 @@ u8 fn_802EC248(void *arg0) {
 u8 fn_802EC2E8(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
+ u8 *data;
  BteCommandHeader *p=fn_802D5BC0(2);
  if(!p)return 0;
  p->len=5;
  p->offset=0;
- p->data[0]=27;
- p->data[1]=4;
- p->data[2]=2;
- p->data[3]=arg0;
- p->data[4]=arg0>>8;
+ data=(u8*)p+8+p->offset;
+ data[0]=27;
+ data[1]=4;
+ data[2]=2;
+ data[3]=arg0;
+ data[4]=arg0>>8;
  fn_802E96E8(p);
  return 1;
 }
@@ -4770,7 +4772,7 @@ void fn_802DEA70(u8 *arg0) {
  extern u8 lbl_804D8CA8[];
  M2C_UNK memset(void *,s32,s32);
  u8 saved;
- if(arg0[0x16]!=255) lbl_804D8CA8[0x214+arg0[0x16]]=16;
+ if(arg0[0x16]!=255) M2C_FIELD(lbl_804D8CA8+arg0[0x16],u8 *,0x214)=16;
  saved=arg0[0x12];
  fn_802D9560((void **)(arg0+4));
  memset(arg0,0,0x20);
