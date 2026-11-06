@@ -2728,6 +2728,7 @@ void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,con
 #pragma scheduling on
 void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);void *p=fn_802D5A20(8);if(p){memset(p,0,8);M2C_FIELD(p,s16*,0)=0x170E;fn_802D92C0((s32)p);}}
 
+#pragma global_optimizer off
 void fn_802DE3E0(void *obj, s32 arg1, void *data) {
     extern char lbl_8041B0D0[];
     extern u8 lbl_804D8CA8[];
