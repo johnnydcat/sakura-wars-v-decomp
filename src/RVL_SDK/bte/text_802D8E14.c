@@ -1070,6 +1070,9 @@ void fn_802DE1E8(s16 arg0, s32 arg1) {
     }
 }
 
+#pragma dont_inline on
+void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(p){memset(p,0,8);*p=0x170E;fn_802D92C0((s32)p);}}
+
 char *fn_802DE880(u32 arg0) {extern char lbl_8041B0D0[];char *p=lbl_8041B0D0;switch(arg0){case 5888:return p+264;
 case 5889:return p+288;
 case 5890:return p+312;
@@ -2530,7 +2533,7 @@ void fn_802F62D8(void *arg0,s32 arg1,s32 arg2,u32 arg3) {
  } else {
  p[0x14]=arg2; p[0x15]=arg2>>8; p[0x16]=arg3; p[0x17]=arg3>>8;
  M2C_FIELD(p,u16*,6)=0;
- fn_802D60E0((u8*)arg0+0x44);
+ ((M2C_UNK (*)(void*,void*))fn_802D60E0)((u8*)arg0+0x44,p);
  fn_802F3974(arg0,0,0);
  }
 }
