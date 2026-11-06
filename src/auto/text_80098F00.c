@@ -1,5 +1,6 @@
 /* Functions from 0x80098F00 to 0x800A253C, found by decomp-toolkit. */
 #include "common.h"
+extern void *memset(void *, int, unsigned long);
 #pragma function_align 4
 typedef struct Entry8009BC { s32 key0, key4; void *obj; u8 padC[8]; struct Entry8009BC *next; } Entry8009BC;
 typedef struct {
@@ -1747,8 +1748,8 @@ void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 i;
     s32 len;
     s32 ret;
-    s32 a, b, c;
-    u16 d, e;
+    u16 e, d;
+    s32 c, b, a;
 
     obj = (void *)self[0x2B0 / 4];
     name = M2C_FIELD(arg1, const char **, 0x14);
