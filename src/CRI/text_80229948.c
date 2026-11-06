@@ -4450,6 +4450,29 @@ M2C_UNK fn_8022F270(void *arg0) {
     fn_802371E8();
 }
 
+#pragma push
+#pragma dont_inline off
+static inline void CriFinish8022F270(void *arg0) {
+    void fn_802371DC(void);
+    void fn_802371E0(void);
+    void fn_802371E4(void);
+    void fn_802371E8(void);
+
+    fn_802371E4();
+    fn_802371DC();
+    if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
+        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
+        if ((s32) M2C_FIELD(arg0, u8 *, 0x4B) == 1) {
+            M2C_FIELD(arg0, u8 *, 0x4B) = 0;
+        }
+    } else {
+        M2C_FIELD(arg0, u8 *, 1) = 1;
+    }
+    fn_802371E0();
+    fn_802371E8();
+}
+#pragma pop
+
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
@@ -9740,7 +9763,7 @@ M2C_UNK fn_8023C0FC(s32 arg0) {
  void *fn_8023A4D0(void *,s32);
  u8 *p=(u8 *)arg0;
  void *heap;
- void *cur;
+ s32 cur;
  heap=M2C_FIELD(p,void **,0x354);
  memset(p+0x358,0,0x30);
  memset(p+0x388,0,0x3C);
@@ -9749,12 +9772,13 @@ M2C_UNK fn_8023C0FC(s32 arg0) {
  memset(p+0x5C4,0,0x300);
  memset(M2C_FIELD(p,void **,0),0,0x300);
  memset(p+0x8C4,0,0x300);
- cur=M2C_FIELD(p,void **,0x354);
+ cur=M2C_FIELD(p,s32 *,0x354);
  M2C_FIELD(p,u8 *,0x349)=0;
  M2C_FIELD(p,s32 *,0x34C)=0;
- if(cur) {
+ if(!cur) return;
+ {
  M2C_FIELD(p,s32 *,0x354)=0;
- fn_8023A534((s32)cur);
+ fn_8023A534(cur);
  M2C_FIELD(p,void **,0x354)=fn_8023A4D0(heap,0x101C);
  }
 }
@@ -24353,32 +24377,52 @@ void fn_8025D9C8(void) {
 
 #pragma use_lmw_stmw on
 void fn_8025DC58(void) {
-extern u8 lbl_80472390[], lbl_803D1550[];
-u8 *base = lbl_80472390;
-u8 *tbl = lbl_803D1550;
-*(u8 **)(base + 0x1630) = base + 0x730;
-*(u8 **)(base + 0x1634) = base + 0x930;
-*(u8 **)(base + 0x1638) = base + 0x9b0;
-*(u8 **)(base + 0x163c) = base + 0xab0;
-*(u8 **)(base + 0x1640) = base + 0xaf0;
-*(u8 **)(base + 0x1644) = base + 0xbf0;
-*(u8 **)(base + 0x660) = base + 0x668;
-*(u8 **)(base + 0x6a8) = base + 0x6b0;
-*(u8 **)(base + 0x510) = base + 0x518;
-*(u8 **)(base + 0x618) = base + 0x620;
-*(u8 **)(base + 0x1648) = (u8 *)((PixRow8 *)base)->w;
-*(u8 **)(base + 0x400) = base + 0x408;
-*(u8 **)(base + 0x488) = base + 0x490;
-*(u8 **)(base + 0x164c) = base + 0xc30;
-*(u8 **)(base + 0x1650) = base + 0x1030;
-*(u8 **)(base + 0x1654) = (u8 *)((PixRow8 *)tbl)->w;
-*(u8 **)(base + 0x1658) = tbl + 0x20;
-*(u8 **)(base + 0x165c) = tbl + 0x40;
-*(u8 **)(base + 0x1660) = tbl + 0x60;
-*(u8 **)(base + 0x1664) = tbl + 0x80;
-*(u8 **)(base + 0x1668) = tbl + 0xa0;
-*(u8 **)(base + 0x166c) = base + 0x1430;
+    extern u8 lbl_803D1550[];
+    extern u8 lbl_80472390[];
+    u8 *base;
+    u8 *tbl;
+
+    base = lbl_80472390;
+    tbl = lbl_803D1550;
+    *(u8 **) (base + 0x1630) = base + 0x730;
+    *(u8 **) (base + 0x1634) = base + 0x930;
+    *(u8 **) (base + 0x1638) = base + 0x9B0;
+    *(u8 **) (base + 0x163C) = base + 0xAB0;
+    *(u8 **) (base + 0x1640) = base + 0xAF0;
+    *(u8 **) (base + 0x1644) = base + 0xBF0;
+    *(u8 **) (base + 0x660) = base + 0x668;
+    *(u8 **) (base + 0x6A8) = base + 0x6B0;
+    *(u8 **) (base + 0x510) = base + 0x518;
+    *(u8 **) (base + 0x618) = base + 0x620;
+    *(u8 **) (base + 0x1648) = base;
+    *(u8 **) (base + 0x400) = base + 0x408;
+    *(u8 **) (base + 0x488) = base + 0x490;
+    *(u8 **) (base + 0x164C) = base + 0xC30;
+    *(u8 **) (base + 0x1650) = base + 0x1030;
+    *(u8 **) (base + 0x1654) = tbl;
+    *(u8 **) (base + 0x1658) = tbl + 0x20;
+    *(u8 **) (base + 0x165C) = tbl + 0x40;
+    *(u8 **) (base + 0x1660) = tbl + 0x60;
+    *(u8 **) (base + 0x1664) = tbl + 0x80;
+    *(u8 **) (base + 0x1668) = tbl + 0xA0;
+    *(u8 **) (base + 0x166C) = base + 0x1430;
 }
+
+s32 *fn_8025DD2C(s32 *arg0) {
+    void fn_802864A0(s32 *arg0, s32 *arg1, u32 arg2);
+    s32 **slots = (s32 **)(lbl_80472390 + 0x1654);
+    s32 (*tbl)[8] = (s32 (*)[8])lbl_803D1550;
+    s32 *p;
+    p = arg0 - 0x80; slots[6] = p; fn_802864A0(p, (s32 *)(lbl_80472390 + 0x1430), 0x80);
+    p = arg0 - 0x84; slots[5] = p; fn_802864A0(p, tbl[5], 4);
+    p = arg0 - 0x8C; slots[4] = p; fn_802864A0(p, tbl[4], 8);
+    p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, tbl[3], 8);
+    p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, tbl[2], 8);
+    p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, tbl[1], 8);
+    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, tbl[0], 8);
+    return arg0 - 0xAC;
+}
+
 #pragma use_lmw_stmw reset
 void fn_8025DE08(void) {
     extern void fn_8025A3F0();
