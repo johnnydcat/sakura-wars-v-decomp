@@ -1791,11 +1791,10 @@ void fn_802DBF14(void) {
 
 #pragma global_optimizer on
 void fn_802DBF2C(u8 arg0,u8 arg1,u8 arg2,void *arg3) {
-#pragma global_optimizer off
 extern u8 *lbl_8056F6BC; extern u8 lbl_8041AB58[];
 s32 fn_802E2138(u16*); s32 fn_802DF548(void*,u16*); void fn_802DC2AC(s32,s32);
 void *memcpy(void*,const void*,u32);
-u16 info[5]; u16 mask; s32 mode,off; u8 i,j,k; u32 n; u8 *p;
+u32 n; u16 info[5]; u16 mask; s32 mode,off; u8 i,j,k; u8 *p;
 if((u8)fn_802E2138(info)==0 && info[3]==15 && *(u8*)info<3U) {
 if(arg0==4){mask=*(u16*)(lbl_803D7B90+4)&11;fn_802DF548(arg3,&mask);}
 else if(arg0==5){mask=*(u16*)(lbl_803D7B90+4);fn_802DF548(arg3,&mask);}
@@ -1812,9 +1811,8 @@ if(j!=lbl_804D8C78[0]){for(;j<lbl_804D8C78[0];j++)memcpy(lbl_804D8C78+j*9+1,lbl_
 if(lbl_804D8C78[0]==5){if((u8)lbl_80570448>=2U)fn_802D8780((void*)0x501,lbl_8041AB58);return;}
 p=lbl_804D8C78+j*9;p[7]=arg1;p[8]=arg2;fn_802D8E14(p+1,arg3);lbl_804D8C78[0]++;
 }
-for(k=0;k<lbl_804D8B74[0x4D];k++){off=k*11;if(fn_802D8E48(lbl_804D8B74+off,arg3)==0){p=lbl_804D8B74+off;p[9]=0;p[10]=0;break;}}
+for(k=0;k<lbl_804D8B74[0x4D];k++){off=k*11;if(fn_802D8E48(lbl_804D8B74+off,arg3)==0){lbl_804D8B74[off+9]=0;lbl_804D8B74[off+10]=0;break;}}
 p=lbl_804D8C78+j*9;p[9]=arg0;fn_802DC2AC((s32)arg3,0);
-#pragma global_optimizer reset
 }
 #pragma push
 #pragma global_optimizer off
@@ -1822,13 +1820,13 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  void fn_802DC6A4(void *);
  s32 fn_802E492C(void*,u8*); s32 fn_802E475C(u32,void*,BteLinkOptions*);
  BteLinkOptions options; u8 mode1,mode2;
- u8 i,k; u8 *base=lbl_804D8B74; s32 off,off2; u8 j;
+ u8 i,k; s32 off,off2; u8 j;
  u8 selected=0; u16 delay=0; u8 excluded=0; u8 *entry=0; u32 allowed=0; s32 candidates=0;
   u8 *map; u8 *p; u8 count; u8 *table,*q; u8 a,b;
- if(base[0x4D]) {
- for(i=0;i<base[0x4D];i++) {
+ if(lbl_804D8B74[0x4D]) {
+ for(i=0;i<lbl_804D8B74[0x4D];i++) {
  off=i*11;
- if(fn_802D8E48(base+off,(void*)arg0)==0) {entry=base+off;excluded=entry[10];break;}
+ if(fn_802D8E48(lbl_804D8B74+off,(void*)arg0)==0) {entry=lbl_804D8B74+off;excluded=entry[10];break;}
  }
  if(entry) {
  for(j=0;j<lbl_804D8C78[0];j++) {
@@ -2740,6 +2738,7 @@ void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,con
 void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);void *p=fn_802D5A20(8);if(p){memset(p,0,8);M2C_FIELD(p,s16*,0)=0x170E;fn_802D92C0((s32)p);}}
 
 #pragma global_optimizer off
+#pragma peephole off
 void fn_802DE3E0(void *obj, s32 arg1, void *data) {
     typedef struct { char err[0x1C]; char s0[0x10]; char s1[0x10]; char s2[0x14]; char s3[0x10]; char s4[0x18]; char f1[0x34]; char f2[0x30]; } Msgs;
     extern char lbl_8041B0D0[];
@@ -12428,7 +12427,6 @@ void *memcpy(void*,const void*,u32);
 M2C_UNK memset(void*,s32,s32);
 BtePortParameters params;
 u8 *p;
-u8 *node;
 u32 b,a;
 p=fn_802F88B0((s32)arg0,arg3[0]);
 if(!p) {
@@ -12462,42 +12460,40 @@ if(arg1) {
 fn_802F7990(arg0,arg3[0],&params,M2C_FIELD(arg3,u16*,0x12));
 return;
 }
-node=fn_802F88B0((s32)arg0,arg3[0]);
-if(!node || !(node[0x69]&6)) return;
+p=fn_802F88B0((s32)arg0,arg3[0]);
+if(!p || !(p[0x69]&6)) return;
 {
-fn_802FD26C(node);
-if(node[0x69]&2) {
-node[0x69]&=~2;
+fn_802FD26C(p);
+if(p[0x69]&2) {
+p[0x69]&=~2;
 {
-a=params.baud;b=params.dataBits;((BtePortParameters*)(node+0x51))->baud=a;((BtePortParameters*)(node+0x51))->dataBits=b;
-a=params.stopBits;b=params.parity;((BtePortParameters*)(node+0x51))->stopBits=a;((BtePortParameters*)(node+0x51))->parity=b;
-a=params.parityType;b=params.flow;((BtePortParameters*)(node+0x51))->parityType=a;((BtePortParameters*)(node+0x51))->flow=b;
-a=params.xon;b=params.xoff;((BtePortParameters*)(node+0x51))->xon=a;((BtePortParameters*)(node+0x51))->xoff=b;
-((BtePortParameters*)(node+0x51))->mask=params.mask;
+a=params.baud;b=params.dataBits;((BtePortParameters*)(p+0x51))->baud=a;((BtePortParameters*)(p+0x51))->dataBits=b;
+a=params.stopBits;b=params.parity;((BtePortParameters*)(p+0x51))->stopBits=a;((BtePortParameters*)(p+0x51))->parity=b;
+a=params.parityType;b=params.flow;((BtePortParameters*)(p+0x51))->parityType=a;((BtePortParameters*)(p+0x51))->flow=b;
+a=params.xon;b=params.xoff;((BtePortParameters*)(p+0x51))->xon=a;((BtePortParameters*)(p+0x51))->xoff=b;
+((BtePortParameters*)(p+0x51))->mask=params.mask;
 }
 if(params.flow==12 || params.flow==48) M2C_FIELD(arg3,u16*,0x12)=0x3f7f;
 else {
-node[0x56]=12;
-node[0x69]|=4;
-fn_802FC0A0(arg0,arg3[0],1,(s32)(node+0x51),0xc00);
-fn_802FD1EC(node,60);
+p[0x56]=12;
+p[0x69]|=4;
+fn_802FC0A0(arg0,arg3[0],1,(s32)(p+0x51),0xc00);
+fn_802FD1EC(p,60);
 return;
 }
-} else node[0x69]&=~4;
+} else p[0x69]&=~4;
 if((M2C_FIELD(arg3,u16*,0x12)&0xc00)==0xc00 || (M2C_FIELD(arg3,u16*,0x12)&0x3000)==0x3000) {
-fn_802F7AE0(arg0,node[0xd],(s32)&params,0);
+fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 return;
 }
-switch(node[0x56]) {
-case 12:
-node[0x56]=48;node[0x69]|=4;
-fn_802FC0A0(arg0,arg3[0],1,(s32)(node+0x51),0x3000);
-fn_802FD1EC(node,60);
+if(p[0x56]==12) {
+p[0x56]=48;p[0x69]|=4;
+fn_802FC0A0(arg0,arg3[0],1,(s32)(p+0x51),0x3000);
+fn_802FD1EC(p,60);
 return;
-case 48:
-node[0x56]=0;
-fn_802F7AE0(arg0,node[0xd],(s32)&params,0);
-break;
+} else if(p[0x56]==48) {
+p[0x56]=0;
+fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 }
 }
 }
@@ -14540,11 +14536,11 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 
 #pragma global_optimizer on
 u8 *fn_80302260(u8 *arg0, u32 limit, u16 *out) {
-u32 len; u32 entry_len; u32 type; u32 size; u8 *end; u8 *p; int i;
-*out=0; p=arg0+1; type=*arg0 >> 3; size=*arg0&7; if (type!=6) return 0;
-switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: return 0; case 3: return 0; default: return 0; }
+u32 len; u32 entry_len; u32 type; u32 size; int i; u8 *p; u8 *end;
+p=arg0+1; *out=0; type=*arg0 >> 3; size=*arg0&7; if (type!=6) return 0;
+switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; default: return 0; }
 if(len>=limit)return 0; end=p+len;
-while(p<end) { type=*p >> 3; size=*p++&7; if(type!=3)return 0; switch (size) { case 1: entry_len=2; break; case 2: entry_len=4; break; case 4: entry_len=16; break; case 5: entry_len=*p++; break; case 6: entry_len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: entry_len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: return 0; case 3: return 0; default: return 0; }
+while(p<end) { type=*p >> 3; size=*p++&7; if(type!=3)return 0; switch (size) { case 1: entry_len=2; break; case 2: entry_len=4; break; case 4: entry_len=16; break; case 5: entry_len=*p++; break; case 6: entry_len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: entry_len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; default: return 0; }
 if(entry_len==2 || entry_len==4 || entry_len==16) { *(u16 *)((u8 *)out+*out*18+2)=entry_len; for(i=0;i<(int)entry_len;i++) *((u8 *)out+*out*18+4+i)=*p++; ++*out; } else return 0;
 if((u16)*out>=16)return 0;
 }
