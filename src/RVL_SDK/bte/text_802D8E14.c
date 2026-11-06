@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041B670[];
 extern u8 lbl_8041CF28[],lbl_8041CF6C[];
 #pragma push
 #pragma dont_inline off
