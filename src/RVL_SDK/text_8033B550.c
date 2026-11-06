@@ -7258,9 +7258,10 @@ void __OSThreadInit(void) {
  extern volatile s32 RunQueueBits_80570780, RunQueueHint_8057077C;
  extern s32 Reschedule_80570778;
  u8 *base=DefaultThread_804EE358;
- u8 *thread=base;
+ u8 *thread=(u8 *)&((u8 (*)[0x318])base)[0];
  u32 *p,*end;
  void *tail;
+ u8 *queue;
  s32 i;
  M2C_FIELD(thread,u16 *,0x2C8)=2;
  M2C_FIELD(thread,u16 *,0x2CA)=1;
@@ -7286,9 +7287,10 @@ void __OSThreadInit(void) {
  for(;p<end;p++) *p=0;
  RunQueueBits_80570780=0;
  RunQueueHint_8057077C=0;
+ queue=base+0x318;
  for(i=0;i<32;i++) {
- M2C_FIELD(base+i*8,void **,0x31C)=NULL;
- M2C_FIELD(base+i*8,void **,0x318)=NULL;
+ M2C_FIELD(queue+i*8,void **,4)=NULL;
+ M2C_FIELD(queue+i*8,void **,0)=NULL;
  }
  *(void **)0x800000E0=NULL;
  *(void **)0x800000DC=NULL;
@@ -11408,6 +11410,8 @@ void fn_8035D480(void) {
     fn_8035D4B0();
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_8035D4B0(void) {
 extern s32 lbl_80570948,lbl_8057094C,lbl_80570950,lbl_80570954,lbl_8057095C,lbl_80570960;
 M2C_UNK DCFlushRange(void *,s32);
@@ -11465,6 +11469,7 @@ fn_8035A7B0((AxVoice*)voice);
 }
 DCFlushRange((void*)lbl_80570948,lbl_80570954*0x140);
 }
+#pragma pop
 
 void fn_8035D740(void) {
     extern s32 lbl_8057094C;
