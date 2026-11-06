@@ -1929,6 +1929,7 @@ void fn_802DDA94(void) {
 
 #pragma push
 #pragma dont_inline on
+#pragma global_optimizer off
 void fn_802DDBB0(u8 *arg0, u8 *arg1) {
 extern s8 lbl_80570448;
 extern u8 lbl_8041AF10[], lbl_8041AF2C[], lbl_804D8CA8[];
@@ -3961,7 +3962,7 @@ void fn_802E5334(void) {
     M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
 }
 
-void fn_802E5378(u32 arg0,s32 arg1,u8 *arg2,BteSyncOptions *arg3){
+void fn_802E5378(u32 arg0,u8 arg1,u8 *arg2,BteSyncOptions *arg3){
 void *fn_802D5BC0(s32);void fn_802E0804(s32);
 void fn_802EBAB8(u8*,u8*,u8);void fn_802EC640(u8*,u8*,u8);void fn_802EBA58(u8*,u8*,u8);
 void fn_802EC558(void*,u8*,u32,u32,s16,u16,u8,u16);
@@ -3982,7 +3983,7 @@ a=M2C_FIELD(lbl_804D8ED8,u16*,0x1904);M2C_FIELD(p,u16*,0x20)=a;
 b=M2C_FIELD(lbl_804D8ED8,u16*,0x656);both=a&b;flags=both&0x3f;
 if(!(both&0x38))flags|=8;
 if(lbl_804D8ED8[0x636]>=3)flags|=(a|b)&0x3c0;
-fn_802EC558(packet,arg2,M2C_FIELD(p,u32*,0x14),M2C_FIELD(p,u32*,0x18),M2C_FIELD(p,u16*,0x1c),M2C_FIELD(p,u16*,0x1e),p[0x22],flags);
+((void (*)(void*,u8*,u32,u32,u16,u16,u8,u16))fn_802EC558)(packet,arg2,M2C_FIELD(p,u32*,0x14),M2C_FIELD(p,u32*,0x18),M2C_FIELD(p,u16*,0x1c),M2C_FIELD(p,u16*,0x1e),p[0x22],flags);
 M2C_FIELD(p,u16*,0x20)=flags;
 }else fn_802EBA58(packet,arg2,0);
 }
@@ -7215,12 +7216,12 @@ void *fn_802F3ED0(u8 *arg0) {
     void fn_802D8780(void *, const void *);
     extern u8 lbl_804DBFA0[];
     extern char lbl_8041E7B0[], lbl_8041E7D0[];
-    u8 *link;
-    u32 flag;
-    u8 *ohdr;
-    u16 olen;
-    u8 *ret;
     u16 len;
+    u8 *ret;
+    u16 olen;
+    u8 *ohdr;
+    u32 flag;
+    u8 *link;
     u8 *hdr;
     u32 handle;
 
@@ -7250,7 +7251,7 @@ void *fn_802F3ED0(u8 *arg0) {
             if (olen + len <= 0x69F) {
                 M2C_FIELD(lbl_804DBFA0, void **, 0x7BC) = link;
                 if (M2C_FIELD(arg0, u16 *, 2) > 4U) {
-                    memcpy(ret + M2C_FIELD(ret, u16 *, 4) + M2C_FIELD(ret, u16 *, 2) + 8,
+                    memcpy((ret + M2C_FIELD(ret, u16 *, 4)) + M2C_FIELD(ret, u16 *, 2) + 8,
                            arg0 + M2C_FIELD(arg0, u16 *, 4) + 0xC, M2C_FIELD(arg0, u16 *, 2) - 4);
                     M2C_FIELD(ret, u16 *, 2) = M2C_FIELD(arg0, u16 *, 2) + M2C_FIELD(ret, u16 *, 2) - 4;
                 }
@@ -9705,8 +9706,8 @@ void fn_802FBB48(void *arg0,s32 arg1,void *arg2) {
 u8 fn_802FCEBC(u16,u8 *,u8);
 M2C_UNK fn_802FD638(void *,s32);
 u32 len;
-u32 credit;
-s32 direction;
+u8 credit;
+u8 direction;
 u8 flag;
 u8 *tail,*out,*header;
 BtePacket *p=arg2;
