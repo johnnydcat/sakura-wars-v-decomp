@@ -119,6 +119,12 @@ step=M2C_FIELD(data,s16*,0x7E); count=M2C_FIELD(data,s16*,0x78);
 adjust=step; rem=count%step; if(rem) adjust=rem;
 return (s16)(count+(step-adjust))/step;
 }
+static inline s16 GaugeMax(void *data) {
+s16 adjust,rem,count,step;
+step=M2C_FIELD(data,s16*,0x7E); count=M2C_FIELD(data,s16*,0x7C);
+adjust=step; rem=count%step; if(rem) adjust=rem;
+return (s16)(count+(step-adjust))/step;
+}
 
 static inline BOOL isZeroScale(f64 value) {
     return lbl_80573054 == (f32) value;
