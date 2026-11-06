@@ -572,6 +572,7 @@ void fn_802FB14C(s32 arg0, s32 arg1) {
     fn_802D5CB0(arg1);
 }
 
+#pragma global_optimizer reset
 void fn_802FB154(void *arg0,s32 arg1) {
 M2C_UNK fn_802F829C(void*,s32,s32);
 M2C_UNK fn_802FBDC8(void*,s32);
@@ -782,6 +783,26 @@ M2C_FIELD(buffer,u16*,4)=9;
 p[0]=(flag|1)|((arg1&255)<<2);
 p[1]=0x3F; p[2]=1;
 p[3]=fn_802FCEBC(3,p,0x3F);
+M2C_FIELD(buffer,u16*,2)=4;
+fn_802FD638(arg0,(s32)buffer);
+}
+}
+
+void fn_802FB924(void *arg0,s32 arg1) {
+void *fn_802D5BC0(s32);
+s8 fn_802FCEBC(s32,void*,s32);
+M2C_UNK fn_802FD638(void*,s32);
+u8 *p,*buffer;
+s32 flag=1;
+if(M2C_FIELD(arg0,u8*,0x6D)!=0) flag=0;
+flag=(flag*2)&0xFE;
+buffer=fn_802D5BC0(2);
+if(buffer) {
+p=buffer+0x11;
+M2C_FIELD(buffer,u16*,4)=9;
+p[0]=(flag|1)|((arg1&255)<<2);
+p[1]=0x73; p[2]=1;
+p[3]=fn_802FCEBC(3,p,0x73);
 M2C_FIELD(buffer,u16*,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
