@@ -13565,6 +13565,7 @@ extern "C" M2C_UNK fn_800BF1D8(void *, s32);
 #pragma cplusplus on
 extern "C" void fn_8037D0E8(void *, s32);
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
 extern "C" void *fn_800BE734(void *arg0, s32 arg1) {
  VTask *p;
  extern M2C_UNK lbl_803EC840[18];
@@ -13588,8 +13589,8 @@ extern "C" void *fn_800BE734(void *arg0, s32 arg1) {
  }
  return arg0;
 }
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
-#pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
