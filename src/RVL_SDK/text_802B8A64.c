@@ -2555,6 +2555,15 @@ u8 fn_802D0060(void){ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts
  OSRestoreInterrupts(level);return count;
 }
 
+void fn_802D00B0(s32 arg0,s16 arg1){
+ void fn_802E475C(u8,s32,void*);
+ u8 data[12];
+ if(arg1>0)data[8]=2;else data[8]=0;
+ M2C_FIELD(data,s16*,0)=arg1;M2C_FIELD(data,s16*,2)=arg1;
+ M2C_FIELD(data,s16*,4)=1;M2C_FIELD(data,s16*,6)=0;
+ fn_802E475C(lbl_804AA480[0x70A],arg0,data);
+}
+
 M2C_UNK fn_802D0120(s32 arg0) {
     void fn_802D33E0(s32, ...);
     M2C_UNK OSDisableInterrupts();
@@ -2939,6 +2948,28 @@ s32 fn_802D4230(u8 *arg0) {
 
 s32 fn_802D43D0(void) {
     return 1;
+}
+
+void fn_802D43E0(void *arg0) {
+    extern const f32 lbl_80575338;
+    extern const f32 lbl_8057533C;
+    void fn_802D4490(void *);
+
+    M2C_FIELD(arg0, s32 *, 0x110) = 5;
+    M2C_FIELD(arg0, f32 *, 0x114) = M2C_FIELD(arg0, f32 *, 0x158);
+    M2C_FIELD(arg0, f32 *, 0x118) = M2C_FIELD(arg0, f32 *, 0x158);
+    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x120) = M2C_FIELD(arg0, f32 *, 0x150);
+    M2C_FIELD(arg0, f32 *, 0x124) = M2C_FIELD(arg0, f32 *, 0x148);
+    M2C_FIELD(arg0, f32 *, 0x128) = M2C_FIELD(arg0, f32 *, 0x154);
+    M2C_FIELD(arg0, f32 *, 0x12C) = M2C_FIELD(arg0, f32 *, 0x15C);
+    M2C_FIELD(arg0, f32 *, 0x130) = lbl_80575338;
+    M2C_FIELD(arg0, f32 *, 0x134) = lbl_8057533C;
+    M2C_FIELD(arg0, s32 *, 0x138) = 0;
+    M2C_FIELD(arg0, s32 *, 0x13C) = 0;
+    M2C_FIELD(arg0, f32 *, 0x140) = M2C_FIELD(arg0, f32 *, 0x14C);
+    M2C_FIELD(arg0, f32 *, 0x144) = lbl_80575338;
+    fn_802D4490(arg0);
 }
 
 s32 fn_802D4450(void) {
