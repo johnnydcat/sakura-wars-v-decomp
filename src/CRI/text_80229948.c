@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s32 lbl_80412048[112];
 static inline void CriParseSize_80240D88(u8 **end, s32 *out) {
     s32 fn_8021E364(s32, s32 *, s32);
     if ((s32)out != 0) *out = fn_8021E364((s32)*end, (s32*)end, 16);
