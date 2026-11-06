@@ -2270,6 +2270,12 @@ void *fn_802D2C30(void) {
     return &lbl_804AACD8;
 }
 
+s32 fn_802D2CC0(s32 arg0,s32 arg1) {
+s32 fn_8021864C(void *,void *,s32);
+if(arg1==0) return 0;
+return fn_8021864C(lbl_804AAD38+(arg0+10)*70+1,(void*)arg1,6)==0;
+}
+
 void fn_802D2D20(void) {
 s32 fn_80358F20(void *);
 void fn_803587B0(s32);
