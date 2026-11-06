@@ -1,5 +1,20 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline u8 *BteEventNameDD51C(u16 event,u8 *msg) {
+switch(event) {
+case 4:return msg+0x16c;
+case 5:return msg+0x180;
+case 6:return msg+0x194;
+case 7:return msg+0x1ac;
+case 8:return msg+0x1c4;
+case 9:return msg+0x1d8;
+case 2:return msg+0x1f0;
+case 0:case 1:case 3:default:return msg+0x200;
+}
+}
+#pragma pop
 extern u8 lbl_8041D550[],lbl_8041D588[];
 typedef struct BteRfcommPort { u8 pad0[0xD]; u8 dlci; u8 padE[0x5A]; u8 state; u8 flags; u8 pad6A[2]; void *connection; } BteRfcommPort;
 extern u8 lbl_8041C06C[];
