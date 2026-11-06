@@ -509,7 +509,7 @@ void fn_80206CB4(void *arg0) {
  u64 fn_803AD394(Word *);
  u64 fn_803AD6E0(Pair *,const void *,s32);
  s32 fn_803AD36C(Word *);
- void fn_80208E28(void *,s32);
+ s32 fn_80208E28(void *,s32);
  void fn_8009497C(void *,void *,s32,void **);
  M2C_UNK fn_8009429C(void *,s32 *);
  extern const u8 lbl_803C92E8[176];
