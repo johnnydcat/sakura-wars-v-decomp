@@ -4020,6 +4020,83 @@ void fn_801711A0(void *arg0) {
     }
 }
 
+#pragma push
+#pragma opt_common_subs off
+void fn_801712F8(void *arg0) {
+s32 fn_80381544(f32);
+f32 fn_80381560(s32);
+M2C_UNK fn_8039E28C(void *);
+M2C_UNK fn_8039E544(void *,void *);
+M2C_UNK fn_8039EA48(void *,void *,s32,s32,s32);
+M2C_UNK fn_8039E338(void *,void *,void *);
+M2C_UNK fn_8039E528(void *,void *);
+M2C_UNK fn_803A1308(void *,void *,void *,f32);
+extern f32 lbl_80573204;
+f32 mtx[12],pos[4],rot[4];
+u32 move[4];
+f32 t;
+void *cam,*data,*out;
+s32 sum,angle;
+u16 start;
+cam=M2C_FIELD(lbl_8056FFBC,void **,0x68);
+if(M2C_FIELD(cam,s32 *,0x3B8)!=3) {
+data=M2C_FIELD(cam,void **,0x238);
+t=M2C_FIELD(arg0,f32 *,0x5C)/(M2C_FIELD(data,f32 *,0x368)+M2C_FIELD(data,f32 *,0x378));
+if(t>=lbl_80573204) {
+M2C_FIELD(arg0,s32 *,0x6C)=M2C_FIELD(arg0,s32 *,0xA8);
+M2C_FIELD(arg0,s32 *,0x70)=M2C_FIELD(arg0,s32 *,0xAC);
+rot[0]=M2C_FIELD(arg0,f32 *,0xE0);rot[1]=M2C_FIELD(arg0,f32 *,0xE4);rot[2]=M2C_FIELD(arg0,f32 *,0xE8);rot[3]=M2C_FIELD(arg0,f32 *,0xEC);
+t=M2C_FIELD(arg0,f32 *,0xCC);
+} else {
+start=M2C_FIELD(arg0,s32 *,0x98);
+M2C_FIELD(arg0,s32 *,0x6C)=(s16)((s16)start+(s16)fn_80381544(t*fn_80381560((s16)(u16)M2C_FIELD(arg0,s32 *,0xA8)-(s16)start)));
+sum=M2C_FIELD(arg0,s32 *,0x9C)+fn_80381544(t*fn_80381560(M2C_FIELD(arg0,s32 *,0xBC)));
+angle=(u16)sum|0xFFFF0000;
+if(sum>=0)angle=(u16)sum;
+if(angle>=0x8000)angle-=0xFFFF;
+else if(angle < -0x8000)angle+=0xFFFF;
+M2C_FIELD(arg0,s32 *,0x70)=angle;
+fn_803A1308(rot,(u8*)arg0+0xD0,(u8*)arg0+0xE0,t);
+t=t*(M2C_FIELD(arg0,f32 *,0xCC)-M2C_FIELD(arg0,f32 *,0xC8))+M2C_FIELD(arg0,f32 *,0xC8);
+}
+fn_8039E28C(mtx);
+fn_8039E544(mtx,rot);
+fn_8039EA48(mtx,mtx,M2C_FIELD(arg0,s32 *,0x6C),M2C_FIELD(arg0,s32 *,0x70),0);
+move[2]=0;move[0]=0;move[1]=0;move[3]=0;*(f32*)&move[2]=t;
+fn_8039E338(mtx,mtx,move);
+fn_8039E528(pos,mtx);
+out=M2C_FIELD(arg0,void **,0x50);
+M2C_FIELD(out,f32 *,112)=rot[0];
+M2C_FIELD(out,f32 *,116)=rot[1];
+M2C_FIELD(out,f32 *,120)=rot[2];
+M2C_FIELD(out,f32 *,124)=rot[3];
+M2C_FIELD(out,f32 *,144)=rot[0];
+M2C_FIELD(out,f32 *,148)=rot[1];
+M2C_FIELD(out,f32 *,152)=rot[2];
+M2C_FIELD(out,f32 *,156)=rot[3];
+M2C_FIELD(out,f32 *,128)=rot[0];
+M2C_FIELD(out,f32 *,132)=rot[1];
+M2C_FIELD(out,f32 *,136)=rot[2];
+M2C_FIELD(out,f32 *,140)=rot[3];
+M2C_FIELD(out,s32 *,0xAC)=1;
+out=M2C_FIELD(arg0,void **,0x50);
+M2C_FIELD(out,f32 *,48)=pos[0];
+M2C_FIELD(out,f32 *,52)=pos[1];
+M2C_FIELD(out,f32 *,56)=pos[2];
+M2C_FIELD(out,f32 *,60)=pos[3];
+M2C_FIELD(out,f32 *,80)=pos[0];
+M2C_FIELD(out,f32 *,84)=pos[1];
+M2C_FIELD(out,f32 *,88)=pos[2];
+M2C_FIELD(out,f32 *,92)=pos[3];
+M2C_FIELD(out,f32 *,64)=pos[0];
+M2C_FIELD(out,f32 *,68)=pos[1];
+M2C_FIELD(out,f32 *,72)=pos[2];
+M2C_FIELD(out,f32 *,76)=pos[3];
+M2C_FIELD(out,s32 *,0x6C)=1;
+}
+}
+#pragma pop
+
 #pragma optimization_level 3
 #pragma use_lmw_stmw on
 void fn_80171E40(void *arg0, void *arg1, void *arg2, void *arg3) {
@@ -4883,12 +4960,12 @@ s32 fn_80175520(void *arg0, void *arg1) {
  void fn_80175BA8(void*,u32);
  M2C_UNK fn_801757AC(void*);
  extern const u8 lbl_803C1220[];
- u32 count, i, j, i2, j2;
- s32 off2, slot2, itemoff2;
- void *entry2,*obj2;
- s32 size, off, slot, itemoff, dataoff;
- void *res, *entry, *obj, *data, *module;
- s32 alloc, value;
+ s32 alloc, value, size;
+ void *obj, *obj2, *entry, *entry2;
+ u32 j, i2, i, j2;
+ s32 dataoff,itemoff,itemoff2,off,slot,slot2,off2;
+ void *res,*data,*module;
+ u32 count;
  count=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),u32*,0x1C);
  size=count*8;
  alloc=fn_8000D7B8(size);
