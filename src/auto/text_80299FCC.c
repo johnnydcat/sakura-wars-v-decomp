@@ -139,14 +139,14 @@ static inline void ClearGroupList(GroupList *arg0) {
  if(arg0->handle!=0) {
  link=&arg0->head;
  while(arg0->count!=0) {
- group=link->next;
- if(group!=NULL) {
+ group=((GroupLink *)((u8 *)arg0+8))->next;
+ if(group!=0) {
  node=&group->head;
  while(node!=group->head.prev) {
  node=node->next;
- if(node!=NULL && node->func!=NULL) node->func(node->arg0,node->arg1,node->arg2);
+ if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
  }
- if(&group->count!=NULL)fn_802B1800(&group->count,0);
+ if(&group->count!=0)fn_802B1800(&group->count,0);
  }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
@@ -1307,6 +1307,7 @@ void *fn_8029B9F0(void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4) {
 
 void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 handle;
+    void *obj;
 
     if (M2C_FIELD(arg0, const u8 *, 0x188) == 0) {
         return NULL;
@@ -1318,10 +1319,11 @@ void *fn_8029BAA0(const void *arg0, void *arg1, u32 arg2, s32 arg3, s32 arg4, s3
     if (handle < 0) {
         return NULL;
     }
-    if (arg1 != NULL) {
-        MemStream_ctor(arg1, handle, arg4, arg5);
+    obj = arg1;
+    if (obj != NULL) {
+        MemStream_ctor(obj, handle, arg4, arg5);
     }
-    return arg1;
+    return obj;
 }
 
 s32 fn_8029BB60(void) {
