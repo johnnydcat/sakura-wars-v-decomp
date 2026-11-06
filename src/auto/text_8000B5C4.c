@@ -3537,8 +3537,8 @@ void fn_800109EC(void *arg0) {
     s32 base;
     s32 i;
     void *hdr;
-    u32 off;
     u32 size;
+    u32 off;
     s32 busy;
 
     info = (void *) fn_80017BB0();
@@ -3591,8 +3591,7 @@ void fn_800109EC(void *arg0) {
                     size = M2C_FIELD(hdr, u32 *, 4);
                     size = ((size << 8) & 0xFF0000) | (size << 24) | ((size >> 8) & 0xFF00) | ((size >> 24) & 0xFF);
                     if (size <= (u32) entry[1]) {
-                        off = M2C_FIELD(hdr, u32 *, 8);
-                        fn_8037EDD0(entry[0], hdr, size + ABDA_SWAP32(off));
+                        fn_8037EDD0(entry[0], hdr, size + ABDA_SWAP32(M2C_FIELD(hdr, u32 *, 8)));
                     } else {
                         fn_8000ED4C(lbl_803B4040 + 0x28);
                         *(s32 *) entry[0] = 0;
