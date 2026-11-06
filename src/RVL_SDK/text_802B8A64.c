@@ -5074,7 +5074,6 @@ void fn_802C7420(s32 chan, s32 result) {
 
 #pragma push
 #pragma dont_inline off
-#pragma opt_common_subs off
 void fn_802C7580(s32 arg0,s32 arg1) {
 f64 fn_80223C80(f64);f64 fn_80224500(f64);
 void fn_802CC980(s32,...);
@@ -5181,7 +5180,6 @@ fn_802CC980((s32)msg+0x218,M2C_FIELD(state,s16*,0x87a),M2C_FIELD(state,s16*,0x87
 fn_802CC980((s32)msg+0x240,state[0x881],state[0x880]);
 }
 }
-#pragma opt_common_subs reset
 #pragma pop
 
 #pragma push
@@ -6913,7 +6911,7 @@ void fn_80348000(void*,void (*)(s32),void*);
 extern u8 lbl_805703D6,lbl_805703D7;
 extern s32 lbl_8056F638;
     u8 *str=lbl_80419158;
-    u8 *state=lbl_804AA480;
+
     s8 params[4];
     s32 level;
     s32 sp28;
@@ -6965,6 +6963,7 @@ extern s32 lbl_8056F638;
     u8 var_r5;
     u8 *temp_r25_6;
     u8 *temp_r28;
+    u8 *state=lbl_804AA480;
     u8 *temp_r29_5;
     u8 *temp_r29_6;
     u8 *temp_r29_7;
