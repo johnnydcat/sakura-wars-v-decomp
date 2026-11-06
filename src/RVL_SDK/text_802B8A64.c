@@ -5017,33 +5017,31 @@ extern char lbl_804198B0[];
 M2C_UNK memset(void*,s32,s32);
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 u8 *state=lbl_804AA480;
-s32 n;
-s32 i,level;
-u32 link;
+
 u8 *dev;
+s32 i,level,j;
 fn_802D33E0((s32)lbl_804198B0);
+{
+s32 n;
 for(n=0;n<16;n++) {
 lbl_804AB240[(u8)n]=0;
 lbl_804AC5E8[(u8)n]=0;
 lbl_804AC608[(u8)n]=0;
 }
+}
 M2C_FIELD(state,void**,0x18)=state+0x58;
 M2C_FIELD(state,void**,0x14)=state+0x1C;
 for(i=0;i<6;i++) {
 M2C_FIELD(state+i*12,void**,0x1C)=state+(5-i)*0x60+0x4A4;
-if(i==0) link=0;else link=(u32)(state+(u32)(i-1)*12+0x1C);
-M2C_FIELD(state+i*12,u32*,0x20)=link;
-if(i==5) link=0;else link=(u32)(state+(u32)(i+1)*12+0x1C);
-M2C_FIELD(state+i*12,u32*,0x24)=link;
+M2C_FIELD(state+i*12,u32*,0x20)=i==0?0:(u32)state+(u32)(i-1)*12+0x1C;
+M2C_FIELD(state+i*12,u32*,0x24)=i==5?0:(u32)state+(u32)(i+1)*12+0x1C;
 }
 M2C_FIELD(state,void**,0x68)=state+0xD8;
 M2C_FIELD(state,void**,0x64)=state+0x6C;
-for(i=0,dev=state+0xE4;i<10;i++,dev+=0x60) {
-M2C_FIELD(state+i*12,void**,0x6C)=dev;
-if(i==0) link=0;else link=(u32)(state+(u32)(i-1)*12+0x6C);
-M2C_FIELD(state+i*12,u32*,0x70)=link;
-if(i==9) link=0;else link=(u32)(state+(u32)(i+1)*12+0x6C);
-M2C_FIELD(state+i*12,u32*,0x74)=link;
+for(j=0,dev=state+0xE4;j<10;dev+=0x60,j++) {
+M2C_FIELD(state+j*12,void**,0x6C)=dev;
+M2C_FIELD(state+j*12,u32*,0x70)=j==0?0:(u32)state+(u32)(j-1)*12+0x6C;
+M2C_FIELD(state+j*12,u32*,0x74)=j==9?0:(u32)state+(u32)(j+1)*12+0x6C;
 }
 state[0xC]=0;state[0xE]=0;state[0xD]=0;state[0xF]=0;state[0x10]=0;state[0x11]=0;
 state[0x6E7]=0;state[0x6E9]=0;state[0x6E8]=1;state[0x6EA]=0;state[0x6EB]=0;
@@ -6971,6 +6969,14 @@ void fn_802D52F0(s32 *arg0, s32 *arg1) {
     *arg1 = lbl_8056F69C;
 }
 
+s32 PPCMfmsr(void) {
+    return M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
+}
+
+s32 PPCMtmsr(void) {
+    return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
+}
+
 s32 PPCMfhid0(void) {
     return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */);
 }
@@ -8671,3 +8677,4 @@ s32 fn_802C7040(void *arg0,s32 arg1,s32 arg2,s32 arg3,void (*arg4)(s32,s32)) {
  return WudPush6E80(arg0,cmd);
 }
 #pragma global_optimizer reset
+extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
