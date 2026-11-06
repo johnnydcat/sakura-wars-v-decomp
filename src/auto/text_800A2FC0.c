@@ -11308,7 +11308,7 @@ u16 fn_800B97C4(void *arg0, u16 *arg1) {
 }
 
 M2C_UNK fn_800B9868(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_800B9AD4(void *, s32, s32);
+    void fn_800B9AD4(void *, s32, s32);
     void fn_800B9470(void *, void *);
     extern u8 lbl_803EC724[];
     extern const f32 lbl_80571E40;
@@ -11400,7 +11400,7 @@ return arg0;
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_800B9AD4(void *arg0, s32 arg1, s32 arg2) {
+void fn_800B9AD4(void *arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056FE78;
     s32 fn_8000D7B8(s32);
     void fn_800BB828(void *, void *, s32);
@@ -27898,7 +27898,6 @@ void fn_800DE0C0(void *arg0) {
     extern const f32 lbl_80572128;
     extern const f32 lbl_80572130;
     s32 temp_r5;
-    void *obj;
 
     temp_r5 = M2C_FIELD(arg0, s32 *, 0x4C);
     switch (temp_r5) {
@@ -27908,12 +27907,12 @@ void fn_800DE0C0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x4C)++;
         break;
     case 1:
-        obj = M2C_FIELD(arg0, void **, 0x70);
-        if (obj == NULL) break;
-        if (M2C_FIELD(obj, u32 *, 4) & 0x80000000) break;
-        M2C_FIELD(obj, u32 *, 4) |= 0x10000000;
-        M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572128;
-        M2C_FIELD(arg0, s32 *, 0x4C)++;
+        if (M2C_FIELD(arg0, void **, 0x70) != NULL
+            && !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), u32 *, 4) & 0x80000000)) {
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x70), u32 *, 4) |= 0x10000000;
+            M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572128;
+            M2C_FIELD(arg0, s32 *, 0x4C)++;
+        }
         break;
     case 2:
         fn_800DEBEC(arg0);
@@ -34108,9 +34107,9 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
 #pragma global_optimizer off
 s32 fn_800ED274(s32 base,s32 size,void *info,u32 arg3) {
 s32 fn_800ED0C0(u32);
-u32 *arg2=(u32 *)info;
-u32 arg1=(u32)size;
 u8 *arg0=(u8 *)base;
+u32 arg1=(u32)size;
+u32 *arg2=(u32 *)info;
 register u32 value;
 u32 shift,mask;
 value=ReadBoundedWord(arg0,arg1,arg2[0]);
