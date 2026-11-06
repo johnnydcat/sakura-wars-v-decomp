@@ -3648,6 +3648,21 @@ void fn_802E5334(void) {
     M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
 }
 
+static inline u32 BteStart5554(u16 handle,u8 *p) {
+void fn_802E0804(s32);s32 fn_802EB9CC(s32,u16);s32 fn_802EC45C(s16,u32,u32,s16,s16,u8,u16);
+u16 mask;u32 result;
+fn_802E0804(1);
+if(lbl_804D8ED8[0x1908]==0) {
+if((u8)fn_802EB9CC(handle,(M2C_FIELD(p,u16*,0x20)<<5)&0xE0)==0)result=3;else goto success5554;
+} else {
+mask=M2C_FIELD(p,u16*,0x20)&M2C_FIELD(lbl_804D8ED8,u16*,0x656)&0x3F;
+if(lbl_804D8ED8[0x636]>=3)mask|=(M2C_FIELD(p,u16*,0x20)|M2C_FIELD(lbl_804D8ED8,u16*,0x656))&0x3C0;
+if(lbl_804D8ED8[0x27C0]>=3)fn_802D8840((void*)0xD0002,lbl_8041BFCC,M2C_FIELD(p,u32*,0x14),M2C_FIELD(p,u32*,0x18),M2C_FIELD(p,u16*,0x1C),M2C_FIELD(p,u16*,0x1E),p[0x22],mask);
+if((u8)((s32(*)(u16,u32,u32,u16,u16,u8,u16))fn_802EC45C)(handle,M2C_FIELD(p,u32*,0x14),M2C_FIELD(p,u32*,0x18),M2C_FIELD(p,u16*,0x1C),M2C_FIELD(p,u16*,0x1E),p[0x22],mask)==0)result=3;
+else {M2C_FIELD(p,u16*,0x20)=mask;success5554: result=1;}
+}
+return result;
+}
 void fn_802E5554(s32 arg0,u32 arg1,s32 arg2) {
 u16 fn_802DFC58(void*);void fn_802E0804(s32);s32 fn_802EB9CC(s32,u16);
 s32 fn_802EC45C(s16,u32,u32,s16,s16,u8,u16);
