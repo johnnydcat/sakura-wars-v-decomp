@@ -5681,6 +5681,7 @@ s32 fn_80370FD8(void *arg0, s32 arg1) {
 }
 
 #pragma push
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
@@ -5702,7 +5703,7 @@ extern "C" void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  if(tag!=fn_8037EF34(0x48544558)){fn_8036A57C(3,0x1C);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;}
  a=M2C_FIELD(arg1,u32*,8);b=M2C_FIELD(arg1,u32*,4);
  n=0;src=(u8*)arg1+(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));scan=src;remaining=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)));
- while(remaining>0 && M2C_FIELD(scan,u32*,0)==fn_8037EF34(0x48545346)){
+ while(remaining>0 && (tag=M2C_FIELD(scan,u32*,0),tag==fn_8037EF34(0x48545346))){
  a=M2C_FIELD(scan,u32*,8);b=M2C_FIELD(scan,u32*,4);
  n++;remaining-=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))+(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));
  scan=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))+((((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)))+scan);
@@ -14343,7 +14344,7 @@ s32 fn_80385214(void *arg0, s32 a1, s32 a2, s32 a3) {
  M2C_UNK fn_803A1100(f32*,f32*); f32 fn_803A10FC(f32*,f32*); f32 fn_8039DF18(f32);
  void fn_803A12B0(void*,void*,f32); M2C_UNK fn_803A11D0(f32*,void*,void*);
  extern const f32 lbl_80575874,lbl_80575878,lbl_8057587C;
- CollVec4 *arg1=(CollVec4*)a1,*arg2=(CollVec4*)a2,*arg3=(CollVec4*)a3;
+ CollVec4 *arg3=(CollVec4*)a3,*arg2=(CollVec4*)a2,*arg1=(CollVec4*)a1;
  CollVec4 edge1,edge2,dir,delta,cross2,cross1,normal,scaled;
  CollVec4 t1,t2,t3,t4,t5;
  CollVec4 raw1,raw2,raw3,raw4,raw5,raw6;
