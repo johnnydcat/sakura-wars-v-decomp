@@ -9366,7 +9366,7 @@ obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
+static inline u32 TaskFlags800B5660(void *o) { return M2C_FIELD(o, u32 *, 4); }
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
