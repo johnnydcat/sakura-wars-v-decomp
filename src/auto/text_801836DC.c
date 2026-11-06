@@ -1517,7 +1517,6 @@ void fn_801855E0(void *arg0) {
     u32 index;
     s32 sum;
     f32 scale;
-    f32 diff;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
         if (lbl_805732FC != M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 8)) {
@@ -1563,9 +1562,8 @@ void fn_801855E0(void *arg0) {
                 M2C_FIELD(arg0, f32 *, 0x70) = lbl_805732F8;
                 M2C_FIELD(arg0, f32 *, 0x74) = lbl_805732FC;
             }
-            diff = M2C_FIELD(arg0, f32 *, 0x7C) - M2C_FIELD(arg0, f32 *, 0x78);
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 8) =
-                diff * M2C_FIELD(arg0, f32 *, 0x70) + M2C_FIELD(arg0, f32 *, 0x78);
+                ScriptLerp855E0(M2C_FIELD(arg0, f32 *, 0x7C), M2C_FIELD(arg0, f32 *, 0x78), M2C_FIELD(arg0, f32 *, 0x70));
         }
     }
 }
@@ -6245,8 +6243,8 @@ if(q)M2C_FIELD(q,u32*,0xE8)&=~8;
 type=M2C_FIELD(lbl_8056FF68,s32*,0x284);
 if(type){p=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,type,0);if(p)fn_801BD6F0(p);}
 }
-#pragma global_optimizer reset
 }
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80362950(s32);
