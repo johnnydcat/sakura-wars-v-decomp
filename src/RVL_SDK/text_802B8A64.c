@@ -2353,6 +2353,15 @@ s32 fn_802D3430(s32 arg0) {
     return old;
 }
 
+void fn_802D3480(u32 arg0,u32 arg1) {
+M2C_UNK OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 level=OSDisableInterrupts();
+*(volatile u16 *)0xCC005030=(*(volatile u16 *)0xCC005030 & ~0x1FFF) | (arg0>>16);
+*(volatile u16 *)0xCC005032=(*(volatile u16 *)0xCC005032 & ~0xFFE0) | (u16)arg0;
+*(volatile u16 *)0xCC005036=(*(volatile u16 *)0xCC005036 & ~0x7FFF) | (u16)(arg1>>5);
+OSRestoreInterrupts(level);
+}
+
 void fn_802D3500(void) {
     *(u16 *)0xCC005036 |= 0x8000;
 }
