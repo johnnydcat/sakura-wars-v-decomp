@@ -17,7 +17,7 @@ static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
 #pragma dont_inline off
 static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
-u32 i;s32 len;u8 *entry;
+u8 *entry;s32 len;u32 i;
 len=strlen(name);entry=base+0x150;i=0;
 for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return *(u8**)((u32)(i*16)+(base+0x150));i++;entry+=16;if(i>=32)return 0;}
 }
@@ -14242,7 +14242,7 @@ M2C_FIELD(p,f32*,12)=0.0f;M2C_FIELD(p,f32*,8)=0.0f;M2C_FIELD(p,f32*,4)=0.0f;M2C_
 }
 for(j=9;j<134;j++){
 x=2.3181818f*((f32)j-16.0f<0.0f?0.0f:((f32)j-16.0f>255.0f?255.0f:(f32)j-16.0f))+0.5f;
-M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f32*,0)=(f32)arg2;p+=16;
+M2C_FIELD((u8*)arg0+j*16,f32*,12)=x;M2C_FIELD((u8*)arg0+j*16,f32*,8)=x;M2C_FIELD((u8*)arg0+j*16,f32*,4)=x;M2C_FIELD((u8*)arg0+j*16,f32*,0)=(f32)arg2;
 }
 p=(u8*)arg0+0x860;
 for(k=134;k<256;k++){
@@ -20379,11 +20379,11 @@ p[4]=v|0xA809; p[5]=v|0xA809; p[6]=v|0xA809; p[7]=v|0xA809;
 p+=8;
 }
 for(j=0x90;j>=0x80;j-=16) {
-p[0]=j|7; p[1]=j|7;
-p[2]=j|0xA00A; p[3]=j|0xA00A;
-p[4]=j|0x8809; p[5]=j|0x8809; p[6]=j|0x8809; p[7]=j|0x8809;
-p[8]=j|0xA808; p[9]=j|0xA808; p[10]=j|0xA808; p[11]=j|0xA808; p[12]=j|0xA808; p[13]=j|0xA808; p[14]=j|0xA808; p[15]=j|0xA808;
-p+=16;
+*p++=j|7; *p++=j|7;
+*p++=j|0xA00A; *p++=j|0xA00A;
+*p++=j|0x8809; *p++=j|0x8809; *p++=j|0x8809; *p++=j|0x8809;
+*p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808; *p++=j|0xA808;
+
 }
 q=lbl_80472E40;
 *q++=0x240; *q++=0x240;
@@ -20401,7 +20401,7 @@ for(k=0x10;k>0;k-=16) {
 }
 #pragma use_lmw_stmw on
 void fn_8025BA74(void) {
-s32 i, value; s16 *p;
+s32 i; u32 value; s16 *p;
 p=(s16*)lbl_80472E80;
 *p++=0x240;
 *p++=0x240;
@@ -20435,7 +20435,7 @@ p[6]=298;p[7]=298;
 p[8]=282;p[9]=282;
 p[10]=266;p[11]=266;
 p+=12;
-value=0xF0; for(i=2;i!=0;i--) {
+value=0xF0; for(i=0;i<2;i++) {
 
 p[0]=value|8;p[1]=value|8;p[2]=value|0x900B;p[3]=value|0x980B;
 p[4]=value|0xB00A;p[5]=value|0xB00A;p[6]=value|0xB80A;p[7]=value|0xB80A;p+=8;
