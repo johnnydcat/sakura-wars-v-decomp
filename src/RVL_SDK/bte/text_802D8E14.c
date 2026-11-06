@@ -1372,6 +1372,7 @@ s32 fn_802DAD64(void) {
     return 0xB;
 }
 
+#pragma global_optimizer off
 s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,void *arg3) {
  void fn_802D8E14(void*,void*);
  void *memcpy(void*,const void*,u32);
@@ -1387,7 +1388,7 @@ s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,void *arg3) {
  if(callback)callback(3,event);
  return 1;
 }
-
+#pragma global_optimizer reset
 s32 fn_802DAE08(void *arg0,s32 arg1,void *arg2,s32 arg3) {
  void fn_802D8E14(void*,void*);
  void *memcpy(void*,const void*,u32);
@@ -3254,10 +3255,7 @@ u16 fn_802DFC58(void *arg0) {
 
 void fn_802DFCF4(u16 arg0,s16 arg1) {
  extern u8 lbl_804D8ED8[];
- u32 i;
- for(i=0;i<4;i++) {
- if(lbl_804D8ED8[0x14D+i*0x11C] && M2C_FIELD(lbl_804D8ED8,u16*,0x34+i*0x11C)==arg0)break;
- }
+ u32 i = fn_802DECFC(arg0);
  if(i<4) M2C_FIELD(lbl_804D8ED8+i*0x11C,s16*,0x3A)=arg1;
 }
 
@@ -8353,7 +8351,7 @@ s32 fn_802ED41C(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
     return 1;
 }
 
-#pragma scheduling reset
+#pragma scheduling 7400
 s32 fn_802ED4D8(s32 arg0,u16 arg1) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  BteCommandPacket *p=fn_802D5BC0(2);
@@ -8370,12 +8368,6 @@ s32 fn_802ED4D8(s32 arg0,u16 arg1) {
  fn_802E96E8(p);
  return 1;
 }
-
-#pragma push
-#pragma scheduling 750
-#pragma optimization_level 2
-#pragma global_optimizer on
-#pragma opt_strength_reduction on
 void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
 void fn_802E96E8(void *);
 u16 len=((u8)arg1*4-arg1)+4;
@@ -13175,19 +13167,17 @@ M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
  void fn_802FA854();
  void fn_802FAA40();
  extern u8 lbl_804DC788[],lbl_8041F480[];
- u8 *ctx;
  if(arg0==0) {
-  ctx=lbl_804DC788;
-  if(ctx[0x414]>=2U) fn_802D87A0((void*)0x90001,lbl_8041F480,arg1);
+  if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,lbl_8041F480,arg1);
   return;
  }
  switch(M2C_FIELD(arg0,u8*,0x68)) {
- case 0: fn_802FA238(); return;
- case 1: fn_802FA3AC(); return;
- case 2: fn_802FA704(); return;
- case 3: fn_802FA548(); return;
- case 4: fn_802FA854(); return;
- case 5: fn_802FAA40(); return;
+ case 0: fn_802FA238(arg0,arg1); return;
+ case 1: fn_802FA3AC(arg0,arg1); return;
+ case 2: fn_802FA704(arg0,arg1); return;
+ case 3: fn_802FA548(arg0,arg1); return;
+ case 4: fn_802FA854(arg0,arg1); return;
+ case 5: fn_802FAA40(arg0,arg1); return;
  }
 }
 
