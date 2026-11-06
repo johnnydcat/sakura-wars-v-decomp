@@ -3721,7 +3721,7 @@ void fn_8036D040(s32 arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
-#pragma peephole off
+#pragma opt_propagation off
 extern "C" s32 fn_8036D058(s32 arg0,s32 arg1,s32 arg2){
 void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -11925,16 +11925,17 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     extern s32 lbl_80570A94;
     void *var_r31;
     s32 var_r30;
+    s32 size;
 
+    size = arg0;
     var_r30 = arg1;
     if (var_r30 == 0) {
         var_r30 = 0;
     }
     if (lbl_80570A94 != 0) {
-        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, arg0, var_r30);
+        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, size, var_r30);
     } else {
-        arg1 = 0x20;
-        var_r31 = fn_8037DF48(arg0, arg1, var_r30);
+        var_r31 = fn_8037DF48(size, 0x20, var_r30);
         if (var_r31 == NULL) {
             fn_80379D08(lbl_803DA3D0, var_r30);
         } else if (lbl_80570A88 & 1) {
