@@ -1,6 +1,26 @@
 /* Functions from 0x802A108C to 0x802A7AD0, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
+struct Stream5ED0 {
+virtual void s0();
+virtual void s1();
+virtual void s2();
+virtual void s3();
+virtual void s4();
+virtual void s5();
+virtual void s6();
+virtual void s7();
+virtual void s8();
+virtual void s9();
+virtual void s10();
+virtual void s11();
+virtual void s12();
+virtual void s13();
+virtual u32 s14();
+};
+#pragma cplusplus reset
+
+#pragma cplusplus on
 struct VFileLookup {
     virtual void slot0();
     virtual s32 lookup();
@@ -817,7 +837,7 @@ extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  path=(char*)direct[2];
  if(path) {
  b=direct[0];
- switch(*path) { case '/': break; default:
+ if(*path=='/') {} else {
  len1=strlen(path); len2=strlen(((VFileSys*)self)->root);
  if((u32)(len1+len2)>=256) return 0;
  fn_8021C474(buf1,((VFileSys*)self)->root,len2+1);
@@ -831,7 +851,7 @@ extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  if(!fn_802A3460(((VFileSys*)self)->unk4,index[0],index[1],entry)) return 0;
  path=info.path; b=info.unk8+entry[1]; c=entry[2];
  if(path) {
- switch(*path) { case '/': break; default:
+ if(*path=='/') {} else {
  len1=strlen(path); len2=strlen(((VFileSys*)self)->root);
  if((u32)(len1+len2)>=256) return 0;
  fn_8021C474(buf2,((VFileSys*)self)->root,len2+1);
@@ -1608,6 +1628,69 @@ s32 fn_802A4810(void *arg0, void *arg1) {
         var_r31 = buf[4];
     }
     return var_r31 * 0xA000;
+}
+
+s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+ s32 fn_802A4C60(void*,void*,s32*,s32);
+ M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
+ void fn_8029CC20(void*,s32,s32,s32); void fn_8029E540(void*,s32,s32);
+ s32 info[6]; s32 cursor=arg2;
+ s32 end=arg2+arg3;
+ s32 next, size, start, ok;
+ s32 lock;
+ u32 i;
+ if(!fn_802A4C60(arg0,arg1,&cursor,end))return 0;
+next=(fn_802A2610(arg1)*8+4+cursor+3)&~3;
+ if(next-end>0)ok=0;
+ else{
+ M2C_FIELD(arg0,s32*,0x14)=cursor;cursor=next;
+ *M2C_FIELD(arg0,u32**,0x14)=fn_802A2610(arg1);
+ for(i=0;i<*M2C_FIELD(arg0,u32**,0x14);i++){
+ M2C_FIELD(arg0,u32**,0x14)[i*2+1]=0;
+ M2C_FIELD(arg0,u32**,0x14)[i*2+2]=0;
+ }ok=1;
+ }if(!ok)return 0;
+next=(fn_802A26D0(arg1)*8+4+cursor+3)&~3;
+ if(next-end>0)ok=0;
+ else{
+ M2C_FIELD(arg0,s32*,0x18)=cursor;cursor=next;
+ *M2C_FIELD(arg0,u32**,0x18)=fn_802A26D0(arg1);
+ for(i=0;i<*M2C_FIELD(arg0,u32**,0x18);i++){
+ M2C_FIELD(arg0,u32**,0x18)[i*2+1]=0;
+ M2C_FIELD(arg0,u32**,0x18)[i*2+2]=0;
+ }ok=1;
+ }if(!ok)return 0;
+if(fn_802A2690(arg1,info)){
+size=info[0]*0x4B4;start=cursor;next=(size+start+3)&~3;
+ if(next-end>0)ok=0;
+ else{
+ lock=(s32)arg0+0x54;fn_803519D0(lock);
+ fn_8029CC20((u8*)arg0+0x44,start,size,0x4B4);
+ fn_80351AB0(lock);cursor=next;ok=1;
+ }if(!ok)return 0;
+size=info[2]*0x10B4;start=cursor;next=(size+start+3)&~3;
+ if(next-end>0)ok=0;
+ else{
+ lock=(s32)arg0+0x7C;fn_803519D0(lock);
+ fn_8029CC20((u8*)arg0+0x6C,start,size,0x10B4);
+ fn_80351AB0(lock);cursor=next;ok=1;
+ }if(!ok)return 0;
+size=info[5]*0x234;start=cursor;next=(size+start+3)&~3;
+ if(next-end>0)ok=0;
+ else{
+ lock=(s32)arg0+0xA4;fn_803519D0(lock);
+ fn_8029CC20((u8*)arg0+0x94,start,size,0x234);
+ fn_80351AB0(lock);cursor=next;ok=1;
+ }if(!ok)return 0;
+size=info[1]*0xD0;next=(size+cursor+3)&~3;
+ if(next-end>0)ok=0;
+ else{fn_8029E540((u8*)arg0+0xBC,cursor,size);ok=1;}
+ if(!ok)return 0;
+ }
+ M2C_FIELD(arg0,void**,0x10)=arg1;
+ M2C_FIELD(arg0,s32*,0xE4)=arg2;
+ M2C_FIELD(arg0,s32*,0xE8)=arg3;
+ return 1;
 }
 
 void *fn_802A4B90(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
