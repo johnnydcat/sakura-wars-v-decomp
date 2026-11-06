@@ -850,6 +850,7 @@ if(arg1>0) fn_80017884(arg0);
 } return arg0;
 }
 
+#pragma global_optimizer off
 extern "C" void fn_801E2520(void *arg0) {
     void *fn_8000D760(s32);
     void *fn_8000FBB0(s32);
