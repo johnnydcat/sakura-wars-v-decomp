@@ -2931,11 +2931,11 @@ else{p[0x8c1]=251;M2C_FIELD(p,s32*,0x8b8)=0;}
 p[0x8c3]=id;M2C_FIELD(p,s32*,0x8d8)=1;M2C_FIELD(p,s32*,0x8bc)=0;p[0x983]=100;p[0x986]=0;p[0x98d]=0;p[0x990]=p[0x8c1];
 address=0x1770;size=1;cmd.command=0x17;cmd.length=6;cmd.callback=fn_802C1CB0;
 memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&size,2);
-cmd.size=size;cmd.buffer=(s32)(p+0x934);cmd.address=address;copy=cmd;
+cmd.buffer=(s32)(p+0x934);cmd.size=size;cmd.address=address;copy=cmd;
 {
 s32 level,inner; s8 count; s32 pos,end;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count=(s8)(p[0x161]-p[0x160]);if(count<0)count=(s8)(count+M2C_FIELD(p,s32*,0x168));OSRestoreInterrupts(inner);
+count=p[0x161]-p[0x160];if(count<0)count+=M2C_FIELD(p,s32*,0x168);OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count)OSRestoreInterrupts(level);
 else{
 memset(M2C_FIELD(p,u8**,0x164)+(s8)p[0x161]*0x30,0,0x30);
@@ -4146,12 +4146,14 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
 #pragma global_optimizer on
 #pragma fp_contract off
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  extern f32 lbl_804AA400[];
  extern const f32 lbl_80575320, lbl_80575308;
  f64 fn_80224434(f64); f64 fn_80224028(f64);
  u8 *data=arg3;
  f32 *table=lbl_804AA400;
+ s32 channelOffset=chan*4;
  u32 j;
  if (M2C_FIELD(lbl_804A6CD0[chan],u8*,0x994)) {M2C_FIELD(*out,s8*,0x29)=-4;return;}
  if(mode==3) {
@@ -4197,17 +4199,17 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  for(j=0;j<4;j++){
  s32 off=(u8)j*8;u8 *p=(u8*)*out+off;s16 x=M2C_FIELD(p,s16*,8);
  if(x!=0 || M2C_FIELD(p,s16*,10)!=0x2ff) {
- f32 dy, tmp;
- f32 dx=(f32)x+xo[chan]-xc[chan];
- dy=(f32)M2C_FIELD(p,s16*,10)+yo[chan]-yc[chan];
- tmp=dy*(f32)fn_80224434(lbl_80575308*angle[chan]);
- M2C_FIELD(p,s16*,8)=(s16)(s32)(xc[chan]+(dx*(f32)fn_80224028(lbl_80575308*angle[chan])-tmp));
- tmp=dy*(f32)fn_80224028(lbl_80575308*angle[chan]);
- M2C_FIELD((u8*)*out+off,s16*,10)=(s16)(s32)(yc[chan]+(dx*(f32)fn_80224434(lbl_80575308*angle[chan])+tmp));
+ f32 dx=(f32)x+M2C_FIELD((u8*)xo+channelOffset,f32*,0)-M2C_FIELD((u8*)xc+channelOffset,f32*,0);
+ f32 dy=(f32)M2C_FIELD(p,s16*,10)+M2C_FIELD((u8*)yo+channelOffset,f32*,0)-M2C_FIELD((u8*)yc+channelOffset,f32*,0);
+ f32 tmp=dy*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)angle+channelOffset,f32*,0));
+ M2C_FIELD(p,s16*,8)=(s16)(s32)(M2C_FIELD((u8*)xc+channelOffset,f32*,0)+(dx*(f32)fn_80224028(lbl_80575308*M2C_FIELD((u8*)angle+channelOffset,f32*,0))-tmp));
+ tmp=dy*(f32)fn_80224028(lbl_80575308*M2C_FIELD((u8*)angle+channelOffset,f32*,0));
+ M2C_FIELD((u8*)*out+off,s16*,10)=(s16)(s32)(M2C_FIELD((u8*)yc+channelOffset,f32*,0)+(dx*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)angle+channelOffset,f32*,0))+tmp));
  }
  }
 }
 }
+#pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma fp_contract reset
 #pragma global_optimizer reset
