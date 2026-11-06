@@ -4663,7 +4663,7 @@ void fn_800AB59C(void) {
     fn_80362410(v, 4, 1);
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void *fn_800AB698(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     M2C_UNK fn_8000D868(void *, s32);
     M2C_UNK fn_80379A38(s32 *, s32);
@@ -4683,7 +4683,7 @@ void *fn_800AB698(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     fn_8037EEDC((s32) arg0 + 0x34, 0, 0x2000);
     return arg0;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_800AB744(void *arg0) {
     s32 fn_800AB7B4(void *);
     M2C_UNK fn_80379A38(s32 *, s32);
@@ -10056,6 +10056,8 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
 #pragma dont_inline on
 #pragma global_optimizer reset
 
+#pragma push
+#pragma opt_common_subs off
 void fn_800B7230(Transform7230 *arg0) {
 M2C_UNK fn_8039E28C();
 M2C_UNK fn_8039E338(void *,void *,void *);
@@ -10072,7 +10074,7 @@ z=-M2C_FIELD(arg0,f32 *,0xB4); y=-M2C_FIELD(arg0,f32 *,0xB0); x=-M2C_FIELD(arg0,
 v[0]=x; v[1]=y; v[2]=z;
 fn_8039E338(&arg0->matrix,&arg0->matrix,v);
 }
-#pragma global_optimizer reset
+#pragma pop
 M2C_UNK fn_800B72FC(void *arg0) {
     typedef struct Node {
         u8 pad[0xF8];
@@ -24896,7 +24898,6 @@ M2C_UNK fn_800D8848(M2C_UNK arg0) {
     } entry;
     s32 count;
     s32 i;
-    void *ref;
 
     count = fn_800A31C0(fn_800A6B18(), arg0);
     i = 0;
@@ -24907,9 +24908,8 @@ M2C_UNK fn_800D8848(M2C_UNK arg0) {
             entry.unk10 = 0;
             fn_800A6BDC(arg0, i, &entry);
             if (&entry.unk4 != NULL) {
-                ref = entry.unk4;
-                if (ref != NULL && --M2C_FIELD(ref, s32 *, 8) == 0) {
-                    fn_8037D0E8(ref, 0);
+                if (entry.unk4 != NULL && --M2C_FIELD(entry.unk4, s32 *, 8) == 0) {
+                    fn_8037D0E8(entry.unk4, 0);
                 }
             }
             i++;
@@ -25063,6 +25063,7 @@ void *fn_800D8CA8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma scheduling off
 extern "C" void fn_800D8D14(void *arg0) {
     extern u8 lbl_803ED47C[];
     extern u8 lbl_803ED470[];
