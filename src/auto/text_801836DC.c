@@ -20320,6 +20320,9 @@ extern "C" s32 fn_800B065C(s32);
 extern "C" void *fn_800BE474(void *,u32);
 extern "C" void fn_80354900(s64);
 extern "C" s32 fn_801CD344(s32, s32);
+#pragma cplusplus off
+s32 fn_800116AC();
+#pragma cplusplus reset
 extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_801CC8E8(void *, void *, const char *, s32);
 extern "C" void fn_801CCE20(void *, s32, s32);
