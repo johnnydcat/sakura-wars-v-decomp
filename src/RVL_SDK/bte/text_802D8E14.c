@@ -6238,6 +6238,7 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
         break;
     }
 }
+#pragma global_optimizer reset
 
 s32 fn_802E822C(s32 arg0,s8 arg1) {
  void *fn_802E0E18();
