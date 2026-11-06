@@ -1734,7 +1734,7 @@ extern "C" s32 fn_800A440C(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus off
-#pragma opt_common_subs off
+#pragma global_optimizer off
 #pragma dont_inline off
 #pragma inline_depth 8
 #pragma use_lmw_stmw on
@@ -1748,8 +1748,8 @@ extern u8 lbl_803E7A88[];
 void *root, *it, *group;
 s32 key, value;
 root=fn_8000D760(0x30);
-if(root) {fn_803AEEB8(root); M2C_FIELD(root,void **,0)=lbl_803E7A88;}
-for(it=M2C_FIELD(arg0,void **,0x38);it;it=M2C_FIELD(it,void **,0x44)) fn_800A6188((s32)it,root);
+if((s32)root) {fn_803AEEB8(root); M2C_FIELD(root,void **,0)=lbl_803E7A88;}
+for(it=M2C_FIELD(arg0,void **,0x38);(s32)it;it=M2C_FIELD(it,void **,0x44)) fn_800A6188((s32)it,root);
 key=fn_8009A554(M2C_FIELD(arg0,s32 *,0x48));
 if(key) {
 while(key) {
@@ -1765,7 +1765,7 @@ return root;
 #pragma use_lmw_stmw reset
 #pragma inline_depth reset
 #pragma dont_inline reset
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -1812,8 +1812,10 @@ s32 fn_8000D7B8(s32);
 s32 fn_80215470(s32,s32,s32,s32,s32);
 s32 fn_800A51CC(Obj638*,s32);
 M2C_UNK fn_8000ED4C(char*,...);
+void fn_8037D0E8(void *, s32);
 extern u8 lbl_803EBFB0[];
 s32 count;
+void *ref;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,s32*,0)=0x45534142;
 M2C_FIELD(arg0,s32*,8)=0;M2C_FIELD(arg0,s32*,12)=0;
@@ -1825,7 +1827,8 @@ M2C_FIELD(arg0,void**,0x640)=0;
 M2C_FIELD(arg0,s32*,0x650)=arg3;M2C_FIELD(arg0,s32*,0x14)=arg1;
 M2C_FIELD(arg0,s32*,0x654)=0;M2C_FIELD(arg0,s32*,0x1c)=0;M2C_FIELD(arg0,s32*,0x20)=0;
 M2C_FIELD(arg0,s32*,0x524)=0;M2C_FIELD(arg0,s32*,0x63c)=0;M2C_FIELD(arg0,s32*,0x64c)=0;
-releaseRef((void**)((u8*)arg0+0x640));
+ref=M2C_FIELD(arg0,void**,0x640);
+if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(ref,0);
 M2C_FIELD(arg0,s32*,0x640)=0;M2C_FIELD(arg0,s32*,0x660)=0;
 count=fn_800A31C0(fn_800A6B18(),5);
 M2C_FIELD(arg0,s32*,0x658)=fn_80215470(fn_8000D7B8(count*20+16),(s32)fn_800735AC,(s32)fn_80007508,20,count);
@@ -11521,11 +11524,17 @@ void fn_800B9C4C(void *arg0) {
 void fn_800B9CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     extern s32 lbl_8056FE78;
     UnkBB714 buf;
+    s32 x;
+    s32 rowOff;
+    s32 xEnd;
+    s32 yEnd;
+    u8 *cell;
+    s32 y;
+    u8 *rowPtr;
+    s32 col;
+    s32 type;
     s32 var_r4, var_r4_2, var_r5, var_r0;
     s32 var_r6, var_r7;
-    s32 x, y, rowOff, xEnd, yEnd, colOff, col, type;
-    u8 *rowPtr;
-    u8 *cell;
     u8 ch;
 
     var_r6 = arg3;
@@ -13241,8 +13250,7 @@ s32 fn_800BDBBC(void) {
 }
 
 #pragma push
-#pragma scheduling on
-#pragma opt_strength_reduction off
+#pragma optimization_level 3
 M2C_UNK fn_800BDBD8(M2C_UNK arg0, M2C_UNK arg1) {
     void fn_800BD5F4(void *);
     u8 *p;
