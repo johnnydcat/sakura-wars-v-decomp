@@ -3123,23 +3123,24 @@ s32 fn_802D4290(char *arg0, char *arg1, void *arg2) {
 }
 
 s32 fn_802D4310(void *arg0, u8 *arg1) {
-    u32 idx = M2C_FIELD(arg0, u32 *, 8);
-    u8 *obj = M2C_FIELD(arg0, u8 **, 0);
-    u8 *table = M2C_FIELD(obj, u8 **, 4);
-    u8 *entry = table + idx * 0xC;
+    u8 *entry;
+    u32 idx;
+    u8 *table;
+    u8 *obj;
     u8 *name;
     u32 off;
     u32 next;
 
+    idx = M2C_FIELD(arg0, u32 *, 8);
+    obj = M2C_FIELD(arg0, u8 **, 0);
+    table = M2C_FIELD(obj, u8 **, 4);
+    entry = table + idx * 0xC;
     while (1) {
-        if (idx > M2C_FIELD(arg0, u32 *, 4)) {
-            if (M2C_FIELD(arg0, u32 *, 0xC) <= idx) {
-                return 0;
-            }
-        } else {
-            M2C_FIELD(arg1, void **, 0) = obj;
-            M2C_FIELD(arg1, u32 *, 4) = idx;
+        if (idx <= M2C_FIELD(arg0, u32 *, 4) || M2C_FIELD(arg0, u32 *, 0xC) <= idx) {
+            return 0;
         }
+        M2C_FIELD(arg1, void **, 0) = obj;
+        M2C_FIELD(arg1, u32 *, 4) = idx;
         M2C_FIELD(arg1, s32 *, 8) = (M2C_FIELD(entry, u32 *, 0) & 0xFF000000) != 0;
         name = M2C_FIELD(obj, u8 **, 0x10) + (M2C_FIELD(entry, u32 *, 0) & 0xFFFFFF);
         M2C_FIELD(arg1, u8 **, 0xC) = name;
