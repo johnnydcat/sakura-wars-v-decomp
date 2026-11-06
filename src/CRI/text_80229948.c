@@ -13231,7 +13231,6 @@ result=0;
 fn_80244CD8();
 return result;
 }
-#pragma pop
 s32 fn_8024385C(void *arg0) {
 M2C_UNK fn_80244C90(); M2C_UNK fn_80244CD8();
 void fn_80244D04(void *);
@@ -13258,6 +13257,7 @@ result=0;
 fn_80244CD8();
 return result;
 }
+#pragma pop
 
 #pragma global_optimizer off
 s32 fn_80243920(void *arg0, s32 arg1, s32 arg2) {
@@ -15596,7 +15596,7 @@ void fn_80249230(void) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_propagation off
 #pragma use_lmw_stmw on
 void fn_80249288(void) {
  s32 fn_80245BD0(void);
@@ -43519,10 +43519,12 @@ return dst;
 }
 
 void *fn_80290E2C(s32 arg0) {
-u8 *dst=lbl_8048AA20;
-s32 *offset=lbl_80415778;
+s32 *offset;
+u8 *dst;
 lbl_80570114=(u8 *)arg0;
-memcpy(dst+0, (u8 *)arg0+offset[0], offset[1]-offset[0]);
+offset=lbl_80415778;
+dst=lbl_8048AA20;
+memcpy(dst+0, lbl_80570114+offset[0], offset[1]-offset[0]);
 memcpy(dst+1, lbl_80570114+offset[1], offset[2]-offset[1]);
 memcpy(dst+4, lbl_80570114+offset[2], offset[3]-offset[2]);
 memcpy(dst+8, lbl_80570114+offset[3], offset[4]-offset[3]);
