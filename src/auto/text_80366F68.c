@@ -15738,7 +15738,7 @@ s32 fn_80384414(void *arg0, TagTable *arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 #pragma scheduling on
-void fn_80384504(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 flags) {
+void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
  void fn_8039E2A8(s32,s32,u8 *);
  u8 *node;
  s32 count;
@@ -15783,7 +15783,7 @@ void fn_80384504(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 flags) {
 
 #pragma use_lmw_stmw on
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_80384504(s32, void *, s32, s32, s32);
+    void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
 
     if (M2C_FIELD(arg1, const u32 *, 0) >> 28 == 3) {
