@@ -104,8 +104,6 @@ s32 fn_8009794C(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
-#pragma push
-#pragma scheduling off
 s32 fn_80097A10(void *arg0, void *arg1) {
     M2C_UNK fn_80096D40(s32, M2C_UNK, s32 *);
     M2C_UNK fn_800AE038(s32, s32);
@@ -124,7 +122,6 @@ s32 fn_80097A10(void *arg0, void *arg1) {
     }
     return 1;
 }
-#pragma pop
 
 s32 fn_80097AA4(void *arg0, void *arg1) {
     void *temp_r5;
