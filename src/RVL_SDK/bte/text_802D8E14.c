@@ -3105,6 +3105,16 @@ void fn_802F73BC(u32 arg0) {
  fn_802FB348(arg0,1);
 }
 
+void fn_802F8004(u32 arg0) {
+ void fn_802F84C4(void *,s32);
+ extern u8 lbl_804DC788[],lbl_8041EE48[];
+ u8 *p; s32 i;
+ if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,lbl_8041EE48);
+ for(p=lbl_804DC788+0x68,i=0;i<5;i++,p+=0xA4) {
+  if(M2C_FIELD(p,u32*,0x6C)==arg0) fn_802F84C4(p,0x12);
+ }
+}
+
 #pragma dont_inline on
 #pragma global_optimizer off
 void *fn_802F88B0(s32 arg0,u32 arg1) {
