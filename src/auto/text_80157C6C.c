@@ -1776,9 +1776,13 @@ s32 fn_8015B594(const void *arg0) {
 
 #define CLEAR_FLAG10_IF_FREE_B(obj, busy_)                                                                 \
     do {                                                                                                   \
-        IS_BUSY_8015(busy_);                                                                               \
+        s32 mgr_ = lbl_8056FFBC;                                                                           \
+        busy_ = FALSE;                                                                                     \
+        if (M2C_FIELD(mgr_, s32 *, 4) != 0 || M2C_FIELD(mgr_, s32 *, 8) != 0) {                            \
+            busy_ = TRUE;                                                                                  \
+        }                                                                                                  \
         if (!busy_) {                                                                                      \
-            if (fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == 0 ||                     \
+            if (fn_8019F284(mgr_ + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == 0 ||                             \
                 (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)), u32 *, 0x54) & \
                  0x100000)) {                                                                              \
                 M2C_FIELD(obj, u32 *, 4) &= ~0x10;                                                         \
@@ -1851,6 +1855,7 @@ void fn_8015B674(void *arg0, s32 arg1) {
     extern const f32 lbl_805730A0;
     extern f32 lbl_805730A4;
     s32 data;
+    BOOL busy;
 
     data = fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
     if (arg1 != 8 && arg1 != 2 && data == 0) {
@@ -1892,24 +1897,24 @@ void fn_8015B674(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x10;
         break;
     case 33:
-        CLEAR_FLAG10_IF_FREE(arg0);
+        CLEAR_FLAG10_IF_FREE_B(arg0, busy);
         break;
     case 34:
-        CLEAR_FLAG10_IF_FREE(arg0);
+        CLEAR_FLAG10_IF_FREE_B(arg0, busy);
         fn_8015A540(arg0, lbl_805730A0);
         break;
     case 3:
         if (M2C_FIELD(arg0, s32 *, 0x4C) == 6 && !(M2C_FIELD(arg0, u32 *, 4) & 0x80) && M2C_FIELD(data, s32 *, 0x3F8) == 9) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 7;
         }
-        CLEAR_FLAG10_IF_FREE(arg0);
+        CLEAR_FLAG10_IF_FREE_B(arg0, busy);
         fn_8015A98C(arg0, 0);
         fn_8015AAB8(arg0, 0);
         fn_8015A540(arg0, lbl_805730A0);
         break;
     case 35:
         if (M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x3F8) != 0x19) {
-            CLEAR_FLAG10_IF_FREE(arg0);
+            CLEAR_FLAG10_IF_FREE_B(arg0, busy);
         }
         break;
     case 36:
@@ -1917,7 +1922,7 @@ void fn_8015B674(void *arg0, s32 arg1) {
         fn_801480E4(M2C_FIELD(arg0, void **, 0x224), M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x454));
         fn_8015A540(arg0, lbl_805730A0);
         if (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), u32 *, 0xAC) & 0x100) {
-            CLEAR_FLAG10_IF_FREE(arg0);
+            CLEAR_FLAG10_IF_FREE_B(arg0, busy);
         }
         break;
     case 37:
@@ -1947,7 +1952,7 @@ void fn_8015B674(void *arg0, s32 arg1) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 7;
         }
         if (fn_801A216C() == 0) {
-            CLEAR_FLAG10_IF_FREE(arg0);
+            CLEAR_FLAG10_IF_FREE_B(arg0, busy);
         }
         break;
     case 41:
@@ -1960,7 +1965,7 @@ void fn_8015B674(void *arg0, s32 arg1) {
         if ((M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, u32 *, 4) & 0x40)) && !(M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 7;
         }
-        CLEAR_FLAG10_IF_FREE(arg0);
+        CLEAR_FLAG10_IF_FREE_B(arg0, busy);
         M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
         break;
     case 43:
