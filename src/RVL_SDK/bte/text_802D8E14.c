@@ -1351,10 +1351,11 @@ s32 fn_802E23A4(s32 arg0) {
 #pragma global_optimizer reset
 
 void fn_802E23DC(s32 arg0,s32 arg1) {
- if(M2C_FIELD(lbl_804D8ED8,u16*,0x63C)!=0x12 && lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void*)0xD0003,lbl_8041BBB0);
- M2C_FIELD(lbl_804D8ED8,s32*,0x61C)=0;
- lbl_804D8ED8[0x650]=0;
- if(M2C_FIELD(lbl_804D8ED8,void(**)(s32,s32),0x56C)) M2C_FIELD(lbl_804D8ED8,void(**)(s32,s32),0x56C)(arg1,arg0);
+ u8 *base=lbl_804D8ED8;
+ if(M2C_FIELD(base,u16*,0x63C)!=0x12 && base[0x27C0]>=4U) fn_802D8780((void*)0xD0003,lbl_8041BBB0);
+ M2C_FIELD(base,s32*,0x61C)=0;
+ base[0x650]=0;
+ if(M2C_FIELD(base,void(**)(s32,s32),0x56C)) M2C_FIELD(base,void(**)(s32,s32),0x56C)(arg1,arg0);
 }
 
  s32 fn_802E2474(s32 arg0) {
