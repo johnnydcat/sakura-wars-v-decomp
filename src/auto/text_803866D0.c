@@ -1100,11 +1100,11 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
     extern f32 lbl_805758D0;
     u8 *var_r31;
     u32 type;
-    f32 a;
     f32 one;
     f32 aa;
     f32 bb;
     f32 b;
+    f32 a;
 
     fn_8039EBF0((M2C_UNK) arg0, 0x50);
     M2C_FIELD(arg0, void **, 0x50) = NULL;
@@ -1296,6 +1296,7 @@ void fn_803882CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 
+#pragma opt_common_subs off
 s32 fn_803882DC(void *arg0, void *arg1) {
     s32 fn_8039B1D0(s32 *);
     u8 *fn_8039B1D8(u8 *);
@@ -1332,7 +1333,7 @@ s32 fn_803882DC(void *arg0, void *arg1) {
     fn_80382D68(3, 0xD);
     return 0;
 }
-
+#pragma opt_common_subs reset
 void fn_80388408(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
@@ -6103,6 +6104,8 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  return total;
 }
 
+#pragma opt_propagation off
+#pragma opt_propagation off
 s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     typedef struct { f32 x, y, z; u32 c; } V;
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
@@ -6125,11 +6128,10 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             for (j = 0; j < arg3; j++) {
                 src = &((V *)arg1)[k + j];
                 {
-                    f32 *s = &src->x;
                     f32 z, y, x;
-                    x = s[0];
-                    y = s[1];
-                    z = s[2];
+                    x = src->x;
+                    y = src->y;
+                    z = src->z;
                     v[0] = x;
                     v[1] = y;
                     v[2] = z;
@@ -6145,7 +6147,8 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return total;
 }
-
+#pragma opt_propagation reset
+#pragma opt_propagation reset
 #pragma push
 #pragma auto_inline off
 M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
@@ -7269,7 +7272,7 @@ void fn_803959D4(s32 *arg0) {
     *arg0 = 0;
 }
 
-#pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_803959E0(u32 *arg0, u8 *arg1) {
     s32 fn_8039B1D0(s32 *);
     u8 *fn_8039B1D8(u8 *);
@@ -7279,8 +7282,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
     u8 *data;
     u32 x;
     f32 y;
-    u64 *p;
- u32 **out = (u32 **)arg0;
+    u8 *p;
     if (fn_8039B1D0((s32 *)arg1) == 0x4853434D) {
         header = fn_8039B1D8(arg1);
         if (fn_8039B1D0((s32 *)header) == 0x4B46534D) {
@@ -7290,17 +7292,17 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             M2C_FIELD(data,u32 *,0) = __lwbrx(&x,0);
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
-            p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapU64(*p);
-            out[0] = (u32 *)data;
-            out[1] = (u32 *)arg1;
+            p = M2C_FIELD(data,u8 **,8);
+            if (p) *(u64 *)p = SwapU64(*(u64 *)p);
+            arg0[0] = (u32)data;
+            arg0[1] = (u32)arg1;
             return 1;
         }
     }
     fn_80382D68(3,15);
     return 0;
 }
-#pragma opt_common_subs reset
+#pragma opt_propagation reset
 void fn_80395B04(s32 *arg0) {
     *arg0 = 0;
 }
@@ -10924,11 +10926,12 @@ void fn_80316660(s32, Color4b, f32,f32,f32,f32);
 extern s32 lbl_8056FC00,lbl_8056FC04;
 extern f32 lbl_8056FC08,lbl_80570BC4;
 u32 packed;
-s32 *base=lbl_8056E020;
-s32 enabled=lbl_8056FC00;
-void *state=lbl_8056E4A0;
-if(enabled != 0) {
+u8 *state;
+u8 *base;
 Color4b color;
+base=(u8*)lbl_8056E020;
+state=lbl_8056E4A0;
+if(lbl_8056FC00) {
 s32 *view=lbl_8056E500;
 if(M2C_FIELD(state,s32*,8)) {
 packed=M2C_FIELD(base,u32*,0xA4);
@@ -10946,9 +10949,9 @@ color.r=color.g=color.b=color.a=0;
 fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 }
 } else {
-Color4b color;
-color.r=color.g=color.b=color.a=0;
-fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
+Color4b color2;
+color2.r=color2.g=color2.b=color2.a=0;
+fn_80316660(0,color2,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 }
 }
 
@@ -11702,7 +11705,6 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
- 
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
@@ -11729,9 +11731,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  temp2=*values;
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
- {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4(curve,index,time,scale);
- }
+ if(*curves) *arg0+=fn_8039EDB4(*curves,index,time,scale);
  curves++; values++;
  }
  bits <<= 1; arg0++;
