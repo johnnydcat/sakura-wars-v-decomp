@@ -9155,7 +9155,6 @@ if(lbl_804DBB98[0x401]>=4U) fn_802D87C0((void*)0x1e0003,messages+0x120,arg2,arg1
 #pragma global_optimizer reset
 #pragma push
 #pragma scheduling 750
-#pragma peephole off
 void fn_802EF628(void *arg0) {
     u16 fn_802F1310(s32, void *);
     void fn_802D8780(void *, const void *);
@@ -11551,7 +11550,7 @@ if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB84);
 } else {
 dst=packet+0x14;
 if(arg2!=0) {
-for(i=0;i<arg2;i++,dst++) *dst=arg1[i];
+for(i=0;i<arg2;i++) *dst++=*(arg1+i);
 }
 fn_802F3974(arg0,0,packet);
 }
