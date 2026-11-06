@@ -714,16 +714,7 @@ u8 fn_802DFC48(void) {
 #pragma global_optimizer off
 
 u16 fn_802DFC58(void *arg0) {
- extern u8 lbl_804D8ED8[];
- s32 fn_8021864C(void*,void*,s32);
- u32 i;
- u8 *p;
- p=lbl_804D8ED8+0x34;
- for(i=0;i<4;i++,p+=0x11C) {
- if(p[0x119]) { if(fn_8021864C(p+8,arg0,6)==0)goto found; }
- }
- p=0;
-found:
+ u8 *p=BtmFindConnection802DFC58(arg0);
  if(p)return *(u16*)p;
  return 0xFFFF;
 }
