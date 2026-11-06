@@ -1,6 +1,9 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
 static inline s16 ActorRoundHPFF940(void *p) {
  s16 b=M2C_FIELD(p,s16*,0x7E);
  s16 a=M2C_FIELD(p,s16*,0x7C);
@@ -36671,9 +36674,9 @@ s32 fn_80135400(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     if (arg1 == 0x1A) {
         switch(M2C_FIELD(arg0, s32 *, 0x94)) {
+        case 0x2714:
         case 0x2720:
         case 0x2721:
-        case 0x2714:
             obj = fn_8001787C(0x74);
             if (obj != NULL) {
                 obj = fn_80135870(obj, arg0, arg1, arg2, arg3);
