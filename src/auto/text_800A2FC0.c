@@ -29502,9 +29502,9 @@ case 1:
 fn_800EAB58();
 p=fn_8001BB14(0xD0); if(p) p=fn_8001A024(lbl_80572318);
 M2C_FIELD(arg0,void **,0x44)=p;
-q=M2C_FIELD(arg0,void **,0x40);
-p=M2C_FIELD(q,void **,0x44);
-if(!p || !M2C_FIELD(q,s32*,0x48)) v=0; else v=*(s32*)p;
+p=M2C_FIELD(arg0,void **,0x40);
+q=M2C_FIELD(p,void **,0x44);
+if(!q || !M2C_FIELD(p,s32*,0x48)) v=0; else v=*(s32*)q;
 fn_8001AC78(M2C_FIELD(arg0,void **,0x44),v,0,0,0,0);
 M2C_FIELD(arg0,VSwitch **,0x44)->v04(2);
 M2C_FIELD(arg0,VSwitch **,0x44)->v04(10);
@@ -29534,10 +29534,10 @@ if(--M2C_FIELD(arg0,s32*,0x4C)==0) {
 p=M2C_FIELD(arg0,void **,0x48); flags=M2C_FIELD(p,u32*,0x54);
 if(flags&0x1000000) { fn_8000CD34(1,0,0); fn_800EC310(arg0); }
 else if(flags&0x2000000) fn_800EC334(arg0);
-else {flags=M2C_FIELD(p,u32*,0x64); v=flags&0x20000000;
-if(!v || !(flags&0x10000000)) {
-if(v) fn_800EC28C(arg0,fn_800EC200(arg0,0));
-else if(flags&0x10000000) fn_800EC28C(arg0,fn_800EC200(arg0,1));
+else {u32 input=M2C_FIELD(p,u32*,0x64); u32 left=input&0x20000000;
+if(!left || !(input&0x10000000)) {
+if(left) fn_800EC28C(arg0,fn_800EC200(arg0,0));
+else if(input&0x10000000) fn_800EC28C(arg0,fn_800EC200(arg0,1));
 }
 }
 }
@@ -29585,7 +29585,6 @@ fn_8000FC40();
 }
 #pragma cplusplus off
 }
-
 void fn_800EC114(void *arg0) {
     extern void *lbl_805709A0;
     extern const f32 lbl_80572328;
