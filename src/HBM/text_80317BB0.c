@@ -773,7 +773,7 @@ void fn_80317280(s32 arg0, s32 arg1);
 void fn_803172C0(u32 arg0);
 void fn_803172F0(s32 arg0);
 void fn_80317BA0(void);
-void fn_80317BB0(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2) {
+void fn_80317BB0(void *arg0, s32 arg1, void *arg2, f32 farg0, f32 farg1, f32 farg2) {
     f32 v;
 
     M2C_FIELD(arg0, s32 *, 0x18) = arg1;
