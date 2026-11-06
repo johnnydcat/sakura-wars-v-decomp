@@ -1037,17 +1037,19 @@ void fn_802D9E6C(u8 *arg0) {
 
 #pragma pop
 
-#pragma global_optimizer on
-void fn_802D9FD8(void *arg0){
+#pragma push
+#pragma opt_common_subs off
+void fn_802D9FD8(void *arg0) {
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
  s16 *p=fn_802D5A20(0x110);
+ void (*callback)(s32,void *);
  if(p){*p=0x207;fn_802D92C0((s32)p);}
  M2C_FIELD(arg0,s32*,0x108)=0;
- M2C_FIELD(lbl_804D8AF8,s32 (**)(s32,void*),0)(2,(u8*)arg0+8);
+ callback=M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0);
+ callback(2,(u8*)arg0+8);
 }
-
-#pragma scheduling on
+#pragma pop
 void fn_802DA03C(void *arg0) {
 void *fn_802FDAFC(void*,u16,void*);void *fn_802FDAD4(void**,u32);
 M2C_UNK fn_802D5CB0(s32);void fn_802DA5B0(s32);
@@ -3002,14 +3004,14 @@ void fn_802DEAF0(void *arg0, s32 arg1, u16 arg2, void *arg3, s32 arg4, s32 arg5)
 s32 fn_802DEBAC(void *arg0, u32 arg1) {
 extern u8 *lbl_8056F6D0;
 u8 *entries;
-u32 index;
-u8 *table;
 u8 count;
+u32 index;
+s32 table;
 u8 i;
 u32 key;
-table=lbl_8056F6D0;
+table=(s32)lbl_8056F6D0;
 key=(arg1>>2)&0x3F;
-count=table[0];
+count=M2C_FIELD(table,u8*,0);
 for(i=0;i<count;i++) {
 entries=(u8*)M2C_FIELD(table,void**,4);
 index=i*2;
@@ -8404,19 +8406,24 @@ void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
 #pragma pop
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling off
 #pragma optimization_level 4
 s32 fn_802ED5DC(void) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     BteCommandPacket *p = fn_802D5BC0(2);
+    u16 length = 3;
+    u16 offset = 0;
+    u8 opcodeLow = 1;
+    u8 opcodeHigh = 0x10;
+    u8 parameterLength = 0;
 
     if (!p) return 0;
-    p->length = 3;
-    p->offset = 0;
-    p->opcodeLow = 1;
-    p->opcodeHigh = 0x10;
-    p->parameterLength = 0;
+    p->length = length;
+    p->offset = offset;
+    p->opcodeLow = opcodeLow;
+    p->opcodeHigh = opcodeHigh;
+    p->parameterLength = parameterLength;
     fn_802E96E8(p);
     return 1;
 }
@@ -8467,7 +8474,7 @@ s32 fn_802ED6C0(void) {
     *(u16 *)(p + 4) = 0;
     p[8] = 9;
     p[9] = 0x10;
-    p[0xA] = 0;
+    p[0xA] = *(u16 *)(p + 4);
     fn_802E96E8(p);
     return 1;
 }
