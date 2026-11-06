@@ -13350,9 +13350,9 @@ void fn_802FA548(u8 *arg0, u32 event, u8 *arg2) {
 
 #pragma push
 #pragma optimization_level 4
-#pragma switch_minimum_density 0
 #pragma switch_tables on
 #pragma optimize_for_size off
+#pragma switch_minimum_density 0
 void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
  extern u8 lbl_804DC788[],lbl_8041F480[];
  void fn_802F784C();
