@@ -7,7 +7,7 @@ extern s32 lbl_80471D8C;
 extern s32 lbl_80454BF0[];
 #pragma push
 #pragma sdata_threshold 0
-extern const f32 lbl_803CC6F0;
+extern const f32 lbl_803CC6F0[2];
 #pragma pop
 static inline s32 CriQueueState80240520(void *p) { return M2C_FIELD(p, signed char *, 1); }
 static inline s32 CriFindActiveTrack_8024D278(void *arg0) {
