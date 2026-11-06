@@ -11,6 +11,8 @@ extern u8 lbl_8041A914[];
 extern u8 lbl_8041A8D8[], lbl_8041A8F4[];
 extern void (*lbl_804178C0[])(s32, u8 *, void *);
 typedef struct DevLruNode { u8 *dev; struct DevLruNode *older; struct DevLruNode *newer; } DevLruNode;
+extern u8 lbl_804193C0[];
+typedef struct DevLru10 { u8 pad[0x64]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[10]; } DevLru10;
 typedef struct DevLru { u8 pad[0x14]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[6]; } DevLru;
 extern void *lbl_804A6CD0[];
 static inline s8 WudQueueCount802C(u8 *p) {
