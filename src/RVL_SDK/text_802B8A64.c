@@ -17,7 +17,7 @@ if((u32)(M2C_FIELD(queue,s32*,8)-1)==(u32)count){OSRestoreInterrupts(level);retu
 memset((u8*)M2C_FIELD(queue,void**,4)+(s8)M2C_FIELD(queue,u8*,1)*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(queue,void**,4)+(s8)M2C_FIELD(queue,u8*,1)*0x30,&copy,0x30);
 pos=(s8)M2C_FIELD(queue,u8*,1);end=M2C_FIELD(queue,s32*,8)-1;
-M2C_FIELD(queue,u8*,1)=~(~((pos-end)|(end-pos))>>31)&(pos+1);
+M2C_FIELD(queue,u8*,1)=pos==end ? 0 : pos+1;
 OSRestoreInterrupts(level);return 1;
 }
 extern const f32 lbl_80575340,lbl_80575344;
@@ -2859,19 +2859,20 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
  OSRestoreInterrupts(level);
 }
 
+#pragma global_optimizer off
 void fn_802CA070(s32 arg0, void **arg1, u8 arg2, void *arg3, s32 len) {
 u8 *data=arg3;
 M2C_FIELD(*arg1,u8*,64)=data[0];
 M2C_FIELD(*arg1,u16*,54)=(u16)(data[1]<<2) | (data[6] >> 6);
-M2C_FIELD(*arg1,u16*,56)=((u16)(data[2]*4)&0xFFFC) | ((s16)(data[6] >> 4)&3);
-M2C_FIELD(*arg1,u16*,58)=((u16)(data[3]*4)&0xFFFC) | ((s16)(data[6] >> 2)&3);
-M2C_FIELD(*arg1,u16*,60)=((u16)(data[4]*4)&0xFFFC) | ((data[6] >> 0)&3);
+M2C_FIELD(*arg1,u16*,56)=((data[2]*4)&0xFFFC) | ((u16)(data[6] >> 4)&3);
+M2C_FIELD(*arg1,u16*,58)=((data[3]*4)&0xFFFC) | ((u16)(data[6] >> 2)&3);
+M2C_FIELD(*arg1,u16*,60)=((data[4]*4)&0xFFFC) | ((data[6] >> 0)&3);
 M2C_FIELD(*arg1,u16*,62)=(u16)(data[5]<<2) | (data[7] >> 6);
 M2C_FIELD(*arg1,u8*,52)=data[8];
 M2C_FIELD(*arg1,u16*,42)=(u16)(data[9]<<2) | (data[14] >> 6);
-M2C_FIELD(*arg1,u16*,44)=((u16)(data[10]*4)&0xFFFC) | ((s16)(data[14] >> 4)&3);
-M2C_FIELD(*arg1,u16*,46)=((u16)(data[11]*4)&0xFFFC) | ((s16)(data[14] >> 2)&3);
-M2C_FIELD(*arg1,u16*,48)=((u16)(data[12]*4)&0xFFFC) | ((data[14] >> 0)&3);
+M2C_FIELD(*arg1,u16*,44)=((data[10]*4)&0xFFFC) | ((u16)(data[14] >> 4)&3);
+M2C_FIELD(*arg1,u16*,46)=((data[11]*4)&0xFFFC) | ((u16)(data[14] >> 2)&3);
+M2C_FIELD(*arg1,u16*,48)=((data[12]*4)&0xFFFC) | ((data[14] >> 0)&3);
 M2C_FIELD(*arg1,u16*,50)=(u16)(data[13]<<2) | (data[15] >> 6);
 M2C_FIELD(*arg1,u16*,0x42)=((u16)(data[7]<<4)&0xF3F0)|((u16)(data[15]>>2)&15);
 M2C_FIELD(*arg1,u8*,0x46)=data[15]&3;
@@ -2887,7 +2888,7 @@ M2C_FIELD(*arg1,u8*,0x48)=data[19];
 M2C_FIELD(*arg1,u8*,0x49)=data[20];
 }
 }
-
+#pragma global_optimizer reset
 void fn_802CA230(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) | data[1]) & 0x9F1F;
@@ -5173,7 +5174,7 @@ void fn_802D5A00(void *arg0) {
     M2C_FIELD(arg0, s16 *, 8) = 0;
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void *fn_802D5A20(u32 arg0) {
 void fn_802D7220(void);
 void fn_802D71D0(void);
@@ -5212,8 +5213,9 @@ return buffer+8;
 }
 }
 fn_802D71A0();return 0;
-}
 #pragma global_optimizer reset
+#pragma opt_common_subs off
+}
 void *fn_802D5BC0(u32 arg0) {
 void fn_802D71D0(void);
 void fn_802D71A0(void);
