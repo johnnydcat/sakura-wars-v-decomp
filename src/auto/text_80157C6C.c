@@ -1,6 +1,7 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
 typedef struct GaugeRect8015 { s32 v[8]; } GaugeRect8015;
+typedef struct Obj8015 { u8 pad[0x60]; void **nodes; u8 pad2[0x1B4]; s32 rot; s32 pad3; s32 dir; } Obj8015;
 extern const GaugeRect8015 lbl_803C0520;
 #pragma cplusplus on
 struct Action8015 {
@@ -1016,6 +1017,74 @@ M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
     }
 }
 
+M2C_UNK fn_8015A0F0(void *arg0, s32 delta, s32 noUpdate, f32 speed) {
+    typedef struct { s32 type; f32 a, b, c; s32 cur; s32 angle; } Rot8015;
+    typedef struct { u8 pad[0x60]; void **nodes; u8 pad2[0x1B4]; s32 rot; s32 pad3; s32 dir; } Obj8015;
+    f32 fn_8015A540(void *, f32);
+    extern const f32 lbl_8057305C;
+    extern const f32 lbl_80573054;
+    Rot8015 base;
+    Rot8015 sub;
+    s32 angle;
+    s32 i;
+    void *node;
+    Obj8015 *self = arg0;
+
+    if (delta == 0) {
+        return;
+    }
+    if (lbl_8057305C != speed) {
+        if (self->rot + delta >= 360) {
+            fn_8015A0F0(self, -360, 0, lbl_8057305C);
+        } else if (self->rot + delta <= -360) {
+            fn_8015A0F0(self, 360, 0, lbl_8057305C);
+        }
+        node = self->nodes[12];
+        angle = ((self->rot + delta) << 16) / 360;
+        base.cur = M2C_FIELD(node, s32 *, 0xD4);
+        base.a = lbl_80573054;
+        base.type = 1;
+        base.angle = angle;
+        base.b = speed;
+        base.c = lbl_80573054;
+        fn_8037EDD0((u8 *)node + 0x19C, &base, 0x18);
+        for (i = 13; i < 21; i++) {
+            node = self->nodes[i];
+            sub.cur = M2C_FIELD(node, s32 *, 0xD4);
+            sub.a = lbl_80573054;
+            sub.type = 1;
+            sub.angle = angle + (lbl_803C0250[i - 13][0] << 16) / 360;
+            sub.b = speed;
+            sub.c = lbl_80573054;
+            fn_8037EDD0((u8 *)node + 0x19C, &sub, 0x18);
+        }
+    } else {
+        node = self->nodes[12];
+        angle = ((self->rot + delta) << 16) / 360;
+        M2C_FIELD(node, s32 *, 0xD4) = angle;
+        M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+        for (i = 13; i < 21; i++) {
+            node = self->nodes[i];
+            M2C_FIELD(node, s32 *, 0xD4) = angle + (lbl_803C0250[i - 13][0] << 16) / 360;
+            M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
+        }
+    }
+    self->rot = (self->rot + delta) % 360;
+    if (noUpdate == 0) {
+        self->dir = self->rot % 360 / 45 - 2;
+        if (self->dir < 0) {
+            self->dir += 8;
+        }
+        if (self->dir != 0) {
+            self->dir = 8 - self->dir;
+            if (self->dir > 8) {
+                self->dir -= 8;
+            }
+        }
+        fn_8015A540(self, lbl_8057305C / speed);
+    }
+}
+
 f32 fn_8015A540(void *arg0, f32 t) {
  M2C_UNK fn_80165394(void *,s32,s32,s32,f32,f32);
  M2C_UNK fn_801654C8(void *,s32,s32,f32,f32,f32);
@@ -1408,33 +1477,71 @@ void fn_8015B1E0(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u32 *, 0x198) == M2C_FIELD(arg1, u32 *, 0x90)) return;
     M2C_FIELD(arg0, u32 *, 0x198) = M2C_FIELD(arg1, u32 *, 0x90);
     fn_801595B4(arg0);
-    scale = lbl_80573060 * fn_80381560(GaugeTotal((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198))));
+    {
+        s16 rem, count, step;
+        data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+        step = M2C_FIELD(data, s16 *, 0x7E); count = M2C_FIELD(data, s16 *, 0x78);
+        rem = count % step;
+        scale = lbl_80573060 * fn_80381560((s16)((s16)(count + (step - (rem ? rem : step))) / step));
+    }
     obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x24);
     M2C_FIELD(obj, f32 *, 0x9C) = scale;
     M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
     if (M2C_FIELD(arg0, u32 *, 0x198) != M2C_FIELD(arg0, u32 *, 0x19C)) {
-        scale = fn_80381560(GaugeTotal((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)))) / lbl_80573058;
+        {
+            s16 rem, count, step;
+            data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+            step = M2C_FIELD(data, s16 *, 0x7E); count = M2C_FIELD(data, s16 *, 0x78);
+            rem = count % step;
+            scale = fn_80381560((s16)((s16)(count + (step - (rem ? rem : step))) / step)) / lbl_80573058;
+        }
         obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8), void **, 0x50), void **, 8);
         M2C_FIELD(obj, f32 *, 0x18) = lbl_80573054;
         M2C_FIELD(obj, f32 *, 0x1C) = scale;
-        scale = fn_80381560(GaugeTotal((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)))) / lbl_80573058;
+        {
+            s16 rem, count, step;
+            data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+            step = M2C_FIELD(data, s16 *, 0x7E); count = M2C_FIELD(data, s16 *, 0x78);
+            rem = count % step;
+            scale = fn_80381560((s16)((s16)(count + (step - (rem ? rem : step))) / step)) / lbl_80573058;
+        }
         obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8), void **, 0x50), void **, 0xC);
         M2C_FIELD(obj, f32 *, 0x18) = lbl_80573054;
         M2C_FIELD(obj, f32 *, 0x1C) = scale;
     } else {
-        scale = fn_80381560(GaugeMax((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)))) / lbl_80573058;
+        {
+            s16 rem, count, step;
+            data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+            step = M2C_FIELD(data, s16 *, 0x7E); count = M2C_FIELD(data, s16 *, 0x7C);
+            rem = count % step;
+            scale = fn_80381560((s16)((s16)(count + (step - (rem ? rem : step))) / step)) / lbl_80573058;
+        }
         obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8), void **, 0x50), void **, 8);
         M2C_FIELD(obj, f32 *, 0x18) = lbl_80573054;
         M2C_FIELD(obj, f32 *, 0x1C) = scale;
-        scale = fn_80381560(GaugeMax((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)))) / lbl_80573058;
+        {
+            s16 rem, count, step;
+            data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+            step = M2C_FIELD(data, s16 *, 0x7E); count = M2C_FIELD(data, s16 *, 0x7C);
+            rem = count % step;
+            scale = fn_80381560((s16)((s16)(count + (step - (rem ? rem : step))) / step)) / lbl_80573058;
+        }
         obj = M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 8), void **, 0x50), void **, 0xC);
         M2C_FIELD(obj, f32 *, 0x18) = lbl_80573054;
         M2C_FIELD(obj, f32 *, 0x1C) = scale;
     }
-    data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
-    fn_80158DF8(arg0, 0, (s16)(((s16 (*)[8])(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + 0x220))[fn_801C0B18((s32)data)][0] / M2C_FIELD(data, s16 *, 0x7E)));
-    data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
-    fn_80158DF8(arg0, 1, (s16)(((s16 (*)[8])(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + 0x220))[fn_801C0B18((s32)data)][1] / M2C_FIELD(data, s16 *, 0x7E)));
+    {
+        s32 idx;
+        data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+        idx = fn_801C0B18((s32)data);
+        fn_80158DF8(arg0, 0, (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + idx * 16, s16 *, 0x220) / M2C_FIELD(data, s16 *, 0x7E)));
+    }
+    {
+        s32 idx;
+        data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
+        idx = fn_801C0B18((s32)data);
+        fn_80158DF8(arg0, 1, (s16)(M2C_FIELD(M2C_FIELD(lbl_8056FFBC, u8 **, 0x50) + idx * 16, s16 *, 0x222) / M2C_FIELD(data, s16 *, 0x7E)));
+    }
     quarter = M2C_FIELD(arg0, s32 *, 0x220) % 4;
     fn_8015A0F0(arg0, (quarter - fn_8015B594(arg0)) * 45, 0, lbl_8057305C);
     fn_8015A540(arg0, lbl_80573054);
