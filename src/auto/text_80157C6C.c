@@ -1384,7 +1384,7 @@ M2C_UNK fn_8015B0A8(void *arg0) {
 #pragma dont_inline on
 void fn_8015B170(void *arg0, s32 arg1) {
     M2C_UNK fn_8015B0A8(void *);
-    M2C_UNK fn_8015B1E0(void *, s32);
+    void fn_8015B1E0(void *, s32);
 
     if ((arg1 != 0) && !(M2C_FIELD(arg0, s32 *, 4) & 0x10) && (M2C_FIELD(arg0, void **, 0x198) != M2C_FIELD(arg1, void **, 0x90))) {
         fn_8015AF6C(arg0);
