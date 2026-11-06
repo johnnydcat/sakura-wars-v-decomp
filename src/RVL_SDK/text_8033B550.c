@@ -1,5 +1,8 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+u8 DefaultThread_804EE358[0x318];
+u8 lbl_804EE670[256];
+u8 lbl_804EE770[712];
 extern s64 lbl_804F7360[4];
 static u8 lbl_804FA880[64];
 extern u32 lbl_80429150[];
