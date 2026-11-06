@@ -392,8 +392,8 @@ static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
 
 s32 fn_80381544(f32);
 extern const f32 lbl_805714DC;
-static inline s32 SwapAngle_80050C8C(f32 *p) {
-    return fn_80381544(lbl_805714DC * SwapF32p_8004747C(p));
+static inline s32 SwapAngle_80050C8C(f32 v) {
+    return fn_80381544(lbl_805714DC * v);
 }
 
 static inline f32 ReadSwapF32(f32 *p) {
@@ -14500,7 +14500,7 @@ void fn_8002F328(void *arg0, f32 dt) {
  s32 changed;
  u32 flag;
  void *data;
- f32 raw,t,scale,base;
+ f32 t,raw,scale,base;
  u32 kind,shape;
  f32 duration,elapsed,curve;
  extern const f32 lbl_80571104;
