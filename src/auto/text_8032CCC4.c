@@ -493,19 +493,20 @@ static inline f64 SignedToDouble8032(s32 x) {
 static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
-    f32 s[2] = { tex.x, tex.y };
-    s32 i1 = T[9];
-    s32 i2 = T[8];
-    u32 startX = T[a + i2], startY = T[a + i1];
-    f32 fx = size[0] / ((f32)((s32)T[bx + i2] - (s32)startX) * s[i2]);
-    f32 fy = size[1] / ((f32)((s32)T[by + i1] - (s32)startY) * s[i1]);
+    f32 *s = &tex.x;
+    u8 i1 = T[9];
+    u8 i2 = T[8];
+    f32 fx = size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
+    f32 fy = size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
     f32 x;
-    qa[i2] = qc[i2] = startX;
-    qa[i1] = qb[i1] = startY;
-    x = startX + fx;
-    qd[i2] = qb[i2] = x;
-    x = startY + fy;
-    qd[i1] = qc[i1] = x;
+    qa[i2] = qc[i2] = T[a + i2];
+    qa[i1] = qb[i1] = T[a + i1];
+    x = T[a + i2] + fx;
+    qb[i2] = x;
+    qd[i2] = x;
+    x = T[a + i1] + fy;
+    qc[i1] = x;
+    qd[i1] = x;
 }
 
 #pragma global_optimizer reset
