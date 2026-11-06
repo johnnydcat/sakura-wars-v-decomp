@@ -25193,6 +25193,7 @@ void *fn_801BAF78(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma dont_inline off
 #pragma global_optimizer off
 #pragma scheduling on
+#pragma opt_propagation off
 s32 fn_801BB434(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5, s32 arg6) {
 void *fn_80060BCC(void*);void *fn_80060C78(void*,s32);void *fn_80060E00(void*,void*,void*,void*,s32);
 M2C_UNK fn_80061DD8(void*,void*);M2C_UNK fn_80060A94(void*,void*);
@@ -25304,7 +25305,13 @@ loop_4:
         v258.x += v248.x;
         v258.y += v248.y;
         v258.z += v248.z;
-    } else if ((actorZero=fn_801C113C(arg0)==0,actorZero) && (temp_r3_2 = M2C_FIELD(var_r28,void**,0x78), (((M2C_FIELD(temp_r3_2,u32*,0x78) & 1) == 0) == 0)) && ((s16) M2C_FIELD(temp_r3_2,s16*,0x82) >= 0) && (var_r29 = (void*)fn_8019F284((u8*)lbl_8056FFBC + 0x64,M2C_FIELD(temp_r3_2,s16*,0x82)), ((var_r29 == 0) == 0)) && !(M2C_FIELD(var_r29,u32*,0xAC) & 0x80) && ((u32) M2C_FIELD(M2C_FIELD(var_r29,void**,0x8C),u32*,4) != (u32) var_r29) && (M2C_FIELD(var_r29,u32*,0xAC) = (s32) (M2C_FIELD(var_r29,u32*,0xAC) | 0x80), temp_f3_2 = M2C_FIELD(var_r29,f32*,0x24C), temp_f1_2 = M2C_FIELD(var_r29,f32*,0x244), temp_f2_2 = temp_f3_2 - v218.z, v1E8.y = temp_f28, v1E8.z = temp_f2_2, v1E8.x = temp_f1_2 - v218.x, v1E8.w = temp_f29, temp_f27 = M2C_FIELD(var_r29,f32*,0x264), temp_f26 = M2C_FIELD(arg0,f32*,0x264), temp_f26 = (temp_f26 + temp_f27) - fn_803A1194((struct Quat*)&v1E8), fn_803A1100((struct Quat*)&v1E8,(struct Quat*)&v1E8), 1)) {
+    } else if ((actorZero=fn_801C113C(arg0)==0,actorZero) && (temp_r3_2 = M2C_FIELD(var_r28,void**,0x78), (((M2C_FIELD(temp_r3_2,u32*,0x78) & 1) == 0) == 0)) && ((s16) M2C_FIELD(temp_r3_2,s16*,0x82) >= 0) && (var_r29 = (void*)fn_8019F284((u8*)lbl_8056FFBC + 0x64,M2C_FIELD(temp_r3_2,s16*,0x82)), ((var_r29 == 0) == 0)) && !(M2C_FIELD(var_r29,u32*,0xAC) & 0x80) && ((u32) M2C_FIELD(M2C_FIELD(var_r29,void**,0x8C),u32*,4) != (u32) var_r29)) {
+M2C_FIELD(var_r29,u32*,0xAC) |= 0x80;
+ Vec4Copy_Set((Vec4Copy*)&v1E8,M2C_FIELD(var_r29,f32*,0x244)-v218.x,temp_f28,M2C_FIELD(var_r29,f32*,0x24C)-v218.z,temp_f29);
+ temp_f27 = M2C_FIELD(var_r29,f32*,0x264);
+ temp_f26 = M2C_FIELD(arg0,f32*,0x264);
+ temp_f26 = (temp_f26 + temp_f27) - fn_803A1194((struct Quat*)&v1E8);
+ fn_803A1100((struct Quat*)&v1E8,(struct Quat*)&v1E8);
         if(temp_f26 < temp_f28)goto block_19;
         temp_r5 = M2C_FIELD(var_r29,void**,0x238);
     temp_f26 *= M2C_FIELD(temp_r5,f32*,0x2EC);temp_f26 *= temp_f30;
@@ -26791,14 +26798,8 @@ extern "C" void fn_801BE438(void *arg0, void *arg1) {
     }
 }
 
-#pragma cplusplus reset
-void fn_801BE51C(void *arg0) {
-    s32 fn_801B2C3C(void *, s32, s32);
-    M2C_UNK fn_801C8D28(void *);
-    void fn_8039E528(f32 *, void *);
-    s32 fn_801BFF68(void *, s32);
-    void fn_801BE388(void *, s32);
-    void fn_801CBE8C(void *);
+extern "C" void fn_8039E528(f32 *, void *);
+extern "C" void fn_801BE51C(void *arg0) {
     struct V4 v;
     void *obj;
     u8 *src;
