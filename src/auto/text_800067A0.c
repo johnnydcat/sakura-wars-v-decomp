@@ -1004,6 +1004,7 @@ j.obj=NULL; j.value.i=1; j.type=0;
 fn_800A6BDC(1,0x1F,&j);
 if (&j.obj != NULL) { obj=j.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
