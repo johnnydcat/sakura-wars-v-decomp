@@ -23170,7 +23170,7 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-u32 state; u32 level; void *next; void *e; void *prev; void *owner; s32 id; s32 mgr; f32 zero;
+void *owner; s32 id; u32 state; u32 level; void *next; void *e; void *prev; s32 mgr; f32 zero;
 owner=arg0; id=arg1;
 e=M2C_FIELD(owner,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
@@ -35466,7 +35466,8 @@ void fn_801CFC7C(void *arg0) {
     }
 }
 
-#pragma optimization_level 2
+#pragma optimization_level 4
+#pragma global_optimizer off
 void fn_801CFE44(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_80096D40(s32, M2C_UNK, s32 *);
     s32 sp1C;
