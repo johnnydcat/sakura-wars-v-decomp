@@ -1656,6 +1656,11 @@ void fn_8029C390(s32 arg0, s32 arg1) {
     fn_80299BF0(arg1, arg0);
 }
 
+static inline s32 GetObjPriority(u8 *obj) {
+    s32 value = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+    return value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
+}
+
 s32 fn_8029C3E0(void *arg0, s32 arg1) {
     u8 *end;
     u8 *node;
