@@ -4673,8 +4673,8 @@ void *fn_800AB698(void *arg0, s32 arg1, u8 *arg2, s32 arg3) {
     fn_8000D868(arg0, 0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC1C8;
     fn_80379A38(buf, (s32)arg2);
-    M2C_FIELD(arg0, u8 **, 0x24) = arg2 + arg3;
     M2C_FIELD(arg0, u8 **, 0x20) = arg2;
+    M2C_FIELD(arg0, u8 **, 0x24) = arg2 + arg3;
     M2C_FIELD(arg0, s32 *, 0x28) = arg3;
     M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x30) = buf[0];
@@ -10051,6 +10051,8 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
 #pragma global_optimizer reset
 
 #pragma push
+#pragma optimization_level 4
+#pragma global_optimizer off
 #pragma opt_common_subs off
 void fn_800B7230(Transform7230 *arg0) {
 M2C_UNK fn_8039E28C();
@@ -33276,7 +33278,7 @@ void fn_800EB1A4(void *arg0) {
     M2C_UNK fn_8001AAF0(s32);
     M2C_UNK fn_800BA014(void *);
     M2C_UNK fn_80362BB0();
-    u16 saved;
+    u64 saved;
     void *ptr;
     void *temp_r4;
     void *self = arg0;
@@ -33293,7 +33295,7 @@ void fn_800EB1A4(void *arg0) {
         fn_800BA014(M2C_FIELD(self, void **, 0x48));
         ptr = lbl_805709A0;
         fn_80362BB0(ptr);
-        M2C_FIELD(M2C_FIELD(ptr, void **, 0x120), u16 *, 0x42) = (u64)saved & 0xFFFF;
+        M2C_FIELD(M2C_FIELD(ptr, void **, 0x120), u16 *, 0x42) = saved & 0xFFFF;
         fn_8000FC40();
     }
 }
