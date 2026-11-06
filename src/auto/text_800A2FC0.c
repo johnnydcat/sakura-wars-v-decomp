@@ -13405,9 +13405,9 @@ void *fn_800BE374(void *arg0, u32 arg1, s32 arg2) {
     u32 *a;
     a = (u32 *)((u8 *)arg0 + (((M2C_FIELD(arg0, u32 *, 0x14) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x14) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x14) << 24) | ((M2C_FIELD(arg0, u32 *, 0x14) << 8) & 0xFF0000))));
     b = (u32 *)((u8 *)arg0 + (((M2C_FIELD(arg0, u32 *, 0x18) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x18) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x18) << 24) | ((M2C_FIELD(arg0, u32 *, 0x18) << 8) & 0xFF0000))));
-    count = (((M2C_FIELD(arg0, u32 *, 0x10) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x10) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x10) << 24) | ((M2C_FIELD(arg0, u32 *, 0x10) << 8) & 0xFF0000)));
     pa = a;
     pb = b;
+    count = (((M2C_FIELD(arg0, u32 *, 0x10) >> 24) | ((M2C_FIELD(arg0, u32 *, 0x10) >> 8) & 0xFF00)) | ((M2C_FIELD(arg0, u32 *, 0x10) << 24) | ((M2C_FIELD(arg0, u32 *, 0x10) << 8) & 0xFF0000)));
     for (i = 0; i < count; i++) {
         if ((((*pa >> 24) | ((*pa >> 8) & 0xFF00)) | ((*pa << 24) | ((*pa << 8) & 0xFF0000))) != 0 && arg1 == (((*pb >> 24) | ((*pb >> 8) & 0xFF00)) | ((*pb << 24) | ((*pb << 8) & 0xFF0000)))) {
             if (!arg2) return (u8 *)arg0 + (((a[i] >> 24) | ((a[i] >> 8) & 0xFF00)) | ((a[i] << 24) | ((a[i] << 8) & 0xFF0000)));
@@ -16713,7 +16713,7 @@ s32 fn_800C51C8(void *arg0) {
     return 1;
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void *fn_800C51D0(void *arg0) {
 extern u8 lbl_803ECB00[];
 extern f32 lbl_80571F78;
@@ -16750,7 +16750,7 @@ if(obj) return arg0;
 M2C_FIELD(arg0,u32 *,4)|=0x40000000;
 return arg0;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma cplusplus on
 extern "C" void *fn_800C52C8(void *arg0, s32 arg1) {
     extern u8 lbl_803ECB00[];
