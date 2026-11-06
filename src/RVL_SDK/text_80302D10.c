@@ -5460,9 +5460,9 @@ M2C_UNK OSReport(const void*,...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 s32 result,n;
 u8 *block;
-s32 offset,index;
+s32 index,offset;
 u8 *requests=(u8*)lbl_804E6160;
-register u8 *entry;
+u8 *entry;
 char *messages=lbl_804210D0;
 index=lbl_80570560;offset=index<<5;
 entry=requests+offset;
@@ -6703,7 +6703,7 @@ s32 fn_8030F420(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 other
     buf[0x46] = ownerPerm;
     buf[0x47] = groupPerm;
     buf[0x48] = otherPerm;
-    return IOS_IoctlAsync(__fsFd_8056F7A8, 3, (M2C_UNK)buf, 0x4C, 0, 0, _isfsFuncCb, buf);
+    return IOS_IoctlAsync(__fsFd_8056F7A8, 3, (M2C_UNK)buf, 0x4C, 0, 0, (M2C_UNK *)_isfsFuncCb, buf);
 }
 
 s32 fn_8030F520(const char *dname, void *names, u32 *num) {
