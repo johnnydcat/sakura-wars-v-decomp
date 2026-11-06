@@ -4546,13 +4546,14 @@ void fn_802C2CF0(s32 arg0) {
     void fn_802D2C40(s32, s32);
     M2C_UNK fn_802C34A0(s32, s32, void (*)(s32, s32));
     M2C_UNK level;
-    void *p2;
+    void *p2 = lbl_804A6CD0;
     void *p1;
     s32 status;
+    s32 status2;
     u32 offset;
 
     offset = arg0 * 4;
-    p1 = *(void **)((u8 *)lbl_804A6CD0 + offset);
+    p1 = *(void **)((u8 *)p2 + offset);
     level = OSDisableInterrupts();
     status = M2C_FIELD(p1, s32 *, 0x8BC);
     OSRestoreInterrupts(level);
@@ -4560,11 +4561,11 @@ void fn_802C2CF0(s32 arg0) {
         return;
     }
     fn_802D2C40(arg0, 0);
-    p2 = *(void **)((u8 *)lbl_804A6CD0 + offset);
+    p2 = *(void **)((u8 *)p2 + offset);
     level = OSDisableInterrupts();
-    status = M2C_FIELD(p2, s32 *, 0x8BC);
+    status2 = M2C_FIELD(p2, s32 *, 0x8BC);
     OSRestoreInterrupts(level);
-    if (status == -1) {
+    if (status2 == -1) {
         return;
     }
     level = OSDisableInterrupts();
@@ -8367,6 +8368,7 @@ extern u8 lbl_804AA480[1872];extern char lbl_80419878[];
 fn_802D33E0((s32)lbl_80419878,arg0,lbl_804AA480[17]);lbl_804AA480[17]=3;
 }
 
+#pragma opt_common_subs off
 void fn_802CF800(void) {
     s32 SCCheckStatus(void);
     void fn_803587B0(s32);
@@ -8376,15 +8378,17 @@ void fn_802CF800(void) {
     void fn_802DB968(void);
     extern u8 lbl_804AA480[1872];
     extern s32 lbl_805703AC;
-    u8 *state = &lbl_804AA480[0];
+    u8 *base = lbl_804AA480;
+    u8 *state;
     s32 result;
 
+    state = &base[0];
     switch ((s32)state[17]) {
     case 1:
         result = lbl_805703AC;
         if ((u32)SCCheckStatus() != 1) {
-            result &= fn_80358F20(&lbl_804AA480[0x8B8]);
-            result &= fn_80358F40(&lbl_804AA480[0x1F60]);
+            result &= fn_80358F20(base + 0x8B8);
+            result &= fn_80358F40(base + 0x1F60);
             if (result) {
                 state[17] = 2;
                 fn_803587B0((s32)fn_802CF7B0);
@@ -8394,12 +8398,12 @@ void fn_802CF800(void) {
         }
         break;
     case 3:
-        fn_8034B0C0(&lbl_804AA480[0x710]);
+        fn_8034B0C0((u8 *)state + 0x710);
         fn_802DB968();
         break;
     }
 }
-
+#pragma opt_common_subs reset
 void fn_802CF8C0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CF800();
@@ -8710,6 +8714,7 @@ void fn_802D0650(s32 arg0) {
  s32 n;
  u8 count;
  s32 bytes;
+ u8 *p;
  if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
   fn_802D33E0((s32)(base+0x8B0));
   fn_802E1240(fn_802D0620);
@@ -8719,8 +8724,9 @@ void fn_802D0650(s32 arg0) {
  if((u8)lbl_805703C6-(u8)lbl_805703C5<0x13) n=(u8)lbl_805703C6-(u8)lbl_805703C5;
  count=(u8)n;
  msg[0]=(u8)n;
+ p=base+0x1A4+(u8)lbl_805703C5*0xD;
  bytes=count*0xD;
- memcpy(msg+1,&((u8 (*)[0xD])(base+0x1A4))[lbl_805703C5][1],bytes);
+ memcpy(msg+1,p+1,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
