@@ -4167,6 +4167,7 @@ static inline void TransformIR802C9480(void **out,s32 chan,f32 *xo,f32 *xc,f32 *
 #pragma fp_contract off
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
+#pragma dont_inline off
 void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  extern f32 lbl_804AA400[];
  extern const f32 lbl_80575320, lbl_80575308;
@@ -4229,6 +4230,7 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  }
 }
 }
+#pragma dont_inline reset
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 #pragma fp_contract reset
