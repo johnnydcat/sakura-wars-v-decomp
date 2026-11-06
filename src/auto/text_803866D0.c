@@ -12,7 +12,7 @@ typedef struct Stream87C8 {
 #pragma dont_inline off
 #pragma always_inline on
 static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
- u32 b,a,address,size,header,depth;
+ u32 a,b,size,address,header,depth;
  s->current=p;
  a=*(u32*)p;
  s->next=p;
