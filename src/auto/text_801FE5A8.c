@@ -17,6 +17,31 @@ struct VCtrl801FED8C {
 extern "C" M2C_UNK fn_80017824(void*,M2C_UNK);
 extern "C" M2C_UNK fn_80017884(void*);
 extern "C" s32 fn_800B4718(u64*);
+extern "C" void fn_80360E3C(void);
+extern "C" void fn_80360E18(s32);
+extern "C" void fn_80360EA0(void);
+extern "C" void fn_8039F0F0(f32, f32, const char *, ...);
+extern "C" void fn_80095D08(void);
+extern "C" void fn_8009560C(void);
+extern "C" s32 fn_80095D1C(s32);
+extern "C" void fn_801FE164(s32);
+extern "C" void fn_801FE188(s32);
+extern "C" void fn_800106B8(void);
+extern "C" void fn_800E5C68(void);
+extern "C" s32 fn_80010EB0(void);
+extern "C" s32 fn_800117C8(void);
+extern "C" s32 fn_8001142C(void);
+extern "C" s32 fn_800116AC(void);
+extern "C" s32 fn_8036C3A0(void);
+extern "C" s32 fn_803738B4(void);
+extern "C" f32 fn_8037F78C(void *, s32);
+extern "C" s32 fn_80363EEC(void);
+extern "C" s32 fn_80367514(void *);
+extern "C" void fn_80065DF8(s32, s32, s32);
+extern "C" void fn_801FF160(void *);
+extern "C" u32 fn_8000EF38(void);
+extern "C" s32 fn_8000F1B8(void);
+extern "C" f32 lbl_8057468C, lbl_80574690, lbl_80574694;
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -41,6 +66,13 @@ obj=M2C_FIELD(arg0,VChild**,96); f=obj->get(); lbl_80570038=fn_800B4718(&f)!=0;
 obj=M2C_FIELD(arg0,VChild**,100); g=obj->get(); lbl_80570034=fn_800B4718(&g)!=0;
 fn_80017824(arg0,0);if(arg1>0)fn_80017884(arg0);
 } return arg0; }
+
+void fn_801FED8C(void *arg0) {
+    if (M2C_FIELD(arg0, CriWork801FED8C**, 0x88) == NULL) {
+        return;
+    }
+}
+
 #pragma cplusplus reset
 void fn_801FF160(void *arg0) {
 
