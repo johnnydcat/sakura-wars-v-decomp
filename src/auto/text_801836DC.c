@@ -12039,7 +12039,7 @@ void fn_801A9444(void *arg0) {
 
 void fn_801A9494(void *arg0) {
     extern void *lbl_8056FFBC;
-    extern M2C_UNK fn_801A9504(void *, void *);
+    extern M2C_UNK fn_801A9504();
     void *temp;
 
     temp = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
@@ -15246,9 +15246,9 @@ void fn_801B444C(void *arg0, s32 arg1, f32 farg0) {
 s32 fn_801B447C(void *arg0,void *arg1,Vec4Copy *out,Vec4Copy *pos){
 s32 fn_801C113C(void*);s32 fn_801CB5FC(void*,s32,void*,s32,s32,s32);f32 fn_80377728(void*,void*);
 extern void *lbl_8056FF88;extern f32 lbl_805736A8;
-Vec4Copy proposed,saved;f32 w,z,y,x;s32 d,c,b,a;void *obj,*mgr,*table,*model,*other;void **list;u32 index,i;s32 result;
-a=((s32*)pos)[0];b=((s32*)pos)[1];c=((s32*)pos)[2];d=((s32*)pos)[3];
-((s32*)&proposed)[0]=a;((s32*)&proposed)[1]=b;((s32*)&proposed)[2]=c;((s32*)&proposed)[3]=d;
+Vec4Copy proposed,saved;f32 w,z,y,x,radius1,radius0;u32 d,c,b,a;void *obj,*mgr,*table,*model,*other;void **list;u32 index,i;s32 result;
+a=((u32*)pos)[0];b=((u32*)pos)[1];c=((u32*)pos)[2];d=((u32*)pos)[3];
+((u32*)&proposed)[0]=a;((u32*)&proposed)[1]=b;((u32*)&proposed)[2]=c;((u32*)&proposed)[3]=d;
 if(!fn_801CB5FC(arg0,M2C_FIELD(arg1,s32*,0x454),&proposed,0,0,0))return 0;
 if(lbl_8056FF88)mgr=M2C_FIELD(lbl_8056FF88,void**,0x80);else mgr=0;
 obj=(void*)fn_801866F0(mgr,M2C_FIELD(arg1,s32*,0x454));
@@ -15275,7 +15275,7 @@ for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);list++,i++){
 other=*list;
 if(other!=arg0&&M2C_FIELD(other,u32*,0x454)==M2C_FIELD(arg0,u32*,0x454)&&
 (M2C_FIELD(M2C_FIELD(other,void**,0x8C),void**,4)==other||(M2C_FIELD(other,u32*,0x54)&2))){
-x=fn_80377728(out,(u8*)other+0xCC);y=M2C_FIELD(arg1,f32*,0x264);if(x<=M2C_FIELD(arg0,f32*,0x264)+y)return 0;
+x=fn_80377728(out,(u8*)other+0xCC);radius1=M2C_FIELD(arg1,f32*,0x264);radius0=M2C_FIELD(arg0,f32*,0x264);if(x<=radius0+radius1)return 0;
 }}
 return 1;
 }
@@ -18420,10 +18420,10 @@ M2C_UNK fn_80363074(s32);
 extern s32 lbl_805709A0,lbl_8056FF68;
 extern void *lbl_8056FF88;
 extern f32 lbl_80573868,lbl_8057386C,lbl_80573870;
-void *gfx;
 s32 params[5];
 struct V4 direction,position,temp;
-u32 count,j;
+void *gfx;
+u32 count;
 s32 offset;
 void *camera,*p,*entry,*owner;
 s32 id;
@@ -18469,6 +18469,8 @@ p=M2C_FIELD(owner,void**,0x4C);
 entry=M2C_FIELD(p,void**,0x48);
 if(!entry || !M2C_FIELD(p,s32*,0x44)) id=0; else id=*(s32*)entry;
 fn_8036E4D0(id,0);
+{
+u32 j;
 for(j=0,offset=0;j<count;offset+=4,j++) {
 p=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+offset,void**,0x34);
 if(M2C_FIELD(p,u32*,0xB0)&0x1000) {
@@ -18476,6 +18478,7 @@ entry=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(entry) entry=(u8*)M2C_FIELD(entry,void**,0x40)+(((u32*)lbl_8056FF68)[(u32)(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)]&15)*0x28;
 else entry=0;
 fn_801B1B48(p,entry,&direction,&position,params);
+}
 }
 }
 fn_8036E3A4();
