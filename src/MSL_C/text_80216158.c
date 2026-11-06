@@ -67,7 +67,7 @@ typedef struct scan_format {
     s32 field_width;
     u8 set[32];
 } scan_format;
-extern scan_format lbl_803C9D88;
+extern const scan_format lbl_803C9D88;
 static inline s32 countTrailingBits(u32 value) {
     return 32 - __cntlzw((value - 1) & ~value);
 }
@@ -2032,7 +2032,7 @@ s32 sprintf(char *s, const char *format, ...) {
 }
 
 char *fn_8021AED0(char *s, scan_format *format) {
-    scan_format f = {0, 0, 0, 0, 0x7fffffff};
+    scan_format f = lbl_803C9D88;
     s32 c;
     s32 flag_found;
     s32 invert;
@@ -2149,15 +2149,17 @@ char *fn_8021AED0(char *s, scan_format *format) {
             c = *++s;
         }
         if (c == ']') {
-            f.set[(u8)c >> 3] |= 1 << (c & 7);
+            f.set[']' >> 3] |= 1 << (']' & 7);
             c = *++s;
         }
         while (c != 0 && c != ']') {
             f.set[(u8)c >> 3] |= 1 << (c & 7);
             if (s[1] == '-' && s[2] != 0 && s[2] != ']') {
                 s32 end = s[2];
-                for (i = c + 1; i <= end; i++)
-                    f.set[(u8)i >> 3] |= 1 << (i & 7);
+                do {
+                    f.set[(u8)c >> 3] |= 1 << (c & 7);
+                    c++;
+                } while (c <= end);
                 s += 2;
             }
             c = *++s;
