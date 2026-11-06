@@ -254,17 +254,9 @@ void fn_801539C8(void *arg0) {
 #pragma pop
 
 void fn_80153D60(void *arg0) {
-    void fn_8014B5B4(void *);
-
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x4c) != 8) {
-        goto do_call;
-    }
-    return;
-do_call:
-    fn_8014B5B4(arg0);
+void fn_8014B5B4(void *);
+if ((M2C_FIELD(arg0,u32 *,4)&0x40000000) || M2C_FIELD(arg0,s32 *,0x4c)==8) return;
+fn_8014B5B4(arg0);
 }
 
 void fn_80153D84(void *arg0) {
