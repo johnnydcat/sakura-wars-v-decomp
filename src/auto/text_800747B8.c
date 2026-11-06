@@ -1,5 +1,26 @@
 /* Functions from 0x800747B8 to 0x800750F8, found by decomp-toolkit. */
 #include "common.h"
+void *fn_803AF448(void *);
+void fn_8037D0E8(void *, s32);
+s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+s32 strlen(s32);
+static inline void PushIntArg80074BE0(void *list, s32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
+static inline void PushFloatArg80074BE0(void *list, f32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 1; M2C_FIELD(q, f32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
+
 typedef union Value74F18 { u64 v; struct { s32 hi, lo; } i; } Value74F18;
 typedef struct Pair74F18 { s32 hi, lo; } Pair74F18;
 u64 fn_803AD5E0(void *, s32);
@@ -176,8 +197,6 @@ extern "C" void fn_80074A1C(void *arg0) {
     fn_8036ECD0(screen, &x, &y);
     {
         struct Vtx vtx[4];
-        f32 u1 = w / w;
-        f32 v1 = h / h;
         u32 color = ((s32)M2C_FIELD(arg0, f32 *, 0xA0) << 24) | 0xFFFFFF;
         vtx[0].x = x;
         vtx[0].y = y;
@@ -189,20 +208,20 @@ extern "C" void fn_80074A1C(void *arg0) {
         vtx[1].y = y + h / sh;
         vtx[1].z = lbl_80571860;
         vtx[1].u = lbl_80571860;
-        vtx[1].v = v1;
+        vtx[1].v = h / h;
         vtx[1].color = color;
         vtx[2].x = x + w / sw;
         vtx[2].y = y;
         vtx[2].z = lbl_80571860;
-        vtx[2].u = u1;
+        vtx[2].u = w / w;
         vtx[2].v = lbl_80571860;
         vtx[2].color = color;
         vtx[3].x = vtx[2].x;
         vtx[3].y = vtx[1].y;
         vtx[3].z = lbl_80571860;
-        vtx[3].u = u1;
-        vtx[3].v = v1;
-        vtx[3].color = color;
+        vtx[3].u = vtx[2].u;
+        vtx[3].v = vtx[1].v;
+        vtx[3].color = vtx[0].color;
         fn_80362428(vtx, 4, 1);
     }
     fn_800AEDE4(state, -1);
