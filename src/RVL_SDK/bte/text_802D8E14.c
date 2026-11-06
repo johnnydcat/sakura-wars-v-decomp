@@ -416,6 +416,11 @@ void fn_802DA4F8(void) {
     }
 }
 
+void fn_802DA598(void) {
+ extern u8 lbl_804D8AF8[124];
+ M2C_FIELD(lbl_804D8AF8,void (**)(s32,s32),0)(4,0);
+}
+
 void fn_802DAAA8(void) {
     M2C_UNK fn_802E3564();
     fn_802E3564();
