@@ -1739,6 +1739,13 @@ void fn_802EA38C(void) {
     fn_802E2A78();
 }
 
+void fn_802EA3B8(void) {
+ M2C_UNK memset(void*,s32,s32);
+ memset(lbl_804D89B0,0,0x84);
+ M2C_FIELD(lbl_804D89B0,u16*,0x7E)=0x2A4;
+ M2C_FIELD(lbl_804D89B0,u16*,0x80)=1;
+}
+
 void fn_802EB258(s32 arg0) {
     M2C_UNK fn_802EB080(M2C_UNK, s32);
     fn_802EB080(0, arg0);
@@ -1979,6 +1986,17 @@ u8 fn_802EE880(s32 arg0) {
  M2C_FIELD(lbl_804DBB98,s32 *,0x340)=arg0;
  lbl_804DBB98[0x400]=1;
  return 0;
+}
+
+u32 fn_802EEC38(u32 arg0) {
+ u32 fn_802F0FBC(u32); extern u8 lbl_804DBB98[];
+ u8 *p;
+ if(!lbl_804DBB98[0x400]) return 1;
+ if(arg0>16 || !lbl_804DBB98[arg0*0x34]) return 5;
+ p=lbl_804DBB98+arg0*0x34;
+ if(p[0xA]) return 10;
+ p[0xC]=1;
+ return fn_802F0FBC(arg0);
 }
 
 void fn_802F10B8(void) {
