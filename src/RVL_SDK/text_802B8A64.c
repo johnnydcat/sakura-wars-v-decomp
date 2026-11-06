@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_8041A914[];
 extern u8 lbl_8041A8D8[], lbl_8041A8F4[];
 extern void (*lbl_804178C0[])(s32, u8 *, void *);
 typedef struct DevLruNode { u8 *dev; struct DevLruNode *older; struct DevLruNode *newer; } DevLruNode;
@@ -2382,16 +2383,21 @@ s32 fn_802C5320(s32 chan) {
     u16 fn_802D2B30(u32);
     u16 fn_802D2B90(u32);
     s32 fn_802D2BF0(void);
-    u8 *p = lbl_804A6CD0[chan];
-    s32 level, l2;
-    u8 busy, state, link, pending;
-    s32 quality;
+    s32 level;
+    u8 *p;
+    u8 busy;
+    u8 state;
+    u8 link;
     s8 queued;
     u16 credits;
+    u8 pending;
+    s32 quality;
+    s32 l2;
     s32 h;
     u8 id;
     u8 *q;
 
+    p = lbl_804A6CD0[chan];
     level = OSDisableInterrupts();
     busy = p[0x8CD];
     state = p[0x8C1];
@@ -2550,10 +2556,10 @@ s32 OSRestoreInterrupts(s32);
 M2C_UNK memset(void *,s32,s32);
 void fn_802C3B00(s32);
 u8 *arg1=(u8 *)data;
+u32 result=0;
+u32 level;
 u32 index=(u8)arg0;
 void *state=lbl_804A6CD0[index];
-s32 result=0;
-s32 level;
 u8 *buffer;
 void *p;
 if((u8)(*arg1+0xE0)<=0x1F) {
@@ -2562,7 +2568,7 @@ p=lbl_804A6CD0[index];
 buffer=(u8 *)p+M2C_FIELD(p,u8 *,0x8C8)*0x60+0xA0;
 if(*arg1!=0x3E && *arg1!=0x3F) memset(buffer,0,0x60);
 lbl_804178C0[*arg1-0x20](arg0,arg1,buffer);
-if(M2C_FIELD(state,s32 *,0x8DC)==0) buffer[0x29]=-4;
+if(M2C_FIELD(state,s32 *,0x8DC)==0) M2C_FIELD(buffer,s8 *,0x29)=-4;
 if(*arg1!=0x3E && *arg1!=0x3F) {
 p=lbl_804A6CD0[index];
 M2C_FIELD(p,u8 *,0x8C8)=M2C_FIELD(p,u8 *,0x8C8)==0;
@@ -2572,6 +2578,22 @@ fn_802C39E0(arg0);
 fn_802C3B00(arg0);
 } else result=-1;
 return (char *)result;
+}
+
+void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
+ s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);void fn_802CC980(s32,...);M2C_UNK memcpy(void*,void*,s32);
+ u8 *strings=(u8*)lbl_804178C0;u8 *p=lbl_804A6CD0[(u8)arg0];s32 level;u8 *q;u8 id;u8 status;s32 error;
+ level=OSDisableInterrupts();fn_802CC980((s32)(strings+0x520));
+ q=lbl_804A6CD0[(u8)arg0];memcpy(arg2,q+(q[0x8C8]==0)*0x60+0xA0,0x60);
+ M2C_FIELD(arg2,u16*,0)=((arg1[1]|(arg1[2]<<8))&0x9F1F)|(M2C_FIELD(arg2,u16*,0)&0x6000);
+ if(arg2[0x28]!=p[0x8C1]){arg2[0x28]=p[0x8C1];arg2[0x29]=-4;}
+ status=arg1[4];id=arg1[3];error=status ? -3 : 0;
+ fn_802CC980((s32)(strings+0x530),id,status);
+ if(p[0x987]==id){
+ if(M2C_FIELD(p,void(**)(s32,s32),0x89C)){M2C_FIELD(p,void(**)(s32,s32),0x89C)(arg0,error);M2C_FIELD(p,void**,0x89C)=0;}
+ M2C_FIELD(p,s32*,0x8BC)=0;
+ }else fn_802CC980((s32)(strings+0x55C));
+ OSRestoreInterrupts(level);
 }
 
 #pragma global_optimizer off
@@ -3492,15 +3514,13 @@ void fn_802D29A0(u8 *arg0,s32 arg1,s32 arg2,u8 arg3) {
  fn_802D33E0((s32)(base+0x1054));
  fn_802D33E0((s32)(base+0x1078),arg3);
  p=fn_802D1110(arg0);
- if(!p){
+ if(p) goto found;
  p=lbl_804AACD8;
- switch(fn_8021864C(p+0x40,arg0,6)) {
- case 0: goto found;
- default:
+ if(fn_8021864C(p+0x40,arg0,6)==0) goto found;
+ {
  fn_802D33E0((s32)(base+0x108C));
  fn_802D33E0((s32)(base+0x10D0),arg0[0],arg0[1],arg0[2],arg0[3],arg0[4],arg0[5],arg1);
  return;
- }
  }
 found:
  switch(arg1) {
