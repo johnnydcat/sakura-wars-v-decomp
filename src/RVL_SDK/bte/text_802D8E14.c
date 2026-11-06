@@ -1314,6 +1314,15 @@ s32 fn_802DECFC(u32 arg0) {
     return i;
 }
 
+void fn_802DF094(void *arg0) {
+ u8 *p=BtmFindConnection802DFC58(arg0);
+ if(p) {
+ p[0x119]=0;
+ if(M2C_FIELD(lbl_804D8ED8,void (**)(void*,s32,s32,s32,s32),0x4C8))
+ M2C_FIELD(lbl_804D8ED8,void (**)(void*,s32,s32,s32,s32),0x4C8)(arg0,0,0,0,0);
+ }
+}
+
 void fn_802DF738(u16 arg0) {
     extern u8 lbl_804D8ED8[];
     *(u16 *)(lbl_804D8ED8 + 0x4C4) = arg0;
@@ -1871,22 +1880,20 @@ s32 fn_802E3564(void) {
  return 6;
 }
 
+#pragma global_optimizer off
 u8 *fn_802E369C(void) {
     extern u8 lbl_804D8ED8[];
     u8 *p = lbl_804D8ED8 + 0x16e4;
-    u32 i = 0;
+    u32 i;
 
-    while (i < 0xc) {
+    for (i = 0; i < 0xc; i++, p += 0x1c) {
         if (M2C_FIELD(p, u8 *, 0x1a) != 0) {
             return p + 8;
         }
-        i++;
-        p += 0x1c;
     }
     return 0;
 }
-
-#pragma pop
+#pragma global_optimizer reset
 
 void fn_802E3AF8(void *arg0) {
 
