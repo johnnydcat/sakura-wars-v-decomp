@@ -871,7 +871,6 @@ void fn_802D9A50(u8 *arg0) {
  M2C_FIELD(lbl_804D8AF8,s32*,8)=M2C_FIELD(arg0,s32*,0x14);
  fn_802E32C8(arg0+8,fn_802DA878,fn_802DA908);
 }
-#pragma scheduling reset
 void fn_802D9AB0(void) {
  s32 fn_802E3890(s32);
  u16 fn_802E31B0(void);
@@ -3017,9 +3016,9 @@ u32 index;
 u8 *table;
 u8 i;
 u32 key;
-table=lbl_8056F6D0;
+count=lbl_8056F6D0[0];
 key=(arg1>>2)&0x3F;
-count=table[0];
+table=lbl_8056F6D0;
 for(i=0;i<count;i++) {
 entries=(u8*)M2C_FIELD(table,void**,4);
 index=i*2;
@@ -8425,9 +8424,15 @@ s32 fn_802ED5DC(void) {
 s32 fn_802ED63C(void) {
 void *fn_802D5BC0(s32);
 void fn_802E96E8(void *);
-void *p=fn_802D5BC0(2);
+u16 *p=fn_802D5BC0(2);
+u8 *bytes;
 if(p==NULL)return 0;
-BteInitCommandD63C(p,3,0,3,0x10,0);
+bytes=(u8 *)(p+4);
+p[1]=3;
+p[2]=0;
+bytes[0]=3;
+bytes[1]=0x10;
+bytes[2]=0;
 fn_802E96E8(p);
 return 1;
 }
