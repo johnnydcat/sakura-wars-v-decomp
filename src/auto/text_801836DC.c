@@ -8691,8 +8691,7 @@ fn_801977C8();
 p=M2C_FIELD(arg0,void**,0x4C);
 switch(M2C_FIELD(p,s32*,0x3B4)){case 0:fn_801B1148((s32)p,16,0,-1);break;case 3:fn_801B1148((s32)p,17,0,-1);break;case 2:fn_801B1148((s32)p,18,0,-1);break;}
 if(Actor_IsOne(M2C_FIELD(arg0,void**,0x4C)))M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u32*,0xB0)|=0x08000000;
-p=lbl_8056FFBC; M2C_FIELD(p,s32*,0xBB0)=0;
-count=(u32*)((u8*)p+0xBB0);list=(void**)((u8*)p+0xBB4);
+p=lbl_8056FFBC; count=(u32*)((u8*)p+0xBB0);list=(void**)((u8*)p+0xBB4);*count=0;
 M2C_FIELD(lbl_8056FFBC,s32*,0xD40)=arg1;
 if(!target)return;
 p=M2C_FIELD(arg0,void**,0x4C);
@@ -14803,7 +14802,6 @@ M2C_UNK fn_8000ECA8(const char*,...);M2C_UNK fn_8000ED4C(char*,...);
 extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_80573580,lbl_80573584,lbl_80573588;
 
     BOOL ordinary;
-    u32 flags;
     void *command,*handle;
     s32 temp_r0;
     s32 temp_r0_2;
@@ -14839,6 +14837,7 @@ extern u8 lbl_80406E20[];extern const char lbl_803C2E68[];extern const f32 lbl_8
     s32 temp_r4_3;
     u32 var_r25;
     void **temp_r4;
+    u32 flags;
     void **temp_r4_4;
     void **var_r0;
     void *temp_r30;
@@ -15209,7 +15208,7 @@ block_77:
                     var_r0_6 = (s32)(0);
                 } else {
                     temp_r3_12 = (u32)(fn_801B2D10(arg0, 0x38));
-                    temp_r5_4 = (void *)(M2C_FIELD(arg0,void**,0x21C));
+                    temp_r5_4 = (void *)(M2C_FIELD(arg0,void**,0x21C));command=temp_r5_4;
                     if (temp_r3_12 >= (u32) M2C_FIELD(M2C_FIELD(temp_r5_4,void**,0x18),void**,0x8)) {
                         var_r3_8 = (void *)(0);
                     } else {
@@ -19241,8 +19240,7 @@ void fn_801ACBDC(void *arg0) {
  check = fn_801C113C(arg0) == 0;
  if (check) {
   flag = 0;
-  if (M2C_FIELD(lbl_8056FFBC,f32 *,0x30A4) >= fn_800B4758(M2C_FIELD(arg0,s32 *,0x238) + 0x7D4)
-      && fn_801C9A28(arg0, &pos, &dir)) {
+  if (M2C_FIELD(lbl_8056FFBC,f32 *,0x30A4) >= fn_800B4758(M2C_FIELD(arg0,s32 *,0x238) + 0x7D4) && fn_801C9A28(arg0, &pos, &dir)) {
    void *g = lbl_8056FFBC;
    flag = 1;
    M2C_FIELD(arg0,f32 *,0xBC) = M2C_FIELD(g,f32 *,0x74);
