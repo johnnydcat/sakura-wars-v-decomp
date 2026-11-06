@@ -14714,7 +14714,7 @@ void fn_8010B3BC(s32 arg0, s32 arg1) {
 }
 
 void fn_8010B3C4(s32 arg0) {
-    M2C_UNK fn_8010A9B8(s32);
+    void fn_8010A9B8();
     fn_8010A9B8(arg0 - 0x34);
 }
 
