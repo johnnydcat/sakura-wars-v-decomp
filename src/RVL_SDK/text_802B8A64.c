@@ -85,8 +85,8 @@ static inline u8 *WudGetDev802C(u32 i) {
     M2C_UNK OSRestoreInterrupts(s32);
     u8 *dev;
     s32 level = OSDisableInterrupts();
-    if (i <= 9) dev = lbl_804AA480 + i * 0x60 + 0xE4;
-    else dev = lbl_804AA480 + (i - 10) * 0x60 + 0x4A4;
+    if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
+    else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
     OSRestoreInterrupts(level);
     return dev;
 }
@@ -2595,7 +2595,6 @@ void fn_802C7420(s32 chan, s32 result) {
     extern u8 lbl_80570390[4];
     extern u8 lbl_80417940[];
     u8 *p = lbl_804A6CD0[chan];
-    s32 status;
     void (*cb)(s32);
 
     if (result == 0) {
@@ -2604,7 +2603,7 @@ void fn_802C7420(s32 chan, s32 result) {
     fn_802C73B0(p + 0x5EC);
     p[0x98D] = 0;
     if (result == -1) {
-        status = 0xFD;
+        result = 0xFD;
     } else if (M2C_FIELD(p, s32 *, 0x840) != 0) {
         if (lbl_80570390[chan]++ < 0x20) {
             p = lbl_804A6CD0[chan];
@@ -2616,14 +2615,14 @@ void fn_802C7420(s32 chan, s32 result) {
             fn_802C7200(p + 0x5EC, (s32)(p + 0x934), 6, 0x04A400FA, fn_802C7420);
             return;
         }
-        status = 0xFC;
+        result = 0xFC;
     } else {
         fn_802CC980((s32)lbl_80417940);
         fn_802C6C10(p + 0x5EC, M2C_FIELD(p, u32 *, 0x8B8), p[0x98E], 0);
         return;
     }
-    p[0x8C1] = status;
-    p[0x990] = status;
+    p[0x8C1] = result;
+    p[0x990] = result;
     p[0x991] = 0;
     cb = M2C_FIELD(p, void (**)(s32), 0x8A0);
     if (cb != NULL) {
@@ -3076,11 +3075,12 @@ s32 fn_802CD480(void) {
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
+    u8 *dev;
     s32 i;
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
-            u8 *dev = WudGetDev802C(i);
+            dev = WudGetDev802C(i);
             if (dev[0x59] == 8) {
                 *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
                 fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
@@ -3724,12 +3724,13 @@ void fn_802D0E30(void *arg0) {
  void fn_802DE278(void *,u16,u8,u8,BteDeviceConfig *);
  extern u8 lbl_80419158[];
  BteDeviceConfig config,copy;
- u8 *str=lbl_80419158; u8 *base=lbl_804AA480; u8 *p; s32 level;
+ u8 *str=lbl_80419158; u8 *base=lbl_804AA480; u8 *p; s32 level; u8 status;
  level=OSDisableInterrupts();
  p=fn_802D1110(arg0);
- fn_802D33E0((s32)(str+0x97C),fn_802DBBDC(p+0x40,p+0x46,0,0));
+ status=fn_802DBBDC(p+0x40,p+0x46,0,0);
+ fn_802D33E0((s32)(str+0x97C),status);
  if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=str;
+ config.value=0xD9; config.data=str+0;
  fn_802D33E0((s32)(str+0x998));
  copy=config;
  fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
@@ -3738,7 +3739,32 @@ void fn_802D0E30(void *arg0) {
  else base[0x13]++;
  OSRestoreInterrupts(level);
 }
-#pragma pop
+
+#pragma global_optimizer off
+void fn_802D0F90(void *arg0) {
+s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+void fn_802D33E0(s32,...); void *fn_802D1110(void *);
+s32 fn_8021864C(void*,void*,s32); u8 fn_802DBCCC(void*); void fn_802DE320(u8); M2C_UNK memset(void*,s32,s32);
+extern u8 lbl_80419158[];
+u8 *str=lbl_80419158; u8 *base=lbl_804AA480;
+u8 *p; s32 level; u8 type;
+level=OSDisableInterrupts();
+fn_802D33E0((s32)(str+0x9a8));
+p=fn_802D1110(arg0);
+if(p) {
+fn_802D33E0((s32)(str+0x9c0),p[0x56],p[0x40],p[0x41],p[0x42],p[0x43],p[0x44],p[0x45]);
+fn_802D33E0((s32)(str+0x9f8));
+if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27c,16)==0 && lbl_8056F638)) {
+fn_802D33E0((s32)(str+0xa1c));fn_802D33E0((s32)(str+0xa30),p[0x56]);fn_802DE320(p[0x56]);
+}
+fn_802D33E0((s32)(str+0xa40),fn_802DBCCC(p+0x40));
+type=p[0x5b];
+if(type==0 || type==2 || (u8)(type+0xfc)<=1U) base[0x12]--; else base[0x13]--;
+memset(p,0,0x60);
+}
+OSRestoreInterrupts(level);
+}
+#pragma global_optimizer reset
 
 #pragma global_optimizer reset
 #pragma global_optimizer reset
@@ -4328,7 +4354,7 @@ s32 fn_802D4630(void *arg0) {
 
 s32 fn_802D4BC0(void *arg0) {
  extern s32 lbl_8056F698;
- u8 *src2,*dst2,*src,*dst,*p,*a,*b;
+ u8 *p,*a,*b,*src,*dst,*src2,*dst2;
  u32 k,j,i;
  void *value;
  p=arg0; a=arg0; b=arg0;
