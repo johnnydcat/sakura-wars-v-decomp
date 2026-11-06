@@ -15756,7 +15756,6 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
 #pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_802494A4(s32 arg0) {
-    struct S802494A4 { s32 f0, f1, f2, f3, f4, f5, f6, f7; };
     M2C_UNK fn_80245CF0(void);
     void fn_80245854(s32, s32);
     void fn_80245868(s32, s32);
@@ -15773,21 +15772,9 @@ void fn_802494A4(s32 arg0) {
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         if (arg0 == 0) {
-            struct S802494A4 *settings = (struct S802494A4 *)((u8 *) base + 0x10);
-            settings->f5 = 0x10;
-            base[4] = 1;
-            settings->f1 = 8;
-            settings->f3 = 0xC;
-            settings->f4 = 0xE;
-            settings->f6 = 0x18;
+            CriSettingsDefaults802494A4((s32 *)((u8 *) base + 0x10));
         } else {
-            struct S802494A4 *settings = (struct S802494A4 *)((u8 *) base + 0x10);
-            settings->f5 = M2C_FIELD(arg0, s32 *, 0x10);
-            base[4] = M2C_FIELD(arg0, s32 *, 0);
-            settings->f1 = M2C_FIELD(arg0, s32 *, 4);
-            settings->f3 = M2C_FIELD(arg0, s32 *, 8);
-            settings->f4 = M2C_FIELD(arg0, s32 *, 0xC);
-            settings->f6 = M2C_FIELD(arg0, s32 *, 0x14);
+            CriSettingsCopy802494A4((s32 *)((u8 *) base + 0x10), (s32 *) arg0);
         }
         fn_8024935C();
         base[0x9E0 / 4] = 1;
@@ -19395,31 +19382,28 @@ void fn_80251D28(void) {
     typedef void (*Fn)(void *, void *);
     extern u8 lbl_8046E730[];
     extern u8 lbl_8041258C[];
-    u8 *g;
-    s32 *entry;
+    Unk80251D28G *g;
+    Unk80251D28Sub *s;
+    Unk80251D28Ent *e;
     s32 i, count;
     void *obj;
-    u8 *p;
 
-    g = lbl_8046E730;
-    obj = M2C_FIELD(g, void **, 8);
+    g = (Unk80251D28G *) lbl_8046E730;
+    obj = g->obj;
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = g + 0x10;
-    if (--M2C_FIELD(g, s32 *, 0) == 0) {
-        M2C_FIELD(g, s32 *, 4) = 0;
-        entry = (s32 *) (p + 0x70);
+    s = &g->sub;
+    if (--g->count == 0) {
+        g->flag = 0;
+        e = s->ent;
         count = 0;
-        i = 0;
-        do {
-            if (*entry == 1) {
-                fn_80251514(entry);
+        for (i = 0; i < 8; i++, e++) {
+            if (e->state == 1) {
+                fn_80251514(e);
                 count++;
             }
-            i++;
-            entry = (s32 *) ((u8 *) entry + 0x690);
-        } while (i < 8);
+        }
         if (count == 0) {
             fn_80254510(0, 1);
             fn_8024E774();
@@ -19438,7 +19422,7 @@ void fn_80251D28(void) {
         fn_80242720();
         fn_8024E550();
     }
-    obj = M2C_FIELD(g, void **, 8);
+    obj = g->obj;
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
@@ -32741,10 +32725,14 @@ void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
     s32 *sizes = (s32 *) state->unk28;
     s32 *out = (s32 *) state->unk30;
     s32 i;
-    *head = *(SavedHead *) arg0;
+    *(u64 *)head = *(u64 *)arg0;
+    ((u64 *)head)[1] = ((u64 *)arg0)[1];
+    ((u64 *)head)[2] = ((u64 *)arg0)[2];
+    ((u64 *)head)[3] = ((u64 *)arg0)[3];
     head->words[4] = 0;
     state->info.words[8] = 0;
-    for(i=0;i<2;i++) sizes[i] = (arg1[i] + 0x1F) & ~0x1F;
+    sizes[0] = (arg1[0] + 0x1F) & ~0x1F;
+    sizes[1] = (arg1[1] + 0x1F) & ~0x1F;
     for (i = 0; i < 16; i++) {
         if (i < arg0[7]) {
             out[i] = (arg2[i] + 0x1F) & ~0x1F;
@@ -35793,7 +35781,6 @@ void fn_8027F514(void) {
 
 }
 
-#pragma global_optimizer off
 s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
     s32 spC;
     s32 sp8;
@@ -44774,7 +44761,10 @@ extern s32 lbl_8048A02C;
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  f64 fn_80224028(f64);
  f32 a,b,c;
- a=(f32)fn_80224028((lbl_803CC5F8.angle*(f32)arg0)/(f32)arg1);
+ f32 numerator,denominator;
+ numerator=lbl_803CC5F8.angle*(f32)arg0;
+ denominator=(f32)arg1;
+ a=(f32)fn_80224028(numerator/denominator);
  a=(f32)fn_802247DC(lbl_803CC5F8.root)-a;
  b=(f32)fn_802247DC(lbl_803CC5F8.root)-lbl_803CC5F8.one;
  c=(a-(f32)fn_802247DC((a+b)*(a-b)))/b;
