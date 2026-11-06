@@ -1919,8 +1919,6 @@ M2C_UNK fn_8014E918(void *arg0) {
         M2C_FIELD(arg0, s32 *, 4) &= ~4;
     }
 }
-#pragma global_optimizer reset
-
 #pragma dont_inline on
 void fn_8014E9F8(s32 arg0) {
     M2C_UNK fn_8014C410(s32);
