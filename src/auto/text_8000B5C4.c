@@ -15439,7 +15439,7 @@ extern const f32 lbl_80571178,lbl_8057117C;
 u32 count,index;
 void *table,*found,*parent,*object;
 u32 raw;
-f32 x,zero,y,z,w,phase,rate,timer;
+f32 blend,zero,phase,x,y,z,w,rate,timer;
 u32 flags=M2C_FIELD(arg0,u32*,0);
 if(flags&0x40000000) return;
 if(flags&0x10000000) goto active;
@@ -15464,9 +15464,10 @@ M2C_FIELD(object,s32*,0xC8)=10;
 raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,4);
 fn_8036AFA8(object,1,found,ABDA_SWAP32(raw));
 raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,8);
-phase=M2C_FIELD(arg0,f32*,0x54);
+blend=lbl_803B7B18[ABDA_SWAP32(raw)];
 zero=lbl_80571178;
-M2C_FIELD(object,f32*,0x9C)=lbl_803B7B18[ABDA_SWAP32(raw)];
+phase=M2C_FIELD(arg0,f32*,0x54);
+M2C_FIELD(object,f32*,0x9C)=blend;
 M2C_FIELD(object,f32*,0xA0)=phase;
 SetVec4_80031B38((u8*)object+0xAC,M2C_FIELD(arg0,f32*,0x34),M2C_FIELD(arg0,f32*,0x38),M2C_FIELD(arg0,f32*,0x4C),M2C_FIELD(arg0,f32*,0x30));
 z=M2C_FIELD(arg0,f32*,0x44); y=M2C_FIELD(arg0,f32*,0x40); x=M2C_FIELD(arg0,f32*,0x3C);
@@ -17345,10 +17346,12 @@ void fn_8039E9C0(void *,void *,s32);
 void fn_8039EA04(void *,void *,s32);
 Vec4_8003EB0C v, a,b,c;
 f32 scale,sine,cosine;
+u32 flags;
 void *data;
 data=M2C_FIELD(arg0,void**,0x2C);
 scale=farg0*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));
-if(abda_swap32s(M2C_FIELD(data,u32*,0x10))) {
+flags=M2C_FIELD(data,u32*,0x10);
+if(abda_swap32s(flags)) {
 switch(abda_swap32s(M2C_FIELD(data,u32*,0))) {
 case 0:
 fn_8039E97C(arg1,arg1,M2C_FIELD(arg0,s32*,0x30));
@@ -28129,7 +28132,7 @@ s32 fn_80061474(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
 }
 
 s32 fn_800614EC(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
-    M2C_UNK fn_80062138(s32, s32);
+    M2C_UNK fn_80062138();
     M2C_UNK fn_80061D18(s32, s32, s32);
 
     if (fn_80062138(arg1, arg0) == 0) {
