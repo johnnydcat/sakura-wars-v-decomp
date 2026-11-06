@@ -1,6 +1,5 @@
 /* Functions from 0x801D4150 to 0x801D6D70, found by decomp-toolkit. */
 #include "common.h"
-static inline f32 InterpolateEntry(f32 end, f32 start, f32 t) { return t * (end - start) + start; }
 s32 strlen(const char *);
 s32 fn_803ACD98(void **, const char *, s32, s32);
 void fn_8037D0E8(void *, s32);
