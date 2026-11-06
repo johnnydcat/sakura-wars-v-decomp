@@ -3831,7 +3831,7 @@ i++;p+=0x34;
 void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     extern u8 lbl_804D8ED8[];
     s32 fn_8021864C(void *, void *, s32);
-    void fn_802E5D68(u16, void *, u16, u16);
+    s32 fn_802E5D68(u16, void *, u16, u16);
     u8 *entry = lbl_804D8ED8 + 0x1854;
     u8 *info = arg3;
     u16 buf[3];
@@ -7693,15 +7693,15 @@ void fn_802F84C4(void *arg0,s32 arg1) {
  u8 *peer=M2C_FIELD(p,u8**,0x6c);
  if(p[2]==1 && p[0xc]){
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void*)0x90003,lbl_8041EEE4);
- fn_802FD26C(p); p[0x68]=0;
- if(peer){(peer+p[0xd])[0x24]=0;fn_802FD2C4(peer);M2C_FIELD(p,void**,0x6c)=0;}
+ fn_802FD26C(p); events=0; p[0x68]=events;
+ if(peer){(peer+p[0xd])[0x24]=events;fn_802FD2C4(peer);M2C_FIELD(p,u32*,0x6c)=events;}
  p[0xd]&=0xfe;
  return;
  }
  if(p[2]!=3 && p[2]!=0){
- u32 old=p[0x5f];
- u32 a=p[0xf]|0x10;
- u32 b=old&~0xb;
+ u8 old=p[0x5f];
+ u8 a=p[0xf]|0x10;
+ u8 b=old&~0xb;
  p[0xf]=a;p[0x5f]=b;
  events=((s32 (*)(void*,u32,u32,u32))fn_802F89FC)(p,old,b,a);
  if(M2C_FIELD(p,u32*,0x88)&0x8000)events|=0x8000;
