@@ -127,7 +127,7 @@ static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
 #pragma opt_strength_reduction on
 #pragma opt_common_subs on
 #pragma opt_propagation on
-#pragma optimization_level 3
+#pragma optimization_level 4
 s32 EXIGetID(s32 chan,s32 dev,u32 *id) {
 extern u8 Ecb_804E6320[]; extern s32 IDSerialPort1_80570590;
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
