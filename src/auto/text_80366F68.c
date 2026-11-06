@@ -14986,7 +14986,7 @@ extern "C" void fn_80382554(s32);
 extern "C" u8 lbl_80439724[];
 extern "C" u8 lbl_80439778[];
 extern "C" s32 lbl_80570AAC;
-extern "C" s32 fn_8038297C(void *arg0) {
+extern "C" s32 fn_8038297C(const PadCopyPair *arg0) {
     Manager829 *mgr;
 
     if (lbl_80570AAC == 0) {
@@ -14996,8 +14996,8 @@ extern "C" s32 fn_8038297C(void *arg0) {
             M2C_FIELD(mgr, void **, 0x10) = (void *)lbl_80439724;
             fn_80381E04((u8 *)mgr + 0x1C);
             M2C_FIELD(mgr, void **, 0x10) = (void *)lbl_80439778;
-            fn_8037D1B4((u8 *)mgr + 0x60, M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), 0x10);
-            M2C_FIELD(mgr, s32 *, 0x88) = M2C_FIELD(arg0, s32 *, 0);
+            fn_8037D1B4((u8 *)mgr + 0x60, arg0->x, arg0->y, 0x10);
+            M2C_FIELD(mgr, s32 *, 0x88) = arg0->x;
             fn_80381E04((u8 *)mgr + 0x8C);
             if ((M2C_FIELD(mgr, u32 *, 0x64) & 0x40000000) || (M2C_FIELD(mgr, s32 *, 0x88) == 0)) {
                 M2C_FIELD(mgr, u32 *, 0x4) |= 0x40000000;
