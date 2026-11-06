@@ -261,6 +261,43 @@ void fn_8007C324(void *arg0) {
     }
 }
 
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+void fn_8007C374(void *arg0,void *arg1,s8 *arg2){
+void fn_800B5738(void*,void*,void*);
+s8 *nodeName,*itemName;
+u8 *values;
+void *root,*node,*entry;
+s32 i;
+void *child;
+root=PushStringArg7C374(arg1,arg2);
+PushIntArg7C374(root,M2C_FIELD(arg0,s32*,0x98));
+node=M2C_FIELD(arg0,void**,0x94);
+if(node){
+nodeName=(s8*)lbl_803E8A94;
+itemName=(s8*)lbl_8056F10C;
+while(node){
+entry=PushStringArg7C374(root,nodeName);
+PushIntArg7C374(entry,M2C_FIELD(node,s32*,0));
+PushIntArg7C374(entry,M2C_FIELD(node,s32*,4));
+i=0;
+if(M2C_FIELD(node,s32*,0x18)>0){
+values=node;
+for(;i<M2C_FIELD(node,s32*,0x18);i++,values+=4){
+child=PushStringArg7C374(entry,itemName);
+PushIntArg7C374(child,M2C_FIELD(values,s32*,0x1c));
+PushIntArg7C374(child,M2C_FIELD(values,s32*,0x3c));
+}
+}
+fn_800B5738(M2C_FIELD(node,void**,8),entry,lbl_8056F114);
+node=M2C_FIELD(node,void**,0x14);
+}
+}
+}
+#pragma use_lmw_stmw reset
+#pragma pop
+
 s32 fn_8007C718(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8009442C(void *, s32, s32 *, s32 *);
     s32 spC;
