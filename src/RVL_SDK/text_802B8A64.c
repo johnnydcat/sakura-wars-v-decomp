@@ -2496,6 +2496,22 @@ void fn_802D6C90(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
 }
 
+s32 fn_802D6CB0(void *arg0,s32 arg1) {
+void *p=M2C_FIELD(arg0,void**,0);
+s32 count=0,remaining,old;
+while(p && M2C_FIELD(p,s32*,0xC)<=0) { p=M2C_FIELD(p,void**,0); count++; }
+remaining=arg1;
+while(p && remaining>0) {
+old=M2C_FIELD(p,s32*,0xC);
+if((M2C_FIELD(p,s32*,0xC)=old-remaining)<=0) { M2C_FIELD(p,s32*,0xC)=0;count++; }
+remaining-=old; p=M2C_FIELD(p,void**,0);
+}
+if(M2C_FIELD(arg0,s32*,8)>0) {
+if((M2C_FIELD(arg0,s32*,8)-=arg1)<0) M2C_FIELD(arg0,s32*,8)=0;
+}
+return count;
+}
+
 void fn_802D6FF0(void) {
     extern u8 lbl_804AC628[];
     s32 OSDisableInterrupts(void);
