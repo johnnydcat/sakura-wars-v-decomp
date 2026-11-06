@@ -8640,19 +8640,24 @@ fail:
 
 M2C_UNK fn_800B4350(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
+    s32 temp;
+    s32 *p;
 
-    if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x14));
+    temp = M2C_FIELD(arg0, s32 *, 0x14);
+    if (temp != 0) {
+        fn_8000D82C(temp);
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-            fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x20));
-            M2C_FIELD(arg0, s32 *, 0x20) = 0;
+        p = &M2C_FIELD(arg0, s32 *, 0x20);
+        if (*p != 0) {
+            fn_8000D82C(*p);
+            *p = 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
-            fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x24));
-            M2C_FIELD(arg0, s32 *, 0x24) = 0;
+        p = &M2C_FIELD(arg0, s32 *, 0x24);
+        if (*p != 0) {
+            fn_8000D82C(*p);
+            *p = 0;
         }
     }
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
@@ -11127,22 +11132,24 @@ void fn_800B94D8(void *arg0, void *arg1) {
     node->prev = NULL;
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_800B9538(void *arg0) {
-    void fn_800BB8A8(void *);
+    M2C_UNK fn_800BB8A8(void *);
     M2C_UNK fn_800BBCE0(void *);
     M2C_UNK fn_80363EF4();
     void *var_r31;
 
     var_r31 = M2C_FIELD(arg0, void **, 0x1610);
-    if (Flags_Test(arg0, 0x8000)) {
-        Flags_Clear(arg0, 0x8000);
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
+        M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
         while (var_r31 != NULL) {
             fn_800BB8A8(var_r31);
             fn_800BBCE0(var_r31);
             var_r31 = M2C_FIELD(var_r31, void **, 0x5C);
         }
         fn_80363EF4();
-        M2C_FIELD(arg0, u32 *, 4) |= 0x4000;
+        M2C_FIELD(arg0, s32 *, 4) |= 0x4000;
     } else {
         while (var_r31 != NULL) {
             fn_800BBCE0(var_r31);
@@ -11150,6 +11157,7 @@ void fn_800B9538(void *arg0) {
         }
     }
 }
+#pragma pop
 
 #pragma global_optimizer off
 void fn_800B95D0(void *arg0) {
