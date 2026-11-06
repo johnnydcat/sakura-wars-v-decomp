@@ -2303,7 +2303,7 @@ p=M2C_FIELD(arg0,ChildA**,864);if(p){p->destroy();M2C_FIELD(arg0,void**,864)=0;}
 #pragma opt_common_subs off
 void fn_8014F55C(Obj50E50 *arg0) {
 s32 fn_8014F5EC(); s32 fn_8014FE34(void *); M2C_UNK fn_80150158(void *); s32 fn_80150234(void *);
-if ((arg0->unk04 & 0x40000000) || arg0->unk4C == 3 || arg0->unk4C == 1) return;
+if ((arg0->unk04 & 0x40000000) || arg0->unk4C == 3 || (s32)M2C_FIELD(arg0, u32 *, 0x4C) == 1) return;
 switch (arg0->unk4C) {
 case 9: if (fn_8014F5EC() == 0 && fn_8014FE34(arg0) == 0) fn_80150158(arg0); break;
 case 5: fn_80150234(arg0); break;
@@ -3747,6 +3747,11 @@ fn_80151CFC(arg0,11,fn_801523E0(arg0,(s32)arg1,3));
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
+static inline s32 Select52358(s32 flag) {
+    s32 which = 5;
+    if (flag) which = 4;
+    return which;
+}
 void fn_80152358(void *arg0, s32 arg1) {
     M2C_UNK fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
@@ -4132,11 +4137,11 @@ case 4: ((SoundIface*)((u8*)arg0+0x34))->play(109); break;
 extern "C" void fn_80153488(void *arg0, s32 arg1) {
  switch(arg1) {
  default: return;
-case 0: ((SoundIface *)((u8 *)arg0+0x34))->play(102); return;
-case 1: ((SoundIface *)((u8 *)arg0+0x34))->play(104); return;
-case 2: ((SoundIface *)((u8 *)arg0+0x34))->play(106); return;
-case 3: ((SoundIface *)((u8 *)arg0+0x34))->play(108); return;
-case 4: ((SoundIface *)((u8 *)arg0+0x34))->play(110); return;
+case 0: ((SoundIface *)((u8 *)arg0+0x34))->play(102); break;
+case 1: ((SoundIface *)((u8 *)arg0+0x34))->play(104); break;
+case 2: ((SoundIface *)((u8 *)arg0+0x34))->play(106); break;
+case 3: ((SoundIface *)((u8 *)arg0+0x34))->play(108); break;
+case 4: ((SoundIface *)((u8 *)arg0+0x34))->play(110); break;
 }
 }
 #pragma cplusplus off
