@@ -22894,7 +22894,6 @@ s32 fn_80040754(void *arg0, s32 arg1) {
     extern const f32 lbl_805712A8;
     extern const f32 lbl_805712B8;
     extern const f32 lbl_805712BC;
-    extern const f32 lbl_805712C0;
     extern const f32 lbl_805712C4;
     extern const f32 lbl_805712C8;
     Vec4_8003EB0C v68;
@@ -22915,7 +22914,7 @@ s32 fn_80040754(void *arg0, s32 arg1) {
 #define RANGE(lo, hi) ((f32 (*)(void *, f32, f32)) fn_800415F4)(arg0, lo, hi)
 #define IRANGE(lo, hi) fn_80041670(arg0, lo, hi)
 #define RAND1() (fn_8039E128(lbl_805712BC) - lbl_805712B8)
-#define K lbl_805712C0
+#define H(x) ((x) / 2.0f)
 
     off = arg1 * 0xC0;
     M2C_FIELD(PART, s32 *, 0) = 0;
@@ -22965,27 +22964,27 @@ s32 fn_80040754(void *arg0, s32 arg1) {
     case 3:
         switch ((u32) fn_8039E1C8(6)) {
         default:
-            fn_800415C4(PART + 0x58, K * F(0x3C), RANGE(K * -F(0x40), K * F(0x40)), RANGE(K * -F(0x44), K * F(0x44)));
+            fn_800415C4(PART + 0x58, H(F(0x3C)), RANGE(H(-F(0x40)), H(F(0x40))), RANGE(H(-F(0x44)), H(F(0x44))));
             break;
         case 1:
-            fn_800415C4(PART + 0x58, K * -F(0x3C), RANGE(K * -F(0x40), K * F(0x40)), RANGE(K * -F(0x44), K * F(0x44)));
+            fn_800415C4(PART + 0x58, H(-F(0x3C)), RANGE(H(-F(0x40)), H(F(0x40))), RANGE(H(-F(0x44)), H(F(0x44))));
             break;
         case 2:
-            fn_800415C4(PART + 0x58, RANGE(K * -F(0x3C), K * F(0x3C)), K * F(0x40), RANGE(K * -F(0x44), K * F(0x44)));
+            fn_800415C4(PART + 0x58, RANGE(H(-F(0x3C)), H(F(0x3C))), H(F(0x40)), RANGE(H(-F(0x44)), H(F(0x44))));
             break;
         case 3:
-            fn_800415C4(PART + 0x58, RANGE(K * -F(0x3C), K * F(0x3C)), K * -F(0x40), RANGE(K * -F(0x44), K * F(0x44)));
+            fn_800415C4(PART + 0x58, RANGE(H(-F(0x3C)), H(F(0x3C))), H(-F(0x40)), RANGE(H(-F(0x44)), H(F(0x44))));
             break;
         case 4:
-            fn_800415C4(PART + 0x58, RANGE(K * -F(0x3C), K * F(0x3C)), RANGE(K * -F(0x40), K * F(0x40)), K * F(0x44));
+            fn_800415C4(PART + 0x58, RANGE(H(-F(0x3C)), H(F(0x3C))), RANGE(H(-F(0x40)), H(F(0x40))), H(F(0x44)));
             break;
         case 5:
-            fn_800415C4(PART + 0x58, RANGE(K * -F(0x3C), K * F(0x3C)), RANGE(K * -F(0x40), K * F(0x40)), K * -F(0x44));
+            fn_800415C4(PART + 0x58, RANGE(H(-F(0x3C)), H(F(0x3C))), RANGE(H(-F(0x40)), H(F(0x40))), H(-F(0x44)));
             break;
         }
         break;
     }
-    if (D(0x60) != 1) {
+    if ((s32) D(0x60) != 1) {
         fn_80041564(PART + 0x68, RANGE(F(0x64), F(0x68)), RANGE(F(0x6C), F(0x70)), RANGE(F(0x74), F(0x78)));
     } else {
         fn_80041654(&v8);
@@ -23010,6 +23009,7 @@ s32 fn_80040754(void *arg0, s32 arg1) {
                 IRANGE((s32) (lbl_805712C8 * (f32) (s32) D(0xC4)), (s32) (lbl_805712C8 * (f32) (s32) D(0xC8))));
     fn_80041564(PART + 0x88, RANGE(F(0x48), F(0x4C)), RANGE(F(0x50), F(0x54)), RANGE(F(0x58), F(0x5C)));
     M2C_FIELD(PART, f32 *, 0xBC) = F(0xD0);
+    return 1;
 #undef DEF
 #undef PART
 #undef F
@@ -23017,7 +23017,7 @@ s32 fn_80040754(void *arg0, s32 arg1) {
 #undef RANGE
 #undef IRANGE
 #undef RAND1
-#undef K
+#undef H
 }
 #pragma dont_inline reset
 
