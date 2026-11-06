@@ -2540,32 +2540,31 @@ fn_8030A790(lbl_804E5DC0,fn_80306FB0);
 #pragma push
 #pragma dont_inline on
 void fn_80306A30(u32 arg0) {
-    void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
-    void fn_80304D30(void);
-    void fn_803067E0(void);
-    M2C_UNK DVDLowRequestError(void (*)(void));
-    M2C_UNK OSCreateAlarm(u8 *);
-    M2C_UNK OSSetAlarm(u8 *, u64, void (*)(void));
-    s64 __OSGetSystemTime(void);
-    extern u8 lbl_804E5E20[];
-    extern s32 lbl_805704B4;
-    extern s64 lbl_80570508;
-    extern s32 lbl_80570514;
-
-    if (arg0 == 0x10) {
-        fn_80309DF0(0x01234568, (void (*)(s32, s32))fn_80304B20);
-    } else if (arg0 == 0x20) {
-        fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
-    } else if (arg0 & 1) {
-        lbl_80570508 = __OSGetSystemTime();
-        lbl_80570514 = 0;
-        lbl_805704B4 = 0;
-        OSCreateAlarm(lbl_804E5E20);
-        OSSetAlarm(lbl_804E5E20, (u64)((*(u32 *)0x800000F8 / 4) / 1000 * 100), fn_803067E0);
-    } else {
-        ((void (*)(s32, s32, s32))fn_803044A0)(0x27, 0, 0);
-        DVDLowRequestError(fn_80304D30);
-    }
+void fn_80309DF0(s32,void (*)(s32,s32));
+void fn_80304D30(void); void fn_803067E0(void);
+M2C_UNK DVDLowRequestError(void (*)(void));
+M2C_UNK OSCreateAlarm(u8*);
+M2C_UNK OSSetAlarm(u8*,u64,void (*)(void));
+s64 __OSGetSystemTime(void);
+extern u8 lbl_804E5E20[];
+extern s32 lbl_805704B4, lbl_80570514;
+extern s64 lbl_80570508;
+extern u32 lbl_8057050C;
+s64 time;
+if(arg0==0x10)fn_80309DF0(0x01234568,(void (*)(s32,s32))fn_80304B20);
+else if(arg0==0x20)fn_80309DF0(0x01234569,(void (*)(s32,s32))fn_80304B20);
+else if(arg0&1){
+time=__OSGetSystemTime();
+lbl_8057050C=(u32)time;
+((u32*)&lbl_80570508)[0]=(u32)(time>>32);
+lbl_80570514=0;
+lbl_805704B4=0;
+OSCreateAlarm(lbl_804E5E20);
+OSSetAlarm(lbl_804E5E20,(u64)((*(u32*)0x800000F8/4)/1000*100),fn_803067E0);
+}else{
+((void (*)(s32,s32,s32))fn_803044A0)(0x27,0,0);
+DVDLowRequestError(fn_80304D30);
+}
 }
 #pragma pop
 
@@ -3680,6 +3679,7 @@ s32 __DVDGetCoverStatus(void) {
     extern s32 lbl_805704E4;
     extern s64 lbl_80570508;
     s32 status;
+ s64 now; u32 limit;
 
     lbl_805704E4 = 0;
     fn_8030C400((void (*)(void))fn_80308E30);
@@ -3689,7 +3689,9 @@ s32 __DVDGetCoverStatus(void) {
         return 0;
     }
     status = fn_8030C3D0();
-    if (__OSGetSystemTime() - lbl_80570508 < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
+    now = __OSGetSystemTime();
+ limit = (*(u32 *)0x800000F8 / 4) / 1000 * 100;
+ if (now - lbl_80570508 < limit) {
         return 0;
     }
     return (status & 1) ? 1 : 2;
@@ -4057,22 +4059,20 @@ void fn_803097F0(u32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-    u8 *buf;
+    s32 i = 0;
 
     if (arg0 == 0x80) {
-        buf = work->bufs[1].pad_00;
-        lbl_8057053C = M2C_FIELD(buf, u32 *, 0x18);
-        if (fn_803473A0(work->file, 0x80, 0, fn_80309730, work->block) != 0) {
+        lbl_8057053C = work->bufs[1].index;
+        if (fn_803473A0(&work[i], 0x80, 0, fn_80309730, work->block) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
             }
         }
     } else {
-        buf = work->bufs[0].pad_00;
-        M2C_FIELD(buf, u32 *, 0x18) = 1;
-        if (fn_80347320(work->file, buf, 0x80, fn_80309470, work->block) != 0) {
-            if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
+        work->bufs[0].index = 1;
+        if (fn_80347320(&work[i], &work[i].bufs[0], 0x80, fn_80309470, work->block) != 0) {
+            if (fn_80348000(&work[i], fn_80309440, work->block) != 0) {
                 cb = lbl_80570540[0];
                 if (cb != NULL) {
                     cb(2, 0);
@@ -6126,7 +6126,6 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
     u8 *exi;
     s32 level;
-
     exi = Ecb_804E6320 + (chan << 6);
     level = OSDisableInterrupts();
     if ((M2C_FIELD(exi, volatile u32 *, 0xC) & 3) || !(M2C_FIELD(exi, volatile u32 *, 0xC) & 4)) {
@@ -6135,13 +6134,13 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     }
     M2C_FIELD(exi, s32 *, 0x4) = callback;
     if (callback != 0) {
-        ((volatile u32 *)0xCD006800)[chan * 5 + 0] = (((volatile u32 *)0xCD006800)[chan * 5 + 0] & 0x7F5) | 8;
+        M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6800) = (M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6800) & 0x7F5) | 8;
         __OSUnmaskInterrupts(0x200000U >> (chan * 3));
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) |= 1;
-    ((volatile u32 *)0xCD006800)[chan * 5 + 1] = (u32)buf & ~0x1F;
-    ((volatile u32 *)0xCD006800)[chan * 5 + 2] = len;
-    ((volatile u32 *)0xCD006800)[chan * 5 + 3] = (type << 2) | 3;
+    M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6804) = (u32)buf & ~0x1F;
+    M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6808) = len;
+    M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x680C) = (type << 2) | 3;
     OSRestoreInterrupts(level);
     return 1;
 }
@@ -7808,6 +7807,7 @@ void GXInitFifoBase(void *fifo, void *base, u32 size)
     OSRestoreInterrupts(enabled);
 }
 
+#pragma opt_propagation off
 s32 fn_803119E0(void) {
     M2C_UNK OSReport(const void *, ...);
     extern u8 lbl_804E6A84[];
@@ -7816,17 +7816,17 @@ s32 fn_803119E0(void) {
     extern u8 lbl_805705E9;
     extern u8 lbl_804222A0[];
     extern u8 lbl_804222B8[];
-    s32 overlap;
-    s32 d2;
+    register s32 overlap;
+    u32 same;
     s32 d1;
     u32 bEnd;
     u32 aEnd;
-    u32 bStart;
     u32 aStart;
-    u32 same;
+    u32 bStart;
+    s32 d2;
 
     same = 0;
-    if (lbl_805705E8 == 0 || lbl_805705E9 == 0) {
+    if (lbl_805705E8 == 0 || (u32)lbl_805705E9 == 0) {
         return 0;
     }
     aStart = M2C_FIELD(lbl_804E6A60, u32 *, 0);
@@ -7837,7 +7837,7 @@ s32 fn_803119E0(void) {
     aEnd = M2C_FIELD(lbl_804E6A60, u32 *, 4);
     bEnd = M2C_FIELD(lbl_804E6A84, u32 *, 4);
     if (bEnd == aEnd) {
-        same++;
+        same += 1;
     }
     if (same == 2) {
         return 1;
@@ -7854,7 +7854,7 @@ s32 fn_803119E0(void) {
     }
     return 0;
 }
-
+#pragma opt_propagation reset
 void GXSetCPUFifo(void *arg0) {
     typedef struct { u32 w[8]; u8 wrap, bind_cpu, bind_gp, pad; } FifoCopy;
     extern u8 lbl_804E6A84[];
@@ -8810,13 +8810,11 @@ void fn_80313320(void) {
     extern M2C_UNK lbl_80570608;
     M2C_UNK level;
     void *gx;
-    u32 reg;
 
     level = OSDisableInterrupts();
-    reg = 0x45000002;
     *(volatile u8 *)0xCC008000 = 0x61;
     gx = __GXData;
-    *(volatile u32 *)0xCC008000 = reg;
+    *(volatile u32 *)0xCC008000 = 0x45000002;
     if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
@@ -8832,11 +8830,13 @@ void fn_80313320(void) {
     lbl_80570610 = 0;
     OSRestoreInterrupts(level);
     M2C_FIELD(gx, u16 *, 2) = 0;
-    level = OSDisableInterrupts();
-    while (lbl_80570610 == 0) {
-        OSSleepThread(&lbl_80570608);
+    {
+        M2C_UNK level2 = OSDisableInterrupts();
+        while (lbl_80570610 == 0) {
+            OSSleepThread(&lbl_80570608);
+        }
+        OSRestoreInterrupts(level2);
     }
-    OSRestoreInterrupts(level);
 }
 
 void fn_803133F0(void) {
@@ -9375,6 +9375,7 @@ u32 fn_803140F0(f32 farg0) {
     }
     return lines;
 }
+#pragma pop
 
 #pragma opt_common_subs off
 void fn_803141C0(u8 *arg0, u32 arg1) {
