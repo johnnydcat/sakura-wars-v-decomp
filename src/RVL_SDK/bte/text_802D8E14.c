@@ -551,6 +551,23 @@ void fn_802D9A50(u8 *arg0) {
  fn_802E32C8(arg0+8,fn_802DA878,fn_802DA908);
 }
 
+void fn_802D9AB0(void) {
+ void fn_802E3890(s32);
+ u16 fn_802E31B0(void);
+ void fn_802E31C0(void);
+ s32 fn_802E3564(void);
+ s16 *fn_802D5A20(s32);
+ M2C_UNK fn_802D92C0(s32);
+ s16 *p;
+ fn_802E3890(0);
+ if(fn_802E31B0()) {
+ fn_802E31C0();
+ M2C_FIELD(lbl_804D8AF8,void(**)(s32,void*),0)(4,0);
+ p=fn_802D5A20(0x110);
+ if(p){*p=0x207;fn_802D92C0((s32)p);}
+ }else if(M2C_FIELD(lbl_804D8AF8,s32*,8)==0)fn_802E3564();
+}
+
 #pragma global_optimizer on
 void fn_802D9FD8(void *arg0){
  s16 *fn_802D5A20(s32);
