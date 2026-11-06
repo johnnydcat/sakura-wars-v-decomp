@@ -175,11 +175,12 @@ s32 fn_8007100C(void *arg0, void *arg1) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     u32 strlen(const char *);
     s32 count;
+    s32 n;
+    void **p;
     void **arr;
     void *str;
-    void **p;
+    s32 offset;
     void **dst;
-    s32 n;
     s32 len;
     s32 i;
 
@@ -188,11 +189,11 @@ s32 fn_8007100C(void *arg0, void *arg1) {
         n = M2C_FIELD(arg0, s32 *, 0xAC) + 10;
         arr = fn_80215470(fn_8000D7B8(n * 4 + 0x10), fn_800711B0, fn_80007584, 4, n);
         dst = arr;
-        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0xA8); dst++, i++) {
+        for (i = 0, offset = 0; i < M2C_FIELD(arg0, s32 *, 0xA8); offset += 4, dst++, i++) {
             str = *dst;
             p = M2C_FIELD(arg0, void ***, 0xA4);
             if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
-            str = p[i];
+            str = M2C_FIELD(p, void **, offset);
             if (str != NULL) M2C_FIELD(str, s32 *, 8)++;
             *dst = str;
         }
@@ -1042,9 +1043,9 @@ void fn_80074134(void *arg0) {
     void *entry;
     void *obj;
     s32 v;
+    void *cell;
     s32 active;
     s32 skip;
-    f32 *delay;
     v=M2C_FIELD(arg0,s32*,0x58);
     if(v==0)goto state0;
     if(v==1)goto state1;
@@ -1077,8 +1078,8 @@ void fn_80074134(void *arg0) {
             if(skip) {
                 M2C_FIELD(arg0,u32*,4)|=0x1000;
                 if(M2C_FIELD(arg0,f32*,0x374)>lbl_80571838) {
-                    delay=(f32*)GetCell74134(arg0);
-                    delay[1]=M2C_FIELD(arg0,f32*,0x374)+fn_80091774();
+                    cell=GetCell74134(arg0);
+                    M2C_FIELD(cell,f32*,4)=M2C_FIELD(arg0,f32*,0x374)+fn_80091774();
                 }
             }
         }
@@ -1119,9 +1120,9 @@ void fn_80074134(void *arg0) {
     state2:
         M2C_FIELD(arg0,s32*,0x58)=2;
         if(fn_80073678(arg0)>0)return;
-        v=M2C_FIELD(arg0,s32*,4);
+        flags=M2C_FIELD(arg0,u32*,4);
         M2C_FIELD(arg0,s32*,0x38C)=0;
-        M2C_FIELD(arg0,s32*,4)=v&~0x6000;
+        M2C_FIELD(arg0,u32*,4)=flags&~0x6000;
         M2C_FIELD(arg0,s32*,0x388)=0;
         zero=0;
         fn_8009429C(arg0,&zero);
