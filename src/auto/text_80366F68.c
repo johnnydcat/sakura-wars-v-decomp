@@ -13975,6 +13975,10 @@ extern "C" void fn_80381958(Obj *arg0) {
     arg0->slot3();
 }
 
+extern "C" void fn_80381968(ObjVt18 *arg0) {
+    arg0->s4();
+}
+
 #pragma cplusplus on
 extern "C" void fn_80381988(Obj *arg0) {
     arg0->slot5();
