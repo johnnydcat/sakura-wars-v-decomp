@@ -1880,39 +1880,38 @@ void fn_8014E7F0(void *arg0) {
 }
 
 M2C_UNK fn_8014E918(void *arg0) {
-    M2C_UNK fn_800A6BDC(s32, s32, void *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    Variant a;
-    Variant b;
-    void *obj;
-    s32 count;
+    s32 fn_800A6BDC(s32, s32, void *);
+    M2C_UNK fn_8037D0E8(void *, s32);
+    struct {
+        s32 value;
+        void *ref;
+        s32 pad[2];
+        s32 unk10;
+    } a, b;
+    void *ref;
 
     if (M2C_FIELD(arg0, s32 *, 4) & 4) {
-        a.value.i = M2C_FIELD(arg0, s32 *, 0x1EC);
-        a.obj = NULL;
-        a.type = 0;
+        a.value = M2C_FIELD(arg0, s32 *, 0x1EC);
+        a.ref = NULL;
+        a.unk10 = 0;
         fn_800A6BDC(2, 6, &a);
-        if (&a.obj != NULL) {
-            obj = a.obj;
-            if (obj != NULL) {
-                count = M2C_FIELD(obj, s32 *, 8) - 1;
-                M2C_FIELD(obj, s32 *, 8) = count;
-                if (count == 0) {
-                    fn_8037D0E8(obj, 0);
+        if (&a.ref != NULL) {
+            ref = a.ref;
+            if (ref != NULL) {
+                if (--M2C_FIELD(ref, s32 *, 8) == 0) {
+                    fn_8037D0E8(ref, 0);
                 }
             }
         }
-        b.value.i = M2C_FIELD(arg0, s32 *, 0x1F0);
-        b.obj = NULL;
-        b.type = 0;
+        b.value = M2C_FIELD(arg0, s32 *, 0x1F0);
+        b.ref = NULL;
+        b.unk10 = 0;
         fn_800A6BDC(2, 7, &b);
-        if (&b.obj != NULL) {
-            obj = b.obj;
-            if (obj != NULL) {
-                count = M2C_FIELD(obj, s32 *, 8) - 1;
-                M2C_FIELD(obj, s32 *, 8) = count;
-                if (count == 0) {
-                    fn_8037D0E8(obj, 0);
+        if (&b.ref != NULL) {
+            ref = b.ref;
+            if (ref != NULL) {
+                if (--M2C_FIELD(ref, s32 *, 8) == 0) {
+                    fn_8037D0E8(ref, 0);
                 }
             }
         }
@@ -3398,6 +3397,7 @@ void fn_80151718(void *arg0) {
     void *p;
     void *mgr;
     void *obj;
+    s32 busy;
 
     switch (M2C_FIELD(arg0, s32 *, 0x48)) {
     case 1:
@@ -3422,7 +3422,8 @@ void fn_80151718(void *arg0) {
     if (M2C_FIELD(mgr, s32 *, 0x90) == 0) {
         p = getScene88(lbl_8056FF88);
         obj = M2C_FIELD(p, void **, 0x8C);
-        if (!isMgrBusy(mgr)) {
+        busy = (M2C_FIELD(mgr, s32 *, 4) != 0 || M2C_FIELD(mgr, s32 *, 8) != 0);
+        if (!busy) {
             M2C_FIELD(obj, u32 *, 4) &= ~0x10;
         }
     }
