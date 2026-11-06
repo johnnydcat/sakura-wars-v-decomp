@@ -1540,7 +1540,7 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
 #pragma scheduling 750
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
     M2C_UNK memset(void *,s32,s32);
-    u8 fn_802EEC9C(u8,s32,u8,s32,s32,s32);
+    HidSendResult fn_802EEC9C(u8,s32,u8,s32,s32,s32);
     extern u8 lbl_804D8CA8[];
     u8 event[8];
     u8 handle;
@@ -3878,6 +3878,40 @@ fn_802E9E2C(opcode,status,data);
 if(packet!=0)fn_802D5CB0((s32)packet);
 fn_802E96E8(0);
 }
+
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
+void fn_802EA154(void) {
+ void *fn_802D6360(void*);
+ void fn_802D8D90(void*,s16,s32);
+ void fn_802E9BBC(u16,void*,u16);
+ void fn_802E9E2C(u16,u8,void*);
+ M2C_UNK fn_802D5CB0(s32);
+ void fn_802E96E8(void*);
+ extern char lbl_8041CC90[],lbl_8041CCB0[];
+ u8 status;
+ u8 *base;
+ u8 *packet;
+ u16 opcode;
+ M2C_FIELD(lbl_804D89B0,u16*,0x80)=1;
+ packet=fn_802D6360(lbl_804D89B0+0x70);
+ if(!packet){fn_802D8780((void*)0x70001,lbl_8041CC90);return;}
+ if(!fn_802D6500(lbl_804D89B0+0x70))fn_802D8D90(lbl_804D89B0+0x4c,60,8);
+ base=packet+M2C_FIELD(packet,u16*,4);
+ opcode=base[8]+(base[9]<<8);
+ fn_802D87A0((void*)0x70001,lbl_8041CCB0,opcode);
+ switch((s32)opcode) {
+ case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
+ fn_802E9E2C(opcode,31,base+10);break;
+ default:status=31;fn_802E9BBC(opcode,&status,1);break;
+ }
+ fn_802D5CB0((s32)packet);
+ fn_802E2A58((void*)2);
+ fn_802E96E8(0);
+}
+#pragma pop
+
 void fn_802EA2AC(u8 *arg0) {
  M2C_UNK fn_802E8424(u8 *, u8 *, u8);
  u8 key[16];
@@ -6125,7 +6159,7 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
     p[2] = 2;
 }
 
-void fn_802F784C(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
+void fn_802F784C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041ED20[];
     void *fn_802F88B0();
     void fn_802F84C4(void *, s32);
@@ -6141,7 +6175,7 @@ void fn_802F784C(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
         fn_802F84C4(p, 0xC);
         return;
     }
-    if (arg2 != 0 && arg2 < M2C_FIELD(p, u16 *, 0x14)) M2C_FIELD(p, u16 *, 0x14) = arg2;
+    if (arg2 != 0 && (u32)arg2 < M2C_FIELD(p, u16 *, 0x14)) M2C_FIELD(p, u16 *, 0x14) = arg2;
     fn_802FD194(arg0);
     if ((cb = M2C_FIELD(p, void (**)(s32, u8), 0x8C)) != NULL && (M2C_FIELD(p, u32 *, 0x88) & 0x200))
         cb(0x200, p[0]);
