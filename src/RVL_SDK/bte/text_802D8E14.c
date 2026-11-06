@@ -606,6 +606,23 @@ void fn_802FB554(void *arg0, s32 arg1, s32 arg2) {
     fn_802FD1EC(temp_r31, 0x3C);
 }
 
+void fn_802FB778(s32 arg0,s32 arg1,s32 arg2) {
+void *fn_802F88B0();
+M2C_UNK fn_802FBFF0(s32,s32,s32,s32);
+M2C_UNK fn_802FD1EC(void*,s32);
+void *p=fn_802F88B0();
+if(M2C_FIELD(p,u8*,2)==2) {
+switch((u32)M2C_FIELD(p,u8*,0x68)) {
+case 4:
+M2C_FIELD(p,u8*,0x69)|=0x10;
+fn_802FBFF0(arg0,arg1,1,arg2);
+fn_802FD1EC(p,0x3C);
+break;
+}
+}
+}
+#pragma global_optimizer reset
+#pragma peephole reset
 void fn_802FB810(void) {
 void *fn_802F88B0();
 M2C_UNK fn_802FA1A8(void*,s32,s32);
@@ -616,6 +633,27 @@ void fn_802FB83C(s32 a,s32 b,s32 c) {
 void *fn_802F88B0();
 M2C_UNK fn_802FA1A8(void*,s32,s32);
 fn_802FA1A8(fn_802F88B0(),14,c);
+}
+
+void fn_802FB874(void *arg0,s32 arg1) {
+void *fn_802D5BC0(s32);
+s8 fn_802FCEBC(s32,void*,s32);
+M2C_UNK fn_802FD638(void*,s32);
+s32 flag=1;
+
+u8 *buffer,*p;
+if(M2C_FIELD(arg0,u8*,0x6D)==0) flag=0;
+flag=(flag*2)&0xFE;
+buffer=fn_802D5BC0(2);
+if(buffer) {
+p=buffer+0x11;
+M2C_FIELD(buffer,u16*,4)=9;
+p[0]=(flag|1)|((arg1&255)<<2);
+p[1]=0x3F; p[2]=1;
+p[3]=fn_802FCEBC(3,p,0x3F);
+M2C_FIELD(buffer,u16*,2)=4;
+fn_802FD638(arg0,(s32)buffer);
+}
 }
 
 void fn_802FD5FC(void *arg0) {
