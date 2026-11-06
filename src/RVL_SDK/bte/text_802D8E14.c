@@ -903,6 +903,25 @@ void fn_802F1CAC(void) {
 
 }
 
+void fn_802F1CFC(void*,u32,void*);
+void fn_802F1F90(void*,u32,void*);
+void fn_802F2100(void*,u32,void*);
+void fn_802F2268(void*,u32,void*);
+void fn_802F24AC(void*,u32,void*);
+void fn_802F2684(void*,u32,void*);
+void fn_802F2A4C(void*,u32,void*);
+void fn_802F2CA8(void*,u32,void*);
+void fn_802F2E8C(void*,u32,void*);
+void fn_802F1CB0(void *p,u32 event,void *data) { switch(*(u32*)((u8*)p+4)) {case 0: fn_802F1CFC(p,event,data); break;
+case 1: fn_802F1F90(p,event,data); break;
+case 2: fn_802F2100(p,event,data); break;
+case 3: fn_802F2268(p,event,data); break;
+case 4: fn_802F24AC(p,event,data); break;
+case 5: fn_802F2684(p,event,data); break;
+case 6: fn_802F2A4C(p,event,data); break;
+case 7: fn_802F2CA8(p,event,data); break;
+case 8: fn_802F2E8C(p,event,data); break; } }
+
 void fn_802F3EBC(u16 arg0) {
     extern u8 lbl_804DBFA0[];
     *(u16 *)(lbl_804DBFA0 + 2) = arg0;
