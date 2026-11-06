@@ -193,14 +193,10 @@ extern const u32 lbl_803D7C60[24];
 typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
 typedef struct BteSlot802E { u32 tag; u8 data[8]; } BteSlot802E;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
     p->offset = offset;
 }
-#pragma pop
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
@@ -7773,10 +7769,11 @@ fn_802E96E8(p);return 1;
 #pragma scheduling reset
 s32 fn_802EBCB4(u8 *a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,s16*,2)=9; M2C_FIELD(p,s16*,4)=0;
- p[8]=12;p[9]=4;p[10]=6;
- p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];
+ u16 *p=fn_802D5BC0(2); u8 *q; if(!p)return 0;
+ p[1]=9; p[2]=0;
+ q=(u8*)(p+4);
+ *q++=12;*q++=4;*q++=6;
+ *q++=a[5];*q++=a[4];*q++=a[3];*q++=a[2];*q++=a[1];*q++=a[0];
  fn_802E96E8(p);return 1;
 }
 
@@ -7810,9 +7807,19 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
 }
 #pragma pop
 
-s32 fn_802EBF38(void *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);u8 *q=(u8*)a;BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=9;p->offset=0;p->data[0]=0xE;p->data[1]=4;p->data[2]=6;p->data[3]=q[5];p->data[4]=q[4];p->data[5]=q[3];p->data[6]=q[2];p->data[7]=q[1];p->data[8]=q[0];fn_802E96E8(p);return 1;}
-
-#pragma global_optimizer off
+#pragma push
+#pragma opt_common_subs off
+s32 fn_802EBF38(void *a) {
+ void *fn_802D5BC0(s32); void fn_802E96E8(void*);
+ u8 *q=(u8*)a;
+ BteCommandHeader *p=fn_802D5BC0(2);
+ if(!p)return 0;
+ p->len=9;
+ p->data[0]=14; p->offset=0; p->data[1]=4; p->data[2]=6;
+ p->data[3]=q[5];p->data[4]=q[4];p->data[5]=q[3];p->data[6]=q[2];p->data[7]=q[1];p->data[8]=q[0];
+ fn_802E96E8(p);return 1;
+}
+#pragma pop
 s32 fn_802EBFD8(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=7;p->offset=0;p->data[0]=0xF;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;fn_802E96E8(p);return 1;}
 #pragma global_optimizer reset
 s32 fn_802EC068(u8 a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=5;p->offset=0;p->data[0]=0x11;p->data[1]=4;p->data[2]=2;p->data[3]=a;p->data[4]=(u32)a>>8;fn_802E96E8(p);return 1;}
