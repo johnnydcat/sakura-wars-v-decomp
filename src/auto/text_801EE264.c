@@ -2,6 +2,8 @@
 #include "common.h"
 extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
+extern f32 lbl_805743D8, lbl_805743FC, lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C, lbl_80574450;
+extern f64 lbl_80574458;
 static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&0xFF0000)|(x<<24)); }
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
