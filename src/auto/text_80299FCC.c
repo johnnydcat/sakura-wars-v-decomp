@@ -3065,13 +3065,6 @@ if(arg1>0) fn_8000D810((void*)arg0);
 return (s32)arg0;
 #pragma cplusplus reset
 }
-static inline void fn_8029F6A0_clear(s32 *p) {
-    s32 i;
-    for (i = 0; i < 16; i++) {
-        p[i] = 0;
-    }
-}
-
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs reset
