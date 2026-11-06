@@ -3424,7 +3424,7 @@ extern const u8 lbl_803C0D70[];
 u32 sp18[2],sp10[2],sp8[2];
 void *buf=0,*anim=0;
 u32 b,a,c;
-u32 d,e;
+u32 e,d;
 void *p;
 u32 size;
 u32 i;
