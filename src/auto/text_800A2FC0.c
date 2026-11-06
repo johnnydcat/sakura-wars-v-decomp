@@ -12994,7 +12994,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp3C;
     u32 sp38;
     u32 sp34;
-    u32 sp30;
+    unsigned long sp30;
     u32 sp2C;
     u32 sp28;
     u32 sp24;
@@ -13015,7 +13015,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     sp40 = M2C_FIELD(arg0, u32 *, 0x20);
     M2C_FIELD(arg0, u32 *, 0x20) = __lwbrx(&sp40, 0);
     if (M2C_FIELD(arg0, u32 *, 0x14) != 0) {
-        M2C_FIELD(arg0, u32 *, 0x14) += (u32) arg0;
+        M2C_FIELD(arg0, u32 *, 0x14) += (u32)arg0;
         for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0x10); off += 4, i += 1) {
             sp3C = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x14), u32 *, off);
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x14), u32 *, off) = __lwbrx(&sp3C, 0);
