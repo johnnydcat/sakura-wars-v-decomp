@@ -1372,14 +1372,16 @@ f32 fn_80203544(void *arg0, void *arg1, void *arg2) {
 }
 
 #pragma push
-#pragma opt_common_subs off
-#pragma opt_lifetimes off
+#pragma global_optimizer off
 void fn_80203600(void *arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     void fn_80203324(s32);
     u8 sp8[0x1B8];
     s32 pos;
     s32 hi, lo;
+    s32 size;
+    s32 m;
+    s32 i;
 
     pos = M2C_FIELD(arg0, s32 *, 0x1138) + arg1;
     hi = M2C_FIELD(arg0, s32 *, 0x1154);
@@ -1388,7 +1390,6 @@ void fn_80203600(void *arg0, s32 arg1) {
     if (pos < lo) pos = lo;
     M2C_FIELD(arg0, s32 *, 0x1138) = pos;
     if (arg1 < 0) {
-        s32 size, m, i;
         arg1 = -arg1;
         m = 11 - arg1;
         size = arg1 * 0x28;
@@ -1400,7 +1401,6 @@ void fn_80203600(void *arg0, s32 arg1) {
         }
         fn_80203324((s32) arg0);
     } else if (arg1 > 0) {
-        s32 size, m, i;
         size = arg1 * 0x28;
         fn_8037EDD0(sp8, (u8 *) arg0 + 0xA4, size);
         m = 11 - arg1;
