@@ -6575,10 +6575,10 @@ void fn_802332A0(s32 arg) {
  }
  }
  if(M2C_FIELD(arg0,void**,8)!=0 && fn_8022F074(M2C_FIELD(arg0,void**,8))==4) {
- arg=-1; state=6; M2C_FIELD(arg0,s16*,0x60)=arg;M2C_FIELD(arg0,s8*,1)=state;
+ M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
  }
  if(M2C_FIELD(arg0,void**,0x94)!=0 && fn_80240A34(M2C_FIELD(arg0,void**,0x94))==3) {
- arg=-1; state=6; M2C_FIELD(arg0,s16*,0x60)=arg;M2C_FIELD(arg0,s8*,1)=state;
+ M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
  }
 }
 #pragma opt_lifetimes reset
@@ -34313,18 +34313,19 @@ static inline s32 fn_8027CC84_stop(void *arg0) {
     return 0;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
 s32 fn_8027CC84(void *arg0) {
     s32 fn_80272BE8(s32, s32);
     s32 fn_80272D98();
     void fn_802709C0(s32, s32, s32);
-    s32 fn_80280C78(void *, s32, s32, s32 *, s32);
     s32 fn_8027CDF8(void *);
     extern void *lbl_8047726C[];
     extern u8 lbl_804148BC[];
     extern u8 lbl_80477270[804];
     s32 result;
     s32 v;
-    s32 state;
     void *p;
 
     if (fn_80272D98() != 0) {
@@ -34335,22 +34336,11 @@ s32 fn_8027CC84(void *arg0) {
         M2C_FIELD(lbl_804148BC, void **, 0xC) = arg0;
         M2C_FIELD(*(void **) p, void (**)(void *, u8 *), 0x24)(p, lbl_804148BC + 4);
     }
-    state = M2C_FIELD(arg0, s32 *, 0x54);
-    if (state == 1) {
+    if (M2C_FIELD(arg0, s32 *, 0x54) == 1) {
         fn_802709C0((s32) arg0, M2C_FIELD(arg0, s32 *, 0x1FEC), 0);
         result = 0;
     } else {
-        if (state == 4) {
-            v = fn_80280C78(arg0, 7, 7, NULL, 0);
-            if (v == 0) {
-                goto set1;
-            }
-        } else {
-        set1:
-            M2C_FIELD(arg0, s32 *, 0x54) = 1;
-            v = 0;
-            M2C_FIELD(arg0, s32 *, 0x58) = 1;
-        }
+        v = fn_8027CC84_stop(arg0);
         if (v != 0) {
             result = v;
         } else {
@@ -34372,7 +34362,7 @@ s32 fn_8027CC84(void *arg0) {
     }
     return result;
 }
-
+#pragma pop
 s32 fn_8027CDE8(void) {
     extern u8 lbl_80477270[804];
     return M2C_FIELD(lbl_80477270, s32 *, 0x1F0);
@@ -35873,8 +35863,6 @@ s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
     (*(s32 *)((char *)(arg0) + 0x1088)) = sp8;
     return temp_r3;
 }
-#pragma opt_common_subs reset
-#pragma scheduling reset
 
 s32 fn_8027F670(void *arg0, s32 *arg1, s32 *arg2) {
     s32 temp_r0;
