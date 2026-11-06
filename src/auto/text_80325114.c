@@ -68,6 +68,7 @@ typedef struct { f32 x,y,angle,sx,sy; } Transform32;
 typedef struct { u32 w0, w1; f32 f2; u32 w3, w4; } Entry8032;
 typedef struct { u8 b0, b1, b2, b3; } QuadByte8032;
 typedef struct { u8 b0, b1, b2, b3; u32 w1, w2; u8 b4, b5, b6, b7; } TexEntry8032;
+typedef void *(*VFn8032)(void *, u32, void *, s32);
 #pragma fp_contract off
 static inline void BuildMatrix32(f32 *out, f32 *in, Pair32 *origin, f32 c, f32 s) {
 f32 x=in[0]+origin->x, y=in[1]+origin->y;
