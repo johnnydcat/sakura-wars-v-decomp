@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041F088[];
 extern u8 lbl_8041BDA0[];
 extern u8 *lbl_8056F6B0;
 extern u8 lbl_8041EECC[];
@@ -2368,6 +2369,37 @@ u16 fn_802E31B0(void) {
     return lbl_804D8ED8[0x1848];
 }
 
+#pragma global_optimizer off
+s32 fn_802E31C0(void) {
+u8 fn_802E1384(void);
+s32 fn_802EB744(void);
+M2C_UNK fn_802D5CB0(s32);
+u8 *base=lbl_804D8ED8;
+s32 result=0;
+u8 *q;
+if(base[0x27C0]>=3) fn_802D8780((void*)0xD0002,lbl_8041BDA0);
+if(!fn_802E1384()) return 6;
+if(base[0x1848] && !(base[0x1848]&4)) {
+base[0x1848]=0; base[0x1847]=0;
+M2C_FIELD(base,s32*,0x16B4)=0;
+M2C_FIELD(base,s32*,0x16B0)=0;
+if(base[0x1844]) {
+base[0x1844]=0;
+base[0x1845]++;
+} else if(!(u8)fn_802EB744()) result=3;
+M2C_FIELD(base,s32*,0x16C0)++;
+q=lbl_804D8ED8;
+if(M2C_FIELD(q,s32*,0x16DC)) {
+fn_802D5CB0(M2C_FIELD(q,s32*,0x16DC));
+M2C_FIELD(q,s32*,0x16DC)=0;
+}
+M2C_FIELD(q,u16*,0x16E0)=0;
+M2C_FIELD(q,u16*,0x16E2)=0;
+}
+return result;
+}
+#pragma global_optimizer reset
+
 void fn_802E347C(void *arg0, s32 arg1) {
     s32 fn_8021864C(void *, void *, s32);
     void fn_802E435C(void *, void *, s32, s32, s32);
@@ -2507,8 +2539,8 @@ void *fn_802E3BD8(void *arg0) {
     extern u8 lbl_804D8ED8[];
     u8 *p=lbl_804D8ED8+0x16E4;
     u8 *old=p;
-    u32 age=0xFFFFFFFF;
     u8 i;
+    u32 age=0xFFFFFFFF;
     for(i=0;i<12;i++,p+=0x1C) {
         if(!p[0x1A]) {
             memset(p,0,0x1C);
@@ -4936,7 +4968,7 @@ void fn_802F7608(void *arg0, s32 arg1, u16 arg2, u8 arg3, u8 arg4) {
     extern u8 lbl_804DC788[];
     u8 *p;
 
-    p = fn_802F88B0(arg0, arg1);
+    p = fn_802F88B0((s32)arg0, arg1);
     if (lbl_804DC788[0x414] >= 4U) {
         ((void (*)(void *, const void *, s32, u32, u32, u32))fn_802D8800)((void *)0x90003, lbl_8041ECD0, arg1, arg2, arg3, arg4);
     }
