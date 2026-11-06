@@ -16310,20 +16310,21 @@ void fn_8024B788(s32 arg0) {
  fn_8024B7D4();
 }
 #pragma pop
+#pragma push
+#pragma opt_common_subs off
 void fn_8024B7D4(void) {
 extern u8 lbl_8046D908[3][0x400];
 extern u8 lbl_80412488[];
 extern const f32 lbl_803CE9A8[];
 void fn_8024BAC8(void *,void *);
-f32 *a,*b,*c;
-const f32 *m;
+f32 *m,*a,*b,*c;
 s32 i;
 const f32 *k=lbl_803CE9A8;
 fn_8024BAC8(lbl_80412488,lbl_8046D908[3]);
 a=(f32*)lbl_8046D908[0];
 b=(f32*)lbl_8046D908[1];
 c=(f32*)lbl_8046D908[2];
-m=(const f32*)lbl_8046D908[3];
+m=(f32*)lbl_8046D908[3];
 for(i=0;i<256;i++) {
 M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+1]=m[0]**a+k[5];
 M2C_FIELD(lbl_8046D908[3],f32 **,0x48)[i*4+2]=m[3]**a+k[5];
@@ -16338,20 +16339,20 @@ M2C_FIELD(lbl_8046D908[3],f32 **,0x50)[i*4+3]=m[8]*(*c-k[4]);
 a++; b++; c++;
 }
 }
+#pragma pop
 
 void fn_8024B954(void *a, void *b, void *c) {
  f32 *arg0=a,*arg1=b,*arg2=c;
  s32 i;
  for(i=0;i<256;i++) {
- if(i<16) { f32 value=3.0f*(f32)i; *arg0=value/2.0f; }
- else if(i<176) *arg0=(f32)i/2.0f+16.0f;
- else if(i<192) *arg0=(f32)i-72.0f;
- else *arg0=2.0f*(f32)i-264.0f;
- if(i<=104) *arg1=15.0f*(f32)i/13.0f;
- else if(i<152) *arg1=120.0f+(f32)(i-104)/3.0f;
- else *arg1=136.0f+15.0f*(f32)(i-152)/13.0f;
- *arg2++=*arg1++;
- arg0++;
+ if(i<16) { f32 value=3.0f*(f32)i; arg0[i]=value/2.0f; }
+ else if(i<176) arg0[i]=(f32)i/2.0f+16.0f;
+ else if(i<192) arg0[i]=(f32)i-72.0f;
+ else arg0[i]=2.0f*(f32)i-264.0f;
+ if(i<=104) arg1[i]=15.0f*(f32)i/13.0f;
+ else if(i<152) arg1[i]=120.0f+(f32)(i-104)/3.0f;
+ else arg1[i]=136.0f+15.0f*(f32)(i-152)/13.0f;
+ arg2[i]=arg1[i];
  }
 }
 
@@ -25913,8 +25914,7 @@ void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
     }
 }
 
-#pragma dont_inline off
-#pragma inline_depth 8
+#pragma opt_common_subs off
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
@@ -25943,8 +25943,7 @@ void fn_8026B7B4(void) {
  }
  fn_8026B944();
 }
-#pragma inline_depth reset
-#pragma dont_inline reset
+#pragma opt_common_subs reset
 void fn_8026B920(void *arg0) {
     M2C_UNK memcpy();
     extern u8 lbl_80474060[];
@@ -27099,7 +27098,7 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     void fn_80286564(void *, s32, u32);
     void fn_8026C194(void);
     void fn_8026D804(void);
-    u32 p;
+    s32 *p;
     s32 sp8;
     s32 i;
 
@@ -27112,15 +27111,13 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     }
     lbl_80476174[0] = arg1;
     fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
-    p = (u32) lbl_80476174[0];
-    M2C_FIELD(p,s32*,0*4) = 0;
-    M2C_FIELD(p,s32*,1*4) = 0;
-    M2C_FIELD(p,s32*,2*4) = 0;
+    p = (s32 *) lbl_80476174[0];
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
     M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
-    p = (u32) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
-    for (i = 0; i < arg0; i++) {
-        *(s32 *) ((u8 *) p + i * 0x130) = 1;
-    }
+    p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
+    CriInitSlots8026DA70(arg0,p);
     fn_8026C194();
     fn_8026D804();
     return 0;
@@ -32440,7 +32437,6 @@ static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
 #pragma inline_max_size 1000
 #pragma optimization_level 3
 void fn_802790B4(u8 *arg0) {
-#pragma global_optimizer off
  typedef struct { s32 v[8]; } Blk20;
  void fn_8027F824(s32 *, s32 *, s32 *);
  s32 *src = (s32 *)(arg0 + 0xE58);
@@ -32463,7 +32459,6 @@ void fn_802790B4(u8 *arg0) {
   dst[10] = n;
   dst[0] = 1;
  }
-#pragma global_optimizer reset
 }
 #pragma pop
 
@@ -34821,8 +34816,9 @@ void *q=p+0x13F0;
 CriQueueEntry *entries;
 u32 start,end;
 s32 wrapped,cap,next,found;
-M2C_FIELD(arg3,s32 *,4)=-1;
-M2C_FIELD(arg3,s32 *,0)=-1;
+s32 neg;
+M2C_FIELD(arg3,s32 *,4)=neg=-1;
+M2C_FIELD(arg3,s32 *,0)=neg;
 entries=M2C_FIELD(p,CriQueueEntry **,0x13F0);
 start=M2C_FIELD(p,u32 *,0x13D0);
 end=M2C_FIELD(p,u32 *,0x13D4);
