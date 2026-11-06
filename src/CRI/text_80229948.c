@@ -23,7 +23,7 @@ for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return *(u8**)((u32)(i*16)+(u32
 }
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
-if(!name){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x312,0);}
+if((s32)name==0){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x312,0);}
 if(!found){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x339,0);}
 open=M2C_FIELD(found,s32(**)(s8*),8);if(open)return open(file);
 cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x35D,0);return 0;
@@ -14223,7 +14223,7 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 void fn_8024AADC(void *arg0,u32 arg1,u32 arg2,u32 arg3) {
 u8 *u=(u8*)arg0+0x1000;
 u8 *v=(u8*)arg0+0x2000;
-s32 i;
+s32 i,j,k;
 u8 *p;
 f32 x;
 for(i=0;i<256;i++){
@@ -14240,13 +14240,13 @@ p=arg0;
 for(i=0;i<9;i++){
 M2C_FIELD(p,f32*,12)=0.0f;M2C_FIELD(p,f32*,8)=0.0f;M2C_FIELD(p,f32*,4)=0.0f;M2C_FIELD(p,f32*,0)=(f32)arg1;p+=16;
 }
-for(i=9;i<134;i++){
-x=2.3181818f*((f32)i-16.0f<0.0f?0.0f:((f32)i-16.0f>255.0f?255.0f:(f32)i-16.0f))+0.5f;
+for(j=9;j<134;j++){
+x=2.3181818f*((f32)j-16.0f<0.0f?0.0f:((f32)j-16.0f>255.0f?255.0f:(f32)j-16.0f))+0.5f;
 M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f32*,0)=(f32)arg2;p+=16;
 }
 p=(u8*)arg0+0x860;
-for(i=134;i<256;i++){
-x=2.3181818f*(251.0f-(f32)i<0.0f?0.0f:(251.0f-(f32)i>255.0f?255.0f:251.0f-(f32)i))+0.5f;
+for(k=134;k<256;k++){
+x=2.3181818f*(251.0f-(f32)k<0.0f?0.0f:(251.0f-(f32)k>255.0f?255.0f:251.0f-(f32)k))+0.5f;
 M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f32*,0)=(f32)arg3;p+=16;
 }
 }
