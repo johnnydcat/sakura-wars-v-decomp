@@ -1,7 +1,7 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
-extern f32 lbl_803D84F8[], lbl_803D84FC[];
+extern const f32 lbl_803D84F8[], lbl_803D84FC[];
 typedef struct TextColorBytes32F { u8 r,g,b,a; } TextColorBytes32F;
 typedef union TextColor32F { u32 value; TextColorBytes32F c; } TextColor32F;
 typedef struct TextState32F {
