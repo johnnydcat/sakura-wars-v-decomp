@@ -234,7 +234,7 @@ typedef struct CollCapsule {
     CollVec4 end;
     f32 radius;
 } CollCapsule;
-static inline void SetCollisionSegment(CollVec4 *p,f32 x,f32 y,f32 z,f32 ex,f32 ey,f32 ez) {
+static inline void SetCollisionSegment(CollVec4 *p,f32 ez,f32 ey,f32 ex,f32 z,f32 y,f32 x) {
 p[0].x=x;p[0].y=y;p[0].z=z;p[1].x=ex;p[1].y=ey;p[1].z=ez;
 }
 
@@ -7501,7 +7501,7 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  u32 dataSize;
  s32 size;
  u32 type;
- s32 offset,total,i;
+ s32 i,offset,total;
  void *p,*slot;
  u64 id;
  M2C_FIELD(arg0,s32*,4)=0;
@@ -7525,8 +7525,8 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  fn_803981D4((u8*)arg0+0x68);fn_80398268((u8*)arg0+0xC4);
  fn_8037195C(arg0);fn_8037404C(arg0);
  type=(u32)arg4&0xFF000000;
- count=((arg4&0xF0000)==0x10000)+1;
  M2C_FIELD(arg0,void**,0x24)=(u8*)arg0+0x14;
+ count=((arg4&0xF0000)==0x10000)+1;
  if(type==0xF2000000){
  arg5=0;arg6=0;dataSize=0;headerSize=0;
  fn_80398434((u8*)arg0+0x68);
@@ -7548,7 +7548,7 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  if(!fn_80373BCC(arg4,&a,&c,&b,&d)){
  fn_80379EB8(lbl_803D9DF0);M2C_FIELD(arg0,u32*,4)|=0x40000000;return arg0;
  }
- headerSize=(d*b)/8;dataSize=(u32)(arg3*arg2*c)>>3;
+ headerSize=(d*b)/8;dataSize=(u32)(c*(arg3*arg2))>>3;
  total=headerSize+dataSize;size=20;if(type!=0xF4000000)size=total;
  for(i=0;i<count;i++){
  slot=(u8*)arg0+i*4;
@@ -7578,7 +7578,7 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  if(fn_8039838C((u8*)arg0+0xC4))M2C_FIELD(arg0,u32*,4)|=0x400;
  if(type!=0xF4000000){
  if(headerSize&&arg6)fn_8037EDD0(M2C_FIELD(arg0,void**,0x48),(void*)arg6,headerSize);
- if(dataSize&&arg5)fn_8037EDD0((u8*)M2C_FIELD(arg0,void**,0x48)+headerSize,(void*)arg5,dataSize);
+ if((s32)dataSize!=0 && arg5!=0)fn_8037EDD0((u8*)M2C_FIELD(arg0,void**,0x48)+headerSize,(void*)arg5,dataSize);
  }
  M2C_FIELD(arg0,s32*,0x40)=arg4;
  if(arg7)M2C_FIELD(arg0,u32*,4)|=0x2000;else M2C_FIELD(arg0,u32*,4)&=~0x2000;
@@ -8708,9 +8708,8 @@ if(face==5)fn_803793C8(triangle,arg0+2,arg0+6,arg0+5);
 return arg1->radius*arg1->radius >= distances.z*distances.z+(distances.x*distances.x+distances.y*distances.y);
 }
 
-#pragma cplusplus on
-#pragma dont_inline on
-extern "C" s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
+#pragma dont_inline off
+s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
 f32 fn_80377728(const void*,const void*);
 void fn_8037860C(s32,s32);
 void fn_80378D00(void*,void*,f32*);
@@ -8727,52 +8726,44 @@ s32 a[12]={0,0,0,1,0,3,1,2,2,3,4,4};
 s32 b[12]={1,2,1,4,3,4,2,5,3,6,5,6};
 s32 c[12]={2,3,4,5,4,7,5,6,6,7,6,7};
 CollVec4 segment[2];
-CollVec4 delta2;
-CollVec4 delta1;
+CollVec4 delta[2];
 f32 sphere[5];
 f32 distance;
-CollVec4 *edge;
-CollVec4 *dotNormal;
-CollVec4 *normal;
-s32 i;
+s32 i,j;
+CollVec4 *normal,*dotNormal,*edge;
 if(fn_80377728(arg1,&arg1->end)<lbl_805757BC){
 fn_8039EBFC(&sphere,(s32)arg1,16);sphere[4]=arg1->radius;
 return fn_80376F40(arg0,(CollSphere*)sphere);
 }
-{f32 z2,y2,x2,z,y,x;
-x=arg1->start.x;y=arg1->start.y;z=arg1->start.z;
-x2=arg1->end.x;y2=arg1->end.y;z2=arg1->end.z;
-segment[0].x=x;segment[0].y=y;segment[0].z=z;
-segment[1].x=x2;segment[1].y=y2;segment[1].z=z2;}
+SetCollisionSegment(segment,arg1->start.x,arg1->start.y,arg1->start.z,arg1->end.x,arg1->end.y,arg1->end.z);
 for(i=0;i<12;i++){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
 fn_80378D00(segment,triangle,&distance);
 if(distance<=arg1->radius)return 1;
-#pragma cplusplus reset
 }
 for(i=0;i<12;i+=2){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
 fn_8037860C((s32)&normals[i/2],(s32)triangle);
 }
-fn_803A1240(&delta1,(s32)arg1,(s32)arg0);
+fn_803A1240(&delta[0],(s32)arg1,(s32)arg0);
 fn_803A1240(&edges[0],(s32)(arg0+4),(s32)arg0);
 fn_803A1240(&edges[1],(s32)(arg0+3),(s32)arg0);
 fn_803A1240(&edges[2],(s32)(arg0+1),(s32)arg0);
 normal=normals;dotNormal=normal;edge=edges;
-for(i=0;i<3;i++,normal++,dotNormal++,edge++){
+for(j=0;j<3;j++,normal++,dotNormal++,edge++){
 if(fn_803A10FC(&normal->x,&edge->x)<lbl_805757B0){
 dotNormal->x*=lbl_805757C0;dotNormal->y*=lbl_805757C0;dotNormal->z*=lbl_805757C0;
 }
-if(fn_803A10FC(&normal->x,&delta1.x)<lbl_805757B0)return 0;
+if(fn_803A10FC(&normal->x,&delta[0].x)<lbl_805757B0)return 0;
 }
-fn_803A1240(&delta2,(s32)arg1,(s32)(arg0+6));
+fn_803A1240(&delta[1],(s32)arg1,(s32)(arg0+6));
 fn_803A1240(&edges[3],(s32)(arg0+7),(s32)(arg0+6));
 fn_803A1240(&edges[4],(s32)(arg0+5),(s32)(arg0+6));
 fn_803A1240(&edges[5],(s32)(arg0+2),(s32)(arg0+6));
 normal=normals+3;dotNormal=normal;edge=edges+3;
-for(i=3;i<6;i++,normal++,dotNormal++,edge++){
+for(j=3;j<6;j++,normal++,dotNormal++,edge++){
 if(fn_803A10FC(&normal->x,&edge->x)<lbl_805757B0)fn_803A12B0(dotNormal,dotNormal,lbl_805757C0);
-if(fn_803A10FC(&normal->x,&delta2.x)<lbl_805757B0)return 0;
+if(fn_803A10FC(&normal->x,&delta[1].x)<lbl_805757B0)return 0;
 }
 return 1;
 }
