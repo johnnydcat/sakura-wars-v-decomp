@@ -1,8 +1,8 @@
 /* Functions from 0x801ED068 to 0x801EDDF0, found by decomp-toolkit. */
 #include "common.h"
 typedef struct DebugMenuChoices { u8 first[0x30], second[0x58], third[0x18], fourth[0x1B0], fifth[0x70]; } DebugMenuChoices;
-static u8 lbl_8044B898[0x30];
 static u8 debugChoicesSecond[0x58];
+static u8 lbl_8044B898[0x30];
 static u8 debugChoicesThird[0x18];
 static u8 debugChoicesFourth[0x1B0];
 static u8 debugChoicesFifth[0x70];
@@ -112,7 +112,7 @@ p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,1,lbl_803C66C8+87,debugChoicesS
 p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,2,lbl_803C66C8+101,1,1);
 p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,3,lbl_803C66C8+112,0,1);
 p=fn_8001787C(0x140);if(p)fn_80065AAC(p,settings,4,lbl_803C66C8+123,-1,1);
-p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,5,lbl_803C66C8+139,lbl_8044B898,4,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,5,lbl_803C66C8+139,GetPrimaryDebugChoices(),4,1);
 p=fn_8001787C(0xf0);if(p)fn_80064CAC(p,settings,6,lbl_803C66C8+0x94,lbl_803C66C8+0x9d,0,3,0,1,1);
 p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,7,lbl_803C66C8+160,0,1);
 p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,8,lbl_803C66C8+173,1,1);
