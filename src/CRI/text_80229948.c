@@ -11100,7 +11100,6 @@ s32 fn_8023F9F8(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x10);
 }
 
-#pragma opt_propagation off
 #pragma global_optimizer off
 void fn_8023FA58(void *arg0, s32 arg1) {
 extern s32 lbl_804552BC[8];
@@ -11125,9 +11124,9 @@ cb=(void (*)(s32,u8 *,s32))lbl_804552BC[0];
 if(cb) cb(lbl_804552C0[0],msg,0);
 return;
 }
+M2C_FIELD(arg0,s32 *,0x10)=arg1;
 count = M2C_FIELD(arg0,s32 *,0x14);
 pos = M2C_FIELD(arg0,s32 *,0x1C);
-M2C_FIELD(arg0,s32 *,0x10)=arg1;
 t = arg1 + count - 1;
 M2C_FIELD(arg0,s32 *,0x18)= t / arg1;
 t = pos * old;
@@ -11136,7 +11135,6 @@ t = M2C_FIELD(arg0,s32 *,0x24) * arg1;
 M2C_FIELD(arg0,s32 *,0x20)= t;
 }
 #pragma global_optimizer reset
-#pragma opt_propagation reset
 s32 fn_8023FB1C(void *arg0) {
     extern s32 lbl_804552BC[8];
     extern s32 lbl_804552C0[8];
@@ -35568,8 +35566,6 @@ if(value==sub[12]) {
 return 0;
 }
 #pragma global_optimizer reset
-#pragma push
-#pragma peephole off
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
     s32 *sub;
