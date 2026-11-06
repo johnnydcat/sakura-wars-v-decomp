@@ -537,6 +537,7 @@ static inline u16 HbmMixVolume(s32 a, s32 b) {
     return HbmDbToVolume(a + b);
 }
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_80337BD0(void *arg0) {
     extern s32 lbl_804E7498[];
     s32 i;
@@ -573,6 +574,7 @@ void fn_80337BD0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
 }
+#pragma opt_common_subs reset
 #pragma opt_propagation reset
 
 #pragma global_optimizer reset
