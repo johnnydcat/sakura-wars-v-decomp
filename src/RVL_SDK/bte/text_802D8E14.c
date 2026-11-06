@@ -4,6 +4,7 @@
 typedef struct BtmInquiryParams { u8 mode, duration, responses, filter; u8 address[6]; } BtmInquiryParams;
 #pragma options align=reset
 typedef struct BteSyncOptions { u32 txBandwidth, rxBandwidth; u16 maxLatency, voice; u16 packetTypes; } BteSyncOptions;
+typedef struct BteSyncSlotView { u8 pad[0x185c]; u16 state, handle; u8 pad1860[8]; BteSyncOptions options; u8 pad1878[10]; u8 enhanced; } BteSyncSlotView;
 extern u8 lbl_8041EB64[];
 extern u8 lbl_8041E590[];
 s32 fn_802F1544(void *,s32,u16,s32,s32);
