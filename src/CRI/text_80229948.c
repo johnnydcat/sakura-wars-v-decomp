@@ -7391,17 +7391,7 @@ if(!arg1) {cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(b
 n=strlen((s8*)arg0)+1;p=arg0;
 for(j=0;j<n;j++) {u8 c=*p;if((u8)(c-'a')<=25) *p=c-32;p++;}
 result=((void*(*)(void))arg1)();
-length=strlen((s8*)arg0);
-entry=base+0x150;i=0;
-for(;;) {
-if(fn_8021C64C(arg0,(s8*)entry+4,length)==0){found=((CriNamedTable*)base)->slots[i].object;break;}
-i++;entry+=16;if(i>=32){found=0;break;}
-}
-if(!found) {
-slot=CriFindEmptyRegistration(base+0x150);
-if(slot==32)result=0;
-else {entry=(u8*)&((CriNamedTable*)base)->slots[slot];M2C_FIELD(entry,void**,0)=result;memcpy(entry+4,arg0,strlen((s8*)arg0)+1);}
-}
+result=CriRegisterNamedEntry(base,arg0,result);
 if(!result){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x46,0);}
 else {void (*set)(void(*)(void),s32)=M2C_FIELD(result,void(**)(void(*)(void),s32),4);if(set)set(fn_8023D33C,0);}
 }
@@ -20396,20 +20386,19 @@ s32 fn_802704B0(void *arg0,s32 arg1,s32 arg2,s32 arg3){
  s32 range[2], extra[2], second[2], first[2];
  s32 left,total,result,opposite;
  u32 pos;
- s32 obj;
- void ***other;
+ void ***obj, ***other;
  u8 *base;
- s32 state;
- base=(u8*)arg0+arg1*0x74;state=(s32)(base+0x13C8);result=0;obj=M2C_FIELD(base,s32*,0x13CC);
+ void *state;
+ base=(u8*)arg0+arg1*0x74;state=base+0x13C8;result=0;obj=M2C_FIELD(base,void ****,0x13CC);
  if(arg2==0)return 0;
- if(M2C_FIELD((u8*)arg0+arg1*0x74,s32*,0x13BC)==0 || obj==0)return 0;
+ if(M2C_FIELD(base,s32*,0x13BC)==0 || obj==0)return 0;
  opposite=arg3==0;
- ((void (*)(void*,s32,s32,s32*))(*(void***)obj)[6])((void*)obj,arg3,arg2,range);
- ((void (*)(void*,s32,s32*))(*(void***)obj)[8])((void*)obj,opposite,range);
+ ((void (*)(void*,s32,s32,s32*))(*obj)[6])(obj,arg3,arg2,range);
+ ((void (*)(void*,s32,s32*))(*obj)[8])(obj,opposite,range);
  if(range[1]<arg2){
  left=arg2-range[1];opposite=arg3==0;
- ((void (*)(void*,s32,s32,s32*))(*(void***)obj)[6])((void*)obj,arg3,left,extra);
- ((void (*)(void*,s32,s32*))(*(void***)obj)[8])((void*)obj,opposite,extra);
+ ((void (*)(void*,s32,s32,s32*))(*obj)[6])(obj,arg3,left,extra);
+ ((void (*)(void*,s32,s32*))(*obj)[8])(obj,opposite,extra);
  if(extra[1]<left)result=fn_80272BE8((s32)arg0,0xFF00040B);
  }
  if(arg3==1 && arg1==1){
@@ -24253,8 +24242,9 @@ s32 fn_8027C31C(void *arg0,s32 arg1) {
  s32 fn_8027C594(void *,s32);
  int sprintf(char *,const char *,...);
  char buf[512];
- s32 result,slot,error;
+ s32 slot;
  s32 *slots;
+ s32 result,error;
  void **obj;
  if(lbl_8047726C[0]) {
  sprintf(buf,lbl_803D1E90,M2C_FIELD(arg0,s32 *,4),M2C_FIELD(arg0,s32 *,8),M2C_FIELD(arg0,s32 *,12),M2C_FIELD(arg0,s32 *,16),M2C_FIELD(arg0,s32 *,20),M2C_FIELD(arg0,s32 *,24),M2C_FIELD(arg0,s32 *,28),M2C_FIELD(arg0,s32 *,32),M2C_FIELD(arg0,s32 *,36),M2C_FIELD(arg0,s32 *,44),M2C_FIELD(arg0,s32 *,48),M2C_FIELD(arg0,s32 *,56),M2C_FIELD(arg0,s32 *,60),M2C_FIELD(arg0,s32 *,64),M2C_FIELD(arg0,s32 *,68),M2C_FIELD(arg0,s32 *,72));
@@ -30717,11 +30707,9 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
             }
         }
     next:
-        n = ent[0];
         index++;
-        n = n + n % 2 + 8;
-        total += n;
-        cur += n;
+        total += ent[0] + ent[0] % 2 + 8;
+        cur += ent[0] + ent[0] % 2 + 8;
     } while (total < limit);
     return 0;
 }
