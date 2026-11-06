@@ -3917,7 +3917,6 @@ fn_802E96E8(0);
 }
 
 #pragma push
-#pragma scheduling 7400
 #pragma dont_inline on
 #pragma global_optimizer off
 void fn_802EA154(void) {
@@ -3931,13 +3930,13 @@ void fn_802EA154(void) {
  u8 status;
  u8 *base;
  u8 *packet;
- u16 opcode;
+ u32 opcode;
  M2C_FIELD(lbl_804D89B0,u16*,0x80)=1;
  packet=fn_802D6360(lbl_804D89B0+0x70);
  if(!packet){fn_802D8780((void*)0x70001,lbl_8041CC90);return;}
  if(!fn_802D6500(lbl_804D89B0+0x70))fn_802D8D90(lbl_804D89B0+0x4c,60,8);
  base=packet+M2C_FIELD(packet,u16*,4);
- opcode=base[8]+(base[9]<<8);
+ opcode=(u16)(base[8]+(base[9]<<8));
  fn_802D87A0((void*)0x70001,lbl_8041CCB0,opcode);
  switch((s32)opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
@@ -7675,6 +7674,8 @@ void fn_802FD3C4(void *arg0,void *arg1,s8 arg2) {
  }
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802FD418(void *arg0) {
  M2C_UNK fn_802D8E00(void *);
  void fn_802D8D90(void *,s16,s32);
@@ -7707,6 +7708,7 @@ void fn_802FD418(void *arg0) {
 done:
  fn_802F84C4(p,0x13);
 }
+#pragma pop
 
 #pragma optimization_level 4
 void fn_802FD570(void *arg0,s32 arg1) {
