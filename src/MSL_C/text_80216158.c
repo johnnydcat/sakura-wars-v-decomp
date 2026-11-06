@@ -1,7 +1,10 @@
 /* Functions from 0x80216158 to 0x80224880, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 extern const f64 lbl_80574A68,lbl_80574A70,lbl_80574A78,lbl_80574A80,lbl_80574A88;
+#pragma push
+#pragma sdata_threshold 0
 extern f32 lbl_8056F5A4;
+#pragma pop
 extern f64 lbl_8040B780[8];
 f64 fn_80223FFC(f64,f64);
 f64 fn_8022458C(f64,f64);
@@ -841,6 +844,75 @@ void fn_802171F8(const decform *f, f64 x, decimal *d) {
  while (d->sig.length < digits) d->sig.text[d->sig.length++] = 0;
  d->exp -= (s16)(d->sig.length - 1);
  for (i = 0; i < d->sig.length; i++) d->sig.text[i] += '0';
+}
+
+f64 fn_8021739C(decimal *src) {
+decimal d,limit,current,adjacent,delta1,delta2;
+union {f64 d;u64 u;u32 w[2];} nan,value,candidate;
+f64 x,scaled,sum,tmp;
+u8 *p,*end;
+s32 exponent,n,i,up;
+u32 chunk;
+if(src->sig.length==0)return fn_80223FFC(lbl_80574A68,src->sign==0?lbl_80574A70:lbl_80574A78);
+switch(src->sig.text[0]){
+case '0': return fn_80223FFC(lbl_80574A68,src->sign==0?lbl_80574A70:lbl_80574A78);
+case 'I': return fn_80223FFC(lbl_8056F5A4,src->sign==0?lbl_80574A70:lbl_80574A78);
+case 'N':
+nan.u=0x7ff0000000000000ULL;
+if(src->sign)nan.u=0xfff0000000000000ULL;
+nan.w[0]|=0x80000;
+return nan.d;
+}
+d=*src;
+end=d.sig.text+d.sig.length;
+for(p=d.sig.text;p<end;p++)*p-='0';
+d.exp+=(s16)(d.sig.length-1);
+exponent=d.exp;
+fn_802165CC(&limit,lbl_803C9778+0xb8,308);
+if(fn_80216AB8((u8*)&limit,(u8*)&d))return fn_80223FFC(lbl_8056F5A4,src->sign==0?lbl_80574A70:lbl_80574A78);
+x=d.sig.text[0];
+for(p=d.sig.text+1;p<end;){
+chunk=0;n=(end-p)%8;if(n==0)n=8;
+for(i=0;i<n;i++)chunk=chunk*10+*p++;
+scaled=x*lbl_8040B780[n-1];
+sum=scaled+chunk;
+if(chunk!=0&&scaled==sum)break;
+x=sum;exponent-=n;
+}
+if(exponent<0)x/=fn_8022458C(lbl_80574A80,-exponent);
+else x*=fn_8022458C(lbl_80574A80,exponent);
+x=fn_802242C8(x,exponent);
+value.d=x;
+if(fn_80218980(x)==2){x=lbl_80574A88;value.d=x;}
+up=0;
+fn_80217094(&current,x);
+if(!fn_802169D4((u8*)&current,(u8*)&d)){
+if(fn_80216AB8((u8*)&current,(u8*)&d))up=1;
+candidate.d=x;
+for(;;){
+if(up){candidate.u++;if(fn_80218980(candidate.d)==2)break;}
+else candidate.u--;
+fn_80217094(&adjacent,candidate.d);
+if(up&&!fn_80216AB8((u8*)&adjacent,(u8*)&d))goto compare;
+if(!up&&!fn_80216AB8((u8*)&d,(u8*)&adjacent)){
+tmp=x;x=candidate.d;
+delta1=current;current=adjacent;adjacent=delta1;
+value.d=x;candidate.d=tmp;
+goto compare;
+}
+x=candidate.d;current=adjacent;value.d=x;
+}
+goto finish;
+compare:
+fn_80216BB8(&delta1,&d,&current);
+fn_80216BB8(&delta2,&adjacent,&d);
+if(fn_802169D4((u8*)&delta1,(u8*)&delta2)){
+if(value.w[1]&1)x=candidate.d;
+}else if(!fn_80216AB8((u8*)&delta1,(u8*)&delta2))x=candidate.d;
+}
+finish:
+if(d.sign)x=-x;
+return x;
 }
 
 #pragma pop
