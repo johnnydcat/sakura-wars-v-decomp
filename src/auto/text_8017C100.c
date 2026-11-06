@@ -1,5 +1,10 @@
 /* Functions from 0x8017C100 to 0x8017EA44, found by decomp-toolkit. */
 #include "common.h"
+static inline s32 AnyPendingSlots8017E0D8(void **slots) {
+ s32 i; void *p;
+ for(i=0;i<4;i++) {p=slots[i];if(p && M2C_FIELD(p,u32*,0x3C)==1 && M2C_FIELD(p,s32*,0x40)==0)return 1;}
+ return 0;
+}
 static inline s32 AnyPending8017E0D8(void) {
  extern void *lbl_8044AE00[4]; void *p; s32 i; void **slots=lbl_8044AE00;
  for(i=0;i<4;i++) {p=slots[i];if(p && M2C_FIELD(p,u32*,0x3C)==1 && M2C_FIELD(p,s32*,0x40)==0)return 1;}
