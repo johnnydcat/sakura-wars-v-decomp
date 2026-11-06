@@ -2836,7 +2836,6 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
     }
 }
 #pragma global_optimizer reset
-#pragma peephole reset
 
 #pragma push
 #pragma dont_inline on
