@@ -13,7 +13,6 @@ struct ActorSpawnVt {
 };
 #pragma push
 #pragma dont_inline off
-extern "C" { static inline s16 Actor_ShortId(void *self) { return M2C_FIELD(self,s32*,0x90); } }
 extern "C" { static inline void *Actor_Spawn(void *self,s32 a,s32 b,s32 c){return ((ActorSpawnVt*)self)->v21(a,b,c);} }
 #pragma pop
 #pragma cplusplus reset
