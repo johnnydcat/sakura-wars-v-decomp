@@ -33686,6 +33686,7 @@ extern "C" void fn_8013BD84(void *arg0) {
 }
 
 #pragma global_optimizer off
+#pragma peephole off
 extern "C" void fn_8013BEE8(void *arg0) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
