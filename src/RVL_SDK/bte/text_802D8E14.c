@@ -2018,7 +2018,7 @@ M2C_UNK fn_802E6234(void (*arg0)(s32,s32,s32)) {
 
 void fn_802E6288(u8 arg0, void *arg1, u8 arg2) {
  extern u8 lbl_8041C2D8[];
- void fn_802ECD38(u8);
+ s32 fn_802ECD38(u8);
  void *memcpy(void *,const void *,unsigned long);
  if(lbl_804D8ED8[0x27C0]>=3U) ((void (*)(void *,void *,u32,void *,u32))fn_802D87E0)((void *)0xD0002,lbl_8041C2D8,arg0,arg1,arg2);
  if(lbl_804D8ED8[0x64E]>1U) fn_802ECD38(arg0);
