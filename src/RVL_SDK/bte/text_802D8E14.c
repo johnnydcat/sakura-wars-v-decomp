@@ -2109,8 +2109,8 @@ void fn_802DE3E0(void*,s32,void*);
 void fn_802DEAF0(void*,s32,u16,void*,s32,s32);
 s32 fn_802DEBAC(void*,u32);
 u8 fn_802EE9E0(void*,u16,u8*);
-u8 sp9; u8 sp8; u8 *p; u8 status;
-p=*(u8**)(lbl_804D8CA8+0x210); sp8=16;
+u8 sp9; u8 sp8=16; u8 *p; u8 status;
+p=*(u8**)(lbl_804D8CA8+0x210);
 if(arg0==0) {
 if(p[0x14]) arg1=arg1|0x8000;
 if((u8)lbl_80570448>=4U) fn_802D87E0((void*)0x503,lbl_8041ABA8,(u32)p,arg0,arg1);
@@ -2237,8 +2237,13 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
             (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
         } else *(u16 *)(arg0+0x10)=2;
     } else {
-        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))((arg0[0x1A]=1,2),event);
+        arg0[0x1A]=1;
+        goto send;
     }
+    goto done;
+send:
+    (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
+done:
     arg0[0x19]=0;
 }
 #pragma pop
@@ -11169,9 +11174,7 @@ event4:
  fn_802F521C(1);
 }
 
-#pragma push
-#pragma dont_inline on
-#pragma global_optimizer off
+#pragma scheduling 750
 void fn_802F521C(s32 arg0) {
  extern char lbl_8041EAFC[],lbl_8041EB10[];
  void *fn_802D64E0(void*);
@@ -11197,7 +11200,7 @@ void fn_802F521C(s32 arg0) {
  if(M2C_FIELD(queue,u16*,8))fn_802D8D90(lbl_804DBFA0+0x7cc,4,1);
  }
 }
-#pragma pop
+#pragma scheduling reset
 
 #pragma scheduling 7400
 u8 *fn_802F5348(void *arg0) {
@@ -12890,6 +12893,7 @@ default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C
 
 #pragma push
 #pragma switch_tables on
+#pragma scheduling 7400
 M2C_UNK fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     void fn_802D87A0(void *, const void *, u32);
@@ -12977,6 +12981,7 @@ void fn_802F9AA0(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma scheduling on
 #pragma global_optimizer off
 void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
+#pragma scheduling on
     extern u8 lbl_804DC788[], lbl_8041F364[], lbl_8041F238[];
     void fn_802FB9D4(void *, s32, s32);
     void fn_802FB924(void *, s32);
@@ -15099,8 +15104,8 @@ u16 n;
 buffer=fn_802D5BC0(2);
 if(!buffer) { fn_80300DD4(arg0,6); return; }
 start=buffer+0x11;
-M2C_FIELD(buffer,u16*,4)=9;
 len=start+3;
+M2C_FIELD(buffer,u16*,4)=9;
 start[0]=2;
 start[1]=M2C_FIELD(arg0,u16*,0x470)>>8;
 start[2]=M2C_FIELD(arg0,u16*,0x470);
