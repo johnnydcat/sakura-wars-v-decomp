@@ -25833,14 +25833,14 @@ void fn_800EE7F8(void *arg0) {
     M2C_UNK fn_800179FC(s32, void *, ...);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     M2C_UNK fn_800BC29C(s32, s32, s32);
-    void fn_800B9C4C();
     void *fn_800AEEC0();
     void *fn_800AE3C4();
     void *fn_800ABAC8();
     UnkEE7F8Obj *obj;
+    void *p;
     u32 f;
-    void *b;
     void *a;
+    void *b;
     void *c;
     s32 i;
     s32 err;
@@ -25855,11 +25855,11 @@ void fn_800EE7F8(void *arg0) {
         fn_8009429C(arg0, &err);
         break;
     case 0:
-        a = fn_8001787C(0x168);
-        if (a != NULL) {
-            a = fn_800AEEC0(a, (s32)arg0, (s32)(lbl_803BC1A8 + 6), (s32)(lbl_803BC1A8 + 0x18), 0, 0, 0);
+        p = fn_8001787C(0x168);
+        if (p != NULL) {
+            p = fn_800AEEC0(p, (s32)arg0, (s32)(lbl_803BC1A8 + 6), (s32)(lbl_803BC1A8 + 0x18), 0, 0, 0);
         }
-        M2C_FIELD(arg0, void **, 0x9C) = a;
+        M2C_FIELD(arg0, void **, 0x9C) = p;
         M2C_FIELD(arg0, s32 *, 0x58)++;
     case 1:
         f = M2C_FIELD(M2C_FIELD(arg0, void **, 0x9C), u32 *, 4);
@@ -25872,16 +25872,16 @@ void fn_800EE7F8(void *arg0) {
             fn_800179FC((s32)arg0, (void *)(lbl_803BC1A8 + 0x2C));
             goto fail;
         }
-        a = fn_8001787C(0x164);
-        if (a != NULL) {
-            a = fn_800AE3C4(a, (s32)arg0, (u32 *)a, (u32 *)b);
+        p = fn_8001787C(0x164);
+        if (p != NULL) {
+            p = fn_800AE3C4(p, (s32)arg0, (u32 *)a, (u32 *)b);
         }
-        M2C_FIELD(arg0, void **, 0x94) = a;
-        a = fn_8001787C(0x58);
-        if (a != NULL) {
-            a = fn_800ABAC8(a, (s32)arg0, (s32)c, 0, 0);
+        M2C_FIELD(arg0, void **, 0x94) = p;
+        p = fn_8001787C(0x58);
+        if (p != NULL) {
+            p = fn_800ABAC8(p, (s32)arg0, (s32)c, 0, 0);
         }
-        M2C_FIELD(arg0, void **, 0xA0) = a;
+        M2C_FIELD(arg0, void **, 0xA0) = p;
         M2C_FIELD(arg0, s32 *, 0x58)++;
         break;
     case 2:
@@ -25906,8 +25906,7 @@ void fn_800EE7F8(void *arg0) {
             M2C_FIELD(arg0, void **, 0xA0) = NULL;
         }
         for (i = 0; i < 8; i++) {
-            fn_800BC1CC(obj->mgr, obj->items[i]);
-            fn_800B9C4C(obj->items[i]);
+            UnkEE7F8_Destroy(obj, obj->items[i]);
         }
         fn_800BC29C((s32) arg0 + 0x468, M2C_FIELD(arg0, s32 *, 0xA4), 0x32);
         fn_800BC29C((s32) arg0 + 0x508, M2C_FIELD(arg0, s32 *, 0xA4), 0x33);
