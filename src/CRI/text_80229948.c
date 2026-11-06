@@ -11638,9 +11638,8 @@ UnkCallback lbl_8045AB88;
 #pragma peephole off
 #pragma global_optimizer off
 void fn_80240B80(void) {
- void *p = &lbl_8045AB88;
- void (*func)(s32, s32) = M2C_FIELD(p, void (**)(s32,s32), 0);
- if (func) func(M2C_FIELD(p,s32*,4), M2C_FIELD(p,s32*,8));
+ UnkCallback *p = &lbl_8045AB88;
+ if (p->func) p->func(p->arg0, p->arg1);
 }
 #pragma pop
 void fn_80240BA8(u8 *arg0, s32 arg1) {
@@ -29269,7 +29268,10 @@ s32 fn_80272890(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x88) == 0) {
         return -1;
     }
-    return inline_80272890(temp_r3);
+    if (M2C_FIELD(temp_r3, s32 *, 0x14) != 0) {
+        return M2C_FIELD(temp_r3, s32 *, 0x18);
+    }
+    return -1;
 }
 void *fn_802728C4(void) {
     extern u8 lbl_80477270[];
@@ -32354,18 +32356,9 @@ void fn_80279650(u8 *p, s32 *arg1, s32 arg2) {
 #pragma use_lmw_stmw reset
 
 void fn_80279728(void *arg0, u32 arg1) {
-    M2C_UNK fn_80272BE8();
-    if (arg1 + 3 <= 1) {
-        return;
-    }
-    if (arg1 == 0) {
-        return;
-    }
-    if ((arg1 & 0xFFFF0000) == 0xFF040000) {
-        fn_80272BE4(arg0, arg1);
-    } else {
-        fn_80272BE8(arg0, arg1);
-    }
+M2C_UNK fn_80272BE8();
+if (arg1 + 3 <= 1 || arg1 == 0) return;
+if ((arg1 & 0xFFFF0000) == 0xFF040000) fn_80272BE4(arg0,arg1); else fn_80272BE8(arg0,arg1);
 }
 
 s32 fn_8027975C(void *arg0) {
