@@ -1266,6 +1266,10 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
+M2C_UNK fn_80388E20(void) {
+return 0;
+}
+
 #pragma dont_inline off
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
 extern f32 lbl_805758F0;
@@ -4086,6 +4090,141 @@ fail:
     return 0;
 }
 
+s32 fn_80390EEC(s32 arg0_, s32 arg1, s32 arg2, s32 arg3_, void *arg4) {
+    typedef struct { s32 m[12]; } Mtx34;
+    typedef struct {
+        f32 a0, a1; s32 a2; f32 a3, a4, a5, a6, a7, a8; s32 a9, a10;
+        f32 a11, a12, a13, a14, a15; s32 r[16];
+    } Cam;
+    typedef struct { f32 x, y, z, w; } V4;
+    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    extern const f32 lbl_80575978;
+    u32 n;
+    f32 *in;
+    f32 *p0;
+    u32 cnt[4];
+    V4 t;
+    V4 v;
+    f32 c[6];
+    V4 res;
+    Mtx34 mtx;
+    Cam cam;
+    f32 *out;
+    u32 i;
+    u32 n21, n22;
+    u32 all, flags;
+    f32 a, b;
+    s32 ret;
+    p0 = (f32 *)arg0_;
+    in = (f32 *)arg2;
+    n = arg3_;
+    {
+        Mtx34 *p = (Mtx34 *)arg1;
+        s32 m11, m10, m9, m8, m7, m6, m5, m4, m3, m2, m1, m0;
+        f32 w, z, y, x;
+        m0 = p->m[0]; m1 = p->m[1]; m2 = p->m[2]; m3 = p->m[3];
+        m4 = p->m[4]; m5 = p->m[5]; m6 = p->m[6]; m7 = p->m[7];
+        m8 = p->m[8]; m9 = p->m[9]; m10 = p->m[10]; m11 = p->m[11];
+        x = in[0]; y = in[1]; z = in[2]; w = in[3];
+        mtx.m[0] = m0; mtx.m[1] = m1; mtx.m[2] = m2; mtx.m[3] = m3;
+        mtx.m[4] = m4; mtx.m[5] = m5; mtx.m[6] = m6; mtx.m[7] = m7;
+        mtx.m[8] = m8; mtx.m[9] = m9; mtx.m[10] = m10; mtx.m[11] = m11;
+        v.x = x; v.y = y; v.z = z; v.w = w;
+    }
+    {
+        Cam *p = (Cam *)arg4;
+        f32 a0 = p->a0, a1 = p->a1; s32 a2 = p->a2; f32 a3 = p->a3, a4 = p->a4, a5 = p->a5, a6 = p->a6, a7 = p->a7, a8 = p->a8;
+        s32 a9 = p->a9, a10 = p->a10; f32 a11 = p->a11, a12 = p->a12, a13 = p->a13, a14 = p->a14, a15 = p->a15;
+        s32 r0 = p->r[0], r1 = p->r[1], r2 = p->r[2], r3 = p->r[3], r4 = p->r[4], r5 = p->r[5], r6 = p->r[6], r7 = p->r[7];
+        s32 r8 = p->r[8], r9 = p->r[9], r10 = p->r[10], r11 = p->r[11], r12 = p->r[12], r13 = p->r[13], r14 = p->r[14], r15 = p->r[15];
+        cnt[0] = 0; cnt[1] = 0; cnt[2] = 0; cnt[3] = 0;
+        cam.a0 = a0; cam.a1 = a1; cam.a2 = a2; cam.a3 = a3; cam.a4 = a4; cam.a5 = a5; cam.a6 = a6; cam.a7 = a7; cam.a8 = a8;
+        cam.a9 = a9; cam.a10 = a10; cam.a11 = a11; cam.a12 = a12; cam.a13 = a13; cam.a14 = a14; cam.a15 = a15;
+        cam.r[0] = r0; cam.r[1] = r1; cam.r[2] = r2; cam.r[3] = r3; cam.r[4] = r4; cam.r[5] = r5; cam.r[6] = r6; cam.r[7] = r7;
+        cam.r[8] = r8; cam.r[9] = r9; cam.r[10] = r10; cam.r[11] = r11; cam.r[12] = r12; cam.r[13] = r13; cam.r[14] = r14; cam.r[15] = r15;
+    }
+    out = p0;
+    i = n;
+    n22 = 0;
+    n21 = 0;
+    all = 0xF0;
+    do {
+        fn_8039E5C8(&res.x, (s32)&mtx, &v.x);
+        flags = 0;
+        i--;
+        v.x = in[4]; v.y = in[5]; v.z = in[6]; v.w = in[7];
+        c[0] = cam.a13 * res.x - res.z;
+        c[1] = res.x;
+        c[2] = res.y;
+        c[3] = res.y;
+        c[4] = cam.a0 - res.z;
+        c[5] = cam.a1 - res.z;
+        res.w = cam.a8 / res.z;
+        if (c[0] < lbl_80575978) flags |= 0x80;
+        c[1] = cam.a14 * c[1] - res.z;
+        if (c[1] < lbl_80575978) flags |= 0x40;
+        c[2] = cam.a15 * c[2] - res.z;
+        if (c[2] < lbl_80575978) flags |= 0x20;
+        c[3] = cam.a12 * c[3] - res.z;
+        if (c[3] < lbl_80575978) flags |= 0x10;
+        if (c[4] >= lbl_80575978) n21++;
+        if (c[5] < lbl_80575978) n22++;
+        out[0] = res.x; out[1] = res.y; out[2] = res.z; out[3] = res.w;
+        all &= flags;
+        out += 4;
+        in += 4;
+    } while (i != 0);
+    cnt[3] = 0;
+    if ((all & 0xF0) || n == n21) {
+        ret = 1;
+    } else {
+        v.x = p0[0]; v.y = p0[1]; v.z = p0[2]; v.w = p0[3];
+        if (n == n22) {
+            ret = 1;
+        } else if (n22 != 0 || n21 != 0) {
+            ret = 3;
+        } else {
+            a = __fabs(cam.a3);
+            b = __fabs(cam.a7);
+            cnt[0] = 0; cnt[1] = 0; cnt[2] = 0;
+            i = n;
+            do {
+                u32 f = 0;
+                i--;
+                t.x = v.x * v.w * cam.a4;
+                t.y = v.y * v.w * cam.a5;
+                v.x = p0[4]; v.y = p0[5]; v.z = p0[6]; v.w = p0[7];
+                p0 += 4;
+                if (t.x > a) f |= 1;
+                if (t.x < -a) f |= 2;
+                if (t.y > a) f |= 4;
+                if (t.y < -a) f |= 8;
+                if (t.z > a) f |= 0x10;
+                if (t.z < -a) f |= 0x20;
+                f <<= 6;
+                if (t.x > b) f |= 1;
+                if (t.x < -b) f |= 2;
+                if (t.y > b) f |= 4;
+                if (t.y < -b) f |= 8;
+                if (t.z > b) f |= 0x10;
+                if (t.z < -b) f |= 0x20;
+                if (f & 4) cnt[2]++;
+                if (f & 8) cnt[3]++;
+                if (f & 0x40) cnt[0]++;
+                if (f & 0x80) cnt[1]++;
+            } while (i != 0);
+            if (n == cnt[0] || n == cnt[1] || n == cnt[2] || n == cnt[3]) {
+                ret = 1;
+            } else if (cnt[0] + cnt[1] + cnt[2] + cnt[3] == 0) {
+                ret = 0;
+            } else {
+                ret = 3;
+            }
+        }
+    }
+    return ret;
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8039317C(s32 arg0, s32 arg1, s32 arg2);
@@ -4110,7 +4249,7 @@ s32 mode,count,kind;
 u32 limit,amount;
 u8 *start,*end,*particle;
 u8 *table=lbl_803DAFC8;
-f32 angle58,angle5c,inv,two,scale,amplitude,r;
+f32 angle58,angle5c,inv,two,scale,r,amplitude;
 s32 randomIndex;
 if(arg0==0 || arg1==0)return;
 start=(u8*)arg0+0x114;
@@ -6066,6 +6205,158 @@ void fn_80395B20(f32 *arg0, f32 *arg1) {
     ty = arg1[9] + (arg1[1] * x + arg1[5] * y);
     arg0[0] = tx;
     arg0[1] = ty;
+}
+
+static void fn_80396190_knr(arg0, arg1, nodes, flagsTbl, indices, count, arg6, z)
+    s32 arg0; void *arg1; u8 *nodes; u32 *flagsTbl; s16 *indices; s32 count; s32 arg6; f32 z;
+{
+    extern const s32 lbl_803DB588[];
+    struct { f32 x, y, z, u, v; u32 c; } vt[4];
+    f32 r[4];
+    f32 s[4];
+    u32 cfg;
+    s32 noCull;
+    s32 noSrc;
+    s32 noDst;
+    s32 noOp;
+    s32 cull;
+    s32 src;
+    s32 dst;
+    s32 op;
+    u32 tex;
+    u32 flags;
+    u8 *node;
+    u8 *anim;
+    u8 *frame;
+    u8 *seq;
+    f32 *uv;
+    f32 t;
+    f32 tmp;
+    u32 c;
+    u32 m;
+    u32 key;
+    s32 v;
+
+    cfg = M2C_FIELD(arg1, u32 *, 8);
+    vt[0].z = z;
+    vt[1].z = z;
+    vt[2].z = z;
+    vt[3].z = z;
+    tex = -0x80;
+    if ((noCull = cfg & 1)) {
+        cull = M2C_FIELD(arg1, s32 *, 0xC);
+    } else {
+        cull = 0;
+    }
+    if ((noSrc = cfg & 2)) {
+        src = M2C_FIELD(arg1, s32 *, 0x10);
+    } else {
+        src = 3;
+    }
+    if ((noDst = cfg & 4)) {
+        dst = M2C_FIELD(arg1, s32 *, 0x14);
+    } else {
+        dst = 2;
+    }
+    if ((noOp = cfg & 8)) {
+        op = M2C_FIELD(arg1, s32 *, 0x18);
+    } else {
+        op = 3;
+    }
+    fn_8039281C(arg0, dst);
+    fn_80392830(arg0, src);
+    fn_80392858(arg0, op);
+    fn_80392844(arg0, cull);
+    for (; count > 0; indices++, count--) {
+        flags = flagsTbl[*indices];
+        node = nodes + *indices * 0xA0;
+        if (M2C_FIELD(node, s32 *, 0x94) != 0 || (flags & 0x04000000)) {
+            continue;
+        }
+        key = SwapU32(*(u32 *)(M2C_FIELD(M2C_FIELD(node, u8 **, 0x9C), u8 **, 0x14) + M2C_FIELD(M2C_FIELD(node, u8 **, 0x98), u16 *, 0x1C) * 8));
+        if (key != tex) {
+            tex = key;
+            fn_80392C64(arg0, key);
+        }
+        if (noDst == 0) {
+            v = lbl_803DB588[(flags >> 13) & 3];
+            if (v != dst) {
+                dst = v;
+                fn_8039281C(arg0, v);
+            }
+        }
+        if (noSrc == 0) {
+            v = lbl_803DB588[4 + ((flags >> 16) & 0xF)];
+            if (v != src) {
+                src = v;
+                fn_80392830(arg0, v);
+            }
+        }
+        if (noOp == 0) {
+            v = lbl_803DB588[12 + ((flags >> 21) & 3)];
+            if (v != op) {
+                op = v;
+                fn_80392858(arg0, v);
+            }
+        }
+        if (noCull == 0) {
+            v = (flags >> 20) & 1;
+            if (v != cull) {
+                cull = v;
+                fn_80392844(arg0, v);
+            }
+        }
+        anim = M2C_FIELD(node, u8 **, 0x9C);
+        vt[1].x = vt[0].x = (f32)-M2C_FIELD(anim, s16 *, 0x1C);
+        vt[3].x = vt[2].x = (f32)M2C_FIELD(anim, s16 *, 0x18) - (f32)M2C_FIELD(anim, s16 *, 0x1C);
+        vt[2].y = vt[0].y = (f32)-M2C_FIELD(anim, s16 *, 0x1E);
+        vt[3].y = vt[1].y = (f32)M2C_FIELD(anim, s16 *, 0x1A) - (f32)M2C_FIELD(anim, s16 *, 0x1E);
+        fn_80395B20((f32 *)&vt[0], (f32 *)node);
+        fn_80395B20((f32 *)&vt[1], (f32 *)node);
+        fn_80395B20((f32 *)&vt[2], (f32 *)node);
+        fn_80395B20((f32 *)&vt[3], (f32 *)node);
+        seq = M2C_FIELD(node, u8 **, 0x98);
+        frame = M2C_FIELD(anim, u8 **, 0x14);
+        uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1C) * 8 + 4);
+        r[0] = SwapF32p(&uv[0]);
+        r[2] = SwapF32p(&uv[2]);
+        r[1] = SwapF32p(&uv[1]);
+        r[3] = SwapF32p(&uv[3]);
+        if (!(flags & 1)) {
+            vt[1].u = vt[0].u = r[0];
+            vt[3].u = vt[2].u = r[2];
+            vt[2].v = vt[0].v = r[1];
+            vt[3].v = vt[1].v = r[3];
+        } else {
+            uv = *(f32 **)(frame + M2C_FIELD(seq, u16 *, 0x1E) * 8 + 4);
+            s[0] = SwapF32p(&uv[0]);
+            s[2] = SwapF32p(&uv[2]);
+            s[1] = SwapF32p(&uv[1]);
+            s[3] = SwapF32p(&uv[3]);
+            t = M2C_FIELD(seq, f32 *, 0x3C);
+            vt[1].u = vt[0].u = r[0] + t * (s[0] - r[0]);
+            vt[3].u = vt[2].u = r[2] + t * (s[2] - r[2]);
+            vt[2].v = vt[0].v = r[1] + t * (s[1] - r[1]);
+            vt[3].v = vt[1].v = r[3] + t * (s[3] - r[3]);
+        }
+        if (flags & 0x01000000) {
+            tmp = vt[0].u; vt[0].u = vt[2].u; vt[2].u = tmp;
+            tmp = vt[1].u; vt[1].u = vt[3].u; vt[3].u = tmp;
+        }
+        if (flags & 0x00800000) {
+            tmp = vt[0].v; vt[0].v = vt[1].v; vt[1].v = tmp;
+            tmp = vt[2].v; vt[2].v = vt[3].v; vt[3].v = tmp;
+        }
+        seq = M2C_FIELD(node, u8 **, 0x98);
+        c = M2C_FIELD(node, u32 *, 0x90);
+#define MULC(m) ((((c & 0xFF) * ((m) & 0xFF) + 0xFF) >> 8) | ((((c >> 8) & 0xFF) * (((m) >> 8) & 0xFF) + 0xFF) & 0xFFFFFF00) | ((((c >> 24) * ((m) >> 24) + 0xFF) << 16) & 0xFF000000) | (((((c >> 16) & 0xFF) * (((m) >> 16) & 0xFF) + 0xFF) << 8) & 0xFF0000))
+        m = M2C_FIELD(seq, u32 *, 0x20); vt[0].c = MULC(m);
+        m = M2C_FIELD(seq, u32 *, 0x24); vt[1].c = MULC(m);
+        m = M2C_FIELD(seq, u32 *, 0x28); vt[2].c = MULC(m);
+        m = M2C_FIELD(seq, u32 *, 0x2C); vt[3].c = MULC(m);
+#undef MULC
+        fn_8039318C(arg0, (s32)vt, 4, 4, arg6);
+    }
 }
 
 #pragma use_lmw_stmw on
