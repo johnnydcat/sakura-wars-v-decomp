@@ -9545,7 +9545,7 @@ M2C_UNK fn_8039E28C();
 f32 fn_8039E128(f32); f64 fn_802240F0(f64);
 extern u8 lbl_803E5160[];
 extern const f32 lbl_80570FB0,lbl_80570FB4,lbl_80570FB8;
-void *data; void *p; void *settings; s32 b,a; f32 value;
+void *data; void *p; void *settings; u32 b,a; f32 value;
 fn_8001BAB4(arg0);
 M2C_FIELD(arg0,void**,4)=lbl_803E5160;
 M2C_FIELD(arg0,s32*,0)=0;
@@ -9559,12 +9559,12 @@ M2C_FIELD(arg0,s16*,0xd8)=-1;
 M2C_FIELD(arg0,s32*,0xc8)=0;
 fn_8039E28C((u8*)arg0+8);
 M2C_FIELD(arg0,s32*,0xcc)=0;
-settings=M2C_FIELD(arg0,void**,0x94);
 M2C_FIELD(arg0,s32*,0xd0)=0;
 M2C_FIELD(arg0,s32*,0xd4)=0;
 M2C_FIELD(arg0,s32*,0xb4)=M2C_FIELD(arg3,s32*,8);
 M2C_FIELD(arg0,s16*,0xda)=4;
-b=M2C_FIELD(arg3,s32*,4); a=M2C_FIELD(arg3,s32*,0);
+settings=M2C_FIELD(arg0,void**,0x94);
+b=M2C_FIELD(arg3,u32*,4); a=M2C_FIELD(arg3,u32*,0);
 M2C_FIELD(arg0,s16*,0x90)=0;
 M2C_FIELD(arg0,s32*,0x58)=0;
 M2C_FIELD(arg0,s32*,0x5c)=0;
@@ -17348,8 +17348,8 @@ f32 scale,sine,cosine;
 void *data;
 data=M2C_FIELD(arg0,void**,0x2C);
 scale=farg0*SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));
-if(ABDA_SWAP32(M2C_FIELD(data,u32*,0x10))) {
-switch(ABDA_SWAP32(M2C_FIELD(data,u32*,0))) {
+if(abda_swap32s(M2C_FIELD(data,u32*,0x10))) {
+switch(abda_swap32s(M2C_FIELD(data,u32*,0))) {
 case 0:
 fn_8039E97C(arg1,arg1,M2C_FIELD(arg0,s32*,0x30));
 ((u32*)&a)[2]=0; ((u32*)&a)[0]=0; ((u32*)&a)[1]=0; ((u32*)&a)[3]=0; a.z=scale;
@@ -17366,7 +17366,7 @@ fn_8039E338((s32)arg1,(s32)arg1,(s32)&c); break;
 } else {
 sine=scale*fn_8039DFA8(M2C_FIELD(arg0,s32*,0x30));
 cosine=scale*fn_8039DFF4(M2C_FIELD(arg0,s32*,0x30));
-switch(ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0))) {
+switch(abda_swap32s(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0))) {
 case 0: v.x=0.0f; v.y=sine; v.z=cosine; v.w=1.0f; break;
 case 1: v.x=sine; v.y=0.0f; v.z=cosine; v.w=1.0f; break;
 case 2: v.x=cosine; v.y=sine; v.z=0.0f; v.w=1.0f; break;
@@ -17374,8 +17374,6 @@ case 2: v.x=cosine; v.y=sine; v.z=0.0f; v.w=1.0f; break;
 fn_8039E338((s32)arg1,(s32)arg1,(s32)&v);
 }
 }
-
-#pragma dont_inline on
 /* vtable setup for lbl_803E5D18 */
 M2C_UNK fn_80041AA0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
@@ -26907,7 +26905,7 @@ s32 fn_8005EAE4(void) {
 void fn_8005EAEC(void *arg0, void *arg1) {
     void fn_8005EB34(void *, void *);
     void fn_8005EDB0(void *, void *);
-    M2C_UNK fn_8005EF70(void *, void *);
+    void fn_8005EF70(void *, void *);
     extern s32 lbl_805709A0;
     u32 raw;
     s32 type;
