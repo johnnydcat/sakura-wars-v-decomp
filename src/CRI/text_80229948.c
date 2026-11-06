@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriCoeffConstants { f32 angle, pad4; f64 root; f32 one, scale, two, pad1C; f64 bias; char copyright[8]; } CriCoeffConstants;
+extern const CriCoeffConstants lbl_803CC5F8;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
@@ -12504,7 +12506,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 remaining, n;
+ s32 remaining, offset, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -12531,7 +12533,8 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ offset=M2C_FIELD(arg0,s32*,0x10)+arg2;
+ M2C_FIELD(arg0,s32*,0x10)=offset;
  M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -14401,11 +14404,13 @@ s32 fn_80245E70(s32 *arg0) {
     HookState *state=&lbl_80460E38;
     s32 result;
     s32 old;
+    HookCallback *cb;
     if (state->unk3F8) {
         result=((s32 (*)(s32 *))state->unk3F8)(arg0);
     } else {
         if(state->callbacks[0].fn) {
-            HookCallback_Invoke(&state->callbacks[0]);
+            cb=&state->callbacks[0];
+            cb->fn(cb->arg);
             if(state->depth==0) state->state=1;
             state->depth++;
         }
@@ -14418,7 +14423,8 @@ s32 fn_80245E70(s32 *arg0) {
                 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
                 state->state=0;
             }
-            HookCallback_Invoke(&state->callbacks[1]);
+            cb=&state->callbacks[1];
+            cb->fn(cb->arg);
         }
     }
     return result;
@@ -24709,9 +24715,9 @@ fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0x
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
 a=M2C_FIELD(arg0,s32*,0xCDC);
 b=M2C_FIELD(arg0,s32*,0xCE0);
-a8=a*8; a*=16; b8=b*8; b*=16;
+b8=b*8; b16=b*16; a8=a*8; a*=16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
-offsets[1]=b+a*M2C_FIELD(arg0,s16*,0xC42);
+offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
 dst=(u8*)arg0+0xAA0;
 c=M2C_FIELD(arg0,s32*,0xC38);
@@ -41382,10 +41388,11 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  if(!arg0) return fn_8028FD98(lbl_803D28B0,0x12E,lbl_803D28B0+0x18,0,-101);
  if(M2C_FIELD(arg0,s16 *,0x34)!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
  size=M2C_FIELD(arg0,s32 *,0x18);
- if(arg2==0) goto bounds;
+ if(arg2==0) goto absolute;
  if(arg2==1) goto current;
  if(arg2==2) goto end;
  goto invalid;
+ absolute: goto bounds;
  current: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
  invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
