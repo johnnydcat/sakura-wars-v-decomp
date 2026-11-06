@@ -3498,11 +3498,12 @@ void fn_8022F46C(void *arg0) {
  s32 fn_8023E004(s32,s32,s32);
  s32 fn_8023E0C4(void*,s32,s32);
  extern s32 lbl_804525EC[];
- extern s32 lbl_80453630;
+ extern s32 lbl_80453630[];
  BufRange sp18,sp10,sp8;
  void *obj;
  void (*cb)(s32);
  s32 ret,r28,t4,t5,r3v,r0v,r29v;
+ u32 t6;
  obj=M2C_FIELD(arg0,void**,4);
  ret=fn_8023E278((void*)M2C_FIELD(arg0,s32*,8));
  fn_802371DC();
@@ -3526,8 +3527,8 @@ void fn_8022F46C(void *arg0) {
    }
    if(M2C_FIELD(arg0,s32*,0x5C)>=ret)M2C_FIELD(arg0,s8*,1)=3;
    else{
-    t5=M2C_FIELD(arg0,u32*,0x60);
-    if(((u32)M2C_FIELD(arg0,s32*,0x38)>>11)>=t5&&t5<0xFFFFF)M2C_FIELD(arg0,s8*,1)=3;
+    t6=M2C_FIELD(arg0,u32*,0x60);
+    if(((u32)M2C_FIELD(arg0,s32*,0x38)>>11)>=t6&&t6<0xFFFFF)M2C_FIELD(arg0,s8*,1)=3;
    }
    M2C_FIELD(arg0,s32*,0x50)=0;
   }else if(ret==3){
@@ -3552,7 +3553,7 @@ void fn_8022F46C(void *arg0) {
    M2C_FIELD(arg0,s32*,0x28)=0;
    M2C_FIELD(arg0,s32*,0x2C)=0;
    fn_802371E0();
-   if(M2C_FIELD(arg0,s32*,0x48)==1||M2C_FIELD(arg0,s32*,0x4C)==1){
+   if(M2C_FIELD(arg0,s8*,0x48)==1||M2C_FIELD(arg0,s8*,0x4C)==1){
     M2C_FIELD(arg0,s8*,2)=0;
     return;
    }
@@ -3564,7 +3565,7 @@ void fn_8022F46C(void *arg0) {
    }
    if(obj==0||M2C_FIELD(obj,void**,0)==0){
     M2C_FIELD(arg0,s8*,2)=0;
-    lbl_80453630=lbl_80453630+1;
+    lbl_80453630[0]=lbl_80453630[0]+1;
     return;
    }
    if(M2C_FIELD(arg0,s32*,0x44)-M2C_FIELD(*(void**)obj,s32(**)(void*,s32),0x24)(obj,0)>=M2C_FIELD(arg0,s32*,0x20)){
@@ -21845,6 +21846,7 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
 void fn_80260324(void *arg0) {
  u32 *dst;
  u8 *p;
@@ -21936,6 +21938,7 @@ p+=stride;dst+=2;if(i==7)dst+=16;
 break;
 }
 }
+#pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -28810,7 +28813,7 @@ s32 fn_8027B134(void *arg0) {
 s32 fn_8027B170(s32 arg0) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 fn_80272D98();
-    M2C_UNK fn_8027B220(s32);
+    void fn_8027B220(s32);
     extern u8 lbl_80414CE0[];
     extern void *lbl_8047726C[];
     void *p;
