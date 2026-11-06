@@ -2168,7 +2168,7 @@ void fn_8033DB60(void *arg0) {
 void fn_8033DD00(void *arg0) {
     extern f32 lbl_805754A8, lbl_805754C0, lbl_805754B4, lbl_8056F834;
     f64 fn_802247DC(f32);
-    f32 xy, h, z, len, nx, nz, w, x, y;
+    f32 xy, h, z, len;
 
     xy = M2C_FIELD(arg0, f32 *, 0x4d8) * M2C_FIELD(arg0, f32 *, 0x4d8) +
          M2C_FIELD(arg0, f32 *, 0x4dc) * M2C_FIELD(arg0, f32 *, 0x4dc);
@@ -2178,18 +2178,18 @@ void fn_8033DD00(void *arg0) {
     if (lbl_805754A8 == len || len >= lbl_805754C0) {
         return;
     }
-    nx = h / len;
-    nz = z / len;
+    h /= len;
+    z /= len;
     if (len > lbl_805754B4) {
         len = lbl_805754C0 - len;
     }
-    w = len * (len * lbl_8056F834);
-    x = M2C_FIELD(arg0, f32 *, 0x54) + w * (nx - M2C_FIELD(arg0, f32 *, 0x54));
-    y = M2C_FIELD(arg0, f32 *, 0x58) + w * (nz - M2C_FIELD(arg0, f32 *, 0x58));
-    len = fn_802247DC(x * x + y * y);
+    len *= len * lbl_8056F834;
+    xy = M2C_FIELD(arg0, f32 *, 0x54) + len * (h - M2C_FIELD(arg0, f32 *, 0x54));
+    h = M2C_FIELD(arg0, f32 *, 0x58) + len * (z - M2C_FIELD(arg0, f32 *, 0x58));
+    len = fn_802247DC(xy * xy + h * h);
     if (lbl_805754A8 != len) {
-        M2C_FIELD(arg0, f32 *, 0x54) = x / len;
-        M2C_FIELD(arg0, f32 *, 0x58) = y / len;
+        M2C_FIELD(arg0, f32 *, 0x54) = xy / len;
+        M2C_FIELD(arg0, f32 *, 0x58) = h / len;
     }
 }
 
@@ -7871,6 +7871,7 @@ void DMAErrorHandler(u16 error, void *context, ...) {
 typedef struct { char text[0x230]; } CacheMsgPool;
 
 #pragma dont_inline on
+#pragma global_optimizer off
 void __OSCacheInit(void) {
     extern char lbl_80427ED8[];
     void DBPrintf(const char *, ...);
@@ -7919,6 +7920,7 @@ void __OSCacheInit(void) {
     OSSetErrorHandler(1, DMAErrorHandler);
     DBPrintf(msg->text + 0x204);
 }
+#pragma global_optimizer reset
 #pragma dont_inline reset
 f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
 if (M2C_FIELD(context,u16*,0x1A2)&1) {
@@ -8021,6 +8023,7 @@ void fn_8034CB60(void) {
 
 #pragma push
 #pragma dont_inline on
+#pragma opt_common_subs off
 void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK vprintf();
  M2C_UNK OSDisableInterrupts(void);
@@ -8032,7 +8035,7 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages,file,line);
+ OSReport(lbl_804282F0,file,line);
  OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
@@ -8042,7 +8045,7 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  }
  PPCHalt();
 }
-
+#pragma opt_common_subs reset
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...) {
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
@@ -9123,17 +9126,15 @@ s32 fn_803503F0(void *arg0) {
 
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 glyph; s32 row, sheet, rem; s32 cols; M2C_UNK result;
+void *font; s32 glyph; s32 sheet, rem, row; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
-cols = M2C_FIELD(font,u16*,0x1A);
-rem = glyph - sheet*cols*M2C_FIELD(font,u16*,0x1C);
-
-row = rem / cols;
-*arg2 = (rem - row*cols)*M2C_FIELD(font,u16*,0x10);
+rem = glyph - sheet*M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
+row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
+*arg2 = (rem % M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
-if(arg4) *arg4 = ((u8*)font+M2C_FIELD(font,u16*,0x22))[glyph];
+if(arg4) *arg4 = *((u8*)font+M2C_FIELD(font,u16*,0x22)+glyph);
 return result;
 }
 
@@ -11722,16 +11723,6 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     return 0;
 }
 
-static inline u32 StateFlagsCheckSum(u32 *state) {
-    u32 *ptr = state + 1;
-    u32 checkSum = 0;
-    int i;
-    for (i = 0; i < 7; i++) {
-        checkSum += *ptr++;
-    }
-    return checkSum;
-}
-
 s32 __OSReadStateFlags(void *arg0) {
     M2C_UNK memcpy(void *,void *,s32);
     M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
@@ -12278,6 +12269,8 @@ void __OSInitPlayTime(void) {
  s32 remain;
  s32 type;
  s32 ret;
+ u64 rate;
+ u64 duration;
  __OSExpireTime=0;
  __OSExpireCallback=NULL;
  __OSExpireSetExpiredFlag=1;
@@ -12291,7 +12284,9 @@ success:
  if(type==0) {} else if(type==1) {
  if(remain==0) OSPanic("OSPlayTime.c",0x2E1,"Expired");
  OSCreateAlarm(__OSExpireAlarm);
- OSSetAlarm(__OSExpireAlarm,PlayTimeTicks((*(u32 *)0x800000F8>>2),(u32)remain,20),__OSPlayTimeAlarmExpired);
+ rate=*(u32 *)0x800000F8>>2;
+ duration=PlayTimeWithGrace((u32)remain,20);
+ OSSetAlarm(__OSExpireAlarm,duration*rate,__OSPlayTimeAlarmExpired);
  __OSExpireTime=M2C_FIELD(__OSExpireAlarm,s64 *,8);
  OSReport("PlayTime: %d seconds left\n",remain);
  }
