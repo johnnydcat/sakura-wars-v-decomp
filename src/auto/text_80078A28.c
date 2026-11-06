@@ -1,5 +1,25 @@
 /* Functions from 0x80078A28 to 0x8007943C, found by decomp-toolkit. */
 #include "common.h"
+void *fn_803AF448(void *);
+void fn_8037D0E8(void *, s32);
+s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+s32 strlen(s32);
+static inline void PushIntArg80078F1C(void *list, s32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
+static inline void PushFloatArg80078F1C(void *list, f32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 1; M2C_FIELD(q, f32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
 typedef union Value82114 { u64 v; struct { s32 hi, lo; } i; } Value82114;
 typedef struct Pair82114 { s32 hi, lo; } Pair82114;
 
