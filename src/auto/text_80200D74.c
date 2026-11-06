@@ -1372,7 +1372,8 @@ f32 fn_80203544(void *arg0, void *arg1, void *arg2) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_80203600(void *arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     void fn_80203324(s32);
