@@ -3,6 +3,7 @@
 extern const f32 lbl_8057486C, lbl_80574870;
 typedef struct { s32 hi; s32 lo; } Pair;
 typedef union { u64 v; Pair i; } Word;
+typedef struct { union { f32 f; s32 i; } value; void *obj; s32 unk8; s32 unkC; s32 type; } Variant;
 
 #pragma cplusplus on
 struct VObj {
