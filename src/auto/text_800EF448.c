@@ -15059,7 +15059,7 @@ M2C_UNK fn_801C19C8(void *,s32);
 M2C_UNK fn_8039E3D0(s32,s32,void *);
 extern const s32 lbl_803BCA40[];
 u8 mat[0x30]; UnkVec4_1045 vec;
-s32 variant0,variant1,variant; void *anim0,*anim,*effect0,*effect,*entry,*data,*owner1,*owner2,*owner3,*owner4,*owner5,*owner6,*owner7,*owner0; u32 index;
+s32 variant0,variant; void *anim0,*anim,*effect0,*effect,*entry,*data,*owner1,*owner2,*owner3,*owner4,*owner5,*owner6,*owner7,*owner0; u32 index; s32 variant1;
 if ((u32)(arg1-0x2C)<=4) {
 anim0=GetActorAnimationA9B8(M2C_FIELD(arg0,void**,0x4C),0x44,M2C_FIELD(arg0,s32*,0x88));
 if(anim0) {
