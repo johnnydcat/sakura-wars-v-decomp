@@ -23201,11 +23201,11 @@ void fn_80362BB0(void *);
 extern s32 lbl_805709A0;
 u32 saved[4];
 f32 values[4];
-u32 old;
-s32 i;
-void *p=M2C_FIELD(arg0,void **,0x3e0);
 void *ctx,*state;
 f32 value;
+s32 i;
+void *p=M2C_FIELD(arg0,void **,0x3e0);
+u32 old;
 old=fn_8000FCE0();
 for(i=0;i<4;i++) {
 fn_8000FB90(i);
@@ -29299,17 +29299,17 @@ extern "C" void fn_801CC49C(void *, s32 *);
 extern "C" s32 lbl_8056FF6C;
 extern "C" void fn_801C0A04(void *arg0, s32 arg1) {
     void *list[8];
-    void *actor;
-    s32 team;
     u32 count;
     void **p;
+    void *actor;
+    s32 team;
     u32 i;
-    if (fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 0) {
+    if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
         actor = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
         team = M2C_FIELD(actor, s32 *, 0x3B4);
         count = ((u32 (*)(void *, s32 *))fn_801CC49C)(list, 0);
         p = list;
-        for (i = 0; i < count; i++, p++) {
+        for (i = 0; i < count; p++, i++) {
             switch (arg1) {
             case 0:
                 if (M2C_FIELD(actor, u32 *, 0x90) == M2C_FIELD(*p, u32 *, 0x90) && team == 2)
@@ -34185,8 +34185,7 @@ char *fn_801CD270(s32 arg0, s32 arg1, s32 arg2) {
     return NULL;
 }
 
-#pragma optimization_level 4
-#pragma optimize_for_size off
+#pragma opt_aliasing on
 s32 fn_801CD344(s32 arg0, s32 arg1) {
     void fn_8021C474(s32,s32,s32);
     M2C_UNK fn_8021AD08(char*,s32,const char*,...);
@@ -34216,8 +34215,7 @@ s32 fn_801CD344(s32 arg0, s32 arg1) {
     fn_8021AD08(lbl_8044B638,0xFF,lbl_803C4B0C+0xA4,lbl_8044B738);
     return (s32)lbl_8044B638;
 }
-#pragma optimize_for_size reset
-#pragma optimization_level reset
+#pragma opt_aliasing reset
 char *fn_801CD488(s32 arg0) {
     M2C_UNK fn_8021AD08(char *, s32, const char *, ...);
     extern const char lbl_803C4B0C[];
@@ -36927,4 +36925,4 @@ extern "C" void fn_8018F1C8(void *arg0) {
     ((ActorVt *)arg0)->v28();
 }
 #pragma cplusplus reset
-typedef struct Flag801BD6F0 { unsigned int high : 9; unsigned int active : 1; unsigned int low : 22; } Flag801BD6F0;
+
