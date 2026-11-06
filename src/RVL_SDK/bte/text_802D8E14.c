@@ -3749,7 +3749,7 @@ s32 fn_802E46A0(u8 flags, u8 *idx, void *cb) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  extern const u8 lbl_805753C0[4],lbl_805753C4[4];
  s32 fn_8021864C(void*,void*,s32);s32 fn_802E4E28(u32,u8,void*);
