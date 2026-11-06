@@ -1,5 +1,22 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern const u8 lbl_803D1BD8[];
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 CriTryContainer70EA4(u8 *src,s32 size,void *out,s32 *rate) {
+s32 fn_802713E4(void*,s32,s32*);
+void fn_80271598(s32,s32,void*);void fn_8027169C(s32,s32,void*);s32 fn_80271C88(s32,s32,void*);
+s32 result=fn_802713E4(src,size,rate);
+if(!result)return 0;
+M2C_FIELD(out,s32*,0x10)=result;
+if(result==-1)return 1;
+if(*rate>=1)M2C_FIELD(out,s32*,0x1c)=*rate*50;
+M2C_FIELD(out,const u8**,4)=lbl_803D1BD8;
+fn_80271598((s32)src,size,out);fn_8027169C((s32)src,size,out);fn_80271C88((s32)src,size,out);
+return 1;
+}
+#pragma pop
 #pragma push
 #pragma dont_inline off
 static inline u32 CriBlendWordE83C(u32 a,u32 b) {
