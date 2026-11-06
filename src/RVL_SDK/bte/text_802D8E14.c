@@ -5766,6 +5766,8 @@ void fn_802E5B18(s32 arg0) {
 }
 
 #pragma global_optimizer off
+#pragma push
+#pragma opt_propagation off
 void fn_802E5B9C(u32 arg0, s16 arg1) {
     void fn_802E0804(s32);
     u8 *base = lbl_804D8ED8;
@@ -5805,6 +5807,7 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
         }
     }
 }
+#pragma pop
 #pragma global_optimizer reset
 void fn_802E5CB0(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
