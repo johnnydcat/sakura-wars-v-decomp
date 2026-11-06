@@ -1,5 +1,22 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
+u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 i;s32 len;u8 *entry;
+len=strlen(name);entry=base+0x150;i=0;
+for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return *(u8**)((u32)(i*16)+(u32)(base+0x150));i++;entry+=16;if(i>=32)return 0;}
+}
+static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
+extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
+if(!name){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x312,0);}
+if(!found){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x339,0);}
+open=M2C_FIELD(found,s32(**)(s8*),8);if(open)return open(file);
+cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x35D,0);return 0;
+}
+#pragma pop
+
 static inline s32 CriCheckPending755C0(void *obj) {
 s32 fn_802707E8(s32,s32);s32 fn_802709F8(s32,s32);s32 fn_80272BE8(s32,s32);
 s32 stream=M2C_FIELD(obj,s32*,0x2070);
@@ -8357,6 +8374,43 @@ void fn_8023C7D0(void *arg0, void *arg1, void *arg2) {
         }
     }
 }
+
+#pragma use_lmw_stmw on
+void fn_8023C960(void *arg0,void *arg1,void *arg2,void *arg3,void *arg4) {
+ s32 count=M2C_FIELD(arg1,s32*,0x10);
+ s32 rows=M2C_FIELD(arg1,s32*,4);
+ s32 i,j;
+ s32 bits;
+ s32 *p,*q,*r;
+ if(*(s32*)arg2) *(s32*)arg3=fn_8023B534(arg0,2);
+ else *(s32*)arg3=0;
+ bits=M2C_FIELD(arg1,s16*,0x34+*(s32*)arg3*2);
+ p=(s32*)arg2+1; q=(s32*)arg3+1;
+ for(i=1;i<count;i++,p++,q++) {
+  if(*p) *q=fn_8023B534(arg0,2)^(bits&3);
+  bits>>=2;
+ }
+ for(i=count;i<32;i++) for(j=0;j<rows;j++) ((s32*)arg3)[j*32+i]=0;
+ for(i=0;i<count;i++) {
+  p=(s32*)arg2+i; q=(s32*)arg3+i; r=(s32*)arg4+i;
+  for(j=0;j<rows;j++,p+=32,q+=32,r+=96) {
+   if(*p) {
+    switch((u32)*q) {
+    case 0: r[0]=fn_8023B534(arg0,6);r[32]=fn_8023B534(arg0,6);r[64]=fn_8023B534(arg0,6);break;
+    case 1: r[0]=r[32]=fn_8023B534(arg0,6);r[64]=fn_8023B534(arg0,6);break;
+    case 3: r[0]=fn_8023B534(arg0,6);r[32]=r[64]=fn_8023B534(arg0,6);break;
+    case 2: r[0]=r[32]=r[64]=fn_8023B534(arg0,6);break;
+    }
+   } else r[0]=r[32]=r[64]=63;
+  }
+ }
+ for(i=count;i<32;i++) for(j=0;j<rows;j++) {
+  s32 *out=(s32*)arg4+j*96+i;
+  out[0]=out[32]=out[64]=63;
+ }
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
