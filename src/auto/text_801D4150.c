@@ -27,6 +27,8 @@ typedef struct Obj801D4150 {
     u8 padC4[0x20];
     f32 unkE4[4];
 } Obj801D4150;
+f32 fn_801D6A84(Obj801D4150*);
+void fn_801D47D4(s32);
 
 void *fn_801D4150(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
@@ -421,4 +423,43 @@ f32 fn_801D6AFC(Obj801D4150 *arg0) {
 void fn_801D6B84(s32 arg0, s32 arg1) {
     void fn_801D6B94(void *, s32);
     fn_801D6B94((void *) arg1, arg0);
+}
+
+#pragma dont_inline on
+void fn_801D6B94(void *arg0, s32 arg1) {
+    typedef struct Vtx801D6B94 { f32 x, y, z; u32 color; } Vtx801D6B94;
+    f32 fn_801D6A84(Obj801D4150 *);
+    f32 fn_801D6AFC(Obj801D4150 *);
+    u32 fn_801D6838(void *, f32);
+    u32 fn_801D6934(void *);
+    M2C_UNK fn_80362408(void *, s32, s32, s32);
+    extern const f32 lbl_80573B98, lbl_80573B9C, lbl_80573BA0;
+    extern const f32 lbl_80573B14, lbl_80573B90, lbl_80573B2C;
+    Vtx801D6B94 v[8];
+    u32 color;
+
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x100) || (M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
+        v[0].x = v[1].x = v[4].x = v[5].x = lbl_80573B98;
+        v[2].x = v[3].x = lbl_80573B9C;
+        v[6].x = v[7].x = lbl_80573BA0 * M2C_FIELD(arg0, f32 *, 0xC8) + lbl_80573B98;
+        {
+            f32 y = (f32) (s32) fn_801D6AFC((Obj801D4150 *) arg0);
+            v[0].y = v[2].y = y;
+            v[1].y = v[3].y = lbl_80573B90;
+            v[4].y = v[6].y = (f32) (s32) (y - lbl_80573B2C);
+            v[5].y = v[7].y = (f32) (s32) (lbl_80573B2C + y);
+        }
+        v[0].z = v[1].z = v[2].z = v[3].z = v[4].z = v[5].z = v[6].z = v[7].z = lbl_80573B14;
+        color = fn_801D6838(arg0, fn_801D6A84((Obj801D4150 *) arg0));
+        v[0].color = v[1].color = v[2].color = v[3].color = color;
+        color = ((u32 (*)(void *, f32)) fn_801D6934)(arg0, fn_801D6A84((Obj801D4150 *) arg0));
+        v[4].color = v[5].color = v[6].color = v[7].color = color;
+        if ((M2C_FIELD(arg0, u32 *, 4) & 0x100) && (M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
+            fn_80362408(v, 8, 4, 1);
+        } else if (M2C_FIELD(arg0, u32 *, 4) & 0x100) {
+            fn_80362408(v, 4, 4, 1);
+        } else if (M2C_FIELD(arg0, u32 *, 4) & 0x80) {
+            fn_80362408(&v[4], 4, 4, 1);
+        }
+    }
 }
