@@ -15144,7 +15144,7 @@ fn_802D8D90((u8*)arg0+8,5,30);
 #pragma pop
 
 #pragma push
-#pragma scheduling on
+#pragma scheduling 7400
 #pragma global_optimizer on
 void fn_802FF3EC(ConnEntry *arg0) {
 void fn_802FF950(ConnEntry *, void *, void *);
