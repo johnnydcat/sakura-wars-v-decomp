@@ -1132,7 +1132,7 @@ void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset
 void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);void *p=fn_802D5A20(28);if(p){memset(p,0,28);M2C_FIELD(p,s16*,0)=0x170A;M2C_FIELD(p,s16*,16)=12;M2C_FIELD(p,s16*,6)=arg0;fn_802D92C0((s32)p);}}
 
 #pragma dont_inline on
-#pragma global_optimizer off
+#pragma scheduling on
 void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);void *p=fn_802D5A20(8);if(p){memset(p,0,8);M2C_FIELD(p,s16*,0)=0x170E;fn_802D92C0((s32)p);}}
 char *fn_802DE880(u32 arg0) {extern char lbl_8041B0D0[];char *p=lbl_8041B0D0;switch(arg0){case 5888:return p+264;
 case 5889:return p+288;
@@ -2217,6 +2217,14 @@ s32 fn_802EBCB4(u8 *a) {
  p[8]=12;p[9]=4;p[10]=6;
  p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];
  fn_802E96E8(p);return 1;
+}
+
+void fn_802EC640(u8 *p,u8 *a,u8 b) {
+ void fn_802E96E8(void*);
+ *(u16*)(p+2)=10;*(u16*)(p+4)=0;
+ p[8]=0x2A;p[9]=4;p[10]=7;
+ p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];p[17]=b;
+ fn_802E96E8(p);
 }
 
 s32 fn_802EC9DC(void *arg0, s8 arg1) {
