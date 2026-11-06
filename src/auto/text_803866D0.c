@@ -1801,8 +1801,12 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,4)=weight*input[1]+M2C_FIEL
 void fn_803898D0(Mesh803898D0 *dst, const Mesh803898D0 *src) {
 #pragma dont_inline on
 void fn_8039EBFC();
+u32 count;
+void *vertices;
 *dst=*src;
-if(dst->vertices) { void *vertices=dst->vertices; u32 count=dst->count; dst->vertices=(void*)fn_80388CF0(count*16); fn_8039EBFC(dst->vertices,vertices,count*16); }
+count=dst->count;
+vertices=dst->vertices;
+if(vertices) { dst->vertices=(void*)fn_80388CF0(count*16); fn_8039EBFC(dst->vertices,vertices,count*16); }
 if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); fn_8039EBFC(dst->colors,src->colors,src->count*4); }
 if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->texcoords,src->texcoords,src->count*8); }
 if(src->unk14) { dst->unk14=(void*)fn_80388CF0(src->count*16); fn_8039EBFC(dst->unk14,src->unk14,src->count*16); }
@@ -6854,12 +6858,13 @@ f64 fn_80223C80(f64);
 void fn_80346570(void *,f32,f32,f32,f32);
 M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
 M2C_UNK fn_80316EE0(u8 *,s32);
-f32 x,y,aspect,near,far,angle,ox,oy,sx,sy,dx,dy;
+f32 x,y;
 f32 *p;
 fn_8039C840();
 p=(f32*)lbl_8056E500;
 x=p[2]/p[19]; y=p[3]/p[20];
 if(arg0) {
+f32 aspect,near,far,angle,ox,oy,sx,sy;
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
@@ -16132,14 +16137,6 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
-static inline u32 ReadSwapU32Null(u32 *p, u32 *tmp) {
- u32 n = 0;
- if (p) {
-  *tmp = *p;
-  n = __lwbrx(tmp, 0);
- }
- return n;
-}
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
  u32 *swap1=&v1;
