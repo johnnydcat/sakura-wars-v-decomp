@@ -2998,8 +2998,8 @@ s32 fn_800A7DD4(void *arg0, u32 arg1, void *arg2, u32 arg3, void *arg4) {
 s32 fn_800A7EE4(void *arg0, u32 arg1, s32 arg2, u8 *arg3) {
     u32 dataEnd;
     u32 start;
+    u32 hdrEnd = (u32) arg3 + M2C_FIELD(arg3, u32 *, 4) + 0x118;
     u32 end = arg1 + arg2;
-    u32 hdrEnd = (u32) (arg3 + M2C_FIELD(arg3, s32 *, 4) + 0x118);
 
     if ((u32) arg3 < arg1) {
         return 0;
@@ -20956,8 +20956,8 @@ break;
 
 void fn_800CF910(void *arg0) {
  extern Triple lbl_803ECFB8;
- s32 state=M2C_FIELD(arg0,s32*,0x4C);
  s32 flags;
+ s32 state=M2C_FIELD(arg0,s32*,0x4C);
  switch(state) {
  case 0:
  flags=M2C_FIELD(arg0,s32*,4);
@@ -24815,7 +24815,7 @@ s32 fn_800D8640(void *arg0, s32 arg1) {
     return -1;
 }
 
-#pragma opt_propagation off
+#pragma global_optimizer off
 void *fn_800D8670(void *arg0, void *arg1) {
 void *fn_800D85C8(void *,s32);
 if(M2C_FIELD(arg0,s32 *,0x34)<=0) M2C_FIELD(arg0,void **,0x30)=arg1;
@@ -24825,7 +24825,7 @@ M2C_FIELD(arg1,void **,0x38)=arg0;
 M2C_FIELD(arg1,s32 *,0x3C)=0;
 return arg1;
 }
-#pragma opt_propagation reset
+#pragma global_optimizer reset
 void fn_800D86E4(void *arg0, void *arg1) {
     void *next;
     void *node;
