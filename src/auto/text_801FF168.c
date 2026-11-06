@@ -51,4 +51,5 @@ void fn_801FF168(void) {
     lbl_8044BB58[6].id = 7;
     lbl_8044BB58[6].flag = 1;
 }
+#pragma pop
 #pragma use_lmw_stmw reset
