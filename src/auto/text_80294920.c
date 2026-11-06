@@ -352,6 +352,7 @@ struct VObj {
 
 
 
+#pragma opt_propagation off
 void *fn_80294920(void *arg0) {
     u32 zero = 0;
 
@@ -370,7 +371,7 @@ void *fn_80294920(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x44) = zero;
     return arg0;
 }
-
+#pragma opt_propagation reset
 void *fn_80294970(void *arg0, s32 arg1) {
     void fn_8000D810(void);
 
@@ -1303,14 +1304,12 @@ void fn_80296DE0(void *arg0) {
 
 #pragma global_optimizer reset
 void fn_80296F90(void *arg0, s32 arg1) {
-    u32 x = 0x8000;
-
-    M2C_FIELD(arg0, u16 *, 8) = x;
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 0xC) = 1;
-    M2C_FIELD(arg0, u16 *, 0xE) = x;
-    M2C_FIELD(arg0, u16 *, 0xA) = 0;
+ M2C_FIELD(arg0,s32*,0)=arg1;
+ M2C_FIELD(arg0,s32*,4)=0;
+ M2C_FIELD(arg0,u16*,8)=0x8000;
+ M2C_FIELD(arg0,s8*,0xC)=1;
+ M2C_FIELD(arg0,u16*,0xE)=0x8000;
+ M2C_FIELD(arg0,u16*,0xA)=0;
 }
 
 M2C_UNK fn_80296FC0(void *arg0, void *arg1, s32 arg2) {
@@ -2616,11 +2615,11 @@ extern "C" void fn_80299DF0(void *arg0, void *arg1) {
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" bool fn_80299EC0(VObj **arg0, s32 arg1) {
+extern "C" s32 fn_80299EC0(VObj **arg0, s32 arg1) {
     VObj *obj = *arg0;
 
     if (obj == NULL) {
-        return false;
+        return 0;
     }
     return obj->slot2(M2C_FIELD(arg0, s32 *, 0xC), arg1);
 }
