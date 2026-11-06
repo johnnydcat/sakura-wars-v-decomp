@@ -11485,7 +11485,7 @@ extern "C" void *fn_800BE734(void *arg0, s32 arg1) {
 void fn_800BE8E4(void *arg0, char *arg1, char *arg2, f32 a, f32 b) {
     struct Str { u8 pad[8]; s32 ref; };
     void fn_8037D0E8(void *, s32);
-    struct Str *fn_803ACD98(void *, char *, s32, s32);
+    void *fn_803ACD98(void *, char *, s32, s32);
     s32 strlen(s32);
     struct Str *s;
     struct Str *r;
