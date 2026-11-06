@@ -1,5 +1,11 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u16 SdpReadU16(u8 **stream) {
+ u8 *p=*stream;
+ u16 value=(p[0]<<8)+p[1];
+ *stream=p+2;
+ return value;
+}
 typedef struct SdpAttributeRanges { u16 count; u16 ranges[16][2]; } SdpAttributeRanges;
 extern u8 lbl_804DCBA0[];
 extern u8 lbl_8041FEB8[];
