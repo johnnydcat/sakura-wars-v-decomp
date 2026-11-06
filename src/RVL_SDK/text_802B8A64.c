@@ -368,7 +368,7 @@ static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback
 static inline void WudSpeakerOnCmd802C(u8 *p, u8 data) {
     WudCommand7200 cmd;
     cmd.data[0] = data;
-    cmd.length = 1;
+    cmd.length = p[0x994];
     cmd.command = 0x13;
     cmd.callback = 0;
     WudPush802C(p, cmd);
@@ -5202,7 +5202,7 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
             if ((u32)(WudQueueCount802C(p) + 8) <= (u32)(*(s32 *)(p + 0x168) - 1)) {
                 p[0x8CC] = mode;
                 p[0x994] = 1;
-                WudSpeakerOnCmd802C(p, 4);
+                WudSimpleCmd802C(p, 0x13, 4, 0);
                 WudCmd1A802C(p, 4, 0);
                 WudWriteByte802C(p, 1, 0x04B00030, 0);
                 WudWriteRegV802C(p, lbl_803D7B20 + (lbl_8057037D - 1) * 9, 9, 0x04B00000, 0);
@@ -11523,7 +11523,7 @@ void fn_802D6F60(void) {
     memset(lbl_804AC628, 0, 0x28AE0);
     fn_802D5750();
     fn_802D69D0();
-    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 1;
+    M2C_FIELD(lbl_804AC628, u8 *, (short)0x28802) = 1;
     M2C_FIELD(lbl_804AC628, s32 *, 0x287E8) = 0;
     M2C_FIELD(lbl_804AC628, s32 *, 0x28848) = 0;
     M2C_FIELD(lbl_804AC628, u16 *, 0x2880C) = 0;
