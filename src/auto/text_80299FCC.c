@@ -138,9 +138,6 @@ typedef struct GroupList {
     GroupLink head;
 } GroupList;
 
-#pragma push
-#pragma global_optimizer off
-#pragma opt_strength_reduction off
 static inline void ClearGroupList(GroupList *arg0) {
  M2C_UNK fn_802B1800(void*,s32);
  M2C_UNK fn_802B1960(s32,s32);
@@ -153,13 +150,13 @@ static inline void ClearGroupList(GroupList *arg0) {
  link=&arg0->head;
  while(arg0->count!=0) {
  group=link->next;
- if(group!=0) {
+ if(group!=NULL) {
  node=&group->head;
  while(node!=group->head.prev) {
  node=node->next;
- if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+ if(node!=NULL && node->func!=NULL) node->func(node->arg0,node->arg1,node->arg2);
  }
- if(&group->count!=0)fn_802B1800(&group->count,0);
+ if(&group->count!=NULL)fn_802B1800(&group->count,0);
  }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
@@ -168,7 +165,6 @@ static inline void ClearGroupList(GroupList *arg0) {
  arg0->handle=0;
  }
 }
-#pragma pop
 
 static inline void ClearGroupListFrom(GroupList *arg0, GroupLink *link) {
  M2C_UNK fn_802B1800(void*,s32);
@@ -1928,22 +1924,21 @@ s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **list = (void **)arg0;
     s32 level;
     u32 start;
-    u32 elemSize;
     u32 count;
+    u32 elemSize;
     u32 i;
     void **p;
 
     level = OSDisableInterrupts();
     start = (arg1 + 3) & ~3;
     elemSize = (arg3 + 3) & ~3;
-    count = (u32)(arg2 - (start - arg1)) / elemSize;
+    arg3 = (u32)(arg2 - (start - arg1)) / elemSize;
+    count = arg3;
     p = (void **)start;
-    i=0;
-    while (i < count) {
+    for (i = 0; i < count; i++) {
         *p = *list;
         *list = p;
         p = (void **)((u8 *)p + elemSize);
-        ++i;
     }
     OSRestoreInterrupts(level);
     return count;
