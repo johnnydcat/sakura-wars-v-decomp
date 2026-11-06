@@ -1801,11 +1801,11 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,4)=weight*input[1]+M2C_FIEL
 void fn_803898D0(Mesh803898D0 *dst, const Mesh803898D0 *src) {
 #pragma dont_inline on
 void fn_8039EBFC();
-u32 count;
 void *vertices;
+u32 count;
 *dst=*src;
-count=dst->count;
 vertices=dst->vertices;
+count=dst->count;
 if(vertices) { dst->vertices=(void*)fn_80388CF0(count*16); fn_8039EBFC(dst->vertices,vertices,count*16); }
 if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); fn_8039EBFC(dst->colors,src->colors,src->count*4); }
 if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->texcoords,src->texcoords,src->count*8); }
@@ -3405,12 +3405,15 @@ M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg
     extern u8 lbl_8056EA30[48];
     u8 *buf;
     void *p, *q, *r;
-    ObjRef arg2 = a2, arg1 = a1, arg0 = a0;
+    ObjRef arg2, arg1, arg0;
     s32 n, size, result1, result2, idx1, idx2;
     u8 *end;
-    p = *(ObjRef)arg0;
-    q = *(ObjRef)arg1;
-    r = *(ObjRef)arg2;
+    arg0 = a0;
+    p = *arg0;
+    arg1 = a1;
+    q = *arg1;
+    arg2 = a2;
+    r = *arg2;
     fn_80388C98();
     n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
     buf = (u8*)fn_80388CAC(n * 0x60);
@@ -4245,14 +4248,13 @@ s32 fn_8038F354(void *arg0, u32 arg1, u8 *arg2) {
 u8 *fn_8039B1D8(u8 *);
 s32 fn_8039B1D0(s32 *);
 void fn_8039B0F0(void *,s64,s32);
-u8 *p;
-s64 offset;
 u32 a,b;
 u8 *next;
-u8 *hdr;
-hdr=fn_8039B1D8(arg2);
+s64 offset;
+u8 *p;
+p=fn_8039B1D8(arg2);
 offset=(s64)(u32)arg2-(s64)arg1;
-p=fn_8039B1D8(hdr);
+p=fn_8039B1D8(p);
 while((u32)fn_8039B1D0((s32*)p)==0x48534850) {
 fn_8039B0F0(fn_8039B1D8(p),offset,1);
 b=M2C_FIELD(p,u32*,8); a=M2C_FIELD(p,u32*,4);
@@ -13870,17 +13872,17 @@ M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void
 #pragma dont_inline on
     extern u8 lbl_803DB958[];
     void (*callback5)() = arg5;
-    void (*callback4)() = arg4;
     s32 obj2 = arg2;
     s32 obj1 = arg1;
-    s32 fallback;
-    s32 i;
-    s32 stream;
+    void (*callback4)() = arg4;
+    long i;
     s32 dest;
+    s32 stream;
     s32 remaining;
     s32 width;
     s32 count;
     s32 table;
+    s32 fallback;
     if (!arg0 || !obj1 || !obj2 || !arg3 || !callback4 || !callback5) return;
     {
         stream = arg3 + 4;
@@ -20197,3 +20199,12 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2) {
     node[1] = (s32)rep;
 }
 #pragma use_lmw_stmw reset
+static inline void ReserveMEM2Region(u32 amount) {
+extern void *lbl_80570BEC;
+extern s32 lbl_80570C18, lbl_80570C1C;
+s32 base=lbl_80570C18;
+s32 remaining=lbl_80570C1C;
+lbl_80570BEC=(void *)base;
+lbl_80570C18=base+amount;
+lbl_80570C1C=remaining-amount;
+}
