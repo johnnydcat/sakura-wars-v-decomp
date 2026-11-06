@@ -1879,7 +1879,6 @@ void fn_8014E7F0(void *arg0) {
     }
 }
 
-#pragma global_optimizer off
 M2C_UNK fn_8014E918(void *arg0) {
     M2C_UNK fn_800A6BDC(s32, s32, void *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
