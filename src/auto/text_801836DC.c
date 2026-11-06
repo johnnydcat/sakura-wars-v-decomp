@@ -4201,7 +4201,7 @@ extern "C" void fn_8018EE18(void *arg0) {
 #pragma cplusplus reset
 
 void fn_801C3994(void *arg0, f32 farg0, f32 farg1);
-typedef s32 VisibilityUpdateReturn;
+typedef void VisibilityUpdateReturn;
 VisibilityUpdateReturn fn_801C355C();
 M2C_UNK fn_801C8F18(void *);
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
@@ -4350,7 +4350,7 @@ void *fn_8018F848(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    p = ((void *(*)(void *, u32, void *, void *)) fn_800A6B60)(0, 0x554B5441, lbl_804055F0 + 0x38, lbl_804055F0);
+    p = ((void *(*)(s32, s32, s32, s32)) fn_800A6B60)(M2C_FIELD(arg0, s32 *, 0x60), 0x554B5441, (s32)(lbl_804055F0 + 0x38), (s32)lbl_804055F0);
     M2C_FIELD(p, u32 *, 0x18) |= 0x0EF08000;
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 1) {
         sel = M2C_FIELD(lbl_8056FF68, s32 *, 0x30);
@@ -24740,7 +24740,7 @@ s32 fn_801D0C5C(void *);
 void fn_801CFFB0(void *,s32,f32);
 Vec4Copy points[2];
 f32 scale, factor;
-f32 baseY;
+f32 baseY, baseX;
 void *obj;
 void *node;
 void *size;
@@ -24752,8 +24752,9 @@ if(M2C_FIELD(obj,s32*,0x9C)==0) scale=lbl_8056F54C/(M2C_FIELD(arg1,f32*,12)-M2C_
 else scale=lbl_8056F550/(M2C_FIELD(arg1,f32*,12)-M2C_FIELD(arg2,f32*,8));
 factor=lbl_805739EC/(M2C_FIELD(arg1,f32*,12)-M2C_FIELD(arg2,f32*,8));
 node=M2C_FIELD(obj,void**,0xB8);
+baseX=lbl_805739F0-M2C_FIELD(arg1,f32*,4);
 baseY=lbl_805739F4;
-M2C_FIELD(node,f32*,172)=lbl_805739F0-M2C_FIELD(arg1,f32*,4);
+M2C_FIELD(node,f32*,172)=baseX;
 flags=M2C_FIELD(node,u32*,0xF0)|0x80000000;
 M2C_FIELD(node,u32*,0xF0)=flags;
 M2C_FIELD(node,f32*,176)=baseY-M2C_FIELD(arg1,f32*,8);
