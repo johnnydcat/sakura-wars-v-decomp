@@ -6288,7 +6288,7 @@ void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
     u32 buttons=data[2];
-    buttons=(buttons<<8)|data[1];
+    buttons=(data[1]&0xFFFF00FF)|(buttons<<8);
     M2C_FIELD(out, u16 *, 0) = buttons & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
@@ -11524,7 +11524,8 @@ void fn_802D6E30(void *arg0, void *node) {
     struct BteNode *n = node;
     struct BteNode *p;
 
-    if (n != NULL && n->flag != 0 && head->next != NULL) {
+    if (n == NULL || n->flag == 0 || head->next == NULL) return;
+    {
         p = n->next;
         if (p != NULL) {
             p->size += n->size;
