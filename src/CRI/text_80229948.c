@@ -24681,6 +24681,24 @@ static inline s32 IsTimeUp_80278088(void *arg0, s32 *busy, s32 *tm) {
     return fn_80286470(M2C_FIELD(arg0, s32 *, 0x2678), M2C_FIELD(arg0, s32 *, 0x267C), tm[9], tm[10]) == 0;
 }
 
+static inline s32 IsChannelFree_80278088(void *arg0, s32 kind) {
+    s32 v;
+    switch (kind) {
+    case 1:
+        v = M2C_FIELD(arg0, s32 *, 0xA24);
+        break;
+    case 2:
+        v = M2C_FIELD(arg0, s32 *, 0xA28);
+        break;
+    case 3:
+        v = M2C_FIELD(arg0, s32 *, 0xA2C);
+        break;
+    default:
+        return 1;
+    }
+    return v == 0;
+}
+
 s32 fn_80276340(void *arg0) {
 void fn_802778A8(void *,void *);
 void fn_8027F824(s32 *,s32 *,s32 *);
