@@ -16200,7 +16200,7 @@ void fn_8024B788(s32 arg0) {
  *(s32 *)(lbl_8046D908[3]+0x48)=arg0;
  *(s32 *)(lbl_8046D908[3]+0x4C)=arg0+0x1000;
  *(s32 *)(lbl_8046D908[3]+0x50)=arg0+0x2000;
- fn_8024B954(lbl_8046D908[0],lbl_8046D908[1],lbl_8046D908[2]);
+ fn_8024B954(&lbl_8046D908[0][0],lbl_8046D908[1],lbl_8046D908[2]);
  fn_8024B7D4();
 }
 #pragma pop
@@ -21299,8 +21299,8 @@ void fn_80255FE8(s32 arg0) {
 
 #pragma global_optimizer off
 M2C_UNK fn_80256028(s32 arg0) {
-s32 *entries=(s32*)(arg0+0xAD8);
-s32 buffer=arg0+0x380;
+register s32 *entries=(s32*)(arg0+0xAD8);
+register s32 buffer=arg0+0x380;
 s32 mode=4;
 if(M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
 M2C_FIELD(arg0,s32*,0xAD4)=mode;
@@ -36299,11 +36299,13 @@ loop_1:
 
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     u8 *table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, u8 **, 0x1FE4);
+    s32 (*fn)(void *, s32 *, s32, s32);
 
     if (table == NULL) {
         return 0;
     }
-    (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
+    fn = *(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4);
+    return fn(arg0, arg3, arg4, 0);
 }
 
 void fn_80280CB0(void) {
@@ -40152,7 +40154,8 @@ s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
     default:
         return -0xCD;
     }
-    return fn_8028AEDC(arg0, arg1, arg2);
+    arg2 = fn_8028AEDC(arg0, arg1, arg2);
+    return arg2;
 }
 
 void fn_80289298(void) {
