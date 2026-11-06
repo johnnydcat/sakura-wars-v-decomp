@@ -845,7 +845,6 @@ void *fn_80202344(void *arg0, s32 arg1) {
 
 void fn_802023F0(void *arg0) {
     typedef struct { u8 pad[0xA0]; } Elem;
-    typedef struct { Elem *a; Elem *b; s32 c; s32 d; s32 e; u8 pad[0x14]; } Slot;
     s32 i;
 
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
@@ -856,11 +855,11 @@ void fn_802023F0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x1140) = 0;
     M2C_FIELD(arg0, s32 *, 0x114C) = -1;
     for (i = 0; i < 0xB; i++) {
-        ((Slot *) ((u8 *) arg0 + 0xA8))[i].a = (Elem *) ((u8 *) arg0 + 0x370) + i;
-        ((Slot *) ((u8 *) arg0 + 0xA8))[i].b = (Elem *) ((u8 *) arg0 + 0xA50) + i;
-        ((Slot *) ((u8 *) arg0 + 0xA8))[i].c = 0;
-        ((Slot *) ((u8 *) arg0 + 0xA8))[i].d = 0;
-        ((Slot *) ((u8 *) arg0 + 0xA8))[i].e = 0;
+        M2C_FIELD((u8 *) arg0 + i * 0x28, Elem **, 0xA8) = (Elem *) ((u8 *) arg0 + 0x370) + i;
+        M2C_FIELD((u8 *) arg0 + i * 0x28, Elem **, 0xAC) = (Elem *) ((u8 *) arg0 + 0xA50) + i;
+        M2C_FIELD((u8 *) arg0 + i * 0x28, s32 *, 0xB0) = 0;
+        M2C_FIELD((u8 *) arg0 + i * 0x28, s32 *, 0xB4) = 0;
+        M2C_FIELD((u8 *) arg0 + i * 0x28, s32 *, 0xB8) = 0;
     }
 }
 
@@ -1648,6 +1647,10 @@ t5.v=fn_803AD7F8(&x);x=t5;
 M2C_FIELD(arg0,s32 *,0x1170)++;
 }
 fn_80094348((s32)arg0,2);zero=0;fn_8009429C(arg0,&zero);
+}
+
+void fn_80204020(void *arg0) {
+    (void)arg0;
 }
 
 void fn_802054BC(s32 arg0) {
