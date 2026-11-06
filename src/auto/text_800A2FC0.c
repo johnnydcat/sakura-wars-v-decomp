@@ -10051,9 +10051,7 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
 #pragma global_optimizer reset
 
 #pragma push
-#pragma optimization_level 4
-#pragma global_optimizer off
-#pragma opt_common_subs off
+#pragma peephole off
 void fn_800B7230(Transform7230 *arg0) {
 M2C_UNK fn_8039E28C();
 M2C_UNK fn_8039E338(void *,void *,void *);
@@ -16204,7 +16202,7 @@ return 1;
 #pragma cplusplus reset
 
 void fn_800C4170(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK fn_800C4224(s32, void *, s32, s32, s32);
+    void fn_800C4224(s32, void *, s32, s32, s32);
 
     if (arg2 % 3 == 0) {
         fn_800C4224(arg0, arg1, arg2, arg3, 0);
@@ -16217,7 +16215,7 @@ void fn_800C4170(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_800C4224(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void fn_800C4224(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void *end = (u8 *)arg0 + 0x54;
     s32 remainder = arg2 % 3;
     void *node = M2C_FIELD(arg0, void **, 0x50);
