@@ -1590,39 +1590,32 @@ void fn_803198B0(void) {
     M2C_FIELD(obj, u8 *, 0x41) = 0;
 }
 
+#pragma opt_common_subs off
 void *fn_80319920(void *arg0, s32 arg1, s32 arg2) {
-    extern const f32 lbl_803D8060[];
-    extern u8 lbl_804E71B0[];
-    M2C_UNK OSCreateAlarm(void *);
-    struct Alarm {
-        u8 x[0x30];
-    };
-    struct AlarmTable {
-        u8 a[8];
-        struct Alarm b[4];
-        struct Alarm c[4];
-        void *d[4];
-    };
-    struct AlarmTable *t = (struct AlarmTable *)lbl_804E71B0;
-
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, u8 *, 0x1C) = 0;
-    M2C_FIELD(arg0, f32 *, 4) = lbl_803D8060[0];
-    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, u8 *, 0x40) = 0;
-    M2C_FIELD(arg0, u8 *, 0x41) = 0;
-    M2C_FIELD(arg0, u8 *, 0x44) = 1;
-    if (arg1 < 4) {
-        t->a[arg1] = 0;
-        OSCreateAlarm(&t->b[arg1]);
-        OSCreateAlarm(&t->c[arg1]);
-        t->d[arg1] = arg0;
-    }
-    return arg0;
+extern const f32 lbl_803D8060[];
+extern u8 lbl_804E71B0[];
+M2C_UNK OSCreateAlarm(void *);
+u8 *base=lbl_804E71B0;
+s32 offset;
+M2C_FIELD(arg0,s32*,0)=arg1;
+M2C_FIELD(arg0,u8*,0x1c)=0;
+M2C_FIELD(arg0,f32*,4)=lbl_803D8060[0];
+M2C_FIELD(arg0,s32*,0x20)=arg2;
+M2C_FIELD(arg0,s32*,0x24)=0;
+M2C_FIELD(arg0,s32*,0x28)=0;
+M2C_FIELD(arg0,u8*,0x40)=0;
+M2C_FIELD(arg0,u8*,0x41)=0;
+M2C_FIELD(arg0,u8*,0x44)=1;
+if(arg1<4) {
+offset=arg1*0x30;
+base[arg1]=0;
+OSCreateAlarm((base+8)+offset);
+OSCreateAlarm((base+0xc8)+offset);
+((void **)(base+0x188))[arg1]=arg0;
 }
-
+return arg0;
+}
+#pragma opt_common_subs reset
 void *fn_803199E0(void *arg0, s32 arg1) {
     extern u8 lbl_804E71B8[];
     extern u8 lbl_804E7278[];
@@ -3588,31 +3581,22 @@ fn_803139F0(0x80,0,4);
 *(volatile f32*)0xCC008000=lbl_803D83A0[0];
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma dont_inline on
 void fn_8031F660(void *alarm, void *context) {
-    extern M2C_UNK lbl_804E7368[24];
-    s32 fn_8034B500();
-    s32 fn_802C3C40(s32);
-    M2C_UNK fn_8034B0C0(void *);
-    void fn_8034B4F0(void *, s32);
-    void OSSetAlarm(void *, s64, void (*)(void *, void *));
-    u32 data;
-    u8 *obj;
-    u32 chan;
-    u16 val;
-
-    data = ((u32 (*)(void *)) fn_8034B500)(alarm);
-    chan = data >> 16;
-    obj = *(u8 **) lbl_804E7368;
-    val = data;
-
-    if (fn_802C3C40(chan) == 0 || fn_8031A0D0(M2C_FIELD(obj + chan * 4, void **, 0x2AC)) == 0) {
-        fn_8034B4F0(obj + chan * 0x30 + 0x528, (chan << 16) | (chan + 2));
-        fn_8034B0C0(obj + chan * 0x30 + 0x528);
-        OSSetAlarm(obj + chan * 0x30 + 0x528, (*(u32 *) 0x800000F8 / 4 / 1000) * 50, fn_8031F660);
-    } else {
-        fn_80319D80(M2C_FIELD(obj + chan * 4, void **, 0x2AC), val);
-    }
+extern M2C_UNK lbl_804E7368[24];
+s32 fn_8034B500(); void fn_8034B4F0(void *,s32); s32 fn_802C3C40(s32); M2C_UNK fn_8034B0C0(void *);
+void OSSetAlarm(void *,s64,void (*)(void *,void *));
+u8 *obj; u32 data; u8 *p; long chan; u16 val;
+data=((u32 (*)(void *))fn_8034B500)(alarm);
+chan=data>>16;obj=*(u8 **)lbl_804E7368;val=data;
+if(fn_802C3C40(chan)==0 || fn_8031A0D0(M2C_FIELD(obj+chan*4,void **,0x2AC))==0){
+p=obj+chan*0x30+0x528;
+fn_8034B4F0(p,(chan<<16)|(chan+2));fn_8034B0C0(p);
+OSSetAlarm(p,(*(u32 *)0x800000F8/4/1000)*50,fn_8031F660);
+}else{fn_80319D80(M2C_FIELD(obj+chan*4,void **,0x2AC),val);}
 }
+#pragma pop
 #pragma pop
 void fn_8031F750(void) {
     M2C_UNK fn_8034B500(void);
