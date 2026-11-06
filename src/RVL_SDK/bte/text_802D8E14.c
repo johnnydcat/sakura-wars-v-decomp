@@ -501,6 +501,7 @@ u8 fn_802DFC48(void) {
     extern u8 lbl_804D8ED8[];
     return lbl_804D8ED8[0x27BF];
 }
+#pragma global_optimizer off
 
 u16 fn_802DFC58(void *arg0) {
  extern u8 lbl_804D8ED8[];
@@ -524,6 +525,7 @@ void fn_802DFCF4(u16 arg0,s16 arg1) {
  if(lbl_804D8ED8[0x14D+i*0x11C] && arg0==M2C_FIELD(lbl_804D8ED8,u16*,0x34+i*0x11C))break;
  }
  if(i<4) M2C_FIELD(lbl_804D8ED8+i*0x11C,s16*,0x3A)=arg1;
+#pragma global_optimizer reset
 }
 
 void fn_802DFF84(void *arg0) {
@@ -607,21 +609,19 @@ return old;
 void *fn_802E2338(s32 arg0, s16 arg1, s32 arg2) {
     void *memcpy(void *, const void *, u32);
     extern u8 lbl_804D8ED8[];
-    u8 spC[0x110];
-    s16 spA;
-    s16 sp8;
+    struct { s16 a; s16 b; u8 data[0x110]; } sp8;
     void *cb;
     void *ret;
 
-    ret = spC;
+    ret = sp8.data;
     cb = M2C_FIELD(lbl_804D8ED8, void **, 0x61C);
     lbl_804D8ED8[0x650] = 0;
     M2C_FIELD(lbl_804D8ED8, void **, 0x61C) = 0;
     if (cb != 0) {
-        sp8 = arg1;
-        spA = arg2;
-        memcpy(spC, (void *) arg0, arg2);
-        ret = ((void *(*)(s16 *)) cb)(&sp8);
+        sp8.a = arg1;
+        sp8.b = arg2;
+        memcpy(sp8.data, (void *) arg0, arg2);
+        ret = ((void *(*)(void *)) cb)(&sp8);
     }
     return ret;
 }
@@ -708,6 +708,21 @@ return 0;
 }
 
 u8 fn_802F5634(void) { return lbl_804DBFA0[1]; }
+
+void fn_802F59A0(void *arg0,s32 arg1,s32 arg2,u32 arg3) {
+void *fn_802F5644(u16,s32,s32,s32);
+void fn_802F3974(void *,s32,void *);
+u8 *p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),8,3,arg2);
+if(p==0) {
+if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB44);
+} else {
+p[0x14]=0;p[0x15]=0;
+p[0x16]=arg1;p[0x17]=arg1>>8;
+p[0x18]=arg3;p[0x19]=arg3>>8;
+p[0x1a]=0;p[0x1b]=0;
+fn_802F3974(arg0,0,p);
+}
+}
 
 void fn_802F6AA0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0) = 0;
