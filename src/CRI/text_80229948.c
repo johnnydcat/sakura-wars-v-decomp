@@ -15718,20 +15718,19 @@ void fn_8024935C(void) {
     s32 *thread;
     s32 *p;
     u8 *stack;
-    s32 size;
     s32 enabled;
     s32 priority;
 
     p = (s32 *)lbl_80462198;
+    stack = (u8 *)(p + 0x27E);
     thread = p + 4;
-    stack = (u8 *)(p + 0x27E); size = 0x1000;
-    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + size, size, thread[1], 1);
-    stack = (u8 *)(p + 0x744); size = 0x2000;
-    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + size, size, thread[3], 1);
+    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
+    stack = (u8 *)(p + 0x744);
+    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
     stack = (u8 *)(p + 0x100A);
-    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + size, size, thread[4], 1);
+    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
     stack = (u8 *)(p + 0x180A);
-    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + size, size, thread[6], 1);
+    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
     lbl_8046A1C0[0] = fn_80353450();
     if (thread[5] != 0x10) {
         enabled = OSDisableInterrupts();
@@ -32417,6 +32416,7 @@ static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
 
 
 void fn_802790B4(u8 *arg0) {
+#pragma opt_strength_reduction off
  typedef struct { s32 v[8]; } Blk20;
  void fn_8027F824(s32 *, s32 *, s32 *);
  s32 *src = (s32 *)(arg0 + 0xE58);
@@ -32426,19 +32426,20 @@ void fn_802790B4(u8 *arg0) {
  s32 t, n;
  s32 flag;
  if (*dst == 0) {
- flag = 0;
- tmp = *(Blk20 *)&src[1];
- switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
- case 2: flag = 1; break;
- case 3: flag = 1; break;
+  flag = 0;
+  tmp = *(Blk20 *)&src[1];
+  switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
+  case 2: flag = 1; break;
+  case 3: flag = 1; break;
+  }
+  if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
+  fn_8027F824(tmp.v, &t, &n);
+  *(Blk20 *)&dst[1] = tmp;
+  dst[9] = t - base[9];
+  dst[10] = n;
+  dst[0] = 1;
  }
- if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
- fn_8027F824(tmp.v, &t, &n);
- *(Blk20 *)&dst[1] = tmp;
- dst[9] = t - base[9];
- dst[10] = n;
- dst[0] = 1;
- }
+#pragma opt_strength_reduction reset
 }
 
 
@@ -34787,6 +34788,7 @@ if(result==-1) return fn_80272BE8((s32)arg0,0xFF000421);
 return 0;
 }
 
+#pragma global_optimizer reset
 s32 fn_8027DC7C(void *, u32, u32, s32);
 s32 fn_8027DB18(void *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3) {
 u8 *p=(u8*)arg0+arg1*0x74;
