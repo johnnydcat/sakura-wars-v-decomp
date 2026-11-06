@@ -481,7 +481,11 @@ static inline s32 SwapAngle_80042D48(f32 *p) {
 extern const f32 lbl_80571158;
 extern const f32 lbl_80571160;
 static inline s32 SwapAngle_80032560(f32 v) {
-    return fn_80381544(lbl_80571160 * v);
+return fn_80381544(lbl_80571160 * v);
+}
+static inline void ApplyAngles80032560(s32 out, s32 x, s32 y, s32 z) {
+M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
+fn_8039EA48(out,out,x,y,z);
 }
 
 static inline s32 SwapAngle_80031FD4(f32 v) {
@@ -22877,8 +22881,6 @@ s32 fn_80041ED0(void) {
 #pragma push
 #pragma dont_inline off
 #pragma global_optimizer off
-#pragma opt_common_subs on
-#pragma opt_propagation on
 void fn_80041ED8(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32);
 void fn_803A1100(s32,s32);
@@ -22893,11 +22895,11 @@ extern const f32 lbl_805712E0,lbl_805712E4,lbl_805712E8,lbl_805712EC,lbl_805712F
 extern u8 lbl_8043BA58[];
 f32 delta[4],axis[4];
 f32 remaining, distance,length;
-s32 i,total,count;
+s32 offset;
 s32 segment;
 void *self=arg0;
 s32 j;
-s32 offset;
+s32 i,total,count;
 u32 closed;
 u32 elapsed;
 void *data,*node;
@@ -22946,18 +22948,18 @@ remaining-=length;
 if(remaining<=lbl_805712E8){segment=j;break;}
 }
 } else {
-total=0;count=M2C_FIELD(self,s32*,0x70)-1;for(i=0;i<count;i++)total+=M2C_FIELD(M2C_FIELD(self,u8**,0x78)+i*24,s32*,0x10);
+total=0;count=M2C_FIELD(self,s32*,0x70)-1;for(i=count;i-- > 0;)total+=M2C_FIELD(M2C_FIELD(self,u8**,0x78)+i*24,s32*,0x10);
 elapsed=0;count=M2C_FIELD(self,s32*,0x70)-1;
 for(i=0;i<count;i++){
 points=M2C_FIELD(self,u8**,0x78);
-elapsed+=M2C_FIELD(points+i*24,s32*,0x10);
+elapsed=elapsed+(u32)M2C_FIELD(points+i*24,s32*,0x10);
 if(M2C_FIELD(M2C_FIELD(self,void**,0x28),u16*,0x56)<elapsed){
-segment=i;elapsed-=M2C_FIELD(points+i*24,s32*,0x10);break;}
+segment=i;elapsed=elapsed-(u32)M2C_FIELD(points+i*24,s32*,0x10);break;}
 }
 offset=segment*24;
 points=M2C_FIELD(self,u8**,0x78);
 fn_803A1240(delta,points+(segment+1)*24,points+offset);
-distance=fn_803A1194(delta)*(f32)(M2C_FIELD(M2C_FIELD(self,void**,0x28),u16*,0x56)-elapsed)/(f32)M2C_FIELD(M2C_FIELD(self,u8**,0x78)+offset,s32*,0x10);
+length=fn_803A1194(delta);distance=length*(f32)(M2C_FIELD(M2C_FIELD(self,void**,0x28),u16*,0x56)-elapsed)/(f32)M2C_FIELD(M2C_FIELD(self,u8**,0x78)+offset,s32*,0x10);
 }
 offset=segment*24;
 points=M2C_FIELD(self,u8**,0x78);
