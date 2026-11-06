@@ -3,6 +3,13 @@
 typedef struct TimerGlobals802D69D0 { u8 pad[0x28838]; s32 a,b; s32 table[5][8]; } TimerGlobals802D69D0;
 extern u8 lbl_804AC628[];
 #include "stdarg.h"
+extern u8 lbl_804D89B0[136];
+extern s8 lbl_8056F6F0;
+extern s32 lbl_8056F6F4;
+extern s32 lbl_80570440;
+extern s32 lbl_80570444;
+extern void (*lbl_8057043C)(s32);
+
 extern u8 lbl_804AAD38[];
 extern u8 lbl_805703D4;
 extern s32 lbl_804AB240[104];
@@ -2451,6 +2458,12 @@ void PPCMtmmcr0(void) {
 
 void PPCMtmmcr1(void) {
     M2C_ERROR(/* unknown instruction: mtspr MMCR1, $r3 */);
+}
+
+s32 PPCMffpscr(void) {
+    f64 f;
+    f = __mffs();
+    return M2C_FIELD(&f, s32 *, 4);
 }
 
 void PPCMthid2(void) {
