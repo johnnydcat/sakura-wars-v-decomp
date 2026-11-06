@@ -572,8 +572,8 @@ void fn_802D9A50(u8 *arg0) {
  void fn_802DA878(void);
  void fn_802DA908(u8*);
  fn_802E3890(0);
- M2C_FIELD(lbl_804D8AF8,s32*,0)=M2C_FIELD(arg0,s32*,0x18);
- M2C_FIELD(lbl_804D8AF8,s32*,8)=M2C_FIELD(arg0,s32*,0x14);
+ M2C_FIELD(lbl_804D8AF8,void**,0)=M2C_FIELD(arg0,void**,0x18);
+ M2C_FIELD(lbl_804D8AF8,void**,8)=M2C_FIELD(arg0,void**,0x14);
  fn_802E32C8(arg0+8,fn_802DA878,fn_802DA908);
 }
 #pragma scheduling reset
@@ -995,7 +995,7 @@ s32 fn_802DBD4C(u16 *arg0) {
 void fn_802DBEAC(void) {
     M2C_UNK memset(void *, s32, s32);
     void fn_802DBF2C(void);
-    void fn_802DC62C(void);
+    void fn_802DC62C(void *, u8, u16, u8);
     s32 fn_802E46A0(u8, u8 *, void *);
     memset(lbl_804D8C78, 0, 0x2E);
     if (lbl_8056F6B8[1]) {
@@ -2205,7 +2205,7 @@ s32 fn_802EB744(void) {
  fn_802E96E8(p);return 1;
 }
 
-u8 fn_802EB944(s32 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);u8 *p=fn_802D5BC0(2);if(!p)return 0;*(u16*)(p+2)=6;*(u16*)(p+4)=0;p[8]=6;p[9]=4;p[10]=3;p[11]=a;p[12]=(u32)a>>8;p[13]=b;fn_802E96E8(p);return 1;}
+u8 fn_802EB944(s32 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=6;p->offset=0;p->data[0]=6;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=(u32)a>>8;p->data[5]=b;fn_802E96E8(p);return 1;}
 
 s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=7;p->offset=0;p->data[0]=7;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;fn_802E96E8(p);return 1;}
 
@@ -2283,6 +2283,8 @@ s32 fn_802EC9DC(void *arg0, s8 arg1) {
     return 1;
 }
 
+#pragma push
+#pragma scheduling reset
 s32 fn_802ECA8C(s32 arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -2304,7 +2306,7 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
     fn_802E96E8(p);
     return 1;
 }
-
+#pragma pop
 void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
     void fn_802E96E8(void *);
     *(u16 *)(p + 2) = 10;
@@ -2576,6 +2578,16 @@ s32 fn_802ED720(u16 arg0) {
     fn_802E96E8(p);
     return 1;
 }
+
+s32 fn_802ED79C(u16 arg0) {
+ void *fn_802D5BC0(s32); void fn_802E96E8(void *);
+ u8 *p=fn_802D5BC0(2);
+ if(!p)return 0;
+ *(u16 *)(p+2)=5;*(u16 *)(p+4)=0;
+ p[8]=5;p[9]=0x14;p[10]=2;p[11]=arg0;p[12]=arg0>>8;
+ fn_802E96E8(p);return 1;
+}
+
 #pragma pop
 void fn_802EDC34(void *arg0, u8 arg1) {
 void fn_802E96E8(void *);
@@ -3446,13 +3458,12 @@ fn_802FBB48(arg0,0,arg2);
 }
 #pragma pop
 
-#pragma global_optimizer off
-#pragma opt_propagation off
+#pragma scheduling on
 void fn_802FC264(void *arg0,s32 arg1,s8 arg2) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
 M2C_UNK fn_802FD638(void*,s32);
-u8 *out,*p;
+u8 *p,*out;
 u32 flag;
 u32 command;
 flag=1;
@@ -3471,8 +3482,7 @@ M2C_FIELD(p,u16 *,2)=5;
 fn_802FD638(arg0,(s32)p);
 }
 }
-#pragma opt_propagation reset
-#pragma global_optimizer reset
+#pragma scheduling reset
 u8 fn_802FCEBC(u16 len, u8 *data, u8 unused) {
     extern const u8 lbl_803D7EE0[256];
     u8 fcs = 0xFF;
