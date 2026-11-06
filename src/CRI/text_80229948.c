@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern s32 lbl_80454BF0[];
+extern f32 lbl_803CC6F0;
 static inline s32 CriQueueState80240520(void *p) { return M2C_FIELD(p, signed char *, 1); }
 static inline s32 CriFindActiveTrack_8024D278(void *arg0) {
     s32 result=-1;
