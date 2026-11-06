@@ -31368,6 +31368,7 @@ s32 fn_801C5910(void *arg0) {
     decomp_shared_return:
 return 0;
 }
+#pragma opt_strength_reduction reset
 
 #pragma global_optimizer on
 s32 fn_801C5960(void *arg0) {
