@@ -399,7 +399,6 @@ f32 fn_80293C10(const u8 *arg0) {
 }
 
 #pragma opt_common_subs off
-#pragma opt_propagation off
 void fn_80293C80(void *arg0){
 void fn_802945E0(void*,s32);void *fn_802AF000(void);M2C_UNK fn_802AF640(void*,s32);
 void fn_8035BE80(u16);void fn_8035BEA0(u16);void fn_8035BEB0(u16);void fn_8035BEC0(u16);
@@ -408,8 +407,8 @@ f32 scale=lbl_80574FC0,lo=lbl_80574FB0,hi=lbl_80574FB4;
 u8 *p;s32 i,changed,max,cur,volume;f32 v,w,total;
 for(i=0,p=arg0;i<3;i++,p+=16){
 changed=0;
-if(M2C_FIELD(p,s32*,144)<M2C_FIELD(p,s32*,140)){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+132));changed=1;}
-if(M2C_FIELD(p,s32*,96)<M2C_FIELD(p,s32*,92)){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+84));
+if(!FadeDone80293C80((Fade80294480 *)((u8 *)p+132))){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+132));changed=1;}
+if(!FadeDone80293C80((Fade80294480 *)((u8 *)p+84))){AdvanceFade80293C80((Fade80294480 *)((u8 *)p+84));
 if(M2C_FIELD(p,s32*,0x60)>=M2C_FIELD(p,s32*,0x5C))fn_802945E0(arg0,i);
 changed=1;}
 if(changed){
@@ -425,9 +424,9 @@ total*=v;
 volume=(s32)(scale*total);
 switch(i){case 0:fn_8035BEA0((u16)volume);break;case 1:fn_8035BEB0((u16)volume);break;case 2:fn_8035BEC0((u16)volume);break;}
 }}
-if(M2C_FIELD(arg0,s32*,40)<M2C_FIELD(arg0,s32*,36)){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+28));fn_802AF640(fn_802AF000(),8);}
-if(M2C_FIELD(arg0,s32*,72)<M2C_FIELD(arg0,s32*,68)){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+60));}
-if(M2C_FIELD(arg0,s32*,56)<M2C_FIELD(arg0,s32*,52)){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+44));}
+if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+28))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+28));fn_802AF640(fn_802AF000(),8);}
+if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+60))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+60));}
+if(!FadeDone80293C80((Fade80294480 *)((u8 *)arg0+44))){AdvanceFade80293C80((Fade80294480 *)((u8 *)arg0+44));}
 max=M2C_FIELD(arg0,s32*,52);cur=M2C_FIELD(arg0,s32*,56);
 if(cur>=max)w=M2C_FIELD(arg0,f32*,48);
 else w=M2C_FIELD(arg0,f32*,44)+(f32)cur*(M2C_FIELD(arg0,f32*,48)-M2C_FIELD(arg0,f32*,44))/(f32)max;
@@ -435,10 +434,9 @@ max=M2C_FIELD(arg0,s32*,68);cur=M2C_FIELD(arg0,s32*,72);
 if(cur>=max)v=M2C_FIELD(arg0,f32*,64);
 else v=M2C_FIELD(arg0,f32*,60)+(f32)cur*(M2C_FIELD(arg0,f32*,64)-M2C_FIELD(arg0,f32*,60))/(f32)max;
 v=w*v;
-w=lbl_80574FB4;if(v>w){}else{w=lbl_80574FB0;if(v<w){}else w=v;}
-fn_8035BE80((u16)(s32)(lbl_80574FC0*w));
+w=ClampFade80293C80(v);
+fn_8035BE80((u16)(lbl_80574FC0*w));
 }
-#pragma opt_propagation reset
 #pragma opt_common_subs reset
 
 s32 fn_80294050(void *arg0) {
