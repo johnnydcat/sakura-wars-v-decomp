@@ -1,5 +1,49 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Stream87C8 {
+ u8 *current,*next;
+ u32 depth;
+ u8 *returns[2];
+ s32 done,kind;
+ u8 *data;
+ u32 size;
+} Stream87C8;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
+ u32 a,b,header,address,size;
+ s->current=p;
+ a=*(u32*)p;
+ s->next=p;
+ header=__lwbrx(&a,0);
+ b=*(u32*)(p+4);
+ address=__lwbrx(&b,0)&0x0FFFFFFF;
+ s->kind=header&0x70000000;
+ size=(header&0xFFFF)<<4;
+ switch(s->kind){
+ case 0x10000000:s->data=p+16;s->size=size;s->next=size+p+16;break;
+ case 0x30000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
+ case 0x40000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
+ case 0:s->data=(u8*)address;s->size=size;s->done=1;break;
+ case 0x20000000:s->data=p+16;s->size=size;s->next=(u8*)address;break;
+ case 0x50000000:
+ s->data=p+16;s->size=size;
+ if(s->depth<=1){s->returns[s->depth]=p+size+16;s->depth++;s->next=(u8*)address;}else s->done=1;
+ break;
+ case 0x60000000:
+ s->data=p+16;s->size=size;
+ switch(s->depth){
+ case 0:s->done=1;break;
+ case 1:s->depth--;if(s->returns[s->depth]){s->next=s->returns[s->depth];s->returns[s->depth]=0;}else s->done=1;break;
+ default:s->done=1;break;
+ }break;
+ case 0x70000000:s->data=p+16;s->size=size;s->done=1;break;
+ default:s->done=1;break;
+ }
+}
+static inline s32 StreamNext87C8(Stream87C8 *s){if(s->done)return 0;StreamParse87C8(s,s->next);return 1;}
+#pragma pop
 static inline void EmitQuadA08C(s32 width,s32 height,f32 x,f32 y) {
 extern f32 lbl_80575A30,lbl_80575A38;
 *(volatile f32*)0xCC008000=x;
