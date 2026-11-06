@@ -660,8 +660,8 @@ void fn_8036722C(void *arg0) {
 
 #pragma use_lmw_stmw on
 s32 fn_8036734C(u8 *arg0, u32 arg1, u32 arg2) {
-    void **first, **bucket, **link;
     void *node;
+    void **first, **bucket, **link;
     void *scan;
     s32 index = (s32)arg1 % 32;
     bucket = (void **)((u8*)((struct HashBucket*)(arg0+0xC14)+index));
@@ -685,7 +685,7 @@ move:
             link=bucket;
             while(M2C_FIELD(*link,void**,8)) link=(void **)((u8 *)*link+8);
             node=*link;
-            if (!M2C_FIELD(M2C_FIELD(arg0,void**,0x10),s32 (**)(void *,u32,u32,u32),12)(arg0,M2C_FIELD(node,u16*,0),arg1,arg2)) return -1;
+            if (!HashCacheLoad(arg0,M2C_FIELD(node,u16*,0),arg1,arg2)) return -1;
             M2C_FIELD(node,u16*,4)=arg2;
             M2C_FIELD(node,u16*,2)=arg1;
             M2C_FIELD(arg0,s32*,0xD94)=1;
@@ -1231,7 +1231,7 @@ rect[0]=x;rect[1]=y;rect[2]=size*24;rect[3]=size*4;
 info=fn_80372FA8();
 indent=M2C_FIELD(arg0,s32 *,0x204)*4;
 fn_8039F0F0(lbl_803D89E0+0xD9,(f32)x,(f32)y);
-indent=x+indent;
+indent+=x;
 y+=M2C_FIELD(arg0,s32 *,0x204);
 fn_8039F0F0(lbl_803D89E0+0xE9,(f32)indent,(f32)y,lbl_805709D0);
 size=M2C_FIELD(arg0,s32 *,0x204);
@@ -12796,7 +12796,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
-    const Key58 *src;
+    Key58 *src;
     u32 i;
     s32 *d;
     s32 *s;
@@ -12809,18 +12809,18 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         return 0;
     }
-    src = (const Key58 *)arg1;
+    src = (Key58 *)arg1;
     for (i = 0; i != (u32)arg2; i++, src++) {
         Key58 *dst = &M2C_FIELD(arg0, Key58 **, 0x14)[i];
         dst->f0 = src->f0;
-        dst->i[0] = src->i[0]; dst->i[1] = src->i[1];
-        dst->i[2] = src->i[2]; dst->i[3] = src->i[3];
-        dst->i[4] = src->i[4]; dst->i[5] = src->i[5];
-        dst->i[6] = src->i[6]; dst->i[7] = src->i[7];
-        dst->i[8] = src->i[8]; dst->i[9] = src->i[9];
-        dst->i[10] = src->i[10]; dst->i[11] = src->i[11];
-        dst->i[12] = src->i[12]; dst->i[13] = src->i[13];
-        dst->i[14] = src->i[14]; dst->i[15] = src->i[15];
+        dst->i[0] = src->i[0]; *(u32 *)&dst->i[1] = *(u32 *)&src->i[1];
+        dst->i[2] = src->i[2]; *(u32 *)&dst->i[3] = *(u32 *)&src->i[3];
+        dst->i[4] = src->i[4]; *(u32 *)&dst->i[5] = *(u32 *)&src->i[5];
+        dst->i[6] = src->i[6]; *(u32 *)&dst->i[7] = *(u32 *)&src->i[7];
+        dst->i[8] = src->i[8]; *(u32 *)&dst->i[9] = *(u32 *)&src->i[9];
+        dst->i[10] = src->i[10]; *(u32 *)&dst->i[11] = *(u32 *)&src->i[11];
+        dst->i[12] = src->i[12]; *(u32 *)&dst->i[13] = *(u32 *)&src->i[13];
+        dst->i[14] = src->i[14]; *(u32 *)&dst->i[15] = *(u32 *)&src->i[15];
         dst->f[0] = src->f[0]; dst->f[1] = src->f[1];
         dst->f[2] = src->f[2]; dst->f[3] = src->f[3];
         dst->f[4] = src->f[4];
