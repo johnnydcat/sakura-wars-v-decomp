@@ -20367,6 +20367,7 @@ break;
 }
 }
 #pragma opt_propagation reset
+static inline int TaskIsReadyCDE70(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
 void fn_800CDE70(void *arg0) {
 void fn_800CED80(void*);
 void fn_800CEE94(void*);
