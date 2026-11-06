@@ -7175,6 +7175,8 @@ fn_802E58C0(arg1,0,handle,params);
 other:if((arg0&0xFC00)==0xFC00)((void (*)(void *,u16,s32))fn_802E2338)(p,arg0,1);
 }
 }
+#pragma push
+#pragma global_optimizer on
 void fn_802EA02C(u8 *arg0) {
 void *fn_802D6360(void *);
 u8 fn_802D6500(void *);
@@ -7189,11 +7191,11 @@ u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-status=*arg0++;
+status=arg0[0];
 packet=0;
 data=0;
-M2C_FIELD(lbl_804D89B0,u16*,0x80)=*arg0++;
-opcode=arg0[0]+(arg0[1]<<8);
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=arg0[1];
+opcode=arg0[2]+(arg0[3]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
@@ -7213,6 +7215,7 @@ fn_802E9E2C(opcode,status,data);
 if(packet!=0)fn_802D5CB0((s32)packet);
 fn_802E96E8(0);
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
