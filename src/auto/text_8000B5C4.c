@@ -3632,6 +3632,9 @@ void fn_800109EC(void *arg0) {
         break;
     }
 }
+#pragma pop
+#pragma use_lmw_stmw reset
+
 void fn_80010CC0(u32 arg0) {
     extern M2C_UNK lbl_8043B210[24];
     extern const f32 lbl_80570CE8;
