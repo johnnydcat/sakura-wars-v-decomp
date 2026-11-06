@@ -1,12 +1,5 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline s32 GXCheckFifoOverlap(u32 aStart, u32 aEnd, u32 bStart, u32 bEnd) {
-    s32 d1 = bEnd - aStart;
-    s32 d2 = aEnd - bStart;
-    s32 overlap = 0;
-    if ((d1 > 0 && d2 > 0) || (d1 < 0 && d2 < 0)) overlap = 1;
-    return overlap;
-}
 static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
 s32 left,available;
 char *out;
@@ -4122,25 +4115,21 @@ void fn_80309980(u32 arg0) {
     extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-
     if (arg0 == 0x80) {
         if (fn_80347230(work->file, &work->bufs[1], 0x80, fn_803097F0, work->block) != 0) {
-            work->bufs[0].index = 1;
-            if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
+            void *buffer = &work->bufs[0];
+            M2C_FIELD(buffer, u32 *, 0x18) = 1;
+            if (fn_80347320(work->file, buffer, 0x80, fn_80309470, work->block) != 0) {
                 if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
                     cb = lbl_80570540[0];
-                    if (cb != NULL) {
-                        cb(2, 0);
-                    }
+                    if (cb != NULL) cb(2, 0);
                 }
             }
         }
     } else {
         if (fn_803473A0(work->file, 0, 0, fn_803098E0, work->block) != 0) {
             cb = lbl_80570540[0];
-            if (cb != NULL) {
-                cb(2, 0);
-            }
+            if (cb != NULL) cb(2, 0);
         }
     }
 }
