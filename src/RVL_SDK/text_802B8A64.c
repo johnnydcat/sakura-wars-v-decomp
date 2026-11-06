@@ -1882,7 +1882,7 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     return 0;
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
 f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
@@ -1911,7 +1911,7 @@ if(step<=127)step=127;if(step>=0x6000)step=0x6000;
 state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half;state[5]=quarter;
 return count;
 }
-#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
 s32 fn_802BFA30(void) {
     return 0;
 }
@@ -3583,11 +3583,11 @@ void fn_802CB6E0(void) {
 void fn_802CC4E0(s32 chan,void *buffer,u16 length,s32 address) {
 u8 *data=buffer;
 u8 *p=lbl_804A6CD0[chan];
-u16 i;
 u8 index;
+u16 i;
 for(i=0;i<length;i++) {
 index=(address+i)%8;
-data[i]=p[0x924+index]+(data[i]^p[0x92C+index]);
+data[i]=(u8)(data[i]^p[0x92C+index])+p[0x924+index];
 }
 }
 
