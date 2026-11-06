@@ -16707,7 +16707,7 @@ void fn_8010C708(void *arg0) {
         void *items[8];
         s32 spec[8];
     } buf;
-    f32 f31, f30, f3, x, y, z;
+    f32 f31, f30, x, y, z, f3;
     void **cursor;
     u8 *obj2;
     u8 *obj1;
@@ -16738,7 +16738,8 @@ void fn_8010C708(void *arg0) {
         x = M2C_FIELD(p, f32 *, 0xBC);
         y = M2C_FIELD(p, f32 *, 0xC0);
         z = M2C_FIELD(p, f32 *, 0xC4);
-        M2C_FIELD(p, f32 *, 0xBC) = x + f30;
+        x += f30;
+        M2C_FIELD(p, f32 *, 0xBC) = x;
         M2C_FIELD(p, f32 *, 0xC0) = y + f3;
         M2C_FIELD(p, f32 *, 0xC4) = z + f30;
         M2C_FIELD(p, f32 *, 0xC8) = f31;
@@ -17455,9 +17456,9 @@ void fn_8010DD08(void *arg0) {
     extern void *lbl_8056FFC8;
     extern M2C_UNK lbl_8056FF88;
     extern const f32 lbl_80572780, lbl_8057278C, lbl_80572794, lbl_80572798, lbl_8057279C, lbl_805727A0;
-    u32 i;
     void **base;
     u32 count;
+    u32 i;
     f32 f1, f2;
 
     fn_8018DF0C();
@@ -38221,7 +38222,7 @@ extern "C" void *fn_80138B60(void *arg0, void *arg1, s32 arg2) {
     extern s32 lbl_8056FF6C;
     extern void *lbl_8056FF68;
     void *obj;
-    void *ret;
+    s32 ret;
     s32 count;
     s32 len;
 
@@ -38232,11 +38233,11 @@ extern "C" void *fn_80138B60(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572D58;
     obj = M2C_FIELD(arg0, void **, 0x2C);
     count = M2C_FIELD(obj, s32 *, 0x9C);
-    ret = (void *) fn_801B4334((s32) obj, 0x2710);
+    ret = fn_801B4334((s32) obj, 0x2710);
     if (ret != 0 && count != 0) {
         len = count * 2 - 1;
-        fn_8001B480((u8 *) ret + 0x14, 0x3E8, 0x64, len);
-        fn_8001B480((u8 *) ret + 0x14, 0x3EA, 0x64, len);
+        fn_8001B480((void *) (ret + 0x14), 0x3E8, 0x64, len);
+        fn_8001B480((void *) (ret + 0x14), 0x3EA, 0x64, len);
     }
     if ((u32) count == 3) {
         if (lbl_8056FF6C == 0) {
@@ -41703,6 +41704,11 @@ void fn_8013F75C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+static inline void *GetFF88Field80(void) {
+    extern s32 lbl_8056FF88;
+    return lbl_8056FF88 != 0 ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x80) : NULL;
+}
+
 void fn_8013F7CC(void) {
     s32 fn_8019F2E8();
     void fn_8039E528();
@@ -41716,25 +41722,19 @@ void fn_8013F7CC(void) {
     extern s32 lbl_8056FF6C;
     extern const f32 lbl_80572E98, lbl_80572E9C;
     struct { s32 a; f32 b; } buf;
-    void *obj;
-    void *cur;
+    u32 index;
     void *list;
     void *p;
-    u32 index;
-    s32 slot;
+    void *cur;
+    u32 slot;
     s32 n;
     s32 diff;
     f32 value;
     f32 temp_f31;
     s32 result;
 
-    if ((void *) lbl_8056FF88 != NULL) {
-        obj = M2C_FIELD((void *) lbl_8056FF88, void **, 0x80);
-    } else {
-        obj = NULL;
-    }
-    if (obj != NULL) {
-        cur = (void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x80) : NULL;
+    if ((lbl_8056FF88 != 0 ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x80) : NULL) != NULL) {
+        cur = lbl_8056FF88 != 0 ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x80) : NULL;
         index = M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF;
         if (index >= (u32) M2C_FIELD(cur, u32 *, 0x80)) {
             slot = 0;
