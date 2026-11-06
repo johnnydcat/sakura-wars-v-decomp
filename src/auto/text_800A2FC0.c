@@ -6576,28 +6576,22 @@ extern "C" void fn_800AF9D4(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" void fn_800AFAA0(void *arg0) {
-    M2C_UNK fn_8000D82C(s32);
-    s32 ofs;
-    u32 i;
-    VChild *p;
-    if (M2C_FIELD(arg0, s32 *, 0x38)) {
-        for (i = 0, ofs = 0; i < M2C_FIELD(arg0, u32 *, 0x34) && (p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), VChild **, ofs)) != 0; ofs += 4, i++) {
-            p->v03();
-        }
-        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x38));
-        M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x3C)) {
-        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x3C));
-        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x40)) {
-        fn_8000D82C(M2C_FIELD(arg0, s32 *, 0x40));
-        M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    }
-    M2C_FIELD(arg0, u32 *, 0x34) = 0;
+M2C_UNK fn_8000D82C(s32);
+s32 ofs;
+u32 i;
+VChild *p;
+if(M2C_FIELD(arg0,s32 *,0x38)) {
+for(i=0,ofs=0;i<M2C_FIELD(arg0,u32 *,0x34) && (p=M2C_FIELD(M2C_FIELD(arg0,void **,0x38),VChild **,ofs))!=0;ofs+=4,i++) {
+p->v03();
 }
-
+fn_8000D82C(M2C_FIELD(arg0,s32 *,0x38));
+M2C_FIELD(arg0,s32 *,0x38)=0;
+}
+if(M2C_FIELD(arg0,s32 *,0x3C)) {fn_8000D82C(M2C_FIELD(arg0,s32 *,0x3C));M2C_FIELD(arg0,s32 *,0x3C)=0;}
+if(M2C_FIELD(arg0,s32 *,0x40)) {fn_8000D82C(M2C_FIELD(arg0,s32 *,0x40));M2C_FIELD(arg0,s32 *,0x40)=0;}
+M2C_FIELD(arg0,u32 *,0x34)=0;
+}
+#pragma cplusplus reset
 extern "C" void fn_800AFB6C(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     u32 i;
