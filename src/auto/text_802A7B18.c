@@ -168,9 +168,8 @@ struct VNode : VNodeBase {
 };
 static inline void NotifyNode(void *node) { ((VNode *)node)->slot2(); }
 static inline void VList_Call1(VNode **head) {
-    VNode *end = (VNode *) head;
     VNode *it = *head;
-    while (it != end) {
+    while (it != (VNode *) head) {
         VNode *cur = it;
         it = *(VNode **) it;
         cur->slot1();
