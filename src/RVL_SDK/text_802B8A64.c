@@ -6,20 +6,6 @@ extern u8 lbl_804AC628[];
 extern u8 lbl_804199DC[];
 extern u8 lbl_804199C0[];
 extern u8 lbl_804199A4[];
-
-extern u8 lbl_804AC628[];
-s32 OSDisableInterrupts(void);
-s32 OSRestoreInterrupts(s32);
-
-static inline void fn_802D_Lock(void) {
-    ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
-    lbl_804AC628[0]++;
-}
-
-static inline void fn_802D_Unlock(void) {
-    lbl_804AC628[0]--;
-    OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
-}
 extern u8 lbl_804D7980[4096];
 extern u8 lbl_804D8980[48];
 extern char lbl_804D71A0[2016];
@@ -2673,12 +2659,12 @@ s32 fn_802D7190(void);
 s32 i=fn_802D7190();
 switch(arg0) {
 case 0: {
-s32 p=(s32)lbl_804AC628+0x30000+((i&255)*4);
-M2C_FIELD(p,s32*,-0x7780)=0;M2C_FIELD(p,s32*,-0x77A0)=0;break;
+u8 *p=lbl_804AC628+0x30000+((i&255)*4);
+M2C_FIELD(p,s32*,-0x77A0)=M2C_FIELD(p,s32*,-0x7780)=0;break;
 }
 case 1: {
-s32 p=(s32)lbl_804AC628+0x30000+((i&255)*4);
-M2C_FIELD(p,s32*,-0x7740)=0;M2C_FIELD(p,s32*,-0x7760)=0;break;
+u8 *p=lbl_804AC628+0x30000+((i&255)*4);
+M2C_FIELD(p,s32*,-0x7760)=M2C_FIELD(p,s32*,-0x7740)=0;break;
 }
 }
 }
