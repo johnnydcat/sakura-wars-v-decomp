@@ -10574,7 +10574,7 @@ return arg0;
 }
 
 void fn_8001E408(void *arg0, s32 *res, s32 index, s32 arg3) {
-    typedef struct { s32 flags; u8 pad[0x18]; void **objs; s32 *types; s32 *extra; u8 pad2[4]; u8 *marks; u8 pad3[8]; s32 state; } ResSet;
+    typedef struct { u32 flags; u8 pad[0x18]; void **objs; s32 *types; s32 *extra; u8 pad2[4]; u8 *marks; u8 pad3[8]; s32 state; } ResSet;
     s32 fn_8000D760(s32);
     u32 fn_8037EF34(u32);
     void *fn_8035F4FC(void *, s32 *);
@@ -10690,8 +10690,8 @@ void fn_8001E408(void *arg0, s32 *res, s32 index, s32 arg3) {
         }
         set->marks[index] = 0;
         if (M2C_FIELD(set->objs[index], u32 *, 4) & 0x40000000) {
+            set->flags |= 0x40000000;
             set->state = 4;
-            set->flags = set->flags | 0x40000000;
         }
     }
 }
@@ -29944,15 +29944,14 @@ void fn_80059708(void *arg0, s32 arg1) {
  fn_8039E750(&view,(u8 *)arg0+0x114,&view);
  fn_803A1100((s32)&view,(s32)&view);
  if(M2C_FIELD(arg0,s32 *,0x14C)) {
-  f32 *v=(f32 *)((u8 *)arg0+0x160);
   f32 scale;
-  fn_8039E5C8(v,(u8 *)arg0+0x114,(f32 *)(camera+0xC0));
-  v[0]-=M2C_FIELD(arg0,f32 *,0x150);
-  v[1]-=M2C_FIELD(arg0,f32 *,0x154);
-  v[2]-=M2C_FIELD(arg0,f32 *,0x158);
-  fn_803A1100((s32)v,(s32)v);
+  fn_8039E5C8((f32 *)((u8 *)arg0+0x160),(u8 *)arg0+0x114,(f32 *)(camera+0xC0));
+  M2C_FIELD(arg0,f32 *,352)-=M2C_FIELD(arg0,f32 *,0x150);
+  M2C_FIELD(arg0,f32 *,356)-=M2C_FIELD(arg0,f32 *,0x154);
+  M2C_FIELD(arg0,f32 *,360)-=M2C_FIELD(arg0,f32 *,0x158);
+  fn_803A1100((s32)((u8 *)arg0+0x160),(s32)((u8 *)arg0+0x160));
   scale=SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,4));
-  v[0]*=scale;v[1]*=scale;v[2]*=scale;
+  M2C_FIELD(arg0,f32 *,352)*=scale;M2C_FIELD(arg0,f32 *,356)*=scale;M2C_FIELD(arg0,f32 *,360)*=scale;
  }
  node=M2C_FIELD(arg0,u8 **,0x70);
  previous=0;
@@ -29994,8 +29993,6 @@ void fn_80059708(void *arg0, s32 arg1) {
  M2C_FIELD(out,u32 *,44)=(u8)(s32)(lbl_805715D0*color.x)|((u8)(s32)(lbl_805715D0*color.y)<<8)|(((u8)(s32)(lbl_805715D0*color.z)<<16)|((u8)(s32)(lbl_805715D0*color.w)<<24));
  }
 }
-
-#pragma global_optimizer off
 void fn_80059B48(void *arg0, f32 *out, f32 *base, f32 *spread) {
 f32 fn_8039E128(f32);
 extern f32 lbl_805715C4;
