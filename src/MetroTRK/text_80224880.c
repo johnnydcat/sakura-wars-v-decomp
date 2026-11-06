@@ -2029,6 +2029,57 @@ s32 fn_80227620(void *arg0) {
  return fn_80226794(arg0);
 }
 
+s32 fn_8022781C(void *arg0) {
+extern s32 lbl_805700D0;
+s32 fn_80228438(u32,u32,TRKBufferBody*,u32*,s32);
+s32 fn_80228530(u32,u32,TRKBufferBody*,u32*,s32);
+s32 fn_8022866C(u32,u32,TRKBufferBody*,u32*,s32);
+s32 fn_802287D0(u32,u32,TRKBufferBody*,u32*,s32);
+u8 header[64],bad[64],err[64];
+u32 size;
+s32 result,id;
+u8 bank=M2C_FIELD(arg0,u8*,0x14);
+u16 first=M2C_FIELD(arg0,u16*,0x18);
+u16 last=M2C_FIELD(arg0,u16*,0x1C);
+fn_80226928(arg0,0);
+if(first>last) {
+fn_8022502C((s32*)bad,0,64);id=lbl_805700D0+1;
+bad[4]=128;M2C_FIELD(bad,s32*,0)=64;bad[8]=20;M2C_FIELD(bad,s32*,12)=id;lbl_805700D0=id+1;
+((s32(*)(void*,s32))fn_80225864)(bad,64);return 0;
+}
+fn_80226928(arg0,64);
+switch(bank) {
+case 0:result=fn_80228438(first,last,(TRKBufferBody*)arg0,&size,0);break;
+case 1:result=fn_80228530(first,last,(TRKBufferBody*)arg0,&size,0);break;
+case 2:result=fn_8022866C(first,last,(TRKBufferBody*)arg0,&size,0);break;
+case 3:result=fn_802287D0(first,last,(TRKBufferBody*)arg0,&size,0);break;
+default:result=0x703;break;
+}
+fn_80226900((TRKMessageBuffer*)arg0,0);
+if(!result) {
+fn_8022502C((s32*)header,0,64);
+M2C_FIELD(header,s32*,0)=64;header[4]=128;header[8]=result;M2C_FIELD(header,s32*,12)=lbl_805700D0++;
+result=fn_80226958(arg0,header,64);
+}
+switch(result) {
+case 0:goto success;
+case 0x703:result=0x12;break;
+case 0x701:result=0x14;break;
+case 0x302:result=2;break;
+case 0x702:result=0x15;break;
+case 0x704:result=0x21;break;
+case 0x705:result=0x22;break;
+case 0x706:result=0x20;break;
+default:result=3;break;
+}
+fn_8022502C((s32*)err,0,64);id=lbl_805700D0+1;
+err[4]=128;M2C_FIELD(err,s32*,0)=64;err[8]=result;M2C_FIELD(err,s32*,12)=id;lbl_805700D0=id+1;
+((s32(*)(void*,s32))fn_80225864)(err,64);
+return 0;
+success:
+return fn_80226794(arg0);
+}
+
 s32 fn_80227ABC(void) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     s32 TRKTargetStopped(void);
