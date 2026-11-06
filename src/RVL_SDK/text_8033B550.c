@@ -3712,13 +3712,13 @@ fn_80351AB0(lbl_804E9860);
 M2C_UNK fn_80341990(u32 *arg0) {
  M2C_UNK fn_803519D0(void *); M2C_UNK fn_80351AB0(void *);
  void fn_803428A0(void *,s32);
+ s32 fn_80342910(void *,s32);
  extern u8 lbl_804E9860[],lbl_804E9850[];
  void *a;
  void *found;
+ void *b;
  void *c;
  void *list;
- void *b;
- s32 fn_80342910(void *,s32);
  fn_803519D0(lbl_804E9860);
  a=NULL;
  list=lbl_804E9850;
@@ -3731,17 +3731,17 @@ M2C_UNK fn_80341990(u32 *arg0) {
  while((s32)(c=(void *)fn_80342910((u8 *)b+12,(s32)c))!=0) {
  if(M2C_FIELD(c,u32 *,0x18)<=(u32)arg0 && (u32)arg0<M2C_FIELD(c,u32 *,0x1C)) {
  found=fn_80341690((u8 *)c+12,(u32)arg0);
- if((s32)found!=0) { goto doneC; } else { found=c; goto doneC; }
+ found=HeapSelectContaining(found,c); goto doneC;
  }
  }
  found=NULL;
  doneC:
- if((s32)found!=0) { goto doneB; } else { found=b; goto doneB; }
+ found=HeapSelectContaining(found,b); goto doneB;
  }
  }
  found=NULL;
  doneB:
- if((s32)found!=0) { goto doneA; } else { found=a; goto doneA; }
+ found=HeapSelectContaining(found,a); goto doneA;
  }
  }
  found=NULL;
@@ -7873,7 +7873,6 @@ void DMAErrorHandler(u16 error, void *context, ...) {
 typedef struct { char text[0x230]; } CacheMsgPool;
 
 #pragma dont_inline on
-#pragma global_optimizer off
 void __OSCacheInit(void) {
     extern char lbl_80427ED8[];
     void DBPrintf(const char *, ...);
@@ -7885,16 +7884,16 @@ void __OSCacheInit(void) {
     void ICEnable(void);
     void DCEnable(void);
     void (*OSSetErrorHandler(u16, void (*)(u16, void *, ...)))(u16, void *, ...);
-    CacheMsgPool *msg = (CacheMsgPool *)lbl_80427ED8;
+    char *msg = lbl_80427ED8;
     u32 msr;
 
     if (!(PPCMfhid0() & 0x8000)) {
         ICEnable();
-        DBPrintf(msg->text + 0x1B4);
+        DBPrintf(msg + 0x1B4);
     }
     if (!(PPCMfhid0() & 0x4000)) {
         DCEnable();
-        DBPrintf(msg->text + 0x1D0);
+        DBPrintf(msg + 0x1D0);
     }
     if (!(PPCMfl2cr() & 0x80000000)) {
         msr = PPCMfmsr();
@@ -7911,18 +7910,17 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(&msg->text[0]);
+            DBPrintf(&msg[0]);
             while (PPCMfl2cr() & 1) {
             }
         }
         PPCMtmsr(msr);
         PPCMtl2cr((PPCMfl2cr() | 0x80000000) & 0xFFDFFFFF);
-        DBPrintf(msg->text + 0x1EC);
+        DBPrintf(msg + 0x1EC);
     }
     OSSetErrorHandler(1, DMAErrorHandler);
-    DBPrintf(msg->text + 0x204);
+    DBPrintf(msg + 0x204);
 }
-#pragma global_optimizer reset
 #pragma dont_inline reset
 f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
 if (M2C_FIELD(context,u16*,0x1A2)&1) {
@@ -8025,19 +8023,19 @@ void fn_8034CB60(void) {
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK vprintf();
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- char *messages = lbl_804282F0;
+ const char *messages = lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(lbl_804282F0,file,line);
+ OSReport((const char *)((u32)messages + 0),file,line);
  OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
@@ -8047,7 +8045,7 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  }
  PPCHalt();
 }
-#pragma opt_common_subs reset
+#pragma opt_propagation reset
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...) {
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
@@ -9128,7 +9126,7 @@ s32 fn_803503F0(void *arg0) {
 
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 glyph; s32 sheet, rem, row; M2C_UNK result;
+void *font; s32 glyph; s32 rem, row, sheet; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
