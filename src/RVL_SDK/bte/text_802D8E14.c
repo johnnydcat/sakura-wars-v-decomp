@@ -4867,6 +4867,54 @@ void fn_802EB264(s32 arg0) {
     fn_802EB080(1, arg0);
 }
 
+void fn_802EB488(u8 *arg0) {
+    extern u8 lbl_8041CFF0[];
+    void fn_802E347C(void *, s32);
+    void fn_802EB270(void *);
+    u8 *base = lbl_804DB6A0;
+    u16 *evt = (u16 *)(base + 0x34);
+    u8 *dev;
+
+    if (base[0x7E] == 0) return;
+    if (base[0x28] >= 4U) fn_802D87C0((void *)0xE0003, lbl_8041CFF0, arg0[0], arg0[1]);
+    if (arg0[0] == 0) {
+        *evt = 0x111;
+        dev = fn_802E369C();
+        M2C_FIELD(base, u8 **, 0x30) = dev;
+        if (dev != 0) {
+            if (((u8 (*)(void *, s32))fn_802E347C)(dev + 2, (s32)fn_802EB270) == 1) return;
+            switch (arg0[0]) {
+            case 0: *evt = 0; break;
+            case 1: *evt = 0x10B; break;
+            case 2: *evt = 0x103; break;
+            case 4: case 5: *evt = 0x109; break;
+            case 6: *evt = 0x10C; break;
+            case 7: *evt = 0x10D; break;
+            case 8: *evt = 0x115; break;
+            default: *evt = 0x114; break;
+            }
+        } else {
+            *evt = 0x102;
+        }
+    } else {
+        switch (arg0[0]) {
+        case 0: *evt = 0; break;
+        case 1: *evt = 0x10B; break;
+        case 2: *evt = 0x103; break;
+        case 4: case 5: *evt = 0x109; break;
+        case 6: *evt = 0x10C; break;
+        case 7: *evt = 0x10D; break;
+        case 8: *evt = 0x115; break;
+        default: *evt = 0x114; break;
+        }
+    }
+    if (M2C_FIELD(base, void (**)(s32, void *), 0x2C) != 0) {
+        M2C_FIELD(base, void (**)(s32, void *), 0x2C)(5, evt);
+    }
+    base[0x7E] = 0;
+    M2C_FIELD(base, s32 *, 0x2C) = 0;
+}
+
  s32 fn_802EB63C(u32 arg0) {
  switch(arg0) {
  case 0:return 0;
@@ -7784,7 +7832,7 @@ s32 fn_802F83CC(void *arg0) {
 #pragma push
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling off
+#pragma scheduling on
 void fn_802F84C4(void *arg0,s32 arg1) {
  extern u8 lbl_804DC788[];extern char lbl_8041EEE4[],lbl_8041EF10[];
  M2C_UNK fn_802FD26C(void*);void fn_802FD2C4(void*);void fn_802F87D4(void*);
