@@ -1029,18 +1029,15 @@ s32 fn_80009128(const IdPair *arg0, s32 arg1) {
     }
     return arg0[0].unk4;
 }
-#pragma pop
+#pragma opt_loop_align off
 s32 fn_80009168(const IdPair *arg0, s32 arg1) {
     s32 i;
-
     for (i = 0; arg0[i].unk0 != -1; i++) {
-        if (arg1 == arg0[i].unk4) {
-            return arg0[i].unk0;
-        }
+        if (arg1 == arg0[i].unk4) return arg0[i].unk0;
     }
     return arg0[0].unk0;
 }
-
+#pragma opt_loop_align reset
 M2C_UNK fn_800091A8(void) {
 s32 fn_800093DC(void); s32 fn_80009614(void); s32 fn_800094F8(void);
 M2C_UNK fn_800A6BDC(s32,s32,Variant *);
@@ -1476,15 +1473,13 @@ default:return 0;
 s32 fn_80009C68(s32 arg0) {
     extern const IdEntry lbl_803B32F8[];
     s32 i;
-    s32 result;
 
     for (i = 0; i < 9; i++) {
         if (arg0 == lbl_803B32F8[i].a) {
             return lbl_803B32F8[i].b;
         }
     }
-    result = fn_80009C68(0);
-    return result;
+    fn_80009C68(0);
 }
 
 void fn_80009CB4(void) {
