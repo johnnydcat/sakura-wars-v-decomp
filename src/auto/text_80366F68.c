@@ -4236,7 +4236,6 @@ s32 fn_8036E2B0(void) {
     extern s32 lbl_805709F8;
     extern s32 lbl_805709FC;
     extern s32 lbl_80570A00;
-    s32 *ctx;
     void *obj;
     s32 mgr;
 
@@ -4245,26 +4244,28 @@ s32 fn_8036E2B0(void) {
     if (obj == NULL) {
         return 0;
     }
-    ctx = (s32 *) fn_80372F34(0x18);
-    if (ctx == NULL) {
-        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
-        M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
-        return 0;
+    {
+        s32 *ctx = (s32 *) fn_80372F34(0x18);
+        if (ctx == NULL) {
+            M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
+            M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
+            return 0;
+        }
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = (void *) fn_8036E17C;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 **, 0) = ctx;
+        M2C_FIELD(mgr, s32 *, 0x124) = 1;
+        ctx[2] = M2C_FIELD(mgr, s32 *, 0x120);
+        M2C_FIELD(mgr, s32 *, 0x184) = 1;
+        fn_80369F88((Struct80369F88 *) M2C_FIELD(mgr, s32 *, 0x180));
+        ctx[3] = M2C_FIELD(mgr, s32 *, 0x180);
+        ctx[0] = 0;
+        ctx[1] = 0;
+        ctx[4] = 0;
+        ctx[5] = 0;
+        lbl_805709F8 = 1;
+        lbl_805709FC = (s32) ctx;
+        lbl_80570A00 = 0;
     }
-    M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = (void *) fn_8036E17C;
-    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 **, 0) = ctx;
-    M2C_FIELD(mgr, s32 *, 0x124) = 1;
-    ctx[2] = M2C_FIELD(mgr, s32 *, 0x120);
-    M2C_FIELD(mgr, s32 *, 0x184) = 1;
-    fn_80369F88((Struct80369F88 *) M2C_FIELD(mgr, s32 *, 0x180));
-    ctx[3] = M2C_FIELD(mgr, s32 *, 0x180);
-    ctx[0] = 0;
-    ctx[1] = 0;
-    ctx[4] = 0;
-    ctx[5] = 0;
-    lbl_805709F8 = 1;
-    lbl_805709FC = (s32) ctx;
-    lbl_80570A00 = 0;
     return 1;
 }
 
@@ -8933,6 +8934,7 @@ s32 fn_803767F0(void *arg0, void *arg1) {
     return fn_80377D60(0, 0, sp28, sp8) <= M2C_FIELD(arg0, f32 *, 0x20) + M2C_FIELD(arg1, f32 *, 0x20);
 }
 
+#pragma optimization_level 4
 #pragma scheduling on
 #pragma opt_prologue on
 s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
