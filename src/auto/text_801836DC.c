@@ -20975,6 +20975,8 @@ void fn_801AF258(s32 arg0, s32 arg1) {
     }
 }
 
+#pragma push
+#pragma opt_common_subs off
 M2C_UNK fn_801AF384(s32 arg0, s32 arg1) {
     M2C_UNK fn_801605A4(void *, s32, s32, s32, s32);
     extern void *lbl_8056FF88;
@@ -20991,6 +20993,7 @@ M2C_UNK fn_801AF384(s32 arg0, s32 arg1) {
         }
     }
 }
+#pragma pop
 
 extern void *lbl_8056FF88;
 
@@ -21268,7 +21271,7 @@ void fn_801AF97C(void *arg0, s32 arg1) {
 #pragma global_optimizer off
 M2C_UNK fn_801AFA4C(void *arg0){
 M2C_UNK fn_8000D810(void*);void fn_801B4074(void*,s32,s32,s32);extern s32 lbl_8056FF68;
-void *second,*first,*node,*prev,*next,*actor,*p;f32 zero,damage,change;
+void *first,*second,*node,*prev,*next,*actor,*p;f32 damage,change;
 prev=0;node=M2C_FIELD(arg0,void**,0x88);
 first=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,M2C_FIELD(lbl_8056FF68,s32*,0x284),0);
 second=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,M2C_FIELD(lbl_8056FF68,s32*,0x288),0);
