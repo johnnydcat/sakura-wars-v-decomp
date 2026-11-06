@@ -1131,27 +1131,20 @@ void fn_8007BB54(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
+#pragma optimize_for_size on
 extern "C" void fn_8007BB70(void *arg0, VNode8007 *arg1) {
-    VNode8007 *cur;
-    VNode8007 *prev;
-
-    cur = M2C_FIELD(arg0, VNode8007 **, 0xC4);
-    prev = 0;
-    while (cur != 0) {
-        if (cur == arg1) {
-            if (prev == 0) {
-                M2C_FIELD(arg0, VNode8007 **, 0xC4) = M2C_FIELD(cur, VNode8007 **, 0xB0);
-            } else {
-                M2C_FIELD(prev, VNode8007 **, 0xB0) = M2C_FIELD(cur, VNode8007 **, 0xB0);
-            }
-            cur->destroy();
-            return;
-        }
-        prev = cur;
-        cur = M2C_FIELD(cur, VNode8007 **, 0xB0);
-    }
+ VNode8007 *cur = M2C_FIELD(arg0, VNode8007 **, 0xC4);
+ VNode8007 *prev = 0;
+ while (cur != 0) {
+ if (cur == arg1) {
+ if (prev == 0) M2C_FIELD(arg0, VNode8007 **, 0xC4) = M2C_FIELD(cur, VNode8007 **, 0xB0);
+ else M2C_FIELD(prev, VNode8007 **, 0xB0) = M2C_FIELD(cur, VNode8007 **, 0xB0);
+ cur->destroy(); return;
+ }
+ prev = cur; cur = M2C_FIELD(cur, VNode8007 **, 0xB0);
+ }
 }
-
+#pragma optimize_for_size reset
 extern "C" void fn_8036E2B0(void);
 extern "C" void fn_8036E3A4(void);
 extern "C" void fn_8036E4CC(s32,s32);
