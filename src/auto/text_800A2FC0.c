@@ -9254,6 +9254,7 @@ void fn_800B8F0C(void *arg0, void *arg1, s32 arg2) {
 
 #pragma use_lmw_stmw on
 #pragma dont_inline off
+#pragma global_optimizer off
 s32 fn_800B8F94(void *arg0, s32 arg1) {
 M2C_UNK fn_800177E8(void *,s32);
 s32 fn_8000F660(u32);
@@ -9308,6 +9309,7 @@ error:
 M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&0x7fffffff)|0x40000000;
 return (s32)arg0;
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
