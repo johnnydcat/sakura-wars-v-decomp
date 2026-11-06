@@ -8,6 +8,7 @@ static inline f32 Rate732D0(void) {
  return M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 }
 extern const f32 lbl_80573258, lbl_80573264;
+extern const f32 lbl_80573268,lbl_8057326C,lbl_80573270;
 typedef struct Flags61E40 { u32 reserved : 31; u32 active : 1; } Flags61E40;
 typedef struct ResourceUpdate64154 { u32 unk0, flags; u8 pad8[0x40]; s32 state; void *child; void **items; u32 count; s32 *keys; } ResourceUpdate64154;
 #pragma cplusplus on
