@@ -5074,6 +5074,7 @@ void fn_802C7420(s32 chan, s32 result) {
 
 #pragma push
 #pragma dont_inline off
+#pragma opt_propagation off
 void fn_802C7580(s32 arg0,s32 arg1) {
 f64 fn_80223C80(f64);f64 fn_80224500(f64);
 void fn_802CC980(s32,...);
@@ -5180,6 +5181,7 @@ fn_802CC980((s32)msg+0x218,M2C_FIELD(state,s16*,0x87a),M2C_FIELD(state,s16*,0x87
 fn_802CC980((s32)msg+0x240,state[0x881],state[0x880]);
 }
 }
+#pragma opt_propagation reset
 #pragma pop
 
 #pragma push
