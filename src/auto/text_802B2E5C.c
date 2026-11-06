@@ -1245,7 +1245,7 @@ void fn_802B4AF0(void) {
 }
 
 f32 fn_802B4B00(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
-    M2C_UNK fn_802B4C60();
+    M2C_UNK fn_802B4C60(void *, void *, void *, s32);
     extern const f32 lbl_80575244;
     char *str;
     f32 w;
