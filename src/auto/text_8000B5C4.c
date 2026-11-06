@@ -1,6 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 extern u8 lbl_803E7510[];
+extern void *lbl_8056FD70;
 #pragma push
 #pragma pool_data on
 u8 lbl_8043BB28[0x18];
