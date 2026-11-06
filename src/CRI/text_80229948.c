@@ -9239,6 +9239,7 @@ void fn_80242D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80244CD8();
 }
 
+#pragma global_optimizer off
 void fn_80242DE4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
@@ -9281,6 +9282,7 @@ cb=M2C_FIELD(arg0,void(**)(s32,s32),0x38);
 if(cb) cb(M2C_FIELD(arg0,s32*,0x3C),-3);
 }
 }
+#pragma global_optimizer reset
 
 void fn_80243010(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80244C90();
@@ -22421,12 +22423,12 @@ s32 fn_8027BD80(s32 arg0) {
     void *p;
     s32 (*fn)(void *, s32);
 
-    ret = 0;
     if (fn_8027E748(arg0, 5) != 0 && fn_80280CE4(arg0, 6) != 0) {
         ret = 1;
     } else if (fn_8027E748(arg0, 6) != 0 && fn_80280CE4(arg0, 7) != 0) {
         ret = 1;
     } else {
+        ret = 0;
         for (i = 0; i < 8; i++) {
             if (fn_802709D8(arg0, i) != 0) {
                 ret = 1;
@@ -22442,7 +22444,8 @@ s32 fn_8027BD80(s32 arg0) {
         p = M2C_FIELD(obj, void **, 0x13CC);
         fn = M2C_FIELD(*(void **) p, s32 (**)(void *, s32), 0x24);
         v = fn(p, 1);
-        if (v >= M2C_FIELD(obj, s32 *, 0x13D4) * 0x50 / 100 || v >= fn_8027E748(arg0, 0x46)) {
+        ret = v >= M2C_FIELD(obj, s32 *, 0x13D4) * 0x50 / 100 || v >= fn_8027E748(arg0, 0x46);
+        if (ret != 0) {
             return 1;
         }
     }
@@ -22458,8 +22461,7 @@ s32 fn_8027BD80(s32 arg0) {
     fn_8027F368((void *) arg0, &spC, &sp8);
     a = M2C_FIELD(arg0, s32 *, 0x1020);
     b = M2C_FIELD(arg0, s32 *, 0x1024);
-    fn_8027E748(arg0, 0x45);
-    if (fn_80286470(spC, sp8, a - ((s32 (*)(s32, s32)) fn_802865DC)(b, 0xF4240), b) != 0) {
+    if (fn_80286470(spC, sp8, a - fn_802865DC(fn_8027E748(arg0, 0x45), b, 0xF4240), b) != 0) {
         return 1;
     }
     return 0;
@@ -30654,8 +30656,8 @@ u32 len,i;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
 if(M2C_FIELD(arg0,s32*,0x24)>=16) return -1;
 if(!arg1) { fn_8023FBE8(lbl_803CD608+0xDA); return -1; }
-entry=arg0+M2C_FIELD(arg0,s32*,0x1C)*32;
 prev=M2C_FIELD((u8*)arg0+((M2C_FIELD(arg0,s32*,0x1C)+15)%16)*32,s32*,0x38);
+entry=arg0+M2C_FIELD(arg0,s32*,0x1C)*32;
 id=prev==0x7FFFFFFF ? 0 : prev+1;
 M2C_FIELD(entry,s32*,0x38)=id;
 M2C_FIELD(entry,s32*,0x3C)=arg1;
