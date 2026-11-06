@@ -124,6 +124,7 @@ static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
 #pragma scheduling off
 #pragma global_optimizer on
 #pragma peephole on
+#pragma opt_strength_reduction off
 s32 EXIGetID(s32 chan,s32 dev,u32 *id) {
 extern u8 Ecb_804E6320[]; extern s32 IDSerialPort1_80570590;
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
@@ -135,9 +136,9 @@ exi=Ecb_804E6320+(chan<<6);
 if(chan==0 && (u32)dev==2 && IDSerialPort1_80570590){*id=IDSerialPort1_80570590;return 1;}
 if(chan<2 && dev==0){
  if(!__EXIProbe(chan))return 0;
- if(M2C_FIELD(exi,s32*,0x20)==M2C_FIELD((u8*)(0x80000000U+(chan<<2)),s32*,0x30C0)){*id=M2C_FIELD(exi,u32*,0x1C);return M2C_FIELD(exi,s32*,0x20);}
+ if(M2C_FIELD(exi,s32*,0x20)==M2C_FIELD((u8*)((chan<<2) + (u8*)0x80000000),s32*,0x30C0)){*id=M2C_FIELD(exi,u32*,0x1C);return M2C_FIELD(exi,s32*,0x20);}
  if(!EXIAttachInternal(chan,0))return 0;
- time=M2C_FIELD((u8*)(0x80000000U+(chan<<2)),s32*,0x30C0);
+ time=M2C_FIELD((u8*)((chan<<2) + (u8*)0x80000000),s32*,0x30C0);
 }
 level=OSDisableInterrupts();
 err=!EXILock(chan,dev,(s32)((chan<2 && dev==0)?UnlockedHandler:NULL));
@@ -150,7 +151,7 @@ if(!err){
  err|=!EXIDeselect(chan);
  }
  {
- s32 inner=OSDisableInterrupts();s32 count;void (*callback)(s32,s32);
+ void (*callback)(s32,s32);s32 count;s32 inner=OSDisableInterrupts();
  if(!(M2C_FIELD(exi,volatile u32*,0xC)&0x10)){OSRestoreInterrupts(inner);}
  else {
  M2C_FIELD(exi,volatile u32*,0xC)&=~0x10;
@@ -171,7 +172,7 @@ if(chan<2 && dev==0){
  else{M2C_FIELD(exi,volatile u32*,0xC)&=~8;__OSMaskInterrupts(0x500000U>>(chan*3));OSRestoreInterrupts(inner);}
  }
  level=OSDisableInterrupts();
- err|=time!=M2C_FIELD((u8*)(0x80000000U+(chan<<2)),s32*,0x30C0);
+ err|=time!=M2C_FIELD((u8*)((chan<<2) + (u8*)0x80000000),s32*,0x30C0);
  if(!err){M2C_FIELD(exi,u32*,0x1C)=*id;M2C_FIELD(exi,s32*,0x20)=time;}
  OSRestoreInterrupts(level);
  if(err)return 0;
