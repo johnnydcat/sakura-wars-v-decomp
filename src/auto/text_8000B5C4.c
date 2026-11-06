@@ -1,5 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern const f32 lbl_80570F64, lbl_80570F68;
+extern const char lbl_803B77F0[];
 extern const Vec4Init8000FD50_dummy_placeholder;
 typedef struct Names8006C694 { const char *names[6]; } Names8006C694;
 typedef struct Params8006C694 { u32 kind; f32 values[6]; u32 flags; } Params8006C694;
