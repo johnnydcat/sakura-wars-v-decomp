@@ -3883,6 +3883,7 @@ void fn_8031F890(void *arg0, void *arg1) {
         M2C_FIELD(arg0, s32 *, 0x7C) = r + 1;
     }
 }
+#pragma dont_inline reset
 
 #pragma cplusplus on
 #pragma opt_common_subs off
