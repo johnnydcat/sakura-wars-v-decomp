@@ -4212,17 +4212,19 @@ void fn_800F66E4(u8 *arg0) {
             }
         }
         idx = fn_800F4C0C(*(u8 **)(arg0 + 0x2C));
-        if (*(f32 *)(arg0 + 0x38) < ((f32 *)(*(u8 **)(*(u8 **)(arg0 + 0x2C) + 0x238) + 0x32C))[idx]) {
+        if (((f32 *)(*(u8 **)(*(u8 **)(arg0 + 0x2C) + 0x238) + 0x32C))[idx] > *(f32 *)(arg0 + 0x38)) {
             break;
         }
         (*(s32 *)(arg0 + 0x34))++;
     }
     case 0x65:
     case 0x3E8:
-    done:
+    done: {
+        u32 flags = *(u32 *)(arg0 + 4);
         *(s32 *)(arg0 + 0x34) = 0x3E9;
-        *(u32 *)(arg0 + 4) = *(u32 *)(arg0 + 4) | 0x08000000;
+        *(u32 *)(arg0 + 4) = flags | 0x08000000;
         break;
+    }
     }
     if ((*(u32 *)(*(u8 **)((u8 *)lbl_8056FFC8 + 0x5C) + 0x18) & 0x0ED00000) == 0x0ED00000) {
         step = lbl_80572420;
@@ -33686,7 +33688,6 @@ extern "C" void fn_8013BD84(void *arg0) {
 }
 
 #pragma global_optimizer off
-#pragma peephole off
 extern "C" void fn_8013BEE8(void *arg0) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
