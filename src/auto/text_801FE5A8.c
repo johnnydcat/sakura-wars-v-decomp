@@ -42,7 +42,7 @@ obj=M2C_FIELD(arg0,VChild**,100); g=obj->get(); lbl_80570034=fn_800B4718(&g)!=0;
 fn_80017824(arg0,0);if(arg1>0)fn_80017884(arg0);
 } return arg0; }
 #pragma cplusplus reset
-void fn_801FF160(void) {
+void fn_801FF160(void *arg0) {
 
 }
 
