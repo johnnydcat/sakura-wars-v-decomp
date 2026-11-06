@@ -2323,7 +2323,7 @@ s32 fn_802EB744(void) {
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 c0,c1,c2,bhi; s32 hi; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,s16*,2)=12; M2C_FIELD(p,s16*,4)=0;
+ M2C_FIELD(p,s16*,4)=0; M2C_FIELD(p,s16*,2)=12;
  hi=a>>8;bhi=b>>8;c2=c[2]; p[8]=3; c1=c[1]; p[9]=4; c0=c[0]; p[10]=9;
  p[11]=a;p[12]=hi;p[13]=b;p[14]=bhi;
  p[15]=c2;p[16]=c1;p[17]=c0;p[18]=d;p[19]=e;
@@ -2378,15 +2378,15 @@ u8 fn_802EC248(void *arg0) {
 u8 fn_802EC2E8(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
- void *p=fn_802D5BC0(2);
+ BteCommandHeader *p=fn_802D5BC0(2);
  if(!p)return 0;
- M2C_FIELD(p,u16*,2)=5;
- M2C_FIELD(p,u16*,4)=0;
- M2C_FIELD(p,u8*,8)=27;
- M2C_FIELD(p,u8*,9)=4;
- M2C_FIELD(p,u8*,10)=2;
- M2C_FIELD(p,u8*,11)=arg0;
- M2C_FIELD(p,u8*,12)=arg0>>8;
+ p->len=5;
+ p->offset=0;
+ p->data[0]=27;
+ p->data[1]=4;
+ p->data[2]=2;
+ p->data[3]=arg0;
+ p->data[4]=arg0>>8;
  fn_802E96E8(p);
  return 1;
 }
@@ -2519,13 +2519,16 @@ s32 fn_802ECA8C(s32 arg0, u16 arg1) {
     return 1;
 }
 
+#pragma push
+#pragma global_optimizer on
+#pragma optimization_level 4
 s32 fn_802ECD38(u8 b) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     BteCommandHeader *p = fn_802D5BC0(2);
     if (!p) return 0;
-    p->offset = 0;
     p->len = 4;
+    p->offset = 0;
     p->data[0] = 0xA;
     p->data[1] = 0xC;
     p->data[2] = 1;
@@ -2533,7 +2536,6 @@ s32 fn_802ECD38(u8 b) {
     fn_802E96E8(p);
     return 1;
 }
-
 #pragma pop
 void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
     void fn_802E96E8(void *);
@@ -4749,3 +4751,27 @@ void fn_802E7454(s32 arg0) {
  }
  }
 }
+#pragma dont_inline on
+void fn_802DF158(void) {
+ s32 fn_802F35CC(u16,u8);
+ u8 *p; u32 i;
+ p=lbl_804D8ED8+0x34;
+ for(i=0;i<4;i++,p+=0x11C) if(p[0x119]) fn_802F35CC(M2C_FIELD(p,u16 *,0),3);
+}
+void fn_802DEA70(u8 *arg0) {
+ extern u8 lbl_804D8CA8[];
+ M2C_UNK memset(void *,s32,s32);
+ u8 saved;
+ if(arg0[0x16]!=255) lbl_804D8CA8[0x214+arg0[0x16]]=16;
+ saved=arg0[0x12];
+ fn_802D9560((void **)(arg0+4));
+ memset(arg0,0,0x20);
+ arg0[0x12]=saved; arg0[0x1C]=1; arg0[0x16]=255;
+}
+void *fn_802E0E18(void *arg0) {
+ u8 *p; s32 i;
+ p=lbl_804D8ED8+0x1F30;
+ for(i=0;i<16;i++,p+=0x88) if((p[0x76]&0x80) && M2C_FIELD(p,u16 *,0x18)==(u32)arg0) return p;
+ return 0;
+}
+#pragma dont_inline reset
