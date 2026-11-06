@@ -2380,7 +2380,7 @@ s32 fn_802E13A0(u8 arg0,u8 arg1) {
  return 0;
 }
 
-void fn_802E18EC(u8 *arg0) {
+void fn_802E18EC(u8 *arg0,s32 arg1) {
  void fn_802D8D90(void *,s16,s32);
  void fn_802ECB20(void);
  s32 fn_802ED5DC(void);
@@ -4544,15 +4544,15 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
 void fn_802ED07C(void *arg0, void *arg1) {
  s32 strlen(const char *);
  void fn_802E96E8(void *);
- BteCommandHeader *p=arg0; u8 *name=arg1;
+ u8 *p=arg0; char *name=arg1;
  u16 length;
  u8 *out;
  s32 i;
- length=strlen((const char *)name)+1;
- p->len=0xFB;
- p->offset=0;
- out=p->data;
- *out++=0x13;*out++=0xC;*out++=0xF8;
+ length=strlen(name)+1;
+ M2C_FIELD(p,u16 *,2)=0xFB;
+ M2C_FIELD(p,u16 *,4)=0;
+ p[8]=0x13;p[9]=0xC;p[10]=0xF8;
+ out=p+11;
  for(i=0;i<length;i++) *out++=name[i];
  fn_802E96E8(p);
 }
@@ -8068,8 +8068,7 @@ extern u8 lbl_8041FA20[];
 u16 count; u8 len; u16 i; u8 *p;
 p=arg1+8; i=M2C_FIELD(arg0,u16*,0x46C);
 count=i+(u16)((arg1[6]<<8)+arg1[7]);
-M2C_FIELD(arg0,u16*,0x46C)=count;
-if(!count){
+if(!(M2C_FIELD(arg0,u16*,0x46C)=count)){
 if(lbl_804DCBA0[0x4630]>=2U)fn_802D8780((void*)0xA0001,lbl_8041FA20);
 fn_80300DD4(arg0,0xFFF0);return;
 }
