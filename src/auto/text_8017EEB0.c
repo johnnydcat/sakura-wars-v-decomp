@@ -429,6 +429,7 @@ fn_8009AE54((u8*)arg0+0x29C,&a);
 if (&a.obj != NULL) { obj=a.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } }
 }
 
+#pragma function_align 4
 void fn_8017FFF8(void *arg0) {
     typedef struct {
         s32 f0;
@@ -442,20 +443,15 @@ void fn_8017FFF8(void *arg0) {
     extern void *lbl_8056FFBC;
     Tmp v;
     void *obj;
-    void **p;
     s32 count;
     s32 total;
     u32 i;
-    u32 n;
 
     total = 0;
-    n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
-    p = (void **) ((char *) lbl_8056FFBC + 0x228);
-    for (i = 0; i < n; i++) {
-        if (M2C_FIELD(*p, s32 *, 0x48) == 1) {
+    for (i = 0; i < M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4); i++) {
+        if (M2C_FIELD(((void **) ((char *) lbl_8056FFBC + 0x228))[i], s32 *, 0x48) == 1) {
             total++;
         }
-        p++;
     }
     v.ptr = NULL;
     v.f0 = total;
@@ -477,7 +473,7 @@ void fn_8017FFF8(void *arg0) {
         }
     }
 }
-
+#pragma function_align reset
 void fn_801800C4(void *arg0) {
     M2C_UNK fn_8009AE54(void *, void *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
