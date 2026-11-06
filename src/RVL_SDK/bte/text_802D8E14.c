@@ -2346,17 +2346,14 @@ void fn_802DFF84(void *arg0) {
  }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma dont_inline off
 u32 fn_802DFFE0(void *arg0) {
 s32 fn_8021864C(void *,void *,s32);
 u16 mask;
 u32 i, result;
 u8 *p;
-for(i=0,p=lbl_804D8ED8+0x34;i<4;i++,p+=0x11c) {
-if(p[0x119] && fn_8021864C(p+8,arg0,6)==0) goto found;
-}
-p=0;
-found:
+p=BtmFindConnection802DFC58(arg0);
 mask=0;result=0;
 if(p) mask=*(u16*)(p+2);
 else if(fn_8021864C(lbl_804D8ED8+0x630,arg0,6)==0) mask=*(u16*)(lbl_804D8ED8+0x654);
