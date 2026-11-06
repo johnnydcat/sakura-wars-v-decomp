@@ -1,10 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-static inline void ClearSlot19DB58(s32 *slot, s32 value) { if (*slot != 0) *slot = value; }
-#pragma pop
+
 #include "ActorSpawnVt.h"
 s32 fn_801CD344(s32, s32);
 void *fn_801CC8E8(void *, void *, const char *, s32);
