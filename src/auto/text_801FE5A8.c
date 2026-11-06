@@ -177,6 +177,7 @@ extern "C" void fn_801FED8C(void *arg0) {
     }
 }
 
+#pragma pop
 #pragma cplusplus reset
 void fn_801FF160(void *arg0) {
 
