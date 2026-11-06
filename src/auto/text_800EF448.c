@@ -8849,11 +8849,7 @@ void fn_800FD644(void *arg0, s32 arg1) {
         M2C_FIELD(p, f32 *, 0xC0) = q.y;
         M2C_FIELD(p, f32 *, 0xC4) = q.z;
         M2C_FIELD(p, f32 *, 0xC8) = q.w;
-        a = M2C_FIELD(p, s32 *, 0xA4) | 0x02000000;
-        b = M2C_FIELD(p, s32 *, 0xB0) | 0x40;
-        M2C_FIELD(p, void **, 0xEC) = 0;
-        M2C_FIELD(p, s32 *, 0xA4) = a;
-        M2C_FIELD(p, s32 *, 0xB0) = b;
+        SetActorFlagsFD644(p, 0);
     }
 }
 #pragma pop
@@ -18028,12 +18024,15 @@ void fn_8010EA5C(void *arg0) {
 }
 #pragma opt_common_subs reset
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
- s32 fn_801C8284(void *, s32);
- switch(arg1) {
- case 10: return 0;
- case 11: return 0;
- default: return fn_801C8284(arg0,arg1);
- }
+    s32 fn_801C8284(void *, s32);
+
+    switch (arg1) {
+    case 10:
+        return 0;
+    case 11:
+        return 0;
+    }
+    fn_801C8284(arg0, arg1);
 }
 #pragma global_optimizer reset
 void fn_8010ED2C(s32 arg0, s32 arg1) {
@@ -28211,6 +28210,7 @@ void *fn_801247D4(void *arg0) {
     }
     return arg0;
 }
+#pragma opt_propagation reset
 
 #pragma cplusplus on
 extern "C" void fn_80124870(void *arg0) {
