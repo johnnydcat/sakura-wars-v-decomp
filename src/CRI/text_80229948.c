@@ -23211,20 +23211,20 @@ s32 fn_8025C3FC(void *arg0) {
 #pragma use_lmw_stmw on
 s32 fn_8025C5A4(u16 *p) {
 s32 i;
-for(i=0;i<4;i++) *p++=0xa207;
-for(i=0;i<4;i++) *p++=0x9207;
-for(i=0;i<4;i++) *p++=0x8a07;
-for(i=0;i<4;i++) *p++=0x8607;
+for(i=0;i<4;i++) *p++=-24057;
+for(i=0;i<4;i++) *p++=-28153;
+for(i=0;i<4;i++) *p++=-30201;
+for(i=0;i<4;i++) *p++=-31225;
 for(i=0;i<4;i++) *p++=0x6107;
 for(i=0;i<4;i++) *p++=0x5107;
 for(i=0;i<4;i++) *p++=0x4907;
 for(i=0;i<4;i++) *p++=0x4507;
-for(i=0;i<8;i++) *p++=0xff06;
-for(i=0;i<8;i++) *p++=0xc306;
+for(i=0;i<8;i++) *p++=-250;
+for(i=0;i<8;i++) *p++=-15610;
 for(i=0;i<8;i++) *p++=0x2406;
 for(i=0;i<8;i++) *p++=0x1806;
-for(i=0;i<16;i++) *p++=0xbe05;
-for(i=0;i<16;i++) *p++=0x8205;
+for(i=0;i<16;i++) *p++=-16891;
+for(i=0;i<16;i++) *p++=-32251;
 for(i=0;i<16;i++) *p++=0x7d05;
 for(i=0;i<16;i++) *p++=0x4105;
 for(i=0;i<16;i++) *p++=0x3805;
@@ -38127,13 +38127,17 @@ void fn_80288144(void *arg0, s32 lo, s32 hi, u8 *work) {
 }
 
 extern const f32 lbl_803D2504[];
-void fn_80288474(void *arg0, s32 lo, s32 hi, u8 *buf) {
+void fn_80288474(void *arg0, s32 arg1, s32 arg2, u8 *buf) {
     s32 *out = (s32 *)buf;
-    s32 *tbl = out + 0x100;
-    u8 *idx = (u8 *)(tbl + 0x100);
+    u8 *idx;
+    s32 *tbl;
     s32 i;
     u32 step;
+    u32 lo = arg1;
+    u32 hi = arg2;
 
+    tbl = out + 0x100;
+    idx = (u8 *)(tbl + 0x100);
     for (i = 0; i < 16; i++) {
         idx[i] = 0;
     }
@@ -38143,10 +38147,10 @@ void fn_80288474(void *arg0, s32 lo, s32 hi, u8 *buf) {
     for (i = 236; i < 256; i++) {
         idx[i] = 0xFF;
     }
-    if (hi == (s32)0x80000000) {
+    if (hi == 0x80000000) {
         hi = 0x7FFFFFFF;
     }
-    if (lo == (s32)0x80000000) {
+    if (lo == 0x80000000) {
         lo = 0x7FFFFFFF;
     }
     for (i = 0; i < 9; i++) {
@@ -38160,9 +38164,8 @@ void fn_80288474(void *arg0, s32 lo, s32 hi, u8 *buf) {
             tbl[i] = lo;
         }
     } else {
-        step = (u32)(hi - lo) / 207;
         for (i = 17; i < 224; i++) {
-            tbl[i] = lo + (i - 17) * step;
+            tbl[i] = lo + (i - 17) * ((hi - lo) / 207);
         }
     }
     for (i = 224; i < 240; i++) {
