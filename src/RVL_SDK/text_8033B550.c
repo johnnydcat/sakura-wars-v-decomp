@@ -7870,6 +7870,7 @@ void DMAErrorHandler(u16 error, void *context, ...) {
 
 typedef struct { char text[0x230]; } CacheMsgPool;
 
+#pragma dont_inline on
 void __OSCacheInit(void) {
     extern char lbl_80427ED8[];
     void DBPrintf(const char *, ...);
@@ -7918,7 +7919,7 @@ void __OSCacheInit(void) {
     OSSetErrorHandler(1, DMAErrorHandler);
     DBPrintf(msg->text + 0x204);
 }
-
+#pragma dont_inline reset
 f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
 if (M2C_FIELD(context,u16*,0x1A2)&1) {
 value=M2C_FIELD(context,f64*,0x98);
@@ -11721,7 +11722,7 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     return 0;
 }
 
-static u32 StateFlagsCheckSum(u32 *state) {
+static inline u32 StateFlagsCheckSum(u32 *state) {
     u32 *ptr = state + 1;
     u32 checkSum = 0;
     int i;
