@@ -1,5 +1,9 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma sdata_threshold 0
+extern s32 lbl_80471D8C;
+#pragma pop
 extern s32 lbl_80454BF0[];
 #pragma push
 #pragma sdata_threshold 0
