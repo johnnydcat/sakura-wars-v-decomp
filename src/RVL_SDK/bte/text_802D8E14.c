@@ -753,6 +753,7 @@ void fn_802DA598(void) {
 }
 
 #pragma global_optimizer off
+#pragma scheduling 750
 void fn_802DA750(void) {
  s32 fn_802E3754(s32);
  s32 fn_802DFB14(void *);
@@ -779,11 +780,13 @@ void fn_802DA750(void) {
   return;
  }
  M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
- if((p=fn_802D5A20(0x110))!=0) {
+ p=fn_802D5A20(0x110);
+ if(p) {
   *p=0x207;
   fn_802D92C0((s32)p);
  }
 }
+#pragma scheduling reset
 #pragma global_optimizer reset
 void fn_802DA830(s16 arg0){
  s16 *fn_802D5A20(s32);
@@ -935,6 +938,7 @@ void fn_802DB35C(u8 *arg0) {
 #pragma scheduling reset
 }
 
+#pragma dont_inline on
 s32 fn_802DB3C8(u8 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8) {
  extern u8 lbl_804D8AC8[],lbl_8041AAAC[];
  u8 *state=lbl_804D8AC8;
@@ -951,7 +955,7 @@ s32 fn_802DB3C8(u8 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s
  }while(i<5);
  return result;
 }
-
+#pragma dont_inline reset
 void fn_802DB7EC(void *arg0) {
  extern u8 lbl_804D8B74[];
  extern const u8 lbl_805753D0[8];
@@ -2272,12 +2276,16 @@ void *memcpy(void*,const void*,u32);
 u8 data[6]; void *buffer; s32 len=6; u8 *p=data;
 buffer=fn_802D5BC0(2);
 if(buffer) {
-switch(arg0) {
-case 1: memcpy(p,arg1,3);memcpy(data+3,arg1+3,3);break;
-case 2: p=arg1;break;
-case 0: len=0;break;
-default:return 5;
-}
+if(arg0==1) goto copy;
+if(arg0>=1) { if(arg0>=3) goto invalid; goto direct; }
+if(arg0>=0) goto empty;
+goto invalid;
+copy:
+memcpy(p,arg1,3);memcpy(data+3,arg1+3,3);goto send;
+direct: p=arg1;goto send;
+empty: len=0;goto send;
+invalid: return 5;
+send:
 lbl_804D8ED8[0x1844]=1;
 fn_802ECB7C(buffer,1,arg0,p,len);
 return 1;
@@ -3037,6 +3045,37 @@ s32 fn_802EC3E0(u32 a) {
  p->len=5;p->offset=0;
  *out++=0x1F;*out++=4;*out++=2;*out++=a;*out++=a>>8;
  fn_802E96E8(p);return 1;
+}
+
+void fn_802EC558(void *arg0, u8 *arg1, u32 arg2, u32 arg3, s16 arg4, u16 arg5, u8 arg6, u16 arg7) {
+ void fn_802E96E8(void *);
+ M2C_FIELD(arg0,u16 *,2)=24;
+ M2C_FIELD(arg0,u16 *,4)=0;
+ M2C_FIELD(arg0,u8 *,8)=0x29;
+ M2C_FIELD(arg0,u8 *,9)=4;
+ M2C_FIELD(arg0,u8 *,10)=21;
+ M2C_FIELD(arg0,u8 *,11)=arg1[5];
+ M2C_FIELD(arg0,u8 *,12)=arg1[4];
+ M2C_FIELD(arg0,u8 *,13)=arg1[3];
+ M2C_FIELD(arg0,u8 *,14)=arg1[2];
+ M2C_FIELD(arg0,u8 *,15)=arg1[1];
+ M2C_FIELD(arg0,u8 *,16)=arg1[0];
+ M2C_FIELD(arg0,u8 *,17)=arg2;
+ M2C_FIELD(arg0,u8 *,18)=arg2 >> 8;
+ M2C_FIELD(arg0,u8 *,19)=arg2 >> 16;
+ M2C_FIELD(arg0,u8 *,20)=arg2 >> 24;
+ M2C_FIELD(arg0,u8 *,21)=arg3;
+ M2C_FIELD(arg0,u8 *,22)=arg3 >> 8;
+ M2C_FIELD(arg0,u8 *,23)=arg3 >> 16;
+ M2C_FIELD(arg0,u8 *,24)=arg3 >> 24;
+ M2C_FIELD(arg0,u8 *,25)=arg4;
+ M2C_FIELD(arg0,u8 *,26)=arg4 >> 8;
+ M2C_FIELD(arg0,u8 *,27)=arg5;
+ M2C_FIELD(arg0,u8 *,28)=arg5 >> 8;
+ M2C_FIELD(arg0,u8 *,29)=arg6;
+ M2C_FIELD(arg0,u8 *,30)=arg7;
+ M2C_FIELD(arg0,u8 *,31)=arg7 >> 8;
+ fn_802E96E8(arg0);
 }
 
 void fn_802EC640(u8 *p,u8 *a,u8 b) {
