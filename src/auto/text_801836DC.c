@@ -498,10 +498,6 @@ static inline s32 Unk0Ready(void) {
     return var_r3;
 }
 
-static inline f32 MaxF(f32 a, f32 b) {
-    return a > b ? a : b;
-}
-
 static inline f32 Lerp(f32 from, f32 to, f32 t) {
     return t * (to - from) + from;
 }
@@ -1541,7 +1537,7 @@ void fn_801855E0(void *arg0) {
             obj = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
             if (obj != NULL) {
                 index = (M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) * 0x28;
-                elem = (u8 *) M2C_FIELD(obj, u8 **, 0x40) + index;
+                elem = ScriptElemBase855E0(obj) + index;
             } else {
                 elem = NULL;
             }
@@ -4340,24 +4336,22 @@ void *fn_8018F848(void *arg0) {
     void *p;
     s32 sel;
     s32 v;
-    s32 zero;
     f32 d;
 
-    fn_801BE204(arg0);
-    zero = 0;
+    fn_801BE204();
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_804055F0;
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_804055F0 + 0x38;
     M2C_FIELD(arg0, s32 *, 0) = 0x554B5441;
-    M2C_FIELD(arg0, s32 *, 0x60) = zero;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, f32 *, 0x64) = lbl_805733D8;
     M2C_FIELD(arg0, void **, 0x68) = NULL;
     M2C_FIELD(arg0, void **, 0x78) = NULL;
     M2C_FIELD(arg0, void **, 0x74) = NULL;
     M2C_FIELD(arg0, s32 *, 0x70) = -1;
-    M2C_FIELD(arg0, s32 *, 0x80) = zero;
-    M2C_FIELD(arg0, s32 *, 0x7C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x84) = zero;
-    p = ((void *(*)(s32, s32, s32, s32)) fn_800A6B60)(zero, 0x554B5441, (s32)(lbl_804055F0 + 0x38), (s32)lbl_804055F0);
+    M2C_FIELD(arg0, s32 *, 0x80) = 0;
+    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x84) = 0;
+    p = ((void *(*)(s32, s32, s32, s32)) fn_800A6B60)(0, 0x554B5441, (s32)(lbl_804055F0 + 0x38), (s32)lbl_804055F0);
     M2C_FIELD(p, u32 *, 0x18) |= 0x0EF08000;
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 1) {
         sel = M2C_FIELD(lbl_8056FF68, s32 *, 0x30);
@@ -6200,11 +6194,11 @@ extern "C" void fn_8019667C(void *arg0) {
 extern s32 lbl_8056FF68;
 extern const f32 lbl_80573488,lbl_8057348C,lbl_80573490;
 u8 mat[0x30]; Vec4Copy v;
-void *p,*q; s32 kind,valid,type; u32 flags;
+void *p,*q; s32 kind,type,valid; u32 flags;
 fn_803ABC68();
 flags=M2C_FIELD(arg0,u32*,0x48);
 if(!(flags&3)){
-if(!(M2C_FIELD(arg0,u32*,4)&0x20000000)){
+if(!(M2C_FIELD(arg0,s32*,4)&0x20000000)){
 Actor_MarkStarted(arg0);
 if(!(flags&0x11)){
 M2C_FIELD(arg0,ActorVt**,0x4C)->v44(6,1,-1);
@@ -6214,7 +6208,7 @@ fn_801A0C20(M2C_FIELD(p,s32*,0x48),8,0,1,-1,lbl_80573488);
 }
 p=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x80):NULL;
 if(p){
-valid=1;type=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x3B8);
+type=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x3B8);valid=1;
 if(type==0)goto k0;if(type==1)goto k1;if(type==2)goto k2;if(type==3)goto k3;if(type==4)goto k4;
 goto kinvalid;
 k0:kind=0;goto kdone;k1:kind=1;goto kdone;k2:kind=2;goto kdone;k3:kind=3;goto kdone;k4:kind=6;goto kdone;
