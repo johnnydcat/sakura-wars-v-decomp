@@ -16,6 +16,7 @@ typedef struct {
 } Obj800EF3E4;
 typedef struct { u8 pad[8]; Vec800EF3E4 v; } Ent800EF3E4;
 
+static inline void InitEntriesEF3E4(Ent800EF3E4 *, Vec800EF3E4, Vec800EF3E4, Vec800EF3E4);
 static inline void Vec800EF3E4_copy(Vec800EF3E4 *dst, const Vec800EF3E4 *src) {
     dst->x = src->x;
     dst->y = src->y;
