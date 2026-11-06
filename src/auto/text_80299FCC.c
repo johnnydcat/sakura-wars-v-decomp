@@ -2,8 +2,6 @@
 #include "common.h"
 #pragma cplusplus on
 struct SeqCommandParser {
- virtual void slot0();
- virtual void slot1();
  virtual void command(void *, s32, s32, s32);
  virtual void note(void *, s32, s32, s32, s32);
 };
