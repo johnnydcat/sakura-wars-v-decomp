@@ -2160,6 +2160,25 @@ u8 fn_802C5290(void) {
     return temp_r31;
 }
 
+void fn_802C52D0(u32 arg0) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts();
+    extern u8 lbl_80570377;
+    u32 v;
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    v = arg0;
+    if (arg0 == 0) {
+        v = 0;
+    }
+    if (arg0 >= 0x7F) {
+        v = 0x7F;
+    }
+    lbl_80570377 = v;
+    OSRestoreInterrupts(level);
+}
+
 s32 fn_802C5460(s32 chan) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
