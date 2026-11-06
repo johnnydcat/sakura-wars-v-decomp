@@ -1133,8 +1133,9 @@ void fn_80369160(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg5) {
  TexturedQuadVertex v[4];
  f32 width,height;
  s32 h,w;
- s32 savedFlags,savedMode;
+ s32 savedFlags;
  s32 mode,flags;
+ s32 savedMode;
  void *state;
  width=M2C_FIELD(arg0,f32*,0x218)*fn_80381588(M2C_FIELD(arg5,u32*,12));
  height=M2C_FIELD(arg0,f32*,0x218)*fn_80381588(M2C_FIELD(arg5,u32*,16));
@@ -1161,6 +1162,7 @@ void fn_80369160(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg5) {
  flags=M2C_FIELD(arg0,s32*,0x220);
  fn_80362BB0(arg0);
  state=M2C_FIELD(arg0,void**,0x120);
+ M2C_FIELD(state,u8*,0x4D)&=0xF8;
  ((QuadRenderFlags*)state)->mode=flags;
  fn_803629C0(arg0,M2C_FIELD(arg5,s32*,0x24));
  fn_80362428(v,4,M2C_FIELD(arg0,s32*,0x21C));
@@ -1168,6 +1170,7 @@ void fn_80369160(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,void *arg5) {
  M2C_FIELD(M2C_FIELD(arg0,void**,0x120),u8*,0x4C)=savedMode;
  fn_80362BB0(arg0);
  state=M2C_FIELD(arg0,void**,0x120);
+ M2C_FIELD(state,u8*,0x4D)&=0xF8;
  ((QuadRenderFlags*)state)->mode=savedFlags;
 }
 
