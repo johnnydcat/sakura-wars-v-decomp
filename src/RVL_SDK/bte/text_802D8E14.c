@@ -936,7 +936,7 @@ void fn_802DBEAC(void) {
     M2C_UNK memset(void *, s32, s32);
     void fn_802DBF2C(void);
     void fn_802DC62C(void);
-    void fn_802E46A0(s32, void *, void *);
+    s32 fn_802E46A0(u8, u8 *, void *);
     memset(lbl_804D8C78, 0, 0x2E);
     if (lbl_8056F6B8[1]) {
         fn_802D8F08((s32)fn_802DBF2C);
@@ -945,7 +945,7 @@ void fn_802DBEAC(void) {
 }
 #pragma dont_inline reset
 void fn_802DBF14(void) {
-    void fn_802E46A0(s32, void *, void *);
+    s32 fn_802E46A0(u8, u8 *, void *);
     fn_802E46A0(4, lbl_804D8B74 + 0x95, 0);
 }
 
