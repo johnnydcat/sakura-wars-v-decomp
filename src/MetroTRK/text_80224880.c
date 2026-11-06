@@ -859,6 +859,14 @@ void InitMetroTRK(s32 arg0, s32 arg1, s32 channel) {
  void TRK_main(void);
  if (InitMetroTRKCommTable(channel) != 1) TRK_main();
 }
+
+#pragma use_lmw_stmw on
+void InitMetroTRK_BBA(void) {
+s32 InitMetroTRKCommTable(s32);
+if (InitMetroTRKCommTable(2) != 1) TRK_main();
+}
+#pragma use_lmw_stmw reset
+
 #pragma use_lmw_stmw reset
 
 #pragma pop
@@ -1106,6 +1114,8 @@ s32 TRKGetNextEvent(void *arg0) {
     return result;
 }
 
+#pragma push
+#pragma opt_common_subs off
 s32 fn_80225A74(void *arg0) {
     M2C_UNK OSReport(const char *, ...);
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
@@ -1116,7 +1126,7 @@ s32 fn_80225A74(void *arg0) {
 
     if (lbl_8044C578[0] == 2) {
         result = 0x100;
-        OSReport(lbl_8040C290);
+        ((s32 (*)(const char *)) OSReport)(lbl_8040C290);
     } else {
         off = ((lbl_8044C578[1] + lbl_8044C578[0]) % 2) * 0xC;
         fn_80224EF0((u8 *) lbl_8044C578 + off + 8, arg0, 0xC);
@@ -1128,7 +1138,7 @@ s32 fn_80225A74(void *arg0) {
     }
     return result;
 }
-
+#pragma pop
 void fn_80225B40(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
