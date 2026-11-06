@@ -30532,12 +30532,10 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_80573868;
     extern f32 lbl_8057386C;
     extern f32 lbl_80573874;
-    f32 one;
-    f32 zero;
 
     if (farg1 <= lbl_80573874) {
-        one = lbl_80573868;
-        zero = lbl_8057386C;
+        f32 one = lbl_80573868;
+        f32 zero = lbl_8057386C;
         M2C_FIELD(arg0, f32 *, 0xA4) = one;
         M2C_FIELD(arg0, f32 *, 0xA8) = zero;
         M2C_FIELD(arg0, f32 *, 0xAC) = farg0;
@@ -31336,7 +31334,6 @@ s32 fn_801C5910(void *arg0) {
     decomp_shared_return:
 return 0;
 }
-#pragma opt_strength_reduction reset
 
 #pragma global_optimizer on
 s32 fn_801C5960(void *arg0) {
