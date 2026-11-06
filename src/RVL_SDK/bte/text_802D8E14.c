@@ -1498,7 +1498,7 @@ void fn_802E8AD0(void *arg0, s32 arg1) {
     s16 *fn_802E35DC(void *);
     void *p;
     s16 *q;
-    u16 val;
+    u32 val;
 
     p = fn_802E0E18(arg0);
     if (p != NULL) {
