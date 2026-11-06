@@ -2,9 +2,9 @@
 #include "common.h"
 void *fn_800D88EC(void);
 #pragma cplusplus on
-struct VAt10 { u8 pad[0x10]; virtual void v00(); virtual void v01(s32); };
-struct VAtC { u8 pad[0xC]; virtual void v00(); virtual void v01(s32); };
-struct VAt10b { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); };
+struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
+struct VAtC { u8 pad[0xC]; virtual void v01(s32); };
+struct VAt10b { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v13(); };
 #pragma cplusplus reset
 typedef struct TextPropertiesBC29C { u32 unk0,flags; u8 pad8[0x1C]; f32 bounds[4]; f32 scale,unk38,unk3C; u32 color,shadowColor; u8 unk48,unk49,pad4A[10]; f32 value; } TextPropertiesBC29C;
 static inline void SetTextValueBC29C(void *obj, f32 value) { u32 flags=M2C_FIELD(obj,u32*,4); M2C_FIELD(obj,f32*,0x54)=value; M2C_FIELD(obj,u32*,4)=flags|0x4000; }
