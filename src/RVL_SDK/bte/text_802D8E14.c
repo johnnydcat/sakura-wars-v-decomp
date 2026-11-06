@@ -9348,7 +9348,6 @@ if(((u8*)arg0)[0x41] && M2C_FIELD(arg0,u16*,0x4c)<=M2C_FIELD(arg0,u16*,0x3c)) {
  }
 }
 }
-#pragma pop
 #pragma global_optimizer off
 
 void fn_802F3C40(u16 arg0, void *arg1) {
