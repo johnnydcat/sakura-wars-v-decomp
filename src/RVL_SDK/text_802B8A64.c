@@ -1756,7 +1756,7 @@ s32 fn_802BCC10(u8 data) {
 }
 
 #pragma global_optimizer off
-s32 fn_802BCF60(s32 arg0,u8 *arg1,s32 arg2) {
+s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern u32 lbl_8056F618;
 extern s32 lbl_805702F0;
@@ -1823,7 +1823,7 @@ return 1;
 #pragma global_optimizer reset
 void fn_802BD4A0(u8 arg0) {
     void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
     extern s32 lbl_8057030C;
     u8 buf[2];
 
@@ -1850,7 +1850,7 @@ void fn_802BD4A0(u8 arg0) {
 
 void fn_802BD540(u8 arg0) {
     void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
     u8 buf[2];
 
     buf[0] = 0x6E;
@@ -1861,7 +1861,7 @@ void fn_802BD540(u8 arg0) {
 
 void fn_802BD580(void) {
     void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
     extern u8 lbl_8056F624;
     extern u8 lbl_8056F625;
     extern u8 lbl_8056F626;
@@ -1876,7 +1876,7 @@ void fn_802BD580(void) {
 
 void fn_802BD5E0(void) {
     void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
     extern u8 lbl_8056F627;
     extern u8 lbl_8056F628;
     extern u8 lbl_8056F629;
@@ -1892,7 +1892,7 @@ void fn_802BD5E0(void) {
 
 void fn_802BD650(void) {
     void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
     extern u8 lbl_8056F62B;
     extern u8 lbl_8056F62C;
     extern u8 lbl_8056F62D;
@@ -1910,7 +1910,7 @@ void fn_802BD650(void) {
 
 M2C_UNK fn_802BE440(void *arg0) {
  void fn_802BCB80(s32);
- M2C_UNK fn_802BCF60(M2C_UNK,u8 *,M2C_UNK);
+ M2C_UNK fn_802BCF60(u8, u8 *, s32);
  u8 data[34]; u16 value;
  data[0]=0x10;
 value=M2C_FIELD(arg0,u16 *,0); data[2]=value; data[1]=(u32)value>>8;
@@ -1953,7 +1953,7 @@ void fn_802BE5B0(void) {
 
 void fn_802BE5D0(void) {
     void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
     extern u8 lbl_8056F62F;
     u8 buf[2];
 
@@ -1969,7 +1969,7 @@ void fn_802BE5D0(void) {
 
 void fn_802BE630(void) {
     void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
     extern s32 lbl_80570300;
     extern s32 lbl_8057030C;
     u8 buf[2];
@@ -1994,7 +1994,7 @@ void fn_802BE6C0(void) {
 
 void __VISetRGBModeImm(void) {
     void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
     extern s32 lbl_8057030C;
     u8 buf[2];
 
@@ -2009,7 +2009,7 @@ void __VISetRGBModeImm(void) {
 #pragma dont_inline on
 void fn_802BE720(void) {
     void fn_802BCB80(s32);
-    M2C_UNK fn_802BCF60(M2C_UNK, u8 *, M2C_UNK);
+    M2C_UNK fn_802BCF60(u8, u8 *, s32);
     u32 fn_802BC7D0(void);
     M2C_UNK fn_802BE440(void *);
     extern u8 lbl_80416E40[];
@@ -3922,9 +3922,10 @@ void fn_802C8070(s32 arg0, s32 arg1) {
 void fn_802CC980(s32,...);
 u8 *msg=(u8*)lbl_804178C0;
 void *temp_r30;
+s32 var_r0;
 u8 *temp_r5,*temp_r3_2,*temp_r3_3;
 void (*temp_r12)(s32);
-s32 var_r0, var_r4, var_r6, var_r7, var_r8;
+s32 var_r4, var_r6, var_r7, var_r8;
 u8 temp_r3;
     temp_r30 = lbl_804A6CD0[arg0];
     var_r0 = -1;
