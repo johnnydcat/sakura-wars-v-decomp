@@ -533,25 +533,6 @@ static inline f32 SwapF32p(f32 *p) {
     return *(f32 *) &w;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void ApplyFlags97450(void *out, u32 color, u32 flags) {
- u32 fn_803A0E70(u32,u32);
- M2C_FIELD(out,u32*,0x94) |= flags;
- M2C_FIELD(out,u32*,0x90) = fn_803A0E70(M2C_FIELD(out,u32*,0x90),color);
-}
-
-#pragma pop
-static inline u64 SwapU64Array(u64 v) {
- union { u64 q; u32 w[2]; } r;
- u32 a[2];
- a[0] = ((u32 *)&v)[0];
- r.w[1] = __lwbrx(a, 0);
- a[1] = ((u32 *)&v)[1];
- r.w[0] = __lwbrx(a + 1, 0);
- return r.q;
-}
 
 static inline u64 SwapU64Words(u64 v) {
     union { u64 q; u32 w[2]; } r;
