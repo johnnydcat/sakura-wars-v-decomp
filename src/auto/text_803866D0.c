@@ -8290,6 +8290,7 @@ s32 fn_80398648(void) {
     return lbl_80570B90;
 }
 
+typedef struct TextureInfo8F60 { u8 pad0[4];u16 width,height;u8 pad8[12];u32 format;u32 pad18;u32 flags;u8 bits,mips,logw,logh;u8 sizes[7];u8 pad2b;u8 *levels[7];u16 total,offsets[7];u32 unk58; } TextureInfo8F60;
 static inline void TileTexture8(u8 *dst,u8 *src,u32 width,u32 height) {s32 n=0;u32 y,x,tiles=(width+7)>>3;for(y=0;y<height;y++)for(x=0;x<width;x++){u32 row=y&3,group=y>>2,col=x&7,tile=x>>3;dst[((tile+group*tiles)<<5)+(col+row*8)]=src[n++];}}
 static inline void TileTexture16(u16 *dst,u16 *src,u32 width,u32 height) {s32 n=0;u32 y,x,tiles=(width+3)>>2;for(y=0;y<height;y++)for(x=0;x<width;x++){u32 row=y&3,group=y>>2,col=x&3,tile=x>>2;dst[((tile+group*tiles)<<5)+(col+row*4)]=src[n++];}}
 static inline u32 TextureTileOffset(u32 x,u32 y,u32 stride,u32 xshift,u32 yshift,u32 tileShift) { s32 lx=x&((1<<xshift)-1),ly=y&((1<<yshift)-1);u32 tx=x>>xshift,ty=y>>yshift;u32 block=tx+ty*stride;u32 pixel=lx+(ly<<xshift);return (block<<tileShift)+pixel; }
@@ -8600,7 +8601,7 @@ for(y=0;y<height;y++){x=0;if(width){u32 row=y&3,group=y>>2;for(;x<width;x++){u32
 if(!(M2C_FIELD(obj,u32*,0x1c)&0x80)||height<128||width<128)fn_803988D0((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
 else fn_80398960((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
 tiles=(width+7)>>3;n=0;
-for(y=0;y<height;y++)for(x=0;x<width;x++){u8 value=src[n++];u32 pos=(((x>>3)+(y>>3)*tiles)<<5)+((x>>1)&3)+(y&7)*4;if(!(x&1))data[pos]=(value<<4)|(data[pos]&15);else data[pos]=(data[pos]&240)|value;}
+for(y=0;y<height;y++)for(x=0;x<width;x++){u8 value=src[n++];u32 pos=(((x>>3)+(y>>3)*tiles)<<5)+(((x>>1)&3)+(y&7)*4);if(!(x&1))data[pos]=(data[pos]&15)|(value<<4);else data[pos]=value|(data[pos]&240);}
 }else if(M2C_FIELD(obj,u32*,0x14)==4){
 if(!(M2C_FIELD(obj,u32*,0x1c)&0x80)||height<64||width<64)fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_80398658);
 else fn_80398C00((s32)src,(s32)data,width,height,(M2C_UNK(*)(s32,s32,s32,s32))fn_80398658);
