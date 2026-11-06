@@ -11569,16 +11569,6 @@ void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
  }
 }
 
-static inline void BteCcbLink(void *lcb, u8 *p) {
-if(!M2C_FIELD(lcb,void **,8)){
-M2C_FIELD(lcb,void **,12)=p; M2C_FIELD(lcb,void **,8)=p;
-M2C_FIELD(p,void **,8)=0; M2C_FIELD(p,void **,12)=0;
-}else{
-M2C_FIELD(p,void **,8)=0; M2C_FIELD(p,void **,12)=M2C_FIELD(lcb,void **,12);
-M2C_FIELD(M2C_FIELD(lcb,void **,12),void **,8)=p;
-M2C_FIELD(lcb,void **,12)=p;
-}
-}
 void *fn_802F6748(void *arg0) {
 u8 *base=lbl_804DBFA0;
 u8 *p=M2C_FIELD(base, u8 **, 0x7B0);
