@@ -2470,7 +2470,7 @@ s32 fn_802E20B0(void (*arg0)(u8 *, u8 *)) {
     return 0;
 }
 
-void fn_802E20F0(u8 *arg0) {
+void fn_802E20F0(u8 *arg0,s32 arg1) {
     extern u8 lbl_804D8ED8[];
 
     if (arg0[0] != 0) {
@@ -6305,12 +6305,14 @@ void fn_802F784C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_802FB554(void *, s32, s32);
     void fn_802FB630();
     void fn_802FD194(void *);
-    u8 *p = fn_802F88B0(arg0, arg1);
     void (*cb)(s32, u8);
+    u8 *p;
+    p = fn_802F88B0(arg0, arg1);
     if (lbl_804DC788[0x414] >= 4U) fn_802D87E0((void *)0x90003, lbl_8041ED20, arg1, arg2, arg3);
     if (p == NULL) return;
     if (arg3 != 0) {
-        BteSetPortState(p, 0xC);
+        p[0xE] = 0xC;
+        fn_802F84C4(p, 0xC);
         return;
     }
     if (arg2 != 0 && (u32)arg2 < M2C_FIELD(p, u16 *, 0x14)) M2C_FIELD(p, u16 *, 0x14) = arg2;
@@ -6980,6 +6982,7 @@ M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
 #pragma push
 #pragma optimization_level 4
 #pragma switch_tables on
+#pragma switch_minimum_density 0
 #pragma optimize_for_size off
 void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
  extern u8 lbl_804DC788[],lbl_8041F480[];
