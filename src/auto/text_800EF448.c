@@ -18005,7 +18005,7 @@ void fn_8010E90C(void *arg0) {
 #pragma dont_inline on
 void fn_8010EA5C(void *);
 extern const f32 lbl_80572780, lbl_805727A0, lbl_805727AC, lbl_805727B0;
-f32 dt; s32 flag; void *p; u32 bits;
+f32 dt; s32 flag; void *p;
 switch(M2C_FIELD(arg0,s32 *,0x34)){
 case 0:
 p=M2C_FIELD(arg0,void **,0x2C);
@@ -18015,7 +18015,7 @@ M2C_FIELD(arg0,s32 *,0x34)++;
 case 1:
 if(lbl_805727A0<=M2C_FIELD(arg0,f32 *,0x38)){
 if(!lbl_8056FF40 || !fn_80188764()) flag=0;
-else { bits=M2C_FIELD(lbl_8056FF40,u32 *,0x84)&0x200020; flag=bits!=0; }
+else flag=(M2C_FIELD(lbl_8056FF40,s32 *,0x84)&0x200020) ? 1 : 0;
 if(flag){
 fn_8010EA5C(arg0);
 M2C_FIELD(arg0,s32 *,0x34)++;
@@ -40659,7 +40659,8 @@ void fn_8013D62C(void *arg0,s32 arg1) {
  flags=M2C_FIELD(reg,s32*,0x248);
  if(flags&0x100) {
  if(lbl_8056FF6C==0) {
- if(!lbl_8056FF6C) M2C_FIELD(reg,s32*,0x248)=flags-0x100;
+ flags-=0x100;
+ if(lbl_8056FF6C==0) M2C_FIELD(reg,s32*,0x248)=flags;
  }
  }
  break;
@@ -40860,6 +40861,7 @@ void fn_8013DBF4(void) {
     fn_803ABC68();
 }
 
+#pragma opt_propagation off
 void fn_8013DBF8(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(s32);
     extern void *lbl_8056FF68;
@@ -40902,7 +40904,7 @@ void fn_8013DBF8(void *arg0, s32 arg1) {
         break;
     }
 }
-
+#pragma opt_propagation reset
 void *fn_8013DD10(void *arg0) {
     M2C_UNK fn_80192BB8();
     extern u8 lbl_80400918[];
@@ -42028,7 +42030,6 @@ extern "C" void fn_801404FC(void *arg0) {
  else dt=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  M2C_FIELD(arg0,f32*,0x38)+=dt;
 }
-#pragma pop
 #pragma cplusplus reset
 s32 fn_80140608(s32 arg0, s32 arg1) {
     M2C_UNK fn_801C8284();
@@ -43594,10 +43595,8 @@ s32 fn_8014525C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  s32 fn_80145B7C(void *const *,s32,s32,u32);
  extern s32 lbl_8056FF20;
  s16 ymax,y,x,xmin,xmax;
- void *map; void *cell; s32 n;
- n=lbl_8056FF20+1;
- lbl_8056FF20=n;
- if(n==0) lbl_8056FF20=n+1;
+ s32 *map; void *cell; s32 n;
+ if(++lbl_8056FF20==0) lbl_8056FF20++;
  map=M2C_FIELD(arg0,void **,0x34);
  xmin=arg1-arg3; xmax=arg1+arg3;
  if(M2C_FIELD(map,s32 *,0x7C)==0) {
