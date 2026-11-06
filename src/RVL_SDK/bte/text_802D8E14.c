@@ -3927,25 +3927,31 @@ void fn_802EA544(void) {
  M2C_FIELD(lbl_804DB6A0,s32*,0xA8)=(s32)fn_802EAF4C;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma global_optimizer off
+#pragma optimization_level 4
+#pragma optimize_for_size off
 void fn_802EA91C(u32 arg0, u8 *arg1) {
- s32 fn_802F178C(u32,u8 *);
- u8 *p=BteFindChannel802EAE3C(arg0);
- u16 len;
- if(p) {
-  len=M2C_FIELD(arg1,u16*,4);
-  if(M2C_FIELD(arg1,u8*,2)==0 || len>0x69B) len=0x69B;
-  M2C_FIELD(p,u16*,0x12)=len;
-  M2C_FIELD(arg1,u8*,0x20)=0;
-  M2C_FIELD(arg1,u8*,2)=0;
-  M2C_FIELD(arg1,u16*,0)=0;
-  fn_802F178C(arg0,arg1);
-  M2C_FIELD(p,u8*,1)|=2;
-  if(M2C_FIELD(p,u8*,1)&4) {
-   M2C_FIELD(p,u8*,0)=4;
-   (*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100);
+  s32 fn_802F178C(u32,u8 *);
+  u8 *p=BteFindChannel802EAE3C(arg0);
+  u16 len;
+  if(p) {
+   len=M2C_FIELD(arg1,u16*,4);
+   if(M2C_FIELD(arg1,u8*,2)==0 || len>0x69B) len=0x69B;
+   M2C_FIELD(p,u16*,0x12)=len;
+   M2C_FIELD(arg1,u8*,0x20)=0;
+   M2C_FIELD(arg1,u8*,2)=0;
+   M2C_FIELD(arg1,u16*,0)=0;
+   fn_802F178C(arg0,arg1);
+   M2C_FIELD(p,u8*,1)|=2;
+   if(M2C_FIELD(p,u8*,1)&4) {
+    M2C_FIELD(p,u8*,0)=4;
+    (*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100);
+   }
   }
- }
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline off
