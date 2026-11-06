@@ -8177,6 +8177,7 @@ lbl_804DC788[0x65]=i;return p;
 }
 return 0;
 }
+#pragma global_optimizer off
 void fn_802FD098(u8 *arg0) {
     extern u8 lbl_804DC788[];
     extern u8 lbl_8041F880[];
