@@ -7344,22 +7344,24 @@ void fn_802EA4E4(void) {
 #pragma global_optimizer off
 void fn_802EA544(void) {
  void fn_802EA5B4(void *,u16,u32,s32);
-   void fn_802EA740();
-    void fn_802EA91C(u32,u8 *);
+ void fn_802EA740();
+ void fn_802EA91C(u32,u8 *);
  void fn_802EAA58(u32,u16 *);
  void fn_802EAC44(u32,s32);
  void fn_802EAE3C(u32,s32);
  void fn_802EAF4C(u32 arg0, s32 arg1);
- M2C_FIELD(lbl_804DB6A0,s32*,0x84)=(s32)fn_802EA5B4;
- M2C_FIELD(lbl_804DB6A0,s32*,0x88)=(s32)fn_802EA740;
- M2C_FIELD(lbl_804DB6A0,s32*,0x8C)=0;
- M2C_FIELD(lbl_804DB6A0,s32*,0x90)=(s32)fn_802EA91C;
- M2C_FIELD(lbl_804DB6A0,s32*,0x94)=(s32)fn_802EAA58;
- M2C_FIELD(lbl_804DB6A0,s32*,0x98)=(s32)fn_802EAC44;
- M2C_FIELD(lbl_804DB6A0,s32*,0x9C)=0;
- M2C_FIELD(lbl_804DB6A0,s32*,0xA0)=0;
- M2C_FIELD(lbl_804DB6A0,s32*,0xA4)=(s32)fn_802EAE3C;
- M2C_FIELD(lbl_804DB6A0,s32*,0xA8)=(s32)fn_802EAF4C;
+ void **t = (void **)lbl_804DB6A0;
+ void *f = (void*)fn_802EA5B4;
+ t[33]=f;
+ t[34]=(void*)fn_802EA740;
+ t[35]=0;
+ t[36]=(void*)fn_802EA91C;
+ t[37]=(void*)fn_802EAA58;
+ t[38]=(void*)fn_802EAC44;
+ t[39]=0;
+ t[40]=0;
+ t[41]=(void*)fn_802EAE3C;
+ t[42]=(void*)fn_802EAF4C;
 }
 
 #pragma global_optimizer off
@@ -8141,11 +8143,11 @@ fn_802E96E8(p);
 #pragma optimization_level 4
 s32 fn_802ECD38(u8 b) {
 void *fn_802D5BC0(s32); void fn_802E96E8(void *);
-register BteCommandHeader *p = fn_802D5BC0(2);
+BteCommandHeader *p = fn_802D5BC0(2);
 if (!p) return 0;
 p->len = 4;
-p->offset = 0;
 p->data[0] = 0xA;
+p->offset = 0;
 p->data[1] = 0xC;
 p->data[2] = 1;
 p->data[3] = b;
@@ -8388,7 +8390,7 @@ s32 fn_802ED4D8(s32 arg0,u16 arg1) {
 
 #pragma push
 #pragma scheduling 750
-#pragma optimization_level 4
+#pragma optimization_level 2
 #pragma global_optimizer off
 void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
 void fn_802E96E8(void *);
