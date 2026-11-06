@@ -1,5 +1,12 @@
 /* Functions from 0x801D6E34 to 0x801D9B80, found by decomp-toolkit. */
 #include "common.h"
+extern void *fn_803ACD98(void **, char *, s32, s32);
+extern void *fn_803ACF1C(void **, void *, char *, s32);
+static inline void *Append_801D98C0(void **self, void *value, char *str, s32 n) {
+    if (!str || n <= 0) return value;
+    if (!value) return fn_803ACD98(self,str,n,0);
+    return fn_803ACF1C(self,value,str,n);
+}
 
 #pragma cplusplus on
 struct ObjBase {
@@ -637,9 +644,89 @@ void fn_801D97B0(void *arg) {
  fn_80096D40(M2C_FIELD((u8*)M2C_FIELD(M2C_FIELD(arg0,void**,0x94),void**,0x38)+off,s32*,0x14),3,&sp8);
  }
 }
-#pragma use_lmw_stmw reset
-#pragma pop
 
+#pragma global_optimizer reset
+void fn_801D98C0(s32 arg, char *arg1) {
+void *fn_803ACD98(void **, char *, s32, s32);
+void *fn_803ACF1C(void **, void *, char *, s32);
+s32 strlen(const char *);
+extern char lbl_803C5220[];
+void *value;
+void **arg0;
+s32 length;
+s32 valid = arg1 != 0;
+arg0=(void **)arg;
+if(valid) valid = (s8)*arg1 != 0;
+if(valid) {
+s32 n = strlen(arg1);
+void *result;
+if(arg1 == 0 || n <= 0) result = 0;
+else result = fn_803ACD98(arg0,arg1,n,0);
+value=result;
+} else value = 0;
+*arg0 = value;
+length = value ? M2C_FIELD(value,s32 *,4) : 0;
+if(length <= 12) {
+char *str = lbl_803C5220 + 106;
+if(str && (s8)*str) {
+s32 n = strlen(str);
+if(str != 0) {
+if(n <= 0) {} else {
+void *result;
+if(value == 0) result = fn_803ACD98(arg0,str,n,0);
+else result = fn_803ACF1C(arg0,value,str,n);
+value=result;
+}
+}
+*arg0=value;
+}
+}
+else if(length <= 16) {
+char *str = lbl_803C5220 + 111;
+if(str && (s8)*str) {
+s32 n = strlen(str);
+if(str != 0) {
+if(n <= 0) {} else {
+void *result;
+if(value == 0) result = fn_803ACD98(arg0,str,n,0);
+else result = fn_803ACF1C(arg0,value,str,n);
+value=result;
+}
+}
+*arg0=value;
+}
+}
+else if(length <= 20) {
+char *str = lbl_803C5220 + 115;
+if(str && (s8)*str) {
+s32 n = strlen(str);
+if(str != 0) {
+if(n <= 0) {} else {
+void *result;
+if(value == 0) result = fn_803ACD98(arg0,str,n,0);
+else result = fn_803ACF1C(arg0,value,str,n);
+value=result;
+}
+}
+*arg0=value;
+}
+}
+else if(length <= 24) {
+char *str = lbl_803C5220 + 118;
+if(str && (s8)*str) {
+s32 n = strlen(str);
+if(str != 0) {
+if(n <= 0) {} else {
+void *result;
+if(value == 0) result = fn_803ACD98(arg0,str,n,0);
+else result = fn_803ACF1C(arg0,value,str,n);
+value=result;
+}
+}
+*arg0=value;
+}
+}
+}
 void fn_801D9B7C(void) {
 
 }
