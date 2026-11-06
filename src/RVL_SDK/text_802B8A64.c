@@ -2615,6 +2615,28 @@ void fn_802C6C00(void) {
     fn_802CF090();
 }
 
+s32 fn_802C6E80(void *arg0, s32 arg1, s32 arg2, void (*arg3)(s32,s32)) {
+M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
+s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+WudCommand7200 copy,cmd;
+s32 address=arg2;
+u8 one=1, value=arg1;
+s32 level,inner; s8 count; s32 end,pos;
+cmd.command=0x16;cmd.length=0x15;cmd.callback=arg3;
+memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&one,1);memcpy(cmd.data+5,&value,1);
+copy=cmd;
+level=OSDisableInterrupts();inner=OSDisableInterrupts();
+count=M2C_FIELD(arg0,u8*,1)-M2C_FIELD(arg0,u8*,0);
+if(count<0) count+=M2C_FIELD(arg0,s32*,8);
+OSRestoreInterrupts(inner);
+if((u32)(M2C_FIELD(arg0,s32*,8)-1)==(u32)count){OSRestoreInterrupts(level);return 0;}
+memset((u8*)M2C_FIELD(arg0,void**,4)+(s8)M2C_FIELD(arg0,u8*,1)*0x30,0,0x30);
+memcpy((u8*)M2C_FIELD(arg0,void**,4)+(s8)M2C_FIELD(arg0,u8*,1)*0x30,&copy,0x30);
+pos=(s8)M2C_FIELD(arg0,u8*,1);end=M2C_FIELD(arg0,s32*,8)-1;
+M2C_FIELD(arg0,u8*,1)=(pos+1)&~(~((pos-end)|(end-pos))>>31);
+OSRestoreInterrupts(level);return 1;
+}
+
 void fn_802C73B0(void *arg0) {
  s32 OSDisableInterrupts();
  M2C_UNK OSRestoreInterrupts(s32);
@@ -2933,7 +2955,7 @@ s32 fn_802CC8B0(s32 chan, s32 arg1, s32 arg2, s32 arg3, void (*cb)(s32, s32)) {
         if (connected == 0) {
             ret = -2;
         } else {
-            ret = fn_802C7200(p + 0x160, arg1, arg2, arg3 | 0x04A40000, cb) ? 0 : -2;
+            ret = (fn_802C7200)(p + 0x160, arg1, arg2, arg3 | 0x04A40000, cb) ? 0 : -2;
         }
     }
     if (ret != 0 && cb != NULL) {
