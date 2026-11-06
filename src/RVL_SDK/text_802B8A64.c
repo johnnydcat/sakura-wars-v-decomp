@@ -2037,6 +2037,14 @@ void fn_802C3420(s32 arg0) {
     OSRestoreInterrupts();
 }
 
+s32 fn_802C3460(void) {
+M2C_UNK OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(M2C_UNK);
+extern s32 lbl_80570378;
+s32 level=OSDisableInterrupts();
+s32 value=lbl_80570378;
+OSRestoreInterrupts(level);return value;
+}
+
 u8 fn_802C5290(void) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
