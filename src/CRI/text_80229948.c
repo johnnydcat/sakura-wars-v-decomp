@@ -5202,14 +5202,15 @@ s32 fn_8023619C(s32 arg0, s32 arg1, s16 *arg2, void *arg3, void *arg4, void *arg
     u8 *p;
     s32 len;
     s32 i;
-    char *tag = lbl_8040C408[0];
+    char *tag;
 
+    tag = lbl_8040C408[0];
     for (i = 0; i < arg1; i++) {
         if (fn_8021864C((void *) (arg0 + i), tag, 4) == 0) break;
     }
     if (i == arg1) return -1;
-    p = (u8 *) (i + arg0) + 8;
-    memcpy(&fmt, p, 0x14);
+    p = (u8 *) (i + arg0);
+    memcpy(&fmt, &p[8], 0x14);
     if ((s16) (((fmt.format >> 8) & 0xFF) | ((fmt.format & 0xFF) << 8)) > 1) return -1;
     tag = lbl_8040C40C[0];
     for (i = 0; i < arg1; i++) {
@@ -19388,11 +19389,12 @@ void fn_8026E6C8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     s32 fn_8027F0E0(void *, s32);
     s32 fn_8027F184(void *, s32, s32 *);
     void fn_8027F1F8(void *, s32, s32);
-    s32 sp8, spC, sp10;
+    s32 sp10, spC, sp8;
     void *ctx, *base, *p;
+    s32 count, channels;
+    s32 pos1, pos2;
     u8 *buf, *ptr;
-    s32 channels, avail, status, flags, count;
-    s32 pos1, pos2, diff, chunk, left, amount, limit;
+    s32 avail, status, flags, diff, chunk, left, amount, limit;
 
     buf = (u8 *)arg0 + 0xD98;
     *arg3 = 0;
@@ -30583,6 +30585,15 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
+
+static inline s32 IsoIsSep_8028A7F0(s8 *s, s8 c) {
+    for (; *s != 0; s++) {
+        if (c == *s) {
+            return 1;
+        }
+    }
+    return 0;
+}
 
 static inline s32 IsoNameEq_8028A7F0(s8 *a, s8 *b, s32 n) {
     s8 c1, c2;
