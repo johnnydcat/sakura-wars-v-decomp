@@ -14554,10 +14554,11 @@ extern "C" void fn_80381EBC(void *arg0) {
 
 #pragma dont_inline off
 
-void fn_80381ED4(void *arg0) {
-    M2C_UNK (**vp)(void *) = M2C_FIELD(arg0, M2C_UNK (***)(void *), 0x2C);
-    vp[4]((s8 *) arg0 + 0x1C);
+#pragma cplusplus on
+extern "C" void fn_80381ED4(void *arg0) {
+    ((Stream *) ((u8 *) arg0 + 0x1C))->close();
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_80381EE8(void *arg0, s32 arg1) {
