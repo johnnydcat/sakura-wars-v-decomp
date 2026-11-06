@@ -431,7 +431,8 @@ s32 fn_80083914(s32 arg0, s32 arg1, void *arg2) {
     return 0xFF;
 }
 
-#pragma cplusplus off
+#pragma push
+#pragma global_optimizer off
 s32 fn_80083A9C(s32 arg0, s32 arg1, void **arg2) {
 s32 fn_80083914(s32,s32,void *);
 void fn_8039E414(void *,void *);
@@ -463,3 +464,4 @@ if(result!=0x3F && result!=0xFF) return result;
 p++;
 }
 }
+#pragma pop
