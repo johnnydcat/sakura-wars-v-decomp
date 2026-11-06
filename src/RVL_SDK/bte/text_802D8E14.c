@@ -1268,8 +1268,8 @@ s32 fn_802E0748(void *arg0) {
     u8 *p = BtmFindConnection802DFC58(arg0);
     if (p != NULL) value = M2C_FIELD(p, u16 *, 0);
     else value = 0xFFFF;
-    if (fn_802EB944(value, 0x13) != 0) return 0;
-    return 3;
+    if (fn_802EB944(value, 0x13) == 0) return 3;
+    return 0;
 }
 
 u8 fn_802E0BAC(s32 arg0) {
@@ -1706,12 +1706,15 @@ u8 fn_802E31B0(void) {
     return lbl_804D8ED8[0x1848];
 }
 
+#pragma push
+#pragma global_optimizer on
 s32 fn_802E3564(void) {
  u8 fn_802EC248(void *); extern u8 lbl_804D8ED8[]; extern u8 lbl_8041BE34[];
  if(lbl_804D8ED8[0x27C0]>=3U) fn_802D8780((void *)0xD0002,lbl_8041BE34);
  if(lbl_804D8ED8[0x16AE]&1) return fn_802EC248(lbl_804D8ED8+0x16A8)?1:3;
  return 6;
 }
+#pragma pop
 
 void fn_802E3AF8(void) {
 
@@ -1882,9 +1885,10 @@ s32 fn_802E60E4(void *arg0) {
     return 0;
 }
 
-s32 fn_802E616C(BteFlowSpec *arg0) {
+s32 fn_802E616C(BteWordPair *arg0) {
  extern u8 lbl_8041C240[];
- *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
+ BteWordPair *dst=(BteWordPair *)(lbl_804D8ED8+0x190C);
+ dst[0]=arg0[0]; dst[1]=arg0[1]; dst[2]=arg0[2];
  if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
  return 1;
 }
@@ -2429,9 +2433,11 @@ void fn_802F3518(void *arg0, s32 arg1, u8 arg2) {
             fn_802D8780((void *)0x80001, lbl_8041E65C);
         }
     } else {
-        for (p = *(u8 **)(list + 8); p != NULL; p = next) {
+        p = *(u8 **)(list + 8);
+        while (p != NULL) {
             next = *(u8 **)(p + 8);
             fn_802F1CB0(p, (u8)(arg2 == 0 ? 7 : 8), &data);
+            p = next;
         }
     }
 }
