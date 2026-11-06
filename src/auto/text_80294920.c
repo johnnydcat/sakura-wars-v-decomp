@@ -695,17 +695,17 @@ buf[11].value=M2C_FIELD(arg0,u16 *,0x34); buf[11].zero=0;
 #pragma optimization_level 4
 void fn_802955B0(void *arg0, s16 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5) {
 void *fn_80294050(void*); void fn_8035D890(void*,u16*);
-u16 params[8]; u32 start,loop,end,p,base; s32 enabled;
+u16 params[8]; u32 start,loop,end,p,base; s32 enabled,format;
 enabled=OSDisableInterrupts();
 if(!M2C_FIELD(arg0,void**,0)){OSRestoreInterrupts(enabled);return;}
 if(arg3>arg5){base=(u32)fn_80294050(fn_802939F0());arg1=0;
-p=base; if(p) p+=0x80000000; start=0; switch(M2C_FIELD(arg0,s32*,0x14)){case 3: start=p*2+(0)%14+((0)/14)*16+2; break; case 2:start=p+(0);break;case 1:start=(p>>1)+(0);break;}p=base; if(p) p+=0x80000000; loop=0; switch(M2C_FIELD(arg0,s32*,0x14)){case 3: loop=p*2+(0)%14+((0)/14)*16+2; break; case 2:loop=p+(0);break;case 1:loop=(p>>1)+(0);break;}p=base; if(p) p+=0x80000000; end=0; switch(M2C_FIELD(arg0,s32*,0x14)){case 3: end=p*2+(1)%14+((1)/14)*16+2; break; case 2:end=p+(1);break;case 1:end=(p>>1)+(1);break;}
+format=M2C_FIELD(arg0,s32*,0x14); p=base; if(p) p+=0x80000000; start=0; switch(format){case 3: start=p*2+(0)%14+((0)/14)*16+2; break; case 2:start=p+(0);break;case 1:start=(p>>1)+(0);break;}format=M2C_FIELD(arg0,s32*,0x14); p=base; if(p) p+=0x80000000; loop=0; switch(format){case 3: loop=p*2+(0)%14+((0)/14)*16+2; break; case 2:loop=p+(0);break;case 1:loop=(p>>1)+(0);break;}format=M2C_FIELD(arg0,s32*,0x14); p=base; if(p) p+=0x80000000; end=0; switch(format){case 3: end=p*2+(1)%14+((1)/14)*16+2; break; case 2:end=p+(1);break;case 1:end=(p>>1)+(1);break;}
 }else{
-if(arg1){p=arg2; if(p) p+=0x80000000; loop=0; switch(M2C_FIELD(arg0,s32*,0x14)){case 3: loop=p*2+(arg4)%14+((arg4)/14)*16+2; break; case 2:loop=p+(arg4);break;case 1:loop=(p>>1)+(arg4);break;}}else{base=(u32)fn_80294050(fn_802939F0());p=base; if(p) p+=0x80000000; loop=0; switch(M2C_FIELD(arg0,s32*,0x14)){case 3: loop=p*2+(0)%14+((0)/14)*16+2; break; case 2:loop=p+(0);break;case 1:loop=(p>>1)+(0);break;}}
-p=arg2; if(p) p+=0x80000000; start=0; switch(M2C_FIELD(arg0,s32*,0x14)){case 3: start=p*2+(arg3)%14+((arg3)/14)*16+2; break; case 2:start=p+(arg3);break;case 1:start=(p>>1)+(arg3);break;}p=arg2; if(p) p+=0x80000000; end=0; switch(M2C_FIELD(arg0,s32*,0x14)){case 3: end=p*2+(arg5-1)%14+((arg5-1)/14)*16+2; break; case 2:end=p+(arg5-1);break;case 1:end=(p>>1)+(arg5-1);break;}
+if(arg1){format=M2C_FIELD(arg0,s32*,0x14); p=arg2; if(p) p+=0x80000000; loop=0; switch(format){case 3: loop=p*2+(arg4)%14+((arg4)/14)*16+2; break; case 2:loop=p+(arg4);break;case 1:loop=(p>>1)+(arg4);break;}}else{base=(u32)fn_80294050(fn_802939F0());format=M2C_FIELD(arg0,s32*,0x14); p=base; if(p) p+=0x80000000; loop=0; switch(format){case 3: loop=p*2+(0)%14+((0)/14)*16+2; break; case 2:loop=p+(0);break;case 1:loop=(p>>1)+(0);break;}}
+format=M2C_FIELD(arg0,s32*,0x14); p=arg2; if(p) p+=0x80000000; start=0; switch(format){case 3: start=p*2+(arg3)%14+((arg3)/14)*16+2; break; case 2:start=p+(arg3);break;case 1:start=(p>>1)+(arg3);break;}format=M2C_FIELD(arg0,s32*,0x14); p=arg2; if(p) p+=0x80000000; end=0; switch(format){case 3: end=p*2+(arg5-1)%14+((arg5-1)/14)*16+2; break; case 2:end=p+(arg5-1);break;case 1:end=(p>>1)+(arg5-1);break;}
 }
-params[0]=arg1;
-switch(M2C_FIELD(arg0,s32*,0x14)){case 3:params[1]=0;break;case 2:params[1]=0x19;break;case 1:params[1]=0xA;break;default:params[1]=0;break;}
+params[0]=arg1;format=M2C_FIELD(arg0,s32*,0x14);
+switch(format){case 3:params[1]=0;break;case 2:params[1]=0x19;break;case 1:params[1]=0xA;break;default:params[1]=0;break;}
 params[2]=loop>>16;params[3]=loop;params[4]=end>>16;params[5]=end;params[6]=start>>16;params[7]=start;
 if(M2C_FIELD(arg0,void**,0))fn_8035D890(M2C_FIELD(arg0,void**,0),params);
 OSRestoreInterrupts(enabled);
@@ -2337,7 +2337,7 @@ void fn_80299CA0(void *arg0, s32 arg1, f32 arg2) {
     if (arg2 < lbl_80575024) {
         arg2 = lbl_80575024;
     }
-    M2C_FIELD(arg0, f32 *, 0xA0) = fn_lerpCurrent(arg0);
+    M2C_FIELD(arg0, f32 *, 0xA0) = fn_lerpCurrent((const u8 *)arg0);
     M2C_FIELD(arg0, f32 *, 0xA4) = arg2;
     M2C_FIELD(arg0, s32 *, 0xA8) = arg1;
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
