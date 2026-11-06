@@ -20140,7 +20140,6 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
 extern "C" void fn_801ADA10(void *arg0) {
     s32 fn_80188764(void);
     s32 fn_8019F284(void *, s32);
-    
     extern void *lbl_8056FF40;
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FFC8;
@@ -20154,7 +20153,6 @@ extern "C" void fn_801ADA10(void *arg0) {
     void *found;
     Vt10Obj *p;
     s32 active;
-    f32 t;
     f32 x;
     f32 y;
     f32 z;
@@ -20219,8 +20217,7 @@ extern "C" void fn_801ADA10(void *arg0) {
             } else {
                 fn_801C8D28(obj);
                 z = lbl_80573610 * (M2C_FIELD(obj, f32 *, 0x280) + M2C_FIELD(obj, f32 *, 0x290));
-                t = M2C_FIELD(obj, f32 *, 0x27C) > M2C_FIELD(obj, f32 *, 0x28C) ? M2C_FIELD(obj, f32 *, 0x27C) : M2C_FIELD(obj, f32 *, 0x28C);
-                y = M2C_FIELD(obj, f32 *, 0x298) + t;
+                y = M2C_FIELD(obj, f32 *, 0x298) + (M2C_FIELD(obj, f32 *, 0x27C) > M2C_FIELD(obj, f32 *, 0x28C) ? M2C_FIELD(obj, f32 *, 0x27C) : M2C_FIELD(obj, f32 *, 0x28C));
                 x = lbl_80573610 * (M2C_FIELD(obj, f32 *, 0x278) + M2C_FIELD(obj, f32 *, 0x288));
                 M2C_FIELD(arg0, f32 *, 0x64) = z;
                 M2C_FIELD(arg0, f32 *, 0x60) = y;
@@ -29012,8 +29009,6 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     s32 var_r3;
     u32 a;
     u32 b;
-    u32 lo;
-    u32 hi;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
@@ -29021,10 +29016,12 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     var_r3 = 0;
     a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
     b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
-    lo = a & 0xF;
-    hi = (a >> 4) & 0xF;
-    if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
-        var_r3 = 1;
+    {
+        u32 hi = (a >> 4) & 0xF;
+        u32 lo = a & 0xF;
+        if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
+            var_r3 = 1;
+        }
     }
     return var_r3;
 }
@@ -34128,38 +34125,32 @@ M2C_UNK fn_801CD7AC(void *arg0) {
 }
 #pragma pop
 
+#pragma auto_inline off
+#pragma global_optimizer off
 u64 fn_801CD824(void *arg0, void *arg1) {
-    union Time {
-        u64 v;
-        u32 w[2];
-    };
+    union Time { u64 v; u32 w[2]; };
     u64 fn_803AD7F8(void *);
     u64 fn_803AD9B8(void *);
     s32 fn_803AD36C(void *);
     union Time cur;
     union Time ret;
-    union Time tmp;
-    u32 *time = arg1;
-
-    cur.w[0] = time[0];
-    cur.w[1] = time[1];
-    tmp.v = fn_803AD7F8(&cur);
-    ret.w[0] = tmp.w[0];
-    ret.w[1] = tmp.w[1];
+    union Time tmp1;
+    union Time tmp2;
+    union Time tmp3;
+    cur.v = *(u64 *)arg1;
+    tmp1.v = fn_803AD7F8(&cur);
+    ret = tmp1;
     while (fn_803AD36C(&ret) == 0xC0) {
-        tmp.v = fn_803AD9B8(&cur);
-        cur.w[0] = tmp.w[0];
-        cur.w[1] = tmp.w[1];
-        if (fn_803AD36C(&cur) == 0xC0) {
-            break;
-        }
-        tmp.v = fn_803AD7F8(&cur);
-        ret.w[0] = tmp.w[0];
-        ret.w[1] = tmp.w[1];
+        tmp2.v = fn_803AD9B8(&cur);
+        cur = tmp2;
+        if (fn_803AD36C(&cur) == 0xC0) break;
+        tmp3.v = fn_803AD7F8(&cur);
+        ret = tmp3;
     }
     return ret.v;
 }
-
+#pragma global_optimizer reset
+#pragma auto_inline reset
 s32 fn_801CD8C4(void *arg0, s32 arg1, const char *arg2) {
     union Time {
         u64 v;
