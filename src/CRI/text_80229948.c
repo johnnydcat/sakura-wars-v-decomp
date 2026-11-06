@@ -9010,8 +9010,8 @@ void *slot;
 char *base;
 s32 n, input;
 void *dest;
-base=(char *)(arg0+(arg2<<12)+20);
 slot=(char *)arg0+arg2*4;
+base=(char *)((s32 (*)[1024])(arg0+20))[arg2];
 n=M2C_FIELD(slot,s32 *,4)-64;
 M2C_FIELD(slot,s32 *,4)=n&1023;
 input=M2C_FIELD(arg0,s32 *,12);
@@ -11101,6 +11101,7 @@ extern s32 lbl_804552C0[8];
 extern u8 lbl_803CD380[];
 s32 old;
 s32 count, pos;
+s32 t;
 void (*cb)(s32,u8 *,s32);
 u8 *base;
 u8 *msg;
@@ -11120,9 +11121,12 @@ return;
 count = M2C_FIELD(arg0,s32 *,0x14);
 pos = M2C_FIELD(arg0,s32 *,0x1C);
 M2C_FIELD(arg0,s32 *,0x10)=arg1;
-M2C_FIELD(arg0,s32 *,0x18)=(arg1+count-1)/arg1;
-M2C_FIELD(arg0,s32 *,0x1C)=(pos*old)/arg1;
-M2C_FIELD(arg0,s32 *,0x20)=M2C_FIELD(arg0,s32 *,0x24)*arg1;
+t = arg1 + count - 1;
+M2C_FIELD(arg0,s32 *,0x18)= t / arg1;
+t = pos * old;
+M2C_FIELD(arg0,s32 *,0x1C)= t / arg1;
+t = M2C_FIELD(arg0,s32 *,0x24) * arg1;
+M2C_FIELD(arg0,s32 *,0x20)= t;
 }
 #pragma global_optimizer reset
 s32 fn_8023FB1C(void *arg0) {
@@ -26953,20 +26957,27 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
 
 #pragma use_lmw_stmw on
 void fn_8026DBE0(void) {
-    extern void *lbl_80476174[];
-    s32 *p;
-    s32 i;
-    s32 n;
-
-    n = M2C_FIELD(lbl_80476174[0], s32 *, 0xC);
-    p = (s32 *) ((u8 *) lbl_80476174[0] + 0x10);
-    for (i = 0; i < n; p = (s32 *) ((u8 *) p + 0x130), i++) {
-        if (*p != 1) {
-            inline_8026DFA8(p);
-        }
-    }
-    fn_8026C198();
-    fn_8026D808();
+ extern void *lbl_80476174[];
+ s32 *p;
+ s32 i;
+ s32 n;
+ u8 *base;
+ s32 err;
+ void (*cb)(s32,s32);
+ n=M2C_FIELD(lbl_80476174[0],s32 *,0xC);
+ p=(s32 *)((u8 *)lbl_80476174[0]+0x10);
+ for(i=0;i<n;p=(s32 *)((u8 *)p+0x130),i++) {
+ if(*p==1) continue;
+ if(inline_8026DDDC(p)!=0) {
+ err=0xFF020103;
+ base=lbl_80476174[0];
+ M2C_FIELD(base,u32 *,8)=err;
+ cb=M2C_FIELD(base,void (**)(s32,s32),0);
+ if(cb!=NULL) cb(M2C_FIELD(base,s32 *,4),err);
+ } else { *p=1; }
+ }
+ fn_8026C198();
+ fn_8026D808();
 }
 #pragma use_lmw_stmw reset
 
