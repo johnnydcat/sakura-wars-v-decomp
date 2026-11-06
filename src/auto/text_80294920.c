@@ -514,7 +514,8 @@ void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  u32 base,end,address;
  s32 format,level;
  level=OSDisableInterrupts();
- if(!M2C_FIELD(arg0,void**,0)) { OSRestoreInterrupts(level);return; }
+ if(!M2C_FIELD(arg0,void**,0)) { OSRestoreInterrupts(level); }
+ else {
  address=(u32)fn_80294050(fn_802939F0());
  format=M2C_FIELD(arg0,s32*,0x14);
  if(address) address+=0x80000000;
@@ -529,6 +530,7 @@ void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  SetField9E(arg0,end);
  SetField96(arg0,0);
  OSRestoreInterrupts(level);
+ }
 }
 
 s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
@@ -1227,16 +1229,16 @@ void fn_80296DE0(void *arg0) {
     s32 enabled;
     s16 var_r6;
     s32 temp_r0_2;
+    u16 start;
     s32 temp_r4_2;
-    s32 temp_r6_2;
     s32 var_r0;
     s32 var_r4;
-    u16 base;
     u16 temp_r7;
     s16 temp_r0;
     void *temp_r4;
     void *temp_r5;
     void *temp_r5_2;
+    s32 temp_r6_2;
     void *temp_r6;
 
     enabled = OSDisableInterrupts();
@@ -1252,9 +1254,8 @@ void fn_80296DE0(void *arg0) {
     if (((s16) temp_r0 + ((s16) temp_r0 > 0)) != 0) {
         var_r6 = 1;
     }
-    base=M2C_FIELD(arg0,u16 *,8);
     var_r4 = temp_r7 - (M2C_FIELD(arg0,u16 *,8) + (var_r6 * 0x60));
-    var_r0 = base + ((s16) temp_r0 * 0x60);
+    var_r0 = M2C_FIELD(arg0,u16 *,8) + ((s16) temp_r0 * 0x60);
     if (var_r4 < 0) {
         var_r4 = -var_r4;
     }
@@ -1268,7 +1269,8 @@ void fn_80296DE0(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0,void **,0),s16 *,0x94) = var_r6;
     }
     temp_r6 = M2C_FIELD(arg0,void **,0);
-    temp_r0_2 = M2C_FIELD(arg0,u16 *,8) + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60);
+    start=M2C_FIELD(arg0,u16 *,8);
+    temp_r0_2 = start + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60);
     if (temp_r0_2 < 0) {
         M2C_FIELD(temp_r6,s16 *,0x94) = (s16) (-(s32) M2C_FIELD(arg0,u16 *,8) / 96);
     } else if (temp_r0_2 > 0xFFFF) {
@@ -1748,7 +1750,7 @@ void *fn_8029B220(s32,s32,s32,s32,s32);
 void fn_8029C050(void*,u8);void fn_8029C070(void*,u8);void fn_8029C090(void*,u8);void fn_8029C130(void*,u8);void fn_8029C140(void*,u8);
 void fn_8029ADF0(void*,void*,s32,s32);
 extern const f32 lbl_80574FF0; extern const f32 lbl_80574FF4,lbl_80574FF8;
-u32 wave[32]; s32 info[7]; s32 offset; s32 count; s32 first; s32 off; void *voice; f32 volume;
+u32 wave[32]; s32 info[7]; s32 offset; s32 count; s32 first; s32 off; void *voice; f32 volume; u32 velocity;
 first=M2C_FIELD(arg1,s32*,0);
 if(!fn_80298250(arg0,info,first,M2C_FIELD(arg1,s32*,4),M2C_FIELD(arg1,s32*,8))) return NULL;
 if(!fn_80298510(arg0,wave,info,M2C_FIELD(arg0,s32*,12),&offset)) return NULL;
@@ -1756,8 +1758,10 @@ count=2;if((s32)wave[2]<=2)count=wave[2];
 voice=fn_8029B220(count,M2C_FIELD(arg1,s32*,0x18),M2C_FIELD(arg1,s32*,0x14),M2C_FIELD(arg1,s32*,0x1C),M2C_FIELD(arg1,s32*,0x20));
 if(!voice)return NULL;
 M2C_FIELD(voice,s32*,0xA8)=M2C_FIELD(arg1,s32*,4);
-volume=(f32)M2C_FIELD(arg1,s32*,8);
-M2C_FIELD(voice,s32*,0xAC)=M2C_FIELD(info,u8*,0x15);
+first=M2C_FIELD(arg1,s32*,8);
+volume=(f32)first;
+velocity=M2C_FIELD(info,u8*,0x15);
+M2C_FIELD(voice,s32*,0xAC)=velocity;
 volume/=lbl_80574FF0;
 volume*=volume;
 volume*=((f32)M2C_FIELD(info,u8*,0x17)/lbl_80574FF0);
