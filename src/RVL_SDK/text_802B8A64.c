@@ -3919,7 +3919,6 @@ void fn_802C7420(s32 chan, s32 result) {
 }
 
 #pragma push
-#pragma opt_common_subs off
 void fn_802C8070(s32 arg0, s32 arg1) {
 void fn_802CC980(s32,...);
 u8 *msg=(u8*)lbl_804178C0;
@@ -7654,11 +7653,11 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
     f32 outBuf[3];
     f32 outTmp[3];
     s32 *busIn[3];
-    s32 *busOutL, *busOutR, *busOutS;
     f32 inSample, early, preOut, fused, tmp, out, lpfIn;
     f32 lpf, lpfInv, allpassCoef, fusedGain, crosstalk;
-    u32 samp;
     s32 ch;
+    u32 samp;
+    s32 *busOutS, *busOutR, *busOutL;
 
     if (rv->active != 0) {
         rv->active &= ~2;
@@ -7763,7 +7762,6 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
         if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = 0;
     }
 }
-#pragma fp_contract reset
 s32 fn_802D4BC0(void *arg0) {
  extern s32 lbl_8056F698;
  u8 *p,*a,*b,*dst,*src,*dst2,*src2;
