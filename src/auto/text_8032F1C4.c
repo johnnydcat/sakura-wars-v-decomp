@@ -1,6 +1,7 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
+extern f32 lbl_803D84F8[], lbl_803D84FC[];
 typedef struct TextColorBytes32F { u8 r,g,b,a; } TextColorBytes32F;
 typedef union TextColor32F { u32 value; TextColorBytes32F c; } TextColor32F;
 typedef struct TextState32F {
@@ -459,6 +460,8 @@ M2C_UNK fn_8032F620(TextState32F *s) {
  extern TexKeyFields lbl_804E73E8;
  TextColor32F top,white,black;
  TextColorBytes32F *primary=&s->colors[6].c;
+ f32 fw;
+ fw=lbl_803D84F8[0];
  s->colors[0].value=-1;
  s->colors[1].value=-1;
  s->colors[2].value=-1;
@@ -467,7 +470,7 @@ M2C_UNK fn_8032F620(TextState32F *s) {
  s->colors[5].value=-1;
  s->colors[6].value=-1;
  s->colors[7].value=-1;
- s->alpha=255;s->flag=0;s->width=lbl_803D84F8[0];s->font=0;
+ s->alpha=255;s->flag=0;s->width=fw;s->font=0;
  lbl_804E73E8.a=255;
  lbl_804E73E8.b=0;
  black.value=0;white.value=-1;
@@ -3342,8 +3345,7 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
     y = M2C_FIELD(arg0, f32 *, 0x50) + t;
     rect[3] = lbl_803D8520[0] < y ? y : lbl_803D8520[0];
     it.pos = str;
-    c = (it.*it.read)();
-    while ((it.pos - str) / 2 <= maxLen) {
+    for (c = (it.*it.read)(); (it.pos - str) / 2 <= maxLen; c = (it.*it.read)()) {
         if ((s32)c < 0x20) {
             r[0] = x;
             r[1] = lbl_803D8520[0];
@@ -3363,29 +3365,29 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
                 return maxLen;
             } else if (res == 1) {
                 flag = 0;
+                continue;
             } else if (res == 2) {
                 flag = 1;
+                continue;
             } else if (res == 3) {
-                goto end;
+                break;
             }
-        } else {
-            if (flag) {
-                x += M2C_FIELD(arg0, f32 *, 0x4C);
-            }
-            flag = 1;
-            if (fn_803308C0(arg0)) {
-                x += fn_803308D0(arg0);
-            } else {
-                t = fn_80330680(arg0);
-                y = t * (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c);
-                x += y;
-            }
-            rect[0] = rect[0] > x ? x : rect[0];
-            rect[2] = rect[2] < x ? x : rect[2];
+            continue;
         }
-        c = (it.*it.read)();
+        if (flag) {
+            x += M2C_FIELD(arg0, f32 *, 0x4C);
+        }
+        flag = 1;
+        if (fn_803308C0(arg0)) {
+            x += fn_803308D0(arg0);
+        } else {
+            t = fn_80330680(arg0);
+            y = (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c) * t;
+            x += y;
+        }
+        rect[0] = rect[0] > x ? x : rect[0];
+        rect[2] = rect[2] < x ? x : rect[2];
     }
-end:
     return (it.pos - str) / 2;
 }
 #pragma cplusplus reset
