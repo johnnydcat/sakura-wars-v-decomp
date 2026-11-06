@@ -758,6 +758,38 @@ M2C_FIELD(arg0,s32 *,0xbc)=0;
 
 #pragma opt_common_subs off
 #pragma cplusplus on
+static inline void SoundStop(void *arg0) {
+    M2C_UNK fn_802AD4A0(s32);
+    M2C_UNK fn_802AD1B0(s32);
+    M2C_UNK fn_802B1960(void *, void *);
+    void (*cb)(void *, s32, s32);
+    LiveObj *obj;
+    char *pool;
+
+    if (M2C_FIELD(arg0, s32 *, 0xD0) != 0) {
+        fn_802AD4A0(M2C_FIELD(arg0, s32 *, 0xD0));
+        fn_802AD1B0(M2C_FIELD(arg0, s32 *, 0xD0));
+        cb = M2C_FIELD(arg0, void (**)(void *, s32, s32), 0xC0);
+        M2C_FIELD(arg0, s32 *, 0xD0) = 0;
+        M2C_FIELD(arg0, u8 *, 0x35) = 0;
+        M2C_FIELD(arg0, u8 *, 0x36) = 0;
+        if (cb != NULL) {
+            cb(arg0, 0, M2C_FIELD(arg0, s32 *, 0xC4));
+        }
+        obj = M2C_FIELD(arg0, LiveObj **, 0xC8);
+        if (obj != NULL) {
+            obj->release(M2C_FIELD(arg0, s32 *, 0xCC));
+        }
+        if (M2C_FIELD(arg0, u8 *, 0x37) != 0) {
+            M2C_FIELD(arg0, u8 *, 0x37) = 0;
+            pool = (char *)fn_8029A410();
+            fn_802B1960(pool + 4, (char *)arg0 + 0xD8);
+            if (arg0 != NULL) {
+                fn_8029CEC0((s32)pool, arg0);
+            }
+        }
+    }
+}
 extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     f32 fn_8029D000(void *);
     f32 fn_8029BEC0(void *);
