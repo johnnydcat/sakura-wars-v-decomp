@@ -8422,15 +8422,16 @@ void fn_802EE3EC(s32 arg0) {
     } req;
     void *rec;
     u8 *info;
-    u16 flags = 0;
+    u16 flags;
     void *handle;
     u8 *n;
     u8 *m;
     u32 len;
 
-    req.len = 2;
     info = lbl_804DBB98 + 0x38C;
     handle = M2C_FIELD(lbl_804DBB98, void **, 0x388);
+    flags = 0;
+    req.len = 2;
     req.uuid16 = 0x1124;
     lbl_804DBB98[0x380] = 0;
     if (arg0 != 0) {
@@ -9437,7 +9438,7 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
     void fn_802F5804(void *);
     void fn_802D8D90(void *, s16, s32);
     M2C_UNK fn_802D5CB0(s32);
-    s32 fn_802E6BCC(void *, u16, u16, s32, void *);
+
     void fn_802F3518(void *, s32, u8);
     u8 *str = jumptable_8041DD80;
     void *hdr;
