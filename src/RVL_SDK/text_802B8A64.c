@@ -2240,6 +2240,31 @@ memcpy(arg1,src,len);
 OSRestoreInterrupts(level);
 }
 
+void fn_802C39E0(s32 arg0) {
+ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+ u8 *p=lbl_804A6CD0[arg0]; s32 level=OSDisableInterrupts();
+ u8 *q=p+(u8)(p[0x8C8]==0)*0x60;
+ u16 v; u32 type;
+ v=M2C_FIELD(q,u16*,0xA0);
+ if((v&3)==3) M2C_FIELD(q,u16*,0xA0)=v&~2;
+ v=M2C_FIELD(q,u16*,0xA0);
+ if((v&12)==12) M2C_FIELD(q,u16*,0xA0)=v&~4;
+ type=M2C_FIELD(p,u32*,0x8B8);
+ if(type-6<=2 || type==11 || type==15) {
+ v=M2C_FIELD(q,u16*,0xCA);
+ if((v&0x8002)==0x8002) M2C_FIELD(q,u16*,0xCA)=v&0x7FFF;
+ v=M2C_FIELD(q,u16*,0xCA);
+ if((v&0x4001)==0x4001) M2C_FIELD(q,u16*,0xCA)=v&~0x4000;
+ }
+ if(M2C_FIELD(p,u32*,0x8B8)==10) {
+ v=M2C_FIELD(q,u16*,0xCA);
+ if((v&0x8002)==0x8002) M2C_FIELD(q,u16*,0xCA)=v&0x7FFF;
+ v=M2C_FIELD(q,u16*,0xCA);
+ if((v&0x4001)==0x4001) M2C_FIELD(q,u16*,0xCA)=v&~0x4000;
+ }
+ OSRestoreInterrupts(level);
+}
+
 s32 fn_802C3C40(s32 chan) {
  M2C_UNK OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts();
  extern void *lbl_804A6CD0[];
@@ -2421,6 +2446,25 @@ memcpy(lbl_804AA450,arg1+13,9);
 fn_802CC4E0(arg0,arg1+13,9,0);
 if(M2C_FIELD(p,s32*,0x840) && fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
 }
+
+void fn_802CB250(s32 arg0,u8 *arg1,void *arg2) {
+ void fn_802CA070(s32,void**,u8,void*,s32);
+ void fn_802CC4E0(s32,void*,s32,s32);
+ M2C_UNK memcpy(void*,void*,s32);
+ s32 fn_8021864C(void*,void*,s32);
+ void *sp8=arg2;
+ u8 *p=lbl_804A6CD0[(u8)arg0];
+ if(M2C_FIELD(p,s32*,0x8B8)==0xE) M2C_FIELD(sp8,s8*,0x29)=0;
+ else M2C_FIELD(sp8,s8*,0x29)=-4;
+ M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
+ memcpy(lbl_804AA450,arg1+1,0x15);
+ fn_802CC4E0(arg0,arg1+1,0x15,0);
+ if(M2C_FIELD(p,s32*,0x840)) {
+  if(p[0x8C1]==4) fn_802CA070(arg0,&sp8,(u8)M2C_FIELD(p,s32*,0x8B8),arg1+1,0x15);
+  if(fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,0x15)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
+ }
+}
+
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
