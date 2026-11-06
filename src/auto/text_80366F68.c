@@ -2,7 +2,7 @@
 #include "common.h"
 extern const f32 lbl_8057571C;
 static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
- v[0]=x; v[1]=y; v[2]=z; v[3]=lbl_8057571C;
+ v[0]=x; v[1]=y; v[2]=z;
 }
 typedef struct { s32 words[3]; } CommandWords12;
 extern const u8 lbl_803DA678[];
@@ -8554,35 +8554,10 @@ s32 fn_80379434(s32 arg0, s32 arg1) {
     bx = fn_8039DF18(M2C_FIELD(arg1, f32 *, 0));
     by = fn_8039DF18(M2C_FIELD(arg1, f32 *, 4));
     bz = fn_8039DF18(M2C_FIELD(arg1, f32 *, 8));
-    if (ax < lbl_805757BC) {
-        if (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 0)) {
-            return 0;
-        }
-        if (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 0)) {
-            if (bx < lbl_805757BC) {
-                return 0;
-            }
-        }
-    }
-    if (ay < lbl_805757BC) {
-        if (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 4)) {
-            return 0;
-        }
-        if (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 4)) {
-            if (by < lbl_805757BC) {
-                return 0;
-            }
-        }
-    }
-    if (az < lbl_805757BC) {
-        if (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 8)) {
-            return 0;
-        }
-        if (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 8)) {
-            if (bz < lbl_805757BC) {
-                return 0;
-            }
-        }
+    if ((ax < lbl_805757BC && (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 0) || (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 0) && bx < lbl_805757BC)))
+        || (ay < lbl_805757BC && (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 4) || (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 4) && by < lbl_805757BC)))
+        || (az < lbl_805757BC && (lbl_805757B0 != M2C_FIELD(arg1, f32 *, 8) || (lbl_805757B0 != M2C_FIELD(arg0, f32 *, 8) && bz < lbl_805757BC)))) {
+        return 0;
     }
     rx = lbl_805757B0;
     ry = rx;
@@ -10094,6 +10069,70 @@ void fn_8037CAE8(char *dst, char *path, char *tail, s32 absolute) {
     }
     *dst = 0;
 }
+
+#pragma use_lmw_stmw on
+s32 fn_8037CBC0(s32 context,s32 result,s32 path,s32 tail) {
+void *arg0=(void*)context;
+char **arg1=(char**)result;
+char *arg2=(char*)path;
+char *arg3=(char*)tail;
+s32 strlen(s32);
+M2C_UNK strcpy(void *,s32);
+s32 fn_8021C530(s32,u8 *);
+void *fn_8037CF7C(s32,s32);
+M2C_UNK fn_80379EB8(void *,...);
+extern u8 lbl_803DA1F8[];
+char buf[17];
+u8 key[17];
+s32 n=0;
+char *src=arg2;
+char *dst=buf;
+void *node;
+s32 a,b,size,absolute;
+char *out;
+while(n<=16 && *src && *src!='+'){
+*dst=*src;
+dst++;n++;src++;
+}
+if(n>16){*arg1=NULL;return -1;}
+if(arg2[n]==0){
+a=strlen((s32)arg3);
+out=fn_8037CF7C(strlen((s32)arg2)+a+3,0);
+*arg1=out;
+if(!out){fn_80379EB8(lbl_803DA1F8+0x151);return -1;}
+fn_8037CAE8(out,arg2,arg3,1);
+return 0;
+}
+buf[n]=0;
+arg2=arg2+n+1;
+fn_8037C4C8(key,buf);
+node=M2C_FIELD(arg0,void**,0x18);
+while(node){if(fn_8021C530(M2C_FIELD(node,s32*,0),key)==0)break;node=M2C_FIELD(node,void**,0x10);}
+if(!node){fn_80379EB8(lbl_803DA1F8+0x16B);*arg1=NULL;return -1;}
+if(M2C_FIELD(node,s32*,4)==5)size=32;
+else if(M2C_FIELD(node,s32*,8)==2){a=strlen((s32)arg3);size=strlen(M2C_FIELD(node,s32*,0xC))+a+3;}
+else {a=strlen((s32)arg2);b=strlen(M2C_FIELD(node,s32*,0xC));size=strlen((s32)arg3)+(b+a)+3;}
+out=fn_8037CF7C(size,0);
+*arg1=out;
+if(!out){fn_80379EB8(lbl_803DA1F8+0x151);return -1;}
+dst=out;
+if(M2C_FIELD(node,s32*,8)==2){
+strcpy(out,M2C_FIELD(node,s32*,0));
+while(*dst)dst++;
+*dst=':';dst++;
+while(*arg3){*dst=*arg3;arg3++;dst++;}
+*dst=0;
+}else{
+strcpy(out,M2C_FIELD(node,s32*,0xC));
+while(*dst)dst++;
+if((u32)(M2C_FIELD(node,s32*,8)-1)>1)absolute=1;
+else if(strlen(M2C_FIELD(node,s32*,0xC))==0 || M2C_FIELD(node,s32*,4)==5)absolute=0;
+else absolute=1;
+fn_8037CAE8(dst,arg2,arg3,absolute);
+}
+return M2C_FIELD(node,s32*,4);
+}
+#pragma use_lmw_stmw reset
 
 #pragma dont_inline reset
 
