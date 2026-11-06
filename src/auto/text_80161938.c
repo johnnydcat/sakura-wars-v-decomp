@@ -24,11 +24,6 @@ M2C_FIELD(p,s32*,0x14)=id; M2C_FIELD(p,f32*,0x18)=a; M2C_FIELD(p,f32*,0x1C)=b; M
 extern Params673B4 lbl_803C0B18;
 extern const f32 lbl_80573194, lbl_805731A8, lbl_805731AC;
 typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
-static inline void AddCameraVector(void *dst, QuatA040 value) {
-M2C_FIELD(dst,f32*,0)+=value.x;
-M2C_FIELD(dst,f32*,4)+=value.y;
-M2C_FIELD(dst,f32*,8)+=value.z;
-}
 static inline QuatA040 conjugateA040(const QuatA040 *q) {
  QuatA040 r; r.x=-q->x; r.y=-q->y; r.z=-q->z; r.w=q->w; return r;
 }
@@ -5510,7 +5505,7 @@ mode=lbl_8056FF40?fn_8037F970(M2C_FIELD(lbl_8056FF40,s32*,0x4c)):0;
 switch(mode){default:axis=lbl_80573258;break;case 1:axis=M2C_FIELD(lbl_8056FFBC,f32*,12420);break;case 2:axis=M2C_FIELD(lbl_8056FFBC,f32*,12436);break;}
 if(M2C_FIELD(entry,s32*,0)==2){
 fn_803A1100(&neg1,entry+0x80);
-fn_803A12B0(&t2,&neg1,lbl_8057326C*axis);delta1=t2;
+fn_803A12B0(&t2,&neg1,lbl_8057326C*axis);delta1=*(const QuatA040*)&t2;
 M2C_FIELD(arg0,f32*,0x88)+=delta1.x;
 M2C_FIELD(arg0,f32*,0x8c)+=delta1.y;
 M2C_FIELD(arg0,f32*,0x90)+=delta1.z;
@@ -5528,7 +5523,7 @@ mode=lbl_8056FF40?fn_8037F970(M2C_FIELD(lbl_8056FF40,s32*,0x4c)):0;
 switch(mode){default:axis2=lbl_80573258;break;case 1:axis2=M2C_FIELD(lbl_8056FFBC,f32*,12424);break;case 2:axis2=M2C_FIELD(lbl_8056FFBC,f32*,12440);break;}
 if(M2C_FIELD(entry,s32*,0)==1){
 fn_803A1100(&neg2,entry+0x80);
-fn_803A12B0(&t3,&neg2,lbl_8057326C*axis2);delta2=t3;
+fn_803A12B0(&t3,&neg2,lbl_8057326C*axis2);delta2=*(const QuatA040*)&t3;
 M2C_FIELD(arg0,f32*,0x88)+=delta2.x;
 M2C_FIELD(arg0,f32*,0x8c)+=delta2.y;
 M2C_FIELD(arg0,f32*,0x90)+=delta2.z;
