@@ -30288,7 +30288,7 @@ s32 fn_8028BB6C(s32 arg0) {
     return 0;
 }
 
-void fn_8028BBD8(s32 arg0) {
+M2C_UNK fn_8028BBD8(s32 arg0) {
     void fn_8028FE80(void);
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const void *lbl_80570100;
