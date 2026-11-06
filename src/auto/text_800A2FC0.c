@@ -9582,6 +9582,8 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
     return i;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
     M2C_UNK fn_80362950(void *);
     M2C_UNK fn_80362968(void *);
@@ -9677,6 +9679,7 @@ textured[2].color=textured[3].color=c1;
         }
     }
 }
+#pragma pop
 
 s32 fn_800B81E0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
     s32 fn_803A0C8C(s32, s32, f32);
