@@ -2448,23 +2448,14 @@ s32 fn_802E0748(void *arg0) {
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma dont_inline off
 u8 fn_802E0A24(s32 a,s32 b,s32 c,s32 d,u32 *e,s32 f) {
 void *memcpy(void*,const void*,u32);
 M2C_UNK memset(void*,s32,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *fn_802E0CF8(void*);
 M2C_UNK fn_8021C474(void*,s32,s32);
-s32 i;
-u8 *p;
-p=lbl_804D8ED8+0x1f30;
-i=0;
-loop:
-if((p[0x76]&0x80) && fn_8021864C(p+0x1c,(void*)a,6)==0) {
-} else {
-i++;p+=0x88;
-if(i>=16) p=0; else goto loop;
-}
+u8 *p=BtmFindStoredDevice0A24((void*)a);
 if(!p) {p=fn_802E0CF8((void*)a);if(!p)return 0;}
 else {M2C_FIELD(p,u32*,12)=M2C_FIELD(lbl_804D8ED8,u32*,0x1974)++;}
 if(b)memcpy(p+0x22,(void*)b,3);
@@ -2475,7 +2466,7 @@ M2C_FIELD(p,u32*,0x10)=e[0];M2C_FIELD(p,u32*,0x14)=e[1];
 if(f){p[0x76]|=0x10;memcpy(p+0x25,(void*)f,0x10);}
 return 1;
 }
-#pragma global_optimizer reset
+#pragma dont_inline reset
 u8 fn_802E0BAC(s32 arg0) {
     s32 fn_8021864C(void *, void *, s32);
     s32 fn_802E26BC(s32, s32);
