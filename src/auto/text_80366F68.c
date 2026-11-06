@@ -4958,7 +4958,7 @@ s32 fn_8036F290(void *arg0, void *arg1, s32 arg2) {
 }
 
 #pragma scheduling on
-void fn_8036F4A4(void *arg0, u8 *arg1) { void fn_803959D4(s32); extern const f32 lbl_80575758; u32 flags; M2C_FIELD(arg0,s32*,0)=0x4D435348; fn_803959D4((s32)arg0+0x3C); flags=M2C_FIELD(arg0,u32*,4)&~0x20000000; M2C_FIELD(arg0,f32*,0x44)=lbl_80575758; M2C_FIELD(arg0,u32*,4)=flags; }
+void fn_8036F4A4(void *arg0, u8 *arg1) { void fn_803959D4(s32); extern const f32 lbl_80575758; M2C_FIELD(arg0,s32*,0)=0x4D435348; fn_803959D4((s32)arg0+0x3C); M2C_FIELD(arg0,s32*,4)&=~0x20000000; M2C_FIELD(arg0,f32*,0x44)=lbl_80575758; }
 #pragma scheduling reset
 void *fn_8036F4F4(void *arg0, s32 arg1) {
     M2C_UNK fn_8035F2E4(void *, s32);
