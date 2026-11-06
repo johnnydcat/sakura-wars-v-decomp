@@ -498,6 +498,7 @@ static inline s32 TestFlag68(void *arg0, s32 mask) {
 #pragma cplusplus on
 struct ObjBase { u8 pad[0x10]; };
 struct DelObj10 : ObjBase { virtual ~DelObj10(); };
+struct Manager829 : ObjBase { virtual void destroy(s32); };
 extern "C" M2C_UNK fn_8036A57C(s32, s32);
 struct TimedNode : DelObj10 {
     TimedNode *prev;
@@ -858,7 +859,7 @@ void fn_803677E0(s32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5, f32
     f32 y1;
     f32 x1;
     f32 y0;
-    f32 x0;
+    register f32 x0;
 
     x0 = arg0;
     y0 = arg1;
@@ -12189,6 +12190,7 @@ void *fn_8037D4C8(s32 *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma opt_common_subs off
 s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
     extern u8 lbl_803DA3E8[];
     u8 *heap = (u8 *)arg0;
@@ -12243,7 +12245,7 @@ s32 fn_8037D510(s32 arg0, s32 arg1, s32 arg2, s32 name) {
     *(s32 *)(blk + 0x2C) = 0;
     return 1;
 }
-
+#pragma opt_common_subs reset
 void *fn_8037D63C(s32 arg0,s32 size,s32 tag){
  extern u8 lbl_80485A49[];
  u8 *heap=fn_8037D4C8((s32*)arg0,tag); u8 *block,*alloc,*next; u8 **link; u8 *freeNext; u8 **freeLink; u32 rem;
@@ -12913,7 +12915,6 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757DC;
     extern f32 lbl_805757EC;
     extern f32 lbl_805757F0;
-    f32 x0;
     f32 base2;
     f32 base1;
     f32 c;
@@ -12924,6 +12925,7 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 one;
     f32 d;
     f32 e;
+    f32 x0;
     f32 t;
     f32 ec;
 
@@ -15047,58 +15049,38 @@ void *fn_80382AAC(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_80382B34(void) {
-    typedef struct Node {
-        u8 pad[0xB0];
-        struct Node *next;
-    } Node;
-    typedef struct Mgr Mgr;
-    typedef struct MgrVt {
-        u8 pad[8];
-        void (*v8)(Mgr *, s32);
-        void (*vC)(Mgr *, s32);
-        void (*v10)(Mgr *);
-    } MgrVt;
-    struct Mgr {
-        u8 pad[0x10];
-        MgrVt *vt;
-        u8 pad14[0x70];
-        Node *head;
-    };
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" s32 fn_80382B34(void) {
     extern s32 lbl_80570AAC;
-    Node *n;
-    Mgr *m;
-    void (*fp)(Mgr *, s32);
-    void (*fp2)(Mgr *);
+    u8 *n;
+    StreamOwner *m;
 
-    if ((Mgr *)lbl_80570AAC != NULL) {
-        fp = ((Mgr *)lbl_80570AAC)->vt->vC;
-        fp((Mgr *)lbl_80570AAC, -1);
+    if ((StreamOwner *)lbl_80570AAC != NULL) {
+        ((StreamOwner *)lbl_80570AAC)->open(-1);
         fn_80382554(1);
-        for (n = ((Mgr *)lbl_80570AAC)->head; n != NULL; n = n->next) {
+        for (n = M2C_FIELD(lbl_80570AAC, u8 **, 0x84); n != NULL; n = M2C_FIELD(n, u8 **, 0xB0)) {
             fn_8038255C(n);
         }
-        for (n = ((Mgr *)lbl_80570AAC)->head; n != NULL; n = n->next) {
+        for (n = M2C_FIELD(lbl_80570AAC, u8 **, 0x84); n != NULL; n = M2C_FIELD(n, u8 **, 0xB0)) {
             if (fn_803827B0(n) == 0) {
                 fn_80382880(n);
             }
         }
-        for (m = (Mgr *)lbl_80570AAC; m->head != NULL; m = (Mgr *)lbl_80570AAC) {
-            fn_80382800((s32)m->head, -1);
+        for (m = (StreamOwner *)lbl_80570AAC; M2C_FIELD(m, u8 **, 0x84) != NULL; m = (StreamOwner *)lbl_80570AAC) {
+            fn_80382800((s32)M2C_FIELD(m, u8 **, 0x84), -1);
         }
-        fp2 = m->vt->v10;
-        fp2(m);
-        if ((Mgr *)lbl_80570AAC != NULL) {
-            fp = ((Mgr *)lbl_80570AAC)->vt->v8;
-            fp((Mgr *)lbl_80570AAC, 1);
+        m->close();
+        if ((StreamOwner *)lbl_80570AAC != NULL) {
+            ((StreamOwner *)lbl_80570AAC)->destroy(1);
         }
         lbl_80570AAC = 0;
         return 1;
     }
     return 0;
 }
-
-#pragma dont_inline reset
+#pragma pop
 
 u64 fn_80382C3C(void) {
     return *(u32 *) 0x800000F8 >> 2;
