@@ -15301,12 +15301,12 @@ void fn_8024BF14(void *arg0, void *arg1, void *arg2, void *unused) {
     s32 temp_r25;
     s32 temp_r24;
     s32 temp_r14;
+    s32 temp_r23;
     s32 temp_r22;
     s32 temp_r21;
     s32 var_r20;
     s32 var_r19;
     s32 var_r18;
-    s32 temp_r23;
     s32 temp_r14_2;
     s32 temp_r15;
     s32 temp_r3;
@@ -23396,12 +23396,13 @@ void fn_8026C77C(void *arg0, u8 *arg1, s32 *arg2) {
     void (*temp_r12)(s32, CriHeaderC77C *);
     s32 temp_r0;
     u8 *temp_r8;
-    u32 *var_r8;
     u32 temp_r5;
     u32 var_r10;
     u32 var_r12;
     u32 var_r31;
+    u32 *var_r8;
     u32 var_r7;
+    u32 bitFlag;
     void *temp_r28;
 
     temp_r0 = (s32)(arg1 + 4);
@@ -23544,7 +23545,8 @@ void fn_8026C77C(void *arg0, u8 *arg1, s32 *arg2) {
     if (bits >= 0x18) {
         bits = bits - 0x18;
         if (bits != 0) {
-            var_r31 = (u32) (word | (var_r7 >> (8 - bits))) >> 0x18U;
+            word |= var_r7 >> (8 - bits);
+            var_r31 = word >> 0x18;
             word = var_r7 << bits;
         } else {
             var_r31 = word >> 0x18U;
@@ -23563,7 +23565,8 @@ loop_52:
         if (bits >= 0x18) {
             bits = bits - 0x18;
             if (bits != 0) {
-                var_r10 = (u32) (word | (var_r7 >> (8 - bits))) >> 0x18U;
+                word |= var_r7 >> (8 - bits);
+            var_r10 = word >> 0x18;
                 word = var_r7 << bits;
             } else {
                 var_r10 = word >> 0x18U;
@@ -23585,6 +23588,7 @@ loop_52:
         } else {
             word = word * 4;
         }
+        bitFlag=word >> 31;
         if (bits == 0x1F) {
             word = var_r7;
             var_r7 = *var_r8;
@@ -23597,7 +23601,8 @@ loop_52:
         if (bits >= 0x13) {
             bits = bits - 0x13;
             if (bits != 0) {
-                var_r12 = (u32) (word | (var_r7 >> (0xD - bits))) >> 0x13U;
+                word |= var_r7 >> (0xD - bits);
+            var_r12 = word >> 0x13;
                 word = var_r7 << bits;
             } else {
                 var_r12 = word >> 0x13U;
@@ -23611,7 +23616,7 @@ loop_52:
             bits = bits + 0xD;
         }
         sp8.entries[sp8.count].id = (s8) var_r10;
-        sp8.entries[sp8.count].flag = (s8) (word >> 0x1FU);
+        sp8.entries[sp8.count].flag = (s8) bitFlag;
         sp8.entries[sp8.count].size = (s16) var_r12;
         sp8.count += 1;
         goto loop_52;
