@@ -1551,6 +1551,64 @@ char *longlong2str(s64 value, char *buff, print_format *format) {
 
     return p;
 }
+
+#pragma push
+#pragma dont_inline on
+char *double2hex(char *buff, print_format *format, f64 value) {
+ M2C_UNK strcpy(void*,void*);
+ f64 fabs(f64);
+ decimal d;
+ print_format temp, expFormat;
+ decform form;
+ f64 bits;
+ char point;
+ char *p;
+ u32 exponent,digit;
+ s32 bit,n,shift;
+ u8 nibble; u8 *byte;
+ bits=value;point=*lbl_8040B7C0[0];
+ if(format->precision>509)return 0;
+ form.style=0;form.digits=32;fn_802171F8(&form,value,&d);
+ switch(d.sig.text[0]) {
+ case '0':d.exp=0;break;
+ case 'I':
+ if(d.sign) {p=buff-5;if(format->conversion_char=='A')strcpy(p,"-INF");else strcpy(p,"-inf");}
+ else {p=buff-4;if(format->conversion_char=='A')strcpy(p,"INF");else strcpy(p,"inf");}
+ return p;
+ case 'N':
+ if(d.sign) {p=buff-5;if(format->conversion_char=='A')strcpy(p,"-NAN");else strcpy(p,"-nan");}
+ else {p=buff-4;if(format->conversion_char=='A')strcpy(p,"NAN");else strcpy(p,"nan");}
+ return p;
+ }
+ exponent=(((u32)((u8*)&bits)[1]<<17)|((u32)((u8*)&bits)[0]<<25))>>21;
+ temp.justification_options=1;temp.sign_options=1;temp.precision_specified=0;temp.alternate_form=0;temp.argument_options=0;temp.conversion_char='d';temp.field_width=0;temp.precision=1;
+ expFormat=temp;
+ p=long2str(exponent?exponent-1023:0,buff,&expFormat);
+ if(format->conversion_char=='a')*--p='p';else *--p='P';
+ bit=format->precision*4+11;
+ for(n=format->precision;n>=1;n--) {
+ if(bit<64) {
+ byte=(u8*)&bits+(bit>>3);shift=7-(bit&7);
+ nibble=(s32)*byte>>shift;
+ if((bit&~7)!=((bit-4)&~7))nibble|=(u8)((s32)(byte[-1]<<8)>>shift);
+ digit=nibble&15;
+ if(digit<10)digit+='0';
+ else if(format->conversion_char=='a')digit+=87;
+ else digit+=55;
+ } else digit='0';
+ *--p=digit;bit-=4;
+ }
+ if(format->precision || format->alternate_form)*--p=point;
+ if(lbl_80574AB8!=fabs(value))*--p='1';else *--p='0';
+ if(format->conversion_char=='a')*--p='x';else *--p='X';
+ *--p='0';
+ if(d.sign)*--p='-';
+ else if(format->sign_options==1)*--p='+';
+ else if(format->sign_options==2)*--p=' ';
+ return p;
+}
+#pragma pop
+
 #pragma use_lmw_stmw reset
 
 #pragma opt_propagation reset
@@ -3225,3 +3283,4 @@ s32 fn_802247E0(s8 *arg0, s8 *arg1) {
         }
     }
 }
+static const char doubleHexStrings[37]="-INF\0-inf\0INF\0inf\0-NAN\0-nan\0NAN\0nan\0";
