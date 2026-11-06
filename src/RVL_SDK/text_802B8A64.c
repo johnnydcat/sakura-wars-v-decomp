@@ -32,6 +32,7 @@ extern u32 lbl_805703BC;
 extern s8 lbl_805703C4;
 #pragma push
 #pragma dont_inline off
+typedef struct RestoreHeaderCF140Data { u8 address[6]; u8 id[16]; u8 name[64]; u8 reserved[74]; } RestoreHeaderCF140Data;
 static inline u8 *RestoreHeaderCF140(u8 *base) { return base+0xD20; }
 static inline u32 RestoreChecksumCF140(void *data,u32 bytes,u32 initial) {
     u16 *p=(u16*)data;
