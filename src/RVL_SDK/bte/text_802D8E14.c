@@ -2387,6 +2387,30 @@ s32 fn_802E0748(void *arg0) {
     return 0;
 }
 
+u8 fn_802E0A24(s32 a,s32 b,s32 c,s32 d,u32 *e,s32 f) {
+void *memcpy(void*,const void*,u32);
+M2C_UNK memset(void*,s32,s32);
+s32 fn_8021864C(void*,void*,s32);
+void *fn_802E0CF8(void*);
+M2C_UNK fn_8021C474(void*,s32,s32);
+u8 *p=lbl_804D8ED8+0x1f30;
+s32 i=0;
+for(;;) {
+if((p[0x76]&0x80) && fn_8021864C(p+0x1c,(void*)a,6)==0) break;
+i++;p+=0x88;
+if(i>=16) {p=0;break;}
+}
+if(!p) {p=fn_802E0CF8((void*)a);if(!p)return 0;}
+else {M2C_FIELD(p,u32*,12)=M2C_FIELD(lbl_804D8ED8,u32*,0x1974);M2C_FIELD(lbl_804D8ED8,u32*,0x1974)++;}
+if(b)memcpy(p+0x22,(void*)b,3);
+memset(p+0x35,0,0x41);
+if(c && *(u8*)c) {p[0x76]|=8;fn_8021C474(p+0x35,c,0x40);}
+if(d)memcpy(p+0x77,(void*)d,8);else memset(p+0x77,0,8);
+M2C_FIELD(p,u32*,0x10)=e[0];M2C_FIELD(p,u32*,0x14)=e[1];
+if(f){p[0x76]|=0x10;memcpy(p+0x25,(void*)f,0x10);}
+return 1;
+}
+
 u8 fn_802E0BAC(s32 arg0) {
     s32 fn_8021864C(void *, void *, s32);
     s32 fn_802E26BC(s32, s32);
@@ -3561,7 +3585,7 @@ void fn_802E5334(void) {
 void fn_802E5554(s32 arg0,u32 arg1,s32 arg2) {
 u16 fn_802DFC58(void*);void fn_802E0804(s32);s32 fn_802EB9CC(s32,u16);
 s32 fn_802EC45C(s16,u32,u32,s16,s16,u8,u16);
-u32 i=0;u8 *p=lbl_804D8ED8+0x1854;u16 handle,mask;u32 result;
+u32 i=0;u8 *p=lbl_804D8ED8+0x1854;u16 handle;u32 result;
 do {
 if(M2C_FIELD(p,u16*,8)==6 && arg2==0 && arg0==0) {
 handle=fn_802DFC58(p+0x28);
@@ -3571,6 +3595,7 @@ fn_802E0804(1);
 if(lbl_804D8ED8[0x1908]==0) {
 if((u8)fn_802EB9CC(handle,(M2C_FIELD(p,u16*,0x20)<<5)&0xE0)==0)result=3;else goto success;
 } else {
+u16 mask;
 mask=M2C_FIELD(p,u16*,0x20)&M2C_FIELD(lbl_804D8ED8,u16*,0x656)&0x3F;
 if(lbl_804D8ED8[0x636]>=3)mask|=(M2C_FIELD(p,u16*,0x20)|M2C_FIELD(lbl_804D8ED8,u16*,0x656))&0x3C0;
 if(lbl_804D8ED8[0x27C0]>=3)fn_802D8840((void*)0xD0002,lbl_8041BFCC,M2C_FIELD(p,u32*,0x14),M2C_FIELD(p,u32*,0x18),M2C_FIELD(p,u16*,0x1C),M2C_FIELD(p,u16*,0x1E),p[0x22],mask);
@@ -4051,6 +4076,8 @@ s32 fn_802E90FC() {
     return 0;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802E96E8(void *arg0) {
     void *memcpy(void *, const void *, u32);
     void *fn_802D5BC0(s32);
