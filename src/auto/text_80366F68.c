@@ -8452,6 +8452,7 @@ s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
 #pragma dont_inline off
 #pragma global_optimizer on
 #pragma opt_propagation on
+#pragma opt_prologue off
 s32 fn_80376954(f32 *arg0,f32 *arg1){
 f32 fn_803A1194(void*);M2C_UNK fn_803A1100(f32*,f32*);f32 fn_803796EC(const void*,const void*);
 M2C_UNK fn_803A1010(void*,void*);f32 fn_80377790(void*,void*,f32*);M2C_UNK fn_803A1240(void*,s32,s32);f32 fn_8039DF18(f32);
