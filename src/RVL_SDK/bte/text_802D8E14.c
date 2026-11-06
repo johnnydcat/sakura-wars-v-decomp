@@ -2213,7 +2213,7 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer on
-#pragma scheduling 7400
+#pragma scheduling 750
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
     M2C_UNK memset(void *,s32,s32);
     HidSendResult fn_802EEC9C(u8,s32,u8,s32,s32,s32);
@@ -2234,9 +2234,8 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
             (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
         } else *(u16 *)(arg0+0x10)=2;
     } else {
-        u8 *ev=event;
         arg0[0x1A]=1;
-        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,ev);
+        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
     }
     arg0[0x19]=0;
 }
@@ -2576,7 +2575,7 @@ void fn_802DDA94(void) {
  void *fn_802F69F8(s32,s32);
  M2C_UNK memset(void *,s32,s32);
  extern u8 lbl_804D8CA8[],lbl_804DBB98[],lbl_804DBFA0[];
- u16 data[15]; u8 count=0; u8 *b; u8 *a; u8 *out; u32 i; u8 *entry; void *link; u8 *channel; u8 id; s32 offset;
+ u16 data[15]; u8 count=0; u8 *b; u8 *a; u8 *out; u32 i; u8 *entry; void *link; u8 *channel; u8 id; s32 offset; u16 *sdp;
 
  memset(data,0,30);
  b=lbl_804DBB98; a=lbl_804D8CA8;
@@ -2598,10 +2597,11 @@ void fn_802DDA94(void) {
  count++;
  }
  }
- data[0]=M2C_FIELD(lbl_804DBFA0,u16 *,4);
- data[1]=M2C_FIELD(lbl_804DBFA0,u16 *,2);
+ sdp=(u16 *)lbl_804DBFA0;
+ data[0]=sdp[2];
+ data[1]=sdp[1];
  data[2]=count;
- (*(void (**)(s32, void *))(lbl_804D8CA8 + 0x224))(15, data);
+ M2C_FIELD(lbl_804D8CA8,void (**)(s32,void *),0x224)(15,data);
 }
 #pragma pop
 void fn_802DDBB0(u8 *arg0, u8 *arg1) {
@@ -7184,18 +7184,16 @@ M2C_UNK fn_802D5CB0(s32);
 void fn_802E96E8(void *);
 void fn_802E9E2C(u16,u8,void *);
 extern u8 lbl_8041CC68[];
-u8 status;
-u16 opcode;
+u32 status;
+u32 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
-u32 credits;
 status=arg0[0];
 packet=0;
 data=0;
-credits=arg0[1];
-M2C_FIELD(lbl_804D89B0,u16*,0x80)=credits;
-opcode=arg0[2]+(arg0[3]<<8);
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=arg0[1];
+opcode=(u16)(arg0[2]+(arg0[3]<<8));
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
@@ -12142,8 +12140,7 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return;
     }
     if (arg3) {
-        p[0xE] = 0xE;
-        fn_802FB810(arg0, p[0xD]);
+        fn_802FB810(arg0, (p[0xE] = 0xE, p[0xD]));
         fn_802F84C4(p, 0xE);
         return;
     }
@@ -14058,6 +14055,7 @@ s32 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  u8 t=a3[1];
  u32 n;
  u8 *q;
+ u8 d;
  p=fn_802D5BC0(2);
  if(p) {
   M2C_FIELD(p,u16*,4)=12;
@@ -14066,7 +14064,8 @@ s32 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
   *q++=(arg2?2:0)|0xE1;
   *q++=((u8)n*2)|1;
   *q++=((arg1&255)<<2)|3;
-  *q++=((f0&1)?4:0)|(a3[4]?2:0)|((f0&4)?0x40:0)|((f0&8)?0x80:0)|(((f0&2)?8:0)|1);
+  d=a3[4];
+  *q++=((f0&1)?4:0)|(d?2:0)|((f0&4)?0x40:0)|((f0&8)?0x80:0)|(((f0&2)?8:0)|1);
   if(t) *q=(t<<4)|3;
   M2C_FIELD(p,u16*,2)=(u8)n+2;
   ((void (*)(void*,s32,void*))fn_802FBB48)((void*)arg0,0,p);
