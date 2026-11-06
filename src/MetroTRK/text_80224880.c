@@ -926,6 +926,11 @@ void fn_80225588(void) {
     OSResetSystem(0, 0, 0);
 }
 
+void TRKLoadContext(void *context, s32 arg1) {
+ u16 state = M2C_FIELD(context,u16 *,0x1A2);
+ if(state & 2) M2C_FIELD(context,u16 *,0x1A2)=state & ~2;
+}
+
 void TRKEXICallBack(s16 arg0, void *ctx) {
     M2C_UNK OSEnableScheduler();
     void TRKLoadContext(void *, s32);
@@ -2770,29 +2775,20 @@ TRKTargetSetStopped(0);
 }
 return M2C_FIELD(lbl_8044DF58,s32*,0);
 }
-#pragma pop
+#pragma opt_common_subs off
 s32 fn_8022915C(s32 arg0, s32 arg1) {
-    extern u8 lbl_8044DF58[24];
-    M2C_UNK TRKTargetSetStopped(M2C_UNK);
-    s32 err;
+extern u8 lbl_8044DF58[24]; M2C_UNK TRKTargetSetStopped(M2C_UNK); s32 err;
+if(arg1!=0)return 0x703;
+M2C_FIELD(lbl_8044DF58,s32 *,4)=0;
+M2C_FIELD(lbl_8044DF58,s32 *,8)=arg0;
+err=TRKEnableTrace();
+if(err==0){
 
-    if (arg1 != 0) {
-        return 0x703;
-    }
-    M2C_FIELD(lbl_8044DF58, s32 *, 4) = 0;
-    M2C_FIELD(lbl_8044DF58, s32 *, 8) = arg0;
-    err = TRKEnableTrace();
-    if (err == 0) {
-        u8 *s = lbl_8044DF58;
-
-        if (M2C_FIELD(s, s32 *, 4) == 0 || M2C_FIELD(s, s32 *, 4) == 1) {
-            M2C_FIELD(s, s32 *, 8)--;
-        }
-    }
-    TRKTargetSetStopped(0);
-    return 0;
+if(M2C_FIELD(lbl_8044DF58,s32 *,4)==0 || M2C_FIELD(lbl_8044DF58,s32 *,4)==1) M2C_FIELD(lbl_8044DF58,s32 *,8)--;
 }
-
+TRKTargetSetStopped(0);return 0;
+}
+#pragma opt_common_subs reset
 s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8044DF58[24];
 
