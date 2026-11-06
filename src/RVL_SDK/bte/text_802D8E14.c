@@ -1969,6 +1969,18 @@ void fn_802EE83C(void) {
  memset(lbl_804DBB98,0,0x404); lbl_804DBB98[0x401]=0;
 }
 
+u8 fn_802EE880(s32 arg0) {
+ u8 fn_802EF0A4(void); extern u8 lbl_804DBB98[];
+ u8 result;
+ if(lbl_804DBB98[0x400]) return 2;
+ if(!arg0) return 5;
+ result=fn_802EF0A4();
+ if(result) return result;
+ M2C_FIELD(lbl_804DBB98,s32 *,0x340)=arg0;
+ lbl_804DBB98[0x400]=1;
+ return 0;
+}
+
 void fn_802F10B8(void) {
     M2C_UNK fn_802F1280(M2C_UNK);
     fn_802F1280(0x11);
