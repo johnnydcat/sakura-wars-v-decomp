@@ -1234,6 +1234,10 @@ static inline Rec8014 *findRec8014(RecTable8014 *tbl, s32 key) {
     }
     return 0;
 }
+extern void *lbl_8056FFBC;
+static inline Rec8014 *lookupRec8014(s32 key) {
+    return findRec8014(M2C_FIELD(lbl_8056FFBC, RecTable8014 **, 0x50), key);
+}
 extern "C" void fn_8014D63C(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF68;
@@ -2389,20 +2393,20 @@ extern "C" s32 fn_80150234(void *arg0) {
     extern void *lbl_8056FF40, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FFBC;
     extern s32 lbl_8056FFE8;
     extern const f32 lbl_80572F68, lbl_80572F6C, lbl_80572F78, lbl_80572F7C;
+    Rec8014 *rec;
+    void *target;
     u32 cur;
     s32 dir;
     s32 locked;
     s32 count;
     s32 var_r0;
     s32 mode;
-    void *target;
     void *obj;
     Rec8014 *r2;
     u32 n;
     u32 *list;
     s32 idx;
     s32 next;
-    Rec8014 *rec;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
@@ -2427,9 +2431,8 @@ extern "C" s32 fn_80150234(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F6C;
             fn_8016FB80(1);
             fn_8015351C(arg0, M2C_FIELD(lbl_8056FFBC, void **, 0x68));
-            obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(obj, u32 *, 0x454)) {
-                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(obj, u32 *, 0x454), 0);
+            if (M2C_FIELD(lbl_8056FF68, u32 *, 0x8) != M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454)) {
+                fn_8019C7D0(lbl_8056FF88, M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), u32 *, 0x454), 0);
             }
             ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x78);
         }
