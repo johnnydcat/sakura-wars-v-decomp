@@ -2032,10 +2032,9 @@ s32 sprintf(char *s, const char *format, ...) {
 }
 
 char *fn_8021AED0(char *s, scan_format *format) {
-    scan_format f = lbl_803C9D88;
     s32 c;
     s32 flag_found;
-    s32 invert;
+    scan_format f = lbl_803C9D88;
     s32 i;
 
     if ((c = *++s) == '%') {
@@ -2051,10 +2050,10 @@ char *fn_8021AED0(char *s, scan_format *format) {
 
     if (MslIsDigit(c)) {
         f.field_width = 0;
-        while (MslIsDigit(c)) {
+        do {
             f.field_width = f.field_width * 10 + c - '0';
             c = *++s;
-        }
+        } while (MslIsDigit(c));
         if (f.field_width == 0) {
             f.conversion_char = 0xff;
             *format = f;
@@ -2139,7 +2138,9 @@ char *fn_8021AED0(char *s, scan_format *format) {
         f.set[1] = 0xc1;
         f.set[4] = 0xfe;
         break;
-    case '[':
+    case '[': {
+        s32 invert;
+
         if (f.argument_options == 3) f.argument_options = 10;
         else if (f.argument_options != 0) f.conversion_char = 0xff;
         c = *++s;
@@ -2152,7 +2153,7 @@ char *fn_8021AED0(char *s, scan_format *format) {
             f.set[']' >> 3] |= 1 << (']' & 7);
             c = *++s;
         }
-        while (c != 0 && c != ']') {
+        do {
             f.set[(u8)c >> 3] |= 1 << (c & 7);
             if (s[1] == '-' && s[2] != 0 && s[2] != ']') {
                 s32 end = s[2];
@@ -2160,10 +2161,11 @@ char *fn_8021AED0(char *s, scan_format *format) {
                     f.set[(u8)c >> 3] |= 1 << (c & 7);
                     c++;
                 } while (c <= end);
-                s += 2;
+                c = *(s += 3);
+                continue;
             }
             c = *++s;
-        }
+        } while (c != 0 && c != ']');
         if (c == 0) {
             f.conversion_char = 0xff;
             break;
@@ -2172,6 +2174,7 @@ char *fn_8021AED0(char *s, scan_format *format) {
             for (i = 0; i < 32; i++) f.set[i] = ~f.set[i];
         }
         break;
+    }
     default:
         f.conversion_char = 0xff;
         break;
@@ -4116,9 +4119,9 @@ void fn_80224588(void) {
     fn_802214FC();
 }
 
-void fn_8022458C(void) {
-    M2C_UNK fn_80221610();
-    fn_80221610();
+f64 fn_8022458C(f64 x, f64 y) {
+    f64 fn_80221610(f64, f64);
+    return fn_80221610(x, y);
 }
 
 #pragma fp_contract off
