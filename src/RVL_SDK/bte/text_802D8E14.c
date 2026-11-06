@@ -1,5 +1,14 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline u8 *BteFindChannel802EAE3C(u32 handle) {
+ extern u8 lbl_804DB6A0[944];
+ u8 *p=lbl_804DB6A0+0xAC;
+ u32 i;
+ for(i=0;i<8;i++,p+=0x60) {
+ if(p[0] && *(u16*)(p+6)==handle) return p;
+ }
+ return 0;
+}
 extern const u8 lbl_803D7B90[12], lbl_803D7CC0[24];
 extern u8 lbl_804D8AC8[];
 void fn_802DB4AC(void);
@@ -5489,20 +5498,21 @@ void fn_802F8E3C(u32 arg0, s16 *arg1) {
 void fn_802F8F44(u32 arg0, s16 *arg1) {
  extern u8 lbl_804DC788[];
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16*);
+ u8 *messages=lbl_8041F088;
  s32 index=arg0-0x40;
  void *p;
  if(index>=10) {
-  if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,lbl_8041F088,arg0);
+  if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,messages,arg0);
   p=0;
  } else {
-  p=M2C_FIELD(lbl_804DC788,void**,0x3C+index*4);
+  p=M2C_FIELD(lbl_804DC788+index*4,void**,0x3C);
   if(p && M2C_FIELD(p,u16*,0x68)!=arg0) {
-   if(lbl_804DC788[0x414]>=2U) fn_802D87C0((void*)0x90001,lbl_8041F088+0x1C,arg0,M2C_FIELD(p,u16*,0x68));
+   if(lbl_804DC788[0x414]>=2U) fn_802D87C0((void*)0x90001,messages+0x1C,arg0,M2C_FIELD(p,u16*,0x68));
    p=0;
   }
  }
  if(!p) {
-  if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,lbl_8041F088+0x8C,arg0);
+  if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,messages+0x8C,arg0);
  } else fn_802F9564((s32)p,11,arg1);
 }
 #pragma global_optimizer reset
