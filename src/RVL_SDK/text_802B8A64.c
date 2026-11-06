@@ -3207,30 +3207,28 @@ void fn_802D11F0(u8 *dev) {
     s32 fn_8021864C(void *, void *, s32);
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    u8 *base = lbl_804AA480;
+    DevLru *lru = (DevLru *)lbl_804AA480;
     M2C_UNK level;
     s32 i;
 
-#define ENT(n) ((u8 **)(base + 0x1C + (n) * 0xC))
     level = OSDisableInterrupts();
     for (i = 0; i < 6; i++) {
-        if (fn_8021864C(ENT(i)[0] + 0x40, dev + 0x40, 6) == 0) {
-            if (fn_8021864C(**(u8 ***)(base + 0x14) + 0x40, ENT(i)[0] + 0x40, 6) != 0) {
-                ((u8 **)ENT(i)[1])[2] = ENT(i)[2];
-                if (fn_8021864C(**(u8 ***)(base + 0x18) + 0x40, ENT(i)[0] + 0x40, 6) == 0) {
-                    *(u8 **)(base + 0x18) = ENT(i)[1];
+        if (fn_8021864C(lru->nodes[i].dev + 0x40, dev + 0x40, 6) == 0) {
+            if (fn_8021864C(lru->newest->dev + 0x40, lru->nodes[i].dev + 0x40, 6) != 0) {
+                lru->nodes[i].older->newer = lru->nodes[i].newer;
+                if (fn_8021864C(lru->oldest->dev + 0x40, lru->nodes[i].dev + 0x40, 6) == 0) {
+                    lru->oldest = lru->nodes[i].older;
                 } else {
-                    ((u8 **)ENT(i)[2])[1] = ENT(i)[1];
+                    lru->nodes[i].newer->older = lru->nodes[i].older;
                 }
-                ENT(i)[2] = *(u8 **)(base + 0x14);
-                (*(u8 ***)(base + 0x14))[1] = (u8 *)ENT(i);
-                *(u8 ***)(base + 0x14) = ENT(i);
-                ENT(i)[1] = NULL;
+                lru->nodes[i].newer = lru->newest;
+                lru->newest->older = &lru->nodes[i];
+                lru->newest = &lru->nodes[i];
+                lru->nodes[i].older = NULL;
             }
             break;
         }
     }
-#undef ENT
     OSRestoreInterrupts(level);
 }
 
