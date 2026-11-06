@@ -1,5 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern __declspec(section ".rodata") const f32 lbl_803D2220, lbl_803D2224;
 typedef union CriIntFloat80231BE4 { f64 d; u32 words[2]; } CriIntFloat80231BE4;
 extern const f64 lbl_803CB468[];
 extern const u8 lbl_803CB460[];
