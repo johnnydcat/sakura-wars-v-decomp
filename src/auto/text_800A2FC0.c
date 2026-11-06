@@ -22756,13 +22756,14 @@ void fn_800D4190(void) {
     fn_800D1E4C();
 }
 
+#pragma opt_common_subs off
 void fn_800D4194(void *arg0, void *arg1) {
     M2C_UNK fn_800D1D80(void *, f32);
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
     extern M2C_UNK lbl_8043B210[24];
-    u32 count;
     f32 value;
+    u32 count;
     count = lbl_8043B210[0];
     value = (f32)count * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
     fn_800D7EF0(arg0, arg1, value);
@@ -22771,7 +22772,7 @@ void fn_800D4194(void *arg0, void *arg1) {
     value = (f32)count * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
     fn_800D1D80(arg0, value);
 }
-
+#pragma opt_common_subs reset
 void *fn_800D4234(void *arg0) {
 M2C_UNK fn_800D7FE8();
 s32 fn_800116AC();
