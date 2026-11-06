@@ -1,13 +1,6 @@
 /* Functions from 0x8007E81C to 0x8007F3BC, found by decomp-toolkit. */
 #include "common.h"
 typedef struct RenderQuad7ECAC { f32 v[4][4]; } RenderQuad7ECAC;
-typedef struct Flags4_7EC78 {
-    u32 pad0 : 6;
-    u32 bit25 : 1;
-    u32 pad1 : 7;
-    u32 bit17 : 1;
-    u32 pad2 : 17;
-} Flags4_7EC78;
 extern const RenderQuad7ECAC lbl_803B85B8;
 extern void *lbl_805709A0;
 void *fn_803AF448(void *);
