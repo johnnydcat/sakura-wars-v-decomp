@@ -8858,7 +8858,7 @@ if(p[0] && M2C_FIELD(p,u16 *,0x28)!=0xFFFF) fn_802F35CC(M2C_FIELD(p,u16 *,0x28),
 
 s32 fn_802F6EAC(u8 *arg0) {
     s32 fn_802E60E4(void *);
-    s32 fn_802DF1BC(void *,s32,s32);
+    s32 fn_802DF1BC(void *,u8,s32);
     void fn_802D8D90(void *,s16,s32);
     s32 fn_802F6FC4(u8 *);
     extern u8 lbl_804DBFA0[],lbl_804D8ED8[],lbl_8041EBA4[];
@@ -9780,7 +9780,6 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 }
 
 #pragma push
-#pragma global_optimizer off
 #pragma switch_tables on
 void fn_802F95A8(s32 arg0, s32 arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
