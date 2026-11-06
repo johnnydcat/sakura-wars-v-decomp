@@ -234,7 +234,6 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-static u8 lbl_804AA480[1872]={0};
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -5473,15 +5472,197 @@ void fn_802CB6E0(void) {
 
 }
 
+void fn_802CB6F0(s32 arg0) {
+    void fn_802CC980(s32, ...);
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK memcpy(void *, void *, s32);
+    extern u8 lbl_80417E30[];
+    extern void *lbl_804A6CD0[];
+    extern u8 lbl_805703A0, lbl_805703A1, lbl_805703A2, lbl_805703A3;
+
+    u8 buf[10];
+    u8 sp18[8];
+    u8 sp20[8];
+    u8 sp38;
+    M2C_UNK level;
+    s32 sp3C, sp40;
+    s32 sp44, sp48, sp4C, sp50;
+    u32 temp_r0, temp_r0_2, temp_r0_3, temp_r0_4, temp_r0_5;
+    u8 temp_r0_6, temp_r0_7, temp_r0_8;
+    u32 temp_r3_2, temp_r3_3, temp_r3_4;
+    u32 temp_r4_2, temp_r4_3, temp_r4_4, temp_r4_5;
+    u32 temp_r5_2, temp_r5_3, temp_r5_4, temp_r5_5, temp_r5_6;
+    u32 temp_r6, temp_r6_2;
+    u32 temp_r7, temp_r7_2, temp_r7_3, temp_r7_4;
+    u8 temp_r7_5;
+    u32 temp_r8_7, temp_r8_8, temp_r8_9, temp_r8_10, temp_r8_11;
+    u32 temp_r9, temp_r9_2, temp_r9_3, temp_r9_4, temp_r9_5, temp_r9_6;
+    u32 temp_r10, temp_r10_2, temp_r10_3, temp_r10_4;
+    u32 temp_r11, temp_r11_2;
+    u32 temp_r12;
+    u32 temp_r14, temp_r14_2, temp_r14_3;
+    u8 temp_r15, temp_r25;
+    s32 temp_r18, temp_r18_2;
+    u8 *p;
+    u8 *tbl;
+    u8 *sb;
+    u8 *t;
+    u32 a1, a2, a3;
+    u32 key;
+    u32 off;
+    u32 idx;
+    u32 i;
+    s32 n;
+
+    p = lbl_804A6CD0[arg0];
+    tbl = lbl_80417E30;
+    sb = lbl_80417E30 + 0x30;
+
+    lbl_805703A3 = (u8)(OSGetTick() >> 8);
+    lbl_805703A2 = (u8)((OSGetTick() >> 16) & 0x3f);
+    lbl_805703A1 = (u8)((OSGetTick() >> 24) & 0x4c);
+    lbl_805703A0 = 0xff;
+
+    a1 = lbl_805703A1;
+    a2 = lbl_805703A2;
+    a3 = lbl_805703A3;
+    key = (a1 + a3 * a2) % 255;
+    idx = key % 7;
+    off = idx * 6;
+    i = 0;
+    n = 2;
+    do {
+        u8 *dst = buf + i;
+        i += 5;
+        key = (a1 + key * a2) % 255;
+        dst[0] = sb[key];
+        key = (a1 + key * a2) % 255;
+        dst[1] = sb[key];
+        key = (a1 + key * a2) % 255;
+        dst[2] = sb[key];
+        key = (a1 + key * a2) % 255;
+        dst[3] = sb[key];
+        key = (a1 + key * a2) % 255;
+        dst[4] = sb[key];
+    } while (--n != 0);
+
+    t = tbl + off;
+    lbl_805703A3 = (u8)key;
+
+    fn_802CC980((s32)(tbl + 0x1260), t[0], t[1], t[2], t[3], t[4], t[5]);
+    fn_802CC980((s32)(tbl + 0x127c), buf[0], buf[1], buf[2], buf[3], buf[4],
+                buf[5], buf[6], buf[7], buf[8], buf[9]);
+    fn_802CC980((s32)(tbl + 0x12a4), sb[buf[0]], sb[buf[1]], sb[buf[2]], sb[buf[3]],
+                sb[buf[4]], sb[buf[5]], sb[buf[6]], sb[buf[7]], sb[buf[8]], sb[buf[9]]);
+
+    temp_r4_2 = sb[buf[2]];
+    temp_r5_2 = sb[buf[0]];
+    temp_r9 = temp_r4_2 >> 31;
+    temp_r0 = (temp_r4_2 << 29) - temp_r9;
+    level = OSDisableInterrupts();
+    temp_r8_7 = temp_r5_2 >> 31;
+    temp_r10 = sb[buf[5]];
+    temp_r0_2 = (temp_r5_2 << 29) - temp_r8_7;
+    temp_r9_2 = ((temp_r0 << 3) | (temp_r0 >> 29)) + temp_r9;
+    temp_r3_2 = sb[buf[8]];
+    temp_r12 = t[0] ^ temp_r10;
+    temp_r14_2 = ((temp_r0_2 << 3) | (temp_r0_2 >> 29)) + temp_r8_7;
+    temp_r3_3 = temp_r3_2 >> 31;
+    temp_r18 = (temp_r3_2 << 29) - temp_r3_3;
+    temp_r7_2 = sb[buf[1]];
+    temp_r6 = sb[buf[7]];
+    temp_r14_3 = t[1] ^ temp_r7_2;
+    temp_r3_4 = ((temp_r18 << 3) | (temp_r18 >> 29)) + temp_r3_3;
+    sp40 = t[4];
+    temp_r9_3 = temp_r6 >> 31;
+    temp_r8_8 = (temp_r6 << 29) - temp_r9_3;
+    temp_r11 = sb[buf[6]];
+    temp_r9_4 = ((temp_r8_8 << 3) | (temp_r8_8 >> 29)) + temp_r9_3;
+    temp_r8_9 = t[2] ^ temp_r11;
+    sp3C = temp_r6 ^ ((u8)(((s32)temp_r14_3 >> temp_r14_2) | (temp_r14_3 << (8 - temp_r14_2))) - temp_r10);
+    temp_r0_3 = sb[buf[4]];
+    temp_r18_2 = t[3] ^ temp_r0_3;
+    temp_r9_5 = sb[buf[9]];
+    temp_r8_10 = sb[buf[3]];
+    temp_r5_3 = temp_r5_2 ^ ((u8)(((s32)temp_r8_9 >> temp_r3_4) | (temp_r8_9 << (8 - temp_r3_4))) - temp_r4_2);
+    temp_r4_3 = temp_r4_2 ^ ((u8)(((s32)temp_r18_2 >> temp_r9_4) | (temp_r18_2 << (8 - temp_r9_4))) - temp_r8_10);
+    sp38 = temp_r0_3 ^ ((u8)(((s32)temp_r12 >> temp_r9_2) | (temp_r12 << (8 - temp_r9_2))) - temp_r9_5);
+    temp_r5_4 = sp40 ^ temp_r7_2;
+    temp_r4_4 = temp_r11 >> 31;
+    temp_r11_2 = (temp_r11 << 29) - temp_r4_4;
+    temp_r4_5 = ((temp_r11_2 << 3) | (temp_r11_2 >> 29)) + temp_r4_4;
+    temp_r5_5 = t[5] ^ temp_r6;
+    temp_r10_2 = temp_r0_3 ^ ((u8)(((s32)temp_r5_4 >> temp_r4_5) | (temp_r5_4 << (8 - temp_r4_5))) - temp_r8_10);
+    temp_r0_4 = temp_r9_5 ^ ((u8)(((s32)temp_r5_5 >> temp_r3_4) | (temp_r5_5 << (8 - temp_r3_4))) - temp_r10);
+
+    fn_802CC980((s32)(tbl + 0x12cc), sp38, (u8)sp3C, temp_r5_3, temp_r4_3,
+                temp_r10_2, temp_r0_4);
+
+    temp_r0_5 = (idx + 2) << 8;
+    temp_r10_3 = (idx + 1) << 8;
+    sp44 = temp_r10_2 + temp_r10_3;
+    sp48 = buf[3] + temp_r0_5;
+    sp4C = sp38 + temp_r10_3;
+    sp50 = buf[2] + temp_r0_5;
+    temp_r7_3 = sb[buf[7] + temp_r0_5];
+    temp_r0_6 = sb[sp44];
+    temp_r6_2 = sb[temp_r0_4 + temp_r10_3];
+    temp_r5_6 = sb[buf[4] + temp_r0_5];
+    temp_r0_7 = sb[(u8)sp3C + temp_r10_3];
+    temp_r7_4 = sb[buf[8] + temp_r0_5];
+    temp_r0_8 = sb[buf[5] + temp_r0_5];
+    temp_r7_5 = sb[buf[1] + temp_r10_3] ^ temp_r7_4;
+    temp_r9_6 = sb[temp_r5_3 + temp_r10_3];
+    temp_r8_11 = sb[buf[9] + temp_r0_5];
+    temp_r25 = sb[temp_r4_3 + temp_r10_3];
+    temp_r10_4 = sb[sp4C];
+    temp_r15 = sb[buf[6] + temp_r0_5];
+    sp20[0] = temp_r0_6 ^ sb[sp48];
+    sp20[1] = temp_r9_6 ^ temp_r0_8;
+    sp20[2] = temp_r6_2 ^ temp_r7_3;
+    sp20[3] = temp_r10_4 ^ sb[sp50];
+    sp20[4] = temp_r0_7 ^ temp_r5_6;
+    sp20[5] = temp_r25 ^ temp_r8_11;
+    sp20[6] = sb[buf[0] + temp_r10_3] ^ temp_r15;
+    sp20[7] = temp_r7_5;
+    sp18[0] = temp_r10_4 ^ sb[buf[1] + temp_r0_5];
+    sp18[1] = temp_r6_2 ^ temp_r5_6;
+    sp18[2] = temp_r25 ^ sb[buf[0] + temp_r0_5];
+    sp18[3] = temp_r9_6 ^ temp_r8_11;
+    sp18[4] = temp_r0_6 ^ temp_r7_3;
+    sp18[5] = temp_r0_7 ^ temp_r7_4;
+    sp18[6] = sb[buf[3] + temp_r10_3] ^ temp_r0_8;
+    sp18[7] = sb[buf[2] + temp_r10_3] ^ temp_r15;
+
+    fn_802CC980((s32)(tbl + 0x12e8), sp20[0], sp20[1], sp20[2], sp20[3],
+                sp20[4], sp20[5], sp20[6], sp20[7]);
+    fn_802CC980((s32)(tbl + 0x1308), sp18[0], sp18[1], sp18[2], sp18[3],
+                sp18[4], sp18[5], sp18[6], sp18[7]);
+
+    for (i = 0; i < 10; i++) {
+        ((u8 *)p)[0x914 + i] = buf[9 - i];
+    }
+    ((u8 *)p)[0x91e] = temp_r0_4;
+    ((u8 *)p)[0x91f] = temp_r10_2;
+    ((u8 *)p)[0x920] = temp_r4_3;
+    ((u8 *)p)[0x921] = temp_r5_3;
+    ((u8 *)p)[0x922] = (u8)sp3C;
+    ((u8 *)p)[0x923] = sp38;
+    memcpy((u8 *)p + 0x924, sp20, 8);
+    memcpy((u8 *)p + 0x92c, sp18, 8);
+    OSRestoreInterrupts(level);
+}
+
 #pragma push
 #pragma dont_inline off
 #pragma pool_data on
 void fn_802CBDE0(s32 chan) {
 void fn_802CC980(s32,...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); M2C_UNK memcpy(void*,void*,s32);
 u8 rand[10],ft[8],sb[8];
-u8 key0,key1,key2,key3,key4,key5;
+u8 key5,key4,key3,key2,key1,key0;
 u8 index,seed,i,offset; s32 level,a,b;
-u8 *p=lbl_804A6CD0[chan],*base=lbl_80417E30,*table,*key;
+u8 *key,*table,*p=lbl_804A6CD0[chan],*base=lbl_80417E30;
 lbl_805703A3=OSGetTick()>>8;
 lbl_805703A2=(OSGetTick()>>16)&63;
 lbl_805703A1=(OSGetTick()>>24)&0x4c;
@@ -5489,19 +5670,21 @@ lbl_805703A0=255;
 seed=(lbl_805703A1+lbl_805703A3*lbl_805703A2)%255U;
 index=seed%7;offset=index*6;
 table=base+0x960;
-for(i=0;i<10;i++){seed=(lbl_805703A1+seed*lbl_805703A2)%255U;rand[i]=table[seed];}
+for(i=0;i<10;i++){seed=(lbl_805703A1+seed*lbl_805703A2)%255U;rand[i]=(base+0x960)[(u8)seed];}
 lbl_805703A3=seed;
-key=base+0x930+offset;
+key=base+0x930;
+key=offset+key;
 fn_802CC980((s32)(base+0x1260),key[0],key[1],key[2],key[3],key[4],key[5]);
 fn_802CC980((s32)(base+0x127c),rand[0],rand[1],rand[2],rand[3],rand[4],rand[5],rand[6],rand[7],rand[8],rand[9]);
 fn_802CC980((s32)(base+0x12a4),table[rand[0]],table[rand[1]],table[rand[2]],table[rand[3]],table[rand[4]],table[rand[5]],table[rand[6]],table[rand[7]],table[rand[8]],table[rand[9]]);
+table=base+0x960;
 level=OSDisableInterrupts();
-key0=table[rand[7]]^(table[rand[6]]+WpadRotateByte(key[0]^table[rand[0]],table[rand[1]]%8));
-key1=table[rand[1]]^(table[rand[3]]+WpadRotateByte(key[1]^table[rand[4]],table[rand[2]]%8));
-key2=table[rand[5]]^(table[rand[4]]+WpadRotateByte(key[2]^table[rand[2]],table[rand[8]]%8));
-key3=table[rand[0]]^(table[rand[7]]+WpadRotateByte(key[3]^table[rand[6]],table[rand[9]]%8));
-key4=table[rand[1]]^(table[rand[8]]+WpadRotateByte((u8)(key[4]^table[rand[5]]),table[rand[4]]%8));
-key5=table[rand[5]]^(table[rand[8]]+WpadRotateByte((u8)(key[5]^table[rand[9]]),table[rand[3]]%8));
+key0=table[rand[7]]^(table[rand[6]]+WpadRotateByte(key[0]^table[rand[0]],table[rand[1]]));
+key1=table[rand[1]]^(table[rand[3]]+WpadRotateByte(key[1]^table[rand[4]],table[rand[2]]));
+key2=table[rand[5]]^(table[rand[4]]+WpadRotateByte(key[2]^table[rand[2]],table[rand[8]]));
+key3=table[rand[0]]^(table[rand[7]]+WpadRotateByte(key[3]^table[rand[6]],table[rand[9]]));
+key4=table[rand[1]]^(table[rand[8]]+WpadRotateByte((u8)(key[4]^table[rand[5]]),table[rand[4]]));
+key5=table[rand[5]]^(table[rand[8]]+WpadRotateByte((u8)(key[5]^table[rand[9]]),table[rand[3]]));
 fn_802CC980((s32)(base+0x12cc),key0,key1,key2,key3,key4,key5);
 a=(index+1)<<8;b=(index+2)<<8;
 ft[0]=table[a+key4]^table[b+rand[3]];
@@ -5522,7 +5705,7 @@ sb[6]=table[a+rand[3]]^table[b+rand[5]];
 sb[7]=table[a+rand[2]]^table[b+rand[6]];
 fn_802CC980((s32)(base+0x12e8),ft[0],ft[1],ft[2],ft[3],ft[4],ft[5],ft[6],ft[7]);
 fn_802CC980((s32)(base+0x1308),sb[0],sb[1],sb[2],sb[3],sb[4],sb[5],sb[6],sb[7]);
-for(i=0;i<10;i++)p[0x914+i]=rand[9-i];
+for(i=0;i!=10;++i)p[0x914+i]=rand[9-i];
 p[0x91e]=key5;p[0x91f]=key4;p[0x920]=key3;p[0x921]=key2;p[0x922]=key1;p[0x923]=key0;
 memcpy(p+0x924,ft,8);memcpy(p+0x92c,sb,8);OSRestoreInterrupts(level);
 }
