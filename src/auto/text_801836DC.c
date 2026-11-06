@@ -26883,6 +26883,7 @@ return result;
 
 #pragma push
 #pragma dont_inline off
+#pragma global_optimizer off
 s32 fn_801CB5FC(void *actor,s32 id,void *pointArg,s32 outPosArg,s32 outDirArg,s32 matrix) {
 void fn_80174E00(void*,s32);M2C_UNK fn_80174E6C(void*,s32);void fn_80175364(void*,s32);void fn_8006063C(void*,void*);
 s32 fn_80175AB8(void*,s32,void*,void*,void*,s32);
@@ -26890,16 +26891,17 @@ M2C_UNK fn_803787CC(void*,void*,void*);M2C_UNK fn_803A1018(f32*,void*,void*);M2C
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);M2C_UNK fn_8039E28C(s32);M2C_UNK fn_8039E544(s32,void*);M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
 void fn_801CDF8C(s32,s32,s32,s32,void*);
 extern f32 lbl_805738BC,lbl_805738C0,lbl_805738C8,lbl_805738E8;
-struct V4 *point=pointArg,*outPos=(struct V4*)outPosArg,*outDir=(struct V4*)outDirArg;
-u8 obj[0x84];u32 flags[5];
+
+u8 obj[0x88];u32 flags[5];
 struct V4 step,pos,center,dir;
-struct V4 delta,cross,axis,other;
+struct V4 d,delta;
 s32 angles[4];
-struct V4 b,a,c,d,e,f,g;
-struct V4 neg1,neg2;
-void *world,*sub,*manager,*entry;
+struct V4 axis,cross;
+struct V4 b,a,c,e,g,f,other;
+
+void *world,*sub,*manager,*entry; s32 *resource;
 struct V4 *result;
-s32 mode;
+s32 mode,value;
 manager=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(manager)entry=M2C_FIELD(manager,u8**,0x20)+id*0x17C;else entry=0;
 if(entry)mode=*(s32*)entry;else mode=0;
@@ -26908,42 +26910,40 @@ if(mode==0) {
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 dir.x=lbl_805738BC;dir.y=lbl_805738C8;dir.z=lbl_805738BC;dir.w=lbl_805738C0;
 a=V4_Scale(&dir,M2C_FIELD(actor,f32*,0x264));
-b=V4_Sub(point,&a);V4_CopyFloats(&pos,&b);
+b=V4_Sub(((struct V4*)pointArg),&a);V4_CopyFloats(&pos,&b);
 c=V4_Scale(&dir,lbl_805738E8);V4_CopyFloats(&step,&c);
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 fn_80175364(flags,1);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
-fn_80174E00(obj,0);M2C_FIELD(obj,s16*,0x80)=M2C_FIELD(actor,s32*,0x90);if(M2C_FIELD(obj,s16*,0x82)<0)M2C_FIELD(obj,s16*,0x82)=M2C_FIELD(obj,s16*,0x80);
+fn_80174E00(obj,0);M2C_FIELD(obj,s16*,0x80)=M2C_FIELD(actor,s32*,0x90);value=M2C_FIELD(obj,s16*,0x80);if(M2C_FIELD(obj,s16*,0x82)<0)M2C_FIELD(obj,s16*,0x82)=value;
 *(struct Quat *)(obj)=*(struct Quat *)&pos;*(struct Quat *)(obj+16)=*(struct Quat *)&step;M2C_FIELD(obj,s32*,0x40)=4;fn_8006063C(obj+0x4C,obj);
 fn_80175364(flags,1);if(!(M2C_FIELD(actor,u32*,0x54)&2))flags[0]|=0x80;
 world=M2C_FIELD(lbl_8056FFBC,void**,0x60);sub=world;if(world)sub=(u8*)world+0x48;result=(struct V4 *)fn_80175AB8(world,id,obj,sub,flags,1);
 if(!result){step.y=-step.y;*(struct Quat *)(obj)=*(struct Quat *)&pos;*(struct Quat *)(obj+16)=*(struct Quat *)&step;M2C_FIELD(obj,s32*,0x40)=4;fn_8006063C(obj+0x4C,obj);world=M2C_FIELD(lbl_8056FFBC,void**,0x60);sub=world;if(world)sub=(u8*)world+0x48;result=(struct V4 *)fn_80175AB8(world,id,obj,sub,flags,1);if(!result){fn_80174E6C(obj,-1);return 0;}}
-point->x=result->x;point->y=result->y;point->z=result->z;point->w=result->w;
+((struct V4*)pointArg)->x=result->x;((struct V4*)pointArg)->y=result->y;((struct V4*)pointArg)->z=result->z;((struct V4*)pointArg)->w=result->w;
 fn_80174E6C(obj,-1);}
 } else {
-fn_803787CC(&center,point,(u8*)fn_801C116C(actor)+0x70);
-d=V4_Sub(point,&center);
-fn_803A1018((f32*)&delta,(u8*)fn_801C116C(actor)+0x80,&d);
-fn_803A1018((f32*)&dir,&delta,(u8*)fn_801C116C(actor)+0x80);
-neg1.x=-dir.x;neg1.y=-dir.y;neg1.z=-dir.z;neg1.w=dir.w;
-e=neg1;V4_CopyFloats(&dir,&e);
+fn_803787CC(&center,((struct V4*)pointArg),(u8*)fn_801C116C(actor)+0x70);
+d=V4_Sub(((struct V4*)pointArg),&center);
+resource=fn_801C116C(actor)+32;fn_803A1018((f32*)&delta,resource,&d);
+resource=fn_801C116C(actor)+32;fn_803A1018((f32*)&dir,&delta,resource);
+e=V4_NegateXYZ(&dir);V4_CopyFloats(&dir,&e);
 fn_803A1100((struct Quat*)&dir,(struct Quat*)&dir);
 f=V4_Scale(&dir,M2C_FIELD(fn_801C1198(actor),f32*,0x20));
-g=V4_Sub(&center,&f);V4_CopyFloats(point,&g);
+g=V4_Sub(&center,&f);V4_CopyFloats(((struct V4*)pointArg),&g);
 }
-if(outPos){outPos->x=center.x;outPos->y=center.y;outPos->z=center.z;outPos->w=center.w;}
+if(((struct V4*)outPosArg)){((struct V4*)outPosArg)->x=center.x;((struct V4*)outPosArg)->y=center.y;((struct V4*)outPosArg)->z=center.z;((struct V4*)outPosArg)->w=center.w;}
 if(lbl_805738BC==dir.x && lbl_805738BC==dir.y && lbl_805738BC==dir.z)dir.z=lbl_805738C8;
-if(outDir){outDir->x=dir.x;outDir->y=dir.y;outDir->z=dir.z;outDir->w=dir.w;}
+if(((struct V4*)outDirArg)){((struct V4*)outDirArg)->x=dir.x;((struct V4*)outDirArg)->y=dir.y;((struct V4*)outDirArg)->z=dir.z;((struct V4*)outDirArg)->w=dir.w;}
 if(matrix){
 if(*fn_801C116C(actor)!=2){
-fn_8039E28C(matrix);fn_8039E544(matrix,point);
+fn_8039E28C(matrix);fn_8039E544(matrix,((struct V4*)pointArg));
 fn_800B3EF0(angles,dir.x,dir.y,dir.z);fn_8039EA48(matrix,matrix,angles[0],angles[1],angles[2]);
 }else {
-fn_803A1100((struct Quat*)&axis,(struct Quat*)((u8*)fn_801C116C(actor)+0x80));
-neg2.x=-axis.x;neg2.y=-axis.y;neg2.z=-axis.z;neg2.w=axis.w;
-other=neg2;V4_CopyFloats(&axis,&other);
+resource=fn_801C116C(actor)+32;fn_803A1100((struct Quat*)&axis,(struct Quat*)(resource));
+other=V4_NegateXYZ(&axis);V4_CopyFloats(&axis,&other);
 fn_803A1018((f32*)&cross,&dir,&axis);
-fn_801CDF8C(matrix,(s32)&axis,(s32)&cross,(s32)&dir,point);
+fn_801CDF8C(matrix,(s32)&axis,(s32)&cross,(s32)&dir,((struct V4*)pointArg));
 }
 }return 1;
 }
