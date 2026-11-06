@@ -20662,21 +20662,16 @@ void *fn_801AE7A8(void *arg0) {
 }
 
 
-#pragma push
-#pragma optimization_level 1
 void fn_801AE7EC(void *arg0) {
-    s32 temp_r4;
+    s32 flags;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r4 & 0x20000000) {
-        if (temp_r4 & 0x08000000) {
-            return;
-        }
-        fn_801ABB94(arg0);
-        fn_801AB478((s32) arg0);
+    flags = M2C_FIELD(arg0, s32 *, 4);
+    if (!(flags & 0x20000000) || (flags & 0x08000000)) {
+        return;
     }
+    fn_801ABB94(arg0);
+    fn_801AB478((s32) arg0);
 }
-#pragma pop
 void *fn_801AE838(void *arg0, void *arg1) {
     M2C_UNK fn_801AB1EC();
     M2C_UNK fn_801AEB78(void *);
@@ -30666,21 +30661,17 @@ return fn_80377728(arg4,arg5);
 }
 
 #pragma push
-#pragma auto_inline off
+#pragma opt_common_subs off
 M2C_UNK fn_801C3E70(void *arg0) {
 s32 fn_801C3EDC(void*,s32,void*);
 void *p=M2C_FIELD(arg0,void**,0x48);
-s32 result;
-result=fn_801C3EDC(arg0,M2C_FIELD(p,s32*,4),(u8*)p+0x2EF0);
-p=M2C_FIELD(arg0,void**,0x48);
-M2C_FIELD(p,s32*,0x2F0C)=result;
+M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F0C)=fn_801C3EDC(arg0,M2C_FIELD(p,s32*,4),(u8*)p+0x2EF0);
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F14)=0;
 p=M2C_FIELD(arg0,void**,0x48);
 if(M2C_FIELD(p,s32*,0x2F0C)) M2C_FIELD(p,s32*,0x2F18)=M2C_FIELD(p,s32*,0x2EF0);
 else M2C_FIELD(p,s32*,0x2F18)=0;
 }
-
-#pragma use_lmw_stmw on
+#pragma pop
 s32 fn_801C3EDC(void *unused, s32 arg1, void *arg2) {
     u32 n;
     void **list;
