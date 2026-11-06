@@ -15,7 +15,8 @@ buffer=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(64,32);
 offset=*(s32*)0x800030F4>>2;
 fn_80308500(command,buffer,64,offset,0,0);
 while(fn_803086D0(command)!=0){if(fn_803086D0(command)>2||fn_803086D0(command)<0)fn_80352510();}
-lbl_8057071C=(*(s32*)0x800030F4+M2C_FIELD(buffer,s32*,56))>>2;
+size=M2C_FIELD(buffer,s32*,56);
+lbl_8057071C=(*(s32*)0x800030F4+size)>>2;
 } else lbl_8057071C=0x910;
 return lbl_8057071C;
 }
