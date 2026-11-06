@@ -4721,11 +4721,11 @@ else { length=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);length++; }
 }else{
 a=ReadBitAB7B4(arg0);
 b=ReadBitAB7B4(arg0);
-length=(a*2+b)+2;
+length=(a<<1)+b+2;
 offset=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);
 offset-=0x100;
 }
-offset=pos+offset;
+offset+=pos;
 while(length--){
 *dst++=M2C_FIELD((u8*)arg0+(pos&0x1fff),u8*,0x34)=M2C_FIELD((u8*)arg0+(offset&0x1fff),u8*,0x34);
 pos++;offset++;
@@ -24460,23 +24460,24 @@ void *fn_800D7E14(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" M2C_UNK fn_800177E8(void *, s32);
 extern "C" void *fn_800D7E74(void *arg0, s32 arg1) {
     extern const Triple lbl_803C9750;
     extern u8 lbl_803ED438[];
     extern const f32 lbl_80572090;
-    typedef void (StateObj34::*State)();
 
     fn_800177E8(arg0, arg1);
     M2C_FIELD(arg0, s32 *, 0) = 0x42544C53;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803ED438;
-    ((StateObj34 *)arg0)->state = *(const State *)&lbl_803C9750;
+    M2C_FIELD(arg0, Triple *, 0x34) = lbl_803C9750;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572090;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     return arg0;
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 M2C_UNK fn_800D7EF0(void *arg0, void *arg1, f32 farg0) {
