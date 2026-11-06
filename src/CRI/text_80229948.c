@@ -8,12 +8,14 @@ typedef struct CriTimeRecord76504 { s32 v[11]; } CriTimeRecord76504;
 #pragma dont_inline off
 static inline s32 CriStatus76504(void *self,u32 status,s32 bytes) {
 s32 fn_80272BE8(s32,s32);
-switch(status){
-case 0:return 0;
-case -2:if(bytes>0)return 0;return fn_80272BE8((s32)self,-2);
-case -3:if(bytes>0)return 0;return fn_80272BE8((s32)self,-3);
-default:return fn_80272BE8((s32)self,0xff000f04);
-}
+if(status==0)goto ok;
+if(status==(u32)-2)goto error2;
+if(status==(u32)-3)goto error3;
+goto other;
+ok:return 0;
+error2:if(bytes>0)return 0;return fn_80272BE8((s32)self,-2);
+error3:if(bytes>0)return 0;return fn_80272BE8((s32)self,-3);
+other:return fn_80272BE8((s32)self,0xff000f04);
 }
 #pragma pop
 #pragma push
