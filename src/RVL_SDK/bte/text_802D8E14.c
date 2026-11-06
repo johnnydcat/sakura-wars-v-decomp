@@ -103,7 +103,7 @@ static inline u8 *BteFindChannel802EAE3C(u32 handle) {
 void fn_802F84C4(void *, s32);
 extern const u8 lbl_803D7B90[12], lbl_803D7CC0[24];
 extern u8 lbl_804D8AC8[];
-void fn_802DB4AC(void);
+void fn_802DB4AC(s32, u8, u8, void *);
 typedef struct BteLink386C { u8 pad[0x36]; u16 available, pending; u8 pad3a[6]; u8 congested; } BteLink386C;
 #pragma options align=mac68k
 static u8 lbl_8041F088[] = "rfc_find_lcid_mcb LCID:0x%x";
@@ -2927,11 +2927,12 @@ s32 fn_802EBFD8(s32,u16);
 BteLinkOptions options;
 u8 mode;
 u8 *msg=lbl_8041B670;
-s32 i;
+{
+u32 i;
 u8 *p;
 p=lbl_804D8ED8+0x34;
 if(arg0) {
-for(i=0;(u32)i<4;i++,p+=0x11c) {
+for(i=0;i<4;i++,p+=0x11c) {
 if(p[0x119]) {
 u16 requested,result;
 u32 common;
@@ -2947,7 +2948,7 @@ if((u8)fn_802EBFD8(M2C_FIELD(p,u16*,0),result))M2C_FIELD(p,u16*,2)=result;
 }
 }
 } else {
-for(i=0;(u32)i<4;i++,p+=0x11c) {
+for(i=0;i<4;i++,p+=0x11c) {
 if(p[0x119] && M2C_FIELD(p,u16*,4) && !(u8)fn_802E492C(p+8,&mode)) {
 if(mode==2) {
 if(lbl_804D8ED8[0x27c0]>=5)fn_802D87A0((void*)0xd0004,msg+0x3bc,M2C_FIELD(p,u16*,0));
@@ -2964,6 +2965,7 @@ if(lbl_804D8ED8[0x636]>=3)result=common|((requested|M2C_FIELD(lbl_804D8ED8,u16*,
 if(lbl_804D8ED8[0x27c0]>=4)fn_802D87A0((void*)0xd0003,msg+0x40,result);
 if((u8)fn_802EBFD8(M2C_FIELD(p,u16*,0),result))M2C_FIELD(p,u16*,2)=result;
 M2C_FIELD(p,u16*,4)=0;
+}
 }
 }
 }
@@ -11696,6 +11698,33 @@ void fn_802FEE18(s32 arg0,u16 count,u16 *values) {
  u8 *p=BteWriteUuidList(buffer,count,values);
  fn_802FE9A8(arg0,1,6,p-buffer,buffer);
 }
+
+s32 fn_802FEF94(u32 arg0,u32 arg1) {
+extern u8 lbl_804DCBA0[],lbl_8041F9D0[];
+u8 *base=lbl_804DCBA0;u8 *record=base+0x1224;SdpStoredAttribute *attr;u16 i,j,n;u32 length;u8 *value;
+for(i=0;i<M2C_FIELD(base,u16*,0x1222);i++,record+=0x298){
+if(M2C_FIELD(record,u32*,0)==arg0){
+attr=(SdpStoredAttribute*)(record+12);
+if(base[0x4630]>=3U)fn_802D87C0((void*)0xa0002,lbl_8041F9D0,arg1,arg0);
+for(i=0;i<M2C_FIELD(record,u16*,8);i++,attr++){
+if(attr->id==arg1){
+length=attr->length;value=attr->value;
+if(length){for(j=0;j<M2C_FIELD(record,u16*,8);j++){SdpStoredAttribute *other=(SdpStoredAttribute*)(record+12)+j;if(other->value>value)other->value-=length;}}
+M2C_FIELD(record,u16*,8)--;
+for(;i<M2C_FIELD(record,u16*,8);i++,attr++)*attr=attr[1];
+if(length){
+n=M2C_FIELD(record,u32*,4)-(value+length-(record+0x138));
+for(j=0;j<n;j++,value++)*value=value[length];
+M2C_FIELD(record,u32*,4)-=length;
+}
+return 1;
+}
+}
+}
+}
+return 0;
+}
+
 #pragma pop
 
 #pragma global_optimizer off
