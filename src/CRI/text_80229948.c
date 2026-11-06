@@ -11427,7 +11427,7 @@ s32 fn_80240154(s32 arg0) {
     return temp_r31;
 }
 
-#pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_80240194(s32 arg0p) {
     void fn_80240C10(void *);
     void fn_80240C14(void *);
@@ -11487,7 +11487,7 @@ s32 fn_80240194(s32 arg0p) {
     fn_80240C14(sp8);
     return (s32) found;
 }
-#pragma opt_common_subs reset
+#pragma opt_propagation reset
 M2C_UNK fn_80240328(u8 *arg0) {
 void fn_80240C08(void);
 void fn_80240C0C(void);
@@ -16266,7 +16266,7 @@ void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
 }
 #pragma use_lmw_stmw reset
 void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
- M2C_UNK fn_8024B348(s32 *, s32 *);
+
  void fn_8024B4D8(s32 *, s32 *, u8 *);
  s32 a[8], b[6];
  s32 mode = *arg2;
