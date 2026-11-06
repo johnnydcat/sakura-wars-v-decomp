@@ -228,6 +228,7 @@ void fn_801FBC30(void *arg0) {
  extern const f32 lbl_805745C8;
  s32 codes[5];
  s32 a,b,c,d,e;
+ u32 swapped;
  void *pad;
  s32 previous,selected,mask,current,choice;
  u64 buttons;
@@ -251,10 +252,10 @@ void fn_801FBC30(void *arg0) {
  selected=M2C_FIELD(arg0,s32*,0xA4);
  if(selected!=previous)fn_800B8B6C(M2C_FIELD((u8*)arg0+(selected+4)*4,void**,0x3C),lbl_805745C8);
  if(M2C_FIELD(pad,u64*,0x50)&0x100010){
- a=0x574D4147;codes[0]=__lwbrx(&a,0);
- b=0x574D4148;codes[1]=__lwbrx(&b,0);
- c=0x574D4149;codes[2]=__lwbrx(&c,0);
- d=0x574D414A;codes[3]=__lwbrx(&d,0);
+ a=0x574D4147;swapped=__lwbrx(&a,0);codes[0]=swapped;
+ b=0x574D4148;swapped=__lwbrx(&b,0);codes[1]=swapped;
+ c=0x574D4149;swapped=__lwbrx(&c,0);codes[2]=swapped;
+ d=0x574D414A;swapped=__lwbrx(&d,0);codes[3]=swapped;
  e=0x574D414B;codes[4]=__lwbrx(&e,0);
  mask=M2C_FIELD(arg0,s32*,0xB4);current=M2C_FIELD(arg0,s32*,0xA4);choice=current;
  if(!(mask&4))choice=current-1;
@@ -363,6 +364,7 @@ extern "C" void *fn_801FC480(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus reset
+#pragma dont_inline off
 void fn_801FC54C(void *arg0) {
 void *fn_8001787C(s32);void *fn_8000D760(s32);
 void *fn_800B8218(void*,void*,const void*,const void*,s32);
@@ -406,7 +408,7 @@ if(!(flags&0x20000000))return;
 if(!(flags&0x8000))return;
 if(flags&0x80){
 p=M2C_FIELD(arg0,void**,0x54);
-if((u8)(M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124))){
+if(AnimationAtEnd801F(p)){
 s32 n=M2C_FIELD(arg0,s32*,0x40);
 if(n==0){
 M2C_FIELD(arg0,s32*,0x3c)=n;
@@ -428,7 +430,7 @@ M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&~0x80)|0x40;
 }}
 if(M2C_FIELD(arg0,u32*,4)&0x40){
 p=M2C_FIELD(arg0,void**,0x54);
-if((u8)(M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124))){
+if(AnimationAtEnd801F(p)){
 s32 n=M2C_FIELD(arg0,s32*,0x40);
 if(n==M2C_FIELD(p,s32*,0x114)){
 M2C_FIELD(arg0,s32*,0x3c)=n;
@@ -447,7 +449,6 @@ M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&~0x40)|0x80;
 }
 }}
 }
-#pragma dont_inline on
 s32 fn_801FC84C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
 #pragma global_optimizer reset
 #pragma dont_inline on
