@@ -35514,7 +35514,7 @@ return 0;
 }
 #pragma global_optimizer reset
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
     s32 *sub;
@@ -35791,6 +35791,7 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  *arg3 = remainder;
 }
 #pragma global_optimizer reset
+#pragma opt_reorder on
 void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 scale = 1000 / arg4;
  s32 minutes = M2C_FIELD(arg1, s32 *, 12);
@@ -35798,13 +35799,11 @@ void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 seconds = M2C_FIELD(arg1, s32 *, 16);
  s32 frames = M2C_FIELD(arg1, s32 *, 20) + M2C_FIELD(arg1, s32 *, 24);
  s32 half = M2C_FIELD(arg1, s16 *, 30);
- s32 quotient = arg0 / arg4;
  s32 total = frames + ((minutes / 10 * 2 + hours * 86292) + (seconds * 24 + minutes * 1438));
  *arg2 = total * scale + half * (scale / 2);
- *arg3 = quotient;
+ *arg3 = arg0 / arg4;
 }
-
-#pragma use_lmw_stmw off
+#pragma opt_reorder off
 void fn_8027FB98(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 rate;
     s32 frames;
@@ -35818,18 +35817,26 @@ void fn_8027FB98(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     *arg3 = arg0 / arg4;
 }
 void fn_8027FC4C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
- s32 scale, half, mins, frames, secs;
- unsigned int hours;
- s32 sub,total;
- scale=1000/arg4; half=scale/2;
- mins=M2C_FIELD(arg1,s32 *,0xC);
- frames=M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18);
- hours=M2C_FIELD(arg1,s32 *,8);
- secs=M2C_FIELD(arg1,s32 *,0x10);
- sub=M2C_FIELD(arg1,s16 *,0x1E);
- arg0=arg0/arg4;
- total=frames+(((mins/10)*2+hours*215892)+(secs*60+mins*3598));
- *arg2=total*scale+sub*half; *arg3=arg0;
+    s32 scale;
+    s32 half;
+    s32 mins;
+    s32 frames;
+    s32 hours;
+    unsigned int secs;
+    s32 sub;
+    s32 total;
+
+    scale = 1000 / arg4;
+    half = scale / 2;
+    mins = M2C_FIELD(arg1, s32 *, 0xC);
+    frames = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
+    hours = M2C_FIELD(arg1, s32 *, 8);
+    secs = M2C_FIELD(arg1, s32 *, 0x10);
+    sub = M2C_FIELD(arg1, s16 *, 0x1E);
+    arg0 = arg0 / arg4;
+    total = frames + (((mins / 10) * 2 + hours * 215892) + (secs * 60 + mins * 3598));
+    *arg2 = total * scale + sub * half;
+    *arg3 = arg0;
 }
 
 #pragma global_optimizer off
