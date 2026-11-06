@@ -437,6 +437,15 @@ void fn_802DA2A4(void) {
  M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(3,0);
 }
 
+void fn_802DA2BC(void *arg0){
+ s16 *fn_802D5A20(s32);
+ M2C_UNK fn_802D92C0(s32);
+ s16 *p;
+ M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2,(u8*)arg0+8);
+ p=fn_802D5A20(0x110);
+ if(p){*p=0x207;fn_802D92C0((s32)p);}
+}
+
 void fn_802DA424(void *arg0) {
  extern u8 lbl_804D8AF8[124];
  s16 *fn_802D5A20(M2C_UNK);
