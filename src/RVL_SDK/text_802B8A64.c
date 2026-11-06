@@ -46,7 +46,9 @@ static inline u8 WpadRotateByte(s32 value,u8 shift) { shift=shift%8; return (val
 static u16 lbl_804A65E8[60]={0};
 static u8 lbl_804A6660[120]={0};
 static u8 lbl_804A66D8[0x58]={0};
+#pragma global_optimizer off
 static inline s16 WpadDecodeIR7580(s16 low,s32 high) { return low|high; }
+#pragma global_optimizer reset
 typedef struct WpadIRCalibrationPoint { s16 x,y; u16 size; u8 index,pad; } WpadIRCalibrationPoint;
 typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,unk888,unk88A,unk88C,unk88E,unk890,unk892,unk894,unk896,unk898; u8 unk89A,unk89B; void (*unk89C)(s32,s32); void (*unk8A0)(s32,s32); u8 pad8A4[0x1D]; u8 unk8C1,unk8C2; u8 pad8C3[0x4E]; u8 unk911; u8 pad912[0x62]; u8 *unk974; u8 pad978[8]; u16 unk980; u8 pad982[14]; u8 unk990,unk991; } WpadCalibrationState;
 extern u8 lbl_8041A300[];
