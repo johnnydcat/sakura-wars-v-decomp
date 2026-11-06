@@ -19379,6 +19379,10 @@ s32 fn_80251D18(void) {
 }
 
 #pragma opt_common_subs off
+typedef struct { s32 state; u8 pad[0x690 - 4]; } Unk80251D28Ent;
+typedef struct { u8 pad[0x70]; Unk80251D28Ent ent[8]; } Unk80251D28Sub;
+typedef struct { s32 count; s32 flag; void *obj; u8 pad[4]; Unk80251D28Sub sub; } Unk80251D28G;
+
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
