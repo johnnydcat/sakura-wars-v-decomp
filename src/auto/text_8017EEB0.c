@@ -875,6 +875,43 @@ fn_8009AE54((u8*)arg0+0x29C,&a);
 if (&a.obj != NULL) { obj=a.obj; if (obj != NULL) { count=M2C_FIELD(obj,s32 *,8)-1; M2C_FIELD(obj,s32 *,8)=count; if(count==0) fn_8037D0E8(obj,0); } } }
 }
 
+void fn_80181E58(void *arg0) {
+M2C_UNK fn_8009AE54(void*,void*);
+M2C_UNK fn_8037D0E8(void*,M2C_UNK);
+void fn_801BE980(void*); void fn_801C2F74(void*);
+void fn_801A5B18(void*,s32,s32,s32,s32,f32);
+s32 fn_801B3688(void*,s32);
+extern void *lbl_8056FFBC,*lbl_8056FF88;
+extern f32 lbl_805732E0;
+Variant c,b,a;void *obj; s32 count; void *value; s32 x,ready;
+value=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+if(!value) {c.obj=NULL; c.value.i=1; c.type=0;
+if(c.obj!=NULL) {if(--M2C_FIELD(c.obj,s32*,8)==0)fn_8037D0E8(0,0);}
+c.obj=NULL; M2C_FIELD(arg0,u16*,0x2bc)|=0x80;
+fn_8009AE54((u8*)arg0+0x29c,&c);
+if(&c.obj!=NULL) {obj=c.obj;if(obj!=NULL) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(!count)fn_8037D0E8(obj,0);}}}
+else switch(M2C_FIELD(arg0,s32*,0x2d4)) {
+case 0:
+x=0;if(M2C_FIELD(arg0,s32*,0x10)>0)x=GetIntValue(arg0);
+if(!x) {fn_801BE980(value);fn_801C2F74(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x88):NULL);b.obj=NULL; b.value.i=1; b.type=0;
+if(b.obj!=NULL) {if(--M2C_FIELD(b.obj,s32*,8)==0)fn_8037D0E8(0,0);}
+b.obj=NULL; M2C_FIELD(arg0,u16*,0x2bc)|=0x80;
+fn_8009AE54((u8*)arg0+0x29c,&b);
+if(&b.obj!=NULL) {obj=b.obj;if(obj!=NULL) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(!count)fn_8037D0E8(obj,0);}}return;}
+M2C_FIELD(arg0,s32*,0x2d4)++;
+case 1:fn_801A5B18(value,5,0,0,1,lbl_805732E0);M2C_FIELD(arg0,s32*,0x2d4)++;return;
+case 2:
+if(M2C_FIELD(M2C_FIELD(value,void**,0x1a8),s32*,0x48)==0)ready=1;
+else ready=M2C_FIELD(value,u32*,0xb0)&0x80000000;
+if(ready && fn_801B3688(value,8)) {a.obj=NULL; a.value.i=1; a.type=0;
+if(a.obj!=NULL) {if(--M2C_FIELD(a.obj,s32*,8)==0)fn_8037D0E8(0,0);}
+a.obj=NULL; M2C_FIELD(arg0,u16*,0x2bc)|=0x80;
+fn_8009AE54((u8*)arg0+0x29c,&a);
+if(&a.obj!=NULL) {obj=a.obj;if(obj!=NULL) {count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(!count)fn_8037D0E8(obj,0);}}}
+break;
+}
+}
+
 void fn_80182104(void *arg0) {
     typedef struct {
         s32 f0;
