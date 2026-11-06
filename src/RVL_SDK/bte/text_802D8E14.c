@@ -7550,6 +7550,8 @@ M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
  }
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802FA238(void *arg0,u32 arg1,void *arg2){
 extern u8 lbl_804DC788[],lbl_8041F494[],lbl_8041F4B4[];
 void fn_802FD418(void *);
@@ -7588,6 +7590,7 @@ if(lbl_804DC788[0x414]>=2U)fn_802D87A0((void *)0x90001,lbl_8041F4B4,arg1);
 break;
 }
 }
+#pragma pop
 
 #pragma push
 #pragma optimization_level 4
