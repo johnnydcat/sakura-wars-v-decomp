@@ -24739,7 +24739,7 @@ return 0;
 }
 
 #pragma global_optimizer off
-static inline s32 IsTimeUp_80278088(void *arg0, s32 *busy, s32 *tm) {
+static s32 IsTimeUp_80278088(void *arg0, s32 *busy, s32 *tm) {
     s32 fn_80286470(s32, s32, s32, s32);
     if (M2C_FIELD(arg0, s32 *, 0x2678) < 0) return 0;
     if (*busy != 0) return 0;
