@@ -35829,7 +35829,7 @@ s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
     (*(s32 *)((char *)(arg0) + 0x1088)) = sp8;
     return temp_r3;
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 s32 fn_8027F670(void *arg0, s32 *arg1, s32 *arg2) {
     s32 temp_r0;
