@@ -4,14 +4,12 @@ typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, addr
 
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
-static inline void ClearMEM2ArenaRange(u32 start, u32 size) {
-    u32 len, flush;
+static inline u32 ClearMEM2ArenaRange(u32 start, u32 size) {
+    u32 flush;
     void DCZeroRange(u8*,u32);
-    M2C_UNK DCFlushRange(void*,s32);
-    len = size;
-    if (len > 0x40000) flush = start + (len - 0x40000); else flush = start;
-    DCZeroRange((u8*)start, len);
-    DCFlushRange((void*)flush, 0x40000);
+    if (size > 0x40000) flush = start + (size - 0x40000); else flush = start;
+    DCZeroRange((u8*)start, size);
+    return flush;
 }
 void __OSContextInit(void);
 void OSSwitchFPUContext(s32 exception, void *context);
@@ -6962,7 +6960,7 @@ void ClearMEM2Arena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
-u32 size,start;
+u32 start,size;
 if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
 if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
 if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
@@ -8771,8 +8769,7 @@ s32 fn_8034F440(u32 arg0, u16 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 4
-#pragma global_optimizer on
+#pragma optimization_level 3
 void fn_8034F580(u8 *src, u8 *dst) {
 s32 size;
 s32 i, from, out, link, count, bits;
@@ -11670,12 +11667,12 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(base+0x80);
         OSRestoreInterrupts(enabled);
-        M2C_FIELD(base,s64*,0x60)=OSGetTime();
-        p=(u32*)(base+4);
+        M2C_FIELD(((PlayRecordWork*)base)->record,u64*,0x60)=OSGetTime();
+        p=((PlayRecordWork*)base)->record+1;
         sum=0;
         for(i=31;i;i--) sum+=*p++;
-        M2C_FIELD(base,u32*,0)=sum;
-        fn_803472B0((s32*)(base+0xB0),(s32)base,0x80);
+        ((PlayRecordWork*)base)->record[0]=sum;
+        fn_803472B0((s32*)(base+0xB0),(s32)((PlayRecordWork*)base)->record,0x80);
         fn_80347F90(base+0xB0);
         goto done;
     }
