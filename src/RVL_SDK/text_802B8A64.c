@@ -1534,7 +1534,7 @@ void fn_802BF200(s32 arg0, s32 arg1) {
 }
 
 void fn_802BF300(void) {
-    M2C_UNK OSRegisterVersion(s32, void *);
+    M2C_UNK OSRegisterVersion(s32);
     s32 memset(void *, s32, s32);
     s8 fn_80359270();
     extern u8 lbl_804A6B78[];
@@ -1561,7 +1561,7 @@ void fn_802BF300(void) {
         M2C_FIELD(lbl_804A6B78, s16 *, 0xA) = 0;
         M2C_FIELD(lbl_804A6B78, s16 *, 0x10) = 0;
         M2C_FIELD(lbl_804A6B78, s16 *, 0x16) = 0;
-        OSRegisterVersion(lbl_8056F630, lbl_804A6B78);
+        OSRegisterVersion(lbl_8056F630);
     }
     lbl_80570318 = 1;
     temp_r3 = fn_80359270();
