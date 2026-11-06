@@ -3,6 +3,15 @@
 #pragma push
 #pragma sdata_threshold 0
 extern s16 *lbl_804739C0, *lbl_804739C4;
+static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
+    int i;
+    for (i = 0; i < cnt; i++) {
+        p[i] = v | (len << 8);
+    }
+    for (i = 0; i < cnt; i++) {
+        p[cnt + i] = (u8)-v | (len << 8);
+    }
+}
 #pragma pop
 #pragma push
 #pragma dont_inline off
