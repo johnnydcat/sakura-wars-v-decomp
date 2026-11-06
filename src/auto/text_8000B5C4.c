@@ -4950,7 +4950,7 @@ s32 fn_80012054(s32 arg0) {
     return var_r31;
 }
 
-#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 s32 fn_800120F4(s32 arg0) {
     u32 fn_800145BC(char *);
     char *strcpy(char *, const char *);
@@ -4977,7 +4977,7 @@ s32 fn_800120F4(s32 arg0) {
     }
     return var_r31;
 }
-#pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
 
 s32 fn_80012194(u32 arg0) {
     extern const Unk803B5D08 lbl_803B5D08[0x180];
@@ -26772,7 +26772,7 @@ void fn_80048E44(void *arg0) {
     void fn_8004908C(void *);
     extern const f32 lbl_805713F8;
     extern const f32 lbl_80571400;
-    f32 t;
+    f32 r;
     f32 scale;
     u32 raw;
     u32 swapped;
@@ -26784,9 +26784,9 @@ void fn_80048E44(void *arg0) {
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x1C);
     swapped = ABDA_SWAP32(raw);
     if (swapped != 0) {
-        t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        scale = lbl_80571400 * t;
-        scale = scale * t;
+        r = fn_80022DB8(arg0, ABDA_SWAP32(raw));
+        scale = lbl_80571400 * r;
+        scale = scale * r;
         z = M2C_FIELD(arg0, f32 *, 0x58) * scale + lbl_805713F8;
         y = M2C_FIELD(arg0, f32 *, 0x54) * scale + lbl_805713F8;
         x = M2C_FIELD(arg0, f32 *, 0x50) * scale + lbl_805713F8;
