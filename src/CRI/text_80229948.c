@@ -28257,13 +28257,15 @@ s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
     void fn_8027D928(void *);
-    u32 p = (u32)(arg0 + arg3 * 0x74);
+    
     s32 kind;
     s32 state;
     s32 err;
     s32 lock[2];
     CriStreamInfo info;
-    s32 size = arg2[arg3];
+    s32 size;
+    arg0 += arg3 * 0x74;
+    size = arg2[arg3];
     if (size == 0) {
         kind = 0;
         state = 4;
@@ -28290,21 +28292,21 @@ s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
             return err;
         }
         fn_80272DCC((M2C_UNK *)lock);
-        ((s32 *)p)[1] = 1;
-        *(CriStreamInfo *)(p + 16) = info;
-        ((s32 *)p)[10] = 0;
-        ((s32 *)p)[11] = 0;
-        ((s32 *)p)[12] = 0;
-        ((s32 *)p)[13] = 0;
+        ((s32 *)arg0)[1] = 1;
+        *(CriStreamInfo *)(arg0 + 16) = info;
+        ((s32 *)arg0)[10] = 0;
+        ((s32 *)arg0)[11] = 0;
+        ((s32 *)arg0)[12] = 0;
+        ((s32 *)arg0)[13] = 0;
         fn_80272DD0((M2C_UNK *)lock);
-        fn_8027D928((void *)(p + 56));
+        fn_8027D928(arg0 + 56);
     }
-    ((s32 *)p)[0] = state;
-    ((s32 *)p)[1] = kind;
-    ((s32 *)p)[2] = 0;
-    ((s32 *)p)[3] = 0;
-    ((s32 *)p)[19] = 9;
-    ((s32 *)p)[20] = 9;
+    ((s32 *)arg0)[0] = state;
+    ((s32 *)arg0)[1] = kind;
+    ((s32 *)arg0)[2] = 0;
+    ((s32 *)arg0)[3] = 0;
+    ((s32 *)arg0)[19] = 9;
+    ((s32 *)arg0)[20] = 9;
     return 0;
 }
 
