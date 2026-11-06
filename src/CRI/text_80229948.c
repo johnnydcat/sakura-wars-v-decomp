@@ -17757,12 +17757,6 @@ s32 fn_80250168(void *arg0, void *arg1) {
 #pragma pop
 #pragma global_optimizer reset
 
-static inline s32 HasAudio80250168(void *cfg) {
-    s32 type = M2C_FIELD(cfg, s32 *, 0);
-    if ((u32)(type - 6) <= 2 || (u32)(type - 2) <= 1 || type == 10) return 0;
-    return 1;
-}
-
 void fn_8025071C(void *arg0) {
     M2C_UNK fn_8024E658(s32, ...);
     s32 fn_80251D08();
