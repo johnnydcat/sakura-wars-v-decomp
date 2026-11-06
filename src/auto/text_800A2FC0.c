@@ -1,7 +1,7 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 void *fn_800CF168(void *, s32);
-void *fn_8000E708(void *, s8, s32, s32);
+void *fn_8000E708(void *, s32, s32, s32);
 void fn_8000BF74(s32, s32, s32 *, s32 *);
 s32 fn_8000CB44(void *);
 s32 fn_8000C10C(void);
@@ -16662,10 +16662,9 @@ case 300:fn_800CED80(arg0);M2C_FIELD(arg0,s32*,0x4C)++;break;
 case 301:
 p=M2C_FIELD(arg0,void**,0x80);
 if(p && !(M2C_FIELD(p,u32*,4)&0x80000000)){
-M2C_FIELD(p,TaskFlags*,4).b3=1;
-next=M2C_FIELD(arg0,s32*,0x4C)+1;
+M2C_FIELD(p,u32*,4)|=0x10000000;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572008;
-M2C_FIELD(arg0,s32*,0x4C)=next;
+M2C_FIELD(arg0,s32*,0x4C)++;
 }break;
 case 302:fn_800CEFAC(arg0);M2C_FIELD(arg0,s32*,0x4C)++;break;
 case 303:
