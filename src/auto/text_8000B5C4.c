@@ -455,7 +455,7 @@ static inline s32 SwapAngle_80031FD4(f32 v) {
     return fn_80381544(lbl_80571158 * v);
 }
 
-static inline u32 PackColor8002EB20(f32 r,f32 g,f32 b,f32 a) {
+static inline u32 PackColor8002EB20(f32 r,f32 g,f32 a,f32 b) {
 u8 fn_802158B4(f32);
 extern const f32 lbl_805710FC;
 return fn_802158B4(lbl_805710FC*r) | (fn_802158B4(lbl_805710FC*g)<<8) | ((fn_802158B4(lbl_805710FC*a)<<24) | (fn_802158B4(lbl_805710FC*b)<<16));
