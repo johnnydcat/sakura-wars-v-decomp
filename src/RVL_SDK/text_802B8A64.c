@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+typedef struct WpadCalibrationState { u8 pad0[0x882]; s16 unk882,unk884,unk886,unk888,unk88A,unk88C,unk88E,unk890,unk892,unk894,unk896,unk898; u8 unk89A,unk89B; void (*unk89C)(s32); void (*unk8A0)(s32); u8 pad8A4[0x1D]; u8 unk8C1,unk8C2; u8 pad8C3[0x4E]; u8 unk911; u8 pad912[0x62]; u8 *unk974; u8 pad978[8]; u16 unk980; u8 pad982[14]; u8 unk990,unk991; } WpadCalibrationState;
 extern u8 lbl_8041A300[];
 extern u8 lbl_80419158[],lbl_804AA480[1872];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
@@ -1761,9 +1762,9 @@ s32 fn_802BCF60(u8 arg0,u8 *arg1,s32 arg2) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 extern u32 lbl_8056F618;
 extern s32 lbl_805702F0;
-s32 level;
-u8 data;
 s32 i;
+u8 data;
+s32 level;
 if(lbl_805702F0==0){lbl_8056F618=1;lbl_805702F0=1;}
 level=OSDisableInterrupts();
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
