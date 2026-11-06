@@ -4617,7 +4617,7 @@ void fn_801924D4(void) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_80192608(void *);
+extern "C" void fn_80192608(void *);
 extern "C" void fn_801924D8(void *arg0) {
     fn_80192608(arg0);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xB4) &= ~2;
