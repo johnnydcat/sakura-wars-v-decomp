@@ -1376,7 +1376,7 @@ s32 fn_802DAD64(void) {
     return 0xB;
 }
 
-#pragma global_optimizer off
+#pragma scheduling 7400
 s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,void *arg3) {
  void fn_802D8E14(void*,void*);
  void *memcpy(void*,const void*,u32);
@@ -1392,7 +1392,7 @@ s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,void *arg3) {
  if(callback)callback(3,event);
  return 1;
 }
-#pragma global_optimizer reset
+#pragma scheduling reset
 s32 fn_802DAE08(void *arg0,s32 arg1,void *arg2,s32 arg3) {
  void fn_802D8E14(void*,void*);
  void *memcpy(void*,const void*,u32);
@@ -4172,8 +4172,6 @@ s32 fn_802E1F6C(s32 arg0) {
 }
 #pragma pop
 
-#pragma push
-#pragma opt_common_subs off
 void fn_802E2024(u8 *arg0,s32 arg1) {
  M2C_UNK fn_802D8E00(void*);
  void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8);
@@ -4181,7 +4179,6 @@ void fn_802E2024(u8 *arg0,s32 arg1) {
  M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8)=0;
  if(callback) {if(*arg0==0)callback(arg0+1);else callback(0);}
 }
-#pragma pop
 s32 fn_802E20B0(void (*arg0)(u8 *, u8 *)) {
     extern u8 lbl_804D8ED8[];
 
