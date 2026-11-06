@@ -187,7 +187,7 @@ void fn_801E1B4C(void*);
 void fn_801E1954(void*);
 void fn_801E14B0(void*);
 extern u8 lbl_803C5B50[];
-void *second,*p,*data;
+void *second,*resource,*p,*data;
 s32 i;
 u8 *slot;
 u32 flags;
@@ -208,10 +208,10 @@ fn_8001788C(arg0,lbl_803C5B50+0x54);M2C_FIELD(arg0,s32*,0xB4)=3;break;
 case 3:
 data=M2C_FIELD(M2C_FIELD(arg0,void**,0xB0),void**,0x48);
 if(!data)goto fail;
-p=(void*)fn_8001787C(0x5C);
-if(p) {second=fn_800BE474(data,1);p=fn_800B82D0(p,arg0,fn_800BE474(data,0),second);}
-M2C_FIELD(arg0,void**,0x94)=p;
-if(!p)goto fail;
+resource=(void*)fn_8001787C(0x5C);
+if(resource) {second=fn_800BE474(data,1);resource=fn_800B82D0(resource,arg0,fn_800BE474(data,0),second);}
+M2C_FIELD(arg0,void**,0x94)=resource;
+if(!resource)goto fail;
 M2C_FIELD(arg0,s32*,0xB4)=4;break;
 case 4:
 if(M2C_FIELD(M2C_FIELD(arg0,void**,0x94),u32*,4)&0x20000000)M2C_FIELD(arg0,s32*,0xB4)=5;
