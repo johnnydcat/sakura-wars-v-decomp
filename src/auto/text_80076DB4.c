@@ -316,6 +316,7 @@ void *fn_8007747C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) 
     ((ObjBits *) arg0)->flag31 = 1;
     return arg0;
 }
+#pragma opt_common_subs reset
 
 void *fn_8007752C(u8 *arg0, s32 arg1) {
     void fn_8007761C(void *);
