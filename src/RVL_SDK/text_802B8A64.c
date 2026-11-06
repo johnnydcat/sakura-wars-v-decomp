@@ -2548,6 +2548,13 @@ M2C_UNK fn_802D0020(void) {
     return (s8) temp_r31;
 }
 
+u8 fn_802D0060(void){ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+ s32 level;u8 count;
+ level=OSDisableInterrupts();
+ count=M2C_FIELD(lbl_804AA480,u16*,0x746)-M2C_FIELD(lbl_804AA480,u16*,0x744);
+ OSRestoreInterrupts(level);return count;
+}
+
 M2C_UNK fn_802D0120(s32 arg0) {
     void fn_802D33E0(s32, ...);
     M2C_UNK OSDisableInterrupts();
