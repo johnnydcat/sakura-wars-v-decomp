@@ -69,6 +69,7 @@ fn_80017824(arg0,0);if(arg1>0)fn_80017884(arg0);
 
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_propagation off
 extern "C" void fn_801FED8C(void *arg0) {
     void *self = arg0;
     s32 a, b, h;
@@ -104,8 +105,11 @@ extern "C" void fn_801FED8C(void *arg0) {
     if (M2C_FIELD(M2C_FIELD(lbl_8043B948, void **, 4), u32 *, 0x4C) & 0x200) {
         a = (s32) (lbl_8057468C * fn_8037F78C(M2C_FIELD(lbl_8043B948, void **, 4), 0));
         b = (s32) (lbl_80574690 * fn_8037F78C(M2C_FIELD(lbl_8043B948, void **, 4), 1));
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(self, CriWork801FED8C**, 0x88), CriSub801FED8C**, 0x38), s32 *, 0x10) += b;
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(self, CriWork801FED8C**, 0x88), CriSub801FED8C**, 0x38), s32 *, 0x14) += a;
+        {
+            CriWork801FED8C *w = M2C_FIELD(self, CriWork801FED8C**, 0x88);
+            M2C_FIELD(M2C_FIELD(w, CriSub801FED8C**, 0x38), s32 *, 0x10) += b;
+            M2C_FIELD(M2C_FIELD(w, CriSub801FED8C**, 0x38), s32 *, 0x14) += a;
+        }
     }
     fn_801FF160(self);
     fn_80360E3C();
