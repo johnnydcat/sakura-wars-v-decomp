@@ -205,6 +205,27 @@ typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34];
 static u16 lbl_804A65E8[60];
 static u8 lbl_804A6660[120];
 static u8 lbl_804A66D8[0x58];
+static inline void VISetScaleBC100(u16 srcWidth,u16 dispWidth,s32 stereo) {
+ extern volatile u32 lbl_80570278,lbl_8057027C;
+ s32 width=srcWidth;u32 ratio,dirty;
+ if(stereo) width=(u16)width*2;
+ if((u16)width<dispWidth) {
+ ratio=(((u32)(u16)width<<8)+dispWidth-1)/dispWidth;
+ dirty=lbl_80570278;
+ lbl_8057027C|=0x04000000;lbl_80570278=dirty;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x4A)=ratio|0x1000;
+ lbl_8057027C|=0x80;
+ M2C_FIELD(lbl_804A6660,u16*,0x70)=width;
+ lbl_80570278=dirty;
+ } else {
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,0x4A)=0x100;
+ lbl_8057027C|=0x04000000;lbl_80570278=dirty;
+ }
+
+}
+
 static inline void VIAdjustPositionBC100(u16 active) {
  extern s16 lbl_8057026C,lbl_8057026E;
  s32 top,top2;
@@ -1210,12 +1231,13 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  extern u8 lbl_804A6660[];
  s32 enabled;
  void *timing;
- s32 x,maxX,y,parity,divisor,bottom2,bottom,limit,extra;
+ s32 x,maxX,y,parity,divisor,bottom2,bottom,origin,extra;
  s32 stride,words,adjustedY,fieldMode;
  u16 active,py,ph; s16 yo;
- u32 ratio,changed,dirty;
- s32 origin,top,top2;
- u16 width,srcWidth,dispWidth;
+ u32 dirty,ratio,changed;
+ s32 limit,top2,top;
+ s32 width;
+ u16 srcWidth,dispWidth,panX;
  u8 pitch,offset;
  enabled=OSDisableInterrupts();
  M2C_FIELD(lbl_804A66D8,u16*,0x16)=arg0;
@@ -1247,9 +1269,9 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top2)/divisor;
  M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom2)/divisor;
  srcWidth=M2C_FIELD(lbl_804A66D8,u16*,0x1A);dispWidth=M2C_FIELD(lbl_804A66D8,u16*,4);width=srcWidth;
- if(M2C_FIELD(lbl_804A66D8,s32*,0x44)) width*=2;
- if(width<dispWidth) {
- ratio=((u32)(width<<8)+dispWidth-1)/dispWidth;
+ if(M2C_FIELD(lbl_804A66D8,s32*,0x44)) width=(u16)width*2;
+ if((u16)width<dispWidth) {
+ ratio=(((u32)(u16)width<<8)+dispWidth-1)/dispWidth;
  dirty=lbl_80570278;
  lbl_8057027C|=0x04000000;lbl_80570278=dirty;
  dirty=lbl_80570278;
@@ -1263,9 +1285,10 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  lbl_8057027C|=0x04000000;lbl_80570278=dirty;
  }
  stride=(M2C_FIELD(lbl_804A66D8,u16*,0x12)+15)/16;
+ panX=M2C_FIELD(lbl_804A66D8,u16*,0x16);
  M2C_FIELD(lbl_804A66D8,u8*,0x2C)=stride;
  if(M2C_FIELD(lbl_804A66D8,s32*,0x20)==0) pitch=stride;else pitch=stride*2;
- offset=M2C_FIELD(lbl_804A66D8,u16*,0x16)%16;
+ offset=panX%16;
  words=(srcWidth+offset+15)/16;
  dirty=lbl_80570278;
  lbl_8057027C|=0x08000000;
@@ -6695,17 +6718,18 @@ f32 delay;
 u8 *base=lbl_8041A650;
 f32 gain;
 u8 *filters;
-u32 *p;
+u8 *p;
 s32 offset;
 u32 i;
 u32 n;
 f32 *f;
 u32 *t;
+u8 *tailBase;
 u8 *gainTable;
 u8 *delayTable;
-u32 sample;
 u32 filterIndex;
-f32 mix, damping;
+u32 sample;
+f32 damping, mix;
 if(mode>=8) return 0;
 delay=M2C_FIELD(arg0,f32*,0x118);
 if(delay<lbl_80575344 || delay>M2C_FIELD(arg0,f32*,0x114)) return 0;
@@ -6733,15 +6757,16 @@ M2C_FIELD(arg0,f32*,40)=lbl_8057534C*(gain*(*(f32*)(gainTable+mode*12+8)));
 M2C_FIELD(arg0,u32*,0x38)=0;
 M2C_FIELD(arg0,s32*,0x3c)=fn_802158B4(lbl_80575340*delay);
 filters=base+0xc0;
-p=(u32*)arg0;
-for(i=0,offset=0;i<3;i++,offset+=4,p++) {
+p=(u8*)arg0;
+for(i=0,offset=0;i<3;i++,offset+=4,p+=4) {
 M2C_FIELD(p,u32*,0x68)=0;
 filterIndex=offset+(M2C_FIELD(arg0,u32*,0x11c)<<5);
 sample=*(u32*)(filters+filterIndex);
 M2C_FIELD(p,u32*,0x74)=sample;
 M2C_FIELD(p,f32*,0x8c)=(f32)fn_8022458C(lbl_80575368,(lbl_80575360*(f32)sample)/(lbl_80575340*M2C_FIELD(arg0,f32*,0x120)));
 }
-t=(u32*)(base+0xc0+M2C_FIELD(arg0,u32*,0x11c)*32);
+tailBase=base+0xc0;
+t=(u32*)(tailBase+M2C_FIELD(arg0,u32*,0x11c)*32);
 mix=M2C_FIELD(arg0,f32*,0x124);
 damping=lbl_80575348-M2C_FIELD(arg0,f32*,0x128);
 M2C_FIELD(arg0,u32*,176)=0;
