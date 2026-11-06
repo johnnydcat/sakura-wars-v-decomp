@@ -5042,7 +5042,7 @@ u32 fn_802EEC38(u32 arg0) {
 }
 
 #pragma global_optimizer off
-u8 fn_802EEC9C(u8 arg0,s32 arg1,u8 arg2,s32 arg3,s32 arg4,s32 arg5) {
+HidSendResult fn_802EEC9C(u8 arg0,s32 arg1,u8 arg2,s32 arg3,s32 arg4,s32 arg5) {
  extern u8 lbl_804DBB98[];
  M2C_UNK fn_802D5CB0(s32);
  s32 fn_802F0D20(u8,s32,u8,s32,s32,s32);
@@ -8002,7 +8002,8 @@ void fn_802FF560(ConnEntry *arg0,void *data,u16 length) {
 u8 *arg1=data;
 void fn_80300DD4(ConnEntry*,u16); void fn_802FF6A8(ConnEntry*,void*,u16);
 extern u8 lbl_8041FA20[];
-u8 *p=arg1+8; u16 i=M2C_FIELD(arg0,u16*,0x46C); u16 count; u8 len;
+u16 count; u8 len; u16 i; u8 *p;
+p=arg1+8; i=M2C_FIELD(arg0,u16*,0x46C);
 count=i+(u16)((arg1[6]<<8)+arg1[7]);
 M2C_FIELD(arg0,u16*,0x46C)=count;
 if(!count){
@@ -8011,7 +8012,7 @@ fn_80300DD4(arg0,0xFFF0);return;
 }
 if(count>M2C_FIELD(lbl_804DCBA0,u16*,0x462E))M2C_FIELD(arg0,u16*,0x46C)=M2C_FIELD(lbl_804DCBA0,u16*,0x462E);
 for(;i<M2C_FIELD(arg0,u16*,0x46C);i++) {
-M2C_FIELD(arg0,u32*,0x418+i*4)=((p[0]<<24)+(p[1]<<16))+(p[3]+(p[2]<<8));p+=4;
+M2C_FIELD((u8*)arg0+i*4,u32*,0x418)=((p[0]<<24)+(p[1]<<16))+(p[3]+(p[2]<<8));p+=4;
 }
 len=p[0];
 if(len) {if(len>16U){fn_80300DD4(arg0,5);return;}fn_802FF2BC(arg0,len,p+1);return;}
