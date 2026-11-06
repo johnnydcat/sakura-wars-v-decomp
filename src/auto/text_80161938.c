@@ -56,6 +56,10 @@ static inline s32 PadHeld73718(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
     return (M2C_FIELD(lbl_8056FF40, u64 *, 0x80) & mask) != 0;
 }
+static inline s32 PadHeld61E40(u32 mask) {
+    if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) != 0;
+}
 static inline s32 PadTrig(u32 mask) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) return 0;
     return ((M2C_FIELD(lbl_8056FF40, u32 *, 0x94) & mask) | (M2C_FIELD(lbl_8056FF40, u32 *, 0x90) & mask)) != 0;
@@ -321,8 +325,8 @@ void fn_80161C18(void *arg0) {
 
 #pragma push
 #pragma dont_inline off
-void fn_80161E40(void *arg0){
 #pragma global_optimizer on
+void fn_80161E40(void *arg0){
 void fn_803ABC60(void*);
 s32 fn_801661D0(s32);
 s32 fn_80166244(s32);
@@ -410,8 +414,8 @@ M2C_FIELD(lbl_8056FFBC,s32*,0x94)=0;
 M2C_FIELD(arg0,s32*,0x4c)++;
 return;
 }
-#pragma global_optimizer off
 }
+#pragma global_optimizer off
 #pragma pop
 
 void fn_801621D8(void *arg0) {
@@ -5051,7 +5055,7 @@ void fn_803A11D0(void*,void*,void*);
 extern void *lbl_8056FF68,*lbl_8056FFBC,*lbl_8056FF30;
 extern const f32 lbl_80573200,lbl_80573210;
 f32 matrix[12];QuatA040 rot,a,b,sum,tmp;
-void *data,*p,*q;s32 angle,flag;f32 value,dx,dz;
+s32 angle,flag;void *p,*data;f32 value,dx,dz;
 data=M2C_FIELD(arg1,void**,0x238);
 if(M2C_FIELD(arg0,u32*,4)&0x100){
 assignA040(&a,(QuatA040*)((u8*)data+0x734));assignA040(&b,(QuatA040*)((u8*)data+0x744));
