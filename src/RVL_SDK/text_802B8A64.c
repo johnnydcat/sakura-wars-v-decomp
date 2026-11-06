@@ -5812,6 +5812,7 @@ M2C_UNK memcpy(void *,void *,s32);
 u32 aligned;
 void *packet;
 u32 handle;
+u32 invalid;
 
 if(lbl_804D5140[0x29]!=2){
 fn_802D5CB0(arg1);
@@ -5827,7 +5828,8 @@ if(!packet) fn_802D5CB0(arg1);
 else {
 memcpy(packet,arg1,((M2C_FIELD(arg1,u16*,2)+M2C_FIELD(arg1,u16*,4)+8)&~3)+4);
 handle=fn_802F3ED0(packet);
-if(handle != 0ULL && fn_802F40A0((void*)handle)) fn_8034C680(handle,0,0,0,(void (*)())fn_802D8680,lbl_804D61A0+0x1000);
+invalid=0;
+if(handle != invalid && fn_802F40A0((void*)handle)) fn_8034C680(handle,0,0,0,(void (*)())fn_802D8680,lbl_804D61A0+0x1000);
 fn_802D5CB0(arg1);
 }
 }
