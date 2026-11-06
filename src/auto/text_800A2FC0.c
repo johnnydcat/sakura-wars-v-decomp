@@ -25957,7 +25957,6 @@ s32 fn_800DA240(void) {
 }
 
 #pragma cplusplus on
-#pragma scheduling off
 extern "C" void *fn_800DA24C(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 #pragma dont_inline on
 void *fn_800D7E74(void *,s32);
