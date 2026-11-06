@@ -17884,7 +17884,6 @@ s32 fn_800C79B4(void *arg0) {
  M2C_UNK fn_8000D82C(s32);
  s32 fn_8001B544(s32);
  M2C_UNK fn_8037EEDC(s32,u8,s32);
- void **array;
  void *self;
  void *group;
  u32 count;
@@ -17894,6 +17893,7 @@ s32 fn_800C79B4(void *arg0) {
  s32 bytes;
  void *owner;
  u32 index;
+ void **array;
  self=arg0;
  array=0;
  owner=M2C_FIELD(self,void**,0x14);
@@ -17907,8 +17907,8 @@ s32 fn_800C79B4(void *arg0) {
  array=(void**)fn_8000D7B8(bytes);
  if(!array) goto fail;
  fn_8037EEDC((s32)array,0,bytes);
- {register s32 offset;
- register void **out=array;
+ {s32 offset;
+ void **out=array;
  u32 i;
  for(i=0,offset=0;i<count;offset+=4,out++,i++) {
  if(i>=M2C_FIELD(M2C_FIELD(group,void**,0x14),u32*,0x14))item=0;
@@ -29816,16 +29816,11 @@ void fn_800E24F0(void) {
 }
 
 #pragma scheduling on
-s32 fn_800E2514(void *arg0, s8 *arg1) {
- #pragma inline_depth(1024)
-#pragma inline on
-#pragma dont_inline off
+s32 fn_800E2514(void *arg0, const s8 *arg1) {
 void fn_8037D0E8(void *, s32);
 void fn_800A6B68(void *, s32, s32);
 Variant a, b;
-s32 second;
-s32 first;
-s32 value;
+s32 value, first, second;
 if (arg1[0]<0 || arg1[1]<0 || arg1[2]<0) return 3;
 fn_800A6B68(&a,0,arg1[2]);
 if(a.type==0) value=a.value.i;
@@ -30776,7 +30771,7 @@ void fn_800E45D0(u8 *arg0, s32 arg1) {
                 fn_8001FFA0(res, entry, 0x48544558, index, 0, 0);
                 obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98), void **, 0x120);
                 if (obj != NULL) {
-                    M2C_FIELD(M2C_FIELD(obj, u8 **, 4), void (**)(void *, s32, s32), 0x14)(obj, id, 1);
+                    MotionCall03(obj, id, 1);
                 }
                 if (fn_800E49F4(arg0, row, j)) {
                     obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98), void **, 0x120);
@@ -30792,7 +30787,7 @@ void fn_800E45D0(u8 *arg0, s32 arg1) {
             } else {
                 obj = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98), void **, 0x120);
                 if (obj != NULL) {
-                    M2C_FIELD(M2C_FIELD(obj, u8 **, 4), void (**)(void *, s32), 0x20)(obj, id);
+                    MotionCall06(obj, id);
                 }
             }
         }
