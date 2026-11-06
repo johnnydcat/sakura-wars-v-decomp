@@ -1,5 +1,42 @@
 /* Functions from 0x801D4150 to 0x801D6D70, found by decomp-toolkit. */
 #include "common.h"
+s32 strlen(const char *);
+s32 fn_803ACD98(void **, const char *, s32, s32);
+void fn_8037D0E8(void *, s32);
+static inline void StrRef_init(void **self, const char *s) {
+    u32 flag;
+    s32 len;
+    s32 ret;
+
+    flag = s != NULL;
+    if (flag != 0) {
+        flag = *(s8 *) s != 0;
+    }
+    if (flag != 0) {
+        len = strlen(s);
+        if (s == NULL || len <= 0) {
+            ret = 0;
+        } else {
+            ret = fn_803ACD98(self, s, len, 0);
+        }
+    } else {
+        ret = 0;
+    }
+    *self = (void *) ret;
+}
+static inline void StrRef_release(void **self) {
+    s32 count;
+    void *obj;
+
+    obj = *self;
+    if (obj != NULL) {
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
+            fn_8037D0E8(obj, 0);
+        }
+    }
+}
 #pragma cplusplus on
 struct CleanupBase { u8 pad[0x10]; };
 struct CleanupObj : CleanupBase {
