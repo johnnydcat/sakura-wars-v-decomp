@@ -1,5 +1,35 @@
 /* Functions from 0x80079480 to 0x8007BD18, found by decomp-toolkit. */
 #include "common.h"
+void *fn_803AF448(void *);
+void fn_8037D0E8(void *,s32);
+void *fn_803ACD98(void *,const char *,s32,s32);
+s32 strlen(const char *);
+extern char lbl_803E891C[],lbl_8056F0E0[];
+#pragma push
+#pragma dont_inline off
+static inline void ReleaseValue79(void *node) {
+void *p=M2C_FIELD(node,void**,8);
+if(p && --M2C_FIELD(p,s32*,8)==0) fn_8037D0E8(p,0);
+}
+static inline void AppendInt79(void *parent,s32 value) {
+void *node=fn_803AF448(parent);
+M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,s32*,0x10)=0; M2C_FIELD(node,s32*,0xC)=value;
+ReleaseValue79(node); M2C_FIELD(node,void**,8)=0;
+}
+static inline void AppendFloat79(void *parent,f32 value) {
+void *node=fn_803AF448(parent);
+M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,s32*,0x10)=1; M2C_FIELD(node,f32*,0xC)=value;
+ReleaseValue79(node); M2C_FIELD(node,void**,8)=0;
+}
+static inline void *AppendGroup79(void *parent,const char *name) {
+void *node=fn_803AF448(parent); void *str; s32 len;
+M2C_FIELD(node,s32*,4)=1; M2C_FIELD(node,s32*,0x10)=2;
+ReleaseValue79(node);
+if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=fn_803ACD98((u8*)node+8,name,len,0); M2C_FIELD(node,void**,8)=str; }
+else M2C_FIELD(node,void**,8)=0;
+return node;
+}
+#pragma pop
 extern u8 lbl_8043B210[];
 extern const f32 lbl_805718EC, lbl_805718F8, lbl_805718FC, lbl_80571900;
 
