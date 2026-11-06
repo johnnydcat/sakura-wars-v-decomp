@@ -153,24 +153,14 @@ void fn_801D9E48(void *arg0) {
 #pragma push
 #pragma auto_inline off
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" M2C_UNK fn_801D9E6C(void *arg0) {
-    if (M2C_FIELD(arg0, ActorVt **, 0x94) != NULL) {
-        M2C_FIELD(arg0, ActorVt **, 0x94)->v11();
-        M2C_FIELD(arg0, void **, 0x94) = NULL;
-    }
-    if (M2C_FIELD(arg0, ActorVt **, 0x98) != NULL) {
-        M2C_FIELD(arg0, ActorVt **, 0x98)->v11();
-        M2C_FIELD(arg0, void **, 0x98) = NULL;
-    }
-    if (M2C_FIELD(arg0, ActorVt **, 0xCC) != NULL) {
-        M2C_FIELD(arg0, ActorVt **, 0xCC)->v11();
-        M2C_FIELD(arg0, void **, 0xCC) = NULL;
-    }
-    if (M2C_FIELD(arg0, ActorVt **, 0xD0) != NULL) {
-        M2C_FIELD(arg0, ActorVt **, 0xD0)->v11();
-        M2C_FIELD(arg0, void **, 0xD0) = NULL;
-    }
-    M2C_FIELD(arg0, u32 *, 4) &= 0xFFFF0000;
+    ActorOwner *self = (ActorOwner *)arg0;
+    if (self->child94) { self->child94->v11(); self->child94 = 0; }
+    if (self->child98) { self->child98->v11(); self->child98 = 0; }
+    if (self->childCC) { self->childCC->v11(); self->childCC = 0; }
+    if (self->childD0) { self->childD0->v11(); self->childD0 = 0; }
+    self->flags &= 0xFFFF0000;
 }
 #pragma cplusplus reset
 #pragma pop
