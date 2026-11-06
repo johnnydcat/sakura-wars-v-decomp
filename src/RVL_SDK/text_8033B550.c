@@ -3,6 +3,13 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline s32 *SaveExecParamsDED0(s32 *params) {
+void *OSAllocFromMEM1ArenaLo(u32,u32);M2C_UNK memcpy(void*,void*,s32);
+s32 *copy=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(28,1);
+memcpy(copy,params,28);
+*(void**)0x800030F0=copy;
+return copy;
+}
 static inline s32 BootOffsetDED0(void *command) {
 extern s32 lbl_8057071C;
 void *OSAllocFromMEM1ArenaLo(u32,u32);
@@ -2857,11 +2864,9 @@ extern u8 lbl_80570664;extern u8 lbl_804E8200[];
                         fn_8033DA00(temp_r26, temp_r4_4, var_r22, var_r6_4, (s32) var_r7_3, (s32) var_r8_3);
                         var_r20 = var_r22;
                         do {
-                            --var_r27;
-                            temp_r0_4 = M2C_FIELD(var_r27,s8*,41);
+                            temp_r0_4 = M2C_FIELD(--var_r27,s8*,41);
                             M2C_FIELD(temp_r26,s8*,93) = temp_r0_4;
-                            temp_r3=M2C_FIELD(var_r27,u8*,54);
-                            M2C_FIELD(temp_r26,u8*,95) = temp_r3;
+                            M2C_FIELD(temp_r26,u8*,95) = (u8) M2C_FIELD(var_r27,u8*,54);
                             if((s8) temp_r0_4==0)goto sw4_0;if((s8) temp_r0_4==-7)goto sw4_n7;goto sw4_default;{ /* switch 4; irregular */
                             sw4_0:                 /* switch 4 */
                                 fn_8033F7A0(temp_r26, var_r27);
@@ -7333,7 +7338,7 @@ u8 b1b0[48],b180[48],b150[48],b120[48],bf0[48],bc0[48],b90[48],b60[48];
 u64 title[4] __attribute__((aligned(32)));
 u32 fileOffset,size;void *dest;
 void (*finish)(void);s32 (*mainfn)(void**,u32*,u32*);void (*init)(void*);
-u8 *header; s32 *params,*copy;u8 *buffer;s32 offset,newFormat;
+u8 *header; s32 *params,*copy;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize;
 OSDisableInterrupts();
 if(__OSInReboot)lbl_80570718=*(s32*)0x80003194;
 fn_80351870(0xBA2CF);
@@ -7368,15 +7373,15 @@ while(mainfn(&dest,&size,&fileOffset)){
 fn_80308500(bc0,dest,size,fileOffset>>__DVDLayoutFormat,0,0);while(fn_803086D0(bc0)!=0){if(fn_803086D0(bc0)>2||fn_803086D0(bc0)<0)fn_80352510();}
 }
 entry=((s32(*)(void))finish)();
-*(s32*)0x80003180=*(s32*)0x80000000;*(u8*)0x80003184=0x80;
+*(volatile s32*)0x80003180=*(volatile s32*)0x80000000;*(volatile u8*)0x80003184=0x80;
 copy=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(28,1);memcpy(copy,params,28);*(void**)0x800030F0=copy;
 *(volatile u32*)0xCC003024=7;OSDisableInterrupts();((void(*)(u32))fn_8034D6E0)(entry);
 }else{
 *(s32*)0x812FDFF0=arg2;*(s32*)0x812FDFEC=arg3;*(u8*)0x800030E2=1;
 offset=BootOffsetDED0(b90);
-fn_80308500(b60,(void*)0x81330000,(M2C_FIELD(header,u32*,24)+31)&~31,((M2C_FIELD(header,u32*,20)+32)>>2)+offset,0,0);while(fn_803086D0(b60)!=0){if(fn_803086D0(b60)>2||fn_803086D0(b60)<0)fn_80352510();}
+loadOffset=((M2C_FIELD(header,u32*,20)+32)>>2)+offset;loadSize=(M2C_FIELD(header,u32*,24)+31)&~31;fn_80308500(b60,(void*)0x81330000,loadSize,loadOffset,0,0);while(fn_803086D0(b60)!=0){if(fn_803086D0(b60)>2||fn_803086D0(b60)<0)fn_80352510();}
 ICInvalidateRange((void*)0x81330000,(M2C_FIELD(header,u32*,24)+31)&~31);
-OSDisableInterrupts();ICFlashInvalidate();((void(*)(u32))fn_8034D6E0)(0x81330000);
+OSDisableInterrupts();((s32(*)(void))ICFlashInvalidate)();((void(*)(u32))fn_8034D6E0)(0x81330000);
 }
 }
 #pragma pop
