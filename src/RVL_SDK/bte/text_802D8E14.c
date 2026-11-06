@@ -6028,6 +6028,7 @@ if(p[0] && M2C_FIELD(p,u16 *,2)==arg0) return p;
 return 0;
 }
 
+#pragma scheduling off
 s32 fn_802F6B68(void *arg0,void *arg1) {
 s32 mtuOk=1,qosOk=1,flushOk=1;
 s32 result,valid;
@@ -6060,6 +6061,8 @@ M2C_FIELD(arg1,u8 *,0x24)=0;
 }
 return result;
 }
+#pragma scheduling on
+#pragma scheduling on
 
 #pragma optimization_level reset
 #pragma scheduling off
