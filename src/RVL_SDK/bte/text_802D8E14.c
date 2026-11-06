@@ -701,6 +701,20 @@ void fn_802DECE0(void) {
     lbl_804D8ED8[0x27BF] = 0xFF;
 }
 
+s32 fn_802DECFC(u32 arg0) {
+    extern u8 lbl_804D8ED8[];
+    u8 *s;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        s = lbl_804D8ED8 + 0x34 + i * 0x11C;
+        if (s[0x119] != 0 && M2C_FIELD(s, u16 *, 0) == arg0) {
+            break;
+        }
+    }
+    return i;
+}
+
 void fn_802DF738(u16 arg0) {
     extern u8 lbl_804D8ED8[];
     *(u16 *)(lbl_804D8ED8 + 0x4C4) = arg0;
