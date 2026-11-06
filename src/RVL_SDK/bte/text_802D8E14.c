@@ -2911,7 +2911,9 @@ void fn_802E9950(void *arg0) {
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
  u8 status=arg0[0];
- u16 handle=arg0[1]+(arg0[2]<<8);
+ u16 handle;
+ handle=arg0[1];
+ handle+=(arg0[2]<<8);
  M2C_FIELD(&spec,u8*,0)=arg0[3];
  M2C_FIELD(&spec,u8*,1)=arg0[4];
  spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
@@ -4471,6 +4473,7 @@ void fn_802F541C(void *arg) {
         cb(1);
     }
 }
+#pragma pop
 
 #pragma scheduling reset
 u8 *fn_802F551C(void *arg0) {
