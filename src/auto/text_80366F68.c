@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { u32 field[12]; } HeapBlockD510;
 typedef struct { u32 words[20]; } PadExtension80;
 typedef struct { u32 x,y; } PadCopyPair;
 static inline void CopyPadSample(void *dst, const void *src) {
@@ -10800,6 +10801,7 @@ s32 fn_8037A7E4(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" s32 fn_8037A844(void *arg0) {
 void *top;
 s32 depth;
@@ -10837,6 +10839,7 @@ if(!fn_8037A748(arg0)) M2C_FIELD(arg0,u32 *,4)&=0x7FFFFFFF;
 goto next;
 done: return 1;
 }
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -14984,18 +14987,10 @@ extern "C" u8 lbl_80439724[];
 extern "C" u8 lbl_80439778[];
 extern "C" s32 lbl_80570AAC;
 extern "C" s32 fn_8038297C(void *arg0) {
-    struct MgrBase {
-        u8 pad[0x10];
-    };
-    struct Mgr : MgrBase {
-        virtual void v0() = 0;
-        virtual void v4() = 0;
-        virtual void v8(s32) = 0;
-    };
-    Mgr *mgr;
+    Manager829 *mgr;
 
     if (lbl_80570AAC == 0) {
-        mgr = (Mgr *)fn_8000D760(0xC8);
+        mgr = (Manager829 *)fn_8000D760(0xC8);
         if (mgr != NULL) {
             fn_80381C84(mgr, 2);
             M2C_FIELD(mgr, void **, 0x10) = (void *)lbl_80439724;
@@ -15018,7 +15013,7 @@ extern "C" s32 fn_8038297C(void *arg0) {
         }
         if (M2C_FIELD(mgr, u32 *, 0x4) & 0x40000000) {
             if (mgr != NULL) {
-                mgr->v8(1);
+                mgr->destroy(1);
             }
             lbl_80570AAC = 0;
             return 0;
