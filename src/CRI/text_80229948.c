@@ -9034,13 +9034,13 @@ s32 fn_8023B7B0(M2C_UNK arg0, s32 *arg1) {
 }
 
 #pragma use_lmw_stmw on
-void fn_8023B7C4(const u8 *str, s32 len, void *arg2, void *arg3, void *arg4) {
+s32 fn_8023B7C4(const u8 *str, s32 len, void *arg2, void *arg3, void *arg4) {
     const s8 *s = (const s8 *)str;
     s16 *out0 = arg2;
     s16 *out1 = arg3;
     s16 *out2 = arg4;
     s32 i;
-    s16 h;
+    s16 v0, v1, v2;
 
     if (lbl_80454C18 == 0) {
         lbl_80454C18++;
@@ -9049,23 +9049,24 @@ void fn_8023B7C4(const u8 *str, s32 len, void *arg2, void *arg3, void *arg4) {
     *out1 = 0;
     *out2 = 0;
     if (s == NULL && len <= 0) {
-        return;
+        return 0;
     }
-    h = lbl_803CBCC0[0x100];
+    v0 = lbl_803CBCC0[0x100];
     for (i = 0; i < len; i++) {
-        h = lbl_803CBCC0[(h * lbl_803CBCC0[0x80 + s[i]]) % 1024];
+        v0 = lbl_803CBCC0[(v0 * lbl_803CBCC0[0x80 + s[i]]) % 1024];
     }
-    *out0 = h;
-    h = lbl_803CBCC0[0x200];
+    v1 = lbl_803CBCC0[0x200];
     for (i = 0; i < len; i++) {
-        h = lbl_803CBCC0[(h * lbl_803CBCC0[0x80 + s[i]]) % 1024];
+        v1 = lbl_803CBCC0[(v1 * lbl_803CBCC0[0x80 + s[i]]) % 1024];
     }
-    *out1 = h;
-    h = lbl_803CBCC0[0x300];
+    v2 = lbl_803CBCC0[0x300];
     for (i = 0; i < len; i++) {
-        h = lbl_803CBCC0[(h * lbl_803CBCC0[0x80 + s[i]]) % 1024];
+        v2 = lbl_803CBCC0[(v2 * lbl_803CBCC0[0x80 + s[i]]) % 1024];
     }
-    *out2 = h;
+    *out0 = v0;
+    *out1 = v1;
+    *out2 = v2;
+    return 0;
 }
 #pragma use_lmw_stmw reset
 
@@ -30121,12 +30122,12 @@ CriTimeBlock76504 a,b,c;
 CriQueueEntry queue;
 s64 outTime;
 s32 result,bytes,initial,t0,t1,rate,n2,n1,n3,n0;
-u8 *state;
 s64 time;
+u8 *state;
 void *decoder;
 u8 *packet;
 void *logger,*other,*display;
-s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel,lastTime,first;
+s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel,first,lastTime;
 
 void (*callback)(s32,s32,s32);
 s32 cbarg;
