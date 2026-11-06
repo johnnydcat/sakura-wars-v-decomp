@@ -5366,6 +5366,7 @@ return 0;
 return 1;
 }
 
+#pragma opt_propagation off
 s32 fn_8030BF10(s32 arg0,void *arg1){
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -5376,17 +5377,18 @@ M2C_UNK OSReport(const void*,...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 s32 result,n;
 u8 *block;
+DVDAsyncRequest *entry;
+u8 *requests=(u8*)lbl_804E6160;
 u32 offset;
 s32 index;
-u8 *requests=(u8*)lbl_804E6160;
-DVDAsyncRequest *entry;
+s32 active=1;
 char *messages=lbl_804210D0;
-index=lbl_80570560;lbl_80570558=1;offset=index<<5;
+index=lbl_80570560;lbl_80570558=active;offset=index<<5;
 entry=(DVDAsyncRequest *)(requests+offset);
 if((u32)(entry->busy!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
 *(s32*)((u32)requests+offset)=(s32)arg1;
-entry->active=1;entry->busy=1;
+entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
 block=(u8*)&lbl_804E6160[index];
@@ -5397,7 +5399,7 @@ result=IOS_IoctlAsync(lbl_8056F780,0xDD,(s32)(lbl_80570574+(lbl_8057055C<<5)),0x
 if(result!=0){OSReport(messages+0xC4C,result);block[8]=0;return 0;}
 return 1;
 }
-
+#pragma opt_propagation reset
 s32 fn_8030C0A0(void *arg0,u32 arg1,u32 arg2,void (*arg3)(void)) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
