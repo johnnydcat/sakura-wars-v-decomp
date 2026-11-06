@@ -5072,6 +5072,7 @@ void fn_802C7420(s32 chan, s32 result) {
 
 #pragma push
 #pragma dont_inline off
+#pragma global_optimizer off
 void fn_802C7580(s32 arg0,s32 arg1) {
 f64 fn_80223C80(f64);f64 fn_80224500(f64);
 void fn_802CC980(s32,...);
@@ -5107,17 +5108,17 @@ for(i=0;i<2;i++){
 start=(u8)i*11;sum=0;for(j=start;j<start+10;j++)sum+=data[j];block=data+start;
 if((u8)(sum+0x55)==block[10]){
 fn_802CC980((s32)msg+0xAC);
-points[0].x=(s16)block[0]|((block[2]<<4)&0x300);
-points[0].y=0x2FF-(s16)((s16)block[1]|((block[2]<<2)&0x300));
+points[0].x=WpadDecodeIR7580(block[0],(block[2]<<4)&0x300);
+points[0].y=0x2FF-(s16)(WpadDecodeIR7580(block[1],(block[2]<<2)&0x300));
 points[0].size=state[0x8CA];points[0].index=0;
-points[1].x=(s16)block[3]|((block[2]<<8)&0x300);
-points[1].y=0x2FF-(s16)((s16)block[4]|((block[2]<<6)&0x300));
+points[1].x=WpadDecodeIR7580(block[3],(block[2]<<8)&0x300);
+points[1].y=0x2FF-(s16)(WpadDecodeIR7580(block[4],(block[2]<<6)&0x300));
 points[1].size=state[0x8CA];points[1].index=1;
-points[2].x=(s16)block[5]|((block[7]<<4)&0x300);
-points[2].y=0x2FF-(s16)((s16)block[6]|((block[7]<<2)&0x300));
+points[2].x=WpadDecodeIR7580(block[5],(block[7]<<4)&0x300);
+points[2].y=0x2FF-(s16)(WpadDecodeIR7580(block[6],(block[7]<<2)&0x300));
 points[2].size=state[0x8CA];points[2].index=2;
-points[3].x=(s16)block[8]|((block[7]<<8)&0x300);
-points[3].y=0x2FF-(s16)((s16)block[9]|((block[7]<<6)&0x300));
+points[3].x=WpadDecodeIR7580(block[8],(block[7]<<8)&0x300);
+points[3].y=0x2FF-(s16)(WpadDecodeIR7580(block[9],(block[7]<<6)&0x300));
 points[3].size=state[0x8CA];points[3].index=3;
 {WpadIRCalibrationPoint *p=points;for(j=0;j<4;j++,p++){
 if(p->x<512 && p->y<384){M2C_FIELD(state,s16*,0x854)=p->x;M2C_FIELD(state,s16*,0x856)=p->y;M2C_FIELD(state,u16*,0x858)=p->size;state[0x85a]=p->index;}
@@ -5177,6 +5178,7 @@ fn_802CC980((s32)msg+0x218,M2C_FIELD(state,s16*,0x87a),M2C_FIELD(state,s16*,0x87
 fn_802CC980((s32)msg+0x240,state[0x881],state[0x880]);
 }
 }
+#pragma global_optimizer reset
 #pragma pop
 
 #pragma push
@@ -6908,6 +6910,7 @@ void fn_80348000(void*,void (*)(s32),void*);
 extern u8 lbl_805703D6,lbl_805703D7;
 extern s32 lbl_8056F638;
     u8 *str=lbl_80419158;
+    u8 *state=lbl_804AA480;
     s8 params[4];
     s32 level;
     s32 sp28;
@@ -6964,7 +6967,6 @@ extern s32 lbl_8056F638;
     u8 *temp_r29_7;
     u8 *temp_r3;
     u8 *var_r25;
-    u8 *state=lbl_804AA480;
 
     switch ((s32) state[0xC]) {              
     case 0x1:                                       
@@ -7032,7 +7034,7 @@ extern s32 lbl_8056F638;
             if (((s32) lbl_8056F638 != 0) && (fn_8021864C(lbl_804AABD0 + 6, str + 0x27C, 0x10) == 0)) {
                 var_r29 = 5;
             }
-            if ((s8) lbl_805703D6 < (s8) state[0x70B]) {
+            if ((s8) lbl_805703D6 < (s8) lbl_804AA480[0x70B]) {
                 var_r29 = 1;
             }
         }
@@ -7136,18 +7138,19 @@ extern s32 lbl_8056F638;
         if (temp_r25 == 6) {
             fn_802D0F90(*M2C_FIELD(state,u8***,0x18) + 0x40);
         }
+        temp_r29_5 = lbl_804AA480;
         temp_r27 = OSDisableInterrupts();
-        if ((s32) state[0x6E9] == 0) {
+        if ((s32) temp_r29_5[0x6E9] == 0) {
             var_r25 = 0;
             for (var_r26=0;var_r26<10;var_r26++) {
-                if (!state[0x13D+var_r26*0x60]) {
+                if (!temp_r29_5[0x13D+var_r26*0x60]) {
                     fn_802D33E0((s32)(str+0x2CC),var_r26);
-                    var_r25=state+var_r26*0x60+0xE4;
+                    var_r25=temp_r29_5+var_r26*0x60+0xE4;
                     break;
                 }
             }
         } else {
-            var_r25 = *M2C_FIELD(state,u8***,0x18);
+            var_r25 = *M2C_FIELD(temp_r29_5,u8***,0x18);
         }
         OSRestoreInterrupts(temp_r27);
         if (var_r25 == 0) {
@@ -7223,7 +7226,7 @@ extern s32 lbl_8056F638;
         }
         if (var_r0_11 == 0) {
             var_r25_2 = 0x14;
-            fn_802D0F90(state + 0x6FC);
+            fn_802D0F90(lbl_804AA480 + 0x6FC);
         }
         state[0xC] = var_r25_2;
         return;
