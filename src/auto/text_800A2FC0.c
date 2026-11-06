@@ -876,22 +876,25 @@ void *fn_800A3064(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 void fn_800A311C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     M2C_UNK fn_800A9274(void *, s32 *, s32, s32);
     M2C_UNK fn_8009BBE4(void *);
     M2C_UNK fn_80099DE4(void *, s32);
     extern const s32 lbl_803B8C38[10];
+    const s32 *t;
     s32 sp8[10];
 
-    sp8[0] = lbl_803B8C38[0];
+    t = lbl_803B8C38;
+    sp8[0] = t[0];
     sp8[1] = arg1;
-    sp8[2] = lbl_803B8C38[2];
+    sp8[2] = t[2];
     sp8[3] = arg2;
-    sp8[4] = lbl_803B8C38[4];
+    sp8[4] = t[4];
     sp8[5] = arg4;
-    sp8[6] = lbl_803B8C38[6];
+    sp8[6] = t[6];
     sp8[7] = arg3;
-    sp8[8] = lbl_803B8C38[8];
+    sp8[8] = t[8];
     sp8[9] = arg3;
     fn_800A9274((char *) arg0 + 0x34, sp8, 5, 0x10000);
     fn_8009BBE4((char *) arg0 + 0x34);
@@ -899,6 +902,7 @@ void fn_800A311C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     M2C_FIELD(arg0, s32 *, 0x60) = arg5;
     M2C_FIELD(arg0, s32 *, 0x64) = arg6;
 }
+#pragma global_optimizer reset
 
 #pragma push
 #pragma auto_inline off
@@ -13994,6 +13998,7 @@ u32 fn_800BF5A0(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return var_r3;
 }
 
+#pragma global_optimizer off
 void *fn_800BF600(void *arg0) {
     M2C_UNK fn_800BF080();
     f32 fn_8039DF20(f32);
@@ -14001,11 +14006,10 @@ void *fn_800BF600(void *arg0) {
     extern const f32 lbl_80571EE0;
     extern const f32 lbl_80571EE4;
     extern const f32 lbl_80571EE8;
-    f32 dx;
+    f32 len;
     f32 dy;
     f32 k;
-    f32 len;
-
+    f32 dx;
     fn_800BF080(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EC8D0;
     dx = M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x3C);
@@ -14024,7 +14028,7 @@ void *fn_800BF600(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x8C) = 0;
     return arg0;
 }
-
+#pragma global_optimizer reset
 void *fn_800BF6A0(void *arg0, s32 arg1) {
     extern u8 lbl_803EC8D0[];
     M2C_UNK fn_8000D82C(s32);
@@ -22750,8 +22754,8 @@ void fn_800D4194(void *arg0, void *arg1) {
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
     extern M2C_UNK lbl_8043B210[24];
-    f32 value;
     u32 count;
+    f32 value;
     count = lbl_8043B210[0];
     value = (f32)count * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
     fn_800D7EF0(arg0, arg1, value);
