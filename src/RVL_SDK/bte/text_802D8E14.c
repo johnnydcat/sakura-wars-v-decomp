@@ -521,7 +521,7 @@ if(fn_802DFBEC()==0) { M2C_FIELD(lbl_804D8B74,void(**)(void),0x7C)=fn_802DB2D4;f
 }
 #pragma dont_inline reset
 void fn_802D9764(void) {
-extern u8 lbl_8041AA18[]; u16 fn_802DFBEC(void);void fn_802E0748(void*); u8 i;
+extern u8 lbl_8041AA18[]; u16 fn_802DFBEC(void);s32 fn_802E0748(void*); u8 i;
 if((u8)lbl_80570448>=4U) fn_802D8780((void*)0x503,lbl_8041AA18);
 if(fn_802DFBEC()!=0 && lbl_804D8B74[0x101]==0) {for(i=0;i<lbl_804D8B74[0x4D];i++)fn_802E0748(lbl_804D8B74+i*11);}
 else {lbl_804D8B74[0x72]=0;M2C_FIELD(lbl_804D8B74,void(**)(s32,s32),0x50)(1,0);}
