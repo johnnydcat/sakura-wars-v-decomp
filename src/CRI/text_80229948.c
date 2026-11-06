@@ -8,10 +8,12 @@ typedef struct CriTimeRecord76504 { s32 v[11]; } CriTimeRecord76504;
 #pragma dont_inline off
 static inline s32 CriStatus76504(void *self,s32 status,s32 bytes) {
 s32 fn_80272BE8(s32,s32);
-if(status==0)return 0;
-if(status==-2){if(bytes>0)return 0;return fn_80272BE8((s32)self,-2);}
-if(status==-3){if(bytes>0)return 0;return fn_80272BE8((s32)self,-3);}
-return fn_80272BE8((s32)self,0xff000f04);
+switch(status){
+case 0:return 0;
+case -2:if(bytes>0)return 0;return fn_80272BE8((s32)self,-2);
+case -3:if(bytes>0)return 0;return fn_80272BE8((s32)self,-3);
+default:return fn_80272BE8((s32)self,0xff000f04);
+}
 }
 #pragma pop
 #pragma push
@@ -29581,6 +29583,8 @@ fn_8027ECB0((u8*)arg0+0xE00,-1);
 M2C_FIELD(state,s32*,8)=0xC0;return 0;
 }
 
+#pragma push
+#pragma dont_inline off
 #pragma use_lmw_stmw on
 s32 fn_80276504(void *self, s32 *input, s32 stream, s32 flags, s32 *status) {
 void fn_8027E608(s32,s32,s32);s32 fn_8027E748(s32,s32);
@@ -29613,12 +29617,7 @@ M2C_FIELD(*(void**)logger,void(**)(void*,void*),0x24)(logger,lbl_80415104+4);
 }
 *status=fn_8025821C((s32)decoder,(void*)stream);
 bytes=fn_80243920((void*)stream,0,1)-initial;
-switch(*status){
-case 0:result=0;break;
-case -2:if(bytes>0)result=0;else result=fn_80272BE8((s32)self,-2);break;
-case -3:if(bytes>0)result=0;else result=fn_80272BE8((s32)self,-3);break;
-default:result=fn_80272BE8((s32)self,0xff000f04);break;
-}
+result=CriStatus76504(self,*status,bytes);
 logger=lbl_8047726C[0];if(logger){
 M2C_FIELD(lbl_80415104,s32**,0x74)=&bytes;M2C_FIELD(lbl_80415104,s32**,0x80)=status;M2C_FIELD(lbl_80415104,s32**,0x8c)=&result;
 M2C_FIELD(*(void**)logger,void(**)(void*,void*),0x24)(logger,lbl_80415104+0x6c);
@@ -29660,7 +29659,7 @@ fn_80276F54(self,packet,M2C_FIELD(state,s32*,0x98));
 changed=M2C_FIELD(state,s32*,0x98);
 enabled=fn_8027E748((s32)self,0x34);
 if(!enabled){
-if(time>=0&&M2C_FIELD(packet,s32*,0x30)!=0&&M2C_FIELD(packet,s8*,0x57)==0){
+if(time<0&&M2C_FIELD(packet,s32*,0x30)!=0&&M2C_FIELD(packet,s8*,0x57)==0){
 if(changed){
 last=(s32*)((u8*)self+0xe00);
 if(!last[0])test=0;
@@ -29689,7 +29688,7 @@ c=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);
 fn_8027F824((s32*)&c,&n0,&n3);
 *(CriTimeBlock76504*)(latest+1)=c;latest[9]=n0-M2C_FIELD(self,s32*,0xdf8);latest[10]=n3;latest[0]=1;
 if(last[9]<=latest[9]){
-last[0]=1;*(CriTimeBlock76504*)(last+1)=c;last[9]=latest[9];last[10]=n3;
+*(CriTimeRecord76504*)last=*(CriTimeRecord76504*)latest;
 }
 result=fn_802779F8(self,decoder,packet,(s32)input);
 logger=lbl_8047726C[0];if(logger){
@@ -29699,6 +29698,7 @@ M2C_FIELD(*(void**)logger,void(**)(void*,void*),0x24)(logger,lbl_804152AC+4);
 return result;
 }
 #pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
