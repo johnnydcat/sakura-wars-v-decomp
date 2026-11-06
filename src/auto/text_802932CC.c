@@ -36,6 +36,13 @@ if(cur>=max) return p->end;
 return p->start+(f32)cur*(p->end-p->start)/(f32)max;
 }
 
+static inline f32 FadeValue80294480(const Fade80294480 *p) {
+s32 max=p->max;
+s32 cur=p->cur;
+if(cur>=max) return p->end;
+return p->start+(f32)cur*(p->end-p->start)/(f32)max;
+}
+
 static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
     s32 max = *(const s32 *)(arg0 + 0x44);
     s32 cur = *(const s32 *)(arg0 + 0x48);
@@ -542,10 +549,10 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
 }
 
 void fn_80294320(void) {
-void *current; void *p; CallbackIterator iter;
-iter.node=M2C_FIELD(fn_802939F0(),void **,0xC);
-while(iter.node!=(void *)(fn_802939F0()+0xC)){
-current=iter.node; iter.node=M2C_FIELD(iter.node,void **,0);
+void *current; void *node; void *p; void *end;
+node=M2C_FIELD(fn_802939F0(),void **,0xC);
+while((end=fn_802939F0()+0xC),node!=end){
+current=node; node=M2C_FIELD(node,void **,0);
 M2C_FIELD(current,void (**)(void *),8)(current);
 }
 if(M2C_FIELD(fn_802939F0(),void (**)(void *),0x14)!=NULL){
