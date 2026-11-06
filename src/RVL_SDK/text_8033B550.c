@@ -6,6 +6,7 @@ u8 lbl_804EE670[256];
 u8 lbl_804EE770[712];
 extern s64 lbl_804F7360[4];
 static u8 lbl_804FA880[64];
+extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
 extern u64 __OSLastInterruptTime;
