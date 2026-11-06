@@ -137,7 +137,7 @@ static inline void Actor_RoundHealth(void *p) {
  divisor=M2C_FIELD(p,s16*,0x7E);
  hp=M2C_FIELD(p,s16*,0x7A);
  adjust=divisor;
- rem=hp%divisor;
+ rem=(s16)(hp%divisor);
  if(rem)adjust=rem;
  rem=(s16)(hp+(divisor-adjust));
  rem=rem/divisor;
