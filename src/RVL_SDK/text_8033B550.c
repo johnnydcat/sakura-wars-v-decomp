@@ -5496,6 +5496,10 @@ void fn_80345EA0(s32 arg0) {
     e->unk24 = 0;
 }
 
+f32 fn_80345F30(void) {
+    return M2C_ERROR(/* psq_l unimplemented */);
+}
+
 void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
     f64 fn_80224028(f32);
     f64 fn_80224434();
@@ -6971,17 +6975,19 @@ DCZeroRange((u8*)start,size);DCFlushRange((void*)flush,0x40000);
 
 #pragma pop
 
+#pragma global_optimizer off
 void InquiryCallback(s32 result, void *block) {
     extern u8 lbl_804EDF60[];
-
     switch (M2C_FIELD(block, s32 *, 0xC)) {
     case 0:
-        *(u16 *) 0x800030E6 = M2C_FIELD(lbl_804EDF60, u16 *, 2) | 0x8000;
+        *(u16 *)0x800030E6 = M2C_FIELD(lbl_804EDF60, u16 *, 2) | 0x8000;
+        return;
+    default:
+        *(u16 *)0x800030E6 = 1;
         return;
     }
-    *(u16 *) 0x800030E6 = 1;
 }
-
+#pragma global_optimizer reset
 void ReportOSInfo(void) {
     void OSReport(const char *, ...);
     s32 OSGetConsoleSimulatedMem1Size(void);
@@ -7758,38 +7764,78 @@ void __OSStopAudioSystem(void) {
     }
 }
 
+void DCEnable(void) {
+    __sync();
+    __mtspr(1008, __mfspr(1008) | 0x4000);
+}
+
 #pragma push
 #pragma auto_inline off
 void DCInvalidateRange(void *arg0, u32 arg1) {
-    u8 *p;
-    u32 n;
-
-    if (arg1 != 0) {
-        p = (u8 *) arg0;
-        n = (arg1 + ((u32) arg0 & 0x1F) + 0x1F) >> 5;
+    u8 *p = (u8 *)arg0;
+    if (arg1 > 0U) {
+        u32 n = (arg1 + ((u32)p & 31) + 31) >> 5;
         do {
             __dcbi(p, 0);
-            p += 0x20;
-        } while (--n != 0);
+            p += 32;
+        } while (--n);
     }
 }
+
+M2C_UNK DCFlushRange(void *addr, s32 size) {
+ if ((u32)size > 0) {
+ u32 count = ((u32)size + ((u32)addr & 31) + 31) >> 5;
+ do { __dcbf(addr, 0); addr = (u8*)addr + 32; } while (--count);
+ __sync();
+ }
+}
+
+void fn_8034BE40(void *p, s32 size) {
+if ((u32)size > 0) {
+u32 n = ((u32)size + ((u32)p & 31) + 31) >> 5;
+do { __dcbst(p, 0); p=(char*)p+32; } while (--n);
+__sync();
+}
+}
+
+M2C_UNK DCFlushRangeNoSync(void *arg0, u32 arg1) {
+u8 *p=arg0;
+if(arg1>0U) {
+u32 count=(arg1+((u32)p&31)+31)>>5;
+do { __dcbf(p,0); p+=32; } while(--count);
+}
+}
+
 #pragma pop
 
 void DCZeroRange(u8 *addr, u32 nBytes) {
-    u32 n;
-
     if (nBytes > 0) {
-        n = (nBytes + ((u32) addr & 0x1F) + 0x1F) >> 5;
+        nBytes = (nBytes + ((u32) addr & 0x1F) + 0x1F) >> 5;
         do {
             __dcbz(addr, 0);
             addr += 0x20;
-        } while (--n != 0);
+        } while (--nBytes != 0);
     }
 }
+
+#pragma dont_inline on
+void ICInvalidateRange(void *p, u32 size) {
+if (size > 0) {
+u32 n=(size+((u32)p&31)+31)>>5;
+for (; n; --n) { __icbi(p,0); p=(char*)p+32; }
+__sync(); __isync();
+}
+}
+#pragma dont_inline reset
 
 s32 ICFlashInvalidate(void) {
     M2C_ERROR(/* unknown instruction: mtspr HID0, $r3 */);
     return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */) | 0x800;
+}
+
+void ICEnable(void) {
+__isync();
+__mtspr(1008, __mfspr(1008) | 0x8000);
 }
 
 void DMAErrorHandler(u16 error, void *context, ...) {
@@ -7897,6 +7943,10 @@ s32 fn_8034C4D0(void) {
 
 void *OSGetStackPointer(void) {
     return (void *)__builtin_frame_address(0);
+}
+
+void fn_8034C680(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, void (*arg4)(void *, void *), void *arg5, void *arg6, void *arg7) {
+    arg4(arg5, arg6);
 }
 
 void OSClearContext(void *arg0) {
@@ -9062,6 +9112,11 @@ row = rem / cols;
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
 if(arg4) *arg4 = ((u8*)font+M2C_FIELD(font,u16*,0x22))[glyph];
 return result;
+}
+
+s32 OSEnableInterrupts(void) {
+    M2C_ERROR(/* unknown instruction: mtmsr $r4 */);
+    return ((u32) M2C_ERROR(/* unknown instruction: mfmsr $r3 */) >> 0xFU) & 1;
 }
 
 s32 __OSSetInterruptHandler(s32 arg0, s32 arg1) {
@@ -10258,6 +10313,15 @@ s32 __OSClearRTCFlags(void) {
     temp_r31 = temp_r31_5 | (EXIDeselect(0) == 0);
     EXIUnlock(0);
     return temp_r31 == 0;
+}
+
+void fn_80353120(void) {
+u32 hid = __mfspr(1008);
+__mtspr(1008, hid | 8);
+__isync();
+__sync();
+__mtspr(1008, hid);
+__rfi();
 }
 
 void __OSInitSystemCall(void) {
@@ -12262,10 +12326,11 @@ void fn_80357050(s32 arg0) {
 #pragma pop
 
 #pragma push
+#pragma optimization_level 0
 #pragma global_optimizer off
+#pragma peephole off
 void __init_user(void) {
     void __init_cpp(void);
-
     __init_cpp();
 }
 #pragma pop
