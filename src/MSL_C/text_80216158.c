@@ -88,6 +88,10 @@ typedef struct decimal {
         u8 text[36];
     } sig;
 } decimal;
+#pragma push
+#pragma dont_inline off
+static inline void CopyDecimal(decimal *dst, decimal value) { *dst = value; }
+#pragma pop
 typedef struct decform {
     char style;
     char unk1;
@@ -846,12 +850,14 @@ void fn_802171F8(const decform *f, f64 x, decimal *d) {
  for (i = 0; i < d->sig.length; i++) d->sig.text[i] += '0';
 }
 
+#pragma push
+#pragma opt_common_subs off
 f64 fn_8021739C(decimal *src) {
 decimal d,limit,current,adjacent,delta1,delta2;
 union {f64 d;u64 u;u32 w[2];} nan,value,candidate;
 f64 x,scaled,sum,tmp;
 u8 *p,*end;
-s32 exponent,n,i,up;
+s32 exponent,i,n,up;
 u32 chunk;
 if(src->sig.length==0)return fn_80223FFC(lbl_80574A68,src->sign==0?lbl_80574A70:lbl_80574A78);
 switch(src->sig.text[0]){
@@ -859,13 +865,14 @@ case '0': return fn_80223FFC(lbl_80574A68,src->sign==0?lbl_80574A70:lbl_80574A78
 case 'I': return fn_80223FFC(lbl_8056F5A4,src->sign==0?lbl_80574A70:lbl_80574A78);
 case 'N':
 nan.u=0x7ff0000000000000ULL;
-if(src->sign)nan.u=0xfff0000000000000ULL;
+if(src->sign){nan.u=0x8000000000000000ULL;nan.w[0]|=0x7ff00000;}
 nan.w[0]|=0x80000;
 return nan.d;
 }
 d=*src;
-end=d.sig.text+d.sig.length;
-for(p=d.sig.text;p<end;p++)*p-='0';
+p=d.sig.text;
+end=p+d.sig.length;
+for(;p<end;p++)*p-='0';
 d.exp+=(s16)(d.sig.length-1);
 exponent=d.exp;
 fn_802165CC(&limit,lbl_803C9778+0xb8,308);
@@ -900,7 +907,7 @@ delta1=current;current=adjacent;adjacent=delta1;
 value.d=x;candidate.d=tmp;
 goto compare;
 }
-x=candidate.d;current=adjacent;value.d=x;
+current=adjacent;x=candidate.d;value.d=x;
 }
 goto finish;
 compare:
@@ -914,7 +921,6 @@ finish:
 if(d.sign)x=-x;
 return x;
 }
-
 #pragma pop
 void __prep_buffer(MslFile *file) {
     file->buffer_ptr = file->buffer;
