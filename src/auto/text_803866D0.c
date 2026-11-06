@@ -12783,12 +12783,14 @@ return low|high;
 
 s32 fn_803A0DFC(const f32 *arg0) {
     extern const f32 lbl_80575C04;
-    u8 r = (s32)(lbl_80575C04 * arg0[0]);
-    u8 g = (s32)(lbl_80575C04 * arg0[1]);
-    u8 a = (s32)(lbl_80575C04 * arg0[3]);
-    u8 b = (s32)(lbl_80575C04 * arg0[2]);
+    u8 r, g, a, b;
 
-    return r | (g << 8) | ((a << 24) | (b << 16));
+    r = (s32)(lbl_80575C04 * arg0[0]);
+    g = (s32)(lbl_80575C04 * arg0[1]);
+    a = (s32)(lbl_80575C04 * arg0[3]);
+    b = (s32)(lbl_80575C04 * arg0[2]);
+
+    return (r | (g << 8)) | ((a << 24) | (b << 16));
 }
 
 u32 fn_803A0E70(u32 arg0, u32 arg1) {
@@ -15177,6 +15179,7 @@ void fn_803A5854(void *arg0) {
     }
 }
 
+#pragma opt_common_subs off
 f32 fn_803A58AC(s32 arg0) {
 extern s32 lbl_80570C2C;
 extern f32 lbl_80575C30, lbl_80575C34;
@@ -15186,7 +15189,7 @@ else value = (f32)arg0 / lbl_80575C30;
 if (value > lbl_80575C34) value = (f32)arg0 / lbl_80575C30;
 return value;
 }
-
+#pragma opt_common_subs reset
 M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
     M2C_UNK fn_803A5454(s32, u32 *, u8, f32 (*)(s32));
@@ -18718,10 +18721,7 @@ static inline s32 fn_803ACF94_alloc(void *arg0, s32 size) {
 }
 
 static inline s32 fn_803ACF94_copy(void *arg0, void *data, s32 size) {
-    if (data == NULL) {
-        return 0;
-    }
-    if (size <= 0) {
+    if (data == NULL || size <= 0) {
         return 0;
     }
     return fn_803ACD98(arg0, data, size);
@@ -18809,8 +18809,7 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     if (node == NULL) return 0;
     reader->unk8 = 0;
     node = M2C_FIELD(node, void **, 0);
-    if (node != NULL) data = (u8 *)node + 12;
-    else data = lbl_8056FC10;
+    data = node ? (u8 *)node + 12 : lbl_8056FC10;
     return reader->read(data + reader->unk8);
 }
 #pragma cplusplus reset
