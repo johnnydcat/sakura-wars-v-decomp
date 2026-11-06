@@ -26795,22 +26795,6 @@ extern "C" void fn_80120950(void *arg0) {
 }
 #pragma cplusplus reset
 
-extern "C" {
-void fn_80121C18(M2C_UNK, Vec4 *);
-void fn_80121D7C(void);
-M2C_UNK fn_801B4074(s32, s32, s32, s32);
-M2C_UNK fn_801B4100(s32, s32, s32);
-M2C_UNK fn_801B417C(s32, s32);
-M2C_UNK fn_801B3040(void *, s32, s32);
-s32 fn_801C1A10(void *);
-s32 fn_80381544(f32);
-s32 fn_8039E0C4(f32, f32);
-s32 fn_8039E1C8(s32);
-M2C_UNK fn_8039E338(void *, void *, void *);
-M2C_UNK fn_8039EBA4(void *);
-}
-#pragma cplusplus reset
-
 #pragma cplusplus reset
 
 void fn_80121C18(M2C_UNK arg0, Vec4 *arg1) {
@@ -27604,7 +27588,7 @@ if(special){fn_80124424((s32)self,&directionB);M2C_FIELD(M2C_FIELD(self,void**,0
 owner=M2C_FIELD(self,void**,0x4c);M2C_FIELD(owner,u32*,0xa4)|=0x2000000;M2C_FIELD(owner,u32*,0xb0)|=0x40;
 n=M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);actors=(void**)(lbl_8056FFBC+0xbb4);total=M2C_FIELD(self,u32*,0x60)+1;
 slot=(u8*)self;variant=1;
-for(i=0;i<total;i++,variant+=2,slot+=4){
+for(i=0;i<total;variant+=2,slot+=4,i++){
 actorIndex=(i%n)*4;actor=M2C_FIELD(actors,void**,actorIndex);
 step.animation=GetActorAnimationA9B8(M2C_FIELD(self,void**,0x4c),animationKind,(u8)variant);
 step.effect=GetActorEffectId17888(M2C_FIELD(self,void**,0x4c),kind,6);
