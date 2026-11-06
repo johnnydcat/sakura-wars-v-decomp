@@ -9895,7 +9895,6 @@ if(arg1[0x24]) {
 }
 fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,pkt);
 }
-#pragma pop
 
 #pragma scheduling 750
 void fn_802F5D58(void *arg0,void *arg1) {
