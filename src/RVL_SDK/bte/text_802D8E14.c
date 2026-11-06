@@ -538,6 +538,20 @@ void fn_802DFF84(void *arg0) {
  }
 }
 
+void fn_802E20F0(u8 *arg0) {
+    extern u8 lbl_804D8ED8[];
+
+    if (arg0[0] != 0) {
+        return;
+    }
+    lbl_804D8ED8[0x635] = arg0[1];
+    lbl_804D8ED8[0x634] = arg0[2];
+    lbl_804D8ED8[0x633] = arg0[3];
+    lbl_804D8ED8[0x632] = arg0[4];
+    lbl_804D8ED8[0x631] = arg0[5];
+    lbl_804D8ED8[0x630] = arg0[6];
+}
+
 s32 fn_802E2138(u16 *arg0) {
 extern u8 lbl_804D8ED8[];
 if(lbl_804D8ED8[0x64E]<4U)return 12;
