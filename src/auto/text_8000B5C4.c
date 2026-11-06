@@ -22867,7 +22867,7 @@ void fn_80040750(void) {
 }
 
 #pragma dont_inline on
-void fn_80040754_tmp(void *arg0, s32 arg1) {
+s32 fn_80040754(void *arg0, s32 arg1) {
     f32 fn_8003FB24(const f32 *);
     u32 fn_8003FD4C(u32 *);
     void fn_80040404(s32, s32);
