@@ -7,6 +7,17 @@ extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
 extern s32 lbl_805703B8,lbl_805703C0;
 extern u32 lbl_805703BC;
 extern s8 lbl_805703C4;
+#pragma push
+#pragma dont_inline off
+static inline u32 RestoreChecksumCF140(void *data,u32 bytes,u32 initial) {
+    u16 *p=(u16*)data;
+    u32 sum=initial>>16;
+    u16 inv=initial;
+    u32 i;
+    for(i=0;i<bytes/2;i++){sum+=*p;inv+=~*p;p++;}
+    return (sum<<16)|inv;
+}
+#pragma pop
 s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void fn_80358F10(void *);
