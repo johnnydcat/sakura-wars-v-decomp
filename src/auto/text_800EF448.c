@@ -3077,7 +3077,7 @@ extern "C" void fn_800F33B8(void *arg0, s32 arg1) {
         if (M2C_FIELD(lbl_8056FF68, s32 *, 0x3C) == 0) {
             void *p = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
             if (M2C_FIELD(p, s32 *, 0x3F8) != 0x1C) {
-                s32 v = M2C_FIELD(p, s32 *, 0x94);
+                u32 v = M2C_FIELD(p, s32 *, 0x94);
                 switch (v) {
                 case 0x138C:
                 case 0x138D:
@@ -29357,24 +29357,6 @@ static inline void *fn_8012841C_GetTarget(void *sub) {
     return *(void **)((u8 *)p + 0x38);
 }
 
-static inline BOOL fn_8012841C_IsTarget(void *arg0, u32 i) {
-    s32 fn_801CC084(s32);
-    s32 id;
-#define E(i) (*(u8 ***)((u8 *)arg0 + 0xA4))[i]
-    if (*(s32 *)(E(i) + 0x94) == 0x1770 && !(*(u32 *)(E(i) + 0xAC) & 2)) {
-        return TRUE;
-    }
-    if (fn_801CC084(*(s32 *)(E(i) + 0x94)) == 0) return FALSE;
-    if (fn_801CC084(*(s32 *)(E(i) + 0x94)) == 7) return FALSE;
-    if (fn_801CC084(*(s32 *)(E(i) + 0x94)) == 3) return FALSE;
-    if (fn_801CC084(*(s32 *)(E(i) + 0x94)) == 5) return FALSE;
-    if (fn_801CC084(*(s32 *)(E(i) + 0x94)) == 4) {
-        id = *(s32 *)(E(i) + 0x94);
-        if (id != 0x2712 && id != 0x2713) return FALSE;
-    }
-#undef E
-    return TRUE;
-}
 
 void fn_8012841C(void *arg0, s32 arg1) {
     s32 fn_801CC084(s32);
