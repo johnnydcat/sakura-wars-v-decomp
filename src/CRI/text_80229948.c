@@ -17709,6 +17709,7 @@ void fn_8024DF94(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_8024E50C(void) {
     M2C_UNK fn_80245CF0();
     extern s32 lbl_8046E568[];
@@ -17721,6 +17722,7 @@ void fn_8024E50C(void) {
     p[2] = 0;
     p[3] = 0;
 }
+#pragma global_optimizer reset
 
 #pragma dont_inline off
 
