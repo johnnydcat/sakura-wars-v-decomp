@@ -2890,6 +2890,32 @@ fn_802D33E0((s32)lbl_80419A68);fn_802D33E0((s32)lbl_80419A80);
 fn_802E223C(0xFC4F,1,&lbl_805703B4,fn_802D09A0);
 }
 
+#pragma global_optimizer off
+void fn_802D0BC0(void) {
+    void fn_802D33E0(s32, ...);
+    void fn_802D09A0(void);
+    void fn_802D0B60(void);
+    void fn_802E223C(u16, u8, void *, void (*)(void));
+    extern u8 lbl_80419158[];
+    extern s32 __OSInIPL;
+    extern u8 lbl_805703B4;
+    extern s32 lbl_805703C8;
+    extern s32 lbl_805703D0;
+    u8 *p;
+
+    fn_802D33E0((s32)(lbl_80419158 + 0x938));
+    p = lbl_80419158 + 0xE8;
+    lbl_805703C8 = (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + lbl_80419158[0xE8];
+    lbl_805703D0 = (((((p[7] << 8) + p[6]) << 8) + p[5]) << 8) + p[4];
+    if (__OSInIPL != 0) {
+        fn_802D33E0((s32)(lbl_80419158 + 0x954));
+        fn_802E223C(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
+    } else {
+        fn_802D33E0((s32)(lbl_80419158 + 0x928));
+        fn_802E223C(0xFC4F, 1, &lbl_805703B4, fn_802D09A0);
+    }
+}
+#pragma global_optimizer reset
 void *fn_802D1110(void *arg0) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
@@ -3873,6 +3899,29 @@ void fn_802D7940(s8 arg0) {
     func = M2C_FIELD(lbl_804D5140, void (**)(s32, s8), 0x20);
     if (func != NULL) {
         func(4, arg0);
+    }
+}
+
+void fn_802D7D30(s32 arg0, s32 arg1) {
+    void fn_802D5CB0();
+    void fn_802D6220(void *, void *);
+    extern u8 lbl_804D5140[];
+    u8 *p;
+    if (arg1) {
+        fn_802D5CB0(arg1);
+        fn_802D71D0();
+        lbl_804D5140[0x48]--;
+        fn_802D71A0();
+    }
+    if (lbl_804D5140[0x48] < 5U && M2C_FIELD(lbl_804D5140, u16 *, 0x44) != 0) {
+        p = fn_802D6360(lbl_804D5140 + 0x3C);
+        if (fn_802BA150(M2C_FIELD(lbl_804D5140, s32 *, 0), 0x20, 0, 0, 0, M2C_FIELD(p, u16 *, 2), (s32)((p + 8) + M2C_FIELD(p, u16 *, 4)), (s32)fn_802D7D30, (s32)p) < 0) {
+            fn_802D6220(lbl_804D5140 + 0x3C, p);
+            return;
+        }
+        fn_802D71D0();
+        lbl_804D5140[0x48]++;
+        fn_802D71A0();
     }
 }
 
