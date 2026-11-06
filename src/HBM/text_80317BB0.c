@@ -288,6 +288,13 @@ struct VNode {
     virtual s32 v16(s32,s32,s32,s32,s32,f32,f32); virtual s32 v17(); virtual void v18(s32); virtual void v19();
     virtual void v20(); virtual void v21(u8 *); virtual void v22(u8 *);
 };
+extern "C" {
+static inline void HBMInitializeNode(void *node) { ((VNode*)node)->v01(); }
+static inline void HBMBindNode(void *node,void *obj) { ((VNode*)node)->v22((u8*)obj); }
+static inline void HBMEnableNode(void *node) { ((VNode*)node)->v18(1); }
+static inline void HBMRegisterNode(void *owner,void *node) { ((HBMNodeRegistrar*)owner)->AddNode(node); }
+static inline void HBMVisitChildren(void *owner,void *obj) { ((VNode*)owner)->v21((u8*)obj+0x10); }
+}
 struct VLookupEntry { void *key; VNode *value; };
 struct VSourceList { s32 count; u8 *next; u8 *prev; };
 struct VNodeList : VNode {
@@ -3641,9 +3648,9 @@ void *fn_80328CC0(void*);
 void fn_80328F10(void*,u8,void*);
 void fn_80329000(void*,u8,s16);
 f32 bias,frame,value;
-u8 *resource,*track,*animation,*group;
-u32 *offsets,*tracks;
-s32 i,j;
+u8 *group,*animation,*track,*resource;
+u32 *tracks,*offsets;
+s32 j,i;
 void **textures;
 u8 index,component;
 s16 color,low,high;
@@ -3655,18 +3662,19 @@ for(i=0;i<animation[0x14];offsets++,i++) {
 group=animation+*offsets;
 tracks=(u32*)(group+8);
 switch(*(u32*)group-0x524C0000) {
-case 0x4D43:
-frame=M2C_FIELD(arg0,f32*,0x10);
+case 0x4D43: {
+f32 colorFrame;
+colorFrame=M2C_FIELD(arg0,f32*,0x10);
 j=0;
 if((s32)group[4]>0) {
 for(;j<group[4];tracks++,j++) {
 track=group+*tracks;
-color=(s16)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
+color=(s16)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),colorFrame)+bias);
 low=-1024; if(color>=-1024) low=color;
 high=1023; if(low<=1023) high=low;
 fn_80329000(arg2,track[1],high);
 }}
-break;
+break; }
 case 0x5453:
 frame=M2C_FIELD(arg0,f32*,0x10);
 for(j=0;j<group[4];tracks++,j++) {
