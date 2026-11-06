@@ -39,6 +39,56 @@ static inline u32 fn_getFlag8000(void *obj) {
 }
 #pragma always_inline reset
 
+M2C_UNK fn_8037D0E8(void *, s32);
+s32 strlen(s8 *);
+void *fn_803ACD98(void *, s8 *, s32, s32);
+
+static inline void RcStr_Release(void **pstr) {
+    void *str = *pstr;
+    if (str != NULL && --M2C_FIELD(str, s32 *, 8) == 0) {
+        fn_8037D0E8(str, 0);
+    }
+}
+
+static inline void RcStr_Set(void **pstr, s8 *s) {
+    s32 len;
+    if (s != NULL && *s != 0) {
+        len = strlen(s);
+        if (s == NULL || len <= 0) {
+            *pstr = NULL;
+        } else {
+            *pstr = fn_803ACD98(pstr, s, len, 0);
+        }
+    } else {
+        *pstr = NULL;
+    }
+}
+
+static inline void RcStr_Assign(void **pstr, s8 *s) {
+    RcStr_Release(pstr);
+    RcStr_Set(pstr, s);
+}
+
+static inline void RcStr_Init(void **pstr, s8 *s) {
+    void *r;
+    s32 len;
+    if (s != NULL && *s != 0) {
+        len = strlen(s);
+        if (s == NULL || len <= 0) {
+            r = NULL;
+        } else {
+            r = fn_803ACD98(pstr, s, len, 0);
+        }
+    } else {
+        r = NULL;
+    }
+    *pstr = r;
+}
+
+#pragma cplusplus on
+extern "C" { static inline void CallObjV08(void *p, s32 a) { ((ObjBase10 *) p)->v08(a); } }
+#pragma cplusplus reset
+
 void fn_80200D74(s32 arg0) {
     void *fn_8001787C(s32);
     M2C_UNK fn_80205688(void *, s32);
