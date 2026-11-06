@@ -32603,9 +32603,8 @@ void fn_80057F14(void *arg0, f32 dt) {
  M2C_UNK fn_800581C8(void *);
  u32 bits; f32 raw;
  u32 flags=M2C_FIELD(arg0,u32*,0);
- if (flags & 0x40000000) return;
- if (flags & 0x08000000) {
- } else {
+ if (!(flags & 0x40000000)) {
+ if (!(flags & 0x08000000)) {
  for (;;) {
  f32 time=M2C_FIELD(arg0,f32*,0x44);
  if ((time>=dt)!=0) { M2C_FIELD(arg0,f32*,0x44)=time-dt; return; }
@@ -32624,6 +32623,7 @@ void fn_80057F14(void *arg0, f32 dt) {
  M2C_FIELD(arg0,s32*,0x40)=0; ++M2C_FIELD(arg0,s32*,0x38);
  }}
  fn_800581C8(arg0); fn_80058134(arg0);
+ }
  }
  }
 }
@@ -41581,25 +41581,24 @@ extern "C" void fn_8006C4A4(void *arg0, s32 arg1) {
     f32 vals[6];
     Params8006C694 s;
     FloatValue8006C694 a, b, c, d, e, f;
+    f32 *p;
+    s32 i;
     s32 node;
     s32 n;
-    s32 i;
-    f32 *p;
     VValue *obj;
 
 
-    node = fn_80095D1C(0x105);
-    if (node == 0) {
+    i = fn_80095D1C(0x105);
+    if (i == 0) {
         return;
     }
-    i = node;
     node = fn_803AF2B4(fn_8006CA80(arg0, arg1), 0);
     p = vals;
     n = 0;
     do {
         *p = fn_803AED40(node + 8);
-        n += 1;
         node = fn_803AF3A8(node);
+        n += 1;
         p += 1;
     } while (n < 6);
     s = *(Params8006C694 *) lbl_803B84A0;
