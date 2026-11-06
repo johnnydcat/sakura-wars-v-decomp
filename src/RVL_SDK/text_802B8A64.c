@@ -2419,8 +2419,8 @@ s32 fn_802D3540(void) {
 }
 
 s32 fn_802D3550(void) {
-u32 hi=*(volatile u16 *)0xCC005030;
-u32 lo=*(volatile u16 *)0xCC005032;
+u16 hi=*(volatile u16 *)0xCC005030;
+u16 lo=*(volatile u16 *)0xCC005032;
 return __rlwimi(lo & 0xFFE0, hi, 16, 3, 15);
 }
 
