@@ -2423,10 +2423,10 @@ void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
     normal = arg0->unk14;
     dst = vertices;
     for (i = 0; i < arg0->count; i++) {
+        f32 dx,dy,dz,ox,oy,oz;
         f32 *m = arg1 + ((s32 *)src)[3]*12;
         f32 x = src[0], y = src[1], z = src[2];
         f32 nx = normal[0], ny = normal[1], nz = normal[2];
-        f32 dx,dy,dz,ox,oy,oz;
         src += 4;
         dx = m[3] + (m[2]*z + (m[0]*x + m[1]*y));
         dy = m[7] + (m[6]*z + (m[4]*x + m[5]*y));
@@ -6947,7 +6947,6 @@ void fn_80394E74(s32 arg0) {
     M2C_UNK fn_80312EA0(u8);
     M2C_UNK fn_80314AA0(M2C_UNK);
     M2C_UNK fn_80316630(u8);
-    M2C_UNK fn_80393EFC();
     void fn_803942C4(s32, s32, u32);
     extern u8 lbl_8056DE54[156];
     u8 *p;
@@ -12313,6 +12312,8 @@ void fn_803A0070(void) {
 }
 
 #pragma global_optimizer off
+#pragma dont_inline off
+#pragma inline on
 void fn_803A0088(void) {
     void DVDInit();
     s32 OSGetMEM1ArenaHi(), OSGetMEM1ArenaLo(), OSGetMEM2ArenaHi(), OSGetMEM2ArenaLo();
@@ -12345,20 +12346,13 @@ void fn_803A0088(void) {
     fn_803427F0(sp8,lo,32);
     lbl_80570C1C=fn_803422B0(lo,4);
     lbl_80570C18=fn_803427D0(sp8,lbl_80570C1C);
-    if(fn_8034F730()==1) {
-        remaining=lbl_80570C1C;
-        base=lbl_80570C18;
-        lbl_80570BEC=(void *)base;
-        lbl_80570C18=base+0x120F00; lbl_80570C1C=remaining-0x120F00;
-    } else {
-        remaining=lbl_80570C1C;
-        base=lbl_80570C18;
-        lbl_80570BEC=(void *)base;
-        lbl_80570C18=base+0x20120; lbl_80570C1C=remaining-0x20120;
-    }
+    if(fn_8034F730()==1) ReserveMEM2Region(0x120F00);
+    else ReserveMEM2Region(0x20120);
     fn_803503F0(); fn_8039C770();
 }
-
+#pragma inline reset
+#pragma dont_inline reset
+#pragma global_optimizer reset
 void fn_803A0234(s32 *arg0, s32 arg1, s32 arg2) {
     struct Q16 { s32 v[4]; };
     struct Sizes { s32 ptr[3]; s32 size[3]; };
