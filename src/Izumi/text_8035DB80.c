@@ -3932,7 +3932,6 @@ void fn_80362684(Obj80362 *arg0) {
     fn_8039EBF0(arg0->unk2C, 0x40);
 }
 
-#pragma peephole off
 M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
     s32 fn_80362898(Obj80362 *);
