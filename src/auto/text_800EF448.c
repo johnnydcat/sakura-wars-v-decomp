@@ -53,6 +53,10 @@ extern const f32 lbl_80572EA0, lbl_80572EA8, lbl_80572EAC;
 extern void *lbl_8056FF40;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_8057241C;
+extern const f32 lbl_80572420;
+extern const f32 lbl_80572424;
+extern const f64 lbl_80572428;
+f32 fn_8036AF70(void *);
 s32 fn_80188764(void);
 void fn_801BFED8(void *, s16);
 extern u8 lbl_803FC3E0[];
@@ -5719,6 +5723,7 @@ void fn_800F9270(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 s32 fn_800F92E0(void) {
     M2C_UNK fn_8019F2E8();
+    f32 fn_80381560(s32);
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572450, lbl_80572454, lbl_80572458;
     extern const s32 lbl_803BC648[6];
@@ -5726,6 +5731,9 @@ s32 fn_800F92E0(void) {
     s32 ids[6];
     const s32 *src;
     void *obj;
+    s16 total;
+    s16 cur;
+    f32 denom;
     f32 ratio;
     f32 value;
     u32 i, k, count;
@@ -5734,7 +5742,21 @@ s32 fn_800F92E0(void) {
 
     obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
     if (obj != NULL) {
-        if (F92E0Ratio(obj, lbl_80572450) <= lbl_80572458) {
+        total = M2C_FIELD(obj, s16 *, 0x6C);
+        if (total <= 0) {
+            ratio = lbl_80572450;
+        } else {
+            cur = M2C_FIELD(obj, s16 *, 0x6E);
+            denom = fn_80381560(total);
+            ratio = fn_80381560(cur) / denom;
+            if (ratio > lbl_80572454) {
+                ratio = lbl_80572454;
+            }
+            if (ratio < lbl_80572450) {
+                ratio = lbl_80572450;
+            }
+        }
+        if (ratio <= lbl_80572458) {
             return (s32) obj;
         }
     }
