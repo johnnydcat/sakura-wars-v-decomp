@@ -481,6 +481,7 @@ void fn_802DA2BC(void *arg0){
 }
 
 #pragma dont_inline on
+#pragma global_optimizer off
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
  void fn_802D92DC(s32,s32,s32);
@@ -494,6 +495,7 @@ void fn_802DA30C(void *arg0){
  fn_802D92DC((s32)(lbl_804D8AF8+0x40),0,3000);
  }
 }
+#pragma global_optimizer reset
 #pragma dont_inline reset
 void fn_802DA394(void){
  void fn_802D8780(void*,const void*);
@@ -957,6 +959,8 @@ void fn_802E2BA8(void) {
 
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_802E2E30(s32 arg0) {
     extern u8 lbl_804D8ED8[];
     void *fn_802D5BC0(s32);
@@ -985,7 +989,7 @@ s32 fn_802E2E30(s32 arg0) {
     }
     return 0;
 }
-
+#pragma pop
 s32 fn_802E2EE0(s32 arg0) {
     extern u8 lbl_804D8ED8[];
     void *fn_802D5BC0(s32);
