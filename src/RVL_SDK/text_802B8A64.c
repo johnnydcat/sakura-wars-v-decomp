@@ -63,6 +63,49 @@ M2C_FIELD(queue,u8*,1)=pos==end ? 0 : pos+1;
 OSRestoreInterrupts(level);return 1;
 }
 extern const f32 lbl_80575340,lbl_80575344;
+typedef struct ReverbHiExpBus { s32 *left, *right, *surround; } ReverbHiExpBus;
+typedef struct ReverbHiExp {
+    f32 *earlyLine[3];          /* 0x00 */
+    u32 earlyPos[3];            /* 0x0C */
+    u32 earlyLength;            /* 0x18 */
+    u32 earlyMaxLength;         /* 0x1C */
+    f32 earlyCoef[3];           /* 0x20 */
+    f32 *preDelayLine[3];       /* 0x2C */
+    u32 preDelayPos;            /* 0x38 */
+    u32 preDelayLength;         /* 0x3C */
+    u32 preDelayMaxLength;      /* 0x40 */
+    f32 *combLine[3][3];        /* 0x44 */
+    u32 combPos[3];             /* 0x68 */
+    u32 combLength[3];          /* 0x74 */
+    u32 combMaxLength[3];       /* 0x80 */
+    f32 combCoef[3];            /* 0x8C */
+    f32 *allpassLine[3][2];     /* 0x98 */
+    u32 allpassPos[2];          /* 0xB0 */
+    u32 allpassLength[2];       /* 0xB8 */
+    u32 allpassMaxLength[2];    /* 0xC0 */
+    f32 *lastAllpassLine[3];    /* 0xC8 */
+    u32 lastAllpassPos[3];      /* 0xD4 */
+    u32 lastAllpassLength[3];   /* 0xE0 */
+    u32 lastAllpassMaxLength[3];/* 0xEC */
+    f32 allpassCoef;            /* 0xF8 */
+    f32 lastLpfOut[3];          /* 0xFC */
+    f32 lpfCoef;                /* 0x108 */
+    u32 active;                 /* 0x10C */
+    u32 earlyMode;              /* 0x110 */
+    f32 preDelayTimeMax;        /* 0x114 */
+    f32 preDelayTime;           /* 0x118 */
+    u32 fusedMode;              /* 0x11C */
+    f32 fusedTime;              /* 0x120 */
+    f32 coloration;             /* 0x124 */
+    f32 damping;                /* 0x128 */
+    f32 crosstalk;              /* 0x12C */
+    f32 earlyGain;              /* 0x130 */
+    f32 fusedGain;              /* 0x134 */
+    ReverbHiExpBus *busIn;      /* 0x138 */
+    ReverbHiExpBus *busOut;     /* 0x13C */
+    f32 outGain;                /* 0x140 */
+    f32 sendGain;               /* 0x144 */
+} ReverbHiExp;
 extern u8 lbl_8041A650[],lbl_8041A710[];
 extern const u32 lbl_80575330;
 extern const u16 lbl_80575334;
@@ -4165,7 +4208,7 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  if (M2C_FIELD(lbl_804A6CD0[chan],u8*,0x994)) {M2C_FIELD(*out,s8*,0x29)=-4;return;}
  if(mode==3) {
  s32 i;
- for(i=0;i!=4;++i) {
+ for(i=0;i<4;i++) {
  s32 pos=(u8)i*3;
  if(pos+2<len) {
  s32 off=(u8)i*8; u8 *d=data+pos; u16 x=d[0],y=d[1]; u8 bits=d[2]; u8 *p;u16 size; s32 xHigh=(bits<<4)&0x300; s32 yHigh=(bits<<2)&0x300;
@@ -4186,7 +4229,7 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  }
  }else if(mode==1) {
  s32 i;
- for(i=0;i!=4;++i) {
+ for(i=0;i<4;i++) {
  s32 half=(u8)i>>1,off;u8 *p=data+(u8)i*3-half;
  u16 x=p[0],y=p[1];u8 bits=data[half*5+2];
  if((u8)i%2==0) {
@@ -4210,7 +4253,7 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  s32 off=(u8)j*8;u8 *base=*out;u8 *q=base+off;s16 x=M2C_FIELD(q,s16*,8);
  if(x!=0 || M2C_FIELD(q,s16*,10)!=0x2ff) {
  u8 *p=base+off;
- f32 dx=((f32)x+M2C_FIELD((u8*)lbl_804AA400+channelOffset,f32*,0))-M2C_FIELD((u8*)lbl_804AA420+channelOffset,f32*,0);
+ f32 dx=(f32)x+M2C_FIELD((u8*)lbl_804AA400+channelOffset,f32*,0)-M2C_FIELD((u8*)lbl_804AA420+channelOffset,f32*,0);
  f32 tmp;
  f32 dy=(f32)M2C_FIELD(p,s16*,10)+M2C_FIELD((u8*)lbl_804AA410+channelOffset,f32*,0)-M2C_FIELD((u8*)lbl_804AA430+channelOffset,f32*,0);
  tmp=dy*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)lbl_804AA440+channelOffset,f32*,0));
