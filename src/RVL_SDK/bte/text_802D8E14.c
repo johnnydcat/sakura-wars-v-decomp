@@ -1923,6 +1923,8 @@ void fn_802E23DC(s32 arg0,s32 arg1) {
  return 3;
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_802E2514(s32 arg0, s32 arg1) {
  extern char lbl_8041BC60[],lbl_8056F704[5],lbl_8056F70C[6];
  void *fn_802D5BC0(s32);
@@ -1939,6 +1941,7 @@ s32 fn_802E2514(s32 arg0, s32 arg1) {
  fn_802ECDAC((u8*)p,(u8*)arg0,mode);
  return 0;
 }
+#pragma pop
 
 #pragma global_optimizer off
 s32 fn_802E25EC(u32 arg0,s32 arg1,s32 arg2,s32 arg3) {
@@ -3893,6 +3896,7 @@ void fn_802F418C(void) {
     } while (i < 4);
 }
 
+#pragma global_optimizer off
 void fn_802F41F8(void *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  void fn_802D6220(void *,void *);
@@ -3908,14 +3912,15 @@ void fn_802F41F8(void *arg0) {
  return;
  }
  if(M2C_FIELD(link,s32*,4)==4) {
- fn_802D6220(link+0x44,(M2C_FIELD(arg0,u16*,6)=0,arg0));
+ M2C_FIELD(arg0,u16*,6)=0;
+ fn_802D6220(link+0x44,arg0);
  link[0x40]=0;
  fn_802F3974(link,0,0);
  return;
  }
  fn_802D5CB0((s32)arg0);
 }
-
+#pragma global_optimizer reset
 void fn_802F42D4(void *arg0) {
     u8 *fn_802F551C(void *);
     void fn_802D8D90(void *, s16, s32);
