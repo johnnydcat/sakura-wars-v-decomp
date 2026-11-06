@@ -14690,10 +14690,11 @@ void fn_800271A4(void *arg0,s32 arg1,f32 dt) {
  void fn_80027540(void *, f32); void fn_80027A10(void *,s32,f32);
  void fn_800282CC(void *); f64 fn_802240F0(f64);
  extern const f32 lbl_80571040,lbl_80571030;
- void *owner; void *data;
+ void *owner; void *data; f32 raw;
  if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
  owner=M2C_FIELD(M2C_FIELD(arg0,void**,0x24),void**,0x40);
- if(owner!=0) {
+ if(owner==0) {
+ } else {
  data=M2C_FIELD(arg0,void**,0x2C);
  if(SwapU32_80048E44(M2C_FIELD(data,u32*,0))) {
  f32 current=M2C_FIELD(owner,f32*,0x4C);
@@ -14704,15 +14705,13 @@ void fn_800271A4(void *arg0,s32 arg1,f32 dt) {
  if(time<SwapF32p_8004747C(&M2C_FIELD(data,f32*,4)))return;
  if(time<=lbl_80571040+SwapF32p_8004747C(&M2C_FIELD(data,f32*,4)))fn_80027540(arg0,time);
  }
- {f32 raw;
  M2C_FIELD(arg0,f32*,0x7C)=(f32)fn_802240F0(M2C_FIELD(arg0,f32*,0x78));
- M2C_FIELD(arg0,f32*,0x78)+=dt;
  data=M2C_FIELD(arg0,void**,0x2C);
+ M2C_FIELD(arg0,f32*,0x78)+=dt;
  raw=M2C_FIELD(data,f32*,8);
  if(M2C_FIELD(arg0,f32*,0x78)<=SwapF32p_8004747C(&raw)||SwapF32p_8004747C(&raw)<lbl_80571030)fn_80027A10(arg0,arg1,dt);
  else if(M2C_FIELD(arg0,f32*,0x78)<=SwapF32p_8004747C(&raw)+SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))) {
  fn_80027A10(arg0,arg1,dt);fn_800282CC(arg0);
- }
  }
  }
 }
@@ -21967,17 +21966,17 @@ void fn_8003CF78(void *arg0,s32 arg1,f32 dt) {
  extern s32 lbl_805709A0;
  extern const f32 lbl_80571230;
  extern const f32 lbl_80571234;
- f32 limit1,limit0; f32 total;
+ f32 limit0,limit1;
  f32 vec[4]; u32 u0; f32 v0; u32 u1; f32 v1; u32 u2; f32 v2;
- f32 t;
+ f32 t; f32 one,zero;
  void *p; s32 i; u32 raw; u32 raw2; void *p2;
  if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  t=M2C_FIELD(arg0,f32*,0x54)+dt;
  M2C_FIELD(arg0,f32*,0x50)=dt;
- total=M2C_FIELD(arg0,f32*,0x58)+dt;
+ v1=M2C_FIELD(arg0,f32*,0x58)+dt;
  p=M2C_FIELD(arg0,void**,0x2C);
  M2C_FIELD(arg0,f32*,0x54)=t;
- M2C_FIELD(arg0,f32*,0x58)=total;
+ M2C_FIELD(arg0,f32*,0x58)=v1;
  v0=M2C_FIELD(p,f32*,0x54); u0=__lwbrx(&v0,0);
  limit0=*(f32*)&u0;
  if(t>=limit0) {
@@ -21985,7 +21984,7 @@ void fn_8003CF78(void *arg0,s32 arg1,f32 dt) {
  if((s32)ABDA_SWAP32(raw)==2) {
  v1=M2C_FIELD(p,f32*,0x60); u1=__lwbrx(&v1,0);
  limit1=*(f32*)&u1;
- if(total>=limit1) goto done;
+ if(v1>=limit1) goto done;
  }
  p2=M2C_FIELD(arg0,void**,0x2C);
  raw2=M2C_FIELD(p2,u32*,0x5C);
@@ -37758,11 +37757,7 @@ void *fn_80063C50(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
-#if FN80063CA8_PTR
 void *fn_80063CA8(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4) {
-#else
-void fn_80063CA8(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4) {
-#endif
     M2C_UNK fn_800177E8(void *);
     void *fn_8037EEDC(void *, s32, u32);
     void *fn_8021C474(void *, const void *, u32);
