@@ -3314,21 +3314,22 @@ s32 fn_802F1AC8(s32 arg0, u16 arg1, s32 arg2) {
 
     if (arg2 != 0) {
         M2C_FIELD(lbl_804DBFA0, s16 *, 0x7BA) = arg1;
-        return 1;
-    }
-    p = fn_802F69F8(0, arg0);
-    if (p == NULL) {
-        if (lbl_804DBFA0[0] >= 2) {
-            fn_802D87A0((void *) 0x80001, lbl_8041DBC0, (u32) arg0);
+    } else {
+        p = fn_802F69F8(0, arg0);
+        if (p == NULL) {
+            if (lbl_804DBFA0[0] >= 2) {
+                fn_802D87A0((void *) 0x80001, lbl_8041DBC0, (u32) arg0);
+            }
+            return 0;
         }
-        return 0;
+        q = M2C_FIELD(p, void **, 0x10);
+        if (q != NULL && M2C_FIELD(q, u8 *, 0) != 0 && M2C_FIELD(q, s32 *, 4) == 4) {
+            M2C_FIELD(q, s16 *, 0x58) = arg1;
+        } else {
+            return 0;
+        }
     }
-    q = M2C_FIELD(p, void **, 0x10);
-    if (q != NULL && M2C_FIELD(q, u8 *, 0) != 0 && M2C_FIELD(q, s32 *, 4) == 4) {
-        M2C_FIELD(q, s16 *, 0x58) = arg1;
-        return 1;
-    }
-    return 0;
+    return 1;
 }
 
 #pragma global_optimizer off
@@ -4264,8 +4265,8 @@ buffer=fn_802D5BC0(2);
 if(buffer) {
 p=buffer+0x11;
 M2C_FIELD(buffer,u16 *,4)=9;
-p[0]=bits|1|((arg1&255)<<2);
 p[1]=0x53;
+p[0]=bits|1|((arg1&255)<<2);
 p[2]=1;
 p[3]=fn_802FCEBC(3,p,0x53);
 M2C_FIELD(buffer,u16 *,2)=4;
