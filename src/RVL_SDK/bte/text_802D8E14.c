@@ -1270,10 +1270,13 @@ u8 fn_802E1384(void) {
 
 void fn_802E2024(u8 *arg0) {
  M2C_UNK fn_802D8E00(void*);
- M2C_UNK (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,M2C_UNK(**)(void*),0x5A8);
+ void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8);
  fn_802D8E00(lbl_804D8ED8+0x590);
  M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8)=0;
- if(callback) {if(*arg0==0)callback(arg0+1);else callback(0);}
+ if(callback) {
+ if(*arg0==0) {callback(arg0+1);return;}
+ callback(0);
+ }
 }
 
 s32 fn_802E20B0(void (*arg0)(u8 *, u8 *)) {
@@ -2051,6 +2054,16 @@ void *fn_802F7094(s32 arg0) {
  return NULL;
 }
 
+void fn_802F720C(void) {
+ extern u8 lbl_804DC788[];
+ M2C_UNK memset(void*,s32,s32);
+ void fn_802F8C30(void);
+ memset(lbl_804DC788,0,0x418);
+ lbl_804DC788[0x65]=1;
+ lbl_804DC788[0x414]=5;
+ fn_802F8C30();
+}
+
 #pragma dont_inline on
 #pragma global_optimizer off
 void *fn_802F88B0(s32 arg0,u32 arg1) {
@@ -2504,10 +2517,12 @@ void fn_802FD388(void *arg0) {
 
 void fn_802FD3C4(void *arg0,void *arg1,s8 arg2) {
  M2C_UNK fn_802FA1A8(void *,s32,s32);
- s8 sp8=arg2; u8 v;
+ s8 sp8=arg2;
  if(M2C_FIELD(arg1,u8 *,1)) {
- v=M2C_FIELD(arg1,u8 *,0x68);
- if(v==2 || v==3) fn_802FA1A8(arg1,15,(s32)&sp8);
+ if(M2C_FIELD(arg1,u8 *,0x68)==2) goto dispatch;
+ if(M2C_FIELD(arg1,u8 *,0x68)==3) goto dispatch;
+ return;
+ dispatch: fn_802FA1A8(arg1,15,(s32)&sp8);
  }
 }
 
