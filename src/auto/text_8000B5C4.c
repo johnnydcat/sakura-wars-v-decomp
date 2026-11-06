@@ -11501,6 +11501,7 @@ s32 fn_8001F8E8(void *arg0, u32 arg1, u32 arg2) {
 }
 
 s32 fn_8001F974(void *arg0,s32 arg1,s32 arg2,u32 arg3,s32 arg4) {
+#pragma opt_common_subs off
  u32 a,b,c,d,e,f,g,h,i; f32 j,k; u32 l,m;
  u32 n; void *obj; void *q; u32 *p;
  obj=M2C_FIELD(arg0,void**,0xC);
@@ -11523,9 +11524,10 @@ s32 fn_8001F974(void *arg0,s32 arg1,s32 arg2,u32 arg3,s32 arg4) {
  q=M2C_FIELD(p,void***,24)[n]; k=M2C_FIELD(q,f32*,16); M2C_FIELD(q,u32*,16)=__lwbrx(&k,0);
  q=M2C_FIELD(p,void***,24)[n]; l=M2C_FIELD(q,u32*,20); M2C_FIELD(q,u32*,20)=__lwbrx(&l,0);
  }
- if(arg4) { m=p[5]; M2C_FIELD(p,u32*,20)=__lwbrx(&m,0); }
+ if(arg4) { m=M2C_FIELD(p,u32*,20); M2C_FIELD(p,u32*,20)=__lwbrx(&m,0); }
  return 1;
  } return 0;
+#pragma opt_common_subs reset
 }
 
 #pragma use_lmw_stmw on
@@ -13392,8 +13394,7 @@ void *fn_80023BB0(void *arg0) {
     void fn_80379EB8(u8 *, ...);
     void fn_803767E8(s32, void *);
     extern u8 lbl_803B7A18[];
-    u32 version, swapped, chunkOffset, offset;
-    s32 report;
+    u32 version, report, swapped, chunkOffset, offset;
     u16 flags;
     void *chunk;
 
@@ -13413,9 +13414,9 @@ void *fn_80023BB0(void *arg0) {
             fn_80379EB8(lbl_803B7A18 + 0x77, 0x131F0C6, 1);
             report = M2C_FIELD(arg0, u32 *, 0x10);
             swapped = report << 24;
-            swapped = (swapped & ~0xFF0000) | ((report << 8) & 0xFF0000);
+            swapped = (swapped & 0xFF000000) | ((report << 8) & 0xFF0000);
             swapped = (swapped & ~0xFF00) | ((report >> 8) & 0xFF00);
-            swapped = (swapped & ~0xFF) | ((u32)report >> 24);
+            swapped = (swapped & ~0xFF) | (report >> 24);
             fn_80379EB8(lbl_803B7A18 + 0x9C, swapped / 100, swapped % 100);
             goto fail;
         }
@@ -13624,7 +13625,7 @@ extern M2C_UNK lbl_803E51E0[16];
 extern f32 lbl_80570FF8;
 s32 off,i;
 void *data,*p;
-u32 c,a,b,raw, swapped;
+u32 c,a,b;
 f32 zero;
 s32 count,mem;
 fn_80022978(arg0);
@@ -13652,11 +13653,13 @@ M2C_FIELD(p,f32*,0x70)=zero;
 fn_80024ABC(arg0,i);
 i++; off+=0x24;
 } while(i<4);
-data=M2C_FIELD(arg0,void**,0x2C);
-raw=M2C_FIELD(M2C_FIELD(data,void**,20),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
-raw=M2C_FIELD(M2C_FIELD(data,void**,24),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
-raw=M2C_FIELD(M2C_FIELD(data,void**,28),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
-raw=M2C_FIELD(M2C_FIELD(data,void**,32),u32*,0); swapped=(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)); if (swapped==0) goto fail;
+{
+void *hdr=M2C_FIELD(arg0,void**,0x2C);
+if (SwapU32_80048E44(*M2C_FIELD(hdr,u32**,0x14))==0) goto fail;
+if (SwapU32_80048E44(*M2C_FIELD(hdr,u32**,0x18))==0) goto fail;
+if (SwapU32_80048E44(*M2C_FIELD(hdr,u32**,0x1C))==0) goto fail;
+if (SwapU32_80048E44(*M2C_FIELD(hdr,u32**,0x20))==0) goto fail;
+}
 zero=lbl_80570FF8;
 M2C_FIELD(arg0,f32*,0x50)=zero;
 M2C_FIELD(arg0,f32*,0x4C)=zero;
@@ -23447,30 +23450,8 @@ void fn_80041B9C(void *arg0) {
     void *obj;
 
     data = M2C_FIELD(arg0, void **, 0x2C);
-    {
-        f32 x;
-        f32 y;
-        f32 z;
-        z = SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x8));
-        y = SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x4));
-        x = SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x0));
-        a.x = x;
-        a.y = y;
-        a.z = z;
-        a.w = lbl_805712D8;
-    }
-    {
-        f32 x;
-        f32 y;
-        f32 z;
-        z = SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x14));
-        y = SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x10));
-        x = SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0xC));
-        b.x = x;
-        b.y = y;
-        b.z = z;
-        b.w = lbl_805712D8;
-    }
+    SetVec4_80031B38(&a, SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x4)), SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x8)), lbl_805712D8);
+    SetVec4_80031B38(&b, SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0xC)), SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x10)), SwapF32p_8004747C(&M2C_FIELD(data, f32 *, 0x14)), lbl_805712D8);
     obj = M2C_FIELD(arg0, void **, 0x28);
     count = M2C_FIELD(obj, u16 *, 0x54);
     if (count <= 1) {
@@ -32626,7 +32607,7 @@ void fn_80057F14(void *arg0, f32 dt) {
  u32 bits; f32 raw; void *p;
  u32 flags=M2C_FIELD(arg0,u32*,0);
  if (flags & 0x40000000) goto end;
- if (flags & 0x08000000) goto end;
+ if (!(flags & 0x08000000)) {
  for (;;) {
  f32 time=M2C_FIELD(arg0,f32*,0x44);
  if ((time>=dt)!=0) { M2C_FIELD(arg0,f32*,0x44)=time-dt; return; }
@@ -32646,6 +32627,9 @@ void fn_80057F14(void *arg0, f32 dt) {
  }}
  }
  fn_800581C8(arg0); fn_80058134(arg0);
+ }
+ } else {
+ goto end;
  }
 end:;
 }
@@ -36416,19 +36400,20 @@ void *fn_80060E50(void *arg0) {
  void fn_8035F194(s32); void fn_8035F18C(s32);
  s32 fn_80061D94(void *,void *,s32,s32);
  M2C_UNK fn_800617C8(void *,s32);
- void *end; u32 offset; void *node; void *self;
+ u32 count; void *end; u32 offset; void *node; void *self;
  s32 old1; s32 old2; void *old; void *result; u32 i; void *group;
  self=arg0;
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
  old2=fn_8035F190(); fn_8035F18C(M2C_FIELD(self,u32*,0xAC)&16);
  old=M2C_FIELD(self,void**,0xA4); result=fn_80060D60(self);
- {u32 count;
  i=M2C_FIELD(self,u32*,0x10); count=M2C_FIELD(M2C_FIELD(self,void**,8),u32*,0);
  offset=i*4;
  for(;i<count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
  group=*(void**)((u8*)M2C_FIELD(M2C_FIELD(self,void**,8),void**,4)+offset);
- if(i==M2C_FIELD(self,u32*,0x10)&&(node=M2C_FIELD(self,void**,0x14))!=NULL) {
+ if(i==M2C_FIELD(self,u32*,0x10)) {
+ node=M2C_FIELD(self,void**,0x14);
+ if(node==NULL) node=M2C_FIELD(group,void**,0x48);
  } else {
  node=M2C_FIELD(group,void**,0x48);
  }
@@ -36442,7 +36427,6 @@ void *fn_80060E50(void *arg0) {
  }
  M2C_FIELD(self,u32*,0x10)=i; M2C_FIELD(self,void**,0x14)=M2C_FIELD(node,void**,0x48);
  fn_8035F194(old1);fn_8035F18C(old2);return result;
- }
  }
  }
  }
