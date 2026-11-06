@@ -31,11 +31,11 @@ struct SndElem {
  SndElem() : a(lbl_80575020), b(lbl_80575020), c(lbl_80575024), d(lbl_80575024), e(lbl_80575024), f(lbl_80575024) {}
 };
 struct SndParam {
- SndElem base;
- f32 g;
+ f32 a, b, c, d, e, f, g;
  s32 h, i, j;
- SndParam() : g(lbl_80575024), h(0), i(0), j(0) {}
+ SndParam() : a(lbl_80575020), b(lbl_80575020), c(lbl_80575024), d(lbl_80575024), e(lbl_80575024), f(lbl_80575024), g(lbl_80575024), h(0), i(0), j(0) {}
 };
+struct SndVoiceData { u8 pad[0x50]; SndElem e[4]; };
 struct SndBuf { SndParam hdr; SndElem e[4]; };
 struct SndVoice {
  virtual void v2(); virtual s32 v3(); virtual void v4(); virtual void v5(s32); virtual s32 v6(); virtual s32 v7();
@@ -2184,6 +2184,108 @@ s32 fn_80299060(void *arg0) {
     }
     return ret;
 }
+
+#pragma cplusplus on
+extern "C" void fn_80299080(SoundState *arg0) {
+    SndVoice *st;
+    s32 flag;
+    s32 i;
+    st = (SndVoice *)arg0->state();
+    if (M2C_FIELD(arg0, u8 *, 0x86) && st->v6()) {
+        if (M2C_FIELD(arg0, s32 *, 0x90) == 0) {
+            if (M2C_FIELD(arg0, s32 *, 0x88) == 0 || M2C_FIELD(arg0, s32 *, 0x88) == 3) {
+                arg0->state();
+                arg0->stop();
+                return;
+            }
+        } else {
+            M2C_FIELD(arg0, s32 *, 0x90)--;
+        }
+    }
+    flag = 0;
+    if (!M2C_FIELD(arg0, u8 *, 0x85)) {
+        if (!M2C_FIELD(arg0, u8 *, 0x84)) return;
+        if (!arg0->s5()) return;
+        flag = 1;
+    }
+    if (st->v7() && M2C_FIELD(arg0, u32 *, 0x94) < 0xFFFFFFFF) {
+        M2C_FIELD(arg0, u32 *, 0x94)++;
+    }
+    if (!st->v6()) {
+        arg0->stop();
+        return;
+    }
+    switch (M2C_FIELD(arg0, s32 *, 0x88)) {
+    case 1:
+        if (M2C_FIELD(arg0, s32 *, 0x80) < M2C_FIELD(arg0, s32 *, 0x7C)) {
+            M2C_FIELD(arg0, s32 *, 0x80)++;
+        }
+        break;
+    case 3:
+        if (M2C_FIELD(arg0, s32 *, 0x80) < M2C_FIELD(arg0, s32 *, 0x7C)) {
+            M2C_FIELD(arg0, s32 *, 0x80)++;
+        }
+        arg0->s12();
+        break;
+    case 0:
+        arg0->s12();
+        break;
+    }
+    if (M2C_FIELD(arg0, SndNotify **, 0x20)) {
+        M2C_FIELD(arg0, SndNotify **, 0x20)->notify(M2C_FIELD(arg0, s32 *, 0x28), arg0);
+    }
+    if (M2C_FIELD(arg0, SndListener **, 0x1C)) {
+        SndBuf buf;
+        if (M2C_FIELD(arg0, u32 *, 0x94)) {
+            buf.hdr = M2C_FIELD(arg0, SndParam *, 0x30);
+        } else {
+            buf.hdr.j = 0;
+        }
+        for (i = 0; i < M2C_FIELD(arg0, u8 *, 0x99); i++) {
+            buf.e[i] = ((SndElem *)((u8 *)st + 0x50))[i];
+        }
+        M2C_FIELD(arg0, SndListener **, 0x1C)->update(M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0x9C), M2C_FIELD(arg0, u8 *, 0x99), &buf);
+        M2C_FIELD(arg0, SndParam *, 0x30) = buf.hdr;
+        for (i = 0; i < M2C_FIELD(arg0, u8 *, 0x99); i++) {
+            ((SndElem *)((u8 *)st + 0x50))[i] = buf.e[i];
+        }
+    }
+    if (M2C_FIELD(arg0, void **, 0x14)) {
+        M2C_FIELD(arg0, f32 *, 0x58) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), f32 *, 0x48);
+        M2C_FIELD(arg0, f32 *, 0x5C) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), f32 *, 0x4C);
+        M2C_FIELD(arg0, f32 *, 0x60) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), f32 *, 0x50);
+    }
+    arg0->s13();
+    if (M2C_FIELD(arg0, u8 *, 0x87) && M2C_FIELD(arg0, s32 *, 0x70) >= M2C_FIELD(arg0, s32 *, 0x6C)) {
+        M2C_FIELD(arg0, u8 *, 0x87) = 0;
+        arg0->stop();
+        return;
+    }
+    if (flag) {
+        if (st->v3()) {
+            M2C_FIELD(arg0, u8 *, 0x85) = 1;
+            M2C_FIELD(arg0, u8 *, 0x84) = 0;
+        } else {
+            arg0->stop();
+            return;
+        }
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x88) == 1) {
+        if (M2C_FIELD(arg0, s32 *, 0x80) >= M2C_FIELD(arg0, s32 *, 0x7C)) {
+            st->v5(1);
+            M2C_FIELD(arg0, s32 *, 0x88) = 2;
+        }
+    } else if (M2C_FIELD(arg0, s32 *, 0x88) == 3) {
+        if (M2C_FIELD(arg0, s32 *, 0x80) >= M2C_FIELD(arg0, s32 *, 0x7C)) {
+            M2C_FIELD(arg0, s32 *, 0x88) = 0;
+        }
+    }
+    if (M2C_FIELD(arg0, u8 *, 0x8C)) {
+        st->v5(0);
+        M2C_FIELD(arg0, u8 *, 0x8C) = 0;
+    }
+}
+#pragma cplusplus reset
 
 void fn_80299610(void *arg0) {
     s32 temp_r4;
