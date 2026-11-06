@@ -4,12 +4,14 @@ typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, addr
 
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
-static inline u32 ClearMEM2ArenaRange(u32 start, u32 size) {
-    u32 flush;
+static inline void ClearMEM2ArenaRange(u32 size, u32 start) {
+    u32 len, flush;
     void DCZeroRange(u8*,u32);
-    if (size > 0x40000) flush = start + (size - 0x40000); else flush = start;
-    DCZeroRange((u8*)start, size);
-    return flush;
+    M2C_UNK DCFlushRange(void*,s32);
+    len = size;
+    if (len > 0x40000) flush = start + (len - 0x40000); else flush = start;
+    DCZeroRange((u8*)start, len);
+    DCFlushRange((void*)flush, 0x40000);
 }
 void __OSContextInit(void);
 void OSSwitchFPUContext(s32 exception, void *context);
@@ -11649,7 +11651,7 @@ void __OSStopPlayRecord(void) {
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
     extern u8 lbl_804EEE20[];
-    u8 *base=lbl_804EEE20;
+    PlayRecordWork *work=(PlayRecordWork*)lbl_804EEE20;
     s32 enabled;
     s64 start;
     u32 sum, *p;
@@ -11665,19 +11667,19 @@ void __OSStopPlayRecord(void) {
         goto done;
     }
     if(PlayRecordState_8056F960==4) {
-        fn_8034B0C0(base+0x80);
+        fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        M2C_FIELD(((PlayRecordWork*)base)->record,u64*,0x60)=OSGetTime();
-        p=((PlayRecordWork*)base)->record+1;
+        M2C_FIELD(work->record,u64*,0x60)=OSGetTime();
+        p=work->record+1;
         sum=0;
         for(i=31;i;i--) sum+=*p++;
-        ((PlayRecordWork*)base)->record[0]=sum;
-        fn_803472B0((s32*)(base+0xB0),(s32)((PlayRecordWork*)base)->record,0x80);
-        fn_80347F90(base+0xB0);
+        work->record[0]=sum;
+        fn_803472B0((s32*)work->file,(s32)work->record,0x80);
+        fn_80347F90(work->file);
         goto done;
     }
     if(PlayRecordRetry_805707C8) {
-        fn_8034B0C0(base+0x80);
+        fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
     } else {
         OSRestoreInterrupts(enabled);
@@ -11692,9 +11694,9 @@ void __OSStopPlayRecord(void) {
     }
     switch(PlayRecordState_8056F960) {
     case 4: break;
-    case 2: case 3: case 5: fn_80347F90(base+0xB0); break;
-    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) fn_80347F90(base+0xB0); break;
-    case 6: if(PlayRecordRetry_805707C8) fn_80347F90(base+0xB0); break;
+    case 2: case 3: case 5: fn_80347F90(work->file); break;
+    case 1: if(!PlayRecordLastError_805707CC && !PlayRecordRetry_805707C8) fn_80347F90(work->file); break;
+    case 6: if(PlayRecordRetry_805707C8) fn_80347F90(work->file); break;
     }
 done:
     PlayRecordState_8056F960=9;
