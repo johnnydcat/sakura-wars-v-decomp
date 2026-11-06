@@ -58,6 +58,7 @@ typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; }
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
 typedef struct Vec3D690 { f32 x, y, z; } Vec3D690;
+f64 fn_802247DC(f32);
 #define KPF(o) M2C_FIELD(kp, f32 *, o)
 #define KPV(o) M2C_FIELD(kp, Vec2D690 *, o)
 extern f32 lbl_8056F87C, lbl_8056F880, lbl_805754A8;
@@ -6690,6 +6691,9 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     lbl_804EE2E8.msg = msg;
     fn_8034C650(fn_8034EE50, OSGetArenaHi());
 #pragma pop
+}
+
+void fn_8034EE50(void) {
 }
 
 #pragma push
