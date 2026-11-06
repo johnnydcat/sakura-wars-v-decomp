@@ -222,7 +222,7 @@ void fn_801FC23C(Holder801F*,s32,s32,s32,s32,s32);
 s32 fn_80095D1C(s32); void fn_801E1258(s32,s32); void fn_801E1318(s32,s32);
 extern s32 lbl_80409CFC[]; extern const f32 lbl_805745CC;
 s32 codes[5],other[5];s32 a,b,c,d,e,f,g,h,j,k,l,m;
-s32 *cp,*op,*bits;u8 *p; s32 i,anim,result;u32 swapped;f32 speed;
+s32 *bits;u8 *p;s32 *cp,*op; s32 anim,i,result;u32 swapped;f32 speed;
 fn_800B8A9C(M2C_FIELD(arg0,void**,0x3C),0);
 M2C_FIELD(M2C_FIELD(arg0,void**,0x3C),s32*,0xE8)=0x97;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x3C),u16*,0x128)|=0x8000;
@@ -241,14 +241,14 @@ fn_801FC23C(arg0,0,*cp,i+14,0,-1);fn_801FC23C(arg0,1,*op,i+4,1,0x9B);fn_801FC23C
 fn_800B8A9C(M2C_FIELD(p,void**,0x60),anim);M2C_FIELD(M2C_FIELD(p,void**,0x60),f32*,0x11C)=speed;
 fn_800B8A9C(M2C_FIELD(p,void**,0x4C),2);M2C_FIELD(M2C_FIELD(p,void**,0x4C),f32*,0x11C)=speed;op++;
 }
-i++;p+=4;cp++;anim+=2;bits++;
+i++;bits++;p+=4;cp++;anim+=2;
 }while(i<5);
 fn_800B8A9C(M2C_FIELD(arg0,void**,0x88),15);M2C_FIELD(M2C_FIELD(arg0,void**,0x88),f32*,0x11C)=lbl_805745CC;M2C_FIELD(M2C_FIELD(arg0,void**,0x88),s32*,0xE8)=0x98;M2C_FIELD(M2C_FIELD(arg0,void**,0x88),u16*,0x128)|=0x4000;
 fn_800B8A9C(M2C_FIELD(arg0,void**,0x8C),19);M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),f32*,0x11C)=lbl_805745CC;M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),s32*,0xE8)=0x9D;M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),u16*,0x128)|=0x4000;
 fn_800B6BC4(M2C_FIELD(arg0,void**,0x8C),0);
 fn_800B8A9C(M2C_FIELD(arg0,void**,0x40),1);M2C_FIELD(M2C_FIELD(arg0,void**,0x40),s32*,0xE8)=0x9A;
-fn_800B8A9C(M2C_FIELD(arg0,void**,0x44),22);l=0x574D4146;fn_801FC23C(arg0,1,__lwbrx(&l,0),2,1,0x9B);
-fn_800B8A9C(M2C_FIELD(arg0,void**,0x48),25);m=0x574D414C;fn_801FC23C(arg0,1,__lwbrx(&m,0),3,1,0x9C);
+fn_800B8A9C(M2C_FIELD(arg0,void**,0x44),22);l=0x574D4146;swapped=__lwbrx(&l,0);fn_801FC23C(arg0,1,swapped,2,1,0x9B);
+fn_800B8A9C(M2C_FIELD(arg0,void**,0x48),25);m=0x574D414C;swapped=__lwbrx(&m,0);fn_801FC23C(arg0,1,swapped,3,1,0x9C);
 M2C_FIELD(M2C_FIELD(arg0,void**,0x88),f32*,0x11C)=lbl_805745CC;
 result=fn_80095D1C(0x1013);if(result){fn_801E1258(result,2);fn_801E1318(result,0x9E);}
 }
