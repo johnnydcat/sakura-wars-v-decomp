@@ -7234,26 +7234,11 @@ void OSRegisterVersion(const char *id) {
 }
 
 char *fn_8034AC50(void) {
-    extern s32 __OSInIPL;
-    extern char *lbl_8056F910;
-    extern char lbl_805706E0[8];
-    char *code = (char *)0x80003194;
-    char c;
-
-    if (__OSInIPL != 0) {
-        code = lbl_8056F910;
-    } else {
-        c = *(char *)0x80003194;
-        if (c < '0' || (c > '9' && c < 'A') || c > 'Z') {
-            code = (char *)0x80003180;
-        }
-    }
-    lbl_805706E0[0] = code[0];
-    lbl_805706E0[1] = code[1];
-    lbl_805706E0[2] = code[2];
-    lbl_805706E0[3] = code[3];
-    lbl_805706E0[4] = 0;
-    return lbl_805706E0;
+extern s32 __OSInIPL; extern char *lbl_8056F910; extern char lbl_805706E0[8];
+char *code = (char *)0x80003194; char c;
+if (__OSInIPL != 0) code = lbl_8056F910;
+else { c = *code; if (c < '0' || ('9' < c && c < 'A') || c > 'Z') code = (char *)0x80003180; }
+lbl_805706E0[0]=code[0]; lbl_805706E0[1]=code[1]; lbl_805706E0[2]=code[2]; lbl_805706E0[3]=code[3]; lbl_805706E0[4]=0; return lbl_805706E0;
 }
 u8 fn_8034ACE0(void) {
     extern s32 __OSInIPL;
@@ -9533,6 +9518,21 @@ void MEMIntrruptHandler(s16 exception, void *context) {
     __OSUnhandledException(15, context, cause, addr);
 }
 
+void fn_803512B0(void) {
+    __isync();
+    __mtspr(536, 0); __mtspr(537, 2); __mtspr(536, 0x800001FF);
+    __isync();
+    __mtspr(528, 0); __mtspr(529, 2); __mtspr(528, 0x800001FF);
+    __isync();
+    __mtspr(540, 0); __mtspr(541, 0x01000002); __mtspr(540, 0x810000FF);
+    __isync();
+    __mtspr(532, 0); __mtspr(533, 0x01000002); __mtspr(532, 0x810000FF);
+    __isync();
+    __mtspr(27, __mfmsr() | 0x30);
+    __mtspr(26, __mflr());
+    __rfi();
+}
+
 void BATConfig(u32 arg0) {
     void fn_80351730(void *);
     void fn_803512B0();
@@ -10270,16 +10270,15 @@ EXIUnlock(0);
 return !error;
 }
 
+#pragma opt_common_subs off
 u16 fn_80352DD0(s32 arg0) {
  M2C_UNK UnlockSram(s32,s32);
- u8 *sram;
- u16 value;
- sram=LockSramEx();
- value=*(u16 *)(sram+arg0*2+28);
+ u8 *sram=LockSramEx();
+ u16 value=M2C_FIELD(sram+arg0*2,u16*,28);
  UnlockSram(0,20);
  return value;
 }
-
+#pragma opt_common_subs reset
 void fn_80352E50(s32 arg0, u16 arg1) {
     M2C_UNK UnlockSram(s32, s32);
     u8 *sram = LockSramEx() + arg0 * 2;
