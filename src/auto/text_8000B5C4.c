@@ -1,5 +1,8 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_803E7510[];
+extern char lbl_803B8218[];
+extern const f32 lbl_80571794,lbl_80571798,lbl_8057179C,lbl_805717A0,lbl_805717A8,lbl_805717AC,lbl_805717B0;
 extern const f32 lbl_80571560;
 extern const f64 lbl_80571568,lbl_80571570;
 static inline u32 PackColor8001D424(f32 scale,void *node) {
