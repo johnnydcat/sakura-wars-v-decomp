@@ -2566,8 +2566,8 @@ void *arg0;
         fn_802371E8();
         M2C_FIELD(arg0, u8 *, 0) = 0;
         memset(arg0, 0, 0x68);
-        fn_802371E8();
     }
+    fn_802371E8();
 }
 
 #pragma use_lmw_stmw reset
