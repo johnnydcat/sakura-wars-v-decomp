@@ -21473,8 +21473,6 @@ void fn_80257C70(void) {
 s32 fn_80257C74(u8 *arg0, s32 arg1, u8 *arg2) {
 typedef struct { u8 d[0x44]; } Blk44;
 typedef struct { u8 d[0x80]; } Blk80;
-typedef struct { u32 w[2]; } PixRow8;
-typedef struct { u32 w[4]; } PixRow16;
 s32 fn_8025A390();
 s32 fn_802609A0();
 void fn_8025DFEC();
