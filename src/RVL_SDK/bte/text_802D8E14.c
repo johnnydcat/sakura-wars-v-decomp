@@ -4912,7 +4912,6 @@ s32 fn_802E3AFC(void *arg0) {
     return 0;
 }
 
-#pragma scheduling reset
 #pragma push
 #pragma global_optimizer off
 void *fn_802E3BD8(void *arg0) {
