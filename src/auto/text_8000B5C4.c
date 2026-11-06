@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Flags8001AC78 { unsigned high:3; unsigned loading:1; unsigned low:28; } Flags8001AC78;
 typedef struct Obj13520 { u8 pad0[0x6C]; void *object; u8 pad70[0x40]; void *buffer; s32 id, active, valueBC, valueC0, valueC4, valueC8; } Obj13520;
 extern u8 lbl_803E7510[];
 extern void *lbl_8056FD70;
@@ -13411,7 +13412,7 @@ void *fn_80023BB0(void *arg0) {
             fn_80379EB8(lbl_803B7A18 + 0x77, 0x131F0C6, 1);
             report = M2C_FIELD(arg0, u32 *, 0x10);
             swapped = report << 24;
-            swapped = swapped | ((report << 8) & 0xFF0000);
+            swapped = ((report << 8) & 0xFF0000) | swapped;
             swapped = (swapped & ~0xFF00) | ((report >> 8) & 0xFF00);
             swapped = (swapped & ~0xFF) | (report >> 24);
             fn_80379EB8(lbl_803B7A18 + 0x9C, swapped / 100, swapped % 100);
@@ -14725,6 +14726,7 @@ void fn_800273A8(void) {
 
 }
 
+#pragma opt_propagation off
 void fn_800273AC(void *arg0) {
 M2C_UNK fn_803623F8(s32,s32,s32);
 M2C_UNK fn_80362950(void *);
@@ -14747,10 +14749,7 @@ void *restore,*state;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
 switch(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)) {
 case 0: break;
-default: goto active;
-}
-return;
-active:
+case 1: case 2: default:
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
 fn_803629A8(ctx,M2C_FIELD(arg0,s32*,0x34),M2C_FIELD(arg0,s32*,0x70));
@@ -14777,8 +14776,10 @@ fn_80362968((void*)lbl_805709A0);
 restore=(void*)lbl_805709A0;
 SetSlot_800373F4(restore,old);
 fn_80363074(ctx);
+break;
 }
-
+}
+#pragma opt_propagation reset
 void fn_80027540(void *arg0, f32 arg1) {
     f32 fn_80381560(s32);
     s32 fn_80381544(f32);
@@ -32620,20 +32621,19 @@ void fn_80057EC8(void *arg0) {
 void fn_80057F14(void *arg0, f32 dt) {
  M2C_UNK fn_80058134(void *);
  M2C_UNK fn_800581C8(void *);
- u32 value; void *p; s32 index; u32 bits; f32 raw;
+ u32 value; u32 bits; f32 raw; void *p;
  u32 flags=M2C_FIELD(arg0,u32*,0);
- if (!(flags & 0x40000000)) {
- if(!(flags & 0x08000000)) {
- loop:
- {
+ if (flags & 0x40000000) goto end;
+ if (flags & 0x08000000) goto end;
+ for (;;) {
  f32 time=M2C_FIELD(arg0,f32*,0x44);
  if ((time>=dt)!=0) { M2C_FIELD(arg0,f32*,0x44)=time-dt; return; }
  { p=M2C_FIELD(arg0,void**,0x2C);
  dt-=time;
  raw=M2C_FIELD(p,f32*,0); bits=__lwbrx(&raw,0);
  M2C_FIELD(arg0,f32*,0x44)=*(f32*)&bits;
- index=M2C_FIELD(arg0,s32*,0x38); value=M2C_FIELD(p,u32*,0xC);
- if (index>=(s32)ABDA_SWAP32(value) &&
+ value=M2C_FIELD(p,u32*,0xC);
+ if (M2C_FIELD(arg0,s32*,0x38)>=(s32)ABDA_SWAP32(value) &&
  (M2C_FIELD(arg0,s32*,0x40)>=(s32)ABDA_SWAP32(M2C_FIELD(p,u32*,0x10)) ||
  M2C_FIELD(arg0,s32*,0x40)==M2C_FIELD(arg0,s32*,0x3C)-1)) {
  if((s32)ABDA_SWAP32(M2C_FIELD(p,u32*,0x14)) == 0) { M2C_FIELD(arg0,u32*,0)|=0x08000000; return; }
@@ -32644,10 +32644,9 @@ void fn_80057F14(void *arg0, f32 dt) {
  M2C_FIELD(arg0,s32*,0x40)=0; ++M2C_FIELD(arg0,s32*,0x38);
  }}
  }
- fn_800581C8(arg0); fn_80058134(arg0); goto loop;
+ fn_800581C8(arg0); fn_80058134(arg0);
  }
- }
-}
+end:;
 }
 
 void fn_800580C4(void *arg0) {
