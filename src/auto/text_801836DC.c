@@ -273,15 +273,7 @@ typedef struct Pair8 {
     u32 unk0;
     u32 unk4;
 } Pair8;
-#pragma cplusplus on
-inline void *operator new(unsigned long, void *p) { return p; }
-inline void *operator new[](unsigned long, void *p) { return p; }
-struct PairBlock9 {
-    Pair8 pairs[9];
-    PairBlock9() : pairs() {}
-};
-extern "C" inline void InitPairBlock9(void *p) { new (p) PairBlock9(); }
-#pragma cplusplus reset
+
 
 typedef struct Big72 {
     u32 w[18];
