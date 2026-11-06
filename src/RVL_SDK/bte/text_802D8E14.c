@@ -504,11 +504,11 @@ u8 fn_802DFC48(void) {
 u16 fn_802DFC58(void *arg0) {
  extern u8 lbl_804D8ED8[];
  s32 fn_8021864C(void*,void*,s32);
- u8 *p;
  u32 i;
+ u8 *p;
  p=lbl_804D8ED8+0x34;
  for(i=0;i<4;i++,p+=0x11C) {
- if(p[0x119] && fn_8021864C(p+8,arg0,6)==0)goto found;
+ if(p[0x119]) { if(fn_8021864C(p+8,arg0,6)==0)goto found; }
  }
  p=0;
 found:
@@ -654,6 +654,8 @@ void fn_802F10B8(void) {
 void fn_802F1CAC(void) {
 
 }
+
+u8 fn_802F5634(void) { return lbl_804DBFA0[1]; }
 
 void fn_802F6AA0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0) = 0;
