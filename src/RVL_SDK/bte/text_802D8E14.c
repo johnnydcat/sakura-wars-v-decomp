@@ -1470,6 +1470,9 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer on
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
     M2C_UNK memset(void *,s32,s32);
     u8 fn_802EEC9C(u8,s32,u8,s32,s32,s32);
@@ -1495,6 +1498,7 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
     }
     arg0[0x19]=0;
 }
+#pragma pop
 
 void fn_802DD1A4(void *arg0,void *arg1) {
  void fn_802DE3E0(void *,s32,void *);
