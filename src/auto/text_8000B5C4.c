@@ -28379,6 +28379,8 @@ void fn_8004CC70(void *arg0, f32 farg0) {
     u32 start;
     s32 changed;
     f32 t;
+    u32 kind, mode;
+    f32 a, b, c;
 
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
         return;
@@ -28410,7 +28412,12 @@ void fn_8004CC70(void *arg0, f32 farg0) {
         M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x3C);
         return;
     }
-    M2C_FIELD(arg0, f32 *, 0x34) = (M2C_FIELD(arg0, f32 *, 0x3C) - M2C_FIELD(arg0, f32 *, 0x38)) * fn_800232F0(arg0, SwapU32_80048E44(M2C_FIELD(obj, u32 *, 0x4)), SwapU32_80048E44(M2C_FIELD(obj, u32 *, 0x10)), SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0x8)) - t, SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0x8)), SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0xC))) + M2C_FIELD(arg0, f32 *, 0x38);
+    c = SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0xC));
+    mode = M2C_FIELD(obj, u32 *, 0x10);
+    b = SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0x8));
+    a = SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0x8)) - t;
+    kind = M2C_FIELD(obj, u32 *, 0x4);
+    M2C_FIELD(arg0, f32 *, 0x34) = fn_800232F0(arg0, SwapU32_80048E44(kind), SwapU32_80048E44(mode), a, b, c) * (M2C_FIELD(arg0, f32 *, 0x3C) - M2C_FIELD(arg0, f32 *, 0x38)) + M2C_FIELD(arg0, f32 *, 0x38);
 }
 
 #pragma dont_inline on
@@ -37817,12 +37824,15 @@ void fn_80063CA8(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4) {
             M2C_FIELD(p, void **, 0xEC) = arg0;
             M2C_FIELD(arg0, void **, 0xE8) = p;
         }
-        p = M2C_FIELD(M2C_FIELD(arg0, void **, 0xE0), void **, 0x38);
-        M2C_FIELD(arg0, void **, 0x38) = p;
-        if (M2C_FIELD(p, void **, 0x4) == NULL) {
-            M2C_FIELD(p, void **, 0x4) = arg0;
-        }
+            p = M2C_FIELD(M2C_FIELD(arg0, void **, 0xE0), void **, 0x38);
+    M2C_FIELD(arg0, void **, 0x38) = p;
+    if (M2C_FIELD(p, void **, 0x4) == NULL) {
+        M2C_FIELD(p, void **, 0x4) = arg0;
     }
+    }
+#if FN80063CA8_PTR
+    return arg0;
+#endif
 }
 #pragma use_lmw_stmw reset
 
