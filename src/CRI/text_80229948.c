@@ -35763,29 +35763,18 @@ void fn_8027F824(s32 *arg0, s32 *arg1, s32 *arg2) {
 }
 
 void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 ms;
-    s32 ticks;
-    s32 mins;
-    s32 hours;
-    s32 secs;
-    s32 a;
-    s32 b;
-    s32 sub;
-
-    ms = 1000;
-    ms /= arg4;
-    mins = M2C_FIELD(arg1, s32 *, 0xC);
-    hours = M2C_FIELD(arg1, s32 *, 8);
-    secs = M2C_FIELD(arg1, s32 *, 0x10);
-    a = M2C_FIELD(arg1, s32 *, 0x14);
-    b = M2C_FIELD(arg1, s32 *, 0x18);
-    ticks = arg0 / arg4;
-    sub = M2C_FIELD(arg1, s16 *, 0x1E);
-    a = a + b;
-    mins = mins * 60;
-    hours = hours * 3600;
-    *arg2 = sub * (ms / 2) + (ticks * (hours + (secs + mins)) + a * ms);
-    *arg3 = ticks;
+ s32 ms; s32 ticks; s32 mins; s32 hours; s32 secs; s32 a; s32 b; s32 sub;
+ ms=1000; ms/=arg4;
+ mins=M2C_FIELD(arg1,s32*,0xC);
+ hours=M2C_FIELD(arg1,s32*,8);
+ secs=M2C_FIELD(arg1,s32*,0x10);
+ a=M2C_FIELD(arg1,s32*,0x14);
+ b=M2C_FIELD(arg1,s32*,0x18);
+ ticks=arg0/arg4;
+ sub=M2C_FIELD(arg1,s16*,0x1E);
+ a=a+b; mins=mins*60; hours=hours*3600;
+ *arg2=ticks*(secs+mins+hours)+a*ms+sub*(ms/2);
+ *arg3=ticks;
 }
 
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
@@ -39610,13 +39599,15 @@ void fn_80287BC4(s32 *arg0) {
     void fn_80287EEC(s32 *);
     void fn_80287D44(s32 *);
     extern u8 lbl_8048A048[1320];
-    s32 *obj;
+    s32 *b;
+    s32 *a;
 
     if (arg0 != NULL) {
-        obj = arg0;
-        obj[0] = 0;
-        fn_80287EEC(M2C_FIELD(arg0, s32 **, 0x24));
-        fn_80287D44(M2C_FIELD(obj, s32 **, 0x30));
+        arg0[0] = 0;
+        a = M2C_FIELD(arg0, s32 **, 0x24);
+        b = M2C_FIELD(arg0, s32 **, 0x30);
+        fn_80287EEC(a);
+        fn_80287D44(b);
         M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
     }
 }
