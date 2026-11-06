@@ -833,64 +833,70 @@ M2C_UNK fn_8037D0E8(void *,s32);
 extern u8 lbl_803C6B18[];
 Variant v,v0,v1,v2;
 Word w1,t1,w2,t2,w3,t3,w4,t4,entry;
-s32 major,val,cond,operand,mode;
-s32 i,pos;
-s32 result;
+s32 major,i,val,cond,operand,mode;
+u32 result;
 void *obj;
-v.value.i=0;
 v.obj=0;
+v.value.i=0;
 v.type=0;
 result=1;
 i=0;
-pos=0;
 while(entry.v=fn_803ADAB8((u64 *)arg1,lbl_803C6B18+0x13E),i<entry.i.lo){
-t1.v=fn_803AD5E0((s32)arg1,pos);
+t1.v=fn_803AD5E0((s32)arg1,i*4);
 w1.v=fn_803AD394(&t1);
 val=w1.i.lo;
-t2.v=fn_803AD5E0((s32)arg1,pos+1);
+t2.v=fn_803AD5E0((s32)arg1,i*4+1);
 w2.v=fn_803AD394(&t2);
 cond=w2.i.lo;
-t3.v=fn_803AD5E0((s32)arg1,pos+2);
+t3.v=fn_803AD5E0((s32)arg1,i*4+2);
 w3.v=fn_803AD394(&t3);
 operand=w3.i.lo;
-t4.v=fn_803AD5E0((s32)arg1,pos+3);
+t4.v=fn_803AD5E0((s32)arg1,i*4+3);
 w4.v=fn_803AD394(&t4);
 mode=w4.i.lo;
 major=val/1000;
 val=val%1000;
-if(major==0){
+switch(major){
+case 0:
 fn_800A6B68(&v0,0,val);
 fn_8009AE54((s32)&v,&v0);
 if(&v0.obj!=NULL){obj=v0.obj;if(obj && (M2C_FIELD(obj,s32*,8)-=1)==0)fn_8037D0E8(obj,0);}
-}else if(major==1){
+break;
+case 1:
 fn_800A6B68(&v1,1,val);
 fn_8009AE54((s32)&v,&v1);
 if(&v1.obj!=NULL){obj=v1.obj;if(obj && (M2C_FIELD(obj,s32*,8)-=1)==0)fn_8037D0E8(obj,0);}
-}else if(major==2){
+break;
+case 2:
 fn_800A6B68(&v2,4,val);
 fn_8009AE54((s32)&v,&v2);
 if(&v2.obj!=NULL){obj=v2.obj;if(obj && (M2C_FIELD(obj,s32*,8)-=1)==0)fn_8037D0E8(obj,0);}
+break;
 }
-if((u32)major<=2){
+switch(major){
+case 0:
+case 1:
+case 2:
 switch(cond){
-case 0: result=operand==VariantInt2E3C(&v); break;
-case 1: result=VariantInt2E3C(&v)>operand; break;
-case 2: result=VariantInt2E3C(&v)<operand; break;
-case 3: result=operand!=VariantInt2E3C(&v); break;
-case 4: result=((operand|VariantInt2E3C(&v))!=0); break;
-case 5: result=((operand&VariantInt2E3C(&v))!=0); break;
-case 6: result=((operand|VariantInt2E3C(&v))==0); break;
-case 7: result=((operand&VariantInt2E3C(&v))==0); break;
+case 0: if(operand==VariantInt2E3C(&v)) result=1; else result=0; break;
+case 1: if(VariantInt2E3C(&v)>operand) result=1; else result=0; break;
+case 2: if(VariantInt2E3C(&v)<operand) result=1; else result=0; break;
+case 3: if(operand!=VariantInt2E3C(&v)) result=1; else result=0; break;
+case 4: if((operand|VariantInt2E3C(&v))!=0) result=1; else result=0; break;
+case 5: if((operand&VariantInt2E3C(&v))!=0) result=1; else result=0; break;
+case 6: if((operand|VariantInt2E3C(&v))!=0) result=0; else result=1; break;
+case 7: if((operand&VariantInt2E3C(&v))!=0) result=0; else result=1; break;
 }
-}else if(major==3){
-result=(operand==0 && M2C_FIELD(arg0,u8**,0x40)[val]==0) || (operand==1 && M2C_FIELD(arg0,u8**,0x40)[val]!=0);
+break;
+case 3:
+if((operand==0 && M2C_FIELD(arg0,u8**,0x40)[val]==0) || (operand==1 && M2C_FIELD(arg0,u8**,0x40)[val]!=0)) result=1; else result=0;
+break;
 }
 switch(mode){
 case 0: goto done;
 case 1: if(result==0) goto done; break;
 case 2: if(result==1) goto done; break;
 }
-pos+=4;
 i++;
 }
 done:
