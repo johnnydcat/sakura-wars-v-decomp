@@ -19533,6 +19533,7 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
 }
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 s32 fn_80255EA0(void *arg0) {
