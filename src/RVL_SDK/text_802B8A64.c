@@ -4131,7 +4131,6 @@ M2C_UNK fn_802CFDF0(void) {
     return fn_802D7930();
 }
 
-#pragma global_optimizer on
 #pragma dont_inline off
 void fn_802CFE00(s32 arg0) {
 void fn_802D33E0(s32,...); extern char lbl_804198F4[];
@@ -4146,17 +4145,13 @@ DevLruNode *node; s32 i;
 u8 *base=lbl_804AA480;
 fn_802D33E0((s32)lbl_804198F4);
 level=OSDisableInterrupts();
-inner=OSDisableInterrupts();
-if(!base[12] && !base[13] && base[15]==4 && base[16]==6) {OSRestoreInterrupts(inner);busy=0;}
-else {OSRestoreInterrupts(inner);busy=1;}
-if(busy) fn_8034B0C0(base+0x710);
+if(WudBusy802CFE00()) fn_8034B0C0(base+0x710);
 WudSaveRegistered802CFE00();
 WudSaveActive802CFE00(arg0);
 base[0x11]=1;OSCreateAlarm(base+0x710);
 fn_8034B030(base+0x710,OSGetTime(),(s64)((*(u32*)0x800000F8/4)/1000*10),(void(*)(void))fn_802CF8C0);
 base[0x708]=4;OSRestoreInterrupts(level);
 }
-#pragma global_optimizer reset
 M2C_UNK fn_802D0020(void) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
@@ -5330,7 +5325,7 @@ static inline BOOL isSame(s8 *path, s8 *string) {
         big = TRUE;
         if ((u32)b <= 0xFF) big = FALSE;
         if (!big) b = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0x10)[b];
-        if (b != a) {
+        if (a != b) {
             return FALSE;
         }
     }
