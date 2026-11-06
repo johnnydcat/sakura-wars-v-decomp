@@ -19341,8 +19341,8 @@ void fn_801BD3B4(void *arg0, s32 arg1) {
  id=M2C_FIELD(other,s32*,0x94);
  range=0;if(id>=2){if(id<8)range=1;}
  if(range && otherValid){
- value=M2C_FIELD(first,s32*,0x94);
- if(!lbl_8056FF6C)M2C_FIELD(state,s32*,0x284)=value;
+ id=M2C_FIELD(first,s32*,0x94);
+ if(!lbl_8056FF6C)M2C_FIELD(state,s32*,0x284)=id;
  value=M2C_FIELD(other,s32*,0x94);
  if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x288)=value;
  goto finish;
