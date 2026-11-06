@@ -402,13 +402,14 @@ s32 fn_80214144(const s32 *arg0) {
 
 #pragma opt_prologue on
 #pragma optimization_level 3
-s32 fn_8021419C(u8 *arg0) {
+s32 fn_8021419C(const s32 *arg0) {
     s32 fn_800A34C0(s32, u8 *);
     s32 fn_800A6B18();
-    if (*(u32 *) arg0 != 'ASVS') {
+
+    if (*arg0 != 'ASVS') {
         return 0;
     }
-    return fn_800A34C0(fn_800A6B18(), arg0 + 0x10) != 0;
+    return fn_800A34C0(fn_800A6B18(), (u8 *)(arg0 + 4)) != 0;
 }
 #pragma optimization_level 4
 #pragma opt_prologue reset
