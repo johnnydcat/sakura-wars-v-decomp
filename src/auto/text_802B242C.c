@@ -116,9 +116,11 @@ Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     return arg0;
 }
 #pragma opt_common_subs reset
+#pragma opt_common_subs off
 Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_UNK fn_802B2390();
- u32 o,n,m,l,k,j,i,h,g,f,e,d,c,b,a;
+ u32 n,m,l,k,j,i,h,g,f,e,d,c,b,a,o;
+ s32 state=2;
  u8 *vt=lbl_80415FB8;
  arg0->unk6C=0;
  *(u8**)arg0=vt;
@@ -127,7 +129,7 @@ Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_FIELD(arg0,u8*,0x6d)=0;
  M2C_FIELD(arg0,u8*,0x6e)=0;
  M2C_FIELD(arg0,u8*,4)=0;
- arg0->unk68=2;
+ arg0->unk68=state;
  M2C_FIELD(arg0,s32*,0xc)=0;
  M2C_FIELD(arg0,s32*,0x10)=0;
  M2C_FIELD(arg0,s32*,8)=0;
@@ -136,6 +138,7 @@ Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_FIELD(arg0,s32*,0x20)=0;
  M2C_FIELD(arg0,void**,0x64)=arg0;
  if(arg0->cb1C != NULL) arg0->cb1C();
+o=((u32*)arg1)[14];
 n=((u32*)arg1)[13];
 a=((u32*)arg1)[0];
 b=((u32*)arg1)[1];
@@ -150,7 +153,6 @@ j=((u32*)arg1)[9];
 k=((u32*)arg1)[10];
 l=((u32*)arg1)[11];
 m=((u32*)arg1)[12];
-o=((u32*)arg1)[14];
 M2C_FIELD(arg0,u32*,40)=a;
 M2C_FIELD(arg0,u32*,44)=b;
 M2C_FIELD(arg0,u32*,48)=c;
@@ -173,6 +175,7 @@ M2C_FIELD(arg0,u32*,96)=o;
  M2C_FIELD(arg0,u8*,4)=1;
  return arg0;
 }
+#pragma opt_common_subs reset
 
 #pragma cplusplus on
 void *fn_802B2680(void *arg0, s32 arg1) {
