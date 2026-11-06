@@ -1214,6 +1214,7 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_80296DE0(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -1245,10 +1246,11 @@ void fn_80296DE0(void *arg0) {
         var_r6 = 1;
     }
     var_r4 = temp_r7 - (M2C_FIELD(arg0,u16 *,8) + (var_r6 * 0x60));
-    var_r0 = temp_r7 - (M2C_FIELD(arg0,u16 *,8) + ((s16) temp_r0 * 0x60));
+    var_r0 = M2C_FIELD(arg0,u16 *,8) + ((s16) temp_r0 * 0x60);
     if (var_r4 < 0) {
         var_r4 = -var_r4;
     }
+    var_r0 = temp_r7 - var_r0;
     if (var_r0 < 0) {
         var_r0 = -var_r0;
     }
