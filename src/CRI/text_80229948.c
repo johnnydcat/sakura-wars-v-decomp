@@ -3632,10 +3632,10 @@ if(*arg1<0) *arg1=0;
 void fn_80230EDC(void *arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
     void fn_802371E8(void);
-    void fn_80230F34(void *, s32, s32);
+    void fn_80230F34(void *, s32 *, s32 *);
 
     fn_802371E4();
-    fn_80230F34(arg0, arg1, arg2);
+    fn_80230F34(arg0, (s32 *)arg1, (s32 *)arg2);
     fn_802371E8();
 }
 
@@ -5311,8 +5311,8 @@ void fn_80235B20(void *arg0) {
 #pragma use_lmw_stmw on
 void fn_80235CA8(void *arg0) {
  s32 fn_802336F0(void *);
- s32 b,e; s16 *base; s32 f,g;
- s32 a,c,total,rem,t23,ret,delta,h,q,i; s16 *src,*dst;
+ s32 g,f; s16 *base; s32 e,b;
+ s32 total,a,c,rem,t23,ret,delta,h,q,i; s16 *src,*dst;
  a=M2C_FIELD(arg0,s32 *,0x58);
  b=M2C_FIELD(arg0,s32 *,0x54);
  c=M2C_FIELD(arg0,s32 *,0x70);
@@ -5323,7 +5323,7 @@ void fn_80235CA8(void *arg0) {
  total=a+c-1; rem=total%a; t23=a-1-rem;
  ret=fn_802336F0(M2C_FIELD(arg0,void **,8));
  h=M2C_FIELD(arg0,s32 *,0x50);
- q=(total/a)*h; delta=ret*a/h;
+ q=h*(total/a); delta=ret*a/h;
  if(q<=ret) delta-=t23;
  e+=delta;
  M2C_FIELD(arg0,s32 *,0x90)=delta;
@@ -5331,8 +5331,8 @@ void fn_80235CA8(void *arg0) {
  if(e<f)return;
  e-=f;
  if(M2C_FIELD(arg0,s32 *,0x50)==2 || M2C_FIELD(arg0,s32 *,0xe0)!=0){
- src=base+f; dst=base;
- for(i=e;i>0;i--) *dst++=*src++;
+ i=e; dst=base; src=base+f;
+ for(;i>0;i--) *dst++=*src++;
  src=base+(g+f); dst=base+g;
  for(i=e;i>0;i--) *dst++=*src++;
  }else{
@@ -5694,9 +5694,9 @@ s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
 blocks=arg1/2;
 hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
 for(i=0;i<blocks;i++) {
-sample1=*(s16*)p;if(sample1&0x8000)return i*2;
+if((sample1=*(s16*)p)&0x8000)return i*2;
 x1=((sample1^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
-sample2=*(s16*)(p+0x12);if(sample2&0x8000)return i*2;
+if((sample2=*(s16*)(p+0x12))&0x8000)return i*2;
 x2=((sample2^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
 p+=2;
 for(j=0;j<16;j++){
@@ -9375,7 +9375,7 @@ s32 *base=lbl_8045AB98;
 void (*cb)(s32,u8*,void*);
 u8 *msg;
 s32 count,block,bytes,offset,addr,n,remain;
-s32 position,transferred,completed;
+s32 transferred,position,completed;
 CriMemoryFile41178 *arg0=a0;
 s32 arg2=a2;
 if(!arg0) {
@@ -12200,7 +12200,7 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  u8 *base=(u8*)arg0;
  u8 *p=base;
  u8 *a,*b,*c;
- s32 i,j,state;
+ s32 i,state;
  void *obj;
  void **vt;
  if(base==0)return;
@@ -12215,13 +12215,14 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  if(M2C_FIELD(p,s32*,0xb4)==1){obj=M2C_FIELD(a,void**,0xc8);vt=*(void***)obj;((void(*)(void*,void**))vt[5])(obj,vt);}
  M2C_FIELD(a,s32*,0x58)=0;
  }
+ { u8 flags=p[1];
  M2C_FIELD(p,s32*,0x60)=0;M2C_FIELD(p,s32*,0x64)=0;
  M2C_FIELD(p,s32*,0x70)=0;M2C_FIELD(p,s32*,0x74)=0;
  M2C_FIELD(p,s32*,4)=-1;M2C_FIELD(p,s32*,0xa4)=0;M2C_FIELD(p,s32*,0xc4)=0;
- p[1]|=1;
+ p[1]=flags|1; }
  fn_80247510();
  }else if(arg1==0) {
- s32 k;
+ s32 k,j;
  for(k=0;k<(s8)base[3];p+=4,k++) {
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
@@ -17774,10 +17775,10 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     } else {
         buf = w;
     }
-    w = next;
+    bit = next;
     next = p[2];
     p += 3;
-    if (w != 0x101) {
+    if (bit != 0x101) {
         return 0;
     }
     if (pos >= 27) {
@@ -23790,8 +23791,8 @@ s64 fn_80276C7C(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s64 *a
  if(result>=0 && fn_8021864C((u8*)arg1+0x10,arg3,4)!=0) {
  result-=M2C_FIELD(arg0,s64*,0x150);
  result=result>0?result:0;
- M2C_FIELD(arg1,u64*,0x10)=M2C_FIELD(arg3,u64*,0);
- M2C_FIELD(arg1,u64*,0x18)=M2C_FIELD(arg3,u64*,8);
+ M2C_FIELD(arg1,s64*,0x10)=M2C_FIELD(arg3,s64*,0);
+ M2C_FIELD(arg1,s64*,0x18)=M2C_FIELD(arg3,s64*,8);
  M2C_FIELD(arg1,s32*,4)=0;
  M2C_FIELD(arg1,s32*,0)=count;
  if(M2C_FIELD(arg2,s32*,0x18)==3)M2C_FIELD(arg1,s32*,8)=1;
@@ -32892,9 +32893,9 @@ M2C_UNK memset(void*,s32,s32);
 void fn_80249918(void*,s32,void*);
 s8 buf[512];
 s32 j,start,len,n;
+u32 i;
 u8 *p;
 void *obj;
-u32 i;
 if(!arg0||!arg1||!arg4)return 0;
 if(arg2<1||arg3<1)return 0;
 if(strlen((s8*)arg4)>512)return 0;
