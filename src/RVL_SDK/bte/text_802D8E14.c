@@ -145,10 +145,7 @@ extern u8 lbl_8041EC48[],lbl_8041EC60[];
 typedef s32 HidSendResult;
 #pragma options align=packed
 typedef struct BtePortParameters { u8 baud, dataBits, stopBits, parity, parityType, flow, xon, xoff, mask; } BtePortParameters;
-static inline void BteCopyPortParams(BtePortParameters *dst, const BtePortParameters *src) {
-dst->baud=src->baud; dst->dataBits=src->dataBits; dst->stopBits=src->stopBits; dst->parity=src->parity;
-dst->parityType=src->parityType; dst->flow=src->flow; dst->xon=src->xon; dst->xoff=src->xoff; dst->mask=src->mask;
-}
+typedef struct BtePortControl { u8 pad0[0x51]; BtePortParameters params; } BtePortControl;
 #pragma options align=reset
 typedef struct BtePortState { u8 id; u8 pad[0x50]; BtePortParameters params; } BtePortState;
 extern u8 lbl_8041ED50[];
@@ -5206,6 +5203,7 @@ void (*callback)(void *);
 u8 flags;
 u8 *dst;
 u16 count;
+u8 byte;
 base=lbl_804D8ED8;
 callback=M2C_FIELD(base,void (**)(void *),0x167c);
 flags=base[0x16ae];
@@ -5216,7 +5214,7 @@ dst=event+4;
 count=arg2<248U?arg2:248;
 M2C_FIELD(event,u16*,2)=count;
 M2C_FIELD(event,u16*,0)=0;
-while(count) { count--; *dst++=*arg1++; }
+while(count) { byte=*arg1++; count--; *dst++=byte; }
 } else {
 M2C_FIELD(event,u16*,2)=0;
 M2C_FIELD(event,u16*,0)=9;
@@ -8704,10 +8702,9 @@ void fn_802EE2D8(void);
 extern u8 lbl_804DBA50[];
 u16 spA; u8 sp8; u16 interval; u8 *base=lbl_804DBA50;
 sp8=arg0;spA=arg2;
-if(!base[0x140]) return;
-{
+if(base[0x140]) {
 base[0x6e]=0;
-if(sp8) {
+if((arg0 & 255) != base[0x6e]) {
 if(M2C_FIELD(base,void(**)(s32,u32,void*),0xc4)) M2C_FIELD(base,void(**)(s32,u32,void*),0xc4)(4,base[0x6f],&sp8);
 } else {
 interval=arg2;
@@ -9059,7 +9056,8 @@ u8 fn_802EF0A4(void) {
     extern u8 lbl_804DBB98[], lbl_803D7EB8[], lbl_8041D208[], lbl_8041D228[];
     u8 fn_802F10E4(s32, void *);
     void fn_802F1280(u32);
-    u32 i;
+    s32 i;
+    u8 *p;
 
     lbl_804DBB98[0x346] = 1;
     M2C_FIELD(lbl_804DBB98, u16 *, 0x348) = 0x280;
@@ -9074,9 +9072,10 @@ u8 fn_802EF0A4(void) {
         if (lbl_804DBB98[0x401] >= 1U) fn_802D8780((void *)0x1E0000, lbl_8041D228);
         return 0xE;
     }
-    for (i = 0; i < 16; i++) {
-        lbl_804DBB98[i * 0x34] = 0;
-        lbl_804DBB98[i * 0x34 + 0x10] = 0;
+    p = lbl_804DBB98;
+    for (i = 0; i < 16; i++, p += 0x34) {
+        p[0] = 0;
+        p[0x10] = 0;
     }
     return 0;
 }
@@ -13382,7 +13381,6 @@ void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
  case 4:
  fn_802D5CB0((s32)arg2);
  break;
- case 1:case 2:case 3:case 5:case 6:case 7:case 8:case 10:case 11:case 13:
  default:
  if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,str+0x1C8,arg1);
  break;
@@ -16258,7 +16256,8 @@ u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
  else {for(i=0;i<arg2;i++) {p[0]=9;p[1]=*arg1>>8;p[2]=*arg1++;p+=3;}}
  return p;
 }
-#pragma scheduling reset
+#pragma push
+#pragma global_optimizer off
 u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     s32 i;
     u8 *p;
@@ -16267,14 +16266,17 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     arg0[1]=M2C_FIELD(arg1,u16*,8)>>8;
     arg0[2]=M2C_FIELD(arg1,u16*,8);
     type=M2C_FIELD(arg1,u8*,10);
-    switch(type) {
-    case 4: case 6: case 7: case 8:
+    if ((s32)type == 5) goto fixed;
+    if ((s32)type >= 5) { if ((s32)type >= 9) goto fixed; }
+    else if ((s32)type < 4) goto fixed;
+    {
         arg0[3]=(type<<3)|5;
         arg0[4]=arg1[0];
         p=arg0+5;
         for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
         return p;
     }
+fixed:
     switch(arg1[0]) {
     case 1: arg0[3]=type<<3; p=arg0+4; break;
     case 2: arg0[3]=(type<<3)|1; p=arg0+4; break;
@@ -16286,8 +16288,7 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
     return p;
 }
-
-#pragma global_optimizer on
+#pragma pop
 void fn_80302124(void *arg0, s32 arg1, u32 arg2, char *arg3) {
 void *fn_802D5BC0(s32);
 void fn_802D8780(void *,const void *);
