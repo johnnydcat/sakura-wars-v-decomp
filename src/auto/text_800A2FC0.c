@@ -23598,7 +23598,6 @@ s32 fn_800D62E8(void) {
 extern void *lbl_8056FEB4;
 
 #pragma cplusplus on
-#pragma global_optimizer off
 extern "C" M2C_UNK fn_800D62F4(void *arg0,s32 arg1,s32 arg2) {
 M2C_UNK fn_800177E8(void *,s32);
 M2C_UNK fn_8001788C(s32,void *,...);
