@@ -37,6 +37,15 @@ static inline void BlendColor88B6D98(s32 dst, u32 c) {
         M2C_FIELD(dst, u32 *, 0x88) = M2C_FIELD(dst, u32 *, 0x78);
     }
 }
+static inline void BlendLoopB6D98(s32 dst, u32 *colors) {
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        BlendColor84B6D98(dst, colors[0]);
+        BlendColor88B6D98(dst, colors[1]);
+        colors += 2;
+        dst += 8;
+    }
+}
 #pragma pop
 typedef struct FontNodeB8F94 { u8 pad[0x1E]; s16 unk1E; s32 unk20; struct FontNodeB8F94 *next,*prev; } FontNodeB8F94;
 typedef struct FontOwnerB8F94 { u8 pad[0x34]; FontNodeB8F94 nodes[126]; } FontOwnerB8F94;
@@ -9002,8 +9011,6 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
     void *mgr;
     u8 *buf;
     u32 *colors;
-    u32 a;
-    u32 c;
     u32 flags;
     s32 count;
     s32 i;
@@ -9048,32 +9055,12 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
         }
         out = arg0;
         colors = (u32 *) arg3;
-#pragma global_optimizer on
         for (i = 0; i < 2; i++) {
-            c = colors[0];
-            if (c != 0xFFFFFFFF) {
-                a = M2C_FIELD(out, u32 *, 0x74);
-                M2C_FIELD(out, u32 *, 0x84) = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
-                    (((((a >> 16) & 0xFF) * ((c >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
-                    (((((a >> 8) & 0xFF) * ((c >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
-                    (((a & 0xFF) * (c & 0xFF) + 0xFF) >> 8);
-            } else {
-                M2C_FIELD(out, u32 *, 0x84) = M2C_FIELD(out, u32 *, 0x74);
-            }
-            c = colors[1];
-            if (c != 0xFFFFFFFF) {
-                a = M2C_FIELD(out, u32 *, 0x78);
-                M2C_FIELD(out, u32 *, 0x88) = ((((a >> 24) * (c >> 24) + 0xFF) >> 8) << 24) |
-                    (((((a >> 16) & 0xFF) * ((c >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
-                    (((((a >> 8) & 0xFF) * ((c >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
-                    (((a & 0xFF) * (c & 0xFF) + 0xFF) >> 8);
-            } else {
-                M2C_FIELD(out, u32 *, 0x88) = M2C_FIELD(out, u32 *, 0x78);
-            }
+            BlendColor84B6D98(out, colors[0]);
+            BlendColor88B6D98(out, colors[1]);
             colors += 2;
             out += 8;
         }
-#pragma global_optimizer off
     } else {
         fn_8039E270((u8 *) arg0 + 0x14, (u8 *) arg0 + 0x44);
         fn_8037EDD0((s32) ((u8 *) arg0 + 0x84), (s32) ((u8 *) arg0 + 0x74), 0x10);
@@ -9154,11 +9141,10 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
     if (M2C_FIELD(arg0, u32 *, 0xF0) & 0x2000) {
         fn_8000FC40();
     }
-#pragma global_optimizer reset
 }
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 #pragma dont_inline on
+#pragma global_optimizer reset
 
 void fn_800B7230(Transform7230 *arg0) {
 M2C_UNK fn_8039E28C();
