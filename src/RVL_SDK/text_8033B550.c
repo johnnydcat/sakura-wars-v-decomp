@@ -250,7 +250,6 @@ typedef struct Heap {
 static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
-    u32 mask;
     u32 maxSize;
     u32 minOffset;
     void *block;
@@ -258,13 +257,12 @@ static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     if (*(u32 *)((u8 *)heap + 0x38) & 4) {
         fn_803519D0((u8 *)heap + 0x20);
     }
-    mask = ~(align - 1);
     block = *(void **)((u8 *)heap + 0x3C);
     maxSize = 0;
     minOffset = 0xFFFFFFFF;
     for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
         u32 start = (u32)block + 0x10;
-        u32 base = (align + start - 1) & mask;
+        u32 base = (align + start - 1) & ~(align - 1);
         u32 end = *(u32 *)((u8 *)block + 4) + start;
         if (base < end) {
             u32 size = end - base;
@@ -3824,44 +3822,32 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
 
 #pragma pop
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_80341B00(void *, void *, u32, u32, s32);
-    struct {
-        u8 pad[0x12];
-        u16 rsv : 15;
-        u16 mode : 1;
-    } *list;
-    u32 data;
-    u32 size;
-    s32 firstFit;
-    u8 *blk;
-    u8 *found;
-    u32 best;
-    u32 addr;
-    u32 candidate;
+s32 fn_80341B00(void *,void *,u32,u32,s32);
+struct { u8 pad[0x12]; u16 rsv:15; u16 mode:1; } *list;
+u32 data;
+u32 size;
+s32 firstFit;
+u8 *blk;
+u8 *found;
+u32 best;
+u32 addr;
+u32 candidate;
 
-    list = (void *) ((u8 *) arg0 + 0x3C);
-    found = NULL;
-    best = -1;
-    addr = 0;
-    firstFit = list->mode == 0;
-    for (blk = M2C_FIELD(list, u8 **, 0); blk != NULL; blk = M2C_FIELD(blk, u8 **, 0xC)) {
-        data = (u32) (blk + 0x10);
-        size = M2C_FIELD(blk, u32 *, 4);
-        candidate = (arg2 + data - 1) & ~(arg2 - 1);
+list=(void *)((u8 *)arg0+0x3C);
+found=NULL; best=-1; addr=0;
+firstFit=list->mode==0;
 
-        if (size >= candidate - data + arg1 && best > size) {
-            found = blk;
-            best = size;
-            addr = candidate;
-            if (firstFit || size == arg1) {
-                break;
-            }
-        }
-    }
-    if (found != NULL) {
-        return fn_80341B00(list, found, addr, arg1, 0);
-    }
-    return 0;
+for(blk=M2C_FIELD(list,u8 **,0);blk!=NULL;blk=M2C_FIELD(blk,u8 **,0xC)) {
+data=(u32)(blk+0x10);
+size=M2C_FIELD(blk,u32 *,4);
+candidate=~(arg2-1)&(arg2+data-1);
+if(size>=candidate-data+arg1 && best>size) {
+found=blk; best=size; addr=candidate;
+if(firstFit || size==arg1) break;
+}
+}
+if(found!=NULL) return fn_80341B00(list,found,addr,arg1,0);
+return 0;
 }
 
 s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
@@ -11731,28 +11717,27 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     M2C_UNK memcpy(void *, void *, s32);
     u8 file[0x8C];
     u32 sum;
+    u32 *p;
+    s32 i;
 
     memcpy(lbl_804EF020, arg0, 0x20);
-    sum = lbl_804EF020[1] + lbl_804EF020[2];
-    sum = sum + lbl_804EF020[3];
-    sum = sum + lbl_804EF020[4];
-    sum = sum + lbl_804EF020[5];
-    sum = sum + lbl_804EF020[6];
-    sum = sum + lbl_804EF020[7];
+    p = &lbl_804EF020[1];
+    sum = 0;
+    for (i = 0; i < 7; i++) {
+        sum += *p++;
+    }
     lbl_804EF020[0] = sum;
     if (fn_80347CF0((s32) lbl_804353A8, file, 2) == 0) {
         if ((u32) fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
             fn_80347F90(file);
             return 0;
         }
-        if (fn_80347F90(file) != 0) {
-            return 0;
+        if (fn_80347F90(file) == 0) {
+            return 1;
         }
-        goto done;
+        return 0;
     }
     return 0;
-done:
-    return 1;
 }
 
 s32 __OSReadStateFlags(void *arg0) {
@@ -12899,26 +12884,25 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 fn_80357C40(void *, u8 *);
     M2C_UNK memcpy(void *, void *, s32);
     extern u8 ConfBuf_804EF2E0[];
-    extern u32 ItemIDOffsetTblOffset_80570818;
-    extern u32 lbl_80570814;
+    extern u32 ItemIDOffsetTblOffset_80570818, lbl_80570814;
     u8 buf[0x20];
     u8 *base;
     s32 found;
-    u32 level;
+    s32 level;
     s32 result;
     u16 offset;
+    u16 *table;
 
     found = 0;
     level = OSDisableInterrupts();
-    if ((u8 *) arg0 != (u8 *) NULL) {
+    if ((u8 *)arg0 != (u8 *)NULL) {
         base = ConfBuf_804EF2E0;
-        if (((u32) arg2 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = ((u16 *) (base + ItemIDOffsetTblOffset_80570818))[-arg2]) != 0)) {
+        if ((u32)arg2 < lbl_80570814 && ItemIDOffsetTblOffset_80570818 != 0 && (table = (u16 *)(base + ItemIDOffsetTblOffset_80570818), offset = table[-arg2]) != 0)
             result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
-        } else {
+        else
             result = 0;
-        }
-        if ((result != 0) && (M2C_FIELD(buf, u8 *, 9) != 0) && (M2C_FIELD(buf, u32 *, 0x10) == (u32) arg1)) {
-            memcpy((void *) arg0, M2C_FIELD(buf, void **, 0x18), arg1);
+        if (result && buf[9] && M2C_FIELD(buf, u32 *, 0x10) == (u32)arg1) {
+            memcpy((void *)arg0, M2C_FIELD(buf, void **, 0x18), arg1);
             found = 1;
         }
     }
