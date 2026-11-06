@@ -320,6 +320,34 @@ static inline u16 WudCredits802C(s32 chan) {
     }
     return fn_802D2B90((s8)id);
 }
+static inline void WudPush802C(u8 *p, WudCommand7200 cmd) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
+    s32 level = OSDisableInterrupts();
+    s32 pos, end;
+    if ((u32)(*(s32 *)(p + 0x168) - 1) == (u32)WudQueueCount802C(p)) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    memset(*(u8 **)(p + 0x164) + (s8)p[0x161] * 0x30, 0, 0x30);
+    memcpy(*(u8 **)(p + 0x164) + (s8)p[0x161] * 0x30, &cmd, 0x30);
+    pos = (s8)p[0x161];
+    end = *(s32 *)(p + 0x168) - 1;
+    p[0x161] = pos == end ? 0 : pos + 1;
+    OSRestoreInterrupts(level);
+}
+static inline void WudWriteReg802C(u8 *p, void *data, u8 size, u32 address, void (*callback)(s32, s32)) {
+    M2C_UNK memcpy(void*,void*,s32);
+    WudCommand7200 cmd;
+    cmd.command = 0x16;
+    memcpy(cmd.data, &address, 4);
+    memcpy(cmd.data + 4, &size, 1);
+    memcpy(cmd.data + 5, data, size);
+    cmd.length = 0x15;
+    cmd.callback = callback;
+    WudPush802C(p, cmd);
+}
 extern s32 lbl_805703A8;
 extern u8 lbl_805703B5;
 extern void (*lbl_8056F634)(void);
