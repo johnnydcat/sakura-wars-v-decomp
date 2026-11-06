@@ -4251,25 +4251,25 @@ s32 fn_8021864C(void*,void*,s32);
 void *memcpy(void*,const void*,u32);
 BteSyncRequest event;
 u32 i;
-u8 *p;
+BteSyncRecord *p;
 u16 j;
-u8 *q;
-i=0; p=lbl_804D8ED8+0x1854;
+BteSyncRecord *q;
+i=0; p=(BteSyncRecord*)(lbl_804D8ED8+0x1854);
 do {
-u32 state=*(u16*)(p+8);
-if(((state==1 && p[13]) || state==3) && fn_8021864C(p+0x28,arg0,6)==0) {
-p[13]=1; p[0x2e]=arg2;
-memcpy(p+0x28,arg0,6);
-if(!*(void**)(p+16)){fn_802E5378((u16)i,0,arg0,0);return;}
+u32 state=p->state;
+if(((state==1 && p->flagD) || state==3) && fn_8021864C(p->address,arg0,6)==0) {
+p->flagD=1; p->type=arg2;
+memcpy(p->address,arg0,6);
+if(!p->callback){fn_802E5378((u16)i,0,arg0,0);return;}
 memcpy(event.address,arg0,6);memcpy(event.deviceClass,arg1,3);event.type=arg2;
-*(u16*)(p+8)=2;event.index=i;
-(*(void(**)(s32,void*))(p+16))(2,&event);return;
-} i++;p+=0x34;
+p->state=2;event.index=i;
+p->callback(2,&event);return;
+} i++;p++;
 }while(i<3);
 if(*(void**)(lbl_804D8ED8+0x1850)){
-q=lbl_804D8ED8+0x1854;
-for(j=0;j<3;j++,q+=0x34){
-if(!*(u16*)(q+8)){q[12]=0;*(u16*)(q+8)=1;q[0x2e]=arg2;memcpy(q+0x28,arg0,6);q[13]=1;break;}
+q=(BteSyncRecord*)(lbl_804D8ED8+0x1854);
+for(j=0;j<3;j++,q++){
+if(!q->state){q->flagC=0;q->state=1;q->type=arg2;memcpy(q->address,arg0,6);q->flagD=1;break;}
 }
 if(j<3){(*(void(**)(u16))(lbl_804D8ED8+0x1850))(j);return;}
 }
@@ -8919,6 +8919,7 @@ void fn_802F8004(u32 arg0) {
 }
 
 void fn_802F809C(void *arg0,s32 arg1,u8 *arg2) {
+#pragma global_optimizer off
 void *fn_802F88B0(s32,u32);void fn_802F8A64(void*,s32,u32);void fn_802FB778(s32,s32,s32);
 M2C_UNK fn_802D5CB0(s32);M2C_UNK fn_802D60E0(void*,void*);
 extern u8 lbl_8041EE60[],lbl_8041EE84[];
@@ -8950,6 +8951,7 @@ void (*cb)(u32,u8)=M2C_FIELD(p,void (**)(u32,u8),0x8c);
 flags=(flags|1)&M2C_FIELD(p,u32*,0x88);
 if(cb&&flags)cb(flags,p[0]);
 }
+#pragma global_optimizer on
 }
 
 #pragma push
@@ -12125,6 +12127,4 @@ void *fn_802E0E18(void *arg0) {
 #pragma dont_inline reset
 extern u8 lbl_8041A9E0[], lbl_8041A9F4[];
 extern u8 lbl_8041F494[], lbl_8041F718[];
-typedef struct RfFlow_802F8A64 {
- u8 pad0[0xD]; u8 channel; u8 padE[0x2A]; u16 count; u8 pad3A[2]; u8 blocked; u8 paused; u8 pad3E[2]; u32 queued; u8 pad44[0x28]; void *link; u8 pad70[0x24]; u32 pending; u8 pad98[2]; u16 credits; u16 limit; u16 threshold;
-} RfFlow_802F8A64;
+
