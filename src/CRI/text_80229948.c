@@ -15739,15 +15739,15 @@ fn_802869D4(handle,data,arg2,arg3);
 }
 
 #pragma use_lmw_stmw on
-void fn_8024F338(void *self,s32 arg1,s32 arg2,s32 arg3) {
+void fn_8024F338(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 extern s8 lbl_803CF0A8[];
 void fn_80287620(s32,void*,s32,s32*,u32,u32,s32,s32);
 void fn_80286FCC(void*,s32);
 void fn_80287008(void*,void*,void*);
 M2C_UNK fn_802868F8();
 void fn_802869A4(void*,s32*,s32*); void fn_802869D4(); s32 fn_8028910C(void*,s32);
-s32 *a=(s32*)arg1; void *arg0=self; s32 data[38],output[26],y,x; s32 v; s32 *q; u8 *p; s32 start,size; void *handle;
-handle=M2C_FIELD(arg0,void**,0xC8); size=a[4]; start=a[3];
+s32 *a=(s32*)arg1; s32 data[38],output[26],y,x; s32 v; s32 *q; u8 *p; s32 start,size; void *handle;
+size=a[4]; start=a[3]; handle=M2C_FIELD(arg0,void**,0xC8);
 memset(data,0,0x98);
 switch(a[2]){case 1:v=1;break;case 2:v=2;break;case 3:v=3;break;default:fn_8024E658((s32)lbl_803CF0A8);v=3;break;}
 data[0]=v;fn_8024EA40(arg0,(void*)arg1,data);data[19]=a[15];
@@ -25129,8 +25129,10 @@ s32 fn_80275098(void *arg0) {
         }
         v = fn_8027A650(arg0);
         if (v != -1) {
-            if (fn_8027A60C(arg0) != 0 && (v == 0 || (M2C_FIELD(arg0, s32 *, 0x68) == 1 && v == 1
-                         && M2C_FIELD(arg0, s32 *, 0x978) > M2C_FIELD(arg0, s32 *, 0x97C)))) ok = 1;
+            if (fn_8027A60C(arg0) == 0) ok = 0;
+            else if (v == 0) ok = 1;
+            else if (M2C_FIELD(arg0, s32 *, 0x68) == 1 && v == 1
+                     && M2C_FIELD(arg0, s32 *, 0x978) > M2C_FIELD(arg0, s32 *, 0x97C)) ok = 1;
             else ok = 0;
             if (!ok) goto done;
         }
