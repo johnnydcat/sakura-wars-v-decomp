@@ -682,8 +682,8 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     M2C_UNK fn_80314FD0(void *, s32, s32, M2C_UNK, M2C_UNK, M2C_UNK, f32, f32, f32);
     M2C_UNK fn_80315350(void *, M2C_UNK);
     extern f32 lbl_803D84F8[];
-    typedef struct { s32 a; u32 b; s32 c; s32 d; } TexKey;
-    extern TexKey lbl_804E73E8;
+    typedef TexKeyFields TexKey;
+    extern TexKeyFields lbl_804E73E8;
     volatile union { f32 f; u32 u; u16 h; } *fifo = (void *)0xCC008000;
     TexKey key;
     u8 texobj[0x20];
