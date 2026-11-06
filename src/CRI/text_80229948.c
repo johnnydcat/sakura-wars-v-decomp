@@ -18723,18 +18723,18 @@ s32 fn_802577A4(s32 arg0, s32 arg1, s32 arg2) {
 
     p = (u32 *)(arg0 & ~3);
     pos = (arg0 - (s32)p) * 8;
-    w=p[0];
-    w <<= pos;
-    next=p[1];
+    v=p[0];
+    v <<= pos;
+    w=p[1];
     if (pos != 0) {
-        buf=next << pos;
-        w |= next >> (32-pos);
+        buf=w << pos;
+        v |= w >> (32-pos);
     } else {
-        buf=next;
+        buf=w;
     }
     next = p[2];
     p += 3;
-    if (w != 0x101) {
+    if (v != 0x101) {
         return 0;
     }
     if (pos >= 27) {
