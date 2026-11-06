@@ -3140,6 +3140,8 @@ void fn_8031C150(void *arg0) {
     }
 }
 #pragma pop
+#pragma push
+#pragma inline_depth(0)
 void fn_8031C9B0(void *arg0) {
  M2C_UNK fn_8021C474(void*,void*,s32);
  int len;
@@ -4280,9 +4282,9 @@ M2C_UNK fn_80323C00(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80323C20(void *arg0, u32 arg1) {
     HBMScale2 scale;
-    u8 enabled = arg1 != 0;
-    M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
+    u8 enabled = (arg1 == 0) ? 0 : 1;
     ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
+    M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
     if (enabled) {
         void *config = M2C_FIELD(arg0, void **, 4);
         scale = HBMScale2(M2C_FIELD(config, f32 *, 0x34), M2C_FIELD(config, f32 *, 0x38));
