@@ -2894,6 +2894,68 @@ extern "C" void fn_802A0320(void *arg0, s32 arg1) {
  t -= remain;
  M2C_FIELD(arg0,f32*,0xD8) = t * rate;
 }
+
+#pragma cplusplus on
+extern "C" void fn_802A0590(void *arg0) {
+s32 fn_802A7B20(void);
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
+M2C_UNK fn_802A7FC0(s32,void *);
+void *fn_8029B430(void);
+s32 fn_802A00A0(void *,s32);
+M2C_UNK fn_802A1450(void *);
+M2C_UNK fn_802A1780(void *,s32);
+M2C_UNK fn_802A1E30(void *);
+extern f32 lbl_805750E8,lbl_805750EC,lbl_805750F8;
+s32 i,offset;
+void *p,*part,*part2,*walk;
+s32 first,count;
+
+offset=0;first=0;
+do{
+p=M2C_FIELD((s32)arg0+offset,void**,0x100);
+if(p){fn_802A1780(p,127);fn_802A1E30(p);}
+first++;offset+=4;
+}while(first<16);
+count=0;
+while(M2C_FIELD(arg0,s32*,0xDC)!=0 || M2C_FIELD(arg0,f32*,0xE0)*(M2C_FIELD(arg0,f32*,0xD4)*(f32)(M2C_FIELD(arg0,u8*,0xEA)*M2C_FIELD(arg0,u16*,0xEC))/60000.0f)>=1.0f){
+if(count>=0x300)return;
+if(M2C_FIELD(arg0,s32*,0xDC)!=0)M2C_FIELD(arg0,s32*,0xDC)--;
+else M2C_FIELD(arg0,f32*,0xE0)-=1.0f/(M2C_FIELD(arg0,f32*,0xD4)*(f32)(M2C_FIELD(arg0,u8*,0xEA)*M2C_FIELD(arg0,u16*,0xEC))/60000.0f);
+if(fn_802A00A0(arg0,0)){
+fn_803519D0(fn_802A7B20()+0x354);
+if(M2C_FIELD(arg0,u8*,0xCD)){
+part=arg0;if(arg0)part=(u8*)arg0+0xC0;
+fn_802A7FC0(fn_802A7B20(),part);
+M2C_FIELD(arg0,u8*,0xCD)=0;
+}
+if(M2C_FIELD(arg0,u8*,0xCC)){
+part2=arg0;if(arg0)part2=(u8*)arg0+0xB4;
+((void (*)(void *,void *))fn_8029B550)(fn_8029B430(),part2);
+M2C_FIELD(arg0,u8*,0xCC)=0;
+}
+walk=arg0;i=0;
+do{
+fn_803519D0(fn_802A7B20()+0x354);
+if(i>15)p=NULL;else p=M2C_FIELD(walk,void**,0x100);
+if(!p)fn_80351AB0(fn_802A7B20()+0x354);
+else{
+fn_802A1450(p);
+M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(walk,void**,0x100));
+M2C_FIELD(walk,void**,0x100)=NULL;
+fn_80351AB0(fn_802A7B20()+0x354);
+}
+i++;walk=(u8*)walk+4;
+}while(i<16);
+fn_80351AB0(fn_802A7B20()+0x354);
+return;
+}
+count++;M2C_FIELD(arg0,s32*,0x160)++;
+}
+M2C_FIELD(arg0,f32*,0xE0)=lbl_805750EC;
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -2962,6 +3024,12 @@ void fn_802A0990(void *arg0) {
 }
 
 #pragma cplusplus on
+struct FxChannelHost {
+    virtual void slot0();
+    virtual void *acquire(void *owner);
+    virtual void slot2();
+    virtual s32 getCount();
+};
 extern "C" s32 fn_80299C00(FxObj *);
 extern "C" M2C_UNK fn_8029F7C0(void *, s32, s32, s32, s32);
 extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
