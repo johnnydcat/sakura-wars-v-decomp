@@ -31,9 +31,10 @@ M2C_FIELD(lbl_80570108,u8**,0x30)=M2C_FIELD(lbl_80570108,u8**,0x28)+files*0x34;
 
 typedef struct CriWords128 { u32 w[32]; } CriWords128;
 static inline s32 ReadSlotBusy(u8 *slots) {
- s32 i; u8 (*entries)[0x64]=(u8 (*)[0x64])slots;
+ s32 i; u8 *slot;
  for(i=0;i<40;i++) {
-  if((s32)entries[i][0]==1 && (s32)entries[i][2]==2) return 1;
+  slot=(u8 *)((u32)slots+i*0x64);
+  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
  }
  return 0;
 }
