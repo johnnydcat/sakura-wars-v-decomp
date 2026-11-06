@@ -1,6 +1,8 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline s16 ActorHP46798(void *actor) { return M2C_FIELD(actor,s16*,0x7C); }
+
 static inline s16 ActorRoundedUnits46798(s16 hp, s16 unit) {
 s16 rem=hp%unit;
 s16 part=unit;
@@ -40214,7 +40216,8 @@ void *baseFirst,*entryFirst,*base,*entry,*p1,*p2,*p3,*p4,*p5,*p6;u32 countFirst,
 void **walkFirst,**listFirst,**walk,**list;
 u32 iFirst,i,n;
 s32 state,kind,action;
-s16 unit,part,rem,rounded,hp;
+s16 hp,rem,rounded,unit;
+s32 part;
 f32 speed;
 state=M2C_FIELD(arg0,s32*,0x34);
 switch(state){
@@ -40260,9 +40263,9 @@ M2C_FIELD(arg0,s32*,0x34)=3;
 p6=M2C_FIELD(arg0,void**,0x2C);
 if(M2C_FIELD(p6,s16*,0x7C)<=0){M2C_FIELD(arg0,s32*,0x34)=7;return;}
 unit=M2C_FIELD(p6,s16*,0x7E);hp=M2C_FIELD(p6,s16*,0x7C);
-rem=(s16)(hp%unit);part=unit;if(rem)part=rem;rounded=(s16)(hp+(unit-part));rounded=(s16)(rounded/unit);
+rem=(s16)(hp%unit);part=rem?rem:unit;rounded=(s16)((s16)(hp+(unit-part))/unit);
 n=M2C_FIELD(arg0,u32*,0x38);
-if(n<(u32)rounded) {} else {rem=(s16)(hp%unit);part=unit;if(rem)part=rem;rounded=(s16)(hp+(unit-part));rounded=(s16)(rounded/unit);n=rounded;}
+n=n<(u32)rounded?n:(rem=(s16)(hp%unit),part=rem?rem:unit,(s16)((s16)(hp+(unit-part))/unit));
 M2C_FIELD(arg0,u32*,0x38)=n;
 if((s32)n==0){M2C_FIELD(arg0,s32*,0x34)=7;return;}
 fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),9,n,M2C_FIELD(lbl_8056FFBC,s32*,0xD40),1,lbl_80572EE0);
@@ -40279,13 +40282,14 @@ else fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),15,0,0,1,lbl_80572EE0);
 M2C_FIELD(arg0,s32*,0x34)++;
 return;
 case 6:
-if(M2C_FIELD(arg0,s32*,0x54)==2){if(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x400),u32*,4)&0x08000000)goto done;else return;}
+if(M2C_FIELD(arg0,s32*,0x54)==2){if(!(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x400),u32*,4)&0x08000000))goto end;goto done;}
 else if(M2C_FIELD(lbl_8056FFBC,s32*,0x10)!=0)return;
 done:
 M2C_FIELD(arg0,s32*,0x34)++;
 case 7:
 M2C_FIELD(arg0,u32*,4)|=0x08000000;
 }
+end:;
 }
 #pragma pop
 
