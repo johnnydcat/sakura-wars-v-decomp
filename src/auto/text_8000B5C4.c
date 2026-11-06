@@ -578,6 +578,9 @@ static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
     v[0] = x;
     v[2] = z;
 }
+static inline void ScaleAddVec4(f32 *v, f32 s, f32 *d, f32 x, f32 y, f32 z, f32 w) {
+    SetRandomVector(v, s * d[0] + x, s * d[1] + y, s * d[2] + z, s * d[3] + w);
+}
 
 extern const f32 lbl_8057102C;
 static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
