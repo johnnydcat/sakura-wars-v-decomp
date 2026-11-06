@@ -1,6 +1,6 @@
 /* Functions from 0x8007F45C to 0x80080BA4, found by decomp-toolkit. */
 #include "common.h"
-typedef struct ScriptNodeFlags { u32 unk0; u32 high:16; u32 active:1; u32 processed:1; u32 low:14; } ScriptNodeFlags;
+static inline void ScriptMarkProcessed(void *node) { M2C_FIELD(node,u32*,4) |= 0x4000; }
 typedef struct { s32 hi,lo; } ScriptPair;
 typedef struct ScriptEvent { s32 unk0, unk4; void *str; s32 unkC, unk10; } ScriptEvent;
 typedef union { u64 v; ScriptPair i; } ScriptWord;
@@ -545,7 +545,7 @@ void fn_800805CC(void *arg0) {
  void fn_80094A08(void*,void*,s32,s32*,s32*);void fn_80094A88(void*,void*,s32,s32*,s32*,s32*);
  void *fn_800A6B60(void);void *fn_800A3CB4(void*,s32);
  s32 a,b,c,d,e,f,zero;
- s32 handle;
+ void *handle;
  void *node,*next,*object;
  switch(M2C_FIELD(arg0,s32*,0x58)){
  case 0:
@@ -573,8 +573,8 @@ void fn_800805CC(void *arg0) {
  next=fn_8007FA0C(arg0,node,-1);fn_8007F7F8(arg0,M2C_FIELD(node,u32*,0xa0));node=next;
  }else{M2C_FIELD(node,u32*,4)&=~0x4000;node=fn_8007FA0C(arg0,node,-1);}
  }
- handle=M2C_FIELD(arg0,s32*,0x48);
- if(handle){object=fn_800A3CB4(fn_800A6B60(),handle);if(object)M2C_FIELD(object,s32*,0x1c)--;}
+ handle=M2C_FIELD(arg0,void**,0x48);
+ if(handle){object=fn_800A3CB4(fn_800A6B60(),(s32)handle);if(object)M2C_FIELD(object,s32*,0x1c)--;}
  zero=0;fn_8009429C(arg0,&zero);break;
  }
 }
