@@ -43,6 +43,9 @@ static inline void RefSet(void **dst, void **src) {
     }
     *dst = obj;
 }
+#define REF_RELEASE(o) do { void *ref_ = (o); if (ref_ != NULL) { s32 cnt_ = M2C_FIELD(ref_, s32 *, 8) - 1; M2C_FIELD(ref_, s32 *, 8) = cnt_; if (cnt_ == 0) fn_8037D0E8(ref_, 0); } } while (0)
+#define REF_SET(dst, src) do { void *new_; REF_RELEASE(dst); new_ = (src); if (new_ != NULL) M2C_FIELD(new_, s32 *, 8)++; (dst) = new_; } while (0)
+#define REF_STR(o) ((o) != NULL ? (void *)((u8 *)(o) + 0xC) : lbl_8056FC10)
 extern void *lbl_8056FC10;
 static inline void *RefStr(void *obj) {
     return obj != NULL ? (u8 *)obj + 0xC : lbl_8056FC10;
