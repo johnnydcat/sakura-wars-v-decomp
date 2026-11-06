@@ -1791,7 +1791,7 @@ void fn_802DBF14(void) {
 #pragma global_optimizer on
 void fn_802DBF2C(u8 arg0,u8 arg1,u8 arg2,void *arg3) {
 extern u8 *lbl_8056F6BC; extern u8 lbl_8041AB58[];
-s32 fn_802E2138(u16*); s32 fn_802DF548(void*,u16*); M2C_UNK fn_802DC2AC(s32,s32);
+s32 fn_802E2138(u16*); s32 fn_802DF548(void*,u16*); void fn_802DC2AC(s32,s32);
 void *memcpy(void*,const void*,u32);
 u16 info[5]; u16 mask; s32 mode,off; u32 n; u8 i,j,k; u8 *p;
 if((u8)fn_802E2138(info)==0 && info[3]==15 && *(u8*)info<3U) {
@@ -1815,7 +1815,7 @@ p=lbl_804D8C78+j*9;p[9]=arg0;fn_802DC2AC((s32)arg3,0);
 }
 #pragma push
 #pragma global_optimizer off
-M2C_UNK fn_802DC2AC(s32 arg0, s32 arg1) {
+void fn_802DC2AC(s32 arg0, s32 arg1) {
  void fn_802DC6A4(void *);
  s32 fn_802E492C(void*,u8*); s32 fn_802E475C(u32,void*,BteLinkOptions*);
  BteLinkOptions options; u8 mode1,mode2;
@@ -1901,7 +1901,7 @@ void fn_802DC6A4(void *arg0) {
 #pragma dont_inline on
 #pragma global_optimizer off
 void fn_802DC79C(s32 arg0) {
-M2C_UNK fn_802DC2AC(s32,s32);
+void fn_802DC2AC(s32,s32);
 
 u8 j;
 u8 *p;
@@ -1941,7 +1941,7 @@ break;
 
 #pragma global_optimizer reset
 void fn_802DC8BC(s32 arg0) {
-    M2C_UNK fn_802DC2AC(s32, M2C_UNK);
+    void fn_802DC2AC(s32, M2C_UNK);
     fn_802DC2AC(arg0 + 8, 1);
 }
 
