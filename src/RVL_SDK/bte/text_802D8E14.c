@@ -2238,12 +2238,13 @@ void fn_802DD1A4(void *arg0,void *arg1) {
  void fn_802D8E14(void *,void *); void fn_802DCD18(void *,void *);
  M2C_UNK memset(void *,s32,s32);
  extern u8 lbl_8041ACEC[];
- u8 buffer[16]; u8 v;
+ u8 buffer[16]; u8 v; void *out;
  if(arg1) v=(u8)M2C_FIELD(arg1,u16 *,6); else v=M2C_FIELD(arg0,u8 *,0x16);
  if((u8)lbl_80570448>=4U) fn_802D87A0((void *)0x503,lbl_8041ACEC,v);
  if(M2C_FIELD(arg0,u8 *,0x15)) {fn_802DE3E0(arg0,0x170B,arg1); return;}
+ out=buffer;
  M2C_FIELD(arg0,u8 *,0x19)=1;
- memset(buffer,0,16); fn_802D8E14(buffer+8,(u8 *)arg0+8); fn_802DCD18(arg0,buffer);
+ memset(out,0,16); fn_802D8E14(buffer+8,(u8 *)arg0+8); fn_802DCD18(arg0,buffer);
 }
 #pragma pop
 void fn_802DD25C(void *arg0, void *arg1) {
@@ -2745,14 +2746,12 @@ void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
     extern s8 lbl_80570448;
     extern u8 lbl_8041B0A0[];
     s16 *p;
-    s16 *q;
 
     p = fn_802D5A20(0x10);
     if (p) {
-        q = p;
         memset(p, 0, 0x10);
-        q[0] = 0x1700;
-        q[3] = 0xFF;
+        M2C_FIELD(p, s16 *, 0) = 0x1700;
+        M2C_FIELD(p, s16 *, 6) = 0xFF;
         M2C_FIELD(p, s8 *, 0xE) = arg2;
         M2C_FIELD(p, s8 *, 0xF) = arg1;
         fn_802D8E14(p + 4, arg0);
@@ -5694,6 +5693,8 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
 }
 #pragma global_optimizer reset
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_802E5A60(u32 arg0) {
     u8 fn_802EB944(s32, s8);
     u8 *base = lbl_804D8ED8 + arg0 * 0x34;
@@ -5713,7 +5714,7 @@ s32 fn_802E5A60(u32 arg0) {
     }
     return 1;
 }
-
+#pragma pop
 void fn_802E5B18(s32 arg0) {
     s32 fn_8021864C(void *, void *, s32);
     s32 fn_802E5A60(u32);
@@ -9640,7 +9641,7 @@ return 1;
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma scheduling 750
 s32 fn_802F16D4(u16 arg0,void *arg1) {
 void fn_802F1CB0(void*,u32,void*);
 void *fn_802F69F8(s32,s32);
@@ -9652,7 +9653,8 @@ if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041D968,arg0);
 return 0;
 }
-fn_802F1CB0(p,0x17,(M2C_FIELD(arg1,u8 *,0x24)=0,arg1));
+M2C_FIELD(arg1,s8 *,0x24)=0;
+fn_802F1CB0(p,0x17,(u8*)arg1);
 return 1;
 }
 #pragma pop
