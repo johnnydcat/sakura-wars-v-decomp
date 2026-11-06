@@ -174,7 +174,7 @@ extern "C" void *fn_80092720(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 void fn_800927F4(s32 arg0) {
-    M2C_UNK fn_80092828();
+    void fn_80092828();
     M2C_UNK fn_80093E54(s32);
     fn_80092828();
     fn_80093E54(arg0);
