@@ -1235,8 +1235,8 @@ void fn_802B4A30(s32 arg0, char *fmt, void *ap) {
 }
 
 void fn_802B4AE0(s32 arg0, s32 arg1, s32 arg2) {
-    f32 fn_802B5340();
-    fn_802B5340(arg0, arg1, arg2, 1);
+    f32 fn_802B5340(void *, char *, s32, s32);
+    fn_802B5340((void *)arg0, (char *)arg1, arg2, 1);
 }
 
 void fn_802B4AF0(void) {
