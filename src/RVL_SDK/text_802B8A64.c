@@ -2031,6 +2031,20 @@ s32 fn_802C2E40(s32 chan, s32 val) {
     return old;
 }
 
+s32 fn_802C2FC0(s32 chan) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts();
+    extern void *lbl_804A6CD0[];
+    u8 *p = lbl_804A6CD0[chan];
+    s32 old;
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    old = *(s32 *)(p + 0x8B8);
+    OSRestoreInterrupts(level);
+    return old;
+}
+
 s32 fn_802C3010(s32 arg0,u32 arg1) {
 extern void *lbl_804A6CD0[];
 M2C_UNK OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -2722,6 +2736,17 @@ s32 fn_802D3A00(void *arg0,void *arg1) {
  M2C_FIELD(arg1,void**,0x10)=(u8*)table+count*12;
  M2C_FIELD(arg1,s32*,0x14)=M2C_FIELD(arg0,s32*,8);
  M2C_FIELD(arg1,s32*,0x18)=0;
+ return 1;
+}
+
+s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
+ u8 *table=M2C_FIELD(arg0,u8**,4);
+ s32 offset;
+ if(arg1<0 || (u32)arg1>=M2C_FIELD(arg0,u32*,0xC) || (M2C_FIELD(table,u32*,offset=arg1*12)&0xFF000000))return 0;
+ M2C_FIELD(arg2,void**,0)=arg0;
+ table+=offset;
+ M2C_FIELD(arg2,s32*,4)=M2C_FIELD(table,s32*,4);
+ M2C_FIELD(arg2,s32*,8)=M2C_FIELD(table,s32*,8);
  return 1;
 }
 
