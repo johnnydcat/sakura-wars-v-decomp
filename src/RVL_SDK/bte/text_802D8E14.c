@@ -4932,6 +4932,42 @@ fn_802E9BBC(opcode,arg0+3,(u16)(arg1-3));
 fn_802E96E8(0);
 }
 
+void fn_802E9E2C(u16 arg0,u8 arg1,void *arg2) {
+void fn_802DFD90(u8,u16,u8);
+M2C_UNK fn_802E7508(s32,s32,s32);
+void fn_802E7DAC(void *,s32,u8,u8);
+void fn_802F32E0(u8,s32,void *);
+void fn_802F418C(void);
+u8 address[6];
+u8 params[16];
+u8 *p=arg2;
+u16 handle;
+switch(arg0){
+case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
+fn_802E505C(arg1);return;
+}
+if(arg1){
+switch(arg0){
+case 0x401:fn_802E4258(arg1);return;
+case 0x419:fn_802E44AC(0,0,0,arg1);fn_802E7508(0,0,arg1);return;
+case 13:fn_802E01C4(arg1,0,0);return;
+case 0x80B:fn_802DFD90(arg1,0,255);fn_802F418C();return;
+case 0x405:
+if(p){
+address[5]=p[1];address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
+fn_802E7DAC(address,0xFFFF,arg1,0);fn_802F32E0(arg1,0xFFFF,address);return;
+}break;
+case 0x428:
+if(p){
+handle=p[1]+(p[2]<<8);
+if((u8)fn_802E6014(handle)){fn_802E5F10(arg1,handle,0,0,0,0);return;}
+fn_802E58C0(arg1,0,handle,params);return;
+}break;
+default:if((arg0&0xFC00)==0xFC00)fn_802E2338((s32)p,arg0,1);break;
+}
+}
+}
+
 #pragma global_optimizer on
 void fn_802EA02C(u8 *arg0) {
 void *fn_802D6360(void *);
@@ -5497,7 +5533,6 @@ s32 fn_802EBCB4(u8 *a) {
 }
 
 #pragma push
-#pragma global_optimizer off
 s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8();
