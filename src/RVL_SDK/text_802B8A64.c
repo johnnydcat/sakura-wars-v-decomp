@@ -3,6 +3,14 @@
 typedef struct AdpcmScaleTable { f64 scale[8]; } AdpcmScaleTable;
 extern const AdpcmScaleTable lbl_803D7AE0;
 extern char lbl_8041A604[];
+static inline u32 AppendArchivePath(u8 *buf,u32 length,const s8 *src,u32 capacity) {
+u32 left,remaining; u8 *dst;
+if(length==capacity) return length;
+buf[length++]='/';
+left=capacity-length; dst=buf+length; remaining=left;
+while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; }
+return length+(left-remaining);
+}
 typedef struct GkiBufferHeader { struct GkiBufferHeader *next; u8 pool, status, type, reserved; } GkiBufferHeader;
 extern u8 lbl_80417600[];
 extern u8 lbl_80570338,lbl_8057033C,lbl_80570374,lbl_80570376,lbl_80570384;
@@ -1890,6 +1898,34 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     }
     *out = value * lbl_80570320;
     return 0;
+}
+
+s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
+M2C_UNK memset(void*,s32,s32);
+AdpcmScaleTable table=lbl_803D7AE0;
+s32 predictor,step,delta,remainder,half,quarter;
+s32 i,sign,b2,b1,b0,difference;
+memset(output,0,(count+1)/2);
+if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
+else {predictor=state[0];step=state[1];delta=state[2];remainder=state[3];half=state[4];quarter=state[5];}
+for(i=0;i<count;i++) {
+s16 sample=*input++;
+b0=0;b1=0;b2=0;sign=0;
+if(sample<predictor)sign=1;
+difference=sample-predictor;
+remainder=((difference>>31)^difference)-(difference>>31);
+if(remainder>=step){b2=1;remainder-=step;}
+half=step/2;if(remainder>=half){b1=1;remainder-=half;}
+quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
+delta=(1-sign*2)*((quarter*b0)+(step*b2)+(quarter/2+half*b1));
+if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
+predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
+output[i/2]|=(u8)(sign*8+(b0+(b1*2+b2*4)))<<(((i&1)-1)&4);
+step=(s32)((f64)step*table.scale[b1*2+(b0+b2*4)]);
+if(step<=127)step=127;if(step>=0x6000)step=0x6000;
+}
+state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half;state[5]=quarter;
+return count;
 }
 
 s32 fn_802BFA30(void) {
