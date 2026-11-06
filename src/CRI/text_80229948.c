@@ -9305,7 +9305,7 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-s32 oldAvailable,oldTotal,newPosition,capacity;
+s32 oldAvailable,oldTotal,remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
 if(!state->active) {message=lbl_803CDD58+0x77;fn_80249918(sp48,64,lbl_803CDD58+0x127);fn_8024992C(sp48,64,message);fn_80244D04(sp48);return;}
@@ -9321,7 +9321,7 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
 oldAvailable=state->available10;oldTotal=state->total28;
 newPosition=state->position14+arg2;capacity=state->size;
-state->position14=newPosition%capacity;
+state->position14= (remainder=newPosition%capacity);
 state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total28=oldTotal+M2C_FIELD(arg3,s32*,4);
 }
@@ -9335,7 +9335,7 @@ M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
 oldAvailable=state->availableC;oldTotal=state->total30;
 newPosition=state->position18+arg2;capacity=state->size;
-state->position18=newPosition%capacity;
+state->position18= (remainder=newPosition%capacity);
 state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
 state->total30=oldTotal+M2C_FIELD(arg3,s32*,4);
 }
@@ -16740,6 +16740,91 @@ void fn_8025A3C4(s32 *arg0) {
     arg0[3] = d;
 }
 
+void fn_8025AD5C(void *arg0) {
+    u32 *dst;
+    u8 *p;
+    s32 stride;
+    u32 a, b, c, c2, x, y, h, t, u;
+    s32 i;
+
+    dst = M2C_FIELD(arg0, u32 **, 0x18);
+    stride = M2C_FIELD(arg0, s32 *, 0x20);
+    p = M2C_FIELD(arg0, u8 **, 0x24);
+    switch ((u32) p & 3) {
+    case 0:
+        for (i = 0; i < 8; i++) {
+            __dcbt(p, stride);
+            a = M2C_FIELD(p, u32 *, 0);
+            b = M2C_FIELD(p, u32 *, 4);
+            c = M2C_FIELD(p, u8 *, 8);
+            x = (a << 8) | (b >> 24);
+            y = (b << 8) | c;
+            t = a ^ x;
+            u = b ^ y;
+            dst[0] = (a & x) + (t & 0x01010101) + ((t & 0xFEFEFEFE) >> 1);
+            dst[1] = (b & y) + (u & 0x01010101) + ((u & 0xFEFEFEFE) >> 1);
+            p += stride;
+            dst += 2;
+        }
+        break;
+    case 1:
+        p--;
+        for (i = 0; i < 8; i++) {
+            __dcbt(p, stride);
+            a = M2C_FIELD(p, u32 *, 0);
+            b = M2C_FIELD(p, u32 *, 4);
+            c = M2C_FIELD(p, u16 *, 8);
+            x = (a << 8) | (b >> 24);
+            h = (a & 0xFFFF) | (b & 0xFFFF0000);
+            h = (h << 16) | (h >> 16);
+            c2 = (c & 0xFFFF) | (b << 16);
+            y = ((b << 8) & 0xFFFFFF00) | ((c2 >> 8) & 0xFF);
+            t = x ^ h;
+            u = y ^ c2;
+            dst[0] = (x & h) + (t & 0x01010101) + ((t & 0xFEFEFEFE) >> 1);
+            dst[1] = (y & c2) + (u & 0x01010101) + ((u & 0xFEFEFEFE) >> 1);
+            p += stride;
+            dst += 2;
+        }
+        break;
+    case 2:
+        p -= 2;
+        for (i = 0; i < 8; i++) {
+            __dcbt(p, stride);
+            a = M2C_FIELD(p, u32 *, 0);
+            b = M2C_FIELD(p, u32 *, 4);
+            c = M2C_FIELD(p, u32 *, 8);
+            x = (a << 24) | (b >> 8);
+            h = (a << 16) | (b >> 16);
+            c2 = (b << 24) | (c >> 8);
+            y = (b << 16) | (c >> 16);
+            t = h ^ x;
+            u = y ^ c2;
+            dst[0] = (h & x) + (t & 0x01010101) + ((t & 0xFEFEFEFE) >> 1);
+            dst[1] = (y & c2) + (u & 0x01010101) + ((u & 0xFEFEFEFE) >> 1);
+            p += stride;
+            dst += 2;
+        }
+        break;
+    case 3:
+        p -= 3;
+        for (i = 0; i < 8; i++) {
+            __dcbt(p, stride);
+            b = M2C_FIELD(p, u32 *, 4);
+            c = M2C_FIELD(p, u32 *, 8);
+            x = (__lwbrx(p, 0) & 0xFF000000) | (b >> 8);
+            y = ((b << 24) & 0xFF000000) | (c >> 8);
+            t = x ^ b;
+            u = y ^ c;
+            dst[0] = (x & b) + (t & 0x01010101) + ((t & 0xFEFEFEFE) >> 1);
+            dst[1] = (y & c) + (u & 0x01010101) + ((u & 0xFEFEFEFE) >> 1);
+            p += stride;
+            dst += 2;
+        }
+        break;
+    }
+}
+
 #pragma push
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
@@ -22535,7 +22620,11 @@ done:
         p = M2C_FIELD(obj, void **, 0x13CC);
         fn = M2C_FIELD(*(void **) p, s32 (**)(void *, s32), 0x24);
         v = fn(p, 1);
-        ret = v >= M2C_FIELD(obj, s32 *, 0x13D4) * 0x50 / 100 || v >= fn_8027E748(arg0, 0x46);
+        if (v >= M2C_FIELD(obj, s32 *, 0x13D4) * 0x50 / 100 || v >= fn_8027E748(arg0, 0x46)) {
+            ret = 1;
+        } else {
+            ret = 0;
+        }
         if (ret != 0) {
             return 1;
         }
@@ -30920,7 +31009,7 @@ state=M2C_FIELD(arg0,signed char*,1);
 count=M2C_FIELD(arg0,s32*,0x24)+1;
 M2C_FIELD(arg0,s32*,0x24)=count;
 M2C_FIELD(arg0,s32*,0x1C)=next;
-if(state==1) M2C_FIELD(arg0,s8*,1)=2;
+switch(state) { case 1: M2C_FIELD(arg0,s8*,1)=2; break; }
 return id;
 }
 #pragma use_lmw_stmw reset
