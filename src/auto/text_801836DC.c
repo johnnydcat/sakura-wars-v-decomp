@@ -4933,6 +4933,7 @@ void fn_80193BB0(void *arg0) {
     void *obj;
     s32 flag;
     s32 value;
+    s32 chk;
     void *p;
     s32 state;
 
@@ -5008,11 +5009,11 @@ void fn_80193BB0(void *arg0) {
         }
         goto block_43;
     case 4:
-        value = 0;
+        chk = 0;
         if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
-            value = 1;
+            chk = 1;
         }
-        if (value != 0) {
+        if (chk != 0) {
             fn_801C0CC0(M2C_FIELD(arg0, void **, 0x4C));
             break;
         }
@@ -12159,6 +12160,56 @@ extern "C" s32 fn_801A8578(void *arg0) {
         return 0;
     }
     return (fn_8039E128(lbl_805735C0) > M2C_FIELD(entry, f32 *, 0xE8)) == 0;
+}
+
+#pragma push
+#pragma cplusplus reset
+#pragma use_lmw_stmw on
+s32 fn_801A8AB8(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
+ extern s32 lbl_8056FF68;
+ s32 fn_8016CD18(void *,s32);
+ s32 fn_801C1074(void *,void *);
+ s32 id,adjust;
+ void *other;
+ s16 rem,count,step,limit;
+ if(fn_801C128C(arg0)) return 0;
+ if(M2C_FIELD(arg0,s32*,0x94)!=1) return 0;
+ id=M2C_FIELD(lbl_8056FF68,s32*,0x30);
+ if(id!=7) return 0;
+ if(fn_8019F8C0((u8*)arg0+0x34)<20) return 0;
+ if(arg2) {
+ if(!(M2C_FIELD(arg0,u32*,0xA8)&1)) return 0;
+ if(M2C_FIELD(lbl_8056FFBC,s32*,0x10)) return 0;
+ }
+ if(!(M2C_FIELD(arg0,u32*,0x60)&2)) return 0;
+ if(fn_801C0B18(arg0)==2) return 0;
+ other=fn_8019F2E8((u8*)lbl_8056FFBC+0x64,id,0);
+ if(!fn_8016CD18(M2C_FIELD(lbl_8056FFBC,void**,0x64),id)) return 0;
+ if(M2C_FIELD(arg0,u32*,0xA4)&0x10) return 0;
+ step=M2C_FIELD(arg0,s16*,0x7E); count=M2C_FIELD(arg0,s16*,0x7A);
+ rem=count%step; adjust=rem?rem:step;
+ if((s16)((s16)(count+(step-adjust))/step)<=0) return 0;
+ if(other) {
+ limit=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),s16*,0x254);
+ if(M2C_FIELD(arg0,s16*,0x74)<limit) return 0;
+ if(arg1) {
+ if(arg3) {
+ count=M2C_FIELD(arg0,s16*,0x7C); rem=count%step; adjust=rem?rem:step;
+ if((s16)((s16)(count+(step-adjust))/step)<=0) return 0;
+ }
+ if(M2C_FIELD(other,s16*,0x74)<limit) return 0;
+ if(!fn_801C1074(arg0,other)) return 0;
+ }
+ } else {
+ if(M2C_FIELD(arg0,s16*,0x74)<M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),s16*,0x252)) return 0;
+ if(arg1&&arg3) {
+ count=M2C_FIELD(arg0,s16*,0x7C); rem=count%step; adjust=rem?rem:step;
+ if((s16)((s16)(count+(step-adjust))/step)<=0) return 0;
+ }
+ }
+ return 1;
+#pragma use_lmw_stmw reset
+#pragma pop
 }
 
 #pragma cplusplus reset
@@ -19426,6 +19477,7 @@ void *obj;
 void *manager;
 void *base;
 void *entry;
+s32 enabled;
 table=M2C_FIELD(arg0,void**,0x48);
 if((u32)(M2C_FIELD(table,u32*,0x1C0)-1)>=99) return NULL;
 table=M2C_FIELD(lbl_8056FFBC,void**,0x64);
@@ -19442,18 +19494,16 @@ data.entry[1]=M2C_FIELD(entry,u32*,4);
 data.entry[2]=M2C_FIELD(entry,u32*,8);
 data.entry[3]=M2C_FIELD(entry,u32*,12);
 data.id=arg3;
-data.pos.x=arg4->x; data.pos.y=arg4->y; data.pos.z=arg4->z; data.pos.w=arg4->w;
-data.rot[0]=M2C_FIELD(arg5,u32*,0);
-data.rot[1]=M2C_FIELD(arg5,u32*,4);
-data.rot[2]=M2C_FIELD(arg5,u32*,8);
-data.rot[3]=M2C_FIELD(arg5,u32*,12);
+Vec4Copy_Set(&data.pos,arg4->x,arg4->y,arg4->z,arg4->w);
+*(Vec4Copy*)data.rot=*arg5;
 data.scale.x=lbl_80573868; data.scale.y=lbl_80573868; data.scale.z=lbl_80573868; data.scale.w=lbl_80573868;
 data.flag=0;
 if((s32)(M2C_FIELD(resource,s32*,0)!=0)==1) fn_8019F690(arg3,((u8*)&data)+24,(s32*)(((u8*)&data)+72));
 if(arg6<0) {arg6=M2C_FIELD((void*)lbl_8056FF68,s32*,0x38);if(!lbl_8056FF6C) M2C_FIELD((void*)lbl_8056FF68,s32*,0x38)=arg6+1;}
+enabled=M2C_FIELD(resource,s32*,0)!=0;
 base=arg0;
 if(arg0) base=(u8*)arg0+0x34;
-obj=fn_80140C68(M2C_FIELD(arg0,void**,0x78),base,arg6,table,((u8*)&data),M2C_FIELD(resource,s32*,0)!=0);
+obj=fn_80140C68(M2C_FIELD(arg0,void**,0x78),base,arg6,table,((u8*)&data),enabled);
 if(!obj) return NULL;
 manager=M2C_FIELD(arg0,void**,0x48);
 M2C_FIELD((u8*)manager+M2C_FIELD(manager,u32*,0x1C0)*4,void**,0x34)=obj;
@@ -19466,7 +19516,9 @@ M2C_FIELD(manager,s32*,0x350)++;
 M2C_FIELD(obj,s32*,0x4A4)=arg1;
 M2C_FIELD(obj,u32*,0x4A8)=arg2;
 M2C_FIELD(obj,s32*,0x98)=fn_801BEBE8(obj);
-if(fn_801BFF68(obj,1)) Actor_v50(obj);
+#pragma cplusplus on
+if(fn_801BFF68(obj,1)) ((ActorVt*)obj)->v48();
+#pragma cplusplus reset
 return obj;
 }
 #pragma dont_inline reset
