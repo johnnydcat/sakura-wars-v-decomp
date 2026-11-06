@@ -6965,15 +6965,17 @@ s32 fn_80372F34(s32 arg0) {
     M2C_UNK fn_8036A57C(s32, s32);
     u32 used;
     u32 end;
+    u8 *state;
 
-    used = M2C_FIELD(lbl_8050D7E0, u32 *, 0xC4);
+    state = lbl_8050D7E0;
+    used = M2C_FIELD(state, u32 *, 0xC4);
     end = used + ((arg0 + 0x3F) & ~0x3F);
-    if (end > M2C_FIELD(lbl_8050D7E0, u32 *, 0xBC)) {
+    if (end > M2C_FIELD(state, u32 *, 0xBC)) {
         fn_8036A57C(3, 0xB);
         return 0;
     }
-    M2C_FIELD(lbl_8050D7E0, u32 *, 0xC4) = end;
-    return M2C_FIELD(lbl_8050D7E0, s32 *, 0xB8) + used;
+    M2C_FIELD(state, u32 *, 0xC4) = end;
+    return M2C_FIELD(state, s32 *, 0xB8) + used;
 }
 
 void fn_80372F94(void) {
