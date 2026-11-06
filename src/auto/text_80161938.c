@@ -2521,17 +2521,20 @@ Ramp_set((u8*)sub+0x90,y,M2C_FIELD(sub,f32*,0xB4),lbl_80573178,lbl_8057317C); fn
 void fn_801666F4(void) {
     extern const f32 lbl_80573178;
     extern const f32 lbl_80573184;
+    void *mgr = lbl_8056FF88;
+    void *sub;
+    f32 a;
+    f32 b;
 
-    if (Mgr_getSub() != NULL) {
-        void *sub = Mgr_getSub();
-        f32 a = M2C_FIELD(sub, f32 *, 0xA8);
-        f32 b = M2C_FIELD(sub, f32 *, 0xB0);
-
-        Ramp_set((u8 *) sub + 0x78, a, b, lbl_80573178, lbl_80573184);
-        a = M2C_FIELD(sub, f32 *, 0xAC);
-        b = M2C_FIELD(sub, f32 *, 0xB4);
-        Ramp_set((u8 *) sub + 0x90, a, b, lbl_80573178, lbl_80573184);
-    }
+    sub = mgr ? M2C_FIELD(mgr, void **, 0x90) : NULL;
+    if (sub == NULL) return;
+    sub = mgr ? M2C_FIELD(lbl_8056FF88, void **, 0x90) : NULL;
+    a = M2C_FIELD(sub, f32 *, 0xA8);
+    b = M2C_FIELD(sub, f32 *, 0xB0);
+    Ramp_set((u8 *) sub + 0x78, a, b, lbl_80573178, lbl_80573184);
+    a = M2C_FIELD(sub, f32 *, 0xAC);
+    b = M2C_FIELD(sub, f32 *, 0xB4);
+    Ramp_set((u8 *) sub + 0x90, a, b, lbl_80573178, lbl_80573184);
 }
 #pragma opt_common_subs reset
 
