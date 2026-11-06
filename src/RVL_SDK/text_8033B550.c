@@ -13823,6 +13823,7 @@ s32 fn_80359B40(s32 chan, void *output, s32 outputBytes, void *input, s32 inputB
     u32 i;
 u32 status;
 u32 count;
+u32 *src;
 SIControlRegister rReg;
 volatile u32 *regs;
     enabled = OSDisableInterrupts();
@@ -13831,7 +13832,7 @@ volatile u32 *regs;
         return 0;
     }
     status = *(volatile u32 *)0xCD006438;
-status = (0x0F000000 >> (chan * 8)) & status;
+status &= 0x0F000000 >> (chan * 8);
 *(volatile u32 *)0xCD006438 = status;
     Si_80435820[0] = chan;
     Si_80435820[4] = (s32)callback;
@@ -13839,8 +13840,9 @@ status = (0x0F000000 >> (chan * 8)) & status;
     Si_80435820[3] = (s32)input;
     regs = (volatile u32 *)0xCD006400;
 count = ((u32)outputBytes + 3) >> 2;
-    for(i=0;i<count;i++) {
-        regs[32+i] = ((u32 *)output)[i];
+    src = (u32 *)output;
+for(i=0;i<count;i++) {
+        regs[i+32] = src[i];
     }
     
     rReg.word = *(volatile u32 *)0xCD006434;
