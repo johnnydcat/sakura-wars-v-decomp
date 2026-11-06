@@ -86,6 +86,7 @@ static inline void ScnSetDepth(void *arg0, void *root, void *group, s32 idx, u32
     void *entry, *t;
     u32 r;
     s32 k;
+    M2C_FIELD(root, u32 **, 0x20)[idx] = depth;
     for (i = 0; i < M2C_FIELD(M2C_FIELD(group, void **, 0x14), u32 *, 0x14); i++) {
         entry = M2C_FIELD(ScnElem18(group, i), void **, 0x14);
         t = ScnElem18b(M2C_FIELD(arg0, void **, 0x14), M2C_FIELD(entry, u32 *, 0x10));
