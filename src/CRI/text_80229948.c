@@ -683,9 +683,6 @@ typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8D;
 typedef struct { u8 padC[0xC]; void *unkC; u8 pad10[0x18]; } Unk802580C8E;
 typedef struct { Unk802580C8A a; Unk802580C8B b; Unk802580C8C c; Unk802580C8D d; Unk802580C8E e; } Unk802580C8;
 typedef struct { u8 pad4[4]; void *unk4, *unk8, *unkC, *unk10; u8 pad14[0x14]; } Unk802580C8Entry;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static void ReleaseSlot_8026FE60(s32 type, void *slot) {
 void *obj;
 if(type==5) {
@@ -696,7 +693,6 @@ M2C_FIELD(slot,void **,4)=0;
 }
 }
 }
-#pragma pop
 
 
 #include "stdarg.h"
