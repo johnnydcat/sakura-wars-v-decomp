@@ -7235,8 +7235,11 @@ extern "C" s32 fn_803744FC(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus off
+#pragma push
+#pragma opt_propagation on
 void *fn_803745D0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-#pragma global_optimizer on
+#pragma push
+#pragma opt_propagation on
 M2C_UNK fn_8036A57C(s32,s32);
 void fn_803981D4(void*);void fn_80398268(void*);
 void fn_8037195C(void*);void fn_8037404C(void*);
@@ -7303,7 +7306,7 @@ else M2C_FIELD(arg0,u32*,4)&=~0x2000;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x3C),s32*,0x38)++;
 M2C_FIELD(arg0,u32*,4)|=0x1000;
 return arg0;
-#pragma global_optimizer reset
+#pragma pop
 }
 
 #pragma cplusplus on
@@ -10181,9 +10184,9 @@ M2C_UNK fn_80379EB8(void *,...);
 extern u8 lbl_803DA1F8[];
 u8 key[17];
 char buf[17];
-char *src;
-char *write;
 u8 ch;
+char *write;
+char *src;
 s32 n;
 char *dst;
 void *node;
@@ -10197,20 +10200,20 @@ write++;n++;src++;
 if(n>16){*(char**)arg1=NULL;return -1;}
 if(((char*)arg2)[n]==0){
 a=strlen((s32)arg3);
-out=fn_8037CF7C(a+strlen((s32)arg2)+3,0);
+out=fn_8037CF7C(strlen((s32)arg2)+a+3,0);
 *(char**)arg1=out;
 if(!out){fn_80379EB8(lbl_803DA1F8+0x151);return -1;}
 fn_8037CAE8(out,(char*)arg2,(char*)arg3,1);
 return 0;
 }
 buf[n]=0;
-arg2=(s32)((char*)arg2+n+1);
+arg2=(s32)(n+(char*)arg2+1);
 fn_8037C4C8(key,buf);
 node=M2C_FIELD(arg0,void**,0x18);
 while(node){if(fn_8021C530(M2C_FIELD(node,s32*,0),key)==0)break;node=M2C_FIELD(node,void**,0x10);}
 if(!node){fn_80379EB8(lbl_803DA1F8+0x16B);*(char**)arg1=NULL;return -1;}
 if(M2C_FIELD(node,s32*,4)==5)size=32;
-else if(M2C_FIELD(node,s32*,8)==2){a=strlen((s32)arg3);size=a+strlen(M2C_FIELD(node,s32*,0xC))+3;}
+else if(M2C_FIELD(node,s32*,8)==2){a=strlen((s32)arg3);size=strlen(M2C_FIELD(node,s32*,0xC))+a+3;}
 else {a=strlen((s32)arg2);b=strlen(M2C_FIELD(node,s32*,0xC));size=strlen((s32)arg3)+(b+a)+3;}
 out=fn_8037CF7C(size,0);
 *(char**)arg1=out;
@@ -11592,6 +11595,7 @@ void *fn_8037F1A8(void *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer off
+#pragma dont_inline off
 s32 fn_8037F260(void *arg0) {
 u64 fn_8037F52C(void*,s32,u64);
 u64 fn_8037F598(void*);
@@ -11600,8 +11604,7 @@ extern const f32 lbl_805757FC,lbl_80575800;
 u8 *config,*base,*axis,*entry;
 s16 neutral;
 const u8 *table;
-s32 active,i;
-s16 enabled;
+s32 enabled,active,i;
 u64 mask,trigger;
 f32 oldRepeat;
 if(M2C_FIELD(arg0,u32*,4)&0x40000000) return 0;
@@ -11633,8 +11636,8 @@ base+=0x28;axis+=0x28;table+=12;
 }
 mask|=((u64(*)(void*,u64))fn_8037F52C)(arg0,M2C_FIELD(arg0,u64*,0x48)|mask);
 M2C_FIELD(arg0,u64*,0x48)|=mask;
-if(config[2]&0x20) {
-config[2]&=0xDF;
+if(PadReset8037(config)) {
+PadClearReset8037(config);
 M2C_FIELD(arg0,u64*,0x58)=0;
 M2C_FIELD(arg0,u64*,0x50)=0;
 M2C_FIELD(arg0,u64*,0x68)=M2C_FIELD(arg0,u64*,0x48);
