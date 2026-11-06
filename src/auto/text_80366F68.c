@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 words[3]; } CommandWords12;
 typedef void Fn_8037D88C_t(s32, s32);
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 #pragma force_active on
@@ -11646,6 +11647,75 @@ void *fn_8038064C(void *arg0, s32 arg1) {
         fn_8000D810(arg0);
     }
     return arg0;
+}
+
+s32 fn_8038068C(void *arg0) {
+M2C_UNK fn_8037EEDC(void *,s32,s32);
+M2C_UNK fn_8037EDD0(void *,void *,s32);
+M2C_UNK fn_80379EB8(void *,...);
+void fn_80380920(void *);
+void fn_80380E48(void *);
+extern u8 lbl_803DA708[];
+s32 state=M2C_FIELD(arg0,s16*,4);
+s32 type;
+if(state==0)goto reset;
+if(state==500)goto init;
+if(state==501)goto copy;
+if(state==1000)goto copy;
+if(state==1001)goto update;
+if(state==1002)goto restart;
+if(state==1003)goto reset;
+M2C_FIELD(arg0,s16*,4)=-1;
+return 0;
+reset:
+M2C_FIELD(arg0,s16*,4)=0;
+M2C_FIELD(arg0,u32*,0x14)=0;
+M2C_FIELD(arg0,u8*,2)&=0xBF;
+M2C_FIELD(arg0,u32*,0x10)=0;
+M2C_FIELD(arg0,u64*,0x28)=0;
+M2C_FIELD(arg0,u64*,0x38)=0;
+M2C_FIELD(arg0,s32*,0x48)=0;
+fn_8037EEDC((u8*)arg0+0x30,0,8);
+fn_8037EEDC((u8*)arg0+0x40,0,8);
+M2C_FIELD(arg0,u8*,3)=0;
+init:
+M2C_FIELD(arg0,s16*,4)=500;
+if(M2C_FIELD(arg0,s8*,0xAD)!=0)goto update;
+type=M2C_FIELD(arg0,u8*,0xAC);
+if(type==0xFD)fn_80379EB8(lbl_803DA708+0xDB);
+else if(type==0x10)fn_80379EB8(lbl_803DA708+0xED);
+else if(type==0x11)fn_80379EB8(lbl_803DA708+0x102);
+else if(type==3)fn_80379EB8(lbl_803DA708+0x118);
+else if(type==0xFB)fn_80379EB8(lbl_803DA708+0x137);
+else if(type==0xFC)fn_80379EB8(lbl_803DA708+0x154);
+else if(type==0xFF)fn_80379EB8(lbl_803DA708+0x16A);
+M2C_FIELD(arg0,u64*,0x38)=0x1FF00FF3FFFULL;
+M2C_FIELD(arg0,u8*,0x40)=1;
+M2C_FIELD(arg0,u8*,0x41)=1;
+M2C_FIELD(arg0,u8*,0x42)=1;
+M2C_FIELD(arg0,u8*,0x43)=1;
+M2C_FIELD(arg0,u8*,0x44)=1;
+M2C_FIELD(arg0,u8*,0x45)=1;
+M2C_FIELD(arg0,u8*,0x46)=1;
+M2C_FIELD(arg0,u8*,0x47)=1;
+M2C_FIELD(arg0,s32*,0x48)=1;
+M2C_FIELD(arg0,s16*,4)++;
+copy:
+M2C_FIELD(arg0,s16*,4)=1000;
+M2C_FIELD(arg0,u8*,2)|=0x60;
+M2C_FIELD(arg0,u64*,0x28)=M2C_FIELD(arg0,u64*,0x38);
+fn_8037EDD0((u8*)arg0+0x30,(u8*)arg0+0x40,8);
+M2C_FIELD(arg0,s16*,4)++;
+goto update;
+restart:
+M2C_FIELD(arg0,s16*,4)=state+1;
+goto reset;
+update:
+if(!(M2C_FIELD(arg0,u8*,2)&0x40))return 1;
+M2C_FIELD(arg0,u64*,0x10)=0;
+fn_80380920(arg0);
+fn_80380E48(arg0);
+return 1;
 }
 
 void fn_80380920(void *arg0) {
