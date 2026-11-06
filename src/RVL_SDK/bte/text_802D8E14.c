@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 jumptable_8041DD80[];
 typedef struct BteConnectionEvent { u8 address[6]; u8 status; u8 handle; } BteConnectionEvent;
 #pragma pack(push, 2)
 typedef struct BteLinkOptions { u16 value0, value2, value4, value6; u8 flags, reserved; } BteLinkOptions;
@@ -5567,6 +5568,7 @@ case 8: fn_802F2E8C(p,event,data); break; } }
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
+#pragma scheduling on
 void fn_802F2100(void *arg0,u32 event,void *data) {
  extern char lbl_8041DF50[],lbl_8041DF78[];
  void fn_802E7454(s32); void fn_802F6854(void*);
@@ -7407,6 +7409,39 @@ void fn_802FAB5C(void *arg0,s32 arg1,u8 *arg2) {
  if(!p || !((flags=p[0x69])&1))return;
  {p[0x69]=flags&0xFE;fn_802FD26C(p);fn_802F7608(arg0,id,M2C_FIELD(arg2,u16*,0xE),arg2[0xA],arg2[0x11]);}
  }
+}
+
+void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
+    void *fn_802F88B0(s32,u32);
+    void fn_802F7BF8(void *,u8,void *);
+    M2C_UNK fn_802FBED0(s32,s32,s32,s32);
+    M2C_UNK fn_802FD26C(void *);
+    u8 flags=arg2[9];
+    u8 *p=fn_802F88B0((s32)arg0,arg2[0]);
+    u8 data[5];
+    if(p) {
+        data[0]=0;
+        if(flags&4) data[0]|=1;
+        if(flags&8) data[0]|=2;
+        if(flags&0x40) data[0]|=4;
+        if(flags&0x80) data[0]|=8;
+        data[4]=(flags>>1)&1;
+        data[1]=arg2[10]?arg2[11]:0;
+        data[2]=0;
+        data[3]=1;
+        if(arg1) {
+            fn_802FBED0((s32)arg0,arg2[0],0,(s32)data);
+            if((*(u8 **)(p+0x6C))[0x72]!=2) {
+                p[0x63]=data[4];
+                if(data[4]!=p[0x24]) fn_802F829C(arg0,arg2[0],(u8)(data[4]==0));
+            }
+            fn_802F7BF8(arg0,arg2[0],data);
+        } else if(p[0x69]&8) {
+            p[0x69]&=~8;
+            fn_802FD26C(p);
+            fn_802F7D70(*(void **)(p+0x6C),p[0xD],data);
+        }
+    }
 }
 
 #pragma pop
