@@ -753,7 +753,7 @@ void fn_802D997C(u8 *arg0) {
 #pragma scheduling off
 void fn_802D9A50(u8 *arg0) {
  s32 fn_802E3890(s32);
- void fn_802E32C8(void*,void*,void*);
+ s32 fn_802E32C8(void*,void*,void*);
  void fn_802DA878(void *);
  void fn_802DA908(u8*);
  fn_802E3890(0);
