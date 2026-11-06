@@ -379,14 +379,12 @@ void fn_8006F7E4(void *, s32);
 void *mgr;
 void *p;
 s32 id, value, delta;
-f32 old, next, step;
+f32 old, next;
 if (M2C_FIELD(arg0,u32 *,4)&8) {
 mgr=fn_80095D1C(0x105);
-step=(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
-old=M2C_FIELD(arg0,f32 *,0xA0);
-next=old+step;
+next=M2C_FIELD(arg0,f32 *,0xA0)+(f32)M2C_FIELD(lbl_8043B210,u32 *,0)*M2C_FIELD(lbl_8043B210,f32 *,0x44);
+delta=(s32)next-(s32)M2C_FIELD(arg0,f32 *,0xA0);
 M2C_FIELD(arg0,f32 *,0xA0)=next;
-delta=(s32)next-(s32)old;
 if(delta>0) fn_8006F7E4((u8*)arg0+0xCC,delta);
 value=fn_8006F794((u8*)arg0+0xCC);
 if(value==6) value=-1;
