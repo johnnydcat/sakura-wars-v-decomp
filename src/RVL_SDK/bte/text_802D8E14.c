@@ -1816,7 +1816,6 @@ u8 fn_802DE934(u8 *name) {
     }
     return i;
 }
-#pragma global_optimizer reset
 
 #pragma dont_inline reset
 
