@@ -1746,8 +1746,8 @@ s32 fn_8009A570(s32,s32);
 s32 fn_8009A5AC(s32,s32);
 extern u8 lbl_803E7A88[];
 void *root, *it, *group;
-s32 key, value;
 const char *name;
+s32 key, value;
 root=fn_8000D760(0x30);
 if((s32)root) {fn_803AEEB8(root); M2C_FIELD(root,void **,0)=lbl_803E7A88;}
 for(it=M2C_FIELD(arg0,void **,0x38);(s32)it;it=M2C_FIELD(it,void **,0x44)) fn_800A6188((s32)it,root);
