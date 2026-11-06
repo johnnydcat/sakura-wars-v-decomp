@@ -10862,7 +10862,7 @@ s32 fn_80354340(s32 arg0) {
     void *fn_803535C0(void *, s32);
     void *SelectThread(s32);
     extern volatile s32 RunQueueHint_8057077C;
-    s32 enabled, previous, effective, zero;
+    s32 enabled, previous, effective;
     s32 state;
     void *thread=(void*)arg0;
     void *next, *prev, *queue, *owner, *mutex, *head, *tail;
@@ -10890,10 +10890,9 @@ s32 fn_80354340(s32 arg0) {
             tail=M2C_FIELD(queue,void**,4);
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
-            zero=0;
             M2C_FIELD(thread,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,void**,0x2E0)=(void*)zero;
+            M2C_FIELD(thread,void**,0x2E0)=0;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -12705,7 +12704,7 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  return item->dataLength!=0;
 }
 
-#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_80357DC0(u32 arg0) {
  void *memmove(void*,const void*,u32);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
@@ -12732,8 +12731,7 @@ void fn_80357DC0(u32 arg0) {
  last=first+ItemNumTotal_80570810;
  size=item[1]-item[0]+2;
  end=*last;
- p=item;
- memmove(p,p+1,item[0]-(offset+2));
+ memmove(item,&item[1],item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
  }
@@ -12752,7 +12750,7 @@ void fn_80357DC0(u32 arg0) {
  }
  }
 }
-
+#pragma opt_propagation reset
 s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     M2C_UNK memcpy(void *, void *, s32);
     void *memmove(void *, const void *, u32);
@@ -13641,8 +13639,7 @@ void fn_80359D50(void *alarm, void *context) {
 
     chan = (SiAlarm *) alarm - lbl_804F73A0;
     packet = &Packet_804F72E0[chan];
-    if (packet->chan != -1
-        && fn_80359B40(packet->chan, packet->output, packet->outputBytes, packet->input, packet->inputBytes, packet->callback) != 0) {
+    if (packet->chan != -1 && fn_80359B40(packet->chan, packet->output, packet->outputBytes, packet->input, packet->inputBytes, packet->callback) != 0) {
         packet->chan = -1;
     }
 }
