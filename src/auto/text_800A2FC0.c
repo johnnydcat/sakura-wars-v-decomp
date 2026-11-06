@@ -3885,6 +3885,8 @@ s32 fn_800A9A44(void) {
     return 0;
 }
 
+typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
+typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 *entry;
     s32 i;
