@@ -14701,13 +14701,14 @@ void fn_80247580(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma dont_inline off
+#pragma always_inline on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern s32 lbl_80461348[];
 extern const char *const lbl_803CE2DC;
 extern u8 lbl_80461350[];
-const char *version = lbl_803CE2DC;
+CriRegisterVersion47584(lbl_803CE2DC);
 if (lbl_80461348[0] == 0) memset(lbl_80461350,0,0xE40);
 lbl_80461348[0]++;
 }
@@ -16200,7 +16201,7 @@ void fn_8024B788(s32 arg0) {
  *(s32 *)(lbl_8046D908[3]+0x48)=arg0;
  *(s32 *)(lbl_8046D908[3]+0x4C)=arg0+0x1000;
  *(s32 *)(lbl_8046D908[3]+0x50)=arg0+0x2000;
- fn_8024B954(lbl_8046D908[0],lbl_8046D908[1],lbl_8046D908[2]);
+ fn_8024B954((u8 *)lbl_8046D908[3]-0xC00,(u8 *)lbl_8046D908[3]-0x800,(u8 *)lbl_8046D908[3]-0x400);
  fn_8024B7D4();
 }
 #pragma pop
@@ -21299,23 +21300,23 @@ void fn_80255FE8(s32 arg0) {
 
 #pragma opt_propagation off
 M2C_UNK fn_80256028(s32 arg0) {
-s32 *entries=(s32*)(arg0+0xAD8);
+s32 entries=arg0+0xAD8;
 s32 buffer=arg0+0x380;
 s32 mode=4;
 if(M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
 M2C_FIELD(arg0,s32*,0xAD4)=mode;
-entries[0]=buffer;
-entries[2]=buffer;
-entries[4]=buffer;
-entries[6]=buffer;
-entries[8]=buffer;
-entries[10]=buffer;
-entries[1]=8;
-entries[3]=8;
-entries[5]=8;
-entries[7]=8;
-entries[9]=8;
-entries[11]=8;
+M2C_FIELD(entries,s32*,0*4)=buffer;
+M2C_FIELD(entries,s32*,2*4)=buffer;
+M2C_FIELD(entries,s32*,4*4)=buffer;
+M2C_FIELD(entries,s32*,6*4)=buffer;
+M2C_FIELD(entries,s32*,8*4)=buffer;
+M2C_FIELD(entries,s32*,10*4)=buffer;
+M2C_FIELD(entries,s32*,1*4)=8;
+M2C_FIELD(entries,s32*,3*4)=8;
+M2C_FIELD(entries,s32*,5*4)=8;
+M2C_FIELD(entries,s32*,7*4)=8;
+M2C_FIELD(entries,s32*,9*4)=8;
+M2C_FIELD(entries,s32*,11*4)=8;
 }
 #pragma opt_propagation reset
 static inline void CriInitEntries_80256080(s32 *e, s32 width, s32 height) {
@@ -36306,6 +36307,8 @@ loop_1:
     return var_r3;
 }
 
+#pragma push
+#pragma peephole off
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     u8 *table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, u8 **, 0x1FE4);
     s32 (*fn)(void *, s32 *, s32, s32);
@@ -36316,6 +36319,7 @@ s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     fn = *(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4);
     return fn(arg0, arg3, arg4, 0);
 }
+#pragma pop
 
 void fn_80280CB0(void) {
 
@@ -38996,7 +39000,7 @@ s32 fn_802865DC(s32 arg0, s32 arg1, s32 arg2) {
     s64 product;
 
     if (arg2 == 0) {
-        return ((u32)(arg0 ^ arg1) >> 31) + 0x7FFFFFFF;
+        return ((arg0 ^ arg1) < 0) ? (s32)0x80000000 : 0x7FFFFFFF;
     }
     product = (s64)arg0 * arg1;
     product /= arg2;
