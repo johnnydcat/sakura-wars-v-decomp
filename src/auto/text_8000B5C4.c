@@ -28063,9 +28063,9 @@ u32 u1; f32 v1;
 u32 u2; f32 v2;
 u32 u3; f32 v3;
 u32 cnt, index, raw, mode, initial;
-u8 *p;
 f32 remain,rawf,t,fcheck,fa,fb,fc;
 if (!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
+void *p;
 initial=M2C_FIELD(arg0,u32*,0x44);
 while(M2C_FIELD(arg0,f32*,0x50)>=M2C_FIELD(arg0,f32*,0x4C)) {
 cnt=M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x14);
@@ -37828,9 +37828,7 @@ void *fn_80063CA8(void *arg0, s32 arg1, s32 arg2, s32 arg3, char *arg4) {
         M2C_FIELD(p, void **, 0x4) = arg0;
     }
     }
-#if FN80063CA8_PTR
     return arg0;
-#endif
 }
 #pragma use_lmw_stmw reset
 
