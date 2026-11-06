@@ -2099,6 +2099,7 @@ void fn_8000A8E4(void *arg0) {
         break;
     }
 }
+#pragma pop
 
 extern void *lbl_805709A0;
 void fn_8000AF10(void *arg0) {
