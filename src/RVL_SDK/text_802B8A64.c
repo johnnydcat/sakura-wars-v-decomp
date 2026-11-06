@@ -4145,6 +4145,7 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
 
 #pragma global_optimizer on
 #pragma fp_contract off
+#pragma opt_strength_reduction off
 void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  extern f32 lbl_804AA400[];
  extern const f32 lbl_80575320, lbl_80575308;
@@ -4154,13 +4155,13 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  u32 j;
  if (M2C_FIELD(lbl_804A6CD0[chan],u8*,0x994)) {M2C_FIELD(*out,s8*,0x29)=-4;return;}
  if(mode==3) {
- u32 index;
- for(index=0;index<4;index++) { u8 i=index;
- s32 pos=i*3, off=i*8;
+ s32 i;
+ for(i=0;i<4;i++) {
+ s32 pos=(u8)i*3;
  if(pos+2<len) {
- s16 x=(u16)data[pos],y=(u16)data[pos+1]; u8 bits=data[pos+2]; u8 *p;u16 size;
- M2C_FIELD((u8*)*out+off,s16*,8)=x|((bits<<4)&0x300);
- M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)(y|((bits<<2)&0x300));
+ s32 off=(u8)i*8; u8 *d=data+pos; u16 x=d[0],y=d[1]; u8 bits=d[2]; u8 *p;u16 size;
+ M2C_FIELD((u8*)*out+off,s16*,8)=(s16)x|((bits<<4)&0x300);
+ M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)((s16)y|((bits<<2)&0x300));
  M2C_FIELD((u8*)*out+off,u16*,12)=bits&15;
  p=(u8*)*out+off;size=M2C_FIELD(p,u16*,12);
  M2C_FIELD(p,u16*,12)=(u8)(s32)(lbl_80575320*((f32)size*(f32)size));
@@ -4169,21 +4170,21 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  M2C_FIELD(p,s16*,8)=0;M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff;M2C_FIELD((u8*)*out+off,u16*,12)=0;
  }
  M2C_FIELD((u8*)*out+off,u8*,14)=i;
- }else {
+ }else { s32 off=(u8)i*8;
  M2C_FIELD((u8*)*out+off,s16*,8)=0;M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff;M2C_FIELD((u8*)*out+off,u16*,12)=0;M2C_FIELD((u8*)*out+off,u8*,14)=i;
  }
  }
  }else if(mode==1) {
- u32 index;
- for(index=0;index<4;index++) { u8 i=index;
- s32 half=i>>1,off=i*8;u8 *p=data+i*3-half;
- s16 x=(u16)p[0],y=(u16)p[1];u8 bits=data[i*2+half+2];
- if(i%2==0) {
- M2C_FIELD((u8*)*out+off,s16*,8)=x|((bits<<4)&0x300);
- M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)(y|((bits<<2)&0x300));
+ s32 i;
+ for(i=0;i<4;i++) {
+ s32 half=(u8)i>>1,off=(u8)i*8;u8 *p=data+(u8)i*3-half;
+ u16 x=p[0],y=p[1];u8 bits=data[(u8)i*2+half+2];
+ if((u8)i%2==0) {
+ M2C_FIELD((u8*)*out+off,s16*,8)=(s16)x|((bits<<4)&0x300);
+ M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)((s16)y|((bits<<2)&0x300));
  }else{
- M2C_FIELD((u8*)*out+off,s16*,8)=x|((bits<<8)&0x300);
- M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)(y|((bits<<6)&0x300));
+ M2C_FIELD((u8*)*out+off,s16*,8)=(s16)x|((bits<<8)&0x300);
+ M2C_FIELD((u8*)*out+off,s16*,10)=0x2ff-(s16)((s16)y|((bits<<6)&0x300));
  }
  p=(u8*)*out+off;
  if(M2C_FIELD(p,s16*,8)==0x3ff || M2C_FIELD(p,s16*,10)==0x2ff) {
@@ -4206,6 +4207,7 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  }
 }
 }
+#pragma opt_strength_reduction reset
 #pragma fp_contract reset
 #pragma global_optimizer reset
 
