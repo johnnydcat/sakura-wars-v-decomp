@@ -10,7 +10,7 @@ class Init80070C78;
 typedef void (Init80070C78::*Method80070C78)();
 #pragma cplusplus reset
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_80070C78(void) {
