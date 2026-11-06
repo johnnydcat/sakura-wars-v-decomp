@@ -3139,7 +3139,7 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802C9920(s32 arg0,void **arg1,s32 arg2,void *arg3,s32 arg4) {
 extern const f32 lbl_80575320;
 s32 b=arg2*12;
