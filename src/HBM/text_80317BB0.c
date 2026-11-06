@@ -1,5 +1,6 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+int fn_8031AB70(s32,s32,s32);
 extern u8 lbl_80422AD8[],lbl_80422920[],lbl_804E73C8[8],lbl_804E73D8[8];
 #pragma cplusplus on
 struct HBMNodeRegistrar { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void AddNode(void*); };
@@ -3639,7 +3640,7 @@ void *fn_80328C80(void*);
 void *fn_80328CC0(void*);
 void fn_80328F10(void*,u8,void*);
 void fn_80329000(void*,u8,s16);
-f32 frame,bias,value;
+f32 bias,frame,value;
 u8 *resource,*track,*animation,*group;
 u32 *offsets,*tracks;
 s32 i,j;
@@ -3657,7 +3658,7 @@ switch(*(u32*)group-0x524C0000) {
 case 0x4D43:
 frame=M2C_FIELD(arg0,f32*,0x10);
 j=0;
-if(group[4]>0) {
+if((s32)group[4]>0) {
 for(;j<group[4];tracks++,j++) {
 track=group+*tracks;
 color=(s16)(fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame)+bias);
