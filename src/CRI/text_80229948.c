@@ -10147,7 +10147,9 @@ void fn_8023D5C8(s32 arg0) {
     entry = table->slots;
     for (i = 0; i < 0x20; i++, entry++) {
         if (fn_8021C64C((void *) arg0, entry->name, len) == 0) {
-            table->slots[i].name[0] = 0;
+            struct Slot *slots = table->slots;
+            slots += i;
+            slots->name[0] = 0;
             return;
         }
     }
@@ -35804,13 +35806,15 @@ void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 void fn_8027FB98(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 rate;
     s32 frames;
+    s32 q;
 
     rate = 1000 / arg4;
+    q = arg0 / arg4;
     frames = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)
            + ((M2C_FIELD(arg1, s32 *, 0xC) / 10 * 2 + M2C_FIELD(arg1, s32 *, 0x8) * 0x1A574)
               + (M2C_FIELD(arg1, s32 *, 0x10) * 30 + M2C_FIELD(arg1, s32 *, 0xC) * 0x706));
     *arg2 = frames * rate + M2C_FIELD(arg1, s16 *, 0x1E) * (rate / 2);
-    *arg3 = arg0 / arg4;
+    *arg3 = q;
 }
 void fn_8027FC4C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 scale, half, mins, frames, secs;
