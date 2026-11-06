@@ -1196,6 +1196,7 @@ fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma push
 #pragma opt_loop_invariants off
+#pragma opt_common_subs off
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
