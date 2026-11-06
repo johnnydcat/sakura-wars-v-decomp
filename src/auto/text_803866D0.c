@@ -10,6 +10,14 @@ q=n/wl;r=n%wl;n=cl*q;if(r>cl)r=cl;n+=r;
 size:
 bits=n*(32>>vl);bits*=vn+1;rem=bits%32;if(rem)bits+=32-rem;return bits/8;
 }
+static inline s32 UnpackStateBytesA9C20(s32 state,s32 vn,s32 vl,s32 n) {
+s32 q,r,bits,rem,cl,wl;
+cl=M2C_FIELD(state,s32*,0);
+if(cl<0 || (wl=M2C_FIELD(state,s32*,4))<0 || vn<0 || vl<0 || n<0)return 0;
+if(cl>=wl)goto size;
+q=n/wl;r=n%wl;n=cl*q;if(r>cl)r=cl;n+=r;
+size: bits=n*(32>>vl);bits*=vn+1;rem=bits%32;if(rem)bits+=32-rem;return bits/8;
+}
 #pragma pop
 
 typedef struct Stream87C8 {
@@ -15453,6 +15461,7 @@ s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     return fn_803A97E0(arg0, arg3, arg1, sp8, temp_r3) != 0;
 }
 
+#pragma dont_inline off
 #pragma use_lmw_stmw on
 s32 fn_803A9C20(s32 arg0,s32 arg1,s32 state,const u8 *data,s32 count) {
 s32 out[9]; u32 rowWord,colWord,maskWord,word;
@@ -15521,12 +15530,7 @@ low=M2C_FIELD(state,u32*,0x6C);n=M2C_FIELD(state,s32*,0x68);
 out[0]=kind&0x10000000;out[1]=kind&0x0F000000;
 vn=(u32)kind>>26&3;vl=(u32)kind>>24&3;out[2]=vn;out[3]=vl;
 out[4]=low&0x8000;out[5]=low&0x4000;out[6]=low&1023;out[7]=(low<<2)&0xFFC;out[8]=n;
-cl=M2C_FIELD(state,s32*,0);wl=M2C_FIELD(state,s32*,4);
-if(cl<0 || wl<0 || vn<0 || vl<0 || n<0) bytes=0;
-else {
-if(cl>=wl) {} else {q=n/wl;r=n%wl;if(r>cl)r=cl;n=cl*q+r;}
-bits=n*(32>>vl)*(vn+1);rem=bits%32;if(rem)bits+=32-rem;bytes=bits/8;
-}
+bytes=UnpackBytesA9C20(M2C_FIELD(state,s32*,0),M2C_FIELD(state,s32*,4),vn,vl,n);
 switch(out[1]){
 case 0:fn_803A2EE8((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
 case 16777216:fn_803A2EFC((s32)state+0x70,(s32)state,(s32)out,(s32)p);break;
@@ -15555,6 +15559,7 @@ if((u32)(p-M2C_FIELD(state,const u8 **,0x54))<M2C_FIELD(state,u32*,0x58)) {M2C_F
 return 1;
 }
 #pragma use_lmw_stmw reset
+#pragma dont_inline reset
 
 s32 fn_803AA360(s32 arg0, s32 arg1, s32 arg2, const u8 *data, s32 size) {
     s32 fn_803A9C20(s32, s32, s32, const u8 *, s32);
