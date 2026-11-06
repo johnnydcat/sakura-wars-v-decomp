@@ -1136,9 +1136,9 @@ void fn_8029B410(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma global_optimizer off
 extern "C" void *fn_8029B430(void) { return GetRangeList(); }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma cplusplus off
 void *fn_8029B4C0(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
