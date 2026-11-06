@@ -42,6 +42,28 @@ static inline void setColor8032B814(Obj8032B814 *obj, u32 index, Color8032B814 c
     obj->colors[index].c[3] = color.c[3];
 }
 
+typedef struct Obj8032BD70 {
+    s32 head[16];
+    u16 unk40;
+    u8 unk42, unk43;
+    f32 unk44;
+    s32 unk48;
+    f32 unk4C, unk50;
+    s32 unk54, unk58, unk5C;
+} Obj8032BD70;
+
+typedef struct Color16_8032BD70 {
+    s16 v[4];
+} Color16_8032BD70;
+
+typedef struct Color8_8032BD70 {
+    u8 c[4];
+} Color8_8032BD70;
+
+static inline u8 clamp8032BD70(s16 v) {
+    return v < 0 ? 0 : (v > 0xFF ? 0xFF : (u8)v);
+}
+
 #pragma cplusplus on
 struct Flags8032B814 { u8 owned:1; u8 rest:7; };
 struct Size8032B814 {
@@ -249,17 +271,16 @@ Context32 ctx={writer,start,0,0,0};
 Reader32 reader;
 Rect32 saved,rect;
 u16 (Reader32::*next)()=fn_8032FA00(writer)->next;
-s32 spaced=0;u16 *previous=0;f32 rectZero;f32 x=lbl_803D84A0[0];
+s32 spaced=0;u16 *previous=0;f32 x=lbl_803D84A0[0];
 reader.p=(u16 *)spaced;reader.next=next;
 out->l=x;out->r=x;
 f32 h=fn_80335280(writer);f32 zero=lbl_803D84A0[0];out->t=zero>h?h:zero;
 h=fn_80335280(writer);out->b=lbl_803D84A0[0]<h?h:lbl_803D84A0[0];
 *overflow=0;reader.p=start;saved=*out;
 u16 ch=(reader.*reader.next)();
-rectZero=lbl_803D84A0[0];
 while(reader.p-start<=count) {
 if((s32)ch<32) {
-rect.l=x;rect.t=rectZero;rect.r=rectZero;rect.b=rectZero;
+rect.l=x;rect.t=lbl_803D84A0[0];rect.r=rect.t;rect.b=rect.t;
 ctx.p=reader.p;ctx.first=!spaced;
 fn_80330A30(writer,x);
 s32 result=fn_803353B0(writer)->process(&rect,ch,&ctx);
