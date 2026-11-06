@@ -234,6 +234,9 @@ typedef struct CollCapsule {
     CollVec4 end;
     f32 radius;
 } CollCapsule;
+static inline void SetCollisionSegment(CollVec4 *p,f32 x,f32 y,f32 z,f32 ex,f32 ey,f32 ez) {
+p[0].x=x;p[0].y=y;p[0].z=z;p[1].x=ex;p[1].y=ey;p[1].z=ez;
+}
 
 typedef struct Color4f {
     f32 r;
@@ -7498,7 +7501,7 @@ void *fn_8037486C(void *arg0,void *arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 
  u32 dataSize;
  s32 size;
  u32 type;
- s32 i,offset,total;
+ s32 offset,total,i;
  void *p,*slot;
  u64 id;
  M2C_FIELD(arg0,s32*,4)=0;
@@ -8705,8 +8708,9 @@ if(face==5)fn_803793C8(triangle,arg0+2,arg0+6,arg0+5);
 return arg1->radius*arg1->radius >= distances.z*distances.z+(distances.x*distances.x+distances.y*distances.y);
 }
 
+#pragma cplusplus on
 #pragma dont_inline on
-s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
+extern "C" s32 fn_80377264(CollVec4 *arg0, CollCapsule *arg1) {
 f32 fn_80377728(const void*,const void*);
 void fn_8037860C(s32,s32);
 void fn_80378D00(void*,void*,f32*);
@@ -8725,14 +8729,14 @@ s32 c[12]={2,3,4,5,4,7,5,6,6,7,6,7};
 CollVec4 segment[2];
 CollVec4 delta2;
 CollVec4 delta1;
-u8 sphere[20];
+f32 sphere[5];
 f32 distance;
 CollVec4 *edge;
 CollVec4 *dotNormal;
 CollVec4 *normal;
 s32 i;
 if(fn_80377728(arg1,&arg1->end)<lbl_805757BC){
-fn_8039EBFC(&sphere,(s32)arg1,16);M2C_FIELD(sphere,f32*,16)=arg1->radius;
+fn_8039EBFC(&sphere,(s32)arg1,16);sphere[4]=arg1->radius;
 return fn_80376F40(arg0,(CollSphere*)sphere);
 }
 {f32 z2,y2,x2,z,y,x;
@@ -8744,6 +8748,7 @@ for(i=0;i<12;i++){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
 fn_80378D00(segment,triangle,&distance);
 if(distance<=arg1->radius)return 1;
+#pragma cplusplus reset
 }
 for(i=0;i<12;i+=2){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
