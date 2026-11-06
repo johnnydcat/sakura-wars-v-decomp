@@ -9820,7 +9820,7 @@ fn_802F3974(arg0,0,p);
 }
 
 #pragma push
-#pragma scheduling on
+#pragma global_optimizer off
 void fn_802F5A60(void *a0, void *a1) {
 void fn_802F3974(void *,s32,void *);
 void fn_802D8780(void *,const void *);
