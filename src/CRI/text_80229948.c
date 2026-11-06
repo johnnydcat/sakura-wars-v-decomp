@@ -7908,18 +7908,19 @@ void fn_802371E8(void) {
 
 #pragma use_lmw_stmw on
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
+    extern const s32 lbl_803CC5B8[];
     s32 i;
     s32 j;
-    s32 x;
+    s16 x;
     s32 out1;
     s32 out2;
     s16 state;
-    s16 hist1;
-    s16 hist2;
+    s32 hist1;
+    s32 hist2;
     s16 sample;
     s32 hi;
     s32 lo;
-    u8 b;
+    s32 b;
     u8 *p;
     s16 *out;
     s16 *hist;
@@ -7941,17 +7942,22 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
         statep[0] = (arg_sp8 + state * arg7) & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
-            b = *p++;
+            b = *(s8 *)p++;
             hi = (s8)b >> 4;
-            lo = (s8)(b << 4) >> 4;
+            
             out1 = ((arg4 * hist1 + arg5 * hist2) >> 12) + hi * x;
-            if (out1 < -0x8000) out1 = -0x8000;
-            else if (out1 > 0x7FFF) out1 = 0x7FFF;
+            if ((u32)(out1 + 0x8000) > 0xFFFF) {
+                if (out1 < -0x8000) out1 = -0x8000;
+                else if (out1 > 0x7FFF) out1 = 0x7FFF;
+            }
             hist2 = out1;
             out[0] = out1;
+            lo = lbl_803CC5B8[b & 15];
             out2 = ((arg4 * out1 + arg5 * hist1) >> 12) + lo * x;
-            if (out2 < -0x8000) out2 = -0x8000;
-            else if (out2 > 0x7FFF) out2 = 0x7FFF;
+            if ((u32)(out2 + 0x8000) > 0xFFFF) {
+                if (out2 < -0x8000) out2 = -0x8000;
+                else if (out2 > 0x7FFF) out2 = 0x7FFF;
+            }
             hist1 = out2;
             out[1] = out2;
             out += 2;
@@ -7961,8 +7967,7 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
     hist[1] = hist2;
     return arg1;
 }
-
-#pragma use_lmw_stmw on
+#pragma use_lmw_stmw reset
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
@@ -14400,6 +14405,7 @@ memset(&state->report,0,8);
 #pragma global_optimizer off
 #pragma peephole off
 #pragma opt_propagation off
+#pragma optimization_level 3
 s32 fn_80245E70(s32 *arg0) {
     extern const u8 lbl_803CE0E0[440];
     HookState *state=&lbl_80460E38;
@@ -15464,13 +15470,12 @@ void fn_803459B0(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void fn_8035DAE0(s32,s32);
 #pragma use_lmw_stmw on
 void fn_80248E40(void *arg0, s32 arg1) {
- u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
+ u8 *p; s32 m16,m1,m2,m4,m8,m15; u32 i; s32 a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
- i=0;
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
- while(i<M2C_FIELD(arg0,s8*,2)) {
+ p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ while((s32)i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
  if(m16) fn_803442E0(M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,s32*,0x98));
@@ -32824,9 +32829,9 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
-    addr = base + stride;
     t[4] = 0;
     t[0] = base;
+    addr = base + stride;
     t[1] = count;
     t[2] = stride;
     t[3] = base;
@@ -41368,6 +41373,7 @@ void fn_8028AE84(void *arg0) {
 }
 
 #pragma global_optimizer off
+#pragma opt_dead_code off
 s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  s32 size;
  void fn_8028FE80(void);
@@ -41389,6 +41395,7 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
  M2C_FIELD(arg0,s32 *,0x14)=arg1; return arg1;
 }
+#pragma opt_dead_code reset
 #pragma global_optimizer reset
 s32 fn_8028B004(void *arg0) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
