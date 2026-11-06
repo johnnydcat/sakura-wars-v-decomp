@@ -6987,7 +6987,7 @@ s32 index;
 u8 *table;
 u32 end;
 s32 *p;
-u32 offset,size,b;
+u32 b,size,offset,a;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x68)=count;
 if(!count) return 1;
@@ -7002,12 +7002,12 @@ if(!M2C_FIELD(arg0,s32 *,0x78)) goto fail;
 table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x74),(s32)table,M2C_FIELD(arg0,s32 *,0x68)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x78),(s32)table+M2C_FIELD(arg0,s32 *,0x68)*4,M2C_FIELD(arg0,s32 *,0x68)*4);
-
-size=(((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00))|(((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000));
-offset=(u32)arg1[2]<<24;
-offset=(((u32)arg1[2]<<8)&0xff0000)|(offset&0xff00ffff);
-offset=(((u32)arg1[2]>>8)&0xff00)|(offset&0xffff00ff);
-offset=((u32)arg1[2]>>24)|(offset&0xffffff00);
+a=arg1[1];b=arg1[2];
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
+offset=b<<24;
+offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
+offset=((b>>8)&0xff00)|(offset&0xffff00ff);
+offset=(b>>24)|(offset&0xffffff00);
 p=(s32 *)((u8 *)arg1+offset);
 end=size+(u32)p;
 for(index=0;p && (u32)p<end;) {
@@ -27862,6 +27862,7 @@ M2C_FIELD(arg0,s32*,0x4C)=0;
 }
 #pragma cplusplus reset
 #pragma opt_propagation reset
+#pragma pop
 
 #pragma push
 #pragma dont_inline off
