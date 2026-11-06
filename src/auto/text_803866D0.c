@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct TransformData88418 { u32 unk0; f32 scale; s32 matrix; } TransformData88418;
 
 typedef struct { f32 x, y, z, w; } V4M;
 void fn_803A1240(f32 *, const f32 *, const f32 *);
@@ -17946,28 +17947,24 @@ static inline void fn_803ABC90_remove(VNode *node) {
 #pragma push
 #pragma auto_inline off
 extern "C" void fn_803ABC90(s32 arg0) {
-    s32 next;
-    void *owner;
-
-    owner = M2C_FIELD(arg0, void **, 0x30);
-    while (arg0 != 0) {
-        M2C_FIELD(owner, s32 *, 0x1C)++;
-        if ((M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000) == 0) {
-            if (M2C_FIELD(arg0, s32 *, 0x20) != 0) {
-                fn_803ABC90(M2C_FIELD(arg0, s32 *, 0x20));
-            }
-            arg0 = M2C_FIELD(arg0, s32 *, 0x24);
-        } else {
-            next = M2C_FIELD(arg0, s32 *, 0x24);
-            if (fn_803ABD60((void *) arg0) != 0) {
-                if ((M2C_FIELD(arg0, u32 *, 0x18) & 0x80000000) == 0) {
-                    ((VNode *) arg0)->onRemove();
-                }
-                delete (VNode *) arg0;
-            }
-            arg0 = next;
-        }
-    }
+void *owner;
+s32 next;
+s32 node = arg0;
+owner = M2C_FIELD(arg0, void **, 0x30);
+while (node != 0) {
+M2C_FIELD(owner, s32 *, 0x1C)++;
+if ((M2C_FIELD(node,u32 *,0x18)&0x80000000)==0) {
+if (M2C_FIELD(node,s32 *,0x20)!=0) fn_803ABC90(M2C_FIELD(node,s32 *,0x20));
+node=M2C_FIELD(node,s32 *,0x24);
+} else {
+next=M2C_FIELD(node,s32 *,0x24);
+if(fn_803ABD60((void *)node)!=0) {
+if((M2C_FIELD(node,u32 *,0x18)&0x80000000)==0) ((VNode *)node)->onRemove();
+delete (VNode *)node;
+}
+node=next;
+}
+}
 }
 #pragma pop
 #pragma cplusplus reset
