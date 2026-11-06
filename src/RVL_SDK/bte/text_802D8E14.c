@@ -4790,7 +4790,7 @@ void fn_803006AC(u16 handle, u32 reason) {
 
 void fn_8030083C(u32 handle, u8 *arg1) {
     ConnEntry *fn_80301CC4(u32);
-    void fn_802F178C(u32, u8 *);
+    s32 fn_802F178C(u32, u8 *);
     void fn_802FF3EC(ConnEntry *);
     void fn_802D8D90(void *, s16, s32);
     extern u8 lbl_804DCBA0[], lbl_8041FC90[], lbl_8041FCBC[];
