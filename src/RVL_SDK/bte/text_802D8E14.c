@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteConnectionEvent { u8 address[6]; u8 status; u8 handle; } BteConnectionEvent;
 typedef struct BteLinkOptions { u16 value0, value2, value4, value6; u8 flags, reserved; } BteLinkOptions;
 extern u8 lbl_8041EC48[],lbl_8041EC60[];
 typedef s32 HidSendResult;
