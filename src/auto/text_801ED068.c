@@ -1,5 +1,6 @@
 /* Functions from 0x801ED068 to 0x801EDDF0, found by decomp-toolkit. */
 #include "common.h"
+typedef struct DebugMenuChoices { u8 first[0x30], second[0x58], third[0x18], fourth[0x1B0], fifth[0x70]; } DebugMenuChoices;
 u8 lbl_8044B898[704];
 extern u8 lbl_80408950[];
 extern const char lbl_803C66C8[];
