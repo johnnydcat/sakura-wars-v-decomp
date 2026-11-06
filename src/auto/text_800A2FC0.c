@@ -88,7 +88,13 @@ struct ScriptCommand5720 {
 extern "C" u16 fn_80098F94(void *);
 extern "C" void *fn_8009D604(s32, u16, void *, s32);
 extern "C" M2C_UNK fn_8000ED4C(char *, ...);
+extern "C" void fn_800AF4F4(void *);
+extern "C" void fn_8000ECA8(const void *, ...);
+extern "C" s32 fn_8037D194(void *, s32);
+extern "C" s32 fn_8001167C(s32, s32);
+extern "C" M2C_UNK sprintf(s32, void *, ...);
 #pragma cplusplus reset
+extern const char lbl_803B9168[];
 void *fn_800C7C00(void *, u32);
 extern const f32 lbl_80572010, lbl_80572014, lbl_80572018;
 extern s32 lbl_803ECECC[3];
