@@ -507,12 +507,12 @@ void fn_80294DC0(void *arg0, s16 arg1) {
 }
 
 void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
- M2C_UNK OSRestoreInterrupts(s32);
  s32 OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802939F0(void);
  void *fn_80294050(void*);
  u32 base,end,address;
- s32 level,format;
+ s32 format,level;
  level=OSDisableInterrupts();
  if(!M2C_FIELD(arg0,void**,0)) { OSRestoreInterrupts(level);return; }
  address=(u32)fn_80294050(fn_802939F0());
@@ -578,8 +578,9 @@ s32 fn_80295100(void *arg0) {
         case 2: result=pos-address; break;
         case 1: result=pos-(address>>1); break;
         }
+        p=(void *)(result+1);
         OSRestoreInterrupts(enabled);
-        return result+1;
+        return (s32)p;
     }
     p=M2C_FIELD(arg0,void **,0);
     if(p) pos=(M2C_FIELD(p,u16 *,0xA2)<<16)+M2C_FIELD(p,u16 *,0xA4); else pos=0;
@@ -1018,14 +1019,7 @@ else clamped=ratio;
 value=fn_802158B4(lbl_80574FE8*clamped);
 params[0]=value>>16; params[1]=value;
 params[2]=0; params[3]=0; params[4]=0; params[5]=0; params[6]=0;
-inner=OSDisableInterrupts();
-obj=M2C_FIELD(arg0,void**,0);
-if(obj==NULL) OSRestoreInterrupts(inner);
-else {
-memcpy((u8*)obj+0xCE,params,14);
-M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&~0x20000)|0x10000;
-OSRestoreInterrupts(inner);
-}
+SetVoiceRatioParams(arg0, params);
 } else {
 ratio=farg0*(f32)M2C_FIELD(arg0,s32*,0x18)/lbl_80574FC8;
 inner=OSDisableInterrupts();
@@ -1762,8 +1756,9 @@ count=2;if((s32)wave[2]<=2)count=wave[2];
 voice=fn_8029B220(count,M2C_FIELD(arg1,s32*,0x18),M2C_FIELD(arg1,s32*,0x14),M2C_FIELD(arg1,s32*,0x1C),M2C_FIELD(arg1,s32*,0x20));
 if(!voice)return NULL;
 M2C_FIELD(voice,s32*,0xA8)=M2C_FIELD(arg1,s32*,4);
-volume=(f32)M2C_FIELD(arg1,s32*,8)/lbl_80574FF0;
+volume=(f32)M2C_FIELD(arg1,s32*,8);
 M2C_FIELD(voice,s32*,0xAC)=M2C_FIELD(info,u8*,0x15);
+volume/=lbl_80574FF0;
 volume*=volume;
 volume*=((f32)M2C_FIELD(info,u8*,0x17)/lbl_80574FF0);
 M2C_FIELD(voice,f32*,0x90)=volume;
