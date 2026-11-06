@@ -8927,6 +8927,8 @@ f32 fn_8039E128(f32 farg0) {
     return ((f32) (u32) (*(u32 *)&value & 0x7FFFFFFF) * farg0) / lbl_80575B70;
 }
 
+u64 fn_8039E1AC(u64 seed) { extern u64 lbl_80570BD8; u64 old=lbl_80570BD8; lbl_80570BD8=seed; return old; }
+
 s32 fn_8039E1C8(u32 arg0) {
     extern u64 lbl_80570BD8;
     union {
