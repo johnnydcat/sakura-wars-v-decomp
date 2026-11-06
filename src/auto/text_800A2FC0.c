@@ -26233,6 +26233,7 @@ void *fn_800DCE94(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x74) = fn_800D6754();
     M2C_FIELD(arg0, s32 *, 0x40) = 1;
     M2C_FIELD(arg0, struct Vec3i *, 0x34) = lbl_803ED8F8;
+#undef lbl_803ED8F8
     M2C_FIELD(arg0, s32 *, 0x4C) = 0;
     M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
     M2C_FIELD(arg0, u32 *, 4) &= ~0x30000000;
