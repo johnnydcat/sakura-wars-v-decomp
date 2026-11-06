@@ -2850,9 +2850,9 @@ s32 fn_8022E644(void *arg0) {
     return fn_802355C0(M2C_FIELD(arg0, s32 *, 4));
 }
 
-void fn_8022E64C(void *arg0) {
+s32 fn_8022E64C(void *arg0) {
     M2C_UNK fn_8023562C(s32);
-    fn_8023562C(M2C_FIELD(arg0, s32 *, 4));
+    return fn_8023562C(M2C_FIELD(arg0, s32 *, 4));
 }
 
 s32 fn_8022E654(void *arg0) {
@@ -24272,12 +24272,13 @@ s32 major,minor;
 if(!fn_80282818(arg0,&sp60))sp60=0;
 if(sp60){
 if(!fn_80282A24(arg0,&sp58,&sp54)){sp58=0;sp54=0;}
-major=sp58;minor=sp54;
+major=sp58;
 M2C_FIELD(arg1,s32*,4)=major;
+minor=sp54;
 M2C_FIELD(arg1,s32*,8)=minor;
-version=minor+major*100;
+audio=minor+major*100;
 if(!fn_80282B68(arg0,&sp5c))sp5c=0;
-if(version<110)sp5c=-sp5c;
+if(audio<110)sp5c=-sp5c;
 M2C_FIELD(arg1,s32*,12)=sp5c;
 value=fn_80282A48(arg0,&sp44)==0?-1:sp44;
 M2C_FIELD(arg1,s32*,16)=value;
@@ -24307,14 +24308,18 @@ M2C_FIELD(arg1,s32*,60)=value;
 if(fn_802829DC(arg0,0xBF,&sp20)&&sp20)value=0xBF;else value=0;
 M2C_FIELD(arg1,s32*,64)=value;
 id=0xC0;
-do{if(fn_802829DC(arg0,(u8)id,&sp1c)&&sp1c)goto foundAudio;}while(++id<=0xDF);
+loopAudio:
+if(fn_802829DC(arg0,(u8)id,&sp1c)&&sp1c){}else{
+if(++id<=0xDF)goto loopAudio;
 id=0;
-foundAudio:
+}
 M2C_FIELD(arg1,s32*,68)=id;
 id=0xE0;
-do{if(fn_802829DC(arg0,(u8)id,&sp18)&&sp18)goto foundVideo;}while(++id<=0xEF);
+loopVideo:
+if(fn_802829DC(arg0,(u8)id,&sp18)&&sp18){}else{
+if(++id<=0xEF)goto loopVideo;
 id=0;
-foundVideo:
+}
 audio=M2C_FIELD(arg1,s32*,68);
 M2C_FIELD(arg1,s32*,72)=id;
 if(audio){
