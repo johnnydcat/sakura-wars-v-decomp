@@ -24760,6 +24760,13 @@ void fn_802783C8(void *arg0, void *arg1, s32 arg2) {
     M2C_FIELD(state, s32 *, 4) = mode;
 }
 
+static inline s32 IsTimeUp_80278088(void *arg0, s32 *busy, s32 *tm) {
+    s32 fn_80286470(s32, s32, s32, s32);
+    if (M2C_FIELD(arg0, s32 *, 0x2678) < 0) return 0;
+    if (*busy != 0) return 0;
+    return fn_80286470(M2C_FIELD(arg0, s32 *, 0x2678), M2C_FIELD(arg0, s32 *, 0x267C), tm[9], tm[10]) == 0;
+}
+
 s32 fn_80278488(void *arg0, s32 arg1, s32 *arg2) {
     s32 fn_8027E748(s32, s32);
     s32 fn_802574C8(s32, s32, s32);
