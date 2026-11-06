@@ -1905,6 +1905,14 @@ s32 fn_801E5A6C(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" s32 fn_801E5A74(s32 a0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    return 0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus off
+
+#pragma cplusplus on
 extern "C" void fn_801E5DB8(SlotOwner *arg0, s32 arg1) {
     VChild **slot;
     s32 zero;
@@ -3740,7 +3748,6 @@ extern "C" s32 fn_801ECC70(void *arg0) {
     char *dst;
     VChild *c;
     s32 w, h;
-    char ch;
 
     data = M2C_FIELD(fn_801F0678(M2C_FIELD(arg0, void **, 0xB4)), s32 *, 0x48);
     if (data == 0) goto fail;
@@ -3768,8 +3775,7 @@ extern "C" s32 fn_801ECC70(void *arg0) {
     }
     if (reader == NULL) goto fail;
     slot = (u8 *)arg0;
-    i = 0;
-    do {
+    for (i = 0; i < 0x36; i++, slot += 0x10) {
         p = fn_8000D760(0xA0);
         if (p != NULL) {
             p = fn_800B9868(p, 1, 1);
@@ -3787,16 +3793,16 @@ extern "C" s32 fn_801ECC70(void *arg0) {
         dst = fn_80010E2C(fn_80381440(src) + 1, 0);
         M2C_FIELD(slot, char **, 0x100) = dst;
         if (dst == NULL) goto fail;
-        while ((ch = *src) != 0) {
-            if (ch != '\r' && ch != '\n') {
-                *dst++ = ch;
-            }
-            src++;
+        goto check;
+    copy:
+        if (*src != '\r' && *src != '\n') {
+            *dst++ = *src;
         }
-        i++;
+        src++;
+    check:
+        if (*src != 0) goto copy;
         *dst = 0;
-        slot += 0x10;
-    } while (i < 0x36);
+    }
     if (reader != NULL) {
         fn_8000D810(reader);
     }
