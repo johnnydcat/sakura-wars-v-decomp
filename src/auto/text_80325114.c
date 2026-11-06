@@ -2,6 +2,12 @@
 #include "common.h"
 typedef struct { u32 a, b, c, d; } Resource80326;
 typedef struct { u32 words[12]; } MatrixWords8032;
+static inline f32 ByteFloat8032(u8 value, const f64 *bias) {
+    union { f64 d; struct { u32 hi, lo; } w; } convert;
+    convert.w.lo = value;
+    convert.w.hi = 0x43300000;
+    return (f32)(convert.d - *bias);
+}
 typedef struct { u8 pad[0x50]; u8 b7:1; u8 b6:1; u8 rest:6; } Flags8032;
 #pragma cplusplus on
 extern "C" s32 fn_803427D0(s32,s32);
@@ -1490,7 +1496,7 @@ void fn_80346300(void*,void*,f32,f32,f32);
 extern const f32 lbl_803D8478[];
 f32 m2[12], m1[12], rot[12];
 Pair32 scale;
-f32 alpha;
+f32 alpha, a;
 s32 changed, saved;
 void *node;
 const f32 *constants = lbl_803D8478;
@@ -1514,26 +1520,27 @@ else if ((M2C_FIELD(arg1,u8*,0x50)>>7)&1) {
 M2C_FIELD(arg0,MatrixWords8032*,0x84)=M2C_FIELD(arg0,MatrixWords8032*,0x54);
 } else fn_80345F70((u8*)arg1+4,(u8*)arg0+0x54,(u8*)arg0+0x84);
 if (((M2C_FIELD(arg1,u8*,0x50)>>6)&1) && M2C_FIELD(arg0,s32*,0xC))
-M2C_FIELD(arg0,u8*,0xCE)=(s32)((f32)M2C_FIELD(arg0,u8*,0xCD)*M2C_FIELD(arg1,f32*,0x4C));
+M2C_FIELD(arg0,u8*,0xCE)=(s32)(M2C_FIELD(arg1,f32*,0x4C)*(f32)M2C_FIELD(arg0,u8*,0xCD));
 else M2C_FIELD(arg0,u8*,0xCE)=M2C_FIELD(arg0,u8*,0xCD);
 changed=0;
 alpha=M2C_FIELD(arg1,f32*,0x4C);
-saved=(M2C_FIELD(arg1,u8*,0x50)&0x40)!=0;
+saved=((Flags8032*)arg1)->b6 != 0;
 if ((M2C_FIELD(arg0,u8*,0xCF)&2) && M2C_FIELD(arg0,u8*,0xCD)!=255) changed=1;
 if(changed) {
-M2C_FIELD(arg1,u8*,0x50)|=0x40;
-M2C_FIELD(arg1,f32*,0x4C)=constants[3]*(alpha*(f32)M2C_FIELD(arg0,u8*,0xCD));
+a = (f32)M2C_FIELD(arg0,u8*,0xCD);
+((Flags8032*)arg1)->b6=1;
+M2C_FIELD(arg1,f32*,0x4C)=constants[3]*(alpha*a);
 }
 node=M2C_FIELD(arg0,void**,0x14);
 while(node!=(u8*)arg0+0x14) {
 #pragma cplusplus on
-((VNode8032A*)((u8*)node-4))->s4((s32)arg1);
+((Handler*)((u8*)node-4))->v2((s32)arg1);
 #pragma cplusplus off
 node=M2C_FIELD(node,void**,0);
 }
 if(changed) {
 M2C_FIELD(arg1,f32*,0x4C)=alpha;
-M2C_FIELD(arg1,u8*,0x50)=(M2C_FIELD(arg1,u8*,0x50)&~0x40)|((saved<<6)&0x40);
+((Flags8032*)arg1)->b6=saved;
 }
 }
 #pragma cplusplus on
