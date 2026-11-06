@@ -2447,13 +2447,16 @@ void fn_802CA290(u8 chan, u8 *data, void *out) {
 
 #pragma global_optimizer off
 void fn_802CAD90(u8 arg0,u8 *arg1,void *arg2) {
-void fn_802C9480(s32,void**,u8,void*,s32);
+void fn_802C9480(u8,void**,u8,void*,s32);
 void fn_802CC4E0(s32,void*,s32,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
+u16 buttons;
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-M2C_FIELD(arg2,u16*,0)=((arg1[2]<<8)|arg1[1])&0x9F1F;
+buttons=arg1[1];
+buttons|=arg1[2]<<8;
+M2C_FIELD(arg2,u16*,0)=buttons&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
@@ -2477,7 +2480,7 @@ void fn_802CB250(s32 arg0,u8 *arg1,void *arg2) {
  fn_802CC4E0(arg0,arg1+1,0x15,0);
  if(M2C_FIELD(p,s32*,0x840)) {
   if(p[0x8C1]==4) fn_802CA070(arg0,&sp8,(u8)M2C_FIELD(p,u32*,0x8B8),arg1+1,0x15);
-  if(fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,0x15)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
+  if(fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,0x15)==0 && M2C_FIELD(arg2,s8*,0x29)==0) M2C_FIELD(arg2,s8*,0x29)=-7;
  }
 }
 
@@ -3130,28 +3133,28 @@ void fn_802D11F0(u8 *dev) {
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
     u8 *base = lbl_804AA480;
     M2C_UNK level;
-    u8 **e;
     s32 i;
 
+#define ENT(n) ((u8 **)(base + 0x1C + (n) * 0xC))
     level = OSDisableInterrupts();
     for (i = 0; i < 6; i++) {
-        if (fn_8021864C(*(u8 **)(base + 0x1C + i * 0xC) + 0x40, dev + 0x40, 6) == 0) {
-            e = (u8 **)(base + 0x1C + i * 0xC);
-            if (fn_8021864C(**(u8 ***)(base + 0x14) + 0x40, e[0] + 0x40, 6) != 0) {
-                ((u8 **)e[1])[2] = e[2];
-                if (fn_8021864C(**(u8 ***)(base + 0x18) + 0x40, e[0] + 0x40, 6) == 0) {
-                    *(u8 **)(base + 0x18) = e[1];
+        if (fn_8021864C(ENT(i)[0] + 0x40, dev + 0x40, 6) == 0) {
+            if (fn_8021864C(**(u8 ***)(base + 0x14) + 0x40, ENT(i)[0] + 0x40, 6) != 0) {
+                ((u8 **)ENT(i)[1])[2] = ENT(i)[2];
+                if (fn_8021864C(**(u8 ***)(base + 0x18) + 0x40, ENT(i)[0] + 0x40, 6) == 0) {
+                    *(u8 **)(base + 0x18) = ENT(i)[1];
                 } else {
-                    ((u8 **)e[2])[1] = e[1];
+                    ((u8 **)ENT(i)[2])[1] = ENT(i)[1];
                 }
-                e[2] = *(u8 **)(base + 0x14);
-                (*(u8 ***)(base + 0x14))[1] = (u8 *)e;
-                *(u8 ***)(base + 0x14) = e;
-                e[1] = NULL;
+                ENT(i)[2] = *(u8 **)(base + 0x14);
+                (*(u8 ***)(base + 0x14))[1] = (u8 *)ENT(i);
+                *(u8 ***)(base + 0x14) = ENT(i);
+                ENT(i)[1] = NULL;
             }
             break;
         }
     }
+#undef ENT
     OSRestoreInterrupts(level);
 }
 
