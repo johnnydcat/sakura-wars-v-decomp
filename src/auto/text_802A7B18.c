@@ -1,5 +1,8 @@
 /* Functions from 0x802A7B18 to 0x802ABE50, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
+#pragma cplusplus reset
 typedef struct StreamPair92E0 { u32 a,b; } StreamPair92E0;
 typedef struct StreamChannel92E0 { u8 *data; s32 w4,w8,wC,w10,w14,w18,w1C,w20; u16 s24,s26,s28,s2A,s2C,s2E,s30; } StreamChannel92E0;
 #pragma push
@@ -2053,6 +2056,15 @@ void fn_802AB720(s32 arg0) {
     void fn_802AA710(void *);
     fn_802AA710((void *)arg0);
 }
+
+#pragma push
+#pragma dont_inline on
+#pragma cplusplus on
+extern "C" M2C_UNK fn_802AB730(s32 arg0) {
+return ((M2C_UNK (**)(s32))(*(u32*)arg0))[4](arg0);
+}
+#pragma cplusplus reset
+#pragma pop
 
 u8 fn_802AB740(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x107);
