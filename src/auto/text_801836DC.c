@@ -21938,8 +21938,8 @@ extern "C" void fn_801CCB74(void *arg0) {
         M2C_FIELD(arg0, u32 *, 0x48) = fn_8037A468(M2C_FIELD(arg0, void **, 0x38));
         if (M2C_FIELD(arg0, u32 *, 0x4C) != 0 && M2C_FIELD(arg0, u32 *, 0x48) > M2C_FIELD(arg0, u32 *, 0x4C)) {
             fn_8000ED4C(lbl_803C4978 + 0x96);
-            M2C_FIELD(arg0, s32 *, 0x44) = 0;
             M2C_FIELD(arg0, u32 *, 4) |= 0x40000000;
+            M2C_FIELD(arg0, s32 *, 0x44) = 0;
             break;
         }
         M2C_FIELD(arg0, s32 *, 0x44) += 1;
@@ -21968,8 +21968,8 @@ extern "C" void fn_801CCB74(void *arg0) {
         if (flag != 0) {
             break;
         }
-        owned = M2C_FIELD(arg0, DelObjC **, 0x38);
         M2C_FIELD(arg0, u32 *, 4) &= ~0x40000000;
+        owned = M2C_FIELD(arg0, DelObjC **, 0x38);
         if (owned != NULL) {
             delete owned;
             M2C_FIELD(arg0, void **, 0x38) = NULL;
