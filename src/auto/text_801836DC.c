@@ -1,11 +1,7 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-#pragma cplusplus on
-extern "C" { static inline bool Input_HasMask(void *input, u32 mask) {
-    return (M2C_FIELD(input, u32 *, 0x84) & mask) != 0;
-} }
-#pragma cplusplus reset
+
 typedef void ActorUpdateReturn;
 extern s8 lbl_8056FFD8;
 extern s32 lbl_8056FFE0[2];
@@ -5673,7 +5669,7 @@ extern "C" void fn_801974BC(void *arg0) {
     if (M2C_FIELD(arg0, void **, 0x68) != NULL) {
         ((ActorVt *) M2C_FIELD(arg0, void **, 0x68))->v03();
     }
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    M2C_FIELD(arg0, void **, 0x68) = NULL;
     M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) = 0;
     M2C_FIELD(lbl_8056FFBC, u32 *, 0xD40) = 0;
     fn_801B8538(M2C_FIELD(arg0, s32 *, 0x4C));
