@@ -2185,6 +2185,7 @@ end_3:;
  return 0;
 }
 
+#pragma dont_inline off
 #pragma global_optimizer on
 #pragma cplusplus on
 extern "C" void fn_8029D860(void *arg0, void *obj, u32 cmd, s32 a, s32 value) {
@@ -2235,15 +2236,15 @@ case 0xd9: seq[0x7b]=a; break;
 case 0xda: seq[0x7c]=a; break;
 case 0xde: seq[0x7d]=a; break;
 case 0xdb: seq[0x7a]=a; break;
-case 0xd6: if(lbl_80570190){s16 *p; if(a<32)p=(s16*)fn_802A01D0(snd,a);else if(a<48)p=(s16*)fn_802A2100(obj,a-32);else p=0; {s32 index=a>=32?a-32:a>=16?a-16:a;char *name=a>=32?lbl_8056F5B8:a>=16?lbl_8056F5BC:lbl_8056F5C0;OSReport(lbl_80415A08,snd,M2C_FIELD(obj,u8*,0x4),name,index,a,*p);}} break;
-case 0x88: snd=(void*)fn_802A0080((s32)snd,a);if(snd!=0 && snd!=obj){fn_802A1450(snd);fn_802A1420((s32)snd,M2C_FIELD(seq,s32*,0x0),value);fn_802A1430((s32)snd);} break;
+case 0xd6: if(lbl_80570190){s16 *p; p=SeqCommandRegister(snd,obj,a); {s32 index=a>=32?a-32:a>=16?a-16:a;char *name;if(a>=32)name=lbl_8056F5B8;else if(a>=16)name=lbl_8056F5BC;else name=lbl_8056F5C0;OSReport(lbl_80415A08,snd,M2C_FIELD(obj,u8*,0x4),name,index,a,*p);}} break;
+case 0x88: {void *child=(void*)fn_802A0080((s32)snd,a);if(child!=0 && child!=obj){fn_802A1450(child);fn_802A1420((s32)child,M2C_FIELD(seq,s32*,0x0),value);fn_802A1430((s32)child);}} break;
 case 0x89: M2C_FIELD(seq,u8**,0x4)=M2C_FIELD(seq,u8**,0x0)+a; break;
 case 0x8a: if(seq[0x24]<3){u8 *p=seq+seq[0x24]*8;M2C_FIELD(p,u32*,0x10)=M2C_FIELD(seq,u32*,0x4);M2C_FIELD(p,u8*,0xc)=0;seq[0x24]++;M2C_FIELD(seq,u8**,0x4)=M2C_FIELD(seq,u8**,0x0)+a;} break;
 case 0xfd: {u8 *p=0;while(seq[0x24]){u8 *q;seq[0x24]--;q=seq+seq[0x24]*8;if(!M2C_FIELD(q,u8*,0xc)){p=q+12;break;}}if(p)M2C_FIELD(seq,u32*,0x4)=M2C_FIELD(p,u32*,0x4);} break;
 case 0xd4: if(seq[0x24]<3){u8 *p=seq+seq[0x24]*8;M2C_FIELD(p,u32*,0x10)=M2C_FIELD(seq,u32*,0x4);M2C_FIELD(p,u8*,0xd)=a;M2C_FIELD(p,u8*,0xc)=1;seq[0x24]++;} break;
 case 0xfc: if(seq[0x24]){u8 *p;s32 i=seq[0x24]-1;p=seq+i*8;if(M2C_FIELD(p,u8*,0xc)){u8 n=M2C_FIELD(p,u8*,0xd);if(n && --n==0)seq[0x24]=i;else{M2C_FIELD(p,u8*,0xd)=n;M2C_FIELD(seq,u32*,0x4)=M2C_FIELD(p,u32*,0x10);}}} break;}}
 else if(cmd<=65535){s32 op=cmd&255;s16 *p=0;
-if((cmd&0xF0)==0x80 || (cmd&0xF0)==0x90){if(a<32)p=(s16*)fn_802A01D0(snd,a);else if(a<48)p=(s16*)fn_802A2100(obj,a-32);else p=0;if(p==0)return;}
+if((cmd&0xF0)==0x80 || (cmd&0xF0)==0x90){p=SeqCommandRegister(snd,obj,a);if(p==0)return;}
 switch(op){
 case 0x80:*p=value;break;
 case 0x81:*p+=value;break;
@@ -2251,22 +2252,23 @@ case 0x82:*p-=value;break;
 case 0x83:*p*=value;break;
 case 0x84:if(value)*p/=value;break;
 case 0x85:if(value>=0)*p<<=value;else *p>>=-value;break;
-case 0x86:{s32 neg=0; s32 n;if(value<0){neg=1;value=(s16)-value;}n=fn_802AFB40();n=(n*(value+1))>>16;if(neg)n=-n;*p=n;break;}
+case 0x86:{s32 n;s32 neg=0;if(value<0){neg=1;value=(s16)-value;}n=fn_802AFB40();n*=value+1;n>>=16;if(neg)n=-n;*p=n;break;}
 case 0x87:*p&=value;break;
 case 0x88:*p|=value;break;
 case 0x89:*p^=value;break;
 case 0x8A:*p=~(u16)value;break;
 case 0x8B:if(value)*p%=value;break;
-case 0x90:seq[8]=*p==value;break;
-case 0x91:seq[8]=*p>=value;break;
-case 0x92:seq[8]=*p>value;break;
-case 0x93:seq[8]=*p<=value;break;
-case 0x94:seq[8]=*p<value;break;
-case 0x95:seq[8]=*p!=value;break;
+case 0x90:M2C_FIELD(seq,bool*,8)=*p==value;break;
+case 0x91:M2C_FIELD(seq,bool*,8)=*p>=value;break;
+case 0x92:M2C_FIELD(seq,bool*,8)=*p>value;break;
+case 0x93:M2C_FIELD(seq,bool*,8)=*p<=value;break;
+case 0x94:M2C_FIELD(seq,bool*,8)=*p<value;break;
+case 0x95:M2C_FIELD(seq,bool*,8)=*p!=value;break;
 case 0xE0:fn_8029FE20(snd,(u16)a,obj);break;
 }}}
 #pragma cplusplus reset
 #pragma global_optimizer reset
+#pragma dont_inline reset
 
 #pragma global_optimizer reset
 #pragma cplusplus reset
