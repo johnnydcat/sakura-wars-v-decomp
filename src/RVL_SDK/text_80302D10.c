@@ -11761,3 +11761,7 @@ void fn_80317BA0(void) {
     extern void *__cpReg;
     M2C_FIELD(__cpReg, s16 *, 4) = 4;
 }
+static u8 lbl_804E5EE0[0x8C];
+static u8 lbl_804E5F6C[0xD4];
+static u8 lbl_804E6040[0x80];
+static u8 lbl_804E60C0[0x80];
