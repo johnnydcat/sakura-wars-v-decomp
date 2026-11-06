@@ -1789,7 +1789,7 @@ u8 *fn_802E369C(void) {
 
 #pragma pop
 
-void fn_802E3AF8(void) {
+void fn_802E3AF8(void *arg0) {
 
 }
 
