@@ -25947,7 +25947,7 @@ void fn_8026B920(void *arg0) {
 
 void fn_8026B930(void *arg0, s32 arg1) {
     void fn_8026BE60();
-    M2C_UNK fn_8026BCBC();
+    void fn_8026BCBC();
 
     if (arg1 < 0) {
         fn_8026BE60(arg0, -arg1);
@@ -26000,7 +26000,7 @@ for(j=0;j<64;j++) *--src=*dst++;
 }
 #pragma use_lmw_stmw reset
 
-M2C_UNK fn_8026BCBC(void *arg0, s32 arg1) {
+void fn_8026BCBC(void *arg0, s32 arg1) {
     extern s16 lbl_80474160[];
     u32 *p;
     s16 *q;
