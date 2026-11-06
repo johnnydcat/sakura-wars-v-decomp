@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteLinkReport { u16 first, second, count; u8 links[24]; } BteLinkReport;
 typedef struct BtmEvent0630 { u8 status; u8 reason; u8 mode; u8 address[6]; } BtmEvent0630;
 extern char lbl_8041B9BC[];
 typedef struct BteChannel6748 { u8 active; u8 pad1[3]; u32 unk4; struct BteChannel6748 *next, *prev; void *owner; u16 id; u8 pad16[0x12]; struct BteChannel6748 *self; u8 pad2C[8]; u8 unk34; u8 pad35[2]; u8 unk37; u16 unk38, unk3A, unk3C; u8 pad3E[3]; u8 unk41; u8 pad42[2]; u32 unk44, unk48, unk4C; s32 unk50, unk54; u8 pad58; u8 unk59; u8 pad5A[2]; u32 unk5C, unk60, unk64; s32 unk68, unk6C; u8 pad70[12]; } BteChannel6748;
