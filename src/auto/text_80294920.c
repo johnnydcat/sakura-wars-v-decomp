@@ -496,16 +496,13 @@ void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802939F0(void);
  void *fn_80294050(void*);
- u32 base;
- void *voice;
- s32 level;
- u32 end,address;
+ u32 base,end,address;
  s32 format;
- voice=arg0;
- level=OSDisableInterrupts();
- if(!M2C_FIELD(voice,void**,0)) { OSRestoreInterrupts(level);return; }
+ u32 level;
+ level=(u32)OSDisableInterrupts();
+ if(!M2C_FIELD(arg0,void**,0)) { OSRestoreInterrupts(level);return; }
  address=(u32)fn_80294050(fn_802939F0());
- format=M2C_FIELD(voice,s32*,0x14);
+ format=M2C_FIELD(arg0,s32*,0x14);
  if(address) address+=0x80000000;
  base=0;
  switch(format) {
@@ -514,9 +511,9 @@ void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  case 1: base=address>>1;break;
  }
  end=CalcField9E(format,arg1,arg2);
- SetVoiceAddress(voice,base);
- SetField9E(voice,end);
- SetField96(voice,0);
+ SetVoiceAddress(arg0,base);
+ SetField9E(arg0,end);
+ SetField96(arg0,0);
  OSRestoreInterrupts(level);
 }
 
@@ -1211,16 +1208,16 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
 #pragma global_optimizer off
 #pragma opt_common_subs off
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_80296DE0(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
-    s16 var_r6;
     s32 temp_r0_2;
-    u16 start;
     s32 temp_r4_2;
     s32 var_r0;
     s32 var_r4;
+    s16 var_r6;
     u16 temp_r7;
     s16 temp_r0;
     void *temp_r4;
@@ -1257,8 +1254,7 @@ void fn_80296DE0(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0,void **,0),s16 *,0x94) = var_r6;
     }
     temp_r6 = M2C_FIELD(arg0,void **,0);
-    start=M2C_FIELD(arg0,u16 *,8);
-    temp_r0_2 = start + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60);
+    temp_r0_2 = M2C_FIELD(arg0,u16 *,8) + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60);
     if (temp_r0_2 < 0) {
         M2C_FIELD(temp_r6,s16 *,0x94) = (s16) (-(s32) M2C_FIELD(arg0,u16 *,8) / 96);
     } else if (temp_r0_2 > 0xFFFF) {
