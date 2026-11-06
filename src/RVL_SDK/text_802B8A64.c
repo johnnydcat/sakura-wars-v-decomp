@@ -340,6 +340,23 @@ static inline void WudPush802C(u8 *p, WudCommand7200 cmd) {
     p[0x161] = pos == end ? 0 : pos + 1;
     OSRestoreInterrupts(level);
 }
+static inline void WudPushPtr802C(u8 *p, WudCommand7200 *cmd) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
+    s32 level = OSDisableInterrupts();
+    s32 pos, end;
+    if ((u32)(*(s32 *)(p + 0x168) - 1) == (u32)WudQueueCount802C(p)) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    memset(*(u8 **)(p + 0x164) + (s8)p[0x161] * 0x30, 0, 0x30);
+    memcpy(*(u8 **)(p + 0x164) + (s8)p[0x161] * 0x30, cmd, 0x30);
+    pos = (s8)p[0x161];
+    end = *(s32 *)(p + 0x168) - 1;
+    p[0x161] = pos == end ? 0 : pos + 1;
+    OSRestoreInterrupts(level);
+}
 static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback)(s32, s32)) {
     WudCommand7200 cmd;
     cmd.command = command;
