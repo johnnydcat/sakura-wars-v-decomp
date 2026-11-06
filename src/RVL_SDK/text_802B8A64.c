@@ -5689,31 +5689,28 @@ void fn_802D7630(void *arg0, s32 arg1) {
     s32 hi;
     s32 type;
     u16 *m = (u16 *)arg1;
+    u16 ev = m[0];
     u8 *p = (u8 *)m + m[2] + 8;
-    if (m[0] == 0x2100) type = 2;
-    else if (m[0] == 0x2200) type = 3;
-    else if (m[0] == 0x2000) type = 0;
-    if (m[0] == 0x2100 && m[1] > M2C_FIELD(b = lbl_804D89B0, u16 *, 0x7E)) {
+    if (ev == 0x2100) type = 2;
+    else if (ev == 0x2200) type = 3;
+    else if (ev == 0x2000) type = 0;
+    if (ev == 0x2100 && m[1] > M2C_FIELD(b = lbl_804D89B0, u16 *, 0x7E)) {
         h = ((u16)(p[0] + ((p[1] << 8) & 0xFF00)) & 0xCFFF) | 0x1000;
         p += 2;
         hi = h >> 8;
         while (m[1] > M2C_FIELD(b, u16 *, 0x7E)) {
-            u8 *q;
             fn_802D82B0(type, p, M2C_FIELD(b, u16 *, 0x7E), m);
             m[2] += M2C_FIELD(b, u16 *, 0x7C);
-            q = (u8 *)m + m[2];
-            p = q + 10;
-            m[1] -= M2C_FIELD(b, u16 *, 0x7C);
-            q[8] = h;
-            q[9] = hi;
+            p = (u8 *)m + m[2] + 8;
+            m[1] = m[1] - M2C_FIELD(b, u16 *, 0x7C);
+            *p++ = h;
+            *p++ = hi;
             if (m[1] > M2C_FIELD(b, u16 *, 0x7E)) {
-                p[0] = M2C_FIELD(b, u16 *, 0x7C);
-                p[1] = M2C_FIELD(b, u16 *, 0x7C) >> 8;
-                p += 2;
+                *p++ = M2C_FIELD(b, u16 *, 0x7C);
+                *p++ = M2C_FIELD(b, u16 *, 0x7C) >> 8;
             } else {
-                p[0] = m[1] - 4;
-                p[1] = (m[1] - 4) >> 8;
-                p += 2;
+                *p++ = m[1] - 4;
+                *p++ = (m[1] - 4) >> 8;
             }
             if (m[3] != 0 && --m[3] == 0) {
                 m[0] = 0x1900;
