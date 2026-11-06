@@ -538,6 +538,16 @@ void fn_802DB968(void) {
     }
 }
 
+void fn_802DBD14(void) {
+    s16 *fn_802D5A20(s32);
+    M2C_UNK fn_802D92C0(s32);
+    s16 *p = fn_802D5A20(8);
+    if (p) {
+        *p = 0x10C;
+        fn_802D92C0((s32)p);
+    }
+}
+
 s32 fn_802DBD4C(u16 *arg0) {
     s32 i;
     for (i = 0; i < 2; i++) {
