@@ -3,7 +3,7 @@
 
 extern u8 lbl_803E8C10[];
 static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
-static inline u8 *ChunkNext(u8 *p) { u32 offset=ChunkSwap32(M2C_FIELD(p,u32*,8));u32 size=ChunkSwap32(M2C_FIELD(p,u32*,4));return (offset+p)+size; }
+static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+(offset+p); }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
 #pragma cplusplus on
@@ -237,7 +237,6 @@ void fn_8007D070(void *arg0) {
 
 #pragma dont_inline off
 #pragma auto_inline off
-#pragma global_optimizer on
 void fn_8007D0B8(void *obj){
 void *fn_8001787C(s32);void *fn_8000D760(s32);void *fn_80010E2C(s32,s32);void *fn_80077FA8(void*);
 void *fn_8007747C(void*,void*,s32,s32,s32,s32);void *fn_800AC25C(void*,void*,void*);void *fn_800AE3C4(void*,void*,void*,void*);
@@ -423,7 +422,6 @@ M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 }
 #pragma auto_inline reset
 #pragma dont_inline reset
-#pragma global_optimizer reset
 
 void fn_8007DF10(void *arg0) {
     void *fn_8001787C(s32);
