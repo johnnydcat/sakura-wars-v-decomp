@@ -24604,6 +24604,8 @@ extern "C" void fn_8011A8CC(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
 }
 
+#pragma push
+#pragma global_optimizer off
 extern "C" void fn_8011AA04(void *arg0) {
  extern const f32 lbl_805728D4;
  s32 fn_801B4334(s32,s32);
@@ -24641,6 +24643,7 @@ extern "C" void fn_8011AA04(void *arg0) {
  }
  }
 }
+#pragma pop
 
 #pragma cplusplus reset
 void fn_8011AB38(void *arg0) {
@@ -40878,10 +40881,11 @@ void fn_8013DBF8(void *arg0, s32 arg1) {
         }
         break;
     case 16: {
-        f32 z = M2C_FIELD(arg0, f32 *, 0xC4) + lbl_80572E20;
-        f32 x = M2C_FIELD(arg0, f32 *, 0xBC) + lbl_80572E20;
-        f32 y = M2C_FIELD(arg0, f32 *, 0xC0) + lbl_80572E24;
-        f32 w = lbl_80572E28;
+        f32 x, z, y, w;
+        z = M2C_FIELD(arg0, f32 *, 0xC4) + lbl_80572E20;
+        x = M2C_FIELD(arg0, f32 *, 0xBC) + lbl_80572E20;
+        y = M2C_FIELD(arg0, f32 *, 0xC0) + lbl_80572E24;
+        w = lbl_80572E28;
         M2C_FIELD(arg0, f32 *, 0xBC) = x;
         M2C_FIELD(arg0, f32 *, 0xC4) = z;
         M2C_FIELD(arg0, f32 *, 0xC0) = y;
