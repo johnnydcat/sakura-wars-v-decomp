@@ -3123,7 +3123,6 @@ void fn_800F41DC(void *arg0) {
  s32 var_r0;
  s32 var_r4;
  u32 temp_r3;
- u32 masked;
  void *temp_r5;
  void *var_r3;
  void *temp_r30;
@@ -3134,10 +3133,7 @@ void fn_800F41DC(void *arg0) {
  case 0:
   if(M2C_FIELD(arg0,f32*,0x68)>=lbl_80572410) {
    if(lbl_8056FF40==0 || fn_80188764()==0) var_r0=0;
-   else {
-    masked=M2C_FIELD(lbl_8056FF40,u32*,0x84)&0x00200020;
-    var_r0=masked!=0;
-   }
+   else var_r0=!!(M2C_FIELD(lbl_8056FF40,u32*,0x84)&0x00200020);
    if(var_r0!=0) {
     M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),f32*,0x1c8)=fn_8036AF70(M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x1a8));
     fn_801B3A84((s32)M2C_FIELD(arg0,void**,0x4c),0x45);
@@ -3171,10 +3167,7 @@ void fn_800F41DC(void *arg0) {
   M2C_FIELD(arg0,s32*,0x64)++;
  case 1:
   if(lbl_8056FF40==0 || fn_80188764()==0) var_r0=0;
-  else {
-   masked=M2C_FIELD(lbl_8056FF40,u32*,0x84)&0x00200020;
-   var_r0=masked!=0;
-  }
+  else var_r0=!!(M2C_FIELD(lbl_8056FF40,u32*,0x84)&0x00200020);
   if(var_r0!=0) {
    fn_801B3A84((s32)M2C_FIELD(arg0,void**,0x4c),0x2711);
    M2C_FIELD(arg0,s32*,0x64)++;
@@ -6324,7 +6317,7 @@ M2C_UNK fn_801B3040(void*,s32,s32);
 extern const f32 lbl_80572450,lbl_8057245C,lbl_80572460;
 extern M2C_UNK lbl_8056FF88; extern void *lbl_8056FF68;
 s32 choice;
-void *table,*owner,*p,*entry,*effect; s32 amount,value;
+void *p,*owner,*table,*entry,*effect; s32 amount,value;
 u32 index; f32 delta;
 fn_80199718(arg0);
 switch(M2C_FIELD(arg0,s32*,0x70)){
@@ -6354,9 +6347,10 @@ fn_801C0774(M2C_FIELD(arg0,void**,0x78));
 fn_801B6AC4(M2C_FIELD(M2C_FIELD(arg0,void**,0x78),void**,0x464));
 p=M2C_FIELD(arg0,void**,0x4C);M2C_FIELD(p,u32*,0xA4)|=1;
 p=M2C_FIELD(arg0,void**,0x4C);fn_801BFED8(p,M2C_FIELD(p,s16*,0x7E));
-table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 p=M2C_FIELD(arg0,void**,0x4C);
-M2C_FIELD(p,f32*,0x3DC)+=(f32)-M2C_FIELD(table,s16*,0x250);
+table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+delta=(f32)-M2C_FIELD(table,s16*,0x250);
+M2C_FIELD(p,f32*,0x3DC)+=delta;
 fn_801C0774(M2C_FIELD(arg0,void**,0x4C));
 if(!(M2C_FIELD(arg0,u32*,0x48)&0x11)){
 p=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x9C):NULL;
