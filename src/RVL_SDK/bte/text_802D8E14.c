@@ -1889,7 +1889,10 @@ case 7:name=msg+0x1ac;break;
 case 8:name=msg+0x1c4;break;
 case 9:name=msg+0x1d8;break;
 case 2:name=msg+0x1f0;break;
-case 0:case 1:case 3:default:name=msg+0x200;break;
+case 0:goto unknown_name0;
+case 1:goto unknown_name0;
+case 3:goto unknown_name0;
+default:unknown_name0:name=msg+0x200;break;
 }
 fn_802D87A0((void*)0x504,msg+0x2a8,(u32)name);
 }
@@ -1910,7 +1913,10 @@ case 7:name=msg+0x1ac;break;
 case 8:name=msg+0x1c4;break;
 case 9:name=msg+0x1d8;break;
 case 2:name=msg+0x1f0;break;
-case 0:case 1:case 3:default:name=msg+0x200;break;
+case 0:goto unknown_name1;
+case 1:goto unknown_name1;
+case 3:goto unknown_name1;
+default:unknown_name1:name=msg+0x200;break;
 }
 fn_802D87A0((void*)0x504,msg+0x2cc,(u32)name);
 }break;
@@ -1949,16 +1955,14 @@ void fn_802DD714(u8 *arg0, u8 *arg1) {
     }
     res[1] = arg0[0x16];
     res[0] = M2C_FIELD(arg1, u32 *, 8);
-    if (!(reason & 0x700) && reason != 0xF && reason != 0xE) {
-        if (arg0[0x1A] == 0) {
-            buf[7] = arg0[0x16];
-            buf[6] = (reason == 0xF) ? 0xC : 6;
-            fn_802D8E14(buf, arg0 + 8);
-            fn_802EEDDC(arg0[0x16]);
-            M2C_FIELD(lbl_804D8CA8, void (**)(u8, void *), 0x224)(2, buf);
-            fn_802DEC00();
-            return;
-        }
+    if (!(reason & 0x700) && reason != 0xF && reason != 0xE && arg0[0x1A] == 0) {
+        buf[7] = arg0[0x16];
+        buf[6] = (M2C_FIELD(arg1, u32 *, 8) == 0xF) ? 0xC : 6;
+        fn_802D8E14(buf, arg0 + 8);
+        fn_802EEDDC(arg0[0x16]);
+        M2C_FIELD(lbl_804D8CA8, void (**)(u8, void *), 0x224)(2, buf);
+        fn_802DEC00();
+        return;
     }
     ((void (*)(u8, u8))fn_802D33C0)(arg0[0x16], arg0[0x15]);
     fn_802D8FDC(0x17, arg0[0x15], (s32)(arg0 + 8));
@@ -4189,11 +4193,13 @@ i++;p+=0x34;
 }
 
 #pragma global_optimizer on
-#pragma scheduling 750
+#pragma scheduling 7400
+#pragma opt_loop_align off
 void fn_802E56E0(u8 *arg0, void *arg1, u8 arg2) {
 s32 fn_8021864C(void*,void*,s32);
 void *memcpy(void*,const void*,u32);
 BteSyncRequest event;
+void *deviceClass=arg1;
 BteSyncRecord *p;
 u32 i;
 BteSyncRecord *q;
@@ -4205,7 +4211,7 @@ if(((state==1 && p->flagD) || state==3) && fn_8021864C(p->address,arg0,6)==0) {
 p->flagD=1; p->type=arg2;
 memcpy(p->address,arg0,6);
 if(!p->callback){fn_802E5378((u16)i,0,arg0,0);return;}
-memcpy(event.address,arg0,6);memcpy(event.deviceClass,arg1,3);event.type=arg2;
+memcpy(event.address,arg0,6);memcpy(event.deviceClass,deviceClass,3);event.type=arg2;
 p->state=2;event.index=i;
 p->callback(2,&event);return;
 } i++;p++;
@@ -5071,7 +5077,6 @@ u8 address[6];
 u8 params[16];
 u8 *p=arg2;
 u16 handle;
-u8 first;
 s32 opcode=arg0;
 if(opcode!=0x802){
 if(opcode<0x802){if(opcode>=0x801)goto scan;}
@@ -5095,9 +5100,8 @@ c13:fn_802E01C4(arg1,0,0);return;
 c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
-first=p[1];
-address[5]=first;address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
-((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
+address[5]=p[1];address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
+((void (*)(u8 *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,u8 *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
 if(p){
