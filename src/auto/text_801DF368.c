@@ -19,7 +19,4 @@ CopyVec3_801DF368((Vec3_801DF368*)(lbl_804083F0+0x44),&lbl_803C9750);
 }
 #pragma dont_inline reset
 #pragma global_optimizer reset
-static inline void InitVectors_801DF368(u8 *dst, Vec3_801DF368 a, Vec3_801DF368 b, Vec3_801DF368 c, Vec3_801DF368 d) {
-*(Vec3_801DF368*)(dst+8)=a; *(Vec3_801DF368*)(dst+28)=b;
-*(Vec3_801DF368*)(dst+48)=c; *(Vec3_801DF368*)(dst+68)=d;
-}
+
