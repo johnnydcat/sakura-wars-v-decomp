@@ -2163,9 +2163,9 @@ if(p[0] && M2C_FIELD(p,u16 *,2)==arg0) return p;
 }
 return 0;
 }
-#pragma optimization_level reset
+#pragma scheduling off
 void fn_802F6CB0(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x58)=M2C_FIELD(arg1,BteFlowSpec *,8); }
-
+#pragma scheduling reset
 void fn_802F6E00(void *arg0, void *arg1) {
  if(M2C_FIELD(arg1,u8*,6)) {
  u32 b,a;
