@@ -2844,6 +2844,61 @@ cb(event);
 }
 }
 
+void fn_802E28CC(u8 *arg0) {
+void (*callback)(u8*)=M2C_FIELD(lbl_804D8ED8,void (**)(u8*),0x570);
+u8 *p; u8 i; u8 address[6], key[16];
+if(callback) {
+p=arg0+2;
+for(i=0;i<arg0[1];i++,p+=22) {
+address[5]=p[0];
+address[4]=p[1];
+address[3]=p[2];
+address[2]=p[3];
+address[1]=p[4];
+address[0]=p[5];
+key[15]=p[6];
+key[14]=p[7];
+key[13]=p[8];
+key[12]=p[9];
+key[11]=p[10];
+key[10]=p[11];
+key[9]=p[12];
+key[8]=p[13];
+key[7]=p[14];
+key[6]=p[15];
+key[5]=p[16];
+key[4]=p[17];
+key[3]=p[18];
+key[2]=p[19];
+key[1]=p[20];
+key[0]=p[21];
+p[0]=address[0];
+p[1]=address[1];
+p[2]=address[2];
+p[3]=address[3];
+p[4]=address[4];
+p[5]=address[5];
+p[6]=key[0];
+p[7]=key[1];
+p[8]=key[2];
+p[9]=key[3];
+p[10]=key[4];
+p[11]=key[5];
+p[12]=key[6];
+p[13]=key[7];
+p[14]=key[8];
+p[15]=key[9];
+p[16]=key[10];
+p[17]=key[11];
+p[18]=key[12];
+p[19]=key[13];
+p[20]=key[14];
+p[21]=key[15];
+}
+callback(arg0);
+}
+}
+
 void fn_802E2A58(void *arg0) {
 extern u8 lbl_804D8ED8[];
 void (*cb)(void*)=M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x568);
@@ -5454,7 +5509,7 @@ if(*(u16*)(p+0x14)) fn_802F185C(*(u16*)(p+0x14));
 }
 }
 
-#pragma scheduling 750
+#pragma global_optimizer off
 void fn_802EF628(void *arg0) {
     u16 fn_802F1310(s32, void *);
     void fn_802D8780(void *, const void *);
@@ -5487,7 +5542,7 @@ void fn_802EF628(void *arg0) {
     M2C_FIELD(lbl_804DBB98, void (**)(u8, s32, s32, s32), 0x340)
         ((u8) M2C_FIELD(arg0, u32 *, 0x10), 2, p[0xC], 0);
 }
-#pragma scheduling reset
+#pragma global_optimizer reset
 
 #pragma global_optimizer reset
 
@@ -7358,7 +7413,7 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     void fn_802F9AA0(M2C_UNK, M2C_UNK, s16 *);
     M2C_UNK fn_802F9C14(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9D34(M2C_UNK, M2C_UNK, s16 *);
-    M2C_UNK fn_802F9E4C(M2C_UNK, M2C_UNK, s16 *);
+    void fn_802F9E4C(M2C_UNK, M2C_UNK, s16 *);
     switch (M2C_FIELD(arg0, u8 *, 0x6C)) {
     case 0: fn_802F95A8(arg0, arg1, arg2); break;
     case 1: fn_802F97BC(arg0, arg1, arg2); break;
