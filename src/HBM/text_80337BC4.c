@@ -2,12 +2,20 @@
 #include "common.h"
 extern const u8 lbl_803D8538[32];
 extern f32 lbl_80426128[128];
+#pragma push
+#pragma fp_contract off
+#pragma sdata2_threshold 0
+#pragma pool_data on
 static inline s32 EnvelopeTime39E80(s32 value,s32 scale,u8 key,const u8 *constants) {
 f64 fn_8022458C(f64,f64);
+f32 scaled,base;
 if(value==(s32)0x80000000) return 0;
-if(scale==(s32)0x80000000) return (s32)(M2C_FIELD(constants,const f32*,12)*(f32)fn_8022458C(M2C_FIELD(constants,const f64*,0),(f32)value/M2C_FIELD(constants,const f32*,8)));
-return (s32)(M2C_FIELD(constants,const f32*,12)*(f32)fn_8022458C(M2C_FIELD(constants,const f64*,0),((f32)value+(f32)scale*lbl_80426128[key])/M2C_FIELD(constants,const f32*,16)));
+if(scale==(s32)0x80000000) return (s32)(1000.0f*(f32)fn_8022458C(2.0,(f32)value/78643200.0f));
+scaled=(f32)scale;
+base=(f32)value;
+return (s32)(1000.0f*(f32)fn_8022458C(2.0,(base+scaled*lbl_80426128[key])/78642000.0f));
 }
+#pragma pop
 typedef struct MidiSequence { u8 pad[10]; s16 division; s32 tracks, done; } MidiSequence;
 typedef struct MidiTrack { MidiSequence *sequence; u8 *start,*end,*cursor; u8 status,pad11[3]; f32 tempo; u32 unk18,tick; u32 unk20,active; } MidiTrack;
 extern u8 lbl_80426AA8[];
@@ -1060,6 +1068,31 @@ void fn_80339E10(void *arg0) {
     o->unk3FC = o->unkFC;
 }
 
+void fn_80339E80(void *arg0) {
+const u8 *constants=lbl_803D8538;
+void *params=M2C_FIELD(arg0,void**,0x14);
+s32 value=M2C_FIELD(params,s32*,0x18);
+s32 time;
+if(value==(s32)0x80000000) {
+M2C_FIELD(arg0,u32*,0x30)=1;M2C_FIELD(arg0,s32*,0x34)=0;
+if(M2C_FIELD(params,s32*,0x1c)==(s32)0x80000000){M2C_FIELD(arg0,u32*,0x30)=2;M2C_FIELD(arg0,s32*,0x34)=M2C_FIELD(params,s32*,0x20);}
+} else {
+time=EnvelopeTime39E80(value,M2C_FIELD(params,s32*,0x28),M2C_FIELD(arg0,u8*,0xe),constants)/3;
+if(time) {
+M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;M2C_FIELD(arg0,s32*,0x3c)=0x640000/time;
+} else {M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x3c)=0x640000;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;}
+}
+if(M2C_FIELD(arg0,u32*,0x30)<2) {
+params=M2C_FIELD(arg0,void**,0x14);
+time=EnvelopeTime39E80(M2C_FIELD(params,s32*,0x1c),M2C_FIELD(params,s32*,0x2c),M2C_FIELD(arg0,u8*,0xd),constants)/3;
+if(time)M2C_FIELD(arg0,s32*,0x40)=-0x3c00000/time;
+else M2C_FIELD(arg0,s32*,0x40)=-0x3c00000;
+}
+params=M2C_FIELD(arg0,void**,0x14);
+M2C_FIELD(arg0,s32*,0x44)=M2C_FIELD(params,s32*,0x20);
+M2C_FIELD(arg0,s32*,0x48)=M2C_FIELD(params,s32*,0x24);
+}
+
 void fn_8033A150(void *ptr) {
 EnvelopeState *arg0=ptr;
 extern s32 lbl_80426528[];
@@ -1477,6 +1510,49 @@ void fn_8033AB60(s32 arg0) {
     }
 }
 
+#pragma global_optimizer on
+void fn_8033AC50(void *arg0,void *arg1) {
+MidiTrack *track=arg1;
+void fn_80339980(void *,u8 *);
+u32 fn_802158B4(f32);
+u8 message[3]; const u8 *constants=lbl_803D8570;
+u8 b=*track->cursor;
+if(b>=0x80) {track->status=b;track->cursor++;}
+switch(track->status) {
+case 0xf0:case 0xf7: {
+u8 b=*track->cursor;u32 length=b&0x7f;
+while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}
+track->cursor=track->cursor+1+length;break;
+}
+case 0xff:
+b=*track->cursor;track->cursor++;
+switch(b) {
+case 0x2f: {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;break;}
+case 0x51: {
+u32 value;
+b=*track->cursor;while(b&0x80) {track->cursor++;b=*track->cursor;}
+track->cursor++;
+value=*track->cursor<<8;track->cursor++;
+value=(value+*track->cursor)<<8;track->cursor++;
+value+=*track->cursor;track->cursor++;
+track->tempo=*(f32*)(constants+0)/(f32)value;
+track->tick=fn_802158B4(*(f32*)(constants+4)*(*(f32*)(constants+8)/((*(f32*)(constants+12)/track->tempo)/(f32)track->sequence->division)));
+break;
+}
+default: {u8 b=*track->cursor;u32 length=b&0x7f;while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}track->cursor=track->cursor+1+length;break;}
+}
+break;
+default:
+message[0]=track->status;
+switch(lbl_80426AA8[track->status-0x80]) {
+case 1:message[1]=*track->cursor;track->cursor++;break;
+case 2:message[1]=*track->cursor;track->cursor++;message[2]=*track->cursor;track->cursor++;break;
+}
+fn_80339980(arg0,message);break;
+}
+if(track->cursor>=track->end) {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;}
+}
+#pragma global_optimizer reset
 void fn_8033AF20(ModNode *arg0, u8 *arg1, u32 arg2) {
 u32 fn_802158B4(f32);
 u8 *track=(u8*)arg0+0x241C;
