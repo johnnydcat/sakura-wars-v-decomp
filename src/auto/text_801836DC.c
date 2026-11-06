@@ -16685,6 +16685,7 @@ void fn_801A6914(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000);
 }
 
+#pragma opt_strength_reduction off
 void fn_801A694C(void *arg0) {
     void fn_801A6BC8(void *, s32);
     void fn_801A6D88(void *);
