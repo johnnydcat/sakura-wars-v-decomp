@@ -383,9 +383,9 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     }
 }
 #pragma optimization_level 3
-void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, u8 arg2) {
+void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, s32 arg2) {
 s32 i; s32 count=arg2;
-arg0->unk1=arg0->unk1<arg2?arg2:arg0->unk1;
+arg0->unk1=arg0->unk1<(u32)arg2?arg2:arg0->unk1;
 for(i=0;count>0;count--,i++){
 CopyPair32(&arg0->unk4[i].v[0],&arg1->v[0]);
 CopyPair32(&arg0->unk4[i].v[1],&arg1->v[1]);
@@ -634,8 +634,9 @@ void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0,
     void fn_8000D810();
     M2C_UNK fn_803310D0(void *, s32);
     M2C_UNK fn_803427E0(s32, s32);
-    struct It { void *p; } it, end, pos;
+    struct It { void *p; } end, it, pos;
     void *cur;
+
     if (arg0 != NULL) {
         arg0->vtbl = lbl_80423E68;
         end.p = &arg0->head;
@@ -646,8 +647,12 @@ void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0,
             fn_80331160(&arg0->size, &pos.p);
             fn_803427E0(lbl_804E73B8[0], (s32) cur);
         }
-        if (&arg0->size != NULL) fn_803310D0(&arg0->size, 0);
-        if (arg1 > 0) fn_8000D810(arg0);
+        if (&arg0->size != NULL) {
+            fn_803310D0(&arg0->size, 0);
+        }
+        if (arg1 > 0) {
+            fn_8000D810(arg0);
+        }
     }
     return arg0;
 }
@@ -2226,7 +2231,7 @@ void fn_8032A530(u8 *arg0, u8 *arg1) {
 void fn_8032A580(void *arg0, void *arg1, void *arg2) {
     u64 fn_8032B1C0(void *);
     extern const f32 lbl_803D8478[];
-    union { u64 u; f32 f[2]; } a;
+    union { u64 u; f32 f[2]; } a, b;
     u64 r;
     f32 d;
     f32 h;
@@ -2241,8 +2246,9 @@ void fn_8032A580(void *arg0, void *arg1, void *arg2) {
     r = fn_8032B1C0(arg1);
     d = M2C_FIELD(arg2, f32 *, 0x40) - M2C_FIELD(arg2, f32 *, 0x38);
     a.u = r;
+    b.u = r;
     x = a.f[0];
-    y = a.f[1];
+    y = b.f[1];
     M2C_FIELD(arg0, f32 *, 0) = x;
     M2C_FIELD(arg0, f32 *, 4) = y;
     M2C_FIELD(arg0, f32 *, 8) = x + M2C_FIELD(arg1, f32 *, 0x4C);
@@ -2513,8 +2519,8 @@ extern "C" void fn_8032AE70(VObj80326 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
-    void *cur;
     struct It { void *p; } end, it, pos;
+    void *cur;
 
     if (arg0->child != NULL) {
         arg0->child->s3();
@@ -2526,8 +2532,8 @@ extern "C" void fn_8032AE90(ListOwner8032 *arg0, void *arg1) {
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
             pos.p = cur;
             fn_80331160(&arg0->size, &pos.p);
-            M2C_FIELD(cur, void **, 8) = NULL;
-            M2C_FIELD(cur, u16 *, 0xC) = 0;
+            M2C_FIELD(cur, s32 *, 8) = 0;
+            M2C_FIELD(cur, s16 *, 0xC) = 0;
         }
     }
 }
@@ -2619,6 +2625,8 @@ void fn_8032B0B0(void *arg0, void *arg1) {
  fn_80316FA0(p,0);fn_80317050(0);
 }
 #pragma cplusplus reset
+#pragma push
+#pragma scheduling off
 u64 fn_8032B1C0(void *arg0) {
     extern const f32 lbl_803D8478[];
     extern const f32 lbl_803D8490[];
@@ -2626,8 +2634,8 @@ u64 fn_8032B1C0(void *arg0) {
     u8 mode;
     f32 zero;
 
-    zero = lbl_803D8478[0];
     mode = M2C_FIELD(arg0, u8 *, 0xCC);
+    zero = lbl_803D8478[0];
     v[0] = zero;
     v[1] = zero;
     switch (mode % 3) {
@@ -2654,6 +2662,7 @@ u64 fn_8032B1C0(void *arg0) {
     }
     return *(u64 *) v;
 }
+#pragma pop
 
 #pragma cplusplus reset
 
