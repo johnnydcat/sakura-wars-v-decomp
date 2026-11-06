@@ -2459,9 +2459,9 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
         if (i == 1) {
             scale = -scale;
         }
-        x = scale * arg1[i][0];
-        y = scale * arg1[i][1];
-        z = scale * arg1[i][2];
+        x = arg1[i][0] * scale;
+        y = arg1[i][1] * scale;
+        z = arg1[i][2] * scale;
         arg0[i][0] = x;
         arg0[i][1] = y;
         arg0[i][2] = z;
@@ -2623,8 +2623,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     extern u8 lbl_8056D908[];
     u16 spA;
     u16 sp8;
-    u16 a;
     u16 b;
+    u16 a;
     s32 i;
     u16 *p;
 
@@ -7683,34 +7683,19 @@ void fn_80396AD8(f32 *arg0, f32 farg0, f32 farg1) {
     arg0[10] = arg0[10] + (farg0 * arg0[2] + farg1 * arg0[6]);
 }
 
-void fn_80396B30(void *arg0, f32 farg0) {
-    M2C_UNK fn_8039E040(f32 *, f32 *, s32);
-    f32 spC;
-    f32 sp8;
-    f32 c;
-    f32 s;
-    f32 x0;
-    f32 x1;
-    f32 x2;
-    f32 y0;
-    f32 y1;
-    f32 y2;
-
-    fn_8039E040(&spC, &sp8, (s32) (182.04445f * farg0));
-    s = spC;
-    c = sp8;
-    x0 = c * M2C_FIELD(arg0, f32 *, 0) - s * M2C_FIELD(arg0, f32 *, 0x10);
-    x1 = c * M2C_FIELD(arg0, f32 *, 4) - s * M2C_FIELD(arg0, f32 *, 0x14);
-    x2 = c * M2C_FIELD(arg0, f32 *, 8) - s * M2C_FIELD(arg0, f32 *, 0x18);
-    y0 = s * M2C_FIELD(arg0, f32 *, 0) + c * M2C_FIELD(arg0, f32 *, 0x10);
-    y1 = s * M2C_FIELD(arg0, f32 *, 4) + c * M2C_FIELD(arg0, f32 *, 0x14);
-    y2 = s * M2C_FIELD(arg0, f32 *, 8) + c * M2C_FIELD(arg0, f32 *, 0x18);
-    M2C_FIELD(arg0, f32 *, 0) = x0;
-    M2C_FIELD(arg0, f32 *, 4) = x1;
-    M2C_FIELD(arg0, f32 *, 8) = x2;
-    M2C_FIELD(arg0, f32 *, 0x10) = y0;
-    M2C_FIELD(arg0, f32 *, 0x14) = y1;
-    M2C_FIELD(arg0, f32 *, 0x18) = y2;
+void fn_80396B30(void *arg0,f32 farg0){
+M2C_UNK fn_8039E040(f32*,f32*,s32);
+f32 spC,sp8,c,s,x0,x1,x2,y0,y1,y2;
+f32 *m=(f32*)arg0;
+fn_8039E040(&spC,&sp8,(s32)(182.04445f*farg0));
+s=spC;
+x0=sp8*m[0]-s*m[4];
+x1=sp8*m[1]-s*m[5];
+x2=sp8*m[2]-s*m[6];
+y0=s*m[0]+sp8*m[4];
+y1=s*m[1]+sp8*m[5];
+y2=s*m[2]+sp8*m[6];
+m[0]=x0;m[1]=x1;m[2]=x2;m[4]=y0;m[5]=y1;m[6]=y2;
 }
 
 #pragma pop
@@ -7907,22 +7892,18 @@ s32 fn_803970B4(void *arg0, u32 arg1, f32 farg0) {
 }
 
 s32 fn_80397160(void *arg0, void *arg1, u32 arg2, f32 farg0) {
-    extern f32 lbl_80575A08;
-    void *p;
-    f32 lo;
-    f32 hi;
-
-    p = fn_80396DC8_entry(arg1, arg2);
-    M2C_FIELD(arg0, u16 *, 0x1C) = M2C_FIELD(p, s32 *, 4);
-    M2C_FIELD(arg0, u16 *, 0x1E) = M2C_FIELD(p, s32 *, 8);
-    if (M2C_FIELD(p, u16 *, 0) != 1) {
-        lo = fn_8039AE80(M2C_FIELD(p, u16 *, 2));
-        hi = fn_8039AE80(M2C_FIELD(p, u16 *, 0x12));
-        M2C_FIELD(arg0, f32 *, 0x3C) = (farg0 - lo) / (hi - lo);
-        return 1;
-    }
-    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80575A08;
-    return 0;
+extern f32 lbl_80575A08;
+void *p; f32 lo; f32 hi;
+s32 count = M2C_FIELD(arg1,s32*,4);
+p = (u8*)M2C_FIELD(arg1,void**,12) + 16 * fn_80396DC8(M2C_FIELD(arg1,u16**,8),0,count,(u16)arg2);
+M2C_FIELD(arg0,u16*,0x1C)=M2C_FIELD(p,s32*,4);
+M2C_FIELD(arg0,u16*,0x1E)=M2C_FIELD(p,s32*,8);
+if(M2C_FIELD(p,u16*,0)!=1) {
+lo=fn_8039AE80(M2C_FIELD(p,u16*,2));
+hi=fn_8039AE80(M2C_FIELD(p,u16*,0x12));
+M2C_FIELD(arg0,f32*,0x3C)=(farg0-lo)/(hi-lo); return 1;
+}
+M2C_FIELD(arg0,f32*,0x3C)=lbl_80575A08;return 0;
 }
 
 void fn_8039722C(s32 arg0, s32 arg1, void *obj, f32 time) {
@@ -14360,28 +14341,13 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
-    u16 sp8;
-    s32 temp_r11;
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-
-    if ((arg0 == NULL) || (arg1 == NULL)) {
-        return 0;
-    }
-    sp8 = *(u16 *)arg1;
-    temp_r11 = __lhbrx(&sp8, 0);
-    a = temp_r11 & 0x100;
-    b = temp_r11 & 0x200;
-    c = temp_r11 & 0x400;
-    d = temp_r11 & 0x800;
-    a >>= 1;
-    b >>= 3;
-    c >>= 5;
-    d >>= 7;
-    *arg0 = (f32) (b + c + (a + d) + (((temp_r11 >> 9) & 8) + ((temp_r11 >> 0xB) & 4) + (((temp_r11 >> 0xF) & 1) + ((temp_r11 >> 0xD) & 2))));
-    return 1;
+#pragma peephole off
+u16 sp8; s32 x;
+if (!arg0 || !arg1) return 0;
+sp8 = *(u16 *)arg1; x = __lhbrx(&sp8, 0);
+*arg0 = (f32)(((x & 0x200) >> 3) + ((x & 0x400) >> 5) + (((x & 0x100) >> 1) + ((x & 0x800) >> 7)) + (((x >> 9) & 8) + ((x >> 11) & 4) + (((x >> 15) & 1) + ((x >> 13) & 2))));
+return 1;
+#pragma peephole reset
 }
 
 void fn_803A3764(s32 high,u32 low,void *arg2) {
@@ -16856,9 +16822,10 @@ s32 fn_803A9AE4(s32 arg0, s32 arg1, void *arg2, u8 *arg3) {
     s32 v;
 
     p = M2C_FIELD(arg2, u8 **, 8);
-    M2C_FIELD(arg2, u8 *, 7) = 0;
     result = M2C_FIELD(arg2, u8 *, 6);
-    for (i = 0; i < M2C_FIELD(arg2, u8 *, 6); i++, p += 8) {
+    M2C_FIELD(arg2, u8 *, 7) = 0;
+    i = 0;
+    while (i < M2C_FIELD(arg2, u8 *, 6)) {
         v = M2C_FIELD(p, s32 *, 4);
         if (v != 0) {
             result = i;
@@ -16867,6 +16834,8 @@ s32 fn_803A9AE4(s32 arg0, s32 arg1, void *arg2, u8 *arg3) {
             }
             M2C_FIELD(arg2, u8 *, 7)++;
         }
+        i++;
+        p += 8;
     }
     return result;
 }
