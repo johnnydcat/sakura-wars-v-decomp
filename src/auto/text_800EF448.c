@@ -17942,18 +17942,17 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     extern void *lbl_8056FF68;
     M2C_UNK fn_801B27DC(void *, s32);
     M2C_UNK fn_801A2CF0(s32, s32, s32, f32);
-    struct Hdr { u8 pad[0x10]; u8 *v10; u8 *v14; u8 pad2[0x14]; s32 o2C; u8 pad3[4]; s32 s34; f32 f38; } *h;
     void *entry;
     void *p;
     void *res;
 
     fn_801474CC((void *) self, (s32) arg1, 0xB, arg2);
-    h = (struct Hdr *) self;
-    h->v10 = lbl_803FBAC4;
-    h->v14 = lbl_803FBAC4 + 0xC;
-    h->s34 = 0;
-    h->f38 = lbl_80572780;
-    fn_801B1148(h->o2C, 0x45, 0, -1);
+    M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
+    M2C_FIELD(self, u8 **, 0x14) = lbl_803FBAC4 + 0xC;
+    M2C_FIELD(self, s32 *, 0x34) = 0;
+    M2C_FIELD(self, f32 *, 0x38) = lbl_80572780;
+    ActorVt_v44_dummy:
+    fn_801B1148(M2C_FIELD(self, s32 *, 0x2C), 0x45, 0, -1);
     res = FindObject(0x1B65);
     if (res != NULL) {
         entry = GetActorResourceA9B8(M2C_FIELD(self, void **, 0x2C), 0x46);
@@ -19400,6 +19399,7 @@ void fn_801111F8(s32 arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 s32 fn_80111234(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 lbl_8056FFBC;
     void *fn_8001787C(s32);
@@ -19420,11 +19420,11 @@ s32 fn_80111234(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x94) >= 0x1B5F) switch (M2C_FIELD(arg0, s32 *, 0x94) <= 0x1B60) { case 1:
+    if (M2C_FIELD(arg0, s32 *, 0x94) >= 0x1B5F && M2C_FIELD(arg0, s32 *, 0x94) <= 0x1B60) {
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 4) == arg0 && M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 2) {
             if ((u32)(arg1 - 5) <= 1 || arg1 == 3 || arg1 == 9) {
                 if (fn_801B4334((s32)arg0, 0x186A0) == 0) {
-                    if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
+                    if (M2C_FIELD(arg0, s32 *, 0x21C) == 0) {
                         value = 0;
                     } else {
                         index = fn_801B2D10(arg0, 0x43);
@@ -19434,7 +19434,7 @@ s32 fn_80111234(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                         } else {
                             entry = M2C_FIELD(table, u8 **, 0x1C) + index * 12;
                         }
-                        if (entry != NULL) {
+                        if ((s32)entry != 0) {
                             if (entry[9] == 0) {
                                 value = 0;
                             } else {
@@ -19445,9 +19445,9 @@ s32 fn_80111234(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                         }
                     }
                     r = fn_801B3700(arg0, value, 0x186A0, 1);
-                    if (r != NULL) {
+                    if ((s32)r != 0) {
                         owner = M2C_FIELD(arg0, void **, 0x46C);
-                        if (owner != NULL) {
+                        if ((s32)owner != 0) {
                             fn_801C8D28(owner);
                             pos = (u8 *)owner + 0x150;
                         } else {
@@ -19467,13 +19467,14 @@ s32 fn_80111234(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     if (arg1 == 0x15) {
         r = fn_8001787C(0x84);
-        if (r != NULL) {
+        if ((s32)r != 0) {
             return (s32)fn_80111540(r, arg0, arg1, arg2, arg3);
         }
         return (s32)r;
     }
     return 0;
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 void fn_80111408(s32 arg0, s32 arg1) {
@@ -32935,7 +32936,7 @@ void fn_8012E114(void *arg0) {
     extern M2C_UNK lbl_8056FF88;
     extern const u8 lbl_803BF1D8[];
     M2C_UNK fn_803ABC68(void *);
-    M2C_UNK fn_8012E650(void *);
+    void fn_8012E650_new(void *);
     void *fn_8018667C(s32, s32);
     s32 fn_8001B7A4(void *, s32);
     M2C_UNK fn_80187BE0(void *);
