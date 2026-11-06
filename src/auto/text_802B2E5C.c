@@ -1372,15 +1372,21 @@ void *fn_802B60B0(void *arg0, s32 arg1) {
 
 void fn_802B6110(void *arg0, f32 farg0) {
     s32 var_r3;
-    void **temp_r0;
+    void *temp_r0;
+    f32 f;
+    f32 m;
 
-    temp_r0 = M2C_FIELD(arg0, void ***, 0x48);
+    temp_r0 = M2C_FIELD(arg0, void **, 0x48);
     if (temp_r0 != NULL) {
-        var_r3 = M2C_FIELD(*temp_r0, s32 (**)(void **), 0x34)(temp_r0);
+#pragma cplusplus on
+        var_r3 = ((Font802B6110 *) temp_r0)->v11();
+#pragma cplusplus reset
     } else {
         var_r3 = 0;
     }
-    M2C_FIELD(arg0, f32 *, 0x54) = (f32) (farg0 - ((f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28)));
+    f = (f32) var_r3;
+    m = M2C_FIELD(arg0, f32 *, 0x28);
+    M2C_FIELD(arg0, f32 *, 0x54) = farg0 - (f * m);
 }
 
 f32 fn_802B6D60(Obj802B42E0 *arg0, char *fmt, ...) {
