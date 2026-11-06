@@ -394,6 +394,7 @@ extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_800AEEC0(void *, void *, void *, void *, u32, s32, s32);
 extern "C" void *fn_8007823C(void *, s32, u32, u32);
 #pragma dont_inline on
+#pragma switch_tables on
 extern "C" void fn_800776B4(void *arg0) {
     extern s32 lbl_8056FDF8;
     extern u8 lbl_8043BBF8[];
@@ -401,6 +402,8 @@ extern "C" void fn_800776B4(void *arg0) {
     extern s32 lbl_8056FDFC[1];
     void *obj;
     void *child;
+    void *s1;
+    void *s2;
     u32 flags;
     u32 v;
     s32 y;
@@ -418,19 +421,20 @@ extern "C" void fn_800776B4(void *arg0) {
     case 0: {
         void *t1;
         void *t2;
+        s32 r;
         fn_8008EE00(&t1, lbl_8056FDF8, M2C_FIELD(arg0, s32 *, 0x40), M2C_FIELD(arg0, s32 *, 0x38), M2C_FIELD(arg0, s32 *, 0x3C));
-        RefSet(&M2C_FIELD(arg0, void **, 0x4C), &t1);
-        RefRelease(t1);
+        REF_SET(M2C_FIELD(arg0, void **, 0x4C), t1);
+        REF_RELEASE(t1);
         fn_8008F074(&t2, lbl_8056FDF8);
-        RefSet(&M2C_FIELD(arg0, void **, 0x50), &t2);
-        RefRelease(t2);
+        REF_SET(M2C_FIELD(arg0, void **, 0x50), t2);
+        REF_RELEASE(t2);
         if (M2C_FIELD(arg0, s32 *, 0x40) == 0) {
             fn_80078480(M2C_FIELD(arg0, s32 *, 0x38));
         }
         if ((s8)lbl_8043BBF8[0] != 0) {
-            s32 r;
             M2C_FIELD(arg0, u32 *, 4) |= 0x4000;
-            r = fn_80077FC4((s32)arg0, (s32)RefStr(M2C_FIELD(arg0, void **, 0x4C)));
+            s1 = M2C_FIELD(arg0, void **, 0x4C);
+            r = fn_80077FC4((s32)arg0, (s32)REF_STR(s1));
             M2C_FIELD(arg0, s32 *, 0x48) = r;
             if (r != 0) {
                 goto done;
@@ -446,10 +450,13 @@ extern "C" void fn_800776B4(void *arg0) {
         }
         lbl_8056FDFC[0]++;
         M2C_FIELD(arg0, u32 *, 4) |= 0x2000;
-        if (fn_8007816C((s32)RefStr(M2C_FIELD(arg0, void **, 0x4C))) == 1) {
+        s1 = M2C_FIELD(arg0, void **, 0x4C);
+        if (fn_8007816C((s32)REF_STR(s1)) == 1) {
             child = fn_8001787C(0x168);
             if (child != NULL) {
-                child = fn_800AEEC0(child, arg0, RefStr(M2C_FIELD(arg0, void **, 0x50)), RefStr(M2C_FIELD(arg0, void **, 0x4C)), M2C_FIELD(arg0, u32 *, 4) & 0x8000, 0, 0);
+                s1 = M2C_FIELD(arg0, void **, 0x4C);
+                s2 = M2C_FIELD(arg0, void **, 0x50);
+                child = fn_800AEEC0(child, arg0, REF_STR(s2), REF_STR(s1), M2C_FIELD(arg0, u32 *, 4) & 0x8000, 0, 0);
             }
             M2C_FIELD(arg0, void **, 0x44) = child;
             M2C_FIELD(arg0, s32 *, 0x34)++;
@@ -485,15 +492,17 @@ extern "C" void fn_800776B4(void *arg0) {
         x = (v & 0xFFFFF) << 11;
         y = (v >> 20) << 11;
         fn_8008EE00(&t3, 4, v);
-        RefSet(&M2C_FIELD(arg0, void **, 0x4C), &t3);
-        RefRelease(t3);
+        REF_SET(M2C_FIELD(arg0, void **, 0x4C), t3);
+        REF_RELEASE(t3);
         fn_8008F074(&t4, 4);
-        RefSet(&M2C_FIELD(arg0, void **, 0x50), &t4);
-        RefRelease(t4);
+        REF_SET(M2C_FIELD(arg0, void **, 0x50), t4);
+        REF_RELEASE(t4);
         }
         child = fn_8001787C(0x168);
         if (child != NULL) {
-            child = fn_800AEEC0(child, arg0, RefStr(M2C_FIELD(arg0, void **, 0x50)), RefStr(M2C_FIELD(arg0, void **, 0x4C)), M2C_FIELD(arg0, u32 *, 4) & 0x8000, x, y);
+            s1 = M2C_FIELD(arg0, void **, 0x4C);
+            s2 = M2C_FIELD(arg0, void **, 0x50);
+            child = fn_800AEEC0(child, arg0, REF_STR(s2), REF_STR(s1), M2C_FIELD(arg0, u32 *, 4) & 0x8000, x, y);
         }
         M2C_FIELD(arg0, void **, 0x44) = child;
         M2C_FIELD(arg0, s32 *, 0x34)++;
@@ -523,38 +532,42 @@ extern "C" void fn_800776B4(void *arg0) {
                 void *t5;
                 void *t6;
                 fn_8008EE00(&t5, 2, mode, 0);
-                RefSet(&M2C_FIELD(arg0, void **, 0x4C), &t5);
-                RefRelease(t5);
+                REF_SET(M2C_FIELD(arg0, void **, 0x4C), t5);
+                REF_RELEASE(t5);
                 fn_8008F074(&t6, 2);
-                RefSet(&M2C_FIELD(arg0, void **, 0x50), &t6);
-                RefRelease(t6);
+                REF_SET(M2C_FIELD(arg0, void **, 0x50), t6);
+                REF_RELEASE(t6);
             } else {
                 void *t7;
                 void *t8;
                 fn_8008EE00(&t7, 3, mode, 0);
-                RefSet(&M2C_FIELD(arg0, void **, 0x4C), &t7);
-                RefRelease(t7);
+                REF_SET(M2C_FIELD(arg0, void **, 0x4C), t7);
+                REF_RELEASE(t7);
                 fn_8008F074(&t8, 3);
-                RefSet(&M2C_FIELD(arg0, void **, 0x50), &t8);
-                RefRelease(t8);
+                REF_SET(M2C_FIELD(arg0, void **, 0x50), t8);
+                REF_RELEASE(t8);
             }
             child = fn_8001787C(0x168);
             if (child != NULL) {
-                child = fn_800AEEC0(child, arg0, RefStr(M2C_FIELD(arg0, void **, 0x50)), RefStr(M2C_FIELD(arg0, void **, 0x4C)), M2C_FIELD(arg0, u32 *, 4) & 0x8000, 0, 0);
+                s1 = M2C_FIELD(arg0, void **, 0x4C);
+                s2 = M2C_FIELD(arg0, void **, 0x50);
+                child = fn_800AEEC0(child, arg0, REF_STR(s2), REF_STR(s1), M2C_FIELD(arg0, u32 *, 4) & 0x8000, 0, 0);
             }
             M2C_FIELD(arg0, void **, 0x44) = child;
         } else {
             void *t9;
             void *t10;
             fn_8008EE00(&t9, 2, mode);
-            RefSet(&M2C_FIELD(arg0, void **, 0x4C), &t9);
-            RefRelease(t9);
+            REF_SET(M2C_FIELD(arg0, void **, 0x4C), t9);
+            REF_RELEASE(t9);
             fn_8008F074(&t10, 2);
-            RefSet(&M2C_FIELD(arg0, void **, 0x50), &t10);
-            RefRelease(t10);
+            REF_SET(M2C_FIELD(arg0, void **, 0x50), t10);
+            REF_RELEASE(t10);
             child = fn_8001787C(0x168);
             if (child != NULL) {
-                child = fn_800AEEC0(child, arg0, RefStr(M2C_FIELD(arg0, void **, 0x50)), RefStr(M2C_FIELD(arg0, void **, 0x4C)), M2C_FIELD(arg0, u32 *, 4) & 0x8000, 0, 0);
+                s1 = M2C_FIELD(arg0, void **, 0x4C);
+                s2 = M2C_FIELD(arg0, void **, 0x50);
+                child = fn_800AEEC0(child, arg0, REF_STR(s2), REF_STR(s1), M2C_FIELD(arg0, u32 *, 4) & 0x8000, 0, 0);
             }
             M2C_FIELD(arg0, void **, 0x44) = child;
         }
