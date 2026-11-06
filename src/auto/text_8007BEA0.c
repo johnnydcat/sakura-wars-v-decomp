@@ -1,5 +1,33 @@
 /* Functions from 0x8007BEA0 to 0x8007CB14, found by decomp-toolkit. */
 #include "common.h"
+void *fn_803AF448(void *);
+void fn_8037D0E8(void *,s32);
+s32 fn_803ACD98(s32 *,s32,s32,s32);
+s32 strlen(s32);
+static inline void PushIntArg7C374(void *list,s32 value) {
+u8 *q=fn_803AF448(list);
+void *str;
+M2C_FIELD(q,s32*,4)=0;M2C_FIELD(q,s32*,0x10)=0;M2C_FIELD(q,s32*,12)=value;
+str=M2C_FIELD(q,void**,8);
+if(str && --M2C_FIELD(str,s32*,8)==0)fn_8037D0E8(str,0);
+M2C_FIELD(q,void**,8)=NULL;
+}
+static inline void *PushStringArg7C374(void *list,s8 *name) {
+u8 *q=fn_803AF448(list);
+void *str;
+s32 len;
+M2C_FIELD(q,s32*,4)=1;M2C_FIELD(q,s32*,0x10)=2;
+str=M2C_FIELD(q,void**,8);
+if(str && --M2C_FIELD(str,s32*,8)==0)fn_8037D0E8(str,0);
+if(name && *name){
+len=strlen((s32)name);
+if(!name || len<=0)str=NULL;
+else str=(void*)fn_803ACD98((s32*)(q+8),(s32)name,len,0);
+M2C_FIELD(q,void**,8)=str;
+}else M2C_FIELD(q,void**,8)=NULL;
+return q;
+}
+
 typedef union { u64 v; struct { s32 hi, lo; } i; } ScriptWord7C;
 extern u8 lbl_803E8A94[12], lbl_8056F114[4], lbl_8056F10C[8];
 
