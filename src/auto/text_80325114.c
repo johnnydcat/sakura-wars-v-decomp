@@ -2236,9 +2236,8 @@ void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
     extern const f32 lbl_803D8478[];
     union { u64 u; f32 f[2]; } a, b;
     u64 r;
-    f32 h;
-    f32 width;
     f32 d;
+    f32 h;
     f32 y;
     f32 x;
     s32 neg;
@@ -2256,8 +2255,7 @@ void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
     M2C_FIELD(arg0, f32 *, 0) = x;
     d -= M2C_FIELD(arg2, f32 *, 0x38);
     M2C_FIELD(arg0, f32 *, 4) = y;
-    width = x + M2C_FIELD(arg1, f32 *, 0x4C);
-    M2C_FIELD(arg0, f32 *, 8) = width;
+    M2C_FIELD(arg0, f32 *, 8) = x + M2C_FIELD(arg1, f32 *, 0x4C);
     h = y + M2C_FIELD(arg1, f32 *, 0x50);
     M2C_FIELD(arg0, f32 *, 0xC) = h;
     neg = d < lbl_803D8478[0];
@@ -2340,24 +2338,25 @@ extern "C" void *fn_8032A6F0(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma cplusplus on
 extern "C" void *fn_8032A7A0(void *arg0, s32 arg1, s32 arg2) {
-    void *ret;
+    struct Obj { u8 pad[0x14]; void *head; u8 pad18[0x10]; void *child; };
+    struct It { void *p; } it, end;
+    Obj *self = (Obj *) arg0;
     void *child;
-    void **head;
-    void **p;
+    void *ret;
 
-    child = M2C_FIELD(arg0, void **, 0x28);
+    child = self->child;
     if (child != NULL && fn_80325150((char *) child + 4, arg1) != 0) {
-        return M2C_FIELD(arg0, void **, 0x28);
+        return self->child;
     }
     if (arg2 != 0) {
-        p = M2C_FIELD(arg0, void ***, 0x14);
-        head = (void **) ((char *) arg0 + 0x14);
-        while (p != head) {
-            ret = ((VObj80326 *) ((char *) p - 4))->s14(arg1, 1);
+        it.p = self->head;
+        end.p = &self->head;
+        while (it.p != end.p) {
+            ret = ((VObj80326 *) ((char *) it.p - 4))->s14(arg1, 1);
             if (ret != NULL) {
                 return ret;
             }
-            p = (void **) *p;
+            it.p = M2C_FIELD(it.p, void **, 0);
         }
     }
     return NULL;
