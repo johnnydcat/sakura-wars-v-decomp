@@ -19892,7 +19892,7 @@ void fn_802721A0(void *arg0) {
     fn_8028280C(temp_r3);
 }
 
-void fn_80272634(void *arg0, u8 arg1, s32 *arg2) {
+void fn_80272634(void *arg0, s32 arg1, s32 *arg2) {
 s32 fn_80282CD4(void *,s32,s32*);
 s32 fn_80282CF8(void *,s32,s32*);
 s32 fn_80282D1C();
@@ -19905,10 +19905,10 @@ s32 fn_80282DF8(void *,s32,s32*);
 s32 fn_80282E1C(void *,s32,s32*);
 s32 fn_80282E40(void *,s32,s32*);
 s32 fn_80282E64(void *,s32,s32*);
+s32 sp30;
 s32 sp2C;
 s32 sp28;
 s32 sp24;
-s32 sp30;
 s32 sp20;
 s32 sp1C;
 s32 sp18;
@@ -19916,23 +19916,23 @@ s32 sp14;
 s32 sp10;
 s32 spC;
 s32 sp8;
-M2C_FIELD(arg2,s32*,0)=fn_80282CD4(arg0,arg1,&sp2C)?sp2C:-1;
-M2C_FIELD(arg2,s32*,4)=fn_80282CF8(arg0,arg1,&sp28)?sp28:-1;
-if(fn_80282D1C(arg0,arg1,arg2+2,arg2+3)==0) {
+M2C_FIELD(arg2,s32*,0)=fn_80282CD4(arg0,(u8)arg1,&sp2C)==0?-1:sp2C;
+M2C_FIELD(arg2,s32*,4)=fn_80282CF8(arg0,(u8)arg1,&sp28)==0?-1:sp28;
+if(fn_80282D1C(arg0,(u8)arg1,arg2+2,arg2+3)==0) {
 M2C_FIELD(arg2,s32*,8)=-1;
 M2C_FIELD(arg2,s32*,0xc)=-1;
 }
-M2C_FIELD(arg2,s32*,0x10)=fn_80282D40(arg0,arg1,&sp24)?sp24:-1;
-if(fn_80282A00(arg0,arg1,&sp30)==0) sp30=0;
+M2C_FIELD(arg2,s32*,0x10)=fn_80282D40(arg0,(u8)arg1,&sp24)==0?-1:sp24;
+if(fn_80282A00(arg0,(u8)arg1,&sp30)==0) sp30=0;
 M2C_FIELD(arg2,s32*,0x14)=sp30!=0;
 if(sp30!=0) {
-M2C_FIELD(arg2,s32*,0x18)=fn_80282D8C(arg0,arg1,&sp20)?sp20:-1;
-M2C_FIELD(arg2,s32*,0x1c)=fn_80282DB0(arg0,arg1,&sp1C)?sp1C:-1;
-M2C_FIELD(arg2,s32*,0x20)=fn_80282DD4(arg0,arg1,&sp18)?sp18:-1;
-M2C_FIELD(arg2,s32*,0x24)=fn_80282DF8(arg0,arg1,&sp14)?sp14:-1;
-M2C_FIELD(arg2,s32*,0x28)=fn_80282E1C(arg0,arg1,&sp10)?sp10:-1;
-M2C_FIELD(arg2,s32*,0x2c)=fn_80282E40(arg0,arg1,&spC)?spC:-1;
-M2C_FIELD(arg2,s32*,0x30)=fn_80282E64(arg0,arg1,&sp8)?sp8:-1;
+M2C_FIELD(arg2,s32*,0x18)=fn_80282D8C(arg0,(u8)arg1,&sp20)==0?-1:sp20;
+M2C_FIELD(arg2,s32*,0x1c)=fn_80282DB0(arg0,(u8)arg1,&sp1C)==0?-1:sp1C;
+M2C_FIELD(arg2,s32*,0x20)=fn_80282DD4(arg0,(u8)arg1,&sp18)==0?-1:sp18;
+M2C_FIELD(arg2,s32*,0x24)=fn_80282DF8(arg0,(u8)arg1,&sp14)==0?-1:sp14;
+M2C_FIELD(arg2,s32*,0x28)=fn_80282E1C(arg0,(u8)arg1,&sp10)==0?-1:sp10;
+M2C_FIELD(arg2,s32*,0x2c)=fn_80282E40(arg0,(u8)arg1,&spC)==0?-1:spC;
+M2C_FIELD(arg2,s32*,0x30)=fn_80282E64(arg0,(u8)arg1,&sp8)==0?-1:sp8;
 }
 }
 
