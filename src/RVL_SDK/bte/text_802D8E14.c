@@ -5052,6 +5052,7 @@ return 0;
 #pragma optimization_level reset
 #pragma scheduling off
 void fn_802F6CB0(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x58)=M2C_FIELD(arg1,BteFlowSpec *,8); }
+#pragma scheduling reset
 
 void fn_802F6CF0(void *arg0, void *arg1) {
     typedef struct { s32 w[6]; } Blk24;
@@ -5501,7 +5502,7 @@ void fn_802F8E3C(u32 arg0, s16 *arg1) {
  } else fn_802F9564((M2C_UNK)p,12,arg1);
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802F8F44(u32 arg0, s16 *arg1) {
  extern u8 lbl_804DC788[];
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16*);
