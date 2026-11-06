@@ -9033,6 +9033,42 @@ s32 fn_8023B7B0(M2C_UNK arg0, s32 *arg1) {
     return 0x1E;
 }
 
+#pragma use_lmw_stmw on
+void fn_8023B7C4(const u8 *str, s32 len, void *arg2, void *arg3, void *arg4) {
+    const s8 *s = (const s8 *)str;
+    s16 *out0 = arg2;
+    s16 *out1 = arg3;
+    s16 *out2 = arg4;
+    s32 i;
+    s16 h;
+
+    if (lbl_80454C18 == 0) {
+        lbl_80454C18++;
+    }
+    *out0 = 0;
+    *out1 = 0;
+    *out2 = 0;
+    if (s == NULL && len <= 0) {
+        return;
+    }
+    h = lbl_803CBCC0[0x100];
+    for (i = 0; i < len; i++) {
+        h = lbl_803CBCC0[(h * lbl_803CBCC0[0x80 + s[i]]) % 1024];
+    }
+    *out0 = h;
+    h = lbl_803CBCC0[0x200];
+    for (i = 0; i < len; i++) {
+        h = lbl_803CBCC0[(h * lbl_803CBCC0[0x80 + s[i]]) % 1024];
+    }
+    *out1 = h;
+    h = lbl_803CBCC0[0x300];
+    for (i = 0; i < len; i++) {
+        h = lbl_803CBCC0[(h * lbl_803CBCC0[0x80 + s[i]]) % 1024];
+    }
+    *out2 = h;
+}
+#pragma use_lmw_stmw reset
+
 #pragma dont_inline on
 void fn_8023BF6C(void) {
     M2C_UNK fn_8023B7A4();
@@ -9145,7 +9181,6 @@ extern s32 lbl_80454C18;
 extern const u8 lbl_803CC7C8[];
 #pragma pop
 s32 fn_8023AE48(u8 *, s32, s32 *, void *);
-void fn_8023B7C4(const u8 *, s32, void *, void *, void *);
 void fn_8023C20C(s32 arg0) {
     M2C_UNK memcpy();
     void *handle;
@@ -30086,17 +30121,16 @@ CriTimeBlock76504 a,b,c;
 CriQueueEntry queue;
 s64 outTime;
 s32 result,bytes,initial,t0,t1,rate,n2,n1,n3,n0;
-s32 *base,*last,*latest;
 u8 *state;
 s64 time;
 void *decoder;
 u8 *packet;
 void *logger,*other,*display;
-s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel;
+s32 feature,mode,height,changed,found,codec,enabled,test,delta,limit,channel,lastTime,first;
 
 void (*callback)(s32,s32,s32);
 s32 cbarg;
-
+s32 *base,*last,*latest;
 state=M2C_FIELD(self,u8**,0x2068);decoder=M2C_FIELD(state,void**,0);packet=state+0x14;
 M2C_FIELD(self,s32*,0x3908)=0;
 fn_802581E4(decoder,M2C_FIELD(self,s32*,0x3904),M2C_FIELD(self,s32*,0x3900));
@@ -30157,7 +30191,8 @@ else{
 a=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);fn_8027F824((s32*)&a,&t0,&rate);
 fn_8027F824(last+1,&t1,&rate);
 limit=rate*fn_8027E748((s32)self,0x35);
-if(t0<=t1)test=1;else test=t1+limit<=t0;
+first=t0;lastTime=t1;
+if(first<=lastTime)test=1;else test=lastTime+limit<=first;
 }
 if(test)goto enable;
 }
