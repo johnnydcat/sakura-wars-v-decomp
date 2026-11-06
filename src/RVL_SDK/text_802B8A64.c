@@ -365,6 +365,15 @@ static inline void WudSimpleCmd802C(u8 *p, u32 command, u8 data, void (*callback
     cmd.callback = callback;
     WudPush802C(p, cmd);
 }
+static inline void WudSpeakerOnCmd802C(u8 *p, u8 data) {
+    WudCommand7200 cmd;
+    cmd.data[0] = data;
+    p[0x994] = 1;
+    cmd.length = 1;
+    cmd.command = 0x13;
+    cmd.callback = 0;
+    WudPush802C(p, cmd);
+}
 static inline void WudCmd1A802C(u8 *p, u8 data, void (*callback)(s32, s32)) {
     WudCommand7200 cmd;
     cmd.length = 1;
@@ -5075,20 +5084,11 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
                 p[0x994] = 1;
                 WudSimpleCmd802C(p, 0x13, 4, 0);
                 WudCmd1A802C(p, 4, 0);
-                {
-                    u8 one = 1;
-                    WudWriteReg802C(p, &one, 1, 0x04B00030, 0);
-                }
+                WudWriteByte802C(p, 1, 0x04B00030, 0);
                 WudWriteRegV802C(p, lbl_803D7B20 + (lbl_8057037D - 1) * 9, 9, 0x04B00000, 0);
                 WudWriteRegV802C(p, lbl_803D7B50 + (lbl_8057037D - 1) * 2, 2, 0x04B0001A, 0);
-                {
-                    u8 val = mode;
-                    WudWriteReg802C(p, &val, 1, 0x04B00033, 0);
-                }
-                {
-                    u8 val2 = 8;
-                    WudWriteReg802C(p, &val2, 1, 0x04B00030, (void (*)(s32, s32))fn_802C57F0);
-                }
+                WudWriteByte802C(p, mode, 0x04B00033, 0);
+                WudWriteByte802C(p, 8, 0x04B00030, (void (*)(s32, s32))fn_802C57F0);
                 WudFinalCmd802C(p, callback);
                 OSRestoreInterrupts(level);
                 return 0;
