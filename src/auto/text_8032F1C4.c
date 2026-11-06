@@ -852,7 +852,7 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 
 #pragma dont_inline off
 #pragma push
-#pragma opt_propagation off
+#pragma global_optimizer off
 void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
         Pair80333CA0 head;
