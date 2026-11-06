@@ -7068,7 +7068,7 @@ done:
 s32 ISFS_OpenAsync(const char *fname, s32 mode, s32 cb, s32 ctx)
 {
     extern s32 hId_805705BC;
-    extern M2C_UNK _isfsFuncCb[];
+    extern M2C_UNK _isfsFuncCb(s32, void *);
     u32 strnlen(const char *, u32);
     void *iosAllocAligned(s32, s32, s32);
     s32 IOS_OpenAsync(void *, s32, void *, void *);
