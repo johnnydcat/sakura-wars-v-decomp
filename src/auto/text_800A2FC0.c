@@ -18757,17 +18757,12 @@ case 4: fn_8001B480(M2C_FIELD(arg0,s32 *,0x68),4,1,13); break;
 #pragma cplusplus on
 extern "C" void fn_800D0DDC(void *arg0, s32 arg1, s32 arg2) {
     void *node = M2C_FIELD(arg0, void **, 0x50);
-    void *e;
+    void *e = M2C_FIELD(node, s32 *, 0x34) <= 0 ? NULL : fn_800D861C(node, arg1);
     s32 id;
     s32 value;
     s32 n;
     s32 kind;
 
-    if (M2C_FIELD(node, s32 *, 0x34) <= 0) {
-        e = NULL;
-    } else {
-        e = fn_800D861C(node, arg1);
-    }
     switch (arg1) {
     case 0:
     case 1:
