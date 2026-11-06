@@ -17,7 +17,9 @@ return (s32)(1000.0f*result);
 }
 base=(f32)value;
 scaled=(f32)scale;
-result=(f32)fn_8022458C(2.0,(scaled*lbl_80426128[key]+base)/78642000.0f);
+scaled *= lbl_80426128[key];
+base += scaled;
+result=(f32)fn_8022458C(2.0,base/78642000.0f);
 return (s32)(1000.0f*result);
 }
 #pragma pop
