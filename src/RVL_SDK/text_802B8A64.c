@@ -411,8 +411,8 @@ static inline void WudWriteRegV802C(u8 *p, void *data, u8 size, u32 address, voi
 static inline void WudWriteByte802C(u8 *p, u8 value, u32 address, void (*callback)(s32, s32)) {
     M2C_UNK memcpy(void*,void*,s32);
     WudCommand7200 copy;
-    u8 v = value;
     u8 len = 1;
+    u8 v = value;
     WudCommand7200 cmd;
     cmd.command = 0x16;
     cmd.length = 0x15;
