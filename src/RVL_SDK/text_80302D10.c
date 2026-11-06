@@ -5133,9 +5133,7 @@ if(status&0x800) {
 M2C_FIELD(regs,volatile u32 *,0x6800)=(M2C_FIELD(regs,volatile u32 *,0x6800)&0x7F5)|0x800;
 M2C_FIELD(exi,s32 *,0x20)=0;
 offset=chan<<2;
-base=0x80000000;
-cached=(u8 *)(base+offset);
-M2C_FIELD(cached,s32 *,0x30C0)=0;
+M2C_FIELD((u8*)__EXITimeBase+offset,s32 *,0x30C0)=0;
 }
 if(status&0x1000) {
 { s64 time=OSGetTime();
@@ -5149,17 +5147,13 @@ if(now-M2C_FIELD(regs,s32 *,0x30C0)<3) present=0;
 } else {
 M2C_FIELD(exi,s32 *,0x20)=0;
 offset=chan<<2;
-base=0x80000000;
-cached=(u8 *)(base+offset);
-M2C_FIELD(cached,s32 *,0x30C0)=0;
+M2C_FIELD((u8*)__EXITimeBase+offset,s32 *,0x30C0)=0;
 present=0;
 }
 } else if(!(status&0x1000) || (status&0x800)) {
 M2C_FIELD(exi,s32 *,0x20)=0;
 offset=chan<<2;
-base=0x80000000;
-cached=(u8 *)(base+offset);
-M2C_FIELD(cached,s32 *,0x30C0)=0;
+M2C_FIELD((u8*)__EXITimeBase+offset,s32 *,0x30C0)=0;
 present=0;
 }
 OSRestoreInterrupts(level);
@@ -5466,9 +5460,9 @@ M2C_UNK OSReport(const void*,...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 s32 result,n;
 u8 *block;
-s32 index,offset;
+s32 offset,index;
 u8 *requests=(u8*)lbl_804E6160;
-u8 *entry;
+register u8 *entry;
 char *messages=lbl_804210D0;
 index=lbl_80570560;offset=index<<5;
 entry=requests+offset;
