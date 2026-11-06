@@ -253,6 +253,11 @@ static inline void *StrCreate(void *owner, s8 *s, s32 len) {
     return fn_803ACD98(owner, s, len, 0);
 }
 
+extern void *lbl_8056FC10;
+static inline void *StrCStr(void *s) {
+    return s ? (u8 *)s + 0xC : lbl_8056FC10;
+}
+
 #pragma use_lmw_stmw on
 void fn_8008D8F0(void *arg0) {
     typedef struct Pair { s32 a, b; } Pair;
@@ -269,7 +274,6 @@ void fn_8008D8F0(void *arg0) {
     u64 fn_803AD888(Pair *, const char *);
     s32 fn_803AD36C(Pair *);
     void fn_8037D0E8(void *, s32);
-    void *fn_803ACD98(void *, s8 *, s32, s32);
     s32 strlen(s8 *);
     void *fn_8001787C(s32);
     void fn_8008F074(void **, s32);
@@ -314,7 +318,6 @@ void fn_8008D8F0(void *arg0) {
     case 1: {
         s8 *name;
         void *str;
-        s32 len;
         fn_803AD26C(&s78);
         fn_803AD26C(&s70);
         fn_803AD27C(&s78, M2C_FIELD(arg0, void **, 0xA0));
@@ -338,24 +341,26 @@ void fn_8008D8F0(void *arg0) {
         str = M2C_FIELD(arg0, void **, 0xB0);
         if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
         if (name && *name) {
-            len = strlen(name);
-            if (!name || len <= 0) str = NULL;
-            else str = fn_803ACD98((void **)arg0 + 0x2C, name, len, 0);
-            M2C_FIELD(arg0, void **, 0xB0) = str;
+            M2C_FIELD(arg0, void **, 0xB0) = StrCreate((void *)((u32)arg0 + 0xB0), name, strlen(name));
         } else M2C_FIELD(arg0, void **, 0xB0) = NULL;
         M2C_FIELD(arg0, s32 *, 0x58)++;
     }
     case 2: {
+        void *n2;
+        void *p;
         BOOL made = 0;
-        void *p = fn_8001787C(0x168);
+        p = fn_8001787C(0x168);
         if (p) {
-            void *n2 = M2C_FIELD(arg0, void **, 0xB0) ? (u8 *)M2C_FIELD(arg0, void **, 0xB0) + 0xC : lbl_8056FC10;
+            n2 = M2C_FIELD(arg0, void **, 0xB0) ? (u8 *)M2C_FIELD(arg0, void **, 0xB0) + 0xC : lbl_8056FC10;
             fn_8008F074(&tmp, 5);
             made = 1;
             p = fn_800AEEC0(p, arg0, tmp ? (u8 *)tmp + 0xC : lbl_8056FC10, n2, 1, 0, 0);
         }
         M2C_FIELD(arg0, void **, 0x9C) = p;
-        if (made && tmp && --M2C_FIELD(tmp, s32 *, 8) == 0) fn_8037D0E8(tmp, 0);
+        if (made) {
+            void *t = tmp;
+            if (t && --M2C_FIELD(t, s32 *, 8) == 0) fn_8037D0E8(t, 0);
+        }
         M2C_FIELD(arg0, s32 *, 0x58)++;
     }
     case 3: {
@@ -405,10 +410,10 @@ void fn_8008D8F0(void *arg0) {
         fn_8037EDD0(fn_8008F528(0), src,
             (((a >> 24) | ((a >> 8) & 0xFF00)) | ((a << 24) | ((a << 8) & 0xFF0000)))
           + (((b >> 24) | ((b >> 8) & 0xFF00)) | ((b << 24) | ((b << 8) & 0xFF0000))));
-        M2C_FIELD(arg0, s32 *, 0x58) = 20;
     }
     case 20:
     load: {
+        void *name;
         struct ActorVt *child;
         s32 v;
         u8 *hdr;
@@ -416,9 +421,9 @@ void fn_8008D8F0(void *arg0) {
         u32 *e;
         u32 off;
         s32 i;
-        void *name;
         s32 res;
         child = M2C_FIELD(arg0, struct ActorVt **, 0x9C);
+        M2C_FIELD(arg0, s32 *, 0x58) = 20;
         if (child) {
 #pragma cplusplus on
             child->v11();
