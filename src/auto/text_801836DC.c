@@ -201,16 +201,6 @@ static inline void *Actor_MotionRes(void *p, s32 id) {
     }
     return result;
 }
-#pragma push
-#pragma dont_inline off
-#pragma opt_common_subs on
-static inline void *Actor_ShadowResource(void *p) {
-    if (Actor_MotionRes(p, 0) &&
-        M2C_FIELD(Actor_MotionRes(p, 0), u32 *, 0) == M2C_FIELD(M2C_FIELD(p, void **, 0x1A8), u32 *, 0x40))
-        return M2C_FIELD(p, void **, 0x3F0);
-    return M2C_FIELD(p, void **, 0x3F4);
-}
-#pragma pop
 static inline s32 Actor_ListAt(void *p, u32 n) {
     void *list = M2C_FIELD(p, void **, 0x220);
     if (M2C_FIELD(list, void **, 0x58) == NULL || M2C_FIELD(list, u32 *, 0x54) <= n) return 0;
