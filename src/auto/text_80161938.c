@@ -1228,6 +1228,14 @@ changed=1;
 if(changed)fn_8036ECA4(M2C_FIELD(fn_8000FBB0(1),s32*,0x28),M2C_FIELD(arg0,f32*,0xB0),M2C_FIELD(arg0,f32*,0xB4));
 }
 
+#pragma cplusplus on
+#pragma use_lmw_stmw on
+extern "C" s32 fn_80165A94(void *arg0, void *arg1) {
+    return 0;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus off
+
 s32 fn_80165DB8(void *arg0) { s32 i; for(i=0;i<5;i++){ void *p=M2C_FIELD(arg0,void **,0x48); u32 flags; if(p==NULL)return 0; flags=M2C_FIELD(p,u32 *,4); if(flags&0x40000000)return 0; if(!(flags&0x20000000))return 0; arg0=(u8 *)arg0+4; } return 1; }
 
 M2C_UNK fn_80165EDC(s32 arg0, s32 arg1) {
