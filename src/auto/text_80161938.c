@@ -113,6 +113,9 @@ struct DelBase4 { u8 pad[4]; };
 struct DelObj4 : DelBase4 { virtual ~DelObj4(); };
 struct DelBase10 { u8 pad[0x10]; };
 struct DelObj10 : DelBase10 { virtual ~DelObj10(); };
+struct VObj10 : DelBase10 {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void destroy();
+};
 extern "C" M2C_UNK fn_8000ED4C(const char *, ...);
 extern "C" void *fn_8001BB14(s32);
 extern "C" DelObj4 *fn_8001E1F0(void *, void *);
@@ -4688,7 +4691,7 @@ Variant v;
 V4 pos, rot;
 V4 p2, r2;
 V4 tmp, dir, neg, res;
-s32 value, type, ok;
+s32 value, ok;
 void *data, *p, *scene, *obj;
 s32 *entry;
 self = arg0;
@@ -4723,8 +4726,7 @@ if (actor != NULL && (M2C_FIELD(actor, u32 *, 0x54) & 0x4000)) {
 data = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
 if (data != NULL) entry = (s32 *)(M2C_FIELD(data, u8 **, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C);
 else entry = NULL;
-if (entry != NULL) type = *entry; else type = 0;
-switch (type) {
+switch (entry != NULL ? *entry : 0) {
 case 0: fn_80170570(self, actor); break;
 case 1: case 2: fn_80170BC4(self, actor); break;
 }
@@ -4738,8 +4740,7 @@ if (actor != NULL) {
 data = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
 if (data != NULL) entry = (s32 *)(M2C_FIELD(data, u8 **, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C);
 else entry = NULL;
-if (entry != NULL) type = *entry; else type = 0;
-switch (type) {
+switch (entry != NULL ? *entry : 0) {
 case 0: fn_80170570(self, actor); break;
 case 1: case 2: fn_80170BC4(self, actor); break;
 }
