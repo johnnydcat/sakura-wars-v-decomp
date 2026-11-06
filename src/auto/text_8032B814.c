@@ -255,7 +255,12 @@ void fn_8032BCD0(s32 *arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_8032BCF0(Obj8032B814 *arg0, u32 arg1, Color8032B814 *arg2) {
-    setColor8032B814(arg0, arg1 >> 1, *arg2);
+    Color8032B814 color = *arg2;
+
+    arg0->colors[arg1 >> 1].c[0] = color.c[0];
+    arg0->colors[arg1 >> 1].c[1] = color.c[1];
+    arg0->colors[arg1 >> 1].c[2] = color.c[2];
+    arg0->colors[arg1 >> 1].c[3] = color.c[3];
 }
 
 u8 fn_8032BD30(Obj8032B814 *arg0, u32 arg1) {
@@ -304,8 +309,8 @@ extern "C" void fn_8032BD70(void *arg0) {
     Color8_8032BD70 fg8, bg8;
     u8 overflow;
     f32 f0, f1, f2, f3, f4, f5, f6, f7, f29, f28, f30, f31;
-    s32 result, count, flag, idx, dv;
     u16 *text;
+    s32 result, count, flag, idx, dv;
     u16 *mtext;
     s32 mcount;
     f32 mscale;
@@ -340,13 +345,13 @@ extern "C" void fn_8032BD70(void *arg0) {
         fg8.c[1] = clamp8032BD70(fg16.v[1]);
         fg8.c[2] = clamp8032BD70(fg16.v[2]);
         fg8.c[3] = clamp8032BD70(fg16.v[3]);
-        fgWord = *(u32 *)&fg8;
         p = M2C_FIELD(arg0, void **, 0x28);
         bg16 = *(Color16_8032BD70 *)((u8 *)p + 0x2C);
         bg8.c[0] = clamp8032BD70(bg16.v[0]);
         bg8.c[1] = clamp8032BD70(bg16.v[1]);
         bg8.c[2] = clamp8032BD70(bg16.v[2]);
         bg8.c[3] = clamp8032BD70(bg16.v[3]);
+        fgWord = *(u32 *)&fg8;
         bgWord = *(u32 *)&bg8;
         fn_80330360((u8 *)&state, (const u8 *)&fgWord, (const u8 *)&bgWord);
 
@@ -538,26 +543,19 @@ extern "C" void fn_8032C9B0(Base8032B814 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern "C" void *memcpy(void *, const void *, u32);
-extern "C" u16 fn_8032CA20(void *arg0, const u16 *str, u16 dstIdx, u16 strLen) {
-    u16 bytes;
-    u16 bufLen;
-    u16 remain;
-    u16 cpLen;
-
-    if (M2C_FIELD(arg0, u16 **, 0xD4) == NULL) {
-        return 0;
-    }
-    bytes = M2C_FIELD(arg0, u16 *, 0xF8);
-    bufLen = bytes == 0 ? 0 : (u16)(bytes / 2 - 1);
-    if (dstIdx >= bufLen) {
-        return 0;
-    }
-    remain = bufLen - dstIdx;
-    cpLen = strLen > remain ? remain : strLen;
-    memcpy(M2C_FIELD(arg0, u16 **, 0xD4) + dstIdx, str, cpLen * 2);
-    M2C_FIELD(arg0, u16 *, 0xFA) = dstIdx + cpLen;
-    M2C_FIELD(arg0, u16 **, 0xD4)[M2C_FIELD(arg0, u16 *, 0xFA)] = 0;
-    return cpLen;
+extern "C" u16 fn_8032CA20(void *arg0, const u16 *str, u32 dstIdx, u32 strLen) {
+u16 bytes; u16 bufLen; u16 remain; u32 cpLen;
+if(M2C_FIELD(arg0,u16**,0xD4)==NULL)return 0;
+bytes=M2C_FIELD(arg0,u16*,0xF8);
+bufLen=bytes==0?0:(u16)(bytes/2-1);
+if(dstIdx>=bufLen)return 0;
+remain=bufLen-dstIdx;
+cpLen=strLen;
+if(cpLen>remain)cpLen=remain;
+memcpy(M2C_FIELD(arg0,u16**,0xD4)+(u16)dstIdx,str,(u16)cpLen*2);
+M2C_FIELD(arg0,u16*,0xFA)=dstIdx+cpLen;
+M2C_FIELD(arg0,u16**,0xD4)[M2C_FIELD(arg0,u16*,0xFA)]=0;
+return cpLen;
 }
 
 #pragma cplusplus off
