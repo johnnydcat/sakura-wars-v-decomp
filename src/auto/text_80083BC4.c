@@ -21,8 +21,6 @@ static Vec3i lbl_803E9338 = { 1, 1, 1 };
 static Vec3i lbl_803E9344 = { 1, 1, 1 };
 static Vec3i lbl_803E9350 = { 1, 1, 1 };
 
-#pragma push
-#pragma scheduling 750
 void fn_80083BC4(void) {
     extern const Vec3i lbl_803C9750;
     Vec3i a = lbl_803E9338;
