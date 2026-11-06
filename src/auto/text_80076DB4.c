@@ -17,6 +17,23 @@ static inline void ClearObjectFlags(void *obj, u32 mask) {
 M2C_FIELD(obj,u32*,4) &= ~mask;
 }
 #pragma global_optimizer reset
+M2C_UNK fn_8037D0E8(void *, s32);
+static inline void RefRelease(void *obj) {
+    if (obj != NULL) {
+        s32 count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
+            fn_8037D0E8(obj, 0);
+        }
+    }
+}
+static inline void RefAssign(void **dst, void *src) {
+    RefRelease(*dst);
+    if (src != NULL) {
+        M2C_FIELD(src, s32 *, 8)++;
+    }
+    *dst = src;
+}
 extern u8 *lbl_8056FE00;
 static inline u32 Swap32_8007823C(u32 x) {
 return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
@@ -75,7 +92,6 @@ void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     return arg0;
 }
 
-#pragma opt_common_subs off
 #pragma global_optimizer on
 #pragma switch_tables off
 void fn_80076E60(void *arg0) {
@@ -133,7 +149,6 @@ flags=M2C_FIELD(arg0,s32*,4);
 if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,u32*,4)|=0x2000;
 }
 #pragma switch_tables reset
-#pragma opt_common_subs reset
 
 s32 fn_80077060(void *arg0) {
     extern s32 lbl_8056FDF0;
@@ -352,6 +367,10 @@ extern "C" void fn_8007761C(void *arg0) {
         M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) & 0xFFFFDFFF;
     }
 }
+
+void fn_800776B4(void *arg0) {
+}
+
 #pragma cplusplus off
 
 s32 fn_80077FA8(void *arg0) {
