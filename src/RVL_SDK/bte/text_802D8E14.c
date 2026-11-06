@@ -2575,7 +2575,7 @@ void fn_802DDA94(void) {
  void *fn_802F69F8(s32,s32);
  M2C_UNK memset(void *,s32,s32);
  extern u8 lbl_804D8CA8[],lbl_804DBB98[],lbl_804DBFA0[];
- u16 data[15]; u8 count=0; u8 *b; u8 *a; u8 *out; u32 i; u8 *entry; void *link; u8 *channel; u8 id; s32 offset;
+ u16 data[15]; u8 count=0; u8 *b; u8 *a; u8 *out; u32 i; u8 *entry; void *link; u8 *channel; u8 id; s32 offset; u8 *sdp;
 
  memset(data,0,30);
  b=lbl_804DBB98; a=lbl_804D8CA8;
@@ -2597,8 +2597,9 @@ void fn_802DDA94(void) {
  count++;
  }
  }
- data[0]=M2C_FIELD(lbl_804DBFA0,u16 *,4);
- data[1]=M2C_FIELD(lbl_804DBFA0,u16 *,2);
+ sdp=lbl_804DBFA0;
+ data[0]=M2C_FIELD(sdp,u16 *,4);
+ data[1]=M2C_FIELD(sdp,u16 *,2);
  data[2]=count;
  M2C_FIELD(lbl_804D8CA8,void (**)(s32,void *),0x224)(15,data);
 }
@@ -3470,6 +3471,8 @@ return 1;
 }
 return 7;
 }
+#pragma push
+#pragma scheduling 7400
 void fn_802E0514(u8 *arg0) {
 M2C_UNK fn_802D8E00(void *);
 extern u8 lbl_8041B98C[];
@@ -13017,8 +13020,8 @@ void fn_802FB924(void *,s32);
 void fn_802F7F64(u32);
 s32 fn_802F185C(u16);
 if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void *)0x90003,lbl_8041F388,arg1);
-switch((u32)arg1){
-case 5:case 8:
+switch(arg1){
+case 8:case 5:
 fn_802FD120((u8 *)obj,3);
 M2C_FIELD(obj,u8 *,0x6c)=6;
 fn_802FBA98((void *)obj,0);
