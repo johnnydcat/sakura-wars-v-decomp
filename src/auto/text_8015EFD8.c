@@ -464,6 +464,7 @@ extern "C" void fn_8015FCAC(void *arg0) {
         break;
     }
 }
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 void fn_8015FE0C(void *arg0) {
