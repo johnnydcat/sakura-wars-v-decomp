@@ -70,6 +70,7 @@ static inline void Update_ClearPending_8019E22C(void *p) {
 }
 typedef struct Scene83BF4 { u32 unk0, flags; u8 pad08[0x40]; s32 state; void *loader; s32 resource, secondary; void *child; u8 pad5C[8]; s32 unk64; u32 unk68; s32 unk6C; u8 pad70[0x28]; s32 handle98; u32 unk9C; s32 handleA0; } Scene83BF4;
 typedef struct { s32 a, b, c; } S3_801AE0DC;
+typedef struct NumConfigA3494 { u8 pad[0x4C]; u32 count; u8 *entries; } NumConfigA3494;
 extern u8 lbl_80405F50[];
 extern const f32 lbl_805734F8,lbl_805734FC;
 extern const char lbl_803C25B8[];
@@ -15082,44 +15083,38 @@ extern "C" void fn_801A3434(u8 *arg0) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" void *fn_801A3494(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    void *fn_801A3E10(void *, s32, s32, s32, void *);
-    void *fn_8000D7B8(s32);
-    void *fn_8000D760(s32);
-    void *fn_801A31F0(void *, void *, s32, u8 *);
-    void fn_8037EEDC(void *, s32, s32);
-    extern u8 lbl_804063A8[];
-    s32 count;
-    void *buf;
-    void *obj;
-    s32 i;
-
-    fn_801A3E10(arg0, arg1, arg2, arg3, arg4);
-    count = M2C_FIELD(arg4, s32 *, 0x4C);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_804063A8;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_804063A8 + 0x38;
-    M2C_FIELD(arg0, u32 *, 0x0) = 0x544E554D;
-    M2C_FIELD(arg0, u32 *, 0x4CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4D0) = count;
-    buf = fn_8000D7B8(count * 4);
-    M2C_FIELD(arg0, void **, 0x4CC) = buf;
-    if (buf != NULL) {
-        fn_8037EEDC(buf, 0, M2C_FIELD(arg0, u32 *, 0x4D0) * 4);
-        for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x4D0); i++) {
-            obj = fn_8000D760(0x10C);
-            if (obj != NULL) {
-                obj = fn_801A31F0(obj, arg0, M2C_FIELD(arg0, s32 *, 0x238), M2C_FIELD(arg4, u8 **, 0x50) + i * 0x30);
-            }
-            M2C_FIELD(arg0, void ***, 0x4CC)[i] = obj;
-            if (M2C_FIELD(arg0, void ***, 0x4CC)[i] == NULL) {
-                goto fail;
-            }
-        }
-        return arg0;
-    }
-fail:
-    M2C_FIELD(arg0, u32 *, 0x4) |= 0x40000000;
-    return arg0;
+extern "C" void *fn_801A3494(void *arg0,s32 arg1,s32 arg2,s32 arg3,void *arg4) {
+void *fn_801A3E10(void*,s32,s32,s32,void*);
+void *fn_8000D7B8(s32);
+void *fn_8000D760(s32);
+void *fn_801A31F0(void*,void*,s32,u8*);
+void fn_8037EEDC(void*,s32,s32);
+extern u8 lbl_804063A8[];
+u32 count;
+void *buf;
+void *obj;
+s32 i;
+fn_801A3E10(arg0,arg1,arg2,arg3,arg4);
+count=M2C_FIELD(arg4,u32*,0x4C);
+M2C_FIELD(arg0,void**,0x10)=lbl_804063A8;
+M2C_FIELD(arg0,void**,0x34)=lbl_804063A8+0x38;
+M2C_FIELD(arg0,u32*,0)=0x544E554D;
+M2C_FIELD(arg0,u32*,0x4D0)=count;
+M2C_FIELD(arg0,u32*,0x4CC)=0;
+buf=fn_8000D7B8(count*4);
+M2C_FIELD(arg0,void**,0x4CC)=buf;
+if(buf!=NULL) {
+fn_8037EEDC(buf,0,M2C_FIELD(arg0,u32*,0x4D0)*4);
+for(i=0;i<M2C_FIELD(arg0,u32*,0x4D0);i++) {
+obj=fn_8000D760(0x10C);
+if(obj!=NULL) obj=fn_801A31F0(obj,arg0,M2C_FIELD(arg0,s32*,0x238),M2C_FIELD(arg4,u8**,0x50)+i*0x30);
+M2C_FIELD(arg0,void***,0x4CC)[i]=obj;
+if(M2C_FIELD(arg0,void***,0x4CC)[i]==NULL) goto fail;
+}
+return arg0;
+}
+fail: M2C_FIELD(arg0,u32*,4)|=0x40000000;
+return arg0;
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -19426,34 +19421,73 @@ s32 fn_801AC0AC(void *arg0, void *arg1) {
     return 0;
 }
 
-#pragma global_optimizer reset
-s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2) {
+#pragma global_optimizer off
+#pragma scheduling off
+s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2, void *arg3) {
     s32 fn_800629C8(void *, void *, s32);
-    typedef struct { s32 a, b, c, d, e, f, g, h; } A;
-    typedef struct { s32 a, b, c, d, e, f, g, h; f32 i; } B;
-    struct {
-        A a;
-        u8 pad[0x20];
-        s32 type;
-        B b;
-        u8 pad2[0x1C];
-        s32 one;
-    } req;
-    A ta;
-    B tb;
-
-    if (arg1 == NULL || arg2 == NULL) {
-        return 0;
-    }
-    ta = *(A *) arg1;
-    tb = *(B *) arg2;
-    req.a = ta;
-    req.type = 4;
-    req.b = tb;
+    Req req;
+    ReqA *a = arg1;
+    ReqB *b = arg2;
+    s32 b_h;
+    s32 b_g;
+    s32 b_f;
+    s32 b_e;
+    s32 b_d;
+    s32 b_c;
+    s32 b_b;
+    s32 b_a;
+    s32 type;
+    s32 a_h;
+    s32 a_g;
+    s32 a_f;
+    s32 a_e;
+    s32 a_d;
+    s32 a_c;
+    s32 a_b;
+    s32 a_a;
+    f32 b_i;
+    if ((s32)arg1 == 0 || (s32)arg2 == 0) return 0;
+    a_a = a->a;
+    a_b = a->b;
+    a_c = a->c;
+    a_d = a->d;
+    a_e = a->e;
+    a_f = a->f;
+    a_g = a->g;
+    a_h = a->h;
+    type = 4;
+    b_a = b->a;
+    b_b = b->b;
+    b_c = b->c;
+    b_d = b->d;
+    b_e = b->e;
+    b_f = b->f;
+    b_g = b->g;
+    b_h = b->h;
+    b_i = b->i;
+    req.a.a = a_a;
+    req.a.b = a_b;
+    req.a.c = a_c;
+    req.a.d = a_d;
+    req.a.e = a_e;
+    req.a.f = a_f;
+    req.a.g = a_g;
+    req.a.h = a_h;
+    req.type = type;
+    req.b.a = b_a;
+    req.b.b = b_b;
+    req.b.c = b_c;
+    req.b.d = b_d;
+    req.b.e = b_e;
+    req.b.f = b_f;
+    req.b.g = b_g;
+    req.b.h = b_h;
+    req.b.i = b_i;
     req.one = 1;
-    return fn_800629C8(&req.b, &req.a, 0);
+    return ((s32 (*)(void *, void *, s32, void *))fn_800629C8)(&req.b, &req.a, 0, arg3);
 }
-
+#pragma scheduling reset
+#pragma global_optimizer reset
 void fn_801AC3BC(void *arg0, struct V4 *arg1, void *arg2) {
     void *fn_8000FBB0(s32);
     M2C_UNK fn_801C8D28(void *);
@@ -21028,10 +21062,13 @@ M2C_UNK fn_801AF384(s32 arg0, s32 arg1) {
     void *mgr;
     void *obj;
 
-    if (((mgr = lbl_8056FF88) != NULL ? M2C_FIELD(mgr, void **, 0x88) : NULL) != NULL
-        && (obj = M2C_FIELD(mgr != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL, void **, 0x90)) != NULL) {
-        if (arg1 == 0 || !IsAtIndex(obj, arg0)) {
-            fn_801605A4(obj, arg0, 0, 1, 1);
+    mgr = lbl_8056FF88;
+    if ((mgr != NULL ? M2C_FIELD(mgr, void **, 0x88) : NULL) != NULL) {
+        obj = M2C_FIELD(GetUnk88Checked(mgr), void **, 0x90);
+        if (obj != NULL) {
+            if (arg1 == 0 || !IsAtIndex(obj, arg0)) {
+                fn_801605A4(obj, arg0, 0, 1, 1);
+            }
         }
     }
 }
@@ -30007,8 +30044,8 @@ void fn_801C2254(void *arg0) {
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
         obj = M2C_FIELD(arg0, void **, 0x48);
-        base = (void **) ((u8 *) obj + 0x34);
         n = M2C_FIELD(obj, u32 *, 0x1C0);
+        base = (void **) ((u8 *) obj + 0x34);
         for (i = 0; i < n; i++) {
             fn_801B3C70(base[i], 1);
         }
