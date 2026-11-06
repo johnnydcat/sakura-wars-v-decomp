@@ -1,5 +1,6 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ResourceUpdate64154 { u32 unk0, flags; u8 pad8[0x40]; s32 state; void *child; void **items; u32 count; s32 *keys; } ResourceUpdate64154;
 #pragma cplusplus on
 extern "C" void fn_80164F2C(void *, void *, s32);
 #pragma cplusplus reset
@@ -649,6 +650,7 @@ M2C_FIELD(arg0,s32*,0x48)=0;
 M2C_FIELD(arg0,u32*,4)=flags&0xDFFFFFFF;
 }
 
+#pragma cplusplus off
 #pragma use_lmw_stmw on
 void fn_80164154(void *arg0) {
  s32 fn_8000D7B8(s32);
@@ -727,7 +729,7 @@ void fn_80164154(void *arg0) {
  if(child){
 #pragma cplusplus on
  ((VChild*)child)->destroy();
-#pragma cplusplus reset
+#pragma cplusplus off
  M2C_FIELD(arg0,void**,0x4C)=0;
  }
  M2C_FIELD(arg0,u32*,4)|=0x20000000;
@@ -746,9 +748,10 @@ void fn_80164154(void *arg0) {
  if(child){
 #pragma cplusplus on
  ((VChild*)child)->destroy();
-#pragma cplusplus reset
+#pragma cplusplus off
  M2C_FIELD(arg0,void**,0x4C)=0;
  }
+#pragma cplusplus off
 }
 #pragma use_lmw_stmw reset
 
@@ -3420,18 +3423,19 @@ M2C_UNK fn_803AD26C(void*);
 extern const u8 lbl_803C0D70[];
 u32 sp18[2],sp10[2],sp8[2];
 void *buf=0,*anim=0;
-u32 a,b;
+u32 b,a,c;
+u32 d,e;
 void *p;
 u32 size;
 u32 i;
 s32 offset;
-u32 j;
 void *obj,*chunk;
 u32 chunkSize;
+u32 j;
 if(M2C_FIELD(arg1,u32*,0)!=0x41434946 || M2C_FIELD(arg2,u32*,0)!=0x41494E46) goto fail;
 fn_803AD26C(sp18);fn_803AD26C(sp10);fn_803AD26C(sp8);
-a=M2C_FIELD(arg1,u32*,8);
-p=(u8*)arg1+(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));
+c=M2C_FIELD(arg1,u32*,8);
+p=(u8*)arg1+(((c>>24)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000)));
 a=M2C_FIELD(p,u32*,4);b=M2C_FIELD(p,u32*,8);
 size=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))+(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));
 if(!size) goto fail;
@@ -3443,16 +3447,16 @@ obj=fn_8000D760(0x34);if(obj)obj=fn_80141EB0(obj);
 M2C_FIELD(arg0,void**,0x40)=obj;
 if(!obj)goto fail;
 if(!fn_80141FBC(obj,buf,sp18,sp10,sp8))goto fail;
-a=M2C_FIELD(arg2,u32*,0x10);
-M2C_FIELD(arg0,u32*,0x48)=(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));
+c=M2C_FIELD(arg2,u32*,0x10);
+M2C_FIELD(arg0,u32*,0x48)=(((c>>24)|((c>>8)&0xFF00))|((c<<24)|((c<<8)&0xFF0000)));
 if(!M2C_FIELD(arg0,u32*,0x48))return 1;
 M2C_FIELD(arg0,s32*,0x44)=fn_8000D7B8(M2C_FIELD(arg0,u32*,0x48)*4);
 if(!M2C_FIELD(arg0,s32*,0x44))goto fail;
 fn_8037EEDC(M2C_FIELD(arg0,s32*,0x44),0,M2C_FIELD(arg0,u32*,0x48)*4);
 for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x48);offset+=4,i++){
 chunk=(void*)fn_800BE474((s32)arg2,i);
-b=M2C_FIELD(chunk,u32*,8);a=M2C_FIELD(chunk,u32*,4);
-chunkSize=(((b>>24)|((b>>8)&0xFF00))|((b<<24)|((b<<8)&0xFF0000)))+(((a>>24)|((a>>8)&0xFF00))|((a<<24)|((a<<8)&0xFF0000)));
+e=M2C_FIELD(chunk,u32*,8);d=M2C_FIELD(chunk,u32*,4);
+chunkSize=(((e>>24)|((e>>8)&0xFF00))|((e<<24)|((e<<8)&0xFF0000)))+(((d>>24)|((d>>8)&0xFF00))|((d<<24)|((d<<8)&0xFF0000)));
 if(!chunkSize)goto fail;
 anim=fn_8037CF7C(chunkSize,0);
 if(!anim)goto fail;
