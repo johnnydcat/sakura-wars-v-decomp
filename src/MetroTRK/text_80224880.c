@@ -774,7 +774,7 @@ M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
     return (M2C_UNK)dest;
 }
 #pragma opt_common_subs reset
-s32 fn_8022502C(s32 *arg0, u8 arg1, s32 arg2) {
+s32 fn_8022502C(s32 *arg0, s32 arg1, s32 arg2) {
     u8 *addr;
     u8 value;
     u32 count;
@@ -1302,7 +1302,7 @@ s32 fn_80225DF8(u8 *arg0) {
 
 #pragma use_lmw_stmw on
 s32 fn_80225E14(s32 arg0,u8 *arg1,u32 *arg2,s32 *arg3,s32 arg4,s32 arg5) {
-s32 fn_8022502C(s32 *, u8, s32);
+s32 fn_8022502C(s32*,s32,s32);
 s32 fn_80226818(s32*,s32*);
 s32 fn_80226C50(s32,s32*,s32);
 s32 fn_80226008(s32,s32*);
@@ -1400,7 +1400,7 @@ return result;
 
 #pragma use_lmw_stmw on
 s32 fn_80226130(u8 *arg0, u8 arg1, s32 *arg2, s32 *arg3) {
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     
     s32 fn_80226818(s32 *, s32 *);
     s32 fn_80226C50(s32, s32 *, s32);
@@ -1435,7 +1435,7 @@ s32 fn_80226130(u8 *arg0, u8 arg1, s32 *arg2, s32 *arg3) {
 #pragma use_lmw_stmw reset
 
 s32 fn_80226248(void *arg0, s32 *arg1) {
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     s32 fn_80226818(s32 *, s32 *);
     s32 fn_80226C50(s32, s32 *, s32);
     s32 fn_80226008(s32, s32 *);
@@ -1471,7 +1471,7 @@ s32 fn_80226248(void *arg0, s32 *arg1) {
 }
 
 s32 fn_8022632C(s32 arg0,s32 *arg1,u8 arg2,s32 *arg3) {
-M2C_UNK fn_8022502C(s32 *, u8, s32);
+M2C_UNK fn_8022502C(s32 *,M2C_UNK,M2C_UNK);
 s32 fn_80226818(s32 *,s32 *);
 s32 fn_80226C50(s32,s32 *,s32);
 s32 fn_80226008(s32,s32 *);
@@ -1602,7 +1602,7 @@ void fn_802268D8(s32 arg0) {
 }
 
 M2C_UNK fn_80226900(TRKMessageBuffer *arg0, s32 arg1) {
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
 
     M2C_FIELD(arg0, s32 *, 0x4) = 0;
     M2C_FIELD(arg0, s32 *, 0x8) = 0;
@@ -1892,7 +1892,7 @@ s32 fn_80227004(void) {
 }
 
 s32 fn_8022700C(void) {
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     extern s32 lbl_805700D0;
     extern s32 lbl_805700D4;
     s32 buf[0x10];
@@ -1911,7 +1911,7 @@ s32 fn_8022700C(void) {
 }
 
 s32 fn_8022707C(void) {
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80225A74(void *);
     void fn_80225B40(void *, s32);
     extern s32 lbl_805700D0;
@@ -1935,7 +1935,7 @@ s32 fn_8022707C(void) {
 }
 
 s32 fn_80227104(void) {
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
     extern s32 lbl_805700D0;
     u8 sp8[0x40];
@@ -2135,7 +2135,7 @@ return fn_80226794(arg0);
 }
 
 s32 fn_80227ABC(void) {
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     s32 TRKTargetStopped(void);
     s32 TRKTargetContinue(void);
     extern s32 lbl_805700D0;
@@ -2171,7 +2171,7 @@ s32 fn_80227ABC(void) {
 s32 fn_80227B80(void *arg0) {
     extern s32 lbl_805700D0;
     s32 fn_80226928(void *, u32);
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
     s32 TRKTargetStopped(void);
     s32 fn_80229258(void);
@@ -2270,7 +2270,7 @@ s32 fn_80227B80(void *arg0) {
 
 s32 fn_80227E04(void) {
     s32 fn_8022947C(void);
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     extern s32 lbl_805700D0;
     s32 buf[16];
     s32 err;
@@ -2305,7 +2305,7 @@ s32 fn_80227E04(void) {
 }
 
 s32 fn_80227EBC(void *arg0) {
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK OSReport(const char *, ...);
     void fn_80229938(s8);
     extern s32 lbl_805700D0;
@@ -2745,7 +2745,7 @@ s32 fn_80228D9C(s32 arg0) {
 }
 
 void fn_80228F9C(s32 arg0) {
-    M2C_UNK fn_8022502C(s32 *, u8, s32);
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80226C50(s32, s32 *, M2C_UNK);
     M2C_UNK fn_802282E8(s32 *, s32, s32 *, M2C_UNK, M2C_UNK);
     extern u8 gTRKExceptionStatus_8040C3D0[16];
