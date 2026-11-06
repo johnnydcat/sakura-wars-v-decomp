@@ -15831,7 +15831,7 @@ void *fn_801AE7A8(void *arg0) {
 
 void fn_801AE7EC(void *arg0) {
     M2C_UNK fn_801AB478(s32);
-    M2C_UNK fn_801ABB94();
+    void fn_801ABB94();
     s32 flags;
 
     flags = M2C_FIELD(arg0, s32 *, 4);
@@ -23463,6 +23463,67 @@ M2C_UNK fn_801C8D28(void *arg0) {
         }
     }
 }
+
+#pragma dont_inline off
+M2C_UNK fn_801C8F18(void *arg0) {
+extern f32 lbl_805738B8;
+M2C_UNK fn_800AA6C8(void*,void*);
+void fn_8039E5C8(void*,void*,void*);
+void fn_8006063C(void*,void*);
+M2C_UNK fn_803A12B0(struct Quat*,struct Quat*,f32);
+u8 mat[0x30];
+struct V4 a,b,c,d,e;
+void *part;
+s32 active;
+void *p;
+p=M2C_FIELD(arg0,void**,0x3EC);
+if(p) fn_800AA6C8(p,(u8*)arg0+0x150);
+if(M2C_FIELD(arg0,u32*,0xA4)&0x02000000)fn_801C8D28(arg0);
+if(M2C_FIELD(arg0,u32*,0xB0)&0x01000000) {
+active=0;
+if((M2C_FIELD(arg0,u32*,0xB4)&0x20)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x10))active=1;
+#pragma cplusplus on
+if(active)((ActorVt*)arg0)->v49();
+#pragma cplusplus reset
+p=M2C_FIELD(arg0,void**,0x46C);
+if(!p) {
+if(M2C_FIELD(arg0,void**,0x184))fn_8039E2A8((s32)mat,(s32)arg0+0x150,M2C_FIELD(arg0,void**,0x184));
+else fn_8039E270(mat,(s32)arg0+0x150);
+} else {
+if(M2C_FIELD(arg0,void**,0x184))fn_8039E2A8((s32)mat,(s32)p+0x150,M2C_FIELD(arg0,void**,0x184));
+else fn_8039E270(mat,(s32)p+0x150);
+}
+part=(u8*)M2C_FIELD(arg0,void**,0x238)+0x280;
+fn_8039E5C8((u8*)arg0+0x244,mat,(u8*)part+0x14);
+fn_8039E5C8((u8*)arg0+0x254,mat,(u8*)part+0x24);
+b=fn_803A11D0((struct V4*)((u8*)arg0+0x244),(s32)arg0+0x254);
+a=((struct V4 (*)(const struct V4*,f32))fn_803A12B0)(&b,lbl_805738B8);
+Vec4Copy_Set((Vec4Copy*)((u8*)arg0+0x268),a.x,a.y,a.z,a.w);
+M2C_FIELD(arg0,f32*,0x264)=M2C_FIELD(part,f32*,0x34)*M2C_FIELD(arg0,f32*,0x124);
+fn_8039E5C8((u8*)arg0+0x278,mat,(u8*)part+0x38);
+fn_8039E5C8((u8*)arg0+0x288,mat,(u8*)part+0x48);
+M2C_FIELD(arg0,f32*,0x298)=M2C_FIELD(part,f32*,0x58)*M2C_FIELD(arg0,f32*,0x124);
+d=fn_803A11D0((struct V4*)((u8*)arg0+0x278),(s32)arg0+0x288);
+c=((struct V4 (*)(const struct V4*,f32))fn_803A12B0)(&d,lbl_805738B8);
+Vec4Copy_Set((Vec4Copy*)((u8*)arg0+0x29C),c.x,c.y,c.z,c.w);
+Vec4Copy_Set((Vec4Copy*)((u8*)arg0+0x2AC),M2C_FIELD(arg0,f32*,0x278),M2C_FIELD(arg0,f32*,0x27C),M2C_FIELD(arg0,f32*,0x280),M2C_FIELD(arg0,f32*,0x284));
+e=V4_Sub((struct V4*)((u8*)arg0+0x288),(u8*)arg0+0x278);
+Vec4Copy_Set((Vec4Copy*)((u8*)arg0+0x2BC),e.x,e.y,e.z,e.w);
+fn_8039E5C8((u8*)arg0+0x2CC,mat,part);
+M2C_FIELD(arg0,f32*,0x2DC)=M2C_FIELD(part,f32*,0x10)*M2C_FIELD(arg0,f32*,0x124);
+*(struct V4*)((u8*)arg0+0x2E0)=*(struct V4*)((u8*)arg0+0x244);
+*(struct V4*)((u8*)arg0+0x2F0)=*(struct V4*)((u8*)arg0+0x254);
+M2C_FIELD(arg0,f32*,0x300)=M2C_FIELD(arg0,f32*,0x264);
+M2C_FIELD(arg0,s32*,0x320)=1;
+fn_8006063C((u8*)arg0+0x32C,(u8*)arg0+0x2E0);
+#pragma cplusplus on
+if(active)((ActorVt*)arg0)->v48();
+#pragma cplusplus reset
+fn_8039E5C8((u8*)arg0+0x4AC,mat,(u8*)M2C_FIELD(arg0,void**,0x238)+0x79C);
+}
+}
+#pragma dont_inline reset
+
 #pragma pop
 s32 fn_801CA40C(void *arg0, f32 *arg1) {
 void fn_80174E00(void*,s32);
