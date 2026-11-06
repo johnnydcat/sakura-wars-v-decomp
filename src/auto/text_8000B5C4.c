@@ -22049,7 +22049,8 @@ void fn_8003D17C(void *arg0, void *arg1) {
 }
 
 s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
-    f32 fn_8003E13C(f32, f32);
+    f32 fn_8003E13C_tmp(f32, f32);
+#define fn_8003E13C fn_8003E13C_tmp
     s32 fn_8003F070(void *);
     f32 fn_8039E128(f32);
     s32 fn_8039E1C8(s32);
