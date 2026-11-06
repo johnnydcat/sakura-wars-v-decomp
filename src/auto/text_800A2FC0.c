@@ -9355,6 +9355,7 @@ obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
@@ -33569,20 +33570,22 @@ void fn_800EC114(void *arg0) {
     M2C_UNK fn_8039E338(void *, void *, void *);
     s32 sp8[4];
     void *m;
-    void *temp_r31;
-    u64 temp_r30;
+    u64 saved;
+    void *ptr;
     void *temp_r4;
+    void *ptr2;
+    void *self = arg0;
 
-    if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
+    if (M2C_FIELD(self, s32 *, 0x44) != 0) {
         fn_8000FC28();
         fn_8000FCF8();
-        fn_8001A974(M2C_FIELD(arg0, s32 *, 0x44));
-        fn_8001AAF0(M2C_FIELD(arg0, s32 *, 0x44));
-        temp_r31 = lbl_805709A0;
-        temp_r4 = M2C_FIELD(temp_r31, void **, 0x120);
-        temp_r30 = M2C_FIELD(temp_r4, u16 *, 0x42);
-        fn_80362BB0(temp_r31, temp_r4);
-        M2C_FIELD(M2C_FIELD(temp_r31, void **, 0x120), u16 *, 0x42) = 0xFFFF;
+        fn_8001A974(M2C_FIELD(self, s32 *, 0x44));
+        fn_8001AAF0(M2C_FIELD(self, s32 *, 0x44));
+        ptr = lbl_805709A0;
+        temp_r4 = M2C_FIELD(ptr, void **, 0x120);
+        saved = M2C_FIELD(temp_r4, u16 *, 0x42);
+        fn_80362BB0(ptr, temp_r4);
+        M2C_FIELD(M2C_FIELD(ptr, void **, 0x120), u16 *, 0x42) = 0xFFFF;
         fn_80362950(lbl_805709A0);
         fn_80362980(lbl_805709A0);
         fn_8039E28C();
@@ -33594,9 +33597,9 @@ void fn_800EC114(void *arg0) {
         M2C_FIELD(sp8, f32 *, 8) = lbl_80572328;
         fn_8039E338(m, m, sp8);
         fn_80362968(lbl_805709A0);
-        arg0 = lbl_805709A0;
-        fn_80362BB0(arg0);
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x120), u16 *, 0x42) = temp_r30 & 0xFFFF;
+        ptr2 = lbl_805709A0;
+        fn_80362BB0(ptr2);
+        M2C_FIELD(M2C_FIELD(ptr2, void **, 0x120), u16 *, 0x42) = saved & 0xFFFF;
         fn_8000FC40();
     }
 }
