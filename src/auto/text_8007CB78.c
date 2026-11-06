@@ -3,7 +3,7 @@
 
 extern u8 lbl_803E8C10[];
 static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
-static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return (u8*)(size+(offset+(u32)p)); }
+static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+(p+offset); }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
 #pragma cplusplus on
@@ -253,8 +253,8 @@ s16 *shorts;
 s32 size,id1,id2,i,j,index,count;
 u32 flags;
 void *obj=arg0;
-u8 *chunk,*end;
 u8 *messages=(u8*)lbl_803E8AF8;
+u8 *chunk,*end;
 switch(M2C_FIELD(obj,s32*,0x58)){
 case -1:
 error:
@@ -324,12 +324,12 @@ entry=ChunkPayload(chunk);
 a=M2C_FIELD(entry,u32*,0);M2C_FIELD(entry,u32*,0)=__lwbrx(&a,0);
 b=M2C_FIELD(entry,u32*,4);M2C_FIELD(entry,u32*,4)=__lwbrx(&b,0);
 c=M2C_FIELD(entry,u32*,8);M2C_FIELD(entry,u32*,8)=__lwbrx(&c,0);
-items=entry+12;p=items;shorts=(s16*)items;
-for(i=0;i<M2C_FIELD(entry,s32*,8);i++,p+=16,shorts+=8){
-j0=shorts[0];shorts[0]=__lhbrx(&j0,0);
-j1=shorts[1];shorts[1]=__lhbrx(&j1,0);
-j2=M2C_FIELD(p,s16*,4);M2C_FIELD(p,s16*,4)=__lhbrx(&j2,0);
-j3=M2C_FIELD(p,s16*,6);M2C_FIELD(p,s16*,6)=__lhbrx(&j3,0);
+items=entry+12;shorts=(s16*)items;p=items;
+for(i=0;i<M2C_FIELD(entry,s32*,8);shorts+=8,p+=16,i++){
+j0=M2C_FIELD(p,s16*,0);M2C_FIELD(p,s16*,0)=__lhbrx(&j0,0);
+j1=M2C_FIELD(p,s16*,2);M2C_FIELD(p,s16*,2)=__lhbrx(&j1,0);
+j2=shorts[2];shorts[2]=__lhbrx(&j2,0);
+j3=shorts[3];shorts[3]=__lhbrx(&j3,0);
 }
 size=items+M2C_FIELD(entry,s32*,8)*16-entry;
 M2C_FIELD((u8*)obj+M2C_FIELD(obj,s32*,0xe4)*4,void**,0xe8)=fn_80010E2C(size,0);
@@ -342,9 +342,9 @@ p=(u8*)fn_8001787C(0x50);if(p)p=(u8*)fn_800AC25C(p,obj,found);M2C_FIELD(node,voi
 M2C_FIELD(node,s32*,12)=1;M2C_FIELD(node,void**,16)=M2C_FIELD(obj,void**,0xd4);M2C_FIELD(obj,void**,0xd4)=node;
 }else if(M2C_FIELD(obj,s32*,0x34)>=2){
 count=M2C_FIELD(obj,s32*,0x38);p=M2C_FIELD(obj,u8**,0x3c);
-for(i=0;i<count;i++,p+=20){id1=M2C_FIELD(p,s32*,0);id2=M2C_FIELD(p,s32*,4);if(M2C_FIELD(entry,s32*,4)==id1)break;}
+for(i=0;i<count;p+=20,i++){id1=M2C_FIELD(p,s32*,0);id2=M2C_FIELD(p,s32*,4);if(M2C_FIELD(entry,s32*,4)==id1)break;}
 if(i<count){
-count=M2C_FIELD(entry,s32*,8);p=items;for(j=0;j<count;j++,p+=16)if(id2==M2C_FIELD(p,s16*,2))break;
+count=M2C_FIELD(entry,s32*,8);p=items;for(j=0;j<count;p+=16,j++)if(id2==M2C_FIELD(p,s16*,2))break;
 if(j==count){j=0;id2=M2C_FIELD(items,s16*,2);}
 for(p=M2C_FIELD(obj,u8**,0xd4);p;p=M2C_FIELD(p,u8**,16)){if(M2C_FIELD(p,s32*,0)==id1&&M2C_FIELD(p,s32*,4)==id2)break;}
 if(!p){
