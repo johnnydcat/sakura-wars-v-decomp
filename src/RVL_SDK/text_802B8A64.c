@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_80417CF8[],lbl_80417D0C[];
 static inline s32 AdpcmAbs(s32 value) { return value < 0 ? -value : value; }
 typedef struct AdpcmScaleTable { f64 scale[8]; } AdpcmScaleTable;
 extern const AdpcmScaleTable lbl_803D7AE0;
@@ -1883,6 +1884,7 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     return 0;
 }
 
+#pragma dont_inline off
 #pragma opt_common_subs off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
@@ -1913,6 +1915,7 @@ state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half
 return count;
 }
 #pragma opt_common_subs reset
+#pragma dont_inline reset
 s32 fn_802BFA30(void) {
     return 0;
 }
@@ -3398,6 +3401,52 @@ void fn_802CA290(u8 chan, u8 *data, void *out) {
     M2C_FIELD(out, s16 *, 4) = (s16)((s16)((s16)(data[4] << 2) & ~3) | (s16)((data[2] >> 4) & 2)) - M2C_FIELD(q, s16 *, 0x876);
     M2C_FIELD(out, s16 *, 6) = (s16)((s16)((s16)(data[5] << 2) & ~3) | (s16)((data[2] >> 5) & 2)) - M2C_FIELD(q, s16 *, 0x878);
 }
+
+#pragma global_optimizer off
+void fn_802CA3A0(u8 chan,u8 *data,void *arg2) {
+ M2C_UNK memcpy(void*,void*,s32);
+ s32 fn_8021864C(void*,void*,s32);
+ void fn_802CC4E0(s32,void*,u16,s32);
+ void fn_802C9BA0(s32,void**,u8,void*,s32);
+ void *out=arg2;
+ u8 *p=lbl_804A6CD0[chan],*q;
+ u32 state;
+ s16 x,y;
+ M2C_FIELD(arg2,u16*,0)=((data[2]<<8)|data[1])&0x9f1f;
+ state=M2C_FIELD(p,u32*,0x8b8);
+ if(state==0 || state==3 || state==6 || state==10)M2C_FIELD(arg2,s8*,0x29)=0;
+ else M2C_FIELD(arg2,s8*,0x29)=-4;
+ M2C_FIELD(arg2,u8*,0x28)=p[0x8c1];
+ M2C_FIELD(p,s32*,0x848)=(data[1]>>7)&1;
+ memcpy(lbl_804AA450,data+3,8);
+ fn_802CC4E0(chan,data+3,8,0);
+ if(M2C_FIELD(p,s32*,0x840)!=0) {
+ if(p[0x8c1]==1) {
+ q=lbl_804A6CD0[chan];
+ M2C_FIELD(out,u8*,0x30)=data[3]; M2C_FIELD(out,u8*,0x31)=data[4];
+ M2C_FIELD(out,s16*,0x2a)=(s16)((s16)((s16)(data[5]<<2)&~3)|((data[8]>>2)&3))-M2C_FIELD(q,s16*,0x88e);
+ M2C_FIELD(out,s16*,0x2c)=(s16)((s16)((s16)(data[6]<<2)&~3)|((data[8]>>4)&3))-M2C_FIELD(q,s16*,0x890);
+ M2C_FIELD(out,s16*,0x2e)=(s16)((s16)((s16)(data[7]<<2)&~3)|(s16)(data[8]>>6))-M2C_FIELD(q,s16*,0x892);
+ M2C_FIELD(out,u16*,0)|=(~data[8]<<13)&0x6000;
+ if(q[0x911]==0) {
+ q[0x911]=1;
+ M2C_FIELD(q,s16*,0x882)=(s8)M2C_FIELD(out,u8*,0x30);
+ M2C_FIELD(q,s16*,0x888)=(s8)M2C_FIELD(out,u8*,0x31);
+ }
+ x=M2C_FIELD(out,u8*,0x30)-(u8)M2C_FIELD(q,s16*,0x882);
+ y=x; if(x<-128)y=-128; if(x>127)y=127; M2C_FIELD(out,u8*,0x30)=y;
+ x=M2C_FIELD(out,u8*,0x31)-(u8)M2C_FIELD(q,s16*,0x888);
+ y=x; if(x<-128)y=-128; if(x>127)y=127; M2C_FIELD(out,u8*,0x31)=y;
+ }else if(p[0x8c1]==2)fn_802C9BA0(chan,&out,p[0x8c2],data+3,8);
+ else if(p[0x8c1]==16) {
+ M2C_FIELD(out,u8*,0x2c)=data[5];M2C_FIELD(out,u8*,0x2d)=data[6];
+ M2C_FIELD(out,u16*,0x2a)=((data[9]<<8)|data[10])^0xffff;
+ }
+ if(fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,8)==0 && M2C_FIELD(arg2,s8*,0x29)==0)M2C_FIELD(arg2,s8*,0x29)=-7;
+ }
+}
+#pragma global_optimizer reset
+
 #pragma global_optimizer reset
 void fn_802CA6C0(u8 chan,u8 *data,void *arg2) {
 void fn_802C9480(u8,void**,u8,void*,s32);
