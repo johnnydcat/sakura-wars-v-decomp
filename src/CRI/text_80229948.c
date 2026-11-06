@@ -1545,8 +1545,10 @@ s32 fn_8022C98C(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 *arg6)
 extern u8 *lbl_8044E838[];
 void fn_80249920(s32,M2C_UNK,s32,s32);
 u8 *entry;
-s32 result,total,n,blocks,i;
-s32 *sizes,*p;
+s32 total,result;
+s32 *p;
+s32 n,blocks,i;
+s32 *sizes;
 u16 *shorts;
 result=fn_8022C864(arg0,arg1);
 if(result<0) {
@@ -1558,7 +1560,7 @@ if(arg2) *(s8*)arg2=0;
 return result;
 }
 entry=lbl_8044E838[arg0];
-if(entry[0xF]==1) {
+if((s32)entry[0xF]==1) {
 n=M2C_FIELD(entry,s32 *,0x118);
 total=n/2048;
 if(n%2048>0) total++;
@@ -31338,10 +31340,9 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  void fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
  u16 c;
  u16 b,a;
- s32 k;
  s32 hash=0;
  s32 n=strlen(arg0);
- s32 j,i;
+ s32 j,i,k;
  u32 v;
  u8 hi,lo,mid;
  for(i=0;i<n;i++) {
@@ -31358,11 +31359,11 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  arg1[5]=mid;
  arg1[6]=hash;
  arg1[7]=hi;
- for(k=0;k<8;k+=2) {
- fn_80291C34(arg1+k,2,&a,&b,&c);
+ for(n=0;n<8;n+=2) {
+ fn_80291C34(arg1+n,2,&a,&b,&c);
  v=a;
- arg1[k+1]=v;
- arg1[k]=(s32)v>>8;
+ arg1[n+1]=v;
+ arg1[n]=(s32)v>>8;
  }
  return 0;
 }
