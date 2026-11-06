@@ -1,5 +1,6 @@
 /* Functions from 0x80153758 to 0x80156E50, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Vec4_801552D0 { f32 x, y, z, w; } Vec4_801552D0;
 
 typedef struct Motion80156A84 {
     s32 type;
