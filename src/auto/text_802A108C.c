@@ -1794,7 +1794,8 @@ void *fn_802A4330(void *arg0, s32 arg1) {
     return arg0;
 }
 
-s32 fn_802A3A70(FileView *arg0, s32 arg1, void *arg2) {
+#pragma scheduling on
+s32 fn_802A3A70(FileView * __restrict arg0, s32 arg1, void *arg2) {
     const FileHeader *h;
     const FileRefTable *table;
     const FileRef *entry;
@@ -1830,7 +1831,7 @@ s32 fn_802A3A70(FileView *arg0, s32 arg1, void *arg2) {
     ((FileRef *) arg2)->offset = ref.offset;
     return 1;
 }
-
+#pragma scheduling reset
 void fn_802A4370(void *arg0) {
     s32 *p = (s32 *) arg0;
 
