@@ -1,5 +1,6 @@
 /* Functions from 0x801DB44C to 0x801DED7C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
 
 #pragma cplusplus on
 struct ObjBase {
@@ -23,6 +24,72 @@ extern "C" M2C_UNK fn_80011F78(void *);
 extern "C" M2C_UNK fn_800121FC(void *);
 #pragma cplusplus reset
 
+#pragma global_optimizer off
+void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, void *arg7) {
+    void fn_80096D40(s32, s32, f32 *);
+    void fn_80096DC8(s32, s32, s32 *, s32 *);
+    M2C_UNK fn_80096C94(s32);
+    extern u8 lbl_803C5368[];
+    extern f32 lbl_80573D78;
+    s32 sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
+    s32 *tbl;
+    void *obj;
+
+    M2C_FIELD(arg0, s32 *, 0x0) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x4) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x8) = arg3;
+    M2C_FIELD(arg0, s32 *, 0xC) = arg4;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg5;
+    M2C_FIELD(arg0, s32 *, 0x14) = arg6;
+    M2C_FIELD(arg0, void **, 0x68) = arg7;
+    M2C_FIELD(arg0, f32 *, 0x64) = lbl_80573D78;
+    if (arg6 != 0) {
+        tbl = (s32 *) (lbl_803C5368 + (M2C_FIELD(arg0, s32 *, 0x14) << 5));
+        M2C_FIELD(arg0, s32 *, 0x1C) = M2C_FIELD(tbl, s32 *, 0xC) + M2C_FIELD(tbl, s32 *, 0x10);
+        M2C_FIELD(arg0, s32 *, 0x18) = M2C_FIELD(tbl, s32 *, 0xC);
+        M2C_FIELD(arg0, s32 *, 0x54) = (M2C_FIELD(tbl, s32 *, 0x10) > 0 ? 0x80000000 : 0) | M2C_FIELD(tbl, s32 *, 0x1C);
+        M2C_FIELD(arg0, f32 *, 0x60) = lbl_80573D78;
+        M2C_FIELD(arg0, s32 *, 0x58) = 1;
+        M2C_FIELD(arg0, s32 *, 0x28) = 0;
+        M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        M2C_FIELD(arg0, s32 *, 0x38) = 0;
+        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x40) = 0;
+        M2C_FIELD(arg0, s32 *, 0x44) = 0;
+        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        M2C_FIELD(arg0, s32 *, 0x50) = 0;
+        sp20 = 1;
+        sp24 = M2C_FIELD(lbl_803C5368 + (M2C_FIELD(arg0, s32 *, 0x14) << 5), s32 *, 0x0);
+        fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, M2C_FIELD(arg0, s32 *, 0x0) * 4), 2, &sp24, &sp20);
+        if (M2C_FIELD(lbl_803C5368 + (M2C_FIELD(arg0, s32 *, 0x14) << 5), s32 *, 0x4) >= 0) {
+            sp18 = 1;
+            sp1C = M2C_FIELD(lbl_803C5368 + (M2C_FIELD(arg0, s32 *, 0x14) << 5), s32 *, 0x4);
+            fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, M2C_FIELD(arg0, s32 *, 0x4) * 4), 2, &sp1C, &sp18);
+            obj = (void *) fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, M2C_FIELD(arg0, s32 *, 0x4) * 4));
+            M2C_FIELD(obj, s32 *, 0x74) = (M2C_FIELD(obj, s32 *, 0x74) & 0xFFFFFF) | 0xFF000000;
+            M2C_FIELD(obj, s32 *, 0x78) = (M2C_FIELD(obj, s32 *, 0x78) & 0xFFFFFF) | 0xFF000000;
+            M2C_FIELD(obj, s32 *, 0x7C) = (M2C_FIELD(obj, s32 *, 0x7C) & 0xFFFFFF) | 0xFF000000;
+            M2C_FIELD(obj, s32 *, 0x80) = (M2C_FIELD(obj, s32 *, 0x80) & 0xFFFFFF) | 0xFF000000;
+        } else {
+            sp14 = 4;
+            fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, M2C_FIELD(arg0, s32 *, 0x4) * 4), 3, (f32 *) &sp14);
+        }
+    } else {
+        M2C_FIELD(arg0, s32 *, 0x58) = 1;
+        M2C_FIELD(arg0, s32 *, 0x54) = M2C_FIELD(lbl_803C5368 + (M2C_FIELD(arg0, s32 *, 0x14) << 5), s32 *, 0x1C);
+        sp10 = 4;
+        fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, arg1 * 4), 3, (f32 *) &sp10);
+        spC = 4;
+        fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, M2C_FIELD(arg0, s32 *, 0x4) * 4), 3, (f32 *) &spC);
+    }
+    sp8 = 4;
+    fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, M2C_FIELD(arg0, s32 *, 0x8) * 4), 3, (f32 *) &sp8);
+}
+#pragma global_optimizer reset
 void fn_801DB6C4(void *arg0, s32 arg1) {
     s32 fn_80096CC0(s32, s32);
     void fn_80096D40(s32, s32, f32 *);
