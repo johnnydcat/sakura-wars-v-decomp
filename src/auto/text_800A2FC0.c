@@ -16591,7 +16591,7 @@ break;
 }
 }
 
-#pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_800CD9DC(void *arg0) {
 void *fn_800D6868(void*,s32,s32,s32,s32);void *fn_800D992C(void*,s32,s32);
 void fn_800CED80(void*);void fn_800CEE94(void*);void fn_800CEFAC(void*);void fn_800CF050(void*);
@@ -16672,7 +16672,7 @@ case 401:
 if(!(M2C_FIELD(M2C_FIELD(arg0,void**,0x78),u32*,4)&0x80000000)){M2C_FIELD(arg0,Vec12*,0x34)=lbl_803ECE84;M2C_FIELD(arg0,s32*,0x4C)=0;}break;
 }
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 #pragma cplusplus on
 extern "C" void fn_800CDD40(void *arg0) {
