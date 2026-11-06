@@ -13,6 +13,7 @@ static inline s32 CriFindStream72210(void *p, s32 first, s32 last, s32 *present)
 }
 #pragma pop
 extern u16 lbl_80412208[];
+typedef struct CriStartupBuffer { u8 pad[0x48]; s32 size; } CriStartupBuffer;
 #pragma push
 #pragma sdata_threshold 0
 extern void (*lbl_804536B8)(void*,s32,s32,s32);
