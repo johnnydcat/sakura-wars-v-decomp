@@ -424,7 +424,7 @@ void fn_802D87A0(void *arg0, const void *arg1, u32 arg2);
 #pragma auto_inline off
 void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3);
 #pragma pop
-void fn_802D87E0(void *arg0);
+void fn_802D87E0(void *, const void *, u32, u32, u32);
 void fn_802D8800(void *arg0);
 void fn_802D8820(void *arg0);
 void fn_802D8840(void *arg0, const void *arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7);
@@ -1520,8 +1520,9 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
             (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
         } else *(u16 *)(arg0+0x10)=2;
     } else {
+        void *data=event;
         arg0[0x1A]=1;
-        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
+        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,data);
     }
     arg0[0x19]=0;
 }
@@ -6075,22 +6076,21 @@ void fn_802F904C(void) {
 void fn_802F9050(u32 arg0,s32 arg1) {
  extern u8 lbl_804DC788[];
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16*);
- u8 *messages=lbl_8041F088;
  s32 index=arg0-0x40;
  void *p;
  if(index>=10) {
- if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,lbl_8041F088,arg0);
+ if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void*)0x90000,"rfc_find_lcid_mcb LCID:0x%x",arg0);
  p=0;
  } else {
  p=M2C_FIELD(lbl_804DC788+index*4,void**,0x3C);
  if(p && M2C_FIELD(p,u16*,0x68)!=arg0) {
- if(lbl_804DC788[0x414]>=2U) fn_802D87C0((void*)0x90001,messages+0x1C,arg0,M2C_FIELD(p,u16*,0x68));
+ if(lbl_804DC788[0x414]>=2U) fn_802D87C0((void*)0x90001,"rfc_find_lcid_mcb LCID reused LCID:0x%x current:0x%x",arg0,M2C_FIELD(p,u16*,0x68));
  p=0;
  }
  }
  if(arg1) fn_802F1900(arg0);
  if(!p) {
- if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,messages+0xA8,arg0);
+ if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,"RFCOMM_DisconnectInd LCID:0x%x",arg0);
  } else fn_802F9564((s32)p,14,0);
 }
 #pragma global_optimizer reset
