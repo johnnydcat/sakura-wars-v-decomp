@@ -675,6 +675,12 @@ void fn_802DFF84(void *arg0) {
  }
 }
 
+u8 fn_802E1384(void) {
+    extern u8 lbl_804D8ED8[];
+
+    return (u8) ((M2C_FIELD(lbl_804D8ED8, u8 *, 0x64E) - 5) == 0);
+}
+
 s32 fn_802E20B0(void (*arg0)(u8 *, u8 *)) {
     extern u8 lbl_804D8ED8[];
 
