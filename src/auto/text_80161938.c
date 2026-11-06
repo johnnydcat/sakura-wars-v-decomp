@@ -4621,8 +4621,8 @@ void fn_801746AC(void *arg0) {
     M2C_UNK fn_803A1240();
     f32 fn_80377728(void *, void *);
     void fn_80371F58(void *, void *);
-    void *g;
     void *s;
+    void *g;
     u8 *base;
     u8 *p;
     void *m;
@@ -4630,8 +4630,7 @@ void fn_801746AC(void *arg0) {
     QuatA040 qb;
     QuatA040 t1;
     QuatA040 t2;
-    s32 d;
-    s32 r;
+    s32 b;
 
     M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80573278;
     fn_8016F920(arg0, 0);
@@ -4680,9 +4679,15 @@ void fn_801746AC(void *arg0) {
     fn_8039E750(&qb, m, &qb);
     fn_80371F58((u8 *)arg0 + 0x98, &qa);
     fn_80371F58((u8 *)arg0 + 0xA8, &qb);
-    if (!fn_801C113C(M2C_FIELD(lbl_8056FFBC, void **, 0x68))) {
+    b = fn_801C113C(M2C_FIELD(lbl_8056FFBC, void **, 0x68)) == 0;
+    if (b) {
+        s32 r;
+        s32 x;
+        s32 d;
         d = M2C_FIELD(arg0, s32 *, 0xAC) - M2C_FIELD(arg0, s32 *, 0x9C);
-        r = (d < 0) ? ((d & 0xFFFF) | 0xFFFF0000) : (d & 0xFFFF);
+        x = d & 0xFFFF;
+        r = x | 0xFFFF0000;
+        if (d >= 0) r = x;
         if (r >= 0x8000) {
             r = r - 0x10000 + 1;
         } else if (r < -0x8000) {
@@ -4694,8 +4699,13 @@ void fn_801746AC(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0xBC) = r + 0x10000;
         }
     } else {
+        s32 r;
+        s32 x;
+        s32 d;
         d = M2C_FIELD(arg0, s32 *, 0xAC) - M2C_FIELD(arg0, s32 *, 0x9C);
-        r = (d < 0) ? ((d & 0xFFFF) | 0xFFFF0000) : (d & 0xFFFF);
+        x = d & 0xFFFF;
+        r = x | 0xFFFF0000;
+        if (d >= 0) r = x;
         if (r >= 0x8000) {
             r = r - 0x10000 + 1;
         } else if (r < -0x8000) {
