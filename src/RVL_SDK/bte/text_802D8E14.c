@@ -1722,34 +1722,34 @@ void fn_802DD930(u8 *arg0, u8 *arg1) {
     u8 fn_802EE9E0(void *, u16, u8 *);
     void fn_802DEC00(void);
     s32 fn_802EEB70(u32);
-    void fn_802DEA70();
-    u8 ev[8];
+    void fn_802DEA70(u8 *);
+    struct { u8 addr[6]; u8 status; u8 idx; } ev;
     u8 sp8;
     u8 h;
-    ev[6] = 6;
-    ev[7] = 0xFF;
+    ev.status = 6;
+    ev.idx = 0xFF;
     switch (M2C_FIELD(arg1, u16 *, 0x10)) {
     case 11:
-        fn_802D8E14(ev, arg1 + 8);
+        fn_802D8E14(ev.addr, arg1 + 8);
         h = arg0[0x16];
         if (h == 0xFF) {
             if (!fn_802EE9E0(arg1 + 8, M2C_FIELD(arg1, u16 *, 0xE), &sp8)) {
-                ev[6] = 0;
-                ev[7] = sp8;
+                ev.status = 0;
+                ev.idx = sp8;
                 fn_802DEAF0(arg0, sp8, M2C_FIELD(arg1, u16 *, 0xE), 0, arg1[0x12], arg1[0x13]);
                 (lbl_804D8CA8 + sp8)[0x214] = arg0[0x12];
             }
         } else {
-            ev[7] = h;
-            ev[6] = 0;
+            ev.idx = h;
+            ev.status = 0;
         }
         fn_802DEC00();
         break;
     case 12:
-        ev[7] = M2C_FIELD(arg1, u16 *, 6);
-        fn_802D8E14(ev, arg0 + 8);
-        if (arg0[0x1C] != 3 && !(u8)fn_802EEB70(ev[7])) {
-            ev[6] = 0;
+        ev.idx = M2C_FIELD(arg1, u16 *, 6);
+        fn_802D8E14(ev.addr, arg0 + 8);
+        if (arg0[0x1C] != 3 && !(u8)fn_802EEB70(ev.idx)) {
+            ev.status = 0;
             fn_802DEA70(arg0);
         }
         break;
@@ -1757,7 +1757,7 @@ void fn_802DD930(u8 *arg0, u8 *arg1) {
         if ((u8)lbl_80570448 >= 5U) fn_802D8780((void *)0x504, lbl_8041AF00);
         break;
     }
-    M2C_FIELD(lbl_804D8CA8, void (**)(u16, void *), 0x224)(M2C_FIELD(arg1, u16 *, 0x10), ev);
+    M2C_FIELD(lbl_804D8CA8, void (**)(u16, void *), 0x224)(M2C_FIELD(arg1, u16 *, 0x10), &ev);
 }
 #pragma pop
 void fn_802DDA94(void) {
@@ -6405,10 +6405,8 @@ void fn_802F6398(u8 *arg0,u8 *arg1,s32 arg2) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void*,s32,void*);
 extern u8 lbl_8041EB84[];
-u8 *packet;u8 *dst;s32 i; u16 handle; u8 sequence;
-handle=*(u16*)(arg0+0x28);
-sequence=++arg0[0x31];
-packet=fn_802F5644(handle,arg2,8,sequence);
+u8 *packet;u8 *dst;int i;
+packet=fn_802F5644(*(u16*)(arg0+0x28),arg2,8,++arg0[0x31]);
 if(!packet) {
 if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB84);
 } else {
@@ -7293,7 +7291,7 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     M2C_UNK fn_802F95A8(M2C_UNK, M2C_UNK, s16 *);
     M2C_UNK fn_802F97BC(M2C_UNK, M2C_UNK, s16 *);
     M2C_UNK fn_802F9978(M2C_UNK, M2C_UNK, s16 *);
-    M2C_UNK fn_802F9AA0(M2C_UNK, M2C_UNK, s16 *);
+    void fn_802F9AA0(M2C_UNK, M2C_UNK, s16 *);
     M2C_UNK fn_802F9C14(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9D34(M2C_UNK, M2C_UNK, s16 *);
     M2C_UNK fn_802F9E4C(M2C_UNK, M2C_UNK, s16 *);
