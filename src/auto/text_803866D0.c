@@ -23,7 +23,7 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  size=(header&0xFFFF)<<4;
  address&=0x0FFFFFFF;
  switch(s->kind){
- case 0x10000000:s->data=p+16;s->size=size;s->next=size+p+16;break;
+ case 0x10000000:s->data=p+16;s->size=size;s->next=(u8*)(size+(u32)p)+16;break;
  case 0x30000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
  case 0x40000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
  case 0:s->data=(u8*)address;s->size=size;s->done=1;break;
@@ -35,10 +35,11 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  break;
  case 0x60000000:
  s->data=p+16;s->size=size;
- if(s->depth==0)s->done=1;
- else if(s->depth==1){s->depth--;if(s->returns[s->depth]){s->next=s->returns[s->depth];s->returns[s->depth]=0;}else s->done=1;}
- else s->done=1;
- break;
+ switch((s32)s->depth){
+ case 0:s->done=1;break;
+ case 1:s->depth--;if(s->returns[s->depth]){s->next=s->returns[s->depth];s->returns[s->depth]=0;}else s->done=1;break;
+ default:s->done=1;break;
+ }break;
  case 0x70000000:s->data=p+16;s->size=size;s->done=1;break;
  default:s->done=1;break;
  }
@@ -1687,6 +1688,123 @@ void fn_8038C2A4(void) {
     extern f32 lbl_8056FB64;
     extern f32 lbl_805758E8;
     lbl_8056FB64 = lbl_805758E8;
+}
+
+void fn_8038C2B0(void) {
+    s32 fn_800160C8();
+    extern f32 lbl_80570B20;
+    extern f32 lbl_8056FB64;
+    extern f32 lbl_805758E8, lbl_805758F0, lbl_80575918, lbl_8057591C;
+    extern f32 lbl_80575920, lbl_80575924, lbl_80575928, lbl_8057592C;
+    extern f32 lbl_80575930, lbl_80575934, lbl_80575938, lbl_8057593C;
+    extern f32 lbl_80575940, lbl_80575944, lbl_80575948;
+    f32 f;
+    s32 val;
+    s32 mode;
+
+    f = lbl_80570B20;
+    val = *(s32 *)&f;
+    mode = fn_800160C8();
+    if (mode < 0x7D0) {
+        lbl_8056FB64 = lbl_80575918;
+        return;
+    }
+    switch (mode) {
+    case 0x7D1:
+        switch (val) {
+        case 0x4169929E:
+            lbl_8056FB64 = lbl_8057591C;
+            break;
+        case 0xC334987E:
+            lbl_8056FB64 = lbl_80575920;
+            break;
+        case 0xC11E889E:
+            lbl_8056FB64 = lbl_805758F0;
+            break;
+        case 0x418EF1D1:
+            lbl_8056FB64 = lbl_805758E8;
+            break;
+        case 0xC39B84EF:
+            lbl_8056FB64 = lbl_80575924;
+            break;
+        case 0x4411FBD6:
+            lbl_8056FB64 = lbl_805758E8;
+            break;
+        case 0xC4335DD0:
+            lbl_8056FB64 = lbl_805758F0;
+            break;
+        case 0xC33C8000:
+            lbl_8056FB64 = lbl_805758E8;
+            break;
+        }
+        break;
+    case 0x7D3:
+        if (val == 0xC28C0000) lbl_8056FB64 = lbl_805758F0;
+        if (val == 0x42AE0000) lbl_8056FB64 = lbl_805758E8;
+        break;
+    case 0x7D4:
+        switch (val) {
+        case 0x41574C93:
+            lbl_8056FB64 = lbl_80575928;
+            break;
+        case 0xC2B42F78:
+            lbl_8056FB64 = lbl_80575928;
+            break;
+        case 0xC28D5A99:
+            lbl_8056FB64 = lbl_805758E8;
+            break;
+        case 0xC2AEB218:
+            lbl_8056FB64 = lbl_8057592C;
+            break;
+        case 0xC1A2C9C2:
+            lbl_8056FB64 = lbl_805758E8;
+            break;
+        case 0xBF965851:
+            lbl_8056FB64 = lbl_80575930;
+            break;
+        case 0xC20C4FBE:
+            lbl_8056FB64 = lbl_80575934;
+            break;
+        case 0xC2BECBEA:
+            lbl_8056FB64 = lbl_80575934;
+            break;
+        case 0x45BDB56A:
+            lbl_8056FB64 = lbl_80575934;
+            break;
+        case 0x45BD8134:
+            lbl_8056FB64 = lbl_80575908;
+            break;
+        case 0x45BFFBFD:
+            lbl_8056FB64 = lbl_80575908;
+            break;
+        default:
+            if (val == 0xC2CBCF88) lbl_8056FB64 = lbl_805758E8;
+            else if (val == 0x4214A7D8) lbl_8056FB64 = lbl_80575938;
+            else if (val == 0x40366F3A) lbl_8056FB64 = lbl_8057593C;
+            else if (val == 0xC20D3078) lbl_8056FB64 = lbl_805758E8;
+            break;
+        }
+        break;
+    case 0x7D6:
+        if (val == 0x404D3880) lbl_8056FB64 = lbl_80575940;
+        break;
+    case 0x7D7:
+        if (val == 0x43807603) lbl_8056FB64 = lbl_8057592C;
+        else if (val == 0x41A5CC44) lbl_8056FB64 = lbl_80575944;
+        else if (val == 0xC23DD65C) lbl_8056FB64 = lbl_80575944;
+        else if (val == 0x41F54404) lbl_8056FB64 = lbl_80575944;
+        else if (val == 0xC30B35E8) lbl_8056FB64 = lbl_80575944;
+        else if (val == 0x41678ADB) lbl_8056FB64 = lbl_80575944;
+        else if (val == 0x43949C1B) lbl_8056FB64 = lbl_805758F0;
+        break;
+    case 0x7D9:
+        if (val == 0xC2D95100) lbl_8056FB64 = lbl_80575948;
+        break;
+    case 0x7DA:
+        if (val == 0x420F5B8B) lbl_8056FB64 = lbl_80575938;
+        else if (val == 0xC107F3D8) lbl_8056FB64 = lbl_805758E8;
+        break;
+    }
 }
 
 void fn_8038C740(void) {
@@ -14011,13 +14129,15 @@ void fn_803A87C8(void *arg0,void *arg1){
  state.depth=0;state.done=0;state.data=0;state.size=0;state.returns[0]=0;state.returns[1]=0;
  StreamParse87C8(&state,arg1);
  do{
- if(state.kind==0x10000000)fn_803A8004(arg0,state.data,state.size);
- else if(state.kind==0x30000000)fn_803A8004(arg0,state.data,state.size);
- else if(state.kind==0x40000000)fn_803A8004(arg0,state.data,state.size);
- else if(state.kind==0)fn_803A8004(arg0,state.data,state.size);
- else if(state.kind==0x20000000)fn_803A8004(arg0,state.data,state.size);
- else if(state.kind==0x50000000)fn_803A8004(arg0,state.data,state.size);
- else if(state.kind==0x60000000)fn_803A8004(arg0,state.data,state.size);
+switch((u32)state.kind){
+case 0x10000000:fn_803A8004(arg0,state.data,state.size);break;
+case 0x30000000:fn_803A8004(arg0,state.data,state.size);break;
+case 0x40000000:fn_803A8004(arg0,state.data,state.size);break;
+case 0x0:fn_803A8004(arg0,state.data,state.size);break;
+case 0x20000000:fn_803A8004(arg0,state.data,state.size);break;
+case 0x50000000:fn_803A8004(arg0,state.data,state.size);break;
+case 0x60000000:fn_803A8004(arg0,state.data,state.size);break;
+}
  }while(StreamNext87C8(&state));
 }
 #pragma use_lmw_stmw reset
