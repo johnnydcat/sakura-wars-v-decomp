@@ -90,6 +90,8 @@ s32 fn_8008F6C4(const void *arg0) {
     return -1;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_8008F73C(s32 *arg0, Variant *arg1) {
     M2C_UNK fn_803AC664(s32 *, const char *, ...);
     M2C_UNK fn_803ACA8C(s32 *);
@@ -153,6 +155,7 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
         break;
     }
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
@@ -204,27 +207,33 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     void *obj;
     s32 count;
 
-#define APPEND_BODY(L) \
+#define APPEND(src) \
+    s = (src); \
+    if (s != NULL && *s != 0) { \
         len = strlen((s32) s); \
         cur = *arg0; \
-        if (s == NULL) goto L##_skip; \
-        if (len > 0) goto L##_body; \
-        goto L##_skip; \
-    L##_body: \
-        if (cur == 0) { \
-            cur = fn_803ACD98(arg0, (s32) s, len, 0); \
-        } else { \
-            cur = fn_803ACF1C(arg0, cur, s); \
+        if (s != NULL && len > 0) { \
+            if (cur == 0) { \
+                cur = fn_803ACD98(arg0, (s32) s, len, 0); \
+            } else { \
+                cur = fn_803ACF1C(arg0, cur, s); \
+            } \
         } \
-    L##_skip: \
-        *arg0 = cur;
-#define APPEND(src, L) \
-    s = (src); \
-    if (s != NULL && *s != 0) { APPEND_BODY(L) }
-#define APPEND_CH(L) \
+        *arg0 = cur; \
+    }
+#define APPEND_CH() \
     if ((s8) it.ch != 0) { \
         s = (const char *) &it.ch; \
-        APPEND_BODY(L) \
+        len = strlen((s32) s); \
+        cur = *arg0; \
+        if (s != NULL && len > 0) { \
+            if (cur == 0) { \
+                cur = fn_803ACD98(arg0, (s32) s, len, 0); \
+            } else { \
+                cur = fn_803ACF1C(arg0, cur, s); \
+            } \
+        } \
+        *arg0 = cur; \
     }
 #define RELEASE(o) \
     obj = (o); \
@@ -243,29 +252,29 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     if (it.state != 2) {
         while (it.state != 2) {
             if (fn_80090750(&it, (s32) lbl_8056F3E0)) {
-                APPEND(lbl_8056F3E4, a1)
+                APPEND(lbl_8056F3E4)
             } else if (fn_80090750(&it, (s32) lbl_8056F3E8)) {
-                APPEND(lbl_8056F3EC, a2)
+                APPEND(lbl_8056F3EC)
             } else if ((s8) it.ch == 0x3C) {
                 fn_803AD110(&it, 1);
                 if (it.ch == 0x63) {
-                    APPEND(lbl_8056F3F0, a3)
+                    APPEND(lbl_8056F3F0)
                     fn_803AD110(&it, 1);
                     while (it.state != 2 && it.ch != 0x3E) {
-                        APPEND_CH(a4)
+                        APPEND_CH()
                         fn_803AD110(&it, 1);
                     }
-                    APPEND(lbl_8056F3F8, a5)
+                    APPEND(lbl_8056F3F8)
                     fn_803AD110(&it, 1);
                 } else {
                     tag = fn_8008F6C4(&it);
                     if (tag == -1) {
-                        APPEND(lbl_8056F3FC, a6)
+                        APPEND(lbl_8056F3FC)
                         while (it.state != 2 && it.ch != 0x3E) {
-                            APPEND_CH(a7)
+                            APPEND_CH()
                             fn_803AD110(&it, 1);
                         }
-                        APPEND(lbl_8056F400, a8)
+                        APPEND(lbl_8056F400)
                         fn_803AD110(&it, 1);
                     } else {
                         num = fn_8009094C(&it);
@@ -298,16 +307,13 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                             } else {
                                 s = lbl_8056FC10;
                             }
-                            if (s == NULL) goto v_skip;
-                            if (len > 0) goto v_body;
-                            goto v_skip;
-                        v_body:
-                            if (cur == 0) {
-                                cur = fn_803ACD98(arg0, (s32) s, len, 0);
-                            } else {
-                                cur = fn_803ACF1C(arg0, cur, s);
+                            if (s != NULL && len > 0) {
+                                if (cur == 0) {
+                                    cur = fn_803ACD98(arg0, (s32) s, len, 0);
+                                } else {
+                                    cur = fn_803ACF1C(arg0, cur, s);
+                                }
                             }
-                        v_skip:
                             *arg0 = cur;
                         } else {
                             if (str != 0) {
@@ -326,10 +332,10 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                     }
                 }
             } else if ((s8) it.ch == 0x40) {
-                APPEND(lbl_8056F404, a9)
+                APPEND(lbl_8056F404)
                 fn_803AD110(&it, 1);
             } else {
-                APPEND_CH(a10)
+                APPEND_CH()
                 fn_803AD110(&it, 1);
             }
         }
@@ -337,7 +343,6 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     fn_803AD01C(&it, 0);
 #undef APPEND
 #undef APPEND_CH
-#undef APPEND_BODY
 #undef RELEASE
 }
 #pragma pop
