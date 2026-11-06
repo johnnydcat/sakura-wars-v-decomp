@@ -463,29 +463,6 @@ static inline s32 GetFieldA8(void) {
 }
 #pragma cplusplus reset
 
-static inline void ClearField248Store(void *p, s32 cur, s32 mask) {
-    extern s32 lbl_8056FF6C;
-    s32 flag = lbl_8056FF6C;
-    s32 sum;
-
-    if (flag == 0) {
-        sum = -mask + cur;
-        if (flag == 0) {
-            M2C_FIELD(p, s32 *, 0x248) = sum;
-        }
-    }
-}
-
-static inline void ClearField248Bits2(s32 mask) {
-    extern void *lbl_8056FF68;
-    void *p = lbl_8056FF68;
-    s32 cur = M2C_FIELD(p, s32 *, 0x248);
-
-    if (cur & mask) {
-        ClearField248Store(p, cur, mask);
-    }
-}
-
 static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
@@ -12315,26 +12292,30 @@ s32 fn_80103A4C(void *arg0, void *arg1) {
 }
 
 void fn_80103ABC(s32 arg0, s32 arg1) {
-M2C_UNK fn_801CBE8C(s32);
-extern const f32 lbl_80572608, lbl_8057260C, lbl_805725F8;
-u32 a4, ac, b0;
-f32 x,y,z;
-if(arg1) {
-x=lbl_80572608; y=lbl_8057260C; z=lbl_805725F8;
-b0=M2C_FIELD(arg1,u32*,0xB0);
-ac=M2C_FIELD(arg1,u32*,0xAC);
-a4=M2C_FIELD(arg1,u32*,0xA4);
-M2C_FIELD(arg1,u32*,0xAC)=ac|0xA20;
-M2C_FIELD(arg1,s32*,0x48)=2;
-M2C_FIELD(arg1,f32*,0xBC)=lbl_80572608;
-M2C_FIELD(arg1,f32*,0xC0)=lbl_8057260C;
-M2C_FIELD(arg1,f32*,0xC4)=lbl_80572608;
-M2C_FIELD(arg1,f32*,0xC8)=lbl_805725F8;
-M2C_FIELD(arg1,u32*,0xA4)=a4|0x2000000;
-M2C_FIELD(arg1,u32*,0xB0)=b0|0x44;
-M2C_FIELD(arg1,s32*,0x3D4)=arg0+0x50C;
-fn_801CBE8C(arg1);
-}}
+    M2C_UNK fn_801CBE8C(s32);
+    extern const f32 lbl_80572608;
+    extern const f32 lbl_8057260C;
+    extern const f32 lbl_805725F8;
+    u32 a4;
+    u32 ac;
+    u32 b0;
+
+    if (arg1 != 0) {
+        b0 = M2C_FIELD(arg1, u32 *, 0xB0);
+        a4 = M2C_FIELD(arg1, u32 *, 0xA4);
+        ac = M2C_FIELD(arg1, u32 *, 0xAC);
+        M2C_FIELD(arg1, u32 *, 0xAC) = ac | 0xA20;
+        M2C_FIELD(arg1, s32 *, 0x48) = 2;
+        M2C_FIELD(arg1, f32 *, 0xBC) = lbl_80572608;
+        M2C_FIELD(arg1, f32 *, 0xC0) = lbl_8057260C;
+        M2C_FIELD(arg1, f32 *, 0xC4) = lbl_80572608;
+        M2C_FIELD(arg1, f32 *, 0xC8) = lbl_805725F8;
+        M2C_FIELD(arg1, u32 *, 0xA4) = a4 | 0x2000000;
+        M2C_FIELD(arg1, u32 *, 0xB0) = b0 | 0x44;
+        M2C_FIELD(arg1, s32 *, 0x3D4) = arg0 + 0x50C;
+        fn_801CBE8C(arg1);
+    }
+}
 
 #pragma push
 #pragma dont_inline off
