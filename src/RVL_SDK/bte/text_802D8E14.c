@@ -1414,6 +1414,19 @@ void fn_802DFB04(s16 arg0) {
  M2C_FIELD(lbl_804D8ED8,s16*,0x4C6)=arg0;
 }
 
+static inline u8 *BteFindLinkByAddr(void *addr) {
+    s32 fn_8021864C(void *, void *, s32);
+    u32 i;
+    u8 *p;
+
+    for (i = 0, p = lbl_804D8ED8 + 0x34; i < 4; i++, p += 0x11c) {
+        if (M2C_FIELD(p, u8 *, 0x119) != 0 && fn_8021864C(p + 8, addr, 6) == 0) {
+            return p;
+        }
+    }
+    return NULL;
+}
+
 s32 fn_802DFB14(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
     extern u8 lbl_8041B850[];
@@ -1510,7 +1523,7 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  u8 data[28];
  void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618);
  fn_802D8E00(lbl_804D8ED8+0x600);
- M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618)=NULL;
+ M2C_FIELD(lbl_804D8ED8,u32*,0x618)=0;
  if(callback) {
  data[26]=arg0; M2C_FIELD(data,u16*,24)=arg1;
  if(arg2) {
