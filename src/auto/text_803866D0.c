@@ -197,11 +197,6 @@ M2C_FIELD(arg0,f32*,0xd0)=wc4;
 }
 #pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u32 LookupParticle914D0(const u32 *table,u32 index) { return table[index]; }
-#pragma pop
 
 #pragma function_align 4
 static inline s32 StrAppendBuffer(s32 *out, s32 rep, char *data, s32 length) {
@@ -4115,7 +4110,7 @@ s32 mode,count,kind;
 u32 limit,amount;
 u8 *start,*end,*particle;
 u8 *table=lbl_803DAFC8;
-f32 angle58,angle5c,inv,two,scale,r,amplitude;
+f32 angle58,angle5c,inv,two,scale,amplitude,r;
 s32 randomIndex;
 if(arg0==0 || arg1==0)return;
 start=(u8*)arg0+0x114;
@@ -4123,7 +4118,8 @@ count=M2C_FIELD(arg1,s32*,0);
 end=start+count*0x60;
 angle58=M2C_FIELD(arg1,f32*,0x58);angle5c=M2C_FIELD(arg1,f32*,0x5C);
 InitParticle914D0(arg0,start,end,count,M2C_FIELD(arg1,f32*,0x9c),M2C_FIELD(arg1,s32*,0x84),M2C_FIELD(arg1,s32*,0x80),M2C_FIELD(arg1,s32*,0x74),M2C_FIELD(arg1,f32*,0x70),M2C_FIELD(arg1,f32*,0x6c),M2C_FIELD(arg1,f32*,0x68),M2C_FIELD(arg1,f32*,0x64),M2C_FIELD(arg1,f32*,0x60),(f32)(s32)(lbl_80575980*angle5c),(f32)(s32)(lbl_80575980*angle58),M2C_FIELD(arg1,f32*,0x54),M2C_FIELD(arg1,f32*,0x50),M2C_FIELD(arg1,f32*,0x4c),M2C_FIELD(arg1,f32*,0x48),M2C_FIELD(arg1,f32*,0x44),M2C_FIELD(arg1,f32*,0x40),M2C_FIELD(arg1,f32*,0x3c),M2C_FIELD(arg1,f32*,0x38),M2C_FIELD(arg1,f32*,0x34),M2C_FIELD(arg1,f32*,0x30),M2C_FIELD(arg1,s32*,0x2c),M2C_FIELD(arg1,f32*,0x28),M2C_FIELD(arg1,f32*,0x24),M2C_FIELD(arg1,f32*,0x20),M2C_FIELD(arg1,f32*,0x1c),M2C_FIELD(arg1,f32*,0x18),M2C_FIELD(arg1,s32*,0x14),M2C_FIELD(arg1,f32*,0x10),M2C_FIELD(arg1,f32*,0xc),M2C_FIELD(arg1,f32*,0x8),M2C_FIELD(arg1,f32*,0x4));
-amount=M2C_FIELD(arg1,u32*,0x8C);limit=M2C_FIELD(table+0x490,u32*,M2C_FIELD(arg1,u32*,0x88)*4);
+kind=M2C_FIELD(arg1,u32*,0x88);
+amount=M2C_FIELD(arg1,u32*,0x8C);limit=M2C_FIELD(table+0x490,u32*,kind*4);
 M2C_FIELD(arg0,f32*,0xF8)=lbl_80575984;M2C_FIELD(arg0,f32*,0xF0)=lbl_80575988;M2C_FIELD(arg0,s32*,0x110)=0;
 M2C_FIELD(arg0,u32*,0x94)=amount;if(amount>=limit)M2C_FIELD(arg0,u32*,0x94)=limit;
 r=M2C_FIELD(arg1,f32*,0x90);if(r<lbl_80575984)inv=lbl_8057598C;else inv=lbl_80575988/r;
