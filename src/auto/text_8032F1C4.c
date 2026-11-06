@@ -672,17 +672,17 @@ f32 fn_803308D0(void *arg0) {
 extern "C" f32 fn_803308E0(void *arg0,s32 arg1) {
 void fn_80330A90(void *,void *,f32,f32,f32);
 extern const f32 lbl_803D8508[4];
-u8 glyph[24]; f32 advance; f32 centered; f32 offset; f32 width; VObj80331 *font;
+s8 glyph[24]; f32 advance; f32 centered; f32 offset; f32 width; VObj80331 *font;
 font=M2C_FIELD(arg0,VObj80331 **,0x48);
 font->slot18(glyph,arg1);
 if(M2C_FIELD(arg0,u8 *,0x43)) {
-advance=(f32)(s8)glyph[6];
+advance=(f32)glyph[6];
 width=M2C_FIELD(arg0,f32 *,0x44);
 centered=width-(f32)advance*M2C_FIELD(arg0,f32 *,0x24);
-offset=centered*lbl_803D8508[0]+(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
+offset=centered*lbl_803D8508[0]+(f32)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
 } else {
-width=(f32)(s8)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
-offset=(f32)(s8)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
+width=(f32)glyph[6]*M2C_FIELD(arg0,f32 *,0x24);
+offset=(f32)glyph[4]*M2C_FIELD(arg0,f32 *,0x24);
 }
 fn_80330A90(arg0,glyph,M2C_FIELD(arg0,f32 *,0x2C)+offset,M2C_FIELD(arg0,f32 *,0x30),M2C_FIELD(arg0,f32 *,0x34));
 M2C_FIELD(arg0,f32 *,0x2C)+=width;
@@ -1307,6 +1307,16 @@ s32 fn_80331AC0(void *arg0, void *arg1, u32 code) {
         break;
     }
     return ret;
+}
+
+static inline u8 *GetCharWidthsInl(void *font, u16 code) {
+    void *blk;
+    for (blk = M2C_FIELD(font, void **, 0xC); blk != NULL; blk = M2C_FIELD(blk, void **, 4)) {
+        if (M2C_FIELD(blk, u16 *, 0) <= code && code <= M2C_FIELD(blk, u16 *, 2)) {
+            return (u8 *)blk + (code - M2C_FIELD(blk, u16 *, 0)) * 3 + 8;
+        }
+    }
+    return (u8 *)font + 4;
 }
 
 M2C_UNK fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
