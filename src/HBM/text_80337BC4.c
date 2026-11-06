@@ -15,8 +15,8 @@ if(scale==(s32)0x80000000) {
 result=(f32)fn_8022458C(2.0,(f32)value/78643200.0f);
 return (s32)(1000.0f*result);
 }
-scaled=(f32)scale;
 base=(f32)value;
+scaled=(f32)scale;
 result=(f32)fn_8022458C(2.0,(scaled*lbl_80426128[key]+base)/78642000.0f);
 return (s32)(1000.0f*result);
 }
@@ -1089,7 +1089,8 @@ if(M2C_FIELD(params,s32*,0x1c)==(s32)0x80000000){M2C_FIELD(arg0,u32*,0x30)=2;M2C
 } else {
 time=EnvelopeTime39E80(value,M2C_FIELD(params,s32*,0x28),M2C_FIELD(arg0,u8*,0xe),constants)/3;
 if(time) {
-M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;M2C_FIELD(arg0,s32*,0x3c)=0x640000/time;
+time=0x640000/time;
+M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;M2C_FIELD(arg0,s32*,0x3c)=time;
 } else {M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x3c)=0x640000;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;}
 }
 if(M2C_FIELD(arg0,u32*,0x30)<2) {
@@ -1525,7 +1526,7 @@ void fn_8033AC50(void *arg0,void *arg1) {
 MidiTrack *track=arg1;
 void fn_80339980(void *,u8 *);
 u32 fn_802158B4(f32);
-u8 message[3]; MidiDoubleBits unsignedValue,signedValue; const u8 *constants=lbl_803D8570;
+u8 message[3]; MidiDoubleBits signedValue,unsignedValue; const u8 *constants=lbl_803D8570;
 u8 b=*track->cursor;
 if(b>=0x80) {track->status=b;track->cursor++;}
 switch(track->status) {
@@ -1556,7 +1557,7 @@ default: {s32 length;u8 b=*track->cursor;length=b&0x7f;while(b&0x80) {++track->c
 break;
 default:
 message[0]=track->status;
-switch(lbl_80426AA8[track->status-0x80]) {
+switch((u32)lbl_80426AA8[track->status-0x80]) {
 case 1:message[1]=*track->cursor;track->cursor++;break;
 case 2:message[1]=*track->cursor;track->cursor++;message[2]=*track->cursor;track->cursor++;break;
 }
