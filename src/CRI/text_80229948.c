@@ -17989,6 +17989,7 @@ p[126]=0x77;
 p[127]=-120;
 }
 
+
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -19402,13 +19403,12 @@ void fn_8026E6C8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     s32 sp10, spC, sp8;
     void *ctx, *base, *p;
     s32 count, channels;
-    s32 pos1, pos2;
-    u8 *buf, *ptr;
-    s32 avail, status, flags, diff, chunk, left, amount, limit;
+    s32 pos2, pos1;
+    u8 *ptr, *buf;
+    s32 status, diff, left, amount, limit, avail;
 
     buf = (u8 *)arg0 + 0xD98;
     *arg3 = 0;
-    count = 0;
     base = M2C_FIELD(arg0, void **, 0x2670);
     ctx = M2C_FIELD(arg0, void **, 0x20AC);
     if (!base) p = NULL;
@@ -19437,32 +19437,32 @@ void fn_8026E6C8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     count = 0;
     diff = (pos2 - pos1) - M2C_FIELD(ctx, s32 *, 0x38);
     if (diff >= 0) {
-        chunk = channels * 0x12;
-        left = (diff / 32) * chunk;
-        flags = 0;
+        pos2 = channels * 0x12;
+        left = (diff / 32) * pos2;
+        channels = 0;
         if (left > 0) {
-            amount = left;
-            limit = (arg2 / chunk) * chunk;
-            if (limit < left) amount = limit;
+            pos1 = left;
+            limit = pos2 * (arg2 / pos2);
+            if (limit < left) pos1 = limit;
             ptr = arg1;
-            flags = 0;
+            channels = 0;
             count = 0;
-            while (count < amount) {
+            while (count < pos1) {
                 if (fn_8023220C((u16 *)ptr, 0x12, &sp8) != 0) {
-                    flags = 1;
+                    channels = 1;
                     break;
                 }
                 ptr += 0x12;
                 count += 0x12;
             }
-            left -= amount;
-            M2C_FIELD(ctx, s32 *, 0x38) += (count / chunk) << 5;
+            left -= pos1;
+            M2C_FIELD(ctx, s32 *, 0x38) += (count / pos2) << 5;
         }
         if (left <= 0 && spC != 0) {
             M2C_FIELD(ctx, void **, 0x3C) = fn_8026E5B8;
-            flags = fn_8023220C((u16 *)arg1, arg2, &sp10);
+            channels = fn_8023220C((u16 *)arg1, arg2, &sp10);
         }
-        if (flags != 0) fn_8027E608((s32)arg0, 6, 0);
+        if (channels != 0) fn_8027E608((s32)arg0, 6, 0);
     } else if (spC != 0) {
         amount = (-diff / 32) * 32;
         if (amount > 0) {
