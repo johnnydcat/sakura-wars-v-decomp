@@ -3,8 +3,9 @@
 extern u8 lbl_8041BFCC[],lbl_8041C01C[];
 #pragma push
 #pragma global_optimizer off
-static inline u8 *BteWriteUuidList(u8 *p,u16 count,u16 *values) {
+static inline u8 *BteWriteUuidList(u8 *out,u16 count,u16 *values) {
  u16 i;
+ u8 *p=out;
  for(i=0;i<count;i++) {
  p[0]=0x19;
  p[1]=values[0]>>8;
