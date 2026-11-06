@@ -3192,7 +3192,8 @@ extern void *lbl_8056FE40;
 if(M2C_FIELD(arg0,u32 *,4)&0x80000000) return 0;
 if(!lbl_8056FE40) {M2C_FIELD(arg0,u32 *,4)|=0x40000000; return 0;}
 M2C_FIELD(arg0,s32 *,0x34)=arg3;
-M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)|0x80000000)&0x9fffffff;
+M2C_FIELD(arg0,u32 *,4)|=0x80000000;
+M2C_FIELD(arg0,u32 *,4)&=~0x60000000;
 M2C_FIELD(arg0,s32 *,0x38)=arg4;
 M2C_FIELD(arg0,u8 *,0x13B)=0;
 fn_8021C474((u8 *)arg0+0x3C,arg2,0xFF);
@@ -6128,7 +6129,9 @@ void fn_800AECB8(void *arg0, u32 arg1) {
     }
 }
 
+#pragma push
 #pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
 M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FB90(s32);
@@ -6138,30 +6141,29 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern u8 lbl_803EC2B0[];
     extern void *lbl_805709A0;
     void *mgr;
-    void *self = arg0;
-    M2C_FIELD(self, s32 *, 4) = 0;
-    M2C_FIELD(self, s32 *, 8) = 0;
-    M2C_FIELD(self, s32 *, 0xC) = 0;
-    M2C_FIELD(self, void **, 0x10) = lbl_803EC2B0;
-    M2C_FIELD(self, s32 *, 0) = 0x47484347;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803EC2B0;
+    M2C_FIELD(arg0, s32 *, 0) = 0x47484347;
     fn_8000FC28();
     fn_8000FB90(arg1);
-    M2C_FIELD(self, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
+    M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
     mgr = lbl_805709A0;
     fn_80362BB0(mgr);
     M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = arg2 & 0xFFFF;
     if (arg3) {
-        M2C_FIELD(self, s32 *, 4) |= 0x8000;
+        M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         fn_80362950(lbl_805709A0);
     }
     if (arg4) {
-        M2C_FIELD(self, s32 *, 4) |= 0x4000;
+        M2C_FIELD(arg0, s32 *, 4) |= 0x4000;
         fn_80363004(lbl_805709A0);
     }
-    return (s32)self;
+    return (s32)arg0;
 }
-
-#pragma global_optimizer off
+#pragma use_lmw_stmw reset
+#pragma pop
 s32 fn_800AEDE4(void *arg0, s32 arg1) {
 extern u8 lbl_803EC2B0[], lbl_803DF4E0[];
 extern void *lbl_805709A0;
@@ -16220,13 +16222,14 @@ void fn_800C4170(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" void fn_800C4224(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *end=(u8*)arg0+0x54;
+arg2%=3;
 void *node=M2C_FIELD(arg0,void**,0x50);
-s32 remainder=arg2%3;
-while(node!=(u8*)arg0+0x54) {
+while(node!=end) {
 if(M2C_FIELD(node,void**,0x14)==arg1 &&
 M2C_FIELD(node,void**,0x18)==(void*)arg3 &&
 M2C_FIELD(node,s32*,0x20)==arg4 &&
-remainder==M2C_FIELD(node,s32*,0x1C)%3) {
+arg2==M2C_FIELD(node,s32*,0x1C)%3) {
 M2C_FIELD(M2C_FIELD(node,void**,0x24),void**,0x28)=M2C_FIELD(node,void**,0x28);
 M2C_FIELD(M2C_FIELD(node,void**,0x28),void**,0x24)=M2C_FIELD(node,void**,0x24);
 if(M2C_FIELD(arg0,void**,0xC0)==node) M2C_FIELD(arg0,s32*,0x14)=6;
@@ -21747,26 +21750,25 @@ typedef struct Obj800D1D80 {
 } Obj800D1D80;
 
 #pragma use_lmw_stmw on
+#pragma opt_propagation off
 M2C_UNK fn_800D1D80(void *arg0, f32 arg1) {
     M2C_UNK fn_8001A7F8(s32, f32);
     u32 i, j;
-    void *obj;
+    s32 obj;
     Obj800D1D80 *p = arg0;
     for (i = 0; i < 8; i++) {
-        obj = (void *)p->a[i];
-        if (obj) fn_8001A7F8((s32)obj, arg1);
+        if ((obj = p->a[i]) != 0) fn_8001A7F8(obj, arg1);
     }
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
-            obj = (void *)p->b[i][j];
-        if (obj) fn_8001A7F8((s32)obj, arg1);
+            if ((obj = p->b[i][j]) != 0) fn_8001A7F8(obj, arg1);
         }
     }
     for (i = 0; i < 2; i++) {
-        obj = (void *)p->c[i];
-        if (obj) fn_8001A7F8((s32)obj, arg1);
+        if ((obj = p->c[i]) != 0) fn_8001A7F8(obj, arg1);
     }
 }
+#pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 M2C_UNK fn_800D1E4C(void *arg0) {
     M2C_UNK fn_8000FC28();
@@ -23488,6 +23490,7 @@ extern "C" M2C_UNK __ptmf_test(s32);
 extern "C" M2C_UNK fn_8001788C(s32, void *, ...);
 extern "C" void fn_800D8064(s32, void *, s32);
 #pragma opt_strength_reduction off
+#pragma global_optimizer off
 extern "C" void fn_800D6068(s32 arg0) {
     extern const u8 lbl_803BA020[];
     extern struct Unk803ED228 lbl_803ED228;
@@ -23508,6 +23511,7 @@ extern "C" void fn_800D6068(s32 arg0) {
     fn_8001788C(arg0, (void *) (lbl_803BA020 + 0xB4));
     }
 }
+#pragma global_optimizer reset
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
