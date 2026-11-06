@@ -411,17 +411,48 @@ s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma opt_common_subs reset
 void fn_802A7D80(void) {
+    M2C_UNK OSInitThreadQueue(void *);
+    M2C_UNK __register_global_object(void *, void *, void *);
+    M2C_UNK fn_80350F10(void *, void *, s32);
+    void *fn_802A7BE0(void *, s32);
+    M2C_UNK fn_80351990(void *);
+    extern u8 lbl_804A2160[];
+    extern u8 lbl_804A2170[];
+    extern s8 lbl_805701B8;
     M2C_UNK fn_80350F70(void *, s32, s32);
     s32 fn_802AF4C0();
     void *node;
-    void *end;
+    register void *end;
+    void *list1;
+    void *list2;
     u8 *self;
 
-    self = (u8 *)GetSoundManager();
-    if (!self[0x395]) fn_80350F70(self + 0x320, 1, 0);
-    end = self + 0x388;
-    node = *(void **)end;
-    while (node != end) { void *current = node; node = *(void **)node; NotifyNode(current); }
+    if (!lbl_805701B8) {
+        self = lbl_804A2170;
+        M2C_FIELD(self, s32 *, 0x350) = 0;
+        M2C_FIELD(self, s32 *, 0x36C) = 0;
+        M2C_FIELD(self, s32 *, 0x370) = 0;
+        list1 = self + 0x37C;
+        M2C_FIELD(self, s32 *, 0x378) = 0;
+        M2C_FIELD(self, void **, 0x37C) = list1;
+        M2C_FIELD(self, void **, 0x380) = list1;
+        M2C_FIELD(self, s32 *, 0x384) = 0;
+        list2 = self + 0x388;
+        M2C_FIELD(self, void **, 0x388) = list2;
+        M2C_FIELD(self, void **, 0x38C) = list2;
+        M2C_FIELD(self, s8 *, 0x394) = 0;
+        M2C_FIELD(self, s8 *, 0x395) = 0;
+        fn_80350F10(self + 0x320, self + 0x340, 4);
+        OSInitThreadQueue(self + 0x318);
+        fn_80351990(self + 0x354);
+        __register_global_object(self, fn_802A7BE0, lbl_804A2160);
+        lbl_805701B8 = 1;
+    }
+    self=lbl_804A2170;
+    if(!self[0x395]) fn_80350F70(self+0x320,1,0);
+    end=self+0x388;
+    node=*(void**)end;
+    while(node!=end) { void *current=node; node=*(void**)node; NotifyNode(current); }
     fn_802AF000();
     fn_802AF4C0();
 }
@@ -714,6 +745,7 @@ s32 fn_802A8950(void *arg0,void *arg1,s32 arg2) {
 
 #pragma cplusplus reset
 #pragma optimization_level 3
+#pragma scheduling 7400
 s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     u8 *p;
     u8 *q;
