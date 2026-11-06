@@ -7666,6 +7666,7 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
         if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = 0;
     }
 }
+#pragma fp_contract reset
 s32 fn_802D4BC0(void *arg0) {
  extern s32 lbl_8056F698;
  u8 *p,*a,*b,*dst,*src,*dst2,*src2;
