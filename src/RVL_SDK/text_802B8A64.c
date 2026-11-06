@@ -2619,10 +2619,11 @@ u8 fn_802D0060(void){ s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts
 void fn_802D00B0(s32 arg0,s16 arg1){
  void fn_802E475C(u8,s32,void*);
  u8 data[12];
+ u8 *base=lbl_804AA480;
  if(arg1>0)data[8]=2;else data[8]=0;
  M2C_FIELD(data,s16*,0)=arg1;M2C_FIELD(data,s16*,2)=arg1;
  M2C_FIELD(data,s16*,4)=1;M2C_FIELD(data,s16*,6)=0;
- fn_802E475C(lbl_804AA480[0x70A],arg0,data);
+ fn_802E475C(base[0x70A],arg0,data);
 }
 
 M2C_UNK fn_802D0120(s32 arg0) {
