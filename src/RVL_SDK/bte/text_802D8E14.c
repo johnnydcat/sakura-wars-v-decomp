@@ -1847,6 +1847,25 @@ void fn_802E5D64(void) {
     fn_802D5CB0();
 }
 
+s32 fn_802E6014(u32 arg0) {
+    extern u8 lbl_804D8ED8[];
+    u8 *p = lbl_804D8ED8;
+
+    if (arg0 == M2C_FIELD(p, u16 *, 0x185E) &&
+        M2C_FIELD(p, u16 *, 0x185C) == 4) {
+        return 1;
+    }
+    if (arg0 == M2C_FIELD(p, u16 *, 0x1892) &&
+        M2C_FIELD(p, u16 *, 0x1890) == 4) {
+        return 1;
+    }
+    if (arg0 == M2C_FIELD(p, u16 *, 0x18C6) &&
+        M2C_FIELD(p, u16 *, 0x18C4) == 4) {
+        return 1;
+    }
+    return 0;
+}
+
 s32 fn_802E60E4(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
     extern u8 lbl_804D8ED8[];
