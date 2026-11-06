@@ -805,6 +805,9 @@ void fn_802DAEB4(void *arg0) {
  fn_802DAEF0(0);
  } else fn_802D92FC((s32)(lbl_804D8B74+0x54));
 }
+
+void fn_802DAFE4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s8 arg4) {s16 *fn_802D5A20(s32); u8 *p=(u8*)fn_802D5A20(18);if(p){fn_802D8E14(p+11,arg0);p[10]=arg4;M2C_FIELD(p,u16*,0)=0x105;fn_802D92C0((s32)p);}}
+
 #pragma dont_inline reset
 
 void fn_802DB2D4(void) {
