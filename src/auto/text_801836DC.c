@@ -12112,6 +12112,7 @@ void fn_801A9494(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 #pragma use_lmw_stmw on
 M2C_UNK fn_801A9504(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
