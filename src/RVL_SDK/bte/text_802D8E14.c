@@ -583,6 +583,24 @@ void fn_802D98E0(u8 *arg0) {
  else fn_802E6560(arg0+8,0xB,0,0,data);
 }
 
+void fn_802D997C(u8 *arg0) {
+ s32 fn_802E90FC();
+ void *memcpy(void*,const void*,u32);
+ M2C_UNK memset(void*,s32,s32);
+ void fn_802E6624(void*,s32,void*);
+ extern const u32 lbl_803D7C60[];
+ u32 data[2];
+ void *p=(void*)fn_802E90FC(arg0+8);
+ if(p)memcpy(data,p,8);else memset(data,0,8);
+ if(arg0[0xF]!=2) {
+ if(arg0[0xF]==0 && arg0[0xE]<=0x17U) {
+ u32 bit=lbl_803D7C60[arg0[0xE]];
+ data[(bit>>5)&0xFF] |= 1 << (bit-(bit&0x1FE0));
+ }
+ fn_802E6624(arg0+8,0,data);
+ } else fn_802E6624(arg0+8,0xB,data);
+}
+
 #pragma scheduling off
 void fn_802D9A50(u8 *arg0) {
  void fn_802E3890(s32);
