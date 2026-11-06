@@ -5242,7 +5242,7 @@ s32 fn_802D82A0(void) {
 
 void fn_802D84C0(void) {
     extern u8 lbl_804D5140[];
-    void fn_802D5CB0(void);
+    void fn_802D5CB0();
     void fn_802D7940(s8);
 
     fn_802D71D0();
