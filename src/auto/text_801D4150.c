@@ -415,8 +415,74 @@ void fn_801D4A54(void *arg0, f32 t) {
     }
 }
 
+#pragma use_lmw_stmw on
 #pragma dont_inline off
+void fn_801D4B58(void *arg0, s32 arg1, const char *arg2, const char *arg3, const char *arg4, const char *arg5, const char *arg6) {
+    void fn_8008F8D0(void **, void **, s32);
+    void fn_801D98C0(void **, void *);
+    extern void *lbl_8056FC10;
+    void *s0, *c0, *o0;
+    void *s1, *c1, *o1;
+    void *s2, *c2, *o2;
+    void *s3, *c3, *o3;
+    void *s4, *c4, *o4;
+    void *t;
 
+    StrRef_init(&s0, arg2);
+    fn_8008F8D0(&c0, &s0, arg1);
+    fn_801D98C0(&o0, c0 != NULL ? (u8 *)c0 + 0xC : lbl_8056FC10);
+    StrRef_release((void **)((u8 *)arg0 + 0xD0));
+    t = o0;
+    if (t != NULL) M2C_FIELD(t, s32 *, 8)++;
+    M2C_FIELD(arg0, void **, 0xD0) = t;
+    StrRef_release(&o0);
+    StrRef_release(&c0);
+    StrRef_release(&s0);
+
+    StrRef_init(&s1, arg3);
+    fn_8008F8D0(&c1, &s1, arg1);
+    fn_801D98C0(&o1, c1 != NULL ? (u8 *)c1 + 0xC : lbl_8056FC10);
+    StrRef_release((void **)((u8 *)arg0 + 0xD4));
+    t = o1;
+    if (t != NULL) M2C_FIELD(t, s32 *, 8)++;
+    M2C_FIELD(arg0, void **, 0xD4) = t;
+    StrRef_release(&o1);
+    StrRef_release(&c1);
+    StrRef_release(&s1);
+
+    StrRef_init(&s2, arg4);
+    fn_8008F8D0(&c2, &s2, arg1);
+    fn_801D98C0(&o2, c2 != NULL ? (u8 *)c2 + 0xC : lbl_8056FC10);
+    StrRef_release((void **)((u8 *)arg0 + 0xD8));
+    t = o2;
+    if (t != NULL) M2C_FIELD(t, s32 *, 8)++;
+    M2C_FIELD(arg0, void **, 0xD8) = t;
+    StrRef_release(&o2);
+    StrRef_release(&c2);
+    StrRef_release(&s2);
+
+    StrRef_init(&s3, arg5);
+    fn_8008F8D0(&c3, &s3, arg1);
+    fn_801D98C0(&o3, c3 != NULL ? (u8 *)c3 + 0xC : lbl_8056FC10);
+    StrRef_release((void **)((u8 *)arg0 + 0xDC));
+    t = o3;
+    if (t != NULL) M2C_FIELD(t, s32 *, 8)++;
+    M2C_FIELD(arg0, void **, 0xDC) = t;
+    StrRef_release(&o3);
+    StrRef_release(&c3);
+    StrRef_release(&s3);
+
+    StrRef_init(&s4, arg6);
+    fn_8008F8D0(&c4, &s4, arg1);
+    fn_801D98C0(&o4, c4 != NULL ? (u8 *)c4 + 0xC : lbl_8056FC10);
+    StrRef_release((void **)((u8 *)arg0 + 0xE0));
+    t = o4;
+    if (t != NULL) M2C_FIELD(t, s32 *, 8)++;
+    M2C_FIELD(arg0, void **, 0xE0) = t;
+    StrRef_release(&o4);
+    StrRef_release(&c4);
+    StrRef_release(&s4);
+}
 s32 fn_801D5200(Obj801D4150 *arg0, f32 *arg1) {
     f32 fn_801D6A84(Obj801D4150 *);
     extern const f32 lbl_80573B14;
