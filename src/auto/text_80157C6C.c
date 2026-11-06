@@ -896,7 +896,8 @@ M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_propagation off
 M2C_UNK fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
