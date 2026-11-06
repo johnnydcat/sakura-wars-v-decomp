@@ -1,5 +1,7 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct KPadStatus40090 { u32 words[44]; } KPadStatus40090;
+typedef struct KPadRaw40090 { u32 words[14]; } KPadRaw40090;
 typedef struct OSIOSVersion { u8 major, minor, micro, build, month, day; u16 year; } OSIOSVersion;
 extern u32 lbl_80575568, lbl_8057556C;
 #ifndef GXCOLOR_DEFINED
@@ -6615,6 +6617,97 @@ void fn_8034D760(s32 arg0) {
     extern s32 lbl_80570720;
     lbl_80570720 = arg0;
 }
+
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
+void fn_8034D770(void) {
+void ESP_CloseLib(void); BOOL OSPlayTimeIsLimited(void); M2C_UNK __OSGetPlayTime(void *,s32 *,s32 *); void fn_80352510(void); void fn_803525C0(void); s32 fn_80356A50(void); void __OSInitMemoryProtection(void); void __OSInitIPCBuffer(void); void fn_8030A4D0(void); void DVDLowInit(void);
+s32 ESP_InitLib(void); s32 ESP_DiGetTicketView(s32,void *); s32 ESP_DiGetTmd(void *,s32 *);
+void fn_8030B2B0(void (*)(s32)); void DVDLowUnencryptedRead(void *,u32,u32,void (*)(s32));
+void fn_8030AB90(u32,void *,s32,void *,s32,s32,void (*)(s32));
+void fn_8030A920(u32,s32,s32,s32,void *,void (*)(s32));
+s32 fn_8030CB50(u64,void *,u32 *); s32 fn_8030CAB0(u64,void *);
+void fn_8030A790(void *,void (*)(s32)); void fn_8034BE40(void *,s32);
+extern s32 lbl_80570718; extern s32 lbl_80570720;
+extern char lbl_804285D0[],lbl_804285F4[]; extern u8 lbl_804EE000[];
+u32 count; s32 size,type,remain;
+s32 rc; u32 *ticket,*table,*header,*part,*tmd,*views,*p;
+u64 title; u32 mem,arena; u8 i;
+count=1; rc=-1; size=0;
+header=OSAllocFromMEM1ArenaLo(0x20,0x20);
+table=OSAllocFromMEM1ArenaLo(0x800,0x20);
+tmd=OSAllocFromMEM1ArenaLo(0x4A00,0x40);
+ticket=OSAllocFromMEM1ArenaLo(0xE0,0x20);
+if((u32)lbl_80570718==*(u32 *)0x80003194 && *(u32 *)0x80003198!=0) {
+rc=ESP_InitLib();
+if(rc==0) rc=ESP_DiGetTicketView(0,ticket);
+if(rc==0) rc=ESP_DiGetTmd(0,&size);
+if(rc==0) rc=ESP_DiGetTmd(tmd,&size);
+ESP_CloseLib();
+if(OSPlayTimeIsLimited()) {type=0;remain=-1;__OSGetPlayTime(ticket,&type,&remain);if(remain==0){fn_80356A50();fn_80352510();}}
+}
+if(rc==0){part=table;table[1]=*(u32 *)0x80003194;table[0]=*(u32 *)0x80003198;}
+else {
+lbl_80570720=0;fn_8030B2B0(fn_8034D760);
+while (*(volatile s32 *)&lbl_80570720 == 0) {}
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x398); fn_80352510(); }
+
+lbl_80570720=0;DVDLowUnencryptedRead(header,0x20,0x10000,fn_8034D760);
+while (*(volatile s32 *)&lbl_80570720 == 0) {}
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3A2); fn_80352510(); }
+
+lbl_80570720=0;DVDLowUnencryptedRead(table,0x800,header[1],fn_8034D760);
+while (*(volatile s32 *)&lbl_80570720 == 0) {}
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3AE); fn_80352510(); }
+
+p=table;part=0;
+for(i=0;i<header[0];p+=2,i++) {if(p[1]==(u32)lbl_80570718)part=p;}
+if(!part){p=table+8;for(i=0;i<header[2];p+=2,i++){if(p[1]==(u32)lbl_80570718)part=p;}}
+if(!part){OSReport(lbl_804285F4);fn_80352510();}
+*(u32 *)0x80003194=part[1];*(u32 *)0x80003198=part[0];
+lbl_80570720=0;
+if (*(u8 *)0x80003187==0x80) fn_8030AB90(part[0],ticket,size,tmd,0,0,fn_8034D760);
+else fn_8030A920(part[0],0,0,0,tmd,fn_8034D760);
+while (*(volatile s32 *)&lbl_80570720 == 0) {}
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3EB); fn_80352510(); }
+
+lbl_80570720=0;fn_8030B2B0(fn_8034D760);
+while (*(volatile s32 *)&lbl_80570720 == 0) {}
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x3F5); fn_80352510(); }
+
+}
+title=*(u64 *)((u8 *)tmd+0x184);
+rc=ESP_InitLib();if(rc!=0){OSReport(lbl_804285D0,rc,0x400);fn_803525C0();}
+rc=fn_8030CB50(title,0,&count);if(count!=1 || rc!=0){OSReport(lbl_804285D0,rc,0x409);fn_803525C0();}
+views=OSAllocFromMEM1ArenaLo((count*0xD8+31)&~31,32);
+rc=fn_8030CB50(title,views,&count);if(rc!=0){OSReport(lbl_804285D0,rc,0x412);fn_803525C0();}
+fn_8030A4D0();
+mem=*(u32 *)0x8000311C;arena=*(u32 *)0x80003120;
+fn_8034BE40((void *)0x80003100,0x100);
+rc=fn_8030CAB0(title,views);if(rc!=0){OSReport(lbl_804285D0,rc,0x422);fn_803525C0();}
+ESP_CloseLib();DCInvalidateRange((void *)0x80003100,0x100);
+if(mem<*(u32 *)0x8000311C){
+*(u32 *)0x80003120=mem-(*(u32 *)0x8000311C-*(u32 *)0x80003120);
+*(u32 *)0x80003128=mem-(*(u32 *)0x8000311C-*(u32 *)0x80003128);
+*(u32 *)0x80003130=mem-(*(u32 *)0x8000311C-*(u32 *)0x80003130);
+*(u32 *)0x80003134=mem-(*(u32 *)0x8000311C-*(u32 *)0x80003134);
+*(u32 *)0x8000311C=mem;
+}
+if(arena<*(u32 *)0x80003120)__OSInitMemoryProtection();
+__OSInitIPCBuffer();fn_8033B5A0();fn_8033BB40();DVDLowInit();
+lbl_80570720=0;fn_8030A790(lbl_804EE000,fn_8034D760);
+while (*(volatile s32 *)&lbl_80570720 == 0) {}
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x44E); fn_80352510(); }
+
+lbl_80570720=0;
+if (*(u8 *)0x80003187==0x80) fn_8030AB90(part[0],ticket,size,tmd,0,0,fn_8034D760);
+else fn_8030A920(part[0],0,0,0,tmd,fn_8034D760);
+while (*(volatile s32 *)&lbl_80570720 == 0) {}
+if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile s32 *)&lbl_80570720,0x465); fn_80352510(); }
+
+}
+#pragma pop
 
 M2C_UNK __OSLaunchMenu(void) {
     s32 ESP_InitLib(void);
