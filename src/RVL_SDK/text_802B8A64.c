@@ -381,6 +381,39 @@ static inline void WudCmd1A802C(u8 *p, u8 data, void (*callback)(s32, s32)) {
     cmd.callback = callback;
     WudPush802C(p, cmd);
 }
+static inline void WudCmdL802C(u8 *p, u32 command, u8 data, void (*callback)(s32, s32)) {
+    WudCommand7200 cmd;
+    cmd.length = 1;
+    cmd.data[0] = data;
+    cmd.command = command;
+    cmd.callback = callback;
+    WudPush802C(p, cmd);
+}
+static inline s32 WudTryCmd802C(u8 *p, u32 command, u8 data, void (*callback)(s32, s32)) {
+    WudCommand7200 cmd;
+    cmd.length = 1;
+    cmd.data[0] = data;
+    cmd.command = command;
+    cmd.callback = callback;
+    return WudPush6E80(p + 0x160, cmd);
+}
+static inline s32 WudTryWriteByte802C(u8 *p, u8 value, u32 address, void (*callback)(s32, s32)) {
+    M2C_UNK memcpy(void*,void*,s32);
+    u32 addr;
+    u8 len;
+    u8 v;
+    WudCommand7200 cmd;
+    v = value;
+    addr = address;
+    len = 1;
+    cmd.command = 0x16;
+    cmd.length = 0x15;
+    cmd.callback = callback;
+    memcpy(cmd.data, &addr, 4);
+    memcpy(cmd.data + 4, &len, 1);
+    memcpy(cmd.data + 5, &v, 1);
+    return WudPush6E80(p + 0x160, cmd);
+}
 static inline void WudFinalCmd802C(u8 *p, void (*callback)(s32, s32)) {
     WudCommand7200 cmd;
     cmd.command = 0x15;
@@ -4880,6 +4913,114 @@ s32 fn_802C3C40(s32 chan) {
  return ret;
 }
 
+#pragma push
+#pragma dont_inline off
+s32 fn_802C3C90(s32 chan, u32 mode, void (*callback)(s32, s32)) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    M2C_UNK memcpy(void*,void*,s32);
+    extern u8 lbl_80570377;
+    u8 sens[7] = {0x00, 0x00, 0xD0, 0x07, 0x40, 0x0C, 0x0E};
+    u8 *p = lbl_804A6CD0[chan];
+    s32 level;
+    s32 attached;
+    s32 enabled;
+    s32 status;
+
+    level = OSDisableInterrupts();
+    attached = *(s32 *)(p + 0x83C);
+    status = *(s32 *)(p + 0x8BC);
+    enabled = *(s32 *)(p + 0x8DC);
+    OSRestoreInterrupts(level);
+    if (status != -1) {
+        if (enabled == 0) {
+            status = -2;
+        } else if (mode == 0) {
+            if (attached == 0) {
+                status = 0;
+            } else {
+                level = OSDisableInterrupts();
+                if ((u32)(WudQueueCount802C(p) + 5) <= (u32)(*(s32 *)(p + 0x168) - 1)) {
+                    WudCmd1A802C(p, 4, 0);
+                    WudWriteByte802C(p, 1, 0x04A20001, 0);
+                    WudWriteByte802C(p, 0, 0x04A20009, 0);
+                    WudSimpleCmd802C(p, 0x14, 0, 0);
+                    WudFinalCmd802C(p, callback);
+                    OSRestoreInterrupts(level);
+                    return 0;
+                }
+                status = -2;
+                OSRestoreInterrupts(level);
+            }
+        } else {
+            switch (mode) {
+            case 1:
+            case 5:
+                level = OSDisableInterrupts();
+                if ((u32)(WudQueueCount802C(p) + 7) <= (u32)(*(s32 *)(p + 0x168) - 1)) {
+                    WudSimpleCmd802C(p, 0x14, 4, 0);
+                    WudCmd1A802C(p, 4, 0);
+                    WudWriteByte802C(p, 1, 0x04A20009, 0);
+                    WudWriteByte802C(p, 0x80, 0x04A20001, 0);
+                    sens[4] = lbl_80570377;
+                    WudWriteRegV802C(p, sens, 7, 0x04A20001, 0);
+                    WudSimpleCmd802C(p, 0x19, 0, 0);
+                    WudFinalCmd802C(p, callback);
+                    OSRestoreInterrupts(level);
+                    return 0;
+                }
+                status = -2;
+                OSRestoreInterrupts(level);
+                break;
+            case 2: {
+                WudCommand7200 cmd;
+                cmd.command = 0x19;
+                cmd.data[0] = 4;
+                cmd.length = 1;
+                cmd.callback = callback;
+                if (WudPush6E80(p + 0x160, cmd) == 0) {
+                    status = -2;
+                    break;
+                }
+                return 0;
+            }
+            case 3: {
+                WudCommand7200 cmd;
+                cmd.command = 0x19;
+                cmd.data[0] = 0;
+                cmd.length = 1;
+                cmd.callback = callback;
+                if (WudPush6E80(p + 0x160, cmd) == 0) {
+                    status = -2;
+                    break;
+                }
+                return 0;
+            }
+            case 4: {
+                WudCommand7200 cmd;
+                u32 addr = 0x04A20008;
+                u8 len = 1;
+                u8 v = 1;
+                cmd.command = 0x16;
+                cmd.length = 0x15;
+                cmd.callback = callback;
+                memcpy(cmd.data, &addr, 4);
+                memcpy(cmd.data + 4, &len, 1);
+                memcpy(cmd.data + 5, &v, 1);
+                if (WudPush6E80(p + 0x160, cmd) == 0) {
+                    status = -2;
+                    break;
+                }
+                return 0;
+            }
+            }
+        }
+    }
+    if (callback) callback(chan, status);
+    return status;
+}
+#pragma pop
+
 u8 fn_802C5290(void) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
@@ -5080,6 +5221,7 @@ s32 fn_802C5830(s32 chan, u8 mode, void (*callback)(s32, s32)) {
             level = OSDisableInterrupts();
             if ((u32)(WudQueueCount802C(p) + 8) <= (u32)(*(s32 *)(p + 0x168) - 1)) {
                 p[0x8CC] = mode;
+                p[0x994] = 1;
                 WudSpeakerOnCmd802C(p, 4);
                 WudCmd1A802C(p, 4, 0);
                 WudWriteByte802C(p, 1, 0x04B00030, 0);
