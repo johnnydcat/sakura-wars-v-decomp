@@ -67,6 +67,7 @@ typedef struct scan_format {
     s32 field_width;
     u8 set[32];
 } scan_format;
+extern scan_format lbl_803C9D88;
 static inline s32 countTrailingBits(u32 value) {
     return 32 - __cntlzw((value - 1) & ~value);
 }
@@ -2029,6 +2030,155 @@ s32 sprintf(char *s, const char *format, ...) {
     __builtin_va_info(&args);
     return vsnprintf(s, 0xFFFFFFFF, format, args);
 }
+
+char *fn_8021AED0(char *s, scan_format *format) {
+    scan_format f = {0, 0, 0, 0, 0x7fffffff};
+    s32 c;
+    s32 flag_found;
+    s32 invert;
+    s32 i;
+
+    if ((c = *++s) == '%') {
+        f.conversion_char = c;
+        *format = f;
+        return s + 1;
+    }
+
+    if (c == '*') {
+        f.suppress = 1;
+        c = *++s;
+    }
+
+    if (MslIsDigit(c)) {
+        f.field_width = 0;
+        while (MslIsDigit(c)) {
+            f.field_width = f.field_width * 10 + c - '0';
+            c = *++s;
+        }
+        if (f.field_width == 0) {
+            f.conversion_char = 0xff;
+            *format = f;
+            return s + 1;
+        }
+        f.field_width_specified = 1;
+    }
+
+    flag_found = 1;
+    switch (c) {
+    case 'h':
+        f.argument_options = 2;
+        if (s[1] == 'h') {
+            f.argument_options = 1;
+            c = *++s;
+        }
+        break;
+    case 'l':
+        f.argument_options = 3;
+        if (s[1] == 'l') {
+            f.argument_options = 7;
+            c = *++s;
+        }
+        break;
+    case 'L':
+        f.argument_options = 9;
+        break;
+    case 'j':
+        f.argument_options = 4;
+        break;
+    case 'z':
+        f.argument_options = 5;
+        break;
+    case 't':
+        f.argument_options = 6;
+        break;
+    default:
+        flag_found = 0;
+        break;
+    }
+    if (flag_found) c = *++s;
+
+    f.conversion_char = c;
+
+    switch (c) {
+    case 'd':
+    case 'i':
+    case 'n':
+    case 'o':
+    case 'u':
+    case 'x':
+    case 'X':
+        if (f.argument_options == 9) f.conversion_char = 0xff;
+        break;
+    case 'a':
+    case 'A':
+    case 'e':
+    case 'E':
+    case 'f':
+    case 'F':
+    case 'g':
+    case 'G':
+        if (f.argument_options == 4 || f.argument_options == 5 || f.argument_options == 6 ||
+            f.argument_options == 7 || f.argument_options == 1 || f.argument_options == 2) {
+            f.conversion_char = 0xff;
+            break;
+        }
+        if (f.argument_options == 3) f.argument_options = 8;
+        break;
+    case 'p':
+        f.argument_options = 3;
+        f.conversion_char = 'x';
+        break;
+    case 'c':
+        if (f.argument_options == 3) f.argument_options = 10;
+        else if (f.argument_options != 0) f.conversion_char = 0xff;
+        break;
+    case 's':
+        if (f.argument_options == 3) f.argument_options = 10;
+        else if (f.argument_options != 0) f.conversion_char = 0xff;
+        for (i = 0; i < 32; i++) f.set[i] = 0xff;
+        f.set[1] = 0xc1;
+        f.set[4] = 0xfe;
+        break;
+    case '[':
+        if (f.argument_options == 3) f.argument_options = 10;
+        else if (f.argument_options != 0) f.conversion_char = 0xff;
+        c = *++s;
+        invert = 0;
+        if (c == '^') {
+            invert = 1;
+            c = *++s;
+        }
+        if (c == ']') {
+            f.set[(u8)c >> 3] |= 1 << (c & 7);
+            c = *++s;
+        }
+        while (c != 0 && c != ']') {
+            f.set[(u8)c >> 3] |= 1 << (c & 7);
+            if (s[1] == '-' && s[2] != 0 && s[2] != ']') {
+                s32 end = s[2];
+                for (i = c + 1; i <= end; i++)
+                    f.set[(u8)i >> 3] |= 1 << (i & 7);
+                s += 2;
+            }
+            c = *++s;
+        }
+        if (c == 0) {
+            f.conversion_char = 0xff;
+            break;
+        }
+        if (invert) {
+            for (i = 0; i < 32; i++) f.set[i] = ~f.set[i];
+        }
+        break;
+    default:
+        f.conversion_char = 0xff;
+        break;
+    }
+
+    *format = f;
+    return s + 1;
+}
+
 #pragma use_lmw_stmw reset
 
 #pragma pop
