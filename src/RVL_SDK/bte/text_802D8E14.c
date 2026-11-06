@@ -13545,7 +13545,7 @@ u8 *fn_802FE774(u8 *arg0, u16 arg1, u16 arg2) {
 u32 fn_802FE7B4(void) {
     extern u8 lbl_804DCBA0[];
     M2C_UNK memset(void *, s32, s32);
-    void fn_802FE9A8(s32, s32, s32, s32, void *);
+
     u8 *q = lbl_804DCBA0 + 0x121C;
     u32 handle;
     u16 n;
@@ -13611,7 +13611,7 @@ s32 fn_802FE894(u32 arg0) {
 #pragma push
 #pragma opt_common_subs off
 void fn_802FED40(s32 arg0,s32 arg1,u32 arg2,u16 *arg3) {
- void fn_802FE9A8(s32,s32,s32,s32,void *);
+
  extern u8 lbl_8041F99C[];
  u8 buffer[0xA8];
  u8 *p;
@@ -13633,7 +13633,7 @@ void fn_802FED40(s32 arg0,s32 arg1,u32 arg2,u16 *arg3) {
 #pragma optimization_level 4
 #pragma dont_inline off
 void fn_802FEE18(s32 arg0,u16 count,u16 *values) {
- void fn_802FE9A8(s32,s32,s32,s32,void*);
+
  u8 buffer[160];
  u8 *p=BteWriteUuidList(buffer,count,values);
  fn_802FE9A8(arg0,1,6,p-buffer,buffer);
@@ -14499,19 +14499,19 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 }
 }
 
+#pragma global_optimizer on
 u8 *fn_80302260(u8 *arg0, u32 limit, u16 *out) {
-u32 len; u8 *p=arg0+1; u8 *end; u8 tag; u32 size; int i;
-*out=0; tag=*arg0; size=tag&7; if ((u32)(tag>>3)!=6) return 0;
-switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: default: return 0; }
+u32 len; u32 entry_len; u32 type; u32 size; u8 *end; u8 *p; int i;
+*out=0; p=arg0+1; type=*arg0 >> 3; size=*arg0&7; if (type!=6) return 0;
+switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: return 0; case 3: return 0; default: return 0; }
 if(len>=limit)return 0; end=p+len;
-while(p<end) { u32 entry_len; tag=*p++; size=tag&7; if((u32)(tag>>3)!=3)return 0; switch (size) { case 1: entry_len=2; break; case 2: entry_len=4; break; case 4: entry_len=16; break; case 5: entry_len=*p++; break; case 6: entry_len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: entry_len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: default: return 0; }
+while(p<end) { type=*p >> 3; size=*p++&7; if(type!=3)return 0; switch (size) { case 1: entry_len=2; break; case 2: entry_len=4; break; case 4: entry_len=16; break; case 5: entry_len=*p++; break; case 6: entry_len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: entry_len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: return 0; case 3: return 0; default: return 0; }
 if(entry_len==2 || entry_len==4 || entry_len==16) { *(u16 *)((u8 *)out+*out*18+2)=entry_len; for(i=0;i<(int)entry_len;i++) *((u8 *)out+*out*18+4+i)=*p++; ++*out; } else return 0;
 if((u16)*out>=16)return 0;
 }
 if(p!=end)return 0; return p;
 }
-
-#pragma global_optimizer off
+#pragma global_optimizer reset
 u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
  u32 size,length;
  s32 innerType,type;
