@@ -13270,10 +13270,9 @@ void fn_800BD648(void *arg0) {
             next = M2C_FIELD(arg0,u8*,0x7D) + 1;
             M2C_FIELD(arg0,u8*,0x7D) = next;
             if ((s32)next >= M2C_FIELD(arg0,u16*,0x34)) {
-                round = M2C_FIELD(arg0,u8*,0x7E) + 1;
                 M2C_FIELD(arg0,u8*,0x7D) = 0;
-                M2C_FIELD(arg0,u8*,0x7E) = round;
-                if ((s32)round > M2C_FIELD(arg0,u16*,0x36)) fn_800BDAF4(arg0);
+                M2C_FIELD(arg0,u8*,0x7E)++;
+                if ((s32)M2C_FIELD(arg0,u8*,0x7E) > M2C_FIELD(arg0,u16*,0x36)) fn_800BDAF4(arg0);
             }
         }
         M2C_FIELD(arg0,u8*,0x7C)++;
