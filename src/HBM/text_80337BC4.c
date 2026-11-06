@@ -536,40 +536,44 @@ static inline u16 HbmDbToVolume(s32 db) {
 static inline u16 HbmMixVolume(s32 a, s32 b) {
     return HbmDbToVolume(a + b);
 }
+#pragma opt_propagation off
 void fn_80337BD0(void *arg0) {
     extern s32 lbl_804E7498[];
-    T *t;
     s32 i;
     s32 j;
-
+    T *t;
     t = &lbl_80425598;
     i = M2C_FIELD(arg0, s32 *, 0x10);
-    j = 0x7F - i;
-    if ((u32) lbl_804E7498[0] == 2) {
-        s32 i2 = i * 2;
-        u8 *p = (u8 *) t->b;
-        s32 j2;
+    j = 127 - i;
+    if ((u32)lbl_804E7498[0] == 2) {
         u8 *q;
-
-        M2C_FIELD(arg0, s32 *, 0x18) = *(s16 *) (p + i2);
+        u8 *p;
+        s32 j2;
+        s32 i2;
+        i2 = i * 2;
+        p = (u8 *)t->b;
+        M2C_FIELD(arg0, s32 *, 0x18) = *(s16 *)(p + i2);
         j2 = j * 2;
-        q = (u8 *) t->c;
-        M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *) (p + j2);
+        q = (u8 *)t->c;
+        M2C_FIELD(arg0, s32 *, 0x1C) = *(s16 *)(p + j2);
         M2C_FIELD(arg0, s32 *, 0x20) = t->b[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *) (p + 0xFE);
-        M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *) (q + j2);
-        M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *) (q + i2);
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s16 *)(p + 254);
+        M2C_FIELD(arg0, s32 *, 0x28) = *(s16 *)(q + j2);
+        M2C_FIELD(arg0, s32 *, 0x2C) = *(s16 *)(q + i2);
     } else {
-        s32 *p = t->a;
-
-        M2C_FIELD(arg0, s32 *, 0x18) = p[i];
-        M2C_FIELD(arg0, s32 *, 0x1C) = p[j];
+        u8 *p;
+        s32 i4;
+        i4 = i * 4;
+        p = (u8 *)t->a;
+        M2C_FIELD(arg0, s32 *, 0x18) = *(s32 *)(p + i4);
+        M2C_FIELD(arg0, s32 *, 0x1C) = *(s32 *)(p + j * 4);
         M2C_FIELD(arg0, s32 *, 0x20) = t->a[0];
-        M2C_FIELD(arg0, s32 *, 0x24) = p[127];
+        M2C_FIELD(arg0, s32 *, 0x24) = *(s32 *)(p + 508);
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     }
 }
+#pragma opt_propagation reset
 
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
@@ -1637,16 +1641,13 @@ void fn_8033AAA0(u8 *arg0) {
     s32 temp_r29;
     u8 *temp_r30;
     u8 *entry;
-    u8 *orig;
     u8 *p;
 
-    entry = arg0;
-    temp_r30 = M2C_FIELD(entry, u8 **, 0x14);
-    temp_r29 = fn_803394C0(M2C_FIELD(entry, s32 *, 0x18));
+    temp_r30 = M2C_FIELD(arg0, u8 **, 0x14);
+    temp_r29 = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
     fn_803394E0(temp_r29);
-    orig = entry;
     entry = (u8 *)lbl_804E7AEC[0] + temp_r29 * 0x4C;
-    fn_803387F0(orig);
+    fn_803387F0(arg0);
     p = temp_r30 + (entry[0xC] << 9);
     p += entry[0xD] << 2;
     if (M2C_FIELD(p, u8 **, 0x408) == entry) {
