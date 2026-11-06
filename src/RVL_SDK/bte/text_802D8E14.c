@@ -674,11 +674,13 @@ void fn_802DA994(u8 *arg0) {
 }
 
 void fn_802DAA20(u8 *arg0) {
+#pragma dont_inline on
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
  u8 *p;
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=(u8*)fn_802D5A20(0x110);
  if(p) {fn_802D8E14(p+8,lbl_804D8AF8+0x1a); fn_8021C474(p+14,(s32)(arg0+4),32); *(u16*)p=0x204; fn_802D92C0((s32)p);}
+#pragma dont_inline reset
 }
 #pragma dont_inline reset
 void fn_802DAAA8(void) {
@@ -1264,7 +1266,7 @@ u8 fn_802E1384(void) {
 
 void fn_802E2024(u8 *arg0) {
  M2C_UNK fn_802D8E00(void*);
- void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8);
+ M2C_UNK (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,M2C_UNK(**)(void*),0x5A8);
  fn_802D8E00(lbl_804D8ED8+0x590);
  M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x5A8)=0;
  if(callback) {if(*arg0==0)callback(arg0+1);else callback(0);}
@@ -1632,7 +1634,7 @@ void fn_802E9950(void *arg0) {
     void fn_802E72CC(u8 *, u8 *);
     u8 a[6];
     u8 b[3];
-    u8 flag;
+    u32 flag;
 
     a[5] = M2C_FIELD(arg0, u8 *, 0);
     a[4] = M2C_FIELD(arg0, u8 *, 1);
@@ -2010,10 +2012,10 @@ return 0;
 void fn_802F6CB0(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x58)=M2C_FIELD(arg1,BteFlowSpec *,8); }
 
 void fn_802F6E00(void *arg0, void *arg1) {
- if (M2C_FIELD(arg1,u8*,6)) {
- M2C_FIELD(arg0,u64*,0x40)=M2C_FIELD(arg1,u64*,8);
- M2C_FIELD(arg0,u64*,0x48)=M2C_FIELD(arg1,u64*,0x10);
- M2C_FIELD(arg0,u64*,0x50)=M2C_FIELD(arg1,u64*,0x18);
+ if(M2C_FIELD(arg1,u8*,6)) {
+ M2C_FIELD(arg0,BteWordPair*,0x40)=M2C_FIELD(arg1,BteWordPair*,8);
+ M2C_FIELD(arg0,BteWordPair*,0x48)=M2C_FIELD(arg1,BteWordPair*,0x10);
+ M2C_FIELD(arg0,BteWordPair*,0x50)=M2C_FIELD(arg1,BteWordPair*,0x18);
  }
 }
 
@@ -2159,7 +2161,9 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     case 4: fn_802F9C14(arg0, arg1, arg2); break;
     case 5: fn_802F9D34(arg0, arg1, arg2); break;
     case 6: fn_802F9E4C(arg0, arg1, arg2); break;
+    default: break;
     }
+    return;
 }
 #pragma pop
 
@@ -2433,7 +2437,7 @@ u8 fn_802FCEBC(u16 len, u8 *data, u8 unused) {
     while (len--) {
         fcs = lbl_803D7EE0[fcs ^ *data++];
     }
-    return (u8)(0xFF - fcs);
+    return 0xFF - fcs;
 }
 
 u8 fn_802FCEF4(u16 len, u8 *data, u8 rx) {
