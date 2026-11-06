@@ -27047,7 +27047,9 @@ extern const f32 lbl_80571670, lbl_80571684;
 u8 sp80[0x30];
 Vec4_80048EF0 sp70,sp60,sp50,sp40,sp30,sp20,sp10;
 f32 scale;
-u32 n,axis;
+u32 n;
+s32 axis,angle;
+f32 x,y;
 void *p;
 fn_8039E414(sp80);
 fn_8039E528((f32 *)&sp50,arg1);
@@ -27059,9 +27061,9 @@ p=M2C_FIELD(arg0,void **,0x2C);
 scale=SwapF32p_8004747C(&M2C_FIELD(p,f32 *,4));
 n=M2C_FIELD(p,u32 *,8);
 axis=__rlwimi((n>>8)&0xFF00,n,8,24,31)|__rlwimi((n<<8)&0xFF0000,n,24,0,7);
-if(axis==0) fn_8039E97C(arg1,arg1,-fn_80381544(lbl_80571684*(f32)fn_8022457C(sp60.y,sp60.z)));
-else if(axis==1) fn_8039E9C0(arg1,arg1,fn_80381544(lbl_80571684*(f32)fn_8022457C(sp60.x,sp60.z)));
-else fn_8039EA04(arg1,arg1,fn_80381544(lbl_80571684*(f32)fn_8022457C(sp60.y,sp60.x)));
+if(axis==0) { y=sp60.z; x=sp60.y; angle=fn_80381544(lbl_80571684*(f32)fn_8022457C(x,y)); fn_8039E97C(arg1,arg1,-angle); }
+else if(axis==1) { y=sp60.z; x=sp60.x; fn_8039E9C0(arg1,arg1,fn_80381544(lbl_80571684*(f32)fn_8022457C(x,y))); }
+else { y=sp60.x; x=sp60.y; fn_8039EA04(arg1,arg1,fn_80381544(lbl_80571684*(f32)fn_8022457C(x,y))); }
 if(lbl_80571670!=scale) {
 fn_803A1100((s32)&sp70,(s32)&sp70);
 fn_803A12B0(&sp10,&sp70,scale);
