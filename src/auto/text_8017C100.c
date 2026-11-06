@@ -1,8 +1,8 @@
 /* Functions from 0x8017C100 to 0x8017EA44, found by decomp-toolkit. */
 #include "common.h"
 static inline s32 AnyPending8017E0D8(void) {
- extern void *lbl_8044AE00[4]; s32 i; void *p;
- for(i=0;i<4;i++) {p=lbl_8044AE00[i];if(p && M2C_FIELD(p,u32*,0x3C)==1 && M2C_FIELD(p,s32*,0x40)==0)return 1;}
+ extern void *lbl_8044AE00[4]; void *p; s32 i; void **slots=lbl_8044AE00;
+ for(i=0;i<4;i++) {p=slots[i];if(p && M2C_FIELD(p,u32*,0x3C)==1 && M2C_FIELD(p,s32*,0x40)==0)return 1;}
  return 0;
 }
 
@@ -1294,8 +1294,7 @@ extern f32 lbl_805732C8,lbl_805732D8,lbl_805732DC; extern const char lbl_803C1AC
 void **slots; Variant b,a;void *p,*obj; s32 count,busy; f32 dt;
 switch(M2C_FIELD(arg0,s32*,0x2D8)){
 case 0:
-slots=lbl_8044AE00;
-busy=0;for(count=0;count<4;count++){p=slots[count];if(p && M2C_FIELD(p,u32*,0x3C)==1 && M2C_FIELD(p,s32*,0x40)==0){busy=1;break;}}
+busy=AnyPending8017E0D8();
 if(busy)break;
 p=fn_8001787C(200);if(p)p=fn_800C83A8(p,M2C_FIELD(lbl_8056FFC8,void**,0x5C),0,0,0);
 M2C_FIELD(arg0,void**,0x2E0)=p;if(!p)break;
