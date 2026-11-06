@@ -9254,7 +9254,7 @@ void fn_800B8F0C(void *arg0, void *arg1, s32 arg2) {
 
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-#pragma global_optimizer off
+#pragma global_optimizer reset
 s32 fn_800B8F94(void *arg0, s32 arg1) {
 M2C_UNK fn_800177E8(void *,s32);
 s32 fn_8000F660(u32);
