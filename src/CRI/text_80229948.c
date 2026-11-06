@@ -14197,6 +14197,7 @@ void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
         M2C_FIELD(r11, f32 *, 0x0) = 0.0f;
         r11 += 0x10;
     }
+    maximum = 255.0f;
     diff = arg2 - arg1;
     v = maximum / (f32)diff;
     p = (u8 *)arg3;
@@ -20344,7 +20345,7 @@ void fn_8025B0C0(s32 arg0) {
 void fn_8025B6D8(void) {
 extern s16 lbl_80472D40[128],lbl_80472E40[32];
 s32 v,i;
-s16 j,k;
+u16 j,k;
 s16 *q;
 s16 *p=lbl_80472D40;
 *p++=0x240;
