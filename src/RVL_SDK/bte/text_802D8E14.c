@@ -1014,6 +1014,18 @@ void fn_802DC8BC(s32 arg0) {
     fn_802DC2AC(arg0 + 8, 1);
 }
 
+void fn_802DD014(u8 *arg0, u8 *arg1) {
+    u8 fn_802EEDDC(void);
+    extern u8 lbl_804D8CA8[];
+    u8 evt[2];
+
+    evt[1] = arg1 != NULL ? (u8)*(u16 *)(arg1 + 6) : arg0[0x16];
+    evt[0] = 6;
+    if (fn_802EEDDC()) {
+        (*(void (**)(s32, void *))(lbl_804D8CA8 + 0x224))(3, evt);
+    }
+}
+
 void fn_802DD1A4(void *arg0,void *arg1) {
  void fn_802DE3E0(void *,s32,void *);
  void fn_802D8E14(void *,void *); void fn_802DCD18(void *,void *);
@@ -2208,7 +2220,7 @@ s32 fn_802EB744(void) {
  fn_802E96E8(p);return 1;
 }
 
-u8 fn_802EB944(s32 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=6;p->offset=0;p->data[0]=6;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=(u32)a>>8;p->data[5]=b;fn_802E96E8(p);return 1;}
+u8 fn_802EB944(s32 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->offset=0;p->len=6;p->data[0]=6;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=(u32)a>>8;p->data[5]=b;fn_802E96E8(p);return 1;}
 
 s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=7;p->offset=0;p->data[0]=7;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;fn_802E96E8(p);return 1;}
 
@@ -2251,12 +2263,11 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
  fn_802E96E8(p);return 1;
 }
 
-s32 fn_802EC820(u8 *p,u32 a) {
- void *fn_802D5BC0(s32);
- void fn_802E96E8(void*);
+s32 fn_802EC820(BteCommandHeader *p,u32 a) {
+ void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
- *(u16*)(p+2)=5;*(u16*)(p+4)=0;
- p[8]=4;p[9]=8;p[10]=2;p[11]=a;p[12]=a>>8;
+ p->len=5;p->offset=0;
+ p->data[0]=4;p->data[1]=8;p->data[2]=2;p->data[3]=a;p->data[4]=a>>8;
  fn_802E96E8(p);return 1;
 }
 
