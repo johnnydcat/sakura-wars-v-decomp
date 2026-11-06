@@ -3082,7 +3082,7 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     extern f64 lbl_805754E0;
     extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
     extern u16 lbl_80570678;
-    void fn_80340F00(void);
+    void fn_80340F00();
     s32 fn_802C2E40(s32, void (*)(void));
     void fn_802C7410(s32);
     u8 *p;
