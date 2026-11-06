@@ -1,5 +1,6 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
+typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
 typedef struct { s32 x, y, z, w; } MoveVector3848;
 extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
@@ -2098,8 +2099,7 @@ extern MoveVector3848 lbl_803C7618;
     f32 temp_f0_2;
     f32 temp_f0_3;
     s32 temp_r0;
-    s32 temp_r0_2;
-    s32 delta;
+    u32 temp_r0_2;
     s32 temp_r0_3;
     u8 *var_r24;
     u8 *var_r23;
@@ -2120,13 +2120,13 @@ extern MoveVector3848 lbl_803C7618;
         temp_r0 = M2C_FIELD(var_r24, s32 *, 0x248) - 1;
         M2C_FIELD(var_r24, s32 *, 0x248) = temp_r0;
         if (temp_r0 < 0) {
-            temp_r0_2 = fn_80381544((f32)(u32)fn_8039E1C8(0x5A));
-            delta = (temp_r0_2 - 45) << 16;
-            M2C_FIELD(var_r24,s32*,0x234) += delta / 360;
+            temp_r0_2 = (fn_80381544((f32)(u32)fn_8039E1C8(0x5A)) - 45);
+            temp_r0_2 <<= 16;
+            M2C_FIELD(var_r24,s32*,0x234) += (s32)temp_r0_2 / 360;
             temp_r0_2 = M2C_FIELD(var_r24,s32*,0x234);
             M2C_FIELD(var_r24, s32 *, 0x234) = temp_r0_2;
             var_r4 = (u16) temp_r0_2 | 0xFFFF0000;
-            if (temp_r0_2 >= 0) {
+            if ((s32)temp_r0_2 >= 0) {
                 var_r4 = (u16) temp_r0_2;
             }
             if ((s32) var_r4 >= 0x8000) {
