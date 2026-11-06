@@ -268,9 +268,9 @@ void fn_801FBC30(void *arg0) {
 }
 
 #pragma use_lmw_stmw off
-void fn_801FBEF8(void *arg0, f32 time) {
+void fn_801FBEF8(void *arg0) {
  M2C_UNK fn_800B8A9C(void*,s32); M2C_UNK fn_800B8B6C(void*,f32);
- void fn_8036FDB8(s32,s32); void fn_8036FD1C(s32);
+ f32 fn_8036FDB8(s32,s32); void fn_8036FD1C();
  s32 fn_801FC2F8(void*,s32); s32 fn_8036FE6C(s32,s32);
  void fn_8039759C(void*,s32); void fn_8039E528(void*,void*);
  void fn_803A1240(void*,void*,void*); f32 fn_803A1194(void*);
@@ -278,10 +278,12 @@ void fn_801FBEF8(void *arg0, f32 time) {
  void fn_800B6BC4(void*,void*);
  extern const f32 lbl_805745C8,lbl_805745DC,lbl_805745E0,lbl_805745E4,lbl_805745E8;
  f32 matrix[12], pos[4], delta[4];
- s32 obj, result, i, anim;
+ s32 obj, anim;
  u8 *p;
+ s32 i;
+ f32 time;
  obj=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x48);
- fn_8036FDB8(obj,1);
+ time=fn_8036FDB8(obj,1);
  fn_800B8B6C(M2C_FIELD(arg0,void**,0x40),time);
  p=arg0; i=0; anim=3;
  do {
@@ -292,7 +294,7 @@ void fn_801FBEF8(void *arg0, f32 time) {
  M2C_FIELD(M2C_FIELD(p,void**,0x4C),u16*,0x128)&=0x7FFF;
  fn_800B8A9C(M2C_FIELD(p,void**,0x74),14);
  }
- i++;p+=4;anim+=2;
+ i++;anim+=2;p+=4;
  }while(i<5);
  fn_800B8A9C(((Holder801F*)arg0)->items[M2C_FIELD(arg0,s32*,0xA4)+9],M2C_FIELD(arg0,s32*,0xA4)*2+4);
  M2C_FIELD(((Holder801F*)arg0)->items[M2C_FIELD(arg0,s32*,0xA4)+9],s32*,0xE8)=0x9C;
@@ -317,16 +319,15 @@ void fn_801FBEF8(void *arg0, f32 time) {
  M2C_FIELD(M2C_FIELD(arg0,void**,0x88),u16*,0x128)|=0x4000;
  }else fn_800B8B6C(M2C_FIELD(arg0,void**,0x88),lbl_805745E0);
  fn_800B8A9C(M2C_FIELD(arg0,void**,0x44),M2C_FIELD(arg0,s32*,0xA4)+20);
- result=fn_801FC2F8(arg0,obj);
- fn_8036FD1C(obj);
- fn_8039759C(matrix,fn_8036FE6C(obj,result));
+ i=fn_801FC2F8(arg0,obj);
+ fn_8036FD1C(obj,0);
+ fn_8039759C(matrix,fn_8036FE6C(obj,i));
  fn_8039E528(pos,matrix);fn_803A1240(delta,pos,(u8*)arg0+0xB8);
  if(fn_803A1194(delta)>lbl_805745E4)fn_803A12B0(delta,delta,lbl_805745E8);
  fn_803A11D0((u8*)arg0+0xB8,(u8*)arg0+0xB8,delta);
  fn_800B6BC4(M2C_FIELD(arg0,void**,0x88),M2C_FIELD(arg0,void**,0x3C));
- M2C_FIELD(M2C_FIELD(arg0,void**,0x88),s32*,0xDC)=result;
+ M2C_FIELD(M2C_FIELD(arg0,void**,0x88),s32*,0xDC)=i;
 }
-
 #pragma pop
 
 void fn_801FC23C(Holder801F *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
