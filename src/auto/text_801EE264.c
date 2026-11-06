@@ -199,7 +199,7 @@ void fn_801EE3FC(void *arg0) {
  case 0:
  if(fn_801E61B4(M2C_FIELD(arg0,s32*,0x34))){
  fn_8021C474(path,M2C_FIELD(fn_800119B4(),s32*,0xC),256);
- end=strlen((char*)M2C_FIELD(fn_800119B4(),s32*,0xC));end+=(s32)path;
+ end=strlen((char*)M2C_FIELD(fn_800119B4(),s32*,0xC));end=end+(s32)path;
  if((s32)M2C_FIELD(end,u8*,-1)!='\\') fn_8021C4B8(path,lbl_803C6B18);
  fn_8021C4B8(path,(void*)lbl_80408988[M2C_FIELD(arg0,s32*,0x44)]);
  handle=fn_8000D848(path,2); size=fn_8000D860(handle);
@@ -1770,7 +1770,7 @@ void fn_801F1A94(void *arg0) {
     s32 fn_801F1B68(void *, s32);
     void fn_801F1C40(void *);
     void fn_801F2204(void *);
-    M2C_UNK fn_801F260C(void *);
+    void fn_801F260C(void *);
     s32 fn_801F50DC(void *);
 
     if (M2C_FIELD(arg0, s32 *, 0x1C0) == 6) {
