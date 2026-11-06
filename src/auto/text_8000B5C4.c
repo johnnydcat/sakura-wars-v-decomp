@@ -13094,14 +13094,14 @@ f32 fn_800233F0(s32 arg0) {
 
 #pragma push
 #pragma auto_inline off
-#pragma push
-#pragma scheduling off
 f32 fn_80023428(void) {
     extern u8 lbl_8056FDC0;
+    u8 i;
 
-    return fn_80023428_sin(++lbl_8056FDC0);
+    i = lbl_8056FDC0 + 1;
+    lbl_8056FDC0 = i;
+    return fn_80023428_sin(i);
 }
-#pragma pop
 
 void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
 #pragma dont_inline on
