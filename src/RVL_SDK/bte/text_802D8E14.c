@@ -1984,7 +1984,7 @@ void fn_802E8AD0(void *arg0, s32 arg1) {
     }
 }
 
-s32 fn_802E90FC(void) {
+s32 fn_802E90FC() {
     void *fn_802E0ED0(void);
     void *temp;
 
