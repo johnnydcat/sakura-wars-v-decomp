@@ -1478,6 +1478,7 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer on
+#pragma scheduling 750
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
     M2C_UNK memset(void *,s32,s32);
     u8 fn_802EEC9C(u8,s32,u8,s32,s32,s32);
