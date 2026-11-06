@@ -4,6 +4,7 @@
 struct WsdSource {
     virtual void v0();
     virtual s32 Read(void *,void *,void *,s32,s32,s32,u32);
+    virtual s32 v2();
 };
 #pragma cplusplus reset
 typedef struct {
@@ -637,6 +638,10 @@ void fn_802B1610(s32 arg0, s32 arg1, void *arg2) {
 void fn_802B1680(void *arg0) {
     void fn_802B0D90(void *);
     fn_802B0D90(arg0);
+}
+
+M2C_UNK fn_802B1690(s32 arg0) {
+    return M2C_FIELD(*(u8 **)arg0, M2C_UNK (**)(s32), 0x10)(arg0);
 }
 
 void fn_802B16A0(s32 arg0) {
