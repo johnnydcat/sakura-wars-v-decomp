@@ -29275,7 +29275,7 @@ void fn_80128138(void *arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_strength_reduction off
 void fn_80128244(void *arg0) {
     extern const f32 lbl_80572A90;
     extern const f32 lbl_80572A6C;
@@ -29347,7 +29347,9 @@ void fn_8012841C(void *arg0, s32 arg1) {
     extern const f32 lbl_80572AB0;
     extern const f32 lbl_80572AF0;
     s32 obj;
+    u32 off;
     u32 i;
+    f32 base;
     s32 flag;
     s32 id;
 
@@ -29355,8 +29357,9 @@ void fn_8012841C(void *arg0, s32 arg1) {
         obj = (s32)fn_8012841C_GetTarget(*(void **)(*(u8 **)((u8 *)arg0 + 0x4C) + 0x224));
         if (obj != 0) {
             *(f32 *)((u8 *)arg0 + 0xAC) = fn_8035FA74(obj);
-            for (i = 0; i < *(u32 *)((u8 *)arg0 + 0xA8); i++) {
-#define E(i) (*(u8 ***)((u8 *)arg0 + 0xA4))[i]
+            base = lbl_80572AF0;
+            for (i = 0, off = 0; i < *(u32 *)((u8 *)arg0 + 0xA8); i++, off += 4) {
+#define E(i) (*(u8 **)(*(u8 **)((u8 *)arg0 + 0xA4) + off))
                 if (*(s32 *)(E(i) + 0x94) == 0x1770 && !(*(u32 *)(E(i) + 0xAC) & 2)) {
                     goto apply;
                 }
@@ -29375,7 +29378,7 @@ void fn_8012841C(void *arg0, s32 arg1) {
                 }
             apply:
                 fn_801B27DC(E(i), obj);
-                *(f32 *)(E(i) + 0x1C8) = lbl_80572AF0 + fn_8039E128(lbl_80572AB0);
+                *(f32 *)(E(i) + 0x1C8) = base + fn_8039E128(lbl_80572AB0);
 #undef E
             }
         }
@@ -37245,7 +37248,7 @@ s32 fn_80137004(void *arg0) {
     f32 fn_80381588(u32);
     extern const f32 lbl_80572D40;
     void *obj;
-    f32 *vec;
+    const f32 *vec;
     u32 i;
     f32 dist, step;
     f32 tmp[4];
@@ -37253,7 +37256,7 @@ s32 fn_80137004(void *arg0) {
 
     obj = M2C_FIELD(arg0, void **, 0x4C);
     vec = (f32 *) ((u8 *) obj + 0x4DC);
-    if (fn_80136CB0(arg0, tmp, vec) == 0) {
+    if (fn_80136CB0(arg0, tmp, (f32 *)vec) == 0) {
         if (M2C_FIELD(obj, s32 *, 0x4CC) != 0x2715) {
             step = lbl_80572D40;
             for (i = 0; i < 5; i++) {
