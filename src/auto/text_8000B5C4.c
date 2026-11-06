@@ -10420,7 +10420,6 @@ void fn_8001CE78(void *arg0, void **arg1) {
  }
 }
 
-#pragma global_optimizer off
 void fn_8001D034(void *arg0) {
     void fn_8001C034(void *);
     void fn_8001C25C(void *);
@@ -10429,21 +10428,22 @@ void fn_8001D034(void *arg0) {
     void fn_8001CB5C(void *, void *, void *, s32);
     void fn_8001DBD8(void *, void *, u32, s32, u32);
     M2C_UNK fn_8039E270();
+    s32 flags=M2C_FIELD(arg0,s32 *,0);
     s32 off;
     s32 byteoff;
     s32 i;
     u8 *entry;
 
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x08000000) {
+    if (flags & 0x08000000) {
         return;
     }
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
+    if (flags & 0x40000000) {
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0x98) == 0) {
         return;
     }
-    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x10000000)) {
+    if (!(flags & 0x10000000)) {
         if (M2C_FIELD(arg0, f32 *, 0xA0) >= M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), f32 *, 0x10)) {
             M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
         } else {
@@ -28160,6 +28160,7 @@ done:
 M2C_FIELD(arg0,f32*,0x34)+=M2C_FIELD(arg0,f32*,0x38)*farg0;
 }
 }
+#pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
 void fn_8004C2F0(void *arg0) {
     M2C_UNK fn_80022D84(void *);
@@ -36400,7 +36401,11 @@ void *fn_80060E50(void *arg0) {
  for(;i<count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
  group=*(void**)((u8*)M2C_FIELD(M2C_FIELD(self,void**,8),void**,4)+offset);
- if(i!=M2C_FIELD(self,u32*,0x10)||(node=M2C_FIELD(self,void**,0x14))==NULL) {
+ if(i==M2C_FIELD(self,u32*,0x10)) {
+ node=M2C_FIELD(self,void**,0x14);
+ if(node==NULL) goto first;
+ } else {
+ first:
  node=M2C_FIELD(group,void**,0x48);
  }
  end=(u8*)group+0x70;
