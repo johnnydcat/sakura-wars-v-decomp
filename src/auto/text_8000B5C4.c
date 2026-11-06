@@ -263,8 +263,7 @@ struct VAt10_8006CD08 {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(void *);
+    virtual void v12(); virtual void v13(); virtual void v16(void *);
 };
 struct RangeValue646FC { s32 value; s32 type; };
 struct Range646FC { u8 pad[0xBC]; RangeValue646FC current, lower, upper; s32 unkD4, unkD8, wrap; };
@@ -41046,7 +41045,8 @@ void *fn_8006CC90(void *arg0, s32 arg1) {
 #pragma optimization_level 4
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-void *fn_8006CD08(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma cplusplus on
+extern "C" void *fn_8006CD08(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern u8 lbl_803E79AC[];
 extern u8 lbl_803E7808[];
 extern u8 lbl_8043BB28[];
@@ -41068,14 +41068,14 @@ M2C_FIELD(arg0, s32 *, 0x160) = 0;
 {
 void *obj;
 obj = fn_8001787C(0x140);
-if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E6A, (s32) &lbl_8056EDD0, (const Unk80065930 *) table, 2, 1);
+if (obj) obj = fn_80065364(obj, (s32) arg0, -0x4E6A, (s32) &lbl_8056EDD0, (const Unk80065930 *) (table + 0), 2, 1);
 M2C_FIELD(arg0, void **, 0x15C) = obj;
 if (lbl_8056FDF8 == 0) {
 a0[0] = 0; a0[1] = 1;
-(*(void (**)(void *, void *)) ((u8 *) * (void **) ((u8 *) obj + 0x10) + 0x40))(obj, a0);
+((VAt10_8006CD08 *) obj)->v16(a0);
 } else if (lbl_8056FDF8 == 1) {
 a1[0] = 1; a1[1] = 1;
-(*(void (**)(void *, void *)) ((u8 *) * (void **) ((u8 *) obj + 0x10) + 0x40))(obj, a1);
+((VAt10_8006CD08 *) obj)->v16(a1);
 }
 }
 {
@@ -41135,7 +41135,7 @@ obj = fn_8001787C(0x140);
 if (obj) obj = fn_800659C0(obj, (s32) arg0, -0x4E6F, (s32) &lbl_8056EE20, 0, 1);
 M2C_FIELD(arg0, void **, 0x148) = obj;
 a2[0] = 0; a2[1] = 1;
-(*(void (**)(void *, void *)) ((u8 *) * (void **) ((u8 *) obj + 0x10) + 0x40))(obj, a2);
+((VAt10_8006CD08 *) obj)->v16(a2);
 }
 {
 void *obj;
@@ -41268,6 +41268,7 @@ M2C_FIELD(arg0, void **, 0x104) = obj;
 }
 return arg0;
 }
+#pragma cplusplus reset
 #pragma pop
 
 void fn_8006E780(void *arg0) {
