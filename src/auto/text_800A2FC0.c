@@ -6845,12 +6845,12 @@ table=p+4;
 fn_8037EDD0(M2C_FIELD(arg0,s32*,0x3C),(s32)table,M2C_FIELD(arg0,s32*,0x34)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32*,0x40),(s32)table+M2C_FIELD(arg0,s32*,0x34)*4,M2C_FIELD(arg0,s32*,0x34)*4);
 a=p[1]; b=p[2];
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
-offset=(offset&0xffff00ff)|((b>>8)&0xff00);
-offset=(offset&0xffffff00)|(b>>24);
+offset=((b>>8)&0xff00)|(offset&0xffff00ff);
+offset=(b>>24)|(offset&0xffffff00);
 p=(s32*)((u8*)p+offset);
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 end=size+(u32)p;
 while(p && (u32)p<end) {
 if((u32)*p==0x4E554C4C) M2C_FIELD(arg0,s32**,0x18)[index]=0;
@@ -18556,7 +18556,6 @@ extern "C" const f32 lbl_80571F9C;
 extern "C" const Triple lbl_803C9750;
 extern "C" void fn_800C91EC(void *);
 extern "C" void fn_800C9520(void *);
-#pragma scheduling off
 extern "C" void fn_800C8F70(void *arg0) {
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
     case 0:
@@ -27145,7 +27144,10 @@ p=M2C_FIELD(arg0,void **,0x5C);
 if(!(M2C_FIELD(p,u32 *,4)&0x80000000)) {
 fn_8001595C(p);
 M2C_FIELD(arg0,s32 *,0x40)=1;
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)&lbl_803C9750;
+#pragma cplusplus on
+typedef void (StateObj34::*State)();
+((StateObj34*)arg0)->state=*(const State*)&lbl_803C9750;
+#pragma cplusplus reset
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 }
@@ -27823,7 +27825,7 @@ break;
 case 1:
 p=M2C_FIELD(arg0,void**,0x68);
 if(p && !(M2C_FIELD(p,u32*,4)&0x80000000)) {
-M2C_FIELD(p,TaskFlags*,4).b3=1;
+M2C_FIELD((unsigned short)p,u32*,4)|=0x10000000;
 next=M2C_FIELD(arg0,s32*,0x4C)+1;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572128;
 M2C_FIELD(arg0,s32*,0x4C)=next;
