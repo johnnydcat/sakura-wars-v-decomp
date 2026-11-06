@@ -635,6 +635,12 @@ void fn_802FB3DC(void *arg0, s32 arg1, M2C_UNK arg2, u16 arg3) {
     fn_802FA1A8(temp, 0xB, (M2C_UNK) &sp8);
 }
 
+void fn_802FB52C(void *a,s32 b,s32 c,s32 d,s32 e) {
+M2C_UNK fn_802FBCE0(void*,s32,s32,s32,s32,s32);
+if(M2C_FIELD(a,u8*,0x6C)!=5) return;
+fn_802FBCE0(a,b,0,c,d,e);
+}
+
 void fn_802FB554(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802F7AE0(void *, s32, M2C_UNK, M2C_UNK);
     void *fn_802F88B0();
@@ -674,6 +680,22 @@ case 4:
 M2C_FIELD(p,u8*,0x64)|=1;
 M2C_FIELD(p,u8*,0x69)|=8;
 fn_802FBED0(a,b,1,c);
+fn_802FD1EC(p,0x3C);
+break;
+}
+}
+}
+
+void fn_802FB6D4(s32 a,s32 b,s32 c) {
+M2C_UNK fn_802FBED0(s32,s32,s32,s32);
+M2C_UNK fn_802FD1EC(void*,s32);
+void *p=fn_802F88B0(a,b);
+if(M2C_FIELD(p,u8*,2)==2) {
+switch((u32)M2C_FIELD(p,u8*,0x68)) {
+case 4:
+M2C_FIELD(p,u8*,0x5E)=c==0;
+M2C_FIELD(p,u8*,0x69)|=8;
+fn_802FBED0(a,b,1,(s32)p+0x5A);
 fn_802FD1EC(p,0x3C);
 break;
 }
