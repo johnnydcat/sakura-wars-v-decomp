@@ -332,8 +332,9 @@ void fn_80325260(void *arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 #pragma opt_unroll_loops off
+#pragma opt_loop_transforms off
 void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     extern const f32 lbl_803D8428[];
     extern const f32 lbl_803D842C[];
@@ -342,7 +343,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     Quad32 *def;
     f32 v0, v1, v2, v3, v4, v5, v6, v7;
     Pair32 *dst;
-    s32 i, count;
+    s32 i;
 
     if (arg0->unk4 != NULL && arg1 <= arg0->unk0) {
         if (lbl_804E7390[0] == 0) {
@@ -366,8 +367,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
         v1 = lbl_804E7398->v[3].x;
         v0 = lbl_804E7398->v[3].y;
         i = arg0->unk1;
-        count = arg1 - i;
-        while (count > 0) {
+        while (i < arg1) {
             dst = arg0->unk4[i].v;
             dst[0].x = v7;
             dst[0].y = v6;
@@ -380,7 +380,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
             dst = &arg0->unk4[i].v[3];
             dst->x = v1;
             dst->y = v0;
-            i++; count--;
+            i++;
         }
         arg0->unk1 = arg1;
     }
@@ -2232,13 +2232,13 @@ void fn_8032A530(u8 *arg0, u8 *arg1) {
     M2C_FIELD(arg1, u8 **, 0xC) = arg0;
 }
 
-void fn_8032A580(void *arg0, void *arg1, void *arg2) {
+void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
     u64 fn_8032B1C0(void *);
     extern const f32 lbl_803D8478[];
     union { u64 u; f32 f[2]; } a, b;
     u64 r;
-    f32 d;
     f32 h;
+    f32 d;
     f32 y;
     f32 x;
     s32 neg;
@@ -2248,12 +2248,13 @@ void fn_8032A580(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, f32 *, 8) = lbl_803D8478[0];
     M2C_FIELD(arg0, f32 *, 0xC) = lbl_803D8478[0];
     r = fn_8032B1C0(arg1);
+    d = M2C_FIELD(arg2, f32 *, 0x40);
     b.u = r;
     a = b;
-    d = M2C_FIELD(arg2, f32 *, 0x40) - M2C_FIELD(arg2, f32 *, 0x38);
     x = a.f[0];
     y = a.f[1];
     M2C_FIELD(arg0, f32 *, 0) = x;
+    d -= M2C_FIELD(arg2, f32 *, 0x38);
     M2C_FIELD(arg0, f32 *, 4) = y;
     M2C_FIELD(arg0, f32 *, 8) = x + M2C_FIELD(arg1, f32 *, 0x4C);
     h = y + M2C_FIELD(arg1, f32 *, 0x50);
