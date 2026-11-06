@@ -912,7 +912,8 @@ static HookCallback lbl_804611A0[8];
 static s32 s_running[8];
 static s32 s_counts[8];
 static inline void HookReportInvoke(void *report, void *message) {
-    ((void (*)(s32, void *))M2C_FIELD(report, s32 *, 0))(M2C_FIELD(report, s32 *, 4), message);
+    s32 *r = (s32 *)report;
+    ((void (*)(s32, void *))r[0])(r[1], message);
 }
 static inline void HookReportSlot(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
@@ -11327,7 +11328,6 @@ void fn_8023FD20(void) {
 }
 
 #pragma cplusplus on
-#pragma optimization_level 3
 extern "C" void fn_8023FDC0(void *arg) {
     extern u8 lbl_803CD5B0[88];
     u32 strlen(s8 *);
@@ -11356,15 +11356,14 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022F418(M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(e, s32 *, 0x4C));
         M2C_FIELD(arg0, s32 *, 0x2C) = M2C_FIELD(e, s32 *, 0x4C);
         M2C_FIELD(e, s32 *, 0x54) = 0;
-        M2C_FIELD(arg0, u8 *, 2) = 0;
+        M2C_FIELD(arg0, bool *, 2) = 0;
         fn_8022FCC0(M2C_FIELD(arg0, void **, 0x28), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
-        M2C_FIELD(arg0, u8 *, 2) = 1;
-        M2C_FIELD(e, s32 *, 0x50) = 1;
+        M2C_FIELD(arg0, bool *, 2) = 1;
+        M2C_FIELD(e, s32 *, 0x50) = M2C_FIELD(arg0, bool *, 2);
     }
 }
-#pragma optimization_level reset
 #pragma cplusplus reset
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 void fn_80240B80(void);
@@ -14168,12 +14167,13 @@ M2C_UNK fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     } else if ((u32)arg0 > 7) {
         HookReportSlot(state, lbl_803CE0E0 + 0x10B);
     } else {
-        u32 off;
+        u32 a, off;
         u8 *slots;
         struct HookSlot *slot;
-        off = (u32)arg1 * 0xC;
+        a = (u32)arg0 * 0x48;
         slots = (u8 *)state + 0x128;
-        slot = (struct HookSlot *)(slots + (u32)arg0 * 0x48 + off);
+        off = (u32)arg1 * 0xC;
+        slot = (struct HookSlot *)(slots + a + off);
         if (slot->fn != 0) HookReportSlot(state, lbl_803CE0E0 + 0x131);
         slot->fn = (s32 (*)(s32))arg2;
         slot->arg = arg3;
@@ -19610,13 +19610,10 @@ void fn_80252554(void *arg0, s8 *arg1) {
     void fn_802522BC(void *);
     M2C_UNK fn_8021C474(s32, s32, s32);
     M2C_UNK strcpy(void *, void *);
-    void fn_8024E8F4();
-    void fn_8024E8F8();
     extern void *lbl_8046E738[];
     extern u8 lbl_80412808[];
     extern const char lbl_803D0380[1552];
     void **obj;
-    s32 zero;
 
     obj = lbl_8046E738[0];
     if (obj != NULL) {
@@ -19642,12 +19639,11 @@ void fn_80252554(void *arg0, s8 *arg1) {
         } else {
             strcpy(M2C_FIELD(arg0, void **, 0x4E8), arg1);
         }
-        zero = 0;
-        M2C_FIELD(arg0, s32 *, 0x4F4) = zero;
-        M2C_FIELD(arg0, s32 *, 0x4F8) = zero;
+        M2C_FIELD(arg0, s32 *, 0x4F4) = 0;
+        M2C_FIELD(arg0, s32 *, 0x4F8) = 0;
         M2C_FIELD(arg0, s32 *, 0x4FC) = 0xFFFFF;
         M2C_FIELD(arg0, s32 *, 0x4F0) = 1;
-        fn_8024E8F4(arg0, 0, -1, 0xFFFFF, zero);
+        fn_8024E8F4(arg0, 0, -1, 0xFFFFF, 0);
         fn_8024E8F8(arg0, 0, -1);
     }
     obj = lbl_8046E738[0];
@@ -28398,7 +28394,6 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
 
 #pragma push
 #pragma dont_inline off
-#pragma opt_common_subs off
 s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 fn_80272BE8(s32, s32);
     M2C_UNK fn_80272DCC(M2C_UNK *);
@@ -30288,7 +30283,6 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     BufRange sp10;
     BufRange sp8;
     s32 obj;
-    s32 result;
     s32 cbarg;
     void (*cb1)(void *, s32);
     void (*cb2)(s32, s32);
@@ -30301,13 +30295,13 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     cbarg = sp18.unkC;
     if (obj == 0) return 1;
     if (((s32 (*)(void *, s32))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x24))((void *)obj, 0) < arg3) {
-        result = 0;
+        arg2 = 0;
     } else {
         ((void (*)(void *, s32, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x18))((void *)obj, 0, arg3, &sp8);
         fn_8026C190((void *)sp8.start, (void *)arg2, sp8.size);
         ((void (*)(void *, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x20))((void *)obj, 1, &sp8);
         if (sp8.size == 0) {
-            result = 0;
+            arg2 = 0;
         } else {
             arg3 -= sp8.size;
             arg2 += sp8.size;
@@ -30317,14 +30311,14 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 ((void (*)(void *, s32, void *))M2C_FIELD(M2C_FIELD(obj, void ***, 0), void **, 0x20))((void *)obj, 1, &sp10);
                 if (sp10.size != arg3) lbl_80477F28[0]++;
             }
-            result = 1;
+            arg2 = 1;
         }
     }
-    if (result == 1) {
+    if (arg2 == 1) {
         if (cb1) cb1((void *)arg0, arg1);
         if (cb2) cb2(cbarg, arg1);
     }
-    return result;
+    return arg2;
 }
 #pragma use_lmw_stmw reset
 
