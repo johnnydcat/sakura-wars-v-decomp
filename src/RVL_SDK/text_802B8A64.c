@@ -4309,8 +4309,9 @@ s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
 u8 mask;
-s8 count0,countLast,count1,count2,count3;
+s8 count0,count1,count2,count3;
 s32 levelLast;
+s8 countLast;
 s32 endLast,posLast;
 s32 pos,end,diff,equal;
 if(arg1==-1)return;
@@ -4381,8 +4382,8 @@ OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy4,0x30);
-posLast=(s8)p[0x161];endLast=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=posLast==endLast?0:posLast+1;
+pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
+p[0x161]=pos==end?0:pos+1;
 OSRestoreInterrupts(levelLast);}
 cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
 copy5=cmd5;
@@ -4392,8 +4393,8 @@ OSRestoreInterrupts(inner);
 if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy5,0x30);
-posLast=(s8)p[0x161];endLast=M2C_FIELD(p,s32*,0x168)-1;
-p[0x161]=posLast==endLast?0:posLast+1;
+pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
+p[0x161]=pos==end?0:pos+1;
 OSRestoreInterrupts(levelLast);}
 }
 #pragma global_optimizer reset
