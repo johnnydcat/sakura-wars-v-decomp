@@ -1,6 +1,25 @@
 /* Functions from 0x80070DA4 to 0x800746D4, found by decomp-toolkit. */
 #include "common.h"
 
+extern u8 lbl_8043B210[];
+extern const f32 lbl_80571838;
+void fn_800A6B68(void *,s32,s32);
+s32 fn_800914AC(void);
+f32 fn_80091774(void);
+void fn_800BB240(void *,char *);
+void fn_800738BC(void *,void *);
+#pragma push
+#pragma dont_inline off
+static inline void *GetCell74134(void *p) {
+    u8 *data=M2C_FIELD(p,u8**,0x368);
+    s32 row=M2C_FIELD(p,s32*,0x360);
+    s32 col=M2C_FIELD(p,s32*,0x35C);
+    s32 width;
+    if(!data || col>(width=M2C_FIELD(p,s32*,0x36C)+2) || row>M2C_FIELD(p,s32*,0x370))return 0;
+    return data+(col+row*width)*12;
+}
+#pragma pop
+
 typedef struct Obj80071708 {
     u8 pad0[0x10];
     void *vtbl;
@@ -132,8 +151,8 @@ s32 fn_8007100C(void *arg0, void *arg1) {
     s32 count;
     void **arr;
     void *str;
-    void **dst;
     void **p;
+    void **dst;
     s32 n;
     s32 len;
     s32 i;
@@ -241,6 +260,69 @@ void fn_800712C0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, s32 *, 0xA8) = 0;
 }
+
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline on
+s32 fn_80071328(void *arg0, u32 *arg1) {
+    extern char *lbl_8056FC10;
+    M2C_UNK fn_8037EDD0(void *, void *, s32);
+    s32 j;
+    s32 off;
+    s32 *hdr;
+    s32 i;
+    u8 *dst;
+    u8 *ent;
+    u32 v;
+    s32 *tbl;
+    s32 end;
+    s32 n;
+    s32 len;
+    u8 *src;
+
+    arg1[0] = 0x4D4C4F47;
+    arg1[2] = 0x10000000;
+    ((u16 *)arg1)[7] = 0;
+    ((u16 *)arg1)[6] = 0;
+    v = arg1[2];
+    hdr = (s32 *)((u8 *)arg1 + (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))));
+    hdr[0] = fn_800711FC(arg0);
+    ent = (u8 *)hdr + 0x10;
+    off = 0x10;
+    hdr[1] = M2C_FIELD(arg0, s32 *, 0xA8);
+    hdr[2] = off;
+    dst = ent;
+    for (i = 0; i < hdr[0]; i++) {
+        fn_8037EDD0(dst, fn_80071224(arg0, i), 0x10);
+        dst += 0x10;
+    }
+    n = hdr[0] * 0x10;
+    off += n;
+    hdr[3] = off;
+    tbl = (s32 *)(ent + n);
+    off += hdr[1] * 4;
+    for (j = 0; j < hdr[1]; j++) {
+        *tbl = off;
+        len = M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0;
+        src = M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(arg0, u8 ***, 0xA4)[j] + 0xC : (u8 *)lbl_8056FC10;
+        fn_8037EDD0((u8 *)hdr + off, src, len + 1);
+        off += (M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0) + 1;
+        tbl++;
+    }
+    end = (off + 15) & ~15;
+    for (i = off; i < end; i++) {
+        ((u8 *)hdr)[i] = 0;
+    }
+    v = end;
+    arg1[1] = ((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000));
+    v = arg1[1];
+    {
+        u32 w = arg1[2];
+        return (((v >> 24) & 0xFF) | ((v >> 8) & 0xFF00) | ((v << 24) | ((v << 8) & 0xFF0000))) +
+               (((w >> 24) & 0xFF) | ((w >> 8) & 0xFF00) | ((w << 24) | ((w << 8) & 0xFF0000)));
+    }
+}
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
