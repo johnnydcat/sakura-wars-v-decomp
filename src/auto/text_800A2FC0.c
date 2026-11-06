@@ -9358,6 +9358,8 @@ obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
  fn_8000ED4C(lbl_803B9430 + 0x52);
 }
 #pragma pop
+#pragma push
+#pragma opt_common_subs off
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
@@ -9380,6 +9382,7 @@ void fn_800B5660(void *arg0) {
         fn_800B5078(arg0);
     }
 }
+#pragma pop
 
 #pragma opt_common_subs off
 void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
@@ -21759,18 +21762,24 @@ typedef struct Obj800D1D80 {
 M2C_UNK fn_800D1D80(void *arg0, f32 arg1) {
     M2C_UNK fn_8001A7F8(s32, f32);
     u32 i, j;
-    s32 obj;
     Obj800D1D80 *p = arg0;
+
     for (i = 0; i < 8; i++) {
-        if ((obj = p->a[i]) != 0) fn_8001A7F8(obj, arg1);
+        if (p->a[i]) {
+            fn_8001A7F8(p->a[i], arg1);
+        }
     }
     for (i = 0; i < 6; i++) {
         for (j = 0; j < 8; j++) {
-            if ((obj = p->b[i][j]) != 0) fn_8001A7F8(obj, arg1);
+            if (p->b[i][j]) {
+                fn_8001A7F8(p->b[i][j], arg1);
+            }
         }
     }
     for (i = 0; i < 2; i++) {
-        if ((obj = p->c[i]) != 0) fn_8001A7F8(obj, arg1);
+        if (p->c[i]) {
+            fn_8001A7F8(p->c[i], arg1);
+        }
     }
 }
 #pragma opt_propagation reset
@@ -25074,6 +25083,7 @@ extern "C" void fn_800D8D14(void *arg0) {
     extern u8 lbl_803ED47C[];
     extern u8 lbl_803ED470[];
     VTask *p;
+    u32 flags;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0:
@@ -25086,15 +25096,15 @@ extern "C" void fn_800D8D14(void *arg0) {
         break;
     case 1:
         p = M2C_FIELD(arg0, VTask **, 0x38);
-        if (M2C_FIELD(p, u32 *, 4) & 0x80000000) {
-            break;
+        if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
+            if (p != NULL) {
+                p->v11();
+            }
+            M2C_FIELD(arg0, VTask **, 0x38) = 0;
+            flags = M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF;
+            M2C_FIELD(arg0, u32 *, 4) = flags | 0x20000000;
+            M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + 1;
         }
-        if (p != NULL) {
-            p->v11();
-        }
-        M2C_FIELD(arg0, VTask **, 0x38) = 0;
-        M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
-        M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + 1;
         break;
     }
 }
