@@ -37,6 +37,26 @@ static inline void StrRef_release(void **self) {
         }
     }
 }
+static inline void StrRef_setLocalized(void **slot, s32 lang, const char *s) {
+    void fn_8008F8D0(void **, void **, s32);
+    void fn_801D98C0(void **, void *);
+    extern void *lbl_8056FC10;
+    void *src;
+    void *conv;
+    void *out;
+
+    StrRef_init(&src, s);
+    fn_8008F8D0(&conv, &src, lang);
+    fn_801D98C0(&out, conv != NULL ? (u8 *)conv + 0xC : lbl_8056FC10);
+    StrRef_release(slot);
+    if (out != NULL) {
+        M2C_FIELD(out, s32 *, 8)++;
+    }
+    *slot = out;
+    StrRef_release(&out);
+    StrRef_release(&conv);
+    StrRef_release(&src);
+}
 #pragma cplusplus on
 struct CleanupBase { u8 pad[0x10]; };
 struct CleanupObj : CleanupBase {
