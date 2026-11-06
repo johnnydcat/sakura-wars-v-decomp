@@ -1,5 +1,9 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+M2C_UNK fn_8001788C(s32,void*,...);
+void fn_800C91EC(void*);void fn_800C9264(void*,s32*,s32*);void fn_800C9520(void*);void fn_800C95B0(void*);void fn_800C93A0(void*);void fn_800C9640(void*);void fn_800C9A94(void*);void fn_800C9B68(void*);void fn_800C9C98(void*);
+s32 fn_800D8434(void*,s32);
+
 #pragma cplusplus on
 struct VNodeB6D98 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(s32); virtual s32 v03(); virtual void v04(); virtual s32 v05(); virtual void v06(); };
 #pragma push
@@ -9576,6 +9580,102 @@ s32 fn_800B7C78(void *arg0, f32 farg0) {
         }
     }
     return i;
+}
+
+void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0, f32 farg1, f32 farg2) {
+    M2C_UNK fn_80362950(void *);
+    M2C_UNK fn_80362968(void *);
+    M2C_UNK fn_803629A8(void *,s32,s32);
+    M2C_UNK fn_80362428(void *,s32,s32);
+    M2C_UNK fn_8039E338(void *,void *,void *);
+    s32 fn_800B81E0(void *,s32,s32,f32,f32,f32);
+    extern const f32 lbl_80571E00;
+    extern f32 lbl_80571E18;
+    extern void *lbl_805709A0;
+    QuadVertex textured[4];
+    ColorVertex plain[4];
+    s32 v[4], vt[4];
+    f32 one, distance, t0, t1, a, b;
+    s32 i, c0, off, c1;
+    u8 *record;
+    void *matrix;
+    farg0=farg0*M2C_FIELD(arg0,f32*,0x20);
+    farg1=farg1*M2C_FIELD(arg0,f32*,0x20);
+    if (farg0 >= farg1) return;
+    distance = lbl_80571E00;
+    one=lbl_80571E18;
+    for (i=0,off=0; i<M2C_FIELD(arg0,s32*,0x1c); i++,off+=0x4c) {
+        if (distance > farg1) break;
+        record=M2C_FIELD(arg0,u8**,0x14)+off;
+        if (distance+M2C_FIELD(record,f32*,4)<farg0) {
+            distance+=M2C_FIELD(record,f32*,4);
+        } else {
+            if(distance>=farg0) t0=lbl_80571E00;
+            else t0=(farg0-distance)/M2C_FIELD(record,f32*,4);
+            c0=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t0*M2C_FIELD(record,f32*,4)+distance);
+            record=M2C_FIELD(arg0,u8**,0x14)+off;
+            if(distance+M2C_FIELD(record,f32*,4)<=farg1) t1=lbl_80571E18;
+            else t1=(farg1-distance)/M2C_FIELD(record,f32*,4);
+            c1=fn_800B81E0(arg0,arg1,arg2,farg0,farg1,t1*M2C_FIELD(record,f32*,4)+distance);
+            record=M2C_FIELD(arg0,u8**,0x14)+off;
+            if(M2C_FIELD(record,s32*,0)==0) {
+                if(arg4==0) {
+                    a=one-t0; b=one-t1;
+                    plain[0].x=a*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
+plain[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
+plain[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
+plain[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
+plain[2].x=b*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
+plain[2].y=b*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
+plain[3].x=b*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
+plain[3].y=b*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
+plain[0].z=plain[1].z=plain[2].z=plain[3].z=lbl_80571E00;
+plain[0].color=plain[1].color=c0;
+plain[2].color=plain[3].color=c1;
+
+                    fn_80362950(lbl_805709A0);
+                    matrix=(void*)fn_80362980(lbl_805709A0);
+                    v[0]=v[1]=v[2]=v[3]=0;
+                    ((f32*)v)[2]=farg2;
+                    fn_8039E338(matrix,matrix,v);
+                    fn_80362410(plain,4,arg3);
+                    fn_80362968(lbl_805709A0);
+                } else {
+                    a=one-t0; b=one-t1;
+                    textured[0].x=a*M2C_FIELD(record,f32*,8)+t0*M2C_FIELD(record,f32*,24);
+textured[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
+textured[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
+textured[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
+textured[2].x=b*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
+textured[2].y=b*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
+textured[3].x=b*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
+textured[3].y=b*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
+textured[0].z=textured[1].z=textured[2].z=textured[3].z=lbl_80571E00;
+textured[0].color=textured[1].color=c0;
+textured[2].color=textured[3].color=c1;
+
+                    textured[0].u=textured[1].u=M2C_FIELD(arg4,f32*,4);
+                    textured[2].u=textured[3].u=M2C_FIELD(arg4,f32*,8);
+                    textured[0].v=textured[2].v=M2C_FIELD(arg4,f32*,12);
+                    textured[1].v=textured[3].v=M2C_FIELD(arg4,f32*,16);
+                    fn_803629A8(lbl_805709A0,M2C_FIELD(arg4,s32*,0),0);
+                    fn_80362950(lbl_805709A0);
+                    matrix=(void*)fn_80362980(lbl_805709A0);
+                    vt[0]=vt[1]=vt[2]=vt[3]=0;
+                    ((f32*)vt)[2]=farg2;
+                    fn_8039E338(matrix,matrix,vt);
+                    fn_80362428(textured,4,arg3);
+                    fn_80362968(lbl_805709A0);
+                }
+            } else if(M2C_FIELD(record,s32*,0)==1) {
+                fn_800B75A8(record+0x28,
+                    (s32)((one-t0)*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
+                    (s32)((one-t1)*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
+                    c0,c1,arg3,farg2);
+            }
+            distance+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+off,f32*,4);
+        }
+    }
 }
 
 s32 fn_800B81E0(void *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, f32 farg2) {
@@ -28996,6 +29096,8 @@ extern "C" void fn_800E93C0(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
 
+#pragma global_optimizer off
+#pragma fp_contract off
 #pragma cplusplus on
 extern "C" void fn_800E947C(void *arg0) {
 void fn_800EA23C(void*,s32);
@@ -29014,10 +29116,13 @@ M2C_UNK fn_8001AC78(void *,s32,s32,M2C_UNK,M2C_UNK,M2C_UNK);
 M2C_UNK fn_8001A7F8(s32,f32);
 extern const f32 lbl_805722D0,lbl_805722DC,lbl_805722E0;
 void *p,*o;
+void *pad;
+u64 pressed;
 s32 v;
 u64 bits;
+u32 horizontal,vertical;
 DelObj4 *owned;
-if(M2C_FIELD(arg0,u32*,4)&0x40000000) return;
+if(TaskIsActive(arg0)) {
 switch(M2C_FIELD(arg0,u32*,0x34)) {
 case 1:
 if(fn_800D62DC()!=0 || !(M2C_FIELD(arg0,u32*,4)&0x10000000)) break;
@@ -29047,21 +29152,24 @@ M2C_FIELD(arg0,s32*,0x34)=3;
 M2C_FIELD(arg0,s32*,0x50)=30;
 case 3:
 if(M2C_FIELD(arg0,s32*,0x50)>0) { M2C_FIELD(arg0,s32*,0x50)--; break; }
-o=M2C_FIELD(arg0,void**,0x4C);
-if(M2C_FIELD(o,u64*,0x50)&0x100010) {fn_800E9D58(arg0,M2C_FIELD(arg0,s32*,0x3C),0);break;}
-if(M2C_FIELD(o,u64*,0x50)&0x200020) {
+pad=M2C_FIELD(arg0,void**,0x4C);
+pressed=M2C_FIELD(pad,u64*,0x50);
+if(pressed&0x100010) {fn_800E9D58(arg0,M2C_FIELD(arg0,s32*,0x3C),0);break;}
+if(pressed&0x200020) {
 if(M2C_FIELD(arg0,s32*,0x54)==1) fn_800E9D58(arg0,11,1);
 else fn_800E9D58(arg0,5,1);
 break;
 }
-bits=M2C_FIELD(o,u64*,0x60); v=-1;
-if(!(bits&0x20000000) || !(bits&0x10000000)) {
-if(bits&0x20000000) v=fn_800E9B18(arg0);
+bits=M2C_FIELD(pad,u64*,0x60); v=-1;
+horizontal=bits&0x20000000;
+if(!horizontal || !(bits&0x10000000)) {
+if(horizontal) v=fn_800E9B18(arg0);
 else if(bits&0x10000000) v=fn_800E9A74(arg0);
 }
 bits=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),u64*,0x60);
-if(!(bits&0x80000000) || !(bits&0x40000000)) {
-if(bits&0x80000000) v=fn_800E9C28(arg0);
+vertical=bits&0x80000000;
+if(!vertical || !(bits&0x40000000)) {
+if(vertical) v=fn_800E9C28(arg0);
 else if(bits&0x40000000) v=fn_800E9BBC(arg0);
 }
 if(v!=-1) fn_800E9CA8(arg0,v);
@@ -29081,8 +29189,9 @@ fn_800EA140(arg0,1);
 fn_8001B480(M2C_FIELD(arg0,s32*,0x48),6,1,13);
 M2C_FIELD(arg0,VEntry**,0x48)->v01(6);
 M2C_FIELD(arg0,VEntry**,0x48)->v06(6);
+bits=M2C_FIELD(arg0,u32*,4);
 M2C_FIELD(arg0,s32*,0x34)=0;
-M2C_FIELD(arg0,u32*,4)|=0x08000000;break;
+M2C_FIELD(arg0,u32*,4)=bits|0x08000000;break;
 case 7:
 fn_800C9F20(M2C_FIELD(arg0,void**,0x6C),0,0x5C);
 M2C_FIELD(arg0,s32*,0x34)=8;break;
@@ -29112,7 +29221,10 @@ fn_8001A7F8(M2C_FIELD(arg0,s32*,0x48),(f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_80
 fn_8000FC40();
 }
 }
+}
 #pragma cplusplus reset
+#pragma fp_contract reset
+#pragma global_optimizer reset
 
 #pragma cplusplus reset
 
