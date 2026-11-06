@@ -4276,16 +4276,19 @@ s32 fn_80342910(void *arg0, s32 arg1) {
 
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
-    u8 *base = (u8 *)&lbl_80426B88;
-    u32 left = M2C_FIELD(arg0, u32 *, 0x18);
-    u32 right = M2C_FIELD(arg0, u32 *, 0x1C);
-    u32 invLeft = 0x7F - left;
-    u32 invRight = 0x7F - right;
+    extern AiTables lbl_80426B88;
+    u8 *base = (u8 *) &lbl_80426B88;
+    s32 left = M2C_FIELD(arg0, s32 *, 0x18);
+    s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
+    s32 invLeft = 0x7F - left;
+    s32 invRight = 0x7F - right;
+    s16 *vol;
+    s16 *sur;
+    s32 *vol32;
 
     if (lbl_8057069C == 3) {
-        s16 *vol = (s16 *)(base + 0x990);
-        s16 *sur = (s16 *)(base + 0xA90);
-
+        vol = (s16 *) (base + 0x990);
+        sur = (s16 *) (base + 0xA90);
         M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
         M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
@@ -4293,12 +4296,11 @@ void fn_80342930(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = sur[invLeft];
         M2C_FIELD(arg0, s32 *, 0x38) = sur[left];
     } else {
-        s32 *vol = (s32 *)(base + 0x790);
-
-        M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
-        M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
-        M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
-        M2C_FIELD(arg0, s32 *, 0x30) = vol[right];
+        vol32 = (s32 *) (base + 0x790);
+        M2C_FIELD(arg0, s32 *, 0x24) = vol32[left];
+        M2C_FIELD(arg0, s32 *, 0x28) = vol32[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x2C) = vol32[invRight];
+        M2C_FIELD(arg0, s32 *, 0x30) = vol32[right];
         M2C_FIELD(arg0, s32 *, 0x34) = 0;
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
@@ -9533,6 +9535,20 @@ void fn_803512B0(void) {
     __rfi();
 }
 
+void fn_803514F0(void) {
+u32 zero=0, lower=0x10000002, upper=0x900007FF, lower2=0x1000002A, upper2=0xD00007FF;
+__isync();
+__mtspr(568,zero);__mtspr(569,lower);__mtspr(568,upper);
+__isync();__mtspr(560,zero);__mtspr(561,zero);
+__isync();__mtspr(570,zero);__mtspr(571,lower2);__mtspr(570,upper2);
+__isync();__mtspr(562,zero);__mtspr(563,zero);
+__isync();__mtspr(564,zero);__mtspr(565,zero);
+__isync();__mtspr(566,zero);__mtspr(567,zero);
+__isync();__mtspr(572,zero);__mtspr(573,zero);
+__isync();__mtspr(574,zero);__mtspr(575,zero);
+__isync();__mtspr(27,__mfmsr()|0x30);__mtspr(26,__mflr());__rfi();
+}
+
 void BATConfig(u32 arg0) {
     void fn_80351730(void *);
     void fn_803512B0();
@@ -12211,26 +12227,16 @@ s32 fn_80356B90(void) {
 #pragma push
 #pragma dont_inline on
 void __OSPlayTimeAlarmExpired(void) {
-    extern void (*__OSExpireCallback)(void);
-    s32 fn_80354340(s32);
-    void fn_803525C0(void);
-    s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
-    s32 fn_803540A0(void *);
-    s32 thread;
-    void *stack;
-
-    if (__OSExpireCallback != NULL) {
-        __OSExpireCallback();
-        return;
-    }
-    for (thread = *(s32 *)0x800000DC; thread != 0; thread = *(s32 *)(thread + 0x2FC)) {
-        fn_80354340(thread);
-    }
-    stack = (void *)(*(s32 *)0x80003128 - 0x1320);
-    if (fn_80353A10(stack, fn_80356B90, NULL, (u8 *)stack + 0x1320, 0x1000, 0, 0) == 0) {
-        fn_803525C0();
-    }
-    fn_803540A0(stack);
+extern void (*__OSExpireCallback)(void);
+s32 fn_80354340(s32); void fn_803525C0(void);
+s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
+s32 fn_803540A0(void *);
+s32 thread; u8 *stack; u8 *top;
+if (__OSExpireCallback != NULL) { __OSExpireCallback(); return; }
+for(thread=*(s32*)0x800000DC;thread!=0;thread=*(s32*)(thread+0x2FC)) fn_80354340(thread);
+top=*(u8**)0x80003128; stack=top-0x1320;
+if (((s32 (*)(void*,void*,void*,void*,u32,s32,u16))fn_80353A10)(stack,fn_80356B90,NULL,top,0x1000,0,0)==0) fn_803525C0();
+fn_803540A0(stack);
 }
 
 M2C_UNK __OSGetPlayTime(void *arg0, s32 *arg1, s32 *arg2) {
@@ -14861,27 +14867,28 @@ s32 fn_8035C620(void) {
     return temp_r3;
 }
 
+#pragma push
+#pragma opt_common_subs off
 s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
-    extern s32 lbl_805708BC;
-    extern s32 lbl_805708C4;
-    extern s16 lbl_804FA8C0[][180];
-    s32 space;
-    s32 pos;
-    s32 i;
-
-    space = fn_8035C620();
-    space = (count > space) ? space : count;
-    pos = lbl_805708BC;
-    for (i = 0; i < space; i++) {
-        *dst++ = lbl_804FA8C0[channel][pos];
-        pos++;
-        if (pos >= lbl_805708C4) {
-            pos = 0;
-        }
-    }
-    DCInvalidateRange(&lbl_804FA8C0[channel], lbl_805708C4 * 2);
-    return space;
+extern s32 lbl_805708BC,lbl_805708C0,lbl_805708C4;
+extern s16 lbl_804FA8C0[][180];
+s32 space,pos,i;
+s16 *src;
+space=lbl_805708C0-0x24;
+if(space<0)space+=lbl_805708C4;
+space-=lbl_805708BC;
+if(space<0)space+=lbl_805708C4;
+space=count>space?space:count;
+src=lbl_804FA8C0[channel];
+pos=lbl_805708BC;
+for(i=0;i<space;i++){
+*dst++=src[pos++];
+if(pos>=lbl_805708C4)pos=0;
 }
+DCInvalidateRange(lbl_804FA8C0[channel],lbl_805708C4*2);
+return space;
+}
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
