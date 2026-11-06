@@ -7,6 +7,9 @@ extern "C" void fn_80164F2C(void *, void *, s32);
 extern "C" f32 fn_80381560(s32);
 #pragma cplusplus off
 typedef struct { u32 v[8]; } Params673B4;
+static inline void SetStyle673B4(void *p, s32 id, f32 a, f32 b, u32 c, u32 d) {
+M2C_FIELD(p,s32*,0x14)=id; M2C_FIELD(p,f32*,0x18)=a; M2C_FIELD(p,f32*,0x1C)=b; M2C_FIELD(p,u32*,0x38)=c; M2C_FIELD(p,u32*,0x3C)=d;
+}
 extern Params673B4 lbl_803C0B18;
 extern const f32 lbl_80573194, lbl_805731A8, lbl_805731AC;
 typedef struct QuatA040 { f32 x,y,z,w; } QuatA040;
@@ -3417,11 +3420,12 @@ M2C_UNK fn_803AD26C(void*);
 extern const u8 lbl_803C0D70[];
 u32 sp18[2],sp10[2],sp8[2];
 void *buf=0,*anim=0;
-u32 b,a;
+u32 a,b;
 void *p;
 u32 size;
+u32 i;
 s32 offset;
-u32 i,j;
+u32 j;
 void *obj,*chunk;
 u32 chunkSize;
 if(M2C_FIELD(arg1,u32*,0)!=0x41434946 || M2C_FIELD(arg2,u32*,0)!=0x41494E46) goto fail;
