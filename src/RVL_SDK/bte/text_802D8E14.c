@@ -6875,6 +6875,23 @@ void fn_802EF628(void *arg0) {
     M2C_FIELD(lbl_804DBB98, void (**)(u8, s32, s32, s32), 0x340)
         ((u8) M2C_FIELD(arg0, u32 *, 0x10), 2, p[0xC], 0);
 }
+
+void fn_802F0790(u32 handle,s32 enabled) {
+extern u8 lbl_804DBB98[];
+u8 *p=0;u8 i;u8 *entry;
+for(i=0;i<16;i++){
+entry=lbl_804DBB98+i*0x34;
+if(entry[0] && entry[0x10] && (handle==M2C_FIELD(entry,u16*,0x14) || handle==M2C_FIELD(entry,u16*,0x16)))break;
+}
+if(i!=16)p=lbl_804DBB98+i*0x34+0x10;
+if(!p){
+if(lbl_804DBB98[0x401]>=2)fn_802D87A0((void*)0x1E0001,lbl_8041D550,handle);
+}else{
+if(lbl_804DBB98[0x401]>=4)fn_802D87C0((void*)0x1E0003,lbl_8041D588,handle,enabled);
+if(enabled)p[1]|=0x20;else p[1]&=~0x20;
+}
+}
+
 #pragma global_optimizer reset
 
 #pragma global_optimizer reset
