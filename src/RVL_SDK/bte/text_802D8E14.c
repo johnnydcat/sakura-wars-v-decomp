@@ -3361,7 +3361,7 @@ u32 fn_802EEC38(u32 arg0) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling on
 u8 fn_802EEDDC(u32 arg0) {
  M2C_UNK fn_802D8E00(void *); u8 fn_802EF1FC(u32);
  extern u8 lbl_804DBB98[];
