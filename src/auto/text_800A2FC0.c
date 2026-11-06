@@ -1,5 +1,8 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
+static inline u16 SwapHalfAD508(u16 value) { return __lhbrx(&value,0); }
+static inline void SwapFloatAD508(f32 *p) { f32 value=*p; *(u32*)p=__lwbrx(&value,0); }
 static inline u8 ReadBitAB7B4(void *p) {
 u8 value;
 if (--M2C_FIELD(p,u8*,0x2034)==0) {
