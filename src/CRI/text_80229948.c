@@ -6,7 +6,7 @@ typedef struct CriRingBuffer42DE4 {
  void (*callback)(s32,s32);
  s32 context;
 } CriRingBuffer42DE4;
-extern s8 lbl_80472798[128];
+extern s8 lbl_80472798[];
 extern s8 lbl_80472820[128];
 static inline s32 CriStopState_8027C940(void *arg0) {
     s32 fn_80280C78(void *, s32, s32, s32 *, s32);
@@ -9264,8 +9264,8 @@ extern u8 lbl_803CDD58[552];
 u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
+s32 oldTotal,oldAvailable;
 s32 size,available,limit;
-s32 oldAvailable,oldTotal;
 void (*cb)(s32,s32);
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
 if(!state->active) {message=lbl_803CDD58+0x77;fn_80249918(sp48,64,lbl_803CDD58+0x127);fn_8024992C(sp48,64,message);fn_80244D04(sp48);return;}
@@ -26471,8 +26471,9 @@ case 0xC0: {
  value=fn_802824F0(entry,fn_80282748(0,1));
  if(value==(u32)arg1) result=entry;
  } else {
+ s32 i;
  u8 *entry=base+0x1C0;
- s32 i=0;
+ i=0;
  for(;i<count1;entry+=16,i++) {
  value=fn_802824F0(entry,fn_80282748(0,1));
  if(value==(u32)arg1) {result=entry;break;}
@@ -26485,8 +26486,9 @@ case 0xE0: {
  value=fn_802824F0(entry,fn_80282748(0,1));
  if(value==(u32)arg1) result=entry;
  } else {
+ s32 i;
  u8 *entry=base+0x3C0;
- s32 i=0;
+ i=0;
  for(;i<count2;entry+=64,i++) {
  value=fn_802824F0(entry,fn_80282748(0,1));
  if(value==(u32)arg1) {result=entry;break;}
@@ -28960,6 +28962,7 @@ M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
     void *arg0 = (void *)h;
     void *f;
     s32 cur, end, ret;
+    s32 busy;
 
     if (arg0 == NULL) {
         return fn_8028FD98(lbl_803D28B0, 0x16F, lbl_803D28B0 + 0x2C, 0, -0x65);
@@ -28970,7 +28973,31 @@ M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
     if (M2C_FIELD(arg0, s16 *, 0x36) == 1) {
         return -0xC8;
     }
-    if (fn_8028ADD4(arg0, 0) == 1) {
+    if (arg0 == NULL) {
+        busy = 0;
+    } else {
+        u32 *p;
+        u8 *owner = M2C_FIELD(arg0, u8 **, 8);
+        u32 key = *M2C_FIELD(arg0, u32 **, 0x1C);
+        s32 count = M2C_FIELD(owner, s32 *, 4);
+        u8 *entry = owner + 0x108C;
+        s32 i;
+        busy = 0;
+        for (i = 0; i < count; i++) {
+            if (M2C_FIELD(entry, s16 *, 0x36) == 1) {
+                p = M2C_FIELD(entry, u32 **, 0x1C);
+                if (p == NULL) {
+                    continue;
+                }
+                if (*p == key) {
+                    busy = 1;
+                    break;
+                }
+            }
+            entry += 0x3C;
+        }
+    }
+    if (busy == 1) {
         return -0xC8;
     }
     f = M2C_FIELD(arg0, void **, 0x1C);
@@ -30944,14 +30971,15 @@ u8 *entry;
 s32 prev;
 s32 id;
 s32 next;
+CriQueue80240520 *queue=(CriQueue80240520*)arg0;
 u32 len,i;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
-if(M2C_FIELD(arg0,s32*,0x24)>=16) return -1;
+if(queue->count>=16) return -1;
 if(!arg1) { fn_8023FBE8(lbl_803CD608+0xDA); return -1; }
-prev=M2C_FIELD((u8*)arg0+((M2C_FIELD(arg0,s32*,0x1C)+15)%16)*32,s32*,0x38);
+prev=M2C_FIELD((u8*)arg0+((queue->writeIndex+15)%16)*32,s32*,0x38);
 id=prev;
 if(id==0x7FFFFFFF) id=0; else id++;
-entry=(u8*)arg0+M2C_FIELD(arg0,s32*,0x1C)*32;
+entry=(u8*)arg0+queue->writeIndex*32;
 M2C_FIELD(entry,s32*,0x38)=id;
 M2C_FIELD(entry,s32*,0x3C)=arg1;
 len=strlen((s8*)arg1);
@@ -30962,10 +30990,10 @@ M2C_FIELD(entry,s32*,0x4C)=arg4;
 M2C_FIELD(entry,s32*,0x44)=arg2;
 M2C_FIELD(entry,s32*,0x50)=0;
 M2C_FIELD(entry,s32*,0x54)=0;
-next=(M2C_FIELD(arg0,s32*,0x1C)+1)%16;
-M2C_FIELD(arg0,s32*,0x24)++;
-M2C_FIELD(arg0,s32*,0x1C)=next;
-if((s32)M2C_FIELD(arg0,s8*,1)==1) M2C_FIELD(arg0,s8*,1)=2;
+next=(queue->writeIndex+1)%16;
+queue->count++;
+queue->writeIndex=next;
+if((s32)queue->state==1) queue->state=2;
 return id;
 }
 #pragma use_lmw_stmw reset
