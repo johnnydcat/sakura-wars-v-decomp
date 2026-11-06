@@ -17914,9 +17914,10 @@ extern "C" void fn_8010E498(void *arg0) {
         if (lbl_8056FF6C == 0) {
             M2C_FIELD(lbl_8056FF68, s32 *, 0x240) = 0;
         }
+        p = (void *)lbl_8056FFBC;
         flag = 0;
-        if (M2C_FIELD((void *) lbl_8056FFBC, u32 *, 4) != 0
-            || M2C_FIELD((void *) lbl_8056FFBC, u32 *, 8) != 0) {
+        if (M2C_FIELD(p, u32 *, 4) != 0
+            || M2C_FIELD(p, u32 *, 8) != 0) {
             flag = 1;
         }
         if (flag == 0) {
@@ -24551,6 +24552,7 @@ extern "C" void fn_8011A698(void *arg0) {
 }
 
 #pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_805728D4;
@@ -24558,7 +24560,7 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
     void *p;
     void *cfg;
     void *list;
-    s32 idx;
+    u32 idx;
     void *item;
     void *buf;
     ActorVt *child;
@@ -24584,7 +24586,7 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
                 idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
                 list = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x54);
                 if (list != NULL) {
-                    if (M2C_FIELD(list, void **, 0x48) == NULL || (u32)idx >= M2C_FIELD(list, u32 *, 0x44)) {
+                    if (M2C_FIELD(list, void **, 0x48) == NULL || idx >= M2C_FIELD(list, u32 *, 0x44)) {
                         item = NULL;
                     } else {
                         item = M2C_FIELD(list, void ***, 0x48)[idx];
@@ -24624,6 +24626,7 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
         M2C_FIELD(arg0, void **, 0x110) = NULL;
     }
 }
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 extern "C" void *fn_801B3700(void *, s32, s32, s32);
