@@ -1,6 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline s32 *SelectedCount37EB4(s32 manager) { return (s32 *)(manager+0xBB0); }
 typedef struct MapCellVisit4342C { u32 value; u32 highFlags:13; u32 visited:1; u32 lowFlags:18; } MapCellVisit4342C;
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
@@ -31934,7 +31935,8 @@ s32 fn_80136CB0(void *arg0, f32 *out, f32 *in) {
  void *other;
  s32 type,slot;
  f32 w,z,y,x;
- w=in[3];z=in[2];y=in[1];x=in[0];out[0]=x;out[1]=y;out[2]=z;out[3]=w;
+ x=((UnkVec4_1045*)in)->x;y=((UnkVec4_1045*)in)->y;z=((UnkVec4_1045*)in)->z;w=((UnkVec4_1045*)in)->w;
+ ((UnkVec4_1045*)out)->x=x;((UnkVec4_1045*)out)->y=y;((UnkVec4_1045*)out)->z=z;((UnkVec4_1045*)out)->w=w;
  if(M2C_FIELD(actor,s32*,0x4d8)==1){
  row=(u8*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+kind*0x17c;
  fn_803787CC(&origin,in,(u8*)row+0x70);
@@ -32466,16 +32468,16 @@ M2C_UNK fn_801B3688(s32,s32);
 M2C_UNK fn_801B1148(s32,s32,s32,s32);
 extern s32 lbl_8056FF88, lbl_8056FFBC;
 extern const f32 lbl_80572D50,lbl_80572D54;
-void **scan;
 s32 *count;
+void **scan;
 void **selected;
 u32 total;
 u32 i;
-void *actor;
+u32 j;
 void *owner;
+void *actor;
 f32 angle,delta;
 s32 pressed;
-void *manager;
 s32 state=M2C_FIELD(arg0,s32*,0x34);
 if(state==0) goto state0;
 if(state==1) goto state1;
@@ -32487,10 +32489,9 @@ state0:
 fn_801A5B18(M2C_FIELD(arg0,void**,0x2c),6,0,0,1,lbl_80572D50);
 M2C_FIELD(arg0,s32*,0x34)++;
 state1:
-manager=(void*)lbl_8056FFBC;
-count=(s32*)((u8*)manager+0xbb0);
-selected=(void**)((u8*)manager+0xbb4);
+count=(s32*)((u8*)lbl_8056FFBC+0xbb0);
 *count=0;
+selected=(void**)(count+1);
 total=M2C_FIELD((void*)lbl_8056FFBC,u32*,0x3b4);
 scan=(void**)((u8*)lbl_8056FFBC+0x228);
 for(i=0;i<total;scan++,i++) {
@@ -32512,7 +32513,7 @@ M2C_FIELD(arg0,ActorVt**,0x2c)->v18(16);
 owner=lbl_8056FF88?M2C_FIELD((void*)lbl_8056FF88,void**,0x88):0;
 if(!owner) return;
 angle=-fn_800B4758(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),s32*,0x238)+0x7ac);
-for(i=0;i<(u32)*count;selected++,i++) {
+for(j=0;j<(u32)*count;selected++,j++) {
 fn_801AF724(owner,M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),s32*,0x90),M2C_FIELD(*selected,s32*,0x90),0,1,lbl_80572D50,angle,lbl_80572D50);
 }
 M2C_FIELD(arg0,ActorVt**,0x2c)->v44(0x19,1,-1);
@@ -32522,7 +32523,7 @@ state2:
 if(!fn_801B3688(M2C_FIELD(arg0,s32*,0x2c),0x43)) {
 if(!(lbl_80572D54<=M2C_FIELD(arg0,f32*,0x38))) goto update;
 if(!lbl_8056FF40 || !fn_80188764()) pressed=0;
-else pressed=(M2C_FIELD(lbl_8056FF40,u32*,0x84)&0x200020)!=0;
+else pressed=(M2C_FIELD(lbl_8056FF40,u64*,0x80)&0x200020)!=0;
 if(!pressed) goto update;
 }
 M2C_FIELD(arg0,ActorVt**,0x2c)->v45(0x19);
