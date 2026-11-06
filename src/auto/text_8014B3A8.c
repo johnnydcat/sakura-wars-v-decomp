@@ -283,10 +283,7 @@ void fn_8014B6A0(void *arg0) {
     void *p;
     void *q;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
-    }
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x80000000) {
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || (M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
         return;
     } else {
         fn_8000FC28();
