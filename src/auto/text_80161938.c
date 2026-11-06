@@ -1,6 +1,8 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
+extern const char lbl_803C0CA8[];
+extern const f32 lbl_805731D0, lbl_805731D4, lbl_805731D8, lbl_805731DC;
 typedef union ScriptWord16D1F8 { u64 v; struct { s32 hi, lo; } i; } ScriptWord16D1F8;
 typedef struct ScriptPair16D1F8 { s32 hi, lo; } ScriptPair16D1F8;
 extern void *lbl_8056FFC8;
@@ -401,7 +403,7 @@ void fn_80161C18(void *arg0) {
 #pragma dont_inline off
 #pragma global_optimizer on
 #pragma opt_common_subs off
-void fn_80161E40(u8 *arg0){
+void fn_80161E40(void *arg0){
 void fn_803ABC60(void*);
 s32 fn_801661D0(s32);
 s32 fn_80166244(s32);
@@ -3469,7 +3471,6 @@ s32 fn_801688D0(void *arg0, u32 *arg1) {
     void *p;
     s32 list;
     u32 sizeB;
-    void *mgr;
 
     bufA = NULL;
     bufB = NULL;
@@ -3516,9 +3517,8 @@ s32 fn_801688D0(void *arg0, u32 *arg1) {
         goto fail;
     }
     fn_8037EDD0(M2C_FIELD(lbl_8056FF90, s32 *, 8), (s32)arg1, size);
-    mgr = lbl_8056FF88;
     list = M2C_FIELD(lbl_8056FF90, s32 *, 8);
-    fn_80184E94(mgr ? M2C_FIELD(mgr, void **, 0x98) : NULL, fn_800BE474(list, 1));
+    fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 1));
     fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 2));
     fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 3));
     p = fn_8000D760(0x7C);
@@ -6847,8 +6847,188 @@ if(!flag)b.z+=dz;else{b.x+=dx;b.z+=dz;}
 }
 fn_8039E5C8(arg2,matrix,&b);
 }
-#pragma pop
 
+#pragma global_optimizer reset
+#pragma opt_propagation off
+M2C_UNK fn_801727E0(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    typedef struct { QuatA040 c; f32 r; } CollSphere;
+    typedef struct { QuatA040 a, b; f32 r; } CollCapsule;
+    typedef struct { QuatA040 origin, dir; } Ray8;
+    extern void *lbl_8056FF88;
+    extern const f32 lbl_80573200;
+    extern f32 lbl_80573204;
+    extern const f32 lbl_80573250;
+    void fn_80175364(s32 *, u32);
+    M2C_UNK fn_803A1240(void *, void *, void *);
+    void fn_803A1100(void *, void *);
+    void fn_803A11D0(void *, void *, void *);
+    void fn_803A12B0(void *, void *, f32);
+    void *fn_80174E00(void *, s8);
+    void *fn_80174E6C(void *, s32);
+    void fn_8006063C(void *, void *);
+    s32 fn_80060E00(s32, void *, s32, s32, s32);
+    void *fn_8018667C(void *, s32);
+    s32 fn_800A8AD0(void *, void *, u32, void *);
+    s32 fn_8037686C(void *, void *);
+    f32 fn_8039DF9C(f32, f32);
+    f32 fn_8037E0B4(void *, f32);
+    s32 type, res;
+    void *data, *world, *p, *hitShape, *item, *entry, *obj;
+    u32 off, i, count;
+    s32 flags;
+    f32 radius, distance, y, cur;
+    u8 shape[0x88];
+    CollCapsule cap2, cap;
+    s32 hit[5];
+    Ray8 ray;
+    CollSphere sph170, sph14C, c138;
+    QuatA040 c128, c118, c108, cF8, cE8, cD8, cC8, cB8, cA8, c98;
+    QuatA040 t88, t78, t68, t58, t48, t38, t28, t18, t8;
+
+    type = GetSceneType8016FDC8();
+    radius = M2C_FIELD(M2C_FIELD(arg0, void **, 0x50), f32 *, 0x20);
+    hit[4] = 0;
+    hit[0] = 0;
+    hit[1] = 0;
+    hit[2] = 0;
+    hit[3] = 0;
+    fn_80175364(hit, 4);
+    M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x60), u32 *, 0xF4) |= 8;
+    M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x60), u32 *, 0xF4) &= ~0x10;
+    fn_803A1240(&t88, arg1, arg2);
+    c128 = t88;
+    fn_803A1100(&c128, &c128);
+    fn_80174E00(shape, 3);
+    assignA040(&ray.origin, (QuatA040 *) arg2);
+    fn_803A12B0(&t68, &c128, radius);
+    cE8 = t68;
+    fn_803A1240(&t78, arg1, arg2);
+    cF8 = t78;
+    fn_803A11D0(&t58, &cF8, &cE8);
+    c108 = t58;
+    assignA040(&ray.dir, &c108);
+    *(Ray8 *) shape = ray;
+    M2C_FIELD(shape, s32 *, 0x40) = 4;
+    fn_8006063C(shape + 0x4C, shape);
+    if (arg3 != 0 && type == 0) {
+        world = M2C_FIELD(lbl_8056FFBC, void **, 0x60);
+        p = world;
+        if (world) p = (u8 *) world + 0x104;
+        res = fn_80060E00((s32) ((u8 *) world + 0x48), p, (s32) shape, (s32) hit, 1);
+        if (res) {
+            c128.z = M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8);
+            c128.x = M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0);
+            c128.y = lbl_80573200;
+            c128.w = lbl_80573204;
+            fn_803A1100(&c128, &c128);
+            M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(res, f32 *, 0);
+            M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(res, f32 *, 8);
+            fn_803A12B0(&t48, &c128, radius);
+            cD8 = t48;
+            M2C_FIELD(arg1, f32 *, 0) = M2C_FIELD(arg1, f32 *, 0) - cD8.x;
+            M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4) - cD8.y;
+            M2C_FIELD(arg1, f32 *, 8) = M2C_FIELD(arg1, f32 *, 8) - cD8.z;
+        }
+    }
+    if (arg4 != 0) {
+        sph170.c.x = M2C_FIELD(arg1, f32 *, 0);
+        sph170.c.y = M2C_FIELD(arg1, f32 *, 4);
+        sph170.c.z = M2C_FIELD(arg1, f32 *, 8);
+        sph170.c.w = M2C_FIELD(arg1, f32 *, 0xC);
+        sph170.r = lbl_80573250 * radius;
+        *(QuatA040 *) shape = sph170.c;
+        M2C_FIELD(shape, f32 *, 0x10) = sph170.r;
+        M2C_FIELD(shape, s32 *, 0x40) = 0;
+        fn_8006063C(shape + 0x4C, shape);
+        world = M2C_FIELD(lbl_8056FFBC, void **, 0x60);
+        p = world;
+        if (world) p = (u8 *) world + 0x104;
+        res = fn_80060E00((s32) ((u8 *) world + 0x48), p, (s32) shape, (s32) hit, 0);
+        if (res) {
+            hitShape = M2C_FIELD(res, void **, 0x78);
+            if (M2C_FIELD(hitShape, s32 *, 0x40) == 0) {
+                sph14C.c = *(QuatA040 *) hitShape;
+                sph14C.r = M2C_FIELD(hitShape, f32 *, 0x10);
+                y = sph14C.c.y + sph14C.r;
+                cur = M2C_FIELD(arg1, f32 *, 4);
+                M2C_FIELD(arg1, f32 *, 4) = cur > y ? cur : y;
+            } else if (M2C_FIELD(hitShape, s32 *, 0x40) == 1) {
+                cap2.a = *(QuatA040 *) hitShape;
+                cap2.b = *(QuatA040 *) ((u8 *) hitShape + 0x10);
+                cap2.r = M2C_FIELD(hitShape, f32 *, 0x20);
+                M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4) > cap2.r + (lbl_80573250 * radius + (cap2.a.y > cap2.b.y ? cap2.a.y : cap2.b.y))
+                    ? M2C_FIELD(arg1, f32 *, 4)
+                    : cap2.r + (lbl_80573250 * radius + (cap2.a.y > cap2.b.y ? cap2.a.y : cap2.b.y));
+            }
+        }
+    }
+    if (GetSceneType8016FDC8() == 0) {
+        c118.z = M2C_FIELD(arg1, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8);
+        c118.x = M2C_FIELD(arg1, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0);
+        c118.y = lbl_80573200;
+        c118.w = lbl_80573204;
+        distance = fn_8039DF9C(c118.x, c118.z);
+        if (distance < M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), f32 *, 0x1C)) {
+            fn_803A1100(&c118, &c118);
+            fn_803A12B0(&t38, &c118, M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), f32 *, 0x1C) - distance);
+            cC8 = t38;
+            M2C_FIELD(arg2, f32 *, 0) = M2C_FIELD(arg2, f32 *, 0) - cC8.x;
+            M2C_FIELD(arg2, f32 *, 4) = M2C_FIELD(arg2, f32 *, 4) - cC8.y;
+            M2C_FIELD(arg2, f32 *, 8) = M2C_FIELD(arg2, f32 *, 8) - cC8.z;
+            M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4) + (M2C_FIELD(M2C_FIELD(arg0, void **, 0x54), f32 *, 0x1C) - distance);
+            M2C_FIELD(arg1, f32 *, 4) = M2C_FIELD(arg1, f32 *, 4) < fn_8037E0B4((u8 *) M2C_FIELD(arg0, void **, 0x54) + 0x24, lbl_80573204)
+                ? M2C_FIELD(arg1, f32 *, 4)
+                : fn_8037E0B4((u8 *) M2C_FIELD(arg0, void **, 0x54) + 0x24, lbl_80573204);
+        }
+    }
+    if (arg6 != 0) {
+        item = lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+        obj = fn_8018667C(item, M2C_FIELD(lbl_8056FF68, s32 *, 8));
+        if (obj) {
+            assignA040(&c138.c, (QuatA040 *) arg1);
+            c138.r = radius;
+            count = M2C_FIELD(obj, u32 *, 0x30);
+            for (i = 0, off = 0; i < count; i++, off += 4) {
+                item = M2C_FIELD(obj, void ***, 0x3C) ? M2C_FIELD(obj, void ***, 0x3C)[i] : NULL;
+                flags = M2C_FIELD(item, s32 *, 0x78);
+                if (!(flags & 0x20)) {
+                    data = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+                    if (data) entry = (u8 *) M2C_FIELD(data, void **, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C;
+                    else entry = NULL;
+                    if (fn_800A8AD0((u8 *) obj + 0x14, &cap, i, entry ? (u8 *) entry + 0xD0 : NULL) && (flags & 1) && fn_8037686C(&c138, &cap)) {
+                        y = cap.a.y >= cap.b.y ? cap.a.y : cap.b.y;
+                        y = y + (cap.r + radius);
+                        c138.c.y = c138.c.y > y ? c138.c.y : y;
+                    }
+                }
+            }
+            assignA040((QuatA040 *) arg1, &c138.c);
+        }
+    }
+    if (arg7 != 0) {
+        fn_80175364(hit, 7);
+        assignA040(&ray.origin, (QuatA040 *) arg2);
+        fn_803A1240(&t28, arg1, arg2);
+        cB8 = t28;
+        assignA040(&ray.dir, &cB8);
+        *(Ray8 *) shape = ray;
+        M2C_FIELD(shape, s32 *, 0x40) = 4;
+        fn_8006063C(shape + 0x4C, shape);
+        world = M2C_FIELD(lbl_8056FFBC, void **, 0x60);
+        p = world;
+        if (world) p = (u8 *) world + 0x104;
+        res = fn_80060E00((s32) ((u8 *) world + 0x48), p, (s32) shape, (s32) hit, 1);
+        if (res) {
+            fn_803A12B0(&t18, (u8 *) res + 0x10, radius);
+            c98 = t18;
+            fn_803A11D0(&t8, (void *) res, &c98);
+            cA8 = t8;
+            assignA040((QuatA040 *) arg1, &cA8);
+        }
+    }
+    fn_80174E6C(shape, -1);
+}
+#pragma opt_propagation reset
 M2C_UNK fn_80173150(void *arg0) {
 void *fn_8019F284(void *, s32);
 s32 *fn_801C116C(void *);
