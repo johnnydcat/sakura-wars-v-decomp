@@ -33688,6 +33688,7 @@ extern "C" void fn_8013BEE8(void *arg0) {
     fn_80362968(lbl_805709A0);
     fn_8000FC40();
 }
+#pragma global_optimizer reset
 
 extern "C" void fn_8013C1D4(void *arg0, s32 arg1) {
 M2C_UNK fn_801BC2B8(s32);
