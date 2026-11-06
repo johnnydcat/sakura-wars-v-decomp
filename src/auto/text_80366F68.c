@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct TexturedQuadVertex { f32 x,y,z,u,v; u32 color; } TexturedQuadVertex;
 extern u8 lbl_803D89E0[];
 M2C_UNK fn_8039F0F0(void *, ...);
 u32 fn_8037EF34(u32);
@@ -1010,6 +1011,39 @@ void fn_803680E0(void *arg0, s32 *arg1) {
     arg1[2] += 8;
     arg1[3] += 8;
     fn_803677D4(arg1[0] - 4, arg1[1] - 4, -1, arg1[2], arg1[3], M2C_FIELD(arg0, s32 *, 0x20C));
+}
+
+void fn_80368114(void *arg0, s32 x, s32 y, s32 *rect) {
+s32 h = M2C_FIELD(arg0,s32*,0x204);
+s32 width = h*30;
+s32 height = h*12;
+s32 indent;
+rect[0]=x; rect[1]=y; rect[2]=width; rect[3]=height;
+indent=M2C_FIELD(arg0,s32*,0x204)*3;
+fn_8039F0F0(lbl_803D89E0,(f32)x,(f32)y);
+indent=x+indent;
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+8,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+28,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+48,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+68,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+93,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+114,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+133,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+148,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+163,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+177,(f32)indent,(f32)y);
+y+=M2C_FIELD(arg0,s32*,0x204);
+fn_8039F0F0(lbl_803D89E0+196,(f32)indent,(f32)y);
 }
 
 #pragma push
@@ -8326,6 +8360,67 @@ if(q[0]<-x) {t=q[0]+x;total+=t*t;} else if(q[0]>x) {t=q[0]-x;total+=t*t;}
 if(q[1]<-y) {t=q[1]+y;total+=t*t;} else if(q[1]>y) {t=q[1]-y;total+=t*t;}
 if(q[2]<-z) {t=q[2]+z;total+=t*t;} else if(q[2]>z) {t=q[2]-z;total+=t*t;}
 return fn_8039DF20(total)<=arg1[4];
+}
+
+s32 fn_80376F40(CollVec4 *arg0, CollSphere *arg1) {
+f32 fn_80377728(const void *,const void *);
+f32 fn_803778A8(f32 *,f32 *,s32);
+void fn_8037860C(s32,s32);
+s32 fn_803788CC(void *,void *);
+void fn_803793C8(void *,const void *,const void *,const void *);
+f32 fn_803A10FC(f32 *,f32 *);
+M2C_UNK fn_803A1100(f32 *,f32 *);
+M2C_UNK fn_803A1240(void *,s32,s32);
+extern const f32 lbl_805757B0;
+CollVec4 normals[6];
+CollVec4 triangle[3];
+CollVec4 plane[2];
+CollVec4 distances;
+CollVec4 delta;
+CollVec4 hit;
+s32 inside=0;
+s32 i;
+CollVec4 *vertex=arg0;
+CollVec4 *normal;
+CollVec4 *dotNormal;
+f32 *distance;
+f32 d;
+distances.z=distances.y=distances.x=lbl_805757B0;
+for(i=0;i<8;i++,vertex++) {
+ if(fn_80377728(vertex,arg1)<=arg1->radius)return 1;
+}
+normal=normals; dotNormal=normal; distance=&distances.x;
+for(i=0;i<6;i++,dotNormal++,normal++) {
+if(i==0)fn_803793C8(triangle,arg0+0,arg0+1,arg0+2);
+if(i==1)fn_803793C8(triangle,arg0+4,arg0+6,arg0+5);
+if(i==2)fn_803793C8(triangle,arg0+0,arg0+4,arg0+1);
+if(i==3)fn_803793C8(triangle,arg0+2,arg0+6,arg0+3);
+if(i==4)fn_803793C8(triangle,arg0+0,arg0+3,arg0+4);
+if(i==5)fn_803793C8(triangle,arg0+1,arg0+5,arg0+2);
+fn_8037860C((s32)normal,(s32)triangle);
+fn_803A1100(&normal->x,&normal->x);
+fn_803A1240(&delta,(s32)arg1,(s32)triangle);
+if(fn_803A10FC(&delta.x,&dotNormal->x)<lbl_805757B0) {
+ inside++;
+ if(inside==6)return 1;
+} else {
+ plane[0].x=triangle[0].x;plane[0].y=triangle[0].y;plane[0].z=triangle[0].z;
+ plane[1].x=normal->x;plane[1].y=normal->y;plane[1].z=normal->z;
+ d=fn_803778A8((f32*)arg1,(f32*)plane,(s32)&hit);
+ *distance=d;
+ if(d>arg1->radius)return 0;
+ distance++;
+ if(fn_803788CC(&hit,triangle))return 1;
+if(i==0)fn_803793C8(triangle,arg0+0,arg0+3,arg0+2);
+if(i==1)fn_803793C8(triangle,arg0+4,arg0+6,arg0+7);
+if(i==2)fn_803793C8(triangle,arg0+1,arg0+5,arg0+4);
+if(i==3)fn_803793C8(triangle,arg0+3,arg0+7,arg0+6);
+if(i==4)fn_803793C8(triangle,arg0+3,arg0+4,arg0+7);
+if(i==5)fn_803793C8(triangle,arg0+2,arg0+6,arg0+5);
+ if(fn_803788CC(&hit,triangle))return 1;
+}
+}
+return arg1->radius*arg1->radius >= distances.z*distances.z+(distances.x*distances.x+distances.y*distances.y);
 }
 
 void fn_8037771C(s32 arg0, s32 arg1) {
