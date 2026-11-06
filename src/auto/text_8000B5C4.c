@@ -1,5 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_803E50D8[96];
+extern const f32 lbl_80570FA8;
 typedef struct BufferState26DE4 { u8 pad[0x6C]; s32 count; } BufferState26DE4;
 extern const s32 lbl_803B7130[6];
 extern char lbl_8056ED20[7],lbl_8056ED28[7],lbl_8056ED30[7],lbl_8056ED38[5],lbl_8056ED40[5],lbl_8056ED48[7],lbl_8056ED50[3],lbl_8056ED54[3],lbl_8056ED58[5],lbl_8056ED60[8];
