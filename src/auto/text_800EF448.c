@@ -2242,15 +2242,17 @@ void *fn_800F1EBC(void *arg0) {
     return arg0;
 }
 
-s32 fn_800F1F00(s32 arg0,s32 arg1) {
- s32 fn_801A7E28(s32,s32);
- s32 id;
- if(M2C_FIELD(arg0,s32*,148)!=115) goto fallback;
- id=M2C_FIELD(arg1,s32*,148);
- if(id<20027) goto fallback;
- if(id>20030) goto fallback;
- return 0;
- fallback: return fn_801A7E28(arg0,arg1);
+s32 fn_800F1F00(s32 arg0, s32 arg1) {
+    s32 fn_801A7E28(s32, s32);
+    s32 temp_r0;
+
+    if (M2C_FIELD(arg0, s32 *, 0x94) == 0x73) {
+        temp_r0 = M2C_FIELD(arg1, s32 *, 0x94);
+        if (temp_r0 >= 0x4E3B && temp_r0 <= 0x4E3E) {
+            return 0;
+        }
+    }
+    return fn_801A7E28(arg0, arg1);
 }
 
 #pragma dont_inline on
@@ -12309,6 +12311,9 @@ M2C_FIELD(arg1,s32*,0x3D4)=arg0+0x50C;
 fn_801CBE8C(arg1);
 }}
 
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
 void fn_80103B20(void *arg0, void *arg1) {
     s16 v;
 
@@ -12320,7 +12325,7 @@ void fn_80103B20(void *arg0, void *arg1) {
         ClearField248Bits(1 << M2C_FIELD(arg1, s32 *, 0x94));
     }
 }
-
+#pragma pop
 void *fn_80103B7C(void *arg0) {
     M2C_UNK fn_8018C9F0();
     extern u8 lbl_803FA778[];
@@ -16401,21 +16406,12 @@ M2C_UNK fn_8010C0B4(void *arg0) {
 }
 
 s32 fn_8010C13C(void *arg0, s32 arg1) {
-    s32 fn_801C8110(void *, s32);
-
-    switch (arg1) {
-    case 3:
-        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xAC) & 2) {
-            return 0;
-        }
-        break;
-    case 10:
-        if (!(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xAC) & 2)) {
-            return 0;
-        }
-        return M2C_FIELD((u8 *) arg0 + (arg1 << 2), s32 *, 0x60) <= 0;
-    }
-    return fn_801C8110(arg0, arg1);
+s32 fn_801C8110(void *, s32);
+switch(arg1) {
+case 3: if(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0xAC)&2) return 0; break;
+case 10: return !(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0xAC)&2) ? 0 : M2C_FIELD((u8 *)arg0+(arg1<<2),s32 *,0x60)<=0;
+}
+return fn_801C8110(arg0,arg1);
 }
 
 #pragma cplusplus on
