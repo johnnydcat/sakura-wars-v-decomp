@@ -201,8 +201,11 @@ extern u8 lbl_805703D4;
 extern s32 lbl_804AB240[];
 typedef struct VideoRegisterBank { u16 regs[60]; u16 shadow[60]; u8 state[0x34]; } VideoRegisterBank;
 static u16 lbl_804A65E8[60];
+#pragma push
+#pragma pool_data off
 static u8 lbl_804A6660[120];
 static u8 lbl_804A66D8[0x58];
+#pragma pop
 
 #pragma cplusplus on
 struct VNode80325 {
@@ -5776,12 +5779,12 @@ case1:
     level=OSDisableInterrupts();
     if(base[0x6E9]==0) {
      q=base; dev=0;
-     for(j=0;j<10;j++,q+=0x60) if(q[0x13D]==0) {fn_802D33E0((s32)(str+0x2CC),j);dev=base+j*0x60+0xE4;break;}
-    } else dev=*(u8**)(base+0x18);
+     for(j=0;j<10;q+=0x60,j++) if(q[0x13D]==0) {fn_802D33E0((s32)(str+0x2CC),j);q=base+j*0x60;dev=q+0xE4;break;}
+    } else dev=*M2C_FIELD(base,u8***,0x18);
     OSRestoreInterrupts(level);
     if(dev==0) {
      q=base;
-     for(i=0;i<6;i++,q+=0x60) if(q[0x4FD]==0) {dev=base+i*0x60+0x4A4;break;}
+     for(i=0;i<6;q+=0x60,i++) if(q[0x4FD]==0) {q=base+i*0x60;dev=q+0x4A4;break;}
     }
     if(dev) {
      dev[0x5C]=1; dev[0x59]=1;
@@ -6665,8 +6668,8 @@ u8 *filters;
 u8 *p;
 s32 offset;
 u32 i;
-u32 *t;
 f32 *f;
+u32 *t;
 u8 *gainTable;
 u8 *delayTable;
 u32 n;
@@ -6703,7 +6706,7 @@ filters=base+0xc0;
 p=(u8*)arg0;
 for(i=0,offset=0;i<3;i++,offset+=4,p+=4) {
 M2C_FIELD(p,u32*,0x68)=0;
-filterIndex=(M2C_FIELD(arg0,u32*,0x11c)<<5)+offset;
+filterIndex=offset+(M2C_FIELD(arg0,u32*,0x11c)<<5);
 sample=*(u32*)(filters+filterIndex);
 M2C_FIELD(p,u32*,0x74)=sample;
 M2C_FIELD(p,f32*,0x8c)=(f32)fn_8022458C(lbl_80575368,(lbl_80575360*(f32)sample)/(lbl_80575340*M2C_FIELD(arg0,f32*,0x120)));
