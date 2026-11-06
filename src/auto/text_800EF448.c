@@ -18252,30 +18252,6 @@ s32 fn_8010EF38(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-static inline s32 TagValue_8010F15C(void *obj, s32 tag) {
-    u32 fn_801B2D10(void *, s32);
-    void *table;
-    void *entry;
-    u32 index;
-    if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
-        return 0;
-    }
-    index = fn_801B2D10(obj, tag);
-    table = M2C_FIELD(obj, void **, 0x21C);
-    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
-        entry = NULL;
-    } else {
-        entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
-    }
-    if (entry != NULL) {
-        if (M2C_FIELD(entry, u8 *, 9) == 0) {
-            return 0;
-        }
-        return M2C_FIELD(entry, s32 *, 4);
-    }
-    return 0;
-}
-
 void *fn_8010F15C(void *arg0) {
     M2C_UNK fn_801963BC(void *);
     M2C_UNK fn_803A1240(void *, void *, void *);
