@@ -10383,11 +10383,11 @@ void *fn_800B78EC(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_800B7980(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    f32 y4, x4, y3, x3, y2, x2, y1, x1;
-    f32 d;
+void fn_800B7980(void *arg0, const void *arg1, const void *arg2, const void *arg3, const void *arg4) {
     f32 dx;
     f32 dy;
+    f32 y4, x4, y3, x3, y2, x2, y1, x1;
+    f32 d;
 
     if (M2C_FIELD(arg0, s32 *, 0x1C) < M2C_FIELD(arg0, s32 *, 0x18)) {
         dx = M2C_FIELD(arg3, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0);
@@ -18597,8 +18597,8 @@ extern "C" void fn_800C8F70(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x4C)++;
         break;
     case 3: {
-        Triple t = lbl_803C9750;
-        M2C_FIELD(arg0, Triple *, 0x34) = t;
+        Triple *d = (Triple *)((u8 *)arg0 + 0x34);
+        *d = lbl_803C9750;
         M2C_FIELD(arg0, s32 *, 0x4C) = 0;
         break;
     }
@@ -20388,7 +20388,11 @@ break;
 }
 }
 #pragma opt_propagation reset
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline int TaskIsReadyCDE70(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
+#pragma pop
 void fn_800CDE70(void *arg0) {
 void fn_800CED80(void*);
 void fn_800CEE94(void*);
