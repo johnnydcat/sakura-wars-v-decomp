@@ -1,5 +1,7 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+static inline s32 VINegativePart(s32 value) { return value < 0 ? value : 0; }
+static inline s32 VIPositivePart(s32 value) { return value > 0 ? value : 0; }
 typedef struct GkiPoolEntry6510 { u8 *head, *tail; u16 size, count, used, peak; } GkiPoolEntry6510;
 typedef struct GkiPoolState6510 { u8 pad[0x2898C]; GkiPoolEntry6510 pools[9]; void *buffers[9]; } GkiPoolState6510;
 typedef struct ReverbTables { u32 delay[8][3]; f32 gain[8][3]; u32 filter[6][8]; } ReverbTables;
@@ -1180,10 +1182,10 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  s32 enabled;
  void *timing;
  s32 x,maxX,y,parity,divisor,bottom2,bottom,limit,extra;
- s32 stride,words,adjustedY;
+ s32 stride,words,adjustedY,fieldMode;
  u16 active,py,ph; s16 yo;
  u32 dirty,ratio,changed;
- s32 top2,top;
+ s32 top,top2;
  u16 width,srcWidth,dispWidth;
  u8 pitch,offset;
  enabled=OSDisableInterrupts();
@@ -1201,7 +1203,8 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
  parity=py&1;
  y=(s16)py+yo;
- divisor=(M2C_FIELD(lbl_804A66D8,s32*,0x20)==0)+1;
+ fieldMode=M2C_FIELD(lbl_804A66D8,s32*,0x20);
+ divisor=((u32)__cntlzw(fieldMode)>>5)+1;
  adjustedY=y>parity?y:parity;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
  limit=(s16)active*2-parity;
@@ -4317,7 +4320,7 @@ if(dev+0x46)memcpy(lbl_804AB1A0+6,dev+0x46,16);
 if(dev)memcpy(lbl_804AB1A0+0x16,dev,0x40);
 hi=lbl_805703BC>>16;lo=lbl_805703BC;
 words=(u16*)lbl_804AB1A0;
-for(i=0;i<64;i++){v=*words++;hi+=v;lo+=~v;}
+for(i=64;i!=0;--i){v=*words;hi+=v;lo+=~v;words++;}
 checksum=(hi<<16)|lo;
 memcpy(lbl_804AB1A0+0x80,&checksum,4);
 }
@@ -5757,7 +5760,7 @@ void fn_802D2640(u8 *arg0) {
  void OSPanic(const char*,s32,const char*,...);
  extern u8 lbl_80419158[]; extern u8 lbl_804AA480[]; extern char lbl_8056F680[6];
  s32 j; s32 type;
- u8 *str=lbl_80419158; u8 *p; u8 *base=lbl_804AA480;
+ u8 *str=lbl_80419158; u8 *p; u8 *base=(u8*)(u32)lbl_804AA480;
  s32 i; s32 level; u8 *dev; u8 *q;
  type=arg0[0];
  if(type==1) goto case1;
@@ -6658,11 +6661,11 @@ void fn_802D4E70(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 s32 fn_802D4F90(void *arg0) {
-u32 mode = M2C_FIELD(arg0,u32*,0x110);
+s32 mode = M2C_FIELD(arg0,u32*,0x110);
 f32 delay;
 u8 *base=lbl_8041A650;
-u8 *filters;
 f32 gain;
+u8 *filters;
 u8 *p;
 s32 offset;
 u32 i;
@@ -6674,7 +6677,7 @@ u32 n;
 u32 sample;
 u32 filterIndex;
 f32 mix, damping;
-if(mode>=8) return 0;
+if((u32)mode>=8) return 0;
 delay=M2C_FIELD(arg0,f32*,0x118);
 if(delay<lbl_80575344 || delay>M2C_FIELD(arg0,f32*,0x114)) return 0;
 if(M2C_FIELD(arg0,u32*,0x11c)>=6) return 0;
