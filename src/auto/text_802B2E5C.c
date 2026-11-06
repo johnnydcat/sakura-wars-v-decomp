@@ -186,16 +186,13 @@ f32 fn_802B3220(void *arg0) {
 
 #pragma cplusplus on
 extern "C" f32 fn_802B3280(void *arg0) {
- return M2C_FIELD(arg0,f32*,0x28) * (f32) M2C_FIELD(arg0,Font802B6110**,0x48)->v3();
+ return M2C_FIELD(arg0,f32*,0x28) * (f32) M2C_FIELD(arg0,Font802B6110**,0x48)->v2();
 }
 #pragma cplusplus reset
 f32 fn_802B32E0(void *arg0) {
-    void *obj;
-    s32 (*fn)(void **);
-
-    obj = M2C_FIELD(arg0, void **, 0x48);
-    fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0), s32 (**)(void **), 0x14);
-    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) fn(obj);
+#pragma cplusplus on
+    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, Font802B6110 **, 0x48)->v1();
+#pragma cplusplus reset
 }
 
 #pragma cplusplus on
