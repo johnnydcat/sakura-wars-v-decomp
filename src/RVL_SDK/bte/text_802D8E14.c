@@ -3607,7 +3607,7 @@ fn_802E96E8(0);
 }
 
 #pragma global_optimizer on
-void fn_802EA02C(u8 *arg0) {
+void fn_802EA02C(void *arg0) {
 void *fn_802D6360(void *);
 u8 fn_802D6500(void *);
 void fn_802D8D90(void *,s16,s32);
@@ -3621,11 +3621,11 @@ u16 opcode;
 u8 *p;
 u8 *data;
 u8 *packet;
+status=M2C_FIELD(arg0,u8*,0);
 packet=0;
 data=0;
-status=arg0[0];
-M2C_FIELD(lbl_804D89B0,u16*,0x80)=arg0[1];
-opcode=arg0[2]+(arg0[3]<<8);
+M2C_FIELD(lbl_804D89B0,u16*,0x80)=M2C_FIELD(arg0,u8*,1);
+opcode=M2C_FIELD(arg0,u8*,2)+(M2C_FIELD(arg0,u8*,3)<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
@@ -6124,8 +6124,40 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     }
 }
 
+M2C_UNK fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
+    extern u8 lbl_804DC788[], lbl_8041F204[], lbl_8041F238[], lbl_8041F2BC[];
+    void fn_802D87A0(void *, const void *, u32);
+    void fn_802D87C0(void *, const void *, u32, u32);
+    void fn_802FA0B8(void *, void *);
+    void fn_802F9FC4(void *, u16 *);
+    void fn_802F7F64(u32);
+
+    if (lbl_804DC788[0x414] >= 4U) fn_802D87A0((void *)0x90003, lbl_8041F2BC, arg1);
+    switch (arg1) {
+    case 6:
+    case 9:
+        if (lbl_804DC788[0x414] >= 1U) fn_802D87C0((void *)0x90003, lbl_8041F204, M2C_FIELD(arg0, u8 *, 0x6C), arg1);
+        break;
+    case 12:
+        fn_802FA0B8((void *)arg0, (void *)arg2);
+        break;
+    case 11:
+        fn_802F9FC4((void *)arg0, (u16 *)arg2);
+        break;
+    case 14:
+        M2C_FIELD(arg0, u8 *, 0x6C) = 0;
+        fn_802F7F64(arg0);
+        break;
+    default:
+        if (lbl_804DC788[0x414] >= 4U) fn_802D87C0((void *)0x90003, lbl_8041F238, arg1, M2C_FIELD(arg0, u8 *, 0x6C));
+        break;
+    }
+}
+
 #pragma push
-#pragma scheduling on
+#pragma optimization_level reset
+#pragma global_optimizer reset
+#pragma scheduling reset
 M2C_UNK fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], lbl_8041F364[], lbl_8041F238[];
     void fn_802FB9D4(void *, s32, s32);
