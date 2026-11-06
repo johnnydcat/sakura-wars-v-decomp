@@ -2315,3 +2315,6 @@ void fn_80302CB4(u32 arg0, void *arg1) {
     }
 }
 extern u8 lbl_8041FEB8[];
+void fn_802E73F8(s8 arg0) { }
+void fn_802E7414(void) { }
+void fn_802E7454(s32 arg0) { }
