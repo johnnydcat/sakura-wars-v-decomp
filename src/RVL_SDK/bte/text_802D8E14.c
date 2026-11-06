@@ -8399,7 +8399,6 @@ s32 fn_802EE324(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma push
-#pragma scheduling off
 void fn_802EE3EC(s32 arg0) {
     extern u8 lbl_804DBB98[];
     void *fn_802FDAD4(void **, u32);
