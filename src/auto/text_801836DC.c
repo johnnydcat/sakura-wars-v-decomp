@@ -468,7 +468,6 @@ struct V4 {
     f32 x, y, z, w;
 };
 typedef struct SphereC92AC { struct V4 center; f32 radius; } SphereC92AC;
-typedef struct ShadowFlags { u32 unkHigh : 25; u32 dirty : 1; u32 unkLow : 6; } ShadowFlags;
 struct V4 fn_803A11D0(const struct V4 *, s32);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
@@ -2072,7 +2071,7 @@ void fn_801855E0(void *arg0) {
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FFC8;
-    s32 offset;
+    u32 offset;
     u32 i;
     u8 *elem;
     void *obj;
@@ -2101,8 +2100,8 @@ void fn_801855E0(void *arg0) {
             if (M2C_FIELD(arg0, u32 *, 0x4C) & 8) fn_8018747C(arg0);
             obj = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
             if (obj != NULL) {
-                index = M2C_FIELD(lbl_8056FF68,u32*,(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)*4)&15;
-                elem=((u8 (*)[0x28])M2C_FIELD(obj,void**,0x40))[index];
+                offset = (M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) * 0x28;
+                elem = (u8 *) M2C_FIELD(obj, u8 **, 0x40) + offset;
             } else {
                 elem = NULL;
             }
@@ -22278,7 +22277,7 @@ i=0;if(count){matrix=(u8*)arg0+0x150;defaultPlane=lbl_803C3430;defaultHit=lbl_80
  fn_803A0ED0(&color,lbl_803C4948,(s32)arg3,opacity*((distance-offset)/distance));
  color.w*=scale;
  red=(s32)(lbl_80573688*color.x);green=(s32)(lbl_80573688*color.y);alpha=(s32)(lbl_80573688*color.w);blue=(s32)(lbl_80573688*color.z);
-rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);ba=(blue<<16)&0xFF0000;ba=(alpha<<24)|(ba&~0xFF000000);packed=rg|ba;
+rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);ba=(blue<<16)&0xFF0000;ba=(alpha<<24)|(ba&~0xFF000000);packed=ba|rg;
  t170=V4_Add((struct V4*)hit,(struct V4*)((u8*)hit+0x10));V4_CopyFloats(&plane[0],&t170);
 {
  f32 dw,dz,dy,dx,sw,sz,sy,sx,nw;
