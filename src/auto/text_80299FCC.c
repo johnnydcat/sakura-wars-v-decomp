@@ -166,31 +166,7 @@ static inline void ClearGroupList(GroupList *arg0) {
  }
 }
 
-static inline void ClearGroupListFrom(GroupList *arg0, GroupLink *link) {
- M2C_UNK fn_802B1800(void*,s32);
- M2C_UNK fn_802B1960(s32,s32);
- M2C_UNK fn_80342420(s32);
- M2C_UNK fn_80342570(s32,s32);
- CallbackGroup *group;
- CallbackNode *node;
- if(arg0->handle!=0) {
- while(arg0->count!=0) {
- group=link->next;
- if(group!=0) {
- node=&group->head;
- while(node!=group->head.prev) {
- node=node->next;
- if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
- }
- if(&group->count!=0)fn_802B1800(&group->count,0);
- }
- fn_802B1960((s32)&arg0->count,(s32)group);
- }
- fn_80342570(arg0->handle,3);
- fn_80342420(arg0->handle);
- arg0->handle=0;
- }
-}
+
 static inline s32 GetPriority(void *obj) {
     s32 sum = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
     return sum > 0x7F ? 0x7F : (sum < 0 ? 0 : sum);
