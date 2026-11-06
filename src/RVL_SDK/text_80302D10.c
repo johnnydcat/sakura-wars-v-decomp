@@ -7029,7 +7029,7 @@ s32 fn_80310070(const char *fname, u8 attr, u8 ownerPerm, u8 groupPerm, u8 other
     buf[0x46] = ownerPerm;
     buf[0x47] = groupPerm;
     buf[0x48] = otherPerm;
-    return IOS_IoctlAsync(__fsFd_8056F7A8, 9, (M2C_UNK)buf, 0x4C, 0, 0, _isfsFuncCb, buf);
+    return IOS_IoctlAsync(__fsFd_8056F7A8, 9, (M2C_UNK)buf, 0x4C, 0, 0, (M2C_UNK *)_isfsFuncCb, buf);
 }
 
 s32 ISFS_Open(const char *fname, s32 mode)
