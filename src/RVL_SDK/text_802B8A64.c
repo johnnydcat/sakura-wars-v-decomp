@@ -1935,6 +1935,7 @@ void fn_802C0850(u32 arg0, void *arg1) {
     }
 }
 
+#pragma global_optimizer off
 void fn_802C0910(s32 arg0) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 u64 __OSGetSystemTime(void);s32 fn_802BFF50(void*,void*,void*);void fn_802C0850(u32,void*);
@@ -1956,6 +1957,7 @@ if((s8)p[0x69]!=0 && (s8)p[0x69]!=-7)memcpy(p+0x40,buf,0x60);
 if(changed)fn_802BCB70();
 }
 }
+#pragma global_optimizer reset
 
 void fn_802C1490(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
@@ -4040,6 +4042,7 @@ p=p->newer;
 OSRestoreInterrupts(level);
 }
 
+#pragma global_optimizer on
 void fn_802D1970(u8 *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -4094,8 +4097,6 @@ void fn_802D1970(u8 *arg0) {
     }
     OSRestoreInterrupts(level);
 }
-
-#pragma global_optimizer reset
 
 #pragma global_optimizer reset
 
