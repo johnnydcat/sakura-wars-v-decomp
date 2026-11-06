@@ -228,7 +228,7 @@ void *fn_8007F920(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8007FA0C(void *, void *, s32);
     void *node;
 
-    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = fn_8007FA0C(arg0, node, -1)) {
+    for (node = fn_8007F9D4(arg0, -1); node != NULL; node = (fn_8007FA0C)(arg0, node, -1)) {
         if (arg1 == M2C_FIELD(node, s32 *, 0x94) && (arg2 == 0 || arg2 == M2C_FIELD(node, s32 *, 0x98)) &&
             (arg3 == 3 || arg3 == M2C_FIELD(node, u32 *, 0x9C))) {
             return node;
