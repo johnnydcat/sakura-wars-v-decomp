@@ -51,6 +51,11 @@ typedef struct Motion8015 {
  s32 type;
  f32 a,b,c,x,y;
 } Motion8015;
+static inline void InitMotion8015(Motion8015 *motion, f32 b, f32 x, f32 y) {
+    extern const f32 lbl_80573054;
+    motion->a=lbl_80573054; motion->type=1;
+    motion->x=x; motion->y=y; motion->b=b; motion->c=lbl_80573054;
+}
 #pragma cplusplus on
 extern "C" {
 s32 fn_8019F284(s32,s32);
@@ -579,7 +584,7 @@ extern "C" void fn_80158268(void *arg0) {
   step=M2C_FIELD(data,s16*,0x7E);
   count=M2C_FIELD(data,s16*,0x78);
   pad=step;
-  rem=count%step;
+  rem=MotionRemainder(count,step);
   if(rem) pad=rem;
   n=fn_80381560((s16)((s16)(count+(step-pad))/step));
   inv=lbl_8057305C/n;
@@ -590,8 +595,8 @@ extern "C" void fn_80158268(void *arg0) {
   motion.type=1;
   motion.x=x;
   motion.y=y;
-  motion.b=inv;
   motion.c=lbl_80573054;
+  motion.b=inv;
   fn_8037EDD0((u8*)obj+0x16C,&motion,0x18);
   fn_80158A6C(arg0,0);
   fn_80158A6C(arg0,1);
