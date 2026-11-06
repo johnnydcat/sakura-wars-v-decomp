@@ -7586,7 +7586,7 @@ M2C_UNK fn_80017D64(void *arg0) {
 
     switch (M2C_FIELD(arg0, u32 *, 0x2F60)) {
     case 0:
-        fn_80017DB8();
+        fn_80017DB8(arg0);
         break;
     case 1:
         fn_800182E4();
@@ -30510,15 +30510,15 @@ void fn_8005F35C(void *arg0) {
         key = fn_8039DF18(*pa);
         for (j = 0; j < SwapU32_80048E44(M2C_FIELD(node, u32 *, 0)); j++) {
             f32 *k = M2C_FIELD(M2C_FIELD(node, u8 ***, 4)[j], f32 **, 4);
-            if (SwapF32p_8004747C(&k[0]) <= key && key <= SwapF32p_8004747C(&k[1])) {
-                M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32p_8004747C(&k[0])) * SwapF32p_8004747C(&k[2]) + total;
+            if (SwapF32p_8004747C(k) <= key && key <= SwapF32p_8004747C(k + 1)) {
+                M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32p_8004747C(k)) * SwapF32p_8004747C(k + 2) + total;
                 if (*pa < zero) {
                     M2C_FIELD(out, f32 *, 0x30) = -M2C_FIELD(out, f32 *, 0x30);
                 }
                 found = 1;
                 break;
             }
-            total += SwapF32p_8004747C(&k[2]) * (SwapF32p_8004747C(&k[1]) - SwapF32p_8004747C(&k[0]));
+            total += SwapF32p_8004747C(k + 2) * (SwapF32p_8004747C(k + 1) - SwapF32p_8004747C(k));
         }
         if (!found) {
             M2C_FIELD(out, f32 *, 0x30) = zero;
