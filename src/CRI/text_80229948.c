@@ -15761,7 +15761,7 @@ s32 fn_80251E80(s32 arg0) {
     s32 fn_802728D4(M2C_UNK, s32);
     s32 fn_80272D28(void *, s32, s32);
     s32 fn_802728E4(s32 *);
-    void fn_80251F44(void);
+    void fn_80251F44(void *, s32);
     s32 sp8;
     s32 spC;
 
