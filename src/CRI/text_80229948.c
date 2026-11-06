@@ -34286,6 +34286,21 @@ s32 fn_8027CC40(void *arg0) {
     return var_r0;
 }
 
+static inline s32 fn_8027CC84_stop(void *arg0) {
+    s32 fn_80280C78(void *, s32, s32, s32 *, s32);
+    s32 v;
+
+    if (M2C_FIELD(arg0, s32 *, 0x54) == 4) {
+        v = fn_80280C78(arg0, 7, 7, NULL, 0);
+        if (v != 0) {
+            return v;
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x54) = 1;
+    M2C_FIELD(arg0, s32 *, 0x58) = 1;
+    return 0;
+}
+
 s32 fn_8027CC84(void *arg0) {
     s32 fn_80272BE8(s32, s32);
     s32 fn_80272D98();
