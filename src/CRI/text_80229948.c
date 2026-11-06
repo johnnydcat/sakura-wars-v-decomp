@@ -1,5 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 CriFindEmptyRegistration(u8 *entry) {
+ s32 i;
+ for(i=0;i<32;entry+=16,i++) if(!M2C_FIELD(entry,s8*,4)) break;
+ return i;
+}
 typedef struct CriInitConstants519EC { u8 table[84]; u8 pad[0x31C-84]; f32 bias, scale; } CriInitConstants519EC;
 extern const char lbl_803D1E90[];
 extern u8 lbl_80414640[];
