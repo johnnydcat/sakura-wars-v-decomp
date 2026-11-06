@@ -1536,8 +1536,8 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
     u8 fn_802EEC9C(u8,s32,u8,s32,s32,s32);
     extern u8 lbl_804D8CA8[];
     u8 event[8];
-    u8 handle;
-    if(arg1) handle=*(u16 *)(arg1+6); else handle=arg0[0x16];
+    u32 handle;
+    if(arg1) handle=(u8)*(u16 *)(arg1+6); else handle=arg0[0x16];
     memset(event,0,8);
     event[7]=handle;
     fn_802D8E14(event,arg0+8);
@@ -1551,7 +1551,8 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
             (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
         } else *(u16 *)(arg0+0x10)=2;
     } else {
-        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,(arg0[0x1A]=1,event));
+        arg0[0x1A]=1;
+        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,event);
     }
     arg0[0x19]=0;
 }
@@ -6223,8 +6224,8 @@ M2C_UNK fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 #pragma push
 #pragma optimization_level 4
 #pragma switch_tables on
-#pragma scheduling 7400
 #pragma global_optimizer off
+#pragma scheduling on
 void fn_802F9D34(M2C_UNK obj,M2C_UNK arg1,s16 *arg2){
 
 extern u8 lbl_804DC788[],lbl_8041F388[],lbl_8041F238[];
