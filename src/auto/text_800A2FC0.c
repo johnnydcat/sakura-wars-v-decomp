@@ -3901,7 +3901,7 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
-        sum += entry->items[i].value;
+        sum = entry->items[i].value + sum;
     }
     return sum;
 }
@@ -9364,12 +9364,11 @@ obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
-static inline u32 TaskFlags800B5660(void *o) { return M2C_FIELD(o, u32 *, 4); }
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
 
-    if (TaskFlags800B5660(arg0) & 0x8000) {
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
         M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x48) * ((f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44)) + M2C_FIELD(arg0, f32 *, 0x3C);
         if (M2C_FIELD(arg0, f32 *, 0x44) >= lbl_80571DD0 && M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
             if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
@@ -9377,8 +9376,8 @@ void fn_800B5660(void *arg0) {
                     M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x3C) - (M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x40));
                 }
             } else {
-                M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x44);
                 M2C_FIELD(arg0, u32 *, 0x4) &= ~0x8000;
+                M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x44);
             }
         }
         fn_800B5078(arg0);
@@ -23613,7 +23612,7 @@ fn_8001788C((s32)p,lbl_803ED2C0);
 fn_800D5FA4(lbl_8056FEB0,arg1,arg2);
 old=(VTask *)lbl_8056FEB4;
 if(old) old->v11();
-M2C_FIELD(&lbl_8056FEB4,void**,0)=(void*)p;
+lbl_8056FEB4=(void *)p;
 M2C_FIELD(p,u32 *,4)|=0x80000000;
 }
 }
@@ -34369,7 +34368,8 @@ s32 arg0;
 }
 
 #pragma cplusplus on
-extern "C" void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
+void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
+    s32 i;
     u32 bit;
     u32 base;
     u32 result;
@@ -34382,7 +34382,7 @@ extern "C" void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
     }
     exp = M2C_FIELD(arg2, u32 *, 0);
     mod = M2C_FIELD(arg2, u32 *, 4);
-    for (u32 i = 0; i < arg1; i++, arg0++) {
+    for (i = 0; i < arg1; i++, arg0++) {
         v = *arg0 + 1;
         result = 1;
         if (exp & 1) {
