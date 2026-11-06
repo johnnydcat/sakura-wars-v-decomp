@@ -4929,6 +4929,7 @@ s32 fn_800AC080(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_800AC0A4(void *arg0) {
     DelObj10 *child = M2C_FIELD(arg0, DelObj10 **, 0x48);
+
     if (child != NULL) {
         delete child;
         M2C_FIELD(arg0, void **, 0x48) = NULL;
@@ -8661,14 +8662,7 @@ M2C_UNK fn_800B4350(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x14) = 0;
     }
     if (M2C_FIELD(arg0, s32 *, 0x18) != 0) {
-        if (M2C_FIELD(arg0, void **, 0x20) != NULL) {
-            ((void (*)(void *))fn_8000D82C)(M2C_FIELD(arg0, void **, 0x20));
-            M2C_FIELD(arg0, void **, 0x20) = NULL;
-        }
-        if (M2C_FIELD(arg0, void **, 0x24) != NULL) {
-            ((void (*)(void *))fn_8000D82C)(M2C_FIELD(arg0, void **, 0x24));
-            M2C_FIELD(arg0, void **, 0x24) = NULL;
-        }
+        ReleasePair800B4350(arg0);
     }
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
@@ -14896,6 +14890,7 @@ if ((flags&0x40000000) || !(flags&0x20000000)) return;
 fn_8001A974(M2C_FIELD(arg0,s32 *,0x1C));
 }
 
+#pragma opt_strength_reduction off
 void fn_800C152C(void *arg0) {
     s32 fn_800C15BC(void *);
     M2C_UNK fn_8001AAF0(s32);
