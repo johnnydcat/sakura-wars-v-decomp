@@ -7807,9 +7807,10 @@ s32 fn_802EBFD8(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteC
 #pragma global_optimizer reset
 s32 fn_802EC068(u8 a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=5;p->offset=0;p->data[0]=0x11;p->data[1]=4;p->data[2]=2;p->data[3]=a;p->data[4]=(u32)a>>8;fn_802E96E8(p);return 1;}
 
+#pragma push
+#pragma opt_propagation off
 s32 fn_802EC0E4(u8 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=6;p->offset=0;p->data[0]=0x13;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=(u32)a>>8;p->data[5]=b;fn_802E96E8(p);return 1;}
-
-#pragma global_optimizer on
+#pragma pop
 s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  u8 *p=fn_802D5BC0(2);
@@ -13788,8 +13789,8 @@ void fn_802FB630(s32 a,s32 b,s32 c) {
 M2C_UNK fn_802FBED0(s32,s32,s32,s32);
 M2C_UNK fn_802FD1EC(void*,s32);
 void *p=fn_802F88B0(a,b);
-if(M2C_FIELD(p,u8*,2)==2) {
-if((u32)M2C_FIELD(p,u8*,0x68)!=4) return;
+if(M2C_FIELD(p,u8*,2)!=2 || (u32)M2C_FIELD(p,u8*,0x68)!=4) return;
+{
 {
 M2C_FIELD(p,u8*,0x64)|=1;
 M2C_FIELD(p,u8*,0x69)|=8;
@@ -13816,23 +13817,27 @@ fn_802FD1EC(p,0x3C);
 }
 }
 }
+#pragma push
+#pragma global_optimizer off
+void fn_802FB778(s32 arg0, s32 arg1, s32 arg2) {
+    void *fn_802F88B0();
+    M2C_UNK fn_802FBFF0(s32, s32, s32, s32);
+    M2C_UNK fn_802FD1EC(void *, s32);
+    void *p = fn_802F88B0();
+    u32 state;
+
+    if (M2C_FIELD(p, u8 *, 2) == 2) {
+        state = (u32) M2C_FIELD(p, u8 *, 0x68);
+        switch (state) {
+        case 4U:
+            M2C_FIELD(p, u8 *, 0x69) |= 0x10;
+            fn_802FBFF0(arg0, arg1, 1, arg2);
+            fn_802FD1EC(p, 0x3C);
+            break;
+        }
+    }
+}
 #pragma pop
-void fn_802FB778(s32 arg0,s32 arg1,s32 arg2) {
-void *fn_802F88B0();
-M2C_UNK fn_802FBFF0(s32,s32,s32,s32);
-M2C_UNK fn_802FD1EC(void*,s32);
-void *p=fn_802F88B0();
-if(M2C_FIELD(p,u8*,2)==2) {
-switch((u32)M2C_FIELD(p,u8*,0x68)) {
-case 4U:
-M2C_FIELD(p,u8*,0x69)|=0x10;
-fn_802FBFF0(arg0,arg1,1,arg2);
-fn_802FD1EC(p,0x3C);
-break;
-}
-}
-}
-#pragma global_optimizer reset
 void fn_802FB810(void) {
 void *fn_802F88B0();
 M2C_UNK fn_802FA1A8(void*,s32,s32);
