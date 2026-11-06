@@ -43,6 +43,13 @@ if(cur>=max) return p->end;
 return p->start+(f32)cur*(p->end-p->start)/(f32)max;
 }
 
+static inline void FadeSet80294480(u8 *obj, s32 i, s32 dur) {
+extern const f32 lbl_80574FB0;
+f32 v=fn_lerpCurrent54(obj+i*16);
+Fade80294480 *p=&((Fade80294480 *)(obj+0x54))[i];
+p->start=v; p->end=lbl_80574FB0; p->max=dur; p->cur=0;
+}
+
 static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
     s32 max = *(const s32 *)(arg0 + 0x44);
     s32 cur = *(const s32 *)(arg0 + 0x48);
@@ -563,19 +570,23 @@ M2C_FIELD(p,void (**)(void *),0x14)(p);
 }
 
 void fn_80294480(void *arg0,s32 arg1,s32 arg2) {
-extern const f32 lbl_80574FB0; s32 max,cur;
+extern const f32 lbl_80574FB0;
 void fn_802945E0(void *,s32);
 if(arg2==0) {
+Fade80294480 *p;
+s32 max, cur;
 fn_802945E0(arg0,arg1);
-max=((Fade80294480 *)((char *)arg0+0x54))[arg1].max; cur=((Fade80294480 *)((char *)arg0+0x54))[arg1].cur;
-if(cur<max) {
-register f32 v=fn_lerpCurrent54((u8 *)arg0+arg1*16);
-register Fade80294480 *p=&((Fade80294480 *)((char *)arg0+0x54))[arg1];
+p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
+max=p->max; cur=p->cur;
+if(cur < max) {
+f32 v;
+if(cur>=max) v=p->end; else v=p->start+(f32)cur*(p->end-p->start)/(f32)max;
+p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
 p->start=v; p->end=lbl_80574FB0; p->max=0; p->cur=0;
 }
 } else {
 f32 v=fn_lerpCurrent54((u8 *)arg0+arg1*16);
-Fade80294480 *p=&((Fade80294480 *)((char *)arg0+0x54))[arg1];
+Fade80294480 *p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
 p->start=v; p->end=lbl_80574FB0; p->max=(arg2+2)/3; p->cur=0;
 }
 }
@@ -644,18 +655,18 @@ void fn_802947B0(void) {
     extern u8 lbl_8048BDB0[256];
     extern s8 lbl_8057016C;
     extern u8 lbl_8057016D;
+    register f32 var_f1;
     extern const f32 lbl_80574FB0;
     u8 *p;
-    f32 var_f1;
 
-    if (lbl_8057016C == 0) {
+    if (!lbl_8057016C) {
         fn_80293760(lbl_8048BDB0);
         __register_global_object(lbl_8048BDB0, fn_80293A60, lbl_8048BDA0);
         lbl_8057016C = 1;
     }
     p = lbl_8048BDB0;
     M2C_FIELD(p, M2C_UNK (**)(), 0x4C)();
-    if (lbl_8057016D != 0) {
+    if (lbl_8057016D) {
         if (M2C_FIELD(p, s32 *, 0x50) < 0) {
             fn_8035DAD0(0);
             M2C_FIELD(p, s32 *, 0x50) = 6;
@@ -667,7 +678,7 @@ void fn_802947B0(void) {
         }
     }
     if (M2C_FIELD(p, s32 *, 0x50) > 0) {
-        M2C_FIELD(p, s32 *, 0x50) = M2C_FIELD(p, u32 *, 0x50) - 1;
+        M2C_FIELD(p, s32 *, 0x50) = M2C_FIELD((unsigned short)p, s32 *, 0x50) - 1;
     }
 }
 
