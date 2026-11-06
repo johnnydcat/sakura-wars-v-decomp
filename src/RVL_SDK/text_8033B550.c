@@ -5930,8 +5930,6 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
  fn_8034DED0(-1,arg1,a,b,0,count+1,args);
 }
 
-#pragma push
-#pragma global_optimizer off
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, u8 *text) {
  void fn_8034FEF0(const u8*,s32,s32,s32,s32*);
  u32 glyph[72];
@@ -5971,7 +5969,6 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  return;
  }
 }
-#pragma pop
 
 #pragma pop
 void fn_8034EB40(s16 arg0, s16 arg1) {
@@ -6279,13 +6276,13 @@ s32 fn_8034F800(s32 arg0, s32 arg1, void *font) {
     }
     fn_8034F580((u8 *)arg0, font);
     if ((u32)arg1 == 1) {
-        u32 mark[2];
+        u16 mark[4];
         s32 code;
         s32 sheet, rem, row, col;
         u8 *image;
         s32 y;
-        mark[0] = lbl_805755B0;
-        mark[1] = lbl_805755B4;
+        *(u32 *)&mark[0] = lbl_805755B0;
+        *(u32 *)&mark[2] = lbl_805755B4;
         code = fn_8034F440(arg1, 0x54);
         sheet = code / (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
         rem = code % (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
@@ -6293,7 +6290,10 @@ s32 fn_8034F800(s32 arg0, s32 arg1, void *font) {
         col = (rem % M2C_FIELD(font, u16 *, 0x1A)) * M2C_FIELD(font, u16 *, 0x10);
         image = (u8 *)font + M2C_FIELD(font, u32 *, 0x24) + (u32)(sheet * M2C_FIELD(font, u32 *, 0x14)) / 2;
         for (y = 4; y < 8; y++) {
-            *(u16 *)(image + ((M2C_FIELD(font, u16 *, 0x1E) / 8) * 32 / 2) * ((row + y) / 8) + (col / 8) * 16 + ((row + y) % 8) * 2 + (col % 8) / 4) = ((u16 *)mark)[y - 4];
+            u8 *p = image + ((M2C_FIELD(font, u16 *, 0x1E) / 8) * 32 / 2) * ((row + y) / 8);
+            p += (col / 8) * 16;
+            p += ((row + y) % 8) * 2;
+            *(u16 *)(p + (col % 8) / 4) = mark[y - 4];
         }
     }
     return size;
@@ -8525,20 +8525,21 @@ u64 fn_80354A50(u64 time) {
     return result;
 }
 
+#pragma global_optimizer off
 void fn_80354AB0(s64 ticks,void *out){
  extern s32 lbl_804293F8[],lbl_80429428[];
- s64 seconds,fraction;
  u32 frequency;
- s32 days,daySeconds,year,yearDays,leaps,day,month,leap;
+ s32 days,daySeconds,year,yearDays,leaps,day,month,leap,minutes;
  s32 *months;
+ s64 fraction;
  frequency=*(u32*)0x800000F8>>2;
  fraction=ticks%frequency;
  if(fraction<0)fraction+=frequency;
  M2C_FIELD(out,s32*,0x24)=((fraction*8)/(frequency/125000))%1000;
  M2C_FIELD(out,s32*,0x20)=(fraction/((*(u32*)0x800000F8>>2)/1000))%1000;
- seconds=(ticks-fraction)/(*(u32*)0x800000F8>>2);
- days=seconds/86400+0xb2575;
- daySeconds=seconds%86400;
+ ticks=(ticks-fraction)/(*(u32*)0x800000F8>>2);
+ days=ticks/86400+0xb2575;
+ daySeconds=ticks%86400;
  if(daySeconds<0){days--;daySeconds+=86400;}
  M2C_FIELD(out,s32*,0x18)=(days+6)%7;
  year=days/365;
@@ -8557,12 +8558,11 @@ void fn_80354AB0(s64 ticks,void *out){
  do{month--;}while(day<months[month]);
  M2C_FIELD(out,s32*,0x10)=month;
  M2C_FIELD(out,s32*,0xc)=day-months[month]+1;
- M2C_FIELD(out,s32*,8)=daySeconds/60/60;
- M2C_FIELD(out,s32*,4)=(daySeconds/60)%60;
+ minutes=daySeconds/60;
+ M2C_FIELD(out,s32*,8)=minutes/60;
+ M2C_FIELD(out,s32*,4)=minutes%60;
  M2C_FIELD(out,s32*,0)=daySeconds%60;
 }
-
-#pragma global_optimizer off
 u8 *fn_80354DE0(u8 *arg0, u32 *arg1) {
  u32 ch, value, count, i;
  value=*arg0;
@@ -10434,7 +10434,7 @@ OSRestoreInterrupts(level);
 }
 }
 
-#pragma global_optimizer off
+#pragma auto_inline off
 void fn_803589D0(s32 result, void *arg1) {
     extern M2C_UNK Control_804EF140[100];
     extern const char ConfFileName_803D86F0[];
@@ -10536,7 +10536,7 @@ void fn_803589D0(s32 result, void *arg1) {
         return;
     }
 }
-#pragma global_optimizer reset
+#pragma auto_inline reset
 
 #pragma global_optimizer reset
 s8 fn_80358D10(void) {
@@ -12065,9 +12065,7 @@ u16 flags2,mode2;
 lbl_80570958=0;
 DCInvalidateRange((void*)lbl_80570948,lbl_80570954*0x140);
 DCInvalidateRange((void*)lbl_8057094C,lbl_80570954<<6);
-cycles=fn_8035B3E0();
-cycles+=lbl_80570954*0x258;
-cycles=cycles+arg0+0x20;
+cycles=(fn_8035B3E0()+lbl_80570954*0x258)+arg0+0x20;
 priority=31;
 do{
 voice=(void*)fn_8035A580(priority);
@@ -12085,13 +12083,13 @@ if(mode==0)extra=(((ratio<<9)+0x8000)>>16)+0x619;
 else {extra=0x25D;if(mode==1)extra=(((ratio<<9)+0x8000)>>16)+0x5BA;}
 cycles+=extra;
 flags=M2C_FIELD(voice,u32*,0x34);
-cycles+=lbl_80435928[(flags>>26)&31]+lbl_80435928[(flags>>16)&31]+lbl_80435928[(flags>>21)&31]+lbl_80435928[flags&31];
+cycles=cycles+lbl_80435928[(flags>>26)&31]+(lbl_80435928[(flags>>21)&31]+(lbl_80435928[flags&31]+lbl_80435928[(flags>>16)&31]));
 if(M2C_FIELD(voice,u16*,0xFE)==1){
 cycles+=0x265;
 mode2=M2C_FIELD(voice,u16*,0x13C);
 if(mode2==1)cycles+=0x76;else if(mode2==2)cycles+=0x342;
 flags2=M2C_FIELD(voice,u16*,0x100);
-cycles=lbl_804359A8[(flags2>>14)&3]+lbl_804359A8[(flags2>>12)&3]+(cycles+lbl_804359A8[(flags2>>10)&3])+(lbl_804359A8[(flags2>>8)&3]+lbl_804359A8[(flags2>>6)&3]+(lbl_804359A8[(flags2>>2)&3]+(lbl_804359A8[(flags2>>4)&3]+lbl_804359A8[flags2&3])));
+cycles=lbl_804359A8[(flags2>>14)&3]+lbl_804359A8[(flags2>>12)&3]+(cycles+lbl_804359A8[(flags2>>10)&3])+(lbl_804359A8[(flags2>>8)&3]+lbl_804359A8[(flags2>>6)&3]+(lbl_804359A8[(flags2>>4)&3]+(lbl_804359A8[flags2&3]+lbl_804359A8[(flags2>>2)&3])));
 }
 if((u32)lbl_80570960>cycles)fn_8035CBD0(voice);
 else{
