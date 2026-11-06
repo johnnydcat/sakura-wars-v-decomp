@@ -1,5 +1,7 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct FontNodeB8F94 { u8 pad[0x1E]; s16 unk1E; s32 unk20; struct FontNodeB8F94 *next,*prev; } FontNodeB8F94;
+typedef struct FontOwnerB8F94 { u8 pad[0x34]; FontNodeB8F94 nodes[126]; } FontOwnerB8F94;
 void *fn_800D88EC(void);
 #pragma cplusplus on
 struct VAt10 { u8 pad[0x10]; virtual void v01(s32); };
@@ -18482,6 +18484,130 @@ case 4: fn_8001B480(M2C_FIELD(arg0,s32 *,0x68),4,1,13); break;
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void fn_800D0DDC(void *arg0, u32 arg1, s32 arg2) {
+    void *node = M2C_FIELD(arg0, void **, 0x50);
+    void *e;
+    s32 value;
+    s32 id;
+    s32 n;
+    s32 kind;
+
+    if (M2C_FIELD(node, s32 *, 0x34) <= 0) {
+        e = NULL;
+    } else {
+        e = fn_800D861C(node, arg1);
+    }
+    if (arg1 <= 6) {
+        id = arg1 + 0xB;
+        if (arg2 == 0) {
+            M2C_FIELD(arg0, VEntry **, 0x68)->v03(id, 1);
+        }
+        if (arg1 == 2) {
+            if (M2C_FIELD(e, s32 *, 0x18) != 0) {
+                switch (arg2) {
+                case 0: value = 0; break;
+                case 1: value = 2; break;
+                case 2: value = 1; break;
+                case 4: value = 3; break;
+                }
+            } else {
+                switch (arg2) {
+                case 0: value = 4; break;
+                case 1: value = 5; break;
+                case 2: value = 5; break;
+                case 4: value = 6; break;
+                }
+            }
+        } else {
+            switch (arg2) {
+            case 0: value = 0; break;
+            case 1: value = 2; break;
+            case 2: value = 1; break;
+            case 4: value = 3; break;
+            }
+        }
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), id, 1, value);
+        id = arg1 + 0x1F;
+        if (arg2 == 0) {
+            M2C_FIELD(arg0, VEntry **, 0x68)->v03(id, 1);
+        }
+        if (arg1 == 2) {
+            if (M2C_FIELD(e, s32 *, 0x18) != 0) {
+                switch (arg2) {
+                case 0: value = 1; break;
+                case 1: value = 4; break;
+                case 2: value = 7; break;
+                case 4: value = 11; break;
+                }
+                value += M2C_FIELD(e, s32 *, 0x1C);
+            } else {
+                value = 0x14;
+            }
+        } else if (arg1 == 6) {
+            switch (arg2) {
+            case 0: value = 0; break;
+            case 1: value = 8; break;
+            case 2: value = 24; break;
+            case 4: value = 16; break;
+            }
+            if (__rlwnm(1, __cntlzw(M2C_FIELD(e, u32 *, 0x34)), 31, 31)) {
+                kind = -1;
+            } else {
+                kind = M2C_FIELD(fn_800D85C8(e, M2C_FIELD(e, s32 *, 0x1C)), s32 *, 0x14);
+            }
+            switch (kind) {
+            case 1: value += 1; break;
+            case 2: value += 1; break;
+            case 3: value += 2; break;
+            case 4: value += 3; break;
+            case 5: value += 4; break;
+            case 6: value += 5; break;
+            case 7: value += 6; break;
+            case 8: value += 7; break;
+            }
+        } else {
+            switch (arg2) {
+            case 0: value = 0; break;
+            case 1:
+                n = M2C_FIELD(e, s32 *, 0x34);
+                value = n > 0 ? n : 0;
+                break;
+            case 2:
+                n = M2C_FIELD(e, s32 *, 0x34);
+                value = (n > 0 ? n : 0) * 2;
+                break;
+            case 4:
+                n = M2C_FIELD(e, s32 *, 0x34);
+                value = (n > 0 ? n : 0) * 3;
+                break;
+            }
+            value += M2C_FIELD(e, s32 *, 0x1C);
+        }
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), id, 1, value);
+        if (arg1 == 6) {
+            if (arg2 == 0) {
+                M2C_FIELD(arg0, VEntry **, 0x68)->v03(0x26, 1);
+            }
+            switch (arg2) {
+            case 0: value = 0; break;
+            case 1: value = 2; break;
+            case 2: value = 1; break;
+            case 4: value = 3; break;
+            }
+            fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), 0x26, 1, value);
+        }
+    } else if (arg1 - 7 <= 1) {
+        id = arg1 + 0x22;
+        if (arg2 == 0) {
+            M2C_FIELD(arg0, VEntry **, 0x68)->v03(id, 1);
+        }
+        switch (arg2) {
+        case 0: value = 0; break;
+        case 1: value = 1; break;
+        case 2: value = 4; break;
+        case 4: value = 5; break;
+        }
+        fn_8001B480(M2C_FIELD(arg0, s32 *, 0x68), id, 1, value);
+    }
 }
 #pragma cplusplus reset
 #pragma pop
