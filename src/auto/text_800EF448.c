@@ -29739,18 +29739,13 @@ M2C_UNK fn_8012925C(void *arg0, s32 arg1) {
     extern const f32 lbl_80572B00;
     extern const f32 lbl_80572B04;
     extern const f32 lbl_80572B08;
+    void *mgr;
     void *temp_r31;
-    void *p;
 
     if (arg1 == 0x30) {
-        p = (void *) lbl_8056FF88;
-        temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-        if (p != NULL) {
-            p = M2C_FIELD(p, void **, 0x88);
-        } else {
-            p = NULL;
-        }
-        fn_801AF724(p,
+        mgr = (void *) lbl_8056FFBC;
+        temp_r31 = M2C_FIELD(mgr, void **, 0xBB4);
+        fn_801AF724((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B00, lbl_80572B04, lbl_80572B04);
         fn_801AF724((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL,
@@ -30797,7 +30792,7 @@ M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
 
 #pragma push
-#pragma peephole off
+#pragma global_optimizer off
 void *fn_8012AB4C(void *arg0) {
 M2C_UNK fn_8018D934();extern const u8 lbl_803BE940[];extern u8 lbl_803FE3B8[];
 const u8 *tbl=lbl_803BE940;
@@ -43441,8 +43436,8 @@ s32 fn_80144264(s32 arg0, void *arg1) {
     }
     fn_8019A248(arg0, base);
     fn_8000D868(arg0 + 0x14, 0);
-    vt = lbl_80401200;
     tail = (u8 *) arg0 + 0x180000;
+    vt = lbl_80401200;
     M2C_FIELD(arg0, void **, 0) = vt;
     M2C_FIELD(arg0, void **, 0x24) = vt + 0x14;
     M2C_FIELD(arg0, void **, 0x34) = arg1;
