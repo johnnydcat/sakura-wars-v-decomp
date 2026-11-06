@@ -3309,7 +3309,7 @@ s32 fn_801532AC(void *arg0) {
     return fn_80153568(arg0, M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x344) * 4, s32 *, 0x1B8)) >= 0;
 }
 
-s32 fn_801532E4(const struct { u8 pad[0x1B8]; void *items[0x63]; s32 index; } *arg0) {
+s32 fn_801532E4(const Items532E4 *arg0) {
     void *obj;
 
     obj = arg0->items[arg0->index];
