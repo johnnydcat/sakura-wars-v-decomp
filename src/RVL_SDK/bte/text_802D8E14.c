@@ -2304,7 +2304,7 @@ void fn_802EB264(s32 arg0) {
 s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,s16*,4)=0; M2C_FIELD(p,s16*,2)=8;
+ M2C_FIELD(p,s16*,2)=8; M2C_FIELD(p,s16*,4)=0;
  a2=a[2]; p[8]=1; a1=a[1]; p[9]=4; a0=a[0]; p[10]=5;
  p[11]=a2;p[12]=a1;p[13]=a0;p[14]=b;p[15]=c;
  fn_802E96E8(p);return 1;
@@ -2319,11 +2319,11 @@ s32 fn_802EB744(void) {
  fn_802E96E8(p);return 1;
 }
 
-#pragma global_optimizer on
+#pragma scheduling on
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 c0,c1,c2,bhi; s32 hi; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,s16*,4)=0; M2C_FIELD(p,s16*,2)=12;
+ M2C_FIELD(p,s16*,2)=12; M2C_FIELD(p,s16*,4)=0;
  hi=a>>8;bhi=b>>8;c2=c[2]; p[8]=3; c1=c[1]; p[9]=4; c0=c[0]; p[10]=9;
  p[11]=a;p[12]=hi;p[13]=b;p[14]=bhi;
  p[15]=c2;p[16]=c1;p[17]=c0;p[18]=d;p[19]=e;
@@ -2450,21 +2450,21 @@ s32 fn_802EC820(BteCommandHeader *p,u32 a) {
 
 #pragma scheduling on
 #pragma global_optimizer on
-u8 fn_802EC8A4(void *p,s16 arg1,s16 arg2,u16 arg3) {
+u8 fn_802EC8A4(BteCommandHeader *p,s16 arg1,s16 arg2,u16 arg3) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
- M2C_FIELD(p,u16*,2)=9;
- M2C_FIELD(p,u16*,4)=0;
- M2C_FIELD(p,u8*,8)=5;
- M2C_FIELD(p,u8*,9)=8;
- M2C_FIELD(p,u8*,10)=6;
- M2C_FIELD(p,u8*,11)=arg1;
- M2C_FIELD(p,u8*,12)=arg1>>8;
- M2C_FIELD(p,u8*,13)=arg2;
- M2C_FIELD(p,u8*,14)=arg2>>8;
- M2C_FIELD(p,u8*,15)=arg3;
- M2C_FIELD(p,u8*,16)=arg3>>8;
+ p->len=9;
+ p->offset=0;
+ p->data[0]=5;
+ p->data[1]=8;
+ p->data[2]=6;
+ p->data[3]=arg1;
+ p->data[4]=arg1>>8;
+ p->data[5]=arg2;
+ p->data[6]=arg2>>8;
+ p->data[7]=arg3;
+ p->data[8]=arg3>>8;
  fn_802E96E8(p);
  return 1;
 }
@@ -2475,6 +2475,7 @@ s32 fn_802EC9DC(void *arg0, s8 arg1) {
     void fn_802E96E8(void *);
     void *p;
 
+#pragma scheduling 750
     p = fn_802D5BC0(2);
     if ((s32) p == 0) {
         return 0;
@@ -2493,6 +2494,7 @@ s32 fn_802EC9DC(void *arg0, s8 arg1) {
     M2C_FIELD(p, u8 *, 0x11) = arg1;
     fn_802E96E8(p);
     return 1;
+#pragma scheduling reset
 }
 
 #pragma push
@@ -2560,20 +2562,22 @@ void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
 s32 fn_802ECFCC(u8 *a, u8 b) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    BteCommandHeader *p = fn_802D5BC0(2);
-    if (!p) return 0;
+    BteCommandHeader *p;
+    u8 *d;
+    if ((p = fn_802D5BC0(2)) == NULL) return 0;
+    d = p->data;
     p->len = 10;
     p->offset = 0;
-    p->data[0] = 0x12;
-    p->data[1] = 0xC;
-    p->data[2] = 7;
-    p->data[3] = a[5];
-    p->data[4] = a[4];
-    p->data[5] = a[3];
-    p->data[6] = a[2];
-    p->data[7] = a[1];
-    p->data[8] = a[0];
-    p->data[9] = b;
+    *d++ = 0x12;
+    *d++ = 0xC;
+    *d++ = 7;
+    *d++ = a[5];
+    *d++ = a[4];
+    *d++ = a[3];
+    *d++ = a[2];
+    *d++ = a[1];
+    *d++ = a[0];
+    *d++ = b;
     fn_802E96E8(p);
     return 1;
 }
@@ -3472,18 +3476,19 @@ M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
  void fn_802FA854();
  void fn_802FAA40();
  extern u8 lbl_804DC788[],lbl_8041F480[];
+ s32 v;
  if(arg0==0) {
   if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,lbl_8041F480,arg1);
   return;
  }
- switch(M2C_FIELD(arg0,u8*,0x68)) {
- case 0: fn_802FA238(); break;
- case 1: fn_802FA3AC(); break;
- case 2: fn_802FA704(); break;
- case 3: fn_802FA548(); break;
- case 4: fn_802FA854(); break;
- case 5: fn_802FAA40(); break;
- default: return;
+ v=M2C_FIELD(arg0,u8*,0x68);
+ switch(v) {
+ case 0: fn_802FA238(); return;
+ case 1: fn_802FA3AC(); return;
+ case 2: fn_802FA704(); return;
+ case 3: fn_802FA548(); return;
+ case 4: fn_802FA854(); return;
+ case 5: fn_802FAA40(); return;
  }
 }
 
