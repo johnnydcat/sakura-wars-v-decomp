@@ -27809,7 +27809,7 @@ void fn_801BD3B4(void *arg0, s32 arg1) {
 #pragma pop
 
 #pragma opt_common_subs off
-typedef struct Flag801BD6F0 { unsigned int high : 9; unsigned int active : 1; unsigned int low : 22; } Flag801BD6F0;
+
 
 void fn_801BD6F0(void *arg0) {
     extern s32 lbl_8056FF68;
