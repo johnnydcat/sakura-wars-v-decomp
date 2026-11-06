@@ -11982,7 +11982,7 @@ fail:
  return 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma cplusplus on
 extern "C" void fn_8019DEB4(void) {
 extern void *lbl_8056FF94;
