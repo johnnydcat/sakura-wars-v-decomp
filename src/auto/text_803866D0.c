@@ -2,6 +2,7 @@
 #include "common.h"
 #pragma push
 #pragma dont_inline off
+#pragma opt_propagation off
 static inline void CopyPosition803932D0(f32 *dst, const f32 *src) {
     f32 z, y, x;
     x = src[0]; y = src[1]; z = src[2];
@@ -1131,10 +1132,12 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
                 b = M2C_FIELD(arg0, f32 *, 0x24);
                 aa = a * a;
                 bb = b * b;
+                a = one / a;
+                b = one / b;
                 M2C_FIELD(arg0, f32 *, 0x28) = aa;
+                M2C_FIELD(arg0, f32 *, 0x20) = a;
+                M2C_FIELD(arg0, f32 *, 0x24) = b;
                 M2C_FIELD(arg0, f32 *, 0x2C) = bb;
-                M2C_FIELD(arg0, f32 *, 0x20) = one / a;
-                M2C_FIELD(arg0, f32 *, 0x24) = one / b;
             }
             M2C_FIELD(arg0, void **, 0x50) = arg1;
             return 1;
@@ -9660,7 +9663,7 @@ f32 fn_8039AE80(u32 arg0) {
 #pragma cplusplus on
 void fn_8039AEA4(void *arg0, u8 *p, s32 size, s64 offset, s32 swap) {
     u32 *words=(u32 *)arg0;
-    u32 base=(u64)(u32)arg0+offset;
+    u32 base=offset+(u64)(u32)arg0;
     s32 displacement;
     s32 index=0;
     while(size>0 && p) {
@@ -10935,11 +10938,11 @@ extern s32 lbl_8056FC00,lbl_8056FC04;
 extern f32 lbl_8056FC08,lbl_80570BC4;
 u32 packed;
 u8 *base=(u8*)lbl_8056E020;
+s32 flag=lbl_8056FC00;
 u8 *state=lbl_8056E4A0;
 Color4b color;
-s32 *view;
-if(lbl_8056FC00) {
-view=lbl_8056E500;
+if(flag) {
+s32 *view=lbl_8056E500;
 if(M2C_FIELD(state,s32*,8)) {
 packed=M2C_FIELD(base,u32*,0xA4);
 color.r=packed;
