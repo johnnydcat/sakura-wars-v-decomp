@@ -17,6 +17,18 @@ struct Obj : ObjBase {
     virtual void slot2();
     virtual void destroy();
 };
+extern "C" void *fn_8000D760(s32);
+extern "C" void *fn_8001167C(u32,s32);
+extern "C" void fn_8001169C(void *);
+extern "C" void fn_800B3E2C(void *,s32);
+extern "C" u32 fn_802158B4(f32);
+extern "C" s32 fn_80083740(void *,s32,s32);
+extern "C" void fn_80083878(s32);
+extern "C" void fn_80083888(s32,s32);
+extern "C" void fn_80083388(void *,s32);
+extern "C" void *fn_80370B34(void *,u32,u32,s32,void *,s32,s32);
+extern "C" void *fn_8036C860(void *,s32,s32,void *);
+extern "C" void fn_803744FC(void *,void *);
 extern "C" void *fn_80082F18(void *arg0, s32 arg1);
 extern "C" void fn_80083314(void *arg0);
 extern "C" M2C_UNK fn_80017824(void *, s32);
