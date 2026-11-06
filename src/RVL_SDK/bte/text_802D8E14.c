@@ -14,15 +14,7 @@ return p;
 }
 
 extern u8 lbl_8041D5C0[];
-#pragma push
-#pragma dont_inline off
-static inline u8 BteStartSecurityEncryption(BteSecurityState *p) {
- s32 fn_802EC0E4(u8,s8);
- if(!(u8)((s32 (*)(u16,s8))fn_802EC0E4)(p->handle,1))return 0;
- p->state=2;
- return 1;
-}
-#pragma pop
+
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
@@ -6273,11 +6265,12 @@ u8 fn_802E8B20(void *arg0) {
  u8 fn_802E8F00(u8*);
  s32 fn_802EC068(u8);
  s32 fn_802EC0E4(u8,s8);
+ s32 result;
  u8 *msg=lbl_8041C240;
  BteSecurityState *p=arg0;
  u8 *link;
  u8 old,origin,flags,service;
- s32 ok,empty,result;
+ s32 ok,empty;
  if(lbl_804D8ED8[0x27C0]>=4) fn_802D87E0((void*)0xD0003,msg+0x8AC,p->requirements,p->flags,p->state);
  if(p->state)return 1;
  if(p->handle==0xFFFF) {
@@ -6305,8 +6298,7 @@ u8 fn_802E8B20(void *arg0) {
  }
  if(!(flags&4) && (((origin=p->origin) && (p->requirements&0x20)) || (!origin && (p->requirements&4))) && p->handle!=0xFFFF) {
   if(lbl_804D8ED8[0x27C0]>=4)fn_802D8780((void*)0xD0003,msg+0x95C);
-  result=((s32 (*)(u16,s8))fn_802EC0E4)(p->handle,1);
-  if(!(u8)result)result=0;
+  if(!(u8)((s32 (*)(u16,s8))fn_802EC0E4)(p->handle,1))result=0;
   else {result=1;p->state=2;}
   if(!result)return 3;
   return 1;
