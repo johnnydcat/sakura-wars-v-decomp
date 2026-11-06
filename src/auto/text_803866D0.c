@@ -2435,9 +2435,9 @@ void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
         oy = nz*m[6] + (nx*m[4] + ny*m[5]);
         oz = nz*m[10] + (nx*m[8] + ny*m[9]);
         dst[0]=dx; dst[1]=dy; dst[2]=dz;
+        dst += 4;
         out[0]=ox; out[1]=oy; out[2]=oz;
         normal += 4;
-        dst += 4;
         out += 4;
     }
     arg0->unk14 = normals;
@@ -9009,15 +9009,14 @@ tex->total=offset;tex->flags=(tex->flags|0x8000)|(format&15);return bytes;
 #pragma use_lmw_stmw reset
 #pragma opt_strength_reduction reset
 
-#pragma opt_strength_reduction reset
+#pragma use_lmw_stmw on
 s32 fn_80399ADC(void *arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_80398D20();
     M2C_UNK fn_80398F60(void *,u32,s32,s32,s32,s32);
     void fn_80382D68(s32,s32);
     u32 x;
     u16 y,z;
-    u32 low;
-    u32 index;
+    u32 index, low;
     u32 bit;
     u8 *data;
     u16 width,height;
@@ -9035,10 +9034,9 @@ s32 fn_80399ADC(void *arg0, s32 arg1, void *arg2) {
     z=__lhbrx(&z,0);
     M2C_FIELD(arg2,u16*,14)=z;
     width=y; height=z; data=(u8*)arg2+16;
-    low=(u8)x; format=(x>>9)&127; bit=(x>>8)&1; flags=128;
+    low=x&0xff; format=(x>>9)&127; bit=(x>>8)&1; flags=128;
     if(x==0x6010) format=0x37;
-    index=format;
-    index-=0x33;
+    index=format-0x33;
     if(index<=3) { data+=fn_80398D20((void*)arg1,index,data); format=(index>>1)+0x31; }
     if(format==0x31) {
         M2C_FIELD(arg0,u8*,0x20)=4; type=0; M2C_FIELD(arg0,u32*,0x14)=8;
@@ -9059,7 +9057,6 @@ error:
     fn_80398F60(arg0,type,(s32)data,width,height,bit);
     return 1;
 }
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
