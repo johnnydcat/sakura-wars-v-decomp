@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041CF28[],lbl_8041CF6C[];
 #pragma push
 #pragma dont_inline off
 static inline u8 *BteEventNameDD51C(u16 event,u8 *msg) {
@@ -4282,10 +4283,10 @@ void fn_802E56E0(u8 *arg0, void *arg1, u8 arg2) {
 s32 fn_8021864C(void*,void*,s32);
 void *memcpy(void*,const void*,u32);
 BteSyncRequest event;
-BteSyncRecord *p;
-u32 i;
 BteSyncRecord *q;
 u16 j;
+BteSyncRecord *p;
+u32 i;
 i=0; p=(BteSyncRecord*)(lbl_804D8ED8+0x1854);
 do {
 u32 state=p->state;
@@ -6932,6 +6933,37 @@ void fn_802EF628(void *arg0) {
     M2C_FIELD(lbl_804DBB98, void (**)(u8, s32, s32, s32), 0x340)
         ((u8) M2C_FIELD(arg0, u32 *, 0x10), 2, p[0xC], 0);
 }
+
+#pragma global_optimizer off
+void fn_802EF774(void *arg0,u8 *arg1,s32 arg2) {
+extern u8 lbl_804DBB98[],lbl_8041D208[];
+u16 fn_802F1310(s32,void*);
+s32 fn_802F185C(u16);
+u8 index=(arg1-lbl_804DBB98)/52;
+u8 *p; u8 *q; u16 handle;
+if(arg2==0 && arg1[0x10]==6) {
+if(lbl_804DBB98[0x401]>=4U) fn_802D8780((void*)0x1e0003,lbl_8041D208+0x180);
+*(u16*)(arg1+0x1a)=0;
+p=lbl_804DBB98+index*52;
+handle=fn_802F1310(0x13,p+1);
+*(u16*)(arg1+0x16)=handle;
+if(!handle) {
+if(lbl_804DBB98[0x401]>=2U) fn_802D8780((void*)0x1e0001,lbl_8041D208+0x1a0);
+if(lbl_804DBB98[0x401]>=4U) fn_802D8780((void*)0x1e0003,lbl_8041D208+0x44);
+if (*(u16*)(p+0x14) || *(u16*)(p+0x16)) { p[0x10]=5; if(*(u16*)(p+0x16)) fn_802F185C(*(u16*)(p+0x16)); if(*(u16*)(p+0x14)) fn_802F185C(*(u16*)(p+0x14)); } else p[0x10]=0;
+M2C_FIELD(lbl_804DBB98,void (**)(u8,s32,s32,s32),0x340)(index,1,0x200,0);
+return;
+}
+arg1[0x10]=2;
+}
+if(arg2 && arg1[0x10]==6) {
+*(u16*)(arg1+0x1a)=15;
+q=lbl_804DBB98+index*52;
+if(lbl_804DBB98[0x401]>=4U) fn_802D8780((void*)0x1e0003,lbl_8041D208+0x44);
+if (*(u16*)(q+0x14) || *(u16*)(q+0x16)) { q[0x10]=5; if(*(u16*)(q+0x16)) fn_802F185C(*(u16*)(q+0x16)); if(*(u16*)(q+0x14)) fn_802F185C(*(u16*)(q+0x14)); } else q[0x10]=0;
+}
+}
+#pragma global_optimizer reset
 
 void fn_802F0790(u32 handle,s32 enabled) {
 extern u8 lbl_804DBB98[];
