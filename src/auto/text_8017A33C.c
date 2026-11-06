@@ -290,7 +290,7 @@ void fn_8017A944(void *arg0) {
             }
             {
                 f32 elapsed = (f32) M2C_FIELD(lbl_8043B210, u32 *, 0) * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
-                amount = (amount / lbl_805732AC) * elapsed;
+                amount = ScaleAmountA944(amount / lbl_805732AC, elapsed);
             }
         }
         if (M2C_FIELD(arg0, s32 *, 0x24) == 0) {
