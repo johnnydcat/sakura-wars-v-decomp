@@ -9247,13 +9247,13 @@ s32 fn_8019773C(void *arg0) {
 void fn_801977C8(void) {
 extern void *lbl_8056FFBC;
 void *mgr;
-s32 n;
+u32 n;
 void **list;
 u32 i;
 mgr=lbl_8056FFBC;
-n=M2C_FIELD(mgr,s32*,0x3B4);
+n=M2C_FIELD(mgr,u32*,0x3B4);
 list=(void **)((u8*)mgr+0x228);
-for(i=0;i<n;i++) M2C_FIELD(list[i],u32*,0xA4)&=~0x01000000;
+for(i=0;i<n;i++) M2C_FIELD(M2C_FIELD((u8*)list+i*4,void**,0),u32*,0xA4)&=~0x01000000;
 }
 #pragma pop
 void fn_801978C4(s32 arg0) {
@@ -21011,6 +21011,10 @@ void fn_801AF258(s32 arg0, s32 arg1) {
             break;
         }
     }
+}
+
+static inline void *GetUnk88Checked(void *mgr) {
+    return mgr != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
 }
 
 #pragma push
