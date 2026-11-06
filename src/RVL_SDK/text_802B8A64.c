@@ -2415,6 +2415,22 @@ void fn_802CCA80(s32 arg0) {
     }
 }
 
+void fn_802CD290(s32 arg0) {
+    void fn_802D33E0(s32, ...);
+    if (lbl_804AA480[0xC]) {
+        u8 value = 0x19;
+        if (arg0 == 0) value = 0x65;
+        lbl_804AA480[0xC] = value;
+    }
+    if (lbl_804AA480[0xD]) {
+        u8 value = 5;
+        if (arg0 == 0) value = 0x65;
+        lbl_804AA480[0xD] = value;
+    }
+    lbl_805703C4 = 0;
+    fn_802D33E0((s32)lbl_80419460, arg0);
+}
+
 void fn_802CD3A0(s32 arg0) {
 void fn_802D33E0(s32,...);
 extern u8 lbl_804AA480[1872];extern char lbl_80419480[];extern s8 lbl_805703C4;
