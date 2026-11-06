@@ -397,6 +397,9 @@ static inline s32 WudTryCmd802C(u8 *p, u32 command, u8 data, void (*callback)(s3
     cmd.callback = callback;
     return WudPush6E80(p + 0x160, cmd);
 }
+static inline s32 WudTryPush802C(u8 *p, WudCommand7200 cmd) {
+    return WudPush6E80(p + 0x160, cmd);
+}
 static inline s32 WudTryWriteByte802C(u8 *p, u8 value, u32 address, void (*callback)(s32, s32)) {
     M2C_UNK memcpy(void*,void*,s32);
     u32 addr;
