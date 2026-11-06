@@ -258,6 +258,11 @@ static inline f32 GetFrameDelta8015(void) {
     return M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
 }
 
+static inline BOOL IsZero8015(f64 value) {
+    extern const f32 lbl_805730C8;
+    return lbl_805730C8 == (f32) value;
+}
+
 static inline f32 GetFrameStep8015(f32 period) {
     extern const f32 lbl_805730D0;
     return lbl_805730D0 / period * GetFrameDelta8015();
@@ -2012,7 +2017,6 @@ void fn_8015C6F0(void *arg0) {
     s32 fn_8014B3B8(void *);
     extern const f32 lbl_805730C8, lbl_805730CC, lbl_805730D0;
     Tween8015 *tw;
-    f32 dt;
     f32 v;
 
     tw = (Tween8015 *) ((u8 *) arg0 + 0x20);
@@ -2050,22 +2054,20 @@ void fn_8015C6F0(void *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x80) != 0) {
         if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x94)) {
-            dt = GetFrameDelta8015();
-            v = M2C_FIELD(arg0, f32 *, 0x84) + lbl_805730D0 / M2C_FIELD(arg0, f32 *, 0x94) * dt;
-            M2C_FIELD(arg0, f32 *, 0x84) = v;
-            if (v < lbl_805730D0) {
-                M2C_FIELD(arg0, f32 *, 0x84) = v + lbl_805730CC;
+            M2C_FIELD(arg0, f32 *, 0x84) += GetFrameStep8015(M2C_FIELD(arg0, f32 *, 0x94));
+            if (M2C_FIELD(arg0, f32 *, 0x84) < lbl_805730D0) {
+                M2C_FIELD(arg0, f32 *, 0x84) += lbl_805730CC;
             }
-            M2C_FIELD(arg0, f32 *, 0x88) = M2C_FIELD(arg0, f32 *, 0x1C) + M2C_FIELD(arg0, f32 *, 0x84);
+            v = M2C_FIELD(arg0, f32 *, 0x84);
+            M2C_FIELD(arg0, f32 *, 0x88) = M2C_FIELD(arg0, f32 *, 0x1C) + v;
         }
         if (lbl_805730C8 != M2C_FIELD(arg0, f32 *, 0x98)) {
-            dt = GetFrameDelta8015();
-            v = M2C_FIELD(arg0, f32 *, 0x8C) + lbl_805730D0 / M2C_FIELD(arg0, f32 *, 0x98) * dt;
-            M2C_FIELD(arg0, f32 *, 0x8C) = v;
-            if (v < lbl_805730D0) {
-                M2C_FIELD(arg0, f32 *, 0x8C) = v + lbl_805730CC;
+            M2C_FIELD(arg0, f32 *, 0x8C) += GetFrameStep8015(M2C_FIELD(arg0, f32 *, 0x98));
+            if (M2C_FIELD(arg0, f32 *, 0x8C) < lbl_805730D0) {
+                M2C_FIELD(arg0, f32 *, 0x8C) += lbl_805730CC;
             }
-            M2C_FIELD(arg0, f32 *, 0x90) = M2C_FIELD(arg0, f32 *, 0x1C) + M2C_FIELD(arg0, f32 *, 0x8C);
+            v = M2C_FIELD(arg0, f32 *, 0x8C);
+            M2C_FIELD(arg0, f32 *, 0x90) = M2C_FIELD(arg0, f32 *, 0x1C) + v;
         }
     }
 }
