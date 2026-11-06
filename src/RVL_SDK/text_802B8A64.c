@@ -971,10 +971,10 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  }
  *reqType=arg1;
  *request=arg2;
- __sthbrx(arg3,value,0);
- __sthbrx(arg4,index,0);
- __sthbrx(arg5,length,0);
  *pad=0;
+ StoreLE16_802B9BA0(value,arg3);
+ StoreLE16_802B9BA0(index,arg4);
+ StoreLE16_802B9BA0(length,arg5);
  M2C_FIELD(vectors,void**,0)=reqType;M2C_FIELD(vectors,u32*,4)=1;
  M2C_FIELD(vectors,void**,8)=request;M2C_FIELD(vectors,u32*,12)=1;
  M2C_FIELD(vectors,void**,16)=value;M2C_FIELD(vectors,u32*,20)=2;
@@ -6112,7 +6112,7 @@ void fn_802CF670(void) {
  s32 SCCheckStatus(void);
  void fn_802CF8E0(void);
  s8 fn_80359300(void);
- void fn_802CEA50(void);
+ s32 fn_802CEA50(void);
  void fn_8034B0C0(void *);
    void fn_802D1BD0(u32, u8 *);
   void fn_802DB8E0(void (*)(void));
