@@ -410,21 +410,55 @@ extern "C" void fn_80160744(void *);
 extern "C" void fn_80161028(void *);
 extern "C" void fn_801610A8(void *);
 extern "C" const f32 lbl_80573108;
+static inline void fn_8015FCAC_step(void *arg0) {
+    DelObj *owned;
+    s32 i;
+
+    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    case 0:
+        owned = M2C_FIELD(arg0, DelObj **, 0x194);
+        if (owned != NULL) {
+            delete owned;
+            M2C_FIELD(arg0, void **, 0x194) = NULL;
+        }
+        M2C_FIELD(arg0, void **, 0x194) = fn_80163DF0(M2C_FIELD(arg0, s32 *, 0x198), 0xC9);
+        fn_8014BEA0(arg0);
+        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x64); i++) {
+            M2C_FIELD(M2C_FIELD(arg0, void ***, 0x60)[i], u32 *, 0xF0) &= ~0x8000;
+        }
+        if (M2C_FIELD(arg0, void **, 0x194) == NULL) {
+            break;
+        }
+        fn_80160744(arg0);
+        M2C_FIELD(arg0, s32 *, 0x4C) = 1;
+        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573108;
+    case 1:
+        if (fn_8014BFF0(arg0) == 0) {
+            break;
+        }
+        M2C_FIELD(arg0, s32 *, 0x4C) = 2;
+    case 2:
+        fn_801610A8(arg0);
+        break;
+    case 3:
+        fn_80161028(arg0);
+        M2C_FIELD(arg0, s32 *, 0x4C) = 4;
+        M2C_FIELD(arg0, f32 *, 0x54) = lbl_80573108;
+    case 4:
+        if (fn_8014BFF0(arg0) != 0) {
+            M2C_FIELD(arg0, s32 *, 0x4C) = 5;
+        }
+        break;
+    }
+}
 static inline BOOL fn_8015FCAC_isDone(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x4C) == 5;
 }
-#pragma opt_common_subs off
 extern "C" void fn_8015FCAC(void *arg0) {
     DelObj *owned;
     s32 i;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
-    }
-    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
-    default:
-        break;
-    case 5:
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || fn_8015FCAC_isDone(arg0)) {
         return;
     }
     switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
@@ -464,7 +498,6 @@ extern "C" void fn_8015FCAC(void *arg0) {
         break;
     }
 }
-#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 void fn_8015FE0C(void *arg0) {
@@ -632,13 +665,16 @@ void fn_80160178(void *arg0, u32 arg1) {
 
 void fn_801605A4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 extern void *lbl_8056FF88; extern void *lbl_8056FFBC;
-s16 rem,rem2,den,n,n2; s32 mode,flag,test; void *p; void *obj; void *other;
-obj=M2C_FIELD(lbl_8056FFBC,void **,0x68);
-if(lbl_8056FF88) other=M2C_FIELD(lbl_8056FF88,void **,0x88); else other=NULL;
+void *g88; void *g; void *obj; void *other; void *p;
+s32 mode,flag,test; s16 den,n,rem,n2,rem2;
+g88=lbl_8056FF88;
+g=lbl_8056FFBC;
+obj=M2C_FIELD(g,void **,0x68);
+if(g88) other=M2C_FIELD(g88,void **,0x88); else other=NULL;
 if(obj && other) {
-if(arg1==0) return;
+switch(arg1) { default: break; case 0: return; }
 mode=M2C_FIELD(obj,s32 *,0x3F8); flag=M2C_FIELD(obj,s32 *,0x3B4);
-if(M2C_FIELD(lbl_8056FFBC,s32 *,0x10)!=0) return;
+if(M2C_FIELD(g,s32 *,0x10)!=0) return;
 if(arg3) { p=M2C_FIELD(other,void **,0x80); if(!p) test=0; else { test=0; if((u32)(M2C_FIELD(p,s32 *,0x4C)-1)<=14) test=1; } if(test) return; }
 den=M2C_FIELD(obj,s16 *,0x7E); n=den; rem=M2C_FIELD(obj,s16 *,0x7C)%den; if(rem) n=rem;
 if((s16)((s16)(M2C_FIELD(obj,s16 *,0x7C)+(den-n))/den)==0) {
