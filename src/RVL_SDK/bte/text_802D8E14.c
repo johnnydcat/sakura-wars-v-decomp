@@ -2016,7 +2016,7 @@ void fn_802E5334(void) {
 
 void fn_802E5B18(s32 arg0) {
     s32 fn_8021864C(void *, void *, s32);
-    void fn_802E5A60(u16);
+    s32 fn_802E5A60(u32);
     extern u8 lbl_804D8ED8[];
     u8 *p;
     u16 i;
@@ -2448,6 +2448,8 @@ s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  fn_802E96E8(p);return 1;
 }
 
+#pragma scheduling on
+#pragma global_optimizer on
 u8 fn_802EC8A4(void *p,s16 arg1,s16 arg2,u16 arg3) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
@@ -2466,7 +2468,8 @@ u8 fn_802EC8A4(void *p,s16 arg1,s16 arg2,u16 arg3) {
  fn_802E96E8(p);
  return 1;
 }
-
+#pragma global_optimizer reset
+#pragma scheduling reset
 s32 fn_802EC9DC(void *arg0, s8 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
