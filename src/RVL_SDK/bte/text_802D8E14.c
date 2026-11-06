@@ -845,6 +845,17 @@ void fn_802DE010(s8 arg0,s32 arg1) {
  p=fn_802D5A20(0x34);
  if(p) {memset(p,0,0x34); M2C_FIELD(p,u16 *,0)=0x170C; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,s8 *,8)=arg0; fn_802D92C0((s32)p);}
 }
+
+void fn_802DE098(void) {
+    s16 *fn_802D5A20(s32);
+    M2C_UNK fn_802D92C0(s32);
+    s16 *p = fn_802D5A20(8);
+    if (p) {
+        *p = 0x170D;
+        fn_802D92C0((s32) p);
+    }
+}
+
 #pragma pop
 
 #pragma global_optimizer off
