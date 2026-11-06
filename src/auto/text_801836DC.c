@@ -24147,7 +24147,7 @@ extern "C" s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3) {
     struct V4 n1, n2, cs, cd, rsub, rscale, radd, rs1, rs2;
     f32 f30, f29, f31, f1;
     f32 h, g, f, e, d, c, b, a;
-    f32 lo, hi, z;
+    f32 lo, hi, z, y;
     s32 ctx;
     u8 *r30;
     void *m;
@@ -24213,8 +24213,9 @@ extern "C" s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3) {
             fn_801C8D28(arg1);
             z = lbl_80573748 * (M2C_FIELD(arg1, f32 *, 0x280) + M2C_FIELD(arg1, f32 *, 0x290));
             hi = M2C_FIELD(arg1, f32 *, 0x27C) > M2C_FIELD(arg1, f32 *, 0x28C) ? M2C_FIELD(arg1, f32 *, 0x27C) : M2C_FIELD(arg1, f32 *, 0x28C);
+            y = M2C_FIELD(arg1, f32 *, 0x298) + hi;
+            bot.y = y;
             bot.z = z;
-            bot.y = M2C_FIELD(arg1, f32 *, 0x298) + hi;
             bot.x = lbl_80573748 * (M2C_FIELD(arg1, f32 *, 0x278) + M2C_FIELD(arg1, f32 *, 0x288));
             bot.w = lbl_80573734;
             if (M2C_FIELD(arg0, f32 *, 0xC0) - bot.y > M2C_FIELD(arg0, f32 *, 0x3AC)) goto end;
@@ -25223,32 +25224,31 @@ extern const f32 lbl_80573778,lbl_8057377C,lbl_80573780,lbl_80573784,lbl_8057378
     struct V4 v108;
     struct V4 vF8;
     struct V4 vE8;
+    f32 temp_f31,temp_f30,temp_f29,temp_f28;
     f32 temp_f1;
     f32 temp_f1_2;
     f32 temp_f1_3;
     f32 temp_f1_4;
-    f32 temp_f26;
     f32 temp_f26_2;
     f32 temp_f27;
+    f32 temp_f26;
     f32 temp_f27_2;
-    f32 temp_f28;
-    f32 temp_f29;
     f32 temp_f2;
     f32 temp_f2_2;
     f32 temp_f2_3;
-    f32 temp_f30;
-    f32 temp_f31;
     f32 temp_f3;
     f32 temp_f3_2;
     f32 temp_f3_3;
     f32 temp_f4;
     f32 var_f26;
+    u32 var_r31;
     s32 var_r30;
+    void *var_r29;
+    void *var_r28;
     s32 var_r4;
     s32 var_r4_2;
     s32 var_r4_3;
     s32 var_r4_4;
-    u32 var_r31;
     void *temp_r3;
     void *temp_r3_2;
     void *temp_r3_3;
@@ -25256,8 +25256,6 @@ extern const f32 lbl_80573778,lbl_8057377C,lbl_80573780,lbl_80573784,lbl_8057378
     void *temp_r3_5;
     void *temp_r3_6;
     void *temp_r5;
-    void *var_r28;
-    void *var_r29;
 
     v248.x = M2C_FIELD(arg2,f32*,0x0);
     v248.y = M2C_FIELD(arg2,f32*,0x4);
@@ -25266,13 +25264,7 @@ extern const f32 lbl_80573778,lbl_8057377C,lbl_80573780,lbl_80573784,lbl_8057378
     var_r29 = 0;
     v248.w = M2C_FIELD(arg2,f32*,0xC);
     fn_803A1100((struct Quat*)&v238,(struct Quat*)&v248);
-    temp_f3 = M2C_FIELD(arg3,f32*,0x0);
-    temp_f2 = M2C_FIELD(arg3,f32*,0x4);
-    temp_f1 = M2C_FIELD(arg3,f32*,0x8);
-    v228.x = temp_f3;
-    v228.y = temp_f2;
-    v228.z = temp_f1;
-    v228.w = M2C_FIELD(arg3,f32*,0xC);
+    V4_CopyFloats(&v228,(struct V4*)arg3);
     v198 = V4_Add(arg3, &v248);
 
 
@@ -25312,9 +25304,11 @@ loop_4:
         v258.x += v248.x;
         v258.y += v248.y;
         v258.z += v248.z;
-    } else if ((fn_801C113C(arg0) == 0) && (temp_r3_2 = M2C_FIELD(var_r28,void**,0x78), (((M2C_FIELD(temp_r3_2,u32*,0x78) & 1) == 0) == 0)) && ((s16) M2C_FIELD(temp_r3_2,s16*,0x82) >= 0) && (temp_r3_3 = (void*)fn_8019F284((u8*)lbl_8056FFBC + 0x64,M2C_FIELD(temp_r3_2,s16*,0x82)), var_r29 = temp_r3_3, ((temp_r3_3 == 0) == 0)) && !(M2C_FIELD(temp_r3_3,u32*,0xAC) & 0x80) && ((u32) M2C_FIELD(M2C_FIELD(temp_r3_3,void**,0x8C),u32*,4) != (u32) temp_r3_3) && (M2C_FIELD(temp_r3_3,u32*,0xAC) = (s32) (M2C_FIELD(temp_r3_3,u32*,0xAC) | 0x80), temp_f3_2 = M2C_FIELD(temp_r3_3,f32*,0x24C), temp_f1_2 = M2C_FIELD(temp_r3_3,f32*,0x244), temp_f2_2 = temp_f3_2 - v218.z, v1E8.y = temp_f28, v1E8.z = temp_f2_2, v1E8.x = temp_f1_2 - v218.x, v1E8.w = temp_f29, temp_f27 = M2C_FIELD(temp_r3_3,f32*,0x264), temp_f26 = M2C_FIELD(arg0,f32*,0x264), temp_f26_2 = (temp_f26 + temp_f27) - fn_803A1194((struct Quat*)&v1E8), fn_803A1100((struct Quat*)&v1E8,(struct Quat*)&v1E8), ((temp_f26_2 < temp_f28) == 0))) {
+    } else if (Actor_IsZero(arg0) && (temp_r3_2 = M2C_FIELD(var_r28,void**,0x78), (((M2C_FIELD(temp_r3_2,u32*,0x78) & 1) == 0) == 0)) && ((s16) M2C_FIELD(temp_r3_2,s16*,0x82) >= 0) && (temp_r3_3 = (void*)fn_8019F284((u8*)lbl_8056FFBC + 0x64,M2C_FIELD(temp_r3_2,s16*,0x82)), var_r29 = temp_r3_3, ((temp_r3_3 == 0) == 0)) && !(M2C_FIELD(temp_r3_3,u32*,0xAC) & 0x80) && ((u32) M2C_FIELD(M2C_FIELD(temp_r3_3,void**,0x8C),u32*,4) != (u32) temp_r3_3) && (M2C_FIELD(temp_r3_3,u32*,0xAC) = (s32) (M2C_FIELD(temp_r3_3,u32*,0xAC) | 0x80), temp_f3_2 = M2C_FIELD(temp_r3_3,f32*,0x24C), temp_f1_2 = M2C_FIELD(temp_r3_3,f32*,0x244), temp_f2_2 = temp_f3_2 - v218.z, v1E8.y = temp_f28, v1E8.z = temp_f2_2, v1E8.x = temp_f1_2 - v218.x, v1E8.w = temp_f29, temp_f27 = M2C_FIELD(temp_r3_3,f32*,0x264), temp_f26 = M2C_FIELD(arg0,f32*,0x264), temp_f26_2 = (temp_f26 + temp_f27) - fn_803A1194((struct Quat*)&v1E8), fn_803A1100((struct Quat*)&v1E8,(struct Quat*)&v1E8), 1)) {
+        if(temp_f26_2 < temp_f28)goto block_19;
         temp_r5 = M2C_FIELD(var_r29,void**,0x238);
-    v1D8 = V4_Scale(&v1E8, temp_f26_2 * M2C_FIELD(temp_r5,f32*,0x2EC) * temp_f30);
+    temp_f26_2 *= M2C_FIELD(temp_r5,f32*,0x2EC);temp_f26_2 *= temp_f30;
+    v1D8 = V4_Scale(&v1E8,temp_f26_2);
 
 
 
@@ -25442,7 +25436,7 @@ block_19:
         v258.x += v208.x;
         v258.y += v208.y;
         v258.z += v208.z;
-        if ((var_r29 == 0) || (M2C_FIELD(arg0,u32*,0xAC) & 0x80) || (v268[0].x = v218.x, v268[0].z = v218.z, v268[0].w = v218.w, v268[1].x = v248.x, v268[1].z = v248.z, v268[1].w = v248.w, v268[0].y = temp_f28, v268[1].y = temp_f28, fn_801C8D28(var_r29), v1C8.x = M2C_FIELD(var_r29,f32*,0x268), v1C8.y = M2C_FIELD(var_r29,f32*,0x26C), v1C8.z = M2C_FIELD(var_r29,f32*,0x270), v1C8.w = M2C_FIELD(var_r29,f32*,0x274), v1C8.y = temp_f28, ((fn_80377790(&v1C8, &v268[0], 0) < M2C_FIELD(var_r29,f32*,0x264)) == 0))) {
+        if ((var_r29 == 0) || (M2C_FIELD(arg0,u32*,0xAC) & 0x80) || (v268[0].x = v218.x, v268[0].z = v218.z, v268[0].w = v218.w, v268[1].x = v248.x, v268[1].z = v248.z, v268[1].w = v248.w, v268[0].y = temp_f28, v268[1].y = temp_f28, fn_801C8D28(var_r29), v1C8.x = M2C_FIELD(var_r29,f32*,0x268), v1C8.y = M2C_FIELD(var_r29,f32*,0x26C), v1C8.z = M2C_FIELD(var_r29,f32*,0x270), v1C8.w = M2C_FIELD(var_r29,f32*,0x274), v1C8.y = temp_f28, fn_80377790(&v1C8, &v268[0], 0) >= M2C_FIELD(var_r29,f32*,0x264))) {
     v1B8 = V4_Sub(&v248, &v208);
 
 
