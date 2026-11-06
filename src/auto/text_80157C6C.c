@@ -1464,7 +1464,6 @@ void fn_8015B170(void *arg0, s32 arg1) {
 
 void fn_8015B1E0(void *arg0, s32 arg1) {
     s32 fn_801C0B18(s32);
-    M2C_UNK fn_8015A0F0(void *, s32, s32, f32);
     s32 fn_8015B594(const void *);
     M2C_UNK fn_8014807C(void *, s32);
     extern const f32 lbl_80573058, lbl_8057305C, lbl_80573060;
