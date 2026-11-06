@@ -3899,13 +3899,15 @@ extern "C" void fn_8018EE94(void *arg0) {
     if (inactive) {
         ready = Actor_fn_801C113C_Is1(M2C_FIELD(arg0, void **, 0x4C));
         if (ready) {
+            u8 *src;
             q = M2C_FIELD(lbl_8056FFBC, u8 **, 0xBB4);
             obj = M2C_FIELD(q, u8 **, 0x46C) != NULL ? M2C_FIELD(q, u8 **, 0x46C) : q;
             fn_801C8D28(obj);
+            src = obj + 0x150;
             if (M2C_FIELD(obj, s32 *, 0x184) != 0) {
-                fn_8039E2A8((s32)(M2C_FIELD(arg0, u8 **, 0x4C) + 0x150), (s32)(obj + 0x150), M2C_FIELD(obj, void **, 0x184));
+                fn_8039E2A8((s32)(M2C_FIELD(arg0, u8 **, 0x4C) + 0x150), (s32)src, M2C_FIELD(obj, void **, 0x184));
             } else {
-                fn_8039E270(M2C_FIELD(arg0, u8 **, 0x4C) + 0x150, obj + 0x150);
+                fn_8039E270(M2C_FIELD(arg0, u8 **, 0x4C) + 0x150, src);
             }
             if (M2C_FIELD(arg0, void **, 0x80) == NULL || M2C_FIELD(M2C_FIELD(arg0, void **, 0x80), s32 *, 4) != 0) {
                 u8 *m = M2C_FIELD(obj, u8 **, 0x238);
@@ -5682,7 +5684,6 @@ extern "C" void fn_801974BC(void *arg0) {
     void *mgr;
     u8 *p;
     s32 state;
-    s32 zero;
 
     fn_801977C8();
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x10, 0, -1);
@@ -5692,10 +5693,9 @@ extern "C" void fn_801974BC(void *arg0) {
     if (M2C_FIELD(arg0, void **, 0x68) != NULL) {
         ((ActorVt *) M2C_FIELD(arg0, void **, 0x68))->v03();
     }
-    zero = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = zero;
-    M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) = 0;
-    M2C_FIELD(lbl_8056FFBC, u32 *, 0xD40) = 0;
+    M2C_FIELD(arg0, void **, 0x68) = NULL;
+    M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) = 0U;
+    M2C_FIELD(lbl_8056FFBC, u32 *, 0xD40) = 0U;
     fn_801B8538(M2C_FIELD(arg0, s32 *, 0x4C));
     n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
