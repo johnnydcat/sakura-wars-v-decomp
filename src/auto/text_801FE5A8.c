@@ -6,6 +6,14 @@ extern u8 lbl_8043B948[16];
 extern char lbl_803C8DD8[];
 #pragma cplusplus on
 struct VChild { u8 pad[0x10]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual u64 get(); };
+struct VCtrl801FED8C {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14();
+    virtual u64 get();
+};
 extern "C" M2C_UNK fn_80017824(void*,M2C_UNK);
 extern "C" M2C_UNK fn_80017884(void*);
 extern "C" s32 fn_800B4718(u64*);
