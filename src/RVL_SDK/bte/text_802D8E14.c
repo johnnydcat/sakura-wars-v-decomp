@@ -3530,7 +3530,7 @@ void fn_802E73F8(s8 arg0) {
 }
 void fn_802E7414(void) {
  void fn_802ED2AC(s32);
- void fn_802ED320(s32);
+ s32 fn_802ED320(s32);
  extern u8 lbl_804D8ED8[];
  if(lbl_804D8ED8[0x1978]==3) { fn_802ED2AC(1); fn_802ED320(1); }
 }
