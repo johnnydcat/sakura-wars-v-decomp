@@ -184,6 +184,78 @@ success=0;fn_8009429C(arg0,&success);return;
 }
 }
 
+#pragma cplusplus on
+extern "C" void fn_802137F0(void *arg0) {
+void *fn_800D9724(void);s32 fn_800D9760(void);void *fn_8001787C(s32);
+s32 fn_8000FD20(void);void *fn_800C015C(void*,void*,s32,s32);
+void fn_800C01F0(void*,u32,f32,f32,f32);void fn_800BF478(void*,s32);void fn_800BF484(void*);s32 fn_800BF544(void*);void fn_800BF4E8(void*);
+void fn_800106B8(u8);s32 fn_80095D1C(s32);u8 *fn_800A8C9C(u8*,s32,s32);u8 *fn_800A8D38(u8*,s32,s32,s32);
+void fn_8007160C(s32,void*);s32 fn_801D3478(s32,u8*,s32);
+s32 fn_800A6B18(void);s32 fn_800A3438(s32,void*);s32 fn_800A6B60(void);s32 fn_800A440C(s32,void*);
+void fn_803AD26C(SaveWord137F0*);void fn_803AD31C(SaveWord137F0*,void*);
+u64 fn_803AD6E0(SaveWord137F0*,char*,s32);void *fn_80095D08(void);
+void fn_8009497C(void*,void*,s32,void*);void fn_80094904(void*,void*,u32);void fn_8009429C(void*,s32*);
+void fn_8037D0E8(void*,s32);s32 strlen(const char*);void *fn_803ACD98(void**,char*,s32,s32);
+extern const f32 lbl_80574A5C,lbl_80574A60;extern char lbl_803C96B0[];
+SaveWord137F0 word,temp,copy,assigned; s32 success,error;void *param;
+u8 *data,*chunk;void *p; s32 manager,other;void *owner;char *name; s32 len;
+switch(M2C_FIELD(arg0,s32*,0x58)){
+case 0:
+M2C_FIELD(arg0,void**,0x94)=fn_800D9724();M2C_FIELD(arg0,s32*,0x98)=fn_800D9760();M2C_FIELD(arg0,s32*,0x9c)=0;
+p=fn_8001787C(0x94);if(p)p=fn_800C015C(p,arg0,fn_8000FD20(),0xfffe);
+M2C_FIELD(arg0,void**,0xa0)=p;fn_800C01F0(p,0xff000000,lbl_80574A5C,lbl_80574A5C,lbl_80574A60);
+fn_800BF478(M2C_FIELD(arg0,void**,0xa0),1);fn_800BF484(M2C_FIELD(arg0,void**,0xa0));M2C_FIELD(arg0,s32*,0x58)++;
+case 1:
+if(fn_800BF544(M2C_FIELD(arg0,void**,0xa0)))break;
+data=M2C_FIELD(arg0,u8**,0x94);data+=swapSaveWord(M2C_FIELD(data,u32*,8));chunk=data+0x10;
+fn_800106B8(data[4]);manager=fn_80095D1C(0x114);fn_8007160C(manager,fn_800A8C9C(chunk,0x4d4c4f47,0));
+other=fn_80095D1C(0x100d);
+fn_801D3478(other,fn_800A8D38(chunk,0x41504943,0,0),2);
+fn_801D3478(other,fn_800A8D38(chunk,0x41504943,1,0),0);M2C_FIELD(arg0,s32*,0x58)++;break;
+case 2:
+if(M2C_FIELD(fn_80095D1C(0x100d),u32*,4)&0x80000000)break;
+data=M2C_FIELD(arg0,u8**,0x94);chunk=data+swapSaveWord(M2C_FIELD(data,u32*,8))+0x10;
+p=fn_800A8C9C(chunk,0x53504552,0);if(!fn_800A3438(fn_800A6B18(),p))goto failed;
+data=M2C_FIELD(arg0,u8**,0x94);chunk=data+swapSaveWord(M2C_FIELD(data,u32*,8))+0x10;
+fn_803AD26C(&word);fn_803AD31C(&word,fn_800A8C9C(chunk,0x4748534c,0));
+temp.value=fn_803AD6E0(&word,lbl_803C96B0+0x14,0);word=temp;copy=word;
+owner=fn_80095D08();M2C_FIELD(owner,SaveWord137F0*,0x88)=copy;
+assigned=copy;param=(u8*)owner+0x88;fn_8009497C(arg0,owner,3,&param);M2C_FIELD(arg0,s32*,0x58)++;break;
+case 3:
+data=M2C_FIELD(arg0,u8**,0x94);chunk=data+swapSaveWord(M2C_FIELD(data,u32*,8))+0x10;
+owner=(void*)fn_800A6B60();M2C_FIELD(owner,u32*,4)|=0x8000;
+p=fn_800A8C9C(chunk,0x53535645,0);if(!fn_800A440C(fn_800A6B60(),p))goto recover;
+fn_800BF4E8(M2C_FIELD(arg0,void**,0xa0));M2C_FIELD(arg0,s32*,0x58)++;break;
+case 4:
+if(fn_800BF544(M2C_FIELD(arg0,void**,0xa0)))break;
+{void *child=M2C_FIELD(arg0,void**,0xa0);if(child){
+
+((VChild*)child)->destroy();
+
+M2C_FIELD(arg0,void**,0xa0)=0;}}
+M2C_FIELD(arg0,s32*,0x58)++;
+case 5:
+success=0;fn_8009429C(arg0,&success);break;
+case 10:
+recover:
+M2C_FIELD(arg0,s32*,0x58)=10;
+{void *child=M2C_FIELD(arg0,void**,0xa0);if(child){
+
+((VChild*)child)->destroy();
+
+M2C_FIELD(arg0,void**,0xa0)=0;}}
+owner=(void*)fn_80095D1C(0x1000);name=lbl_803C96B0+0x1c;
+p=M2C_FIELD(owner,void**,0xbc);if(p&&--M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);
+if(name&&*name){len=strlen(name);if(!name||len<=0)p=0;else p=fn_803ACD98((void**)((u8*)owner+0xbc),name,len,0);M2C_FIELD(owner,void**,0xbc)=p;}
+else M2C_FIELD(owner,void**,0xbc)=0;
+fn_80094904(arg0,owner,0x10001000);M2C_FIELD(arg0,s32*,0x58)++;break;
+case 11:
+failed:
+M2C_FIELD(arg0,s32*,0x58)=11;error=-1;fn_8009429C(arg0,&error);break;
+}
+}
+#pragma cplusplus off
+
 #pragma global_optimizer off
 s32 fn_80213CA4(void *arg0, s32 arg1) {
 s32 fn_800A6B18();
