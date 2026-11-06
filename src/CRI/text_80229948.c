@@ -9216,6 +9216,7 @@ fn_80244D70();
 return M2C_FIELD(arg0,s32*,0x18);
 }
 
+#pragma global_optimizer reset
 void fn_80241410(void *arg0) {
     extern s32 lbl_8045AB98[];
     extern s32 lbl_8045AB9C[];
