@@ -288,6 +288,7 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     }
     fn_803AD01C(&it, 0);
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
