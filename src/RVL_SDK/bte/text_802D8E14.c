@@ -6235,7 +6235,7 @@ void fn_802F9050(u32 arg0,s32 arg1) {
  }
  if(arg1) fn_802F1900(arg0);
  if(!p) {
- if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,"RFCOMM_DisconnectInd LCID:0x%x",arg0);
+ if(lbl_804DC788[0x414]>=2U) fn_802D87A0((void*)0x90001,lbl_8041F130,arg0);
  } else fn_802F9564((s32)p,14,0);
 }
 #pragma global_optimizer reset
