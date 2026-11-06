@@ -3899,10 +3899,12 @@ s32 fn_800A9A78(void *arg0, s32 arg1) {
     SumEntry *entry;
     s32 i;
     s32 sum;
+    s32 value;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
-        sum += entry->items[i].value;
+        value = entry->items[i].value;
+        sum += value;
     }
     return sum;
 }
@@ -23617,7 +23619,6 @@ lbl_8056FEB4=(void *)p;
 M2C_FIELD(p,u32 *,4)|=0x80000000;
 }
 }
-#pragma global_optimizer reset
 #pragma cplusplus reset
 
 void fn_800D63C0(s32 arg0) {
