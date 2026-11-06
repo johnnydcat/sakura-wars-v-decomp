@@ -39,13 +39,13 @@ for(;;) {
  if(fn_8021C64C(name,(s8*)entry+4,length)==0){found=*(void**)((u32)(i*16)+(u32)(base+0x150));break;}
  i++;entry+=16;if(i>=32){found=0;break;}
 }
-if(found) return result;
+if(found) return registered;
 slot=CriFindEmptyRegistration(base+0x150);
 if(slot==32) return 0;
 entry=base+0x150+slot*16;
-M2C_FIELD(entry,void**,0)=result;
+M2C_FIELD(entry,void**,0)=registered;
 memcpy(entry+4,name,strlen((s8*)name)+1);
-return result;
+return registered;
 }
 
 typedef struct CriInitConstants519EC { u8 table[84]; u8 pad[0x31C-84]; f32 bias, scale; } CriInitConstants519EC;
@@ -4513,7 +4513,7 @@ void fn_80233AB4(void *arg0) {
 #pragma global_optimizer on
 s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  u32 tag,rawSize,kind,raw32;
- u16 raw16,exponent,mantissa;
+ u16 mantissa,raw16,exponent;
  s32 size;
  u8 *p,*end,*result;
  s32 haveCommon,haveSound;
@@ -4534,7 +4534,7 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  raw32=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((raw32<<24)|((raw32<<8)&0xFF0000)) | ((raw32>>24)|((raw32>>8)&0xFF00)));
  raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
  exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
- *arg1=(s32)__rlwimi((mantissa<<8)&0xFF00,mantissa,24,24,31)>>(0x400E - __rlwimi((exponent<<8)&0xFF00,exponent,24,24,31));
+ *arg1=(s32)(((mantissa>>8)&0xFF)|((mantissa<<8)&0xFF00))>>(0x400E - (((exponent>>8)&0xFF)|((exponent<<8)&0xFF00)));
  haveCommon=1;
  if(haveSound)return (s32)result;
  }
