@@ -5165,6 +5165,8 @@ void fn_802EA91C(u32 arg0, u8 *arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma global_optimizer off
+#pragma optimization_level 4
+#pragma optimize_for_size off
 void fn_802EAA58(u32 arg0,u16 *arg1) {
  void *fn_802D6360(void *);
  M2C_UNK fn_802D5CB0(s32);
@@ -9535,9 +9537,8 @@ case 2:
 fn_802F7EFC(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));
 fn_802FD418(arg0);break;
 case 3: {
-u8 dlci=M2C_FIELD(arg0,u8*,0xd);
-M2C_FIELD(arg0,u8*,0x68)=0;
-fn_802FB924(M2C_FIELD(arg0,void**,0x6c),dlci);
+((BteRfcommPort*)arg0)->state=0;
+fn_802FB924(((BteRfcommPort*)arg0)->connection,((BteRfcommPort*)arg0)->dlci);
 fn_802F7EFC(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));break;
 }
 case 4:fn_802F809C(M2C_FIELD(arg0,void**,0x6c),M2C_FIELD(arg0,u8*,0xd));break;
@@ -11669,6 +11670,7 @@ M2C_FIELD(lbl_804D8ED8,void (**)(void *),0x62C)=0;
 }
 }
 
+#pragma global_optimizer off
 s32 fn_802DF548(void *arg0,u16 *arg1) {
 void *fn_802E2214(void); s32 fn_802ECA8C(s32,u16); s32 fn_8021864C(void*,void*,s32);
 extern u8 lbl_8041B670[];
@@ -11686,7 +11688,6 @@ found:
 if(p) return (u8)fn_802ECA8C(M2C_FIELD(p,u16*,0),*arg1)?1:3;
 return 7;
 }
-
 void fn_802DEA70(u8 *arg0) {
  extern u8 lbl_804D8CA8[];
  M2C_UNK memset(void *,s32,s32);
