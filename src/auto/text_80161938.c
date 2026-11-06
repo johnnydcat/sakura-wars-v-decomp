@@ -160,17 +160,6 @@ typedef struct {
     s32 type;
 } Variant;
 
-M2C_UNK fn_800A6B68(void *,s32,s32);
-M2C_UNK fn_8037D0E8(void *,M2C_UNK);
-static inline s32 GetScriptInt9C08(s32 id) {
-Variant v; void *obj; s32 value,count;
-fn_800A6B68(&v,1,id);
-if(v.type==0) value=v.value.i;
-else if(v.type==1) value=(s32)v.value.f;
-else value=0;
-if(&v.obj!=NULL) { obj=v.obj; if(obj) {count=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=count;if(count==0) fn_8037D0E8(obj,0);} }
-return value;
-}
 
 typedef struct { s32 f0; s32 f4; s32 count; } Ref77540;
 typedef struct { s32 f0; Ref77540 *ptr; s32 f8; s32 fC; void *f10; } Tmp77540;
@@ -4030,11 +4019,10 @@ QuatA040 out1,out2,q,scaled,sum,conj,t1,t2;
 u8 *entry;
 void *state,*data;
 void *manager;
-void *lookup;
-u8 *check;
 s32 active;
 u32 index;
-f32 zero,one;
+void *lookup;
+f32 one,zero;
 manager=lbl_8056FFBC;
 data=M2C_FIELD(manager,void**,0x50);
 if(data)entry=M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C;else entry=NULL;
@@ -4043,9 +4031,9 @@ fn_8039E28C(matrix);
 fn_8039E544(matrix,entry+0x11C);
 index=M2C_FIELD(lbl_8056FF68,u32*,8);
 if(M2C_FIELD(state,u32*,0x454)==index) {
-data=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-if(data)check=M2C_FIELD(data,u8**,0x20)+index*0x17C;else check=NULL;
-active=check?M2C_FIELD(check,s32*,0):0;
+lookup=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+if(lookup)lookup=M2C_FIELD(lookup,u8**,0x20)+index*0x17C;else lookup=NULL;
+active=lookup?M2C_FIELD(lookup,s32*,0):0;
 if(active) {
 M2C_FIELD(arg0,f32*,0x88)=M2C_FIELD(state,f32*,0x444);
 M2C_FIELD(arg0,f32*,0x8C)=M2C_FIELD(state,f32*,0x448);
@@ -5111,7 +5099,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  void fn_80175BA8(void*,u32);
  M2C_UNK fn_801757AC(void*);
  extern const u8 lbl_803C1220[];
- s32 alloc, value, size, k;
+ s32 alloc, value, size;
  void *obj, *obj2, *entry, *entry2;
  u32 j, i2, i, j2;
  s32 dataoff,itemoff,itemoff2,off,slot,slot2,off2;
@@ -5123,11 +5111,10 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(arg0,s32*,0x114)=alloc;
  if(!alloc) goto fail;
  fn_8037EEDC(alloc,0,size);
- i=0; off=0; slot=0;
- for(;i<count;off+=0x17C,slot+=8,i++) {
+ for(i=0;i<count;i++) {
  module=M2C_FIELD(lbl_8056FFBC,void**,0x50);
- res=module ? (u8*)M2C_FIELD(module,void**,0x20)+off : NULL;
- entry=(u8*)M2C_FIELD(arg0,void**,0x114)+slot;
+ res=module ? (u8*)M2C_FIELD(module,void**,0x20)+i*0x17C : NULL;
+ entry=(u8*)M2C_FIELD(arg0,void**,0x114)+i*8;
  M2C_FIELD(entry,u32*,4)=M2C_FIELD(res,u32*,0x108);
  M2C_FIELD(entry,s32*,0)=0;
  if(M2C_FIELD(entry,u32*,4)) {
@@ -5142,7 +5129,10 @@ s32 fn_80175520(void *arg0, void *arg1) {
  obj=M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff);
  data=(u8*)M2C_FIELD(res,void**,0x104)+dataoff;
  M2C_FIELD(obj,s32*,0)=0;
- for(k=0;k<4;k++) ((s32*)((u8*)obj+0x8C))[k]=((s32*)data)[k];
+ M2C_FIELD(obj,s32*,0x8C)=M2C_FIELD(data,s32*,0);
+ M2C_FIELD(obj,s32*,0x90)=M2C_FIELD(data,s32*,4);
+ M2C_FIELD(obj,s32*,0x94)=M2C_FIELD(data,s32*,8);
+ M2C_FIELD(obj,s32*,0x98)=M2C_FIELD(data,s32*,12);
  }
  }
  }
