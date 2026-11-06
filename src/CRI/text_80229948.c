@@ -32414,6 +32414,30 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 
 
 #pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
+ typedef struct { s32 v[8]; } Blk20;
+ void fn_8027F824(s32 *, s32 *, s32 *);
+ Blk20 tmp;
+ s32 t, n;
+ s32 flag;
+ flag = 0;
+ tmp = *(Blk20 *)&src[1];
+ switch (M2C_FIELD(M2C_FIELD(self, u8 **, 0x2068), s32 *, 4)) {
+ case 2: flag = 1; break;
+ case 3: flag = 1; break;
+ }
+ if (flag == 0 && M2C_FIELD(self, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
+ fn_8027F824(tmp.v, &t, &n);
+ *(Blk20 *)&dst[1] = tmp;
+ dst[9] = t - base[9];
+ dst[10] = n;
+ dst[0] = 1;
+}
+#pragma pop
+
+#pragma push
 #pragma opt_propagation off
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
