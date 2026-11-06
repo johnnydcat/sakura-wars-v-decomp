@@ -380,6 +380,13 @@ void fn_802D8F08(s32 arg0) {
     lbl_804D8A38[33] = arg0;
 }
 
+void fn_802D928C(void) {
+void fn_802D93CC(void *);
+extern s32 lbl_804D8A38[104];
+u8 *p=(u8 *)lbl_804D8A38;
+if((s32)p[0x7C]==0) fn_802D93CC(p+0x68);
+}
+
 void fn_802D92AC(u8 arg0, s32 arg1) {
     extern s32 lbl_804D8A38[104];
 
