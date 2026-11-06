@@ -1631,8 +1631,11 @@ void fn_802DB890(void) {
  void fn_802DB88C(void);
  void fn_802E12DC(u32);
  void *p;
- *((u8*)&lbl_804D8A38[31] + 2)=1;
- p=fn_802D5BC0(2);
+ s32 *base = lbl_804D8A38;
+ u8 v = 1;
+ p = (void*)2;
+ ((u8*)base)[0x7E]=v;
+ p=fn_802D5BC0((s32)p);
  if(p)fn_802ED1F4(p,0);
  fn_802E12DC((u32)fn_802DB88C);
 }
@@ -2776,7 +2779,7 @@ void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,con
 
 #pragma dont_inline on
 #pragma scheduling on
-void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s32 p=(s32)fn_802D5A20(8);if(p!=0){memset((void*)p,0,8);*(u16*)p=0x170E;fn_802D92C0(p);}}
+void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p;if((p=fn_802D5A20(8))!=NULL){memset(p,0,8);*p=0x170E;fn_802D92C0((s32)p);}}
 
 #pragma global_optimizer off
 void fn_802DE3E0(void *obj, s32 arg1, void *data) {
@@ -12777,7 +12780,7 @@ void fn_802F9548(void *arg0, u16 arg1) {
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer on
-#pragma optimization_level 4
+#pragma optimization_level 3
 #pragma switch_tables on
 M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     void fn_802F95A8(void *, s32, u8 *);
