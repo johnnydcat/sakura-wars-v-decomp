@@ -8,6 +8,15 @@ static inline void MenuSetFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)|=mas
 static inline void MenuClearFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)&=~mask; }
 #pragma pop
 void DCFlushRange(void *, u32);
+#pragma cplusplus on
+struct VObj10_800B14F4 {
+    u8 pad[0x10];
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+};
+#pragma cplusplus reset
 static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(src,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(src,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
 M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800C91EC(void*);void fn_800C9264(void*,s32*,s32*);void fn_800C9520(void*);void fn_800C95B0(void*);void fn_800C93A0(void*);void fn_800C9640(void*);void fn_800C9A94(void*);void fn_800C9B68(void*);void fn_800C9C98(void*);
@@ -3896,13 +3905,13 @@ typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
 #pragma opt_common_subs off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
-    s32 *entry;
+    SumEntry *entry;
     s32 i;
     s32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
-    for (i = 0; i < entry[1]; i++) {
-        sum += ((s32 *)entry[3])[i * 2];
+    for (i = 0; i < entry->count; i++) {
+        sum += entry->items[i].value;
     }
     return sum;
 }
