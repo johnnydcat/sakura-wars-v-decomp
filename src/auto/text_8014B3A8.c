@@ -252,14 +252,9 @@ void fn_8014B5B4(void *arg0) {
     s32 i;
     u32 masked;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || (M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
         return;
     }
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
-        goto update;
-    }
-    return;
-update:
     if (M2C_FIELD(arg0, f32 *, 0x18C) >= lbl_80572F28) {
         masked = M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000;
         step = masked == 0x0ED00000 ? lbl_80572F28 : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
