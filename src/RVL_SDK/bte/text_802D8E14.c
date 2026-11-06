@@ -902,6 +902,8 @@ void fn_802D9B34(void *arg0) {
  void fn_802E347C(void*,s32);
  u8 *p;
  s32 value;
+ s32 status;
+ u16 event;
  value=M2C_FIELD(arg0,s32*,0x14); M2C_FIELD(lbl_804D8AF8,s32*,0)=value;
  value=M2C_FIELD(arg0,s32*,0x10); M2C_FIELD(lbl_804D8AF8,s32*,8)=value; M2C_FIELD(lbl_804D8AF8,s32*,12)=value;
  lbl_804D8AF8[0x70]=0; M2C_FIELD(lbl_804D8AF8,s32*,0x10)=0; lbl_804D8AF8[0x20]=0;
@@ -912,7 +914,7 @@ void fn_802D9B34(void *arg0) {
  if(((u8 (*)(void*,s32))fn_802E347C)(lbl_804D8AF8+0x1a,(s32)fn_802DAA20)!=1) {
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=(u8*)fn_802D5A20(0x110);
- if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);value=0; p[14]=value; M2C_FIELD(p,u16*,0)=0x204; fn_802D92C0((s32)p);}
+ if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);status=0; event=0x204; p[14]=status; M2C_FIELD(p,u16*,0)=event; fn_802D92C0((s32)p);}
  }
 }
 #pragma pop
@@ -10601,7 +10603,7 @@ void fn_802F36F8(void *arg0) {
 #pragma opt_common_subs off
 s32 fn_802F386C(void *arg0,void *arg1){
 void fn_802D85C0(void *,s32);
-u16 length,available,n,mtu;
+u16 n,available,length,mtu;
 length=M2C_FIELD(arg1,u16 *,2);
 if(length<=M2C_FIELD(lbl_804D89B0,u16 *,0x7e)){
 M2C_FIELD(arg0,u16 *,0x36)--;
@@ -10609,7 +10611,8 @@ M2C_FIELD(arg0,u16 *,0x38)++;
 M2C_FIELD(lbl_804DBFA0,u16 *,4)--;
 fn_802D85C0(arg1,0x2100);
 }else{
-n=(length+M2C_FIELD(lbl_804D89B0,u16 *,0x7c)-5)/M2C_FIELD(lbl_804D89B0,u16 *,0x7c);
+n=M2C_FIELD(lbl_804D89B0,u16 *,0x7c);
+n=(length+n-5)/n;
 available=M2C_FIELD(lbl_804DBFA0,u16 *,4);
 if(n>available){
 M2C_FIELD(arg1,u16 *,6)=available;
@@ -11576,6 +11579,16 @@ void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
  }
 }
 
+static inline void BteCcbLink(void *lcb, u8 *p) {
+if(!M2C_FIELD(lcb,void **,8)){
+M2C_FIELD(lcb,void **,12)=p; M2C_FIELD(lcb,void **,8)=p;
+M2C_FIELD(p,void **,8)=0; M2C_FIELD(p,void **,12)=0;
+}else{
+M2C_FIELD(p,void **,8)=0; M2C_FIELD(p,void **,12)=M2C_FIELD(lcb,void **,12);
+M2C_FIELD(M2C_FIELD(lcb,void **,12),void **,8)=p;
+M2C_FIELD(lcb,void **,12)=p;
+}
+}
 void *fn_802F6748(void *arg0) {
 u8 *base=lbl_804DBFA0;
 u8 *p=M2C_FIELD(base, u8 **, 0x7B0);
