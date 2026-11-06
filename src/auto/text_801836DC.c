@@ -11543,26 +11543,25 @@ void fn_8019D298(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8019D2FC(void *arg0) {
-    extern void *lbl_8056FFBC;
-    void *obj;
-    s32 state;
-
-    obj = M2C_FIELD(arg0, void **, 0x88);
-    if (obj != NULL && !(M2C_FIELD(obj, s32 *, 4) & 0x40000000)) {
-        obj = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-        if (obj != NULL) {
-            if (((ActorVt *) obj)->v31() == 0) {
-                M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54), s32 *, 0x18) |= 0x8000;
-            } else {
-                state = M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x3F8);
-                if (state >= 6 && state <= 9) {
-                    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54), s32 *, 0x18) &= ~0x8000;
-                } else {
-                    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), void **, 0x54), s32 *, 0x18) |= 0x8000;
-                }
-            }
-        }
-    }
+extern void *lbl_8056FFBC;
+void *obj;
+s32 state;
+obj=M2C_FIELD(arg0,void**,0x88);
+if(obj != NULL && !(M2C_FIELD(obj,s32*,4)&0x40000000)) {
+obj=M2C_FIELD(lbl_8056FFBC,void**,0x68);
+if(obj != NULL) {
+if(((ActorVt*)obj)->v31()==0) {
+M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x88),void**,0x54),s32*,0x18)|=0x8000;
+} else {
+state=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x68),s32*,0x3F8);
+if(6 <= state && state <= 9) {
+M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x88),void**,0x54),s32*,0x18)&=~0x8000;
+} else {
+M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x88),void**,0x54),s32*,0x18)|=0x8000;
+}
+}
+}
+}
 }
 
 void fn_8019D3C4(void *arg0) {
