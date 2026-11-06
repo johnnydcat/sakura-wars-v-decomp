@@ -3883,7 +3883,7 @@ void fn_802EA4E4(void) {
 void fn_802EA544(void) {
  void fn_802EA5B4(void);
  void fn_802EA740(void);
- void fn_802EA91C(void);
+    void fn_802EA91C(u32,u8 *);
  void fn_802EAA58(void);
  void fn_802EAC44(void);
  void fn_802EAE3C(u32,s32);
