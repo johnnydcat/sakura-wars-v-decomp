@@ -2026,13 +2026,15 @@ void fn_802AF410(void *arg0) {
     void fn_802ACA20(void *);
     M2C_UNK fn_802ACCB0(void *);
     void **it;
+    void **end;
     void **cur;
     s32 level;
+    void **it2;
 
-    it = *(void ***) ((char *) arg0 + 8);
-    while (it != (void **) ((char *) arg0 + 8)) {
-        cur = it;
-        it = *it;
+    end = (void **) ((char *) arg0 + 8);
+    for (it2 = *end; it2 != end;) {
+        cur = it2;
+        it2 = *it2;
         fn_802AC980((char *) cur - 0xFC);
     }
     for (it = *(void ***) ((char *) arg0 + 8); it != (void **) ((char *) arg0 + 8);) {
