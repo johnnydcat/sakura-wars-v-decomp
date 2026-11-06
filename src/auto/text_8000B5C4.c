@@ -11248,7 +11248,6 @@ s32 fn_80024FD8(void) {
     return 0x7A;
 }
 
-#pragma global_optimizer off
 void fn_80025458(void *arg0,s32 arg1,f32 dt) {
 void fn_8002576C(void *);
 void fn_80025B28(void *,s32,f32);
@@ -11278,7 +11277,6 @@ fn_800264C8(arg0);
 } else M2C_FIELD(arg0,u32*,0)|=0x08000000;
 M2C_FIELD(arg0,f32*,0x4C)+=dt;
 }
-#pragma global_optimizer reset
 
 void fn_8002565C(void) {
     M2C_UNK fn_80024E40();
