@@ -34,6 +34,11 @@ struct Obj : ObjBase {
     virtual void slot2();
     virtual void destroy();
 };
+struct RenderObj7ECAC : ObjBase {
+ virtual void slot0() = 0;
+ virtual void slot1() = 0;
+ virtual void render(void *,void *,s32,s32,s32) = 0;
+};
 extern "C" void fn_8007EBE0(void *arg0);
 extern "C" void fn_8001003C(void *);
 #pragma cplusplus reset
