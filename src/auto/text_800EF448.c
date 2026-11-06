@@ -16691,6 +16691,8 @@ void fn_8010C698(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 void fn_8010C708(void *arg0) {
     s32 fn_801CC49C(void *, void *);
     void fn_801C16CC(void *, s32);
@@ -16709,12 +16711,12 @@ void fn_8010C708(void *arg0) {
     void *p;
     u8 *obj1;
     u8 *obj2;
-    s32 state, t;
+    u32 state, t;
 
     buf.spec[0] = 0;
     buf.spec[1] = 0;
-    buf.spec[4] = -1;
     buf.spec[3] = 8;
+    buf.spec[4] = -1;
     buf.spec[5] = 0;
     buf.spec[6] = -1;
     buf.spec[7] = 4;
@@ -16754,6 +16756,7 @@ void fn_8010C708(void *arg0) {
         fn_801CBE8C((s32) p);
     }
 }
+#pragma pop
 
 #pragma global_optimizer off
 void fn_8010C890(void *arg0) {
