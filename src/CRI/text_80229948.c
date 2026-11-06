@@ -26,7 +26,7 @@ now=fn_8028111C(p);
 M2C_FIELD(p,u32*,0x2768)=now>>32;
 M2C_FIELD(p,u32*,0x276C)=now;
 duration=fn_802811F4(p);
-elapsed=M2C_FIELD(p,u64*,0x2768)-M2C_FIELD(p,u64*,0x2760);
+elapsed=M2C_FIELD(p,s64*,0x2768)-M2C_FIELD(p,s64*,0x2760);
 rate=M2C_FIELD(p,s32*,0x978);
 M2C_FIELD(p,u64*,0x2770)=duration;
 M2C_FIELD(p,s32*,0x2778)=rate;
@@ -28980,6 +28980,9 @@ s32 fn_8027B170(s32 arg0) {
     return 0;
 }
 
+#pragma dont_inline off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void fn_8027B220(s32 arg) {
 void *arg0=(void*)arg;
 f32 fn_80215E78(s64);
@@ -29097,32 +29100,8 @@ u64 fn_8028111C(void*);u64 fn_802811F4(void*);void fn_80281310(void*,s64);s32 fn
                     }
                     {
 block_50:
-                        if (M2C_FIELD(arg0,s32*,0x54)!=4 || (var_r3_2=fn_80280C78(arg0,7,7,0,0))==0) {
-                            M2C_FIELD(arg0,s32*,0x54) = 1;
-                            var_r3_2 = 0;
-                            M2C_FIELD(arg0,s32*,0x58) = 1;
-                        }
-                        if (var_r3_2 != 0) {
-
-                        } else {
-                            M2C_FIELD(arg0,s32*,0x58) = 6;
-                            temp_ret_2=fn_8028111C(arg0);
-M2C_FIELD(arg0,u32*,0x2768)=temp_ret_2>>32;
-M2C_FIELD(arg0,u32*,0x276C)=temp_ret_2;
-                            temp_ret_3=fn_802811F4(arg0);
-                            {
-                            s64 elapsed=M2C_FIELD(arg0,u64*,0x2768)-M2C_FIELD(arg0,u64*,0x2760);
-s32 rate=M2C_FIELD(arg0,s32*,0x978);
-                            M2C_FIELD(arg0,u64*,0x2770)=temp_ret_3;
-                            M2C_FIELD(arg0,s32*,0x2778)=rate;
-                            if(elapsed!=0) {
-                            temp_f31=fn_80215E78(elapsed);
-                            M2C_FIELD(arg0,f32*,0x277C)=fn_80215E78(M2C_FIELD(arg0,u64*,0x2770)*M2C_FIELD(arg0,s32*,0x2778))/temp_f31;
-                            }
-                            }
-                            var_r3_2=0;
-                        }
-                    }
+var_r3_2=CriFinishPlaybackB220(arg0);
+}
                     goto status_done;
 no_trigger:
                     var_r3_2=0;
@@ -29163,10 +29142,10 @@ status_done:
         }
     }
 }
-
-#pragma global_optimizer off
-#pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline on
+#pragma global_optimizer off
 s32 fn_8027B6A0(void *arg0, s32 arg1) {
     s32 fn_802707F8(s32, s32);
     s32 fn_80270808(void *, s32);
