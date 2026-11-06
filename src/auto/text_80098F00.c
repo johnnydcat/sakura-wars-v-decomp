@@ -1600,6 +1600,7 @@ s32 fn_8009BDB0(void *arg0, s32 *arg1, s32 arg2) {
 
 #pragma push
 #pragma dont_inline off
+#pragma intrinsic on
 #pragma use_lmw_stmw on
 s32 fn_8009BE50(void *arg0, s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     M2C_UNK fn_8000ED4C(const char *, ...);
@@ -1647,13 +1648,13 @@ s32 fn_8009BE50(void *arg0, s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     node = M2C_FIELD(arg0, void **, 0xC);
     for (i = 0; i < M2C_FIELD(hdr, s32 *, 0xC); i++) {
         M2C_FIELD(end, s32 *, 0) = q - hdr;
-        M2C_FIELD(end, s16 *, 4) = M2C_FIELD(node, s16 *, 0);
-        M2C_FIELD(end, s16 *, 6) = M2C_FIELD(node, s16 *, 4);
+        M2C_FIELD(end, s16 *, 4) = M2C_FIELD(node, s32 *, 0);
+        M2C_FIELD(end, s16 *, 6) = M2C_FIELD(node, s32 *, 4);
         M2C_FIELD(end, s32 *, 8) = M2C_FIELD(node, s32 *, 0xC);
         M2C_FIELD(end, s32 *, 0xC) = M2C_FIELD(node, s32 *, 0x10);
         str = M2C_FIELD(node, void **, 8);
         len = (str != NULL ? M2C_FIELD(str, s32 *, 4) : 0) + 1;
-        fn_8037EDD0((s32)q, str != NULL ? (void *)((u8 *)str + 0xC) : (void *)&lbl_8056FC10, len);
+        fn_8037EDD0((s32)q, str != NULL ? (void *)((u8 *)str + 0xC) : (void *)lbl_8056FC10, len);
         node = M2C_FIELD(node, void **, 0x14);
         q += len;
         end += 0x10;
@@ -1766,6 +1767,7 @@ void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     } else {
         self[0x2B0 / 4] = 0;
     }
+    obj = (void *)self[0x2A0 / 4];
     a = M2C_FIELD(arg1, s32 *, 8);
     b = M2C_FIELD(arg1, s32 *, 0xC);
     c = M2C_FIELD(arg1, s32 *, 0x10);
@@ -1778,7 +1780,6 @@ void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(self, u16 *, 0x2B4) = e;
     self[0x29C / 4] = 0;
     self[0x2AC / 4] = 0;
-    obj = (void *)self[0x2A0 / 4];
     if (obj != NULL) {
         count = M2C_FIELD(obj, s32 *, 8) - 1;
         M2C_FIELD(obj, s32 *, 8) = count;
@@ -2957,10 +2958,10 @@ if(t==2 || u==2) {
 const char *x=VariantFormatString((Variant*)((u8*)arg0+0x14));
 const char *y=VariantFormatString((Variant*)((u8*)arg0+0x28));
 s32 unequal=fn_8021C530((s32)x,(s32)y)!=0;
-a.obj=0;a.value.i=unequal;a.type=0;
+a.value.i=unequal;a.obj=0;a.type=0;
 M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&a);
-VariantRelease(&a);
+if(&a.obj!=0 && a.obj!=0){void *obj=a.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
 } else if(t==1 || u==1) {
 f32 x=VariantFloat((Variant*)((u8*)arg0+0x14));
 f32 y=VariantFloat((Variant*)((u8*)arg0+0x28));
