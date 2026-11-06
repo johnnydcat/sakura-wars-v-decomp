@@ -106,6 +106,9 @@ static inline s32 GetGaugeLevel(void *data, s32 kind) {
 static inline void SetGaugeScale(void *self, s32 index, f32 scale) {
 M2C_FIELD(M2C_FIELD(self,void***,0x60)[index],f32*,0x150)=scale;
 }
+static inline BOOL GaugeSelectionChanged(void *self) {
+return M2C_FIELD(self,u32*,0x19C)!=M2C_FIELD(self,u32*,0x198);
+}
 static inline s16 GaugeTotal(void *data) {
 s16 adjust,rem,count,step;
 step=M2C_FIELD(data,s16*,0x7E); count=M2C_FIELD(data,s16*,0x78);
