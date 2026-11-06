@@ -753,40 +753,41 @@ void TRKNubMainLoop(void)
 
 static inline u8 TRKReadByteAligned(u32);
 static inline void TRKWriteByteAligned(u32, u8);
-#pragma push
-#pragma dont_inline on
+#pragma opt_common_subs off
 M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
     u32 dst = (u32)dest;
     u32 src = (u32)source;
     for (; n != 0; n--) {
         u32 db = dst & ~3;
         u32 sb = src & ~3;
-        u32 offset = dst - db;
+        u32 shift;
         u8 b = *(u32 *)sb >> ((3 - (src - sb)) * 8);
-        u32 mask = 255U << ((3 - offset) * 8);
-        u32 val = (u32)b << ((3 - offset) * 8);
+        u32 mask;
+        u32 val;
+        shift = (3 - (dst - db)) * 8;
+        mask = 255U << shift;
+        val = (u32)b << shift;
         *(u32 *)db = (*(u32 *)db & ~mask) | (mask & val);
         dst++;
         src++;
     }
     return (M2C_UNK)dest;
 }
-#pragma pop
-s32 fn_8022502C(s32 *arg0, s32 arg1, s32 arg2) {
-    u32 addr;
+#pragma opt_common_subs reset
+s32 fn_8022502C(s32 *arg0, u8 arg1, s32 arg2) {
+    u8 *addr;
     u8 value;
     u32 count;
-
     value = arg1;
-    addr = (u32) arg0;
+    addr = (u8 *) arg0;
     count = arg2;
     while (count != 0) {
         u32 mask;
         u32 base;
         u32 offset;
         u32 val;
-        base = addr & ~3;
-        offset = addr - base;
+        base = (u32)addr & ~3;
+        offset = (u32)addr - base;
         mask = 0xFF << ((3 - offset) * 8);
         val = (u32) value << ((3 - offset) * 8);
         *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
@@ -903,14 +904,13 @@ void fn_8022540C(void) {
     u32 *table;
     s32 i;
     u32 mask;
-    u32 value;
     u8 *mapped;
-
+    u32 value;
     mask = *(u32 *) fn_802253A4((u8 *) 0x44);
     table = lbl_8040C168;
     i = 0;
     do {
-        if ((mask & (1 << i)) && (i != 4)) {
+        if ((mask & (1L << i)) && (i != 4)) {
             value = *table;
             mapped = fn_802253A4((u8 *) value);
             fn_80224EF0((void *) mapped, gTRKInterruptVectorTable + value, 0x100);
@@ -1302,7 +1302,7 @@ s32 fn_80225DF8(u8 *arg0) {
 
 #pragma use_lmw_stmw on
 s32 fn_80225E14(s32 arg0,u8 *arg1,u32 *arg2,s32 *arg3,s32 arg4,s32 arg5) {
-s32 fn_8022502C(s32*,s32,s32);
+s32 fn_8022502C(s32 *, u8, s32);
 s32 fn_80226818(s32*,s32*);
 s32 fn_80226C50(s32,s32*,s32);
 s32 fn_80226008(s32,s32*);
@@ -1400,7 +1400,7 @@ return result;
 
 #pragma use_lmw_stmw on
 s32 fn_80226130(u8 *arg0, u8 arg1, s32 *arg2, s32 *arg3) {
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     
     s32 fn_80226818(s32 *, s32 *);
     s32 fn_80226C50(s32, s32 *, s32);
@@ -1435,7 +1435,7 @@ s32 fn_80226130(u8 *arg0, u8 arg1, s32 *arg2, s32 *arg3) {
 #pragma use_lmw_stmw reset
 
 s32 fn_80226248(void *arg0, s32 *arg1) {
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     s32 fn_80226818(s32 *, s32 *);
     s32 fn_80226C50(s32, s32 *, s32);
     s32 fn_80226008(s32, s32 *);
@@ -1471,7 +1471,7 @@ s32 fn_80226248(void *arg0, s32 *arg1) {
 }
 
 s32 fn_8022632C(s32 arg0,s32 *arg1,u8 arg2,s32 *arg3) {
-M2C_UNK fn_8022502C(s32 *,M2C_UNK,M2C_UNK);
+M2C_UNK fn_8022502C(s32 *, u8, s32);
 s32 fn_80226818(s32 *,s32 *);
 s32 fn_80226C50(s32,s32 *,s32);
 s32 fn_80226008(s32,s32 *);
@@ -1517,6 +1517,14 @@ s32 TRKTargetContinue(void) {
     TRKSwapAndGo();
     ReserveEXI2Port();
     return 0;
+}
+
+void TRKRestoreExtended1Block(void) {
+    extern u8 gTRKRestoreFlags[];
+    u8 a = gTRKRestoreFlags[0];
+    gTRKRestoreFlags[0] = 0;
+    gTRKRestoreFlags[1] = 0;
+    (void)a;
 }
 
 s32 fn_80226794(void *arg0) {
@@ -1594,7 +1602,7 @@ void fn_802268D8(s32 arg0) {
 }
 
 M2C_UNK fn_80226900(TRKMessageBuffer *arg0, s32 arg1) {
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
 
     M2C_FIELD(arg0, s32 *, 0x4) = 0;
     M2C_FIELD(arg0, s32 *, 0x8) = 0;
@@ -1884,7 +1892,7 @@ s32 fn_80227004(void) {
 }
 
 s32 fn_8022700C(void) {
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     extern s32 lbl_805700D0;
     extern s32 lbl_805700D4;
     s32 buf[0x10];
@@ -1903,7 +1911,7 @@ s32 fn_8022700C(void) {
 }
 
 s32 fn_8022707C(void) {
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     M2C_UNK fn_80225A74(void *);
     void fn_80225B40(void *, s32);
     extern s32 lbl_805700D0;
@@ -1927,7 +1935,7 @@ s32 fn_8022707C(void) {
 }
 
 s32 fn_80227104(void) {
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
     extern s32 lbl_805700D0;
     u8 sp8[0x40];
@@ -2127,7 +2135,7 @@ return fn_80226794(arg0);
 }
 
 s32 fn_80227ABC(void) {
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     s32 TRKTargetStopped(void);
     s32 TRKTargetContinue(void);
     extern s32 lbl_805700D0;
@@ -2163,7 +2171,7 @@ s32 fn_80227ABC(void) {
 s32 fn_80227B80(void *arg0) {
     extern s32 lbl_805700D0;
     s32 fn_80226928(void *, u32);
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
     s32 TRKTargetStopped(void);
     s32 fn_80229258(void);
@@ -2262,7 +2270,7 @@ s32 fn_80227B80(void *arg0) {
 
 s32 fn_80227E04(void) {
     s32 fn_8022947C(void);
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     extern s32 lbl_805700D0;
     s32 buf[16];
     s32 err;
@@ -2297,7 +2305,7 @@ s32 fn_80227E04(void) {
 }
 
 s32 fn_80227EBC(void *arg0) {
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     M2C_UNK OSReport(const char *, ...);
     void fn_80229938(s8);
     extern s32 lbl_805700D0;
@@ -2737,7 +2745,7 @@ s32 fn_80228D9C(s32 arg0) {
 }
 
 void fn_80228F9C(s32 arg0) {
-    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_8022502C(s32 *, u8, s32);
     M2C_UNK fn_80226C50(s32, s32 *, M2C_UNK);
     M2C_UNK fn_802282E8(s32 *, s32, s32 *, M2C_UNK, M2C_UNK);
     extern u8 gTRKExceptionStatus_8040C3D0[16];
