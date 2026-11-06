@@ -2236,18 +2236,20 @@ extern "C" void fn_80299080(SoundState *arg0) {
     }
     if (M2C_FIELD(arg0, SndListener **, 0x1C)) {
         SndBuf buf;
+        SndElem *src;
         if (M2C_FIELD(arg0, u32 *, 0x94)) {
             buf.hdr = M2C_FIELD(arg0, SndParam *, 0x30);
         } else {
             buf.hdr.j = 0;
         }
+        src = ((SndVoiceData *)st)->e;
         for (i = 0; i < M2C_FIELD(arg0, u8 *, 0x99); i++) {
-            buf.e[i] = ((SndElem *)((u8 *)st + 0x50))[i];
+            buf.e[i] = src[i];
         }
         M2C_FIELD(arg0, SndListener **, 0x1C)->update(M2C_FIELD(arg0, s32 *, 0x28), M2C_FIELD(arg0, s32 *, 0x9C), M2C_FIELD(arg0, u8 *, 0x99), &buf);
         M2C_FIELD(arg0, SndParam *, 0x30) = buf.hdr;
         for (i = 0; i < M2C_FIELD(arg0, u8 *, 0x99); i++) {
-            ((SndElem *)((u8 *)st + 0x50))[i] = buf.e[i];
+            ((SndVoiceData *)st)->e[i] = buf.e[i];
         }
     }
     if (M2C_FIELD(arg0, void **, 0x14)) {
