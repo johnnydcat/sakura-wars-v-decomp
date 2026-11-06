@@ -1,5 +1,12 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 GXCheckFifoOverlap(u32 aStart, u32 aEnd, u32 bStart, u32 bEnd) {
+    s32 d1 = bEnd - aStart;
+    s32 d2 = aEnd - bStart;
+    s32 overlap = 0;
+    if ((d1 > 0 && d2 > 0) || (d1 < 0 && d2 < 0)) overlap = 1;
+    return overlap;
+}
 static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
 s32 left,available;
 char *out;
@@ -8038,7 +8045,7 @@ s32 fn_80311F50(void) {
         M2C_FIELD(lbl_804E6A60, u32 *, 0x14) =
             ((M2C_FIELD(__cpReg, u16 *, 0x3A) << 16) | M2C_FIELD(__cpReg, u16 *, 0x38)) + 0x80000000;
         M2C_FIELD(lbl_804E6A60, u32 *, 0x1C) =
-            (M2C_FIELD(__cpReg, u16 *, 0x32) << 16) | M2C_FIELD(__cpReg, u16 *, 0x30);
+            M2C_FIELD(__cpReg, u16 *, 0x30) | (M2C_FIELD(__cpReg, u16 *, 0x32) << 16);
     }
     if (lbl_80570600 != 0) {
         M2C_FIELD(lbl_804E6A84, u32 *, 0x14) = M2C_FIELD(lbl_804E6A60, u32 *, 0x14);
@@ -9347,7 +9354,8 @@ u32 fn_803140F0(f32 farg0) {
     u32 height;
     u32 lines;
 
-    scale = (u32) (lbl_80575418 / farg0) & 0x1FF;
+    scale = fn_802158B4(lbl_80575418 / farg0);
+    scale &= 0x1FF;
     *(volatile u8 *) 0xCC008000 = 0x61;
     reg = 0;
     reg = __rlwimi(reg, scale, 0, 23, 31);
