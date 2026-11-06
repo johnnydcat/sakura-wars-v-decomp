@@ -1,5 +1,6 @@
 /* Functions from 0x80076DB4 to 0x80078960, found by decomp-toolkit. */
 #include "common.h"
+static inline void DecrementCounter(s32 *counter) { --*counter; }
 typedef struct ObjBits {
     u32 unk0;
     u32 flag31 : 1;
