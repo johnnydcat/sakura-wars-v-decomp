@@ -1054,15 +1054,15 @@ tmp[0]=tmp[1];
 fn_800D8064(lbl_8056FC30,&tmp[0],0,tmp[1].y,tmp[1].x,&lbl_803DDC54);
 }
 
-void fn_8000C054(s32 arg0, s32 arg1) {
-    extern S lbl_803DDC60;
-    extern s32 lbl_8056FC30;
-    S sp8;
-
-    M2C_FIELD(lbl_8056FC30, s32 *, 0x7C) = arg0;
-    M2C_FIELD(lbl_8056FC30, s32 *, 0x80) = arg1;
-    sp8 = lbl_803DDC60;
-    fn_800D8064(lbl_8056FC30, &sp8, 0, sp8.y, sp8.x, &lbl_803DDC60);
+void fn_8000C054(s32 arg0,s32 arg1) {
+ extern S lbl_803DDC60;
+ extern s32 lbl_8056FC30;
+ S tmp[2];
+ M2C_FIELD(lbl_8056FC30,s32*,0x7C)=arg0;
+ M2C_FIELD(lbl_8056FC30,s32*,0x80)=arg1;
+ tmp[1]=lbl_803DDC60;
+ tmp[0]=tmp[1];
+ fn_800D8064(lbl_8056FC30,&tmp[0],0,tmp[1].y,tmp[1].x,&lbl_803DDC60);
 }
 
 #pragma push
