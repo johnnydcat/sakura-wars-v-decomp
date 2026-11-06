@@ -1797,14 +1797,13 @@ void fn_802DBD14(void) {
 
 #pragma opt_strength_reduction off
 s32 fn_802DBD4C(u16 *arg0) {
+    u8 (*tbl)[3] = (u8 (*)[3])lbl_803D7D0C;
     s32 i;
-    i = 0;
-    do {
-        u8 action = lbl_803D7D0C[(u8)*arg0 * 3 + i];
+    for (i = 0; i < 2; i++) {
+        u8 action = tbl[(u8)*arg0][i];
         if (action == 13) break;
         lbl_803D7CD8[action](arg0);
-        i++;
-    } while (i < 2);
+    }
     return 1;
 }
 
