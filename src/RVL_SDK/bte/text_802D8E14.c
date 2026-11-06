@@ -2184,8 +2184,10 @@ void fn_802E347C(void *arg0, s32 arg1) {
              ((u8 *) arg0)[2], ((u8 *) arg0)[3], ((u8 *) arg0)[4], ((u8 *) arg0)[5]);
     }
     for (i = 0, p = lbl_804D8ED8 + 0x16E4; i < 0xC; i++, p += 0x1C) {
-        if (M2C_FIELD(p, u8 *, 0x1A) != 0 && fn_8021864C(p + 0xA, arg0, 6) == 0) {
-            goto found;
+        if (M2C_FIELD(p, u8 *, 0x1A) != 0) {
+            if (fn_8021864C(p + 0xA, arg0, 6) == 0) {
+                goto found;
+            }
         }
     }
     p = NULL;
@@ -3874,8 +3876,8 @@ if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041D968,arg0);
 return 0;
 }
-M2C_FIELD(arg1,u8 *,0x24)=0;
-fn_802F1CB0(p,0x17,arg1);
+M2C_FIELD(arg1,s8 *,0x24)=0;
+fn_802F1CB0(p,0x17,(u8*)arg1);
 return 1;
 }
 #pragma pop
@@ -4049,6 +4051,7 @@ void fn_802F3DD8(u8 *arg0) {
  u8 *base;
 
  u16 handle,completed;
+ u16 total,limit;
  void *p;
  count=*arg0;stream=arg0+1;base=lbl_804DBFA0;
  for(i=0;i<count;i++) {
@@ -4057,8 +4060,10 @@ void fn_802F3DD8(u8 *arg0) {
  stream+=4;
  p=fn_802F55A4(handle);
  if(p) {
- M2C_FIELD(p,u16 *,0x36)+=completed;
- if(M2C_FIELD(p,u16 *,0x36)>M2C_FIELD(p,u16 *,0x34)) M2C_FIELD(p,u16 *,0x36)=M2C_FIELD(p,u16 *,0x34);
+ total=M2C_FIELD(p,u16 *,0x36)+completed;
+ M2C_FIELD(p,u16 *,0x36)=total;
+ limit=M2C_FIELD(p,u16 *,0x34);
+ if(total>limit) M2C_FIELD(p,u16 *,0x36)=limit;
  if(M2C_FIELD(p,u16 *,0x38)>completed) M2C_FIELD(p,u16 *,0x38)-=completed;
  else M2C_FIELD(p,u16 *,0x38)=0;
  M2C_FIELD(base,u16 *,4)+=completed;
@@ -5486,25 +5491,27 @@ u32 fn_802FE7B4(void) {
     void fn_802FE9A8(s32, s32, s32, s32, void *);
     u8 *q = lbl_804DCBA0 + 0x121C;
     u32 handle;
+    u16 n;
     u8 buf[4];
 
-    if (*(u16 *)(q + 6) >= 20) {
-        return 0;
+    if (*(u16 *)(q + 6) < 20) {
+        memset(q + *(u16 *)(q + 6) * 0x298 + 8, 0, 0x298);
+        n = *(u16 *)(q + 6);
+        if (n != 0) {
+            handle = *(u32 *)(q + (n - 1) * 0x298 + 8) + 1;
+        } else {
+            handle = 0x10000;
+        }
+        *(u32 *)(q + n * 0x298 + 8) = handle;
+        buf[0] = handle >> 24;
+        buf[1] = handle >> 16;
+        buf[2] = handle >> 8;
+        buf[3] = handle;
+        (*(u16 *)(q + 6))++;
+        fn_802FE9A8(handle, 0, 1, 4, buf);
+        return *(u32 *)(q + (*(u16 *)(q + 6) - 1) * 0x298 + 8);
     }
-    memset(q + *(u16 *)(q + 6) * 0x298 + 8, 0, 0x298);
-    if (*(u16 *)(q + 6) != 0) {
-        handle = *(u32 *)(q + (*(u16 *)(q + 6) - 1) * 0x298 + 8) + 1;
-    } else {
-        handle = 0x10000;
-    }
-    buf[0] = handle >> 24;
-    *(u32 *)(q + *(u16 *)(q + 6) * 0x298 + 8) = handle;
-    buf[1] = handle >> 16;
-    (*(u16 *)(q + 6))++;
-    buf[2] = handle >> 8;
-    buf[3] = handle;
-    fn_802FE9A8(handle, 0, 1, 4, buf);
-    return *(u32 *)(q + (*(u16 *)(q + 6) - 1) * 0x298 + 8);
+    return 0;
 }
 
 #pragma push
