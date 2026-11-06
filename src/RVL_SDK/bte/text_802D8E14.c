@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteCallbacks10 { u32 word[10]; } BteCallbacks10;
 extern u8 lbl_8041E768[];
 #pragma push
 #pragma dont_inline off
