@@ -19962,20 +19962,6 @@ static inline void *fn_801AD110_GetAt(void *list, u32 i) {
     return ((void **) M2C_FIELD(list, void **, 0x38))[i];
 }
 
-static inline void fn_801AD110_FindSlots(u8 *self, void *list) {
-    u32 i;
-    void *entry;
-
-    for (i = 0; i < M2C_FIELD(list, u32 *, 0x3C); i++) {
-        entry = fn_801AD110_GetAt(list, i);
-        if (M2C_FIELD(entry, s32 *, 0x1C) == 0x186A0) {
-            M2C_FIELD(self, s32 *, 0xF0) = i;
-        } else if (M2C_FIELD(entry, s32 *, 0x1C) == 0x186A1) {
-            M2C_FIELD(self, s32 *, 0xF4) = i;
-        }
-    }
-}
-
 void *fn_801AD110(u8 *arg0) {
     M2C_UNK fn_801AB1EC();
     void *fn_8000D7B8(s32);
