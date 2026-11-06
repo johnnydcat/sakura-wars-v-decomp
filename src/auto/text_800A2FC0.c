@@ -317,6 +317,7 @@ static inline void ScnSetDepth(void *arg0, void *root, void *group, s32 idx, u32
 }
 static inline bool TaskIsActive(void *p) { return !(M2C_FIELD(p,u32*,4)&0x40000000); }
 static inline bool TaskIsReady(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
+static inline u32 TaskFlags0DDDD8(void *p) { return M2C_FIELD(p,u32*,4)&0x80000000; }
 static inline void TaskSetFlag(void *p, u32 f) { M2C_FIELD(p,u32*,4) |= f; }
 
 #pragma cplusplus reset
@@ -6930,6 +6931,7 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 count, ptr, size, offset;
 s32 data;
 u32 hi,lo,off,end;
+register u32 b;
 s32 *p;
 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x54)=count;
@@ -6950,12 +6952,13 @@ data=(s32)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x60),data,M2C_FIELD(arg0,s32 *,0x54)*4);
 size=M2C_FIELD(arg0,s32 *,0x54)*4;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x64),data+size,size);
+b=arg1[2];
 hi=((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00);
 lo=((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000);
-off=(u32)arg1[2]<<24;
-off=(((u32)arg1[2]<<8)&0xff0000)|(off&0xff00ffff);
-off=(off&0xffff00ff)|(((u32)arg1[2]>>8)&0xff00);
-off=(off&0xffffff00)|((u32)arg1[2]>>24);
+off=b<<24;
+off=((b<<8)&0xff0000)|(off&0xff00ffff);
+off=(off&0xffff00ff)|((b>>8)&0xff00);
+off=(off&0xffffff00)|(b>>24);
 p=(s32*)((u8*)arg1+off);
 size=hi|lo;
 end=size+(u32)p;
@@ -31236,8 +31239,8 @@ void fn_800E5C68(s32 arg0) {
     u8 *tbl;
     struct Str *str;
     s32 ko;
-    const ItemTable803BB5B8 *e;
     s32 offset;
+    const ItemTable803BB5B8 *e;
     s32 n, i, j, k;
 
     e = &lbl_803BB5B8[arg0];
