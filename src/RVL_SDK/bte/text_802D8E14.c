@@ -2048,7 +2048,7 @@ return 1;
 return 7;
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 s32 fn_802E03D8(void *arg0,void (*arg1)(u8 *)) {
 extern u8 lbl_8041B950[];
 void fn_802D8D90(void *,s16,s32);
@@ -2072,8 +2072,6 @@ return 1;
 }
 return 7;
 }
-
-#pragma global_optimizer off
 void fn_802E0514(u8 *arg0) {
 M2C_UNK fn_802D8E00(void *);
 extern u8 lbl_8041B98C[];
@@ -3489,8 +3487,7 @@ void fn_802E82E8(void *arg0,u32 arg1) {
         }
         if(*(s32 *)(lbl_804D8ED8+0x194C) && !fn_8021864C(lbl_804D8ED8+0x1954,p+0x1C,6)) {
             fn_802D8E00(lbl_804D8ED8+0x193C);
-            *(s32 *)(lbl_804D8ED8+0x194C)=0;
-            memset(lbl_804D8ED8+0x1954,255,6);
+            memset(lbl_804D8ED8+0x1954,(*(s32 *)(lbl_804D8ED8+0x194C)=0,255),6);
             if(*(void **)(lbl_804D8ED8+0x191C))
                 (*(void (**)(void *,void *,void *,s32))(lbl_804D8ED8+0x191C))(p+0x1C,p+0x22,p+0x35,14);
         }
@@ -7166,7 +7163,6 @@ void fn_802FD3C4(void *arg0,void *arg1,s8 arg2) {
 
 #pragma optimization_level 4
 void fn_802FD570(void *arg0,s32 arg1) {
-M2C_UNK fn_802F829C(void*,s32,s32);
 extern u8 lbl_804DC788[],lbl_8041F8F8[];
 if(M2C_FIELD(M2C_FIELD(arg0,void **,0x6C),u8 *,0x72)==2) {
 u32 count=M2C_FIELD(arg0,u16 *,0x98)+arg1;
@@ -7509,19 +7505,18 @@ void *fn_802D5BC0(s32);
 void fn_80300DD4(ConnEntry*,u16);
 void fn_802D8D90(void*,s16,s32);
 void *memcpy(void*,const void*,u32);
-u16 n;
 u8 *len;
 u8 *start;
 u8 *buffer;
 u8 *p;
 u8 *req;
+u16 n;
 buffer=fn_802D5BC0(2);
 if(!buffer) { fn_80300DD4(arg0,6); return; }
-start=buffer+0x11;
 M2C_FIELD(buffer,u16*,4)=9;
-p=start;
-*p++=2;
-len=p+2;
+start=buffer+8+M2C_FIELD(buffer,u16*,4);
+len=start+3;
+start[0]=2;
 start[1]=M2C_FIELD(arg0,u16*,0x470)>>8;
 start[2]=M2C_FIELD(arg0,u16*,0x470);
 M2C_FIELD(arg0,u16*,0x470)++;
@@ -7533,8 +7528,8 @@ p=fn_802FF1D0(p,M2C_FIELD(req,u16*,12),req+16);
 *p++=arg1;
 if(arg1 && arg2) { memcpy(p,arg2,arg1); p+=arg1; }
 n=p-len-2;
-len[0]=n>>8;
-len[1]=n;
+*len++=(u8)(n>>8);
+*len++=(u8)n;
 M2C_FIELD(arg0,u8*,0x474)=1;
 M2C_FIELD(buffer,u16*,2)=p-start;
 fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
