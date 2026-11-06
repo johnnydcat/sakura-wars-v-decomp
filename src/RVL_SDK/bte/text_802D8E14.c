@@ -5944,7 +5944,7 @@ p=fn_802E0ED0(arg0);
 if(!p) {p=fn_802E0CF8(arg0);if(!p){if(lbl_804D8ED8[0x27c0]>=1U)fn_802D8780((void*)0xD0000,msg+0x280);return 3;}}
 if(M2C_FIELD(p,u16*,0x18)!=0xffff && (p[0x76]&2)){if(lbl_804D8ED8[0x27c0]>=2U)fn_802D8780((void*)0xD0001,msg+0x2a0);return 0;}
 if((u8)fn_802E26BC((s32)arg0,0))return 3;
-p[0x80]=1;p[0x81]=0x50;M2C_FIELD(p,u32*,0x10)=((u32*)arg3)[0];M2C_FIELD(p,u32*,0x14)=((u32*)arg3)[1];
+p[0x81]=0x50;p[0x80]=(u8)1;M2C_FIELD(p,u32*,0x10)=((u32*)arg3)[0];M2C_FIELD(p,u32*,0x14)=((u32*)arg3)[1];
 lbl_804D8ED8[0x197f]=arg1;
 if(arg1)memcpy(lbl_804D8ED8+0x1980,arg2,arg1);
 p[0x76]&=~0x16;
@@ -6265,7 +6265,7 @@ void fn_802E8AD0(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma dont_inline on
+#pragma dont_inline off
 u8 fn_802E8B20(void *arg0) {
  extern u8 lbl_8041C240[],lbl_804D8ED8[],lbl_804DBFA0[];
  u8 *fn_802F5348(void*);
@@ -6277,7 +6277,7 @@ u8 fn_802E8B20(void *arg0) {
  BteSecurityState *p=arg0;
  u8 *link;
  u8 old,origin,flags,service;
- s32 ok,empty; u8 result; u16 handle;
+ s32 ok,empty; u8 result;
  if(lbl_804D8ED8[0x27C0]>=4) fn_802D87E0((void*)0xD0003,msg+0x8AC,p->requirements,p->flags,p->state);
  if(p->state)return 1;
  if(p->handle==0xFFFF) {
@@ -6299,15 +6299,13 @@ u8 fn_802E8B20(void *arg0) {
  flags=p->flags;
  if(!(flags&2) && (((origin=p->origin) && (p->requirements&0x10)) || (!origin && (p->requirements&2))) && p->handle!=0xFFFF) {
   if(lbl_804D8ED8[0x27C0]>=4)fn_802D8780((void*)0xD0003,msg+0x934);
-  { handle=p->handle;
   p->state=1;
-  if(!(u8)((s32 (*)(u16))fn_802EC068)(handle))return 3; }
+  if(!(u8)((s32 (*)(u16))fn_802EC068)(p->handle))return 3;
   return 1;
  }
  if(!(flags&4) && (((origin=p->origin) && (p->requirements&0x20)) || (!origin && (p->requirements&4))) && p->handle!=0xFFFF) {
   if(lbl_804D8ED8[0x27C0]>=4)fn_802D8780((void*)0xD0003,msg+0x95C);
-  if(!(u8)((s32 (*)(u16,s8))fn_802EC0E4)(p->handle,1))result=0;
-  else {result=1;p->state=2;}
+  result=BteStartSecurityEncryption(p);
   if(!result)return 3;
   return 1;
  }
@@ -8673,10 +8671,9 @@ u8 *payload=(u8*)buffer+M2C_FIELD(buffer,u16*,4);
 u8 *entry,*connection;
 u8 i;
 u8 *p=0;
-u8 header;
+u32 header;
 u8 type,param,report;
 u8 event;
-BtePacket *packet=buffer;
 for(i=0;i<16;i++) {
 entry=lbl_804DBB98+i*0x34;
 if(entry[0]&&entry[0x10]&&(handle==M2C_FIELD(entry,u16*,0x14)||handle==M2C_FIELD(entry,u16*,0x16)))break;
@@ -8687,7 +8684,7 @@ if(lbl_804DBB98[0x401]>=2)fn_802D87A0((void*)0x1e0001,lbl_8041D5C0,handle);
 fn_802D5CB0((s32)buffer);return;
 }
 header=payload[8];type=(header>>4)&15;param=header&15;report=header&3;
-packet->length--;packet->offset++;
+M2C_FIELD(buffer,u16*,2)--;M2C_FIELD(buffer,u16*,4)++;
 switch(type) {
 case 0:
 M2C_FIELD(lbl_804DBB98,void (**)(u8,s32,s32,void*),0x340)(i,7,param,0);
@@ -13873,6 +13870,7 @@ s32 fn_802FE894(u32 arg0) {
     return 0;
 }
 
+#pragma opt_strength_reduction off
 u8 fn_802FE9A8(s32 handle, s32 id, s32 type, s32 len, void *val) {
     typedef struct { u32 handle; u32 used; u16 num; u16 pad; SdpStoredAttribute attrs[25]; u8 pool[0x160]; } SdpRec;
     extern u8 lbl_804DCBA0[], lbl_8041F960[];
