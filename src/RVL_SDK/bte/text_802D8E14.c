@@ -4763,7 +4763,7 @@ if(callback!=0) callback(event);
 
 void fn_802E4604(void) {
     void fn_802E44AC(s32, u8 *, u16, s32);
-    M2C_UNK fn_802E7508(M2C_UNK, M2C_UNK, M2C_UNK);
+    void fn_802E7508(M2C_UNK, M2C_UNK, M2C_UNK);
     fn_802E44AC(0, 0, 0, 0x1F);
     fn_802E7508(0, 0, 0x1F);
 }
@@ -6177,7 +6177,7 @@ fn_802E96E8(0);
 #pragma global_optimizer off
 void fn_802E9E2C(u16 arg0,u8 arg1,void *arg2) {
 void fn_802DFD90(u8,void *,u8);
-M2C_UNK fn_802E7508(s32,s32,s32);
+void fn_802E7508(s32,s32,s32);
 void fn_802E7DAC(void *,s32,u8,u8);
 s32 fn_802F32E0(u8,s32,void *);
 void fn_802F418C(void);
@@ -8193,13 +8193,13 @@ if (arg5) fn_802D5CB0(arg5);
 return 8;
 }
 switch (trans_type) {
-case 1:
 case 4:
 case 5:
 case 6:
 case 7:
 case 8:
 case 9:
+case 1:
 cid = M2C_FIELD(p_hcon, u16 *, 0x14); pool_id = 2; break;
 case 10:
 cid = M2C_FIELD(p_hcon, u16 *, 0x16); pool_id = 2; break;
@@ -8231,9 +8231,10 @@ if ((u32)trans_type == 4 && report_id != 0) {
 data_size = bytes_copied = 1;
 }
 if (seg_req) {
-memcpy(p_out, (u8 *)arg5 + ((u16 *)arg5)[2] + 8, bytes_copied);
-((u16 *)arg5)[2] += bytes_copied;
-((u16 *)arg5)[1] -= bytes_copied;
+u16 *b = (u16 *)arg5;
+memcpy(p_out, (u8 *)b + b[2] + 8, bytes_copied);
+b[2] += bytes_copied;
+b[1] -= bytes_copied;
 } else if (use_data == 1) {
 *(p_out + bytes_copied) = (u8)(data & 0xFF);
 } else if (use_data == 2) {
@@ -9309,8 +9310,7 @@ if(arg2) {
   p[0x41]=1;
  }
  if(M2C_FIELD(p,u16*,0x4c)<=M2C_FIELD(p,u16*,0x3e)) {
-  M2C_FIELD(arg2,u16*,6)=0;
-  fn_802D60E0(p+0x44,arg2);
+  fn_802D60E0(p+0x44,(M2C_FIELD(arg2,u16*,6)=0,arg2));
  } else {
   fn_802D5CB0((s32)arg2);
   if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,str+0x150);
@@ -9318,8 +9318,7 @@ if(arg2) {
 }
 if(p[0x40]) return;
 if(!(u8)fn_802E492C(p+0x2a,&mode) && mode==3 && M2C_FIELD(p,u16*,0x4c)) {
- options.flags=0;
- fn_802E475C(0x80,p+0x2a,&options);
+ fn_802E475C(0x80,p+0x2a,(options.flags=0,&options));
  fn_802D8D90(p+0x10,2,1);
  return;
 }
@@ -11151,7 +11150,7 @@ void fn_802F9050(u32 arg0,s32 arg1) {
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma global_optimizer on
-void fn_802F9174(u32 arg0,register void *arg1) {
+void fn_802F9174(u32 arg0,void *arg1) {
  extern u8 lbl_804DC788[];
  M2C_UNK fn_802D5CB0(s32);
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16*);
@@ -11166,7 +11165,7 @@ void fn_802F9174(u32 arg0,register void *arg1) {
  s32 index=arg0-0x40;
  void *p;
  u8 *q;
- register u8 event;
+ u8 event;
  if(index>=10) {
  if(lbl_804DC788[0x414]>=1)fn_802D87A0((void*)0x90000,lbl_8041F088,arg0);
  p=0;
