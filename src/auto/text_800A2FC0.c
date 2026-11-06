@@ -318,6 +318,7 @@ static inline void ScnSetDepth(void *arg0, void *root, void *group, s32 idx, u32
 static inline bool TaskIsActive(void *p) { return !(M2C_FIELD(p,u32*,4)&0x40000000); }
 static inline bool TaskIsReady(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
 static inline u32 TaskFlags0DDDD8(void *p) { return M2C_FIELD(p,u32*,4)&0x80000000; }
+static inline int SkipTask0DDDD8(void *p) { return p == 0 || (M2C_FIELD(p,u32*,4)&0x80000000); }
 static inline void TaskSetFlag(void *p, u32 f) { M2C_FIELD(p,u32*,4) |= f; }
 
 #pragma cplusplus reset
@@ -31222,7 +31223,7 @@ void fn_800E5C68(s32 arg0) {
     extern const u8 lbl_803BB628[];
     extern char *lbl_803F7308[];
     extern void *lbl_8056FC10;
-    u8 *tbl;
+    register u8 *tbl;
     struct Str *str;
     struct Str *p;
     s32 ko;
@@ -31234,7 +31235,7 @@ void fn_800E5C68(s32 arg0) {
     n = (e->count + 8) / 9;
     fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
     tbl = e->tbl;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < n;) {
         fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
         for (j = 0; j < 3; j++) {
             str = NULL;
@@ -31252,6 +31253,7 @@ void fn_800E5C68(s32 arg0) {
                 fn_8037D0E8(p, 0);
             }
         }
+        ++i;
     }
     fn_8000ECA8(lbl_803BB628 + 0x54);
 }
