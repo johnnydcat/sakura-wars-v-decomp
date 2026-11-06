@@ -3061,12 +3061,13 @@ void fn_802D71A0(void);
 s32 index=fn_802D7190();
 void *result=0;
 void *node;
-s32 offset;
+s32 offset,indexOffset;
 u8 *table;
 if((u8)index>=8U || arg0>=4U) return 0;
 fn_802D71D0();
 offset=(arg0*4)&0x3fc;
-table=lbl_804AC628+0x30000+(((u8)index)*16)-0x7720;
+indexOffset=((u8)index)*16;
+table=lbl_804AC628+0x30000+indexOffset-0x7720;
 node=M2C_FIELD(table+offset,void**,0);
 if(node) {
 M2C_FIELD(table+offset,void**,0)=M2C_FIELD(node,void**,0);
