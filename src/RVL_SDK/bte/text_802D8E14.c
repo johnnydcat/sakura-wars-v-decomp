@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041F7A8[],lbl_8056F730[],lbl_8056F738[];
 typedef struct SdpDeviceIdResult { u16 spec, vendor, vendorSource, product, version; u8 primary; u8 url[80], description[80], documentation[80]; } SdpDeviceIdResult;
 typedef struct BteSecurityState { void *service; u8 pad4[12]; u32 mask[2]; u16 handle; u8 pad1A[0x5C]; u8 flags; u8 pad77[8]; u8 state, origin, requirements; } BteSecurityState;
 extern u8 lbl_8041C240[];
@@ -4109,7 +4110,7 @@ u8 afhFeatures;
             lbl_804D8ED8[0x27BE] = 0xFFU;
             lbl_804D8ED8[0x27BD] = 0xFFU;
             if ((u8) lbl_804D8ED8[0x27C0] >= 3U) {
-                ((void(*)(void*,const void*,u32,u32,u32,u32))fn_802D8800)((void*)0xD0002, &msg[0], temp_r27, 0xFF, temp_r29, 0xFF);
+                ((void(*)(void*,const void*,u32,u32,u32,u32))fn_802D8800)((void*)0xD0002, msg, temp_r27, 0xFF, temp_r29, 0xFF);
             }
             afhFeatures=lbl_804D8ED8[0x645];
             if (((afhFeatures & 8) || (lbl_804D8ED8[0x644] & 0x10) || (afhFeatures & 0x10)) && (((u8) lbl_804D8ED8[0x27BD] != temp_r27) || ((u8) lbl_804D8ED8[0x27BE] != temp_r29)) && (fn_802ED814(temp_r27, temp_r29) != 0)) {
