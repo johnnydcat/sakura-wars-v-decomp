@@ -26372,7 +26372,7 @@ void *fn_8001FE80(void*,s32);
 M2C_UNK fn_8036AF20(s32,s32);
 M2C_UNK fn_8036B8D0(s32,s32);
 extern f32 lbl_805715B0;
-u32 bits; f32 raw;
+u32 bits; f32 raw; f32 value,zero;
 u32 count2,idx2,id2,frame2;
 void *table2,*result2;
 u32 count,idx,id,frame;
@@ -26401,8 +26401,10 @@ if(!result2 || (frame2=M2C_FIELD(M2C_FIELD(arg0,void**,0x30),u32*,8),(s32)ABDA_S
 fn_8036AF20(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),s32*,0x20),(s32)result2);
 fn_8036B8D0(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),s32*,0x20),ABDA_SWAP32(frame2));
 }
+zero=lbl_805715B0;
+value=M2C_FIELD(arg0,f32*,0x38);
 M2C_FIELD(arg0,u32*,0)&=0xBFFFFFFF;
-return lbl_805715B0!=M2C_FIELD(arg0,f32*,0x38);
+return zero!=value;
 }
 #pragma global_optimizer reset
 #pragma dont_inline reset
@@ -32485,9 +32487,9 @@ fn_800636FC(arg0,arg1,arg3,arg4);
 M2C_FIELD(arg0,void**,0x10)=lbl_803E74C0;
 fn_80069C8C((u8*)arg0+0x148);
 M2C_FIELD(arg0,u32*,0)=0x474C4447;
-if(!arg2)arg2=lbl_805709A0;
+if(arg2) {} else arg2=lbl_805709A0;
 M2C_FIELD(arg0,s32*,0x140)=arg2;
-fn_8037EEDC((u8*)arg0+0xF4,0,0x4C);
+fn_8037EEDC(((Dialog80066FA4*)arg0)->controls,0,0x4C);
 M2C_FIELD(arg0,s32*,0x144)=0;
 p=(void*)fn_8000D7B8(0x48);
 M2C_FIELD(arg0,void**,0x144)=p;
@@ -32512,10 +32514,10 @@ M2C_FIELD(M2C_FIELD(arg0,u8**,0x144)+off,s32*,0)=value;
 }
 p=fn_8001787C(0x140);
 if(p)p=fn_80065364(p,(s32)arg0,-0x283C,(s32)(lbl_803B8170+0x18),(const Unk80065930*)lbl_8043BA68,9,1);
-M2C_FIELD(arg0,void**,0xF4)=p;
+((Dialog80066FA4*)arg0)->controls[0]=p;
 a=((VValue*)p)->v13();
 fn_80067EE0(arg0,fn_800B4718(&a));
-b=M2C_FIELD(arg0,VValue**,0xF4)->v13();
+b=((VValue*)((Dialog80066FA4*)arg0)->controls[0])->v13();
 fn_80067C34(arg0,fn_80067E34(arg0,fn_800B4718(&b)));
 M2C_FIELD(arg0,s32*,0x184)=M2C_FIELD(arg0,s32*,0x140);
 M2C_FIELD(arg0,s32*,0x188)=fn_8000FBD0();
