@@ -6963,7 +6963,7 @@ void fn_80394E74(s32 arg0) {
 #pragma use_lmw_stmw on
 void fn_80394EDC(s32 count, s32 *values, u32 *flags) {
     void fn_80393BDC(void);
-    M2C_UNK fn_80393EFC();
+    
     void fn_803941C8(void);
     void fn_803940E4(void);
     void fn_803942C4(s32, s32, u32);
