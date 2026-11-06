@@ -10889,7 +10889,7 @@ M2C_FIELD(q,f32*,0x1C)=-(delta/span);
 } else {
 mode=fn_800160C8();
 farg1=-farg1; farg0=-farg0;
-if(mode>2000 && (u32)mode<3000)fn_8039D3CC(farg0,farg1,farg2,farg3);
+if(2000<mode && 3000>mode)fn_8039D3CC(farg0,farg1,farg2,farg3);
 else if(mode>1000)fn_8039DEFC(farg0,farg1,farg2,farg3);
 }
 fn_8039B2D0(1);
