@@ -116,8 +116,11 @@ Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     return arg0;
 }
 #pragma opt_common_subs reset
+#pragma push
+#pragma global_optimizer off
 Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_UNK fn_802B2390();
+ u32 o,n,m,l,k,j,i,h,g,f,e,d,c,b,a;
  u8 *vt=lbl_80415FB8;
  arg0->unk6C=0;
  *(u8**)arg0=vt;
@@ -135,7 +138,36 @@ Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_FIELD(arg0,s32*,0x20)=0;
  M2C_FIELD(arg0,void**,0x64)=arg0;
  if(arg0->cb1C != NULL) arg0->cb1C();
- M2C_FIELD(arg0,FileInfo802B*,0x28)=*arg1;
+n=((u32*)arg1)[13];
+a=((u32*)arg1)[0];
+b=((u32*)arg1)[1];
+c=((u32*)arg1)[2];
+d=((u32*)arg1)[3];
+e=((u32*)arg1)[4];
+f=((u32*)arg1)[5];
+g=((u32*)arg1)[6];
+h=((u32*)arg1)[7];
+i=((u32*)arg1)[8];
+j=((u32*)arg1)[9];
+k=((u32*)arg1)[10];
+l=((u32*)arg1)[11];
+m=((u32*)arg1)[12];
+o=((u32*)arg1)[14];
+M2C_FIELD(arg0,u32*,40)=a;
+M2C_FIELD(arg0,u32*,44)=b;
+M2C_FIELD(arg0,u32*,48)=c;
+M2C_FIELD(arg0,u32*,52)=d;
+M2C_FIELD(arg0,u32*,56)=e;
+M2C_FIELD(arg0,u32*,60)=f;
+M2C_FIELD(arg0,u32*,64)=g;
+M2C_FIELD(arg0,u32*,68)=h;
+M2C_FIELD(arg0,u32*,72)=i;
+M2C_FIELD(arg0,u32*,76)=j;
+M2C_FIELD(arg0,u32*,80)=k;
+M2C_FIELD(arg0,u32*,84)=l;
+M2C_FIELD(arg0,u32*,88)=m;
+M2C_FIELD(arg0,u32*,92)=n;
+M2C_FIELD(arg0,u32*,96)=o;
  M2C_FIELD(arg0,s32*,0x14)=arg0->unk5C;
  fn_802B2390(arg0->sub14,0,0);
  M2C_FIELD(arg0,u8*,0x6d)=0;
@@ -143,6 +175,7 @@ Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_FIELD(arg0,u8*,4)=1;
  return arg0;
 }
+#pragma pop
 
 #pragma cplusplus on
 void *fn_802B2680(void *arg0, s32 arg1) {
