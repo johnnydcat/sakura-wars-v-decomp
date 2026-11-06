@@ -1,8 +1,8 @@
 /* Functions from 0x8017C100 to 0x8017EA44, found by decomp-toolkit. */
 #include "common.h"
 static inline s32 AnyPendingSlots8017E0D8(void **slots) {
- s32 i; void *p;
- for(i=0;i<4;i++) {p=slots[i];if(p && M2C_FIELD(p,u32*,0x3C)==1 && M2C_FIELD(p,s32*,0x40)==0)return 1;}
+ s32 i;
+ for(i=0;i<4;i++) {if(slots[i] && M2C_FIELD(slots[i],u32*,0x3C)==1 && M2C_FIELD(slots[i],s32*,0x40)==0)return 1;}
  return 0;
 }
 static inline s32 AnyPending8017E0D8(void) {
@@ -1299,7 +1299,7 @@ extern f32 lbl_805732C8,lbl_805732D8,lbl_805732DC; extern const char lbl_803C1AC
 void **slots; Variant b,a;void *p,*obj; s32 count,busy; f32 dt;
 switch(M2C_FIELD(arg0,s32*,0x2D8)){
 case 0:
-busy=AnyPending8017E0D8();
+busy=AnyPendingSlots8017E0D8(lbl_8044AE00);
 if(busy)break;
 p=fn_8001787C(200);if(p)p=fn_800C83A8(p,M2C_FIELD(lbl_8056FFC8,void**,0x5C),0,0,0);
 M2C_FIELD(arg0,void**,0x2E0)=p;if(!p)break;
