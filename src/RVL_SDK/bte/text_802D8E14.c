@@ -3432,6 +3432,7 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
 #pragma pop
 #pragma push
 #pragma opt_common_subs off
+#pragma scheduling 7400
 s32 fn_802E029C(void *arg0, void (*arg1)(u8 *)) {
 extern u8 lbl_8041B91C[];
 void fn_802D8D90(void *,s16,s32);
