@@ -1,5 +1,7 @@
 /* Functions from 0x80157C6C to 0x8015EF98, found by decomp-toolkit. */
 #include "common.h"
+typedef struct GaugeRect8015 { s32 v[8]; } GaugeRect8015;
+extern const GaugeRect8015 lbl_803C0520;
 #pragma cplusplus on
 struct Action8015 {
  u8 pad[0x10];
@@ -438,8 +440,8 @@ extern "C" void fn_801583F8(void *arg0){
 
 extern const f32 lbl_8057305C,lbl_80573064;extern char lbl_803C0480[];
 Motion8015 motion;void *obj,*data;f32 inv,x;s16 rem,pad,count,step;s32 start;
-if(!(M2C_FIELD(arg0,s32*,4)&8)){
-M2C_FIELD(arg0,u32*,4)|=8;
+if((M2C_FIELD(arg0,u32*,4)&8)==0){
+M2C_FIELD(arg0,u32*,4)=8|M2C_FIELD(arg0,u32*,4);
 data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
 step=M2C_FIELD(data,s16*,0x7E);count=M2C_FIELD(data,s16*,0x78);
 rem=count%step;pad=rem ? rem : step;
