@@ -1649,27 +1649,6 @@ static inline s32 GetParam_800F14E4(u8 *owner, s32 key) {
 }
 
 #pragma fp_contract off
-static inline void AimByHeight_800F14E4(void *self, void *obj, void **list, u32 count) {
-    M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
-    f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
-    f32 fn_80377728(void *, void *);
-    extern const f32 lbl_803BC2B8[];
-    extern const f32 lbl_805723E0, lbl_805723E4;
-    u32 i;
-    u8 *actor;
-    f32 scale, base, distance, height;
-    scale = lbl_805723E4;
-    base = lbl_803BC2B8[4];
-    for (i = 0; i < count; list++, i++) {
-        actor = *list;
-        distance = fn_801AFD10(obj, M2C_FIELD(self, void **, 0x4C), actor, 0, M2C_FIELD(self, s32 *, 0x60), 1);
-        height = M2C_FIELD(actor, f32 *, 0x264);
-        fn_801AF724(obj, M2C_FIELD(M2C_FIELD(self, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-            base + scale * (fn_80377728(M2C_FIELD(self, u8 **, 0x4C) + 0xBC, actor + 0xBC) - height),
-            distance, lbl_805723E0);
-    }
-}
-
 void fn_800F14E4(void *arg0) {
     typedef struct { s32 v[4]; } Vec4;
     typedef struct { u8 pad[0x4C]; u8 *owner; u8 pad2[0x10]; u32 mode; } Self;
@@ -8168,7 +8147,7 @@ M2C_UNK fn_803A11D0(f32*,f32*,s32); M2C_UNK fn_801C19C8(void*,s32);
 Vec4f_ED64 dir,out,oldpos;
 f32 x,y,z,w;
 u32 i,index; void **list; void *obj,*table,*entry;
-u8 *a,*b,*c,*d,*base;
+u8 *d,*c,*b,*a,*base;
 f32 rate; u32 v3,v2,v1,v0;
 base=lbl_803BC680;
 fn_803ABC68(arg0);
