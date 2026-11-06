@@ -100,15 +100,19 @@ extern "C" void fn_80079B64(void *);
 
 static inline void *GetBlendSource8007(void *arg0) {
     void *temp;
+    void *result;
 
     if (M2C_FIELD(arg0, void **, 0xB4) != NULL) {
-        return M2C_FIELD(arg0, void **, 0xB4);
+        result = M2C_FIELD(arg0, void **, 0xB4);
+    } else {
+        temp = M2C_FIELD(arg0, void **, 0x214);
+        if (temp != NULL && M2C_FIELD(arg0, u32 *, 0x9C) == 1) {
+            result = (u8 *)temp + 0x9C;
+        } else {
+            result = NULL;
+        }
     }
-    temp = M2C_FIELD(arg0, void **, 0x214);
-    if (temp != NULL && M2C_FIELD(arg0, u32 *, 0x9C) == 1) {
-        return (u8 *)temp + 0x9C;
-    }
-    return NULL;
+    return result;
 }
 
 static inline void SetPalette8007(void *arg0, void *arg1) {
@@ -378,19 +382,17 @@ extern "C" void fn_80079B04(void *arg0) {
 #pragma cplusplus reset
 
 void fn_80079B64(void *arg0) {
-    void *obj;
     void *src;
     void *param;
     void *dflt;
     s32 count;
 
-    obj = M2C_FIELD(arg0, void **, 0x218);
-    if (obj != NULL) {
+    if (M2C_FIELD(arg0, void **, 0x218) != NULL) {
         src = GetBlendSource8007(arg0);
         param = M2C_FIELD(arg0, void **, 0xC8);
         count = M2C_FIELD(param, s32 *, 0x528);
         dflt = (u8 *)param + 0x128;
-        ApplyPalette8007(arg0, obj, src, dflt, count);
+        ApplyPalette8007(arg0, M2C_FIELD(arg0, void **, 0x218), src, dflt, count);
     }
 }
 
