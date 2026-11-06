@@ -318,11 +318,15 @@ typedef struct EntryList {
     u8 *entries;
 } EntryList;
 
-static inline void Quat_Set(f32 *q, f32 x, f32 y, f32 z, f32 w) {
-    q[0] = x;
-    q[1] = y;
-    q[2] = z;
-    q[3] = w;
+static inline void Quat_Copy(const f32 *src, f32 *dst) {
+    f32 x = src[0];
+    f32 y = src[1];
+    f32 z = src[2];
+    f32 w = src[3];
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = w;
 }
 
 #pragma cplusplus on
@@ -2623,8 +2627,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     extern u8 lbl_8056D908[];
     u16 spA;
     u16 sp8;
-    u16 b;
     u16 a;
+    u16 b;
     s32 i;
     u16 *p;
 
@@ -7894,8 +7898,9 @@ s32 fn_803970B4(void *arg0, u32 arg1, f32 farg0) {
 s32 fn_80397160(void *arg0, void *arg1, u32 arg2, f32 farg0) {
 extern f32 lbl_80575A08;
 void *p; f32 lo; f32 hi;
-s32 count = M2C_FIELD(arg1,s32*,4);
-p = (u8*)M2C_FIELD(arg1,void**,12) + 16 * fn_80396DC8(M2C_FIELD(arg1,u16**,8),0,count,(u16)arg2);
+s32 *track = arg1;
+s32 count = track[1];
+p = (u8*)(void*)track[3] + 16 * fn_80396DC8((u16*)track[2],0,count,(u16)arg2);
 M2C_FIELD(arg0,u16*,0x1C)=M2C_FIELD(p,s32*,4);
 M2C_FIELD(arg0,u16*,0x1E)=M2C_FIELD(p,s32*,8);
 if(M2C_FIELD(p,u16*,0)!=1) {
@@ -11996,64 +12001,17 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
 }
 
 void fn_8039F828(f32 *m, const f32 *q) {
-    extern f32 lbl_80575BC8;
-    extern f32 lbl_80575BCC;
-    extern f32 lbl_80575BD0;
-    f32 zz;
-    f32 yy;
-    f32 xx;
-    f32 z2;
-    f32 w2;
-    f32 y2;
-    f32 x2;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 c1;
-    f32 c2;
-    f32 c3;
-    f32 w;
-    f32 two;
-    f32 one;
-    f32 zero;
-    f32 a;
-    f32 b;
-
-    x = q[0];
-    two = lbl_80575BD0;
-    y = q[1];
-    z = q[2];
-    w = q[3];
-    x2 = two * x;
-    y2 = two * y;
-    z2 = two * z;
-    w2 = two * w;
-    zero = lbl_80575BCC;
-    yy = y2 * y;
-    one = lbl_80575BC8;
-    xx = x2 * x;
-    zz = z2 * z;
-    m[3] = zero;
-    c1 = one - yy;
-    c2 = one - xx;
-    m[7] = zero;
-    c3 = one - zz;
-    m[11] = zero;
-    m[0] = c1 - zz;
-    m[5] = c3 - xx;
-    m[10] = c2 - yy;
-    a = x2 * y;
-    b = w2 * z;
-    m[4] = a + b;
-    m[1] = a - b;
-    a = y2 * z;
-    b = w2 * x;
-    m[6] = a - b;
-    m[9] = a + b;
-    a = z2 * x;
-    b = w2 * y;
-    m[2] = a + b;
-    m[8] = a - b;
+extern f32 lbl_80575BC8, lbl_80575BCC, lbl_80575BD0;
+f32 zz,yy,xx,z2,y2,w2,x2,x,y,z,c1,c2,c3,w,two,one,zero,a,b;
+x=q[0];two=lbl_80575BD0;y=q[1];z=q[2];
+x2=two*x;y2=two*y;w=q[3];z2=two*z;
+zero=lbl_80575BCC;w2=two*w;
+yy=y2*y;one=lbl_80575BC8;xx=x2*x;zz=z2*z;
+m[3]=zero;c1=one-yy;c2=one-xx;m[7]=zero;c3=one-zz;m[11]=zero;
+m[0]=c1-zz;m[5]=c3-xx;m[10]=c2-yy;
+a=x2*y;b=w2*z;m[4]=a+b;m[1]=a-b;
+a=y2*z;b=w2*x;m[6]=a-b;m[9]=a+b;
+a=z2*x;b=w2*y;m[2]=a+b;m[8]=a-b;
 }
 
 void fn_8039F8DC(f32 * __restrict out, f32 * __restrict m, s32 *order) {
@@ -14341,13 +14299,13 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
-#pragma peephole off
+#pragma global_optimizer off
 u16 sp8; s32 x;
 if (!arg0 || !arg1) return 0;
 sp8 = *(u16 *)arg1; x = __lhbrx(&sp8, 0);
 *arg0 = (f32)(((x & 0x200) >> 3) + ((x & 0x400) >> 5) + (((x & 0x100) >> 1) + ((x & 0x800) >> 7)) + (((x >> 9) & 8) + ((x >> 11) & 4) + (((x >> 15) & 1) + ((x >> 13) & 2))));
 return 1;
-#pragma peephole reset
+#pragma global_optimizer reset
 }
 
 void fn_803A3764(s32 high,u32 low,void *arg2) {
