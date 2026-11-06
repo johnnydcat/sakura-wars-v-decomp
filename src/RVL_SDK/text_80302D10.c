@@ -3670,6 +3670,8 @@ void fn_80308E30(s32 arg0) {
     lbl_805704E4 = arg0;
 }
 
+#pragma push
+#pragma opt_common_subs off
 s32 __DVDGetCoverStatus(void) {
     M2C_UNK fn_8030C400(void (*)(void));
     s32 fn_8030C3D0(void);
@@ -3678,7 +3680,6 @@ s32 __DVDGetCoverStatus(void) {
     extern s32 lbl_805704E4;
     extern s64 lbl_80570508;
     s32 status;
-    s64 diff;
 
     lbl_805704E4 = 0;
     fn_8030C400((void (*)(void))fn_80308E30);
@@ -3688,13 +3689,12 @@ s32 __DVDGetCoverStatus(void) {
         return 0;
     }
     status = fn_8030C3D0();
-    diff = __OSGetSystemTime() - lbl_80570508;
-    if (diff < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
+    if (__OSGetSystemTime() - lbl_80570508 < (s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100)) {
         return 0;
     }
     return (status & 1) ? 1 : 2;
 }
-
+#pragma pop
 void fn_80308F10(void (*arg0)(s32, void *)) {
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
@@ -8317,17 +8317,16 @@ void fn_803125F0(void) {
     extern void *__GXData;
     u32 nrm;
     u32 cols;
-    volatile GXWritePipe *pipe;
     u32 tex;
     void *gx;
 
-    ((volatile GXWritePipe *)0xCC008000)->byte = 8;
+    *(volatile u8 *) 0xCC008000 = 8;
     gx = __GXData;
-    ((volatile GXWritePipe *)0xCC008000)->byte = 0x50;
-    ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x14);
-    ((volatile GXWritePipe *)0xCC008000)->byte = 8;
-    ((volatile GXWritePipe *)0xCC008000)->byte = 0x60;
-    ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x18);
+    *(volatile u8 *) 0xCC008000 = 0x50;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x14);
+    *(volatile u8 *) 0xCC008000 = 8;
+    *(volatile u8 *) 0xCC008000 = 0x60;
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(gx, u32 *, 0x18);
     if (M2C_FIELD(gx, u8 *, 0x525) != 0) {
         nrm = 2;
     } else {
@@ -8336,10 +8335,9 @@ void fn_803125F0(void) {
     cols = (u32) (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
     tex = (u32) (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
     tex = (tex << 4) | cols;
-    pipe = (volatile GXWritePipe *)0xCC008000;
-    pipe->byte = 0x10;
-    pipe->word = 0x1008;
-    pipe->word = tex | (nrm << 2);
+    *(volatile u8 *) 0xCC008000 = 0x10;
+    *(volatile u32 *) 0xCC008000 = 0x1008;
+    *(volatile u32 *) 0xCC008000 = tex | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 #pragma optimization_level reset
@@ -8810,39 +8808,35 @@ void fn_80313320(void) {
     extern void *__GXData;
     extern u8 lbl_80570610;
     extern M2C_UNK lbl_80570608;
-    {
-        M2C_UNK level;
-        void *gx;
+    M2C_UNK level;
+    void *gx;
+    u32 reg;
 
-        level = OSDisableInterrupts();
-        *(volatile u8 *)0xCC008000 = 0x61;
-        gx = __GXData;
-        *(volatile u32 *)0xCC008000 = 0x45000002;
-        if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
-            fn_80313770();
-        }
-        *(volatile s32 *)0xCC008000 = 0;
-        *(volatile s32 *)0xCC008000 = 0;
-        *(volatile s32 *)0xCC008000 = 0;
-        *(volatile s32 *)0xCC008000 = 0;
-        *(volatile s32 *)0xCC008000 = 0;
-        *(volatile s32 *)0xCC008000 = 0;
-        *(volatile s32 *)0xCC008000 = 0;
-        *(volatile s32 *)0xCC008000 = 0;
-        fn_802D5380();
-        lbl_80570610 = 0;
-        OSRestoreInterrupts(level);
-        M2C_FIELD(gx, u16 *, 2) = 0;
+    level = OSDisableInterrupts();
+    reg = 0x45000002;
+    *(volatile u8 *)0xCC008000 = 0x61;
+    gx = __GXData;
+    *(volatile u32 *)0xCC008000 = reg;
+    if (M2C_FIELD(gx, const s32 *, 0x5FC) != 0) {
+        fn_80313770();
     }
-    {
-        M2C_UNK level;
-
-        level = OSDisableInterrupts();
-        while (lbl_80570610 == 0) {
-            OSSleepThread(&lbl_80570608);
-        }
-        OSRestoreInterrupts(level);
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    *(volatile s32 *)0xCC008000 = 0;
+    fn_802D5380();
+    lbl_80570610 = 0;
+    OSRestoreInterrupts(level);
+    M2C_FIELD(gx, u16 *, 2) = 0;
+    level = OSDisableInterrupts();
+    while (lbl_80570610 == 0) {
+        OSSleepThread(&lbl_80570608);
     }
+    OSRestoreInterrupts(level);
 }
 
 void fn_803133F0(void) {
@@ -9344,6 +9338,8 @@ void fn_803140C0(u32 arg0) {
     M2C_FIELD(gx, u32 *, 0x24C) = reg;
 }
 
+#pragma push
+#pragma scheduling on
 u32 fn_803140F0(f32 farg0) {
     extern void *__GXData;
     extern f32 lbl_80575418;
