@@ -275,6 +275,7 @@ typedef struct Pair8 {
 } Pair8;
 #pragma cplusplus on
 inline void *operator new(unsigned long, void *p) { return p; }
+inline void *operator new[](unsigned long, void *p) { return p; }
 struct PairBlock9 {
     Pair8 pairs[9];
     PairBlock9() : pairs() {}
@@ -5275,44 +5276,45 @@ void fn_8018D7CC(void *arg0) {
     f32 fn_8039E128(s32);
     extern void *lbl_8056FF88;
     extern const f32 lbl_805733AC,lbl_805733B0;
-    s32 *selected;
-    s32 *b;
-    s32 *a;
-    void *obj;
+    register void *a;
+    void *self;
+    void *b;
+    register void *selected;
     u8 *data;
+    void *obj;
     s32 first,second;
-    u32 mode;
+    unsigned mode;
     void *old;
-    selected=NULL;
-    obj=M2C_FIELD(arg0,void**,0x4C);
+    selected=0;
+    self=arg0;
+    obj=M2C_FIELD(self,void**,0x4C);
     data=M2C_FIELD(obj,u8**,0x238);
     if (!(M2C_FIELD(obj,u32*,0xAC)&4)) {
-        mode=M2C_FIELD(arg0,u32*,0x60);
+        mode=M2C_FIELD(self,u32*,0x60);
         if (mode==0) goto zero;
         if (mode==2) goto two;
         if (mode==4) goto four;
         goto chosen;
-        zero: selected=(s32*)(data+0x554); goto chosen;
+        zero: selected=data+0x554; goto chosen;
         two: first=1; second=2; goto choose;
         four: first=3; second=4;
         {
         choose:
-            a=(s32*)(data+first*8+0x554);
-            b=(s32*)(data+second*8+0x554);
+            a=data+first*8+0x554;
+            b=data+second*8+0x554;
             if (M2C_FIELD(a,s32*,0)>=0) {
                 if (M2C_FIELD(b,s32*,0)>=0) {
-                    if (((f32 (*)(f32))fn_8039E128)(lbl_805733AC)<lbl_805733B0) selected=a;
-                    else a=b;
+                    a=((f32 (*)(f32))fn_8039E128)(lbl_805733AC)<lbl_805733B0 ? a:b;
                     selected=a;
                 } else selected=a;
             } else if (M2C_FIELD(b,s32*,0)>=0) selected=b;
         }
         chosen:
         if (selected) {
-            old=M2C_FIELD(arg0,void**,0x80);
+            old=M2C_FIELD(self,void**,0x80);
             if (old) fn_801A2FA0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,M2C_FIELD(old,s32*,0));
             fn_801A2CF0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,M2C_FIELD(selected,s32*,0),0,M2C_FIELD(selected,f32*,4));
-            M2C_FIELD(arg0,void**,0x80)=selected;
+            M2C_FIELD(self,void**,0x80)=selected;
         }
     }
 }
