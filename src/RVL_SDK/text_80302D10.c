@@ -114,6 +114,8 @@ static inline void GXFlushPrimitive(void *gx) {
     M2C_FIELD(gx,u16*,2)=1;
 }
 
+volatile s32 __EXITimeBase[0x1000] : 0x80000000;
+
 static inline s32 EXIAttachInternal(s32 chan, s32 callback) {
     extern u8 Ecb_804E6320[];
     s32 __EXIProbe(s32);
