@@ -14895,7 +14895,8 @@ void fn_800C152C(void *arg0) {
     s32 fn_8001B544(s32);
     u32 flags;
     flags = M2C_FIELD(arg0, u32 *, 4);
-    if (!(flags & 0x40000000) && (flags & 0x20000000)) {
+    if ((flags & 0x40000000) || !(flags & 0x20000000)) return;
+    {
         fn_8001AAF0(M2C_FIELD(arg0, s32 *, 0x1C));
         M2C_FIELD(arg0, u32 *, 4) &= ~0x08000000;
         if (fn_8001B544(M2C_FIELD(arg0, s32 *, 0x1C)) != 0) {
@@ -22746,18 +22747,19 @@ void fn_800D4190(void) {
 }
 
 void fn_800D4194(void *arg0, void *arg1) {
-    typedef struct Scale {
-        u32 count;
-        u8 pad[0x40];
-        f32 scale;
-    } Scale;
     M2C_UNK fn_800D1D80(void *, f32);
     M2C_UNK fn_800D7EF0(void *, void *, f32);
     M2C_UNK fn_800D7F0C(void *);
-
-    fn_800D7EF0(arg0, arg1, ((Scale *) lbl_8043B210)->count * ((Scale *) lbl_8043B210)->scale);
+    extern M2C_UNK lbl_8043B210[24];
+    f32 value;
+    u32 count;
+    count = lbl_8043B210[0];
+    value = (f32)count * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+    fn_800D7EF0(arg0, arg1, value);
     fn_800D7F0C(arg0);
-    fn_800D1D80(arg0, ((Scale *) lbl_8043B210)->count * ((Scale *) lbl_8043B210)->scale);
+    count = lbl_8043B210[0];
+    value = (f32)count * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
+    fn_800D1D80(arg0, value);
 }
 
 void *fn_800D4234(void *arg0) {
