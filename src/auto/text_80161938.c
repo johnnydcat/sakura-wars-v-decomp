@@ -900,6 +900,7 @@ extern "C" M2C_UNK fn_803A0ED0(void *, void *, void *);
 extern "C" void fn_803A11D0(void *, void *, void *);
 extern "C" void fn_803A1100(void *, void *);
 extern "C" void fn_803A12B0(void *, void *, f32);
+extern "C" M2C_UNK fn_803A1240(void *, void *, void *);
 
 extern "C" void fn_80162FC8(void *arg0) {
 extern QuatA040 lbl_803C4968, lbl_803C4958;
