@@ -5521,6 +5521,8 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
     return lbl_80570E5C;
 }
 
+#pragma scheduling on
+#pragma opt_common_subs off
 s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
@@ -5546,14 +5548,14 @@ s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     obj = (void *)fn_8000D760(0x1D0);
     if (obj != NULL) {
         obj = fn_803B0BC0(obj, 1, arg1, arg2);
-        M2C_FIELD(arg0, void **, 0x6C) = obj;
     }
+    M2C_FIELD(arg0, void **, 0x6C) = obj;
     if (M2C_FIELD(arg0, s32 *, 0xB4) != -1) {
         buf = fn_8001787C(0x10C);
         if (buf != 0) {
             buf = fn_800BCC64(buf, arg0, (s32) M2C_FIELD(arg0, void **, 0x6C));
-            M2C_FIELD(arg0, void **, 0xB0) = buf;
         }
+        M2C_FIELD(arg0, void **, 0xB0) = buf;
         fn_800BCDF0((s32) buf, M2C_FIELD(arg0, s32 *, 0xB4));
     }
     fn_803B3008(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), (s32) (lbl_803B6F6C + 0x67));
@@ -5578,7 +5580,8 @@ s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     return 1;
 }
-
+#pragma opt_common_subs reset
+#pragma scheduling reset
 M2C_UNK fn_800136A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 lbl_8056FCF4;
     extern s32 lbl_8056FCF8;
@@ -42431,3 +42434,4 @@ M2C_FIELD(arg0,u32 *,0)|=0x40000000;
 extern u8 lbl_8043BA68[192];
 extern const u8 lbl_803B8170[];
 extern u8 lbl_8056FDD9, lbl_8056FDDA, lbl_8056FDDB;
+typedef struct Obj13520 { u8 pad0[0x6C]; void *object; u8 pad70[0x40]; void *buffer; s32 id, active, valueBC, valueC0, valueC4, valueC8; } Obj13520;
