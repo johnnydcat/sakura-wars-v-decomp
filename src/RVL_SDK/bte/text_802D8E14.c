@@ -1881,7 +1881,7 @@ s32 fn_802E61E4(s32 arg0) {
 M2C_UNK fn_802E6234(void (*arg0)(s32,s32,s32)) {
  s32 i;
  for(i=0;i<2;i++) {
- if(M2C_FIELD(lbl_804D8ED8+i*4,u32 *,0x192C)==(u32)arg0) {
+ if((u32)arg0==M2C_FIELD(lbl_804D8ED8+i*4,u32 *,0x192C)) {
  M2C_FIELD(lbl_804D8ED8+i*4,u32 *,0x192C)=0; return 1;
  }
  } return 0;
@@ -2648,6 +2648,7 @@ if(p[0] && M2C_FIELD(p,u16 *,2)==arg0) return p;
 }
 return 0;
 }
+#pragma optimization_level reset
 #pragma scheduling off
 void fn_802F6CB0(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x58)=M2C_FIELD(arg1,BteFlowSpec *,8); }
 #pragma scheduling reset
