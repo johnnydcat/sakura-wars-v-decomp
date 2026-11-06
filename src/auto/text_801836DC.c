@@ -1,7 +1,6 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-static inline f32 MotionHeight95D74(f32 delta, f32 scale, f32 origin, f32 offset) { return delta*scale+origin+offset; }
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
