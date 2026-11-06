@@ -7332,7 +7332,7 @@ s32 fn_80303D50(void *, void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 u8 *base=lbl_804552B8;
 u8 *slot,*slots;
-s32 i;
+u32 i;
 u8 *p;
 s8 buf[0x100];
 u32 len;
@@ -7354,7 +7354,7 @@ return 0;
 slot=0;
 p=base+0x18;
 for(i=0;i<40;p+=0x64,i++) {
-if(*(s8*)p==0) {slots=base+0x18; i*=0x64; slot=slots+i; break;}
+if(*(s8*)p==0) {i*=0x64; slots=base+0x18; slot=slots+i; break;}
 }
 if(!slot) {
 cb=M2C_FIELD(base,void (**)(s32,u8*,s32),4);
@@ -13330,7 +13330,7 @@ s32 fn_8024F868(void *arg0) {
  size=count*frame;extra=frame*2;
  }
  sum=a; sum+=extra; sum+=size; sum+=e; size=sum;
- total=b+c+d;
+ total=b; total+=c; total+=d;
  size=(u32)total+(u32)size;
  size=(u32)f+(u32)size;
  total=size+0x5060;
@@ -20132,9 +20132,8 @@ s32 fn_80273EA0(void *arg0, s32 arg1, void *arg2, s32 arg3, s64 arg4) {
     s32 spC, sp8;
     s32 sp10[8];
     void *t;
-    s32 mode, id, cond, ok;
+    s32 mode, id, v, cond, ok;
     u32 b;
-    s32 v;
 
     if (fn_8027E748((s32) arg0, 5) == 0) {
         return 1;
@@ -20154,7 +20153,7 @@ s32 fn_80273EA0(void *arg0, s32 arg1, void *arg2, s32 arg3, s64 arg4) {
         goto done;
     case2:
         fn_80274750(arg0, &sp8, &spC);
-        v = (spC >= 2) ? 2 : arg1;
+        v = (spC < 2) ? arg1 : 2;
         goto done;
     dflt:
         v = arg1;
@@ -22680,6 +22679,8 @@ if(p) M2C_FIELD(*(void **)p,void (**)(void *,u8 *),0x24)(p,lbl_80414714+0x6C);
 return result;
 }
 #pragma dont_inline reset
+#pragma global_optimizer reset
+#pragma dont_inline on
 s32 fn_8027CB58(void *arg0) {
 s32 fn_80272BE8(M2C_UNK, M2C_UNK);
 s32 fn_80272D98();
