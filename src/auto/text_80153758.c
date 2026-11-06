@@ -156,15 +156,10 @@ void fn_801539C8(void *arg0) {
     s32 v;
     s32 idx;
 
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000)) {
-        if (M2C_FIELD(arg0, s32 *, 0x4C) != 8) {
-            goto run;
-        }
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || M2C_FIELD(arg0, s32 *, 0x4C) == 8) {
+        return;
     }
-    return;
-run:
-    flag = 0;
-    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    switch (flag = 0, M2C_FIELD(arg0, s32 *, 0x4C)) {
     case 0:
         if (!fn_801661D0(0)) break;
         fn_801541F8(arg0, M2C_FIELD(arg0, s32 *, 0x19C));
@@ -826,12 +821,12 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
     extern const f32 lbl_80573018;
     Rect801566A4 rect;
     u32 tagA, tagB, tagC, tagD;
-    s32 offset;
-    s32 idx;
     s32 i;
     s32 count;
+    s32 idx;
     s32 key;
     void *res;
+    void **parts;
     f32 lo, hi, ratio;
 
     fn_8014BD84(arg0, M2C_FIELD(arg0, s32 *, 0x1D0) * 2);
@@ -841,11 +836,9 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
     hi = lbl_80573018;
     lo = lbl_80573008;
     count = 0;
-    i = 0;
-    offset = 0;
-    for (; i < M2C_FIELD(arg0, s32 *, 0x6C); i += 2, offset += 8) {
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, offset), void **, 0x1C) = *M2C_FIELD(arg0, void ***, 0x70);
-        M2C_FIELD(M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x68) + offset, void **, 4), void **, 0x1C) = *M2C_FIELD(arg0, void ***, 0x70);
+    for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x6C); i += 2) {
+        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x68)[i], void **, 0x1C) = *M2C_FIELD(arg0, void ***, 0x70);
+        M2C_FIELD(M2C_FIELD(arg0, void ***, 0x68)[i + 1], void **, 0x1C) = *M2C_FIELD(arg0, void ***, 0x70);
         if (i == 0) {
             {
                 s32 maximum = M2C_FIELD(arg1, s16 *, 0x6C);
@@ -857,7 +850,7 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
                     if (ratio > hi) ratio = hi;
                     if (ratio < lo) ratio = lo;
                 }
-                fn_8015D1F0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, offset), 0x3E, arg1, ratio);
+                fn_8015D1F0(M2C_FIELD(arg0, void ***, 0x68)[i], 0x3E, arg1, ratio);
             }
             {
                 s32 maximum = M2C_FIELD(arg1, s16 *, 0x72);
@@ -869,20 +862,20 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
                     if (ratio > hi) ratio = hi;
                     if (ratio < lo) ratio = lo;
                 }
-                fn_8015D498(M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x68) + offset, void **, 4), 0x3E, arg1, ratio);
+                fn_8015D498(M2C_FIELD(arg0, void ***, 0x68)[i + 1], 0x3E, arg1, ratio);
             }
             tagA = 0x534C4C48;
             key = __lwbrx(&tagA, 0);
 #pragma cplusplus on
             res = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), TagObj **, 0x54)->find(key);
 #pragma cplusplus reset
-            fn_801652EC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x54), M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, offset), res);
+            fn_801652EC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x54), M2C_FIELD(arg0, void ***, 0x68)[i], res);
             tagB = 0x534C4C4B;
             key = __lwbrx(&tagB, 0);
 #pragma cplusplus on
             res = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), TagObj **, 0x54)->find(key);
 #pragma cplusplus reset
-            fn_801652EC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x54), M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x68) + offset, void **, 4), res);
+            fn_801652EC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x54), M2C_FIELD(arg0, void ***, 0x68)[i + 1], res);
         } else {
             {
                 s32 maximum = M2C_FIELD(*arg2, s16 *, 0x6C);
@@ -894,7 +887,7 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
                     if (ratio > hi) ratio = hi;
                     if (ratio < lo) ratio = lo;
                 }
-                fn_8015D1F0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, offset), 0x3E, *arg2, ratio);
+                fn_8015D1F0(M2C_FIELD(arg0, void ***, 0x68)[i], 0x3E, *arg2, ratio);
             }
             {
                 s32 maximum = M2C_FIELD(*arg2, s16 *, 0x72);
@@ -906,7 +899,7 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
                     if (ratio > hi) ratio = hi;
                     if (ratio < lo) ratio = lo;
                 }
-                fn_8015D498(M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x68) + offset, void **, 4), 0x3E, *arg2, ratio);
+                fn_8015D498(M2C_FIELD(arg0, void ***, 0x68)[i + 1], 0x3E, *arg2, ratio);
             }
             idx = fn_80156D7C(arg0, count);
             if (idx >= 0) {
@@ -915,13 +908,13 @@ void fn_801566A4(void *arg0, void *arg1, void **arg2) {
 #pragma cplusplus on
                 res = M2C_FIELD(arg0, TagObj ***, 0x60)[idx]->find(key);
 #pragma cplusplus reset
-                fn_801652EC(M2C_FIELD(arg0, void ***, 0x60)[idx], M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, offset), res);
+                fn_801652EC(M2C_FIELD(arg0, void ***, 0x60)[idx], M2C_FIELD(arg0, void ***, 0x68)[i], res);
                 tagD = 0x534C4C45;
                 key = __lwbrx(&tagD, 0);
 #pragma cplusplus on
                 res = M2C_FIELD(arg0, TagObj ***, 0x60)[idx]->find(key);
 #pragma cplusplus reset
-                fn_801652EC(M2C_FIELD(arg0, void ***, 0x60)[idx], M2C_FIELD((u8 *)M2C_FIELD(arg0, void **, 0x68) + offset, void **, 4), res);
+                fn_801652EC(M2C_FIELD(arg0, void ***, 0x60)[idx], M2C_FIELD(arg0, void ***, 0x68)[i + 1], res);
             }
             arg2++;
             count++;
