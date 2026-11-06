@@ -691,6 +691,12 @@ void fn_802E2BA8(void) {
 
 }
 
+u8 fn_802E31B0(void) {
+    extern u8 lbl_804D8ED8[10184];
+
+    return lbl_804D8ED8[0x1848];
+}
+
 void fn_802E3AF8(void) {
 
 }
