@@ -10,6 +10,7 @@ typedef struct S3 {
 
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_80214264(void) {
 extern s32 lbl_8040B3C0[];
 extern const S3 lbl_803C9750;
