@@ -95,13 +95,15 @@ return (NotifyList*)lbl_8048BF24;
 }
 static inline NotifyList *GetRangeListLocked(void) {
 RangeInterruptGuard guard;
-NotifyList *list=(NotifyList*)lbl_8048BF24;
+NotifyList *result;
 if(lbl_80570188==0){
+NotifyList *list=(NotifyList*)lbl_8048BF24;
 InitRangeList(list);
 __register_global_object(list,(void*)fn_8029B4C0,lbl_8048BF18);
 lbl_80570188=1;
 }
-return list;
+result=(NotifyList*)lbl_8048BF24;
+return result;
 }
 static inline RangeNode *RangeBegin() { return (RangeNode*)GetRangeList()->next; }
 static inline RangeNode *RangeEnd() { return (RangeNode*)&GetRangeList()->next; }
