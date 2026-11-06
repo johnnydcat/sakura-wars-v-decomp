@@ -517,29 +517,37 @@ void fn_8029A060(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     arg2[4] = v4;
 }
 
-void fn_8029A0F0(void *arg0, s32 arg1, void *out, f32 t) {
-    struct Entry {
-        u16 a;
-        u16 b;
-        u16 c;
-        u16 d;
-        u16 e;
-    };
-    extern const struct Entry lbl_803D4704[];
-    s32 max;
-    s32 i;
-    s32 idx;
+void fn_8029A0F0(void *arg0, s32 arg1, u16 *out, f32 t) {
+    extern const u16 lbl_803D4704[][5];
+    s32 limit;
     f32 eased;
+    f32 fval;
+    s32 idx;
+    u16 v0;
+    u16 v1;
+    u16 v2;
+    u16 v3;
+    u16 v4;
 
-    max = 0x79;
+    limit = 0x79;
     eased = t * (2.0f - t);
-    i = (f32) max * eased;
-    idx = ClampIndex(i, max);
-    M2C_FIELD(out, u16 *, 0) = lbl_803D4704[idx].a;
-    M2C_FIELD(out, u16 *, 2) = lbl_803D4704[idx].b;
-    M2C_FIELD(out, u16 *, 4) = lbl_803D4704[idx].c;
-    M2C_FIELD(out, u16 *, 6) = lbl_803D4704[idx].d;
-    M2C_FIELD(out, u16 *, 8) = lbl_803D4704[idx].e;
+    fval = (f32) limit * eased;
+    idx = (s32) fval;
+    if (idx > limit) {
+        idx = limit;
+    } else {
+        idx = (idx < 0) ? 0 : idx;
+    }
+    v0 = lbl_803D4704[idx][0];
+    v1 = lbl_803D4704[idx][1];
+    v2 = lbl_803D4704[idx][2];
+    v3 = lbl_803D4704[idx][3];
+    v4 = lbl_803D4704[idx][4];
+    out[0] = v0;
+    out[1] = v1;
+    out[2] = v2;
+    out[3] = v3;
+    out[4] = v4;
 }
 
 void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
@@ -1128,14 +1136,7 @@ void fn_8029B410(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" void *fn_8029B430(void) {
-    s32 level;
-
-    level = OSDisableInterrupts();
-    static ListObj list;
-    OSRestoreInterrupts(level);
-    return &list;
-}
+extern "C" void *fn_8029B430(void) { return GetRangeList(); }
 #pragma cplusplus off
 void *fn_8029B4C0(void *arg0, s32 arg1) {
     M2C_UNK fn_802B1800(void *, s32);
@@ -3263,8 +3264,8 @@ void fn_8029FCA0(void *arg0, u8 arg1) {
     fn_803519D0(fn_802A7B20() + 0x354);
     M2C_FIELD(arg0, u8 *, 0xCE) = arg1;
     for (i = 0; i < 0x10; i++) {
-        if (M2C_FIELD(arg0, s32 *, 0x100 + i * 4) != 0) {
-            fn_802A1810(M2C_FIELD(arg0, s32 *, 0x100 + i * 4), arg1);
+        if (((s32 *) ((u8 *) arg0 + 0x100))[i] != 0) {
+            fn_802A1810(((s32 *) ((u8 *) arg0 + 0x100))[i], arg1);
         }
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
@@ -3682,12 +3683,13 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs off
 void fn_802A0A50(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
-    
+
     fn_8029FA60(arg0 + 0x110, arg1, arg2);
     if (arg4 > 0) {
         fn_8029FD30(arg0 + 0x110, arg3, arg4);
     }
-    arg0[0x289] = 1;
+    M2C_FIELD(arg0, u8 *, 0x289) = 1;
+    return;
 }
 #pragma opt_common_subs reset
 #pragma dont_inline off
