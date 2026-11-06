@@ -2520,14 +2520,12 @@ s32 fn_8022F00C(void *);
 s32 fn_8022F04C(void *);
 extern const u8 lbl_803CA7C8[];
 void *handle;
-
 s32 status;
-void *entry; s32 index; s32 serial;
-void *entry2; s32 index2;
+u16 serial; s32 index; void *entry;
 fn_802371E4();
 index=lbl_8044ED58%16;
-serial=M2C_FIELD(lbl_8044ED38,u16*,6)+1;
 entry=lbl_8044EC38+index*16;
+serial=M2C_FIELD(lbl_8044ED38,u16*,6)+1;
 M2C_FIELD(entry,u8*,0)=3;
 M2C_FIELD(entry,u8*,1)=0;
 M2C_FIELD(entry,u16*,2)=serial;
@@ -2550,15 +2548,15 @@ M2C_FIELD(arg0,u8*,0)=0; M2C_FIELD(arg0,void**,4)=0;
 fn_8022EE88(handle); fn_8022EA50(handle);
 }
 memset(arg0,0,0x34);
-index2=lbl_8044ED58%16;
-entry2=lbl_8044EC38+index2*16;
-M2C_FIELD(entry2,u8*,0)=3;
-M2C_FIELD(entry2,u8*,1)=1;
-M2C_FIELD(entry2,u16*,2)=M2C_FIELD(lbl_8044ED38,u16*,6);
-M2C_FIELD(entry2,void**,4)=arg0;
-M2C_FIELD(entry2,s32*,8)=-1;
-M2C_FIELD(entry2,s32*,12)=-1;
-lbl_8044ED58=index2+1;
+index=lbl_8044ED58%16;
+entry=lbl_8044EC38+index*16;
+M2C_FIELD(entry,u8*,0)=3;
+M2C_FIELD(entry,u8*,1)=1;
+M2C_FIELD(entry,u16*,2)=M2C_FIELD(lbl_8044ED38,u16*,6);
+M2C_FIELD(entry,void**,4)=arg0;
+M2C_FIELD(entry,s32*,8)=-1;
+M2C_FIELD(entry,s32*,12)=-1;
+lbl_8044ED58=index+1;
 }
 fn_802371E8();
 }
@@ -11440,9 +11438,8 @@ s32 fn_80240194(s32 arg0p) {
     u8 sp8[8];
     s32 i;
     u8 *scan;
-    void *found;
-    s32 var_r30;
-    s32 var_r4;
+    u8 *found;
+    s32 total;
 
     if (arg0p == 0) {
         fn_8023FBE8(lbl_803CD608);
@@ -11462,29 +11459,29 @@ s32 fn_80240194(s32 arg0p) {
         fn_8023FBE8(lbl_803CD608 + 0x30);
     } else {
         memset(found, 0, 0x238);
-        M2C_FIELD(found, void **, 8) = (void *) arg0p;
-        M2C_FIELD(found, u8 *, 1) = 0;
-        var_r30 = ((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD((void *) arg0p, void ***, 0), void **, 0x24))((void *) arg0p, 1);
-        var_r4 = ((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD((void *) arg0p, void ***, 0), void **, 0x24))((void *) arg0p, 0) + var_r30;
-        M2C_FIELD(found, s32 *, 0x18) = var_r4;
-        M2C_FIELD(found, s32 *, 0x14) = var_r4 * 8 / 10;
-        M2C_FIELD(found, s32 *, 0x50) = 0;
-        M2C_FIELD(found, s32 *, 0x70) = 0;
-        M2C_FIELD(found, s32 *, 0x90) = 0;
-        M2C_FIELD(found, s32 *, 0xB0) = 0;
-        M2C_FIELD(found, s32 *, 0xD0) = 0;
-        M2C_FIELD(found, s32 *, 0xF0) = 0;
-        M2C_FIELD(found, s32 *, 0x110) = 0;
-        M2C_FIELD(found, s32 *, 0x130) = 0;
-        M2C_FIELD(found, s32 *, 0x150) = 0;
-        M2C_FIELD(found, s32 *, 0x170) = 0;
-        M2C_FIELD(found, s32 *, 0x190) = 0;
-        M2C_FIELD(found, s32 *, 0x1B0) = 0;
-        M2C_FIELD(found, s32 *, 0x1D0) = 0;
-        M2C_FIELD(found, s32 *, 0x1F0) = 0;
-        M2C_FIELD(found, s32 *, 0x210) = 0;
-        M2C_FIELD(found, s32 *, 0x230) = 0;
-        M2C_FIELD(found, u8 *, 0) = 1;
+        *(s32 *)(found + 8) = arg0p;
+        found[1] = 0;
+        total = ((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD((void *) arg0p, void ***, 0), void **, 0x24))((void *) arg0p, 1);
+        total += ((s32 (*)(void *, s32)) M2C_FIELD(M2C_FIELD((void *) arg0p, void ***, 0), void **, 0x24))((void *) arg0p, 0);
+        *(s32 *)(found + 0x18) = total;
+        *(s32 *)(found + 0x14) = total * 8 / 10;
+        *(s32 *)(found + 0x50) = 0;
+        *(s32 *)(found + 0x70) = 0;
+        *(s32 *)(found + 0x90) = 0;
+        *(s32 *)(found + 0xB0) = 0;
+        *(s32 *)(found + 0xD0) = 0;
+        *(s32 *)(found + 0xF0) = 0;
+        *(s32 *)(found + 0x110) = 0;
+        *(s32 *)(found + 0x130) = 0;
+        *(s32 *)(found + 0x150) = 0;
+        *(s32 *)(found + 0x170) = 0;
+        *(s32 *)(found + 0x190) = 0;
+        *(s32 *)(found + 0x1B0) = 0;
+        *(s32 *)(found + 0x1D0) = 0;
+        *(s32 *)(found + 0x1F0) = 0;
+        *(s32 *)(found + 0x210) = 0;
+        *(s32 *)(found + 0x230) = 0;
+        found[0] = 1;
     }
     fn_80240C14(sp8);
     return (s32) found;
@@ -14151,6 +14148,7 @@ M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
 M2C_UNK fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
     HookState *state = &lbl_80460E38;
