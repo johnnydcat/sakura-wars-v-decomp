@@ -1778,6 +1778,7 @@ s32 fn_802E60E4(void *arg0) {
     return 0;
 }
 
+#pragma function_align 4
 s32 fn_802E61E4(s32 arg0) {
  s32 i;
  for(i=0;i<2;i++) {
@@ -1786,7 +1787,6 @@ s32 fn_802E61E4(s32 arg0) {
  }
  } return 0;
 }
-
 s32 fn_802E7D6C(void) {
     void *fn_802E0E18();
     void *temp_r3;
@@ -1926,7 +1926,8 @@ void fn_802EA544(void) {
  void fn_802EAC44(void);
  void fn_802EAE3C(void);
  void fn_802EAF4C(void);
- M2C_FIELD(lbl_804DB6A0,void(**)(void),0x84)=fn_802EA5B4;
+ void (*callback)(void)=fn_802EA5B4;
+ M2C_FIELD(lbl_804DB6A0,void(**)(void),0x84)=callback;
  M2C_FIELD(lbl_804DB6A0,void(**)(void),0x88)=fn_802EA740;
  M2C_FIELD(lbl_804DB6A0,void(**)(void),0x8C)=0;
  M2C_FIELD(lbl_804DB6A0,void(**)(void),0x90)=fn_802EA91C;
