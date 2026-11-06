@@ -606,6 +606,12 @@ void fn_802FB554(void *arg0, s32 arg1, s32 arg2) {
     fn_802FD1EC(temp_r31, 0x3C);
 }
 
+void fn_802FB810(void) {
+void *fn_802F88B0();
+M2C_UNK fn_802FA1A8(void*,s32,s32);
+fn_802FA1A8(fn_802F88B0(),12,0);
+}
+
 void fn_802FD5FC(void *arg0) {
     u16 temp_r4;
 
