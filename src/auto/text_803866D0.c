@@ -15031,18 +15031,18 @@ s32 fn_803A5454(s32 arg0, u32 *arg1, u8 arg2, f32 (*arg3)(s32)) {
     return count;
 }
 
+#pragma opt_strength_reduction off
 s32 fn_803A5594(s32 arg0, s32 arg1, f32 (*arg2)(s32)) {
     s32 count, i;
     if(arg0==0 || arg1==0) return 0;
     count=fn_803A52C8((u32 *)arg1);
     M2C_FIELD(arg0,s32*,0x34)=count;
-    for(i=0;i<count;i++) M2C_FIELD(i+(u8 *)arg0,u8*,0x30)=i;
+    for(i=0;i<count;i++) M2C_FIELD((u8 *)arg0+i,u8*,0x30)=i;
     for(;(u32)i<4;) M2C_FIELD((u8 *)arg0+i++,u8*,0x30)=0;
     fn_803A532C((void *)arg0,(u32 *)arg1,count,(f32 (*)(u32))arg2);
     return count;
 }
-
-#pragma use_lmw_stmw reset
+#pragma opt_strength_reduction reset
 
 f32 fn_803A5770(s32 arg0) {
     extern f32 lbl_80575C28;
