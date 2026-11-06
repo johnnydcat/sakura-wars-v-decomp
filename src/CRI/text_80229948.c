@@ -1435,12 +1435,13 @@ void fn_80229948(void) {
     p->count++;
 }
 
+#pragma push
+#pragma opt_strength_reduction off
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8022B988(void);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
-
     if (--p->count == 0) {
         fn_8022B988();
         p->j = 1;
@@ -1455,6 +1456,7 @@ void fn_802299FC(void) {
         memset(p->a, 0, 0x340);
     }
 }
+#pragma pop
 void fn_80229AA0(void) {
     void fn_8023D360(void *, void *, M2C_UNK);
     extern M2C_UNK fn_80289220[];
@@ -35491,6 +35493,7 @@ if(value==sub[12]) {
 return 0;
 }
 #pragma global_optimizer reset
+#pragma global_optimizer off
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
     s32 *sub;
@@ -35510,6 +35513,7 @@ s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     }
     return 0;
 }
+#pragma global_optimizer reset
 
 s32 fn_8027F368(void *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
