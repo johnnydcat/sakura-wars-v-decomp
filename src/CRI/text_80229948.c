@@ -32308,7 +32308,7 @@ s32 fn_80290738(s32,s32,s32 *);
 extern s32 lbl_8057010C;
 extern u8 lbl_8048A910[], lbl_803D2B50[];
 extern void *lbl_80570108;
-s32 mode, n, i, count, capacity;
+s32 mode, i, n, count, capacity, result;
 u8 *dest, *p, *in, *out;
 if (!arg1) {
 const u8 *a = lbl_803D2B50 + 0xED;
@@ -32352,8 +32352,9 @@ M2C_FIELD(dest,s32 *,8)=M2C_FIELD(arg1,s32 *,8);
 in=arg1+0x18; out=dest+0x18;
 for(i=0;i<n;i++){memcpy(out,in,0x30);out+=0x30;in+=0x30;}
 M2C_FIELD(dest,s32 *,0)=i;
-if(capacity<count) return -109;
-return 0;
+result=0;
+if(capacity<count) result=-109;
+return result;
 }
 #pragma use_lmw_stmw reset
 
