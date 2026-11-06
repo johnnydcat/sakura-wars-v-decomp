@@ -5088,7 +5088,7 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 
 void fn_80237848(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10) {
     void fn_80237328(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-    void fn_80237604(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+    s32 fn_80237604(s32, s32, s32, s32, s32, s32, s32, s32, s32, s16, s16);
     extern s32 lbl_80461238[];
 
     if (lbl_80461238[0] == 0) {
