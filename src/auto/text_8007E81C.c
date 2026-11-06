@@ -227,6 +227,7 @@ void fn_8007ECA8(void) {
 
 #pragma push
 #pragma dont_inline on
+#pragma global_optimizer off
 s32 fn_8007ECAC(void *arg0) {
  void fn_8000FC28(void);void fn_8000FC40(void);
  void fn_80362980(void*);void fn_8039E28C(void);
@@ -235,7 +236,8 @@ s32 fn_8007ECAC(void *arg0) {
  void *fn_80095D1C(s32);void fn_8007F658(void);void fn_800B6C20(void*);
  f32 rect[4];
  RenderQuad7ECAC quad;
- void *context,*object,*node;
+ void *node,*context,*object;
+ u32 flags;
  f32 oldX,oldY;
  if(!(M2C_FIELD(arg0,u32*,4)&0x8000)){fn_8007EBE0(arg0);return 0;}
  if(!(M2C_FIELD(arg0,u32*,4)&0x80) && !fn_8007EA30(arg0)){fn_8007EBE0(arg0);return 0;}
@@ -256,11 +258,14 @@ s32 fn_8007ECAC(void *arg0) {
  node=M2C_FIELD(object,void**,0x3D4);
  oldX=M2C_FIELD(node,f32*,0xBC);oldY=M2C_FIELD(node,f32*,0xC0);
  M2C_FIELD(node,f32*,0xBC)=M2C_FIELD(arg0,f32*,0xA4);
- M2C_FIELD(node,u32*,0xF0)|=0x80000000;
+ flags=M2C_FIELD(node,u32*,0xF0)|0x80000000;
+ M2C_FIELD(node,u32*,0xF0)=flags;
  M2C_FIELD(node,f32*,0xC0)=M2C_FIELD(arg0,f32*,0xA4);
- M2C_FIELD(node,u32*,0xF0)|=0x80000000;
+ M2C_FIELD(node,u32*,0xF0)=flags;
  fn_800B6C20(node);
- M2C_FIELD(node,f32*,0xBC)=oldX;M2C_FIELD(node,f32*,0xC0)=oldY;
+ M2C_FIELD(node,f32*,0xBC)=oldX;
+ M2C_FIELD(node,u32*,0xF0)|=0x80000000;
+ M2C_FIELD(node,f32*,0xC0)=oldY;
  M2C_FIELD(node,u32*,0xF0)|=0x80000000;
  }
  context=lbl_805709A0;fn_80362BB0(context);
