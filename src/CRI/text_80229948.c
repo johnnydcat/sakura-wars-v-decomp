@@ -9141,7 +9141,7 @@ extern s32 lbl_80454C18;
 extern const u8 lbl_803CC7C8[];
 #pragma pop
 s32 fn_8023AE48(u8 *, s32, s32 *, void *);
-s32 fn_8023B7C4(const u8 *, s32, void *, void *, void *);
+void fn_8023B7C4(const u8 *, s32, void *, void *, void *);
 void fn_8023C20C(s32 arg0) {
     M2C_UNK memcpy();
     void *handle;
