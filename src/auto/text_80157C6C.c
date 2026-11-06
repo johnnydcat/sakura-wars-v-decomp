@@ -245,15 +245,6 @@ static inline u32 Tween_StepColor(Tween8015 *tw) {
     }
 }
 
-static inline void Tween_StartFloat(Tween8015 *tw, f32 from, f32 to, f32 speed, f32 delay) {
- tw->t=lbl_80573054;
- tw->active=1;
- tw->from.f=from;
- tw->to.f=to;
- tw->speed=speed;
- tw->unkC=delay;
-}
-
 static inline void Tween_StartColor(Tween8015 *tw, u32 from, u32 to, f32 speed) {
     extern const f32 lbl_805730C8;
     tw->t = lbl_805730C8;
@@ -1073,7 +1064,7 @@ void fn_80159660(void *arg0, s32 arg1) {
  if(first!=-1) {
  fn_80159420(arg0,first,2,lbl_80573054);
  level=GetGaugeLevel((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),second);
- {s16 step,total,adjust,rem;
+ {s32 step,total,adjust; s16 rem;
  node=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
  step=M2C_FIELD(node,s16*,0x7E);total=M2C_FIELD(node,s16*,0x7C);
  adjust=step;rem=total%step;if(rem)adjust=rem;
