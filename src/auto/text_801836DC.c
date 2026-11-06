@@ -20603,10 +20603,11 @@ void *fn_801BAF78(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     case 0:
     default:
         fn_8000ED4C(lbl_803C35E0, arg1);
-        return NULL;
+        break;
     case 29:
-        return NULL;
+        break;
     }
+    return NULL;
 }
 
 void fn_801BBE88(void *arg0) {
