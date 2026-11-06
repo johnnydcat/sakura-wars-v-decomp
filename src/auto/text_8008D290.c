@@ -253,7 +253,7 @@ void fn_8008D8F0(void *arg0) {
     void fn_8008D310(void *);
     void fn_8009429C(void *, s32 *);
     void fn_800179FC(void *, const char *, ...);
-    M2C_UNK fn_803AD26C(void *, M2C_UNK *);
+    M2C_UNK fn_803AD26C();
     void fn_803AD27C(Pair *, void *);
     void fn_803AD31C(Pair *, void *);
     u64 fn_803AD6E0(Pair *, const char *, s32);
@@ -307,8 +307,8 @@ void fn_8008D8F0(void *arg0) {
         s8 *name;
         void *str;
         s32 len;
-        fn_803AD26C(&s78, 0);
-        fn_803AD26C(&s70, 0);
+        fn_803AD26C(&s78);
+        fn_803AD26C(&s70);
         fn_803AD27C(&s78, M2C_FIELD(arg0, void **, 0xA0));
         fn_803AD31C(&s78, M2C_FIELD(arg0, void **, 0xA0));
         w1.v = fn_803AD6E0(&s78, msg + 0xA8, 0);
@@ -323,7 +323,8 @@ void fn_8008D8F0(void *arg0) {
             fn_800179FC(arg0, msg + 0xB4);
             goto fail;
         }
-        M2C_FIELD(arg0, Pair *, 0xA4) = s70;
+        M2C_FIELD(arg0, s32 *, 0xA4) = s70.a;
+        M2C_FIELD(arg0, s32 *, 0xA8) = s70.b;
         w4.v = fn_803ADAB8((Pair *)((u8 *)arg0 + 0xA4), lbl_8056F358);
         name = (s8 *)w4.p.b;
         str = M2C_FIELD(arg0, void **, 0xB0);
@@ -408,6 +409,7 @@ void fn_8008D8F0(void *arg0) {
         u32 off;
         s32 i;
         void *name;
+        s32 res;
         child = M2C_FIELD(arg0, struct ActorVt **, 0x9C);
         if (child) {
 #pragma cplusplus on
@@ -450,13 +452,16 @@ void fn_8008D8F0(void *arg0) {
         for (i = 0; i < (s32)h[3]; i++, e++) { q0 = *e; *e = __lwbrx(&q0, 0); }
         name = M2C_FIELD(arg0, void **, 0xB0) ? (u8 *)M2C_FIELD(arg0, void **, 0xB0) + 0xC : lbl_8056FC10;
         w5.v = fn_803ADAB8((Pair *)((u8 *)arg0 + 0xA4), lbl_8056F350);
-        handle = fn_800A3B20(v, fn_8008F528(0), w5.p.b, name);
-        M2C_FIELD(arg0, s32 *, 0x98) = handle;
+        res = fn_800A3B20(v, fn_8008F528(0), w5.p.b, name);
+        M2C_FIELD(arg0, s32 *, 0x98) = res;
+        handle = res;
         fn_8009429C(arg0, &handle);
         break;
     }
     }
 }
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
 void fn_8008DF74(void *arg0) {
     typedef struct Pair { s32 a, b; } Pair;
     typedef union Wide { u64 v; s32 w[2]; } Wide;
