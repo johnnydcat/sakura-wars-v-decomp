@@ -16155,18 +16155,22 @@ s32 fn_8010B93C(void *arg0, s32 *arg1) {
 s32 fn_8010B9B8(void *arg0, s32 *arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_8019F284(s32, s32);
+    M2C_UNK fn_801BE438(s32, s32);
     extern const char lbl_803BCA90[];
     extern s32 lbl_8056FFBC;
     s32 temp_r3;
+    s32 flag;
 
     if (*arg1 >= 0) {
         temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, *arg1);
-        if ((M2C_FIELD(arg0, u32 *, 0xAC) & 2) && temp_r3 != 0) {
-            Actor_ClearBit2Call(arg0, temp_r3);
+        flag = M2C_FIELD(arg0, s32 *, 0xAC) & 2;
+        if (flag && temp_r3 != 0) {
+            M2C_FIELD(arg0, s32 *, 0xAC) &= ~2;
+            fn_801BE438((s32) arg0, temp_r3);
         } else {
             fn_8000ED4C((char *) (lbl_803BCA90 + 0x32), *arg1);
         }
-    } else if (M2C_FIELD(arg0, u32 *, 0xAC) & 2) {
+    } else if (M2C_FIELD(arg0, s32 *, 0xAC) & 2) {
         fn_8000ED4C((char *) (lbl_803BCA90 + 0x68));
     }
     return 4;
@@ -31964,7 +31968,6 @@ M2C_UNK fn_8012CAC0(s32 arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8012CB4C(void *arg0) {
 M2C_UNK fn_801B2C3C(s32,s32,s32);
-u32 flags;
 fn_801B2C3C((s32)arg0,6,0x43);
 fn_801B2C3C((s32)arg0,7,0x45);
 fn_801B2C3C((s32)arg0,8,0x44);
@@ -31973,14 +31976,12 @@ fn_801B2C3C((s32)arg0,0x10,0x44);
 fn_801B2C3C((s32)arg0,2,2);
 M2C_FIELD(arg0,s32*,0x54)&=~0x10000;
 ((ActorVt*)arg0)->v49();
-flags=M2C_FIELD(arg0,u32*,0x54)&~0x2000;
-M2C_FIELD(arg0,u32*,0x54)=flags;
-flags=M2C_FIELD(arg0,u32*,0x54)&~0x80000;
-M2C_FIELD(arg0,u32*,0x54)=flags;
 M2C_FIELD(arg0,s32*,0x48)=2;
+M2C_FIELD(arg0,u32*,0x54)&=~0x2000;
+M2C_FIELD(arg0,u32*,0x54)&=~0x80000;
 M2C_FIELD(arg0,s32*,0x4CC)=0;
 M2C_FIELD(arg0,s32*,0x4D0)=0;
-return flags;
+return M2C_FIELD(arg0,u32*,0x54);
 }
 #pragma cplusplus reset
 
@@ -43416,7 +43417,6 @@ s32 fn_80144264(s32 arg0, void *arg1) {
     s32 base;
     u8 *tail;
     u8 *vt;
-    s32 zero;
 
     base = (s32) arg1;
     if (arg1 != NULL) {
@@ -43424,19 +43424,18 @@ s32 fn_80144264(s32 arg0, void *arg1) {
     }
     fn_8019A248(arg0, base);
     fn_8000D868(arg0 + 0x14, 0);
-    zero = 0;
     vt = lbl_80401200;
     tail = (u8 *) arg0 + 0x180000;
     M2C_FIELD(arg0, void **, 0) = vt;
     M2C_FIELD(arg0, void **, 0x24) = vt + 0x14;
     M2C_FIELD(arg0, void **, 0x34) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x38) = zero;
-    M2C_FIELD(arg0, s32 *, 0x44) = zero;
-    M2C_FIELD(tail, s32 *, 0x6A58) = zero;
-    M2C_FIELD(tail, s32 *, 0x6A5C) = zero;
-    M2C_FIELD(tail, s32 *, 0x6A60) = zero;
-    M2C_FIELD(tail, s32 *, 0x6A64) = zero;
-    M2C_FIELD(tail, s32 *, 0x6A54) = zero;
+    M2C_FIELD(arg0, void **, 0x38) = NULL;
+    M2C_FIELD(arg0, void **, 0x44) = NULL;
+    M2C_FIELD(tail, void **, 0x6A58) = NULL;
+    M2C_FIELD(tail, void **, 0x6A5C) = NULL;
+    M2C_FIELD(tail, void **, 0x6A60) = NULL;
+    M2C_FIELD(tail, void **, 0x6A64) = NULL;
+    M2C_FIELD(tail, void **, 0x6A54) = NULL;
     fn_8000ECA8((void *) lbl_803BF800);
     return arg0;
 }
