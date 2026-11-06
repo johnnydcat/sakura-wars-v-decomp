@@ -6778,7 +6778,6 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     extern void (*s_callback_805706B0)(s32);
     extern s32 s_stage_805706B4;
     va_list ap;
-    s32 ret;
 
     if (reserveFileDescriptor() == 0) {
         return 0;
@@ -6787,13 +6786,11 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     vsnprintf(s_message_804EDC40, 0x100, fmt, ap);
     s_callback_805706B0 = callback;
     s_stage_805706B4 = 1;
-    ret = ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0);
-    if (ret == 0) {
-        ret = 1;
-    } else {
-        ret = 0;
+    if (ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0) != 0) {
+        s_stage_805706B4 = 1;
+        return 0;
     }
-    return ret;
+    return 1;
 }
 
 #pragma push
@@ -11423,8 +11420,6 @@ M2C_UNK __OSHotReset(void) {
     extern u8 lbl_804EEDC0[];
 
     *(volatile u16 *)0xCC002002 = 0;
-#pragma push
-#pragma opt_common_subs off
     if (StmReady_80570794 == 0) {
         OSPanic(lbl_804352C0, 0x19C, lbl_80435304);
     }
@@ -11462,7 +11457,6 @@ s32 fn_80355470(s32 arg0, u32 arg1, u32 arg2) {
     lbl_804EEDE0[1] = 0;
     lbl_804EEDE0[2] = 0;
     lbl_804EEDE0[3] = 0;
-#pragma pop
     lbl_804EEDE0[4] = 0;
     lbl_804EEDE0[5] = -1;
     lbl_804EEDE0[6] = 0xFFFF0000;
@@ -11728,14 +11722,18 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     M2C_UNK memcpy(void *, void *, s32);
     u8 file[0x8C];
     u32 sum;
-    s32 i;
+    u32 *p;
 
     memcpy(lbl_804EF020, arg0, 0x20);
-    sum = 0;
-    for (i = 1; i < 8; i++) {
-        sum += lbl_804EF020[i];
-    }
-    lbl_804EF020[0] = sum;
+    p = lbl_804EF020;
+    sum = p[1];
+    sum += p[2];
+    sum += p[3];
+    sum += p[4];
+    sum += p[5];
+    sum += p[6];
+    sum += p[7];
+    p[0] = sum;
     if (fn_80347CF0((s32) lbl_804353A8, file, 2) == 0) {
         if ((u32) fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
             fn_80347F90(file);
@@ -11744,10 +11742,9 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
         if (fn_80347F90(file) != 0) {
             return 0;
         }
-    } else {
-        return 0;
+        return 1;
     }
-    return 1;
+    return 0;
 }
 
 s32 __OSReadStateFlags(void *arg0) {
@@ -12894,25 +12891,27 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 fn_80357C40(void *, u8 *);
     M2C_UNK memcpy(void *, void *, s32);
     extern u8 ConfBuf_804EF2E0[];
-    extern u32 ItemIDOffsetTblOffset_80570818, lbl_80570814;
+    extern u32 ItemIDOffsetTblOffset_80570818;
+    extern u32 lbl_80570814;
     u8 buf[0x20];
     u8 *base;
     s32 found;
-    s32 level;
+    u32 level;
     s32 result;
     u16 offset;
-    u16 *table;
+    u32 tbl;
 
     found = 0;
     level = OSDisableInterrupts();
-    if ((u32)arg0 != (u32)found) {
+    if ((u32) arg0 != 0U) {
         base = ConfBuf_804EF2E0;
-        if ((u32)arg2 < lbl_80570814 && ItemIDOffsetTblOffset_80570818 != 0 && (table = (u16 *)(base + ItemIDOffsetTblOffset_80570818), offset = table[-arg2]) != 0)
+        if (((u32) arg2 < lbl_80570814) && ((tbl = ItemIDOffsetTblOffset_80570818) != 0) && ((offset = *(u16 *)(&base[tbl] + (-arg2 << 1))) != 0)) {
             result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
-        else
+        } else {
             result = 0;
-        if (result && buf[9] && M2C_FIELD(buf, u32 *, 0x10) == (u32)arg1) {
-            memcpy((void *)arg0, M2C_FIELD(buf, void **, 0x18), arg1);
+        }
+        if ((result != 0) && (M2C_FIELD(buf, u8 *, 9) != 0) && (M2C_FIELD(buf, u32 *, 0x10) == (u32) arg1)) {
+            memcpy((void *) arg0, M2C_FIELD(buf, void **, 0x18), arg1);
             found = 1;
         }
     }
