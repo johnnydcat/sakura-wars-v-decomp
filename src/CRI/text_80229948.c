@@ -10036,8 +10036,8 @@ s32 fn_8023B534(void *,s32);
 s32 start, n;
 s32 *base=arg2;
 s32 offset;
-s32 *q;
 u8 *p;
+s32 *q;
 s32 i,j,count;
 u8 *p0;
 s32 v;
@@ -10045,11 +10045,11 @@ p0=M2C_FIELD(arg1,u8**,0x18);
 start=M2C_FIELD(arg1,s32*,0x10);
 n=M2C_FIELD(arg1,s32*,4);
 count=M2C_FIELD(arg1,s32*,0x14);
-for(i=0,offset=0,p=p0;i<count;p+=0x180,offset+=4,i++) {
-for(j=0;j<n;j++){((s32 (*)[32])base)[j][i]=fn_8023B534(arg0,M2C_FIELD(p,s32*,4));}
+for(i=0;i<count;i++) {
+for(j=0;j<n;j++){((s32 (*)[32])base)[j][i]=fn_8023B534(arg0,M2C_FIELD(p0+i*0x180,s32*,4));}
 }
-for(p=p0+count*0x180,q=base+count;count<start;p+=0x180,count++,q++){
-v=fn_8023B534(arg0,M2C_FIELD(p,s32*,4)); q[32]=v;q[0]=v;
+for(;count<start;count++){
+v=fn_8023B534(arg0,M2C_FIELD(p0+count*0x180,s32*,4)); ((s32 (*)[32])base)[1][count]=v;((s32 (*)[32])base)[0][count]=v;
 }
 for(;start<32;start++)for(j=0;j<n;j++)((s32 (*)[32])base)[j][start]=0;
 }
