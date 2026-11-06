@@ -9256,6 +9256,7 @@ void fn_800B8F0C(void *arg0, void *arg1, s32 arg2) {
 
 #pragma use_lmw_stmw on
 #pragma dont_inline off
+#pragma opt_strength_reduction off
 s32 fn_800B8F94(void *arg0, s32 arg1) {
 M2C_UNK fn_800177E8(void *,s32);
 s32 fn_8000F660(u32);
@@ -9269,7 +9270,7 @@ extern s32 lbl_8056FE78;
 u8 *a,*b,*c,*d,*e,*base;
 void *font;
 u32 magic;
-u32 i;
+s32 i;
 FontOwnerB8F94 *owner=arg0;
 fn_800177E8(arg0,arg1);
 M2C_FIELD(arg0,void**,0x10)=lbl_803EC750;
@@ -9311,6 +9312,7 @@ error:
 M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&0x7fffffff)|0x40000000;
 return (s32)arg0;
 }
+#pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
@@ -18485,11 +18487,11 @@ case 4: fn_8001B480(M2C_FIELD(arg0,s32 *,0x68),4,1,13); break;
 #pragma cplusplus on
 extern "C" void fn_800D0DDC(void *arg0, s32 arg1, s32 arg2) {
     void *node = M2C_FIELD(arg0, void **, 0x50);
-    void *e;
+    s32 kind;
+    s32 n;
     s32 value;
     s32 id;
-    s32 n;
-    s32 kind;
+    void *e;
 
     if (M2C_FIELD(node, s32 *, 0x34) <= 0) {
         e = NULL;
@@ -18546,15 +18548,15 @@ extern "C" void fn_800D0DDC(void *arg0, s32 arg1, s32 arg2) {
             case 0: value = 0; break;
             case 1:
                 n = M2C_FIELD(e, s32 *, 0x34);
-                value = n > 0 ? n : 0;
+                value = n <= 0 ? 0 : n;
                 break;
             case 2:
                 n = M2C_FIELD(e, s32 *, 0x34);
-                value = (n > 0 ? n : 0) * 2;
+                value = (n <= 0 ? 0 : n) * 2;
                 break;
             case 4:
                 n = M2C_FIELD(e, s32 *, 0x34);
-                value = (n > 0 ? n : 0) * 3;
+                value = (n <= 0 ? 0 : n) * 3;
                 break;
             }
             value += M2C_FIELD(e, s32 *, 0x1C);
@@ -19157,8 +19159,10 @@ void fn_800D2174(void *arg0) {
  extern s32 lbl_803ED060[3];
  extern const f32 lbl_80572060;
  extern f32 lbl_8057206C,lbl_80572070;
+ Triple *tbl;
  void *obj,*elem;
  s32 state,delta,v;
+ tbl=(Triple*)lbl_803ED060;
  state=M2C_FIELD(arg0,s32*,0x4C);
  switch(state){
  case 0:
@@ -19166,7 +19170,7 @@ void fn_800D2174(void *arg0) {
    fn_800D3F94(arg0);
    M2C_FIELD(arg0,f32*,0x44)=lbl_8057206C;
    M2C_FIELD(arg0,s32*,0x460)=1;
-   M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)((u8*)lbl_803ED060+0x30);
+   M2C_FIELD(arg0,Triple*,0x34)=tbl[4];
    M2C_FIELD(arg0,s32*,0x4C)=0;
    return;
   }
@@ -19176,12 +19180,13 @@ void fn_800D2174(void *arg0) {
   if(M2C_FIELD(obj,u32*,0x64)&0x20000000)delta+=1;
   if(delta!=0){
    v=M2C_FIELD(arg0,s32*,0x54)+delta;
-   if(v>=0&&v<=7){
-    fn_8000CD34(7,0,0);
-    if(delta>0)fn_800D3E4C(arg0);else fn_800D3E9C(arg0);
-    M2C_FIELD(arg0,f32*,0x44)=lbl_80572070;
-    return;
-   }
+   if(v<0)goto out;
+   if(v>7)goto out;
+   fn_8000CD34(7,0,0);
+   if(delta>0)fn_800D3E4C(arg0);else fn_800D3E9C(arg0);
+   M2C_FIELD(arg0,f32*,0x44)=lbl_80572070;
+   return;
+  out:
    fn_8000CD34(9,0,0);
    if(delta>0){fn_800D3E4C(arg0);fn_800D3EE8(arg0);}
    else {fn_800D3E9C(arg0);fn_800D3F40(arg0);}
@@ -19214,7 +19219,7 @@ void fn_800D2174(void *arg0) {
    fn_8000CD34(2,0,0);
    fn_800D3F94(arg0);
    M2C_FIELD(arg0,f32*,0x44)=lbl_8057206C;
-   M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)((u8*)lbl_803ED060+0x3C);
+   M2C_FIELD(arg0,Triple*,0x34)=tbl[5];
    M2C_FIELD(arg0,s32*,0x4C)=0;
   }
   return;
@@ -19231,13 +19236,13 @@ void fn_800D2174(void *arg0) {
   switch(v){
   case 1:
    if(M2C_FIELD(arg0,s32*,0x458)!=0)
-    M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)((u8*)lbl_803ED060+0x48);
+    M2C_FIELD(arg0,Triple*,0x34)=tbl[6];
    else
-    M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)((u8*)lbl_803ED060+0x54);
+    M2C_FIELD(arg0,Triple*,0x34)=tbl[7];
    M2C_FIELD(arg0,s32*,0x4C)=0;
    return;
   case 3:
-   M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)((u8*)lbl_803ED060+0x60);
+   M2C_FIELD(arg0,Triple*,0x34)=tbl[8];
    M2C_FIELD(arg0,s32*,0x4C)=0;
    return;
   case 2:
@@ -19258,7 +19263,7 @@ void fn_800D2174(void *arg0) {
    M2C_FIELD(arg0,s32*,0x4C)=state+1;
   return;
  case 0xCA:
-  M2C_FIELD(arg0,Triple*,0x34)=*(Triple*)((u8*)lbl_803ED060+0x6C);
+  M2C_FIELD(arg0,Triple*,0x34)=tbl[9];
   M2C_FIELD(arg0,s32*,0x4C)=0;
   return;
  }
