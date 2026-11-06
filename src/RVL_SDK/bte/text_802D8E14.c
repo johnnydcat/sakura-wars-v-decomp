@@ -5295,7 +5295,7 @@ void fn_802F8C30(void) {
     void fn_802F8CAC(void *, u16, s32, u8);
     void fn_802F8D38(u16, s16);
     void fn_802F8E3C();
-    void fn_802F8F44(void);
+    void fn_802F8F44(u32, s16 *);
     void fn_802F9050(void);
     void fn_802F904C(void);
     void fn_802F9174(void);
