@@ -58,6 +58,8 @@ typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; }
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
 typedef struct Vec3D690 { f32 x, y, z; } Vec3D690;
+#define KPF(o) M2C_FIELD(kp, f32 *, o)
+#define KPV(o) M2C_FIELD(kp, Vec2D690 *, o)
 extern f32 lbl_8056F87C, lbl_8056F880, lbl_805754A8;
 extern u8 lbl_804E97E0[];
 static inline f32 ClampAcceleration(f32 value, f32 limit) {
@@ -5263,6 +5265,7 @@ void ReportOSInfo(void) {
     OSReport(messages + 0x1D4, OSGetMEM2ArenaLo(), OSGetMEM2ArenaHi());
 }
 
+#pragma global_optimizer off
 void OSInit(void) {
  void SIInit(void);
  void __OSInitAlarm(void); void __OSInitAudioSystem(void); void __OSInitMemoryProtection(void); void __OSInitSram(void); void __OSInitSystemCall(void); void __OSThreadInit(void); void __OSInitIPCBuffer(void);
@@ -5279,14 +5282,18 @@ void OSInit(void) {
  void __OSGetExecParams(s32 *);
  void OSReport(const char *, ...);
  void InquiryCallback(s32,void *);
- void *p; void *bi;
- u32 version, date, required;
- GXColor fg, bg;
+ void *bi; void *p;
+ u32 required, revision, version, date;
+ GXColor bg, fg;
+ OSIOSVersion ios;
+ char *messages=OSMessages_804279A0;
+ u8 *reboot=(u8 *)__OSRebootParams;
+ u32 fgWord, bgWord;
  if(AreWeInitialized_805706C4) return;
  AreWeInitialized_805706C4=1;
  __OSStartTime=__OSGetSystemTime();
  OSDisableInterrupts();
- __OSGetExecParams(__OSRebootParams);
+ __OSGetExecParams((s32 *)reboot);
  PPCMtmmcr0(0); PPCMtmmcr1(0); PPCMtpmc1(0); PPCMtpmc2(0); PPCMtpmc3(0); PPCMtpmc4(0);
  PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
  BootInfo_805706F0=(void *)0x80000000;
@@ -5296,7 +5303,7 @@ void OSInit(void) {
  else if(*(u32 *)0x80000034) { BI2DebugFlagHolder_805706E8=*(u8 *)0x800030E8; BI2DebugFlag_805706EC=&BI2DebugFlagHolder_805706E8; __PADSpec=*(u8 *)0x800030E9; }
  __DVDLongFileNameFlag=1;
  p=*(void **)0x8000310C;
- if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { if(M2C_FIELD(BootInfo_805706F0,void **,0x30)) p=M2C_FIELD(BootInfo_805706F0,void **,0x30);
+ if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)) {} else p=M2C_FIELD(BootInfo_805706F0,void **,0x30);
  if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)&&BI2DebugFlag_805706EC&&*BI2DebugFlag_805706EC<2) p=(void *)(((u32)_stack_addr+31)&~31);
  } else p=(void *)memcpy; }
  OSSetMEM1ArenaLo((s32)p);
@@ -5314,21 +5321,27 @@ void OSInit(void) {
  OSEnableInterrupts(); IPCCltInit();
  if(!__OSInNandBoot&&!__OSInReboot) { __OSInitSTM(); SCInit(); while(SCCheckStatus()==1) {} __OSInitNet(); }
  if(!__OSInIPL) {
- switch(*(u8 *)0x8000315C) { case 0x81: OSReport(OSMessages_804279A0+0x1F0); OSPanic("OS.c",0x481,OSMessages_804279A0+0x240); break; }
- switch(*(u8 *)0x8000315D) { case 0x81: OSReport(OSMessages_804279A0+0x258); OSPanic("OS.c",0x493,OSMessages_804279A0+0x240); break; }
- date=*(u32 *)0xC0003144; version=*(u32 *)0xC0003140; required=*(u32 *)0x80003188;
- fg.r=255; fg.g=255; fg.b=255; fg.a=255; bg.r=0; bg.g=0; bg.b=0; bg.a=255;
- if(((version>>16)&255)!=(required>>16)||(((version>>16)&255)==(required>>16)&&(version&0xFFFFFF)<required)) {
- OSReport(OSMessages_804279A0+0x2B0); OSFatal(bg,fg,OSMessages_804279A0+0x310); OSPanic("OS.c",0x4D4,OSMessages_804279A0+0x240); }
+ switch(*(u8 *)0x8000315C) { case 0x80: break; case 0x81: OSReport(messages+0x1F0); OSPanic("OS.c",0x481,messages+0x240); break; }
+ switch(*(u8 *)0x8000315D) { case 0x80: break; case 0x81: OSReport(messages+0x258); OSPanic("OS.c",0x493,messages+0x240); break; }
+ date=*(u32 *)0xC0003144; version=*(u32 *)0xC0003140;
+ bgWord=lbl_8057556C; fgWord=lbl_80575568;
+ ios.major=version>>24; ios.minor=version>>16; ios.micro=version>>8; ios.build=version;
+ ios.month=((date>>20)&15)*10+((date>>16)&15);
+ ios.day=((date>>12)&15)*10+((date>>8)&15);
+ ios.year=2000+((date>>4)&15)*10+(date&15);
+ revision=version&0xFFFFFF;
+ required=*(u32 *)0x80003188;
+ if(ios.minor!=(required>>16)||(ios.minor==(required>>16)&&revision<required)) {
+ OSReport(messages+0x2B0); *(u32 *)&bg=bgWord; *(u32 *)&fg=fgWord; OSFatal(bg,fg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
  DVDInit();
  if(__OSIsGcam) *(u16 *)0x800030E6=0x9000;
- else if(!*(u16 *)0x800030E6) { DCInvalidateRange((u8 *)__OSRebootParams+0x20,0x20); DVDInquiryAsync((u8 *)__OSRebootParams+0x40,(u8 *)__OSRebootParams+0x20,InquiryCallback); }
- if((__OSInIPL?0x40:*(u8 *)0x80003184)==0x80&&!__OSInReboot&&!__DVDCheckDevice()) OSReturnToMenu();
+ else if(!*(u16 *)0x800030E6) { DCInvalidateRange(reboot+0x20,0x20); DVDInquiryAsync(reboot+0x40,reboot+0x20,InquiryCallback); }
+ if((u32)(__OSInIPL?0x40:*(u8 *)0x80003184)==0x80&&!__OSInReboot&&!__DVDCheckDevice()) OSReturnToMenu();
  }
  if(!__OSInIPL&&!__OSInNandBoot) __OSInitPlayTime();
  if(!__OSInIPL&&!__OSInNandBoot&&!__OSInReboot) __OSStartPlayRecord();
 }
-
+#pragma global_optimizer reset
 void OSExceptionInit(void) {
 void DBPrintf(const char *,...);
 s32 __DBIsExceptionMarked(s32);
