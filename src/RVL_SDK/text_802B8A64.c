@@ -80,7 +80,7 @@ extern u8 lbl_804AC628[];
 #include "stdarg.h"
 extern u8 lbl_804AA480[1872];
 extern s32 lbl_805703B0;
-static inline u8 *WudGetDev802C(u8 i) {
+static inline u8 *WudGetDev802C(u32 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     u8 *dev;
@@ -4578,6 +4578,53 @@ return buffer+8;
 fn_802D71A0();
 return fn_802D5A20(M2C_FIELD(base+0x30000+offset,u16 *,-0x766C));
 }
+
+void fn_802D5CB0(void *arg0) {
+ void fn_802D7220(void);
+ void fn_802D71D0(void);
+ void fn_802D71A0(void);
+ extern u8 lbl_8041A828[];
+ u8 *header=(u8 *)arg0-8;
+ u8 *end;
+ u16 size;
+ u8 index,bad;
+ void *node;
+ u8 *entry;
+ if(arg0==0) bad=1;
+ else {
+ if((u32)header&1)size=0;
+ else {
+ index=header[4];
+ if(index<9U)size=M2C_FIELD(lbl_804AC628+0x30000+((index*16)&0xff0),u16 *,-0x7618);
+ else size=0;
+ }
+ end=(u8 *)arg0+size;
+ if((u32)end&1)bad=1;
+ else bad=*(u32 *)end!=0xDDBADDBA;
+ }
+ if(bad) {
+ ((void (*)(u16,void *))fn_802D7220)(0xFFFF,lbl_8041A828+0x30);return;
+ }
+ if(header[6]!=1) {
+ ((void (*)(u16,void *))fn_802D7220)(0xFFFC,lbl_8041A828+0x48);return;
+ }
+ if(header[4]>=9U) {
+ ((void (*)(u16,void *))fn_802D7220)(0xFFFD,lbl_8041A828+0x5C);return;
+ }
+ fn_802D71D0();
+ entry=lbl_804AC628+0x30000+header[4]*16;
+ node=M2C_FIELD(entry,void**,-0x761c);
+ if(node) M2C_FIELD(node,void**,0)=header;
+ else M2C_FIELD(entry,void**,-0x7620)=header;
+ M2C_FIELD(entry,void**,-0x761c)=header;
+ M2C_FIELD(header,void**,0)=0;
+ header[6]=0;
+ header[5]=0xF0;
+ size=M2C_FIELD(entry,u16 *,-0x7614);
+ if(size) M2C_FIELD(entry,u16 *,-0x7614)=size-1;
+ fn_802D71A0();
+}
+
 #pragma pop
 u16 fn_802D5E20(s32 arg0) {
 s32 p=arg0-8; u8 index;
