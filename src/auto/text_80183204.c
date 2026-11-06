@@ -11,6 +11,13 @@ typedef struct Table80183204 {
 } Table80183204;
 extern Table80183204 lbl_80404938;
 
+static inline void CopyVec3i80183204(Vec3i80183204 *dst, const Vec3i80183204 *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+}
+
+#pragma use_lmw_stmw on
 void fn_80183204(void) {
     lbl_80404938.entries[0].pos = lbl_80404938.src[0];
     lbl_80404938.entries[1].pos = lbl_80404938.src[1];
@@ -48,3 +55,4 @@ void fn_80183204(void) {
     lbl_80404938.entries[33].pos = lbl_80404938.src[33];
     lbl_80404938.entries[34].pos = lbl_80404938.src[34];
 }
+#pragma use_lmw_stmw reset
