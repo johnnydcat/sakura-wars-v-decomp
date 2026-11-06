@@ -2330,7 +2330,7 @@ void *fn_8022B1B4(void) {
     extern u8 lbl_8044E4F8[832];
     extern const u8 lbl_803CA7C8[];
     M2C_UNK fn_80237FF8(s32);
-    void fn_8022E908(s32,s32);
+    s32 fn_8022E908(s32,s32);
     s32 i;
     u8 *scan;
     u8 *p = 0;
@@ -4029,7 +4029,7 @@ void fn_8022E7F8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void **arg4) {
     fn_802371E0();
 }
 #pragma opt_strength_reduction off
-void fn_8022E908(s32 arg0, s32 arg1) {
+s32 fn_8022E908(s32 arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
     s32 *stats;
@@ -4076,6 +4076,7 @@ void fn_8022E908(s32 arg0, s32 arg1) {
         }
     }
     fn_802371E8();
+    return (s32)result;
 }
 #pragma opt_strength_reduction reset
 s32 fn_8022EA50(arg0)
