@@ -1600,11 +1600,11 @@ void fn_8036989C(void) {
 typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
-extern const Colors698A0 lbl_803D8D38; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-const Colors698A0 *colors=&lbl_803D8D38;
+extern const u8 lbl_803D8D38[48]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
+const u8 *colors=lbl_803D8D38;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,colors->a);fn_80369B04((s32)arg0,(s32)colors->b);fn_80369B1C((s32)arg0,(s32)colors->c);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,colors);fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma global_optimizer reset
 void fn_80369938(void *arg0, const f32 *arg1, const f32 *arg2) {
@@ -11929,37 +11929,12 @@ static inline void *AllocAligned(s32 arg0, s32 arg1, s32 arg2) {
     return var_r31;
 }
 
-#pragma dont_inline on
+#pragma push
+#pragma inline_depth(1)
 void *fn_8037CF7C(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80379D08(void *, ...);
-    M2C_UNK fn_8037D2CC(s32, s32, s32);
-    void *fn_8037DF48(s32, s32, s32);
-    extern u8 lbl_803DA3D0[];
-    extern s32 lbl_80570A88;
-    extern s32 lbl_80570A8C;
-    extern s8 lbl_80570A90;
-    extern s8 lbl_80570A91;
-    extern s32 lbl_80570A94;
-    void *var_r31;
-    s32 var_r30;
-
-    var_r30 = arg1;
-    if (var_r30 == 0) {
-        var_r30 = 0;
-    }
-    if (lbl_80570A94 != 0) {
-        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, arg0, var_r30);
-    } else {
-        var_r31 = fn_8037DF48(arg0, 0x20, var_r30);
-        if (var_r31 == NULL) {
-            fn_80379D08(lbl_803DA3D0, var_r30);
-        } else if (lbl_80570A88 & 1) {
-            lbl_80570A8C = fn_8037CEBC(var_r31, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
-        }
-    }
-    return var_r31;
+    return AllocAligned(arg0, 0x20, arg1);
 }
-#pragma dont_inline reset
+#pragma pop
 void *fn_8037D034(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_8037D2CC(s32, s32, s32);
