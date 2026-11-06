@@ -8912,7 +8912,7 @@ s32 fn_8023C4B0(void *arg0) {
 
 s32 fn_8023C4C4(void *arg0, u8 *arg1) {
     M2C_UNK fn_8023A148(s32, s32, s32, u8 *);
-    M2C_UNK fn_8023CD28(s32, void *, void *, void *, s32, s32, s32);
+    void fn_8023CD28(s32, void *, void *, void *, s32, s32, s32);
     s32 offset;
     s32 i;
 
