@@ -368,26 +368,21 @@ extern "C" void fn_80079B04(void *arg0) {
 #pragma cplusplus reset
 
 void fn_80079B64(void *arg0) {
-    if (M2C_FIELD(arg0, void **, 0x218) != NULL) {
-        M2C_UNK fn_800930F8(void *, void *);
-        M2C_UNK fn_8036CDEC(void *, void *);
-        u8 buf[0x400];
-        void *src;
-        void *param;
-        void *dflt;
-        s32 count;
-
-        src = GetBlendSource8007(arg0);
-        param = M2C_FIELD(arg0, void **, 0xC8);
-        count = M2C_FIELD(param, s32 *, 0x528);
-        dflt = (u8 *)param + 0x128;
-        if (src != NULL && count > 0) {
-            fn_800930F8(src, buf);
-            fn_8036CDEC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x218), void **, 0x3C), buf);
-        } else {
-            fn_8036CDEC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x218), void **, 0x3C), dflt);
-        }
-    }
+M2C_UNK fn_800930F8(void *, void *, void *, s32);
+M2C_UNK fn_8036CDEC(void *, void *);
+u8 buf[0x400];
+void *obj; void *src; void *param; void *dflt; s32 count;
+obj=M2C_FIELD(arg0,void**,0x218);
+if(obj) {
+src=GetBlendSource8007(arg0);
+param=M2C_FIELD(arg0,void**,0xC8);
+count=M2C_FIELD(param,s32*,0x528);
+dflt=(u8*)param+0x128;
+if(src && count>0) {
+fn_800930F8(src,buf,dflt,count);
+fn_8036CDEC(M2C_FIELD(M2C_FIELD(arg0,void**,0x218),void**,0x3C),buf);
+} else fn_8036CDEC(M2C_FIELD(obj,void**,0x3C),dflt);
+}
 }
 
 void fn_80079C14(void *arg0, s32 arg1) {
