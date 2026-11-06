@@ -272,6 +272,23 @@ f32 fn_800909CC(void *arg0) {
  return result;
 }
 
+s32 fn_800914AC(void){
+s32 fn_80092B34(u64);void fn_800A6B68(void*,s32,s32);M2C_UNK fn_8037D0E8(void*,M2C_UNK);
+extern s32 lbl_8056FE10;
+Variant a,b,c,d; s32 cond,buttons,value,mode,count;void *obj;
+buttons=fn_80092B34(0x200)|fn_80092B34(0x800);
+fn_800A6B68(&a,2,3);if(a.type==0)mode=a.value.i;else if(a.type==1)mode=(s32)a.value.f;else mode=0;if(&a.obj!=NULL){obj=a.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}
+if(lbl_8056FE10)mode=5;
+else{fn_800A6B68(&b,0,16);if(b.type==0)value=b.value.i;else if(b.type==1)value=(s32)b.value.f;else value=0;cond=value==0;if(&b.obj!=NULL){obj=b.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}if(cond)mode=0;}
+switch(mode){case 0:case 3:case 6:return 0;
+case 1:fn_800A6B68(&c,2,18);if(c.type==0)value=c.value.i;else if(c.type==1)value=(s32)c.value.f;else value=0;if(&c.obj!=NULL){obj=c.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}return value!=0;
+case 2:return 1;
+}
+if(!buttons)return 0;
+switch(mode){case 4:fn_800A6B68(&d,2,18);if(d.type==0)value=d.value.i;else if(d.type==1)value=(s32)d.value.f;else value=0;if(&d.obj!=NULL){obj=d.obj;if(obj){count=M2C_FIELD(obj,s32*,8)-1;M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}}return value!=0;case 5:return 1;}
+return 0;
+}
+
 f32 fn_80091774(void) {
     s32 fn_800914AC(void);
     void fn_800A6B68(void *, s32, s32);
