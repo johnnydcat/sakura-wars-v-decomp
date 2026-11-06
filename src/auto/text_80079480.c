@@ -11,6 +11,8 @@ static inline void SetHidden8007(void *arg0,s32 hidden) {
 typedef struct Flags8007 { u32 tag; u32 high:25; u32 hidden:1; u32 low:6; } Flags8007;
 typedef union Color8007 { u32 value; struct { u32 alpha:8; u32 rgb:24; } bits; } Color8007;
 
+static inline u32 SetAlpha8007(u32 rgb,s32 alpha) { Color8007 c; c.value=rgb&0xFFFFFF; c.bits.alpha=alpha; return c.value; }
+
 typedef struct Rect8007 {
     f32 x, y, w, h;
 } Rect8007;
@@ -773,7 +775,7 @@ void fn_8007B498(void *arg0) {
     }
 }
 
-#pragma opt_propagation off
+#pragma dont_inline off
 void fn_8007B554(void *arg0){
 u32 fn_800787D8(void*);
 f32 fn_80091DE0(void);
@@ -861,17 +863,15 @@ M2C_FIELD(p,u32*,124)=(M2C_FIELD(p,u32*,124)&0xFFFFFF)|0xFF000000;
 M2C_FIELD(p,u32*,128)=(M2C_FIELD(p,u32*,128)&0xFFFFFF)|0xFF000000;
 }
 if(M2C_FIELD(arg0,u32*,4)&0x40){
-M2C_FIELD(arg0,u32*,4)&=~0x40;
-M2C_FIELD(M2C_FIELD(arg0,void**,0xBC),u32*,0xF0)|=0x8000;
+SetHidden8007(arg0,0);
 }else{
-M2C_FIELD(arg0,u32*,4)|=0x40;
-M2C_FIELD(M2C_FIELD(arg0,void**,0xBC),u32*,0xF0)&=~0x8000;
+SetHidden8007(arg0,1);
 }
 M2C_FIELD(arg0,s32*,0xA8)=1;
 sp8=0;fn_8009429C(arg0,&sp8);break;
 }
 }
-#pragma opt_propagation reset
+#pragma dont_inline on
 void fn_8007BA4C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80079A30(void *, s32);
     M2C_UNK fn_80079A64(void *, s32, s32);
