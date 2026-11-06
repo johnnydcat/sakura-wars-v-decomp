@@ -4996,13 +4996,13 @@ void fn_802EAF4C(u32 arg0, s32 arg1) {
 
 #pragma pop
 void fn_802EB258(s32 arg0) {
-    M2C_UNK fn_802EB080(M2C_UNK, s32);
-    fn_802EB080(0, arg0);
+    void fn_802EB080(u32, void *);
+    fn_802EB080(0, (void *)arg0);
 }
 
 void fn_802EB264(s32 arg0) {
-    M2C_UNK fn_802EB080(M2C_UNK, s32);
-    fn_802EB080(1, arg0);
+    void fn_802EB080(u32, void *);
+    fn_802EB080(1, (void *)arg0);
 }
 
 void fn_802EB488(u8 *arg0) {
@@ -9472,7 +9472,8 @@ flag=(direction<<1)&0xFE;
 len=p->offset-3;
 p->offset=len;
 if(p->length>127)p->offset=len-1;
-credit=arg1?(u8)p->layer:0;
+if(arg1)credit=(u8)p->layer;
+else credit=0;
 if(credit){len=p->offset-1;p->offset=len;}
 header=(u8 *)p+p->offset;
 out=header+8;
@@ -9490,9 +9491,8 @@ out[1]=p->length>>7;out+=2;
 p->length+=4;
 }
 if(credit){*out=credit;p->length+=1;}
-len=p->length;
+len=p->length++;
 header=(u8 *)p+p->offset;
-p->length=len+1;
 tail=header+len;
 tail[8]=((u8 (*)(u16,u8 *))fn_802FCEBC)(2,header+8);
 if(!arg1)fn_802FD638(arg0,(s32)p);
