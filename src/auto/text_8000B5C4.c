@@ -7229,8 +7229,9 @@ s32 fn_800169EC(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x48) - 0xD) == 0;
 }
 
-void fn_80016A00(void *arg0) {
+#pragma push
 #pragma dont_inline on
+void fn_80016A00(void *arg0) {
     extern void *lbl_8043B948[4];
     extern s32 lbl_8056EC70, lbl_8056EC68, lbl_8056FD30, lbl_8056FD38;
     extern const char lbl_803B7400[];
