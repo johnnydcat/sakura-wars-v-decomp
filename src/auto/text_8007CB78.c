@@ -162,6 +162,7 @@ extern "C" void fn_8007CEE4(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
+#pragma dont_inline reset
 s32 fn_8007CF30(void *arg0, s32 arg1, s32 arg2) {
     void *p;
 
