@@ -2948,7 +2948,7 @@ void fn_802D8690(void) {
 }
 
 void fn_802D8780(void *arg0, const void *fmt) {
-    M2C_UNK fn_802D86C0(void *, const void *, ...);
+    void fn_802D86C0(void *, const void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
@@ -2959,7 +2959,7 @@ void fn_802D8780(void *arg0, const void *fmt) {
 #pragma push
 #pragma auto_inline off
 void fn_802D87A0(void *arg0, const void *arg1, u32 arg2) {
-    M2C_UNK fn_802D86C0(void *, const void *, ...);
+    void fn_802D86C0(void *, const void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
@@ -2971,7 +2971,7 @@ void fn_802D87A0(void *arg0, const void *arg1, u32 arg2) {
 #pragma push
 #pragma auto_inline off
 void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3) {
-    M2C_UNK fn_802D86C0(void *, const void *, ...);
+    void fn_802D86C0(void *, const void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
@@ -2981,7 +2981,7 @@ void fn_802D87C0(void *arg0, const void *arg1, u32 arg2, u32 arg3) {
 #pragma pop
 
 void fn_802D87E0(void *arg0, const void *fmt) {
-    M2C_UNK fn_802D86C0(void *, const void *, ...);
+    void fn_802D86C0(void *, const void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
@@ -2990,7 +2990,7 @@ void fn_802D87E0(void *arg0, const void *fmt) {
 }
 
 void fn_802D8800(void *arg0, const void *fmt) {
-    M2C_UNK fn_802D86C0(void *, const void *, ...);
+    void fn_802D86C0(void *, const void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
@@ -2999,7 +2999,7 @@ void fn_802D8800(void *arg0, const void *fmt) {
 }
 
 void fn_802D8820(void *arg0, const void *fmt) {
-    M2C_UNK fn_802D86C0(void *, const void *, ...);
+    void fn_802D86C0(void *, const void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
@@ -3008,7 +3008,7 @@ void fn_802D8820(void *arg0, const void *fmt) {
 }
 
 void fn_802D8840(void *arg0, const void *fmt) {
-    M2C_UNK fn_802D86C0(void *, const void *, ...);
+    void fn_802D86C0(void *, const void *, ...);
     extern u8 lbl_80570438;
 
     if (lbl_80570438 == 0) {
