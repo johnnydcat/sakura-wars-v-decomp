@@ -928,9 +928,103 @@ s32 fn_802B9B00(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5) {
  return fn_802B9320(arg0,arg1,arg2,arg3,arg4,arg5,1);
 }
 
+s32 fn_802B9BA0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,u8 arg9) {
+ void *iosAllocAligned(s32,u32,u32);
+ s32 iosFree(s32,void*);
+ M2C_UNK memset(void*,s32,s32);
+ M2C_UNK DCFlushRange(s32,s32);
+ s32 IOS_Ioctlv(s32,s32,s32,s32,void*);
+ s32 fn_8033CA70(s32,s32,s32,s32,void*,void*,void*);
+ extern char lbl_804160B8[];
+ extern s32 lbl_8056F5E8;
+ char *base=lbl_804160B8;
+ s32 result=arg0;
+ void *vectors;
+ u8 *reqType;
+ u8 *request;
+ u8 *pad;
+ u16 *value;
+ u16 *index;
+ u16 *length;
+ void *req;
+ s32 error;
+ if((arg6==0 && arg5!=0) || (arg6&0x1F)) {
+ fn_802B8D40(base+0x48C);result=-4;
+ return result;
+ }
+ vectors=iosAllocAligned(lbl_8056F5E8,0xE0,0x20);
+ if(!vectors)fn_802B8D40(base+0x154,lbl_8056F5E8,0xE0,vectors);
+ reqType=iosAllocAligned(lbl_8056F5E8,0x20,0x20);
+ if(!reqType)fn_802B8D40(base+0x154,lbl_8056F5E8,0x20,reqType);
+ request=iosAllocAligned(lbl_8056F5E8,0x20,0x20);
+ if(!request)fn_802B8D40(base+0x154,lbl_8056F5E8,0x20,request);
+ pad=iosAllocAligned(lbl_8056F5E8,0x20,0x20);
+ if(!pad)fn_802B8D40(base+0x154,lbl_8056F5E8,0x20,pad);
+ value=iosAllocAligned(lbl_8056F5E8,0x20,0x20);
+ if(!value)fn_802B8D40(base+0x154,lbl_8056F5E8,0x20,value);
+ index=iosAllocAligned(lbl_8056F5E8,0x20,0x20);
+ if(!index)fn_802B8D40(base+0x154,lbl_8056F5E8,0x20,index);
+ length=iosAllocAligned(lbl_8056F5E8,0x20,0x20);
+ if(!length)fn_802B8D40(base+0x154,lbl_8056F5E8,0x20,length);
+ if(!reqType||!request||!pad||!value||!index||!length||!vectors) {
+ fn_802B8D40(base+0x4A8);result=-22;goto cleanup;
+ }
+ *reqType=arg1;*request=arg2;
+ __sthbrx(arg3,value,0);
+ __sthbrx(arg4,index,0);
+ __sthbrx(arg5,length,0);
+ *pad=0;
+ M2C_FIELD(vectors,void**,0)=reqType;M2C_FIELD(vectors,u32*,4)=1;
+ M2C_FIELD(vectors,void**,8)=request;M2C_FIELD(vectors,u32*,12)=1;
+ M2C_FIELD(vectors,void**,16)=value;M2C_FIELD(vectors,u32*,20)=2;
+ M2C_FIELD(vectors,void**,24)=index;M2C_FIELD(vectors,u32*,28)=2;
+ M2C_FIELD(vectors,void**,32)=length;M2C_FIELD(vectors,u32*,36)=2;
+ M2C_FIELD(vectors,void**,40)=pad;M2C_FIELD(vectors,u32*,44)=1;
+ M2C_FIELD(vectors,s32*,48)=arg6;M2C_FIELD(vectors,u32*,52)=arg5;
+ DCFlushRange((s32)reqType,0x20);DCFlushRange((s32)request,0x20);DCFlushRange((s32)pad,0x20);
+ DCFlushRange((s32)value,0x20);DCFlushRange((s32)index,0x20);DCFlushRange((s32)length,0x20);
+ DCFlushRange((s32)vectors,0xE0);
+ if(!arg9) {
+ result=IOS_Ioctlv(arg0,0,6,1,vectors);
+ goto cleanup;
+ }
+ req=iosAllocAligned(lbl_8056F5E8,0x80,0x20);
+ if(!req)fn_802B8D40(base+0x154,lbl_8056F5E8,0x80,req);
+ if(!req) {
+ fn_802B8D40(base+0x4C8);result=-22;goto cleanup;
+ }
+ memset(req,0,0x80);
+ M2C_FIELD(req,s32*,0)=arg7;
+ M2C_FIELD(req,s32*,8)=arg8;
+ fn_802B8C90(base+0x4F0,arg7,arg8);
+ M2C_FIELD(req,u32*,0x34)=7;
+ M2C_FIELD(req,void**,0x14)=reqType;
+ M2C_FIELD(req,void**,0x18)=request;
+ M2C_FIELD(req,void**,0x1C)=value;
+ M2C_FIELD(req,void**,0x20)=index;
+ M2C_FIELD(req,void**,0x24)=length;
+ M2C_FIELD(req,void**,0x28)=pad;
+ M2C_FIELD(req,void**,0x2C)=vectors;
+ M2C_FIELD(req,s32*,0x40)=arg6;
+ M2C_FIELD(req,u16*,0x44)=arg5;
+ result=fn_8033CA70(arg0,0,6,1,vectors,(void*)fn_802B8F00,req);
+ fn_802B8C90(base+0x514,result);
+ if(result<0) {
+ if(req) {error=iosFree(lbl_8056F5E8,req);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,req,error);}
+cleanup:
+ if(reqType) {error=iosFree(lbl_8056F5E8,reqType);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,reqType,error);}
+ if(request) {error=iosFree(lbl_8056F5E8,request);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,request,error);}
+ if(value) {error=iosFree(lbl_8056F5E8,value);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,value,error);}
+ if(index) {error=iosFree(lbl_8056F5E8,index);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,index,error);}
+ if(length) {error=iosFree(lbl_8056F5E8,length);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,length,error);}
+ if(pad) {error=iosFree(lbl_8056F5E8,pad);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,pad,error);}
+ if(vectors) {error=iosFree(lbl_8056F5E8,vectors);if(error<0)fn_802B8D40(base+0x108,lbl_8056F5E8,vectors,error);}
+ }
+ return result;
+}
+
 s32 fn_802BA150(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     M2C_UNK DCFlushRange(s32, s32);
-    s32 fn_802B9BA0(s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
     DCFlushRange(arg6, arg5);
     return fn_802B9BA0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, 1);
