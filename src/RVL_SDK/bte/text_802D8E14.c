@@ -1971,6 +1971,14 @@ M2C_FIELD(lbl_804DBA50,void (**)(void),0x2C)=fn_802EDEE0;
 lbl_804DBA50[0x141]=0;
 }
 
+void fn_802EE2D8(void) {
+ M2C_UNK fn_802EDFA8(void *);
+ void *memcpy(void *,const void *,u32);
+ memcpy(lbl_804DBA50+0x70,lbl_804DBA50+0x56,10);
+ fn_802EDFA8(lbl_804DBA50+0x56);
+ lbl_804DBA50[0x6F]=1;
+}
+
 void fn_802EE83C(void) {
  M2C_UNK memset(void *,s32,s32); extern u8 lbl_804DBB98[];
  memset(lbl_804DBB98,0,0x404); lbl_804DBB98[0x401]=0;
