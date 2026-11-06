@@ -37444,13 +37444,6 @@ s32 fn_80137934(s32 arg0) {
     return 0;
 }
 
-static inline s32 fn_801379A4_IsReady(s32 mgr, s32 list) {
-    if (M2C_FIELD(mgr, s32 *, 0x224) == 0) {
-        return 0;
-    }
-    return M2C_FIELD(list, s32 *, 0x34);
-}
-
 M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     s32 i;
