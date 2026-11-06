@@ -24645,6 +24645,7 @@ extern "C" void fn_8011AA04(void *arg0) {
  }
 }
 #pragma pop
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 void fn_8011AB38(void *arg0) {
