@@ -2517,6 +2517,7 @@ Ramp_set((u8*)sub+0x90,y,M2C_FIELD(sub,f32*,0xB4),lbl_80573178,lbl_8057317C); fn
 }
 
 #pragma cplusplus reset
+#pragma opt_common_subs off
 void fn_801666F4(void) {
     extern const f32 lbl_80573178;
     extern const f32 lbl_80573184;
@@ -2532,6 +2533,7 @@ void fn_801666F4(void) {
         Ramp_set((u8 *) sub + 0x90, a, b, lbl_80573178, lbl_80573184);
     }
 }
+#pragma opt_common_subs reset
 
 void fn_80166784(s32 arg0, s32 arg1) {
     void *fn_80165860(void *, s32);
