@@ -2782,9 +2782,14 @@ M2C_UNK fn_8031BD80(void *arg0, s32 arg1) {
                 fn_8031B700((s32) M2C_FIELD((u8 *) arg0 + offset, void **, 0x2AC));
             }
         }
-        ((void (**)(void *, s32)) M2C_FIELD(M2C_FIELD(arg0, void ***, 0x2BC), void **, 0x1F0))[2](M2C_FIELD(arg0, void **, 0x2BC), -1);
-        fn_8031B700((s32) M2C_FIELD(arg0, void **, 0x2BC));
-        M2C_FIELD(arg0, void **, 0x2BC) = NULL;
+        {
+            void *p = M2C_FIELD(arg0, void **, 0x2BC);
+#pragma cplusplus on
+            ((HBMRelease3 *) p)->s0(-1);
+#pragma cplusplus reset
+            fn_8031B700((s32) M2C_FIELD(arg0, void **, 0x2BC));
+            M2C_FIELD(arg0, void **, 0x2BC) = NULL;
+        }
         ((void (*)(s32)) fn_802C1A20)(M2C_FIELD(arg0, s32 *, 0x20C));
         fn_8031B700((s32) M2C_FIELD(arg0, void **, 0xB0));
         fn_8031B700((s32) M2C_FIELD(arg0, void **, 0xB4));
