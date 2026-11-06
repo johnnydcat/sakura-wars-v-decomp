@@ -1455,7 +1455,7 @@ void fn_8038B8B4(Mesh803898D0 *arg0, Mesh803898D0 *arg1) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
-void fn_8038BBF8(void) {
+void fn_8038BBF8(void *arg0, void *arg1) {
     void fn_8038B8B4();
     fn_8038B8B4();
 }
