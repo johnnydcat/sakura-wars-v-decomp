@@ -28,6 +28,9 @@ extern const f32 lbl_80571100, lbl_80571104;
 extern u8 lbl_803E57A0[64];
 extern const f32 lbl_80571108, lbl_8057110C;
 typedef struct ColorVertex { f32 x,y,z; u32 color; } ColorVertex;
+extern const ColorVertex lbl_803B8420[4];
+extern const f32 lbl_805717F0;
+extern char *lbl_8056FC10;
 static inline void SetInt3_80044D10(s32 *p,s32 x,s32 y,s32 z) { p[0]=x; p[1]=y; p[2]=z; }
 extern const f32 lbl_805714B4, lbl_805714B8;
 typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
