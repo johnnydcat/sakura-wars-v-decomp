@@ -541,6 +541,13 @@ extern u8 lbl_804D8ED8[];
 return lbl_804D8ED8+0x640;
 }
 
+s32 fn_802E2224(s32 arg0) {
+extern u8 lbl_804D8ED8[];
+s32 old=M2C_FIELD(lbl_804D8ED8,s32*,0x568);
+M2C_FIELD(lbl_804D8ED8,s32*,0x568)=arg0;
+return old;
+}
+
 void fn_802E2BA8(void) {
 
 }
