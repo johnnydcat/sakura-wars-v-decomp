@@ -10,21 +10,31 @@ class Init80070C78;
 typedef void (Init80070C78::*Method80070C78)();
 #pragma cplusplus reset
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_80070C78(void) {
  u8 *p=lbl_803E7C98;
- *(Method80070C78 *)(p+8)=*(Method80070C78 *)(p+536);
- *(Method80070C78 *)(p+28)=*(Method80070C78 *)(p+548);
- *(Method80070C78 *)(p+48)=*(Method80070C78 *)(p+560);
- *(Method80070C78 *)(p+68)=*(Method80070C78 *)(p+572);
- *(Method80070C78 *)(p+88)=*(Method80070C78 *)(p+584);
- *(Method80070C78 *)(p+108)=*(Method80070C78 *)(p+596);
- *(Method80070C78 *)(p+0x80)=*(const Method80070C78 *)&lbl_803C9750;
- *(Method80070C78 *)(p+0x108)=*(Method80070C78 *)(p+0x260);
- *(Method80070C78 *)(p+0x11C)=*(Method80070C78 *)(p+0x26C);
- *(Method80070C78 *)(p+0x130)=*(const Method80070C78 *)&lbl_803C9750;
+ u8 *dst=p;
+ const Triple80070C78 *s0=(const Triple80070C78 *)(p+0x218);
+ const Triple80070C78 *s1=(const Triple80070C78 *)(p+0x224);
+ const Triple80070C78 *s2=(const Triple80070C78 *)(p+0x230);
+ const Triple80070C78 *s3=(const Triple80070C78 *)(p+0x23C);
+ const Triple80070C78 *s4=(const Triple80070C78 *)(p+0x248);
+ const Triple80070C78 *s5=(const Triple80070C78 *)(p+0x254);
+ const Triple80070C78 *s6=(const Triple80070C78 *)(p+0x260);
+ const Triple80070C78 *s7=(const Triple80070C78 *)(p+0x26C);
+ const Triple80070C78 *def=(const Triple80070C78 *)&lbl_803C9750;
+ *(Triple80070C78 *)(dst+8)=*s0;
+ *(Triple80070C78 *)(dst+0x1C)=*s1;
+ *(Triple80070C78 *)(dst+0x30)=*s2;
+ *(Triple80070C78 *)(dst+0x44)=*s3;
+ *(Triple80070C78 *)(dst+0x58)=*s4;
+ *(Triple80070C78 *)(dst+0x6C)=*s5;
+ *(Triple80070C78 *)(dst+0x80)=*def;
+ *(Triple80070C78 *)(dst+0x108)=*s6;
+ *(Triple80070C78 *)(dst+0x11C)=*s7;
+ *(Triple80070C78 *)(dst+0x130)=*def;
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
