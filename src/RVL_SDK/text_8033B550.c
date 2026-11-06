@@ -1,5 +1,9 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 RingCopyCount(s32 count, s32 available) {
+    if (count > available) return available;
+    return count;
+}
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 void __OSContextInit(void);
 void OSSwitchFPUContext(s32 exception, void *context);
@@ -3855,45 +3859,21 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_80341B00(void *, void *, u32, u32, s32);
-    struct {
-        u8 pad[0x12];
-        u16 rsv : 15;
-        u16 mode : 1;
-    } *list;
-    u32 data;
-    u32 size;
-    s32 firstFit;
-    u8 *blk;
-    u8 *found;
-    u32 best;
-    u32 addr;
-    u32 candidate;
-
-    list = (void *) ((u8 *) arg0 + 0x3C);
-    found = NULL;
-    best = -1;
-    addr = 0;
-    firstFit = list->mode == 0;
-    for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
-        size = M2C_FIELD(blk, u32 *, 4);
-        data = (u32) (blk + 0x10);
-        candidate = (size + data - arg1) & ~(arg2 - 1);
-
-        if ((s32) (candidate - data) >= 0 && best > size) {
-            found = blk;
-            best = size;
-            addr = candidate;
-            if (firstFit || size == arg1) {
-                break;
-            }
-        }
-    }
-    if (found != NULL) {
-        return fn_80341B00(list, found, addr, arg1, 1);
-    }
-    return 0;
+s32 fn_80341E10(s32 arg0,s32 arg1,s32 arg2) {
+s32 fn_80341B00(void*,void*,u32,u32,s32);
+struct {u8 pad[0x12];u16 rsv:15;u16 mode:1;} *list;
+u32 data; u32 mask; u32 size; s32 firstFit; u8 *blk; u8 *found; u32 best; u32 addr; u32 candidate;
+list=(void*)((u8*)arg0+0x3C);found=NULL;best=-1;addr=0;
+firstFit=list->mode==0;
+for(blk=M2C_FIELD(list,u8**,4);blk!=NULL;blk=M2C_FIELD(blk,u8**,8)) {
+size=M2C_FIELD(blk,u32*,4);data=(u32)(blk+0x10);
+mask=~(arg2-1);
+candidate=(size+data-arg1)&mask;
+if((s32)(candidate-data)>=0 && best>size) {
+found=blk;best=size;addr=candidate;if(firstFit||size==arg1)break;
+}}
+if(found!=NULL)return fn_80341B00(list,found,addr,arg1,1);
+return 0;
 }
 
 s32 fn_80341EE0(void *list, u32 *range) {
@@ -6482,31 +6462,18 @@ static inline s32 nandIsRelativePath(const char *path) {
 }
 
 void nandGenerateAbsPath(char *absPath, const char *path) {
-    extern char s_currentDir_80427780[];
-    u32 strlen(const char *);
-    char *strcpy(char *, const char *);
-    void nandConvertPath(char *, const char *, const char *);
-    s32 relative;
-    s32 len;
-
-    if (strlen(path) == 0) {
-        strcpy(absPath, "");
-        return;
-    }
-    if (*path == '/') {
-        relative = 0;
-    } else {
-        relative = 1;
-    }
-    if (relative != 0) {
-        nandConvertPath(absPath, s_currentDir_80427780, path);
-        return;
-    }
-    strcpy(absPath, path);
-    len = strlen(absPath);
-    if (len != 0 && absPath[len - 1] == '/' && len - 1 != 0) {
-        absPath[len - 1] = 0;
-    }
+extern char s_currentDir_80427780[];
+u32 strlen(const char *);
+char *strcpy(char *, const char *);
+void nandConvertPath(char *,const char *,const char *);
+u8 relative;
+s32 len;
+if(strlen(path)==0) { strcpy(absPath,""); return; }
+if(*path=='/') relative=0; else relative=1;
+if(relative!=0) { nandConvertPath(absPath,s_currentDir_80427780,path); return; }
+strcpy(absPath,path);
+len=strlen(absPath);
+if(len!=0 && (len+absPath)[-1]=='/' && len-1!=0) (len+absPath)[-1]=0;
 }
 
 #pragma global_optimizer off
@@ -9190,8 +9157,9 @@ void __OSInterruptInit(void) {
     mask = global & ~(prev | current);
     global |= prev;
     *(u32 *) 0x800000C4 = global;
+    current |= global;
     while (mask != 0) {
-        mask = SetInterruptMask(mask, global | current);
+        mask = SetInterruptMask(mask, current);
     }
     OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
@@ -14879,7 +14847,7 @@ space=lbl_805708C0-0x24;
 if(space<0)space+=lbl_805708C4;
 space-=lbl_805708BC;
 if(space<0)space+=lbl_805708C4;
-space=count>space?space:count;
+if(count <= space) space=count;
 src=lbl_804FA8C0[channel];
 pos=lbl_805708BC;
 for(i=0;i<space;i++){
