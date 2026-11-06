@@ -6265,7 +6265,7 @@ void fn_802E8AD0(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma dont_inline off
+#pragma dont_inline on
 u8 fn_802E8B20(void *arg0) {
  extern u8 lbl_8041C240[],lbl_804D8ED8[],lbl_804DBFA0[];
  u8 *fn_802F5348(void*);
@@ -6277,7 +6277,7 @@ u8 fn_802E8B20(void *arg0) {
  BteSecurityState *p=arg0;
  u8 *link;
  u8 old,origin,flags,service;
- s32 ok,empty; u8 result;
+ s32 ok,empty,result;
  if(lbl_804D8ED8[0x27C0]>=4) fn_802D87E0((void*)0xD0003,msg+0x8AC,p->requirements,p->flags,p->state);
  if(p->state)return 1;
  if(p->handle==0xFFFF) {
@@ -6305,7 +6305,9 @@ u8 fn_802E8B20(void *arg0) {
  }
  if(!(flags&4) && (((origin=p->origin) && (p->requirements&0x20)) || (!origin && (p->requirements&4))) && p->handle!=0xFFFF) {
   if(lbl_804D8ED8[0x27C0]>=4)fn_802D8780((void*)0xD0003,msg+0x95C);
-  result=BteStartSecurityEncryption(p);
+  result=((s32 (*)(u16,s8))fn_802EC0E4)(p->handle,1);
+  if(!(u8)result)result=0;
+  else {result=1;p->state=2;}
   if(!result)return 3;
   return 1;
  }
@@ -13870,7 +13872,6 @@ s32 fn_802FE894(u32 arg0) {
     return 0;
 }
 
-#pragma opt_strength_reduction off
 u8 fn_802FE9A8(s32 handle, s32 id, s32 type, s32 len, void *val) {
     typedef struct { u32 handle; u32 used; u16 num; u16 pad; SdpStoredAttribute attrs[25]; u8 pool[0x160]; } SdpRec;
     extern u8 lbl_804DCBA0[], lbl_8041F960[];
