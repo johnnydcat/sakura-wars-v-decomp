@@ -1820,9 +1820,9 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  void fn_802DC6A4(void *);
  s32 fn_802E492C(void*,u8*); s32 fn_802E475C(u32,void*,BteLinkOptions*);
  BteLinkOptions options; u8 mode1,mode2;
- u8 i,k; s32 off,off2; u8 j;
+ u8 i,k; s32 off,off2,timerOffset; u8 j;
  u8 selected=0; u16 delay=0; u8 excluded=0; u8 *entry=0; u32 allowed=0; s32 candidates=0;
-  u8 *map; u8 *p; u8 count; u8 *table,*q; u8 a,b;
+  u8 *p,*q,*table,*map; u8 count,a,b;
  if(lbl_804D8B74[0x4D]) {
  for(i=0;i<lbl_804D8B74[0x4D];i++) {
  off=i*11;
@@ -1855,10 +1855,10 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  if((selected&3) && !((u8)allowed&selected)) {selected=allowed&candidates&3;if(!selected) delay=0;}
  if(!arg1 && delay) {
  for(k=0;k<3;k++) {
- off=k*32; p=lbl_804D8B74+off;
+ timerOffset=k*32; p=lbl_804D8B74+timerOffset;
  if(!p[0xB6]) {p[0xB6]=1;fn_802D8E14(p+0xB0,(void*)arg0);
- M2C_FIELD(lbl_804D8B74+off,void(**)(void*),0xA0)=fn_802DC6A4;
- fn_802D92DC((s32)(lbl_804D8B74+off+0x98),0,delay);return;}
+ M2C_FIELD(lbl_804D8B74+timerOffset,void(**)(void*),0xA0)=fn_802DC6A4;
+ fn_802D92DC((s32)(lbl_804D8B74+timerOffset+0x98),0,delay);return;}
  }
  if(k==3) {if((u8)lbl_80570448>=2) fn_802D8780((void*)0x501,lbl_8041AB84);return;}
  }
@@ -12416,6 +12416,7 @@ void fn_802FAB5C(void *arg0,s32 arg1,u8 *arg2) {
 
 #pragma push
 #pragma scheduling 750
+#pragma opt_pointer_aliasing on
 void fn_802FAC44(void *arg0,s32 arg1,s32 arg2,u8 *arg3) {
 void *fn_802F88B0(s32,u32);
 void fn_802FB2A4(void*,void*);
