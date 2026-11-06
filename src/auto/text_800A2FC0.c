@@ -26173,7 +26173,8 @@ void *fn_800DCE94(void *arg0, s32 arg1) {
     void *fn_8001480C(void *, s32);
     s32 fn_800D6754();
     extern u8 lbl_803EDAB0[];
-    extern struct Vec3i lbl_803ED8F8;
+    extern u8 lbl_803ED8F8[];
+#define lbl_803ED8F8 (*(struct Vec3i *)lbl_803ED8F8)
     extern const f32 lbl_80572120;
     extern const f32 lbl_80572124;
     void *p;
@@ -31296,6 +31297,106 @@ void fn_800EB24C(void *arg0) {
         fn_8001B8D0(M2C_FIELD(arg0, s32 *, 0x3C), 2, i + 1, M2C_FIELD(arg0, s8 *, 0x4C + i));
         i++;
     } while (i < 0x10);
+}
+
+void fn_800EB2A8(void *arg0) {
+    M2C_UNK fn_800EC560();
+    s32 fn_800EC5AC();
+    s32 fn_800EC5D0(s32);
+    void *fn_800EC918();
+    void fn_800EC664(s32, s32, s32, u32);
+    s32 fn_800EC7AC(s32, s32);
+    void fn_800EC6D4(s32, s32);
+    void fn_800ED830(u8 *, s32, u8 *, s32);
+    void fn_800ED13C(u8 *, u32, u32, u8);
+    void fn_800EE1B8(u8 *, u32, void *);
+    M2C_UNK fn_8037EEDC(s32, u8, s32);
+    void fn_800A6B68(void *, s32, s32);
+    u8 key[0x20];
+    u8 digits[0x20];
+    Variant v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11;
+    s32 value;
+    s32 total;
+    u32 count;
+    u32 i;
+    u8 *p;
+
+    fn_8037EEDC((s32)key, 0, fn_800EC560(0));
+
+    fn_800A6B68(&v0, 0, 0xB0);
+    if (v0.type == 0) value = v0.value.i; else if (v0.type == 1) value = (s32)v0.value.f; else value = 0;
+    releaseRef(&v0.obj);
+    fn_800EC664((s32)key, 0, 1, (u16)value);
+
+    fn_800A6B68(&v1, 0, 0x38);
+    if (v1.type == 0) value = v1.value.i; else if (v1.type == 1) value = (s32)v1.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 5, value != 0);
+    releaseRef(&v1.obj);
+
+    fn_800A6B68(&v2, 0, 0x11);
+    if (v2.type == 0) value = v2.value.i; else if (v2.type == 1) value = (s32)v2.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 6, value & 1);
+    releaseRef(&v2.obj);
+
+    fn_800A6B68(&v3, 0, 0x11);
+    if (v3.type == 0) value = v3.value.i; else if (v3.type == 1) value = (s32)v3.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 7, (value >> 1) & 1);
+    releaseRef(&v3.obj);
+
+    fn_800A6B68(&v4, 0, 0x11);
+    if (v4.type == 0) value = v4.value.i; else if (v4.type == 1) value = (s32)v4.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 8, (value >> 2) & 1);
+    releaseRef(&v4.obj);
+
+    fn_800A6B68(&v5, 0, 0x11);
+    if (v5.type == 0) value = v5.value.i; else if (v5.type == 1) value = (s32)v5.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 9, (value >> 3) & 1);
+    releaseRef(&v5.obj);
+
+    fn_800A6B68(&v6, 0, 0x11);
+    if (v6.type == 0) value = v6.value.i; else if (v6.type == 1) value = (s32)v6.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 10, (value >> 4) & 1);
+    releaseRef(&v6.obj);
+
+    fn_800A6B68(&v7, 0, 0x11);
+    if (v7.type == 0) value = v7.value.i; else if (v7.type == 1) value = (s32)v7.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 11, (value >> 5) & 1);
+    releaseRef(&v7.obj);
+
+    fn_800A6B68(&v8, 0, 0x11);
+    if (v8.type == 0) value = v8.value.i; else if (v8.type == 1) value = (s32)v8.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 12, (value >> 6) & 1);
+    releaseRef(&v8.obj);
+
+    fn_800A6B68(&v9, 0, 0x11);
+    if (v9.type == 0) value = v9.value.i; else if (v9.type == 1) value = (s32)v9.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 13, (value >> 7) & 1);
+    releaseRef(&v9.obj);
+
+    fn_800A6B68(&v10, 0, 0x11);
+    if (v10.type == 0) value = v10.value.i; else if (v10.type == 1) value = (s32)v10.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 14, (value >> 8) & 1);
+    releaseRef(&v10.obj);
+
+    fn_800A6B68(&v11, 0, 0x14);
+    if (v11.type == 0) value = v11.value.i; else if (v11.type == 1) value = (s32)v11.value.f; else value = 0;
+    fn_800EC664((s32)key, 0, 15, value >= 10);
+    releaseRef(&v11.obj);
+
+    fn_800EC7AC((s32)key, 0);
+    fn_800EC6D4((s32)key, 0);
+    total = fn_800EC5AC(0);
+    count = fn_800EC5D0(0);
+    fn_800ED830(key, fn_800EC560(0), digits, total);
+    fn_800ED13C(digits, total, total - count, 0);
+    fn_800EE1B8(digits, count, fn_800EC918(0));
+    p = digits;
+    for (i = 0; i < count; i++) {
+        u8 d = 9;
+        if (*p != 0) d = *p - 1;
+        ((u8 *)arg0)[0x4C + i] = d;
+        p++;
+    }
 }
 
 void *fn_800EB9F4(void *arg0, s32 arg1, s32 arg2) {
