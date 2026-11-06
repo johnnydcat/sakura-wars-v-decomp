@@ -7529,7 +7529,8 @@ c5:
                 M2C_FIELD(e, u32 *, 0xE8) |= 1;
             }
         } else {
-            for (e = fn_801B4334(M2C_FIELD(arg0, void **, 0x4C), 4); e != 0; e = fn_801B437C(M2C_FIELD(arg0, void **, 0x4C))) {
+            for (e = fn_801B4334(M2C_FIELD(arg0, void **, 0x4C), 4); e != 0;
+                 e = fn_801B437C(M2C_FIELD(arg0, void **, 0x4C))) {
                 fn_801B3630(e, (s32)fn_80193834);
                 M2C_FIELD(e, u32 *, 0xE8) |= 1;
             }
