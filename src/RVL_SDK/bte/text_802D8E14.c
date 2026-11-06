@@ -6637,6 +6637,8 @@ void fn_802F2E8C(void *arg0, u32 arg1, void *arg2) {
 }
 
 #pragma global_optimizer on
+#pragma push
+#pragma scheduling 750
 void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
  M2C_UNK fn_802D60E0();
  void *fn_802D6360(void*);
@@ -6675,6 +6677,7 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
  }
  }
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling 750
