@@ -540,6 +540,17 @@ void fn_802D9828(void *arg0) {
     fn_802E3028(M2C_FIELD(arg0, u8 *, 9), 0, 0);
 }
 
+void fn_802D9870(u8 *arg0) {
+ s32 fn_802E90FC();
+ void *memcpy(void*,const void*,u32);
+ M2C_UNK memset(void*,s32,s32);
+ void fn_802E6800(void*,u8,void*,void*);
+ u8 data[8];
+ void *p=(void*)fn_802E90FC(arg0+8);
+ if(p)memcpy(data,p,8);else memset(data,0,8);
+ fn_802E6800(arg0+8,arg0[0xE],arg0+0xF,data);
+}
+
 void fn_802D98E0(u8 *arg0) {
  s32 fn_802E90FC();
  void *memcpy(void*,const void*,u32);
@@ -1320,16 +1331,14 @@ u8 fn_802E0BAC(s32 arg0) {
     void fn_802E26BC(s32, s32);
     s32 i = 0;
     u8 *p = lbl_804D8ED8 + 0x1F30;
-    while (i < 16) {
-        if (!(p[0x76] & 0x80)) goto next;
-        if (fn_8021864C(p + 0x1C, (void *)arg0, 6) != 0) goto next;
-        goto found;
-next:
+loop:
+    if ((p[0x76] & 0x80) && fn_8021864C(p + 0x1C, (void *)arg0, 6) == 0) {
+    } else {
         i++;
         p += 0x88;
+        if (i >= 16) p = NULL;
+        else goto loop;
     }
-    p = NULL;
-found:
     if (p == NULL) return 0;
     p[0x76] = 0;
     fn_802E26BC(arg0, 0);
@@ -2187,6 +2196,7 @@ void fn_802EB264(s32 arg0) {
  }
 }
 
+#pragma scheduling 750
 s32 fn_802EB744(void) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 *p=fn_802D5BC0(2); if(!p)return 0;
@@ -2194,8 +2204,7 @@ s32 fn_802EB744(void) {
  p[8]=2;p[9]=4;p[10]=0;
  fn_802E96E8(p);return 1;
 }
-
-s32 fn_802EB9CC(s32 a,u32 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);void *p=fn_802D5BC0(2);if(!p)return 0;M2C_FIELD(p,u16*,2)=7;M2C_FIELD(p,u16*,4)=0;M2C_FIELD(p,u8*,8)=7;M2C_FIELD(p,u8*,9)=4;M2C_FIELD(p,u8*,10)=4;M2C_FIELD(p,u8*,11)=a;M2C_FIELD(p,u8*,12)=a>>8;M2C_FIELD(p,u8*,13)=b;M2C_FIELD(p,u8*,14)=b>>8;fn_802E96E8(p);return 1;}
+s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);u8 *p=fn_802D5BC0(2);if(!p)return 0;*(u16*)(p+2)=7;*(u16*)(p+4)=0;p[8]=7;p[9]=4;p[10]=4;p[11]=a;p[12]=a>>8;p[13]=b;p[14]=b>>8;fn_802E96E8(p);return 1;}
 
 void fn_802EBA58(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u16*)(p+4)=0;p[8]=9;p[9]=4;p[10]=7;p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];p[17]=b;fn_802E96E8(p);}
 
