@@ -3117,8 +3117,10 @@ void fn_8022CDB0(void) {
  M2C_FIELD(state,s32 *,0x14)=0; state->unkC=0;
  fn_80231690(0x3C); fn_802371E0();
  }
- state->count++;
+  state->count++;
+
 }
+#pragma opt_propagation reset
 
 #pragma push
 #pragma opt_strength_reduction off
