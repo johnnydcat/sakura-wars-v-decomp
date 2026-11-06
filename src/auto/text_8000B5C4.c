@@ -600,6 +600,11 @@ static inline void Release_800140C0(void *p) {
     }
 }
 
+typedef struct { f32 r, g, b, a; } ColF_8003E18C;
+static inline void SetColF_8003E18C(ColF_8003E18C *c, f32 a, f32 r, f32 g, f32 b) {
+    c->a = a; c->r = r; c->g = g; c->b = b;
+}
+
 static inline f32 SwapF32_8004747C(f32 v) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
@@ -21386,6 +21391,102 @@ void fn_8003D17C(void *arg0, void *arg1) {
 f32 fn_8003E13C(f32 farg0, f32 farg1) {
     f32 fn_80023428();
     return ((farg1 - farg0) * fn_80023428()) + farg0;
+}
+
+s32 fn_8003E18C(void *arg0, f32 t) {
+    typedef struct { f32 r, g, b, a; } Col;
+    extern const f32 lbl_80571230, lbl_80571234, lbl_80571238, lbl_80571254, lbl_80571258;
+    void *key;
+    void *tbl;
+    s32 n, i;
+    f32 *a, *b;
+    f32 frac;
+    f32 cr, cg, cb, ca;
+    u32 mode, packed;
+    Col *src;
+    Col out;
+    Col add;
+
+    key = M2C_FIELD(arg0, void **, 0x2C);
+    tbl = M2C_FIELD(key, void **, 0xB8);
+    n = ABDA_SWAP32(M2C_FIELD(tbl, u32 *, 0));
+    if (n == 1 || M2C_FIELD(arg0, f32 *, 0x60) < lbl_80571238) {
+        b = M2C_FIELD(*M2C_FIELD(tbl, void ***, 4), f32 **, 4);
+        cb = ReadSwapF32(&b[3]);
+        cg = ReadSwapF32(&b[2]);
+        cr = ReadSwapF32(&b[1]);
+        ca = ReadSwapF32(&b[4]);
+        out.a = ca;
+        out.r = cr;
+        out.g = cg;
+        out.b = cb;
+    } else {
+        for (i = 0; i < n - 1; i++) {
+            void **ent = (void **)((u8 *)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0xB8), u8 **, 4) + i * 4);
+            b = M2C_FIELD(ent[1], f32 **, 4);
+            a = M2C_FIELD(ent[0], f32 **, 4);
+            if (t < ReadSwapF32(&b[0])) {
+                frac = t / ReadSwapF32(&b[0]);
+                cb = frac * (ReadSwapF32(&b[3]) - ReadSwapF32(&a[3])) + ReadSwapF32(&a[3]);
+                cg = frac * (ReadSwapF32(&b[2]) - ReadSwapF32(&a[2])) + ReadSwapF32(&a[2]);
+                cr = frac * (ReadSwapF32(&b[1]) - ReadSwapF32(&a[1])) + ReadSwapF32(&a[1]);
+                ca = frac * (ReadSwapF32(&b[4]) - ReadSwapF32(&a[4])) + ReadSwapF32(&a[4]);
+                out.a = ca;
+                out.r = cr;
+                out.g = cg;
+                out.b = cb;
+                goto done;
+            }
+            t -= ReadSwapF32(&b[0]);
+        }
+        cb = ReadSwapF32(&b[3]);
+        cg = ReadSwapF32(&b[2]);
+        cr = ReadSwapF32(&b[1]);
+        ca = ReadSwapF32(&b[4]);
+        out.a = ca;
+        out.r = cr;
+        out.g = cg;
+        out.b = cb;
+    }
+done:
+    mode = ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x48));
+    if (mode == 2) {
+        src = M2C_FIELD(arg0, Col **, 0x28);
+        packed = (u8)(s32)(lbl_80571254 * src->r) | ((u8)(s32)(lbl_80571254 * src->g) << 8) |
+                 (((u8)(s32)(lbl_80571254 * src->b) << 16) | ((s32)(lbl_80571254 * src->a) << 24));
+        add.a = lbl_80571258 * (f32)(packed >> 24);
+        add.b = lbl_80571258 * (f32)((packed >> 16) & 0xFF);
+        add.g = lbl_80571258 * (f32)((packed >> 8) & 0xFF);
+        add.r = lbl_80571258 * (f32)(packed & 0xFF);
+        out.a += add.a;
+        out.b += add.b;
+        out.g += add.g;
+        out.r += add.r;
+    } else if (mode == 3) {
+        src = M2C_FIELD(arg0, Col **, 0x28);
+        packed = (u8)(s32)(lbl_80571254 * src->r) | ((u8)(s32)(lbl_80571254 * src->g) << 8) |
+                 (((u8)(s32)(lbl_80571254 * src->b) << 16) | ((s32)(lbl_80571254 * src->a) << 24));
+        add.a = lbl_80571258 * (f32)(packed >> 24);
+        add.b = lbl_80571258 * (f32)((packed >> 16) & 0xFF);
+        add.g = lbl_80571258 * (f32)((packed >> 8) & 0xFF);
+        add.r = lbl_80571258 * (f32)(packed & 0xFF);
+        out.a *= add.a;
+        out.b *= add.b;
+        out.g *= add.g;
+        out.r *= add.r;
+    }
+    if (mode != 0) {
+        if (out.a > lbl_80571234) out.a = lbl_80571234;
+        if (out.a < lbl_80571230) out.a = lbl_80571230;
+        if (out.r > lbl_80571234) out.r = lbl_80571234;
+        if (out.r < lbl_80571230) out.r = lbl_80571230;
+        if (out.g > lbl_80571234) out.g = lbl_80571234;
+        if (out.g < lbl_80571230) out.g = lbl_80571230;
+        if (out.b > lbl_80571234) out.b = lbl_80571234;
+        if (out.b < lbl_80571230) out.b = lbl_80571230;
+    }
+    return (u8)(s32)(lbl_80571254 * out.r) | ((u8)(s32)(lbl_80571254 * out.g) << 8) |
+           (((u8)(s32)(lbl_80571254 * out.b) << 16) | ((s32)(lbl_80571254 * out.a) << 24));
 }
 
 void fn_8003E804(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
