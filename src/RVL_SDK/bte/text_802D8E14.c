@@ -1,6 +1,8 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma pack(push, 2)
 typedef struct BteLocalInfo2138 { u16 values[5]; } BteLocalInfo2138;
+#pragma pack(pop)
 extern u8 lbl_804DBFA0[];
 extern u8 lbl_8041EB44[];
 static inline u16 SdpReadU16(u8 **stream) {
@@ -716,8 +718,9 @@ u8 *p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),8,3,arg2);
 if(p==0) {
 if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB44);
 } else {
+s32 high=arg1>>8;
 p[0x14]=0;p[0x15]=0;
-p[0x16]=arg1;p[0x17]=arg1>>8;
+p[0x16]=arg1;p[0x17]=high;
 p[0x18]=arg3;p[0x19]=arg3>>8;
 p[0x1a]=0;p[0x1b]=0;
 fn_802F3974(arg0,0,p);
