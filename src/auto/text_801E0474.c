@@ -725,18 +725,16 @@ state6:
             if (M2C_FIELD(arg0,f32*,0xF0) > (lbl_80573EF8 * M2C_FIELD(arg0,f32*,0xEC))) {
                 fn_801E1F7C(arg0, 2, M2C_FIELD(arg0,s32*,0xCC) + 8, 0);
                 fn_801E1F7C(arg0, 5, 0xB, 1);
-                reset=lbl_80573EDC;
-                M2C_FIELD(arg0,f32*,0xF0) = reset;
                 M2C_FIELD(arg0,s32*,0xBC) = 7;
+                M2C_FIELD(arg0,f32*,0xF0) = lbl_80573EDC;
             }
             goto tick;
 state7:
             if (M2C_FIELD(arg0,f32*,0xF0) > lbl_80573EE4) {
-                reset=lbl_80573EDC;
                 temp_r0_2 = M2C_FIELD(arg0,s32*,0xCC);
                 M2C_FIELD(arg0,s32*,0xB8) = temp_r0_2;
                 M2C_FIELD(arg0,s32*,0xBC) = temp_r0_2;
-                M2C_FIELD(arg0,f32*,0xF0) = reset;
+                M2C_FIELD(arg0,f32*,0xF0) = lbl_80573EDC;
                 temp_r3 = (void*)fn_80095D1C(0x1014);
                 if (temp_r3 != 0) {
                     temp_r0_3 = M2C_FIELD(arg0,s32*,0xB8);
