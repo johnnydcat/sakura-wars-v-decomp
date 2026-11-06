@@ -1,5 +1,11 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_80417600[];
+extern u8 lbl_80570338,lbl_8057033C,lbl_80570374,lbl_80570376,lbl_80570384;
+extern u16 lbl_80570336;
+extern s32 lbl_80570368,lbl_80570380;
+extern char *lbl_8056F640;
+extern void (*lbl_80570348)(void),(*lbl_8057034C)(void),(*lbl_80570350)(void),(*lbl_80570354)(void);
 #pragma dont_inline off
 static inline s32 OpenUsbConfigured_802D7F00(u32 vid,u32 pid) {
 extern u32 lbl_80570420,lbl_8057041C;
