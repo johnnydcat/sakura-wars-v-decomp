@@ -454,23 +454,28 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 }
 
 #pragma function_align 4
+#pragma scheduling 7400
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
     s32 cmd;
     s32 err;
+    s32 *src = arg1;
+    u32 val;
 
     cmd = arg0;
     *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
     err = fn_80214BA0(&cmd, 4, 1) == 0;
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
-    for (; arg2 > 0; arg2 -= 4) {
-        data = *arg1++;
+    while (arg2 > 0) {
+        data = *src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
+        arg2 -= 4;
     }
-    *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
+    val = *(volatile u32 *)0xCD006828;
+    *(volatile u32 *)0xCD006828 = val & 0x405;
     return err == 0;
 }
 #pragma function_align reset
