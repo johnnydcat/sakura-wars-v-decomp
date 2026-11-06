@@ -15748,6 +15748,8 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
+#pragma push
+#pragma dont_inline off
 #pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_802494A4(s32 arg0) {
@@ -44763,6 +44765,7 @@ return id;
 #pragma opt_strength_reduction reset
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
+#pragma global_optimizer on
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  f64 fn_80224028(f64);
  f32 a,b,c;
@@ -44773,3 +44776,4 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  *(s16*)arg2=(s16)(lbl_803CC5F8.scale*(lbl_803CC5F8.two*c));
  *(s16*)arg3=(s16)(lbl_803CC5F8.scale*(-c*c));
 }
+#pragma global_optimizer reset
