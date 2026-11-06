@@ -1732,6 +1732,36 @@ extern "C" s32 fn_800A440C(void *arg0, void *arg1) {
     }
     return 1;
 }
+
+#pragma cplusplus off
+#pragma use_lmw_stmw on
+void *fn_800A4684(void *arg0) {
+void fn_803AEEB8(void *);
+void fn_800A6188(s32, void *);
+s32 fn_8009A554(s32);
+s32 fn_8009A570(s32,s32);
+s32 fn_8009A5AC(s32,s32);
+extern u8 lbl_803E7A88[];
+void *root, *it, *group;
+s32 key, value;
+root=fn_8000D760(0x30);
+if(root) {fn_803AEEB8(root); M2C_FIELD(root,void **,0)=lbl_803E7A88;}
+for(it=M2C_FIELD(arg0,void **,0x38);it;it=M2C_FIELD(it,void **,0x44)) fn_800A6188((s32)it,root);
+key=fn_8009A554(M2C_FIELD(arg0,s32 *,0x48));
+if(key) {
+while(key) {
+group=AppendGroupB5738(root,lbl_803B8C60+0xB3);
+value=fn_8009A5AC(M2C_FIELD(arg0,s32 *,0x48),key);
+AppendIntB5738(group,key);
+AppendIntB5738(group,value);
+key=fn_8009A570(M2C_FIELD(arg0,s32 *,0x48),key);
+}
+}
+return root;
+}
+#pragma use_lmw_stmw reset
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 #pragma dont_inline off
 
@@ -10162,8 +10192,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    i = 0;
-    while (i < 2) {
+    for (i = 0; i < 2; ++i) {
         c = M2C_FIELD(arg1, u32 *, 0x30);
         if (c != 0xFFFFFFFF) {
             a = M2C_FIELD(p, u32 *, 0x84);
@@ -10186,7 +10215,6 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
         }
         p += 8;
         arg3 += 2;
-        i++;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
@@ -13926,21 +13954,21 @@ M2C_UNK fn_8039E28C(void);
 M2C_UNK fn_80362420(QuadVertex *,s32,s32,s32);
 extern void *lbl_805709A0;
 QuadVertex v[4];
-s32 value;
-u32 saved;
+u64 value;
+u64 saved;
 void *mgr;
 fn_8000FC28();
 fn_8000FB90(M2C_FIELD(arg0,s32 *,0x6c));
 fn_80363004(lbl_805709A0);
 mgr=lbl_805709A0;
-value=M2C_FIELD(arg0,s32 *,0x70);
+value=M2C_FIELD(arg0,u32 *,0x70);
 saved=M2C_FIELD(M2C_FIELD(mgr,void* *,0x120),u16 *,0x42);
 fn_80362BB0(mgr);
-M2C_FIELD(M2C_FIELD(mgr,void* *,0x120),u16 *,0x42)=(u64)value&0xffff;
+M2C_FIELD(M2C_FIELD(mgr,void* *,0x120),u16 *,0x42)=value&0xffff;
 {
-void *p=lbl_805709A0;
-fn_80362BB0(p);
-M2C_FIELD(M2C_FIELD(p,void* *,0x120),u8 *,0x4d)&=0xf8;
+u32 restore=(u32)lbl_805709A0;
+fn_80362BB0((void *)restore);
+M2C_FIELD(M2C_FIELD((void *)restore,void* *,0x120),u8 *,0x4d)&=0xf8;
 }
 fn_80362998(lbl_805709A0,M2C_FIELD(arg0,s32 *,0x34));
 fn_80362950(lbl_805709A0);
@@ -13960,10 +13988,9 @@ case 4: TaskCall14(arg0); break;
 }
 fn_80362968(lbl_805709A0);
 {
-void *p=lbl_805709A0;
-u64 old=saved;
-fn_80362BB0(p);
-M2C_FIELD(M2C_FIELD(p,void* *,0x120),u16 *,0x42)=old&0xffff;
+u32 restore=(u32)lbl_805709A0;
+fn_80362BB0((void *)restore);
+M2C_FIELD(M2C_FIELD((void *)restore,void* *,0x120),u16 *,0x42)=saved&0xffff;
 }
 fn_80363074(lbl_805709A0);
 fn_8000FC40();
@@ -17886,6 +17913,7 @@ s32 fn_800C79B4(void *arg0) {
  M2C_UNK fn_8000D82C(s32);
  s32 fn_8001B544(s32);
  M2C_UNK fn_8037EEDC(s32,u8,s32);
+ void **array;
  void *self;
  void *group;
  u32 count;
@@ -17895,7 +17923,6 @@ s32 fn_800C79B4(void *arg0) {
  s32 bytes;
  void *owner;
  u32 index;
- void **array;
  self=arg0;
  array=0;
  owner=M2C_FIELD(self,void**,0x14);
@@ -17909,9 +17936,9 @@ s32 fn_800C79B4(void *arg0) {
  array=(void**)fn_8000D7B8(bytes);
  if(!array) goto fail;
  fn_8037EEDC((s32)array,0,bytes);
- {s32 offset;
- void **out=array;
+ {void **out=array;
  u32 i;
+ s32 offset;
  for(i=0,offset=0;i<count;offset+=4,out++,i++) {
  if(i>=M2C_FIELD(M2C_FIELD(group,void**,0x14),u32*,0x14))item=0;
  else item=M2C_FIELD(M2C_FIELD(group,void**,0x18),void**,offset);
@@ -30737,7 +30764,6 @@ void fn_800E4550(void *arg0) {
     fn_800AEDE4(sp8, -1);
 }
 
-#pragma opt_common_subs off
 #pragma use_lmw_stmw on
 void fn_800E45D0(u8 *arg0, s32 arg1) {
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
@@ -30770,7 +30796,7 @@ void fn_800E45D0(u8 *arg0, s32 arg1) {
         }
         rowoff = row * 36;
         for (j = 0, column = 0; j < 9; j++, column += 4) {
-            entry = *(s32 *)(M2C_FIELD(arg0, u8 **, 0xBC) + rowoff + column);
+            entry = *(s32 *)(column + rowoff + M2C_FIELD(arg0, u8 **, 0xBC));
             index = j + nine;
             id = j + *(s32 *)(four + M2C_FIELD(arg0, u8 **, 0x21C));
             if (entry != 0) {
@@ -30800,7 +30826,6 @@ void fn_800E45D0(u8 *arg0, s32 arg1) {
     }
 }
 #pragma use_lmw_stmw reset
-#pragma opt_common_subs reset
 
 void fn_800E476C(void *arg0) {
     M2C_UNK fn_800BC65C(s32, s32, s32);
