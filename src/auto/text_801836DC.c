@@ -16318,7 +16318,7 @@ extern "C" void fn_801AD310(void *arg0) {
 extern "C" void fn_801ADA10(void *arg0) {
     s32 fn_80188764(void);
     s32 fn_8019F284(void *, s32);
-    M2C_UNK fn_801AB478(s32);
+    
     extern void *lbl_8056FF40;
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FFC8;
@@ -16608,7 +16608,7 @@ void fn_801AE0DC(void *arg0) {
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
     M2C_UNK fn_8039E750(void *, void *, void *);
     void fn_8039E5C8(void *, void *, void *);
-    M2C_UNK fn_801AB478(s32);
+    
     f32 m[12];
     struct V4 d;
     S3_801AE0DC s;
@@ -16844,7 +16844,7 @@ void *fn_801AE7A8(void *arg0) {
 
 
 void fn_801AE7EC(void *arg0) {
-    M2C_UNK fn_801AB478(s32);
+    
     void fn_801ABB94();
     s32 flags;
 
@@ -16889,7 +16889,7 @@ void fn_801AE8A8(void *arg0) {
 void fn_801AE8E8(void *arg0) {
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
 s32 fn_8019F284(void *,s32); void *fn_8019F630(void *,s32);
-M2C_UNK fn_801AB478(s32); M2C_UNK fn_801AEB78(void *);
+ M2C_UNK fn_801AEB78(void *);
 M2C_UNK fn_801AEC50(void *,void *,void *);
 M2C_UNK fn_803A1010(); M2C_UNK fn_803A1100(struct Quat *,struct Quat *);
 extern const f32 lbl_80573624,lbl_80573628,lbl_8057362C;
@@ -16992,7 +16992,7 @@ void *fn_801AED48(void *arg0) {
 
 void fn_801AED8C(void *arg0) {
     s32 fn_8019F284(void *, s32);
-    M2C_UNK fn_801AB478(s32);
+    
     extern void *lbl_8056FFBC;
     s32 temp_r4;
 
