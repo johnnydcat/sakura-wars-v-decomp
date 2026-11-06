@@ -8764,6 +8764,7 @@ void fn_800B5660(void *arg0) {
     }
 }
 
+#pragma opt_common_subs off
 void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     extern char lbl_803B9430[];
     void *group, *item, *node;
@@ -8804,7 +8805,7 @@ void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
         }
     }
 }
-
+#pragma opt_common_subs reset
 void fn_800B5EAC(void *arg0,void *arg1) {
 u64 fn_803AD394(void*);
 u64 fn_803AD5E0(void*,s32);
@@ -11075,10 +11076,10 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
 }
 
 M2C_UNK fn_800BB240(void *arg0, void *arg1) {
-    void *fn_800BAA9C(void *);
+    u8 *fn_800BAA9C(void *, u8 *);
 
     while (*(s8 *) arg1 != 0) {
-        arg1 = fn_800BAA9C(arg0);
+        arg1 = fn_800BAA9C(arg0, (u8 *)arg1);
     }
 }
 
@@ -26433,16 +26434,15 @@ extern "C" void fn_800DD498(void *arg0) {
     extern u8 lbl_803ED8F8[];
     extern s32 lbl_8056F4C0;
     extern f32 lbl_8057212C;
+    u8 *tbl = lbl_803ED8F8;
     s32 state;
     u32 x;
     u32 y;
-    void *input;
     void *list;
     void *cur;
     void *node;
     s32 delta;
     s32 cid;
-    s32 k;
     s32 id;
 
     state = M2C_FIELD(arg0, s32 *, 0x4C);
@@ -26490,18 +26490,18 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                SetStateDA7B8(arg0, (const Triple *)(lbl_803ED8F8 + 0x30));
+                CopyStateC8A48(arg0, tbl + 0x30);
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            SetStateDA7B8(arg0, (const Triple *)(lbl_803ED8F8 + 0x3C));
+            CopyStateC8A48(arg0, tbl + 0x3C);
             break;
         }
-        input = M2C_FIELD(arg0, void **, 0x5C);
         delta = 0;
-        if (M2C_FIELD(input, u32 *, 0x64) & 0x20000000) delta = 1;
-        if (M2C_FIELD(input, u32 *, 0x64) & 0x10000000) delta--;
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), u32 *, 0x64) & 0x20000000) delta = 1;
+        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), u32 *, 0x64) & 0x10000000) delta--;
         if (delta != 0) {
+            s32 k;
             list = M2C_FIELD(arg0, void **, 0x60);
             if (__rlwnm(1, __cntlzw(M2C_FIELD(list, u32 *, 0x34)), 31, 31)) cid = -1;
             else cid = M2C_FIELD(fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C)), s32 *, 0x14);
@@ -26558,7 +26558,7 @@ extern "C" void fn_800DD498(void *arg0) {
                 }
             }
             M2C_FIELD(arg0, f32 *, 0x44) = lbl_8057212C;
-        } else if (M2C_FIELD(input, u32 *, 0x54) & 0x01000000) {
+        } else if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x5C), u32 *, 0x54) & 0x01000000) {
             list = M2C_FIELD(arg0, void **, 0x60);
             cur = M2C_FIELD(list, s32 *, 0x34) <= 0 ? NULL : fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C));
             if (M2C_FIELD(cur, s32 *, 0x18) != 0) {
@@ -26568,23 +26568,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(lbl_803ED8F8 + 0x48));
+                    CopyStateC8A48(arg0, tbl + 0x48);
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(lbl_803ED8F8 + 0x54));
+                    CopyStateC8A48(arg0, tbl + 0x54);
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(lbl_803ED8F8 + 0x60));
+                    CopyStateC8A48(arg0, tbl + 0x60);
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(lbl_803ED8F8 + 0x6C));
+                    CopyStateC8A48(arg0, tbl + 0x6C);
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    SetStateDA7B8(arg0, (const Triple *)(lbl_803ED8F8 + 0x78));
+                    CopyStateC8A48(arg0, tbl + 0x78);
                     break;
                 }
             } else {
