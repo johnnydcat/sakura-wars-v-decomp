@@ -141,6 +141,28 @@ static inline u8 *Motion_Part(void *set, u8 index) {
     if (index >= M2C_FIELD(set, u8 *, 9)) return NULL;
     return M2C_FIELD(set, u8 **, 4) + index * 12;
 }
+static inline void *Actor_MotionEntry(void *p, s32 id) {
+    void *table;
+    u32 index;
+    if (!M2C_FIELD(p, void **, 0x21C)) return NULL;
+    index = fn_801B2D10(p, id);
+    table = M2C_FIELD(p, void **, 0x21C);
+    if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) return NULL;
+    return M2C_FIELD(table, u8 **, 0x1C) + index * 12;
+}
+static inline void *Actor_MotionRes(void *p, s32 id) {
+    void *entry = Actor_MotionEntry(p, id);
+    if (entry) {
+        if (M2C_FIELD(entry, u8 *, 8) == 0) return NULL;
+        return M2C_FIELD(entry, void **, 0);
+    }
+    return NULL;
+}
+static inline s32 Actor_ListAt(void *p, u32 n) {
+    void *list = M2C_FIELD(p, void **, 0x220);
+    if (M2C_FIELD(list, void **, 0x58) == NULL || M2C_FIELD(list, u32 *, 0x54) <= n) return 0;
+    return M2C_FIELD(list, s32 **, 0x58)[n];
+}
 static inline void Actor_RoundHealth(void *p) {
  M2C_UNK fn_801BFED8(void*,s32);
  s16 divisor,hp,rem;
@@ -19857,6 +19879,7 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern char lbl_803C3450[];
     extern const f32 lbl_80573674, lbl_80573678;
+    s32 sel;
     u32 id;
     s32 old;
     void *table;
@@ -19864,11 +19887,11 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *res;
     u32 index;
     u8 *seg;
-    s32 sel;
-    u32 n48, n58;
+    s32 first;
+    u32 n58, n48;
     s32 t1, t2;
-    s32 i;
     s32 off;
+    s32 i;
     u32 j;
     u8 *slot;
     u32 flags;
@@ -19921,7 +19944,8 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         fn_8036B3BC(M2C_FIELD(arg0, void **, 0x1A8));
         M2C_FIELD(arg0, f32 *, 0x1D8) = lbl_80573674;
     }
-    seg = Motion_Seg(M2C_FIELD(arg0, void **, 0x1BC), arg3 < 0 ? 0 : arg3);
+    first = arg3 < 0 ? 0 : arg3;
+    seg = Motion_Seg(M2C_FIELD(arg0, void **, 0x1BC), first);
     if (seg == NULL) {
         fn_8036AE90(M2C_FIELD(arg0, void **, 0x1A8), 0);
         fn_8036AEF4(M2C_FIELD(arg0, void **, 0x1A8), 0);
