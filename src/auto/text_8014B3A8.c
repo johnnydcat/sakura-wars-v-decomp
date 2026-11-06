@@ -3746,7 +3746,7 @@ fn_80151CFC(arg0,11,fn_801523E0(arg0,(s32)arg1,3));
 
 #pragma push
 #pragma opt_strength_reduction off
-#pragma peephole off
+#pragma opt_propagation off
 void fn_80152358(void *arg0, s32 arg1) {
     M2C_UNK fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
@@ -4130,36 +4130,14 @@ case 4: ((SoundIface*)((u8*)arg0+0x34))->play(109); break;
 }
 }
 extern "C" void fn_80153488(void *arg0, s32 arg1) {
-    if (arg1 == 0) {
-        goto case0;
-    }
-    if (arg1 == 1) {
-        goto case1;
-    }
-    if (arg1 == 2) {
-        goto case2;
-    }
-    if (arg1 == 3) {
-        goto case3;
-    }
-    if (arg1 == 4) {
-        goto case4;
-    }
-    return;
-case0:
-    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
-    return;
-case1:
-    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
-    return;
-case2:
-    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
-    return;
-case3:
-    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
-    return;
-case4:
-    ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
+ switch(arg1) {
+ default: return;
+case 0: ((SoundIface *)((u8 *)arg0+0x34))->play(102); return;
+case 1: ((SoundIface *)((u8 *)arg0+0x34))->play(104); return;
+case 2: ((SoundIface *)((u8 *)arg0+0x34))->play(106); return;
+case 3: ((SoundIface *)((u8 *)arg0+0x34))->play(108); return;
+case 4: ((SoundIface *)((u8 *)arg0+0x34))->play(110); return;
+}
 }
 #pragma cplusplus off
 
