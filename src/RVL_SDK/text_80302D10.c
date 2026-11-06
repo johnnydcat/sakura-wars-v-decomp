@@ -296,6 +296,7 @@ typedef struct NandState {
 #pragma push
 #pragma dont_inline off
 #pragma inline all
+#pragma global_optimizer off
 static inline void SetNandIndex(void *buf, u32 count) {
     *(u32 *)((u8 *)buf + 0x18) = count % 7;
 }
