@@ -7859,7 +7859,7 @@ u8 fn_802EC364(u16 arg0) {
  return 1;
 }
 #pragma dont_inline reset
-#pragma scheduling 604
+#pragma scheduling 7400
 s32 fn_802EC3E0(u32 a) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
