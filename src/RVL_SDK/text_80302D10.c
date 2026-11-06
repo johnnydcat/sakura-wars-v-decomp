@@ -6923,7 +6923,7 @@ M2C_FIELD(buf,s32*,0x104)=arg;
 M2C_FIELD(buf,s32*,0x108)=0;
 memcpy(buf,src,len+1);
 memcpy(buf+0x40,dst,len2+1);
-return IOS_IoctlAsync(__fsFd_8056F7A8,8,(M2C_UNK)buf,0x80,0,0,_isfsFuncCb,buf);
+return IOS_IoctlAsync(__fsFd_8056F7A8,8,(M2C_UNK)buf,0x80,0,0,(M2C_UNK *)_isfsFuncCb,buf);
 }
 
 s32 fn_8030FE40(const char *dname, void *names, u32 *num, s32 cb, s32 ctx) {
