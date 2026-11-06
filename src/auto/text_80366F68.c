@@ -1880,54 +1880,21 @@ void fn_80369EA0(void *arg0, s32 arg1, void *arg2) {
 #pragma optimization_level 3
 #pragma opt_propagation off
 void fn_80369F88(Struct80369F88 *arg0) {
-    s32 n = 4;
-    s32 a = n;
+    s32 a = 4;
     s32 b = 7;
     s32 max = 6;
     s32 i;
     void *obj;
-
-    for (i = 0; i < n; i++) {
-        obj = arg0->objs[i][0];
+    for (i = 0; i < 8; i++) {
+        obj = M2C_FIELD((u8 *)arg0 + i * 4, void **, 0xC);
         if (obj != NULL) {
             switch (M2C_FIELD(obj, s32 *, 0x94)) {
             case 2:
-                if (a <= max) {
-                    arg0->vals[i][0] = a;
-                    a++;
-                } else {
-                    arg0->vals[i][0] = b;
-                    b++;
-                }
+                if (a <= max) { M2C_FIELD((u8 *)arg0 + i * 4, s32 *, 0x2C) = a; a++; }
+                else { M2C_FIELD((u8 *)arg0 + i * 4, s32 *, 0x2C) = b; b++; }
                 break;
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-                arg0->vals[i][0] = b;
-                b++;
-                break;
-            }
-        }
-        obj = arg0->objs[i][1];
-        if (obj != NULL) {
-            switch (M2C_FIELD(obj, s32 *, 0x94)) {
-            case 2:
-                if (a <= max) {
-                    arg0->vals[i][1] = a;
-                    a++;
-                } else {
-                    arg0->vals[i][1] = b;
-                    b++;
-                }
-                break;
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-                arg0->vals[i][1] = b;
-                b++;
-                break;
+            case 3: case 4: case 5: case 6:
+                M2C_FIELD((u8 *)arg0 + i * 4, s32 *, 0x2C) = b; b++; break;
             }
         }
     }
@@ -3797,7 +3764,7 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     s32 fn_80372F34(s32);
     extern f32 lbl_80575708;
     f32 *buf;
-    f32 w;
+    f32 *src;
 
     buf = (f32 *) fn_80372F34(0x20);
     if (buf == NULL) {
@@ -3806,12 +3773,12 @@ s32 fn_8036D230(void *arg0, void *arg1, s32 arg2) {
     buf[0] = M2C_FIELD(arg0, f32 *, 0);
     buf[1] = M2C_FIELD(arg0, f32 *, 4);
     buf[2] = M2C_FIELD(arg0, f32 *, 8);
-    w = lbl_80575708;
-    buf[3] = w;
-    buf[4] = M2C_FIELD(arg1, f32 *, 0);
-    buf[5] = M2C_FIELD(arg1, f32 *, 4);
-    buf[6] = M2C_FIELD(arg1, f32 *, 8);
-    buf[7] = w;
+    buf[3] = lbl_80575708;
+    src = (f32 *) arg1;
+    buf[4] = src[0];
+    buf[5] = src[1];
+    buf[6] = src[2];
+    buf[7] = buf[3];
     return fn_80362440(buf, 2, arg2);
 }
 
@@ -5169,30 +5136,22 @@ s32 fn_8036FA90(void *arg0, s32 arg1) {
 void fn_8039762C(void *);
 s32 fn_80397640(void *, s32);
 M2C_UNK fn_8036FAFC(void *arg0, void *arg1) {
-    RpshObj *obj = arg0;
-    f32 zero;
-
-    obj->magic = 0x52505348;
-    fn_8039762C(&obj->body);
-    zero = lbl_8057576C;
-    obj->unk6C = lbl_80575768;
-    obj->unk70 = 0;
-    obj->unk68 = zero;
-    obj->unk5C = zero;
-    obj->unk60 = zero;
-    obj->unk64 = zero;
-    obj->unk74 = 1;
-    obj->unk78 = 0;
-    obj->unk58 = 0;
-    if (!(obj->flags & 0x40000000)) {
-        if (fn_80397640(&obj->body, obj->unk20) == 0) {
-            obj->flags |= 0x40000000;
-            fn_8036A57C(3, 0x70);
-        } else {
-            obj->unk1C = 0;
-            obj->flags |= 0x20000000;
-        }
-    }
+RpshObj *obj=arg0;
+f32 one;
+f32 zero;
+obj->magic=0x52505348;
+fn_8039762C(&obj->body);
+zero=lbl_8057576C;
+one=lbl_80575768;
+obj->unk6C=one;
+obj->unk70=0;
+obj->unk68=zero;obj->unk5C=zero;obj->unk60=zero;obj->unk64=zero;
+obj->unk74=1;obj->unk78=0;obj->unk58=0;
+if(!(obj->flags&0x40000000)){
+if(fn_80397640(&obj->body,obj->unk20)==0){
+obj->flags|=0x40000000;fn_8036A57C(3,0x70);
+}else{obj->unk1C=0;obj->flags|=0x20000000;}
+}
 }
 
 void *fn_8036FBC0(void *arg0) {
@@ -11923,6 +11882,36 @@ void fn_8037CF68(s32 arg0) {
     if (arg0 != 0) {
         fn_8037CE98();
     }
+}
+
+static inline void *AllocAligned(s32 arg0, s32 arg1, s32 arg2) {
+    M2C_UNK fn_80379D08(void *, ...);
+    M2C_UNK fn_8037D2CC(s32, s32, s32);
+    void *fn_8037DF48(s32, s32, s32);
+    extern u8 lbl_803DA3D0[];
+    extern s32 lbl_80570A88;
+    extern s32 lbl_80570A8C;
+    extern s8 lbl_80570A90;
+    extern s8 lbl_80570A91;
+    extern s32 lbl_80570A94;
+    void *var_r31;
+    s32 var_r30;
+
+    var_r30 = arg2;
+    if (var_r30 == 0) {
+        var_r30 = 0;
+    }
+    if (lbl_80570A94 != 0) {
+        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, arg0, var_r30);
+    } else {
+        var_r31 = fn_8037DF48(arg0, arg1, var_r30);
+        if (var_r31 == NULL) {
+            fn_80379D08(lbl_803DA3D0, var_r30);
+        } else if (lbl_80570A88 & 1) {
+            lbl_80570A8C = fn_8037CEBC(var_r31, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
+        }
+    }
+    return var_r31;
 }
 
 #pragma dont_inline on
