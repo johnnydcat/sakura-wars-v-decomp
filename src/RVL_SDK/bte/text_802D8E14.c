@@ -7251,7 +7251,7 @@ void fn_802EA154(void) {
  base=packet+M2C_FIELD(packet,u16*,4);
  opcode=base[8]+(base[9]<<8);
  fn_802D87A0((void*)0x70001,lbl_8041CCB0,opcode);
- switch((s32)opcode) {
+ switch(opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
  default:status=31;fn_802E9BBC(opcode,&status,1);break;
@@ -9052,6 +9052,15 @@ if(!fn_802E6338(0,arg0,34,0,19,6,0)) {if(lbl_804DBB98[0x401]>=1U)fn_802D8780((vo
 return 0;
 }
 
+static inline void fn_802EF0A4_clear(void) {
+    extern u8 lbl_804DBB98[];
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        lbl_804DBB98[i * 0x34] = 0;
+        lbl_804DBB98[i * 0x34 + 0x10] = 0;
+    }
+}
+
 u8 fn_802EF0A4(void) {
     extern u8 lbl_804DBB98[], lbl_803D7EB8[], lbl_8041D208[], lbl_8041D228[];
     u8 fn_802F10E4(s32, void *);
@@ -9155,6 +9164,7 @@ void fn_802EF628(void *arg0) {
     u8 *p;
     u16 handle;
     u32 idx;
+    u32 q;
 
     p = lbl_804DBB98 + ((u8) M2C_FIELD(arg0, u32 *, 0x10)) * 0x34;
     if (p[0x10] == 0) {
@@ -9168,9 +9178,9 @@ void fn_802EF628(void *arg0) {
             if (lbl_804DBB98[0x401] >= 2) {
                 fn_802D8780((void *) 0x1E0001, lbl_8041D36C);
             }
-            idx = (u32) ((p - lbl_804DBB98) / 0x34);
+            q = (u32) ((p - lbl_804DBB98) / 0x34);
             M2C_FIELD(lbl_804DBB98, void (**)(u8, s32, s32, s32), 0x340)
-                ((u8) (idx / 0x34), 1, 0xE, 0);
+                ((u8) (q / 0x34), 1, 0xE, 0);
         } else {
             p[0x10] = 1;
         }
@@ -13356,7 +13366,7 @@ void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
  void fn_802E7454(s32);
  M2C_UNK fn_802D5CB0(s32);
  u8 *str=lbl_8041F480;
- switch(arg1) {
+ switch((u32)arg1) {
  case 15:
  if(arg2[0]) {
  fn_802F784C(*(void**)(arg0+0x6C),arg0[0xD],0,0x70);
@@ -16266,19 +16276,17 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     arg0[1]=M2C_FIELD(arg1,u16*,8)>>8;
     arg0[2]=M2C_FIELD(arg1,u16*,8);
     type=M2C_FIELD(arg1,u8*,10);
-    if ((s32)type == 5) goto fixed;
-    if ((s32)type >= 5) { if ((s32)type >= 9) goto fixed; }
-    else if ((s32)type < 4) goto fixed;
-    {
+    switch(type) {
+    case 4: case 6: case 7: case 8:
+        i=0;
         arg0[3]=(type<<3)|5;
         arg0[4]=arg1[0];
         p=arg0+5;
         for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
         return p;
     }
-fixed:
     switch(arg1[0]) {
-    case 1: arg0[3]=type<<3; p=arg0+4; break;
+    case 1: p=arg0+4; arg0[3]=type<<3; break;
     case 2: arg0[3]=(type<<3)|1; p=arg0+4; break;
     case 4: arg0[3]=(type<<3)|2; p=arg0+4; break;
     case 8: arg0[3]=(type<<3)|3; p=arg0+4; break;
