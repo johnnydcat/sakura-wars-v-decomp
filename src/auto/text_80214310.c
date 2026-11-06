@@ -454,7 +454,7 @@ s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
 }
 
 #pragma function_align 4
-#pragma scheduling 7400
+#pragma scheduling off
 s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
     s32 cmd;
@@ -468,7 +468,8 @@ s32 fn_8021524C(s32 arg0, s32 *arg1, s32 arg2) {
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     while (arg2 > 0) {
-        data = *src++;
+        data = *src;
+        src++;
         err |= fn_80214BA0(&data, 4, 1) == 0;
         while (*(volatile u32 *)0xCD006834 & 1) {
         }
