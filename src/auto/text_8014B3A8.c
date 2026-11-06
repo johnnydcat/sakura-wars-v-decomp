@@ -1234,10 +1234,6 @@ static inline Rec8014 *findRec8014(RecTable8014 *tbl, s32 key) {
     }
     return 0;
 }
-extern void *lbl_8056FFBC;
-static inline Rec8014 *lookupRec8014(s32 key) {
-    return findRec8014(M2C_FIELD(lbl_8056FFBC, RecTable8014 **, 0x50), key);
-}
 extern "C" void fn_8014D63C(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF68;
