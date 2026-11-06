@@ -242,6 +242,17 @@ static inline void CriCopySamples35CA8(s16 *dst, s16 *src, s32 count) { for (; c
 extern u8 lbl_8046E730[], lbl_803CFFB0[];
 extern __declspec(section ".rodata") const f32 lbl_803D2220, lbl_803D2224;
 typedef union CriIntFloat80231BE4 { f64 d; u32 words[2]; } CriIntFloat80231BE4;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 CriSampleFloat3CD28(s32 value) {
+extern const f64 lbl_803CC7C0;
+CriIntFloat80231BE4 number;
+number.words[0]=0x43300000;
+number.words[1]=(u32)value ^ 0x80000000;
+return (f32)(number.d-lbl_803CC7C0);
+}
+#pragma pop
 extern const f64 lbl_803CB468[];
 extern const u8 lbl_803CB460[];
 extern u32 lbl_8040C3FC;
@@ -25833,6 +25844,8 @@ s32 fn_80270DE8(s32 arg0, s32 *arg1, s32 *arg2) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline off
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void fn_80270EA4(s32 arg0,s32 arg1,void *arg2) {
 M2C_UNK fn_80272DCC(M2C_UNK*);M2C_UNK fn_80272DD0(M2C_UNK*);
 M2C_UNK memset(void*,s32,s32);s32 fn_80271B58(s32,s32,void*);
