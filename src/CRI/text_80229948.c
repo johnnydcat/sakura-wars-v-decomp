@@ -1,10 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CriRegisterVersion47584(const char *version) { (void)version; }
-#pragma pop
+
 typedef struct { u32 w[2]; } PixRow8;
 typedef struct { u32 w[4]; } PixRow16;
 typedef struct CriInitB48 { u32 w[19]; } CriInitB48;
@@ -10662,6 +10658,8 @@ s32 fn_8023ECFC(void *arg0) {
     return 1;
 }
 
+#pragma push
+#pragma global_optimizer off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_80411EE8[];
@@ -10669,20 +10667,17 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80456278[];
     u8 *p;
     s32 sp8;
-    s32 *q;
 
     p = lbl_804552B8;
-    q = &sp8;
-    *q = M2C_FIELD(p, s32 *, 0);
-    M2C_FIELD(p, s32 *, 0) = *q;
+    sp8 = M2C_FIELD(p, s32 *, 0);
+    M2C_FIELD(p, s32 *, 0) = sp8;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
     memset(p + 0xC, 0, 0xC);
     return lbl_80411EE8;
 }
-
-#pragma global_optimizer off
+#pragma pop
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
  s32 size, excess, bytes, total, count, limit, result, received, completed;
@@ -13864,19 +13859,19 @@ void fn_80244D04(void *arg0) {
     fn_80244ED8();
 }
 
+#pragma push
+#pragma global_optimizer off
 M2C_UNK fn_80244D08(void) {
-    extern HookState lbl_80460E38;
-    HookState *state = &lbl_80460E38;
-
-    if (state->callbacks[0].fn != NULL) {
-        HookCallback_Invoke(&state->callbacks[0]);
-        if (state->depth == 0) {
-            state->state = 1;
-        }
-        state->depth = state->depth + 1;
-    }
+ extern HookState lbl_80460E38;
+ HookState *state = &lbl_80460E38;
+ HookCallback *cb = &state->callbacks[0];
+ if (cb->fn) {
+ cb->fn(cb->arg);
+ if (state->depth == 0) state->state = 1;
+ state->depth++;
+ }
 }
-
+#pragma pop
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
@@ -23177,9 +23172,10 @@ return result;
 
 s32 fn_80259860(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp8[4];
+    s32 flag = __cntlzw(arg1) >> 5;
 
     M2C_FIELD(*(void **) arg0, void (**)(s32, s32, s32, s32 *), 0x18)(arg0, arg1, arg2, sp8);
-    M2C_FIELD(*(void **) arg0, void (**)(s32, s32, s32 *), 0x20)(arg0, arg1 == 0, sp8);
+    M2C_FIELD(*(void **) arg0, void (**)(s32, s32, s32 *), 0x20)(arg0, flag, sp8);
     return sp8[1];
 }
 
@@ -39597,17 +39593,19 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[0] = 1;
 }
 
-void fn_80287BC4(u8 *arg0) {
+void fn_80287BC4(s32 *arg0) {
     void fn_80287EEC(s32 *);
     void fn_80287D44(s32 *);
     extern u8 lbl_8048A048[1320];
-    s32 *temp_r31;
+    s32 *a;
+    s32 *b;
 
     if (arg0 != NULL) {
-        *(s32 *) arg0 = 0;
-        temp_r31 = *(s32 **) (arg0 + 0x30);
-        fn_80287EEC(*(s32 **) (arg0 + 0x24));
-        fn_80287D44(temp_r31);
+        arg0[0] = 0;
+        a = M2C_FIELD(arg0, s32 **, 0x24);
+        b = M2C_FIELD(arg0, s32 **, 0x30);
+        fn_80287EEC(a);
+        fn_80287D44(b);
         M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
     }
 }
