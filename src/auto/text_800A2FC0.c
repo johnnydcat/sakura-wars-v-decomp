@@ -3,6 +3,22 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
+    u32 value = 0;
+    const u8 *p = base + pos;
+    if (pos < size) value = p[0];
+    pos++; value <<= 8;
+    if (pos < size) value |= p[1];
+    pos++; value <<= 8;
+    if (pos < size) value |= p[2];
+    pos++; value <<= 8;
+    if (pos < size) value |= p[3];
+    return value;
+}
+#pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline u32 MenuFlags63AC(void *p) { return M2C_FIELD(p,u32*,4); }
 static inline void MenuSetFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)|=mask; }
 static inline void MenuClearFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)&=~mask; }
