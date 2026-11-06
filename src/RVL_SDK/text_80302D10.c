@@ -1244,7 +1244,7 @@ void fn_80304850(u32 arg0) {
     void fn_80304B20(void);
     void fn_80304D30(void);
     M2C_UNK DVDLowRequestError(void (*)(void));
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     extern volatile u32 lbl_805704A0;
     extern u8 __ErrorInfo[];
     extern u8 lbl_804E5D20[];
@@ -1315,7 +1315,7 @@ void fn_803049F0(u32 arg0) {
     void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
     M2C_UNK OSCreateAlarm(u8 *);
     M2C_UNK OSSetAlarm(u8 *, u64, void (*)(void));
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     s32 fn_8030A080(void);
     void fn_803049E0(void);
     void fn_80304B20(void);
@@ -1515,7 +1515,7 @@ void fn_80305500(u32 arg0) {
     void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
     void fn_80304B00(void);
     void fn_80304B20(void);
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     M2C_UNK OSCreateAlarm(u8 *);
     s32 OSGetTick(void);
     void fn_8034B030(void *, u64, u64, void *);
@@ -1741,7 +1741,7 @@ void fn_80306230(u32 intType) {
     void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
     void fn_80304D30(void);
     void fn_80304B20(void);
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     void fn_80307570(void *);
     M2C_UNK DVDLowRequestError(void (*)(void));
     extern volatile u32 lbl_805704A0;
@@ -1804,7 +1804,7 @@ void fn_803063A0(u32 arg0) {
     void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
     void fn_80304B00(void);
     void fn_80304B20(void);
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     M2C_UNK OSCreateAlarm(u8 *);
     s32 OSGetTick(void);
     void fn_8034B030(void *, u64, u64, void *);
@@ -1918,7 +1918,7 @@ void fn_80306710(void) {
     extern u8 lbl_804E5D20[];
     extern s32 __OSInIPL;
     void __DVDClearWaitingQueue(void);
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     void fn_80307570(void *);
     void fn_80306A30();
     s32 fn_8030BA40(s32);
@@ -1969,7 +1969,7 @@ void fn_80306BF0();
 void fn_80306E30(void);
 void fn_80306FB0(u32);
 s32 fn_8030A790(void *,void (*)(u32));
-M2C_UNK fn_80307250(void);
+void fn_80307250(void);
 void fn_80307570(void *);
 M2C_UNK DCInvalidateRange(void *,u32);
 extern volatile u32 lbl_805704A0;
@@ -2100,7 +2100,7 @@ void fn_80306BF0(u32 arg0) {
  M2C_UNK OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(M2C_UNK);
  M2C_UNK OSGetTick(void);
- M2C_UNK fn_80307250(void);
+ void fn_80307250(void);
  void fn_80307570(void *);
  s32 fn_8030C880(s32);
  void fn_80306FB0(u32);
@@ -2172,7 +2172,7 @@ void fn_80306E30(void) {
  M2C_UNK OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(M2C_UNK);
  M2C_UNK OSGetTick(void);
- M2C_UNK fn_80307250(void);
+ void fn_80307250(void);
  void fn_80307570(void *);
  s32 fn_8030C880(s32);
  void fn_80306FB0(u32);
@@ -2294,7 +2294,7 @@ void fn_80307220(void) {
 }
 
 #pragma global_optimizer off
-M2C_UNK fn_80307250(void) {
+void fn_80307250(void) {
 extern volatile s32 lbl_805704A4,lbl_805704A8;
 extern s32 lbl_805704AC,lbl_805704B4,lbl_805704C8,lbl_805704CC,lbl_805704D0,lbl_8057051C,lbl_80570530;
 extern u32 lbl_80570524;
@@ -2349,7 +2349,7 @@ s32 fn_80308500(void *arg0, void *arg1, s32 arg2, s32 arg3, void *arg4, s32 arg5
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK DCInvalidateRange(void *, u32);
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     s32 fn_80309200(s32, DVDQueue *);
     extern s32 lbl_8056F75C;
     extern s32 lbl_80570530;
@@ -2382,7 +2382,7 @@ s32 DVDInquiryAsync(void *arg0, void *arg1, void *arg2) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK DCInvalidateRange(void *, u32);
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     s32 fn_80309200(s32, DVDQueue *);
     extern s32 lbl_8056F75C;
     extern s32 lbl_80570530;
@@ -2484,7 +2484,7 @@ s32 fn_80308840(s32 arg0) {
 void fn_80308850(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     extern volatile s32 lbl_805704A4;
     extern volatile s32 lbl_805704A8;
     s32 level;
@@ -2500,7 +2500,7 @@ void fn_80308850(void) {
 
 s32 fn_803088A0(void *block,void (*callback)()) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
- s32 fn_803093E0(DVDQueue*); M2C_UNK fn_80307250(void); void fn_8034B0C0(void*);
+ s32 fn_803093E0(DVDQueue*); void fn_80307250(void); void fn_8034B0C0(void*);
  extern s32 lbl_805704B0,lbl_805704C4,lbl_805704CC,lbl_805704C8,lbl_805704B4,lbl_80570530;
  extern void (*lbl_80570520)(s32,void*);
  extern u8 lbl_804E5D20[],lbl_804E5D80[];
@@ -2616,7 +2616,7 @@ s32 fn_80308CE0(void) {
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK OSSleepThread(void *);
     M2C_UNK fn_803545C0(M2C_UNK *);
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     DVDQueue *fn_80309270(void);
     s32 fn_803088A0(void *, void (*)());
     void fn_80308E20();
@@ -2706,7 +2706,7 @@ void fn_80308F10(void (*arg0)(s32, void *)) {
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
 void __DVDClearWaitingQueue(void);
-M2C_UNK fn_80307250(void);
+void fn_80307250(void);
 DVDQueue *fn_80309270(void);
 M2C_UNK fn_803088A0(void *, void (*)());
 extern s32 lbl_805704B0;
@@ -2747,7 +2747,7 @@ void __DVDPrepareReset(void) {
     M2C_UNK OSRestoreInterrupts(s32);
     void OSEnableInterrupts(void);
     void __DVDClearWaitingQueue(void);
-    M2C_UNK fn_80307250(void);
+    void fn_80307250(void);
     DVDQueue *fn_80309270(void);
     M2C_UNK fn_803088A0(void *, void (*)());
     extern s32 lbl_805704E8;
