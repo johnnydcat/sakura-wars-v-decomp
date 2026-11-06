@@ -186,34 +186,23 @@ return 1;
 }
 #pragma switch_tables reset
 
-s32 fn_80097CA4(void *arg0, void *arg1) {
+#pragma cplusplus on
+extern "C" s32 fn_80097CA4(void *arg0, void *arg1) {
     s32 v;
-    void *obj;
-    s32 (*fn)(void *, s32);
-
-    if (M2C_FIELD(arg0, void **, 0x1C) == NULL) {
-        return 0;
-    }
+    QueryObj *obj;
+    if (M2C_FIELD(arg0, void **, 0x1C) == NULL) return 0;
     v = -1;
-    if (M2C_FIELD(arg1, s32 *, 4) >= 2) {
-        v = M2C_FIELD(arg1, s32 *, 0xC);
-    }
+    if (M2C_FIELD(arg1, s32 *, 4) >= 2) v = M2C_FIELD(arg1, s32 *, 0xC);
     if (M2C_FIELD(arg1, s32 *, 8) != 0) {
-        obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x120);
-        if (obj != NULL) {
-            fn = M2C_FIELD(M2C_FIELD(obj, void ***, 4), s32 (**)(void *, s32), 0x10);
-            return fn(obj, v);
-        }
+        obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), QueryObj **, 0x120);
+        if (obj != NULL) return obj->slot2(v);
         return 0;
     }
-    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), void **, 0x120);
-    if (obj != NULL) {
-        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 4), s32 (**)(void *, s32), 0xC);
-        return fn(obj, v);
-    }
+    obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x1C), QueryObj **, 0x120);
+    if (obj != NULL) return obj->slot1(v);
     return 0;
 }
-
+#pragma cplusplus reset
 s32 fn_80097D28(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x28);
 }
