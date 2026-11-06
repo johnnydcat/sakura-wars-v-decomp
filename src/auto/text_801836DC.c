@@ -14247,7 +14247,7 @@ void *fn_801A9248(void *arg0, s32 arg1, s32 arg2) {
 
 void fn_801A9444(void *arg0) {
     extern M2C_UNK fn_8000ECA8(const char *, ...);
-    extern M2C_UNK fn_801AA414(void *, s32);
+    extern void fn_801AA414(void *, s32);
     extern const char lbl_803C2F90[];
 
     fn_801AA414(arg0, -1);
@@ -14353,7 +14353,7 @@ M2C_UNK fn_801A9504(void *arg0, void *arg1) {
 #pragma use_lmw_stmw reset
 
 void fn_801A94AC(void *arg0, s32 arg1) {
-    extern M2C_UNK fn_801AA414(void *, s32);
+    extern void fn_801AA414(void *, s32);
 
     M2C_FIELD(arg0, s32 *, 0x48) = arg1;
     if (arg1 != 0) {
@@ -14442,7 +14442,7 @@ M2C_FIELD(arg0,s32*,0x698)--;
 #pragma use_lmw_stmw on
 void fn_801AA14C(void *arg0) {
     extern void *lbl_8056FFBC;
-    M2C_UNK fn_801AA414(void *, s32);
+    void fn_801AA414(void *, s32);
     M2C_UNK fn_801A9A14(void *, s32, s32);
     void **head;
     void *value;
@@ -14508,7 +14508,7 @@ void fn_801AA21C(void *arg0) {
 }
 
 M2C_UNK fn_801AA2C8(void *arg0) {
- M2C_UNK fn_801AA414(void *, s32);
+ void fn_801AA414(void *, s32);
  M2C_UNK fn_801A9A14(void *, s32, s32);
     extern void *lbl_8056FFBC;
  void *obj; u32 id; void *p; u32 other;
@@ -14527,7 +14527,7 @@ M2C_UNK fn_801AA2C8(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_801AA414(void *arg0,s32 arg1){
+extern "C" void fn_801AA414(void *arg0,s32 arg1){
 extern const char lbl_803C2F90[];
 M2C_UNK fn_8000ED4C(const char*,...);
 u8 *walk; s32 i; Vt10Obj *p;
@@ -14672,7 +14672,7 @@ void fn_801AAAB8(void *arg0,u32 arg1) {
 #pragma dont_inline on
 #pragma optimization_level 0
 void fn_801AABD8(void *);
-M2C_UNK fn_801AA414(void *,s32);
+void fn_801AA414(void *,s32);
 void fn_801AA7DC(void *,s32);
 extern void *lbl_8056FFBC;
 void *p=M2C_FIELD(lbl_8056FFBC,void **,0x68);
@@ -14688,7 +14688,7 @@ case 10: fn_801AA414(arg0,7); break;
 #pragma pop
 void fn_801AABD8(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
-    M2C_UNK fn_801AA414(void *, s32);
+    void fn_801AA414(void *, s32);
     extern const char lbl_803C2F90[];
 
     fn_801AA414(arg0, -1);
@@ -14760,7 +14760,7 @@ done: fn_801AA14C(arg0); break;
 #pragma use_lmw_stmw reset
 
 void fn_801AAE50(void *arg0) {
-    M2C_UNK fn_801AA414(void *, s32);
+    void fn_801AA414(void *, s32);
     s32 fn_801C113C(void *);
     extern void *lbl_8056FFBC;
     void *temp;
@@ -14787,7 +14787,7 @@ void fn_801AAE50(void *arg0) {
 
 void fn_801AAF1C(void *arg0) {
     extern void *lbl_8056FFBC;
-    M2C_UNK fn_801AA414(void *, s32);
+    void fn_801AA414(void *, s32);
     M2C_UNK fn_801A9A14(void *, s32, s32);
     M2C_UNK fn_801AA2C8(void *);
     void *obj;
