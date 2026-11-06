@@ -1,5 +1,30 @@
 /* Functions from 0x8032F1C4 to 0x80337B20, found by decomp-toolkit. */
 #include "common.h"
+typedef struct TextColorBytes32F { u8 r,g,b,a; } TextColorBytes32F;
+typedef union TextColor32F { u32 value; TextColorBytes32F c; } TextColor32F;
+typedef struct TextState32F {
+ TextColor32F colors[8];
+ s32 gradient;
+ f32 scaleX,scaleY,x,y,z;
+ s32 wrapS,wrapT;
+ u16 unknown;
+ u8 alpha,flag;
+ f32 width;
+ void *font;
+} TextState32F;
+static inline void CopyTextColor32F(TextColorBytes32F *d,const TextColorBytes32F *s) {
+ d->r=s->r;d->g=s->g;d->b=s->b;d->a=s->a;
+}
+static inline void UpdateTextColors32F(TextState32F *s) {
+ CopyTextColor32F(&s->colors[2].c,&s->colors[6].c);
+ CopyTextColor32F(&s->colors[3].c,s->gradient!=1?&s->colors[6].c:&s->colors[7].c);
+ CopyTextColor32F(&s->colors[4].c,s->gradient!=2?&s->colors[6].c:&s->colors[7].c);
+ CopyTextColor32F(&s->colors[5].c,s->gradient==0?&s->colors[6].c:&s->colors[7].c);
+ s->colors[2].c.a=(s->colors[2].c.a*s->alpha)/255;
+ s->colors[3].c.a=(s->colors[3].c.a*s->alpha)/255;
+ s->colors[4].c.a=(s->colors[4].c.a*s->alpha)/255;
+ s->colors[5].c.a=(s->colors[5].c.a*s->alpha)/255;
+}
 
 typedef struct {
     s8 left;
