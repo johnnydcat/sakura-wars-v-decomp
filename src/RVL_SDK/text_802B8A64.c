@@ -17,7 +17,7 @@ if((u32)(M2C_FIELD(queue,s32*,8)-1)==(u32)count){OSRestoreInterrupts(level);retu
 memset((u8*)M2C_FIELD(queue,void**,4)+(s8)M2C_FIELD(queue,u8*,1)*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(queue,void**,4)+(s8)M2C_FIELD(queue,u8*,1)*0x30,&copy,0x30);
 pos=(s8)M2C_FIELD(queue,u8*,1);end=M2C_FIELD(queue,s32*,8)-1;
-M2C_FIELD(queue,u8*,1)=(pos+1)&~(~((pos-end)|(end-pos))>>31);
+M2C_FIELD(queue,u8*,1)=~(~((pos-end)|(end-pos))>>31)&(pos+1);
 OSRestoreInterrupts(level);return 1;
 }
 extern const f32 lbl_80575340,lbl_80575344;
