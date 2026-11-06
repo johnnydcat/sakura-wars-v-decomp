@@ -3338,6 +3338,31 @@ void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     m[3][3] = 1.0f;
 }
 
+#pragma fp_contract off
+extern f32 lbl_80575538, lbl_80575540;
+void fn_80346700(const f32 (*)[4], f32 (*)[4]);
+s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
+f32 a[4][4];
+s32 i,j,k,pivot;
+f32 max, t, scale;
+fn_80346700(src,a);
+dst[0][0]=lbl_80575538; dst[0][1]=dst[0][2]=dst[0][3]=lbl_80575540;
+dst[1][0]=lbl_80575540; dst[1][1]=lbl_80575538; dst[1][2]=dst[1][3]=lbl_80575540;
+dst[2][0]=dst[2][1]=lbl_80575540; dst[2][2]=lbl_80575538; dst[2][3]=lbl_80575540;
+dst[3][0]=dst[3][1]=dst[3][2]=lbl_80575540; dst[3][3]=lbl_80575538;
+for(i=0;i<4;i++){
+pivot=i; max=lbl_80575540;
+for(j=i;j<4;j++){ t=__fabs(a[j][i]); if(t>max){max=t; pivot=j;} }
+if(max==lbl_80575540)return 0;
+if(pivot!=i)for(k=0;k<4;k++){t=a[i][k];a[i][k]=a[pivot][k];a[pivot][k]=t;t=dst[i][k];dst[i][k]=dst[pivot][k];dst[pivot][k]=t;}
+scale=lbl_80575538/a[i][i];
+for(k=0;k<4;k++){a[i][k]*=scale;dst[i][k]*=scale;}
+for(j=0;j<4;j++)if(j!=i){t=a[j][i];for(k=0;k<4;k++){a[j][k]-=t*a[i][k];dst[j][k]-=t*dst[i][k];}}
+}
+return 1;
+}
+#pragma fp_contract reset
+
 #pragma push
 #pragma auto_inline off
 s32 fn_80346BC0(void *arg0, s32 arg1, s32 arg2) {
@@ -5943,13 +5968,8 @@ s32 sheet, rem, stride;
 s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
 u8 *data, *palette;
-u16 enc = lbl_8056F948;
-if (enc != 0xFFFF) {} else {
-u16 value;
-if (*(u32*)0x800000CC == 0) { value=(*(u16*)0xCC00206E >> 1)&1; lbl_8056F948=value; }
-else { value=0; lbl_8056F948=0; }
-enc=value; lbl_80570730=fn_8034FC30;
-}
+u16 enc = fn_8034F730();
+
 ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,&font,&glyph);
 stride=((arg3*4)/8)<<5;
 sheet=M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
@@ -5959,8 +5979,12 @@ ybase=(rem/M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x12);
 data=(u8*)font+M2C_FIELD(font,u32*,0x24);
 data+=((u32)((glyph/sheet)*M2C_FIELD(font,u32*,0x14)))>>1;
 palette=(u8*)font+0x2C;
-for(y=0;y<M2C_FIELD(font,u16*,0x12);y++) {
-for(x=0;x<M2C_FIELD(font,u16*,0x10);x++) {
+y=0;
+goto check_y;
+loop_y: {
+x=0;
+goto check_x;
+loop_x: {
 u8 *dst;
 s32 offset;
 u8 color;
@@ -5972,8 +5996,12 @@ color=palette[(data[(s32)((M2C_FIELD(font,u16*,0x1E)*4)&~31)/2*(sy/8)+(sx/8)*16+
 mask=0xF0;
 if(dx%2) mask=0xF;
 dst[offset]|=(u8)(color&mask);
+x++;
 }
+check_x: if(x<M2C_FIELD(font,u16*,0x10)) goto loop_x;
+y++;
 }
+check_y: if(y<M2C_FIELD(font,u16*,0x12)) goto loop_y;
 if(arg4) *arg4=((u8*)font+M2C_FIELD(font,u16*,0x22))[glyph];
 }
 
@@ -6226,6 +6254,80 @@ M2C_UNK __OSUnmaskInterrupts(M2C_UNK global) {
     }
     OSRestoreInterrupts(enabled);
     return prev;
+}
+
+void fn_80350BF0(s32 exception,void *context) {
+void OSLoadContext(void*);
+s32 OSDisableScheduler(void);
+s32 OSEnableScheduler(void);
+void __OSReschedule(void);
+u64 OSGetTime(void);
+extern s32 *InterruptHandlerTable_80570750;
+u32 cause,status,pending,masked;
+u32 *priority;
+void (*handler)(s16,void*);
+s16 interrupt;
+cause=*(volatile u32*)0xCC003000;
+status=*(volatile u32*)0xCC003004;
+cause&=~0x10000;
+if(!cause || !(cause&status)) OSLoadContext(context);
+pending=0;
+if(cause&0x80) {status=*(volatile u16*)0xCC00401E;
+if(status&1) pending|=2147483648U;
+if(status&2) pending|=1073741824U;
+if(status&4) pending|=536870912U;
+if(status&8) pending|=268435456U;
+if(status&16) pending|=134217728U;}
+if(cause&0x40) {status=*(volatile u16*)0xCC00500A;
+if(status&8) pending|=67108864U;
+if(status&32) pending|=33554432U;
+if(status&128) pending|=16777216U;}
+if((cause&0x20) && (*(volatile u32*)0xCD006C00&8)) pending|=0x800000;
+if(cause&0x10) {
+status=*(volatile u32*)0xCD006800;
+if(status&2) pending|=4194304U;
+if(status&8) pending|=2097152U;
+if(status&2048) pending|=1048576U;
+status=*(volatile u32*)0xCD006814;
+if(status&2) pending|=524288U;
+if(status&8) pending|=262144U;
+if(status&2048) pending|=131072U;
+status=*(volatile u32*)0xCD006828;
+if(status&2) pending|=65536U;
+if(status&8) pending|=32768U;
+}
+if(cause&8192) pending|=32;
+if(cause&4096) pending|=64;
+if(cause&1024) pending|=4096;
+if(cause&512) pending|=8192;
+if(cause&256) pending|=128;
+if(cause&8) pending|=2048;
+if(cause&4) pending|=1024;
+if(cause&2) pending|=512;
+if(cause&2048) pending|=16384;
+if(cause&1) pending|=256;
+if(cause&16384) pending|=16;
+masked=pending&~(*(u32*)0x800000C4|*(u32*)0x800000C8);
+if(masked) {
+for(priority=lbl_80429150;;priority++) {
+status=masked&*priority;
+if(status) {interrupt=__cntlzw(status);break;}
+}
+handler=(void(*)(s16,void*))InterruptHandlerTable_80570750[interrupt];
+if(handler) {
+if(interrupt>4) {
+__OSLastInterrupt=interrupt;
+__OSLastInterruptTime=OSGetTime();
+__OSLastInterruptSrr0=M2C_FIELD(context,u32*,0x198);
+}
+OSDisableScheduler();
+handler(interrupt,context);
+OSEnableScheduler();
+__OSReschedule();
+OSLoadContext(context);
+}
+}
+OSLoadContext(context);
 }
 
 void __OSModuleInit(void) {
@@ -10107,6 +10209,37 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     return 1;
 }
 
+void GetTypeCallback(s32 chan,s32 error){
+extern u32 Type_80435838[4],lbl_8057082C;
+u64 __OSGetSystemTime(void);
+u8 *base=(u8*)Packet_804F72E0;
+u32 type,fix,id,mask,old; s32 i;void (**cb)(s32,u32);void (*f)(s32,u32);
+Type_80435838[chan]=(Type_80435838[chan]&~0x80)|error;
+((s64*)(base+0xA0))[chan]=__OSGetSystemTime();
+type=Type_80435838[chan];mask=0x80000000U>>chan;old=lbl_8057082C;lbl_8057082C=old&~mask;fix=old&mask;
+if((error&15)||(type&0x18000000)!=0x08000000||!(type&0x80000000)||(type&0x04000000)){
+fn_80352E50(chan,0);type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0+chan*16);
+for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}return;}
+id=(u32)fn_80352DD0(chan)<<8;
+if(fix && (id&0x100000)){
+Type_80435838[chan]=0x80;((u32*)(base+0x1D0))[chan]=(id&0xCFFF00)|0x4E100000;
+SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+if(type&0x100000){
+u32 bits=type&0xCFFF00;
+if((id&0xCFFF00)!=bits){
+if(!(id&0x100000))id=bits|0x100000;
+fn_80352E50(chan,(u16)(id>>8));
+((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+}else if(type&0x40000000){
+id=(type&0xCFFF00)|0x100000;fn_80352E50(chan,(u16)(id>>8));
+((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
+}else fn_80352E50(chan,0);
+type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0+chan*16);
+for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}
+}
+
 M2C_UNK SIGetType(s32 chan) {
     extern u32 Type_80435838[4];
     extern s64 TypeTime_804F7380[4];
@@ -11278,8 +11411,9 @@ void fn_8035D480(void) {
 void fn_8035D4B0(void) {
 extern s32 lbl_80570948,lbl_8057094C,lbl_80570950,lbl_80570954,lbl_8057095C,lbl_80570960;
 M2C_UNK DCFlushRange(void *,s32);
+u32 i;
+u32 n;
 u32 *p;
-u32 n,i;
 u32 offA,offB,offC;
 u8 *voice,*a,*b;
 u32 addr;
