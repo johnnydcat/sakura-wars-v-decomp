@@ -16264,4 +16264,4 @@ void fn_803865B8(void) {
     M2C_FIELD(lbl_8056D580, s32 *, 0x2C) = lbl_8056EAF0[5];
     lbl_8056D570[0] = lbl_8056D580;
 }
-typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
+
