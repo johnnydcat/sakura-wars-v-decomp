@@ -2187,7 +2187,7 @@ void fn_802E8700(void) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041C9D8[];
     void fn_802D8780(void *, const void *);
-    void fn_802EBF38(void *);
+    s32 fn_802EBF38(void *);
     s32 memset(void *, s32, s32);
     u8 *p = lbl_804D8ED8;
 
