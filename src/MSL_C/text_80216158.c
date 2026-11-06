@@ -515,7 +515,7 @@ while(k>0) {
 j=b->sig.length-1;
 i=k-j-1;
 if(i<0) {i=0;j=k-1;}
-pb=b->sig.text+j;pa=a->sig.text+i;
+pa=a->sig.text+i;pb=b->sig.text+j;
 n=j+1;
 if(n>a->sig.length-i)n=a->sig.length-i;
 while(n-->0) carry+=*pa++ * *pb--;
@@ -530,10 +530,20 @@ out->sig.length=len;
 if(p<end && *p>=5) {
 if(*p==5) {
 u8 *q;
-for(q=p+1;q<end;q++) if(*q) break;
-if(q==end && !(p[-1]&1)) return;
+for(q=p+1;q<end;q++) if(*q) goto round_up;
+if(!(p[-1]&1)) return;
 }
-__dorounddecup(out,out->sig.length);
+round_up:
+{
+u8 *q;
+p=out->sig.text;
+q=p+out->sig.length-1;
+for(;;) {
+if(*q<9) {++*q;break;}
+if(q==p) {*q=1;out->exp++;break;}
+*q--=0;
+}
+}
 }
 }
 #pragma pop
@@ -1293,6 +1303,100 @@ char *long2str(s32 num, char *buff, print_format *format) {
 
     return p;
 }
+
+#pragma use_lmw_stmw on
+char *longlong2str(s64 value, char *buff, print_format *format) {
+    s64 num = value;
+    u64 base;
+    char *p;
+    s32 n, digits;
+    s32 minus = 0;
+
+    p = buff;
+    *--p = 0;
+    digits = 0;
+
+    if (!num && !format->precision && !(format->alternate_form && format->conversion_char == 'o'))
+        return p;
+
+    switch (format->conversion_char) {
+    case 'd':
+    case 'i':
+        base = 10;
+        if (num < 0) {
+            if (num != (s64)0x8000000000000000ULL)
+                num = -num;
+            minus = 1;
+        }
+        break;
+    case 'o':
+        base = 8;
+        format->sign_options = 0;
+        break;
+    case 'u':
+        base = 10;
+        format->sign_options = 0;
+        break;
+    case 'x':
+    case 'X':
+        base = 16;
+        format->sign_options = 0;
+        break;
+    }
+
+    do {
+        n = (u64)num % base;
+        num = (u64)num / base;
+        if (n < 10)
+            n += '0';
+        else {
+            n -= 10;
+            if (format->conversion_char == 'x')
+                n += 'a';
+            else
+                n += 'A';
+        }
+        *--p = n;
+        ++digits;
+    } while (num != 0);
+
+    if (base == 8 && format->alternate_form && *p != '0') {
+        *--p = '0';
+        ++digits;
+    }
+
+    if (format->justification_options == 2) {
+        format->precision = format->field_width;
+        if (minus || format->sign_options != 0)
+            --format->precision;
+        if (base == 16 && format->alternate_form)
+            format->precision -= 2;
+    }
+
+    if (buff - p + format->precision > 509)
+        return 0;
+
+    while (digits < format->precision) {
+        *--p = '0';
+        ++digits;
+    }
+
+    if (base == 16 && format->alternate_form) {
+        *--p = format->conversion_char;
+        *--p = '0';
+    }
+
+    if (minus)
+        *--p = '-';
+    else if (format->sign_options == 1)
+        *--p = '+';
+    else if (format->sign_options == 2)
+        *--p = ' ';
+
+    return p;
+}
+#pragma use_lmw_stmw reset
+
 #pragma opt_propagation reset
 
 s32 fn_80218968(f64 x) {
