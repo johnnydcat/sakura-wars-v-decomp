@@ -2875,6 +2875,16 @@ void fn_802D8860(void) {
  fn_8034C650(fn_802D8A10,lbl_804D7980+4096);
 }
 
+void fn_802D8960(void (*arg0)(s32)) {
+ void fn_8034B0C0(void *);
+ void fn_802D8650(void);
+ void fn_802D6FF0(void);
+ lbl_8057043C=arg0;
+ fn_8034B0C0(lbl_804D8980);
+ fn_802D8650();
+ fn_802D6FF0();
+}
+
 void fn_802D89A0(s8 arg0){
  if(lbl_8057043C==0)return;
  if(arg0>=0)lbl_8057043C(0);
