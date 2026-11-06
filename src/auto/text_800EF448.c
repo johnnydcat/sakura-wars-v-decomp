@@ -1,6 +1,15 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline s16 ActorRoundedUnits46798(void *p) {
+s16 unit=M2C_FIELD(p,s16*,0x7E);
+s16 hp=M2C_FIELD(p,s16*,0x7C);
+s16 rem=hp%unit;
+s16 part=unit;
+if(rem)part=rem;
+return (s16)((s16)(hp+(unit-part))/unit);
+}
+
 static inline s32 ManagerBusyFB44C(s32 manager) {
     s32 busy = 0;
     if (M2C_FIELD(manager,s32 *,4) != 0 || M2C_FIELD(manager,s32 *,8) != 0) busy = 1;
@@ -40194,6 +40203,7 @@ void *fn_80146714(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_propagation off
 void fn_80146798(void *arg0) {
 void fn_801C04AC(void*,s32,s32);
 M2C_UNK fn_801A5B18(void*,s32,s32,s32,s32,f32);
@@ -40202,10 +40212,11 @@ M2C_UNK fn_801CAD48(void*,void*,s32,s32,s32);
 f32 fn_80377728(void*,void*);
 extern f32 lbl_80572EE0,lbl_80572EE4;
 extern s32 lbl_8056FFBC;
-void *baseFirst,*entryFirst,*base,*entry,*p1,*p2,*p3,*p4,*p5,*p6;void **walkFirst,**listFirst,**walk,**list;
-u32 keyFirst,iFirst,countFirst,key,i,count,n;
+void *baseFirst,*entryFirst,*base,*entry,*p1,*p2,*p3,*p4,*p5,*p6;u32 countFirst,keyFirst,count,key;
+void **walkFirst,**listFirst,**walk,**list;
+u32 iFirst,i,n;
 s32 state,kind;
-s16 hp,unit,rem,part,rounded;
+s16 unit,part,rem,rounded,hp;
 f32 speed;
 state=M2C_FIELD(arg0,s32*,0x34);
 switch(state){
@@ -40253,7 +40264,7 @@ if(M2C_FIELD(p6,s16*,0x7C)<=0){M2C_FIELD(arg0,s32*,0x34)=7;return;}
 unit=M2C_FIELD(p6,s16*,0x7E);hp=M2C_FIELD(p6,s16*,0x7C);
 rem=(s16)(hp%unit);part=unit;if(rem)part=rem;rounded=(s16)(hp+(unit-part));rounded=(s16)(rounded/unit);
 n=M2C_FIELD(arg0,u32*,0x38);
-if(n>=(u32)rounded){rem=(s16)(hp%unit);part=unit;if(rem)part=rem;rounded=(s16)(hp+(unit-part));rounded=(s16)(rounded/unit);n=rounded;}
+if(n<(u32)rounded) {n=n;} else {rem=(s16)(hp%unit);part=unit;if(rem)part=rem;rounded=(s16)(hp+(unit-part));rounded=(s16)(rounded/unit);n=rounded;}
 M2C_FIELD(arg0,u32*,0x38)=n;
 if((s32)n==0){M2C_FIELD(arg0,s32*,0x34)=7;return;}
 fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),9,n,M2C_FIELD(lbl_8056FFBC,s32*,0xD40),1,lbl_80572EE0);
@@ -40263,15 +40274,16 @@ case 4:
 if(!(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x400),u32*,4)&0x08000000))return;
 M2C_FIELD(arg0,s32*,0x34)=state+1;
 case 5:
-kind=M2C_FIELD(arg0,s32*,0x54);
-if(kind==2)fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),11,0,0,1,lbl_80572EE0);
-else if(kind==0)fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),14,M2C_FIELD(arg0,s32*,0x38),0,1,lbl_80572EE0);
+state=M2C_FIELD(arg0,s32*,0x54);
+if(state==2)fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),11,0,0,1,lbl_80572EE0);
+else if(state==0)fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),14,M2C_FIELD(arg0,s32*,0x38),0,1,lbl_80572EE0);
 else fn_801A5B18(M2C_FIELD(arg0,void**,0x2C),15,0,0,1,lbl_80572EE0);
 M2C_FIELD(arg0,s32*,0x34)++;
 return;
 case 6:
-if(M2C_FIELD(arg0,s32*,0x54)==2){if(!(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x400),u32*,4)&0x08000000))return;}
+if(M2C_FIELD(arg0,s32*,0x54)==2){if(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0x400),u32*,4)&0x08000000)goto done;else return;}
 else if(M2C_FIELD(lbl_8056FFBC,s32*,0x10)!=0)return;
+done:
 M2C_FIELD(arg0,s32*,0x34)++;
 case 7:
 M2C_FIELD(arg0,u32*,4)|=0x08000000;
