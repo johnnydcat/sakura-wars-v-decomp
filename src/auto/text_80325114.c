@@ -332,7 +332,7 @@ void fn_80325260(void *arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 #pragma opt_unroll_loops off
 void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     extern const f32 lbl_803D8428[];
@@ -342,7 +342,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     Quad32 *def;
     f32 v0, v1, v2, v3, v4, v5, v6, v7;
     Pair32 *dst;
-    s32 i;
+    s32 i, count;
 
     if (arg0->unk4 != NULL && arg1 <= arg0->unk0) {
         if (lbl_804E7390[0] == 0) {
@@ -366,8 +366,8 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
         v1 = lbl_804E7398->v[3].x;
         v0 = lbl_804E7398->v[3].y;
         i = arg0->unk1;
-        #pragma unroll(1)
-        while (i < arg1) {
+        count = arg1 - i;
+        while (count > 0) {
             dst = arg0->unk4[i].v;
             dst[0].x = v7;
             dst[0].y = v6;
@@ -380,7 +380,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
             dst = &arg0->unk4[i].v[3];
             dst->x = v1;
             dst->y = v0;
-            i++;
+            i++; count--;
         }
         arg0->unk1 = arg1;
     }
@@ -2634,12 +2634,14 @@ u64 fn_8032B1C0(void *arg0) {
     f32 v[2];
     u8 mode;
     f32 zero;
+    s32 horizontal;
 
     mode = M2C_FIELD(arg0, u8 *, 0xCC);
+    horizontal = (s32)mode % 3;
     zero = lbl_803D8478[0];
     v[0] = zero;
     v[1] = zero;
-    switch (mode % 3) {
+    switch (horizontal) {
     default:
         v[0] = lbl_803D8478[0];
         break;
