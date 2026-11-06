@@ -422,6 +422,7 @@ void *fn_802A1180(void *arg0, s32 arg1) {
 void fn_802A1290(void *arg0) {
 M2C_UNK fn_8029CF10(void *);
 extern const f32 lbl_80575100, lbl_80575104;
+s16 *p;
 s32 i;
     M2C_FIELD(arg0,f32 *,0x8) = (f32) lbl_80575100;
     M2C_FIELD(arg0,f32 *,0xC) = (f32) lbl_80575100;
@@ -483,6 +484,7 @@ s32 i;
     M2C_FIELD(arg0,u8 *,0x9A) = 0;
     M2C_FIELD(arg0,f32 *,0xA0) = (f32) lbl_80575104;
     for(i=0;i<16;i++) M2C_FIELD(arg0,s16 *,0xA4+i*2)=-1;
+    return;
 }
 #pragma use_lmw_stmw reset
 void fn_802A1420(void *arg0, s32 arg1, s32 arg2) {
@@ -1086,14 +1088,15 @@ extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     char *path;
     s32 len1;
     s32 len2;
+
     if (fn_802A3350(arg0->unk4, arg1, &info) == 0) {
         return 0;
     }
     path = info.path;
-    if (path) {
+    if (path != NULL) {
         c = info.e;
         b = info.d;
-        if (*path == '/') {
+        if (isAbsolutePath(path)) {
         } else {
             len1 = strlen(path);
             len2 = strlen(arg0->root);
@@ -1502,7 +1505,7 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     s32 len;
     s32 *table;
     char *path;
-    s32 bit;
+    s32 mask;
 
     if (arg1 == 0) {
         return -1;
@@ -1514,8 +1517,8 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     node = (void *) (arg1 + index * 0x14 + 8);
     len = strlen(arg2);
     while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
-        bit = M2C_FIELD(node, u16 *, 2);
-        if ((bit >> 3) < len && ((1 << (7 - (bit & 7))) & ((s8 *) arg2)[bit >> 3])) {
+        mask = M2C_FIELD(node, u16 *, 2) & 7;
+        if ((M2C_FIELD(node, u16 *, 2) >> 3) < len && ((1 << (7 - mask)) & ((s8 *) arg2)[M2C_FIELD(node, u16 *, 2) >> 3])) {
             index = M2C_FIELD(node, s32 *, 8);
         } else {
             index = M2C_FIELD(node, s32 *, 4);
@@ -2189,36 +2192,43 @@ fn_80215728(buckets,fn_802A4490,12,128);fn_80351AB0((s32)lock);
 #pragma pop
 
 #pragma cplusplus on
-extern "C" s32 fn_802A5150(s32 arg0, s32 arg1) {
+#pragma scheduling on
+extern "C" s32 fn_802A5150(s32 arg0, s32 arg1_) {
 #pragma dont_inline on
-    struct Self { u8 pad[0x10]; void *fs; u32 *groups; u32 *items; VLookup *cache; };
-    Self *self = (Self *)arg0;
+#pragma scheduling on
     u32 sp20[8];
     u32 sp10[4];
     u32 sp8[2];
+    VLookup *obj;
     u32 *table;
     s32 r;
     s32 base;
     u32 i;
     u32 idx;
+    u32 arg1 = arg1_;
 
-    if (self->cache != NULL && (r = self->cache->get()) != 0) return r;
-    r = ((VLookup *)self->fs)->get1(arg1);
+    obj = M2C_FIELD(arg0, VLookup **, 0x1C);
+    if (obj != NULL) {
+        r = obj->get();
+        if (r != 0) return r;
+    }
+    obj = M2C_FIELD(arg0, VLookup **, 0x10);
+    r = obj->get1(arg1);
     if (r != 0) return r;
-    table = self->items;
+    table = M2C_FIELD(arg0, u32 **, 0x18);
     if (table == NULL) r = 0;
-    else if ((u32)arg1 >= table[0]) r = 0;
+    else if (arg1 >= table[0]) r = 0;
     else r = table[arg1 * 2 + 1];
     if (r != 0) return r;
-    if (((s32 (*)(void *, u32, void *))fn_802A26E0)(self->fs, arg1, sp10) == 0) return 0;
+    if (((s32 (*)(void *, u32, void *))fn_802A26E0)(M2C_FIELD(arg0, void **, 0x10), arg1, sp10) == 0) return 0;
     for (i = 0; i < sp10[3]; i++) {
-        if (((s32 (*)(void *, u32, u32, void *))fn_802A26F0)(self->fs, arg1, i, sp8) != 0) {
-            table = self->groups;
+        if (((s32 (*)(void *, u32, u32, void *))fn_802A26F0)(M2C_FIELD(arg0, void **, 0x10), arg1, i, sp8) != 0) {
+            table = M2C_FIELD(arg0, u32 **, 0x14);
             idx = sp8[0];
             if (table == NULL) base = 0;
             else if (idx >= table[0]) base = 0;
             else base = table[idx * 2 + 1];
-            if (base != 0 && ((s32 (*)(void *, u32, u32, void *))fn_802A26C0)(self->fs, idx, sp8[1], sp20) != 0) {
+            if (base != 0 && ((s32 (*)(void *, u32, u32, void *))fn_802A26C0)(M2C_FIELD(arg0, void **, 0x10), idx, sp8[1], sp20) != 0) {
                 return base + sp20[1];
             }
         }
