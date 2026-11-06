@@ -1,6 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef struct MapCellVisit4342C { u32 value; u32 highFlags:13; u32 visited:1; u32 lowFlags:18; } MapCellVisit4342C;
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
 extern "C" f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
@@ -36766,8 +36767,7 @@ u32 f;
 s16 g,h,j,k;
 u32 x,y,off,offset;
 u8 *src,*dst;
-register s32 i;
-s32 n,total;
+s32 total;
 u8 *hdr,*data;
 void *obj;
 f32 scale;
@@ -36802,6 +36802,7 @@ else M2C_FIELD(arg0,s32*,0x64)=fn_80010EB0();
 total=M2C_FIELD(arg0,s16*,0x78)*M2C_FIELD(arg0,s16*,0x7a);
 M2C_FIELD(arg0,s32*,0x48)=total;
 if(total>0){
+s32 i,n;
 obj=fn_8037D2CC(M2C_FIELD(arg0,s32*,0x64),total*16,0);
 M2C_FIELD(arg0,void**,0x4c)=obj;
 if(!obj)goto fail;
@@ -37795,22 +37796,20 @@ static inline u8 *GetMapCell80145F0C(void *map, s16 x, s16 y) {
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 s32 fn_80145F0C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+    s16 dx = arg3 - arg1;
+    s16 dy = arg4 - arg2;
+    s16 adx = dx >= 0 ? dx : -dx;
+    s16 ady = dy >= 0 ? dy : -dy;
+    s16 sx = Sign80145F0C(dx);
+    s16 sy = Sign80145F0C(dy);
     s16 cnt;
     s16 y;
     s16 x;
     s16 step;
     s32 other;
-    s16 sy;
-    s16 sx;
-    s16 dx = arg3 - arg1;
-    s16 dy = arg4 - arg2;
-    s16 adx = dx >= 0 ? dx : -dx;
-    s16 ady = dy >= 0 ? dy : -dy;
     u8 *c1;
     u8 *c2;
 
-    sx = dx == 0 ? 0 : (dx > 0 ? 1 : -1);
-    sy = dy == 0 ? 0 : (dy > 0 ? 1 : -1);
     if (adx >= ady) {
         step = ady == 0 ? 0 : adx / ady;
         x = arg1;
