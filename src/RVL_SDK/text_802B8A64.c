@@ -4412,3 +4412,5 @@ void fn_802D8E00(void *arg0) {
 }
 
 extern u16 lbl_80570332;
+typedef struct DevLruNode { u8 *dev; struct DevLruNode *older; struct DevLruNode *newer; } DevLruNode;
+typedef struct DevLru { u8 pad[0x14]; DevLruNode *newest; DevLruNode *oldest; DevLruNode nodes[6]; } DevLru;
