@@ -5553,7 +5553,7 @@ extern "C" void fn_8018EE94(void *arg0) {
     ((ActorVt *) arg0)->v24();
 #pragma cplusplus reset
 }
-void fn_8018F0FC(void) {
+void fn_8018F0FC(void *arg0) {
     extern void *lbl_8056FFC8;
     void fn_8019EF80(s32);
 
@@ -7197,7 +7197,7 @@ s32 fn_801A2CF0(void*,s32,s32,f32);M2C_UNK fn_801B1148(s32,s32,s32,s32);void *fn
 extern f32 lbl_80573440,lbl_80573444,lbl_80573448;extern const char lbl_803C24B0[];
 void *p,*handle,*created,*part,*resource; s32 textId; s32 pressed,mode; s16 divisor,rem,adjust,hp;
 fn_803ABC60();if(M2C_FIELD(arg0,u32*,0x48)&3)return;
-if(!lbl_8056FF40 || !fn_80188764())pressed=0;else pressed=(M2C_FIELD(lbl_8056FF40,s32*,0x84)&0x200020)!=0;
+if(!lbl_8056FF40 || !fn_80188764())pressed=0;else pressed=(M2C_FIELD(lbl_8056FF40,u64*,0x80)&0x200020)!=0;
 if(pressed){p=M2C_FIELD(lbl_8056FFBC,void**,0x68);divisor=M2C_FIELD(p,s16*,0x7E);hp=M2C_FIELD(p,s16*,0x7A);rem=hp%divisor;adjust=divisor;if(rem)adjust=rem;fn_801BFED8(p,(s16)(M2C_FIELD(p,s16*,0x7E)*(s16)((s16)(hp+(divisor-adjust))/divisor)));fn_8019CE94(lbl_8056FF88,lbl_80573444,lbl_80573440);
 fn_801A0DC8(M2C_FIELD(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x9C):NULL,s32*,0x48),0x22);fn_801A0DC8(M2C_FIELD(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x9C):NULL,s32*,0x48),0x23);fn_801A0DC8(M2C_FIELD(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x9C):NULL,s32*,0x48),0x24);
 fn_801A5B18(M2C_FIELD(arg0,void**,0x4C),2,0,0,1,lbl_80573440);fn_801940B4(arg0);return;}
