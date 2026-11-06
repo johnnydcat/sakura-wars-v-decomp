@@ -1038,7 +1038,7 @@ s32 fn_80009168(const IdPair *arg0, s32 arg1) {
     return arg0[0].unk0;
 }
 #pragma opt_loop_align reset
-M2C_UNK fn_800091A8(void) {
+void fn_800091A8(void) {
 s32 fn_800093DC(void); s32 fn_80009614(void); s32 fn_800094F8(void);
 M2C_UNK fn_800A6BDC(s32,s32,Variant *);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
@@ -1058,7 +1058,7 @@ if(&c.obj==NULL) return; obj=c.obj; if(!obj) return; count=M2C_FIELD(obj,s32 *,8
 void fn_80009360(s32 arg0) {
     M2C_UNK fn_800A6BDC(s32, s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    M2C_UNK fn_800091A8();
+    void fn_800091A8();
     Variant v;
     void *obj;
     s32 count;
@@ -1113,7 +1113,7 @@ s32 fn_800093DC(void) {
 void fn_80009480(s32 arg0) {
     M2C_UNK fn_800A6BDC(s32, s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    M2C_UNK fn_800091A8();
+    void fn_800091A8();
     Variant v;
     void *obj;
     s32 count;
@@ -1167,7 +1167,7 @@ s32 fn_800094F8(void) {
 void fn_80009598(s32 arg0) {
     M2C_UNK fn_800A6BDC(s32, s32, Variant *);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    M2C_UNK fn_800091A8();
+    void fn_800091A8();
     Variant v;
     void *obj;
     s32 count;
@@ -1472,14 +1472,15 @@ default:return 0;
 #pragma dont_inline on
 s32 fn_80009C68(s32 arg0) {
     extern const IdEntry lbl_803B32F8[];
+    const IdEntry *p = lbl_803B32F8;
     s32 i;
 
-    for (i = 0; i < 9; i++) {
-        if (arg0 == lbl_803B32F8[i].a) {
+    for (i = 0; i < 9; p++, i++) {
+        if (arg0 == p->a) {
             return lbl_803B32F8[i].b;
         }
     }
-    fn_80009C68(0);
+    return fn_80009C68(0);
 }
 
 void fn_80009CB4(void) {
@@ -2219,10 +2220,10 @@ extern "C" u32 fn_8001ED38(s32);
 extern "C" void fn_8000B2C0(void *arg0, s32 arg1) {
     DelObj4 *obj;
     s32 off;
+    s32 zero;
 
     if (arg1 < 0) {
         u32 i;
-        s32 zero;
         i = 0;
         off = 0;
         zero = 0;
@@ -2233,11 +2234,10 @@ extern "C" void fn_8000B2C0(void *arg0, s32 arg1) {
             off += 4;
         }
     } else if ((u32)arg1 < fn_8001ED38(M2C_FIELD(arg0, s32 *, 0x64))) {
-        off = arg1 * 4;
-        obj = *(DelObj4 **)(M2C_FIELD(arg0, u8 **, 0x68) + off);
+        obj = *(DelObj4 **)(M2C_FIELD(arg0, u8 **, 0x68) + arg1 * 4);
         if (obj != NULL) {
             delete obj;
-            *(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + off) = 0;
+            *(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + arg1 * 4) = 0;
         }
     }
 }
