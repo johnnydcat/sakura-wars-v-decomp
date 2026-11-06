@@ -24,18 +24,15 @@ typedef struct CriTimeBlock76504 { s64 v[4]; } CriTimeBlock76504;
 typedef struct CriTimeRecord76504 { s32 v[11]; } CriTimeRecord76504;
 #pragma push
 #pragma dont_inline off
-static inline void CriUpdateTime76504(void *self) {
+static inline void CriUpdateTime76504(void *self,s32 *base,s32 *last,s32 *latest) {
 void fn_8027F824(s32*,s32*,s32*);
 CriTimeBlock76504 b,c;
 s32 n2,n1,n3,n0;
-s32 *base,*last,*latest;
-base=(s32*)((u8*)self+0xdd4);
 if(!base[0]){
 b=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);((s32*)&b)[6]=0;
 fn_8027F824((s32*)&b,&n1,&n2);
 *(CriTimeBlock76504*)(base+1)=b;base[9]=n1;base[10]=n2;base[0]=1;
 }
-last=(s32*)((u8*)self+0xe00);latest=(s32*)((u8*)self+0xe58);
 c=M2C_FIELD(self,CriTimeBlock76504*,0xdb4);
 fn_8027F824((s32*)&c,&n0,&n3);
 *(CriTimeBlock76504*)(latest+1)=c;latest[9]=n0-M2C_FIELD(self,s32*,0xdf8);latest[10]=n3;latest[0]=1;
@@ -30149,10 +30146,10 @@ M2C_FIELD(*(void**)logger,void(**)(void*,void*),0x24)(logger,lbl_80415104+0x6c);
 }
 delta=bytes;fn_802708D4(self,M2C_FIELD(self,s32*,0x2070),delta);M2C_FIELD(self,s64*,0x9b8)+=delta;
 if(delta>0)M2C_FIELD(self,s32*,0x50)=1;
-if(result)return result;
+if(result!=0){return result;}
 if(*status==-2)return 0;
 *status=fn_80257EB0(decoder,packet);
-if(*status)return fn_80272BE8((s32)self,0xff000f05);
+if(*status!=0){result=fn_80272BE8((s32)self,0xff000f05);return result;}
 feature=flags&0x40;
 if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
 mode=M2C_FIELD(packet,s32*,0x18);
