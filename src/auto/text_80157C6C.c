@@ -895,6 +895,8 @@ M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
     fn_80159420(arg0, 1, 2, farg0);
 }
 
+#pragma push
+#pragma global_optimizer off
 M2C_UNK fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
@@ -949,6 +951,7 @@ M2C_UNK fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     }
     e->enabled = arg2;
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 void fn_801595B4(void *arg0) {
