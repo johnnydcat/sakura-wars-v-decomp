@@ -282,6 +282,7 @@ v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,
 v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((y-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
 v->color=-1;
 }
+static inline void InitQuadPointC0658(QuadVertex *v,void *obj,const f32 *p) { InitQuadC0658(v,obj,p[0],p[1]); }
 static inline void CopyQuadC0658(QuadVertex *d,const QuadVertex *s) { d->x=s->x;d->y=s->y;d->z=s->z;d->u=s->u;d->v=s->v;d->color=s->color; }
 static inline void RingVertexBF750(void *self, QuadVertex *vertex, f32 radius, f32 c, f32 s) {
  extern const f32 lbl_80571EE8;
@@ -2040,19 +2041,18 @@ extern const char lbl_803B8C60[];
 extern s32 lbl_80571C98;
 extern s32 lbl_80571CA0;
 u8 *ev;
+u8 *cleanup;
 s8 *name;
 u8 *p;
 s32 i,offset;
 u8 *str;
 s32 len;
 s32 count,n,idx;
-s32 v;
 s32 collection[4];
 Val t1f0,t1fa,t205,t20c,t160;
 s32 range[2];
 u8 *buf;
 void *ref;
-u8 *cleanup;
 ev=(u8*)fn_803AF448(arg1);
 M2C_FIELD(ev,s32*,4)=1;
 M2C_FIELD(ev,s32*,0x10)=2;
@@ -2074,7 +2074,7 @@ if(&t1fa.str) { ref=t1fa.str; if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(
 t205.value=M2C_FIELD(arg0,s32*,0x38); t205.str=NULL; t205.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60+0x205),&t205);
 if(&t205.str) { ref=t205.str; if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(ref,0); }
-v=M2C_FIELD(arg0,u32*,4); t20c.value=(u16)v; t20c.str=NULL; t20c.flags=0;
+t20c.value=(u16)M2C_FIELD(arg0,u32*,4); t20c.str=NULL; t20c.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60+0x20C),&t20c);
 if(&t20c.str) { ref=t20c.str; if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(ref,0); }
 fn_8009B1B0((void*)(arg0+0x20),ev,lbl_803B8C60+0x13E);
