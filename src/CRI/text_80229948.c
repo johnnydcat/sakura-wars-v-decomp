@@ -19947,7 +19947,7 @@ s32 fn_8025B0B8(void) {
 void fn_8025B0C0(s32 arg0) {
     M2C_UNK fn_8025B1C4();
     void fn_8025B6D8(void);
-    M2C_UNK fn_8025BA74();
+    void fn_8025BA74(void);
     void fn_8025BE20(void);
     void fn_8025BEC4(void);
     M2C_UNK fn_8025C00C();
