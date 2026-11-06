@@ -399,11 +399,11 @@ static inline s32 WudTryCmd802C(u8 *p, u32 command, u8 data, void (*callback)(s3
 }
 static inline s32 WudTryWriteByte802C(u8 *p, u8 value, u32 address, void (*callback)(s32, s32)) {
     M2C_UNK memcpy(void*,void*,s32);
+    WudCommand7200 cmd;
     WudCommand7200 copy;
     u32 addr;
     u8 len;
     u8 v;
-    WudCommand7200 cmd;
     v = value;
     addr = address;
     len = 1;
@@ -4959,7 +4959,7 @@ s32 fn_802C3C90(s32 chan, u32 mode, void (*callback)(s32, s32)) {
             case 5:
                 level = OSDisableInterrupts();
                 if ((u32)(WudQueueCount802C(p) + 7) <= (u32)(*(s32 *)(p + 0x168) - 1)) {
-                    WudSimpleCmd802C(p, 0x14, 4, 0);
+                    WudCmdL802C(p, 0x14, 4, 0);
                     WudCmdL802C(p, 0x19, 4, 0);
                     WudWriteByte802C(p, 1, 0x04A20009, 0);
                     WudWriteByte802C(p, 0x80, 0x04A20001, 0);
