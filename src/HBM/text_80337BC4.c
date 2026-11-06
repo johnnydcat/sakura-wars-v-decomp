@@ -15,11 +15,7 @@ if(scale==(s32)0x80000000) {
 result=(f32)fn_8022458C(2.0,(f32)value/78643200.0f);
 return (s32)(1000.0f*result);
 }
-base=(f32)value;
-scaled=(f32)scale;
-scaled *= lbl_80426128[key];
-base += scaled;
-result=(f32)fn_8022458C(2.0,base/78642000.0f);
+result=(f32)fn_8022458C(2.0,((f32)value+(f32)scale*lbl_80426128[key])/78642000.0f);
 return (s32)(1000.0f*result);
 }
 #pragma pop
@@ -1524,12 +1520,15 @@ void fn_8033AB60(s32 arg0) {
     }
 }
 
+#pragma push
+#pragma pool_data on
+#pragma sdata2_threshold 0
 #pragma global_optimizer on
 void fn_8033AC50(void *arg0,void *arg1) {
 MidiTrack *track=arg1;
 void fn_80339980(void *,u8 *);
 u32 fn_802158B4(f32);
-u8 message[3]; MidiDoubleBits signedValue,unsignedValue; const u8 *constants=lbl_803D8570;
+u8 message[3]; 
 u8 b=*track->cursor;
 if(b>=0x80) {track->status=b;track->cursor++;}
 switch(track->status) {
@@ -1543,16 +1542,14 @@ b=*track->cursor;track->cursor++;
 switch(b) {
 case 0x2f: {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;break;}
 case 0x51: {
-u32 value;
+u32 value, high, middle;
 b=*track->cursor;while(b&0x80) {track->cursor++;b=*track->cursor;}
 track->cursor++;
-value=*track->cursor<<8;track->cursor++;
-value=(value+*track->cursor)<<8;track->cursor++;
-value+=*track->cursor;track->cursor++;
-unsignedValue.words.hi=0x43300000;unsignedValue.words.lo=value;
-track->tempo=*(f32*)(constants+0)/(f32)(unsignedValue.value-*(f64*)(constants+16));
-signedValue.words.hi=0x43300000;signedValue.words.lo=(u32)(s32)track->sequence->division^0x80000000;
-track->tick=fn_802158B4(*(f32*)(constants+4)*(*(f32*)(constants+8)/((*(f32*)(constants+12)/track->tempo)/(f32)(signedValue.value-*(f64*)(constants+24)))));
+high=*track->cursor<<8;track->cursor++;
+middle=(high+*track->cursor)<<8;track->cursor++;
+value=middle+*track->cursor;track->cursor++;
+track->tempo=1000000.0f/(f32)value;
+track->tick=fn_802158B4(65536.0f*(96.0f/((32000.0f/track->tempo)/(f32)track->sequence->division)));
 break;
 }
 default: {s32 length;u8 b=*track->cursor;length=b&0x7f;while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}track->cursor+=1;track->cursor+=length;break;}
@@ -1569,6 +1566,7 @@ fn_80339980(arg0,message);break;
 if(track->cursor>=track->end) {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;}
 }
 #pragma global_optimizer reset
+#pragma pop
 void fn_8033AF20(ModNode *arg0, u8 *arg1, u32 arg2) {
 u32 fn_802158B4(f32);
 u8 *track=(u8*)arg0+0x241C;
