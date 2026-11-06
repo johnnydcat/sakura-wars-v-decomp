@@ -12991,10 +12991,10 @@ void fn_8019FB7C(void *arg0) {
     f32 v;
     f32 var_f3;
 
-    for (i = 0; i < 2; i++, p += 0x28) {
-        u8 *e = p;
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
+            u8 *e = p + j * 0x14;
 
-        for (j = 0; j < 2; j++, e += 0x14) {
             var_f3 = ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000)
                          ? lbl_8057352C : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
             v = M2C_FIELD(e, f32 *, 4) * var_f3 + M2C_FIELD(e, f32 *, 0);
@@ -13005,6 +13005,7 @@ void fn_8019FB7C(void *arg0) {
                 M2C_FIELD(e, s32 *, 0x10) = M2C_FIELD(e, s32 *, 0xC);
             }
         }
+        p += 0x28;
     }
 }
 
@@ -16620,7 +16621,7 @@ return (s32)lbl_8056FFE0;
 
 #pragma cplusplus reset
 
-#pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_801A672C(void *arg0) {
     s32 fn_800116AC();
     void *fn_8001787C(s32);
@@ -16640,7 +16641,7 @@ s32 fn_801A672C(void *arg0) {
     fn_801CCE20(M2C_FIELD(arg0, void **, 0x4BC), fn_800116AC(), 0);
     return 1;
 }
-#pragma opt_common_subs reset
+#pragma opt_propagation reset
 #pragma cplusplus on
 extern "C" void fn_801A67E0(void *arg0) {
     ActorVt *obj;
@@ -27563,7 +27564,6 @@ void fn_801BD21C(s32 arg0) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma global_optimizer off
 s32 fn_801BD224(void *arg0) {
     s32 fn_800116AC();
     void *fn_8001787C(s32);
@@ -28401,8 +28401,8 @@ s32 fn_801BEBE8(void *arg0) {
     extern void *lbl_8056FFBC;
     s32 offset;
     s32 base;
-    s16 height;
     s32 total;
+    s16 height;
     void *cfg;
     s16 width;
     s16 rem;
