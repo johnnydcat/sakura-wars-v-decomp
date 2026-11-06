@@ -1455,7 +1455,7 @@ s32 fn_802E0748(void *arg0) {
 
 u8 fn_802E0BAC(s32 arg0) {
     s32 fn_8021864C(void *, void *, s32);
-    void fn_802E26BC(s32, s32);
+    s32 fn_802E26BC(s32, s32);
     s32 i = 0;
     u8 *p = lbl_804D8ED8 + 0x1F30;
 loop:
@@ -3265,7 +3265,7 @@ u8 fn_802EEDDC(u32 arg0) {
  u8 *base=lbl_804DBB98; u8 *p; s32 offset;
  if(!base[0x400])return 1;
  if(arg0>16 || (offset=arg0*0x34,p=base+offset,!p[0]))return 5;
- p[12]=1;fn_802D8E00(p+0x1C);
+ fn_802D8E00((p[12]=1,p+0x1C));
  if(p[10]!=1)return 4;
  base[offset+12]=1;return fn_802EF1FC(arg0);
 }
@@ -3769,7 +3769,8 @@ void fn_802F7E34(s32 a,s32 b,s32 flags) {
  extern u8 lbl_804DC788[];
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void*)0x90003,lbl_8041EE10);
  if(p) {
- p[0xF]|=flags;
+ u32 old=p[0xF];
+ p[0xF]=old|flags;
  if(flags&2)events|=0x2000;
  if(flags&1)events|=0x40;
  if(flags&0xFC)events|=0x80;
@@ -4234,7 +4235,7 @@ void fn_802FB9D4(void *arg0, s32 arg1, s32 arg2) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
 M2C_UNK fn_802FD638(void*,s32);
-u8 *p; void *buffer; u8 flag; s32 enabled; u8 control;
+u8 *p; void *buffer; u32 flag; s32 enabled; u8 control;
 enabled=1;
 if(M2C_FIELD(arg0,u8*,0x6D)) enabled=0;
 flag=(enabled<<1)&0xFE;
