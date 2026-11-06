@@ -73,7 +73,8 @@ static inline void *Actor_SubResource(void *p, s32 id) {
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
     else entry = (u8 *)M2C_FIELD(table, void **, 0x1C) + index * 12;
     if (!entry) return NULL;
-    return M2C_FIELD(entry, u8 *, 9) ? M2C_FIELD(entry, void **, 4) : NULL;
+    if (M2C_FIELD(entry, u8 *, 9)) return M2C_FIELD(entry, void **, 4);
+    return NULL;
 }
 static inline void *Actor_LinkedObject(void *p) {
     void *q;
