@@ -6778,6 +6778,8 @@ extern "C" void fn_80191518(void *arg0) {
 void fn_80191700(s32 arg0) {
 #pragma cplusplus reset
 #pragma global_optimizer reset
+#pragma opt_common_subs reset
+#pragma opt_propagation reset
     M2C_UNK fn_800F40EC(s32);
     fn_800F40EC(arg0 - 0x34);
 }
@@ -9380,7 +9382,6 @@ static inline s32 fn_80198684_GetParam(void *obj, s32 id) {
 
 void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 fn_8019F284(void *, s32);
-    s32 fn_801B2D10(void *, s32);
     void *fn_801B3700(void *, void *, s32, s32);
     void fn_801B3040(void *, s32, s32);
     M2C_UNK fn_8036AFF0(void *, void *, s32);
@@ -9388,12 +9389,8 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     extern s32 lbl_8056FF50;
     s32 var;
     f32 sp8[12];
-    void *entry;
-    void *table;
     void *p;
     void *child;
-    u32 index;
-    s32 id;
     s32 type;
     void *temp;
 
@@ -9401,27 +9398,7 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     if (temp == NULL || (type = M2C_FIELD(temp, s32 *, 0x94)) == 6 || type == 0xC356) {
         return;
     }
-    id = M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB;
-    if (M2C_FIELD(temp, void **, 0x21C) == NULL) {
-        var = 0;
-    } else {
-        index = fn_801B2D10(temp, id);
-        table = M2C_FIELD(temp, void **, 0x21C);
-        if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) {
-            entry = NULL;
-        } else {
-            entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 0xC;
-        }
-        if (entry != NULL) {
-            if (M2C_FIELD(entry, u8 *, 9) == 0) {
-                var = 0;
-            } else {
-                var = M2C_FIELD(entry, s32 *, 4);
-            }
-        } else {
-            var = 0;
-        }
-    }
+    var = fn_80198684_GetParam(temp, M2C_FIELD(lbl_8056FF50, s32 *, 0x60) != 0 ? 0xD : 0xB);
     child = M2C_FIELD(temp, void **, 0x1A8);
     if (child != NULL) {
         fn_8036AFF0(child, sp8, arg3);
@@ -19353,7 +19330,8 @@ if(fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xD8))==0)return;
 table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(table)entry=(s32*)(M2C_FIELD(table,s32*,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C);else entry=0;
 if(entry)type=*entry;else type=0;
-if(type==0)goto done;
+do {
+if(type==0)break;
 fn_8039E528((f32*)&pos,arg1);
 cam=M2C_FIELD(fn_8000FBB0(1),s32*,0x24);
 fn_8035EAF4(cam,mat);
@@ -19373,8 +19351,7 @@ fn_8039EBD0((s32)arg1,0,(s32)&x);
 fn_8039EBD0((s32)arg1,1,(s32)&y);
 fn_8039EBD0((s32)arg1,2,(s32)&z);
 fn_8039E544((s32)arg1,&pos);
-done:
-;
+} while(0);
 }
 
 s32 fn_801AC0AC(void *arg0, void *arg1) {
@@ -19929,7 +19906,6 @@ void fn_801ACEB4(void *arg0, void *arg1) {
     M2C_FIELD(arg1, f32 *, 0xC) = sp18.w;
 }
 
-#pragma opt_propagation off
 #pragma opt_common_subs off
 s32 fn_801ACF80(void *arg0) {
  s32 fn_801C113C(void *);
@@ -19937,7 +19913,7 @@ s32 fn_801ACF80(void *arg0) {
  f32 fn_801C3C78(void *, s32, void *, void *, void *, void *, s32, s32);
  extern void *lbl_8056FF88;
  f32 a[4], b[4];
- f32 limit, best, value;
+ f32 best, limit, value;
  void *manager;
  s32 offset;
  u32 i;
@@ -19961,7 +19937,6 @@ s32 fn_801ACF80(void *arg0) {
  return M2C_FIELD(arg0,void **,0x4D4)!=0;
 }
 #pragma opt_common_subs reset
-#pragma opt_propagation reset
 void *fn_801AD110(u8 *arg0) {
     M2C_UNK fn_801AB1EC();
     void *fn_8000D7B8(s32);
@@ -31430,6 +31405,7 @@ s32 fn_801C548C(void *arg0) {
 }
 #pragma cplusplus on
 extern "C" s32 fn_801C55D4(void *arg0) {
+    void *container;
     u32 offset;
     void *q;
     void **list;
@@ -31446,10 +31422,12 @@ extern "C" s32 fn_801C55D4(void *arg0) {
         return 0;
     }
     q = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0);
-    m = M2C_FIELD(M2C_FIELD(q, void **, 0x6C), s32 *, 0x14);
+    container = M2C_FIELD(q, void **, 0x6C);
+    m = M2C_FIELD(container, s32 *, 0x14);
     for (i = 0, offset = 0; i < m; i++, offset += 4) {
-        list = M2C_FIELD(M2C_FIELD(q, void **, 0x6C), void ***, 0x18);
-        if (list == NULL || (u32)i >= M2C_FIELD(M2C_FIELD(q, void **, 0x6C), u32 *, 0x14)) {
+        container = M2C_FIELD(q, void **, 0x6C);
+        list = M2C_FIELD(container, void ***, 0x18);
+        if (list == NULL || (u32)i >= M2C_FIELD(container, u32 *, 0x14)) {
             item = NULL;
         } else {
             item = *(void **)((u8 *)list + offset);
