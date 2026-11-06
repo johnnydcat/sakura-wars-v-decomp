@@ -2780,7 +2780,7 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
     f64 scale;
 
     *value = 0.0;
-    if (lbl_80570310 == 0) {
+    if (*(volatile s32 *)&lbl_80570310 == 0) {
         return -2;
     }
     if (p == NULL) {
@@ -2795,6 +2795,7 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
     return 0;
 }
 
+#pragma dont_inline off
 s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     extern s32 lbl_80570310;
     extern f64 lbl_80570320;
@@ -2815,9 +2816,7 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     *out = value * lbl_80570320;
     return 0;
 }
-
-#pragma dont_inline off
-#pragma opt_common_subs off
+#pragma dont_inline on
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
 f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
