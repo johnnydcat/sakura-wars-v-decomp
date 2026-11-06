@@ -2901,7 +2901,7 @@ void fn_8022457C(void) {
 }
 
 void fn_80224580(void) {
-    M2C_UNK fn_80220EC8();
+    f64 fn_80220EC8();
     fn_80220EC8();
 }
 
