@@ -75,6 +75,18 @@ static inline BOOL isNotReady(s32 arg0) {
 }
 
 #pragma cplusplus on
+struct ModelPose152F {
+ u8 pad[4];
+ virtual void v0();
+ virtual void v1();
+ virtual void v2();
+ virtual void pose(s32,s32);
+};
+extern "C" void fn_8001AEA4(void*,void*);
+extern "C" void fn_801C8D28(void*);
+extern "C" void fn_8039E270(void*,void*);
+extern "C" void fn_8039E2A8(void*,void*,void*);
+extern "C" void fn_8039E9C0(void*,void*,s32);
 struct AttachObj8014 {
     u8 pad[0x10];
     virtual void v0();
