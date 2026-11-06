@@ -395,6 +395,13 @@ void fn_802D8F08(s32 arg0) {
     lbl_804D8A38[33] = arg0;
 }
 
+void fn_802D8F18(s32 arg0, s32 arg1, s32 arg2) {
+extern s32 lbl_804D8A38[104];
+if (M2C_FIELD(lbl_804D8A38, void (**)(s32,s32,s32,s32),128)) M2C_FIELD(lbl_804D8A38, void (**)(s32,s32,s32,s32),128)(0,arg0,arg1,arg2);
+if (M2C_FIELD(lbl_804D8A38, void (**)(s32,s32,s32,s32),132)) M2C_FIELD(lbl_804D8A38, void (**)(s32,s32,s32,s32),132)(0,arg0,arg1,arg2);
+if (M2C_FIELD(lbl_804D8A38, void (**)(s32,s32,s32,s32),136)) M2C_FIELD(lbl_804D8A38, void (**)(s32,s32,s32,s32),136)(0,arg0,arg1,arg2);
+}
+
 void fn_802D8FDC(s32 a,s32 b,s32 c){extern s32 lbl_804D8A38[104];void (*cb)(s32,s32,s32,s32);cb=(void(*)(s32,s32,s32,s32))lbl_804D8A38[32];if(cb)cb(1,a,b,c);cb=(void(*)(s32,s32,s32,s32))lbl_804D8A38[33];if(cb)cb(1,a,b,c);cb=(void(*)(s32,s32,s32,s32))lbl_804D8A38[34];if(cb)cb(1,a,b,c);}
 
 void fn_802D90A0(u32 a,u32 b,u32 c) { extern s32 lbl_804D8A38[104]; void (*cb)(u32,u32,u32,u32)=(void (*)(u32,u32,u32,u32))lbl_804D8A38[33]; if(cb) cb(5,a,b,c); }
@@ -2021,9 +2028,7 @@ s32 fn_802E5A60(u32 arg0) {
     u8 *base = lbl_804D8ED8 + arg0 * 0x34;
     u16 state;
 
-    if (arg0 >= 3U) return 7;
-    state = *(u16*)(base + 0x185C);
-    if (state == 0) return 7;
+    if (arg0 >= 3U || (state = *(u16*)(base + 0x185C)) == 0) return 7;
     if (*(u16*)(base + 0x185E) == 0xFFFF || state == 6) {
         *(u16*)(base + 0x185E) = 0xFFFF;
         *(u16*)(base + 0x185C) = 0;
@@ -2369,6 +2374,8 @@ s32 fn_802EBCB4(u8 *a) {
  p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];
  fn_802E96E8(p);return 1;
 }
+
+s32 fn_802EBF38(void *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);u8 *q=(u8*)a;BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=9;p->offset=0;p->data[0]=0xE;p->data[1]=4;p->data[2]=6;p->data[3]=q[5];p->data[4]=q[4];p->data[5]=q[3];p->data[6]=q[2];p->data[7]=q[1];p->data[8]=q[0];fn_802E96E8(p);return 1;}
 
 s32 fn_802EBFD8(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=7;p->offset=0;p->data[0]=0xF;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;fn_802E96E8(p);return 1;}
 
