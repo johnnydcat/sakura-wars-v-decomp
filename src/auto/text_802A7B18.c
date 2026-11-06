@@ -1082,7 +1082,7 @@ if(!M2C_FIELD(arg0,u8*,0x102)) {
   for(releasePtr=(u8*)arg0,releaseIndex=0;releaseIndex<M2C_FIELD(arg0,s32*,0x810);releasePtr+=0x34,releaseIndex++) {
    if(M2C_FIELD(releasePtr,s32*,0x818)) {
     fn_802A8290(M2C_FIELD(arg0,void**,0x804),M2C_FIELD(releasePtr,s32*,0x818));
-    M2C_FIELD(releasePtr,void**,0x818)=src=0;
+    M2C_FIELD(releasePtr,void**,0x818)=0;
    }
   }
   fn_80351AB0(fn_802A7B20()+0x354); return 0;
@@ -1627,7 +1627,7 @@ void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
     void fn_802ADB80(s32, s32, s32, s32);
     void fn_802ADC00(s32, s32);
     s32 state;
-    s32 *slot;
+    u32 slot;
     char *entry;
     char *base;
     s32 i;
@@ -1641,14 +1641,14 @@ void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
             voice = M2C_FIELD(entry, s32 *, 4);
             if (voice) {
                 for (ch = 0; ch < M2C_FIELD(entry, s32 *, 0xC); ch++) {
-                    if (ch >= 2) slot = NULL;
+                    if (ch >= 2) slot = 0;
                     else {
                         u32 index = *(u8 *)(base + ch + 0xB68);
-                        if ((s32)index >= 16) slot = NULL;
-                        else slot = (s32 *)((char *)arg0 + index * 0x34 + 0x818);
+                        if ((s32)index >= 16) slot = 0;
+                        else slot = (u32)arg0 + index * 0x34 + 0x818;
                     }
-                    fn_802ADB00(voice, ch, *slot, arg1);
-                    fn_802ADB80(voice, ch, *slot, arg2);
+                    fn_802ADB00(voice, ch, *(s32 *)slot, arg1);
+                    fn_802ADB80(voice, ch, *(s32 *)slot, arg2);
                 }
                 fn_802ADC00(voice, 1);
             }
