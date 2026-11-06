@@ -5730,7 +5730,6 @@ s32 fn_800F92E0(void) {
     void *objs[6];
     s32 ids[6];
     const s32 *src;
-    void *obj;
     s16 total;
     s16 cur;
     f32 denom;
@@ -5739,6 +5738,7 @@ s32 fn_800F92E0(void) {
     u32 i, k, count;
     s32 flag;
     void *tmp;
+    void *obj;
 
     obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
     if (obj != NULL) {
@@ -33596,6 +33596,7 @@ extern "C" void fn_8013BD84(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 extern "C" void fn_8013BEE8(void *arg0) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FC40();
