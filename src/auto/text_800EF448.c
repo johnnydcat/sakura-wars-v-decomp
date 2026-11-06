@@ -17969,6 +17969,7 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801B28A4(s32);
 extern "C" M2C_UNK fn_801A2FA0(s32, s32);
+#pragma opt_common_subs off
 extern "C" M2C_UNK fn_8010E7F8(void *arg0, s32 arg1) {
     extern u8 lbl_803FBAC4[];
     extern u8 lbl_803BCBA0[];
@@ -18004,7 +18005,7 @@ void fn_8010E90C(void *arg0) {
 #pragma dont_inline on
 void fn_8010EA5C(void *);
 extern const f32 lbl_80572780, lbl_805727A0, lbl_805727AC, lbl_805727B0;
-f32 dt; s32 flag; void *p;
+f32 dt; s32 flag; void *p; u32 bits;
 switch(M2C_FIELD(arg0,s32 *,0x34)){
 case 0:
 p=M2C_FIELD(arg0,void **,0x2C);
@@ -18014,7 +18015,7 @@ M2C_FIELD(arg0,s32 *,0x34)++;
 case 1:
 if(lbl_805727A0<=M2C_FIELD(arg0,f32 *,0x38)){
 if(!lbl_8056FF40 || !fn_80188764()) flag=0;
-else flag=(M2C_FIELD(lbl_8056FF40,u32 *,0x84)&0x200020)!=0;
+else { bits=M2C_FIELD(lbl_8056FF40,u32 *,0x84)&0x200020; flag=bits!=0; }
 if(flag){
 fn_8010EA5C(arg0);
 M2C_FIELD(arg0,s32 *,0x34)++;
