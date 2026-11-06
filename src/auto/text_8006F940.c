@@ -39,6 +39,10 @@ extern "C" void fn_8006FB64(void *arg0, void *arg1);
 extern "C" void *fn_80070B48(void *arg0, s32 arg1);
 extern "C" M2C_UNK fn_800960FC(void *, s32);
 extern "C" M2C_UNK fn_80017884(void *);
+extern "C" void *fn_8001787C(s32);
+extern "C" void *fn_8007747C(void *, void *, s32, s32, s32, s32);
+extern "C" u32 *fn_80077FA8(void *);
+extern "C" void *fn_800BC7FC(void *, void *, void *);
 #pragma cplusplus reset
 
 typedef struct VTable {
