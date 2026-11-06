@@ -87,6 +87,28 @@ static inline void RcStr_Init(void **pstr, s8 *s) {
     *pstr = r;
 }
 
+static inline void RcStr_InitFlag(void **pstr, s8 *s) {
+    void *r;
+    s32 len;
+    u32 flag;
+
+    flag = s != NULL;
+    if (flag != 0) {
+        flag = *s != 0;
+    }
+    if (flag != 0) {
+        len = strlen(s);
+        if (s == NULL || len <= 0) {
+            r = NULL;
+        } else {
+            r = fn_803ACD98(pstr, s, len, 0);
+        }
+    } else {
+        r = NULL;
+    }
+    *pstr = r;
+}
+
 #pragma cplusplus on
 extern "C" { static inline void CallObjV08(void *p, s32 a) { ((ObjBase10 *) p)->v08(a); } }
 #pragma cplusplus reset
