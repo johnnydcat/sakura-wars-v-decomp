@@ -44755,11 +44755,9 @@ void fn_801473C4(void *arg0) {
     case 1:
         {
             s32 temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FF68, s32 *, 0x20));
-            s32 manager = lbl_8056FFBC;
-            f32 duration = lbl_80572EE0;
-            M2C_FIELD(manager, s32 *, 0xBB0) = 1;
+            M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0) = 1;
             M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB4) = temp_r3;
-            fn_801A5B18(M2C_FIELD(arg0, void **, 0x2C), 0xE, 1, 1, 1, duration);
+            fn_801A5B18(M2C_FIELD(arg0, void **, 0x2C), 0xE, 1, 1, 1, 0.0f);
         }
         M2C_FIELD(arg0, s32 *, 0x34)++;
         return;
@@ -44938,6 +44936,8 @@ extern "C" void fn_80147734(void *arg0) {
         if (task == NULL) {
             M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
         }
+    } else {
+        return;
     }
 }
 #pragma cplusplus reset
@@ -45851,9 +45851,10 @@ s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Entry lbl_80401440[];
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572EF0;
+    s32 idx = M2C_FIELD(arg0, s32 *, 0x198);
     s32 a;
     s32 offset = arg1 * 8;
-    Entry *e = &lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
+    Entry *e = &lbl_80401440[idx];
     a = *(s32 *)((u8 *)e + offset + 0x28);
     if ((arg2 == a && arg3 == *(s32 *)((u8 *)e + offset + 0x2C)) || (arg2 == *(s32 *)((u8 *)e + offset + 0x2C) && arg3 == a)) {
         if (M2C_FIELD(arg0, s32 *, 0x19C) == 0x12) {
