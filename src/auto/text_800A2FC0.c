@@ -7,7 +7,7 @@ struct VAtC { u8 pad[0xC]; virtual void v00(); virtual void v01(s32); };
 struct VAt10b { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); };
 #pragma cplusplus reset
 typedef struct TextPropertiesBC29C { u32 unk0,flags; u8 pad8[0x1C]; f32 bounds[4]; f32 scale,unk38,unk3C; u32 color,shadowColor; u8 unk48,unk49,pad4A[10]; f32 value; } TextPropertiesBC29C;
-static inline void SetTextValueBC29C(void *obj, f32 value) { M2C_FIELD(obj,f32*,0x54)=value; M2C_FIELD(obj,u32*,4)|=0x4000; }
+static inline void SetTextValueBC29C(void *obj, f32 value) { u32 flags=M2C_FIELD(obj,u32*,4); M2C_FIELD(obj,f32*,0x54)=value; M2C_FIELD(obj,u32*,4)=flags|0x4000; }
 static inline u32 TextColorBC29C(u32 color) { u32 result=color&0xFF000000; result=(result&~0xFF00)|(color&0xFF00); result=(result&~0xFF0000)|((color<<16)&0xFF0000); return (result&~0xFF)|((color>>16)&0xFF); }
 typedef struct TransformB527C { u8 pad0[0x74]; u32 colors[4]; u8 pad84[0x18]; f32 position[4]; f32 offset[4]; f32 scale[4]; s32 rotation[3]; u8 padD8[0x18]; u32 flags; } TransformB527C;
 typedef struct PointC0658 { f32 x,y; } PointC0658;
@@ -12523,7 +12523,7 @@ s32 fn_800C0DF0(void*,f32*,f32*,f32*);
 f32 fn_8039DFA8(s32); f32 fn_8039DFF4(s32);
 extern const f32 lbl_80571F48,lbl_80571F4C;
 extern const f64 lbl_80571F50;
-QuadVertex v[2];
+QuadVertex vb,va;
 PointC0658 corners[4];
 f32 scratch[8],hits[8];
 PointC0658 start,step,dir,p,q;
@@ -12552,13 +12552,13 @@ M2C_FIELD(arg0,s32*,0x7C)=i-1;
 M2C_FIELD(arg0,s32*,0x80)=fn_8000D7B8((i-1)*0x70);
 q=start;j=0;offset=0;
 while(fn_800C0DF0(arg0,(f32*)&q,(f32*)&dir,hits)){
-InitQuadC0658(&v[0],arg0,hits[0],hits[1]);
-InitQuadC0658(&v[1],arg0,hits[2],hits[3]);
+InitQuadC0658(&va,arg0,hits[0],hits[1]);
+InitQuadC0658(&vb,arg0,hits[2],hits[3]);
 if(j>=0 && j<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset);
-CopyQuadC0658(dst,&v[0]);
+CopyQuadC0658(dst,&va);
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset+0x30);
-CopyQuadC0658(dst,&v[1]);
+CopyQuadC0658(dst,&vb);
 M2C_FIELD(M2C_FIELD(arg0,u8**,0x80)+offset,s32*,0x60)=255;
 M2C_FIELD(M2C_FIELD(arg0,u8**,0x80)+offset,s32*,0x64)=255;
 M2C_FIELD(M2C_FIELD(arg0,u8**,0x80)+offset,s32*,0x68)=255;
@@ -12566,9 +12566,9 @@ M2C_FIELD(M2C_FIELD(arg0,u8**,0x80)+offset,s32*,0x6C)=255;
 }
 if(j-1>=0 && j-1<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+(j-1)*0x70+0x18);
-CopyQuadC0658(dst,&v[0]);
+CopyQuadC0658(dst,&va);
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+(j-1)*0x70+0x48);
-CopyQuadC0658(dst,&v[1]);
+CopyQuadC0658(dst,&vb);
 }
 offset+=0x70;j++;q.x+=step.x;q.y+=step.y;
 }
