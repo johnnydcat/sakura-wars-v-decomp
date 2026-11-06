@@ -7322,6 +7322,8 @@ u8 fn_802FE4E0(u8 arg0) {
     return lbl_804DCBA0[0x4630];
 }
 
+#pragma push
+#pragma global_optimizer off
 void *fn_802FE504(u8 *arg0,u16 *arg1){
 u8 fn_803029B0(u8 *,u32,u8 *,u32);
 u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
@@ -7350,6 +7352,7 @@ if(i==*arg1)return record;
 }
 return 0;
 }
+#pragma pop
 
 u8 *fn_80302800(u8 *, u8, u32 *);
 u8 fn_803029B0(u8 *, u32, u8 *, u32);
