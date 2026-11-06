@@ -24672,7 +24672,7 @@ void fn_80053EF4(void *arg0, s32 arg1, s32 arg2) {
 
 void fn_80053F34(void *arg0, s32 arg1, Vec4_8003EB0C *arg2) {
 Vec4_8003EB0C v;
-s32 count,i;
+s32 i,count;
 Vec4_8003EB0C *p;
 void *node;
 if(arg1==0) {
