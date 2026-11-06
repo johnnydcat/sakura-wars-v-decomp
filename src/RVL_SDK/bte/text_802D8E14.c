@@ -8357,7 +8357,7 @@ if (*(u16*)(q+0x14) || *(u16*)(q+0x16)) { q[0x10]=5; if(*(u16*)(q+0x16)) fn_802F
 
 #pragma push
 #pragma scheduling reset
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_802EF988(u32 arg0,s32 arg1) {
 s32 fn_802F185C(u16);
 extern u8 lbl_804DBB98[],lbl_8041D208[];
