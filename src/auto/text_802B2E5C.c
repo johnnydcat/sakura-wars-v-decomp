@@ -1313,7 +1313,7 @@ out[3]=out[3]<box[3]?box[3]:out[3];
 #pragma fp_contract off
 f32 fn_802B5B50(Obj802B42E0 *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4) {
 void fn_802B5230();
-M2C_UNK fn_802B4C60();
+M2C_UNK fn_802B4C60(void *, void *, void *, s32);
 extern const f32 lbl_80575244;
 extern f32 lbl_80575250;
 Obj802B42E0 objA, objB, objC;
