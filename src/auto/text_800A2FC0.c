@@ -6828,7 +6828,7 @@ M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 *table;
 u32 end;
 s32 *p;
-u32 offset,size;
+u32 offset,b,size;
 s32 index=0;
 void *obj;
 s32 count;
@@ -6846,10 +6846,11 @@ table=p+4;
 fn_8037EDD0(M2C_FIELD(arg0,s32*,0x3C),(s32)table,M2C_FIELD(arg0,s32*,0x34)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32*,0x40),(s32)table+M2C_FIELD(arg0,s32*,0x34)*4,M2C_FIELD(arg0,s32*,0x34)*4);
 size=(((u32)p[1]>>24)|(((u32)p[1]>>8)&0xff00))|(((u32)p[1]<<24)|(((u32)p[1]<<8)&0xff0000));
-offset=(u32)p[2]<<24;
-offset=(((u32)p[2]<<8)&0xff0000)|(offset&0xff00ffff);
-offset=(offset&0xffff00ff)|(((u32)p[2]>>8)&0xff00);
-offset=(offset&0xffffff00)|((u32)p[2]>>24);
+b=p[2];
+offset=b<<24;
+offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
+offset=(offset&0xffff00ff)|((b>>8)&0xff00);
+offset=(offset&0xffffff00)|(b>>24);
 p=(s32*)((u8*)p+offset);
 end=size+(u32)p;
 while(p && (u32)p<end) {
@@ -14398,14 +14399,14 @@ if(alpha<0) alpha=0;
 M2C_FIELD(arg0,s32*,0x7C)=alpha;
 }
 M2C_FIELD(arg0,u32*,0x74)=value;
-return;
-}
+} else {
 end=fade+M2C_FIELD(arg0,f32*,0x84);
 if(time<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,s32*,0x7C)=255; return; }
 duration=M2C_FIELD(arg0,f32*,0x88);
 end=duration+end;
 if(time<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,u32*,0x7C)=fn_802158B4(lbl_80571F2C*((end-time)/duration)); return; }
 fn_800BF56C(arg0);
+}
 }
 }
 
@@ -27857,6 +27858,7 @@ M2C_FIELD(arg0,s32*,0x4C)=0;
 }
 }
 #pragma cplusplus reset
+#pragma opt_propagation reset
 
 #pragma push
 #pragma dont_inline off
