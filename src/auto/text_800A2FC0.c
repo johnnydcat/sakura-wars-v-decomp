@@ -2142,9 +2142,11 @@ extern "C" void fn_800A7A28(s32 arg0,void *arg1){
 void *fn_8000D760(s32);void *fn_800B3900(void*,s32,s32,s32);
 M2C_UNK fn_800A8084(s32,void*,s32);
 s32 fn_800A7EE4(void*,u32,s32,u8*);
-u8 *node,*prev,*next,*end;
-s32 base,size,delta;
-u32 newSize,newBase;
+u8 *node;
+s32 base,size;
+u8 *prev,*next,*end;
+s32 delta;
+u32 newBase,newSize;
 void *p;
 DelObj10 *obj;
 switch(M2C_FIELD(arg1,s32*,0x140)){
@@ -2185,7 +2187,7 @@ node=M2C_FIELD(arg0,u8**,0x3c);
 end=node;
 while(M2C_FIELD(end,s32*,0))end+=M2C_FIELD(end,s32*,0);
 base=M2C_FIELD(arg0,s32*,0x34);size=M2C_FIELD(arg1,s32*,0x14c);
-if(!M2C_FIELD(end,s32*,8))end+=M2C_FIELD(end,s32*,4)+0x118;
+if(!M2C_FIELD(end,s32*,8))end=(end+M2C_FIELD(end,s32*,4))+0x118;
 if((u32)end>(u32)(base+size))base=(s32)end-size;
 prev=0;
 do {
@@ -3772,14 +3774,17 @@ void fn_800AB744(void *arg0) {
 #pragma push
 #pragma dont_inline off
 s32 fn_800AB7B4(void *arg0) {
-u8 *dst=M2C_FIELD(arg0,u8**,0x2c);
-s32 pos=0, offset, length;
-u8 a,b,c;
+s32 pos, offset, length;
+u8 *dst;
+u8 a,b,c,bit;
+dst=M2C_FIELD(arg0,u8**,0x2c);pos=0;
 for(;;){
-while(ReadBitAB7B4(arg0)){
+bit=ReadBitAB7B4(arg0);
+while(bit){
 c=~*M2C_FIELD(arg0,u8**,0x20)++;
-M2C_FIELD(arg0,u8*,0x34+(pos++&0x1fff))=c;
+M2C_FIELD((u8*)arg0+(pos++&0x1fff),u8*,0x34)=c;
 *dst++=c;
+bit=ReadBitAB7B4(arg0);
 }
 if(ReadBitAB7B4(arg0)){
 a=~*M2C_FIELD(arg0,u8**,0x20)++;
@@ -3798,8 +3803,8 @@ offset=c-0x100;
 }
 offset+=pos;
 while(length--){
-c=M2C_FIELD(arg0,u8*,0x34+(offset++&0x1fff));
-M2C_FIELD(arg0,u8*,0x34+(pos++&0x1fff))=c;
+c=M2C_FIELD((u8*)arg0+(offset++&0x1fff),u8*,0x34);
+M2C_FIELD((u8*)arg0+(pos++&0x1fff),u8*,0x34)=c;
 *dst++=c;
 }
 }
