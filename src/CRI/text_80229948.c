@@ -14701,14 +14701,13 @@ void fn_80247580(void) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
+#pragma optimization_level 2
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern s32 lbl_80461348[];
 extern const char *const lbl_803CE2DC;
 extern u8 lbl_80461350[];
-CriRegisterVersion47584(lbl_803CE2DC);
+const char *version = lbl_803CE2DC;
 if (lbl_80461348[0] == 0) memset(lbl_80461350,0,0xE40);
 lbl_80461348[0]++;
 }
@@ -21319,15 +21318,7 @@ M2C_FIELD(entries,s32*,9*4)=8;
 M2C_FIELD(entries,s32*,11*4)=8;
 }
 #pragma opt_propagation reset
-static inline void CriInitEntries_80256080(s32 *e, s32 width, s32 height) {
-    e[1] = width;
-    e[3] = width;
-    e[5] = height;
-    e[7] = height;
-    e[9] = height;
-    e[11] = height;
-}
-
+#pragma global_optimizer off
 void fn_80256080(void *arg0) {
     s32 mode = 4;
     s32 height;
@@ -22390,13 +22381,11 @@ s32 fn_80257EB0(void *arg0, void *arg1) {
 }
 
 s32 fn_80257F2C(void *arg0, s32 *arg1) {
-    M2C_UNK fn_80257BE8();
-
-    if (inline_check_ctx(arg0) != 0) {
-        return fn_80257BE8(0, 0xFF03020D);
-    }
-    *arg1 = M2C_FIELD(arg0, s32 *, 0xC48);
-    return 0;
+M2C_UNK fn_80257BE8();
+s32 fn_8025A390();
+if(fn_8025A390()!=0) return fn_80257BE8(0,0xFF03020D);
+*arg1=M2C_FIELD(arg0,s32*,0xC48);
+return 0;
 }
 
 #pragma dont_inline on
