@@ -229,7 +229,7 @@ void fn_801FBC30(void *arg0) {
  s32 codes[5];
  s32 a,b,c,d,e;
  void *pad;
- s32 previous,current,choice,mask;
+ s32 previous,mask,current,choice;
  u64 buttons;
  if(fn_801E9438(M2C_FIELD(arg0,s32*,0x34),2)==0 && fn_801E9438(M2C_FIELD(arg0,s32*,0x34),3)==0){
  if(fn_801FB870(arg0,6)==0)return;
@@ -446,6 +446,7 @@ M2C_FIELD(arg0,u32*,4)=(M2C_FIELD(arg0,u32*,4)&~0x40)|0x80;
 }
 }}
 }
+#pragma dont_inline on
 s32 fn_801FC84C(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     void fn_800179FC(void *, const char *, ...);
     extern const s32 lbl_803C8D28[];
