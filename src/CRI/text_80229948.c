@@ -48,11 +48,7 @@ return result;
 
 typedef struct CriInitConstants519EC { u8 table[84]; u8 pad[0x31C-84]; f32 bias, scale; } CriInitConstants519EC;
 extern const char lbl_803D1E90[];
-static inline s32 FindFreeSlot_8027C31C(s32 *slots) {
- s32 i;
- for (i=0;i<8;i++) if (slots[i]==0) return i;
- return -1;
-}
+
 extern u8 lbl_80414640[];
 #pragma push
 #pragma sdata_threshold 0
@@ -4515,7 +4511,7 @@ void fn_80233AB4(void *arg0) {
 #pragma global_optimizer on
 s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  u32 tag,rawSize,kind,raw32;
- u16 raw16,exponent,mantissa,exp;
+ u16 raw16,exponent,mantissa;
  s32 size;
  u8 *p,*end,*result;
  s32 haveCommon,haveSound;
@@ -4535,9 +4531,8 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
  raw32=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((raw32<<24)|((raw32<<8)&0xFF0000)) | ((raw32>>24)|((raw32>>8)&0xFF00)));
  raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
- exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));exp=(((exponent>>8)&0xFF)|((exponent<<8)&0xFF00));
- mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
- *arg1=(s32)(((mantissa>>8)&0xFF)|((mantissa<<8)&0xFF00))>>(0x400E - exp);
+ exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
+ *arg1=(s32)__rlwimi((mantissa<<8)&0xFF00,mantissa,24,24,31)>>(0x400E - __rlwimi((exponent<<8)&0xFF00,exponent,24,24,31));
  haveCommon=1;
  if(haveSound)return (s32)result;
  }
