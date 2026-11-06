@@ -3,6 +3,20 @@
 typedef struct TimerGlobals802D69D0 { u8 pad[0x28838]; s32 a,b; s32 table[5][8]; } TimerGlobals802D69D0;
 extern u8 lbl_804AC628[];
 #include "stdarg.h"
+
+extern u8 lbl_804AC628[];
+s32 OSDisableInterrupts(void);
+s32 OSRestoreInterrupts(s32);
+
+static inline void fn_802D_Lock(void) {
+    ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
+    lbl_804AC628[0]++;
+}
+
+static inline void fn_802D_Unlock(void) {
+    lbl_804AC628[0]--;
+    OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
+}
 extern u8 lbl_804D7980[4096];
 extern u8 lbl_804D8980[48];
 extern char lbl_804D71A0[2016];
