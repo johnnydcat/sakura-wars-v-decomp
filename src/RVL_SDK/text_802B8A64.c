@@ -2148,6 +2148,17 @@ else if(arg0) ((void (*)(s32))arg0)(2);
 return result;
 }
 
+s32 fn_802C3C40(s32 chan) {
+ M2C_UNK OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts();
+ extern void *lbl_804A6CD0[];
+ void *p=lbl_804A6CD0[chan];
+ s32 ret;
+ OSDisableInterrupts();
+ ret=M2C_FIELD(p,s32 *,0x83C);
+ OSRestoreInterrupts();
+ return ret;
+}
+
 u8 fn_802C5290(void) {
     M2C_UNK OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts();
