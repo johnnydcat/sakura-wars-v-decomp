@@ -1,5 +1,13 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_80419158[],lbl_804AA480[1872];
+extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
+extern s32 lbl_805703B8,lbl_805703C0;
+extern u32 lbl_805703BC;
+extern s8 lbl_805703C4;
+s32 NANDInit(void);
+void fn_80347230(void *,void *,s32,void (*)(s32),void *);
+void fn_80358F10(void *);
 
 static f32 lbl_804AA400[4];
 static f32 lbl_804AA410[4];
@@ -7543,10 +7551,10 @@ s32 fn_802D4630(void *arg0) {
 
 void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
     extern const f32 lbl_80575350;
-    s32 *busIn[3];
-    f32 outTmp[3];
-    f32 outBuf[3];
     s32 *input[3];
+    f32 outBuf[3];
+    f32 outTmp[3];
+    s32 *busIn[3];
     s32 *busOutL, *busOutR, *busOutS;
     f32 inSample, early, preOut, fused, tmp, out, lpfIn;
     f32 lpf, lpfInv, allpassCoef, fusedGain, crosstalk;
