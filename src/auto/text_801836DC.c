@@ -27813,8 +27813,6 @@ void fn_801BD3B4(void *arg0, s32 arg1) {
 #pragma pop
 
 #pragma opt_common_subs off
-#pragma push
-#pragma global_optimizer off
 void fn_801BD6F0(void *arg0) {
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FF88;
@@ -27860,7 +27858,6 @@ void fn_801BD6F0(void *arg0) {
         }
     }
 }
-#pragma pop
 #pragma opt_common_subs reset
 s32 fn_801BD820(void *arg0) {
     extern s32 lbl_8056FF68;
