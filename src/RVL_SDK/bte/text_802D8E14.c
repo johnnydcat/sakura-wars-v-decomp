@@ -1,7 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 extern u8 lbl_8041E590[];
-void fn_802F1544(void *,s32,u16,s32,s32);
+s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
 extern const u16 lbl_803D7C30[];
 typedef struct BteSearchUuid {u16 size; u16 pad; u16 uuid; u8 rest[14];} BteSearchUuid;
@@ -4959,11 +4959,16 @@ void fn_802EBAB8(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u1
 
 s32 fn_802EBB14(u8 *address,u8 *key) {
 void *fn_802D5BC0(s32);void fn_802E96E8(void*);
-BteCommandHeader *p=fn_802D5BC0(2);s32 i;u8 *out;
+BteCommandHeader *p=fn_802D5BC0(2);s32 i;
 if(!p)return 0;
-p->len=0x19;p->offset=0;out=p->data;*out++=0xB;*out++=4;*out++=0x16;
-for(i=0;i<6;i++)*out++=address[5-i];
-for(i=0;i<16;i++)*out++=key[15-i];
+p->len=0x19;p->offset=0;p->data[0]=0xB;p->data[1]=4;p->data[2]=0x16;
+p->data[3]=address[5];
+p->data[4]=address[4];
+p->data[5]=address[3];
+p->data[6]=address[2];
+p->data[7]=address[1];
+p->data[8]=address[0];
+for(i=0;i<16;i++)p->data[9+i]=key[15-i];
 fn_802E96E8(p);return 1;
 }
 
@@ -8959,17 +8964,18 @@ u8 fn_802FCEBC(u16,u8 *,u8);
 M2C_UNK fn_802FD638(void *,s32);
 BtePacket *p=arg2;
 u8 *header,*out,*tail;
-u8 credit;
+u32 credit;
 u16 len;
 u8 flag;
 s32 direction;
 direction=1;
 if(!M2C_FIELD(arg0,u8 *,0x6D))direction=0;
 flag=(direction<<1)&0xFE;
-p->offset-=3;
-if(p->length>127)p->offset-=1;
+len=p->offset-3;
+p->offset=len;
+if(p->length>127)p->offset=len-1;
 credit=arg1?(u8)p->layer:0;
-if(credit)p->offset-=1;
+if(credit){len=p->offset-1;p->offset=len;}
 header=(u8 *)p+p->offset;
 out=header+8;
 *out++=flag|1|((arg1&255)<<2);
@@ -8977,7 +8983,8 @@ out=header+8;
 
 len=p->length;
 if(len<=127){
-*out++=(len<<1)|1;
+*out=(len<<1)|1;
+out++;
 p->length+=3;
 }else{
 *out=(len<<1)&0xFE;
