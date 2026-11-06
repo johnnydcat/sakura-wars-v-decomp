@@ -4466,29 +4466,29 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  p=(u8*)arg0;
  tag=((u32)p[0] | ((u32)p[1]<<8) | ((u32)p[2]<<16) | ((u32)p[3]<<24));rawSize=((u32)(p+4)[0] | ((u32)(p+4)[1]<<8) | ((u32)(p+4)[2]<<16) | ((u32)(p+4)[3]<<24));kind=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8) | ((u32)(p+8)[2]<<16) | ((u32)(p+8)[3]<<24));
  p+=12;haveCommon=0;
- size=((((rawSize<<8)&0xFF0000)|(rawSize<<24)) | (((rawSize>>8)&0xFF00)|(rawSize>>24)));
+ size=(((rawSize<<24)|((rawSize<<8)&0xFF0000)) | ((rawSize>>24)|((rawSize>>8)&0xFF00)));
  haveSound=0;result=0;
  if(tag!=0x4D524F46)return 0;
  if(kind!=0x46464941)return 0;
  end=p+size-4;
  while(p<end) {
- tag=((u32)p[0] | ((u32)p[1]<<8) | ((u32)p[2]<<16) | ((u32)p[3]<<24));rawSize=((u32)(p+4)[0] | ((u32)(p+4)[1]<<8) | ((u32)(p+4)[2]<<16) | ((u32)(p+4)[3]<<24));p+=8;size=((((rawSize<<8)&0xFF0000)|(rawSize<<24)) | (((rawSize>>8)&0xFF00)|(rawSize>>24)));
+ tag=((u32)p[0] | ((u32)p[1]<<8) | ((u32)p[2]<<16) | ((u32)p[3]<<24));rawSize=((u32)(p+4)[0] | ((u32)(p+4)[1]<<8) | ((u32)(p+4)[2]<<16) | ((u32)(p+4)[3]<<24));p+=8;size=(((rawSize<<24)|((rawSize<<8)&0xFF0000)) | ((rawSize>>24)|((rawSize>>8)&0xFF00)));
  switch(tag) {
  case 0x4D4D4F43:
  if(!haveCommon) {
  if(size<18)return 0;
- raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16<<8)&0xFF00)|((raw16>>8)&0xFF));
- raw32=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=((((raw32<<8)&0xFF0000)|(raw32<<24)) | (((raw32>>8)&0xFF00)|(raw32>>24)));
- raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16<<8)&0xFF00)|((raw16>>8)&0xFF));
+ raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
+ raw32=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((raw32<<24)|((raw32<<8)&0xFF0000)) | ((raw32>>24)|((raw32>>8)&0xFF00)));
+ raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
  exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
- *arg1=(s32)(((mantissa<<8)&0xFF00)|((mantissa>>8)&0xFF))>>(0x400E - (((exponent<<8)&0xFF00)|((exponent>>8)&0xFF)));
+ *arg1=(s32)(((mantissa>>8)&0xFF)|((mantissa<<8)&0xFF00))>>(0x400E - (((exponent>>8)&0xFF)|((exponent<<8)&0xFF00)));
  haveCommon=1;
  if(haveSound)return (s32)result;
  }
  break;
  case 0x444E5353:
  if(!haveSound) {
- raw32=((u32)p[0] | ((u32)p[1]<<8) | ((u32)p[2]<<16) | ((u32)p[3]<<24));p+=4;result=p+((((raw32<<8)&0xFF0000)|(raw32<<24)) | (((raw32>>8)&0xFF00)|(raw32>>24)));haveSound=1;
+ raw32=((u32)p[0] | ((u32)p[1]<<8) | ((u32)p[2]<<16) | ((u32)p[3]<<24));p+=4;result=p+(((raw32<<24)|((raw32<<8)&0xFF0000)) | ((raw32>>24)|((raw32>>8)&0xFF00)));haveSound=1;
  if(haveCommon)return (s32)result;
  }
  break;
@@ -14591,6 +14591,8 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
     fn_8024E658(arg1);
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
@@ -14637,6 +14639,7 @@ M2C_FIELD(g,s32 *,0)++;
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+0x6C);
 }
+#pragma pop
 
 void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
@@ -18737,6 +18740,7 @@ void fn_8026C508(void *arg0,u8 *arg1,s32 *arg2) {
  s32 bits;
  u32 word,next;
  u32 flag,rate,high,middle,low;
+ u64 timestamp;
  u32 address=(u32)(arg1+4);
  p=(u32 *)(address&~3);
  bits=(address-(u32)p)*8;
@@ -18751,8 +18755,9 @@ if(bits>=17) { bits-=17; if(bits!=0) {word|=next>>(15-bits); low=word>>17; word=
 bits+=1; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=1;
 bits+=1; if(bits>=32) {bits-=32;word=next<<bits;next=*p++;} else word<<=1;
 if(bits>=10) { bits-=10; if(bits!=0) {word|=next>>(22-bits); rate=word>>10; word=next<<bits;} else {rate=word>>10;word=next;} next=*p++;} else {rate=word>>10;word<<=22;bits+=22;}
-M2C_FIELD(arg0,s32 *,0x20)=flag==0;
- M2C_FIELD(arg0,u64 *,0x18)=((u64)high<<30)|((u64)middle<<15)|low;
+timestamp=((u64)high<<30)|((u64)middle<<15)|low;
+ M2C_FIELD(arg0,s32 *,0x20)=flag==0;
+ M2C_FIELD(arg0,u64 *,0x18)=timestamp;
  M2C_FIELD(arg0,u32 *,0x24)=rate;
  *arg2=12;
 }
@@ -29528,7 +29533,8 @@ s32 fn_80289348(void *arg0, s32 arg1) {
     case 1:
         return -1;
     case 2: {
-        s32 c, a, b, r;
+        s32 c, a, b;
+        s32 r = 0;
         if (arg0 == NULL) {
             return -1;
         }
