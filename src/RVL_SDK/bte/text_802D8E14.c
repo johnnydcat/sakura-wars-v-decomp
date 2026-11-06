@@ -3563,17 +3563,17 @@ u8 status;
 u16 opcode;
 u8 *p;
 u8 *data;
-void *packet;
+u8 *packet;
 status=arg0[0];
-packet=0;
-data=0;
+packet=NULL;
+data=NULL;
 M2C_FIELD(lbl_804D89B0,u16*,0x80)=arg0[1];
 opcode=arg0[2]+(arg0[3]<<8);
 if(opcode!=0xc03 && opcode!=0xc35 && opcode!=0) {
 packet=fn_802D6360(lbl_804D89B0+0x70);
 if(packet!=0) {
 u16 queued;
-p=(u8*)packet+M2C_FIELD(packet,u16*,4);
+p=packet+M2C_FIELD(packet,u16*,4);
 data=p+10;
 queued=p[8]+(p[9]<<8);
 if(queued!=opcode) {
@@ -4684,6 +4684,33 @@ u8 fn_802EF1FC(u32 arg0) {
  } else p[0x10]=0;
  return 0;
 }
+
+#pragma global_optimizer off
+void fn_802EF2A0(void *arg0,u8 *arg1,s32 arg2) {
+extern u8 lbl_804DBB98[],lbl_8041D24C[];
+void fn_802F1544(void*,s32,u16,s32,s32);
+s32 fn_802F185C(u16);
+u8 *base=lbl_804DBB98;
+u8 index=(arg1-base)/52;
+u8 *p;
+if(arg2==0 && arg1[0x10]==6) {
+*(u16*)(arg1+0x1a)=0; arg1[0x10]=2;
+fn_802F1544(arg1+1,arg1[0x12],*(u16*)(arg1+0x14),0,0);
+fn_802F16D4(*(u16*)(arg1+0x14),base+0x344);
+return;
+}
+if(arg2!=0) {
+*(u16*)(arg1+0x1a)=15;
+p=lbl_804DBB98+index*52;
+if(lbl_804DBB98[0x401]>=4U) fn_802D8780((void*)0x1e0003,lbl_8041D24C);
+if(*(u16*)(p+0x14) || *(u16*)(p+0x16)) {
+p[0x10]=5;
+if(*(u16*)(p+0x16)) fn_802F185C(*(u16*)(p+0x16));
+if(*(u16*)(p+0x14)) fn_802F185C(*(u16*)(p+0x14));
+} else p[0x10]=0;
+}
+}
+#pragma global_optimizer reset
 
 #pragma scheduling 750
 u32 fn_802F0FBC(u32 arg0) {
