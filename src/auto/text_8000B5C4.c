@@ -462,6 +462,11 @@ static inline s32 SwapAngle_80031FD4(f32 v) {
     return fn_80381544(lbl_80571158 * v);
 }
 
+static inline u32 PackClampedColor8005268C(void *obj,f32 r,f32 g,f32 a,f32 b) {
+f32 fn_80053ED4(void *,f32,f32,f32); s32 fn_8038155C();
+extern const f32 lbl_805714E8,lbl_80571508;
+return (u8)fn_8038155C(fn_80053ED4(obj,lbl_80571508*r,lbl_805714E8,lbl_80571508)) | ((u8)fn_8038155C(fn_80053ED4(obj,lbl_80571508*g,lbl_805714E8,lbl_80571508))<<8) | (fn_8038155C(fn_80053ED4(obj,lbl_80571508*a,lbl_805714E8,lbl_80571508))<<24) | ((u8)fn_8038155C(fn_80053ED4(obj,lbl_80571508*b,lbl_805714E8,lbl_80571508))<<16);
+}
 static inline u32 PackColor8002EB20(f32 r,f32 g,f32 a,f32 b) {
 u8 fn_802158B4(f32);
 extern const f32 lbl_805710FC;
@@ -28390,7 +28395,7 @@ f32 fn_8005263C(f32 farg0, f32 farg1) {
 s32 fn_8005268C(void *arg0,f32 time) {
 f32 fn_80053ED4(void *,f32,f32,f32); s32 fn_8038155C();
 extern const f32 lbl_805714F8,lbl_80571508;
-void *owner,*track; f32 *prev,*next; s32 count,i; u32 color; f32 a,r,g,b,t;
+void *owner,*track; f32 *prev,*next; s32 count,i,offset; u32 color,part; f32 a,r,g,b,t;
 owner=M2C_FIELD(arg0,void**,0x2C); track=M2C_FIELD(owner,void**,0xA4);
 count=ABDA_SWAP32(M2C_FIELD(track,u32*,0));
 if(count==1 || M2C_FIELD(arg0,f32*,0xA4)<lbl_805714F8) {
@@ -28399,11 +28404,15 @@ a=fn_80053ED4(arg0,lbl_80571508*ReadSwapF32(prev+4),lbl_805714E8,lbl_80571508);
 r=fn_80053ED4(arg0,lbl_80571508*ReadSwapF32(prev+1),lbl_805714E8,lbl_80571508);
 g=fn_80053ED4(arg0,lbl_80571508*ReadSwapF32(prev+2),lbl_805714E8,lbl_80571508);
 b=fn_80053ED4(arg0,lbl_80571508*ReadSwapF32(prev+3),lbl_805714E8,lbl_80571508);
-color=((u8)fn_8038155C(b)<<16); color=(fn_8038155C(a)<<24)|color; color=((u8)fn_8038155C(g)<<8)|color; return (u8)fn_8038155C(r)|color;
+color=(u8)fn_8038155C(b)<<16;
+part=fn_8038155C(a)<<24; color=part|color;
+part=(u8)fn_8038155C(g)<<8; color=part|color;
+part=(u8)fn_8038155C(r); return part|color;
 }
-for(i=0;i<count-1;i++) {
+count--; offset=0;
+for(i=0;i<count;i++,offset+=4) {
 void **items=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),void**,0xA4),void***,4);
-void **pair=items+i;
+void **pair=(void **)((u8*)items+offset);
 next=M2C_FIELD(pair[1],f32**,4); prev=M2C_FIELD(pair[0],f32**,4);
 if(time<ReadSwapF32(next)) {
 t=time/ReadSwapF32(next);
@@ -28411,12 +28420,18 @@ a=lbl_80571508*(t*(ReadSwapF32(next+4)-ReadSwapF32(prev+4))+ReadSwapF32(prev+4))
 r=lbl_80571508*(t*(ReadSwapF32(next+1)-ReadSwapF32(prev+1))+ReadSwapF32(prev+1));
 g=lbl_80571508*(t*(ReadSwapF32(next+2)-ReadSwapF32(prev+2))+ReadSwapF32(prev+2));
 b=lbl_80571508*(t*(ReadSwapF32(next+3)-ReadSwapF32(prev+3))+ReadSwapF32(prev+3));
-color=((u8)fn_8038155C(fn_80053ED4(arg0,b,lbl_805714E8,lbl_80571508))<<16); color=(fn_8038155C(fn_80053ED4(arg0,a,lbl_805714E8,lbl_80571508))<<24)|color; color=((u8)fn_8038155C(fn_80053ED4(arg0,g,lbl_805714E8,lbl_80571508))<<8)|color; return (u8)fn_8038155C(fn_80053ED4(arg0,r,lbl_805714E8,lbl_80571508))|color;
+color=(u8)fn_8038155C(fn_80053ED4(arg0,b,lbl_805714E8,lbl_80571508))<<16;
+part=fn_8038155C(fn_80053ED4(arg0,a,lbl_805714E8,lbl_80571508))<<24; color=part|color;
+part=(u8)fn_8038155C(fn_80053ED4(arg0,g,lbl_805714E8,lbl_80571508))<<8; color=part|color;
+part=(u8)fn_8038155C(fn_80053ED4(arg0,r,lbl_805714E8,lbl_80571508)); return part|color;
 }
 time-=ReadSwapF32(next);
 }
 b=ReadSwapF32(next+3); a=ReadSwapF32(next+4); g=ReadSwapF32(next+2); r=ReadSwapF32(next+1);
-color=((u8)fn_8038155C(fn_80053ED4(arg0,lbl_80571508*b,lbl_805714E8,lbl_80571508))<<16); color=(fn_8038155C(fn_80053ED4(arg0,lbl_80571508*a,lbl_805714E8,lbl_80571508))<<24)|color; color=((u8)fn_8038155C(fn_80053ED4(arg0,lbl_80571508*g,lbl_805714E8,lbl_80571508))<<8)|color; return (u8)fn_8038155C(fn_80053ED4(arg0,lbl_80571508*r,lbl_805714E8,lbl_80571508))|color;
+color=(u8)fn_8038155C(fn_80053ED4(arg0,lbl_80571508*b,lbl_805714E8,lbl_80571508))<<16;
+part=fn_8038155C(fn_80053ED4(arg0,lbl_80571508*a,lbl_805714E8,lbl_80571508))<<24; color=part|color;
+part=(u8)fn_8038155C(fn_80053ED4(arg0,lbl_80571508*g,lbl_805714E8,lbl_80571508))<<8; color=part|color;
+part=(u8)fn_8038155C(fn_80053ED4(arg0,lbl_80571508*r,lbl_805714E8,lbl_80571508)); return part|color;
 }
 #pragma dont_inline on
 
