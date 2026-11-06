@@ -10309,13 +10309,8 @@ s32 __OSGetRTCFlags(s32 *arg0) {
     s32 EXISelect(M2C_UNK, M2C_UNK, M2C_UNK);
     s32 EXISync(M2C_UNK);
     M2C_UNK EXIUnlock(M2C_UNK);
-    s32 *out = arg0;
     s32 sp8;
-    s32 temp_r31;
-    s32 temp_r31_2;
-    s32 temp_r31_3;
-    s32 temp_r31_4;
-    s32 temp_r31_5;
+    s32 error;
 
     if (EXILock(0, 1, 0) == 0) {
         return 0;
@@ -10325,14 +10320,14 @@ s32 __OSGetRTCFlags(s32 *arg0) {
         return 0;
     }
     sp8 = 0x21000800;
-    temp_r31_2 = EXIImm(0, &sp8, 4, 1, 0) == 0;
-    temp_r31_3 = temp_r31_2 | (EXISync(0) == 0);
-    temp_r31_4 = temp_r31_3 | (EXIImm(0, &sp8, 4, 0, 0) == 0);
-    temp_r31_5 = temp_r31_4 | (EXISync(0) == 0);
-    temp_r31 = temp_r31_5 | (EXIDeselect(0) == 0);
+    error = EXIImm(0, &sp8, 4, 1, 0) == 0;
+    error |= (EXISync(0) == 0);
+    error |= (EXIImm(0, &sp8, 4, 0, 0) == 0);
+    error |= (EXISync(0) == 0);
+    error |= (EXIDeselect(0) == 0);
     EXIUnlock(0);
-    *out = sp8;
-    return temp_r31 == 0;
+    *arg0 = sp8;
+    return error == 0;
 }
 
 s32 __OSClearRTCFlags(void) {
