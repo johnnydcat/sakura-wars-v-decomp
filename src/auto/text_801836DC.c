@@ -768,6 +768,16 @@ typedef struct {
     s32 unkC;
     s32 type;
 } Variant;
+#pragma push
+#pragma dont_inline off
+static inline void VariantRelease(void **slot) {
+M2C_UNK fn_8037D0E8(void *,M2C_UNK);
+if(slot) {
+void *obj=*slot;
+if(obj && --M2C_FIELD(obj,s32*,8)==0) fn_8037D0E8(obj,0);
+}
+}
+#pragma pop
 
 
 void fn_801BE33C();
