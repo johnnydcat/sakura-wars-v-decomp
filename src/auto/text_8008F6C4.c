@@ -23,6 +23,39 @@ static inline const char *Variant_GetString(Variant *v) {
     return lbl_8056FC10;
 }
 
+static inline void String_AppendCStr(s32 *str, const char *s) {
+    s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+    s32 fn_803ACF1C(s32 *, s32, const char *);
+    s32 strlen(s32);
+    s32 len;
+    s32 cur;
+    if (s != NULL && *s != 0) {
+        len = strlen((s32) s);
+        cur = *str;
+        if (s != NULL && len > 0) {
+            if (cur == 0) {
+                cur = fn_803ACD98(str, (s32) s, len, 0);
+            } else {
+                cur = fn_803ACF1C(str, cur, s);
+            }
+        }
+        *str = cur;
+    }
+}
+
+static inline void String_Release(s32 *str) {
+    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+    void *obj = (void *) *str;
+    s32 count;
+    if (obj != NULL) {
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
+            fn_8037D0E8(obj, 0);
+        }
+    }
+}
+
 s32 fn_8008F6C4(const void *arg0) {
     typedef struct Entry {
         u8 c;
