@@ -3333,6 +3333,8 @@ static inline void SndSetVolume(void *mgr, u32 vol) {
 static inline void SndPlay(void *obj, s32 id, s32 ch) {
     fn_800B9CC8(obj, 0, 0, M2C_FIELD(obj, s32 *, 0x1C), M2C_FIELD(obj, s32 *, 0x20), id, ch);
 }
+#pragma push
+#pragma opt_common_subs off
 M2C_UNK fn_801684B0(void *arg0) {
     extern void *lbl_805709A0;
     u32 prev;
@@ -3357,6 +3359,7 @@ M2C_UNK fn_801684B0(void *arg0) {
         SndSetVolume(lbl_805709A0, prev);
     }
 }
+#pragma pop
 
 #pragma cplusplus off
 #pragma push
