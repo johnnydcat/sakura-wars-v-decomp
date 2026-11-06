@@ -1793,7 +1793,7 @@ return M2C_FIELD(arg0,s32*,0x88)&result;
 
 void fn_802F8C30(void) {
     u8 fn_802F10E4(s32, void *);
-    void fn_802F8CAC(void *, s32, s32, u8);
+    void fn_802F8CAC(void *, u16, s32, u8);
     void fn_802F8D38(void);
     void fn_802F8E3C(void);
     void fn_802F8F44(void);
@@ -1816,7 +1816,7 @@ void fn_802F8C30(void) {
     fn_802F10E4(3, lbl_804DC788 + 0x14);
 }
 
-void fn_802F8CAC(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
+void fn_802F8CAC(void *arg0, u16 arg1, s32 arg2, u8 arg3) {
     void fn_802F1544(void *, s32, u16, s32, s32);
     u8 *fn_802FCF40(void *, s32);
     M2C_UNK fn_802F9564(M2C_UNK, M2C_UNK, s16 *);
