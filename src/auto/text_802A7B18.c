@@ -714,15 +714,15 @@ s32 fn_802A8910(void *arg0) {
     return 1;
 }
 
-s32 fn_802A8950(void *arg0) {
-    M2C_UNK fn_802A8430(void *);
+s32 fn_802A8950(void *arg0,void *arg1,s32 arg2) {
+    M2C_UNK fn_802A8430(void *,void *,s32);
     s32 *p;
 
     p = (s32 *)arg0;
     if (p[1] == 0) {
         return 0;
     }
-    fn_802A8430(p + 1);
+    fn_802A8430(p + 1,arg1,arg2);
     return 1;
 }
 
