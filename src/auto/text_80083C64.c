@@ -269,25 +269,20 @@ void fn_80084190(void *arg0) {
 }
 
 s32 fn_80084218(void *arg0) {
-    void *fn_800AEC00(s32, s32, M2C_UNK);
-    M2C_UNK fn_800B6BC4(void *, s32);
-    void *obj;
-    void *ret;
-
-    if (!(M2C_FIELD(arg0, s32 *, 4) & 0x8000)) {
-        return 0;
-    }
-    obj = M2C_FIELD(arg0, void **, 0xB8);
-    if (obj != NULL) {
-        if (obj != NULL) {
-            M2C_FIELD(M2C_FIELD(obj, void **, 0x10), M2C_UNK (**)(void *, M2C_UNK), 8)(obj, 1);
-        }
-        M2C_FIELD(arg0, void **, 0xB8) = NULL;
-    }
-    ret = fn_800AEC00(M2C_FIELD(arg0, s32 *, 0xB4), M2C_FIELD(arg0, s32 *, 0xC0), 0);
-    M2C_FIELD(arg0, void **, 0xB8) = ret;
-    fn_800B6BC4(ret, M2C_FIELD(arg0, s32 *, 0xA8));
-    return 1;
+void *fn_800AEC00(s32, s32, M2C_UNK);
+M2C_UNK fn_800B6BC4(void *, s32);
+void *obj;
+void *ret;
+if (!(M2C_FIELD(arg0,s32*,4)&0x8000)) return 0;
+obj=M2C_FIELD(arg0,void**,0xB8);
+if(obj != NULL) {
+DeleteChild83D58(obj);
+M2C_FIELD(arg0,void**,0xB8)=NULL;
+}
+ret=fn_800AEC00(M2C_FIELD(arg0,s32*,0xB4),M2C_FIELD(arg0,s32*,0xC0),0);
+M2C_FIELD(arg0,void**,0xB8)=ret;
+fn_800B6BC4(ret,M2C_FIELD(arg0,s32*,0xA8));
+return 1;
 }
 
 #pragma push
