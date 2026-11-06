@@ -2660,7 +2660,7 @@ void fn_802C7420(s32 chan, s32 result) {
 
 void fn_802C89F0(s32 chan, s32 result, s32 index) {
 M2C_UNK memcpy(void *, void *, s32);
-u8 *p=lbl_804A6CD0[chan]; u8 *data=*(u8**)(p+0x974); u32 sum=0; s32 i;
+u8 *p=lbl_804A6CD0[chan]; u8 *data=*(u8**)(p+0x974); s32 i; u32 sum=0;
 if(result==0) {
 for(i=0;i<47;i++) sum+=data[i];
 if(data[47]==(u8)(sum+0x55)) {memcpy(p,data,0x38); ((s32*)(p+0x38))[(u8)index]=0;}
