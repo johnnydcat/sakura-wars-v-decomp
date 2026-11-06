@@ -668,9 +668,11 @@ return 1;
 #pragma global_optimizer on
 s32 fn_802A8430(void *arg0,void *arg1,s32 arg2){
 u8 *fn_802AFB70(u8,s32,void*);
-u8 *base=((BankReaderHeader*)arg0)->data;
-u8 *p=fn_802AFB70(base[0x10],M2C_FIELD(base,s32*,0x14),base+8);
+u8 *base;
+u8 *p;
 s32 count,i;
+base=((BankReaderHeader*)arg0)->data;
+p=fn_802AFB70(base[0x10],M2C_FIELD(base,s32*,0x14),base+8);
 if(arg2>=p[0])return 0;
 switch(p[1]){
 case 0:
@@ -1191,7 +1193,7 @@ M2C_FIELD(arg0,s32*,2852)=0;
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline on
-#pragma global_optimizer off
+#pragma optimization_level 3
 extern "C" s32 fn_802A99C0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
