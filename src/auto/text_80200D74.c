@@ -1373,47 +1373,42 @@ f32 fn_80203544(void *arg0, void *arg1, void *arg2) {
 
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_80203600(void *arg0, s32 arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     void fn_80203324(s32);
     u8 sp8[0x1B8];
-    s32 n;
-    s32 m;
     s32 pos;
+    s32 hi, lo;
 
     pos = M2C_FIELD(arg0, s32 *, 0x1138) + arg1;
-    if (pos > M2C_FIELD(arg0, s32 *, 0x1154)) {
-        pos = M2C_FIELD(arg0, s32 *, 0x1154);
-    }
-    if (pos < M2C_FIELD(arg0, s32 *, 0x1150)) {
-        pos = M2C_FIELD(arg0, s32 *, 0x1150);
-    }
+    hi = M2C_FIELD(arg0, s32 *, 0x1154);
+    lo = M2C_FIELD(arg0, s32 *, 0x1150);
+    if (pos > hi) pos = hi;
+    if (pos < lo) pos = lo;
     M2C_FIELD(arg0, s32 *, 0x1138) = pos;
     if (arg1 < 0) {
-        n = -arg1;
-        m = 0xB - n;
-        fn_8037EDD0(sp8, (u8 *) arg0 + m * 0x28 + 0xA4, n * 0x28);
-        fn_8037EDD0((u8 *) arg0 + n * 0x28 + 0xA4, (u8 *) arg0 + 0xA4, m * 0x28);
-        fn_8037EDD0((u8 *) arg0 + 0xA4, sp8, n * 0x28);
-        {
-            s32 i;
-            for (i = 0; i < n; i++) {
-                fn_802029FC((s32) arg0, i);
-            }
+        s32 size, m, i;
+        arg1 = -arg1;
+        m = 11 - arg1;
+        size = arg1 * 0x28;
+        fn_8037EDD0(sp8, (u8 *) arg0 + m * 0x28 + 0xA4, size);
+        fn_8037EDD0((u8 *) arg0 + size + 0xA4, (u8 *) arg0 + 0xA4, m * 0x28);
+        fn_8037EDD0((u8 *) arg0 + 0xA4, sp8, size);
+        for (i = 0; i < arg1; i++) {
+            fn_802029FC((s32) arg0, i);
         }
         fn_80203324((s32) arg0);
-        return;
-    }
-    if (arg1 > 0) {
-        m = 0xB - arg1;
-        fn_8037EDD0(sp8, (u8 *) arg0 + 0xA4, arg1 * 0x28);
+    } else if (arg1 > 0) {
+        s32 size, m, i;
+        size = arg1 * 0x28;
+        fn_8037EDD0(sp8, (u8 *) arg0 + 0xA4, size);
+        m = 11 - arg1;
         fn_8037EDD0((u8 *) arg0 + 0xA4, (u8 *) arg0 + arg1 * 0x28 + 0xA4, m * 0x28);
-        fn_8037EDD0((u8 *) arg0 + m * 0x28 + 0xA4, sp8, arg1 * 0x28);
-        {
-            s32 i;
-            for (i = 0; i < arg1; i++) {
-                fn_802029FC((s32) arg0, m + i);
-            }
+        fn_8037EDD0((u8 *) arg0 + m * 0x28 + 0xA4, sp8, size);
+        for (i = 0; i < arg1; i++) {
+            fn_802029FC((s32) arg0, m);
+            m++;
         }
         fn_80203324((s32) arg0);
     }
