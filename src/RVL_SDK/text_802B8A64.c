@@ -229,18 +229,19 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data on
-static u8 lbl_804AA480[1872]={0};
-static u8 lbl_804AABD0[264]={0};
-static u8 lbl_804AACD8[96]={0};
-static u8 lbl_804AAD38[1128]={0};
-static u8 lbl_804AB1A0[160]={0};
-static s32 lbl_804AB240[16]={0};
-static u8 lbl_804AB280[140]={0};
-static u8 lbl_804AB30C[212]={0};
-static u8 lbl_804AB3E0[4096]={0};
-static u8 lbl_804AC3E0[520]={0};
-static u16 lbl_804AC5E8[16]={0};
-static u16 lbl_804AC608[16]={0};
+#pragma section data_type ".wud.data" ".bss"
+__declspec(section ".wud.data") static u8 lbl_804AA480[1872]={0};
+__declspec(section ".wud.data") static u8 lbl_804AABD0[264]={0};
+__declspec(section ".wud.data") static u8 lbl_804AACD8[96]={0};
+__declspec(section ".wud.data") static u8 lbl_804AAD38[1128]={0};
+__declspec(section ".wud.data") static u8 lbl_804AB1A0[160]={0};
+__declspec(section ".wud.data") static s32 lbl_804AB240[16]={0};
+__declspec(section ".wud.data") static u8 lbl_804AB280[140]={0};
+__declspec(section ".wud.data") static u8 lbl_804AB30C[212]={0};
+__declspec(section ".wud.data") static u8 lbl_804AB3E0[4096]={0};
+__declspec(section ".wud.data") static u8 lbl_804AC3E0[520]={0};
+__declspec(section ".wud.data") static u16 lbl_804AC5E8[16]={0};
+__declspec(section ".wud.data") static u16 lbl_804AC608[16]={0};
 #pragma pop
 static inline s32 WudBusy802CFE00(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
