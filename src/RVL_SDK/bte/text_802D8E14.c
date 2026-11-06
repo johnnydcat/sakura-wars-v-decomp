@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041BFCC[],lbl_8041C01C[];
 static inline u8 *BteWriteUuidList(u8 *p,u16 count,u16 *values) {
  u16 i;
  for(i=0;i<count;i++) {
@@ -1529,7 +1530,7 @@ void fn_802DC8C8(u8 *arg0) {
  u8 sp8;
  u8 *p;
  u8 *q;
- u32 i;
+ s32 i;
  sp8=6;
  fn_802EE83C();
  memset(lbl_804D8CA8,0,0x230);
