@@ -3596,15 +3596,14 @@ if(f){p[0x76]|=0x10;memcpy(p+0x25,(void*)f,0x10);}
 return 1;
 }
 #pragma push
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 u8 fn_802E0BAC(s32 arg0) {
     s32 fn_8021864C(void *, void *, s32);
     s32 fn_802E26BC(s32, s32);
     s32 i;
     u8 *p = lbl_804D8ED8 + 0x1F30;
     for (i = 0; i < 16; i++, p += 0x88) {
-        if (!(p[0x76] & 0x80) || fn_8021864C(p + 0x1C, (void *)arg0, 6) != 0) continue;
-        goto found;
+        if ((p[0x76] & 0x80) && fn_8021864C(p + 0x1C, (void *)arg0, 6) == 0) goto found;
     }
     p = NULL;
 found:
@@ -5453,6 +5452,8 @@ return 1;
 }
 #pragma global_optimizer reset
 
+#pragma push
+#pragma opt_propagation off
 void fn_802E505C(s32 arg0) {
     u8 state = lbl_804D8ED8[0x564];
     u8 *p;
@@ -5463,7 +5464,7 @@ void fn_802E505C(s32 arg0) {
     p = lbl_804D8ED8 + state * 0x22;
     if (arg0 == 0) {
         status = 4;
-        p[0x4EC] = 4U;
+        p[0x4EC] = 4;
     } else {
         status = 5;
     }
@@ -5477,9 +5478,7 @@ void fn_802E505C(s32 arg0) {
     }
     lbl_804D8ED8[0x564] = 4;
 }
-
-#pragma push
-#pragma global_optimizer off
+#pragma pop
 void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
  s32 fn_802E6084(void);
  s32 fn_802EBFD8(s32,u16);
@@ -13824,12 +13823,12 @@ void fn_802FB778(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802FBFF0(s32, s32, s32, s32);
     M2C_UNK fn_802FD1EC(void *, s32);
     void *p = fn_802F88B0();
-    u32 state;
 
     if (M2C_FIELD(p, u8 *, 2) == 2) {
-        state = (u32) M2C_FIELD(p, u8 *, 0x68);
-        switch (state) {
-        case 4U:
+        switch ((u32) M2C_FIELD(p, u8 *, 0x68)) {
+        default:
+            break;
+        case 4:
             M2C_FIELD(p, u8 *, 0x69) |= 0x10;
             fn_802FBFF0(arg0, arg1, 1, arg2);
             fn_802FD1EC(p, 0x3C);
@@ -14105,8 +14104,7 @@ s32 fn_802FC0A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #pragma push
 #pragma optimization_level 4
-#pragma scheduling on
-#pragma global_optimizer on
+#pragma scheduling 750
 void fn_802FC1BC(void *arg0,s32 arg1,void *arg2) {
 void fn_802FBB48(void*,s32,void*);
 u32 offset=M2C_FIELD(arg2,u16 *,4);
@@ -14116,8 +14114,7 @@ u8 *dst,*p;
 if(offset<16) {
 src=(u8*)arg2+8+offset+M2C_FIELD(arg2,u16 *,2)-1;
 dst=(u8*)arg2+8+16+M2C_FIELD(arg2,u16 *,2)-1;
-i=0;
-while(i<M2C_FIELD(arg2,u16 *,2)) { i++; *dst--=*src--; }
+for(i=0;i<M2C_FIELD(arg2,u16 *,2);i++) *dst--=*src--;
 M2C_FIELD(arg2,u16 *,4)=16;
 }
 M2C_FIELD(arg2,u16 *,4)-=2;
