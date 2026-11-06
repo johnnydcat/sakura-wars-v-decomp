@@ -364,35 +364,25 @@ void fn_80214E88(void) {
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
 }
 
+#pragma global_optimizer off
 s32 fn_80214F44(s32 arg0, void *arg1, s32 arg2) {
-    u32 data;
-    s32 cmd;
-    s32 err;
-
-    cmd = arg0;
-    data = 0;
-    *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
-    err = fn_80214BA0(&cmd, 4, 1) == 0;
-    while (*(volatile u32 *)0xCD006834 & 1) {
-    }
-    err |= fn_80214BA0(&data, 4, 0) == 0;
-    while (*(volatile u32 *)0xCD006834 & 1) {
-    }
-    *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
-    switch (arg2) {
-    case 1:
-        *(u8 *) arg1 = data >> 24;
-        break;
-    case 2:
-        *(u16 *) arg1 = (data >> 24) | ((data >> 8) & 0xFF00);
-        break;
-    default:
-        *(u32 *) arg1 = ((data << 24) | ((data << 8) & 0xFF0000)) | ((data >> 24) | ((data >> 8) & 0xFF00));
-        break;
-    }
-    return err == 0;
+ s32 err; u32 data; s32 cmd;
+ cmd=arg0; data=0;
+ *(volatile u32*)0xCD006828=(*(volatile u32*)0xCD006828&0x405)|0xC0;
+ err=fn_80214BA0(&cmd,4,1)==0;
+ while(*(volatile u32*)0xCD006834&1) {}
+ err |= fn_80214BA0(&data,4,0)==0;
+ while(*(volatile u32*)0xCD006834&1) {}
+ *(volatile u32*)0xCD006828=*(volatile u32*)0xCD006828&0x405;
+ switch(arg2) {
+ case 1: *(u8*)arg1=data>>24; break;
+ case 2: *(u16*)arg1=(data>>24)|((data>>8)&0xFF00); break;
+ default: *(u32*)arg1=((data<<24)|((data<<8)&0xFF0000))|((data>>24)|((data>>8)&0xFF00)); break;
+ }
+ return err==0;
 }
-
+#pragma global_optimizer reset
+#pragma global_optimizer off
 s32 fn_80215068(s32 arg0, s32 *arg1, s32 arg2) {
     s32 ret;
     s32 err;
@@ -425,6 +415,7 @@ s32 fn_80215068(s32 arg0, s32 *arg1, s32 arg2) {
     *(volatile u32 *)0xCD006828 = val & 0x405;
     return ret == 0;
 }
+#pragma global_optimizer reset
 
 s32 fn_8021516C(u32 arg0, s32 *arg1, s32 arg2) {
     s32 data;
