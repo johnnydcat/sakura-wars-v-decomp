@@ -514,6 +514,14 @@ static inline void ScaleVec3_8005B788(f32 *p, f32 scale, f32 x, f32 y, f32 z) {
     p[2] = z * scale;
 }
 
+static inline u32 SwapU32i_800299FC(u32 x) {
+    u32 n = x << 24;
+    n = __rlwimi(n, x, 8, 8, 15);
+    n = __rlwimi(n, x, 24, 16, 23);
+    n = __rlwimi(n, x, 8, 24, 31);
+    return n;
+}
+
 static inline u32 SwapU32_80048E44(u32 x) {
     return ABDA_SWAP32(x);
 }
