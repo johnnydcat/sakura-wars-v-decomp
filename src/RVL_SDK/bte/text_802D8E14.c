@@ -832,6 +832,10 @@ void fn_802D9B34(void *arg0) {
  if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);fn_802D92C0((p[14]=0,M2C_FIELD(p,u16*,0)=0x204,(s32)p));}
  }
 }
+#pragma pop
+#pragma push
+#pragma dont_inline on
+#pragma scheduling reset
 
 void fn_802D9C48(u8 *arg0) {
     u8 *fn_802E369C(void);
