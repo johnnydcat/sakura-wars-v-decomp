@@ -1491,6 +1491,8 @@ void fn_802DD914(s32 arg0) {
  M2C_FIELD(lbl_804D8CA8, void (**)(s32,s32),0x224)(10,arg0);
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802DDA94(void) {
  void *fn_802F69F8(s32,s32);
  M2C_UNK memset(void *,s32,s32);
@@ -1506,7 +1508,7 @@ void fn_802DDA94(void) {
  offset=count*6;
  out=(u8*)data+offset;
  out[6]=id;
- link=((void *(*)(s32,s32,s32))fn_802F69F8)(0,M2C_FIELD(b+id*0x34,u16 *,0x16),offset);
+ link=fn_802F69F8(0,M2C_FIELD(b+id*0x34,u16 *,0x16));
  if(link) {
  channel=M2C_FIELD(link,u8 **,0x10);
  if(channel && channel[0]) {
@@ -1520,8 +1522,9 @@ void fn_802DDA94(void) {
  data[0]=M2C_FIELD(lbl_804DBFA0,u16 *,4);
  data[1]=M2C_FIELD(lbl_804DBFA0,u16 *,2);
  data[2]=count;
- M2C_FIELD(lbl_804D8CA8,void (**)(s32,void *,u16,u16),0x224)(15,data,data[1],data[0]);
+ M2C_FIELD(lbl_804D8CA8,void (**)(s32,void *),0x224)(15,data);
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
@@ -1919,6 +1922,7 @@ M2C_UNK fn_802D8E00(void *);
 extern u8 lbl_8041B98C[];
 void *memcpy(void *,const void *,unsigned long);
 u8 result[9];
+u8 status;
 void (*callback)(void *);
 u8 *p=lbl_804D8ED8+0x34;
 u16 handle;
@@ -1927,11 +1931,12 @@ callback=M2C_FIELD(lbl_804D8ED8,void (**)(void *),0x5E0);
 fn_802D8E00(lbl_804D8ED8+0x5C8);
 M2C_FIELD(lbl_804D8ED8,void (**)(void *),0x5E0)=0;
 if(callback){
-result[1]=arg0[0];
-if(result[1]==0){
+status=arg0[0];
+result[1]=status;
+if(status==0){
 result[0]=0;
-result[2]=arg0[3];
 handle=arg0[1]+(arg0[2]<<8);
+result[2]=arg0[3];
 if(lbl_804D8ED8[0x27C0]>=4)((void (*)(u32,void *,s32))fn_802D87C0)(0xD0003,lbl_8041B98C,(s8)result[2]);
 for(i=0;i<4;i++,p+=0x11C){
 if(p[0x119] && handle==M2C_FIELD(p,u16 *,0)){memcpy(result+3,p+8,6);break;}
