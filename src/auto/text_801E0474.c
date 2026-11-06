@@ -539,28 +539,23 @@ void fn_801E124C(void *arg0) {
 void fn_801E1258(void *arg0, s32 arg1) {
     u32 inactive;
 
-    if (fn_801E0EEC(arg0) != 0) {
-        inactive = M2C_FIELD(arg0, s32 *, 0xB4) == 0;
-        if (inactive != 1) {
-            goto update;
-        }
+    if (fn_801E0EEC(arg0) == 0 || (inactive = M2C_FIELD(arg0, s32 *, 0xB4) == 0, inactive == 1)) {
         return;
-update:
-        switch (arg1) {
-        case 0:
-            M2C_FIELD(arg0, s32 *, 0xE8) |= 0x10;
-            break;
-        case 1:
-            M2C_FIELD(arg0, s32 *, 0xE8) &= ~0x10;
-            break;
-        case 2:
-            M2C_FIELD(arg0, s32 *, 0xE8) &= ~0x10;
-            M2C_FIELD(arg0, f32 *, 0xF4) = -100.0f;
-            M2C_FIELD(arg0, f32 *, 0xF8) = 15.0f;
-            M2C_FIELD(arg0, f32 *, 0xFC) = 0.0f;
-            M2C_FIELD(arg0, f32 *, 0x100) = 1.0f;
-            break;
-        }
+    }
+    switch (arg1) {
+    case 0:
+        M2C_FIELD(arg0, s32 *, 0xE8) |= 0x10;
+        break;
+    case 1:
+        M2C_FIELD(arg0, s32 *, 0xE8) &= ~0x10;
+        break;
+    case 2:
+        M2C_FIELD(arg0, s32 *, 0xE8) &= ~0x10;
+        M2C_FIELD(arg0, f32 *, 0xF4) = -100.0f;
+        M2C_FIELD(arg0, f32 *, 0xF8) = 15.0f;
+        M2C_FIELD(arg0, f32 *, 0xFC) = 0.0f;
+        M2C_FIELD(arg0, f32 *, 0x100) = 1.0f;
+        break;
     }
 }
 #pragma dont_inline reset
