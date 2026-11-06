@@ -52,6 +52,12 @@ static inline f32 FrameStep_801D7708(void) {
     return (f32) lbl_8043B210[0] * M2C_FIELD(lbl_8043B210, f32 *, 0x44);
 }
 
+typedef struct Table801D76C8 {
+    s32 first[7];
+    s32 second[7];
+    s32 third[8];
+} Table801D76C8;
+
 typedef struct Config801D76C8 {
     s32 count;
     void *first;
@@ -300,19 +306,17 @@ void *fn_801D7408(void *arg0, s32 arg1) {
 
 void fn_801D7474(void *arg0) {
     extern f32 lbl_80573BE0;
-    f32 temp_f0;
-    s32 temp_r4;
-    u32 temp_r0;
+    u8 *p = arg0;
+    u32 flags = *(u32 *) (p + 4);
+    s32 zero = 0;
+    f32 f = lbl_80573BE0;
 
-    temp_r4 = 0;
-    temp_r0 = M2C_FIELD(arg0, u32 *, 4);
-    temp_f0 = lbl_80573BE0;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_r4;
-    M2C_FIELD(arg0, f32 *, 0x38) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = temp_f0;
-    M2C_FIELD(arg0, s32 *, 0x40) = temp_r4;
-    M2C_FIELD(arg0, f32 *, 0x44) = temp_f0;
-    M2C_FIELD(arg0, u32 *, 4) = temp_r0 & 0xFFFF0000;
+    *(s32 *) (p + 0x34) = zero;
+    *(f32 *) (p + 0x38) = f;
+    *(f32 *) (p + 0x3C) = f;
+    *(s32 *) (p + 0x40) = zero;
+    *(f32 *) (p + 0x44) = f;
+    *(u32 *) (p + 4) = flags & 0xFFFF0000;
 }
 
 #pragma cplusplus on
@@ -383,18 +387,20 @@ s32 fn_801D7628(void *arg0, s32 arg1, void *arg2) {
 }
 #pragma dont_inline reset
 
+#pragma global_optimizer off
 void fn_801D76C8(void *arg0) {
-    extern M2C_UNK lbl_803C5058[];
-    extern f32 lbl_80573BF8;
-
-    M2C_FIELD(arg0, s32 *, 0x48) = 7;
-    M2C_FIELD(arg0, void **, 0x4C) = &lbl_803C5058[0];
-    M2C_FIELD(arg0, void **, 0x50) = &lbl_803C5058[7];
-    M2C_FIELD(arg0, s32 *, 0x54) = 0xC0222D34;
-    M2C_FIELD(arg0, void **, 0x58) = &lbl_803C5058[14];
-    M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80573BF8;
+extern M2C_UNK lbl_803C5058[];
+extern f32 lbl_80573BF8;
+f32 scale=lbl_80573BF8;
+Config801D76C8 *config=(Config801D76C8*)((u8*)arg0+0x48);
+config->count=7;
+config->first=&lbl_803C5058[0];
+config->second=&lbl_803C5058[7];
+config->color=0xC0222D34;
+config->third=&lbl_803C5058[14];
+config->scale=scale;
 }
-
+#pragma global_optimizer reset
 void fn_801D7708(void *arg0) {
     extern f32 lbl_80573BE0;
     f32 z;
