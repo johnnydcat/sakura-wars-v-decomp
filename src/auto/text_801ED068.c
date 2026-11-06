@@ -1,8 +1,10 @@
 /* Functions from 0x801ED068 to 0x801EDDF0, found by decomp-toolkit. */
 #include "common.h"
 typedef struct DebugMenuChoices { u8 first[0x30], second[0x58], third[0x18], fourth[0x1B0], fifth[0x70]; } DebugMenuChoices;
+#pragma force_active on
 static u8 lbl_8044B898[0x30];
 static u8 debugChoicesSecond[0x58];
+#pragma force_active reset
 static u8 debugChoicesThird[0x18];
 static u8 debugChoicesFourth[0x1B0];
 static u8 debugChoicesFifth[0x70];
