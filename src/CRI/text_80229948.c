@@ -1,5 +1,16 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline s32 CriFindStream72210(void *p, s32 first, s32 last, s32 *present) {
+ s32 fn_802829DC(void *, s32, s32 *);
+ s32 id;
+ for (id=first;id<=last;id++) {
+  if (fn_802829DC(p,(u8)id,present) && *present) return id;
+ }
+ return 0;
+}
+#pragma pop
 extern u16 lbl_80412208[];
 extern void (*lbl_804536B8)(void*,s32,s32,s32);
 typedef struct CriBackendEntryE338 { u8 *backend; s8 name[12]; } CriBackendEntryE338;
@@ -26387,7 +26398,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     u8 *ctx = (u8 *)arg0 + 0x27F8;
     s32 w, h, sizeA;
     s32 W, H, sizeB;
-    s32 count, buf, total, acc, n, i, m;
+    s32 count, buf, total, n, i, m;
     void *out;
 
     w = (M2C_FIELD(arg0, s32 *, 0x2788) + 15) / 16 * 16;
@@ -26406,12 +26417,11 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         n = count;
     } else {
         total = count * sizeA;
-        acc = sizeB;
-        for (n = 0; n < 16; n++) {
-            if (acc > total) {
+        for (n = 1; n <= 16; n++) {
+            if (n * sizeB > total) {
+                n--;
                 break;
             }
-            acc += sizeB;
         }
         if (n < count) {
             return fn_80272BE8((s32)arg0, 0xFF000F17);
@@ -26419,7 +26429,7 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(arg0, s32 *, 0x27A4) = M2C_FIELD(arg0, s32 *, 0x2790);
         M2C_FIELD(arg0, s32 *, 0x27A8) = M2C_FIELD(arg0, s32 *, 0x2790) + sizeB;
         for (i = 0; i < n; i++) {
-            M2C_FIELD(arg0, s32 *, 0x27AC + i * 4) = buf + i * sizeB;
+            ((s32 *)((u8 *)arg0 + 0x27AC))[i] = buf + i * sizeB;
         }
     }
     M2C_FIELD(out, s16 *, 0xD6) = (W + 31) / 32 * 32;
