@@ -24741,12 +24741,12 @@ return 0;
 #pragma global_optimizer off
 s32 fn_801D0330(void *arg0, void *arg1, void *arg2, f32 *arg3, f32 *arg4) {
 extern f32 lbl_8056F54C, lbl_8056F550;
-extern f32 lbl_805739EC,lbl_805739F0,lbl_805739F4,lbl_805739F8,lbl_805739FC,lbl_80573A00,lbl_80573A04;
+extern f32 lbl_805739EC,lbl_805739F0,lbl_805739F8,lbl_805739FC,lbl_80573A00,lbl_80573A04;
+extern const f32 lbl_805739F4;
 s32 fn_801D0C5C(void *);
 void fn_801CFFB0(void *,s32,f32);
 Vec4Copy points[2];
 f32 scale, factor;
-f32 baseY, baseX;
 void *obj;
 void *node;
 void *size;
@@ -24758,12 +24758,10 @@ if(M2C_FIELD(obj,s32*,0x9C)==0) scale=lbl_8056F54C/(M2C_FIELD(arg1,f32*,12)-M2C_
 else scale=lbl_8056F550/(M2C_FIELD(arg1,f32*,12)-M2C_FIELD(arg2,f32*,8));
 factor=lbl_805739EC/(M2C_FIELD(arg1,f32*,12)-M2C_FIELD(arg2,f32*,8));
 node=M2C_FIELD(obj,void**,0xB8);
-baseX=lbl_805739F0-M2C_FIELD(arg1,f32*,4);
-baseY=lbl_805739F4;
-M2C_FIELD(node,f32*,172)=baseX;
+M2C_FIELD(node,f32*,172)=lbl_805739F0-M2C_FIELD(arg1,f32*,4);
 flags=M2C_FIELD(node,u32*,0xF0)|0x80000000;
 M2C_FIELD(node,u32*,0xF0)=flags;
-M2C_FIELD(node,f32*,176)=baseY-M2C_FIELD(arg1,f32*,8);
+M2C_FIELD(node,f32*,176)=lbl_805739F4-M2C_FIELD(arg1,f32*,8);
 M2C_FIELD(node,u32*,0xF0)=flags;
 M2C_FIELD(node,f32*,156)=M2C_FIELD(arg2,f32*,0)*factor+M2C_FIELD(arg1,f32*,4);
 M2C_FIELD(node,u32*,0xF0)=flags;
