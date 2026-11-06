@@ -2708,6 +2708,23 @@ lbl_805703DC=0;
 OSClearContext(context);OSSetCurrentContext(arg1);
 }
 
+s32 fn_802D3A00(void *arg0,void *arg1) {
+ void OSPanic(const char*,s32,const char*,...);
+ void *table;
+ s32 count;
+ if(M2C_FIELD(arg0,u32*,0)!=0x55AA382D) OSPanic(lbl_8056F690,0x4A,lbl_8041A5E0);
+ M2C_FIELD(arg1,void**,0)=arg0;
+ table=(u8*)arg0+M2C_FIELD(arg0,s32*,4);
+ M2C_FIELD(arg1,void**,4)=table;
+ M2C_FIELD(arg1,void**,8)=(u8*)arg0+M2C_FIELD(arg0,s32*,0xC);
+ count=M2C_FIELD(table,s32*,8);
+ M2C_FIELD(arg1,s32*,0xC)=count;
+ M2C_FIELD(arg1,void**,0x10)=(u8*)table+count*12;
+ M2C_FIELD(arg1,s32*,0x14)=M2C_FIELD(arg0,s32*,8);
+ M2C_FIELD(arg1,s32*,0x18)=0;
+ return 1;
+}
+
 #pragma push
 #pragma auto_inline off
 s32 fn_802D41F0(void *arg0) {
