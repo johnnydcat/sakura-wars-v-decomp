@@ -792,7 +792,7 @@ s32 fn_80303CE0(s32 arg0, void *arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma inline_depth(3)
-u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
+static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
 extern FSTEntry *FstStart_80570490;
 extern char *FstStringStart_8057048C;
 char *name;
@@ -6208,15 +6208,15 @@ void GXSetGPFifo(void *arg0) {
 
  reg=M2C_FIELD(gx,u32*,8)&~1;
  M2C_FIELD(gx,u32*,8)=reg;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ M2C_FIELD(__cpReg,u16*,2)=M2C_FIELD(gx,u32*,8);
  reg=M2C_FIELD(gx,u32*,8)&~12;
  M2C_FIELD(gx,u32*,8)=reg;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ M2C_FIELD(__cpReg,u16*,2)=M2C_FIELD(gx,u32*,8);
  if(!arg0) {
  lbl_805705E9=0; lbl_80570600=0;
  reg=M2C_FIELD(gx,u32*,8)&~16;
  M2C_FIELD(gx,u32*,8)=reg;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ M2C_FIELD(__cpReg,u16*,2)=M2C_FIELD(gx,u32*,8);
  lbl_804E6A60[0x21]=0; lbl_804E6A60[0x22]=0;
  OSRestoreInterrupts(enabled); return;
  }
@@ -6238,43 +6238,43 @@ void GXSetGPFifo(void *arg0) {
  ((GXFifoInfo*)lbl_804E6A60)->count=count;
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
  ((GXFifoInfo*)lbl_804E6A60)->base=base;
- M2C_FIELD(__cpReg,volatile u16*,0x20)=((GXFifoInfo*)lbl_804E6A60)->base;
- M2C_FIELD(__cpReg,volatile u16*,0x24)=((GXFifoInfo*)lbl_804E6A60)->end;
- M2C_FIELD(__cpReg,volatile u16*,0x30)=((GXFifoInfo*)lbl_804E6A60)->count;
- M2C_FIELD(__cpReg,volatile u16*,0x34)=((GXFifoInfo*)lbl_804E6A60)->write;
- M2C_FIELD(__cpReg,volatile u16*,0x38)=((GXFifoInfo*)lbl_804E6A60)->read;
- M2C_FIELD(__cpReg,volatile u16*,0x28)=((GXFifoInfo*)lbl_804E6A60)->high;
- M2C_FIELD(__cpReg,volatile u16*,0x2C)=((GXFifoInfo*)lbl_804E6A60)->low;
- M2C_FIELD(__cpReg,volatile u16*,0x22)=(((GXFifoInfo*)lbl_804E6A60)->base>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x26)=(((GXFifoInfo*)lbl_804E6A60)->end>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x32)=(s32)((GXFifoInfo*)lbl_804E6A60)->count>>16;
- M2C_FIELD(__cpReg,volatile u16*,0x36)=(((GXFifoInfo*)lbl_804E6A60)->write>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x3A)=(((GXFifoInfo*)lbl_804E6A60)->read>>16)&0x3FFF;
- M2C_FIELD(__cpReg,volatile u16*,0x2A)=((GXFifoInfo*)lbl_804E6A60)->high>>16;
- M2C_FIELD(__cpReg,volatile u16*,0x2E)=((GXFifoInfo*)lbl_804E6A60)->low>>16;
+ M2C_FIELD(__cpReg,u16*,0x20)=((GXFifoInfo*)lbl_804E6A60)->base;
+ M2C_FIELD(__cpReg,u16*,0x24)=((GXFifoInfo*)lbl_804E6A60)->end;
+ M2C_FIELD(__cpReg,u16*,0x30)=((GXFifoInfo*)lbl_804E6A60)->count;
+ M2C_FIELD(__cpReg,u16*,0x34)=((GXFifoInfo*)lbl_804E6A60)->write;
+ M2C_FIELD(__cpReg,u16*,0x38)=((GXFifoInfo*)lbl_804E6A60)->read;
+ M2C_FIELD(__cpReg,u16*,0x28)=((GXFifoInfo*)lbl_804E6A60)->high;
+ M2C_FIELD(__cpReg,u16*,0x2C)=((GXFifoInfo*)lbl_804E6A60)->low;
+ M2C_FIELD(__cpReg,u16*,0x22)=(((GXFifoInfo*)lbl_804E6A60)->base>>16)&0x3FFF;
+ M2C_FIELD(__cpReg,u16*,0x26)=(((GXFifoInfo*)lbl_804E6A60)->end>>16)&0x3FFF;
+ M2C_FIELD(__cpReg,u16*,0x32)=(s32)((GXFifoInfo*)lbl_804E6A60)->count>>16;
+ M2C_FIELD(__cpReg,u16*,0x36)=(((GXFifoInfo*)lbl_804E6A60)->write>>16)&0x3FFF;
+ M2C_FIELD(__cpReg,u16*,0x3A)=(((GXFifoInfo*)lbl_804E6A60)->read>>16)&0x3FFF;
+ M2C_FIELD(__cpReg,u16*,0x2A)=((GXFifoInfo*)lbl_804E6A60)->high>>16;
+ M2C_FIELD(__cpReg,u16*,0x2E)=((GXFifoInfo*)lbl_804E6A60)->low>>16;
  fn_802D5380();
  if((u8)fn_803119E0()) {
  lbl_80570600=1; lbl_804E6A60[0x21]=1;
  reg=(M2C_FIELD(gx,u32*,8)|4)&~8;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,u16*,2)=M2C_FIELD(gx,u32*,8);
  reg=M2C_FIELD(gx,u32*,8)|16;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,u16*,2)=M2C_FIELD(gx,u32*,8);
  }else {
  lbl_80570600=0; lbl_804E6A60[0x21]=0;
  reg=M2C_FIELD(gx,u32*,8)&~12;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,u16*,2)=M2C_FIELD(gx,u32*,8);
  reg=M2C_FIELD(gx,u32*,8)&~16;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,u16*,2)=M2C_FIELD(gx,u32*,8);
  }
  reg=M2C_FIELD(gx,u32*,8);
  reg&=~2; reg&=~32;
- M2C_FIELD(__cpReg,volatile u16*,2)=reg;
- M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ M2C_FIELD(__cpReg,u16*,2)=reg;
+ M2C_FIELD(__cpReg,u16*,2)=M2C_FIELD(gx,u32*,8);
  reg=M2C_FIELD(__GXData,u32*,16)|3;
  M2C_FIELD(__GXData,u32*,16)=reg;
- M2C_FIELD(__cpReg,volatile u16*,4)=reg;
+ M2C_FIELD(__cpReg,u16*,4)=reg;
  reg=M2C_FIELD(gx,u32*,8)|1;
- M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
+ M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,u16*,2)=M2C_FIELD(gx,u32*,8);
  OSRestoreInterrupts(enabled);
 }
 #pragma global_optimizer reset
