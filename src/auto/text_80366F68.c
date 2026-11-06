@@ -7,6 +7,7 @@ static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
 }
 typedef struct { s32 words[3]; } CommandWords12;
 extern const u8 lbl_803DA678[];
+typedef struct { u8 pad[0x18]; u8 config[0x48]; s32 capacity; u8 tail[0xB4]; } PadEntry8037;
 typedef struct { u8 pad[2]; u8 top:2; u8 reset:1; u8 rest:5; } PadFlags8037;
 static inline s32 PadReset8037(const u8 *config) { return config[2]&0x20; }
 static inline s32 PadEnabled8037(void *self, const void *entry) {
