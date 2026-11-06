@@ -14348,7 +14348,9 @@ memset(&state->report,0,8);
 }
 }
 #pragma push
-#pragma opt_common_subs off
+#pragma global_optimizer off
+#pragma peephole off
+#pragma opt_propagation off
 s32 fn_80245E70(s32 *arg0) {
     extern const u8 lbl_803CE0E0[440];
     HookState *state=&lbl_80460E38;
@@ -22441,7 +22443,7 @@ s32 fn_80258054(void *arg0, s32 *arg1, s32 *arg2) {
     return 0;
 }
 
-#pragma opt_propagation off
+#pragma opt_strength_reduction off
 void fn_802580C8(void) {
     extern void fn_8025DFF0();
     extern void fn_8025E1F4();
@@ -22474,7 +22476,7 @@ void fn_802580C8(void) {
     ((Unk802580C8Entry*)table802580C8D)->unkC = fn_8025E2F8;
     ((Unk802580C8Entry*)table802580C8E)->unkC = fn_8025E3FC;
 }
-#pragma opt_propagation reset
+#pragma opt_strength_reduction reset
 void fn_802581CC(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *p = (u8 *)arg0 + (arg1 * 0xC);
     M2C_FIELD(p, s32 *, 0xD5C) = arg2;
@@ -23870,7 +23872,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(lbl_80472390);
+    fn_8025C3FC(&M2C_FIELD(base, s32 *, 0));
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -24909,7 +24911,7 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
 #pragma use_lmw_stmw reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_loop_invariants off
 void fn_8025ED50(void *arg0, s32 arg1) {
 void fn_8025EE60(s32 *, void *, void *);
 s32 pos[2];
@@ -24923,8 +24925,8 @@ M2C_FIELD(arg0,s32*,0xCDC) -= 1;
 M2C_FIELD(arg0,s32*,0xCE0) += M2C_FIELD(arg0,s32*,0xB64);
 }
 for (; M2C_FIELD(arg0,s32*,0xCD8) < end; M2C_FIELD(arg0,s32*,0xCD8)++) {
-pos[0] = M2C_FIELD(arg0,s32*,0xCDC) * 8 * M2C_FIELD(arg0,s16*,0xBFC) + M2C_FIELD(arg0,s32*,0xCE0) * 8;
-pos[1] = M2C_FIELD(arg0,s32*,0xCDC) * 16 * M2C_FIELD(arg0,s16*,0xBFE) + M2C_FIELD(arg0,s32*,0xCE0) * 16;
+pos[0] = M2C_FIELD(arg0,s32*,0xCE0) * 8 + M2C_FIELD(arg0,s32*,0xCDC) * 8 * M2C_FIELD(arg0,s16*,0xBFC);
+pos[1] = M2C_FIELD(arg0,s32*,0xCE0) * 16 + M2C_FIELD(arg0,s32*,0xCDC) * 16 * M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025EE60(pos, (u8*)arg0 + 0xBF0, (u8*)arg0 + 0xC00);
 if (++M2C_FIELD(arg0,s32*,0xCE0) >= M2C_FIELD(arg0,s32*,0xB64)) {
 M2C_FIELD(arg0,s32*,0xCE0) = 0;
