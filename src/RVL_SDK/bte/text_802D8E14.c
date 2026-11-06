@@ -12405,7 +12405,7 @@ void fn_802F84C4(void *arg0,s32 arg1) {
 
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling off
+#pragma scheduling 750
 void fn_802F8658(void *arg0) {
 extern u8 lbl_804DC788[];
 u8 *msg=lbl_8041EF40;
@@ -13571,7 +13571,7 @@ fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 #pragma global_optimizer on
 #pragma optimization_level 4
 #pragma scheduling 750
-void fn_802FAF50(void *arg0,u32 arg1,u8 *arg2) {
+void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
     void *fn_802F88B0(s32,u32);
     void fn_802F7BF8(void *,u8,void *);
     M2C_UNK fn_802FBED0(s32,s32,s32,s32);
@@ -13589,7 +13589,7 @@ void fn_802FAF50(void *arg0,u32 arg1,u8 *arg2) {
         data[1]=arg2[10]?arg2[11]:0;
         data[2]=0;
         data[3]=1;
-        if(arg1 != 0U) {
+        if(arg1) {
             fn_802FBED0((s32)arg0,arg2[0],0,(s32)data);
             if((*(u8 **)(p+0x6C))[0x72]!=2) {
                 u8 value=data[4];
