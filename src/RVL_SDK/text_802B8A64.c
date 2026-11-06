@@ -3846,38 +3846,47 @@ void fn_802D1430(u8 *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_8021864C(void *, void *, s32);
-    DevLru *lru = (DevLru *)lbl_804AA480;
-    DevLruNode *head;
+    DevLruNode *node;
+    DevLru *lru;
+    s32 i;
+    M2C_UNK level;
     DevLruNode *p;
     u8 *dev;
-    M2C_UNK level;
-    s32 i;
+    DevLruNode *head;
+    DevLruNode **link;
+    s32 eq;
 
+    lru = (DevLru *)lbl_804AA480;
     level = OSDisableInterrupts();
-    for (i = 0; i < 6; i++) {
-        if (fn_8021864C(lru->nodes[i].dev + 0x40, arg0 + 0x40, 6) == 0) {
+    i = 0;
+    for (; i < 6; i++) {
+        node = &lru->nodes[i];
+        if (fn_8021864C(node->dev + 0x40, arg0 + 0x40, 6) == 0) {
             head = lru->newest;
             p = head;
             while (p) {
                 dev = p->dev;
-                if (fn_8021864C(dev + 0x40, arg0 + 0x40, 6) == 0 && dev[0x59] <= 1) {
-                    if (fn_8021864C(head->dev + 0x40, lru->nodes[i].dev + 0x40, 6) == 0) {
+                if (fn_8021864C(dev + 0x40, arg0 + 0x40, 6) != 0 && dev[0x59] <= 1) {
+                    eq = fn_8021864C(head->dev + 0x40, lru->nodes[i].dev + 0x40, 6);
+                    if (eq == 0) {
                         if (p == head->newer) break;
-                        lru->newest = lru->nodes[i].newer;
+                        link = &lru->nodes[i].newer;
+                        lru->newest = *link;
                     } else {
-                        lru->nodes[i].older->newer = lru->nodes[i].newer;
+                        link = &lru->nodes[i].newer;
+                        lru->nodes[i].older->newer = *link;
                     }
-                    lru->nodes[i].newer->older = lru->nodes[i].older;
+                    (*link)->older = lru->nodes[i].older;
                     if (p != lru->newest) {
                         lru->nodes[i].older = p->older;
-                        lru->nodes[i].newer = p;
-                        p->older->newer = &lru->nodes[i];
-                        p->older = &lru->nodes[i];
+                        *link = p;
+                        p->older->newer = node;
+                        p->older = node;
                     } else {
                         lru->nodes[i].older = p;
-                        lru->nodes[i].newer = p->newer;
-                        p->newer->older = &lru->nodes[i];
-                        p->newer = &lru->nodes[i];
+                        *link = p->newer;
+                        p->newer->older = node;
+                        p->newer = node;
                     }
                     break;
                 }
@@ -4214,6 +4223,7 @@ s32 fn_802D3580(void) {
     return lbl_805703D8;
 }
 
+#pragma optimization_level 3
 void fn_802D3590(u32 arg0) {
     extern s32 lbl_8056F688;
     extern s32 lbl_805703D8,lbl_805703E0,lbl_805703E4,lbl_805703E8,lbl_805703EC,lbl_805703F0,lbl_805703F4,lbl_805703F8,lbl_805703FC,lbl_80570400,lbl_80570404,lbl_8057040C,lbl_80570410;
@@ -4224,12 +4234,12 @@ void fn_802D3590(u32 arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     void fn_802D3710(s32, void *);
     void fn_802D3830(void);
+    register u32 zero;
     u32 ticks;
-    u32 zero;
     s32 level;
 
+    zero = 0;
     if (lbl_805703D8 != 1) {
-        zero = 0;
         OSRegisterVersion(lbl_8056F688);
         ticks = *(u32 *)0x800000F8 / 4 / 125000;
         lbl_80570400 = zero;
@@ -4260,7 +4270,7 @@ void fn_802D3590(u32 arg0) {
         lbl_805703D8 = 1;
     }
 }
-
+#pragma optimization_level reset
 void fn_802D3710(s32 arg0,void *arg1) {
 M2C_UNK OSClearContext(void *);M2C_UNK OSSetCurrentContext(void *);
 void fn_802D37C0(s32);
