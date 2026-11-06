@@ -3336,7 +3336,6 @@ static inline void SndPlay(void *obj, s32 id, s32 ch) {
     fn_800B9CC8(obj, 0, 0, M2C_FIELD(obj, s32 *, 0x1C), M2C_FIELD(obj, s32 *, 0x20), id, ch);
 }
 #pragma push
-#pragma optimization_level 3
 M2C_UNK fn_801684B0(void *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_80362BB0(void *);
@@ -6473,7 +6472,8 @@ if(M2C_FIELD(arg1,u32*,0)==0x55475233){
 b=M2C_FIELD(arg1,u32*,8);
 a=M2C_FIELD(arg1,u32*,4);
 a=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U))); 
-p=(u8*)arg1+((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
+swap=((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
+p=(u8*)arg1+swap;
 end=a+(u32)p;
 if(M2C_FIELD(arg0,void**,0x24)){
 offset=0;
@@ -6564,8 +6564,10 @@ extern const u8 lbl_803C0D70[];
 s32 raw; u32 size; u8 *p,*end; u32 i; DelObj4 *obj;
 if(M2C_FIELD(arg1,u32*,0)==0x55414352) {
 raw=M2C_FIELD(arg1,u32*,8); size=M2C_FIELD(arg1,u32*,4);
-p=(u8*)arg1+(((raw<<8)&0xFF0000)|(raw<<24)|((raw>>8)&0xFF00)|((u32)raw>>24));
-end=(u8*)(((size>>24)|((size>>8)&0xFF00)) | ((size<<24)|((size<<8)&0xFF0000)))+(u32)p;
+raw=(((raw<<8)&0xFF0000)|(raw<<24)|((raw>>8)&0xFF00)|((u32)raw>>24));
+size=((size>>24)|((size>>8)&0xFF00)) | ((size<<24)|((size<<8)&0xFF0000));
+p=(u8*)arg1+raw;
+end=(u8*)size+(u32)p;
 if(M2C_FIELD(arg0,void**,0x2C)!=0) {
 i=0;
 while(p!=0 && p<end) {
