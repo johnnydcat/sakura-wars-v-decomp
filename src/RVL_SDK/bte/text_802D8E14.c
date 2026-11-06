@@ -1748,8 +1748,8 @@ s32 fn_802DE734(void *arg0) {
  if(event==0x1700)index=fn_802DE934((u8*)arg0+8);
  else if(event==0x170a) {
  if(M2C_FIELD(arg0,u16*,0x10)==11)index=fn_802DE934((u8*)arg0+8);
- else index=lbl_804D8CA8[M2C_FIELD(arg0,u16*,6)+0x214];
- } else if(M2C_FIELD(arg0,u16*,6)<16U)index=lbl_804D8CA8[M2C_FIELD(arg0,u16*,6)+0x214];
+ else index=*(lbl_804D8CA8+M2C_FIELD(arg0,u16*,6)+0x214);
+ } else if(M2C_FIELD(arg0,u16*,6)<16U)index=*(lbl_804D8CA8+M2C_FIELD(arg0,u16*,6)+0x214);
  if(index!=16)p=lbl_804D8CA8+index*32+16;
  if((u8)lbl_80570448>=5U)fn_802D87C0((void*)0x504,lbl_8041B1AC,M2C_FIELD(arg0,u16*,6),index);
  fn_802DE3E0(p,M2C_FIELD(arg0,u16*,0),arg0);
