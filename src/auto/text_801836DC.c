@@ -639,6 +639,7 @@ extern "C" { static inline void ActorCommand951B4(void *p,s32 command) { ((Actor
 extern "C" { static inline void ActorFinish951B4(void *p) { ((ActorVt*)p)->v42(); } }
 extern "C" { static inline void ActorUpdate22(void *p) { ((ActorVt*)p)->v22(); } }
 extern "C" { static inline void ActorUpdate23(void *p) { ((ActorVt*)p)->v23(); } }
+extern "C" { static inline s32 ActorCheck23(void *p) { return ((ActorVt*)p)->v23(); } }
 #pragma pop
 #pragma push
 #pragma dont_inline off
