@@ -719,7 +719,8 @@ void fn_802D9AB0(void) {
 #pragma push
 #pragma optimization_level 4
 #pragma scheduling on
-#pragma dont_inline on
+#pragma dont_inline off
+#pragma inline_depth(0)
 #pragma global_optimizer off
 void fn_802D9B34(void *arg0) {
  s32 fn_802E61E4(s32); void fn_802DA954(s32,s32,s32); void fn_802DAA20(u8*);
@@ -4573,7 +4574,7 @@ s32 fn_802F35CC(u16 arg0, u8 arg1) {
     void fn_802E5CB0(void *);
     void fn_802F541C(void *);
     void *fn_802F7094(s32);
-    void fn_802F6EAC(void);
+    s32 fn_802F6EAC();
     extern u8 lbl_804D8ED8[];
     u8 sp8;
     u8 *list;
