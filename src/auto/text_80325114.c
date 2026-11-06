@@ -1,5 +1,9 @@
 /* Functions from 0x80325114 to 0x8032B2B0, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline void Position2f32_80325630(f32 x, f32 y) { *(volatile f32 *)0xCC008000=x; *(volatile f32 *)0xCC008000=y; }
+#pragma pop
 typedef struct LayoutGroupList8032 { u32 count; void *next; void *prev; } LayoutGroupList8032;
 typedef struct { u32 a, b, c, d; } Resource80326;
 typedef struct { u32 words[12]; } MatrixWords8032;
@@ -419,6 +423,49 @@ void fn_80325540(s32 arg0, s32 arg1) {
     }
 }
 
+void fn_80325630(s32 a, s32 b, s32 arg2, s32 c, Color32 *colors) {
+Color32 *arg4=colors;
+Pair32 *arg0=(Pair32 *)a;
+Pair32 *arg1=(Pair32 *)b;
+M2C_UNK fn_803139F0(M2C_UNK,M2C_UNK,M2C_UNK);
+s32 i;
+fn_803139F0(0x80,0,4);
+*(volatile f32 *)0xCC008000=arg0->x;
+*(volatile f32 *)0xCC008000=arg0->y;
+if(arg4) *(volatile u32 *)0xCC008000=arg4[0].word;
+for(i=0;i<arg2;i++) {
+*(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][0].x;
+*(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][0].y;
+}
+{ f32 x=arg0->x+arg1->x, y=arg0->y;
+*(volatile f32 *)0xCC008000=x;
+*(volatile f32 *)0xCC008000=y;
+}
+if(arg4) *(volatile u32 *)0xCC008000=arg4[1].word;
+for(i=0;i<arg2;i++) {
+*(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][1].x;
+*(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][1].y;
+}
+{ f32 y=arg0->y+arg1->y, x=arg0->x+arg1->x;
+*(volatile f32 *)0xCC008000=x;
+*(volatile f32 *)0xCC008000=y;
+}
+if(arg4) *(volatile u32 *)0xCC008000=arg4[3].word;
+for(i=0;i<arg2;i++) {
+*(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][3].x;
+*(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][3].y;
+}
+{ f32 x=arg0->x, y=arg0->y+arg1->y;
+*(volatile f32 *)0xCC008000=x;
+*(volatile f32 *)0xCC008000=y;
+}
+if(arg4) *(volatile u32 *)0xCC008000=arg4[2].word;
+for(i=0;i<arg2;i++) {
+*(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][2].x;
+*(volatile f32 *)0xCC008000=((Pair32 (*)[4])c)[i][2].y;
+}
+}
+
 #pragma cplusplus on
 extern "C" void fn_80325630(s32,s32,s32,s32,Color32 *);
 void fn_80325630(s32,s32,s32,s32,Color32 *);
@@ -775,9 +822,9 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  case 'grp1':
  if(!group){
  group=1;p=(void*)fn_803427D0(lbl_804E73B8[0],12);
- if(p){if(p){
+ if(p){if(p){ void *sentinel=(u8*)p+4;
  M2C_FIELD(p,void**,4)=0;M2C_FIELD(p,void**,8)=0;M2C_FIELD(p,u32*,0)=0;
- M2C_FIELD(p,u32*,4)=(u32)p+4;M2C_FIELD(p,u32*,8)=(u32)p+4;
+ M2C_FIELD(p,void**,4)=sentinel;M2C_FIELD(p,void**,8)=sentinel;
  }}else p=0;
  M2C_FIELD(arg0,void**,0x14)=p;
  }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
