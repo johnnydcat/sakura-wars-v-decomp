@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteTransmitQueueView { u8 pad0[13]; u8 channel; u8 padE[26]; s32 queued; u8 pad2C[64]; s32 connection; } BteTransmitQueueView;
 static inline void BteBuildCommandC364(u8 *p, u16 value) {
     M2C_FIELD(p,u16*,2)=5;
     M2C_FIELD(p,u16*,4)=0;
@@ -1945,7 +1946,7 @@ void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
 #pragma global_optimizer on
 void fn_802DC6A4(void *arg0) {
  s16 *fn_802D5A20(s32);
- u16 *p; u32 i; u8 *base=lbl_804D8B74;
+ s16 *p; u32 i; u8 *base=lbl_804D8B74;
  i=0;
  if(base[0xB6] && base+0x98==arg0) base[0xB6]=0;
  else {i=1;
@@ -1954,7 +1955,7 @@ void fn_802DC6A4(void *arg0) {
  if(base[0xF6] && base+0xD8==arg0) base[0xF6]=0;
  else i=3;
  }}
- if(i!=3) {p=(u16*)fn_802D5A20(14);if(p){*p=0x10A;fn_802D8E14((void*)(p+4),lbl_804D8B74+((u8)i)*32+0xB0);fn_802D92C0((s32)p);}}
+ if(i!=3) {p=fn_802D5A20(14);if(p){base=lbl_804D8B74; *p=0x10A;fn_802D8E14((u8*)p+8,base+((u8)i)*32+0xB0);fn_802D92C0((s32)p);}}
 }
 
 #pragma dont_inline on
@@ -6992,14 +6993,15 @@ void fn_802E9950(void *arg0) {
 #pragma dont_inline on
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
- u8 status=arg0[0];
- u32 handle=arg0[1]+(arg0[2]<<8);
- M2C_FIELD(&spec,u8*,0)=arg0[3];
- M2C_FIELD(&spec,u8*,1)=arg0[4];
- spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
- spec.words[3]=arg0[9]+(arg0[10]<<8)+(arg0[11]<<16)+(arg0[12]<<24);
- spec.words[4]=arg0[13]+(arg0[14]<<8)+(arg0[15]<<16)+(arg0[16]<<24);
- spec.words[5]=arg0[17]+(arg0[18]<<8)+(arg0[19]<<16)+(arg0[20]<<24);
+ const u8 *p=arg0;
+ u8 status=p[0];
+ u16 handle=p[1]+(p[2]<<8);
+ M2C_FIELD(&spec,u8*,0)=p[3];
+ M2C_FIELD(&spec,u8*,1)=p[4];
+ spec.words[1]=p[5]+(p[6]<<8)+(p[7]<<16)+(p[8]<<24);
+ spec.words[3]=p[9]+(p[10]<<8)+(p[11]<<16)+(p[12]<<24);
+ spec.words[4]=p[13]+(p[14]<<8)+(p[15]<<16)+(p[16]<<24);
+ spec.words[5]=p[17]+(p[18]<<8)+(p[19]<<16)+(p[20]<<24);
  fn_802E01C4(status,handle,&spec);
 }
 #pragma dont_inline reset
@@ -13082,7 +13084,8 @@ return;
 M2C_FIELD(arg0,u8*,0x6E)=1;
 if(M2C_FIELD(arg0,u8*,0x6C)==2 && M2C_FIELD(arg0,u8*,0x6F)) {
 if(M2C_FIELD(arg0,u8*,0x6D)) {
-fn_802FB874((M2C_FIELD(arg0,u8*,0x6C)=3, arg0),0);
+M2C_FIELD(arg0,u8*,0x6C)=3;
+fn_802FB874(arg0,0);
 return;
 }
 M2C_FIELD(arg0,u8*,0x6C)=4;
