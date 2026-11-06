@@ -5201,7 +5201,7 @@ void __OSCacheInit(void) {
     void PPCMtl2cr(u32);
     void ICEnable(void);
     void DCEnable(void);
-    void OSSetErrorHandler(s32, void (*)(u16, void *, ...));
+    void (*OSSetErrorHandler(u16, void (*)(u16, void *, ...)))(u16, void *, ...);
     CacheMsgPool *msg = (CacheMsgPool *)lbl_80427ED8;
     u32 msr;
 
@@ -5883,6 +5883,44 @@ if((u16)ch) {encoding=1;font=lbl_80570738;}
 *arg2=(s32)font;
 *arg3=fn_8034F440(encoding,(u16)ch);
 return (s32)p;
+}
+
+void fn_8034FEF0(const u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 *arg4) {
+extern u16 lbl_8056F948;
+extern void *lbl_80570730;
+M2C_UNK fn_8034FC30();
+void *font;
+s32 glyph;
+s32 sheet, rem, xbase, ybase, stride, y, x;
+u8 *data, *palette;
+u16 enc = lbl_8056F948;
+if (enc != 0xFFFF) {} else {
+u16 value;
+if (*(u32*)0x800000CC == 0) { value=(*(u16*)0xCC00206E >> 1)&1; lbl_8056F948=value; }
+else { value=0; lbl_8056F948=0; }
+enc=value; lbl_80570730=fn_8034FC30;
+}
+((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,&font,&glyph);
+stride=((arg3*4)/8)<<5;
+sheet=M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
+rem=glyph%sheet;
+xbase=(rem%M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
+ybase=(rem/M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x12);
+data=(u8*)font+M2C_FIELD(font,u32*,0x24);
+data+=((u32)((glyph/sheet)*M2C_FIELD(font,u32*,0x14)))>>1;
+palette=(u8*)font+0x2C;
+for(y=0;y<M2C_FIELD(font,u16*,0x12);y++) {
+for(x=0;x<M2C_FIELD(font,u16*,0x10);x++) {
+s32 sx=xbase+x, sy=ybase+y, dx=arg2+x;
+u8 *dst=arg1+(y/8)*stride+(dx/8)*32+(y%8)*4;
+s32 offset=(dx%8)/2;
+u8 color=palette[(data[((M2C_FIELD(font,u16*,0x1E)*4)&~31)/2*(sy/8)+(sx/8)*16+(sy%8)*2+(sx%8)/4]>>(6-(sx%4)*2))&3];
+s32 mask=0xF0;
+if(dx%2) mask=0xF;
+dst[offset]|=(u8)(color&mask);
+}
+}
+if(arg4) *arg4=((u8*)font+M2C_FIELD(font,u16*,0x22))[glyph];
 }
 
 void fn_8034BE40(void *, s32);
@@ -7052,6 +7090,58 @@ void __OSInitSystemCall(void) {
 
 void fn_803531A0(void) {
 
+}
+
+void __OSThreadInit(void) {
+ void OSSetCurrentContext(void *);
+ extern u8 DefaultThread_804EE358[];
+ extern u8 _stack_addr[], _stack_end[];
+ extern void (*SwitchThreadCallback_8056F950)(void *,void *);
+ extern volatile s32 RunQueueBits_80570780, RunQueueHint_8057077C;
+ extern s32 Reschedule_80570778;
+ u8 *base=DefaultThread_804EE358;
+ u8 *thread=base;
+ u32 *p,*end;
+ void *tail;
+ s32 i;
+ M2C_FIELD(thread,u16 *,0x2C8)=2;
+ M2C_FIELD(thread,u16 *,0x2CA)=1;
+ M2C_FIELD(thread,s32 *,0x2D4)=16;
+ M2C_FIELD(thread,s32 *,0x2D0)=16;
+ M2C_FIELD(thread,s32 *,0x2CC)=0;
+ M2C_FIELD(thread,s32 *,0x2D8)=-1;
+ M2C_FIELD(thread,void **,0x2F0)=NULL;
+ M2C_FIELD(thread,void **,0x2EC)=NULL;
+ M2C_FIELD(thread,void **,0x2E8)=NULL;
+ M2C_FIELD(thread,void **,0x2F8)=NULL;
+ M2C_FIELD(thread,void **,0x2F4)=NULL;
+ *(void **)0x800000D8=thread;
+ OSClearContext(thread);
+ OSSetCurrentContext(thread);
+ M2C_FIELD(thread,void **,0x304)=_stack_addr;
+ M2C_FIELD(thread,void **,0x308)=_stack_end;
+ *(u32 *)_stack_end=0xDEADBABE;
+ SwitchThreadCallback_8056F950(*(void **)0x800000E4,thread);
+ *(void **)0x800000E4=thread;
+ end=OSGetStackPointer();
+ p=M2C_FIELD(*(void **)0x800000E4,u32 **,0x308)+1;
+ while(p<end) *p++=0;
+ RunQueueBits_80570780=0;
+ RunQueueHint_8057077C=0;
+ for(i=0;i<32;i++) {
+ M2C_FIELD(base+i*8,void **,0x31C)=NULL;
+ M2C_FIELD(base+i*8,void **,0x318)=NULL;
+ }
+ *(void **)0x800000E0=NULL;
+ *(void **)0x800000DC=NULL;
+ tail=*(void **)0x800000E0;
+ if(tail==NULL) *(void **)0x800000DC=thread;
+ else M2C_FIELD(tail,void **,0x2FC)=thread;
+ M2C_FIELD(thread,void **,0x300)=tail;
+ M2C_FIELD(thread,void **,0x2FC)=NULL;
+ *(void **)0x800000E0=thread;
+ OSClearContext(base+0x418);
+ Reschedule_80570778=0;
 }
 
 void OSInitThreadQueue(void *arg0) {
