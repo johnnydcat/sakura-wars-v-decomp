@@ -24,8 +24,11 @@ M2C_FIELD(p,u8*,0x2035)=value;
 M2C_FIELD(p,u8*,0x2034)=8;
 }
 value=M2C_FIELD(p,u8*,0x2035);
+{
+u8 bit=value&1;
 M2C_FIELD(p,u8*,0x2035)=value>>1;
-return value&1;
+return bit;
+}
 }
 typedef struct UnkEE7F8Obj { u8 pad[0xA8]; u8 items[8][0xA0]; u8 mgr[0x80]; } UnkEE7F8Obj;
 static inline void UnkEE7F8_Destroy(UnkEE7F8Obj *obj, u8 *p) {
