@@ -129,7 +129,7 @@ extern "C" void *fn_80212198(void *arg0, s32 arg1) {
 
 #pragma global_optimizer reset
 #pragma cplusplus on
-#pragma scheduling off
+#pragma scheduling reset
 extern "C" void fn_80212240(void *arg0) {
 void *fn_80095D1C(s32);
 s32 fn_8000F660(s32); s32 fn_8000F530(void);
