@@ -3630,7 +3630,7 @@ void fn_802A0880(s32 arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7400
 void *fn_802A0890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_802989B0(void *, s32, s32);
     extern u8 lbl_80415CD8[];
