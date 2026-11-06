@@ -1631,10 +1631,9 @@ void fn_802DB890(void) {
  void fn_802DB88C(void);
  void fn_802E12DC(u32);
  void *p;
- u8 one = 1;
- ((u8*)lbl_804D8A38)[0x7E]=one;
- p=fn_802D5BC0(2);
- if(p)fn_802ED1F4(p,0);
+ u8 *b = (u8*)lbl_804D8A38;
+ b[0x7E]=1;
+ if((p=fn_802D5BC0(2))!=0)fn_802ED1F4(p,0);
  fn_802E12DC((u32)fn_802DB88C);
 }
 
@@ -2777,7 +2776,7 @@ void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,con
 
 #pragma dont_inline on
 #pragma scheduling on
-void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);void *p=fn_802D5A20(8);if(p){memset(p,0,8);M2C_FIELD(p,s16*,0)=0x170E;fn_802D92C0((s32)p);}}
+void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);u16 *p=(u16*)fn_802D5A20(8);if(p!=NULL){memset(p,0,8);p[0]=0x170E;fn_802D92C0((s32)p);}}
 
 #pragma global_optimizer off
 void fn_802DE3E0(void *obj, s32 arg1, void *data) {
@@ -5531,7 +5530,6 @@ void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
 }
 #pragma pop
 
-#pragma global_optimizer off
 void fn_802E5334(void) {
     typedef struct { s32 a, b, c, d; } Blk16;
     extern u8 lbl_803D7E98[];
@@ -5541,7 +5539,6 @@ void fn_802E5334(void) {
     M2C_FIELD(lbl_804D8ED8, Blk16 *, 0x18F8) = *(Blk16 *)lbl_803D7E98;
     M2C_FIELD(lbl_804D8ED8, u8 *, 0x1909) = 2;
 }
-#pragma global_optimizer reset
 
 #pragma global_optimizer off
 void fn_802E5378(u32 arg0,u8 arg1,u8 *arg2,BteSyncOptions *arg3){
@@ -12801,6 +12798,7 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     case 4: fn_802F9C14(arg0, arg1, arg2); break;
     case 5: fn_802F9D34(arg0, arg1, arg2); break;
     case 6: fn_802F9E4C(arg0, arg1, arg2); break;
+    case 7: break;
     }
 }
 
