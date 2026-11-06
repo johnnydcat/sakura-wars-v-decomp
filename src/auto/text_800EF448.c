@@ -19310,6 +19310,7 @@ if(arg0 != 0) { obj->selection.v03(lbl_803BCD68[(u32)(arg0-1)],1); }
 }
 #pragma dont_inline off
 #pragma cplusplus reset
+#pragma opt_strength_reduction off
 void *fn_80111190(void *arg0) {
     M2C_UNK fn_801A3E10();
     M2C_UNK fn_8036BD48(s32, s32, s32);
@@ -19320,15 +19321,13 @@ void *fn_80111190(void *arg0) {
     id = M2C_FIELD(arg0, s32 *, 0x94);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FC0FC;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FC0FC + 0x38;
-    if (id < 0x1B63) {
-        return arg0;
-    }
-    if (id > 0x1B64) {
-        return arg0;
-    }
+    if (id < 0x1B63) goto done;
+    if (id > 0x1B64) goto done;
     fn_8036BD48(M2C_FIELD(arg0, s32 *, 0x1A8), 2, 1);
+done:
     return arg0;
 }
+#pragma opt_strength_reduction reset
 
 void fn_801111F8(s32 arg0) {
     M2C_UNK fn_801B3A84(s32, s32);
@@ -41255,16 +41254,16 @@ void *fn_8013E738(void *arg0) {
     f32 fn_800B4758(s32);
     extern u8 lbl_80400D68[];
     extern f32 lbl_80572E38;
+    f64 temp_f1;
     f32 temp_f2;
-    f32 temp_f1;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
     M2C_FIELD(arg0, void **, 0x34) = lbl_80400D68 + 0x38;
     temp_f1 = fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7AC);
-    temp_f2 = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x4CC) = temp_f1;
+    temp_f2 = (f32) temp_f1;
     M2C_FIELD(arg0, f32 *, 0x4D0) = temp_f2 / lbl_80572E38;
+    M2C_FIELD(arg0, f32 *, 0x4CC) = temp_f1;
     return arg0;
 }
 
