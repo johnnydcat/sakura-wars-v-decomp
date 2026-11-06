@@ -9142,7 +9142,7 @@ void fn_800FE404(s32 arg0, s32 arg1) {
 }
 
 void fn_800FE40C(s32 arg0) {
-    M2C_UNK fn_800FDC48(s32);
+    void fn_800FDC48();
     fn_800FDC48(arg0 - 0x34);
 }
 
