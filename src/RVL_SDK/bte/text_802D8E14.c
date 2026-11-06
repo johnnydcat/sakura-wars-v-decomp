@@ -2428,6 +2428,15 @@ void fn_802FD120(u8 *arg0, s32 arg1) {
     fn_802D8D90(arg0, 0xB, arg1);
 }
 
+M2C_UNK fn_802FD1EC(void *arg0,s32 arg1) {
+ void fn_802D8D90(void *,s16,s32);
+ extern u8 lbl_804DC788[]; extern u8 lbl_8041F8B0[];
+ void *p=(u8 *)arg0+0x70;
+ if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void *)0x90003,lbl_8041F8B0,arg1);
+ M2C_FIELD(p,void **,0x10)=arg0;
+ fn_802D8D90(p,12,arg1);
+}
+
 M2C_UNK fn_802FD26C(void *arg0) {
  M2C_UNK fn_802D8E00(void *);
  extern u8 lbl_804DC788[]; extern u8 lbl_8041F8D4[];
