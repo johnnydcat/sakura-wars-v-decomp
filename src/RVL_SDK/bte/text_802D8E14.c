@@ -10565,7 +10565,6 @@ void fn_802F36F8(void *arg0) {
     u8 *p;
     u8 *next;
     s32 state;
-u16 v;
 
     state = M2C_FIELD(arg0, s32 *, 4);
     if (state == 2 || (int)state == 3 || state == 1 || state == 5) {
@@ -10589,6 +10588,7 @@ u16 v;
         }
         if (M2C_FIELD(arg0, void **, 8) == NULL) {
             u8 r = (u8)fn_802E822C(M2C_FIELD(arg0, u16 *, 0x28), 0x13);
+            u16 v;
             if (r == 1) {
                 M2C_FIELD(arg0, s32 *, 4) = 5;
                 v = 0x1E;
@@ -12405,7 +12405,7 @@ void fn_802F84C4(void *arg0,s32 arg1) {
 
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_802F8658(void *arg0) {
 extern u8 lbl_804DC788[];
 u8 *msg=lbl_8041EF40;
