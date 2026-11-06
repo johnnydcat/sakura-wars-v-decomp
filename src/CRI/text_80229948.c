@@ -6842,9 +6842,8 @@ if(fn_8023C4B0(decoder)){
 status=fn_8023C3CC((s32)decoder);
 if(status==1){
 if(!M2C_FIELD(arg0,s32 *,0x38)){M2C_FIELD(arg0,u8 *,9)=3;return;}
+M2C_FIELD(arg0,s32 *,0x2C)+=M2C_FIELD(arg0,s32 *,0x28);
 M2C_FIELD(arg0,s32 *,0x20)=0;
-status=M2C_FIELD(arg0,s32 *,0x2C)+M2C_FIELD(arg0,s32 *,0x28);
-M2C_FIELD(arg0,s32 *,0x2C)=status;
 M2C_FIELD(arg0,s32 *,0x28)=0;return;
 }
 if(status==-1)return;
