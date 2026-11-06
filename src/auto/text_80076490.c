@@ -78,35 +78,19 @@ void fn_8007655C(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) & 0xFFFF7FFF);
 }
 
-void fn_80076590(void *arg0, f32 farg0, f64 farg1) {
-    extern const f32 lbl_80571878;
-    extern const f32 lbl_8057187C;
-    extern const f32 lbl_80571880;
-    f32 temp_f3;
-    f32 var_f3;
-
-    var_f3 = M2C_FIELD(arg0, f32 *, 0x9C);
-    if (var_f3 > lbl_8057187C) {
-        var_f3 = lbl_8057187C;
-    }
-    if (var_f3 < lbl_80571878) {
-        var_f3 = lbl_80571878;
-    }
-    M2C_FIELD(arg0, f32 *, 0xA4) = var_f3;
-    if (farg0 > lbl_8057187C) {
-        farg0 = lbl_8057187C;
-    }
-    if (farg0 < lbl_80571878) {
-        farg0 = lbl_80571878;
-    }
-    M2C_FIELD(arg0, f32 *, 0xA0) = farg0;
-    temp_f3 = (f32) farg1;
-    M2C_FIELD(arg0, f32 *, 0xA8) = farg1;
-    if (temp_f3 < lbl_80571880) {
-        M2C_FIELD(arg0, f32 *, 0xA8) = lbl_80571880;
-    }
-    M2C_FIELD(arg0, f32 *, 0xAC) = lbl_80571878;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) | 0x8000);
+void fn_80076590(void *arg0, f32 value, f32 duration) {
+extern const f32 lbl_80571878,lbl_8057187C,lbl_80571880;
+f32 current=M2C_FIELD(arg0,f32*,0x9C);
+if(current>lbl_8057187C)current=lbl_8057187C;
+if(current<lbl_80571878)current=lbl_80571878;
+M2C_FIELD(arg0,f32*,0xA4)=current;
+if(value>lbl_8057187C)value=lbl_8057187C;
+if(value<lbl_80571878)value=lbl_80571878;
+M2C_FIELD(arg0,f32*,0xA0)=value;
+M2C_FIELD(arg0,f32*,0xA8)=duration;
+if((f32)(double)duration<lbl_80571880)M2C_FIELD(arg0,f32*,0xA8)=lbl_80571880;
+M2C_FIELD(arg0,f32*,0xAC)=lbl_80571878;
+M2C_FIELD(arg0,u32*,4)|=0x8000;
 }
 
 void fn_8007660C(void *arg0) {
