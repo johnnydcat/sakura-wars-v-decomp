@@ -4509,6 +4509,7 @@ void *fn_802F7094(s32 arg0) {
  return NULL;
 }
 
+#pragma function_align 4
 s32 fn_802F7124(void) {
  s32 result=0;
  u8 *p=lbl_804DBFA0+8;
@@ -4522,7 +4523,7 @@ s32 fn_802F7124(void) {
  }
  return result;
 }
-
+#pragma function_align reset
 void fn_802F720C(void) {
  extern u8 lbl_804DC788[];
  M2C_UNK memset(void*,s32,s32);
