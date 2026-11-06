@@ -34626,10 +34626,10 @@ void fn_8005CF6C(void *arg0, f32 *arg1, void *arg2, f32 *arg3) {
         y = arg3[1];
         z = arg3[2];
         w = arg3[3];
-        arg1[0] = x;
         arg1[1] = y;
         arg1[2] = z;
         arg1[3] = w;
+        arg1[0] = x;
     }
 }
 
@@ -37539,7 +37539,7 @@ M2C_FIELD(arg3,f32*,0)=x;M2C_FIELD(arg3,f32*,4)=y;M2C_FIELD(arg3,f32*,8)=z;M2C_F
 }
 #pragma pop
 
-f32 fn_80063374(void *arg0, f32 *arg1, void *arg2) {
+f32 fn_80063374(void *arg0, const f32 *arg1, void *arg2) {
     typedef struct {
         f32 x;
         f32 y;
@@ -37555,15 +37555,11 @@ f32 fn_80063374(void *arg0, f32 *arg1, void *arg2) {
     Vec4 tmp;
     Vec4 out;
     Xform xf;
-    f32 x = arg1[0];
-    f32 y = arg1[1];
-    f32 z = arg1[2];
-    f32 w = arg1[3];
 
-    xf.pos.x = x;
-    xf.pos.y = y;
-    xf.pos.z = z;
-    xf.pos.w = w;
+    xf.pos.x = arg1[0];
+    xf.pos.y = arg1[1];
+    xf.pos.z = arg1[2];
+    xf.pos.w = arg1[3];
     fn_803A1240(&out, arg1 + 4, arg1);
     tmp = out;
     xf.rot.x = tmp.x;
