@@ -2486,7 +2486,7 @@ void fn_8031B700(s32 arg0) {
 void fn_8031B710(HBMSource8031 *arg0) {
 void fn_8031C0A0(s32);
 s32 fn_8031C140(void);
-void fn_8031C150(void);
+void fn_8031C150();
 s32 fn_80342050(s32,s32,s32);
 void fn_803427F0(void*,s32,s32);
 extern u8 lbl_804E7358[];
