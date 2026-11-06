@@ -2481,6 +2481,12 @@ s32 fn_802D64D0(s32 *arg0) {
     return *arg0;
 }
 
+s32 fn_802D64E0(void *arg0) {
+s32 p=M2C_FIELD(arg0,s32*,-8);
+if(p) return p+8;
+return 0;
+}
+
 u8 fn_802D6500(void *arg0) {
     return (u8) (M2C_FIELD(arg0, u16 *, 8) == 0);
 }
@@ -2526,7 +2532,7 @@ void fn_802D6FF0(void) {
         OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
     }
 }
-
+#pragma global_optimizer reset
 void fn_802D70A0(void) {
 
 }
@@ -2580,6 +2586,14 @@ s32 fn_802D7230(void) {
 void fn_802D7260(void) {
     M2C_UNK fn_802CCA30();
     fn_802CCA30();
+}
+
+void fn_802D7270(s32 arg0, s8 arg1) {
+    void fn_802D89A0(s8);
+
+    if (arg0 == 4) {
+        fn_802D89A0(arg1);
+    }
 }
 
 s32 fn_802D7930(void) {
