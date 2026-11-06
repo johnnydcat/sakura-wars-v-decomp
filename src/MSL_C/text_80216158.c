@@ -10,6 +10,7 @@ extern f64 lbl_8040B780[8];
 f64 fn_80223FFC(f64,f64);
 f64 fn_8022458C(f64,f64);
 #include "stdarg.h"
+typedef u16 wchar_t;
 extern u8 *lbl_8040B7C0[];
 extern const f64 lbl_80574AB8;
 extern const char lbl_803C9778[];
@@ -4167,8 +4168,9 @@ extern const f64 lbl_803CA3D8[6];
 extern const f64 lbl_80574C78,lbl_80574C80,lbl_80574C88,lbl_80574C90,lbl_80574C98,lbl_80574CA0,lbl_80574CA8,lbl_80574CB0,lbl_80574CB8,lbl_80574CC0,lbl_80574CC8,lbl_80574CD0,lbl_80574CD8,lbl_80574CE0,lbl_80574CE8,lbl_80574CF0,lbl_80574CF8,lbl_80574D00,lbl_80574D08,lbl_80574D10,lbl_80574D18,lbl_80574D20,lbl_80574D28,lbl_80574D30,lbl_80574D38,lbl_80574D40,lbl_80574D48,lbl_80574D50,lbl_80574D58,lbl_80574D60,lbl_80574D68,lbl_80574D70,lbl_80574D78;
 extern f32 lbl_8056F5A0[];extern s32 lbl_80570068;
 f64 fn_802247DC(f64);f64 fn_80220964(f64,s32);
-const f64 (*table)[2]=(const f64(*)[2])lbl_803CA3D8;
-f64 ss,z,ax,z_h,z_l,p_h,p_l,y1,t1,t2,r,s,t,u,v,w,s_h,s_l,t_h,t_l;
+const PowData21610 *table=(const PowData21610*)lbl_803CA3D8;
+extern const f64 lbl_80574D80;
+f64 ratioSum,dn,ss,z,ax,z_h,z_l,p_h,p_l,y1,t1,t2,r,s,t,u,v,w,s_h,s_l,t_h,t_l;
 s32 i,j,k,yisint,n,hx,hy,ix,iy;u32 lx,ly;
 hx=*(s32*)&x;lx=((u32*)&x)[1];hy=*(s32*)&y;ly=((u32*)&y)[1];
 ix=hx&0x7FFFFFFF;iy=hy&0x7FFFFFFF;
@@ -4218,24 +4220,25 @@ if(j<=0x3988E)k=0;
 else if(j<0xBB67A)k=1;
 else{k=0;n++;ix-=0x100000;}
 *(s32*)&ax=ix;
-u=ax-table[0][k];v=lbl_80574C78/(ax+table[0][k]);
+((u32*)&dn)[1]=(u32)n^0x80000000;((u32*)&dn)[0]=0x43300000;
+u=ax-table->bp[k];v=lbl_80574C78/(ax+table->bp[k]);
 ss=u*v;s_h=ss;((u32*)&s_h)[1]=0;
 t_h=lbl_80574C80;*(s32*)&t_h=((ix>>1)|0x20000000)+0x80000+(k<<18);
-t_l=ax-(t_h-table[0][k]);
-s_l=v*((u-s_h*t_h)-s_h*t_l);
-t=(f64)n;
+t_l=ax-(t_h-table->bp[k]);
+s_l=((u-s_h*t_h)-s_h*t_l)*v;
 s=ss*ss;
 r=s*s*(lbl_80574CC8+s*(lbl_80574CD0+s*(lbl_80574CD8+s*(lbl_80574CE0+s*(lbl_80574CE8+lbl_80574CF0*s)))));
-r+=s_l*(s_h+ss);
+ratioSum=s_h+ss;w=s_l*ratioSum;r+=w;
 s=s_h*s_h;
-t_h=lbl_80574CF8+s+r;((u32*)&t_h)[1]=0;
+t_h=lbl_80574CF8+s;t_h=t_h+r;((u32*)&t_h)[1]=0;
 t_l=r-((t_h-lbl_80574CF8)-s);
 u=s_h*t_h;v=s_l*t_h+t_l*ss;
 p_h=u+v;((u32*)&p_h)[1]=0;p_l=v-(p_h-u);
 z_h=lbl_80574D00*p_h;
-z_l=lbl_80574D08*p_h+lbl_80574D10*p_l+table[2][k];
-t1=((z_h+z_l)+table[1][k])+t;((u32*)&t1)[1]=0;
-t2=z_l-(((t1-t)-table[1][k])-z_h);
+z_l=lbl_80574D08*p_h+lbl_80574D10*p_l+table->dp_l[k];
+t=dn-lbl_80574D80;
+t1=((z_h+z_l)+table->dp_h[k])+t;((u32*)&t1)[1]=0;
+t2=z_l-(((t1-t)-table->dp_h[k])-z_h);
 }
 s=lbl_80574C78;
 if((((hx>>31)+1)|(yisint-1))==0)s=lbl_80574D18;
@@ -4244,11 +4247,11 @@ p_l=(y-y1)*t1+y*t2;p_h=y1*t1;
 z=p_l+p_h;
 j=*(s32*)&z;i=((s32*)&z)[1];
 if(j>=0x40900000){
-if(((j-0x40900000)|i)!=0)return lbl_80574D20*(s*lbl_80574D20);
-else if(lbl_80574D28+p_l>z-p_h)return lbl_80574D20*(s*lbl_80574D20);
+if(((j-0x40900000)|i)!=0)return lbl_80574D20*(lbl_80574D20*s);
+else if(lbl_80574D28+p_l>z-p_h)return lbl_80574D20*(lbl_80574D20*s);
 }else if((j&0x7FFFFFFF)>=0x4090CC00){
-if(((j+0x3F6F3400)|i)!=0)return lbl_80574D30*(s*lbl_80574D30);
-else if(p_l<=z-p_h)return lbl_80574D30*(s*lbl_80574D30);
+if(((j+0x3F6F3400)|i)!=0)return lbl_80574D30*(lbl_80574D30*s);
+else if(p_l<=z-p_h)return lbl_80574D30*(lbl_80574D30*s);
 }
 i=j&0x7FFFFFFF;k=(i>>20)-0x3FF;n=0;
 if(i>0x3FE00000){
@@ -4257,7 +4260,7 @@ t=lbl_80574C80;*(s32*)&t=n&~(0xFFFFF>>k);
 n=((n&0xFFFFF)|0x100000)>>(20-k);if(j<0)n=-n;p_h-=t;
 }
 t=p_l+p_h;((u32*)&t)[1]=0;
-u=t*lbl_80574D38;v=(p_l-(t-p_h))*lbl_80574D40+lbl_80574D48*t;
+u=lbl_80574D38*t;v=(p_l-(t-p_h))*lbl_80574D40+lbl_80574D48*t;
 z=u+v;w=v-(z-u);
 t=z*z;
 t1=z-t*(lbl_80574D50+t*(lbl_80574D58+t*(lbl_80574D60+t*(lbl_80574D68+lbl_80574D70*t))));
