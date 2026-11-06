@@ -3917,7 +3917,7 @@ void fn_802C7420(s32 chan, s32 result) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_802C8070(s32 arg0, s32 arg1) {
 void fn_802CC980(s32,...);
 u8 *msg=(u8*)lbl_804178C0;
@@ -7549,6 +7549,7 @@ s32 fn_802D4630(void *arg0) {
     OSRestoreInterrupts(state);
 }
 
+#pragma fp_contract off
 void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
     extern const f32 lbl_80575350;
     s32 *input[3];
@@ -7664,7 +7665,6 @@ void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
         if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = 0;
     }
 }
-
 s32 fn_802D4BC0(void *arg0) {
  extern s32 lbl_8056F698;
  u8 *p,*a,*b,*dst,*src,*dst2,*src2;
