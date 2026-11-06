@@ -8672,6 +8672,7 @@ default:fn_802D5CB0((s32)buffer);break;
 }
 }
 s32 fn_802F0D20(u8 dhandle, s32 trans_type, u8 param, s32 data, s32 report_id, s32 arg5) {
+#pragma dont_inline on
 #pragma global_optimizer reset
 extern u8 lbl_804DBB98[];
 void *fn_802D5BC0(s32);
@@ -9293,16 +9294,14 @@ switch(event){
 case 3: if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x40,M2C_FIELD(arg0,u16*,0x14)); fn_802F6854(arg0);closed(id,0);break;
 case 14: if((u8)fn_802F6B68(arg0,data)){if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x4b0,M2C_FIELD(arg0,u16*,0x14));M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,void*),0x10)(M2C_FIELD(arg0,u16*,0x14),data);}else fn_802F5D58(arg0,data);break;
 case 15: fn_802F6CB0(arg0,data);
-M2C_FIELD(arg0,u8*,0x34)|=2;
-if(M2C_FIELD(arg0,u8*,0x34)&1){M2C_FIELD(arg0,u32*,4)=6;fn_802D8E00((u8*)arg0+24);fn_802F2FE8((u8*)arg0,0);}
+if((M2C_FIELD(arg0,u8*,0x34)|=2)&1){((BteChannel6748*)arg0)->unk4=6;fn_802D8E00((u8*)arg0+24);fn_802F2FE8((u8*)arg0,0);}
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x4e0,M2C_FIELD(arg0,u16*,0x14));M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,void*),0x14)(M2C_FIELD(arg0,u16*,0x14),data);break;
 case 16: fn_802D8E00((u8*)arg0+24);
 if(lbl_804DBFA0[0]>=3)fn_802D87C0((void*)0x80002,str+0x510,M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(data,u16*,0));
 M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,void*),0x14)(M2C_FIELD(arg0,u16*,0x14),data);break;
 case 17: fn_802D8D90((u8*)arg0+24,3,30);M2C_FIELD(arg0,u32*,4)=8;if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,str+0x54c,M2C_FIELD(arg0,u16*,0x14));M2C_FIELD(M2C_FIELD(arg0,void**,0x30),void (**)(u16,s32),0x18)(M2C_FIELD(arg0,u16*,0x14),1);break;
 case 23: fn_802F6CF0(arg0,data);fn_802F5A60(arg0,data);fn_802D8D90((u8*)arg0+24,3,30);break;
-case 24: fn_802F6E00(arg0,data);M2C_FIELD(arg0,u8*,0x34)|=1;
-if(M2C_FIELD(arg0,u8*,0x34)&2){M2C_FIELD(arg0,u32*,4)=6;fn_802D8E00((u8*)arg0+24);fn_802F2FE8((u8*)arg0,0);}
+case 24: fn_802F6E00(arg0,data);if((M2C_FIELD(arg0,u8*,0x34)|=1)&2){M2C_FIELD(arg0,u32*,4)=6;fn_802D8E00((u8*)arg0+24);fn_802F2FE8((u8*)arg0,0);}
 fn_802F5D58(arg0,data);break;
 case 25:fn_802F5D58(arg0,data);fn_802D8D90((u8*)arg0+24,3,30);break;
 case 26:fn_802F6204(arg0);M2C_FIELD(arg0,u32*,4)=7;fn_802D8D90((u8*)arg0+24,3,30);break;
