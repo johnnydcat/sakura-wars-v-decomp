@@ -33271,6 +33271,7 @@ fn_8000FC40();
 
 #pragma cplusplus reset
 
+#pragma global_optimizer off
 void fn_800EB1A4(void *arg0) {
     extern void *lbl_805709A0;
     M2C_UNK fn_8000FC28();
@@ -33301,6 +33302,7 @@ void fn_800EB1A4(void *arg0) {
         fn_8000FC40();
     }
 }
+#pragma global_optimizer reset
 
 void fn_800EB24C(void *arg0) {
  M2C_UNK fn_8001B8D0(s32,s32,s32,s8);
