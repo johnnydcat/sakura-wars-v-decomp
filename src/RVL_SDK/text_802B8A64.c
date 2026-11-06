@@ -1466,6 +1466,8 @@ s32 fn_802BC770(void) {
     return mode;
 }
 
+#pragma push
+#pragma auto_inline off
 u32 fn_802BC7D0(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -1475,6 +1477,7 @@ u32 fn_802BC7D0(void) {
     OSRestoreInterrupts(level);
     return status & 1;
 }
+#pragma pop
 
 void fn_802BC810(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3) {
     extern void *lbl_805702B4;
