@@ -4034,19 +4034,21 @@ s32 fn_8022E908(s32 arg0, s32 arg1) {
     void fn_802371E8(void);
     s32 *stats;
     u8 *result;
-    s32 count;
     s32 offset;
+    u8 *base;
     s32 i;
+    s32 count;
 
     stats = lbl_8040C3E8;
     fn_802371E4();
     if (arg1 < 0x100) {
         count = stats[0];
         offset = lbl_804525E4 * 0x68;
+        base = lbl_804525F0;
         result = NULL;
         for (i = 0; i < count; i++) {
-            result = lbl_804525F0 + offset;
-            if ((s8) lbl_804525F0[offset] == 0) {
+            result = base + offset;
+            if ((s8) base[offset] == 0) {
                 break;
             }
             offset += 0x68;
@@ -4060,10 +4062,11 @@ s32 fn_8022E908(s32 arg0, s32 arg1) {
     } else {
         offset = stats[1] * 0x68;
         count = stats[2];
+        base = lbl_804525F0;
         result = NULL;
         for (i = 0; i < count; i++) {
-            result = lbl_804525F0 + offset;
-            if ((s8) lbl_804525F0[offset] == 0) {
+            result = base + offset;
+            if ((s8) base[offset] == 0) {
                 break;
             }
             offset += 0x68;
@@ -10811,7 +10814,7 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  bytes=total*M2C_FIELD(arg0,s32*,0x10);
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
- if(limit<bytes) {
+ if(!(limit>=bytes)) {
  excess=bytes-limit;
  tail=M2C_FIELD(arg0,u8**,8)+size-excess;
  memset(tail,0,excess);
@@ -28254,7 +28257,7 @@ s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
     void fn_8027D928(void *);
-    s32 *p = (s32 *)(arg0 + arg3 * 0x74);
+    u32 p = (u32)(arg0 + arg3 * 0x74);
     s32 kind;
     s32 state;
     s32 err;
@@ -28287,21 +28290,21 @@ s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
             return err;
         }
         fn_80272DCC((M2C_UNK *)lock);
-        p[1] = 1;
-        *(CriStreamInfo *)(p + 4) = info;
-        p[10] = 0;
-        p[11] = 0;
-        p[12] = 0;
-        p[13] = 0;
+        ((s32 *)p)[1] = 1;
+        *(CriStreamInfo *)(p + 16) = info;
+        ((s32 *)p)[10] = 0;
+        ((s32 *)p)[11] = 0;
+        ((s32 *)p)[12] = 0;
+        ((s32 *)p)[13] = 0;
         fn_80272DD0((M2C_UNK *)lock);
-        fn_8027D928(p + 14);
+        fn_8027D928((void *)(p + 56));
     }
-    p[0] = state;
-    p[1] = kind;
-    p[2] = 0;
-    p[3] = 0;
-    p[19] = 9;
-    p[20] = 9;
+    ((s32 *)p)[0] = state;
+    ((s32 *)p)[1] = kind;
+    ((s32 *)p)[2] = 0;
+    ((s32 *)p)[3] = 0;
+    ((s32 *)p)[19] = 9;
+    ((s32 *)p)[20] = 9;
     return 0;
 }
 
@@ -32401,8 +32404,11 @@ static inline void CriCopyTime790B4(void *self, s32 *src, s32 *base, s32 *dst) {
  *(Blk20 *)&dst[1] = tmp;
  dst[9] = t - base[9];
  dst[10] = n;
- dst[0] = 1;
+  dst[0] = 1;
 }
+#pragma pop
+
+
 
 void fn_802790B4(u8 *arg0) {
  typedef struct { s32 v[8]; } Blk20;
