@@ -39,8 +39,6 @@ static inline void VCall14_800B14F4(void *p) { ((VObj10_800B14F4 *)p)->v14(); }
 #pragma pop
 #pragma cplusplus reset
 static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(src,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(src,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
-static inline u32 TaskFlagsCDD40(void *p) { return M2C_FIELD(p,u32*,4); }
-static inline void TaskSetFlagCDD40(void *p) { M2C_FIELD(p,u32*,4)|=0x10000000; }
 M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800C91EC(void*);void fn_800C9264(void*,s32*,s32*);void fn_800C9520(void*);void fn_800C95B0(void*);void fn_800C93A0(void*);void fn_800C9640(void*);void fn_800C9A94(void*);void fn_800C9B68(void*);void fn_800C9C98(void*);
 s32 fn_800D8434(void*,s32);
@@ -11412,7 +11410,7 @@ M2C_UNK fn_800B9AD4(void *arg0, s32 arg1, s32 arg2) {
     s32 n;
     u8 c;
     s32 src;
-    s8 *e;
+    s32 ent;
 
     if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
         n = (M2C_FIELD(arg0, s32 *, 0x1C) + 1) * M2C_FIELD(arg0, s32 *, 0x20);
@@ -11447,10 +11445,10 @@ M2C_UNK fn_800B9AD4(void *arg0, s32 arg1, s32 arg2) {
             src + k * (M2C_FIELD(arg0, s32 *, 0x1C) + 1) * 2;
         fn_800BB828(arg0, (void *) ((u8 *) M2C_FIELD(arg0, s32 *, 0x18) + j), src);
         k++;
-        e = (s8 *) *(s32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x18) + j);
-        e[M2C_FIELD(arg0, s32 *, 0x1C) * 2] = 0x0A;
-        e = (s8 *) *(s32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x18) + j);
-        e[M2C_FIELD(arg0, s32 *, 0x1C) * 2 + 1] = -1;
+        ent = *(s32 *) ((u8 *) M2C_FIELD(arg0, s32 *, 0x18) + j);
+        *((u8 *) ent + M2C_FIELD(arg0, s32 *, 0x1C) * 2) = 0x0A;
+        ent = *(s32 *) ((u8 *) M2C_FIELD(arg0, s32 *, 0x18) + j);
+        *((s8 *) ent + M2C_FIELD(arg0, s32 *, 0x1C) * 2 + 1) = -1;
         j += 0x18;
     }
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
@@ -14378,6 +14376,7 @@ u32 value,delta;
 s32 old;
 s32 alpha;
 f32 time,fade,end,duration;
+f32 ticks,step,speed;
 state=M2C_FIELD(arg0,s32*,0x38);
 switch(state) {
 case 0:
@@ -14387,8 +14386,11 @@ M2C_FIELD(arg0,s32*,0x7C)=0;
 M2C_FIELD(arg0,f32*,0x8C)=lbl_80571F28;
 M2C_FIELD(arg0,s32*,0x38)=state+1;
 case 1:
-M2C_FIELD(arg0,f32*,0x8C) += M2C_FIELD(arg0,f32*,0x60)*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44));
-time=M2C_FIELD(arg0,f32*,0x8C);
+ticks=(f32)(u32)lbl_8043B210[0];
+step=ticks*M2C_FIELD(lbl_8043B210,f32*,0x44);
+speed=M2C_FIELD(arg0,f32*,0x60);
+time=speed*step+M2C_FIELD(arg0,f32*,0x8C);
+M2C_FIELD(arg0,f32*,0x8C)=time;
 fade=M2C_FIELD(arg0,f32*,0x80);
 if(time<fade) {
 value=fn_802158B4(lbl_80571F2C*(time/fade));
