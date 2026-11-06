@@ -26,6 +26,26 @@ static inline s32 CriFindEmptyRegistration(u8 *entry) {
  for(i=0;i<32;entry+=16,i++) if(!M2C_FIELD(entry,s8*,4)) break;
  return i;
 }
+static inline void *CriRegisterNamedEntry(u8 *base, void *name, void *result) {
+u32 strlen(s8*); s32 fn_8021C64C(void*,s8*,s32); M2C_UNK memcpy();
+s32 length=strlen((s8*)name);
+u32 i=0;
+u8 *entry=base+0x150;
+void *found;
+s32 slot;
+for(;;) {
+ if(fn_8021C64C(name,(s8*)entry+4,length)==0){found=*(void**)((u32)(i*16)+(u32)(base+0x150));break;}
+ i++;entry+=16;if(i>=32){found=0;break;}
+}
+if(found) return result;
+slot=CriFindEmptyRegistration(base+0x150);
+if(slot==32) return 0;
+entry=base+0x150+slot*16;
+M2C_FIELD(entry,void**,0)=result;
+memcpy(entry+4,name,strlen((s8*)name)+1);
+return result;
+}
+
 typedef struct CriInitConstants519EC { u8 table[84]; u8 pad[0x31C-84]; f32 bias, scale; } CriInitConstants519EC;
 extern const char lbl_803D1E90[];
 static inline s32 FindFreeSlot_8027C31C(s32 *slots) {
@@ -4495,7 +4515,7 @@ void fn_80233AB4(void *arg0) {
 #pragma global_optimizer on
 s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  u32 tag,rawSize,kind,raw32;
- u16 raw16,exponent,mantissa;
+ u16 raw16,exponent,mantissa,exp;
  s32 size;
  u8 *p,*end,*result;
  s32 haveCommon,haveSound;
@@ -4515,8 +4535,9 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
  raw32=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((raw32<<24)|((raw32<<8)&0xFF0000)) | ((raw32>>24)|((raw32>>8)&0xFF00)));
  raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
- exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
- *arg1=(s32)(((mantissa>>8)&0xFF)|((mantissa<<8)&0xFF00))>>(0x400E - (((exponent>>8)&0xFF)|((exponent<<8)&0xFF00)));
+ exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));exp=(((exponent>>8)&0xFF)|((exponent<<8)&0xFF00));
+ mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
+ *arg1=(s32)(((mantissa>>8)&0xFF)|((mantissa<<8)&0xFF00))>>(0x400E - exp);
  haveCommon=1;
  if(haveSound)return (s32)result;
  }
@@ -7373,13 +7394,13 @@ result=((void*(*)(void))arg1)();
 length=strlen((s8*)arg0);
 entry=base+0x150;i=0;
 for(;;) {
-if(fn_8021C64C(arg0,(s8*)entry+4,length)==0){found=*(void**)((u32)(i*16)+(u32)(base+0x150));break;}
+if(fn_8021C64C(arg0,(s8*)entry+4,length)==0){found=((CriNamedTable*)base)->slots[i].object;break;}
 i++;entry+=16;if(i>=32){found=0;break;}
 }
 if(!found) {
 slot=CriFindEmptyRegistration(base+0x150);
 if(slot==32)result=0;
-else {entry=base+0x150+slot*16;M2C_FIELD(entry,void**,0)=result;memcpy(entry+4,arg0,strlen((s8*)arg0)+1);}
+else {entry=(u8*)&((CriNamedTable*)base)->slots[slot];M2C_FIELD(entry,void**,0)=result;memcpy(entry+4,arg0,strlen((s8*)arg0)+1);}
 }
 if(!result){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x46,0);}
 else {void (*set)(void(*)(void),s32)=M2C_FIELD(result,void(**)(void(*)(void),s32),4);if(set)set(fn_8023D33C,0);}
@@ -14701,7 +14722,7 @@ void fn_802519E0(M2C_UNK arg0, s32 arg1) {
     fn_8024E658(arg1);
 }
 
-#pragma dont_inline off
+#pragma global_optimizer on
 void fn_802519EC(void *arg0) {
 extern u8 lbl_8046E730[],lbl_803CFC88[],lbl_803CFFB0[],lbl_804124B8[];
 extern s32 lbl_80471D8C;
@@ -14732,7 +14753,7 @@ fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
 fn_8022CDB0();fn_802426C4();fn_802418A4();fn_80243A18();
-if(fn_8024E7F0()!=0) {CriSetInitError519EC(g+16,-101);fn_8024E658((s32)(lbl_803CFFB0+0x27));}
+if(fn_8024E7F0()!=0) {M2C_FIELD(g+16,s32 *,0x68)=-101;fn_8024E658((s32)(lbl_803CFFB0+0x27));}
 fn_80251C54(cfg);
 lbl_80471D8C=0;
 if(fn_80251E80((s32)(M2C_FIELD(constants,f32 *,0x320)* *(f32 *)config+M2C_FIELD(constants,f32 *,0x31C)))!=0) fn_8024E658((s32)(lbl_803CFFB0+0x4C));
@@ -14748,7 +14769,6 @@ M2C_FIELD(g,s32 *,0)++;
 obj=M2C_FIELD(g,void **,8);
 if(obj) M2C_FIELD(*(void **)obj,void (**)(void *,void *),0x24)(obj,lbl_804124B8+0x6C);
 }
-
 void fn_80251C54(void *arg0) {
     extern u8 lbl_8046E740[];
     extern f32 lbl_803CFFAC[];
