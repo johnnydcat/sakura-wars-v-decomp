@@ -30972,33 +30972,7 @@ static f32 fn_80059F90(f32 arg0) {
 }
 
 void fn_80059FE8(void *arg0) {
-    extern f32 lbl_805715E4;
-    void *src;
-    u32 ux;
-    f32 vx;
-    u32 uy;
-    f32 vy;
-    u32 uz;
-    f32 vz;
-    f32 z;
-    f32 y;
-    f32 x;
-
-    src = M2C_FIELD(arg0, void **, 0x2C);
-    vz = M2C_FIELD(src, f32 *, 8);
-    uz = __lwbrx(&vz, 0);
-    z = *(f32 *) &uz;
-    vy = M2C_FIELD(src, f32 *, 4);
-    uy = __lwbrx(&vy, 0);
-    y = *(f32 *) &uy;
-    vx = M2C_FIELD(src, f32 *, 0);
-    ux = __lwbrx(&vx, 0);
-    x = *(f32 *) &ux;
-    M2C_FIELD(arg0, f32 *, 0x40) = x;
-    M2C_FIELD(arg0, f32 *, 0x44) = y;
-    M2C_FIELD(arg0, f32 *, 0x48) = z;
-    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_805715E4;
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x10000000);
+LoadVec3_8005A324(arg0,M2C_FIELD(arg0,f32**,0x2C));
 }
 
 void fn_8005A060(void *arg0) {
