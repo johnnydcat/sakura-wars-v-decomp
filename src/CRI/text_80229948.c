@@ -30467,3 +30467,32 @@ if(!M2C_FIELD(obj,s32 *,0x48)) fn_802709C0(arg0,M2C_FIELD(arg0,s32 *,0x20B8),1);
 #pragma pop
 
 #pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
+s32 fn_80240520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+u32 strlen(s8 *);
+extern const char lbl_803CD608[920];
+u8 *entry;
+s32 id,prev;
+u32 len,i;
+if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
+if(M2C_FIELD(arg0,s32*,0x24)>=16) return -1;
+if(!arg1) { fn_8023FBE8(lbl_803CD608+0xDA); return -1; }
+entry=(u8*)arg0+M2C_FIELD(arg0,s32*,0x1C)*32;
+prev=M2C_FIELD(arg0,s32*,0x38+((M2C_FIELD(arg0,s32*,0x1C)+15)%16)*32);
+id=prev==0x7FFFFFFF ? 0 : prev+1;
+M2C_FIELD(entry,s32*,0x38)=id;
+M2C_FIELD(entry,s32*,0x3C)=arg1;
+len=strlen((s8*)arg1);
+M2C_FIELD(entry,s32*,0x40)=0;
+for(i=0;i<len;i++) M2C_FIELD(entry,s32*,0x40)+=((u8*)arg1)[i];
+M2C_FIELD(entry,s32*,0x48)=arg3;
+M2C_FIELD(entry,s32*,0x4C)=arg4;
+M2C_FIELD(entry,s32*,0x44)=arg2;
+M2C_FIELD(entry,s32*,0x50)=0;
+M2C_FIELD(entry,s32*,0x54)=0;
+M2C_FIELD(arg0,s32*,0x1C)=(M2C_FIELD(arg0,s32*,0x1C)+1)%16;
+M2C_FIELD(arg0,s32*,0x24)++;
+if(M2C_FIELD(arg0,s8*,1)==1) M2C_FIELD(arg0,s8*,1)=2;
+return id;
+}
+#pragma use_lmw_stmw reset
