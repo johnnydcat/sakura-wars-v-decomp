@@ -1,5 +1,11 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern const u32 lbl_80575330;
+extern const u16 lbl_80575334;
+extern const u8 lbl_80575336;
+extern char lbl_80419ABC[];
+extern s32 lbl_805703AC;
+typedef struct InitBytes802D { u16 a; u8 b; } InitBytes802D;
 typedef struct BteDeviceConfig { u16 value; void *data; } BteDeviceConfig;
 extern u8 lbl_8041A914[];
 extern u8 lbl_8041A8D8[], lbl_8041A8F4[];
@@ -2672,26 +2678,16 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
 #pragma global_optimizer off
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
-    s16 v;
-
+    void *q;
     M2C_FIELD(out, u16 *, 0) = ((data[2] << 8) | data[1]) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, u32 *, 0x8B8) <= 1) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
     M2C_FIELD(p, s32 *, 0x848) = (data[1] >> 7) & 1;
-    v = data[3] << 2;
-    p = lbl_804A6CD0[chan];
-    v = v & ~3;
-    v = v | (s16)((data[1] >> 5) & 3);
-    M2C_FIELD(out, s16 *, 2) = v - M2C_FIELD(p, s16 *, 0x874);
-    v = data[4] << 2;
-    v = v & ~3;
-    v = v | (s16)((data[2] >> 4) & 2);
-    M2C_FIELD(out, s16 *, 4) = v - M2C_FIELD(p, s16 *, 0x876);
-    v = data[5] << 2;
-    v = v & ~3;
-    v = v | (s16)((data[2] >> 5) & 2);
-    M2C_FIELD(out, s16 *, 6) = v - M2C_FIELD(p, s16 *, 0x878);
+    q = lbl_804A6CD0[chan];
+    M2C_FIELD(out, s16 *, 2) = (s16)((s16)((s16)(data[3] << 2) & ~3) | ((data[1] >> 5) & 3)) - M2C_FIELD(q, s16 *, 0x874);
+    M2C_FIELD(out, s16 *, 4) = (s16)((s16)((s16)(data[4] << 2) & ~3) | (s16)((data[2] >> 4) & 2)) - M2C_FIELD(q, s16 *, 0x876);
+    M2C_FIELD(out, s16 *, 6) = (s16)((s16)((s16)(data[5] << 2) & ~3) | (s16)((data[2] >> 5) & 2)) - M2C_FIELD(q, s16 *, 0x878);
 }
 #pragma global_optimizer reset
 void fn_802CA6C0(u8 chan,u8 *data,void *arg2) {
@@ -2913,6 +2909,55 @@ s32 fn_802CCB00(void) {
  *(u16*)(base+0x748)=50;
  return 29;
 }
+
+#pragma global_optimizer off
+s32 fn_802CCC60(void) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+s32 fn_8021864C(void*,void*,s32);
+void fn_802D33E0(s32,...);
+void fn_802D16C0(u8*);
+void fn_802D0F90(void*);
+void fn_802DE134(void*,s32,s32);
+extern u8 lbl_80419158[];
+s32 result=255;
+u8 *found=0;
+DevLruNode *node;
+u8 *dev;
+s32 level;
+u8 *str=lbl_80419158;
+if(fn_8021864C(lbl_804AABD0+6,str+0x268,16)==0) {
+lbl_804AACD8[0x59]=2;
+fn_802DE134(lbl_804AACD8+0x40,0,18);
+result=6;
+}
+if(lbl_8056F638 && fn_8021864C(lbl_804AABD0+6,str+0x27C,16)==0) {
+found=0;
+level=OSDisableInterrupts();
+node=M2C_FIELD(lbl_804AA480,DevLruNode**,0x64);
+while(node) {
+dev=node->dev;
+if(fn_8021864C(dev,str+0x27C,16)==0) found=dev;
+node=node->newer;
+}
+OSRestoreInterrupts(level);
+if(found) {
+fn_802D33E0((s32)(str+0x290));
+if(found[0x59]>1) return result;
+if(fn_8021864C(lbl_804AABD0,found+0x40,6)!=0) {
+fn_802D33E0((s32)(str+0x2B8));
+fn_802D16C0(found);
+fn_802D0F90(found+0x40);
+}
+}
+lbl_804AACD8[0x59]=2;
+fn_802DE134(lbl_804AACD8+0x40,0,18);
+result=6;
+}
+return result;
+}
+#pragma global_optimizer reset
+
 #pragma pop
 s32 fn_802CD150(void) {
  s32 SCCheckStatus(void);
@@ -3005,6 +3050,7 @@ void fn_802CD420(s32 arg0) {
     fn_802D33E0((s32)lbl_80419494, arg0);
 }
 
+#pragma dont_inline off
 s32 fn_802CD480(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -3022,10 +3068,7 @@ s32 fn_802CD480(void) {
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
-            level = OSDisableInterrupts();
-            if ((u32)i <= 9) dev = lbl_804AA480 + i * 0x60 + 0xE4;
-            else dev = lbl_804AA480 + (i - 10) * 0x60 + 0x4A4;
-            OSRestoreInterrupts(level);
+            dev = WudGetDev802C(i);
             if (dev[0x59] == 8) {
                 *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
                 fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
@@ -3047,8 +3090,6 @@ s32 fn_802CD480(void) {
     fn_802D33E0((s32)lbl_804194A8);
     return 0;
 }
-
-#pragma global_optimizer reset
 
 void fn_802CE0E0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
