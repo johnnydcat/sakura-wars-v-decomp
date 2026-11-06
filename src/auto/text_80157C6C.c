@@ -233,7 +233,10 @@ static inline u32 Tween_StepColor(Tween8015 *tw) {
         tw->active = 0;
         return tw->to.c;
     }
-    return fn_803A0C8C(tw->from.c, tw->to.c, tw->t);
+    {
+        f32 t = tw->t;
+        return fn_803A0C8C(tw->from.c, tw->to.c, t);
+    }
 }
 
 static inline void Tween_StartColor(Tween8015 *tw, u32 from, u32 to, f32 speed) {
