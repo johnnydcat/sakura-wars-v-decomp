@@ -890,7 +890,10 @@ s32 fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
         if (rem) adjust = rem;
         M2C_FIELD(slot, s32 *, 0x14) = (s16)((s16)(count + (step - adjust)) / step);
     }
-    if (M2C_FIELD(slot, s32 *, 0x14) < 0 || M2C_FIELD(slot, s32 *, 0x14) > 0xA) {
+    if (M2C_FIELD(slot, s32 *, 0x14) < 0) goto clamp;
+    if (M2C_FIELD(slot, s32 *, 0x14) <= 0xA) goto after_clamp;
+clamp:
+    {
         s32 clamped;
         fn_8000ED4C(lbl_803C0480 + 0x1F);
         clamped = M2C_FIELD(slot, s32 *, 0x14);
@@ -898,6 +901,7 @@ s32 fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
         if (clamped < 0) clamped = 0;
         M2C_FIELD(slot, s32 *, 0x14) = clamped;
     }
+after_clamp:
     if (M2C_FIELD(slot, s32 *, 0x18) != M2C_FIELD(slot, s32 *, 0x14)) {
         cur = fn_80381560(M2C_FIELD(slot, s32 *, 0x14));
         dur = fn_8039DF18(fn_80381560(M2C_FIELD(slot, s32 *, 0x18)) - cur);
@@ -944,6 +948,7 @@ done:
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
+#pragma opt_strength_reduction reset
 
 #pragma use_lmw_stmw reset
 void fn_80159EE8(void *arg0, f32 farg0) {
