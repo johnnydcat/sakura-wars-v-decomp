@@ -652,7 +652,7 @@ void fn_802D9A50(u8 *arg0) {
 void fn_802D9AB0(void) {
  s32 fn_802E3890(s32);
  u16 fn_802E31B0(void);
- void fn_802E31C0(void);
+ s32 fn_802E31C0(void);
  s32 fn_802E3564(void);
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
