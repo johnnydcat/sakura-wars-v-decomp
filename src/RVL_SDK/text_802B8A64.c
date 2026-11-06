@@ -2031,6 +2031,21 @@ s32 fn_802C2E40(s32 chan, s32 val) {
     return old;
 }
 
+s32 fn_802C2F60(s32 chan, s32 val) {
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts();
+    extern void *lbl_804A6CD0[];
+    u8 *p = lbl_804A6CD0[chan];
+    s32 old;
+    M2C_UNK level;
+
+    level = OSDisableInterrupts();
+    old = *(s32 *)(p + 0x8A0);
+    *(s32 *)(p + 0x8A0) = val;
+    OSRestoreInterrupts(level);
+    return old;
+}
+
 s32 fn_802C2FC0(s32 chan) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts();
