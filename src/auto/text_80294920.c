@@ -552,18 +552,19 @@ s32 fn_80295100(void *arg0) {
     if(!M2C_FIELD(arg0,void **,0)) { OSRestoreInterrupts(enabled); return 0; }
     if(!M2C_FIELD(arg0,s32 *,0x10)) { OSRestoreInterrupts(enabled); return 0; }
     if(fn_80294A30(arg0)) {
+        s32 count;
         p=M2C_FIELD(arg0,void **,0);
         if(p) pos=(M2C_FIELD(p,u16 *,0x9E)<<16)+M2C_FIELD(p,u16 *,0xA0); else pos=0;
         address=M2C_FIELD(arg0,u32 *,0x10);
         format=M2C_FIELD(arg0,s32 *,0x14);
         if(address) address+=0x80000000;
-        result=0;
+        count=0;
         switch(format) {
-        case 3: offset=pos-address*2; result=(offset&15)+(offset>>4)*14-2; break;
-        case 2: result=pos-address; break;
-        case 1: result=pos-(address>>1); break;
+        case 3: offset=pos-address*2; count=(offset&15)+(offset>>4)*14-2; break;
+        case 2: count=pos-address; break;
+        case 1: count=pos-(address>>1); break;
         }
-        result++;
+        result=count+1;
         OSRestoreInterrupts(enabled);
         return result;
     }
@@ -1208,6 +1209,8 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  *arg0=state[17];*arg1=state[18];*arg2=state[19];
 }
 #pragma opt_common_subs reset
+#pragma push
+#pragma global_optimizer off
 void fn_80296DE0(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -1272,6 +1275,7 @@ void fn_80296DE0(void *arg0) {
     M2C_FIELD(arg0,u32 *,4) = 0;
     OSRestoreInterrupts(enabled);
 }
+#pragma pop
 #pragma global_optimizer off
 
 #pragma global_optimizer reset
