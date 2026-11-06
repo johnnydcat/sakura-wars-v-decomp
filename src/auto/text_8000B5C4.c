@@ -1269,9 +1269,8 @@ M2C_FIELD(arg0,u16*,0)=27;
 M2C_FIELD(arg0,u16*,2)=6;
 if(!fn_8000C5EC(arg0)) return 0;
 p=arg0;
-for(i=0;i<6;i++) {
+for(i=0;i<6;i++,p+=0x8E60) {
 for(j=0;j<8;j++) ((struct Entry *)(p+0xD3C4))[j].used=0;
-p+=0x8E60;
 }
 M2C_FIELD(arg0,u8*,0x42A08)=0;
 M2C_FIELD(arg0,u8*,0x530F4)=0;
@@ -31137,7 +31136,8 @@ void fn_80054214(void *arg0, s32 arg1, f32 farg0) {
     t = (f32)M2C_FIELD(arg0, s32 *, 0x50) - M2C_FIELD(arg0, f32 *, 0x54);
     t = t / (f32)M2C_FIELD(arg0, s32 *, 0x50);
     for (i = 0; i < 4; i++) {
-        vel[i] = (end[i] - start[i]) * t;
+        vel[i] = end[i] - start[i];
+        vel[i] *= t;
         cur[i] = start[i] + vel[i];
     }
 }
@@ -33189,7 +33189,7 @@ ow=base[3]+offset.w;
 oz=base[2]+offset.z;
 oy=base[1]+offset.y;
 ox=base[0]+offset.x;
-out[3]=ow; out[1]=oy; out[0]=ox; out[2]=oz;
+out[3]=ow; out[1]=oy; out[2]=oz; out[0]=ox;
 }
 #pragma global_optimizer reset
 void fn_80059C58(void *arg0, f32 *a, f32 *b) {
