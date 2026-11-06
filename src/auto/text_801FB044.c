@@ -920,6 +920,323 @@ void fn_801FCEDC(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     M2C_FIELD(arg0, f32 *, 0xBC) = farg3;
 }
 
+void fn_801FCEF0(void *arg0, f32 arg1, f32 arg2) {
+    typedef struct {
+        s16 key;
+        s16 value;
+        s32 data;
+    } Area801FCEF0;
+    typedef struct {
+        u8 pad0[0x94];
+        void *view;
+        f32 x;
+        f32 y;
+        f32 homeX;
+        f32 homeY;
+        s32 area;
+        u32 areaValue;
+        f32 maxX;
+        f32 maxY;
+        f32 scrollX;
+        f32 scrollY;
+        f32 padC0;
+        f32 moveX;
+        f32 moveY;
+        u32 prevArea;
+        u32 stopped;
+        s32 moveTimer;
+        f32 stepX;
+        f32 stepY;
+        s32 seTimer;
+        u32 active;
+        s32 areaCount;
+        Area801FCEF0 areas[1];
+    } Cursor801FCEF0;
+    typedef struct {
+        u8 pad0[0x9C];
+        f32 x;
+        f32 y;
+        u8 padA4[0x4C];
+        u32 flags;
+    } Item801FCEF0;
+    s32 fn_80092D54(void);
+    void fn_80092D24(f32 *, f32 *);
+    void *fn_8007F9D4(void *, s32);
+    void *fn_8007FA0C(void *, void *, s32);
+    s32 fn_80083740(void *, s32, s32);
+    void fn_800BDDB8(s32);
+    void fn_801FC8A4(void *, s32);
+    extern const f32 lbl_80574614, lbl_8057463C, lbl_80574640, lbl_80574644, lbl_80574648, lbl_8057464C;
+    extern const f32 lbl_80574650, lbl_80574654, lbl_80574658, lbl_8057465C, lbl_80574660, lbl_80574664;
+    extern const f32 lbl_80574668, lbl_8057466C, lbl_80574670, lbl_80574674;
+    Cursor801FCEF0 *c = arg0;
+    f32 sx, sy;
+    f32 x, y;
+    f32 dx, dy;
+    f32 lim, neg;
+    void *p;
+    void *view;
+    Item801FCEF0 *q;
+    u32 flags;
+    s32 n;
+    s32 i;
+    s32 found;
+
+    if (fn_80092D54() == 0 && c->active == 0) {
+        c->x = c->homeX;
+        c->y = c->homeY;
+        c->stopped = 1;
+    } else {
+        c->active = 1;
+        fn_80092D24(&sx, &sy);
+        x = sx;
+        c->x = x;
+        c->y = sy;
+        if (x > lbl_80574644) {
+            x = lbl_80574644;
+        }
+        if (x < lbl_80574648) {
+            x = lbl_80574648;
+        }
+        y = c->y;
+        if (y > lbl_8057464C) {
+            y = lbl_8057464C;
+        }
+        if (y < lbl_80574648) {
+            y = lbl_80574648;
+        }
+        lim = c->maxX - c->scrollX - lbl_8057463C;
+        neg = -c->scrollX;
+        dx = c->x - x;
+        if (dx > lim) {
+            dx = lim;
+        }
+        if (dx < neg) {
+            dx = neg;
+        }
+        lim = c->maxY - c->scrollY - lbl_80574640;
+        neg = -c->scrollY;
+        dy = c->y - y;
+        if (dy > lim) {
+            dy = lim;
+        }
+        if (dy < neg) {
+            dy = neg;
+        }
+        for (p = fn_8007F9D4(M2C_FIELD(c, void **, 0x2EC), -1); p != NULL;
+             p = fn_8007FA0C(M2C_FIELD(c, void **, 0x2EC), p, -1)) {
+            q = M2C_FIELD(p, Item801FCEF0 **, 0xB8);
+            q->x -= dx;
+            flags = q->flags;
+            q->y -= dy;
+            q->flags = flags | 0x80000000;
+        }
+        c->scrollX += dx;
+        c->scrollY += dy;
+        c->x -= dx;
+        c->y -= dy;
+        if (--c->seTimer < 0) {
+            c->seTimer = 0;
+        }
+        if (fn_80092D54() != 0 && c->moveTimer == 0) {
+            if (c->stopped == 1) {
+                if (lbl_80574614 < c->x && c->x < lbl_8057463C && lbl_80574614 < c->y && c->y < lbl_80574640) {
+                    x = c->x;
+                    c->stopped = 0;
+                    if (x > lbl_80574650) {
+                        x = lbl_80574650;
+                    }
+                    if (x < lbl_80574654) {
+                        x = lbl_80574654;
+                    }
+                    y = c->y;
+                    c->x = x;
+                    c->moveX = x;
+                    if (y > lbl_80574658) {
+                        y = lbl_80574658;
+                    }
+                    if (y < lbl_80574654) {
+                        y = lbl_80574654;
+                    }
+                    c->y = y;
+                    c->moveY = y;
+                } else {
+                    c->x = lbl_8057465C;
+                    c->moveX = lbl_8057465C;
+                    c->y = lbl_8057465C;
+                    c->moveY = lbl_8057465C;
+                }
+            } else {
+                c->moveTimer = 5;
+                if (lbl_80574660 > c->x && lbl_80574660 > c->y) {
+                    c->stopped = 1;
+                    c->stepX = lbl_80574664;
+                    c->stepY = lbl_80574664;
+                } else if (c->x > lbl_80574668 && lbl_80574660 > c->y) {
+                    c->stopped = 1;
+                    c->stepX = lbl_8057466C;
+                    c->stepY = lbl_80574664;
+                } else if (lbl_80574660 > c->x && c->y > lbl_80574650) {
+                    c->stopped = 1;
+                    c->stepX = lbl_80574664;
+                    c->stepY = lbl_8057466C;
+                } else if (c->x > lbl_80574668 && c->y > lbl_80574650) {
+                    c->stopped = 1;
+                    c->stepX = lbl_8057466C;
+                    c->stepY = lbl_8057466C;
+                } else {
+                    x = c->x;
+                    if (x < lbl_80574670) {
+                        c->stopped = 1;
+                        c->stepX = lbl_80574664;
+                        c->stepY = lbl_80574614;
+                    } else if (lbl_80574674 < x) {
+                        c->stopped = 1;
+                        c->stepX = lbl_8057466C;
+                        c->stepY = lbl_80574614;
+                    } else if (c->y < lbl_80574670) {
+                        c->stopped = 1;
+                        c->stepX = lbl_80574614;
+                        c->stepY = lbl_80574664;
+                    } else if (lbl_8057463C < c->y) {
+                        c->stopped = 1;
+                        c->stepX = lbl_80574614;
+                        c->stepY = lbl_8057466C;
+                    } else {
+                        if (x > lbl_80574650) {
+                            x = lbl_80574650;
+                        }
+                        if (x < lbl_80574654) {
+                            x = lbl_80574654;
+                        }
+                        y = c->y;
+                        c->x = x;
+                        c->moveX = x;
+                        if (y > lbl_80574658) {
+                            y = lbl_80574658;
+                        }
+                        if (y < lbl_80574654) {
+                            y = lbl_80574654;
+                        }
+                        c->y = y;
+                        c->moveY = y;
+                        c->moveTimer = 0;
+                    }
+                }
+            }
+        } else {
+            c->x = lbl_8057465C;
+            c->y = lbl_8057465C;
+            if (c->stopped == 0) {
+                c->stopped = 1;
+                c->moveTimer = 5;
+                if (c->moveX <= lbl_80574654 && c->moveY <= lbl_80574654) {
+                    c->stepX = lbl_80574664;
+                    c->stepY = lbl_80574664;
+                } else if (c->moveX >= lbl_80574650 && c->moveY <= lbl_80574654) {
+                    c->stepX = lbl_8057466C;
+                    c->stepY = lbl_80574664;
+                } else if (c->moveX <= lbl_80574654 && c->moveY >= lbl_80574658) {
+                    c->stepX = lbl_80574664;
+                    c->stepY = lbl_8057466C;
+                } else if (c->moveX >= lbl_80574650 && c->moveY >= lbl_80574658) {
+                    c->stepX = lbl_8057466C;
+                    c->stepY = lbl_8057466C;
+                } else if (c->moveX <= lbl_80574654) {
+                    c->stepX = lbl_80574664;
+                    c->stepY = lbl_80574614;
+                } else if (c->moveX >= lbl_80574650) {
+                    c->stepX = lbl_8057466C;
+                    c->stepY = lbl_80574614;
+                } else if (c->moveY <= lbl_80574654) {
+                    c->stepX = lbl_80574614;
+                    c->stepY = lbl_80574664;
+                } else if (c->moveY >= lbl_80574658) {
+                    c->stepX = lbl_80574614;
+                    c->stepY = lbl_8057466C;
+                } else {
+                    c->stepX = lbl_80574614;
+                    c->stepY = lbl_80574614;
+                    c->moveTimer = 0;
+                }
+            }
+        }
+        if (c->moveTimer > 0) {
+            c->moveX += c->stepX;
+            c->moveY += c->stepY;
+            c->x = c->moveX;
+            c->y = c->moveY;
+            if (c->moveTimer == 5 && c->seTimer == 0) {
+                c->seTimer = 15;
+                fn_800BDDB8(4);
+            }
+            if (--c->moveTimer <= 0) {
+                c->moveTimer = 0;
+                c->stepX = lbl_80574614;
+                c->stepY = lbl_80574614;
+                c->moveX = lbl_8057465C;
+                c->moveY = lbl_8057465C;
+            }
+        }
+    }
+    c->area = fn_80083740(M2C_FIELD(c, void **, 0x2F0), (s32)c->x, (s32)c->y);
+    n = c->areaCount;
+    c->areaValue = 0;
+    found = 0;
+    for (i = 0; i < n; i++) {
+        if (c->area == c->areas[i].key) {
+            c->areaValue = c->areas[i].value;
+            found = c->areas[i].data;
+            break;
+        }
+    }
+    if (c->prevArea != c->areaValue && c->active == 1) {
+        if (c->areaValue > 1 && c->seTimer == 0) {
+            c->seTimer = 15;
+            fn_800BDDB8(4);
+        }
+        c->prevArea = c->areaValue;
+    }
+    y = c->y;
+    view = c->view;
+    M2C_FIELD(view, f32 *, 0x34) = c->x;
+    M2C_FIELD(view, f32 *, 0x38) = y;
+    fn_801FC8A4(c->view, c->areaValue);
+    M2C_FIELD(c->view, s32 *, 0x44) = c->area;
+    M2C_FIELD(c->view, s32 *, 0x48) = found;
+}
+
+void fn_801FD6E0(void *arg0, void *arg1, s8 *arg2) {
+    extern const char lbl_803C8D50[];
+    void *entry;
+    s32 i;
+    const s8 *name;
+
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x20000000)) return;
+    arg1 = PushStringArg801FD(arg1, arg2);
+    PushFloatArg801FD(arg1, M2C_FIELD(arg0, f32 *, 0x98));
+    PushFloatArg801FD(arg1, M2C_FIELD(arg0, f32 *, 0x9C));
+    PushFloatArg801FD(arg1, M2C_FIELD(arg0, f32 *, 0xA0));
+    PushFloatArg801FD(arg1, M2C_FIELD(arg0, f32 *, 0xA4));
+    PushIntArg801FD(arg1, M2C_FIELD(arg0, s32 *, 0xA8));
+    PushIntArg801FD(arg1, M2C_FIELD(arg0, s32 *, 0xAC));
+    PushFloatArg801FD(arg1, M2C_FIELD(arg0, f32 *, 0xB0));
+    PushFloatArg801FD(arg1, M2C_FIELD(arg0, f32 *, 0xB4));
+    PushFloatArg801FD(arg1, M2C_FIELD(arg0, f32 *, 0xB8));
+    PushFloatArg801FD(arg1, M2C_FIELD(arg0, f32 *, 0xBC));
+    PushIntArg801FD(arg1, M2C_FIELD(arg0, u32 *, 4) & 0xFF00);
+    i = 0;
+    if (M2C_FIELD(arg0, s32 *, 0xE8) > 0) {
+        name = (const s8 *)(lbl_803C8D50 + 0x6D);
+        for (; i < M2C_FIELD(arg0, s32 *, 0xE8); i++) {
+            entry = PushStringArg801FD(arg1, name);
+            PushIntArg801FD(entry, M2C_FIELD((u8 *)arg0 + i * 8, s16 *, 0xEC));
+            PushIntArg801FD(entry, M2C_FIELD((u8 *)arg0 + i * 8, s16 *, 0xEE));
+            PushIntArg801FD(entry, M2C_FIELD((u8 *)arg0 + i * 8, s32 *, 0xF0));
+        }
+    }
+}
+
 #pragma dont_inline on
 void fn_801FDCA0(void *arg0) {
     void *fn_8001787C(s32);
