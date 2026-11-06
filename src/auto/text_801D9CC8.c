@@ -245,6 +245,7 @@ void fn_801DA0B8(void *arg0, f32 farg0, f32 farg1) {
     M2C_FIELD(temp_r3_2, f32 *, 0xF8) = farg0;
     M2C_FIELD(temp_r3_2, f32 *, 0xFC) = farg1;
 }
+#pragma dont_inline reset
 
 #pragma dont_inline on
 #pragma cplusplus on
