@@ -455,8 +455,6 @@ u16 fn_8032F5C0(u8 **arg0) {
 #pragma global_optimizer off
 #pragma dont_inline off
 M2C_UNK fn_8032F620(TextState32F *s) {
- extern f32 lbl_803D84F8[];
- extern f32 lbl_803D84FC[];
  extern TexKeyFields lbl_804E73E8;
  TextColor32F top,white,black;
  TextColorBytes32F *primary=&s->colors[6].c;
@@ -2863,6 +2861,99 @@ f32 fn_80333FF0(void *arg0, s32 arg1, s32 arg2) {
     return ret;
 }
 
+#pragma push
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma cplusplus on
+extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
+    extern const f32 lbl_803D8520[4];
+    TagCtx80336 ctx;
+    CharIter it;
+    f32 r[4];
+    FontObj80336 *font;
+    s32 h;
+    s32 res;
+    f32 x;
+    f32 t;
+    f32 y;
+    u16 c;
+    s32 flag;
+
+    ctx.a = 0;
+    ctx.b = 0;
+    ctx.c = 0;
+    ctx.printer = arg0;
+    ctx.pos = (s32)str;
+    {
+        CharReadFn fn = ((FontObj80336 *)fn_8032FA00(arg0))->read;
+        flag = 0;
+        x = lbl_803D8520[0];
+        it.pos = 0;
+        it.read = fn;
+    }
+    rect[0] = x;
+    rect[2] = x;
+    font = (FontObj80336 *)fn_8032FA00(arg0);
+    h = 0;
+      if(font != NULL) h=font->lineHeight();
+    t = (f32)h * fn_80330690(arg0);
+    y = M2C_FIELD(arg0, f32 *, 0x50) + t;
+    rect[1] = lbl_803D8520[0] > y ? y : lbl_803D8520[0];
+    font = (FontObj80336 *)fn_8032FA00(arg0);
+    h = font != NULL ? font->lineHeight() : 0;
+    t = (f32)h * fn_80330690(arg0);
+    y = M2C_FIELD(arg0, f32 *, 0x50) + t;
+    rect[3] = lbl_803D8520[0] < y ? y : lbl_803D8520[0];
+    it.pos = (s32)str;
+    c = (it.*it.read)();
+    while ((it.pos - (s32)str) <= maxLen) {
+        if ((s32)c < 0x20) {
+            r[0] = x;
+            r[1] = lbl_803D8520[0];
+            r[2] = lbl_803D8520[0];
+            r[3] = lbl_803D8520[0];
+            ctx.pos = it.pos;
+            ctx.c = flag == 0;
+            fn_80330A30(arg0, x);
+            res = M2C_FIELD(arg0, Tagger80336 **, 0x5C)->process(r, c, &ctx);
+            it.pos = ctx.pos;
+            rect[0] = rect[0] > r[0] ? r[0] : rect[0];
+            rect[1] = rect[1] > r[1] ? r[1] : rect[1];
+            rect[2] = rect[2] < r[2] ? r[2] : rect[2];
+            rect[3] = rect[3] < r[3] ? r[3] : rect[3];
+            x = fn_80330A70(arg0);
+            if (res == 4) {
+                return maxLen;
+            } else if (res == 1) {
+                flag = 0;
+            } else if (res == 2) {
+                flag = 1;
+            } else if (res == 3) {
+                goto end;
+            }
+        } else {
+            if (flag) {
+                x += M2C_FIELD(arg0, f32 *, 0x4C);
+            }
+            flag = 1;
+            if (fn_803308C0(arg0)) {
+                x += fn_803308D0(arg0);
+            } else {
+                t = fn_80330680(arg0);
+                y = t * (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c);
+                x += y;
+            }
+            rect[0] = rect[0] > x ? x : rect[0];
+            rect[2] = rect[2] < x ? x : rect[2];
+        }
+        c = (it.*it.read)();
+    }
+end:
+    return (it.pos - (s32)str);
+}
+#pragma cplusplus reset
+#pragma pop
+
 #pragma dont_inline on
 M2C_UNK fn_80334540(void *arg0, f32 *out, u8 *text, s32 count) {
 extern const f32 lbl_803D8520[4];
@@ -3343,7 +3434,8 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
     y = M2C_FIELD(arg0, f32 *, 0x50) + t;
     rect[3] = lbl_803D8520[0] < y ? y : lbl_803D8520[0];
     it.pos = str;
-    for (c = (it.*it.read)(); (it.pos - str) / 2 <= maxLen; c = (it.*it.read)()) {
+    c = (it.*it.read)();
+    while ((it.pos - str) / 2 <= maxLen) {
         if ((s32)c < 0x20) {
             r[0] = x;
             r[1] = lbl_803D8520[0];
@@ -3363,28 +3455,27 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
                 return maxLen;
             } else if (res == 1) {
                 flag = 0;
-                continue;
             } else if (res == 2) {
                 flag = 1;
-                continue;
             } else if (res == 3) {
                 break;
             }
-            continue;
-        }
-        if (flag) {
-            x += M2C_FIELD(arg0, f32 *, 0x4C);
-        }
-        flag = 1;
-        if (fn_803308C0(arg0)) {
-            x += fn_803308D0(arg0);
         } else {
-            t = fn_80330680(arg0);
-            y = (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c) * t;
-            x += y;
+            if (flag) {
+                x += M2C_FIELD(arg0, f32 *, 0x4C);
+            }
+            flag = 1;
+            if (fn_803308C0(arg0)) {
+                x += fn_803308D0(arg0);
+            } else {
+                t = fn_80330680(arg0);
+                y = t * (f32)((FontObj80336 *)fn_8032FA00(arg0))->charWidth(c);
+                x += y;
+            }
+            rect[0] = rect[0] > x ? x : rect[0];
+            rect[2] = rect[2] < x ? x : rect[2];
         }
-        rect[0] = rect[0] > x ? x : rect[0];
-        rect[2] = rect[2] < x ? x : rect[2];
+        c = (it.*it.read)();
     }
     return (it.pos - str) / 2;
 }
