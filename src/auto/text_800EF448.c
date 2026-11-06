@@ -17997,6 +17997,7 @@ extern "C" M2C_UNK fn_8010E7F8(void *arg0, s32 arg1) {
     }
     return (M2C_UNK) arg0;
 }
+#pragma opt_common_subs reset
 
 #pragma cplusplus reset
 void fn_8010E90C(void *arg0) {
