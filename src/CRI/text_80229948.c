@@ -35781,6 +35781,7 @@ void fn_8027F514(void) {
 
 }
 
+#pragma opt_common_subs off
 s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
     s32 spC;
     s32 sp8;
