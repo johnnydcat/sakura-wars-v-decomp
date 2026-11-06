@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+u32 fn_8037EF34(u32);
 extern const f32 lbl_8057571C;
 static inline void SetBoxVertex(f32 *v, f32 x, f32 y, f32 z) {
  v[0]=x; v[1]=y; v[2]=z;
@@ -9464,12 +9465,13 @@ return 0;
 #pragma pop
 
 #pragma global_optimizer off
-s32 fn_8037B180(void *arg0) {
+#pragma cplusplus on
+extern "C" s32 fn_8037B180(void *arg0) {
  extern Cmd12 lbl_80439428;
  extern u8 lbl_803DA160[];
  M2C_UNK fn_80379EB8(void *, ...);
  void *fn_8037CF7C(s32,s32);
- Cmd12 a,b,c,d;
+ CommandMethod a,b,c,d;
  u8 *base=(u8 *)&lbl_80439428;
  void *obj;
  s32 state=M2C_FIELD(arg0,s32 *,0x38);
@@ -9482,7 +9484,7 @@ s32 fn_8037B180(void *arg0) {
 zero:
  if(M2C_FIELD(arg0,s16 *,0x16)==0) {
  M2C_FIELD(arg0,s32 *,0x38)=state+1;
- a=*(Cmd12 *)(base+0x78);
+ a=*(CommandMethod *)(base+0x78);
  if(!fn_8037A984(arg0,&a,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -9490,7 +9492,7 @@ one:
  M2C_FIELD(arg0,s32 *,0x38)=1;
  if(M2C_FIELD(arg0,s32 *,0x28)<0) {
  M2C_FIELD(arg0,s32 *,0x38)=2;
- b=*(Cmd12 *)(base+0x84);
+ b=*(CommandMethod *)(base+0x84);
  if(!fn_8037A984(arg0,&b,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -9505,16 +9507,17 @@ two:
  M2C_FIELD(obj,s32 *,8)=M2C_FIELD(arg0,s32 *,0x54);
  M2C_FIELD(obj,s32 *,12)=M2C_FIELD(arg0,s32 *,0x48);
  M2C_FIELD(arg0,s32 *,0x38)++;
- c=*(Cmd12 *)(base+0x90);
+ c=*(CommandMethod *)(base+0x90);
  if(!fn_8037A984(arg0,&c,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 three:
  M2C_FIELD(arg0,s32 *,0x38)=state+1;
- d=*(Cmd12 *)(base+0x9C);
+ d=*(CommandMethod *)(base+0x9C);
  if(!fn_8037A984(arg0,&d,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 }
 #pragma global_optimizer reset
+#pragma cplusplus reset
 s32 fn_8037B410(void *arg0) {
     typedef struct { s32 a, b, c; } Cmd12;
     extern Cmd12 lbl_804394D0;
