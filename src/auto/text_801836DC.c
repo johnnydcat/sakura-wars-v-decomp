@@ -6948,8 +6948,6 @@ void fn_80195D6C(s32 arg0) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_common_subs off
-#pragma peephole off
 void *fn_80195D74(void *arg0,s32 arg1,s32 arg2,s32 arg3,u32 arg4) {
 void fn_8037E2BC(void*); void fn_8037E458(void*,void*,u32);
 void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
