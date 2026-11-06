@@ -2957,7 +2957,7 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  extern s32 lbl_8056E500[];
  extern f32 lbl_80439BD8[4],lbl_80439BE8[4];
  extern f32 lbl_8056FB64,lbl_8056FB68,lbl_805758E8,lbl_805758F0;
- f32 angle,limit,scale,one,value,neg,ratio,length,dot,zero;
+ f32 angle,limit,scale,one,value,neg,ratio,length,dot,zero,len7;
  fn_8039E528(lbl_8056DC08,arg1);
  fn_803A1100(lbl_8056DC08+4,(f32*)(lbl_8056E558+0x50));
  length=fn_803A1194((f32*)(lbl_8056E558+0x50));
@@ -2968,11 +2968,12 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  lbl_8056DC08[3]=ratio;
  lbl_8056DC08[10]=fn_803A10FC(lbl_8056DC08+4,lbl_80439BD8);
  dot=fn_803A10FC(lbl_8056DC08+4,lbl_80439BE8);
- limit=lbl_8056DC08[7]*lbl_8056FB64;
+ len7=lbl_8056DC08[7];
+ limit=len7*lbl_8056FB64;
  angle=lbl_8056DC08[10];
  zero=lbl_805758F0;
  one=lbl_805758E8;
- scale=((const f32 *)arg0)[15];
+ scale=M2C_FIELD(arg0,f32*,0x3C);
  lbl_8056DC08[11]=dot;
  lbl_8056DC08[12]=one;
  lbl_8056DC08[13]=scale;
@@ -9386,6 +9387,7 @@ void fn_8039A840(void) {
 #pragma push
 #pragma opt_prologue on
 #pragma opt_propagation on
+#pragma scheduling on
 s32 fn_8039A8B0(s32 arg0, s32 arg1) {
     M2C_UNK fn_80312C50(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80315350(u8 *, M2C_UNK);
