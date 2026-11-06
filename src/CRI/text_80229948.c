@@ -11107,8 +11107,7 @@ s32 fn_80308C10(void *);
 void *arg0=object;
 u32 start;
 u8 *p=lbl_804552B8;
-u8 *msg;
-s32 *sub;
+u8 *msg, *sub;
 u32 now, elapsed, wrap;
 s32 result;
 void (*cb)(s32,u8*,void*);
@@ -11118,9 +11117,9 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=(s32*)(p+12); sub[2]=1;
+sub=&p[12]; ((s32*)sub)[2]=1;
 result=fn_80308C10((u8*)arg0+0x28);
-sub[2]=0;
+((s32*)sub)[2]=0;
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -11140,7 +11139,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(p+12,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; sub=&p[12]; sub[4]=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -23174,12 +23173,10 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     BufRange sp8;
     void *obj;
     s32 size;
+    {
+    s32 ret = 0;
+    s32 found = 0;
     s32 n;
-    s32 found;
-    s32 ret;
-
-    ret = 0;
-    found = 0;
     i = 4;
     n = M2C_FIELD(arg0, s32 *, 0xD58);
     while (i < arg2 - 3) {
@@ -23217,9 +23214,10 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
         memcpy(M2C_FIELD(arg0, s32 *, 0xD8C), arg1, size);
     }
     if (found != 0) {
-        return found;
+        ret = found;
     }
     return ret;
+    }
 }
 #pragma use_lmw_stmw reset
 
@@ -24839,8 +24837,8 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  if(flags>=0) {
  u64 *d=(u64*)dst;
  u64 *p=(u64*)src;
- u64 a,b,c,e;
  s32 step=stride>>3;
+ u64 a,b,c,e;
  delta+=64;
  for(i=0;i<2;i++) {
  b=p[1];c=p[2];e=p[3];a=p[0];p+=4;
@@ -28408,7 +28406,7 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
         return fn_80272BE8(arg0, 0xFF000408);
     }
     entry = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74;
-    dst = (CfgSlot_80270088 *)(entry + 0x13C8);
+    dst = (CfgSlot_80270088 *)((u32)entry + 0x13C8);
     if (M2C_FIELD(entry, s32 *, 0x13B8) != 4) {
         return fn_80272BE8(arg0, 0xFF000409);
     }
@@ -30277,6 +30275,7 @@ s32 fn_802740B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
 s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 lbl_80477F28[];
     Unk10 sp18;
@@ -30320,6 +30319,7 @@ s32 fn_8027414C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return arg2;
 }
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
 s32 fn_80274308(void) {
@@ -37768,12 +37768,15 @@ return result;
 #pragma use_lmw_stmw on
 s32 fn_802831D4(void *arg0,s32 arg1,s32 *arg2) {
 extern const u8 lbl_803D21C8[];
-u8 buf[80];
-u32 first;
-s32 second;
-s32 major,minor,ok,c;
+s32 c;
 s8 *p,*q;
 s32 digit,digit2;
+s32 ok;
+s32 minor;
+s32 second;
+s32 major;
+s32 first;
+u8 buf[80];
 *(s32*)arg1=0; *arg2=0;
 first=fn_80282404(M2C_FIELD(arg0,u8**,4)+0x38,fn_80282748(0x38,0x39));
 second=fn_80282404(M2C_FIELD(arg0,u8**,4)+0x39,fn_80282748(0x39,0x3A));
