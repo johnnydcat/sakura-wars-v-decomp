@@ -3929,7 +3929,7 @@ void fn_80231A88(void *arg0,s32 arg1) {
 M2C_UNK fn_80231B9C(s32 arg0, s32 arg1) {
     void fn_802371E4(void);
     void fn_802371E8(void);
-    M2C_UNK fn_80231BE4(s32, s32);
+    void fn_80231BE4(s32, s32);
 
     fn_802371E4();
     fn_80231BE4(arg0, arg1);
@@ -9229,6 +9229,7 @@ s32 *base=lbl_8045AB98;
 void (*cb)(s32,u8*,void*);
 u8 *msg;
 s32 count,bytes,offset,addr,n,remain;
+s32 completed,position,transferred;
 s32 arg2=a2;
 void *arg0=a0;
 if(!arg0) {
@@ -9248,7 +9249,7 @@ if((s32)M2C_FIELD(arg0,u8*,1)==2) return 0;
 fn_80244D08();
 M2C_FIELD(arg0,s32*,0x14)=0;
 count=M2C_FIELD(arg0,s32*,0xC)-M2C_FIELD(arg0,s32*,0x10);
-if(arg1<count) count=arg1;
+count=arg1<count ? arg1 : count;
 bytes=count*M2C_FIELD(arg0,s32*,4);
 M2C_FIELD(arg0,s32*,0x18)=count;
 offset=M2C_FIELD(arg0,s32*,0x10)*M2C_FIELD(arg0,s32*,4);
@@ -9273,12 +9274,12 @@ memcpy(arg2,addr+M2C_FIELD(arg0,s32*,0x30),n);
 remain=M2C_FIELD(arg0,s32*,0x34)-n;
 if(remain>0)memset((u8*)arg2+n,0,remain);
 fn_80244D08();
-count=M2C_FIELD(arg0,s32*,0x18);
-bytes=count*M2C_FIELD(arg0,s32*,4);
-offset=M2C_FIELD(arg0,s32*,0x10);
+completed=M2C_FIELD(arg0,s32*,0x18);
+transferred=completed*M2C_FIELD(arg0,s32*,4);
+position=M2C_FIELD(arg0,s32*,0x10);
 M2C_FIELD(arg0,u8*,1)=1;
-M2C_FIELD(arg0,s32*,0x10)=offset+count;
-M2C_FIELD(arg0,s32*,0x14)=bytes;
+M2C_FIELD(arg0,s32*,0x10)=position+completed;
+M2C_FIELD(arg0,s32*,0x14)=transferred;
 fn_80244D70();
 return M2C_FIELD(arg0,s32*,0x18);
 }
@@ -32176,9 +32177,9 @@ if(arg3<len)return 0;
 memcpy(arg1,buf,len);
 *arg0=0;
 obj=M2C_FIELD(lbl_80570108,void**,0x2C);
-p=obj?(u8*)obj+0x16:NULL;
-if(!p)return 0;
-fn_80249918(arg0,strlen((s8*)p),p);
+if(obj==NULL)arg1=NULL; else arg1=(u8*)obj+0x16;
+if(!arg1)return 0;
+fn_80249918(arg0,strlen((s8*)arg1),arg1);
 return 1;
 }
 if(arg2<len)return 0;
