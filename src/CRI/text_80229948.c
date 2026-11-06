@@ -7912,9 +7912,9 @@ void fn_802371E8(void) {
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
     s32 j;
-    s32 x;
     s32 hi;
     s32 sample;
+    s16 x;
     u8 *p;
     s16 *out;
     s16 *hist;
@@ -7937,7 +7937,6 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
         hi = statep[0];
         x = ((sample ^ hi) & 0x1FFF) + 1;
         statep[0] = (arg_sp8 + hi * arg7) & 0x7FFF;
-        x = (s16)x;
         p += 2;
         for (j = 0; j < 16; j++) {
             sample = *(s8 *)p++;
@@ -15805,6 +15804,7 @@ void fn_802494A4(s32 arg0) {
 }
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
+#pragma pop
 s32 fn_802495F0(void) {
     extern s32 lbl_8046219C[];
     return lbl_8046219C[0] != 0;
@@ -32740,8 +32740,7 @@ void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
     *head = *(SavedHead *) arg0;
     head->words[4] = 0;
     state->info.words[8] = 0;
-    sizes[0] = (arg1[0] + 0x1F) & ~0x1F;
-    sizes[1] = (arg1[1] + 0x1F) & ~0x1F;
+    for(i=0;i<2;i++) sizes[i] = (arg1[i] + 0x1F) & ~0x1F;
     for (i = 0; i < 16; i++) {
         if (i < arg0[7]) {
             out[i] = (arg2[i] + 0x1F) & ~0x1F;
@@ -44766,7 +44765,7 @@ return id;
 #pragma opt_strength_reduction reset
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
-#pragma global_optimizer on
+#pragma global_optimizer off
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  f64 fn_80224028(f64);
  f32 a,b,c;
