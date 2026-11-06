@@ -845,7 +845,7 @@ void fn_802D9C48(u8 *arg0) {
     void fn_802E347C(void *, s32);
     void fn_802DA994(u8 *);
     u8 event[0x108];
-    u8 status;
+    u8 status[0x108];
     u8 *node;
     s16 *p;
     s32 notFound = 1;
@@ -904,8 +904,8 @@ void fn_802D9C48(u8 *arg0) {
             fn_802D92C0((s32)p);
         }
     }
-    status = arg0[8];
-    M2C_FIELD(lbl_804D8AF8, void (**)(s32, void *), 0)(1, &status);
+    status[0] = arg0[8];
+    M2C_FIELD(lbl_804D8AF8, void (**)(s32, void *), 0)(1, status);
 }
 
 #pragma pop
@@ -4434,6 +4434,8 @@ void fn_802E505C(s32 arg0) {
     lbl_804D8ED8[0x564] = 4;
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802E510C(u8 status,u32 handle,u8 mode,u16 interval) {
  s32 fn_802E6084(void);
  s32 fn_802EBFD8(s32,u16);
@@ -4476,6 +4478,7 @@ void fn_802E510C(u8 status,u32 handle,u8 mode,u16 interval) {
  }
  }
 }
+#pragma pop
 
 void fn_802E5334(void) {
     extern u8 lbl_803D7E98[];
