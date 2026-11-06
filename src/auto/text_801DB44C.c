@@ -436,8 +436,9 @@ for(;;){
 for(i=0,entry=lbl_803C5368;i<33;i++,entry+=32){
  name=M2C_FIELD(entry,char**,8);
  if(!fn_8021864C(name,input,strlen(name))){
+ selected=lbl_803C5368+(i<<5);
  *arg1=i;
- length=strlen(M2C_FIELD(lbl_803C5368+(*arg1<<5),char**,8));
+ length=strlen(M2C_FIELD(selected,char**,8));
  M2C_FIELD(arg0,char**,0xB0)+=length;break;
  }
  }
@@ -461,8 +462,9 @@ for(;;){
 for(j=0,entry=lbl_803C5368;j<33;j++,entry+=32){
  name=M2C_FIELD(entry,char**,8);
  if(!fn_8021864C(name,input,strlen(name))){
+ selected=lbl_803C5368+(j<<5);
  *arg2=j;
- length=strlen(M2C_FIELD(lbl_803C5368+(*arg2<<5),char**,8));
+ length=strlen(M2C_FIELD(selected,char**,8));
  M2C_FIELD(arg0,char**,0xB0)+=length;break;
  }
  }
