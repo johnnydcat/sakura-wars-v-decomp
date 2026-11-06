@@ -334,7 +334,6 @@ void fn_80325260(void *arg0, u8 arg1) {
 #pragma push
 #pragma optimization_level 3
 #pragma opt_unroll_loops off
-#pragma opt_loop_transforms off
 void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     extern const f32 lbl_803D8428[];
     extern const f32 lbl_803D842C[];
@@ -367,7 +366,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
         v1 = lbl_804E7398->v[3].x;
         v0 = lbl_804E7398->v[3].y;
         i = arg0->unk1;
-        while (i < arg1) {
+        if (i < arg1) do {
             dst = arg0->unk4[i].v;
             dst[0].x = v7;
             dst[0].y = v6;
@@ -381,7 +380,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
             dst->x = v1;
             dst->y = v0;
             i++;
-        }
+        } while(i < arg1);
         arg0->unk1 = arg1;
     }
 }
@@ -2238,6 +2237,7 @@ void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
     union { u64 u; f32 f[2]; } a, b;
     u64 r;
     f32 h;
+    f32 width;
     f32 d;
     f32 y;
     f32 x;
@@ -2256,7 +2256,8 @@ void fn_8032A580(void *arg0, void *arg1, void * __restrict arg2) {
     M2C_FIELD(arg0, f32 *, 0) = x;
     d -= M2C_FIELD(arg2, f32 *, 0x38);
     M2C_FIELD(arg0, f32 *, 4) = y;
-    M2C_FIELD(arg0, f32 *, 8) = x + M2C_FIELD(arg1, f32 *, 0x4C);
+    width = x + M2C_FIELD(arg1, f32 *, 0x4C);
+    M2C_FIELD(arg0, f32 *, 8) = width;
     h = y + M2C_FIELD(arg1, f32 *, 0x50);
     M2C_FIELD(arg0, f32 *, 0xC) = h;
     neg = d < lbl_803D8478[0];
