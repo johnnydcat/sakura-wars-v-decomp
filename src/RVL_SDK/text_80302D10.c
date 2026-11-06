@@ -6324,11 +6324,10 @@ void EXIIntrruptHandler(s32 arg0, void *arg1) {
     u8 context[0x2C8];
     s32 chan;
     void (*callback)(s32, void *);
-    struct { u32 cpr; u32 mar; u32 len; u32 cr; u32 data; } *regs;
 
     chan = (arg0 - 9) / 3;
-    regs = (void *) 0xCD006800;
-    *(volatile u32 *) &regs[chan].cpr = (*(volatile u32 *) &regs[chan].cpr & 0x7F5) | 2;
+    M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6800) =
+        (M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6800) & 0x7F5) | 2;
     callback = *(void (**)(s32, void *)) (Ecb_804E6320 + (chan << 6));
     if (callback != NULL) {
         OSClearContext(context);
@@ -8319,7 +8318,7 @@ void fn_80312380(u32 arg0, u32 arg1) {
     }
 }
 
-#pragma opt_propagation off
+#pragma optimization_level 3
 void fn_803125F0(void) {
     extern void *__GXData;
     u32 nrm;
@@ -8341,12 +8340,13 @@ void fn_803125F0(void) {
     }
     cols = (u32) (33 - __cntlzw((M2C_FIELD(gx, u32 *, 0x14) >> 13) & 0xF)) >> 1;
     tex = (u32) (33 - __cntlzw(M2C_FIELD(gx, u32 *, 0x18) & 0xFFFF)) >> 1;
+    tex = (tex << 4) | cols;
     *(volatile u8 *) 0xCC008000 = 0x10;
     *(volatile u32 *) 0xCC008000 = 0x1008;
-    *(volatile u32 *) 0xCC008000 = (tex << 4) | cols | (nrm << 2);
+    *(volatile u32 *) 0xCC008000 = tex | (nrm << 2);
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
-#pragma opt_propagation reset
+#pragma optimization_level reset
 void fn_803126A0(void) {
 extern void *__GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
@@ -10110,21 +10110,25 @@ M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
 void fn_803153E0(void *arg0, s32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
+    void *gx;
     u32 *p;
     u32 reg;
+    void *obj;
 
-    p = (*(u32 *(**)(s32)) ((u8 *) __GXData + 0x51C))(arg1);
+    gx = __GXData;
+    obj = arg0;
+    p = ((u32 *(*)(s32)) M2C_FIELD(gx, void **, 0x51C))(arg1);
     __GXFlushTextureState();
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = M2C_FIELD(arg0, u32 *, 4);
+    *(volatile u32 *) 0xCC008000 = M2C_FIELD(obj, u32 *, 4);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = p[0];
     __GXFlushTextureState();
-    reg = __rlwimi(M2C_FIELD(arg0, u32 *, 0), p[0], 0, 22, 31);
+    reg = __rlwimi(M2C_FIELD(obj, u32 *, 0), p[0], 0, 22, 31);
     p[1] = reg;
-    p[2] = M2C_FIELD(arg0, u32 *, 4);
-    p[3] = M2C_FIELD(arg0, u32 *, 8);
-    M2C_FIELD(arg0, u32 *, 0) = reg;
+    p[2] = M2C_FIELD(obj, u32 *, 4);
+    p[3] = M2C_FIELD(obj, u32 *, 8);
+    M2C_FIELD(obj, u32 *, 0) = reg;
 }
 
 void GXInitTexCacheRegion(void *arg0, u8 arg1, u32 arg2, s32 arg3, u32 arg4, s32 arg5) {
@@ -10545,11 +10549,11 @@ void fn_80315F90(s32 arg0, s32 arg1) {
     u32 reg;
 
     if (arg0 == 0) {
-        a = (u32 *)((u32)&tbl[0][0] + arg1 * 4);
-        b = (u32 *)((u32)&tbl[2][0] + arg1 * 4);
+        a = &tbl[0][arg1];
+        b = &tbl[2][arg1];
     } else {
-        a = (u32 *)((u32)&tbl[1][0] + arg1 * 4);
-        b = (u32 *)((u32)&tbl[3][0] + arg1 * 4);
+        a = &tbl[1][arg1];
+        b = &tbl[3][arg1];
     }
     gx = __GXData;
     regs = (u8 *) gx + arg0 * 4;
@@ -11328,9 +11332,11 @@ M2C_UNK fn_80317050(M2C_UNK arg0) {
     M2C_FIELD(gx, u32 *, 0x5FC) |= 0x04000000;
 }
 
+#pragma push
+#pragma optimization_level 1
 void fn_80317070(const f32 *arg0, u32 arg1, s32 arg2) {
     const __vec2x32float__ *src = (const __vec2x32float__ *)arg0;
-    volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
+    volatile __vec2x32float__ *dst;
     u32 addr;
     s32 count;
 
@@ -11346,20 +11352,22 @@ void fn_80317070(const f32 *arg0, u32 arg1, s32 arg2) {
     }
     *(volatile u8 *)0xCC008000 = 0x10;
     *(volatile u32 *)0xCC008000 = addr | ((count - 1) << 16);
+    dst = (volatile __vec2x32float__ *)0xCC008000;
     if (arg2 == 0) {
         WriteMTXPS4x3(src, dst);
     } else {
-        __vec2x32float__ a = src[0];
-        __vec2x32float__ b = src[1];
-        __vec2x32float__ c = src[2];
-        __vec2x32float__ d = src[3];
+        __vec2x32float__ d, c, b, a;
+        a = src[0];
+        b = src[1];
+        c = src[2];
+        d = src[3];
         *dst = a;
         *dst = b;
         *dst = c;
         *dst = d;
     }
 }
-
+#pragma pop
 void fn_80317130(void) {
     extern void *__GXData;
     extern const f32 lbl_8057549C;
