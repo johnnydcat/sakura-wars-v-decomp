@@ -2499,7 +2499,7 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
 }
 
 #pragma push
-#pragma scheduling off
+#pragma scheduling on
 #pragma cplusplus on
 extern "C" void fn_8038B770(s32 arg0, s32 arg1) {
 M2C_UNK fn_80345F70(s32,s32,s32);
