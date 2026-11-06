@@ -10978,6 +10978,305 @@ void fn_803172F0(s32 arg0) {
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 
+void fn_80317380(u32 perf0, u32 perf1) {
+    void *gx = __GXData;
+    s32 old;
+
+    old = M2C_FIELD(gx, u32 *, 0x5EC);
+    switch (old) {
+    case 34:
+    case 0 ... 10:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0;
+        break;
+    case 11 ... 26:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x23000000;
+        break;
+    case 27 ... 33:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x24000000;
+        break;
+    }
+    old = M2C_FIELD(gx, u32 *, 0x5F0);
+    switch (old) {
+    case 21:
+    case 0 ... 8:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x67000000;
+        break;
+    case 9 ... 16:
+        M2C_FIELD(gx, u32 *, 0x5F4) &= ~0xF0;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x8;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x20;
+        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x5F4);
+        break;
+    case 17 ... 20:
+        M2C_FIELD(__cpReg, u16 *, 6) = 0;
+        break;
+    }
+    M2C_FIELD(gx, u32 *, 0x5EC) = perf0;
+    switch (perf0) {
+    case 0:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x273;
+        break;
+    case 1:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x14A;
+        break;
+    case 2:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x16B;
+        break;
+    case 3:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x84;
+        break;
+    case 4:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0xC6;
+        break;
+    case 5:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x210;
+        break;
+    case 6:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x252;
+        break;
+    case 7:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x231;
+        break;
+    case 8:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1AD;
+        break;
+    case 9:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1CE;
+        break;
+    case 10:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x21;
+        break;
+    case 11:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x10;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x1006;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x153;
+        break;
+    case 12:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300AE7F;
+        break;
+    case 13:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x23008E7F;
+        break;
+    case 14:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x23009E7F;
+        break;
+    case 15:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x23001E7F;
+        break;
+    case 16:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300AC3F;
+        break;
+    case 17:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300AC7F;
+        break;
+    case 18:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300ACBF;
+        break;
+    case 19:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300ACFF;
+        break;
+    case 20:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300AD3F;
+        break;
+    case 21:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300AD7F;
+        break;
+    case 22:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300ADBF;
+        break;
+    case 23:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300ADFF;
+        break;
+    case 24:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300AE3F;
+        break;
+    case 25:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300A27F;
+        break;
+    case 26:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300A67F;
+        break;
+    case 27:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2300AA7F;
+        break;
+    case 28:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2402C0C6;
+        break;
+    case 29:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2402C16B;
+        break;
+    case 30:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2402C0E7;
+        break;
+    case 31:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2402C108;
+        break;
+    case 32:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2402C129;
+        break;
+    case 33:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2402C14A;
+        break;
+    case 34:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x2402C1AD;
+        break;
+    }
+    M2C_FIELD(gx, u32 *, 0x5F0) = perf1;
+    switch (perf1) {
+    case 0:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x67000042;
+        break;
+    case 1:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x67000084;
+        break;
+    case 2:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x67000063;
+        break;
+    case 3:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x67000129;
+        break;
+    case 4:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x67000252;
+        break;
+    case 5:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x67000021;
+        break;
+    case 6:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x6700014B;
+        break;
+    case 7:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x6700018D;
+        break;
+    case 8:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x670001CF;
+        break;
+    case 9:
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+        ((volatile GXWritePipe *)0xCC008000)->word = 0x67000211;
+        break;
+    case 10:
+        M2C_FIELD(gx, u32 *, 0x5F4) = __rlwimi(M2C_FIELD(gx, u32 *, 0x5F4), 2, 4, 24, 27);
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x8;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x20;
+        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x5F4);
+        break;
+    case 11:
+        M2C_FIELD(gx, u32 *, 0x5F4) = __rlwimi(M2C_FIELD(gx, u32 *, 0x5F4), 3, 4, 24, 27);
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x8;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x20;
+        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x5F4);
+        break;
+    case 12:
+        M2C_FIELD(gx, u32 *, 0x5F4) = __rlwimi(M2C_FIELD(gx, u32 *, 0x5F4), 4, 4, 24, 27);
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x8;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x20;
+        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x5F4);
+        break;
+    case 13:
+        M2C_FIELD(gx, u32 *, 0x5F4) = __rlwimi(M2C_FIELD(gx, u32 *, 0x5F4), 5, 4, 24, 27);
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x8;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x20;
+        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x5F4);
+        break;
+    case 14:
+        M2C_FIELD(gx, u32 *, 0x5F4) = __rlwimi(M2C_FIELD(gx, u32 *, 0x5F4), 6, 4, 24, 27);
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x8;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x20;
+        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x5F4);
+        break;
+    case 15:
+        M2C_FIELD(gx, u32 *, 0x5F4) = __rlwimi(M2C_FIELD(gx, u32 *, 0x5F4), 7, 4, 24, 27);
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x8;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x20;
+        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x5F4);
+        break;
+    case 16:
+        M2C_FIELD(gx, u32 *, 0x5F4) = __rlwimi(M2C_FIELD(gx, u32 *, 0x5F4), 9, 4, 24, 27);
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x8;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x20;
+        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x5F4);
+        break;
+    case 17:
+        M2C_FIELD(gx, u32 *, 0x5F4) = __rlwimi(M2C_FIELD(gx, u32 *, 0x5F4), 8, 4, 24, 27);
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x8;
+        ((volatile GXWritePipe *)0xCC008000)->byte = 0x20;
+        ((volatile GXWritePipe *)0xCC008000)->word = M2C_FIELD(gx, u32 *, 0x5F4);
+        break;
+    case 18:
+        M2C_FIELD(__cpReg, u16 *, 6) = 2;
+        break;
+    case 19:
+        M2C_FIELD(__cpReg, u16 *, 6) = 3;
+        break;
+    case 20:
+        M2C_FIELD(__cpReg, u16 *, 6) = 4;
+        break;
+    case 21:
+        M2C_FIELD(__cpReg, u16 *, 6) = 5;
+        break;
+    }
+    M2C_FIELD(gx, u16 *, 2) = 0;
+}
+
 void fn_80317BA0(void) {
     extern void *__cpReg;
     M2C_FIELD(__cpReg, s16 *, 4) = 4;
