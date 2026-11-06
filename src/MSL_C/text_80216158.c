@@ -10,6 +10,13 @@ s32 fn_80218980(f64);
 f64 fn_80224240(f64, s32 *);
 f64 fn_802242C8(f64, s32);
 void fn_802166B8(void *, s32);
+extern u8 lbl_8040B970[72];
+static inline s32 MslCtypeUpper(s32 c) {
+    s32 outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) return c;
+    return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c];
+}
 struct decimal;
 void fn_80216344(struct decimal *, struct decimal *, struct decimal *);
 u64 fn_80215FCC(f64);
@@ -701,7 +708,72 @@ s32 fn_80216AB8(u8 *x, u8 *y) {
 }
 
 #pragma push
-#pragma inline off
+#pragma global_optimizer on
+void fn_80216BB8(decimal *out, const decimal *a, const decimal *b) {
+ s32 n,delta,count,round;
+ u8 *start,*p,*end,*scan;
+ u8 removed;
+ const u8 *bstart,*q,*qend,*tail;
+ u8 *borrow;
+ 
+ *out=*a;
+ if(b->sig.text[0]==0)return;
+ n=out->sig.length;
+ if(n<b->sig.length)n=b->sig.length;
+ delta=out->exp-b->exp;
+ n+=delta;
+ if(n>36)n=36;
+ while(out->sig.length<n)out->sig.text[out->sig.length++]=0;
+ start=out->sig.text;
+ p=start+n;
+ count=b->sig.length+delta;
+ if(count<n)p=start+count;
+ bstart=b->sig.text;
+ q=bstart+(p-start-delta);
+ tail=q;
+ while(p>start&&q>bstart){
+ --p;--q;
+ if(*p<*q){
+ borrow=p-1;
+ while(*borrow==0)--borrow;
+ while(borrow!=p){--*borrow; ++borrow;*borrow+=10;}
+ }
+ *p-=*q;
+ }
+ count=tail-bstart;
+ if(count<b->sig.length){
+ round=0;
+ if(*tail<5)round=1;
+ else if(*tail==5){
+ qend=b->sig.text+b->sig.length;
+ for(q=tail+1;q<qend;q++)if(*q)goto normalize;
+ p=start+count+delta;
+ if(*--p&1)round=1;
+ }
+ if(round){
+ if(*p<1){
+ borrow=p-1;
+ while(*borrow==0)--borrow;
+ while(borrow!=p){--*borrow;++borrow;*borrow+=10;}
+ }
+ --*p;
+ }
+ }
+ normalize:
+ scan=start;
+ while(*scan==0)scan++;
+ if(scan>start){
+ removed=scan-start;
+ out->exp-=removed;
+ end=start+out->sig.length;
+ while(scan<end)*start++=*scan++;
+ out->sig.length-=removed;
+ }
+ start=out->sig.text;
+ p=start+out->sig.length;
+ while(p>start){if(*--p!=0)break;}
+ out->sig.length=p-start+1;
+}
 void fn_80217094(decimal *dst, f64 x) {
     decimal a;
     decimal b;
@@ -2096,6 +2168,234 @@ void fn_8021DA4C(s32 str) {
     }
 }
 
+#pragma use_lmw_stmw on
+M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *chars_scanned, s32 *negative, s32 *overflow) {
+    extern u8 lbl_8040B970[72];
+    s32 scan_state = 1;
+    s32 count = 0;
+    s32 spaces = 0;
+    u32 value = 0;
+    u32 value_max = 0;
+    s32 c;
+    s32 outside;
+    s32 flag;
+#define ReadProc ((s32 (*)(void *, s32, s32))proc)
+
+    *overflow = 0;
+    *negative = 0;
+    if (base < 0 || base == 1 || base > 36 || max_width < 1) {
+        scan_state = 0x40;
+    } else {
+        count++;
+        c = ReadProc(ReadProcArg, 0, 0);
+    }
+    if (base != 0) {
+        value_max = 0xFFFFFFFF / base;
+    }
+    while (count <= max_width && c != -1 && !(scan_state & 0x60)) {
+        switch (scan_state) {
+        case 1:
+            outside = 1;
+            if ((u32)c <= 255) outside = 0;
+            if (outside) flag = 0;
+            else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x100;
+            if (flag) {
+                c = ReadProc(ReadProcArg, 0, 0);
+                spaces++;
+                break;
+            }
+            if (c == '+') {
+                count++;
+                c = ReadProc(ReadProcArg, 0, 0);
+            } else if (c == '-') {
+                count++;
+                c = ReadProc(ReadProcArg, 0, 0);
+                *negative = 1;
+            }
+            scan_state = 2;
+            break;
+        case 2:
+            if ((base == 0 || base == 16) && c == '0') {
+                scan_state = 4;
+                count++;
+                c = ReadProc(ReadProcArg, 0, 0);
+            } else {
+                scan_state = 8;
+            }
+            break;
+        case 4:
+            if (c == 'X' || c == 'x') {
+                base = 16;
+                scan_state = 8;
+                count++;
+                c = ReadProc(ReadProcArg, 0, 0);
+            } else {
+                if (base == 0) base = 8;
+                scan_state = 0x10;
+            }
+            break;
+        case 8:
+        case 0x10:
+            if (base == 0) base = 10;
+            if (value_max == 0) value_max = 0xFFFFFFFF / base;
+            outside = 1;
+            if ((u32)c <= 255) outside = 0;
+            if (outside) flag = 0;
+            else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x8;
+            if (flag) {
+                if ((c -= '0') >= base) {
+                    scan_state = (scan_state == 0x10) ? 0x20 : 0x40;
+                    c += '0';
+                    break;
+                }
+            } else {
+                outside = 1;
+                if ((u32)c <= 255) outside = 0;
+                if (outside) flag = 0;
+                else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 1;
+                if (!flag || ((u32)c > 255 ? c : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c]) - '7' >= base) {
+                    if (scan_state == 0x10) scan_state = 0x20;
+                    else scan_state = 0x40;
+                    break;
+                }
+                c = ((u32)c > 255 ? c : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c]) - '7';
+            }
+            if (value > value_max) *overflow = 1;
+            value *= base;
+            if ((u32)c > 0xFFFFFFFF - value) *overflow = 1;
+            value += c;
+            scan_state = 0x10;
+            count++;
+            c = ReadProc(ReadProcArg, 0, 0);
+            break;
+        }
+    }
+    if (!(scan_state & 0x34)) {
+        value = 0;
+        *chars_scanned = 0;
+    } else {
+        *chars_scanned = count + spaces - 1;
+    }
+    ReadProc(ReadProcArg, c, 1);
+#undef ReadProc
+    return value;
+}
+
+#pragma use_lmw_stmw on
+u64 fn_8021DEBC(s32 base, s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned, s32 *negative, s32 *overflow) {
+ extern u8 lbl_8040B970[72];
+ s32 scan_state = 1;
+ s32 count = 0;
+ s32 spaces = 0;
+ u64 value = 0;
+ u64 value_max = 0;
+ s32 c;
+ s32 outside;
+ s32 flag;
+#define ReadProc ((s32 (*)(void *, s32, s32))proc)
+ *overflow = 0;
+ *negative = 0;
+ if (base < 0 || base == 1 || base > 36 || max_width < 1) {
+  scan_state = 0x40;
+ } else {
+  count++;
+  c = ReadProc(ReadProcArg, 0, 0);
+ }
+ if (base != 0) {
+  value_max = __div2u(~0ULL, (u64)base);
+ }
+ while (count <= max_width && c != -1 && !(scan_state & 0x60)) {
+  switch (scan_state) {
+  case 1:
+   outside = 1;
+   if ((u32)c <= 255) outside = 0;
+   if (outside) flag = 0;
+   else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x100;
+   if (flag) {
+    c = ReadProc(ReadProcArg, 0, 0);
+    spaces++;
+    break;
+   }
+   if (c == '+') {
+    count++;
+    c = ReadProc(ReadProcArg, 0, 0);
+   } else if (c == '-') {
+    count++;
+    c = ReadProc(ReadProcArg, 0, 0);
+    *negative = 1;
+   }
+   scan_state = 2;
+   break;
+  case 2:
+   if ((base == 0 || base == 16) && c == '0') {
+    scan_state = 4;
+    count++;
+    c = ReadProc(ReadProcArg, 0, 0);
+   } else {
+    scan_state = 8;
+   }
+   break;
+  case 4:
+   if (c == 'X' || c == 'x') {
+    base = 16;
+    scan_state = 8;
+    count++;
+    c = ReadProc(ReadProcArg, 0, 0);
+   } else {
+    if (base == 0) base = 8;
+    scan_state = 0x10;
+   }
+   break;
+  case 8:
+  case 0x10:
+   if (base == 0) base = 10;
+   if (value_max == 0) value_max = __div2u(~0ULL, (u64)base);
+   outside = 1;
+   if ((u32)c <= 255) outside = 0;
+   if (outside) flag = 0;
+   else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x8;
+   if (flag) {
+    if ((c -= '0') >= base) {
+     scan_state = (scan_state == 0x10) ? 0x20 : 0x40;
+     c += '0';
+     break;
+    }
+   } else {
+    outside = 1;
+    if ((u32)c <= 255) outside = 0;
+    if (outside) flag = 0;
+    else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 1;
+    if (!flag || ((u32)c > 255 ? c : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c]) - '7' >= base) {
+     if (scan_state == 0x10) scan_state = 0x20;
+     else scan_state = 0x40;
+     break;
+    }
+    c = ((u32)c > 255 ? c : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c]) - '7';
+   }
+   if (value > value_max) *overflow = 1;
+   value *= (u64)base;
+   if ((u64)(u32)c > ~0ULL - value) *overflow = 1;
+   value += (u64)(u32)c;
+   scan_state = 0x10;
+   count++;
+   c = ReadProc(ReadProcArg, 0, 0);
+   break;
+  }
+ }
+ if (!(scan_state & 0x34)) {
+  value = 0;
+  *chars_scanned = 0;
+ } else {
+  *chars_scanned = count + spaces - 1;
+ }
+ ReadProc(ReadProcArg, c, 1);
+#undef ReadProc
+ return value;
+}
+#pragma use_lmw_stmw reset
+
+#pragma use_lmw_stmw reset
+
 s32 fn_8021E364(s32 str, s32 *end, s32 base) {
     M2C_UNK fn_8021DAA8(s32, s32, void *, s32 *, s32 *, s32 *, s32 *);
     extern s32 lbl_80570068;
@@ -2342,6 +2642,65 @@ u16 *fn_8021ECD4(s64 value, u16 *buff, wprint_format *format) {
 
     return p;
 }
+
+u16 *fn_8021EF90(u16 *buff,wprint_format *format,f64 value) {
+extern const u16 lbl_8040C088[];
+u16 *fn_8022073C(u16 *,const u16 *);
+decimal d;
+wprint_format temp;
+decform form;
+u8 point; f64 absolute;
+u16 *p;
+u32 exponent,digit;
+s32 n,shift;
+u8 nibble; u8 *byte,*bytes; s32 bit;
+point=*lbl_8040B7C0[0];
+if(format->precision>509)return 0;
+form.style=0;form.digits=32;fn_802171F8(&form,value,&d);
+switch(d.sig.text[0]) {
+case '0':
+d.exp=0;
+if(d.sign) {p=buff-5;if(format->conversion_char=='A')fn_8022073C(p,lbl_8040C088);else fn_8022073C(p,lbl_8040C088+5);}
+else {p=buff-4;if(format->conversion_char=='A')fn_8022073C(p,lbl_8040C088+10);else fn_8022073C(p,lbl_8040C088+14);}
+return p;
+case 'I':
+if(d.sign) {p=buff-5;if(format->conversion_char=='A')fn_8022073C(p,lbl_8040C088+18);else fn_8022073C(p,lbl_8040C088+23);}
+else {p=buff-4;if(format->conversion_char=='A')fn_8022073C(p,lbl_8040C088+28);else fn_8022073C(p,lbl_8040C088+32);}
+return p;
+case 'N':
+if(d.sign) {p=buff-5;if(format->conversion_char=='A')fn_8022073C(p,lbl_8040C088+36);else fn_8022073C(p,lbl_8040C088+41);}
+else {p=buff-4;if(format->conversion_char=='A')fn_8022073C(p,lbl_8040C088+46);else fn_8022073C(p,lbl_8040C088+50);}
+return p;
+}
+exponent=(((u32)((u8*)&value)[0]<<25)|((u32)((u8*)&value)[1]<<17))>>21;
+temp.justification_options=1;temp.sign_options=1;temp.precision_specified=0;temp.alternate_form=0;temp.argument_options=0;temp.conversion_char='d';temp.field_width=0;temp.precision=1;
+p=fn_8021EA90(exponent?exponent-1023:0,buff,temp);
+if(format->conversion_char=='a')*--p='p';else *--p='P';
+bytes=(u8*)&value;
+bit=format->precision*4+11;
+for(n=format->precision;n>=1;n--) {
+if(bit<64) {
+byte=bytes+(bit>>3);shift=7-(bit&7);
+nibble=(s32)*byte>>shift;
+if((bit&~7)!=((bit-4)&~7))nibble|=(u8)((s32)(byte[-1]<<8)>>shift);
+digit=nibble&15;
+if(digit<10)digit+='0';
+else if(format->conversion_char=='a')digit+=87;
+else digit+=55;
+} else digit='0';
+*--p=digit & 255;bit-=4;
+}
+if(format->precision || format->alternate_form)*--p=point;
+absolute=__fabs(value);
+if(0.0!=absolute)*--p='1';else *--p='0';
+if(format->conversion_char=='a')*--p='x';else *--p='X';
+*--p='0';
+if(d.sign)*--p='-';
+else if(format->sign_options==1)*--p='+';
+else if(format->sign_options==2)*--p=' ';
+return p;
+}
+
 #pragma use_lmw_stmw reset
 
 void fn_8021F3E4(u8 *dec, s32 new_length) {
