@@ -8,6 +8,9 @@ typedef struct { s32 hi,lo; } ScriptPair;
 typedef union { u64 v; ScriptPair i; } ScriptWord;
 void *fn_803AF448(void *);
 void fn_8037D0E8(void *, s32);
+M2C_UNK fn_8009429C(void *, s32 *);
+M2C_UNK fn_800179FC(void *, char *, ...);
+extern M2C_UNK lbl_803E7C98[54];
 static inline void PushIntArg6FBD4(void *list, s32 v) {
     u8 *q = (u8 *)fn_803AF448(list);
     void *str;
