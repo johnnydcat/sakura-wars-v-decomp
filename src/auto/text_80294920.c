@@ -976,38 +976,25 @@ return ret;
 }
 #pragma cplusplus reset
 void fn_802963D0(void *arg0, u16 *arg1) {
-    typedef struct {
-        u16 value;
-        u16 zero;
-    } Pair;
-    M2C_UNK fn_80297320(void *, u16 *);
-    Pair buf[8];
-    u16 v0 = arg1[0];
-    u16 v1 = arg1[1];
-    u16 v2 = arg1[2];
-    u16 v3 = arg1[3];
-    u16 v4 = arg1[4];
-    u16 v5 = arg1[5];
-    u16 v6 = arg1[6];
-    u16 v7 = arg1[7];
-
-    buf[0].value = v0;
-    buf[0].zero = 0;
-    buf[1].value = v1;
-    buf[1].zero = 0;
-    buf[2].value = v2;
-    buf[2].zero = 0;
-    buf[3].value = v3;
-    buf[3].zero = 0;
-    buf[4].value = v4;
-    buf[4].zero = 0;
-    buf[5].value = v5;
-    buf[5].zero = 0;
-    buf[6].value = v6;
-    buf[6].zero = 0;
-    buf[7].value = v7;
-    buf[7].zero = 0;
-    fn_80297320(arg0, (u16 *)buf);
+ M2C_UNK fn_80297320(void *, u16 *);
+ u16 buf[16];
+ u32 v0=arg1[0];
+ u32 v1=arg1[1];
+ u32 v2=arg1[2];
+ u32 v3=arg1[3];
+ u32 v4=arg1[4];
+ u32 v5=arg1[5];
+ u32 v6=arg1[6];
+ u32 v7=arg1[7];
+ buf[0]=v0; buf[1]=0;
+ buf[2]=v1; buf[3]=0;
+ buf[4]=v2; buf[5]=0;
+ buf[6]=v3; buf[7]=0;
+ buf[8]=v4; buf[9]=0;
+ buf[10]=v5; buf[11]=0;
+ buf[12]=v6; buf[13]=0;
+ buf[14]=v7; buf[15]=0;
+ fn_80297320(arg0,buf);
 }
 
 void fn_80296460(void *arg0, s32 arg1, f32 farg0) {
@@ -1631,8 +1618,7 @@ void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  return voice;
 }
 
-#pragma push
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_80297B50(void *arg0, void *arg1) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
@@ -1654,7 +1640,7 @@ void fn_80297B50(void *arg0, void *arg1) {
  OSRestoreInterrupts(level2);
  OSRestoreInterrupts(level);
 }
-#pragma pop
+#pragma global_optimizer reset
 M2C_UNK fn_80297C20(void *arg0, void *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2016,6 +2002,7 @@ M2C_UNK fn_80298770(s32 arg0) {
 }
 
 #pragma optimize_for_size on
+#pragma opt_common_subs off
 void *fn_80298840(void *arg0) {
     M2C_UNK fn_80298770(s32);
     extern u8 lbl_804158D0[];
@@ -2023,8 +2010,8 @@ void *fn_80298840(void *arg0) {
     extern f32 lbl_8057501C;
     Color6 *end;
     Color6 *p;
-    f32 one;
     f32 zero;
+    f32 one;
 
     one = lbl_80575018;
     zero = lbl_8057501C;
@@ -2042,6 +2029,7 @@ void *fn_80298840(void *arg0) {
     fn_80298770((s32) arg0 + 4);
     return arg0;
 }
+#pragma opt_common_subs reset
 #pragma optimize_for_size reset
 void fn_80298900(s32 arg0) {
     M2C_UNK fn_80298770(s32);
@@ -2580,6 +2568,7 @@ extern "C" void *memcpy(void *, const void *, u32);
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
+#pragma global_optimizer off
 extern "C" void fn_80299DF0(void *arg0, void *arg1) {
     void *buf;
     s32 result;
