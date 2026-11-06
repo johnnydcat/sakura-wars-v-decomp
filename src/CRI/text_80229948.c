@@ -12864,6 +12864,8 @@ void fn_80242BA0(s32 arg0) {
     u8 sp48[64], sp8[64];
     u8 *message;
     u8 *arg;
+    s32 v;
+    s32 z;
 
     if (!arg0) {
         message = lbl_803CDD58 + 0xC;
@@ -12878,14 +12880,16 @@ void fn_80242BA0(s32 arg0) {
         fn_8024992C(sp8, 64, message);
         fn_80244D04(sp8);
     } else {
-        M2C_FIELD(arg0, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0x20);
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        M2C_FIELD(arg0, s32 *, 0x14) = 0;
-        M2C_FIELD(arg0, s32 *, 0x18) = 0;
-        M2C_FIELD(arg0, s32 *, 0x28) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        v = M2C_FIELD(arg0, s32 *, 0x20);
+        z = 0;
+        M2C_FIELD(arg0, s32 *, 0xC) = z;
+        M2C_FIELD(arg0, s32 *, 0x10) = v;
+        M2C_FIELD(arg0, s32 *, 0x14) = z;
+        M2C_FIELD(arg0, s32 *, 0x18) = z;
+        M2C_FIELD(arg0, s32 *, 0x28) = z;
+        M2C_FIELD(arg0, s32 *, 0x2C) = z;
+        M2C_FIELD(arg0, s32 *, 0x30) = z;
+        M2C_FIELD(arg0, s32 *, 0x34) = z;
     }
 }
 
