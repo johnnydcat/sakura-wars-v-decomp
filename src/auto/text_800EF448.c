@@ -4475,13 +4475,6 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
     return arg0;
 }
 
-static inline void MarkActorsB0(void **list, u32 n) {
-    u32 i;
-    for (i = 0; i < n; i++) {
-        M2C_FIELD(list[i], u32 *, 0xB0) |= 1;
-    }
-}
-
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
@@ -6238,6 +6231,7 @@ void fn_800F8CA8(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+#pragma opt_common_subs off
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
     u32 i;
@@ -6248,12 +6242,12 @@ void fn_800F8CE0(void *arg0) {
         if (!(M2C_FIELD(arg0,f32*,0x64)<=M2C_FIELD(arg0,f32*,0x90))) {
             count=M2C_FIELD((void*)lbl_8056FFBC,u32*,0xBB0);
             p=(void**)((u8*)lbl_8056FFBC+0xBB4);
-            for(i=0;count>i;++i) M2C_FIELD(*(p+i),u32*,0xB0)|=1;
+            for(i=0;i<count;i++) M2C_FIELD(p[i],u32*,0xB0)|=1;
             M2C_FIELD(arg0,s32*,0x88)++;
         }
     }
 }
-
+#pragma opt_common_subs reset
 #pragma push
 #pragma dont_inline on
 void fn_800F8E3C(void *arg0, s32 arg1) {
@@ -39881,8 +39875,7 @@ extern "C" void fn_8013BD84(void *arg0) {
     q.y = y;
     q.w = M2C_FIELD(arg0, f32 *, 0xC8);
     z = M2C_FIELD(arg0, f32 *, 0xC4);
-    y = fn_8039E128(lbl_80572DBC);
-    q.y = y;
+    q.y = (f32) fn_8039E128(lbl_80572DBC);
     q.z = z;
     x = q.x;
     q.w = lbl_80572DBC;
@@ -43576,11 +43569,11 @@ s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  void *map; void *cell; s32 n;
  map=M2C_FIELD(arg0,void **,0x34);
  xmin=arg1-arg3; xmax=arg1+arg3;
- switch(M2C_FIELD(map,s32 *,0x7C)) { case 0: {
+ if(M2C_FIELD(map,s32 *,0x7C)==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
- } break; }
+ }
  {s32 lo=arg2-arg4; s32 hi=arg2+arg4; s32 limit=M2C_FIELD(map,s16 *,0x7A)-1;
  y=lo<0?0:lo; ymax=limit<hi?limit:hi;}
  for(;y<=ymax;y++) {
