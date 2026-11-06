@@ -488,6 +488,20 @@ void fn_802F6AA0(void *arg0) {
     M2C_FIELD(arg0, s16 *, 2) = 0;
 }
 
+#pragma dont_inline on
+#pragma global_optimizer off
+void *fn_802F88B0(s32 arg0,u32 arg1) {
+extern u8 lbl_804DC788[];
+u8 index;
+if(!arg0) return 0;
+if(arg1>0x3D) return 0;
+index=M2C_FIELD(arg0+arg1,u8*,0x24);
+if(!index) return 0;
+return lbl_804DC788+(index-1)*0xA4+0x68;
+}
+#pragma global_optimizer reset
+#pragma dont_inline reset
+
 #pragma dont_inline reset
 #pragma global_optimizer reset
 void *fn_802F8904(u32 arg0) {
