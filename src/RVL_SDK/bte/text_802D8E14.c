@@ -1098,6 +1098,10 @@ void fn_802F10B8(void) {
     fn_802F1280(0x13);
 }
 
+#pragma global_optimizer off
+u8 fn_802F1C90(u8 arg0) { if(arg0 != 255) lbl_804DBFA0[0]=arg0; return lbl_804DBFA0[0]; }
+#pragma global_optimizer reset
+
 void fn_802F1CAC(void) {
 
 }
