@@ -563,6 +563,7 @@ typedef struct Color4f {
 } Color4f;
 #pragma push
 #pragma dont_inline off
+static inline u32 PackColor893C8(const Color4f *c) { extern const f32 lbl_805758EC; u32 lo=(u8)(s32)(lbl_805758EC*c->r); u32 hi=((s32)(lbl_805758EC*c->b)<<16)&0xFF0000; lo=(lo&~0xFF00)|(((s32)(lbl_805758EC*c->g)<<8)&0xFF00); hi=(hi&~0xFF000000)|((s32)(lbl_805758EC*c->a)<<24); return lo|hi; }
 static inline Color4f ScaleColor893C8(const Color4f *c, f32 w) { Color4f r; r.r=c->r*w; r.g=c->g*w; r.b=c->b*w; r.a=c->a*w; return r; }
 static inline Color4f AddColor893C8(const Color4f *a, const Color4f *b) { Color4f r; r.r=a->r+b->r; r.g=a->g+b->g; r.b=a->b+b->b; r.a=a->a+b->a; return r; }
 #pragma pop
@@ -1438,8 +1439,8 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
 
 #pragma dont_inline off
 void fn_803893C8(void *arg0,void *arg1,void *arg2,u32 flags,u32 slot,u32 dst,u32 src,u32 count) {
-extern f32 lbl_805758F0,lbl_805758F8,lbl_805758EC;
-f32 scale, range;
+extern f32 lbl_805758F0;
+extern const f32 lbl_805758F8,lbl_805758EC;
 u32 i;
 s32 off16,off4,off8;
 f32 *weights;
@@ -1450,7 +1451,7 @@ if(!M2C_FIELD(arg0,void **,16) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,
 if(!M2C_FIELD(arg0,void **,24) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,180)) flags&=~8192U;
 if(!M2C_FIELD(arg0,void **,40) || lbl_805758F0==M2C_FIELD((u8*)arg2+slot*4,f32*,72)) flags&=~1024U;
 weights=(f32*)((u8*)arg2+slot*4);
-scale=lbl_805758F8;range=lbl_805758EC;
+
 off16=off4=off8=0;
 for(i=0;i<count;i++) {
 if(flags&512) {
@@ -1479,13 +1480,13 @@ Color4f result, input, product;
 f32 weight;
 f32 baseA,baseB,baseG,baseR;
 weight=weights[27];
-baseA=scale*(f32)(a>>24); baseB=scale*(f32)((a>>16)&255);
-baseG=scale*(f32)((a>>8)&255); baseR=scale*(f32)(a&255);
-input.a=scale*(f32)(b>>24); input.b=scale*(f32)((b>>16)&255);
-input.g=scale*(f32)((b>>8)&255); input.r=scale*(f32)(b&255);
+baseA=lbl_805758F8*(f32)(a>>24); baseB=lbl_805758F8*(f32)((a>>16)&255);
+baseG=lbl_805758F8*(f32)((a>>8)&255); baseR=lbl_805758F8*(f32)(a&255);
+input.a=lbl_805758F8*(f32)(b>>24); input.b=lbl_805758F8*(f32)((b>>16)&255);
+input.g=lbl_805758F8*(f32)((b>>8)&255); input.r=lbl_805758F8*(f32)(b&255);
 product=ScaleColor893C8(&input,weight);
 result.r=baseR+product.r; result.g=baseG+product.g; result.b=baseB+product.b; result.a=baseA+product.a;
-*out=((u8)(s32)(range*result.r)|((u8)(s32)(range*result.g)<<8))|(((u8)(s32)(range*result.b)<<16)|((s32)(range*result.a)<<24));
+*out=((u8)(s32)(lbl_805758EC*result.r)|((u8)(s32)(lbl_805758EC*result.g)<<8))|(((u8)(s32)(lbl_805758EC*result.b)<<16)|((s32)(lbl_805758EC*result.a)<<24));
 }
 if(flags&4096) {
 u8 *sourceBase=M2C_FIELD(arg1,u8 **,16);
@@ -4276,55 +4277,12 @@ void fn_803914D0(void *arg0,void *arg1,s32 arg2) {
 f32 fn_8039E128(f32);
 extern u8 lbl_803DAFC8[];
 extern const f32 lbl_80575980,lbl_80575984,lbl_80575988,lbl_8057598C,lbl_80575990,lbl_80575994;
-s32 count,kind,a14,a2c,a74,a80,a84;
+s32 count,kind;
 u32 limit,amount;
 u8 *start,*end,*particle;
 u8 *table=lbl_803DAFC8;
 f32 inv,two,scale,r,amplitude;
 s32 randomIndex;
-f32 wa4;
-f32 wa8;
-f32 wac;
-f32 wb0;
-f32 wb4;
-f32 wb8;
-f32 wbc;
-f32 wc0;
-f32 wc4;
-f32 wc8;
-f32 wcc;
-f32 wd0;
-f32 wd4;
-f32 wd8;
-f32 wdc;
-f32 t0,t1,t2,t3;
-f32 v9c;
-f32 v70;
-f32 v6c;
-f32 v68;
-f32 v64;
-f32 v60;
-f32 v5c;
-f32 v58;
-f32 v54;
-f32 v50;
-f32 v4c;
-f32 v48;
-f32 v44;
-f32 v40;
-f32 v3c;
-f32 v38;
-f32 v34;
-f32 v30;
-f32 v28;
-f32 v24;
-f32 v20;
-f32 v1c;
-f32 v18;
-f32 v10;
-f32 vc;
-f32 v8;
-f32 v4;
 if(arg0==0 || arg1==0)return;
 start=(u8*)arg0+0x114;
 count=M2C_FIELD(arg1,s32*,0);
@@ -4335,49 +4293,7 @@ M2C_FIELD(arg0,f32*,0xF8)=lbl_80575984;M2C_FIELD(arg0,f32*,0xF0)=lbl_80575988;M2
 M2C_FIELD(arg0,u32*,0x94)=amount;if(amount>=limit)M2C_FIELD(arg0,u32*,0x94)=limit;
 r=M2C_FIELD(arg1,f32*,0x90);if(r<lbl_80575984)inv=lbl_8057598C;else inv=lbl_80575988/r;
 kind=M2C_FIELD(arg1,s32*,0x88);scale=lbl_80575980;
-wa4=scale*M2C_FIELD(arg1,f32*,0xa4);
-wa8=M2C_FIELD(arg1,f32*,0xa8);
-wac=M2C_FIELD(arg1,f32*,0xac);
-wb0=M2C_FIELD(arg1,f32*,0xb0);
-wb4=M2C_FIELD(arg1,f32*,0xb4);
-wb8=M2C_FIELD(arg1,f32*,0xb8);
-wbc=M2C_FIELD(arg1,f32*,0xbc);
-wc0=M2C_FIELD(arg1,f32*,0xc0);
-wc4=M2C_FIELD(arg1,f32*,0xc4);
-wc8=M2C_FIELD(arg1,f32*,0xc8);
-wcc=M2C_FIELD(arg1,f32*,0xcc);
-wd0=M2C_FIELD(arg1,f32*,0xd0);
-wd4=M2C_FIELD(arg1,f32*,0xd4);
-wd8=M2C_FIELD(arg1,f32*,0xd8);
-wdc=M2C_FIELD(arg1,f32*,0xdc);
-t0=M2C_FIELD(table,f32*,0x4c0);
-t1=M2C_FIELD(table,f32*,0x4c4);
-t2=M2C_FIELD(table,f32*,0x4c8);
-t3=M2C_FIELD(table,f32*,0x4cc);
-M2C_FIELD(arg0,f32*,0x98)=inv;M2C_FIELD(arg0,s32*,0xA0)=kind;M2C_FIELD(arg0,s32*,0x9C)=M2C_FIELD(table+0x4A8,s32*,kind*4);
-M2C_FIELD(arg0,f32*,0xfc)=wa4;
-M2C_FIELD(arg0,f32*,0xa4)=wa8;
-M2C_FIELD(arg0,f32*,0xa8)=wac;
-M2C_FIELD(arg0,f32*,0xac)=wb0;
-M2C_FIELD(arg0,f32*,0xb0)=wb4;
-M2C_FIELD(arg0,f32*,0xb4)=wb8;
-M2C_FIELD(arg0,f32*,0xb8)=wbc;
-M2C_FIELD(arg0,f32*,0xbc)=wc0;
-M2C_FIELD(arg0,f32*,0xc0)=wc4;
-M2C_FIELD(arg0,f32*,0xd4)=wc8;
-M2C_FIELD(arg0,f32*,0xd8)=wcc;
-M2C_FIELD(arg0,f32*,0xdc)=wd0;
-M2C_FIELD(arg0,f32*,0xe0)=wd4;
-M2C_FIELD(arg0,f32*,0xe4)=wd8;
-M2C_FIELD(arg0,f32*,0xe8)=wdc;
-M2C_FIELD(arg0,f32*,0x100)=t0;
-M2C_FIELD(arg0,f32*,0x104)=t1;
-M2C_FIELD(arg0,f32*,0x108)=t2;
-M2C_FIELD(arg0,f32*,0x10c)=t3;
-M2C_FIELD(arg0,f32*,0xc4)=wb8;
-M2C_FIELD(arg0,f32*,0xc8)=wbc;
-M2C_FIELD(arg0,f32*,0xcc)=wc0;
-M2C_FIELD(arg0,f32*,0xd0)=wc4;
+InitAppearance914D0(arg0,inv,kind,M2C_FIELD(table+0x4A8,s32*,kind*4),M2C_FIELD(table,f32*,0x4cc),M2C_FIELD(table,f32*,0x4c8),M2C_FIELD(table,f32*,0x4c4),M2C_FIELD(table,f32*,0x4c0),M2C_FIELD(arg1,f32*,0xdc),M2C_FIELD(arg1,f32*,0xd8),M2C_FIELD(arg1,f32*,0xd4),M2C_FIELD(arg1,f32*,0xd0),M2C_FIELD(arg1,f32*,0xcc),M2C_FIELD(arg1,f32*,0xc8),M2C_FIELD(arg1,f32*,0xb4),M2C_FIELD(arg1,f32*,0xb0),M2C_FIELD(arg1,f32*,0xac),M2C_FIELD(arg1,f32*,0xa8),M2C_FIELD(arg1,f32*,0xc4),M2C_FIELD(arg1,f32*,0xc0),M2C_FIELD(arg1,f32*,0xbc),M2C_FIELD(arg1,f32*,0xb8),scale*M2C_FIELD(arg1,f32*,0xa4));
 particle=M2C_FIELD(arg0,u8**,0);two=lbl_80575994;
 for(count=0;count<M2C_FIELD(arg0,s32*,4);count++,particle+=0x60){
 M2C_FIELD(particle,s32*,0x40)=0;
