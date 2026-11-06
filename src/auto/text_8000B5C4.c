@@ -430,6 +430,11 @@ static inline s32 SwapAngle_80042D48(f32 *p) {
     return fn_80381544(lbl_80571324 * SwapF32p_8004747C(p));
 }
 
+extern const f32 lbl_80571158;
+static inline s32 SwapAngle_80031FD4(f32 *p) {
+    return fn_80381544(lbl_80571158 * SwapF32p_8004747C(p));
+}
+
 static inline f32 ReadSwapF32(f32 *p) {
     f32 v = *p;
     u32 u = __lwbrx(&v, 0);
