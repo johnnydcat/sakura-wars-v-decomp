@@ -7912,7 +7912,7 @@ void fn_802371E8(void) {
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
     s32 j;
-    s16 x;
+    s32 x;
     s32 hi;
     s32 sample;
     u8 *p;
@@ -7937,6 +7937,7 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
         hi = statep[0];
         x = ((sample ^ hi) & 0x1FFF) + 1;
         statep[0] = (arg_sp8 + hi * arg7) & 0x7FFF;
+        x = (s16)x;
         p += 2;
         for (j = 0; j < 16; j++) {
             sample = *(s8 *)p++;
@@ -10783,6 +10784,8 @@ u8 *fn_8023ED88(void) {
     return lbl_80411EE8;
 }
 #pragma pop
+#pragma push
+#pragma global_optimizer off
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
  s32 size, excess, bytes, total, count, limit, result, received, completed;
