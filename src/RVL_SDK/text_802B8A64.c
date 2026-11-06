@@ -2117,6 +2117,15 @@ u8 fn_802C5700(void) {
     return temp_r31;
 }
 
+void fn_802C57F0(s32 chan) {
+    extern void *lbl_804A6CD0[];
+    u8 *p = lbl_804A6CD0[chan];
+
+    p[0x8CB] = p[0x8CC];
+    p[0x994] = 0;
+    M2C_FIELD(p, s32 *, 0x838) = (p[0x8CC] != 0);
+}
+
 void fn_802C6C00(void) {
     M2C_UNK fn_802CF090();
     fn_802CF090();
