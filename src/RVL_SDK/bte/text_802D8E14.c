@@ -12405,7 +12405,7 @@ void fn_802F84C4(void *arg0,s32 arg1) {
 
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling off
 void fn_802F8658(void *arg0) {
 extern u8 lbl_804DC788[];
 u8 *msg=lbl_8041EF40;
@@ -12426,8 +12426,9 @@ if(lbl_804DC788[0x414]>=5U) fn_802D87A0((void*)0x90004,msg+0x58,0x695);
 }
 } else if(lbl_804DC788[0x414]>=5U) fn_802D87A0((void*)0x90004,msg+0x90,M2C_FIELD(arg0,u16*,0x12));
 divisor=M2C_FIELD(arg0,u16*,0x12);
-a=8000/(s32)divisor; b=5000/(s32)divisor; c=12000/(s32)divisor;
+a=8000/(s32)divisor; b=5000/(s32)divisor;
 M2C_FIELD(arg0,u16*,0x9c)=a;
+c=12000/(s32)divisor;
 M2C_FIELD(arg0,u16*,0x9e)=b; M2C_FIELD(arg0,u16*,0xa0)=c;
 if(lbl_804DC788[0x414]>=5U) fn_802D87E0((void*)0x90004,msg+0xb8,(u16)a,(u16)b,(u16)c);
 }
@@ -15758,10 +15759,10 @@ void fn_80300978(u32 handle, u16 *arg1) {
             fn_802D87A0((void *) 0xA0001, msg + 0x138, handle);
         }
     } else if (*arg1 == 0) {
-        u8 f = conn->pad_01[0] | 4;
-        s32 set = f & 2;
+        u32 f = conn->pad_01[0];
+        f |= 4;
         conn->pad_01[0] = f;
-        if (set) {
+        if (f & 2) {
             conn->state = 3;
             if (conn->pad_01[0] & 1) {
                 fn_802FF3EC(conn);
