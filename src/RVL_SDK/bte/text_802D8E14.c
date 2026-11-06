@@ -1274,12 +1274,15 @@ s32 fn_802E0748(void *arg0) {
 u8 fn_802E0BAC(s32 arg0) {
     s32 fn_8021864C(void *, void *, s32);
     void fn_802E26BC(s32, s32);
-    s32 i;
+    s32 i = 0;
     u8 *p = lbl_804D8ED8 + 0x1F30;
-    for (i = 0; i < 16; i++, p += 0x88) {
-        if (p[0x76] & 0x80) {
-            if (fn_8021864C(p + 0x1C, (void *)arg0, 6) == 0) goto found;
-        }
+    while (i < 16) {
+        if (!(p[0x76] & 0x80)) goto next;
+        if (fn_8021864C(p + 0x1C, (void *)arg0, 6) != 0) goto next;
+        goto found;
+next:
+        i++;
+        p += 0x88;
     }
     p = NULL;
 found:
@@ -1869,6 +1872,34 @@ s32 fn_802E6014(u32 arg0) {
     }
     return 0;
 }
+
+#pragma opt_strength_reduction off
+s32 fn_802E6084(void) {
+    extern u8 lbl_804D8ED8[];
+    s32 n = 0;
+    u16 v;
+
+    v = M2C_FIELD(lbl_804D8ED8, u16 *, 0x185C);
+    if (v < 7) {
+        if (v >= 2) {
+            n++;
+        }
+    }
+    v = M2C_FIELD(lbl_804D8ED8, u16 *, 0x1890);
+    if (v < 7) {
+        if (v >= 2) {
+            n++;
+        }
+    }
+    v = M2C_FIELD(lbl_804D8ED8, u16 *, 0x18C4);
+    if (v < 7) {
+        if (v >= 2) {
+            n++;
+        }
+    }
+    return n;
+}
+#pragma opt_strength_reduction reset
 
 s32 fn_802E60E4(void *arg0) {
     s32 fn_8021864C(void *, void *, s32);
