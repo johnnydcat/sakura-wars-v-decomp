@@ -971,7 +971,7 @@ void fn_80159EE8(void *arg0, f32 farg0) {
 M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
     s32 fn_8015B594(const void *);
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
-    M2C_UNK fn_8015A0F0(void *, s32, s32, f32);
+    M2C_UNK fn_8015A0F0(Obj8015 *, s32, s32, f32);
     s32 fn_8015ABE4(void *, s32);
     extern const f32 lbl_8057305C;
     void *temp;
@@ -1017,9 +1017,8 @@ M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
     }
 }
 
-M2C_UNK fn_8015A0F0(void *arg0, s32 delta, s32 noUpdate, f32 speed) {
+M2C_UNK fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     typedef struct { s32 type; f32 a, b, c; s32 cur; s32 angle; } Rot8015;
-    typedef struct { u8 pad[0x60]; void **nodes; u8 pad2[0x1B4]; s32 rot; s32 pad3; s32 dir; } Obj8015;
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_8057305C;
     extern const f32 lbl_80573054;
@@ -1028,7 +1027,6 @@ M2C_UNK fn_8015A0F0(void *arg0, s32 delta, s32 noUpdate, f32 speed) {
     s32 angle;
     s32 i;
     void *node;
-    Obj8015 *self = arg0;
 
     if (delta == 0) {
         return;
