@@ -17813,7 +17813,7 @@ void fn_8025B0C0(s32 arg0) {
     void fn_8025CCC8(void);
     void fn_8025CEF4(void);
     M2C_UNK fn_8025D120();
-    M2C_UNK fn_8025D5BC();
+    void fn_8025D5BC(void);
     M2C_UNK fn_8025D9C8();
     void fn_8025DC58(void);
     s32 *fn_8025DD2C();
