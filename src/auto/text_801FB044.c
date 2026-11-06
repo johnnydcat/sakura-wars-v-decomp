@@ -1,5 +1,9 @@
 /* Functions from 0x801FB044 to 0x801FE4FC, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline s32 AnimationAtEnd801F(void *p) { return M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124); }
+#pragma pop
 
 typedef struct Holder801F {
     u8 pad[0x3C];
