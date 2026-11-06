@@ -1,5 +1,66 @@
 /* Functions from 0x801D9CC8 to 0x801DB304, found by decomp-toolkit. */
 #include "common.h"
+s32 strlen(const char *);
+s32 fn_803ACD98(void **, const char *, s32, s32);
+M2C_UNK fn_8037D0E8(void *, s32);
+static inline void StrRef_init(void **self, const char *s) {
+    u32 flag;
+    s32 len;
+    s32 ret;
+
+    flag = s != NULL;
+    if (flag != 0) {
+        flag = *(s8 *) s != 0;
+    }
+    if (flag != 0) {
+        len = strlen(s);
+        if (s == NULL || len <= 0) {
+            ret = 0;
+        } else {
+            ret = fn_803ACD98(self, s, len, 0);
+        }
+    } else {
+        ret = 0;
+    }
+    *self = (void *) ret;
+}
+static inline void StrRef_release(void **self) {
+    s32 count;
+    void *obj;
+
+    obj = *self;
+    if (obj != NULL) {
+        count = M2C_FIELD(obj, s32 *, 8) - 1;
+        M2C_FIELD(obj, s32 *, 8) = count;
+        if (count == 0) {
+            fn_8037D0E8(obj, 0);
+        }
+    }
+}
+static inline void StrRef_setLocalized(void **slot, s32 lang, const char *s) {
+    void fn_8008F8D0(void **, void **, s32);
+    void fn_801D98C0(void **, void *);
+    extern s32 lbl_8056FC10;
+    void *src;
+    void *conv;
+    void *out;
+
+    StrRef_init(&src, s);
+    fn_8008F8D0(&conv, &src, lang);
+    fn_801D98C0(&out, conv != NULL ? (u8 *)conv + 0xC : (void*)lbl_8056FC10);
+    StrRef_release(slot);
+    if (out != NULL) {
+        M2C_FIELD(out, s32 *, 8)++;
+    }
+    *slot = out;
+    StrRef_release(&out);
+    StrRef_release(&conv);
+    StrRef_release(&src);
+}
+extern const f32 lbl_80573CA0,lbl_80573CA4,lbl_80573CA8,lbl_80573CAC,lbl_80573CB0,lbl_80573CB4,lbl_80573CB8,lbl_80573CBC,lbl_80573CC0,lbl_80573CC4,lbl_80573CC8;
+extern u8 lbl_8043B210[];
+extern s32 lbl_803C5298[],lbl_803C52A4[];
+
 
 #pragma cplusplus on
 struct ActorVt {
