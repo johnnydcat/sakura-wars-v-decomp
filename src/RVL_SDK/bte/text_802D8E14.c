@@ -2341,8 +2341,8 @@ s32 fn_802F35CC(u16 arg0, u8 arg1) {
     void fn_802F6EAC(void);
     extern u8 lbl_804D8ED8[];
     u8 sp8;
-    s32 ret = 1;
     u8 *list;
+    s32 ret = 1;
     u8 *p;
     u8 *next;
 
@@ -2461,10 +2461,10 @@ void fn_802F42D4(void *arg0) {
 void fn_802F51CC(void *arg0) {
  void fn_802F36F8(void*); void fn_802F521C(s32); void fn_802F1CB0(void*,u32,void*);
  switch(M2C_FIELD(arg0,u16*,0x14)) {
- case 2: fn_802F36F8(M2C_FIELD(arg0,void**,0x10)); break;
- case 3: fn_802F1CB0(M2C_FIELD(arg0,void**,0x10),0x1E,0); break;
- case 4: fn_802F521C(1); break;
- case 0x49: break;
+ case 2: fn_802F36F8(M2C_FIELD(arg0,void**,0x10)); return;
+ case 3: fn_802F1CB0(M2C_FIELD(arg0,void**,0x10),0x1E,0); return;
+ case 4: fn_802F521C(1); return;
+ case 0x49: return;
  }
 }
 
@@ -3013,6 +3013,27 @@ p[2]=1;
 p[3]=fn_802FCEBC(3,p,0x73);
 M2C_FIELD(buffer,u16*,2)=4;
 fn_802FD638(arg0,(s32)buffer);
+}
+}
+
+void fn_802FC264(void *arg0,s32 arg1,s8 arg2) {
+void *fn_802D5BC0(s32);
+u8 fn_802FCEBC(u16,u8*,u8);
+M2C_UNK fn_802FD638(void*,s32);
+u32 flag;
+u8 *p;
+flag=M2C_FIELD(arg0,u8 *,0x6D)!=0;
+flag=(flag*2)&0xFE;
+p=fn_802D5BC0(2);
+if(p) {
+M2C_FIELD(p,u16 *,4)=9;
+p[0x11]=flag|1|((arg1*4)&0x3FC);
+p[0x12]=255;
+p[0x13]=1;
+p[0x14]=arg2;
+p[0x15]=fn_802FCEBC(2,p+M2C_FIELD(p,u16 *,4)+8,9);
+M2C_FIELD(p,u16 *,2)=5;
+fn_802FD638(arg0,(s32)p);
 }
 }
 
