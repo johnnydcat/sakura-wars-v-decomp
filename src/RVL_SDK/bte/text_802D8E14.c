@@ -1749,6 +1749,20 @@ u8 fn_802E1384(void) {
     return (u8) ((M2C_FIELD(lbl_804D8ED8, u8 *, 0x64E) - 5) == 0);
 }
 
+s32 fn_802E13A0(u8 arg0,u8 arg1) {
+ extern u8 lbl_8041BA90[];
+ u8 fn_802ED814(u8,u8);
+ if(lbl_804D8ED8[0x27C0]>=3U)
+ ((void (*)(void*,const void*,u32,u32,u32,u32))fn_802D8800)((void*)0xD0002,lbl_8041BA90,arg0,lbl_804D8ED8[0x27BD],arg1,lbl_804D8ED8[0x27BE]);
+ if(!(lbl_804D8ED8[0x645]&8) && !(lbl_804D8ED8[0x644]&0x10) && !(lbl_804D8ED8[0x645]&0x10)) return 4;
+ if(lbl_804D8ED8[0x27BD]!=arg0 || lbl_804D8ED8[0x27BE]!=arg1) {
+ if(fn_802ED814(arg0,arg1)) {
+ lbl_804D8ED8[0x27BD]=arg0;lbl_804D8ED8[0x27BE]=arg1;
+ }else return 3;
+ }
+ return 0;
+}
+
 void fn_802E18EC(u8 *arg0) {
  void fn_802D8D90(void *,s16,s32);
  void fn_802ECB20(void);
