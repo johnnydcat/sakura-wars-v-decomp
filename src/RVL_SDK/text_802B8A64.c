@@ -2789,6 +2789,33 @@ void fn_802C6C00(void) {
     fn_802CF090();
 }
 
+s32 fn_802C6C10(void *arg0,u32 arg1,u8 arg2,s32 arg3) {
+WudCommand7200 cmd;
+cmd.command=0x12;
+cmd.length=2;
+cmd.data[0]=arg2?0:4;
+cmd.callback=(void (*)(s32,s32))arg3;
+switch(arg1) {
+case 0:cmd.data[1]=48;break;
+case 1:cmd.data[1]=49;break;
+case 2:cmd.data[1]=51;break;
+case 3:cmd.data[1]=50;break;
+case 4:cmd.data[1]=53;break;
+case 5:cmd.data[1]=55;break;
+case 6:cmd.data[1]=50;break;
+case 7:cmd.data[1]=53;break;
+case 8:cmd.data[1]=55;break;
+case 9:cmd.data[1]=62;break;
+case 10:cmd.data[1]=50;break;
+case 11:cmd.data[1]=55;break;
+case 15:cmd.data[1]=55;break;
+case 12:cmd.data[1]=52;break;
+case 13:cmd.data[1]=53;break;
+case 14:cmd.data[1]=61;break;
+}
+return WudPush6E80(arg0,cmd);
+}
+
 #pragma global_optimizer off
 s32 fn_802C6E80(void *arg0, s32 arg1, s32 arg2, void (*arg3)(s32,s32)) {
 M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
