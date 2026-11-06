@@ -27562,6 +27562,7 @@ void fn_801BD21C(s32 arg0) {
 
 #pragma push
 #pragma opt_common_subs off
+#pragma global_optimizer off
 s32 fn_801BD224(void *arg0) {
     s32 fn_800116AC();
     void *fn_8001787C(s32);
