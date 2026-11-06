@@ -1,5 +1,4 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
-#define FN80063CA8_PTR 1
 #include "common.h"
 typedef struct Flags8001AC78 { unsigned high:3; unsigned loading:1; unsigned low:28; } Flags8001AC78;
 typedef struct Obj13520 { u8 pad0[0x6C]; void *object; u8 pad70[0x40]; void *buffer; s32 id, active, valueBC, valueC0, valueC4, valueC8; } Obj13520;
