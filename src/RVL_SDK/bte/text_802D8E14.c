@@ -478,6 +478,11 @@ void fn_802DF84C(u8 *arg0) {
     }
 }
 
+void fn_802DFB04(s16 arg0) {
+ extern u8 lbl_804D8ED8[];
+ M2C_FIELD(lbl_804D8ED8,s16*,0x4C6)=arg0;
+}
+
 u16 fn_802DFBEC(void) {
     extern u8 lbl_804D8ED8[];
     u8 *p = lbl_804D8ED8 + 0x34;
