@@ -1,5 +1,8 @@
 /* Functions from 0x801D9CC8 to 0x801DB304, found by decomp-toolkit. */
 #include "common.h"
+typedef struct MenuSelection {u8 pad[0xB8];s32 selected;} MenuSelection;
+static inline s32 MenuPressed(u32 mask){s32 fn_80092B6C(s32,u32);return fn_80092B6C(0,mask);}
+
 s32 strlen(const char *);
 s32 fn_803ACD98(void **, const char *, s32, s32);
 M2C_UNK fn_8037D0E8(void *, s32);
