@@ -579,6 +579,7 @@ extern "C" void fn_802A8020(void *arg0) {
     }
     fn_80351AB0(lock);
 }
+#pragma opt_common_subs reset
 #pragma cplusplus reset
 
 void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
