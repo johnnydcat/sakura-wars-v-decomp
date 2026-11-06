@@ -1047,6 +1047,7 @@ void *fn_803B0F7C(void *arg0, s32 arg1, f32 arg2) {
     return arg0;
 }
 
+#pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
 ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
@@ -1075,6 +1076,7 @@ ItemList *fn_803B10D4(ItemList *arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma opt_strength_reduction reset
 
 #pragma cplusplus on
 #pragma dont_inline on
