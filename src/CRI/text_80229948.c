@@ -8757,6 +8757,7 @@ s32 fn_8023E278(void *arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline off
+#pragma global_optimizer off
 s32 fn_8023E338(s32 a0){
 extern s32 lbl_80454E30[];extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
@@ -8782,6 +8783,7 @@ if(!found)found=0;else fn_80249918(file,0x129,arg0);}
 done:
 return CriOpenNameE338(base,path,found,file);
 }
+#pragma global_optimizer reset
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
