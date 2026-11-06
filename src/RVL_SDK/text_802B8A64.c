@@ -2834,6 +2834,18 @@ s32 fn_802D82A0(void) {
     return 0;
 }
 
+void fn_802D8570(void) {
+    extern u8 lbl_804D5140[];
+    extern u8 lbl_80570419;
+
+    fn_802B8EF0();
+    fn_802D71D0();
+    M2C_FIELD(lbl_804D5140, u8 *, 0x29) = 5;
+    M2C_FIELD(lbl_804D5140, u8 *, 0x28) = 0;
+    lbl_80570419 = 0;
+    fn_802D71A0();
+}
+
 void fn_802D85C0(s16 *arg0, s16 arg1) {
     extern void *lbl_80570430;
     void fn_802D5CB0(void);
