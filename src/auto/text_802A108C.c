@@ -1061,16 +1061,13 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     path=info.path;
     if(path!=NULL) {
       c=info.c; b=info.b;
-      switch(*path == '/') {
-      default: break;
-      case 0:
+      if (*path != '/') {
         len1=strlen(path); len2=strlen(arg0->root);
         if((u32)(len1+len2)>=0x100) return 0;
         fn_8021C474(buf,arg0->root,len2+1);
         fn_8021C4E4(buf,path,len1+1);
         path=buf;
-        break;
-      
+
       }
       return arg0->openPath(arg2,arg3,path,b,c);
     }
@@ -1080,6 +1077,7 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 #pragma push
 #pragma global_optimizer off
+#pragma opt_strength_reduction off
 extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];
@@ -1092,10 +1090,10 @@ extern "C" s32 fn_802A2A50(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
         return 0;
     }
     path = info.path;
-    if (path != NULL) {
+    if (path) {
         c = info.e;
         b = info.d;
-        if (isAbsolutePath(path)) {
+        if (*path == '/') {
         } else {
             len1 = strlen(path);
             len2 = strlen(arg0->root);
@@ -1504,6 +1502,7 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     s32 len;
     s32 *table;
     char *path;
+    s32 bit;
 
     if (arg1 == 0) {
         return -1;
@@ -1515,7 +1514,8 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     node = (void *) (arg1 + index * 0x14 + 8);
     len = strlen(arg2);
     while (!(M2C_FIELD(node, u16 *, 0) & 1)) {
-        if ((s32) (M2C_FIELD(node, u16 *, 2) >> 3) < len && ((1 << (7 - (M2C_FIELD(node, u16 *, 2) & 7))) & ((s8 *) arg2)[M2C_FIELD(node, u16 *, 2) >> 3])) {
+        bit = M2C_FIELD(node, u16 *, 2);
+        if ((bit >> 3) < len && ((1 << (7 - (bit & 7))) & ((s8 *) arg2)[bit >> 3])) {
             index = M2C_FIELD(node, s32 *, 8);
         } else {
             index = M2C_FIELD(node, s32 *, 4);
