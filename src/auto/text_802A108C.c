@@ -1561,16 +1561,19 @@ void *fn_802A3BB0(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_802A3BF0(void *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
+extern "C" s32 fn_802A3BF0(Loader3BF0 *self, u32 arg1, VRequest3BF0 *req, s32 *arg3, s32 arg4) {
 #pragma dont_inline on
     struct { s32 unk0; void *path; s32 unk8; s32 unkC; s32 unk10; s32 unk14; } info;
-    Loader3BF0 *self;
     VStream3BF0 *stream;
     VStream3BF0 *stream2;
+    void *buf;
     void *result;
+    void *buf2;
+    u32 size;
     void *result2;
+    u32 size2;
+    s32 n;
 
-    self = (Loader3BF0 *) arg0;
     fn_803519D0((s32) self);
     stream = (VStream3BF0 *) fn_802A2930(self->fileSys, arg1, (s32) self->buf, 0x200);
     if (stream == 0) {
@@ -1587,7 +1590,7 @@ extern "C" s32 fn_802A3BF0(void *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 arg4) 
         fn_80351AB0((s32) self);
         return 0;
     }
-    result = ((VRequest3BF0 *) arg2)->slotC(stream->size());
+    result = req->slotC(stream->size());
     if (result == 0) {
         if (stream != 0) {
             stream->release();
@@ -1606,14 +1609,10 @@ extern "C" s32 fn_802A3BF0(void *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 arg4) 
             return 0;
         }
     } else {
-        void *buf;
-        u32 size;
-        s32 n;
-
         buf = result;
         size = stream->size();
         while (size != 0) {
-            n = stream->read(buf, (u32) arg4 <= size ? (u32) arg4 : size);
+            n = stream->read(buf, (u32) arg4 > size ? size : (u32) arg4);
             if (n < 0) {
                 self->stream = 0;
                 if (stream != 0) {
@@ -1660,7 +1659,7 @@ extern "C" s32 fn_802A3BF0(void *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 arg4) 
             fn_80351AB0((s32) self);
             return 0;
         }
-        result2 = ((VRequest3BF0 *) arg2)->slotC(stream2->size());
+        result2 = req->slotC(stream2->size());
         if (result2 == 0) {
             if (stream2 != 0) {
                 stream2->release();
@@ -1685,15 +1684,11 @@ extern "C" s32 fn_802A3BF0(void *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 arg4) 
                 return 0;
             }
         } else {
-            void *buf2;
-            u32 size2;
-            s32 n2;
-
             buf2 = result2;
             size2 = stream2->size();
             while (size2 != 0) {
-                n2 = stream2->read(buf2, (u32) arg4 <= size2 ? (u32) arg4 : size2);
-                if (n2 < 0) {
+                n = stream2->read(buf2, (u32) arg4 > size2 ? size2 : (u32) arg4);
+                if (n < 0) {
                     self->stream = 0;
                     if (stream2 != 0) {
                         stream2->release();
@@ -1704,9 +1699,9 @@ extern "C" s32 fn_802A3BF0(void *arg0, u32 arg1, s32 arg2, s32 *arg3, s32 arg4) 
                     fn_80351AB0((s32) self);
                     return 0;
                 }
-                if (size2 > (u32) n2) {
-                    size2 -= (u32) n2;
-                    buf2 = (u8 *) buf2 + n2;
+                if (size2 > (u32) n) {
+                    size2 -= (u32) n;
+                    buf2 = (u8 *) buf2 + n;
                 } else {
                     size2 = 0;
                 }
