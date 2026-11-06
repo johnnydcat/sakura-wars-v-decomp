@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct { u32 a, b, c, d; } Resource80326;
 typedef struct { u32 words[12]; } MatrixWords8032;
+typedef struct { u8 pad[0x50]; u8 b7:1; u8 b6:1; u8 rest:6; } Flags8032;
 #pragma cplusplus on
 extern "C" s32 fn_803427D0(s32,s32);
 extern "C" void *fn_8032A2D0(void *,void *);
@@ -1490,8 +1491,9 @@ extern const f32 lbl_803D8478[];
 f32 m2[12], m1[12], rot[12];
 Pair32 scale;
 f32 alpha;
-s32 saved, changed;
+s32 changed, saved;
 void *node;
+const f32 *constants = lbl_803D8478;
 u8 flags = M2C_FIELD(arg0,u8*,0xCF);
 if ((flags & 1) || ((M2C_FIELD(arg1,u8*,0x50)>>4)&1)) {
 scale = M2C_FIELD(arg0,Pair32*,0x44);
@@ -1499,39 +1501,28 @@ if (((M2C_FIELD(arg1,u8*,0x50)>>5)&1) && (flags&4)) {
 scale.x *= M2C_FIELD(arg1,f32*,0x44);
 scale.y *= M2C_FIELD(arg1,f32*,0x48);
 }
-fn_80346350(m1,scale.x,scale.y,lbl_803D8478[1]);
-fn_80346190(rot,0x78,lbl_803D8478[2]*M2C_FIELD(arg0,f32*,0x38));
+fn_80346350(m1,scale.x,scale.y,constants[1]);
+fn_80346190(rot,0x78,constants[2]*M2C_FIELD(arg0,f32*,0x38));
 fn_80345F70(rot,m1,m2);
-fn_80346190(rot,0x79,lbl_803D8478[2]*M2C_FIELD(arg0,f32*,0x3C));
+fn_80346190(rot,0x79,constants[2]*M2C_FIELD(arg0,f32*,0x3C));
 fn_80345F70(rot,m2,m1);
-fn_80346190(rot,0x7A,lbl_803D8478[2]*M2C_FIELD(arg0,f32*,0x40));
+fn_80346190(rot,0x7A,constants[2]*M2C_FIELD(arg0,f32*,0x40));
 fn_80345F70(rot,m1,m2);
 fn_80346300(m2,(u8*)arg0+0x54,M2C_FIELD(arg0,f32*,0x2C),M2C_FIELD(arg0,f32*,0x30),M2C_FIELD(arg0,f32*,0x34));
 if (M2C_FIELD(arg0,s32*,0xC)) fn_80345F70((u8*)M2C_FIELD(arg0,void**,0xC)+0x84,(u8*)arg0+0x54,(u8*)arg0+0x84);
 else if ((M2C_FIELD(arg1,u8*,0x50)>>7)&1) {
-M2C_FIELD(arg0,u32*,132)=M2C_FIELD(arg0,u32*,84);
-M2C_FIELD(arg0,u32*,136)=M2C_FIELD(arg0,u32*,88);
-M2C_FIELD(arg0,u32*,140)=M2C_FIELD(arg0,u32*,92);
-M2C_FIELD(arg0,u32*,144)=M2C_FIELD(arg0,u32*,96);
-M2C_FIELD(arg0,u32*,148)=M2C_FIELD(arg0,u32*,100);
-M2C_FIELD(arg0,u32*,152)=M2C_FIELD(arg0,u32*,104);
-M2C_FIELD(arg0,u32*,156)=M2C_FIELD(arg0,u32*,108);
-M2C_FIELD(arg0,u32*,160)=M2C_FIELD(arg0,u32*,112);
-M2C_FIELD(arg0,u32*,164)=M2C_FIELD(arg0,u32*,116);
-M2C_FIELD(arg0,u32*,168)=M2C_FIELD(arg0,u32*,120);
-M2C_FIELD(arg0,u32*,172)=M2C_FIELD(arg0,u32*,124);
-M2C_FIELD(arg0,u32*,176)=M2C_FIELD(arg0,u32*,128);
+M2C_FIELD(arg0,MatrixWords8032*,0x84)=M2C_FIELD(arg0,MatrixWords8032*,0x54);
 } else fn_80345F70((u8*)arg1+4,(u8*)arg0+0x54,(u8*)arg0+0x84);
 if (((M2C_FIELD(arg1,u8*,0x50)>>6)&1) && M2C_FIELD(arg0,s32*,0xC))
 M2C_FIELD(arg0,u8*,0xCE)=(s32)((f32)M2C_FIELD(arg0,u8*,0xCD)*M2C_FIELD(arg1,f32*,0x4C));
 else M2C_FIELD(arg0,u8*,0xCE)=M2C_FIELD(arg0,u8*,0xCD);
 changed=0;
 alpha=M2C_FIELD(arg1,f32*,0x4C);
-saved=((M2C_FIELD(arg1,u8*,0x50)>>6)&1)!=0;
+saved=(M2C_FIELD(arg1,u8*,0x50)&0x40)!=0;
 if ((M2C_FIELD(arg0,u8*,0xCF)&2) && M2C_FIELD(arg0,u8*,0xCD)!=255) changed=1;
 if(changed) {
 M2C_FIELD(arg1,u8*,0x50)|=0x40;
-M2C_FIELD(arg1,f32*,0x4C)=lbl_803D8478[3]*(alpha*(f32)M2C_FIELD(arg0,u8*,0xCD));
+M2C_FIELD(arg1,f32*,0x4C)=constants[3]*(alpha*(f32)M2C_FIELD(arg0,u8*,0xCD));
 }
 node=M2C_FIELD(arg0,void**,0x14);
 while(node!=(u8*)arg0+0x14) {
