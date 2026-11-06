@@ -1,5 +1,10 @@
 /* Functions from 0x80216158 to 0x80224880, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern const f64 lbl_80574A68,lbl_80574A70,lbl_80574A78,lbl_80574A80,lbl_80574A88;
+extern f32 lbl_8056F5A4;
+extern f64 lbl_8040B780[8];
+f64 fn_80223FFC(f64,f64);
+f64 fn_8022458C(f64,f64);
 #include "stdarg.h"
 extern u8 *lbl_8040B7C0[];
 extern const f64 lbl_80574AB8;
