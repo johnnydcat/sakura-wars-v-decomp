@@ -1,6 +1,13 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline void SetActorFlagsFD644(void *p, s32 value) {
+ s32 a = M2C_FIELD(p,s32*,0xA4) | 0x02000000;
+ s32 b = M2C_FIELD(p,s32*,0xB0) | 0x40;
+ M2C_FIELD(p,s32*,0xEC)=value;
+ M2C_FIELD(p,s32*,0xA4)=a;
+ M2C_FIELD(p,s32*,0xB0)=b;
+}
 extern s32 lbl_8056FFBC;
 extern const f32 lbl_80572B04;
 extern const f32 lbl_80572B0C;
@@ -17162,7 +17169,6 @@ void fn_8010D63C(void) {
     void *other;
     void *obj;
     UnkVec3 *pos;
-    f32 dy;
     f32 y;
     s32 i;
 
@@ -17174,8 +17180,7 @@ void fn_8010D63C(void) {
                 obj = M2C_FIELD(other, void **, 0x46C);
                 obj = obj != NULL ? obj : other;
                 pos = (UnkVec3 *) ((u8 *) obj + 0xBC);
-                dy = entry->y;
-                y = pos->y + dy;
+                y = entry->y + pos->y;
                 UnkVec3_Set(pos, pos->x + lbl_80572780, y, pos->z + lbl_80572780);
                 M2C_FIELD(obj, f32 *, 0xC8) = lbl_80572784;
                 M2C_FIELD(obj, s32 *, 0xA4) |= 0x02000000;
@@ -25920,6 +25925,8 @@ void fn_8011EEE4(void) {
 
 }
 
+#pragma push
+#pragma opt_common_subs off
 void *fn_8011EEE8(void *arg0) {
     M2C_UNK fn_8018D934();
     extern const u8 lbl_803BD190[];
@@ -25936,7 +25943,7 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        first = &lbl_803BD190[0];
+        first = tbl;
         M2C_FIELD(arg0, const void **, 0x68) = first;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
         M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
@@ -25946,7 +25953,7 @@ void *fn_8011EEE8(void *arg0) {
     }
     return arg0;
 }
-
+#pragma pop
 void fn_8011EF9C(void) {
     M2C_UNK fn_8018DBE0();
     fn_8018DBE0();
@@ -29736,11 +29743,17 @@ M2C_UNK fn_8012925C(void *arg0, s32 arg1) {
     extern const f32 lbl_80572B04;
     extern const f32 lbl_80572B08;
     void *temp_r31;
+    void *p;
 
     if (arg1 == 0x30) {
-        void *p = (void *) lbl_8056FF88;
+        p = (void *) lbl_8056FF88;
         temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-        fn_801AF724(p != NULL ? M2C_FIELD(p, void **, 0x88) : NULL,
+        if (p != NULL) {
+            p = M2C_FIELD(p, void **, 0x88);
+        } else {
+            p = NULL;
+        }
+        fn_801AF724(p,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B00, lbl_80572B04, lbl_80572B04);
         fn_801AF724((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL,
