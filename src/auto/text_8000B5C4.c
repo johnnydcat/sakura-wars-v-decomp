@@ -12699,7 +12699,7 @@ void fn_80022864(void *arg0) {
             obj = M2C_FIELD(M2C_FIELD(self, u8 **, 8) + (inner + offset), void **, 4);
             if (obj != NULL) {
                 CallVTask03(obj);
-                M2C_FIELD(M2C_FIELD(self, u8 **, 8) + inner + offset, void **, 4) = (void *)zero;
+                M2C_FIELD(M2C_FIELD(self, u8 **, 8) + offset + inner, void **, 4) = (void *)zero;
             }
         }
     }
@@ -26170,7 +26170,8 @@ void fn_80047944(void *arg0) {
     f32 scale;
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-    scale = lbl_805713D4 * (t * t);
+    t *= t;
+    scale = t * lbl_805713D4;
     SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), scale * SwapF32p_8004747C((M2C_FIELD(arg0, f32 **, 0x2C) + 0)) + lbl_805713D0, scale * SwapF32p_8004747C((M2C_FIELD(arg0, f32 **, 0x2C) + 1)) + lbl_805713D0, scale * SwapF32p_8004747C((M2C_FIELD(arg0, f32 **, 0x2C) + 2)) + lbl_805713D0, lbl_805713D0);
 }
 #pragma pop
@@ -26775,8 +26776,8 @@ void fn_80048E44(void *arg0) {
     void fn_8004908C(void *);
     extern const f32 lbl_805713F8;
     extern const f32 lbl_80571400;
+    f32 t;
     f32 scale;
-    f32 r;
     u32 raw;
     u32 swapped;
     f32 x;
@@ -26787,9 +26788,9 @@ void fn_80048E44(void *arg0) {
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x1C);
     swapped = ABDA_SWAP32(raw);
     if (swapped != 0) {
-        r = fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        scale = lbl_80571400 * r;
-        scale = scale * r;
+        t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
+        scale = lbl_80571400 * t;
+        scale = scale * t;
         z = M2C_FIELD(arg0, f32 *, 0x58) * scale + lbl_805713F8;
         y = M2C_FIELD(arg0, f32 *, 0x54) * scale + lbl_805713F8;
         x = M2C_FIELD(arg0, f32 *, 0x50) * scale + lbl_805713F8;
@@ -37546,14 +37547,19 @@ f32 fn_80063374(void *arg0, f32 *arg1, void *arg2) {
     } Xform;
     f32 fn_803787CC(void *, void *, void *);
     M2C_UNK fn_803A1240();
-    Vec4 out;
     Vec4 tmp;
+    Vec4 out;
     Xform xf;
+    f32 x, y, z, w;
 
-    xf.pos.x = arg1[0];
-    xf.pos.y = arg1[1];
-    xf.pos.z = arg1[2];
-    xf.pos.w = arg1[3];
+    x = arg1[0];
+    y = arg1[1];
+    z = arg1[2];
+    w = arg1[3];
+    xf.pos.x = x;
+    xf.pos.y = y;
+    xf.pos.z = z;
+    xf.pos.w = w;
     fn_803A1240(&out, arg1 + 4, arg1);
     tmp = out;
     xf.rot.x = tmp.x;
