@@ -19232,6 +19232,70 @@ void *fn_80114B64(void *arg0) {
     return arg0;
 }
 
+#pragma cplusplus off
+void fn_80114BB8(void *arg0) {
+ M2C_UNK fn_803ABC68(void*); M2C_UNK fn_801B4100(s32,s32,s32); M2C_UNK fn_801B2D98(s32,s32,s32); M2C_UNK fn_8019F2E8();
+ extern const f32 lbl_80572830,lbl_80572834;
+ f32 step,time;
+ s32 active;
+ fn_803ABC68(arg0);
+ active=fn_801B4334(M2C_FIELD(arg0,s32*,0x4c),4);
+ if(M2C_FIELD(arg0,s32*,0x74)==0 && active!=0) {
+ if(fn_8019F2E8(lbl_8056FFBC+0x64,0xfa2,0)==0)fn_801B4100(M2C_FIELD(arg0,s32*,0x4c),4,7);
+ M2C_FIELD(arg0,s32*,0x74)=1;
+ }
+ if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0x0ed00000)==0x0ed00000)step=lbl_80572830;
+ else step=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
+ time=M2C_FIELD(arg0,f32*,0x78)+step;
+ M2C_FIELD(arg0,f32*,0x78)=time;
+ if(time>lbl_80572834) {
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x1,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x1c,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x1f,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x1d,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x20,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x23,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x26,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x24,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x27,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x39,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x3b,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x35,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x37,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x31,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x33,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x2d,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x2f,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x29,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x2b,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x45,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x47,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x41,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x43,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x3d,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x3f,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x4f,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x57,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x4d,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x55,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x4e,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x56,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x49,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x51,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x4a,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x52,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x4b,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x53,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x4c,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x54,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x5a,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x5b,0);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x5d,1);
+ fn_801B2D98(M2C_FIELD(arg0,s32*,0x4c),0x5e,0);
+ }
+}
+#pragma cplusplus reset
+
 void *fn_80114F28(void *arg0, void *arg1, s32 arg2) {
     M2C_UNK fn_801474CC(void *, s32, s32, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
@@ -36739,6 +36803,73 @@ p = M2C_FIELD(arg0,u8 **,0x4C);
 for(i=0;i<count;i++,p+=0x10) {
 M2C_FIELD(p,u32 *,4) &= ~0xC0000;
 }
+}
+
+#pragma use_lmw_stmw on
+s32 fn_8014342C(void *map,s16 *outX,s16 *outY,s32 centerX,s16 centerY,s16 width,s16 height,u32 mask,u32 flags) {
+void fn_80143340(void *);
+s32 fn_80142D30(void *,s16,s32);
+s16 mapWidth,mapHeight;
+s32 wrap;
+s16 x0,y0,radius,maxRadius;
+s32 baseX;
+s16 maxX,maxY,x,y,xx,yy;
+s32 endX,endY;
+s32 valid,n;
+u8 *cell;
+fn_80143340(map);
+wrap=M2C_FIELD(map,s32*,0x7C);
+mapWidth=M2C_FIELD(map,s16*,0x78);
+mapHeight=M2C_FIELD(map,s16*,0x7A);
+x0=centerX-(s16)((width-1)/2);
+centerY-=(s16)((height-1)/2);
+if(!wrap && x0<0)x0=0;
+if(centerY<0)centerY=0;
+if(!wrap) {
+s32 a=mapWidth-x0-1;
+s32 b=mapHeight-centerY-1;
+maxRadius=((a>x0?a:x0)>(b>centerY?b:centerY))?(a>x0?a:x0):(b>centerY?b:centerY);
+} else {
+s32 a=mapWidth/2+1;
+s32 b=mapHeight/2+1;
+maxRadius=a>b?a:b;
+}
+maxX=x0; maxY=centerY;baseX=maxX;
+for(radius=0;radius<maxRadius;radius++,maxX++,maxY++) {
+s16 left=baseX-radius;
+y=centerY-radius;
+endY=y+height;
+for(;y<=maxY;y++,endY++) {
+if(y<0)continue;
+if(y>=mapHeight)break;
+x=left;endX=x+width;
+for(;x<=maxX;x++,endX++) {
+if(!wrap) { if(x<0)continue; if(x>=mapWidth)break; }
+n=fn_80142D30(map,x,y);
+if(n<0 || n>=M2C_FIELD(map,s32*,0x48))cell=NULL;
+else cell=M2C_FIELD(map,u8**,0x4C)+n*16;
+if(M2C_FIELD(cell,u32*,4)&0x40000)continue;
+M2C_FIELD(cell,u32*,4)|=0x40000;
+if((M2C_FIELD(cell,u32*,4)&mask)!=flags) {
+ M2C_FIELD(cell,u32*,4)|=0x80000;continue;
+}
+if(endY>=mapHeight || (!wrap && endX>=mapWidth))continue;
+valid=1;
+for(yy=y;yy<(s16)endY;yy++) {
+for(xx=x;xx<(s16)endX;xx++) {
+n=fn_80142D30(map,xx,yy);
+if(n<0 || n>=M2C_FIELD(map,s32*,0x48))cell=NULL;
+else cell=M2C_FIELD(map,u8**,0x4C)+n*16;
+if((M2C_FIELD(cell,u32*,4)&mask)!=flags){valid=0;break;}
+}
+if(!valid)break;
+}
+if(valid) {*outX=x;*outY=y;return 1;}
+}
+}
+}
+return 0;
+#pragma use_lmw_stmw reset
 }
 
 #pragma use_lmw_stmw on
