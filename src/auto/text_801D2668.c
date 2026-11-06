@@ -464,14 +464,16 @@ s32 fn_801D3280(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 #pragma use_lmw_stmw on
 s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  void fn_800943B0(void *,s32,s32 *);
- s32 id;
- s32 i;
- u8 *table;
- s32 kind=arg2;
- void *self=arg0;
- u8 *entry;
  u8 *p;
+ u8 *entry;
+ void *self;
+ s32 kind;
+ u8 *table;
+ s32 i;
+ s32 id;
  u32 offset,a,b;
+ kind=arg2;
+ self=arg0;
  fn_801D30B4(self,kind,-1);
  if(M2C_FIELD(arg1,u32 *,0)!=0x41504943) return 0;
  offset=M2C_FIELD(arg1,u32 *,8);
@@ -485,11 +487,11 @@ s32 fn_801D3478(void *arg0, void *arg1, s32 arg2) {
  }
  a=M2C_FIELD(p,u32 *,4);
  b=M2C_FIELD(p,u32 *,8);
- p=BSWAP32(b)+(BSWAP32(a)+p);
+ p=BSWAP32(b)+(p+BSWAP32(a));
  }
  return 1;
 }
-#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 
 #pragma use_lmw_stmw on
 s32 fn_801D3580(void *arg0, s32 arg1) {
