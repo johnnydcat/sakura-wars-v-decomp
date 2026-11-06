@@ -39676,23 +39676,21 @@ sp10.unk0=((VSelect65AAC*)obj)->v15(&sp8);sp10.unk4=1;
 #pragma push
 #pragma dont_inline on
 void fn_8006814C(void *arg0, f32 arg1) {
-    void *fn_8001787C(s32);
-    void *fn_80064FA0(void *, void *, s32, const u8 *, const u8 *, s32, f32, f32, f32, f32);
-    extern s32 lbl_805709A0;
-    extern const u8 lbl_803B8170[];
-    extern const f32 lbl_8057176C;
-    extern const f32 lbl_80571770;
-    extern const f32 lbl_80571774;
-    void *var_r3;
-    void *temp;
-
-    var_r3 = fn_8001787C(0xF0);
-    if (var_r3 != NULL) {
-        temp = M2C_FIELD(lbl_805709A0, void **, 0x120);
-        var_r3 = fn_80064FA0(var_r3, arg0, -0x283A, lbl_803B8170 + 0x4A, lbl_803B8170 + 0x54, 0,
-                             lbl_80571770, lbl_8057176C, M2C_FIELD(temp, f32 *, 0x3C), lbl_80571774);
-    }
-    M2C_FIELD(arg0, void **, 0xFC) = var_r3;
+void *fn_8001787C(s32);
+void *fn_80064FA0(void *, void *, s32, const u8 *, const u8 *, s32, f32, f32, f32, f32);
+extern s32 lbl_805709A0;
+extern const u8 lbl_803B8170[];
+extern const f32 lbl_8057176C, lbl_80571770, lbl_80571774;
+void *p;
+const u8 *str;
+f32 value;
+p=fn_8001787C(0xF0);
+if(p) {
+str=lbl_803B8170;
+value=M2C_FIELD(M2C_FIELD(lbl_805709A0,void**,0x120),f32*,0x3C);
+p=fn_80064FA0(p,arg0,-0x283A,str+0x4A,str+0x54,0,lbl_80571770,lbl_8057176C,value,lbl_80571774);
+}
+M2C_FIELD(arg0,void**,0xFC)=p;
 }
 
 void fn_800681C0(void *arg0, s32 arg1) {
