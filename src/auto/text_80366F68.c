@@ -143,6 +143,7 @@ extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
 extern void *lbl_80570A60;
 typedef struct { u8 pad0[0x28]; s32 unk28, unk2C; u8 data[0x30]; } Entry60;
 typedef struct { u32 words[9]; f32 distance; u32 id, tag; u32 triangle[12]; } HitRecord60;
+typedef struct { u32 reserved[4]; u32 count; u32 reserved14; u32 offset; } HitMeshHeader;
 #pragma cplusplus on
 class HitTest { public: virtual s32 test(void *); };
 #pragma cplusplus reset
