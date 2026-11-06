@@ -3721,39 +3721,37 @@ void fn_8036D040(s32 arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
-extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
-    void *fn_80362AA4(s32, s32, s32);
-    s32 fn_80372F34(s32);
-    void fn_803914A0(s32, s32);
-    void fn_80392908(s32);
-    s32 fn_8036D154(void *, s32);
-    extern s32 lbl_805709A0;
-    s32 temp_r31;
-    s32 temp_r30;
-    void *temp_r3;
-
-    temp_r31 = lbl_805709A0;
-    if (arg0 == 0) {
-        return 0;
-    }
-    temp_r30 = fn_80372F34(0x54);
-    if (temp_r30 == 0) {
-        return 0;
-    }
-    fn_8039289C(temp_r30, 0x13, Sound_mode(arg1));
-    fn_803914A0(temp_r30, arg0);
-    fn_80392908(temp_r30);
-    M2C_FIELD(temp_r31, s32 *, 0x124) = 1;
-    M2C_FIELD(temp_r30, s32 *, 0x48) = M2C_FIELD(temp_r31, s32 *, 0x120);
-    M2C_FIELD(temp_r30, s32 *, 0x50) = 0;
-    M2C_FIELD(temp_r30, s32 *, 0x4C) = M2C_FIELD(temp_r31, s32 *, 0x20);
-    temp_r3 = fn_80362AA4(temp_r31, 7, 2);
-    if (temp_r3 == NULL) {
-        return 0;
-    }
-    M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), void **, 4) = fn_8036D154;
-    M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), s32 *, 0) = temp_r30;
-    return 1;
+#pragma opt_strength_reduction off
+extern "C" s32 fn_8036D058(s32 arg0,s32 arg1,s32 arg2){
+void *fn_80362AA4(s32,s32,s32);
+s32 fn_80372F34(s32);
+void fn_803914A0(s32,s32);
+void fn_80392908(s32);
+s32 fn_8036D154(void*,s32);
+extern s32 lbl_805709A0;
+s32 temp_r31;
+s32 temp_r30;
+void *temp_r3;
+s32 mode;
+s32 id;
+temp_r31=lbl_805709A0;
+if(arg0==0)return 0;
+temp_r30=fn_80372F34(0x54);
+if(temp_r30==0)return 0;
+id=0x13;mode=0;
+if(arg1!=0) mode=2;
+fn_8039289C(temp_r30,id,mode);
+fn_803914A0(temp_r30,arg0);
+fn_80392908(temp_r30);
+M2C_FIELD(temp_r31,s32*,0x124)=1;
+M2C_FIELD(temp_r30,s32*,0x48)=M2C_FIELD(temp_r31,s32*,0x120);
+M2C_FIELD(temp_r30,s32*,0x50)=0;
+M2C_FIELD(temp_r30,s32*,0x4c)=M2C_FIELD(temp_r31,s32*,0x20);
+temp_r3=fn_80362AA4(temp_r31,7,2);
+if(temp_r3==NULL)return 0;
+M2C_FIELD(M2C_FIELD(temp_r3,void**,8),void**,4)=fn_8036D154;
+M2C_FIELD(M2C_FIELD(temp_r3,void**,8),s32*,0)=temp_r30;
+return 1;
 }
 #pragma pop
 #pragma cplusplus reset
@@ -4236,10 +4234,9 @@ s32 fn_8036E2B0(void) {
     extern s32 lbl_805709F8;
     extern s32 lbl_805709FC;
     extern s32 lbl_80570A00;
-    s32 *ctx;
-    void *obj;
     s32 mgr;
-    s32 one;
+    void *obj;
+    s32 *ctx;
 
     mgr = lbl_805709A0;
     obj = fn_80362AA4(mgr, 7, 2);
@@ -4254,20 +4251,19 @@ s32 fn_8036E2B0(void) {
     }
     M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = (void *) fn_8036E17C;
     M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 **, 0) = ctx;
-    one = 1;
-    M2C_FIELD(mgr, s32 *, 0x124) = one;
+    M2C_FIELD(mgr, s32 *, 0x124) = 1;
     ctx[2] = M2C_FIELD(mgr, s32 *, 0x120);
-    M2C_FIELD(mgr, s32 *, 0x184) = one;
+    M2C_FIELD(mgr, s32 *, 0x184) = 1;
     fn_80369F88((Struct80369F88 *) M2C_FIELD(mgr, s32 *, 0x180));
     ctx[3] = M2C_FIELD(mgr, s32 *, 0x180);
     ctx[0] = 0;
     ctx[1] = 0;
     ctx[4] = 0;
     ctx[5] = 0;
-    lbl_805709F8 = one;
+    lbl_805709F8 = 1;
     lbl_805709FC = (s32) ctx;
     lbl_80570A00 = 0;
-    return one;
+    return 1;
 }
 
 s32 fn_8036E3A4(void) {
@@ -8946,7 +8942,7 @@ s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
  M2C_UNK fn_80378884(void *,void *);
  extern const f32 lbl_805757B0, lbl_805757B4;
  f32 sp18[8], sp8[4], temp_f1;
- f32 radius=arg0->radius+arg1->radius;
+ f32 radius=arg1->radius+arg0->radius;
  fn_80378884(sp18,arg1);
  if(fn_80377790(arg0,sp18,sp8)<=radius) {
  temp_f1=fn_8037872C(sp8,sp18);
@@ -11935,13 +11931,14 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     s32 var_r30;
 
     var_r30 = arg1;
-    if (arg1 == 0) {
+    if (var_r30 == 0) {
         var_r30 = 0;
     }
     if (lbl_80570A94 != 0) {
         var_r31 = (void *)fn_8037D2CC(lbl_80570A94, arg0, var_r30);
     } else {
-        var_r31 = fn_8037DF48(arg0, 0x20, var_r30);
+        arg1 = 0x20;
+        var_r31 = fn_8037DF48(arg0, arg1, var_r30);
         if (var_r31 == NULL) {
             fn_80379D08(lbl_803DA3D0, var_r30);
         } else if (lbl_80570A88 & 1) {
