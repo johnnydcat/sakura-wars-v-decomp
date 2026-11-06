@@ -484,15 +484,14 @@ void fn_80155A90(void *arg0) {
  void *context;
  u32 i;
  void *obj,*res;
- if(M2C_FIELD(arg0,u32*,4)&0x40000000) return;
- if(M2C_FIELD(arg0,s32*,0x4C)==5) return;
+ if((M2C_FIELD(arg0,u32*,4)&0x40000000) || M2C_FIELD(arg0,s32*,0x4C)==5) return;
  switch(M2C_FIELD(arg0,s32*,0x4C)) {
  case 0:
  if(!fn_801661D0(0)) return;
  p[0]=0;p[2]=-1;p[3]=8;p[4]=-1;p[6]=-1;p[7]=4;p[1]=7;p[5]=1;
  M2C_FIELD(arg0,u32*,0x1D0)=fn_801CC49C((u8*)arg0+0x1B4,p);
  if(!M2C_FIELD(arg0,u32*,0x1D0)) {
- M2C_FIELD(arg0,s32*,0x4C)=5;M2C_FIELD(arg0,u32*,4)|=0x40000000;return;
+ M2C_FIELD(arg0,u32*,4)|=0x40000000;M2C_FIELD(arg0,s32*,0x4C)=5;return;
  }
  context=fn_80166244(0);
  fn_8014B810(arg0,24,context,1);
@@ -506,7 +505,7 @@ void fn_80155A90(void *arg0) {
  default:fn_8014BF38(arg0,lbl_803C01DC+0x45,M2C_FIELD(arg0,u32*,0x1D0));return;
  }
  for(i=0;i<6;i++) {
- DeleteSlot55A90((struct DelObj**)((u8*)arg0+0x1D4+i*4));
+ DeleteOwnerSlot55A90((struct OwnerObj*)((u8*)arg0+i*4));
  obj=fn_8000D760(0x200);
  if(obj) {
  res=M2C_FIELD(context,void**,0x3C);
@@ -534,9 +533,6 @@ void fn_80155A90(void *arg0) {
  case 4:if(fn_8014BFF0(arg0)) M2C_FIELD(arg0,s32*,0x4C)=5;break;
  }
 }
-
-#pragma cplusplus reset
-
 void fn_80155DCC(void *arg0) {
     void fn_8014B5B4(void *);
 
