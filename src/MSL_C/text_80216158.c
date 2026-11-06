@@ -6,7 +6,8 @@ s32 fn_80218980(f64);
 f64 fn_80224240(f64, s32 *);
 f64 fn_802242C8(f64, s32);
 void fn_802166B8(void *, s32);
-void fn_80216344(void *, void *, void *);
+struct decimal;
+void fn_80216344(struct decimal *, struct decimal *, struct decimal *);
 u64 fn_80215FCC(f64);
 #pragma function_align 4
 static const f64 atanhi[4] = {4.63647609000806093515e-01, 7.85398163397448278999e-01, 9.82793723247329054082e-01, 1.57079632679489655800e+00};
@@ -505,10 +506,10 @@ void fn_80216268(u8 *d, u64 x) {
 
 #pragma push
 #pragma dont_inline off
-void fn_80216344(void *arg0,void *arg1,void *arg2) {
+void fn_80216344(decimal *arg0,decimal *arg1,decimal *arg2) {
 decimal *out=arg0; decimal *a=arg1; decimal *b=arg2;
 u8 buffer[72]; u32 carry=0; s32 k=a->sig.length+b->sig.length-1;
-u8 *p=buffer+k+1; u8 *q; u8 *end=p;
+u8 *p=buffer+(k+1); u8 *q; u8 *end=p;
 s32 j,i,n; u8 *pa,*pb; s32 len;
 M2C_FIELD(arg0,u8 *,0)=0;
 while(k>0) {
@@ -534,12 +535,12 @@ if(!(p[-1]&1)) return;
 }
 round_up:
 {
-p=out->sig.text;
-q=p+out->sig.length-1;
+pb=out->sig.text;
+pa=pb+out->sig.length-1;
 for(;;) {
-if(*q<9) {++*q;break;}
-if(q==p) {*q=1;out->exp++;break;}
-*q--=0;
+if(*pa<9) {++*pa;break;}
+if(pa==pb) {*pa=1;out->exp++;break;}
+*pa--=0;
 }
 }
 }
