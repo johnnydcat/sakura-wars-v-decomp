@@ -2612,6 +2612,43 @@ extern "C" void fn_8016694C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
 }
 
+#pragma cplusplus off
+#pragma opt_propagation off
+#pragma optimize_for_size on
+void fn_80166A08(void *arg0) {
+void fn_80167F00(void *,s32);
+s32 fn_801680F0(void *);
+M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
+ extern void *lbl_8056FF40;
+ extern const f32 lbl_80573194;
+ s32 n;
+ void *self=arg0;
+ s32 v;
+ u32 mask;
+ u32 bits;
+ u32 second,first;
+ void *input;
+ if((M2C_FIELD(self,u32*,4)&0x40000000) || M2C_FIELD(self,s32*,0x4C)==9) return;
+ if(M2C_FIELD(self,s32*,0x4C)!=5) return;
+ if(!lbl_8056FF40 || !fn_80188764())v=0;
+ else { input=lbl_8056FF40; mask=0x100000; bits=M2C_FIELD(input,u32*,0x84)&(mask+16); v=bits ? 1 : 0; }
+ if(v){if(fn_801680F0(self)){M2C_FIELD(self,u32*,0x18)|=0x08000000;}return;}
+ if(!lbl_8056FF40 || !fn_80188764())v=0;
+ else { v=(M2C_FIELD(lbl_8056FF40,u64*,0x80)&0x200020ULL)!=0; }
+ if(v){M2C_FIELD(self,s32*,0x4C)=7;if(lbl_8056FFB0)fn_8019E6A8(lbl_8056FFB0);fn_801A1818(3,0,1,-1,lbl_80573194);return;}
+ n=0;
+ if(!lbl_8056FF40 || !fn_80188764())v=0;
+ else { v=(M2C_FIELD(lbl_8056FF40,u64*,0x90)&0x200000002ULL)!=0; }
+ if(v)n=1;
+ if(!lbl_8056FF40 || !fn_80188764())v=0;
+ else { v=(M2C_FIELD(lbl_8056FF40,u64*,0x90)&0x100000001ULL)!=0; }
+ if(v)n--;
+ if(n)fn_80167F00(self,n<=0);
+}
+#pragma optimize_for_size reset
+#pragma opt_propagation reset
+#pragma cplusplus on
+
 extern "C" void fn_80166BF0(void *arg0) {
     extern f32 lbl_805731A0;
     void *obj;
@@ -7663,10 +7700,13 @@ fn_800B15F8(M2C_FIELD(arg0,s32*,0x50),&out2);
 }
 #pragma global_optimizer reset
 void fn_80170FD4(void *arg0,s32 arg1) {
+#pragma global_optimizer off
 s32 fn_8019F8C0(void*);
 extern void *lbl_8056FF68;
-void *p,*limits;
-s32 value,x,y,zero,kind,lo,hi,offset;
+s32 zero;
+void *p;
+s32 value,x,y,kind,lo,hi,offset;
+void *limits;
 p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 limits=p ? (u8*)M2C_FIELD(p,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C : 0;
 value=M2C_FIELD(arg0,s32*,0x6C);x=(value&0xFFFF)|0xFFFF0000;if(value>=0) x=value&0xFFFF;if(x>=0x8000) x-=0xFFFF;else if(x< -0x8000) x+=0xFFFF;M2C_FIELD(arg0,s32*,0x6C)=x;
@@ -8727,7 +8767,7 @@ void fn_80173F5C(void *arg0, u32 arg1) {
 #pragma dont_inline on
 extern void *lbl_8056FF68;
 void *mgr, *data, *entry, *obj;
-switch((s32)arg1) {
+switch(arg1) {
 case 0: goto clear;
 case 1: goto set;
 case 2: fn_80174140(arg0); return;
@@ -8749,14 +8789,17 @@ mgr=lbl_8056FFBC;
 data=M2C_FIELD(mgr,void**,0x50);
 entry=data ? M2C_FIELD(data,u8**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17c : NULL;
 if(entry ? M2C_FIELD(entry,s32*,0) : 0) return;
-obj=M2C_FIELD(mgr,s32*,0x224) == 0 ? NULL : M2C_FIELD(mgr,void**,0x98);
+if(M2C_FIELD(mgr,s32*,0x224) == 0) obj=NULL;
+else obj=M2C_FIELD(mgr,void**,0x98);
 if(obj) {
-obj=M2C_FIELD(mgr,s32*,0x224) == 0 ? NULL : M2C_FIELD(mgr,void**,0x98);
+if(M2C_FIELD(mgr,s32*,0x224) == 0) obj=NULL;
+else obj=M2C_FIELD(mgr,void**,0x98);
 M2C_FIELD(arg0,u32*,0x11c)=M2C_FIELD(obj,u32*,0xf0)+0x8000;
 }
 return;
 set: M2C_FIELD(arg0,u32*,4)|=0x40;
 }
+#pragma inline_depth reset
 void fn_80174140(void *arg0) {
     M2C_UNK fn_8035E8EC(void *, const void *);
     extern void *lbl_805709A0;
@@ -9613,6 +9656,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
 M2C_UNK fn_801757AC(void *arg0) {
     M2C_UNK fn_8000D810(void *);
     void fn_8006063C(void *, void *);
@@ -9638,8 +9682,8 @@ M2C_UNK fn_801757AC(void *arg0) {
                     u8 *item = list->items[j];
                     fn_80175CB0(arg0, (s32) (item + 4), 1);
                     M2C_FIELD(item, s32 *, 0) = 0;
-                    M2C_FIELD(item, s32 *, 0x34) = 0;
                     M2C_FIELD(item, s32 *, 0x44) = 2;
+                    M2C_FIELD(item, s32 *, 0x34) = 0;
                     fn_8006063C(item + 0x50, item + 4);
                 }
             }
@@ -9651,7 +9695,7 @@ M2C_UNK fn_801757AC(void *arg0) {
                 u32 j;
                 for (j = 0; j < list->count; j++) {
                     u8 *item = list->items[j];
-                    if (item != NULL) {
+                    if ((s32)item != (u32)NULL) {
                         if (item != NULL) {
                             fn_80174E6C(item + 4, -1);
                             fn_8000D810(item);
@@ -9673,6 +9717,7 @@ M2C_UNK fn_801757AC(void *arg0) {
         fn_8000ECA8((const char *) lbl_803C1220 + 0xA1);
     }
 }
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
 void fn_80175938(void) {
