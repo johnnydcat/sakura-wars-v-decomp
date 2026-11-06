@@ -311,37 +311,6 @@ static inline s32 GetSoundManager(void) {
     return (s32) lbl_804A2170;
 }
 
-static inline u8 *GetSoundManagerP(void) {
-    M2C_UNK OSInitThreadQueue(void *);
-    M2C_UNK __register_global_object(void *, void *, void *);
-    M2C_UNK fn_80350F10(void *, void *, s32);
-    M2C_UNK fn_80351990(void *);
-    void *fn_802A7BE0(void *, s32);
-    extern u8 lbl_804A2160[];
-    extern u8 lbl_804A2170[];
-    extern s8 lbl_805701B8;
-
-    if (lbl_805701B8 == 0) {
-        M2C_FIELD(lbl_804A2170, s32 *, 0x350) = 0;
-        M2C_FIELD(lbl_804A2170, s32 *, 0x36C) = 0;
-        M2C_FIELD(lbl_804A2170, s32 *, 0x370) = 0;
-        M2C_FIELD(lbl_804A2170, s32 *, 0x378) = 0;
-        M2C_FIELD(lbl_804A2170, void **, 0x37C) = lbl_804A2170 + 0x37C;
-        M2C_FIELD(lbl_804A2170, void **, 0x380) = lbl_804A2170 + 0x37C;
-        M2C_FIELD(lbl_804A2170, s32 *, 0x384) = 0;
-        M2C_FIELD(lbl_804A2170, void **, 0x388) = lbl_804A2170 + 0x388;
-        M2C_FIELD(lbl_804A2170, void **, 0x38C) = lbl_804A2170 + 0x388;
-        M2C_FIELD(lbl_804A2170, s8 *, 0x394) = 0;
-        M2C_FIELD(lbl_804A2170, s8 *, 0x395) = 0;
-        fn_80350F10(lbl_804A2170 + 0x320, lbl_804A2170 + 0x340, 4);
-        OSInitThreadQueue(lbl_804A2170 + 0x318);
-        fn_80351990(lbl_804A2170 + 0x354);
-        __register_global_object(lbl_804A2170, fn_802A7BE0, lbl_804A2160);
-        lbl_805701B8 = 1;
-    }
-    return lbl_804A2170;
-}
-
 s32 fn_802A7B20(void) {
     M2C_UNK OSInitThreadQueue(void *);
     M2C_UNK __register_global_object(void *, void *, void *);
@@ -2119,13 +2088,14 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma optimization_level 3
+#pragma opt_loop_invariants off
 void fn_802AB870(void *arg0) {
  M2C_UNK fn_80298A90(void *);
  extern const f32 lbl_80575170, lbl_80575174;
- u32 i,j;
+ s32 i,j;
  fn_80298A90(arg0);
  for(i=0;i<4;i++) {
- SoundRampPairInit(((SoundRamps *)arg0)->ramps[i],lbl_80575170,lbl_80575174);
+ for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
  }
 }
 #pragma pop
