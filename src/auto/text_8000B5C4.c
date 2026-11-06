@@ -13449,12 +13449,12 @@ void fn_80024560(void *arg0, void *arg1, f32 arg2) {
     f32 b[4];
     f32 a[4];
     s32 cam;
-    u8 *ch;
     s32 i;
     s32 off;
     s32 j;
     s32 idx;
     u32 *keys;
+    u8 *ch;
     f32 step, pos;
 
     if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
@@ -18869,6 +18869,7 @@ void fn_80033738(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0xC8)++;
 }
+#pragma global_optimizer reset
 #pragma dont_inline on
 
 void fn_80033C74(void *arg0) {
