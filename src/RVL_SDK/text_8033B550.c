@@ -1,13 +1,6 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 RingCopyCount(s32 count, s32 available) {
-    if (count > available) return available;
-    return count;
-}
-#pragma pop
+
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
 void __OSContextInit(void);
@@ -3824,7 +3817,7 @@ s32 fn_80341B00(void *arg0,void *arg1,u32 arg2,u32 arg3,s32 arg4) {
 s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_80341B00(void *,void *,u32,u32,s32);
 struct { u8 pad[0x12]; u16 rsv:15; u16 mode:1; } *list;
-u32 data;
+u8 *data;
 u32 size;
 s32 firstFit;
 u8 *blk;
@@ -3838,10 +3831,10 @@ found=NULL; best=-1; addr=0;
 firstFit=list->mode==0;
 
 for(blk=M2C_FIELD(list,u8 **,0);blk!=NULL;blk=M2C_FIELD(blk,u8 **,0xC)) {
-data=(u32)(blk+0x10);
+data=blk+0x10;
 size=M2C_FIELD(blk,u32 *,4);
-candidate=~(arg2-1)&(arg2+data-1);
-if(size>=candidate-data+arg1 && best>size) {
+candidate=~(arg2-1)&(arg2+(u32)data-1);
+if(size>=candidate-(u32)data+arg1 && best>size) {
 found=blk; best=size; addr=candidate;
 if(firstFit || size==arg1) break;
 }
@@ -6770,21 +6763,22 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
     extern void (*s_callback_805706B0)(s32);
     extern s32 s_stage_805706B4;
     va_list ap;
+    s32 ret;
 
-    if (!reserveFileDescriptor()) {
+    if (reserveFileDescriptor() == 0) {
         return 0;
-    } else {
-        __builtin_va_info(&ap);
-        vsnprintf(s_message_804EDC40, 0x100, fmt, ap);
-        s_callback_805706B0 = callback;
-        s_stage_805706B4 = 1;
-        switch (ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0)) {
-        case 0:
-            return 1;
-        default:
-            return 0;
-        }
     }
+    __builtin_va_info(&ap);
+    vsnprintf(s_message_804EDC40, 0x100, fmt, ap);
+    s_callback_805706B0 = callback;
+    s_stage_805706B4 = 1;
+    ret = ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0);
+    if (ret == 0) {
+        goto ok;
+    }
+    return 0;
+ok:
+    return 1;
 }
 
 #pragma push
@@ -8428,7 +8422,6 @@ M2C_UNK __OSLaunchMenu(void) {
     if (rc != 0) {
         goto end;
     }
-    LaunchMenuTrace();
     while (1) {
     }
 end:
@@ -12891,13 +12884,13 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 level;
     s32 result;
     u16 offset;
-    u16 *table;
+    u32 tbl;
 
     found = 0;
     level = OSDisableInterrupts();
     if ((u8 *)arg0 != (u8 *)NULL) {
         base = ConfBuf_804EF2E0;
-        if ((u32)arg2 < lbl_80570814 && ItemIDOffsetTblOffset_80570818 != 0 && (table = (u16 *)(base + ItemIDOffsetTblOffset_80570818), offset = table[-arg2]) != 0)
+        if ((u32)arg2 < lbl_80570814 && (tbl = ItemIDOffsetTblOffset_80570818) != 0 && (offset = *(u16 *)((base + tbl) + (-arg2 << 1))) != 0)
             result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
         else
             result = 0;
@@ -12986,16 +12979,34 @@ s32 fn_803583F0(u8 *arg0, M2C_UNK arg1) {
 }
 
 s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
-M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
-s32 fn_80357C40(void *,u8 *); M2C_UNK memcpy(void *,void *,s32);
-extern u8 ConfBuf_804EF2E0[]; extern u32 ItemIDOffsetTblOffset_80570818; extern u32 lbl_80570814;
-u8 buf[0x20]; u8 *base; u32 level; s32 found; s32 result; u16 offset; u32 table;
-found=0; level=OSDisableInterrupts(); base=ConfBuf_804EF2E0;
-if(arg1<lbl_80570814 && (table=ItemIDOffsetTblOffset_80570818)!=0 && (offset=*(u16 *)((-arg1<<1)+(base+table)))!=0)
-result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
-else result=0;
-if(result!=0 && M2C_FIELD(buf,u8*,8)==0xA0) {memcpy(arg0,M2C_FIELD(buf,void**,0x18),M2C_FIELD(buf,s32*,0x10));found=1;}
-OSRestoreInterrupts(level); return found;
+    M2C_UNK OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(M2C_UNK);
+    s32 fn_80357C40(void *, u8 *);
+    M2C_UNK memcpy(void *, void *, s32);
+    extern u8 ConfBuf_804EF2E0[];
+    extern u32 ItemIDOffsetTblOffset_80570818;
+    extern u32 lbl_80570814;
+    u8 buf[0x20];
+    u8 *base;
+    u32 level;
+    s32 found;
+    s32 result;
+    u16 offset;
+
+    found = 0;
+    level = OSDisableInterrupts();
+    base = ConfBuf_804EF2E0;
+    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg1 << 1))) != 0)) {
+        result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
+    } else {
+        result = 0;
+    }
+    if ((result != 0) && (M2C_FIELD(buf, u8 *, 8) == 0xA0)) {
+        memcpy(arg0, M2C_FIELD(buf, void **, 0x18), M2C_FIELD(buf, s32 *, 0x10));
+        found = 1;
+    }
+    OSRestoreInterrupts(level);
+    return found;
 }
 
 s32 fn_80358690(s32 arg0,u32 arg1) {
