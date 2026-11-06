@@ -1321,18 +1321,11 @@ void fn_8035E080(void *arg0) {
 }
 
 void fn_8035E0A0(void *arg0) {
-    extern const s32 lbl_803D8738[];
-    void fn_8039B674(s32, s32, s32);
-    struct Obj {
-        u8 pad0[0x10];
-        u32 pad10 : 29;
-        u32 flag : 1;
-        u32 pad10b : 2;
-        u8 pad14[0x38];
-        s8 idx;
-    } *obj = arg0;
-
-    fn_8039B674(obj->flag, lbl_803D8738[obj->idx - 1], obj->idx);
+extern const s32 lbl_803D8738[];
+void fn_8039B674(s32,s32,s32);
+s32 idx = M2C_FIELD(arg0,s8*,0x4C);
+s32 i = idx-1;
+fn_8039B674((M2C_FIELD(arg0,u32*,0x10)>>2)&1,lbl_803D8738[i],idx);
 }
 
 extern const s32 lbl_803D8738[];
