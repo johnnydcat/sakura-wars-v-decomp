@@ -833,6 +833,7 @@ void fn_80008738(void) {
     }
 }
 
+#pragma dont_inline off
 void fn_800087B0(void) {
 s32 fn_80007D5C(void);
 s32 fn_800085EC(s32);
@@ -844,8 +845,7 @@ s32 value, i;
 s32 count;
 void *obj;
 if(fn_80007D5C() > 8) count=8; else count=fn_80007D5C();
-a.value.i=count;
-a.obj=NULL; a.type=0;
+a.obj=NULL; a.value.i=count; a.type=0;
 fn_800A6BDC(0,144,&a);
 if (&a.obj != NULL) { obj=a.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
 b.value.i = fn_800085EC(2);
@@ -885,7 +885,7 @@ fn_800A6BDC(0,0,&j);
 if (&j.obj != NULL) { obj=j.obj; if(obj && --M2C_FIELD(obj,s32 *,8)==0) fn_8037D0E8(obj,0); }
 
 }
-
+#pragma dont_inline reset
 s32 fn_80008B0C(void) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
