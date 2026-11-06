@@ -326,6 +326,7 @@ void fn_80161C18(void *arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma global_optimizer on
+#pragma opt_common_subs off
 void fn_80161E40(void *arg0){
 void fn_803ABC60(void*);
 s32 fn_801661D0(s32);
@@ -398,7 +399,7 @@ if((M2C_FIELD(arg0,u32*,4)&2) && PadHeld61E40(0x300030)){
 M2C_FIELD(arg0,s32*,0x4c)=5;return;
 }
 if(PadHeld61E40(4)){fn_801635C0(arg0,-1,0);return;}
-if(PadHeld61E40(8)){fn_801635C0(arg0,1,0);return;}
+if(PadHeld61E40(8)){fn_801635C0(arg0,1,0);}
 return;
 state5:
 fn_801625E8(arg0);
@@ -417,6 +418,7 @@ failed:
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
 }
 }
+#pragma opt_common_subs reset
 #pragma global_optimizer off
 #pragma pop
 
@@ -5149,7 +5151,7 @@ void fn_803A11D0(void*,void*,void*);
 extern void *lbl_8056FF68,*lbl_8056FFBC,*lbl_8056FF30;
 extern const f32 lbl_80573200,lbl_80573210;
 f32 matrix[12];QuatA040 rot,a,b,sum,tmp;
-void *actorData,*verticalData,*verticalData2,*horizontalData,*horizontalData2,*sceneData,*sceneEntry,*p,*q;s32 angle,flag;f32 value,dx,dz;
+void *actorData,*verticalData,*verticalData2,*horizontalData,*horizontalData2,*sceneData,*sceneEntry,*p,*q,*g; s32 actorId;s32 angle,flag;f32 value,dx,dz;
 actorData=M2C_FIELD(arg1,void**,0x238);
 if(M2C_FIELD(arg0,u32*,4)&0x100){
 assignA040(&a,(QuatA040*)((u8*)actorData+0x734));assignA040(&b,(QuatA040*)((u8*)actorData+0x744));
@@ -5179,17 +5181,18 @@ value=fn_80381560(-angle);horizontalData2=M2C_FIELD(arg0,void**,0x58);
 M2C_FIELD(arg3,f32*,0)+=M2C_FIELD(horizontalData2,f32*,0x20)*(lbl_80573210*value/M2C_FIELD(horizontalData2,f32*,8));
 }
 fn_8039E28C(matrix);fn_8039E544(matrix,&rot);
-angle=M2C_FIELD(arg1,s32*,0x94);
-if(angle>=0xFB1&&angle<=0xFB4&&M2C_FIELD(arg1,void**,0x184))fn_8039E2A8(matrix,matrix,M2C_FIELD(arg1,void**,0x184));
+actorId=M2C_FIELD(arg1,s32*,0x94);
+if(actorId>=0xFB1&&actorId<=0xFB4&&M2C_FIELD(arg1,void**,0x184))fn_8039E2A8(matrix,matrix,M2C_FIELD(arg1,void**,0x184));
 fn_8039E97C(matrix,matrix,-M2C_FIELD(arg0,s32*,0x6C));
 fn_8039E9C0(matrix,matrix,M2C_FIELD(arg0,s32*,0x70));
 if(M2C_FIELD(arg0,s32*,0x64)==1){
 sceneData=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20);
 sceneEntry=M2C_FIELD((u8*)sceneData+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C,void**,0x140);
-p=M2C_FIELD(arg0,void**,0x54);
-dx=M2C_FIELD(sceneEntry,f32*,0x24)-M2C_FIELD(p,f32*,0x24);
-dz=M2C_FIELD(sceneEntry,f32*,0x30)-M2C_FIELD(p,f32*,0x30);
-flag=lbl_8056FF30?M2C_FIELD(lbl_8056FF30,u32*,0x4C)&8:0;
+q=M2C_FIELD(arg0,void**,0x54);
+dx=M2C_FIELD(sceneEntry,f32*,0x24)-M2C_FIELD(q,f32*,0x24);
+dz=M2C_FIELD(sceneEntry,f32*,0x30)-M2C_FIELD(q,f32*,0x30);
+g=lbl_8056FF30;
+flag=g?M2C_FIELD(g,u32*,0x4C)&8:0;
 if(!flag)b.z+=dz;else{b.x+=dx;b.z+=dz;}
 }
 fn_8039E5C8(arg2,matrix,&b);
