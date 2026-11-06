@@ -11634,14 +11634,15 @@ typedef struct UnkCallback {
 
 UnkCallback lbl_8045AB88;
 
+#pragma push
+#pragma peephole off
+#pragma global_optimizer off
 void fn_80240B80(void) {
-    UnkCallback *p = &lbl_8045AB88;
-
-    if (p->func != NULL) {
-        p->func(p->arg0, p->arg1);
-    }
+ void *p = &lbl_8045AB88;
+ void (*func)(s32, s32) = M2C_FIELD(p, void (**)(s32,s32), 0);
+ if (func) func(M2C_FIELD(p,s32*,4), M2C_FIELD(p,s32*,8));
 }
-
+#pragma pop
 void fn_80240BA8(u8 *arg0, s32 arg1) {
     void fn_80240C08(void);
     void fn_80240C0C(void);
@@ -12562,14 +12563,14 @@ register u8 *message;
 void (*cb)(s32,s32);
 if(!arg0) {
 message=lbl_803CDBF8+0xC;
-fn_80249918(sp48,64,(void *)((u32)message+0xFB));
+fn_80249918(sp48,64,message+0xFB);
 fn_8024992C(sp48,64,message);
 fn_80244D04(sp48);
 return 0;
 }
 if(!M2C_FIELD(arg0,s32 *,4)) {
 message=lbl_803CDBF8+0x33;
-fn_80249918(sp8,64,(void *)((u32)message+0xE0));
+fn_80249918(sp8,64,message+0xE0);
 fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
 return 0;
@@ -12577,8 +12578,7 @@ return 0;
 if(arg1==0) result=0;
 else if(arg1==1) {
 s32 n=M2C_FIELD(arg0,s32 *,0xC);
-result=arg2;
-if(n<arg2) result=n;
+result=n<arg2?n:arg2;
 } else {
 cb=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
 result=0;
@@ -13835,23 +13835,23 @@ void fn_80244C64(void) {
 
 M2C_UNK fn_80244C90(void) {
     extern volatile s32 lbl_80460E28[];
-    extern s32 lbl_80460E2C;
+    extern s32 lbl_80460E2C[];
     s32 OSDisableInterrupts();
 
     if (lbl_80460E28[0] == 0) {
-        lbl_80460E2C = OSDisableInterrupts();
+        lbl_80460E2C[0] = OSDisableInterrupts();
     }
     lbl_80460E28[0] = lbl_80460E28[0] + 1;
 }
 
 M2C_UNK fn_80244CD8(void) {
     extern volatile s32 lbl_80460E28[];
-    extern s32 lbl_80460E2C;
+    extern s32 lbl_80460E2C[];
     M2C_UNK OSRestoreInterrupts(s32);
 
     lbl_80460E28[0] = lbl_80460E28[0] - 1;
     if (lbl_80460E28[0] == 0) {
-        OSRestoreInterrupts(lbl_80460E2C);
+        OSRestoreInterrupts(lbl_80460E2C[0]);
     }
 }
 
@@ -20918,11 +20918,11 @@ void fn_802551FC(void) {
     fn_8022CEE0();
 }
 
-u32 fn_80255200(u32 *arg0, u32 *arg1, u32 *arg2) {
+s32 fn_80255200(s32 *arg0, s32 *arg1, s32 *arg2) {
     *arg0 = 0x291E4;
     *arg1 = 0x34BC;
     *arg2 = 0x800;
-    return *arg0 + 0x800 + *arg1;
+    return *arg1 + *arg0 + *arg2;
 }
 
 #pragma push
