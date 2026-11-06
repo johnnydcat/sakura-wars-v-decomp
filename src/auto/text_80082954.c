@@ -1,5 +1,9 @@
 /* Functions from 0x80082954 to 0x80082C7C, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+struct ChildBase82A40 { u8 pad[0x10]; };
+struct Child82A40 : ChildBase82A40 { virtual ~Child82A40(); };
+#pragma cplusplus reset
 
 #pragma dont_inline on
 void *fn_80082954(void *arg0, M2C_UNK arg1) {
