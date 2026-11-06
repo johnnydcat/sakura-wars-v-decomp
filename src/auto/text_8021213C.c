@@ -22,6 +22,28 @@ typedef struct Pair130A4 { s32 a,b; } Pair130A4;
 typedef union Wide130A4 { u64 v; Pair130A4 p; } Wide130A4;
 extern s32 lbl_8056F580;
 
+typedef struct ScriptValue12240 {
+    union { s32 i; f32 f; } value;
+    void *obj;
+    s32 unk8, unkC, type;
+} ScriptValue12240;
+static inline s32 ScriptInt12240(const ScriptValue12240 *v) {
+    if(v->type == 0) return v->value.i;
+    if(v->type == 1) return (s32)v->value.f;
+    return 0;
+}
+static inline f32 ScriptFloat12240(const ScriptValue12240 *v) {
+    if(v->type == 0) return (f32)v->value.i;
+    if(v->type == 1) return v->value.f;
+    return 0.0f;
+}
+static inline void ScriptRelease12240(ScriptValue12240 *v) {
+    if(&v->obj) {
+        void *p=v->obj;
+        if(p && --M2C_FIELD(p,s32*,8)==0) fn_8037D0E8(p,0);
+    }
+}
+
 #pragma function_align 4
 
 typedef struct Entry80212C0C {
