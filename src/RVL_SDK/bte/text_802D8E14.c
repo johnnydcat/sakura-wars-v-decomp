@@ -5,7 +5,7 @@ void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
 fn_802D8D90(timer,event,timeout);
 }
-void fn_802FE9A8(s32,s32,s32,s32,void*);
+u8 fn_802FE9A8(s32,s32,s32,s32,void*);
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
 typedef struct BteDiscoveryResult { u16 event; u8 header[6]; u8 address[6]; char name[250]; u32 services; u8 status; } BteDiscoveryResult;
@@ -1815,7 +1815,8 @@ p=lbl_804D8C78+j*9;p[7]=arg1;p[8]=arg2;fn_802D8E14(p+1,arg3);lbl_804D8C78[0]++;
 for(k=0;k<lbl_804D8B74[0x4D];k++){p=lbl_804D8B74+k*11;if(fn_802D8E48(p,arg3)==0){p[9]=0;p[10]=0;break;}}
 lbl_804D8C78[j*9+9]=arg0;fn_802DC2AC((s32)arg3,0);
 }
-#pragma global_optimizer reset
+#pragma push
+#pragma global_optimizer off
 M2C_UNK fn_802DC2AC(s32 arg0, s32 arg1) {
  void fn_802DC6A4(void *);
  s32 fn_802E492C(void*,u8*); s32 fn_802E475C(u32,void*,BteLinkOptions*);
@@ -1865,7 +1866,7 @@ M2C_UNK fn_802DC2AC(s32 arg0, s32 arg1) {
  }
  }
 }
-
+#pragma pop
 void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
     s16 *fn_802D5A20(s32);
     void fn_802D8E14(void *, void *);
@@ -2741,11 +2742,11 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
     extern void (*lbl_803D7E00[])(void *, void *);
     M2C_UNK memset(void *, s32, s32);
     char *fn_802DE880(u32);
-    u8 *arg0 = obj;
-    u8 *arg2 = data;
     char *msg = lbl_8041B0D0;
-    u8 buf[32];
     u16 evt = 0;
+    u8 *arg2 = data;
+    u8 *arg0 = obj;
+    u8 buf[32];
     u8 state;
     char *oldName;
     char *newName;
@@ -2775,20 +2776,12 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
             break;
         case 0x1708:
             evt = arg2[8];
-            switch (evt) {
-            case 7:
-            case 5:
-            case 9:
+            if (evt == 7 || evt == 5 || evt == 9) {
                 buf[0] = 0xD;
                 buf[1] = M2C_FIELD(arg2, u16 *, 6);
-                break;
-            case 10:
-            case 1:
-                break;
-            default:
+            } else if (evt != 10 && evt != 1) {
                 buf[1] = M2C_FIELD(arg2, u16 *, 6);
                 buf[0] = 0xD;
-                break;
             }
             break;
         case 0x1701:
@@ -3031,7 +3024,7 @@ void fn_802DED80(void *arg0,void *arg1,void *arg2,s32 arg3,u8 arg4) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 void fn_802E4A5C(s32);u8 fn_802EC2E8(u16);u8 fn_802EC364(u16);s32 fn_802EC3E0(u32);
 void *memcpy(void*,const void*,u32);
-u8 *found,*p,*q,*dev;u32 allowed,supported,mask;u16 value;u8 index,k,version;
+u8 *found,*p,*q,*dev;u32 allowed,supported;u16 mask,value;u8 index,k,version;
 found=BtmFindConnection802DFC58(arg0);
 if(found){
 *(u16*)found=arg3;found[0x11A]=arg4;
@@ -3051,9 +3044,9 @@ if(dev){
 for(k=0;k<8;k++){
 if((dev+k)[0x77]){
 memcpy(p+0x110,dev+0x77,8);
-supported=*(u16*)(lbl_804D8ED8+0x654);version=lbl_804D8ED8[0x636];allowed=supported&0xCC18;mask=(u16)(allowed&~0x3306);
-if(version>=3)mask=(u16)(allowed|(supported&0x3306));
-if(lbl_804D8ED8[0x27C0]>=4)fn_802D87A0((void*)0xD0003,lbl_8041B6B0,(u16)mask);
+supported=*(u16*)(lbl_804D8ED8+0x654);version=lbl_804D8ED8[0x636];allowed=supported&0xCC18;mask=allowed&~0x3306;
+if(version>=3)mask=allowed|(supported&0x3306);
+if(lbl_804D8ED8[0x27C0]>=4)fn_802D87A0((void*)0xD0003,lbl_8041B6B0,mask);
 if((u8)fn_802EBFD8(*(u16*)p,mask))*(u16*)(p+2)=mask;
 if(*(u16*)(lbl_804D8ED8+0x4C4))fn_802DF548(p+8,(u16*)(lbl_804D8ED8+0x4C4));
 value=*(u16*)(lbl_804D8ED8+0x4C6);q=BtmFindConnection802DFC58(p+8);
