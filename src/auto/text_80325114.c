@@ -593,19 +593,21 @@ void *fn_80326030(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma cplusplus on
+struct It80326 { void *p; It80326(void *q) : p(q) {} };
+#pragma cplusplus reset
 #pragma global_optimizer off
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
-typedef struct { void *p; } It80326;
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
 extern u8 lbl_80423E68[];
+void *end;
 s32 offset;
 u8 *entries;
 s32 i;
 void *value;
 void *node;
 void *insert;
-It80326 end;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,void**,0)=lbl_80423E68;
 M2C_FIELD(arg0,s32*,8)=0;
@@ -622,8 +624,8 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-end.p=(u8*)arg0+0x10;
-fn_803311B0((u8*)arg0+0xC,end,insert);
+end=(u8*)arg0+0x10;
+fn_803311B0((void*)((u8*)arg0+0xC),(void*)&end,(void*)insert);
 }
 }
 }
