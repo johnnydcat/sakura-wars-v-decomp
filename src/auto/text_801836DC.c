@@ -20808,23 +20808,14 @@ void *fn_801AED48(void *arg0) {
 }
 
 void fn_801AED8C(void *arg0) {
-    s32 fn_8019F284(void *, s32);
-    
-    extern void *lbl_8056FFBC;
-    s32 temp_r4;
-
-    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r4 & 0x20000000) {
-        if (!(temp_r4 & 0x08000000)) {
-            goto active;
-        }
-        return;
-active:
-        if (fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)) != 0) {
-            fn_801AC3BC(arg0, (struct V4 *) ((u8 *) arg0 + 0x5C), (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xD8)));
-            fn_801AB478((s32) arg0);
-        }
-    }
+s32 fn_8019F284(void *, s32);
+extern void *lbl_8056FFBC;
+s32 flags = M2C_FIELD(arg0,s32*,4);
+if (!(flags & 0x20000000) || (flags & 0x08000000)) return;
+if (fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xD8))) {
+fn_801AC3BC(arg0,(struct V4*)((u8*)arg0+0x5C),(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xD8)));
+fn_801AB478((s32)arg0);
+}
 }
 
 void *fn_801AEE0C(void *arg0, void *arg1) {
@@ -28049,7 +28040,7 @@ return (size+15)&~15;
 #pragma global_optimizer reset
 
 #pragma push
-#pragma dont_inline off
+#pragma global_optimizer off
 s32 fn_801BE074(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 fn_801A0C20(s32, s32, s32, s32, s32, f32);
     extern void *lbl_8056FF88;
