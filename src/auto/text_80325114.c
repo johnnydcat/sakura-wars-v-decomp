@@ -595,16 +595,17 @@ void *fn_80326030(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
+typedef struct { void *p; } It80326;
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
 extern u8 lbl_80423E68[];
-void *end;
 s32 offset;
 u8 *entries;
 s32 i;
 void *value;
 void *node;
 void *insert;
+It80326 end;
 M2C_FIELD(arg0,s32*,4)=0;
 M2C_FIELD(arg0,void**,0)=lbl_80423E68;
 M2C_FIELD(arg0,s32*,8)=0;
@@ -621,7 +622,8 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-fn_803311B0((u8*)arg0+0xC,(end=(u8*)arg0+0x10,&end),insert);
+end.p=(u8*)arg0+0x10;
+fn_803311B0((u8*)arg0+0xC,end,insert);
 }
 }
 }
@@ -854,33 +856,35 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
 #pragma cplusplus off
 
 #pragma dont_inline on
+#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void *fn_803269E0(s32 arg0, void *arg1, s32 arg2) {
  s32 fn_80325180(void*);
  s32 fn_803427D0(s32,s32);
  void *fn_80324320(void*);
 
- s32 pos; s32 i; void *result; void *block; void *obj; u32 magic;
- if(!fn_80325180(arg1)) return NULL;
- result=NULL; i=0; block=(u8*)arg1+M2C_FIELD(arg1,u16*,12);
- for(;i<M2C_FIELD(arg1,u16*,14);i++) {
+ s32 pos; void *obj; u8 *header=(u8*)arg1; void *block; void *result; s32 i; void *mem; u32 magic;
+ if(!fn_80325180(header)) return NULL;
+ result=NULL; i=0; block=header+M2C_FIELD(header,u16*,12);
+ for(;i<M2C_FIELD(header,u16*,14);i++) {
  if(M2C_FIELD(block,u32*,0)==0x70616931) {
- magic=M2C_FIELD(arg1,u32*,0);
+ magic=M2C_FIELD(header,u32*,0);
  if(magic==0x524C414E || magic==0x524C5041 || magic==0x524C5649 || magic==0x524C5643 || magic==0x524C4D43 || magic==0x524C5453 || magic==0x524C5450) {
- obj=(void*)fn_803427D0(lbl_804E73B8[0],32);
- if(obj!=NULL) { if(obj!=NULL) obj=fn_80324320(obj); } else obj=NULL;
- if(obj!=NULL) {
+ mem=(void*)fn_803427D0(lbl_804E73B8[0],32);
+ if((s32)mem!=0) { obj=mem; if((s32)obj!=0) obj=fn_80324320(obj); } else obj=NULL;
+ if((s32)obj!=0) {
  ((Anim803269*)obj)->set(block,arg2);
  result=obj;
  }
  }
- if(result!=NULL) { pos=arg0+8; ((int(*)(s32,s32*,void*))fn_803311B0)(arg0+4,&pos,(u8*)result+4); }
+ if((s32)result!=0) { pos=arg0+8; ((int(*)(s32,s32*,void*))fn_803311B0)(arg0+4,&pos,(u8*)result+4); }
  }
  block=(u8*)block+M2C_FIELD(block,u32*,4);
  }
  return result;
 }
 #pragma cplusplus reset
+#pragma global_optimizer reset
 #pragma dont_inline reset
 
 #pragma cplusplus reset
@@ -2190,14 +2194,15 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     void *it;
     void *end;
     void *sp8;
+    void *current;
     DtorObj8032 *child;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
-        it = M2C_FIELD(arg0, void **, 0x14);
         end = (char *) arg0 + 0x14;
+        it = M2C_FIELD(arg0, void **, 0x14);
         while (it != end) {
-            void *current = it;
+            current = it;
             it = M2C_FIELD(it, void **, 0);
             sp8 = current;
             fn_80331160((char *) arg0 + 0x10, &sp8);
