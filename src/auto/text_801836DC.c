@@ -24,7 +24,7 @@ if(ratio>lbl_80573860)ratio=lbl_80573860;
 if(ratio<lbl_80573830)ratio=lbl_80573830;
 return ratio<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0xA8);
 }
-static inline f32 ScriptLerp855E0(f32 end, f32 start, f32 rate) { return start + (end - start) * rate; }
+static inline f32 ScriptLerp855E0(f32 end, f32 start, f32 rate) { return (end - start) * rate + start; }
 extern s8 lbl_8056FFD8;
 extern s32 lbl_8056FFE0[2];
 extern u8 lbl_80405310[];
