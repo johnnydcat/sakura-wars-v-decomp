@@ -219,7 +219,6 @@ void fn_8007EBE0(void *arg0) {
     }
 }
 #pragma cplusplus reset
-#pragma opt_propagation off
 void fn_8007EC78(void *arg0) {
     if (M2C_FIELD(arg0, u32 *, 4) & 0x4000) {
         M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
