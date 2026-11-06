@@ -1392,7 +1392,6 @@ void fn_8015B170(void *arg0, s32 arg1) {
         fn_8015B0A8(arg0);
     }
 }
-#pragma dont_inline off
 
 void fn_8015B1E0(void *arg0, s32 arg1) {
     s32 fn_801C0B18(s32);
@@ -1409,8 +1408,9 @@ void fn_8015B1E0(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u32 *, 0x198) == M2C_FIELD(arg1, u32 *, 0x90)) return;
     M2C_FIELD(arg0, u32 *, 0x198) = M2C_FIELD(arg1, u32 *, 0x90);
     fn_801595B4(arg0);
+    scale = lbl_80573060 * fn_80381560(GaugeTotal((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198))));
     obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x24);
-    M2C_FIELD(obj, f32 *, 0x9C) = lbl_80573060 * fn_80381560(GaugeTotal((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198))));
+    M2C_FIELD(obj, f32 *, 0x9C) = scale;
     M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
     if (M2C_FIELD(arg0, u32 *, 0x198) != M2C_FIELD(arg0, u32 *, 0x19C)) {
         scale = fn_80381560(GaugeTotal((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)))) / lbl_80573058;
