@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+extern u8 lbl_8041E600[],lbl_8041E628[];
 typedef struct SdpStoredAttribute { u32 length; u8 *value; u16 id; u16 type; } SdpStoredAttribute;
 extern u8 lbl_8041B6B0[];
 typedef struct BteU16Five { u16 a, b, c, d, e; } BteU16Five;
@@ -12605,9 +12606,10 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     if ((lbl_804D8ED8[0x640] & 0x20) == 0) return 4;
     p = lbl_804D8ED8 + 0x34;
     for (i = 0; i < 4; i++, p += 0x11C) {
-        if (p[0x119] == 0) continue;
-        if (fn_8021864C(p + 8, arg0, 6) != 0) continue;
-        goto found;
+        if (p[0x119]) {
+            if (fn_8021864C(p + 8, arg0, 6) != 0) continue;
+            goto found;
+        }
     }
     p = 0;
 found:
