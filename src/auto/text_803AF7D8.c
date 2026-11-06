@@ -775,6 +775,7 @@ void fn_803B0354(void *arg0) {
         lbl_805709A0 = saved;
     }
 }
+#pragma fp_contract reset
 s32 fn_803B09DC(void *arg0) {
     void *fn_8000D760(s32);
     void *fn_80370B34(void *,s32,u32,u32,s32,s32,s32);
