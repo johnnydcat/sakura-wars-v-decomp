@@ -3338,6 +3338,7 @@ fn_8009AE54((s32)arg0+0x29C,p);
  }
 }
 #pragma opt_propagation reset
+#pragma opt_propagation off
 void fn_800A0214(void *arg0) {
  Variant a,b;
  s32 t=M2C_FIELD(arg0,s32 *,0x38);
