@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct BufferState26DE4 { u8 pad[0x6C]; s32 count; } BufferState26DE4;
 extern const s32 lbl_803B7130[6];
 extern char lbl_8056ED20[7],lbl_8056ED28[7],lbl_8056ED30[7],lbl_8056ED38[5],lbl_8056ED40[5],lbl_8056ED48[7],lbl_8056ED50[3],lbl_8056ED54[3],lbl_8056ED58[5],lbl_8056ED60[8];
 extern const f32 lbl_80571800;
@@ -29128,8 +29129,8 @@ void fn_8037E2BC(void*); f32 fn_80381588(u32); void fn_80059C58(void*,f32*,f32*)
 extern u8 lbl_803E6BB8[];extern const f32 lbl_805715C0;
 u8 *v;
 u32 i,mask;
-u32 count,groups,divisor,quotient;
 void *data,*values;
+u32 count,groups,divisor,quotient;
 f32 zero;
 fn_80022978(arg0);M2C_FIELD(arg0,void**,4)=lbl_803E6BB8;fn_8037E2BC((u8*)arg0+0x34);
 M2C_FIELD(arg0,u32*,0x14)|=0x40;M2C_FIELD(arg0,s32*,0x60)=0;
@@ -29146,7 +29147,7 @@ M2C_FIELD(arg0,u32*,0x30)=SwapU32_80048E44(M2C_FIELD(data,u32*,0x10));
 divisor=SwapU32_80048E44(M2C_FIELD(data,u32*,8));M2C_FIELD(arg0,u32*,0x144)=divisor;
 count=M2C_FIELD(arg0,u32*,0x74);quotient=(count-1)/divisor;
 M2C_FIELD(arg0,u32*,0x148)=quotient;
-M2C_FIELD(arg0,s32*,0x14c)=lbl_805715C0!=SwapF32p_8004747C((f32*)data+1);
+M2C_FIELD(arg0,s32*,0x14c)=SwapF32p_8004747C((f32*)data+1)!=lbl_805715C0;
 if(quotient==0) {M2C_FIELD(arg0,u32*,0x144)=count;M2C_FIELD(arg0,u32*,0x148)=1;}
 zero=lbl_805715C0;v=(u8*)arg0+0x84;i=0;
 goto dispatch;
