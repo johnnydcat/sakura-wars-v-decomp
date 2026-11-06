@@ -520,15 +520,15 @@ typedef struct OSContext {
 } OSContext;
 
 
+typedef struct {
+    u16 dbTable[0x3C8];
+    s32 a[128];
+    s16 b[128];
+    s16 c[128];
+} T;
+extern T lbl_80425598;
 void fn_80337BD0(void *arg0) {
-    typedef struct {
-        u8 pad[0x790];
-        s32 a[128];
-        s16 b[128];
-        s16 c[128];
-    } T;
     extern s32 lbl_804E7498[];
-    extern T lbl_80425598;
     T *t;
     s32 i;
     s32 j;
@@ -1080,27 +1080,29 @@ void fn_80339E80(void *arg0) {
 const u8 *constants=lbl_803D8538;
 void *params=M2C_FIELD(arg0,void**,0x14);
 s32 value=M2C_FIELD(params,s32*,0x18);
-s32 time,step;
+s32 time,step,time2;
+void *finalParams;
 void *decayParams;
 if(value==(s32)0x80000000) {
-M2C_FIELD(arg0,u32*,0x30)=1;M2C_FIELD(arg0,s32*,0x34)=0;
-if(M2C_FIELD(params,s32*,0x1c)==(s32)0x80000000){M2C_FIELD(arg0,u32*,0x30)=2;M2C_FIELD(arg0,s32*,0x34)=M2C_FIELD(params,s32*,0x20);}
+((EnvelopeState*)arg0)->state=1;((EnvelopeState*)arg0)->value=0;
+if(M2C_FIELD(params,s32*,0x1c)==(s32)0x80000000){((EnvelopeState*)arg0)->state=2;((EnvelopeState*)arg0)->value=M2C_FIELD(params,s32*,0x20);}
 } else {
-time=EnvelopeTime39E80(value,M2C_FIELD(params,s32*,0x28),M2C_FIELD(arg0,u8*,0xe),constants)/3;
+time=EnvelopeTime39E80(value,M2C_FIELD(params,s32*,0x28),M2C_FIELD(arg0,u8*,0xe),constants);
+time /= 3;
 if(time) {
-step=0x640000/time;
-M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;M2C_FIELD(arg0,s32*,0x3c)=step;
-} else {M2C_FIELD(arg0,s32*,0x38)=0;M2C_FIELD(arg0,s32*,0x3c)=0x640000;M2C_FIELD(arg0,s32*,0x34)=0xfc400000;M2C_FIELD(arg0,u32*,0x30)=0;}
+time=0x640000/time;
+((EnvelopeState*)arg0)->position=0;((EnvelopeState*)arg0)->value=0xfc400000;((EnvelopeState*)arg0)->state=0;((EnvelopeState*)arg0)->step=time;
+} else {((EnvelopeState*)arg0)->position=0;((EnvelopeState*)arg0)->step=0x640000;((EnvelopeState*)arg0)->value=0xfc400000;((EnvelopeState*)arg0)->state=0;}
 }
-if(M2C_FIELD(arg0,u32*,0x30)<2) {
+if(((EnvelopeState*)arg0)->state<2) {
 decayParams=M2C_FIELD(arg0,void**,0x14);
-time=EnvelopeTime39E80(M2C_FIELD(decayParams,s32*,0x1c),M2C_FIELD(decayParams,s32*,0x2c),M2C_FIELD(arg0,u8*,0xd),constants)/3;
-if(time)M2C_FIELD(arg0,s32*,0x40)=-0x3c00000/time;
-else M2C_FIELD(arg0,s32*,0x40)=-0x3c00000;
+time2=EnvelopeTime39E80(M2C_FIELD(decayParams,s32*,0x1c),M2C_FIELD(decayParams,s32*,0x2c),M2C_FIELD(arg0,u8*,0xd),constants)/3;
+if(time2)((EnvelopeState*)arg0)->decay=-0x3c00000/time2;
+else ((EnvelopeState*)arg0)->decay=-0x3c00000;
 }
-params=M2C_FIELD(arg0,void**,0x14);
-M2C_FIELD(arg0,s32*,0x44)=M2C_FIELD(params,s32*,0x20);
-M2C_FIELD(arg0,s32*,0x48)=M2C_FIELD(params,s32*,0x24);
+finalParams=M2C_FIELD(arg0,void**,0x14);
+((EnvelopeState*)arg0)->sustain=M2C_FIELD(finalParams,s32*,0x20);
+((EnvelopeState*)arg0)->release=M2C_FIELD(finalParams,s32*,0x24);
 }
 #pragma pop
 void fn_8033A150(void *ptr) {
@@ -1524,6 +1526,7 @@ void fn_8033AB60(s32 arg0) {
 #pragma pool_data on
 #pragma sdata2_threshold 0
 #pragma global_optimizer on
+#pragma opt_strength_reduction off
 void fn_8033AC50(void *arg0,void *arg1) {
 MidiTrack *track=arg1;
 void fn_80339980(void *,u8 *);
@@ -1542,14 +1545,15 @@ b=*track->cursor;track->cursor++;
 switch(b) {
 case 0x2f: {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;break;}
 case 0x51: {
-u32 value, high, middle;
+u32 value; s32 high,middle; MidiSequence *seq; u8 *next;
 b=*track->cursor;while(b&0x80) {track->cursor++;b=*track->cursor;}
 track->cursor++;
 high=*track->cursor<<8;track->cursor++;
-middle=(high+*track->cursor)<<8;track->cursor++;
+seq=track->sequence;
+middle=high;middle+=*track->cursor;middle<<=8;track->cursor++;
 value=middle+*track->cursor;track->cursor++;
 track->tempo=1000000.0f/(f32)value;
-track->tick=fn_802158B4(65536.0f*(96.0f/((32000.0f/track->tempo)/(f32)track->sequence->division)));
+track->tick=fn_802158B4(65536.0f*(96.0f/((32000.0f/track->tempo)/(f32)seq->division)));
 break;
 }
 default: {s32 length;u8 b=*track->cursor;length=b&0x7f;while(b&0x80) {++track->cursor;b=*track->cursor;length=(length<<7)+(b&0x7f);}track->cursor+=1;track->cursor+=length;break;}
@@ -1567,6 +1571,7 @@ if(track->cursor>=track->end) {MidiSequence *seq=track->sequence;seq->tracks--;t
 }
 #pragma global_optimizer reset
 #pragma pop
+#pragma opt_strength_reduction reset
 void fn_8033AF20(ModNode *arg0, u8 *arg1, u32 arg2) {
 u32 fn_802158B4(f32);
 u8 *track=(u8*)arg0+0x241C;
