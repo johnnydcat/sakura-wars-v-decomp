@@ -61,6 +61,30 @@ typedef struct Vec3D690 { f32 x, y, z; } Vec3D690;
 f64 fn_802247DC(f32);
 #define KPF(o) M2C_FIELD(kp, f32 *, o)
 #define KPV(o) M2C_FIELD(kp, Vec2D690 *, o)
+typedef struct KPadDpd8033E9F0 {
+    u8 pad0[0x20];
+    Vec2D690 pos, vec; f32 speed;
+    Vec2D690 horizon, hori_vec; f32 hori_speed;
+    f32 dist, dist_vec, dist_speed;
+    u8 pad54[0x5E - 0x54];
+    s8 dpd_valid;
+    u8 pad5F[0xB0 - 0x5F];
+    f32 pos_play_radius, pos_sensitivity;
+    f32 hori_play_radius, hori_sensitivity;
+    f32 dist_play_radius, dist_sensitivity;
+    u8 padC8[0xD4 - 0xC8];
+    Vec2D690 accXY, accHori, center;
+    f32 scale;
+    u8 padF0[0x120 - 0xF0];
+    struct { f32 x, y; s32 st; } obj[2];
+    u8 pad138[0x4C4 - 0x138];
+    f32 dpd_scale;
+    Vec2D690 dpd_hori;
+    u8 pad4D0[0x544 - 0x4D0];
+    f32 dpd_dist;
+    u8 pad548[0x560 - 0x548];
+    s32 pos_mode, hori_mode, dist_mode;
+} KPadDpd8033E9F0;
 extern f32 lbl_8056F87C, lbl_8056F880, lbl_805754A8;
 extern u8 lbl_804E97E0[];
 static inline f32 ClampAcceleration(f32 value, f32 limit) {
@@ -2320,6 +2344,139 @@ if(M2C_FIELD(arg0,s8*,0x5E)<0) return -1;
 return 1;
 }
 
+extern f32 lbl_805754AC;
+#pragma global_optimizer on
+void fn_8033E9F0(void *kp, s8 valid) {
+    Vec2D690 pos, vec;
+    f32 f, vlen;
+
+    if (valid == 0) {
+        M2C_FIELD(kp, s8 *, 0x5E) = 0;
+        return;
+    }
+    pos.x = KPF(0xDC) * KPF(0x4C8) + KPF(0xE0) * KPF(0x4CC);
+    pos.y = KPF(0xE0) * KPF(0x4C8) - KPF(0xDC) * KPF(0x4CC);
+    if (M2C_FIELD(kp, s8 *, 0x5E) == 0) {
+        KPV(0x34) = pos;
+        KPV(0x3C) = lbl_80570668;
+        KPF(0x44) = lbl_805754A8;
+    } else {
+        vec.x = pos.x - KPV(0x34).x;
+        vec.y = pos.y - KPV(0x34).y;
+        vlen = (f32)fn_802247DC(vec.x * vec.x + vec.y * vec.y);
+        if (M2C_FIELD(kp, s32 *, 0x564) == 0) {
+            if (vlen >= KPF(0xB8)) {
+                f = lbl_805754B4;
+            } else {
+                f = vlen / KPF(0xB8);
+                f *= f;
+                f *= f;
+            }
+            f *= KPF(0xBC);
+            vec.x = KPV(0x34).x + f * vec.x;
+            vec.y = KPV(0x34).y + f * vec.y;
+            vlen = (f32)fn_802247DC(vec.x * vec.x + vec.y * vec.y);
+            vec.x /= vlen;
+            vec.y /= vlen;
+            KPV(0x3C).x = vec.x - KPV(0x34).x;
+            KPV(0x3C).y = vec.y - KPV(0x34).y;
+            KPF(0x44) = (f32)fn_802247DC(KPV(0x3C).x * KPV(0x3C).x + KPV(0x3C).y * KPV(0x3C).y);
+            KPV(0x34) = vec;
+        } else if (vlen > KPF(0xB8)) {
+            f = KPF(0xBC) * ((vlen - KPF(0xB8)) / vlen);
+            vec.x = KPV(0x34).x + vec.x * f;
+            vec.y = KPV(0x34).y + vec.y * f;
+            vlen = (f32)fn_802247DC(vec.x * vec.x + vec.y * vec.y);
+            vec.x /= vlen;
+            vec.y /= vlen;
+            KPV(0x3C).x = vec.x - KPV(0x34).x;
+            KPV(0x3C).y = vec.y - KPV(0x34).y;
+            KPF(0x44) = (f32)fn_802247DC(KPV(0x3C).x * KPV(0x3C).x + KPV(0x3C).y * KPV(0x3C).y);
+            KPV(0x34) = vec;
+        } else {
+            KPV(0x3C) = lbl_80570668;
+            KPF(0x44) = lbl_805754A8;
+        }
+    }
+
+    {
+        f32 r = KPF(0x544) / KPF(0x4C4);
+        f32 d, ad;
+        if (M2C_FIELD(kp, s8 *, 0x5E) == 0) {
+            KPF(0x48) = r;
+            KPF(0x4C) = KPF(0x50) = lbl_805754A8;
+        } else {
+            d = r - KPF(0x48);
+            ad = d < lbl_805754A8 ? -d : d;
+            if (M2C_FIELD(kp, s32 *, 0x568) == 0) {
+                if (ad >= KPF(0xC0)) {
+                    ad = lbl_805754B4;
+                } else {
+                    ad /= KPF(0xC0);
+                    ad *= ad;
+                    ad *= ad;
+                }
+                ad *= KPF(0xC4);
+                KPF(0x4C) = ad * d;
+                KPF(0x50) = KPF(0x4C) < lbl_805754A8 ? -KPF(0x4C) : KPF(0x4C);
+                KPF(0x48) += KPF(0x4C);
+            } else if (ad > KPF(0xC0)) {
+                KPF(0x4C) = KPF(0xC4) * ((ad - KPF(0xC0)) / ad) * d;
+                KPF(0x50) = KPF(0x4C) < lbl_805754A8 ? -KPF(0x4C) : KPF(0x4C);
+                KPF(0x48) += KPF(0x4C);
+            } else {
+                KPF(0x4C) = KPF(0x50) = lbl_805754A8;
+            }
+        }
+    }
+
+    {
+        f32 hx = KPF(0x4C8) * KPF(0xDC) + KPF(0x4CC) * KPF(0xE0);
+        f32 hy = -KPF(0x4CC) * KPF(0xDC) + KPF(0x4C8) * KPF(0xE0);
+        f32 cx = lbl_805754AC * (KPF(0x120) + KPF(0x12C));
+        f32 cy = lbl_805754AC * (KPF(0x124) + KPF(0x130));
+        vec.x = KPF(0xEC) * (KPF(0xE4) - (hx * cx - hy * cy));
+        vec.y = KPF(0xEC) * (KPF(0xE8) - (hy * cx + hx * cy));
+        pos.x = -KPF(0xD8) * vec.x + KPF(0xD4) * vec.y;
+        pos.y = -KPF(0xD4) * vec.x - KPF(0xD8) * vec.y;
+    }
+    if (M2C_FIELD(kp, s8 *, 0x5E) == 0) {
+        KPV(0x20) = pos;
+        KPV(0x28) = lbl_80570668;
+        KPF(0x30) = lbl_805754A8;
+    } else {
+        vec.x = pos.x - KPV(0x20).x;
+        vec.y = pos.y - KPV(0x20).y;
+        vlen = (f32)fn_802247DC(vec.x * vec.x + vec.y * vec.y);
+        if (M2C_FIELD(kp, s32 *, 0x560) == 0) {
+            if (vlen >= KPF(0xB0)) {
+                f = lbl_805754B4;
+            } else {
+                f = vlen / KPF(0xB0);
+                f *= f;
+                f *= f;
+            }
+            f *= KPF(0xB4);
+            KPV(0x28).x = f * vec.x;
+            KPV(0x28).y = f * vec.y;
+            KPF(0x30) = (f32)fn_802247DC(KPV(0x28).x * KPV(0x28).x + KPV(0x28).y * KPV(0x28).y);
+            KPV(0x20).x += KPV(0x28).x;
+            KPV(0x20).y += KPV(0x28).y;
+        } else if (vlen > KPF(0xB0)) {
+            f = KPF(0xB4) * ((vlen - KPF(0xB0)) / vlen);
+            KPV(0x28).x = f * vec.x;
+            KPV(0x28).y = f * vec.y;
+            KPF(0x30) = (f32)fn_802247DC(KPV(0x28).x * KPV(0x28).x + KPV(0x28).y * KPV(0x28).y);
+            KPV(0x20).x += KPV(0x28).x;
+            KPV(0x20).y += KPV(0x28).y;
+        } else {
+            KPV(0x28) = lbl_80570668;
+            KPF(0x30) = lbl_805754A8;
+        }
+    }
+    M2C_FIELD(kp, s8 *, 0x5E) = valid;
+}
+#pragma global_optimizer reset
 void fn_8033EFC0(void *arg0, void *arg1) {
     (void) arg0;
     (void) arg1;
