@@ -533,6 +533,7 @@ typedef struct {
     s32 start;
     s32 size;
 } BufRange;
+typedef struct CriStreamStateDAEC { u8 pad[0x14]; BufRange range; } CriStreamStateDAEC;
 #pragma push
 #pragma dont_inline off
 static inline s32 CopyPacket_802739F4(s32 obj,s32 arg1,s32 size) {
