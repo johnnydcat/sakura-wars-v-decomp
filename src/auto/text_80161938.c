@@ -199,6 +199,17 @@ static inline void Ramp_set(void *arg0, f32 end, f32 start, f32 zero, f32 one) {
     M2C_FIELD(arg0, f32 *, 0xC) = zero;
 }
 
+static inline s32 GetSceneType8016FDC8(void) {
+    extern void *lbl_8056FFBC;
+    extern void *lbl_8056FF68;
+    void *data = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
+    s32 *entry;
+    if (data != NULL) entry = (s32 *)(M2C_FIELD(data, u8 **, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C);
+    else entry = NULL;
+    if (entry != NULL) return *entry;
+    return 0;
+}
+
 typedef struct {
     union {
         f32 f;
@@ -3706,21 +3717,17 @@ void fn_8016C368(void *arg0) {
     u8 *row;
 
     if (M2C_FIELD(arg0, void **, 0x40)) {
-        if (M2C_FIELD(arg0, void **, 0x40)) {
 #pragma cplusplus on
-            delete (DelObj10 *) M2C_FIELD(arg0, void **, 0x40);
+        delete (DelObj10 *) M2C_FIELD(arg0, void **, 0x40);
 #pragma cplusplus reset
-        }
         M2C_FIELD(arg0, void **, 0x40) = 0;
     }
     if (M2C_FIELD(arg0, void ***, 0x44)) {
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x48); i++) {
             if (M2C_FIELD(arg0, void ***, 0x44)[i]) {
-                if (M2C_FIELD(arg0, void ***, 0x44)[i]) {
 #pragma cplusplus on
-                    delete (DelObj10 *) M2C_FIELD(arg0, void ***, 0x44)[i];
+                delete (DelObj10 *) M2C_FIELD(arg0, void ***, 0x44)[i];
 #pragma cplusplus reset
-                }
                 M2C_FIELD(arg0, void ***, 0x44)[i] = 0;
             }
         }
@@ -3733,11 +3740,9 @@ void fn_8016C368(void *arg0) {
     if (M2C_FIELD(arg0, void ***, 0x38)) {
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x3C); i++) {
             if (M2C_FIELD(arg0, void ***, 0x38)[i]) {
-                if (M2C_FIELD(arg0, void ***, 0x38)[i]) {
 #pragma cplusplus on
-                    delete (DelObj10 *) M2C_FIELD(arg0, void ***, 0x38)[i];
+                delete (DelObj10 *) M2C_FIELD(arg0, void ***, 0x38)[i];
 #pragma cplusplus reset
-                }
                 M2C_FIELD(arg0, void ***, 0x38)[i] = 0;
             }
         }
@@ -3792,11 +3797,9 @@ void fn_8016C368(void *arg0) {
     if (M2C_FIELD(arg0, void ***, 0x24)) {
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x34); i++) {
             if (M2C_FIELD(arg0, void ***, 0x24)[i]) {
-                if (M2C_FIELD(arg0, void ***, 0x24)[i]) {
 #pragma cplusplus on
-                    delete (DelObj10 *) M2C_FIELD(arg0, void ***, 0x24)[i];
+                delete (DelObj10 *) M2C_FIELD(arg0, void ***, 0x24)[i];
 #pragma cplusplus reset
-                }
                 M2C_FIELD(arg0, void ***, 0x24)[i] = 0;
             }
         }
@@ -3820,11 +3823,9 @@ void fn_8016C368(void *arg0) {
     if (M2C_FIELD(arg0, void ***, 0x2C)) {
         for (i = 0; i < M2C_FIELD(arg0, u32 *, 0x34); i++) {
             if (M2C_FIELD(arg0, void ***, 0x2C)[i]) {
-                if (M2C_FIELD(arg0, void ***, 0x2C)[i]) {
 #pragma cplusplus on
-                    delete (DelObj4 *) M2C_FIELD(arg0, void ***, 0x2C)[i];
+                delete (DelObj4 *) M2C_FIELD(arg0, void ***, 0x2C)[i];
 #pragma cplusplus reset
-                }
                 M2C_FIELD(arg0, void ***, 0x2C)[i] = 0;
             }
         }
@@ -3871,27 +3872,21 @@ void fn_8016C368(void *arg0) {
         M2C_FIELD(arg0, struct VObj10 **, 0x88) = 0;
     }
     if (M2C_FIELD(arg0, void **, 0x74)) {
-        if (M2C_FIELD(arg0, void **, 0x74)) {
 #pragma cplusplus on
-            delete (DelObj4 *) M2C_FIELD(arg0, void **, 0x74);
+        delete (DelObj4 *) M2C_FIELD(arg0, void **, 0x74);
 #pragma cplusplus reset
-        }
         M2C_FIELD(arg0, void **, 0x74) = 0;
     }
     if (M2C_FIELD(arg0, void **, 0x70)) {
-        if (M2C_FIELD(arg0, void **, 0x70)) {
 #pragma cplusplus on
-            delete (DelObj4 *) M2C_FIELD(arg0, void **, 0x70);
+        delete (DelObj4 *) M2C_FIELD(arg0, void **, 0x70);
 #pragma cplusplus reset
-        }
         M2C_FIELD(arg0, void **, 0x70) = 0;
     }
     if (M2C_FIELD(arg0, void **, 0x6C)) {
-        if (M2C_FIELD(arg0, void **, 0x6C)) {
 #pragma cplusplus on
-            delete (DelObj10 *) M2C_FIELD(arg0, void **, 0x6C);
+        delete (DelObj10 *) M2C_FIELD(arg0, void **, 0x6C);
 #pragma cplusplus reset
-        }
         M2C_FIELD(arg0, void **, 0x6C) = 0;
     }
     if (M2C_FIELD(arg0, void **, 0x68)) {
@@ -3899,11 +3894,9 @@ void fn_8016C368(void *arg0) {
         M2C_FIELD(arg0, void **, 0x68) = 0;
     }
     if (M2C_FIELD(arg0, void **, 0x78)) {
-        if (M2C_FIELD(arg0, void **, 0x78)) {
 #pragma cplusplus on
-            delete (DelObj10 *) M2C_FIELD(arg0, void **, 0x78);
+        delete (DelObj10 *) M2C_FIELD(arg0, void **, 0x78);
 #pragma cplusplus reset
-        }
         M2C_FIELD(arg0, void **, 0x78) = 0;
     }
     if (M2C_FIELD(arg0, void **, 0x64)) {
