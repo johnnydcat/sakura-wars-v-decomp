@@ -6776,7 +6776,7 @@ s32 *fn_800BE5A4(s32 *);
 s32 index;
 u8 *table;
 u32 end;
-u32 a,b,offset,size;
+u32 b,offset,a,size;
 void *p;
 s32 *cur;
 s32 count=fn_800BE65C(arg1);
@@ -6845,13 +6845,13 @@ if(!M2C_FIELD(arg0,s32*,0x40)) goto fail;
 table=p+4;
 fn_8037EDD0(M2C_FIELD(arg0,s32*,0x3C),(s32)table,M2C_FIELD(arg0,s32*,0x34)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32*,0x40),(s32)table+M2C_FIELD(arg0,s32*,0x34)*4,M2C_FIELD(arg0,s32*,0x34)*4);
-a=p[1]; b=p[2];
+b=p[2]; a=p[1];
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
-offset=((b>>8)&0xff00)|(offset&0xffff00ff);
-offset=(b>>24)|(offset&0xffffff00);
+offset=(offset&0xffff00ff)|((b>>8)&0xff00);
+offset=(offset&0xffffff00)|(b>>24);
 p=(s32*)((u8*)p+offset);
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 end=size+(u32)p;
 while(p && (u32)p<end) {
 if((u32)*p==0x4E554C4C) M2C_FIELD(arg0,s32**,0x18)[index]=0;
@@ -7003,12 +7003,12 @@ table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x74),(s32)table,M2C_FIELD(arg0,s32 *,0x68)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x78),(s32)table+M2C_FIELD(arg0,s32 *,0x68)*4,M2C_FIELD(arg0,s32 *,0x68)*4);
 a=arg1[1];b=arg1[2];
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);
 offset=(b>>24)|(offset&0xffffff00);
 p=(s32 *)((u8 *)arg1+offset);
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 end=size+(u32)p;
 for(index=0;p && (u32)p<end;) {
 if(*p==0x4E554C4C) {
@@ -7024,6 +7024,8 @@ p=fn_800BE5A4(p);
 return 1;
 fail: return 0;
 }
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 s32 fn_800B065C(void *arg0) {
     s32 fn_803718D8(void *);
     u32 i;
@@ -18591,7 +18593,6 @@ extern "C" void fn_800C8F70(void *arg0) {
         break;
     }
 }
-#pragma scheduling reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -27112,6 +27113,7 @@ extern const Triple lbl_803C9750;
 extern const f32 lbl_80572104;
 s32 state=M2C_FIELD(arg0,s32 *,0x4C);
 void *p;
+Triple *data;
 switch(state) {
 case 0:
 fn_80011E6C(M2C_FIELD(arg0,void **,0x74));
@@ -27144,11 +27146,10 @@ case 5:
 p=M2C_FIELD(arg0,void **,0x5C);
 if(!(M2C_FIELD(p,u32 *,4)&0x80000000)) {
 fn_8001595C(p);
+data=(Triple *)&lbl_803C9750;
 M2C_FIELD(arg0,s32 *,0x40)=1;
-#pragma cplusplus on
-typedef void (StateObj34::*State)();
-((StateObj34*)arg0)->state=*(const State*)&lbl_803C9750;
-#pragma cplusplus reset
+M2C_FIELD(arg0,u64 *,0x34)=M2C_FIELD(data,u64 *,0);
+M2C_FIELD(arg0,s32 *,0x3C)=data->unk8;
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 }
