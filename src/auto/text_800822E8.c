@@ -1,5 +1,22 @@
 /* Functions from 0x800822E8 to 0x800828A8, found by decomp-toolkit. */
 #include "common.h"
+extern void *lbl_8056FC10;
+#pragma cplusplus on
+struct Window82434 { u8 pad[0x10];
+virtual void v0(void)=0;
+virtual void v1(void)=0;
+virtual void v2(void)=0;
+virtual void v3(void)=0;
+virtual void v4(void)=0;
+virtual void v5(void)=0;
+virtual void v6(void)=0;
+virtual void v7(void)=0;
+virtual void v8(void)=0;
+virtual void v9(void)=0;
+virtual void v10(void)=0;
+virtual void v11(void)=0;
+};
+#pragma cplusplus reset
 
 void *fn_800822E8(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
