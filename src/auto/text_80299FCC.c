@@ -1850,17 +1850,15 @@ void fn_8029D1C0(s32 arg0) {
 }
 
 s32 fn_8029E1F0(s32, u8 **, void *, void *, s32);
-s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
+#pragma cplusplus on
+#pragma global_optimizer off
+extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  void *bank = M2C_FIELD(arg1,void**,0xC4);
- s32 mode=0, active=1, override=0, type;
- u8 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
+ s32 mode=0, override=0, active=1, type;
+ u32 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
  s32 a,b,value,note,velocity;
  if(cmd==0xA2) {active=M2C_FIELD(arg1,u8*,0x24)!=0; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
- switch(cmd) {
- case 0xA3: mode=2; cmd=*M2C_FIELD(arg1,u8**,0x20)++; break;
- case 0xA4: mode=4; cmd=*M2C_FIELD(arg1,u8**,0x20)++; break;
- case 0xA5: mode=5; cmd=*M2C_FIELD(arg1,u8**,0x20)++; break;
- }
+ if(cmd==0xA3){mode=2; cmd=*M2C_FIELD(arg1,u8**,0x20)++;} else if(cmd==0xA4){mode=4; cmd=*M2C_FIELD(arg1,u8**,0x20)++;} else if(cmd==0xA5){mode=5; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
  if(cmd==0xA0){type=4; override=1; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
  else if(cmd==0xA1){type=5; override=1; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
  if(!(cmd&0x80)){
@@ -1870,61 +1868,96 @@ s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  if(!active)return 0;
  note=note>127?127:note<0?0:note;
  if(!M2C_FIELD(arg1,u8*,0x48)&&arg2)
- ((void(*)(s32,void*,s32,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,12))(arg0,arg1,note,velocity,value>0?value:-1,M2C_FIELD(arg1,u8*,0x26));
+ ((SeqCommandParser*)arg0)->note(arg1,note,velocity,value>0?value:-1,M2C_FIELD(arg1,u8*,0x26));
  if(M2C_FIELD(arg1,u8*,0x25)){M2C_FIELD(arg1,s32*,0x44)=value;if(value==0)M2C_FIELD(arg1,u8*,0x4A)=1;}
  } else {
  a=0;b=0;
- switch(cmd&0xF0){
- case 0x80:
- switch(cmd){
- case 0x80:
+ {
+if((u32)(cmd&0xF0)==0x80)goto case_3_0x80;
+if((u32)(cmd&0xF0)==0xB0)goto case_3_0xB0;
+if((u32)(cmd&0xF0)==0xC0)goto case_3_0xC0;
+if((u32)(cmd&0xF0)==0xD0)goto case_3_0xD0;
+if((u32)(cmd&0xF0)==0x90)goto case_3_0x90;
+if((u32)(cmd&0xF0)==0xE0)goto case_3_0xE0;
+if((u32)(cmd&0xF0)==0xF0)goto case_3_0xF0;
+goto end_3;
+
+ case_3_0x80:
+ {
+if((u32)(cmd)==0x80)goto case_0_0x80;
+if((u32)(cmd)==0x81)goto case_0_0x81;
+if((u32)(cmd)==0x88)goto case_0_0x88;
+if((u32)(cmd)==0x89)goto case_0_0x89;
+if((u32)(cmd)==0x8A)goto case_0_0x8A;
+goto end_0;
+
+ case_0_0x80:
  value=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
- if(active)M2C_FIELD(arg1,s32*,0x44)=value;break;
- case 0x81:
+ if(active)M2C_FIELD(arg1,s32*,0x44)=value;goto end_0;
+ case_0_0x81:
  value=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
- if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,value,0);break;
- case 0x88:
+ if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,value,0);goto end_0;
+ case_0_0x88:
  a=*M2C_FIELD(arg1,u8**,0x20)++;
  b=*M2C_FIELD(arg1,u8**,0x20)++;b=(b<<8)|*M2C_FIELD(arg1,u8**,0x20)++;b=(b<<8)|*M2C_FIELD(arg1,u8**,0x20)++;
- if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,a,b);break;
- case 0x89:
+ if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,b);goto end_0;
+ case_0_0x89:
  a=*M2C_FIELD(arg1,u8**,0x20)++;a=(a<<8)|*M2C_FIELD(arg1,u8**,0x20)++;a=(a<<8)|*M2C_FIELD(arg1,u8**,0x20)++;
- if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,a,0);break;
- case 0x8A:
+ if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
+ case_0_0x8A:
  a=*M2C_FIELD(arg1,u8**,0x20)++;a=(a<<8)|*M2C_FIELD(arg1,u8**,0x20)++;a=(a<<8)|*M2C_FIELD(arg1,u8**,0x20)++;
- if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,a,0);break;
- }break;
- case 0xB0:case 0xC0:case 0xD0:
+ if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
+ 
+end_0:;
+}goto end_3;
+ case_3_0xB0:case_3_0xC0:case_3_0xD0:
  value=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:1);
  if(mode)b=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,mode);
- if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,(u32)(cmd-0xC3)<=1?(s8)(u8)value:(u8)value,b);
- break;
- case 0x90:if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,0,0);break;
- case 0xE0:
+ if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,(u32)(cmd-0xC3)<=1?(s8)(u8)value:(u8)value,b);
+ goto end_3;
+ case_3_0x90:if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,0,0);goto end_3;
+ case_3_0xE0:
  value=(s16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
- if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,value,0);break;
- case 0xF0:
- switch(cmd){
- case 0xFE:M2C_FIELD(arg1,u8**,0x20)+=2;break;
- case 0xFF:if(active)return 1;break;
- case 0xF0:
+ if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,value,0);goto end_3;
+ case_3_0xF0:
+ {
+if((u32)(cmd)==0xFE)goto case_2_0xFE;
+if((u32)(cmd)==0xFF)goto case_2_0xFF;
+if((u32)(cmd)==0xF0)goto case_2_0xF0;
+goto default_2;
+
+ case_2_0xFE:M2C_FIELD(arg1,u8**,0x20)+=2;goto end_2;
+ case_2_0xFF:if(active)return 1;goto end_2;
+ case_2_0xF0:
  velocity=*M2C_FIELD(arg1,u8**,0x20)++;
- switch(velocity&0xF0){
- case 0xE0:
+ {
+if((u32)(velocity&0xF0)==0xE0)goto case_1_0xE0;
+if((u32)(velocity&0xF0)==0x80)goto case_1_0x80;
+if((u32)(velocity&0xF0)==0x90)goto case_1_0x90;
+goto end_1;
+
+ case_1_0xE0:
  a=(u16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
- if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,(cmd<<8)+velocity,a,0);break;
- case 0x80:case 0x90:
+ if(active)((SeqCommandParser*)arg0)->command(arg1,(cmd<<8)+velocity,a,0);goto end_1;
+ case_1_0x80:case_1_0x90:
  a=*M2C_FIELD(arg1,u8**,0x20)++;
  b=(s16)fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:2);
- if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,(cmd<<8)+velocity,a,b);break;
- }
- default:if(active)((void(*)(s32,void*,s32,s32,s32))M2C_FIELD(*(void**)arg0,void**,8))(arg0,arg1,cmd,a,b);break;
- }break;
- }
+ if(active)((SeqCommandParser*)arg0)->command(arg1,(cmd<<8)+velocity,a,b);goto end_1;
+ 
+end_1:;
+}
+ default_2:if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,b);goto end_2;
+ 
+end_2:;
+}goto end_3;
+ 
+end_3:;
+}
  }
  return 0;
 }
-
+#pragma global_optimizer reset
+#pragma cplusplus reset
 void fn_8029E1D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_802A2120(s32, s32, s32, s32, s32);
 
