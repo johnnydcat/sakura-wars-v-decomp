@@ -31,10 +31,9 @@ M2C_FIELD(lbl_80570108,u8**,0x30)=M2C_FIELD(lbl_80570108,u8**,0x28)+files*0x34;
 
 typedef struct CriWords128 { u32 w[32]; } CriWords128;
 static inline s32 ReadSlotBusy(u8 *slots) {
- s32 i; u8 *slot;
+ s32 i; u8 (*entries)[0x64]=(u8 (*)[0x64])slots;
  for(i=0;i<40;i++) {
-  slot=slots+i*0x64;
-  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  if((s32)entries[i][0]==1 && (s32)entries[i][2]==2) return 1;
  }
  return 0;
 }
@@ -2369,21 +2368,18 @@ void fn_8022D6A8(void *arg0) {
  M2C_UNK memcpy();
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
  BufRange range, rest;
- void *handle; void *stream; s32 n; s32 a, b, c; s32 type; s32 sz;
+ void *handle; void *stream; s32 n; s32 a, b, c; s32 type; s32 i; char *p;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- sz=range.size;
- if(sz<=0){
+ if(range.size<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
  if(M2C_FIELD(handle,s16*,0x9A)==0&&M2C_FIELD(handle,s16*,0x98)!=0xD){
-  char *p; s32 i;
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  sz=range.size;
-  if(sz<0x10){
+  if(range.size<0x10){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
@@ -21001,7 +20997,7 @@ s32 fn_8026D440(u8 *arg0) {
 
 #pragma push
 #pragma dont_inline off
-#pragma global_optimizer off
+#pragma global_optimizer on
 s32 fn_8026D4B4(s32 arg0, s32 size, s32 mask) {
 u8 *data=(u8*)arg0;
 if(mask==-1) goto any;
@@ -36017,19 +36013,20 @@ u16 c,b,a;
 u8 *dst;
 u32 selector;
 s32 j,i;
+s32 keysize=arg5;
 u8 *key=(u8*)arg4;
 s32 k,offset,blocks,base,empty;
 u32 state;
-if(arg2%arg5!=0 || arg1%arg2!=0)return -100;
-if(key==NULL || arg5==0)return -100;
-k=arg5;
+if(arg2%keysize!=0 || arg1%arg2!=0)return -100;
+if(key==NULL || keysize==0)return -100;
+k=keysize;
 while(k>0){if(*(u8*)arg4!=0){empty=0;goto key_checked;}arg4++;k--;}
 empty=1;
 key_checked: if(empty)return 0;
 blocks=arg1/arg2;offset=0;
 for(i=0;i<blocks;i++,offset+=arg2){
 state=key[5];base=arg3+i;
-for(j=0;j<arg2;j+=arg5){
+for(j=0;j<arg2;j+=keysize){
 state*=base;
 dst=(u8*)arg0+(j+offset);
 if(params!=NULL){
@@ -36041,7 +36038,7 @@ params[1]=b;params[3]=c;params[0]=(s32)b>>8;params[2]=(s32)c>>8;
 }
 if(key!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](key,params,output);
 state=selector+j;
-for(k=0;k<arg5;k++){
+for(k=0;k<keysize;k++){
 dst[k]=output[k]^dst[k];
 state*=output[k];
 }
