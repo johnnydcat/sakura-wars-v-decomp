@@ -32475,6 +32475,7 @@ void *actor;
 void *owner;
 f32 angle,delta;
 s32 pressed;
+void *manager;
 s32 state=M2C_FIELD(arg0,s32*,0x34);
 if(state==0) goto state0;
 if(state==1) goto state1;
@@ -32486,12 +32487,13 @@ state0:
 fn_801A5B18(M2C_FIELD(arg0,void**,0x2c),6,0,0,1,lbl_80572D50);
 M2C_FIELD(arg0,s32*,0x34)++;
 state1:
-M2C_FIELD((void*)lbl_8056FFBC,s32*,0xbb0)=0;
-count=(s32*)((u8*)lbl_8056FFBC+0xbb0);
-selected=(void**)((u8*)lbl_8056FFBC+0xbb4);
+manager=(void*)lbl_8056FFBC;
+count=(s32*)((u8*)manager+0xbb0);
+selected=(void**)((u8*)manager+0xbb4);
+*count=0;
 total=M2C_FIELD((void*)lbl_8056FFBC,u32*,0x3b4);
 scan=(void**)((u8*)lbl_8056FFBC+0x228);
-for(i=0;i<total;i++,scan++) {
+for(i=0;i<total;scan++,i++) {
 actor=*scan;
 M2C_FIELD(actor,u32*,0xa4)&=~0x01000000;
 owner=M2C_FIELD(arg0,void**,0x2c);
@@ -32510,7 +32512,7 @@ M2C_FIELD(arg0,ActorVt**,0x2c)->v18(16);
 owner=lbl_8056FF88?M2C_FIELD((void*)lbl_8056FF88,void**,0x88):0;
 if(!owner) return;
 angle=-fn_800B4758(M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),s32*,0x238)+0x7ac);
-for(i=0;i<(u32)*count;i++,selected++) {
+for(i=0;i<(u32)*count;selected++,i++) {
 fn_801AF724(owner,M2C_FIELD(M2C_FIELD(arg0,void**,0x2c),s32*,0x90),M2C_FIELD(*selected,s32*,0x90),0,1,lbl_80572D50,angle,lbl_80572D50);
 }
 M2C_FIELD(arg0,ActorVt**,0x2c)->v44(0x19,1,-1);
@@ -37125,8 +37127,8 @@ if(!wrap) { if(x<0)continue; if(x>=mapWidth)break; }
 n=fn_80142D30(map,x,y);
 if(n<0 || n>=M2C_FIELD(map,s32*,0x48))cell=NULL;
 else cell=M2C_FIELD(map,u8**,0x4C)+n*16;
-if(__rlwinm(M2C_FIELD(cell,u32*,4),0,13,13))continue;
-M2C_FIELD(cell,u32*,4)|=0x40000;
+if((M2C_FIELD(cell,s32*,4)&0x40000)!=0)continue;
+((MapCellVisit4342C*)cell)->visited=1;
 if((mask&M2C_FIELD(cell,u32*,4))!=flags) {
  M2C_FIELD(cell,u32*,4)|=0x80000;continue;
 }
@@ -37867,8 +37869,6 @@ void fn_80145E5C(void *arg0) {
     }
 }
 
-static inline s16 Abs80145F0C(s16 v) { return v >= 0 ? v : -v; }
-static inline s16 Sign80145F0C(s16 v) { return v == 0 ? 0 : (v > 0 ? 1 : -1); }
 
 static inline u8 *GetMapCell80145F0C(void *map, s16 x, s16 y) {
     s32 fn_80142D30(void *, s16, s32);
