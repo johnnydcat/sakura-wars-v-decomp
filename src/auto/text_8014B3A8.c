@@ -1853,7 +1853,7 @@ void fn_80150E80(void *arg0) {
  void fn_8015189C(void*); void fn_801518D4(void*); void fn_8015190C(void*); void fn_80151944(void*); void fn_801525B4(s32); void fn_8015351C(void*,void*);
  void *fn_801558B4(void*,void*,void*,void*);
  void *fn_80153768(void*,void*,void*,void*,s32,void*);
- void fn_80166294(void); void fn_801663DC(void*); M2C_UNK fn_801666F4(void); M2C_UNK fn_8016F954(s32);
+ M2C_UNK fn_80166294(void); void fn_801663DC(void*); M2C_UNK fn_801666F4(void); M2C_UNK fn_8016F954(s32);
  void *fn_8019F2E8(void*,s32,s32);
  extern void *lbl_8056FF88; extern void *lbl_8056FFBC; extern s32 lbl_8056FFE8;
  void *status;
@@ -1872,10 +1872,9 @@ void fn_80150E80(void *arg0) {
  fn_801514D4(arg0); a=1; fn_80151460(arg0); b=1; fn_801513D4(arg0); c=1;
  fn_80166294();
  #pragma dont_inline off
- busy=0;
- obj=lbl_8056FFBC;
- if(M2C_FIELD(obj,s32*,4)!=0 || M2C_FIELD(obj,s32*,8)!=0)busy=1;
- if(!busy)M2C_FIELD(status,u32*,4)&=~0x10;
+ { s32 busy=0; void *mgr=lbl_8056FFBC;
+ if(M2C_FIELD(mgr,s32*,4)!=0 || M2C_FIELD(mgr,s32*,8)!=0)busy=1;
+ if(!busy)M2C_FIELD(status,u32*,4)&=~0x10; }
  break;
  case 1:
  obj=M2C_FIELD(arg0,void**,0x350);
