@@ -35498,8 +35498,6 @@ M2C_UNK fn_8027EDBC(void) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma push
-#pragma scheduling off
 s32 fn_8027EFFC(void *arg0) {
 M2C_UNK fn_80272BE8();
 extern u8 lbl_80477270[804];
