@@ -34,34 +34,6 @@ return 0;
 }
 #pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma global_optimizer off
-static inline void CriInitWork8C42C(s32 *config) {
-extern void *lbl_80570108;
-M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
-s32 voices,files,channels,bytes,total,base;
-channels=config[2];voices=config[0];files=config[1];
-base=config[3];
-total=(voices+1)*0x3c+files*(channels*0x30+0x4c)+0x10d0;
-lbl_80570108=(void*)((base+7)&~7);
-bytes=total-((s32)lbl_80570108-base);
-memset(lbl_80570108,0,bytes);
-M2C_FIELD(lbl_80570108,s32*,0)=0;
-M2C_FIELD(lbl_80570108,s32*,4)=voices+1;
-M2C_FIELD(lbl_80570108,s32*,8)=files;
-M2C_FIELD(lbl_80570108,s32*,12)=channels;
-M2C_FIELD(lbl_80570108,s32*,16)=bytes;
-M2C_FIELD(lbl_80570108,s32*,20)=0;
-M2C_FIELD(lbl_80570108,s32*,24)=0;
-M2C_FIELD(lbl_80570108,s32*,28)=0xc350;
-M2C_FIELD(lbl_80570108,u8**,0x20)=(u8*)lbl_80570108+0x108c;
-M2C_FIELD(lbl_80570108,u8**,0x24)=(u8*)lbl_80570108+0x10c8;
-M2C_FIELD(lbl_80570108,u8**,0x28)=(u8*)lbl_80570108+(voices+1)*0x3c+0x108c;
-M2C_FIELD(lbl_80570108,s32*,0x2c)=0;
-M2C_FIELD(lbl_80570108,u8**,0x30)=M2C_FIELD(lbl_80570108,u8**,0x28)+files*0x34;
-}
-#pragma pop
 
 typedef struct CriWords128 { u32 w[32]; } CriWords128;
 static inline s32 ReadSlotBusy(u8 *slots) {
@@ -20971,19 +20943,19 @@ f64 x;
 s32 v;
 if(output[j]>=c[15]) {
 x=c[10]+output[j];
-if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
+v=CriFloorCoefficient(x);
 row[j]=v;
 } else {
 x=c[10]+-output[j];
-if((f64)(s32)x>x) v=(s32)x-1;else v=(s32)x;
+v=CriFloorCoefficient(x);
 row[j]=-v;
 }
 }
 {
 src=row;dst=temp;
-for(j=64;j>0;j--) { s16 sample=*src++; *dst++=sample; }
+for(j=0;j<64;j++) { s16 sample=*src++; *dst++=sample; }
 dst=temp;
-for(j=64;j>0;j--) *--src=*dst++;
+for(j=0;j<64;j++) *--src=*dst++;
 }
 }
 }
