@@ -489,6 +489,7 @@ void fn_802F6AA0(void *arg0) {
 }
 
 #pragma dont_inline reset
+#pragma global_optimizer reset
 void *fn_802F8904(u32 arg0) {
 extern u8 lbl_804DC788[];
 u16 i=0; s32 n;
