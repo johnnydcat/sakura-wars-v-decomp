@@ -19,9 +19,9 @@ typedef struct Unk80409FA0 {
     UnkVec3 init[7];
 } Unk80409FA0;
 
-extern const UnkVec3 lbl_803C9750;
-static UnkEntry80409FA0 lbl_80409FA0_tbl[8] = {{{1}}};
-static u8 lbl_8040A040[0x78] = {1};
+const UnkVec3 lbl_803C9750 = {1};
+UnkEntry80409FA0 lbl_80409FA0_tbl[8] = {{{1}}};
+u8 lbl_8040A040[0x78] = {1};
 static UnkVec3 s_init0 = {1};
 static UnkVec3 s_init1 = {1};
 static UnkVec3 s_init2 = {1};
