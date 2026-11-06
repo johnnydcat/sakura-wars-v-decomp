@@ -13402,7 +13402,7 @@ s32 k,result;
 s32 *src;
 u32 j;
 u8 *q;
-u8 *buffer;
+s32 buffer;
 u8 *p;
 if(arg1<=0){fn_80247528((s32)lbl_803CE2E0);return 0;}
 if(!arg0){fn_80247528((s32)(lbl_803CE2E0+0x28));return 0;}
@@ -13422,9 +13422,10 @@ M2C_FIELD(p,s32 *,0x8c)=-0x3c0;
 M2C_FIELD(p,s32 *,0x90)=-0x3c0;
 M2C_FIELD(p,s32 *,0x94)=-0x3c0;
 M2C_FIELD(p,s32 *,0x98)=0;
-buffer=(u8*)arg2;q=p;
-for(j=0;j<(u32)(s8)p[2];buffer+=0x2000,q+=4,j++){
-M2C_FIELD(q,u8 **,0x10)=buffer;
+buffer=arg2;
+for(j=0;j<(u32)(s8)p[2];buffer+=0x2000,j++){
+q=p+j*4;
+M2C_FIELD(q,s32 *,0x10)=buffer;
 M2C_FIELD(p,s32 *,0x18)=0x1000;
 result=fn_80242770(M2C_FIELD(q,s32 *,0x10),0x2000,0);
 M2C_FIELD(q,s32 *,0x30)=result;
@@ -26994,6 +26995,21 @@ void fn_80277B28(void *arg0, s32 arg1, s32 arg2raw) {
 
 static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
     return h * ((w + 31) / 32 * 32) + (h / 2) * ((w / 2 + 31) / 32 * 32) * 2 + 32;
+}
+
+static inline void SetPlanes_80277C5C(void *out, s32 *cur, s32 w, s32 h) {
+    s32 pitchY = (w + 31) / 32 * 32;
+    s32 pitchC = (w / 2 + 31) / 32 * 32;
+    M2C_FIELD(out, s16 *, 0xD6) = pitchY;
+    M2C_FIELD(out, s16 *, 0xD4) = pitchC;
+    M2C_FIELD(out, s32 *, 0xD0) = cur[0];
+    M2C_FIELD(out, s32 *, 0xC8) = M2C_FIELD(out, s32 *, 0xD0) + h * pitchY;
+    M2C_FIELD(out, s32 *, 0xCC) = M2C_FIELD(out, s32 *, 0xC8) + (h / 2) * pitchC;
+    M2C_FIELD(out, s16 *, 0xE6) = pitchY;
+    M2C_FIELD(out, s16 *, 0xE4) = pitchC;
+    M2C_FIELD(out, s32 *, 0xE0) = cur[1];
+    M2C_FIELD(out, s32 *, 0xD8) = M2C_FIELD(out, s32 *, 0xE0) + h * pitchY;
+    M2C_FIELD(out, s32 *, 0xDC) = M2C_FIELD(out, s32 *, 0xD8) + (h / 2) * pitchC;
 }
 
 #pragma use_lmw_stmw on
