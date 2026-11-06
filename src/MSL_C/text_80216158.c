@@ -851,10 +851,9 @@ void fn_802171F8(const decform *f, f64 x, decimal *d) {
  for (i = 0; i < d->sig.length; i++) d->sig.text[i] += '0';
 }
 
-#pragma push
-#pragma cplusplus on
-f64 fn_8021739C(decimal *src) {
-decimal limit,current,adjacent,delta1,delta2;
+#pragma cplusplus reset
+f64 fn_8021739C(const decimal *src) {
+decimal d,limit,current,adjacent,delta1,delta2;
 union {f64 d;u64 u;u32 w[2];} nan,value,candidate;
 f64 x,scaled,sum,tmp;
 u8 *p,*end;
@@ -870,8 +869,7 @@ if(src->sign){nan.u=0x8000000000000000ULL;nan.w[0]|=0x7ff00000;}
 nan.w[0]|=0x80000;
 return nan.d;
 }
-{
-decimal d=*src;
+d=*src;
 p=d.sig.text;
 end=p+d.sig.length;
 for(;p<end;p++)*p-='0';
@@ -923,8 +921,6 @@ finish:
 if(d.sign)x=-x;
 return x;
 }
-}
-#pragma pop
 void __prep_buffer(MslFile *file) {
     file->buffer_ptr = file->buffer;
     file->buffer_len = file->buffer_size;
