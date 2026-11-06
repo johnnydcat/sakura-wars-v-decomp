@@ -23,10 +23,6 @@ static inline u8 *BteFindChannel802EAE3C(u32 handle) {
  return 0;
 }
 void fn_802F84C4(void *, s32);
-static inline void BteSetPortState(u8 *p, u8 state) {
- p[0xE]=state;
- fn_802F84C4(p,state);
-}
 extern const u8 lbl_803D7B90[12], lbl_803D7CC0[24];
 extern u8 lbl_804D8AC8[];
 void fn_802DB4AC(void);
