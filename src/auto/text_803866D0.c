@@ -8290,6 +8290,8 @@ s32 fn_80398648(void) {
     return lbl_80570B90;
 }
 
+static inline void TileTexture8(u8 *dst,u8 *src,u32 width,u32 height) {s32 n=0;u32 y,x,tiles=(width+7)>>3;for(y=0;y<height;y++)for(x=0;x<width;x++){u32 row=y&3,group=y>>2,col=x&7,tile=x>>3;dst[((tile+group*tiles)<<5)+(col+row*8)]=src[n++];}}
+static inline void TileTexture16(u16 *dst,u16 *src,u32 width,u32 height) {s32 n=0;u32 y,x,tiles=(width+3)>>2;for(y=0;y<height;y++)for(x=0;x<width;x++){u32 row=y&3,group=y>>2,col=x&3,tile=x>>2;dst[((tile+group*tiles)<<5)+(col+row*4)]=src[n++];}}
 static inline u32 TextureTileOffset(u32 x,u32 y,u32 stride,u32 xshift,u32 yshift,u32 tileShift) { u32 lx=x&((1<<xshift)-1),ly=y&((1<<yshift)-1);u32 tx=x>>xshift,ty=y>>yshift;return ((tx+ty*stride)<<tileShift)+(lx+(ly<<xshift)); }
 void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
     ((u8 *) arg1)[arg0] = arg2;
@@ -8574,13 +8576,14 @@ return size;
 
 #pragma opt_strength_reduction on
 #pragma use_lmw_stmw on
-#pragma dont_inline on
+#pragma dont_inline off
+#pragma auto_inline off
 M2C_UNK fn_80398F60(void *obj,u32 format,s32 dataArg,s32 widthArg,s32 heightArg,s32 mip){
 u8 *data=(u8*)dataArg;u32 width=widthArg;u32 height=heightArg;
 void DCFlushRange(void*,u32);void fn_8039EBFC();
 extern const u16 lbl_803DB640[];extern const u32 lbl_803DB680[];
 u16 plane1[16],plane2[16];
-u32 bytes,pixels;u8 *src;u32 x,y,i; s32 n;u32 tiles;u16 offset;
+u32 bytes,pixels;u8 *src;u32 x,y,i; s32 n;u32 tiles;s32 offset;
 pixels=width*height;bytes=(M2C_FIELD(obj,u8*,0x20)*pixels)>>3;
 M2C_FIELD(obj,u16*,4)=width;M2C_FIELD(obj,u16*,6)=height;M2C_FIELD(obj,s32*,0x58)=0;
 M2C_FIELD(obj,u8*,0x22)=0;for(i=width-1;i;i>>=1)M2C_FIELD(obj,u8*,0x22)++;
@@ -8592,7 +8595,7 @@ if(M2C_FIELD(obj,u32*,0x14)==9){
 if(!(M2C_FIELD(obj,u32*,0x1c)&0x80)||height<64||width<128)fn_80398738((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
 else fn_803987C8((s32)src,data,width,height,fn_80398650);
 tiles=(width+7)>>3;n=0;
-for(y=0;y<height;y++)for(x=0;x<width;x++){data[(((x>>3)+(y>>2)*tiles)<<5)+((x&7)+(y&3)*8)]=src[n];n++;}
+for(y=0;y<height;y++){x=0;if(width){u32 row=y&3,group=y>>2;for(;x<width;x++){u32 col=x&7,tile=x>>3;data[TextureTileOffset(x,y,tiles,3,2,5)]=src[n++];}}}
 }else if(M2C_FIELD(obj,u32*,0x14)==8){
 if(!(M2C_FIELD(obj,u32*,0x1c)&0x80)||height<128||width<128)fn_803988D0((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
 else fn_80398960((s32)src,data,width,height,(void(*)(s32,s32,s32))fn_80398650);
@@ -8602,7 +8605,7 @@ for(y=0;y<height;y++)for(x=0;x<width;x++){u8 value=src[n++];u32 pos=(((x>>3)+(y>
 if(!(M2C_FIELD(obj,u32*,0x1c)&0x80)||height<64||width<64)fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_80398658);
 else fn_80398C00((s32)src,(s32)data,width,height,(M2C_UNK(*)(s32,s32,s32,s32))fn_80398658);
 tiles=(width+3)>>2;n=0;
-for(y=0;y<height;y++)for(x=0;x<width;x++){((u16*)data)[(((x>>2)+(y>>2)*tiles)<<5)+((x&3)+(y&3)*4)]=((u16*)src)[n];n++;}
+for(y=0;y<height;y++){x=0;if(width){u32 row=y&3,group=y>>2;for(;x<width;x++){u32 col=x&3,tile=x>>2;((u16*)data)[TextureTileOffset(x,y,tiles,2,2,5)]=((u16*)src)[n++];}}}
 }else if(M2C_FIELD(obj,u32*,0x14)==6 && (M2C_FIELD(obj,u32*,0x1c)&0x80)){
 u8 *block=data;
 fn_80398B74((s32)src,(s32)data,width,height,(void(*)(s32,s32,s32,s32))fn_803986D4);
@@ -8614,17 +8617,18 @@ DCFlushRange(data,(M2C_FIELD(obj,u8*,0x20)*pixels)>>3);
 }
 {u16 minw=lbl_803DB640[format*8],minh=lbl_803DB640[format*8+1];offset=0;
 for(i=0;i<M2C_FIELD(obj,u8*,0x21);i++){
-u16 w;u32 h;u8 bits;
+u32 w;u32 h;u8 bits;
 M2C_FIELD(obj,u8**,0x2c+i*4)=data;M2C_FIELD(obj,u16*,0x4a+i*2)=offset;
 M2C_FIELD(obj,u8*,0x24+i)=width>>6;if(!M2C_FIELD(obj,u8*,0x24+i))M2C_FIELD(obj,u8*,0x24+i)=1;
 bits=M2C_FIELD(obj,u8*,0x20);data+=(((bits*width*height)>>3)+15)&~15;
 if(width==height){w=width;h=height;}else if(width<height){w=width;if(width<minw)w=minw;h=height;}else{w=width;if(width<minw)w=minw;h=height;if(height<minh)h=minh;}
-offset+=((((bits*w*h)>>3)+255)>>8);
-if(width>1)width=(u16)(width>>1);if(height>1)height>>=1;
+offset+=(u16)((((bits*w*h)>>3)+255)>>8);
+if(width>1)width>>=1;if(height>1)height>>=1;
 }}
 for(;i<7;i++){M2C_FIELD(obj,u8**,0x2c+i*4)=0;M2C_FIELD(obj,u16*,0x4a+i*2)=0;M2C_FIELD(obj,u8*,0x24+i)=0;}
 M2C_FIELD(obj,u16*,0x48)=offset;M2C_FIELD(obj,u32*,0x1c)|=0x8000|(format&15);return bytes;
 }
+#pragma auto_inline reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma opt_strength_reduction reset
