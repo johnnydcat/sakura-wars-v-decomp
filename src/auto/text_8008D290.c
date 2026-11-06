@@ -218,7 +218,7 @@ void fn_8008D78C(void *arg0) {
 void fn_8008D7D4(void *arg0) {
 typedef struct Pair { s32 a,b; } Pair;
 typedef union Wide { u64 v; Pair p; } Wide;
-M2C_UNK fn_803AD26C(void *, M2C_UNK *);
+M2C_UNK fn_803AD26C();
 u64 fn_803AD5E0(Pair *, s32);
 u64 fn_803AD7F8(Pair *);
 u64 fn_803AD394(Pair *);
