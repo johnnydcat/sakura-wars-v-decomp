@@ -3440,7 +3440,7 @@ void fn_802CA810(u8 chan, u8 *data, u8 *out) {
     extern const u8 lbl_803D7B60[];
     M2C_UNK memcpy(void *, void *, s32);
     s32 fn_8021864C(void *, void *, s32);
-    void fn_802CC4E0(s32, void *, s32, s32);
+    void fn_802CC4E0(s32, void *, u16, s32);
     u8 *p = lbl_804A6CD0[chan];
     s32 v;
 
@@ -3489,7 +3489,7 @@ void fn_802CA810(u8 chan, u8 *data, u8 *out) {
 #pragma global_optimizer off
 void fn_802CAD90(u8 arg0,u8 *arg1,u16 *arg2) {
 void fn_802C9480(u8,void**,u8,void*,s32);
-void fn_802CC4E0(s32,void*,s32,s32);
+void fn_802CC4E0(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 u16 buttons;
@@ -3509,7 +3509,7 @@ if(M2C_FIELD(p,s32*,0x840) && fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,9)==0
 
 void fn_802CB250(s32 arg0,u8 *arg1,void *arg2) {
  void fn_802CA070(s32,void**,u8,void*,s32);
- void fn_802CC4E0(s32,void*,s32,s32);
+ void fn_802CC4E0(s32,void*,u16,s32);
  M2C_UNK memcpy(void*,void*,s32);
  s32 fn_8021864C(void*,void*,s32);
  void *sp8=arg2;
@@ -3597,7 +3597,7 @@ void fn_802CB6E0(void) {
 
 }
 
-void fn_802CC4E0(s32 chan,void *buffer,s32 length,s32 address) {
+void fn_802CC4E0(s32 chan,void *buffer,u16 length,s32 address) {
 u8 *data=buffer;
 u8 *p=lbl_804A6CD0[chan];
 u16 i;
