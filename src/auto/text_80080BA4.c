@@ -10,7 +10,7 @@ extern u8 lbl_803E8D78[];
 extern InitMember80080BA4 lbl_803C9750;
 static inline void CopyInitMember80080BA4(InitMember80080BA4 *dst, const InitMember80080BA4 *src) { *dst=*src; }
 
-#pragma global_optimizer off
+#pragma opt_propagation off
 #pragma use_lmw_stmw on
 void fn_80080BA4(void) {
 s32 v10_2= M2C_FIELD(&lbl_803C9750,s32*,8);
