@@ -2968,11 +2968,11 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  lbl_8056DC08[3]=ratio;
  lbl_8056DC08[10]=fn_803A10FC(lbl_8056DC08+4,lbl_80439BD8);
  dot=fn_803A10FC(lbl_8056DC08+4,lbl_80439BE8);
+ limit=lbl_8056DC08[7]*lbl_8056FB64;
  angle=lbl_8056DC08[10];
  zero=lbl_805758F0;
  one=lbl_805758E8;
- scale=M2C_FIELD(arg0,f32*,0x3C);
- limit=lbl_8056DC08[7]*lbl_8056FB64;
+ scale=((const f32 *)arg0)[15];
  lbl_8056DC08[11]=dot;
  lbl_8056DC08[12]=one;
  lbl_8056DC08[13]=scale;
@@ -7844,7 +7844,7 @@ u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 f32 fn_80396E24(void *arg0,u32 arg1,f32 time) {
 extern f32 lbl_805759F8,lbl_805759FC,lbl_80575A00,lbl_80575A04;
 u32 fn_80396DC8(u16*,u32,u32,u32);
@@ -7867,7 +7867,7 @@ return M2C_FIELD(p,f32*,12)*h3+(M2C_FIELD(p,f32*,8)*h1+(M2C_FIELD(p,f32*,4)*h0+M
 }
 return M2C_FIELD(p,f32*,4);
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 
 #pragma dont_inline off
 
@@ -16121,7 +16121,7 @@ case 7: {M2C_FIELD(arg0,u32*,0x44)=1;M2C_FIELD(arg0,u32*,0x70)=0;M2C_FIELD(arg0,
 
 void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
-    M2C_UNK fn_803A7A7C(void *);
+    
     M2C_UNK fn_803A7B8C(void *, s32, s32);
 
     fn_8039EBF0((M2C_UNK) arg0, 0x2DC);
