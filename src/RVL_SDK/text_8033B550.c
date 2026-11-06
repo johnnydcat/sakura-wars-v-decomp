@@ -5934,14 +5934,15 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  void fn_8034FEF0(const u8*,s32,s32,s32,s32*);
  u32 glyph[72];
  s32 advance;
- s32 x, y, rowOffset;
+ s32 y, rowOffset;
+ u8 *dst;
+ s32 x;
  s32 col, currentX;
  u32 row;
  s32 shade;
- u8 *dst;
  u8 *pixel;
  nextLine:
- if(top>height-24) return;
+ if(height-24<top) return;
  {
  x=left;dst=buffer+2*(left+top*width);
  while((s8)*text) {
@@ -5955,7 +5956,7 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  text=((u8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)(text,(s32)glyph,0,6,&advance);
  for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
  for(col=0,currentX=x;col<24;col++,currentX++){
- shade=(glyph[(row&7)+(row>>3)*24+(col&~7)]>>((7-(col&7))*4))&15;
+ shade=(*(u32*)((u8*)&glyph[(row&7)+(row>>3)*24]+((col*4)&~31))>>((7-(col&7))*4))&15;
  if(shade){
  pixel=dst+2*(col+rowOffset);
  *pixel=((color[0]*shade*239)/255)/15+16;
@@ -6249,7 +6250,7 @@ static inline void ReadROM8034F800(void *buf, s32 length, s32 offset) {
         while (!fn_80352CA0(buf, len, offset)) {
         }
         offset += len;
-        buf = (u8 *)buf + len;
+        (u8 *)buf += len;
     }
 }
 
@@ -6286,8 +6287,8 @@ s32 fn_8034F800(s32 arg0, s32 arg1, void *font) {
         code = fn_8034F440(arg1, 0x54);
         sheet = code / (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
         rem = code % (M2C_FIELD(font, u16 *, 0x1A) * M2C_FIELD(font, u16 *, 0x1C));
-        row = (rem / M2C_FIELD(font, u16 *, 0x1A)) * M2C_FIELD(font, u16 *, 0x12);
-        col = (rem % M2C_FIELD(font, u16 *, 0x1A)) * M2C_FIELD(font, u16 *, 0x10);
+        row = M2C_FIELD(font, u16 *, 0x12) * (rem / M2C_FIELD(font, u16 *, 0x1A));
+        col = M2C_FIELD(font, u16 *, 0x10) * (rem % M2C_FIELD(font, u16 *, 0x1A));
         image = (u8 *)font + M2C_FIELD(font, u32 *, 0x24) + (u32)(sheet * M2C_FIELD(font, u32 *, 0x14)) / 2;
         for (y = 4; y < 8; y++) {
             u8 *p = image + ((M2C_FIELD(font, u16 *, 0x1E) / 8) * 32 / 2) * ((row + y) / 8);
@@ -10435,14 +10436,17 @@ OSRestoreInterrupts(level);
 }
 }
 
-#pragma auto_inline off
+#pragma dont_inline on
 void fn_803589D0(s32 result, void *arg1) {
     extern M2C_UNK Control_804EF140[100];
     extern const char ConfFileName_803D86F0[];
     extern const char lbl_803D86E0[];
     extern u8 lbl_804F32E0[];
+    extern u8 BgJobStatus_80570808, lbl_8057081D;
     u8 *ctrl = (u8 *)Control_804EF140;
     u8 *end;
+    void (*callback)(s32);
+    u32 zero;
 
     switch (M2C_FIELD(ctrl, u8 *, 0x158)) {
     case 0:
@@ -10521,7 +10525,16 @@ void fn_803589D0(s32 result, void *arg1) {
         if (result != 0) {
             goto error;
         }
-        FinishConfSave587B0();
+        end = (u8 *)Control_804EF140;
+        if (M2C_FIELD(end, s32 *, 0x188)) lbl_8057081D = 1;
+        callback = M2C_FIELD(end, void (**)(s32), 0x184);
+        if (callback) {
+            zero = 0;
+            M2C_FIELD(end, void (**)(s32), 0x184) = (void (*)(s32))zero;
+            callback(M2C_FIELD(end, s32 *, 0x188));
+            if (M2C_FIELD(end, u32 *, 0) != zero) fn_803545C0((M2C_UNK *)end);
+        }
+        BgJobStatus_80570808 = M2C_FIELD(end, s32 *, 0x188);
         return;
     error:
         end = (u8 *)Control_804EF140;
@@ -10533,11 +10546,20 @@ void fn_803589D0(s32 result, void *arg1) {
             }
         }
     case 9:
-        FinishConfSave587B0();
+        end = (u8 *)Control_804EF140;
+        if (M2C_FIELD(end, s32 *, 0x188)) lbl_8057081D = 1;
+        callback = M2C_FIELD(end, void (**)(s32), 0x184);
+        if (callback) {
+            zero = 0;
+            M2C_FIELD(end, void (**)(s32), 0x184) = (void (*)(s32))zero;
+            callback(M2C_FIELD(end, s32 *, 0x188));
+            if (M2C_FIELD(end, u32 *, 0) != zero) fn_803545C0((M2C_UNK *)end);
+        }
+        BgJobStatus_80570808 = M2C_FIELD(end, s32 *, 0x188);
         return;
     }
 }
-#pragma auto_inline reset
+#pragma dont_inline off
 
 #pragma global_optimizer reset
 s8 fn_80358D10(void) {
@@ -12066,7 +12088,8 @@ u16 flags2,mode2;
 lbl_80570958=0;
 DCInvalidateRange((void*)lbl_80570948,lbl_80570954*0x140);
 DCInvalidateRange((void*)lbl_8057094C,lbl_80570954<<6);
-cycles=(fn_8035B3E0()+lbl_80570954*0x258)+arg0+0x20;
+cycles=fn_8035B3E0();
+cycles=lbl_80570954*0x258+arg0+cycles+0x20;
 priority=31;
 do{
 voice=(void*)fn_8035A580(priority);
@@ -12090,7 +12113,7 @@ cycles+=0x265;
 mode2=M2C_FIELD(voice,u16*,0x13C);
 if(mode2==1)cycles+=0x76;else if(mode2==2)cycles+=0x342;
 flags2=M2C_FIELD(voice,u16*,0x100);
-cycles=lbl_804359A8[(flags2>>14)&3]+lbl_804359A8[(flags2>>12)&3]+(cycles+lbl_804359A8[(flags2>>10)&3])+(lbl_804359A8[(flags2>>8)&3]+lbl_804359A8[(flags2>>6)&3]+(lbl_804359A8[(flags2>>4)&3]+(lbl_804359A8[flags2&3]+lbl_804359A8[(flags2>>2)&3])));
+cycles=(cycles+lbl_804359A8[(flags2>>10)&3])+(lbl_804359A8[(flags2>>14)&3]+lbl_804359A8[(flags2>>12)&3])+(lbl_804359A8[(flags2>>8)&3]+lbl_804359A8[(flags2>>6)&3]+(lbl_804359A8[(flags2>>4)&3]+(lbl_804359A8[flags2&3]+lbl_804359A8[(flags2>>2)&3])));
 }
 if((u32)lbl_80570960>cycles)fn_8035CBD0(voice);
 else{
