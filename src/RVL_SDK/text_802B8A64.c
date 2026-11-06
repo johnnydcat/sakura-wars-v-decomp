@@ -2685,7 +2685,7 @@ void fn_802CA230(u8 chan, u8 *data, void *out) {
     M2C_FIELD(p, s32 *, 0x848) = (data[1] >> 7) & 1;
 }
 
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_802CA290(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     void *q;
@@ -3071,11 +3071,11 @@ s32 fn_802CD480(void) {
     void fn_802D33E0(s32, ...);
     extern char lbl_804194A8[];
     u8 *base = lbl_804AA480;
+    s32 i;
+    u8 *dev;
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
-    s32 i;
-    u8 *dev;
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
@@ -3714,8 +3714,7 @@ OSRestoreInterrupts(level);
 fn_802DBA3C(0,1);
 }
 
-#pragma push
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
@@ -3723,14 +3722,13 @@ void fn_802D0E30(void *arg0) {
  void fn_802DE278(void *,u16,u8,u8,BteDeviceConfig *);
  extern u8 lbl_80419158[];
  BteDeviceConfig config,copy;
- u8 *str=&lbl_80419158[0]; u8 *base=lbl_804AA480; u8 *p; s32 level; u8 status;
+ u8 *str=lbl_80419158; u8 *base=lbl_804AA480; u8 *p; s32 level; u8 status;
  level=OSDisableInterrupts();
  p=fn_802D1110(arg0);
  status=fn_802DBBDC(p+0x40,p+0x46,0,0);
  fn_802D33E0((s32)(str+0x97C),status);
  if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9;
- config.data=&lbl_80419158[0];
+ config.value=0xD9; config.data=lbl_80419158;
  fn_802D33E0((s32)(str+0x998));
  copy=config;
  fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
@@ -3739,8 +3737,6 @@ void fn_802D0E30(void *arg0) {
  else base[0x13]++;
  OSRestoreInterrupts(level);
 }
-
-#pragma global_optimizer off
 void fn_802D0F90(void *arg0) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
 void fn_802D33E0(s32,...); void *fn_802D1110(void *);
@@ -4170,6 +4166,52 @@ s32 fn_802D3570(void) {
 s32 fn_802D3580(void) {
     extern s32 lbl_805703D8;
     return lbl_805703D8;
+}
+
+void fn_802D3590(u32 arg0) {
+    extern s32 lbl_8056F688;
+    extern s32 lbl_805703D8,lbl_805703E0,lbl_805703E4,lbl_805703E8,lbl_805703EC,lbl_805703F0,lbl_805703F4,lbl_805703F8,lbl_805703FC,lbl_80570400,lbl_80570404,lbl_8057040C,lbl_80570410;
+    M2C_UNK OSRegisterVersion(s32);
+    M2C_UNK __OSSetInterruptHandler(M2C_UNK, void *);
+    M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    void fn_802D3710(s32, void *);
+    void fn_802D3830(void);
+    u32 ticks;
+    s32 level;
+    volatile u32 *ai = (volatile u32 *)0xCD006C00;
+
+    if (lbl_805703D8 != 1) {
+        OSRegisterVersion(lbl_8056F688);
+        ticks = *(u32 *)0x800000F8 / 4 / 125000;
+        lbl_80570400 = 0;
+        lbl_805703F8 = 0;
+        lbl_805703F0 = 0;
+        lbl_805703E8 = 0;
+        lbl_805703E0 = 0;
+        lbl_80570404 = ticks * 0x7B24 / 8000;
+        lbl_805703FC = ticks * 0xA428 / 8000;
+        lbl_805703F4 = ticks * 0xA410 / 8000;
+        lbl_805703EC = ticks * 0xF618 / 8000;
+        lbl_805703E4 = ticks * 0xBB8 / 8000;
+        ai[0] &= ~0x15;
+        ai[1] = 0;
+        ai[3] = 0;
+        ai[0] = (ai[0] & ~0x20) | 0x20;
+        if (((ai[0] >> 6) & 1) == 0) {
+            ai[0] &= ~0x40;
+            level = OSDisableInterrupts();
+            fn_802D3830();
+            ai[0] |= 0x40;
+            OSRestoreInterrupts(level);
+        }
+        lbl_80570410 = 0;
+        lbl_8057040C = arg0;
+        __OSSetInterruptHandler(5, fn_802D3710);
+        __OSUnmaskInterrupts(0x04000000);
+        lbl_805703D8 = 1;
+    }
 }
 
 void fn_802D3710(s32 arg0,void *arg1) {
