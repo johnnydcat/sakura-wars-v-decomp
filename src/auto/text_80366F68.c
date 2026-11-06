@@ -10801,7 +10801,7 @@ s32 fn_8037A7E4(void *arg0) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma global_optimizer off
 extern "C" s32 fn_8037A844(void *arg0) {
 void *top;
 s32 depth;
@@ -10839,7 +10839,7 @@ if(!fn_8037A748(arg0)) M2C_FIELD(arg0,u32 *,4)&=0x7FFFFFFF;
 goto next;
 done: return 1;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 s32 fn_8037A984(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -15063,8 +15063,10 @@ extern "C" s32 fn_80382B34(void) {
                 fn_80382880(n);
             }
         }
-        for (m = (StreamOwner *)lbl_80570AAC; M2C_FIELD(m, u8 **, 0x84) != NULL; m = (StreamOwner *)lbl_80570AAC) {
-            fn_80382800((s32)M2C_FIELD(m, u8 **, 0x84), -1);
+        m = (StreamOwner *)lbl_80570AAC;
+        for (n = M2C_FIELD(m, u8 **, 0x84); n != NULL; n = M2C_FIELD(m, u8 **, 0x84)) {
+            fn_80382800((s32)n, -1);
+            m = (StreamOwner *)lbl_80570AAC;
         }
         m->close();
         if ((StreamOwner *)lbl_80570AAC != NULL) {
