@@ -2556,9 +2556,9 @@ else if(arg0==0x20)fn_80309DF0(0x01234569,(void (*)(s32,s32))fn_80304B20);
 else if(arg0&1){
 time=__OSGetSystemTime();
 lbl_8057050C=(u32)time;
-lbl_80570514=0;
 ((u32*)&lbl_80570508)[0]=(u32)(time>>32);
 lbl_805704B4=0;
+lbl_80570514=0;
 OSCreateAlarm(lbl_804E5E20);
 OSSetAlarm(lbl_804E5E20,(u64)((*(u32*)0x800000F8/4)/1000*100),fn_803067E0);
 }else{
@@ -6290,7 +6290,7 @@ s32 EXIDeselect(s32 arg0) {
         return 0;
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) &= ~4;
-    regs = (u8 *)((u32)(arg0 * 0x14) + 0xCD000000U);
+    regs = (u8 *)&__EXIRegsTC[arg0 * 5];
     reg = M2C_FIELD(regs, volatile u32 *, 0x6800);
     M2C_FIELD(regs, volatile u32 *, 0x6800) = reg & 0x405;
     if (M2C_FIELD(exi, volatile u32 *, 0xC) & 8) {
@@ -8831,13 +8831,11 @@ void fn_80313320(void) {
     lbl_80570610 = 0;
     OSRestoreInterrupts(level);
     M2C_FIELD(gx, u16 *, 2) = 0;
-    {
-        M2C_UNK level2 = OSDisableInterrupts();
-        while (lbl_80570610 == 0) {
-            OSSleepThread(&lbl_80570608);
-        }
-        OSRestoreInterrupts(level2);
+    level = OSDisableInterrupts();
+    while (lbl_80570610 == 0) {
+        OSSleepThread(&lbl_80570608);
     }
+    OSRestoreInterrupts(level);
 }
 
 void fn_803133F0(void) {
