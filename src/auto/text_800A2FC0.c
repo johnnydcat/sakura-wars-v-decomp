@@ -25090,6 +25090,7 @@ extern "C" void fn_800D8D14(void *arg0) {
         break;
     }
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
