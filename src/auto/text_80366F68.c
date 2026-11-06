@@ -8281,8 +8281,8 @@ s32 fn_80375A10(void) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80375A18(Obj *arg0) {
-    arg0->slot6();
+extern "C" void fn_80375A18(ObjVt18 *arg0) {
+    arg0->s4();
 }
 #pragma cplusplus reset
 void fn_80375A28(void *arg0) {
