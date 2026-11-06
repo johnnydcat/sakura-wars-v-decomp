@@ -983,7 +983,7 @@ u16 attrs[2];
 s32 count=1;
 u8 *base=lbl_804D8AF8;
 attrs[0]=lbl_80575398;attrs[1]=lbl_8057539A;
-for(;base[0x70]<23U;base[0x70]++) {
+while(base[0x70]<23U) {
 if(M2C_FIELD(base,u32*,12)&(1<<base[0x70])) {
 u8 *p=(u8*)fn_802D5A20(250);
 M2C_FIELD(base,u8**,0x14)=p;
@@ -994,9 +994,10 @@ if(uuid.uuid==0x1200)count=2;
 fn_802FD69C(M2C_FIELD(base,void**,0x14),250,1,&uuid,count,(s32)attrs);
 if(!(u8)fn_802FDA70((void*)arg0,M2C_FIELD(base,s32*,0x14),(s32)fn_802DA830)) {
 fn_802D5CB0(M2C_FIELD(base,s32*,0x14));M2C_FIELD(base,s32*,0x14)=0;base[0x70]=23;
-} else {base[0x70]++;goto done;}
+} else {base[0x70]++;return;}
 }
 }
+base[0x70]++;
 }
 if(base[0x70]>=23U) {
 u8 *name;
@@ -1009,8 +1010,6 @@ if(*(s8*)(base+0x20)==0) {void *found=fn_802E0C58(base+0x1a);if(found)name=found
 fn_8021C474(p+14,(s32)name,32);fn_802D92C0((s32)p);
 }
 }
-done:
-return;
 }
 
 #pragma global_optimizer off
@@ -3257,6 +3256,7 @@ M2C_FIELD(q,u16*,0x16E2)=0;
 return result;
 }
 
+#pragma global_optimizer off
 s32 fn_802E32C8(void *arg, void *arg1, void *arg2) {
 void *memcpy(void*,const void*,u32);
 u8 *arg0=arg;
@@ -3282,7 +3282,6 @@ result=fn_802E3CDC(arg0[3],arg0+4);
 if((u8)result!=1)base[0x1847]=0;
 return result;
 }
-
 #pragma global_optimizer reset
 
 void fn_802E347C(void *arg0, s32 arg1) {
@@ -5453,6 +5452,8 @@ void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
     fn_802E96E8(p);
 }
 
+#pragma push
+#pragma global_optimizer off
 void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
  u8 *p=arg0,*address=(u8*)arg2,*key=(u8*)arg3;
  u8 *out;
@@ -5472,6 +5473,7 @@ void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
  }
  fn_802E96E8(p);
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer on
@@ -7401,6 +7403,7 @@ return p;
 }
 
 #pragma push
+#pragma optimization_level 3
 #pragma global_optimizer on
 void fn_802F6854(void *arg0) {
     extern u8 lbl_804DBFA0[];
@@ -7416,11 +7419,9 @@ void fn_802F6854(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0) != 0) {
         M2C_FIELD(arg0, u8 *, 0) = 0;
         fn_802D8E00((u8 *)arg0 + 0x18);
-#pragma global_optimizer off
         while (M2C_FIELD(arg0, void **, 0x70) != 0) {
             fn_802D5CB0((s32)fn_802D6360((u8 *)arg0 + 0x70));
         }
-#pragma global_optimizer on
         M2C_FIELD(arg0, void **, 0x10) = 0;
         if (M2C_FIELD(p, u8 **, 8) == (u8 *)arg0) {
             q = M2C_FIELD(arg0, u8 **, 8);
