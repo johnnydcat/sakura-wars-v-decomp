@@ -14337,6 +14337,7 @@ i++;dst=(u8*)dst+0x1C;offset+=4;
 M2C_FIELD(arg0,u32*,0)|=0x10000000;
 }
 
+#pragma dont_inline off
 void fn_8002F328(void *arg0, f32 dt) {
  f32 a,b,c,d;
  u32 aa,bb,cc,dd;
@@ -14384,6 +14385,7 @@ void fn_8002F328(void *arg0, f32 dt) {
  M2C_FIELD(arg0,f32*,0x3C)=w;M2C_FIELD(arg0,f32*,0x30)=x;M2C_FIELD(arg0,f32*,0x34)=y;M2C_FIELD(arg0,f32*,0x38)=z;}
  }
 }
+#pragma dont_inline on
 
 #pragma dont_inline on
 void fn_8002F57C(void *arg0) {
@@ -26515,29 +26517,32 @@ u32 u2; f32 v2;
 u32 u3; f32 v3;
 u32 initial;
 s32 changed;
-u32 raw,mode;
+u32 raw,index,mode;
 void *p;
-f32 rawf;
+f32 remain,rawf;
 if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
 initial=M2C_FIELD(arg0,u32*,0x64);
 changed=0;
 while(M2C_FIELD(arg0,f32*,0x70)>=M2C_FIELD(arg0,f32*,0x6C)) {
-p=M2C_FIELD(arg0,void**,0x68);
-if(ABDA_SWAP32(M2C_FIELD(p,u32*,0x24))==0) {
+raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x68),u32*,0x24);
+if(ABDA_SWAP32(raw)==0) {
 fn_8005B4CC(arg0,(Vec4_8003EB0C*)((u8*)arg0+0x30),arg1,(Vec4_8003EB0C*)((u8*)arg0+0x50));
 return;
 }
 M2C_FIELD(arg0,f32*,0x70)-=M2C_FIELD(arg0,f32*,0x6C);
-if(M2C_FIELD(arg0,u32*,0x64)==ABDA_SWAP32(**(u32**)M2C_FIELD(arg0,void**,0x2C))-1) M2C_FIELD(arg0,u32*,0x64)=0;
-else M2C_FIELD(arg0,u32*,0x64)++;
+index=M2C_FIELD(arg0,u32*,0x64);
+raw=**(u32**)M2C_FIELD(arg0,void**,0x2C);
+if(index==ABDA_SWAP32(raw)-1) M2C_FIELD(arg0,u32*,0x64)=0;
+else M2C_FIELD(arg0,u32*,0x64)=index+1;
 changed|=((s32 (*)(void *))fn_8005B1CC)(arg0);
 if(initial==M2C_FIELD(arg0,u32*,0x64) && !changed) {
 M2C_FIELD(arg0,u32*,0)|=0x40000000;
 return;
 }
 }
-M2C_FIELD(arg0,f32*,0x6C)=M2C_FIELD(arg0,f32*,0x6C)-M2C_FIELD(arg0,f32*,0x70);
+remain=M2C_FIELD(arg0,f32*,0x6C)-M2C_FIELD(arg0,f32*,0x70);
 M2C_FIELD(arg0,f32*,0x70)=dt;
+M2C_FIELD(arg0,f32*,0x6C)=remain;
 fn_8005B3FC(arg0,&a,(M2C_UNK*)arg1,(u8*)arg0+0x40);
 fn_8005B4CC(arg0,&b,arg1,(Vec4_8003EB0C*)((u8*)arg0+0x50));
 p=M2C_FIELD(arg0,void**,0x68);
@@ -26553,7 +26558,7 @@ v2=rawf; u2=__lwbrx(&v2,0);
 v1=rawf; u1=__lwbrx(&v1,0);
 raw=M2C_FIELD(p,u32*,0xC);
 fn_800232F0(arg0,ABDA_SWAP32(raw),ABDA_SWAP32(mode),*(f32*)&u1-M2C_FIELD(arg0,f32*,0x6C),*(f32*)&u2,*(f32*)&u3);
-((void (*)(void *, void *, void *))fn_803A1308)((u8*)arg0+0x30,&a,&b);
+fn_803A1308((u8*)arg0+0x30,&a,&b);
 }
 }
 #pragma opt_propagation reset
