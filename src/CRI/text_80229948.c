@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct CriAudioHeader7169C { u8 version, protection, bitrate, rate, padding, privateBit, mode, modeExt, copyrightBit, originalBit, emphasis; } CriAudioHeader7169C;
 typedef struct CriAudioScanWork7169C { s32 lengths[4],offset,flags; } CriAudioScanWork7169C;
+typedef struct CriAudioScanAll7169C { s32 lengths[4],offset,flags; CriAudioHeader7169C header; } CriAudioScanAll7169C;
 extern const s32 lbl_803D1850[],lbl_803D1860[];
 extern u8 lbl_804761B8[];
 extern CriAudioHeader7169C lbl_804769B8;
@@ -21390,47 +21391,48 @@ void fn_8025A3F0(void *arg0) {
 #pragma dont_inline off
 void fn_8025A8D0(void *arg0) {
 u32 *out; u8 *a,*b; s32 stride,i; u32 align;
+u32 lo0,lo1,x,y,a0,b0,a1,b1,am,bm;
 a=M2C_FIELD(arg0,u8**,0x24); b=M2C_FIELD(arg0,u8**,0x28);
 align=(u32)a&3; out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 switch(align) {
 case 0: a-=0; b-=0; for(i=0;i<8;i++) {
-u32 a1,b1,y,a0,b0,x,lo0,lo1;
+
 a0=*(u32*)a; b0=*(u32*)b; a1=*(u32*)(a+4); b1=*(u32*)(b+4);
 x=a0^b0; y=a1^b1;
-a0&=b0; a1&=b1; lo0=(x&0x01010101)+a0; lo1=(y&0x01010101)+a1;
+lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 1: a-=1; b-=1; for(i=0;i<8;i++) {
-u32 a1,b1,y,a0,b0,x,lo0,lo1;
-u32 am=*(u32*)(a+4), bm=*(u32*)(b+4);
-a0=(am>>24)|(*(u32*)a<<8);
-b0=(bm>>24)|(*(u32*)b<<8);
+
+am=*(u32*)(a+4); bm=*(u32*)(b+4);
+a0=am>>24; a0|=(*(u32*)a<<8);
+b0=bm>>24; b0|=(*(u32*)b<<8);
 a1=*(u8*)(a+8)|(am<<8); b1=*(u8*)(b+8)|(bm<<8);
 x=a0^b0; y=a1^b1;
-a0&=b0; a1&=b1; lo0=(x&0x01010101)+a0; lo1=(y&0x01010101)+a1;
+lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
-u32 a1,b1,y,a0,b0,x,lo0,lo1;
-u32 am=*(u32*)(a+4), bm=*(u32*)(b+4);
-a0=(am>>16)|(*(u16*)(a+2)<<16);
-b0=(bm>>16)|(*(u16*)(b+2)<<16);
+
+am=*(u32*)(a+4); bm=*(u32*)(b+4);
+a0=am>>16; a0|=(*(u16*)(a+2)<<16);
+b0=bm>>16; b0|=(*(u16*)(b+2)<<16);
 a1=*(u16*)(a+8)|(am<<16); b1=*(u16*)(b+8)|(bm<<16);
 x=a0^b0; y=a1^b1;
-a0&=b0; a1&=b1; lo0=(x&0x01010101)+a0; lo1=(y&0x01010101)+a1;
+lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 3: a-=3; b-=3; for(i=0;i<8;i++) {
-u32 a1,b1,y,a0,b0,x,lo0,lo1;
-u32 am=*(u32*)(a+4), bm=*(u32*)(b+4);
-a0=(am>>8)|(*(u32*)a<<24);
-b0=(bm>>8)|(*(u32*)b<<24);
+
+am=*(u32*)(a+4); bm=*(u32*)(b+4);
+a0=am>>8; a0|=(*(u32*)a<<24);
+b0=bm>>8; b0|=(*(u32*)b<<24);
 a1=(*(u32*)(a+8)>>8)|(am<<24); b1=(*(u32*)(b+8)>>8)|(bm<<24);
 x=a0^b0; y=a1^b1;
-a0&=b0; a1&=b1; lo0=(x&0x01010101)+a0; lo1=(y&0x01010101)+a1;
+lo0=(x&0x01010101)+(a0&b0); lo1=(y&0x01010101)+(a1&b1);
 out[0]=lo0+((x&0xFEFEFEFE)>>1); out[1]=lo1+((y&0xFEFEFEFE)>>1);
 a+=stride; b+=stride; out+=2;
 } break;
@@ -22468,6 +22470,7 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
 
 #pragma push
 #pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
 void fn_8025FE6C(void *arg0) {
     u32 *dst;
     u8 *a;
@@ -22503,10 +22506,10 @@ void fn_8025FE6C(void *arg0) {
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = (x0 & y0) + (t0 & 0x01010101) + ((t0 & 0xFEFEFEFE) >> 1);
-            dst[1] = (x1 & y1) + (t1 & 0x01010101) + ((t1 & 0xFEFEFEFE) >> 1);
-            dst[16] = (x2 & y2) + (t2 & 0x01010101) + ((t2 & 0xFEFEFEFE) >> 1);
-            dst[17] = (x3 & y3) + (t3 & 0x01010101) + ((t3 & 0xFEFEFEFE) >> 1);
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -22534,10 +22537,10 @@ void fn_8025FE6C(void *arg0) {
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = (x0 & y0) + (t0 & 0x01010101) + ((t0 & 0xFEFEFEFE) >> 1);
-            dst[1] = (x1 & y1) + (t1 & 0x01010101) + ((t1 & 0xFEFEFEFE) >> 1);
-            dst[16] = (x2 & y2) + (t2 & 0x01010101) + ((t2 & 0xFEFEFEFE) >> 1);
-            dst[17] = (x3 & y3) + (t3 & 0x01010101) + ((t3 & 0xFEFEFEFE) >> 1);
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -22563,10 +22566,10 @@ void fn_8025FE6C(void *arg0) {
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = (x0 & y0) + (t0 & 0x01010101) + ((t0 & 0xFEFEFEFE) >> 1);
-            dst[1] = (x1 & y1) + (t1 & 0x01010101) + ((t1 & 0xFEFEFEFE) >> 1);
-            dst[16] = (x2 & y2) + (t2 & 0x01010101) + ((t2 & 0xFEFEFEFE) >> 1);
-            dst[17] = (x3 & y3) + (t3 & 0x01010101) + ((t3 & 0xFEFEFEFE) >> 1);
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -22594,10 +22597,10 @@ void fn_8025FE6C(void *arg0) {
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = (x0 & y0) + (t0 & 0x01010101) + ((t0 & 0xFEFEFEFE) >> 1);
-            dst[1] = (x1 & y1) + (t1 & 0x01010101) + ((t1 & 0xFEFEFEFE) >> 1);
-            dst[16] = (x2 & y2) + (t2 & 0x01010101) + ((t2 & 0xFEFEFEFE) >> 1);
-            dst[17] = (x3 & y3) + (t3 & 0x01010101) + ((t3 & 0xFEFEFEFE) >> 1);
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -22606,6 +22609,7 @@ void fn_8025FE6C(void *arg0) {
         break;
     }
 }
+#pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
