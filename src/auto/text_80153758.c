@@ -1,5 +1,10 @@
 /* Functions from 0x80153758 to 0x80156E50, found by decomp-toolkit. */
 #include "common.h"
+static inline s32 ActorStateBlocked(void *self) {
+    if (M2C_FIELD(self, u32 *, 4) & 0x40000000) return 1;
+    if (M2C_FIELD(self, s32 *, 0x4C) == 8) return 1;
+    return 0;
+}
 typedef struct Vec4_801552D0 { f32 x, y, z, w; } Vec4_801552D0;
 
 typedef struct Motion80156A84 {
@@ -1521,26 +1526,12 @@ if(p){delete p;M2C_FIELD(arg0,DelObj ***,0x60)[index]=0;}
 
 extern "C" s32 fn_80156D7C(void *arg0, s32 arg1) {
     extern const s32 lbl_803C01C8[5];
-    s32 a = lbl_803C01C8[0];
-    s32 b = lbl_803C01C8[1];
-    s32 c = lbl_803C01C8[2];
-    s32 d = lbl_803C01C8[3];
-    s32 e = lbl_803C01C8[4];
-
-    if (M2C_FIELD(arg0, s32 **, 0x60)[a] != 0 && --arg1 < 0) {
-        return a;
-    }
-    if (M2C_FIELD(arg0, s32 **, 0x60)[b] != 0 && --arg1 < 0) {
-        return b;
-    }
-    if (M2C_FIELD(arg0, s32 **, 0x60)[c] != 0 && --arg1 < 0) {
-        return c;
-    }
-    if (M2C_FIELD(arg0, s32 **, 0x60)[d] != 0 && --arg1 < 0) {
-        return d;
-    }
-    if (M2C_FIELD(arg0, s32 **, 0x60)[e] != 0 && --arg1 < 0) {
-        return e;
+    s32 i;
+    for (i = 0; i < 5; i++) {
+        s32 id = lbl_803C01C8[i];
+        if (M2C_FIELD(arg0, s32 **, 0x60)[id] != 0 && --arg1 < 0) {
+            return id;
+        }
     }
     return -1;
 }
