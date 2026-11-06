@@ -646,6 +646,8 @@ M2C_FIELD(arg0,s32 *,0x198)=arg1; M2C_FIELD(arg0,s32 *,0x4C)=0; M2C_FIELD(arg0,s
 }
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_801606E4(void *arg0) {
     void fn_801610FC();
     void fn_80161108(void *);
@@ -656,11 +658,13 @@ void fn_801606E4(void *arg0) {
         return;
     }
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x4C);
-    if (temp_r0 >= 3) {
-        if (temp_r0 <= 5) {
-            return;
-        }
+    if (temp_r0 < 3) {
+        goto call;
     }
+    if (temp_r0 <= 5) {
+        return;
+    }
+call:
     fn_801610FC(arg0);
     fn_80161108(arg0);
     fn_8016119C(arg0);
