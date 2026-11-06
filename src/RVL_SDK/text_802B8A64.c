@@ -2598,8 +2598,8 @@ s32 fn_802C54F0(s32 chan,void *data,s32 size){
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);s32 fn_802C5320(s32);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
 WudCommand7200 copy,cmd;
-s32 result,ready,level,inner,ok; s8 count;
 u8 *p=lbl_804A6CD0[chan];
+s32 result,ready,level,inner,ok; s8 count;
 inner=OSDisableInterrupts();result=M2C_FIELD(p,s32*,0x8bc);ready=M2C_FIELD(p,s32*,0x8dc);OSRestoreInterrupts(inner);
 if(result==-1)return -1;if(!ready)return -2;if(fn_802C5320(chan))return -2;
 cmd.command=0x18;cmd.length=0x15;cmd.data[0]=(size<<3)&0xf8;cmd.callback=0;
@@ -6415,6 +6415,43 @@ void fn_802D8110(void *arg0,void (*arg1)(s32,s8)) {
 
 s32 fn_802D82A0(void) {
     return 0;
+}
+
+u16 fn_802D82B0(s32 type,u8 *data,u16 size,u16 *unused) {
+ M2C_UNK memcpy(void *,void *,s32);
+ extern u8 lbl_804D5140[];
+ s32 result=0;
+ u8 *packet0,*aligned0,*packet2,*aligned2;
+ if(lbl_804D5140[0x29]!=2)return 0;
+ switch(type) {
+ case 0:
+ packet0=fn_802D5BC0(lbl_804D5140[0x1C]);
+ if(!packet0)return 0;
+ *(u16*)(packet0+2)=size;
+ aligned0=(u8*)(((u32)packet0+0x27)&~31);
+ *(u16*)(packet0+4)=aligned0-(packet0+8);
+ memcpy(aligned0,data,size);
+ if(lbl_804D5140[0x48]<5 && *(u16*)(lbl_804D5140+0x44)==0) {
+ result=fn_802BA150(*(s32*)lbl_804D5140,0x20,0,0,0,size,(s32)aligned0,(s32)fn_802D7D30,(s32)packet0);
+ }else {fn_802D60E0(lbl_804D5140+0x3C,packet0);return 0;}
+ if(result)fn_802D5CB0(packet0);
+ else {fn_802D71D0();lbl_804D5140[0x48]++;fn_802D71A0();}
+ break;
+ case 2:
+ packet2=fn_802D5BC0(lbl_804D5140[0x1D]);
+ if(!packet2)return 0;
+ *(u16*)(packet2+2)=size;
+ aligned2=(u8*)(((u32)packet2+0x27)&~31);
+ *(u16*)(packet2+4)=aligned2-(packet2+8);
+ memcpy(aligned2,data,size);
+ if(lbl_804D5140[0x38]<5 && *(u16*)(lbl_804D5140+0x34)==0) {
+ result=fn_802B9B00(*(s32*)lbl_804D5140,lbl_804D5140[0x10],size,(s32)aligned2,(s32)fn_802D7E20,(s32)packet2);
+ }else {fn_802D60E0(lbl_804D5140+0x2C,packet2);return 0;}
+ if(result)fn_802D5CB0(packet2);
+ else {fn_802D71D0();lbl_804D5140[0x38]++;fn_802D71A0();}
+ break;
+ }
+ return result;
 }
 
 void fn_802D84C0(void) {
