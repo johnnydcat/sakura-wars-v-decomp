@@ -921,6 +921,27 @@ static inline s32 RunCallbacks(s32 type) {
     state->counts[type]++;
     return result;
 }
+static inline s32 RunSlots(struct HookSlot *slots, s32 *running, s32 *counts, s32 type) {
+    struct HookSlot *slot;
+    s32 i;
+    s32 result;
+    s32 (*fn)(s32);
+    s32 arg;
+
+    result = 0;
+    slot = &slots[type * 6];
+    for (i = 0; i < 6; i++, slot++) {
+        fn = slot->fn;
+        arg = slot->arg;
+        if (fn != NULL) {
+            running[type] = 1;
+            result |= fn(arg);
+            running[type] = 0;
+        }
+    }
+    counts[type]++;
+    return result;
+}
 static inline void HookCounts_Clear(s32 *counts) {
     counts[0] = 0;
     counts[1] = 0;
@@ -9070,34 +9091,26 @@ M2C_UNK fn_8023A534(s32 arg0) {
     return memset((void *) arg0, 0, 0x1014);
 }
 
+#pragma opt_common_subs off
 void fn_8023A540(void) {
-    void fn_8023AD04(s32 *, s32 *);
-    void fn_8023B088(s32 *, s32 *);
-    void fn_8023B0B4(s32 *, s32 *);
-    void fn_8023BF6C();
-    void fn_8023BF70();
-    void fn_8023BF7C();
-    void fn_8023BF80();
-    void fn_8023BF84(void);
-    extern s32 lbl_80454C08[];
-    extern const s32 lbl_803CC728[];
-    s32 spC = lbl_803CC728[0];
-    s32 sp8 = lbl_803CC728[0];
-
-    if (lbl_80454C08[0] == 0) {
-        fn_8023B088(&spC, &sp8);
-        fn_8023BF6C(spC, sp8);
-        fn_8023B0B4(&spC, &sp8);
-        fn_8023BF70(spC, sp8);
-        fn_80238448(&spC, &sp8);
-        fn_8023BF7C(spC, sp8);
-        fn_8023AD04(&spC, &sp8);
-        fn_8023BF80(spC, sp8);
-        fn_8023BF84();
-    }
-    lbl_80454C08[0] += 1;
+void fn_8023AD04(s32 *, s32 *);
+void fn_8023B088(s32 *, s32 *);
+void fn_8023B0B4(s32 *, s32 *);
+void fn_8023BF6C(); void fn_8023BF70(); void fn_8023BF7C(); void fn_8023BF80(); void fn_8023BF84(void);
+extern s32 lbl_80454C08[];
+extern const s32 lbl_803CC728[];
+s32 spC = lbl_803CC728[0];
+s32 sp8 = lbl_803CC728[0];
+if (lbl_80454C08[0] == 0) {
+fn_8023B088(&spC,&sp8); fn_8023BF6C(spC,sp8);
+fn_8023B0B4(&spC,&sp8); fn_8023BF70(spC,sp8);
+fn_80238448(&spC,&sp8); fn_8023BF7C(spC,sp8);
+fn_8023AD04(&spC,&sp8); fn_8023BF80(spC,sp8);
+fn_8023BF84();
 }
-
+lbl_80454C08[0] += 1;
+}
+#pragma opt_common_subs reset
 void fn_8023A5EC(void) {
     void fn_8023BFC4();
     extern s32 lbl_80454C08[];
@@ -15532,7 +15545,7 @@ void fn_80249188(void) {
     extern s32 lbl_80450E24[];
     void (*func)(s32);
     volatile s32 *p = lbl_80462198;
-    volatile Cb *cb = (volatile Cb *) &p[0x68 / 4];
+    Cb *cb = (Cb *) (lbl_80462198 + 0x68 / 4);
     s32 tmp;
 
     while (p[0x9D8 / 4] == 1) {
@@ -22326,28 +22339,28 @@ void fn_80257DA4(s32 arg0, s32 arg1) {
     s32 fn_8025A390();
     s32 fn_80259608(s32);
     s32 fn_80259860(s32, s32, s32);
-    s32 status;
-    s32 code;
 
     if (fn_8025A390() != 0) {
         fn_80257BE8(0, 0xFF03020A);
         return;
     }
-    code = 0xFF030305;
-    while (1) {
-        status = fn_80259608(arg1);
-        if (status == 0) {
-            break;
-        }
-        if ((status & 0xCC) != 0) {
-            code = 0;
-            break;
-        }
-        if (fn_80259860(arg1, 1, 4) != 4) {
-            break;
-        }
+    {
+        s32 h = arg0;
+        s32 code = 0xFF030305;
+        s32 dev = arg1;
+        s32 status;
+        do {
+            status = fn_80259608(dev);
+            if (status == 0) {
+                break;
+            }
+            if (status & 0xCC) {
+                code = 0;
+                break;
+            }
+        } while (fn_80259860(dev, 1, 4) == 4);
+        fn_80257BE8(h, code);
     }
-    fn_80257BE8(arg0, code);
 }
 
 #pragma push
