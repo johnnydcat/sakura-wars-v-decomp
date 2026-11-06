@@ -1,9 +1,11 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-static inline u32 Input_HasMask(void *input, u32 mask) {
+#pragma cplusplus on
+extern "C" { static inline bool Input_HasMask(void *input, u32 mask) {
     return (M2C_FIELD(input, u32 *, 0x84) & mask) != 0;
-}
+} }
+#pragma cplusplus reset
 typedef void ActorUpdateReturn;
 extern s8 lbl_8056FFD8;
 extern s32 lbl_8056FFE0[2];
@@ -5602,14 +5604,14 @@ extern "C" void fn_801974BC(void *arg0) {
     void fn_801CBC9C(void *, const void *);
     s32 fn_803767F0(void *, void *);
     s32 fn_80377264(void *, void *);
-    void *e;
-    u32 i;
-    void **list;
     u32 n;
-    void **list2;
-    u32 m;
-    u32 j;
+    void **list;
+    u32 i;
+    void *e;
     void *t;
+    u32 j;
+    u32 m;
+    void **list2;
     void *world;
     void *mgr;
     u8 *p;
@@ -5629,8 +5631,8 @@ extern "C" void fn_801974BC(void *arg0) {
     fn_801B8538(M2C_FIELD(arg0, s32 *, 0x4C));
     n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
     list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
-    for (i = 0; i < n; i++) {
-        e = list[i];
+    for (i = 0; i < n; list++, i++) {
+        e = *list;
         if (M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0) < 0x63) {
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u32 *, 0x454) == M2C_FIELD(e, u32 *, 0x454)) {
                 goto selected;
@@ -5668,8 +5670,8 @@ selected:
     p = mgr != NULL ? (u8 *) M2C_FIELD(mgr, void **, 0x20) + M2C_FIELD(lbl_8056FF68, s32 *, 8) * 0x17C : (u8 *) 0;
     state = p != NULL ? M2C_FIELD(p, s32 *, 0) : 0;
     if (state != 2) {
-        for (j = 0; j < m; j++) {
-            t = list2[j];
+        for (j = 0; j < m; list2++, j++) {
+            t = *list2;
             if (M2C_FIELD(arg0, void **, 0x4C) != t
                 && (M2C_FIELD(t, u32 *, 0x54) & 4)
                 && M2C_FIELD(fn_801C116C(t), u32 *, 0) <= 2) {
@@ -13173,8 +13175,7 @@ void fn_801ACBDC(void *arg0) {
    M2C_FIELD(arg0,u32 *,0xA4) |= 0x02000000;
    M2C_FIELD(arg0,u32 *,0xB0) |= 0x40;
   }
-  M2C_FIELD(arg0,s32 *,0x4DC) = flag;
-  if (flag == 0) {
+  if (!(M2C_FIELD(arg0,s32 *,0x4DC) = flag)) {
    f32 dz, dx;
    dz = pos.z - M2C_FIELD(arg0,f32 *,0xC4);
    dx = pos.x - M2C_FIELD(arg0,f32 *,0xBC);
