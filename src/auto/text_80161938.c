@@ -5467,7 +5467,7 @@ if(M2C_FIELD(arg0,s32*,0x70)>limit)M2C_FIELD(arg0,s32*,0x70)=limit;
 else if(M2C_FIELD(arg0,s32*,0x70)<-limit)M2C_FIELD(arg0,s32*,0x70)=-limit;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_80173AAC(void *arg0) {
 void fn_80170D1C(void*);
 void fn_80170FD4(void*,s32);
