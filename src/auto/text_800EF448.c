@@ -46,7 +46,7 @@ return ratio;
 }
 f64 fn_80223EB0(f64);
 extern const f32 lbl_80572EB8;
-#define ClampPos80142D94(v) ((v) < lbl_80572EB8 ? lbl_80572EB8 : (v))
+#define ClampPos80142D94(v) (lbl_80572EB8 > (v) ? lbl_80572EB8 : (v))
 #define RoundAway80142D94(v) ((v) < lbl_80572EB8 ? -(f32)fn_80223EB0(-(v)) : (f32)fn_80223EB0(v))
 static inline f32 F92E0Ratio(void *actor, f32 fallback) {
 f32 fn_80381560(s32);
