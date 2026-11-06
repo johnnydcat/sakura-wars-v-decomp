@@ -1,5 +1,8 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
+#pragma cplusplus on
+extern "C" f32 fn_80381560(s32);
+#pragma cplusplus off
 typedef struct { u32 v[8]; } Params673B4;
 extern Params673B4 lbl_803C0B18;
 extern const f32 lbl_80573194, lbl_805731A8, lbl_805731AC;
