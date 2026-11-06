@@ -29354,8 +29354,6 @@ extern "C" void fn_801285CC(void *arg0) {
 }
 #pragma cplusplus reset
 
-#pragma push
-#pragma global_optimizer off
 void *fn_80128778(void *arg0) {
 M2C_UNK fn_8018D934(void *);
 extern const s32 lbl_803BE200[];
@@ -29374,7 +29372,6 @@ M2C_FIELD(arg0,s32 *,0xA4)=-1;
 M2C_FIELD(arg0,s32 *,0xA8)=-1;
 return arg0;
 }
-#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_80128808(void *arg0) {
