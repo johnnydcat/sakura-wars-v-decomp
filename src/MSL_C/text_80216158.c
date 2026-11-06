@@ -502,6 +502,42 @@ void fn_80216268(u8 *d, u64 x) {
     }
     *(s16 *)(d + 2) = d[4] - 1;
 }
+
+#pragma push
+#pragma dont_inline off
+void fn_80216344(void *arg0,void *arg1,void *arg2) {
+decimal *out=arg0; decimal *a=arg1; decimal *b=arg2;
+u8 buffer[72]; u32 carry=0; s32 k=a->sig.length+b->sig.length-1;
+u8 *p=buffer+k+1; u8 *end=p;
+s32 j,i,n; u8 *pa,*pb; s32 len;
+out->sign=0;
+while(k>0) {
+j=b->sig.length-1;
+i=k-j-1;
+if(i<0) {i=0;j=k-1;}
+pb=b->sig.text+j;pa=a->sig.text+i;
+n=j+1;
+if(n>a->sig.length-i)n=a->sig.length-i;
+while(n-->0) carry+=*pa++ * *pb--;
+*--p=carry%10;
+carry/=10;
+k--;
+}
+out->exp=a->exp+b->exp;
+if(carry) {*--p=carry;out->exp++;}
+for(len=0;len<36 && p<end;len++,p++) out->sig.text[len]=*p;
+out->sig.length=len;
+if(p<end && *p>=5) {
+if(*p==5) {
+u8 *q;
+for(q=p+1;q<end;q++) if(*q) break;
+if(q==end && !(p[-1]&1)) return;
+}
+__dorounddecup(out,out->sig.length);
+}
+}
+#pragma pop
+
 #pragma pop
 
 void fn_802165CC(decimal *d, const char *s, s16 exp) {
