@@ -4866,6 +4866,34 @@ void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
  }
 }
 
+void *fn_802F6748(void *arg0) {
+u8 *p=M2C_FIELD(lbl_804DBFA0, u8 **, 0x7B0);
+if(!p)return 0;
+M2C_FIELD(lbl_804DBFA0, void **, 0x7B0)=M2C_FIELD(p, void **,8);
+p[0]=1;
+M2C_FIELD(p,u16 *,0x14)=(u16)((p-(lbl_804DBFA0+0x178))/124)+0x40;
+M2C_FIELD(p,void **,0x10)=arg0;
+if(!M2C_FIELD(arg0,void **,8)){
+M2C_FIELD(arg0,void **,12)=p; M2C_FIELD(arg0,void **,8)=p;
+M2C_FIELD(p,void **,8)=0; M2C_FIELD(p,void **,12)=0;
+}else{
+M2C_FIELD(p,void **,8)=0; M2C_FIELD(p,void **,12)=M2C_FIELD(arg0,void **,12);
+M2C_FIELD(M2C_FIELD(arg0,void **,12),void **,8)=p;
+M2C_FIELD(arg0,void **,12)=p;
+}
+M2C_FIELD(p,u16 *,0x3C)=0xFFFF;
+M2C_FIELD(p,u16 *,0x3A)=M2C_FIELD(p,u16 *,0x38)=0x2A0;
+p[0x59]=p[0x41]=1;
+M2C_FIELD(p,u32 *,0x5C)=M2C_FIELD(p,u32 *,0x44)=0;
+M2C_FIELD(p,u32 *,0x60)=M2C_FIELD(p,u32 *,0x48)=0;
+M2C_FIELD(p,u32 *,0x64)=M2C_FIELD(p,u32 *,0x4C)=0;
+M2C_FIELD(p,s32 *,0x68)=M2C_FIELD(p,s32 *,0x50)=-1;
+M2C_FIELD(p,s32 *,0x6C)=M2C_FIELD(p,s32 *,0x54)=-1;
+p[0x34]=0; M2C_FIELD(p,u32 *,4)=0; p[0x37]=1;
+M2C_FIELD(p,void **,0x28)=p;
+return p;
+}
+
 void *fn_802F69F8(s32 arg0,s32 arg1) {
  u8 *p; void *result=NULL;
  if((u32)arg1>=0x40U) {
@@ -4904,6 +4932,45 @@ return 0;
 #pragma optimization_level reset
 #pragma scheduling off
 void fn_802F6CB0(void *arg0,void *arg1) { if(M2C_FIELD(arg1,u8 *,6)) M2C_FIELD(arg0,BteFlowSpec *,0x58)=M2C_FIELD(arg1,BteFlowSpec *,8); }
+
+void fn_802F6CF0(void *arg0, void *arg1) {
+    void *fn_802D5BC0(s32);
+    void fn_802ED3D8(void *, u16, u16);
+    void *p;
+    void *obj;
+    u16 v;
+
+    if (M2C_FIELD(arg1, u8 *, 2) != 0) {
+        M2C_FIELD(arg0, u16 *, 0x38) = M2C_FIELD(arg1, u16 *, 4);
+        if (M2C_FIELD(arg1, u16 *, 4) > 0x69B) {
+            M2C_FIELD(arg1, u16 *, 4) = 0x69B;
+            M2C_FIELD(arg0, u16 *, 0x38) = 0x69B;
+        }
+    }
+    if (M2C_FIELD(arg1, u8 *, 6) != 0) {
+        M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(arg1, s32 *, 8);
+        M2C_FIELD(arg0, s32 *, 0x5C) = M2C_FIELD(arg1, s32 *, 0xC);
+        M2C_FIELD(arg0, s32 *, 0x60) = M2C_FIELD(arg1, s32 *, 0x10);
+        M2C_FIELD(arg0, s32 *, 0x64) = M2C_FIELD(arg1, s32 *, 0x14);
+        M2C_FIELD(arg0, s32 *, 0x68) = M2C_FIELD(arg1, s32 *, 0x18);
+        M2C_FIELD(arg0, s32 *, 0x6C) = M2C_FIELD(arg1, s32 *, 0x1C);
+    }
+    if (M2C_FIELD(arg1, u8 *, 0x20) != 0 && M2C_FIELD(arg1, u16 *, 0x22) != 0) {
+        M2C_FIELD(arg0, u16 *, 0x3C) = M2C_FIELD(arg1, u16 *, 0x22);
+        obj = M2C_FIELD(arg0, void **, 0x10);
+        if (M2C_FIELD(arg1, u16 *, 0x22) < M2C_FIELD(obj, u16 *, 0x32)) {
+            M2C_FIELD(obj, u16 *, 0x32) = M2C_FIELD(arg1, u16 *, 0x22);
+            if (M2C_FIELD(arg1, u16 *, 0x22) <= 0x4FF) {
+                v = (M2C_FIELD(arg1, u16 *, 0x22) * 8 + 3) / 5;
+                p = fn_802D5BC0(2);
+                if (p != NULL) {
+                    fn_802ED3D8(p, M2C_FIELD(obj, u16 *, 0x28), v);
+                }
+            }
+        }
+    }
+}
+
 #pragma scheduling reset
 void fn_802F6E00(void *arg0, void *arg1) {
  if(M2C_FIELD(arg1,u8*,6)) {
@@ -5227,7 +5294,7 @@ void fn_802F8C30(void) {
     u8 fn_802F10E4(s32, void *);
     void fn_802F8CAC(void *, u16, s32, u8);
     void fn_802F8D38(u16, s16);
-    void fn_802F8E3C(void);
+    void fn_802F8E3C();
     void fn_802F8F44(void);
     void fn_802F9050(void);
     void fn_802F904C(void);
@@ -6110,6 +6177,28 @@ void *fn_802FDAFC(void *arg0, u16 arg1, void *arg2) {
         x = M2C_FIELD(x, void **, 4);
     }
     return NULL;
+}
+
+void *fn_802FDBC8(void *arg0, void *arg1, void *arg2) {
+u8 fn_80302C24(void *, void *);
+void *node;
+void *record;
+u16 type;
+if (arg2 == NULL) record = M2C_FIELD(arg0, void **, 8);
+else record = M2C_FIELD(arg2, void **, 4);
+for (; record != NULL; record = M2C_FIELD(record, void **, 4)) {
+ for (node = M2C_FIELD(record, void **, 0); node != NULL; node = M2C_FIELD(node, void **, 0)) {
+ type = M2C_FIELD(node, u16 *, 4);
+ if (type == 1 && ((s32)M2C_FIELD(node,u16 *,6) >> 12) == 6) {
+ for (node = M2C_FIELD(node,void **,8); node != NULL; node = M2C_FIELD(node,void **,0)) {
+ if (((s32)M2C_FIELD(node,u16 *,6) >> 12) == 3 && fn_80302C24(arg1,node)) return record;
+ }
+ break;
+ }
+ if (type == 3 && ((s32)M2C_FIELD(node,u16 *,6) >> 12) == 3 && fn_80302C24(arg1,node)) return record;
+ }
+}
+return NULL;
 }
 
 u8 fn_802FE4E0(u8 arg0) {
