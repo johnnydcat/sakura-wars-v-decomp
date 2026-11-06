@@ -2461,7 +2461,6 @@ fn_8030C880(0);
 fn_8030C0A0(M2C_FIELD(bootInfo_80570528,void**,0x38),((lbl_804E5D00[2]<< (~__DVDLayoutFormat&2))+31)&~31,lbl_804E5D00[1]>>__DVDLayoutFormat,(void(*)(void))fn_80304850);
 }else{((void(*)(s32,s32,s32))fn_803044A0)(0x27,0,0);DVDLowRequestError(fn_80304D30);}
 }
-#pragma opt_common_subs reset
 
 #pragma push
 #pragma switch_tables on
@@ -5031,10 +5030,12 @@ char *messages;
 DVDAsyncRequest *block;
 s32 result, index;
 DVDAsyncRequest *entry;
+u8 *base;
 messages=lbl_804210D0;
-lbl_80570558=1;
 index=lbl_80570560;
-entry=(DVDAsyncRequest *)((u8 *)lbl_804E6160+(index<<5));
+base=(u8 *)lbl_804E6160;
+lbl_80570558=1;
+entry=(DVDAsyncRequest *)(base+(index<<5));
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5322,11 +5323,11 @@ s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 char *messages=lbl_804210D0;
 s32 result, next, offset, index;
 DVDAsyncRequest *block;
-u8 *requests;
+u32 requests;
 DVDAsyncRequest *entry;
-s32 active=1;
+u8 active=1;
 entry=&lbl_804E6160[lbl_80570560];
-requests=(u8 *)lbl_804E6160;
+requests=(u32)lbl_804E6160;
 index=lbl_80570560;
 lbl_80570558=active;
 offset=index<<5;
