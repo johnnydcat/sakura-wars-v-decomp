@@ -2,6 +2,22 @@
 #include "common.h"
 typedef struct EntryDBF30 { u32 id, flags; char *name; u8 data[20]; } EntryDBF30;
 typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
+f32 fn_8039DF18(f32);
+#define ANGLE_SUB_OK(t) (!(((t) & 0x80000000) == 0x80000000 && ((t) & 0x80000000) != (((t) - 0x8000) & 0x80000000)))
+#define ANGLE_ADD_OK(t) (!((((t) - 0x8000) & 0x80000000) == 0 && (((t) + 0x7FFF) & 0x80000000) != 0))
+#define ANGLE_WRAP(v, expr) \
+    v = (expr); \
+    if (v > 0x8000) { \
+        if ((v + 0x7FFF) / 0x10000 > 8) { \
+            s32 ok3 = 0, ok2 = 0, ok1 = 0; \
+            if (v >= 0x8000) ok1 = 1; \
+            if (ok1) { s32 ok = 1; if (!ANGLE_SUB_OK((u32)(expr))) ok = 0; if (ok) ok2 = 1; } \
+            if (ok2) { s32 ok = 1; if (!ANGLE_ADD_OK((u32)(expr))) ok = 0; if (ok) ok3 = 1; } \
+            if (ok3) { while (v > 0x88000) v -= 0x80000; } \
+        } \
+        while (v > 0x8000) v -= 0x10000; \
+    } \
+    while (v < -0x8000) v += 0x10000;
 
 #pragma cplusplus on
 struct ObjBase {
