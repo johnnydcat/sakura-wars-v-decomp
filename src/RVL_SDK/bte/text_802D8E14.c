@@ -1609,6 +1609,17 @@ M2C_FIELD(arg0,s8 *,11)=arg1;
 fn_802E96E8(arg0);
 }
 
+void fn_802EDDB8(void) {
+M2C_UNK memset(void *,s32,s32);
+memset(lbl_804DBA50,0,0x144);
+M2C_FIELD(lbl_804DBA50,u8 *,0xCA)=1;
+M2C_FIELD(lbl_804DBA50,u16 *,0xCC)=0x40;
+M2C_FIELD(lbl_804DBA50,u8 *,0x106)=1;
+M2C_FIELD(lbl_804DBA50,u16 *,0x108)=0x40;
+M2C_FIELD(lbl_804DBA50,void (**)(void),0x2C)=fn_802EDEE0;
+lbl_804DBA50[0x141]=0;
+}
+
 void fn_802F10B8(void) {
     M2C_UNK fn_802F1280(M2C_UNK);
     fn_802F1280(0x11);
