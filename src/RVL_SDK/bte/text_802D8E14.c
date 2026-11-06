@@ -14372,8 +14372,4 @@ void *fn_802E0E18(void *arg0) {
 #pragma dont_inline reset
 extern u8 lbl_8041A9E0[], lbl_8041A9F4[];
 extern u8 lbl_8041F494[], lbl_8041F718[];
-static inline void HidConfig_ClearReply(void *config) {
-M2C_FIELD(config,u8*,0x20)=0;
-M2C_FIELD(config,u8*,2)=0;
-M2C_FIELD(config,u16*,0)=0;
-}
+
