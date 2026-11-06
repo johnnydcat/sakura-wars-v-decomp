@@ -5,7 +5,6 @@ typedef struct ActionState8EA3C { u8 pad0[0x48]; u32 flags; } ActionState8EA3C;
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_801C2A04(s32);
-extern "C" M2C_UNK fn_8018609C(s32);
 extern "C" M2C_UNK fn_801757AC(s32);
 extern "C" void fn_801C2DEC(s32);
 extern "C" void fn_8019DFC4(s32);
