@@ -11135,7 +11135,6 @@ void fn_800B94D8(void *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
 void fn_800B9538(void *arg0) {
     M2C_UNK fn_800BB8A8(void *);
     M2C_UNK fn_800BBCE0(void *);
