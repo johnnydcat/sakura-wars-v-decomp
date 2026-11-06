@@ -151,7 +151,7 @@ typedef struct CriBackendEntryE338 { u8 *backend; s8 name[12]; } CriBackendEntry
 typedef struct CriBackendTableE338 { u8 pad[0x150]; CriBackendEntryE338 entries[32]; } CriBackendTableE338;
 #pragma push
 #pragma sdata_threshold 0
-extern s16 *lbl_804739C0, *lbl_804739C4, *lbl_804739C8, *lbl_804739CC, *lbl_804739D8, *lbl_804729F0;
+extern s16 *lbl_804739C0, *lbl_804739C4, *lbl_804739C8, *lbl_804739CC, *lbl_804739D0, *lbl_804739D4, *lbl_804739D8, *lbl_804729F0, *lbl_80472A38;
 static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
     int i;
     for (i = 0; i < cnt; i++) {
@@ -20287,7 +20287,6 @@ fn_80259608((s32)arg1);
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
 void fn_80256540(void *arg0, void **arg1) {
 s32 fn_80259608(s32);
 s32 fn_80256B2C(void*,s32*,s32*,s32*);
@@ -20296,22 +20295,26 @@ s32 bits;
 u32 acc,next;
 u32 *p;
 s32 skip,mask,run,start,delta,width,flag,total;
+s32 skip0;
 u32 *aligned,*refill;
 u32 addr,v,value,peek;
 s16 entry;
 s32 length;
+u32 code2,code3;
+s16 entry2,entry3;
+s32 err;
 flag=1;
 M2C_FIELD(*arg1,void (**)(void*,s32,s32,void*),0x18)(arg1,1,0x7fffffff,(u8*)arg0+0xD2C);
-skip=M2C_FIELD(arg0,s32*,0xD34);
 addr=M2C_FIELD(arg0,u32*,0xD2C);
+skip0=M2C_FIELD(arg0,s32*,0xD34);
 aligned=(u32*)(addr&~3);
 acc=aligned[0];
 bits=(addr-(u32)aligned)*8;
 next=aligned[1];
 acc<<=bits;
 p=aligned+2;
-bits+=skip;
-if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=skip;
+bits+=skip0;
+if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=skip0;
 for(;;){
 peek=acc>>9;if(bits>9)peek|=next>>(41-bits);
 if(peek==0)break;
@@ -20350,11 +20353,11 @@ M2C_FIELD(arg0,s32*,0xCA8)=0;M2C_FIELD(arg0,s32*,0xCAC)=0;
 M2C_FIELD(arg0,s32*,0xCF4)=0x400;M2C_FIELD(arg0,s32*,0xCF8)=0x400;M2C_FIELD(arg0,s32*,0xCF0)=0x400;
 }
 if(!(M2C_FIELD(arg0,u32*,0xCE8)&32)){
-v=acc>>27;if(bits>27)v|=next>>(59-bits);
-entry=lbl_804729F0[v];
-length=entry&255;bits+=length;
-M2C_FIELD(arg0,u32*,0xCE8)=(u32)entry>>8;
-if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=length;
+code2=acc>>27;if(bits>27)code2|=next>>(59-bits);
+entry2=lbl_804729F0[code2];
+bits+=entry2&255;
+M2C_FIELD(arg0,u32*,0xCE8)=(u32)entry2>>8;
+if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry2&255);
 }
 if(M2C_FIELD(arg0,u32*,0xCE8)&16){
 if(bits>=27){bits-=27;if(bits){acc|=next>>(5-bits);value=acc>>27;acc=next<<bits;}else{value=acc>>27;acc=next;}next=*p++;}
@@ -20364,21 +20367,21 @@ M2C_FIELD(arg0,u32*,0xC8C)=value;
 if(M2C_FIELD(arg0,u32*,0xCE8)&8){
 M2C_FIELD(arg0,u32*,0x980)=acc;M2C_FIELD(arg0,u32*,0x984)=next;
 M2C_FIELD(arg0,s32*,0x988)=bits;M2C_FIELD(arg0,u32**,0x98C)=p;
-flag=fn_80256B2C(arg0,(s32*)((u8*)arg0+0xC90),(s32*)((u8*)arg0+0xCA8),(s32*)((u8*)arg0+0xCA0));
-flag|=fn_80256B2C(arg0,(s32*)((u8*)arg0+0xC90),(s32*)((u8*)arg0+0xCAC),(s32*)((u8*)arg0+0xCA4));
+err=fn_80256B2C(arg0,(s32*)((u8*)arg0+0xC90),(s32*)((u8*)arg0+0xCA8),(s32*)((u8*)arg0+0xCA0));
+err=err|fn_80256B2C(arg0,(s32*)((u8*)arg0+0xC90),(s32*)((u8*)arg0+0xCAC),(s32*)((u8*)arg0+0xCA4));
 acc=M2C_FIELD(arg0,u32*,0x980);next=M2C_FIELD(arg0,u32*,0x984);
 bits=M2C_FIELD(arg0,s32*,0x988);p=M2C_FIELD(arg0,u32**,0x98C);
-if(flag)break;
+if(err)break;
 }else{
 M2C_FIELD(arg0,s32*,0xCA0)=0;M2C_FIELD(arg0,s32*,0xCA4)=0;
 M2C_FIELD(arg0,s32*,0xCA8)=0;M2C_FIELD(arg0,s32*,0xCAC)=0;
 }
 if(M2C_FIELD(arg0,u32*,0xCE8)&2){
-v=acc>>23;if(bits>23)v|=next>>(55-bits);
-entry=lbl_804739D8[v];
-length=entry&255;bits+=length;
-M2C_FIELD(arg0,s32*,0xCEC)=(entry<<16)&0xFFF00000;
-if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=length;
+code3=acc>>23;if(bits>23)code3|=next>>(55-bits);
+entry3=lbl_804739D8[code3];
+bits+=entry3&255;
+M2C_FIELD(arg0,s32*,0xCEC)=(entry3<<16)&0xFFF00000;
+if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry3&255);
 }else M2C_FIELD(arg0,s32*,0xCEC)=0;
 M2C_FIELD(arg0,u32*,0x980)=acc;M2C_FIELD(arg0,u32*,0x984)=next;
 M2C_FIELD(arg0,s32*,0x988)=bits;M2C_FIELD(arg0,u32**,0x98C)=p;
@@ -20420,7 +20423,6 @@ M2C_FIELD(*arg1,void (**)(void*,s32,void*),0x20)(arg1,0,(u8*)arg0+0xD2C);
 M2C_FIELD(*arg1,void (**)(void*,s32,void*),0x1C)(arg1,1,&sp8);
 fn_80259608((s32)arg1);
 }
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 #pragma global_optimizer reset
