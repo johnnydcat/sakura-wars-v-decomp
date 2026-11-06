@@ -14186,6 +14186,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
  }
  }
 }
+#pragma pop
 #pragma opt_common_subs reset
 void fn_802E7B34(s32 arg0, s32 arg1, s32 arg2) {
     void *fn_802E0E18(void *);
