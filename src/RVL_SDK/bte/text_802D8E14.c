@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct BteSyncOptions { u32 txBandwidth, rxBandwidth; u16 maxLatency, voice; u16 packetTypes; } BteSyncOptions;
 extern u8 lbl_8041EB64[];
 extern u8 lbl_8041E590[];
 s32 fn_802F1544(void *,s32,u16,s32,s32);
