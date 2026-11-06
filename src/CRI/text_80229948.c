@@ -6593,27 +6593,26 @@ s32 fn_8023B1D0(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma global_optimizer on
 void fn_8023B294(void *arg0) {
- s32 first[2],rest[2];
- s32 pointer,size,remaining,capacity,n,used;
+ CriPair first,rest;
+ s32 size,remaining,capacity,n,used;
  u32 value;
  void *stream,*vt;
  u8 *p;
  capacity=(32-M2C_FIELD(arg0,s32*,0xC))/8;
  used=M2C_FIELD(arg0,s32*,0x24);
  if(used<4) {
- size=M2C_FIELD(arg0,s32*,0x20);
- pointer=M2C_FIELD(arg0,s32*,0x1C);
- first[0]=pointer;first[1]=size;
+ first=*(CriPair*)((u8*)arg0+0x1C);
+ size=first.b;
  if(size) {
  remaining=size-used;
- rest[1]=size;
- if(size>remaining) first[1]=remaining;
- rest[1]-=first[1];
- rest[0]=rest[1]==0?0:first[0]+first[1];
+ rest.b=size;
+ if(size>remaining) first.b=remaining;
+ rest.b-=first.b;
+ rest.a=rest.b==0?0:first.a+first.b;
  stream=M2C_FIELD(arg0,void**,4);vt=*(void**)stream;
- M2C_FIELD(vt,void(**)(void*,s32,void*),0x20)(stream,0,first);
+ M2C_FIELD(vt,void(**)(void*,s32,void*),0x20)(stream,0,&first);
  stream=M2C_FIELD(arg0,void**,4);vt=*(void**)stream;
- M2C_FIELD(vt,void(**)(void*,s32,void*),0x1C)(stream,1,rest);
+ M2C_FIELD(vt,void(**)(void*,s32,void*),0x1C)(stream,1,&rest);
  }
  stream=M2C_FIELD(arg0,void**,4);vt=*(void**)stream;
  M2C_FIELD(vt,void(**)(void*,s32,s32,void*),0x18)(stream,1,M2C_FIELD(arg0,s32*,0x18),(void*)((s32)arg0+0x1C));
@@ -20184,6 +20183,7 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 mark;
     s32 size;
     s32 n;
+    s32 obj;
 
     *arg4 = 0;
     if (arg1 != 2) {
@@ -20195,11 +20195,11 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     mark = (mark << 8) | p[2];
     mark = (mark << 8) | p[3];
     if (mark != 0x1BF) {
+        mark = p[-2] << 8 | p[-1];
+        mark = (mark << 8) | p[0];
+        mark = (mark << 8) | p[1];
         p -= 2;
         q += 2;
-        mark = p[0] << 8 | p[1];
-        mark = (mark << 8) | p[2];
-        mark = (mark << 8) | p[3];
         if (mark != 0x1BF) {
             return 0;
         }
@@ -20239,10 +20239,11 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             fn_80272210(temp, (s32 *)arg0 + 0x22);
             fn_8028280C(temp);
         }
+        obj = M2C_FIELD(arg0, s32 *, 0x2670);
         M2C_FIELD(arg0, s32 *, 0x940) = M2C_FIELD(arg0, s32 *, 0xAC);
         M2C_FIELD(arg0, s32 *, 0x944) = M2C_FIELD(arg0, s32 *, 0xB0);
         M2C_FIELD(arg0, s32 *, 0x948) = M2C_FIELD(arg0, s32 *, 0xB4);
-        if (M2C_FIELD(arg0, void **, 0x2670) == 0) {
+        if (obj == 0) {
             state = 0;
         } else if (fn_80274DEC((void *)arg0) > 0) {
             state = 0;
