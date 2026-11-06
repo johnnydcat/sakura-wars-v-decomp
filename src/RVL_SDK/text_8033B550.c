@@ -936,8 +936,8 @@ void IPCInterruptHandler(s32 arg0, s32 arg1) {
                 if(req) {
                     if(M2C_FIELD(req,s32*,0x28)) --__mailboxAck_8056F810;
                     IPCWriteReg(0,(u32)req+0x80000000);
-                    ++__responses_804E7FC0[0];
                     __responses_804E7FC0[2]=(__responses_804E7FC0[2]+1)&15;
+                    ++__responses_804E7FC0[0];
                     --__mailboxAck_8056F810;
                     IPCWriteReg(1,(IPCReadReg(1)&0x30)|1);
                 }
@@ -2156,7 +2156,9 @@ void fn_8033DB60(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x4f4) = x;
     y = M2C_FIELD(arg0, f32 *, 0x4f8) + lbl_8056F83C * (s - M2C_FIELD(arg0, f32 *, 0x4f8));
     M2C_FIELD(arg0, f32 *, 0x4f8) = y;
-    if ((c - x) * (c - x) + (s - y) * (s - y) <= M2C_FIELD(arg0, f32 *, 0x540)) {
+    x = c - x;
+    y = s - y;
+    if (x * x + y * y <= M2C_FIELD(arg0, f32 *, 0x540)) {
         if (M2C_FIELD(arg0, u16 *, 0x4fc) != 0) {
             M2C_FIELD(arg0, u16 *, 0x4fc)--;
         }
@@ -8183,7 +8185,7 @@ void __OSUnhandledException(s16 type, void *context, u32 cause, u32 addr) {
     PPCHalt();
 }
 
-s32 fn_8034D230(register void *arg0, s32 arg1, register s32 *arg2) {
+s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -8192,25 +8194,27 @@ s32 fn_8034D230(register void *arg0, s32 arg1, register s32 *arg2) {
     s32 *dst;
     u32 j;
     s32 n;
+ s32 *paths;
  u32 offset;
 
-    memset(arg0, 0, 0x2000);
+    paths=arg2;
+ memset(arg0, 0, 0x2000);
     if (arg1 == 0) {
         M2C_FIELD(arg0, s32 *, 8) = 0;
     } else {
         top = (u8 *)arg0 + 0x2000;
         n = arg1;
         while (--arg1 >= 0) {
-            s = (u8 *)arg2[arg1];
+            s = (u8 *)paths[arg1];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
-            arg2[arg1] = (s32)(top - (u8 *)arg0);
+            paths[arg1] = (s32)(top - (u8 *)arg0);
         }
         offset=(u32)(top-(u8 *)arg0)&~3;
  dst=(s32 *)((u8 *)arg0+offset);
  dst-=n+1;
         for (j = 0; j < n + 1; j++) {
-            dst[j] = arg2[j];
+            dst[j] = paths[j];
         }
         dst[-1] = n;
         M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - (u8 *)arg0);
@@ -10860,7 +10864,7 @@ s32 fn_80354340(s32 arg0) {
     void *fn_803535C0(void *, s32);
     void *SelectThread(s32);
     extern volatile s32 RunQueueHint_8057077C;
-    s32 enabled, previous, effective;
+    s32 enabled, previous, effective, zero;
     s32 state;
     void *thread=(void*)arg0;
     void *next, *prev, *queue, *owner, *mutex, *head, *tail;
@@ -10888,9 +10892,10 @@ s32 fn_80354340(s32 arg0) {
             tail=M2C_FIELD(queue,void**,4);
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
+            zero=0;
             M2C_FIELD(thread,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,void**,0x2E0)=0;
+            M2C_FIELD(thread,void**,0x2E0)=(void*)zero;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -11724,14 +11729,12 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
 
 s32 __OSReadStateFlags(void *arg0) {
     M2C_UNK memcpy(void *,void *,s32);
-    M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
     extern u32 lbl_804EF020[8];
+    M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
     extern char lbl_804353A8[];
     u8 file[0x8C];
+    unsigned sum;
     u32 result;
-    u32 sum;
-    s32 i;
-    u32 *p;
     if(fn_80347CF0((s32)lbl_804353A8,file,1)==0) {
         result=fn_803471C0((s32 *)file,(s32)lbl_804EF020,0x20);
         fn_80347F90(file);
@@ -11744,9 +11747,12 @@ s32 __OSReadStateFlags(void *arg0) {
         memset(arg0,0,0x20);
         return 0;
     }
-    sum=0;
-    p=lbl_804EF020+1;
-    for(i=0;i<7;i++) sum+=*p++;
+    sum=lbl_804EF020[1]+lbl_804EF020[2];
+    sum+=lbl_804EF020[5];
+    sum+=lbl_804EF020[3];
+    sum+=lbl_804EF020[4];
+    sum+=lbl_804EF020[7];
+    sum+=lbl_804EF020[6];
     if(lbl_804EF020[0]!=sum) {
         memset(arg0,0,0x20);
         return 0;
@@ -12717,7 +12723,6 @@ void fn_80357DC0(u32 arg0) {
  u16 *first;
  u16 *last;
  u16 *p;
- u32 byteOffset;
  u16 v;
  u32 i;
  if(arg0<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0) {
@@ -12727,20 +12732,19 @@ void fn_80357DC0(u32 arg0) {
  item=(u16*)(base+offset);
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
+ p=item;
  size=item[1]-item[0]+2;
  end=*last;
- p=item;
- memmove(item,++p,item[0]-(offset+2));
+ memmove(item,(u8*)p+2,item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
  }
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
  for(i=0;i<lbl_80570814;i++) {
- byteOffset=(-i)<<1;
- v=*(u16*)((u8*)ids+byteOffset);
+ v=ids[-i];
  if(v>=offset) {
- if(v>offset) *(u16*)((u8*)ids+byteOffset)=v-2; else *(u16*)((u8*)ids+byteOffset)=0;
+ if(v>offset) ids[-i]=v-2; else ids[-i]=0;
  }
  }
  ItemRestSize_8057080C+=size;
@@ -13657,7 +13661,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     SiPacket *packet;
     s32 enabled;
     s64 now;
-    s64 fire;
+
 
     packet = &Packet_804F72E0[chan];
     enabled = OSDisableInterrupts();
@@ -13667,13 +13671,12 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     }
     now = __OSGetSystemTime();
     if (delay == 0) {
-        fire = now;
+        delay = now;
     } else {
-        fire = ((s64 *) ((u8 *) Packet_804F72E0 + 0x80))[chan] + delay;
+        delay = ((s64 *) ((u8 *) Packet_804F72E0 + 0x80))[chan] + delay;
     }
-    if (now < fire) {
-        delay = fire - now;
-        OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay, fn_80359D50);
+    if (now < delay) {
+        OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay - now, fn_80359D50);
     } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)) {
         OSRestoreInterrupts(enabled);
         return 1;
@@ -13684,7 +13687,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     packet->input = input;
     packet->inputBytes = inputBytes;
     packet->callback = callback;
-    *(s64 *) packet->pad18 = fire;
+    *(s64 *) packet->pad18 = delay;
     OSRestoreInterrupts(enabled);
     return 1;
 }
