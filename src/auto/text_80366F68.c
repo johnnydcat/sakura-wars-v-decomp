@@ -1599,11 +1599,11 @@ void fn_8036989C(void) {
 #pragma global_optimizer off
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
-extern const u8 lbl_803D8D38[48]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-const u8 *colors=lbl_803D8D38;
+extern const f32 lbl_803D8D38[3][4]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
+const f32 (*colors)[4]=lbl_803D8D38;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,colors);fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,colors[0]);fn_80369B04((s32)arg0,(s32)colors[1]);fn_80369B1C((s32)arg0,(s32)colors[2]);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma global_optimizer reset
 void fn_80369938(void *arg0, const f32 *arg1, const f32 *arg2) {
@@ -6447,13 +6447,15 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     f32 x;
     f32 y;
     f32 z;
+    f32 t;
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
+    t = sp8[0];
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (sp8[0] * farg0) + x;
+    out[0] = (t * farg0) + x;
     out[1] = (sp8[1] * farg0) + y;
     out[2] = (sp8[2] * farg0) + z;
 }
@@ -6752,14 +6754,21 @@ void fn_8037264C(void) {
 
 #pragma opt_common_subs off
 s32 fn_80372650(const s32 *arg0) {
-s32 fn_8039AA1C(s32 *);
-s32 sp8[6];
-u32 size;
-sp8[0]=arg0[9];sp8[1]=arg0[13];sp8[2]=arg0[11];sp8[3]=arg0[6];sp8[4]=arg0[7];sp8[5]=arg0[8];
-size=(fn_8039AA1C(sp8)+0x3f)&~0x3f;
-M2C_FIELD(lbl_8050D7E0,u32*,0xc0)=size;
-size+=arg0[12];
-return size+((arg0[15]+0x3f)&~0x3f);
+    s32 fn_8039AA1C(s32 *);
+    extern u8 lbl_8050D7E0[208];
+    s32 sp8[6];
+    s32 size;
+
+    sp8[0] = arg0[0x24 / 4];
+    sp8[1] = arg0[0x34 / 4];
+    sp8[2] = arg0[0x2C / 4];
+    sp8[3] = arg0[0x18 / 4];
+    sp8[4] = arg0[0x1C / 4];
+    sp8[5] = arg0[0x20 / 4];
+    M2C_FIELD(lbl_8050D7E0, s32 *, 0xC0) = size = (fn_8039AA1C(sp8) + 0x3F) & ~0x3F;
+    size += arg0[0x30 / 4];
+    size += (arg0[0x3C / 4] + 0x3F) & ~0x3F;
+    return size;
 }
 #pragma opt_common_subs reset
 s32 fn_803726DC(void *arg0,s32 arg1) {
@@ -14875,7 +14884,7 @@ extern "C" void fn_80382704(void *arg0) {
  extern s32 lbl_80570AAC;
  if (((Stream *)(lbl_80570AAC + 0x8C))->open(-1) != 0) {
  if (M2C_FIELD(arg0,s32 *,0x68)&8) {
- ((Flags68 *)arg0)->unk68_28 = 0;
+ M2C_FIELD(arg0,s32 *,0x68) &= ~8;
  ((Stream *)((u8*)arg0+0x6C))->close();
  }
  ((Stream *)(lbl_80570AAC+0x8C))->close();
@@ -16263,4 +16272,4 @@ void fn_803865B8(void) {
     M2C_FIELD(lbl_8056D580, s32 *, 0x2C) = lbl_8056EAF0[5];
     lbl_8056D570[0] = lbl_8056D580;
 }
-
+typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
