@@ -222,7 +222,7 @@ fn_8039F0F0(lbl_805719AC,lbl_805719A8,lbl_803E92A0,M2C_FIELD(arg0,s32 *,0x54));
 fn_80360EA0();fn_800AEDE4(state,-1);
 }
 }
-extern "C" void fn_80083740(void *, s32, s32);
+extern "C" s32 fn_80083740(void *, s32, s32);
 extern "C" void fn_800179FC(void *,char *,...);
 extern "C" void *fn_80079A30(void *,s32);
 extern "C" void *fn_80079A64(void *,void *,s32);
@@ -230,7 +230,7 @@ extern "C" void *fn_8007F9D4(void *,s32);
 extern "C" void *fn_8007FA0C(void *,void *,s32);
 extern "C" s32 fn_80083A9C(s32,s32,void **);
 #pragma use_lmw_stmw on
-void fn_80083740(void *arg0, s32 arg1, s32 arg2) {
+s32 fn_80083740(void *arg0, s32 arg1, s32 arg2) {
 void fn_800179FC(void *,char *,...);
 void *fn_80079A30(void *,s32);
 void *fn_80079A64(void *,void *,s32);
@@ -269,7 +269,7 @@ p++;
 }
 }
 items[count]=0;
-fn_80083A9C(arg1,arg2,items);
+return fn_80083A9C(arg1,arg2,items);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
