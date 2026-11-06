@@ -2650,7 +2650,7 @@ void fn_802C9340(s32 arg0,u8 *arg1,u8 *arg2) {
  u8 *strings=(u8*)lbl_804178C0;s32 index=(u8)arg0*4;u8 *p=*(u8**)((u8*)lbl_804A6CD0+index);s32 level;u8 *q;u8 id;u8 status;s32 error;
  level=OSDisableInterrupts();fn_802CC980((s32)(strings+0x520));
  q=*(u8**)((u8*)lbl_804A6CD0+index);memcpy(arg2,q+(q[0x8C8]==0)*0x60+0xA0,0x60);
- M2C_FIELD(arg2,u16*,0)=(((arg1[1]&~0xFF00)|((arg1[2]<<8)&0xFF00))&0x9F1F)|(M2C_FIELD(arg2,u16*,0)&0x6000);
+ M2C_FIELD(arg2,u16*,0)=(((arg1[2]<<8)|arg1[1])&0x9F1F)|(M2C_FIELD(arg2,u16*,0)&0x6000);
  if(arg2[0x28]!=p[0x8C1]){arg2[0x28]=p[0x8C1];M2C_FIELD(arg2,s8*,0x29)=-4;}
  status=arg1[4];id=arg1[3];error=(status==0)?0:-3;
  fn_802CC980((s32)(strings+0x530),id,status);
@@ -2882,7 +2882,7 @@ s32 fn_802CCB00(void) {
  u8 *dev;
  u8 state;
  u8 *loopbase;
- s32 offset;
+ u32 offset;
  s32 i;
  s32 level;
  level=OSDisableInterrupts();
@@ -3440,7 +3440,7 @@ s64 OSGetTime(void);
 void fn_8034B030(void *,s64,s64,void (*)(void));
 
  u8 *base=lbl_804AA480;
- s32 result=0; s8 state; s32 level; s32 busy;
+ s32 result=0; u32 state; s32 level; s32 busy;
  level=OSDisableInterrupts(); state=*(s8*)(base+0x708); OSRestoreInterrupts(level);
  if ((u32)state==3) {
  level=OSDisableInterrupts();
