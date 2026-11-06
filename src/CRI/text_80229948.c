@@ -9158,15 +9158,15 @@ s32 fn_80241620(void *arg0, s32 arg1) {
     case 0xC8:
         return 0;
     case 0xC9:
-        return fn_802415C0(arg0);
+        return CriGetRuntimeValue_802415C0(arg0);
     case 0xCA:
         return 0;
     case 0xCB:
-        return fn_80240CB8((u8 *) arg0);
+        return CriParseHex_80240CB8((u8 *) arg0);
     case 0xCC:
         return 0;
     case 0xCD:
-        return fn_80240CB8((u8 *) arg0);
+        return CriParseHex_80240CB8((u8 *) arg0);
     case 0x12B:
         return 0;
     case 0x12C:
@@ -30496,6 +30496,32 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
+
+static inline s32 IsoNameEq_8028A7F0(s8 *a, s8 *b, s32 n) {
+    s8 c1, c2;
+    for (; n > 0; n--) {
+        c1 = *a;
+        if (c1 != 0) {
+            a++;
+            if ((u8)(c1 - 'a') <= 25) {
+                c1 -= 0x20;
+            }
+            c2 = *b++;
+            if ((u8)(c2 - 'a') <= 25) {
+                c2 -= 0x20;
+            }
+            if (c1 != c2) {
+                return 0;
+            }
+        } else {
+            if (*b == 0) {
+                return 1;
+            }
+            return 0;
+        }
+    }
+    return 1;
+}
 
 s32 fn_8028A7C8(s32 arg0, s32 arg1, void *arg2) {
     s32 fn_8028A560(s32, s32, void *);
