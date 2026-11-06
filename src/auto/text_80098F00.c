@@ -1,5 +1,8 @@
 /* Functions from 0x80098F00 to 0x800A253C, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ScriptProperty { void *str; s32 value,type; } ScriptProperty;
+extern const u8 lbl_80571B80[8];
+extern const s32 lbl_80575CA0[2];
 extern void *memset(void *, int, unsigned long);
 #pragma function_align 4
 typedef struct Entry8009BC { s32 key0, key4; void *obj; u8 padC[8]; struct Entry8009BC *next; } Entry8009BC;
