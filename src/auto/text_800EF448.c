@@ -1,6 +1,12 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+#pragma cplusplus on
+extern "C" M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
+extern "C" f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
+extern "C" M2C_UNK fn_801AF97C(void *,s32);
+extern "C" f32 fn_8039E128(f32);
+#pragma cplusplus reset
 static inline s32 ActorHasFlags255DC(void *actor, u32 flags) { return (M2C_FIELD(actor,u32 *,0xAC) & flags) != 0; }
 static inline f32 ActorRatio40024(void *actor, f32 fallback) {
 f32 fn_80381560(s32);
@@ -31793,6 +31799,8 @@ s32 fn_801361F0(void *arg0) {
  return result;
 }
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_80136CB0(void *arg0, f32 *out, f32 *in) {
  M2C_UNK fn_801C8D28(void*);s32 fn_801CC084(s32);s32 fn_803767F0(void*,s32);
  M2C_UNK fn_803787CC(void*,void*,void*);
@@ -31807,7 +31815,8 @@ s32 fn_80136CB0(void *arg0, f32 *out, f32 *in) {
  void *row,*other; void **list;
  u32 count,i;
  s32 type,slot;
- out[0]=in[0];out[1]=in[1];out[2]=in[2];out[3]=in[3];
+ f32 x,y,z,w;
+ x=in[0];y=in[1];z=in[2];w=in[3];out[0]=x;out[1]=y;out[2]=z;out[3]=w;
  if(M2C_FIELD(actor,s32*,0x4d8)==1){
  row=(u8*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+kind*0x17c;
  fn_803787CC(&origin,in,(u8*)row+0x70);
@@ -31837,7 +31846,7 @@ s32 fn_80136CB0(void *arg0, f32 *out, f32 *in) {
  }
  return 1;
 }
-
+#pragma pop
 s32 fn_80137004(void *arg0) {
     s32 fn_80136CB0(void *, f32 *, f32 *);
     f32 fn_80381588(u32);
@@ -36853,7 +36862,7 @@ M2C_FIELD(p,u32 *,4) &= ~0xC0000;
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8014342C(void *map,s16 *outX,s16 *outY,s32 centerX,s16 centerY,s16 width,s16 height,u32 mask,u32 flags) {
+s32 fn_8014342C(void *map,s16 *outX,s16 *outY,s16 centerX,s16 centerY,s16 width,s16 height,u32 mask,u32 flags) {
 void fn_80143340(void *);
 s32 fn_80142D30(void *,s16,s32);
 s16 mapWidth,mapHeight;
@@ -36868,7 +36877,7 @@ fn_80143340(map);
 wrap=M2C_FIELD(map,s32*,0x7C);
 mapWidth=M2C_FIELD(map,s16*,0x78);
 mapHeight=M2C_FIELD(map,s16*,0x7A);
-centerX=(s16)(centerX-(s16)((width-1)/2));
+centerX-=(s16)((width-1)/2);
 centerY-=(s16)((height-1)/2);
 if(!wrap && centerX<0)centerX=0;
 if(centerY<0)centerY=0;
