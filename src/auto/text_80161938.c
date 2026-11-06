@@ -127,18 +127,8 @@ static inline s32 WrapAngle801746AC(s32 d) {
     }
     return r;
 }
-typedef struct InitPair { s32 a, b; } __attribute__((aligned(8))) InitPair;
+typedef struct InitPair { s32 a, b; } InitPair;
 typedef struct InitOwner { u8 pad[0x7C0]; InitPair pairs[53]; } InitOwner;
-#pragma cplusplus on
-struct InitPairs68DAC { InitPair pairs[53]; };
-void *operator new(unsigned long, void *p) { return p; }
-class Ctor68DAC {
-public:
-    u8 pad[0x7C0];
-    InitPair pairs[53];
-    Ctor68DAC();
-};
-#pragma cplusplus reset
 #pragma function_align 4
 
 typedef struct YsasObj {
@@ -3621,6 +3611,7 @@ void fn_80168DA4(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *fn_80168DAC(void *);
 #pragma cplusplus off
+#pragma opt_propagation off
 void *fn_80168DAC(void *arg0) {
 void fn_801CD6E4(void *);
 extern s32 lbl_80403580[];
@@ -3643,6 +3634,8 @@ M2C_FIELD(arg0,s32*,0xB7C)=0;
 M2C_FIELD(arg0,s32*,0xB80)=0;
 return arg0;
 }
+#pragma opt_propagation reset
+#pragma cplusplus off
 void *fn_80168EF4(void *arg0, s32 arg1) {
     M2C_UNK fn_801CD74C(void *, s32);
     M2C_UNK fn_8000D810(void *);
