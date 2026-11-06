@@ -2864,14 +2864,14 @@ void fn_802CA070(s32 arg0, void **arg1, u8 arg2, void *arg3, s32 len) {
 u8 *data=arg3;
 M2C_FIELD(*arg1,u8*,64)=data[0];
 M2C_FIELD(*arg1,u16*,54)=(u16)(data[1]<<2) | (data[6] >> 6);
-M2C_FIELD(*arg1,u16*,56)=((data[2]*4)&0xFFFC) | ((u16)(data[6] >> 4)&3);
-M2C_FIELD(*arg1,u16*,58)=((data[3]*4)&0xFFFC) | ((u16)(data[6] >> 2)&3);
+M2C_FIELD(*arg1,u16*,56)=((data[2]*4)&0xFFFC) | ((u8)(data[6] >> 4)&3);
+M2C_FIELD(*arg1,u16*,58)=((data[3]*4)&0xFFFC) | ((u8)(data[6] >> 2)&3);
 M2C_FIELD(*arg1,u16*,60)=((data[4]*4)&0xFFFC) | ((data[6] >> 0)&3);
 M2C_FIELD(*arg1,u16*,62)=(u16)(data[5]<<2) | (data[7] >> 6);
 M2C_FIELD(*arg1,u8*,52)=data[8];
 M2C_FIELD(*arg1,u16*,42)=(u16)(data[9]<<2) | (data[14] >> 6);
-M2C_FIELD(*arg1,u16*,44)=((data[10]*4)&0xFFFC) | ((u16)(data[14] >> 4)&3);
-M2C_FIELD(*arg1,u16*,46)=((data[11]*4)&0xFFFC) | ((u16)(data[14] >> 2)&3);
+M2C_FIELD(*arg1,u16*,44)=((data[10]*4)&0xFFFC) | ((u8)(data[14] >> 4)&3);
+M2C_FIELD(*arg1,u16*,46)=((data[11]*4)&0xFFFC) | ((u8)(data[14] >> 2)&3);
 M2C_FIELD(*arg1,u16*,48)=((data[12]*4)&0xFFFC) | ((data[14] >> 0)&3);
 M2C_FIELD(*arg1,u16*,50)=(u16)(data[13]<<2) | (data[15] >> 6);
 M2C_FIELD(*arg1,u16*,0x42)=((u16)(data[7]<<4)&0xF3F0)|((u16)(data[15]>>2)&15);
@@ -4778,6 +4778,7 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
  return 1;
 }
 
+u32 fn_802D4020(void *,u32,u8 *,u32);
 u32 fn_802D4020(void *arg0, u32 arg1, u8 *arg2, u32 arg3) {
     u8 *tab = M2C_FIELD(arg0, u8 **, 4);
     u8 *base = M2C_FIELD(arg0, u8 **, 0x10);
@@ -4788,7 +4789,11 @@ u32 fn_802D4020(void *arg0, u32 arg1, u8 *arg2, u32 arg3) {
     if (arg1 == 0) return 0;
     e = tab + arg1 * 12;
     p = (s8 *)(base + (M2C_FIELD(e, u32 *, 0) & 0xFFFFFF));
-    r = M2C_FIELD(e, u32 *, 4) ? fn_802D4020(arg0, M2C_FIELD(e, u32 *, 4), arg2, arg3) : 0;
+    if (M2C_FIELD(e, u32 *, 4) != 0) {
+        r = fn_802D4020(arg0, M2C_FIELD(e, u32 *, 4), arg2, arg3);
+    } else {
+        r = 0;
+    }
     if (r != arg3) {
         arg2[r] = '/';
         for (i = r + 1; i < arg3 && *p != 0; i++) {
@@ -5217,6 +5222,8 @@ fn_802D71A0();return 0;
 #pragma opt_common_subs off
 }
 void *fn_802D5BC0(u32 arg0) {
+#pragma global_optimizer reset
+#pragma opt_common_subs off
 void fn_802D71D0(void);
 void fn_802D71A0(void);
 s32 fn_802D7190(void);
