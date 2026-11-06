@@ -191,7 +191,7 @@ extern "C" f32 fn_802B3280(void *arg0) {
 #pragma cplusplus reset
 f32 fn_802B32E0(void *arg0) {
 #pragma cplusplus on
-    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, Font802B6110 **, 0x48)->v1();
+    return M2C_FIELD(arg0, f32 *, 0x28) * (f32) M2C_FIELD(arg0, Font802B6110 **, 0x48)->v3();
 #pragma cplusplus reset
 }
 
