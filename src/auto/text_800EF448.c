@@ -492,31 +492,26 @@ static inline s32 GetFieldA8(void) {
 }
 #pragma cplusplus reset
 
-static inline void ClearField248BitsInner(s32 mask, s32 cur, void *p) {
+static inline void ClearField248Bits(s32 mask) {
+    extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     s32 flag;
     s32 neg;
     s32 sum;
-
-    flag = lbl_8056FF6C;
-    neg = -mask;
-    if (flag == 0) {
-        sum = neg + cur;
-        if (flag == 0) {
-            M2C_FIELD(p, s32 *, 0x248) = sum;
-        }
-    }
-}
-
-static inline void ClearField248Bits(s32 mask) {
-    extern void *lbl_8056FF68;
     s32 cur;
     void *p;
 
     p = lbl_8056FF68;
     cur = M2C_FIELD(p, s32 *, 0x248);
     if (cur & mask) {
-        ClearField248BitsInner(mask, cur, p);
+        flag = lbl_8056FF6C;
+        neg = -mask;
+        if (flag == 0) {
+            sum = neg + cur;
+            if (flag == 0) {
+                M2C_FIELD(p, s32 *, 0x248) = sum;
+            }
+        }
     }
 }
 
