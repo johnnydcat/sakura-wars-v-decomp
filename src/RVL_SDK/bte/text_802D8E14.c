@@ -794,7 +794,7 @@ fn_802D8EF8((s32)fn_802DB4AC);
 #pragma push
 #pragma dont_inline on
 void fn_802D96B4(void) {
-extern const u8 lbl_805753D0[8]; void fn_802F1B90(const void*,u16); M2C_UNK fn_802E2BAC(u8,M2C_UNK,M2C_UNK); M2C_UNK fn_802E3028(u8,M2C_UNK,M2C_UNK); void fn_802DBF14(void);u16 fn_802DFBEC(void);void fn_802DB2D4(void);void fn_802D9764(void);
+extern const u8 lbl_805753D0[8]; M2C_UNK fn_802E2BAC(u8,M2C_UNK,M2C_UNK); M2C_UNK fn_802E3028(u8,M2C_UNK,M2C_UNK); void fn_802DBF14(void);u16 fn_802DFBEC(void);void fn_802DB2D4(void);void fn_802D9764(void);
 u8 *timer;
 fn_802F1B90(lbl_805753D0,0);fn_802D9310();fn_802E2BAC(0,0,0);fn_802E3028(0,0,0);fn_802DBF14();
 if(fn_802DFBEC()==0) { timer=lbl_804D8B74+0x74; M2C_FIELD(timer,void(**)(void),8)=fn_802DB2D4;fn_802D92DC((s32)timer,0,1000); }
