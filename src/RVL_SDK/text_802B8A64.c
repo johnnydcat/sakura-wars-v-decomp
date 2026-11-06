@@ -2481,7 +2481,7 @@ void fn_802CD420(s32 arg0) {
 void fn_802CE0E0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CD5F0();
-    extern u8 lbl_804AB3E0[4096];
+    extern u8 lbl_804AB3E0[];
 
     fn_8034C680(arg0, arg1, 0, 0, fn_802CD5F0, lbl_804AB3E0 + 0x1000);
 }
@@ -2523,7 +2523,7 @@ s32 fn_802CE160(void) {
 void fn_802CE760(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CE410();
-    extern u8 lbl_804AB3E0[4096];
+    extern u8 lbl_804AB3E0[];
 
     fn_8034C680(arg0, arg1, 0, 0, fn_802CE410, lbl_804AB3E0 + 0x1000);
 }
@@ -2531,7 +2531,7 @@ void fn_802CE760(s32 arg0, s32 arg1) {
 void fn_802CE9E0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CE890();
-    extern u8 lbl_804AB3E0[4096];
+    extern u8 lbl_804AB3E0[];
 
     fn_8034C680(arg0, arg1, 0, 0, fn_802CE890, lbl_804AB3E0 + 0x1000);
 }
@@ -2597,7 +2597,7 @@ void fn_802CF120(void) {
 void fn_802CF790(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CF670();
-    extern u8 lbl_804AB3E0[4096];
+    extern u8 lbl_804AB3E0[];
 
     fn_8034C680(arg0, arg1, 0, 0, fn_802CF670, lbl_804AB3E0 + 0x1000);
 }
@@ -2631,7 +2631,7 @@ case 3:fn_8034B0C0(state+0x710);fn_802DB968();break;
 void fn_802CF8C0(s32 arg0, s32 arg1) {
     M2C_UNK fn_8034C680(s32, s32, M2C_UNK, M2C_UNK, void (*)(), void *);
     void fn_802CF800();
-    extern u8 lbl_804AB3E0[4096];
+    extern u8 lbl_804AB3E0[];
 
     fn_8034C680(arg0, arg1, 0, 0, fn_802CF800, lbl_804AB3E0 + 0x1000);
 }
