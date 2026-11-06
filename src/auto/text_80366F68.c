@@ -520,6 +520,13 @@ struct DrawObj : ObjBase {
     virtual void slot0();
     virtual void draw(s32);
 };
+struct ObjVt18 : ObjBase {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+};
 extern "C" s32 fn_8037C364(void *arg0);
 extern "C" void fn_8037D0E8(s32, s32);
 extern "C" void *fn_8000D760(s32);
@@ -8273,13 +8280,11 @@ s32 fn_80375A10(void) {
     return 1;
 }
 
-void fn_80375A18(void *arg0) {
-    void (**vt)();
-
-    vt = M2C_FIELD(arg0, void (***)(), 0x10);
-    vt[6](arg0);
+#pragma cplusplus on
+extern "C" void fn_80375A18(Obj *arg0) {
+    arg0->slot6();
 }
-
+#pragma cplusplus reset
 void fn_80375A28(void *arg0) {
     (*(void (**)(void *))((char *) M2C_FIELD(arg0, void **, 0x10) + 0x28))(arg0);
 }
@@ -9444,7 +9449,7 @@ M2C_UNK fn_803A1010(void *,void *);
             M2C_FIELD(var_r21,f32 *,0x18) = temp_f29;
         }
         var_r20 += 1;
-        var_r21 += 8;
+        var_r21 = (f32 *)((u8 *)var_r21 + 32);
     } while (var_r20 < 3);
     if (fn_80377A4C(&ray[0], &plane[0], &points[0]) < lbl_805757BC) {
         if (lbl_805757B0 != ray[4]) {
@@ -9482,7 +9487,7 @@ block_25:
             temp_f30 = lbl_805757C0;
             var_r30 = 0;
             temp_f29 = lbl_805757B4;
-            for (; var_r30 < var_r31; var_r30++, var_r25 += 4) {
+            for (; var_r30 < var_r31; var_r25 = (f32 *)((u8 *)var_r25 + 16), var_r30++) {
                 var_r24 = &edges[0][0];
                 var_r21_2 = arg1;
                 var_r22 = var_r24;
@@ -13254,7 +13259,7 @@ s32 fn_8037FF10(s32 arg0) {
  extern u8 lbl_805106A0[],lbl_803DA708[];
  extern const f32 lbl_80575830,lbl_80575834;
  f32 y,x;
- s32 all,linked,i,off,samples,index,result;
+ s32 result,linked,all,index,samples,off,i;
  void *node;
  u8 *src,*dst;
  switch(M2C_FIELD(arg0,s32*,0x480)){
