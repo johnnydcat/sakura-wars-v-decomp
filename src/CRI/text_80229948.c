@@ -10784,7 +10784,6 @@ u8 *fn_8023ED88(void) {
     return lbl_80411EE8;
 }
 #pragma pop
-#pragma push
 #pragma global_optimizer off
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
