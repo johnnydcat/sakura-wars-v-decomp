@@ -314,7 +314,7 @@ extern "C" s32 __OSSetInterruptHandler(s32, s32);
 extern "C" M2C_UNK SISetSamplingRate(s32);
 extern "C" M2C_UNK __OSUnmaskInterrupts(s32);
 extern "C" M2C_UNK SIGetType(s32);
-extern "C" void SIInterruptHandler();
+extern "C" void SIInterruptHandler(s32, s32);
 extern "C" s32 Si_80435820[];
 extern "C" const char *__SIVersion;
 #pragma cplusplus reset
@@ -11442,6 +11442,63 @@ void fn_8035AE60(void **arg0) {
     *arg0 = lbl_804F9A00 + (lbl_8057084C * 0x480);
 }
 
+#pragma global_optimizer reset
+#pragma dont_inline on
+void fn_8035AE80(void) {
+extern s32 lbl_80570880,lbl_8057087C,lbl_80570878,lbl_80570874,lbl_80570870,lbl_8057086C,lbl_80570850,lbl_8057084C,lbl_80570848;
+extern u8 lbl_8057088C,lbl_80570888,lbl_80570884;
+M2C_UNK DCFlushRange(void*,s32);
+M2C_UNK DCFlushRangeNoSync(void*,u32);
+
+void DCInvalidateRange(void*,u32);
+M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
+s32 first=lbl_80570850*0x600;
+s32 second=lbl_8057084C*0x600;
+lbl_80570868=lbl_804F7600+first;
+lbl_80570860=lbl_804F8800+first;
+lbl_80570864=lbl_804F7600+second;
+lbl_8057085C=lbl_804F8800+second;
+lbl_80570858=lbl_804F9A00+lbl_80570850*0x480;
+lbl_80570854=lbl_804F9A00+lbl_8057084C*0x480;
+if(lbl_80570880) {if((u32)lbl_805708A8==2) {void *channels[4];u8 *p=lbl_804F7600+0+lbl_80570848*1536;
+channels[0]=p+0;
+channels[1]=p+384;
+channels[2]=p+768;
+channels[3]=p+1152;
+DCInvalidateRange(p,1536);
+((void(*)(void**,s32))lbl_80570880)(channels,lbl_80570874);
+DCFlushRangeNoSync(channels[0],1536);} else {void *channels[3];u8 *p=lbl_804F7600+0+lbl_80570848*1536;
+channels[0]=p+0;
+channels[1]=p+384;
+channels[2]=p+768;
+DCInvalidateRange(p,1152);
+((void(*)(void**,s32))lbl_80570880)(channels,lbl_80570874);
+DCFlushRangeNoSync(channels[0],1152);}} else if((&lbl_8057088C)[lbl_80570848]) {u8 *p=lbl_804F7600+0+lbl_80570848*1536;memset(p,0,1536);DCFlushRange(p,1536);(&lbl_8057088C)[lbl_80570848]=0;}
+if(lbl_8057087C) {if((u32)lbl_805708A8==2) {void *channels[4];u8 *p=lbl_804F8800+lbl_80570848*1536;
+channels[0]=p+0;
+channels[1]=p+384;
+channels[2]=p+768;
+channels[3]=p+1152;
+DCInvalidateRange(p,1536);
+((void(*)(void**,s32))lbl_8057087C)(channels,lbl_80570870);
+DCFlushRangeNoSync(channels[0],1536);} else {void *channels[3];u8 *p=lbl_804F8800+lbl_80570848*1536;
+channels[0]=p+0;
+channels[1]=p+384;
+channels[2]=p+768;
+DCInvalidateRange(p,1152);
+((void(*)(void**,s32))lbl_8057087C)(channels,lbl_80570870);
+DCFlushRangeNoSync(channels[0],1152);}} else if((&lbl_80570888)[lbl_80570848]) {u8 *p=lbl_804F8800+lbl_80570848*1536;memset(p,0,1536);DCFlushRange(p,1536);(&lbl_80570888)[lbl_80570848]=0;}
+if(lbl_80570878 && (u32)lbl_805708A8!=2) {void *channels[3];u8 *p=lbl_804F9A00+lbl_80570848*1152;
+channels[0]=p+0;
+channels[1]=p+384;
+channels[2]=p+768;
+DCInvalidateRange(p,1152);
+((void(*)(void**,s32))lbl_80570878)(channels,lbl_8057086C);
+DCFlushRangeNoSync(channels[0],1152);} else if(!lbl_80570878 && (&lbl_80570884)[lbl_80570848]) {u8 *p=lbl_804F9A00+lbl_80570848*1152;memset(p,0,1152);DCFlushRange(p,1152);(&lbl_80570884)[lbl_80570848]=0;}
+lbl_80570850=((u32)lbl_80570850+1)%3;
+lbl_8057084C=((u32)lbl_8057084C+1)%3;
+lbl_80570848=((u32)lbl_80570848+1)%3;
+}
 void fn_8035B230(s32 arg0, s32 arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
