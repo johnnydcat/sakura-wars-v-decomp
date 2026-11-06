@@ -8268,50 +8268,50 @@ void fn_800FC24C(void *arg0) {
     u32 n;
 
     fn_803ABC68(arg0);
-    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x40000000)
-        && M2C_FIELD(lbl_8056FFBC, u32 *, 0x68) == (u32)arg0
-        && M2C_FIELD(arg0, s32 *, 0x3F8) == 9
-        && M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x4D0) == 0) {
-            if (fn_801B4334((s32)arg0, 0x28) == 0) {
-                if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
-                    var_r4 = 0;
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000)
+        || M2C_FIELD(lbl_8056FFBC, u32 *, 0x68) != (u32)arg0
+        || M2C_FIELD(arg0, s32 *, 0x3F8) != 9
+        || M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0) == 0
+        || M2C_FIELD(arg0, s32 *, 0x4D0) != 0) return;
+    {
+        if (fn_801B4334((s32)arg0, 0x28) == 0) {
+            if (M2C_FIELD(arg0, void **, 0x21C) == NULL) {
+                var_r4 = 0;
+            } else {
+                n = fn_801B2D10(arg0, 0x28);
+                temp_r5 = M2C_FIELD(arg0, void **, 0x21C);
+                if (n >= M2C_FIELD(M2C_FIELD(temp_r5, void **, 0x18), u32 *, 8)) {
+                    var_r3 = NULL;
                 } else {
-                    n = fn_801B2D10(arg0, 0x28);
-                    temp_r5 = M2C_FIELD(arg0, void **, 0x21C);
-                    if (n >= M2C_FIELD(M2C_FIELD(temp_r5, void **, 0x18), u32 *, 8)) {
-                        var_r3 = NULL;
-                    } else {
-                        var_r3 = (u8 *)M2C_FIELD(temp_r5, void **, 0x1C) + n * 0xC;
-                    }
-                    if (var_r3 != NULL) {
-                        if (M2C_FIELD(var_r3, u8 *, 9) == 0) {
-                            var_r4 = 0;
-                        } else {
-                            var_r4 = M2C_FIELD(var_r3, s32 *, 4);
-                        }
-                    } else {
-                        var_r4 = 0;
-                    }
+                    var_r3 = (u8 *)M2C_FIELD(temp_r5, void **, 0x1C) + n * 0xC;
                 }
-                p = fn_801B3700(arg0, var_r4, 0x28, 0);
+                if (var_r3 != NULL) {
+                    if (M2C_FIELD(var_r3, u8 *, 9) == 0) {
+                        var_r4 = 0;
+                    } else {
+                        var_r4 = M2C_FIELD(var_r3, s32 *, 4);
+                    }
+                } else {
+                    var_r4 = 0;
+                }
             }
-            switch (M2C_FIELD(arg0, s32 *, 0x94)) {
-            case 0x3EF:
-                fn_801B3040(p, M2C_FIELD(M2C_FIELD(arg0, void **, 0x46C), s32 *, 0x90), -1);
-                fn_801B4074((s32)arg0, 0x28, 0xA, 1);
-                break;
-            case 0x3F1:
-                fn_801B3040(p, M2C_FIELD(M2C_FIELD(arg0, void **, 0x46C), s32 *, 0x90), -1);
-                fn_801B4074((s32)arg0, 0x28, 0x14, 1);
-                break;
-            case 0x3F2:
-                fn_801B3040(p, M2C_FIELD(M2C_FIELD(arg0, void **, 0x46C), s32 *, 0x90), -1);
-                fn_801B4074((s32)arg0, 0x28, 0x1E, 1);
-                break;
-            }
-            M2C_FIELD(arg0, s32 *, 0x4D0) = 1;
+            p = fn_801B3700(arg0, var_r4, 0x28, 0);
         }
+        switch (M2C_FIELD(arg0, s32 *, 0x94)) {
+        case 0x3EF:
+            fn_801B3040(p, M2C_FIELD(M2C_FIELD(arg0, void **, 0x46C), s32 *, 0x90), -1);
+            fn_801B4074((s32)arg0, 0x28, 0xA, 1);
+            break;
+        case 0x3F1:
+            fn_801B3040(p, M2C_FIELD(M2C_FIELD(arg0, void **, 0x46C), s32 *, 0x90), -1);
+            fn_801B4074((s32)arg0, 0x28, 0x14, 1);
+            break;
+        case 0x3F2:
+            fn_801B3040(p, M2C_FIELD(M2C_FIELD(arg0, void **, 0x46C), s32 *, 0x90), -1);
+            fn_801B4074((s32)arg0, 0x28, 0x1E, 1);
+            break;
+        }
+        M2C_FIELD(arg0, s32 *, 0x4D0) = 1;
     }
 }
 
@@ -17652,6 +17652,7 @@ s32 fn_8010E1D8(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma scheduling on
 extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     extern const f32 lbl_80572780;
     extern void *lbl_8056FF68;
@@ -17708,6 +17709,7 @@ State8010E278 *state = (State8010E278 *)self;
     fn_8000ECA8(lbl_803BCBA0);
     return self;
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 void fn_8010EAA4(void) {
 
