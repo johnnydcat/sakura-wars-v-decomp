@@ -1,5 +1,8 @@
 /* Functions from 0x8015EFD8 to 0x801617AC, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_80402F08[];
+extern u32 lbl_8056B6A0[4];
+extern const u32 lbl_803C0608[8];
 
 #pragma cplusplus on
 struct ObjBase {
@@ -463,6 +466,126 @@ i++;
 }
 M2C_FIELD(arg0,s32 *,0x4C)=5;
 return 1;
+}
+
+void fn_80160178(void *arg0, u32 arg1) {
+    void *fn_8019F630(void *, s32);
+    void fn_801605A4(void *, s32, s32, s32, s32);
+    s32 fn_80161720(void *, void *);
+    extern void *lbl_8056FFBC;
+    void *ctx;
+    void *base;
+    s32 mode;
+    s32 v;
+    s32 x;
+
+    ctx = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    base = (u8 *) lbl_8056FFBC + 0x64;
+    if (ctx != NULL) {
+        mode = M2C_FIELD(ctx, s32 *, 0x3B4);
+        switch (arg1) {
+        case 9:
+            M2C_FIELD(arg0, u32 *, 4) &= ~1u;
+            break;
+        case 41:
+            v = M2C_FIELD(ctx, s32 *, 0x94);
+            if (v == 6 || (u32) v == 0xC356) {
+                if (M2C_FIELD(arg0, s32 *, 0x4C) == 4 || M2C_FIELD(arg0, s32 *, 0x4C) == 5) break;
+                M2C_FIELD(arg0, s32 *, 0x4C) = 3;
+                break;
+            }
+            if (mode != 1) break;
+            if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
+                v = M2C_FIELD(arg0, s32 *, 0x4C);
+                if (v < 0) x = 0;
+                else if (v > 2) x = 0;
+                else x = fn_80161720(arg0, ctx) == M2C_FIELD(arg0, s32 *, 0x48);
+            } else x = 0;
+            if (x) break;
+            fn_801605A4(arg0, (s32) fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0), 0, 1, 1);
+            break;
+        case 28:
+            if (mode == 0 || mode == 2 || mode == 3) {
+                v = (s32) M2C_FIELD(base, void **, 0xCDC);
+                if (v != 0) v = (s32) M2C_FIELD((void *) v, void **, 0);
+                fn_801605A4(arg0, v, 0, 1, 1);
+                break;
+            }
+            if (mode != 1) break;
+            if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
+                v = M2C_FIELD(arg0, s32 *, 0x4C);
+                if (v < 0) x = 0;
+                else if (v > 2) x = 0;
+                else x = fn_80161720(arg0, ctx) == M2C_FIELD(arg0, s32 *, 0x48);
+            } else x = 0;
+            if (x) break;
+            fn_801605A4(arg0, (s32) fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0), 0, 1, 1);
+            break;
+        case 29:
+            if (mode == 0 || mode == 2 || mode == 3) {
+                if (M2C_FIELD(arg0, s32 *, 0x4C) == 4 || M2C_FIELD(arg0, s32 *, 0x4C) == 5) break;
+                M2C_FIELD(arg0, s32 *, 0x4C) = 3;
+            }
+            break;
+        case 2:
+        case 16:
+        case 33:
+        case 35:
+        case 39:
+        case 52:
+        case 57:
+            if (M2C_FIELD(arg0, s32 *, 0x4C) == 4 || M2C_FIELD(arg0, s32 *, 0x4C) == 5) break;
+            M2C_FIELD(arg0, s32 *, 0x4C) = 3;
+            break;
+        case 65:
+            if (mode != 1) break;
+            if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
+                v = M2C_FIELD(arg0, s32 *, 0x4C);
+                if (v < 0) x = 0;
+                else if (v > 2) x = 0;
+                else x = fn_80161720(arg0, ctx) == M2C_FIELD(arg0, s32 *, 0x48);
+            } else x = 0;
+            if (x) break;
+            v = M2C_FIELD(ctx, s32 *, 0x3FC);
+            if (v == 0x16 || v == 0x19) {
+                fn_801605A4(arg0, (s32) fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0), 1, 0, 1);
+            } else {
+                fn_801605A4(arg0, (s32) fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0), 0, 1, 1);
+            }
+            break;
+        case 96:
+            v = M2C_FIELD(arg0, s32 *, 0x4C);
+            M2C_FIELD(arg0, u32 *, 4) |= 1u;
+            if (v == 4 || v == 5) break;
+            M2C_FIELD(arg0, s32 *, 0x4C) = 3;
+            break;
+        case 97:
+            if (!(M2C_FIELD(arg0, u32 *, 4) & 1u)) break;
+            M2C_FIELD(arg0, u32 *, 4) &= ~1u;
+            if (mode != 1) break;
+            fn_801605A4(arg0, M2C_FIELD(arg0, s32 *, 0x198), 1, 0, 1);
+            break;
+        case 92:
+            if (M2C_FIELD(arg0, s32 *, 0x4C) == 4 || M2C_FIELD(arg0, s32 *, 0x4C) == 5) break;
+            M2C_FIELD(arg0, s32 *, 0x4C) = 3;
+            break;
+        case 94:
+            if (M2C_FIELD(base, s32 *, 0x20) == 0) break;
+            if ((u32) (mode - 1) > 1) break;
+            fn_801605A4(arg0, M2C_FIELD(arg0, s32 *, 0x198), 0, 1, 1);
+            break;
+        case 70:
+            if (!(M2C_FIELD(arg0, u32 *, 4) & 1u)) break;
+            M2C_FIELD(arg0, u32 *, 4) &= ~1u;
+            if (mode != 1) break;
+            fn_801605A4(arg0, M2C_FIELD(arg0, s32 *, 0x198), 1, 0, 0);
+            break;
+        case 74:
+            if (mode != 1) break;
+            fn_801605A4(arg0, (s32) fn_8019F630(base, 0), 1, 0, 1);
+            break;
+        }
+    }
 }
 
 void fn_801605A4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
