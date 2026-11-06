@@ -1932,6 +1932,7 @@ void fn_802DDA94(void) {
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
+#pragma switch_tables off
 void fn_802DDBB0(void *arg0, void *arg1) {
 extern s8 lbl_80570448;
 extern u8 lbl_8041AF10[], lbl_8041AF2C[], lbl_804D8CA8[];
@@ -5237,9 +5238,10 @@ if(kind<2) goto done;
 goto case2;
 {
 case2:
+data=&event;
 event.value=M2C_FIELD(arg1,u8 *,1);
 event.status=M2C_FIELD(arg1,u8 *,0)==0?0:0x114;
-data=&event;
+
 if(lbl_804DB6A0[0x28]>=4U) fn_802D87C0((void*)0xE0003,str,event.status,event.value);
 goto done;
 case3:
