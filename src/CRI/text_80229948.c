@@ -2064,7 +2064,7 @@ if(!M2C_FIELD(self,void **,4))return 0;
 fn_8023559C(M2C_FIELD(self,void **,4),(s32)fn_8022D9F4,(s32)self);
 M2C_FIELD(self,s32 *,8)=arg0;
 M2C_FIELD(self,u8 *,2)=count;
-for(i=0;i<count;i++)M2C_FIELD(self,void **,0xC+i*4)=values[i];
+for(i=0;i<count;i++)((void **)self)[i+3]=values[i];
 M2C_FIELD(self,u8 *,1)=0;
 M2C_FIELD(self,s32 *,0xA0)=0;
 M2C_FIELD(self,s32 *,44)=0;
