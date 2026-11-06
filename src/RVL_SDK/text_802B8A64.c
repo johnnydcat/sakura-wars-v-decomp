@@ -1746,6 +1746,72 @@ s32 fn_802BCC10(u8 data) {
     *(volatile u32 *)0xCD8000C0 &= ~0x4000;
     return 1;
 }
+
+#pragma global_optimizer off
+s32 fn_802BCF60(s32 arg0,u8 *arg1,s32 arg2) {
+s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
+extern u32 lbl_8056F618;
+extern s32 lbl_805702F0;
+s32 level;
+u8 data;
+s32 i;
+if(lbl_805702F0==0){lbl_8056F618=1;lbl_805702F0=1;}
+level=OSDisableInterrupts();
+*(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
+*(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
+if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; }
+I2CWait(2);I2CWait(2);
+if(!fn_802BCC10(arg0)){OSRestoreInterrupts(level);return 0;}
+*(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
+while(arg2!=0) {
+data=*arg1++;
+    for (i = 0; i < 8; i++) {
+        if (data & 0x80) {
+            if (lbl_8056F618 == 0) {
+                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
+            } else {
+                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
+            }
+        } else {
+            if (lbl_8056F618 == 0) {
+                *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
+            } else {
+                *(volatile u32 *)0xCD8000C0 &= ~0x8000;
+            }
+        }
+        I2CWait(2);
+        *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
+        I2CWait(2);
+        data <<= 1;
+        *(volatile u32 *)0xCD8000C0 &= ~0x4000;
+    }
+    *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0x4000;
+    I2CWait(2);
+    *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
+    I2CWait(2);
+    if (lbl_8056F618 == 1 && ((*(volatile u32 *)0xCD8000C8 >> 15) & 1)) {
+        OSRestoreInterrupts(level); return 0;
+    }
+    if (lbl_8056F618 == 0) {
+        *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000;
+    } else {
+        *(volatile u32 *)0xCD8000C0 &= ~0x8000;
+    }
+    *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
+    *(volatile u32 *)0xCD8000C0 &= ~0x4000;
+--arg2;
+}
+*(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
+if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; } else { *(volatile u32 *)0xCD8000C0 &= ~0x8000; }
+I2CWait(2);
+*(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
+I2CWait(2);
+if(lbl_8056F618==0) { *(volatile u32 *)0xCD8000C0 &= ~0x8000; } else { *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x8000) | 0x8000; }
+OSRestoreInterrupts(level);
+return 1;
+}
+#pragma global_optimizer reset
+
 #pragma global_optimizer reset
 void fn_802BD4A0(u8 arg0) {
     void fn_802BCB80(s32);
@@ -3842,6 +3908,114 @@ void fn_802C7420(s32 chan, s32 result) {
     }
 }
 
+#pragma push
+#pragma global_optimizer off
+void fn_802C8070(s32 arg0, s32 arg1) {
+void fn_802CC980(s32,...);
+u8 *msg=(u8*)lbl_804178C0;
+void *temp_r30;
+u8 *temp_r5,*temp_r3_2,*temp_r3_3;
+void (*temp_r12)(s32);
+s32 var_r0, var_r4, var_r6, var_r7, var_r8;
+u8 temp_r3;
+    temp_r30 = lbl_804A6CD0[arg0];
+    var_r0 = -1;
+    temp_r5 = M2C_FIELD(temp_r30,u8**,0x974);
+    switch (arg1) {                                 /* switch 1; irregular */
+    case -1:                                        /* switch 1 */
+        M2C_FIELD(temp_r30,u8*,0x8C1) = 0xFDU;
+        M2C_FIELD(temp_r30,u8*,0x990) = 0xFD;
+        M2C_FIELD(temp_r30,u8*,0x991) = 0;
+        break;
+    case 0:                                         /* switch 1 */
+        M2C_FIELD(temp_r30,u8*,0x8C1) = (u8) lbl_8057039C[arg0];
+        break;
+    default:                                        /* switch 1 */
+        M2C_FIELD(temp_r30,u8*,0x8C1) = 0xFCU;
+        M2C_FIELD(temp_r30,u8*,0x990) = 0xFC;
+        M2C_FIELD(temp_r30,u8*,0x991) = 0;
+        break;
+    }
+    M2C_FIELD(temp_r30,u8*,0x8C2) = (u8) lbl_80570398[arg0];
+    if ((u8) (M2C_FIELD(temp_r30,u8*,0x8C1) + 0xFF) <= 1U) {
+        var_r6 = 0;
+        var_r4 = 0;
+        do {
+            var_r8=0;
+            for(var_r7=var_r4;var_r7<var_r4+14;var_r7++)var_r8+=temp_r5[var_r7];
+            if((u8)(var_r8+0x55)==temp_r5[var_r4+14] && (u8)(var_r8+0xAA)==temp_r5[var_r4+15])var_r0=var_r4;
+            var_r6 += 1;
+            var_r4 += 0x10;
+        } while (var_r6 < 2);
+        temp_r3 = M2C_FIELD(temp_r30,u8*,0x8C1);
+        switch ((s32) temp_r3) {                    /* switch 2; irregular */
+        case 1:                                     /* switch 2 */
+            if (var_r0 < 0) {
+                fn_802CC980((s32)(msg + 0x25C));
+                M2C_FIELD(temp_r30,s16*,0x88E) = 0x200;
+                M2C_FIELD(temp_r30,s16*,0x890) = 0x200;
+                M2C_FIELD(temp_r30,s16*,0x892) = 0x200;
+                M2C_FIELD(temp_r30,s16*,0x894) = 0x2CC;
+                M2C_FIELD(temp_r30,s16*,0x896) = 0x2CC;
+                M2C_FIELD(temp_r30,s16*,0x898) = 0x2CC;
+            } else {
+                temp_r3_2 = var_r0 + temp_r5;
+                M2C_FIELD(temp_r30,s16*,0x88E) = (s16) ((((u8) temp_r3_2[0x3] >> 4U) & 3 & ~0x3FC) | ((*(temp_r5 + var_r0) << 2) & 0x3FC));
+                M2C_FIELD(temp_r30,s16*,0x890) = (s16) ((((u8) temp_r3_2[0x3] >> 2U) & 3 & ~0x3FC) | ((temp_r3_2[0x1] << 2) & 0x3FC));
+                M2C_FIELD(temp_r30,s16*,0x892) = (s16) ((temp_r3_2[0x3] & 3 & ~0x3FC) | ((temp_r3_2[0x2] << 2) & 0x3FC));
+                M2C_FIELD(temp_r30,s16*,0x894) = (s16) ((((u8) temp_r3_2[0x7] >> 4U) & 3 & ~0x3FC) | ((temp_r3_2[0x4] << 2) & 0x3FC));
+                M2C_FIELD(temp_r30,s16*,0x896) = (s16) ((((u8) temp_r3_2[0x7] >> 2U) & 3 & ~0x3FC) | ((temp_r3_2[0x5] << 2) & 0x3FC));
+                M2C_FIELD(temp_r30,s16*,0x898) = (s16) ((temp_r3_2[0x7] & 3 & ~0x3FC) | ((temp_r3_2[0x6] << 2) & 0x3FC));
+                M2C_FIELD(temp_r30,s16*,0x886) = (s16) (s8) temp_r3_2[0x8];
+                M2C_FIELD(temp_r30,s16*,0x884) = (s16) (s8) temp_r3_2[0x9];
+                M2C_FIELD(temp_r30,s16*,0x88C) = (s16) (s8) temp_r3_2[0xB];
+                M2C_FIELD(temp_r30,s16*,0x88A) = (s16) (s8) temp_r3_2[0xC];
+                if ((s32) M2C_FIELD(temp_r30,u8*,0x911) == 0) {
+                    M2C_FIELD(temp_r30,s16*,0x882) = (s16) (s8) temp_r3_2[0xA];
+                    M2C_FIELD(temp_r30,s16*,0x888) = (s16) (s8) temp_r3_2[0xD];
+                }
+                fn_802CC980((s32)(msg + 0x270), M2C_FIELD(temp_r30,s16*,0x88E), M2C_FIELD(temp_r30,s16*,0x890), M2C_FIELD(temp_r30,s16*,0x892));
+                fn_802CC980((s32)(msg + 0x2A0), M2C_FIELD(temp_r30,s16*,0x894), M2C_FIELD(temp_r30,s16*,0x896), M2C_FIELD(temp_r30,s16*,0x898));
+                fn_802CC980((s32)(msg + 0x2D0), M2C_FIELD(temp_r30,s16*,0x882), M2C_FIELD(temp_r30,s16*,0x886), M2C_FIELD(temp_r30,s16*,0x884));
+                fn_802CC980((s32)(msg + 0x2F8), M2C_FIELD(temp_r30,s16*,0x888), M2C_FIELD(temp_r30,s16*,0x88C), M2C_FIELD(temp_r30,s16*,0x88A));
+            }
+            break;
+        case 2:                                     /* switch 2 */
+            temp_r3_3 = var_r0 + temp_r5;
+            M2C_FIELD(temp_r30,s16*,0x886) = (s16) (s8) *(temp_r5 + var_r0);
+            M2C_FIELD(temp_r30,s16*,0x884) = (s16) (s8) temp_r3_3[0x1];
+            M2C_FIELD(temp_r30,s16*,0x88C) = (s16) (s8) temp_r3_3[0x3];
+            M2C_FIELD(temp_r30,s16*,0x88A) = (s16) (s8) temp_r3_3[0x4];
+            M2C_FIELD(temp_r30,s16*,0x892) = (s16) (s8) temp_r3_3[0x6];
+            M2C_FIELD(temp_r30,s16*,0x890) = (s16) (s8) temp_r3_3[0x7];
+            M2C_FIELD(temp_r30,s16*,0x898) = (s16) (s8) temp_r3_3[0x9];
+            M2C_FIELD(temp_r30,s16*,0x896) = (s16) (s8) temp_r3_3[0xA];
+            if ((s32) M2C_FIELD(temp_r30,u8*,0x911) == 0) {
+                M2C_FIELD(temp_r30,s16*,0x882) = (s16) (s8) temp_r3_3[0x2];
+                M2C_FIELD(temp_r30,s16*,0x888) = (s16) (s8) temp_r3_3[0x5];
+                M2C_FIELD(temp_r30,s16*,0x88E) = (s16) (s8) temp_r3_3[0x8];
+                M2C_FIELD(temp_r30,s16*,0x894) = (s16) (s8) temp_r3_3[0xB];
+                M2C_FIELD(temp_r30,u8*,0x89A) = (u8) temp_r3_3[0xC];
+                M2C_FIELD(temp_r30,u8*,0x89B) = (u8) temp_r3_3[0xD];
+            }
+            fn_802CC980((s32)(msg + 0x320), M2C_FIELD(temp_r30,s16*,0x882), M2C_FIELD(temp_r30,s16*,0x886), M2C_FIELD(temp_r30,s16*,0x884));
+            fn_802CC980((s32)(msg + 0x348), M2C_FIELD(temp_r30,s16*,0x888), M2C_FIELD(temp_r30,s16*,0x88C), M2C_FIELD(temp_r30,s16*,0x88A));
+            fn_802CC980((s32)(msg + 0x370), M2C_FIELD(temp_r30,s16*,0x88E), M2C_FIELD(temp_r30,s16*,0x892), M2C_FIELD(temp_r30,s16*,0x890));
+            fn_802CC980((s32)(msg + 0x398), M2C_FIELD(temp_r30,s16*,0x894), M2C_FIELD(temp_r30,s16*,0x898), M2C_FIELD(temp_r30,s16*,0x896));
+            fn_802CC980((s32)(msg + 0x3C0), (s16) M2C_FIELD(temp_r30,u8*,0x89A), (s16) M2C_FIELD(temp_r30,u8*,0x89B));
+            break;
+        }
+    }
+    if (((u8) M2C_FIELD(temp_r30,u8*,0x8C1) != 3) || ((u16) M2C_FIELD(temp_r30,u16*,0x980) != 1)) {
+        temp_r12 = M2C_FIELD(temp_r30,void(**)(s32),0x89C);
+        if ((temp_r12) && ((u32) temp_r12 == (u32) M2C_FIELD(temp_r30,void(**)(s32),0x8A0))) {
+            temp_r12(arg0);
+            M2C_FIELD(temp_r30,void(**)(s32),0x89C) = NULL;
+        }
+    }
+}
+
+#pragma pop
 void fn_802C85B0(s32 arg0, s32 arg1) {
 void fn_802CC980(s32,...);
 s32 fn_802C7040(void*,s32,s32,s32,void (*)(s32,s32));
@@ -7365,6 +7539,122 @@ s32 fn_802D4630(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10C) |= 1;
     fn_802D4E70(arg0);
     OSRestoreInterrupts(state);
+}
+
+void fn_802D4690(ReverbHiExpBus *bufferUpdate, ReverbHiExp *rv) {
+    extern const f32 lbl_80575350;
+    s32 *busIn[3];
+    f32 outTmp[3];
+    f32 outBuf[3];
+    s32 *input[3];
+    s32 *busOutL, *busOutR, *busOutS;
+    f32 inSample, early, preOut, fused, tmp, out, lpfIn;
+    f32 lpf, lpfInv, allpassCoef, fusedGain, crosstalk;
+    u32 samp;
+    s32 ch;
+
+    if (rv->active != 0) {
+        rv->active &= ~2;
+        return;
+    }
+    input[0] = bufferUpdate->left;
+    input[1] = bufferUpdate->right;
+    input[2] = bufferUpdate->surround;
+    if (rv->busIn != NULL) {
+        busIn[0] = rv->busIn->left;
+        busIn[1] = rv->busIn->right;
+        busIn[2] = rv->busIn->surround;
+    }
+    if (rv->busOut != NULL) {
+        busOutL = rv->busOut->left;
+        busOutR = rv->busOut->right;
+        busOutS = rv->busOut->surround;
+    }
+    lpf = rv->lpfCoef;
+    lpfInv = lbl_80575348 - lpf;
+    fusedGain = lbl_8057534C * rv->fusedGain;
+    allpassCoef = rv->allpassCoef;
+    crosstalk = lbl_80575350 * rv->crosstalk;
+
+    for (samp = 0; samp < 96; samp++) {
+        for (ch = 0; ch < 3; ch++) {
+            if (rv->busIn != NULL) {
+                inSample = *input[ch] + *busIn[ch]++;
+            } else {
+                inSample = *input[ch];
+            }
+            early = rv->earlyCoef[0] * rv->earlyLine[ch][rv->earlyPos[0]] +
+                    rv->earlyCoef[1] * rv->earlyLine[ch][rv->earlyPos[1]] +
+                    rv->earlyCoef[2] * rv->earlyLine[ch][rv->earlyPos[2]];
+            rv->earlyLine[ch][rv->earlyPos[2]] = inSample;
+
+            if (rv->preDelayLength != 0) {
+                preOut = rv->preDelayLine[ch][rv->preDelayPos];
+                rv->preDelayLine[ch][rv->preDelayPos] = inSample;
+            } else {
+                preOut = inSample;
+            }
+
+            fused = lbl_80575344;
+            tmp = rv->combLine[ch][0][rv->combPos[0]];
+            rv->combLine[ch][0][rv->combPos[0]] = preOut + tmp * rv->combCoef[0];
+            fused += tmp;
+            tmp = rv->combLine[ch][1][rv->combPos[1]];
+            rv->combLine[ch][1][rv->combPos[1]] = preOut + tmp * rv->combCoef[1];
+            fused += tmp;
+            tmp = rv->combLine[ch][2][rv->combPos[2]];
+            rv->combLine[ch][2][rv->combPos[2]] = preOut + tmp * rv->combCoef[2];
+            fused += tmp;
+
+            tmp = rv->allpassLine[ch][0][rv->allpassPos[0]];
+            out = fused + tmp * allpassCoef;
+            rv->allpassLine[ch][0][rv->allpassPos[0]] = out;
+            fused = tmp - out * allpassCoef;
+
+            tmp = rv->allpassLine[ch][1][rv->allpassPos[1]];
+            out = fused + tmp * allpassCoef;
+            rv->allpassLine[ch][1][rv->allpassPos[1]] = out;
+            fused = tmp - out * allpassCoef;
+
+            lpfIn = lpfInv * fused + lpf * rv->lastLpfOut[ch];
+            rv->lastLpfOut[ch] = lpfIn;
+
+            tmp = rv->lastAllpassLine[ch][rv->lastAllpassPos[ch]];
+            out = lpfIn + tmp * allpassCoef;
+            rv->lastAllpassLine[ch][rv->lastAllpassPos[ch]] = out;
+            outTmp[ch] = tmp - out * allpassCoef;
+            if (++rv->lastAllpassPos[ch] >= rv->lastAllpassLength[ch]) {
+                rv->lastAllpassPos[ch] = 0;
+            }
+            outTmp[ch] = outTmp[ch] * fusedGain + early;
+        }
+
+        outBuf[0] = outTmp[0] + (outTmp[1] + outTmp[2]) * crosstalk;
+        outBuf[1] = outTmp[1] + (outTmp[0] + outTmp[2]) * crosstalk;
+        outBuf[2] = outTmp[2] + (outTmp[0] + outTmp[1]) * crosstalk;
+
+        *input[0]++ = (s32)(outBuf[0] * rv->outGain);
+        *input[1]++ = (s32)(outBuf[1] * rv->outGain);
+        *input[2]++ = (s32)(outBuf[2] * rv->outGain);
+
+        if (rv->busOut != NULL) {
+            *busOutL++ = (s32)(outBuf[0] * rv->sendGain);
+            *busOutR++ = (s32)(outBuf[1] * rv->sendGain);
+            *busOutS++ = (s32)(outBuf[2] * rv->sendGain);
+        }
+
+        if (++rv->earlyPos[0] >= rv->earlyLength) rv->earlyPos[0] = 0;
+        if (++rv->earlyPos[1] >= rv->earlyLength) rv->earlyPos[1] = 0;
+        if (++rv->earlyPos[2] >= rv->earlyLength) rv->earlyPos[2] = 0;
+        if (rv->preDelayLength != 0) {
+            if (++rv->preDelayPos >= rv->preDelayLength) rv->preDelayPos = 0;
+        }
+        if (++rv->combPos[0] >= rv->combLength[0]) rv->combPos[0] = 0;
+        if (++rv->combPos[1] >= rv->combLength[1]) rv->combPos[1] = 0;
+        if (++rv->combPos[2] >= rv->combLength[2]) rv->combPos[2] = 0;
+        if (++rv->allpassPos[0] >= rv->allpassLength[0]) rv->allpassPos[0] = 0;
+        if (++rv->allpassPos[1] >= rv->allpassLength[1]) rv->allpassPos[1] = 0;
+    }
 }
 
 s32 fn_802D4BC0(void *arg0) {
