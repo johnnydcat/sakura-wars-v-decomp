@@ -2089,8 +2089,7 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     void *temp_r3;
 
     count = fn_802A2600(arg1);
-    var_r30 = *arg2;
-    temp_r4 = (var_r30 + count * 0x64 + 3) & 0xFFFFFFFC;
+    temp_r4 = (count * 0x64 + (var_r30 = *arg2) + 3) & 0xFFFFFFFC;
     if ((temp_r4 - arg3) > 0) {
         return 0;
     }
