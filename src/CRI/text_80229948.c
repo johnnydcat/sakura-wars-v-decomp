@@ -15001,7 +15001,7 @@ void fn_802546A4(s32 arg0) {
 }
 
 #pragma dont_inline on
-void fn_802546D4(void) {
+void fn_802546D4(s32 arg0) {
  void *fn_802519D4(void);
  void fn_80252AF8();
  s32 fn_80253930(void *);
