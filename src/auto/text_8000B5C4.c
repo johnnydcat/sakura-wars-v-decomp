@@ -5474,10 +5474,9 @@ M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     if (arg1 >= 2) {
         return;
     }
-    arg0 += arg1 * 0x118;
-    arg0 = M2C_FIELD(arg0, s32 *, 0x450);
+    arg0 = M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450);
     if (arg0 == 0) {
-        return;
+        return arg0;
     }
     return fn_80230D1C(arg0) == 5;
 }
@@ -13094,6 +13093,8 @@ f32 fn_800233F0(s32 arg0) {
 
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma scheduling 7400
 f32 fn_80023428(void) {
     extern u8 lbl_8056FDC0;
     u8 i;
@@ -13102,6 +13103,7 @@ f32 fn_80023428(void) {
     lbl_8056FDC0 = i;
     return fn_80023428_sin(i);
 }
+#pragma pop
 
 void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
 #pragma dont_inline on
@@ -32139,7 +32141,8 @@ void fn_80056C4C(void *arg0) {
     if (flags & 0x40000000) {
         return;
     }
-    if (!(flags & 0x08000000)) {
+    switch (flags & 0x08000000) {
+    case 0:
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x2C) == 8) {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x4C);
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), f32 *, 0x40) = M2C_FIELD(arg0, f32 *, 0x50);
@@ -32148,8 +32151,7 @@ void fn_80056C4C(void *arg0) {
         } else if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20) != 0) {
             fn_8036B2A0(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20), M2C_FIELD(arg0, f32 *, 0x4C), M2C_FIELD(arg0, f32 *, 0x50));
         }
-    } else {
-        return;
+        break;
     }
 }
 
