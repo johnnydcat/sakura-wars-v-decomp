@@ -513,10 +513,12 @@ void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  void *fn_80294050(void*);
  u32 base,end,address;
  s32 format,level;
+ void *voice;
  level=OSDisableInterrupts();
- if(!M2C_FIELD(arg0,void**,0)) { OSRestoreInterrupts(level);return; }
+ voice=arg0;
+ if(!M2C_FIELD(voice,void**,0)) { OSRestoreInterrupts(level);return; }
  address=(u32)fn_80294050(fn_802939F0());
- format=M2C_FIELD(arg0,s32*,0x14);
+ format=M2C_FIELD(voice,s32*,0x14);
  if(address) address+=0x80000000;
  base=0;
  switch(format) {
@@ -524,10 +526,10 @@ void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  case 2: base=address;break;
  case 1: base=address>>1;break;
  }
- end=CalcField9E(M2C_FIELD(arg0,s32*,0x14),arg1,arg2);
- SetVoiceAddress(arg0,base);
- SetField9E(arg0,end);
- SetField96(arg0,0);
+ end=CalcField9E(format,arg1,arg2);
+ SetVoiceAddress(voice,base);
+ SetField9E(voice,end);
+ SetField96(voice,0);
  OSRestoreInterrupts(level);
 }
 
@@ -578,9 +580,10 @@ s32 fn_80295100(void *arg0) {
         case 2: result=pos-address; break;
         case 1: result=pos-(address>>1); break;
         }
-        p=(void *)(result+1);
-        OSRestoreInterrupts(enabled);
-        return (s32)p;
+        arg0=(void *)enabled;
+        enabled=result+1;
+        OSRestoreInterrupts((s32)arg0);
+        return enabled;
     }
     p=M2C_FIELD(arg0,void **,0);
     if(p) pos=(M2C_FIELD(p,u16 *,0xA2)<<16)+M2C_FIELD(p,u16 *,0xA4); else pos=0;
@@ -1221,7 +1224,6 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
 #pragma global_optimizer off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma peephole off
 void fn_80296DE0(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
