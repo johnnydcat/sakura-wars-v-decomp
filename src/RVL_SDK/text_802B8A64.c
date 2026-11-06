@@ -2780,7 +2780,7 @@ static inline s32 CalcAdjusted(u8 *p, f64 x, f64 *value) {
     f64 scale;
 
     *value = 0.0;
-    if (fn_802BF460() == 0) {
+    if (lbl_80570310 == 0) {
         return -2;
     }
     if (p == NULL) {
