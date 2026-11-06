@@ -1,5 +1,6 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+static inline s32 AdpcmAbs(s32 value) { return value < 0 ? -value : value; }
 typedef struct AdpcmScaleTable { f64 scale[8]; } AdpcmScaleTable;
 extern const AdpcmScaleTable lbl_803D7AE0;
 extern char lbl_8041A604[];
