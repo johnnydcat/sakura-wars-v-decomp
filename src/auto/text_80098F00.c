@@ -114,6 +114,9 @@ M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 
 #pragma push
 #pragma dont_inline off
+#pragma global_optimizer off
+#pragma opt_common_subs off
+#pragma opt_propagation off
 static inline void *StrRef_appendRange(void **self,void *p,const char *text,s32 len) {
 s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
 void *fn_803ACF1C(void*,void*,const char*,s32);
@@ -1925,6 +1928,7 @@ void fn_8009C748(void *arg0) {
 #pragma inline_depth 8
 #pragma global_optimizer on
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_8009C750(void *arg0,s32 arg1,s32 arg2) {
 M2C_UNK fn_803AC664(void**,const char*,...);
 M2C_UNK fn_803AC148(void**,s32,s32);
