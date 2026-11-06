@@ -3928,7 +3928,6 @@ void fn_80362684(Obj80362 *arg0) {
     fn_8039EBF0(arg0->unk2C, 0x40);
 }
 
-#pragma global_optimizer off
 M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
     s32 fn_80362898(Obj80362 *);
@@ -4477,7 +4476,7 @@ SortEntry803634 tmp;
 while(i<j) {
 if(a[i].key<pivot) {i++; continue;}
 if(a[j].key>pivot) {j--; continue;}
-{ tmp.value=a[i].value; tmp.extra=a[i].extra; tmp.key=a[i].key;
+{ tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
 a[i].key=a[j].key; a[i].value=a[j].value; a[i].extra=a[j].extra;
 a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra; }
 i++; j--;
@@ -5306,11 +5305,11 @@ ch=(c<<24)|((c<<8)&0xFF0000);
 dh=(d<<24)|((d<<8)&0xFF0000);
 eh=(e<<24)|((e<<8)&0xFF0000);
 
-M2C_FIELD(arg0,u32*,0xDC0)=cl|ch;
-M2C_FIELD(arg0,u32*,0xDC4)=dl|dh;
 M2C_FIELD(arg0,u16*,0xDE2)=a;
 M2C_FIELD(arg0,u16*,0xDE0)=b;
 M2C_FIELD(arg0,u32*,0xDD8)=el|eh;
+M2C_FIELD(arg0,u32*,0xDC0)=cl|ch;
+M2C_FIELD(arg0,u32*,0xDC4)=dl|dh;
 if(b>a) a=b;
 result=fn_80363DDC(a);
 M2C_FIELD(arg0,u16*,0xDE8)=result;
