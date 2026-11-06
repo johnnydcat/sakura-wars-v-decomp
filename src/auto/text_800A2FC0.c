@@ -14387,11 +14387,11 @@ M2C_FIELD(arg0,s32*,0x7C)=0;
 M2C_FIELD(arg0,f32*,0x8C)=lbl_80571F28;
 M2C_FIELD(arg0,s32*,0x38)=state+1;
 case 1:
-time=M2C_FIELD(arg0,f32*,0x60)*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44))+M2C_FIELD(arg0,f32*,0x8C);
-M2C_FIELD(arg0,f32*,0x8C)=time;
+M2C_FIELD(arg0,f32*,0x8C) += M2C_FIELD(arg0,f32*,0x60)*((f32)(u32)lbl_8043B210[0]*M2C_FIELD(lbl_8043B210,f32*,0x44));
+time=M2C_FIELD(arg0,f32*,0x8C);
 fade=M2C_FIELD(arg0,f32*,0x80);
-if(M2C_FIELD(arg0,f32*,0x8C)<fade) {
-value=fn_802158B4(lbl_80571F2C*(M2C_FIELD(arg0,f32*,0x8C)/fade));
+if(time<fade) {
+value=fn_802158B4(lbl_80571F2C*(time/fade));
 old=M2C_FIELD(arg0,u32*,0x74);
 M2C_FIELD(arg0,s32*,0x78)=255;
 if(old==255) M2C_FIELD(arg0,u32*,0x7C)=old;
@@ -14405,10 +14405,10 @@ M2C_FIELD(arg0,u32*,0x74)=value;
 return;
 }
 end=fade+M2C_FIELD(arg0,f32*,0x84);
-if(M2C_FIELD(arg0,f32*,0x8C)<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,s32*,0x7C)=255; return; }
+if(time<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,s32*,0x7C)=255; return; }
 duration=M2C_FIELD(arg0,f32*,0x88);
 end=duration+end;
-if(M2C_FIELD(arg0,f32*,0x8C)<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,u32*,0x7C)=fn_802158B4(lbl_80571F2C*((end-M2C_FIELD(arg0,f32*,0x8C))/duration)); return; }
+if(time<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,u32*,0x7C)=fn_802158B4(lbl_80571F2C*((end-time)/duration)); return; }
 fn_800BF56C(arg0);
 }
 }
@@ -20380,7 +20380,7 @@ p=M2C_FIELD(arg0,void**,0x84);
 if(p==0) break;
 if(M2C_FIELD(p,u32*,4)&0x80000000) break;
 {
-M2C_FIELD(p,u32*,4)|=0x10000000;
+M2C_FIELD(p,TaskFlags*,4).b3=1;
 next=M2C_FIELD(arg0,s32*,0x4C)+1;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572008;
 M2C_FIELD(arg0,s32*,0x4C)=next;
@@ -27148,7 +27148,7 @@ p=M2C_FIELD(arg0,void **,0x5C);
 if(!(M2C_FIELD(p,u32 *,4)&0x80000000)) {
 fn_8001595C(p);
 M2C_FIELD(arg0,s32 *,0x40)=1;
-M2C_FIELD(arg0,Vec12 *,0x34)=*(const Vec12 *)&lbl_803C9750;
+M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)&lbl_803C9750;
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 }
@@ -27888,6 +27888,7 @@ case 5: M2C_FIELD(arg0,Triple*,0x34)=lbl_803EDA4C; M2C_FIELD(arg0,s32*,0x4c)=0; 
 }
 #pragma opt_common_subs off
 #pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_800DE0C0(void *arg0) {
     M2C_UNK fn_800DE768(void *);
     void fn_800DE9AC(void *);
