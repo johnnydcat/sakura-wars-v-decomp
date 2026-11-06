@@ -709,7 +709,7 @@ extern const f32 lbl_80575104;
 VoiceParams2120 params;
 void *owner; void *voice; void *node;
 f32 value, magnitude, volume;
-s32 active; u16 duration,elapsed; u8 level;
+s32 active; u16 elapsed,duration; u8 level;
 fn_803519D0(fn_802A7B20()+0x354);
 owner=M2C_FIELD(arg0,void**,0xc4);voice=0;
 arg2=arg2*M2C_FIELD(arg0,u8*,0x89)/127;
@@ -736,10 +736,11 @@ if(M2C_FIELD(arg0,u8*,0x4b))value+=(f32)(M2C_FIELD(arg0,u8*,0x8e)-arg1);
 if(M2C_FIELD(arg0,u8*,0x8f)==0)fn_8029B0B0(voice,arg3,0,value);
 else{ s32 rate=M2C_FIELD(arg0,u8*,0x8f);rate*=rate;magnitude=value>=lbl_80575104?value:-value;fn_8029B0B0(voice,((s32)((f32)rate*magnitude)>>5)*5,1,value);}
 M2C_FIELD(arg0,u8*,0x8e)=arg1;
-active=M2C_FIELD(arg0,u8*,0x49)!=0;duration=((VoiceFade2120*)voice)->duration;elapsed=((VoiceFade2120*)voice)->elapsed;
+active=M2C_FIELD(arg0,u8*,0x49)!=0;
+duration=((VoiceFade2120*)voice)->duration;elapsed=((VoiceFade2120*)voice)->elapsed;
 if(elapsed>=duration)level=((VoiceFade2120*)voice)->end;
-else{u8 start=((VoiceFade2120*)voice)->start;level=start+elapsed*(((VoiceFade2120*)voice)->end-start)/duration;}
-((VoiceFade2120*)voice)->start=level;((VoiceFade2120*)voice)->end=active?0:255;
+else {u8 start=((VoiceFade2120*)voice)->start;level=start+elapsed*(((VoiceFade2120*)voice)->end-start)/duration;}
+((VoiceFade2120*)voice)->start=level;M2C_FIELD(voice,s8*,0xa1)=active?0:255;
 ((VoiceFade2120*)voice)->duration=0;((VoiceFade2120*)voice)->elapsed=0;
 M2C_FIELD(voice,u8*,0x39)=M2C_FIELD(M2C_FIELD(arg0,void**,0xc4),u8*,0xcf);
 M2C_FIELD(voice,s32*,0xb4)=M2C_FIELD(M2C_FIELD(arg0,void**,0xc4),s32*,0x2c);
