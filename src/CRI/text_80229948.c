@@ -1,7 +1,10 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 extern s32 lbl_80454BF0[];
+#pragma push
+#pragma sdata_threshold 0
 extern f32 lbl_803CC6F0;
+#pragma pop
 static inline s32 CriQueueState80240520(void *p) { return M2C_FIELD(p, signed char *, 1); }
 static inline s32 CriFindActiveTrack_8024D278(void *arg0) {
     s32 result=-1;
@@ -9817,26 +9820,21 @@ message=lbl_803CDD58+0xc;
 fn_80249918(sp88,64,lbl_803CDD58+0x16f);
 fn_8024992C(sp88,64,message);
 fn_80244D04(sp88);
-return;
-}
-if(!M2C_FIELD(arg0,s32*,4)) {
+} else if(!M2C_FIELD(arg0,s32*,4)) {
 message=lbl_803CDD58+0x77;
 fn_80249918(sp48,64,lbl_803CDD58+0x17b);
 fn_8024992C(sp48,64,message);
 fn_80244D04(sp48);
-return;
-}
-count=M2C_FIELD(arg0,s32*,0x20);
-if(!count) {
+} else if(!(count=M2C_FIELD(arg0,s32*,0x20))) {
 message=lbl_803CDD58+0x133;
 fn_80249918(sp8,64,lbl_803CDD58+0x187);
 fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
+} else if(M2C_FIELD(arg2,s32*,4)>0) {
+total=M2C_FIELD(arg2,s32*,0);
+if(total==0) {
 return;
 }
-if(M2C_FIELD(arg2,s32*,4)<=0) return;
-total=M2C_FIELD(arg2,s32*,0);
-if(total==0) return;
 if(arg1==0) {
 x=(M2C_FIELD(arg0,s32*,0x14)+count-M2C_FIELD(arg2,s32*,4))%count;
 y=(total-M2C_FIELD(arg0,s32*,0x1c))%count;
@@ -9864,6 +9862,7 @@ M2C_FIELD(arg2,s32*,4)=0;
 M2C_FIELD(arg2,s32*,0)=0;
 cb=M2C_FIELD(arg0,void (**)(s32,s32),0x38);
 if(cb) cb(M2C_FIELD(arg0,s32*,0x3c),-3);
+}
 }
 }
 #pragma global_optimizer reset
@@ -20342,6 +20341,8 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 size;
     s32 n;
     s32 obj;
+    u8 b0;
+    u8 b1;
 
     *arg4 = 0;
     if (arg1 != 2) {
@@ -20349,13 +20350,15 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     }
     p = (u8 *)arg2 - 6;
     q = (u8 *)arg3 + 6;
-    mark = p[0] << 8 | p[1];
+    b0 = p[0];
+    b1 = p[1];
+    mark = b0 << 8 | b1;
     mark = (mark << 8) | p[2];
     mark = (mark << 8) | p[3];
     if (mark != 0x1BF) {
         mark2 = p[-2] << 8 | p[-1];
-        mark2 = (mark2 << 8) | p[0];
-        mark2 = (mark2 << 8) | p[1];
+        mark2 = (mark2 << 8) | b0;
+        mark2 = (mark2 << 8) | b1;
         p -= 2;
         q += 2;
         if (mark2 != 0x1BF) {
@@ -31926,7 +31929,9 @@ extern const char lbl_803CD608[920];
 u8 *entry;
 s32 prev;
 s32 id;
-s32 next,state,count;
+s32 count;
+s32 next;
+signed char state;
 u32 len,i;
 if(!arg0) { fn_8023FBE8(lbl_803CD608+0xB1); return -1; }
 if(M2C_FIELD(arg0,s32*,0x24)>=16) return -1;
@@ -31945,10 +31950,10 @@ M2C_FIELD(entry,s32*,0x4C)=arg4;
 M2C_FIELD(entry,s32*,0x44)=arg2;
 M2C_FIELD(entry,s32*,0x50)=0;
 M2C_FIELD(entry,s32*,0x54)=0;
-next=M2C_FIELD(arg0,s32*,0x1C)+1;
+next=(M2C_FIELD(arg0,s32*,0x1C)+1)%16;
 state=M2C_FIELD(arg0,signed char*,1);
 count=M2C_FIELD(arg0,s32*,0x24)+1;
-M2C_FIELD(arg0,s32*,0x1C)=next%16;
+M2C_FIELD(arg0,s32*,0x1C)=next;
 M2C_FIELD(arg0,s32*,0x24)=count;
 if(state==1) M2C_FIELD(arg0,s8*,1)=2;
 return id;
