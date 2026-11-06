@@ -9283,7 +9283,6 @@ return 1;
 }
 
 #pragma global_optimizer on
-#pragma global_optimizer off
 void fn_802F3974(void *arg0, s32 arg1, void *arg2) {
 M2C_UNK fn_802D5CB0(s32);
 void fn_802D8D90(void*,s16,s32);
@@ -9346,7 +9345,6 @@ if(p[0x41] && M2C_FIELD(p,u16*,0x4c)<=M2C_FIELD(p,u16*,0x3c)) {
  }
 }
 }
-#pragma global_optimizer reset
 #pragma global_optimizer off
 
 void fn_802F3C40(u16 arg0, void *arg1) {
