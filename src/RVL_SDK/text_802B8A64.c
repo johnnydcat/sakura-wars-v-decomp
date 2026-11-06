@@ -2638,7 +2638,7 @@ void fn_802C6C00(void) {
 s32 fn_802C6E80(void *arg0, s32 arg1, s32 arg2, void (*arg3)(s32,s32)) {
 M2C_UNK memcpy(void*,void*,s32); M2C_UNK memset(void*,s32,s32);
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
-u8 *queue=arg0;
+register u8 *queue=arg0;
 WudCommand7200 copy,cmd;
 s32 address;
 u8 one, value;
@@ -2911,6 +2911,7 @@ void fn_802CB250(s32 arg0,u8 *arg1,void *arg2) {
  }
 }
 
+#pragma global_optimizer off
 void fn_802CB370(s32 arg0,u8 *arg1,s8 *arg2) {
 M2C_UNK memset(void*,s32,s32);void fn_802C9920(s32,void**,s32,void*,s32);
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
@@ -2931,10 +2932,8 @@ M2C_FIELD(arg2,s16*,6)-=M2C_FIELD(p,s16*,0x878);
 p[0x8C8]=(p[0x8C8]==0);lbl_8057038C[arg0]=0;flags[arg0]=0;
 }
 OSRestoreInterrupts(level);
+#pragma global_optimizer reset
 }
-
-#pragma global_optimizer off
-#pragma dont_inline on
 void fn_802CB530(s32 arg0,u8 *arg1,void *arg2) {
 M2C_UNK memset(void*,s32,s32);
 void fn_802C9920(s32,void**,s32,void*,s32);
@@ -6195,3 +6194,18 @@ void fn_802D8E00(void *arg0) {
 }
 
 extern u16 lbl_80570332;
+#pragma global_optimizer off
+s32 fn_802C7040(void *arg0,s32 arg1,s32 arg2,s32 arg3,void (*arg4)(s32,s32)) {
+ M2C_UNK memcpy(void*,void*,s32);
+ WudCommand7200 cmd;
+ s32 address=arg3;
+ u8 size=arg2&31;
+ cmd.command=0x16;
+ cmd.length=0x15;
+ cmd.callback=arg4;
+ memcpy(cmd.data,&address,4);
+ memcpy(cmd.data+4,&size,1);
+ memcpy(cmd.data+5,(void*)arg1,arg2);
+ return WudPush6E80(arg0,cmd);
+}
+#pragma global_optimizer reset
