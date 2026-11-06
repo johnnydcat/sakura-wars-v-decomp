@@ -264,6 +264,19 @@ static inline f32 GetFrameStep8015(f32 period) {
     return lbl_805730D0 / period * GetFrameDelta8015();
 }
 
+static inline void UpdateScroll8015(f32 *pos, f32 *out, f32 *period, f32 *base) {
+    extern const f32 lbl_805730C8, lbl_805730CC, lbl_805730D0;
+    f32 p;
+    if (lbl_805730C8 != *period) {
+        *pos += GetFrameStep8015(*period);
+        if (*pos < lbl_805730D0) {
+            *pos += lbl_805730CC;
+        }
+        p = *pos;
+        *out = *base + p;
+    }
+}
+
 static inline BOOL isUnset(s32 arg0) {
     s32 fn_801CC084(s32);
 
