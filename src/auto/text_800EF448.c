@@ -38,7 +38,6 @@ extern const f32 lbl_80572A10,lbl_80572A14,lbl_80572A18,lbl_80572A1C,lbl_80572A2
 extern const s32 lbl_80572A5C,lbl_80572A60;
 extern const f32 lbl_80572F04,lbl_80572F08;
 extern s32 lbl_8056F4D8;
-typedef struct UiNodeRange490C0 { s32 begin, end; } UiNodeRange490C0;
 static inline s32 Range48220(s32 i,s32 start,s32 end) { s32 result=0; if(start<=i && i<end)result=1;return result; }
 static inline u32 SwapId48220(u32 id) {return __lwbrx(&id,0);}
 #pragma cplusplus on
@@ -16708,7 +16707,7 @@ void fn_8010C708(void *arg0) {
         void *items[8];
         s32 spec[8];
     } buf;
-    f32 f31, f30, x, y, z, f3;
+    f32 f31, f30, f3, x, y, z;
     void **cursor;
     u8 *obj2;
     u8 *obj1;
@@ -16739,8 +16738,7 @@ void fn_8010C708(void *arg0) {
         x = M2C_FIELD(p, f32 *, 0xBC);
         y = M2C_FIELD(p, f32 *, 0xC0);
         z = M2C_FIELD(p, f32 *, 0xC4);
-        x += f30;
-        M2C_FIELD(p, f32 *, 0xBC) = x;
+        M2C_FIELD(p, f32 *, 0xBC) = x + f30;
         M2C_FIELD(p, f32 *, 0xC0) = y + f3;
         M2C_FIELD(p, f32 *, 0xC4) = z + f30;
         M2C_FIELD(p, f32 *, 0xC8) = f31;
@@ -17448,6 +17446,7 @@ void fn_8010DC68(void) {
     }
 }
 
+#pragma opt_strength_reduction off
 void fn_8010DD08(void *arg0) {
     void fn_8018DF0C(void);
     void fn_8010DFFC(void *);
@@ -17457,7 +17456,7 @@ void fn_8010DD08(void *arg0) {
     extern void *lbl_8056FFC8;
     extern M2C_UNK lbl_8056FF88;
     extern const f32 lbl_80572780, lbl_8057278C, lbl_80572794, lbl_80572798, lbl_8057279C, lbl_805727A0;
-    s32 i;
+    u32 i;
     void **base;
     u32 count;
     f32 f1, f2;
@@ -17469,15 +17468,15 @@ void fn_8010DD08(void *arg0) {
             count = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0x3B4);
             base = (void **) (lbl_8056FFBC + 0x228);
             if (f1 >= lbl_80572794) {
-                for (i = 0; i < count; i++) {
-                    void *obj = base[i];
+                for (i = 0; i < count; base++, i++) {
+                    void *obj = *base;
                     if (fn_801CC724(M2C_FIELD(obj, s32 *, 0x94)) == 6) {
                         M2C_FIELD(obj, u32 *, 0xB0) &= ~4;
                     }
                 }
             } else if (f1 >= lbl_80572798) {
-                for (i = 0; i < count; i++) {
-                    void *obj = base[i];
+                for (i = 0; i < count; base++, i++) {
+                    void *obj = *base;
                     if (fn_801CC724(M2C_FIELD(obj, s32 *, 0x94)) == 6) {
                         M2C_FIELD(obj, u32 *, 0xB0) |= 4;
                     }
@@ -17503,7 +17502,7 @@ void fn_8010DD08(void *arg0) {
         }
     }
 }
-
+#pragma opt_strength_reduction reset
 void fn_8010DE98(void *arg0) {
     M2C_UNK fn_8018E600();
     extern void *lbl_8056FFC8;
@@ -17664,14 +17663,15 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     void *p;
     void *actor;
     u8 *vt;
+State8010E278 *state = (State8010E278 *)self;
 
     fn_801474CC((void *) self, (s32) arg1, 0xA, arg2);
     vt = lbl_803FBAF0;
-    M2C_FIELD(self, void **, 0x10) = vt;
-    M2C_FIELD(self, void **, 0x14) = vt + 0xC;
-    M2C_FIELD(self, s32 *, 0x34) = 0;
-    M2C_FIELD(self, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84(M2C_FIELD(self, s32 *, 0x2C), 0x1ADB2);
+    state->vtable10 = vt;
+    state->vtable14 = vt + 0xC;
+    state->unk34 = 0;
+    state->unk38 = lbl_80572780;
+    fn_801B3A84(state->actor, 0x1ADB2);
     obj = M2C_FIELD(self, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -45850,14 +45850,15 @@ void fn_801490C0(void *arg0, s32 arg1) {
     u32 j;
     void *target;
     void *obj;
+    s32 count;
     s32 result;
     s32 sp8;
 
     if (M2C_FIELD(arg0, s32 *, 0x19C) != 0x12) return;
     obj = M2C_FIELD(arg0, void ***, 0x60)[0];
     entry = (u8 *)&lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
+    count = M2C_FIELD(entry, s32 *, 0xC) + 1;
     target = *(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (M2C_FIELD(entry, s32 *, 0xC) + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
-    { s32 count = M2C_FIELD(entry, s32 *, 0xC) + 1;
     i = 1;
     j = 0;
     n = 4;
@@ -45867,7 +45868,6 @@ void fn_801490C0(void *arg0, s32 arg1) {
         n += 4;
         i += 1;
         j += 1;
-    }
     }
     result = fn_80148A1C(arg0, arg1);
     if (result < 0) return;
