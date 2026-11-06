@@ -49,7 +49,7 @@ typedef struct Iter80073 {
     u8 unk4[8];
     u8 unkC[4];
     s32 unk10;
-    u8 pad[0xC];
+    u8 pad[4];
 } Iter80073;
 
 void fn_803AD000(Iter80073 *);
