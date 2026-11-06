@@ -9050,15 +9050,6 @@ if(!fn_802E6338(0,arg0,34,0,19,6,0)) {if(lbl_804DBB98[0x401]>=1U)fn_802D8780((vo
 return 0;
 }
 
-static inline void fn_802EF0A4_clear(void) {
-    extern u8 lbl_804DBB98[];
-    s32 i;
-    for (i = 0; i < 16; i++) {
-        lbl_804DBB98[i * 0x34] = 0;
-        lbl_804DBB98[i * 0x34 + 0x10] = 0;
-    }
-}
-
 u8 fn_802EF0A4(void) {
     extern u8 lbl_804DBB98[], lbl_803D7EB8[], lbl_8041D208[], lbl_8041D228[];
     u8 fn_802F10E4(s32, void *);
@@ -10421,8 +10412,7 @@ void fn_802F318C(void *arg0) {
                 u8 mode=fn_802F5634();
                 p[0x30]=mode;
                 fn_802EBA58(buffer,arg0,mode);
-                *(s32 *)(p+4)=3;
-                fn_802D8D90(p+0x10,2,60);
+                fn_802D8D90(p+0x10,(*(s32 *)(p+4)=3,2),60);
             }
         } else if(*(s32 *)(p+4)==3 || *(s32 *)(p+4)==1) {
             fn_802EBA58(buffer,arg0,p[0x30]);
@@ -12108,15 +12098,27 @@ if(lbl_804DC788[0x414]>=4) fn_802D8780((void*)0x90003,lbl_8041ED50);
 if(!p) {
 p=fn_802F8904(arg1);
 if(!p) {
-p->params.baud=arg2->baud; p->params.dataBits=arg2->dataBits; p->params.stopBits=arg2->stopBits; p->params.parity=arg2->parity;
-p->params.parityType=arg2->parityType; p->params.flow=arg2->flow; p->params.xon=arg2->xon; p->params.xoff=arg2->xoff; p->params.mask=arg2->mask;
+BtePortParameters *d=&p->params;
+u8 a,b;
+a=arg2->baud; b=arg2->dataBits; d->baud=a; d->dataBits=b;
+a=arg2->stopBits; b=arg2->parity; d->stopBits=a; d->parity=b;
+a=arg2->parityType; b=arg2->flow; d->parityType=a; d->flow=b;
+a=arg2->xon; b=arg2->xoff; d->xon=a; d->xoff=b;
+d->mask=arg2->mask;
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
 M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p->pad0[0];
 }
-p->params.baud=arg2->baud; p->params.dataBits=arg2->dataBits; p->params.stopBits=arg2->stopBits; p->params.parity=arg2->parity;
-p->params.parityType=arg2->parityType; p->params.flow=arg2->flow; p->params.xon=arg2->xon; p->params.xoff=arg2->xoff; p->params.mask=arg2->mask;
+{
+BtePortParameters *d=&p->params;
+u8 a,b;
+a=arg2->baud; b=arg2->dataBits; d->baud=a; d->dataBits=b;
+a=arg2->stopBits; b=arg2->parity; d->stopBits=a; d->parity=b;
+a=arg2->parityType; b=arg2->flow; d->parityType=a; d->flow=b;
+a=arg2->xon; b=arg2->xoff; d->xon=a; d->xoff=b;
+d->mask=arg2->mask;
+}
 fn_802FB610(arg0,arg1,(s32)arg2,arg3);
 }
 #pragma ANSI_alias reset
