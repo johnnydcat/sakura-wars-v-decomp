@@ -468,6 +468,7 @@ struct V4 {
     f32 x, y, z, w;
 };
 typedef struct SphereC92AC { struct V4 center; f32 radius; } SphereC92AC;
+typedef struct ShadowFlags { u32 unkHigh : 25; u32 dirty : 1; u32 unkLow : 6; } ShadowFlags;
 struct V4 fn_803A11D0(const struct V4 *, s32);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 static inline struct V4 V4_NegateXYZ(const struct V4 *v) { struct V4 r; r.x=-v->x; r.y=-v->y; r.z=-v->z; r.w=v->w; return r; }
@@ -2100,8 +2101,8 @@ void fn_801855E0(void *arg0) {
             if (M2C_FIELD(arg0, u32 *, 0x4C) & 8) fn_8018747C(arg0);
             obj = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
             if (obj != NULL) {
-                offset = (M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) * 0x28;
-                elem = (u8 *) M2C_FIELD(obj, u8 **, 0x40) + offset;
+                index = M2C_FIELD(lbl_8056FF68,u32*,(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)*4)&15;
+                elem=((u8 (*)[0x28])M2C_FIELD(obj,void**,0x40))[index];
             } else {
                 elem = NULL;
             }
@@ -21928,7 +21929,7 @@ void fn_801B0EA0(u8 *arg0) {
     if (Actor_IsOne(arg0)) {
         return;
     }
-    if (*(u32 *)(arg0 + 0xB0) & 0x20) {
+    if (*(volatile u32 *)(arg0 + 0xB0) & 0x20) {
         return;
     }
     if (!(*(u32 *)(*(u8 **)((u8 *)lbl_8056FFBC + 0x60) + 4) & 0x20000000)) {
@@ -22226,11 +22227,11 @@ vertices[3]=lbl_80573674;vertices[4]=lbl_80573674;
 vertices[9]=lbl_80573674;vertices[10]=lbl_80573678;
 vertices[15]=lbl_80573678;vertices[16]=lbl_80573674;
 vertices[21]=lbl_80573678;vertices[22]=lbl_80573678;
-if((M2C_FIELD(arg0,s32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
+if((M2C_FIELD(arg0,u32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  stage=M2C_FIELD(lbl_8056FFBC,void**,0x60);
  if(!stage||!(M2C_FIELD(stage,u32*,4)&0x20000000)){fn_80174E6C(query,-1);return;}
  sphere[0]=M2C_FIELD(arg0,f32*,0xBC);sphere[1]=M2C_FIELD(arg0,f32*,0xC0);sphere[2]=M2C_FIELD(arg0,f32*,0xC4);sphere[3]=M2C_FIELD(arg0,f32*,0xC8);sphere[4]=distance;
- M2C_FIELD(arg0,u32*,0x218)=0;M2C_FIELD(arg0,s32*,0xB0)=M2C_FIELD(arg0,s32*,0xB0)&~0x40;
+ M2C_FIELD(arg0,u32*,0x218)=0;M2C_FIELD(arg0,u32*,0xB0)&=~0x40;
  stage=M2C_FIELD(lbl_8056FFBC,void**,0x60);previous=M2C_FIELD(stage,s32*,0x120);fn_80175A60(stage,M2C_FIELD(arg0,s32*,0x454));
  stage=M2C_FIELD(lbl_8056FFBC,void**,0x60);entry=M2C_FIELD(arg0,void**,0x1F0);transform=stage;if(stage)transform=(u8*)stage+0x104;
  result=fn_80061018((u8*)stage+0x48,entry,0x1F4,transform,&sphere,(s32)arg4,1);
@@ -22243,7 +22244,7 @@ if((M2C_FIELD(arg0,s32*,0xB0)&0x40)&&!M2C_FIELD(lbl_8056FFBC,s32*,0x44)){
  if(!M2C_FIELD(arg0,s32*,0x218)){fn_80174E6C(query,-1);return;}
 }
 scale=M2C_FIELD(arg0,f32*,0x1A4)*(M2C_FIELD(M2C_FIELD(arg0,void**,0x238),f32*,0x398)*M2C_FIELD(arg0,f32*,0x194));
-i=0;if(count){defaultHit=lbl_8044AE5C;defaultPlane=lbl_803C3430;matrix=(u8*)arg0+0x150;for(;i<count;i++){
+i=0;if(count){matrix=(u8*)arg0+0x150;defaultPlane=lbl_803C3430;defaultHit=lbl_8044AE5C;for(;i<count;i++){
  fn_801C8D28(arg0);
  if(!fn_800A8AD0(resource,&shape,i,matrix))continue;
  t1C0=V4_Add((struct V4*)&shape,(struct V4*)&shape.e);
@@ -22280,12 +22281,12 @@ i=0;if(count){defaultHit=lbl_8044AE5C;defaultPlane=lbl_803C3430;matrix=(u8*)arg0
 rg=(u8)red;rg=(rg&~0xFF00)|((green<<8)&0xFF00);ba=(blue<<16)&0xFF0000;ba=(alpha<<24)|(ba&~0xFF000000);packed=rg|ba;
  t170=V4_Add((struct V4*)hit,(struct V4*)((u8*)hit+0x10));V4_CopyFloats(&plane[0],&t170);
 {
- f32 dx,dy,dz,dw,sx,sy,sz,sw;
+ f32 dw,dz,dy,dx,sw,sz,sy,sx,nw;
  sx=M2C_FIELD(&shape,f32*,0);sy=M2C_FIELD(&shape,f32*,4);sz=M2C_FIELD(&shape,f32*,8);sw=M2C_FIELD(&shape,f32*,12);
  dx=M2C_FIELD(arg2,f32*,0);plane[1].x=M2C_FIELD(hit,f32*,0x10);
  dy=M2C_FIELD(arg2,f32*,4);plane[1].y=M2C_FIELD(hit,f32*,0x14);
  dz=M2C_FIELD(arg2,f32*,8);plane[1].z=M2C_FIELD(hit,f32*,0x18);
- dw=M2C_FIELD(arg2,f32*,12);plane[1].w=M2C_FIELD(hit,f32*,0x1C);
+ dw=M2C_FIELD(arg2,f32*,12);nw=M2C_FIELD(hit,f32*,0x1C);plane[1].w=nw;
  line[0].x=sx;line[0].y=sy;line[0].z=sz;line[0].w=sw;
  line[1].x=dx;line[1].y=dy;line[1].z=dz;line[1].w=dw;
 }
