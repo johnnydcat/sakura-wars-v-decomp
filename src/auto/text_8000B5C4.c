@@ -27370,7 +27370,7 @@ void fn_80052010(void) {
 
 #pragma global_optimizer off
 void fn_80052014(void *arg0, void *arg1) {
- M2C_UNK fn_80052E50(void *,void *,void *,f32);
+ void fn_80052E50(void *,void *,void *,f32);
  M2C_UNK fn_8036E2B0(void);
  M2C_UNK fn_8036E3A4(void);
  M2C_UNK fn_8036E4CC(s32,s32);
@@ -29129,8 +29129,8 @@ void fn_8037E2BC(void*); f32 fn_80381588(u32); void fn_80059C58(void*,f32*,f32*)
 extern u8 lbl_803E6BB8[];extern const f32 lbl_805715C0;
 u8 *v;
 u32 i,mask;
-void *data,*values;
 u32 count,groups,divisor,quotient;
+void *data,*values;
 f32 zero;
 fn_80022978(arg0);M2C_FIELD(arg0,void**,4)=lbl_803E6BB8;fn_8037E2BC((u8*)arg0+0x34);
 M2C_FIELD(arg0,u32*,0x14)|=0x40;M2C_FIELD(arg0,s32*,0x60)=0;
@@ -29142,12 +29142,13 @@ M2C_FIELD(arg0,f32*,0x78)=fn_80381588(count);
 data=M2C_FIELD(arg0,void**,0x2c);
 groups=SwapU32_80048E44(*M2C_FIELD(data,u32**,0x30));M2C_FIELD(arg0,u32*,0x64)=groups;
 if(groups>=2) {
+count=M2C_FIELD(arg0,u32*,0x74);
 M2C_FIELD(arg0,f32*,0x170)=lbl_805715C0;M2C_FIELD(arg0,f32*,0x174)=lbl_805715C0;
 M2C_FIELD(arg0,u32*,0x30)=SwapU32_80048E44(M2C_FIELD(data,u32*,0x10));
 divisor=SwapU32_80048E44(M2C_FIELD(data,u32*,8));M2C_FIELD(arg0,u32*,0x144)=divisor;
-count=M2C_FIELD(arg0,u32*,0x74);quotient=(count-1)/divisor;
+quotient=(count-1)/divisor;
 M2C_FIELD(arg0,u32*,0x148)=quotient;
-M2C_FIELD(arg0,s32*,0x14c)=SwapF32p_8004747C((f32*)data+1)!=lbl_805715C0;
+M2C_FIELD(arg0,s32*,0x14c)=lbl_805715C0!=SwapF32p_8004747C((f32*)data+1);
 if(quotient==0) {M2C_FIELD(arg0,u32*,0x144)=count;M2C_FIELD(arg0,u32*,0x148)=1;}
 zero=lbl_805715C0;v=(u8*)arg0+0x84;i=0;
 goto dispatch;
