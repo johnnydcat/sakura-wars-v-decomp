@@ -28383,8 +28383,15 @@ void fn_8004CC70(void *arg0, f32 farg0) {
     void *obj;
     u32 start;
     s32 changed;
+    u32 u24; f32 v20;
+    u32 u1C; f32 v18;
+    u32 u14; f32 v10;
+    u32 uC; f32 v8;
+    f32 t;
+    f32 c;
+    f32 a;
+    f32 b;
     u32 kind, mode;
-    f32 a, b, c;
 
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
         return;
@@ -28408,17 +28415,19 @@ void fn_8004CC70(void *arg0, f32 farg0) {
             return;
         }
     }
-    M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x4C);
+    t = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x4C);
     M2C_FIELD(arg0, f32 *, 0x4C) = farg0;
     obj = M2C_FIELD(arg0, void **, 0x44);
-    if (lbl_80571470 == SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0x8))) {
+    M2C_FIELD(arg0, f32 *, 0x48) = t;
+    v20 = M2C_FIELD(obj, f32 *, 0x8); u24 = __lwbrx(&v20, 0);
+    if (lbl_80571470 == *(f32 *)&u24) {
         M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x3C);
         return;
     }
-    c = SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0xC));
+    v8 = M2C_FIELD(obj, f32 *, 0xC); uC = __lwbrx(&v8, 0); c = *(f32 *)&uC;
     mode = M2C_FIELD(obj, u32 *, 0x10);
-    b = SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0x8));
-    a = SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0x8)) - M2C_FIELD(arg0, f32 *, 0x48);
+    v10 = M2C_FIELD(obj, f32 *, 0x8); u14 = __lwbrx(&v10, 0); b = *(f32 *)&u14;
+    v18 = M2C_FIELD(obj, f32 *, 0x8); u1C = __lwbrx(&v18, 0); a = *(f32 *)&u1C - t;
     kind = M2C_FIELD(obj, u32 *, 0x4);
     M2C_FIELD(arg0, f32 *, 0x34) = fn_800232F0(arg0, SwapU32_80048E44(kind), SwapU32_80048E44(mode), a, b, c) * (M2C_FIELD(arg0, f32 *, 0x3C) - M2C_FIELD(arg0, f32 *, 0x38)) + M2C_FIELD(arg0, f32 *, 0x38);
 }
@@ -37545,13 +37554,8 @@ fn_8000FC40();
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
-#if FN80063CA8_PTR
-void *fn_80063CA8(void *, s32, s32, s32, char *);
-#else
-void fn_80063CA8(void *, s32, s32, s32, char *);
-#endif
-
 void *fn_800636FC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_80063CA8(void *, s32, s32, s32, char *);
     void fn_80063A78(struct VTask *);
     extern char lbl_803B7D60[];
     extern u8 lbl_803E70F0[];
