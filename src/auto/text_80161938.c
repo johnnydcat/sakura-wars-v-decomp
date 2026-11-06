@@ -43,6 +43,26 @@ static inline s32 PadTrig(u32 mask) {
     return ((M2C_FIELD(lbl_8056FF40, u32 *, 0x94) & mask) | (M2C_FIELD(lbl_8056FF40, u32 *, 0x90) & mask)) != 0;
 }
 
+M2C_UNK fn_801C8D28(void *);
+static inline void *GetCam801746AC(void) {
+    void *g = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
+    void *s = M2C_FIELD(g, void **, 0x46C);
+    if (s != NULL) {
+        fn_801C8D28(s);
+        return (u8 *)s + 0x150;
+    }
+    fn_801C8D28(g);
+    return (u8 *)g + 0x150;
+}
+static inline s32 WrapAngle801746AC(s32 d) {
+    s32 r = (d < 0) ? ((d & 0xFFFF) | 0xFFFF0000) : (d & 0xFFFF);
+    if (r >= 0x8000) {
+        r = r - 0x10000 + 1;
+    } else if (r < -0x8000) {
+        r = r + 0x10000 - 1;
+    }
+    return r;
+}
 typedef struct InitPair { s32 a, b; } InitPair;
 typedef struct InitOwner { u8 pad[0x7C0]; InitPair pairs[53]; } InitOwner;
 #pragma function_align 4
@@ -4972,7 +4992,8 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(arg0,s32*,0x114)=alloc;
  if(!alloc) goto fail;
  fn_8037EEDC(alloc,0,size);
- for(i=0,off=0,slot=0;i<count;i++,off+=0x17C,slot+=8) {
+ i=0; off=0; slot=0;
+ for(;i<count;off+=0x17C,slot+=8,i++) {
  module=M2C_FIELD(lbl_8056FFBC,void**,0x50);
  res=module ? (u8*)M2C_FIELD(module,void**,0x20)+off : NULL;
  entry=(u8*)M2C_FIELD(arg0,void**,0x114)+slot;
@@ -4983,7 +5004,7 @@ s32 fn_80175520(void *arg0, void *arg1) {
  M2C_FIELD(entry,s32*,0)=alloc;
  if(!alloc) goto fail;
  fn_8037EEDC(alloc,0,M2C_FIELD(entry,u32*,4)*4);
- for(j=0,itemoff=0,dataoff=0;j<M2C_FIELD(entry,u32*,4);j++,itemoff+=4,dataoff+=16) {
+ for(j=0,itemoff=0,dataoff=0;j<M2C_FIELD(entry,u32*,4);itemoff+=4,dataoff+=16,j++) {
  obj=fn_8000D760(0x9C);
  if(obj) fn_80174E00((u8*)obj+4,1);
  M2C_FIELD(M2C_FIELD(entry,void**,0),void**,itemoff)=obj;
