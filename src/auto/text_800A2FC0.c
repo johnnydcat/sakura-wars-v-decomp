@@ -11,7 +11,7 @@ static inline s32 IsHalfChar_BB44C(u8 c) { s32 r = 0; if ((u8)(c + 0xE0) <= 0x5E
 static inline s32 IsLeadLow_BB44C(u8 c) { s32 r = 0; if ((u8)(c + 0x7F) <= 0x1E) r = 1; return r; }
 static inline s32 IsLeadHigh_BB44C(u8 c) { s32 r = 0; if (c >= 0xE0) r = 1; return r; }
 static inline s32 IsLeadByte_BB44C(u8 c) { s32 r = 1; if (!IsLeadLow_BB44C(c) && !IsLeadHigh_BB44C(c)) r = 0; return r; }
-static inline s32 CharType_BB44C(u8 c) { s32 t; if (IsHalfChar_BB44C(c)) { t = 0; } else { t = 3; if (IsLeadByte_BB44C(c)) t = 1; } return t; }
+static inline s32 CharType_BB44C(u8 c) { s32 t; s32 l; if (IsHalfChar_BB44C(c)) { t = 0; } else { l = IsLeadByte_BB44C(c); t = 3; if (l) t = 1; } return t; }
 #pragma pop
 extern char lbl_803EC038[];
 #pragma cplusplus on
@@ -9156,9 +9156,11 @@ void fn_800BBF10(void *arg0) {
     void *buf;
     s32 alloced;
     s32 used;
+    void *self;
     u32 mul;
     void *p;
     s32 left;
+    void *q;
     s32 n;
     s32 max;
     s32 size;
@@ -9167,11 +9169,12 @@ void fn_800BBF10(void *arg0) {
     u32 color;
     s32 j;
 
-    node = M2C_FIELD(arg0, void **, 0x110);
+    self = arg0;
+    node = M2C_FIELD(self, void **, 0x110);
     if ((s32) node == 0) {
         return;
     }
-    if ((M2C_FIELD(arg0, u32 *, 0x74) >> 24) == 0) {
+    if ((M2C_FIELD(self, u32 *, 0x74) >> 24) == 0) {
         return;
     }
     count = 0;
@@ -9192,8 +9195,8 @@ void fn_800BBF10(void *arg0) {
         buf = NULL;
         alloced = 0;
     }
-    mul = M2C_FIELD(arg0, u32 *, 0x84);
-    fn_800B7528(arg0, 3, 1);
+    mul = M2C_FIELD(self, u32 *, 0x84);
+    fn_800B7528(self, 3, 1);
     m16 = (mul >> 16) & 0xFF;
     m24 = mul >> 24;
     m8 = (mul >> 8) & 0xFF;
@@ -9204,7 +9207,7 @@ void fn_800BBF10(void *arg0) {
         sp8 = 0;
         p = buf;
         left = count;
-        node = M2C_FIELD(arg0, void **, 0x110);
+        node = M2C_FIELD(self, void **, 0x110);
         while ((s32) node != 0) {
             n = fn_800BA140(node, (u16) i, (s32) p, left, &sp8);
             node = M2C_FIELD(node, void **, 0x64);
@@ -9213,22 +9216,22 @@ void fn_800BBF10(void *arg0) {
             p = (u8 *) p + n * 0x18;
         }
         if (check != 0xFFFFU) {
-            p = buf;
+            q = buf;
             for (j = 0; j < used; j++) {
-                color = M2C_FIELD(p, u32 *, 0x14);
-                M2C_FIELD(p, u32 *, 0x14) =
+                color = M2C_FIELD(q, u32 *, 0x14);
+                M2C_FIELD(q, u32 *, 0x14) =
                     (((u32) (((color & 0xFF) * m0) + 0xFF) >> 8)
                     | (((((color >> 8) & 0xFF) * m8) + 0xFF) & 0xFFFFFF00))
                     | ((((((color >> 24) * m24) + 0xFF) << 16) & 0xFF000000)
                     | ((((((color >> 16) & 0xFF) * m16) + 0xFF) << 8) & 0xFFFF0000));
-                p = (u8 *) p + 0x18;
+                q = (u8 *) q + 0x18;
             }
         }
         if (sp8 != 0 && used > 0) {
             fn_8036E564(sp8);
-            fn_8036E664(M2C_FIELD(arg0, s32 *, 0x98));
-            if (fn_800B7538(arg0) != 0) {
-                fn_8036E7B4((s32) buf, used, 4, (s32) arg0 + 0x14);
+            fn_8036E664(M2C_FIELD(self, s32 *, 0x98));
+            if (fn_800B7538(self) != 0) {
+                fn_8036E7B4((s32) buf, used, 4, (s32) self + 0x14);
             } else {
                 fn_8036E6F8((s32) buf, used, 4);
             }
@@ -24233,7 +24236,7 @@ s32 v;
 s32 i;
 u32 bits;
 DelObj4 *owned;
-if(!(M2C_FIELD(arg0,s32*,4)&0x40000000)) {
+if(TaskIsActive(arg0)) {
 switch(M2C_FIELD(arg0,s32*,0x34)) {
 case 1:
 p=fn_8001BB14(0xD0);
