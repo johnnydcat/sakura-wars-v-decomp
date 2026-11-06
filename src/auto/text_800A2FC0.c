@@ -7713,14 +7713,15 @@ void fn_800B3584(void *, s32);
 void fn_800B1AF8(void *arg0) {
 switch(M2C_FIELD(arg0,u32*,0x38)) {
 case 0: goto done; case 1: goto one;
-case 2: fn_800B1B50(arg0); break;
-case 3: fn_800B24E8(arg0); break;
-case 4: fn_800B2EC4(arg0); break;
-case 5: fn_800B329C(arg0); break;
-case 6: fn_800B3514(); break;
-case 7: fn_800B3518(); break;
-case 8: fn_800B351C(); break;
-} return;
+case 2: fn_800B1B50(arg0); return;
+case 3: fn_800B24E8(arg0); return;
+case 4: fn_800B2EC4(arg0); return;
+case 5: fn_800B329C(arg0); return;
+case 6: fn_800B3514(); return;
+case 7: fn_800B3518(); return;
+case 8: fn_800B351C(); return;
+default: return;
+}
 done: return;
 one: fn_800B3584(arg0,1);
 }
@@ -9803,16 +9804,13 @@ void fn_800B6AC0(void *arg0) {
     s32 fn_8000FD20();
     void fn_800B6B20(void *);
     void fn_8000C000();
-    s32 t;
 
     fn_800B6B20(arg0);
-    t = fn_8000FD20();
-    M2C_FIELD(arg0, s32 *, 0xE4) = t;
+    M2C_FIELD(arg0, s32 *, 0xE4) = fn_8000FD20();
     M2C_FIELD(arg0, void **, 0xF0) = fn_8000C000;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0x7F;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0x7F;
-    M2C_FIELD(arg0, u32 *, 0xDC) = 0xFFFFFFFF;
-    M2C_FIELD(arg0, u32 *, 0xE0) = 0;
+    M2C_FIELD(arg0, s64 *, 0xDC) = (s64)0xFFFFFFFF00000000LL;
 }
 
 void fn_800B6B1C(void) {
@@ -29600,20 +29598,11 @@ alpha=M2C_FIELD(arg0,u8 *,0x2C);
 #pragma use_lmw_stmw reset
 
 void fn_800E21C8(void *arg0) {
-    s32 fn_800193A4();
-    s32 fn_80019FEC();
-
-    void fn_800E1EC4(void *);
-    void fn_800E2080(void *);
-
-    if (fn_80019FEC() != 0) {
-    } else if (fn_800193A4() != 0) {
-    } else if (M2C_FIELD(arg0, u32 *, 0) < 5) {
-        fn_800E1D9C(arg0);
-    } else {
-        fn_800E1EC4(arg0);
-        fn_800E2080(arg0);
-    }
+ s32 fn_800193A4(); s32 fn_80019FEC();
+ void fn_800E1EC4(void *); void fn_800E2080(void *);
+ if(fn_80019FEC()!=0 || fn_800193A4()!=0) return;
+ if(M2C_FIELD(arg0,u32*,0)<5) fn_800E1D9C(arg0);
+ else {fn_800E1EC4(arg0); fn_800E2080(arg0);}
 }
 
 void fn_800E2234(void) {
