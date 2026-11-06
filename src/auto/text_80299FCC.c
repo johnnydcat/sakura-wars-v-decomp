@@ -2801,7 +2801,7 @@ void fn_802A0210(void *arg0) {
 s32 fn_802A7B20();
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
-M2C_UNK fn_802A0590(void *);
+void fn_802A0590(void *);
 void fn_802A0320(void *,s32);
 M2C_UNK fn_802A18B0(void *);
 extern f32 lbl_805750EC;
@@ -2824,6 +2824,77 @@ arg0=(u8*)arg0+4;
 fn_80351AB0(fn_802A7B20()+0x354);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
+
+#pragma cplusplus on
+extern "C" void fn_802A0320(void *arg0, s32 arg1) {
+ s32 fn_802A7B20(void);
+ M2C_UNK fn_803519D0(s32);
+ M2C_UNK fn_80351AB0(s32);
+ M2C_UNK fn_802A7FC0(s32,void *);
+ void *fn_8029B430(void);
+ s32 fn_802A00A0(void *, s32);
+ M2C_UNK fn_802A1450(void *);
+ extern f32 lbl_805750E8;
+ extern f32 lbl_805750EC;
+ extern f32 lbl_805750F8;
+ s32 i;
+ void *part;
+ void *part2;
+ void *p;
+ void *walk;
+ f32 one;
+ f32 zero;
+ f32 scale;
+ f64 magic;
+ f32 rate;
+ f32 t;
+ f32 remain;
+ zero = lbl_805750EC;
+ scale = lbl_805750F8;
+ rate = M2C_FIELD(arg0,f32*,0xD4) * (f32)(M2C_FIELD(arg0,u8*,0xEA) * M2C_FIELD(arg0,u16*,0xEC)) / scale;
+ if (zero == rate) return;
+ t = M2C_FIELD(arg0,f32*,0xD8) / rate;
+ one = lbl_805750E8;
+ remain = (f32)arg1;
+ while (t < remain) {
+  remain -= t;
+  if (fn_802A00A0(arg0, 1)) {
+   fn_803519D0(fn_802A7B20()+0x354);
+   if(M2C_FIELD(arg0,u8*,0xCD)!=0) {
+   part=arg0; if(arg0) part=(u8*)arg0+0xC0;
+   fn_802A7FC0(fn_802A7B20(),part);
+   M2C_FIELD(arg0,u8*,0xCD)=0;
+   }
+   if(M2C_FIELD(arg0,u8*,0xCC)!=0) {
+   part2=arg0; if(arg0) part2=(u8*)arg0+0xB4;
+   ((void (*)(void *,void *))fn_8029B550)(fn_8029B430(),part2);
+   M2C_FIELD(arg0,u8*,0xCC)=0;
+   }
+   walk=arg0; i=0;
+   do {
+   fn_803519D0(fn_802A7B20()+0x354);
+   if(i>15) p=NULL; else p=M2C_FIELD(walk,void**,0x100);
+   if(!p) {fn_80351AB0(fn_802A7B20()+0x354);}
+   else {
+   fn_802A1450(p);
+   M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(walk,void**,0x100));
+   M2C_FIELD(walk,void**,0x100)=NULL;
+   fn_80351AB0(fn_802A7B20()+0x354);
+   }
+   ++i; walk=(u8*)walk+4;
+   }while(i<16);
+   fn_80351AB0(fn_802A7B20()+0x354);
+   return;
+  }
+  M2C_FIELD(arg0,s32*,0x160)++;
+  rate = M2C_FIELD(arg0,f32*,0xD4) * (f32)(M2C_FIELD(arg0,u8*,0xEA) * M2C_FIELD(arg0,u16*,0xEC)) / scale;
+  if (zero == rate) return;
+  t = one / rate;
+ }
+ t -= remain;
+ M2C_FIELD(arg0,f32*,0xD8) = t * rate;
+}
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void fn_802A0830(void *arg0, s32 arg1, s32 arg2) {
