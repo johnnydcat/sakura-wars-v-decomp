@@ -4189,14 +4189,15 @@ i++;p+=0x34;
 }
 
 #pragma global_optimizer on
+#pragma scheduling 750
 void fn_802E56E0(u8 *arg0, void *arg1, u8 arg2) {
 s32 fn_8021864C(void*,void*,s32);
 void *memcpy(void*,const void*,u32);
 BteSyncRequest event;
-u32 i;
 BteSyncRecord *p;
-u16 j;
+u32 i;
 BteSyncRecord *q;
+u16 j;
 i=0; p=(BteSyncRecord*)(lbl_804D8ED8+0x1854);
 do {
 u32 state=p->state;
@@ -5070,6 +5071,7 @@ u8 address[6];
 u8 params[16];
 u8 *p=arg2;
 u16 handle;
+u8 first;
 s32 opcode=arg0;
 if(opcode!=0x802){
 if(opcode<0x802){if(opcode>=0x801)goto scan;}
@@ -5093,8 +5095,8 @@ c13:fn_802E01C4(arg1,0,0);return;
 c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
-p++;
-address[5]=*p++;address[4]=*p++;address[3]=*p++;address[2]=*p++;address[1]=*p++;address[0]=*p++;
+first=p[1];
+address[5]=first;address[4]=p[2];address[3]=p[3];address[2]=p[4];address[1]=p[5];address[0]=p[6];
 ((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
@@ -8860,8 +8862,9 @@ void fn_802F8004(u32 arg0) {
  }
 }
 
-void fn_802F809C(void *arg0,s32 arg1,u8 *arg2) {
+#pragma push
 #pragma global_optimizer off
+void fn_802F809C(void *arg0,s32 arg1,u8 *arg2) {
 void *fn_802F88B0(s32,u32);void fn_802F8A64(void*,s32,u32);void fn_802FB778(s32,s32,s32);
 M2C_UNK fn_802D5CB0(s32);M2C_UNK fn_802D60E0(void*,void*);
 extern u8 lbl_8041EE60[],lbl_8041EE84[];
@@ -8893,8 +8896,8 @@ void (*cb)(u32,u8)=M2C_FIELD(p,void (**)(u32,u8),0x8c);
 flags=(flags|1)&M2C_FIELD(p,u32*,0x88);
 if(cb&&flags)cb(flags,p[0]);
 }
-#pragma global_optimizer on
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer on
