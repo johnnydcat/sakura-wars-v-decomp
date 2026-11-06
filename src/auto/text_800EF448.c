@@ -61,6 +61,14 @@ static inline BOOL IsTypeCategory(s32 type, s32 category) {
 
 typedef struct { s32 v[4]; } Vec4i_ED64;
 typedef struct { f32 v[4]; } Vec4f_ED64;
+static inline Vec4f_ED64 ActorPositionFC6F0(void *obj) {
+ Vec4f_ED64 pos;
+ pos.v[0]=M2C_FIELD(obj,f32*,0xBC);
+ pos.v[1]=M2C_FIELD(obj,f32*,0xC0);
+ pos.v[2]=M2C_FIELD(obj,f32*,0xC4);
+ pos.v[3]=M2C_FIELD(obj,f32*,0xC8);
+ return pos;
+}
 extern const Vec4f_ED64 lbl_803BD4D0;
 extern f32 lbl_80572988, lbl_8057298C;
 
@@ -1629,13 +1637,14 @@ void fn_800F14E4(void *arg0) {
     Vec4 tmp;
     f32 mtx[12];
     u8 *owner;
-    Self *self;
-    u8 *actor;
-    u32 i;
-    void **list;
-    u32 count;
-    s32 value;
     void *obj;
+    s32 value;
+    u32 count;
+    void **list;
+    u32 i;
+    u8 *actor;
+    Self *self;
+    u8 *p;
     void *table;
     void *entry;
     void *eff;
@@ -1666,23 +1675,23 @@ void fn_800F14E4(void *arg0) {
             actor = M2C_FIELD(owner, u8 **, 0x46C);
             if (actor != NULL) {
                 fn_801C8D28(actor);
-                actor += 0x150;
+                p = actor + 0x150;
             } else {
                 fn_801C8D28(owner);
-                actor = owner + 0x150;
+                p = owner + 0x150;
             }
-            fn_8039E9C0(mtx, actor, -0x4000);
+            fn_8039E9C0(mtx, p, -0x4000);
             fn_8039E414(mtx, mtx);
         } else {
             actor = M2C_FIELD(owner, u8 **, 0x46C);
             if (actor != NULL) {
                 fn_801C8D28(actor);
-                actor += 0x150;
+                p = actor + 0x150;
             } else {
                 fn_801C8D28(owner);
-                actor = owner + 0x150;
+                p = owner + 0x150;
             }
-            fn_8039E414(mtx, actor);
+            fn_8039E414(mtx, p);
         }
         owner = self->owner;
         mode = self->mode;
@@ -8134,7 +8143,7 @@ void fn_800FC524(void *arg0) {
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma dont_inline off
 void fn_800FC6F0(void *arg0) {
 extern u8 lbl_803BC680[];
 extern const f32 lbl_805724D0,lbl_805724D4;
@@ -8187,7 +8196,7 @@ a=base;b=base+0x60;c=base+0xc0;d=base+0x120;
 for(i=0;i<M2C_FIELD(lbl_8056FFBC,u32*,0xbb0);i++){
 obj=*list;
 x=M2C_FIELD(obj,f32*,0xbc);y=M2C_FIELD(obj,f32*,0xc0);z=M2C_FIELD(obj,f32*,0xc4);w=M2C_FIELD(obj,f32*,0xc8);
-out.v[0]=x;out.v[1]=y;out.v[2]=z;out.v[3]=w;
+VecSet80136CB0(out.v,x,y,z,w);
 if(dir.v[2]>lbl_805724D4)fn_8039EBFC(&out,a,16);
 else if(dir.v[0]>lbl_805724D8)fn_8039EBFC(&out,b,16);
 else if(dir.v[0]<lbl_805724E0)fn_8039EBFC(&out,c,16);
