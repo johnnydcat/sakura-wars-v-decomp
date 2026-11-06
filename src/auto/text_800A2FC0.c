@@ -3757,16 +3757,22 @@ s32 fn_800A9720(s32 arg0) {
 
 #pragma opt_propagation off
 M2C_UNK fn_800A9750(void *arg0) {
- M2C_UNK fn_8000D82C(s32);
- s32 temp;
- temp=M2C_FIELD(arg0,s32*,0);
- if(temp != 0) {fn_8000D82C(temp);M2C_FIELD(arg0,s32*,0)=0;}
- temp=M2C_FIELD(arg0,s32*,8);
- if(temp != 0) {
- if((u32)temp != 0) {fn_8000D82C(temp-16);}
- M2C_FIELD(arg0,s32*,8)=0;
- }
- M2C_FIELD(arg0,s32*,4)=0;
+    M2C_UNK fn_8000D82C(s32);
+    s32 temp;
+
+    temp = M2C_FIELD(arg0, s32 *, 0);
+    if (temp != 0) {
+        fn_8000D82C(temp);
+        M2C_FIELD(arg0, s32 *, 0) = 0;
+    }
+    temp = M2C_FIELD(arg0, s32 *, 8);
+    if (temp != 0) {
+        if ((u32) temp != 0) {
+            fn_8000D82C(temp - 0x10);
+        }
+        M2C_FIELD(arg0, s32 *, 8) = 0;
+    }
+    M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 #pragma opt_propagation reset
 void *fn_800A97BC(void *arg0, s32 arg1, s32 arg2) {
@@ -35169,10 +35175,4 @@ void fn_800CFB4C(void *arg0) {
         }
         break;
     }
-}
-static inline u32 swapResourceOffset(u32 x) {
- u32 off=x<<24;
- off=__rlwimi(off,x,8,8,15);
- off=__rlwimi(off,x,24,16,23);
- return __rlwimi(off,x,8,24,31);
 }
