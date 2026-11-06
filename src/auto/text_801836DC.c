@@ -19257,6 +19257,7 @@ void fn_801C2AEC(void *arg0, const void *arg1) {
     fn_8015FF18(M2C_FIELD(arg0, s32 *, 0x90), M2C_FIELD(arg1, const s32 *, 0x50));
 }
 
+#pragma global_optimizer off
 s32 fn_801C2B50(void *arg0) {
 void *fn_80140C68(void*,void*,s32,void*,void*,s32);
 extern s32 lbl_8056FF68; extern s32 lbl_8056FF6C;
@@ -19293,6 +19294,7 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)++;
 }
 M2C_FIELD(arg0,u32*,4)|=0x20000000;return 1;
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer reset
 #pragma cplusplus on
