@@ -29305,7 +29305,8 @@ extern "C" void fn_801C0A04(void *arg0, s32 arg1) {
     void *actor;
     s32 team;
     u32 i;
-    if (Actor_IsType0(M2C_FIELD(arg0, s32 *, 0x94))) {
+    BOOL unset = fn_801CC084(M2C_FIELD(arg0, s32 *, 0x94)) == 0;
+    if (unset) {
         actor = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
         team = M2C_FIELD(actor, s32 *, 0x3B4);
         count = ((u32 (*)(void *, s32 *))fn_801CC49C)(list, 0);
@@ -34196,8 +34197,8 @@ s32 fn_801CD344(s32 arg0, s32 arg1) {
     s32 name;
     void *table;
     char *p;
-    table=M2C_FIELD(arg0,void**,0x18);
-    if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
+    table=((void **)arg0)[6];
+    if (!(table!=0 && (u8)arg1<M2C_FIELD(table,u8*,0xC))) name=0;
     else name=M2C_FIELD(table,s32**,0)[(u8)arg1];
     fn_8021C474((s32)lbl_8044B738,name,0xFF);
     if ((s8)lbl_8044B738[0]==0) {
