@@ -1037,6 +1037,11 @@ extern "C" void *fn_8032B2C0(void *,void *,void *);
 extern "C" void *fn_8032B880(void *,void *,void *);
 extern "C" void *fn_8032CCD0(void *,void *,void *);
 extern "C" void *fn_80324FA0(void *,void *,void *);
+static inline void *New80326A(void *arg1) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p) p=fn_8032A2D0(p,arg1); return p; }
+static inline void *New80326B(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p) p=fn_8032B2C0(p,arg1,&r); return p; }
+static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p) p=fn_8032B880(p,arg1,&r); return p; }
+static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p) p=fn_8032CCD0(p,arg1,&r); return p; }
+static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p) p=fn_80324FA0(p,arg1,&r); return p; }
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
 
 if(tag==0x70616E31)goto case0;
