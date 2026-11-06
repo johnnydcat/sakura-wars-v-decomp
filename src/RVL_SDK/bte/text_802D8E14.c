@@ -1538,7 +1538,7 @@ memset(event,0,8);event[7]=arg0[0x16];fn_802D8E14(event,arg0+8);
 status=*arg1;
 if(!status) {
 if(!arg0[0x19]){
-fn_802EEE7C(lbl_8056F6F8,arg0[0x14]); status=fn_802EEC38(arg0[0x16]);
+fn_802EEE7C(lbl_8056F6F8,arg0[0x14]); status=((u8 (*)(u32))fn_802EEC38)(arg0[0x16]);
 if(status){if((u8)lbl_80570448>=5U)fn_802D87A0((void*)0x504,lbl_8041ACA0,status);fn_802EEB70(arg0[0x16]);}
 }else fn_802DE3E0(arg0,0x170B,0);
 }
@@ -4211,10 +4211,10 @@ void fn_802EA544(void) {
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-#pragma scheduling 750
 void fn_802EA91C(u32 arg0, u8 *arg1) {
   s32 fn_802F178C(u32,u8 *);
   u8 *p=BteFindChannel802EAE3C(arg0);
+  u8 flags;
   if(p) {
    if(M2C_FIELD(arg1,u8*,2)==0 || M2C_FIELD(arg1,u16*,4)>0x69B) {
     M2C_FIELD(p,u16*,0x12)=0x69B;
@@ -4225,7 +4225,9 @@ void fn_802EA91C(u32 arg0, u8 *arg1) {
    M2C_FIELD(arg1,u8*,2)=0;
    M2C_FIELD(arg1,u16*,0)=0;
    fn_802F178C(arg0,arg1);
-   if(BteOrByte802EA91C(p+1,2)&4) {
+   flags=M2C_FIELD(p,u8*,1)|2;
+   M2C_FIELD(p,u8*,1)=flags;
+   if(flags&4) {
     M2C_FIELD(p,u8*,0)=4;
     (*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100);
    }
