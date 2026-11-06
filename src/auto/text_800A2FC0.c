@@ -20331,7 +20331,6 @@ if(!(M2C_FIELD(M2C_FIELD(arg0,void**,0x78),u32*,4)&0x80000000)){M2C_FIELD(arg0,V
 }
 #pragma opt_common_subs reset
 
-#pragma opt_propagation off
 void fn_800CDD40(void *arg0) {
 void fn_800CED80(void *); void fn_800CEE94(void *); void fn_800CEFAC(void *); void fn_800CF050(void *);
 extern s32 lbl_803ECE90[3];
@@ -34110,9 +34109,9 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
 #pragma global_optimizer off
 s32 fn_800ED274(s32 base,s32 size,void *info,u32 arg3) {
 s32 fn_800ED0C0(u32);
-u8 *arg0=(u8 *)base;
-u32 arg1=(u32)size;
 u32 *arg2=(u32 *)info;
+u32 arg1=(u32)size;
+u8 *arg0=(u8 *)base;
 register u32 value;
 u32 shift,mask;
 value=ReadBoundedWord(arg0,arg1,arg2[0]);
