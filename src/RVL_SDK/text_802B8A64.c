@@ -1,5 +1,9 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+extern s32 lbl_805703A8;
+extern u8 lbl_805703B5;
+extern void (*lbl_8056F634)(void);
+extern char lbl_804198C8[], lbl_804198E0[];
 extern u64 __OSStartTime;
 extern s32 lbl_8056F638, lbl_805703C0;
 extern u8 lbl_804AA450[];
