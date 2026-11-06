@@ -1746,42 +1746,51 @@ void fn_8038C2B0(void) {
         switch (val) {
         case 0x41574C93:
             lbl_8056FB64 = lbl_80575928;
-            break;
+            return;
         case 0xC2B42F78:
             lbl_8056FB64 = lbl_80575928;
-            break;
+            return;
         case 0xC28D5A99:
             lbl_8056FB64 = lbl_805758E8;
-            break;
+            return;
         case 0xC2AEB218:
             lbl_8056FB64 = lbl_8057592C;
-            break;
+            return;
         case 0xC1A2C9C2:
             lbl_8056FB64 = lbl_805758E8;
-            break;
+            return;
         case 0xBF965851:
             lbl_8056FB64 = lbl_80575930;
-            break;
+            return;
         case 0xC20C4FBE:
             lbl_8056FB64 = lbl_80575934;
-            break;
+            return;
         case 0xC2BECBEA:
             lbl_8056FB64 = lbl_80575934;
-            break;
+            return;
         case 0x45BDB56A:
             lbl_8056FB64 = lbl_80575934;
-            break;
+            return;
         case 0x45BD8134:
             lbl_8056FB64 = lbl_80575908;
-            break;
+            return;
         case 0x45BFFBFD:
             lbl_8056FB64 = lbl_80575908;
+            return;
+        }
+        if (val == 0xC2CBCF88) {
+            lbl_8056FB64 = lbl_805758E8;
+            return;
+        }
+        switch (val) {
+        case 0x4214A7D8:
+            lbl_8056FB64 = lbl_80575938;
             break;
-        default:
-            if (val == 0xC2CBCF88) lbl_8056FB64 = lbl_805758E8;
-            else if (val == 0x4214A7D8) lbl_8056FB64 = lbl_80575938;
-            else if (val == 0x40366F3A) lbl_8056FB64 = lbl_8057593C;
-            else if (val == 0xC20D3078) lbl_8056FB64 = lbl_805758E8;
+        case 0x40366F3A:
+            lbl_8056FB64 = lbl_8057593C;
+            break;
+        case 0xC20D3078:
+            lbl_8056FB64 = lbl_805758E8;
             break;
         }
         break;
@@ -1789,13 +1798,29 @@ void fn_8038C2B0(void) {
         if (val == 0x404D3880) lbl_8056FB64 = lbl_80575940;
         break;
     case 0x7D7:
-        if (val == 0x43807603) lbl_8056FB64 = lbl_8057592C;
-        else if (val == 0x41A5CC44) lbl_8056FB64 = lbl_80575944;
-        else if (val == 0xC23DD65C) lbl_8056FB64 = lbl_80575944;
-        else if (val == 0x41F54404) lbl_8056FB64 = lbl_80575944;
-        else if (val == 0xC30B35E8) lbl_8056FB64 = lbl_80575944;
-        else if (val == 0x41678ADB) lbl_8056FB64 = lbl_80575944;
-        else if (val == 0x43949C1B) lbl_8056FB64 = lbl_805758F0;
+        switch (val) {
+        case 0x43807603:
+            lbl_8056FB64 = lbl_8057592C;
+            break;
+        case 0x41A5CC44:
+            lbl_8056FB64 = lbl_80575944;
+            break;
+        case 0xC23DD65C:
+            lbl_8056FB64 = lbl_80575944;
+            break;
+        case 0x41F54404:
+            lbl_8056FB64 = lbl_80575944;
+            break;
+        case 0xC30B35E8:
+            lbl_8056FB64 = lbl_80575944;
+            break;
+        case 0x41678ADB:
+            lbl_8056FB64 = lbl_80575944;
+            break;
+        case 0x43949C1B:
+            lbl_8056FB64 = lbl_805758F0;
+            break;
+        }
         break;
     case 0x7D9:
         if (val == 0xC2D95100) lbl_8056FB64 = lbl_80575948;
@@ -14129,15 +14154,21 @@ void fn_803A87C8(void *arg0,void *arg1){
  state.depth=0;state.done=0;state.data=0;state.size=0;state.returns[0]=0;state.returns[1]=0;
  StreamParse87C8(&state,arg1);
  do{
-switch((u32)state.kind){
-case 0x10000000:fn_803A8004(arg0,state.data,state.size);break;
-case 0x30000000:fn_803A8004(arg0,state.data,state.size);break;
-case 0x40000000:fn_803A8004(arg0,state.data,state.size);break;
-case 0x0:fn_803A8004(arg0,state.data,state.size);break;
-case 0x20000000:fn_803A8004(arg0,state.data,state.size);break;
-case 0x50000000:fn_803A8004(arg0,state.data,state.size);break;
-case 0x60000000:fn_803A8004(arg0,state.data,state.size);break;
-}
+if(state.kind!=0x10000000){
+if(state.kind!=0x30000000){
+if(state.kind!=0x40000000){
+if(state.kind!=0){
+if(state.kind!=0x20000000){
+if(state.kind!=0x50000000){
+if(state.kind!=0x60000000){
+}else{fn_803A8004(arg0,state.data,state.size);}
+}else{fn_803A8004(arg0,state.data,state.size);}
+}else{fn_803A8004(arg0,state.data,state.size);}
+}else{fn_803A8004(arg0,state.data,state.size);}
+}else{fn_803A8004(arg0,state.data,state.size);}
+}else{fn_803A8004(arg0,state.data,state.size);}
+}else{fn_803A8004(arg0,state.data,state.size);}
+
  }while(StreamNext87C8(&state));
 }
 #pragma use_lmw_stmw reset
