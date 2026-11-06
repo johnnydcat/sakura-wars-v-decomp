@@ -36930,3 +36930,4 @@ extern "C" void fn_8018F1C8(void *arg0) {
     ((ActorVt *)arg0)->v28();
 }
 #pragma cplusplus reset
+typedef struct Flag801BD6F0 { unsigned int high : 9; unsigned int active : 1; unsigned int low : 22; } Flag801BD6F0;
