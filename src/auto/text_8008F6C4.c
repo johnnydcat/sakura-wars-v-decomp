@@ -90,7 +90,7 @@ s32 fn_8008F6C4(const void *arg0) {
     return -1;
 }
 
-void fn_8008F73C(s32 *arg0, Variant *arg1) {
+void fn_8008F73C(s32 *arg0, const Variant *arg1) {
     M2C_UNK fn_803AC664(s32 *, const char *, ...);
     M2C_UNK fn_803ACA8C(s32 *);
     s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
@@ -106,11 +106,13 @@ void fn_8008F73C(s32 *arg0, Variant *arg1) {
     s32 count;
     s32 len;
     s32 ret;
+    s32 type;
     s32 v;
     f32 f;
 
+    type = arg1->type;
     *arg0 = 0;
-    switch (arg1->type) {
+    switch (type) {
     case 0:
         if (arg1->type == 0) v = arg1->value.i;
         else if (arg1->type == 1) v = (s32)arg1->value.f;
