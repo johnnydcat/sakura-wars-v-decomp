@@ -14281,7 +14281,7 @@ M2C_UNK fn_80245CF0(void) {
  memset(&state->extra[0],0,8);
  memset(&state->extra[1],0,8);
  counts=state->counts;
- for(i=0;i<6;i++) counts[i]=0;
+ for(i=6;i>0;--i) *counts++=0;
  state->unk3F8=0;
  }
  state->unk0++;
@@ -15489,7 +15489,7 @@ void fn_80249034(void) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK fn_803540A0(volatile void *);
@@ -15520,7 +15520,7 @@ void fn_8024909C(void) {
         fn_803546C0((s32) (base + 0xE6), old);
     }
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_80249158(void) {
     extern volatile s32 lbl_80462198[];
     volatile s32 *p = lbl_80462198;
@@ -35808,15 +35808,14 @@ void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 void fn_8027FB98(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 rate;
     s32 frames;
-    s32 q;
 
     rate = 1000 / arg4;
-    q = arg0 / arg4;
     frames = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)
            + ((M2C_FIELD(arg1, s32 *, 0xC) / 10 * 2 + M2C_FIELD(arg1, s32 *, 0x8) * 0x1A574)
               + (M2C_FIELD(arg1, s32 *, 0x10) * 30 + M2C_FIELD(arg1, s32 *, 0xC) * 0x706));
-    *arg2 = frames * rate + M2C_FIELD(arg1, s16 *, 0x1E) * (rate / 2);
-    *arg3 = q;
+    frames = frames * rate + M2C_FIELD(arg1, s16 *, 0x1E) * (rate / 2);
+    *arg2 = frames;
+    *arg3 = arg0 / arg4;
 }
 void fn_8027FC4C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 scale, half, mins, frames, secs;
@@ -39016,12 +39015,11 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_8028678C(s32 arg0) {
     extern volatile s32 lbl_8048A028[];
     extern const s8 lbl_803D2208[];
     volatile s32 *s = lbl_8048A028;
-    volatile s32 *t;
     s32 sp8;
 
     if (fn_8023D288((s8 *)lbl_803D2208, &sp8) == 0) {
@@ -39031,12 +39029,10 @@ void fn_8028678C(s32 arg0) {
     if (s[0] <= 1 || s[1] != arg0) {
         s[1] = arg0;
         if (arg0 == -1) {
-            t = s + 2;
-            t[1] = 1;
+            inline_set_period(s + 2, 1);
             s[2] = 0;
         } else {
-            t = s + 2;
-            t[1] = *(u32 *)0x800000F8 >> 2;
+            inline_set_period(s + 2, *(u32 *)0x800000F8 >> 2);
             s[2] = 0;
         }
     }
