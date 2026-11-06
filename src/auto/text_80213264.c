@@ -186,6 +186,7 @@ success=0;fn_8009429C(arg0,&success);return;
 
 #pragma cplusplus on
 #pragma global_optimizer off
+#pragma use_frame_pointer off
 extern "C" void fn_802137F0(void *arg0) {
 void *fn_800D9724(void);s32 fn_800D9760(void);void *fn_8001787C(s32);
 s32 fn_8000FD20(void);void *fn_800C015C(void*,void*,s32,s32);
@@ -255,6 +256,7 @@ failed:
 M2C_FIELD(arg0,s32*,0x58)=11;error=-1;fn_8009429C(arg0,&error);break;
 }
 }
+#pragma use_frame_pointer reset
 #pragma global_optimizer reset
 #pragma cplusplus off
 
