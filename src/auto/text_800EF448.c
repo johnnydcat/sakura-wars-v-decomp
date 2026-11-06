@@ -1,6 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef struct SelectedActors37EB4 { s32 count; void *actors[1]; } SelectedActors37EB4;
 static inline s32 *SelectedCount37EB4(s32 manager) { return (s32 *)(manager+0xBB0); }
 typedef struct MapCellVisit4342C { u32 value; u32 highFlags:13; u32 visited:1; u32 lowFlags:18; } MapCellVisit4342C;
 #pragma cplusplus on
@@ -31935,8 +31936,7 @@ s32 fn_80136CB0(void *arg0, f32 *out, f32 *in) {
  void *other;
  s32 type,slot;
  f32 w,z,y,x;
- x=((UnkVec4_1045*)in)->x;y=((UnkVec4_1045*)in)->y;z=((UnkVec4_1045*)in)->z;w=((UnkVec4_1045*)in)->w;
- ((UnkVec4_1045*)out)->x=x;((UnkVec4_1045*)out)->y=y;((UnkVec4_1045*)out)->z=z;((UnkVec4_1045*)out)->w=w;
+ w=in[3];z=in[2];y=in[1];x=in[0];out[0]=x;out[1]=y;out[2]=z;out[3]=w;
  if(M2C_FIELD(actor,s32*,0x4d8)==1){
  row=(u8*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+kind*0x17c;
  fn_803787CC(&origin,in,(u8*)row+0x70);
@@ -32461,6 +32461,7 @@ M2C_UNK fn_80137E30(void *arg0, s32 arg1) {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline off
+#pragma opt_common_subs off
 extern "C" void fn_80137EB4(void *arg0) {
 f32 fn_800B4758(s32);
 M2C_UNK fn_801A5B18(void *,s32,s32,s32,s32,f32);
