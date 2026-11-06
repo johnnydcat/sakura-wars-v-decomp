@@ -4041,6 +4041,7 @@ void fn_802EA544(void) {
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
+#pragma scheduling 750
 void fn_802EA91C(u32 arg0, u8 *arg1) {
   s32 fn_802F178C(u32,u8 *);
   u8 *p=BteFindChannel802EAE3C(arg0);
