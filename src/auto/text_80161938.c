@@ -42,9 +42,6 @@ return M2C_FIELD(list,void***,0x1C)[index];
 
 
 typedef struct { s32 zero, owner, id; f32 value; s32 enabled, tail; } Event6678C;
-static inline u32 SwapU32_688D0(u32 x) {
-    return ((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000));
-}
 extern u8 lbl_804034D0[];
 extern char lbl_803C0B38[];
 extern void *lbl_8056FFBC;
@@ -331,7 +328,6 @@ void fn_80161C18(void *arg0) {
 #pragma dont_inline off
 #pragma global_optimizer on
 #pragma opt_common_subs off
-#pragma opt_propagation off
 void fn_80161E40(void *arg0){
 void fn_803ABC60(void*);
 s32 fn_801661D0(s32);
@@ -361,8 +357,8 @@ void *a,*b,*mgr;
 M2C_FIELD(arg0,f32*,0x200)=lbl_80573120;
 M2C_FIELD(arg0,s32*,0x194)=fn_80166244(1);
 if(M2C_FIELD(arg0,s32*,4)&1){
-M2C_FIELD(arg0,s32*,0x4c)=2;
 M2C_FIELD(arg0,u32*,4)&=~1;
+M2C_FIELD(arg0,s32*,0x4c)=2;
 }else M2C_FIELD(arg0,s32*,0x4c)=1;
 mgr=lbl_8056FF88;
 a=mgr?M2C_FIELD(lbl_8056FF88,void**,0x98):NULL;
@@ -424,7 +420,6 @@ failed:
 M2C_FIELD(arg0,u32*,4)|=0x40000000;
 }
 }
-#pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma global_optimizer off
 #pragma pop
