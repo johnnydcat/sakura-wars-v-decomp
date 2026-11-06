@@ -4060,18 +4060,22 @@ s32 fn_8022E908(s32 arg0, s32 arg1) {
             M2C_FIELD(result, u8 *, 3) = 1;
         }
     } else {
-        count = stats[2];
-        offset = stats[1] * 0x68;
-        base = lbl_804525F0;
+        s32 offset2;
+        u8 *base2;
+        s32 i2;
+        s32 count2;
+        offset2 = stats[1] * 0x68;
+        count2 = stats[2];
+        base2 = lbl_804525F0;
         result = NULL;
-        for (i = 0; i < count; i++) {
-            result = base + offset;
-            if ((s8) base[offset] == 0) {
+        for (i2 = 0; i2 < count2; i2++) {
+            result = base2 + offset2;
+            if ((s8) base2[offset2] == 0) {
                 break;
             }
-            offset += 0x68;
+            offset2 += 0x68;
         }
-        if (i == count) {
+        if (i2 == count2) {
             result = NULL;
         } else {
             fn_8022E7F8(result, 0, 0, 0, (void **) arg0);
