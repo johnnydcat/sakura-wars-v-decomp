@@ -24832,11 +24832,12 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
  if(flags>=0) {
  u64 *d=(u64*)dst;
  u64 *p=(u64*)src;
- u64 a,b,c,e;
+ u64 b,c,e;
+ s32 step=stride>>3;
  delta+=64;
  for(i=0;i<2;i++) {
- b=p[1];c=p[2];e=p[3];a=p[0];p+=4;
- *d=a;d+=stride>>3;*d=b;d+=stride>>3;*d=c;d+=stride>>3;*d=e;d+=stride>>3;
+ b=p[1];c=p[2];e=p[3];
+ *d=p[0];d+=step;*d=b;d+=step;*d=c;d+=step;*d=e;d+=step;p+=4;
  }
  src+=16;
  } else {
@@ -31576,17 +31577,14 @@ void fn_802776D0(s64 time,s32 index,s32 drop,s32 offset,void *out) {
 s64 fn_80286634(s64,s64,s64);
 extern const s32 lbl_803D1EE0[];
 extern u8 lbl_803D1C28[];
-s32 *fpsTab;
 s32 rate=lbl_803D1EE0[index];
-s32 fps;
+s32 fps=((const s32 *)lbl_803D1C28)[15+index];
 s32 doubled;
 s32 ticks;
 s32 raw;
 s32 frames;
 s32 hours,minutes,seconds,frame,blocks,remain;
 const s32 *table;
-fpsTab=(s32 *)(lbl_803D1C28+0x3c);
-fps=fpsTab[index];
 doubled=rate*2;
 ticks=(s32)fn_80286634(time,doubled,90000000);
 raw=(ticks>>1)-offset;
