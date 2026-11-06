@@ -2,6 +2,10 @@
 #include "common.h"
 typedef struct BteCommandPacket { u16 event; u16 length; u16 offset; u16 layer; u8 opcodeLow; u8 opcodeHigh; u8 parameterLength; u8 parameters[1]; } BteCommandPacket;
 typedef struct BteCommandHeader { u16 event, len, offset, layer; u8 data[256]; } BteCommandHeader;
+static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
+    p->len = len;
+    p->offset = offset;
+}
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
@@ -1879,6 +1883,28 @@ s32 fn_802E3564(void) {
  if(base[0x16AE]&1) return fn_802EC248(base+0x16A8)?1:3;
  return 6;
 }
+
+#pragma dont_inline on
+s16 *fn_802E35DC(void *arg0) {
+    s32 fn_8021864C(void *, void *, s32);
+    extern u8 lbl_8041BE54[];
+    extern u8 lbl_804D8ED8[];
+    u8 *p = lbl_804D8ED8 + 0x16e4;
+    u8 *a = arg0;
+    u32 i;
+
+    if (M2C_FIELD(lbl_804D8ED8, u8 *, 0x27c0) >= 3) {
+        ((void (*)(void *, const void *, u8, u8, u8, u8, u8, u8)) fn_802D8840)
+            ((void *) 0xd0002, lbl_8041BE54, a[0], a[1], a[2], a[3], a[4], a[5]);
+    }
+    for (i = 0; i < 0xc; i++, p += 0x1c) {
+        if (M2C_FIELD(p, u8 *, 0x1a) != 0 && fn_8021864C(p + 0xa, arg0, 6) == 0) {
+            return (s16 *) (p + 8);
+        }
+    }
+    return 0;
+}
+#pragma dont_inline reset
 
 #pragma global_optimizer off
 u8 *fn_802E369C(void) {
