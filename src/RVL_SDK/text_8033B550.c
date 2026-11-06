@@ -5331,6 +5331,50 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  PPCHalt();
 }
 
+void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...) {
+s32 OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(s32);
+u32 PPCMfmsr(void);
+void PPCMtmsr(u32);
+u32 PPCMffpscr(void);
+void PPCMtfpscr(u32);
+extern void (*__OSErrorTable[])(s16,void*,...);
+extern u32 lbl_8056F928;
+void (*old)(u16,void*,...);
+s32 enabled,i;
+u32 msr,fpscr;
+void *thread;
+u32 *p1,*p2;
+enabled=OSDisableInterrupts();
+old=(void (*)(u16,void*,...))__OSErrorTable[error];
+__OSErrorTable[error]=(void (*)(s16,void*,...))handler;
+if(error==16) {
+msr=PPCMfmsr(); PPCMtmsr(msr|0x2000); fpscr=PPCMffpscr();
+if(handler!=NULL) {
+for(thread=*(void**)0x800000DC;thread!=NULL;thread=M2C_FIELD(thread,void**,0x2FC)) {
+M2C_FIELD(thread,u32*,0x19C)|=0x900;
+if(!(M2C_FIELD(thread,u16*,0x1A2)&1)) {
+M2C_FIELD(thread,u16*,0x1A2)|=1;
+p1=(u32*)((u8*)thread+0x90);p2=(u32*)((u8*)thread+0x1C8);
+for(i=0;i<64;i+=2) {p1[i+1]=0xFFFFFFFF;p1[i]=0xFFFFFFFF;p2[i+1]=0xFFFFFFFF;p2[i]=0xFFFFFFFF;}
+M2C_FIELD(thread,u32*,0x194)=4;
+}
+M2C_FIELD(thread,u32*,0x194)=(M2C_FIELD(thread,u32*,0x194)|(lbl_8056F928&0xF8))&0x6005F8FF;
+}
+msr|=0x900;fpscr|=lbl_8056F928&0xF8;
+} else {
+for(thread=*(void**)0x800000DC;thread!=NULL;thread=M2C_FIELD(thread,void**,0x2FC)) {
+M2C_FIELD(thread,u32*,0x19C)&=~0x900;
+M2C_FIELD(thread,u32*,0x194)&=~0xF8;
+M2C_FIELD(thread,u32*,0x194)&=0x6005F8FF;
+}
+fpscr&=~0xF8;msr&=~0x900;
+}
+PPCMtfpscr(fpscr&0x6005F8FF);PPCMtmsr(msr);
+}
+OSRestoreInterrupts(enabled);return old;
+}
+
 s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
@@ -7092,6 +7136,8 @@ void fn_803531A0(void) {
 
 }
 
+#pragma dont_inline on
+#pragma global_optimizer on
 void __OSThreadInit(void) {
  void OSSetCurrentContext(void *);
  extern u8 DefaultThread_804EE358[];
@@ -7143,7 +7189,8 @@ void __OSThreadInit(void) {
  OSClearContext(base+0x418);
  Reschedule_80570778=0;
 }
-
+#pragma global_optimizer reset
+#pragma dont_inline reset
 void OSInitThreadQueue(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0;
