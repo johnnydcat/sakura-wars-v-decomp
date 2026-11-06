@@ -28113,6 +28113,7 @@ M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) | 0x40000000);
 }
 }
 
+#pragma opt_common_subs off
 #pragma opt_strength_reduction off
 void fn_8004C0F8(void *arg0, f32 farg0) {
 void fn_8004C408(void *);
