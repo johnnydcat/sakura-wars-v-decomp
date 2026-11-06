@@ -138,6 +138,7 @@ extern char *lbl_8056F640;
 extern void (*lbl_80570348)(void),(*lbl_8057034C)(void),(*lbl_80570350)(void),(*lbl_80570354)(void);
 
 
+typedef struct WudPacketBody { u8 command; u8 data[1]; } WudPacketBody;
 typedef struct WudWriteHeader { s32 address; u8 size; } WudWriteHeader;
 typedef struct WudPatchData { u8 header[8]; u8 data[1]; } WudPatchData;
 typedef struct WudPatchBlock { u8 pad[0xE8]; u8 data[256]; } WudPatchBlock;
@@ -3972,9 +3973,9 @@ u64 __OSGetSystemTime(void);s32 fn_802BFF50(void*,void*,void*);void fn_802C0850(
 s32 fn_802D2AD0(u32);void fn_802E0748(void*);s32 fn_802BCB70(void);
 M2C_UNK memcpy(void*,void*,s32);M2C_UNK memset(void*,s32,s32);
 extern u8 lbl_80570334,lbl_8057037E;
-u8 address[6];u8 *p=lbl_804A6CD0[arg0];s32 changed=0;u8 *buf; s32 result; s32 level;u8 *q;s32 handle;u8 id;void *src;
+u8 address[6];u8 *p=lbl_804A6CD0[arg0];s32 changed=0;u8 *buf;s32 result;s32 level;u8 *q;s32 handle;u8 id;void *src;
 if(lbl_80570334==5){
-level=OSDisableInterrupts();buf=p+(u8)(p[0x8C8]==0)*0x60+0xA0;OSRestoreInterrupts(level);
+level=OSDisableInterrupts();buf=p+0xA0+(u8)(p[0x8C8]==0)*0x60;OSRestoreInterrupts(level);
 result=fn_802BFF50(p,buf,p+0x40);fn_802C0850(arg0,buf);
 if(result){changed=1;M2C_FIELD(p,u64*,0x8F0)=__OSGetSystemTime();memcpy(p+0x40,buf,0x60);}
 else if(lbl_8057037E){
