@@ -1,5 +1,7 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+typedef struct GkiPoolEntry6510 { u8 *head, *tail; u16 size, count, used, peak; } GkiPoolEntry6510;
+typedef struct GkiPoolState6510 { u8 pad[0x2898C]; GkiPoolEntry6510 pools[9]; void *buffers[9]; } GkiPoolState6510;
 typedef struct ReverbTables { u32 delay[8][3]; f32 gain[8][3]; u32 filter[6][8]; } ReverbTables;
 extern const f32 lbl_80575348, lbl_8057534C, lbl_80575360, lbl_80575370;
 extern const f64 lbl_80575368;
@@ -6627,16 +6629,16 @@ void fn_802D4E70(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer on
+#pragma opt_propagation off
 s32 fn_802D4F90(void *arg0) {
 u32 mode = M2C_FIELD(arg0,u32*,0x110);
 f32 delay;
 u8 *base=lbl_8041A650;
 f32 gain;
-u32 i;
-u32 offset;
 u8 *filters;
 u8 *p;
+u32 offset;
+u32 i;
 u32 *t;
 f32 *f;
 u32 n;
@@ -6668,7 +6670,7 @@ filters=base+0xc0;
 p=(u8*)arg0;
 for(i=0,offset=0;i<3;i++,offset+=4,p+=4) {
 M2C_FIELD(p,u32*,0x68)=0;
-n=M2C_FIELD(filters,u32*,offset+M2C_FIELD(arg0,u32*,0x11c)*32);
+n=*(u32*)(filters+(offset+M2C_FIELD(arg0,u32*,0x11c)*32));
 M2C_FIELD(p,u32*,0x74)=n;
 M2C_FIELD(p,f32*,0x8c)=(f32)fn_8022458C(lbl_80575368,(lbl_80575360*(f32)n)/(lbl_80575340*M2C_FIELD(arg0,f32*,0x120)));
 }
@@ -8235,9 +8237,10 @@ s64 OSGetTime(void); void fn_802D91A0(void*); void fn_802D928C(void);
 void fn_802F442C(void*);void fn_802F41F8(void*);void fn_802E5D64(void*);void fn_802E9130(void*);void fn_802E96E8(void*);
 void fn_802E1490(void*);void fn_802DFF84(void*);void fn_802F51CC(void*);void fn_80300F2C(void*);void fn_802E4604(void);void fn_802E2BA8(void);void fn_802FD388(void*);void fn_802EA154(void);void fn_802EF628(void*);
 u16 flags;
-u8 timerIndex;
+void *timer;
 s32 event;
-void *message,*timer;
+u8 timerIndex;
+void *message;
 u8 index;
 s32 idle,handled;
 u8 *base;
@@ -8279,11 +8282,11 @@ while((timer=M2C_FIELD(base,void**,0x40))!=NULL && M2C_FIELD(timer,s32*,0xC)==0)
 idle=0;fn_802D6E30(base+0x40,timer);
 switch(M2C_FIELD(timer,u16*,0x14)){
 case 1:fn_802E1490(timer);break;
+case 9:fn_802DFF84(timer);break;
 case 2:case 3:case 4:fn_802F51CC(timer);break;
 case 5:fn_80300F2C(M2C_FIELD(timer,void**,0x10));break;
-case 8:fn_802E2BA8();break;
-case 9:fn_802DFF84(timer);break;
 case 10:fn_802E4604();break;
+case 8:fn_802E2BA8();break;
 case 11:case 12:fn_802FD388(timer);break;
 case 60:fn_802EA154();break;
 case 66:fn_802EF628(timer);break;
