@@ -361,8 +361,8 @@ static inline void WudFinalCmd802C(u8 *p, void (*callback)(s32, s32)) {
     cmd.data[0] = 0;
     cmd.length = 1;
     cmd.command = 0x15;
-    cmd.unk28 = 0;
     cmd.callback = callback;
+    cmd.unk28 = 0;
     WudPush802C(p, cmd);
 }
 static inline void WudWriteReg802C(u8 *p, void *data, u8 size, u32 address, void (*callback)(s32, s32)) {
