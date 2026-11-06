@@ -1,5 +1,12 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 CriCheckPending755C0(void *obj) {
+s32 fn_802707E8(s32,s32);s32 fn_802709F8(s32,s32);s32 fn_80272BE8(s32,s32);
+s32 stream=M2C_FIELD(obj,s32*,0x2070);
+s32 size=fn_802707E8((s32)obj,stream);
+if(size-fn_802709F8((s32)obj,stream)<M2C_FIELD(obj,s32*,0x2C))return fn_80272BE8((s32)obj,0xFF000F1C);
+return 0;
+}
 typedef struct CriCallbacks7E92C { u8 pad[0xD98]; s32 (*open)(void *, s32 *, s32 *); s32 (*close)(void *, s32 *, s32 *); s32 unused; s32 (*read)(void *, s32 *, s32 *); s32 (*seek)(void *, s32 *, s32 *); s32 (*tell)(void *, s32 *, s32 *); } CriCallbacks7E92C;
 extern u16 lbl_80472E80[128], lbl_80472F80[32];
 static inline void CriStoreSwap16(u16 *dst, u16 value) { __sthbrx(value,dst,0); }
