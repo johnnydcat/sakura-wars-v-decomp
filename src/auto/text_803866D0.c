@@ -2499,7 +2499,7 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
 }
 
 #pragma push
-#pragma scheduling on
+#pragma scheduling off
 #pragma cplusplus on
 extern "C" void fn_8038B770(s32 arg0, s32 arg1) {
 M2C_UNK fn_80345F70(s32,s32,s32);
@@ -7844,7 +7844,7 @@ u32 fn_80396DC8(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 f32 fn_80396E24(void *arg0,u32 arg1,f32 time) {
 extern f32 lbl_805759F8,lbl_805759FC,lbl_80575A00,lbl_80575A04;
 u32 fn_80396DC8(u16*,u32,u32,u32);
