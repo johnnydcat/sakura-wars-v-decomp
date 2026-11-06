@@ -1772,7 +1772,8 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     return 1;
 }
 
-#pragma global_optimizer off
+#pragma push
+#pragma opt_common_subs off
 void fn_802A4D90(void *arg0) {
 void fn_802A6EF0(void*); M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
@@ -1834,7 +1835,7 @@ end=(s32)arg0+156;fn_802B1930((s32)arg0+152,&end,(s32)node);
 fn_80215728(buckets,fn_802A4490,12,128);fn_80351AB0((s32)lock);
 }
 }
-#pragma global_optimizer reset
+#pragma pop
 
 #pragma cplusplus on
 extern "C" s32 fn_802A5150(s32 arg0, s32 arg1) {
