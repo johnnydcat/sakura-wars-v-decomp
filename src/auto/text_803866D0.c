@@ -1168,7 +1168,7 @@ void fn_80389A68(void *arg0, s32 arg1) {
   flags=M2C_FIELD(node,u32*,0);
   table=M2C_FIELD(node,void***,8)[lbl_8056D620[1]];
   if(table) {
-   table=M2C_FIELD(table,void**,12+lbl_8056D620[2]*4);
+   table=((void**)table+lbl_8056D620[2])[3];
    if(table) {
     if(lbl_8056D620[4]>=M2C_FIELD(table,u32*,0)) return;
     entry=M2C_FIELD(table,void***,4)[lbl_8056D620[4]];
@@ -1176,20 +1176,21 @@ void fn_80389A68(void *arg0, s32 arg1) {
      mesh=M2C_FIELD(entry,Mesh803898D0**,16);
      if(((Mesh803898D0*)arg0)->count==mesh->count) fn_803893C8(&out,mesh,weights,flags,i+1,0,0,mesh->count);
      else {
-      u32 offset;
-      void *part;
+
+      MeshPart89A68 *part;
       pos=0; srcpos=0;
-      for(k=0,offset=0;k<M2C_FIELD(entry,u16*,0);offset+=20,k++) {
-       part=M2C_FIELD(entry,u8**,4)+offset;
-       if(M2C_FIELD(part,u8*,7)) {
-        if(srcpos<mesh->count) {
-         u32 n=mesh->count-srcpos;
-         if(M2C_FIELD(part,u32*,16)<n) n=M2C_FIELD(part,u32*,16);
+      for(k=0;k<M2C_FIELD(entry,u16*,0);k++) {
+       part=(MeshPart89A68*)(M2C_FIELD(entry,u8**,4)+k*20);
+       if(part->enabled) {
+        u32 count=mesh->count;
+        if(srcpos<count) {
+         u32 n=count-srcpos;
+         if(part->count<n) n=part->count;
          fn_803893C8(&out,mesh,weights,flags,i+1,pos,srcpos,n);
         }
-        srcpos+=M2C_FIELD(part,u32*,16);
-       } else fn_803893C8(&out,arg0,weights,flags,i+1,pos,pos,M2C_FIELD(part,u32*,16));
-       pos+=M2C_FIELD(part,u32*,16);
+        srcpos+=part->count;
+       } else fn_803893C8(&out,arg0,weights,flags,i+1,pos,pos,part->count);
+       pos+=part->count;
       }
      }
     }
@@ -6936,6 +6937,7 @@ width=lbl_8056FBDC;right=(f32)width+lbl_80570BA0;
 *(volatile f32*)0xCC008000=lbl_80575A38;
 *(volatile f32*)0xCC008000=lbl_80575A38;
 height=lbl_8056FBE0;bottom=(f32)height+lbl_80570BA4;
+right=(f32)width+lbl_80570BA0;
 *(volatile f32*)0xCC008000=right;
 *(volatile f32*)0xCC008000=y;
 *(volatile f32*)0xCC008000=lbl_80575A30;
