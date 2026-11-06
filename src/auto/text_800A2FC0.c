@@ -12396,7 +12396,7 @@ void fn_800C05D8(void *arg0, s32 arg1, s32 arg2, u32 arg3) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_strength_reduction off
 void fn_800C0658(void *arg0) {
 #pragma dont_inline off
 s32 fn_8000D7B8(s32);
