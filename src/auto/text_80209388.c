@@ -23,21 +23,6 @@ typedef struct {
     Variant b;
     Variant c;
 } VarObj802105AC;
-static inline void AddFlagValue802105AC(s32 id, const Variant *delta) {
-    Variant fn_800A6B68(s32, s32);
-    void fn_800A6BDC(s32, s32, Variant *);
-    M2C_UNK fn_8037D0E8(void *, M2C_UNK);
-    Variant value, out;
-    s32 a, b, count;
-    void *obj;
-    value = fn_800A6B68(1, id);
-    a = VariantInt(&value);
-    b = VariantInt(delta);
-    out.obj = 0; out.value.i = a + b; out.type = 0;
-    fn_800A6BDC(1, id, &out);
-    if (&out.obj != NULL) { obj = out.obj; if (obj) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
-    if (&value.obj != NULL) { obj = value.obj; if (obj) { count = M2C_FIELD(obj, s32 *, 8) - 1; M2C_FIELD(obj, s32 *, 8) = count; if (count == 0) fn_8037D0E8(obj, 0); } }
-}
 static inline void ReleaseObject09AF4(void *obj) {
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 if(obj) {s32 count=M2C_FIELD(obj,s32*,8)-1; M2C_FIELD(obj,s32*,8)=count;if(count==0)fn_8037D0E8(obj,0);}
