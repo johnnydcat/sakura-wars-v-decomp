@@ -2908,11 +2908,11 @@ s32 fn_802D4230(u8 *arg0) {
 
     temp_r3 = fn_802D3DA0();
     table = M2C_FIELD(arg0, s32 **, 4);
-    if (temp_r3 >= 0 && (table[temp_r3 * 3] & 0xFF000000) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x18) = temp_r3;
-        return 1;
+    if (temp_r3 < 0 || (table[temp_r3 * 3] & 0xFF000000) == 0) {
+        return 0;
     }
-    return 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = temp_r3;
+    return 1;
 }
 
 #pragma pop
@@ -3060,9 +3060,9 @@ void fn_802D71D0(void);
 void fn_802D71A0(void);
 s32 index=fn_802D7190();
 void *result=0;
-u8 *table;
-s32 offset;
 void *node;
+s32 offset;
+u8 *table;
 if((u8)index>=8U || arg0>=4U) return 0;
 fn_802D71D0();
 offset=(arg0*4)&0x3fc;
