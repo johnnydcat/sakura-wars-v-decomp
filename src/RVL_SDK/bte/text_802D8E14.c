@@ -446,6 +446,25 @@ fn_802D6C90(arg0);
 M2C_FIELD(arg0,s32 *,12)=arg1;M2C_FIELD(arg0,u8 *,16)=arg2;
 }
 
+void fn_802D93CC(void *arg0) {
+s32 fn_802D6CB0(void *,s32);M2C_UNK fn_802D6E30(void *,void *);
+M2C_UNK fn_802D6C00(u8);s16 *fn_802D5A20(s32);M2C_UNK fn_802D92C0(s32);
+void *node;
+void (*callback)(void *);
+s16 *message;
+fn_802D6CB0(arg0,M2C_FIELD(arg0,s32 *,12));
+while((node=M2C_FIELD(arg0,void **,0))!=0 && M2C_FIELD(node,s32 *,12)<=0) {
+fn_802D6E30(arg0,node);
+callback=M2C_FIELD(node,void (**)(void *),8);
+if(callback) callback(node);
+else if((s32)M2C_FIELD(node,u16 *,20)!=0) {
+message=fn_802D5A20(8);
+if(message) {*message=M2C_FIELD(node,u16 *,20);fn_802D92C0((s32)message);}
+}
+}
+if(node==0) fn_802D6C00(M2C_FIELD(arg0,u8 *,16));
+}
+
 void fn_802D9520(void *arg0) {
     M2C_UNK fn_802D6C00(u8);
     M2C_UNK fn_802D6E30();
@@ -947,6 +966,18 @@ void *fn_802E2338(s32 arg0, s16 arg1, s32 arg2) {
         ret = ((void *(*)(void *)) cb)(&sp8);
     }
     return ret;
+}
+
+void fn_802E2864(u8 *arg0) {
+extern u8 lbl_804D8ED8[];
+u8 event[4];
+void (*cb)(void*)=M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x570);
+M2C_FIELD(lbl_804D8ED8,void(**)(void*),0x570)=0;
+if(cb){
+event[0]=4;event[1]=arg0[0];
+*(u16*)(event+2)=arg0[1]+(arg0[2]<<8);
+cb(event);
+}
 }
 
 void fn_802E2A58(void *arg0) {
