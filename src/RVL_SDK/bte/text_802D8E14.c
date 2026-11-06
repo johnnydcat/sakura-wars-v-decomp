@@ -5300,18 +5300,17 @@ s32 fn_802E492C(void *arg0, u8 *arg1) {
 }
 
 void fn_802E49E4(void) {
-    typedef struct { u8 d[0x11C]; } Dev;
     void (*cb)(void *, s32, s32, s32) = NULL;
-    u8 i = lbl_804D8ED8[0x565];
+    register u8 i = lbl_804D8ED8[0x565];
 
     if (i != 0x80 && ((lbl_804D8ED8 + i * 8)[0x558] & 2)) {
         cb = *(void (**)(void *, s32, s32, s32))(lbl_804D8ED8 + i * 8 + 0x554);
     }
     lbl_804D8ED8[0x558] = 0;
-    lbl_804D8ED8[0x564] = 4;
     lbl_804D8ED8[0x560] = 0;
-    if (cb) {
-        cb(((Dev *)(lbl_804D8ED8 + 0x34))[lbl_804D8ED8[0x564]].d + 8, 5, 12, 0);
+    lbl_804D8ED8[0x564] = 4;
+    if (cb != NULL) {
+        cb(lbl_804D8ED8 + 0x3C + lbl_804D8ED8[0x564] * 0x11C, 5, 12, 0);
     }
 }
 
@@ -5930,13 +5929,9 @@ s32 fn_802E60E4(void *arg0) {
 
 s32 fn_802E616C(BteFlowSpec *arg0) {
  extern u8 lbl_8041C240[];
- u32 *s = (u32 *)arg0;
- u32 *d = (u32 *)(lbl_804D8ED8+0x190C);
- u32 b, a;
- a=s[0]; b=s[1]; d[0]=a; d[1]=b;
- a=s[2]; b=s[3]; d[2]=a; d[3]=b;
- a=s[4]; b=s[5]; d[4]=a; d[5]=b;
- if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
+ u8 *g = lbl_804D8ED8;
+ *(BteFlowSpec *)(g+0x190C)=*arg0;
+ if(g[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
  return 1;
 }
 
@@ -8382,6 +8377,7 @@ s32 fn_802ED4D8(s32 arg0,u16 arg1) {
 #pragma scheduling 750
 #pragma optimization_level 2
 #pragma global_optimizer on
+#pragma opt_strength_reduction on
 void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
 void fn_802E96E8(void *);
 u16 len=((u8)arg1*4-arg1)+4;
