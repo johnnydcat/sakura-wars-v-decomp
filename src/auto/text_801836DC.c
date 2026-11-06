@@ -19188,7 +19188,7 @@ void fn_801ABB94(void *arg0) {
     M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32);
     struct V4 fn_803A11D0(const struct V4 *, s32);
     M2C_UNK fn_8039E750(void *, void *, void *);
-    s32 fn_801AC2D0(void *, void *, void *);
+    s32 fn_801AC2D0();
     void fn_801AC3BC(void *arg0, struct V4 *arg1, void *arg2);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
@@ -20985,12 +20985,14 @@ void fn_801AF258(s32 arg0, s32 arg1) {
 M2C_UNK fn_801AF384(s32 arg0, s32 arg1) {
     M2C_UNK fn_801605A4(void *, s32, s32, s32, s32);
     extern void *lbl_8056FF88;
-    void *mgr;
     void *obj;
+    void *unk;
+    void *mgr;
 
     mgr = lbl_8056FF88;
     if ((mgr != NULL ? M2C_FIELD(mgr, void **, 0x88) : NULL) != NULL) {
-        obj = M2C_FIELD(mgr != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL, void **, 0x90);
+        unk = mgr != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+        obj = M2C_FIELD(unk, void **, 0x90);
         if (obj != NULL) {
             if (arg1 == 0 || !IsAtIndex(obj, arg0)) {
                 fn_801605A4(obj, arg0, 0, 1, 1);
