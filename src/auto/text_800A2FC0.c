@@ -1,5 +1,8 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+extern s32 lbl_803ECCD8[14];
+extern char lbl_803B9E10[], lbl_803B9E24[];
+extern const f32 lbl_80571FD8, lbl_80571FE0;
 extern const f32 lbl_80571CF8, lbl_80571CFC;
 static inline void CleanupCollectionA5C9C(void *p) { M2C_UNK fn_800A9750(void *); M2C_UNK fn_8009BBE4(void *); fn_800A9750(p); fn_8009BBE4(p); if(p) fn_800A9750(p); }
 static inline u32 SwapWordAD508(u32 value) { return __lwbrx(&value,0); }
