@@ -710,6 +710,21 @@ void fn_802DB968(void) {
     }
 }
 
+void fn_802DB9D8(s32 arg0) {
+s16 *fn_802D5A20(s32);
+M2C_UNK fn_802D92C0(s32);
+M2C_UNK fn_8021C474(void*,s32,s32);
+s16 *p=fn_802D5A20(0x28);
+if(p){p[0]=0x102;fn_8021C474((u8*)p+8,arg0,32);fn_802D92C0((s32)p);}
+}
+
+void fn_802DBA3C(s8 arg0,s8 arg1) {
+s16 *fn_802D5A20(s32);
+M2C_UNK fn_802D92C0(s32);
+s16 *p=fn_802D5A20(0x110);
+if(p){p[0]=0x103;M2C_FIELD(p,s8*,8)=arg0;M2C_FIELD(p,s8*,9)=arg1;fn_802D92C0((s32)p);}
+}
+
 void fn_802DBB18(void) {
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
