@@ -8949,6 +8949,7 @@ if(M2C_FIELD(arg0,u32 *,0xF0)&0x2000) { fn_80362968(lbl_805709A0); fn_8000FC40()
 fn_80362968(lbl_805709A0);
 }
 
+#pragma dont_inline off
 #pragma use_lmw_stmw on
 void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8039E270();
@@ -9108,6 +9109,7 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
     }
 }
 #pragma use_lmw_stmw reset
+#pragma dont_inline on
 
 void fn_800B7230(Transform7230 *arg0) {
 M2C_UNK fn_8039E28C();
@@ -26414,7 +26416,9 @@ void fn_800E1720(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = 2;
         M2C_FIELD(arg0, s32 *, 0x3C) = 1;
         if (p != NULL) {
-            ((void (**)(void *)) M2C_FIELD(p, void ***, 0x10))[0xD](p);
+#pragma cplusplus on
+            ((VAt10D *) p)->v0B();
+#pragma cplusplus reset
             M2C_FIELD(arg0, void **, 0x44) = NULL;
         }
         q = fn_8001787C(0xC8);
@@ -26513,7 +26517,9 @@ void fn_800E1720(void *arg0) {
         p = M2C_FIELD(arg0, void **, 0x44);
         if (M2C_FIELD(p, u32 *, 4) & 0x80000000) break;
         if (p != NULL) {
-            ((void (**)(void *)) M2C_FIELD(p, void ***, 0x10))[0xD](p);
+#pragma cplusplus on
+            ((VAt10D *) p)->v0B();
+#pragma cplusplus reset
             M2C_FIELD(arg0, void **, 0x44) = NULL;
         }
         flags = M2C_FIELD(arg0, u32 *, 4);
