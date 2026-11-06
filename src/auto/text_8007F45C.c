@@ -1,5 +1,6 @@
 /* Functions from 0x8007F45C to 0x80080BA4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct ScriptNodeFlags { u32 unk0; u32 high:16; u32 active:1; u32 processed:1; u32 low:14; } ScriptNodeFlags;
 typedef struct { s32 hi,lo; } ScriptPair;
 typedef struct ScriptEvent { s32 unk0, unk4; void *str; s32 unkC, unk10; } ScriptEvent;
 typedef union { u64 v; ScriptPair i; } ScriptWord;
@@ -544,8 +545,8 @@ void fn_800805CC(void *arg0) {
  void fn_80094A08(void*,void*,s32,s32*,s32*);void fn_80094A88(void*,void*,s32,s32*,s32*,s32*);
  void *fn_800A6B60(void);void *fn_800A3CB4(void*,s32);
  s32 a,b,c,d,e,f,zero;
- void *node,*next,*object;
  s32 handle;
+ void *node,*next,*object;
  switch(M2C_FIELD(arg0,s32*,0x58)){
  case 0:
  if(M2C_FIELD(arg0,s32*,0x34)<4)M2C_FIELD(arg0,s32*,0x44)=-1;
@@ -554,7 +555,7 @@ void fn_800805CC(void *arg0) {
  if(M2C_FIELD(node,u32*,4)&0x80000000)return;
  fn_8007FB18(arg0,M2C_FIELD(arg0,s32*,0x3c)!=0);
  for(node=fn_8007F9D4(arg0,M2C_FIELD(arg0,s32*,0x44));node;node=fn_8007FA0C(arg0,node,M2C_FIELD(arg0,s32*,0x44))){
- if(M2C_FIELD(node,u32*,4)&0x8000){
+ if(M2C_FIELD(node,s32*,4)&0x8000){
  M2C_FIELD(node,u32*,4)|=0x4000;
  switch(M2C_FIELD(arg0,s32*,0x34)){
  case 0:fn_80094904(arg0,node,0x1061005);break;
