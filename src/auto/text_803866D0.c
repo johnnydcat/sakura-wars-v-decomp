@@ -3380,7 +3380,7 @@ s32 i;u16 *flag;u8 *entry;
 fn_8038E668((u16*)idx2,(u16*)idx1,p[2]);
 entry=M2C_FIELD(p,u8**,12);flag=(u16*)idx2;
 for(i=0;i<p[2];i++,entry+=96,flag++) {
-if(((M2C_FIELD(entry,u32*,0x54)&M2C_FIELD(node,u32*,12))|M2C_FIELD(node,u32*,16))==M2C_FIELD(node,u32*,20)) *flag&=0xFFFB;
+if((M2C_FIELD(node,u32*,16)|(M2C_FIELD(entry,u32*,0x54)&M2C_FIELD(node,u32*,12)))==M2C_FIELD(node,u32*,20)) *flag&=0xFFFB;
 else *flag|=4;
 }
 idx=idx2;
@@ -11908,13 +11908,14 @@ M2C_UNK fn_8039F3DC(void) {
  extern void *lbl_80570BEC;
  extern const f32 lbl_80575BB0,lbl_80575BB4,lbl_80575BB8;
  u8 sp68[0x40],sp38[0x30],sp8[0x30];
- u32 height; f32 y;
+ u32 height, w; f32 y;
  f32 width=fn_8039C84C();
  fn_80346660(sp68,lbl_80575BB0,fn_8039C854(),lbl_80575BB0,width,lbl_80575BB0,lbl_80575BB4);
  fn_80316EE0(sp68,1);fn_80345F00(sp38);fn_80316FA0(sp38,0);fn_80317050(0);fn_80316A50(1,7,1);
  height=M2C_FIELD(lbl_80570BEC,u16*,0x20);
+ w=M2C_FIELD(lbl_80570BEC,u16*,0x1E);
  y=lbl_80575BB8/(f32)height;
- fn_80346350(sp8,lbl_80575BB8/(f32)M2C_FIELD(lbl_80570BEC,u16*,0x1E),y,lbl_80575BB8);
+ fn_80346350(sp8,lbl_80575BB8/(f32)w,y,lbl_80575BB8);
  fn_80317070(sp8,30,1);fn_80312EA0(1);fn_80312C50(0,1,4,30,0,125);
  fn_80314AA0(1);fn_80316630(1);fn_80315F90(0,0);fn_803164D0(0,0,0,4);fn_803169A0(1,4,5,0);fn_803127D0();
  fn_80312380(9,1);fn_80312380(11,1);fn_80312380(13,1);
@@ -15860,11 +15861,11 @@ u32 count;
 s32 offset;
 u8 i;
 if(arg0 && arg1 && arg2){
-f32 x=M2C_FIELD(arg1,f32*,0), y=M2C_FIELD(arg1,f32*,4), z=M2C_FIELD(arg1,f32*,8);
+f32 z=M2C_FIELD(arg1,f32*,8), y=M2C_FIELD(arg1,f32*,4), x=M2C_FIELD(arg1,f32*,0);
 f32 a=(f32)M2C_FIELD(arg1,s32*,16)/lbl_80575C2C;
 f32 b=(f32)M2C_FIELD(arg1,s32*,20)/lbl_80575C2C;
 f32 c=(f32)M2C_FIELD(arg1,s32*,24)/lbl_80575C2C;
-u32 color=((M2C_FIELD(arg1,u32*,48)&255)|((M2C_FIELD(arg1,u32*,52)&255)<<8))|(((M2C_FIELD(arg1,u32*,56)&255)<<16)|(M2C_FIELD(arg1,u32*,60)<<24));
+u32 color=((M2C_FIELD(arg1,u32*,48)&255)|((M2C_FIELD(arg1,u32*,52)&255)<<8))|((M2C_FIELD(arg1,u32*,60)<<24)|((M2C_FIELD(arg1,u32*,56)&255)<<16));
 M2C_FIELD(arg0,f32*,0)=x; M2C_FIELD(arg0,f32*,4)=y; M2C_FIELD(arg0,f32*,8)=z;
 M2C_FIELD(arg0,f32*,16)=a;M2C_FIELD(arg0,u32*,56)=color;M2C_FIELD(arg0,f32*,24)=c;M2C_FIELD(arg0,f32*,20)=b;
 fn_803A580C(arg0);fn_803A57F4((void*)arg0);
@@ -20195,12 +20196,4 @@ void fn_803AF53C(void *arg0, const char *arg1, s32 *arg2) {
     node[1] = (s32)rep;
 }
 #pragma use_lmw_stmw reset
-static inline void ReserveMEM2Region(u32 amount) {
-extern void *lbl_80570BEC;
-extern s32 lbl_80570C18, lbl_80570C1C;
-s32 base=lbl_80570C18;
-s32 remaining=lbl_80570C1C;
-lbl_80570BEC=(void *)base;
-lbl_80570C18=base+amount;
-lbl_80570C1C=remaining-amount;
-}
+
