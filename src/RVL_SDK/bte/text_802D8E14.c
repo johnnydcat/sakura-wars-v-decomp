@@ -1938,6 +1938,11 @@ M2C_FIELD(lbl_804DBA50,void (**)(void),0x2C)=fn_802EDEE0;
 lbl_804DBA50[0x141]=0;
 }
 
+void fn_802EE83C(void) {
+ M2C_UNK memset(void *,s32,s32); extern u8 lbl_804DBB98[];
+ memset(lbl_804DBB98,0,0x404); lbl_804DBB98[0x401]=0;
+}
+
 void fn_802F10B8(void) {
     M2C_UNK fn_802F1280(M2C_UNK);
     fn_802F1280(0x11);
