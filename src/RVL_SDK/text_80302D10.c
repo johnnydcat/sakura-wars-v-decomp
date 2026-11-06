@@ -2556,8 +2556,8 @@ else if(arg0==0x20)fn_80309DF0(0x01234569,(void (*)(s32,s32))fn_80304B20);
 else if(arg0&1){
 time=__OSGetSystemTime();
 lbl_8057050C=(u32)time;
-((u32*)&lbl_80570508)[0]=(u32)(time>>32);
 lbl_80570514=0;
+((u32*)&lbl_80570508)[0]=(u32)(time>>32);
 lbl_805704B4=0;
 OSCreateAlarm(lbl_804E5E20);
 OSSetAlarm(lbl_804E5E20,(u64)((*(u32*)0x800000F8/4)/1000*100),fn_803067E0);
@@ -3679,7 +3679,6 @@ s32 __DVDGetCoverStatus(void) {
     extern s32 lbl_805704E4;
     extern s64 lbl_80570508;
     s32 status;
- s64 now; u32 limit;
 
     lbl_805704E4 = 0;
     fn_8030C400((void (*)(void))fn_80308E30);
@@ -3689,9 +3688,7 @@ s32 __DVDGetCoverStatus(void) {
         return 0;
     }
     status = fn_8030C3D0();
-    now = __OSGetSystemTime();
- limit = (*(u32 *)0x800000F8 / 4) / 1000 * 100;
- if (now - lbl_80570508 < limit) {
+    if ((s64)((*(u32 *)0x800000F8 / 4) / 1000 * 100) > __OSGetSystemTime() - lbl_80570508) {
         return 0;
     }
     return (status & 1) ? 1 : 2;
@@ -3953,18 +3950,18 @@ void fn_803094D0(u32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-    u8 *buf;
     u32 count;
+    s32 cur = lbl_8057053C;
 
-    count = lbl_8057053C + 1;
+    count = cur + 1;
     if (arg0 == count * 0x80) {
-        if (lbl_8057053C == 0) {
-            buf = work->bufs[0].pad_00;
-            M2C_FIELD(buf, u32 *, 0x18) = count % 7;
+        if (cur == 0) {
+            u8 *buf = (u8 *)&work->bufs[0];
+            *(u32 *)(buf + 0x18) = count % 7;
         }
-        DCFlushRange(work->bufs[0].pad_00, 0x80);
-        if (fn_80347320((u8 *) work, work->bufs[0].pad_00, 0x80, fn_80309470, work->block) != 0) {
-            if (fn_80348000((u8 *) work, fn_80309440, work->block) != 0) {
+        DCFlushRange(&work->bufs[0], 0x80);
+        if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0) {
+            if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
                 cb = lbl_80570540[0];
                 if (cb != NULL) {
                     cb(2, 0);
@@ -6126,6 +6123,8 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     M2C_UNK __OSUnmaskInterrupts(M2C_UNK);
     u8 *exi;
     s32 level;
+    s32 offset;
+    u32 address;
     exi = Ecb_804E6320 + (chan << 6);
     level = OSDisableInterrupts();
     if ((M2C_FIELD(exi, volatile u32 *, 0xC) & 3) || !(M2C_FIELD(exi, volatile u32 *, 0xC) & 4)) {
@@ -6138,7 +6137,9 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
         __OSUnmaskInterrupts(0x200000U >> (chan * 3));
     }
     M2C_FIELD(exi, volatile u32 *, 0xC) |= 1;
-    M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6804) = (u32)buf & ~0x1F;
+    offset = chan * 20;
+    address = (u32)buf & ~0x1F;
+    M2C_FIELD((u8 *)__EXIRegsTC + offset, volatile u32 *, 0x6804) = address;
     M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x6808) = len;
     M2C_FIELD(&__EXIRegsTC[chan * 5], volatile u32 *, 0x680C) = (type << 2) | 3;
     OSRestoreInterrupts(level);
@@ -7816,14 +7817,14 @@ s32 fn_803119E0(void) {
     extern u8 lbl_805705E9;
     extern u8 lbl_804222A0[];
     extern u8 lbl_804222B8[];
-    register s32 overlap;
-    u32 same;
     s32 d1;
-    u32 bEnd;
-    u32 aEnd;
-    u32 aStart;
     u32 bStart;
+    u32 bEnd;
+    u32 aStart;
+    u32 same;
+    u32 aEnd;
     s32 d2;
+    s32 overlap;
 
     same = 0;
     if (lbl_805705E8 == 0 || (u32)lbl_805705E9 == 0) {
