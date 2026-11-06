@@ -2265,6 +2265,14 @@ void fn_802C57F0(s32 chan) {
     M2C_FIELD(p, s32 *, 0x838) = (p[0x8CC] != 0);
 }
 
+s32 fn_802C6AC0(s32 arg0,void *arg1,s32 arg2,void (*arg3)(s32,s32)) {
+ s32 fn_802CC9D0();
+ s32 fn_802CC8B0(s32,s32,s32,s32,void (*)(s32,s32));
+ if(((u16)(arg2+0xFFE0)<=3U || (u16)(arg2+0xFF0F)<=4U) && fn_802CC9D0()!=0)
+ return fn_802CC8B0(arg0,(s32)arg1,1,arg2,arg3);
+ return -2;
+}
+
 void fn_802C6C00(void) {
     M2C_UNK fn_802CF090();
     fn_802CF090();
