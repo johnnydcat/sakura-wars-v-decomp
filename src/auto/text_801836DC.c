@@ -14257,14 +14257,6 @@ break;
 }
 #pragma cplusplus on
 }
-static inline BOOL Battle_IsSpecialMode(void *mgr) {
-    void *r = M2C_FIELD(mgr, void **, 0x80);
-    if (r == NULL) {
-        return FALSE;
-    }
-    return (u32) (M2C_FIELD(r, s32 *, 0x4C) - 5) <= 0xA;
-}
-
 extern "C" s32 fn_801A1DEC(void) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FFC8;
