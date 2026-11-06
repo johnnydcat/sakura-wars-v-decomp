@@ -3258,6 +3258,7 @@ s32 fn_800A84D0(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma opt_common_subs off
+#pragma opt_common_subs off
 s32 fn_800A8570(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_8021C474(void *,s32,s32);
 extern void *lbl_8056FE40;
@@ -22622,16 +22623,16 @@ extern "C" void fn_800D3AC0(void *arg0, u32 arg1, s32 arg2) {
     extern const char lbl_803B9FB0[];
     void fn_800D2ECC(void *, s32, u32);
     u32 offset=arg1*4;
-    u8 *row;
+    u32 row;
 
-    row=(u8*)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
+    row=(u32)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
     M2C_FIELD(row + offset, VMotion **, 0x90)->v03(-1, 1);
     fn_800D2ECC(arg0, M2C_FIELD(arg0, s32 *, 0x58), arg1);
     if ((s32) M2C_FIELD(arg0, s32 *, 0x54) == (s32) arg1) {
-        row=(u8*)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
+        row=(u32)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
         fn_800D8C1C(M2C_FIELD(row + offset, void **, 0x90), lbl_803B9FB0, 1, -1, arg2 ? 1 : 2);
     } else {
-        row=(u8*)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
+        row=(u32)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
         fn_800D8C1C(M2C_FIELD(row + offset, void **, 0x90), lbl_803B9FB0, 1, -1, arg2 ? 7 : 8);
     }
 }
@@ -34085,31 +34086,32 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-s32 fn_800ED274(s32 arg0,s32 arg1,void *arg2,u32 arg3) {
+s32 fn_800ED274(s32 base,s32 size,void *info,u32 arg3) {
 s32 fn_800ED0C0(u32);
-register u32 value;
-register u32 shift;
-u32 mask;
-register u32 pos=M2C_FIELD(arg2,u32 *,0);
-register u8 *p=(u8 *)arg0+pos;
-value=0;
-if(pos<(u32)arg1) value=p[0];
+u8 *arg0=(u8 *)base;
+u32 arg1=(u32)size;
+u32 *arg2=(u32 *)info;
+u32 value=0;
+u32 shift,mask;
+u32 pos=arg2[0];
+u8 *p=arg0+pos;
+if(pos<arg1) value=p[0];
 pos++; value<<=8;
-if(pos<(u32)arg1) value|=p[1];
+if(pos<arg1) value|=p[1];
 pos++; value<<=8;
-if(pos<(u32)arg1) value|=p[2];
+if(pos<arg1) value|=p[2];
 pos++; value<<=8;
-if(pos<(u32)arg1) value|=p[3];
-shift=(M2C_FIELD(arg2,u32 *,4)+24)-(M2C_FIELD(arg2,u32 *,8)-1);
-mask=fn_800ED0C0(M2C_FIELD(arg2,u32 *,8));
+if(pos<arg1) value|=p[3];
+shift=(arg2[1]+24)-(arg2[2]-1);
+mask=fn_800ED0C0(arg2[2]);
 value=(value&~(mask<<shift))|((arg3&mask)<<shift);
-if(M2C_FIELD(arg2,u32 *,0)+3<(u32)arg1) ((u8 *)arg0)[M2C_FIELD(arg2,u32 *,0)+3]=value;
+if(arg2[0]+3<arg1) arg0[arg2[0]+3]=value;
 value>>=8;
-if(M2C_FIELD(arg2,u32 *,0)+2<(u32)arg1) ((u8 *)arg0)[M2C_FIELD(arg2,u32 *,0)+2]=value;
+if(arg2[0]+2<arg1) arg0[arg2[0]+2]=value;
 value>>=8;
-if(M2C_FIELD(arg2,u32 *,0)+1<(u32)arg1) ((u8 *)arg0)[M2C_FIELD(arg2,u32 *,0)+1]=value;
+if(arg2[0]+1<arg1) arg0[arg2[0]+1]=value;
 value>>=8;
-if(M2C_FIELD(arg2,u32 *,0)<(u32)arg1) ((u8 *)arg0)[M2C_FIELD(arg2,u32 *,0)]=value;
+if(arg2[0]<arg1) arg0[arg2[0]]=value;
 return 1;
 }
 #pragma global_optimizer reset
