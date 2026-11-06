@@ -369,7 +369,7 @@ struct ActorVt {
     virtual void v23(); virtual s32 v24(); virtual s32 v25(); virtual void v26();
     virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
     virtual s32 v31(); virtual void v32(); virtual s32 v33(); virtual void v34();
-    virtual s32 v35(s32, s32); virtual void v36(); virtual void v37(); virtual s32 v38(s32, s32, s32);
+    virtual s32 v35(s32, s32); virtual void v36(); virtual s32 v37(s32, s32, s32); virtual s32 v38(s32, s32, s32);
     virtual s32 v39(); virtual void v40(); virtual void *v41();
     virtual void v42();
     virtual s32 v43(void *arg); virtual void v44(s32, s32, s32);
@@ -2895,6 +2895,81 @@ extern "C" void fn_80189BD0(void *arg0) {
     }
     Actor_fn_801B3A84(M2C_FIELD(arg0, void **, 0x4C), M2C_FIELD(arg0, s32 *, 0x6C));
 }
+
+#pragma cplusplus on
+extern "C" void fn_80189C38(void *arg0) {
+struct Sub14Vt { u8 pad[4]; virtual void v00()=0; virtual void v01()=0; virtual void v02()=0; virtual void v03(s32,s32)=0; };
+void fn_8019C7D0(void *, s32, s32);
+s32 fn_801A62EC(void *, void *);
+M2C_UNK fn_801BE754(s32);
+void *fn_801B3780(void *,s32,s32,s32,s32);
+M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
+M2C_UNK fn_801B1148(s32, s32, s32, s32);
+void fn_801B4074(void *, s32, s32, s32);
+void fn_801B417C(void *, s32);
+void fn_8019FC44(s32, s32, f32);
+extern void *lbl_8056FF88;
+extern void *lbl_8056FFBC;
+extern const s32 lbl_805738F0;
+extern const f32 lbl_80573338, lbl_80573320;
+u8 mtx[0x30];
+void *obj;
+void *data;
+void *created;
+s32 kind;
+s32 v;
+fn_8019C7D0(lbl_8056FF88,M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x3D4),s32*,0x84),0);
+obj=M2C_FIELD(arg0,void**,0x4C);
+fn_801A62EC(obj,M2C_FIELD(obj,void**,0x3D4));
+obj=M2C_FIELD(arg0,void**,0x4C);
+if(M2C_FIELD(obj,u32*,0xAC)&0x100) fn_801BE754((s32)obj);
+else fn_801C16CC((ActorVt*)obj,M2C_FIELD(M2C_FIELD(obj,void**,0x3D4),s32*,0x84));
+obj=M2C_FIELD(arg0,void**,0x4C);
+data=M2C_FIELD(obj,void**,0x3D4);
+M2C_FIELD(obj,f32*,0xBC)=M2C_FIELD(data,f32*,0x20);
+M2C_FIELD(obj,f32*,0xC0)=M2C_FIELD(data,f32*,0x24);
+M2C_FIELD(obj,f32*,0xC4)=M2C_FIELD(data,f32*,0x28);
+M2C_FIELD(obj,f32*,0xC8)=M2C_FIELD(data,f32*,0x2C);
+M2C_FIELD(obj,u32*,0xA4)|=0x02000000;
+M2C_FIELD(obj,u32*,0xB0)|=0x40;
+obj=M2C_FIELD(arg0,void**,0x4C);
+data=M2C_FIELD(obj,void**,0x3D4);
+M2C_FIELD(obj,s32*,0xEC)=M2C_FIELD(data,s32*,0x50);
+M2C_FIELD(obj,s32*,0xF0)=M2C_FIELD(data,s32*,0x54);
+M2C_FIELD(obj,s32*,0xF4)=M2C_FIELD(data,s32*,0x58);
+M2C_FIELD(obj,s32*,0xF8)=M2C_FIELD(data,s32*,0x5C);
+M2C_FIELD(obj,u32*,0xA4)|=0x02000000;
+M2C_FIELD(obj,u32*,0xB0)|=0x40;
+fn_801CBE8C(M2C_FIELD(arg0,void**,0x4C));
+if(M2C_FIELD(arg0,s32*,0x78)<0) {
+fn_8019FC44(lbl_805738F0,1,lbl_80573338);
+return;
+}
+if(M2C_FIELD(arg0,s32*,0x68)==0) { M2C_FIELD(arg0,s32*,0x74)=0x3A; kind=0x13; }
+else { M2C_FIELD(arg0,s32*,0x74)=0x3C; kind=0x15; }
+created=fn_801B3780(M2C_FIELD(arg0,void**,0x4C),M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x64),s32*,0x70),kind,M2C_FIELD(arg0,s32*,0x74),1);
+if(created) {
+v=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x3D4),s32*,0x8C);
+if(v>=0) ((Sub14Vt*)((u8*)created+0x14))->v03(v,1);
+M2C_FIELD(created,s32*,0x110)=0x2328;
+obj=M2C_FIELD(arg0,void**,0x4C);
+fn_801C8D28(obj);
+data=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x3D4);
+fn_8039EA48((s32)mtx,(s32)obj+0x150,M2C_FIELD(data,s32*,0x70),M2C_FIELD(data,s32*,0x74),M2C_FIELD(data,s32*,0x78));
+fn_8039E270((u8*)created+0x114,(s32)mtx);
+M2C_FIELD(created,u32*,0xE8)|=2;
+}
+fn_801B1148(M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x74),0,M2C_FIELD(arg0,s32*,0x78));
+obj=M2C_FIELD(arg0,void**,0x4C);
+v=M2C_FIELD(M2C_FIELD(obj,void**,0x3D4),s32*,0x94);
+if(v>=0) fn_801B4074(obj,M2C_FIELD(arg0,s32*,0x74),v,1);
+if(!(M2C_FIELD(arg0,u32*,0x48)&0x11)) Actor_v44(M2C_FIELD(arg0,void**,0x4C),0x18,1,-1);
+if(!(M2C_FIELD(arg0,u32*,0x48)&0x101)) fn_801C19C8(M2C_FIELD(arg0,void**,0x4C),0x13);
+fn_801B417C(M2C_FIELD(arg0,void**,0x4C),0x29CC);
+fn_8019FC44(lbl_805738F0,1,lbl_80573320);
+}
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus on
