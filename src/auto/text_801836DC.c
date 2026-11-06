@@ -28182,33 +28182,30 @@ void fn_801BE388(void *arg0, s32 arg1) {
     void *temp_r5;
 
     temp_r5 = M2C_FIELD(arg0, void **, 0x46C);
-    if (temp_r5 != NULL && (M2C_FIELD(arg0, s32 *, 0xAC) & 2)) {
-        if (!(M2C_FIELD(temp_r5, s32 *, 0xAC) & 4)) {
-            return;
-        } else {
-            switch (M2C_FIELD(temp_r5, s32 *, 0x94)) {
-            case 2:
-                index = 0;
-                break;
-            case 3:
-                index = 1;
-                break;
-            case 4:
-                index = 2;
-                break;
-            case 5:
-                index = 3;
-                break;
-            case 6:
-                index = 4;
-                break;
-            default:
-                return;
-            }
-        }
-        if (lbl_8056FF6C == 0) {
-            *(s32 *) (lbl_8056FF68 + (index + 0x90) * 4) = arg1 != 0;
-        }
+    if (temp_r5 == NULL || !(M2C_FIELD(arg0, s32 *, 0xAC) & 2) || !(M2C_FIELD(temp_r5, s32 *, 0xAC) & 4)) {
+        return;
+    }
+    switch (M2C_FIELD(temp_r5, s32 *, 0x94)) {
+    case 2:
+        index = 0;
+        break;
+    case 3:
+        index = 1;
+        break;
+    case 4:
+        index = 2;
+        break;
+    case 5:
+        index = 3;
+        break;
+    case 6:
+        index = 4;
+        break;
+    default:
+        return;
+    }
+    if (lbl_8056FF6C == 0) {
+        *(s32 *) (lbl_8056FF68 + (index + 0x90) * 4) = arg1 != 0;
     }
 }
 
