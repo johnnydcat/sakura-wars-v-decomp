@@ -2900,7 +2900,7 @@ s32 fn_802D2BF0(void) {
 }
 
 void *fn_802D2C30(void) {
-    extern u8 lbl_804AACD8[720];
+    extern u8 lbl_804AACD8[96];
 
     return &lbl_804AACD8;
 }
@@ -3128,6 +3128,8 @@ s32 fn_802D4310(void *arg0, u8 *arg1) {
     u8 *table = M2C_FIELD(obj, u8 **, 4);
     u8 *entry = table + idx * 0xC;
     u8 *name;
+    u32 off;
+    u32 next;
 
     while (1) {
         if (idx > M2C_FIELD(arg0, u32 *, 4)) {
@@ -3146,11 +3148,13 @@ s32 fn_802D4310(void *arg0, u8 *arg1) {
             idx += 1;
             continue;
         }
-        if ((M2C_FIELD(table, u32 *, idx * 0xC) & 0xFF000000) != 0) {
-            M2C_FIELD(arg0, u32 *, 8) = M2C_FIELD(table, u32 *, idx * 0xC + 8);
+        off = idx * 0xC;
+        if ((M2C_FIELD(table, u32 *, off) & 0xFF000000) != 0) {
+            next = M2C_FIELD(table + off, u32 *, 8);
         } else {
-            M2C_FIELD(arg0, u32 *, 8) = idx + 1;
+            next = idx + 1;
         }
+        M2C_FIELD(arg0, u32 *, 8) = next;
         return 1;
     }
 }
