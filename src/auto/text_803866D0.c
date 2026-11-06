@@ -1,5 +1,13 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline void CopyPosition803932D0(f32 *dst, const f32 *src) {
+    f32 z, y, x;
+    x = src[0]; y = src[1]; z = src[2];
+    dst[0] = x; dst[1] = y; dst[2] = z;
+}
+#pragma pop
 
 
 typedef struct { f32 x, y, z, w; } V4M;
@@ -1121,8 +1129,8 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
                 one = lbl_805758D0;
                 a = M2C_FIELD(arg0, f32 *, 0x20);
                 b = M2C_FIELD(arg0, f32 *, 0x24);
-                aa = a * a;
                 bb = b * b;
+                aa = a * a;
                 M2C_FIELD(arg0, f32 *, 0x28) = aa;
                 M2C_FIELD(arg0, f32 *, 0x20) = one / a;
                 M2C_FIELD(arg0, f32 *, 0x24) = one / b;
@@ -3222,17 +3230,16 @@ void fn_8038D0F4(void) {
     fn_80394B80(1);
 }
 
-#pragma scheduling on
 #pragma use_lmw_stmw on
-M2C_UNK fn_8038D124(void * __restrict arg0, void *arg1, void *arg2, s32 arg3) {
+M2C_UNK fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
 void fn_8038CDD8(void*,void*,void*,s32,void*);
 void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 type=M2C_FIELD(arg0,u32*,0)>>28;
 s32 mode=0;
+u32 type=M2C_FIELD(arg0,const u32*,0)>>28;
 lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
@@ -3254,7 +3261,6 @@ if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
 #pragma use_lmw_stmw reset
-#pragma scheduling reset
 
 #pragma push
 #pragma auto_inline off
@@ -10926,13 +10932,12 @@ void fn_80316660(s32, Color4b, f32,f32,f32,f32);
 extern s32 lbl_8056FC00,lbl_8056FC04;
 extern f32 lbl_8056FC08,lbl_80570BC4;
 u32 packed;
-u8 *state;
-u8 *base;
+u8 *base=(u8*)lbl_8056E020;
+u8 *state=lbl_8056E4A0;
 Color4b color;
-base=(u8*)lbl_8056E020;
-state=lbl_8056E4A0;
+s32 *view;
 if(lbl_8056FC00) {
-s32 *view=lbl_8056E500;
+view=lbl_8056E500;
 if(M2C_FIELD(state,s32*,8)) {
 packed=M2C_FIELD(base,u32*,0xA4);
 color.r=packed;
