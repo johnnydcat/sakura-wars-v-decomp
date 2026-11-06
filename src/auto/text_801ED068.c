@@ -1,6 +1,7 @@
 /* Functions from 0x801ED068 to 0x801EDDF0, found by decomp-toolkit. */
 #include "common.h"
-extern u8 lbl_8044B898[],lbl_80408950[];
+u8 lbl_8044B898[704];
+extern u8 lbl_80408950[];
 extern const char lbl_803C66C8[];
 extern const f32 lbl_80574390,lbl_80574394;
 typedef struct { f32 x,y,z; u32 color; } DebugVertexED;
@@ -69,6 +70,60 @@ static inline u64 VObject_get(VObject *obj) {
 }
 
 #pragma cplusplus on
+extern "C" void *fn_801ED068(void *arg0,s32 arg1) {
+void fn_800177E8(void*,s32);
+s32 fn_8000F1B8(void);
+void *fn_8001787C(u32);
+void *fn_8000FBB0(s32);
+void *fn_800636FC(void*,void*,s32,const char*);
+void fn_8006633C(void*,void*,void*,s32,const char*);
+void fn_80066FA4(void*,void*,void*,s32,const char*);
+void fn_80068988(void*,void*,s32,const char*);
+void fn_80065364(void*,void*,s32,const char*,void*,s32,s32);
+void fn_800659C0(void*,void*,s32,const char*,s32,s32);
+void fn_80065AAC(void*,void*,s32,const char*,s32,s32);
+void fn_80064CAC(void*,void*,s32,const char*,const char*,s32,s32,s32,s32,s32);
+u8 *choices=lbl_8044B898;
+void *group,*settings,*p;
+fn_800177E8(arg0,arg1);
+M2C_FIELD(arg0,void**,0x10)=lbl_80408950;
+M2C_FIELD(arg0,u32*,0)=0x42444D41;
+M2C_FIELD(arg0,void**,0x34)=0;
+M2C_FIELD(arg0,s32*,0x38)=arg1;
+if(!fn_8000F1B8())return arg0;
+M2C_FIELD(arg0,s32*,0x3c)=0;
+M2C_FIELD(arg0,f32*,0x40)=lbl_80574390;
+M2C_FIELD(arg0,f32*,0x44)=lbl_80574394;
+M2C_FIELD(arg0,f32*,0x48)=lbl_80574398;
+M2C_FIELD(arg0,f32*,0x4c)=lbl_8057439C;
+group=fn_8001787C(0xf4);if(group)group=fn_800636FC(group,arg0,0,lbl_803C66C8);
+M2C_FIELD(arg0,void**,0x34)=group;
+group=fn_8001787C(0xf4);if(group)group=fn_800636FC(group,M2C_FIELD(arg0,void**,0x34),-1,lbl_803C66C8+0x19);
+p=fn_8001787C(0x2b0);if(p)fn_8006633C(p,group,M2C_FIELD(fn_8000FBB0(1),void**,0x24),-1,lbl_803C66C8+0x27);
+p=fn_8001787C(0x18c);if(p)fn_80066FA4(p,group,fn_8000FBB0(1),-1,lbl_803C66C8+0x35);
+p=fn_8001787C(0x144);if(p)fn_80068988(p,group,-1,lbl_803C66C8+0x42);
+settings=fn_8001787C(0xf4);if(settings)settings=fn_800636FC(settings,M2C_FIELD(arg0,void**,0x34),-1,lbl_803C66C8+0x50);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,1,lbl_803C66C8+87,choices+48,7,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,2,lbl_803C66C8+101,1,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,3,lbl_803C66C8+112,0,1);
+p=fn_8001787C(0x140);if(p)fn_80065AAC(p,settings,4,lbl_803C66C8+123,-1,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,5,lbl_803C66C8+139,choices+0,4,1);
+p=fn_8001787C(0xf0);if(p)fn_80064CAC(p,settings,6,lbl_803C66C8+0x94,lbl_803C66C8+0x9d,0,3,0,1,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,7,lbl_803C66C8+160,0,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,8,lbl_803C66C8+173,1,1);
+p=fn_8001787C(0x140);if(p)fn_800659C0(p,settings,9,lbl_803C66C8+185,1,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,10,lbl_803C66C8+199,choices+136,2,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,11,lbl_803C66C8+213,choices+160,36,1);
+p=fn_8001787C(0x140);if(p)fn_80065364(p,settings,12,lbl_803C66C8+218,choices+592,9,1);
+if(M2C_FIELD(arg0,void**,0x34)) {
+M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x38),s32*,0x48)=0;
+M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x38),s32*,0x4c)=0;
+M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),void**,0x38),s32*,0x28)=0;
+}
+fn_8001788C(arg0,lbl_803C66C8+0xe6);
+return arg0;
+}
+
 extern "C" void *fn_801ED4F0(void *arg0, s32 arg1) {
     extern const char lbl_803C66C8[];
     extern u8 lbl_80408950[];
