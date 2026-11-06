@@ -8533,6 +8533,7 @@ void fn_802EE3EC(s32 arg0) {
     M2C_FIELD(lbl_804DBB98, void **, 0x3FC) = rec;
     M2C_FIELD(lbl_804DBB98, void (**)(s32, u16, void *), 0x384)(0, flags, lbl_804DBB98 + 0x38C);
 }
+#pragma pop
 
 void fn_802EE83C(void) {
  M2C_UNK memset(void *,s32,s32); extern u8 lbl_804DBB98[];
