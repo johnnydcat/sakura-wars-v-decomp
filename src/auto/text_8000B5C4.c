@@ -5522,7 +5522,6 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
     return lbl_80570E5C;
 }
 
-#pragma scheduling on
 #pragma opt_common_subs off
 s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *fn_803B0BC0(void *, s32, s32, s32);
@@ -5544,37 +5543,41 @@ s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *obj;
     void *buf;
     s32 *p;
+    s32 id;
+    f32 rate;
 
     fn_800137A0(arg0);
     obj = (void *)fn_8000D760(0x1D0);
-    if (obj != NULL) {
+    if ((s32)obj != 0) {
         obj = fn_803B0BC0(obj, 1, arg1, arg2);
     }
-    M2C_FIELD(arg0, void **, 0x6C) = obj;
-    if (M2C_FIELD(arg0, s32 *, 0xB4) != -1) {
+    id=((Obj13520 *)arg0)->id;
+    ((Obj13520 *)arg0)->object = obj;
+    if (id != -1) {
         buf = fn_8001787C(0x10C);
-        if (buf != 0) {
-            buf = fn_800BCC64(buf, arg0, (s32) M2C_FIELD(arg0, void **, 0x6C));
+        if ((s32)buf != 0) {
+            buf = fn_800BCC64(buf, arg0, (s32) ((Obj13520 *)arg0)->object);
         }
-        M2C_FIELD(arg0, void **, 0xB0) = buf;
-        fn_800BCDF0((s32) buf, M2C_FIELD(arg0, s32 *, 0xB4));
+        ((Obj13520 *)arg0)->buffer = buf;
+        fn_800BCDF0((s32) buf, ((Obj13520 *)arg0)->id);
     }
-    fn_803B3008(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), (s32) (lbl_803B6F6C + 0x67));
-    fn_803B2280(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0));
-    M2C_FIELD(arg0, s32 *, 0xB8) = 1;
-    obj = M2C_FIELD(arg0, void **, 0x6C);
-    M2C_FIELD(arg0, s32 *, 0xBC) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xC0) = arg4;
-    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC8) = arg5;
-    fn_803B0320((s32) obj, lbl_80570E7C);
+    fn_803B3008(M2C_FIELD(((Obj13520 *)arg0)->object, void **, 0), (s32) (lbl_803B6F6C + 0x67));
+    fn_803B2280(M2C_FIELD(((Obj13520 *)arg0)->object, void **, 0));
+    ((Obj13520 *)arg0)->active = 1;
+    obj = ((Obj13520 *)arg0)->object;
+    ((Obj13520 *)arg0)->valueBC = arg3;
+    rate=lbl_80570E7C;
+    ((Obj13520 *)arg0)->valueC0 = arg4;
+    ((Obj13520 *)arg0)->valueC4 = 0;
+    ((Obj13520 *)arg0)->valueC8 = arg5;
+    fn_803B0320((s32) obj, rate);
     fn_800138F0(arg0, fn_8000FBD0());
     tbl = *(Tbl7 *) lbl_803B6F50;
-    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 0;
+    M2C_FIELD(M2C_FIELD(((Obj13520 *)arg0)->object, void **, 0), s32 *, 0x15C) = 0;
     p = tbl.w;
     while (*p != 0) {
         if (fn_8021C530(arg2, *p) == 0) {
-            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) = 1;
+            M2C_FIELD(M2C_FIELD(((Obj13520 *)arg0)->object, void **, 0), s32 *, 0x15C) = 1;
             break;
         }
         p++;
@@ -5582,7 +5585,6 @@ s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return 1;
 }
 #pragma opt_common_subs reset
-#pragma scheduling reset
 M2C_UNK fn_800136A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 lbl_8056FCF4;
     extern s32 lbl_8056FCF8;
@@ -10829,8 +10831,8 @@ if(ABDA_SWAP32(version)!=0x77820D59) {
 fn_80379EB8(lbl_803B7808+0x39);
 fn_80379EB8(lbl_803B7808+0x75,0x131F0C6,1);
 report=M2C_FIELD(arg0,u32 *,0x10);
-swapped=report<<24;
-swapped=(swapped&~0xFF0000)|((report<<8)&0xFF0000);
+swapped=((report<<8)&0xFF0000);
+swapped |= report<<24;
 swapped=(swapped&~0xFF00)|((report>>8)&0xFF00);
 swapped=(swapped&~0xFF)|(report>>24);
 fn_80379EB8(lbl_803B7808+0x9A,swapped/100,swapped%100);
