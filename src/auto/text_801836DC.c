@@ -9420,7 +9420,6 @@ extern "C" void *fn_80198840(void *arg0) {
     extern s32 lbl_8056FF58;
     ActorVt *obj;
     s32 kind;
-
     fn_801BE204(arg0);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_80405C20;
     M2C_FIELD(arg0, u8 **, 0x34) = lbl_80405C20 + 0x38;
@@ -9428,10 +9427,10 @@ extern "C" void *fn_80198840(void *arg0) {
     lbl_8056FF58 = (s32)arg0;
     fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 9, 0, -1);
     obj = M2C_FIELD(arg0, ActorVt **, 0x4C);
-    M2C_FIELD(obj, s32 *, 0xB0) = M2C_FIELD(obj, s32 *, 0xB0) | 0x08000000;
+    M2C_FIELD(obj, s32 *, 0xB0) |= 0x08000000;
     obj = M2C_FIELD(arg0, ActorVt **, 0x4C);
     kind = M2C_FIELD(obj, s32 *, 0x3FC);
-    if ((kind >= 0xE && kind <= 0x11) || kind == 0x13 || kind == 0x18) {
+    if ((0xE <= kind && kind <= 0x11) || kind == 0x13 || kind == 0x18) {
         M2C_FIELD(obj, s32 *, 0xB0) &= ~0x10000000;
     } else {
         fn_801C02F0(obj, 5);
