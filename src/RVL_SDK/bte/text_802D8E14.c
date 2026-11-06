@@ -9673,7 +9673,7 @@ void fn_802FBB48(void*,s32,void*);
 void fn_802FD5FC(void*);
 void fn_802FB924(void*,s32);
 M2C_UNK fn_802F7EFC(void*,s32);
-void fn_802F809C(void*,s32);
+void fn_802F809C();
 void fn_802F8004(u32);
 switch(arg1) {
 case 9:
