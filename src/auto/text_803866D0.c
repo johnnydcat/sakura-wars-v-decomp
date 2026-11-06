@@ -1709,9 +1709,87 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  if(value<limit) lbl_8056DC08[8]=value;
  }
 }
-#pragma dont_inline reset
 
-#pragma use_lmw_stmw on
+#pragma dont_inline on
+void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
+ M2C_UNK fn_80314AA0(s32); M2C_UNK fn_80316630(u8); M2C_UNK fn_80312EA0(u8); M2C_UNK fn_803164D0(s32,s32,s32,s32); int fn_80315F90(); M2C_UNK fn_80314AD0();
+ void fn_803149C0(s32,Color4b);
+ void fn_8039E28C(); void fn_8039E290(void*); void fn_8039EBFC();
+ int fn_80316FA0(); int fn_80316FF0(); void fn_80312C40(void); int fn_80317050();
+ M2C_UNK fn_80313CE0(s32); M2C_UNK fn_803169A0(s32,s32,s32,s32);
+ M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
+ f32 fn_803A10FC(const f32*,const f32*);
+ extern Color4b lbl_8056FB6C;
+ extern u32 lbl_8056FB70;
+ extern s32 lbl_8056FB78[2],lbl_8056FB80[2];
+ extern u32 lbl_80570AF0;
+ extern u8 lbl_8056D8B8[];
+ extern f32 lbl_8056DC08[14];
+ extern f32 lbl_805758F0;
+ f32 world[12], normal[12];
+ Color4b color;
+ u32 mode,i,j,k,pass;
+ s32 count;
+ Mesh803898D0 *buffer,*out,*original;
+ void *item,*group;
+ u8 *matrices;
+ f32 *selected,*vertices,*normals;
+ f32 scale,threshold;
+ if(M2C_FIELD(arg1,s32*,0)==0)return;
+ fn_80314AA0(1);fn_80316630(1);fn_80312EA0(0);
+ fn_803164D0(0,255,255,4);fn_80315F90(0,4);fn_80314AD0(4,0,0,0,1,0,2);
+ color=lbl_8056FB6C;fn_803149C0(4,color);
+ mode=lbl_80570AF0==4;
+ M2C_FIELD(lbl_8056D8B8,s32*,0)=0;M2C_FIELD(lbl_8056D8B8,s32*,0x24)=0;M2C_FIELD(lbl_8056D8B8,s32*,0x28)=0;
+ fn_80388CC8();
+ count=0;
+ for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
+ group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
+ for(j=0;j<M2C_FIELD(group,u32*,8);j++)count++;
+ }
+ buffer=(Mesh803898D0*)fn_80388CAC(count*56);
+ out=buffer;
+ threshold=lbl_805758F0;
+ for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
+ group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
+ for(j=0;j<M2C_FIELD(group,u32*,8);j++){
+ item=(u8*)M2C_FIELD(group,void**,12)+j*12;
+ matrices=fn_8038BD7C(item,arg2);
+ original=M2C_FIELD(item,Mesh803898D0**,8);
+ if(!original)fn_8039EBF0((s32)out,56);
+ else{
+ fn_80388D3C((s32)original);((MeshBlock89A68*)out)[0]=((MeshBlock89A68*)original)[0];((MeshBlock89A68*)out)[1]=((MeshBlock89A68*)original)[1];
+ selected=original->count24?fn_8038A62C(original,(f32(*)[12])matrices):(f32*)matrices;
+ fn_8038B270(out,selected);
+ normals=out->unk14;vertices=out->vertices;
+ for(k=0;k<original->count;k++){
+ if(fn_803A10FC(normals,lbl_8056DC08+4)<threshold){
+ scale=lbl_8056DC08[8];
+ vertices[0]+=lbl_8056DC08[4]*scale;vertices[1]+=lbl_8056DC08[5]*scale;vertices[2]+=lbl_8056DC08[6]*scale;
+ }
+ normals+=4;vertices+=4;
+ }
+ }out++;
+ }
+ }
+ fn_8039E28C(world);fn_8039EBFC(normal,world,48);fn_8039E290(normal);
+ fn_80316FA0(world,0);fn_80316FF0(normal,0);fn_80312C40();fn_80317050(0);
+ for(pass=0;pass<lbl_8056FB70;pass++){
+ if(pass==0){fn_80313CE0(lbl_8056FB78[mode]);fn_803169A0(1,1,1,5);}
+ else{fn_80313CE0(lbl_8056FB80[mode]);fn_803169A0(3,1,1,5);}
+ out=buffer;
+ for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
+ group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
+ for(j=0;j<M2C_FIELD(group,u32*,8);j++){
+ item=(u8*)M2C_FIELD(group,void**,12)+j*12;
+ original=M2C_FIELD(item,Mesh803898D0**,8);
+ if(original)fn_8038BBF8(out,original);
+ out++;
+ }
+ }
+ }
+ fn_80388CDC();
+}
 M2C_UNK fn_8038CCEC(s32 arg0, EntryList *arg1, s32 arg2) {
     typedef struct {
         s32 a;
@@ -15729,6 +15807,15 @@ s32 fn_803AC888(s32 arg0, s32 buf, s32 size, const char *fmt, va_list args) {
     *(s8 *)(size + buf - 1) = 0;
     return vsnprintf(buf, size - 1, fmt, args);
 }
+
+void fn_803AC8AC(s32 arg0, s32 arg1, ...) {
+    void fn_803AC938(s32 *, const char *, va_list);
+    va_list ap;
+
+    __builtin_va_info(&ap);
+    fn_803AC938((s32 *) arg0, (const char *) arg1, ap);
+}
+
 #pragma dont_inline reset
 
 #pragma use_lmw_stmw on
