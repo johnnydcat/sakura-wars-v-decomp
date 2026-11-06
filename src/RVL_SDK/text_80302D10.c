@@ -4150,12 +4150,12 @@ void fn_80309A80(s32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-    s32 i = 0;
+    u8 *buf0;
 
     if (arg0 == 0) {
         if (lbl_80570538 != 0) {
-            if (fn_803473A0(&work[i], 0x80, 0, fn_80309980, work->block) != 0) {
-                if (fn_803473A0(&work[i], 0, 0, fn_803098E0, work->block) != 0) {
+            if (fn_803473A0(&work->file[0], 0x80, 0, fn_80309980, work->block) != 0) {
+                if (fn_803473A0(&work->file[0], 0, 0, fn_803098E0, work->block) != 0) {
                     cb = lbl_80570540[0];
                     if (cb != NULL) {
                         cb(2, 0);
@@ -4164,8 +4164,9 @@ void fn_80309A80(s32 arg0) {
             }
         } else {
             lbl_8057053C = 0;
-            work[i].bufs[i].index = 1;
-            if (fn_80347320(&work[i], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
+            buf0 = (u8 *)&work->bufs[0];
+            M2C_FIELD(buf0, u32 *, 0x18) = 1;
+            if (fn_80347320(&work->file[0], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
                 cb = lbl_80570540[0];
                 if (cb != NULL) {
                     cb(2, 0);
@@ -6220,24 +6221,22 @@ M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
 M2C_UNK __OSUnmaskInterrupts(s32);
 u32 id;
-u8 *exi;
 s32 outer;
-s32 channel;
 s32 inner,result;
+u8 *exi;
 volatile u32 *regs;
-channel=chan;
-exi=Ecb_804E6320+(channel<<6);
-if(__EXIProbe(channel)!=0 && M2C_FIELD(exi,s32*,0x20)==0) EXIGetID(channel,0,&id);
+exi=Ecb_804E6320+(chan<<6);
+if(__EXIProbe(chan)!=0 && M2C_FIELD(exi,s32*,0x20)==0) EXIGetID(chan,0,&id);
 outer=OSDisableInterrupts();
 if(M2C_FIELD(exi,s32*,0x20)==0) { OSRestoreInterrupts(outer); return 0; }
 inner=OSDisableInterrupts();
-if((M2C_FIELD(exi,u32*,0xC)&8) || __EXIProbe(channel)==0) {
+if((M2C_FIELD(exi,u32*,0xC)&8) || __EXIProbe(chan)==0) {
 OSRestoreInterrupts(inner); result=0;
 } else {
-regs=(volatile u32*)((u32)((volatile u32*)0xCD000000 + channel*5));
+regs=(volatile u32*)(0xCD000000u + chan*0x14);
 regs[0x6800/4]=(regs[0x6800/4]&0x7F5)|2;
 M2C_FIELD(exi,s32*,8)=callback;
-__OSUnmaskInterrupts(0x100000U>>(channel*3));
+__OSUnmaskInterrupts(0x100000U>>(chan*3));
 M2C_FIELD(exi,u32*,0xC)|=8;
 OSRestoreInterrupts(inner); result=1;
 }
@@ -9290,12 +9289,11 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 spC;
     s32 sp8;
     u32 v;
-    void *gx;
+    void *gx = __GXData;
     s32 shift;
 
-    gx = __GXData;
-    shift = arg2 & 0xF;
     M2C_FIELD(gx, u8 *, 0x250) = 0;
+    shift = arg2 & 0xF;
     if (arg2 == 0x13) {
         shift = 0xB;
     }
@@ -9764,7 +9762,7 @@ M2C_UNK fn_80314AD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
 
 u32 fn_80314B80(u16 width, u16 height, u32 format, u32 mipmap, u32 max_lod) {
     u32 tileShiftX;
-    u32 tileSize;
+    s32 tileSize;
     u32 bufferSize;
     u32 level;
     u32 tileShiftY;
@@ -10966,10 +10964,10 @@ reg=__rlwimi(reg,0xe9+i,24,0,7);
 reg=0;
 reg=__rlwimi(reg,arg1+0x156,0,22,31);
 reg=__rlwimi(reg,arg0,10,21,21);
-reg=__rlwimi(reg,0xE8,24,0,7);
 *(volatile u8*)0xCC008000=0x61;
+reg=__rlwimi(reg,0xE8,24,0,7);
 *(volatile u32*)0xCC008000=reg;
-M2C_FIELD(__GXData,u16*,2)=0;
+M2C_FIELD((short)__GXData,u16*,2)=0;
 }
 
 void fn_803169A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
