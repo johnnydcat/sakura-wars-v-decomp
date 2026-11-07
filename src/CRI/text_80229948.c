@@ -902,6 +902,9 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
+static inline s32 HookCallback_GetArg(HookCallback *cb) {
+    return cb->arg;
+}
 #pragma push
 #pragma cplusplus on
 struct HookCallbackCpp {
@@ -14015,7 +14018,6 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
-    HookCallback *cb = &state->callbacks[1];
 
     if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
@@ -14025,7 +14027,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(cb->arg);
+        HookCallbackCppInvoke(&state->callbacks[1]);
     }
 }
 
