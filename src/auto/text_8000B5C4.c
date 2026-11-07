@@ -13862,7 +13862,7 @@ extern "C" void fn_80024560(void *arg0, void *arg1, f32 arg2) {
             idx = -1;
             pos = lbl_80570FF8;
             off = -0x10;
-            for (j = 0; j < abda_swap32s(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4)); j++) {
+            for (i = 0; i < abda_swap32s(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4)); i++) {
                 pos += step;
                 off += 0x10; idx++;
                 fn_80024AA8(arg0, M2C_FIELD(arg0, u8 **, 0x40) + off, pos, M2C_FIELD(arg0, f32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x48), lbl_80570FF8);
@@ -13881,7 +13881,7 @@ extern "C" void fn_80024560(void *arg0, void *arg1, f32 arg2) {
             }
             pos = M2C_FIELD(arg0, f32 *, 0x3C);
             off2 = idx * 16;
-            for (k = 0; k < abda_swap32s(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8)); k++) {
+            for (i = 0; i < abda_swap32s(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8)); i++) {
                 off2 += 0x10;
                 fn_80024AA8(arg0, M2C_FIELD(arg0, u8 **, 0x40) + off2, pos, M2C_FIELD(arg0, f32 *, 0x50), M2C_FIELD(arg0, f32 *, 0x48), lbl_80570FF8);
                 if (abda_swap32s(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x10)) > 1) {
@@ -19430,12 +19430,13 @@ extern "C" void fn_80033738(void *arg0) {
         }
     }
     e = M2C_FIELD(self, void **, 0x3C);
-    M2C_FIELD(self, u32 *, 0x48) = ABDA_SWAP32(M2C_FIELD(e, u32 *, 8));
-    M2C_FIELD(self, f32 *, 0x5C) = ReadSwapF32(&M2C_FIELD(e, f32 *, 0x10));
-    M2C_FIELD(self, f32 *, 0x60) = ReadSwapF32(&M2C_FIELD(e, f32 *, 0x14));
+    raw = M2C_FIELD(M2C_FIELD(self, void **, 0x3C), u32 *, 8);
+    M2C_FIELD(self, u32 *, 0x48) = ABDA_SWAP32(raw);
+    M2C_FIELD(self, f32 *, 0x5C) = ReadSwapF32(&M2C_FIELD(M2C_FIELD(self, void **, 0x3C), f32 *, 0x10));
+    M2C_FIELD(self, f32 *, 0x60) = ReadSwapF32(&M2C_FIELD(M2C_FIELD(self, void **, 0x3C), f32 *, 0x14));
     o = M2C_FIELD(self, void **, 0x28);
     if (M2C_FIELD(o, s32 *, 0x2C) == 0) {
-        raw = M2C_FIELD(e, u32 *, 0xC);
+        raw = M2C_FIELD(M2C_FIELD(self, void **, 0x3C), u32 *, 0xC);
         if (ABDA_SWAP32(raw) == 0) {
             ((M2C_UNK (*)(s32, f32))fn_8036AF3C)(M2C_FIELD(o, s32 *, 0x20), M2C_FIELD(self, f32 *, 0x40));
         } else {
