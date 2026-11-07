@@ -25560,7 +25560,7 @@ void *fn_800D8670(void *arg0, void *arg1) {
     } else {
         M2C_FIELD(fn_800D85C8(arg0, M2C_FIELD(arg0, s32 *, 0x34) - 1), void **, 0x3C) = arg1;
     }
-    M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + 1;
+    M2C_FIELD(arg0, s32 *, 0x34)++;
     M2C_FIELD(arg1, void **, 0x38) = arg0;
     M2C_FIELD(arg1, s32 *, 0x3C) = 0;
     return arg1;
