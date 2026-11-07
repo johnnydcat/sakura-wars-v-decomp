@@ -19,7 +19,7 @@ typedef struct Unk80409FA0 {
     UnkVec3 init[7];
 } Unk80409FA0;
 
-const UnkVec3 lbl_803C9750 = {1};
+extern UnkVec3 lbl_803C9750;
 UnkEntry80409FA0 lbl_80409FA0_tbl[8] = {{{1}}};
 u8 lbl_8040A040[0x78] = {1};
 static UnkVec3 s_init0 = {1};
@@ -37,13 +37,13 @@ static inline void UnkVec3_Copy(UnkVec3 *dst, const UnkVec3 *src) {
 
 #pragma use_lmw_stmw on
 void fn_802006B8(void) {
-    lbl_80409FA0_tbl[0].v = s_init0;
-    lbl_80409FA0_tbl[1].v = s_init1;
-    lbl_80409FA0_tbl[2].v = s_init2;
-    lbl_80409FA0_tbl[3].v = s_init3;
-    lbl_80409FA0_tbl[4].v = s_init4;
-    lbl_80409FA0_tbl[5].v = s_init5;
-    lbl_80409FA0_tbl[6].v = s_init6;
-    lbl_80409FA0_tbl[7].v = lbl_803C9750;
+lbl_80409FA0_tbl[0].v = s_init0;
+lbl_80409FA0_tbl[1].v = s_init1;
+lbl_80409FA0_tbl[2].v = s_init2;
+lbl_80409FA0_tbl[3].v = s_init3;
+lbl_80409FA0_tbl[4].v = s_init4;
+lbl_80409FA0_tbl[5].v = s_init5;
+lbl_80409FA0_tbl[6].v = s_init6;
+UnkVec3_Copy(&lbl_80409FA0_tbl[7].v, &lbl_803C9750);
 }
 #pragma use_lmw_stmw reset
