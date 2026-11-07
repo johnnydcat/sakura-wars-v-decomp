@@ -11335,12 +11335,11 @@ if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
+u32 value;
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-u32 value;
-u32 off=(id+0xB0)*4;
-value=M2C_FIELD(lbl_8056FF68,u32*,off);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,off)=(value&~15)|(arg3&15);
+value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -17086,7 +17085,6 @@ alpha=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0x0ed00000)==0x
 fn_8001A7F8(M2C_FIELD(arg0,void**,0x5c),alpha);
 #pragma opt_common_subs reset
 }
-#pragma opt_pointer_arith reset
 
 void fn_801A7298(void *arg0) {
     extern s32 lbl_805709A0;
