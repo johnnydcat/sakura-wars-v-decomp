@@ -555,7 +555,7 @@ void fn_801D36B0(void *arg0) {
     u64 fn_803AD6E0(ScriptWord *,const char *,s32);
     u64 fn_803ADAB8(ScriptWord *,const char *);
     ScriptWord src1,x1,y1,src2,x2,t1,t2,t3,t4,copy;
-    s32 error,idparam; f32 value; s32 zero,done; void *param;
+    s32 error,idparam; f32 value; s32 zero,done; s32 param;
     s32 id;
     void *obj;
     id=M2C_FIELD(arg0,s32*,0x38);
@@ -572,9 +572,11 @@ void fn_801D36B0(void *arg0) {
         fn_803AD26C(&src1);
         fn_803AD31C(&src1,fn_801D2958(arg0,0,id));
         t1.v=fn_803AD6E0(&src1,lbl_803C4F40+0x71,0); x1=t1;
-        t2.v=fn_803AD6E0(&x1,lbl_803C4F40+0x7F,0); y1=t2;
-        copy=y1; M2C_FIELD(obj,ScriptWord*,0x88)=copy;
-        param=(u8*)obj+0x88; fn_800943B0(obj,3,(s32*)&param);
+        t2.v=fn_803AD6E0(&x1,lbl_803C4F40+0x7F,0);
+        y1=t2;
+        copy.i.hi=y1.i.hi; copy.i.lo=y1.i.lo;
+        M2C_FIELD(obj,ScriptWord*,0x88)=copy;
+        param=(s32)obj+0x88; fn_800943B0(obj,3,&param);
         M2C_FIELD(arg0,s32*,0x58)++; break;
     case 2:
         if(!(M2C_FIELD(obj,u32*,4)&0x80000000)) {
