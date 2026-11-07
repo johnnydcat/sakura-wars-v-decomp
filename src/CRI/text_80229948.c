@@ -1793,6 +1793,7 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     M2C_FIELD(arg7, s32 *, 8) = 0;
     return 0;
 }
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
 s32 fn_8022A338(s32 arg0) {
@@ -32366,7 +32367,7 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 idx;
     s32 j;
     s16 v;
-    RingEnt *walk; RingEnt *e; RingEnt *previous;
+    RingEnt *e; RingEnt *previous;
     s32 t;
     s32 spC;
     s32 sp8;
@@ -32383,8 +32384,8 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     M2C_FIELD(arg0, s16 *, 0xDD0) = M2C_FIELD(arg1, s8 *, 0x54);
     M2C_FIELD(arg0, s16 *, 0xDD2) = 0;
     if (arg2 != 0) {
-        for (i = 0,walk=ring; i < 64; i++,walk++) {
-            walk->a = -1;
+        for (i = 0; i < 64; i++) {
+            ring[i].a = -1;
         }
         ring[0].b = -1;
     } else if ((u32)(M2C_FIELD(arg1, s32 *, 0x18) - 1) <= 1) {
