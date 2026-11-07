@@ -15,10 +15,20 @@ typedef struct Entry {
 } Entry;
 
 extern Entry lbl_803EAB48[];
-extern const Vec3 lbl_803C9750;
+extern Vec3 lbl_803C9750;
 
 static inline void Vec3_Copy(Vec3 *dst, const Vec3 *src) {
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
 }
+
+#pragma scheduling 604
+void fn_80095D3C(void) {
+Entry *table=lbl_803EAB48;
+table[3].pos=lbl_803C9750;
+table[0].pos=*(Vec3*)((u8*)lbl_803EAB48+0x110);
+table[1].pos=*(Vec3*)((u8*)lbl_803EAB48+0x11C);
+table[2].pos=*(Vec3*)((u8*)lbl_803EAB48+0x128);
+}
+#pragma scheduling reset
