@@ -941,6 +941,9 @@ static inline void call_8001B480(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void fn_800D8848_unref(void *ptr) {
     void fn_8037D0E8(void *, s32);
 
@@ -948,6 +951,7 @@ static inline void fn_800D8848_unref(void *ptr) {
         fn_8037D0E8(ptr, 0);
     }
 }
+#pragma pop
 
 static inline void fn_800D8848_release(void **ref) {
     void *ptr;
@@ -4043,17 +4047,16 @@ s32 fn_800A9720(s32 arg0) {
 M2C_UNK fn_800A9750(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp;
-    s32 temp2;
 
     temp = M2C_FIELD(arg0, s32 *, 0);
     if (temp != 0) {
         fn_8000D82C(temp);
         M2C_FIELD(arg0, s32 *, 0) = 0;
     }
-    temp2 = M2C_FIELD(arg0, s32 *, 8);
-    if (temp2 != 0) {
-        if ((u32) temp2 != 0) {
-            fn_8000D82C(temp2 - 0x10);
+    temp = M2C_FIELD(arg0, s32 *, 8);
+    if (temp != 0) {
+        if ((u32) temp != 0) {
+            fn_8000D82C(temp - 0x10);
         }
         M2C_FIELD(arg0, s32 *, 8) = 0;
     }
@@ -8065,9 +8068,8 @@ void fn_800B1AF8(void *arg0) {
     case 8:
         fn_800B351C();
         return;
-    default:
-        return;
     }
+    return;
 done:
     return;
 one:
@@ -10167,15 +10169,14 @@ M2C_UNK fn_800B6A00(void *arg0, s32 arg1) {
 void fn_800B6AC0(void *arg0) {
     s32 fn_8000FD20();
     void fn_800B6B20(void *);
-    void fn_8000C000();
 
     fn_800B6B20(arg0);
     M2C_FIELD(arg0, s32 *, 0xE4) = fn_8000FD20();
-    M2C_FIELD(arg0, void **, 0xF0) = fn_8000C000;
+    M2C_FIELD(arg0, void **, 0xF0) = (void *)0x8000C000;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0x7F;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0x7F;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     M2C_FIELD(arg0, s32 *, 0xDC) = -1;
+    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
 }
 
 void fn_800B6B1C(void) {
@@ -32953,14 +32954,14 @@ extern "C" void fn_800E79F4(void *arg0) {
     s32 fn_801D2958(s32, M2C_UNK, s32);
     M2C_UNK fn_801D30B4(s32, M2C_UNK, s32);
     extern const f32 lbl_805722A0, lbl_805722A4, lbl_805722A8;
-    
+    s32 i;
     s32 count;
     BOOL ok;
-    s32 i;
     f32 sp10;
     f32 spC;
     s32 sp8;
     f32 dt;
+    s32 handle;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case 0:
@@ -33038,10 +33039,10 @@ extern "C" void fn_800E79F4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x58)++;
         break;
     case 16:
-        i = fn_80095D1C(0x105);
+        handle = fn_80095D1C(0x105);
         sp10 = lbl_805722A0;
-        fn_8009497C(arg0, i, 0x1051002, &sp10);
-        fn_80094904(arg0, i, 0x1051005);
+        fn_8009497C(arg0, handle, 0x1051002, &sp10);
+        fn_80094904(arg0, handle, 0x1051005);
         M2C_FIELD(arg0, s32 *, 0x58)++;
         break;
     case 17:
@@ -33106,10 +33107,10 @@ extern "C" void fn_800E79F4(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x58)++;
         break;
     case 21:
-        i = fn_80095D1C(0x105);
+        handle = fn_80095D1C(0x105);
         spC = lbl_805722A0;
-        fn_8009497C(arg0, i, 0x1051002, &spC);
-        fn_80094904(arg0, i, 0x1051005);
+        fn_8009497C(arg0, handle, 0x1051002, &spC);
+        fn_80094904(arg0, handle, 0x1051005);
         M2C_FIELD(arg0, s32 *, 0x58)++;
         break;
     case 22:
