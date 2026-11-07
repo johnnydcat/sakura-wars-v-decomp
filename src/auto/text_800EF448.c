@@ -15143,61 +15143,59 @@ void fn_80108470(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x74) = M2C_FIELD(arg0, f32 *, 0x74) + var_f1;
     t = M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C);
     obj = (void *)fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7D4, 0);
-    if (t != NULL) {
-        if (obj == NULL) {
-            return;
+    if (t == NULL || obj == NULL) {
+        return;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x78) == 0 && M2C_FIELD(arg0, f32 *, 0x74) > lbl_805726CC) {
+        switch (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) {
+        case 0x7D5:
+            fn_801B2D98((s32)t, 0x6B, 1);
+            fn_801B2D98((s32)t, 0x6C, 1);
+            fn_801B2D98((s32)t, 0x6D, 0);
+            break;
+        case 0x7D6:
+            fn_801B2D98((s32)t, 0x63, 1);
+            fn_801B2D98((s32)t, 0x64, 1);
+            fn_801B2D98((s32)t, 0x65, 0);
+            break;
+        case 0x7D7:
+            fn_801B2D98((s32)t, 0x5B, 1);
+            fn_801B2D98((s32)t, 0x5C, 1);
+            fn_801B2D98((s32)t, 0x5D, 0);
+            break;
+        case 0x7D8:
+            fn_801B2D98((s32)t, 0x53, 1);
+            fn_801B2D98((s32)t, 0x54, 1);
+            fn_801B2D98((s32)t, 0x55, 0);
+            break;
+        case 0x7D9:
+            fn_801B2D98((s32)t, 0x4B, 1);
+            fn_801B2D98((s32)t, 0x4C, 1);
+            fn_801B2D98((s32)t, 0x4D, 0);
+            break;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x78) == 0 && M2C_FIELD(arg0, f32 *, 0x74) > lbl_805726CC) {
-            switch (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) {
-            case 0x7D5:
-                fn_801B2D98((s32)t, 0x6B, 1);
-                fn_801B2D98((s32)t, 0x6C, 1);
-                fn_801B2D98((s32)t, 0x6D, 0);
-                break;
-            case 0x7D6:
-                fn_801B2D98((s32)t, 0x63, 1);
-                fn_801B2D98((s32)t, 0x64, 1);
-                fn_801B2D98((s32)t, 0x65, 0);
-                break;
-            case 0x7D7:
-                fn_801B2D98((s32)t, 0x5B, 1);
-                fn_801B2D98((s32)t, 0x5C, 1);
-                fn_801B2D98((s32)t, 0x5D, 0);
-                break;
-            case 0x7D8:
-                fn_801B2D98((s32)t, 0x53, 1);
-                fn_801B2D98((s32)t, 0x54, 1);
-                fn_801B2D98((s32)t, 0x55, 0);
-                break;
-            case 0x7D9:
-                fn_801B2D98((s32)t, 0x4B, 1);
-                fn_801B2D98((s32)t, 0x4C, 1);
-                fn_801B2D98((s32)t, 0x4D, 0);
-                break;
-            }
-            p = M2C_FIELD(obj, void **, 0x398);
-            if (p != NULL) {
-                q = M2C_FIELD(p, void **, 0);
-                if (q != NULL) {
-                    switch (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) {
-                    case 0x7D5:
-                        fn_8038DAB0((s32)q + 0x40, 0, 4);
-                        break;
-                    case 0x7D6:
-                        fn_8038DAB0((s32)q + 0x40, 1, 4);
-                        break;
-                    case 0x7D7:
-                        fn_8038DAB0((s32)q + 0x40, 2, 4);
-                        break;
-                    case 0x7D8:
-                        fn_8038DAB0((s32)q + 0x40, 3, 4);
-                        break;
-                    case 0x7D9:
-                        fn_8038DAB0((s32)q + 0x40, 4, 4);
-                        break;
-                    }
-                    M2C_FIELD(arg0, s32 *, 0x78) = 1;
+        p = M2C_FIELD(obj, void **, 0x398);
+        if (p != NULL) {
+            q = M2C_FIELD(p, void **, 0);
+            if (q != NULL) {
+                switch (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94)) {
+                case 0x7D5:
+                    fn_8038DAB0((s32)q + 0x40, 0, 4);
+                    break;
+                case 0x7D6:
+                    fn_8038DAB0((s32)q + 0x40, 1, 4);
+                    break;
+                case 0x7D7:
+                    fn_8038DAB0((s32)q + 0x40, 2, 4);
+                    break;
+                case 0x7D8:
+                    fn_8038DAB0((s32)q + 0x40, 3, 4);
+                    break;
+                case 0x7D9:
+                    fn_8038DAB0((s32)q + 0x40, 4, 4);
+                    break;
                 }
+                M2C_FIELD(arg0, s32 *, 0x78) = 1;
             }
         }
     }
