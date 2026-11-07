@@ -7798,17 +7798,17 @@ void __AIClockInit(s32 mode){
  s32 OSGetTick(void);u32 reg;u32 start0,start1,start2,start3,start4;
  reg=*(volatile u32*)0xCD800180;reg&=~0x100;reg|=mode<<8;reg&=~0x80;*(volatile u32*)0xCD800180=reg;
  *(volatile u32*)0xCD8001D0&=0x3fffffff;
- start0=OSGetTick();
+ start0=(OSGetTick)();
  while((((OSGetTick)()-start0)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
  if(mode==0){reg=*(volatile u32*)0xCD8001CC;reg&=0xfffc003f;reg|=0xfc0;reg&=0xf803ffc0;reg|=0x04640000;*(volatile u32*)0xCD8001CC=reg;}
  else *(volatile u32*)0xCD8001CC=((((*(volatile u32*)0xCD8001CC&0xfffc003f)|0xffc0)&0xffffffc0)|0xe)&0xf803ffff|0x04b00000;
- start1=OSGetTick();while(((OSGetTick()-start1)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
+ start1=(OSGetTick)();while((((OSGetTick)()-start1)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
  *(volatile u32*)0xCD8001D0&=~0x10000000;
- start2=OSGetTick();while(((OSGetTick()-start2)*8)/((*(volatile u32*)0x800000F8/4)/125000)<1000){}
+ start2=(OSGetTick)();while((((OSGetTick)()-start2)*8)/((*(volatile u32*)0x800000F8/4)/125000)<1000){}
  *(volatile u32*)0xCD8001D0=(*(volatile u32*)0xCD8001D0&~0x40000000)|0x40000000;
- start3=OSGetTick();while(((OSGetTick()-start3)*8)/((*(volatile u32*)0x800000F8/4)/125000)<1000){}
+ start3=(OSGetTick)();while((((OSGetTick)()-start3)*8)/((*(volatile u32*)0x800000F8/4)/125000)<1000){}
  *(volatile u32*)0xCD8001D0=(*(volatile u32*)0xCD8001D0&~0x80000000)|0x80000000;
- start4=OSGetTick();while(((OSGetTick()-start4)*8)/((*(volatile u32*)0x800000F8/4)/125000)<1000){}
+ start4=(OSGetTick)();while((((OSGetTick)()-start4)*8)/((*(volatile u32*)0x800000F8/4)/125000)<1000){}
 }
 
 #pragma push
@@ -7838,8 +7838,8 @@ while(((*(volatile u16*)0xCC005004<<16)|*(volatile u16*)0xCC005006)&0x80000000){
 reg=*(volatile u16*)0xCC00500A;
 while(!(reg&0x20))reg=*(volatile u16*)0xCC00500A;
 *(volatile u16*)0xCC00500A=reg;
-tick=OSGetTick();
-while((s32)(OSGetTick()-tick)<0x892){}
+tick=(OSGetTick)();
+while((s32)((OSGetTick)()-tick)<0x892){}
 *(volatile u32*)0xCC005020=0x01000000;
 *(volatile u32*)0xCC005024=0;
 *(volatile u32*)0xCC005028=0x20;
@@ -7881,8 +7881,8 @@ void __OSStopAudioSystem(void) {
     *(volatile u16 *) 0xCC005000 = 0;
     while (((*(volatile u16 *) 0xCC005004 << 16) | *(volatile u16 *) 0xCC005006) & 0x80000000) {
     }
-    tick = OSGetTick();
-    while ((s32) (OSGetTick() - tick) < 0x2C) {
+    tick = (OSGetTick)();
+    while ((s32) ((OSGetTick)() - tick) < 0x2C) {
     }
     reg = *(volatile u16 *) 0xCC00500A;
     reg |= 1;
@@ -12672,12 +12672,8 @@ void fn_80357050(s32 arg0) {
 
 #pragma push
 #pragma optimization_level 0
-#pragma global_optimizer off
-#pragma peephole off
-void __init_user(void) {
-    void __init_cpp(void);
-    __init_cpp();
-}
+#pragma optimize off
+void __init_user(void) { void __init_cpp(void); __init_cpp(); }
 #pragma pop
 void __init_cpp(void) {
     extern void (*_ctors[])(void);
