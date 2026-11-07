@@ -2183,7 +2183,7 @@ s32 fn_80227B80(void *arg0) {
     u8 len;
     u32 temp;
     s32 id;
-    s32 code;
+    s32 result;
 
     fn_80226928(arg0, 0);
     flags = M2C_FIELD(arg0, u8 *, 0x14);
@@ -2196,15 +2196,14 @@ s32 fn_80227B80(void *arg0) {
         case 0x10:
             len = M2C_FIELD(arg0, u8 *, 0x18);
             if (len < 1) {
-                code = 0x11;
                 fn_8022502C(buf1, 0, 0x40);
                 id = lbl_805700D0 + 1;
                 *(u8 *) &buf1[1] = 0x80;
                 buf1[0] = 0x40;
-                *(u8 *) &buf1[2] = code;
+                *(u8 *) &buf1[2] = 0x11;
                 buf1[3] = id;
                 lbl_805700D0 = id; lbl_805700D0 += 1;
-                fn_80225864(buf1, 0x40, code, id);
+                ((void (*)(s32 *, s32))fn_80225864)(buf1, 0x40);
                 return 0;
             }
             break;
@@ -2212,61 +2211,60 @@ s32 fn_80227B80(void *arg0) {
         case 0x11:
             temp = fn_80229258();
             if (temp < addr || temp > length) {
-                code = 0x11;
                 fn_8022502C(buf2, 0, 0x40);
                 id = lbl_805700D0 + 1;
                 *(u8 *) &buf2[1] = 0x80;
                 buf2[0] = 0x40;
-                *(u8 *) &buf2[2] = code;
+                *(u8 *) &buf2[2] = 0x11;
                 buf2[3] = id;
                 lbl_805700D0 = id; lbl_805700D0 += 1;
-                fn_80225864(buf2, 0x40, code, id);
+                ((void (*)(s32 *, s32))fn_80225864)(buf2, 0x40);
                 return 0;
             }
             break;
         default:
-            code = 0x12;
             fn_8022502C(buf3, 0, 0x40);
             id = lbl_805700D0 + 1;
             *(u8 *) &buf3[1] = 0x80;
             buf3[0] = 0x40;
-            *(u8 *) &buf3[2] = code;
+            *(u8 *) &buf3[2] = 0x12;
             buf3[3] = id;
             lbl_805700D0 = id; lbl_805700D0 += 1;
-            fn_80225864(buf3, 0x40, code, id);
+            ((void (*)(s32 *, s32))fn_80225864)(buf3, 0x40);
             return 0;
         }
         if (TRKTargetStopped() == 0) {
-            code = 0x16;
             fn_8022502C(buf4, 0, 0x40);
             id = lbl_805700D0 + 1;
             *(u8 *) &buf4[1] = 0x80;
             buf4[0] = 0x40;
-            *(u8 *) &buf4[2] = code;
+            *(u8 *) &buf4[2] = 0x16;
             buf4[3] = id;
             lbl_805700D0 = id; lbl_805700D0 += 1;
-            fn_80225864(buf4, 0x40, code, id);
+            ((void (*)(s32 *, s32))fn_80225864)(buf4, 0x40);
             return 0;
         }
-        code = 0;
         fn_8022502C(buf5, 0, 0x40);
         id = lbl_805700D0 + 1;
         *(u8 *) &buf5[1] = 0x80;
         buf5[0] = 0x40;
-        *(u8 *) &buf5[2] = code;
+        *(u8 *) &buf5[2] = 0;
         buf5[3] = id;
         lbl_805700D0 = id; lbl_805700D0 += 1;
-        fn_80225864(buf5, 0x40, code, id);
+        ((void (*)(s32 *, s32))fn_80225864)(buf5, 0x40);
+        result = 0;
         switch (flags) {
         case 0:
         case 0x10:
-            return fn_8022915C(len, flags == 0x10);
+            result = fn_8022915C(len, flags == 0x10);
+            break;
         case 1:
         case 0x11:
-            return fn_802291E4(addr, length, flags == 0x11);
+            result = fn_802291E4(addr, length, flags == 0x11);
+            break;
         }
     }
-    return 0;
+    return result;
 }
 
 s32 fn_80227E04(void) {
