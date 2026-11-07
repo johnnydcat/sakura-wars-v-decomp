@@ -814,16 +814,18 @@ void *fn_802A8CA0(void *arg0) {
     extern u8 lbl_805701C0;
     Self *self;
     s32 zero;
+    u8 *vtbl;
     void *list;
 
     self = arg0;
     fn_80298840(self);
     zero = 0;
+    vtbl = lbl_80415E00;
     list = &self->head;
-    M2C_FIELD(self, void **, 0) = lbl_80415E00;
+    M2C_FIELD(self, void **, 0) = vtbl;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
-    M2C_FIELD(self, void **, 0xBC) = lbl_80415E00 + 0x24;
+    M2C_FIELD(self, void **, 0xBC) = vtbl + 0x24;
     M2C_FIELD(self, u8 *, 0x100) = zero;
     M2C_FIELD(self, u8 *, 0x101) = zero;
     M2C_FIELD(self, s32 *, 0x158) = zero;
@@ -844,7 +846,7 @@ void *fn_802A8CA0(void *arg0) {
         lbl_805701C0 = 1;
     }
     fn_8029CC20(&self->count, self->pool, 0x680, 0x34);
-    return arg0;
+    return self;
 }
 
 void *fn_802A8D90(void *arg0, s32 arg1) {
@@ -1741,7 +1743,6 @@ void fn_802AAD60(void *arg0, s32 arg1) {
     void *obj;
     s32 i;
     s32 buffer;
-
     level = OSDisableInterrupts();
     entry = (char *) arg0 + 0xB58;
     for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x80C); j++) {
@@ -1752,9 +1753,9 @@ void fn_802AAD60(void *arg0, s32 arg1) {
                     s32 *slot;
                     if (i >= 2) slot = NULL;
                     else {
-                        u32 index = (u8)entry[0x10+i];
-                        if ((s32)index >= 16) slot = NULL;
-                        else slot = (s32 *)((u8 *)arg0 + (index * 0x34 + 0x818));
+                        s32 index = (u8)entry[0x10+i];
+                        if (index >= 16) slot = NULL;
+                        else slot = (s32 *)((u32)arg0 + index * 0x34 + 0x818);
                     }
                     buffer = M2C_FIELD(arg0, s32 *, 0xF0) + arg1 * M2C_FIELD(arg0, s32 *, 0xE8);
                     fn_802ADC90(obj,i,*slot,buffer);
