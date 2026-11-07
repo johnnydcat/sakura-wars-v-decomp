@@ -40280,6 +40280,7 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
     }
 }
 
+#pragma peephole on
 #pragma global_optimizer reset
 void fn_80289068(void) {
     void fn_80289070();
