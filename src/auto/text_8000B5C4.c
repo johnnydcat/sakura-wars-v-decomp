@@ -8538,13 +8538,9 @@ void fn_80019338(void) {
 #pragma global_optimizer off
 #pragma opt_common_subs off
 s32 fn_8001936C(void) {
-    M2C_UNK fn_80017D64();
-
-    if ((s32) lbl_8056FD70 != 0) {
-        fn_80017D64();
-        return 1;
-    }
-    return 0;
+ M2C_UNK fn_80017D64();
+ if(lbl_8056FD70 != 0) { fn_80017D64(lbl_8056FD70); return 1; }
+ return 0;
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
