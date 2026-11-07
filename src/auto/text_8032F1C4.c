@@ -932,20 +932,20 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 }
 
 #pragma dont_inline off
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_80331020(void *arg0, s32 arg1) {
 typedef struct { Pair80333CA0 head; s32 c; } Triple2;
 extern Triple2 lbl_80425338[4];
 Triple2 *tbl; Triple2 *src;
 tbl=lbl_80425338;
 switch(arg1){
-case 0: src=&tbl[0]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; return;
-case 1: src=&tbl[1]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; return;
-case 2: src=&tbl[2]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; return;
-default: src=&tbl[3]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; return;
+case 0: src=&tbl[0]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; break;
+case 1: src=&tbl[1]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; break;
+case 2: src=&tbl[2]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; break;
+default: src=&tbl[3]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; break;
 }
 }
-#pragma opt_common_subs reset
+#pragma opt_propagation reset
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
@@ -1671,6 +1671,38 @@ void fn_803325F0(M2C_UNK arg0, void *arg1) {
     temp_f30 = M2C_FIELD(arg1, f32 *, 8);
     fn_80330A20((void *) temp_r31, temp_f30, fn_80330A80((void *) temp_r31) + fn_80335280((void *) temp_r31));
 }
+
+#pragma dont_inline on
+void fn_80332660(M2C_UNK arg0, void *arg1) {
+    f32 fn_80330770(void *);
+    s32 fn_80335360(void *);
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 var_f31;
+    s32 temp_r31;
+    s32 temp_r30;
+    s32 temp_r4;
+
+    temp_r30 = M2C_FIELD(arg1, s32 *, 0);
+    temp_r31 = fn_80335360((void *) temp_r30);
+    if (temp_r31 > 0) {
+        if (fn_803308C0((void *) temp_r30) != 0) {
+            var_f31 = fn_803308D0((void *) temp_r30);
+        } else {
+            var_f31 = fn_80330770((void *) temp_r30);
+        }
+        temp_f1 = fn_80330A70((void *) temp_r30);
+        temp_f3 = M2C_FIELD(arg1, f32 *, 8);
+        temp_f1 = temp_f1 - temp_f3;
+        temp_f4 = (f32) temp_r31 * var_f31;
+        temp_r4 = (s32) (temp_f1 / temp_f4);
+        temp_f0 = temp_f4 * (f32) (temp_r4 + 1);
+        fn_80330A30((void *) temp_r30, temp_f3 + temp_f0);
+    }
+}
+#pragma dont_inline off
 
 void *fn_80332760(void *arg0) {
     M2C_UNK fn_8032F620();
