@@ -1,6 +1,9 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
+    return base + offset;
+}
 static inline f32 ActorAddOffsetD63C(f32 base, f32 offset) {
     return base + offset;
 }
@@ -26032,7 +26035,7 @@ void *fn_8011EEE8(void *arg0) {
     extern const u8 lbl_803BD190[];
     extern u8 lbl_803FD698[];
     extern const f32 lbl_80572940;
-    const u8 *tbl = lbl_803BD190;
+    const ActorTableRec28 *tbl = (const ActorTableRec28 *)lbl_803BD190;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FD698;
@@ -26042,12 +26045,12 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, void **, 0x68) = (void *)tbl;
+        M2C_FIELD(arg0, void **, 0x68) = (void *)&tbl[0];
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
-        M2C_FIELD(arg0, void **, 0x70) = (void *)(tbl + 0x38);
+        M2C_FIELD(arg0, void **, 0x70) = (void *)&tbl[2];
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
-        M2C_FIELD(arg0, void **, 0x78) = (void *)(tbl + 0x2D8);
-        M2C_FIELD(arg0, void **, 0x7C) = (void *)(tbl + 0x2F4);
+        M2C_FIELD(arg0, void **, 0x78) = (void *)&tbl[26];
+        M2C_FIELD(arg0, void **, 0x7C) = (void *)&tbl[27];
     }
     return arg0;
 }
