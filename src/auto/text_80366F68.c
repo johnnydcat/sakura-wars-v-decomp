@@ -137,6 +137,16 @@ typedef struct HeapNode8037 {
     struct HeapNode8037 *prev;
     struct HeapNode8037 *next;
 } HeapNode8037;
+static inline void HeapNode8037_unlink(HeapNode8037 **head, HeapNode8037 *blk) {
+    if (blk->next != NULL) {
+        blk->next->prev = blk->prev;
+    }
+    if (blk->prev != NULL) {
+        blk->prev->next = blk->next;
+    } else {
+        *head = blk->next;
+    }
+}
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 #pragma force_active on
 static u8 lbl_80510450[0x100];
@@ -12328,8 +12338,9 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
         M2C_FIELD(node, u32 *, 0x28)--;
         return;
     }
+    magic &= 0x7FFFFFFF;
     block = M2C_FIELD(node, u8 **, 0xC);
-    M2C_FIELD(node, u32 *, 0) = magic & 0x7FFFFFFF;
+    M2C_FIELD(node, u32 *, 0) = magic;
     if (block != NULL) {
         M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(node, u8 **, 0x8);
     }
