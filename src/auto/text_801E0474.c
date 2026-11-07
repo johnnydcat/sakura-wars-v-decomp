@@ -2,6 +2,7 @@
 #include "common.h"
 #pragma push
 #pragma always_inline on
+static inline void SetSelection1B4C(void *p, s32 state, f32 elapsed, s32 choice) { M2C_FIELD(p,s32*,0xBC)=state; M2C_FIELD(p,f32*,0xF0)=elapsed; M2C_FIELD(p,s32*,0xCC)=choice; }
 static inline s32 InputMask1B4C(void *p, u32 mask) { return M2C_FIELD(p,u32*,0x54) & mask; }
 static inline s32 InputRepeat1B4C(void *p, u32 mask) { u32 a=M2C_FIELD(p,u32*,0x64), b=M2C_FIELD(p,u32*,0x60); return (a&mask)||(b&mask); }
 static inline s32 AnimationDone1B4C(void *p) { return M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124); }
