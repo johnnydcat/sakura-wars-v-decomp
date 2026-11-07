@@ -2607,16 +2607,13 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     extern const f32 lbl_80575908;
     const f32 one = lbl_80575908;
     f32 scale;
-    register f32 x;
+    double x;
     f32 y;
     f32 z;
     s32 i;
-
     for (i = 0; i < 2; i++) {
         scale = one / fn_80346AB0(arg1);
-        if (i == 1) {
-            scale = -scale;
-        }
+        if (i == 1) scale = -scale;
         x = scale * arg1[i][0];
         y = scale * arg1[i][1];
         z = scale * arg1[i][2];
@@ -2781,8 +2778,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     extern u8 lbl_8056D908[];
     u16 spA;
     u16 sp8;
-    u32 a;
-    u32 b;
+    u16 a;
+    u16 b;
     s32 i;
     u16 *p;
 
@@ -2791,9 +2788,9 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
             spA = p[1];
-            a = (u16)__lhbrx(&spA, 0);
+            a = __lhbrx(&spA, 0);
             sp8 = p[0];
-            b = (u16)__lhbrx(&sp8, 0);
+            b = __lhbrx(&sp8, 0);
             fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
@@ -6060,7 +6057,6 @@ void fn_80392D70(void *arg0, void **arg1) {
 #pragma dont_inline on
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     u32 sub;
-    u32 tile;
     u32 bytes;
 
     if (arg0 == 8) {
@@ -6069,13 +6065,14 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if (arg0 == 4) {
         return (((arg3 >> 3) + (arg4 >> 3) * ((arg1 + 7) >> 3)) << 5) + (((arg3 >> 1) & 3) + ((arg4 & 7) << 2));
     }
-    tile = (arg4 >> 2) * ((arg1 + 3) >> 2);
-    tile += arg3 >> 2;
+    arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
+    arg2 = arg3 >> 2;
     sub = arg3 & 3;
     arg3 = (arg4 & 3) << 2;
     bytes = arg0 >> 3;
     sub += arg3;
-    return ((tile << 4) + sub) * bytes;
+    arg1 += arg2;
+    return ((arg1 << 4) + sub) * bytes;
 }
 
 extern s32 lbl_80570B70;
@@ -8022,8 +8019,10 @@ s32 fn_80397160(void *arg0, void *arg1, u32 arg2, f32 farg0) {
     void *p;
     f32 lo;
     f32 hi;
+    s32 count;
 
-    p = (void *) (M2C_FIELD(arg1, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg1, s32 *, 8), 0, M2C_FIELD(arg1, s32 *, 4), (u16) arg2) * 16);
+    count = M2C_FIELD(arg1, s32 *, 4);
+    p = (void *) (M2C_FIELD(arg1, s32 *, 0xC) + fn_80396DC8((u16 *) M2C_FIELD(arg1, s32 *, 8), 0, count, (u16) arg2) * 16);
     M2C_FIELD(arg0, u16 *, 0x1C) = M2C_FIELD(p, s32 *, 4);
     M2C_FIELD(arg0, u16 *, 0x1E) = M2C_FIELD(p, s32 *, 8);
     if (M2C_FIELD(p, u16 *, 0) != 1) {
@@ -8854,10 +8853,10 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
     u32 i;
     s32 n;
 
+    count = (u32) (arg3 * arg2) >> 1;
+    p = (u8 *) ((u32) arg1);
     i = 0;
     n = 0;
-    p = arg1;
-    count = (u32) (arg3 * arg2) >> 1;
     while (i < count) {
         arg4(arg0, n, *p & 0xF);
         arg4(arg0, n + 1, (*p >> 4) & 0xF);
@@ -12119,21 +12118,20 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
     arg0[3] = q[3];
 }
 
+#pragma opt_propagation off
 void fn_8039F828(f32 *m, const f32 *q) {
 extern f32 lbl_80575BC8, lbl_80575BCC, lbl_80575BD0;
 f32 zz,yy,xx,z2,y2,w2,x2,x,y,z,c1,c2,c3,w,two,one,zero,a,b;
-x=q[0];two=lbl_80575BD0;y=q[1];z=q[2];
-x2=two*x;y2=two*y;w=q[3];z2=two*z;
-zero=lbl_80575BCC;w2=two*w;
-yy=y2*y;one=lbl_80575BC8;xx=x2*x;zz=z2*z;
+x=q[0];two=lbl_80575BD0;y=q[1];z=q[2];w=q[3];
+x2=two*x;y2=two*y;z2=two*z;w2=two*w;
+zero=lbl_80575BCC;yy=y2*y;one=lbl_80575BC8;xx=x2*x;zz=z2*z;
 m[3]=zero;c1=one-yy;c2=one-xx;m[7]=zero;c3=one-zz;m[11]=zero;
-m[0]=c1-zz;
-a=x2*y;b=w2*z;
-m[5]=c3-xx;m[10]=c2-yy;
-m[4]=a+b;m[1]=a-b;
+m[0]=c1-zz;m[5]=c3-xx;m[10]=c2-yy;
+a=x2*y;b=w2*z;m[4]=a+b;m[1]=a-b;
 a=y2*z;b=w2*x;m[6]=a-b;m[9]=a+b;
 a=z2*x;b=w2*y;m[2]=a+b;m[8]=a-b;
 }
+#pragma opt_propagation reset
 
 void fn_8039F8DC(f32 * __restrict out, f32 * __restrict m, s32 *order) {
     f32 fn_8039DF20(f32);
@@ -14431,13 +14429,12 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 #pragma push
 #pragma auto_inline off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
-#pragma opt_propagation off
-u16 sp8; s32 x;
+u16 sp8; s32 x; s32 a,b,c,d;
 if (!arg0 || !arg1) return 0;
 sp8 = *(u16 *)arg1; x = __lhbrx(&sp8, 0);
-*arg0 = (f32)(((x & 0x200) >> 3) + ((x & 0x400) >> 5) + (((x & 0x100) >> 1) + ((x & 0x800) >> 7)) + (((x >> 9) & 8) + ((x >> 11) & 4) + (((x >> 15) & 1) + ((x >> 13) & 2))));
+a=x&0x100; b=x&0x200; c=x&0x400; d=x&0x800;
+*arg0 = (f32)((b >> 3) + (c >> 5) + ((a >> 1) + (d >> 7)) + (((x >> 9) & 8) + ((x >> 11) & 4) + (((x >> 15) & 1) + ((x >> 13) & 2))));
 return 1;
-#pragma opt_propagation reset
 }
 
 void fn_803A3764(s32 high,u32 low,void *arg2) {
@@ -16920,22 +16917,21 @@ s32 fn_803A9860(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
 s32 fn_803A9AE4(s32 arg0, s32 arg1, void *arg2, u8 *arg3) {
     s32 fn_803A9860(s32, s32, s32, u8 *);
     u8 *p;
-    u8 *set = arg2;
     s32 i;
     s32 result;
     s32 v;
 
-    p = *(u8 **)(set + 8);
-    set[7] = 0;
-    result = set[6];
-    for (i = 0; i < set[6]; i++, p += 8) {
+    p = M2C_FIELD(arg2, u8 **, 8);
+    M2C_FIELD(arg2, u8 *, 7) = 0;
+    result = M2C_FIELD(arg2, u8 *, 6);
+    for (i = 0; i < M2C_FIELD(arg2, u8 *, 6); i++, p += 8) {
         v = M2C_FIELD(p, s32 *, 4);
         if (v != 0) {
             result = i;
             if (fn_803A9860(arg0, arg1, v, arg3) == 0) {
                 return -1;
             }
-            set[7]++;
+            M2C_FIELD(arg2, u8 *, 7)++;
         }
     }
     return result;
@@ -18095,24 +18091,29 @@ static inline void fn_803ABC90_remove(VNode *node) {
 #pragma push
 #pragma auto_inline off
 extern "C" void fn_803ABC90(s32 arg0) {
-s32 *owner;
-s32 next;
-s32 node = arg0;
-owner = M2C_FIELD(arg0, s32 **, 0x30);
-while (node != 0) {
-owner[7]++;
-if ((M2C_FIELD(node,u32 *,0x18)&0x80000000)==0) {
-if (M2C_FIELD(node,s32 *,0x20)!=0) fn_803ABC90(M2C_FIELD(node,s32 *,0x20));
-node=M2C_FIELD(node,s32 *,0x24);
-} else {
-next=M2C_FIELD(node,s32 *,0x24);
-if(fn_803ABD60((void *)node)!=0) {
-if((M2C_FIELD(node,u32 *,0x18)&0x80000000)==0) ((VNode *)node)->onRemove();
-delete (VNode *)node;
-}
-node=next;
-}
-}
+    s32 node;
+    s32 next;
+    void *owner;
+
+    owner = M2C_FIELD((node = arg0), void **, 0x30);
+    while (node != 0) {
+        M2C_FIELD(owner, s32 *, 0x1C)++;
+        if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+            if (M2C_FIELD(node, s32 *, 0x20) != 0) {
+                fn_803ABC90(M2C_FIELD(node, s32 *, 0x20));
+            }
+            node = M2C_FIELD(node, s32 *, 0x24);
+        } else {
+            next = M2C_FIELD(node, s32 *, 0x24);
+            if (fn_803ABD60((void *) node) != 0) {
+                if ((M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
+                    ((VNode *) node)->onRemove();
+                }
+                delete (VNode *) node;
+            }
+            node = next;
+        }
+    }
 }
 #pragma pop
 #pragma cplusplus reset
@@ -18864,37 +18865,22 @@ void fn_803AD10C(void) {
 }
 
 #pragma cplusplus on
+#pragma peephole on
+#pragma optimization_level 4
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
-    extern u8 *lbl_8056FC10;
-    VReader *reader = (VReader *) arg0;
-    void *node;
-    u8 *data;
-    s32 i;
-
-    node = reader->unk4;
-    if (node == NULL) {
-        return 0;
-    }
-    for (i = arg1; i != 0; i--) {
-        switch (M2C_FIELD(reader, s32 *, 0x10)) {
-        case 0:
-            reader->unk8 += 1;
-            break;
-        case 1:
-            reader->unk8 += 2;
-            break;
-        default:
-            return 0;
-        }
-    }
-    node = M2C_FIELD(reader->unk4, void **, 0);
-    if (node != NULL) {
-        data = (u8 *) node + 0xC;
-    } else {
-        data = lbl_8056FC10;
-    }
-    return reader->read(data + reader->unk8);
+ VReader *reader = (VReader *)arg0;
+ if (reader->unk4 == NULL) return 0;
+ for (s32 i=arg1; i!=0; --i) {
+ switch (M2C_FIELD(reader,s32 *,0x10)) {
+ case 0: reader->unk8 += 1; break;
+ case 1: reader->unk8 += 2; break;
+ default: return 0;
+ }
+ }
+ return VReader_readCurrent(reader);
 }
+#pragma optimization_level reset
+#pragma peephole reset
 #pragma cplusplus reset
 
 void fn_803AD1A8(void) {
