@@ -99,9 +99,10 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  }
 }
 static inline s32 StreamNext87C8(Stream87C8 *s){
+ u32 address,rawAddress,header,size;
  u8 *p;
- u32 rawAddress,header,size,address,depth;
- u32 words[1];
+ u32 depth;
+ u32 words[2];
  s32 kind;
  u8 **returns=s->returns;
  if(s->done)return 0;
