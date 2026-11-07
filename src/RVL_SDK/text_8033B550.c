@@ -70,7 +70,7 @@ u8 DefaultThread_804EE358[0x318];
 u8 lbl_804EE670[256];
 u8 lbl_804EE770[712];
 extern s64 lbl_804F7360[4];
-static u8 lbl_804FA880[64];
+u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
@@ -7994,7 +7994,6 @@ void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
  u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; void *old; char *messages=lbl_80428110;
-#pragma peephole off
  OSReport(messages,arg0);
  for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
  OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
@@ -8005,15 +8004,14 @@ void OSDumpContext(void *input) {
  enabled=OSDisableInterrupts(); old=*(void **)0x800000D4;
  OSClearContext(context);
  OSSetCurrentContext(context); OSReport(messages+0x110);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x124,i,fn_802158B4(*(f64 *)((u8 *)p+0x90)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x98))); }
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x124,i,(u32)(*(f64 *)((u8 *)p+0x90)),i+1,(u32)(*(f64 *)((u8 *)p+0x98))); }
  OSReport(messages+0x140);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x154,i,fn_802158B4(*(f64 *)((u8 *)p+0x1C8)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x1D0))); }
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x154,i,(u32)(*(f64 *)((u8 *)p+0x1C8)),i+1,(u32)(*(f64 *)((u8 *)p+0x1D0))); }
  OSClearContext(context);
  OSSetCurrentContext(old); OSRestoreInterrupts(enabled);
  }
  OSReport(messages+0x174);
  for(frame=M2C_FIELD(arg0,void **,4),i=0;frame && frame!=(void *)-1 && i++<16;frame=*(void **)frame) OSReport(messages+0x19C,frame,*(u32 *)frame,M2C_FIELD(frame,u32 *,4));
-#pragma peephole reset
 }
 
 #pragma peephole reset
@@ -12630,7 +12628,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     u32 count;
     u16 *ids;
     u16 *p;
-    u32 offset;
+    register u32 offset;
     u8 *entry;
     u32 i;
     u32 j;
@@ -12695,7 +12693,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
             v = *p;
             q = arg0 + v;
             if ((len == (u32)((*q & 0x1F) + 1)) && (fn_8021864C(name, q + 1, len) == 0)) {
-                *(u16 *)((u8 *)tbl + (M2C_FIELD(entry, s32 *, 4) * -2)) = (u16)((u8 *)&ids[j] - (u8 *)arg0);
+                *(u16 *)((u8 *)tbl + (-M2C_FIELD(entry, s32 *, 4) * 2)) = (u16)((u8 *)&ids[j] - (u8 *)arg0);
                 break;
             }
             p++;
