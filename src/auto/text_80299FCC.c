@@ -278,6 +278,11 @@ struct ChannelOwner {
  virtual void release(void *);
 };
 static inline void ReleaseChannel(void *owner, void *channel) { ((ChannelOwner *)owner)->release(channel); }
+static inline void *FxSlotGet(void *self, s32 i) {
+    if (i > 15) return NULL;
+    return M2C_FIELD((u8 *) self + i * 4, void **, 0x100);
+}
+
 struct FxChannelHost {
     virtual void slot0();
     virtual void *acquire(void *owner);
@@ -3141,8 +3146,8 @@ extern "C" s32 fn_8029F7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         ((void (*)(void *, void *)) fn_8029B550)(fn_8029B430(), part);
         M2C_FIELD(arg0, u8 *, 0xCC) = 0;
     }
-    i = 0;
     offset = 0;
+    i = 0;
     do {
         fn_803519D0(fn_802A7B20() + 0x354);
         if (i > 15) p = NULL; else p = M2C_FIELD((u8 *) arg0 + offset, void **, 0x100);
@@ -3154,8 +3159,8 @@ extern "C" s32 fn_8029F7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             M2C_FIELD((u8 *) arg0 + offset, void **, 0x100) = NULL;
             fn_80351AB0(fn_802A7B20() + 0x354);
         }
-        ++i;
         offset += 4;
+        ++i;
     } while (i < 16);
     fn_80351AB0(fn_802A7B20() + 0x354);
     fn_80351AB0(fn_802A7B20() + 0x354);
