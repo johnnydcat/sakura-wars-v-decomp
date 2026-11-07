@@ -80,7 +80,6 @@ extern char *__OSVersion;
 extern s32 __OSRebootParams[7];
 typedef struct LoggingBuffersAsync { char message[256]; char header[256]; char record[256]; } LoggingBuffersAsync;
 static inline void TerminateAsyncBuffer(char *buffer, u32 size) { buffer[size - 1] = 0; }
-static inline s32 MinS32(s32 a, s32 b) { return (a <= b) ? a : b; }
 extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_80570858,*lbl_80570854;
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
@@ -11816,45 +11815,37 @@ void __OSInitIPCBuffer(void) {
     IpcBufferHi_80570788 = *(s32 *) 0x80003134;
 }
 
+#pragma push
+#pragma global_optimizer off
 void *fn_80355070(void *arg0) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    s32 IOS_IoctlAsync(s32, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK, void *, M2C_UNK);
-    void __OSDefaultResetCallback(void);
-    s32 __OSStateEventHandler(s32);
-    extern void *ResetCallback_805707AC;
-    extern s32 StmEhRegistered_805707A0;
-    extern s32 StmEhDesc_8057079C;
-    extern u8 StmEhInBuf_804EED60[];
-    extern u8 StmEhOutBuf_804EED80[];
-    void *temp_r31;
-    void *temp_r29;
-    s32 temp_r30;
-
-    temp_r31 = arg0;
-    temp_r30 = OSDisableInterrupts();
-    temp_r29 = ResetCallback_805707AC;
-    if (temp_r31 != NULL) {
-        ResetCallback_805707AC = temp_r31;
-    } else {
-        ResetCallback_805707AC = (void *) __OSDefaultResetCallback;
-    }
-    if (StmEhRegistered_805707A0 == 0) {
-        temp_r31 = (void *) OSDisableInterrupts();
-        if (IOS_IoctlAsync(StmEhDesc_8057079C, 0x1000, StmEhInBuf_804EED60, 0x20, StmEhOutBuf_804EED80, 0x20, (void *) __OSStateEventHandler, 0) == 0) {
-            StmEhRegistered_805707A0 = 1;
-        
-        OSRestoreInterrupts((s32) temp_r31);} else {
-            StmEhRegistered_805707A0 = 0;
-        
-        OSRestoreInterrupts((s32) temp_r31);}
-    }
-    OSRestoreInterrupts(temp_r30);
-    if (temp_r29 == (void *) __OSDefaultResetCallback) {
-        return NULL;
-    }
-    return temp_r29;
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 IOS_IoctlAsync(s32,M2C_UNK,void *,M2C_UNK,void *,M2C_UNK,void *,M2C_UNK);
+void __OSDefaultResetCallback(void);
+s32 __OSStateEventHandler(s32);
+extern void *ResetCallback_805707AC;
+extern s32 StmEhRegistered_805707A0,StmEhDesc_8057079C;
+extern u8 StmEhInBuf_804EED60[],StmEhOutBuf_804EED80[];
+void *temp_r31;
+s32 temp_r30;
+void *temp_r29;
+temp_r31=arg0;
+temp_r30=OSDisableInterrupts();
+temp_r29=ResetCallback_805707AC;
+if(temp_r31!=NULL) ResetCallback_805707AC=temp_r31;
+else ResetCallback_805707AC=(void *)__OSDefaultResetCallback;
+if(StmEhRegistered_805707A0==0) {
+temp_r31=(void *)OSDisableInterrupts();
+if(IOS_IoctlAsync(StmEhDesc_8057079C,0x1000,StmEhInBuf_804EED60,0x20,StmEhOutBuf_804EED80,0x20,(void *)__OSStateEventHandler,0)==0)
+StmEhRegistered_805707A0=1;
+else StmEhRegistered_805707A0=0;
+OSRestoreInterrupts((s32)temp_r31);
 }
+OSRestoreInterrupts(temp_r30);
+if(temp_r29==(void *)__OSDefaultResetCallback) return NULL;
+return temp_r29;
+}
+#pragma pop
 
 #pragma global_optimizer off
 s32 __OSInitSTM(void) {
@@ -12202,36 +12193,34 @@ done:
 #pragma pop
 
 #pragma dont_inline on
+#pragma global_optimizer off
 M2C_UNK __OSWriteStateFlags(void *arg0) {
     extern u32 lbl_804EF020[8];
     extern char lbl_804353A8[];
     M2C_UNK memcpy(void *, void *, s32);
     u8 file[0x8C];
     u32 sum;
-    u32 *p;
-
     memcpy(lbl_804EF020, arg0, 0x20);
-    p = lbl_804EF020;
-    sum = p[1];
-    sum += p[2];
-    sum += p[3];
-    sum += p[4];
-    sum += p[5];
-    sum += p[6];
-    sum += p[7];
-    p[0] = sum;
+    sum = lbl_804EF020[1];
+    sum += lbl_804EF020[2];
+    sum += lbl_804EF020[3];
+    sum += lbl_804EF020[4];
+    sum += lbl_804EF020[5];
+    sum += lbl_804EF020[6];
+    sum += lbl_804EF020[7];
+    lbl_804EF020[0] = sum;
     if (fn_80347CF0((s32) lbl_804353A8, file, 2) == 0) {
         if ((u32) fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
             fn_80347F90(file);
             return 0;
         }
-        if (fn_80347F90(file) != 0) {
-            return 0;
-        }
-        return 1;
+        if (fn_80347F90(file) != 0) return 0;
+    } else {
+        return 0;
     }
-    return 0;
+    return 1;
 }
+#pragma global_optimizer reset
 
 s32 __OSReadStateFlags(void *arg0) {
     M2C_UNK memcpy(void *,void *,s32);
@@ -15252,6 +15241,7 @@ void fn_8035C260(void) {
 }
 
 #pragma dont_inline on
+#pragma function_align 16
 void fn_8035C270(void) {
     extern u8 lbl_804FB5E0[96];
     extern u8 lbl_804FB640[64];
@@ -15290,6 +15280,7 @@ void fn_8035C270(void) {
     do {
     } while (lbl_805708E0 == 0);
 }
+#pragma function_align reset
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
