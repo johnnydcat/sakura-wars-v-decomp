@@ -11589,6 +11589,7 @@ void fn_8019D3C4(void *arg0) {
     void *entry;
     s32 result;
     s32 state;
+    s32 code;
     s32 flag;
     s32 value;
 
@@ -11650,15 +11651,10 @@ void fn_8019D3C4(void *arg0) {
                 M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) |= 1;
             }
         }
-        switch (M2C_FIELD(entry, s32 *, 0x3F8)) {
-        case 0xE: case 0xF: case 0x10: case 0x11:
-        case 0x16: case 0x17:
-        case 0x13:
-        case 0x19:
-            if (lbl_8056FF30 != NULL) {
-                M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) = 0;
-            }
-            break;
+        code = M2C_FIELD(entry, s32 *, 0x3F8);
+        if ((code < 0xE || code > 0x11) && (code < 0x16 || code > 0x17) && code != 0x13 && code != 0x19) {
+        } else if (lbl_8056FF30 != NULL) {
+            M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) = 0;
         }
     }
     p = M2C_FIELD(arg0, void **, 0x88);
@@ -11683,12 +11679,10 @@ void fn_8019D3C4(void *arg0) {
         value = 0;
     }
     if (value == 0) {
-        switch (M2C_FIELD(q, s32 *, 0x3F8)) {
-        case 6: case 7: case 2: case 9: case 4:
-            if (lbl_8056FF30 != NULL) {
-                M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) |= 2;
-            }
-            break;
+        code = M2C_FIELD(q, s32 *, 0x3F8);
+        if ((code < 6 || code > 7) && code != 2 && code != 9 && code != 4) {
+        } else if (lbl_8056FF30 != NULL) {
+            M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) |= 2;
         }
     }
 }
@@ -28846,15 +28840,15 @@ M2C_UNK fn_801BFC14(s32 arg0) {
     extern void *lbl_8056FFBC;
     extern const f32 lbl_80573830;
     void *self;
-    void *p;
     void *obj;
-    u8 *ptr;
-    void *e;
-    u32 i;
-    u8 *list;
     u32 count;
+    u8 *list;
+    u32 i;
+    void *e;
+    u8 *ptr;
     s32 state;
     BOOL is0;
+    void *p;
 
     self = (void *) arg0;
     state = M2C_FIELD(self, s32 *, 0x3B4);
@@ -30738,11 +30732,8 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
     }
 }
 
-#pragma global_optimizer on
-#pragma opt_lifetimes off
-#pragma dont_inline off
-#pragma inline all
-void *fn_801C39F0(void *arg0, s32 arg1, u32 arg2, s32 arg3, Vec4Copy *arg4, Vec4Copy *arg5, s32 arg6) {
+#pragma global_optimizer off
+void *fn_801C39F0(void *arg0, s32 arg1, u32 arg2, s32 arg3, const Vec4Copy *arg4, const Vec4Copy *arg5, s32 arg6) {
 
 extern s32 lbl_8056FF6C;
 extern s32 lbl_8056FF68;
@@ -30755,14 +30746,17 @@ void *table;
 void *resource;
 
 void *manager;
+void *counterManager;
+void *actorBase;
 void *initial;
 void *base;
 void *game;
 void *entry;
 s32 enabled;
 f32 w,z,y,x;
+u32 rw,rz,ry,rx;
 u32 last;
-u32 rx,ry,rz,rw;
+s32 zero;
 initial=M2C_FIELD(arg0,void**,0x48);
 if((u32)(M2C_FIELD(initial,u32*,0x1C0)-1)>=99) return NULL;
 game=lbl_8056FFBC;
@@ -30774,7 +30768,8 @@ if(!entry) { fn_8000ED4C((char*)lbl_803C4670+0x1CD,arg2); return NULL; }
 base=M2C_FIELD(game,void**,0x50);
 if(base) resource=(u8*)M2C_FIELD(base,void**,0x20)+arg3*0x17C; else resource=NULL;
 fn_8037EEDC(((u8*)&data),0,0x54);
-data.zero=0;
+zero=0;
+data.zero=zero;
 x=arg4->x;
 data.entry[0]=M2C_FIELD(entry,u32*,0);
 y=arg4->y;
@@ -30788,23 +30783,23 @@ data.entry[3]=last;
 data.id=arg3;
 data.pos.x=x;data.pos.y=y;data.pos.z=z;data.pos.w=w;
 data.rot[0]=rx;data.rot[1]=ry;data.rot[2]=rz;data.rot[3]=rw;
-Vec4Copy_Set(&data.scale,lbl_80573868,lbl_80573868,lbl_80573868,lbl_80573868);
-data.flag=0;
+data.scale.x=lbl_80573868; data.scale.y=lbl_80573868; data.scale.z=lbl_80573868; data.scale.w=lbl_80573868;
+data.flag=zero;
 if((s32)(M2C_FIELD(resource,s32*,0)!=0)==1) fn_8019F690(arg3,((u8*)&data)+24,(s32*)(((u8*)&data)+72));
 if(arg6<0) {arg6=M2C_FIELD((void*)lbl_8056FF68,s32*,0x38);if(!lbl_8056FF6C) M2C_FIELD((void*)lbl_8056FF68,s32*,0x38)=arg6+1;}
 enabled=M2C_FIELD(resource,s32*,0)!=0;
-base=arg0;
-if(arg0) base=(u8*)arg0+0x34;
-resource=fn_80140C68(M2C_FIELD(arg0,void**,0x78),base,arg6,table,((u8*)&data),enabled);
+actorBase=arg0;
+if(arg0) actorBase=(u8*)arg0+0x34;
+resource=fn_80140C68(M2C_FIELD(arg0,void**,0x78),actorBase,arg6,table,((u8*)&data),enabled);
 if(!resource) return NULL;
 manager=M2C_FIELD(arg0,void**,0x48);
 M2C_FIELD((u8*)manager+M2C_FIELD(manager,u32*,0x1C0)*4,void**,0x34)=resource;
-manager=M2C_FIELD(arg0,void**,0x48);
-M2C_FIELD(manager,s32*,0x1C0)++;
+counterManager=M2C_FIELD(arg0,void**,0x48);
+M2C_FIELD(counterManager,s32*,0x1C0)++;
 manager=M2C_FIELD(arg0,void**,0x48);
 M2C_FIELD((u8*)manager+M2C_FIELD(manager,u32*,0x350)*4,void**,0x1C4)=resource;
-manager=M2C_FIELD(arg0,void**,0x48);
-M2C_FIELD(manager,s32*,0x350)++;
+counterManager=M2C_FIELD(arg0,void**,0x48);
+M2C_FIELD(counterManager,s32*,0x350)++;
 M2C_FIELD(resource,s32*,0x4A4)=arg1;
 M2C_FIELD(resource,u32*,0x4A8)=arg2;
 M2C_FIELD(resource,s32*,0x98)=fn_801BEBE8(resource);
@@ -30813,9 +30808,6 @@ if(fn_801BFF68(resource,1)) ((ActorVt*)resource)->v48();
 #pragma cplusplus reset
 return resource;
 }
-#pragma inline reset
-#pragma dont_inline reset
-#pragma opt_lifetimes reset
 #pragma global_optimizer reset
 
 f32 fn_801C3C78(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5, s32 arg6, s32 arg7) {
