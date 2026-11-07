@@ -4394,7 +4394,7 @@ void fn_800117D0(s32 arg0, s32 arg1) {
     s32 fn_8001936C(void);
     s32 fn_800193A4(void);
     void fn_80019F80(void);
-    void fn_80019FB4();
+    s32 fn_80019FB4(void);
     s32 fn_80019FEC(void);
     void fn_800E2234(void);
     void fn_800E2274(void);
