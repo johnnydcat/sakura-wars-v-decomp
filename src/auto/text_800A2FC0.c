@@ -25267,12 +25267,13 @@ M2C_FIELD(arg0,s32*,0x68)=0;
 #pragma push
 #pragma scheduling off
 M2C_UNK fn_800D80E4(void *arg0, s32 arg1) {
+    typedef struct { u32 w[2]; } Pair2;
     s32 fn_80215820(s32);
     extern const Triple lbl_803C9750;
 
     if (fn_80215820((s32) arg0 + 0x50) != 0) {
-        *(Pair *)((u8 *)arg0 + 0x50) = *(const Pair *)&lbl_803C9750;
-        M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(&lbl_803C9750, s32 *, 8);
+        *(Pair2 *)((u8 *)arg0 + 0x50) = *(const Pair2 *)&lbl_803C9750;
+        M2C_FIELD(arg0, s32 *, 0x58) = lbl_803C9750.unk8;
         M2C_FIELD(arg0, s32 *, 0x60) = arg1;
     }
 }
@@ -25552,13 +25553,17 @@ s32 fn_800D8640(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 void *fn_800D8670(void *arg0, void *arg1) {
-void *fn_800D85C8(void *,s32);
-if(M2C_FIELD(arg0,s32 *,0x34)<=0) M2C_FIELD(arg0,void **,0x30)=arg1;
-else M2C_FIELD(fn_800D85C8(arg0,M2C_FIELD(arg0,u32 *,0x34)-1),void **,0x3C)=arg1;
-M2C_FIELD(arg0,s32 *,0x34)++;
-M2C_FIELD(arg1,void **,0x38)=arg0;
-M2C_FIELD(arg1,s32 *,0x3C)=0;
-return arg1;
+    void *fn_800D85C8(void *, s32);
+
+    if (M2C_FIELD(arg0, volatile s32 *, 0x34) <= 0) {
+        M2C_FIELD(arg0, void **, 0x30) = arg1;
+    } else {
+        M2C_FIELD(fn_800D85C8(arg0, M2C_FIELD(arg0, s32 *, 0x34) - 1), void **, 0x3C) = arg1;
+    }
+    M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + 1;
+    M2C_FIELD(arg1, void **, 0x38) = arg0;
+    M2C_FIELD(arg1, s32 *, 0x3C) = 0;
+    return arg1;
 }
 #pragma global_optimizer reset
 void fn_800D86E4(void *arg0, void *arg1) {
