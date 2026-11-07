@@ -4216,8 +4216,9 @@ M2C_FIELD(obj,s32*,0x14)=1;
 return 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma dont_inline off
+#pragma opt_lifetimes off
 void fn_803238E0(void *arg0) {
  extern const s32 lbl_803D80B0[];
  extern const s32 lbl_803D8110[];
