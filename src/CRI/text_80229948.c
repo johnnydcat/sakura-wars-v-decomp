@@ -902,9 +902,14 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static inline void HookCallback_InvokeValue(HookCallback cb) {
-    cb.fn(cb.arg);
-}
+#pragma push
+#pragma cplusplus on
+struct HookCallbackCpp {
+    void (*fn)(s32);
+    s32 arg;
+    void invoke() { fn(arg); }
+};
+#pragma pop
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
@@ -14015,7 +14020,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        cb->fn(cb->arg);
+        state->callbacks[1].fn(cb->arg);
     }
 }
 
@@ -32778,10 +32783,8 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
     void *state;
     u8 *sub;
     s32 t;
-    s32 *tm;
-    s32 *busy;
-    s32 a;
-    s32 b;
+    s32 tmb;
+    s32 busyb;
 
     state = M2C_FIELD(arg0, void **, 0x2068);
     sub = (u8 *)state + 0x14;
@@ -32799,17 +32802,15 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
         return M2C_FIELD(state, s32 *, 0xF4);
     }
     t = M2C_FIELD(arg0, s32 *, 0x2678);
-    tm = (s32 *)((u8 *)arg0 + 0xE58);
+    tmb = (s32)arg0 + 0xE58;
     kind = M2C_FIELD(sub, s32 *, 0x18);
-    busy = (s32 *)((u8 *)arg0 + 0xEB0);
+    busyb = (s32)arg0 + 0xEB0;
     if (t < 0) {
         ok = 0;
-    } else if (busy[0] != 0) {
+    } else if (M2C_FIELD(busyb, s32 *, 0) != 0) {
         ok = 0;
     } else {
-        a = tm[9];
-        b = tm[10];
-        ok = fn_80286470(t, M2C_FIELD(arg0, s32 *, 0x267C), a, b) == 0;
+        ok = fn_80286470(t, M2C_FIELD(arg0, s32 *, 0x267C), M2C_FIELD(tmb, s32 *, 0x24), M2C_FIELD(tmb, s32 *, 0x28)) == 0;
     }
     if (ok) {
         obj = lbl_8047726C[0];
