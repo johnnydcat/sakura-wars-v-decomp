@@ -529,17 +529,6 @@ extern s32 lbl_8044ED58;
 typedef struct CriLogEntry { u8 type, phase; u16 serial; void *object; s32 arg0, arg1; } CriLogEntry;
 extern u8 lbl_8044EC38[256];
 extern u8 lbl_8044ED38[32];
-static inline void CriLogPut(s32 type, s32 phase, u16 serial, void *object, s32 arg0, s32 arg1) {
-    s32 index = lbl_8044ED58 % 16;
-    CriLogEntry *entry = (CriLogEntry *) (lbl_8044EC38 + index * 16);
-    entry->type = type;
-    entry->phase = phase;
-    entry->serial = serial;
-    entry->object = object;
-    entry->arg0 = arg0;
-    entry->arg1 = arg1;
-    lbl_8044ED58 = index + 1;
-}
 #pragma push
 #pragma sdata_threshold 0
 extern s16 *lbl_804728A0, *lbl_804729A8;
