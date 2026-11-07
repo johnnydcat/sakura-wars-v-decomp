@@ -1607,15 +1607,15 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     void fn_8022ECA4(void *, s32, s32, s32, s64);
     void fn_80249920(s32, M2C_UNK, s32, s32);
     extern const u8 lbl_803CA7C8[];
-    s32 sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
-    u8 *device;
-    void *handle;
-    CriLogEntry *entry;
-    u16 serial;
+    void *p;
     s32 index;
+    CriLogEntry *entry;
+    void *handle;
+    u8 *device;
+    u16 serial;
     s32 ret;
     s32 size;
-    void *p;
+    s32 sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
 
     sp8 = arg4;
     if (lbl_8044ED6C == 2) {
@@ -1624,7 +1624,8 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     }
     p = lbl_8044ED64;
     if (p != NULL) {
-        entry = (CriLogEntry *) (lbl_8044EC38 + (index = lbl_8044ED58 % 16) * 16);
+        index = lbl_8044ED58 % 16;
+        entry = (CriLogEntry *) (lbl_8044EC38 + index * 16);
         serial = M2C_FIELD(lbl_8044ED38, u16 *, 6) + 1;
         M2C_FIELD(lbl_8044ED38, u16 *, 6) = serial;
         entry->type = 3;
@@ -7064,22 +7065,22 @@ s32 fn_80234664(char *arg0, s32 arg1, s16 *arg2, s16 *arg3, s16 *arg4) {
     v0 = 0x4A1D;
     for (i = 0; i < arg1; i++) {
         s32 p = (s32) v0 * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
-        v0 = lbl_803CBCC0[(u32) p & 0x3FF];
+        v0 = lbl_803CBCC0[p % 1024];
     }
-    *arg2 = v0;
 
     v1 = 0x53FF;
     for (i = 0; i < arg1; i++) {
         s32 p = (s32) v1 * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
-        v1 = lbl_803CBCC0[(u32) p & 0x3FF];
+        v1 = lbl_803CBCC0[p % 1024];
     }
-    *arg3 = v1;
 
     v2 = 0x5DC1;
     for (i = 0; i < arg1; i++) {
         s32 p = (s32) v2 * (s32) lbl_803CBCC0[0x80 + (s8) arg0[i]];
-        v2 = lbl_803CBCC0[(u32) p & 0x3FF];
+        v2 = lbl_803CBCC0[p % 1024];
     }
+    *arg2 = v0;
+    *arg3 = v1;
     *arg4 = v2;
     return 0;
 }
@@ -32182,6 +32183,8 @@ fn_8027ECB0((u8*)arg0+0xE00,-1);
 M2C_FIELD(state,s32*,8)=0xC0;return 0;
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma dont_inline off
 s32 fn_80276504(void *self, s32 *input, s32 stream, s32 flags, s32 *status) {
 void fn_8027E608(s32,s32,s32);s32 fn_8027E748(s32,s32);
 s32 fn_80272BE8(s32,s32);s32 fn_8027AB18(void*,s32,s32);
@@ -32227,7 +32230,7 @@ if(*status==-2)return 0;
 *status=fn_80257EB0(decoder,packet);
 if(*status)return fn_80272BE8((s32)self,0xff000f05);
 feature=flags&0x40;
-if(feature){test=fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4));if(test){*status=-2;return 0;}}
+if(feature&&fn_8027AB18(self,M2C_FIELD(packet,s32*,0),M2C_FIELD(packet,s32*,4))){*status=-2;return 0;}
 mode=M2C_FIELD(packet,s32*,0x18);
 if(mode==1)M2C_FIELD(state,s32*,0xfc)=0;
 else if(M2C_FIELD(self,s32*,0x40)==3){
@@ -32296,6 +32299,7 @@ M2C_FIELD(*(void**)logger,void(**)(void*,void*),0x24)(logger,lbl_804152AC+4);
 }
 return result;
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 
