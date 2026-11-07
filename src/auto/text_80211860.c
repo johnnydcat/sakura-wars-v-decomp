@@ -16,12 +16,7 @@ typedef void (MethodOwner11860::*MethodPointer11860)();
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
-#define COPY_METHOD11860(so, dofs) { \
-    MethodEntry11860 *s = (MethodEntry11860 *)(base + (so)); \
-    *(s32 *)(table + (dofs)) = *(s32 *)(base + (so)); \
-    *(s32 *)(table + (dofs) + 4) = s->offset; \
-    *(s32 *)(table + (dofs) + 8) = (s32)s->function; \
-}
+#define COPY_METHOD11860(n) { rec[(n)].method = src[(n)]; }
 void fn_80211860(void) {
 u8 *base=jumptable_8040A7C8;
 u8 *table=base+0x38;
