@@ -21,3 +21,16 @@ typedef struct Unk80403E70 {
 } Unk80403E70;
 
 extern Unk80403E70 lbl_80403E70;
+static inline void CopyUnkVec3(UnkVec3 *dst, const UnkVec3 *src) { *dst = *src; }
+
+#pragma use_lmw_stmw on
+void fn_8017A274(void) {
+    Unk80403E70 *p = &lbl_80403E70;
+    p->entries[0].v = p->init[0];
+    p->entries[1].v = p->init[1];
+    p->entries[2].v = p->init[2];
+    p->entries[3].v = p->init[3];
+    p->entries[4].v = p->init[4];
+    p->entries[5].v = p->init[5];
+}
+#pragma use_lmw_stmw reset
