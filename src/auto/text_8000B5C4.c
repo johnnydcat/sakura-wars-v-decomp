@@ -14899,18 +14899,14 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
             } else {
                 u0 = vstep * fn_80381560(col) + t->unk28[15];
             }
-            t->unk74[idx].u = u0;
-            t->unk74[idx].v = t->unk28[16];
-            t->unk74[idx + 1].u = u0;
-            t->unk74[idx + 1].v = t->unk28[18];
+            SetUV_80025B28(&t->unk74[idx], u0, t->unk28[16]);
+            SetUV_80025B28(&t->unk74[idx + 1], u0, t->unk28[18]);
             break;
         case 2:
             fn_800266FC(t, (s32)&a, (s32)&u0, (s32)&v0);
             fn_800266FC(t, (s32)&b, (s32)&u1, (s32)&v1);
-            t->unk74[idx].u = u0;
-            t->unk74[idx].v = v0;
-            t->unk74[idx + 1].u = u1;
-            t->unk74[idx + 1].v = v1;
+            SetUV_80025B28(&t->unk74[idx], u0, v0);
+            SetUV_80025B28(&t->unk74[idx + 1], u1, v1);
             break;
         }
         if (i > 0 && i % t->unk48 == 0 && i < t->unk38 - 1) {
@@ -14920,10 +14916,8 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
             switch (abda_swap32s(t->unk2C[7])) {
             case 1:
             case 2:
-                t->unk74[m].u = t->unk28[15];
-                t->unk74[m].v = t->unk74[idx].v;
-                t->unk74[m + 1].u = t->unk28[15];
-                t->unk74[m + 1].v = t->unk74[idx + 1].v;
+                SetUV_80025B28(&t->unk74[m], t->unk28[15], t->unk74[idx].v);
+                SetUV_80025B28(&t->unk74[m + 1], t->unk28[15], t->unk74[idx + 1].v);
                 break;
             }
             col = 0;
@@ -21042,6 +21036,8 @@ done:
 #pragma global_optimizer on
 #pragma dont_inline off
 #pragma global_optimizer on
+#pragma dont_inline off
+#pragma global_optimizer on
 void fn_80035C10(void *arg0, s32 arg1) {
     void fn_80035290(void *);
     void fn_8003649C(void *);
@@ -21059,7 +21055,7 @@ void fn_80035C10(void *arg0, s32 arg1) {
 #define U(o) M2C_FIELD(arg0,u32*,o)
 #define F(o) M2C_FIELD(arg0,f32*,o)
 #define P(o) M2C_FIELD(arg0,void**,o)
-#define SW(p,o) ((u32)abda_swap32s(M2C_FIELD(p,u32*,o)))
+#define SW(p,o) SwapU32_80048E44(M2C_FIELD(p,u32*,o))
 #define SF(p,o) SwapF32p_8004747C(&M2C_FIELD(p,f32*,o))
     if (arg1) {
         switch ((s32)SW(P(0x2C),0)) {
@@ -21120,7 +21116,8 @@ void fn_80035C10(void *arg0, s32 arg1) {
         break;
     default: U(0)|=0x40000000;return;
     }
-    if (!(U(0)&8)) {
+    switch (U(0)&8) {
+    case 0:
         F(0x40)=SF(P(0x3C),8);
         if(F(0x40)<lbl_80571188) F(0x40)=lbl_80571188;
         data=P(0x3C);
@@ -21128,7 +21125,8 @@ void fn_80035C10(void *arg0, s32 arg1) {
         end=SF(data,0xC);
         F(0x48)=end;
         if(end<lbl_80571188) { F(0x48)=length;end=length-lbl_8057118C; }
-    } else {
+        break;
+    default:
         F(0x40)=SF(P(0x3C),8);
         if(F(0x40)<lbl_80571188) F(0x40)=length-lbl_8057118C;
         data=P(0x3C);
@@ -21170,6 +21168,8 @@ void fn_80035C10(void *arg0, s32 arg1) {
 #pragma dont_inline reset
 #pragma global_optimizer reset
 #pragma dont_inline reset
+#pragma global_optimizer reset
+#pragma dont_inline reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma dont_inline reset
@@ -21187,15 +21187,19 @@ void fn_8003649C(void *arg0) {
     M2C_UNK fn_8036B3BC(s32);
     extern const f32 lbl_80571188;
     u32 raw;
+    u32 swapped;
 
-    if (M2C_FIELD(arg0, s32 *, 0) & 2) {
+    if (M2C_FIELD(arg0, u32 *, 0) & 2) {
         fn_8036B3BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x28), s32 *, 0x20));
-        M2C_FIELD(arg0, s32 *, 0) &= ~2;
+        M2C_FIELD(arg0, u32 *, 0) &= ~2;
     }
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    if ((((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) != 0 && (M2C_FIELD(arg0, u8 *, 3) & 1)) {
-        M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80571188;
-        M2C_FIELD(arg0, s32 *, 0) |= 2;
+    swapped = ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000));
+    if (swapped != 0) {
+        if (M2C_FIELD(arg0, volatile u32 *, 0) & 1) {
+            M2C_FIELD(arg0, f32 *, 0x5C) = lbl_80571188;
+            M2C_FIELD(arg0, u32 *, 0) |= 2;
+        }
     }
 }
 
