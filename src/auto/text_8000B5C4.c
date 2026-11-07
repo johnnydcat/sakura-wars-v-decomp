@@ -1155,6 +1155,15 @@ void fn_8000C054(s32 arg0,s32 arg1) {
  fn_800D8064(lbl_8056FC30,&tmp[0],0,tmp[1].y,tmp[1].x,&lbl_803DDC60);
 }
 
+void fn_8000C0B8(void) {
+ extern S lbl_803DDC6C;
+ extern s32 lbl_8056FC30;
+ S sp8[2];
+ sp8[1]=lbl_803DDC6C;
+ sp8[0]=sp8[1];
+ fn_800D8064(lbl_8056FC30,&sp8[0],0,sp8[1].y,sp8[1].x,&lbl_803DDC6C);
+}
+
 #pragma push
 #pragma auto_inline off
 s32 fn_8000C10C(void) {
