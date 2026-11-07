@@ -3582,26 +3582,18 @@ s32 fn_800F3F4C(void *arg0, void *arg1, s32 arg2, Vec4 *arg3) {
     s32 var_r3;
     s32 obj;
     Vec4 res;
-
-    if ((void *) lbl_8056FF88 != NULL) {
-        var_r3 = M2C_FIELD((void *) lbl_8056FF88, s32 *, 0x80);
-    } else {
-        var_r3 = 0;
-    }
+    Vec4 pos;
+    if ((void *) lbl_8056FF88 != NULL) var_r3 = M2C_FIELD((void *) lbl_8056FF88, s32 *, 0x80);
+    else var_r3 = 0;
     obj = fn_801866F0((void *) var_r3, M2C_FIELD(arg1, s32 *, 0x454));
-    if (obj == 0) {
-        return 0;
-    }
-    if (fn_80142D94((void *) obj, &res, (u8 *) M2C_FIELD(arg1, void **, 0x238) + 0x294, arg2, 0, M2C_FIELD(arg1, s32 *, 0x45C), M2C_FIELD(arg1, s32 *, 0xBC), M2C_FIELD(arg1, s32 *, 0xC0), M2C_FIELD(arg1, s32 *, 0xC4), M2C_FIELD(arg1, s32 *, 0xC8), lbl_8057240C) == 0) {
-        return 0;
-    }
-    if (M2C_FIELD(arg1, f32 *, 0xC0) < res.y) {
-        return 0;
-    }
-    arg3->x = res.x;
-    arg3->y = res.y;
-    arg3->z = res.z;
-    arg3->w = res.w;
+    if (obj == 0) return 0;
+    pos = *(Vec4 *)((u8 *)arg1 + 0xBC);
+    if (((s32 (*)(void *,Vec4 *,void *,s32,s32,s32,f32))fn_80142D94)((void *)obj, &res, (u8 *)M2C_FIELD(arg1,void **,0x238)+0x294, arg2,0,M2C_FIELD(arg1,s32 *,0x45C),lbl_8057240C)==0) return 0;
+    if (pos.y < res.y) return 0;
+    arg3->x=res.x;
+    arg3->y=res.y;
+    arg3->z=res.z;
+    arg3->w=res.w;
     return 1;
 }
 
