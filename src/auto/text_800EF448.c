@@ -4,10 +4,10 @@
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
  void *list;
- void *objects;
  void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
  void *entry;
  u32 id;
+ void *objects;
  list=M2C_FIELD(data,void**,0x54);
  if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
  else entry=(u8*)list+index*16;
