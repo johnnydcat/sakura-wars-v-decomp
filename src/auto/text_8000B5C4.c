@@ -5012,7 +5012,7 @@ void fn_80011E6C(s32 arg0) {
 }
 
 void fn_80011EB8(s32 arg0) {
-    M2C_UNK fn_80013C0C(s32, s32);
+    M2C_UNK fn_80013C0C();
     extern s32 lbl_8056FCF0;
 
     if (lbl_8056FCF0 != 0) {
