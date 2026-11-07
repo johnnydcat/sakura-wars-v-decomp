@@ -154,8 +154,8 @@ M2C_UNK memcpy();
 #pragma dont_inline off
 #pragma always_inline on
 static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
- s32 count;
  u8 *p;
+ s32 count;
  count=0x800;if(size<0x800)count=size;
  memcpy(lbl_804761B8,src,count);
  p=lbl_804761B8;
@@ -26068,10 +26068,10 @@ void fn_8025FE6C(void *arg0) {
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = ((t0 & 0x01010101) + (x0 & y0)) + ((t0 & 0xFEFEFEFE) >> 1);
-            dst[1] = ((t1 & 0x01010101) + (x1 & y1)) + ((t1 & 0xFEFEFEFE) >> 1);
-            dst[16] = ((t2 & 0x01010101) + (x2 & y2)) + ((t2 & 0xFEFEFEFE) >> 1);
-            dst[17] = ((t3 & 0x01010101) + (x3 & y3)) + ((t3 & 0xFEFEFEFE) >> 1);
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -26099,10 +26099,10 @@ void fn_8025FE6C(void *arg0) {
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = ((t0 & 0x01010101) + (x0 & y0)) + ((t0 & 0xFEFEFEFE) >> 1);
-            dst[1] = ((t1 & 0x01010101) + (x1 & y1)) + ((t1 & 0xFEFEFEFE) >> 1);
-            dst[16] = ((t2 & 0x01010101) + (x2 & y2)) + ((t2 & 0xFEFEFEFE) >> 1);
-            dst[17] = ((t3 & 0x01010101) + (x3 & y3)) + ((t3 & 0xFEFEFEFE) >> 1);
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -26128,10 +26128,10 @@ void fn_8025FE6C(void *arg0) {
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = ((t0 & 0x01010101) + (x0 & y0)) + ((t0 & 0xFEFEFEFE) >> 1);
-            dst[1] = ((t1 & 0x01010101) + (x1 & y1)) + ((t1 & 0xFEFEFEFE) >> 1);
-            dst[16] = ((t2 & 0x01010101) + (x2 & y2)) + ((t2 & 0xFEFEFEFE) >> 1);
-            dst[17] = ((t3 & 0x01010101) + (x3 & y3)) + ((t3 & 0xFEFEFEFE) >> 1);
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
@@ -26159,10 +26159,10 @@ void fn_8025FE6C(void *arg0) {
             t1 = x1 ^ y1;
             t2 = x2 ^ y2;
             t3 = x3 ^ y3;
-            dst[0] = ((t0 & 0x01010101) + (x0 & y0)) + ((t0 & 0xFEFEFEFE) >> 1);
-            dst[1] = ((t1 & 0x01010101) + (x1 & y1)) + ((t1 & 0xFEFEFEFE) >> 1);
-            dst[16] = ((t2 & 0x01010101) + (x2 & y2)) + ((t2 & 0xFEFEFEFE) >> 1);
-            dst[17] = ((t3 & 0x01010101) + (x3 & y3)) + ((t3 & 0xFEFEFEFE) >> 1);
+            dst[0] = ((t0 & 0xFEFEFEFE) >> 1) + ((t0 & 0x01010101) + (x0 & y0));
+            dst[1] = ((t1 & 0xFEFEFEFE) >> 1) + ((t1 & 0x01010101) + (x1 & y1));
+            dst[16] = ((t2 & 0xFEFEFEFE) >> 1) + ((t2 & 0x01010101) + (x2 & y2));
+            dst[17] = ((t3 & 0xFEFEFEFE) >> 1) + ((t3 & 0x01010101) + (x3 & y3));
             a += stride;
             b += stride;
             dst += 2;
