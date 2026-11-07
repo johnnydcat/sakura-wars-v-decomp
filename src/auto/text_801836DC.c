@@ -4145,10 +4145,12 @@ extern "C" void fn_801892E8(s32 arg0) {
 }
 #pragma exceptions reset
 #pragma cplusplus reset
-void *fn_80189314(void *arg0) {
-fn_801BE340(arg0);
-return arg0;
+#pragma opt_dead_code off
+void fn_80189314(void *arg0) {
+ fn_801BE340(arg0);
+ if (arg0) return;
 }
+#pragma opt_dead_code reset
 
 #pragma use_lmw_stmw on
 void fn_80189340(void *arg0) {
@@ -9435,14 +9437,15 @@ selected:
 
 static void fn_80197728(void *arg0);
 
+#pragma global_optimizer off
 void fn_80197718(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    if (arg1 != 0x1E) {
-        return;
+    if (arg1 == 0x1E) {
+        M2C_FIELD(arg0, s32 *, 0x60) = 1;
+        fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
     }
-    M2C_FIELD(arg0, s32 *, 0x60) = 1;
-    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
 }
+#pragma global_optimizer reset
 
 #pragma dont_inline on
 static void fn_80197728(void *arg0) {
