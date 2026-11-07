@@ -85,6 +85,15 @@ void *node=fn_803AF448(parent);
 M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,s32*,0x10)=1; M2C_FIELD(node,f32*,0xC)=value;
 ReleaseValueB5738(node); M2C_FIELD(node,void**,8)=0;
 }
+static inline void *AppendGroupNameB5738(const char *name, void *parent) {
+void *node=fn_803AF448(parent); void *str; s32 len;
+M2C_FIELD(node,s32*,4)=1; M2C_FIELD(node,s32*,0x10)=2;
+ReleaseValueB5738(node);
+if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=fn_803ACD98((u8*)node+8,(char*)name,len,0); M2C_FIELD(node,void**,8)=str; }
+else M2C_FIELD(node,void**,8)=0;
+return node;
+}
+
 static inline void *AppendGroupB5738(void *parent,const char *name) {
 void *node=fn_803AF448(parent); void *str; s32 len;
 M2C_FIELD(node,s32*,4)=1; M2C_FIELD(node,s32*,0x10)=2;
@@ -12065,6 +12074,7 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
 u8 *fn_800BAA9C(void *arg0, u8 *arg1) {
     void fn_800BB80C(void*,void*);
     s32 fn_800BBD30(s32);
@@ -12177,8 +12187,8 @@ charpath:
     fn_800BB714(arg0,cur,(u8)c,1,half);
     M2C_FIELD(line,u16*,0xE)++;
     M2C_FIELD(line,u16*,0x12)+=(u8)lbl_803B9588[(u8)M2C_FIELD(arg0,u8*,0x48)*10];
-    M2C_FIELD(arg0,s32*,0x88)++;
     M2C_FIELD(arg0,s32*,0x70)+=(u8)lbl_803B9588[(u8)M2C_FIELD(arg0,u8*,0x48)*10];
+    M2C_FIELD(arg0,s32*,0x88)++;
     fn_800BB714(arg0,cur+2,(u8)(v&0xFF),0,0);
     goto end;
 invalid:
