@@ -1,5 +1,33 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+    M2C_UNK fn_8035EB38();
+    f32 fn_8036ED2C(s32);
+    f32 fn_8036ED3C(s32);
+    M2C_UNK fn_8039E270();
+    M2C_UNK fn_8039E5C8();
+M2C_UNK fn_80362950(void*);
+M2C_UNK fn_80362968(void*);
+s32 fn_80362980(void*);
+M2C_UNK fn_80363004(void*);
+M2C_UNK fn_80363074(void*);
+void fn_8036ED9C(s32,s32,s32,f32*,f32*);
+M2C_UNK fn_8036ECB0(s32,f32*,f32*);
+M2C_UNK fn_8036ED10(s32,f32*,f32*);
+M2C_UNK fn_8035E844(s32,f32*);
+void fn_803A1100(s32,s32);
+M2C_UNK fn_803A1240(void*,void*,void*);
+f32 fn_803A10FC(void*,void*);
+f32 fn_803A1194(void*);
+u32 fn_803983B8(void*);
+u32 fn_803983C0(void*);
+M2C_UNK fn_8036298C(void*,void*);
+M2C_UNK fn_803629A8(void*,s32,s32);
+M2C_UNK fn_8039E338(s32,s32,s32);
+M2C_UNK fn_80362BB0(void*);
+M2C_UNK fn_8039E28C(void*);
+M2C_UNK fn_8039EBA4(),fn_8039E560(),fn_8039E750(),fn_80362420(),fn_80362408();
+f32 fn_8036EBA0(),fn_8036EBA8();
+
 typedef struct RenderWork8002B424 {
     f32 distance, bounds[4];
     f32 translate[4], color[4], view[4], origin[4], delta[4], temp[4];
