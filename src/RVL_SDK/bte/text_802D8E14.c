@@ -12471,8 +12471,8 @@ void fn_802F84C4(void *arg0,s32 arg1) {
  }
  if(p[2]!=3 && p[2]!=0){
  u8 a,b,old;
- a=((u8*)arg0)[0xf]|0x10; old=((u8*)arg0)[0x5f]; b=old&~0xb;
- ((u8*)arg0)[0xf]=a;((u8*)arg0)[0x5f]=b;
+ a=p[0xf]|0x10; old=p[0x5f]; b=old&~0xb;
+ p[0xf]=a;p[0x5f]=b;
  events=((s32 (*)(void*,u32,u32,u32))fn_802F89FC)(p,old,b,a);
  if(M2C_FIELD(p,u32*,0x88)&0x8000)events|=0x8000;
  }
@@ -13404,7 +13404,7 @@ void fn_802FA548(u8 *arg0, u32 event, u8 *arg2) {
         return;
     case 3:
         fn_802E7454((s32)(*(u8 **)(arg0 + 0x6C) + 0x62));
-        arg0[0x68] = 0;
+        *(s8 *)(arg0 + 0x68) = 0;
         fn_802FB924(*(void **)(arg0 + 0x6C), arg0[0xD]);
         fn_802F7EFC(*(void **)(arg0 + 0x6C), arg0[0xD]);
         break;
