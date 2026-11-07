@@ -28967,9 +28967,9 @@ extern "C" void fn_801BF250(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x3A8) = lbl_8057384C;
             M2C_FIELD(arg0, f32 *, 0x3AC) = lbl_8057384C;
             e = Actor_MotionResSecond(arg0,0x2C);
-            M2C_FIELD(arg0, s32 *, 0x3B0) = 4;
             M2C_FIELD(arg0, void **, 0x398) = e;
             M2C_FIELD(arg0, s32 *, 0x39C) = 0;
+            M2C_FIELD(arg0, s32 *, 0x3B0) = 4;
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0x4E8) = NULL;
         } else {
             f0 = bits & 0x40; f1 = bits & 0x80; f2 = bits & 0x100;
@@ -29024,8 +29024,9 @@ extern "C" void fn_801BF250(void *arg0) {
         if (v & 2) M2C_FIELD(arg0, s32 *, 0x3B0) = (v & ~2) | 4;
         else if (v & 4) M2C_FIELD(arg0, s32 *, 0x3B0) = (v & ~4) | 2;
     }
-    if(M2C_FIELD(M2C_FIELD(arg0,u8**,0x8C),u32*,4)==(u32)arg0)
-        M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),u32*,0x4E4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x238)+M2C_FIELD(arg0,s32*,0x3B8)*4,u32*,0x70);
+    e=M2C_FIELD(arg0,void**,0x8C);
+    if(M2C_FIELD(e,void**,4)==arg0)
+        M2C_FIELD(M2C_FIELD(arg0,void* volatile*,0x8C),u32*,0x4E4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x238)+M2C_FIELD(arg0,s32*,0x3B8)*4,u32*,0x70);
 }
 #pragma cplusplus reset
 #pragma opt_common_subs reset
