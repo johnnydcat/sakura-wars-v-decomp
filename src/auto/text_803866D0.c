@@ -534,12 +534,7 @@ typedef struct Color4f {
     f32 b;
     f32 a;
 } Color4f;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline Color4f CopyColor86D80(const Color4f *c) { return *c; }
-static inline f32 Multiply86D80(f32 a, f32 b) { return a*b; }
-#pragma pop
+
 #pragma push
 #pragma dont_inline off
 static inline u32 PackColor893C8(const Color4f *c) { extern const f32 lbl_805758EC; u32 lo=(u8)(s32)(lbl_805758EC*c->r); u32 hi=((s32)(lbl_805758EC*c->b)<<16)&0xFF0000; lo=(lo&~0xFF00)|(((s32)(lbl_805758EC*c->g)<<8)&0xFF00); hi=(hi&~0xFF000000)|((s32)(lbl_805758EC*c->a)<<24); return lo|hi; }
@@ -788,7 +783,7 @@ void fn_80386C4C(Color4f *arg0, s32 width, s32 height, f32 x, f32 y) {
     *(volatile f32 *)0xCC008000 = 1.0f;
 }
 
-#pragma global_optimizer on
+#pragma fp_contract off
 s32 fn_80386D80(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5) {
 M2C_UNK fn_802158B4();
 M2C_UNK fn_80312C50(s32,s32,s32,s32,s32,s32); M2C_UNK fn_80312EA0(u8);
@@ -989,8 +984,7 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_3;view[3]=temp_f2_2;
 for (; var_f29 <= temp_f30; var_f29 += temp_f31) {
             temp_f28 = var_f29 * M2C_FIELD(render,f32*,0x34);
             temp_f28 *= M2C_FIELD(lbl_8056FAF0,f32*,0x4);
-            temp_f4 = temp_f31 - (var_f29 / temp_f30);
-            temp_f3 = M2C_FIELD(arg4,f32*,0x8) * temp_f4;
+            temp_f3 = M2C_FIELD(arg4,f32*,0x8) * (temp_f31 - (var_f29 / temp_f30));
             temp_f0 = lbl_8056FAE8 * temp_f3;
             color.r = temp_f0;
             color.g = temp_f0;
@@ -1021,8 +1015,7 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1_4;view[3]=temp_f2_3;
 for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
             temp_f28_2 = var_f30 * M2C_FIELD(render,f32*,0x30);
             temp_f28_2 *= M2C_FIELD(lbl_8056FAF0,f32*,0x0);
-            temp_f4_2 = temp_f29 - (var_f30 / temp_f31_2);
-            temp_f4_2 *= M2C_FIELD(arg4,f32*,0x8);
+            temp_f4_2 = M2C_FIELD(arg4,f32*,0x8) * (temp_f29 - (var_f30 / temp_f31_2));
             temp_f0_2 = lbl_8056FAE8 * temp_f4_2;
             color.r = temp_f0_2;
             color.g = temp_f0_2;
@@ -1130,7 +1123,7 @@ for (; var_f30 <= temp_f31_2; var_f30 += temp_f29) {
     fn_80316B70(0);
     return 1;
 }
-#pragma global_optimizer reset
+#pragma fp_contract reset
 void fn_80387F70(void) {
 
 }
