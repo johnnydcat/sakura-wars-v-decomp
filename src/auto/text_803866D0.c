@@ -3769,7 +3769,7 @@ void fn_8038E1F4(void *arg0, const void *arg1) {
     const f32 *src = (const f32 *)arg1;
     f32 *dst = (f32 *)arg0;
 
-    if (lbl_8056FB88 != 0) {
+    if (lbl_8056FB88) {
         dst[0] = SwapF32(src[0]);
         dst[1] = SwapF32(src[4]);
         dst[2] = SwapF32(src[8]);
@@ -3782,20 +3782,20 @@ void fn_8038E1F4(void *arg0, const void *arg1) {
         dst[9] = SwapF32(src[6]);
         dst[10] = SwapF32(src[10]);
         dst[11] = SwapF32(src[14]);
-    } else {
-        dst[0] = SwapF32(src[0]);
-        dst[1] = SwapF32(src[1]);
-        dst[2] = SwapF32(src[2]);
-        dst[3] = SwapF32(src[12]);
-        dst[4] = SwapF32(src[4]);
-        dst[5] = SwapF32(src[5]);
-        dst[6] = SwapF32(src[6]);
-        dst[7] = SwapF32(src[13]);
-        dst[8] = SwapF32(src[8]);
-        dst[9] = SwapF32(src[9]);
-        dst[10] = SwapF32(src[10]);
-        dst[11] = SwapF32(src[14]);
+        return;
     }
+    dst[0] = SwapF32(src[0]);
+    dst[1] = SwapF32(src[1]);
+    dst[2] = SwapF32(src[2]);
+    dst[3] = SwapF32(src[12]);
+    dst[4] = SwapF32(src[4]);
+    dst[5] = SwapF32(src[5]);
+    dst[6] = SwapF32(src[6]);
+    dst[7] = SwapF32(src[13]);
+    dst[8] = SwapF32(src[8]);
+    dst[9] = SwapF32(src[9]);
+    dst[10] = SwapF32(src[10]);
+    dst[11] = SwapF32(src[14]);
 }
 
 #pragma use_lmw_stmw on
@@ -4299,8 +4299,8 @@ u32 a,b,c; f32 d; u32 e,f,g; f32 h; u32 k,l,m;
 u8 *p; u8 *q; u8 *r;
 s32 foundM;
 u32 id,i,j;
-u8 *self;
 s32 foundL;
+u8 *self;
 self=arg0;
 foundL=0;
 foundM=0;
@@ -5306,15 +5306,12 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
     extern const f32 lbl_80575984;
     extern const f32 lbl_80575988;
     extern const f32 lbl_805759A8;
-    f32 out[3];
     f32 spC;
     f32 sp8;
+    f32 out[3];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f12;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f1_3;
     f32 temp_f1_4;
     f32 temp_f27;
     f32 temp_f28;
@@ -5729,7 +5726,7 @@ void fn_80392908(void) {
 }
 
 #pragma use_lmw_stmw on
-#pragma scheduling off
+#pragma scheduling 7400
 void fn_8039290C(void *arg0, void *arg1) {
     s32 fn_80392878(s32);
     M2C_UNK fn_80314AD0();
@@ -10652,8 +10649,8 @@ void fn_8039C9B0(void) {
     o[0x48 / 4] = -k * sb;
     o[0x50 / 4] = lbl_80575A7C;
     o[0x54 / 4] = y * sb;
-    o[0x58 / 4] = -k * sb;
     o[0x60 / 4] = y * c;
+    o[0x58 / 4] = -k * sb;
     o[0x64 / 4] = lbl_80575A7C;
     o[0x68 / 4] = -a * c;
     o[0x70 / 4] = -y * c;
