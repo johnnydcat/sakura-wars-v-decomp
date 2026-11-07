@@ -234,7 +234,8 @@ f32 fn_80293720(void) {
 extern "C" void fn_80293970(void *);
 extern "C" void *fn_80293990(void *,s32);
 extern "C" void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_unroll_loops off
 extern "C" M2C_UNK fn_80293760(void *arg0) {
 void fn_80293970(void *);
 void *fn_80293990(void *,s32);
@@ -571,19 +572,19 @@ M2C_FIELD(p,void (**)(void *),0x14)(p);
 void fn_80294480(void *arg0,s32 arg1,s32 arg2) {
 extern const f32 lbl_80574FB0;
 void fn_802945E0(void *,s32);
-s32 max, cur;
 Fade80294480 *p;
 f32 v;
 if(arg2==0) {
 fn_802945E0(arg0,arg1);
-p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
-max=p->max; cur=p->cur;
-if(cur < max) {
-if(cur>=max) v=p->end; else v=p->start+(f32)cur*(p->end-p->start)/(f32)max;
 p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
+if(p->cur < p->max) {
+s32 max=p->max; s32 cur=p->cur;
+if(cur>=max) v=p->end; else v=p->start+(f32)cur*(p->end-p->start)/(f32)max;
+p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
 p->start=v; p->end=lbl_80574FB0; p->max=0; p->cur=0;
 }
 } else {
+s32 max, cur;
 p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
 max=p->max; cur=p->cur;
 if(cur>=max) v=p->end; else v=p->start+(f32)cur*(p->end-p->start)/(f32)max;
