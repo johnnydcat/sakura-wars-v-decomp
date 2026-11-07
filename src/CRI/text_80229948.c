@@ -2,12 +2,6 @@
 #include "common.h"
 #pragma push
 #pragma dont_inline off
-static inline s32 CriReadDirectoryEntry(u8 *entries, s32 index) {
-    return M2C_FIELD(entries + index * 0x30, s32 *, 8);
-}
-#pragma pop
-#pragma push
-#pragma dont_inline off
 #pragma always_inline on
 static inline void CriSetEntryActive(void *entry) { M2C_FIELD(entry,s32*,0x50)=1; }
 #pragma pop
@@ -6282,7 +6276,7 @@ void fn_80232680(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-void fn_80232740(register void *arg0) {
+void fn_80232740(void *arg0) {
     void fn_802371DC(void); void fn_802371E0(void);
     s32 fn_80237F30(u16 *, s32, s16 *);
     s32 fn_802370E0(u8 *, s32, s16 *); s32 fn_802379C8(u8 *, s32, s16 *);
@@ -6296,17 +6290,18 @@ void fn_80232740(register void *arg0) {
     s32 m;
     void *sj;
     void *stream;
+    void *self = arg0;
 
-    stream = M2C_FIELD(arg0, void **, 4);
-    sj = M2C_FIELD(arg0, void **, 0x14);
-    if (M2C_FIELD(arg0, s8 *, 0x98) == 0) return;
+    stream = M2C_FIELD(self, void **, 4);
+    sj = M2C_FIELD(self, void **, 0x14);
+    if (M2C_FIELD(self, s8 *, 0x98) == 0) return;
     hdrB = 0;
     hdrA = 0;
     fn_802371DC();
     M2C_FIELD(*(void **)sj, void (**)(void *, s32, s32, BufRange *), 0x18)(sj, 1, 0x7FFFFFFF, &a);
     M2C_FIELD(*(void **)sj, void (**)(void *, s32, s32, BufRange *), 0x18)(sj, 1, 0x7FFFFFFF, &b);
     if (((s32 (*)(void *))fn_8022E634)(stream) == 0 && fn_80237F30((u16 *)a.start, a.size, &hdrA) != 0) {
-        fn_802320CC(arg0, 0);
+        fn_802320CC(self, 0);
         M2C_FIELD(*(void **)sj, void (**)(void *, s32, BufRange *), 0x1C)(sj, 1, &b);
         M2C_FIELD(*(void **)sj, void (**)(void *, s32, BufRange *), 0x1C)(sj, 1, &a);
         fn_802371E0();
@@ -6327,7 +6322,7 @@ void fn_80232740(register void *arg0) {
     if (okA != 0 && okB != 0) {
         M2C_FIELD(*(void **)sj, void (**)(void *, s32, BufRange *), 0x1C)(sj, 1, &b);
         M2C_FIELD(*(void **)sj, void (**)(void *, s32, BufRange *), 0x1C)(sj, 1, &a);
-        fn_802320CC(arg0, 0);
+        fn_802320CC(self, 0);
         fn_802371E0();
         return;
     }
@@ -6343,15 +6338,15 @@ void fn_80232740(register void *arg0) {
         M2C_FIELD(*(void **)sj, void (**)(void *, s32, BufRange *), 0x1C)(sj, 1, &d);
     }
     fn_802371E0();
-    M2C_FIELD(arg0, s32 *, 0xA4) += fn_8022E5E0(stream);
+    M2C_FIELD(self, s32 *, 0xA4) += fn_8022E5E0(stream);
     fn_8022D670(stream);
     fn_8022D628(stream);
     fn_8022E0C8(stream);
     if ((s32)fn_8022D5FC((s32)stream) != 2) {
-        fn_802320CC(arg0, 0);
+        fn_802320CC(self, 0);
         return;
     }
-    fn_8022D614(stream, M2C_FIELD(arg0, s32 *, 0x48));
+    fn_8022D614(stream, M2C_FIELD(self, s32 *, 0x48));
     fn_8022E61C(stream, fn_8022E65C(stream));
     fn_8022E62C(stream, 0);
     fn_8022E624(stream, 0);
@@ -30477,7 +30472,7 @@ if(second.size!=remaining) lbl_80477F28[0]++;
 remaining=1;
 }
 }
-if(remaining==1 && cb) cb(cbarg,id);
+if(remaining==1) { if(cb) cb(cbarg,id); }
 *arg4=remaining;
 } else *arg4=lbl_803D1C18[type](cbarg,extra,arg1,size,hi,lo,work);
 status=*arg4;
@@ -32709,25 +32704,27 @@ s32 fn_80278CE0(void *arg0, void *arg1, void *arg2, void **arg3) {
  } else {
   u8 *tbl;
   u32 *e;
-  s32 idx;
+  u32 a,b;
   if((u32)(M2C_FIELD(arg1,s32*,0x18)-1)<=1U) {
    M2C_FIELD(s,s32*,0xc0)^=1;
    M2C_FIELD(s,s32*,0xc4)^=1;
    M2C_FIELD(s,void**,0xec)=*arg3;
   }
   tbl=(u8*)s+0xc8;
-  idx=M2C_FIELD(s,s32*,0xc0);
-  e=(u32*)(tbl+idx*16);
-  M2C_FIELD(arg2,s32*,4)=e[1];
-  M2C_FIELD(arg2,s32*,0)=e[0];
-  M2C_FIELD(arg2,s32*,0xc)=e[3];
-  M2C_FIELD(arg2,s32*,8)=e[2];
-  idx=M2C_FIELD(s,s32*,0xc4);
-  e=(u32*)(tbl+idx*16);
-  M2C_FIELD(arg2,s32*,0x14)=e[1];
-  M2C_FIELD(arg2,s32*,0x10)=e[0];
-  M2C_FIELD(arg2,s32*,0x1c)=e[3];
-  M2C_FIELD(arg2,s32*,0x18)=e[2];
+  e=(u32*)(tbl+M2C_FIELD(s,s32*,0xc0)*16);
+  a=e[0]; b=e[1];
+  M2C_FIELD(arg2,s32*,4)=b;
+  M2C_FIELD(arg2,s32*,0)=a;
+  a=e[2]; b=e[3];
+  M2C_FIELD(arg2,s32*,0xc)=b;
+  M2C_FIELD(arg2,s32*,8)=a;
+  e=(u32*)(tbl+M2C_FIELD(s,s32*,0xc4)*16);
+  a=e[0]; b=e[1];
+  M2C_FIELD(arg2,s32*,0x14)=b;
+  M2C_FIELD(arg2,s32*,0x10)=a;
+  a=e[2]; b=e[3];
+  M2C_FIELD(arg2,s32*,0x1c)=b;
+  M2C_FIELD(arg2,s32*,0x18)=a;
  }
  M2C_FIELD(arg2,s32*,0x30)=M2C_FIELD(*arg3,s32*,8);
  M2C_FIELD(arg2,void**,0x34)=(u8*)*arg3+0x68;
@@ -43849,8 +43846,10 @@ else fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-107,a,b,0x9B0);
 }
 lbl_8057010C=-107;return -107;
 }
+n += 0x18;
+r = (r - 1) * 0x30;
 M2C_FIELD(arg1,u8**,0)=p;
-M2C_FIELD(arg1,s32*,4)=CriReadDirectoryEntry((u8 *)(n + 0x18), r - 1);
+M2C_FIELD(arg1,s32*,4)=M2C_FIELD((u8 *)(n + r),s32*,8);
 return 0;
 }
 #pragma pop
