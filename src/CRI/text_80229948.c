@@ -6859,6 +6859,7 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  s32 size;
  u8 *p,*end,*result;
  s32 haveCommon,haveSound;
+ u32 frames;
  p=(u8*)arg0;
  tag=((u32)p[0] | ((u32)p[1]<<8) | ((u32)p[2]<<16) | ((u32)p[3]<<24));rawSize=((u32)(p+4)[0] | ((u32)(p+4)[1]<<8) | ((u32)(p+4)[2]<<16) | ((u32)(p+4)[3]<<24));size=(((rawSize<<24)|((rawSize<<8)&0xFF0000)) | ((rawSize>>24)|((rawSize>>8)&0xFF00)));kind=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8) | ((u32)(p+8)[2]<<16) | ((u32)(p+8)[3]<<24));
  p+=12;haveCommon=0;
@@ -6873,7 +6874,7 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  if(!haveCommon) {
  if(size<18)return 0;
  raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
- raw32=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((raw32<<24)|((raw32<<8)&0xFF0000)) | ((raw32>>24)|((raw32>>8)&0xFF00)));
+ frames=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((frames<<24)|((frames<<8)&0xFF0000)) | ((frames>>24)|((frames>>8)&0xFF00)));
  raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
  exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));
  exponent=(((exponent>>8)&0xFF)|((exponent<<8)&0xFF00));
@@ -7683,15 +7684,13 @@ s32 fn_8023619C(s32 arg0, s32 arg1, s16 *arg2, void *arg3, void *arg4, void *arg
     u8 *p;
     s32 len;
     s32 i;
-    char *tag;
+    char *tag = lbl_8040C408[0];
 
-    tag = lbl_8040C408[0];
     for (i = 0; i < arg1; i++) {
         if (fn_8021864C((void *) (arg0 + i), tag, 4) == 0) break;
     }
     if (i == arg1) return -1;
-    p = (u8 *) (i + arg0);
-    memcpy(&fmt, &p[8], 0x14);
+    memcpy(&fmt, (u8 *) (i + arg0) + 8, 0x14);
     if ((s16) (((fmt.format >> 8) & 0xFF) | ((fmt.format & 0xFF) << 8)) > 1) return -1;
     tag = lbl_8040C40C[0];
     for (i = 0; i < arg1; i++) {
@@ -8054,7 +8053,7 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     extern const s32 lbl_803CC5B8[];
     s32 hist1, hist2, hist4;
     s32 i, j;
-    s16 b2;
+    register s32 b2;
     s16 x1, x2;
     s32 n;
     s32 hist3;
@@ -8111,14 +8110,14 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             }
             outA[0] = hist2;
             outB[0] = hist4;
-            lo1 = lbl_803CC5B8[b1 & 0xF];
-            lo2 = lbl_803CC5B8[b2 & 0xF];
-            hist1 = ((arg6 * hist2 + arg7 * hist1) >> 12) + lo1 * x1;
+            b1 = lbl_803CC5B8[b1 & 0xF];
+            b2 = lbl_803CC5B8[b2 & 0xF];
+            hist1 = ((arg6 * hist2 + arg7 * hist1) >> 12) + b1 * x1;
             if ((u32)(hist1 + 0x8000) > 0xFFFF) {
                 if (hist1 < -0x8000) hist1 = -0x8000;
                 else if (hist1 > 0x7FFF) hist1 = 0x7FFF;
             }
-            hist3 = ((arg6 * hist4 + arg7 * hist3) >> 12) + lo2 * x2;
+            hist3 = ((arg6 * hist4 + arg7 * hist3) >> 12) + b2 * x2;
             if ((u32)(hist3 + 0x8000) > 0xFFFF) {
                 if (hist3 < -0x8000) hist3 = -0x8000;
                 else if (hist3 > 0x7FFF) hist3 = 0x7FFF;
@@ -29256,10 +29255,10 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             fn_8028280C(temp);
         }
         obj = M2C_FIELD(arg0, s32 *, 0x2670);
-        c = M2C_FIELD(arg0, s32 *, 0xB4);
         a = M2C_FIELD(arg0, s32 *, 0xAC);
         b = M2C_FIELD(arg0, s32 *, 0xB0);
         M2C_FIELD(arg0, s32 *, 0x940) = a;
+        c = M2C_FIELD(arg0, s32 *, 0xB4);
         M2C_FIELD(arg0, s32 *, 0x944) = b;
         M2C_FIELD(arg0, s32 *, 0x948) = c;
         if (obj == 0) {
@@ -35583,6 +35582,7 @@ s32 fn_8027ED88(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 void fn_8027EDBC(void) {
     s32 fn_80272D98(void *);
     M2C_UNK fn_80272DCC(M2C_UNK *);
@@ -35661,6 +35661,7 @@ void fn_8027EDBC(void) {
         }
     }
 }
+#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
 s32 fn_8027EFFC(void *arg0) {
@@ -41094,12 +41095,13 @@ done:
 s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
     extern u8 lbl_803D2880[];
     s32 fn_8021C530(const s8 *, s32);
+    u32 hash;
     u8 *entry;
     s32 count;
     s32 index;
+    s8 *lp;
+    s32 ch;
     s32 sum;
-    u32 hash;
-    u8 *lp;
     s8 *p;
     s8 *q;
     s32 cmp;
@@ -41112,15 +41114,15 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
         return 0;
     }
     sum = 0xDA;
-    lp = (u8 *) arg0;
+    lp = (s8 *) arg0;
     while (*lp) {
-        c1 = (s8) *lp++;
-        if ((u8) (c1 - 0x61) <= 0x19) {
-            c1 -= 0x20;
-        } else if (c1 == 0x2E) {
-            c1 = 0;
+        ch = *lp++;
+        if ((u8) (ch - 0x61) <= 0x19) {
+            ch -= 0x20;
+        } else if (ch == 0x2E) {
+            ch = 0;
         }
-        sum += (u8) c1;
+        sum += (u8) ch;
     }
     hash = ((u32) sum >> 2) & 0xFF;
     if (fn_8021C530((const s8 *) arg0, (s32) (lbl_803D2880 + 0x15)) == 0) {
@@ -41135,11 +41137,7 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
             if (M2C_FIELD(entry, u8 *, 0xC) & 2) {
                 p = (s8 *) arg0;
                 q = (s8 *) (entry + 0xE);
-                while (1) {
-                    if (*p == 0) {
-                        cmp = (*q == 0);
-                        break;
-                    }
+                while (*p) {
                     c1 = *p++;
                     if ((u8) (c1 - 0x61) <= 0x19) {
                         c1 -= 0x20;
@@ -41150,28 +41148,18 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
                     }
                     if (c1 != c2) {
                         cmp = 0;
-                        break;
+                        goto doneA;
                     }
                 }
+                cmp=(*q==0);
+            doneA:
                 if (cmp == 1) {
                     return index + 1;
                 }
             } else {
                 p = (s8 *) arg0;
                 q = (s8 *) (entry + 0xE);
-                while (1) {
-                    if (*p == 0 || (*p == 0x2E && p[1] == 0)) {
-                        if (*q == 0) {
-                            cmp = 1;
-                            break;
-                        }
-                        if (*q == 0x2E && q[1] == 0) {
-                            cmp = 1;
-                            break;
-                        }
-                        cmp = 0;
-                        break;
-                    }
+                while (*p && (*p != 0x2E || p[1] != 0)) {
                     c1 = *p++;
                     if ((u8) (c1 - 0x61) <= 0x19) {
                         c1 -= 0x20;
@@ -41182,9 +41170,13 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
                     }
                     if (c1 != c2) {
                         cmp = 0;
-                        break;
+                        goto doneB;
                     }
                 }
+                if (*q == 0) cmp=1;
+                else if (*q == 0x2E && q[1] == 0) cmp=1;
+                else cmp=0;
+            doneB:
                 if (cmp == 1) {
                     return index + 1;
                 }
@@ -44133,18 +44125,16 @@ void fn_802923D8(void *arg0, u8 *dst) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_80292438(s8 *arg0, u8 *arg1) {
+s32 fn_80292438(const s8 *arg0, u8 *arg1) {
  u32 strlen(s8 *);
  void fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
  u16 c;
  u16 b,a;
- s32 n;
- s32 hash;
+ s32 hash=0;
+ s32 n=strlen((s8 *)arg0);
  s32 j,i,k;
  u32 v;
  u8 hi,lo,mid;
- hash=0;
- n=strlen(arg0);
  for(i=0;i<n;i++) {
  hash=arg0[i]*(hash+arg0[i]);
  for(j=i+1;j<n;j++) hash+=arg0[j];
