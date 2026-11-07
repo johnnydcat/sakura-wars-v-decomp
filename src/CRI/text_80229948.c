@@ -274,10 +274,10 @@ static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
 #pragma push
 #pragma dont_inline off
 static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);extern s32 lbl_80454E30[];
+u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
 u32 i;s32 len;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return ((CriBackendTableE338*)lbl_80454E30)->entries[i].backend;i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return ((CriBackendTableE338*)base)->entries[i].backend;i++;entry+=16;if(i>=32)return 0;}
 }
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
@@ -24806,46 +24806,46 @@ p=(s16*)lbl_80472E80;
 *p++=0x240;
 *p++=0x240;
 *p++=0x240;
-for(value=33;value>=22;value--) *p++=(value<<4)|11;
-p[0]=346;p[1]=346;
-p[2]=330;p[3]=330;
-p[4]=314;p[5]=314;
-p[6]=298;p[7]=298;
-p[8]=282;p[9]=282;
-p[10]=266;p[11]=266;
-p+=12;
+for(i=33;i>=22;i--) *p++=(i<<4)|11;
+*p++=346;*p++=346;
+*p++=330;*p++=330;
+*p++=314;*p++=314;
+*p++=298;*p++=298;
+*p++=282;*p++=282;
+*p++=266;*p++=266;
+
 value=0xF0; for(i=0;i<2;i++) {
 
-p[0]=value|8;p[1]=value|8;p[2]=value|0x900B;p[3]=value|0x980B;
-p[4]=value|0xB00A;p[5]=value|0xB00A;p[6]=value|0xB80A;p[7]=value|0xB80A;p+=8;
+*p++=value|8;*p++=value|8;*p++=value|0x900B;*p++=value|0x980B;
+*p++=value|0xB00A;*p++=value|0xB00A;*p++=value|0xB80A;*p++=value|0xB80A;
 
 value-=16;
 
-p[0]=value|8;p[1]=value|8;p[2]=value|0x900B;p[3]=value|0x980B;
-p[4]=value|0xB00A;p[5]=value|0xB00A;p[6]=value|0xB80A;p[7]=value|0xB80A;p+=8;
+*p++=value|8;*p++=value|8;*p++=value|0x900B;*p++=value|0x980B;
+*p++=value|0xB00A;*p++=value|0xB00A;*p++=value|0xB80A;*p++=value|0xB80A;
 
 value-=16;
 
-p[0]=value|8;p[1]=value|8;p[2]=value|0x900B;p[3]=value|0x980B;
-p[4]=value|0xB00A;p[5]=value|0xB00A;p[6]=value|0xB80A;p[7]=value|0xB80A;p+=8;
+*p++=value|8;*p++=value|8;*p++=value|0x900B;*p++=value|0x980B;
+*p++=value|0xB00A;*p++=value|0xB00A;*p++=value|0xB80A;*p++=value|0xB80A;
 
 value-=16;
 }
 for(value=0x90;value>=0x80;value-=16) {
-p[0]=value|7;p[1]=value|7;p[2]=value|0xA00B;p[3]=value|0xA80B;
-p[4]=value|0x900A;p[5]=value|0x900A;p[6]=value|0x980A;p[7]=value|0x980A;
-p[8]=value|0xB009;p[9]=value|0xB009;p[10]=value|0xB009;p[11]=value|0xB009;p[12]=value|0xB809;p[13]=value|0xB809;p[14]=value|0xB809;p[15]=value|0xB809;p+=16;
+*p++=value|7;*p++=value|7;*p++=value|0xA00B;*p++=value|0xA80B;
+*p++=value|0x900A;*p++=value|0x900A;*p++=value|0x980A;*p++=value|0x980A;
+*p++=value|0xB009;*p++=value|0xB009;*p++=value|0xB009;*p++=value|0xB009;*p++=value|0xB809;*p++=value|0xB809;*p++=value|0xB809;*p++=value|0xB809;
 }
 p=(s16*)lbl_80472F80;
-p[0]=0x240;p[1]=0x240;p[2]=0x75;p[3]=0x65;
-p[4]=0x54;p[5]=0x54;p[6]=0x44;p[7]=0x44;
-p[8]=0x33;p[9]=0x33;p[10]=0xB035;p[11]=0xB835;
-p[12]=0x23;p[13]=0x23;p[14]=0xB025;p[15]=0xB825;
-p+=16;
+*p++=0x240;*p++=0x240;*p++=0x75;*p++=0x65;
+*p++=0x54;*p++=0x54;*p++=0x44;*p++=0x44;
+*p++=0x33;*p++=0x33;*p++=0xB035;*p++=0xB835;
+*p++=0x23;*p++=0x23;*p++=0xB025;*p++=0xB825;
+
 for(value=0x10;value>=0x10;value-=16) {
-p[0]=value|1;p[1]=value|1;p[2]=value|0xA005;p[3]=value|0xA805;
-p[4]=value|0x9004;p[5]=value|0x9004;p[6]=value|0x9804;p[7]=value|0x9804;
-p[8]=value|0xB003;p[9]=value|0xB003;p[10]=value|0xB003;p[11]=value|0xB003;p[12]=value|0xB803;p[13]=value|0xB803;p[14]=value|0xB803;p[15]=value|0xB803;p+=16;
+*p++=value|1;*p++=value|1;*p++=value|0xA005;*p++=value|0xA805;
+*p++=value|0x9004;*p++=value|0x9004;*p++=value|0x9804;*p++=value|0x9804;
+*p++=value|0xB003;*p++=value|0xB003;*p++=value|0xB003;*p++=value|0xB003;*p++=value|0xB803;*p++=value|0xB803;*p++=value|0xB803;*p++=value|0xB803;
 }
 }
 #pragma use_lmw_stmw reset
