@@ -962,6 +962,12 @@ extern "C" s32 fn_803B0E0C(s32 arg0, f32 farg0) {
     }
     return 1;
 }
+
+extern "C" void fn_803B0EC8(void) {
+ extern s32 lbl_80570C30;
+ if(lbl_80570C30) { delete (VDtor *)lbl_80570C30; lbl_80570C30=0; }
+}
+
 #pragma cplusplus off
 
 void fn_803B0F10(void) {
