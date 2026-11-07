@@ -380,6 +380,23 @@ void fn_80157864(void *arg0) {
     fn_8014B6A0(arg0, flag);
 }
 
+void fn_80157898(void *arg0) {
+    M2C_UNK fn_8014B7F0(void *, s32);
+    s32 flag;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    flag = 0;
+    if ((u32) (M2C_FIELD(arg0, s32 *, 0x4C) - 2) <= 8) {
+        flag = 1;
+    }
+    if (flag == 0) {
+        return;
+    }
+    fn_8014B7F0(arg0, flag);
+}
+
 s32 fn_801578CC(void *arg0, s32 arg1) {
 typedef struct { s32 v[2]; } Pair;
 typedef struct { Pair p[4]; } Quad;
