@@ -225,6 +225,7 @@ M2C_UNK fn_8000FCF8();
 M2C_UNK fn_8000FC40();
 #pragma push
 #pragma dont_inline off
+typedef struct ChunkHeaderABB80 { u32 magic, size, offset; u16 flags; } ChunkHeaderABB80;
 static inline void ClearChunkFlag_ABB80(u16 v, u8 *p) { s32 x = (u16)((v >> 8) | (v << 8)); x &= ~0x400; M2C_FIELD(p,u16*,12) = (x >> 8) | (x << 8); }
 static inline u16 Swap16_ABB80(u16 x) { return (x >> 8) | (x << 8); }
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
@@ -5096,8 +5097,10 @@ extern "C" void fn_800ABB80(void *arg0) {
         nextOffset = M2C_FIELD(p, u32 *, 8);
         fn_80379A38(hdr, (s32) (p + Swap32_B071C(nextOffset)));
         fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x50), Swap32_B071C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), u32 *, 8)));
-        flags = M2C_FIELD(arg0, u8 **, 0x54);
-        M2C_FIELD(flags, u16 *, 0xC) = Swap16_ABB80(Swap16_ABB80(M2C_FIELD(flags, u16 *, 0xC)) & ~0x400);
+        v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u16 *, 0xC);
+        swapped = (u16) ((v >> 8) | (v << 8));
+        swapped &= ~0x400;
+        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u16 *, 0xC) = (swapped >> 8) | (swapped << 8);
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u32 *, 4) = Swap32_B071C(hdr[0]);
         M2C_FIELD(arg0, s32 *, 0x38)++;
     case 11:
@@ -10187,9 +10190,13 @@ fn_80362968(lbl_805709A0);
 
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma opt_strength_reduction off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma global_optimizer off
 void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8039E270();
     void fn_8039E2A8(s32, void *, void *);
@@ -10256,8 +10263,7 @@ s32 dst=out;
     s32 i;
     u32 a;
     u32 c;
-    for (i = 0; i < 2; i++) {
- dst=out+i*8;
+    for (i = 0; i != 2; i++) {
         c = colors[0];
         if (c != 0xFFFFFFFF) {
             a = M2C_FIELD(dst, u32 *, 0x74);
@@ -10363,9 +10369,10 @@ s32 dst=out;
         fn_8000FC40();
     }
 }
-#pragma opt_strength_reduction reset
-#pragma opt_common_subs reset
 #pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
 #pragma push
