@@ -7825,14 +7825,12 @@ void fn_802EBAB8(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u1
 #pragma scheduling 750
 s32 fn_802EBB14(u8 *address,u8 *key) {
 void *fn_802D5BC0(s32);void fn_802E96E8(void*);
-BteCommandHeader *p;u8 *pp;s32 i;
-if((p=fn_802D5BC0(2))==0)return 0;
-pp=p->data;
-p->len=0x19;p->offset=0;
-*pp++=(u8)0x040B;*pp++=(u8)(0x040B>>8);
-*pp++=0x16;
-{s32 ijk;for(ijk=0;ijk<6;ijk++)*pp++=address[5-ijk];}
-{s32 ijk;for(ijk=0;ijk<16;ijk++)*pp++=key[15-ijk];}
+BteCommandHeader *p=fn_802D5BC0(2);s32 i;
+if(!p)return 0;
+p->len=0x19;p->offset=0;p->data[0]=0xB;p->data[1]=4;p->data[2]=0x16;
+p->data[3]=address[5];p->data[4]=address[4];p->data[5]=address[3];
+p->data[6]=address[2];p->data[7]=address[1];p->data[8]=address[0];
+for(i=0;i<16;i++)p->data[9+i]=key[15-i];
 fn_802E96E8(p);return 1;
 }
 #pragma scheduling reset
@@ -10417,8 +10415,8 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
  packet=fn_802D6360(arg0+0x70);
  } else {
  packet->offset-=8;
- packet->length+=4;
- out=packet->data+packet->offset;
+ out=&packet->data[packet->offset];
+ packet->length=4+packet->length;
  *out++=(*(u16*)(*(u8**)(arg0+0x10)+0x28))|0x2000;
  *out++=((*(u16*)(*(u8**)(arg0+0x10)+0x28))|0x2000)>>8;
  if(packet->length>*(u16*)(lbl_804D89B0+0x7C)) {
@@ -15659,11 +15657,11 @@ void fn_80300448(void) {
     M2C_FIELD(lbl_804DCBA0, u16 *, 0x22) = 0xFFFF;
     M2C_FIELD(lbl_804DCBA0, u16 *, 0x462C) = 0xF0;
     M2C_FIELD(lbl_804DCBA0, u16 *, 0x462E) = 0x15;
-    if (fn_802E6338(0, msg, 0, 0, 1, 0, 0) == 0) {
+    if (fn_802E6338(0, lbl_8041FB58, 0, 0, 1, 0, 0) == 0) {
         if (lbl_804DCBA0[0x4630] >= 1) {
             fn_802D8780((void *)0xA0000, msg + 0x14);
         }
-    } else if (fn_802E6338(1, msg, 0, 0, 1, 0, 0) == 0) {
+    } else if (fn_802E6338(1, lbl_8041FB58, 0, 0, 1, 0, 0) == 0) {
         if (lbl_804DCBA0[0x4630] >= 1) {
             fn_802D8780((void *)0xA0000, msg + 0x38);
         }
@@ -16928,4 +16926,4 @@ void *fn_802E0E18(void *arg0) {
 #pragma dont_inline reset
 extern u8 lbl_8041A9E0[], lbl_8041A9F4[];
 extern u8 lbl_8041F494[], lbl_8041F718[];
-typedef struct BteStateA3AC { u8 pad[0x68]; u8 state; u8 pad69[3]; void *connection; } BteStateA3AC;
+
