@@ -29906,6 +29906,35 @@ extern "C" void fn_80129440(void *arg0) {
     fn_8018CD3C(arg0);
 }
 
+extern "C" void fn_80129488(void *arg0) {
+    M2C_UNK fn_8012A9F4(void *);
+    extern void *lbl_8056FF68;
+    ActorVt *obj;
+    void *p;
+    s32 i;
+    s32 n;
+
+    p = arg0;
+    for (i = 0; i < 5; i++) {
+        obj = M2C_FIELD(p, ActorVt **, 0x88);
+        if (obj != NULL && (M2C_FIELD(obj, u32 *, 4) & 0x08000000)) {
+            if (obj != NULL) {
+                obj->v11();
+                M2C_FIELD(p, void **, 0x88) = NULL;
+            }
+        }
+        p = (char *) p + 4;
+    }
+    if ((M2C_FIELD(lbl_8056FF68, s32 *, 0) == 1) && (M2C_FIELD(lbl_8056FF68, s32 *, 0xC) == 1) && (M2C_FIELD(arg0, u32 *, 0x60) == 4)) {
+        n = M2C_FIELD(arg0, s32 *, 0x9C) + 1;
+        M2C_FIELD(arg0, s32 *, 0x9C) = n;
+        if (n == 0x31) {
+            fn_8012A9F4(arg0);
+        }
+    }
+    fn_8018CEA4(arg0);
+}
+
 #pragma push
 #pragma global_optimizer on
 extern "C" void fn_80129560(u8 *arg0, s32 arg1) {
