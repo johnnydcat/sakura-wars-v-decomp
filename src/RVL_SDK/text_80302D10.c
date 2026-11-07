@@ -4554,7 +4554,7 @@ s32 fn_8030A4D0(void) {
     return 1;
 }
 
-#pragma opt_common_subs off
+#pragma optimization_level 3
 s32 DVDLowInit(void) {
     s32 IPCCltInit();
     u32 IPCGetBufferLo(void);
@@ -4572,8 +4572,8 @@ s32 DVDLowInit(void) {
     extern u8 *lbl_80570574;
     extern s32 lbl_8056F780;
     extern char lbl_8056F788[8];
-    char *messages = lbl_804210D0;
     u32 lo;
+    char *messages = lbl_804210D0;
     u32 hi;
     s32 rv;
     s32 ok;
@@ -4620,7 +4620,7 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
-            u8 i; DVDAsyncRequest *request=lbl_804E6160;
+            s32 i; DVDAsyncRequest *request=lbl_804E6160;
             for(i=0;i<4;i++,request++){
                 request->callback=0;
                 request->active=0;
@@ -4651,7 +4651,7 @@ error5:
 other:
     OSReport(messages+0x20C,rv);return 0;
 }
-#pragma opt_common_subs reset
+#pragma optimization_level reset
 s32 fn_8030A790(void *arg0, void (*arg1)(u32)) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -6174,11 +6174,14 @@ s32 EXISync(s32 channel) {
  if(M2C_FIELD(ecb,volatile u32*,0xC)&4) {
  if(M2C_FIELD(ecb,volatile u32*,0xC)&3) {
  if(M2C_FIELD(ecb,volatile u32*,0xC)&2) {
- s32 len=M2C_FIELD(ecb,s32*,0x10);
- if(len) {
- u8 *dst=M2C_FIELD(ecb,u8**,0x14);
- u32 data=__EXIRegsTC[channel*5+0x1A04];
  s32 i;
+ u32 data;
+ u8 *dst;
+ s32 len;
+ len=M2C_FIELD(ecb,s32*,0x10);
+ if(len) {
+ dst=M2C_FIELD(ecb,u8**,0x14);
+ data=__EXIRegsTC[channel*5+0x1A04];
  for(i=0;i<len;i++) *dst++=data>>((3-i)*8);
  }
  }
@@ -9068,6 +9071,8 @@ void __GXPEInit(void) {
     __peReg[5] |= 0xF;
 }
 
+#pragma push
+#pragma dont_inline off
 static inline void GXFlushDirtyChan(u8 *gx, u32 mask) {
  u32 reg; u8 *p;
 if(mask) {
@@ -9103,6 +9108,8 @@ if(mask) {
  }
 
 }
+
+#pragma pop
 
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
