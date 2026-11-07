@@ -111,6 +111,7 @@ static inline void HBMSetVolumeAll(void *arg0) {
   fn_80319D80(M2C_FIELD(p,void**,0x2AC), 1);
  }
 }
+static inline f32 HBMScale201F0(f32 value,f32 scale) { return value*scale; }
 static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
  s32 i;
  u8 *p = (u8*)arg0;
