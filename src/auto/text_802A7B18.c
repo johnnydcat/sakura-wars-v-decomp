@@ -529,26 +529,18 @@ extern "C" void fn_802AFB40();
 extern "C" void fn_802AF410();
 #pragma opt_common_subs off
 extern "C" void fn_802A8020(void *arg0) {
-    s32 lock;
-    u32 start;
-
-    lock = (s32) arg0 + 0x354;
-    fn_803519D0(lock);
-    VList_Call1((VNode **) ((u8 *) arg0 + 0x37C));
-    start = OSGetTick();
-    fn_802976A0();
-    fn_80297CC0();
-    fn_802939F0();
-    fn_80293C80();
-    VList_Call1((VNode **) ((u8 *) arg0 + 0x388));
-    fn_8029A410();
-    fn_8029A5A0();
-    fn_802AFB40();
-    fn_802AF000();
-    fn_802AF410();
-    *(s32 *) ((u8 *) arg0 + 0x390) = (s32) (OSGetTick() - start);
-    VList_Call2((VNode **) ((u8 *) arg0 + 0x37C));
-    fn_80351AB0(lock);
+s32 lock;
+s32 start;
+lock=(s32)arg0+0x354;
+fn_803519D0(lock);
+VList_Call1((VNode **)((u8 *)arg0+0x37C));
+start=OSGetTick();
+fn_802976A0();fn_80297CC0();fn_802939F0();fn_80293C80();
+VList_Call1((VNode **)((u8 *)arg0+0x388));
+fn_8029A410();fn_8029A5A0();fn_802AFB40();fn_802AF000();fn_802AF410();
+*(u32 *)((u8 *)arg0+0x390)=OSGetTick()-start;
+VList_Call2((VNode **)((u8 *)arg0+0x37C));
+fn_80351AB0(lock);
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
@@ -1427,11 +1419,10 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
     s32 fn_802AF000();
     void *fn_802AF1B0(s32, s32, s32, s32, void *, void *);
     void fn_802AB250(s32, u32, void *);
-    u32 level;
+    s32 level;
     u8 *entry;
     u8 *start;
     s32 i;
-    s32 j;
     void *voice;
 
     level = OSDisableInterrupts();
@@ -1440,7 +1431,8 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x80C); i++) {
         if (entry[0] != 0) {
             voice = fn_802AF1B0(fn_802AF000(), M2C_FIELD(entry, s32 *, 0xC), arg1, 0xFF, fn_802AB250, entry);
-            if (!voice) {
+            if (voice == NULL) {
+                s32 j;
                 for (j = 0; j < i; j++) {
                     if (M2C_FIELD(start, s32 *, 4) != 0) {
                         fn_802AD1B0(M2C_FIELD(start, s32 *, 4));
@@ -2103,9 +2095,6 @@ void fn_802AB7A0(s32 arg0) {
 }
 
 #pragma opt_unroll_loops off
-#pragma optimization_level 4
-#pragma opt_unroll_loops off
-#pragma opt_strength_reduction off
 void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
         f32 a;
