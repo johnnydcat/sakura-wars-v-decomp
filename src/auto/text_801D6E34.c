@@ -67,6 +67,15 @@ typedef struct Config801D76C8 {
     f32 scale;
 } Config801D76C8;
 
+static inline void ConfigInit_801D76C8(Config801D76C8 *config, s32 count, void *first, void *second, u32 color, void *third, f32 scale) {
+    config->count = count;
+    config->first = first;
+    config->second = second;
+    config->color = color;
+    config->third = third;
+    config->scale = scale;
+}
+
 typedef struct {
     u8 pad[0x48];
     s32 unk48;
@@ -306,17 +315,13 @@ void *fn_801D7408(void *arg0, s32 arg1) {
 
 void fn_801D7474(void *arg0) {
     extern f32 lbl_80573BE0;
-    u8 *p = arg0;
-    u32 flags = *(u32 *) (p + 4);
-    s32 zero = 0;
     f32 f = lbl_80573BE0;
-
-    *(s32 *) (p + 0x34) = zero;
-    *(f32 *) (p + 0x38) = f;
-    *(f32 *) (p + 0x3C) = f;
-    *(s32 *) (p + 0x40) = zero;
-    *(f32 *) (p + 0x44) = f;
-    *(u32 *) (p + 4) = flags & 0xFFFF0000;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, f32 *, 0x38) = f;
+    M2C_FIELD(arg0, f32 *, 0x3C) = f;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, f32 *, 0x44) = f;
+    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
 }
 
 #pragma cplusplus on
@@ -389,15 +394,15 @@ s32 fn_801D7628(void *arg0, s32 arg1, void *arg2) {
 
 #pragma global_optimizer off
 void fn_801D76C8(void *arg0) {
-extern M2C_UNK lbl_803C5058[];
+extern Table801D76C8 lbl_803C5058[];
 extern f32 lbl_80573BF8;
 f32 scale=lbl_80573BF8;
 Config801D76C8 *config=(Config801D76C8*)((u8*)arg0+0x48);
 config->count=7;
-config->first=&lbl_803C5058[0];
-config->second=&lbl_803C5058[7];
+config->first=lbl_803C5058[0].first;
+config->second=lbl_803C5058[0].second;
 config->color=0xC0222D34;
-config->third=&lbl_803C5058[14];
+config->third=lbl_803C5058[0].third;
 config->scale=scale;
 }
 #pragma global_optimizer reset
@@ -794,6 +799,17 @@ void fn_801D8350(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+void fn_801D8390(void *arg0) {
+    s32 sp;
+    switch (M2C_FIELD(arg0, s32 *, 0x58)) {
+    case -1:
+        M2C_FIELD(arg0, s32 *, 0x58) = -1;
+        break;
+    default:
+        break;
+    }
+}
+
 #pragma use_lmw_stmw on
 void fn_801D95DC(void *arg0, s32 arg1) {
     s32 fn_80096D40(s32,s32,void *);
@@ -874,17 +890,14 @@ void fn_801D97B0(void *arg) {
 }
 
 #pragma global_optimizer reset
-void fn_801D98C0(void **arg, char *arg1) {
+void fn_801D98C0(void **arg0, char *arg1) {
 void *fn_803ACD98(void **, char *, s32, s32);
 void *fn_803ACF1C(void **, void *, char *, s32);
 s32 strlen(const char *);
 extern char lbl_803C5220[];
-register void *value;
-void **arg0;
+void *value;
 s32 length;
-s32 valid;
-arg0=arg;
-valid = arg1 != 0;
+s32 valid = arg1 != 0;
 if(valid) valid = (s8)*arg1 != 0;
 if(valid) {
 s32 n = strlen(arg1);
@@ -899,8 +912,8 @@ if(length <= 12) {
 char *str = lbl_803C5220 + 106;
 if(str && (s8)*str) {
 s32 n = strlen(str);
-if(str != 0 && n > 0) {
-{
+if(str != 0) {
+if(n <= 0) {} else {
 void *result;
 if(value == 0) result = fn_803ACD98(arg0,str,n,0);
 else result = fn_803ACF1C(arg0,value,str,n);
@@ -914,8 +927,8 @@ else if(length <= 16) {
 char *str = lbl_803C5220 + 111;
 if(str && (s8)*str) {
 s32 n = strlen(str);
-if(str != 0 && n > 0) {
-{
+if(str != 0) {
+if(n <= 0) {} else {
 void *result;
 if(value == 0) result = fn_803ACD98(arg0,str,n,0);
 else result = fn_803ACF1C(arg0,value,str,n);
@@ -929,8 +942,8 @@ else if(length <= 20) {
 char *str = lbl_803C5220 + 115;
 if(str && (s8)*str) {
 s32 n = strlen(str);
-if(str != 0 && n > 0) {
-{
+if(str != 0) {
+if(n <= 0) {} else {
 void *result;
 if(value == 0) result = fn_803ACD98(arg0,str,n,0);
 else result = fn_803ACF1C(arg0,value,str,n);
@@ -944,8 +957,8 @@ else if(length <= 24) {
 char *str = lbl_803C5220 + 118;
 if(str && (s8)*str) {
 s32 n = strlen(str);
-if(str != 0 && n > 0) {
-{
+if(str != 0) {
+if(n <= 0) {} else {
 void *result;
 if(value == 0) result = fn_803ACD98(arg0,str,n,0);
 else result = fn_803ACF1C(arg0,value,str,n);
