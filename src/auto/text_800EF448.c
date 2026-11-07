@@ -203,9 +203,9 @@ static inline void UnkVec3_Set(UnkVec3 *v, f32 x, f32 y, f32 z) {
 }
 
 static inline void UnkVec3_SetRev(UnkVec3 *v, f32 z, f32 y, f32 x) {
-    v->x = x;
-    v->y = y;
     v->z = z;
+    v->y = y;
+    v->x = x;
 }
 
 typedef struct {
@@ -16188,7 +16188,7 @@ s32 fn_8010B9B8(void *arg0, s32 *arg1) {
         temp_r3 = fn_8019F284(lbl_8056FFBC + 0x64, *arg1);
         flag = M2C_FIELD(arg0, s32 *, 0xAC) & 2;
         if (flag && temp_r3 != 0) {
-            M2C_FIELD(arg0, u32 *, 0xAC) &= ~2;
+            M2C_FIELD(arg0, s32 *, 0xAC) &= ~2;
             fn_801BE438((s32) arg0, temp_r3);
         } else {
             fn_8000ED4C((char *) (lbl_803BCA90 + 0x32), *arg1);
