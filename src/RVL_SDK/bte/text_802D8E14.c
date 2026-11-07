@@ -4489,13 +4489,13 @@ s32 fn_802E2BAC(u8 arg0, s32 arg1, s32 arg2) {
  u8 lap[6];
  u8 bytes[3];
  u8 flags=0;
+ u16 bits, value;
+ u8 low;
+ u8 lowBits, third;
+ u8 *features;
  void *p;
  void *command;
- u8 third, lowBits;
- u8 *features;
- u8 low;
  u32 enabled;
- u16 bits, value;
  if(arg0!=0 && arg0!=1U && arg0!=2U) return 5;
  if(lbl_804D8ED8[0x64e]<3U) return 12;
  if(!arg1) arg1=0x12;
@@ -9509,9 +9509,10 @@ M2C_FIELD(lbl_804DBB98,void (**)(u8,s32,s32,void*),0x340)(i,handle==M2C_FIELD(lb
 default:fn_802D5CB0((s32)buffer);break;
 }
 }
+#pragma global_optimizer on
 s32 fn_802F0D20(u8 dhandle, s32 trans_type, u8 param, s32 data, s32 report_id, s32 arg5) {
 #pragma dont_inline on
-#pragma global_optimizer reset
+
 extern u8 lbl_804DBB98[];
 void *fn_802D5BC0(s32);
 M2C_UNK fn_802D5CB0(s32);
@@ -9531,20 +9532,16 @@ if (p_hcon[0x11] & 0x20) {
 if (arg5) fn_802D5CB0(arg5);
 return 8;
 }
-switch (trans_type) {
-case 1:
-case 4:
-case 5:
-case 6:
-case 7:
-case 8:
-case 9:
-cid = M2C_FIELD(p_hcon, u16 *, 0x14); pool_id = 2; break;
-case 10:
-cid = M2C_FIELD(p_hcon, u16 *, 0x16); pool_id = 2; break;
-default:
+if (trans_type < 4) { if (trans_type == 1) goto control; goto invalid; }
+if (trans_type == 10) goto interrupt;
+if (trans_type >= 10) goto invalid;
+control:
+cid = M2C_FIELD(p_hcon, u16 *, 0x14); pool_id = 2; goto ready;
+interrupt:
+cid = M2C_FIELD(p_hcon, u16 *, 0x16); pool_id = 2; goto ready;
+invalid:
 return 5;
-}
+ready:
 if ((u32)trans_type == 9) use_data = 1;
 else if ((u32)trans_type == 4 && (param & 8)) use_data = 2;
 do {
@@ -9571,8 +9568,9 @@ data_size = bytes_copied = 1;
 }
 if (seg_req) {
 memcpy(p_out, (u8 *)arg5 + ((u16 *)arg5)[2] + 8, bytes_copied);
-((u16 *)arg5)[1] -= bytes_copied;
-((u16 *)arg5)[2] += bytes_copied;
+{u16 offset = ((u16 *)arg5)[2] + bytes_copied; u16 len = ((u16 *)arg5)[1] - bytes_copied;
+((u16 *)arg5)[2] = offset;
+((u16 *)arg5)[1] = len;}
 } else if (use_data == 1) {
 *(p_out + bytes_copied) = (u8)(data & 0xFF);
 } else if (use_data == 2) {
@@ -9591,7 +9589,6 @@ blank_datc = 1;
 } while (data_size != 0 || blank_datc);
 return 0;
 }
-
 #pragma global_optimizer reset
 
 #pragma scheduling 750
@@ -9878,14 +9875,11 @@ case 8: fn_802F2E8C(p,event,data); break; } }
 
 #pragma push
 #pragma dont_inline on
-#pragma global_optimizer off
-#pragma scheduling 7400
 void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
     void fn_802F6854(void *);
     void fn_802F5804(void *);
     void fn_802D8D90(void *, s16, s32);
     M2C_UNK fn_802D5CB0(s32);
-
     void fn_802F3518(void *, s32, u8);
     u8 *str = jumptable_8041DD80;
     void *hdr;
@@ -9953,7 +9947,6 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         break;
     }
 }
-#pragma pop
 
 #pragma global_optimizer off
 void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
