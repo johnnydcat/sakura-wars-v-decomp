@@ -92,6 +92,7 @@ s32 fn_8008F6C4(const void *arg0) {
     return -1;
 }
 
+#pragma pop
 void fn_8008F73C(s32 *arg0, const Variant *arg1) {
     M2C_UNK fn_803AC664(s32 *, const char *, ...);
     M2C_UNK fn_803ACA8C(s32 *);
