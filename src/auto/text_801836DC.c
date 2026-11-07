@@ -4779,6 +4779,11 @@ void fn_8018A8E0(void *arg0) {
     }
 }
 
+void fn_8018C00C(void *arg0) {
+ fn_801BE33C(arg0);
+ if (arg0) return;
+}
+
 void fn_8018C038(void *arg0) {
 extern void *lbl_8056FFC8;
 extern const f32 lbl_80573348, lbl_8057334C;
