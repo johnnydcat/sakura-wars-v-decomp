@@ -788,23 +788,9 @@ f32 fn_800909CC(void *arg0) {
 
 #pragma global_optimizer off
 void fn_80090B48(void *arg0, void *arg1) {
-u8 *p;
-void *str;
-s32 len;
-s8 *name;
 u16 flags;
-p = (u8 *)fn_803AF448(arg0);
-M2C_FIELD(p,s32 *,4)=1;
-M2C_FIELD(p,s32 *,0x10)=2;
-name = lbl_8056F40C;
-str=M2C_FIELD(p,void **,8);
-if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
-if(name && *name) {
-len=strlen((s32)name);
-if(!name || len<=0) str=NULL;
-else str=(void *)fn_803ACD98((s32 *)(p+8),(s32)name,len,0);
-M2C_FIELD(p,void **,8)=str;
-} else M2C_FIELD(p,void **,8)=NULL;
+u8 *p = (u8 *)fn_803AF448(arg0);
+SetString90B48(p,lbl_8056F40C);
 PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0x9C));
 PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0xA0));
 PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0xA4));
@@ -821,7 +807,7 @@ PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xDC));
 PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xE4));
 PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xE8));
 PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0x94));
-flags = M2C_FIELD(arg1,s32 *,0xF0);
+flags=M2C_FIELD(arg1,s32 *,0xF0);
 PushIntArg80078F1C(p,flags);
 }
 #pragma global_optimizer reset
