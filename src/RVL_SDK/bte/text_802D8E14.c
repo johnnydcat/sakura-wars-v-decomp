@@ -1871,6 +1871,7 @@ void fn_802DBF14(void) {
 }
 
 #pragma global_optimizer on
+static inline void fn_802DBF2C_stop(u8 *e) { fn_802D92FC((s32)e + 0x98); e[0xB6] = 0; }
 void fn_802DBF2C(u8 arg0,u8 arg1,u8 arg2,void *arg3) {
 extern u8 *lbl_8056F6BC; extern u8 lbl_8041AB58[];
 s32 fn_802E2138(u16*); s32 fn_802DF548(void*,u16*); void fn_802DC2AC(s32,s32);
@@ -6665,8 +6666,9 @@ reject=1;
 } else {
 memcpy(base+0x27b4,arg0,6);
 memcpy(base+0x27ba,device+0x22,3);
-M2C_FIELD(base,u32*,0x194c)=(u32)fn_802E8700;
-fn_802D8D90(base+0x193c,(s16)0x16,0x3c);
+p=(u8*)fn_802E8700;
+M2C_FIELD(base,u8**,0x194c)=p;
+fn_802D8D90(base+0x193c,0x16,0x3c);
 ((void(*)(void*,void*,void*))M2C_FIELD(base,void**,0x1910))(arg0,device+0x22,device+0x35);
 }
 } else reject=1;
@@ -16413,7 +16415,7 @@ p=arg0+1; *out=0; type=*arg0 >> 3; size=*arg0&7; if (type!=6) return 0;
 switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; default: return 0; }
 if(len>=limit)return 0; end=p+len;
 while(p<end) { type=*p >> 3; size=*p++&7; if(type!=3)return 0; switch (size) { case 1: entry_len=2; break; case 2: entry_len=4; break; case 4: entry_len=16; break; case 5: entry_len=*p++; break; case 6: entry_len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: entry_len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; default: return 0; }
-if(entry_len==2 || entry_len==4 || entry_len==16) { *(u16 *)((u8 *)out+*out*18+2)=entry_len; for(i=0;i<(int)entry_len;++i) { ((u8 *)out)[*out*18+i+4] = *p++; } ++*out; } else return 0;
+if(entry_len==2 || entry_len==4 || entry_len==16) { *(u16 *)((u8 *)out+*out*18+2)=entry_len; for(i=0;i<(int)entry_len;++i) { ((u8 *)out+*out*18)[i+4] = *p++; } ++*out; } else return 0;
 if((u16)*out>=16)return 0;
 }
 if(p!=end)return 0; return p;
