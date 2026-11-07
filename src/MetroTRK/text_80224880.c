@@ -775,19 +775,20 @@ M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
 }
 #pragma opt_common_subs reset
 s32 fn_8022502C(s32 *arg0, s32 arg1, s32 arg2) {
-    u8 *addr;
+    u32 addr;
     u8 value;
     u32 count;
+
     value = arg1;
-    addr = (u8 *) arg0;
+    addr = (u32) arg0;
     count = arg2;
     while (count != 0) {
         u32 mask;
         u32 base;
         u32 offset;
         u32 val;
-        base = (u32)addr & ~3;
-        offset = (u32)addr - base;
+        base = addr & ~3;
+        offset = addr - base;
         mask = 0xFF << ((3 - offset) * 8);
         val = (u32) value << ((3 - offset) * 8);
         *(u32 *) base = (*(u32 *) base & ~mask) | (mask & val);
@@ -2683,10 +2684,12 @@ static inline s32 *fn_802298A0p(s32 arg0) {
     return (s32 *) (u32) fn_802298A0(arg0);
 }
 
+#pragma global_optimizer off
 s32 fn_80228D9C(s32 arg0) {
     s32 fn_802298A0(s32);
     void fn_802298A8(s32 *, s32 *);
     extern u8 gTRKCPUState[1072];
+    u32 *state;
     s32 reply[0x100];
     s32 header[0x10];
     s32 value;
@@ -2694,10 +2697,9 @@ s32 fn_80228D9C(s32 arg0) {
     s32 threadIndex;
     s32 size2;
     s32 size;
-    s32 i;
-    register u32 *state;
     s32 err;
     s32 reg;
+    s32 i;
 
     fn_8022502C(header, 0, 0x40);
     state = (u32 *) gTRKCPUState;
@@ -2743,7 +2745,7 @@ s32 fn_80228D9C(s32 arg0) {
     }
     return err;
 }
-
+#pragma global_optimizer reset
 void fn_80228F9C(s32 arg0) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80226C50(s32, s32 *, M2C_UNK);
@@ -2933,6 +2935,7 @@ void fn_8022963C(f64 *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer off
 s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
     extern const u32 lbl_803CA740[10];
@@ -2973,6 +2976,7 @@ s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     }
     return result;
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
