@@ -909,13 +909,6 @@ extern "C" s32 fn_801CC084(s32);
 extern "C" s32 fn_801CC6C0(s32);
 extern "C" s32 fn_801CC724(s32);
 extern "C" void fn_8039E270(void *, s32);
-static inline void SetNodeMtxRot(QuatA040 *n, f32 *mtx, QuatA040 *rot) {
-    QuatA040 *d;
-    fn_8039E270(&n[1], (s32)mtx);
-    M2C_FIELD(n, s32 *, 0x90) = 1;
-    d = (QuatA040 *)((u8 *)n + 0x94);
-    { f32 w, z, y, x; z = rot->z; y = rot->y; x = rot->x; w = rot->w; d->w = w; d->x = x; d->y = y; d->z = z; }
-}
 extern "C" M2C_UNK fn_8039E28C(void *);
 extern "C" M2C_UNK fn_8039E338(void *, void *, void *);
 extern "C" M2C_UNK fn_8039E3D0(void *, void *, void *);
