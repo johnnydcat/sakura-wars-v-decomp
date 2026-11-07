@@ -3621,7 +3621,7 @@ u8 *fn_8039B1D8(u8 *);
 void fn_8039AFEC(u8 *,s32);
 void fn_80382D68(s32,s32);
 u8 *chunk,*data;
-s32 i,j,k,sz,off,half;
+s32 i,j,off,half;
 u64 input,output;
 u32 w0;
 f32 f;
@@ -3656,11 +3656,8 @@ h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**
 for(i=0,off=0;i<M2C_FIELD(data,s16*,6);i++,off+=16) {
 u8 *p=M2C_FIELD(data,u8**,24)+off;
 h3=M2C_FIELD(p,s16*,0); M2C_FIELD(p,s16*,0)=__lhbrx(&h3,0);
-for(j=0;j<14;j++) {
-u8 *q=p+2+j;
-sz=1;
-for(k=0;k<sz/2;k++) { u8 t=q[k]; q[k]=q[sz-1-k]; q[sz-1-k]=t; }
-}
+j=0;
+do { p[j+2]=p[j+2]; j++; } while(j<14);
 }
 *(void**)arg0=data; M2C_FIELD(arg0,void**,4)=arg1;
 return 1;
@@ -5973,6 +5970,7 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4);
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(4)
+#pragma auto_inline off
 s32 fn_80392E38(u8 *arg0) {
     M2C_UNK memcpy();
     void DCFlushRange(void *, u32);
@@ -8799,6 +8797,7 @@ void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32
     s32 base28;
     u32 j, i, m;
     u32 n;
+    u32 lo;
 
     rowBase = 0;
     for (y = 0; y < height; y += 0x80) {
@@ -8814,12 +8813,14 @@ void fn_80398960(s32 arg0, u8 *src, u32 width, u32 height, void (*plot)(s32, s32
                         for (m = 0; m < 0x80; m += 0x10, base28 += width * 16) {
                             if (!flip) {
                                 for (n = 0; n < 0x40; n += 2, src++) {
-                                    plot(arg0, base28 + lbl_803DB6F0[n], src[0] & 0xF);
+                                    lo = src[0] & 0xF;
+                                    plot(arg0, base28 + lbl_803DB6F0[n], lo);
                                     plot(arg0, lbl_803DB6F0[n + 1] + (base28 + width * 2), (src[0] >> 4) & 0xF);
                                 }
                             } else {
                                 for (n = 0; n < 0x40; n += 2, src++) {
-                                    plot(arg0, base28 + lbl_803DB6F0[n + 1], src[0] & 0xF);
+                                    lo = src[0] & 0xF;
+                                    plot(arg0, base28 + lbl_803DB6F0[n + 1], lo);
                                     plot(arg0, lbl_803DB6F0[n] + (base28 + width * 2), (src[0] >> 4) & 0xF);
                                 }
                             }
@@ -12384,7 +12385,8 @@ void fn_803A0234(const s32 *arg0, s32 arg1, s32 arg2) {
 
     rmode = fn_8039C840();
     M2C_FIELD(lbl_8056EAF0, s32 *, 0x14) = arg1;
-    addr = arg1 + M2C_FIELD(lbl_8056EAF0, s32 *, 0xC);
+    addr = M2C_FIELD(lbl_8056EAF0, s32 *, 0xC);
+    addr += arg1;
     size = ((M2C_FIELD(rmode, u16 *, 4) + 15) & 0xFFF0) * M2C_FIELD(rmode, u16 *, 8) * sizeof(u16);
     M2C_FIELD(lbl_8056EAF0, s32 *, 0) = addr;
     M2C_FIELD(lbl_8056EAF0, s32 *, 0x18) = arg2;
@@ -12412,8 +12414,8 @@ void fn_803A0234(const s32 *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(lbl_8056EAF0, s32 *, 0x2C) = 0;
     }
     g = (s32 *)lbl_8056EAF0;
-    g[13] = addr + 0x3000;
     g[12] = addr;
+    g[13] = g[12] + 0x3000;
     g[14] = addr + 0x6000;
     g[15] = addr + 0x6400;
     g[7] = addr + 0x7400;
@@ -19531,7 +19533,6 @@ s32 fn_803AE4B4(void *arg0, void *arg1) {
     s32 *slot;
     s32 hash;
     s32 *p;
-    s32 *iter;
 #define str ((const char *)arg1)
 
     if (str[0] == 0) {
@@ -19564,9 +19565,8 @@ s32 fn_803AE4B4(void *arg0, void *arg1) {
     }
     {
         u8 *empty = lbl_8056FC10;
-        iter=node;
-        while (p = (s32 *)iter[0], StrNodeDifferent(p ? (u8 *)p + 0xC : empty, (s32)str)) {
-            if (iter[1] == 0) {
+        while (p = (s32 *)node[0], StrNodeDifferent(p ? (u8 *)p + 0xC : empty, (s32)str)) {
+            if (node[1] == 0) {
                 s32 *nn = fn_8000D760(0xC);
                 if (nn != NULL) {
                     s32 idx = M2C_FIELD(arg0, s32 *, 8);
@@ -19584,14 +19584,14 @@ s32 fn_803AE4B4(void *arg0, void *arg1) {
                     nn[1] = 0;
                     nn[2] = idx;
                 }
-                iter[1] = (s32)nn;
+                node[1] = (s32)nn;
                 return ++M2C_FIELD(arg0, s32 *, 8) - 1;
             }
-            iter = (s32 *)iter[1];
+            node = (s32 *)node[1];
         }
     }
 #undef str
-    return iter[2];
+    return node[2];
 }
 #pragma use_lmw_stmw reset
 
