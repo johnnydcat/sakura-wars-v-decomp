@@ -133,6 +133,14 @@ static inline u32 *group_list_n(void *mgr, s32 id, u32 count) {
     if (e) return e->list;
     return NULL;
 }
+static inline s32 group_index_known(void *mgr, s32 id, u32 value) {
+ u32 groups=M2C_FIELD(mgr,u32*,0xB7C);
+ u32 n=group_count_n(mgr,id,groups);
+ u32 *list=group_list_n(mgr,id,groups);
+ u32 i;
+ for(i=0;i<n;i++,list++) { if(value==*list) return i; }
+ return -1;
+}
 static inline u32 group_count(void *mgr, s32 id) {
     GroupEntry *e = group_find(mgr, id);
     if (e != NULL) return e->count;
@@ -515,7 +523,7 @@ s32 fn_8019F184(void); void fn_801A1818(s32,s32,s32,s32,f32);
 s32 prev,next; s32 id; s32 removed,enabled; u32 count;
 s32 ret; void *mgr,*p; GroupEntry *entry;
 id=M2C_FIELD(lbl_8056FF68,s32*,0xC);
-entry=group_find(M2C_FIELD(lbl_8056FFBC,void**,0x50),id);
+entry=group_find_w(0,M2C_FIELD(lbl_8056FFBC,void**,0x50),id);
 removed=0;enabled=1;
 if(M2C_FIELD(arg0,void**,0x194)) {
 if(fn_8019F8C0((u8*)arg0+0x34)==4 && M2C_FIELD(lbl_8056FF68,s32*,0x248)==0)enabled=0;
