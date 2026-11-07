@@ -253,7 +253,7 @@ static inline u16 ConvertKana_BAA9C(u8 c) {
  if(!IsKana_BAA9C(c))return 0;
  offset=(c-0xA0)*2;
  base=lbl_8056F4A8;
- hi=base[offset];lo=base[offset+1];
+ hi=base[offset];base+=offset;lo=base[1];
  return ((u16)hi<<8)|lo;
 }
 static inline s32 CharType_BB44C(u8 c) { s32 t; s32 l; if (IsHalfChar_BB44C(c)) { t = 0; } else { l = IsLeadByte_BB44C(c); t = 3; if (l) t = 1; } return t; }
@@ -12074,6 +12074,7 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
     return 1;
 }
 
+#pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
@@ -35632,8 +35633,9 @@ void fn_800EEAD8(void *arg0) {
     extern const f32 lbl_80572358, lbl_8057235C, lbl_80572360, lbl_80572364, lbl_80572368;
     extern const s32 lbl_803BC088[][2];
     void *obj;
+    s32 i;
     u8 *p;
-    s32 i, k, idx;
+    s32 k, idx;
     s32 sp10, spC, sp8;
     f32 old, t1, t2, dt;
 
