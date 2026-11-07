@@ -43668,7 +43668,7 @@ void fn_801443AC(void *arg0) {
  s32 fn_8000D760(s32); void *fn_8037D1B4(void *,void *,s32,s32);
  s32 fn_801BFF68(s32,s32); void fn_80144038(void *);
  void fn_8014549C(void *,void *,s16 *,s16 *); M2C_UNK fn_801C8D28(void *);
- void fn_801428B4(void *,s16 *,s16 *,void *);
+ 
  s32 fn_801453A0(void *,s16,s16,s8,s32,s16,s32);
  void fn_80144624(void *,void *);
  extern s32 lbl_8056FFBC;
