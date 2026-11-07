@@ -27680,7 +27680,6 @@ M2C_UNK fn_800160A8(s32);
 extern char lbl_803BA620[];
 extern const f32 lbl_805720E4,lbl_805720E8,lbl_805720EC,lbl_805720F0,lbl_805720F4,lbl_805720F8,lbl_805720FC,lbl_80572100;
 extern Vec12 lbl_803ED808,lbl_803ED814;
-extern const Triple lbl_803C9750;
 struct St { u8 pad[0x34]; Triple pos; u8 pad2[0x4C-0x40]; s32 state; };
 void *p;
 switch(M2C_FIELD(arg0,s32*,0x4C)) {
