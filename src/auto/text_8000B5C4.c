@@ -7885,7 +7885,9 @@ s32 fn_800171F8(s32 arg0) {
     return 0;
 }
 
-s32 fn_80016F70(void *arg0) {
+#pragma push
+#pragma cplusplus on
+extern "C" s32 fn_80016F70(void *arg0) {
     void fn_80017C04(void);
     void fn_80017370(void);
     s32 fn_8000F2F4(s32);
@@ -7912,6 +7914,7 @@ s32 fn_80016F70(void *arg0) {
     M2C_FIELD(obj, f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
+#pragma pop
 
 s32 fn_80017038(void *arg0) {
     s32 fn_80017BB0(void);
