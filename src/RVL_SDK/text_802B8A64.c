@@ -5506,7 +5506,7 @@ WpadIRCalibrationPoint points[4];
 f32 x[4],y[4],angles[4],nominal[4];
 s16 dx[4],dy[4];
 u8 *msg=(u8*)lbl_804178C0;
-f32 *cal=lbl_804AA400;
+ f32 *cal=(f32*)lbl_804AA400;
 s32 channelOffset=arg0*4;
 u8 *state,*data,*block;u8 i,k;
 s32 sum,j,start;
