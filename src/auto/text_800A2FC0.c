@@ -36366,15 +36366,3 @@ void fn_800CFB4C(void *arg0) {
         break;
     }
 }
-static inline void SetVtx_800AC6A4(void *v, f32 x, f32 y, f32 z, f32 u, f32 t, u32 c) {
-    M2C_FIELD(v, f32 *, 0) = x;
-    M2C_FIELD(v, f32 *, 4) = y;
-    M2C_FIELD(v, f32 *, 8) = z;
-    M2C_FIELD(v, f32 *, 0xC) = u;
-    M2C_FIELD(v, f32 *, 0x10) = t;
-    M2C_FIELD(v, u32 *, 0x14) = c;
-}
-static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
-    p[0] = x;
-    p[1] = y;
-}
