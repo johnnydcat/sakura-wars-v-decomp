@@ -19,12 +19,16 @@ extern f32 lbl_805743DC, lbl_805743F0, lbl_80574460, lbl_80574464, lbl_80574468,
 static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&0xFF0000)|(x<<24)); }
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
 typedef union { f64 d; u32 words[2]; } FloatBits3848;
-static inline f32 UnsignedFloat3848(u32 value, f64 magic) {
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 UnsignedFloat3848(u32 value) {
     FloatBits3848 bits;
     bits.words[0] = 0x43300000;
     bits.words[1] = value;
-    return (f32)(bits.d - magic);
+    return (f32)(bits.d - lbl_80574458);
 }
+#pragma pop
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
@@ -2260,8 +2264,8 @@ extern f32 lbl_80574408;
     f32 sp8;
     f32 temp_f30, temp_f31, temp_f28, temp_f27, temp_f26, temp_f25, temp_f24, temp_f23, temp_f22, temp_f21, temp_f20;
     f32 temp_f0;
-    f32 temp_f19;
     f32 temp_f18;
+    f32 temp_f19;
     f32 temp_f17;
     f32 temp_f16;
     f32 temp_f1;
@@ -2577,6 +2581,8 @@ void fn_801F3280(u32 arg0, s32 arg1) {
     }
 }
 
+#pragma push
+#pragma opt_loop_invariants off
 void fn_801F32E8(void *arg0, s32 arg1) {
     void *fn_8000D760(s32);
     s32 fn_800BE474(s32, s32);
@@ -2602,7 +2608,7 @@ void fn_801F32E8(void *arg0, s32 arg1) {
     idx = M2C_FIELD(arg0, s32 *, 0x1B8) * 2 + 1;
     switch (mode) {
     case 1: {
-        f32 x, z;
+        f32 z, x;
         M2C_FIELD(arg0, s32 *, 0x1C4) = 2;
         obj = fn_8000D760(0x98);
         if (obj != NULL) obj = fn_8035F4FC(obj, fn_800BE474(arg1, idx));
@@ -2687,6 +2693,7 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         break;
     }
 }
+#pragma pop
 
 void fn_801F37E4(void *arg0) {
     s32 fn_801E7A80(s32);
