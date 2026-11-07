@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+M2C_UNK fn_803A1010();
 typedef struct Vec80036E70 { f32 x,y,z,w; } Vec80036E70;
 extern f32 lbl_803B7B68[];
 void fn_8003C680(void*,void*,f32);
@@ -20925,6 +20926,9 @@ done:
 #pragma global_optimizer on
 #pragma dont_inline off
 #pragma global_optimizer on
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma opt_common_subs off
 void fn_80035C10(void *arg0, s32 arg1) {
     void fn_80035290(void *);
     void fn_8003649C(void *);
@@ -21041,6 +21045,9 @@ void fn_80035C10(void *arg0, s32 arg1) {
 #undef SW
 #undef SF
 }
+#pragma dont_inline reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma dont_inline reset
 #pragma global_optimizer reset
 #pragma dont_inline reset
