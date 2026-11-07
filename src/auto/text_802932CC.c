@@ -16,7 +16,6 @@ inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 #pragma cplusplus reset
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
-typedef struct { f32 m[16]; } Mat4x4_80293720;
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
 if(v>lbl_80574FB4) return lbl_80574FB4;
