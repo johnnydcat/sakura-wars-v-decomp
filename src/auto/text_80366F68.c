@@ -10080,14 +10080,6 @@ void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg
 }
 
 #pragma opt_common_subs off
-extern const f32 lbl_805757B0, lbl_805757BC;
-static inline s32 BadAxis80379434(f32 absA, f32 b, f32 a, f32 absB) {
-    if (absA < lbl_805757BC) {
-        if (lbl_805757B0 != b) return 1;
-        if (lbl_805757B0 != a && absB < lbl_805757BC) return 1;
-    }
-    return 0;
-}
 s32 fn_80379434(s32 arg0, s32 arg1) {
     f32 fn_8039DF18(f32);
     extern const f32 lbl_805757B0, lbl_805757BC;
