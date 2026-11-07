@@ -14848,13 +14848,6 @@ return status;
 }
 
 #pragma global_optimizer on
-static inline void SdpCopyStr_802FE030(u8 *dst, u8 *src, s32 len) {
-    s32 i;
-    for (i = 0; i < len; i++) {
-        dst[i] = *src++;
-    }
-}
-
 u16 fn_802FE030(void *arg0, s32 *arg1) {
 u8 *fn_802FE718(u32);
 u8 *fn_802FE774(u8*,u16,u16);
