@@ -690,6 +690,7 @@ static inline s32 Actor_v20(void *p) { return ((ActorVt *)p)->v20(); }
 static inline void Actor_v19(void *p) { ((ActorVt *)p)->v19(); } }
 extern "C" { static inline void Actor_v18(void *p, s32 arg) { ((ActorVt *) p)->v18(arg); } }
 extern "C" { static inline s32 Actor_v39(void *p) { return ((ActorVt *) p)->v39(); } }
+extern "C" { static inline s32 Actor_v36(void *p) { return ((ActorVt *) p)->v36(); } }
 
 extern "C" { static inline void Actor_SetRotFrom(void *actor, const void *src) {
     M2C_FIELD(actor, f32 *, 0xBC) = M2C_FIELD(src, f32 *, 0);
