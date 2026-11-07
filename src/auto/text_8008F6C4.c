@@ -70,6 +70,8 @@ static inline void String_Release(s32 *str) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 s32 fn_8008F6C4(const void *arg0) {
     typedef struct Entry {
         u8 c;
@@ -401,16 +403,14 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                 if (s != NULL && *s != 0) {
                     len = strlen((s32) s);
                     cur = *arg0;
-                    if (s == NULL) goto skip1;
-                    if (len > 0) goto body1;
-                    goto skip1;
-                body1:
-                    if (cur == 0) {
-                        cur = fn_803ACD98(arg0, (s32) s, len, 0);
+                    if (s == NULL || len <= 0) {
                     } else {
-                        cur = fn_803ACF1C(arg0, cur, s);
+                        if (cur == 0) {
+                            cur = fn_803ACD98(arg0, (s32) s, len, 0);
+                        } else {
+                            cur = ((s32 (*)(s32 *, s32, const char *, s32))fn_803ACF1C)(arg0, cur, s, len);
+                        }
                     }
-                skip1:
                     *arg0 = cur;
                 }
             } else if (fn_80090750(&it, (s32) lbl_8056F3E8)) {
@@ -418,11 +418,12 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                 if (s != NULL && *s != 0) {
                     len = strlen((s32) s);
                     cur = *arg0;
-                    if (s != NULL && len > 0) {
+                    if (s == NULL || len <= 0) {
+                    } else {
                         if (cur == 0) {
                             cur = fn_803ACD98(arg0, (s32) s, len, 0);
                         } else {
-                            cur = fn_803ACF1C(arg0, cur, s);
+                            cur = ((s32 (*)(s32 *, s32, const char *, s32))fn_803ACF1C)(arg0, cur, s, len);
                         }
                     }
                     *arg0 = cur;
@@ -480,11 +481,12 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                         } else {
                             s = lbl_8056FC10;
                         }
-                        if (s != NULL && len > 0) {
+                        if (s == NULL || len <= 0) {
+                    } else {
                             if (cur == 0) {
                                 cur = fn_803ACD98(arg0, (s32) s, len, 0);
                             } else {
-                                cur = fn_803ACF1C(arg0, cur, s);
+                                cur = ((s32 (*)(s32 *, s32, const char *, s32))fn_803ACF1C)(arg0, cur, s, len);
                             }
                         }
                         *arg0 = cur;
@@ -522,11 +524,12 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                 if (s != NULL && *s != 0) {
                     len = strlen((s32) s);
                     cur = *arg0;
-                    if (s != NULL && len > 0) {
+                    if (s == NULL || len <= 0) {
+                    } else {
                         if (cur == 0) {
                             cur = fn_803ACD98(arg0, (s32) s, len, 0);
                         } else {
-                            cur = fn_803ACF1C(arg0, cur, s);
+                            cur = ((s32 (*)(s32 *, s32, const char *, s32))fn_803ACF1C)(arg0, cur, s, len);
                         }
                     }
                     *arg0 = cur;
@@ -537,11 +540,12 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
                     s = (const char *) &it.ch;
                     len = strlen((s32) s);
                     cur = *arg0;
-                    if (s != NULL && len > 0) {
+                    if (s == NULL || len <= 0) {
+                    } else {
                         if (cur == 0) {
                             cur = fn_803ACD98(arg0, (s32) s, len, 0);
                         } else {
-                            cur = fn_803ACF1C(arg0, cur, s);
+                            cur = ((s32 (*)(s32 *, s32, const char *, s32))fn_803ACF1C)(arg0, cur, s, len);
                         }
                     }
                     *arg0 = cur;
@@ -552,6 +556,7 @@ void fn_8009008C(s32 *arg0, s32 arg1, s32 arg2) {
     }
     fn_803AD01C(&it, 0);
 }
+#pragma use_lmw_stmw reset
 #pragma pop
 
 #pragma push
