@@ -12093,6 +12093,13 @@ M2C_FIELD(arg0,s32*,0x4F8)=0;
 }
 }
 
+#pragma push
+#pragma dont_inline off
+static inline void AddCounter8010351C(s32 mask) {
+extern s32 lbl_8056FF6C; extern void *lbl_8056FF68;
+if(lbl_8056FF6C==0) { s32 sum=mask+M2C_FIELD(lbl_8056FF68,s32*,0x24C); if(lbl_8056FF6C==0)M2C_FIELD(lbl_8056FF68,s32*,0x24C)=sum; }
+}
+#pragma pop
 void fn_8010351C(void *arg0, s32 arg1) {
     M2C_UNK fn_801BC2B8(void *, s32);
     s32 fn_8019F284(s32, s32);
