@@ -4850,7 +4850,7 @@ s32 fn_802E3890(s32 arg0) {
  return 0;
 }
 
-static void fn_802E3960_ResetLinks(void) {
+static inline void fn_802E3960_ResetLinks(void) {
  extern u8 lbl_804D8ED8[];
  M2C_UNK fn_802D5CB0(s32);
  u8 *cb=lbl_804D8ED8;
@@ -10743,7 +10743,6 @@ void fn_802F3C40(u16 arg0, void *arg1) {
  u16 quota;
  s32 active=0;
  u16 n;
- s32 lower;
  u8 *base=lbl_804DBFA0;
  s32 count=M2C_FIELD(base,u16*,0x7B8);
  if(count) {
@@ -10758,10 +10757,9 @@ void fn_802F3C40(u16 arg0, void *arg1) {
  if(!active || p[0x5A]==1) {
  M2C_FIELD(p,u16*,0x34)=quota; M2C_FIELD(p,u16*,0x36)=quota;
  } else {M2C_FIELD(p,u16*,0x34)=3; M2C_FIELD(p,u16*,0x36)=3;}
- n=M2C_FIELD(p,u16*,0x34)*120/100;
- lower=n>3 ? n-3 : 0;
- M2C_FIELD(p,u16*,0x3A)=n;
- M2C_FIELD(p,u16*,0x3C)=lower;
+ M2C_FIELD(p,u16*,0x3A)=M2C_FIELD(p,u16*,0x34)*120/100;
+ n=M2C_FIELD(p,u16*,0x3A);
+ M2C_FIELD(p,u16*,0x3C)=n>3 ? n-3 : 0;
  M2C_FIELD(p,u16*,0x3E)=n+2;
  if(lbl_804DBFA0[0]>=5) fn_802D8840((void*)0x80004,lbl_8041E768,(u16)i,p[0x5A],M2C_FIELD(p,u16*,0x36),M2C_FIELD(p,u16*,0x3A),M2C_FIELD(p,u16*,0x3C),M2C_FIELD(p,u16*,0x3E));
  }
