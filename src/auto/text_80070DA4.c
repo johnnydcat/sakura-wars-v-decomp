@@ -291,6 +291,7 @@ void fn_800712C0(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline on
+#pragma opt_common_subs off
 s32 fn_80071328(void *arg0, u32 *arg1) {
     extern char *lbl_8056FC10;
     M2C_UNK fn_8037EDD0(void *, void *, s32);
@@ -328,7 +329,7 @@ s32 fn_80071328(void *arg0, u32 *arg1) {
     hdr[3] = off;
     tbl = (s32 *)(ent + n);
     off += hdr[1] * 4;
-    for (j = 0; j < hdr[1]; j++) {
+    for (j = 0; (short)j < hdr[1]; j++) {
         *tbl = off;
         len = M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(M2C_FIELD(arg0, u8 ***, 0xA4)[j], s32 *, 4) : 0;
         src = M2C_FIELD(arg0, u8 ***, 0xA4)[j] != NULL ? M2C_FIELD(arg0, u8 ***, 0xA4)[j] + 0xC : (u8 *)lbl_8056FC10;
