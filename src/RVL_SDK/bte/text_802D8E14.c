@@ -1905,7 +1905,7 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  BteLinkOptions options; u8 mode1,mode2;
  s32 off,off2,timerOffset; u8 i,j;
  u8 selected=0; u16 delay=0; u8 excluded=0; u8 *entry=0; u32 allowed=0; s32 candidates=0;
-  u8 a,b; u8 *q; u8 key7,key8; u8 count; u8 *map,*p; u8 k; u8 *table,*timer,*mode; u8 timerIndex;
+  u8 a; u8 *q; u8 key7,key8; u8 b; u8 count; u8 *map,*p; u8 k; u8 *table,*timer,*mode; u8 timerIndex;
  if(lbl_804D8B74[0x4D]) {
  for(i=0;i<lbl_804D8B74[0x4D];i++) {
  off=i*11;
@@ -8822,7 +8822,7 @@ void fn_802EE2D8(void) {
 }
 
 s32 fn_802EE324(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    SdpInitResult fn_802FD69C(void *, s32, s32, void *, s32, s32);
+    SdpInitResult fn_802FD69C(void *, s32, SdpInitCount, void *, SdpInitCount, s32);
     s32 fn_802FDA14(void *, s32, s32);
     void fn_802EE3EC(s32);
     extern u8 lbl_804DBB98[];
