@@ -10,6 +10,10 @@ static inline void BteBuildCommandC364(u8 *p, u16 value) {
     p[11]=value; p[12]=value>>8;
 }
 
+static inline void BteHidOpenDoneEFF78(u8 *tbl, u8 idx) {
+    tbl[idx*0x34+0xa]=1;
+    (*(void (**)(u32,u32,u32,u32))(tbl+0x340))(idx,0,0,0);
+}
 
 extern u8 lbl_8041F7A8[],lbl_8056F730[7],lbl_8056F738[7];
 s32 fn_802F1B90(const void*,u16);
@@ -11024,7 +11028,7 @@ void fn_802F442C(void *arg0) {
  void *link=0;
  u32 word=p[8]+(p[9]<<8);
  u32 handle=word&0xFFF;
- u16 type,len,param;
+ u16 type,len,param,offset;
  u16 psm, channel;
  if(((word>>12)&3)!=2U) {
   if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,str+0,(word>>12)&3);
@@ -11045,8 +11049,9 @@ void fn_802F442C(void *arg0) {
   fn_802D5CB0((s32)arg0);
   return;
  }
+ offset=M2C_FIELD(arg0,u16*,4);
  len=p[0xa]+(p[0xb]<<8);
- M2C_FIELD(arg0,u16*,4)+=4;
+ M2C_FIELD(arg0,u16*,4)=offset+4;
  type=p[0xe]+(p[0xf]<<8);
  param=p[0xc]+(p[0xd]<<8);
  if(type>2U) {
@@ -11076,8 +11081,9 @@ void fn_802F442C(void *arg0) {
   return;
  }
  if(type==2U) {
+  offset=M2C_FIELD(arg0,u16*,4);
   channel=p[0x10]+(p[0x11]<<8);
-  M2C_FIELD(arg0,u16*,4)+=2;
+  M2C_FIELD(arg0,u16*,4)=offset+2;
   M2C_FIELD(arg0,u16*,2)=(u16)(len-4)-2;
   if(lbl_804DBFA0[0]>=5U) fn_802D87A0((void*)0x80004,str+0xe0,channel);
   fn_802D5CB0((s32)arg0);
@@ -16681,9 +16687,10 @@ void fn_802E77F0(u16 handle, u32 status)
 {
     void *fn_802E0E18(void *); u8 fn_802E8B20(void *); s32 fn_802ED2AC(u8); s32 fn_802ECD38(u8);
     extern u8 lbl_8041C84C[]; extern u8 lbl_8041C53C[];
+    typedef struct { u8 pad0[0x20]; u8 id; u8 pad1[0x197C - 0x21]; u8 pending; } Ctl;
     u8 *dev;
     u8 *dev2;
-    s32 saved;
+    u8 saved;
     u8 old;
     u8 res;
 
@@ -16696,9 +16703,9 @@ void fn_802E77F0(u16 handle, u32 status)
             fn_802D87A0((void *)0xD0004, lbl_8041C53C, lbl_804D8ED8[0x1978] == 3);
         fn_802ED2AC(lbl_804D8ED8[0x1978] == 3);
     }
-    if (lbl_804D8ED8[0x197C]) {
-        lbl_804D8ED8[0x197C] = 0;
-        fn_802ECD38(lbl_804D8ED8[0x20]);
+    if (((Ctl *)lbl_804D8ED8)->pending) {
+        ((Ctl *)lbl_804D8ED8)->pending = 0;
+        fn_802ECD38(((Ctl *)lbl_804D8ED8)->id);
     }
     if (dev && (dev[0x81] & 0x40) && !lbl_804D8ED8[0x197D]) {
         dev[0x81] &= ~0x50;
