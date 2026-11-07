@@ -5289,12 +5289,11 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
     extern const f32 lbl_80575984;
     extern const f32 lbl_80575988;
     extern const f32 lbl_805759A8;
+    f32 out[3];
     f32 spC;
     f32 sp8;
     f32 temp_f0;
-    f32 temp_f0_2;
     f32 temp_f12;
-    f32 temp_f1_4;
     f32 temp_f27;
     f32 temp_f28;
     f32 temp_f29;
@@ -5305,7 +5304,6 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
     f32 temp_f30_2;
     f32 temp_f3;
     f32 temp_f5;
-    f32 temp_f5_2;
     f32 temp_f6;
     f32 temp_f7;
     f32 temp_f8;
@@ -5326,7 +5324,6 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
     }
     temp_r3 = M2C_FIELD(arg3, s32 *, 0x5C);
     if ((temp_r3 != 0) || (M2C_FIELD(arg4, s32 *, 0x88) != 0)) {
-        struct { f32 x, y, z; } out;
         fn_8039E040(&spC, &sp8, (s32) (farg0 * (f32) temp_r3));
         if (M2C_FIELD(arg4, s32 *, 0x88) != 0) {
             temp_f3 = M2C_FIELD(arg3, f32 *, 0x50);
@@ -5345,15 +5342,12 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
         temp_f27 = temp_f0 * temp_f29;
         temp_f7 = *arg0;
         temp_f6 = *arg2;
-        temp_f5_2 = (temp_f6 * ((spC * temp_f12) + (temp_f5 * temp_f29))) + ((temp_f7 * ((temp_f5 * temp_f30_2) + sp8)) + (temp_f8 * ((temp_f9 * temp_f29) + (temp_f5 * temp_f12))));
-        temp_f1_4 = (temp_f6 * ((temp_f9 * temp_f30_2) + (temp_f28 * temp_f29))) + ((temp_f8 * ((temp_f28 * temp_f12) + sp8)) + (temp_f7 * ((spC * temp_f29) + (temp_f28 * temp_f30_2))));
-        temp_f0_2 = (temp_f6 * ((temp_f27 * temp_f29) + sp8)) + ((temp_f7 * ((temp_f9 * temp_f12) + (temp_f27 * temp_f30_2))) + (temp_f8 * ((spC * temp_f30_2) + (temp_f27 * temp_f12))));
-        *arg0 = temp_f5_2;
-        out.x = temp_f5_2;
-        *arg1 = temp_f1_4;
-        out.y = temp_f1_4;
-        out.z = temp_f0_2;
-        *arg2 = temp_f0_2;
+        out[0] = (temp_f6 * ((spC * temp_f12) + (temp_f5 * temp_f29))) + ((temp_f7 * ((temp_f5 * temp_f30_2) + sp8)) + (temp_f8 * ((temp_f9 * temp_f29) + (temp_f5 * temp_f12))));
+        out[1] = (temp_f6 * ((temp_f9 * temp_f30_2) + (temp_f28 * temp_f29))) + ((temp_f8 * ((temp_f28 * temp_f12) + sp8)) + (temp_f7 * ((spC * temp_f29) + (temp_f28 * temp_f30_2))));
+        out[2] = (temp_f6 * ((temp_f27 * temp_f29) + sp8)) + ((temp_f7 * ((temp_f9 * temp_f12) + (temp_f27 * temp_f30_2))) + (temp_f8 * ((spC * temp_f30_2) + (temp_f27 * temp_f12))));
+        *arg0 = out[0];
+        *arg1 = out[1];
+        *arg2 = out[2];
     }
     *arg0 += M2C_FIELD(arg3, f32 *, 0);
     *arg1 += M2C_FIELD(arg3, f32 *, 4);
@@ -5709,7 +5703,6 @@ void fn_80392908(void) {
 }
 
 #pragma use_lmw_stmw on
-#pragma scheduling 604
 void fn_8039290C(void *arg0, void *arg1) {
     s32 fn_80392878(s32);
     M2C_UNK fn_80314AD0();
