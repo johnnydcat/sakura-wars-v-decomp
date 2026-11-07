@@ -83,6 +83,7 @@ extern "C" void fn_8006F03C(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 #pragma cplusplus reset
+#pragma use_lmw_stmw on
 void fn_8006F0B0(void *arg0) {
  void *fn_8001787C(u32); void fn_8001788C(void*,void*,...); void fn_800179FC(void*,void*,...);
  void fn_8008EE00(void**,s32,...); void fn_8008F074(void**,s32);
