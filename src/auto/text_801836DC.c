@@ -23444,7 +23444,7 @@ extern char lbl_803C3488[];
 extern s32 lbl_8056FF68;
 f32 fn_80381588(u32);
 Vec4Copy trial, out, pos;
-f32 jitterY,jitterZ,step,scale;
+f32 jitterY,jitterZ,step,scale, radius;
 u32 old, i;
 void *entry;
 old=M2C_FIELD(lbl_8056FF68,u32*,8);
@@ -23454,7 +23454,8 @@ jitterZ=pos.z+((f32(*)(f32))fn_8039E128)(lbl_805736AC)-lbl_805736B0;
 jitterY=pos.y+((f32(*)(f32))fn_8039E128)(lbl_805736AC)-lbl_805736B0;
 pos.x=pos.x+((f32(*)(f32))fn_8039E128)(lbl_805736AC)-lbl_805736B0;
 pos.y=jitterY; pos.z=jitterZ; pos.w=lbl_805736B4;
-step=M2C_FIELD(arg0,f32*,0x264)*lbl_805736B8;
+radius=M2C_FIELD(arg0,f32*,0x264);
+step=lbl_805736B8*radius;
 for(i=1;i<6;i++){
 scale=fn_80381588(i);
 trial.x=pos.x;trial.y=pos.y;trial.z=pos.z;trial.w=pos.w;trial.x=trial.x-step*scale;
