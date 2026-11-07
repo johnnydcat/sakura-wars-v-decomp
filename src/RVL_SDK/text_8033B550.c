@@ -358,8 +358,8 @@ typedef struct Heap {
 static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
-    u32 maxSize;
     u32 mask;
+    u32 maxSize;
     u32 minOffset;
     void *block;
 
@@ -4017,7 +4017,7 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
     for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
         size = M2C_FIELD(blk, u32 *, 4);
         data = (u32) (blk + 0x10);
-        candidate = ~(arg2 - 1) & (size + data - arg1);
+        candidate = (size + data - arg1) & ~(arg2 - 1);
 
         if ((s32) (candidate - data) >= 0 && best > size) {
             found = blk;
@@ -13451,13 +13451,15 @@ u32 level;
 s32 found, result;
 u16 offset;
 u16 *table;
+s32 index;
 found=0;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
 if(arg1>=lbl_80570814) goto missing;
 if(ItemIDOffsetTblOffset_80570818==0) goto missing;
 table=(u16 *)(base+ItemIDOffsetTblOffset_80570818);
-offset=*(u16 *)((u32)table + (-arg1 * 2));
+index=-arg1;
+offset=table[index];
 if(offset==0) goto missing;
 result=fn_80357C40(base+M2C_FIELD(base,u16 *,offset),buf);
 goto done;
