@@ -19398,7 +19398,7 @@ void *fn_80111190(void *arg0) {
  id=M2C_FIELD(arg0,s32*,0x94);
  M2C_FIELD(arg0,void**,0x10)=lbl_803FC0FC;
  M2C_FIELD(arg0,void**,0x34)=lbl_803FC0FC+0x38;
- if(id>=0x1B63) {if((u32)id<=0x1B64) fn_8036BD48(M2C_FIELD(arg0,s32*,0x1A8),2,1);}
+ if(id>=0x1B63) {if((s32)(u32)id<=0x1B64) fn_8036BD48(M2C_FIELD(arg0,s32*,0x1A8),2,1);}
  return arg0;
 }
 
@@ -41653,7 +41653,10 @@ void fn_8013E6C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void *fn_8013E738(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#pragma push
+#pragma cplusplus on
+#pragma fp_contract off
+extern "C" void *fn_8013E738(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     f32 fn_800B4758(s32);
     extern u8 lbl_80400D68[];
@@ -41670,6 +41673,7 @@ void *fn_8013E738(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, f32 *, 0x4CC) = temp_f1;
     return arg0;
 }
+#pragma pop
 
 void *fn_8013E79C(s32 arg0) {
     void *fn_8001787C(s32);
