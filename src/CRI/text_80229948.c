@@ -143,6 +143,7 @@ return z|(l<<8)|(m<<16)|(h<<24);
 }
 #pragma pop
 extern u16 lbl_80472AC0[256], lbl_80472CC0[64];
+typedef struct CriAudioInfo70EA4 { u8 valid, audio; u16 pad2; s32 format, videoInfo, audioInfo, container, unk14, unk18, duration, unk20, unk24; u8 mode; u8 pad29[3]; s32 rate; } CriAudioInfo70EA4;
 typedef struct CriAudioHeader7169C { u8 version, protection, bitrate, rate, padding, privateBit, mode, modeExt, copyrightBit, originalBit, emphasis; } CriAudioHeader7169C;
 extern const s32 lbl_803D1850[],lbl_803D1860[];
 extern u8 lbl_804761B8[];
@@ -8629,15 +8630,17 @@ static inline f32 CriDot32(const f32 *a, const f32 *b) {
 }
 #pragma pop
 #pragma pop
-#pragma optimization_level 3
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
-    f32 sum;
     f32 *base = c;
     f32 *lo = out;
     f32 *hi = out + 32;
     f32 *lo2 = out + 33;
     f32 *hi2 = out + 63;
     s32 i;
+    f32 sum;
 
 #define DOT32(a, b) \
     sum = a[0]*b[0]; sum += a[1]*b[1]; sum += a[2]*b[2]; sum += a[3]*b[3]; sum += a[4]*b[4]; sum += a[5]*b[5]; sum += a[6]*b[6]; sum += a[7]*b[7]; \
@@ -8668,7 +8671,7 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     out[48] = -sum;
 #undef DOT32
 }
-#pragma optimization_level reset
+#pragma pop
 
 void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
     const f32 *c = lbl_803CC6E0;
@@ -24997,22 +25000,22 @@ void fn_8025B0C0(s32 arg0) {
 
 void fn_8025B1C4(void) {
 u16 *p=lbl_80472AC0;
-s32 i,j,k;
+s32 i,j;
 for(i=0;i<16;i++) *p++=0x240;
 for(i=0;i<2;i++) *p++=0x23B;
 for(i=0;i<12;i++) *p++=0x240;
 for(i=0;i<2;i++) *p++=0x22B;
 for(i=0;i<16;i++) *p++=0x240;
-for(i=33;i>=22;i--) { for(j=0;j<1;j++) p[j]=(i*16)|0x440D; p++; for(j=0;j<1;j++) p[j]=(i*16)|0x40C; p++; }
-for(i=21;i>=16;i--) { for(j=0;j<2;j++) p[j]=(i*16)|0x440C; p+=2; for(j=0;j<2;j++) p[j]=(i*16)|0x40B; p+=2; }
-for(i=15;i>=10;i--) { for(j=0;j<8;j++) p[j]=(i*16)|0x440A; p+=8; for(j=0;j<8;j++) p[j]=(i*16)|0x409; p+=8; }
-for(i=9;i>=8;i--) { for(j=0;j<16;j++) p[j]=(i*16)|0x4409; p+=16; for(j=0;j<16;j++) p[j]=(i*16)|0x408; p+=16; }
+for(i=0x210;i>=0x160;i-=16) { for(j=0;j<1;j++) p[j]=i|0x440D; p++; for(j=0;j<1;j++) p[j]=i|0x40C; p++; }
+for(i=0x150;i>=0x100;i-=16) { for(j=0;j<2;j++) p[j]=i|0x440C; p+=2; for(j=0;j<2;j++) p[j]=i|0x40B; p+=2; }
+for(i=0xF0;i>=0xA0;i-=16) { for(j=0;j<8;j++) p[j]=i|0x440A; p+=8; for(j=0;j<8;j++) p[j]=i|0x409; p+=8; }
+for(i=0x90;i>=0x80;i-=16) { for(j=0;j<16;j++) p[j]=i|0x4409; p+=16; for(j=0;j<16;j++) p[j]=i|0x408; p+=16; }
 p=lbl_80472CC0;
 for(i=0;i<4;i++) *p++=0x240;
-for(i=7;i>=6;i--) { for(j=0;j<1;j++) p[j]=(i*16)|0x4407; p++; for(j=0;j<1;j++) p[j]=(i*16)|0x406; p++; }
-for(i=5;i>=4;i--) { for(j=0;j<2;j++) p[j]=(i*16)|0x4406; p+=2; for(j=0;j<2;j++) p[j]=(i*16)|0x405; p+=2; }
-for(i=3;i>=2;i--) { for(j=0;j<4;j++) p[j]=(i*16)|0x4405; p+=4; for(j=0;j<4;j++) p[j]=(i*16)|0x404; p+=4; }
-for(i=1;i>0;i--) { for(j=0;j<16;j++) p[j]=(i*16)|0x4403; p+=16; for(j=0;j<16;j++) p[j]=(i*16)|0x402; p+=16; }
+for(i=0x70;i>=0x60;i-=16) { for(j=0;j<1;j++) p[j]=i|0x4407; p++; for(j=0;j<1;j++) p[j]=i|0x406; p++; }
+for(i=0x50;i>=0x40;i-=16) { for(j=0;j<2;j++) p[j]=i|0x4406; p+=2; for(j=0;j<2;j++) p[j]=i|0x405; p+=2; }
+for(i=0x30;i>=0x20;i-=16) { for(j=0;j<4;j++) p[j]=i|0x4405; p+=4; for(j=0;j<4;j++) p[j]=i|0x404; p+=4; }
+for(i=0x10;i>=0x10;i-=16) { for(j=0;j<16;j++) p[j]=i|0x4403; p+=16; for(j=0;j<16;j++) p[j]=i|0x402; p+=16; }
 }
 
 #pragma global_optimizer on
@@ -25865,147 +25868,85 @@ void fn_8025E67C(void *arg0,void *arg,s32 flags) {
 #pragma global_optimizer on
 #pragma use_lmw_stmw on
 void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
-    s16 temp_r20_3;
-    s16 temp_r21_4;
-    s32 temp_r20;
-    s32 temp_r20_2;
-    s32 temp_r21_3;
-    s32 temp_r22;
-    s32 temp_r23;
-    s32 temp_r24_2;
-    s32 temp_r25;
-    s32 temp_r25_2;
-    s32 temp_r26;
-    s32 temp_r27;
-    s32 temp_r31;
-    u8 *temp_r8;
-    s32 var_ctr;
-    s32 var_ctr_2;
-    s32 var_ctr_3;
-    s32 var_ctr_4;
-    u8 *var_r11;
-    s32 var_r29;
-    s32 var_r5;
-    u32 temp_r19;
-    u32 temp_r19_2;
-    u32 temp_r19_3;
-    u32 temp_r19_4;
-    u32 temp_r21;
-    u32 temp_r21_2;
-    u32 temp_r22_2;
-    u32 temp_r28;
-    u32 temp_r28_2;
-    u32 temp_r7;
-    u32 temp_r7_2;
-    u32 temp_r7_3;
-    u32 temp_r7_4;
-    u32 temp_r7_5;
-    u32 temp_r7_6;
-    u32 temp_r7_7;
-    u32 temp_r7_8;
-    u8 temp_r24;
-    u8 temp_r26_2;
-    u8 temp_r26_3;
-    u8 *var_r10;
-    u8 *var_r12;
-    u8 *var_r30;
-    u8 *var_r9;
+    u8 *clip;
+    s16 *dc;
+    u32 *src0;
+    u32 *src1;
+    u32 *blk;
+    u32 *dst;
+    s32 pitch;
+    s32 n;
+    s32 i;
+    u32 a;
+    u32 b;
 
-    var_r5 = arg2;
-    var_r30 = (u8*)arg1 + 4;
-    var_r29 = 0;
-    var_r12 = M2C_FIELD(arg0,void **,0x4);
-    var_r9 = M2C_FIELD(arg0,void **,0x8);
-    var_r10 = M2C_FIELD(arg0,void **,0xC);
-    temp_r8 = M2C_FIELD(arg0,void **,0x0);
-    do {
-        var_r11 = M2C_FIELD(var_r30,u8 **,0x0);
-        temp_r31 = M2C_FIELD(var_r30,u32*,0x4);
-        var_r30 += 8;
-        if (!((u32)var_r11 & 0x1F)) {
-            if (var_r5 >= 0) {
-                var_ctr = 8;
-                var_r12 += 0x80;
-                do {
-                    temp_r7 = M2C_FIELD(var_r9,u32*,0x0);
-                    temp_r28 = M2C_FIELD(var_r10,u32*,0x0);
-                    __dcbz(var_r11, 0);
-                    temp_r7_2 = M2C_FIELD(var_r9,u32*,0x4);
-                    temp_r28_2 = M2C_FIELD(var_r10,u32*,0x4);
-                    temp_r26 = ((((u8) (temp_r7_2 >> 0x10U) + 1 + (u8) (temp_r28_2 >> 0x10U)) << 0xF) & 0xFF0000) | ((((temp_r7_2 >> 0x18U) + 1 + (temp_r28_2 >> 0x18U)) << 0x17) & 0xFF000000);
-                    M2C_FIELD(var_r11,u32*,0x0) = (s32) ((u8) ((u32) ((u8) temp_r7 + 1 + (u8) temp_r28) >> 1U) | (((((u8) (temp_r7 >> 8U) + 1 + (u8) (temp_r28 >> 8U)) << 7) & 0xFF00) | (((((u8) (temp_r7 >> 0x10U) + 1 + (u8) (temp_r28 >> 0x10U)) << 0xF) & 0xFF0000) | ((((temp_r7 >> 0x18U) + 1 + (temp_r28 >> 0x18U)) << 0x17) & 0xFF000000))));
-                    temp_r27 = (u8) (temp_r7_2 >> 8U) + 1 + (u8) (temp_r28_2 >> 8U);
-                    temp_r25 = (u8) temp_r7_2 + 1;
-                    var_r9 += 8;
-                    var_r10 += 8;
-                    M2C_FIELD(var_r11,u32*,0x4) = (s32) ((u8) ((u32) (temp_r25 + (u8) temp_r28_2) >> 1U) | (((temp_r27 << 7) & 0xFF00) | temp_r26));
-                    var_r11 += temp_r31;
-                    var_ctr -= 1;
-                } while (var_ctr != 0);
+    blk = (u32 *)((u8 *)arg1 + 4);
+    dc = M2C_FIELD(arg0, s16 **, 0x4);
+    src0 = M2C_FIELD(arg0, u32 **, 0x8);
+    src1 = M2C_FIELD(arg0, u32 **, 0xC);
+    clip = M2C_FIELD(arg0, u8 **, 0x0);
+    for (n = 0; n < 6; n++, arg2 <<= 1) {
+        dst = (u32 *)blk[0];
+        pitch = blk[1];
+        blk += 2;
+        if (((u32)dst & 0x1F) == 0) {
+            if (arg2 >= 0) {
+                dc += 0x40;
+                for (i = 8; i != 0; i--) {
+                    a = src0[0];
+                    b = src1[0];
+                    __dcbz(dst, 0);
+                    dst[0] = ((((a >> 24) + 1 + (b >> 24)) << 23) & 0xFF000000) | (((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) << 15) & 0xFF0000) | (((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) << 7) & 0xFF00) | ((((a & 0xFF) + 1 + (b & 0xFF)) >> 1) & 0xFF);
+                    a = src0[1];
+                    b = src1[1];
+                    dst[1] = ((((a >> 24) + 1 + (b >> 24)) << 23) & 0xFF000000) | (((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) << 15) & 0xFF0000) | (((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) << 7) & 0xFF00) | ((((a & 0xFF) + 1 + (b & 0xFF)) >> 1) & 0xFF);
+                    src0 += 2;
+                    src1 += 2;
+                    dst = (u32 *)((u8 *)dst + pitch);
+                }
             } else {
-                var_ctr_2 = 8;
-                do {
-                    temp_r7_3 = M2C_FIELD(var_r9,u32*,0x0);
-                    temp_r21 = M2C_FIELD(var_r10,u32*,0x0);
-                    __dcbz(var_r11, 0);
-                    temp_r7_4 = M2C_FIELD(var_r9,u32*,0x4);
-                    temp_r21_2 = M2C_FIELD(var_r10,u32*,0x4);
-                    M2C_FIELD(var_r11,u32*,0x0) = (s32) (*(temp_r8 + (((u32) ((u8) temp_r7_3 + 1 + (u8) temp_r21) >> 1U) + M2C_FIELD(var_r12,s16*,0x6))) | (((*(temp_r8 + (((u32) ((u8) (temp_r7_3 >> 8U) + 1 + (u8) (temp_r21 >> 8U)) >> 1U) + M2C_FIELD(var_r12,s16*,0x4))) << 8) & 0xFF00) | (((*(temp_r8 + (((u32) ((u8) (temp_r7_3 >> 0x10U) + 1 + (u8) (temp_r21 >> 0x10U)) >> 1U) + M2C_FIELD(var_r12,s16*,0x2))) << 0x10) & 0xFF0000) | (*(temp_r8 + (((u32) ((temp_r7_3 >> 0x18U) + 1 + (temp_r21 >> 0x18U)) >> 1U) + M2C_FIELD(var_r12,s16*,0x0))) << 0x18))));
-                    temp_r25_2 = ((*(temp_r8 + (((u32) ((u8) (temp_r7_4 >> 0x10U) + 1 + (u8) (temp_r21_2 >> 0x10U)) >> 1U) + M2C_FIELD(var_r12,s16*,0xA))) << 0x10) & 0xFF0000) | (*(temp_r8 + (((u32) ((temp_r7_4 >> 0x18U) + 1 + (temp_r21_2 >> 0x18U)) >> 1U) + M2C_FIELD(var_r12,s16*,0x8))) << 0x18);
-                    temp_r24 = *(temp_r8 + (((u32) ((u8) (temp_r7_4 >> 8U) + 1 + (u8) (temp_r21_2 >> 8U)) >> 1U) + M2C_FIELD(var_r12,s16*,0xC)));
-                    temp_r26_2 = *(temp_r8 + (((u32) ((u8) temp_r7_4 + 1 + (u8) temp_r21_2) >> 1U) + M2C_FIELD(var_r12,s16*,0xE)));
-                    var_r9 += 8;
-                    var_r10 += 8;
-                    var_r12 += 0x10;
-                    M2C_FIELD(var_r11,u32*,0x4) = (s32) (temp_r26_2 | (((temp_r24 << 8) & 0xFF00) | temp_r25_2));
-                    var_r11 += temp_r31;
-                    var_ctr_2 -= 1;
-                } while (var_ctr_2 != 0);
+                for (i = 8; i != 0; i--) {
+                    a = src0[0];
+                    b = src1[0];
+                    __dcbz(dst, 0);
+                    dst[0] = (clip[(((a >> 24) + 1 + (b >> 24)) >> 1) + dc[0]] << 24) | (clip[((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) >> 1) + dc[1]] << 16) | (clip[((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) >> 1) + dc[2]] << 8) | clip[(((a & 0xFF) + 1 + (b & 0xFF)) >> 1) + dc[3]];
+                    a = src0[1];
+                    b = src1[1];
+                    dst[1] = (clip[(((a >> 24) + 1 + (b >> 24)) >> 1) + dc[4]] << 24) | (clip[((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) >> 1) + dc[5]] << 16) | (clip[((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) >> 1) + dc[6]] << 8) | clip[(((a & 0xFF) + 1 + (b & 0xFF)) >> 1) + dc[7]];
+                    src0 += 2;
+                    src1 += 2;
+                    dc += 8;
+                    dst = (u32 *)((u8 *)dst + pitch);
+                }
             }
-        } else if (var_r5 >= 0) {
-            var_ctr_3 = 8;
-            var_r12 += 0x80;
-            do {
-                temp_r7_5 = M2C_FIELD(var_r9,u32*,0x0);
-                temp_r19 = M2C_FIELD(var_r10,u32*,0x0);
-                temp_r7_6 = M2C_FIELD(var_r9,u32*,0x4);
-                temp_r19_2 = M2C_FIELD(var_r10,u32*,0x4);
-                M2C_FIELD(var_r11,u32*,0x0) = (s32) ((u8) ((u32) ((u8) temp_r7_5 + 1 + (u8) temp_r19) >> 1U) | (((((u8) (temp_r7_5 >> 8U) + 1 + (u8) (temp_r19 >> 8U)) << 7) & 0xFF00) | (((((u8) (temp_r7_5 >> 0x10U) + 1 + (u8) (temp_r19 >> 0x10U)) << 0xF) & 0xFF0000) | ((((temp_r7_5 >> 0x18U) + 1 + (temp_r19 >> 0x18U)) << 0x17) & 0xFF000000))));
-                temp_r21_3 = ((((u8) (temp_r7_6 >> 0x10U) + 1 + (u8) (temp_r19_2 >> 0x10U)) << 0xF) & 0xFF0000) | ((((temp_r7_6 >> 0x18U) + 1 + (temp_r19_2 >> 0x18U)) << 0x17) & 0xFF000000);
-                temp_r20 = (u8) (temp_r7_6 >> 8U) + 1;
-                temp_r26_3 = (u8) temp_r19_2;
-                temp_r22 = (u8) temp_r7_6 + 1;
-                var_r9 += 8;
-                temp_r20_2 = temp_r20 + (u8) (temp_r19_2 >> 8U);
-                var_r10 += 8;
-                M2C_FIELD(var_r11,u32*,0x4) = (s32) ((u8) ((u32) (temp_r22 + temp_r26_3) >> 1U) | (((temp_r20_2 << 7) & 0xFF00) | temp_r21_3));
-                var_r11 += temp_r31;
-                var_ctr_3 -= 1;
-            } while (var_ctr_3 != 0);
+        } else if (arg2 >= 0) {
+            dc += 0x40;
+            for (i = 8; i != 0; i--) {
+                a = src0[0];
+                b = src1[0];
+                dst[0] = ((((a >> 24) + 1 + (b >> 24)) << 23) & 0xFF000000) | (((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) << 15) & 0xFF0000) | (((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) << 7) & 0xFF00) | ((((a & 0xFF) + 1 + (b & 0xFF)) >> 1) & 0xFF);
+                a = src0[1];
+                b = src1[1];
+                dst[1] = ((((a >> 24) + 1 + (b >> 24)) << 23) & 0xFF000000) | (((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) << 15) & 0xFF0000) | (((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) << 7) & 0xFF00) | ((((a & 0xFF) + 1 + (b & 0xFF)) >> 1) & 0xFF);
+                src0 += 2;
+                src1 += 2;
+                dst = (u32 *)((u8 *)dst + pitch);
+            }
         } else {
-            var_ctr_4 = 8;
-            do {
-                temp_r7_7 = M2C_FIELD(var_r9,u32*,0x0);
-                temp_r19_3 = M2C_FIELD(var_r10,u32*,0x0);
-                temp_r7_8 = M2C_FIELD(var_r9,u32*,0x4);
-                temp_r19_4 = M2C_FIELD(var_r10,u32*,0x4);
-                M2C_FIELD(var_r11,u32*,0x0) = (s32) (*(temp_r8 + (((u32) ((u8) temp_r7_7 + 1 + (u8) temp_r19_3) >> 1U) + M2C_FIELD(var_r12,s16*,0x6))) | (((*(temp_r8 + (((u32) ((u8) (temp_r7_7 >> 8U) + 1 + (u8) (temp_r19_3 >> 8U)) >> 1U) + M2C_FIELD(var_r12,s16*,0x4))) << 8) & 0xFF00) | (((*(temp_r8 + (((u32) ((u8) (temp_r7_7 >> 0x10U) + 1 + (u8) (temp_r19_3 >> 0x10U)) >> 1U) + M2C_FIELD(var_r12,s16*,0x2))) << 0x10) & 0xFF0000) | (*(temp_r8 + (((u32) ((temp_r7_7 >> 0x18U) + 1 + (temp_r19_3 >> 0x18U)) >> 1U) + M2C_FIELD(var_r12,s16*,0x0))) << 0x18))));
-                temp_r20_3 = M2C_FIELD(var_r12,s16*,0xC);
-                temp_r21_4 = M2C_FIELD(var_r12,s16*,0xE);
-                temp_r23 = ((*(temp_r8 + (((u32) ((u8) (temp_r7_8 >> 0x10U) + 1 + (u8) (temp_r19_4 >> 0x10U)) >> 1U) + M2C_FIELD(var_r12,s16*,0xA))) << 0x10) & 0xFF0000) | (*(temp_r8 + (((u32) ((temp_r7_8 >> 0x18U) + 1 + (temp_r19_4 >> 0x18U)) >> 1U) + M2C_FIELD(var_r12,s16*,0x8))) << 0x18);
-                temp_r22_2 = (u8) (temp_r7_8 >> 8U) + 1 + (u8) (temp_r19_4 >> 8U);
-                temp_r24_2 = (u8) temp_r7_8 + 1;
-                var_r9 += 8;
-                var_r10 += 8;
-                var_r12 += 0x10;
-                M2C_FIELD(var_r11,u32*,0x4) = (s32) (*(temp_r8 + (((u32) (temp_r24_2 + (u8) temp_r19_4) >> 1U) + temp_r21_4)) | (((*(temp_r8 + ((temp_r22_2 >> 1U) + temp_r20_3)) << 8) & 0xFF00) | temp_r23));
-                var_r11 += temp_r31;
-                var_ctr_4 -= 1;
-            } while (var_ctr_4 != 0);
+            for (i = 8; i != 0; i--) {
+                a = src0[0];
+                b = src1[0];
+                dst[0] = (clip[(((a >> 24) + 1 + (b >> 24)) >> 1) + dc[0]] << 24) | (clip[((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) >> 1) + dc[1]] << 16) | (clip[((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) >> 1) + dc[2]] << 8) | clip[(((a & 0xFF) + 1 + (b & 0xFF)) >> 1) + dc[3]];
+                a = src0[1];
+                b = src1[1];
+                dst[1] = (clip[(((a >> 24) + 1 + (b >> 24)) >> 1) + dc[4]] << 24) | (clip[((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) >> 1) + dc[5]] << 16) | (clip[((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) >> 1) + dc[6]] << 8) | clip[(((a & 0xFF) + 1 + (b & 0xFF)) >> 1) + dc[7]];
+                src0 += 2;
+                src1 += 2;
+                dc += 8;
+                dst = (u32 *)((u8 *)dst + pitch);
+            }
         }
-        var_r29 += 1;
-        var_r5 *= 2;
-    } while (var_r29 < 6);
+    }
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
@@ -29849,6 +29790,7 @@ s32 fn_80270DE8(s32 arg0, s32 *arg1, s32 *arg2) {
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
+#pragma use_lmw_stmw on
 void fn_80270EA4(s32 arg0,s32 arg1,void *arg2) {
 M2C_UNK fn_80272DCC(M2C_UNK*);M2C_UNK fn_80272DD0(M2C_UNK*);
 M2C_UNK memset(void*,s32,s32);s32 fn_80271B58(s32,s32,void*);
@@ -29883,6 +29825,7 @@ if(M2C_FIELD(arg2,s32*,8)||M2C_FIELD(arg2,s32*,12)||M2C_FIELD(arg2,s32*,16)==-1)
 if(M2C_FIELD(arg2,s32*,8)||M2C_FIELD(arg2,s32*,12))M2C_FIELD(arg2,u8*,1)=1;
 fn_80272DD0(&lock);
 }
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
