@@ -190,20 +190,24 @@ void fn_80214890(s32 arg0, s32 arg1) {
 }
 #pragma scheduling reset
 
+#pragma scheduling off
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void fn_80214E88(void);
     extern void (*lbl_80570048)(s32);
     extern u8 lbl_80570050;
+    u8 **out = arg0;
+    void (*callback)(s32) = arg1;
     s32 level;
 
     level = OSDisableInterrupts();
-    *arg0 = &lbl_80570050;
-    lbl_80570048 = arg1;
+    *out = &lbl_80570050;
+    lbl_80570048 = callback;
     fn_80214E88();
     OSRestoreInterrupts(level);
 }
+#pragma scheduling reset
 
 void fn_80214910(void) {
     M2C_UNK __OSMaskInterrupts(M2C_UNK);
@@ -291,7 +295,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
     addr = EXI_nextBuffer(&lbl_8056F588);
-    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
+    while ((fn_8021524C)(addr, (s32 *) arg0, size) == 0) {
     }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
