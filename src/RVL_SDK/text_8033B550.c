@@ -8556,9 +8556,8 @@ end:
     return;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_common_subs off
 void fn_8034DED0(s32 entry,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 argc,s32 *argv){
 s32 OSDisableInterrupts(void);s32 OSEnableInterrupts(void);M2C_UNK __OSMaskInterrupts(s32);M2C_UNK __OSUnmaskInterrupts(s32);void OSReport(const char*,...);void ICInvalidateRange(void*,u32);void fn_80351870(u32);void fn_80308840(s32);void fn_80308850(void);void fn_80308F10(void(*)(void));
 void fn_80308500(void*,void*,u32,s32,s32,s32);s32 fn_803086D0(void*);void fn_80352510(void);
@@ -8571,7 +8570,7 @@ u8 b1b0[48],b180[48],b150[48],b120[48],bf0[48],bc0[48],b90[48],b60[48];
 u64 title[4] __attribute__((aligned(32)));
 u32 fileOffset,size;void *dest;
 void (*finish)(void);s32 (*mainfn)(void**,u32*,u32*);void (*init)(void*);
-u8 *header; s32 *params,*copy;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
+u8 *header; s32 *params,*copy; u8 *lowmem;u8 *buffer;s32 offset,newFormat;u32 loadOffset,loadSize; void *loadDest;
 OSDisableInterrupts();
 if(__OSInReboot)lbl_80570718=*(s32*)0x80003194;
 fn_80351870(0xBA2CF);
@@ -8606,8 +8605,8 @@ while(mainfn(&dest,&size,&fileOffset)){
 loadOffset=fileOffset>>__DVDLayoutFormat;loadSize=size;loadDest=dest;fn_80308500(bc0,loadDest,loadSize,loadOffset,0,0);while(fn_803086D0(bc0)!=0){if(fn_803086D0(bc0)>2||fn_803086D0(bc0)<0)fn_80352510();}
 }
 entry=((s32(*)(void))finish)();
-*(s32*)0x80003180=*(s32*)0x80000000;*(u8*)0x80003184=0x80;
-copy=((void*(*)(s32,s32))OSAllocFromMEM1ArenaLo)(28,1);memcpy(copy,params,28);M2C_FIELD((void*)0x80003000,void**,0xF0)=copy;
+lowmem=(u8*)0x80000000; M2C_FIELD(lowmem,s32*,0x3180)=M2C_FIELD(lowmem,s32*,0);lowmem[0x3184]=0x80;
+copy=SaveExecParamsDED0(params);
 *(volatile u32*)0xCC003024=7;OSDisableInterrupts();((void(*)(u32))fn_8034D6E0)(entry);
 }else{
 *(s32*)0x812FDFF0=arg2;*(s32*)0x812FDFEC=arg3;*(u8*)0x800030E2=1;
@@ -8617,7 +8616,8 @@ ICInvalidateRange((void*)0x81330000,(M2C_FIELD(header,u32*,24)+31)&~31);
 OSDisableInterrupts();((s32(*)(void))ICFlashInvalidate)();((void(*)(u32))fn_8034D6E0)(0x81330000);
 }
 }
-#pragma pop
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
 
 #pragma push
 #pragma dont_inline on
