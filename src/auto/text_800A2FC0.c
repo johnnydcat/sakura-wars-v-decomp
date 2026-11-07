@@ -249,7 +249,7 @@ static inline u16 ConvertKana_BAA9C(u8 c) {
  extern u8 *lbl_8056F4A8;
  u8 *p;
  if(!IsKana_BAA9C(c))return 0;
- p=lbl_8056F4A8+((c-0xA0)<<1);
+ p=((c-0xA0)<<1)+lbl_8056F4A8;
  return ((u16)(s8)p[0]<<8)|(s8)p[1];
 }
 static inline s32 CharType_BB44C(u8 c) { s32 t; s32 l; if (IsHalfChar_BB44C(c)) { t = 0; } else { l = IsLeadByte_BB44C(c); t = 3; if (l) t = 1; } return t; }
@@ -9693,27 +9693,26 @@ void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     AppendIntB5738(group, M2C_FIELD(arg0,s32*,0x50));
     AppendIntB5738(group, (u16)M2C_FIELD(arg0,u32*,4));
     item=M2C_FIELD(arg0,void**,0x34);
-    if(item) {
-        actionName=lbl_803B9430+0x6E;
-        for(;item;item=M2C_FIELD(item,void**,0x24)) {
-            node=AppendGroupB5738(group, actionName);
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
-            AppendFloatB5738(node, M2C_FIELD(item,f32*,4));
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0x14));
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
-            i=0;
-            if(M2C_FIELD(item,s32*,0x10)>0) {
-                keyName=lbl_803B9430+0x75;
-                for(;i<M2C_FIELD(item,s32*,0x10);i++) {
-                    void *child=AppendGroupB5738(node, keyName);
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0));
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,4));
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,8));
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0xC));
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0x10));
-                }
+    if(!item) return;
+    actionName=lbl_803B9430+0x6E;
+    for(;item;item=M2C_FIELD(item,void**,0x24)) {
+        node=AppendGroupB5738(group, actionName);
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
+        AppendFloatB5738(node, M2C_FIELD(item,f32*,4));
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0x14));
+        AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
+        i=0;
+        if(M2C_FIELD(item,s32*,0x10)>0) {
+            keyName=lbl_803B9430+0x75;
+            for(;i<M2C_FIELD(item,s32*,0x10);i++) {
+                void *child=AppendGroupB5738(node, keyName);
+                AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0));
+                AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,4));
+                AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,8));
+                AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0xC));
+                AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0x10));
             }
         }
     }
