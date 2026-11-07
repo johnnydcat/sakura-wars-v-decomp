@@ -31381,6 +31381,7 @@ extern const f32 lbl_80572204,lbl_80572208,lbl_8057220C,lbl_80572210;
 void fn_800E486C(void*);void fn_800E476C(void*);void fn_800E47B8(void*);
 void *p;
 s32 i,value,busy,old,result0,result1;
+s32 idx;
 extern const char lbl_803BAA1C[];
 extern const f32 lbl_80572214,lbl_80572218;
 void *fn_8001787C(s32);
@@ -31389,7 +31390,7 @@ M2C_UNK fn_800C11BC(void*);s32 fn_800C11D4(void*);void fn_800C1188(void*,s32);
 M2C_UNK fn_800C9F70(s32);
 void fn_8009429C(void*,s32*);
 
-if(!(M2C_FIELD(arg0,u32*,4)&0x8000))return;
+if(!(M2C_FIELD(arg0,volatile u32*,4)&0x8000))return;
 switch(M2C_FIELD(arg0,u32*,0x58)){
 case 0:
 M2C_FIELD(arg0,s32*,0x9C)=M2C_FIELD(arg0,s32*,0x38)/9;
@@ -31469,12 +31470,12 @@ if(M2C_FIELD(M2C_FIELD(arg0,void**,0x98),VEntry**,0x120))fn_8001B480((s32)M2C_FI
 goto slidenext;
 case 25:up:
 M2C_FIELD(arg0,s32*,0x58)=25;old=M2C_FIELD(arg0,s32*,0xA0);
-do{M2C_FIELD(arg0,s32*,0xA0)-=3;if(M2C_FIELD(arg0,s32*,0xA0)<0)M2C_FIELD(arg0,s32*,0xA0)+=9;}while(!((M2C_FIELD(arg0,s32*,0xA0)+M2C_FIELD(arg0,s32*,0x9C)*9)<M2C_FIELD(arg0,s32*,0xA8) && M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0xAC)+(M2C_FIELD(arg0,s32*,0xA0)+M2C_FIELD(arg0,s32*,0x9C)*9)*16,s32*,8)!=3));
+do{M2C_FIELD(arg0,s32*,0xA0)-=3;if(M2C_FIELD(arg0,s32*,0xA0)<0)M2C_FIELD(arg0,s32*,0xA0)+=9;}while(!((idx=M2C_FIELD(arg0,s32*,0xA0)+M2C_FIELD(arg0,s32*,0x9C)*9)<M2C_FIELD(arg0,s32*,0xA8) && M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0xAC)+idx*16,s32*,8)!=3));
 if(M2C_FIELD(arg0,s32*,0xA0)!=old){fn_800E4990(arg0,M2C_FIELD(arg0,s32*,0x9C),old);goto move;}
 M2C_FIELD(arg0,s32*,0x58)++;break;
 case 30:down:
 M2C_FIELD(arg0,s32*,0x58)=30;old=M2C_FIELD(arg0,s32*,0xA0);
-do{M2C_FIELD(arg0,s32*,0xA0)+=3;if(M2C_FIELD(arg0,s32*,0xA0)>=9)M2C_FIELD(arg0,s32*,0xA0)-=9;}while(!((M2C_FIELD(arg0,s32*,0xA0)+M2C_FIELD(arg0,s32*,0x9C)*9)<M2C_FIELD(arg0,s32*,0xA8) && M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0xAC)+(M2C_FIELD(arg0,s32*,0xA0)+M2C_FIELD(arg0,s32*,0x9C)*9)*16,s32*,8)!=3));
+do{M2C_FIELD(arg0,s32*,0xA0)+=3;if(M2C_FIELD(arg0,s32*,0xA0)>=9)M2C_FIELD(arg0,s32*,0xA0)-=9;}while(!((idx=M2C_FIELD(arg0,s32*,0xA0)+M2C_FIELD(arg0,s32*,0x9C)*9)<M2C_FIELD(arg0,s32*,0xA8) && M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0xAC)+idx*16,s32*,8)!=3));
 if(M2C_FIELD(arg0,s32*,0xA0)!=old){fn_800E4990(arg0,M2C_FIELD(arg0,s32*,0x9C),old);goto move;}
 M2C_FIELD(arg0,s32*,0x58)++;break;
 case 35:next:
