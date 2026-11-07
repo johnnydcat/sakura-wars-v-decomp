@@ -11574,6 +11574,7 @@ M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x88),void**,0x54),s32*,0x18)|=0x8000;
 }
 }
 
+#pragma opt_strength_reduction off
 void fn_8019D3C4(void *arg0) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -24648,8 +24649,8 @@ void fn_801B6D88(void *arg0,u32 arg1,s32 arg2,s32 arg3) {
 #pragma global_optimizer off
 s32 fn_801B6EE0(void *arg0) {
  void *context; s32 mode;
- void *p;
- s16 a; s16 b; s32 state; s32 x; s32 id; s32 kind; s32 bits; s32 flag; s32 valid; void *q; void *manager; s32 other;
+ s32 kind; s32 valid; s16 a; void *p;
+ s16 b; s32 state; s32 flag; s32 id; void *q; s32 x; s32 bits; void *manager; s32 other;
  manager=lbl_8056FFBC;
  p=M2C_FIELD(manager,void**,0x68);
  if(!p)return 1;
@@ -30740,9 +30741,8 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
     }
 }
 
-#pragma dont_inline off
-#pragma scheduling on
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_common_subs off
 void *fn_801C39F0(void *arg0, s32 arg1, u32 arg2, s32 arg3, Vec4Copy *arg4, Vec4Copy *arg5, s32 arg6) {
 
 extern s32 lbl_8056FF6C;
@@ -30814,9 +30814,8 @@ if(fn_801BFF68(resource,1)) ((ActorVt*)resource)->v48();
 #pragma cplusplus reset
 return resource;
 }
+#pragma opt_common_subs reset
 #pragma global_optimizer reset
-#pragma scheduling reset
-#pragma dont_inline reset
 
 f32 fn_801C3C78(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5, s32 arg6, s32 arg7) {
 M2C_UNK fn_8016F50C(s32,s32,void *,void *,s32);
