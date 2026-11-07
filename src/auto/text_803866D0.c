@@ -1,5 +1,7 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+void fn_803AABF8(void *);
+static inline void Free803A1B84(void *ptr) { if (ptr != NULL) fn_803AABF8(ptr); }
 typedef struct Flags8039D224 { s32 reserved, first, second, third; } Flags8039D224;
 extern u8 lbl_8056D638[];
 extern f32 lbl_8056FB18,lbl_8056FB20,lbl_805758E8,lbl_805758F4;
@@ -12794,15 +12796,16 @@ high=((u32)ac<<24)|((bc&255)<<16);
 return low|high;
 }
 
+#pragma global_optimizer off
 s32 fn_803A0DFC(const f32 *arg0) {
-    extern const f32 lbl_80575C04;
-    u8 r = (s32)(lbl_80575C04 * arg0[0]);
-    u8 g = (s32)(lbl_80575C04 * arg0[1]);
-    u8 a = (s32)(lbl_80575C04 * arg0[3]);
-    u8 b = (s32)(lbl_80575C04 * arg0[2]);
-
-    return r | (g << 8) | ((a << 24) | (b << 16));
+extern const f32 lbl_80575C04;
+u8 r=(s32)(lbl_80575C04*arg0[0]);
+u8 g=(s32)(lbl_80575C04*arg0[1]);
+u8 a=(s32)(lbl_80575C04*arg0[3]);
+u8 b=(s32)(lbl_80575C04*arg0[2]);
+return r | (g << 8) | ((a << 24) | (b << 16));
 }
+#pragma global_optimizer reset
 
 u32 fn_803A0E70(u32 arg0, u32 arg1) {
     u32 r = (((arg0 & 0xFF) * (arg1 & 0xFF)) + 0xFF) >> 8;
