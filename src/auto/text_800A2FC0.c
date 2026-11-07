@@ -27773,7 +27773,6 @@ break;
 void fn_800DC48C(void *arg0) {
 void *fn_800DCE94(void *,s32);
 void fn_8001595C(void *);
-extern const Triple lbl_803C9750;
 extern const f32 lbl_80572104;
 s32 state=M2C_FIELD(arg0,s32 *,0x4C);
 void *p;
