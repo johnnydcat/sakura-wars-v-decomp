@@ -3333,8 +3333,8 @@ void fn_8029FCA0(void *arg0, u8 arg1) {
     fn_803519D0(fn_802A7B20() + 0x354);
     M2C_FIELD(arg0, u8 *, 0xCE) = arg1;
     for (i = 0; i < 0x10; i++) {
-        if (M2C_FIELD(arg0, s32 *, 0x100 + i * 4) != 0) {
-            fn_802A1810(M2C_FIELD(arg0, s32 *, 0x100 + i * 4), arg1);
+        if (M2C_FIELD((u32)arg0 + i * 4, s32 *, 0x100) != 0) {
+            fn_802A1810(M2C_FIELD((u32)arg0 + i * 4, s32 *, 0x100), arg1);
         }
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
