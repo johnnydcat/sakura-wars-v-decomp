@@ -5,6 +5,8 @@ static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((cons
 typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC, unk4E0; f32 value; } ActorTailAC8C0;
 
 #include "ActorSpawnVt.h"
+typedef M2C_UNK Fn8018609CRet;
+Fn8018609CRet fn_8018609C(s32);
 s32 fn_801CD344(s32, s32);
 void *fn_801CC8E8(void *, void *, const char *, s32);
 s32 fn_800116AC(void);
@@ -11928,7 +11930,6 @@ s32 fn_8019DBA8(s32 arg0) {
  extern s32 lbl_8056FF98,lbl_8056FF9C,lbl_8056FFA0;
  extern u32 lbl_8056FFA4,lbl_8056FFA8,lbl_8056FFAC;
  u8 *entry;
- const char *str;
  s32 *buf; u32 used; u32 off; u32 limit; void *p;
  if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,4)=arg0;
  entry=lbl_80405FB0+(arg0<<5);
@@ -11957,7 +11958,7 @@ s32 fn_8019DBA8(s32 arg0) {
  used+=((u32)buf[3]+0x3F)&~0x3F;
  if(used>limit) { fn_8000ED4C((char*)lbl_803C2668+0x9D); goto fail; }
  if(fn_8000F1B8()!=0) {
-  str=lbl_803C2668;
+  const char *str=lbl_803C2668;
   fn_8000ECA8(str+0xCE);
   fn_8000ECA8(str+0xF3,lbl_8056FFAC);
   fn_8000ECA8(str+0x101,used-lbl_8056FFA4);
@@ -17605,7 +17606,8 @@ void *other;
 s32 checkPartner=arg3;
 s32 paired=arg1;
 void *actor=arg0;
-s32 index,y;
+u32 index;
+s32 y;
 s32 *table;
 void *left,*right,*stats,*obj,*result;
 s32 count,adjust;
@@ -17652,7 +17654,7 @@ stats=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(x<M2C_FIELD(stats,s32*,0x34)) return 0;
 table=(s32*)((u8*)stats+0x998);
 if(!table) return 0;
-index=id*16;
+index=(u32)id<<4;
 fn_800A6B68(&a,1,index+7);
 if(a.type==0) x=a.value.i;
 else if(a.type==1) x=(s32)a.value.f;
@@ -28840,6 +28842,7 @@ M2C_UNK fn_801BFC14(s32 arg0) {
     extern void *lbl_8056FFBC;
     extern const f32 lbl_80573830;
     void *self;
+    void *p;
     void *obj;
     u32 count;
     u8 *list;
@@ -28848,7 +28851,6 @@ M2C_UNK fn_801BFC14(s32 arg0) {
     u8 *ptr;
     s32 state;
     BOOL is0;
-    void *p;
 
     self = (void *) arg0;
     state = M2C_FIELD(self, s32 *, 0x3B4);
@@ -28857,7 +28859,7 @@ M2C_UNK fn_801BFC14(s32 arg0) {
         ((ActorVt *) self)->v42();
 #pragma cplusplus reset
     }
-    if (fn_801C128C(self) != 0) {
+    if (fn_801C128C(self)) {
         p = M2C_FIELD(self, void **, 0x400);
         if (p != NULL) {
             M2C_FIELD(p, u32 *, 4) |= 0x08000000;
