@@ -16,14 +16,6 @@ static inline void call803B1B38(void *p, s32 off) {
 }
 #pragma pop
 
-#pragma push
-#pragma always_inline on
-#pragma optimization_level 2
-static inline void call803B034C(void *p, s32 off) {
-    M2C_UNK fn_803B034C(void *);
-    fn_803B034C((u8 *) p + *(s32 *) ((u8 *) p + off) - 0x50);
-}
-#pragma pop
 
 typedef struct StreamEntry {
     s32 kind;
