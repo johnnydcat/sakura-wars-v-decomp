@@ -1945,21 +1945,17 @@ s32 fn_8022707C(void) {
 
 s32 fn_80227104(void) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80225864(s32 *, M2C_UNK, M2C_UNK, s32);
     extern s32 lbl_805700D0;
-    u8 sp8[0x40];
-    s32 temp_r6;
-    s32 zero;
-
-    fn_8022502C((s32 *) sp8, 0, 0x40);
-    zero = 0;
-    temp_r6 = lbl_805700D0 + 1;
-    M2C_FIELD(sp8, u8 *, 4) = 0x80;
-    M2C_FIELD(sp8, s32 *, 0) = 0x40;
-    M2C_FIELD(sp8, u8 *, 8) = zero;
-    M2C_FIELD(sp8, s32 *, 0xC) = temp_r6;
-    lbl_805700D0 = temp_r6; lbl_805700D0 += 1;
-    fn_80225864((s32 *) sp8, 0x40, zero, temp_r6);
+    s32 buf[0x10];
+    s32 id;
+    fn_8022502C(buf, 0, 0x40);
+    id = lbl_805700D0 + 1;
+    *(u8 *) &buf[1] = 0x80;
+    buf[0] = 0x40;
+    *(u8 *) &buf[2] = 0;
+    buf[3] = id;
+    lbl_805700D0 = id; lbl_805700D0 += 1;
+    ((s32 (*)(void *, s32)) fn_80225864)(buf, 0x40);
     fn_80225588();
     return 0;
 }
