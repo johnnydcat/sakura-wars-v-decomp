@@ -4,6 +4,7 @@
 #pragma always_inline on
 #pragma fp_contract off
 static inline f32 WriterScale7CB0(f32 value, f32 scale) { return value * scale; }
+static inline f32 WriterAdvance7CB0(s32 value, f32 scale) { return (f32)-value * scale; }
 #pragma pop
 typedef struct TextureState3470 { s32 kind; u32 image; s32 wrapS,wrapT; } TextureState3470;
 #include "stdarg.h"
@@ -2320,6 +2321,7 @@ f32 fn_802B84E0(Obj802B42E0 *, f32 *, f32 *, s32, s32);
 #pragma push
 #pragma fp_contract off
 #pragma cplusplus on
+#pragma dont_inline off
 extern "C" f32 fn_802B7CB0(void *arg0, char *str, s32 len, s32 keepY) {
 extern const f32 lbl_80575240;
 extern const f32 lbl_80575244;
@@ -2439,7 +2441,7 @@ copy.base.x = zero; copy.base.y = zero;
 fn_802B75C0((Obj802B42E0 *)&copy, (f32 *)&r, &pos, len - ((const u16 *)ctx.str - (const u16 *)str));
 tmp = r.r - r.l;
 fn_802B31E0(&copy, 0);
-((Writer4C60 *)arg0)->base.x = ctx.x + (maxW - tmp) * half;
+((Writer4C60 *)arg0)->base.x = ctx.x + WriterScale7CB0(maxW - tmp, half);
 } else if (mode == 2) {
 const char *pos = ctx.str;
 Rect4C60 r;
@@ -2496,7 +2498,7 @@ f32 cw;
 x = ((Writer4C60 *)arg0)->base.x;
 if (space) sp = ((Writer4C60 *)arg0)->charSpace; else sp = lbl_80575244;
 if (((Writer4C60 *)arg0)->base.flag) cw = ((Writer4C60 *)arg0)->base.width;
-else { f32 scale = ((Writer4C60 *)arg0)->base.scaleX; cw = (f32)((Font4C60 *)((Writer4C60 *)arg0)->base.font)->width(code) * scale; }
+else { f32 scale = ((Writer4C60 *)arg0)->base.scaleX; cw = WriterScale7CB0((f32)((Font4C60 *)((Writer4C60 *)arg0)->base.font)->width(code), scale); }
 if (cw + (sp + (x - sx)) > ((Writer4C60 *)arg0)->limit) {
 reader.p = prev; code = '\n';
 continue;
