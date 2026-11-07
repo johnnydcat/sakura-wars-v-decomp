@@ -8609,7 +8609,7 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
 }
 
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
- void fn_8034FEF0(const u8*,s32,s32,s32,s32*);
+ s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
  u32 glyph[72];
  u32 tile;
  s32 advance;
@@ -9082,30 +9082,37 @@ if((u16)ch) {encoding=1;font=lbl_80570738;}
 return (s32)p;
 }
 
-void fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+#pragma opt_loop_invariants off
+s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 extern u16 lbl_8056F948;
 extern void *lbl_80570730;
 M2C_UNK fn_8034FC30();
-Font8034FEF0 *font;
+void *font;
 s32 glyph;
 s32 sheet, rem, stride;
 s32 ybase, xbase, x, y;
 s32 sx, sy, dx;
+s32 sourceRow, sourceY, destRow, destY;
 u8 *data, *palette;
 u16 enc = fn_8034F730();
 
-((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,(void**)&font,&glyph);
+((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,&font,&glyph);
 stride=((arg3*4)/8)<<5;
-sheet=font->columns*font->rows;
+sheet=M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
 rem=glyph%sheet;
-xbase=(rem%font->columns)*font->width;
-ybase=(rem/font->columns)*font->height;
-data=(u8*)font+font->imageOffset;
-data+=((u32)((glyph/sheet)*font->sheetSize))>>1;
+xbase=(rem%M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
+ybase=(rem/M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x12);
+data=(u8*)font+M2C_FIELD(font,u32*,0x24);
+data+=((u32)((glyph/sheet)*M2C_FIELD(font,u32*,0x14)))>>1;
 palette=(u8*)font+0x2C;
 y=0;
 goto check_y;
 loop_y: {
+sy=ybase+y;
+sourceRow=sy/8;
+sourceY=(sy%8)*2;
+destRow=arg1+(y/8)*stride;
+destY=(y%8)*4;
 x=0;
 goto check_x;
 loop_x: {
@@ -9113,22 +9120,22 @@ u8 *dst;
 s32 offset;
 u8 color;
 s32 mask;
-sx=xbase+x; sy=ybase+y; dx=arg2+x;
-dst=(u8*)(arg1+(y/8)*stride+(dx/8)*32+(y%8)*4);
+sx=xbase+x; dx=arg2+x;
+dst=(u8*)destRow+(dx/8)*32+destY;
 offset=(dx%8)/2;
-color=palette[(data[(s32)((font->sheetWidth*4)&~31)/2*(sy/8)+(sx/8)*16+(sy%8)*2+(sx%8)/4]>>(6-(sx%4)*2))&3];
+color=palette[(data[(s32)((M2C_FIELD(font,u16*,0x1E)*4)&~31)/2*sourceRow+(sx/8)*16+sourceY+(sx%8)/4]>>(6-(sx%4)*2))&3];
 mask=0xF0;
 if(dx%2) mask=0xF;
 dst[offset]|=(u8)(color&mask);
 x++;
 }
-check_x: if(x<font->width) goto loop_x;
+check_x: if(x<M2C_FIELD(font,u16*,0x10)) goto loop_x;
 y++;
 }
-check_y: if(y<font->height) goto loop_y;
-if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
+check_y: if(y<M2C_FIELD(font,u16*,0x12)) goto loop_y;
+if(arg4) *arg4=((u8*)font+M2C_FIELD(font,u16*,0x22))[glyph];
 }
-
+#pragma opt_loop_invariants reset
 void fn_8034BE40(void *, s32);
 void fn_80350180(void *obj, void *srcp, void *dstp) {
     u8 *arg0 = obj;
