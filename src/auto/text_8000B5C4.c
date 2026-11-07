@@ -14983,7 +14983,8 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
 
 #pragma push
 #pragma fp_contract off
-void fn_800264C8(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_800264C8(void *arg0) {
     s32 fn_80381544(f32);
     extern const f32 lbl_8057102C;
     s32 i;
@@ -15449,7 +15450,7 @@ fn_8037ED84(self->nodesB+j*0x58,self->times[j],(self->posB+j*4)[0],(self->posB+j
 self->index=self->capacity-1;
 raw=M2C_FIELD(self->data,u32*,0x10);
 denom=fn_80381560(self->samples);
-step=fn_80381560(abda_swap32s(raw));step/=denom;
+step=fn_80381560(abda_swap32s(raw))/denom;
 }else step=time/fn_80381560(self->samples);
 p=self->posA+self->index*4;
 Vec3Set_80025B28((Vec3_80025B28*)p,(Vec3_80025B28*)&a);p[3]=lbl_80571044;
@@ -15480,7 +15481,7 @@ fn_80028794(arg0,(s32)&a,(s32)&b,(s32)&camera);
 next=j+1;out=self->vertices;
 Vec3Set_80025B28((Vec3_80025B28*)((u8*)out+vertexOffset),(Vec3_80025B28*)&a);next=j+1;out=self->vertices;Vec3Set_80025B28(&out[next].pos,(Vec3_80025B28*)&b);break;
 case 1:
-u0=width*(f32)i+M2C_FIELD(self->uv,f32*,0x3c);
+u0=M2C_FIELD(self->uv,f32*,0x3c)+width*(f32)i;
 if(u0>M2C_FIELD(self->uv,f32*,0x44))u0=M2C_FIELD(self->uv,f32*,0x44);
 fn_80028794(arg0,(s32)&a,(s32)&b,(s32)&camera);
 next=j+1;out=self->vertices;
@@ -23269,9 +23270,10 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     f32 up[4];
     f32 side[4];
     f32 ofs[4];
-    f32 len;
     f32 y;
+    f32 len;
     void *cam;
+    u32 kind;
 
     if (arg1 == NULL) {
         return 0;
@@ -23308,7 +23310,8 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
 #define JP(i, o) (pos[i] + lbl_8057124C * SWF(o))
 #define JR(i, o) (pos[i] - lbl_8057124C * SWF(o) + fn_8039E128(SWF(o)))
 #define OUT(xx, yy, zz) SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x20), xx, yy, zz, lbl_80571234)
-    switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x0))) {
+    kind=SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0));
+    switch ((s32)kind) {
     default:
         len = fn_8039E128(SWF(0x18));
         RNDV(dir);
