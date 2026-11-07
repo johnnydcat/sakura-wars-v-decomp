@@ -10,10 +10,6 @@ static inline void BteBuildCommandC364(u8 *p, u16 value) {
     p[11]=value; p[12]=value>>8;
 }
 
-static inline void BteHidOpenDoneEFF78(u8 *tbl, u8 idx) {
-    tbl[idx*0x34+0xa]=1;
-    (*(void (**)(u32,u32,u32,u32))(tbl+0x340))(idx,0,0,0);
-}
 
 extern u8 lbl_8041F7A8[],lbl_8056F730[7],lbl_8056F738[7];
 s32 fn_802F1B90(const void*,u16);
