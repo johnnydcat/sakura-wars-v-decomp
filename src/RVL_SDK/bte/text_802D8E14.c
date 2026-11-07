@@ -4866,7 +4866,7 @@ static inline void fn_802E3960_ResetLinks(void) {
  }
 }
 
-static void fn_802E3960_ResetSco(void) {
+static inline void fn_802E3960_ResetSco(void) {
  extern u8 lbl_804D8ED8[];
  M2C_UNK fn_802D5CB0(s32);
  u8 *cb=lbl_804D8ED8;
