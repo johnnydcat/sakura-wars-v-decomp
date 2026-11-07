@@ -2875,6 +2875,9 @@ s32 fn_80167254(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_801673B4(void *);
+extern "C" void fn_8014BD84(void *,s32); extern "C" void fn_8014BE10(void *,s32);
+extern "C" void fn_800B7980(void *,void *,void *,void *,void *);
+extern "C" void fn_8015CEE0(void *,s32);
 extern "C" void fn_801676D4(void *);
 extern "C" void fn_801677AC(void *, s32, s32, s32);
 extern "C" s32 fn_801C0B18(s32);
