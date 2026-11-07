@@ -11756,8 +11756,9 @@ s32 fn_8001F110(void *arg0, u32 arg1) {
     return 0;
 }
 
-s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
-    s32 fn_8001F974(void *, s32, s32, u32, s32);
+#pragma cplusplus on
+extern "C" s32 fn_8001F974(void *, s32, s32, u32, s32);
+extern "C" s32 fn_8001F148(void *arg0, u32 arg1, u32 arg2, s32 arg3) {
     u32 a, b, c;
     f32 d, e, f, g, h, i, j, k, l, m, n, o, qq, rr;
     u32 s, t;
