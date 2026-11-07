@@ -5085,6 +5085,7 @@ s32 fn_80012054(s32 arg0) {
     }
     return var_r31;
 }
+#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 fn_800120F4(s32 arg0) {
@@ -15407,7 +15408,8 @@ SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
 f32 time,zero,denom,frac,width,step;
-s32 j,i,index,next;
+s32 j,index,next;
+s32 i;
 u32 raw;
 f32 *p;
 Vtx_80025B28 *out;
@@ -15439,8 +15441,8 @@ fn_8037ED84(self->nodesB+j*0x58,self->times[j],(self->posB+j*4)[0],(self->posB+j
 }}
 self->index=self->capacity-1;
 raw=M2C_FIELD(self->data,u32*,0x10);
-zero=fn_80381560(self->samples);
-step=fn_80381560(abda_swap32s(raw))/zero;
+denom=fn_80381560(self->samples);
+step=fn_80381560(abda_swap32s(raw))/denom;
 }else step=time/fn_80381560(self->samples);
 p=self->posA+self->index*4;
 Vec3Set_80025B28((Vec3_80025B28*)p,(Vec3_80025B28*)&a);p[3]=lbl_80571044;
