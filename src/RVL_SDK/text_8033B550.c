@@ -13485,7 +13485,6 @@ void fn_803589D0(s32 result, void *arg1) {
     }
 }
 #pragma dont_inline off
-#pragma inline_max_size(256)
 
 #pragma global_optimizer reset
 s8 fn_80358D10(void) {
