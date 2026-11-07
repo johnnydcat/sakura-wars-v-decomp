@@ -44958,34 +44958,42 @@ void *fn_80291C28(void) {
     return &lbl_803D2D98;
 }
 
-s32 fn_80291C34(u8 *arg0, s32 arg1, u16 *arg2, u16 *arg3, u16 *arg4) {
+#pragma use_lmw_stmw on
+s32 fn_80291C34(u8 *str, s32 len, u16 *arg2, u16 *arg3, u16 *arg4) {
+    const s8 *s = (const s8 *)str;
+    s16 *out0 = (s16 *)arg2;
+    s16 *out1 = (s16 *)arg3;
+    s16 *out2 = (s16 *)arg4;
     s32 i;
     s16 v0, v1, v2;
-    if (lbl_80570128 == 0) lbl_80570128 = 1;
-    *arg2 = 0;
-    *arg3 = 0;
-    *arg4 = 0;
-    if (arg0 == 0 && arg1 <= 0) return 0;
+
+    if (lbl_80570128 == 0) {
+        lbl_80570128++;
+    }
+    *out0 = 0;
+    *out1 = 0;
+    *out2 = 0;
+    if (s == NULL && len <= 0) {
+        return 0;
+    }
     v0 = lbl_803CBCC0[0x100];
-    for (i = 0; i < arg1; i++) {
-        s32 p = (s32)v0 * (s32)lbl_803CBCC0[0x80 + (s8)arg0[i]];
-        v0 = lbl_803CBCC0[(u32)p & 0x3FF];
+    for (i = 0; i < len; i++) {
+        v0 = lbl_803CBCC0[(v0 * lbl_803CBCC0[0x80 + s[i]]) % 1024];
     }
-    *arg2 = v0;
     v1 = lbl_803CBCC0[0x200];
-    for (i = 0; i < arg1; i++) {
-        s32 p = (s32)v1 * (s32)lbl_803CBCC0[0x80 + (s8)arg0[i]];
-        v1 = lbl_803CBCC0[(u32)p & 0x3FF];
+    for (i = 0; i < len; i++) {
+        v1 = lbl_803CBCC0[(v1 * lbl_803CBCC0[0x80 + s[i]]) % 1024];
     }
-    *arg3 = v1;
     v2 = lbl_803CBCC0[0x300];
-    for (i = 0; i < arg1; i++) {
-        s32 p = (s32)v2 * (s32)lbl_803CBCC0[0x80 + (s8)arg0[i]];
-        v2 = lbl_803CBCC0[(u32)p & 0x3FF];
+    for (i = 0; i < len; i++) {
+        v2 = lbl_803CBCC0[(v2 * lbl_803CBCC0[0x80 + s[i]]) % 1024];
     }
-    *arg4 = v2;
+    *out0 = v0;
+    *out1 = v1;
+    *out2 = v2;
     return 0;
 }
+#pragma use_lmw_stmw reset
 
 void fn_802923D8(void *arg0, u8 *dst) {
     u8 *a = M2C_FIELD(arg0, u8 **, 0);
