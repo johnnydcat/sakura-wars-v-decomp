@@ -4818,12 +4818,14 @@ s32 fn_80363EEC(void) {
 }
 
 s32 fn_80363EF4(void) {
-    M2C_UNK fn_80364CC4();
+    M2C_UNK fn_80364CC4(void *);
+    void *obj;
 
-    if (fn_80363EEC() == 0) {
+    obj = (void *) fn_80363EEC();
+    if (obj == NULL) {
         return 0;
     }
-    fn_80364CC4();
+    fn_80364CC4(obj);
     return 1;
 }
 
