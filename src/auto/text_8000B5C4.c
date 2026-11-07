@@ -580,6 +580,12 @@ static inline f32 ReadSwapF32(f32 *p) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
 }
+static inline f32 RandomComponent_80059364(f32 spread, f32 range, f32 center) {
+    f32 fn_8039E128(f32);
+    f32 random = fn_8039E128(range) - center;
+    return spread * random;
+}
+
 static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
     v[3] = w;
     v[1] = y;
@@ -42034,7 +42040,7 @@ void fn_8006E780(void *arg0) {
  o=0;
  p=fn_8007F8AC(mgr,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xf4));
  if(p) o=M2C_FIELD(p,void**,0xb8);
- if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,8)!=arg0) return;
+ if(M2C_FIELD(M2C_FIELD(arg0,volatile void**,0x38),void**,8)!=arg0) return;
  s.y=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x1c);
  s.x=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x18)+M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc)*0x14;
  if(o) {
