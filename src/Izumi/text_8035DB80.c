@@ -43,6 +43,9 @@ static inline s32 SelectMode(s32 flag) {
     }
     return 0;
 }
+static inline void *GetUnkE44(void *obj) {
+    return M2C_FIELD(obj, void **, 0xE44);
+}
 volatile u32 __IPCRegs[8] : 0xCD000000;
 extern u8 Scb_804EE300[84];
 typedef struct AlarmEntry {
@@ -1839,8 +1842,8 @@ f32 vz,vy,vx;
 if(arg1){vx=M2C_FIELD(arg0,f32*,0xC0);vy=M2C_FIELD(arg0,f32*,0xC4);vz=M2C_FIELD(arg0,f32*,0xC8);
 vx+=x;vy+=y;vz+=z;
 M2C_FIELD(arg0,f32*,0xC0)=vx;M2C_FIELD(arg0,f32*,0xC4)=vy;M2C_FIELD(arg0,f32*,0xC8)=vz;}
-if(arg2){f32 rz,ry,rx,rr;rx=M2C_FIELD(arg0,f32*,0xD0);rz=M2C_FIELD(arg0,f32*,0xD8);rx+=x;ry=M2C_FIELD(arg0,f32*,0xD4);rz+=z;rr=ry+y;
-M2C_FIELD(arg0,f32*,0xD0)=rx;M2C_FIELD(arg0,f32*,0xD4)=rr;M2C_FIELD(arg0,f32*,0xD8)=rz;}
+if(arg2){f32 vz,vy,vx;vx=M2C_FIELD(arg0,f32*,0xD0);vz=M2C_FIELD(arg0,f32*,0xD8);vx+=x;vy=M2C_FIELD(arg0,f32*,0xD4);vz+=z;vy+=y;
+M2C_FIELD(arg0,f32*,0xD0)=vx;M2C_FIELD(arg0,f32*,0xD4)=vy;M2C_FIELD(arg0,f32*,0xD8)=vz;}
 M2C_FIELD(arg0,s32*,0xF4)=1;
 }
 #pragma scheduling reset
