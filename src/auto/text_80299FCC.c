@@ -2883,8 +2883,7 @@ void fn_8029EF70(s32 arg0) {
     u8 *obj;
 
     level = OSDisableInterrupts();
-    obj = (u8 *)fn_8034B500(arg0);
-    if (obj[7] != 0) {
+    if ((obj = (u8 *)fn_8034B500(arg0))[7] != 0) {
         fn_8034B0C0(obj + 0x40);
         obj[6] = 0;
     }
@@ -3750,6 +3749,8 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma dont_inline on
 #pragma opt_common_subs off
+#pragma push
+#pragma scheduling off
 void fn_802A0A50(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
@@ -3760,6 +3761,7 @@ void fn_802A0A50(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
     return;
 }
+#pragma pop
 #pragma opt_common_subs reset
 #pragma dont_inline off
 #pragma cplusplus on
