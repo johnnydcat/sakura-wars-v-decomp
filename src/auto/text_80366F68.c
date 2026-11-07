@@ -10941,11 +10941,12 @@ one:
 #pragma push
 #pragma global_optimizer off
 #pragma cplusplus on
-s32 fn_8037ABB4(void *arg0) {
+extern "C" s32 fn_8037ABB4(void *arg0) {
 extern Cmd12 lbl_80439428;
 extern u8 lbl_803DA160[];
 Cmd12 cmd1,cmd2,cmd3,cmd4;
 Cmd12 *command;
+s32 a,b,c;
 u8 *base=(u8*)&lbl_80439428;
 s32 state=M2C_FIELD(arg0,s32 *,0x38);
 if(state==0)goto zero;
@@ -10958,7 +10959,8 @@ zero:
 if(M2C_FIELD(arg0,s16 *,0x16)==0){
 M2C_FIELD(arg0,s32 *,0x38)=state+1;
 command=(Cmd12*)(base+24);
-cmd1=*command;
+a=command->a;b=command->b;c=command->c;
+cmd1.a=a;cmd1.b=b;cmd1.c=c;
 if(!fn_8037A984(arg0,&cmd1,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54)))return fn_8037AA3C(arg0,3);
 return 0;
 }
@@ -10967,13 +10969,14 @@ M2C_FIELD(arg0,s32 *,0x38)=1;
 if(M2C_FIELD(arg0,s32 *,0x28)<0){
 M2C_FIELD(arg0,s32 *,0x38)=2;
 command=(Cmd12*)(base+36);
-cmd2=*command;
+a=command->a;b=command->b;c=command->c;
+cmd2.a=a;cmd2.b=b;cmd2.c=c;
 if(!fn_8037A984(arg0,&cmd2,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54)))return fn_8037AA3C(arg0,3);
 return 0;
 }
 two:
 M2C_FIELD(arg0,s32 *,0x38)=2;
-if(M2C_FIELD(arg0,u32 *,0x28)<=M2C_FIELD(arg0,u32 *,0x50)){
+if(M2C_FIELD(arg0,u32 *,0x50)>=M2C_FIELD(arg0,u32 *,0x28)){
 fn_80379EB8(lbl_803DA160+0x28);
 return fn_8037AA3C(arg0,13);
 }
@@ -10985,13 +10988,15 @@ M2C_FIELD(arg0,u32 *,0x54)=M2C_FIELD(arg0,u32 *,0x28)-M2C_FIELD(arg0,u32 *,0x50)
 }else M2C_FIELD(arg0,u32 *,0x54)=M2C_FIELD(arg0,u32 *,0x28)-M2C_FIELD(arg0,u32 *,0x50);
 M2C_FIELD(arg0,s32 *,0x38)++;
 command=(Cmd12*)(base+48);
-cmd3=*command;
+a=command->a;b=command->b;c=command->c;
+cmd3.a=a;cmd3.b=b;cmd3.c=c;
 if(!fn_8037A984(arg0,&cmd3,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54)))return fn_8037AA3C(arg0,3);
 return 0;
 three:
 M2C_FIELD(arg0,s32 *,0x38)=state+1;
 command=(Cmd12*)(base+60);
-cmd4=*command;
+a=command->a;b=command->b;c=command->c;
+cmd4.a=a;cmd4.b=b;cmd4.c=c;
 if(!fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54)))return fn_8037AA3C(arg0,3);
 return 0;
 }
@@ -11185,6 +11190,7 @@ cmd3=*command;if(fn_8037A984(arg0,&cmd3,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0
 state3:M2C_FIELD(arg0,s32*,0x38)++;command=(Cmd12*)(base+0xFC);
 cmd4=*command;if(fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54))==0)return fn_8037AA3C(arg0,3);return 0;
 }
+#pragma global_optimizer on
 
 s32 fn_8037B8E0(void *arg0) {
  extern Cmd12 lbl_80439428;
