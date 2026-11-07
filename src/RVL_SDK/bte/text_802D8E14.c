@@ -2473,6 +2473,7 @@ fn_802D9560(&packet);
 #pragma global_optimizer off
 #pragma dont_inline on
 #pragma opt_common_subs off
+#pragma global_optimizer on
 void fn_802DD714(u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -10844,12 +10845,12 @@ void *fn_802F3ED0(u8 *arg0) {
     void fn_802D8780(void *, const void *);
     extern u8 lbl_804DBFA0[];
     extern char lbl_8041E7B0[], lbl_8041E7D0[];
-    u16 len;
-    u8 *ret;
-    u16 olen;
+    u8 *link;
     u32 flag;
     u8 *ohdr;
-    u8 *link;
+    u16 olen;
+    u8 *ret;
+    u16 len;
     u8 *hdr;
     u32 handle;
 
@@ -12338,7 +12339,7 @@ void fn_802F809C(s32 arg0,u8 arg1,BtePacket *arg2) {
 void *fn_802F88B0(s32,u32);void fn_802F8A64(void*,s32,u32);void fn_802FB778(s32,s32,s32);
 M2C_UNK fn_802D5CB0(s32);M2C_UNK fn_802D60E0(void*,void*);
 extern u8 lbl_8041EE60[],lbl_8041EE84[];
-u8 *p;u32 flags;u16 len;u8 *data;u32 ch;s32 i;
+u8 *p;u32 flags;u16 len;const u8 *data;u32 ch;s32 i;
 p=fn_802F88B0((s32)arg0,arg1);flags=0;
 if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void*)0x90003,lbl_8041EE60,arg2->length);
 if(!p){fn_802D5CB0((s32)arg2);return;}
@@ -12347,7 +12348,7 @@ fn_802F8A64(p,1,1);
 data=(u8*)arg2;
 data+=arg2->offset;
 data+=8;
-M2C_FIELD(p,void (**)(u32,void*,u32),0x94)(p[0],data,arg2->length);
+M2C_FIELD(p,void (**)(u32,void*,u32),0x94)(p[0],(void*)data,arg2->length);
 fn_802D5CB0((s32)arg2);return;
 }
 len=arg2->length;
