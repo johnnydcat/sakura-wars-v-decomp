@@ -25679,6 +25679,7 @@ M2C_UNK fn_800D8848(M2C_UNK arg0) {
         }
     }
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 void *fn_800D88EC(void) {
     extern u8 lbl_803BA4C0[720];
