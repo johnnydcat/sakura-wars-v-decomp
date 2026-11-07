@@ -46057,10 +46057,3 @@ s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
-#pragma push
-#pragma inline all
-static inline void *GetActorBB4(void) {
-    extern M2C_UNK lbl_8056FFBC;
-    return M2C_FIELD((void *)lbl_8056FFBC, void **, 0xBB4);
-}
-#pragma pop
