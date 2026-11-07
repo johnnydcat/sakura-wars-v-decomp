@@ -29,11 +29,6 @@ M2C_UNK fn_8039E28C(void*);
 M2C_UNK fn_8039EBA4(),fn_8039E560(),fn_8039E750(),fn_80362420(),fn_80362408();
 f32 fn_8036EBA0(),fn_8036EBA8();
 
-typedef struct RenderWork8002B424 {
-    f32 distance, bounds[4];
-    f32 translate[4], color[4], view[4], origin[4], delta[4], temp[4];
-    f32 screen[16], rotation[12], matrix[12];
-} RenderWork8002B424;
 static inline u32 PackColor8002B424(f32 scale, const f32 *c) {
     u32 rg=(u8)(s32)(scale*c[0]);
     rg=(rg&~0xFF00)|(((s32)(scale*c[1])<<8)&0xFF00);
