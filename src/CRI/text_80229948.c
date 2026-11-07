@@ -6873,9 +6873,7 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  if(!haveCommon) {
  if(size<18)return 0;
  raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
- raw32=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));
- raw32=(((raw32<<24)|((raw32<<8)&0xFF0000)) | ((raw32>>24)|((raw32>>8)&0xFF00)));
- *arg4=raw32;
+ rawSize=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((rawSize<<24)|((rawSize<<8)&0xFF0000)) | ((rawSize>>24)|((rawSize>>8)&0xFF00)));
  raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
  exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));
  exponent=(((exponent>>8)&0xFF)|((exponent<<8)&0xFF00));
@@ -8051,11 +8049,12 @@ return arg1;
 
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
+#pragma opt_common_subs off
 s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10) {
     extern const s32 lbl_803CC5B8[];
     s32 hist1, hist2, hist4;
     s32 i, j;
-    register s32 b2;
+    s32 b2;
     s16 x1, x2;
     s32 n;
     s32 hist3;
@@ -8137,6 +8136,7 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     histB[1] = hist4;
     return arg1;
 }
+#pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
@@ -14128,7 +14128,7 @@ else if ((u32)arg0 > 7) HookReportSlot(state, lbl_803CE0E0 + 0xC3);
 else {
 u8 *base=(u8*)state->slots;s32 column=arg1*12;s32 offset=arg0*72;
 M2C_FIELD(base,s32*,column+offset)=0;
-row=(struct HookSlot*)(base+offset+column);
+row=(struct HookSlot*)(column+(base+offset));
 row->arg=0;row->unk8=0;
 }
 if (state->callbacks[1].fn != NULL) {
@@ -19402,7 +19402,7 @@ config[5]=M2C_FIELD(arg0,s32 *,20);
 config[6]=M2C_FIELD(arg0,s32 *,24);
 config[7]=M2C_FIELD(arg0,s32 *,28);
 cfg=config;
-M2C_FIELD(g,void **,0x3508)=lbl_803CFC88;
+M2C_FIELD(g,void **,0x3508)=&lbl_803CFC88[0];
 fn_8024E50C();
 config[2]-=2;if(config[2]<0) config[2]=0;
 if(M2C_FIELD(g,s32 *,0)==0) {
@@ -29258,10 +29258,10 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             fn_8028280C(temp);
         }
         obj = M2C_FIELD(arg0, s32 *, 0x2670);
-        b = M2C_FIELD(arg0, s32 *, 0xB0);
-        a = M2C_FIELD(arg0, s32 *, 0xAC);
-        M2C_FIELD(arg0, s32 *, 0x940) = a;
         c = M2C_FIELD(arg0, s32 *, 0xB4);
+        a = M2C_FIELD(arg0, s32 *, 0xAC);
+        b = M2C_FIELD(arg0, s32 *, 0xB0);
+        M2C_FIELD(arg0, s32 *, 0x940) = a;
         M2C_FIELD(arg0, s32 *, 0x944) = b;
         M2C_FIELD(arg0, s32 *, 0x948) = c;
         if (obj == 0) {
@@ -35586,6 +35586,7 @@ s32 fn_8027ED88(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_common_subs off
 void fn_8027EDBC(void) {
     s32 fn_80272D98(void *);
     M2C_UNK fn_80272DCC(M2C_UNK *);
@@ -35664,6 +35665,7 @@ void fn_8027EDBC(void) {
         }
     }
 }
+#pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 
 s32 fn_8027EFFC(void *arg0) {
@@ -40284,7 +40286,6 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
     }
 }
 
-#pragma peephole on
 #pragma global_optimizer reset
 void fn_80289068(void) {
     void fn_80289070();
@@ -41297,10 +41298,9 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
                 seps = (s8 *)&lbl_803D2880[0x27];
                 for (len = 0; *a != 0; a++, len++) {
                     for (s = seps; *s != 0; s++) {
-                        if (*a != *s) {
-                            continue;
+                        if (*a == *s) {
+                            goto next;
                         }
-                        goto next;
                     }
                 }
             }
