@@ -5715,11 +5715,18 @@ void fn_803926AC(void *arg0, f32 farg0) {
     }
 }
 
-void fn_803926BC(void *arg0, const void *arg1) {
-    if (arg0 == NULL) {
+void fn_803926BC(void *arg0, const f32 *arg1) {
+    f32 *dst;
+
+    if ((arg0 == NULL) || (arg1 == NULL)) {
         return;
     }
-    fn_803926BC_set(arg0, arg1);
+    dst = &M2C_FIELD(arg0, f32 *, 0xC4);
+    dst[0] = arg1[0];
+    dst[1] = arg1[1];
+    dst[2] = arg1[2];
+    dst[3] = arg1[3];
+    M2C_FIELD(arg0, s32 *, 0x110) = 1;
 }
 
 void fn_803926FC(s32 arg0) {
@@ -15219,13 +15226,12 @@ f32 fn_803A58AC(s32 arg0) {
     extern f32 lbl_80575C34;
     f32 var_f1;
 
-    if (lbl_80570C2C != 0) {
-        var_f1 = (f32) arg0 / lbl_80575C30;
-    } else {
-        var_f1 = (f32) arg0 / lbl_80575C30;
-    }
+    var_f1 = (f32) arg0 / lbl_80575C30;
     if (var_f1 > lbl_80575C34) {
         var_f1 = (f32) arg0 / lbl_80575C30;
+    }
+    if (lbl_80570C2C == 0) {
+        return var_f1;
     }
     return var_f1;
 }
@@ -18773,17 +18779,17 @@ static inline s32 fn_803ACF94_copy(void *arg0, void *data, s32 size) {
 s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     s32 fn_803ACE58();
     s32 count;
-    s32 n;
 
     if (arg1 == NULL) {
-        return fn_803ACF94_alloc(arg0, arg2);
+        if (arg2 <= 0) {
+            return 0;
+        }
+        return fn_803ACD20(arg0, arg2);
     }
     count = M2C_FIELD(arg1, s32 *, 8);
     if (count > 1) {
-        n = count - 1;
-        M2C_FIELD(arg1, s32 *, 8) = n;
-        n = M2C_FIELD(arg1, s32 *, 4);
-        return fn_803ACF94_copy(arg0, (u8 *) arg1 + 0xC, n);
+        M2C_FIELD(arg1, s32 *, 8) = count - 1;
+        return fn_803ACF94_copy(arg0, (u8 *) arg1 + 0xC, M2C_FIELD(arg1, s32 *, 4));
     }
     return fn_803ACE58(arg0, arg1, arg2);
 }
@@ -18833,22 +18839,20 @@ static inline s32 VReader_readCurrent(VReader *reader) {
     return reader->read(data + reader->unk8);
 }
 
-#pragma peephole off
+#pragma optimization_level 3
 extern "C" s32 fn_803AD0C0(void *arg0) {
 extern u8 *lbl_8056FC10;
 VReader *reader=(VReader *)arg0;
 void *node=reader->unk4;
 u8 *data;
 if(node==NULL) return 0;
-else {
 reader->unk8=0;
 node=M2C_FIELD(node,void **,0);
 if(node!=NULL) data=(u8 *)node+0xC;
 else data=lbl_8056FC10;
 return reader->read(data+reader->unk8);
 }
-}
-#pragma peephole reset
+#pragma optimization_level reset
 #pragma cplusplus reset
 void fn_803AD10C(void) {
 
