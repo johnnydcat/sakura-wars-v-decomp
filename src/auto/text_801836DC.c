@@ -25121,7 +25121,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                 }
             }
             if (M2C_FIELD(elem, s32 *, 0x50) == 0) {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0xCE8 + M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) * 4) = elem;
+                M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) * 4 + 0xCE8) = elem;
                 M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) + 1;
             }
         }
@@ -25130,8 +25130,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
         u8 *w = (u8 *) M2C_FIELD(arg0, void **, 0x8C);
         u8 **arr = (u8 **) (w + 0xCE8);
         u32 cnt = M2C_FIELD(w, u32 *, 0xCE4);
-        s32 b;
-        u32 a;
+        u32 b, a;
         for (a = 0; a < cnt; a++) {
             for (b = a + 1; b < cnt; b++) {
                 u8 *rhs=arr[b];
@@ -36297,14 +36296,8 @@ void fn_801D0F50(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-static inline s32 Kind801D0FF0(u32 flags) {
-    s32 kind = 4;
-    if (flags & 0x800) {
-        kind = 5;
-    }
-    return kind;
-}
-
+#pragma push
+#pragma dont_inline off
 void fn_801D0FF0(void *arg0) {
     extern const f32 lbl_805739F8, lbl_805739FC, lbl_80573A28;
     extern const char lbl_803C4E48[];
@@ -36486,11 +36479,7 @@ void fn_801D0FF0(void *arg0) {
         fn_801CFE44(M2C_FIELD(arg0, void **, 0xCC), 1, 1, 0);
         node = fn_8001787C(0x8C);
         if (node) {
-            s32 kind = 4;
-            if (M2C_FIELD(arg0, u32 *, 4) & 0x800) {
-                kind = 5;
-            }
-            node = (void *)fn_800CC838(node, arg0, kind);
+            node = (void *)fn_800CC838(node, arg0, Kind801D0FF0(M2C_FIELD(arg0, u32 *, 4)));
         }
         M2C_FIELD(arg0, void **, 0xD0) = node;
         M2C_FIELD(arg0, s32 *, 0x58)++;
@@ -36508,6 +36497,7 @@ void fn_801D0FF0(void *arg0) {
         goto state2;
     }
 }
+#pragma pop
 
 #pragma global_optimizer reset
 void fn_801D1618(void *arg0){
