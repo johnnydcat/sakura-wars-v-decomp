@@ -1,5 +1,13 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
+u16 out;
+if (a >= 0xE0)
+out = ((b << 7) & 0x7C00) | ((g << 2) & 0x3E0) | (0x8000 | ((r >> 3) & 0x1F));
+else
+out = ((b << 4) & 0xF00) | (g & 0xF0) | ((r >> 4) & 0xF) | ((a << 7) & 0x7000);
+dst[idx] = out;
+}
 void fn_803AABF8(void *);
 static inline void Free803A1B84(void *ptr) { if (ptr != NULL) fn_803AABF8(ptr); }
 typedef struct Flags8039D224 { s32 reserved, first, second, third; } Flags8039D224;
