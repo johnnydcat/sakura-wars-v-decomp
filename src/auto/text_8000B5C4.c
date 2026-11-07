@@ -8394,6 +8394,7 @@ case 5: strcpy(arg1,(char *)lbl_803B7618+361); break;
 }
 
 #pragma cplusplus off
+#pragma fp_contract off
 void fn_800182E4(void *arg0) {
     extern void *lbl_8043B948[4]; extern u8 lbl_803B7618[]; extern s32 lbl_8043B210[24];
     extern s32 lbl_8056FCD8,lbl_8056FCE0;
@@ -8451,8 +8452,7 @@ void fn_800182E4(void *arg0) {
                 if (temp_r0_2 >= temp_r4) {
                     var_f0 = M2C_FIELD(temp_r3,f32*,0x20);
                 } else {
-                    temp_f2 = M2C_FIELD(temp_r3,f32*,0x1C);
-                    var_f0 = temp_f2 + (((f32) temp_r0_2 * (M2C_FIELD(temp_r3,f32*,0x20) - temp_f2)) / (f32) temp_r4);
+                    var_f0 = M2C_FIELD(temp_r3,f32*,0x1C) + (((f32) temp_r0_2 * (M2C_FIELD(temp_r3,f32*,0x20) - M2C_FIELD(temp_r3,f32*,0x1C))) / (f32) temp_r4);
                 }
                 M2C_FIELD(arg0,f32*,0x2FC0) = var_f0;
                 M2C_FIELD(arg0,u16*,0x2FC4) = fn_8035BE50();
@@ -8603,6 +8603,7 @@ block_43:
         }
     }
 }
+#pragma fp_contract reset
 
 #pragma pop
 
