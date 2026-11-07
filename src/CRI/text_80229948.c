@@ -1,6 +1,13 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #pragma push
+#pragma sdata_threshold 0
+#pragma sbss_threshold 0
+static u32 s_savedInfo[9];
+static u8 s_saved28[8];
+static u8 s_saved30[0x40];
+#pragma pop
+#pragma push
 #pragma dont_inline off
 #pragma always_inline on
 static inline void CriSetEntryActive(void *entry) { M2C_FIELD(entry,s32*,0x50)=1; }
@@ -13984,8 +13991,7 @@ void fn_80244D04(void *arg0) {
     fn_80244ED8();
 }
 
-#pragma push
-#pragma opt_propagation off
+#pragma opt_common_subs off
 M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
@@ -13996,7 +14002,7 @@ M2C_UNK fn_80244D08(void) {
  state->depth++;
  }
 }
-#pragma pop
+#pragma opt_common_subs reset
 #pragma opt_propagation reset
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
@@ -14809,8 +14815,7 @@ void fn_80247580(void) {
     fn_80247514();
 }
 
-#pragma push
-#pragma optimization_level 2
+#pragma optimization_level 0
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern s32 lbl_80461348[];
@@ -14820,7 +14825,7 @@ const char *version = lbl_803CE2DC;
 if (lbl_80461348[0] == 0) memset(lbl_80461350,0,0xE40);
 lbl_80461348[0]++;
 }
-#pragma pop
+#pragma optimization_level reset
 void fn_802475DC(void) {
     M2C_UNK fn_80247B38(s32);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -16970,14 +16975,16 @@ void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
 #pragma push
 #pragma global_optimizer off
 void fn_8024B788(s32 arg0) {
- void fn_8024B7D4(void);
- void fn_8024B954(void *, void *, void *);
- extern u8 lbl_8046D908[3][0x400];
- *(s32 *)(lbl_8046D908[3]+0x48)=arg0;
- *(s32 *)(lbl_8046D908[3]+0x4C)=arg0+0x1000;
- *(s32 *)(lbl_8046D908[3]+0x50)=arg0+0x2000;
- fn_8024B954((u8 *)lbl_8046D908[3]-0xC00,(u8 *)lbl_8046D908[3]-0x800,(u8 *)lbl_8046D908[3]-0x400);
- fn_8024B7D4();
+    void fn_8024B7D4(void);
+    void fn_8024B954(void *, void *, void *);
+    extern u8 lbl_8046D908[3][0x400];
+    u8 *p = lbl_8046D908[0];
+
+    M2C_FIELD(p, s32 *, 0xC48) = arg0;
+    M2C_FIELD(p, s32 *, 0xC4C) = arg0 + 0x1000;
+    M2C_FIELD(p, s32 *, 0xC50) = arg0 + 0x2000;
+    fn_8024B954(&p[0], &p[0x400], &p[0x800]);
+    fn_8024B7D4();
 }
 #pragma pop
 #pragma push
@@ -22084,27 +22091,19 @@ void fn_80255FE8(s32 arg0) {
     fn_80256028(arg0);
 }
 
-#pragma opt_propagation off
+#pragma optimization_level 2
 M2C_UNK fn_80256028(s32 arg0) {
-s32 entries=arg0+0xAD8;
-s32 buffer=arg0+0x380;
-s32 mode=4;
-if(M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
-M2C_FIELD(arg0,s32*,0xAD4)=mode;
-M2C_FIELD(entries,s32*,0*4)=buffer;
-M2C_FIELD(entries,s32*,2*4)=buffer;
-M2C_FIELD(entries,s32*,4*4)=buffer;
-M2C_FIELD(entries,s32*,6*4)=buffer;
-M2C_FIELD(entries,s32*,8*4)=buffer;
-M2C_FIELD(entries,s32*,10*4)=buffer;
-M2C_FIELD(entries,s32*,1*4)=8;
-M2C_FIELD(entries,s32*,3*4)=8;
-M2C_FIELD(entries,s32*,5*4)=8;
-M2C_FIELD(entries,s32*,7*4)=8;
-M2C_FIELD(entries,s32*,9*4)=8;
-M2C_FIELD(entries,s32*,11*4)=8;
+ s32 *entries = (s32 *)(arg0 + 0xAD8);
+ s32 buffer = arg0 + 0x380;
+ s32 mode = 4;
+ if (M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
+ M2C_FIELD(arg0,s32*,0xAD4)=mode;
+ entries[0]=buffer; entries[2]=buffer; entries[4]=buffer;
+ entries[6]=buffer; entries[8]=buffer; entries[10]=buffer;
+ entries[1]=8; entries[3]=8; entries[5]=8;
+ entries[7]=8; entries[9]=8; entries[11]=8;
 }
-#pragma opt_propagation reset
+#pragma optimization_level reset
 #pragma global_optimizer off
 void fn_80256080(void *arg0) {
     s32 *entries = (s32 *) ((u8 *) arg0 + 0xAA4);
@@ -42970,7 +42969,7 @@ void fn_80289254(void) {
     fn_8028B7AC();
 }
 
-#pragma global_optimizer on
+#pragma scheduling off
 s32 fn_80289258(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_8028AEDC(s32,s32,s32);
 s32 mode;
@@ -42982,7 +42981,7 @@ default: return -0xCD;
 }
 return fn_8028AEDC(arg0,arg1,mode);
 }
-#pragma global_optimizer reset
+#pragma scheduling reset
 
 void fn_80289298(void) {
 
