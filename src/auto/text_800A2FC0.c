@@ -4040,7 +4040,6 @@ s32 fn_800A9720(s32 arg0) {
     return arg0;
 }
 
-#pragma opt_propagation off
 M2C_UNK fn_800A9750(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp;
@@ -9385,14 +9384,15 @@ off+=20; ++i;
 return M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(count-1)*20,f32*,8);
 }
 #pragma global_optimizer reset
+#pragma optimization_level 4
 f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
-    extern const f32 lbl_80571DD4;
-    extern const f32 lbl_80571DE0;
-    f32 temp_f4;
+extern const f32 lbl_80571DD4;
+extern const f32 lbl_80571DE0;
+f32 u = lbl_80571DD4 - farg0;
 
-    temp_f4 = lbl_80571DD4 - farg0;
-    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * (lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4) * farg0)));
+return farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0) + (u * (M2C_FIELD(arg1, f32 *, 0) * u) + u * ((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)) * farg0));
 }
+#pragma optimization_level reset
 
 void *fn_800B4E80(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
