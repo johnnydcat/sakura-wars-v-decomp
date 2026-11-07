@@ -13,6 +13,9 @@ static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[in
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
 typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
+typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
+typedef struct AnimVec3_7708 { f32 x, y, z; } AnimVec3_7708;
+typedef struct AnimRow7708 { f32 scale; AnimVec4_7708 a; AnimVec4_7708 b; AnimVec3_7708 pos; } AnimRow7708;
 extern u8 lbl_803C6C70[];
 extern u8 lbl_803C6C84[];
 extern u8 lbl_803C6C98[];
@@ -4226,32 +4229,28 @@ void fn_801F7020(void *arg0, void *arg1) {
     M2C_UNK fn_80369938(s32, void *, void *);
     M2C_UNK fn_80369E98(s32, s32);
     M2C_UNK fn_80369EA0(s32, s32, s32);
-    extern const AnimData7708 lbl_803C7708[];
+    extern const AnimEntry7708 lbl_803C7708[][6];
     extern const f32 lbl_8057448C, lbl_8057456C, lbl_80574570, lbl_80574574;
-    AnimData7708 d;
+    AnimEntry7708 d;
     f32 params[8];
     f32 pos[4];
     f32 sp10[4];
     f32 sp8;
-    s32 type;
-    s32 index;
     s32 r31;
     f32 f31;
     s32 handle;
 
-    type = fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6;
-    index = fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34)) + type;
+    d = *(lbl_803C7708[0] + (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))));
     r31 = 1;
-    d = lbl_803C7708[index];
-    params[7] = d.f[4];
-    f31 = d.f[0];
-    params[4] = d.f[1];
-    params[5] = d.f[2];
-    params[6] = d.f[3];
-    params[3] = d.f[8];
-    params[0] = d.f[5];
-    params[1] = d.f[6];
-    params[2] = d.f[7];
+    params[7] = d.a[3];
+    f31 = d.scale;
+    params[4] = d.a[0];
+    params[5] = d.a[1];
+    params[6] = d.a[2];
+    params[3] = d.b[3];
+    params[0] = d.b[0];
+    params[1] = d.b[1];
+    params[2] = d.b[2];
     if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) == 1) {
         r31 = fn_801E6AF0(M2C_FIELD(arg0, s32 *, 0x34), (u8 *)arg0 + 0xE0, sp10, &sp8);
         if (r31 != 0) {
@@ -4271,9 +4270,9 @@ void fn_801F7020(void *arg0, void *arg1) {
             f31 = lbl_8057448C;
         }
     } else {
-        pos[2] = d.f[11];
-        pos[1] = d.f[10];
-        pos[0] = d.f[9];
+        pos[0] = d.pos[0];
+        pos[1] = d.pos[1];
+        pos[2] = d.pos[2];
         pos[3] = lbl_8057448C;
     }
     fn_80362BB0(arg1);
