@@ -4017,7 +4017,7 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
     for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
         size = M2C_FIELD(blk, u32 *, 4);
         data = (u32) (blk + 0x10);
-        candidate = (size + data - arg1) & ~(arg2 - 1);
+        candidate = ~(arg2 - 1) & (size + data - arg1);
 
         if ((s32) (candidate - data) >= 0 && best > size) {
             found = blk;
@@ -4418,16 +4418,16 @@ s32 fn_80342910(void *arg0, s32 arg1) {
 
 void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
+    s16 *vol;
+    s16 *sur;
     AiTables *tables = &lbl_80426B88;
     s32 left = M2C_FIELD(arg0, s32 *, 0x18);
     s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
     s32 invLeft = 0x7F - left;
     s32 invRight = 0x7F - right;
-
     if (lbl_8057069C == 3) {
-        s16 *vol = tables->volume16;
-        s16 *sur = tables->surround;
-
+        vol = tables->volume16;
+        sur = tables->surround;
         M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
         M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
@@ -4436,7 +4436,6 @@ void fn_80342930(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x38) = sur[left];
     } else {
         s32 *vol = tables->volume;
-
         M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
         M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
@@ -5686,11 +5685,19 @@ void fn_803462C0(f32 (*m)[4], f32 x, f32 y, f32 z) {
     m[0][0] = one;
 }
 
-f32 fn_80346300(f64 farg0, f64 farg1, f64 farg2) {
-    M2C_ERROR(/* unknown instruction: ps_sum1 $f5, $f1, $f5, $f5 */);
-    M2C_ERROR(/* unknown instruction: ps_sum1 $f7, $f2, $f7, $f7 */);
-    M2C_ERROR(/* unknown instruction: ps_sum1 $f8, $f3, $f8, $f8 */);
-    return (f32) farg0;
+void fn_80346300(void *src, void *dst, f32 x, f32 y, f32 z) {
+    M2C_FIELD(dst, f32 *, 0x0) = M2C_FIELD(src, f32 *, 0x0);
+    M2C_FIELD(dst, f32 *, 0x4) = M2C_FIELD(src, f32 *, 0x4);
+    M2C_FIELD(dst, f32 *, 0x8) = M2C_FIELD(src, f32 *, 0x8);
+    M2C_FIELD(dst, f32 *, 0xC) = x;
+    M2C_FIELD(dst, f32 *, 0x10) = M2C_FIELD(src, f32 *, 0x10);
+    M2C_FIELD(dst, f32 *, 0x14) = M2C_FIELD(src, f32 *, 0x14);
+    M2C_FIELD(dst, f32 *, 0x18) = M2C_FIELD(src, f32 *, 0x18);
+    M2C_FIELD(dst, f32 *, 0x1C) = y;
+    M2C_FIELD(dst, f32 *, 0x20) = M2C_FIELD(src, f32 *, 0x20);
+    M2C_FIELD(dst, f32 *, 0x24) = M2C_FIELD(src, f32 *, 0x24);
+    M2C_FIELD(dst, f32 *, 0x28) = M2C_FIELD(src, f32 *, 0x28);
+    M2C_FIELD(dst, f32 *, 0x2C) = z;
 }
 
 void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
@@ -5807,6 +5814,21 @@ void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     m[3][3] = 1.0f;
 }
 
+#pragma scheduling off
+void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]) {
+    __vec2x32float__ *s = (__vec2x32float__ *)src;
+    __vec2x32float__ *d = (__vec2x32float__ *)dst;
+    d[0] = s[0];
+    d[1] = s[1];
+    d[2] = s[2];
+    d[3] = s[3];
+    d[4] = s[4];
+    d[5] = s[5];
+    d[6] = s[6];
+    d[7] = s[7];
+}
+#pragma scheduling reset
+
 #pragma fp_contract off
 extern const f32 lbl_80575538, lbl_80575540;
 void fn_80346700(const f32 (*)[4], f32 (*)[4]);
@@ -5851,6 +5873,35 @@ void fn_80346A60(void) {
     M2C_ERROR(/* unknown instruction: ps_sum0 $f4, $f4, $f3, $f5 */);
     M2C_ERROR(/* unknown instruction: ps_muls0 $f2, $f2, $f5 */);
     M2C_ERROR(/* unknown instruction: ps_muls0 $f3, $f3, $f5 */);
+}
+
+f32 fn_80346B00(void) {
+    M2C_ERROR(/* unknown instruction: ps_mul $f2, $f2, $f3 */);
+    M2C_ERROR(/* unknown instruction: ps_madd $f3, $f5, $f4, $f2 */);
+    return M2C_ERROR(/* unknown instruction: ps_sum0 $f1, $f3, $f2, $f2 */);
+}
+
+f32 fn_80346B20(void *arg0, void *arg1) {
+    M2C_ERROR(/* unknown instruction: ps_merge10 $f6, $f1, $f1 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f4, $f1, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f7, $f1, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_msub $f5, $f0, $f3, $f4 */);
+    M2C_ERROR(/* unknown instruction: ps_msub $f8, $f0, $f6, $f7 */);
+    M2C_ERROR(/* unknown instruction: ps_merge11 $f9, $f5, $f5 */);
+    M2C_ERROR(/* unknown instruction: ps_merge01 $f10, $f5, $f8 */);
+    M2C_ERROR(/* unknown instruction: ps_neg $f10, $f10 */);
+    return M2C_ERROR(/* psq_l unimplemented */);
+}
+
+f32 fn_80346B60(void) {
+    M2C_ERROR(/* unknown instruction: ps_mul $f2, $f0, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_sub $f5, $f4, $f4 */);
+    M2C_ERROR(/* unknown instruction: ps_madd $f2, $f1, $f1, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_sum0 $f2, $f2, $f2, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_sub $f4, $f2, $f4 */);
+    M2C_ERROR(/* unknown instruction: ps_sel $f3, $f4, $f3, $f5 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f0, $f0, $f3 */);
+    return M2C_ERROR(/* unknown instruction: ps_muls0 $f1, $f1, $f3 */);
 }
 
 #pragma fp_contract reset
@@ -7355,6 +7406,40 @@ void *__OSGetExceptionHandler(u8 exception) {
     return OSExceptionTable_805706C8[exception];
 }
 
+void OSExceptionVector(u32 r3, u32 r4, u32 r5) {
+    u8 *context = *(u8 **)0xC0;
+    M2C_FIELD(context, u32 *, 0x0C) = r3;
+    M2C_FIELD(context, u32 *, 0x10) = r4;
+    M2C_FIELD(context, u32 *, 0x14) = r5;
+    M2C_FIELD(context, u16 *, 0x1A2) |= 2;
+}
+
+#pragma use_lmw_stmw on
+void OSDefaultExceptionHandler(void) {
+ void __OSUnhandledException(s16, void *, u32, u32);
+ void *context = *(void **)0x800000C0;
+ M2C_FIELD(context, u32 *, 0x1A8) = __mfspr(913);
+ M2C_FIELD(context, u32 *, 0x1AC) = __mfspr(914);
+ M2C_FIELD(context, u32 *, 0x1B0) = __mfspr(915);
+ M2C_FIELD(context, u32 *, 0x1B4) = __mfspr(916);
+ M2C_FIELD(context, u32 *, 0x1B8) = __mfspr(917);
+ M2C_FIELD(context, u32 *, 0x1BC) = __mfspr(918);
+ M2C_FIELD(context, u32 *, 0x1C0) = __mfspr(919);
+ __OSUnhandledException(0, context, __mfspr(18), __mfspr(19));
+}
+#pragma use_lmw_stmw reset
+
+s32 __OSPSInit(void) {
+    u32 PPCMfhid2(void);
+    void PPCMthid2(u32);
+    s32 ICFlashInvalidate(void);
+
+    PPCMthid2(PPCMfhid2() | 0xA0000000);
+    ICFlashInvalidate();
+    __sync();
+    return 0;
+}
+
 u8 fn_8034AC30(void) {
     return (u8) *(s32 *)0xCD006024;
 }
@@ -7568,6 +7653,19 @@ void DecrementerExceptionCallback(s32 exception, OSContext *context) {
     __OSReschedule();
     OSLoadContext(context);
 }
+
+#pragma use_lmw_stmw on
+void DecrementerExceptionHandler(u8 exception, void *context) {
+M2C_FIELD(context,u32 *,0x1A8)=__mfspr(913);
+M2C_FIELD(context,u32 *,0x1AC)=__mfspr(914);
+M2C_FIELD(context,u32 *,0x1B0)=__mfspr(915);
+M2C_FIELD(context,u32 *,0x1B4)=__mfspr(916);
+M2C_FIELD(context,u32 *,0x1B8)=__mfspr(917);
+M2C_FIELD(context,u32 *,0x1BC)=__mfspr(918);
+M2C_FIELD(context,u32 *,0x1C0)=__mfspr(919);
+DecrementerExceptionCallback(exception, context);
+}
+#pragma use_lmw_stmw reset
 
 s32 fn_8034B460(s32 arg0) {
     s32 fn_80309180(void *);
@@ -7911,11 +8009,11 @@ void DCInvalidateRange(void *arg0, u32 arg1) {
 }
 
 M2C_UNK DCFlushRange(void *addr, s32 size) {
- if ((u32)size > 0) {
- u32 count = ((u32)size + ((u32)addr & 31) + 31) >> 5;
- do { __dcbf(addr, 0); addr = (u8*)addr + 32; } while (--count);
- __sync();
- }
+    if ((u32)size > 0) {
+        u32 count = ((u32)size + ((u32)addr & 31) + 31) >> 5;
+        do { __dcbf(addr, 0); addr = (u8*)addr + 32; } while (--count);
+        __sync();
+    }
 }
 
 void fn_8034BE40(void *p, s32 size) {
@@ -7927,11 +8025,16 @@ __sync();
 }
 
 M2C_UNK DCFlushRangeNoSync(void *arg0, u32 arg1) {
-u8 *p=arg0;
-if(arg1>0U) {
-u32 count=(arg1+((u32)p&31)+31)>>5;
-do { __dcbf(p,0); p+=32; } while(--count);
-}
+    u32 count;
+
+    if (arg1 <= 0) {
+        return;
+    }
+    count = (arg1 + ((u32) arg0 & 0x1F) + 0x1F) >> 5;
+    do {
+        __dcbf(arg0, 0);
+        arg0 = (u8 *) arg0 + 0x20;
+    } while (--count);
 }
 
 #pragma pop
@@ -7948,11 +8051,11 @@ void DCZeroRange(u8 *addr, u32 nBytes) {
 
 #pragma dont_inline on
 void ICInvalidateRange(void *p, u32 size) {
-if (size > 0) {
-u32 n=(size+((u32)p&31)+31)>>5;
-for (; n; --n) { __icbi(p,0); p=(char*)p+32; }
-__sync(); __isync();
-}
+    if (size > 0) {
+        u32 n = (size + ((u32)p & 31) + 31) >> 5;
+        for (; n; --n) { __icbi(p, 0); p = (char *)p + 32; }
+        __sync(); __isync();
+    }
 }
 #pragma dont_inline reset
 
@@ -8105,6 +8208,55 @@ void OSClearContext(void *arg0) {
     if ((u32) arg0 == *(u32 *) 0x800000D8) {
         *(u32 *) 0x800000D8 = 0;
     }
+}
+
+void fn_8034C6E0(void *arg0, void *arg1, void *arg2) {
+extern u8 _SDA_BASE_[], _SDA2_BASE_[];
+void OSClearContext(void *);
+M2C_FIELD(arg0,void **,0x198)=arg1;
+M2C_FIELD(arg0,void **,4)=arg2;
+M2C_FIELD(arg0,u32 *,0x19C)=0x9032;
+M2C_FIELD(arg0,u32 *,0x80)=0;
+M2C_FIELD(arg0,u32 *,0x8C)=0;
+M2C_FIELD(arg0,void **,8)=_SDA2_BASE_;
+M2C_FIELD(arg0,void **,0x34)=_SDA_BASE_;
+M2C_FIELD(arg0,u32 *,12)=0;
+M2C_FIELD(arg0,u32 *,16)=0;
+M2C_FIELD(arg0,u32 *,20)=0;
+M2C_FIELD(arg0,u32 *,24)=0;
+M2C_FIELD(arg0,u32 *,28)=0;
+M2C_FIELD(arg0,u32 *,32)=0;
+M2C_FIELD(arg0,u32 *,36)=0;
+M2C_FIELD(arg0,u32 *,40)=0;
+M2C_FIELD(arg0,u32 *,44)=0;
+M2C_FIELD(arg0,u32 *,48)=0;
+M2C_FIELD(arg0,u32 *,56)=0;
+M2C_FIELD(arg0,u32 *,60)=0;
+M2C_FIELD(arg0,u32 *,64)=0;
+M2C_FIELD(arg0,u32 *,68)=0;
+M2C_FIELD(arg0,u32 *,72)=0;
+M2C_FIELD(arg0,u32 *,76)=0;
+M2C_FIELD(arg0,u32 *,80)=0;
+M2C_FIELD(arg0,u32 *,84)=0;
+M2C_FIELD(arg0,u32 *,88)=0;
+M2C_FIELD(arg0,u32 *,92)=0;
+M2C_FIELD(arg0,u32 *,96)=0;
+M2C_FIELD(arg0,u32 *,100)=0;
+M2C_FIELD(arg0,u32 *,104)=0;
+M2C_FIELD(arg0,u32 *,108)=0;
+M2C_FIELD(arg0,u32 *,112)=0;
+M2C_FIELD(arg0,u32 *,116)=0;
+M2C_FIELD(arg0,u32 *,120)=0;
+M2C_FIELD(arg0,u32 *,124)=0;
+M2C_FIELD(arg0,u32 *,420)=0;
+M2C_FIELD(arg0,u32 *,424)=0;
+M2C_FIELD(arg0,u32 *,428)=0;
+M2C_FIELD(arg0,u32 *,432)=0;
+M2C_FIELD(arg0,u32 *,436)=0;
+M2C_FIELD(arg0,u32 *,440)=0;
+M2C_FIELD(arg0,u32 *,444)=0;
+M2C_FIELD(arg0,u32 *,448)=0;
+OSClearContext(arg0);
 }
 
 #pragma dont_inline off
@@ -8425,12 +8577,14 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
 #pragma pop
 
 #pragma pop
+#pragma dont_inline on
 void fn_8034D6E0(void (*entry)(void)) {
-    ICFlashInvalidate();
-    __sync();
-    __isync();
-    entry();
+ICFlashInvalidate();
+__sync();
+__isync();
+entry();
 }
+#pragma dont_inline reset
 
 void fn_8034D720(void) {
     extern s32 lbl_80570728;
@@ -8543,7 +8697,8 @@ if ((u32)*(volatile s32 *)&lbl_80570720 != 1) { OSReport(lbl_804285D0,*(volatile
 }
 #pragma pop
 
-M2C_UNK __OSLaunchMenu(void) {
+#pragma global_optimizer off
+__declspec(noinline) M2C_UNK __OSLaunchMenu(void) {
     s32 ESP_InitLib(void);
     s32 fn_8030CAB0(u64, void *);
     s32 fn_8030CB50(u64, void *, u32 *);
@@ -8562,10 +8717,7 @@ M2C_UNK __OSLaunchMenu(void) {
     if (count != 1) {
         goto end;
     }
-    if (rc != 0) {
-        LaunchMenuTrace();
-        goto end;
-    }
+    switch(rc) { case 0: break; default: goto end; }
     views = ((void *(*)(u32, u32)) OSAllocFromMEM1ArenaLo)(((count * 0xD8) + 0x1F) & ~0x1F, 0x20);
     rc = fn_8030CB50(0x100000002ULL, views, &count);
     if (rc != 0) {
@@ -8580,6 +8732,7 @@ M2C_UNK __OSLaunchMenu(void) {
 end:
     return;
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
@@ -9385,6 +9538,7 @@ void __OSInterruptInit(void) {
     void *__OSSetExceptionHandler(u8 exception, void *handler);
     extern void ExternalInterruptHandler();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    u32 both;
     u32 global;
     s32 enabled;
     u32 prev;
@@ -9404,9 +9558,9 @@ void __OSInterruptInit(void) {
     mask = global & ~(prev | current);
     global |= prev;
     *(u32 *) 0x800000C4 = global;
-    current = current | global;
+    both = global | current;
     while (mask != 0) {
-        mask = SetInterruptMask(mask, current);
+        mask = SetInterruptMask(mask, both);
     }
     OSRestoreInterrupts(enabled);
     __OSSetExceptionHandler(4, ExternalInterruptHandler);
@@ -9597,6 +9751,22 @@ OSLoadContext(context);
 }
 OSLoadContext(context);
 }
+
+#pragma use_lmw_stmw on
+void ExternalInterruptHandler(s32 exception, void *context) {
+M2C_FIELD(context,u32*,0)=__getreg(0);
+M2C_FIELD(context,u32*,4)=__getreg(1);
+M2C_FIELD(context,u32*,8)=__getreg(2);
+M2C_FIELD(context,u32*,0x1A8)=__mfspr(913);
+M2C_FIELD(context,u32*,0x1AC)=__mfspr(914);
+M2C_FIELD(context,u32*,0x1B0)=__mfspr(915);
+M2C_FIELD(context,u32*,0x1B4)=__mfspr(916);
+M2C_FIELD(context,u32*,0x1B8)=__mfspr(917);
+M2C_FIELD(context,u32*,0x1BC)=__mfspr(918);
+M2C_FIELD(context,u32*,0x1C0)=__mfspr(919);
+fn_80350BF0(exception,context);
+}
+#pragma use_lmw_stmw reset
 
 void __OSModuleInit(void) {
     *(s32 *)0x800030CC = 0;
@@ -10528,15 +10698,14 @@ EXIUnlock(0);
 return !error;
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 u16 fn_80352DD0(s32 arg0) {
  M2C_UNK UnlockSram(s32,s32);
  u8 *sram=LockSramEx();
  u16 value=M2C_FIELD(sram+arg0*2,u16*,28);
- UnlockSram(0,20);
- return value;
+ UnlockSram(0,20); return value;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_80352E50(s32 arg0, u16 arg1) {
     M2C_UNK UnlockSram(s32, s32);
     u8 *sram = LockSramEx() + arg0 * 2;
@@ -11454,14 +11623,14 @@ void fn_80354900(u64 ticks) {
 }
 
 u64 OSGetTime(void) {
-    u32 hi, lo, check;
-
-    do {
-        hi = __mftbu();
-        lo = __mftb();
-        check = __mftbu();
-    } while (hi != check);
-    return ((u64)hi << 32) | lo;
+s32 hi, check;
+u32 lo;
+do {
+hi = __mftbu();
+lo = __mftb();
+check = __mftbu();
+} while (hi != check);
+return ((u64)(u32)hi << 32) | lo;
 }
 
 #pragma pop
@@ -11562,6 +11731,7 @@ u8 *fn_80354DE0(u8 *arg0, u32 *arg1) {
  return arg0;
 }
 #pragma global_optimizer reset
+#pragma global_optimizer off
 u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
     u16 c;
     u16 c2;
@@ -11586,6 +11756,7 @@ u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
     *arg1 = out;
     return arg0;
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer off
 u8 fn_80354F70(u32 arg0) {
@@ -12095,26 +12266,17 @@ void __OSInitNet(void) {
     extern s32 __OSInIPL;
     u8 rev[0x10];
     s32 result;
-
     __OSGetIOSRev(rev);
-    if (rev[1] <= 4 || rev[1] == 9) {
-        return;
-    }
+    if (rev[1] <= 4 || rev[1] == 9) return;
     result = NWC24iPrepareShutdown();
     if (result != 0) {
-        if (result < 0) {
-            OSReport("Failed to register network shutdown function. %d\n", result);
-        }
+        if (result < 0) OSReport("Failed to register network shutdown function. %d\n", result);
         result = NWC24SuspendScheduler();
-        if (result < 0) {
-            OSReport("Failed to suspend the WiiConnect24 scheduler. %d\n", result);
-        }
+        if (result < 0) OSReport("Failed to suspend the WiiConnect24 scheduler. %d\n", result);
     }
     if (__OSInIPL == 0) {
         result = NWC24iSynchronizeRtcCounter(0);
-        if (result != 0) {
-            OSReport("Failed to synchronize time with network resource managers. %d\n", result);
-        }
+        if (result != 0) OSReport("Failed to synchronize time with network resource managers. %d\n", result);
     }
 }
 #pragma pop
@@ -12670,8 +12832,11 @@ void fn_80357050(s32 arg0) {
 #pragma pop
 
 #pragma push
-#pragma inline off
-#pragma opt_tail_call off
+#pragma optimization_level 0
+#pragma peephole off
+#pragma global_optimizer off
+#pragma scheduling off
+#pragma opt_tail_calls off
 void __init_user(void) { void __init_cpp(void); __init_cpp(); }
 #pragma pop
 void __init_cpp(void) {
@@ -15202,23 +15367,28 @@ s32 fn_8035C620(void) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
-extern s32 lbl_805708BC,lbl_805708C0,lbl_805708C4;
-extern s16 lbl_804FA8C0[][180];
-s32 space,pos,i;
-s16 *src;
-space=lbl_805708C0-0x24;
-if(space<0)space+=lbl_805708C4;
-space-=lbl_805708BC;
-if(space<0)space+=lbl_805708C4;
-if(count <= space) space=count;
-src=lbl_804FA8C0[channel];
-pos=lbl_805708BC;
-for(i=0;i<space;i++){
-*dst++=src[pos++];
-if(pos>=lbl_805708C4)pos=0;
-}
-DCInvalidateRange(lbl_804FA8C0[channel],lbl_805708C4*2);
-return space;
+    extern s32 lbl_805708BC, lbl_805708C0, lbl_805708C4;
+    extern s16 lbl_804FA8C0[][180];
+    s32 space, pos, i;
+    s16 *src;
+
+    space = lbl_805708C0 - 0x24;
+    if (space < 0) space += lbl_805708C4;
+    space -= lbl_805708BC;
+    if (space < 0) space += lbl_805708C4;
+    if (count > space) {
+        space = space;
+    } else {
+        space = count;
+    }
+    src = lbl_804FA8C0[channel];
+    pos = lbl_805708BC;
+    for (i = 0; i < space; i++) {
+        *dst++ = src[pos++];
+        if (pos >= lbl_805708C4) pos = 0;
+    }
+    DCInvalidateRange(lbl_804FA8C0[channel], lbl_805708C4 * 2);
+    return space;
 }
 #pragma pop
 
