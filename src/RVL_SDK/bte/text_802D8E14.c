@@ -107,7 +107,7 @@ s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
 extern const u16 lbl_803D7C30[];
 typedef struct BteSearchUuid {u16 size; u16 pad; u16 uuid; u8 rest[14];} BteSearchUuid;
-typedef s32 SdpInitCount;
+typedef u16 SdpInitCount;
 typedef struct SdpInitDatabase { u32 size, remaining; void *record; u16 uuidCount, reserved; BteSearchUuid uuids[3]; u16 attrCount, attrs[12]; u8 pad66[2]; void *free; } SdpInitDatabase;
 typedef struct BteCallbacks10 { u32 word[10]; } BteCallbacks10;
 extern u8 lbl_8041E768[];
@@ -1905,7 +1905,7 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  BteLinkOptions options; u8 mode1,mode2;
  s32 off,off2,timerOffset; u8 i,j;
  u8 selected=0; u16 delay=0; u8 excluded=0; u8 *entry=0; u32 allowed=0; s32 candidates=0;
-  u8 a; u8 *q; u8 key7,key8; u8 b; u8 count; u8 *map,*p; u8 k; u8 *table,*timer,*mode; u8 timerIndex;
+  u8 a,b; u8 key7,key8; u8 *q; u8 count; u8 *map,*p; u8 k; u8 *table,*timer,*mode; u8 timerIndex;
  if(lbl_804D8B74[0x4D]) {
  for(i=0;i<lbl_804D8B74[0x4D];i++) {
  off=i*11;
@@ -14666,7 +14666,7 @@ fn_802F19A4(M2C_FIELD(arg0,u16 *,0x68),p);
 }
 }
 #pragma global_optimizer reset
-SdpInitResult fn_802FD69C(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4, s32 arg5) {
+SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, SdpInitCount arg4, s32 arg5) {
  s32 memset(void*,s32,s32);
  void fn_802D8800();
  void fn_80302CB4(u32,void*);
@@ -14687,11 +14687,11 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4, 
  M2C_FIELD(arg0,void**,0x68) = (u8*)arg0 + 0x6c;
  src = (BteSearchUuid*)arg3;
  for(i = 0; i < (u16)arg2; i++) {
-  ((BteSearchUuid*)((u8*)arg0 + 0x10))[i] = *src++;
+  ((SdpInitDatabase*)arg0)->uuids[i] = *src++;
  }
  M2C_FIELD(arg0,u16*,0xc) = arg2;
  src16 = (u16*)arg5;
- for(i = 0; i < (u16)arg4; i++) M2C_FIELD((u8*)arg0 + 0x4e + i * 2,u16*,0) = *src16++;
+ for(i = 0; i < (u16)arg4; i++) ((SdpInitDatabase*)arg0)->attrs[i] = *src16++;
  fn_80302CB4(arg4,arg0);
  M2C_FIELD(arg0,u16*,0x4c) = arg4;
  return 1;
