@@ -107,6 +107,8 @@ s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
 extern const u16 lbl_803D7C30[];
 typedef struct BteSearchUuid {u16 size; u16 pad; u16 uuid; u8 rest[14];} BteSearchUuid;
+typedef s32 SdpInitCount;
+typedef struct SdpInitDatabase { u32 size, remaining; void *record; u16 uuidCount, reserved; BteSearchUuid uuids[3]; u16 attrCount, attrs[12]; u8 pad66[2]; void *free; } SdpInitDatabase;
 typedef struct BteCallbacks10 { u32 word[10]; } BteCallbacks10;
 extern u8 lbl_8041E768[];
 #pragma push
@@ -1903,7 +1905,7 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  BteLinkOptions options; u8 mode1,mode2;
  s32 off,off2,timerOffset; u8 i,j;
  u8 selected=0; u16 delay=0; u8 excluded=0; u8 *entry=0; u32 allowed=0; s32 candidates=0;
-  u8 *q; u8 key7,key8; u8 count; u8 *map,*p; u8 k; u8 *table,*timer,*mode; u8 timerIndex; u8 a,b;
+  u8 a,b; u8 *q; u8 key7,key8; u8 count; u8 *map,*p; u8 k; u8 *table,*timer,*mode; u8 timerIndex;
  if(lbl_804D8B74[0x4D]) {
  for(i=0;i<lbl_804D8B74[0x4D];i++) {
  off=i*11;
@@ -1918,7 +1920,8 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  q=map+k*3;
  if(q[0]==key7 && (q[1]==0xFF || q[1]==key8)) break;
  }
- table=lbl_8056F6BC+map[k*3+2]*0x4A;
+ q=map+k*3;
+ table=lbl_8056F6BC+q[2]*0x4A;
  allowed|=table[0]; mode=table+p[9]*8; a=mode[2];
  if(!(excluded&a)) {
  table+=M2C_FIELD(lbl_804D8C78+off2,u8*,9)*8;b=table[2];candidates|=b;
@@ -14670,33 +14673,28 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4, 
  extern u8 lbl_804DCBA0[];
  extern u8 lbl_8041F910[];
  u8 *d;
- s32 *src;
+ BteSearchUuid *src;
  u16 *src16;
- s32 i;
+ u16 i;
  if(arg0 == 0 || (u32)arg1 < 0x6c || (u32)arg4 > 0xc || (u32)arg2 > 3) {
   if(lbl_804DCBA0[0x4630] >= 1) fn_802D8800((void*)0xA0000,lbl_8041F910,arg0,arg1,arg2,arg4);
-  return;
+  return 0;
  }
  memset(arg0,0,arg1);
  M2C_FIELD(arg0,s32*,0) = arg1 - 0x6c;
  M2C_FIELD(arg0,s32*,4) = arg1 - 0x6c;
  M2C_FIELD(arg0,s32*,8) = 0;
  M2C_FIELD(arg0,void**,0x68) = (u8*)arg0 + 0x6c;
- src = (s32*)arg3;
- for(i = 0; i < arg2; i++) {
-  d = (u8*)arg0 + 0x10 + i * 0x14;
-  M2C_FIELD(d,s32*,0) = src[0];
-  M2C_FIELD(d,s32*,4) = src[1];
-  M2C_FIELD(d,s32*,8) = src[2];
-  M2C_FIELD(d,s32*,0xc) = src[3];
-  M2C_FIELD(d,s32*,0x10) = src[4];
-  src += 5;
+ src = (BteSearchUuid*)arg3;
+ for(i = 0; i < (u16)arg2; i++) {
+  ((BteSearchUuid*)((u8*)arg0 + 0x10))[i] = *src++;
  }
  M2C_FIELD(arg0,u16*,0xc) = arg2;
  src16 = (u16*)arg5;
- for(i = 0; i < arg4; i++) M2C_FIELD((u8*)arg0 + 0x4e + i * 2,u16*,0) = src16[i];
+ for(i = 0; i < (u16)arg4; i++) M2C_FIELD((u8*)arg0 + 0x4e + i * 2,u16*,0) = *src16++;
  fn_80302CB4(arg4,arg0);
  M2C_FIELD(arg0,u16*,0x4c) = arg4;
+ return 1;
 }
 
 #pragma opt_common_subs reset
@@ -16409,11 +16407,11 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 u8 *fn_80302260(u8 *arg0, u32 limit, u16 *out) {
-u32 len; u32 entry_len; u32 type; u32 size; u8 *end; int i; u8 *p;
-p=arg0; *out=0; type=*p >> 3; size=*p++&7; if (type!=6) return 0;
-switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; default: return 0; }
+u32 len; u32 entry_len; u32 type; u32 size; u32 entry_size; u8 header; u8 *end; int i; u8 *p;
+p=arg0+1; *out=0; type=*arg0 >> 3; size=*arg0&7; if (type!=6) return 0;
+switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; }
 if(len>=limit)return 0; end=p+len;
-while(p<end) { type=*p >> 3; size=*p++&7; if(type!=3)return 0; switch (size) { case 1: entry_len=2; break; case 2: entry_len=4; break; case 4: entry_len=16; break; case 5: entry_len=*p++; break; case 6: entry_len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: entry_len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; default: return 0; }
+while(p<end) { header=*p++; type=header >> 3; entry_size=header&7; if(type!=3)return 0; switch (entry_size) { case 1: entry_len=2; break; case 2: entry_len=4; break; case 4: entry_len=16; break; case 5: entry_len=*p++; break; case 6: entry_len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: entry_len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; }
 if(entry_len==2 || entry_len==4 || entry_len==16) { *(u16 *)((u8 *)out+*out*18+2)=entry_len; for(i=0;i<(int)entry_len;++i) { ((u8 *)out+*out*18)[i+4] = *p++; } ++*out; } else return 0;
 if((u16)*out>=16)return 0;
 }
