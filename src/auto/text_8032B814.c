@@ -61,9 +61,10 @@ typedef struct Color8_8032BD70 {
 } Color8_8032BD70;
 
 static inline s32 clamp8032BD70(s16 v) {
-    if (v < 0) return 0;
-    if (v > 0xFF) return 0xFF;
-    return v;
+    s32 result;
+    if (v < 0) result=0;
+    else result=v>255 ? 255 : v;
+    return result;
 }
 
 #pragma cplusplus on
@@ -290,7 +291,7 @@ extern "C" s32 fn_8032C490(f32 *, void *, u16 *, s32, u8 *, f32);
 extern "C" void fn_8032CB30(f32 *, void *, u16 *, s32, f32);
 extern "C" void fn_80336660(void *, s32, s32);
 extern "C" void fn_803367C0(void *, char *);
-#pragma cplusplus on
+#pragma global_optimizer on
 extern "C" void fn_8032BD70(void *arg0) {
     const f32 *tbl;
     Obj8032BD70 state;
@@ -317,9 +318,8 @@ extern "C" void fn_8032BD70(void *arg0) {
     void *p;
 
     tbl = lbl_803D84A0;
-    if ((M2C_FIELD(arg0, u32 *, 0xD4) != 0) &&
-        (M2C_FIELD(arg0, u32 *, 0xE0) != 0) &&
-        (M2C_FIELD(arg0, u32 *, 0x28) != 0)) {
+    if (M2C_FIELD(arg0,u32*,0xD4)==0 || M2C_FIELD(arg0,u32*,0xE0)==0 || M2C_FIELD(arg0,u32*,0x28)==0) return;
+    {
         ((Base8032B814 *)arg0)->v58();
 
         fn_80335120(&state);
@@ -333,9 +333,8 @@ extern "C" void fn_8032BD70(void *arg0) {
         bg0 = M2C_FIELD(arg0, u32 *, 0xDC);
         fn_80325500(&bg, &bg0, M2C_FIELD(arg0, u8 *, 0xCE));
 
-        flag = 0;
-        if (fg != bg) flag = 2;
-        fn_803303B0(&state, flag);
+        flag=0; if(fg!=bg) flag=2;
+        fn_803303B0(&state,flag);
         fg1 = fg; bg1 = bg;
         fn_80330500(&state, &fg1, &bg1);
 
@@ -455,7 +454,7 @@ extern "C" void fn_8032BD70(void *arg0) {
         fn_80335180(&state, -1);
     }
 }
-#pragma cplusplus reset
+#pragma global_optimizer reset
 
 #pragma cplusplus on
 extern "C" s32 fn_8032C490(f32 *arg0,void *writer,u16 *start,s32 count,u8 *overflow,f32 limit) {
@@ -473,7 +472,8 @@ h=fn_80335280(writer);out->b=lbl_803D84A0[0]<h?h:lbl_803D84A0[0];
 u16 ch=(reader.*reader.next)();
 while(reader.p-start<=count) {
 if((s32)ch<32) {
-rect.l=x;rect.t=lbl_803D84A0[0];rect.r=rect.t;rect.b=rect.t;
+f32 z=lbl_803D84A0[0];
+rect.l=x;rect.t=z;rect.r=z;rect.b=z;
 ctx.p=reader.p;ctx.first=!spaced;
 fn_80330A30(writer,x);
 s32 result=fn_803353B0(writer)->process(&rect,ch,&ctx);
@@ -492,7 +492,7 @@ else if(result==3)break;
 if(spaced)x+=fn_80335340(writer);
 spaced=1;
 if(fn_803308C0(writer))x+=fn_803308D0(writer);
-else {f32 scale=fn_80330680(writer);f32 advance=(f32)fn_8032FA00(writer)->width(ch)*scale;x+=advance;}
+else {f32 scale=fn_80330680(writer);f32 w=(f32)fn_8032FA00(writer)->width(ch);f32 advance=w*scale;x+=advance;}
 f32 left=out->l;if(left>x)left=x;
 f32 right=out->r;out->l=left;if(right<x)right=x;out->r=right;
 if(out->r-out->l>limit){*overflow=1;break;}
