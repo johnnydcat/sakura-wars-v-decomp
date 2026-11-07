@@ -5069,13 +5069,13 @@ extern "C" s32 fn_80012054(s32 arg0) {
     s32 var_r31;
     s32 i;
     u32 temp_r3;
-    u32 len;
+    s32 len;
     char *p;
 
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
-    p = sp8 + len;
+    p = (char *)(len + (s32)sp8);
     p[-4] = '\0';
     temp_r3 = fn_800145BC(sp8);
     for (i = 0; i < 0x180; i++) {
@@ -8096,6 +8096,7 @@ void fn_800174E4(void) {
     }
 }
 
+#pragma cplusplus reset
 #pragma dont_inline on
 M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     void *fn_8001480C(void *, s32);
@@ -15408,9 +15409,8 @@ extern const f32 lbl_80571040;
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
-f32 time,zero,denom,frac,width,step;
-s32 j,index,next;
-s32 i;
+f32 width,time,step,frac,denom,zero;
+s32 j,i,index,next;
 u32 raw;
 f32 *p;
 Vtx_80025B28 *out;
