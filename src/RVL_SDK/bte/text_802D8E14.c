@@ -3925,6 +3925,7 @@ if(cb) cb(0);
 
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 7400
 void fn_802E1728(void) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041BAC0[];
@@ -5342,7 +5343,7 @@ s32 fn_802E46A0(u8 flags, u8 *idx, void *cb) {
 s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  extern const u8 lbl_805753C0[4],lbl_805753C4[4];
  s32 fn_8021864C(void*,void*,s32);s32 fn_802E4E28(u32,u8,void*);
- u32 i;u8 *p;u32 mode;u8 *state;s32 index;
+ u32 i;u32 mode;u8 *p;u8 *state;s32 index;
  if(arg0>=2U)arg0=0x80;
  if(!arg2)return 5;
  mode=arg2->flags&~0x10;
@@ -5698,8 +5699,11 @@ fn_802E0804(1);
 if(lbl_804D8ED8[0x1908]==0) {
 if((u8)fn_802EB9CC(handle,(M2C_FIELD(p,u16*,0x20)<<5)&0xE0)==0)result=3;else goto success;
 } else {
-u16 mask=M2C_FIELD(p,u16*,0x20)&M2C_FIELD(lbl_804D8ED8,u16*,0x656)&0x3F;
-if(lbl_804D8ED8[0x636]>=3)mask|=(M2C_FIELD(p,u16*,0x20)|M2C_FIELD(lbl_804D8ED8,u16*,0x656))&0x3C0;
+u16 mask,a,b;
+b=M2C_FIELD(lbl_804D8ED8,u16*,0x656);
+a=M2C_FIELD(p,u16*,0x20);
+mask=a&b&0x3F;
+if(lbl_804D8ED8[0x636]>=3)mask|=(a|b)&0x3C0;
 if(lbl_804D8ED8[0x27C0]>=3)fn_802D8840((void*)0xD0002,lbl_8041BFCC,M2C_FIELD(p,u32*,0x14),M2C_FIELD(p,u32*,0x18),M2C_FIELD(p,u16*,0x1C),M2C_FIELD(p,u16*,0x1E),p[0x22],mask);
 if((u8)((s32(*)(u16,u32,u32,u16,u16,u8,u16))fn_802EC45C)(handle,M2C_FIELD(p,u32*,0x14),M2C_FIELD(p,u32*,0x18),M2C_FIELD(p,u16*,0x1C),M2C_FIELD(p,u16*,0x1E),p[0x22],mask)==0)result=3;
 else {M2C_FIELD(p,u16*,0x20)=mask;success: result=1;}
@@ -7508,7 +7512,7 @@ void fn_802EA740(u32 arg0, s32 arg1) {
   u8 *p=BteFindChannel802EAE3C(arg0);
   u8 *q;
   u16 id;
-  u32 i;
+  u8 i;
   void (*cb)(u16,s32);
   if(!p) return;
   if(arg1==0 && p[0]==2) {
@@ -10096,6 +10100,7 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 750
 void fn_802F24AC(void *arg0,u32 arg1,void *arg2) {
 void fn_802F6854(void*);
 void fn_802F58C8(void*,s32,u32);
@@ -10858,12 +10863,12 @@ void *fn_802F3ED0(u8 *arg0) {
     void fn_802D8780(void *, const void *);
     extern u8 lbl_804DBFA0[];
     extern char lbl_8041E7B0[], lbl_8041E7D0[];
-    u8 *link;
-    u32 flag;
-    u8 *ohdr;
-    u16 olen;
-    u8 *ret;
     u16 len;
+    u8 *ret;
+    u16 olen;
+    u32 flag;
+    u8 *link;
+    u8 *ohdr;
     u8 *hdr;
     u32 handle;
 
@@ -13408,7 +13413,8 @@ void fn_802FA548(u8 *arg0, u32 event, u8 *arg2) {
         return;
     case 3:
         fn_802E7454((s32)(*(u8 **)(arg0 + 0x6C) + 0x62));
-        fn_802FB924(*(void **)(arg0 + 0x6C), (arg0[0x68] = 0, arg0[0xD]));
+        arg0[0x68] = 0;
+        fn_802FB924((void *)*(u32 *)(arg0 + 0x6C), arg0[0xD]);
         fn_802F7EFC(*(void **)(arg0 + 0x6C), arg0[0xD]);
         break;
     case 4:
@@ -16355,7 +16361,7 @@ u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
  if(arg1) length=arg2*3; else length=5;
  if(length>255) {arg0[0]=0x36;p=arg0+3;arg0[1]=length>>8;arg0[2]=length;}
  else {arg0[1]=length;p=arg0+2;arg0[0]=0x35;}
- if(!arg1) {*p++=10;*p++=0;*p++=0;*p++=255;*p++=255;}
+ if(!arg1) {i=0;p[0]=10;p[1]=0;p[2]=i;p[3]=255;p[4]=255;p+=5;}
  else {for(i=0;i<arg2;i++) {p[0]=9;p[1]=*arg1>>8;p[2]=*arg1++;p+=3;}}
  return p;
 }
