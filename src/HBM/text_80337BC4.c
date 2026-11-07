@@ -1289,7 +1289,7 @@ void fn_80339E10(void *arg0) {
 #pragma push
 #pragma fp_contract off
 #pragma sdata2_threshold 0
-#pragma pool_data off
+#pragma pool_data on
 #pragma global_optimizer off
 void fn_80339E80(void *arg0) {
 const u8 *constants=lbl_803D8538;
