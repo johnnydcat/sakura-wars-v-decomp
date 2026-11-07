@@ -2,8 +2,6 @@
 #include "common.h"
 
 static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
-    extern f32 lbl_805743D8;
-    w = lbl_805743D8;
     M2C_FIELD(p, f32 *, 4) = y;
     M2C_FIELD(p, f32 *, 0) = x;
     M2C_FIELD(p, f32 *, 8) = z;
