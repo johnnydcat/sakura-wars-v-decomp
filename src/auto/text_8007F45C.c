@@ -272,6 +272,21 @@ static inline void PushIntArg7FD54(void *list, s32 v) {
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
     q->str = NULL;
 }
+static inline ScriptEvent *PushStrArg7FD54(void *list, s8 *s) {
+    ScriptEvent *p = (ScriptEvent *)fn_803AF448(list);
+    void *str;
+    s32 len;
+    p->unk4 = 1; p->unk10 = 2;
+    str = p->str;
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    if (s && *s) {
+        len = strlen(s);
+        if (!s || len <= 0) str = 0;
+        else str = fn_803ACD98(&p->str, s, len, 0);
+        p->str = str;
+    } else p->str = 0;
+    return p;
+}
 static inline void PushIntArgOld(void *list, s32 v) {
     u8 *q = (u8 *)fn_803AF448(list);
     void *str;
