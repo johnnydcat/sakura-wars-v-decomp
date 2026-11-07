@@ -1339,17 +1339,19 @@ static inline Rec8014 *findRec8014(RecTable8014 *tbl, s32 key) {
     }
     return 0;
 }
+#pragma cplusplus on
+#pragma opt_common_subs off
 extern "C" void fn_8014D63C(void *arg0, s32 arg1) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FF68;
     extern const f32 lbl_80572F30, lbl_80572F44, lbl_80572F4C, lbl_80572F50;
     struct Rec { s32 key; u32 count; s32 pad[2]; };
+    SceneObj8014 *scene;
     s32 q[8];
     u8 buf[0x20];
     f32 mtx[3][4];
     f32 vec[4];
     u32 tag;
-    SceneObj8014 *scene;
     s32 busy;
     s32 r;
     void *tbl;
@@ -1493,6 +1495,8 @@ found:
     ((SoundIface *)((u8 *)arg0 + 0x34))->play(0x60);
     fn_801A1818(0, 0, 1, -1, lbl_80572F30);
 }
+#pragma opt_common_subs reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 
 #pragma cplusplus on
@@ -2258,6 +2262,7 @@ void *fn_8014EDB0(void *arg0, s32 arg1, s32 arg2) {
     fn_8000ECA8(lbl_803BFFA0);
     return arg0;
 }
+#pragma cplusplus off
 
 #pragma dont_inline off
 
