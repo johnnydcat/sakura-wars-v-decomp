@@ -3,11 +3,6 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void CriStoreHistory(s32 *history, s32 index, s32 code) { history[index] = code; }
-#pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline void CriSetEntryActive(void *entry) { M2C_FIELD(entry,s32*,0x50)=1; }
 #pragma pop
 #pragma push
@@ -5899,7 +5894,8 @@ void fn_80231BE4(s32 arg, s32 arg1) {
     void *r30;
     void *arg0 = (void *)arg;
     CriIntFloat80231BE4 ub, ua, uc;
-    f32 ratio;
+    f64 ratio;
+    f64 bias;
 
     if (arg0 == NULL) {
         fn_80237FF8((s32)(lbl_803CB488 + 0x64A));
@@ -5960,15 +5956,16 @@ void fn_80231BE4(s32 arg, s32 arg1) {
         saved = lbl_80453658[0];
         lbl_80453658[0] = 0;
         fn_80230F34(arg0, &a, &b);
+        bias = lbl_803CB468[0];
         ua.words[1] = a ^ 0x80000000;
         ua.words[0] = 0x43300000;
         ub.words[1] = b ^ 0x80000000;
         ub.words[0] = 0x43300000;
-        ratio = (ua.d - lbl_803CB468[0]) / (ub.d - lbl_803CB468[0]);
+        ratio = (ua.d - bias) / (ub.d - bias);
         uc.words[1] = lbl_80453670[0] ^ 0x80000000;
         uc.words[0] = 0x43300000;
         lbl_80453658[0] = saved;
-        M2C_FIELD(arg0, s32 *, 0x9C) = fn_802158B4((uc.d - lbl_803CB468[0]) * ratio);
+        M2C_FIELD(arg0, s32 *, 0x9C) = fn_802158B4((uc.d - bias) * ratio);
     }
     fn_802371E0();
 }
@@ -7575,7 +7572,7 @@ void fn_80235B20(void *arg0) {
 #pragma use_lmw_stmw on
 void fn_80235CA8(void *arg0) {
  s32 fn_802336F0(void *);
- s32 g,f; s16 *base; s32 e;
+ s32 g; s32 e; s16 *base; s32 f;
  s32 total,c,a,rem,t23,ret,delta,h,q,i; s16 *src,*dst;
  s32 b;
 
@@ -7597,8 +7594,8 @@ void fn_80235CA8(void *arg0) {
  if(e<f)return;
  e-=f;
  if(M2C_FIELD(arg0,s32 *,0x50)==2 || M2C_FIELD(arg0,s32 *,0xe0)!=0){
- src=base+f; dst=base;
- for(i=e;i>0;i--) *dst++=*src++;
+ i=e; src=base+f; dst=base;
+ for(;i>0;i--) *dst++=*src++;
  src=base+(g+f); dst=base+g;
  for(i=e;i>0;i--) *dst++=*src++;
  }else{
@@ -19866,7 +19863,7 @@ u8 *g=lbl_8046E730;
 s32 valid,w,h;
 if(arg0) {s32 handle=fn_80253198(arg0); M2C_FIELD(g,void**,0x350C)=arg0;M2C_FIELD(g,s32*,0x3510)=handle;}
 else {arg0=0; M2C_FIELD(g,void**,0x350C)=0;M2C_FIELD(g,s32*,0x3510)=0;}
-if(arg1) {s32 n=M2C_FIELD(g,s32*,0x3514); *(s32 *)((u32)(g+0x3518) + (n*4))=arg1; if(n<15) M2C_FIELD(g,s32*,0x3514)=n+1;}
+if(arg1) {s32 n=M2C_FIELD(g,s32*,0x3514); *(s32 *)((u32)(g+0x3518) | (n*4))=arg1; if(n<15) M2C_FIELD(g,s32*,0x3514)=n+1;}
 switch(arg1) {
 case -3: case -2: sprintf((char*)g+0x3558,(char*)lbl_803CFFB0+0xE0,arg1);break;
 case (s32)0xFF000431: case (s32)0xFF000F5B: sprintf((char*)g+0x3558,(char*)lbl_803CFFB0+0xF1,arg1,fn_802728C4());break;
