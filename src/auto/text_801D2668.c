@@ -222,14 +222,13 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     void fn_801D2CA8(void *, s32, f32, f32, f32);
     void fn_80362998(s32, s32);
     extern s32 lbl_805709A0;
-    s32 mgr;
-    s32 id;
     void *p;
+    s32 mgr;
+
     if (!(M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
         p = fn_80095D1C(0x11C);
         mgr = lbl_805709A0;
-        id = fn_8007ECAC();
-        fn_80362998(mgr, id);
+        fn_80362998(mgr, fn_8007ECAC());
         fn_801D2CA8(arg0, arg1,
                     (M2C_FIELD(p, f32 *, 0x94) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0x9C),
                     (M2C_FIELD(p, f32 *, 0x98) * M2C_FIELD(p, f32 *, 0xA4)) / (f32) M2C_FIELD(p, s32 *, 0xA0),
@@ -237,56 +236,23 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
     }
 }
 #pragma global_optimizer reset
-void fn_801D2BC0(void *arg0, f32 *arg1, u32 arg2) {
-    void fn_80362428(Vert *, s32, s32);
-    void fn_803629A8(s32, s32, s32);
-    extern s32 lbl_805709A0;
-    extern f32 lbl_80573AD0;
-    extern f32 lbl_80573AD4;
-    extern f32 lbl_80573AD8;
-    Vert v[4];
-    s32 tex;
-
-    if (arg2 <= 7) {
-        tex = M2C_FIELD((u8 *)arg0 + arg2 * 4, s32 *, 0x98);
-    } else {
-        tex = 0;
-    }
-    if (tex != 0) {
-        f32 x0, y0, y1, x1;
-
-        fn_803629A8(lbl_805709A0, tex, 0);
-        x0 = arg1[0];
-        y0 = arg1[1];
-        y1 = arg1[3];
-        x1 = arg1[2];
-        v[0].x = x0;
-        v[0].y = y0;
-        v[0].z = lbl_80573AD0;
-        v[0].u = lbl_80573AD0;
-        v[0].v = lbl_80573AD0;
-        v[0].color = -1;
-        v[1].x = x0;
-        v[1].y = y1;
-        v[1].z = lbl_80573AD0;
-        v[1].u = lbl_80573AD0;
-        v[1].v = lbl_80573AD4;
-        v[1].color = -1;
-        v[2].x = x1;
-        v[2].y = y0;
-        v[2].z = lbl_80573AD0;
-        v[2].u = lbl_80573AD8;
-        v[2].v = lbl_80573AD0;
-        v[2].color = -1;
-        v[3].x = x1;
-        v[3].y = y1;
-        v[3].z = lbl_80573AD0;
-        v[3].u = lbl_80573AD8;
-        v[3].v = lbl_80573AD4;
-        v[3].color = -1;
-        fn_80362428(v, 4, 1);
-    }
-}
+void fn_801D2BC0(void *arg0, const f32 *arg1, u32 arg2) {
+void fn_80362428(Vert *, s32, s32);
+void fn_803629A8(s32,s32,s32);
+extern s32 lbl_805709A0;
+extern f32 lbl_80573AD0,lbl_80573AD4,lbl_80573AD8;
+Vert v[4]; s32 tex;
+if(arg2<=7) tex=M2C_FIELD((u8*)arg0+arg2*4,s32*,0x98); else tex=0;
+if(tex) {
+f32 u,t,z,x0,y0,y1,x1;
+fn_803629A8(lbl_805709A0,tex,0);
+z=lbl_80573AD0; y0=arg1[1]; x0=arg1[0]; y1=arg1[3]; t=lbl_80573AD4; x1=arg1[2]; u=lbl_80573AD8;
+v[0].x=x0; v[0].y=y0; v[0].z=z; v[0].u=z; v[0].v=z; v[0].color=-1;
+v[1].x=x0; v[1].y=y1; v[1].z=z; v[1].u=z; v[1].v=t; v[1].color=-1;
+v[2].x=x1; v[2].y=y0; v[2].z=z; v[2].u=u; v[2].v=z; v[2].color=-1;
+v[3].x=x1; v[3].y=y1; v[3].z=z; v[3].u=u; v[3].v=t; v[3].color=-1;
+fn_80362428(v,4,1);
+}}
 
 #pragma dont_inline off
 void fn_801D2CA8(void *arg0,s32 arg1,f32 width,f32 height,f32 spread) {
