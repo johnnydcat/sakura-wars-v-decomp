@@ -12,6 +12,13 @@ s32 x=src->x,y=src->y,z=src->z;
 dst->y=y;dst->x=x;dst->z=z;
 }
 
+static inline void CopyVecs_80200CD4(InitState_80200CD4 *st,const Vec3_80200CD4 *a,const Vec3_80200CD4 *b,const Vec3_80200CD4 *c,const Vec3_80200CD4 *d) {
+st->a=*a;
+st->b=*b;
+st->c=*c;
+st->d=*d;
+}
+
 #pragma global_optimizer off
 #pragma dont_inline off
 void fn_80200CD4(void) {
