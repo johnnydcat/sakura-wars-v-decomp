@@ -5669,6 +5669,7 @@ else {M2C_FIELD(p,u16*,0x20)=mask;success5554: result=1;}
 }
 return result;
 }
+#pragma pop
 void fn_802E5554(s32 arg0,u32 arg1,s32 arg2) {
 u16 fn_802DFC58(void*);void fn_802E0804(s32);s32 fn_802EB9CC(s32,u16);
 s32 fn_802EC45C(s16,u32,u32,s16,s16,u8,u16);
