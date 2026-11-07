@@ -336,8 +336,9 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  for(i=0;i<40;i++) {
-  slot=(u8 *)((u32)slots+i*0x64);
+  slot=slots;
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  slots=(u8 *)((u32)slots+0x64);
  }
  return 0;
 }
@@ -26416,10 +26417,10 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
 void fn_8026BE60(s16 *blk) {
     s16 *p;
     s32 i;
-    s32 x0, x1, x2, x3, x4, x5, x6, x7;
-    s32 z5, z10, z11, z12, z13;
-    s32 t0, t1, t2, t3, t10, t11, t12, t13;
-    s32 tmp4, tmp5, tmp6, tmp7;
+    s32 x7, x6, x5, x4, x3, x2, x1, x0;
+    s32 z13, z12, z11, z10, z5;
+    s32 t13, t12, t11, t10, t3, t2, t1, t0;
+    s32 tmp7, tmp6, tmp5, tmp4;
     u32 dc;
 
     p = blk;
@@ -43790,6 +43791,8 @@ void fn_802900A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_80292B24(arg1, arg2 << 0xB, 0x800, arg3, arg0 + 0x24, 8);
 }
 
+#pragma push
+#pragma opt_propagation off
 s32 fn_802900BC(s32 arg0, u8 *arg1) {
 extern s32 lbl_8057010C;
 extern u8 lbl_8048A910[],lbl_803D2B50[];
@@ -43843,7 +43846,7 @@ M2C_FIELD(arg1,u8**,0)=p;
 M2C_FIELD(arg1,s32*,4)=M2C_FIELD((u8*)(n+0x18)+(r-1)*0x30,s32*,8);
 return 0;
 }
-
+#pragma pop
 s32 fn_802903D4(s32 arg0, s32 arg1, void *arg2) {
 M2C_UNK fn_80292B24(s32,s32,M2C_UNK,s32,s32,M2C_UNK);
 extern s32 lbl_8057010C;
@@ -44481,15 +44484,15 @@ s32 fn_80292438(const s8 *arg0, u8 *arg1) {
 #pragma dont_inline off
 s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,u8 *arg4,s32 arg5) {
 void fn_80291C34(u8*,s32,u16*,u16*,u16*);
+s32 length=arg5;
 u8 output[8],params[4],input[4];
 u16 c,b,a;
 u8 *dst;
 u32 selector;
 s32 j,i;
-s32 length=arg5;
-const u8 *key=arg4;
 s32 k,offset,blocks,base,empty;
 u32 state;
+u8 *key=(u8*)arg4;
 if(arg2%arg5!=0 || arg1%arg2!=0)return -100;
 if(key==NULL || arg5==0)return -100;
 while(arg5>0){if(*arg4!=0){empty=0;goto key_checked;}arg4++;arg5--;}
@@ -44509,7 +44512,7 @@ fn_80291C34(input,4,&a,&b,&c);
 selector=(s16)a%9;
 params[1]=b;params[3]=c;params[0]=(s32)b>>8;params[2]=(s32)c>>8;
 }
-if(key!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector]((void*)key,params,output);
+if(key!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](key,params,output);
 state=selector+j;
 for(k=0;k<length;k++){
 dst[k]=output[k]^dst[k];
