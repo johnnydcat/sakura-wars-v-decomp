@@ -40308,6 +40308,7 @@ s32 fn_8013B2EC(s32 arg0, s32 arg1) {
 #pragma cplusplus off
 s32 fn_8013B304(void *arg0, s32 arg1) {
     s32 fn_8000D760(s32);
+    s32 (*fn_8013AB4C_s32)(void *, void *, s32);
     void *temp_r3;
     void *temp_r4;
 
@@ -40318,7 +40319,8 @@ s32 fn_8013B304(void *arg0, s32 arg1) {
         if (arg0 != NULL) {
             temp_r4 = (char *) arg0 + 0x34;
         }
-        return (s32) fn_8013AB4C(temp_r3, (s32) temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
+        fn_8013AB4C_s32 = (s32 (*)(void *, void *, s32)) fn_8013AB4C;
+        return fn_8013AB4C_s32(temp_r3, temp_r4, M2C_FIELD(arg0, s32 *, 0x4C));
     }
     return 0;
 out:
