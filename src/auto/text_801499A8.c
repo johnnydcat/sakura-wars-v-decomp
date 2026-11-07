@@ -496,16 +496,17 @@ void fn_8014A2C4(void *arg0, f32 farg0) {
 
 #pragma opt_propagation off
 void fn_8014A30C(void *arg0) {
- extern void *lbl_8056FFBC;
- s32 temp_r5;
- if ((M2C_FIELD(arg0, u32 *, 4) & 1) == 0) return;
- temp_r5 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x68);
- if (temp_r5) {
- s32 flags = M2C_FIELD(arg0,s32 *,4);
- M2C_FIELD(arg0,s32 *,0x194)=temp_r5;
- M2C_FIELD(arg0,s32 *,4)=flags|4;
- M2C_FIELD(arg0,s32 *,0x4C)=1;
- }
+    extern void *lbl_8056FFBC;
+    s32 temp_r5;
+
+    if (M2C_FIELD(arg0, volatile s32 *, 4) & 1) {
+        temp_r5 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x68);
+        if (temp_r5 != 0) {
+            M2C_FIELD(arg0, s32 *, 0x194) = temp_r5;
+            M2C_FIELD(arg0, s32 *, 4) |= 4;
+            M2C_FIELD(arg0, s32 *, 0x4C) = 1;
+        }
+    }
 }
 #pragma opt_common_subs off
 s32 fn_8014A344(void *arg0, s32 input) {
@@ -556,7 +557,7 @@ extern "C" void *lbl_8056FF68;
 extern "C" void fn_8014A4C4(void *arg0) {
 s32 fn_8019F184(void); void fn_801A1818(s32,s32,s32,s32,f32);
 s32 prev,next; s32 id; s32 removed,enabled; u32 count;
-s32 ret; void *mgr,*p; GroupEntry *entry; u32 groups;
+s32 ret; void *mgr,*p; GroupEntry *entry; 
 id=M2C_FIELD(lbl_8056FF68,s32*,0xC);
 entry=group_find_w(0,M2C_FIELD(lbl_8056FFBC,void**,0x50),id);
 removed=0;enabled=1;
@@ -566,7 +567,7 @@ count=entry->count;
 if(count>=2 && enabled) {
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x90)) {
 mgr=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-groups=M2C_FIELD(mgr,u32*,0xB7C);
+u32 groups=M2C_FIELD(mgr,u32*,0xB7C);
 id=group_index_known_n(mgr,id,M2C_FIELD(lbl_8056FF68,u32*,8),groups);
 prev=id-1;next=id+1;
 if(fn_8019F8C0((u8*)arg0+0x34)==0x12)count=3;
