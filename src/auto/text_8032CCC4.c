@@ -340,9 +340,6 @@ static inline f64 SignedToDouble8032(s32 x) {
     u.w[1] = (u32)x ^ 0x80000000;
     return u.d - lbl_803D84C8[0];
 }
-#pragma push
-#pragma opt_common_subs off
-#pragma opt_propagation off
 static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
@@ -356,14 +353,13 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     f32 v0 = (f32)T[a + i2];
     f32 v1 = (f32)T[a + i1];
     f32 x;
-    qc[i2] = v0; qa[i2] = v0;
-    qb[i1] = v1; qa[i1] = v1;
-    x = (f32)T[a+i2] + fx;
+    qa[i2] = v0; qc[i2] = v0;
+    qa[i1] = v1; qb[i1] = v1;
+    x = v0 + fx;
     qb[i2] = x; qd[i2] = x;
-    x = (f32)T[a+i1] + fy;
+    x = v1 + fy;
     qc[i1] = x; qd[i1] = x;
 }
-#pragma pop
 
 #pragma push
 #pragma sdata2_threshold 0
