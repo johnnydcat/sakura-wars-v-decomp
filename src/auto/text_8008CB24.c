@@ -13,9 +13,10 @@ dst->a=a; dst->b=b; dst->c=c;
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma peephole on
 #pragma use_lmw_stmw on
-void fn_8008CB24(void) {
+#pragma cplusplus on
+extern "C" void fn_8008CB24(void) {
 extern u8 lbl_803E9570[];
 EntryCB24 *table=(EntryCB24 *)(lbl_803E9570+0x3d8);
 table[0].handler=*(HandlerCB24 *)(lbl_803E9570+0xa28);
@@ -74,5 +75,6 @@ table[52].handler=*(HandlerCB24 *)(lbl_803E9570+0xc98);
 table[53].handler=*(HandlerCB24 *)(lbl_803E9570+0xca4);
 table[54].handler=*(HandlerCB24 *)(lbl_803E9570+0xcb0);
 }
+#pragma cplusplus reset
 #pragma use_lmw_stmw reset
 #pragma pop
