@@ -208,6 +208,14 @@ static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
     p->offset = offset;
 }
+#pragma push
+#pragma dont_inline off
+#pragma inline on
+static inline void BteSetHdrED720(BteCommandHeader *p, u16 len, u16 offset) {
+    p->len = len;
+    p->offset = offset;
+}
+#pragma pop
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
@@ -6055,10 +6063,10 @@ s32 fn_802E60E4(void *arg0) {
 }
 
 s32 fn_802E616C(BteFlowSpec *arg0) {
-extern u8 lbl_8041C240[];
-*(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
-if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
-return 1;
+ extern u8 lbl_8041C240[];
+ *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
+ if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
+ return 1;
 }
 
 #pragma function_align 4
@@ -8032,19 +8040,21 @@ u8 fn_802EC2E8(u16 arg0) {
 }
 #pragma pop
 #pragma push
-#pragma optimization_level 3
+#pragma global_optimizer off
 u8 fn_802EC364(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  void *p=fn_802D5BC0(2);
+ u8 *data;
  if(!p)return 0;
- M2C_FIELD(p,u16*,2)=5;
- M2C_FIELD(p,u16*,4)=0;
- M2C_FIELD(p,u8*,8)=29;
- M2C_FIELD(p,u8*,9)=4;
- M2C_FIELD(p,u8*,10)=2;
- M2C_FIELD(p,u8*,11)=arg0;
- M2C_FIELD(p,u8*,12)=arg0>>8;
+ data=(u8*)p+8;
+ M2C_FIELD(data,u16*,-6)=5;
+ M2C_FIELD(data,u16*,-4)=0;
+ data[0]=29;
+ data[1]=4;
+ data[2]=2;
+ data[3]=arg0;
+ data[4]=arg0>>8;
  fn_802E96E8(p);
  return 1;
 }
@@ -8053,15 +8063,10 @@ u8 fn_802EC364(u16 arg0) {
 s32 fn_802EC3E0(u32 a) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
- BteCommandPacket *p=fn_802D5BC0(2);
+ u8 *p=fn_802D5BC0(2);
  if(!p)return 0;
- p->length=5;
- p->offset=0;
- p->opcodeLow=0x1F;
- p->opcodeHigh=4;
- p->parameterLength=2;
- p->parameters[0]=a;
- p->parameters[1]=a>>8;
+ *(u16*)(p+4)=0;*(u16*)(p+2)=5;
+ p[8]=0x1F;p[9]=4;p[10]=2;p[11]=a;p[12]=a>>8;
  fn_802E96E8(p);return 1;
 }
 
