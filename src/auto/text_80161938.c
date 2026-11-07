@@ -2230,9 +2230,9 @@ static inline s32 GetArg80165A94(void *args, u32 n) {
     return list[n];
 }
 #pragma dont_inline off
-#pragma cplusplus off
+#pragma cplusplus on
 #pragma use_lmw_stmw on
-s32 fn_80165A94(void *arg0, void *arg1) {
+extern "C" s32 fn_80165A94(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     void *fn_8001787C(s32);
     void *fn_8000D760(s32);
