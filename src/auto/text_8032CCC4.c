@@ -165,8 +165,7 @@ return arg0;
 #pragma cplusplus on
 
 extern "C" s32 fn_8032D030(void *arg0, s32 arg1, s32 arg2) {
-    u8 *end;
-    u8 *it;
+    struct It { u8 *p; } it, end;
     s32 ofs;
     s32 i;
     s32 ret;
@@ -180,13 +179,14 @@ extern "C" s32 fn_8032D030(void *arg0, s32 arg1, s32 arg2) {
         }
     }
     if (arg2 != 0) {
-        it = M2C_FIELD(arg0, u8 **, 0x14);
-        end = (u8 *)arg0 + 0x14;
-        for (; end != it; it = *(u8 **)it) {
-            ret = ((VObj8032 *)(it - 4))->slot14(arg1, 1);
+        it.p = M2C_FIELD(arg0, u8 **, 0x14);
+        end.p = (u8 *)arg0 + 0x14;
+        while (it.p != end.p) {
+            ret = ((VObj8032 *)(it.p - 4))->slot14(arg1, 1);
             if (ret != 0) {
                 return ret;
             }
+            it.p = *(u8 **)it.p;
         }
     }
     return 0;
@@ -374,31 +374,34 @@ extern const f32 lbl_803D84B8[];
 f32 uv[4][2];
 s32 colors[4];
 s32 ret;
+f32 width = M2C_FIELD(arg0,f32*,0x4C);
+f32 height=M2C_FIELD(arg0,f32*,0x50);
 ret=M2C_FIELD(arg2,Sub8032D570**,4)->v0C(fn_80325490(0,arg4),arg4);
 fn_80325540(ret,1);
-Vec2f8032 tex=fn_8032A1C0(M2C_FIELD(arg2,void**,4),0);
-Vec2f8032 pos;
+Vec2f8032 tex;
+tex=fn_8032A1C0(M2C_FIELD(arg2,void**,4),0);
 f32 size[2];
+Vec2f8032 pos;
 colors[0]=-1; colors[1]=-1; colors[2]=-1; colors[3]=-1;
 size[0]=lbl_803D84B8[0]; size[1]=lbl_803D84B8[0];
-pos=*arg1;
-size[0]=M2C_FIELD(arg0,f32*,0x4C)-arg3->x1;
+pos=Vec2f8032(arg1->x,arg1->y);
+size[0]=width-arg3->x1;
 size[1]=arg3->y0;
 SetPieceUV8032(uv[0],uv[1],uv[2],uv[3],size,0,tex,0,2,4);
 fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
 pos=Vec2f8032(arg1->x+M2C_FIELD(arg0,f32*,0x4C)-arg3->x1,arg1->y);
 size[0]=arg3->x1;
-size[1]=M2C_FIELD(arg0,f32*,0x50)-arg3->y1;
+size[1]=height-arg3->y1;
 SetPieceUV8032(uv[1],uv[0],uv[3],uv[2],size,1,tex,2,0,6);
 fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
-pos=Vec2f8032(arg1->x+arg3->x0,arg1->y+M2C_FIELD(arg0,f32*,0x50)-arg3->y1);
-size[0]=M2C_FIELD(arg0,f32*,0x4C)-arg3->x0;
+pos.y=arg1->y+M2C_FIELD(arg0,f32*,0x50)-arg3->y1; pos.x=arg1->x+arg3->x0;
+size[0]=width-arg3->x0;
 size[1]=arg3->y1;
 SetPieceUV8032(uv[3],uv[2],uv[1],uv[0],size,4,tex,6,4,2);
 fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
-pos=Vec2f8032(arg1->x,arg1->y+arg3->y0);
+pos.y=arg1->y+arg3->y0; pos.x=arg1->x;
 size[0]=arg3->x0;
-size[1]=M2C_FIELD(arg0,f32*,0x50)-arg3->y0;
+size[1]=height-arg3->y0;
 SetPieceUV8032(uv[2],uv[3],uv[0],uv[1],size,2,tex,4,6,0);
 fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
 }
