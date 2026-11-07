@@ -911,7 +911,6 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
         M2C_FIELD(o, u32 *, 0x54) &= ~0x10000000;
     }
 }
-#pragma opt_common_subs reset
 
 void fn_801DE120(void *arg0, s32 *arg1, s32 *arg2, f32 x) {
     s32 fn_803A0C8C(s32, s32, f32);
