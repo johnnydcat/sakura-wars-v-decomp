@@ -529,6 +529,17 @@ extern s32 lbl_8044ED58;
 typedef struct CriLogEntry { u8 type, phase; u16 serial; void *object; s32 arg0, arg1; } CriLogEntry;
 extern u8 lbl_8044EC38[256];
 extern u8 lbl_8044ED38[32];
+static inline void CriLogPut(s32 type, s32 phase, u16 serial, void *object, s32 arg0, s32 arg1) {
+    s32 index = lbl_8044ED58 % 16;
+    CriLogEntry *entry = (CriLogEntry *) (lbl_8044EC38 + index * 16);
+    entry->type = type;
+    entry->phase = phase;
+    entry->serial = serial;
+    entry->object = object;
+    entry->arg0 = arg0;
+    entry->arg1 = arg1;
+    lbl_8044ED58 = index + 1;
+}
 #pragma push
 #pragma sdata_threshold 0
 extern s16 *lbl_804728A0, *lbl_804729A8;
@@ -1624,8 +1635,7 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     }
     p = lbl_8044ED64;
     if (p != NULL) {
-        index = lbl_8044ED58 % 16;
-        entry = &((CriLogEntry *) lbl_8044EC38)[index];
+        entry = (CriLogEntry *) (lbl_8044EC38 + (index = lbl_8044ED58 % 16) * 16);
         serial = M2C_FIELD(lbl_8044ED38, u16 *, 6) + 1;
         M2C_FIELD(lbl_8044ED38, u16 *, 6) = serial;
         entry->type = 3;
@@ -1660,7 +1670,7 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             }
             memset(p, 0, 0x34);
             index = lbl_8044ED58 % 16;
-            entry = &((CriLogEntry *) lbl_8044EC38)[index];
+            entry = (CriLogEntry *) (lbl_8044EC38 + index * 16);
             entry->type = 3;
             entry->phase = 1;
             entry->serial = M2C_FIELD(lbl_8044ED38, u16 *, 6);
@@ -1709,7 +1719,7 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     M2C_FIELD(arg7, s32 *, 0) = 0;
     if (arg3 == 0) {
         index = lbl_8044ED58 % 16;
-        entry = &((CriLogEntry *) lbl_8044EC38)[index];
+        entry = (CriLogEntry *) (lbl_8044EC38 + index * 16);
         serial = M2C_FIELD(lbl_8044ED38, u16 *, 4) + 1;
         M2C_FIELD(lbl_8044ED38, u16 *, 4) = serial;
         entry->type = 2;
@@ -1729,7 +1739,7 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             fn_8022ECA4(M2C_FIELD(p, void **, 4), (s32) (device + 0x10), M2C_FIELD(p, s32 *, 0x30), sp18, (s64) sp10);
         }
         index = lbl_8044ED58 % 16;
-        entry = &((CriLogEntry *) lbl_8044EC38)[index];
+        entry = (CriLogEntry *) (lbl_8044EC38 + index * 16);
         entry->type = 2;
         entry->phase = 1;
         entry->serial = M2C_FIELD(lbl_8044ED38, u16 *, 4);
@@ -1753,7 +1763,7 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         fn_80249920((s32) ((u8 *) arg7 + 0x10), 0x100, arg3, 0x100);
         size = sp8;
         index = lbl_8044ED58 % 16;
-        entry = &((CriLogEntry *) lbl_8044EC38)[index];
+        entry = (CriLogEntry *) (lbl_8044EC38 + index * 16);
         serial = M2C_FIELD(lbl_8044ED38, u16 *, 2) + 1;
         M2C_FIELD(lbl_8044ED38, u16 *, 2) = serial;
         entry->type = 1;
@@ -1772,7 +1782,7 @@ s32 fn_80229CAC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             fn_8022ECA4(M2C_FIELD(p, void **, 4), (s32) ((u8 *) arg7 + 0x10), size, arg5, (s64) arg6 << 11);
         }
         index = lbl_8044ED58 % 16;
-        entry = &((CriLogEntry *) lbl_8044EC38)[index];
+        entry = (CriLogEntry *) (lbl_8044EC38 + index * 16);
         entry->type = 1;
         entry->phase = 1;
         entry->serial = M2C_FIELD(lbl_8044ED38, u16 *, 2);
