@@ -577,18 +577,17 @@ void fn_80337BD0(void *arg0) {
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset
 
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
+#pragma opt_strength_reduction off
 void fn_80337C70(void) {
 s32 fn_8035A570(void);
 void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
 ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j;
 if(fn_8035A570() && state->initialized==0) {
-{ s8 *q=state->channels; for(j=0;j<16;j++) *q++=-1; }
+{ register s8 *q=state->channels; for(j=0;j<16;j++) *q++=-1; }
 { s8 *q=state->voices; for(j=0;j<96;j++) *q++=-1; }
 state->entries=state->storage;
-i=0; off=0; do {
+for(i=0,off=0;i<16;i++,off+=0x64) {
 M2C_FIELD(state->entries+off,s32*,0)=0;
 p=state->entries+off;
 M2C_FIELD(p,s32*,4)=0x50000000;
@@ -610,12 +609,12 @@ M2C_FIELD(p,s16*,56)=0;
 M2C_FIELD(p,s16*,52)=0;
 M2C_FIELD(p,s16*,48)=0;
 fn_80337BD0(p);
-++i; off+=0x64;
-} while(i<16);
+}
 state->mode=1;
 state->initialized=1;
 }
 }
+#pragma opt_strength_reduction reset
 void fn_80337E70(void) {
     extern s32 lbl_804E749C[8];
     extern s32 lbl_804E7AE0[8];
@@ -1251,7 +1250,7 @@ void fn_80339AC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer reset
 #pragma dont_inline reset
 void fn_80339CF0(void *arg0,u8 *arg1) {
-void fn_8033AB50(void*); void fn_80339AC0(void*,s32,s32,s32);
+void fn_8033AB50(void*); void fn_80339AC0();
 extern s32 lbl_80426328[];
 s32 type=arg1[0]>>4; s32 channel=arg1[0]&15; u8 key=arg1[1];
 u8 value; void *p;
@@ -1386,22 +1385,23 @@ void fn_8033A300(SeqTrack *arg0) {
 
 #pragma dont_inline on
 #pragma opt_propagation off
+#pragma opt_common_subs off
 f32 fn_8033A3A0(void *arg0) {
 extern const f32 lbl_803D8558[];
 extern f32 lbl_804266B8[252];
 f32 *base=lbl_804266B8;
-s32 fraction;
-s32 whole;
 s32 value;
+s32 whole;
+s32 fraction;
 value=M2C_FIELD(arg0,s32 *,0x28)/65536;
 if(value>0) {
-f32 *semitone=base+112;
-f32 *octave=base+100;
 f32 *fine=base;
+f32 *octave=base+100;
+f32 *semitone=base+112;
 s32 oct=value/1200;
 s32 semi=(value%1200)/100;
 f32 scale=octave[oct]*semitone[semi];
-return scale*fine[value%100];
+return fine[value%100]*scale;
 }
 if(value<0) {
 f32 *negative=base+124;
@@ -1413,6 +1413,7 @@ return negative[-whole]*fine[fraction];
 }
 return lbl_803D8558[0];
 }
+#pragma opt_common_subs reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
 
@@ -1463,8 +1464,8 @@ void fn_8033A5C0(void *arg0) {
 
 #pragma global_optimizer on
 void fn_8033A620(void *arg0) {
-void *info,*out,*data,*coef;
-u32 start,end,base,offset;
+u32 offset,base,end,start;
+void *coef,*data,*out,*info;
 info=M2C_FIELD(arg0,void**,0x10);
 out=M2C_FIELD(arg0,void**,4);
 if(M2C_FIELD(info,u32*,8)+M2C_FIELD(info,u32*,12)) {
@@ -1491,7 +1492,6 @@ M2C_FIELD(out,u32*,190)=M2C_FIELD(coef,u32*,24);
 M2C_FIELD(out,u32*,194)=M2C_FIELD(coef,u32*,28);
 M2C_FIELD(out,u32*,198)=M2C_FIELD(coef,u32*,32);
 M2C_FIELD(out,u32*,202)=M2C_FIELD(coef,u32*,36);
-
 M2C_FIELD(out,u16*,0xDC)=M2C_FIELD(coef,u16*,0x28);
 M2C_FIELD(out,u16*,0xDE)=M2C_FIELD(coef,u16*,0x2A);
 M2C_FIELD(out,u16*,0xE0)=M2C_FIELD(coef,u16*,0x2C);
@@ -1518,7 +1518,6 @@ M2C_FIELD(out,u32*,190)=M2C_FIELD(coef,u32*,24);
 M2C_FIELD(out,u32*,194)=M2C_FIELD(coef,u32*,28);
 M2C_FIELD(out,u32*,198)=M2C_FIELD(coef,u32*,32);
 M2C_FIELD(out,u32*,202)=M2C_FIELD(coef,u32*,36);
-
 M2C_FIELD(out,u32*,0x1C)=(M2C_FIELD(out,u32*,0x1C)&0xFFFF87FF)|0x8400;
 }
 }
@@ -1785,7 +1784,7 @@ fn_80339980(arg0,message);break;
 }
 if(track->cursor>=track->end) {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;}
 }
-#pragma fp_contract on
+#pragma fp_contract off
 void fn_8033AF20(ModNode *arg0, u8 *arg1, u32 arg2) {
 u32 fn_802158B4(f32);
 u8 *track=(u8*)arg0+0x241C;
