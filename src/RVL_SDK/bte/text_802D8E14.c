@@ -11573,7 +11573,7 @@ void *memcpy(void*,const void*,u32); void *fn_802D5BC0(s32); void fn_802F3974(vo
 u8 *packet,*out,*start,*end; s32 size; u16 len; s32 second,first;
 packet=fn_802D5BC0(2);
 if(!packet){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB64);return;}
-out=packet+M2C_FIELD(packet,u16*,4)+10;
+out=packet+10;
 M2C_FIELD(packet,u16*,4)=0;start=out;end=arg1+arg2;first=arg3+10;second=arg3+6;
 packet[8]=M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28)|0x2000;
 packet[9]=(M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28)|0x2000)>>8;
