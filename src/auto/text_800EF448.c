@@ -1959,6 +1959,7 @@ void fn_800F14E4(void *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
     M2C_UNK fn_801AF97C(void *, s32);
+    M2C_UNK fn_801C8D28(void*);
     f32 fn_80377728(void *, void *);
     void *fn_801B3700(void *, s32, s32, s32);
     M2C_UNK fn_801B3040(void *, s32, s32);
@@ -1975,13 +1976,15 @@ void fn_800F14E4(void *arg0) {
     Vec4 dir;
     Vec4 tmp;
     f32 mtx[12];
+    u8 *owner;
+    u8 *matrix;
     s32 value;
     void *obj;
     u32 count;
     void **list;
     u32 i;
     u8 *actor;
-    u8 *owner;
+
     Self *self;
     void *eff;
     s32 ang;
@@ -2000,10 +2003,12 @@ void fn_800F14E4(void *arg0) {
     owner=self->owner;
     if ((M2C_FIELD(owner, s32 *, 0x94) == 0x68 && self->mode <= 1) || (M2C_FIELD(owner, s32 *, 0x94) == 0x70 && self->mode <= 3)) {
         if (self->mode == 0 || self->mode == 2) {
-            fn_8039E9C0(mtx, GetBaseMtx_800F14E4(owner), -0x4000);
+u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;} else {fn_801C8D28(owner);matrix=owner+0x150;}
+            fn_8039E9C0(mtx, matrix, -0x4000);
             fn_8039E414(mtx, mtx);
         } else {
-            fn_8039E414(mtx, GetBaseMtx_800F14E4(owner));
+u8 *src=M2C_FIELD(owner,u8**,0x46C); if(src) {fn_801C8D28(src);matrix=src+0x150;} else {fn_801C8D28(owner);matrix=owner+0x150;}
+            fn_8039E414(mtx, matrix);
         }
         base = lbl_803BC2B8[self->mode];
         value = GetParam_800F14E4(self->owner, self->mode + 0x1B);
@@ -2053,14 +2058,13 @@ void fn_800F14E4(void *arg0) {
             }
         }
     } else {
-        scale = lbl_805723E4;
-        angle = lbl_803BC2B8[4];
+        height = lbl_803BC2B8[4];
         for (i = 0; i < count; list++, i++) {
             actor = *list;
             offset = fn_801AFD10(obj, self->owner, actor, 0, self->mode, 1);
-            height = M2C_FIELD(actor, f32 *, 0x264);
+            angle = M2C_FIELD(actor, f32 *, 0x264);
             fn_801AF724(obj, M2C_FIELD(self->owner, s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-                angle + scale * (fn_80377728(self->owner + 0xBC, actor + 0xBC) - height),
+                height + lbl_805723E4 * (fn_80377728(self->owner + 0xBC, actor + 0xBC) - angle),
                 offset, lbl_805723E0);
         }
     }
@@ -8390,6 +8394,7 @@ M2C_UNK fn_8036AEF4(s32,s32); f32 fn_8035FA74(s32);
 M2C_UNK fn_8039E750(void*,void*,void*); M2C_UNK fn_8039EBFC(void*,void*,s32);
 M2C_UNK fn_803A11D0(f32*,f32*,s32); M2C_UNK fn_801C19C8(void*,s32);
 Vec4f_ED64 dir,out,oldpos;
+f32 x,y,z,w;
 u32 i,index; void **list; void *obj,*table,*entry;
 u8 *d,*c,*b,*a,*base;
 f32 rate; u32 v3,v2,v1,v0;
