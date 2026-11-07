@@ -1912,9 +1912,11 @@ void *fn_800F1494(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return arg0;
 }
 
-static inline u8 *GetBaseMtx_800F14E4(u8 *owner) {
+static inline u8 *GetBaseMtx_800F14E4(u8 *arg0) {
     M2C_UNK fn_801C8D28(void *);
-    u8 *src = M2C_FIELD(owner, u8 **, 0x46C);
+    u8 *src;
+    u8 *owner=arg0;
+    src = M2C_FIELD(owner, u8 **, 0x46C);
     if (src != NULL) {
         fn_801C8D28(src);
         return src + 0x150;
@@ -1979,6 +1981,7 @@ void fn_800F14E4(void *arg0) {
     void **list;
     u32 i;
     u8 *actor;
+    u8 *owner;
     Self *self;
     void *eff;
     s32 ang;
@@ -1994,12 +1997,13 @@ void fn_800F14E4(void *arg0) {
         return;
     }
     fn_801AF97C(obj, 0);
-    if ((M2C_FIELD(self->owner, s32 *, 0x94) == 0x68 && self->mode <= 1) || (M2C_FIELD(self->owner, s32 *, 0x94) == 0x70 && self->mode <= 3)) {
+    owner=self->owner;
+    if ((M2C_FIELD(owner, s32 *, 0x94) == 0x68 && self->mode <= 1) || (M2C_FIELD(owner, s32 *, 0x94) == 0x70 && self->mode <= 3)) {
         if (self->mode == 0 || self->mode == 2) {
-            fn_8039E9C0(mtx, GetBaseMtx_800F14E4(self->owner), -0x4000);
+            fn_8039E9C0(mtx, GetBaseMtx_800F14E4(owner), -0x4000);
             fn_8039E414(mtx, mtx);
         } else {
-            fn_8039E414(mtx, GetBaseMtx_800F14E4(self->owner));
+            fn_8039E414(mtx, GetBaseMtx_800F14E4(owner));
         }
         base = lbl_803BC2B8[self->mode];
         value = GetParam_800F14E4(self->owner, self->mode + 0x1B);
@@ -8386,7 +8390,6 @@ M2C_UNK fn_8036AEF4(s32,s32); f32 fn_8035FA74(s32);
 M2C_UNK fn_8039E750(void*,void*,void*); M2C_UNK fn_8039EBFC(void*,void*,s32);
 M2C_UNK fn_803A11D0(f32*,f32*,s32); M2C_UNK fn_801C19C8(void*,s32);
 Vec4f_ED64 dir,out,oldpos;
-f32 x,y,z,w;
 u32 i,index; void **list; void *obj,*table,*entry;
 u8 *d,*c,*b,*a,*base;
 f32 rate; u32 v3,v2,v1,v0;
