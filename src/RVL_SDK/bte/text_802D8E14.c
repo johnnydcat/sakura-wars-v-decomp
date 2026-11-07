@@ -1,6 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 
+typedef struct BteHidConnView { u8 pad0[0xD]; u8 handle; u8 padE[0x5A]; u8 state; u8 pad69[3]; u8 *link; } BteHidConnView;
 typedef struct BteTransmitQueueView { u8 pad0[13]; u8 channel; u8 padE[26]; s32 queued; u8 pad2C[64]; s32 connection; } BteTransmitQueueView;
 static inline void BteBuildCommandC364(u8 *p, u16 value) {
     M2C_FIELD(p,u16*,2)=5;
@@ -8215,7 +8216,7 @@ s32 fn_802ECB20(void) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling reset
 M2C_UNK fn_802ECB7C(void *arg0,s32 enabled,u32 type,u8 *data,s32 len) {
 void fn_802E96E8(void*);
 BteCommandHeader *p=arg0;u8 *pp;s32 i;
@@ -8268,9 +8269,7 @@ void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
 }
 
 void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
- u8 *p=arg0;
- u8 (*address)[6]=(u8(*)[6])arg2;
- u8 (*key)[16]=(u8(*)[16])arg3;
+ u8 *p=arg0,*address=(u8*)arg2,*key=(u8*)arg3;
  u8 *out;
  s32 i,j;
  *(u16*)(p+4)=0;
@@ -8280,8 +8279,11 @@ void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
  p[11]=count;
  out=p+12;
  for(i=0;i<(s32)count;i++){
- for(j=0;j<6;j++) *out++=address[i][5-j];
- for(j=0;j<16;j++) *out++=key[i][15-j];
+ for(j=0;j<6;j++) out[j]=address[5-j];
+ address+=6;
+ for(j=0;j<16;j++) out[6+j]=key[15-j];
+ key+=16;
+ out+=22;
  }
  fn_802E96E8(p);
 }
