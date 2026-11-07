@@ -485,20 +485,28 @@ void fn_8022458C(void);
 void fn_802247D8(void);
 void fn_802247DC(void);
 s32 fn_802247E0(s8 *arg0, s8 *arg1);
-void fn_80224880(void) {
-    __isync();
+asm void fn_80224880(void) {
+    nofralloc
+    twi 31, r0, 0x0
+    blr
 }
 
-void fn_80224888(void) {
-    M2C_ERROR(/* unknown instruction: twui $r0, 0x0 */);
+asm void fn_80224888(void) {
+    nofralloc
+    twi 31, r0, 0x0
+    blr
 }
 
-void fn_80224890(void) {
-    M2C_ERROR(/* unknown instruction: twui $r0, 0x0 */);
+asm void fn_80224890(void) {
+    nofralloc
+    twi 31, r0, 0x0
+    blr
 }
 
-void fn_80224898(void) {
-    M2C_ERROR(/* unknown instruction: twui $r0, 0x0 */);
+asm void fn_80224898(void) {
+    nofralloc
+    twi 31, r0, 0x0
+    blr
 }
 
 s32 gdev_cc_initialize(void) {
@@ -2401,12 +2409,16 @@ static inline void TRKWriteByteAligned(u32 addr, u8 b) {
     *(u32 *) base = (word & ~mask) | (mask & val);
 }
 
-s32 fn_80228114(void) {
-    return M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
+asm s32 fn_80228114(void) {
+    nofralloc
+    mfmsr r3
+    blr
 }
 
-s32 fn_8022811C(void) {
-    return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
+asm s32 fn_8022811C(void) {
+    nofralloc
+    mtmsr r3
+    blr
 }
 
 s32 fn_80228124(const void *addr, u32 length, s32 readWrite)

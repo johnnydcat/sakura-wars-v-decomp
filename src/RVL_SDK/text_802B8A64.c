@@ -10797,16 +10797,20 @@ s32 PPCMfhid0(void) {
     return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */);
 }
 
-M2C_UNK fn_802D5340(s32 arg0) {
-    return arg0;
+asm M2C_UNK fn_802D5340(s32 arg0) {
+    nofralloc
+    mtspr 1008, r3
+    blr
 }
 
 s32 PPCMfl2cr(void) {
     return M2C_ERROR(/* unknown instruction: mfspr $r3, L2CR */);
 }
 
-void PPCMtl2cr(void) {
-    M2C_ERROR(/* unknown instruction: mtspr L2CR, $r3 */);
+asm void PPCMtl2cr(u32 l2cr) {
+    nofralloc
+    mtspr 1017, r3
+    blr
 }
 
 s32 PPCMtdec(void) {
