@@ -16836,7 +16836,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp3C;
     u32 sp38;
     u32 sp34;
-    u32 sp30;
+    u32 sp30[1];
     u32 sp2C;
     u32 sp28;
     u32 sp24;
@@ -16867,8 +16867,8 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
             M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x34) = __lwbrx(&sp38, 0);
             sp34 = M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x3C);
             M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x3C) = __lwbrx(&sp34, 0);
-            sp30 = M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x30);
-            M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x30) = __lwbrx(&sp30, 0);
+            sp30[0] = M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x30);
+            M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x30) = __lwbrx(sp30, 0);
             sp2C = M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x38);
             M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x38) = __lwbrx(&sp2C, 0);
             sp28 = M2C_FIELD((void *) M2C_FIELD(M2C_FIELD(self, u8 **, 0x14), u32 *, off), u32 *, 0x40);
@@ -20261,27 +20261,25 @@ extern "C" M2C_UNK fn_800CD074(void *arg0, s32 arg1) {
     extern u8 lbl_803ECDF0[];
     extern const f32 lbl_80571FF8, lbl_80571FFC;
     s32 cond;
-    s32 zero;
     s32 b;
     s32 var;
     void *obj;
     VDeleteC4224 *p;
 
     fn_800D7E74(arg0);
-    zero = 0;
-    M2C_FIELD(arg0, s32 *, 4) = zero;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803ECF08;
     M2C_FIELD(arg0, s32 *, 0) = 0x45535953;
-    M2C_FIELD(arg0, s32 *, 0x50) = zero;
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
     cond = fn_800160C0() == 1;
     M2C_FIELD(arg0, void **, 0x58) = NULL;
     M2C_FIELD(arg0, void **, 0x5C) = NULL;
     M2C_FIELD(arg0, s32 *, 0x54) = cond;
-    M2C_FIELD(arg0, s32 *, 0x60) = zero;
-    M2C_FIELD(arg0, s32 *, 0x64) = zero;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
     var = 5;
     if (!cond) {
-        var = M2C_FIELD(arg0, s32 *, 0x64);
+        var = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x68) = var;
     M2C_FIELD(arg0, s32 *, 0x6C) = 0;
@@ -33757,7 +33755,7 @@ s32 v;
 s32 i;
 u32 bits;
 DelObj4 *owned;
-if(TaskIsActive(arg0)) {
+if(!(M2C_FIELD(arg0,volatile u32*,4)&0x40000000)) {
 switch(M2C_FIELD(arg0,s32*,0x34)) {
 case 1:
 p=fn_8001BB14(0xD0);
