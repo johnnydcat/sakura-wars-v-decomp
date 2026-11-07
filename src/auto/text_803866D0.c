@@ -1,12 +1,5 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
-static inline s32 SetTableFields3CF4(u32 hi, u32 lo, void *dst) {
-    extern const s32 lbl_803DB968[4];
-    u64 value = ((u64)hi << 32) | lo;
-    M2C_FIELD(dst, s32 *, 0x80) = lbl_803DB968[value & 3];
-    M2C_FIELD(dst, s32 *, 0x84) = lbl_803DB968[(value >> 2) & 3];
-    return 1;
-}
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
 u16 out;
 if (a >= 0xE0)
@@ -2788,8 +2781,8 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     extern u8 lbl_8056D908[];
     u16 spA;
     u16 sp8;
-    u16 a;
-    u16 b;
+    u32 a;
+    u32 b;
     s32 i;
     u16 *p;
 
@@ -2798,10 +2791,10 @@ u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
         p = M2C_FIELD(arg0, u16 **, 4);
         while (i > 0) {
             spA = p[1];
-            a = __lhbrx(&spA, 0);
+            a = (u16)__lhbrx(&spA, 0);
             sp8 = p[0];
-            b = __lhbrx(&sp8, 0);
-            fn_8039EBFC(&lbl_8056D908[a * 0x30], &arg1[b * 0x30], 0x30);
+            b = (u16)__lhbrx(&sp8, 0);
+            fn_8039EBFC(lbl_8056D908 + a * 0x30, arg1 + b * 0x30, 0x30);
             i--;
             p += 2;
         }
@@ -8861,10 +8854,10 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
     u32 i;
     s32 n;
 
-    count = (u32) (arg3 * arg2) >> 1;
-    p = arg1;
     i = 0;
     n = 0;
+    p = arg1;
+    count = (u32) (arg3 * arg2) >> 1;
     while (i < count) {
         arg4(arg0, n, *p & 0xF);
         arg4(arg0, n + 1, (*p >> 4) & 0xF);
@@ -14490,18 +14483,17 @@ s32 fn_803A3C7C(u64 *arg0, void *arg1) {
     return 1;
 }
 
+#pragma opt_common_subs off
 s32 fn_803A3CF4(u64 *arg0, void *arg1) {
     extern const s32 lbl_803DB968[4];
     union { u64 q; u32 w[2]; } v;
-    u32 first, second;
     if(arg0 == NULL || arg1 == NULL) return 0;
     v.q = SwapU64(*arg0);
-    second = (((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3;
-    first = v.q & 3;
-    M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[first];
-    M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[second];
+    M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.q & 3];
+    M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
     return 1;
 }
+#pragma opt_common_subs reset
 
 s32 fn_803A3D7C(u16 *arg0, void *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
@@ -16928,22 +16920,22 @@ s32 fn_803A9860(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
 s32 fn_803A9AE4(s32 arg0, s32 arg1, void *arg2, u8 *arg3) {
     s32 fn_803A9860(s32, s32, s32, u8 *);
     u8 *p;
-    void *set;
+    u8 *set = arg2;
     s32 i;
     s32 result;
     s32 v;
 
-    p = M2C_FIELD((set = arg2), u8 **, 8);
-    M2C_FIELD(set, u8 *, 7) = 0;
-    result = M2C_FIELD(set, u8 *, 6);
-    for (i = 0; i < M2C_FIELD(set, u8 *, 6); i++, p += 8) {
+    p = *(u8 **)(set + 8);
+    set[7] = 0;
+    result = set[6];
+    for (i = 0; i < set[6]; i++, p += 8) {
         v = M2C_FIELD(p, s32 *, 4);
         if (v != 0) {
             result = i;
             if (fn_803A9860(arg0, arg1, v, arg3) == 0) {
                 return -1;
             }
-            M2C_FIELD(set, u8 *, 7)++;
+            set[7]++;
         }
     }
     return result;
