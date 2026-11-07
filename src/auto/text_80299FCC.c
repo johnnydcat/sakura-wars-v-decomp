@@ -240,8 +240,8 @@ static inline BOOL appendListNode(void *arg0) {
         M2C_FIELD(node, s32 *, 0xC) = 0;
         M2C_FIELD(node, s32 *, 0x10) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
-        M2C_FIELD(block, void **, 0xC) = (u8 *) node + 0xC;
-        M2C_FIELD(block, void **, 0x10) = (u8 *) node + 0xC;
+        M2C_FIELD(node, void **, 0xC) = (u8 *) node + 0xC;
+        M2C_FIELD(node, void **, 0x10) = (u8 *) node + 0xC;
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1900,6 +1900,9 @@ void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return data;
 }
 
+#pragma push
+#pragma opt_propagation off
+#pragma opt_dead_assignments off
 s32 fn_8029C920(void *arg0) {
     s32 fn_80342610(s32, s32);
     M2C_UNK fn_803426F0(s32, s32);
@@ -1913,6 +1916,7 @@ s32 fn_8029C920(void *arg0) {
     }
     return M2C_FIELD(arg0, s32 *, 4) - 1;
 }
+#pragma pop
 
 #pragma push
 #pragma opt_propagation off
