@@ -12316,15 +12316,15 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     extern const f32 lbl_80572608;
     extern const f32 lbl_8057260C;
     extern const f32 lbl_805725F8;
+    u32 ac;
     u32 b0;
-    s32 ac;
     u32 a4;
 
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
-        ac = M2C_FIELD(arg1, s32 *, 0xAC);
+        ac = M2C_FIELD(arg1, u32 *, 0xAC);
         a4 = M2C_FIELD(arg1, u32 *, 0xA4);
-        M2C_FIELD(arg1, s32 *, 0xAC) = ac | 0xA20;
+        M2C_FIELD(arg1, u32 *, 0xAC) = ac | 0xA20;
         M2C_FIELD(arg1, s32 *, 0x48) = 2;
         M2C_FIELD(arg1, f32 *, 0xBC) = lbl_80572608;
         M2C_FIELD(arg1, f32 *, 0xC0) = lbl_8057260C;
