@@ -5903,6 +5903,12 @@ extern "C" void fn_8018DF0C(void *arg0) {
 }
 
 #pragma cplusplus reset
+#pragma opt_dead_code off
+void fn_8018E5D4(s32 arg0) { fn_801BE33C(arg0); if (arg0) return; }
+#pragma opt_dead_code reset
+#pragma cplusplus reset
+
+#pragma cplusplus reset
 
 void fn_8018E600(void *arg0) {
     M2C_UNK fn_801BE340();
@@ -6569,6 +6575,8 @@ case 8: fn_801912AC(arg0); break;
 }
 }
 #pragma cplusplus reset
+
+void fn_8019079C(s32 arg0) { fn_801BE33C(arg0); if (arg0) return; }
 
 #pragma cplusplus off
 void fn_801907C8(void *arg0) {
@@ -19417,7 +19425,7 @@ extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" void fn_801AB3E8(s32 arg0) {
     extern const char lbl_803C3328[];
     DelObj4 *owned;
-    u32 b, a;
+    u32 a, b;
 
     fn_8000ECA8(lbl_803C3328 + 0x26);
     owned = M2C_FIELD(arg0, DelObj4 **, 0xD0);
