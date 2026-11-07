@@ -372,11 +372,11 @@ static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     minOffset = 0xFFFFFFFF;
     for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
         u32 start = (u32)block + 0x10;
-        u32 end = *(u32 *)((u8 *)block + 4) + start;
         u32 base = (align + start - 1) & mask;
+        u32 end = *(u32 *)((u8 *)block + 4) + start;
         if (base < end) {
-            u32 size = end - base;
             u32 offset = base - start;
+            u32 size = end - base;
             if (maxSize < size || (maxSize == size && minOffset > offset)) {
                 maxSize = size;
                 minOffset = offset;
@@ -13496,7 +13496,7 @@ s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     found = 0;
     level = OSDisableInterrupts();
     base = ConfBuf_804EF2E0;
-    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)((u8 *)((u32)base + ItemIDOffsetTblOffset_80570818) + (-arg1 << 1))) != 0)) {
+    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg1 << 1))) != 0)) {
         result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
     } else {
         result = 0;
