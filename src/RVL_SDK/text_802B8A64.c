@@ -2,7 +2,7 @@
 #include "common.h"
 #pragma push
 #pragma dont_inline off
-static inline void fn_802D6FF0_clear(u8 *p);
+static inline void fn_802D6FF0_clear(u8 *p) { *p = 0; }
 #pragma pop
 extern u16 lbl_8056F648[4],lbl_8056F650[4];
 #pragma push
@@ -8385,28 +8385,27 @@ void fn_802CF800(void) {
     void fn_802DB968(void);
     extern u8 lbl_804AA480[1872];
     extern s32 lbl_805703AC;
-    u8 *base;
-    u8 *state;
+    u8 *base = lbl_804AA480;
+    void *state;
     s32 result;
 
-    base = lbl_804AA480;
     state = &lbl_804AA480[0];
-    switch ((s32)state[17]) {
+    switch ((s32) ((u8 *) state)[17]) {
     case 1:
         result = lbl_805703AC;
         if ((u32)SCCheckStatus() != 1) {
             result &= fn_80358F20(base + 0x8B8);
             result &= fn_80358F40(base + 0x1F60);
             if (result) {
-                state[17] = 2;
+                ((u8 *) state)[17] = 2;
                 fn_803587B0((s32)fn_802CF7B0);
             } else {
-                state[17] = 3;
+                ((u8 *) state)[17] = 3;
             }
         }
         break;
     case 3:
-        fn_8034B0C0((u8 *)state + 0x710);
+        fn_8034B0C0((u8 *) state + 0x710);
         fn_802DB968();
         break;
     }
