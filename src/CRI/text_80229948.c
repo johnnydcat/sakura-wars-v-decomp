@@ -27460,7 +27460,7 @@ loop_52:
 void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     s32 *o = (s32 *)arg0;
     s32 t0, aligned, bp;
-    u32 buf, nx, t;
+    u32 buf, nx;
     u8 *rp;
     s32 h, f1, f2, st, k;
     u32 v;
@@ -27471,28 +27471,29 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     buf = *(u32 *)aligned;
     nx = *(u32 *)(aligned + 4);
     rp = (u8 *)(aligned + 8);
-    t = buf << bp;
+    buf <<= bp;
     if (bp >= 0x18) {
         bp -= 0x18;
         if (bp != 0) {
-            v = (u32)(t | (nx >> (8 - bp))) >> 0x18;
+            buf |= nx >> (8 - bp);
+                v = buf >> 0x18;
             buf = nx << bp;
         } else {
-            v = t >> 0x18;
+            v = buf >> 0x18;
             buf = nx;
         }
         nx = *(u32 *)rp;
         rp += 4;
     } else {
-        v = t >> 0x18;
-        buf = t << 8;
+        v = buf >> 0x18;
+        buf = buf << 8;
         bp += 8;
     }
     h = v;
     o[0x2E] = h;
-    if ((u32)(h - 0xE0) <= 0xF) {
+    if ((u32)(f2 = h - 0xE0) <= 0xF) {
         f1 = 1;
-    } else if ((u32)(h - 0xC0) <= 0x1F) {
+    } else if ((u32)(f2 = h - 0xC0) <= 0x1F) {
         f1 = 0;
     } else if (h == 0xBD) {
         f1 = 2; f2 = 1;
@@ -27509,7 +27510,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x10) {
             bp -= 0x10;
             if (bp != 0) {
-                o[0x31] = (u32)(buf | (nx >> (0x10 - bp))) >> 0x10;
+                buf |= nx >> (0x10 - bp);
+                o[0x31] = buf >> 0x10;
                 buf = nx << bp;
             } else {
                 o[0x31] = buf >> 0x10;
@@ -27569,6 +27571,7 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         } else {
             buf *= 4;
         }
+        st = buf >> 31;
         if (bp == 0x1F) {
             buf = nx;
             nx = *(u32 *)rp;
@@ -27581,7 +27584,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x13) {
             bp -= 0x13;
             if (bp != 0) {
-                f1 = (u32)(buf | (nx >> (0xD - bp))) >> 0x13;
+                buf |= nx >> (0xD - bp);
+                f1 = buf >> 0x13;
                 buf = nx << bp;
             } else {
                 f1 = buf >> 0x13;
@@ -27595,7 +27599,7 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
             bp += 0xD;
         }
         f1 = f1 << 7;
-        if ((s32)(buf >> 0x1F) != 0) {
+        if (st != 0) {
             f1 *= 8;
         }
         o[0x32] = f1;
@@ -27615,7 +27619,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x1D) {
             bp -= 0x1D;
             if (bp != 0) {
-                f1 = (u32)(buf | (nx >> (3 - bp))) >> 0x1D;
+                buf |= nx >> (3 - bp);
+                f1 = buf >> 0x1D;
                 buf = nx << bp;
             } else {
                 f1 = buf >> 0x1D;
@@ -27640,7 +27645,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x11) {
             bp -= 0x11;
             if (bp != 0) {
-                f2 = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf |= nx >> (0xF - bp);
+                f2 = buf >> 0x11;
                 buf = nx << bp;
             } else {
                 f2 = buf >> 0x11;
@@ -27665,7 +27671,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x11) {
             bp -= 0x11;
             if (bp != 0) {
-                st = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf |= nx >> (0xF - bp);
+                st = buf >> 0x11;
             } else {
                 st = buf >> 0x11;
             }
@@ -27679,8 +27686,7 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
             bp -= 0x20;
             rp += 4;
         }
-        o[0x2B] = st | (f1 << 0x1E) | (f2 << 0xF);
-        o[0x2A] = (f1 >> 2) | (f2 >> 0x11);
+        M2C_FIELD(arg0,u64*,0xA8) = ((u64)(u32)f1 << 30) | ((u64)(u32)f2 << 15) | (u32)st;
         o[0x2D] = -1;
         o[0x2C] = -1;
     } else if (v == 3) {
@@ -27696,7 +27702,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x1D) {
             bp -= 0x1D;
             if (bp != 0) {
-                f1 = (u32)(buf | (nx >> (3 - bp))) >> 0x1D;
+                buf |= nx >> (3 - bp);
+                f1 = buf >> 0x1D;
                 buf = nx << bp;
             } else {
                 f1 = buf >> 0x1D;
@@ -27721,7 +27728,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x11) {
             bp -= 0x11;
             if (bp != 0) {
-                f2 = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf |= nx >> (0xF - bp);
+                f2 = buf >> 0x11;
                 buf = nx << bp;
             } else {
                 f2 = buf >> 0x11;
@@ -27746,7 +27754,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x11) {
             bp -= 0x11;
             if (bp != 0) {
-                st = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf |= nx >> (0xF - bp);
+                st = buf >> 0x11;
                 buf = nx << bp;
             } else {
                 st = buf >> 0x11;
@@ -27769,8 +27778,7 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
             buf *= 2;
         }
         bp += 4;
-        o[0x2B] = st | (f1 << 0x1E) | (f2 << 0xF);
-        o[0x2A] = (f1 >> 2) | (f2 >> 0x11);
+        M2C_FIELD(arg0,u64*,0xA8) = ((u64)(u32)f1 << 30) | ((u64)(u32)f2 << 15) | (u32)st;
         if (bp >= 0x20) {
             bp -= 0x20;
             buf = nx << bp;
@@ -27782,7 +27790,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x1D) {
             bp -= 0x1D;
             if (bp != 0) {
-                f1 = (u32)(buf | (nx >> (3 - bp))) >> 0x1D;
+                buf |= nx >> (3 - bp);
+                f1 = buf >> 0x1D;
                 buf = nx << bp;
             } else {
                 f1 = buf >> 0x1D;
@@ -27807,7 +27816,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x11) {
             bp -= 0x11;
             if (bp != 0) {
-                f2 = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf |= nx >> (0xF - bp);
+                f2 = buf >> 0x11;
                 buf = nx << bp;
             } else {
                 f2 = buf >> 0x11;
@@ -27832,7 +27842,8 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
         if (bp >= 0x11) {
             bp -= 0x11;
             if (bp != 0) {
-                st = (u32)(buf | (nx >> (0xF - bp))) >> 0x11;
+                buf |= nx >> (0xF - bp);
+                st = buf >> 0x11;
             } else {
                 st = buf >> 0x11;
             }
@@ -27846,8 +27857,7 @@ void fn_8026CC70(void *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
             bp -= 0x20;
             rp += 4;
         }
-        o[0x2D] = st | (f1 << 0x1E) | (f2 << 0xF);
-        o[0x2C] = (f1 >> 2) | (f2 >> 0x11);
+        M2C_FIELD(arg0,u64*,0xB0) = ((u64)(u32)f1 << 30) | ((u64)(u32)f2 << 15) | (u32)st;
     } else {
         bp += 8;
         if (bp >= 0x20) {
@@ -44948,14 +44958,14 @@ void *fn_80291C28(void) {
     return &lbl_803D2D98;
 }
 
-void fn_80291C34(u8 *arg0, s32 arg1, u16 *arg2, u16 *arg3, u16 *arg4) {
+s32 fn_80291C34(u8 *arg0, s32 arg1, u16 *arg2, u16 *arg3, u16 *arg4) {
     s32 i;
     s16 v0, v1, v2;
     if (lbl_80570128 == 0) lbl_80570128 = 1;
     *arg2 = 0;
     *arg3 = 0;
     *arg4 = 0;
-    if (arg0 == 0 && arg1 <= 0) return;
+    if (arg0 == 0 && arg1 <= 0) return 0;
     v0 = lbl_803CBCC0[0x100];
     for (i = 0; i < arg1; i++) {
         s32 p = (s32)v0 * (s32)lbl_803CBCC0[0x80 + (s8)arg0[i]];
@@ -44974,6 +44984,7 @@ void fn_80291C34(u8 *arg0, s32 arg1, u16 *arg2, u16 *arg3, u16 *arg4) {
         v2 = lbl_803CBCC0[(u32)p & 0x3FF];
     }
     *arg4 = v2;
+    return 0;
 }
 
 void fn_802923D8(void *arg0, u8 *dst) {
@@ -44996,7 +45007,7 @@ void fn_802923D8(void *arg0, u8 *dst) {
 #pragma use_lmw_stmw on
 s32 fn_80292438(const s8 *arg0, u8 *arg1) {
  u32 strlen(s8 *);
- void fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
+ s32 fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
  u16 c;
  u16 b,a;
  s32 hash=0;
@@ -45030,7 +45041,7 @@ s32 fn_80292438(const s8 *arg0, u8 *arg1) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,u8 *arg4,s32 arg5) {
-void fn_80291C34(u8*,s32,u16*,u16*,u16*);
+s32 fn_80291C34(u8*,s32,u16*,u16*,u16*);
 u8 output[8],params[4],input[4];
 u16 c,b,a;
 u8 *dst;
@@ -45100,7 +45111,7 @@ void fn_802929EC(void) {
 s32 fn_80292A0C(s32 *arg0, s32 arg1, void *arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     s32 fn_80292438();
-    void fn_80291C34(u8 *, s32, u16 *, u16 *, u16 *);
+    s32 fn_80291C34(u8 *, s32, u16 *, u16 *, u16 *);
     void *ptrs[2];
     u16 val;
     u16 a;
