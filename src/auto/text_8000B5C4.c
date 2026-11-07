@@ -633,15 +633,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
-static inline void SortBounds8002B424(f32 *bounds, f32 *data) {
-    if(SwapF32p_8004747C(data)>SwapF32p_8004747C(data+2)){
-        bounds[0]=SwapF32p_8004747C(data+2);bounds[2]=SwapF32p_8004747C(data+3);
-        bounds[1]=SwapF32p_8004747C(data);bounds[3]=SwapF32p_8004747C(data+1);
-    }else{
-        bounds[0]=SwapF32p_8004747C(data);bounds[2]=SwapF32p_8004747C(data+1);
-        bounds[1]=SwapF32p_8004747C(data+2);bounds[3]=SwapF32p_8004747C(data+3);
-    }
-}
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
