@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct DistanceBounds8002B424 { f32 distance; f32 bounds[4]; } DistanceBounds8002B424;
 static inline void ScaleBounds8002B424(f32 *scale, const f32 *value, const f32 *bounds) {
     if (*value > bounds[1]) *scale *= bounds[3];
     else if (*value < bounds[0]) *scale *= bounds[2];
