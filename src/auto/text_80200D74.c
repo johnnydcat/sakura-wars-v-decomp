@@ -968,6 +968,7 @@ void fn_80202628(void *arg0, u32 arg1) {
     }
 }
 
+#pragma function_align 4
 void fn_802026A8(void *arg0, void *arg1) {
     M2C_UNK fn_8037EDD0(void *, void *, s32);
     M2C_UNK fn_80070F78(s32, void *);
@@ -983,6 +984,7 @@ void fn_802026A8(void *arg0, void *arg1) {
     }
     fn_80070F78(M2C_FIELD(arg0, s32 *, 0x117C), buf);
 }
+#pragma function_align reset
 
 void fn_80202730(void *arg0) {
     void fn_800712C0(s32);
