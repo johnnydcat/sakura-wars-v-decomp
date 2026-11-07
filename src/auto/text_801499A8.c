@@ -94,6 +94,18 @@ static inline s32 actor_ready(void *actor) {
 s32 fn_80188764(void);
 
 typedef struct GroupEntry { s32 id; u32 count; u32 *list; s32 unkC; } GroupEntry;
+static inline GroupEntry *group_find_w(u32 i, void *mgr, s32 id) {
+ for(i=0;i<M2C_FIELD(mgr,u32*,0xB7C);i++) {
+  if(id==M2C_FIELD(mgr,GroupEntry**,0xB80)[i].id) return &M2C_FIELD(mgr,GroupEntry**,0xB80)[i];
+ }
+ return NULL;
+}
+static inline GroupEntry *group_find_n_w(u32 i, void *mgr, s32 id, u32 count) {
+ for(i=0;i<count;i++) {
+  if(id==M2C_FIELD(mgr,GroupEntry**,0xB80)[i].id) return &M2C_FIELD(mgr,GroupEntry**,0xB80)[i];
+ }
+ return NULL;
+}
 static inline GroupEntry *group_find(void *mgr, s32 id) {
     u32 i;
     for (i = 0; i < M2C_FIELD(mgr, u32 *, 0xB7C); i++) {
@@ -493,10 +505,15 @@ extern "C" void fn_801A1818(s32,s32,s32,s32,f32);
 extern "C" void *fn_801A60F4(void*);
 extern "C" void *lbl_8056FF68;
 #pragma global_optimizer reset
+#pragma cplusplus on
+#pragma global_optimizer on
+#pragma opt_common_subs off
+#pragma opt_loop_align off
+#pragma loop_align 4
 extern "C" void fn_8014A4C4(void *arg0) {
 s32 fn_8019F184(void); void fn_801A1818(s32,s32,s32,s32,f32);
-s32 prev,next; s32 removed,enabled; u32 count;
-s32 id,ret; void *mgr,*p; GroupEntry *entry;
+s32 prev,next; s32 id; s32 removed,enabled; u32 count;
+s32 ret; void *mgr,*p; GroupEntry *entry;
 id=M2C_FIELD(lbl_8056FF68,s32*,0xC);
 entry=group_find(M2C_FIELD(lbl_8056FFBC,void**,0x50),id);
 removed=0;enabled=1;
@@ -505,10 +522,11 @@ if(fn_8019F8C0((u8*)arg0+0x34)==4 && M2C_FIELD(lbl_8056FF68,s32*,0x248)==0)enabl
 count=entry->count;
 if(count>=2 && enabled) {
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x90)) {
-u32 n,*list,i,value;
+u32 n,*list,i,value,groups;
 mgr=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 value=M2C_FIELD(lbl_8056FF68,u32*,8);
-n=group_count(mgr,id);list=group_list(mgr,id);
+groups=M2C_FIELD(mgr,u32*,0xB7C);
+n=group_count_n(mgr,id,groups);list=group_list_n(mgr,id,groups);
 for(i=0;i<n;i++,list++) {if(value==*list) {id=i;goto found;}}
 id=-1;
 found:
@@ -543,6 +561,11 @@ if(enabled) {p=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x80):NULL;M2C_FIELD(p
 if(id)((VObj801499A8*)((u8*)arg0+0x34))->slot1(0x7A);
 }
 }
+#pragma loop_align reset
+#pragma opt_loop_align reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 #pragma global_optimizer reset
 #pragma pop
@@ -552,14 +575,12 @@ extern "C" s32 fn_8019F8C0(void *);
 extern "C" void fn_8014A8C8(void *arg0) {
  extern void *lbl_8056FF68;
  extern s32 lbl_80401940[];
- s32 slot;
  void *obj;
  s32 index;
  if(group_count_w(0,M2C_FIELD(lbl_8056FFBC,void **,0x50),M2C_FIELD(lbl_8056FF68,s32 *,0xC))<=1) return;
  if(fn_8019F8C0((u8 *)arg0+0x34)==4 && !M2C_FIELD(lbl_8056FF68,s32 *,0x248)) return;
  if(M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return;
- slot=lbl_80401940[0];
- obj=M2C_FIELD(arg0,void ***,0x60)[slot];
+ obj=actor_items(arg0,lbl_80401940[0]);
  index=lbl_80401940[0];
  if(((Actor801499A8 *)M2C_FIELD(arg0,void **,0x194))->test(1)) {
  if(!(M2C_FIELD(arg0,u32 *,4)&2) || !(M2C_FIELD(obj,u32 *,0xF0)&0x8000)) {
