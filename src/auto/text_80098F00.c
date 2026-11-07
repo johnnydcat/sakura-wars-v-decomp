@@ -1447,7 +1447,6 @@ if(p && *(s8 *)p){n=strlen(p);result=StrRef_create(arg0,p,n);*arg0=result;}else 
 done:;
 }
 #pragma opt_propagation reset
-#pragma scheduling 750
 void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  void *fn_803AF448(void*);s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
  void *root,*p,*obj;
