@@ -1797,7 +1797,7 @@ channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
 if (!M2C_FIELD(arg0, u8 *, 0x43)) {
-M2C_FIELD(arg0, s64 *, 0x38) = OSGetTime();
+M2C_FIELD(arg0, u64 *, 0x38) = OSGetTime();
 M2C_FIELD(arg0, u8 *, 0x43) = 1;
 } else if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x3c)) / (*(u32*)0x800000F8/4/1000) >= 1000) {
 M2C_FIELD(arg0, u8 *, 0x42) = 0;
@@ -4253,6 +4253,7 @@ void fn_803238E0(void *arg0) {
 
 }
 #pragma global_optimizer reset
+#pragma opt_lifetimes reset
 s32 fn_80323B50(void *arg0, void *arg1) {
     s32 fn_8021C530(void *, s32);
     extern s32 lbl_80422FF8[];
