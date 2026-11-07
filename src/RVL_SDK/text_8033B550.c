@@ -9538,12 +9538,12 @@ void __OSInterruptInit(void) {
     void *__OSSetExceptionHandler(u8 exception, void *handler);
     extern void ExternalInterruptHandler();
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    u32 both;
     u32 global;
     s32 enabled;
     u32 prev;
     u32 current;
     u32 mask;
+    u32 both;
 
     InterruptHandlerTable_80570750 = (s32 *) 0x80003040;
     memset((void *) 0x80003040, 0, 0x80);
@@ -12266,17 +12266,26 @@ void __OSInitNet(void) {
     extern s32 __OSInIPL;
     u8 rev[0x10];
     s32 result;
+
     __OSGetIOSRev(rev);
-    if (rev[1] <= 4 || rev[1] == 9) return;
+    if (rev[1] <= 4 || rev[1] == 9) {
+        return;
+    }
     result = NWC24iPrepareShutdown();
     if (result != 0) {
-        if (result < 0) OSReport("Failed to register network shutdown function. %d\n", result);
+        if (result < 0) {
+            OSReport("Failed to register network shutdown function. %d\n", result);
+        }
         result = NWC24SuspendScheduler();
-        if (result < 0) OSReport("Failed to suspend the WiiConnect24 scheduler. %d\n", result);
+        if (result < 0) {
+            OSReport("Failed to suspend the WiiConnect24 scheduler. %d\n", result);
+        }
     }
     if (__OSInIPL == 0) {
         result = NWC24iSynchronizeRtcCounter(0);
-        if (result != 0) OSReport("Failed to synchronize time with network resource managers. %d\n", result);
+        if (result != 0) {
+            OSReport("Failed to synchronize time with network resource managers. %d\n", result);
+        }
     }
 }
 #pragma pop
@@ -13426,36 +13435,42 @@ OSRestoreInterrupts(level);
 return found;
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma dont_inline on
 s32 fn_803583F0(u8 *arg0, M2C_UNK arg1) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    s32 fn_80357C40(void *, u8 *);
-    M2C_UNK memcpy(void *, void *, s32);
-    extern u8 ConfBuf_804EF2E0[];
-    extern u32 ItemIDOffsetTblOffset_80570818;
-    extern u32 lbl_80570814;
-    u8 buf[0x20];
-    u8 *base;
-    u32 level;
-    s32 found;
-    s32 result;
-    u16 offset;
-
-    found = 0;
-    level = OSDisableInterrupts();
-    base = ConfBuf_804EF2E0;
-    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg1 << 1))) != 0)) {
-        result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
-    } else {
-        result = 0;
-    }
-    if ((result != 0) && (M2C_FIELD(buf, u8 *, 8) == 0x60)) {
-        memcpy(arg0, M2C_FIELD(buf, void **, 0x18), M2C_FIELD(buf, s32 *, 0x10));
-        found = 1;
-    }
-    OSRestoreInterrupts(level);
-    return found;
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 fn_80357C40(void *,u8 *);
+M2C_UNK memcpy(void *,void *,s32);
+extern u8 ConfBuf_804EF2E0[];
+extern u32 ItemIDOffsetTblOffset_80570818;
+extern u32 lbl_80570814;
+u8 buf[0x20];
+u8 *base;
+u32 level;
+s32 found, result;
+u16 offset;
+u16 *table;
+found=0;
+level=OSDisableInterrupts();
+base=ConfBuf_804EF2E0;
+if(arg1>=lbl_80570814) goto missing;
+if(ItemIDOffsetTblOffset_80570818==0) goto missing;
+table=(u16 *)(base+ItemIDOffsetTblOffset_80570818);
+offset=table[-arg1];
+if(offset==0) goto missing;
+result=fn_80357C40(base+M2C_FIELD(base,u16 *,offset),buf);
+goto done;
+missing: result=0;
+done:
+if(result!=0 && M2C_FIELD(buf,u8 *,8)==0x60) {
+memcpy(arg0,M2C_FIELD(buf,void **,0x18),M2C_FIELD(buf,s32 *,0x10));
+found=1;
 }
+OSRestoreInterrupts(level);
+return found;
+}
+#pragma pop
 
 s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     M2C_UNK OSDisableInterrupts(void);
@@ -13475,7 +13490,7 @@ s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     found = 0;
     level = OSDisableInterrupts();
     base = ConfBuf_804EF2E0;
-    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)(&base[ItemIDOffsetTblOffset_80570818] + (-arg1 << 1))) != 0)) {
+    if ((arg1 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((offset = *(u16 *)((u8 *)((u32)base + ItemIDOffsetTblOffset_80570818) + (-arg1 << 1))) != 0)) {
         result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
     } else {
         result = 0;
@@ -15377,7 +15392,6 @@ s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
     space -= lbl_805708BC;
     if (space < 0) space += lbl_805708C4;
     if (count > space) {
-        space = space;
     } else {
         space = count;
     }
