@@ -41067,7 +41067,7 @@ extern "C" void fn_8013D7E0(void *arg0) {
         if (var_r3 != 0) {
             temp_r3 = fn_801866F0((void *) var_r3, M2C_FIELD(arg0, s32 *, 0x454));
             if (temp_r3 != 0) {
-                if (((ActorVt *)arg0)->v25() != 0) {
+                if (((ActorVt *)arg0)->v24() != 0) {
                     ret = fn_80143794(temp_r3, (char *) arg0 + 0x2E0, 1, 1, 0x2000);
                     M2C_FIELD(arg0, s32 *, 0x350) = temp_r3;
                     if (ret != 0) {
