@@ -46350,18 +46350,23 @@ void fn_80147FB0(void *arg0) {
     fn_8014B5B4();
 }
 
-void fn_80147FD4(void *arg0) {
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_80147FD4(void *arg0) {
     M2C_UNK fn_8014B6A0();
+    s32 v;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 4) {
+    v = M2C_FIELD(arg0, s32 *, 0x4C);
+    switch (v) {
+    case 4:
         return;
-    } else {
-        fn_8014B6A0();
     }
+    fn_8014B6A0();
 }
+#pragma pop
 
 void fn_8014801C(void) {
 
