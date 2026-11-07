@@ -4042,15 +4042,10 @@ s32 fn_80010E2C(s32 arg0, s32 arg1) {
 #pragma pop
 
 void fn_80010E90(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8037D388(s32, s32, s32);
-    extern s32 lbl_8056FCA8;
-    s32 var_r5;
-
-    var_r5 = arg1;
-    if (arg1 == 0) {
-        var_r5 = 0;
-    }
-    fn_8037D388(lbl_8056FCA8, arg0, var_r5);
+ M2C_UNK fn_8037D388(s32,s32,s32);
+ extern s32 lbl_8056FCA8;
+ if(arg1==0) arg1=0;
+ fn_8037D388(lbl_8056FCA8,arg0,arg1);
 }
 
 s32 fn_80010EB0(void) {
