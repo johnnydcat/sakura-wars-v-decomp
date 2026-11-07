@@ -276,13 +276,11 @@ static inline s32 Sound_mode(s32 loop) {
     return mode;
 }
 
-#pragma force_active on
-static u8 lbl_8050D480[0xB0];
-static u8 lbl_8050D530[0x2B0];
-static u8 lbl_8050D7E0[208];
-static u8 lbl_8050D8B0[40];
 static u8 lbl_8050D8D8[32];
-#pragma force_active reset
+static u8 lbl_8050D8B0[40];
+static u8 lbl_8050D7E0[208];
+static u8 lbl_8050D530[0x2B0];
+static u8 lbl_8050D480[0xB0];
 
 typedef struct { u8 pad[0xC]; } TagSub;
 typedef struct { s32 f0; u32 key; u32 count; TagSub *subs; } TagItem;
@@ -6600,12 +6598,9 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    t = (t * farg0) + x;
-    out[0] = t;
-    y = (sp8[1] * farg0) + y;
-    out[1] = y;
-    z = (sp8[2] * farg0) + z;
-    out[2] = z;
+    out[0] = (t * farg0) + x;
+    out[1] = (sp8[1] * farg0) + y;
+    out[2] = (sp8[2] * farg0) + z;
 }
 
 #pragma use_lmw_stmw on
