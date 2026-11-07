@@ -500,8 +500,8 @@ static inline s32 GetFieldA8(void) {
 #pragma cplusplus reset
 
 #pragma push
-#pragma dont_inline off
-#pragma auto_inline on
+#pragma inline all
+#pragma inline_max_size 1000
 static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
