@@ -10954,9 +10954,9 @@ one:
 extern "C" s32 fn_8037ABB4(void *arg0) {
 extern Cmd12 lbl_80439428;
 extern u8 lbl_803DA160[];
-Cmd12 cmd1,cmd2,cmd3,cmd4;
-const s32 *command;
 s32 c,b,a;
+const s32 *command;
+Cmd12 cmd1,cmd2,cmd3,cmd4;
 u32 pos,size;
 u8 *base=(u8*)&lbl_80439428;
 s32 state=M2C_FIELD(arg0,s32 *,0x38);
@@ -11189,6 +11189,9 @@ one:
 extern "C" s32 fn_8037A984(void*,void*,s32,s32,s32,s32);
 extern "C" s32 fn_8037AA3C(void*,s32);
 extern "C" M2C_UNK fn_80379EB8(void*,...);
+extern "C" void *fn_8037CF7C(s32,s32);
+extern "C" s32 fn_8037D2CC(s32,s32,s32);
+extern "C" void fn_8037D0E8(s32,s32);
 #pragma cplusplus off
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
@@ -11221,8 +11224,8 @@ s32 fn_8037B8E0(void *arg0) {
  s32 fn_8037D2CC(s32,s32,s32);
  void fn_8037D0E8(s32,s32);
  s32 fn_8037A984(void*,void*,s32,s32,s32,s32);
- CommandWords12 a,b,c,d;
- u8 *base=(u8 *)&lbl_80439428;
+ Cmd12 a,b,c,d;
+ Cmd12 *base=&lbl_80439428;
  s32 state=M2C_FIELD(arg0,s32 *,0x38);
  if(state==0) goto zero;
  if(state==1) goto one;
@@ -11235,7 +11238,7 @@ s32 fn_8037B8E0(void *arg0) {
 zero:
  if(M2C_FIELD(arg0,s16 *,0x16)==0) {
  M2C_FIELD(arg0,s32 *,0x38)=state+1;
- a=*(CommandWords12 *)(base+0x108);
+ a=base[22];
  if(fn_8037A984(arg0,&a,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -11243,7 +11246,7 @@ one:
  M2C_FIELD(arg0,s32 *,0x38)=1;
  if(M2C_FIELD(arg0,s32 *,0x28)<0) {
  M2C_FIELD(arg0,s32 *,0x38)=2;
- b=*(CommandWords12 *)(base+0x114);
+ b=base[23];
  if(fn_8037A984(arg0,&b,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
  return 0;
  }
@@ -11274,15 +11277,15 @@ three:
  M2C_FIELD(arg0,s32 *,0x38)++;
 four:
  M2C_FIELD(arg0,s32 *,0x38)++;
- c=*(CommandWords12 *)(base+0x120);
+ c=base[24];
  if(fn_8037A984(arg0,&c,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x4C),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
  return 0;
 five:
  M2C_FIELD(arg0,s32 *,0x38)=state+1;
- d=*(CommandWords12 *)(base+0x12C);
+ d=base[25];
  if(fn_8037A984(arg0,&d,M2C_FIELD(arg0,s32 *,0x48),M2C_FIELD(arg0,s32 *,0x24),M2C_FIELD(arg0,s32 *,0x50),M2C_FIELD(arg0,s32 *,0x54))==0) return fn_8037AA3C(arg0,3);
  return 0;
- }
+}
 
 s32 fn_8037BC18(void *arg0) {
     typedef struct { s32 a, b, c; } Cmd12;
