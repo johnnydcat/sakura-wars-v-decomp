@@ -42337,18 +42337,13 @@ void fn_8006A878(void *arg0) {
 }
 
 void fn_8006A8CC(void *arg0) {
-    M2C_UNK fn_80095C58(s32, const void *, s32);
-    s32 fn_80095D08();
-    extern const u8 lbl_803B83F4[];
-    s32 *p = &M2C_FIELD(arg0, s32 *, 4);
-
-    if (*p & 0x8000) {
-        *(volatile s32 *)p;
-        *p = *p & ~0x8000;
-        if (fn_80095D08() != 0) {
-            fn_80095C58(fn_80095D08(), lbl_803B83F4, 0x13);
-        }
-    }
+M2C_UNK fn_80095C58(s32,const void*,s32);
+s32 fn_80095D08();
+extern const u8 lbl_803B83F4[];
+if (M2C_FIELD(arg0,volatile u32*,4)&0x8000) {
+M2C_FIELD(arg0,u32*,4)&=~0x8000;
+if(fn_80095D08()!=0) fn_80095C58(fn_80095D08(),lbl_803B83F4,0x13);
+}
 }
 
 void fn_8006A920(void *arg0) {
