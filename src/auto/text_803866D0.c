@@ -108,7 +108,7 @@ static inline s32 StreamNext87C8(Stream87C8 *s){
  if(s->done)return 0;
  p=s->next;
  s->current=p;
- words[2]=*(u32*)p;
+ words[1]=*(u32*)p;
  s->next=p;
  header=__lwbrx(words+1,0);
  words[0]=*(u32*)(p+4);
