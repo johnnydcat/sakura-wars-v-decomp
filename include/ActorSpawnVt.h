@@ -10,6 +10,7 @@ struct ActorSpawnVt {
     virtual void v16(); virtual s32 v17();
     virtual void v18(s32 arg);
     virtual void v19(); virtual s32 v20(); virtual void *v21(s32 arg0, s32 arg1, s32 arg2);
+    virtual void v22(); virtual void v23(); virtual void v24(); virtual s32 v25();
 };
 #pragma push
 #pragma dont_inline off
