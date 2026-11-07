@@ -331,11 +331,11 @@ extern "C" void fn_8029CEC0(s32, void *);
 s32 fn_803039D0(s32);
 
 void fn_802B29A0(void *, s32, s32);
-void fn_802B2A70(void *);
+void fn_802B2A70(void *, s32);
 extern u8 lbl_80415980[];
 
 static inline void *MemStream_ctor(void *self, s32 handle, s32 base, s32 size) {
-    fn_802B2A70(self);
+    fn_802B2A70(self, handle);
     M2C_FIELD(self, s32 *, 0x70) = base;
     M2C_FIELD(self, u8 **, 0) = lbl_80415980;
     M2C_FIELD(self, s32 *, 0x74) = size;
