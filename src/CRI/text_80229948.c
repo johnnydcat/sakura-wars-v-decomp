@@ -5880,7 +5880,6 @@ void fn_80231BE4(s32 arg, s32 arg1) {
     void fn_802498BC(void);
     extern const u8 lbl_803CB488[];
     extern s32 lbl_80450E24[];
-    void *arg0 = (void *)arg;
     s32 state;
     s32 n;
     s32 m;
@@ -5893,6 +5892,7 @@ void fn_80231BE4(s32 arg, s32 arg1) {
     void *r27;
     void *r28;
     void *r30;
+    void *arg0 = (void *)arg;
     CriIntFloat80231BE4 ub, ua, uc;
 
     if (arg0 == NULL) {
@@ -8002,6 +8002,7 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
+#pragma use_lmw_stmw on
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
@@ -17182,6 +17183,9 @@ M2C_UNK fn_8024C624(s32 arg0, s32 arg1, void *arg2) {
     extern const char lbl_803CEA50[];
     void *temp_r3;
     void *info;
+    s32 var_r29;
+    u8 var_r28;
+    s32 var_r27;
     s32 sp40[9];
     s32 sp3C;
     s32 sp38;
@@ -17204,9 +17208,6 @@ M2C_UNK fn_8024C624(s32 arg0, s32 arg1, void *arg2) {
     s32 var_r0_5;
     s32 var_r0_6;
     s32 var_r0_7;
-    s32 var_r29;
-    u8 var_r28;
-    s32 var_r27;
 
     info = arg2;
     M2C_FIELD(info, s32 *, 0x1c) = -1;
