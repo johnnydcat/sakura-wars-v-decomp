@@ -2872,22 +2872,26 @@ static inline void Stop_8029EF70(u8 *obj) {
     obj[7] = 0;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_8029EF70(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
     s32 level;
+    u8 *obj;
 
     level = OSDisableInterrupts();
-    arg0 = fn_8034B500(arg0);
-    if (((u8 *)arg0)[7] != 0) {
-        fn_8034B0C0((u8 *)arg0 + 0x40);
-        ((u8 *)arg0)[6] = 0;
+    obj = (u8 *)fn_8034B500(arg0);
+    if (obj[7] != 0) {
+        fn_8034B0C0(obj + 0x40);
+        obj[6] = 0;
     }
-    ((u8 *)arg0)[7] = 0;
+    obj[7] = 0;
     OSRestoreInterrupts(level);
 }
+#pragma pop
 
 #pragma dont_inline off
 void *fn_8029EFE0(void) {
