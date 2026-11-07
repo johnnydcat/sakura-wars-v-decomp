@@ -6062,8 +6062,8 @@ void fn_80392D70(void *arg0, void **arg1) {
 
 #pragma dont_inline on
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
-    u32 sub;
     u32 bytes;
+    u32 sub;
 
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
@@ -18236,27 +18236,21 @@ extern "C" void fn_803AC078(s32 arg0) {
     s32 visible;
     s32 flags;
     s32 *counter;
-
     for (node = arg0; node != 0; node = M2C_FIELD(node, s32 *, 0x24)) {
         counter = M2C_FIELD(arg0, s32 **, 0x30);
         counter[7]++;
         flags = M2C_FIELD(node, s32 *, 0x18);
         if ((flags & 0x80000000) == 0) {
             visible = !(flags & 0x02000000);
-            if (visible) {
-                ((VNode *) node)->vfunc7();
-            }
+            if (visible) ((VNode *) node)->vfunc7();
             if (M2C_FIELD(node, s32 *, 0x20) != 0 && (M2C_FIELD(node, u32 *, 0x18) & 0x80100000) == 0) {
-                ((void (*)(s32)) fn_803AC078)(M2C_FIELD(node, s32 *, 0x20));
+                fn_803AC078(M2C_FIELD(node, s32 *, 0x20));
             }
-            if (visible && (M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) {
-                ((VNode *) node)->vfunc8();
-            }
+            if (visible && (M2C_FIELD(node, u32 *, 0x18) & 0x80000000) == 0) ((VNode *) node)->vfunc8();
         }
     }
 }
-
-#pragma cplusplus off
+#pragma cplusplus reset
 void fn_803AC148(StringRep803AC148 **arg0, s32 arg1, s8 arg2) {
  s32 fn_803ACD20(); s32 fn_803ACF94();
  s32 old, i;
