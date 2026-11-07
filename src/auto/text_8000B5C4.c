@@ -588,13 +588,13 @@ static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
 }
 
 extern const f32 lbl_8057102C;
-static inline u32 PackColor_8002576C(f32 a, f32 b, f32 g, f32 r) {
+static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     struct { f32 r, g, b, a; } c;
     c.a = a;
     c.r = r;
     c.g = g;
     c.b = b;
-    return (((u8)(s32)(lbl_8057102C * c.g) << 8) | (u8)(s32)(lbl_8057102C * c.r)) |
+    return ((u8)(s32)(lbl_8057102C * c.r) | ((u8)(s32)(lbl_8057102C * c.g) << 8)) |
            (((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16));
 }
 
