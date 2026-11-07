@@ -7,7 +7,7 @@ static inline bool MenuTrigger8014(u32 mask) {
  if (!lbl_8056FF40 || !fn_80188764()) return 0;
  return (M2C_FIELD(lbl_8056FF40,u32*,0x84)&mask)>0;
 }
-static inline s32 MenuRepeat8014(u32 mask) {
+static inline bool MenuRepeat8014(u32 mask) {
  extern void *lbl_8056FF40;
  s32 fn_80188764(void);
  if (!lbl_8056FF40 || !fn_80188764()) return 0;
