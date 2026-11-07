@@ -3107,6 +3107,31 @@ s32 fn_8036BAF8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+s32 fn_8036BBC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *fn_803634E4(s32);
+    s32 fn_8036B3F4(void *, s32, s32, s32, s32, s32 *);
+    extern M2C_UNK fn_803610E8();
+    extern s32 lbl_805709A0;
+    void *obj;
+    s32 sp8;
+    s32 result;
+
+    obj = fn_803634E4(lbl_805709A0);
+    if (obj == NULL) {
+        return 0;
+    }
+    if (fn_8036B3F4(arg0, arg1, arg2, arg3, 0, &sp8) != 0) {
+        result = sp8;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = fn_803610E8;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = result;
+    }
+    if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
+        M2C_FIELD(arg0, s32 *, 0xFC) = 1;
+        M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    }
+    return 1;
+}
+
 M2C_UNK fn_8036BC70(void *arg0, M2C_UNK *arg1) {
     M2C_UNK fn_8039EBF0(void *, s32);
     void fn_8039E28C(u8 *);
@@ -6560,9 +6585,12 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     x = pos[0];
     y = pos[1];
     z = pos[2];
-    out[0] = (t * farg0) + x;
-    out[1] = (sp8[1] * farg0) + y;
-    out[2] = (sp8[2] * farg0) + z;
+    t = (t * farg0) + x;
+    out[0] = t;
+    y = (sp8[1] * farg0) + y;
+    out[1] = y;
+    z = (sp8[2] * farg0) + z;
+    out[2] = z;
 }
 
 #pragma use_lmw_stmw on
