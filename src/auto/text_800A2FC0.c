@@ -34625,7 +34625,7 @@ M2C_UNK fn_800EC504(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 
 M2C_UNK fn_800EC560(s32 arg0) {
-    M2C_UNK fn_800ED39C();
+    M2C_UNK fn_800ED39C(const void *, s32);
     const void *temp_r31;
 
     temp_r31 = fn_800EC4A4(arg0);
