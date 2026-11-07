@@ -25190,7 +25190,6 @@ void *fn_800D7E14(void *arg0, s32 arg1) {
 
 void *fn_800D7E74(void *arg0, s32 arg1) {
     M2C_UNK fn_800177E8(void *, s32);
-    extern const Triple lbl_803C9750;
     extern u8 lbl_803ED438[];
     extern const f32 lbl_80572090;
 
