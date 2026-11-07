@@ -327,6 +327,19 @@ extern "C" void fn_8032D570(void *arg0, Vec2f8032 *arg1, Rect8032 *arg2, u8 arg3
     fn_80325B90(&sp[2], &sp[0], e5, val, p, arg3);
 }
 
+extern const f64 lbl_803D84C0[], lbl_803D84C8[];
+static inline f64 UnsignedToDouble8032(u32 x) {
+    union { f64 d; u32 w[2]; } u;
+    u.w[0] = 0x43300000;
+    u.w[1] = x;
+    return u.d - lbl_803D84C0[0];
+}
+static inline f64 SignedToDouble8032(s32 x) {
+    union { f64 d; u32 w[2]; } u;
+    u.w[0] = 0x43300000;
+    u.w[1] = (u32)x ^ 0x80000000;
+    return u.d - lbl_803D84C8[0];
+}
 static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
     u8 *T=lbl_80424138+kind*10;
@@ -381,19 +394,7 @@ fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
 }
 
 #pragma global_optimizer on
-extern const f64 lbl_803D84C0[], lbl_803D84C8[];
-static inline f64 UnsignedToDouble8032(u32 x) {
-    union { f64 d; u32 w[2]; } u;
-    u.w[0] = 0x43300000;
-    u.w[1] = x;
-    return u.d - lbl_803D84C0[0];
-}
-static inline f64 SignedToDouble8032(s32 x) {
-    union { f64 d; u32 w[2]; } u;
-    u.w[0] = 0x43300000;
-    u.w[1] = (u32)x ^ 0x80000000;
-    return u.d - lbl_803D84C8[0];
-}
+
 
 
 #pragma global_optimizer reset
