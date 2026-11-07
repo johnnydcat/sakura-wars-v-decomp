@@ -5793,38 +5793,40 @@ void fn_80013384(void *arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
     s32 fn_80230D1C(s32);
 
     if (arg1 < 0) {
-        return;
+        goto done;
     }
     if (arg1 >= 2) {
-        return;
+        goto done;
     }
     arg0 = M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450);
-    if (arg0 != 0) {
-        arg0 = fn_80230D1C(arg0) == 3;
-    }
+    if (arg0 == 0) goto done;
+    arg0 = fn_80230D1C(arg0) == 3;
+done:
     return arg0;
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
-M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
+#pragma push
+#pragma cplusplus on
+#pragma global_optimizer off
+extern "C" M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
+#pragma cplusplus off
     s32 fn_80230D1C(s32);
-
-    if (arg1 < 0) {
-        return;
-    }
-    if (arg1 >= 2) {
-        return;
-    }
+    if (arg1 < 0) goto done;
+    if (arg1 >= 2) goto done;
     arg0 = M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450);
-    if (arg0 != 0) {
-        arg0 = fn_80230D1C(arg0) == 5;
-    }
-    return arg0;
+    if (arg0 != 0) arg0 = fn_80230D1C(arg0);
+done:
+    return arg0 == 5;
+#pragma cplusplus on
 }
+#pragma pop
 
 M2C_UNK fn_8001345C(s32 arg0, s32 arg1, f32 farg0) {
     void fn_80012DF4(s32, s32, f32);
