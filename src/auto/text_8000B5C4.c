@@ -166,6 +166,10 @@ typedef struct Unk80014E60Entry { f32 unk0; u32 unk4; u64 unk8; s16 unk10[8]; } 
 typedef struct Unk80014E60 { u8 pad0[0x1C0]; s32 unk1C0; u8 pad1C4[0x14]; Unk80014E60Entry *unk1D8, *unk1DC; f32 unk1E0, unk1E4; u64 unk1E8; s16 unk1F0[8]; } Unk80014E60;
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
 typedef struct Vec3_80025B28 { f32 x, y, z; } Vec3_80025B28;
+static inline void SplineNode27A10(void *node, f32 time, const f32 *v,f32 zero) {
+ void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
+ fn_8037ED84(node,time,v[0],v[1],v[2],zero,zero,zero,zero,zero);
+}
 typedef struct Vtx_80025B28 { Vec3_80025B28 pos; f32 u, v, pad; } Vtx_80025B28;
 typedef struct Trail_80025B28 {
     u8 pad0[0x24];
