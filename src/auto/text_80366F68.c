@@ -10951,6 +10951,7 @@ one:
 #pragma push
 #pragma global_optimizer off
 #pragma cplusplus on
+#pragma dont_inline off
 static inline void Cmd12_Copy(Cmd12 *dst, const Cmd12 *src) {
     s32 a = src->a, b = src->b, c = src->c;
     dst->a = a; dst->b = b; dst->c = c;
