@@ -47,12 +47,9 @@ static inline s32 MslIsUpper(s32 c) {
     return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x200;
 }
 static inline s32 MslWIsUpper(u16 c) {
-    s32 flag;
-    if ((u32)c < 0x100)
-        flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200;
-    else
-        flag = 0;
-    return flag;
+    return ((u32)c < 0x100)
+        ? (M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200)
+        : 0;
 }
 struct decimal;
 void fn_80216344(struct decimal *, struct decimal *, struct decimal *);
