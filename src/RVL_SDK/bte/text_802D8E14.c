@@ -5716,7 +5716,7 @@ i++;p+=0x34;
 
 #pragma optimization_level 4
 #pragma global_optimizer on
-#pragma scheduling off
+#pragma scheduling on
 #pragma opt_loop_align off
 void fn_802E56E0(u8 *arg0, void *arg1, u8 arg2) {
 s32 fn_8021864C(void*,void*,s32);
