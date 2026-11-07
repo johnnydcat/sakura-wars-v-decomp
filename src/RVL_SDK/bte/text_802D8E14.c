@@ -10070,6 +10070,11 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
         break;
     }
 }
+#pragma pop
+
+#pragma push
+#pragma global_optimizer off
+#pragma scheduling 750
 void fn_802F24AC(void *arg0,u32 arg1,void *arg2) {
 void fn_802F6854(void*);
 void fn_802F58C8(void*,s32,u32);
