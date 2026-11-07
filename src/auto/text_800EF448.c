@@ -47007,7 +47007,9 @@ M2C_UNK fn_80149684(void *arg0) {
 }
 
 #pragma opt_common_subs off
-s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma push
+#pragma cplusplus on
+extern "C" s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Entry lbl_80401440[];
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572EF0;
@@ -47027,6 +47029,7 @@ s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 0;
 }
+#pragma pop
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
