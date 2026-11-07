@@ -8247,7 +8247,7 @@ M2C_FIELD(arg0,s16*,12232)=0;
 #pragma auto_inline off
 M2C_UNK fn_80017D64(void *arg0) {
     void fn_80017DB8(void *);
-    M2C_UNK fn_800182E4();
+    void fn_800182E4(void*);
     void fn_8001895C(void *);
 
     switch (M2C_FIELD(arg0, u32 *, 0x2F60)) {
@@ -8255,7 +8255,7 @@ M2C_UNK fn_80017D64(void *arg0) {
         fn_80017DB8(arg0);
         break;
     case 1:
-        fn_800182E4();
+        fn_800182E4(arg0);
         fn_8001895C(arg0);
         break;
     }
@@ -41726,6 +41726,7 @@ void *fn_8006BE90(void *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma cplusplus on
+#pragma cplusplus on
 extern "C" void fn_8006BEE8(void *arg0) {
 s32 fn_80095D1C(s32);
 Params8006C694 params;
@@ -41750,6 +41751,7 @@ obj=M2C_FIELD(arg0,void**,0x38);
 ok=(M2C_FIELD(obj,s32*,0x38)!=0 && M2C_FIELD(obj,void**,0x30)==arg0);
 if(ok) {
 sel=M2C_FIELD(obj,s32*,0x34)+0x4F4C;
+if(!(sel < 2 || 7 < sel)) goto common;
 switch(sel) {
 case 0:
 q0=M2C_FIELD(arg0,VValue**,0xF4)->v13();
@@ -41764,12 +41766,6 @@ f31=fn_800B4758(&q1);
 o=M2C_FIELD(arg0,VValue**,0x100);*(f32*)&d0.value=f31;d0.type=2;o->v14(&d0);
 o=M2C_FIELD(arg0,VValue**,0x108);*(f32*)&d1.value=f31;d1.type=2;o->v14(&d1);
 o=M2C_FIELD(arg0,VValue**,0x110);*(f32*)&d2.value=f31;d2.type=2;o->v14(&d2);
-case 2:
-case 3:
-case 4:
-case 5:
-case 6:
-case 7:
 common:
 params=lbl_803B8460;
 q2=M2C_FIELD(arg0,VValue**,0xFC)->v13();params.values[0]=fn_800B4758(&q2);
