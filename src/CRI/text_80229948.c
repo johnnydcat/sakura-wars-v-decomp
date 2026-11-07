@@ -397,8 +397,8 @@ static inline void CriValidateRange_802704B0(s32 state) {
 
 typedef struct CriInitConfig519EC { f32 rate; s32 channels, voices, flags, unk10, unk14, unk18, unk1C; } CriInitConfig519EC;
 static inline s32 CriFindEmptyRegistration(u8 *base) {
- s32 i;
  u8 *entry=base;
+ s32 i;
  for(i=0;i<32;entry+=16,i++) if(!M2C_FIELD(entry,s8*,4)) break;
  return i;
 }
@@ -6854,7 +6854,7 @@ void fn_80233AB4(void *arg0) {
 
 #pragma global_optimizer on
 s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
- u32 tag,rawSize,kind,raw32,frames;
+ u32 tag,rawSize,kind,raw32;
  u16 raw16,exponent,mantissa;
  s32 size;
  u8 *p,*end,*result;
@@ -6873,7 +6873,7 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  if(!haveCommon) {
  if(size<18)return 0;
  raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
- frames=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((frames<<24)|((frames<<8)&0xFF0000)) | ((frames>>24)|((frames>>8)&0xFF00)));
+ kind=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((kind<<24)|((kind<<8)&0xFF0000)) | ((kind>>24)|((kind>>8)&0xFF00)));
  raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
  exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
  *arg1=(s32)(((mantissa>>8)&0xFF)|((mantissa<<8)&0xFF00))>>(0x400E - (((exponent>>8)&0xFF)|((exponent<<8)&0xFF00)));
@@ -8052,7 +8052,7 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     extern const s32 lbl_803CC5B8[];
     s32 hist1, hist2, hist4;
     s32 i, j;
-    s32 b2;
+    s16 b2;
     s16 x1, x2;
     s32 n;
     s32 hist3;
@@ -8108,8 +8108,8 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
                 else if (hist4 > 0x7FFF) hist4 = 0x7FFF;
             }
             outA[0] = hist2;
-            lo1 = lbl_803CC5B8[b1 & 0xF];
             outB[0] = hist4;
+            lo1 = lbl_803CC5B8[b1 & 0xF];
             lo2 = lbl_803CC5B8[b2 & 0xF];
             hist1 = ((arg6 * hist2 + arg7 * hist1) >> 12) + lo1 * x1;
             if ((u32)(hist1 + 0x8000) > 0xFFFF) {
@@ -10200,13 +10200,8 @@ extern const u8 lbl_803CC7D0[];
 s32 fn_8021C64C(void*,s8*,s32);
 u32 strlen(s8*);
 M2C_UNK memcpy(void*,const void*,u32);
-s32 length;
-u32 i;
 s32 result;
-u8 *entry;
 u8 *base=(u8*)lbl_80454E30;
-void *found;
-s32 slot;
 u32 n,j;
 u8 *p;
 void (*cb)(s32,const u8*,s32);
@@ -14112,7 +14107,7 @@ return i;
 
 #pragma use_lmw_stmw reset
 
-#pragma opt_propagation off
+#pragma opt_loop_invariants off
 void fn_802451B4(M2C_UNK arg0, s32 arg1) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8 *, ...);
@@ -14142,8 +14137,7 @@ state->state = 0;
 state->callbacks[1].fn(lbl_80460E48[3]);
 }
 }
-#pragma use_lmw_stmw on
-#pragma opt_common_subs off
+#pragma opt_loop_invariants reset
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
@@ -44141,11 +44135,13 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  void fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
  u16 c;
  u16 b,a;
- s32 hash=0;
- s32 n=strlen(arg0);
- s32 k,j,i;
+ s32 n;
+ s32 hash;
+ s32 j,i,k;
  u32 v;
  u8 hi,lo,mid;
+ hash=0;
+ n=strlen(arg0);
  for(i=0;i<n;i++) {
  hash=arg0[i]*(hash+arg0[i]);
  for(j=i+1;j<n;j++) hash+=arg0[j];
