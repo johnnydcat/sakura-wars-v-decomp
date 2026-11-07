@@ -1,6 +1,12 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline void CopyActor732C(void *dst, void *src) {
+ M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
+ M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
+ M2C_FIELD(dst,f32*,0x4F4)=M2C_FIELD(src,f32*,0xA0);
+ M2C_FIELD(dst,f32*,0x4F8)=M2C_FIELD(src,f32*,0xA4);
+}
 static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,s32,s32); return fn_8019F208(queue,id,index); }
 
 extern s32 lbl_8056FFBC;
@@ -10005,11 +10011,9 @@ void fn_800FF550(void *arg0) {
     }
 }
 
-#pragma push
-#pragma optimization_level 4
-#pragma opt_dead_code on
-s32 fn_800FF940(void *arg0, s32 arg1) {
-    M2C_UNK fn_801C8110();
+#pragma cplusplus on
+extern "C" s32 fn_800FF940(void *arg0, s32 arg1) {
+    s32 fn_801C8110(void *, s32);
     extern void *lbl_8056FF68;
     s32 x;
  s16 a,b,rem;
@@ -10041,9 +10045,9 @@ s32 fn_800FF940(void *arg0, s32 arg1) {
         return 0;
     }
     }
-    return fn_801C8110();
+    return fn_801C8110(arg0, arg1);
 }
-#pragma pop
+#pragma cplusplus reset
 
 void fn_800FFA1C(void) {
 
