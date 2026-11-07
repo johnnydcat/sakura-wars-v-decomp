@@ -7684,16 +7684,14 @@ s32 fn_8023619C(s32 arg0, s32 arg1, s16 *arg2, void *arg3, void *arg4, void *arg
     u8 *p;
     s32 len;
     s32 i;
-    char *tag;
-    s32 size = 0x14;
+    char *tag = lbl_8040C408[0];
 
-    tag = lbl_8040C408[0];
     for (i = 0; i < arg1; i++) {
         if (fn_8021864C((void *) (arg0 + i), tag, 4) == 0) break;
     }
     if (i == arg1) return -1;
     p = (u8 *) (i + arg0);
-    memcpy(&fmt, p + 8, size);
+    memcpy(&fmt, p + 8, 0x14);
     if ((s16) (((fmt.format >> 8) & 0xFF) | ((fmt.format & 0xFF) << 8)) > 1) return -1;
     tag = lbl_8040C40C[0];
     for (i = 0; i < arg1; i++) {
@@ -8058,6 +8056,7 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     s32 hist1, hist2, hist4;
     s32 i, j;
     s32 hist3;
+    s32 out4;
     s16 x1, x2;
     s32 n;
     s32 b2;
@@ -8102,8 +8101,8 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         statep[0] = nextState & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
-            b1 = (s8)p[0];
             b2 = (s8)p[0x12];
+            b1 = (s8)p[0];
             p++;
             hi1 = (s8) b1 >> 4;
             hist2 = ((arg6 * hist1 + arg7 * hist2) >> 12) + hi1 * x1;
@@ -8126,11 +8125,12 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
                 if (hist1 < -0x8000) hist1 = -0x8000;
                 else if (hist1 > 0x7FFF) hist1 = 0x7FFF;
             }
-            hist3 = ((arg6 * hist4 + arg7 * hist3) >> 12) + b2 * x2;
-            if ((u32)(hist3 + 0x8000) > 0xFFFF) {
-                if (hist3 < -0x8000) hist3 = -0x8000;
-                else if (hist3 > 0x7FFF) hist3 = 0x7FFF;
+            out4 = ((arg6 * hist4 + arg7 * hist3) >> 12) + b2 * x2;
+            if ((u32)(out4 + 0x8000) > 0xFFFF) {
+                if (out4 < -0x8000) out4 = -0x8000;
+                else if (out4 > 0x7FFF) out4 = 0x7FFF;
             }
+            hist3 = out4;
             outA[1] = hist1;
             outA += 2;
             outB[1] = hist3;
@@ -22179,8 +22179,8 @@ M2C_FIELD(arg0,s32*,0xCF4)=0x400;M2C_FIELD(arg0,s32*,0xCF8)=0x400;M2C_FIELD(arg0
 if(!(M2C_FIELD(arg0,u32*,0xCE8)&32)){
 code2=acc>>26;if(bits>26)code2|=next>>(58-bits);
 entry2=lbl_80472A38[code2];
-bits+=entry2&255;
 M2C_FIELD(arg0,u32*,0xCE8)=(u32)entry2>>8;
+bits+=entry2&255;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry2&255);
 }
 if(M2C_FIELD(arg0,u32*,0xCE8)&16){
@@ -22209,8 +22209,8 @@ if(err)break;
 if(M2C_FIELD(arg0,u32*,0xCE8)&2){
 code3=acc>>23;if(bits>23)code3|=next>>(55-bits);
 entry3=lbl_804739D8[code3];
-bits+=entry3&255;
 M2C_FIELD(arg0,s32*,0xCEC)=(entry3<<16)&0xFFF00000;
+bits+=entry3&255;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry3&255);
 }else M2C_FIELD(arg0,s32*,0xCEC)=0;
 M2C_FIELD(arg0,u32*,0x980)=acc;M2C_FIELD(arg0,u32*,0x984)=next;
@@ -33367,7 +33367,7 @@ s32 fn_8027A3B4(void *input, void *arg1, s32 *arg2) {
  status=0;
  checked:
  result=status;
- if(status) goto release;
+ if(status==0) {
  *slot=0;
  if(frame) {
  if(M2C_FIELD(frame,s32 *,0)==4) M2C_FIELD(frame,s32 *,0)=3;
@@ -33375,7 +33375,7 @@ s32 fn_8027A3B4(void *input, void *arg1, s32 *arg2) {
  M2C_FIELD(frame,s32 *,0x64)=-1;
  }
  result=0;
- release:
+ }
  fn_80272DD0(&lock);
  return result;
 }
@@ -35889,6 +35889,7 @@ s32 fn_8027ED88(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 void fn_8027EDBC(void) {
     s32 fn_80272D98(void *);
     M2C_UNK fn_80272DCC(M2C_UNK *);
@@ -35901,7 +35902,7 @@ void fn_8027EDBC(void) {
     s32 y;
     M2C_UNK lockB;
     M2C_UNK lockA;
-    void (*cb)(void *, s32 *, s32 *);
+    s32 (*cb)(void *, s32 *, s32 *);
     s32 step;
     void **slots;
     s32 i;
@@ -35910,9 +35911,9 @@ void fn_8027EDBC(void) {
     s32 ok;
     s32 n;
     u8 *state;
-    s32 *px;
-    s32 *py;
     u8 *message;
+    s32 *py;
+    s32 *px;
 
     state=lbl_80477270;
     px=&x;
@@ -35946,8 +35947,8 @@ void fn_8027EDBC(void) {
         if (ok) M2C_FIELD(p, s32 *, 0x106C) += step;
         if (fn_8027E748((s32) p, 0x47) == 1) {
             fn_80272DCC(&lockB);
-            cb = ((void (**)(void *, s32 *, s32 *)) ((u8 *) p + 0xD98))[fn_8027E748((s32) p, 0xF)];
-            if (cb == NULL) cb = (void (*)(void*,s32*,s32*))fn_8027F380;
+            cb = ((s32 (**)(void *, s32 *, s32 *)) ((u8 *) p + 0xD98))[fn_8027E748((s32) p, 0xF)];
+            if (cb == NULL) cb = fn_8027F380;
             cb(p, &x, &y);
             fn_80272DD0(&lockB);
             if (M2C_FIELD(p, s32 *, 0x1028) != x || M2C_FIELD(p, s32 *, 0x102C) != y) {
@@ -35967,6 +35968,7 @@ void fn_8027EDBC(void) {
         }
     }
 }
+#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
 s32 fn_8027EFFC(void *arg0) {
