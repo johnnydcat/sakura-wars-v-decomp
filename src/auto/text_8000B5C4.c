@@ -5076,7 +5076,7 @@ extern "C" s32 fn_80012054(s32 arg0) {
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
-    p = len + sp8;
+    p = AppendD12054(len, sp8);
     p[-4] = '\0';
     temp_r3 = fn_800145BC(sp8);
     for (i = 0; i < 0x180; i++) {
@@ -8097,11 +8097,12 @@ void fn_800174E4(void) {
     }
 }
 
-#pragma cplusplus reset
+#pragma push
+#pragma cplusplus on
 #pragma dont_inline on
-M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
+extern "C" M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     void *fn_8001480C(void *, s32);
-    M2C_UNK fn_800177E8();
+    M2C_UNK fn_800177E8(void *);
     M2C_UNK fn_80367598();
     M2C_UNK fn_80367748(s32);
     M2C_UNK fn_80367774(s32);
@@ -8136,6 +8137,7 @@ M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     lbl_8056FD50 = arg0;
     return (M2C_UNK) arg0;
 }
+#pragma pop
 
 #pragma dont_inline off
 
