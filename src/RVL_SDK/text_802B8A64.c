@@ -912,7 +912,7 @@ s32 fn_802B8B90(void *arg0, u32 arg1) {
 
 void fn_802B8BB0(void *arg0, void *arg1, u32 arg2) {
     M2C_UNK fn_80314D70(void *, s32, u16, u16, s32, s32, s32, M2C_UNK);
-    M2C_UNK fn_80314FD0(void *, s32, s32, s32, u8, s32, f32, f32, f32);
+    M2C_UNK fn_80314FD0(void *, s32, s32, s32, f32, f32, f32, u8, s32);
     u32 count;
     s32 offset;
     u8 *array;
@@ -931,7 +931,7 @@ void fn_802B8BB0(void *arg0, void *arg1, u32 arg2) {
         f32 fa = M2C_FIELD(node2, u8 *, 0x21);
         f32 fb = M2C_FIELD(node2, u8 *, 0x22);
         fn_80314FD0(arg1, M2C_FIELD(node2, s32 *, 0x14), M2C_FIELD(node2, s32 *, 0x18), 0,
-                    M2C_FIELD(node2, u8 *, 0x20), 0, fa, fb, M2C_FIELD(node2, f32 *, 0x1C));
+                    fa, fb, M2C_FIELD(node2, f32 *, 0x1C), M2C_FIELD(node2, u8 *, 0x20), 0);
     }
 }
 
@@ -8381,17 +8381,18 @@ void fn_802CF800(void) {
     void fn_802DB968(void);
     extern u8 lbl_804AA480[1872];
     extern s32 lbl_805703AC;
-    u8 *base = lbl_804AA480;
+    u32 base;
     u8 *state;
     s32 result;
 
-    state = &base[0];
+    base = (u32)lbl_804AA480;
+    state = (u8 *)(base + 0);
     switch ((s32)state[17]) {
     case 1:
         result = lbl_805703AC;
         if ((u32)SCCheckStatus() != 1) {
-            result &= fn_80358F20(base + 0x8B8);
-            result &= fn_80358F40(base + 0x1F60);
+            result &= fn_80358F20((u8 *)(base + 0x8B8));
+            result &= fn_80358F40((u8 *)(base + 0x1F60));
             if (result) {
                 state[17] = 2;
                 fn_803587B0((s32)fn_802CF7B0);
@@ -8401,7 +8402,7 @@ void fn_802CF800(void) {
         }
         break;
     case 3:
-        fn_8034B0C0((u8 *)state + 0x710);
+        fn_8034B0C0(state + 0x710);
         fn_802DB968();
         break;
     }
@@ -11442,12 +11443,12 @@ void fn_802D6C00(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        ((s32 *)(lbl_804AC628 + 0x28880))[i & 0xFF] = 0;
-        ((s32 *)(lbl_804AC628 + 0x28860))[i & 0xFF] = 0;
+        (&((s32 *)(lbl_804AC628 + 0x28880))[i & 0xFF])[0] = 0;
+        (&((s32 *)(lbl_804AC628 + 0x28880))[i & 0xFF])[-8] = 0;
         break;
     case 1:
-        ((s32 *)(lbl_804AC628 + 0x288C0))[i & 0xFF] = 0;
-        ((s32 *)(lbl_804AC628 + 0x288A0))[i & 0xFF] = 0;
+        (&((s32 *)(lbl_804AC628 + 0x288C0))[i & 0xFF])[0] = 0;
+        (&((s32 *)(lbl_804AC628 + 0x288C0))[i & 0xFF])[-8] = 0;
         break;
     }
 }
