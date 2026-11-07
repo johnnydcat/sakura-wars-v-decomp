@@ -1735,7 +1735,6 @@ void fn_802DB9D8(s32 arg0) {
         fn_802D92C0((s32)p);
     }
 }
-#pragma scheduling reset
 
 void fn_802DBA3C(s8 arg0,s8 arg1) {
 s16 *fn_802D5A20(s32);
@@ -2770,8 +2769,8 @@ void fn_802DE098(void) {
     }
 }
 
-#pragma scheduling 604
-void fn_802DE0D0(s16 arg0) {
+#pragma opt_common_subs off
+void fn_802DE0D0(s32 arg0) {
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
  M2C_UNK memset(void *,s32,s32);
@@ -2780,10 +2779,10 @@ void fn_802DE0D0(s16 arg0) {
  memset(p,0,8);
  p[0]=0x1701;
  p[3]=arg0;
- ((void (*)(s16 *))fn_802D92C0)(p);
+ fn_802D92C0((s32)p);
  }
 }
-#pragma scheduling reset
+#pragma opt_common_subs reset
 void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
     void fn_802D8780(void *, const void *);
     void fn_802D8E14(void *, void *);
@@ -2831,12 +2830,14 @@ void fn_802DE1E8(s16 arg0, s32 arg1) {
 #pragma opt_propagation off
 void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(28);if(p){memset(p,0,28);p[0]=0x170A;p[8]=11;p[3]=255;p[7]=arg1;((s8*)p)[18]=arg2;((s8*)p)[19]=arg3;memcpy(p+10,arg4,8);fn_802D8E14(p+4,arg0);fn_802D92C0((s32)p);}}
 #pragma pop
+#pragma scheduling 750
 void fn_802DE320(s16 arg0) {
 M2C_UNK memset(void*,s32,s32);
 s16 *fn_802D5A20(s32);
 s16 *p=fn_802D5A20(28);
 if(p){memset(p,0,28);p[0]=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}
 }
+#pragma scheduling reset
 #pragma pop
 void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(p!=NULL){memset(p,0,8);p[0]=0x170E;fn_802D92C0((s32)p);}}
 
@@ -10964,7 +10965,7 @@ s32 fn_802F40A0(void) {
     if ((u16)(q[0xC] + (q[0xD] << 8)) > *(u16 *)(buf + 2) - 8) {
         return 0;
     }
-    *(u8 **)(obj + 0x50) = NULL;
+    *(u32 *)(obj + 0x50) = 0;
     return 1;
 }
 
