@@ -14005,6 +14005,7 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
+    HookCallback *cb = &state->callbacks[1];
 
     if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
@@ -14014,9 +14015,10 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(HookCallback_GetArg(&state->callbacks[1]));
+        state->callbacks[1].fn(cb->arg);
     }
 }
+#pragma opt_propagation reset
 
 void fn_80244E00(const u8 *fmt, ...) {
  void fn_802499D0(s32,M2C_UNK,s32,s32);
