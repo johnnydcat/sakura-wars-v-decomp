@@ -1511,7 +1511,7 @@ s32 fn_803194E0(void *arg0) {
 
 #pragma push
 #pragma inline_depth(4)
-inline s32 fn_803193D0(void *arg0) {
+s32 fn_803193D0(void *arg0) {
     if (!fn_803194D0(arg0)) {
         return 0;
     }
