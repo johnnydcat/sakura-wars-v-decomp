@@ -1973,6 +1973,8 @@ void fn_8031A2A0(void){
 #pragma peephole reset
 #pragma global_optimizer reset
 
+#pragma push
+#pragma dont_inline on
 void fn_8031A510(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     M2C_FIELD(arg0, s32 *, 0x58) = -1;
@@ -1983,6 +1985,7 @@ void fn_8031A510(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x188) = 0;
     M2C_FIELD(arg0, s32 *, 0x190) = -1;
 }
+#pragma pop
 
 void *fn_8031A540(void *arg0, s32 arg1) {
     M2C_UNK OSCreateAlarm(void *);
