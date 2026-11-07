@@ -314,7 +314,7 @@ static inline s32 IsValidBankHeader(BankHeader *header) {
 
 typedef struct { u16 x, y, z; } UnkU16x3;
 
-static inline void SetFieldDC(void *arg0, UnkU16x3 v) {
+static inline void SetFieldDC(void *arg0, UnkU16x3 *v) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     void *memcpy(void *, const void *, u32);
@@ -1662,7 +1662,7 @@ void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  return voice;
 }
 
-#pragma opt_propagation off
+#pragma optimization_level 3
 void fn_80297B50(void *arg0, void *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -1675,7 +1675,7 @@ void fn_80297B50(void *arg0, void *arg1) {
     u8 *node;
 
     level = OSDisableInterrupts();
-    if ((u32)M2C_FIELD(arg1, s32 *, 0) > 0) {
+    if (M2C_FIELD(arg1, s32 *, 0) != 0) {
         fn_8035A870(M2C_FIELD(arg1, s32 *, 0));
     }
     fn_80294970(arg1, -1);
@@ -1692,7 +1692,7 @@ void fn_80297B50(void *arg0, void *arg1) {
     OSRestoreInterrupts(level2);
     OSRestoreInterrupts(level);
 }
-#pragma opt_propagation reset
+#pragma optimization_level reset
 M2C_UNK fn_80297C20(void *arg0, void *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
