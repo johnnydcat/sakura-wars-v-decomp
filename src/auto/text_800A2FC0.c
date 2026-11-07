@@ -25194,10 +25194,9 @@ void *fn_800D7E74(void *arg0, s32 arg1) {
     extern const f32 lbl_80572090;
 
     fn_800177E8(arg0, arg1);
-    M2C_FIELD(arg0, s32 *, 0) = 0x42544C53;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803ED438;
-    M2C_FIELD(arg0, u64 *, 0x34) = M2C_FIELD(&lbl_803C9750, u64 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x3C) = lbl_803C9750.unk8;
+    M2C_FIELD(arg0, s32 *, 0) = 0x42544C53;
+    M2C_FIELD(arg0, Triple *, 0x34) = lbl_803C9750;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, f32 *, 0x44) = lbl_80572090;
     M2C_FIELD(arg0, s32 *, 0x48) = 0;
@@ -25232,19 +25231,18 @@ if(prev==arg0->state && prev4C==arg0->unk4C) break;
 
 #pragma scheduling off
 M2C_UNK fn_800D7FE8(void *arg0, s32 arg1) {
- void *fn_800D7E74(void *,s32);
-   extern u8 lbl_803ED400[];
- fn_800D7E74(arg0,arg1);
- M2C_FIELD(arg0,void**,16)=lbl_803ED400;
- M2C_FIELD(arg0,s32*,0)=0x424C5353;
- M2C_FIELD(arg0,u64*,0x50)=M2C_FIELD(&lbl_803C9750,u64*,0);
- M2C_FIELD(arg0,s32*,0x58)=lbl_803C9750.unk8;
- M2C_FIELD(arg0,s32*,0x5C)=0;
- M2C_FIELD(arg0,s32*,0x60)=0;
- M2C_FIELD(arg0,s32*,0x64)=0;
- M2C_FIELD(arg0,s32*,0x6C)=0;
- M2C_FIELD(arg0,s32*,0x68)=0;
- return (M2C_UNK)arg0;
+    void *fn_800D7E74(void *, s32);
+    extern u8 lbl_803ED400[];
+    fn_800D7E74(arg0, arg1);
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803ED400;
+    M2C_FIELD(arg0, s32 *, 0) = 0x424C5353;
+    M2C_FIELD(arg0, Triple *, 0x50) = lbl_803C9750;
+    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+    M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x68) = 0;
+    return (M2C_UNK)arg0;
 }
 #pragma scheduling reset
 void fn_800D8064(s32 arg0, void *arg1, s32 arg2) {
