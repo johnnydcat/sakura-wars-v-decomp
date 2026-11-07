@@ -3764,7 +3764,7 @@ void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
 
 #pragma dont_inline off
 #pragma optimization_level 4
-void fn_8038E1F4(void *arg0, s32 arg1) {
+void fn_8038E1F4(void *arg0, const void *arg1) {
     extern s32 lbl_8056FB88;
     const f32 *src = (const f32 *)arg1;
     f32 *dst = (f32 *)arg0;
@@ -4287,6 +4287,7 @@ s32 fn_8038F4D8(M2C_UNK arg0) {
     return 1;
 }
 
+typedef struct KfmmEntry { u32 count; u32 *keys; u32 *values; u32 pad; } KfmmEntry;
 s32 fn_8038F500(u8 *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
@@ -4294,12 +4295,15 @@ void fn_80382D68(s32,s32);
 M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
 u8 *fn_8038F81C(u8 *);
 u8 *fn_8038F8D4(u8 *);
-u8 *self=arg0;
 u32 a,b,c; f32 d; u32 e,f,g; f32 h; u32 k,l,m;
 u8 *p; u8 *q; u8 *r;
-s32 foundM=0;
+s32 foundM;
 u32 id,i,j;
-s32 foundL=0;
+u8 *self;
+s32 foundL;
+self=arg0;
+foundL=0;
+foundM=0;
 if ((u32)fn_8039B1D0((s32*)arg1)!=0x484D5250) { fn_80382D68(3,0x3B); return 0; }
 fn_8039EBF0((s32)self,0x110);
 p=fn_8039B1D8(arg1);
@@ -4322,10 +4326,10 @@ e=M2C_FIELD(q,u32*,8); M2C_FIELD(q,u32*,8)=__lwbrx(&e,0);
 for(i=0;i<M2C_FIELD(M2C_FIELD(self,u8**,0x34),u32*,8);i++){
 r=M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,12)+i*16;
 f=M2C_FIELD(r,u32*,0); M2C_FIELD(r,u32*,0)=__lwbrx(&f,0);
-for(j=0;j<M2C_FIELD(i*16+M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,12),u32*,0);j++){
-r=M2C_FIELD(i*16+M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,12),u8**,4)+j*4;
+for(j=0;j<M2C_FIELD(M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,12)+i*16,u32*,0);j++){
+r=M2C_FIELD(M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,12)+i*16,u8**,4)+j*4;
 g=*(u32*)r; *(u32*)r=__lwbrx(&g,0);
-r=M2C_FIELD(i*16+M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,12),u8**,8)+j*4;
+r=M2C_FIELD(M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,12)+i*16,u8**,8)+j*4;
 h=*(f32*)r; *(u32*)r=__lwbrx(&h,0);
 }
 r=M2C_FIELD(M2C_FIELD(self,u8**,0x34),u8**,16)+i*4;
@@ -5365,10 +5369,10 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
         temp_f7 = *arg0;
         temp_f6 = *arg2;
         temp_f5_2 = (temp_f6 * ((spC * temp_f12) + (temp_f5 * temp_f29))) + ((temp_f7 * ((temp_f5 * temp_f30_2) + sp8)) + (temp_f8 * ((temp_f9 * temp_f29) + (temp_f5 * temp_f12))));
-        *arg0 = temp_f5_2;
-        out[0] = temp_f5_2;
         temp_f1_4 = (temp_f6 * ((temp_f9 * temp_f30_2) + (temp_f28 * temp_f29))) + ((temp_f8 * ((temp_f28 * temp_f12) + sp8)) + (temp_f7 * ((spC * temp_f29) + (temp_f28 * temp_f30_2))));
         temp_f0_2 = (temp_f6 * ((temp_f27 * temp_f29) + sp8)) + ((temp_f7 * ((temp_f9 * temp_f12) + (temp_f27 * temp_f30_2))) + (temp_f8 * ((spC * temp_f30_2) + (temp_f27 * temp_f12))));
+        *arg0 = temp_f5_2;
+        out[0] = temp_f5_2;
         *arg1 = temp_f1_4;
         out[1] = temp_f1_4;
         out[2] = temp_f0_2;
