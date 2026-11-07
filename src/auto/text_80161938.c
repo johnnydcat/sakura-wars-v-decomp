@@ -65,9 +65,9 @@ static inline s32 GetResource2816(void *obj, u32 n) {
 extern void *lbl_8056FF68;
 extern void *lbl_8056FFBC;
 static inline void *FindStageEntry2816(void) {
+    s32 key;
     void *t;
     u32 i;
-    s32 key;
     t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     key = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
     for (i = 0; i < M2C_FIELD(t, u32 *, 0xB7C); i++) {
@@ -6037,17 +6037,17 @@ s32 fn_8016CD64(void *arg0, void *arg1) {
     extern s32 lbl_8056FF94;
     extern s32 lbl_8056FF98;
     extern const u8 lbl_803C0D70[];
+    s32 size;
+    s32 fieldSize;
     s32 *buf;
     s32 *handle;
     void *temp;
-    s32 size;
-    s32 fieldSize;
 
     size = fn_801CCFB4(arg1, 4);
     fieldSize = M2C_FIELD(lbl_8056FF94, s32 *, 0xC);
     if ((u32) fieldSize < (u32) size) {
         fn_8000ED4C((const char *) lbl_803C0D70, fieldSize, size);
-        return 0;
+        goto fail;
     }
     M2C_FIELD(arg0, void **, 0x68) = fn_8037D2CC(lbl_8056FF98, size, 0);
     fn_8037EDD0((s32) M2C_FIELD(arg0, void **, 0x68), (s32) arg1, size);
@@ -6094,6 +6094,7 @@ s32 fn_8016CD64(void *arg0, void *arg1) {
             }
         }
     }
+fail:
     return 0;
 }
 
