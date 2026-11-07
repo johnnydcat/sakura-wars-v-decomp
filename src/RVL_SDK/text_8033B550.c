@@ -3978,7 +3978,7 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
         size = M2C_FIELD(blk, u32 *, 4);
         candidate = (arg2 + data - 1) & ~(arg2 - 1);
 
-        if (size >= candidate - data + arg1 && best > size) {
+        if (size >= arg1 + (candidate - data) && best > size) {
             found = blk;
             best = size;
             addr = candidate;
@@ -12201,8 +12201,7 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     u8 file[0x8C];
     u32 sum;
     memcpy(lbl_804EF020, arg0, 0x20);
-    sum = lbl_804EF020[1];
-    sum += lbl_804EF020[2];
+    sum = lbl_804EF020[1] + lbl_804EF020[2];
     sum += lbl_804EF020[3];
     sum += lbl_804EF020[4];
     sum += lbl_804EF020[5];
@@ -13359,6 +13358,7 @@ fail:
 }
 
 #pragma global_optimizer reset
+#pragma global_optimizer off
 M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -13379,19 +13379,22 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     level = OSDisableInterrupts();
     if ((u8 *)arg0 != (u8 *)NULL) {
         base = ConfBuf_804EF2E0;
-        if (((u32) arg2 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((table = (u16 *)(base + ItemIDOffsetTblOffset_80570818), offset = table[-arg2]) != 0)) {
+        if ((u32) arg2 < lbl_80570814 && ItemIDOffsetTblOffset_80570818 != 0 && (table = (u16 *)(base + ItemIDOffsetTblOffset_80570818), offset = table[-arg2]) != 0) {
             result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
         } else {
             result = 0;
         }
-        if ((result != 0) && (M2C_FIELD(buf, u8 *, 9) != 0) && (M2C_FIELD(buf, u32 *, 0x10) == (u32) arg1)) {
-            memcpy((void *) arg0, M2C_FIELD(buf, void **, 0x18), arg1);
-            found = 1;
+        if (result) {
+            if (M2C_FIELD(buf, u8 *, 9) && M2C_FIELD(buf, u32 *, 0x10) == (u32) arg1) {
+                memcpy((void *) arg0, M2C_FIELD(buf, void **, 0x18), arg1);
+                found = 1;
+            }
         }
     }
     OSRestoreInterrupts(level);
     return found;
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer off
 s32 fn_803582C0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
@@ -15241,7 +15244,10 @@ void fn_8035C260(void) {
 }
 
 #pragma dont_inline on
-#pragma function_align 16
+#pragma push
+#pragma global_optimizer on
+#pragma opt_common_subs on
+#pragma opt_propagation on
 void fn_8035C270(void) {
     extern u8 lbl_804FB5E0[96];
     extern u8 lbl_804FB640[64];
@@ -15280,7 +15286,7 @@ void fn_8035C270(void) {
     do {
     } while (lbl_805708E0 == 0);
 }
-#pragma function_align reset
+#pragma pop
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
