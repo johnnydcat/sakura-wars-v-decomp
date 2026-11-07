@@ -573,15 +573,15 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
 
 s32 OSRestoreInterrupts(s32);
 s32 fn_802A81A0(BitPool *arg0) {
-s32 offset; u8 bits; u8 *p; s32 level; s32 count; s32 i; u32 mask; s32 j;
+s32 offset; u8 bits; s32 level; s32 count; s32 i; u32 mask; s32 j;
 level=OSDisableInterrupts();
 if(arg0->used>=arg0->capacity){OSRestoreInterrupts(level);return 0;}
 count=((arg0->capacity+7)&~7)/8;
 for(i=0;i<count;i++){
-p=&arg0->bits[i]; bits=*p;
+bits=arg0->bits[i];
 if(bits!=0xFF){mask=1;for(j=0;j<8;j++){
 if((bits&mask)==0){
-*p|=mask; arg0->used++;
+arg0->bits[i]|=mask; arg0->used++;
 offset=arg0->elemSize*(j+i*8);
 arg0=(BitPool *)(offset+arg0->base);
 OSRestoreInterrupts(level);return (s32)arg0;
@@ -992,12 +992,9 @@ extern "C" M2C_UNK fn_802AD4A0(s32);
 extern "C" M2C_UNK fn_802AD1B0(s32);
 extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *q;
-    s32 c;
-    s32 b;
-    s32 a;
-    s32 p;
-
+    s32 c,b,a,p;
     fn_803519D0(fn_802A7B20() + 0x354);
+    p = arg0;
     M2C_FIELD(arg0, s32 *, 0x808) = arg1;
     M2C_FIELD(arg0, s32 *, 0x14C) = arg2;
     M2C_FIELD(arg0, s32 *, 0x150) = arg3;
@@ -1005,10 +1002,7 @@ extern "C" s32 fn_802A9200(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, u8 *, 0x105) = 0;
     M2C_FIELD(arg0, u8 *, 0x106) = 0;
     M2C_FIELD(arg0, u8 *, 0x101) = 1;
-    p = arg0;
-    if (arg0 != 0) {
-        p = arg0 + 0xB4;
-    }
+    if (arg0 != 0) p = arg0 + 0xB4;
     fn_802A7F50(fn_802A7B20(), p);
     q = (u8 *)arg0 + 0x154;
     a = M2C_FIELD(arg0, s32 *, 0x808);
@@ -2109,6 +2103,7 @@ void fn_802AB7A0(s32 arg0) {
 }
 
 #pragma opt_unroll_loops off
+#pragma optimization_level 3
 void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
         f32 a;
