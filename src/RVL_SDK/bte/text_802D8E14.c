@@ -6844,7 +6844,7 @@ static inline void BtuHcifDisconnectEvt(u8 *p) {
     ((void (*)(u16, u8))fn_802E82E8)(handle, reason);
 }
 
-static void BtuHcifEncryptionChangeEvt(u8 *p) {
+static inline void BtuHcifEncryptionChangeEvt(u8 *p) {
     void fn_802E7C30(void *, u32);
     void fn_802DF3D8(u32, s32, s32);
     u8 status;
