@@ -2506,7 +2506,7 @@ continue;
 }
 if (space) { f32 cs = ((Writer4C60 *)arg0)->charSpace; ((Writer4C60 *)arg0)->base.x += cs; }
 space = 1;
-{ f32 scale = ((Writer4C60 *)arg0)->base.scaleY; ((Writer4C60 *)arg0)->base.y += (f32)(-((Font4C60 *)((Writer4C60 *)arg0)->base.font)->advance()) * scale; }
+{ f32 scale = ((Writer4C60 *)arg0)->base.scaleY; ((Writer4C60 *)arg0)->base.y += WriterAdvance7CB0(((Font4C60 *)((Writer4C60 *)arg0)->base.font)->advance(), scale); }
 fn_802B3340(arg0, code);
 ((Writer4C60 *)arg0)->base.y = savedY;
 }
