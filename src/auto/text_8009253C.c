@@ -289,6 +289,15 @@ s32 fn_80092B6C(u64 arg0) {
     return 0;
 }
 
+s32 fn_80092BA4(u64 arg0) {
+    extern void *lbl_8056FE18;
+
+    if (lbl_8056FE18 != NULL) {
+        return (M2C_FIELD(M2C_FIELD(lbl_8056FE18, void **, 0x94), u64 *, 0x50) & arg0) != 0;
+    }
+    return 0;
+}
+
 s32 fn_80092BDC(u64 arg0) {
     extern void *lbl_8056FE18;
 
