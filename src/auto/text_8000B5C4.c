@@ -5059,7 +5059,6 @@ void fn_80012040(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-static inline char *AppendD12054(s32 n, char *p) { return (char *)n + (s32)p; }
 extern "C" s32 fn_80012054(s32 arg0) {
     u32 fn_800145BC(char *);
     char *strcpy(char *, const char *);
@@ -5076,7 +5075,7 @@ extern "C" s32 fn_80012054(s32 arg0) {
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
-    p = AppendD12054(len, sp8);
+    p = (char *)len + (s32)sp8;
     p[-4] = '\0';
     temp_r3 = fn_800145BC(sp8);
     for (i = 0; i < 0x180; i++) {
@@ -8108,7 +8107,7 @@ extern "C" M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     M2C_UNK fn_80367774(s32);
     M2C_UNK fn_80367794(s32);
     M2C_UNK fn_803677B4(void *);
-    extern s32 fn_80201FF8[64];
+    extern void fn_80201FF8(void);
     extern u8 lbl_803DFDC8[];
     extern void *lbl_8056FD50;
     s32 temp_r3;
@@ -8131,7 +8130,7 @@ extern "C" M2C_UNK fn_800174FC(void *arg0, s32 arg1) {
     fn_80367748(1);
     fn_80367774(0xC);
     fn_80367794(-1);
-    fn_803677B4(&fn_80201FF8[10]);
+    fn_803677B4((void *)((u8 *) fn_80201FF8 + 0x28));
     M2C_FIELD(arg0, s32 *, 0) = 0x4D534E47;
     M2C_FIELD(arg0, s32 *, 4) = (M2C_FIELD(arg0, s32 *, 4) & 0x7FFFFFFF) | 0x20000000;
     lbl_8056FD50 = arg0;
@@ -15413,7 +15412,7 @@ SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
 f32 width,time,step,frac,denom,zero;
-s32 j,i,index,next;
+s32 vertexOffset,j,i,index,next;
 u32 raw;
 f32 *p;
 Vtx_80025B28 *out;
@@ -15465,7 +15464,7 @@ p=self->uv;
 denom=fn_80381560(abda_swap32s(M2C_FIELD(self->data,u32*,0x14)));
 width=(p[17]-p[15])/denom;
 fn_8035E844(M2C_FIELD(lbl_805709A0,s32*,0x24),(f32*)&camera);
-for(j=0,i=0;j<self->vertexCount;i++,j+=2){
+for(j=0,i=0,vertexOffset=0;j<self->vertexCount;i++,j+=2,vertexOffset+=48){
 fn_8037EAF8(self->curveA,&a,time);
 fn_8037EAF8(self->curveB,&b,time);
 fn_803A1240(&dir,&b,&a);fn_803A1100((s32)&dir,(s32)&dir);
@@ -15475,13 +15474,13 @@ switch(abda_swap32s(M2C_FIELD(self->data,u32*,0x1c))){
 default:
 fn_80028794(arg0,(s32)&a,(s32)&b,(s32)&camera);
 next=j+1;out=self->vertices;
-Vec3Set_80025B28(&out[j].pos,(Vec3_80025B28*)&a);next=j+1;out=self->vertices;Vec3Set_80025B28(&out[next].pos,(Vec3_80025B28*)&b);break;
+Vec3Set_80025B28((Vec3_80025B28*)((u8*)out+vertexOffset),(Vec3_80025B28*)&a);next=j+1;out=self->vertices;Vec3Set_80025B28(&out[next].pos,(Vec3_80025B28*)&b);break;
 case 1:
 u0=width*(f32)i+M2C_FIELD(self->uv,f32*,0x3c);
 if(u0>M2C_FIELD(self->uv,f32*,0x44))u0=M2C_FIELD(self->uv,f32*,0x44);
 fn_80028794(arg0,(s32)&a,(s32)&b,(s32)&camera);
 next=j+1;out=self->vertices;
-SplineVertex27A10(&self->vertices[j],a.x,a.y,a.z,u0,self->uv[16]);
+SplineVertex27A10((Vtx_80025B28*)((u8*)self->vertices+vertexOffset),a.x,a.y,a.z,u0,self->uv[16]);
 next=j+1;out=self->vertices;
 SplineVertex27A10(&out[next],b.x,b.y,b.z,u0,M2C_FIELD(self->uv,f32*,0x48));break;
 case 2:
@@ -15494,11 +15493,11 @@ v0=uvdir.y*SwapF32p_8004747C(&M2C_FIELD(self->data,f32*,0x4c))+v0;
 u1=uvdir.x*SwapF32p_8004747C(&M2C_FIELD(self->data,f32*,0x78))+u1;
 v1=uvdir.y*SwapF32p_8004747C(&M2C_FIELD(self->data,f32*,0x78))+v1;
 fn_80028794(arg0,(s32)&a,(s32)&b,(s32)&camera);
-next=j+1;out=self->vertices;SplineVertex27A10(&out[j],a.x,a.y,a.z,u0,v0);
+next=j+1;out=self->vertices;SplineVertex27A10((Vtx_80025B28*)((u8*)out+vertexOffset),a.x,a.y,a.z,u0,v0);
 next=j+1;out=self->vertices;SplineVertex27A10(&out[next],b.x,b.y,b.z,u1,v1);
 break;
 }
-time-=step;if(time<lbl_80571030)time=lbl_80571030;
+time=time-step;time=(time<lbl_80571030)?lbl_80571030:time;
 }
 }
 #pragma cplusplus reset
@@ -23292,9 +23291,9 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     }
 #define SWF(o) SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, (o)))
 #define RNDV(v) SetVec4_80046DF0(v, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, lbl_80571234)
-#define JM(i, o) (pos[i] - lbl_8057124C * SWF(o))
-#define JP(i, o) (pos[i] + lbl_8057124C * SWF(o))
-#define JR(i, o) (pos[i] - lbl_8057124C * SWF(o) + fn_8039E128(SWF(o)))
+#define JM(i, o) (pos[i] - SWF(o) * lbl_8057124C)
+#define JP(i, o) (pos[i] + SWF(o) * lbl_8057124C)
+#define JR(i, o) (pos[i] - SWF(o) * lbl_8057124C + fn_8039E128(SWF(o)))
 #define OUT(xx, yy, zz) SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x20), xx, yy, zz, lbl_80571234)
     switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x0))) {
     default:
