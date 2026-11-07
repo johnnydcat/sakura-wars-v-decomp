@@ -80,6 +80,7 @@ extern char *__OSVersion;
 extern s32 __OSRebootParams[7];
 typedef struct LoggingBuffersAsync { char message[256]; char header[256]; char record[256]; } LoggingBuffersAsync;
 static inline void TerminateAsyncBuffer(char *buffer, u32 size) { buffer[size - 1] = 0; }
+static inline s32 MinS32(s32 a, s32 b) { return (a <= b) ? a : b; }
 extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_80570858,*lbl_80570854;
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
