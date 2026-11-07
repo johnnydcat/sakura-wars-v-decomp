@@ -11644,22 +11644,17 @@ void fn_8019D3C4(void *arg0) {
     if (lbl_8056FF30 != NULL) {
         M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) |= 8;
     }
-    entry = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-    if (entry != NULL) {
+    if (M2C_FIELD(lbl_8056FFBC, void **, 0x68) != NULL) {
+        entry = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
         if (M2C_FIELD(entry, s32 *, 0x48) == 0) {
-            switch (M2C_FIELD(entry, s32 *, 0x3F8)) {
-            case 6:
-            case 9:
-                if (lbl_8056FF30 != NULL) {
-                    M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) |= 1;
-                }
-                break;
+            if ((M2C_FIELD(entry, s32 *, 0x3F8) == 6 || M2C_FIELD(entry, s32 *, 0x3F8) == 9) && lbl_8056FF30 != NULL) {
+                M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) |= 1;
             }
         }
         switch (M2C_FIELD(entry, s32 *, 0x3F8)) {
         case 0xE: case 0xF: case 0x10: case 0x11:
-        case 0x13:
         case 0x16: case 0x17:
+        case 0x13:
         case 0x19:
             if (lbl_8056FF30 != NULL) {
                 M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) = 0;
@@ -11690,7 +11685,7 @@ void fn_8019D3C4(void *arg0) {
     }
     if (value == 0) {
         switch (M2C_FIELD(q, s32 *, 0x3F8)) {
-        case 2: case 4: case 6: case 7: case 9:
+        case 6: case 7: case 2: case 9: case 4:
             if (lbl_8056FF30 != NULL) {
                 M2C_FIELD(lbl_8056FF30, s32 *, 0x4C) |= 2;
             }
@@ -11700,6 +11695,7 @@ void fn_8019D3C4(void *arg0) {
 }
 
 #pragma opt_strength_reduction reset
+#pragma global_optimizer reset
 #pragma cplusplus reset
 void fn_8019D67C(void *arg0) {
     extern void *lbl_80570010;
@@ -28854,12 +28850,13 @@ M2C_UNK fn_801BFC14(s32 arg0) {
     void *self;
     void *p;
     void *obj;
-    u8 *list;
     u32 count;
+    u8 *list;
     u32 i;
     void *e;
     u8 *ptr;
     s32 state;
+    BOOL is0;
 
     self = (void *) arg0;
     state = M2C_FIELD(self, s32 *, 0x3B4);
@@ -28905,7 +28902,8 @@ M2C_UNK fn_801BFC14(s32 arg0) {
         case 1:
             obj = M2C_FIELD(self, void **, 0x8C);
             if (M2C_FIELD(obj, s32 *, 0x2F20) != 0) {
-                if (Actor_fn_801C113C_Is0(self)) {
+                is0 = fn_801C113C(self) == 0;
+                if (is0) {
                     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
                     list = (u8 *) lbl_8056FFBC + 0x228;
                     for (i = 0; i < count; i++) {
@@ -30743,7 +30741,9 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
 }
 
 #pragma global_optimizer on
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
+#pragma dont_inline off
+#pragma inline all
 void *fn_801C39F0(void *arg0, s32 arg1, u32 arg2, s32 arg3, Vec4Copy *arg4, Vec4Copy *arg5, s32 arg6) {
 
 extern s32 lbl_8056FF6C;
@@ -30758,13 +30758,13 @@ void *resource;
 
 void *manager;
 void *initial;
-void *game;
 void *base;
+void *game;
 void *entry;
 s32 enabled;
 f32 w,z,y,x;
-u32 rw,rz,ry,rx;
 u32 last;
+u32 rx,ry,rz,rw;
 initial=M2C_FIELD(arg0,void**,0x48);
 if((u32)(M2C_FIELD(initial,u32*,0x1C0)-1)>=99) return NULL;
 game=lbl_8056FFBC;
@@ -30790,7 +30790,7 @@ data.entry[3]=last;
 data.id=arg3;
 data.pos.x=x;data.pos.y=y;data.pos.z=z;data.pos.w=w;
 data.rot[0]=rx;data.rot[1]=ry;data.rot[2]=rz;data.rot[3]=rw;
-data.scale.x=lbl_80573868; data.scale.y=lbl_80573868; data.scale.z=lbl_80573868; data.scale.w=lbl_80573868;
+Vec4Copy_Set(&data.scale,lbl_80573868,lbl_80573868,lbl_80573868,lbl_80573868);
 data.flag=0;
 if((s32)(M2C_FIELD(resource,s32*,0)!=0)==1) fn_8019F690(arg3,((u8*)&data)+24,(s32*)(((u8*)&data)+72));
 if(arg6<0) {arg6=M2C_FIELD((void*)lbl_8056FF68,s32*,0x38);if(!lbl_8056FF6C) M2C_FIELD((void*)lbl_8056FF68,s32*,0x38)=arg6+1;}
@@ -30815,7 +30815,9 @@ if(fn_801BFF68(resource,1)) ((ActorVt*)resource)->v48();
 #pragma cplusplus reset
 return resource;
 }
-#pragma opt_common_subs reset
+#pragma inline reset
+#pragma dont_inline reset
+#pragma opt_lifetimes reset
 #pragma global_optimizer reset
 
 f32 fn_801C3C78(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void *arg5, s32 arg6, s32 arg7) {
