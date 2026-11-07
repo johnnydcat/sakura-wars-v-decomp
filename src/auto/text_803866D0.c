@@ -1,5 +1,17 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+extern u8 lbl_8056D638[];
+extern f32 lbl_8056FB18,lbl_8056FB20,lbl_805758E8,lbl_805758F4;
+extern s32 lbl_80570AFC;
+extern u8 lbl_8056FB1C[4];
+void fn_80314850(void *,void *);
+void fn_80314820(void *,f32,f32,f32);
+void fn_80314830(void *,f32,f32,f32);
+void fn_80314730(void *,f32,f32,f32,f32,f32,f32);
+void fn_80314750(void *,s32,f32,f32);
+void fn_80314860(void *,u32);
+f32 fn_8039DF20(f32);
+M2C_UNK fn_803A1100(f32 *,f32 *);
 #pragma push
 #pragma dont_inline off
 static inline u32 StrNodeDifferent(u8 *a, s32 b) { s32 fn_8021C530(u8 *,s32); return fn_8021C530(a,b)!=0; }
