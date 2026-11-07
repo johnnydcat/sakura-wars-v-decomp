@@ -455,9 +455,10 @@ static inline void InitQuad2C0658(QuadVertex *v,void *obj,f32 x,f32 y) {
 extern const f32 lbl_80571F4C;
 f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
 f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
+f32 dy=y-M2C_FIELD(obj,f32*,0x40);
 v->x=x;v->y=y;v->z=lbl_80571F4C;
 v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
-v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((y-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
+v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*(dy/h)+M2C_FIELD(obj,f32*,0x54);
 v->color=-1;
 }
 static inline void InitQuadPointC0658(QuadVertex *v,void *obj,const f32 *p) { InitQuadC0658(v,obj,p[0],p[1]); }
@@ -2472,8 +2473,8 @@ extern s32 lbl_80571CA0;
 u8 *ev;
 u8 *cleanup;
 s8 *name;
-u8 *p;
 s32 offset,i;
+u8 *p;
 u8 *str;
 s32 len;
 s32 count,n,idx;
@@ -5880,8 +5881,8 @@ fn_80362BB0(mgr); M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=0xffff;
 fn_80362980(mgr); fn_8039E28C(); fn_80360E3C(); fn_80360E18(10);
 fn_8039F0F0(lbl_803B9118,(s8)arg1,x-lbl_80571D50,lbl_80571D58+y);
 fn_80360EA0(); fn_8036E2B0(); fn_8036E4CC(4,0);
-ratio=fn_80381588(info[0]-info[5])/fn_80381588(info[0]);
-used=fn_80381588(info[2])/fn_80381588(info[0]);
+denom=fn_80381588(info[0]); ratio=fn_80381588(info[0]-info[5])/denom;
+denom=fn_80381588(info[0]); used=fn_80381588(info[2])/denom;
 v[0].x=x-width*lbl_80571D5C; v[0].y=y; v[0].z=lbl_80571D54;
 v[1].x=x+width*lbl_80571D5C; v[1].y=y; v[1].z=lbl_80571D54;
 v[2].x=x-width*lbl_80571D5C; v[2].y=y-height*ratio; v[2].z=lbl_80571D54;
@@ -18825,7 +18826,8 @@ extern "C" void fn_800C8680(void *arg0) {
    w=M2C_FIELD(arg0,u32*,4);
    w|=0x20000000;
    M2C_FIELD(arg0,u32*,4)=w;
-   SetStateDA7B8(arg0, &lbl_803C9750);
+   M2C_FIELD(arg0,Id12*,0x34)=*(const Id12*)&lbl_803C9750;
+   M2C_FIELD(arg0,s32*,0x4c)=0;
   }
   break;
  }
