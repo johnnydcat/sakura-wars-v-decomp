@@ -8967,6 +8967,14 @@ void fn_80019F80(void) {
     lbl_8056FD88 = var_r3;
 }
 
+#pragma dont_inline on
+s32 fn_80019FB4(void) {
+ extern void *lbl_8056FD88;
+ if(lbl_8056FD88 != 0) { fn_800195F0(lbl_8056FD88); return 1; }
+ return 0;
+}
+#pragma dont_inline reset
+
 #pragma dont_inline off
 s32 fn_80019FEC(void) {
     extern void *lbl_8056FD88;
