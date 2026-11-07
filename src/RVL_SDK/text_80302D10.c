@@ -2881,6 +2881,7 @@ motor0:M2C_FIELD(block,s32*,12)=1;fn_80307570((void*)lbl_80570530);return;
 #pragma global_optimizer reset
 
 void fn_80307B20();
+#pragma global_optimizer on
 #pragma switch_tables on
 void fn_80307570(void *arg0) {
     extern volatile u32 lbl_805704A0;
@@ -2947,9 +2948,9 @@ void fn_80307570(void *arg0) {
     case 40:
     case 41:
     case 42:
-        a0 = M2C_FIELD(arg0, s32 *, 8);
         a1 = M2C_FIELD(arg0, s32 *, 0x10);
         a2 = M2C_FIELD(arg0, s32 *, 0x14);
+        a0 = M2C_FIELD(arg0, s32 *, 8);
         level = OSDisableInterrupts();
         if (lbl_805704A0 >= 5) {
             lbl_805704A0 = 0;
@@ -2983,13 +2984,13 @@ void fn_80307570(void *arg0) {
             fn_80307250();
         } else {
             fn_8030C880(0);
-            size = M2C_FIELD(arg0, s32 *, 0x14) - M2C_FIELD(arg0, s32 *, 0x20);
-            if (size > 0x8000) {
-                size = 0x8000;
+            size = M2C_FIELD(arg0, u32 *, 0x14) - M2C_FIELD(arg0, u32 *, 0x20);
+            if (size > 0x80000) {
+                size = 0x80000;
             }
             M2C_FIELD(arg0, s32 *, 0x1C) = size;
             a0 = M2C_FIELD(arg0, s32 *, 8);
-            a1 = M2C_FIELD(arg0, s32 *, 0x10) + (M2C_FIELD(arg0, s32 *, 0x20) >> 2);
+            a1 = M2C_FIELD(arg0, s32 *, 0x10) + (M2C_FIELD(arg0, u32 *, 0x20) >> 2);
             a2 = size;
             level = OSDisableInterrupts();
             if (lbl_805704A0 >= 5) {
@@ -3045,13 +3046,13 @@ void fn_80307570(void *arg0) {
             fn_80307250();
         } else {
             fn_8030C880(0);
-            size = M2C_FIELD(arg0, s32 *, 0x14) - M2C_FIELD(arg0, s32 *, 0x20);
-            if (size > 0x8000) {
-                size = 0x8000;
+            size = M2C_FIELD(arg0, u32 *, 0x14) - M2C_FIELD(arg0, u32 *, 0x20);
+            if (size > 0x80000) {
+                size = 0x80000;
             }
             M2C_FIELD(arg0, s32 *, 0x1C) = size;
             a0 = M2C_FIELD(arg0, s32 *, 8);
-            a1 = M2C_FIELD(arg0, s32 *, 0x10) + (M2C_FIELD(arg0, s32 *, 0x20) >> 2);
+            a1 = M2C_FIELD(arg0, s32 *, 0x10) + (M2C_FIELD(arg0, u32 *, 0x20) >> 2);
             a2 = size;
             level = OSDisableInterrupts();
             if (lbl_805704A0 >= 5) {
@@ -3066,7 +3067,7 @@ void fn_80307570(void *arg0) {
             lbl_805704A0 = lbl_805704A0 + 1;
             M2C_FIELD(info + offset, s32 *, 0x2C) = tick;
             OSRestoreInterrupts(level);
-            DVDLowUnencryptedRead((void *) (M2C_FIELD(arg0, s32 *, 0x18) + M2C_FIELD(arg0, s32 *, 0x20)), M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(arg0, s32 *, 0x10) + (M2C_FIELD(arg0, s32 *, 0x20) >> 2), (void (*)(u32)) fn_80307B20);
+            DVDLowUnencryptedRead((void *) (M2C_FIELD(arg0, s32 *, 0x18) + M2C_FIELD(arg0, s32 *, 0x20)), M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(arg0, s32 *, 0x10) + (M2C_FIELD(arg0, u32 *, 0x20) >> 2), (void (*)(u32)) fn_80307B20);
         }
         break;
     case 11:
