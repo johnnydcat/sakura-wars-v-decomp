@@ -407,8 +407,8 @@ static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     u32 maxSize;
     u32 minOffset;
     void *block;
-    u32 mask;
     u32 start;
+    u32 mask;
 
     if (*(u32 *)((u8 *)heap + 0x38) & 4) {
         fn_803519D0((u8 *)heap + 0x20);
