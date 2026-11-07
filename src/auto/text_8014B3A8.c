@@ -601,18 +601,15 @@ void fn_8014BEA0(void *arg0) {
 }
 
 s32 fn_8014BF38(void *arg0, s32 arg1, ...) {
-    M2C_UNK fn_8021AC84(M2C_UNK *, s32, void *);
-    M2C_UNK fn_8000ED4C(void *, ...);
-    va_list ap;
-    u64 sp78[0x40];
-
-    *(u32 *) &ap = 0x02000000;
-    ap->overflow_arg_area = (0x220) + ((char *) &ap);
-    ap->reg_save_area = (char *) &ap - 0x60;
-    fn_8021AC84((M2C_UNK *) sp78, arg1, (void *) &ap);
-    fn_8000ED4C((void *) sp78);
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg0, s32 *, 4) | 0x40000000;
-    return 0;
+M2C_UNK fn_8021AC84(M2C_UNK *,s32,void*);
+M2C_UNK fn_8000ED4C(void*,...);
+va_list ap;
+char buf[0x200];
+__builtin_va_info(&ap);
+fn_8021AC84((M2C_UNK*)buf,arg1,ap);
+fn_8000ED4C(buf);
+M2C_FIELD(arg0,u32*,4)|=0x40000000;
+return 0;
 }
 
 s32 fn_8014BFF0(void *arg0) {
