@@ -2041,35 +2041,20 @@ M2C_UNK fn_80298770(s32 arg0) {
 #pragma optimize_for_size on
 #pragma opt_common_subs off
 void *fn_80298840(void *arg0) {
-    M2C_UNK fn_80298770(s32);
-    extern u8 lbl_804158D0[];
-    extern f32 lbl_80575018;
-    extern f32 lbl_8057501C;
-    Color6 *p;
-    Color6 *end;
-    f32 zero;
-    f32 one;
-
-    zero = lbl_8057501C;
-    one = lbl_80575018;
-    M2C_FIELD(arg0, void **, 0) = lbl_804158D0;
-    M2C_FIELD(arg0, f32 *, 0x50) = one;
-    M2C_FIELD(arg0, f32 *, 0x54) = one;
-    M2C_FIELD(arg0, f32 *, 0x58) = zero;
-    M2C_FIELD(arg0, f32 *, 0x5C) = zero;
-    M2C_FIELD(arg0, f32 *, 0x60) = zero;
-    M2C_FIELD(arg0, f32 *, 0x64) = zero;
-    p = (Color6 *) ((u8 *) arg0 + 0x68);
-    end = (Color6 *) ((u8 *) arg0 + 0xB0);
-    if (p < end) {
-        for (; p < end; p++) {
-            Color6_Init(p, one, zero);
-        }
-    }
-    fn_80298770((s32) arg0 + 4);
-    M2C_FIELD(arg0, s32 *, 0xB0) = -1;
-    fn_80298770((s32) arg0 + 4);
-    return arg0;
+M2C_UNK fn_80298770(s32);
+extern u8 lbl_804158D0[];
+extern f32 lbl_80575018,lbl_8057501C;
+Color6 *p,*end;
+f32 zero,one;
+zero=0.0f;one=1.0f;
+M2C_FIELD(arg0,void**,0)=lbl_804158D0;
+Color6_Init((Color6*)((u8*)arg0+0x50),one,zero);
+p=(Color6*)((u8*)arg0+0x68);end=(Color6*)((u8*)arg0+0xB0);
+if(p<end) for(;p<end;p++) Color6_Init(p,one,zero);
+fn_80298770((s32)arg0+4);
+M2C_FIELD(arg0,s32*,0xB0)=-1;
+fn_80298770((s32)arg0+4);
+return arg0;
 }
 #pragma opt_common_subs reset
 #pragma optimize_for_size reset
