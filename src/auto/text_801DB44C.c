@@ -706,6 +706,7 @@ s32 fn_801DD798(void *arg0) {
     return 4;
 }
 
+#pragma opt_common_subs off
 void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
     extern const f32 lbl_80573DC8;
     u16 fn_8039E0C4(f32, f32);
