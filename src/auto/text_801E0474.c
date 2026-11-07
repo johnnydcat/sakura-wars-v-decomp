@@ -934,10 +934,10 @@ if ((u32)temp_r0 <= 1) goto idle;
                             } else {
                                 fn_801E1F7C(self, 1, 0x13, 1);
                             }
-                            temp_r4=0x4E22;
-                            SetClockState14B0(self,5,lbl_80573EDC);
+                            M2C_FIELD(self,f32*,0xF0)=lbl_80573EDC;
+ M2C_FIELD(self,s32*,0xBC)=5;
                             M2C_FIELD(self,s32*,0xCC) = 0;
-                            fn_8000CD34(temp_r4, 0, 0);
+                            fn_8000CD34(0x4E22, 0, 0);
                             return;
                         }
                         mask=0x100010; if (temp_r4 & mask) {
