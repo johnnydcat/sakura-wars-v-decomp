@@ -2256,8 +2256,8 @@ extern "C" s32 fn_80165A94(void *arg0, void *arg1) {
             M2C_FIELD(p, void **, 0x48) = NULL;
         }
     }
-    if (M2C_FIELD(arg0, void **, 0x74) != NULL) {
-        (*(void (**)(void *)) ((*(u8 **) ((u8 *) M2C_FIELD(arg0, void **, 0x74) + 0x10)) + 0x14))(M2C_FIELD(arg0, void **, 0x74));
+    if (M2C_FIELD(arg0, VChild **, 0x74) != NULL) {
+        M2C_FIELD(arg0, VChild **, 0x74)->slot3();
         M2C_FIELD(arg0, void **, 0x74) = NULL;
     }
     obj = fn_8001787C(0x5C);
