@@ -221,7 +221,6 @@ static inline void *initListNode(void *node) {
     return node;
 }
 
-typedef struct AllocNode8029 { s32 count[3]; void *next; void *prev; } AllocNode8029;
 static inline BOOL appendListNode(void *arg0) {
     void *fn_80342450(s32, s32, s32);
     M2C_UNK fn_802B1930(s32, s32 *, void *);
