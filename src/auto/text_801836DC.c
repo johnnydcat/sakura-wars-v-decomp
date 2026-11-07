@@ -8930,7 +8930,7 @@ void *p,*q; s32 kind,type,valid; u32 flags;
 fn_803ABC68();
 flags=M2C_FIELD(arg0,u32*,0x48);
 if(!(flags&3)){
-if(!(M2C_FIELD(arg0,u32*,4)&0x20000000)){
+if(!(M2C_FIELD(arg0,volatile u32*,4)&0x20000000)){
 Actor_MarkStarted(arg0);
 if(!(flags&0x11)){
 M2C_FIELD(arg0,ActorVt**,0x4C)->v44(6,1,-1);
