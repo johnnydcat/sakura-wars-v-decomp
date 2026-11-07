@@ -12,6 +12,7 @@ typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
+typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
 extern u8 lbl_803C6C70[];
 extern u8 lbl_803C6C84[];
 extern u8 lbl_803C6C98[];
@@ -4622,7 +4623,7 @@ void fn_801F7FE8(void *arg0){
  f32 fn_803A10FC(f32*,f32*);
  extern const f32 lbl_803C7AF8[];
  extern const f32 lbl_80574578,lbl_8057457C,lbl_805745A0,lbl_805745A4;
- f32 a[4],b[4],c[4]; f32 dist,best; s32 mode; const f32 *table=lbl_803C7AF8; s32 n; const f32 *p; s32 i; const RouteNode7ADC *entry; s32 offset; f32 w,y,x,z; f32 px,pz;
+ f32 a[4],b[4],c[4]; f32 dist,best; s32 mode; const f32 *table=lbl_803C7AF8; s32 n; const f32 *p; s32 i; const f32 *entry; s32 offset; f32 w,y,x,z; f32 px,pz;
  mode=fn_801E7ABC(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x34));
  best=lbl_805745A0;
  if(mode==0)goto stage0;
@@ -4641,8 +4642,8 @@ void fn_801F7FE8(void *arg0){
  invalid:M2C_FIELD(arg0,u32*,4)|=0x40000000;return;
  selected:
  offset=M2C_FIELD(arg0,s32*,0x60)*0x28;
- entry=(const RouteNode7ADC*)((u8*)p+offset);
- y=lbl_80574578;w=lbl_8057457C;x=entry->x;z=entry->z;
+ entry=(const f32*)((u8*)p+offset);
+ y=lbl_80574578;w=lbl_8057457C;x=entry[0];z=entry[1];
  c[2]=z;c[0]=x;c[1]=y;c[3]=w;
  fn_803A1240(a,c,(s32)arg0+0x3C);
  for(i=0;i<n;p+=10,i++){
