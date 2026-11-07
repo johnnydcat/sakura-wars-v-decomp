@@ -94,7 +94,9 @@ else M2C_FIELD(node,void**,8)=0;
 return node;
 }
 #pragma push
+#pragma auto_inline on
 #pragma always_inline on
+#pragma inline_depth 8
 static inline void AppendActionListB5738(void *group,void *item,const char *actionName) {
 extern char lbl_803B9430[];
 void *node,*child; const char *keyName; s32 i,offset;
@@ -12076,6 +12078,8 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
     return 1;
 }
 
+#pragma dont_inline off
+#pragma dont_inline off
 u8 *fn_800BAA9C(void *arg0, u8 *arg1) {
     void fn_800BB80C(void*,void*);
     s32 fn_800BBD30(s32);
@@ -12094,70 +12098,57 @@ u8 *fn_800BAA9C(void *arg0, u8 *arg1) {
     u8 *p;
     u8 *line;
     u8 *cur;
-    u8 c;
+    s32 c;
     u32 v;
     s32 islead,half;
-    f32 f;
+    f32 fTab;
+    u32 fontColor;
+    f32 fontSize,fontKern,fontMargin,fontAlpha;
+    u32 drawColor;
+    f32 drawBorder,drawType;
+    f32 move,align,leading;
     u8 buf[0x1c];
 
-    p=arg1;
     if(lbl_8056FE78) M2C_FIELD(lbl_8056FE78,u32*,4)|=0x8000;
+    p=arg1;
 loop:
     line=(u8*)M2C_FIELD(arg0,void**,0x18)+M2C_FIELD(arg0,s32*,0x84)*0x18;
     cur=(u8*)M2C_FIELD(line,u32*,0)+M2C_FIELD(arg0,s32*,0x88)*2;
     fn_800BB80C(arg0,line);
     if(M2C_FIELD(arg0,s32*,0x88)>=M2C_FIELD(arg0,s32*,0x1c)) {
-        if(*p==0x0A) { fn_800BBD30((s32)arg0); goto loop; }
+        if((s32)*p!=0x0A) { fn_800BBD30((s32)arg0); goto loop; }
     }
     c=*p;
     if(c==0) { fn_800BB714(arg0,cur,0,0,0); return p; }
     if(c==0x0A) { fn_800BBD30((s32)arg0); p++; goto loop; }
     if(!(M2C_FIELD(arg0,u32*,4)&0x400)) {
-        if(c=='/' && p[1]=='/') { fn_800BBD30((s32)arg0); p+=2; goto loop; }
+        if(c=='/' && (s32)p[1]=='/') { fn_800BBD30((s32)arg0); p+=2; goto loop; }
         if(c!='@') goto charpath;
         p++;
         c=*p;
-        if(c=='c' || c=='C') {
-            p++;
-            if(fn_800BBC18(arg0,&p,&f)==0) goto loop;
-            fn_8037EEDC((s32)buf,0,0x1c);
-            buf[0]=9;
-            M2C_FIELD(buf,f32*,4)=f;
-            if((s8)M2C_FIELD(cur,u8*,1)<0) {
-                M2C_FIELD(cur,u8*,1)=(u8)fn_800B95F0((void*)lbl_8056FE78,(UnkBB714*)buf,0x1C);
-            } else {
-                fn_800B972C((void*)lbl_8056FE78,(s8)M2C_FIELD(cur,u8*,1));
-                M2C_FIELD(cur,u8*,1)=(u8)fn_800B95F0((void*)lbl_8056FE78,(UnkBB714*)buf,0x1C);
+        switch(c) {
+        case '/':case '@':goto charpath;
+        case 'F':case 'f':
+            p++;switch((s32)*p){
+            case 'C':case 'c':p++;if(fn_800BBC7C(arg0,&p,(s32*)&fontColor))M2C_FIELD(arg0,u32*,0x40)=Swap32_B071C(fontColor);goto loop;
+            case 'S':case 's':p++;if(fn_800BBC18(arg0,&p,&fontSize))M2C_FIELD(arg0,f32*,0x34)=fontSize;goto loop;
+            case 'K':case 'k':p++;if(fn_800BBC18(arg0,&p,&fontKern)){M2C_FIELD(arg0,f32*,0x54)=fontKern;M2C_FIELD(arg0,u32*,4)|=0x4000;}goto loop;
+            case 'M':case 'm':p++;if(fn_800BBC18(arg0,&p,&fontMargin))M2C_FIELD(arg0,f32*,0x38)=fontMargin;goto loop;
+            case 'A':case 'a':p++;if(fn_800BBC18(arg0,&p,&fontAlpha))M2C_FIELD(arg0,u8*,0x49)=(s32)fontAlpha;goto loop;
+            default:goto loop;
             }
-            goto loop;
-        }
-        if(c=='p' || c=='P' || c=='w' || c=='W') {
+        case 'D':case 'd':
             p++;
-            if(fn_800BBC7C(arg0,&p,(s32*)&v)==0) goto loop;
-            if(c=='w' || c=='W') M2C_FIELD(arg0,u32*,0x44)=(((v&0xFF)<<16)|((v>>8)&0xFF00)|((v<<8)&0xFF0000)|((v>>24)&0xFF));
-            else M2C_FIELD(arg0,u32*,0x40)=(((v&0xFF)<<16)|((v>>8)&0xFF00)|((v<<8)&0xFF0000)|((v>>24)&0xFF));
+            if((s32)*p=='c'||(s32)*p=='C'){p++;if(fn_800BBC7C(arg0,&p,(s32*)&drawColor))M2C_FIELD(arg0,u32*,0x44)=Swap32_B071C(drawColor);goto loop;}
+            if((s32)*p=='b'||(s32)*p=='B'){p++;if(fn_800BBC18(arg0,&p,&drawBorder))M2C_FIELD(arg0,f32*,0x3c)=drawBorder;goto loop;}
+            if((s32)*p=='t'||(s32)*p=='T'){p++;if(fn_800BBC18(arg0,&p,&drawType))M2C_FIELD(arg0,u8*,0x48)=(s32)drawType;goto loop;}
             goto loop;
+        default:goto loop;
         }
-        if(c=='f' || c=='F' || c=='s' || c=='S' || c=='x' || c=='X' || c=='y' || c=='Y' || c=='m' || c=='M' || c=='t' || c=='T' || c=='l' || c=='L' || c=='v' || c=='V' || c=='a' || c=='A') {
-            p++;
-            if(fn_800BBC18(arg0,&p,&f)==0) goto loop;
-            if(c=='f'||c=='F') M2C_FIELD(arg0,f32*,0x34)=f;
-            else if(c=='s'||c=='S') { M2C_FIELD(arg0,f32*,0x54)=f; M2C_FIELD(arg0,u32*,4)|=0x4000; }
-            else if(c=='x'||c=='X') M2C_FIELD(arg0,f32*,0x38)=f;
-            else if(c=='y'||c=='Y') M2C_FIELD(arg0,u8*,0x49)=(u8)(s32)f;
-            else if(c=='m'||c=='M') fn_800BBAA4(arg0,f);
-            else if(c=='t'||c=='T') fn_800BBAC0(arg0,(s32)f);
-            else if(c=='l'||c=='L') fn_800BBADC(arg0,f);
-            else if(c=='v'||c=='V') M2C_FIELD(arg0,f32*,0x3c)=f;
-            else M2C_FIELD(arg0,u8*,0x48)=(u8)(s32)f;
-            goto loop;
-        }
-        goto loop;
     }
 charpath:
     c=*p;
-    half=0;
-    if((u8)(c+0xE0)<=0x5E) half=1;
+    half=IsHalfChar_BB44C(c);
     if(half) {
         fn_800BB714(arg0,cur,c,1,0);
         M2C_FIELD(line,s16*,0x10)++;
@@ -12166,11 +12157,9 @@ charpath:
         p++;
         goto end;
     }
-    islead=0;
-    if((u8)(c+0x7F)<=0x1E) islead=1;
-    if(c>=0xE0) islead=1;
-    if(!islead && (u8)(c+0x60)>0x3F) { p++; goto end; }
-    if(M2C_FIELD(arg0,s32*,0x1c)-1<=M2C_FIELD(arg0,s32*,0x88)) { fn_800BBD30((s32)arg0); goto loop; }
+    if(!IsLeadByte_BB44C(c) && (u8)(c+0x60)>0x3F) return p+1;
+    if(M2C_FIELD(arg0,s32*,0x88)>=M2C_FIELD(arg0,s32*,0x1c)-1) { fn_800BBD30((s32)arg0); goto loop; }
+    islead=IsLeadByte_BB44C(c);
     if(islead) {
         v=p[1];
         p+=2;
@@ -12178,12 +12167,13 @@ charpath:
         v=0;
         if((u8)(c+0x60)<0x40) {
             u8 *tbl=lbl_8056F4A8+((c-0xA0)<<1);
-            v=((u32)(s8)tbl[0]<<8)|(u8)tbl[1];
+            v=((u32)(u16)(s8)tbl[0]<<8)|(s8)tbl[1];
             v&=0xFFFF;
         }
-        p++;
+        c=(v>>8)&255;v&=255;p++;
     }
-    fn_800BB714(arg0,cur,(u8)(v>>8),1,0);
+    half=0;if((u16)(((c<<8)|v)+0x7D61)<=0xF7)half=1;
+    fn_800BB714(arg0,cur,(u8)c,1,half);
     M2C_FIELD(line,s16*,0xE)++;
     M2C_FIELD(line,s16*,0x12)+=(u8)lbl_803B9588[(u8)M2C_FIELD(arg0,u8*,0x48)*10];
     M2C_FIELD(arg0,s32*,0x88)++;
