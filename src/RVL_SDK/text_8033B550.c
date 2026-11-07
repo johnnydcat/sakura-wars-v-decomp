@@ -163,6 +163,32 @@ static inline s32 nandIsPrivateError(s32 error) {
     return error < -23 && error > -100;
 }
 typedef struct MemoryRange { u32 start, end; } MemoryRange;
+typedef struct ExpBlockList { ExpBlock *head, *tail; } ExpBlockList;
+static inline ExpBlock *ExpRemoveBlock(ExpBlockList *list, ExpBlock *block) {
+ ExpBlock *prev = block->prev;
+ ExpBlock *next = block->next;
+ if (prev) prev->next = next; else list->head = next;
+ if (next) next->prev = prev; else list->tail = prev;
+ return prev;
+}
+static inline ExpBlock *ExpInsertBlock(ExpBlockList *list, ExpBlock *target, ExpBlock *prev) {
+ ExpBlock *next;
+ target->prev = prev;
+ if (prev) { next = prev->next; prev->next = target; }
+ else { next = list->head; list->head = target; }
+ target->next = next;
+ if (next) next->prev = target; else list->tail = target;
+ return target;
+}
+static inline ExpBlock *ExpInitFreeBlock(MemoryRange *range) {
+ ExpBlock *block = (ExpBlock *)range->start;
+ block->signature = 0x4652;
+ block->flags = 0;
+ block->size = range->end - (range->start + 16);
+ block->prev = 0;
+ block->next = 0;
+ return block;
+}
 #pragma global_optimizer off
 u32 SCCheckStatus(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
@@ -6963,15 +6989,15 @@ extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
 u32 size,start;
-if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
+if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
 if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());return;}
-size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange(size,(u32)OSGetMEM2ArenaLo());
+if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
+size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetMEM2ArenaHi()>start){
 size=(u32)OSGetMEM2ArenaHi()-start;
-ClearMEM2ArenaRange(size,start);
+ClearMEM2ArenaRange(start,size);
 }
 }
 }
@@ -11651,10 +11677,11 @@ void __OSStopPlayRecord(void) {
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
     extern u8 lbl_804EEE20[];
+    PlayRecordWork *work=(PlayRecordWork*)lbl_804EEE20;
     u8 *base=lbl_804EEE20;
     s32 enabled;
     s64 start;
-    u32 sum, *p, *cursor;
+    u32 sum, *p;
     s32 i;
     enabled=OSDisableInterrupts();
     PlayRecordTerminate_805707C0=1;
@@ -11669,14 +11696,12 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(base+0x80);
         OSRestoreInterrupts(enabled);
-        start=OSGetTime();
-        p=&((u32*)base)[0];
-        M2C_FIELD(p,s64*,0x60)=start;
-        cursor=p+1;
+        M2C_FIELD(work->record,u64*,0x60)=OSGetTime();
+        p=work->record+1;
         sum=0;
-        for(i=31;i;i--) sum+=*cursor++;
-        M2C_FIELD(base,u32*,0)=sum;
-        fn_803472B0((s32*)(base+0xB0),(s32)&((u32*)base)[0],0x80);
+        for(i=31;i;i--) sum+=*p++;
+        work->record[0]=sum;
+        fn_803472B0((s32*)(base+0xB0),(s32)work->record,0x80);
         fn_80347F90(base+0xB0);
         goto done;
     }
@@ -13084,6 +13109,7 @@ static inline void FinishConfSave587B0(void) {
     }
     BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 }
+#pragma global_optimizer off
 void fn_803587B0(void (*callbackAddress)(s32)){
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808,lbl_8057081D;
@@ -13095,12 +13121,12 @@ M2C_UNK fn_803545C0(M2C_UNK*);
 void (*arg0)(s32)=callbackAddress;
 u8 *base=(u8*)Control_804EF140;
 u8 *ctrl=(u8*)Control_804EF140;
-u8 *end;
+u8 *end,*job;
 void (*callback)(s32);
 s32 level;
 void (*operation)(s32,void*);
-s32 status;
-u32 zero;s32 dirty;
+u32 status;
+s32 zero;s32 dirty;
 level=OSDisableInterrupts();
 status=BgJobStatus_80570808;
 if(status==0){
@@ -13113,22 +13139,39 @@ M2C_FIELD(ctrl,s32*,0x18C)=0x4000;
 if(lbl_8057081D)dirty=1;else dirty=0;
 if(!dirty){
 OSRestoreInterrupts(level);
-FinishConfSave587B0();
+end=(u8*)Control_804EF140;
+if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
+callback=M2C_FIELD(end,void (**)(s32),0x184);
+if(callback){
+zero=0;
+M2C_FIELD(end,void (**)(s32),0x184)=(void (*)(s32))zero;
+callback(M2C_FIELD(end,s32*,0x188));
+if(M2C_FIELD(end,u32*,0)!=zero)fn_803545C0((M2C_UNK*)end);
+}
+BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 return;
 }
 lbl_8057081D=0;
 memcpy(base+0x41A0,base+0x1A0,0x4000);
 OSRestoreInterrupts(level);
-operation=fn_803589D0;
 M2C_FIELD(ctrl,u8*,0x158)=0;
-if(fn_80348D20((s32)ConfFileName_803D86F0,(s32)(ctrl+0x150),(s32)operation,ctrl+0x94)!=0){
-end=(u8*)Control_804EF140;
-M2C_FIELD(end,s32*,0x188)=2;
-if(M2C_FIELD(end,u8*,0x159)){
-M2C_FIELD(end,u8*,0x158)=9;
-if(fn_80348000(end+8,(s32)fn_803589D0,end+0x94)==0)return;
+if(fn_80348D20((s32)ConfFileName_803D86F0,(s32)(ctrl+0x150),(s32)fn_803589D0,ctrl+0x94)!=0){
+job=(u8*)Control_804EF140;
+M2C_FIELD(job,s32*,0x188)=2;
+if(M2C_FIELD(job,u8*,0x159)){
+M2C_FIELD(job,u8*,0x158)=9;
+if(fn_80348000(job+8,(s32)fn_803589D0,job+0x94)==0)return;
 }
-FinishConfSave587B0();
+end=(u8*)Control_804EF140;
+if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
+callback=M2C_FIELD(end,void (**)(s32),0x184);
+if(callback){
+zero=0;
+M2C_FIELD(end,void (**)(s32),0x184)=(void (*)(s32))zero;
+callback(M2C_FIELD(end,s32*,0x188));
+if(M2C_FIELD(end,u32*,0)!=zero)fn_803545C0((M2C_UNK*)end);
+}
+BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
 }
 }else{
 if(arg0){
@@ -13138,8 +13181,7 @@ arg0(status);
 OSRestoreInterrupts(level);
 }
 }
-
-#pragma dont_inline on
+#pragma global_optimizer reset
 void fn_803589D0(s32 result, void *arg1) {
     extern M2C_UNK Control_804EF140[100];
     extern const char ConfFileName_803D86F0[];
