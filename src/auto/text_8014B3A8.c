@@ -11,9 +11,8 @@ static inline bool MenuRepeat8014(u64 mask) {
  extern void *lbl_8056FF40;
  s32 fn_80188764(void);
  if (!lbl_8056FF40 || !fn_80188764()) return 0;
- u64 first = M2C_FIELD(lbl_8056FF40,u32*,0x90)&mask;
- u64 second = M2C_FIELD(lbl_8056FF40,u32*,0x94)&mask;
- return (second|first)>0;
+ u64 repeatedMask = (mask << 32) | mask;
+ return (M2C_FIELD(lbl_8056FF40,u64*,0x90)&repeatedMask)!=0;
 }
 #pragma cplusplus reset
 typedef enum EventMode8014 { EventModeIdle8014 = 1, EventModeActive8014 = 2 } EventMode8014;
@@ -879,6 +878,7 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
     }
 }
 
+#pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
