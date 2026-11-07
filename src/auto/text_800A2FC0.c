@@ -28872,11 +28872,11 @@ void *fn_800DF998(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     u8 *obj = arg0;
     s32 *p;
     s32 off;
-    s32 i;
     u32 v;
+    u8 *e;
+    s32 i;
     void *q;
     f32 zero;
-    s32 t;
 
     fn_800177E8(arg0, (s32)arg1);
     M2C_FIELD(obj, void **, 0x10) = lbl_803EDB70;
@@ -28925,14 +28925,10 @@ void *fn_800DF998(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         fn_80007BE4(ids, 5);
         p = ids;
         for (i = 0, off = 0; i < 5; i++, p++, off += 0x18) {
-            M2C_FIELD(obj + off, s32 *, 0x84) = fn_800077F8(*p);
-            M2C_FIELD(obj + off, s32 *, 0x88) = *p - 2;
-            if (fn_80008090()) {
-                t = 1;
-            } else {
-                t = fn_80007BA4(*p);
-            }
-            M2C_FIELD(obj + off, s32 *, 0x8C) = t;
+            e = obj + off;
+            M2C_FIELD(e, s32 *, 0x84) = fn_800077F8(*p);
+            M2C_FIELD(e, s32 *, 0x88) = *p - 2;
+            M2C_FIELD(obj + off, s32 *, 0x8C) = fn_80008090() ? 1 : fn_80007BA4(*p);
             M2C_FIELD(obj + off, s32 *, 0x90) = ((s32 (*)(void *, s32))fn_800DFD18)(obj, *p);
             M2C_FIELD(obj + off, s32 *, 0x94) = ((s32 (*)(void *, s32))fn_800DFD4C)(obj, *p);
             M2C_FIELD(obj + off, s32 *, 0x98) = ((s32 (*)(void *, s32))fn_800DFD80)(obj, *p);
