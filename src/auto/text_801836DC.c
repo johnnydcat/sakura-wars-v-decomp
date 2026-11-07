@@ -2100,10 +2100,12 @@ void fn_801855E0(void *arg0) {
     s32 offset;
     u32 i;
     u8 *elem;
+    u8 *base;
     void *obj;
     s32 item;
     u32 flags;
     u32 kind;
+    u32 index;
     s32 sum;
     f32 scale;
     f32 end, start, rate;
@@ -2125,8 +2127,8 @@ void fn_801855E0(void *arg0) {
             if (M2C_FIELD(arg0, u32 *, 0x4C) & 8) fn_8018747C(arg0);
             obj = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
             if (obj != NULL) {
-                elem = (u8 *) M2C_FIELD(obj, u8 **, 0x40)
-                    + (M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) * 0x28;
+                index = (M2C_FIELD(lbl_8056FF68, u32 *, (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4) & 0xF) * 0x28;
+                elem = ScriptElem855E0(index, obj);
             } else {
                 elem = NULL;
             }
@@ -32730,6 +32732,13 @@ return 0;
 }
 
 extern "C" s32 fn_80142D30(void *, s32, s32);
+static inline void *CellAt801C8958(void *map, s32 x, s32 y) {
+ s32 idx = fn_80142D30(map,x,y);
+ void *cell;
+ if (idx < 0 || idx >= M2C_FIELD(map,s32*,0x48)) cell = NULL;
+ else cell = (u8*)M2C_FIELD(map,void**,0x4C)+idx*16;
+ return cell;
+}
 extern "C" void *fn_80145C34(void *, void *);
 extern "C" s32 fn_80145D54(void *, s32, s32);
 #pragma use_lmw_stmw on
@@ -32743,7 +32752,7 @@ s32 flag;
 s16 best;
 u8 i;
 s16 nx,ny;
-s16 e;
+
 map=M2C_FIELD(arg0,void**,0x54);
 idx=fn_80142D30(map,arg1,arg2);
 if(idx<0 || idx>=M2C_FIELD(map,s32*,0x48)) entry=NULL;
@@ -32762,6 +32771,7 @@ else entry=(u8*)M2C_FIELD(map,void**,0x4C)+idx*16;
 best=M2C_FIELD(entry,s16*,0xE);
 x=arg1;y=arg2;
 do {
+s16 e;
 void *cell;
 fn_80145D54(M2C_FIELD(arg0,void**,0x58),x,y);
 for(i=0;i<4;i++){
