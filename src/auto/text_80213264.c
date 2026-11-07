@@ -119,7 +119,7 @@ void fn_8000D82C(void*);void fn_803AEFF4(void*,s32);void *fn_8037EDD0(void*,cons
 s32 fn_800D9760(void);void *fn_800D9724(void);
 extern char lbl_803C96B0[];extern u8 lbl_803E7A88[];
 u8 buffer[0x114];u8 path[0x30];s32 error,invalid,success;
-u8 *data,*chunk; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 oldPosition,newPosition; s32 bytes; u8 *copy;void *dest;
+u8 *data,*chunk; s32 result,position,capacity,manager; s32 used,limit; s32 used2,limit2; s32 bytes; u8 *copy;void *dest;
 switch(M2C_FIELD(arg0,s32*,0x58)) {
 case -1:
 fail:
@@ -167,17 +167,14 @@ case 3:
 fn_803AEEB8(path);M2C_FIELD(path,void**,0)=lbl_803E7A88;
 SaveManagerPath(fn_80095D08(),path,lbl_803C96B0+0x14);
 fn_803AE0A4(buffer,path,0,0x40000);
-oldPosition=M2C_FIELD(arg0,s32*,0x9c);bytes=M2C_FIELD(buffer,s32*,4);
-copy=M2C_FIELD(arg0,u8**,0x94)+oldPosition;
-newPosition=oldPosition+bytes;M2C_FIELD(arg0,s32*,0x9c)=newPosition;
-if(newPosition>M2C_FIELD(arg0,s32*,0x98)||bytes<=0) {
+copy=M2C_FIELD(arg0,u8**,0x94)+M2C_FIELD(arg0,s32*,0x9c);
+bytes=M2C_FIELD(buffer,s32*,4);
+if((M2C_FIELD(arg0,s32*,0x9c)+=bytes)>M2C_FIELD(arg0,s32*,0x98)||bytes<=0) {
 fn_8000D82C(M2C_FIELD(buffer,void**,0));fn_803AEFF4(path,0);goto fail;}
 fn_8037EDD0(copy,M2C_FIELD(buffer,void**,0),M2C_FIELD(buffer,s32*,4));
 fn_8000D82C(M2C_FIELD(buffer,void**,0));fn_803AEFF4(path,0);
-oldPosition=M2C_FIELD(arg0,s32*,0x9c);
-copy=M2C_FIELD(arg0,u8**,0x94)+oldPosition;
-newPosition=oldPosition+0x10;M2C_FIELD(arg0,s32*,0x9c)=newPosition;
-if(newPosition>M2C_FIELD(arg0,s32*,0x98))goto fail;
+copy=M2C_FIELD(arg0,u8**,0x94)+M2C_FIELD(arg0,s32*,0x9c);
+if((M2C_FIELD(arg0,s32*,0x9c)+=0x10)>M2C_FIELD(arg0,s32*,0x98))goto fail;
 M2C_FIELD(copy,u32*,0)=0x454f4643;M2C_FIELD(copy,u32*,4)=0;M2C_FIELD(copy,u32*,8)=0x10000000;
 M2C_FIELD(copy,u16*,0xe)=0;M2C_FIELD(copy,u16*,0xc)=0;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x94),u32*,4)=swapSaveWord(M2C_FIELD(arg0,s32*,0x9c)-0x10);
