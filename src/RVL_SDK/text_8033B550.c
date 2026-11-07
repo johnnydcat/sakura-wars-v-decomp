@@ -60,7 +60,10 @@ lbl_8057071C=(*(s32*)0x800030F4+size)>>2;
 return lbl_8057071C;
 }
 #pragma pop
-typedef struct KPadStatus40090 { u32 words[44]; } KPadStatus40090;
+typedef union KPadStatus40090 {
+    u32 words[44];
+    struct { u8 pad0[41]; s8 error; u8 pad2A[12]; u8 status; u8 pad37[121]; } fields;
+} KPadStatus40090;
 typedef struct KPadRaw40090 { u32 words[14]; } KPadRaw40090;
 typedef struct OSIOSVersion { u8 major, minor, micro, build, month, day; u16 year; } OSIOSVersion;
 extern u32 lbl_80575568, lbl_8057556C;
@@ -3164,8 +3167,8 @@ extern u8 lbl_80570664;extern u8 lbl_804E8200[];
                         fn_8033DA00(temp_r26, temp_r4_4, var_r22, var_r6_4, (s32) var_r7_3, (s32) var_r8_3);
                         var_r20 = var_r22;
                         do {
-                            --var_r27;
-                            temp_r0_4 = M2C_FIELD(var_r27,s8*,41);
+                            temp_r0_4 = M2C_FIELD(var_r27,s8*,-135);
+                            var_r27 = (KPadStatus40090*)((u8*)var_r27-0xB0);
                             M2C_FIELD(temp_r26,s8*,93) = temp_r0_4;
                             M2C_FIELD(temp_r26,u8*,95) = (u8) M2C_FIELD(var_r27,u8*,54);
                             if((s8) temp_r0_4==0)goto sw4_0;if((s8) temp_r0_4==-7)goto sw4_n7;goto sw4_default;{ /* switch 4; irregular */
