@@ -182,7 +182,7 @@ extern "C" s32 fn_8032D030(void *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         it = M2C_FIELD(arg0, u8 **, 0x14);
         end = (u8 *)arg0 + 0x14;
-        for (; it != end; it = *(u8 **)it) {
+        for (; end != it; it = *(u8 **)it) {
             ret = ((VObj8032 *)(it - 4))->slot14(arg1, 1);
             if (ret != 0) {
                 return ret;
@@ -496,17 +496,21 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     f32 *s = &tex.x;
     u8 i1 = T[9];
     u8 i2 = T[8];
-    f32 fx = size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
-    f32 fy = size[1] / ((f32)(T[by + i1] - T[a + i1]) * s[i1]);
+    s32 d0 = (s32)T[bx + i2] - (s32)T[a + i2];
+    s32 d1 = (s32)T[by + i1] - (s32)T[a + i1];
+    f32 fx = size[0] / ((f32)SignedToDouble8032(d0) * s[i2]);
+    f32 fy = size[1] / ((f32)SignedToDouble8032(d1) * s[i1]);
+    u32 b0 = T[a + i2];
+    u32 b1 = T[a + i1];
     f32 x;
-    qa[i2] = qc[i2] = T[a + i2];
-    qa[i1] = qb[i1] = T[a + i1];
-    x = T[a + i2] + fx;
-    qb[i2] = x;
-    qd[i2] = x;
-    x = T[a + i1] + fy;
-    qc[i1] = x;
-    qd[i1] = x;
+    f32 v0 = (f32)UnsignedToDouble8032(b0);
+    f32 v1 = (f32)UnsignedToDouble8032(b1);
+    qa[i2] = v0; qc[i2] = v0;
+    qa[i1] = v1; qb[i1] = v1;
+    x = v0 + fx;
+    qb[i2] = x; qd[i2] = x;
+    x = v1 + fy;
+    qc[i1] = x; qd[i1] = x;
 }
 
 #pragma global_optimizer reset
@@ -546,7 +550,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     kind = arg2[8];
     SetPieceUV8032(uv[1], uv[0], uv[3], uv[2], size, kind, fn_8032A1C0(M2C_FIELD(arg2, void **, 0xC), 0), 2, 0, 6);
     fn_80325540(ret, 1);
-    fn_80325B90(&pos, size, 1, (s32)uv[0], ret != 0 ? (void *)colors : NULL, arg4);
+    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
 
     ret = M2C_FIELD(arg2, Sub8032D570 **, 0x1C)->v0C(base, arg4);
     pos = Vec2f8032(arg1->x + arg3->x0, arg1->y + M2C_FIELD(arg0, f32 *, 0x50) - arg3->y1);
@@ -555,7 +559,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     kind = arg2[0x18];
     SetPieceUV8032(uv[3], uv[2], uv[1], uv[0], size, kind, fn_8032A1C0(M2C_FIELD(arg2, void **, 0x1C), 0), 6, 4, 2);
     fn_80325540(ret, 1);
-    fn_80325B90(&pos, size, 1, (s32)uv[0], ret != 0 ? (void *)colors : NULL, arg4);
+    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
 
     ret = M2C_FIELD(arg2, Sub8032D570 **, 0x14)->v0C(base, arg4);
     pos = Vec2f8032(arg1->x, arg1->y + arg3->y0);
@@ -564,7 +568,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     kind = arg2[0x10];
     SetPieceUV8032(uv[2], uv[3], uv[0], uv[1], size, kind, fn_8032A1C0(M2C_FIELD(arg2, void **, 0x14), 0), 4, 6, 0);
     fn_80325540(ret, 1);
-    fn_80325B90(&pos, size, 1, (s32)uv[0], ret != 0 ? (void *)colors : NULL, arg4);
+    fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
 }
 #pragma global_optimizer reset
 extern "C" Rect8032 fn_8032F060(void *arg0, s32 arg1, void *arg2) {
