@@ -16175,6 +16175,8 @@ s32 fn_8010B93C(void *arg0, s32 *arg1) {
 }
 
 #pragma global_optimizer off
+#pragma push
+#pragma opt_common_subs off
 s32 fn_8010B9B8(void *arg0, s32 *arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_8019F284(s32, s32);
@@ -16198,6 +16200,7 @@ s32 fn_8010B9B8(void *arg0, s32 *arg1) {
     }
     return 4;
 }
+#pragma pop
 #pragma global_optimizer reset
 s32 fn_8010BA78(void *arg0) {
     extern s32 lbl_8056FFBC;
@@ -29821,14 +29824,14 @@ void fn_80129258(void) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_8012925C(const void *arg0, s32 arg1) {
+M2C_UNK fn_8012925C(void *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_80572B00;
     extern const f32 lbl_80572B04;
     extern const f32 lbl_80572B08;
-    const void *temp_r31;
+    void *temp_r31;
 
     if (arg1 == 0x30) {
         temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
