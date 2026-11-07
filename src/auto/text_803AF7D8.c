@@ -2,6 +2,8 @@
 #include "common.h"
 
 #pragma function_align 4
+static inline void SetGradientColor(f32 *out, f32 a, f32 r, f32 g, f32 b) { out[3]=a; out[2]=r; out[1]=g; out[0]=b; }
+
 
 typedef struct StreamEntry {
     s32 kind;
@@ -606,6 +608,8 @@ s32 fn_803B034C(void *arg0) {
 
 #pragma fp_contract off
 #pragma dont_inline on
+#pragma push
+#pragma global_optimizer off
 void fn_803B0354(void *arg0) {
     extern void *lbl_805709A0;
     extern const f32 lbl_80575C60;
@@ -775,6 +779,7 @@ void fn_803B0354(void *arg0) {
         lbl_805709A0 = saved;
     }
 }
+#pragma pop
 #pragma fp_contract reset
 s32 fn_803B09DC(void *arg0) {
     void *fn_8000D760(s32);
