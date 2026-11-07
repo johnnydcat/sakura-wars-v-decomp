@@ -2,12 +2,6 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-typedef struct Vec3 { f32 x, y, z; } Vec3;
-typedef struct Entry98794 { u32 id; void *name; Vec3 pos; } Entry98794;
-#pragma push
-#pragma always_inline on
-static inline void CopyEntry98794(Entry98794 *entry, const Vec3 *pos) { entry->pos=*pos; }
-#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
