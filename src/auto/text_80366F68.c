@@ -13615,6 +13615,21 @@ s32 fn_8037F9D8(void) {
     return var_r3 != 0;
 }
 
+#pragma cplusplus on
+extern "C" s32 fn_8037FA3C(void) {
+ M2C_UNK fn_80379EB8(void *, ...);
+ extern s32 lbl_80570A98;
+ extern u8 lbl_803DA708[];
+ if (lbl_80570A98 != 0) {
+ delete (DelObj10 *)lbl_80570A98;
+ lbl_80570A98=0;
+ return 1;
+ }
+ fn_80379EB8(lbl_803DA708+0x1B);
+ return 0;
+}
+#pragma cplusplus reset
+
 s32 fn_8037FAA4(void) {
     s32 fn_8037FF10(s32);
     M2C_UNK fn_80379EB8(void *, ...);
@@ -16024,6 +16039,7 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 #pragma pop
 
 #pragma use_lmw_stmw on
+#pragma peephole off
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
@@ -16032,9 +16048,10 @@ void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
         if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
             fn_8038E4B0(arg3);
         }
-        fn_80384504(arg0, (void *) arg1, arg2, arg3, arg4);
+        fn_80384504(arg0, arg1, arg2, arg3, arg4);
     }
 }
+#pragma peephole reset
 
 #pragma use_lmw_stmw on
 #pragma push
