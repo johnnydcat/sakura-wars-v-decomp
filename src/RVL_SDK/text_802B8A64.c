@@ -590,6 +590,44 @@ static inline void VISetScaleBC100(u16 srcWidth,u16 dispWidth,s32 stereo) {
 
 }
 
+static inline void VISetControlBA30(void *timing) {
+extern volatile u32 lbl_80570278,lbl_8057027C;
+u32 dirty,hct,reg,dcr; u16 hbe,halfLine;
+ hct=M2C_FIELD(timing,u16*,0x18);
+ halfLine=(u16)(hct>>1);
+ hbe=(u16)((s32)hct%2)?M2C_FIELD(timing,u16*,0x1A):0;
+ dirty=lbl_80570278;
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x40;
+ dirty=lbl_80570278;
+ lbl_8057027C=lbl_8057027C;
+ M2C_FIELD(lbl_804A6660,u16*,0x32)=hbe+1;
+ M2C_FIELD(lbl_804A6660,u16*,0x30)=(u16)(halfLine+1)|0x1000;
+ lbl_80570278=dirty|0x80;
+ reg=M2C_FIELD(lbl_804A6660,u16*,2);
+ dcr=M2C_FIELD(lbl_804A6660,u16*,0x6C);
+ if((u32)(M2C_FIELD(lbl_804A66D8,u32*,0x24)-2)<=1){
+ reg=(reg&~4)|4;
+ if(M2C_FIELD(lbl_804A66D8,u32*,0x28)==8) dcr=dcr&~1;
+ else dcr=(dcr&~1)|1;
+ } else {
+ reg=(reg&~4)|((M2C_FIELD(lbl_804A66D8,u32*,0x24)<<2)&4);
+ dcr=dcr&~1;
+ }
+ reg=(reg&~8)|(M2C_FIELD(lbl_804A66D8,s32*,0x44)<<3);
+ reg=reg&~0x300;
+ if((u32)(M2C_FIELD(lbl_804A66D8,u32*,0x28)-1)<=2) reg|=M2C_FIELD(lbl_804A66D8,u32*,0x28)<<8;
+ dirty=lbl_80570278;
+ lbl_8057027C=lbl_8057027C;
+ lbl_80570278=dirty|0x40000000;
+ dirty=lbl_80570278;
+ M2C_FIELD(lbl_804A6660,u16*,2)=reg;
+ lbl_8057027C|=0x200;
+ M2C_FIELD(lbl_804A6660,u16*,0x6C)=dcr;
+ lbl_80570278=dirty;
+
+}
+
 static inline void VIAdjustConfigureBA30(u16 xOrigin,u16 width,u16 active) {
 extern s16 lbl_8057026C,lbl_8057026E;
 s32 limit,bottom,divisor,parity,y,maxX,x,adjustedY,fieldMode,top;
@@ -2273,28 +2311,7 @@ void fn_802BBA30(u8 *rm) {
  timing=fn_802BAC30(M2C_FIELD(lbl_804A66D8,u32*,0x28)*4+M2C_FIELD(lbl_804A66D8,u32*,0x24));
  M2C_FIELD(lbl_804A66D8,void**,0x54)=timing;
  active=M2C_FIELD(timing,u16*,2);
- x=(s16)M2C_FIELD(lbl_804A66D8,u16*,0)+lbl_8057026C;
- maxX=720-M2C_FIELD(lbl_804A66D8,u16*,4);
- maxX=x>maxX?maxX:(x<0?0:x);
- M2C_FIELD(lbl_804A66D8,u16*,8)=maxX;
- py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
- parity=py&1;
- y=(s16)py+yo;
- fieldMode=M2C_FIELD(lbl_804A66D8,s32*,0x20);
- divisor=((u32)__cntlzw(fieldMode)>>5)+1;
- adjustedY=y>parity?y:parity;
- py=M2C_FIELD(lbl_804A66D8,u16*,2);ph=M2C_FIELD(lbl_804A66D8,u16*,6);
- limit=(s16)active*2-parity;
- bottom=(s16)py+(s16)ph;
- bottom+=yo;
- bottom-=limit;
- top=(s16)py+yo;
- top-=parity;
-
- M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
- M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
- M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top)/divisor;
- M2C_FIELD(lbl_804A66D8,u16*,16)=M2C_FIELD(lbl_804A66D8,u16*,0x1C)+VINegativePart(top)/divisor-VIPositivePart(bottom)/divisor;
+ VIAdjustConfigureBA30(M2C_FIELD(lbl_804A66D8,u16*,0),M2C_FIELD(lbl_804A66D8,u16*,4),active);
  hct=M2C_FIELD(timing,u16*,0x18);
  halfLine=(u16)(hct>>1);
  hbe=(u16)((s32)hct%2)?M2C_FIELD(timing,u16*,0x1A):0;
