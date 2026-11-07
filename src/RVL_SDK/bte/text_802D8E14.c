@@ -7509,14 +7509,15 @@ void fn_802EA740(u16 arg0, s32 arg1) {
   s32 fn_802F16D4(u16,void *);
   extern u8 lbl_804DB6A0[];
   u8 *p=BteFindChannel802EAE3C(arg0);
-  u8 *q;
   u16 id;
   u8 i;
+  u8 *q;
   void (*cb)(u16,s32);
   if(!p) return;
   if(arg1==0 && p[0]==2) {
+   q=p+0x24;
    p[0]=3;
-   fn_802F16D4((u16)arg0,p+0x24);
+   fn_802F16D4(arg0,q);
    return;
   }
   cb=(void (*)(u16,s32))M2C_FIELD(p,void**,0x20);
@@ -10121,8 +10122,7 @@ fn_802F6854(arg0);cb(evt,0);break;
 case 21:
 if(!arg2 || !M2C_FIELD(arg2,u16*,10)) {
 fn_802F58C8(arg0,0,0);
-M2C_FIELD(arg0,u32*,4)=5;
-fn_802D8D90((u8*)arg0+24,3,30);
+fn_802D8D90((M2C_FIELD(arg0,u32*,4)=5,(u8*)arg0+24),3,30);
 } else {fn_802F58C8(arg0,M2C_FIELD(arg2,u16*,10),M2C_FIELD(arg2,u16*,12));fn_802D8D90((u8*)arg0+24,3,120);}
 break;
 case 22:
@@ -10132,7 +10132,7 @@ fn_802F58C8(arg0,2,0);
 if(lbl_804DBFA0[0]>=3)fn_802D87A0((void*)0x80002,lbl_8041DDC0,M2C_FIELD(arg0,u16*,0x14));
 fn_802F6854(arg0);cb(evt,0);break;
 case 19:fn_802D5CB0((s32)arg2);break;
-case 26:fn_802F6204(arg0);M2C_FIELD(arg0,u32*,4)=7;fn_802D8D90((u8*)arg0+24,3,30);break;
+case 26:fn_802F6204(arg0);fn_802D8D90((M2C_FIELD(arg0,u32*,4)=7,(u8*)arg0+24),3,30);break;
 case 4: return;
 case 5: return;
 case 6: return;
@@ -12596,16 +12596,6 @@ return M2C_FIELD(arg0,s32*,0x88)&result;
 struct RfFlowFields {
  u8 pad0[0xD]; u8 channel; u8 padE[0x2A]; u16 count; u8 pad3A[2]; u8 blocked; u8 paused; u8 pad3E[2]; u32 queued; u8 pad44[0x28]; void *link; u8 pad70[0x24]; u32 pending; u8 pad98[2]; u16 credits; u16 limit; u16 threshold;
 };
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void RfBlockFlow(struct RfFlowFields *p, const struct RfFlowFields *view, void *link) {
-void fn_802FB6D4(s32,s32,s32);
-u8 channel=view->channel;
-p->blocked=1;
-fn_802FB6D4((s32)link,channel,0);
-}
-#pragma pop
 void fn_802F8A64(void *arg0, s32 arg1, u32 arg2) {
 void fn_802FC264(void *,s32,u8); void fn_802FB6D4(s32,s32,s32); void fn_802D8780(void *,const void *);
 extern u8 lbl_804DC788[]; extern u8 lbl_8041F058[];
