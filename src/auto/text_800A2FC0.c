@@ -591,6 +591,13 @@ typedef struct TaskFlags16 {
     u32 bit8000 : 1;
     u32 pad1 : 15;
 } TaskFlags16;
+typedef struct TaskFlags32 {
+    u32 pad0 : 16;
+    u32 bit8000 : 1;
+    u32 bit4000 : 1;
+    u32 bit2000 : 1;
+    u32 pad1 : 13;
+} TaskFlags32;
 
 typedef struct AngleState {
     u8 pad[0x3C];
