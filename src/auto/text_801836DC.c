@@ -652,6 +652,7 @@ extern "C" { static inline void ActorFinish951B4(void *p) { ((ActorVt*)p)->v42()
 extern "C" { static inline void ActorUpdate22(void *p) { ((ActorVt*)p)->v22(); } }
 extern "C" { static inline void ActorUpdate23(void *p) { ((ActorVt*)p)->v23(); } }
 extern "C" { static inline s32 ActorCheck25(void *p) { return ((ActorVt*)p)->v25(); } }
+extern "C" { static inline s32 ActorCheck31(void *p) { return ((ActorVt*)p)->v31(); } }
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -25242,7 +25243,6 @@ void fn_801B7C8C(s32 arg) {
     void **list;
     u32 n, i;
     void *e, *act, *m, *d, *g;
-    f32 z, h;
     void *arg0 = (void *)arg;
 
     saved = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0xCDC);
@@ -25257,23 +25257,13 @@ void fn_801B7C8C(s32 arg) {
     ctx = M2C_FIELD((void *)lbl_805709A0, s32 *, 0x28);
     if (Actor_IsZero(arg0)) {
         d = M2C_FIELD(arg0, void **, 0x238);
-        h = M2C_FIELD(d, f32 *, 0x2BC) + M2C_FIELD(d, f32 *, 0x2CC);
-        z = M2C_FIELD(arg0, f32 *, 0x3A4);
-        box[0] = lbl_80573730;
-        box[1] = lbl_80573748 * h;
-        box[2] = z;
-        box[3] = lbl_80573734;
+        Vec4Set_801B7C8C(box, lbl_80573730, lbl_80573748 * (M2C_FIELD(d, f32 *, 0x2BC) + M2C_FIELD(d, f32 *, 0x2CC)), M2C_FIELD(arg0, f32 *, 0x3A4), lbl_80573734);
         fn_8039E5C8(box, (u8 *)arg0 + 0x150, box);
     } else {
         g = (void *)lbl_8056FF88;
         d = M2C_FIELD(arg0, void **, 0x238);
         m = g != NULL ? M2C_FIELD(g, void **, 0x8C) : NULL;
-        h = M2C_FIELD(d, f32 *, 0x2BC) + M2C_FIELD(d, f32 *, 0x2CC);
-        z = M2C_FIELD(arg0, f32 *, 0x3A4) * ((f32 *)((u8 *)M2C_FIELD(m, void **, 0x54) + 0xD8))[M2C_FIELD(arg0, s32 *, 0x45C)];
-        box[0] = lbl_80573730;
-        box[1] = lbl_80573748 * h;
-        box[2] = z;
-        box[3] = lbl_80573734;
+        Vec4Set_801B7C8C(box, lbl_80573730, lbl_80573748 * (M2C_FIELD(d, f32 *, 0x2BC) + M2C_FIELD(d, f32 *, 0x2CC)), M2C_FIELD(arg0, f32 *, 0x3A4) * ((f32 *)((u8 *)M2C_FIELD(m, void **, 0x54) + 0xD8))[M2C_FIELD(arg0, s32 *, 0x45C)], lbl_80573734);
         fn_8016F50C((s32)(g != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x8C) : NULL), (s32)arg0, eye, at, 0);
         fn_801CDD3C(mtx, eye, (s32)at, 0);
         if (fn_801C128C(arg0) == 0 && M2C_FIELD(arg0, s32 *, 0x3F8) == 7) {
