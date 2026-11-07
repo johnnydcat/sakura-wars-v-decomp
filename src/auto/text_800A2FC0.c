@@ -13591,8 +13591,8 @@ s32 fn_800BE044(void *arg0) {
     extern const f32 lbl_80571E98;
     void *temp;
     f32 *ptr;
+    u8 n, m;
     u8 i, j, k;
-    u8 n;
     f32 dist;
     f32 value;
 
@@ -13647,9 +13647,9 @@ s32 fn_800BE044(void *arg0) {
         j++;
         ptr += 4;
     }
-    n = M2C_FIELD(arg0, u8 *, 0x55) * M2C_FIELD(arg0, u8 *, 0x56);
+    m = M2C_FIELD(arg0, u8 *, 0x55) * M2C_FIELD(arg0, u8 *, 0x56);
     k = 0;
-    while (k < n) {
+    while (k < m) {
         M2C_FIELD(ptr, f32 *, 0) = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x4C) * fn_80381588((s32) k / (s32) M2C_FIELD(arg0, u8 *, 0x56));
         k++;
         ptr += 4;
@@ -16836,7 +16836,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp3C;
     u32 sp38;
     u32 sp34;
-    s32 sp30;
+    u32 sp30;
     u32 sp2C;
     u32 sp28;
     u32 sp24;
@@ -16847,7 +16847,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
     u32 sp10;
     u32 spC;
     u32 sp8;
-    s32 i;
+    u32 i;
     s32 off;
     void *self = arg0;
 
@@ -16878,7 +16878,7 @@ extern "C" s32 fn_800C4AEC(void *arg0) {
             }
         }
     }
-    if (M2C_FIELD(self, u32 *, 0x1C) != 0) {
+    if (M2C_FIELD(self, volatile u32 *, 0x1C) != 0) {
         sp24 = M2C_FIELD(self, u32 *, 0x1C);
         M2C_FIELD(self, u32 *, 0x1C) = __lwbrx(&sp24, 0);
         sp20 = M2C_FIELD(self, u32 *, 0x18);
