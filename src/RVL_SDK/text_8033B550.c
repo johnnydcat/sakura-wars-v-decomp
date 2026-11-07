@@ -640,7 +640,7 @@ static inline s32 IosSendRequestSync(void *r) {
     level = OSDisableInterrupts();
     result = 0;
     if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-        full = __responses_804E7FC0[1] - __responses_804E7FC0[0];
+        full = 0x10 - __responses_804E7FC0[0] + __responses_804E7FC0[1] - 0x10;
     } else {
         full = __responses_804E7FC0[1] - __responses_804E7FC0[0] >= 0x10;
     }
