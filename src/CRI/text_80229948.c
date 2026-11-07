@@ -412,13 +412,13 @@ void *found;
 s32 slot;
 length=strlen((s8*)name);i=0;entry=base+0x150;
 for(;;) {
- if(fn_8021C64C(name,(s8*)entry+4,length)==0){found=*(void**)((u32)(i*16)+(u32)(base+0x150));break;}
- i++;entry+=16;if(i>=32){found=0;break;}
-}
-if(found) return registered;
-slot=CriFindEmptyRegistration(base+0x150);
-if(slot==32) return 0;
-entry=base+0x150+slot*16;
+   if(fn_8021C64C(name,(s8*)entry+4,length)==0){u32 off=i<<4;u8 *slots=base+0x150;found=*(void**)(slots+off);break;}
+  i++;entry+=16;if(i>=32){found=0;break;}
+ }
+ if(found) return registered;
+ slot=CriFindEmptyRegistration(base+0x150);
+ if(slot==32) return 0;
+ {u32 off=slot<<4;u8 *slots=base+0x150;entry=slots+off;}
 M2C_FIELD(entry,void**,0)=registered;
 memcpy(entry+4,name,strlen((s8*)name)+1);
 return registered;
@@ -8046,6 +8046,7 @@ return arg1;
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10) {
     extern const s32 lbl_803CC5B8[];
     s32 hist1, hist2, hist4;
@@ -8132,6 +8133,7 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     histB[1] = hist4;
     return arg1;
 }
+#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -44130,12 +44132,12 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u16 b,a;
  s32 hash=0;
  s32 n=strlen(arg0);
- s32 j,i;
+ s32 j,i,k;
  u32 v;
  u8 hi,lo,mid;
  for(i=0;i<n;i++) {
  hash=arg0[i]*(hash+arg0[i]);
- for(j=i+1;j<n;j++) { s32 ch=arg0[j]; hash+=ch; }
+ for(j=i+1;j<n;j++) hash+=arg0[j];
  }
  hash=hash+(hash<<20);
  lo=(u32)hash>>8;mid=(u32)hash>>16;hi=(u32)hash>>24;
@@ -44147,11 +44149,11 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  arg1[5]=mid;
  arg1[6]=hash;
  arg1[7]=hi;
- for(i=0;i<8;i+=2) {
- fn_80291C34(arg1+i,2,&a,&b,&c);
+ for(k=0;k<8;k+=2) {
+ fn_80291C34(arg1+k,2,&a,&b,&c);
  v=a;
- arg1[i+1]=v;
- arg1[i]=(s32)v>>8;
+ arg1[k+1]=v;
+ arg1[k]=(s32)v>>8;
  }
  return 0;
 }
