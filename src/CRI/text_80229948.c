@@ -8055,14 +8055,14 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     s32 b2;
     s16 x1, x2;
     s32 n;
+    s32 hist3;
     s16 sample1, sample2, state;
-    s32 lo1, lo2;
+    s32 hi1, hi2, lo1, lo2;
     s32 b1;
     u8 *p;
     s16 *outA, *outB;
     s16 *histA, *histB;
     s16 *statep;
-    s32 hist3;
 
     p = (u8 *) arg0;
     outA = (s16 *) arg2;
@@ -8095,19 +8095,21 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             b1 = (s8)p[0];
             b2 = (s8)p[0x12];
             p++;
-            hist2 = ((arg6 * hist1 + arg7 * hist2) >> 12) + (b1 >> 4) * x1;
+            hi1 = (s8) b1 >> 4;
+            hist2 = ((arg6 * hist1 + arg7 * hist2) >> 12) + hi1 * x1;
             if ((u32)(hist2 + 0x8000) > 0xFFFF) {
                 if (hist2 < -0x8000) hist2 = -0x8000;
                 else if (hist2 > 0x7FFF) hist2 = 0x7FFF;
             }
-            hist4 = ((arg6 * hist3 + arg7 * hist4) >> 12) + (b2 >> 4) * x2;
+            hi2 = (s8) b2 >> 4;
+            hist4 = ((arg6 * hist3 + arg7 * hist4) >> 12) + hi2 * x2;
             if ((u32)(hist4 + 0x8000) > 0xFFFF) {
                 if (hist4 < -0x8000) hist4 = -0x8000;
                 else if (hist4 > 0x7FFF) hist4 = 0x7FFF;
             }
             outA[0] = hist2;
-            outB[0] = hist4;
             lo1 = lbl_803CC5B8[b1 & 0xF];
+            outB[0] = hist4;
             lo2 = lbl_803CC5B8[b2 & 0xF];
             hist1 = ((arg6 * hist2 + arg7 * hist1) >> 12) + lo1 * x1;
             if ((u32)(hist1 + 0x8000) > 0xFFFF) {
@@ -10191,6 +10193,7 @@ void fn_8023D33C(void) {
 }
 
 #pragma global_optimizer on
+#pragma opt_propagation off
 void fn_8023D360(void *arg0, void *arg1, M2C_UNK arg2) {
 extern s32 lbl_80454E30[];
 extern const u8 lbl_803CC7D0[];
@@ -44140,7 +44143,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  u16 b,a;
  s32 hash=0;
  s32 n=strlen(arg0);
- s32 j,i,k;
+ s32 k,j,i;
  u32 v;
  u8 hi,lo,mid;
  for(i=0;i<n;i++) {
