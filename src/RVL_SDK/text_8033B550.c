@@ -9148,7 +9148,7 @@ u8 *dst;
 s32 offset;
 u8 color, old;
 s32 pixel;
-s32 sourceOffset;
+u32 sourceOffset;
 s32 mask;
 sx=xbase+x; dx=arg2+x;
 dst=(u8*)(destRow+(dx/8)*32+destY);
@@ -13731,6 +13731,7 @@ s32 fn_80359300(void) {
 
 u32 fn_80359390(void) {
 #pragma dont_inline on
+#pragma peephole off
  extern u32 Type_80435838[4];
  extern s64 TypeTime_804F7380[4];
  u64 __OSGetSystemTime(void);
@@ -13765,6 +13766,7 @@ u32 fn_80359390(void) {
  Si_80435820[0]=-1;
  }
  return status;
+#pragma peephole reset
 #pragma dont_inline reset
 }
 
@@ -15803,15 +15805,3 @@ return NULL;
 #pragma opt_common_subs reset
 extern char lbl_80435558[17];
 extern u8 lbl_804E8080[128];
-static inline s32 EffectivePriorityA0(void *thread) {
-    s32 priority;
-    void *mutex, *owner;
-    priority = M2C_FIELD(thread, s32 *, 0x2D4);
-    for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
-        owner = M2C_FIELD(mutex, void **, 0);
-        if (owner && M2C_FIELD(owner, s32 *, 0x2D0) < priority) {
-            priority = M2C_FIELD(owner, s32 *, 0x2D0);
-        }
-    }
-    return priority;
-}
