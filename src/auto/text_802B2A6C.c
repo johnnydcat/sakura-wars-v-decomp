@@ -1,6 +1,9 @@
 /* Functions from 0x802B2A6C to 0x802B2E50, found by decomp-toolkit. */
 #include "common.h"
 
+void pad_03_802B2A6C_text(void) {
+}
+
 void *fn_802B2A70(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -64,13 +67,14 @@ void *fn_802B2B90(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma push
+#pragma peephole off
 void fn_802B2BF0(void *arg0) {
-    M2C_UNK fn_802B2700(void *);
-    fn_802B2700(arg0);
-    *(u8 *) ((u8 *) arg0 + 0x6F) = 0;
+    M2C_UNK fn_802B2700();
+    fn_802B2700();
+    M2C_FIELD(arg0, s8 *, 0x6F) = 0;
 }
-
-#pragma use_lmw_stmw off
+#pragma pop
 s32 fn_802B2C30(void *arg0, s32 arg1, s32 arg2) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
