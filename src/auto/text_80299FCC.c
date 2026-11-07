@@ -3261,23 +3261,18 @@ void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
 }
 
 s32 fn_8029FAE0(void *arg0) {
-    M2C_UNK fn_802A7F50(void *, void *);
-    s32 fn_802A7B20();
-    M2C_UNK fn_803519D0(s32);
-    M2C_UNK fn_80351AB0(s32);
-    void *temp_r30;
-    u32 var_r31;
-
-    temp_r30 = arg0;
-    fn_803519D0(fn_802A7B20() + 0x354);
-    var_r31 = (s32) temp_r30;
-    if (temp_r30 != NULL) {
-        var_r31 = (s32) ((char *) temp_r30 + 0xC0);
-        fn_802A7F50((void *) fn_802A7B20(), (void *) var_r31);
-        M2C_FIELD(temp_r30, u8 *, 0xCD) = 1;
-        fn_80351AB0(fn_802A7B20() + 0x354);
-    }
-    return 1;
+M2C_UNK fn_802A7F50(void *,void *);
+s32 fn_802A7B20();
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
+void *p;
+fn_803519D0(fn_802A7B20()+0x354);
+p=arg0;
+if(arg0!=NULL) p=(char*)arg0+0xC0;
+fn_802A7F50((void*)fn_802A7B20(),p);
+M2C_FIELD(arg0,u8*,0xCD)=1;
+fn_80351AB0(fn_802A7B20()+0x354);
+return 1;
 }
 
 #pragma cplusplus on
