@@ -97,7 +97,7 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void fn_80358F10(void *);
 
-extern f32 lbl_804AA400[4];
+extern f32 lbl_804AA400[5][4];
 extern f32 lbl_804AA410[4];
 extern f32 lbl_804AA420[4];
 extern f32 lbl_804AA430[4];
