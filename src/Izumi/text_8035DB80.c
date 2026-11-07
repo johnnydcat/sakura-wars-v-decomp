@@ -1362,17 +1362,25 @@ void fn_8035E0C8(const void *arg0) {
 #pragma push
 #pragma dont_inline on
 void fn_8035E150(void *arg0) {
- extern const s32 lbl_803D8758[],lbl_803D8768[];
- void fn_80392710(s32); void fn_80392750(s32); void fn_803927B0(s32);
- u32 mode; u32 bits;
- fn_80392710(lbl_803D8758[M2C_FIELD(arg0,u8 *,0x4D)&7]);
- bits=M2C_FIELD(arg0,u8 *,0x4D);
- mode=(bits>>3)&7;
- if(!(mode & 4)) {
- if(4 <= mode) mode=3;
- fn_80392750(lbl_803D8768[mode]);
- } else fn_803927B0(0);
- fn_8035E0C8(arg0);
+    extern const s32 lbl_803D8758[];
+    extern const s32 lbl_803D8768[];
+    void fn_80392710(s32);
+    void fn_80392750(s32);
+    void fn_803927B0(s32);
+    u32 mode;
+
+    fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
+    mode = (M2C_FIELD(arg0, u8 *, 0x4D) >> 3) & 7;
+    if (!(mode & 4)) {
+        u32 idx = mode;
+        if (idx >= 4) {
+            idx = 3;
+        }
+        fn_80392750(lbl_803D8768[idx]);
+    } else {
+        fn_803927B0(0);
+    }
+    fn_8035E0C8(arg0);
 }
 
 #pragma scheduling on
@@ -5390,6 +5398,7 @@ s32 fn_80365220(s32 arg0, s32 arg1) {
 }
 
 #pragma dont_inline reset
+#pragma function_align 4
 u8 *fn_80365348(u8 *arg0, u32 arg1) {
     u8 *base = M2C_FIELD(arg0, u8 **, 0xDAC);
     u8 *ret;
@@ -5415,6 +5424,7 @@ u8 *fn_80365348(u8 *arg0, u32 arg1) {
     }
     return ret;
 }
+#pragma function_align reset
 
 u8 fn_803653D4(void *arg0, u32 arg1) {
     s32 fn_80365460(void *);
