@@ -1,6 +1,5 @@
 /* Functions from 0x8008F6C4 to 0x800924D8, found by decomp-toolkit. */
 #include "common.h"
-static inline u8 IterChar8F8D0(const void *it) { return M2C_FIELD(it, u8 *, 0xC); }
 void *fn_803AF448(void *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
@@ -222,6 +221,30 @@ void fn_8008F73C(s32 *arg0, const Variant *arg1) {
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
 void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     typedef struct {
         void *vtable;
@@ -267,7 +290,7 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     const char *s;
     void *obj;
     s32 count;
-    s32 c;
+    register s32 c;
     void **tmp2obj, **tmp1obj;
     const char *ch;
     s32 zero=0;
@@ -399,6 +422,18 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
 #undef APPEND_CH
 #undef RELEASE
 }
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 #pragma use_lmw_stmw reset
