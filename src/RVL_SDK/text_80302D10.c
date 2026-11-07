@@ -3850,13 +3850,13 @@ void fn_803091B0(void) {
 }
 
 void __DVDClearWaitingQueue(void) {
- extern DVDQueue WaitingQueue_804E5EB0[4];
- DVDQueue *q = WaitingQueue_804E5EB0;
- s32 i;
- for(i=0;i<4;i++,q++) {
- q->next=q;
- q->prev=q;
- }
+    extern DVDQueue WaitingQueue_804E5EB0[4];
+    u32 i;
+
+    for (i = 0; i < 4; i++) {
+        WaitingQueue_804E5EB0[i].next = &WaitingQueue_804E5EB0[i];
+        WaitingQueue_804E5EB0[i].prev = &WaitingQueue_804E5EB0[i];
+    }
 }
 
 s32 fn_80309200(s32 arg0, DVDQueue *arg1) {
@@ -11554,7 +11554,6 @@ void fn_80317280(s32 arg0, s32 arg1) {
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
 void fn_803172C0(u32 arg0) {
     extern void *__GXData;
     volatile u8 *fifo = (volatile u8 *)0xCC008000;
@@ -11566,7 +11565,6 @@ void fn_803172C0(u32 arg0) {
     *(volatile u32 *)fifo = arg0;
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
-#pragma global_optimizer reset
 void fn_803172F0(s32 arg0) {
     extern void *__GXData;
     volatile u32 *pipe = (volatile u32 *) 0xCC008000;
