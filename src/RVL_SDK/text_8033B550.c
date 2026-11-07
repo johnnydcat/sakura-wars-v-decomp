@@ -595,6 +595,29 @@ typedef struct SeqTrack {
 } SeqTrack;
 extern s32 IpcFdArray_804E8100[];
 extern u32 IpcReqPtrArray_804E8180[];
+static inline s32 IosAllocRequest(void **rp, s32 cmd, s32 fd) {
+    void *iosAllocAligned(s32, u32, u32);
+    extern s32 hid_8056F814;
+    s32 result = 0;
+    void *r;
+
+    if (rp == NULL) {
+        result = -4;
+    } else {
+        r = iosAllocAligned(hid_8056F814, 64, 32);
+        *rp = r;
+        if (r == NULL) {
+            result = -22;
+        } else {
+            M2C_FIELD(r, s32 *, 0x20) = 0;
+            M2C_FIELD(*rp, s32 *, 0x24) = 0;
+            M2C_FIELD(*rp, s32 *, 0x28) = 0;
+            M2C_FIELD(r, s32 *, 0) = cmd;
+            M2C_FIELD(r, s32 *, 8) = fd;
+        }
+    }
+    return result;
+}
 static inline void AddReqInfo(u32 req, s32 fd) {
     s32 i;
 
@@ -1760,7 +1783,7 @@ OSInitThreadQueue(lbl_8057063C+0x2C);
 DCFlushRange(r,32);
 level=OSDisableInterrupts();
 result=0;
-if(__responses_804E7FC0[1]<__responses_804E7FC0[0]) full=__responses_804E7FC0[1]-__responses_804E7FC0[0];
+if(__responses_804E7FC0[1]<__responses_804E7FC0[0]) full=-__responses_804E7FC0[0]+__responses_804E7FC0[1];
 else full=__responses_804E7FC0[1]-__responses_804E7FC0[0]>=16;
 if(full) result=-8;
 else {
@@ -1772,7 +1795,7 @@ IPCiProfQueueReq((u32)r,M2C_FIELD(r,s32*,8));
 if(result) OSRestoreInterrupts(level);
 else {
 if(__mailboxAck_8056F810>0) {
-if(__responses_804E7FC0[1]<__responses_804E7FC0[0]) empty=__responses_804E7FC0[1]-__responses_804E7FC0[0];
+if(__responses_804E7FC0[1]<__responses_804E7FC0[0]) empty=-__responses_804E7FC0[0]+__responses_804E7FC0[1];
 else empty=__responses_804E7FC0[0]==__responses_804E7FC0[1];
 if(!empty) {
 next=(u8*)__responses_804E7FC0[4+__responses_804E7FC0[2]];
@@ -10978,7 +11001,7 @@ s32 fn_803540A0(void *arg0) {
     extern volatile s32 RunQueueBits_80570780;
     extern volatile s32 RunQueueHint_8057077C;
     extern u8 lbl_804EE670[256];
-    s32 enabled, orig, priority, effective;
+    s32 enabled, orig, priority, effective, state;
     void *queue, *next, *prev, *p, *owner, *before;
 
     enabled = OSDisableInterrupts();
@@ -10987,7 +11010,9 @@ s32 fn_803540A0(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x2CC) < 0) {
         M2C_FIELD(arg0, s32 *, 0x2CC) = 0;
     } else if (M2C_FIELD(arg0, s32 *, 0x2CC) == 0) {
-        if (M2C_FIELD(arg0, u16 *, 0x2C8) == 1) {
+        state = M2C_FIELD(arg0, u16 *, 0x2C8);
+        switch (state) {
+        case 1:
             priority = M2C_FIELD(arg0, s32 *, 0x2D4);
             for (p = M2C_FIELD(arg0, void **, 0x2F4); p; p = M2C_FIELD(p, void **, 0x10)) {
                 owner = M2C_FIELD(p, void **, 0);
@@ -11006,7 +11031,8 @@ s32 fn_803540A0(void *arg0) {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = arg0;
             RunQueueBits_80570780 |= 1 << (31 - M2C_FIELD(arg0, s32 *, 0x2D0));
             RunQueueHint_8057077C = 1;
-        } else if (M2C_FIELD(arg0, u16 *, 0x2C8) == 4) {
+            break;
+        case 4:
             next = M2C_FIELD(arg0, void **, 0x2E0);
             before = M2C_FIELD(arg0, void **, 0x2E4);
             if (!next) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = before;
@@ -11057,6 +11083,7 @@ s32 fn_803540A0(void *arg0) {
                     owner = fn_803535C0(owner, effective);
                 } while (owner);
             }
+            break;
         }
     }
     if (RunQueueHint_8057077C != 0) SelectThread(0);
@@ -13702,12 +13729,13 @@ u32 fn_80359390(void) {
 #pragma dont_inline on
  extern u32 Type_80435838[4];
  extern s64 TypeTime_804F7380[4];
+ u64 __OSGetSystemTime(void);
  u32 status, i, words, bytes, value, j;
  u8 *dest;
  status=*(volatile u32*)0xCD006438;
  *(volatile u32*)0xCD006434=(*(volatile u32*)0xCD006434|0x80000000)&~1;
  if(Si_80435820[0]!=-1) {
- lbl_804F7360[Si_80435820[0]]=__OSGetSystemTime();
+ lbl_804F7360[Si_80435820[0]]=((u64 (*)(void))__OSGetSystemTime)();
  dest=(u8*)Si_80435820[3];
  words=(u32)Si_80435820[2]>>2;
  for(i=0;i<words;i++) {
@@ -13725,7 +13753,7 @@ u32 fn_80359390(void) {
  Type_80435838[Si_80435820[0]]=8;
  if(!status) status=4;
  }else {
- TypeTime_804F7380[Si_80435820[0]]=__OSGetSystemTime();
+ TypeTime_804F7380[Si_80435820[0]]=((u64 (*)(void))__OSGetSystemTime)();
  status=0;
  }
  Si_80435820[0]=-1;
