@@ -423,28 +423,9 @@ s32 fn_802AC360(void *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_802B1890(void *, void **);
 extern "C" M2C_UNK OSSleepThread(void *);
-static inline void Sched_cancelIn(void *list, VJob *target) {
-    ListNode *end = (ListNode *) ((u8 *) list + 4);
-    ListNode *it;
-    ListNode *cur;
-    VJob *job;
-    void *sp8;
-
-    for (it = end->next; it != end;) {
-        cur = it;
-        it = it->next;
-        job = (VJob *) ((u8 *) cur - 4);
-        if (job == target) {
-            sp8 = cur;
-            fn_802B1890(list, &sp8);
-            job->unkC = 0;
-            job->slot2();
-            return;
-        }
-    }
-}
 #pragma push
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
     typedef struct {
         u32 count;
@@ -458,9 +439,14 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
         u8 unk2C[8];
         u8 unk34[8];
     } Self;
-    s32 level;
-    s32 i;
     Self *self = (Self *) arg0;
+    void *sp8;
+    s32 level;
+    VJob *job;
+    s32 i;
+    ListNode *it;
+    ListNode *cur;
+    JobList *list;
 
     level = OSDisableInterrupts();
     if (arg1 == self->current) {
@@ -470,7 +456,19 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
         }
     } else {
         for (i = 0; i < 3; i++) {
-            Sched_cancelIn(&self->lists[i], arg1);
+            list = &self->lists[i];
+            for (it = list->head.next; it != &list->head;) {
+                cur = it;
+                it = it->next;
+                job = (VJob *) ((u8 *) cur - 4);
+                if (job == arg1) {
+                    sp8 = cur;
+                    fn_802B1890(list, &sp8);
+                    job->unkC = 0;
+                    job->slot2();
+                    break;
+                }
+            }
         }
     }
     OSRestoreInterrupts(level);
