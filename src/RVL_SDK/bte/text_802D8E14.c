@@ -2472,6 +2472,7 @@ fn_802D9560(&packet);
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
+#pragma opt_common_subs off
 void fn_802DD714(u8 *arg0, u8 *arg1) {
     void fn_802D8E14(void *, void *);
     void fn_802D8FDC(s32, s32, s32);
@@ -12333,7 +12334,7 @@ void fn_802F8004(u32 arg0) {
 }
 
 #pragma global_optimizer on
-void fn_802F809C(s32 arg0,s32 arg1,BtePacket *arg2) {
+void fn_802F809C(s32 arg0,u8 arg1,BtePacket *arg2) {
 void *fn_802F88B0(s32,u32);void fn_802F8A64(void*,s32,u32);void fn_802FB778(s32,s32,s32);
 M2C_UNK fn_802D5CB0(s32);M2C_UNK fn_802D60E0(void*,void*);
 extern u8 lbl_8041EE60[],lbl_8041EE84[];
