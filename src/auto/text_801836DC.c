@@ -5,8 +5,7 @@ static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((cons
 typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC, unk4E0; f32 value; } ActorTailAC8C0;
 
 #include "ActorSpawnVt.h"
-typedef void Fn8018609CRet;
-Fn8018609CRet fn_8018609C(s32);
+void fn_8018609C(s32);
 s32 fn_801CD344(s32, s32);
 void *fn_801CC8E8(void *, void *, const char *, s32);
 s32 fn_800116AC(void);
@@ -2444,7 +2443,7 @@ s32 fn_80185FC4(void *arg0, s32 arg1) {
 }
 
 #pragma scheduling 750
-Fn8018609CRet fn_8018609C(s32 arg0) {
+void fn_8018609C(s32 arg0) {
  void fn_801867F0(void*);
  M2C_UNK fn_8000D82C(void*);
  M2C_UNK fn_8000D810(void*);
@@ -4060,9 +4059,9 @@ if(zero) fn_801B417C(M2C_FIELD(arg0,void**,0x4C),0x29CC);
 
 #pragma cplusplus reset
 
-#pragma dont_inline on
+#pragma opt_tail_calls off
 void fn_801892E8(s32 arg0) { fn_801BE33C(arg0); }
-#pragma dont_inline reset
+#pragma opt_tail_calls reset
 void *fn_80189314(void *arg0) {
 fn_801BE340(arg0);
 return arg0;
@@ -11325,11 +11324,10 @@ if(M2C_FIELD(arg0,s32*,0x94))fn_801757AC(M2C_FIELD(arg0,s32*,0x94));
 fn_8018609C(M2C_FIELD(arg0,s32*,0x80));
 if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
-u32 value;
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
-if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
+s32 value=M2C_FIELD(lbl_8056FF68,s32*,(id+0xB0)*4);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -17849,7 +17847,7 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
     return 1;
 }
 
-void *fn_801A8EBC(register void *arg0) {
+void *fn_801A8EBC(void *arg0) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
     s32 fn_80169A2C(s32, s32, s32);
@@ -17858,8 +17856,8 @@ void *fn_801A8EBC(register void *arg0) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    register void *player;
-    register s32 enabled;
+    void *player;
+    s32 enabled;
     s32 type;
     u32 group;
     s32 st;
@@ -17890,10 +17888,12 @@ void *fn_801A8EBC(register void *arg0) {
     if (Actor_CanPair(arg0, player) == 0) return NULL;
     found = NULL;
     {
-        u32 n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
-        void **list = (void **)((char *)lbl_8056FFBC + 0x228);
+        void **list;
+        u32 n;
         u32 i;
         void *e;
+        n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
+        list = (void **)((char *)lbl_8056FFBC + 0x228);
         if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
             for (i = 0; i < n; i++, list++) {
                 e = *list;
@@ -28059,8 +28059,8 @@ s32 fn_801BD9DC(void *arg0, u8 *arg1) {
     M2C_FIELD(arg1, s32 *, 0x4C) = M2C_FIELD(arg0, s32 *, 0xF8);
     M2C_FIELD(arg1, s32 *, 0x50) = M2C_FIELD(arg0, s32 *, 0xFC);
     M2C_FIELD(arg1, s32 *, 0x54) = M2C_FIELD(arg0, s32 *, 0x100);
-    size = 0x10C;
     M2C_FIELD(arg1, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x104);
+    size = 0x10C;
     M2C_FIELD(arg1, s32 *, 0x5C) = M2C_FIELD(arg0, s32 *, 0x108);
     M2C_FIELD(arg1, f32 *, 0x60) = M2C_FIELD(arg0, f32 *, 0x11C);
     M2C_FIELD(arg1, f32 *, 0x64) = M2C_FIELD(arg0, f32 *, 0x120);
