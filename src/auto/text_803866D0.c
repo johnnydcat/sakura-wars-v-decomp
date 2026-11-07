@@ -11042,16 +11042,17 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 #pragma opt_common_subs off
 void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
-    s32 v = arg1 != 0;
 
-    lbl_8056E020[arg0 + 1] = v;
+    lbl_8056E020[arg0 + 1] = arg1 != 0;
 }
 #pragma opt_common_subs reset
+#pragma global_optimizer off
 void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(lbl_8056E020, s32 *, 4) = arg0 != 0;
-    M2C_FIELD(lbl_8056E020, s32 *, 8) = arg1 != 0;
-    M2C_FIELD(lbl_8056E020, s32 *, 0xC) = arg2 != 0;
+ M2C_FIELD(lbl_8056E020,s32*,4)=arg0!=0;
+ M2C_FIELD(lbl_8056E020,s32*,8)=arg1!=0;
+ M2C_FIELD(lbl_8056E020,s32*,12)=arg2!=0;
 }
+#pragma global_optimizer reset
 
 void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 lbl_8056E020[];
@@ -16450,16 +16451,12 @@ s32 fn_803A8CBC(void *arg0) {
 }
 
 void *fn_803A8CD8(void *arg0, const void *arg1) {
+typedef struct { s32 a, b, c; } T12;
 u16 spA; u16 sp8;
-u32 z; u32 y; u32 x; u32 b;
+u32 b;
 spA=M2C_FIELD(arg1,const u16 *,0);
-x=M2C_FIELD(arg1,const s32 *,4);
-y=M2C_FIELD(arg1,const s32 *,8);
-z=M2C_FIELD(arg1,const s32 *,12);
+*(T12 *)((u8 *)arg0 + 4) = *(const T12 *)((const u8 *)arg1 + 4);
 b=M2C_FIELD(arg1,const u16 *,2);
-M2C_FIELD(arg0,s32 *,12)=z;
-M2C_FIELD(arg0,s32 *,8)=y;
-M2C_FIELD(arg0,s32 *,4)=x;
 M2C_FIELD(arg0,s16 *,0)=__lhbrx(&spA,0);
 sp8=b;
 M2C_FIELD(arg0,s16 *,2)=__lhbrx(&sp8,0);
