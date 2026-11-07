@@ -87,6 +87,12 @@ static inline void SetHBMPointerPosition(HBMPointerPosition *p, f32 y, f32 x) { 
 extern f32 lbl_803D83A0[6];
 extern f32 lbl_803D83D8[12];
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
+typedef struct HBMChannelState {
+    u8 active[8];
+    u8 alarm1[4][0x30];
+    u8 alarm2[4][0x30];
+    void *objects[4];
+} HBMChannelState;
 #pragma cplusplus on
 struct HBMDrawable {
 virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
