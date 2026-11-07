@@ -7,6 +7,14 @@ static inline void SetGradientColor(f32 *out, f32 a, f32 r, f32 g, f32 b) { out[
 typedef struct { f32 x,y,z,u,v; u32 color; } GradientVertex;
 static inline void SetGradientVertex(GradientVertex *v, f32 x, f32 y, f32 z, f32 u, f32 t, u32 color) { v->x=x;v->y=y;v->z=z;v->u=u;v->v=t;v->color=color; }
 
+#pragma push
+#pragma always_inline on
+static inline void call803B1B38(void *p, s32 off) {
+    void fn_803B1B38();
+    fn_803B1B38((u8 *) p + *(s32 *) ((u8 *) p + off) - 0x18);
+}
+#pragma pop
+
 
 typedef struct StreamEntry {
     s32 kind;
@@ -834,29 +842,53 @@ extern "C" void fn_803B0B20(void *arg0) {
 }
 #pragma cplusplus off
 
+#pragma push
+#pragma dont_inline on
+#pragma optimization_level 1
+#pragma scheduling off
 void fn_803B0B70(void *arg0) {
-char *__repair_addr;
-
-    void fn_803B0B20(void *);
-__repair_addr = (char *)(0x160 + (u8 *) arg0);
-
-
-    fn_803B0B20((u8 *) arg0 + *(s32 *) (__repair_addr) - 0x50);
+ void fn_803B0B20(void *);
+ u32 offset=0x160;
+ u8 *base=(u8*)arg0;
+ fn_803B0B20(base+*(s32*)(base+offset)-0x50);
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
+#pragma push
+#pragma dont_inline on
+#pragma optimization_level 1
 void fn_803B0B84(void *arg0) {
-    u32 off = 0x160;
-    M2C_UNK fn_803B034C(void *);
-    fn_803B034C((void *)((u8 *)arg0 + M2C_FIELD(arg0, u32 *, off) - 0x50));
+ M2C_UNK fn_803B034C(void *);
+ u8 *base=(u8*)arg0;
+ s32 offset=0x160;
+ base+=*(s32*)(base+offset);
+ base-=0x50;
+ fn_803B034C(base);
 }
+#pragma pop
 
+#pragma push
+#pragma dont_inline on
+#pragma optimization_level 0
 void fn_803B0B98(void *arg0) {
-    s32 fn_803B09DC(void *);
-    s32 off = 0x160;
-    fn_803B09DC((u8 *)arg0 + M2C_FIELD(arg0, s32 *, off) - 0x50);
+ s32 fn_803B09DC(void *);
+ u32 offset=0x160;
+ u8 *base=(u8*)arg0;
+ fn_803B09DC(base+*(s32*)(base+offset)-0x50);
 }
+#pragma pop
+
+#pragma push
+#pragma dont_inline on
+#pragma optimization_level 1
+void fn_803B0BAC(void *arg0, s32 arg1) {
+    u32 offset = 0x160;
+    u8 *base = (u8 *)arg0;
+    fn_803B01F0((struct VInit *)(base + *(s32 *)(base + offset) - 0x50), arg1);
+}
+#pragma pop
 
 #pragma pop
 void *fn_803B0BC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -915,16 +947,19 @@ void *fn_803B0CB4(void *arg0, s32 arg1) {
 }
 #pragma dont_inline off
 
+#pragma push
+#pragma dont_inline on
 void fn_803B0D68(void *arg0) {
     void fn_803B0B20(void *);
-
     fn_803B0B20((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x68);
 }
+#pragma pop
 
 void fn_803B0D7C(void *arg0) {
     void fn_803B1B38();
+    register s32 off = 0x160;
 
-    fn_803B1B38((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x18);
+    fn_803B1B38((u8 *) arg0 + *(s32 *) ((u8 *) arg0 + off) - 0x18);
 }
 
 void fn_803B0DF4(void *arg0, s32 arg1) {
