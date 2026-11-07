@@ -2975,11 +2975,6 @@ out[3]=out[3]<box[3]?box[3]:out[3];
 }
 
 #pragma fp_contract off
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 FinishLineMeasure34660(void *copy, f32 *r) { f32 result=r[2]-r[0]; fn_8032F9B0(copy,0); return result; }
-#pragma pop
 #pragma fp_contract off
 f32 fn_80334660(Obj80333770 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
@@ -2997,8 +2992,9 @@ f32 fn_80334660(Obj80333770 *arg0, s32 arg1, s32 arg2) {
     f32 curGlyph;
     f32 r[4];
     f32 r2[4];
-    f32 x, y, cur, t, dy, ret, base;
     f32 offset;
+    f32 t, cur, x, y, dy, ret, base;
+
     s32 res, flag;
     u32 m;
     x = fn_80330A70(arg0);
@@ -3051,9 +3047,9 @@ f32 fn_80334660(Obj80333770 *arg0, s32 arg1, s32 arg2) {
                     obj.unk58 = arg0->unk58; obj.unk5C = arg0->unk5C;
                     fn_80330A20(&obj, lbl_803D8520[0], lbl_803D8520[0]);
                     fn_80334160(&obj, r, (u8 *)flag, arg2 - (flag - arg1));
-                    cur = r[2] - r[0];
+                    t = r[2] - r[0];
                     fn_8032F9B0(&obj, 0);
-                    offset=ret-cur;
+                    offset=ret-t;
                     offset*=lbl_803D8530[0];
                     fn_80330A30(arg0, M2C_FIELD(&ctx, f32 *, 8) + offset);
                 } else if (m == 2) {
@@ -3748,19 +3744,20 @@ f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
     Ctx3BF0 ctx;
     CharIter it;
     CharReadFn fn;
+    u16 c;
     FontObj80336 *font;
     f64 v80;
     f32 r[4];
     f32 r2[4];
     f32 x, y;
-    f32 zero, dy, ret, base, half, t, cur, w;
+    f32 zero, dy, ret, base, t, cur, w, half;
     s32 res, flag, p;
     u32 m;
-    u16 c;
 
     x = fn_80330A70(arg0);
     v80 = fn_80330A80(arg0);
-    base = y = v80;
+    y = v80;
+    base = v80;
     flag = 0;
     ret = fn_80337610(arg0, &x, &y, arg1, arg2);
     fn_80330A70(arg0);
@@ -3812,7 +3809,7 @@ f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
                     fn_80336B20(&obj, r, p, arg2 - (p - arg1) / 2);
                     t = r[2] - r[0];
                     fn_8032F9B0(&obj, 0);
-                    w = (ret - t) * half;
+                    w = half * (ret - t);
                     fn_80330A30(arg0, M2C_FIELD(&ctx, f32 *, 8) + w);
                 } else if (m == 2) {
                     r2[0] = zero;
@@ -3863,13 +3860,14 @@ f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
             flag = 1;
             font = (FontObj80336 *) fn_8032FA00(arg0);
             t = fn_80330690(arg0);
-            fn_80330A60(arg0, (f32) -font->s5() * t);
+            fn_80330A60(arg0, t * (f32) -font->s5());
             fn_803308E0(arg0, c);
             fn_80330A40(arg0, cur);
         }
         c = (it.*it.read)();
     }
-    if ((arg0->unk58 & 0x300) == 0x100 || (arg0->unk58 & 0x300) == 0x200) {
+    m = arg0->unk58 & 0x300;
+    if (m == 0x100 || m == 0x200) {
         fn_80330A40(arg0, base);
     } else {
         fn_80330A60(arg0, dy);
