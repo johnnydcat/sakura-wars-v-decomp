@@ -13215,15 +13215,15 @@ void fn_800BCF58(void *arg0) {
 #pragma dont_inline on
 #pragma opt_common_subs off
 M2C_UNK fn_800BCF68(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x4000) {
-        M2C_FIELD(arg0, s32 *, 4) = __rlwinm(M2C_FIELD(arg0, s32 *, 4), 0, 18, 16);
-        fn_800BDB70();
-    }
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
-        void *p = M2C_FIELD(arg0, void **, 0x108);
-        M2C_FIELD(arg0, s32 *, 4) = __rlwinm(M2C_FIELD(arg0, s32 *, 4), 0, 19, 17);
-        fn_800B9C4C(p);
-    }
+if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x4000) {
+M2C_FIELD(arg0, s32 *, 4) &= ~0x4000;
+fn_800BDB70();
+}
+if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x2000) {
+void *p = M2C_FIELD(arg0, void **, 0x108);
+M2C_FIELD(arg0, s32 *, 4) &= ~0x2000;
+fn_800B9C4C(p);
+}
 }
 #pragma pop
 
@@ -13931,18 +13931,25 @@ void *fn_800BE374(void *arg0, u32 arg1, s32 arg2) {
     return NULL;
 }
 
-void *fn_800BE474(void *arg0,u32 arg1) {
-u32 x; u32 *p; u32 off;
-x=M2C_FIELD(arg0,u32*,0x10);
-if(arg1>=(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000)))) return NULL;
-x=M2C_FIELD(arg0,u32*,0x14);
-p=(u32*)((u8*)arg0+(((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000))));
-x=p[arg1];
-off=x<<24;
-off=__rlwimi(off,x,8,8,15);
-off=__rlwimi(off,x,24,16,23);
-off=__rlwimi(off,x,8,24,31);
-return off ? (u8*)arg0+off : NULL;
+void *fn_800BE474(void *arg0, u32 arg1) {
+    u32 x;
+    u32 *p;
+
+    x = M2C_FIELD(arg0, u32 *, 0x10);
+    if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
+        return NULL;
+    }
+    x = M2C_FIELD(arg0, u32 *, 0x14);
+    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    x = p[arg1];
+    arg1 = x << 24;
+    arg1 = __rlwimi(arg1, x, 8, 8, 15);
+    arg1 = __rlwimi(arg1, x, 24, 16, 23);
+    arg1 = __rlwimi(arg1, x, 8, 24, 31);
+    if (arg1 != 0) {
+        return (u8 *) arg0 + arg1;
+    }
+    return NULL;
 }
 
 u32 fn_800BE4E4(void *arg0, u32 arg1) {
