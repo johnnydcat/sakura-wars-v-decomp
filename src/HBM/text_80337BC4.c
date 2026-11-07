@@ -1,8 +1,6 @@
 /* Functions from 0x80337BC4 to 0x8033B550 (Home Button Menu), found by decomp-toolkit. */
 #include "common.h"
 typedef union MidiDoubleBits { f64 value; struct { u32 hi,lo; } words; } MidiDoubleBits;
-static inline f64 MidiUnsignedValue(u32 value,const u8 *pool) { MidiDoubleBits bits;bits.words.hi=0x43300000;bits.words.lo=value;return bits.value-M2C_FIELD(pool,const f64*,0x10); }
-static inline f64 MidiSignedValue(s32 value,const u8 *pool) { MidiDoubleBits bits;bits.words.hi=0x43300000;bits.words.lo=(u32)value^0x80000000;return bits.value-M2C_FIELD(pool,const f64*,0x18); }
 extern const u8 lbl_803D8538[32];
 extern f32 lbl_80426128[128];
 #pragma push
