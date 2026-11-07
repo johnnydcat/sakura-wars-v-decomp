@@ -7341,6 +7341,11 @@ void fn_8019252C(void *arg0) {
     }
 }
 
+void fn_801925DC(void *arg0) {
+ fn_801BE33C(arg0);
+ if (arg0) return;
+}
+
 #pragma push
 #pragma cplusplus reset
 #pragma global_optimizer off
@@ -14451,7 +14456,7 @@ void fn_801A1880(s32 arg0) {
         fn_801A0DC8(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *) &lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0);
     }
 }
-#pragma function_align 4
+#pragma peephole on
 #pragma opt_common_subs off
 s32 fn_801A18C8(s32 arg0) {
 s32 fn_801A0F20(void *, s32);
@@ -14464,7 +14469,7 @@ if(mgr) a=M2C_FIELD(lbl_8056FF88,void **,0x9C); else a=NULL;
 return fn_801A0F20(M2C_FIELD(a,void **,0x48),arg0);
 }
 #pragma opt_common_subs reset
-#pragma function_align reset
+#pragma peephole reset
 void fn_801A1914(void) {
 
 }
