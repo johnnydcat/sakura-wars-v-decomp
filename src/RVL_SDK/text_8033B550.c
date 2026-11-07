@@ -8805,7 +8805,7 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     while ((s32)(fn_802BC670() - retrace) < 1) {
     }
     start = OSGetTime();
-    while (fn_80351DD0(0, 0) == 0 && (s64)(OSGetTime() - start) < (*(u32 *)0x800000F8 / 4 / 1000) * 1000) {
+    while (fn_80351DD0(0, 0) == 0 && (s64)((OSGetTime)() - start) < (*(u32 *)0x800000F8 / 4 / 1000) * 1000) {
     }
     OSDisableInterrupts();
     fn_80351DD0(1, 0);
@@ -12670,8 +12670,8 @@ void fn_80357050(s32 arg0) {
 #pragma pop
 
 #pragma push
-#pragma optimization_level 0
-#pragma optimize off
+#pragma inline off
+#pragma opt_tail_call off
 void __init_user(void) { void __init_cpp(void); __init_cpp(); }
 #pragma pop
 void __init_cpp(void) {
