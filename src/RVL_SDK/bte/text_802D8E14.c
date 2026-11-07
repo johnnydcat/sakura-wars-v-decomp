@@ -208,16 +208,6 @@ static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
     p->offset = offset;
 }
-#pragma push
-#pragma dont_inline off
-static inline void BteInitCommandED2AC(BteCommandPacket *p, u16 len, u16 offset, u8 d0, u8 d1, u8 d2) {
-    p->length = len;
-    p->offset = offset;
-    p->opcodeLow = d0;
-    p->opcodeHigh = d1;
-    p->parameterLength = d2;
-}
-#pragma pop
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
@@ -8041,6 +8031,8 @@ u8 fn_802EC2E8(u16 arg0) {
  return 1;
 }
 #pragma pop
+#pragma push
+#pragma optimization_level 3
 u8 fn_802EC364(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
@@ -8056,6 +8048,7 @@ u8 fn_802EC364(u16 arg0) {
  fn_802E96E8(p);
  return 1;
 }
+#pragma pop
 #pragma dont_inline reset
 s32 fn_802EC3E0(u32 a) {
  void *fn_802D5BC0(s32);
