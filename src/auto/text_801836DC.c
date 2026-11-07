@@ -11223,6 +11223,7 @@ void fn_8019B844(void *arg0) {
 
 #pragma push
 #pragma dont_inline on
+#pragma opt_common_subs off
 void fn_8019B858(void *arg0) {
     void fn_800E2288(void);
     M2C_UNK fn_800A6B68(void *, s32, s32);
@@ -11264,11 +11265,11 @@ void fn_8019B858(void *arg0) {
     extern void *lbl_8056FF88;
     extern void *lbl_8056FFC8;
     extern const f32 lbl_805734FC;
-    s32 value;
     Variant a, b, c, d;
     void *obj;
     s32 g;
     void *p;
+    s32 value;
     s32 n;
     s32 idx;
     u32 size;
@@ -11315,7 +11316,7 @@ void fn_8019B858(void *arg0) {
             p = M2C_FIELD(arg0, void **, 0x50);
             if (p) {
 #pragma cplusplus on
-                ((Vt10Actor *)p)->v13();
+                ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
             }
             M2C_FIELD(arg0, void **, 0x50) = 0;
@@ -11342,7 +11343,7 @@ void fn_8019B858(void *arg0) {
             p = M2C_FIELD(arg0, void **, 0x50);
             if (p) {
 #pragma cplusplus on
-                ((Vt10Actor *)p)->v13();
+                ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
             }
             M2C_FIELD(arg0, void **, 0x50) = 0;
@@ -11372,7 +11373,7 @@ void fn_8019B858(void *arg0) {
             p = M2C_FIELD(arg0, void **, 0x50);
             if (p) {
 #pragma cplusplus on
-                ((Vt10Actor *)p)->v13();
+                ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
             }
             M2C_FIELD(arg0, void **, 0x50) = 0;
@@ -11401,7 +11402,7 @@ void fn_8019B858(void *arg0) {
             p = M2C_FIELD(arg0, void **, 0x50);
             if (p) {
 #pragma cplusplus on
-                ((Vt10Actor *)p)->v13();
+                ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
             }
             M2C_FIELD(arg0, void **, 0x50) = 0;
@@ -11433,7 +11434,7 @@ void fn_8019B858(void *arg0) {
             p = M2C_FIELD(arg0, void **, 0x50);
             if (p) {
 #pragma cplusplus on
-                ((Vt10Actor *)p)->v13();
+                ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
             }
             M2C_FIELD(arg0, void **, 0x50) = 0;
@@ -11456,7 +11457,7 @@ void fn_8019B858(void *arg0) {
             p = M2C_FIELD(arg0, void **, 0x50);
             if (p) {
 #pragma cplusplus on
-                ((Vt10Actor *)p)->v13();
+                ((Vt10Actor *)p)->v0B();
 #pragma cplusplus reset
             }
             M2C_FIELD(arg0, void **, 0x50) = 0;
@@ -11472,8 +11473,8 @@ void fn_8019B858(void *arg0) {
             if (fn_800E22B8() == 8) fn_800E22A0();
             if (fn_800E22B8() != 5) break;
 #pragma cplusplus on
-            ((VtStateC0 *)((u8 *)arg0 + 0x34))->v03(0xB);
-            ((VtStateC0 *)((u8 *)arg0 + 0x34))->v03(0x13);
+            ((WrapState0 *)arg0)->obj.v01(0xB);
+            ((WrapState0 *)arg0)->obj.v01(0x13);
 #pragma cplusplus reset
             M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
             fn_800A6B68(&b, 1, 5);
@@ -11505,7 +11506,7 @@ void fn_8019B858(void *arg0) {
             }
             fn_8000ECA8(lbl_803C25B8 + 0x75, size, fn_800D97D4());
 #pragma cplusplus on
-            ((VtStateC0 *)((u8 *)arg0 + 0x34))->v03(0);
+            ((WrapState0 *)arg0)->obj.v01(0);
 #pragma cplusplus reset
             fn_801C319C((void *)M2C_FIELD(arg0, s32 *, 0x88));
             fn_801C2FA8((void *)M2C_FIELD(arg0, s32 *, 0x88), M2C_FIELD(lbl_8056FF68, s32 *, 0x1C), 0);
@@ -11525,7 +11526,7 @@ void fn_8019B858(void *arg0) {
             lbl_8056FF6C = 0;
             p = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
 #pragma cplusplus on
-            ((VtStageUnit *)p)->v18();
+            ((Vt10Actor *)p)->v16();
 #pragma cplusplus reset
             M2C_FIELD(arg0, s32 *, 0x4C)++;
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x4C)) M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
@@ -11535,11 +11536,11 @@ void fn_8019B858(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x4C)++;
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), s32 *, 0x4C) == 0) break;
 #pragma cplusplus on
-            ((VtStateC0 *)((u8 *)arg0 + 0x34))->v03(0);
+            ((WrapState0 *)arg0)->obj.v01(0);
 #pragma cplusplus reset
             fn_801C4808((void *)(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, s32 *, 0x88) : 0));
 #pragma cplusplus on
-            ((VtStateC0 *)((u8 *)arg0 + 0x34))->v03(0x1B);
+            ((WrapState0 *)arg0)->obj.v01(0x1B);
 #pragma cplusplus reset
             M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
             break;
