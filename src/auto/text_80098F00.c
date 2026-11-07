@@ -80,14 +80,6 @@ return 0;
 }
 extern u8 lbl_8056ED60[8];
 
-static inline void SetCopy8009C45C(s32 *dst, u16 e, u16 d, s32 c, s32 b, s32 a) {
-    dst[1] = a;
-    dst[2] = b;
-    dst[3] = c;
-    M2C_FIELD(dst, u16 *, 0x2BC) = d;
-    M2C_FIELD(dst, u16 *, 0x2B4) = e;
-}
-
 static inline u32 Swap32(u32 v) {
     return ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
 }
