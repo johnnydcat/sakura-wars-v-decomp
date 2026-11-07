@@ -9447,12 +9447,10 @@ selected:
 
 static void fn_80197728(void *arg0);
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_80197718(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    if (arg1 == 0x1E) goto activate;
-    return;
-activate:
+    if (arg1 != 0x1E) return;
     M2C_FIELD(arg0, s32 *, 0x60) = 1;
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
 }
@@ -14447,6 +14445,7 @@ void fn_801A1880(s32 arg0) {
         fn_801A0DC8(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *) &lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0);
     }
 }
+#pragma global_optimizer on
 #pragma opt_common_subs off
 s32 fn_801A18C8(s32 arg0) {
 s32 fn_801A0F20(void *, s32);
@@ -14459,6 +14458,7 @@ if(mgr) a=M2C_FIELD(lbl_8056FF88,void **,0x9C); else a=NULL;
 return fn_801A0F20(M2C_FIELD(a,void **,0x48),arg0);
 }
 #pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_801A1914(void) {
 
 }
@@ -28622,31 +28622,19 @@ void fn_801BE0EC(void) {
 }
 
 void fn_801BE0F0(void *arg0, s32 arg1) {
-    void fn_801A0DC8(s32, s32);
-    extern void *lbl_8056FF88;
-    void *var_r5;
-    
-    
-    s32 v;
-
-    v = M2C_FIELD((s8 *) M2C_FIELD(arg0, void **, 0x238) + arg1 * 0xc, s32 *, 0x3b0);
-    if (v < 0) {
-        return;
-    }
-    var_r5 = lbl_8056FF88;
-    if (var_r5 != NULL) {
-        v = M2C_FIELD(var_r5, s32 *, 0x9C);
-    } else {
-        v = 0;
-    }
-    if (v != 0) {
-        if (var_r5 != NULL) {
-            v = M2C_FIELD(*(void * volatile *) &lbl_8056FF88, s32 *, 0x9C);
-        } else {
-            v = 0;
-        }
-        ((M2C_UNK (*)(void *)) fn_801A0DC8)((void *) M2C_FIELD(v, s32 *, 0x4C));
-    }
+ void fn_801A0DC8(s32, s32);
+ extern void *lbl_8056FF88;
+ void *base;
+ s32 first;
+ s32 second;
+ s32 value = M2C_FIELD((s8 *)M2C_FIELD(arg0, void **, 0x238) + arg1 * 0xC, s32 *, 0x3B0);
+ if (value < 0) return;
+ base = lbl_8056FF88;
+ if (base != NULL) first = M2C_FIELD(base, s32 *, 0x9C); else first = 0;
+ if (first != 0) {
+ if (base != NULL) second = M2C_FIELD(*(void * volatile *)&lbl_8056FF88, s32 *, 0x9C); else second = 0;
+ fn_801A0DC8(M2C_FIELD(second, s32 *, 0x4C), value);
+ }
 }
 
 M2C_UNK fn_801BE204(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
