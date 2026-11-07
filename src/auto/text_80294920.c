@@ -312,6 +312,24 @@ static inline s32 IsValidBankHeader(BankHeader *header) {
     return header->version <= 0x102;
 }
 
+typedef struct { u16 x, y, z; } UnkU16x3;
+
+static inline void SetFieldDC(void *arg0, UnkU16x3 v) {
+    s32 OSDisableInterrupts();
+    M2C_UNK OSRestoreInterrupts(s32);
+    void *memcpy(void *, const void *, u32);
+    s32 level = OSDisableInterrupts();
+    u8 *obj = M2C_FIELD(arg0, u8 **, 0);
+
+    if (obj == NULL) {
+        OSRestoreInterrupts(level);
+        return;
+    }
+    memcpy(obj + 0xDC, &v, 6);
+    M2C_FIELD(arg0, u32 *, 4) |= 0x40000;
+    OSRestoreInterrupts(level);
+}
+
 static inline void SetField96(void *arg0, s16 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -1644,7 +1662,7 @@ void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  return voice;
 }
 
-#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_80297B50(void *arg0, void *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -1657,7 +1675,7 @@ void fn_80297B50(void *arg0, void *arg1) {
     u8 *node;
 
     level = OSDisableInterrupts();
-    if (M2C_FIELD(arg1, s32 *, 0) != 0) {
+    if ((u32)M2C_FIELD(arg1, s32 *, 0) > 0) {
         fn_8035A870(M2C_FIELD(arg1, s32 *, 0));
     }
     fn_80294970(arg1, -1);
@@ -1674,7 +1692,7 @@ void fn_80297B50(void *arg0, void *arg1) {
     OSRestoreInterrupts(level2);
     OSRestoreInterrupts(level);
 }
-#pragma global_optimizer reset
+#pragma opt_propagation reset
 M2C_UNK fn_80297C20(void *arg0, void *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
