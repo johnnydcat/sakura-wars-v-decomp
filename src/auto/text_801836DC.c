@@ -6987,6 +6987,14 @@ extern "C" void fn_80191518(void *arg0) {
 #pragma opt_common_subs off
 }
 
+#pragma push
+#pragma cplusplus off
+void fn_801916D4(void *arg0) {
+ fn_801BE33C(arg0);
+ if (arg0) return;
+}
+#pragma pop
+
 #pragma cplusplus reset
 void fn_80191700(s32 arg0) {
 #pragma cplusplus reset
@@ -12624,13 +12632,12 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
     extern f32 lbl_80573508;
-    s32 flags = M2C_FIELD(arg0, s32 *, 4);
 
-    M2C_FIELD(arg0, s32 *, 0x64) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x68) = arg2;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, f32 *, 0x6C) = lbl_80573508;
-    M2C_FIELD(arg0, s32 *, 4) = flags | 2;
+    M2C_FIELD(arg0, s32 *, 0x64) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x68) = arg2;
+    M2C_FIELD(arg0, s32 *, 4) |= 2;
     fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
 }
 
@@ -14445,7 +14452,7 @@ void fn_801A1880(s32 arg0) {
         fn_801A0DC8(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *) &lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0);
     }
 }
-#pragma global_optimizer on
+#pragma function_align 4
 #pragma opt_common_subs off
 s32 fn_801A18C8(s32 arg0) {
 s32 fn_801A0F20(void *, s32);
@@ -14458,7 +14465,7 @@ if(mgr) a=M2C_FIELD(lbl_8056FF88,void **,0x9C); else a=NULL;
 return fn_801A0F20(M2C_FIELD(a,void **,0x48),arg0);
 }
 #pragma opt_common_subs reset
-#pragma global_optimizer reset
+#pragma function_align reset
 void fn_801A1914(void) {
 
 }
@@ -32993,10 +33000,12 @@ return total;
 #pragma global_optimizer reset
 extern "C" M2C_UNK fn_801C7F0C(ActorVt *, s32);
 #pragma cplusplus on
-extern "C" void fn_801C7EB0(ActorVt *arg0,s32 arg1) {
- if(arg0->v17()!=0 || false) return;
- fn_801C7F0C(arg0,arg1);
+#pragma global_optimizer on
+extern "C" void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
+ if (arg0->v17() != 0) return;
+ fn_801C7F0C(arg0, arg1);
 }
+#pragma global_optimizer reset
 
 extern "C" void *fn_80146298(void*,void*,void*);
 extern "C" void *fn_8014642C(void*,void*,void*);
