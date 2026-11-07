@@ -1715,10 +1715,11 @@ typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
 extern const u8 lbl_803D8D38[48]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-const Colors698A0 *colors=(const Colors698A0 *)lbl_803D8D38;
+const u8 *colors=lbl_803D8D38;
+const void *first=colors;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,colors->a);fn_80369B04((s32)arg0,(s32)colors->b);fn_80369B1C((s32)arg0,(s32)colors->c);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,first);fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma global_optimizer reset
 void fn_80369938(void *arg0, const f32 *arg1, const f32 *arg2) {
@@ -5307,20 +5308,30 @@ void fn_8039762C(void *);
 s32 fn_80397640(void *, s32);
 #pragma opt_common_subs off
 void fn_8036FAFC(void *arg0, void *arg1) {
-RpshObj *obj=arg0;
-f32 zero;
-obj->magic=0x52505348;
-fn_8039762C(&obj->body);
-zero=lbl_8057576C;
-obj->unk6C=lbl_80575768;
-obj->unk70=0;
-obj->unk68=zero;obj->unk5C=zero;obj->unk60=zero;obj->unk64=zero;
-obj->unk74=1;obj->unk78=0;obj->unk58=0;
-if(!(obj->flags&0x40000000)){
-if(fn_80397640(&obj->body,obj->unk20)==0){
-obj->flags|=0x40000000;fn_8036A57C(3,0x70);
-}else{obj->unk1C=0;obj->flags|=0x20000000;}
-}
+    RpshObj *obj = arg0;
+    f32 zero;
+
+    obj->magic = 0x52505348;
+    fn_8039762C(&obj->body);
+    zero = lbl_8057576C;
+    obj->unk6C = lbl_80575768;
+    obj->unk70 = 0;
+    obj->unk68 = zero;
+    obj->unk5C = zero;
+    obj->unk60 = zero;
+    obj->unk64 = zero;
+    obj->unk74 = 1;
+    obj->unk78 = 0;
+    obj->unk58 = 0;
+    if (!(obj->flags & 0x40000000)) {
+        if (fn_80397640(&obj->body, obj->unk20) == 0) {
+            obj->flags |= 0x40000000;
+            fn_8036A57C(3, 0x70);
+        } else {
+            obj->unk1C = 0;
+            obj->flags |= 0x20000000;
+        }
+    }
 }
 #pragma opt_common_subs reset
 void *fn_8036FBC0(void *arg0) {
@@ -6890,7 +6901,7 @@ void fn_8037264C(void) {
 #pragma opt_common_subs off
 s32 fn_80372650(const s32 *arg0) {
     s32 fn_8039AA1C(s32 *);
-    extern u8 lbl_8050D7E0[208];
+
     s32 sp8[6];
     s32 size;
     s32 a;
@@ -12089,7 +12100,7 @@ void fn_8037CF68(s32 arg0) {
 void *fn_8037CF7C(s32 arg0, s32 arg1) {
  M2C_UNK fn_80379D08(void *, ...); M2C_UNK fn_8037D2CC(s32,s32,s32); void *fn_8037DF48(s32,s32,s32);
  extern u8 lbl_803DA3D0[]; extern s32 lbl_80570A88; extern s32 lbl_80570A8C; extern s8 lbl_80570A90; extern s8 lbl_80570A91; extern s32 lbl_80570A94;
- void *result; s32 flags; register s32 size;
+ void *result; s32 flags; u32 size;
  size=arg0; flags=arg1;
  if(arg1==0) flags=0;
  if(lbl_80570A94) result=(void *)fn_8037D2CC(lbl_80570A94,size,flags);
