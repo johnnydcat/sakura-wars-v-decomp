@@ -22094,24 +22094,6 @@ void fn_80255FE8(s32 arg0) {
 }
 
 #pragma global_optimizer on
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CriFillTex80256028(s32 *e, s32 ptr, s32 size) {
-    e[0] = ptr;
-    e[2] = ptr;
-    e[4] = ptr;
-    e[6] = ptr;
-    e[8] = ptr;
-    e[10] = ptr;
-    e[1] = size;
-    e[3] = size;
-    e[5] = size;
-    e[7] = size;
-    e[9] = size;
-    e[11] = size;
-}
-#pragma pop
 M2C_UNK fn_80256028(s32 arg0) {
     typedef struct { s32 ptr; s32 stride; } Entry;
     Entry *entries = (Entry *)(arg0 + 0xAD8);
@@ -22130,6 +22112,7 @@ M2C_UNK fn_80256028(s32 arg0) {
         entries[i].stride = 8;
     }
 }
+#pragma opt_loop_invariants reset
 #pragma global_optimizer off
 #pragma peephole off
 void fn_80256080(void *arg0) {
