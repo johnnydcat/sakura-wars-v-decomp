@@ -269,6 +269,52 @@ asm void fn_80345F70(const void* a, const void* b, void* ab) {
     blr
 }
 
+s32 fn_80346090(void *arg0) {
+    M2C_ERROR(/* unknown instruction: ps_merge10 $f6, $f1, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_merge10 $f7, $f3, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f11, $f3, $f6 */);
+    M2C_ERROR(/* unknown instruction: ps_merge10 $f8, $f5, $f4 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f13, $f5, $f7 */);
+    M2C_ERROR(/* unknown instruction: ps_msub $f11, $f1, $f7, $f11 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f12, $f1, $f8 */);
+    M2C_ERROR(/* unknown instruction: ps_msub $f13, $f3, $f8, $f13 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f10, $f3, $f4 */);
+    M2C_ERROR(/* unknown instruction: ps_msub $f12, $f5, $f6, $f12 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f7, $f0, $f13 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f9, $f0, $f5 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f8, $f1, $f2 */);
+    M2C_ERROR(/* unknown instruction: ps_madd $f7, $f2, $f12, $f7 */);
+    M2C_ERROR(/* unknown instruction: ps_sub $f6, $f6, $f6 */);
+    M2C_ERROR(/* unknown instruction: ps_msub $f10, $f2, $f5, $f10 */);
+    M2C_ERROR(/* unknown instruction: ps_madd $f7, $f4, $f11, $f7 */);
+    M2C_ERROR(/* unknown instruction: ps_msub $f9, $f1, $f4, $f9 */);
+    M2C_ERROR(/* unknown instruction: ps_msub $f8, $f0, $f3, $f8 */);
+    M2C_ERROR(/* unknown instruction: ps_cmpo0 $cr0, $f7, $f6 */);
+    if (M2C_ERROR(/* Read from unset register $cr0_eq */)) {
+        return 0;
+    }
+    M2C_ERROR(/* unknown instruction: ps_add $f6, $f0, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f5, $f7, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_nmsub $f0, $f0, $f5, $f6 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f13, $f13, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f12, $f12, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f11, $f11, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_merge00 $f5, $f13, $f12 */);
+    M2C_ERROR(/* unknown instruction: ps_merge11 $f4, $f13, $f12 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f6, $f13, $f1 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f10, $f10, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f9, $f9, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_madd $f6, $f12, $f2, $f6 */);
+    M2C_ERROR(/* unknown instruction: ps_muls0 $f8, $f8, $f0 */);
+    M2C_ERROR(/* unknown instruction: ps_nmadd $f6, $f11, $f3, $f6 */);
+    M2C_ERROR(/* unknown instruction: ps_mul $f7, $f10, $f1 */);
+    M2C_ERROR(/* unknown instruction: ps_merge00 $f5, $f11, $f6 */);
+    M2C_ERROR(/* unknown instruction: ps_madd $f7, $f9, $f2, $f7 */);
+    M2C_ERROR(/* unknown instruction: ps_merge11 $f4, $f11, $f6 */);
+    M2C_ERROR(/* unknown instruction: ps_nmadd $f7, $f8, $f3, $f7 */);
+    return 1;
+}
+
 u32 SCCheckStatus(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
    s32 fn_803579F0(u8 *,u32);
@@ -11924,6 +11970,7 @@ M2C_UNK __OSHotReset(void) {
     }
 }
 
+#pragma global_optimizer off
 s32 fn_80355470(s32 arg0,u32 arg1,u32 arg2) {
 M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 IOS_IoctlAsync(s32,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK,void*,M2C_UNK); s32 fn_803555F0(void);
@@ -11938,6 +11985,7 @@ lbl_804EEDE0[1]=0;lbl_804EEDE0[2]=0;lbl_804EEDE0[3]=0;lbl_804EEDE0[4]=0;lbl_804E
 ret=IOS_IoctlAsync(StmImDesc_80570798,0x5001,lbl_804EEDE0,0x20,lbl_804EEE00,0x20,(void*)fn_803555F0,0);
 if(ret) { } else {ret=1;} return ret;
 }
+#pragma global_optimizer reset
 
 s32 __OSUnRegisterStateEvent(void) {
     s32 fn_8033C800(s32, u32, void *, u32, void *, u32);
@@ -12189,6 +12237,7 @@ done:
 #pragma pop
 
 #pragma dont_inline on
+#pragma scheduling 7400
 #pragma global_optimizer off
 M2C_UNK __OSWriteStateFlags(void *arg0) {
     extern u32 lbl_804EF020[8];
@@ -12197,7 +12246,8 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     u8 file[0x8C];
     u32 sum;
     memcpy(lbl_804EF020, arg0, 0x20);
-    sum = lbl_804EF020[1] + lbl_804EF020[2];
+    sum = lbl_804EF020[1];
+    sum += lbl_804EF020[2];
     sum += lbl_804EF020[3];
     sum += lbl_804EF020[4];
     sum += lbl_804EF020[5];
@@ -12216,6 +12266,7 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     return 1;
 }
 #pragma global_optimizer reset
+#pragma scheduling reset
 
 s32 __OSReadStateFlags(void *arg0) {
     M2C_UNK memcpy(void *,void *,s32);
@@ -13474,6 +13525,40 @@ return found;
 }
 #pragma pop
 
+s32 fn_803584D0(s8 *arg0, M2C_UNK arg1) {
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 fn_80357C40(void *,u8 *);
+M2C_UNK memcpy(void *,void *,s32);
+extern u8 ConfBuf_804EF2E0[];
+extern u32 ItemIDOffsetTblOffset_80570818;
+extern u32 lbl_80570814;
+u8 buf[0x20];
+u8 *base;
+u32 level;
+s32 found, result;
+u16 offset;
+u16 *table;
+found=0;
+level=OSDisableInterrupts();
+base=ConfBuf_804EF2E0;
+if(arg1>=lbl_80570814) goto missing;
+if(ItemIDOffsetTblOffset_80570818==0) goto missing;
+table=(u16 *)(base+ItemIDOffsetTblOffset_80570818);
+offset=table[-arg1];
+if(offset==0) goto missing;
+result=fn_80357C40(base+M2C_FIELD(base,u16 *,offset),buf);
+goto done;
+missing: result=0;
+done:
+if(result!=0 && M2C_FIELD(buf,u8 *,8)==0x60) {
+memcpy(arg0,M2C_FIELD(buf,void **,0x18),M2C_FIELD(buf,s32 *,0x10));
+found=1;
+}
+OSRestoreInterrupts(level);
+return found;
+}
+
 s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -14278,26 +14363,23 @@ M2C_UNK SIGetType(s32 chan) {
 }
 
 #pragma pop
+typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
+typedef struct SiXYTable_80435848 { SiXY_80435848 ntsc[12]; SiXY_80435848 pal[12]; char msg[56]; } SiXYTable_80435848;
+SiXYTable_80435848 XYNTSC_80435848 = {
+    {{0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}},
+    {{0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}},
+    "SISetSamplingRate: unknown TV format. Use default."
+};
 M2C_UNK SISetSamplingRate(s32 msec) {
-    typedef struct SiXY {
-        u16 line;
-        u8 count;
-    } SiXY;
-    typedef struct SiXYTable {
-        SiXY ntsc[12];
-        SiXY pal[12];
-        char msg[1];
-    } SiXYTable;
-    extern SiXYTable XYNTSC_80435848;
     extern s32 SamplingRate_80570830;
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     u32 VIGetTvFormat();
     void OSReport(const char *, ...);
     s32 SISetXY(s32, s32);
-    SiXYTable *table = &XYNTSC_80435848;
     s32 level;
-    SiXY *xy;
+    SiXYTable_80435848 *table = &XYNTSC_80435848;
+    SiXY_80435848 *xy;
     u32 rate = msec;
 
     if (rate > 11) {
