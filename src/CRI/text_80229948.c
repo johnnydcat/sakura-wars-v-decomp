@@ -13971,14 +13971,11 @@ M2C_UNK fn_80244C90(void) {
 }
 
 void fn_80244CD8(void) {
-    extern volatile s32 lbl_80460E28[];
-    extern s32 lbl_80460E2C[];
-    M2C_UNK OSRestoreInterrupts(s32);
-
-    lbl_80460E28[0]--;
-    if (lbl_80460E28[0] == 0) {
-        OSRestoreInterrupts(lbl_80460E2C[0]);
-    }
+extern volatile s32 lbl_80460E28[];
+extern s32 lbl_80460E2C[];
+M2C_UNK OSRestoreInterrupts(s32);
+lbl_80460E28[0]--;
+if(lbl_80460E28[0]==0) OSRestoreInterrupts(lbl_80460E2C[0]);
 }
 
 void fn_80244D04(void *arg0) {
@@ -32071,6 +32068,8 @@ s32 fn_80272868(void *arg0) {
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma dont_inline off
+#pragma peephole off
+#pragma dont_inline off
 s32 fn_80272890(void *arg0) {
 s32 enabled = M2C_FIELD(arg0,s32*,0x88);
 arg0 = (u8*)arg0 + 0xE4;
@@ -32078,6 +32077,7 @@ if (!enabled) return -1;
 if (M2C_FIELD(arg0,s32*,0x14)) return M2C_FIELD(arg0,s32*,0x18);
 return -1;
 }
+#pragma peephole reset
 #pragma opt_common_subs reset
 void *fn_802728C4(void) {
     extern u8 lbl_80477270[];
@@ -39123,11 +39123,14 @@ loop_1:
 
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     u8 *table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, u8 **, 0x1FE4);
+    s32 ret;
 
     if (table == NULL) {
-        return 0;
+        ret = 0;
+    } else {
+        ret = (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
     }
-    return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
+    return ret;
 }
 
 void fn_80280CB0(void) {
