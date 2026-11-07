@@ -342,16 +342,23 @@ static inline f64 SignedToDouble8032(s32 x) {
 }
 static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
-    u8 *T=lbl_80424138+kind*10;
-    u8 i1=T[9], i2=T[8];
-    f32 *s=&tex.x;
-    f32 v1=(f32)T[a+i1];
-    f32 dx=(f32)(T[bx+i2]-T[a+i2]);
-    f32 dy=(f32)(T[by+i1]-T[a+i1]);
-    qa[i2]=qc[i2]=(f32)T[a+i2];
-    qa[i1]=qb[i1]=v1;
-    qd[i2]=qb[i2]=(f32)T[a+i2]+size[0]/(dx*s[i2]);
-    qd[i1]=qc[i1]=(f32)T[a+i1]+size[1]/(dy*s[i1]);
+    u8 *T = lbl_80424138 + kind * 10;
+    f32 *s = &tex.x;
+    u8 i1 = T[9];
+    u8 i2 = T[8];
+    s32 d0 = (s32)T[bx + i2] - (s32)T[a + i2];
+    s32 d1 = (s32)T[by + i1] - (s32)T[a + i1];
+    f32 fx = size[0] / ((f32)d0 * s[i2]);
+    f32 fy = size[1] / ((f32)d1 * s[i1]);
+    f32 v0 = (f32)T[a + i2];
+    f32 v1 = (f32)T[a + i1];
+    f32 x;
+    qa[i2] = v0; qc[i2] = v0;
+    qa[i1] = v1; qb[i1] = v1;
+    x = v0 + fx;
+    qb[i2] = x; qd[i2] = x;
+    x = v1 + fy;
+    qc[i1] = x; qd[i1] = x;
 }
 
 #pragma push
