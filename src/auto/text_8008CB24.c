@@ -7,6 +7,9 @@ typedef void (OwnerCB24::*MethodCB24)();
 #pragma cplusplus reset
 typedef struct HandlerCB24 { u32 a, b, c; } HandlerCB24;
 typedef struct EntryCB24 { u32 id, name; HandlerCB24 handler; u32 data[2]; } EntryCB24;
+#pragma cplusplus on
+typedef struct EntryPCB24 { u32 id, name; MethodCB24 handler; u32 data[2]; } EntryPCB24;
+#pragma cplusplus reset
 static inline void SetHandlerCB24(HandlerCB24 *dst, const HandlerCB24 *src) {
 u32 a=src->a,b=src->b,c=src->c;
 dst->a=a; dst->b=b; dst->c=c;
