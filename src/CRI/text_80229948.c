@@ -10340,13 +10340,13 @@ extern s32 lbl_80454E30[];extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
 void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);void fn_8023DCEC(s8*,s8*,s8*);
 s8 path[0x12C],file[0x12C];u8 *base=(u8*)lbl_80454E30;
-s8 *name;u8 *found;s32 *slot;s32 i;s32 len,ret;
+s8 *name;u8 *found;u8 *slot;s32 i;s32 len,ret;
 void (*cb)(s32,const u8*,s32);s32 (*query)(s32,s32,s32,s32);s32 (*open)(s8*,s32,s32);
 if(!a0){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xD3,0);return 0;}
 fn_8023DCEC(path,file,(s8*)a0);
 if(!file[0]){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xD3,0);return 0;}
-for(i=0;i<40;i++){if(((s32(*)[2])(base+0x10))[i][1]==0)break;}
-slot=((s32(*)[2])(base+0x10))[i];
+for(i=0;i<40;i++){if(((s32*)(base+0x10))[i*2+1]==0)break;}
+slot=(base+0x10)+i*8;
 if(i==40)slot=0;
 if(!slot){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0xF1,0);return 0;}
 name=path;
@@ -26023,6 +26023,17 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
 }
 
 #pragma opt_unroll_loops on
+static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
+    u32 a0 = M2C_FIELD(src, u32 *, 0);
+    u32 a1 = M2C_FIELD(src, u32 *, 4);
+    u32 a2 = M2C_FIELD(src, u32 *, 8);
+    u32 a3 = M2C_FIELD(src, u32 *, 12);
+    dst[0] = a0;
+    dst[1] = a1;
+    dst[16] = a2;
+    dst[17] = a3;
+}
+
 void fn_8025F81C(void *arg0) {
     u8 *a;
 
