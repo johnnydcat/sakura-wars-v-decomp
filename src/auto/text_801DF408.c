@@ -264,6 +264,7 @@ void fn_801DFB6C(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
+typedef struct DFBB4Data { u8 pad0[0x218]; s32 anim[12]; f32 speedLow[12]; f32 speedHigh[12]; } DFBB4Data;
 #pragma fp_contract off
 #pragma opt_common_subs off
 void fn_801DFBB4(void *arg0) {
