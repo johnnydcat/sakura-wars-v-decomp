@@ -253,7 +253,7 @@ static inline u16 ConvertKana_BAA9C(u8 c) {
  if(!IsKana_BAA9C(c))return 0;
  offset=(c-0xA0)*2;
  base=lbl_8056F4A8;
- hi=base[offset];base+=offset;lo=base[1];
+ hi=base[offset];lo=*(s8*)(offset+(u32)base+1);
  return ((u16)hi<<8)|lo;
 }
 static inline s32 CharType_BB44C(u8 c) { s32 t; s32 l; if (IsHalfChar_BB44C(c)) { t = 0; } else { l = IsLeadByte_BB44C(c); t = 3; if (l) t = 1; } return t; }
