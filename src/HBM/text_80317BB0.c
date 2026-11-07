@@ -3938,7 +3938,7 @@ void fn_8031F660(void *alarm, void *context) {
     val = data;
 
     if (fn_802C3C40(chan) == 0 || fn_8031A0D0(M2C_FIELD(obj + chan * 4, void **, 0x2AC)) == 0) {
-        p = (u8 *) (obj + chan * 0x30) + 0x528;
+        p = (u8 *) ((u32) obj + chan * 0x30 + 0x528);
         fn_8034B4F0(p, (chan << 16) | (chan + 2));
         fn_8034B0C0(p);
         OSSetAlarm(p, (*(u32 *) 0x800000F8 / 4 / 1000) * 50, fn_8031F660);
@@ -5126,6 +5126,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     u8 *p;
     s32 *table;
     void *r;
+    void *(*method)(void *, void *, s32);
     u16 i;
 
     i = 0;
@@ -5134,7 +5135,8 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
+            method = (void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C);
+            r = method(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -5143,7 +5145,8 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
+            method = (void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40);
+            r = method(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
