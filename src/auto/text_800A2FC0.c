@@ -2598,8 +2598,9 @@ void fn_8037D0E8(void*,s32);
 extern const char lbl_803B8C60[];
 extern s32 lbl_80571CA8;
 extern s32 lbl_80571CB0;
-u8 *ev,*ev2,*ev3,*cleanup,*buf;
+u8 *ev,*ev2;
 s8 *name;
+u8 *ev3,*cleanup,*buf;
 u8 *str;
 void *ref;
 s32 offset,i,len,n,m,idx;
@@ -17669,18 +17670,18 @@ s32 fn_800C6158(void *arg0) {
     void *q;
     void *b;
     void *a;
+    void *g;
     s32 off;
     s32 ret;
     s32 i;
+    void *p;
     s32 idx;
     s32 n;
     s32 id;
-    void *p;
     void *c;
     void *d;
     void *e;
     void *f;
-    void *g;
 
     idx = M2C_FIELD(arg0, s32 *, 0x4C);
     if (idx < 0) {
@@ -18100,7 +18101,7 @@ s32 fn_800C6EC8(void *arg0) {
     M2C_UNK fn_80373900();
     extern s32 lbl_8056FE9C, lbl_8056FEA0;
     extern f32 lbl_80571F78;
-    void *group, *item, *entry, *obj, *tmp;
+    void *group, *entry, *item, *obj, *tmp;
     f32 save;
     s32 flag, index, key, idx;
 
@@ -29763,8 +29764,9 @@ extern "C" void fn_800E0A94(void *arg0) {
         }
         break;
     case 14:
+        w=M2C_FIELD(arg0,u32*,4);
         M2C_FIELD(arg0,s32*,0x60)=0;
-        M2C_FIELD(arg0,u32*,4)&=0x7FFFFFFF;
+        M2C_FIELD(arg0,u32*,4)=w&0x7FFFFFFF;
         M2C_FIELD(arg0,s32*,0x34)=15;
         break;
     }
@@ -30597,6 +30599,7 @@ void fn_800E26B0(void *arg0) {
     void *ref;
     s8 *p;
     s8 *q;
+    s32 *groupTypes;
     s32 found;
     s32 searchIndex, groupIndex, itemIndex;
     s32 type;
@@ -30632,8 +30635,8 @@ void fn_800E26B0(void *arg0) {
                 p += 6;
             }
         }
-        for (groupIndex = 0, slot=(u8*)arg0; groupIndex < 8; groupIndex++,slot+=4) {
-            switch (lbl_803BA7B8[groupIndex]) {
+        for (groupIndex = 0, slot=(u8*)arg0, groupTypes=lbl_803BA7B8; groupIndex < 8; groupIndex++,slot+=4,groupTypes++) {
+            switch (*groupTypes) {
             case 0:
                 M2C_FIELD(slot, s32 *, 0x518) = 1;
                 break;
