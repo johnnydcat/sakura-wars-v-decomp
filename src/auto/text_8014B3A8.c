@@ -1,7 +1,7 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
-static inline bool MenuTrigger8014(u32 mask) {
+static inline bool MenuTrigger8014(u64 mask) {
  extern void *lbl_8056FF40;
  s32 fn_80188764(void);
  if (!lbl_8056FF40 || !fn_80188764()) return 0;
@@ -877,6 +877,7 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
     }
 }
 
+#pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
 void fn_8014C6B0(void *arg0) {
