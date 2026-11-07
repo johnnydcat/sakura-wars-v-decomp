@@ -6915,9 +6915,6 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
-static char s_readBuf_804EDD40[0x100];
-static char s_writeBuf_804EDE40[0x100];
-
 void asyncRoutine(s32 result) {
 s32 fn_80310300(s32,s32,s32,void *,void *);
 M2C_UNK fn_803103B0(s32,s32,s32,void *,void *);
@@ -11740,6 +11737,7 @@ void fn_80355780(void) {
 #pragma optimization_level 4
 #pragma global_optimizer off
 #pragma opt_unroll_loops on
+#pragma use_frame_pointer off
 void PlayRecordCallback_80355790(s32 result,s32 unused){
 extern u8 lbl_804EEE20[],lbl_80435360[];
 extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
