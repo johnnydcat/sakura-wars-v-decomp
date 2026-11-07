@@ -116,8 +116,7 @@ static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
  s32 i;
  u8 *p = (u8*)arg0;
  for (i = 0; i < 4; i++, p += 4) {
-     value.w[0]=0x43300000; value.w[1]=(u32)M2C_FIELD(arg0,s32*,0x84)^0x80000000;
-  ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), (f32)(value.d-*(const f64*)(pool+0x310/4)) / pool[0x30C/4]);
+     ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), (f32)M2C_FIELD(arg0,s32*,0x84) / pool[0x30C/4]);
   ((void (*)(void *, s32))fn_80319D80)(M2C_FIELD(p,void**,0x2AC), 1);
  }
 }
