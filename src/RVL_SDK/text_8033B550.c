@@ -8809,6 +8809,8 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
 #pragma pop
 }
 
+#pragma push
+#pragma always_inline on
 static inline GXColor RGB2YUV(GXColor rgb) {
     f32 Y, Cb, Cr;
     GXColor yuv;
@@ -8823,8 +8825,94 @@ static inline GXColor RGB2YUV(GXColor rgb) {
     return yuv;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_8034EE50(void) {
+    s32 OSEnableInterrupts(void);
+    s32 OSDisableInterrupts(void);
+    u32 strlen(const char *);
+    void *memmove(void *, const void *, u32);
+    s32 OSGetArenaLo(void);
+    s32 fn_8034FB10(void *, s32);
+    void fn_802BC580(void *);
+    void fn_802BC460(void);
+    u32 fn_802BC670(void);
+    void fn_802BC5F0(s32);
+    M2C_UNK DCFlushRange(void *, s32);
+    void OSReport(const char *, ...);
+    void PPCHalt(void);
+    extern OSFatalParam lbl_804EE2E8;
+    extern char lbl_8056F940[];
+    GXColor bgCopy, bgRgb, fgCopy, fgRgb, bgYuv, fgYuv;
+    u8 *fontData;
+    u8 *xfb;
+    const char *s;
+    OSFatalParam *fp;
+    u32 len;
+    u32 retrace;
+
+    OSEnableInterrupts();
+    fp = &lbl_804EE2E8;
+    s = fp->msg;
+    len = strlen(s) + 1;
+    fp->msg = memmove(OSAllocFromMEM1ArenaLo(len, 32), s, len);
+    fontData = OSAllocFromMEM1ArenaLo(0xA1004, 32);
+    fn_8034FB10(fontData, OSGetArenaLo());
+    xfb = OSAllocFromMEM1ArenaLo(640 * 480 * 2, 32);
+    bgRgb = fp->bg;
+    {
+        f32 Y, Cb, Cr;
+        Y = 0.257f * bgRgb.r + 0.504f * bgRgb.g + 0.098f * bgRgb.b + 16.0f + 0.5f;
+        Cb = -0.148f * bgRgb.r - 0.291f * bgRgb.g + 0.439f * bgRgb.b + 128.0f + 0.5f;
+        Cr = 0.439f * bgRgb.r - 0.368f * bgRgb.g - 0.071f * bgRgb.b + 128.0f + 0.5f;
+        bgYuv.r = (u8)(Y > 235.0f ? 235.0f : (Y < 16.0f ? 16.0f : Y));
+        bgYuv.g = (u8)(Cb > 240.0f ? 240.0f : (Cb < 16.0f ? 16.0f : Cb));
+        bgYuv.b = (u8)(Cr > 240.0f ? 240.0f : (Cr < 16.0f ? 16.0f : Cr));
+        bgYuv.a = 0;
+    }
+    bgCopy = bgYuv;
+    {
+        u8 *p = xfb;
+        s32 y, x;
+        for (y = 0; y < 480; y++) {
+            for (x = 0; x < 640; x += 2) {
+                *p++ = bgCopy.r;
+                *p++ = bgCopy.g;
+                *p++ = bgCopy.r;
+                *p++ = bgCopy.b;
+            }
+        }
+    }
+    fn_802BC580(xfb);
+    fn_8034EB40(640, 480);
+    fn_802BC460();
+    retrace = fn_802BC670();
+    while ((s32)(fn_802BC670() - retrace) < 2) {
+    }
+    fgRgb = fp->fg;
+    {
+        f32 Y, Cb, Cr;
+        Y = 0.257f * fgRgb.r + 0.504f * fgRgb.g + 0.098f * fgRgb.b + 16.0f + 0.5f;
+        Cb = -0.148f * fgRgb.r - 0.291f * fgRgb.g + 0.439f * fgRgb.b + 128.0f + 0.5f;
+        Cr = 0.439f * fgRgb.r - 0.368f * fgRgb.g - 0.071f * fgRgb.b + 128.0f + 0.5f;
+        fgYuv.r = (u8)(Y > 235.0f ? 235.0f : (Y < 16.0f ? 16.0f : Y));
+        fgYuv.g = (u8)(Cb > 240.0f ? 240.0f : (Cb < 16.0f ? 16.0f : Cb));
+        fgYuv.b = (u8)(Cr > 240.0f ? 240.0f : (Cr < 16.0f ? 16.0f : Cr));
+        fgYuv.a = 0;
+    }
+    fgCopy = fgYuv;
+    fn_8034E810(xfb, 640, 480, (u8 *)&fgCopy, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
+    DCFlushRange(xfb, 640 * 480 * 2);
+    fn_802BC5F0(0);
+    fn_802BC460();
+    retrace = fn_802BC670();
+    while ((s32)(fn_802BC670() - retrace) < 1) {
+    }
+    OSDisableInterrupts();
+    OSReport(lbl_8056F940, fp->msg);
+    PPCHalt();
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
