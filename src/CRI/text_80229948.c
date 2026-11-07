@@ -336,9 +336,8 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  for(i=0;i<40;i++) {
-  slot=slots;
+  slot=slots+i*0x64;
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
-  slots=(u8 *)((u32)slots+0x64);
  }
  return 0;
 }
@@ -4691,8 +4690,8 @@ void fn_8022F8CC(void *arg0) {
     s32 fn_8023E278(void *);
     M2C_UNK fn_8023807C(s32, s32);
     extern u8 lbl_803CB2D8[];
-    s64 value;
     s32 count;
+    s64 value;
     void *p;
 
     if ((s8) M2C_FIELD(arg0, u8 *, 2) != 0) {
@@ -26417,7 +26416,7 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
 void fn_8026BE60(s16 *blk) {
     s16 *p;
     s32 i;
-    s32 x7, x6, x5, x4, x3, x2, x1, x0;
+    s32 x1, x7, x5, x2, x3, x4, x6, x0;
     s32 z13, z12, z11, z10, z5;
     s32 t13, t12, t11, t10, t3, t2, t1, t0;
     s32 tmp7, tmp6, tmp5, tmp4;
@@ -44484,7 +44483,6 @@ s32 fn_80292438(const s8 *arg0, u8 *arg1) {
 #pragma dont_inline off
 s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,u8 *arg4,s32 arg5) {
 void fn_80291C34(u8*,s32,u16*,u16*,u16*);
-s32 length=arg5;
 u8 output[8],params[4],input[4];
 u16 c,b,a;
 u8 *dst;
@@ -44492,17 +44490,16 @@ u32 selector;
 s32 j,i;
 s32 k,offset,blocks,base,empty;
 u32 state;
-u8 *key=(u8*)arg4;
 if(arg2%arg5!=0 || arg1%arg2!=0)return -100;
-if(key==NULL || arg5==0)return -100;
-while(arg5>0){if(*arg4!=0){empty=0;goto key_checked;}arg4++;arg5--;}
+if(arg4==NULL || arg5==0)return -100;
+for(k=0;k<arg5;k++){if(arg4[k]!=0){empty=0;goto key_checked;}}
 empty=1;
 key_checked: if(empty)return 0;
 offset=0;
 for(i=0;i<arg1/arg2;i++){
 offset=i*arg2;
-state=key[5];
-for(j=0;j<arg2;j+=length){
+state=arg4[5];
+for(j=0;j<arg2;j+=arg5){
 u32 seed=state*(arg3+i);
 dst=(u8*)arg0+(j+offset);
 if(params!=NULL){
@@ -44512,9 +44509,9 @@ fn_80291C34(input,4,&a,&b,&c);
 selector=(s16)a%9;
 params[1]=b;params[3]=c;params[0]=(s32)b>>8;params[2]=(s32)c>>8;
 }
-if(key!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](key,params,output);
+if(arg4!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](arg4,params,output);
 state=selector+j;
-for(k=0;k<length;k++){
+for(k=0;k<arg5;k++){
 dst[k]=output[k]^dst[k];
 state*=output[k];
 }
