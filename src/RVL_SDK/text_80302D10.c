@@ -11318,12 +11318,13 @@ void fn_80316E90(void) {
  {
   __vec2x32float__ *src = (__vec2x32float__ *)((u8 *)gx + 0x52C);
   volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
-  __vec2x32float__ c = src[0];
-  __vec2x32float__ b = src[1];
-  __vec2x32float__ a = src[2];
-  *dst=c;
-  *dst=b;
-  *dst=a;
+  __vec2x32float__ a, b, c;
+  a = src[0];
+  b = src[1];
+  c = src[2];
+  dst[0]=a;
+  dst[0]=b;
+  dst[0]=c;
  }
  *(volatile u32 *)0xCC008000=M2C_FIELD(gx,u32 *,0x528);
 }
@@ -11348,6 +11349,7 @@ void fn_80316EE0(const f32 *mtx, s32 arg1) {
 }
 
 #pragma scheduling off
+#pragma global_optimizer off
 void fn_80316F50(f32 *arg0) {
  extern void *__GXData;
  extern const f32 lbl_80575498;
@@ -11365,6 +11367,7 @@ void fn_80316F50(f32 *arg0) {
  M2C_FIELD(gx,__vec2x32float__ *,0x53C)=c;
  M2C_FIELD(gx,u32 *,0x5FC)|=0x08000000;
 }
+#pragma global_optimizer reset
 #pragma scheduling reset
 
 M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
