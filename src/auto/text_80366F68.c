@@ -932,43 +932,18 @@ static inline void fn_803677E0_quad(QuadVertex *v, f32 x0, f32 y0, f32 x1, f32 y
     v[0].color = color;
 }
 
-void fn_803677E0(s32 arg0, s32 arg1, s32 arg2, u32 arg3, u32 arg4, s32 arg5, f32 farg0, f32 farg1) {
-    typedef struct Vertex {
-        f32 x;
-        f32 y;
-        f32 z;
-        s32 color;
-    } Vertex;
-    M2C_UNK fn_80362410(void *, s32, s32);
-    Vertex v[4];
-    f32 z;
-    f32 y1;
-    f32 x1;
-    f32 y0;
-    register f32 x0;
-
-    x0 = arg0;
-    y0 = arg1;
-    x1 = x0 + arg3 * farg0;
-    y1 = y0 + arg4 * farg1;
-    z = arg2;
-    v[0].y = y0;
-    v[0].x = x0;
-    v[3].x = x1;
-    v[3].y = y1;
-    v[1].x = x0;
-    v[2].x = x1;
-    v[1].y = y1;
-    v[2].y = y0;
-    v[3].z = z;
-    v[2].z = z;
-    v[1].z = z;
-    v[0].z = z;
-    v[3].color = arg5;
-    v[2].color = arg5;
-    v[1].color = arg5;
-    v[0].color = arg5;
-    fn_80362410(v, 4, 1);
+void fn_803677E0(s32 arg0,s32 arg1,s32 arg2,u32 arg3,u32 arg4,s32 arg5,f32 farg0,f32 farg1) {
+ typedef struct Vertex {f32 x,y,z; s32 color;} Vertex;
+ M2C_UNK fn_80362410(void *,s32,s32);
+ Vertex v[4]; f32 z,y1,x1;
+ v[0].x=arg0; v[0].y=arg1;
+ x1=v[0].x+arg3*farg0; y1=v[0].y+arg4*farg1; z=arg2;
+ 
+ v[3].x=x1; v[3].y=y1;
+ v[1].x=v[0].x; v[2].x=x1; v[1].y=y1; v[2].y=v[0].y;
+ v[3].z=z; v[2].z=z; v[1].z=z; v[0].z=z;
+ v[3].color=arg5; v[2].color=arg5; v[1].color=arg5; v[0].color=arg5;
+ fn_80362410(v,4,1);
 }
 
 u8 *fn_803678B0(s32 arg0) {
@@ -4429,6 +4404,7 @@ s32 fn_8036E3F8(s32 arg0, s32 arg1) {
     s32 temp_r31;
     s32 temp_r3;
     s32 mgr;
+    s32 mode;
 
     temp_r3 = fn_80372F34(0x5C);
     if (temp_r3 == 0) {
@@ -4450,7 +4426,11 @@ s32 fn_8036E3F8(s32 arg0, s32 arg1) {
     M2C_FIELD(temp_r3, s32 *, 0x54) = arg0;
     M2C_FIELD(temp_r3, s32 *, 0x58) = arg1;
     M2C_FIELD(temp_r3, s32 *, 0x48) = 0;
-    Sound_start(temp_r3, arg0, arg1);
+    mode = 0;
+    if (arg1 != 0) {
+        mode = 2;
+    }
+    fn_8039289C(temp_r3, arg0, mode);
     return 1;
 }
 #pragma dont_inline reset
