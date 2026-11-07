@@ -1,10 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
-#pragma push
-#pragma cplusplus on
-static inline bool BoundsReversed8002B424(f32 first, f32 last) { return first > last; }
-#pragma pop
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);
     f32 fn_8036ED3C(s32);
@@ -13741,14 +13737,13 @@ f32 fn_800233F0(s32 arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma auto_inline off
-#pragma scheduling 603
 extern "C" f32 fn_80023428(void) {
 #pragma cplusplus off
     f32 fn_80381588(u32);
-    extern u8 lbl_8056FDC0[8];
+    extern LookupState80023428 lbl_8056FDC0;
     extern const u8 lbl_803B7918[256];
     extern const f32 lbl_80570FDC;
-    return lbl_80570FDC * fn_80381588(lbl_803B7918[++lbl_8056FDC0[0]]);
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[++lbl_8056FDC0.index]);
 #pragma cplusplus on
 }
 #pragma pop
