@@ -25267,7 +25267,6 @@ M2C_FIELD(arg0,s32*,0x68)=0;
 M2C_UNK fn_800D80E4(void *arg0, s32 arg1) {
     typedef struct { u32 w[2]; } Pair2;
     s32 fn_80215820(s32);
-    extern const Triple lbl_803C9750;
 
     if (fn_80215820((s32) arg0 + 0x50) != 0) {
         *(Pair2 *)((u8 *)arg0 + 0x50) = *(const Pair2 *)&lbl_803C9750;
