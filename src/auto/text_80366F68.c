@@ -5306,7 +5306,7 @@ s32 fn_8036FA90(void *arg0, s32 arg1) {
 void fn_8039762C(void *);
 s32 fn_80397640(void *, s32);
 #pragma opt_common_subs off
-M2C_UNK fn_8036FAFC(void *arg0, void *arg1) {
+void fn_8036FAFC(void *arg0, void *arg1) {
 RpshObj *obj=arg0;
 f32 zero;
 obj->magic=0x52505348;
@@ -5324,7 +5324,7 @@ obj->flags|=0x40000000;fn_8036A57C(3,0x70);
 }
 #pragma opt_common_subs reset
 void *fn_8036FBC0(void *arg0) {
-    M2C_UNK fn_8036FAFC(void *, void *);
+    void fn_8036FAFC(void *, void *);
     M2C_UNK fn_8035F2E4();
     extern u8 lbl_80439300[];
 
@@ -5336,7 +5336,7 @@ void *fn_8036FBC0(void *arg0) {
 
 void *fn_8036FC04(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8035F2E4(void *, s32);
-    M2C_UNK fn_8036FAFC(void *, void *);
+    void fn_8036FAFC(void *, void *);
     extern u8 lbl_80439300[];
 
     fn_8035F2E4(arg0, arg1);
