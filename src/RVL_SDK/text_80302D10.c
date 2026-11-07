@@ -4405,27 +4405,21 @@ void __DVDShowFatalMessage(void) {
     OSFatal(fg, bg, msg);
 }
 
+#pragma global_optimizer off
 s32 DVDSetAutoFatalMessaging(s32 arg0) {
-    M2C_UNK OSDisableInterrupts(void);
-    M2C_UNK OSRestoreInterrupts(M2C_UNK);
-    void __DVDShowFatalMessage();
-    extern s32 FatalFunc_80570548;
-    M2C_UNK level;
-    s32 func;
-    s32 prev;
-    s32 old;
-
-    level = OSDisableInterrupts();
-    prev = FatalFunc_80570548;
-    old = prev != 0;
-    func = 0;
-    if (arg0 != 0) {
-        func = (s32) __DVDShowFatalMessage;
-    }
-    FatalFunc_80570548 = func;
-    OSRestoreInterrupts(level);
-    return old;
+ M2C_UNK OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(M2C_UNK);
+ void __DVDShowFatalMessage();
+ extern s32 FatalFunc_80570548;
+ M2C_UNK level=OSDisableInterrupts();
+ s32 old=FatalFunc_80570548 != 0;
+ void (*func)()=0;
+ if(arg0) func=__DVDShowFatalMessage;
+ FatalFunc_80570548=(s32)func;
+ OSRestoreInterrupts(level);
+ return old;
 }
+#pragma global_optimizer reset
 
 s32 fn_8030A080(void) {
     extern s32 FatalFunc_80570548;
@@ -8789,13 +8783,14 @@ void GXSetMisc(s32 arg0, u32 arg1) {
     }
 }
 
-#pragma opt_common_subs off
 void fn_80312F50(void) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_802D5380(void);
+    void *gx;
 
-    if (M2C_FIELD(__GXData, s32 *, 0x5FC) != 0) {
+    gx = __GXData;
+    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
     }
     *(volatile s32 *)0xCC008000 = 0;
@@ -10174,15 +10169,13 @@ M2C_FIELD(gx,u32*,0x5FC)|=1;
 M2C_FIELD(gx,u16*,2)=0;
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_80315350(u8 *arg0, s32 arg1) {
-    M2C_UNK fn_803151E0(u8 *, s32, s32);
-    extern void *__GXData;
-    s32 r;
-    void *const gx = __GXData;
-
-    r = M2C_FIELD(gx, s32 (**)(u8 *, s32), 0x518)(arg0, arg1);
-    fn_803151E0(arg0, r, arg1);
+ M2C_UNK fn_803151E0(u8 *, s32, s32);
+ s32 result=M2C_FIELD(__GXData, s32 (**)(u8 *, s32), 0x518)(arg0,arg1);
+ fn_803151E0(arg0,result,arg1);
 }
+#pragma global_optimizer reset
 
 M2C_UNK fn_803153B0(u32 *arg0, u32 arg1, s32 arg2, u16 arg3) {
     u32 reg4 = arg0[1];
@@ -11369,32 +11362,23 @@ void fn_80316F50(f32 *arg0) {
 #pragma global_optimizer reset
 #pragma scheduling reset
 
+#pragma global_optimizer off
 M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
-    __vec2x32float__ *src = (__vec2x32float__ *)arg0;
-    volatile __vec2x32float__ *wg;
-    __vec2x32float__ a, b, c, d, e, f;
-
-    *(volatile u8 *)0xCC008000 = 0x10;
-    *(volatile u32 *)0xCC008000 = (arg1 * 4) | 0xB0000;
-    wg = (volatile __vec2x32float__ *)0xCC008000;
-    a = src[0];
-    b = src[1];
-    c = src[2];
-    d = src[3];
-    e = src[4];
-    f = src[5];
-    *wg = a;
-    *wg = b;
-    *wg = c;
-    *wg = d;
-    *wg = e;
-    *wg = f;
+__vec2x32float__ *src=(__vec2x32float__ *)arg0;
+volatile __vec2x32float__ *wg;
+__vec2x32float__ a,b,c,d,e,f;
+*(volatile u8 *)0xCC008000=0x10;
+*(volatile u32 *)0xCC008000=(arg1*4)|0xB0000;
+wg=(volatile __vec2x32float__ *)0xCC008000;
+a=src[0]; b=src[1]; c=src[2]; d=src[3]; e=src[4]; f=src[5];
+*wg=a; *wg=b; *wg=c; *wg=d; *wg=e; *wg=f;
 }
+#pragma global_optimizer reset
 
 #pragma scheduling off
 void fn_80316FF0(const f32 *arg0, u32 arg1) {
     const __vec2x32float__ *src = (const __vec2x32float__ *)arg0;
-    volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
+    volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)&((volatile GXWritePipe *)0xCC008000)->byte;
     *(volatile u8 *)0xCC008000 = 0x10;
     *(volatile u32 *)0xCC008000 = (arg1 * 3 + 0x400) | 0x80000;
     {
@@ -11556,13 +11540,12 @@ void fn_80317280(s32 arg0, s32 arg1) {
 #pragma global_optimizer off
 void fn_803172C0(u32 arg0) {
     extern void *__GXData;
-    volatile u8 *fifo = (volatile u8 *)0xCC008000;
     u32 command = 0x1005;
     void *gx;
-    *fifo = 0x10;
+    *(volatile u8 *)0xCC008000 = 0x10;
     gx = __GXData;
-    *(volatile u32 *)fifo = command;
-    *(volatile u32 *)fifo = arg0;
+    *(volatile u32 *)0xCC008000 = command;
+    *(volatile u32 *)0xCC008000 = arg0;
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
 #pragma global_optimizer reset
