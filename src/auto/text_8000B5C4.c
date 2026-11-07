@@ -21750,6 +21750,7 @@ s32 fn_80038D9C(void) {
 #pragma cplusplus off
 
 #pragma global_optimizer on
+#pragma opt_common_subs off
 f32 *fn_80038DA4(f32 *arg0) {
     s32 fn_8037D2CC(s32, s32, s32);
     s32 fn_8038155C();
