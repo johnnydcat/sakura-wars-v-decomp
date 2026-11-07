@@ -3380,6 +3380,8 @@ s32 fn_8000FD38(void) {
     return 0;
 }
 
+#pragma push
+#pragma scheduling off
 s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_803624D8(void *, s32);
     void *fn_8036E988(void *);
@@ -3463,6 +3465,7 @@ s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_8001003C((s32)arg0);
     return 0;
 }
+#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_8001003C(s32 arg0) {
