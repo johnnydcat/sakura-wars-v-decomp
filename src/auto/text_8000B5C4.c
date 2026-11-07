@@ -41723,6 +41723,9 @@ void *fn_8006BE90(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma cplusplus on
+#pragma opt_strength_reduction off
+#pragma cplusplus on
 extern "C" void fn_8006BEE8(void *arg0) {
 s32 fn_80095D1C(s32);
 Params8006C694 params;
@@ -41804,7 +41807,6 @@ break;
 }
 }
 }
-#pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80095D1C(s32);
