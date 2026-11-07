@@ -8096,7 +8096,7 @@ void fn_80017DB8(void *arg0) {
  void fn_80018AD0(void*);
  void OSReport(const char *,...);
  extern u8 lbl_803B7618[];
- char sp8[0x44];
+ char sp8[0x40];
  void *obj;
  void *p;
  s32 value;
