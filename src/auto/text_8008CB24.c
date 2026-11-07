@@ -13,7 +13,7 @@ dst->a=a; dst->b=b; dst->c=c;
 }
 
 #pragma push
-#pragma peephole on
+#pragma peephole off
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 extern "C" void fn_8008CB24(void) {
