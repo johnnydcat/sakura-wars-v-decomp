@@ -373,8 +373,8 @@ static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     minOffset = 0xFFFFFFFF;
     for (; block != NULL; block = *(void **)((u8 *)block + 0xC)) {
         u32 start = (u32)block + 0x10;
-        u32 base = (align + start - 1) & mask;
         u32 end = *(u32 *)((u8 *)block + 4) + start;
+        u32 base = (align + start - 1) & mask;
         if (base < end) {
             u32 size = end - base;
             u32 offset = base - start;
@@ -15405,10 +15405,7 @@ s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
     if (space < 0) space += lbl_805708C4;
     space -= lbl_805708BC;
     if (space < 0) space += lbl_805708C4;
-    if (count > space) {
-    } else {
-        space = count;
-    }
+    space = MinS32(count, space);
     src = lbl_804FA8C0[channel];
     pos = lbl_805708BC;
     for (i = 0; i < space; i++) {
