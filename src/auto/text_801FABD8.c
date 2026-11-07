@@ -2,6 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct InitWords801FABD8 { u32 words[3]; } InitWords801FABD8;
+typedef struct SrcTriple801FABD8 { u32 fn, arg, unk; } SrcTriple801FABD8;
+typedef struct DstTriple801FABD8 { u32 fn, arg, unk, pad[4]; } DstTriple801FABD8;
 extern u8 lbl_80409770[];
 
 #pragma use_lmw_stmw on
