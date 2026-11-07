@@ -2876,8 +2876,9 @@ if(MotorState_80570510==0)goto motor0;
 goto motorOther;
 motor2:if(lbl_805704D0){M2C_FIELD(block,s32*,12)=12;return;}M2C_FIELD(block,s32*,12)=3;fn_80306710();return;
 motor0:M2C_FIELD(block,s32*,12)=1;fn_80307570((void*)lbl_80570530);return;
-motorOther:fn_80306710();return;
+    motorOther:fn_80306710();return;
 }
+#pragma global_optimizer reset
 
 void fn_80307B20();
 void fn_80307570(void *arg0) {
