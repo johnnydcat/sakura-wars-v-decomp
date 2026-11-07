@@ -3722,15 +3722,12 @@ s32 fn_801E79CC(void *arg0) {
 
 s32 fn_801E79E0(void *arg0) {
     s32 temp_r0;
-    s32 ret = 0;
 
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x500);
-    if (temp_r0 >= 0x17) {
-        if (temp_r0 <= 0x1B) {
-            ret = 1;
-        }
+    if (0x17 <= temp_r0 && 0x1B >= temp_r0) {
+        return 1;
     }
-    return ret;
+    return 0;
 }
 
 #pragma dont_inline on
