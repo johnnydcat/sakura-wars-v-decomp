@@ -1026,6 +1026,11 @@ typedef struct {
     s32 unkC;
     s32 type;
 } Variant;
+static inline s32 VariantToInt801A(const Variant *v) {
+    if (v->type == 0) return v->value.i;
+    if (v->type == 1) return (s32)v->value.f;
+    return 0;
+}
 #pragma push
 #pragma dont_inline off
 static inline void VariantRelease(void **slot) {
