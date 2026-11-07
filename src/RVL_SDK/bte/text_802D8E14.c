@@ -2,11 +2,7 @@
 #include "common.h"
 
 typedef s32 SdpInitResult;
-static inline void BteBuildCommandCD38(u8 *p, u8 b) {
- M2C_FIELD(p,u16*,2)=4;
- M2C_FIELD(p,u16*,4)=0;
- p[8]=0xA; p[9]=0xC; p[10]=1; p[11]=b;
-}
+
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
 
 typedef struct BteHidConnView { u8 pad0[0xD]; u8 handle; u8 padE[0x5A]; u8 state; u8 pad69[3]; u8 *link; } BteHidConnView;
@@ -6071,10 +6067,10 @@ s32 fn_802E60E4(void *arg0) {
 }
 
 s32 fn_802E616C(BteFlowSpec *arg0) {
- extern u8 lbl_8041C240[];
- *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
- if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
- return 1;
+extern u8 lbl_8041C240[];
+*(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
+if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
+return 1;
 }
 
 #pragma function_align 4
