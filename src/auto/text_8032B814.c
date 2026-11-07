@@ -288,6 +288,8 @@ extern "C" void fn_80335310(void *, f32);
 extern "C" void fn_80335320(void *, f32);
 extern "C" void fn_80325500(void *, void *, u8);
 extern "C" void fn_803303B0(void *, s32);
+static inline f32 Sub8032BD70(f32 a,f32 b) { return a-b; }
+static inline f32 Add8032BD70(f32 a,f32 b) { return a+b; }
 static inline s32 GradientMode8032BD70(u32 a,u32 b) { s32 mode=0; if(a!=b)mode=2; return mode; }
 static inline void SetGradient8032BD70(void *state,u32 a,u32 b) {
     s32 mode=0;
@@ -345,7 +347,8 @@ extern "C" void fn_8032BD70(void *arg0) {
         bg0 = M2C_FIELD(arg0, u32 *, 0xDC);
         fn_80325500(&bg, &bg0, M2C_FIELD(arg0, u8 *, 0xCE));
 
-        SetGradient8032BD70(&state,fg,bg);
+        flag=0; if(fg!=bg) flag=2;
+        fn_803303B0(&state,flag);
         fg1 = fg; bg1 = bg;
         fn_80330500(&state, &fg1, &bg1);
 
@@ -366,8 +369,8 @@ extern "C" void fn_8032BD70(void *arg0) {
         f31 = tbl[0];
         box[0] = f31; box[1] = f31; box[2] = f31; box[3] = f31;
         fn_80330A20(&state, f31, f31);
-        mtext = (u16 *)M2C_FIELD(arg0, u32 *, 0xD4);
         mcount = M2C_FIELD(arg0, u16 *, 0xFA);
+        mtext = (u16 *)M2C_FIELD(arg0, u32 *, 0xD4);
         mscale = M2C_FIELD(arg0, f32 *, 0x4C);
         measure.head[0] = state.head[0]; measure.head[1] = state.head[1];
         measure.head[2] = state.head[2]; measure.head[3] = state.head[3];
@@ -393,17 +396,16 @@ extern "C" void fn_8032BD70(void *arg0) {
         dv = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) / 3);
         switch(dv) { default:f7=tbl[0];break; case 1:f7=tbl[4];break; case 2:f7=tbl[5];break; }
 
-        f4 = box[3] - box[1];
-        f5 = box[2] - box[0];
+        f3 = box[3]; f2 = box[1]; f1 = box[2]; f0 = box[0];
+        f4 = f3 - f2;
+        f5 = f1 - f0;
         f3 = M2C_FIELD(arg0, f32 *, 0x50) - f4;
         f1 = M2C_FIELD(arg0, f32 *, 0x4C) - f5;
-        f3 = f3 * f7;
-        f1 = f1 * f6;
-        f2 = origin[1] + f3;
-        f1 = origin[0] + f1;
+        f2 = origin[1] + f3 * f7;
+        f1 = origin[0] + f1 * f6;
         box[1] = f2;
-        box[3] = f2 + f4;
         box[0] = f1;
+        box[3] = f2 + f4;
         box[2] = f1 + f5;
 
         idx = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) % 3);
