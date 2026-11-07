@@ -25211,7 +25211,6 @@ static inline void Vec4Set_801B7C8C(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[0]=x
 #pragma opt_common_subs off
 void fn_801B7C8C(s32 arg) {
     typedef struct { f32 v[9]; } Sph;
-    typedef struct { u8 pad[0x84]; s32 (*isActive)(void *); } Vt;
     s32 fn_801887C4(void);
     s32 fn_801C128C(void *);
     M2C_UNK fn_801C8D28(void *);
@@ -25247,7 +25246,7 @@ void fn_801B7C8C(s32 arg) {
 
     saved = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0xCDC);
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0xCDC) = NULL;
-    if (M2C_FIELD(arg0, Vt **, 0x10)->isActive(arg0) == 0) return;
+    if (ActorCheck31(arg0) == 0) return;
     if (M2C_FIELD(arg0, s32 *, 0x3B4) == 2 && fn_801887C4() != 0) return;
     if (M2C_FIELD(arg0, s32 *, 0x3B8) == 3 && M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) >= 1) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0xCDC) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0xCE8);
