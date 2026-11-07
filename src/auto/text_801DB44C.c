@@ -63,7 +63,7 @@ void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     void fn_80096DC8(s32, s32, s32 *, s32 *);
     M2C_UNK fn_80096C94(s32);
     extern const u8 lbl_803C5368[];
-    extern f32 lbl_80573D78;
+    extern const f32 lbl_80573D78;
     s32 sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
     s32 *tbl;
     void *obj;
@@ -380,7 +380,7 @@ void fn_801DBD48(void *arg0) {
  void fn_801DBECC(void *);
     void fn_80096D40(s32,s32,f32 *);
     extern u8 lbl_8043B210[];
-    extern f32 lbl_80573D78;
+    extern const f32 lbl_80573D78;
     extern f32 lbl_80573D84;
     extern f32 lbl_80573D88;
     s32 a,b;
@@ -637,7 +637,7 @@ void fn_801DC8B0(void *arg0) {
     unsigned long strlen(const char *);
     void *fn_803ACD98(void *, const char *, s32, s32);
     extern char *lbl_8056FC10;
-    extern f32 lbl_80573D78;
+    extern const f32 lbl_80573D78;
     s32 v0, v1, t;
     s32 i;
     void *p;
@@ -688,8 +688,8 @@ void fn_801DC8B0(void *arg0) {
 }
 
 s32 fn_801DD798(void *arg0) {
-    extern f32 lbl_80573D78;
-    extern f32 lbl_80573D7C;
+    extern const f32 lbl_80573D78;
+    extern const f32 lbl_80573D7C;
     extern f32 lbl_80573D98;
     f32 value;
 
@@ -963,7 +963,7 @@ void fn_801DE220(void *arg0, s32 arg1) {
     M2C_UNK fn_80096C94(s32);
     extern const u8 lbl_803C5368[];
     extern u8 lbl_8043B210[];
-    extern f32 lbl_80573D78, lbl_80573D7C, lbl_80573D9C, lbl_80573DF4;
+    extern const f32 lbl_80573D78, lbl_80573D7C, lbl_80573D9C, lbl_80573DF4;
     extern const f32 lbl_80573DA0, lbl_80573DB4, lbl_80573DD8, lbl_80573DDC, lbl_80573DE0, lbl_80573DE4, lbl_80573DE8, lbl_80573DEC, lbl_80573DF0, lbl_80573DF8, lbl_80573DFC, lbl_80573E00;
     u8 buf[0x20];
     s32 i;
@@ -1067,7 +1067,7 @@ void fn_801DE220(void *arg0, s32 arg1) {
 void fn_801DE7F4(void *arg0,s32 arg1,s32 arg2,s32 arg3,f32 phase) {
 s32 fn_803A0C8C(s32,s32,f32);
 void fn_800B75A8(s32,s32,s32,s32,s32,s32,f32);
-extern f32 lbl_80573D78,lbl_80573D7C,lbl_80573D9C,lbl_80573DF4,lbl_80573E04,lbl_80573E08,lbl_80573E0C;
+extern const f32 lbl_80573D78,lbl_80573D7C,lbl_80573D9C,lbl_80573DF4,lbl_80573E04,lbl_80573E08,lbl_80573E0C;
 s32 positions[32],colors[32];
 s32 negative=0;
 s32 n;
@@ -1108,7 +1108,7 @@ s32 fn_8036E4CC(s32,u32);
 void fn_8036E734(void*,s32,s32);
 s32 fn_803A0C8C(s32,s32,f32);
 void fn_801DE120(void*,s32*,s32*,f32);
-extern f32 lbl_80573E10,lbl_80573D7C,lbl_80573D78,lbl_80573E20,lbl_80573E24,lbl_80573DC0,lbl_80573E14,lbl_80573E18,lbl_80573E1C,lbl_80573E2C,lbl_80573E28,lbl_80573DAC;
+extern const f32 lbl_80573E10,lbl_80573D7C,lbl_80573D78,lbl_80573E20,lbl_80573E24,lbl_80573DC0,lbl_80573E14,lbl_80573E18,lbl_80573E1C,lbl_80573E2C,lbl_80573E28,lbl_80573DAC;
 s32 c1, c2;
 ColorVertex v[9];
 f32 t;
@@ -1131,8 +1131,7 @@ v[1].y=v[3].y=v[6].y=(lbl_80573E20 - lbl_80573E24 * t) - lbl_80573DC0;
 v[2].y=v[4].y=v[5].y=v[8].y=lbl_80573E20;
 v[0].z=v[1].z=v[2].z=v[3].z=v[4].z=v[5].z=v[6].z=v[7].z=v[8].z=lbl_80573D78;
 fn_801DE120(arg0,&c1,&c2,t);
-color=fn_803A0C8C(c1,0xFFDAF8FF,M2C_FIELD(arg0,f32*,0xbc));
-v[0].color=v[1].color=v[3].color=v[6].color=v[7].color=color;
+v[0].color=v[1].color=v[3].color=v[6].color=v[7].color=fn_803A0C8C(c1,0xFFDAF8FF,M2C_FIELD(arg0,f32*,0xbc));
 v[2].color=v[4].color=v[5].color=v[8].color=fn_803A0C8C(c2,0xFF65BCE5,M2C_FIELD(arg0,f32*,0xbc));
 fn_8036E734(v,9,3);
 v[0].x=v[1].x=lbl_80573E14;
