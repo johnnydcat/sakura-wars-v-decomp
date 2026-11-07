@@ -884,6 +884,7 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
 #pragma opt_common_subs off
 void fn_8014C6B0(void *arg0) {
     s32 fn_80188764(void);
