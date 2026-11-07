@@ -112,7 +112,7 @@ if(ratio<lbl_80573830)ratio=lbl_80573830;
 return ratio<=M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),f32*,0xA8);
 }
 static inline f32 ScriptLerp855E0(f32 end, f32 start, f32 rate) { return (end - start) * rate + start; }
-static inline u8 *ScriptElem855E0(void *obj, u32 index) { return (u8 *) M2C_FIELD(obj, u8 **, 0x40) + index; }
+static inline u8 *ScriptElem855E0(u8 *base, u32 index) { return base + index; }
 extern s8 lbl_8056FFD8;
 extern s32 lbl_8056FFE0[2];
 extern u8 lbl_80405310[];
@@ -19813,6 +19813,7 @@ void fn_801ACBDC(void *arg0) {
  struct V4 u;
  s32 flag;
  s32 check;
+ s32 stored;
  if (fn_801887C4() == 0) {
   M2C_FIELD(arg0,s32 *,0x4D8) = 1;
   return;
@@ -19830,7 +19831,8 @@ void fn_801ACBDC(void *arg0) {
  check = fn_801C113C(arg0) == 0;
  if (check) {
   flag = 0;
-  if (M2C_FIELD(lbl_8056FFBC,f32 *,0x30A4) >= fn_800B4758(M2C_FIELD(arg0,s32 *,0x238) + 0x7D4) && fn_801C9A28(arg0, &pos, &dir)) {
+  if (M2C_FIELD(lbl_8056FFBC,f32 *,0x30A4) >= fn_800B4758(M2C_FIELD(arg0,s32 *,0x238) + 0x7D4)
+      && fn_801C9A28(arg0, &pos, &dir)) {
    void *g = lbl_8056FFBC;
    flag = 1;
    M2C_FIELD(arg0,f32 *,0xBC) = M2C_FIELD(g,f32 *,0x74);
@@ -19840,11 +19842,11 @@ void fn_801ACBDC(void *arg0) {
    M2C_FIELD(arg0,u32 *,0xA4) |= 0x02000000;
    M2C_FIELD(arg0,u32 *,0xB0) |= 0x40;
   }
-  M2C_FIELD(arg0,s32 *,0x4DC) = flag;
-  if (flag == 0) {
-   f32 dx, dz;
-   dz = pos.z - M2C_FIELD(arg0,f32 *,0xC4);
-   dx = pos.x - M2C_FIELD(arg0,f32 *,0xBC);
+  stored = flag;
+  M2C_FIELD(arg0,s32 *,0x4DC) = stored;
+  if (stored == 0) {
+   f32 dz = pos.z - M2C_FIELD(arg0,f32 *,0xC4);
+   f32 dx = pos.x - M2C_FIELD(arg0,f32 *,0xBC);
    M2C_FIELD(arg0,f32 *,0x3C0) = lbl_80573600;
    M2C_FIELD(arg0,f32 *,0x3BC) = dx;
    M2C_FIELD(arg0,f32 *,0x3C4) = dz;
@@ -24741,7 +24743,7 @@ context=M2C_FIELD(camera,void**,0x28);
 fn_8036EEEC((s32)context,fn_8035EB38(M2C_FIELD(camera,void**,0x24)),&pos,(u8*)arg0+0x84);
 {
 f32 minimum, depth, vertical, horizontal;
-f32 xValue, xOffset, yValue, yOffset, baseDepth, depthOffset;
+f32 depthOffset, baseDepth, yOffset, yValue, xOffset, xValue;
 xValue=M2C_FIELD(arg0,f32*,0x84);
 xOffset=lbl_80573714;
 yValue=M2C_FIELD(arg0,f32*,0x88);
