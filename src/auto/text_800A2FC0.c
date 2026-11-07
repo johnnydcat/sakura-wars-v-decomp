@@ -4655,7 +4655,6 @@ void fn_800AB0C4(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x58) = arg1;
 }
 
-#pragma opt_common_subs off
 void fn_800AB130(void *arg0) {
     void fn_800AB44C(s32);
     void fn_800AB470(s32);
