@@ -35,21 +35,6 @@ static inline u32 PackColor8002B424(f32 scale, const f32 *c) {
     return rg|(((s32)(scale*c[3])<<24)|(((s32)(scale*c[2])<<16)&0xFF0000));
 }
 typedef struct DistanceBounds8002B424 { f32 distance; f32 bounds[4]; } DistanceBounds8002B424;
-typedef struct DistanceValue8002B424 { f32 value; } DistanceValue8002B424;
-static inline void ScaleBounds8002B424(f32 *scale, const f32 *value, const f32 *bounds) {
-    if (*value > bounds[1]) *scale *= bounds[3];
-    else if (*value < bounds[0]) *scale *= bounds[2];
-    else *scale *= (bounds[3]-bounds[2])*((*value-bounds[0])/(bounds[1]-bounds[0]))+bounds[2];
-}
-static inline void MeasureLength8002B424(f32 *out, void *vector) {
-    f32 fn_803A1194(void *);
-    *out=fn_803A1194(vector);
-}
-static inline f32 InterpolateBounds8002B424(const f32 *value, const f32 *bounds) {
-    if (*value > bounds[1]) return bounds[3];
-    if (*value < bounds[0]) return bounds[2];
-    return (bounds[3]-bounds[2])*((*value-bounds[0])/(bounds[1]-bounds[0]))+bounds[2];
-}
 M2C_UNK fn_803A1010();
 typedef struct Vec80036E70 { f32 x,y,z,w; } Vec80036E70;
 extern f32 lbl_803B7B68[];
@@ -5807,7 +5792,8 @@ void fn_80013384(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
     s32 fn_80230D1C(s32);
 
     if (arg1 < 0) {
@@ -5822,6 +5808,7 @@ M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
     }
     return arg0;
 }
+#pragma cplusplus reset
 
 M2C_UNK fn_8001340C(s32 arg0, s32 arg1) {
     s32 fn_80230D1C(s32);
