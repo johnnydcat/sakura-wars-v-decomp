@@ -148,11 +148,11 @@ static inline s32 group_index_known(void *mgr, s32 id, u32 value) {
  return -1;
 }
 static inline s32 group_index_known_n(void *mgr, s32 id, u32 value, u32 groups) {
- GroupEntry *e;
- u32 n;
- u32 *list;
  u32 i;
+ u32 *list;
+ GroupEntry *e;
  void *manager=mgr;
+ u32 n;
  e=group_find_n_w(0,manager,id,groups);
  n=e?e->count:0;
  e=group_find_n_w(0,manager,id,groups);
@@ -542,7 +542,7 @@ extern "C" void *lbl_8056FF68;
 extern "C" void fn_8014A4C4(void *arg0) {
 s32 fn_8019F184(void); void fn_801A1818(s32,s32,s32,s32,f32);
 s32 prev,next; s32 id; s32 removed,enabled; u32 count;
-s32 ret; void *mgr,*p; GroupEntry *entry;
+s32 ret; void *mgr,*p; GroupEntry *entry; u32 groups;
 id=M2C_FIELD(lbl_8056FF68,s32*,0xC);
 entry=group_find_w(0,M2C_FIELD(lbl_8056FFBC,void**,0x50),id);
 removed=0;enabled=1;
@@ -552,7 +552,8 @@ count=entry->count;
 if(count>=2 && enabled) {
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x90)) {
 mgr=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-id=group_index_known_n(mgr,id,M2C_FIELD(lbl_8056FF68,u32*,8),M2C_FIELD(mgr,u32*,0xB7C));
+groups=M2C_FIELD(mgr,u32*,0xB7C);
+id=group_index_known_n(mgr,id,M2C_FIELD(lbl_8056FF68,u32*,8),groups);
 prev=id-1;next=id+1;
 if(fn_8019F8C0((u8*)arg0+0x34)==0x12)count=3;
 if(prev<0)prev=count-1;
