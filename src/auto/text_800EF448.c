@@ -208,10 +208,10 @@ static inline void UnkVec3_Set(UnkVec3 *v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
-static inline void UnkVec3_SetRev(UnkVec3 *v, f32 x, f32 y, f32 z) {
-    v->x = z;
+static inline void UnkVec3_SetRev(UnkVec3 *v, f32 z, f32 y, f32 x) {
+    v->x = x;
     v->y = y;
-    v->z = x;
+    v->z = z;
 }
 
 typedef struct {
