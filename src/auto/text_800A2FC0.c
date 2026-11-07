@@ -19099,7 +19099,6 @@ case 7:lbl_80570B6C &= 0x10;SetStateDA7B8(arg0,&lbl_803C9750);break;
 #pragma cplusplus reset
 extern "C" const f32 lbl_80571F98;
 extern "C" const f32 lbl_80571F9C;
-extern "C" const Triple lbl_803C9750;
 extern "C" void fn_800C91EC(void *);
 extern "C" void fn_800C9520(void *);
 extern "C" void fn_800C8F70(void *arg0) {
