@@ -10,7 +10,7 @@ static inline s32 MenuRepeat8014(u32 mask) {
  extern void *lbl_8056FF40;
  s32 fn_80188764(void);
  if (!lbl_8056FF40 || !fn_80188764()) return 0;
- return ((M2C_FIELD(lbl_8056FF40,u32*,0x94)&mask)|(M2C_FIELD(lbl_8056FF40,u32*,0x90)&mask))!=0;
+ return ((M2C_FIELD(lbl_8056FF40,u32*,0x94)&mask)|(M2C_FIELD(lbl_8056FF40,u32*,0x90)&mask))>0;
 }
 typedef enum EventMode8014 { EventModeIdle8014 = 1, EventModeActive8014 = 2 } EventMode8014;
 typedef struct EventBits8014 { u32 unk0; u32 high:28; u32 bit8:1; u32 low:3; } EventBits8014;
