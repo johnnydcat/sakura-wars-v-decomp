@@ -17188,15 +17188,15 @@ f32 increment;
 f32 depth;
 f32 one;
 f32 offset;
+f32 step;
+f32 right;
 f32 spacing;
 f32 left;
-f32 right;
-f32 step;
-f32 delta;
-f32 alpha;
-f32 z;
-f32 pos;
 f32 width;
+f32 delta;
+f32 pos;
+f32 z;
+f32 alpha;
 s32 i;
 s32 j;
 u32 saved;
@@ -17222,7 +17222,7 @@ normal=(u8*)lbl_8056FFBC+0x3054;
 depth=M2C_FIELD(lbl_8056FFBC,f32*,0x304C);
 spacing=M2C_FIELD(lbl_8056FFBC,f32*,0x3048);
 delta=increment*depth;
-z=(one-pos);z=z*depth;
+z=(one-pos)*depth;
 if(((s32 (*)(void*))fn_801A6F24)(arg0)){color1=0xFFFF8000;color2=0x72FF8000;}else{color1=0xFFBFBFBF;color2=color1;}
 vi=(void*)lbl_805709A0;
 alpha=lbl_805735AC;
@@ -17260,7 +17260,7 @@ fn_8036E950();fn_8036E3A4();
 fn_80362968(lbl_805709A0);
 {void *restore=(void*)lbl_805709A0;
 fn_80362BB0((s32)restore);
-M2C_FIELD(M2C_FIELD(restore,void**,0x120),u16*,0x42)=saved%0x10000;}
+M2C_FIELD(M2C_FIELD(restore,void**,0x120),u16*,0x42)=saved&0xFFFF;}
 }
 }
 #pragma dont_inline reset
@@ -31297,6 +31297,7 @@ block_17:
 #pragma use_lmw_stmw on
 #pragma cplusplus on
 #pragma global_optimizer off
+#pragma dont_inline off
 extern "C" void fn_801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
@@ -31312,11 +31313,11 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    register s32 *base;
-    register u32 count;
-    register s32 min;
-    register s32 *walk;
-    register u32 i;
+    s32 *base;
+    u32 count;
+    s32 min;
+    s32 *walk;
+    u32 i;
     s32 offset;
     void *obj;
     s32 height;
@@ -31404,6 +31405,7 @@ extern "C" void fn_801C4808(void *arg0) {
         fn_801C2FA8(arg0, M2C_FIELD(a, s32 *, 0x90), 0);
     }
 }
+#pragma dont_inline reset
 #pragma global_optimizer reset
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -36277,7 +36279,7 @@ void fn_801D1618(void *arg0){
  fn_80095D1C(0x105);manager=fn_80095D1C(0x100D);
  switch(M2C_FIELD(arg0,s32*,0x58)){
  case 0:
- if(M2C_FIELD(arg0,u32*,4)&0x200){fail=-1;fn_8009429C(arg0,&fail);return;}
+ if(M2C_FIELD(arg0,volatile u32*,4)&0x200){fail=-1;fn_8009429C(arg0,&fail);return;}
  M2C_FIELD(arg0,u32*,4)|=0x600;
  fn_801CFE44(M2C_FIELD(arg0,void**,0xCC),1,0,0);
  p=fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0xCC),void**,0x34),void**,0x38),void**,0));M2C_FIELD(p,f32*,0xAC)=lbl_80573A38;M2C_FIELD(p,u32*,0xF0)|=0x80000000;
