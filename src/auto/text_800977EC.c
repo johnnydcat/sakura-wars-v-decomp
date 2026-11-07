@@ -15,8 +15,12 @@ typedef struct {
     IVec3 v78;
 } IVecObj;
 inline void IVecObj_Set(IVecObj *o, const IVec3 *a, const IVec3 *b, const IVec3 *c) {
-    o->v8 = *a;
-    o->v1C = *b;
+    o->v8.x = a->x;
+    o->v8.y = a->y;
+    o->v8.z = a->z;
+    o->v1C.x = b->x;
+    o->v1C.y = b->y;
+    o->v1C.z = b->z;
     o->v30 = *c;
 }
 
