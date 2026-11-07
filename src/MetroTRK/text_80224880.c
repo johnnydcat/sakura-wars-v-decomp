@@ -292,10 +292,9 @@ static inline s32 TRKEnableTrace(void) {
 }
 static inline void TRKStepDecrement(void) {
     extern u8 lbl_8044DF58[24];
-    s32 *s = (s32 *)(u32)lbl_8044DF58;
 
-    if (s[1] == 0) {
-        s[2]--;
+    if (M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0) {
+        M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
     }
 }
 static inline void TRKDoStep(void) {
@@ -1959,6 +1958,25 @@ s32 fn_80227104(void) {
     fn_80225588();
     return 0;
 }
+
+#pragma auto_inline off
+s32 fn_80227170(void) {
+    M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
+    extern s32 lbl_805700D0;
+    s32 buf[0x10];
+    s32 id;
+    fn_8022502C(buf, 0, 0x40);
+    id = lbl_805700D0 + 1;
+    *(u8 *) &buf[1] = 0x80;
+    buf[0] = 0x40;
+    *(u8 *) &buf[2] = 0;
+    buf[3] = id;
+    lbl_805700D0 = id; lbl_805700D0 += 1;
+    ((s32 (*)(void *, s32)) fn_80225864)(buf, 0x40);
+    fn_8022540C();
+    return 0;
+}
+#pragma auto_inline reset
 
 s32 fn_802271DC(void *arg0) {
  extern s32 lbl_805700D0;
