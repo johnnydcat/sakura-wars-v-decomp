@@ -7275,19 +7275,18 @@ M2C_UNK fn_80360E18();
 M2C_UNK fn_80360EA0();
 void fn_8039F0F0(f32,f32,const char*,...);
 void *pad = lbl_8043B948[0];
-const char *base; s32 *p; s32 n;
+s32 *p; s32 n;
 fn_80360E3C();
 fn_80360E18(12);
-base=lbl_803B7400;
 p=(s32*)fn_80017BB0();
-fn_8039F0F0(lbl_80570EB8,lbl_80570EB8,base+0x4D,p[0]);
-fn_8039F0F0(lbl_80570EB8,lbl_80570EBC,base+0x4D,p[1]);
-fn_8039F0F0(lbl_80570EC0,lbl_80570EA8,base+0x4D,lbl_8056EC74);
-fn_8039F0F0(lbl_80570EC0,lbl_80570EC4,base+0x50);
-fn_8039F0F0(lbl_80570EC8,lbl_80570EC4,base+0x52);
-fn_8039F0F0(lbl_80570EC0,lbl_80570ECC,base+0x4D,lbl_8056EC74);
+fn_8039F0F0(lbl_80570EB8,lbl_80570EB8,lbl_803B7400+0x4D,p[0]);
+fn_8039F0F0(lbl_80570EB8,lbl_80570EBC,lbl_803B7400+0x4D,p[1]);
+fn_8039F0F0(lbl_80570EC0,lbl_80570EA8,lbl_803B7400+0x4D,lbl_8056EC74);
+fn_8039F0F0(lbl_80570EC0,lbl_80570EC4,lbl_803B7400+0x50);
+fn_8039F0F0(lbl_80570EC8,lbl_80570EC4,lbl_803B7400+0x52);
+fn_8039F0F0(lbl_80570EC0,lbl_80570ECC,lbl_803B7400+0x4D,lbl_8056EC74);
 n=(s32)fn_8000F2E4();
-fn_8039F0F0(lbl_80570ED0,lbl_80570ED4,base+0x54,fn_8000F2D8(),n);
+fn_8039F0F0(lbl_80570ED0,lbl_80570ED4,lbl_803B7400+0x54,fn_8000F2D8(),n);
 if(M2C_FIELD(pad,u32*,0x64)&1){
  if(--M2C_FIELD(arg0,s32*,0x74)<0){fn_80016564(arg0);M2C_FIELD(arg0,s32*,0x74)=22;}
 }
@@ -9899,6 +9898,7 @@ s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     void *p;
     s32 off;
     u32 i;
+    s32 ok;
 
     fn_8001BAB4((void *) arg0);
     zero = 0;
@@ -9927,8 +9927,9 @@ s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     } else {
         M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
     }
+    ok = M2C_FIELD(arg0, s32 *, 0x98);
     M2C_FIELD(arg0, u32 *, 0x9C) |= 8;
-    if (M2C_FIELD(arg0, s32 *, 0x98) != 0) {
+    if (ok != 0) {
         for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); off += 4, i++) {
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x98) + off, s32 *, 0) = 0;
         }
@@ -20991,6 +20992,7 @@ void fn_800382F8(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
+#pragma opt_common_subs off
 void fn_8003846C(void *arg0, f32 farg0) {
     typedef struct { f32 x, y, z, w; } Vec4;
     M2C_UNK fn_80038728(void *, s32);
