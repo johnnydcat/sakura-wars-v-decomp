@@ -2417,7 +2417,6 @@ s32 fn_80185FC4(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_8001FB40(s32, s32, s32);
     M2C_UNK fn_800AF6DC(void *, s32, s32);
-    M2C_UNK fn_8018609C();
     void fn_801868B0(void *);
     extern const char lbl_803C20B8[];
     s32 *temp_r3;
@@ -17024,6 +17023,7 @@ s32 fn_801A6F24(void) {
 
 #pragma opt_pointer_arith off
 void fn_801A6F84(void *arg0) {
+#pragma opt_common_subs off
 M2C_UNK fn_8001A7F8(void*,f32);
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
 M2C_UNK fn_8039E270(void*,s32);
@@ -17043,7 +17043,7 @@ s32 rot[4];
 struct Quat offset,t0,t1,t2;
 struct Quat trans1,scale1,trans2,scale2,scale3;
 f32 length,radius,alpha;
-register f32 *angles=(f32*)((u8*)lbl_8056FFBC+0x2fac);
+f32 *angles=(f32*)((u8*)lbl_8056FFBC+0x2fac);
 u8 *part=(u8*)lbl_8056FFBC+0x2f88;
 void *m;
 fn_803A1240(&t0,(s32)part+0x10,(s32)part);
@@ -17085,6 +17085,7 @@ fn_8039E3D0((s32)m,(s32)mat,&scale3);
 fn_8039E270((u8*)M2C_FIELD(arg0,void**,0x5c)+0x10,(s32)m);
 alpha=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0x0ed00000)==0x0ed00000)?lbl_805735AC:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 fn_8001A7F8(M2C_FIELD(arg0,void**,0x5c),alpha);
+#pragma opt_common_subs reset
 }
 #pragma opt_pointer_arith reset
 
@@ -28020,7 +28021,7 @@ void fn_801BD9C4(void *arg0) {
 s32 fn_801BD9DC(void *arg0, u8 *arg1) {
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     void *p;
-    s32 size = 0x10C;
+    s32 size;
     void *node;
 
     M2C_FIELD(arg1, s32 *, 0x80) = M2C_FIELD(arg0, s32 *, 0x48);
@@ -28072,6 +28073,7 @@ s32 fn_801BD9DC(void *arg0, u8 *arg1) {
     M2C_FIELD(arg1, s32 *, 0x4C) = M2C_FIELD(arg0, s32 *, 0xF8);
     M2C_FIELD(arg1, s32 *, 0x50) = M2C_FIELD(arg0, s32 *, 0xFC);
     M2C_FIELD(arg1, s32 *, 0x54) = M2C_FIELD(arg0, s32 *, 0x100);
+    size = 0x10C;
     M2C_FIELD(arg1, s32 *, 0x58) = M2C_FIELD(arg0, s32 *, 0x104);
     M2C_FIELD(arg1, s32 *, 0x5C) = M2C_FIELD(arg0, s32 *, 0x108);
     M2C_FIELD(arg1, f32 *, 0x60) = M2C_FIELD(arg0, f32 *, 0x11C);
