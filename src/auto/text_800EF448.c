@@ -46361,9 +46361,10 @@ extern "C" void fn_80147FD4(void *arg0) {
 #pragma pop
 
 #pragma push
-#pragma cplusplus off
-void fn_80147FF8(void *arg0) {
-    void fn_8014B7F0(void);
+#pragma cplusplus on
+extern "C" void fn_80147FF8(void *arg0) {
+    M2C_UNK fn_8014B7F0();
+
     if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || M2C_FIELD(arg0, s32 *, 0x4C) == 4) return;
     fn_8014B7F0();
 }
