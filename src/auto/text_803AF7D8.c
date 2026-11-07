@@ -16,6 +16,14 @@ static inline void call803B1B38(void *p, s32 off) {
 }
 #pragma pop
 
+#pragma push
+#pragma always_inline on
+#pragma optimization_level 2
+static inline void call803B034C(void *p, s32 off) {
+    M2C_UNK fn_803B034C(void *);
+    fn_803B034C((u8 *) p + *(s32 *) ((u8 *) p + off) - 0x50);
+}
+#pragma pop
 
 typedef struct StreamEntry {
     s32 kind;
@@ -849,9 +857,10 @@ extern "C" void fn_803B0B20(void *arg0) {
 #pragma scheduling off
 void fn_803B0B70(void *arg0) {
  void fn_803B0B20(void *);
- u32 offset=0x160;
  u8 *base=(u8*)arg0;
- fn_803B0B20(base+*(s32*)(base+offset)-0x50);
+ u32 offset=0x160;
+ offset=*(s32*)(base+offset);
+ fn_803B0B20(base+offset-0x50);
 }
 #pragma pop
 
@@ -860,13 +869,13 @@ void fn_803B0B70(void *arg0) {
 #pragma push
 #pragma dont_inline on
 #pragma optimization_level 1
+#pragma scheduling off
 void fn_803B0B84(void *arg0) {
  M2C_UNK fn_803B034C(void *);
  u8 *base=(u8*)arg0;
- s32 offset=0x160;
- base+=*(s32*)(base+offset);
- base-=0x50;
- fn_803B034C(base);
+ u32 offset=0x160;
+ offset=*(s32*)(base+offset);
+ fn_803B034C(base+offset-0x50);
 }
 #pragma pop
 
