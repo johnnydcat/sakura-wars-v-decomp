@@ -6859,6 +6859,7 @@ s32 fn_80372650(const s32 *arg0) {
     extern u8 lbl_8050D7E0[208];
     s32 sp8[6];
     s32 size;
+    s32 a;
 
     sp8[0] = arg0[0x24 / 4];
     sp8[1] = arg0[0x34 / 4];
@@ -6866,9 +6867,10 @@ s32 fn_80372650(const s32 *arg0) {
     sp8[3] = arg0[0x18 / 4];
     sp8[4] = arg0[0x1C / 4];
     sp8[5] = arg0[0x20 / 4];
-    M2C_FIELD(lbl_8050D7E0, s32 *, 0xC0) = size = (fn_8039AA1C(sp8) + 0x3F) & ~0x3F;
-    size += arg0[0x30 / 4];
+    a = (fn_8039AA1C(sp8) + 0x3F) & ~0x3F;
+    size = a + arg0[0x30 / 4];
     size += (arg0[0x3C / 4] + 0x3F) & ~0x3F;
+    M2C_FIELD(lbl_8050D7E0, s32 *, 0xC0) = a;
     return size;
 }
 #pragma opt_common_subs reset
@@ -15132,14 +15134,15 @@ void fn_803825F4(s32 arg0, void *arg1) {
 #pragma cplusplus on
 #pragma optimization_level 3
 extern "C" void fn_80382704(void *arg0) {
- extern s32 lbl_80570AAC;
- if (((Stream *)(lbl_80570AAC + 0x8C))->open(-1) != 0) {
- if (M2C_FIELD(arg0,s32 *,0x68)&8) {
- M2C_FIELD(arg0,s32 *,0x68) &= ~8;
- ((Stream *)((u8*)arg0+0x6C))->close();
- }
- ((Stream *)(lbl_80570AAC+0x8C))->close();
- }
+    extern s32 lbl_80570AAC;
+
+    if (((Stream *)(lbl_80570AAC + 0x8C))->open(-1) != 0) {
+        if (M2C_FIELD(arg0, s32 *, 0x68) & 8) {
+            M2C_FIELD(arg0, volatile s32 *, 0x68) &= ~8;
+            ((Stream *)((u8 *)arg0 + 0x6C))->close();
+        }
+        ((Stream *)(lbl_80570AAC + 0x8C))->close();
+    }
 }
 #pragma cplusplus reset
 
@@ -16043,8 +16046,9 @@ void fn_80384504(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 flags) {
 void fn_8038464C(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80384504(s32, const void *, s32, s32, s32);
     M2C_UNK fn_8038E4B0(s32);
+    u32 kind = M2C_FIELD(arg1, const u32 *, 0) >> 28;
 
-    if (M2C_FIELD(arg1, const u32 *, 0) >> 28 == 3) {
+    if (kind == 3) {
         if (M2C_FIELD(arg1, const s16 *, 0x14) != 0) {
             fn_8038E4B0(arg3);
         }
