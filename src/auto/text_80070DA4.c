@@ -291,7 +291,6 @@ void fn_800712C0(void *arg0) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma dont_inline on
-#pragma opt_common_subs off
 s32 fn_80071328(void *arg0, u32 *arg1) {
     extern char *lbl_8056FC10;
     M2C_UNK fn_8037EDD0(void *, void *, s32);
