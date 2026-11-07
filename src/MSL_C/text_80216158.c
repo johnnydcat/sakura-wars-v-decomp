@@ -47,9 +47,12 @@ static inline s32 MslIsUpper(s32 c) {
     return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x200;
 }
 static inline s32 MslWIsUpper(u16 c) {
-    return ((u32)c < 0x100)
-        ? (M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200)
-        : 0;
+    s32 flag;
+    if ((u32)c >= 0x100)
+        flag = 0;
+    else
+        flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200;
+    return flag;
 }
 struct decimal;
 void fn_80216344(struct decimal *, struct decimal *, struct decimal *);
@@ -4142,9 +4145,9 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
     decform form;
     s8 temp[0x200];
     s8 *p;
-    u8 *q;
     s32 n;
     s32 digits;
+    u8 *q;
     s32 sign;
     s32 int_digits;
     s32 frac_digits;
@@ -4206,7 +4209,11 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
             } else {
                 format->precision = d.sig.length - 1;
             }
-            format->conversion_char = (format->conversion_char == 'g') ? 'e' : 'E';
+            if (format->conversion_char == 'g') {
+                format->conversion_char = 'e';
+            } else {
+                format->conversion_char = 'E';
+            }
             goto e_format;
         }
         if (format->alternate_form) {
