@@ -42094,6 +42094,7 @@ void fn_8006E780(void *arg0) {
  }
  }
 }
+#pragma global_optimizer reset
 
 void fn_8006EB50(void) {
 
