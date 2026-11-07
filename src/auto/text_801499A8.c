@@ -134,11 +134,13 @@ static inline u32 *group_list_n(void *mgr, s32 id, u32 count) {
     return NULL;
 }
 static inline s32 group_index_known(void *mgr, s32 id, u32 value) {
- u32 groups=M2C_FIELD(mgr,u32*,0xB7C);
- u32 n=group_count_n(mgr,id,groups);
- u32 *list=group_list_n(mgr,id,groups);
- u32 i;
- for(i=0;i<n;i++,list++) { if(value==*list) return i; }
+ u32 i,n;
+ u32 *list;
+ u32 groups;
+ groups=M2C_FIELD(mgr,u32*,0xB7C);
+ n=group_count_n(mgr,id,groups);
+ list=group_list_n(mgr,id,groups);
+ for(i=0;i<n;list++,i++) { if(value==*list) return i; }
  return -1;
 }
 static inline u32 group_count(void *mgr, s32 id) {
@@ -530,14 +532,8 @@ if(fn_8019F8C0((u8*)arg0+0x34)==4 && M2C_FIELD(lbl_8056FF68,s32*,0x248)==0)enabl
 count=entry->count;
 if(count>=2 && enabled) {
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x90)) {
-u32 n,*list,i,value,groups;
 mgr=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-value=M2C_FIELD(lbl_8056FF68,u32*,8);
-groups=M2C_FIELD(mgr,u32*,0xB7C);
-n=group_count_n(mgr,id,groups);list=group_list_n(mgr,id,groups);
-for(i=0;i<n;i++,list++) {if(value==*list) {id=i;goto found;}}
-id=-1;
-found:
+id=group_index_known(mgr,id,M2C_FIELD(lbl_8056FF68,u32*,8));
 prev=id-1;next=id+1;
 if(fn_8019F8C0((u8*)arg0+0x34)==0x12)count=3;
 if(prev<0)prev=count-1;
