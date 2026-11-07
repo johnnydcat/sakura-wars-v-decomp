@@ -32043,12 +32043,6 @@ return 0;
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-static inline void CriResetInfo_80275DD0(void *obj, CriInfo44 *sub) {
-    s32 channel = M2C_FIELD(obj, s32 *, 0x2070);
-    if (M2C_FIELD(obj, s32 *, 0x2080) < 0) M2C_FIELD(obj, s32 *, 0x2080) = fn_802707F8((s32)obj, channel) + 4;
-    if (M2C_FIELD(sub, s32 *, 0x24) < 0) *sub = M2C_FIELD(obj, CriInfo44 *, 0xe00);
-}
-
 s32 fn_80275DD0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 *arg4){
 #pragma dont_inline on
 s32 fn_80276340(void*);s32 fn_80276504(void*,s32*,s32,s32,s32*);s32 fn_80278088(void*,s32*);s32 fn_802786A8(void*,s32);s32 fn_80278874(void*,s32);s32 fn_802791F0(s32,s32,s32);void fn_8027A600(void*);void fn_8027A614(void*);
