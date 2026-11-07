@@ -325,7 +325,7 @@ static inline void SetFieldDC(void *arg0, UnkU16x3 *v) {
         OSRestoreInterrupts(level);
         return;
     }
-    memcpy(obj + 0xDC, &v, 6);
+    memcpy(obj + 0xDC, v, 6);
     M2C_FIELD(arg0, u32 *, 4) |= 0x40000;
     OSRestoreInterrupts(level);
 }
