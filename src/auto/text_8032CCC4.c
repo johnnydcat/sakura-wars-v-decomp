@@ -327,6 +327,27 @@ extern "C" void fn_8032D570(void *arg0, Vec2f8032 *arg1, Rect8032 *arg2, u8 arg3
     fn_80325B90(&sp[2], &sp[0], e5, val, p, arg3);
 }
 
+static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
+    extern u8 lbl_80424138[];
+    u8 *T = lbl_80424138 + kind * 10;
+    f32 *s = &tex.x;
+    u8 i1 = T[9];
+    u8 i2 = T[8];
+    s32 d0 = (s32)T[bx + i2] - (s32)T[a + i2];
+    s32 d1 = (s32)T[by + i1] - (s32)T[a + i1];
+    f32 fx = size[0] / ((f32)d0 * s[i2]);
+    f32 fy = size[1] / ((f32)d1 * s[i1]);
+    f32 v0 = (f32)T[a + i2];
+    f32 v1 = (f32)T[a + i1];
+    f32 x;
+    qa[i2] = v0; qc[i2] = v0;
+    qa[i1] = v1; qb[i1] = v1;
+    x = v0 + fx;
+    qb[i2] = x; qd[i2] = x;
+    x = v1 + fy;
+    qc[i1] = x; qd[i1] = x;
+}
+
 #pragma push
 #pragma sdata2_threshold 0
 extern "C" void fn_8032D680(void *arg0, Vec2f8032 *arg1, void *arg2, Rect8032 *arg3, u8 arg4) {
@@ -492,26 +513,7 @@ static inline f64 SignedToDouble8032(s32 x) {
     u.w[1] = (u32)x ^ 0x80000000;
     return u.d - lbl_803D84C8[0];
 }
-static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
-    extern u8 lbl_80424138[];
-    u8 *T = lbl_80424138 + kind * 10;
-    f32 *s = &tex.x;
-    u8 i1 = T[9];
-    u8 i2 = T[8];
-    s32 d0 = (s32)T[bx + i2] - (s32)T[a + i2];
-    s32 d1 = (s32)T[by + i1] - (s32)T[a + i1];
-    f32 fx = size[0] / ((f32)d0 * s[i2]);
-    f32 fy = size[1] / ((f32)d1 * s[i1]);
-    f32 v0 = (f32)T[a + i2];
-    f32 v1 = (f32)T[a + i1];
-    f32 x;
-    qa[i2] = v0; qc[i2] = v0;
-    qa[i1] = v1; qb[i1] = v1;
-    x = v0 + fx;
-    qb[i2] = x; qd[i2] = x;
-    x = v1 + fy;
-    qc[i1] = x; qd[i1] = x;
-}
+
 
 #pragma global_optimizer reset
 
@@ -523,8 +525,8 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     void fn_80325540(s32, u8);
     void fn_80325B90(void *, void *, u8, s32, void *, u8);
     extern const f32 lbl_803D84B8[];
-    s32 colors[4];
     f32 uv[4][2];
+    s32 colors[4];
     Vec2f8032 pos;
     f32 size[2];
     s32 base;
