@@ -11889,6 +11889,38 @@ return temp_r29;
 }
 #pragma pop
 
+#pragma push
+#pragma global_optimizer off
+void *fn_80355160(void *arg0) {
+M2C_UNK OSDisableInterrupts(void);
+M2C_UNK OSRestoreInterrupts(M2C_UNK);
+s32 IOS_IoctlAsync(s32,M2C_UNK,void *,M2C_UNK,void *,M2C_UNK,void *,M2C_UNK);
+void __OSDefaultPowerCallback(void);
+s32 __OSStateEventHandler(s32);
+extern void *PowerCallback_805707A8;
+extern s32 StmEhRegistered_805707A0,StmEhDesc_8057079C;
+extern u8 StmEhInBuf_804EED60[],StmEhOutBuf_804EED80[];
+void *temp_r31;
+s32 temp_r30;
+void *temp_r29;
+temp_r31=arg0;
+temp_r30=OSDisableInterrupts();
+temp_r29=PowerCallback_805707A8;
+if((s32)temp_r31!=0) PowerCallback_805707A8=temp_r31;
+else PowerCallback_805707A8=(void *)__OSDefaultPowerCallback;
+if(StmEhRegistered_805707A0==0) {
+temp_r31=(void *)OSDisableInterrupts();
+if(IOS_IoctlAsync(StmEhDesc_8057079C,0x1000,StmEhInBuf_804EED60,0x20,StmEhOutBuf_804EED80,0x20,(void *)__OSStateEventHandler,0)==0)
+StmEhRegistered_805707A0=1;
+else StmEhRegistered_805707A0=0;
+OSRestoreInterrupts((s32)temp_r31);
+}
+OSRestoreInterrupts(temp_r30);
+if(temp_r29==(void *)__OSDefaultPowerCallback) return NULL;
+return temp_r29;
+}
+#pragma pop
+
 #pragma global_optimizer off
 s32 __OSInitSTM(void) {
 s32 IOS_Open(const char*,s32);
