@@ -32448,7 +32448,7 @@ void fn_80277B28(void *arg0, s32 arg1, s32 arg2raw) {
  }
 }
 
-static void SetPlane_80277C5C(u8 *p, s32 base, s32 w, s32 h) {
+static inline void SetPlane_80277C5C(u8 *p, s32 base, s32 w, s32 h) {
     M2C_FIELD(p, s16 *, 0xE) = (w + 31) / 32 * 32;
     M2C_FIELD(p, s16 *, 0xC) = (w / 2 + 31) / 32 * 32;
     M2C_FIELD(p, s32 *, 0x8) = base;
