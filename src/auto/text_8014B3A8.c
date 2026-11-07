@@ -1273,6 +1273,23 @@ void fn_8014D420(void *arg0) {
 }
 #pragma global_optimizer reset
 
+void fn_8014D454(void *arg0) {
+    s32 fn_8014B7F0();
+    s32 flag;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    flag = 0;
+    if ((u32) (M2C_FIELD(arg0, s32 *, 0x4C) - 1) <= 0xE) {
+        flag = 1;
+    }
+    if (flag == 0) {
+        return;
+    }
+    fn_8014B7F0(arg0, flag);
+}
+
 s32 fn_8014D488(void *arg0, s32 arg1) {
     s32 fn_8014BA5C(void *, s32, s32, s32);
     s32 i;
