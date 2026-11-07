@@ -215,6 +215,12 @@ static inline void UnkVec3_SetRev(UnkVec3 *v, f32 z, f32 y, f32 x) {
     v->z = z;
 }
 
+static inline void UnkVec3_AddEntry(UnkVec3 *v, const UnkOffsetEntry *e, f32 lit) {
+    v->x = v->x + lit;
+    v->y = v->y + e->y;
+    v->z = v->z + lit;
+}
+
 typedef struct {
     union {
         f32 f;
@@ -30888,19 +30894,19 @@ void *fn_8012AB4C(void *arg0) {
     M2C_UNK fn_8018D934();
     extern const u8 lbl_803BE940[];
     extern u8 lbl_803FE3B8[];
-    const u8 *tbl = lbl_803BE940;
+    ActorTableRec28 *tbl = (ActorTableRec28 *) lbl_803BE940;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FE3B8;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE3B8 + 0x38;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = tbl + 0;
+        M2C_FIELD(arg0, void **, 0x68) = &tbl[0].data[0];
         M2C_FIELD(arg0, s32 *, 0x6C) = 5;
-        M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x8C;
+        M2C_FIELD(arg0, void **, 0x70) = &tbl[5].data[0];
         M2C_FIELD(arg0, s32 *, 0x74) = 0x35;
-        M2C_FIELD(arg0, const void **, 0x78) = tbl + 0x658;
-        M2C_FIELD(arg0, const void **, 0x7C) = tbl + 0x674;
+        M2C_FIELD(arg0, void **, 0x78) = &tbl[0x3A].data[0];
+        M2C_FIELD(arg0, void **, 0x7C) = &tbl[0x3B].data[0];
     }
     return arg0;
 }
