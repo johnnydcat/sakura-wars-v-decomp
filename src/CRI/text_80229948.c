@@ -42401,6 +42401,10 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
  arg0[20]=(s32)arg1; arg0[21]=arg2; arg0[22]=-1; arg0[25]=0; arg0[0]=1;
 }
 #pragma pop
+#pragma push
+#pragma always_inline on
+static inline s32 *CriDetachBC4(s32 *p) { p[0] = 0; return M2C_FIELD(p, s32 **, 0x30); }
+#pragma pop
 void fn_80287BC4(s32 *arg0) {
     void fn_80287EEC(s32 *);
     void fn_80287D44(s32 *);
