@@ -68,8 +68,8 @@ static inline void *FindStageEntry2816(void) {
     s32 key;
     u32 i;
     void *t;
-    t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     key = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
+    t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     for (i = 0; i < M2C_FIELD(t, u32 *, 0xB7C); i++) {
         u8 *e = M2C_FIELD(t, u8 **, 0xB80);
         if (key == *(s32 *)(e + i * 16)) return e + i * 16;
