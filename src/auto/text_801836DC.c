@@ -7938,6 +7938,13 @@ done6:
     M2C_FIELD(arg0, s32 *, 0x60)++;
 }
 #pragma pop
+
+#pragma cplusplus reset
+#pragma opt_dead_code off
+void fn_8019379C(s32 arg0) { fn_801BE33C(arg0); if (arg0) return; }
+#pragma opt_dead_code reset
+#pragma cplusplus reset
+
 #pragma cplusplus reset
 
 #pragma cplusplus reset
@@ -9629,6 +9636,12 @@ extern "C" void fn_8019862C(void *arg0) {
  if (arg0) return;
 }
 #pragma global_optimizer reset
+
+#pragma cplusplus reset
+#pragma opt_dead_code off
+void fn_80198658(s32 arg0) { fn_801BE33C(arg0); if (arg0) return; }
+#pragma opt_dead_code reset
+#pragma cplusplus reset
 
 #pragma cplusplus reset
 
