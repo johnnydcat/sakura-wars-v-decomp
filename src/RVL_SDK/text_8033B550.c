@@ -1796,24 +1796,16 @@ s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 s32 fn_8033CC40(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
-extern s32 hid_8056F814,lbl_80570638,__mailboxAck_8056F810;
-extern u32 lbl_80570640,__responses_804E7FC0[];
-extern u8 *lbl_8057063C;
+extern s32 hid_8056F814,lbl_80570638;
+extern u32 lbl_80570640;
 s32 iosFree(u32,void*);
 s32 fn_8033C930(void*,s32,s32,s32,s32);
 void OSInitThreadQueue(void*);
-M2C_UNK DCFlushRange(void*,s32);
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
-M2C_UNK OSSleepThread(void*);
-void IPCWriteReg(u32,u32);
-u32 IPCReadReg(u32);
-void IPCiProfQueueReq(u32,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 result;
 void *req,*r;
-u8 *next;
-s32 full,empty;
 M2C_UNK level;
 level=OSDisableInterrupts();
 if(lbl_80570638) {OSRestoreInterrupts(level);result=-10;}
@@ -1830,39 +1822,7 @@ memcpy(lbl_804E8040,req,64);
 lbl_8057063C=lbl_804E8040;
 r=req;
 OSInitThreadQueue(lbl_8057063C+0x2C);
-DCFlushRange(r,32);
-level=OSDisableInterrupts();
-result=0;
-if(__responses_804E7FC0[1]<__responses_804E7FC0[0]) full=-__responses_804E7FC0[0]+__responses_804E7FC0[1];
-else full=__responses_804E7FC0[1]-__responses_804E7FC0[0]>=16;
-if(full) result=-8;
-else {
-__responses_804E7FC0[4+__responses_804E7FC0[3]]=(u32)r;
-__responses_804E7FC0[3]=(__responses_804E7FC0[3]+1)&15;
-__responses_804E7FC0[1]++;
-IPCiProfQueueReq((u32)r,M2C_FIELD(r,s32*,8));
-}
-if(result) OSRestoreInterrupts(level);
-else {
-if(__mailboxAck_8056F810>0) {
-if(__responses_804E7FC0[1]<__responses_804E7FC0[0]) empty=-__responses_804E7FC0[0]+__responses_804E7FC0[1];
-else empty=__responses_804E7FC0[0]==__responses_804E7FC0[1];
-if(!empty) {
-next=(u8*)__responses_804E7FC0[4+__responses_804E7FC0[2]];
-if(next!=NULL) {
-if(M2C_FIELD(next,s32*,0x28)) --__mailboxAck_8056F810;
-IPCWriteReg(0,(u32)next+0x80000000);
-__responses_804E7FC0[2]=(__responses_804E7FC0[2]+1)&15;
-__responses_804E7FC0[0]++;
---__mailboxAck_8056F810;
-IPCWriteReg(1,(IPCReadReg(1)&0x30)|1);
-}
-}
-}
-OSSleepThread(lbl_8057063C+0x2C);
-OSRestoreInterrupts(level);
-result=M2C_FIELD(lbl_8057063C,s32*,4);
-}
+result=IosSendRequestSync(r);
 }
 }
 lbl_80570638=0;
@@ -6756,11 +6716,9 @@ s32 fn_8030F680(const char*,s32,void*,void (*)(s32,void*),void*);
 void fn_80348D70(s32,void*);
 char *strcpy(char*,const char*);
 extern char s_currentDir_80427780[];
-s32 result;
-s32 relative,len;
-u32 count;
 if(strlen(arg0)==0) return -101;
 if(arg3) {
+s32 relative,len;
 if(strlen(arg0)==0) { strcpy(((char*)arg2+0x34),""); }
 else {
 if(*arg0=='/') relative=0; else relative=1;
@@ -6776,6 +6734,9 @@ M2C_FIELD(arg2,s8**,0x88)=arg1;
 return fn_8030F680((char*)arg2+0x34,0,(u8*)arg2+0x30,fn_80348D70,arg2);
 } else {
 char path[64]={0};
+s32 relative,len;
+u32 count;
+s32 result;
 if(strlen(arg0)==0) { strcpy(path,""); }
 else {
 if(*arg0=='/') relative=0; else relative=1;
@@ -13774,6 +13735,7 @@ u32 fn_80359390(void) {
  extern s64 TypeTime_804F7380[4];
  u64 __OSGetSystemTime(void);
  u32 status, i, words, bytes, value, j;
+ s32 ch;
  u8 *dest;
  status=*(volatile u32*)0xCD006438;
  *(volatile u32*)0xCD006434=(*(volatile u32*)0xCD006434|0x80000000)&~1;
@@ -13791,9 +13753,10 @@ u32 fn_80359390(void) {
  for(j=0;j<bytes;j++) *dest++=value>>((3-j)*8);
  }
  if(*(volatile u32*)0xCD006434&0x20000000) {
- status=(status>>((3-*(volatile s32*)&Si_80435820[0])*8))&15;
- if((status&8) && !(Type_80435838[Si_80435820[0]]&0x80))
- Type_80435838[Si_80435820[0]]=8;
+ ch=*(volatile s32*)&Si_80435820[0];
+ status=(status>>((3-ch)*8))&15;
+ if((status&8) && !(Type_80435838[ch]&0x80))
+ Type_80435838[ch]=8;
  if(!status) status=4;
  }else {
  TypeTime_804F7380[Si_80435820[0]]=((u64 (*)(void))__OSGetSystemTime)();
@@ -15840,3 +15803,15 @@ return NULL;
 #pragma opt_common_subs reset
 extern char lbl_80435558[17];
 extern u8 lbl_804E8080[128];
+static inline s32 EffectivePriorityA0(void *thread) {
+    s32 priority;
+    void *mutex, *owner;
+    priority = M2C_FIELD(thread, s32 *, 0x2D4);
+    for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
+        owner = M2C_FIELD(mutex, void **, 0);
+        if (owner && M2C_FIELD(owner, s32 *, 0x2D0) < priority) {
+            priority = M2C_FIELD(owner, s32 *, 0x2D0);
+        }
+    }
+    return priority;
+}
