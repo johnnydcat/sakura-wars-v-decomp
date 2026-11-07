@@ -300,25 +300,14 @@ static inline void PushIntArgOld(void *list, s32 v) {
 #pragma global_optimizer on
 #pragma cplusplus on
 extern "C" void fn_8007FD54(void *arg0,void *arg1,s8 *arg2) {
-s32 len;
 ScriptEvent *p;
-void *str;
 s32 count,i;
 Obj **list;
 void *node;
-p=(ScriptEvent*)fn_803AF448(arg1);
-p->unk4=1; p->unk10=2;
-str=p->str;
-if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
-if(arg2 && *arg2) {
-len=strlen(arg2);
-if(!arg2 || len<=0) str=0;
-else str=fn_803ACD98(&p->str,arg2,len,0);
-p->str=str;
-} else p->str=0;
-PushIntArg7FD54(p, M2C_FIELD(arg0,s32*,0x3D0));
-PushIntArg7FD54(p, M2C_FIELD(arg0,s32*,0x98));
-PushIntArg7FD54(p, (u16)M2C_FIELD(arg0,u32*,4));
+p=PushStrArg7FD54(arg1,arg2);
+PushIntArgOld(p, M2C_FIELD(arg0,s32*,0x3D0));
+PushIntArgOld(p, M2C_FIELD(arg0,s32*,0x98));
+PushIntArgOld(p, M2C_FIELD(arg0,u32*,4) & 0xFFFF);
 fn_80093760((u8*)arg0+0x9C,p);
 count=fn_8007FAB4(arg0);
 list=(Obj**)__alloca(count*4);
