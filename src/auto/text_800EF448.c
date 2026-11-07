@@ -26932,9 +26932,9 @@ f32 fn_80381560(s32);
 extern "C" void fn_80120950(void *arg0) {
     extern const f32 lbl_80572994;
     s32 n;
+    s32 k;
     u8 *p;
     s32 i;
-    u8 *q;
     u8 *self;
     s32 off;
     s32 c;
@@ -26958,18 +26958,17 @@ extern "C" void fn_80120950(void *arg0) {
     if (time >= 0) {
         M2C_FIELD(self, s32 *, 0xD8) = time + 1;
         fade = lbl_80572994;
-        i = 0;
-        q = self;
+        k = 0;
         n = 0;
         off = 0;
         c = 0xE;
-        for (; i < 5; q += 4, i++, n += 3, off += 12) {
-            switch (i) {
+        for (; k < 5; k++, n += 3, off += 12) {
+            switch (k) {
             case 0:
             case 1:
             case 2:
             case 3:
-                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(q, s32 *, 0xC4) + 0x1A) {
+                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x1A) {
                     for (j = 0; j < 3; j++) {
                         p = self + (n + j) * 4;
                         if (M2C_FIELD(p, void **, 0x88) != NULL) {
@@ -26980,7 +26979,7 @@ extern "C" void fn_80120950(void *arg0) {
                 }
                 break;
             case 4:
-                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(q, s32 *, 0xC4) + 0x20) {
+                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x20) {
                     for (j = 0; j < 3; j++) {
                         p = self + (n + j) * 4;
                         if (M2C_FIELD(p, void **, 0x88) != NULL) {
@@ -26989,10 +26988,10 @@ extern "C" void fn_80120950(void *arg0) {
                         }
                     }
                 }
-                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(q, s32 *, 0xC4) + 0x3A) {
+                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x3A) {
                     ActorVt_v44(M2C_FIELD(self, void **, 0x4C), 0xF, 0);
                 }
-                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(q, s32 *, 0xC4) + 0x3C) {
+                if (M2C_FIELD(self, s32 *, 0xD8) == M2C_FIELD(self + k * 4, s32 *, 0xC4) + 0x3C) {
                     p = self + off;
                     if (M2C_FIELD(p, void **, 0x88) != NULL) {
                         M2C_FIELD(M2C_FIELD(p, void **, 0x88), s32 *, 0x104) = c;
