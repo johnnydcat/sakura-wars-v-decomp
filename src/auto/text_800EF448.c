@@ -3,10 +3,11 @@
 #include "common.h"
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
+ void *list;
  void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
- void *list=M2C_FIELD(data,void**,0x54);
  void *entry;
  u32 id;
+ list=M2C_FIELD(data,void**,0x54);
  if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
  else entry=(u8*)list+index*16;
  if(!entry)return 0;
@@ -37436,7 +37437,7 @@ case 17:
  M2C_FIELD(arg1,s32*,8)=0;
  M2C_FIELD(arg1,s32*,0x20)=fn_8019F2E8(lbl_8056FFBC+0x64,0x4e26,0);
  index=fn_8039E1C8(4);
- SelectionVec36434((u8*)arg1+16,lbl_803BF2E0[index*4],lbl_803BF2E0[index*4+1],lbl_803BF2E0[index*4+2],lbl_803BF2E0[index*4+3]);
+ CopyVec80136CB0((f32*)((u8*)arg1+16),lbl_803BF2E0+index*4);
  break;
 case 18:
  count=fn_800B4718((u8*)M2C_FIELD(M2C_FIELD(arg0,void**,0x4c),void**,0x238)+0x7b4);
@@ -37444,7 +37445,7 @@ case 18:
  p=M2C_FIELD(arg0,void**,0x4c);spec2[4]=M2C_FIELD(p,s32*,0x454);spec2[1]=M2C_FIELD(p,s32*,0x94);spec2[7]=1;
  if(fn_801CC50C(items2,99,spec2)>count && chance>lbl_80572D1C)break;
  M2C_FIELD(arg1,s32*,0x20)=0;required=0;
- if(!fn_801C113C(M2C_FIELD(arg0,void**,0x4c))){
+ if((u32)__cntlzw(fn_801C113C(M2C_FIELD(arg0,void**,0x4c)))>>5){
  M2C_FIELD(arg1,s32*,0)=0x70;
  SelectionVec36434((u8*)arg1+16,lbl_80572CE8,lbl_80572CE8,lbl_80572D20,lbl_80572D00);
  }else{
@@ -37469,7 +37470,7 @@ for(i=0;i<total;i++){
  p=SelectionEntry36434(i,M2C_FIELD(arg1,u32*,0xc));
  if(p){if(M2C_FIELD(p,s32*,0x1c)==M2C_FIELD(arg1,s32*,0)){M2C_FIELD(arg1,u32*,4)=i;break;}p=0;}
 }
-if(!p){fn_8000ED4C((char*)lbl_803BF320+0xb5,fn_801CE0D8(M2C_FIELD(arg1,s32*,0)),M2C_FIELD(arg1,s32*,0));return 0;}
+if(!p){s32 name=fn_801CE0D8(M2C_FIELD(arg1,s32*,0));fn_8000ED4C((char*)lbl_803BF320+0xb5,name,M2C_FIELD(arg1,s32*,0));return 0;}
 if(!M2C_FIELD(arg1,s32*,0x20)){
 spec[0]=0;spec[1]=0;spec[2]=-1;spec[3]=8;spec[4]=-1;spec[5]=0;spec[6]=-1;spec[7]=4;
 spec[4]=M2C_FIELD(arg1,s32*,8);
@@ -37484,7 +37485,7 @@ fn_803A1240(&tmp1,(u8*)target+0xbc,(u8*)p+0xbc);direction=tmp1;
 fn_803A1100(&direction,&direction);
 fn_803A12B0(&tmp2,&direction,lbl_80572D3C);scaled=tmp2;
 fn_803A11D0((f32*)&tmp3,(f32*)((u8*)M2C_FIELD(arg0,void**,0x4c)+0xbc),(s32)&scaled);position=tmp3;
-SelectionVec36434((u8*)arg1+16,((f32*)&position)[0],((f32*)&position)[1],((f32*)&position)[2],((f32*)&position)[3]);
+CopyVec80136CB0((f32*)((u8*)arg1+16),(f32*)&position);
 }}
 return 1;
 }
