@@ -80,6 +80,14 @@ return 0;
 }
 extern u8 lbl_8056ED60[8];
 
+static inline void SetCopy8009C45C(s32 *dst, s32 a, s32 b, s32 c, u16 d, u16 e) {
+    dst[1] = a;
+    dst[2] = b;
+    dst[3] = c;
+    M2C_FIELD(dst, u16 *, 0x2BC) = d;
+    M2C_FIELD(dst, u16 *, 0x2B4) = e;
+}
+
 static inline u32 Swap32(u32 v) {
     return ((v >> 24) | ((v >> 8) & 0xFF00)) | ((v << 24) | ((v << 8) & 0xFF0000));
 }
@@ -1851,8 +1859,8 @@ void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 i;
     s32 len;
     s32 ret;
-    u16 e, d;
-    s32 c, b, a;
+    u16 d, e;
+    s32 a, b, c;
 
     obj = (void *)self[0x2B0 / 4];
     name = M2C_FIELD(arg1, const char **, 0x14);
@@ -1869,7 +1877,7 @@ void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     } else {
         self[0x2B0 / 4] = 0;
     }
-    a = M2C_FIELD(arg1, s32 *, 8);
+    a = M2C_FIELD(arg1, volatile s32 *, 8);
     b = M2C_FIELD(arg1, s32 *, 0xC);
     c = M2C_FIELD(arg1, s32 *, 0x10);
     d = M2C_FIELD(arg1, u16 *, 2);
