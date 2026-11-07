@@ -732,7 +732,7 @@ s32 fn_802A8910(void *arg0, void *arg1) {
 }
 
 s32 fn_802A8950(void *arg0,void *arg1,s32 arg2) {
-    M2C_UNK fn_802A8430(void *,void *,s32);
+    M2C_UNK fn_802A8430();
     s32 *p;
 
     p = (s32 *)arg0;
@@ -2333,39 +2333,58 @@ M2C_UNK *fn_802ABE40(void) {
 #pragma cplusplus on
 #pragma dont_inline off
 extern "C" void *memcpy(void *, const void *, u32);
-#pragma cplusplus on
-#pragma dont_inline off
 #pragma global_optimizer off
 extern "C" s32 fn_802A9CC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
  u16 samples[16];
+s32 *guard;
  
+ const SoundTypeNode *type;
+ s32 base;
  s32 offset,i,n;
  u32 bytes;
- s32 j;
+ s32 j,count,k;
+bool adpcm;
  void *dst;
- const SoundTypeNode *type=&lbl_805701F8;
+s32 destOffset;
+u8 *source;
+void *destBase;
+u32 got;
+ base=arg2;
+type=&lbl_805701F8;
  SoundTyped *typed=SoundTypeCast((SoundTyped*)arg1,type);
  if(typed) M2C_FIELD(typed,s32*,0x68)=1;
- s32 lock=(s32)lbl_804A6520; fn_803519D0(lock);
+ s32 lock;
+guard=&lock;
+*guard=(s32)lbl_804A6520; fn_803519D0(*guard);
  DCInvalidateRange(lbl_804A2520,0x4000);
- i=0; offset=arg2+M2C_FIELD(arg0,u16*,0xD0);
- while(i<M2C_FIELD(arg0,s32*,0x810)) {
+ i=0; offset=base+M2C_FIELD(arg0,u16*,0xD0);
+ while(i<(count=M2C_FIELD(arg0,s32*,0x810))) {
  n=2; if(i+2>M2C_FIELD(arg0,s32*,0x810)) n=M2C_FIELD(arg0,s32*,0x810)-i;
  bytes=arg4*n;
  ((VStream*)arg1)->seek(offset,0);
- if(((VStream*)arg1)->read(lbl_804A2520,bytes)!=bytes) {  if(&lock) fn_80351AB0(lock); return 0; }
+ got=((VStream*)arg1)->read(lbl_804A2520,bytes);
+if(got!=bytes) {  guard=&lock;
+if(guard) fn_80351AB0(*guard); return 0; }
  for(j=0;j<n;j++) {
  if(arg6) samples[i]=lbl_804A2520[arg4*j];
- dst=(u8*)M2C_FIELD((u8*)arg0+i*0x34,void**,0x818)+M2C_FIELD(arg0,s32*,0x11C)*arg5;
- memcpy(dst,lbl_804A2520+arg4*j,arg4); DCFlushRange(dst,arg4); i++;
+ destOffset=M2C_FIELD(arg0,s32*,0x11C);
+source=(u8*)(arg4*j)+(s32)lbl_804A2520;
+destBase=M2C_FIELD((u8*)arg0+i*0x34,void**,0x818);
+dst=(u8*)(destOffset*arg5)+(s32)destBase;
+ memcpy(dst,source,arg4); DCFlushRange(dst,arg4); i++;
  }
  offset+=bytes;
  }
- if(arg6 && (bool)(M2C_FIELD(arg0,s32*,0xC0)==3)) {
- for(j=0;j<M2C_FIELD(arg0,s32*,0x810)&&j<16;j++) M2C_FIELD((u8*)arg0+j*0x34,u16*,0x84A)=samples[j];
+ if(arg6) {
+adpcm=M2C_FIELD(arg0,s32*,0xC0)==3;
+if(adpcm) {
+ for(k=0;k<count&&k<16;k++) M2C_FIELD((u8*)arg0+k*0x34,u16*,0x84A)=samples[k];
  M2C_FIELD(arg0,u8*,0x10C)=1;
+ }
  }
  if(!M2C_FIELD(arg0,u8*,0x103)) { if(--M2C_FIELD(arg0,s32*,0x114)==0) M2C_FIELD(arg0,u8*,0x103)=1; }
  
- if(&lock) fn_80351AB0(lock); return 1;
+ guard=&lock;
+if(guard) fn_80351AB0(*guard); return 1;
 }
+#pragma global_optimizer reset
