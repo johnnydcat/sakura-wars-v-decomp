@@ -98,7 +98,48 @@ static inline void StreamParse87C8(Stream87C8 *s,u8 *p){
  default:s->done=1;break;
  }
 }
-static inline s32 StreamNext87C8(Stream87C8 *s){u8 *next;if(s->done)return 0;next=s->next;StreamParse87C8(s,next);return 1;}
+static inline s32 StreamNext87C8(Stream87C8 *s){
+ u8 *p;
+ u32 rawAddress,header,size,address,depth;
+ u32 words[1];
+ s32 kind;
+ u8 **returns=s->returns;
+ if(s->done)return 0;
+ p=s->next;
+ s->current=p;
+ words[2]=*(u32*)p;
+ s->next=p;
+ header=__lwbrx(words+1,0);
+ words[0]=*(u32*)(p+4);
+ rawAddress=__lwbrx(words,0);
+ kind=header&0x70000000;
+ size=(header&0xFFFF)<<4;
+ s->kind=kind;
+ address=rawAddress&0x0FFFFFFF;
+ switch(kind){
+ case 0x10000000:s->data=p+16;s->size=size;s->next=(u8*)(size+(u32)p)+16;break;
+ case 0x30000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
+ case 0x40000000:s->data=(u8*)address;s->size=size;s->next=p+16;break;
+ case 0:s->data=(u8*)address;s->size=size;s->done=1;break;
+ case 0x20000000:s->data=p+16;s->size=size;s->next=(u8*)address;break;
+ case 0x50000000:
+ s->data=p+16;s->size=size;
+ depth=s->depth;
+ if(depth<=1){returns[depth]=p+size+16;s->depth=depth+1;s->next=(u8*)address;}else s->done=1;
+ break;
+ case 0x60000000:
+ s->data=p+16;s->size=size;
+ if(s->depth==0)goto empty;
+ if((s32)s->depth==1)goto pop;
+ goto invalid;
+ empty:s->done=1;break;
+ pop:s->depth--;if(returns[s->depth]){s->next=returns[s->depth];returns[s->depth]=0;}else s->done=1;break;
+ invalid:s->done=1;break;
+ case 0x70000000:s->data=p+16;s->size=size;s->done=1;break;
+ default:s->done=1;break;
+ }
+ return 1;
+}
 #pragma pop
 static inline void EmitQuadA08C(s32 width,s32 height,f32 x,f32 y) {
 extern f32 lbl_80575A30,lbl_80575A38;
@@ -3018,13 +3059,11 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  extern f32 lbl_805758F0;
  f32 world[12], normal[12];
  Color4b color;
- u32 mode,i,j,k,pass;
+ u32 mode,i,j,pass;
  s32 count;
- Mesh803898D0 *buffer,*out,*original;
- void *item,*group;
- u8 *matrices;
- f32 *selected,*vertices,*normals;
- f32 scale,threshold;
+ Mesh803898D0 *buffer,*out;
+ void *group;
+ f32 threshold;
  if(M2C_FIELD(arg1,s32*,0)==0)return;
  fn_80314AA0(1);fn_80316630(1);fn_80312EA0(0);
  fn_803164D0(0,255,255,4);fn_80315F90(0,4);fn_80314AD0(4,0,0,0,1,0,2);
@@ -3043,18 +3082,20 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
  group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
  for(j=0;j<M2C_FIELD(group,u32*,8);j++){
- item=(u8*)M2C_FIELD(group,void**,12)+j*12;
- matrices=fn_8038BD7C(item,arg2);
- original=M2C_FIELD(item,Mesh803898D0**,8);
+ void *item=(u8*)M2C_FIELD(group,void**,12)+j*12;
+ u8 *matrices=fn_8038BD7C(item,arg2);
+ Mesh803898D0 *original=M2C_FIELD(item,Mesh803898D0**,8);
  if(!original)fn_8039EBF0((s32)out,56);
  else{
+ f32 *selected,*vertices,*normals;
+ u32 k;
  fn_80388D3C((s32)original);((MeshBlock89A68*)out)[0]=((MeshBlock89A68*)original)[0];((MeshBlock89A68*)out)[1]=((MeshBlock89A68*)original)[1];
- selected=original->count24?fn_8038A62C(original,(f32(*)[12])matrices):(f32*)matrices;
+ if(original->count24)selected=fn_8038A62C(original,(f32(*)[12])matrices);else selected=(f32*)matrices;
  fn_8038B270(out,selected);
  normals=out->unk14;vertices=out->vertices;
  for(k=0;k<original->count;k++){
  if(fn_803A10FC(normals,lbl_8056DC08+4)<threshold){
- scale=lbl_8056DC08[8];
+ f32 scale=lbl_8056DC08[8];
  vertices[0]+=lbl_8056DC08[4]*scale;vertices[1]+=lbl_8056DC08[5]*scale;vertices[2]+=lbl_8056DC08[6]*scale;
  }
  normals+=4;vertices+=4;
@@ -3071,8 +3112,8 @@ void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
  for(i=0;i<M2C_FIELD(arg1,u32*,0);i++){
  group=(u8*)M2C_FIELD(arg1,void**,4)+i*16;
  for(j=0;j<M2C_FIELD(group,u32*,8);j++){
- item=(u8*)M2C_FIELD(group,void**,12)+j*12;
- original=M2C_FIELD(item,Mesh803898D0**,8);
+ void *item=(u8*)M2C_FIELD(group,void**,12)+j*12;
+ Mesh803898D0 *original=M2C_FIELD(item,Mesh803898D0**,8);
  if(original)fn_8038BBF8(out,original);
  out++;
  }
@@ -3131,12 +3172,12 @@ void fn_8038CDD8(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
     void fn_8039E2A8(s32, s32, s32);
     M2C_UNK fn_8038CCEC();
     s32 saved[3];
-    s32 n;
-    s32 m;
+    register s32 n;
+    s32 count;
     s32 *idx;
     u8 *p;
-    s32 count;
     s32 q;
+    s32 m;
     s32 context;
     s32 off;
 
@@ -3191,8 +3232,8 @@ void fn_8038CDD8(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
                         n = 2;
                         break;
                     }
-                    m--;
-                    idx++;
+                    m -= 1;
+                    idx += 1;
                 }
             } else {
                 n = fn_80390CDC(context, q, M2C_FIELD(p, s32 *, 0x1C), M2C_FIELD(p, s32 *, 0x18), lbl_8056E420);
@@ -4553,16 +4594,16 @@ extern f32 lbl_80575960,lbl_80575964,lbl_80575968,lbl_8057596C;
 s32 fn_8039006C(s32*,s32);
 u32 flags=M2C_FIELD(arg2,u32*,0);
 f32 weights[2]={1.0f,0.0f}; u8 *curves[2]; s32 missing[2]; s32 indices[2];
-s32 slot; u32 j; s32 *write; f32 *weight; u8 **curve; s32 n; s32 *times; u8 *data; f32 *values; u32 i; u32 mask; s32 **nodes; s32 frame; s32 index; f32 span,t;
+s32 slot; u32 j; f32 *weight; s32 n; s32 *times; u8 *data; f32 *values; u32 i; s32 *write; u32 mask; s32 **nodes; s32 frame; s32 index; f32 span,t;
 
 if((flags>>8)&3)return 0;
 data=M2C_FIELD(arg2,u8**,0xC);
 frame=fn_8039AE3C(farg0);index=fn_8039006C(M2C_FIELD(arg2,s32**,0x10),frame);
 curves[0]=data+index*16;curves[1]=curves[0]+16;
-curve=curves;weight=weights;
-for(i=0;i<2;i++,curve++,weight++){
-times=M2C_FIELD(*curve,s32**,4);
-values=M2C_FIELD(*curve,f32**,8);
+weight=weights;
+for(i=0;i<2;i++,weight++){
+times=M2C_FIELD(curves[i],s32**,4);
+values=M2C_FIELD(curves[i],f32**,8);
 n=fn_8039006C(times,frame);
 span=fn_8039AE58(times[n+1]-times[n]);
 t=(farg0-fn_8039AE58(times[n]))/span;
@@ -4571,10 +4612,9 @@ t=(farg0-fn_8039AE58(times[n]))/span;
 nodes=M2C_FIELD(arg1,s32***,8);
 missing[0]=index==0?1:M2C_FIELD(nodes,s32**,(u32)(index-1)*4)==0;
 missing[1]=nodes[index]==0;
-{s32 a; s32 b; a=-1; if(!missing[0])a=index-1; indices[0]=a; b=-1; if(!missing[1])b=index; indices[1]=b;}
+for(i=0;i<2;i++){indices[i]=-1;if(!missing[i])indices[i]=index-1+i;}
 mask=0;
-if(!missing[0])mask=(*nodes[indices[0]]>>8)&255;
-if(!missing[1])mask|=(*nodes[indices[1]]>>8)&255;
+for(i=0;i<2;i++){if(!missing[i])mask|=(*nodes[indices[i]]>>8)&255;}
 if(!fn_8038F4D8(arg0))return 0;
 slot=1;write=arg3;
 for(i=0;i<2;i++,write++){
@@ -5309,22 +5349,22 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
     f32 out[3];
     f32 spC;
     f32 sp8;
-    f32 temp_f6;
-    f32 temp_f7;
-    f32 temp_f8;
-    f32 temp_f9;
-    f32 temp_f5;
-    f32 temp_f12;
     f32 temp_f0;
+    f32 temp_f12;
     f32 temp_f27;
     f32 temp_f28;
     f32 temp_f29;
-    f32 temp_f30_2;
     f32 temp_f2;
     f32 temp_f2_2;
     f32 temp_f31;
     f32 temp_f30;
+    f32 temp_f30_2;
     f32 temp_f3;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f7;
+    f32 temp_f8;
+    f32 temp_f9;
     s32 temp_r3;
 
     temp_f31 = M2C_FIELD(arg4, f32 *, 0x84);
@@ -10170,11 +10210,16 @@ M2C_UNK fn_8039BBA8(void *arg0) {
     extern u8 lbl_8056EA90[];
     extern const u8 lbl_803DB7D0[];
     extern const f32 lbl_80575A68;
-    u8 *base020, *base678, *baseB7D0;
+    u8 *baseB7D0;
+    u8 *p15;
+    s32 i, n;
+    u8 *base678, *base020;
+    u32 mask, count;
+    u8 *p22b, *p23b;
+    u8 *p24, *p25, *p26, *p27, *p28, *p29, *p30, *p31;
     u8 *p20, *p21, *p22, *p23;
-    u8 *p31, *p30, *p29, *p28, *p27, *p26, *p25, *p24, *p15, *p23b, *p22b;
-    u32 bits, mask, count;
-    s32 i, n, k;
+    u32 bits;
+    s32 k;
     f32 sp38[4];
     f32 sp28[4];
     f32 sp18[4];
@@ -16269,6 +16314,9 @@ if((u32)(p-st->data)<st->size) {st->current=p;more=1;}else more=0;
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma global_optimizer on
+#pragma push
+#pragma global_optimizer on
+#pragma use_lmw_stmw on
 void fn_803A87C8(void *arg0,void *arg1){
  void fn_803A8004(void*,u8*,u32);
  Stream87C8 state;
@@ -16293,6 +16341,8 @@ command6: fn_803A8004(arg0,state.data,state.size); goto next;
 next:;
  }while(StreamNext87C8(&state));
 }
+#pragma use_lmw_stmw reset
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 
