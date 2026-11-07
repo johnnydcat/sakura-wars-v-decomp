@@ -16,6 +16,7 @@ static inline u32 swapSaveWord(u32 v) {
  return a | b;
 }
 
+static inline u8 *ScriptDataBase802133E0(void *a) { return M2C_FIELD(a, u8 **, 0x94); }
 static inline u8 *findSpeChunk(u8 *data) {
     u8 *fn_800A8C9C(u8 *, s32, s32);
 
@@ -167,15 +168,15 @@ fn_803AEEB8(path);M2C_FIELD(path,void**,0)=lbl_803E7A88;
 SaveManagerPath(fn_80095D08(),path,lbl_803C96B0+0x14);
 fn_803AE0A4(buffer,path,0,0x40000);
 oldPosition=M2C_FIELD(arg0,s32*,0x9c);bytes=M2C_FIELD(buffer,s32*,4);
-newPosition=oldPosition+bytes;M2C_FIELD(arg0,s32*,0x9c)=newPosition;
 copy=M2C_FIELD(arg0,u8**,0x94)+oldPosition;
+newPosition=oldPosition+bytes;M2C_FIELD(arg0,s32*,0x9c)=newPosition;
 if(newPosition>M2C_FIELD(arg0,s32*,0x98)||bytes<=0) {
 fn_8000D82C(M2C_FIELD(buffer,void**,0));fn_803AEFF4(path,0);goto fail;}
 fn_8037EDD0(copy,M2C_FIELD(buffer,void**,0),M2C_FIELD(buffer,s32*,4));
 fn_8000D82C(M2C_FIELD(buffer,void**,0));fn_803AEFF4(path,0);
 oldPosition=M2C_FIELD(arg0,s32*,0x9c);
-newPosition=oldPosition+0x10;M2C_FIELD(arg0,s32*,0x9c)=newPosition;
 copy=M2C_FIELD(arg0,u8**,0x94)+oldPosition;
+newPosition=oldPosition+0x10;M2C_FIELD(arg0,s32*,0x9c)=newPosition;
 if(newPosition>M2C_FIELD(arg0,s32*,0x98))goto fail;
 M2C_FIELD(copy,u32*,0)=0x454f4643;M2C_FIELD(copy,u32*,4)=0;M2C_FIELD(copy,u32*,8)=0x10000000;
 M2C_FIELD(copy,u16*,0xe)=0;M2C_FIELD(copy,u16*,0xc)=0;
