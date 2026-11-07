@@ -1473,7 +1473,6 @@ void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  PushIntRev8009B1B0(arg0->unkC,root);
  }
 }
-#pragma scheduling reset
 #pragma dont_inline reset
 
 #pragma pop
