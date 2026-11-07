@@ -272,6 +272,8 @@ f32 fn_8032F1D0(f32 arg0) {
     f32 x;
     f32 limit;
     u16 i;
+    SinEntry *entry;
+    f32 fraction;
 
     x = __fabsf(arg0);
     limit = lbl_803D84D0[0];
@@ -279,11 +281,11 @@ f32 fn_8032F1D0(f32 arg0) {
         x -= limit;
     }
     i = x;
-    x = lbl_80424220[(u8) i].a + (x - (f32) i) * lbl_80424220[(u8) i].c;
-    if (arg0 < lbl_803D84D4[0]) {
-        x = -x;
-    }
-    return x;
+    fraction = x - (f32)i;
+    entry = &lbl_80424220[(u8)i];
+    x = fraction * entry->c;
+    x = entry->a + x;
+    return arg0 < lbl_803D84D4[0] ? -x : x;
 }
 #pragma pop
 
@@ -741,6 +743,7 @@ void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
 }
 
 void fn_80330D20(s32 *arg0, s32 *arg1) {
+    struct Col { u8 r, g, b, a; };
     M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
     M2C_UNK fn_803127D0();
     M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -754,28 +757,26 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
     M2C_UNK fn_80316070(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803160B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316110(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-    M2C_UNK fn_80316170(M2C_UNK, s32 *);
+    M2C_UNK fn_80316170(M2C_UNK, void *);
     M2C_UNK fn_80316340(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316380(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316440(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803164D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316630(M2C_UNK);
-    M2C_UNK fn_80316660(M2C_UNK, s32 *, f32, f32, f32, f32);
+    M2C_UNK fn_80316660(M2C_UNK, void *, f32, f32, f32, f32);
     M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     extern u8 lbl_804E73E0[];
-    extern s32 lbl_804E73E4[];
-    f32 f;
+    extern struct Col lbl_804E73E4[];
     s32 sp10;
     s32 spC;
-    s32 sp8;
+    struct Col sp8;
 
     if ((s8) lbl_804E73E0[0] == 0) {
-        lbl_804E73E4[0] = 0;
+        *(s32 *) lbl_804E73E4 = 0;
         lbl_804E73E0[0] = 1;
     }
     sp8 = lbl_804E73E4[0];
-    f = lbl_803D84F8[0];
-    fn_80316660(0, &sp8, f, f, f, f);
+    fn_80316660(0, &sp8, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]);
     fn_80316380(0, 0, 1, 2, 3);
     fn_80316440(0, 0x11, 0);
     fn_80314AA0(1);
