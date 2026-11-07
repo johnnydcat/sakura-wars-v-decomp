@@ -27945,21 +27945,21 @@ extern "C" void fn_801231B4(void *arg0) {
 }
 #pragma cplusplus reset
 
-void fn_801231FC(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_801231FC(void *arg0) {
     M2C_UNK fn_80124678(void *);
-    M2C_UNK fn_8018CEA4(void *);
     extern void *lbl_8056FF68;
-    void *obj;
+    ActorVt *obj;
     void *p;
     s32 i;
     s32 n;
 
     p = arg0;
     for (i = 0; i < 5; i++) {
-        obj = M2C_FIELD(p, void **, 0x88);
+        obj = M2C_FIELD(p, ActorVt **, 0x88);
         if (obj != NULL && (M2C_FIELD(obj, u32 *, 4) & 0x08000000)) {
             if (obj != NULL) {
-                M2C_FIELD(M2C_FIELD(obj, void ***, 0x10), void (**)(void *), 0x34)(obj);
+                obj->v11();
                 M2C_FIELD(p, void **, 0x88) = NULL;
             }
         }
@@ -27974,7 +27974,7 @@ void fn_801231FC(void *arg0) {
     }
     fn_8018CEA4(arg0);
 }
-
+#pragma cplusplus reset
 #pragma opt_propagation off
 #pragma dont_inline off
 #pragma auto_inline off
