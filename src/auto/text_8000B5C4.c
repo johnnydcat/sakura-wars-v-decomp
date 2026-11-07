@@ -12895,30 +12895,29 @@ void fn_80021F4C(void *arg0, s32 arg1) {
     }
 }
 
-s32 fn_80021FC4(UnkStack80021FC4 *arg0) {
+#pragma cplusplus on
+extern "C" s32 fn_80021FC4(UnkStack80021FC4 *arg0) {
     void fn_800225F0(void *, u8 *, u8 *);
     void fn_80379EB8(u8 *, ...);
     extern u8 lbl_803B78F8[];
     s32 n;
     u8 *base;
-    u8 *cur;
 
-    if (M2C_FIELD(arg0, s32 *, 0) & 0x40000000) {
+    if (arg0->flags & 0x40000000) {
         return 0;
     }
-    n = M2C_FIELD(arg0, s32 *, 0x14) + 1;
-    M2C_FIELD(arg0, s32 *, 0x14) = n;
-    if (n >= M2C_FIELD(arg0, s32 *, 0x10)) {
-        M2C_FIELD(arg0, u32 *, 0) = M2C_FIELD(arg0, u32 *, 0) & ~0x40000000 | 0x40000000;
+    n = ++arg0->count;
+    if (n >= arg0->max) {
+        *(volatile u32 *)&arg0->flags |= 0x40000000;
         fn_80379EB8(lbl_803B78F8);
         return 0;
     }
-    base = M2C_FIELD(arg0, u8 **, 8);
-    cur = base + n * 0x6C;
-    M2C_FIELD(arg0, u8 **, 0xC) = cur;
-    fn_800225F0(arg0, cur, base + (n - 1) * 0x6C);
+    base = arg0->base;
+    arg0->cur = base + n * 0x6C;
+    fn_800225F0(arg0, arg0->cur, base + (n - 1) * 0x6C);
     return 1;
 }
+#pragma cplusplus reset
 
 s32 fn_80022054(UnkStack80021FC4 *arg0) {
     void fn_80022728(void *, u8 *, s32);
@@ -20924,6 +20923,8 @@ done:
 #pragma global_optimizer on
 #pragma dont_inline off
 #pragma global_optimizer on
+#pragma dont_inline off
+#pragma global_optimizer on
 void fn_80035C10(void *arg0, s32 arg1) {
     void fn_80035290(void *);
     void fn_8003649C(void *);
@@ -20948,7 +20949,7 @@ void fn_80035C10(void *arg0, s32 arg1) {
         case 0:
             if (U(0)&1) {
                 if (U(0x30)==U(0x34)-1) {
-                    if (M2C_FIELD(arg0,s32*,0x38)==0) { U(0)|=0x08000000; goto done; }
+                    if (M2C_FIELD(arg0,s32*,0x38)==0) { U(0)|=0x08000000; return; }
                     if (M2C_FIELD(arg0,s32*,0x38)>0) --M2C_FIELD(arg0,s32*,0x38);
                     U(0x30)=0;
                 } else ++U(0x30);
@@ -20965,42 +20966,42 @@ void fn_80035C10(void *arg0, s32 arg1) {
     case 0:
         if(SW(P(0x3C),0x14)==0) {
         data=P(0x3C);bank=P(0x54);
-        if(SW(data,0)>=SW(bank,8)) { U(0)|=0x40000000;goto done; }
+        if(SW(data,0)>=SW(bank,8)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,12)[SW(data,0)],0));
         length=fn_8035FA74(P(0x70));
             fn_8003649C(arg0);
         } else {
         data=P(0x3C);bank=P(0x54);
-        if(SW(data,0)>=SW(bank,16)) { U(0)|=0x40000000;goto done; }
+        if(SW(data,0)>=SW(bank,16)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,20)[SW(data,0)],0));
         length=fn_8036F7A4(P(0x70));
         }
         break;
     case 4:
         data=P(0x3C);bank=P(0x54);
-        if(SW(data,0)>=SW(bank,0)) { U(0)|=0x40000000;goto done; }
+        if(SW(data,0)>=SW(bank,0)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,4)[SW(data,0)],0));
         length=fn_8036FD98(P(0x70));
         break;
     case 5:
         data=P(0x3C);bank=P(0x54);
-        if(SW(data,0)>=SW(bank,8)) { U(0)|=0x40000000;goto done; }
+        if(SW(data,0)>=SW(bank,8)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,12)[SW(data,0)],0));
         length=fn_8035F120(P(0x70));
         break;
     case 7:
         data=P(0x3C);bank=P(0x54);
-        if(SW(data,0)>=SW(bank,8)) { U(0)|=0x40000000;goto done; }
+        if(SW(data,0)>=SW(bank,8)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,12)[SW(data,0)],0));
         length=fn_8035F120(P(0x70));
         break;
     case 6:
         data=P(0x3C);bank=P(0x54);
-        if(SW(data,0)>=SW(bank,8)) { U(0)|=0x40000000;goto done; }
+        if(SW(data,0)>=SW(bank,8)) { U(0)|=0x40000000;return; }
         P(0x70)=fn_8001FE80(P(8),SW(M2C_FIELD(bank,void***,12)[SW(data,0)],0));
         length=fn_8036F618(P(0x70));
         break;
-    default: U(0)|=0x40000000;goto done;
+    default: U(0)|=0x40000000;return;
     }
     if (!(U(0)&8)) {
         F(0x40)=SF(P(0x3C),8);
@@ -21034,13 +21035,14 @@ void fn_80035C10(void *arg0, s32 arg1) {
         else U(0x50)-=cycles;
 #undef CYC
     }
-done:;
 #undef U
 #undef F
 #undef P
 #undef SW
 #undef SF
 }
+#pragma dont_inline reset
+#pragma global_optimizer reset
 #pragma dont_inline reset
 #pragma global_optimizer reset
 #pragma dont_inline reset
