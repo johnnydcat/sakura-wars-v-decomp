@@ -1339,6 +1339,8 @@ static inline Rec8014 *findRec8014(RecTable8014 *tbl, s32 key) {
     }
     return 0;
 }
+static inline u32 countRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? r->count : 0; }
+static inline u32 *listRec50234(RecTable8014 *table,s32 key) { Rec8014 *r=findRec8014(table,key); return r ? (u32*)r->pad[0] : 0; }
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" void fn_8014D63C(void *arg0, s32 arg1) {
@@ -2225,12 +2227,14 @@ extern "C" void *fn_8014EDB0(void *arg0, s32 arg1, s32 arg2) {
         p += 4;
         idx++;
     }
+    idx = 0;
+    off = 0;
     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
-    for (idx = 0; idx < count; idx++) {
+    while (idx < count) {
         if (idx >= M2C_FIELD((u8 *) lbl_8056FFBC + 0x64, u32 *, 0x350)) {
             item = NULL;
         } else {
-            item = M2C_FIELD((u8 *) lbl_8056FFBC + 0x64 + idx * 4, void **, 0x1C4);
+            item = M2C_FIELD((u8 *) lbl_8056FFBC + 0x64 + off, void **, 0x1C4);
         }
         if (M2C_FIELD(item, u32 *, 0x54) & 0x2000) {
             n = M2C_FIELD(arg0, u32 *, 0x348);
@@ -2247,6 +2251,8 @@ extern "C" void *fn_8014EDB0(void *arg0, s32 arg1, s32 arg2) {
                 M2C_FIELD(arg0, u32 *, 0x348)++;
             }
         }
+        off += 4;
+        idx++;
     }
     fn_8015351C(arg0, scene);
     fn_8014BBEC(arg0, 0xD, 0x6E);
@@ -2764,20 +2770,7 @@ extern "C" s32 fn_80150234(void *arg0) {
     extern void *lbl_8056FF40, *lbl_8056FF68, *lbl_8056FF88, *lbl_8056FFBC;
     extern s32 lbl_8056FFE8;
     extern const f32 lbl_80572F68, lbl_80572F6C, lbl_80572F78, lbl_80572F7C;
-    u32 cur;
-    s32 dir;
-    s32 locked;
-    s32 count;
-    s32 var_r0;
-    s32 mode;
-    void *target;
-    void *obj;
-    Rec8014 *r2;
-    u32 n;
-    u32 *list;
-    s32 idx;
-    s32 next;
-    Rec8014 *rec;
+    u32 cur; int dir; s32 locked; register u32 *list; s32 var_r0; long n; s32 mode; long next; s32 idx;  s32 count; Rec8014 *r2; register void *obj; Rec8014 *rec;
 
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         var_r0 = 0;
@@ -2821,6 +2814,7 @@ extern "C" s32 fn_80150234(void *arg0) {
         if (mode == 2) {
             M2C_FIELD(arg0, s32 *, 0x48) = 0;
         }
+        void *target;
         if (lbl_8056FFE8 == 0) {
             target = NULL;
         } else {
