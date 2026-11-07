@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+static inline s32 BoundsReversed8002B424(f32 first, f32 last) { return first > last; }
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);
     f32 fn_8036ED3C(s32);
@@ -17096,34 +17097,7 @@ void fn_8002B340(void *arg0, void *arg1) {
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 extern "C" void fn_8002B424(void *arg0, s32 arg1, f32 farg0) {
-#pragma cplusplus off
-    M2C_UNK fn_8035EB38();
-    f32 fn_8036ED2C(s32);
-    f32 fn_8036ED3C(s32);
-    M2C_UNK fn_8039E270();
-    M2C_UNK fn_8039E5C8();
-M2C_UNK fn_80362950(void*);
-M2C_UNK fn_80362968(void*);
-s32 fn_80362980(void*);
-M2C_UNK fn_80363004(void*);
-M2C_UNK fn_80363074(void*);
-void fn_8036ED9C(s32,s32,s32,f32*,f32*);
-M2C_UNK fn_8036ECB0(s32,f32*,f32*);
-M2C_UNK fn_8036ED10(s32,f32*,f32*);
-M2C_UNK fn_8035E844(s32,f32*);
-void fn_803A1100(s32,s32);
-M2C_UNK fn_803A1240(void*,void*,void*);
-f32 fn_803A10FC(void*,void*);
-f32 fn_803A1194(void*);
-u32 fn_803983B8(void*);
-u32 fn_803983C0(void*);
-M2C_UNK fn_8036298C(void*,void*);
-M2C_UNK fn_803629A8(void*,s32,s32);
-M2C_UNK fn_8039E338(s32,s32,s32);
-M2C_UNK fn_80362BB0(void*);
-M2C_UNK fn_8039E28C(void*);
-M2C_UNK fn_8039EBA4(),fn_8039E560(),fn_8039E750(),fn_80362420(),fn_80362408();
-f32 fn_8036EBA0(),fn_8036EBA8();
+#pragma cplusplus on
     extern f32 lbl_805710A8,lbl_805710AC,lbl_805710B0,lbl_805710B4,lbl_805710B8;
     f32 matrix[12], rotation[12], screen[16], temp[4], delta[4], origin[4], view[4], color[4], translate[4];
     f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
@@ -17223,7 +17197,7 @@ entry=M2C_FIELD(arg0,void**,0xA4);
       if(alpha>255)alpha=255;if(alpha<0)alpha=0;
       if(M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u16*,0x58)&2){
         raw=M2C_FIELD(data,u32*,0x20);
-        fn_80022E7C(arg0,color,ABDA_SWAP32(raw),(f32*)((u8*)M2C_FIELD(arg0,void**,0xBC)+colorOffset),M2C_FIELD(arg0,void**,0x28));
+        fn_80022E7C(arg0,color,ABDA_SWAP32(raw),(f32*)((u8*)M2C_FIELD(arg0,void**,0xBC)+colorOffset),M2C_FIELD(arg0,f32**,0x28));
         fn_8002359C((u8*)M2C_FIELD(arg0,void**,0xBC)+colorOffset);c=color;
       packed=PackColor8002B424(255.0f,c);
       }else {c=(f32*)((u8*)M2C_FIELD(arg0,void**,0xBC)+colorOffset);
