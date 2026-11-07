@@ -932,6 +932,7 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 }
 
 #pragma dont_inline off
+#pragma opt_common_subs off
 void fn_80331020(void *arg0, s32 arg1) {
 typedef struct { Pair80333CA0 head; s32 c; } Triple2;
 extern Triple2 lbl_80425338[4];
@@ -944,6 +945,7 @@ case 2: src=&tbl[2]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((
 default: src=&tbl[3]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; return;
 }
 }
+#pragma opt_common_subs reset
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
@@ -3373,6 +3375,23 @@ void fn_803351E0(void *arg0, f32 farg0) {
     }
     t = (f32) v * fn_80330690(arg0);
     M2C_FIELD(arg0, f32 *, 0x50) = farg0 - t;
+}
+
+f32 fn_80335280(void *arg0) {
+    void *obj;
+    s32 v;
+    f32 t;
+
+    obj = (void *) fn_8032FA00(arg0);
+    if (obj != NULL) {
+#pragma cplusplus on
+        v = ((VObj80332 *) obj)->s11();
+#pragma cplusplus reset
+    } else {
+        v = 0;
+    }
+    t = (f32) v * fn_80330690(arg0);
+    return M2C_FIELD(arg0, f32 *, 0x50) + t;
 }
 
 void fn_80335310(void *arg0, f32 farg0) {
