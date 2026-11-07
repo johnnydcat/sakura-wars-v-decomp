@@ -1,5 +1,19 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
+static inline void CopyValues95DB0(void *dst,u16 v0,u16 v1,u16 v2,u16 v3,u16 v4,u16 v5,u16 v6,u16 v7,u16 v8,u16 v9,u16 v10,u16 v11) {
+M2C_FIELD(dst,u16*,0)=v0;
+M2C_FIELD(dst,u16*,2)=v1;
+M2C_FIELD(dst,u16*,4)=v2;
+M2C_FIELD(dst,u16*,6)=v3;
+M2C_FIELD(dst,u16*,8)=v4;
+M2C_FIELD(dst,u16*,10)=v5;
+M2C_FIELD(dst,u16*,12)=v6;
+M2C_FIELD(dst,u16*,14)=v7;
+M2C_FIELD(dst,u16*,16)=v8;
+M2C_FIELD(dst,u16*,18)=v9;
+M2C_FIELD(dst,u16*,20)=v10;
+M2C_FIELD(dst,u16*,22)=v11;
+}
 typedef struct { void *voice; u8 pad4[16]; s32 format; } VoiceAddressState;
 typedef struct { s32 count; void *next; void *prev; } VoicePoolList;
 typedef struct { VoicePoolList active, free, pending; u8 initialized; } VoicePool;
@@ -1528,9 +1542,9 @@ void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  u8 *voice, *link;
  u8 *self;
  u8 *node;
- InterruptLock outer, inner, level, level2;
  u8 *list2, *list1, *list0;
  void (*callback)(void *, s32, s32);
+ InterruptLock outer, inner, level, level2;
  outer.enabled=OSDisableInterrupts();
  inner.enabled=OSDisableInterrupts();
  if(((VoicePool *)arg0)->pending.count) {
@@ -2378,7 +2392,6 @@ extern "C" void fn_80299650(SoundState *arg0) {
 extern const f32 lbl_80575020, lbl_80575024;
 f32 a[4], b[3];
 f32 volume, pan, surround, pitch, send, amount, gain, extra;
-f32 z,y,x;
 f32 *p; u8 *walk;
 s32 mode, kind, i;
 void *parent; SoundState *out; s32 j,k;
@@ -2398,14 +2411,9 @@ if(mode==0) {mode=M2C_FIELD(parent,s32*,0x3C); amount=M2C_FIELD(parent,f32*,0x40
 gain=lbl_80575020; gain*=M2C_FIELD(arg0,f32*,0xCC); gain*=M2C_FIELD(parent,f32*,0x38);
 kind=M2C_FIELD(arg0,s32*,0xC8);
 walk=(u8*)arg0; p=a; for(i=0;i<4;i++){*p=lbl_80575020; *p*=fn_802A6F70(M2C_FIELD(arg0,void**,0x10),i); *p*=M2C_FIELD(walk,f32*,0xE0); walk+=4; p++;}
-parent=M2C_FIELD(arg0,void**,0x10);
-y=lbl_80575024+M2C_FIELD(arg0,f32*,0xD8);
-z=lbl_80575024+M2C_FIELD(arg0,f32*,0xDC);
-x=lbl_80575024+M2C_FIELD(arg0,f32*,0xD4);
-y+=M2C_FIELD(parent,f32*,0x5C); z+=M2C_FIELD(parent,f32*,0x60); x+=M2C_FIELD(parent,f32*,0x58);
-extra=lbl_80575024; extra+=M2C_FIELD(arg0,f32*,0xD0); extra+=M2C_FIELD(parent,f32*,0x54);
-x+=M2C_FIELD(arg0,f32*,0x40);
-b[1]=y; b[2]=z; b[0]=x;
+for(i=0;i<3;i++) b[i]=lbl_80575024+M2C_FIELD(arg0,f32*,0xD4+i*4)+M2C_FIELD(M2C_FIELD(arg0,void**,0x10),f32*,0x58+i*4);
+extra=lbl_80575024; extra+=M2C_FIELD(arg0,f32*,0xD0); extra+=M2C_FIELD(M2C_FIELD(arg0,void**,0x10),f32*,0x54);
+b[0]+=M2C_FIELD(arg0,f32*,0x40);
 out=arg0->state();
 M2C_FIELD(out,f32*,4)=volume;
 M2C_FIELD(out,f32*,12)=pan;
