@@ -5097,10 +5097,11 @@ extern "C" void fn_800ABB80(void *arg0) {
         nextOffset = M2C_FIELD(p, u32 *, 8);
         fn_80379A38(hdr, (s32) (p + Swap32_B071C(nextOffset)));
         fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x50), Swap32_B071C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), u32 *, 8)));
-        v = M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u16 *, 0xC);
+        flags = M2C_FIELD(arg0, u8 **, 0x54);
+        v = M2C_FIELD(flags, u16 *, 0xC);
         swapped = (u16) ((v >> 8) | (v << 8));
         swapped &= ~0x400;
-        M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u16 *, 0xC) = (swapped >> 8) | (swapped << 8);
+        M2C_FIELD(flags, u16 *, 0xC) = (swapped >> 8) | (swapped << 8);
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u32 *, 4) = Swap32_B071C(hdr[0]);
         M2C_FIELD(arg0, s32 *, 0x38)++;
     case 11:
@@ -10196,6 +10197,12 @@ fn_80362968(lbl_805709A0);
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma dont_inline off
 #pragma global_optimizer off
 void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8039E270();
@@ -10330,15 +10337,14 @@ s32 dst=out;
     buf = (u8 *) __alloca(count * 0x38);
     {
         u8 *out;
-        s32 p;
         out = buf;
-        p = M2C_FIELD(arg0, s32 *, 0xFC);
-        while (p != 0) {
-            if (M2C_FIELD(p, s32 *, 0xDC) >= 0) {
-                NodeCallB6D98_v02Args((void *) arg0, (s32) out, M2C_FIELD(p,s32*,0xDC));
+        arg2 = M2C_FIELD(arg0, s32 *, 0xFC);
+        while (arg2 != 0) {
+            if (M2C_FIELD(arg2, s32 *, 0xDC) >= 0) {
+                NodeCallB6D98_v02Args((void *) arg0, (s32) out, M2C_FIELD(arg2,s32*,0xDC));
                 out += 0x38;
             }
-            p = M2C_FIELD(p, s32 *, 0x104);
+            arg2 = M2C_FIELD(arg2, s32 *, 0x104);
         }
     }
     {
@@ -10370,6 +10376,9 @@ s32 dst=out;
     }
 }
 #pragma global_optimizer reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -33616,7 +33625,7 @@ M2C_FIELD(arg0,s32*,0x50)=15;
 case 9:
 if(M2C_FIELD(arg0,s32*,0x50)>0) {M2C_FIELD(arg0,s32*,0x50)--;break;}
 owned=M2C_FIELD(arg0,DelObj4**,0x48);
-M2C_FIELD(arg0,TaskFlags*,4).b4=1;
+M2C_FIELD(arg0,u32*,4)=M2C_FIELD(arg0,volatile u32*,4)|0x08000000;
 if(owned) {delete owned;M2C_FIELD(arg0,void**,0x48)=0;}
 M2C_FIELD(arg0,s32*,0x34)=0;break;
 }
