@@ -93,36 +93,6 @@ if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=fn_803
 else M2C_FIELD(node,void**,8)=0;
 return node;
 }
-#pragma push
-#pragma auto_inline on
-#pragma always_inline on
-#pragma inline_depth 8
-static inline void AppendActionListB5738(void *group,void *item,const char *actionName) {
-extern char lbl_803B9430[];
-void *node,*child; const char *keyName; s32 i,offset;
-for(;item;item=M2C_FIELD(item,void**,0x24)) {
-node=AppendGroupB5738(group, actionName);
-AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
-AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
-AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
-AppendFloatB5738(node, M2C_FIELD(item,f32*,4));
-AppendIntB5738(node, M2C_FIELD(item,s32*,0x14));
-AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
-i=0;
-if(M2C_FIELD(item,s32*,0x10)>0) {
-keyName=lbl_803B9430+0x75;
-for(offset=0;i<M2C_FIELD(item,s32*,0x10);i++,offset+=0x14) {
-child=AppendGroupB5738(node, keyName);
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,0));
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,4));
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,8));
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,0xC));
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,0x10));
-}
-}
-}
-}
-#pragma pop
 #pragma pop
 
 #pragma cplusplus on
@@ -12080,6 +12050,8 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
 
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
 u8 *fn_800BAA9C(void *arg0, u8 *arg1) {
     void fn_800BB80C(void*,void*);
     s32 fn_800BBD30(s32);
@@ -12128,9 +12100,15 @@ loop:
         c=*p;
         switch(c) {
         case '/':case '@':goto charpath;
+        case 'X':case 'x':fn_800B9C4C(arg0);p++;goto loop;
+        case 'N':case 'n':fn_800BBD30((s32)arg0);p++;goto loop;
+        case 'T':case 't':p++;if(!fn_800BBC18(arg0,&p,&fTab))goto loop;
+        fn_8037EEDC((s32)buf,0,0x1c);M2C_FIELD(buf,f32*,4)=fTab;cur[0]=9;
+        if((s8)cur[1]>=0)fn_800B972C((void*)lbl_8056FE78,(s8)cur[1]);
+        cur[1]=((s8(*)(void*,UnkBB714*))fn_800B95F0)((void*)lbl_8056FE78,(UnkBB714*)buf);goto end;
         case 'F':case 'f':
             p++;switch((s32)*p){
-            case 'C':case 'c':p++;if(fn_800BBC7C(arg0,&p,(s32*)&fontColor))M2C_FIELD(arg0,u32*,0x40)=Swap32_B071C(fontColor);goto loop;
+            case 'C':case 'c':p++;if(fn_800BBC7C(arg0,&p,(s32*)&fontColor))M2C_FIELD(arg0,u32*,0x40)=((fontColor&0xFF00)|((fontColor>>16)&0xFF)) | (((fontColor&0xFF)<<16)|(fontColor&0xFF000000));goto loop;
             case 'S':case 's':p++;if(fn_800BBC18(arg0,&p,&fontSize))M2C_FIELD(arg0,f32*,0x34)=fontSize;goto loop;
             case 'K':case 'k':p++;if(fn_800BBC18(arg0,&p,&fontKern)){M2C_FIELD(arg0,f32*,0x54)=fontKern;M2C_FIELD(arg0,u32*,4)|=0x4000;}goto loop;
             case 'M':case 'm':p++;if(fn_800BBC18(arg0,&p,&fontMargin))M2C_FIELD(arg0,f32*,0x38)=fontMargin;goto loop;
@@ -12139,10 +12117,24 @@ loop:
             }
         case 'D':case 'd':
             p++;
-            if((s32)*p=='c'||(s32)*p=='C'){p++;if(fn_800BBC7C(arg0,&p,(s32*)&drawColor))M2C_FIELD(arg0,u32*,0x44)=Swap32_B071C(drawColor);goto loop;}
-            if((s32)*p=='b'||(s32)*p=='B'){p++;if(fn_800BBC18(arg0,&p,&drawBorder))M2C_FIELD(arg0,f32*,0x3c)=drawBorder;goto loop;}
-            if((s32)*p=='t'||(s32)*p=='T'){p++;if(fn_800BBC18(arg0,&p,&drawType))M2C_FIELD(arg0,u8*,0x48)=(s32)drawType;goto loop;}
+if((s32)*p=='c'||(s32)*p=='C')goto cmdDc;
+if((s32)*p=='b'||(s32)*p=='B')goto cmdDb;
+if((s32)*p=='t'||(s32)*p=='T')goto cmdDt;
+goto loop;
+
+            cmdDc: {p++;if(fn_800BBC7C(arg0,&p,(s32*)&drawColor))M2C_FIELD(arg0,u32*,0x44)=((drawColor&0xFF00)|((drawColor>>16)&0xFF)) | (((drawColor&0xFF)<<16)|(drawColor&0xFF000000));goto loop;}
+            cmdDb: {p++;if(fn_800BBC18(arg0,&p,&drawBorder))M2C_FIELD(arg0,f32*,0x3c)=drawBorder;goto loop;}
+            cmdDt: {p++;if(fn_800BBC18(arg0,&p,&drawType))M2C_FIELD(arg0,u8*,0x48)=(s32)drawType;goto loop;}
             goto loop;
+        case 'P':case 'p':p++;
+if((s32)*p=='m'||(s32)*p=='M')goto cmdPm;
+if((s32)*p=='t'||(s32)*p=='T')goto cmdPt;
+if((s32)*p=='l'||(s32)*p=='L')goto cmdPl;
+goto loop;
+
+        cmdPm: {p++;if(fn_800BBC18(arg0,&p,&move))fn_800BBAA4(arg0,move);goto loop;}
+        cmdPt: {p++;if(fn_800BBC18(arg0,&p,&align))fn_800BBAC0(arg0,(s32)align);goto loop;}
+        cmdPl: {p++;if(fn_800BBC18(arg0,&p,&leading))fn_800BBADC(arg0,leading);goto loop;}
         default:goto loop;
         }
     }
