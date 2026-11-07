@@ -5945,6 +5945,7 @@ void fn_80392D70(void *arg0, void **arg1) {
     M2C_FIELD(temp_r4, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
 }
 
+#pragma dont_inline on
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     u32 sub;
     u32 tile;
