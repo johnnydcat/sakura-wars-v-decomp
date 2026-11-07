@@ -17014,11 +17014,14 @@ void fn_8002B340(void *arg0, void *arg1) {
     }
 }
 #pragma pop
-void fn_8002B424(void *arg0, s32 arg1, f32 farg0) {
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_8002B424(void *arg0, s32 arg1, f32 farg0) {
     (void) arg0;
     (void) arg1;
     (void) farg0;
 }
+#pragma pop
 
 #pragma dont_inline on
 void fn_8002C320(void *arg0) {
