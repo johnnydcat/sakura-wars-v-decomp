@@ -6382,12 +6382,14 @@ M2C_UNK fn_80014218(s32 arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_80014264(s32 arg0, s32 arg1) {
+#pragma cplusplus off
     s32 i;
     for (i = 0; i < 8; i++) {
-        if ((u32)arg1 == M2C_FIELD(arg0, u32 *, 0x3F8 + i * 4)) {
-            M2C_FIELD(arg0, u32 *, 0x3F8 + i * 4) = 0;
-        }
+        if (M2C_FIELD(arg0, u32 *, 0x3F8) == (u32)arg1)
+            M2C_FIELD(arg0, u32 *, 0x3F8) = 0;
+        arg0 += 4;
     }
+#pragma cplusplus on
 }
 #pragma cplusplus reset
 void fn_800142F0(void *arg0) {
