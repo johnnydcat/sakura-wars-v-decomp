@@ -21883,6 +21883,7 @@ f32 *fn_80038DA4(f32 *arg0) {
 fail:
     M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
 }
+#pragma opt_common_subs reset
 #pragma global_optimizer reset
 
 #pragma push
