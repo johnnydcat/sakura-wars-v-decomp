@@ -99,7 +99,7 @@ static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u3
  block->flags=flags.value;
 }
 extern void *BootInfo_805706F0;
-static M2C_UNK Control_804EF140[100];
+M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
@@ -8054,7 +8054,7 @@ void OSClearContext(void *arg0) {
 void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
- u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; void *old; char *messages=lbl_80428110;
+ u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; const u8 *arg0=input; void *old; const char *messages=lbl_80428110;
  OSReport(messages,arg0);
  for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
  OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
@@ -8065,9 +8065,9 @@ void OSDumpContext(void *input) {
  enabled=OSDisableInterrupts(); old=*(void **)0x800000D4;
  OSClearContext(context);
  OSSetCurrentContext(context); OSReport(messages+0x110);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x124,i,(u32)(*(f64 *)((u8 *)p+0x90)),i+1,(u32)(*(f64 *)((u8 *)p+0x98))); }
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x124,i,fn_802158B4(*(f64 *)((u8 *)p+0x90)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x98))); }
  OSReport(messages+0x140);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x154,i,(u32)(*(f64 *)((u8 *)p+0x1C8)),i+1,(u32)(*(f64 *)((u8 *)p+0x1D0))); }
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x154,i,fn_802158B4(*(f64 *)((u8 *)p+0x1C8)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x1D0))); }
  OSClearContext(context);
  OSSetCurrentContext(old); OSRestoreInterrupts(enabled);
  }
@@ -12865,11 +12865,9 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     u32 total = 1;
     u8 *name;
     u16 *last;
-    u32 dataLen = arg3;
-    u16 *ids;
     u8 *p;
-    u16 *id;
     u32 count;
+    u16 *ids;
 
     if (arg0 >= lbl_80570814) {
         goto fail;
@@ -12886,16 +12884,16 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     switch (arg1) {
     case 0x60:
     case 0xE0:
-        dataLen = 1;
+        arg3 = 1;
         break;
     case 0x80:
-        dataLen = 2;
+        arg3 = 2;
         break;
     case 0xA0:
-        dataLen = 4;
+        arg3 = 4;
         break;
     case 0xC0:
-        dataLen = 8;
+        arg3 = 8;
         break;
     case 0x40:
         if (arg3 == 0) {
@@ -12914,7 +12912,7 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     default:
         goto fail;
     }
-    total += dataLen;
+    total += arg3;
     while ((name = M2C_FIELD(entry, u8 **, 0)) != NULL) {
         if (M2C_FIELD(entry, s32 *, 4) == (s32) arg0) {
             break;
@@ -12933,24 +12931,23 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
         goto fail;
     }
     ids = (u16 *) (base + 6);
-    last = ids + ItemNumTotal_80570810;
-    memmove(base + ids[0] + 2, base + ids[0], last[0] - ids[0]);
-    id = ids;
+    last = &ids[ItemNumTotal_80570810];
+    memmove(ids[0] + base + 2, ids[0] + base, *last - ids[0]);
     do {
-        *id += 2;
-        id++;
-    } while (id <= last);
-    p = base + last[0];
+        *ids += 2;
+        ids++;
+    } while (ids <= last);
+    p = base + *last;
     p[0] = (u8) (arg1 | (len - 1));
     memcpy(p + 1, name, len);
     p += len + 1;
     if ((u32) arg1 == 0x40) {
-        *p++ = (u8) (dataLen - 1);
+        *p++ = (u8) ((u32) arg3 - 1);
     } else if ((u32) arg1 == 0x20) {
-        *p++ = (u8) ((dataLen - 1) >> 8);
-        *p++ = (u8) (dataLen - 1);
+        *p++ = (u8) (((u32) arg3 - 1) >> 8);
+        *p++ = (u8) ((u32) arg3 - 1);
     }
-    memcpy(p, arg2, dataLen);
+    memcpy(p, arg2, arg3);
     count = ItemNumTotal_80570810 + 1;
     ((u16 *) (base + ItemIDOffsetTblOffset_80570818))[-(s32) arg0] = (u16) ((u8 *) last - base);
     ItemRestSize_8057080C -= total + 2;
