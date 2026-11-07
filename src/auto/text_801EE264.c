@@ -1406,6 +1406,8 @@ s32 fn_801F0FB4(f32 *arg0) {
     return angle;
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_801F1088(void *arg0, s32 arg1) {
     M2C_UNK fn_8039E28C(f32 *);
     M2C_UNK fn_8039E750(void *, f32 *, void *);
@@ -1422,6 +1424,7 @@ void fn_801F1088(void *arg0, s32 arg1) {
     fn_8039E9C0(mtx, mtx, arg1);
     fn_8039E750(arg0, mtx, arg0);
 }
+#pragma pop
 
 char *fn_801F10FC(u32 arg0) {
     extern char lbl_803C6FC0[];
@@ -2263,6 +2266,7 @@ extern f32 lbl_80574408;
     f32 spC;
     f32 sp8;
     f32 temp_f30, temp_f31, temp_f28, temp_f27, temp_f26, temp_f25, temp_f24, temp_f23, temp_f22, temp_f21, temp_f20;
+    f32 x, y;
     f32 temp_f0;
     f32 temp_f18;
     f32 temp_f19;
@@ -2287,12 +2291,12 @@ extern f32 lbl_80574408;
     void *temp_r16_2;
     void *temp_r16_3;
     void *temp_r16_4;
+    void *temp_r18;
     void *temp_r24;
     void *temp_r3_2;
     void *temp_r3_3;
     void *temp_r3_4;
     s32 var_r18;
-    void *temp_r18;
 
     temp_r18 = fn_8000FBB0(1);
     fn_80362BB0(temp_r18);
@@ -2359,15 +2363,15 @@ extern f32 lbl_80574408;
                 fn_8036ED9C(camera, fn_8035EB38(M2C_FIELD(fn_8000FBB0(1), s32 *, 0x24)), lbl_803C7010 + ((var_r18 + (M2C_FIELD(arg0, s32 *, 0x1B4) * 9)) * 0x10), &spC, &sp8);
             }
             fn_8039E28C(fn_80362980(lbl_805709A0));
-            temp_f19 = spC;
-            temp_f18 = sp8;
+            y = sp8;
+            x = spC;
             temp_r3 = fn_80362980(lbl_805709A0);
             M2C_FIELD(&pos, s32 *, 0) = 0;
             M2C_FIELD(&pos, s32 *, 4) = 0;
             M2C_FIELD(&pos, s32 *, 8) = 0;
             M2C_FIELD(&pos, s32 *, 12) = 0;
-            M2C_FIELD(&pos, f32 *, 0) = temp_f19;
-            M2C_FIELD(&pos, f32 *, 4) = temp_f18;
+            M2C_FIELD(&pos, f32 *, 0) = x;
+            M2C_FIELD(&pos, f32 *, 4) = y;
             M2C_FIELD(&pos, f32 *, 8) = temp_f25;
             fn_8039E338(temp_r3, temp_r3, &pos);
             temp_r16 = fn_8000FBB0(2);
