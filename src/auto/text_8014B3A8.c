@@ -1,6 +1,7 @@
 /* Functions from 0x8014B3A8 to 0x80153660, found by decomp-toolkit. */
 #include "common.h"
 #pragma cplusplus on
+extern "C" s32 fn_80188764(void);
 static inline bool MenuTrigger8014(u64 mask) {
  extern void *lbl_8056FF40;
  s32 fn_80188764(void);
