@@ -7423,7 +7423,11 @@ void fn_80016A00(void *arg0) {
         break;
     case 1:
         M2C_FIELD(arg0, s32 *, 0x48) = 2;
-        lbl_8056FD30 = 2 <= lbl_8056FD38;
+        if (lbl_8056FD38 < 2) {
+            lbl_8056FD30 = 0;
+        } else {
+            lbl_8056FD30 = 1;
+        }
         if (lbl_8056FD38 < 3) {
             lbl_8056FD38++;
         }
@@ -19296,7 +19300,7 @@ extern "C" void fn_80033738(void *arg0) {
     u32 raw;
     f32 dur;
     u32 lastRaw;
-    void *entry;
+    u32 *entry;
     void *self = arg0;
 
     hdr = M2C_FIELD(self, void **, 0x2C);
@@ -19404,8 +19408,8 @@ extern "C" void fn_80033738(void *arg0) {
             M2C_FIELD(self, f32 *, 0x44) = lbl_80571168;
         }
     }
-    entry = M2C_FIELD(self, void **, 0x3C);
-    lastRaw = M2C_FIELD(entry, u32 *, 8);
+    entry = M2C_FIELD(self, u32 **, 0x3C);
+    lastRaw = entry[2];
     M2C_FIELD(self, u32 *, 0x48) = ABDA_SWAP32(lastRaw);
     M2C_FIELD(self, f32 *, 0x5C) = ReadSwapF32(&M2C_FIELD(entry, f32 *, 0x10));
     M2C_FIELD(self, f32 *, 0x60) = ReadSwapF32(&M2C_FIELD(entry, f32 *, 0x14));
