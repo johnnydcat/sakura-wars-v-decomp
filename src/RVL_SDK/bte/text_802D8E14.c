@@ -208,14 +208,6 @@ static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->len = len;
     p->offset = offset;
 }
-#pragma push
-#pragma dont_inline off
-#pragma inline on
-static inline void BteSetHdrED720(BteCommandHeader *p, u16 len, u16 offset) {
-    p->len = len;
-    p->offset = offset;
-}
-#pragma pop
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
@@ -8022,7 +8014,7 @@ u8 fn_802EC248(void *arg0) {
  return 1;
 }
 #pragma push
-#pragma optimization_level 3
+#pragma opt_lifetimes off
 u8 fn_802EC2E8(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
@@ -8064,9 +8056,11 @@ s32 fn_802EC3E0(u32 a) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  u8 *p=fn_802D5BC0(2);
+ u16 len;
  if(!p)return 0;
- *(u16*)(p+4)=0;*(u16*)(p+2)=5;
- p[8]=0x1F;p[9]=4;p[10]=2;p[11]=a;p[12]=a>>8;
+ len=5;
+ *(u16*)(p+2)=len;*(u16*)(p+4)=0;
+ p[8]=0x1F;p[9]=4;p[10]=len-3;p[11]=a;p[12]=a>>8;
  fn_802E96E8(p);return 1;
 }
 
@@ -12689,9 +12683,8 @@ void fn_802F8C30(void) {
     void fn_802F9174(u32,void*);
     void fn_802F9414();
     extern u8 lbl_804DC788[];
-    void *f;
+    register void *f;
     void **p;
-
     f = (void *)fn_802F8CAC;
     *(p = (void **)(lbl_804DC788 + 0x14)) = f;
     p[1] = (void *)fn_802F8D38;
