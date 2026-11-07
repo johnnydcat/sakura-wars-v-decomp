@@ -7248,7 +7248,7 @@ void OSInit(void) {
  revision=version&0xFFFFFF;
  required=*(u32 *)0x80003188;
  if(ios.minor!=(required>>16)||(ios.minor==(required>>16)&&revision<required)) {
- OSReport(messages+0x2B0); *(u32 *)&bg=bgWord; *(u32 *)&fg=fgWord; OSFatal(bg,fg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
+ OSReport(messages+0x2B0); *(u32 *)&fg=fgWord; *(u32 *)&bg=bgWord; OSFatal(bg,fg,messages+0x310); OSPanic("OS.c",0x4D4,messages+0x240); }
  DVDInit();
  if(__OSIsGcam) *(u16 *)0x800030E6=0x9000;
  else if(!*(u16 *)0x800030E6) { DCInvalidateRange(reboot+0x20,0x20); DVDInquiryAsync(reboot+0x40,reboot+0x20,InquiryCallback); }
@@ -8807,6 +8807,20 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
     lbl_804EE2E8.msg = msg;
     fn_8034C650(fn_8034EE50, OSGetArenaHi());
 #pragma pop
+}
+
+static inline GXColor RGB2YUV(GXColor rgb) {
+    f32 Y, Cb, Cr;
+    GXColor yuv;
+
+    Y = 0.257f * rgb.r + 0.504f * rgb.g + 0.098f * rgb.b + 16.0f + 0.5f;
+    Cb = -0.148f * rgb.r - 0.291f * rgb.g + 0.439f * rgb.b + 128.0f + 0.5f;
+    Cr = 0.439f * rgb.r - 0.368f * rgb.g - 0.071f * rgb.b + 128.0f + 0.5f;
+    yuv.r = (u8)(Y > 235.0f ? 235.0f : (Y < 16.0f ? 16.0f : Y));
+    yuv.g = (u8)(Cb > 240.0f ? 240.0f : (Cb < 16.0f ? 16.0f : Cb));
+    yuv.b = (u8)(Cr > 240.0f ? 240.0f : (Cr < 16.0f ? 16.0f : Cr));
+    yuv.a = 0;
+    return yuv;
 }
 
 void fn_8034EE50(void) {
