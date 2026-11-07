@@ -16175,8 +16175,6 @@ s32 fn_8010B93C(void *arg0, s32 *arg1) {
 }
 
 #pragma global_optimizer off
-#pragma push
-#pragma opt_common_subs off
 s32 fn_8010B9B8(void *arg0, s32 *arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
     s32 fn_8019F284(s32, s32);
@@ -16200,7 +16198,6 @@ s32 fn_8010B9B8(void *arg0, s32 *arg1) {
     }
     return 4;
 }
-#pragma pop
 #pragma global_optimizer reset
 s32 fn_8010BA78(void *arg0) {
     extern s32 lbl_8056FFBC;
