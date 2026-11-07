@@ -643,13 +643,11 @@ return 1;
 #pragma opt_strength_reduction off
 #pragma scheduling on
 #pragma global_optimizer on
-s32 fn_802A8430(void *arg0,void *arg1,s32 arg2){
+s32 fn_802A8430(const void *arg0,void *arg1,s32 arg2){
 u8 *fn_802AFB70(u8,s32,void*);
-u8 *base;
-u8 *p;
+u8 *base=M2C_FIELD(arg0,u8**,4);
+u8 *p=fn_802AFB70(base[0x10],M2C_FIELD(base,s32*,0x14),base+8);
 s32 count,i;
-base=((BankReaderHeader*)arg0)->data+8;
-p=fn_802AFB70(base[8],M2C_FIELD(base,s32*,12),base);
 if(arg2>=p[0])return 0;
 switch(p[1]){
 case 0:
