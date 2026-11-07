@@ -148,9 +148,12 @@ static inline s32 group_index_known(void *mgr, s32 id, u32 value) {
  return -1;
 }
 static inline s32 group_index_known_n(void *mgr, s32 id, u32 value, u32 groups) {
- u32 n=group_count_n(mgr,id,groups);
- u32 *list=group_list_n(mgr,id,groups);
+ u32 n;
+ u32 *list;
  u32 i;
+ void *manager=mgr;
+ n=group_count_n(manager,id,groups);
+ list=group_list_n(manager,id,groups);
  for(i=0;i<n;list++,i++) { if(value==*list) return i; }
  return -1;
 }
@@ -546,7 +549,7 @@ count=entry->count;
 if(count>=2 && enabled) {
 if(M2C_FIELD(lbl_8056FFBC,s32*,0x90)) {
 mgr=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-id=group_index_known(mgr,id,M2C_FIELD(lbl_8056FF68,u32*,8));
+id=group_index_known_n(mgr,id,M2C_FIELD(lbl_8056FF68,u32*,8),M2C_FIELD(mgr,u32*,0xB7C));
 prev=id-1;next=id+1;
 if(fn_8019F8C0((u8*)arg0+0x34)==0x12)count=3;
 if(prev<0)prev=count-1;
