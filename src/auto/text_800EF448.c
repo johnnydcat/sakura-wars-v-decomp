@@ -3,9 +3,10 @@
 #include "common.h"
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
+ u32 offset=index*16;
+ void *objects;
  void *list;
  void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
- void *objects;
  void *entry;
  u32 id;
  list=M2C_FIELD(data,void**,0x54);
