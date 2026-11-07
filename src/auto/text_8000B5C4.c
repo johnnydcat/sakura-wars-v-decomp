@@ -27315,23 +27315,16 @@ void fn_80046CCC(s32 *arg0) {
 }
 
 void fn_80046D0C(void *arg0, f32 farg0) {
-char *__repair_addr;
-
-    M2C_UNK fn_80046DF0();
-    M2C_UNK fn_8004726C(s32 *);
-    extern f32 lbl_805713A8;
-    u32 raw;
-    s32 type;
-
-    if (M2C_FIELD(arg0, u32 *, 0) & 1) {
-        raw = M2C_FIELD((__repair_addr = (char *)(M2C_FIELD(arg0, void **, 0x2C))), u32 *, 0x40);
-        type = (raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24);
-        if ((type == 3) && (lbl_805713A8 != farg0)) {
-            fn_80046DF0();
-        }
-        fn_8004726C(arg0);
-        M2C_FIELD(arg0, u32 *, 0) |= 1;
-    }
+M2C_UNK fn_80046DF0();
+M2C_UNK fn_8004726C(s32 *);
+extern f32 lbl_805713A8;
+u32 raw;
+if(M2C_FIELD(arg0,u32*,0)&1) {
+raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x40);
+if((s32)((raw<<24)|((raw<<8)&0xFF0000)|((raw>>8)&0xFF00)|(raw>>24))==3 && lbl_805713A8!=farg0) fn_80046DF0(arg0);
+fn_8004726C(arg0);
+}
+M2C_FIELD(arg0,u32*,0)|=1;
 }
 
 #pragma dont_inline on
