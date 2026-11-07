@@ -187,6 +187,11 @@ static inline void InitCallbackList(NotifyList *list) {
     list->next=&list->next;
     list->prev=&list->next;
 }
+static inline void DestroyGroup(GroupList *list, CallbackGroup *group) {
+    M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
+    if(group){CallbackNode *node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}
+    fn_802B1960((s32)&list->count,(s32)group);
+}
 static inline GroupLink *CallbackListHead(GroupList *list) {
     return &list->head;
 }
@@ -1883,16 +1888,18 @@ s32 fn_8029C920(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 4) - 1;
 }
 
-#pragma peephole reset
+#pragma push
+#pragma opt_propagation off
+#pragma global_optimizer on
 void fn_8029C9F0(GroupList *arg0,s32 arg1){
 M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_803426F0(s32,s32);s32 fn_80342610(s32,s32);
 void *fn_80342450(s32,s32,s32);M2C_UNK fn_802B1930(s32,s32*,void*);
-s32 pos1,pos2;void *block,*newNode;GroupLink *link;CallbackNode *node;CallbackGroup *group;
-if(arg1==0){if(arg0->count!=0){link=arg0->count ? &arg0->head : NULL;while(arg0->count!=0){group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block){newNode=block;if(block){InitCallbackLinks((GroupLink*)block);InitCallbackList((NotifyList*)((u8*)block+8));}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,newNode);}}
-else {if(arg1<arg0->count){link=arg0->count ? &arg0->head : NULL;while(arg1<arg0->count){group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}}fn_803426F0(arg0->handle,arg1);fn_80342610(arg0->handle,arg0->count);block=fn_80342450(arg0->handle,0x14,4);if(block){newNode=block;if(block){InitCallbackLinks((GroupLink*)block);InitCallbackList((NotifyList*)((u8*)block+8));}pos2=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos2,newNode);}}
+s32 pos1,pos2;void *block,*nn;GroupLink *link;
+if(arg1==0){if(arg0->count)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos1=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos1,nn);}}
+else {if(arg1<arg0->count)link=&arg0->head;while(arg1<arg0->count){CallbackGroup *group=link->next;if(group){CallbackNode *node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_803426F0(arg0->handle,arg1);fn_80342610(arg0->handle,arg0->count);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos2=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos2,nn);}}
 }
-#pragma opt_strength_reduction off
+#pragma pop
 s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **list = (void **)arg0;
     s32 level;
