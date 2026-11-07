@@ -6745,8 +6745,7 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
 }
 
-#pragma global_optimizer off
-#pragma optimization_level 4
+#pragma opt_propagation off
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
@@ -6756,10 +6755,9 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
-s32 result;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-result=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
-if(result) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(result),arg1);
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
 a=M2C_FIELD(arg1,u32 *,0x90);
@@ -6786,7 +6784,7 @@ M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(0),arg1);
 } else { OSReport(lbl_80427934,lbl_8042791C); M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(-117),arg1); }
 } else M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 }
-#pragma global_optimizer reset
+#pragma opt_propagation reset
 s32 reserveFileDescriptor(void) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -8016,6 +8014,8 @@ void OSDumpContext(void *input) {
  for(frame=M2C_FIELD(arg0,void **,4),i=0;frame && frame!=(void *)-1 && i++<16;frame=*(void **)frame) OSReport(*messages+0x19C,frame,*(u32 *)frame,M2C_FIELD(frame,u32 *,4));
 }
 
+#pragma peephole reset
+#pragma opt_lifetimes reset
 #pragma dont_inline on
 void __OSContextInit(void) {
     void DBPrintf(const char *, ...);
