@@ -264,8 +264,8 @@ void fn_801DFB6C(void *arg0) {
     fn_8009429C(arg0, &sp8);
 }
 
-#pragma optimization_level 3
 #pragma fp_contract off
+#pragma opt_common_subs off
 void fn_801DFBB4(void *arg0) {
 M2C_UNK fn_8009429C(void *,s32*);
 void fn_80096DC8(s32,s32,s32*,s32*); void fn_80096E58(s32,s32,s32*,s32*,f32*);
@@ -349,4 +349,3 @@ if(fn_80096CC0(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0xA0),void **,0x38),s3
 }
 }
 #pragma fp_contract reset
-#pragma optimization_level reset
