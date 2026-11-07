@@ -1,7 +1,6 @@
 /* Functions from 0x80317BB0 to 0x80325100, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 void fn_80317BF0(void *);
-static inline void StartHBMAnimation238E0(void *obj) { fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14)=1; }
 typedef struct HBMVoiceWork {
     u8 buf[8];
     f32 xy[2];
