@@ -3380,8 +3380,6 @@ s32 fn_8000FD38(void) {
     return 0;
 }
 
-#pragma push
-#pragma scheduling off
 s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_803624D8(void *, s32);
     void *fn_8036E988(void *);
@@ -3465,7 +3463,6 @@ s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     fn_8001003C((s32)arg0);
     return 0;
 }
-#pragma pop
 
 #pragma cplusplus on
 extern "C" void fn_8001003C(s32 arg0) {
@@ -9901,9 +9898,9 @@ s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     extern const f32 lbl_80570F98;
     s32 zero;
     void *p;
-    s32 ok;
     s32 off;
     u32 i;
+    s32 ok;
 
     fn_8001BAB4((void *) arg0);
     zero = 0;
@@ -9922,13 +9919,12 @@ s32 fn_8001BB20(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0xA8) = fn_8037D2CC(lbl_8056FDA0, M2C_FIELD(arg0, u32 *, 0xAC) * 4, 0);
     M2C_FIELD(arg0, s32 *, 0xB0) = fn_8037D2CC(lbl_8056FDA0, M2C_FIELD(arg0, u32 *, 0xAC) * 0xC, 0);
     if (M2C_FIELD(arg0, s32 *, 0xB0) != 0) {
-        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); i++) {
+        for (i = 0, off = 0; i < M2C_FIELD(arg0, u32 *, 0xAC); off += 0xC, i++) {
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s32 *, 0) = zero;
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s32 *, 4) = zero;
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s8 *, 8) = zero;
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s8 *, 9) = zero;
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB0) + off, s8 *, 0xA) = zero;
-            off += 0xC;
         }
     } else {
         M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
