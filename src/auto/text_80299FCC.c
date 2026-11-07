@@ -572,8 +572,9 @@ void fn_8029A0F0(void *arg0, s32 arg1, u16 *out, f32 t) {
     out[4] = v4;
 }
 
-void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
+void fn_8029A190(void *arg0, s32 arg1, u16 *out, f32 t) {
     s32 limit;
+    f32 eased;
     f32 fval;
     s32 idx;
     u16 v0;
@@ -583,23 +584,24 @@ void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
     u16 v4;
 
     limit = 0x5C;
-    fval = (f32) limit * (farg0 * (lbl_80575038 - farg0));
+    eased = t * (2.0f - t);
+    fval = (f32) limit * eased;
     idx = (s32) fval;
     if (idx > limit) {
         idx = limit;
     } else {
         idx = (idx < 0) ? 0 : idx;
     }
-    v0 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA);
-    v1 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA + 2);
-    v2 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA + 4);
-    v3 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA + 6);
-    v4 = M2C_FIELD(lbl_803D4BC8, u16 *, idx * 0xA + 8);
-    arg2[0] = v0;
-    arg2[1] = v1;
-    arg2[2] = v2;
-    arg2[3] = v3;
-    arg2[4] = v4;
+    v0 = lbl_803D4BC8[idx][0];
+    v1 = lbl_803D4BC8[idx][1];
+    v2 = lbl_803D4BC8[idx][2];
+    v3 = lbl_803D4BC8[idx][3];
+    v4 = lbl_803D4BC8[idx][4];
+    out[0] = v0;
+    out[1] = v1;
+    out[2] = v2;
+    out[3] = v3;
+    out[4] = v4;
 }
 
 #pragma cplusplus on
