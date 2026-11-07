@@ -22944,6 +22944,7 @@ done:
     }
     return PackColor8003E18C(&color);
 }
+#pragma cplusplus reset
 #pragma pop
 
 void fn_8003E804(void *arg0, s32 arg1, f32 *arg2, f32 *arg3) {
