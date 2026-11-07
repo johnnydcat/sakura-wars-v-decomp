@@ -6695,7 +6695,8 @@ s32 fn_803488C0(s32 arg0, u32 arg1) {
             done = 0;
             start = OSGetTime();
             fn_803105D0(fn_80348990, &done);
-            while ((s64) (((s64) OSGetTime() - start) / ((*(u32 *) 0x800000F8 / 4) / 1000)) < 500) {
+            while ((s64) (((s64) OSGetTime() - start) / ((*(u32 *) 0x800000F8 / 4) / 1000)) < 500)
+            {
                 if (done != 0) {
                     break;
                 }
