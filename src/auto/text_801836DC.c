@@ -17091,8 +17091,6 @@ alpha=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0x0ed00000)==0x
 fn_8001A7F8(M2C_FIELD(arg0,void**,0x5c),alpha);
 }
 
-#pragma global_optimizer reset
-#pragma opt_common_subs reset
 void fn_801A7298(void *arg0) {
     extern s32 lbl_805709A0;
     M2C_UNK fn_8001A974(s32);
