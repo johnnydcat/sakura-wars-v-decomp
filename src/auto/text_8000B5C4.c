@@ -7889,7 +7889,6 @@ extern s32 lbl_8043B210[24];
 extern void *lbl_8043B948[4];
 #pragma push
 #pragma cplusplus on
-#pragma global_optimizer off
 extern "C" s32 fn_80016F70(void *arg0) {
     void fn_80017C04(void);
     void fn_80017370(void);
