@@ -185,7 +185,7 @@ struct VObj80326 {
     virtual void s9();
     virtual void s10();
     virtual s32 s11(u32);
-    virtual s32 s12(u32, s32);
+    virtual void s12(u32, s32);
     virtual void *s13(s32, s32);
     virtual void *s14(s32, s32);
     virtual void s15(s32, s32);
