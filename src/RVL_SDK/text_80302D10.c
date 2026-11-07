@@ -2881,6 +2881,7 @@ motor0:M2C_FIELD(block,s32*,12)=1;fn_80307570((void*)lbl_80570530);return;
 #pragma global_optimizer reset
 
 void fn_80307B20();
+#pragma optimization_level 4
 #pragma global_optimizer on
 #pragma switch_tables on
 void fn_80307570(void *arg0) {
