@@ -4043,16 +4043,17 @@ s32 fn_800A9720(s32 arg0) {
 M2C_UNK fn_800A9750(void *arg0) {
     M2C_UNK fn_8000D82C(s32);
     s32 temp;
+    s32 temp2;
 
     temp = M2C_FIELD(arg0, s32 *, 0);
     if (temp != 0) {
         fn_8000D82C(temp);
         M2C_FIELD(arg0, s32 *, 0) = 0;
     }
-    temp = M2C_FIELD(arg0, s32 *, 8);
-    if (temp != 0) {
-        if ((u32) temp != 0) {
-            fn_8000D82C(temp - 0x10);
+    temp2 = M2C_FIELD(arg0, s32 *, 8);
+    if (temp2 != 0) {
+        if ((u32) temp2 != 0) {
+            fn_8000D82C(temp2 - 0x10);
         }
         M2C_FIELD(arg0, s32 *, 8) = 0;
     }
@@ -8036,24 +8037,42 @@ void fn_800B3514(void);
 void fn_800B3518(void);
 void fn_800B351C(void);
 void fn_800B3584(void *, s32);
-#pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
 void fn_800B1AF8(void *arg0) {
-switch(M2C_FIELD(arg0,u32*,0x38)) {
-case 0: goto done; case 1: goto one;
-case 2: fn_800B1B50(arg0); return;
-case 3: fn_800B24E8(arg0); return;
-case 4: fn_800B2EC4(arg0); return;
-case 5: fn_800B329C(arg0); return;
-case 6: fn_800B3514(); return;
-case 7: fn_800B3518(); return;
-case 8: fn_800B351C(); return;
-default: return;
+    switch (M2C_FIELD(arg0, u32 *, 0x38)) {
+    case 0:
+        goto done;
+    case 1:
+        goto one;
+    case 2:
+        fn_800B1B50(arg0);
+        return;
+    case 3:
+        fn_800B24E8(arg0);
+        return;
+    case 4:
+        fn_800B2EC4(arg0);
+        return;
+    case 5:
+        fn_800B329C(arg0);
+        return;
+    case 6:
+        fn_800B3514();
+        return;
+    case 7:
+        fn_800B3518();
+        return;
+    case 8:
+        fn_800B351C();
+        return;
+    default:
+        return;
+    }
+done:
+    return;
+one:
+    fn_800B3584(arg0, 1);
 }
-done: return;
-one: fn_800B3584(arg0,1);
-}
-#pragma pop
 #pragma push
 #pragma optimization_level 3
 void fn_800B1B50(void *arg0){
@@ -13933,21 +13952,17 @@ void *fn_800BE374(void *arg0, u32 arg1, s32 arg2) {
 
 void *fn_800BE474(void *arg0, u32 arg1) {
     u32 x;
-    u32 *p;
+    u32 off;
 
     x = M2C_FIELD(arg0, u32 *, 0x10);
     if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return NULL;
     }
     x = M2C_FIELD(arg0, u32 *, 0x14);
-    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
-    x = p[arg1];
-    arg1 = x << 24;
-    arg1 = __rlwimi(arg1, x, 8, 8, 15);
-    arg1 = __rlwimi(arg1, x, 24, 16, 23);
-    arg1 = __rlwimi(arg1, x, 8, 24, 31);
-    if (arg1 != 0) {
-        return (u8 *) arg0 + arg1;
+    x = ((u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))))[arg1];
+    off = __rlwimi(__rlwimi(__rlwimi(x << 24, x, 8, 8, 15), x, 24, 16, 23), x, 8, 24, 31);
+    if (off != 0) {
+        return (u8 *) arg0 + off;
     }
     return NULL;
 }
@@ -24117,7 +24132,7 @@ extern "C" void fn_800D59B0(void *arg0) {
     case 0x12C:
         if (fn_8000C10C() == 0) {
             a4 = (u8 *)M2C_FIELD(arg0, void **, 0xA4);
-            fn_8000BF74((s32)M2C_FIELD(arg0, void **, 0x98), 0x53100,
+            ((void (*)(s32, s32, s32 *, s32 *))fn_8000BF74)((s32)M2C_FIELD(arg0, void **, 0x98), 0x53100,
                         (s32 *)(a4 + 0x44), (s32 *)(a4 + 0x68));
             M2C_FIELD(arg0, s32 *, 0x6C)++;
         }
