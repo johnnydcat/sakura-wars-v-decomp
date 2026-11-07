@@ -12478,4 +12478,5 @@ s32 fn_802C7040(void *arg0,s32 arg1,s32 arg2,s32 arg3,void (*arg4)(s32,s32)) {
  return WudPush6E80(arg0,cmd);
 }
 #pragma global_optimizer reset
-
+#pragma dont_inline off
+static inline void fn_802D6FF0_clear(u8 *p) { *p = 0; }
