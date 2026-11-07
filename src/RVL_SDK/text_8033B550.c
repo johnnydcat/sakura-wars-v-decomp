@@ -8809,8 +8809,6 @@ void OSFatal(GXColor fg, GXColor bg, const char *msg) {
 #pragma pop
 }
 
-#pragma push
-#pragma always_inline on
 static inline GXColor RGB2YUV(GXColor rgb) {
     f32 Y, Cb, Cr;
     GXColor yuv;
