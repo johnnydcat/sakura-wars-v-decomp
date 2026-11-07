@@ -1,6 +1,10 @@
 /* Functions from 0x802B2E5C to 0x802B89E0, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma always_inline on
+#pragma fp_contract off
 static inline f32 WriterScale7CB0(f32 value, f32 scale) { return value * scale; }
+#pragma pop
 typedef struct TextureState3470 { s32 kind; u32 image; s32 wrapS,wrapT; } TextureState3470;
 #include "stdarg.h"
 typedef struct ColorBytes2B { u8 r,g,b,a; } ColorBytes2B;
@@ -2327,8 +2331,8 @@ f32 savedY;
 f32 tmp;
 f32 dy;
 f32 maxW;
-f32 sp;
 f32 x;
+f32 sp;
 f32 result;
 f32 sx, sy;
 BOOL useLimit;
@@ -2435,7 +2439,7 @@ copy.base.x = zero; copy.base.y = zero;
 fn_802B75C0((Obj802B42E0 *)&copy, (f32 *)&r, &pos, len - ((const u16 *)ctx.str - (const u16 *)str));
 tmp = r.r - r.l;
 fn_802B31E0(&copy, 0);
-((Writer4C60 *)arg0)->base.x = ctx.x + half * (maxW - tmp);
+((Writer4C60 *)arg0)->base.x = ctx.x + (maxW - tmp) * half;
 } else if (mode == 2) {
 const char *pos = ctx.str;
 Rect4C60 r;
@@ -2490,9 +2494,9 @@ savedY = ((Writer4C60 *)arg0)->base.y;
 if (useLimit && prev != lineStart) {
 f32 cw;
 x = ((Writer4C60 *)arg0)->base.x;
-sp = space ? ((Writer4C60 *)arg0)->charSpace : lbl_80575244;
+if (space) sp = ((Writer4C60 *)arg0)->charSpace; else sp = lbl_80575244;
 if (((Writer4C60 *)arg0)->base.flag) cw = ((Writer4C60 *)arg0)->base.width;
-else { f32 scale = ((Writer4C60 *)arg0)->base.scaleX; cw = scale * (f32)((Font4C60 *)((Writer4C60 *)arg0)->base.font)->width(code); }
+else { f32 scale = ((Writer4C60 *)arg0)->base.scaleX; cw = (f32)((Font4C60 *)((Writer4C60 *)arg0)->base.font)->width(code) * scale; }
 if (cw + (sp + (x - sx)) > ((Writer4C60 *)arg0)->limit) {
 reader.p = prev; code = '\n';
 continue;
@@ -2500,7 +2504,7 @@ continue;
 }
 if (space) { f32 cs = ((Writer4C60 *)arg0)->charSpace; ((Writer4C60 *)arg0)->base.x += cs; }
 space = 1;
-{ f32 scale = ((Writer4C60 *)arg0)->base.scaleY; ((Writer4C60 *)arg0)->base.y += scale * (f32)(-((Font4C60 *)((Writer4C60 *)arg0)->base.font)->advance()); }
+{ f32 scale = ((Writer4C60 *)arg0)->base.scaleY; ((Writer4C60 *)arg0)->base.y += (f32)(-((Font4C60 *)((Writer4C60 *)arg0)->base.font)->advance()) * scale; }
 fn_802B3340(arg0, code);
 ((Writer4C60 *)arg0)->base.y = savedY;
 }
