@@ -1256,12 +1256,20 @@ void fn_8014CDCC(void *arg0) {
 
 #pragma global_optimizer off
 void fn_8014D420(void *arg0) {
-u8 flag;
-if(M2C_FIELD(arg0,u32 *,4)&0x40000000) return;
-flag=0;
-if((u32)(M2C_FIELD(arg0,s32 *,0x4C)-1)<=14) flag=1;
-if(flag==0) return;
-fn_8014B6A0(arg0);
+    void fn_8014B6A0();
+    s32 flag;
+
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
+        return;
+    }
+    flag = 0;
+    if ((u32) (M2C_FIELD(arg0, s32 *, 0x4C) - 1) <= 0xE) {
+        flag = 1;
+    }
+    if (flag == 0) {
+        return;
+    }
+    fn_8014B6A0(arg0, flag);
 }
 #pragma global_optimizer reset
 
@@ -4172,16 +4180,27 @@ case 3: ((SoundIface*)((u8*)arg0+0x34))->play(107); break;
 case 4: ((SoundIface*)((u8*)arg0+0x34))->play(109); break;
 }
 }
+#pragma optimization_level 4
 extern "C" void fn_80153488(void *arg0, s32 arg1) {
- switch(arg1) {
- default: return;
-case 0: ((SoundIface *)((u8 *)arg0+0x34))->play(102); break;
-case 1: ((SoundIface *)((u8 *)arg0+0x34))->play(104); break;
-case 2: ((SoundIface *)((u8 *)arg0+0x34))->play(106); break;
-case 3: ((SoundIface *)((u8 *)arg0+0x34))->play(108); break;
-case 4: ((SoundIface *)((u8 *)arg0+0x34))->play(110); break;
+    switch (arg1) {
+    case 0:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
+        return;
+    case 1:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
+        return;
+    case 2:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
+        return;
+    case 3:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
+        return;
+    case 4:
+        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
+        return;
+    }
 }
-}
+#pragma optimization_level reset
 #pragma cplusplus off
 
 void fn_80153518(void) {
