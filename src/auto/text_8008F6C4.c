@@ -23,6 +23,14 @@ static inline const char *Variant_GetString(Variant *v) {
     return lbl_8056FC10;
 }
 
+static inline s32 String_AppendBuffer(s32 *str, s32 cur, const char *s, s32 len) {
+    s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+    s32 fn_803ACF1C(s32 *, s32, const char *);
+    if (s == NULL || len <= 0) return cur;
+    if (cur == 0) return fn_803ACD98(str, (s32)s, len, 0);
+    return ((s32 (*)(s32 *, s32, const char *, s32))fn_803ACF1C)(str, cur, s, len);
+}
+
 static inline void String_AppendCStr(s32 *str, const char *s) {
     s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
     s32 fn_803ACF1C(s32 *, s32, const char *);
