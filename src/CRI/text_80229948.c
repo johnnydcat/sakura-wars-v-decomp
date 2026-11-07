@@ -909,6 +909,11 @@ struct HookCallbackCpp {
     s32 arg;
     void invoke() { fn(arg); }
 };
+extern "C" {
+static inline void HookCallbackCppInvoke(HookCallback *cb) {
+    ((HookCallbackCpp *)cb)->invoke();
+}
+}
 #pragma pop
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
