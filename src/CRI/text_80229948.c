@@ -22112,9 +22112,7 @@ M2C_UNK fn_80256028(s32 arg0) {
         entries[i].stride = 8;
     }
 }
-#pragma opt_loop_invariants reset
 #pragma global_optimizer off
-#pragma peephole off
 void fn_80256080(void *arg0) {
     s32 *entries = (s32 *) ((u8 *) arg0 + 0xAA4);
     s32 mode = 4;
