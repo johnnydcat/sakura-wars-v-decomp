@@ -444,13 +444,10 @@ u16 fn_8032F580(u16 *volatile *arg0) {
 }
 
 #pragma opt_common_subs off
-u8 fn_8032F5A0(u8 **arg0) {
-    u8 *s = *arg0;
-    u8 c = *s;
-    u8 **p = arg0;
-
-    *p = *arg0 + 1;
-    return c;
+u8 fn_8032F5A0(u8 *volatile *arg0) {
+ u8 v = **arg0;
+ *arg0 = *arg0 + 1;
+ return v;
 }
 #pragma opt_common_subs reset
 u16 fn_8032F5C0(u8 **arg0) {
