@@ -14985,7 +14985,6 @@ extern "C" void fn_800264C8(void *arg0) {
     s32 i;
     void *self = arg0;
     s32 offset;
-    f32 *vp;
     u32 u;
     f32 v;
     s32 val;
