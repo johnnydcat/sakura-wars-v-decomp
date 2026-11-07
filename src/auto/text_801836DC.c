@@ -1,10 +1,6 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-#pragma push
-#pragma always_inline on
-static inline s32 ActorEntryAddressBA068(s32 base, s32 offset) { return base + offset; }
-#pragma pop
 
 void fn_801C319C(void *);
 void fn_801C4808(void *);
