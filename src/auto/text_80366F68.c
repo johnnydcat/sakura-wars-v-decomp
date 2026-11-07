@@ -131,6 +131,16 @@ virtual s16 axis(s32);
 };
 #pragma cplusplus reset
 typedef void Fn_8037D88C_t(s32, s32);
+static inline void HeapUnlink(u8 **head, u8 *blk) {
+    if (M2C_FIELD(blk, u8 **, 0xC) != NULL) {
+        M2C_FIELD(M2C_FIELD(blk, u8 **, 0xC), u8 **, 0x8) = M2C_FIELD(blk, u8 **, 0x8);
+    }
+    if (M2C_FIELD(blk, u8 **, 0x8) != NULL) {
+        M2C_FIELD(M2C_FIELD(blk, u8 **, 0x8), u8 **, 0xC) = M2C_FIELD(blk, u8 **, 0xC);
+    } else {
+        *head = M2C_FIELD(blk, u8 **, 0xC);
+    }
+}
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 #pragma force_active on
 static u8 lbl_80510450[0x100];
