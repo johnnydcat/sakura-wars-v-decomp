@@ -10,6 +10,7 @@ static inline void ResetSlot_801C4808(s32 slot) {
 }
 #pragma pop
 static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((const u8 *)p + 4); }
+#define SWCALL_801C9A28 fn_801C9A28
 typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC, unk4E0; f32 value; } ActorTailAC8C0;
 
 #include "ActorSpawnVt.h"
