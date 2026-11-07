@@ -4441,22 +4441,22 @@ s32 __DVDCheckDevice(void) {
  if(*(u8*)0x8000319C==0x81)offset=0x7ED40000;
  lowDone_8056F778=0;
  DVDLowUnencryptedRead(CheckBuffer_804E6140,32,offset,(void(*)(u32))lowCallback);
- do {} while(!lowDone_8056F778);
+ while(!lowDone_8056F778);
  switch(lowIntType_80570550){
  case 2:
  lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
- do {} while(!lowDone_8056F778);
+ while(!lowDone_8056F778);
  DVDLowGetImmBufferReg();
  switch(lowIntType_80570550){case 1:break;default:goto fatal;}
  if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
  switch((s32)((u32)DVDLowGetImmBufferReg()&0xFFFFFF)){case 0x52100:break;default:goto device;}
  lowDone_8056F778=0;
  DVDLowReportKey((s32)CheckBuffer_804E6140,0x40000,0,(s32)lowCallback);
- do {} while(!lowDone_8056F778);
+ while(!lowDone_8056F778);
  switch(lowIntType_80570550) {
  case 2:
  lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
- do {} while(!lowDone_8056F778);
+ while(!lowDone_8056F778);
  DVDLowGetImmBufferReg();
  switch(lowIntType_80570550){case 1:break;default:goto fatal;}
  if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
@@ -4577,7 +4577,6 @@ s32 DVDLowInit(void) {
     u32 hi;
     s32 rv;
     s32 ok;
-    s32 i; DVDAsyncRequest *request;
 
     if (lbl_80570565 == 0) {
         lbl_80570565 = 1;
@@ -4621,13 +4620,13 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
-            request=lbl_804E6160;
-            for(i=0;i<4;i++,request++){
+            s32 i; DVDAsyncRequest *request=lbl_804E6160;
+            for(i=0;i<4;request++){
                 request->callback=0;
                 request->active=0;
                 request->busy=0;
                 request->magic=0xFEEBDAED;
-                M2C_FIELD(request,s32*,0x10)=i;
+                M2C_FIELD(request,s32*,0x10)=i++;
             }
             lbl_80570560 = 0;
             lbl_80570564 = 1;
@@ -6158,6 +6157,23 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     return 1;
 }
 
+static inline void EXICompleteTransfer(s32 chan, u8 *exi) {
+    s32 i;
+    u32 data;
+    u8 *dst;
+    s32 len;
+    if (M2C_FIELD(exi, volatile u32 *, 0xC) & 3) {
+        if (M2C_FIELD(exi, volatile u32 *, 0xC) & 2) {
+            len = M2C_FIELD(exi, s32 *, 0x10);
+            if (len) {
+                dst = M2C_FIELD(exi, u8 **, 0x14);
+                data = __EXIRegsTC[chan * 5 + 0x1A04];
+                for (i = 0; i < len; i++) *dst++ = data >> ((3 - i) * 8);
+            }
+        }
+        M2C_FIELD(exi, volatile u32 *, 0xC) &= ~3;
+    }
+}
 #pragma push
 #pragma scheduling off
 s32 EXISync(s32 channel) {
@@ -9073,10 +9089,12 @@ void __GXPEInit(void) {
 }
 
 
+#pragma push
+#pragma dont_inline off
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
  u8 *gx=__GXData;
- u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
+ u32 dirty=GXHasDirtyState(gx);
  if(dirty&1) fn_80315670();
  if(dirty&2) fn_80315F20();
  if(dirty&4) {
@@ -9133,8 +9151,7 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
  }
  M2C_FIELD(gx,u32*,0x5FC)=0;
 }
-
-#pragma dont_inline off
+#pragma pop
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
