@@ -1913,7 +1913,7 @@ fn_802B31E0(&obj,0);
 #pragma global_optimizer reset
 #pragma scheduling reset
 f32 fn_802B6D60(Obj802B42E0 *arg0, char *fmt, ...) {
-    f32 fn_802B7CB0();
+    f32 fn_802B7CB0(void *, char *, s32, s32);
     Obj802B42E0 sp8;
     va_list ap;
     f32 ret;
@@ -1964,7 +1964,7 @@ f32 fn_802B6D60(Obj802B42E0 *arg0, char *fmt, ...) {
 }
 
 f32 fn_802B6F80(Obj802B42E0 *arg0, char *fmt, void *ap) {
-    f32 fn_802B7CB0();
+    f32 fn_802B7CB0(void *, char *, s32, s32);
     Obj802B42E0 sp8;
     f32 ret;
     s32 n;
@@ -2011,7 +2011,7 @@ f32 fn_802B6F80(Obj802B42E0 *arg0, char *fmt, void *ap) {
 }
 
 f32 fn_802B7140(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
-    f32 fn_802B7CB0();
+    f32 fn_802B7CB0(void *, char *, s32, s32);
     Obj802B42E0 sp8;
     f32 ret;
 
@@ -2050,7 +2050,7 @@ f32 fn_802B7140(Obj802B42E0 *arg0, char *arg1, s32 arg2) {
 void fn_802B7280(s32 arg0, char *fmt, ...) {
     extern void *lbl_80570220;
     extern s32 lbl_8056F5DC;
-    f32 fn_802B7CB0();
+    f32 fn_802B7CB0(void *, char *, s32, s32);
     M2C_UNK fn_80220694();
     va_list ap;
     s32 n;
@@ -2065,13 +2065,13 @@ void fn_802B7280(s32 arg0, char *fmt, ...) {
         buf = (char *) __alloca(lbl_8056F5DC);
     }
     n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
-    fn_802B7CB0(arg0, buf, (n > lbl_8056F5DC - 1) ? lbl_8056F5DC - 1 : n, 1);
+    fn_802B7CB0((void *)arg0, buf, (n > lbl_8056F5DC - 1) ? lbl_8056F5DC - 1 : n, 1);
 }
 
 void fn_802B7390(s32 arg0, char *fmt, void *ap) {
     extern void *lbl_80570220;
     extern s32 lbl_8056F5DC;
-    f32 fn_802B7CB0();
+    f32 fn_802B7CB0(void *, char *, s32, s32);
     M2C_UNK fn_80220694();
     s32 n;
     char *buf;
@@ -2082,12 +2082,12 @@ void fn_802B7390(s32 arg0, char *fmt, void *ap) {
         buf = (char *) __alloca(lbl_8056F5DC);
     }
     n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
-    fn_802B7CB0(arg0, buf, (n > lbl_8056F5DC - 1) ? lbl_8056F5DC - 1 : n, 1);
+    fn_802B7CB0((void *)arg0, buf, (n > lbl_8056F5DC - 1) ? lbl_8056F5DC - 1 : n, 1);
 }
 
 void fn_802B7440(s32 arg0, s32 arg1, s32 arg2) {
-    f32 fn_802B7CB0();
-    fn_802B7CB0(arg0, arg1, arg2, 1);
+    f32 fn_802B7CB0(void *, char *, s32, s32);
+    fn_802B7CB0((void *)arg0, (char *)arg1, arg2, 1);
 }
 
 void fn_802B7450(void) {
