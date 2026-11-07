@@ -6160,11 +6160,11 @@ void fn_80013BF8(void *arg0, s32 arg1) {
     fn_80012D08(arg0, arg1);
 }
 
-M2C_UNK fn_80013C0C(s32 arg0, s32 arg1) {
+M2C_UNK fn_80013C0C(void *arg0, s32 arg1) {
 s32 fn_80231B9C(s32,s32);
 if(arg1==0) {
-arg0=M2C_FIELD((u8 *)arg0+arg1*0x118,s32 *,0x680);
-if(arg0!=0) fn_80231B9C(arg0,arg1);
+arg0=M2C_FIELD((u8 *)arg0+arg1*0x118,void **,0x680);
+if(arg0!=0) fn_80231B9C((s32)arg0,0);
 }
 }
 
