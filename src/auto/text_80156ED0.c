@@ -106,6 +106,14 @@ void fn_801570F4(void *arg0) {
 #pragma opt_common_subs off
 #pragma global_optimizer on
 #pragma opt_common_subs off
+#pragma global_optimizer on
+#pragma opt_common_subs off
+#pragma global_optimizer on
+#pragma opt_common_subs off
+#pragma global_optimizer on
+#pragma opt_common_subs off
+#pragma global_optimizer on
+#pragma opt_common_subs off
 void fn_80157160(void *arg0) {
     void *fn_8019F284(void *, s32);
     M2C_UNK fn_8000ECA8(void *, ...);
@@ -140,7 +148,6 @@ void fn_80157160(void *arg0) {
     void *world;
     void *obj;
     void *other;
-    void *self;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return;
@@ -274,13 +281,12 @@ void fn_80157160(void *arg0) {
             break;
         case 1:
             if (!(M2C_FIELD(arg0, u32 *, 4) & 0x10)) {
-                self = arg0;
                 if (lbl_8056FFE8 == NULL) {
                     other = NULL;
                 } else {
                     other = fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(lbl_8056FFE8, s32 *, 0xD8));
                 }
-                fn_8015B1E0(self, other);
+                fn_8015B1E0(arg0, other);
                 fn_8015B60C(arg0);
                 fn_8015B0A8(arg0);
                 M2C_FIELD(arg0, s32 *, 0x194) = 0;
@@ -331,9 +337,17 @@ void fn_80157160(void *arg0) {
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 void fn_80157830(void *arg0) {
-    M2C_UNK fn_8014B5B4();
+    M2C_UNK fn_8014B5B4(void *, s32);
     s32 flag;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
@@ -346,7 +360,7 @@ void fn_80157830(void *arg0) {
     if (flag == 0) {
         return;
     }
-    fn_8014B5B4();
+    fn_8014B5B4(arg0, flag);
 }
 
 s32 fn_801578CC(void *arg0, s32 arg1) {
