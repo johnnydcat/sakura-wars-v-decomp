@@ -1720,14 +1720,14 @@ void *fn_803327C0(void *arg0, s32 arg1) {
 #pragma dont_inline on
 void fn_80332820(void *arg0, f32 farg0) {
     void *obj;
-    s32 (*fp)(void *);
-    s32 v;
+    register s32 v;
     f32 t;
 
     obj = (void *) fn_8032FA00(arg0);
     if (obj != NULL) {
-        fp = M2C_FIELD(M2C_FIELD(obj, void ***, 0), s32 (**)(void *), 0x34);
-        v = fp(obj);
+#pragma cplusplus on
+        v = ((VObj80332 *) obj)->s11();
+#pragma cplusplus reset
     } else {
         v = 0;
     }
