@@ -2,6 +2,45 @@
 #include "common.h"
 
 extern u8 lbl_803E8C10[];
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void *FindAnimationDF10(void *arg0,u8 *q,s32 id1,s32 id2) {
+void *fn_800A8C9C(void *,s32,s32);void *fn_800A8D38(void *,s32,s32,s32);void *fn_8001787C(s32);void *fn_800AC25C(void *,void *,void *);
+u32 a,b,c,raw;s16 j0,j1,j2,j3;void *chunk,*found,*entry,*p;s32 j;
+            chunk = fn_800A8C9C(q + M2C_FIELD(q, u32 *, 4), 0x4D4E4341, 0);
+            found = NULL;
+            while (chunk != NULL) {
+                raw = M2C_FIELD(chunk, u32 *, 8);
+                p = (u8 *) chunk + (((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
+                a = M2C_FIELD(p, u32 *, 0); M2C_FIELD(p, u32 *, 0) = __lwbrx(&a, 0);
+                b = M2C_FIELD(p, u32 *, 4); M2C_FIELD(p, u32 *, 4) = __lwbrx(&b, 0);
+                c = M2C_FIELD(p, u32 *, 8); M2C_FIELD(p, u32 *, 8) = __lwbrx(&c, 0);
+                if (M2C_FIELD(p, s32 *, 4) == id1) {
+                    q = (u8 *) p + 0xC;
+                    for (j = 0; j < M2C_FIELD(p, s32 *, 8); q += 0x10, j++) {
+                        j0 = M2C_FIELD(q, s16 *, 0); M2C_FIELD(q, s16 *, 0) = __lhbrx(&j0, 0);
+                        j1 = M2C_FIELD(q, s16 *, 2); M2C_FIELD(q, s16 *, 2) = __lhbrx(&j1, 0);
+                        j2 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4) = __lhbrx(&j2, 0);
+                        j3 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6) = __lhbrx(&j3, 0);
+                        if (id2 == M2C_FIELD(q, s16 *, 2)) break;
+                    }
+                    if (j == M2C_FIELD(p, s32 *, 8)) break;
+                    entry = fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
+                    p = fn_8001787C(0x50);
+                    if (p != NULL) {
+                        p = fn_800AC25C(p, arg0, entry);
+                    }
+                    found = p;
+                    break;
+                }
+                chunk = fn_800A8D38(chunk, 0x4D4E4341, 1, 0);
+            }
+
+return found;
+}
+#pragma pop
+
 static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
 static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+(p+offset); }
 static inline u32 ChunkSize(u8 *p) { u32 size=M2C_FIELD(p,u32*,4),offset=M2C_FIELD(p,u32*,8);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+offset; }
@@ -430,11 +469,12 @@ M2C_FIELD(obj,u32*,4)|=0x8000;resultDone=0;fn_8009429C(obj,&resultDone);break;
 #pragma dont_inline reset
 #pragma opt_propagation reset
 
+#pragma opt_common_subs off
 void fn_8007DF10(void *arg0) {
     void *fn_8001787C(s32);
     void *fn_8000D760(s32);
     void *fn_80077FA8(void *);
-    void *fn_800A8C9C(void *, s32, s32, s32);
+    void *fn_800A8C9C(void *, s32, s32);
     void *fn_800A8D38(void *, s32, s32, s32);
     void *fn_800AC25C(void *, void *, void *);
     void *fn_8007747C(void *, void *, s32, s32, s32, s32);
@@ -483,7 +523,7 @@ void fn_8007DF10(void *arg0) {
                 n = M2C_FIELD(entry, s32 *, 8);
                 q = (u8 *) entry + 0xC;
                 for (j = 0; j < n; q += 0x10, j++) {
-                    if (M2C_FIELD(q, s16 *, 2) == id2) break;
+                    if (id2 == M2C_FIELD(q, s16 *, 2)) break;
                 }
                 if (j == n) {
                     sp5C = -1;
@@ -507,8 +547,9 @@ void fn_8007DF10(void *arg0) {
         M2C_FIELD(arg0, void **, 0x538) = p;
         M2C_FIELD(arg0, s32 *, 0x58) += 1;
     case 3:
-        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4) & 0x80000000) return;
-        if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4) & 0x40000000) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x538), u32 *, 4);
+        if (raw & 0x80000000) return;
+        if (raw & 0x40000000) {
             fn_800179FC(arg0, lbl_803E8B5C);
             p = M2C_FIELD(arg0, void **, 0x538);
             if (p != NULL) {
@@ -541,7 +582,7 @@ void fn_8007DF10(void *arg0) {
             f5 = M2C_FIELD(q, f32 *, 0x24); M2C_FIELD(q, u32 *, 0x24) = __lwbrx(&f5, 0);
             v2 = M2C_FIELD(q, u32 *, 0x28); M2C_FIELD(q, u32 *, 0x28) = __lwbrx(&v2, 0);
             v3 = M2C_FIELD(q, u32 *, 0x2C); M2C_FIELD(q, u32 *, 0x2C) = __lwbrx(&v3, 0);
-            chunk = fn_800A8C9C(q + M2C_FIELD(q, u32 *, 4), 0x4D4E4341, 0, raw);
+            chunk = fn_800A8C9C(q + M2C_FIELD(q, u32 *, 4), 0x4D4E4341, 0);
             found = NULL;
             while (chunk != NULL) {
                 raw = M2C_FIELD(chunk, u32 *, 8);
@@ -554,12 +595,12 @@ void fn_8007DF10(void *arg0) {
                     for (j = 0; j < M2C_FIELD(p, s32 *, 8); q += 0x10, j++) {
                         j0 = M2C_FIELD(q, s16 *, 0); M2C_FIELD(q, s16 *, 0) = __lhbrx(&j0, 0);
                         j1 = M2C_FIELD(q, s16 *, 2); M2C_FIELD(q, s16 *, 2) = __lhbrx(&j1, 0);
-                        j2 = M2C_FIELD(q, s16 *, 4); M2C_FIELD(q, s16 *, 4) = __lhbrx(&j2, 0);
-                        j3 = M2C_FIELD(q, s16 *, 6); M2C_FIELD(q, s16 *, 6) = __lhbrx(&j3, 0);
-                        if (M2C_FIELD(q, s16 *, 2) == id2) break;
+                        j2 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 4) = __lhbrx(&j2, 0);
+                        j3 = M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6); M2C_FIELD((u8 *)p + 0xC + j * 0x10, s16 *, 6) = __lhbrx(&j3, 0);
+                        if (id2 == M2C_FIELD(q, s16 *, 2)) break;
                     }
                     if (j == M2C_FIELD(p, s32 *, 8)) break;
-                    entry = fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, 0, 0);
+                    entry = fn_800A8D38((u8 *) p + M2C_FIELD(p, u32 *, 0), 0x4D444347, j, 0);
                     p = fn_8001787C(0x50);
                     if (p != NULL) {
                         p = fn_800AC25C(p, arg0, entry);
@@ -606,6 +647,7 @@ void fn_8007DF10(void *arg0) {
         break;
     }
 }
+#pragma opt_common_subs reset
 void *fn_8007E4F0(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
 
@@ -680,20 +722,24 @@ void fn_8007E6CC(void *arg0, Node8007E *arg1) {
     if (--arg1->refcount > 0) {
         return;
     }
+    cur = M2C_FIELD(arg0, Node8007E **, 0x94);
     prev = 0;
-    for (cur = M2C_FIELD(arg0, Node8007E **, 0x94); cur != 0; cur = cur->next) {
-        if (cur == arg1) {
-            if (prev == 0) {
-                M2C_FIELD(arg0, Node8007E **, 0x94) = cur->next;
-                cur->destroy();
-                return;
-            }
-            prev->next = cur->next;
+    goto check;
+loop:
+    if (cur == arg1) {
+        if (prev == 0) {
+            M2C_FIELD(arg0, Node8007E **, 0x94) = cur->next;
             cur->destroy();
             return;
         }
-        prev = cur;
+        prev->next = cur->next;
+        cur->destroy();
+        return;
     }
+    prev = cur;
+    cur = cur->next;
+check:
+    if (cur != 0) goto loop;
 }
 #pragma cplusplus reset
 
