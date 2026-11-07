@@ -225,6 +225,7 @@ M2C_UNK fn_8000FCF8();
 M2C_UNK fn_8000FC40();
 #pragma push
 #pragma dont_inline off
+static inline u16 Swap16_ABB80(u16 x) { return (x >> 8) | (x << 8); }
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 static inline s32 GetRes3C_E3108(void *o) { return (M2C_FIELD(o, u32 *, 4) & 0x20000000) ? M2C_FIELD(o, s32 *, 0x3C) : 0; }
 static inline s32 IsHalfChar_BB44C(u8 c) { s32 r = 0; if ((u8)(c + 0xE0) <= 0x5E) r = 1; return r; }
@@ -5019,11 +5020,16 @@ extern "C" void fn_800ABB80(void *arg0) {
     u32 magic;
     u8 *p;
     u32 nextSize, nextOffset;
+    u8 *flags;
     u16 v;
+    s32 swapped;
     u8 *d;
     u32 finalSize, finalOffset;
     u32 used;
     void *obj;
+    u8 *dest;
+    u32 destOffset, sourceOffset, sourceSize;
+    u8 *source;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x80000000)) {
         return;
@@ -5089,11 +5095,11 @@ extern "C" void fn_800ABB80(void *arg0) {
         nextOffset = M2C_FIELD(p, u32 *, 8);
         fn_80379A38(hdr, (s32) (p + Swap32_B071C(nextOffset)));
         fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x50), Swap32_B071C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), u32 *, 8)));
-        d = M2C_FIELD(arg0, u8 **, 0x54);
-        v = M2C_FIELD(d, u16 *, 0xC);
-        v = (u16) ((v >> 8) | (v << 8));
-        v &= ~0x400;
-        M2C_FIELD(d, u16 *, 0xC) = (v >> 8) | (v << 8);
+        flags = M2C_FIELD(arg0, u8 **, 0x54);
+        v = M2C_FIELD(flags, u16 *, 0xC);
+        swapped = (u16) ((v >> 8) | (v << 8));
+        swapped &= ~0x400;
+        M2C_FIELD(flags, u16 *, 0xC) = (swapped >> 8) | (swapped << 8);
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u32 *, 4) = Swap32_B071C(hdr[0]);
         M2C_FIELD(arg0, s32 *, 0x38)++;
     case 11:
@@ -5103,9 +5109,12 @@ extern "C" void fn_800ABB80(void *arg0) {
         }
         obj = fn_8000D760(0x2038);
         if (obj != NULL) {
-            p = M2C_FIELD(arg0, u8 **, 0x50);
-            d = M2C_FIELD(arg0, u8 **, 0x54);
-            obj = fn_800AB698(obj, (s32) (d + Swap32_B071C(M2C_FIELD(d, u32 *, 8))), p + Swap32_B071C(M2C_FIELD(p, u32 *, 8)), Swap32_B071C(M2C_FIELD(p, u32 *, 4)));
+            source = M2C_FIELD(arg0, u8 **, 0x50);
+            dest = M2C_FIELD(arg0, u8 **, 0x54);
+            sourceOffset = M2C_FIELD(source, u32 *, 8);
+            destOffset = M2C_FIELD(dest, u32 *, 8);
+            sourceSize = M2C_FIELD(source, u32 *, 4);
+            obj = fn_800AB698(obj, (s32)(dest + Swap32_B071C(destOffset)), source + Swap32_B071C(sourceOffset), Swap32_B071C(sourceSize));
         }
         M2C_FIELD(arg0, void **, 0x48) = obj;
         if (obj == NULL) {
@@ -10178,9 +10187,11 @@ if(M2C_FIELD(arg0,u32 *,0xF0)&0x2000) { fn_80362968(lbl_805709A0); fn_8000FC40()
 fn_80362968(lbl_805709A0);
 }
 
-#pragma global_optimizer off
-#pragma dont_inline off
 #pragma use_lmw_stmw on
+#pragma dont_inline off
+#pragma global_optimizer on
+#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 arg5) {
     M2C_UNK fn_8039E270();
     void fn_8039E2A8(s32, void *, void *);
@@ -10241,7 +10252,38 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
             fn_8039E270((u8 *) arg0 + 0x14, (u8 *) arg0 + 0x44);
         }
         out = arg0;
-        BlendLoopB6D98(out, (u32 *) arg3);
+        {
+u32 *colors=(u32*)arg3;
+s32 dst=out;
+    s32 i;
+    u32 a;
+    u32 c;
+    for (i = 0; i < 2; i++) {
+ dst=out+i*8;
+        c = colors[0];
+        if (c != 0xFFFFFFFF) {
+            a = M2C_FIELD(dst, u32 *, 0x74);
+            M2C_FIELD(dst, u32 *, 0x84) = ((((c >> 24) * (a >> 24) + 0xFF) >> 8) << 24) |
+                (((((c >> 16) & 0xFF) * ((a >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
+                (((((c >> 8) & 0xFF) * ((a >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
+                (((c & 0xFF) * (a & 0xFF) + 0xFF) >> 8);
+        } else {
+            M2C_FIELD(dst, u32 *, 0x84) = M2C_FIELD(dst, u32 *, 0x74);
+        }
+        c = colors[1];
+        if (c != 0xFFFFFFFF) {
+            a = M2C_FIELD(dst, u32 *, 0x78);
+            M2C_FIELD(dst, u32 *, 0x88) = ((((c >> 24) * (a >> 24) + 0xFF) >> 8) << 24) |
+                (((((c >> 16) & 0xFF) * ((a >> 16) & 0xFF) + 0xFF) >> 8) << 16) |
+                (((((c >> 8) & 0xFF) * ((a >> 8) & 0xFF) + 0xFF) >> 8) << 8) |
+                (((c & 0xFF) * (a & 0xFF) + 0xFF) >> 8);
+        } else {
+            M2C_FIELD(dst, u32 *, 0x88) = M2C_FIELD(dst, u32 *, 0x78);
+        }
+        colors += 2;
+        dst += 8;
+    }
+}
     } else {
         fn_8039E270((u8 *) arg0 + 0x14, (u8 *) arg0 + 0x44);
         fn_8037EDD0((s32) ((u8 *) arg0 + 0x84), (s32) ((u8 *) arg0 + 0x74), 0x10);
@@ -10273,7 +10315,7 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
         p = M2C_FIELD(arg0, s32 *, 0xFC);
         while (p != 0) {
             if (M2C_FIELD(p, s32 *, 0xE0) != 0) {
-                M2C_FIELD(p, s32 *, 0xDC) = NodeCallB6D98_v03((void *) arg0);
+                M2C_FIELD(p, s32 *, 0xDC) = NodeCallB6D98_v03Arg((void *) arg0, M2C_FIELD(p,s32*,0xE0));
             }
             if (M2C_FIELD(p, s32 *, 0xDC) >= 0) {
                 count++;
@@ -10289,7 +10331,7 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
         p = M2C_FIELD(arg0, s32 *, 0xFC);
         while (p != 0) {
             if (M2C_FIELD(p, s32 *, 0xDC) >= 0) {
-                NodeCallB6D98_v02((void *) arg0, (s32) out);
+                NodeCallB6D98_v02Args((void *) arg0, (s32) out, M2C_FIELD(p,s32*,0xDC));
                 out += 0x38;
             }
             p = M2C_FIELD(p, s32 *, 0x104);
@@ -10323,9 +10365,10 @@ void fn_800B6D98(s32 arg0, s32 arg1, s32 arg2, const void *arg3, s32 arg4, s32 a
         fn_8000FC40();
     }
 }
-#pragma use_lmw_stmw reset
-#pragma dont_inline on
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
 #pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 
 #pragma push
 #pragma opt_strength_reduction off
