@@ -26962,7 +26962,7 @@ extern "C" void fn_80120950(void *arg0) {
         n = 0;
         off = 0;
         c = 0xE;
-        do {
+        for (; i < 5; i++, q += 4, n += 3, off += 12) {
             switch (i) {
             case 0:
             case 1:
@@ -27000,11 +27000,7 @@ extern "C" void fn_80120950(void *arg0) {
                 }
                 break;
             }
-            i++;
-            n += 3;
-            off += 12;
-            q += 4;
-        } while (i < 5);
+        }
     }
     fn_8018CEA4(self);
 }
@@ -28849,7 +28845,6 @@ void fn_801255DC(void *arg0) {
  } else {actor=M2C_FIELD(arg0,void **,0x4C);M2C_FIELD(actor,u32 *,0xAC)&=~0x400;}
  actor=M2C_FIELD(arg0,void **,0x4C); M2C_FIELD(actor,u32 *,0x358)|=2;
 }
-#pragma cplusplus reset
 M2C_UNK fn_80125830(void *arg0, s32 arg1) {
 #pragma global_optimizer reset
     switch (arg1) {
