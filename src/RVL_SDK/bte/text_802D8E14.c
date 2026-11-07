@@ -10192,7 +10192,7 @@ case 29:return;
 #pragma pop
 
 #pragma push
-#pragma dont_inline on
+#pragma dont_inline off
 #pragma global_optimizer off
 static inline void BteSetStateTimer(void *ccb, u32 state) {
 void fn_802D8D90(void*,s16,s32);
