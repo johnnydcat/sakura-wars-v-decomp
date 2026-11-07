@@ -2,6 +2,13 @@
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 extern const f32 lbl_803D84F8[], lbl_803D84FC[];
+extern const f64 lbl_803D8510;
+static inline f32 UnsignedFloat8032F1C4(u32 value) {
+    union { f64 d; u32 words[2]; } bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = value;
+    return (f32)(bits.d - lbl_803D8510);
+}
 typedef struct TextColorBytes32F { u8 r,g,b,a; } TextColorBytes32F;
 typedef union TextColor32F { u32 value; TextColorBytes32F c; } TextColor32F;
 typedef struct TextState32F {
