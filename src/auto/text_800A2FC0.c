@@ -99,6 +99,31 @@ if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=fn_803
 else M2C_FIELD(node,void**,8)=0;
 return node;
 }
+static inline void AppendActionListB5738(void *group,void *item,const char *actionName) {
+extern char lbl_803B9430[];
+void *node,*child; const char *keyName; s32 i,offset;
+for(;item;item=M2C_FIELD(item,void**,0x24)) {
+node=AppendGroupB5738(group, actionName);
+AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
+AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
+AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
+AppendFloatB5738(node, M2C_FIELD(item,f32*,4));
+AppendIntB5738(node, M2C_FIELD(item,s32*,0x14));
+AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
+i=0;
+if(M2C_FIELD(item,s32*,0x10)>0) {
+keyName=lbl_803B9430+0x75;
+for(offset=0;i<M2C_FIELD(item,s32*,0x10);i++,offset+=0x14) {
+child=AppendGroupB5738(node, keyName);
+AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,0));
+AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,4));
+AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,8));
+AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,0xC));
+AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,0x10));
+}
+}
+}
+}
 #pragma pop
 
 #pragma cplusplus on
@@ -28191,12 +28216,15 @@ void fn_800DD168(void *arg0) {
 extern "C" void fn_8000BECC(void);
 extern "C" s32 fn_8000C3A8(void);
 extern "C" s32 fn_802C2DB0(s32, u32 *);
+#pragma push
+#pragma opt_propagation off
 extern "C" void fn_800DD498(void *arg0) {
     extern u8 lbl_803ED8F8[];
     extern s32 lbl_8056F4C0;
     extern f32 lbl_8057212C;
     u8 *tbl = lbl_803ED8F8;
     s32 state;
+    const u32 *stateWords; u32 hi,lo;
     u32 x;
     u32 y;
     void *list;
@@ -28252,11 +28280,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                CopyStateC8A48(arg0, tbl + 0x30);
+                stateWords=(const u32*)(tbl+0x30); hi=stateWords[0];lo=stateWords[1];M2C_FIELD(arg0,u32*,0x38)=lo;M2C_FIELD(arg0,u32*,0x34)=hi;M2C_FIELD(arg0,u32*,0x3C)=stateWords[2]; M2C_FIELD(arg0,s32*,0x4C)=0;
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            CopyStateC8A48(arg0, tbl + 0x3C);
+            stateWords=(const u32*)(tbl+0x3C); hi=stateWords[0];lo=stateWords[1];M2C_FIELD(arg0,u32*,0x38)=lo;M2C_FIELD(arg0,u32*,0x34)=hi;M2C_FIELD(arg0,u32*,0x3C)=stateWords[2]; M2C_FIELD(arg0,s32*,0x4C)=0;
             break;
         }
         delta = 0;
@@ -28330,23 +28358,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x48);
+                    stateWords=(const u32*)(tbl+0x48); hi=stateWords[0];lo=stateWords[1];M2C_FIELD(arg0,u32*,0x38)=lo;M2C_FIELD(arg0,u32*,0x34)=hi;M2C_FIELD(arg0,u32*,0x3C)=stateWords[2]; M2C_FIELD(arg0,s32*,0x4C)=0;
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x54);
+                    stateWords=(const u32*)(tbl+0x54); hi=stateWords[0];lo=stateWords[1];M2C_FIELD(arg0,u32*,0x38)=lo;M2C_FIELD(arg0,u32*,0x34)=hi;M2C_FIELD(arg0,u32*,0x3C)=stateWords[2]; M2C_FIELD(arg0,s32*,0x4C)=0;
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x60);
+                    stateWords=(const u32*)(tbl+0x60); hi=stateWords[0];lo=stateWords[1];M2C_FIELD(arg0,u32*,0x38)=lo;M2C_FIELD(arg0,u32*,0x34)=hi;M2C_FIELD(arg0,u32*,0x3C)=stateWords[2]; M2C_FIELD(arg0,s32*,0x4C)=0;
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x6C);
+                    stateWords=(const u32*)(tbl+0x6C); hi=stateWords[0];lo=stateWords[1];M2C_FIELD(arg0,u32*,0x38)=lo;M2C_FIELD(arg0,u32*,0x34)=hi;M2C_FIELD(arg0,u32*,0x3C)=stateWords[2]; M2C_FIELD(arg0,s32*,0x4C)=0;
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x78);
+                    stateWords=(const u32*)(tbl+0x78); hi=stateWords[0];lo=stateWords[1];M2C_FIELD(arg0,u32*,0x38)=lo;M2C_FIELD(arg0,u32*,0x34)=hi;M2C_FIELD(arg0,u32*,0x3C)=stateWords[2]; M2C_FIELD(arg0,s32*,0x4C)=0;
                     break;
                 }
             } else {
@@ -28357,6 +28385,7 @@ extern "C" void fn_800DD498(void *arg0) {
         break;
     }
 }
+#pragma pop
 #pragma cplusplus reset
 #pragma pop
 
