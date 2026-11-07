@@ -1,5 +1,7 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma always_inline on
 static inline s32 EffectivePriorityA0(void *thread) {
     s32 priority;
     void *mutex, *owner;
@@ -12,6 +14,7 @@ static inline s32 EffectivePriorityA0(void *thread) {
     }
     return priority;
 }
+#pragma pop
 typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, address; void *data; u32 dataLength, priority; u16 start, resume; void *init, *resumed, *done, *request; } DSPTaskC270;
 
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
