@@ -20024,7 +20024,7 @@ void fn_801ACBDC(void *arg0) {
  if (check) {
   flag = 0;
   if (M2C_FIELD(lbl_8056FFBC,f32 *,0x30A4) >= fn_800B4758(M2C_FIELD(arg0,s32 *,0x238) + 0x7D4)
-      && fn_801C9A28(arg0, &pos, &dir)) {
+             && fn_801C9A28 (arg0, &pos, &dir)) {
    void *g = lbl_8056FFBC;
    flag = 1;
    M2C_FIELD(arg0,f32 *,0xBC) = M2C_FIELD(g,f32 *,0x74);
@@ -35079,10 +35079,10 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     extern const f64 lbl_80573940;
     Word801CE w, x, y, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15;
     Pose801CE *pose;
-    void *node, *item, *v;
-    f32 fBottom, fTop;
     s32 count, found;
     s32 i, j;
+    void *node, *item, *v;
+    f32 fBottom, fTop;
 
     pose = (Pose801CE *)arg3;
     fTop = lbl_80573938;
@@ -35110,9 +35110,9 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
             }
             if (node != NULL) {
                 count = fn_803AF1FC(node, (s32)(lbl_803C4D3C + 0x3F));
-                i = 0;
-                while (i < count) {
-                    item = fn_803AF2EC(node, (s32)(lbl_803C4D3C + 0x3F), i);
+                j = 0;
+                while (j < count) {
+                    item = fn_803AF2EC(node, (s32)(lbl_803C4D3C + 0x3F), j);
                     v = fn_803AF2B4(item, 0);
                     pose = (Pose801CE *)((u8 *)arg3 + fn_803AECAC(fn_803AF4B4(item, (s32)(lbl_803C4D3C + 0x49))) * 0x14);
                     pose->x = (f32)fn_803AECAC((u8 *)v + 8);
@@ -35123,7 +35123,7 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
                     v = fn_803AF3A8(v);
                     pose->w = (f32)fn_803AECAC((u8 *)v + 8);
                     pose->flag = 1;
-                    i++;
+                    j++;
                 }
                 return count;
             }
@@ -35135,56 +35135,56 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
         fn_803AD31C((void *)&w, (s32)M2C_FIELD(arg0, s32 *, 0x38));
         t1.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C + 0x21), 0);
         w = t1;
-        if (fn_803AD36C((void *)&w) != 0) {
-            return 0;
-        }
-        t2.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C + 0x31), 0);
-        w = t2;
-        while (fn_803AD36C((void *)&w) == 0) {
-            found = 0;
-            t3.v = fn_803ADAB8((void *)&w, (s32)(lbl_803C4D3C + 0x37));
-            if (arg1 == t3.i.lo) {
-                t4.v = fn_803ADAB8((void *)&w, (s32)(lbl_803C4D3C + 0x3B));
-                if (arg2 == t4.i.lo) {
-                    found = 1;
+        if (fn_803AD36C((void *)&w) == 0) {
+            t2.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C + 0x31), 0);
+            w = t2;
+            while (fn_803AD36C((void *)&w) == 0) {
+                found = 0;
+                t3.v = fn_803ADAB8((void *)&w, (s32)(lbl_803C4D3C + 0x37));
+                if (arg1 == t3.i.lo) {
+                    t4.v = fn_803ADAB8((void *)&w, (s32)(lbl_803C4D3C + 0x3B));
+                    if (arg2 == t4.i.lo) {
+                        found = 1;
+                    }
                 }
+                if (found) {
+                    break;
+                }
+                t5.v = (s64)fn_803AD888((void *)&w, (s32)(lbl_803C4D3C + 0x31));
+                w = t5;
             }
-            if (found) {
-                break;
+            if (fn_803AD36C((void *)&w) == 0) {
+                s32 n, k;
+                found = 1;
+                n = fn_803AD524((void *)&w, (s32)(lbl_803C4D3C + 0x3F));
+                k = 0;
+                while (k < n) {
+                    t6.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C + 0x3F), k);
+                    x = t6;
+                    t7.v = (s64)fn_803AD5E0((s32)&x, 0);
+                    y = t7;
+                    t8.v = fn_803ADAB8((void *)&x, (s32)(lbl_803C4D3C + 0x49));
+                    t9.v = (s64)fn_803AD394((void *)&y);
+                    M2C_FIELD((u8 *)arg3 + t8.i.lo * 0x14, f32 *, 0) = (f32)t9.i.lo;
+                    pose = (Pose801CE *)((u8 *)arg3 + t8.i.lo * 0x14);
+                    t10.v = (s64)fn_803AD7F8((void *)&y);
+                    y = t10;
+                    t11.v = (s64)fn_803AD394((void *)&y);
+                    pose->y = (f32)t11.i.lo;
+                    t12.v = (s64)fn_803AD7F8((void *)&y);
+                    y = t12;
+                    t13.v = (s64)fn_803AD394((void *)&y);
+                    pose->z = (f32)t13.i.lo;
+                    t14.v = (s64)fn_803AD7F8((void *)&y);
+                    y = t14;
+                    t15.v = (s64)fn_803AD394((void *)&y);
+                    pose->w = (f32)t15.i.lo;
+                    pose->flag = found;
+                    k++;
+                }
+                return n;
             }
-            t5.v = (s64)fn_803AD888((void *)&w, (s32)(lbl_803C4D3C + 0x31));
-            w = t5;
         }
-        if (fn_803AD36C((void *)&w) != 0) {
-            return 0;
-        }
-        count = fn_803AD524((void *)&w, (s32)(lbl_803C4D3C + 0x3F));
-        i = 0;
-        while (i < count) {
-            t6.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C + 0x3F), i);
-            x = t6;
-            t7.v = (s64)fn_803AD5E0((s32)&x, 0);
-            y = t7;
-            t8.v = fn_803ADAB8((void *)&x, (s32)(lbl_803C4D3C + 0x49));
-            t9.v = (s64)fn_803AD394((void *)&y);
-            M2C_FIELD((u8 *)arg3 + t8.i.lo * 0x14, f32 *, 0) = (f32)t9.i.lo;
-            pose = (Pose801CE *)((u8 *)arg3 + t8.i.lo * 0x14);
-            t10.v = (s64)fn_803AD7F8((void *)&y);
-            y = t10;
-            t11.v = (s64)fn_803AD394((void *)&y);
-            pose->y = (f32)t11.i.lo;
-            t12.v = (s64)fn_803AD7F8((void *)&y);
-            y = t12;
-            t13.v = (s64)fn_803AD394((void *)&y);
-            pose->z = (f32)t13.i.lo;
-            t14.v = (s64)fn_803AD7F8((void *)&y);
-            y = t14;
-            t15.v = (s64)fn_803AD394((void *)&y);
-            pose->w = (f32)t15.i.lo;
-            pose->flag = 1;
-            i++;
-        }
-        return count;
     }
     return 0;
 }
