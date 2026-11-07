@@ -1404,27 +1404,33 @@ static inline void fn_80388418_set(s32 arg0, void *temp_r5, f32 farg2) {
 }
 
 #pragma push
-#pragma global_optimizer off
-void fn_80388418(void *arg0,void **arg1,f32 farg2){
+#pragma global_optimizer on
+void fn_80388418(void *arg0, void **arg1, f32 farg2) {
+    void *temp_r5;
+    u32 type;
+    f32 a, aa, bb, b, v[3];
 
-M2C_UNK fn_803A1100(f32*,f32*);
-u32 *temp_r5=(u32*)*arg1;
-u32 type;
-f32 a,aa,bb,b,v[3];
-fn_8039EF84((s32)arg0,temp_r5[2],farg2,((f32*)temp_r5)[1]);
-type=M2C_FIELD(arg0,u32*,0xC)&0xFF;
-if(type==1){
-v[0]=-M2C_FIELD(arg0,f32*,0);v[1]=-M2C_FIELD(arg0,f32*,4);v[2]=-M2C_FIELD(arg0,f32*,8);
-fn_803A1100(v,v);
-M2C_FIELD(arg0,f32*,0)=v[0];M2C_FIELD(arg0,f32*,4)=v[1];M2C_FIELD(arg0,f32*,8)=v[2];
-}else if(type==2||type==0x12){
-a=M2C_FIELD(arg0,f32*,0x20);b=M2C_FIELD(arg0,f32*,0x24);
-aa=a*a;bb=b*b;
-M2C_FIELD(arg0,f32*,0x28)=aa;
-M2C_FIELD(arg0,f32*,0x20)=1.0f/a;
-M2C_FIELD(arg0,f32*,0x24)=1.0f/b;
-M2C_FIELD(arg0,f32*,0x2C)=bb;
-}
+    temp_r5 = *arg1;
+    fn_8039EF84((s32)arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
+    type = M2C_FIELD(arg0, u32 *, 0xC) & 0xFF;
+    if (type == 1) {
+        v[0] = -M2C_FIELD(arg0, f32 *, 0);
+        v[1] = -M2C_FIELD(arg0, f32 *, 4);
+        v[2] = -M2C_FIELD(arg0, f32 *, 8);
+        fn_803A1100(v, v);
+        M2C_FIELD(arg0, f32 *, 0) = v[0];
+        M2C_FIELD(arg0, f32 *, 4) = v[1];
+        M2C_FIELD(arg0, f32 *, 8) = v[2];
+    } else if (type == 2 || type == 0x12) {
+        a = M2C_FIELD(arg0, f32 *, 0x20);
+        b = M2C_FIELD(arg0, f32 *, 0x24);
+        aa = a * a;
+        bb = b * b;
+        M2C_FIELD(arg0, f32 *, 0x28) = aa;
+        M2C_FIELD(arg0, f32 *, 0x20) = 1.0f / a;
+        M2C_FIELD(arg0, f32 *, 0x24) = 1.0f / b;
+        M2C_FIELD(arg0, f32 *, 0x2C) = bb;
+    }
 }
 #pragma pop
 void fn_803884E8(s32 *arg0) {
@@ -17862,7 +17868,7 @@ void fn_803AB75C(void *arg0) {
 }
 
 void fn_803AB7BC(void *arg0) {
-    M2C_UNK fn_803AC078(s32);
+    void fn_803AC078(s32);
     s32 temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x18);
@@ -18225,7 +18231,7 @@ extern "C" void fn_803ABF78(s32 arg0, s32 arg1) {
 #pragma pop
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_803AC078(s32 arg0) {
+extern "C" void fn_803AC078(s32 arg0) {
     s32 node;
     s32 visible;
     s32 flags;
