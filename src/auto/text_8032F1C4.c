@@ -1736,17 +1736,30 @@ void fn_80332820(void *arg0, f32 farg0) {
 }
 #pragma dont_inline off
 
+#pragma cplusplus on
+struct VObj34 {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual s32 slot11();
+};
 #pragma dont_inline on
-f32 fn_803328C0(void *arg0) {
-    void *obj;
-    s32 (*fp)(void *);
+extern "C" f32 fn_803328C0(void *arg0) {
+    VObj34 *obj;
     s32 v;
     f32 t;
 
-    obj = (void *) fn_8032FA00(arg0);
+    obj = (VObj34 *) fn_8032FA00(arg0);
     if (obj != NULL) {
-        fp = M2C_FIELD(M2C_FIELD(obj, void ***, 0), s32 (**)(void *), 0x34);
-        v = fp(obj);
+        v = obj->slot11();
     } else {
         v = 0;
     }
@@ -1754,6 +1767,7 @@ f32 fn_803328C0(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x50) + t;
 }
 #pragma dont_inline off
+#pragma cplusplus reset
 
 void fn_80332950(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x50) = farg0;
