@@ -3974,9 +3974,9 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     addr = 0;
     firstFit = list->mode == 0;
     for (blk = M2C_FIELD(list, u8 **, 0); blk != NULL; blk = M2C_FIELD(blk, u8 **, 0xC)) {
-        data = (u32) (blk + 0x10);
+        data = (u32) blk + 0x10;
         size = M2C_FIELD(blk, u32 *, 4);
-        candidate = (arg2 + data - 1) & ~(arg2 - 1);
+        candidate = ~(arg2 - 1) & (arg2 + data - 1);
 
         if (size >= arg1 + (candidate - data) && best > size) {
             found = blk;
@@ -6963,29 +6963,25 @@ s32 reserveFileDescriptor(void) {
 }
 #pragma pop
 
+#pragma push
+#pragma global_optimizer off
 s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
-    s32 vsnprintf(char *, u32, const char *, va_list);
-    s32 ISFS_OpenAsync(const char *, s32, void (*)(s32), void *);
-    void asyncRoutine(s32);
-    extern char lbl_80427958[];
-    extern char s_message_804EDC40[];
-    extern void (*s_callback_805706B0)(s32);
-    extern s32 s_stage_805706B4;
-    va_list ap;
-
-    if (reserveFileDescriptor() == 0) {
-        return 0;
-    }
-    __builtin_va_info(&ap);
-    vsnprintf(s_message_804EDC40, 0x100, fmt, ap);
-    s_callback_805706B0 = callback;
-    s_stage_805706B4 = 1;
-    if (ISFS_OpenAsync(lbl_80427958, 3, asyncRoutine, 0) != 0) {
-        s_stage_805706B4 = 1;
-        return 0;
-    }
-    return 1;
+s32 vsnprintf(char *,u32,const char *,va_list);
+s32 ISFS_OpenAsync(const char *,s32,void (*)(s32),void *);
+void asyncRoutine(s32);
+extern char lbl_80427958[],s_message_804EDC40[];
+extern void (*s_callback_805706B0)(s32);
+extern s32 s_stage_805706B4;
+va_list ap;
+if(reserveFileDescriptor()==0) return 0;
+__builtin_va_info(&ap);
+vsnprintf(s_message_804EDC40,0x100,fmt,ap);
+s_callback_805706B0=callback;
+s_stage_805706B4=1;
+if(ISFS_OpenAsync(lbl_80427958,3,asyncRoutine,0)==0) return 1;
+return 0;
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
