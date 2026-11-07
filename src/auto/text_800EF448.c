@@ -16440,7 +16440,7 @@ M2C_UNK fn_8010C0B4(void *arg0) {
     M2C_UNK fn_801BE438(s32, s32);
     extern s32 lbl_8056FFBC;
     void *temp_r3;
-    if (!(M2C_FIELD(arg0, volatile u32 *, 4) & 1)) {
+    if (!(((volatile u32 *)((u8 *)arg0 + 4))[0] & 1)) {
         M2C_FIELD(arg0, s32 *, 4) |= 1;
         fn_801B1148(M2C_FIELD(arg0, s32 *, 0x4C), 0x45, 0, -1);
         fn_801BE438(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD((void *) lbl_8056FFBC, s32 *, 0xBB4));
