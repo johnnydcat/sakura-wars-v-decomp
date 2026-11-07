@@ -4614,7 +4614,7 @@ if(distance<best) { best=distance; M2C_FIELD(arg0,s32*,0x68)=index; }
 
 #pragma global_optimizer off
 #pragma dont_inline off
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_801F7FE8(void *arg0){
  s32 fn_801E7ABC(s32);
  M2C_UNK fn_803A1240(f32*,f32*,s32);
@@ -4642,7 +4642,7 @@ void fn_801F7FE8(void *arg0){
  selected:
  offset=M2C_FIELD(arg0,s32*,0x60)*0x28;
  entry=(const f32*)((u8*)p+offset);
- x=entry[0];z=entry[1];y=lbl_80574578;w=lbl_8057457C;
+ y=lbl_80574578;w=lbl_8057457C;x=entry[0];z=entry[1];
  c[2]=z;c[0]=x;c[1]=y;c[3]=w;
  fn_803A1240(a,c,(s32)arg0+0x3C);
  for(i=0;i<n;p+=10,i++){
