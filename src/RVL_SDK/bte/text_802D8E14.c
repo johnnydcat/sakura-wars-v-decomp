@@ -2418,10 +2418,12 @@ void fn_802D9560(void**);
 u8 ev[10];
 void *packet;
 u8 *payload;
+u16 offset;
 u8 *name;
 u8 *msg=lbl_8041ABA8;
 packet=M2C_FIELD(arg1,void**,12);
-payload=(u8*)packet+M2C_FIELD(packet,u16*,4);
+offset=M2C_FIELD(packet,u16*,4);
+payload=offset+(u8*)packet;
 if((u8)lbl_80570448>=5U) {
 switch(M2C_FIELD(arg0,u16*,0x10)) {
 case 4:name=msg+0x16c;break;
@@ -2431,10 +2433,10 @@ case 7:name=msg+0x1ac;break;
 case 8:name=msg+0x1c4;break;
 case 9:name=msg+0x1d8;break;
 case 2:name=msg+0x1f0;break;
-case 0:case 1:case 3:name=msg+0x200;goto named0;
+case 0:case 1:case 3:name=msg+0x200;break;
 default:name=msg+0x200;break;
 }
-named0: fn_802D87A0((void*)0x504,msg+0x2a8,(u32)name);
+fn_802D87A0((void*)0x504,msg+0x2a8,(u32)name);
 }
 ev[0]=0;ev[1]=M2C_FIELD(arg0,u8*,0x16);
 switch(M2C_FIELD(arg0,u16*,0x10)) {
@@ -2453,10 +2455,10 @@ case 7:name=msg+0x1ac;break;
 case 8:name=msg+0x1c4;break;
 case 9:name=msg+0x1d8;break;
 case 2:name=msg+0x1f0;break;
-case 0:case 1:case 3:name=msg+0x200;goto named1;
+case 0:case 1:case 3:name=msg+0x200;break;
 default:name=msg+0x200;break;
 }
-named1: fn_802D87A0((void*)0x504,msg+0x2cc,(u32)name);
+fn_802D87A0((void*)0x504,msg+0x2cc,(u32)name);
 }break;
 }
 fn_802D9108(23,M2C_FIELD(arg0,u8*,0x15),(u32)((u8*)arg0+8));
@@ -3315,7 +3317,7 @@ void fn_802DFD90(u8 arg0, void *arg1, u8 arg2) {
     s32 fn_802EC0E4(u8, s8);
     s32 fn_802ED4D8(s32, u16);
     u8 *p;
-    u32 value;
+    u16 value;
     u8 *name;
     u8 *q;
     u8 *out;
@@ -3337,14 +3339,7 @@ void fn_802DFD90(u8 arg0, void *arg1, u8 arg2) {
         p[0x11A] = arg2;
     }
     if ((s32)arg1 != 0) {
-        value = M2C_FIELD(p, u16 *, 0x10E);
-        q=BtmFindConnection802DFC58(p+8);
-        if ((s32)q != 0) {
-            M2C_FIELD(q, u16 *, 0x10E) = value;
-            if (q[0x11A] == 0) {
-                fn_802ED4D8(M2C_FIELD(q, u16 *, 0), value);
-            }
-        }
+        BtmUpdateConnectionValue(p+8, M2C_FIELD(p,u16*,0x10E));
     }
     if (p[0x11B] == 3) {
         if ((u8)((s32(*)(u16,s8))fn_802EC0E4)(M2C_FIELD(p, u16 *, 0), 1)) {
