@@ -43,9 +43,6 @@ static inline s32 SelectMode(s32 flag) {
     }
     return 0;
 }
-static inline void *GetUnkE44(void *obj) {
-    return M2C_FIELD(obj, void **, 0xE44);
-}
 volatile u32 __IPCRegs[8] : 0xCD000000;
 extern u8 Scb_804EE300[84];
 typedef struct AlarmEntry {
@@ -5204,13 +5201,13 @@ void fn_80364C90(void *arg0, s32 arg1) {
 }
 
 M2C_UNK fn_80364CC4(void *arg0) {
-    M2C_UNK fn_80374204();
+    s32 fn_80374204(void *, void *, void *);
+    void *temp;
 
     if (M2C_FIELD(arg0, s32 *, 0xD94) != 0) {
-        if (M2C_FIELD(arg0, void **, 0xE44) != NULL) {
-            fn_80374204(M2C_FIELD(M2C_FIELD(arg0, void **, 0xE44), void **, 0x3C),
-                        M2C_FIELD(arg0, void **, 0xE3C),
-                        M2C_FIELD(arg0, void **, 0xE48));
+        temp = M2C_FIELD(arg0, void **, 0xE44);
+        if (temp != NULL) {
+            fn_80374204(M2C_FIELD(temp, void **, 0x3C), M2C_FIELD(arg0, void **, 0xE3C), M2C_FIELD(arg0, void **, 0xE48));
         }
     }
 }
