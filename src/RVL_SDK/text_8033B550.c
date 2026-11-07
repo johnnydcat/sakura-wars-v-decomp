@@ -618,7 +618,9 @@ static inline s32 IosAllocRequest(void **rp, s32 cmd, s32 fd) {
     }
     return result;
 }
-static inline s32 IosSendRequestSync(void *r, u8 *reply) {
+extern u8 *lbl_8057063C;
+#define reply lbl_8057063C
+static inline s32 IosSendRequestSync(void *r) {
     M2C_UNK DCFlushRange(void *, s32);
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -9155,7 +9157,7 @@ s32 fn_8034FEF0(const u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
 extern u16 lbl_8056F948;
 extern void *lbl_80570730;
 M2C_UNK fn_8034FC30();
-void *font;
+Font8034FEF0 *font;
 s32 glyph;
 s32 next;
 s32 sheet, rem, stride;
@@ -9165,38 +9167,43 @@ s32 sourceRow, sourceY, destRow, destY;
 u8 *data, *palette;
 u16 enc = fn_8034F730();
 
-next=((s32 (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,&font,&glyph);
+next=((s32 (*)(s32,const u8*,void**,s32*))lbl_80570730)(enc,arg0,(void**)&font,&glyph);
 stride=((arg3*4)/8)<<5;
-sheet=M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
+sheet=font->columns*font->rows;
 rem=glyph%sheet;
-ybase=(rem/M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x12);
-xbase=(rem%M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
-data=(u8*)font+M2C_FIELD(font,u32*,0x24);
-data+=((u32)((glyph/sheet)*M2C_FIELD(font,u32*,0x14)))>>1;
+ybase=(rem/font->columns)*font->height;
+xbase=(rem%font->columns)*font->width;
+data=(u8*)font+font->imageOffset;
+data+=((u32)((glyph/sheet)*font->sheetSize))>>1;
 palette=(u8*)font+0x2C;
-for(y=0;y<M2C_FIELD(font,u16*,0x12);y++) {
+for(y=0;y<font->height;y++) {
 sy=ybase+y;
 sourceRow=sy/8;
 sourceY=(sy%8)*2;
 destRow=arg1+(y/8)*stride;
 destY=(y%8)*4;
-for(x=0;x<M2C_FIELD(font,u16*,0x10);x++) {
+for(x=0;x<font->width;x++) {
 u8 *dst;
 s32 offset;
 u8 color, old;
 s32 pixel;
+s32 sourceOffset;
 s32 mask;
-dx=arg2+x; sx=xbase+x;
+sx=xbase+x; dx=arg2+x;
 dst=(u8*)(destRow+(dx/8)*32+destY);
 offset=(dx%8)/2;
-pixel=(*(u8*)((s32)data+(s32)((M2C_FIELD(font,u16*,0x1E)*4)&~31)/2*sourceRow+(sx/8)*16+sourceY+(sx%8)/4)>>(6-(sx%4)*2))&3;
+sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
+sourceOffset+=(sx/8)*16;
+sourceOffset+=sourceY;
+pixel=(data[sourceOffset+(sx%8)/4]>>(6-(sx%4)*2))&3;
 old=dst[offset];
 color=palette[pixel];
-mask=(dx%2)?0xF:0xF0;
+mask=0xF0;
+if(dx%2) mask=0xF;
 dst[offset]=old|(u8)(color&mask);
 }
 }
-if(arg4) *arg4=((u8*)font+M2C_FIELD(font,u16*,0x22))[glyph];
+if(arg4) *arg4=((u8*)font+font->widthOffset)[glyph];
 return next;
 }
 #pragma opt_loop_invariants reset
@@ -13771,20 +13778,20 @@ u32 fn_80359390(void) {
  status=*(volatile u32*)0xCD006438;
  *(volatile u32*)0xCD006434=(*(volatile u32*)0xCD006434|0x80000000)&~1;
  if(*(volatile s32*)&Si_80435820[0]!=-1) {
- lbl_804F7360[Si_80435820[0]]=((u64 (*)(void))__OSGetSystemTime)();
+ lbl_804F7360[*(volatile s32*)&Si_80435820[0]]=((u64 (*)(void))__OSGetSystemTime)();
  dest=(u8*)Si_80435820[3];
  words=(u32)Si_80435820[2]>>2;
  for(i=0;i<words;i++) {
  *(u32*)dest=((u32*)0xCD006400)[32+i];
  dest+=4;
  }
- bytes=Si_80435820[2]&3;
+ bytes=*(volatile u32*)&Si_80435820[2]&3;
  if(bytes) {
  value=((u32*)0xCD006400)[32+i];
  for(j=0;j<bytes;j++) *dest++=value>>((3-j)*8);
  }
  if(*(volatile u32*)0xCD006434&0x20000000) {
- status=(status>>((3-Si_80435820[0])*8))&15;
+ status=(status>>((3-*(volatile s32*)&Si_80435820[0])*8))&15;
  if((status&8) && !(Type_80435838[Si_80435820[0]]&0x80))
  Type_80435838[Si_80435820[0]]=8;
  if(!status) status=4;
@@ -13986,10 +13993,10 @@ u32 type,fix,id,mask,old; s32 i;void (**cb)(s32,u32);void (*f)(s32,u32);
 Type_80435838[chan]&=~0x80;
 Type_80435838[chan]|=error;
 ((s64*)(base+0xA0))[chan]=__OSGetSystemTime();
-type=Type_80435838[chan];mask=0x80000000U>>chan;fix=lbl_8057082C&mask;lbl_8057082C&=~mask;
+type=Type_80435838[chan];mask=0x80000000U>>chan;old=lbl_8057082C;lbl_8057082C=old&~mask;fix=old&mask;
 if((error&15)||(type&0x18000000)!=0x08000000||!(type&0x80000000)||(type&0x04000000)){
 fn_80352E50(chan,0);type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0)+chan*4;
-for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}return;}
+i=0; do {f=*cb;if(f){*cb=0;f(chan,type);} cb++;} while(++i<4);return;}
 id=(u32)fn_80352DD0(chan)<<8;
 if(fix && (id&0x100000)){
 Type_80435838[chan]=0x80;((u32*)(base+0x1D0))[chan]=(id&0xCFFF00)|0x4E100000;
@@ -14007,7 +14014,7 @@ id=(type&0xCFFF00)|0x100000;fn_80352E50(chan,(u16)(id>>8));
 SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
 }else fn_80352E50(chan,0);
 type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0)+chan*4;
-for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}
+i=0; do {f=*cb;if(f){*cb=0;f(chan,type);} cb++;} while(++i<4);
 #pragma pop
 }
 M2C_UNK SIGetType(s32 chan) {
