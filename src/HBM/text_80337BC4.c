@@ -1180,52 +1180,46 @@ void fn_80339AC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *q;
     s32 have;
     u16 val;
-    s32 a3, a2, a1;
-    void *a0;
 
-    a3 = arg3;
-    a2 = arg2;
-    a1 = arg1;
-    a0 = arg0;
-    if (a3 != 0) {
-        slotbase = (u8 *)a0 + ((u8)a1 << 9) + 0x408;
-        voff = (u8)a2 << 2;
+    if (arg3 != 0) {
+        slotbase = (u8 *)arg0 + ((u8)arg1 << 9) + 0x408;
+        voff = (u8)arg2 << 2;
         if (M2C_FIELD(slotbase + voff, void **, 0) != 0) {
             fn_8033AB50(M2C_FIELD(slotbase + voff, void **, 0));
             M2C_FIELD(slotbase + voff, void **, 0) = 0;
         }
-        p = fn_8035A8F0(0x1F, fn_8033AAA0, a0);
+        p = fn_8035A8F0(0x1F, fn_8033AAA0, arg0);
         if (p == 0) return;
         idx = fn_80339460(M2C_FIELD(p, s32 *, 0x18));
         if (idx >= 0) {
             entry = (u8 *)lbl_804E7AEC[0] + idx * 0x4C;
             M2C_FIELD(entry, void **, 4) = p;
-            M2C_FIELD(entry, void **, 8) = a0;
-            M2C_FIELD(entry, u8 *, 0xC) = a1;
-            M2C_FIELD(entry, u8 *, 0xD) = a2;
-            M2C_FIELD(entry, u8 *, 0xE) = a3;
-            val = ((u16 *)M2C_FIELD((u8 *)a0 + ((u8)a1 << 2), void **, 0x28))[(u8)a2];
+            M2C_FIELD(entry, void **, 8) = arg0;
+            M2C_FIELD(entry, u8 *, 0xC) = arg1;
+            M2C_FIELD(entry, u8 *, 0xD) = arg2;
+            M2C_FIELD(entry, u8 *, 0xE) = arg3;
+            val = ((u16 *)M2C_FIELD((u8 *)arg0 + ((u8)arg1 << 2), void **, 0x28))[(u8)arg2];
             if (val == 0xFFFF) {
                 have = 0;
             } else {
-                t = (u8 *)M2C_FIELD(a0, void **, 0xC) + val * 0x18;
+                t = (u8 *)M2C_FIELD(arg0, void **, 0xC) + val * 0x18;
                 M2C_FIELD(entry, void **, 0x10) = t;
-                M2C_FIELD(entry, void **, 0x14) = (u8 *)M2C_FIELD(a0, void **, 0x10) + M2C_FIELD(t, s32 *, 0x10) * 0x50;
-                t = (u8 *)M2C_FIELD(a0, void **, 0x14) + M2C_FIELD(t, s32 *, 0x14) * 0x10;
+                M2C_FIELD(entry, void **, 0x14) = (u8 *)M2C_FIELD(arg0, void **, 0x10) + M2C_FIELD(t, s32 *, 0x10) * 0x50;
+                t = (u8 *)M2C_FIELD(arg0, void **, 0x14) + M2C_FIELD(t, s32 *, 0x14) * 0x10;
                 M2C_FIELD(entry, void **, 0x18) = t;
-                M2C_FIELD(entry, void **, 0x1C) = (u8 *)M2C_FIELD(a0, void **, 0x18) + M2C_FIELD(t, u16 *, 0xC) * 0x2E;
+                M2C_FIELD(entry, void **, 0x1C) = (u8 *)M2C_FIELD(arg0, void **, 0x18) + M2C_FIELD(t, u16 *, 0xC) * 0x2E;
                 have = 1;
             }
             if (have != 0) {
                 M2C_FIELD(slotbase + voff, void **, 0) = entry;
-                M2C_FIELD(a0, s32 *, 0x404)++;
+                M2C_FIELD(arg0, s32 *, 0x404)++;
                 fn_8033A4B0(entry);
                 fn_8033A260(entry);
                 fn_8033A290(entry);
                 fn_80339E80(entry);
                 fn_80337EA0(p, fn_8033A2B0(entry),
-                    M2C_FIELD((u8 *)a0 + ((u8)a1 << 2), s32 *, 0xAC) >> 16,
-                    M2C_FIELD((u8 *)a0 + a1, u8 *, 0xEC),
+                    M2C_FIELD((u8 *)arg0 + ((u8)arg1 << 2), s32 *, 0xAC) >> 16,
+                    M2C_FIELD((u8 *)arg0 + arg1, u8 *, 0xEC),
                     fn_8033A2D0((SeqTrack *)entry));
                 fn_8033AA60(entry);
                 fn_8033A520(entry);
@@ -1241,7 +1235,7 @@ void fn_80339AC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
         fn_8035A870(p);
     } else {
-        q = (u8 *)a0 + ((u8)a1 << 9) + ((u8)a2 << 2);
+        q = (u8 *)arg0 + ((u8)arg1 << 9) + ((u8)arg2 << 2);
         if (M2C_FIELD(q, void **, 0x408) != 0) {
             fn_8033AB50(M2C_FIELD(q, void **, 0x408));
             M2C_FIELD(q, void **, 0x408) = 0;
@@ -1251,7 +1245,7 @@ void fn_80339AC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer reset
 #pragma dont_inline reset
 void fn_80339CF0(void *arg0,u8 *arg1) {
-void fn_8033AB50(void*); void fn_80339AC0();
+void fn_8033AB50(void*);
 extern s32 lbl_80426328[];
 s32 type=arg1[0]>>4; s32 channel=arg1[0]&15; u8 key=arg1[1];
 u8 value; void *p;
@@ -1465,8 +1459,8 @@ void fn_8033A5C0(void *arg0) {
 
 #pragma global_optimizer on
 void fn_8033A620(void *arg0) {
-u32 offset,base,end,start;
-void *coef,*data,*out,*info;
+void *info,*out,*coef;
+u32 start,end,base,offset;
 info=M2C_FIELD(arg0,void**,0x10);
 out=M2C_FIELD(arg0,void**,4);
 if(M2C_FIELD(info,u32*,8)+M2C_FIELD(info,u32*,12)) {
@@ -1499,10 +1493,9 @@ M2C_FIELD(out,u16*,0xE0)=M2C_FIELD(coef,u16*,0x2C);
 M2C_FIELD(out,u32*,0x1C)=(M2C_FIELD(out,u32*,0x1C)&0xFFFF87FF)|0x48400;
 } else {
 M2C_FIELD(arg0,s32*,0x20)=0;
-data=M2C_FIELD(arg0,void**,0x18);
-end=M2C_FIELD(data,u32*,8)-1;
+end=M2C_FIELD(M2C_FIELD(arg0,void**,0x18),u32*,8)-1;
 coef=M2C_FIELD(arg0,void**,0x1C);
-base=M2C_FIELD(M2C_FIELD(arg0,void**,8),u32*,0x24)+M2C_FIELD(data,u32*,4);
+base=M2C_FIELD(M2C_FIELD(arg0,void**,8),u32*,0x24)+M2C_FIELD(M2C_FIELD(arg0,void**,0x18),u32*,4);
 M2C_FIELD(out,u32*,0x96)=0;
 M2C_FIELD(out,u32*,0x9A)=base;
 offset=end%14;
