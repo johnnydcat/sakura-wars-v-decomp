@@ -3294,8 +3294,7 @@ f64 fn_8021C728(s32 arg0, void *arg1, void *arg2, s32 *arg3, s32 *arg4) {
     c = reader((s32)arg2, 0, 0);
     (void)arg0;
     (void)arg3;
-    (void)c;
-    return 0.0;
+    return (f64)c;
 }
 
 void fn_8021DA4C(s32 str) {
@@ -4143,8 +4142,8 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
     u32 strlen(s8 *);
     decimal d;
     decform form;
-    s8 temp[0x200];
-    s8 *p;
+    char temp[0x200];
+    char *p;
     s32 n;
     s32 digits;
     u8 *q;
@@ -4171,22 +4170,22 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
         break;
     case 'I':
         if (value < lbl_80574AE0) {
-            p = (s8 *)(buff - 5);
+            p = (char *)(buff - 5);
             if (MslWIsUpper(format->conversion_char)) fn_8022073C((u16 *)p, lbl_8040C088 + 18);
             else fn_8022073C((u16 *)p, lbl_8040C088 + 23);
         } else {
-            p = (s8 *)(buff - 4);
+            p = (char *)(buff - 4);
             if (MslWIsUpper(format->conversion_char)) fn_8022073C((u16 *)p, lbl_8040C088 + 28);
             else fn_8022073C((u16 *)p, lbl_8040C088 + 32);
         }
         return (u16 *)p;
     case 'N':
         if (d.sign) {
-            p = (s8 *)(buff - 5);
+            p = (char *)(buff - 5);
             if (MslWIsUpper(format->conversion_char)) fn_8022073C((u16 *)p, lbl_8040C088 + 36);
             else fn_8022073C((u16 *)p, lbl_8040C088 + 41);
         } else {
-            p = (s8 *)(buff - 4);
+            p = (char *)(buff - 4);
             if (MslWIsUpper(format->conversion_char)) fn_8022073C((u16 *)p, lbl_8040C088 + 46);
             else fn_8022073C((u16 *)p, lbl_8040C088 + 50);
         }
@@ -4249,14 +4248,16 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
                 *--p = '0';
             }
         }
-        for (n = d.sig.length, q = d.sig.text + d.sig.length; --n;) {
+        n = d.sig.length;
+        q = &d.sig.text[n];
+        for (; --n;) {
             *--p = *--q;
         }
         if (format->precision || format->alternate_form) {
             *--p = point;
         }
         *--p = d.sig.text[0];
-        if (d.sign) {
+        if (*(volatile char *)&d.sign) {
             *--p = '-';
         } else if (format->sign_options == 1) {
             *--p = '+';
@@ -4283,11 +4284,12 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
         if (int_digits + frac_digits > 0x1FD) {
             return 0;
         }
-        q = d.sig.text + d.sig.length;
-        for (digits = 0; digits < format->precision - frac_digits; digits++) {
+        digits = 0;
+        q = &d.sig.text[d.sig.length];
+        for (; digits < format->precision - frac_digits; digits++) {
             *--p = '0';
         }
-        for (digits = 0; digits < frac_digits && digits < d.sig.length; digits++) {
+        for (digits = 0; digits < frac_digits && digits < *(volatile u8 *)&d.sig.length; digits++) {
             *--p = *--q;
         }
         for (; digits < frac_digits; digits++) {
@@ -4298,7 +4300,7 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
         }
         *--p = d.sig.text[0];
         if (int_digits) {
-            for (digits = 0; digits < int_digits - d.sig.length; digits++) {
+            for (digits = 0; digits < int_digits - *(volatile u8 *)&d.sig.length; digits++) {
                 *--p = '0';
             }
             for (; digits < int_digits; digits++) {
@@ -4316,10 +4318,10 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
         }
         break;
     }
-    n = strlen(p);
+    n = strlen((s8 *)p);
     {
         u16 *out = (u16 *)((u8 *)buff - n * 2 - 2);
-        fn_802183B0(out, p, strlen(p));
+        fn_802183B0(out, (s8 *)p, strlen((s8 *)p));
         return out;
     }
 }
@@ -4333,17 +4335,18 @@ u16 *fn_8021E4D8(u16*,u32,s32);
 u32 fn_802183B0(u16*,s8*,u32);
 s32 fn_80218330(u16*,u8*,s32);
 extern const char lbl_803CA3C0[];
+#pragma global_optimizer on
 s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 check) {
     extern const u16 lbl_8040C088[];
     extern const char lbl_803CA3C0[];
-    u16 pad = ' ';
+    s32 total = 0;
     u16 *format_ptr = (u16 *) format;
+    u16 *percent;
+    u16 *u16_ptr;
+    u16 pad = ' ';
     wprint_format format_spec;
     u16 buffer[0x200];
     u16 *buffer_end = &buffer[0x1FF];
-    u16 *percent;
-    u16 *u16_ptr;
-    s32 total = 0;
     s32 length;
     s32 num_u16s;
     void *__va_arg(va_list, s32);
@@ -4592,6 +4595,7 @@ case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)_
     }
     return total;
 }
+#pragma global_optimizer reset
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma pop
@@ -5148,7 +5152,157 @@ a=lbl_80574DE0-qx;
 return a-(hz-(z*r-x*y));
 }
 
-long fn_802222B8(double *x, double *y, long e0, long nx, long prec, const long *ipio2) { return 0; }
+#pragma use_lmw_stmw on
+long fn_802222B8(double *x, double *y, long e0, long nx, long prec, const long *ipio2) {
+    extern const s32 lbl_803CA590[];
+    extern const f64 lbl_803CA5A0[];
+    extern const f64 lbl_80574E28, lbl_80574E30, lbl_80574E38, lbl_80574E40, lbl_80574E48, lbl_80574E50, lbl_80574E58;
+    f64 fn_802240F0(f64);
+    s32 jz, jx, jv, jp, jk, carry, n, iq[20], i, j, k, m, q0, ih;
+    f64 z, fw, f[20], fq[20], q[20];
+
+    jk = lbl_803CA590[prec];
+    jp = jk;
+    jx = nx - 1;
+    jv = (e0 - 3) / 24;
+    if (jv < 0) jv = 0;
+    q0 = e0 - 24 * (jv + 1);
+    j = jv - jx;
+    m = jx + jk;
+    for (i = 0; i <= m; i++, j++) f[i] = (j < 0) ? lbl_80574E28 : (f64)ipio2[j];
+    for (i = 0; i <= jk; i++) {
+        for (j = 0, fw = lbl_80574E28; j <= jx; j++) fw += x[j] * f[jx + i - j];
+        q[i] = fw;
+    }
+    jz = jk;
+recompute:
+    for (i = 0, j = jz, z = q[jz]; j > 0; i++, j--) {
+        fw = (f64)((s32)(lbl_80574E30 * z));
+        iq[i] = (s32)(z - lbl_80574E38 * fw);
+        z = q[j - 1] + fw;
+    }
+    z = fn_80220964(z, q0);
+    z -= lbl_80574E40 * fn_802240F0(lbl_80574E48 * z);
+    n = (s32)z;
+    z -= (f64)n;
+    ih = 0;
+    if (q0 > 0) {
+        i = (iq[jz - 1] >> (24 - q0));
+        n += i;
+        iq[jz - 1] -= i << (24 - q0);
+        ih = iq[jz - 1] >> (23 - q0);
+    } else if (q0 == 0) {
+        ih = iq[jz - 1] >> 23;
+    } else if (z >= lbl_80574E50) {
+        ih = 2;
+    }
+    if (ih > 0) {
+        n += 1;
+        carry = 0;
+        for (i = 0; i < jz; i++) {
+            j = iq[i];
+            if (carry == 0) {
+                if (j != 0) {
+                    carry = 1;
+                    iq[i] = 0x1000000 - j;
+                }
+            } else {
+                iq[i] = 0xffffff - j;
+            }
+        }
+        if (q0 > 0) {
+            switch (q0) {
+            case 1: iq[jz - 1] &= 0x7fffff; break;
+            case 2: iq[jz - 1] &= 0x3fffff; break;
+            }
+        }
+        if (ih == 2) {
+            z = lbl_80574E58 - z;
+            if (carry != 0) z -= fn_80220964(lbl_80574E58, q0);
+        }
+    }
+    if (lbl_80574E28 == z) {
+        j = 0;
+        for (i = jz - 1; i >= jk; i--) j |= iq[i];
+        if (j == 0) {
+            for (k = 1; iq[jk - k] == 0; k++);
+            for (i = jz + 1; i <= jz + k; i++) {
+                f[jx + i] = (f64)ipio2[jv + i];
+                for (j = 0, fw = lbl_80574E28; j <= jx; j++) fw += x[j] * f[jx + i - j];
+                q[i] = fw;
+            }
+            jz += k;
+            goto recompute;
+        }
+    }
+    if (lbl_80574E28 == z) {
+        jz -= 1;
+        q0 -= 24;
+        while (iq[jz] == 0) {
+            jz--;
+            q0 -= 24;
+        }
+    } else {
+        z = fn_80220964(z, -q0);
+        if (z >= lbl_80574E38) {
+            fw = (f64)((s32)(lbl_80574E30 * z));
+            iq[jz] = (s32)(z - lbl_80574E38 * fw);
+            jz += 1;
+            q0 += 24;
+            iq[jz] = (s32)fw;
+        } else {
+            iq[jz] = (s32)z;
+        }
+    }
+    fw = fn_80220964(lbl_80574E58, q0);
+    for (i = jz; i >= 0; i--) {
+        q[i] = fw * (f64)iq[i];
+        fw *= lbl_80574E30;
+    }
+    for (i = jz; i >= 0; i--) {
+        for (fw = lbl_80574E28, k = 0; k <= jp && k <= jz - i; k++) fw += lbl_803CA5A0[k] * q[i + k];
+        fq[jz - i] = fw;
+    }
+    switch (prec) {
+    case 0:
+        fw = lbl_80574E28;
+        for (i = jz; i >= 0; i--) fw += fq[i];
+        y[0] = (ih == 0) ? fw : -fw;
+        break;
+    case 1:
+    case 2:
+        fw = lbl_80574E28;
+        for (i = jz; i >= 0; i--) fw += fq[i];
+        y[0] = (ih == 0) ? fw : -fw;
+        fw = fq[0] - fw;
+        for (i = 1; i <= jz; i++) fw += fq[i];
+        y[1] = (ih == 0) ? fw : -fw;
+        break;
+    case 3:
+        for (i = jz; i > 0; i--) {
+            fw = fq[i - 1] + fq[i];
+            fq[i] += fq[i - 1] - fw;
+            fq[i - 1] = fw;
+        }
+        for (i = jz; i > 1; i--) {
+            fw = fq[i - 1] + fq[i];
+            fq[i] += fq[i - 1] - fw;
+            fq[i - 1] = fw;
+        }
+        for (fw = lbl_80574E28, i = jz; i >= 2; i--) fw += fq[i];
+        if (ih == 0) {
+            y[0] = fq[0];
+            y[1] = fq[1];
+            y[2] = fw;
+        } else {
+            y[0] = -fq[0];
+            y[1] = -fq[1];
+            y[2] = -fw;
+        }
+    }
+    return n & 7;
+}
+#pragma use_lmw_stmw reset
 
 #pragma fp_contract reset
 
