@@ -21747,6 +21747,7 @@ void fn_80038D3C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
 s32 fn_80038D9C(void) {
     return 0x65;
 }
+#pragma cplusplus off
 
 f32 *fn_80038DA4(f32 *arg0) {
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) return arg0;
