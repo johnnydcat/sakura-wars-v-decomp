@@ -1511,7 +1511,7 @@ s32 fn_803194E0(void *arg0) {
 
 #pragma push
 #pragma inline_depth(4)
-s32 fn_803193D0(void *arg0) {
+inline s32 fn_803193D0(void *arg0) {
     if (!fn_803194D0(arg0)) {
         return 0;
     }
@@ -3929,7 +3929,6 @@ void fn_8031F660(void *alarm, void *context) {
     u8 *obj;
     u32 data;
     u8 *p;
-    u8 *q;
     long chan;
     u16 val;
 
@@ -3939,8 +3938,7 @@ void fn_8031F660(void *alarm, void *context) {
     val = data;
 
     if (fn_802C3C40(chan) == 0 || fn_8031A0D0(M2C_FIELD(obj + chan * 4, void **, 0x2AC)) == 0) {
-        q = obj + chan * 0x30;
-        p = q + 0x528;
+        p = (u8 *) (obj + chan * 0x30) + 0x528;
         fn_8034B4F0(p, (chan << 16) | (chan + 2));
         fn_8034B0C0(p);
         OSSetAlarm(p, (*(u32 *) 0x800000F8 / 4 / 1000) * 50, fn_8031F660);
