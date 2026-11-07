@@ -29636,7 +29636,9 @@ extern "C" void fn_800E0A94(void *arg0) {
     u8 buf[0x20];
     u8 buf2[0x20];
     void *h, *p;
-    u32 w, mask;
+ VAtC *resource;
+ void *input;
+    u32 w, mask, finalFlags, buttons;
     f32 f, f0, f1;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
@@ -29665,13 +29667,13 @@ extern "C" void fn_800E0A94(void *arg0) {
     case 3:
         if (fn_8037A394(M2C_FIELD(arg0, void **, 0x4C)) != 0) { M2C_FIELD(arg0, u32 *, 4) |= 0x40000000; M2C_FIELD(arg0, s32 *, 0x34) = 0x10; break; }
         p = M2C_FIELD(arg0, void **, 0x4C);
-        h = M2C_FIELD(p, void **, 0);
-        w = (h != 0) ? (M2C_FIELD(h, u32 *, 4) & 0x80000000) : 0;
+        p = M2C_FIELD(p, void **, 0);
+        w = (p != 0) ? (M2C_FIELD(p, u32 *, 4) & 0x80000000) : 0;
         if (w != 0) break;
         DCFlushRange(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, u32 *, 0x50));
         fn_802B8A70(M2C_FIELD(arg0, s32 *, 0x54));
-        h = M2C_FIELD(arg0, void **, 0x4C);
-        if(h) ((VAtC*)h)->v01(1);
+        resource = (VAtC*)M2C_FIELD(arg0, void **, 0x4C);
+        if(resource) resource->v01(1);
         M2C_FIELD(arg0, void **, 0x4C) = 0;
         M2C_FIELD(arg0, s32 *, 0x34) = 4;
     case 4:
@@ -29704,13 +29706,13 @@ extern "C" void fn_800E0A94(void *arg0) {
     case 8:
         if (fn_8037A394(M2C_FIELD(arg0, void **, 0x4C)) != 0) { M2C_FIELD(arg0, u32 *, 4) |= 0x40000000; M2C_FIELD(arg0, s32 *, 0x34) = 0x10; break; }
         p = M2C_FIELD(arg0, void **, 0x4C);
-        h = M2C_FIELD(p, void **, 0);
-        w = (h != 0) ? (M2C_FIELD(h, u32 *, 4) & 0x80000000) : 0;
+        p = M2C_FIELD(p, void **, 0);
+        w = (p != 0) ? (M2C_FIELD(p, u32 *, 4) & 0x80000000) : 0;
         if (w != 0) break;
         DCFlushRange(M2C_FIELD(arg0, void **, 0x54), M2C_FIELD(arg0, u32 *, 0x50));
         fn_802B8A70(M2C_FIELD(arg0, s32 *, 0x54));
-        h = M2C_FIELD(arg0, void **, 0x4C);
-        if(h) ((VAtC*)h)->v01(1);
+        resource = (VAtC*)M2C_FIELD(arg0, void **, 0x4C);
+        if(resource) resource->v01(1);
         M2C_FIELD(arg0, void **, 0x4C) = 0;
         M2C_FIELD(arg0, s32 *, 0x34) = 9;
     case 9:
@@ -29750,9 +29752,10 @@ extern "C" void fn_800E0A94(void *arg0) {
           M2C_FIELD(arg0,f32*,0x3C)=lbl_80572188/M2C_FIELD(arg0,f32*,0x44);
         }
         if(M2C_FIELD(arg0,f32*,0x38)<=lbl_80572184/M2C_FIELD(arg0,f32*,0x44)-lbl_8057218C/M2C_FIELD(arg0,f32*,0x44)) {
-          h=M2C_FIELD(arg0,void**,0x48);
+          input=M2C_FIELD(arg0,void**,0x48);
           mask=0xFF3FFF;
-          if(M2C_FIELD(h,u32*,0x54)&mask) {
+          buttons=M2C_FIELD(input,u32*,0x54);
+          if(buttons&mask) {
             M2C_FIELD(arg0,s32*,0x34)=0xD;
             M2C_FIELD(arg0,f32*,0x40)=lbl_8057217C/M2C_FIELD(arg0,f32*,0x44);
           }
@@ -29768,9 +29771,9 @@ extern "C" void fn_800E0A94(void *arg0) {
         }
         break;
     case 14:
-        w=M2C_FIELD(arg0,u32*,4);
+        finalFlags=M2C_FIELD(arg0,u32*,4);
         M2C_FIELD(arg0,s32*,0x60)=0;
-        M2C_FIELD(arg0,u32*,4)=w&0x7FFFFFFF;
+        M2C_FIELD(arg0,u32*,4)=finalFlags&0x7FFFFFFF;
         M2C_FIELD(arg0,s32*,0x34)=15;
         break;
     }
@@ -30602,8 +30605,8 @@ void fn_800E26B0(void *arg0) {
     Variant v2, v3, v1;
     void *obj;
     void *ref;
-    s8 *p;
     s8 *q;
+    s8 *p;
     s32 *groupTypes;
     u8 *slot;
     s32 found;
@@ -30640,7 +30643,7 @@ void fn_800E26B0(void *arg0) {
                 p += 6;
             }
         }
-        for (groupIndex = 0, slot=(u8*)arg0, groupTypes=lbl_803BA7B8; groupIndex < 8; groupIndex++,slot+=4,groupTypes++) {
+        for (groupIndex = 0, slot=(u8*)arg0, groupTypes=lbl_803BA7B8; groupIndex < 8; groupIndex++,groupTypes++,slot+=4) {
             switch (*groupTypes) {
             case 0:
                 M2C_FIELD(slot, s32 *, 0x518) = 1;
@@ -30680,7 +30683,7 @@ void fn_800E26B0(void *arg0) {
         p = lbl_803BA7D8;
         q = lbl_803BA7D8;
         for (itemIndex = 0; (u32)itemIndex < 0x48; itemIndex++) {
-            if (M2C_FIELD(arg0, s32 *, 0x518 + (itemIndex / 9) * 4) != 0) {
+            if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, q);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
                 entryType=p[1];
