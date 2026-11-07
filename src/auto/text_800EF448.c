@@ -36591,60 +36591,107 @@ extern "C" void fn_80134BDC(void *arg0, s32 arg1) {
 }
 
 #pragma opt_propagation off
-extern "C" void fn_80134CB0(void *arg0) {
-u32 fn_801B2D10(void *,s32);
-M2C_UNK fn_801AF97C(void *,s32);
-M2C_UNK fn_801AF724(void *,s32,s32,s32,s32,f32,f32,f32);
-f32 fn_801AFD10(void *,void *,void *,s32,s32,s32);
-f32 fn_8039DF9C(f32,f32);
-void *fn_801B38B0(void *,s32,s32,void *);
-M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
-extern s32 lbl_8056FFBC;
-extern M2C_UNK lbl_8056FF88;
-extern const f32 lbl_80572CE4,lbl_80572CCC;
-void **list;
-u32 count;
-void *owner;
-void *src;
-s32 handle;
-u32 i,index;
-void *actor,*table,*entry,*obj,*ctx;
-s32 offset;
-f32 scale,distance;
-count=M2C_FIELD(lbl_8056FFBC,u32*,0xBB0);
-list=(void**)((u8*)lbl_8056FFBC+0xBB4);
-if(lbl_8056FF88) owner=M2C_FIELD(lbl_8056FF88,void**,0x88);
-else owner=0;
-if(owner) {
-fn_801AF97C(owner,0);
-src=M2C_FIELD(arg0,void**,0x4C);
-offset=M2C_FIELD(arg0,s32*,0x60)+0x1B;
-if(!M2C_FIELD(src,void**,0x21C)) handle=0;
-else {
-index=fn_801B2D10(src,offset);
-table=M2C_FIELD(src,void**,0x21C);
-if(index>=M2C_FIELD(M2C_FIELD(table,void**,0x18),u32*,8)) entry=0;
-else entry=(u8*)M2C_FIELD(table,void**,0x1C)+index*12;
-if(entry) { if(!M2C_FIELD(entry,u8*,9)) handle=0; else handle=M2C_FIELD(entry,s32*,4); }
-else handle=0;
-}
-for(i=0;i<count;list++,i++) {
-f32 angle,heading;
-actor=*list;
-src=M2C_FIELD(arg0,void**,0x4C);
-angle=fn_8039DF9C(M2C_FIELD(src,f32*,0xBC)-M2C_FIELD(actor,f32*,0xBC),M2C_FIELD(src,f32*,0xC4)-M2C_FIELD(actor,f32*,0xC4));
-distance=fn_801AFD10(owner,M2C_FIELD(arg0,void**,0x4C),actor,0,M2C_FIELD(arg0,s32*,0x60),1);
-heading=lbl_80572CE4*angle;
-fn_801AF724(owner,M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x90),M2C_FIELD(actor,s32*,0x90),0,1,heading,distance,lbl_80572CCC);
-obj=fn_801B38B0(M2C_FIELD(arg0,void**,0x4C),handle,M2C_FIELD(arg0,s32*,0x60)+0x2774,actor);
-if(obj) M2C_FIELD(obj,f32*,0xFC)=heading;
-table=((u8 (*)[12])M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),void**,0x238))[M2C_FIELD(arg0,s32*,0x60)+15];
-if(M2C_FIELD(table,s32*,0x3B0)>=0) {
-ctx=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x9C):0;
-fn_801A0C20(M2C_FIELD(ctx,s32*,0x4C),M2C_FIELD(table,s32*,0x3B0),M2C_FIELD(table,s32*,0x3B8),0,-1,heading);
-}
-}
-}
+extern "C" void fn_80134CB0(void *arg0)
+{
+  u32 fn_801B2D10(void *, s32);
+  M2C_UNK fn_801AF97C(void *, s32);
+  M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+  f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
+  f32 fn_8039DF9C(f32, f32);
+  void *fn_801B38B0(void *, s32, s32, void *);
+  M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
+  extern s32 lbl_8056FFBC;
+  extern M2C_UNK lbl_8056FF88;
+  extern const f32 lbl_80572CE4;
+  extern const f32 lbl_80572CCC;
+  void **list;
+  u32 count;
+  void *owner;
+  void *src;
+  s32 handle;
+  u32 i;
+  u32 index;
+  void *actor;
+  void *table;
+  s8 *new_var;
+  void *entry;
+  void *obj;
+  void *ctx;
+  s32 offset;
+  f32 scale;
+  f32 distance;
+  count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
+  list = (void **) (((u8 *) lbl_8056FFBC) + 0xBB4);
+  if (lbl_8056FF88)
+  {
+    owner = M2C_FIELD(lbl_8056FF88, void **, 0x88);
+  }
+  else
+  {
+    owner = 0;
+  }
+  if (owner)
+  {
+    fn_801AF97C(owner, 0);
+    src = M2C_FIELD(arg0, void **, 0x4C);
+    offset = (M2C_FIELD(arg0, s32 *, 0x60)) + 0x1B;
+    if (!(M2C_FIELD(src, void **, 0x21C)))
+    {
+      handle = 0;
+    }
+    else
+    {
+      index = fn_801B2D10(src, offset);
+      table = M2C_FIELD(src, void **, 0x21C);
+      if (index >= (M2C_FIELD((M2C_FIELD(table, void **, 0x18)), u32 *, 8)))
+      {
+        entry = 0;
+      }
+      else
+      {
+        entry = ((u8 *) (M2C_FIELD(table, void **, 0x1C))) + (index * 12);
+      }
+      if (entry)
+      {
+        if (!(M2C_FIELD(entry, u8 *, 9)))
+        {
+          handle = 0;
+        }
+        else
+        {
+          handle = M2C_FIELD(entry, s32 *, 4);
+        }
+      }
+      else
+      {
+        handle = 0;
+      }
+    }
+    for (i = 0; i < count; list++, i++)
+    {
+      f32 angle;
+      f32 heading;
+      actor = *list;
+      src = M2C_FIELD(arg0, void **, 0x4C);
+      angle = fn_8039DF9C((M2C_FIELD(src, f32 *, 0xBC)) - (M2C_FIELD(actor, f32 *, 0xBC)), (M2C_FIELD(src, f32 *, 0xC4)) - (M2C_FIELD(actor, f32 *, 0xC4)));
+      distance = fn_801AFD10(owner, *((void **) (new_var = ((s8 *) arg0) + 0x4C)), actor, 0, M2C_FIELD(arg0, s32 *, 0x60), 1);
+      heading = lbl_80572CE4 * angle;
+      fn_801AF724(owner, M2C_FIELD((M2C_FIELD(arg0, void **, 0x4C)), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1, heading, distance, lbl_80572CCC);
+      obj = fn_801B38B0(M2C_FIELD(arg0, void **, 0x4C), handle, (M2C_FIELD(arg0, s32 *, 0x60)) + 0x2774, actor);
+      if (obj)
+      {
+        M2C_FIELD(obj, f32 *, 0xFC) = heading;
+      }
+      offset = (M2C_FIELD(arg0, s32 *, 0x60)) + 15;
+      table = ((u8 *) (M2C_FIELD((M2C_FIELD(arg0, void **, 0x4C)), void **, 0x238))) + (offset * 12);
+      if ((M2C_FIELD(table, s32 *, 0x3B0)) >= 0)
+      {
+        ctx = (lbl_8056FF88) ? (M2C_FIELD(lbl_8056FF88, void **, 0x9C)) : (0);
+        fn_801A0C20(M2C_FIELD(ctx, s32 *, 0x4C), M2C_FIELD(table, s32 *, 0x3B0), M2C_FIELD(table, s32 *, 0x3B8), 0, -1, heading);
+      }
+    }
+
+  }
 }
 #pragma opt_propagation reset
 extern "C" void *fn_80134EB4(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
