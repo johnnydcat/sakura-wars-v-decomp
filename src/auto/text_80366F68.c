@@ -86,8 +86,8 @@ static inline void SnapshotPadSample(void *dst,const void *src){
  M2C_FIELD(dst,PadExtension80*,0x60)=M2C_FIELD(src,PadExtension80*,0x60);
 }
 static inline void ResetSnapshotPadSample(void *dst,const void *src){
- s32 zero=0;
- u8 flags=(u8)zero|4;
+ u32 zero=0;
+ u32 flags=zero|4;
  s32 v0=M2C_FIELD(src,s32*,0);
  s32 v1=M2C_FIELD(src,s32*,4);
  s32 v2=M2C_FIELD(src,s32*,8);
@@ -13764,6 +13764,9 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
 #pragma global_optimizer off
 #pragma peephole off
 #pragma opt_common_subs off
+#pragma optimization_level 4
+#pragma global_optimizer off
+#pragma peephole off
 s32 fn_8037FF10(s32 arg0) {
  M2C_UNK fn_802C1A30(void*,void*);
  M2C_UNK fn_802C6C00(void*);
@@ -13820,9 +13823,7 @@ s32 fn_8037FF10(s32 arg0) {
  M2C_FIELD(arg0,f32*,0x118)=x;M2C_FIELD(arg0,f32*,0x11C)=y;
  break;
  case -1:
- zero=0;
- M2C_FIELD(arg0,s32*,0x120)=zero;M2C_FIELD(arg0,u16*,0x1C)=zero;M2C_FIELD(arg0,u8*,0x1A)=(u8)zero|4;
- SnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
+ ResetSnapshotPadSample((u8*)arg0+0x68,(u8*)arg0+0x490);
  break;
  }
  zero=0;
@@ -13850,6 +13851,9 @@ s32 fn_8037FF10(s32 arg0) {
  }
  return 1;
 }
+#pragma global_optimizer reset
+#pragma optimization_level reset
+#pragma peephole reset
 #pragma global_optimizer reset
 #pragma optimization_level reset
 #pragma peephole reset
