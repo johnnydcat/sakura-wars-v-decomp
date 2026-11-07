@@ -1470,10 +1470,10 @@ void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  c2: {
  PushString8009B1B0(root,VariantFormatString(arg0));
  PushInt8009B1B0(root,arg0->unk8);
- value=arg0->unkC;
- PushInt8009B1B0(root,value);
+ PushIntRev8009B1B0(arg0->unkC,root);
  }
 }
+#pragma scheduling reset
 #pragma dont_inline reset
 
 #pragma pop
