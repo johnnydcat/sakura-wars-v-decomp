@@ -84,7 +84,6 @@ extern "C" void fn_8006F03C(void *arg0) {
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw on
-#pragma scheduling 7400
 void fn_8006F0B0(void *arg0) {
  void *fn_8001787C(u32); void fn_8001788C(void*,void*,...); void fn_800179FC(void*,void*,...);
  void fn_8008EE00(void**,s32,...); void fn_8008F074(void**,s32);
@@ -93,7 +92,7 @@ void fn_8006F0B0(void *arg0) {
  void fn_8037D0E8(void*,s32); void *fn_8037EDD0(void*,void*,u32);
  extern u8 lbl_803E7AE8[236]; extern void *lbl_8056FC10;
  s32 sp28,sp24; void *sp20,*sp1C; s32 sp18; u32 sp14,sp10,spC,sp8;
- u8 *base=lbl_803E7AE8; s32 flag1,flag2; void *obj,*str,*p,*q,*copy; u32 size,flags; s32 i;
+ u8 *base=lbl_803E7AE8; s32 flag1,flag2; void *obj,*str,*p,*q,*copy; u32 raw,size,flags; s32 i;
  switch(M2C_FIELD(arg0,s32*,0x58)) {
  case -1:
  fail:
@@ -122,8 +121,7 @@ void fn_8006F0B0(void *arg0) {
  if(flag2) {p=sp1C;if(p && --M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);}
  if(flag1) {p=sp20;if(p && --M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);}
  M2C_FIELD(arg0,s32*,0x58)++;
- case 1: {
- u32 raw;
+ case 1:
  p=M2C_FIELD(arg0,void**,0x98);flags=M2C_FIELD(p,u32*,4);
  if(flags&0x80000000)break;
  if(!(flags&0x20000000)||(flags&0x40000000)) {fn_800179FC(arg0,base+0x64,M2C_FIELD(arg0,s32*,0x38));goto fail;}
@@ -138,7 +136,6 @@ void fn_8006F0B0(void *arg0) {
  spC=M2C_FIELD(q,u32*,0);M2C_FIELD(q,u32*,0)=__lwbrx(&spC,0);
  sp8=M2C_FIELD(q,u32*,4);M2C_FIELD(q,u32*,4)=__lwbrx(&sp8,0);
  q=(u8*)q+8;
- }
  }
  M2C_FIELD(arg0,s32*,0x58)++;
  case 2:
