@@ -10165,6 +10165,16 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
     return M2C_FIELD(loc, u8 **, 0x10)[ch];
 }
 
+static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
+    while (*string) {
+        s32 a = ArchiveLower(*string++, loc);
+        s32 b = ArchiveLower(*path++, loc);
+        if (b != a) return FALSE;
+    }
+    if (*path == '/' || *path == 0) return TRUE;
+    return FALSE;
+}
+
 static inline BOOL isSame(s8 *path, s8 *string) {
     extern u8 lbl_8040B970[72];
     while (*string != '\0') {
