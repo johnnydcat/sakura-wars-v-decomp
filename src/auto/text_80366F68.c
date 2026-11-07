@@ -131,16 +131,12 @@ virtual s16 axis(s32);
 };
 #pragma cplusplus reset
 typedef void Fn_8037D88C_t(s32, s32);
-static inline void HeapUnlink(u8 **head, u8 *blk) {
-    if (M2C_FIELD(blk, u8 **, 0xC) != NULL) {
-        M2C_FIELD(M2C_FIELD(blk, u8 **, 0xC), u8 **, 0x8) = M2C_FIELD(blk, u8 **, 0x8);
-    }
-    if (M2C_FIELD(blk, u8 **, 0x8) != NULL) {
-        M2C_FIELD(M2C_FIELD(blk, u8 **, 0x8), u8 **, 0xC) = M2C_FIELD(blk, u8 **, 0xC);
-    } else {
-        *head = M2C_FIELD(blk, u8 **, 0xC);
-    }
-}
+typedef struct HeapNode8037 {
+    u32 magic;
+    u32 unk4;
+    struct HeapNode8037 *prev;
+    struct HeapNode8037 *next;
+} HeapNode8037;
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 #pragma force_active on
 static u8 lbl_80510450[0x100];
@@ -625,19 +621,22 @@ typedef struct Ent66 { u16 idx; u16 a; u16 b; struct Ent66 *next; } Ent66;
 typedef struct { u8 pad[0x14]; Ent66 ent[256]; } Pool66;
 Pool66 *pool = (Pool66 *)arg0;
 u8 *p = arg0;
-u8 *q;
 s32 i;
 s32 j;
+Ent66 *e;
 for (i = 0; i < 256; i++, p += 12) {
 M2C_FIELD(p, u16 *, 0x14) = i;
 M2C_FIELD(p, u16 *, 0x16) = 0;
 M2C_FIELD(p, u16 *, 0x18) = 0;
 M2C_FIELD(p, Ent66 **, 0x1C) = &pool->ent[i + 1];
 }
-q = arg0;
-for (i = 0, j = 0; i < 32; i++, j += 8, q += 12) {
-M2C_FIELD(q, Ent66 **, 0xC14) = M2C_FIELD(q, Ent66 **, 0xC18) = M2C_FIELD(q, Ent66 **, 0xC1C) = &pool->ent[j];
-pool->ent[j + 7].next = NULL;
+p = arg0;
+for (i = 0, j = 0; i < 32; i++, j += 8, p += 12) {
+e = &pool->ent[j];
+M2C_FIELD(p, Ent66 **, 0xC1C) = e;
+M2C_FIELD(p, Ent66 **, 0xC18) = e;
+M2C_FIELD(p, Ent66 **, 0xC14) = e;
+pool->ent[j + 7].next = 0;
 }
 M2C_FIELD(arg0, s32 *, 0xD94) = 1;
 }
@@ -3688,7 +3687,7 @@ M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
 s32 fn_8036CDEC(void *arg0,void *arg1){
 M2C_UNK fn_8037EDD0(void*,void*,s32);M2C_UNK fn_8039EBFC(void*,s32,s32);void DCFlushRange(void*,u32);s32 fn_803725FC(void*);
 extern const f32 lbl_805756F8,lbl_805756FC;
-u8 first[512],second[512];u8 *p,*q,*pixel;u32 index;u32 i;u8 *base;u16 *dest; s32 a,b,g,r;u16 color,result,count;u32 j;f32 alpha;
+u8 first[512],second[512];u8 *p,*q,*pixel;u32 index;u32 i;u8 *base;u32 j;u16 *dest; s32 r,g,b,a;u16 color,result,count;f32 alpha;
 u32 flags=M2C_FIELD(arg0,u32*,4);
 if(flags&0x40000000)return 0;
 if(flags&0x80000000){fn_8036A57C(3,0x3A);return 0;}
@@ -12329,8 +12328,8 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
         M2C_FIELD(node, u32 *, 0x28)--;
         return;
     }
-    M2C_FIELD(node, u32 *, 0) = magic & 0x7FFFFFFF;
     block = M2C_FIELD(node, u8 **, 0xC);
+    M2C_FIELD(node, u32 *, 0) = magic & 0x7FFFFFFF;
     if (block != NULL) {
         M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(node, u8 **, 0x8);
     }
@@ -13052,10 +13051,11 @@ void fn_8037EAF8(void *arg0, void *arg1, f32 t) {
 void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  f64 fn_80224580(f32,f32);
  extern f32 lbl_805757E8,lbl_805757F4,lbl_805757D4,lbl_805757D8,lbl_805757E0,lbl_805757D0;
- f32 h[4],t2,t3,threeT2,endTime,startTime;
+ f32 h[4],t2,t3,threeT2,startTime,endTime;
  u8 *base;
  f32 *pos;
  s32 i;
+ f32 numerator,denominator;
  if(t<lbl_805757E8)t=lbl_805757E8;
  else { f32 end=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);if(t>=end)t=end-lbl_805757F4; }
  if(M2C_FIELD(arg0,s32*,0x20)||M2C_FIELD(arg0,s32*,0x24)) {
@@ -13077,7 +13077,9 @@ void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
 
  startTime=M2C_FIELD(base,f32*,i*0x58);
  endTime=M2C_FIELD(base,f32*,(i+1)*0x58);
- t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))fn_8037E5C4)(arg0,base+(i+1)*0x58,base+i*0x58,(t-startTime)/(endTime-startTime),M2C_FIELD(base+i*0x58,f32*,0x54),M2C_FIELD(base+(i+1)*0x58,f32*,0x50),endTime);
+ denominator=endTime-startTime;
+ numerator=t-startTime;
+ t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))fn_8037E5C4)(arg0,base+(i+1)*0x58,base+i*0x58,numerator/denominator,M2C_FIELD(base+i*0x58,f32*,0x54),M2C_FIELD(base+(i+1)*0x58,f32*,0x50),endTime);
  t2=t*t;t3=t2*t;threeT2=lbl_805757D4*t2;
  h[0]=lbl_805757D0+(lbl_805757D8*t3-threeT2);
  h[1]=lbl_805757E0*t3+threeT2;
