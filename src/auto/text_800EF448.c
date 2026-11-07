@@ -28799,6 +28799,8 @@ void fn_801255A0(void *arg0) {
     M2C_FIELD(temp_r3, s32 *, 0xAC) = (s32) (M2C_FIELD(temp_r3, s32 *, 0xAC) & 0xFFFFFBFF);
 }
 
+#pragma global_optimizer off
+#pragma dont_inline off
 void fn_801255DC(void *arg0) {
  s32 fn_801253E4(void*); s32 fn_801887C4(void*);
  M2C_UNK fn_80197B48(); M2C_UNK fn_801B41DC(s32,s32); M2C_UNK fn_801B4214(s32,s32);
@@ -43044,7 +43046,7 @@ M2C_FIELD(arg0,u32*,4)|=0x40000000;
 return 0;
 }
 
-#pragma scheduling on
+#pragma optimization_level 3
 void fn_801428B4(const void *arg0,s16 *arg1,s16 *arg2,void *arg3) {
 f64 fn_802240F0(f64);
 f64 fn_80223EB0(f64);
@@ -43101,7 +43103,7 @@ if(result>=limit) *arg2=limit-1;
 }
 }
 }
-#pragma scheduling reset
+#pragma optimization_level reset
 void fn_80142AF8(void *arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4) {
  s32 fn_80142D30(void *,s16,s32);
  f32 fn_80381560(s32);
