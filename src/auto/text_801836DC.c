@@ -1952,10 +1952,9 @@ void *fn_8018507C(void *arg0, s32 arg1, s32 arg2) {
 
 void fn_8018519C(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
-    M2C_UNK fn_8018609C();
     extern const char lbl_803C20B8[];
 
-    fn_8018609C(arg0);
+    fn_8018609C((s32)arg0);
     fn_8000ECA8(lbl_803C20B8 + 0x18);
     M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
 }
