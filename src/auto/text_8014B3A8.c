@@ -2071,6 +2071,7 @@ void fn_8014EDA8(s32 arg0) {
 }
 
 #pragma cplusplus on
+#pragma dont_inline off
 static inline void *MgrItemAt_8014EDB0(u8 *mgr, u32 i) {
     if (i >= M2C_FIELD(mgr, u32 *, 0x350)) return NULL;
     return M2C_FIELD(mgr + i * 4, void **, 0x1C4);
