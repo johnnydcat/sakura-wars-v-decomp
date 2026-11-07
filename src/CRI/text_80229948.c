@@ -277,7 +277,7 @@ static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
 u32 i;s32 len;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return ((CriBackendTableE338*)base)->entries[i].backend;i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return *(u8**)((base+0x150)+i*16);i++;entry+=16;if(i>=32)return 0;}
 }
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
@@ -14044,8 +14044,9 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
+    HookCallback *cb = state->callbacks;
 
-    if (state->callbacks[1].fn != NULL) {
+    if (cb[1].fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14053,7 +14054,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(((HookCallback *)((u8 *)state + 0x18))->arg);
+        cb[1].fn(cb[1].arg);
     }
 }
 #pragma pop
@@ -32534,8 +32535,6 @@ typedef struct Fn80278088View { u8 pad0[0xE58]; s32 tm[11]; u8 pad1[0x2C]; s32 b
 #pragma push
 #pragma cplusplus off
 #pragma dont_inline off
-#pragma opt_propagation off
-#pragma opt_common_subs off
 s32 fn_80278088(void *arg0, s32 *arg1) {
     s32 fn_80282314(void *, s32 *);
     s32 fn_80286470(s32, s32, s32, s32);
@@ -32575,13 +32574,7 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
     busy = (s32 *)((u8 *)arg0 + 0xEB0);
     tm = (s32 *)((u8 *)arg0 + 0xE58);
     t = M2C_FIELD(arg0, s32 *, 0x2678);
-    if (t < 0) {
-        ok = 0;
-    } else if (*busy != 0) {
-        ok = 0;
-    } else {
-        ok = fn_80286470(t, M2C_FIELD(arg0, s32 *, 0x267C), tm[9], tm[10]) == 0;
-    }
+    ok = t < 0 ? 0 : *busy != 0 ? 0 : fn_80286470(t, M2C_FIELD(arg0, s32 *, 0x267C), tm[9], tm[10]) == 0;
     if (ok) {
         obj = lbl_8047726C[0];
         if (obj) {
