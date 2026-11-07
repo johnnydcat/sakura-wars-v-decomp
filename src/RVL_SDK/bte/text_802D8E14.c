@@ -2300,7 +2300,7 @@ void fn_802DD25C(void *arg0, void *arg1) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 #pragma switch_tables on
 void fn_802DD2B4(void *arg0, void *arg1) {
     extern u8 lbl_8041ABA8[], lbl_804D8CA8[];
@@ -10026,6 +10026,7 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
     void (*closed)(u16, u16);
     void (*cfm)(u16, u16);
     u16 id;
+    u16 value;
     void *hdr;
     hdr = M2C_FIELD(arg0, void **, 0x30);
     closed = (void (*)(u16, u16))M2C_FIELD(hdr, void **, 0x18);
@@ -10040,8 +10041,9 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
         closed(id, 0);
         break;
     case 11:
-        M2C_FIELD(arg0, u16 *, 0x16) = M2C_FIELD(arg2, u16 *, 0xe);
+        value = M2C_FIELD(arg2, u16 *, 0xe);
         M2C_FIELD(arg0, u32 *, 4) = 5;
+        M2C_FIELD(arg0, u16 *, 0x16) = value;
         fn_802D8D90((u8 *)arg0 + 0x18, 3, 30);
         if (lbl_804DBFA0[0] >= 3) fn_802D87A0((void *)0x80002, str + 0x2bc, M2C_FIELD(arg0, u16 *, 0x14));
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void (**)(u16, u16), 0x8)(M2C_FIELD(arg0, u16 *, 0x14), 0);
