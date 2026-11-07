@@ -7094,16 +7094,17 @@ M2C_UNK *fn_80234DF4(void) {
     return *(M2C_UNK **) lbl_80453AB8;
 }
 
+#pragma opt_propagation off
 void fn_80234E00(void) {
-    M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    extern s32 lbl_80453AA0[];
-    s32 *p = lbl_80453AA0;
-
-    fn_80233404();
-    p[0]++;
-    memset(p + 8, 0, 0x1000);
-    p[6] = 0;
+M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+extern s32 lbl_80453AA0[];
+s32 *p = lbl_80453AA0;
+fn_80233404();
+p[0]++;
+memset(p+8,0,0x1000);
+p[6]=0;
 }
+#pragma opt_propagation reset
 
 s32 fn_80234E54(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     *arg1 = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -32070,12 +32071,18 @@ s32 fn_80272868(void *arg0) {
 #pragma dont_inline off
 #pragma peephole off
 #pragma dont_inline off
+#pragma dont_inline off
 s32 fn_80272890(void *arg0) {
-s32 enabled = M2C_FIELD(arg0,s32*,0x88);
-arg0 = (u8*)arg0 + 0xE4;
-if (!enabled) return -1;
-if (M2C_FIELD(arg0,s32*,0x14)) return M2C_FIELD(arg0,s32*,0x18);
-return -1;
+    void *temp_r3;
+
+    temp_r3 = (u8 *)arg0 + 0xE4;
+    if (M2C_FIELD(arg0, s32 *, 0x88) == 0) {
+        return -1;
+    }
+    if (M2C_FIELD(temp_r3, s32 *, 0x14) != 0) {
+        return M2C_FIELD(temp_r3, s32 *, 0x18);
+    }
+    return -1;
 }
 #pragma peephole reset
 #pragma opt_common_subs reset
@@ -39121,17 +39128,16 @@ loop_1:
     return var_r3;
 }
 
+#pragma optimization_level 4
 s32 fn_80280C78(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
     u8 *table = M2C_FIELD((u8 *)arg0 + arg1 * 0x44, u8 **, 0x1FE4);
-    s32 ret;
 
     if (table == NULL) {
-        ret = 0;
-    } else {
-        ret = (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
+        return 0;
     }
-    return ret;
+    return (*(s32 (**)(void *, s32 *, s32, s32))(table + arg2 * 4))(arg0, arg3, arg4, 0);
 }
+#pragma optimization_level reset
 
 void fn_80280CB0(void) {
 
@@ -42964,25 +42970,19 @@ void fn_80289254(void) {
     fn_8028B7AC();
 }
 
-s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
-    s32 fn_8028AEDC(s32, s32, s32);
-
-    switch (arg2) {
-    case 0:
-        arg2 = 0;
-        break;
-    case 1:
-        arg2 = 1;
-        break;
-    case 2:
-        arg2 = 2;
-        break;
-    default:
-        return -0xCD;
-    }
-    arg2 = fn_8028AEDC(arg0, arg1, arg2);
-    return arg2;
+#pragma global_optimizer on
+s32 fn_80289258(s32 arg0,s32 arg1,s32 arg2) {
+s32 fn_8028AEDC(s32,s32,s32);
+s32 mode;
+switch(arg2) {
+case 0: mode=0; break;
+case 1: mode=1; break;
+case 2: mode=2; break;
+default: return -0xCD;
 }
+return fn_8028AEDC(arg0,arg1,mode);
+}
+#pragma global_optimizer reset
 
 void fn_80289298(void) {
 
