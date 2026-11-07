@@ -8656,44 +8656,25 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
 
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72];
- u32 tile;
- s32 advance;
- s32 y, rowOffset;
- u8 *dst;
- s32 x;
- u32 col;
- s32 currentX;
- u32 row;
- s32 shade;
- u8 *pixel;
+ u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row; s32 currentX; u32 col; s32 shade; u8 *pixel; u32 *rowData;
  nextLine:
  if(height-24<top) return;
- {
  x=left;dst=buffer+2*(left+top*width);
  while((s8)*text) {
  if((s8)*text==10){top+=lineHeight;text++;goto nextLine;}
  if(width-48<x){top+=lineHeight;goto nextLine;}
- for(row=0;row<24;row++){
- tile=(row&7)+(row>>3)*24;
- glyph[tile]=0;glyph[tile+8]=0;glyph[tile+16]=0;
- }
+ for(row=0;row<24;row++){tile=(row&7)+(row>>3)*24;glyph[tile]=0;glyph[tile+8]=0;glyph[tile+16]=0;}
  text=((s8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)((const u8*)text,(s32)glyph,0,6,&advance);
  for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
- for(col=0,currentX=x;col<24;col++,currentX++){
- shade=((&glyph[(row&7)+(row>>3)*24])[col&~7]>>((7-(col&7))*4))&15;
- if(shade){
- pixel=dst+2*(col+rowOffset);
- shade=color[0]*shade;
- *pixel=((shade*239)/255)/15+16;
+ rowData=&glyph[(row&7)+(row>>3)*24];
+ for(currentX=x,col=0;col<24;currentX++,col++){
+ shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
+ if(shade){pixel=dst+2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
+ shade = (shade*239)/255; *pixel=shade/15+16;
  if(currentX&1){pixel[-1]=color[1];pixel[1]=color[2];}
  else {pixel[-1]=color[2];pixel[1]=color[1];}
- }
- }
- }
+ }}}
  x+=advance;dst+=advance*2;
- }
- return;
  }
 }
 
@@ -9166,8 +9147,7 @@ s32 pixel;
 s32 sourceOffset;
 s32 mask;
 sx=xbase+x; dx=arg2+x;
-mask=0xF0;
-dst=(u8*)(destRow+(dx/8)*32+destY);
+dst=(u8*)(destRow+((dx/8)*32+destY));
 offset=(dx%8)/2;
 sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
 sourceOffset+=(sx/8)*16;
@@ -9175,6 +9155,7 @@ sourceOffset+=sourceY;
 pixel=(data[sourceOffset+(sx%8)/4]>>(6-(sx%4)*2))&3;
 old=dst[offset];
 color=palette[pixel];
+mask=0xF0;
 if(dx%2) mask=0xF;
 dst[offset]=old|(u8)(color&mask);
 }
@@ -11013,6 +10994,8 @@ OSRestoreInterrupts(level);return 1;
 OSRestoreInterrupts(level);return 0;
 }
 
+#pragma dont_inline off
+#pragma always_inline on
 s32 fn_803540A0(void *arg0) {
     void *fn_803535C0(void *, s32);
     s32 OSDisableInterrupts(void);
@@ -11021,7 +11004,7 @@ s32 fn_803540A0(void *arg0) {
     extern volatile s32 RunQueueHint_8057077C;
     extern u8 lbl_804EE670[256];
     s32 enabled, orig, priority, effective, state;
-    void *queue, *next, *prev, *p, *owner, *before;
+    void *queue, *prev2, *next, *prev, *p, *owner, *before;
 
     enabled = OSDisableInterrupts();
     orig = M2C_FIELD(arg0, s32 *, 0x2CC);
@@ -11030,86 +11013,67 @@ s32 fn_803540A0(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x2CC) = 0;
     } else if (M2C_FIELD(arg0, s32 *, 0x2CC) == 0) {
         state = M2C_FIELD(arg0, u16 *, 0x2C8);
-        switch (state) {
-        case 1:
-            priority = M2C_FIELD(arg0, s32 *, 0x2D4);
-            for (p = M2C_FIELD(arg0, void **, 0x2F4); p; p = M2C_FIELD(p, void **, 0x10)) {
-                owner = M2C_FIELD(p, void **, 0);
-                if (owner && M2C_FIELD(owner, s32 *, 0x2D0) < priority) {
-                    priority = M2C_FIELD(owner, s32 *, 0x2D0);
-                }
-            }
-            M2C_FIELD(arg0, s32 *, 0x2D0) = priority;
-            queue = lbl_804EE670 + priority * 8;
-            M2C_FIELD(arg0, void **, 0x2DC) = queue;
-            prev = M2C_FIELD(queue, void **, 4);
-            if (!prev) M2C_FIELD(queue, void **, 0) = arg0;
-            else M2C_FIELD(prev, void **, 0x2E0) = arg0;
-            M2C_FIELD(arg0, void **, 0x2E4) = prev;
+        if (state == 1) goto ready;
+        if (state == 4) goto moribund;
+        goto done;
+    ready:
+        priority = EffectivePriorityA0(arg0);
+        M2C_FIELD(arg0, s32 *, 0x2D0) = priority;
+        M2C_FIELD(arg0, void **, 0x2DC) = lbl_804EE670 + priority * 8;
+        prev = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4);
+        if (!prev) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = arg0;
+        else M2C_FIELD(prev, void **, 0x2E0) = arg0;
+        M2C_FIELD(arg0, void **, 0x2E4) = prev;
+        M2C_FIELD(arg0, void **, 0x2E0) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = arg0;
+        RunQueueBits_80570780 |= 1 << (31 - M2C_FIELD(arg0, s32 *, 0x2D0));
+        RunQueueHint_8057077C = 1;
+        goto done;
+    moribund:
+        next = M2C_FIELD(arg0, void **, 0x2E0);
+        prev2 = M2C_FIELD(arg0, void **, 0x2E4);
+        if (!next) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = prev2;
+        else M2C_FIELD(next, void **, 0x2E4) = prev2;
+        if (!prev2) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = next;
+        else M2C_FIELD(prev2, void **, 0x2E0) = next;
+        priority = EffectivePriorityA0(arg0);
+        M2C_FIELD(arg0, s32 *, 0x2D0) = priority;
+        queue = M2C_FIELD(arg0, void **, 0x2DC);
+        p = M2C_FIELD(queue, void **, 0);
+        while ((next = M2C_FIELD(p, void **, 0x2E0)) && M2C_FIELD(next, s32 *, 0x2D0) <= M2C_FIELD(arg0, s32 *, 0x2D0)) {
+            p = next;
+        }
+        if (!next) {
+            before = M2C_FIELD(queue, void **, 4);
+            if (!before) M2C_FIELD(queue, void **, 0) = arg0;
+            else M2C_FIELD(before, void **, 0x2E0) = arg0;
+            M2C_FIELD(arg0, void **, 0x2E4) = before;
             M2C_FIELD(arg0, void **, 0x2E0) = 0;
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = arg0;
-            RunQueueBits_80570780 |= 1 << (31 - M2C_FIELD(arg0, s32 *, 0x2D0));
-            RunQueueHint_8057077C = 1;
-            break;
-        case 4:
-            next = M2C_FIELD(arg0, void **, 0x2E0);
-            before = M2C_FIELD(arg0, void **, 0x2E4);
-            if (!next) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = before;
-            else M2C_FIELD(next, void **, 0x2E4) = before;
-            if (!before) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = next;
-            else M2C_FIELD(before, void **, 0x2E0) = next;
-            priority = M2C_FIELD(arg0, s32 *, 0x2D4);
-            for (p = M2C_FIELD(arg0, void **, 0x2F4); p; p = M2C_FIELD(p, void **, 0x10)) {
-                owner = M2C_FIELD(p, void **, 0);
-                if (owner && M2C_FIELD(owner, s32 *, 0x2D0) < priority) {
-                    priority = M2C_FIELD(owner, s32 *, 0x2D0);
-                }
-            }
-            M2C_FIELD(arg0, s32 *, 0x2D0) = priority;
-            queue = M2C_FIELD(arg0, void **, 0x2DC);
-            p = M2C_FIELD(queue, void **, 0);
-            while ((next = M2C_FIELD(p, void **, 0x2E0)) && M2C_FIELD(next, s32 *, 0x2D0) <= M2C_FIELD(arg0, s32 *, 0x2D0)) {
-                p = next;
-            }
-            if (!next) {
-                before = M2C_FIELD(queue, void **, 4);
-                if (!before) M2C_FIELD(queue, void **, 0) = arg0;
-                else M2C_FIELD(before, void **, 0x2E0) = arg0;
-                M2C_FIELD(arg0, void **, 0x2E4) = before;
-                M2C_FIELD(arg0, void **, 0x2E0) = 0;
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 4) = arg0;
-            } else {
-                M2C_FIELD(arg0, void **, 0x2E0) = next;
-                before = M2C_FIELD(next, void **, 0x2E4);
-                M2C_FIELD(next, void **, 0x2E4) = arg0;
-                M2C_FIELD(arg0, void **, 0x2E4) = before;
-                if (!before) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = arg0;
-                else M2C_FIELD(before, void **, 0x2E0) = arg0;
-            }
-            owner = M2C_FIELD(arg0, void **, 0x2F0);
-            if (owner) {
-                owner = M2C_FIELD(owner, void **, 8);
-                do {
-                    if (M2C_FIELD(owner, s32 *, 0x2CC) > 0) break;
-                    effective = M2C_FIELD(owner, s32 *, 0x2D4);
-                    for (p = M2C_FIELD(owner, void **, 0x2F4); p; p = M2C_FIELD(p, void **, 0x10)) {
-                        before = M2C_FIELD(p, void **, 0);
-                        if (before && M2C_FIELD(before, s32 *, 0x2D0) < effective) {
-                            effective = M2C_FIELD(before, s32 *, 0x2D0);
-                        }
-                    }
-                    if (M2C_FIELD(owner, s32 *, 0x2D0) == effective) break;
-                    owner = fn_803535C0(owner, effective);
-                } while (owner);
-            }
-            break;
+        } else {
+            M2C_FIELD(arg0, void **, 0x2E0) = next;
+            before = M2C_FIELD(next, void **, 0x2E4);
+            M2C_FIELD(next, void **, 0x2E4) = arg0;
+            M2C_FIELD(arg0, void **, 0x2E4) = before;
+            if (!before) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = arg0;
+            else M2C_FIELD(before, void **, 0x2E0) = arg0;
         }
+        owner = M2C_FIELD(arg0, void **, 0x2F0);
+        if (owner) {
+            owner = M2C_FIELD(owner, void **, 8);
+            do {
+                if (M2C_FIELD(owner, s32 *, 0x2CC) > 0) break;
+                effective = EffectivePriorityA0(owner);
+                if (M2C_FIELD(owner, s32 *, 0x2D0) == effective) break;
+                owner = fn_803535C0(owner, effective);
+            } while (owner);
+        }
+    done: ;
     }
     if (RunQueueHint_8057077C != 0) SelectThread(0);
     OSRestoreInterrupts(enabled);
     return orig;
 }
-
 s32 fn_80354340(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -13308,6 +13272,7 @@ void fn_803587A0(void) {
 }
 
 #pragma global_optimizer off
+#pragma always_inline on
 static inline void FinishConfSave587B0(void) {
     extern u8 BgJobStatus_80570808,lbl_8057081D;
     M2C_UNK fn_803545C0(M2C_UNK *);
@@ -13744,9 +13709,9 @@ s32 fn_80359300(void) {
     return -1;
 }
 
+#pragma optimization_level 3
 u32 fn_80359390(void) {
 #pragma dont_inline on
-#pragma peephole off
  extern u32 Type_80435838[4];
  extern s64 TypeTime_804F7380[4];
  u64 __OSGetSystemTime(void);
@@ -13757,8 +13722,8 @@ u32 fn_80359390(void) {
  *(volatile u32*)0xCD006434=(*(volatile u32*)0xCD006434|0x80000000)&~1;
  if(*(volatile s32*)&Si_80435820[0]!=-1) {
  lbl_804F7360[*(volatile s32*)&Si_80435820[0]]=((u64 (*)(void))__OSGetSystemTime)();
- dest=(u8*)Si_80435820[3];
  words=(u32)Si_80435820[2]>>2;
+ dest=(u8*)Si_80435820[3];
  for(i=0;i<words;i++) {
  *(u32*)dest=((u32*)0xCD006400)[32+i];
  dest+=4;
@@ -13770,7 +13735,8 @@ u32 fn_80359390(void) {
  }
  if(*(volatile u32*)0xCD006434&0x20000000) {
  ch=*(volatile s32*)&Si_80435820[0];
- status=(status>>((3-ch)*8))&15;
+ status>>=(3-ch)*8;
+ status&=15;
  if((status&8) && !(Type_80435838[ch]&0x80))
  Type_80435838[ch]=8;
  if(!status) status=4;
@@ -13781,10 +13747,9 @@ u32 fn_80359390(void) {
  Si_80435820[0]=-1;
  }
  return status;
-#pragma peephole reset
 #pragma dont_inline reset
 }
-
+#pragma optimization_level reset
 void SIInterruptHandler(s32 arg0, s32 arg1) {
  extern SiPacket Packet_804F72E0[4];
  extern s32 Si_80435820[];
