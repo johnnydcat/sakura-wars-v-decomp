@@ -11193,8 +11193,6 @@ extern "C" M2C_UNK fn_80379EB8(void*,...);
 #pragma cplusplus off
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
-#pragma push
-#pragma global_optimizer off
 s32 fn_8037B64C(void *arg0){
 extern Cmd12 lbl_80439428; extern u8 lbl_803DA160[];
 Cmd12 cmd1,cmd2,cmd3,cmd4;
@@ -11213,9 +11211,9 @@ if(M2C_FIELD(arg0,u32*,0x50)+M2C_FIELD(arg0,u32*,0x54)>M2C_FIELD(arg0,u32*,0x28)
 }else M2C_FIELD(arg0,u32*,0x54)=M2C_FIELD(arg0,u32*,0x28)-M2C_FIELD(arg0,u32*,0x50);
 M2C_FIELD(arg0,s32*,0x38)++;cmd3=((Cmd12*)base)[20];if(fn_8037A984(arg0,&cmd3,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54))==0)return fn_8037AA3C(arg0,3);return 0;
 state3:M2C_FIELD(arg0,s32*,0x38)++;cmd4=((Cmd12*)base)[21];if(fn_8037A984(arg0,&cmd4,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54))==0)return fn_8037AA3C(arg0,3);return 0;
-}
-#pragma pop
 #pragma use_lmw_stmw reset
+}
+#pragma global_optimizer on
 
 s32 fn_8037B8E0(void *arg0) {
  extern Cmd12 lbl_80439428;
