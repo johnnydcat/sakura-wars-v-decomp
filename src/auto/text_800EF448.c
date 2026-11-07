@@ -29879,6 +29879,29 @@ void *fn_80129314(void *arg0) {
 }
 
 #pragma cplusplus on
+extern "C" void fn_80129370(void *arg0) {
+    u8 *p;
+    s32 i;
+
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2710);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x271A);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2724);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x272E);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2738);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0xC350);
+    p = (u8 *) arg0;
+    for (i = 0; i < 5; i++) {
+        if (M2C_FIELD(p, ActorVt **, 0x88) != 0) {
+            M2C_FIELD(p, ActorVt **, 0x88)->v11();
+            M2C_FIELD(p, ActorVt **, 0x88) = 0;
+        }
+        p += 4;
+    }
+    fn_8018CC3C(arg0);
+}
+#pragma cplusplus reset
+
+#pragma cplusplus on
 extern "C" void fn_80129440(void *arg0) {
     M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(0x1B);
     fn_8018CD3C(arg0);
@@ -37688,23 +37711,24 @@ s32 fn_80137934(s32 arg0) {
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     s32 i;
     s32 obj;
     s32 q;
+    s32 self = arg0;
 
     if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x60) != 0) {
         q = lbl_8056FFBC + 0x64;
         if ((M2C_FIELD(lbl_8056FFBC, s32 *, 0x224) == 0 ? 0 : M2C_FIELD(q, s32 *, 0x34)) != 0) {
             i = 0;
-            for (obj = fn_8019F208(q, M2C_FIELD(arg0, s32 *, 0x94), 0); (u32) obj != (u32) arg0;
-                 obj = fn_8019F208(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x94), i)) {
+            for (obj = fn_8019F208(q, M2C_FIELD(self, s32 *, 0x94), 0); (u32) obj != (u32) self;
+                 obj = fn_8019F208(lbl_8056FFBC + 0x64, M2C_FIELD(self, s32 *, 0x94), i)) {
                 i++;
             }
             if (i < 8) {
-                obj = fn_80175CC0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), M2C_FIELD(arg0, s32 *, 0x454), 0);
+                obj = fn_80175CC0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), M2C_FIELD(self, s32 *, 0x454), 0);
                 if (obj != 0) {
                     fn_801752C8(obj, (s16) i, arg1);
                 }
