@@ -4715,7 +4715,6 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     fn_8000ECA8(lbl_803BC430, M2C_FIELD(arg0, s32 *, 0x40));
     return self;
 }
-#pragma global_optimizer reset
 
 #pragma push
 #pragma dont_inline on
@@ -23573,11 +23572,10 @@ void fn_80118D18(void *arg0) {
     s32 fn_80188764(void);
     M2C_UNK fn_801C0370(s32);
     M2C_UNK fn_80194C3C(void *);
-    void *entry, *table;
+    void *obj, *entry, *table;
     u32 index;
     s32 i;
-    s32 value, value2, enabled;
-    void *obj;
+    s32 value, enabled;
 
     switch (M2C_FIELD(arg0, s32 *, 0x64)) {
     case 0:
@@ -23595,18 +23593,18 @@ void fn_80118D18(void *arg0) {
         }
         if (value == 0) return;
         obj = M2C_FIELD(arg0, void **, 0x4C);
-        if (M2C_FIELD(obj, void **, 0x21C) == NULL) value2 = 0;
+        if (M2C_FIELD(obj, void **, 0x21C) == NULL) value = 0;
         else {
             index = fn_801B2D10(obj, 0x44);
             table = M2C_FIELD(obj, void **, 0x21C);
             if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) entry = NULL;
             else entry = (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
             if (entry) {
-                if (M2C_FIELD(entry, u8 *, 9) == 0) value2 = 0;
-                else value2 = M2C_FIELD(entry, s32 *, 4);
-            } else value2 = 0;
+                if (M2C_FIELD(entry, u8 *, 9) == 0) value = 0;
+                else value = M2C_FIELD(entry, s32 *, 4);
+            } else value = 0;
         }
-        obj = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value2, 0x4E20, 1);
+        obj = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value, 0x4E20, 1);
         if (obj == NULL) return;
         fn_801B3A84((s32) M2C_FIELD(arg0, void **, 0x4C), 0x2B5C);
         fn_801B3040(obj, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), s32 *, 0x90), -1);
