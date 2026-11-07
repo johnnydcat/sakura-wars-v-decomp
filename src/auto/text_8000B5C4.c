@@ -1,5 +1,10 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+static inline void ScaleBounds8002B424(f32 *scale, const f32 *value, const f32 *bounds) {
+    if (*value > bounds[1]) *scale *= bounds[3];
+    else if (*value < bounds[0]) *scale *= bounds[2];
+    else *scale *= (bounds[3]-bounds[2])*((*value-bounds[0])/(bounds[1]-bounds[0]))+bounds[2];
+}
 static inline void MeasureLength8002B424(f32 *out, void *vector) {
     f32 fn_803A1194(void *);
     *out=fn_803A1194(vector);
@@ -17073,12 +17078,13 @@ f32 fn_8036EBA0(),fn_8036EBA8();
     extern f32 lbl_805710A8,lbl_805710AC,lbl_805710B0,lbl_805710B4,lbl_805710B8;
     f32 matrix[12], rotation[12], screen[16], temp[4], delta[4], origin[4], view[4], color[4], translate[4];
     f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
-    f32 bounds[4], measured[2], d;
+    f32 bounds[4], d;
+    register f32 measured[2];
     f32 quadX0,quadX1,quadY0,quadY1;
 
     s32 camera,indexOffset,colorOffset,context,alpha,saved,idx,amount;
     s16 baseAlpha,i;
-    u32 packed,raw,size,heightSize;
+    u32 packed,raw,size;
     void *data,*entry,*texture,*colors;
     f32 *c;
 
@@ -17145,8 +17151,8 @@ entry=M2C_FIELD(arg0,void**,0xA4);
       size=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983B8((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
       width=M2C_FIELD(arg0,f32*,0xB0)*size;
       texture=M2C_FIELD(arg0,void**,0x30);idx=M2C_FIELD(arg0,s32*,0xAC);
-      heightSize=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983C0((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
-      height=M2C_FIELD(arg0,f32*,0xB0)*heightSize;
+      size=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983C0((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
+      height=M2C_FIELD(arg0,f32*,0xB0)*size;
       entry=M2C_FIELD(arg0,void**,0xA4);
       if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x30)))alpha=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x34));
       else if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28))){
@@ -17181,13 +17187,9 @@ packed=(packed&~0xFF00)|(((s32)(255.0f*c[1])<<8)&0xFF00);
 packed|=((s32)(255.0f*c[3])<<24) | (((s32)(255.0f*c[2])<<16)&0xFF0000);
 }
       packed=(packed&0xFFFFFF)|((u32)alpha<<24);
-      quadX0=px-width*0.5f;quadY0=py-height*0.5f;
-      quadY1=py+height*0.5f;quadX1=px+width*0.5f;
+      
 
-M2C_FIELD(arg0,f32*,52)=quadX0;M2C_FIELD(arg0,f32*,56)=quadY0;M2C_FIELD(arg0,f32*,60)=0.0f;M2C_FIELD(arg0,f32*,64)=0.0f;M2C_FIELD(arg0,f32*,68)=0.0f;M2C_FIELD(arg0,u32*,72)=packed;
-M2C_FIELD(arg0,f32*,76)=quadX0;M2C_FIELD(arg0,f32*,80)=quadY1;M2C_FIELD(arg0,f32*,84)=0.0f;M2C_FIELD(arg0,f32*,88)=0.0f;M2C_FIELD(arg0,f32*,92)=1.0f;M2C_FIELD(arg0,u32*,96)=packed;
-M2C_FIELD(arg0,f32*,100)=quadX1;M2C_FIELD(arg0,f32*,104)=quadY0;M2C_FIELD(arg0,f32*,108)=0.0f;M2C_FIELD(arg0,f32*,112)=1.0f;M2C_FIELD(arg0,f32*,116)=0.0f;M2C_FIELD(arg0,u32*,120)=packed;
-M2C_FIELD(arg0,f32*,124)=quadX1;M2C_FIELD(arg0,f32*,128)=quadY1;M2C_FIELD(arg0,f32*,132)=0.0f;M2C_FIELD(arg0,f32*,136)=1.0f;M2C_FIELD(arg0,f32*,140)=1.0f;M2C_FIELD(arg0,u32*,144)=packed;
+SetQuad8002B424((QuadVertex8001D424*)((u8*)arg0+0x34),px-width*0.5f,py-height*0.5f,px+width*0.5f,py+height*0.5f,packed);
 M2C_FIELD(arg0,f32*,52)/=sx;M2C_FIELD(arg0,f32*,56)/=sy;
 M2C_FIELD(arg0,f32*,76)/=sx;M2C_FIELD(arg0,f32*,80)/=sy;
 M2C_FIELD(arg0,f32*,100)/=sx;M2C_FIELD(arg0,f32*,104)/=sy;
