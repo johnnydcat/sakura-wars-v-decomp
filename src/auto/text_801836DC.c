@@ -17021,7 +17021,6 @@ s32 fn_801A6F24(void) {
     return 0;
 }
 
-#pragma opt_pointer_arith off
 void fn_801A6F84(void *arg0) {
 #pragma opt_common_subs off
 M2C_UNK fn_8001A7F8(void*,f32);
@@ -17864,7 +17863,7 @@ s32 fn_801A8DE0(void *arg0, s32 arg1) {
     return 1;
 }
 
-void *fn_801A8EBC(void *arg0) {
+void *fn_801A8EBC(register void *arg0) {
     s32 fn_801A9228(s32);
     s32 fn_8019F8C0(void *);
     s32 fn_80169A2C(s32, s32, s32);
@@ -17873,13 +17872,14 @@ void *fn_801A8EBC(void *arg0) {
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
-    void *player;
-    s32 enabled;
+    register void *player;
+    register s32 enabled;
     s32 type;
     u32 group;
     s32 st;
     u32 flags;
     void *found;
+    void *tbl;
     u32 rate;
 
     player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
@@ -17932,7 +17932,7 @@ void *fn_801A8EBC(void *arg0) {
         }
     }
     if (found == NULL) return NULL;
-    player = (char *)M2C_FIELD(lbl_8056FFBC, void **, 0x50) + 0x198;
+    tbl = (char *)M2C_FIELD(lbl_8056FFBC, void **, 0x50) + 0x198;
     if (type == 6) {
         Variant v;
         void *obj;
@@ -17957,16 +17957,16 @@ void *fn_801A8EBC(void *arg0) {
             }
         }
         if (result == 0) {
-            rate = M2C_FIELD(player, u32 *, 0x18);
+            rate = M2C_FIELD(tbl, u32 *, 0x18);
             goto check;
         }
     }
     if (type == 0x69) {
-        rate = M2C_FIELD(player, u32 *, 0x1C);
+        rate = M2C_FIELD(tbl, u32 *, 0x1C);
     } else if (type == M2C_FIELD((void *)lbl_8056FF68, s32 *, 0x30)) {
-        rate = M2C_FIELD(player, u32 *, 0x14);
+        rate = M2C_FIELD(tbl, u32 *, 0x14);
     } else {
-        rate = ((u32 *)player)[fn_80169A2C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), type, M2C_FIELD(found, s32 *, 0x94))];
+        rate = ((u32 *)tbl)[fn_80169A2C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), type, M2C_FIELD(found, s32 *, 0x94))];
     }
 check:
     if (rate < (u32)fn_8039E1C8(100)) return NULL;
