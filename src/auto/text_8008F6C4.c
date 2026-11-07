@@ -21,6 +21,20 @@ static inline void PushFloatArg80078F1C(void *list, f32 v) {
     M2C_FIELD(q, void **, 8) = NULL;
 }
 extern s8 lbl_8056F40C[8];
+static inline void SetString90B48(u8 *p, s8 *name) {
+void *str;
+s32 len;
+M2C_FIELD(p,s32 *,4)=1;
+M2C_FIELD(p,s32 *,0x10)=2;
+str=M2C_FIELD(p,void **,8);
+if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
+if(name && *name) {
+len=strlen((s32)name);
+if(!name || len<=0) str=NULL;
+else str=(void *)fn_803ACD98((s32 *)(p+8),(s32)name,len,0);
+M2C_FIELD(p,void **,8)=str;
+} else M2C_FIELD(p,void **,8)=NULL;
+}
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 
 static inline s32 Variant_GetInt(Variant *v) {
@@ -772,13 +786,14 @@ f32 fn_800909CC(void *arg0) {
 }
 
 void fn_80090B48(void *arg0, void *arg1) {
-u8 *p;
-void *str;
+s8 *name;
 s32 len;
-s8 *name = lbl_8056F40C;
+void *str;
+u8 *p;
 p = (u8 *)fn_803AF448(arg0);
 M2C_FIELD(p,s32 *,4)=1;
 M2C_FIELD(p,s32 *,0x10)=2;
+name = lbl_8056F40C;
 str=M2C_FIELD(p,void **,8);
 if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
 if(name && *name) {
