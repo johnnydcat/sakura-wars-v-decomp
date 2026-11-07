@@ -27217,14 +27217,17 @@ extern const f32 lbl_80573778,lbl_8057377C,lbl_80573780,lbl_80573784,lbl_8057378
     var_r29 = 0;
     v248.w = M2C_FIELD(arg2,f32*,0xC);
     fn_803A1100((struct Quat*)&v238,(struct Quat*)&v248);
-    temp_f3 = M2C_FIELD(arg3,f32*,0x0);
-    temp_f2 = M2C_FIELD(arg3,f32*,0x4);
-    temp_f1 = M2C_FIELD(arg3,f32*,0x8);
-    temp_f4 = M2C_FIELD(arg3,f32*,0xC);
-    v228.x = temp_f3;
-    v228.y = temp_f2;
-    v228.z = temp_f1;
-    v228.w = temp_f4;
+    {
+    f32 w, z, y, x;
+    x = M2C_FIELD(arg3,f32*,0x0);
+    y = M2C_FIELD(arg3,f32*,0x4);
+    z = M2C_FIELD(arg3,f32*,0x8);
+    w = M2C_FIELD(arg3,f32*,0xC);
+    v228.x = x;
+    v228.y = y;
+    v228.z = z;
+    v228.w = w;
+    }
     v198 = V4_Add(arg3, &v248);
 
 
