@@ -47,9 +47,11 @@ static inline s32 MslIsUpper(s32 c) {
     return M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 0x200;
 }
 static inline s32 MslWIsUpper(u16 c) {
-    s32 flag = 0;
+    s32 flag;
     if ((u32)c < 0x100)
         flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200;
+    else
+        flag = 0;
     return flag;
 }
 struct decimal;
@@ -4134,26 +4136,32 @@ return_zero:
 }
 
 u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
-    u16 *fn_8022073C(u16 *, const u16 *);
-    u32 strlen(s8 *);
     extern const u16 lbl_8040C088[];
+    extern const f64 lbl_80574AE0;
+    u16 *fn_8022073C(u16 *, const u16 *);
+    u32 fn_802183B0(u16 *, s8 *, u32);
+    u32 strlen(s8 *);
     decimal d;
     decform form;
-    u8 point;
     s8 temp[0x200];
-    s8 sp38;
     s8 *p;
-    s32 n, i, r3v, r4v, r5v, r6v, r7v, r8v;
-    s16 e;
-    u32 c, flag;
+    u8 *q;
+    s32 n;
+    s32 digits;
+    s32 sign;
+    s32 int_digits;
+    s32 frac_digits;
+    u8 point;
 
     point = *lbl_8040B7C0[0];
-    if (format->precision > 0x1FD) return NULL;
+    if (format->precision > 0x1FD) {
+        return 0;
+    }
     form.style = 0;
     form.digits = 0x20;
     fn_802171F8(&form, value, &d);
-
-    while (d.sig.length > 1 && d.sig.text[d.sig.length - 1] == '0') {
+    q = d.sig.text + d.sig.length;
+    while (d.sig.length > 1 && (s32)*--q == '0') {
         d.sig.length--;
         d.exp++;
     }
@@ -4162,94 +4170,87 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
         d.exp = 0;
         break;
     case 'I':
-        if (value < 0.0) {
+        if (value < lbl_80574AE0) {
             p = (s8 *)(buff - 5);
-            c = format->conversion_char;
-            if (c >= 0x100) flag = 0;
-            else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200;
-            if (flag) fn_8022073C((u16 *)p, lbl_8040C088 + 18);
+            if (MslWIsUpper(format->conversion_char)) fn_8022073C((u16 *)p, lbl_8040C088 + 18);
             else fn_8022073C((u16 *)p, lbl_8040C088 + 23);
-            return (u16 *)p;
         } else {
             p = (s8 *)(buff - 4);
-            c = format->conversion_char;
-            if (c >= 0x100) flag = 0;
-            else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200;
-            if (flag) fn_8022073C((u16 *)p, lbl_8040C088 + 28);
+            if (MslWIsUpper(format->conversion_char)) fn_8022073C((u16 *)p, lbl_8040C088 + 28);
             else fn_8022073C((u16 *)p, lbl_8040C088 + 32);
-            return (u16 *)p;
         }
+        return (u16 *)p;
     case 'N':
         if (d.sign) {
             p = (s8 *)(buff - 5);
-            c = format->conversion_char;
-            if (c >= 0x100) flag = 0;
-            else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200;
-            if (flag) fn_8022073C((u16 *)p, lbl_8040C088 + 36);
+            if (MslWIsUpper(format->conversion_char)) fn_8022073C((u16 *)p, lbl_8040C088 + 36);
             else fn_8022073C((u16 *)p, lbl_8040C088 + 41);
-            return (u16 *)p;
         } else {
             p = (s8 *)(buff - 4);
-            c = format->conversion_char;
-            if (c >= 0x100) flag = 0;
-            else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 0x14)[c] & 0x200;
-            if (flag) fn_8022073C((u16 *)p, lbl_8040C088 + 46);
+            if (MslWIsUpper(format->conversion_char)) fn_8022073C((u16 *)p, lbl_8040C088 + 46);
             else fn_8022073C((u16 *)p, lbl_8040C088 + 50);
-            return (u16 *)p;
         }
+        return (u16 *)p;
     }
+
+    d.exp += (s16)(d.sig.length - 1);
     p = &temp[0x1FF];
     *p = 0;
-    d.exp += d.sig.length - 1;
 
-    c = format->conversion_char;
-    if (c == 'g' || c == 'G') {
-        if (d.sig.length > format->precision) fn_8021F3E4((u8 *)&d, format->precision);
+    switch (format->conversion_char) {
+    case 'g':
+    case 'G':
+        if (d.sig.length > format->precision) {
+            fn_8021F3E4((u8 *)&d, format->precision);
+        }
         if (d.exp < -4 || d.exp >= format->precision) {
-            if (format->alternate_form) format->precision = format->precision - 1;
-            else format->precision = d.sig.length - 1;
-            format->conversion_char = (format->conversion_char == 'g') ? 'e' : 'E';
-            c = format->conversion_char;
-        } else {
-            if (format->alternate_form) format->precision = format->precision - (d.exp + 1);
-            else {
-                format->precision = d.sig.length - (d.exp + 1);
-                if (format->precision < 0) format->precision = 0;
+            if (format->alternate_form) {
+                format->precision--;
+            } else {
+                format->precision = d.sig.length - 1;
             }
-            c = (format->conversion_char == 'g') ? 'f' : 'F';
+            format->conversion_char = (format->conversion_char == 'g') ? 'e' : 'E';
+            goto e_format;
         }
-    }
+        if (format->alternate_form) {
+            format->precision -= d.exp + 1;
+        } else if ((format->precision = d.sig.length - (d.exp + 1)) < 0) {
+            format->precision = 0;
+        }
+        goto f_format;
 
-    if (c == 'e' || c == 'E') {
-        if (d.sig.length > format->precision + 1) fn_8021F3E4((u8 *)&d, format->precision + 1);
-        e = d.exp;
-        r8v = '+';
-        if (e < 0) { e = -e; r8v = '-'; }
-        r7v = 0;
-        do {
-            r7v++;
-            r4v = e % 10;
-            e = e / 10;
-            *--p = r4v + '0';
-        } while (e != 0 || r7v < 2);
-        *--p = r8v;
+    case 'e':
+    case 'E':
+    e_format:
+        if (d.sig.length > format->precision + 1) {
+            fn_8021F3E4((u8 *)&d, format->precision + 1);
+        }
+        n = d.exp;
+        sign = '+';
+        if (n < 0) {
+            n = -n;
+            sign = '-';
+        }
+        for (digits = 0; n || digits < 2; digits++) {
+            *--p = n % 10 + '0';
+            n /= 10;
+        }
+        *--p = sign;
         *--p = format->conversion_char;
-        if ((s32)(&sp38 - p) + format->precision > 0x1FD) return NULL;
-        r4v = d.sig.length;
-        if (r4v < format->precision + 1) {
-            r3v = format->precision + 2 - r4v;
-            do {
+        if ((s32)(temp - p) + format->precision > 0x1FD) {
+            return 0;
+        }
+        if (d.sig.length < format->precision + 1) {
+            for (n = format->precision + 1 - d.sig.length + 1; --n;) {
                 *--p = '0';
-            } while (--r3v != 0);
+            }
         }
-        {
-            u8 *q = d.sig.text + d.sig.length;
-            r3v = d.sig.length;
-            do {
-                *--p = *--q;
-            } while (--r3v != 0);
+        for (n = d.sig.length, q = d.sig.text + d.sig.length; --n;) {
+            *--p = *--q;
         }
-        if (format->precision != 0 || format->alternate_form) *--p = point;
+        if (format->precision || format->alternate_form) {
+            *--p = point;
+        }
         *--p = d.sig.text[0];
         if (d.sign) {
             *--p = '-';
@@ -4258,56 +4259,46 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
         } else if (format->sign_options == 2) {
             *--p = ' ';
         }
-    } else if (c == 'f' || c == 'F') {
-        r4v = d.sig.length;
-        r5v = d.exp;
-        r8v = d.sig.length - d.exp - 1;
-        if (r8v < 0) r8v = 0;
-        if (r8v > format->precision) {
-            r3v = r8v - format->precision;
-            fn_8021F3E4((u8 *)&d, r4v - r3v);
-            r4v = d.sig.length;
-            r5v = d.exp;
-            r8v = d.sig.length - d.exp - 1;
-            if (r8v < 0) r8v = 0;
+        break;
+
+    case 'f':
+    case 'F':
+    f_format:
+        if ((frac_digits = -d.exp + d.sig.length - 1) < 0) {
+            frac_digits = 0;
         }
-        r7v = r5v + 1;
-        if (r7v < 0) r7v = 0;
-        if (r7v + r8v > 0x1FD) return NULL;
-        {
-            u8 *q = d.sig.text + r4v;
-            r5v = 0;
-            r3v = '0';
-            while (r5v < format->precision - r8v) {
-                *--p = r3v;
-                r5v++;
-            }
-            r3v = 0;
-            while (r3v < r8v && r3v < d.sig.length) {
-                *--p = *--q;
-                r3v++;
-            }
-            r3v = r8v - r3v;
-            while (r3v > 0) {
-                *--p = '0';
-                r3v--;
+        if (frac_digits > format->precision) {
+            fn_8021F3E4((u8 *)&d, d.sig.length - (frac_digits - format->precision));
+            if ((frac_digits = -d.exp + d.sig.length - 1) < 0) {
+                frac_digits = 0;
             }
         }
-        if (format->precision != 0 || format->alternate_form) *--p = point;
+        if ((int_digits = d.exp + 1) < 0) {
+            int_digits = 0;
+        }
+        if (int_digits + frac_digits > 0x1FD) {
+            return 0;
+        }
+        q = d.sig.text + d.sig.length;
+        for (digits = 0; digits < format->precision - frac_digits; digits++) {
+            *--p = '0';
+        }
+        for (digits = 0; digits < frac_digits && digits < d.sig.length; digits++) {
+            *--p = *--q;
+        }
+        for (; digits < frac_digits; digits++) {
+            *--p = '0';
+        }
+        if (format->precision || format->alternate_form) {
+            *--p = point;
+        }
         *--p = d.sig.text[0];
-        if (r7v != 0) {
-            r4v = 0;
-            while (r4v < r7v - d.sig.length) {
+        if (int_digits) {
+            for (digits = 0; digits < int_digits - d.sig.length; digits++) {
                 *--p = '0';
-                r4v++;
             }
-            r3v = r7v - r4v;
-            {
-                u8 *q = d.sig.text + d.sig.length;
-                while (r3v > 0) {
-                    *--p = *--q;
-                    r3v--;
-                }
+            for (; digits < int_digits; digits++) {
+                *--p = *--q;
             }
         } else {
             *--p = '0';
@@ -4319,8 +4310,8 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
         } else if (format->sign_options == 2) {
             *--p = ' ';
         }
+        break;
     }
-
     n = strlen(p);
     {
         u16 *out = (u16 *)((u8 *)buff - n * 2 - 2);
@@ -5042,10 +5033,10 @@ u=ax-table->bp[k];v=lbl_80574C78/(ax+table->bp[k]);
 ss=u*v;s_h=ss;((u32*)&s_h)[1]=0;
 t_h=lbl_80574C80;*(s32*)&t_h=((ix>>1)|0x20000000)+0x80000+(k<<18);
 t_l=ax-(t_h-table->bp[k]);
-s_l=((u-s_h*t_h)-s_h*t_l)*v;
+s_l=v*((u-s_h*t_h)-s_h*t_l);
 s=ss*ss;
 r=s*s*(lbl_80574CC8+s*(lbl_80574CD0+s*(lbl_80574CD8+s*(lbl_80574CE0+s*(lbl_80574CE8+lbl_80574CF0*s)))));
-ratioSum=s_h+ss;w=s_l*ratioSum;r+=w;
+r+=s_l*(s_h+ss);
 s=s_h*s_h;
 t_h=lbl_80574CF8+s;t_h=t_h+r;((u32*)&t_h)[1]=0;
 t_l=r-((t_h-lbl_80574CF8)-s);
@@ -5053,7 +5044,7 @@ u=s_h*t_h;v=s_l*t_h+t_l*ss;
 p_h=u+v;((u32*)&p_h)[1]=0;p_l=v-(p_h-u);
 z_h=lbl_80574D00*p_h;
 z_l=lbl_80574D08*p_h+lbl_80574D10*p_l+table->dp_l[k];
-t=dn-lbl_80574D80;
+t=(f64)n;
 t1=((z_h+z_l)+table->dp_h[k])+t;((u32*)&t1)[1]=0;
 t2=z_l-(((t1-t)-table->dp_h[k])-z_h);
 }
