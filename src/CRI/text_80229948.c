@@ -280,11 +280,6 @@ u32 i;s32 len;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
 for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return ((CriBackendTableE338*)base)->entries[i].backend;i++;entry+=16;if(i>=32)return 0;}
 }
-static inline s32 *CriFindFreeSlotD7BC(s32 (*tbl)[2]) {
-s32 i;s32 *p;
-for(i=0;i<40;i++){if(tbl[i][1]==0)break;}
-p=tbl[i];if(i==40)p=0;return p;
-}
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
 if((s32)name==0){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x312,0);}
