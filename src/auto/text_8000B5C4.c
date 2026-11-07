@@ -5069,13 +5069,13 @@ extern "C" s32 fn_80012054(s32 arg0) {
     s32 var_r31;
     s32 i;
     u32 temp_r3;
-    s32 len;
+    u32 len;
     char *p;
 
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
-    p = (char *)len + (s32)sp8;
+    p = sp8 + len;
     p[-4] = '\0';
     temp_r3 = fn_800145BC(sp8);
     for (i = 0; i < 0x180; i++) {
@@ -23256,8 +23256,8 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     f32 up[4];
     f32 side[4];
     f32 ofs[4];
-    f32 y;
     f32 len;
+    f32 y;
     void *cam;
 
     if (arg1 == NULL) {
@@ -23291,9 +23291,9 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     }
 #define SWF(o) SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, (o)))
 #define RNDV(v) SetVec4_80046DF0(v, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, fn_8039E128(lbl_80571248) - lbl_80571234, lbl_80571234)
-#define JM(i, o) (pos[i] - SWF(o) * lbl_8057124C)
-#define JP(i, o) (pos[i] + SWF(o) * lbl_8057124C)
-#define JR(i, o) (pos[i] - SWF(o) * lbl_8057124C + fn_8039E128(SWF(o)))
+#define JM(i, o) (pos[i] - lbl_8057124C * SWF(o))
+#define JP(i, o) (pos[i] + lbl_8057124C * SWF(o))
+#define JR(i, o) (pos[i] - lbl_8057124C * SWF(o) + fn_8039E128(SWF(o)))
 #define OUT(xx, yy, zz) SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x20), xx, yy, zz, lbl_80571234)
     switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x0))) {
     default:
