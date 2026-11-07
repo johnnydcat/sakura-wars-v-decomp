@@ -2251,8 +2251,8 @@ extern "C" s32 fn_80165A94(void *arg0, void *arg1) {
         return 0;
     }
     for (i = 0, p = (u8 *)arg0; i < 5; i++, p += 4) {
-                    if (M2C_FIELD(p, void **, 0x48) != NULL) {
-            (*(void (**)(void *)) ((*(u8 **) ((u8 *) M2C_FIELD(p, void **, 0x48) + 0x10)) + 0x34))(M2C_FIELD(p, void **, 0x48));
+                    if (M2C_FIELD(p, VChild **, 0x48) != NULL) {
+            M2C_FIELD(p, VChild **, 0x48)->destroy();
             M2C_FIELD(p, void **, 0x48) = NULL;
         }
     }
