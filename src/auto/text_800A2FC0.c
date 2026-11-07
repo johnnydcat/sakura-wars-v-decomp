@@ -608,6 +608,13 @@ typedef struct TaskFlags32 {
     u32 pad1 : 13;
 } TaskFlags32;
 
+typedef struct TaskFlags4 {
+    u32 unk0;
+    u32 pad0 : 16;
+    u32 bit8000 : 1;
+    u32 pad1 : 15;
+} TaskFlags4;
+
 typedef struct AngleState {
     u8 pad[0x3C];
     f32 angle;
@@ -26703,9 +26710,9 @@ done:
   if(p) { ((VTask *)p)->v11(); M2C_FIELD(self,void **,0xC8)=0; }
   p=fn_8001787C(0x8C);
   if(p) p=fn_800CC838(p,(s32)self,type);
+  next=M2C_FIELD(self,s32 *,0x4C)+1;
   M2C_FIELD(self,void **,0xC8)=p;
   M2C_FIELD(self,f32 *,0x44)=lbl_805720B0;
-  next=M2C_FIELD(self,s32 *,0x4C)+1;
   M2C_FIELD(self,s32 *,0x4C)=next;
   return;
 s2:
