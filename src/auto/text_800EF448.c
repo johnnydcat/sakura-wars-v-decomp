@@ -37545,7 +37545,7 @@ M2C_UNK fn_80137688(s32 arg0_) {
     void *p;
     u32 index;
     s32 value;
-    u32 a4, b0;
+    u32 b0, a4;
 
     if (M2C_FIELD(arg0, u32 *, 0xAC) & 1) return;
     obj = (void *)fn_8019F2E8(lbl_8056FFBC + 0x64, 0x7532, 0);
