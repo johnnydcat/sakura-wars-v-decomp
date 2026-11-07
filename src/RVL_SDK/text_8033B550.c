@@ -1,5 +1,17 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline s32 EffectivePriorityA0(void *thread) {
+    s32 priority;
+    void *mutex, *owner;
+    priority = M2C_FIELD(thread, s32 *, 0x2D4);
+    for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
+        owner = M2C_FIELD(mutex, void **, 0);
+        if (owner && M2C_FIELD(owner, s32 *, 0x2D0) < priority) {
+            priority = M2C_FIELD(owner, s32 *, 0x2D0);
+        }
+    }
+    return priority;
+}
 typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, address; void *data; u32 dataLength, priority; u16 start, resume; void *init, *resumed, *done, *request; } DSPTaskC270;
 
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
@@ -9148,9 +9160,10 @@ u8 *dst;
 s32 offset;
 u8 color, old;
 s32 pixel;
-u32 sourceOffset;
+s32 sourceOffset;
 s32 mask;
 sx=xbase+x; dx=arg2+x;
+mask=0xF0;
 dst=(u8*)(destRow+(dx/8)*32+destY);
 offset=(dx%8)/2;
 sourceOffset=(s32)((font->sheetWidth*4)&~31)/2*sourceRow;
@@ -9159,7 +9172,6 @@ sourceOffset+=sourceY;
 pixel=(data[sourceOffset+(sx%8)/4]>>(6-(sx%4)*2))&3;
 old=dst[offset];
 color=palette[pixel];
-mask=0xF0;
 if(dx%2) mask=0xF;
 dst[offset]=old|(u8)(color&mask);
 }
