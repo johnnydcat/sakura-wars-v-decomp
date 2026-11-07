@@ -248,12 +248,12 @@ static inline s32 IsKana_BAA9C(u8 c) { s32 r=0; if((u8)(c+0x60)<=0x3F)r=1;return
 static inline u16 ConvertKana_BAA9C(u8 c) {
  extern u8 *lbl_8056F4A8;
  u32 offset;
- u8 *base;
+ u32 base;
  s8 hi,lo;
  if(!IsKana_BAA9C(c))return 0;
  offset=(c-0xA0)*2;
- base=lbl_8056F4A8;
- hi=base[offset];lo=*(offset+base+1);
+ base=(u32)lbl_8056F4A8;
+ hi=*(s8*)(base+offset);lo=*(s8*)(offset+base+1);
  return ((u16)hi<<8)|lo;
 }
 static inline s32 CharType_BB44C(u8 c) { s32 t; s32 l; if (IsHalfChar_BB44C(c)) { t = 0; } else { l = IsLeadByte_BB44C(c); t = 3; if (l) t = 1; } return t; }
@@ -12074,6 +12074,7 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
     return 1;
 }
 
+#pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
@@ -35620,7 +35621,6 @@ void fn_800EE7F8(void *arg0) {
 void fn_800EEAD8(void *arg0) {
     M2C_UNK fn_8000CD34(s32, s32, s32);
     M2C_UNK fn_8001B480(s32, s32, s32, s32);
-    s32 fn_80092B6C(s32, s32);
     s32 fn_8008E300(s32);
     void fn_800EE604(void *, s32);
     void fn_800EE55C(void *, s32, s32);
@@ -35688,7 +35688,7 @@ void fn_800EEAD8(void *arg0) {
         break;
     case 10:
         M2C_FIELD(arg0, s32 *, 0x58) = 10;
-        if (fn_80092B6C(0, 0x40000000)) {
+        if (PadRepeat(0x40000000)) {
             if (--M2C_FIELD(arg0, s32 *, 0x6BC) < 0) {
                 M2C_FIELD(arg0, s32 *, 0x6BC) += M2C_FIELD(arg0, s32 *, 0x6D4);
             }
@@ -35703,11 +35703,9 @@ void fn_800EEAD8(void *arg0) {
             }
             goto case15;
         }
-        if (fn_80092B6C(0, 0x80000000)) {
-            k = M2C_FIELD(arg0, s32 *, 0x6BC) + 1;
-            M2C_FIELD(arg0, s32 *, 0x6BC) = k;
-            if (k >= M2C_FIELD(arg0, s32 *, 0x6D4)) {
-                M2C_FIELD(arg0, s32 *, 0x6BC) = k - M2C_FIELD(arg0, s32 *, 0x6D4);
+        if (PadRepeat(0x80000000)) {
+            if (++M2C_FIELD(arg0, s32 *, 0x6BC) >= M2C_FIELD(arg0, s32 *, 0x6D4)) {
+                M2C_FIELD(arg0, s32 *, 0x6BC) -= M2C_FIELD(arg0, s32 *, 0x6D4);
             }
             obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), void **, 0x120);
             if (obj != NULL) {
@@ -35720,10 +35718,10 @@ void fn_800EEAD8(void *arg0) {
             }
             goto case15;
         }
-        if (fn_80092B6C(0, 0x200020)) goto case50;
-        if (fn_80092B6C(0, 0x100010)) goto case30;
-        if (fn_80092BDC(0, 0x10000000)) fn_800EE71C(arg0, -1);
-        if (fn_80092BDC(0, 0x20000000)) fn_800EE71C(arg0, 1);
+        if (PadRepeat(0x200020)) goto case50;
+        if (PadRepeat(0x100010)) goto case30;
+        if (PadTrigger(0x10000000)) fn_800EE71C(arg0, -1);
+        if (PadTrigger(0x20000000)) fn_800EE71C(arg0, 1);
         break;
     case 15:
     case15:
