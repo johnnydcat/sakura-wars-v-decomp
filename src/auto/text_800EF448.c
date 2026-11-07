@@ -46991,14 +46991,13 @@ M2C_UNK fn_80149684(void *arg0) {
 #pragma opt_common_subs off
 #pragma push
 #pragma cplusplus on
-#pragma global_optimizer off
 extern "C" s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Entry lbl_80401440[];
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572EF0;
     s32 a;
     s32 offset = arg1 * 8;
-    Entry *e = (Entry *)((u8 *)lbl_80401440 + M2C_FIELD(arg0, s32 *, 0x198) * 0x78);
+    Entry *e = &lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
     a = *(s32 *)((u8 *)e + offset + 0x28);
     if ((arg2 == a && arg3 == *(s32 *)((u8 *)e + offset + 0x2C)) || (arg2 == *(s32 *)((u8 *)e + offset + 0x2C) && arg3 == a)) {
         if (M2C_FIELD(arg0, s32 *, 0x19C) == 0x12) {
