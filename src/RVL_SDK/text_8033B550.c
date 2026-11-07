@@ -13762,7 +13762,7 @@ static inline void SITransferNext(s32 chan) {
   packet=&Packet_804F72E0[chan];
   if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
    if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
-    fn_8034B0C0((u8 *)Packet_804F72E0+0xC0+chan*0x30);
+    fn_8034B0C0((u8 *)Packet_804F72E0+0xC0+(u32)chan*0x30);
     packet->chan=-1;
    }
    break;
@@ -13795,94 +13795,45 @@ static inline s32 SIGetResponseRaw(s32 chan) {
  return 0;
 }
 void SIInterruptHandler(s32 arg0, s32 arg1) {
- extern SiPacket Packet_804F72E0[4];
- extern s32 Si_80435820[];
  extern u32 Type_80435838[4];
  extern u32 lbl_80570820;
  u32 fn_802BC680(void);
  u32 fn_80359390(void);
- s32 fn_80359B40(s32,void *,s32,void *,s32,void *);
- void fn_8034B0C0(void *);
  s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
  void GetTypeCallback(s32,s32);
- u64 __OSGetSystemTime(void);
- s32 OSDisableInterrupts(void);
- M2C_UNK OSRestoreInterrupts(s32);
- u8 *packet=(u8 *)Packet_804F72E0;
- u32 status=*(volatile u32 *)0xCD006434;
- s32 i;
- if((status&0xC0000000U)==0xC0000000U) {
-  s32 oldChan=Si_80435820[0];
-  u32 result=fn_80359390();
-  void (*cb)(s32,u32,s32)=(void (*)(s32,u32,s32))Si_80435820[4];
-  s32 chan=oldChan;
+ u32 reg;
+ reg=*(volatile u32 *)0xCD006434;
+ if((reg&0xC0000000U)==0xC0000000U) {
+  s32 chan;
+  u32 sr;
+  void (*callback)(s32,u32,s32);
+  chan=Si_80435820[0];
+  sr=fn_80359390();
+  callback=(void (*)(s32,u32,s32))Si_80435820[4];
   Si_80435820[4]=0;
-  for(i=0;i<4;i++) {
-   SiPacket *p;
-   chan++;
-   chan%=4;
-   p=&Packet_804F72E0[chan];
-   if(p->chan!=-1) {
-    s64 now=(s64)((u64 (*)(void))__OSGetSystemTime)();
-    s64 fire=*(s64 *)((u8 *)p+0x18);
-    if(now>=fire) {
-     if(fn_80359B40(p->chan,p->output,p->outputBytes,p->input,p->inputBytes,p->callback)!=0) {
-      fn_8034B0C0(packet+0xC0+chan*0x30);
-      p->chan=-1;
-     }
-     break;
-    }
-   }
-  }
-  if(cb) cb(oldChan,result,arg1);
-  *(volatile u32 *)0xCD006438&=0x0F000000>>(oldChan*8);
-  if(Type_80435838[oldChan]==0x80U) {
-   s32 busy=0;
-   if(Packet_804F72E0[oldChan].chan!=-1) busy=1;
-   else if(Si_80435820[0]==oldChan) busy=1;
-   if(!busy) SITransfer(oldChan,&lbl_80570820,1,&Type_80435838[oldChan],3,(void *)GetTypeCallback,(s64)(u32)((((*(u32 *)0x800000F8>>2)/125000)*65)/8));
-  }
+  SITransferNext(chan);
+  if(callback) callback(chan,sr,arg1);
+  *(volatile u32 *)0xCD006438&=0x0F000000>>(chan*8);
+  if(Type_80435838[chan]==0x80U && !SIIsChanBusy(chan))
+   SITransfer(chan,&lbl_80570820,1,&Type_80435838[chan],3,(void *)GetTypeCallback,(s64)(u32)((((*(u32 *)0x800000F8>>2)/125000)*65)/8));
  }
- if((status&0x18000000U)==0x18000000U) {
-  u32 count=fn_802BC680()+1;
-  u32 mask=(Si_80435820[1]>>16)&0x3FF;
-  u32 *counts=(u32 *)(packet+0x1B0);
-  u32 *types=Type_80435838;
-  u32 *regs=(u32 *)0xCD006400;
-  u32 *rec=(u32 *)(packet+0x180);
-  u32 *flag=(u32 *)(packet+0x1A0);
-  for(i=0;i<4;i++) {
-   u32 irq;
-   s32 level;
-   s32 got;
-   level=OSDisableInterrupts();
-   irq=(*(volatile u32 *)0xCD006438)>>((3-i)*8);
-   if((irq&8)&&!(*types&0x80)) *types=8;
-   OSRestoreInterrupts(level);
-   got=0;
-   if(irq&0x20) {
-    rec[0]=regs[1];
-    rec[1]=regs[2];
-    *flag=1;
-    got=1;
-   }
-   if(got) *counts=count;
-   types++;
-   regs+=3;
-   rec+=2;
-   flag++;
-   counts++;
+ if((reg&0x18000000U)==0x18000000U) {
+  s32 i;
+  u32 vcount;
+  u32 x;
+  u32 *counts=(u32 *)((u8 *)Packet_804F72E0+0x1B0);
+  void (**cbs)(s32,s32);
+  vcount=fn_802BC680()+1;
+  x=(Si_80435820[1]>>16)&0x3FF;
+  for(i=0;i<4;++i) {
+   if(SIGetResponseRaw(i)) counts[i]=vcount;
   }
-  counts=(u32 *)(packet+0x1B0);
-  if((Si_80435820[1]&(0x80000000U>>24))&&(counts[0]==0||(mask>>1)+counts[0]<count)) return;
-  if((Si_80435820[1]&(0x80000000U>>25))&&(counts[1]==0||(mask>>1)+counts[1]<count)) return;
-  if((Si_80435820[1]&(0x80000000U>>26))&&(counts[2]==0||(mask>>1)+counts[2]<count)) return;
-  if((Si_80435820[1]&(0x80000000U>>27))&&(counts[3]==0||(mask>>1)+counts[3]<count)) return;
-  counts[0]=0;counts[1]=0;counts[2]=0;counts[3]=0;
-  {
-   void (**cbs)(s32,s32)=(void (**)(s32,s32))(packet+0x1C0);
-   for(i=0;i<4;i++) if(cbs[i]) cbs[i](arg0,arg1);
+  for(i=0;i<4;++i) {
+   if((Si_80435820[1]&(0x80000000U>>(24+i))) && (counts[i]==0 || counts[i]+(x>>1)<vcount)) return;
   }
+  for(i=0;i<4;++i) counts[i]=0;
+  cbs=(void (**)(s32,s32))((u8 *)Packet_804F72E0+0x1C0);
+  for(i=0;i<4;++i) if(cbs[i]) cbs[i](arg0,arg1);
  }
 }
 
