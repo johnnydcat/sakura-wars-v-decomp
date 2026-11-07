@@ -13457,7 +13457,7 @@ base=ConfBuf_804EF2E0;
 if(arg1>=lbl_80570814) goto missing;
 if(ItemIDOffsetTblOffset_80570818==0) goto missing;
 table=(u16 *)(base+ItemIDOffsetTblOffset_80570818);
-offset=table[-arg1];
+offset=*(u16 *)((u32)table + (-arg1 * 2));
 if(offset==0) goto missing;
 result=fn_80357C40(base+M2C_FIELD(base,u16 *,offset),buf);
 goto done;
@@ -13471,6 +13471,11 @@ OSRestoreInterrupts(level);
 return found;
 }
 #pragma pop
+
+static inline u16 SCGetItemOffset(u8 *base, u32 tableOffset, s32 item) {
+    u16 *table = (u16 *)(base + tableOffset);
+    return table[-item];
+}
 
 s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     M2C_UNK OSDisableInterrupts(void);
