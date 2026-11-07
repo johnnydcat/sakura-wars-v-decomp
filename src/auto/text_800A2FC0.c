@@ -675,6 +675,16 @@ struct DelObj10 {
     u8 pad[0x10];
     virtual ~DelObj10();
 };
+struct VObj4_800EEAD8 {
+    u8 pad[4];
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void SetVisible(s32, s32);
+    virtual void v04();
+    virtual void v05();
+    virtual void Play(s32);
+};
 struct VObj10 {
     u8 pad[0x10];
     virtual void v00();
@@ -12056,6 +12066,7 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
     return 1;
 }
 
+#pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
