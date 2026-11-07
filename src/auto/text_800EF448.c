@@ -41085,7 +41085,7 @@ extern "C" void fn_8013D7E0(void *arg0) {
 #pragma cplusplus reset
 void fn_8013D8CC(void *arg0) {
     M2C_UNK fn_801866F0(void *, s32);
-    M2C_UNK fn_80143794();
+    M2C_UNK fn_80143794(s32, void *, s32, s32, s32);
     extern M2C_UNK lbl_8056FF88;
     s32 var_r3;
     s32 temp_r3;
