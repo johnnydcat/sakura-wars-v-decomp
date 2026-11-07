@@ -561,10 +561,11 @@ void fn_80216268(u8 *d, u64 x) {
 #pragma dont_inline off
 void fn_80216344(decimal *arg0,decimal *arg1,decimal *arg2) {
 decimal *out=arg0; decimal *a=arg1; decimal *b=arg2;
-u8 buffer[72]; u32 carry=0; s32 k=a->sig.length+b->sig.length-1;
+u32 carry; u8 buffer[72]; s32 k=a->sig.length+b->sig.length-1;
 u8 *p=buffer+(k+1); u8 *q; u8 *end=p;
 s32 j,i,n; u8 *pa,*pb; s32 len;
-M2C_FIELD(arg0,u8 *,0)=0;
+carry=0;
+out->sign=0;
 while(k>0) {
 j=b->sig.length-1;
 i=k-j-1;
@@ -816,6 +817,7 @@ void fn_80216BB8(decimal *out, const decimal *a, const decimal *b) {
  while(p>start){if(*--p!=0)break;}
  out->sig.length=p-start+1;
 }
+#pragma opt_common_subs off
 void fn_80217094(decimal *dst, f64 x) {
     decimal a;
     decimal b;
@@ -852,7 +854,7 @@ void fn_80217094(decimal *dst, f64 x) {
     fn_80216344(d, &a, &b);
     d->sign = sign;
 }
-
+#pragma opt_common_subs reset
 void fn_802171F8(const decform *f, f64 x, decimal *d) {
  s16 digits = f->digits;
  int i;
@@ -962,8 +964,9 @@ s32 __flush_buffer(MslFile *file, u32 *bytes_flushed) {
     return 0;
 }
 
+#pragma use_lmw_stmw on
 #pragma dont_inline on
-u32 __fwrite(const u8 *arg0, u32 arg1, u32 arg2, MslFile *file) {
+u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
     s32 fwide(void *, s32);
     M2C_UNK memcpy();
     void *__memrchr(const void *, s32, u32);
@@ -976,15 +979,17 @@ u32 __fwrite(const u8 *arg0, u32 arg1, u32 arg2, MslFile *file) {
     u32 written;
     u32 bytes;
     u32 n;
+    const u8 *arg0=data;
     const u8 *line;
     u8 *saved_buffer;
     u32 saved_size;
     s32 ioresult;
 
+
     if (fwide(file, 0) == 0) {
         fwide(file, -1);
     }
-    total = arg2 * arg1;
+    total = arg1 * arg2;
     if (total == 0 || file->error != 0 || file->file_kind == 0) {
         return 0;
     }
@@ -993,10 +998,8 @@ u32 __fwrite(const u8 *arg0, u32 arg1, u32 arg2, MslFile *file) {
     }
     always_buffer = 1;
     ioresult = 0;
-    if (file->binary_io) {
-        if (file->buffer_mode == 2) {
-            ioresult = 1;
-        }
+    if (!file->binary_io || file->buffer_mode == 2) {
+        ioresult = 1;
     }
     if (ioresult == 0) {
         if (file->buffer_mode != 1) {
@@ -1032,21 +1035,22 @@ u32 __fwrite(const u8 *arg0, u32 arg1, u32 arg2, MslFile *file) {
                 if (file->buffer_mode == 1 && n != 0) {
                     line = __memrchr(arg0, '\n', n);
                     if (line != 0) {
-                        bytes = line + 1 - arg0;
+                        n = line + 1 - arg0;
+                        bytes = n;
                     }
                 }
                 if (bytes != 0) {
                     memcpy(file->buffer_ptr, arg0, bytes);
                     arg0 += bytes;
-                    file->buffer_ptr += bytes;
                     total -= bytes;
+                    file->buffer_ptr += bytes;
                     file->buffer_len -= bytes;
                 }
                 if (file->buffer_len == 0 || line != 0 || file->buffer_mode == 0) {
                     if (__flush_buffer(file, 0) != 0) {
                         file->error = 1;
-                        total = 0;
                         file->buffer_len = 0;
+                        total = 0;
                         break;
                     }
                 }
@@ -1077,7 +1081,7 @@ u32 __fwrite(const u8 *arg0, u32 arg1, u32 arg2, MslFile *file) {
 #pragma dont_inline reset
     return written / arg1;
 }
-
+#pragma use_lmw_stmw reset
 s32 fn_80217ED0(MslFile *file) {
     void fn_8000D744(void *);
     s32 fn_80217F8C(MslFile *);
@@ -1357,24 +1361,21 @@ M2C_UNK fn_8021864C(void *arg0, void *arg1, s32 arg2) {
 }
 #pragma pop
 
+#pragma opt_common_subs off
 void fn_80218698(void *dst, const void *src, u32 n) {
     u8 *d2;
     u8 *cpd;
     u32 *lpd;
-    u32 i;
-    u32 count;
+    s32 i;
     const u8 *s2;
     const u8 *cps;
     const u32 *lps;
-
     cps = (const u8 *) src - 1;
     cpd = (u8 *) dst - 1;
     i = -(u32) dst & 3;
     if (i != 0) {
         n -= i;
-        do {
-            *++cpd = *++cps;
-        } while (--i != 0);
+        do { *++cpd = *++cps; } while (--i != 0);
     }
     lps = (const u32 *) (cps - 3);
     lpd = (u32 *) (cpd - 3);
@@ -1391,22 +1392,18 @@ void fn_80218698(void *dst, const void *src, u32 n) {
             *(lpd += 8) = *(lps += 8);
         } while (--i != 0);
     }
-    count = (n & 31) >> 2;
-    if (count != 0) {
-        do {
-            *++lpd = *++lps;
-        } while (--count != 0);
+    i = (n & 31) >> 2;
+    if (i != 0) {
+        do { *++lpd = *++lps; } while (--i != 0);
     }
     n &= 3;
     s2 = (const u8 *) lps + 3;
     d2 = (u8 *) lpd + 3;
     if (n != 0) {
-        do {
-            *++d2 = *++s2;
-        } while (--n != 0);
+        do { *++d2 = *++s2; } while (--n != 0);
     }
 }
-
+#pragma opt_common_subs reset
 void fn_80218754(void *dst, const void *src, u32 n) {
     u8 *d = (u8 *) dst + n;
     const u8 *s = (const u8 *) src + n;
@@ -1504,7 +1501,7 @@ void fn_802188BC(void *dst, const void *src, u32 n) {
     u32 count;
     u32 v1;
     u32 v2;
-    const u8 *s;
+    register const u8 *s;
     s32 src_offset;
     s32 left_shift;
     s32 right_shift;
@@ -2163,7 +2160,8 @@ char *float2str(f64 value, char *buff, print_format format) {
                 *--p = '0';
             }
         }
-        for (n = dec.sig.length, q = dec.sig.text + dec.sig.length; --n;) {
+        q = dec.sig.text + dec.sig.length;
+        for (n = dec.sig.length; --n;) {
             *--p = *--q;
         }
         if (format.precision || format.alternate_form) {
@@ -2853,7 +2851,7 @@ else value=fn_8021DAA8(base,spec.field_width,reader,context,&scanned,&negative,&
 if(!scanned){if(!secure)goto done;unsigned64=0;failed=1;value=0;}
 else{
 chars+=scanned;
-if(negative){if(spec.argument_options==7)unsigned64=-unsigned64;if(spec.argument_options!=7)value=-value;}
+if(negative){if(spec.argument_options==7)unsigned64=-unsigned64;if(*(volatile u8*)&spec.argument_options!=7)value=-value;}
 }}
 if(destination){
 switch(spec.argument_options){
@@ -3301,6 +3299,8 @@ void fn_8021DA4C(s32 str) {
 }
 
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma opt_loop_invariants off
 M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *chars_scanned, s32 *negative, s32 *overflow) {
     extern u8 lbl_8040B970[72];
     s32 scan_state = 1;
@@ -3311,6 +3311,7 @@ M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *
     s32 c;
     s32 outside;
     s32 flag;
+    s32 upper;
 #define ReadProc ((s32 (*)(void *, s32, s32))proc)
 
     *overflow = 0;
@@ -3385,12 +3386,23 @@ M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *
                 if ((u32)c <= 255) outside = 0;
                 if (outside) flag = 0;
                 else flag = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u16 **, 8)[c] & 1;
-                if (!flag || ((u32)c > 255 ? c : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c]) - '7' >= base) {
+                if (!flag) goto invalid_digit;
+                {
+                    outside = 1;
+                    if ((u32)c <= 255) outside = 0;
+                    if (outside) upper = c;
+                    else upper = M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c];
+                }
+                if (upper - '7' >= base) {
+invalid_digit:
                     if (scan_state == 0x10) scan_state = 0x20;
                     else scan_state = 0x40;
                     break;
                 }
-                c = ((u32)c > 255 ? c : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c]) - '7';
+                outside = 1;
+                if ((u32)c <= 255) outside = 0;
+                c = outside ? c : M2C_FIELD(M2C_FIELD(lbl_8040B970, u8 **, 0x38), u8 **, 0xC)[c];
+                c -= '7';
             }
             if (value > value_max) *overflow = 1;
             value *= base;
@@ -3412,6 +3424,8 @@ M2C_UNK fn_8021DAA8(s32 base, s32 max_width, void *proc, s32 *ReadProcArg, s32 *
 #undef ReadProc
     return value;
 }
+#pragma opt_loop_invariants reset
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 u64 fn_8021DEBC(s32 base, s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned, s32 *negative, s32 *overflow) {
