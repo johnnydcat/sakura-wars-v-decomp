@@ -22890,81 +22890,59 @@ f32 fn_8003E13C(void *self, f32 farg0, f32 farg1) {
 #pragma opt_common_subs off
 #pragma cplusplus on
 extern "C" s32 fn_8003E18C(void *arg0, f32 t) {
-    extern const f32 lbl_80571230, lbl_80571234, lbl_80571238, lbl_80571254, lbl_80571258;
-    void *key;
+    extern const f32 lbl_80571230, lbl_80571234, lbl_80571238;
+    ColF_8003E18C color;
+    ColF_8003E18C tmpc;
     void *tbl;
-    s32 n, i;
-    f32 *a, *b;
-    f32 frac;
-    u32 raw;
-    u32 packed;
-    ColF_8003E18C *src;
-    ColF_8003E18C out;
-    ColF_8003E18C add;
+    s32 count, i;
+    void **ent;
+    f32 *prev, *next;
+    f32 f;
+    f32 cb, cg, cr, ca;
+    u32 mode;
 
-    key = M2C_FIELD(arg0, void **, 0x2C);
-    tbl = M2C_FIELD(key, void **, 0xB8);
-    n = ABDA_SWAP32(M2C_FIELD(tbl, u32 *, 0));
-    if (n == 1 || M2C_FIELD(arg0, f32 *, 0x60) < lbl_80571238) {
-        b = M2C_FIELD(*M2C_FIELD(tbl, void ***, 4), f32 **, 4);
-        SetColF_8003E18C(&out, ReadSwapF32(&b[4]), ReadSwapF32(&b[1]), ReadSwapF32(&b[2]), ReadSwapF32(&b[3]));
+    tbl = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2c), void **, 0xb8);
+    count = abda_swap32s(*(u32 *)tbl);
+    if (count == 1 || M2C_FIELD(arg0, f32 *, 0x60) < lbl_80571238) {
+        next = M2C_FIELD(*M2C_FIELD(tbl, void ***, 4), f32 **, 4);
+        SetColF_8003E18C(&color, ReadSwapF32(&next[4]), ReadSwapF32(&next[1]), ReadSwapF32(&next[2]), ReadSwapF32(&next[3]));
     } else {
-        for (i = 0; i < n - 1; i++) {
-            void **ent = (void **)((u8 *)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0xB8), u8 **, 4) + i * 4);
-            b = M2C_FIELD(ent[1], f32 **, 4);
-            a = M2C_FIELD(ent[0], f32 **, 4);
-            if (t < ReadSwapF32(&b[0])) {
-                frac = t / ReadSwapF32(&b[0]);
-                SetColF_8003E18C(&out,
-                    frac * (ReadSwapF32(&b[4]) - ReadSwapF32(&a[4])) + ReadSwapF32(&a[4]),
-                    frac * (ReadSwapF32(&b[1]) - ReadSwapF32(&a[1])) + ReadSwapF32(&a[1]),
-                    frac * (ReadSwapF32(&b[2]) - ReadSwapF32(&a[2])) + ReadSwapF32(&a[2]),
-                    frac * (ReadSwapF32(&b[3]) - ReadSwapF32(&a[3])) + ReadSwapF32(&a[3]));
+        i = 0;
+        count--;
+        while (count-- > 0) {
+            ent = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2c), void **, 0xb8), void ***, 4) + i;
+            prev = M2C_FIELD(ent[0], f32 **, 4);
+            next = M2C_FIELD(ent[1], f32 **, 4);
+            if (t < ReadSwapF32(&next[0])) {
+                f = t / ReadSwapF32(&next[0]);
+                SetColF_8003E18C(&color, f * (ReadSwapF32(&next[4]) - ReadSwapF32(&prev[4])) + ReadSwapF32(&prev[4]), f * (ReadSwapF32(&next[1]) - ReadSwapF32(&prev[1])) + ReadSwapF32(&prev[1]), f * (ReadSwapF32(&next[2]) - ReadSwapF32(&prev[2])) + ReadSwapF32(&prev[2]), f * (ReadSwapF32(&next[3]) - ReadSwapF32(&prev[3])) + ReadSwapF32(&prev[3]));
                 goto done;
             }
-            t -= ReadSwapF32(&b[0]);
+            t -= ReadSwapF32(&next[0]);
+            i++;
         }
-        SetColF_8003E18C(&out, ReadSwapF32(&b[4]), ReadSwapF32(&b[1]), ReadSwapF32(&b[2]), ReadSwapF32(&b[3]));
+        SetColF_8003E18C(&color, ReadSwapF32(&next[4]), ReadSwapF32(&next[1]), ReadSwapF32(&next[2]), ReadSwapF32(&next[3]));
     }
 done:
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x48);
-    if ((s32)SwapU32_80048E44(raw) == 2) {
-        src = M2C_FIELD(arg0, ColF_8003E18C **, 0x28);
-        packed = ((s32)(lbl_80571254 * src->r) & 0xFF) | (((s32)(lbl_80571254 * src->g) & 0xFF) << 8) |
-                 (((s32)(lbl_80571254 * src->a) << 24) | (((s32)(lbl_80571254 * src->b) & 0xFF) << 16));
-        add.a = lbl_80571258 * (f32)(packed >> 24);
-        add.b = lbl_80571258 * (f32)((packed >> 16) & 0xFF);
-        add.g = lbl_80571258 * (f32)((packed >> 8) & 0xFF);
-        add.r = lbl_80571258 * (f32)(packed & 0xFF);
-        out.a += add.a;
-        out.b += add.b;
-        out.g += add.g;
-        out.r += add.r;
-    } else if ((s32)SwapU32_80048E44(raw) == 3) {
-        src = M2C_FIELD(arg0, ColF_8003E18C **, 0x28);
-        packed = ((s32)(lbl_80571254 * src->r) & 0xFF) | (((s32)(lbl_80571254 * src->g) & 0xFF) << 8) |
-                 (((s32)(lbl_80571254 * src->a) << 24) | (((s32)(lbl_80571254 * src->b) & 0xFF) << 16));
-        add.a = lbl_80571258 * (f32)(packed >> 24);
-        add.b = lbl_80571258 * (f32)((packed >> 16) & 0xFF);
-        add.g = lbl_80571258 * (f32)((packed >> 8) & 0xFF);
-        add.r = lbl_80571258 * (f32)(packed & 0xFF);
-        out.a *= add.a;
-        out.b *= add.b;
-        out.g *= add.g;
-        out.r *= add.r;
+    mode = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2c), u32 *, 0x48);
+    if (abda_swap32s(mode) == 2) {
+        cb = color.b; cg = color.g; cr = color.r; ca = color.a;
+        CombineColorShared8003E18C(&color, &tmpc, ca, cb, cg, cr, PackColor8003E18C(M2C_FIELD(arg0, ColF_8003E18C **, 0x28)), 0);
+    } else if (abda_swap32s(mode) == 3) {
+        cb = color.b; cg = color.g; cr = color.r; ca = color.a;
+        CombineColorShared8003E18C(&color, &tmpc, ca, cb, cg, cr, PackColor8003E18C(M2C_FIELD(arg0, ColF_8003E18C **, 0x28)), 1);
     }
-    if (SwapU32_80048E44(raw) != 0) {
-        if (out.a > lbl_80571234) out.a = lbl_80571234;
-        if (out.a < lbl_80571230) out.a = lbl_80571230;
-        if (out.r > lbl_80571234) out.r = lbl_80571234;
-        if (out.r < lbl_80571230) out.r = lbl_80571230;
-        if (out.g > lbl_80571234) out.g = lbl_80571234;
-        if (out.g < lbl_80571230) out.g = lbl_80571230;
-        if (out.b > lbl_80571234) out.b = lbl_80571234;
-        if (out.b < lbl_80571230) out.b = lbl_80571230;
+    if (abda_swap32s(mode) != 0) {
+        if (color.a > lbl_80571234) color.a = lbl_80571234;
+        if (color.a < lbl_80571230) color.a = lbl_80571230;
+        if (color.r > lbl_80571234) color.r = lbl_80571234;
+        if (color.r < lbl_80571230) color.r = lbl_80571230;
+        if (color.g > lbl_80571234) color.g = lbl_80571234;
+        if (color.g < lbl_80571230) color.g = lbl_80571230;
+        if (color.b > lbl_80571234) color.b = lbl_80571234;
+        if (color.b < lbl_80571230) color.b = lbl_80571230;
     }
-    return ((s32)(lbl_80571254 * out.r) & 0xFF) | (((s32)(lbl_80571254 * out.g) & 0xFF) << 8) |
-           (((s32)(lbl_80571254 * out.a) << 24) | (((s32)(lbl_80571254 * out.b) & 0xFF) << 16));
+    return PackColor8003E18C(&color);
 }
 #pragma pop
 
