@@ -472,27 +472,19 @@ void fn_8014A244(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 1;
 }
 
+#pragma global_optimizer off
 void fn_8014A2C4(void *arg0, f32 farg0) {
-    extern void *lbl_8056FFBC;
-    s32 temp_r0;
-
-    if (M2C_FIELD(arg0, s32 *, 4) & 1) {
-        s32 var_r4 = 0;
-        {
-            s32 v = M2C_FIELD(arg0, s32 *, 0x4C);
-            if (v == 2 || v == 3) {
-                var_r4 = 1;
-            }
-        }
-        if (var_r4 == 0) {
-            temp_r0 = M2C_FIELD(lbl_8056FFBC, s32 *, 0x68);
-            if (temp_r0 != 0) {
-                M2C_FIELD(arg0, s32 *, 0x194) = temp_r0;
-                M2C_FIELD(arg0, f32 *, 0x198) = farg0;
-            }
-        }
-    }
+extern void *lbl_8056FFBC;
+s32 flag, value, result;
+if (!(M2C_FIELD(arg0,s32*,4)&1)) return;
+value=M2C_FIELD(arg0,s32*,0x4c);
+flag=0;
+if ((u32)(value-2)<=1) flag=1;
+if(flag) return;
+result=M2C_FIELD(lbl_8056FFBC,s32*,0x68);
+if(result){M2C_FIELD(arg0,s32*,0x194)=result;M2C_FIELD(arg0,f32*,0x198)=farg0;}
 }
+#pragma global_optimizer reset
 
 #pragma opt_propagation off
 void fn_8014A30C(void *arg0) {
