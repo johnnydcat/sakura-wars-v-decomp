@@ -13554,6 +13554,9 @@ return found;
 }
 #pragma pop
 
+#pragma push
+#pragma dont_inline on
+#pragma opt_propagation off
 s32 fn_803584D0(s8 *arg0, M2C_UNK arg1) {
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -13567,12 +13570,14 @@ u8 *base;
 u32 level;
 s32 found, result;
 u16 offset;
+u16 *table;
 found=0;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
 if(arg1>=lbl_80570814) goto missing;
 if(ItemIDOffsetTblOffset_80570818==0) goto missing;
-offset=((u16 *)(base+ItemIDOffsetTblOffset_80570818))[-arg1];
+table=(u16 *)(base+ItemIDOffsetTblOffset_80570818);
+offset=table[-arg1];
 if(offset==0) goto missing;
 result=fn_80357C40(base+M2C_FIELD(base,u16 *,offset),buf);
 goto done;
@@ -13585,6 +13590,7 @@ found=1;
 OSRestoreInterrupts(level);
 return found;
 }
+#pragma pop
 
 s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     M2C_UNK OSDisableInterrupts(void);
