@@ -11575,6 +11575,7 @@ M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x88),void**,0x54),s32*,0x18)|=0x8000;
 }
 
 #pragma opt_strength_reduction off
+#pragma global_optimizer off
 void fn_8019D3C4(void *arg0) {
     M2C_UNK fn_800A6B68(void *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
@@ -28850,11 +28851,11 @@ M2C_UNK fn_801BFC14(s32 arg0) {
     void *self;
     void *p;
     void *obj;
-    u32 count;
-    u8 *list;
-    u32 i;
-    void *e;
     u8 *ptr;
+    void *e;
+    u32 i;
+    u8 *list;
+    u32 count;
     s32 state;
     BOOL is0;
 
