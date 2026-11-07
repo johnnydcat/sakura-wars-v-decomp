@@ -21977,8 +21977,8 @@ M2C_FIELD(arg0,s32*,0xCF4)=0x400;M2C_FIELD(arg0,s32*,0xCF8)=0x400;M2C_FIELD(arg0
 if(!(M2C_FIELD(arg0,u32*,0xCE8)&32)){
 code2=acc>>27;if(bits>27)code2|=next>>(59-bits);
 entry2=lbl_804729F0[code2];
-bits+=entry2&255;
 M2C_FIELD(arg0,u32*,0xCE8)=(u32)entry2>>8;
+bits+=entry2&255;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry2&255);
 }
 if(M2C_FIELD(arg0,u32*,0xCE8)&16){
@@ -22001,8 +22001,8 @@ M2C_FIELD(arg0,s32*,0xCA8)=0;M2C_FIELD(arg0,s32*,0xCAC)=0;
 if(M2C_FIELD(arg0,u32*,0xCE8)&2){
 code3=acc>>23;if(bits>23)code3|=next>>(55-bits);
 entry3=lbl_804739D8[code3];
-bits+=entry3&255;
 M2C_FIELD(arg0,s32*,0xCEC)=(entry3<<16)&0xFFF00000;
+bits+=entry3&255;
 if(bits>=32){bits-=32;acc=next<<bits;next=*p++;}else acc<<=(entry3&255);
 }else M2C_FIELD(arg0,s32*,0xCEC)=0;
 M2C_FIELD(arg0,u32*,0x980)=acc;M2C_FIELD(arg0,u32*,0x984)=next;
