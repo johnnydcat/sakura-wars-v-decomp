@@ -35766,9 +35766,9 @@ s32 fn_801D082C(void *arg0) {
     }
     m->vx = m->vx * lbl_8056F538 + v.x * (lbl_805739FC - lbl_8056F538);
     m->px += m->vx;
-    m->pz += v.z;
     m->vy = m->vy * lbl_8056F538 + v.y * (lbl_805739FC - lbl_8056F538);
     m->py += m->vy;
+    m->pz += v.z;
     if (m->pz <= m->minZ) {
         m->pz = m->minZ;
     }
