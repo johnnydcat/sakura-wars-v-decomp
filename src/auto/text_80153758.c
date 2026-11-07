@@ -162,7 +162,7 @@ void fn_801539C8(void *arg0) {
     s32 v;
     s32 idx;
 
-    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || M2C_FIELD(arg0, s32 *, 0x4C) == 8) {
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || M2C_FIELD(arg0, volatile s32 *, 0x4C) == 8) {
         return;
     }
     switch (flag = 0, M2C_FIELD(arg0, s32 *, 0x4C)) {
@@ -1526,9 +1526,10 @@ if(p){delete p;M2C_FIELD(arg0,DelObj ***,0x60)[index]=0;}
 
 extern "C" s32 fn_80156D7C(void *arg0, s32 arg1) {
     extern const s32 lbl_803C01C8[5];
+    const s32 *p = lbl_803C01C8;
     s32 i;
     for (i = 0; i < 5; i++) {
-        s32 id = lbl_803C01C8[i];
+        s32 id = p[i];
         if (M2C_FIELD(arg0, s32 **, 0x60)[id] != 0 && --arg1 < 0) {
             return id;
         }
