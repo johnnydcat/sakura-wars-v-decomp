@@ -1981,13 +1981,13 @@ void fn_8015B674(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40;
         break;
     case 42:
-        if (M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, volatile u32 *, 4) & 0x40)) {
-            if (!(M2C_FIELD(arg0, volatile u32 *, 4) & 0x80)) {
+        if (M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (((u32 *)arg0)[1] & 0x40)) {
+            if (!(((u32 *)arg0)[1] & 0x80)) {
                 M2C_FIELD(arg0, s32 *, 0x4C) = 7;
             }
         }
         clearFlag10IfFree(arg0);
-        M2C_FIELD(arg0, volatile u32 *, 4) &= ~0x40;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
         break;
     case 43:
         fn_8015C3CC(arg0, arg1);
@@ -2321,6 +2321,7 @@ void fn_8015C3CC(void *arg0, s32 arg1) {
 }
 #pragma pop
 
+#pragma global_optimizer off
 void fn_8015C4A0(void *arg0) {
     s32 i;
 
@@ -2329,6 +2330,7 @@ void fn_8015C4A0(void *arg0) {
         lbl_80402718[i].flag = 1;
     }
 }
+#pragma global_optimizer reset
 
 void fn_8015C4D0(void *arg0) { void fn_8015B170(void *, s32); s32 fn_8019F284(s32,s32); extern s32 lbl_8056FFBC; s32 i; fn_8015B170(arg0,fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x19C))); for(i=5;i>0;--i) lbl_80402718[5-i].flag=0; }
 
@@ -2358,23 +2360,16 @@ void fn_8015C538(void *arg0) {
     }
 }
 
+#pragma global_optimizer on
 void fn_8015C5D8(void *arg0) {
-    void fn_80159EE8(void *, f32);
-    s32 fn_8019F284(s32, s32);
-    extern s32 lbl_8056FFBC;
-    extern f32 lbl_805730A4;
-    s32 temp_r0;
-
-    temp_r0 = M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), s32 *, 0x3F8);
-    if (temp_r0 == 5) {
-        return;
-    }
-    if (temp_r0 == 0xB) {
-        return;
-    } else {
-        fn_80159EE8(arg0, lbl_805730A4);
-    }
+void fn_80159EE8(void *, f32);
+s32 fn_8019F284(s32,s32);
+extern s32 lbl_8056FFBC;
+extern f32 lbl_805730A4;
+s32 state=M2C_FIELD(fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),s32*,0x3F8);
+switch(state) {case 5: case 11: return; default: fn_80159EE8(arg0,lbl_805730A4); }
 }
+#pragma global_optimizer reset
 
 void *fn_8015C634(void *arg0) {
     extern u8 lbl_80402D64[];
@@ -3026,11 +3021,9 @@ void fn_8015DCB0(void *arg0) {
     if (v == 7) {
         return;
     }
-    switch (v) {
-    case 0:
-    case 1:
+    if ((u32) v <= 1) {
         return;
-    default:
+    } else {
         fn_8014B7F0();
     }
 }
