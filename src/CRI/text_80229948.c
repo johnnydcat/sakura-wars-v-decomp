@@ -13984,7 +13984,7 @@ void fn_80244D04(void *arg0) {
     fn_80244ED8();
 }
 
-#pragma opt_common_subs off
+#pragma optimization_level 2
 M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
@@ -13995,7 +13995,7 @@ M2C_UNK fn_80244D08(void) {
  return state->depth++;
  }
 }
-#pragma opt_common_subs reset
+#pragma optimization_level reset
 #pragma opt_propagation reset
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
@@ -14809,7 +14809,7 @@ void fn_80247580(void) {
 }
 
 #pragma optimization_level 0
-#pragma opt_common_subs on
+#pragma peephole on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern s32 lbl_80461348[];
@@ -14819,7 +14819,7 @@ const char *version = lbl_803CE2DC;
 if (lbl_80461348[0] == 0) memset(lbl_80461350,0,0xE40);
 lbl_80461348[0]++;
 }
-#pragma opt_common_subs reset
+#pragma peephole reset
 #pragma optimization_level reset
 void fn_802475DC(void) {
     M2C_UNK fn_80247B38(s32);
@@ -16973,13 +16973,12 @@ void fn_8024B788(s32 arg0) {
     void fn_8024B7D4(void);
     void fn_8024B954(void *, void *, void *);
     extern u8 lbl_8046D908[3][0x400];
-    s32 i;
+    s32 *q = (s32 *)(lbl_8046D908[3] + 0x48);
 
-    M2C_FIELD(lbl_8046D908, s32 *, 0xC48) = arg0;
-    M2C_FIELD(lbl_8046D908, s32 *, 0xC4C) = arg0 + 0x1000;
-    M2C_FIELD(lbl_8046D908, s32 *, 0xC50) = arg0 + 0x2000;
-    i = 0;
-    fn_8024B954(lbl_8046D908[i], lbl_8046D908[i + 1], lbl_8046D908[i + 2]);
+    q[0] = arg0;
+    q[1] = arg0 + 0x1000;
+    q[2] = arg0 + 0x2000;
+    fn_8024B954(lbl_8046D908[0], lbl_8046D908[1], lbl_8046D908[2]);
     fn_8024B7D4();
 }
 #pragma pop
@@ -23186,8 +23185,11 @@ s32 fn_80257EB0(void *arg0, void *arg1) {
 s32 fn_80257F2C(void *arg0, s32 *arg1) {
 M2C_UNK fn_80257BE8();
 s32 fn_8025A390();
-if(fn_8025A390(arg0)!=0) return fn_80257BE8(0,0xFF03020D);
-*arg1=M2C_FIELD(arg0,s32*,0xC48);
+void *ctx;
+s32 *out;
+out = (ctx = arg0, arg1);
+if(fn_8025A390(ctx)!=0) return fn_80257BE8(0,0xFF03020D);
+*out=M2C_FIELD(ctx,s32*,0xC48);
 return 0;
 }
 #pragma global_optimizer reset
@@ -42407,10 +42409,6 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
  arg0[14]=(s32)base; arg0[15]=arg0[14]+0x400; arg0[16]=arg0[15]+0x400; arg0[17]=arg0[16]+0x400;
  arg0[20]=(s32)arg1; arg0[21]=arg2; arg0[22]=-1; arg0[25]=0; arg0[0]=1;
 }
-#pragma pop
-#pragma push
-#pragma always_inline on
-static inline s32 *CriDetachBC4(s32 *p) { p[0] = 0; return M2C_FIELD(p, s32 **, 0x30); }
 #pragma pop
 void fn_80287BC4(s32 *arg0) {
     void fn_80287EEC(s32 *);
