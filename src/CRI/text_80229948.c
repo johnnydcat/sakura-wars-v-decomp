@@ -5889,8 +5889,8 @@ void fn_80231BE4(s32 arg, s32 arg1) {
     s32 b;
     s32 v;
     void *obj;
-    void *r27;
     void *r28;
+    void *r27;
     void *r30;
     void *arg0 = (void *)arg;
     CriIntFloat80231BE4 ub, ua, uc;
@@ -17165,7 +17165,7 @@ s32 fn_8024C5E8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_8024C624(s32 arg0, s32 arg1, void *arg2) {
+M2C_UNK fn_8024C624(s32 arg0, s32 arg1, void *info) {
     void *fn_80282778(s32, s32, void *);
     s32 fn_80282818(void *, s32 *);
     s32 fn_80282BD4(void *, s32, s32 *);
@@ -17182,7 +17182,6 @@ M2C_UNK fn_8024C624(s32 arg0, s32 arg1, void *arg2) {
     M2C_UNK fn_8024E658(s32, ...);
     extern const char lbl_803CEA50[];
     void *temp_r3;
-    void *info;
     s32 var_r29;
     u8 var_r28;
     s32 var_r27;
@@ -17209,7 +17208,6 @@ M2C_UNK fn_8024C624(s32 arg0, s32 arg1, void *arg2) {
     s32 var_r0_6;
     s32 var_r0_7;
 
-    info = arg2;
     M2C_FIELD(info, s32 *, 0x1c) = -1;
     if (arg1 < 0x800 || arg0 == 0) return;
     var_r27 = 2;
@@ -22366,11 +22364,12 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     s32 e;
     s32 shift;
     s32 len;
+    s32 n;
     u32 v;
     u32 bit;
+    u32 buf;
     u32 w;
     u32 next;
-    u32 buf;
     s32 pos;
     u32 *p;
 
@@ -22457,7 +22456,7 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     default:
         return 0;
     }
-    arg2 = arg2 - 1;
+    n = arg2 - 1;
     do {
         v = buf >> 21;
         if (pos > 21) {
@@ -22474,12 +22473,12 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         } else {
             buf <<= 11;
         }
-        arg2 -= 33;
-    } while (arg2 > 33);
-    if ((u32)(arg2 - 1) > 32) {
+        n -= 33;
+    } while (n > 33);
+    if ((u32)(n - 1) > 32) {
         return 0;
     }
-    e = lbl_803D1428[arg2];
+    e = lbl_803D1428[n];
     len = (u8)e;
     shift = 32 - len;
     if (pos >= shift) {
@@ -27740,15 +27739,15 @@ void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80270D38(arg0, arg4, arg3);
 }
 
+s32 fn_80270350(s32, s32, s32);
+s32 fn_802704A8(s32, s32, s32);
+s32 fn_8027089C(void *, s32, s32 *);
+void fn_80270A2C(void *, s32 *, s32 *);
+s64 fn_80270B2C(s32, u32, u32);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
 static inline s32 fn_8026E334_decode(void *arg0, s32 *ofs) {
-    s32 fn_80270350(s32, s32, s32);
-    s32 fn_802704A8(s32, s32, s32);
-    s32 fn_8027089C(void *, s32, s32 *);
-    void fn_80270A2C(void *, s32 *, s32 *);
-    s64 fn_80270B2C(s32, u32, u32);
     s32 pos[7];
     s32 len;
     s32 hi;
@@ -31797,6 +31796,7 @@ s64 fn_80276C7C(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s64 *a
  s64 value, result, offset;
  s32 maximum, delta, previous, extra;
  u32 low,high;
+ s32 oldCount,newCount;
  s32 count=M2C_FIELD(arg2,s32*,0x14);
  if(M2C_FIELD(arg0,s64*,0x150)<0) {
  value=M2C_FIELD(arg3,s64*,0);
@@ -31825,10 +31825,10 @@ s64 fn_80276C7C(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s64 *a
  result=M2C_FIELD(arg1,s64*,0x10)-M2C_FIELD(arg0,s64*,0x150);
  result=result>0?result:0;
  if(arg4) {
- previous=M2C_FIELD(arg1,s32*,4);
- extra=M2C_FIELD(arg1,s32*,8);
+ oldCount=M2C_FIELD(arg1,s32*,4);
+ newCount=M2C_FIELD(arg1,s32*,8);
  M2C_FIELD(arg1,s32*,0)=0;
- M2C_FIELD(arg1,s32*,4)=extra+previous+1;
+ M2C_FIELD(arg1,s32*,4)=newCount+oldCount+1;
  M2C_FIELD(arg1,s32*,8)=0;
  }
  previous=M2C_FIELD(arg1,s32*,0);
