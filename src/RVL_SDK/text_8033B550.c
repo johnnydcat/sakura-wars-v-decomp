@@ -2943,6 +2943,7 @@ extern u8 lbl_80570664;extern u8 lbl_804E8200[];
     u8 *var_r6_2;
     u8 *var_r8;
     s32 var_r22;
+    KPadStatus40090 *current;
 
     temp_r26 = lbl_804E8200 + (arg0 * 0x578);
     var_r23 = 0;
@@ -3167,17 +3168,17 @@ extern u8 lbl_80570664;extern u8 lbl_804E8200[];
                         fn_8033DA00(temp_r26, temp_r4_4, var_r22, var_r6_4, (s32) var_r7_3, (s32) var_r8_3);
                         var_r20 = var_r22;
                         do {
-                            temp_r0_4 = M2C_FIELD(var_r27,s8*,-135);
-                            var_r27 = (KPadStatus40090*)((u8*)var_r27-0xB0);
+                            current = --var_r27;
+                            temp_r0_4 = current->fields.error;
                             M2C_FIELD(temp_r26,s8*,93) = temp_r0_4;
-                            M2C_FIELD(temp_r26,u8*,95) = (u8) M2C_FIELD(var_r27,u8*,54);
+                            M2C_FIELD(temp_r26,u8*,95) = (u8) current->fields.status;
                             if((s8) temp_r0_4==0)goto sw4_0;if((s8) temp_r0_4==-7)goto sw4_n7;goto sw4_default;{ /* switch 4; irregular */
                             sw4_0:                 /* switch 4 */
-                                fn_8033F7A0(temp_r26, var_r27);
+                                fn_8033F7A0(temp_r26, current);
                                 /* fallthrough */
                             sw4_n7:                /* switch 4 */
-                                fn_8033DE30(temp_r26, var_r27);
-                                fn_8033EFC0(temp_r26, var_r27);
+                                fn_8033DE30(temp_r26, current);
+                                fn_8033EFC0(temp_r26, current);
                                 goto sw4_end;
                             sw4_default:                /* switch 4 */
                                 if (arg4 == 0) {
@@ -3185,7 +3186,7 @@ extern u8 lbl_80570664;extern u8 lbl_804E8200[];
                                 }
                                 goto sw4_end;
                             }sw4_end:;
-                            *(KPadStatus40090*)var_r27=*(KPadStatus40090*)temp_r26;
+                            *current=*(KPadStatus40090*)temp_r26;
                             var_r20 -= 1;
                         } while (var_r20 > 0);
                     }
