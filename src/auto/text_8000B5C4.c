@@ -18,7 +18,7 @@ s32 fn_800116AC(void);
 s32 fn_8000D760(s32);
 M2C_UNK fn_802A4D90(s32);
 u8 fn_802158B4(f32);
-void *fn_80376110(s32, s32, void *);
+void *fn_80376110();
 void fn_8037638C(void);
 s32 fn_803763C0(void *);
 M2C_UNK fn_803B1594(s32, s32, u32, u32, s32, u32);
