@@ -97,6 +97,14 @@ extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
 extern const f32 lbl_80575240, lbl_80575244;
+#pragma cplusplus on
+#pragma push
+#pragma dont_inline off
+static inline const f32 &MinLine4C60(const f32 &a,const f32 &b) { return a>b?b:a; }
+static inline const f32 &MaxLine4C60(const f32 &a,const f32 &b) { return a<b?b:a; }
+#pragma pop
+#pragma cplusplus reset
+
 
 typedef struct {
     s32 v[16];
@@ -227,13 +235,14 @@ void fn_80314FD0(void *,s32,s32,s32,s32,s32,f32,f32,f32);
 void fn_80315350(void *,s32);
 extern TextureState3470 lbl_804A65C0;
 extern const f32 lbl_80575220;
+s32 changed=0;
 u8 tex[32];
 TextureState3470 state;
 f32 right,bottom;
 u16 u0,v0,u1,v1;
 u8 width,height;
 u16 tx,ty,tw,th;
-s32 changed=0;
+
 width=M2C_FIELD(arg1,u8*,5); height=M2C_FIELD(arg1,u8*,7);
 tx=M2C_FIELD(arg1,u16*,0x10); ty=M2C_FIELD(arg1,u16*,0x12);
 tw=M2C_FIELD(arg1,u16*,0xC); th=M2C_FIELD(arg1,u16*,0xE);
@@ -249,7 +258,10 @@ if(changed) {
 fn_80314D70(tex,state.image,tw,th,M2C_FIELD(arg1,u32*,8),0,0,0);
 fn_80314FD0(tex,M2C_FIELD(arg0,s32*,0x38),M2C_FIELD(arg0,s32*,0x3C),0,0,0,lbl_80575220,lbl_80575220,lbl_80575220);
 fn_80315350(tex,0);
-lbl_804A65C0=state;
+lbl_804A65C0.kind=state.kind;
+lbl_804A65C0.image=state.image;
+lbl_804A65C0.wrapS=state.wrapS;
+lbl_804A65C0.wrapT=state.wrapT;
 }
 fn_803139F0(0x80,0,4);
 *(volatile f32*)0xCC008000=x;
@@ -772,12 +784,13 @@ void fn_802B3EC0(Obj802B42E0 *arg0, void *arg1, char *fmt, void *ap) {
 }
 #pragma pop
 
-#pragma use_lmw_stmw off
+#pragma global_optimizer reset
 f32 fn_802B4040(void *arg0, s32 arg1, s32 arg2) {
  void fn_802B5230();
  extern const f32 lbl_80575244;
  Obj802B42E0 obj;
  f32 rect[4];
+ s32 i;
  void * v60t;
  s32 v5Ct;
  s32 v58t;
@@ -834,10 +847,9 @@ f32 fn_802B4040(void *arg0, s32 arg1, s32 arg2) {
  v58t = ((Obj802B42E0 *)arg0)->tail.unk58;
  v5Ct = ((Obj802B42E0 *)arg0)->tail.unk5C;
  v60t = ((Obj802B42E0 *)arg0)->tail.unk60;
- rect[0] = zero;
- rect[1] = zero;
- rect[2] = zero;
- rect[3] = zero;
+ for (i = 0; i < 4; i++) {
+  rect[i] = zero;
+ }
  obj.head.v[0] = v0;
  obj.head.v[1] = v1;
  obj.head.v[2] = v2;
@@ -868,7 +880,6 @@ f32 fn_802B4040(void *arg0, s32 arg1, s32 arg2) {
  fn_802B31E0(&obj, 0);
  return rect[2] - rect[0];
 }
-#pragma use_lmw_stmw on
 f32 fn_802B4190(Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B5230();
 extern const f32 lbl_80575244;
@@ -1299,13 +1310,13 @@ BOOL over = 0;
 const char *prev;
 Reader4C60 reader;
 u16 code;
-f32 lh;
+f64 lh;
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
 rect->l = lbl_80575244;
 rect->r = lbl_80575244;
-lh = w->lineSpace + (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0) * w->base.scaleY;
+lh = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
 rect->t = lbl_80575244 > lh ? lh : lbl_80575244;
-lh = w->lineSpace + (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0) * w->base.scaleY;
+lh = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
 rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
 prev = 0;
 reader.p = *pStr;
@@ -1372,7 +1383,7 @@ else if (op == 3) break;
 f32 cx = lbl_80575244;
 if (space) cx += w->charSpace;
 if (w->base.flag) cx += w->base.width;
-else cx += w->base.scaleX * (f32)((Font4C60 *)w->base.font)->width(code);
+else { f32 scale = w->base.scaleX; s32 width = ((Font4C60 *)w->base.font)->width(code); cx += (f32)width * scale; }
 if (useLimit && prev != 0 && x + cx > w->limit) {
 over = 1; code = '\n'; reader.p = prev;
 continue;
