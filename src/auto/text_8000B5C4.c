@@ -410,6 +410,7 @@ struct VSlot4 {
     u8 pad[4];
     virtual void v00(s32);
 };
+static inline void ReleaseChild1A3EC(VSlot4 *p) { if (p) p->v00(1); }
 struct DelObj10 {
     u8 pad[0x10];
     virtual ~DelObj10();
