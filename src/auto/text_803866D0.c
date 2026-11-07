@@ -12811,7 +12811,9 @@ u8 r=(s32)(lbl_80575C04*arg0[0]);
 u8 g=(s32)(lbl_80575C04*arg0[1]);
 u8 a=(s32)(lbl_80575C04*arg0[3]);
 u8 b=(s32)(lbl_80575C04*arg0[2]);
-return r | (g << 8) | ((a << 24) | (b << 16));
+u32 high = (a << 24) | (b << 16);
+u32 low = r | (g << 8);
+return low | high;
 }
 #pragma global_optimizer reset
 
@@ -13346,7 +13348,7 @@ s32 fn_803A19DC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 M2C_UNK fn_803A1B84(void *arg0) {
  void fn_803AABF8(void*);
  s32 zero;
@@ -18776,20 +18778,14 @@ static inline s32 fn_803ACF94_copy(void *arg0, void *data, s32 size) {
 s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     s32 fn_803ACE58();
     s32 count;
-    s32 size;
 
     if (arg1 == NULL) {
-        size = arg2;
-        if (size <= 0) {
-            return 0;
-        }
-        return fn_803ACD20(arg0, size);
+        return fn_803ACF94_alloc(arg0, arg2);
     }
     count = M2C_FIELD(arg1, s32 *, 8);
     if (count > 1) {
         M2C_FIELD(arg1, s32 *, 8) = count - 1;
-        size = M2C_FIELD(arg1, s32 *, 4);
-        return fn_803ACF94_copy(arg0, (u8 *) arg1 + 0xC, size);
+        return fn_803ACF94_copy(arg0, (u8 *) arg1 + 0xC, M2C_FIELD(arg1, s32 *, 4));
     }
     return fn_803ACE58(arg0, arg1, arg2);
 }
