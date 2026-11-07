@@ -763,6 +763,20 @@ UnpackColor8003AC5C(other,packed);
 if(multiply) SetColF_8003E18C(out,a*other->a,r*other->r,g*other->g,b*other->b);
 else SetColF_8003E18C(out,a+other->a,r+other->r,g+other->g,b+other->b);
 }
+extern const f32 lbl_80571254, lbl_80571258;
+static inline u32 PackColor8003E18C(const ColF_8003E18C *c) {
+u32 rg=(u8)(s32)(lbl_80571254*c->r);
+rg=(rg&~0xFF00)|(((s32)(lbl_80571254*c->g)<<8)&0xFF00);
+return rg|(((s32)(lbl_80571254*c->a)<<24)|(((s32)(lbl_80571254*c->b)<<16)&0xFF0000));
+}
+static inline void UnpackColor8003E18C(ColF_8003E18C *c,u32 v) {
+c->a=lbl_80571258*(f32)(v>>24);c->b=lbl_80571258*(f32)((v>>16)&255);c->g=lbl_80571258*(f32)((v>>8)&255);c->r=lbl_80571258*(f32)(v&255);
+}
+static inline void CombineColorShared8003E18C(ColF_8003E18C *out,ColF_8003E18C *other, f32 a,f32 b,f32 g,f32 r,u32 packed,s32 multiply) {
+UnpackColor8003E18C(other,packed);
+if(multiply) SetColF_8003E18C(out,a*other->a,r*other->r,g*other->g,b*other->b);
+else SetColF_8003E18C(out,a+other->a,r+other->r,g+other->g,b+other->b);
+}
 static inline f32 SwapF32_8004747C(f32 v) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
