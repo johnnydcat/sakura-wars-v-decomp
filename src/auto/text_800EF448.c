@@ -3,6 +3,7 @@
 #include "common.h"
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
+ void *objects;
  void *list;
  void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
  void *entry;
@@ -37399,7 +37400,7 @@ M2C_UNK fn_803A1240(void*,void*,void*);M2C_UNK fn_803A1100(void*,void*);void fn_
 s32 items2[100],spec2[8],items[8],spec[8];
 Vec4i_ED64 direction,position,scaled,tmp1,tmp2,tmp3;
 f32 chance,weight;
-u32 total,count,i,left,variant,index;
+u32 total,count,i,variant,left,index;
 s32 required;
 void *p;
 chance=fn_8039E128(lbl_80572D00);
