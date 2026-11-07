@@ -39657,6 +39657,20 @@ M2C_UNK fn_8013ABBC(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+extern "C" {
+u32 fn_801B2D10(void *, s32);
+void *fn_801B3700(void *, s32, s32, s32);
+M2C_UNK fn_8019C7D0(void *, u32, s32);
+M2C_UNK fn_801A5B18(void *, s32, s32, s32, s32, f32);
+void fn_801BFED8(void *, s16);
+void fn_801C16CC(void *, s32);
+M2C_UNK fn_80186504(void *, s32);
+s32 fn_801B3688(void *, s32);
+M2C_UNK fn_801C19C8(void *, s32);
+f32 fn_800B4758(s32);
+M2C_UNK fn_801CE010(void *, void *);
+M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
+}
 extern "C" void fn_8013AC4C(void *arg0) {
     (void)arg0;
 }
