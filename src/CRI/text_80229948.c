@@ -767,6 +767,13 @@ extern s32 lbl_8040C3F8;
 #pragma pop
 void fn_802308DC(void *, s32);
 #pragma function_align 4
+#pragma push
+#pragma sdata_threshold 0
+#pragma sbss_threshold 0
+static u32 s_savedInfo[9];
+static u8 s_saved28[8];
+static u8 s_saved30[0x40];
+#pragma pop
 void fn_80292FDC(void);
 typedef struct U64Pair {
     u64 a;
@@ -13984,7 +13991,8 @@ void fn_80244D04(void *arg0) {
     fn_80244ED8();
 }
 
-#pragma optimization_level 2
+#pragma global_optimizer off
+#pragma opt_propagation off
 M2C_UNK fn_80244D08(void) {
  extern HookState lbl_80460E38;
  HookState *state = &lbl_80460E38;
@@ -13995,7 +14003,8 @@ M2C_UNK fn_80244D08(void) {
  return state->depth++;
  }
 }
-#pragma optimization_level reset
+#pragma opt_propagation reset
+#pragma global_optimizer reset
 #pragma opt_propagation reset
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
