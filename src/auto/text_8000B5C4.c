@@ -31860,7 +31860,8 @@ if(lbl_80571598==M2C_FIELD(arg0,f32*,0x38))return 0;
 return 1;
 }
 #pragma global_optimizer reset
-#pragma global_optimizer off
+#pragma global_optimizer on
+#pragma opt_common_subs off
 void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 fn_80056F2C(void *);
     s32 fn_80056F8C(void *);
@@ -31931,6 +31932,7 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
     return arg0;
 }
+#pragma opt_common_subs reset
 #pragma global_optimizer reset
 void *fn_800567D4(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
@@ -35515,17 +35517,16 @@ void fn_8005F35C(void *arg0) {
         key = fn_8039DF18(*pa);
         for (j = 0; j < SwapU32_80048E44(M2C_FIELD(node, u32 *, 0)); j++) {
             f32 *k = M2C_FIELD(M2C_FIELD(node, u8 ***, 4)[j], f32 **, 4);
-            if (SwapF32p_8004747C(&k[0]) <= key) {
-                if (key <= SwapF32p_8004747C(&k[1])) {
-                    M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32p_8004747C(&k[0])) * SwapF32p_8004747C(&k[2]) + total;
-                    if (*pa < zero) {
-                        M2C_FIELD(out, f32 *, 0x30) = -M2C_FIELD(out, f32 *, 0x30);
-                    }
-                    found = 1;
-                    break;
+            if (SwapF32p_8004747C(&k[0]) <= key && key <= SwapF32p_8004747C(&k[1])) {
+                f32 *k0 = &k[0];
+                M2C_FIELD(out, f32 *, 0x30) = (key - SwapF32p_8004747C(k0)) * SwapF32p_8004747C(&k[2]) + total;
+                if (*pa < zero) {
+                    M2C_FIELD(out, f32 *, 0x30) = -M2C_FIELD(out, f32 *, 0x30);
                 }
+                found = 1;
+                break;
             }
-            total += SwapF32p_8004747C(&k[2]) * (SwapF32p_8004747C(&k[1]) - SwapF32p_8004747C(&k[0]));
+            total += (SwapF32p_8004747C(&k[1]) - SwapF32p_8004747C(&k[0])) * SwapF32p_8004747C(&k[2]);
         }
         if (!found) {
             M2C_FIELD(out, f32 *, 0x30) = zero;
