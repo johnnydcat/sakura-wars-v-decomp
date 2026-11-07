@@ -28701,6 +28701,14 @@ void fn_80049D54(void *arg0) {
 }
 
 #pragma dont_inline off
+
+void fn_80049D94(void *arg0,s32 arg1) {
+M2C_UNK fn_8039E3D0(s32,s32,void*);
+u32 flags=M2C_FIELD(arg0,u32*,0);
+if ((flags&0x40000000) || !(flags&0x10000000)) return;
+fn_8039E3D0(arg1,arg1,(char*)arg0+0x30);
+}
+
 s32 fn_80049DC0(void *arg0,s32 arg1,f32 unused) {
 f32 fn_8004A0F8(void *,s32,f32,f32);
 s32 fn_8038155C();
