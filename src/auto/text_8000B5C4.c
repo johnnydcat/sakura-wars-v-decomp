@@ -7423,7 +7423,7 @@ void fn_80016A00(void *arg0) {
         break;
     case 1:
         M2C_FIELD(arg0, s32 *, 0x48) = 2;
-        lbl_8056FD30 = lbl_8056FD38 >= 2 ? 1 : 0;
+        lbl_8056FD30 = 2 <= lbl_8056FD38;
         if (lbl_8056FD38 < 3) {
             lbl_8056FD38++;
         }
