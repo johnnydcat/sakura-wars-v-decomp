@@ -3,7 +3,7 @@
 static inline u32 PackColor8002B424(f32 scale, const f32 *c) {
     u32 rg=(u8)(s32)(scale*c[0]);
     rg=(rg&~0xFF00)|(((s32)(scale*c[1])<<8)&0xFF00);
-    return rg|((s32)(scale*c[3])<<24)|(((s32)(scale*c[2])<<16)&0xFF0000);
+    return rg|(((s32)(scale*c[3])<<24)|(((s32)(scale*c[2])<<16)&0xFF0000));
 }
 typedef struct DistanceBounds8002B424 { f32 distance; f32 bounds[4]; } DistanceBounds8002B424;
 typedef struct DistanceValue8002B424 { f32 value; } DistanceValue8002B424;
