@@ -418,11 +418,10 @@ void *fn_802A1180(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma use_lmw_stmw on
-void fn_802A1290(void *arg0) {
-M2C_UNK fn_8029CF10(void *);
-extern const f32 lbl_80575100, lbl_80575104;
-s16 *p;
+#pragma cplusplus on
+extern "C" s32 fn_8029CF10(void *);
+extern "C" const f32 lbl_80575100, lbl_80575104;
+extern "C" void fn_802A1290(void *arg0) {
 s32 i;
     M2C_FIELD(arg0,f32 *,0x8) = (f32) lbl_80575100;
     M2C_FIELD(arg0,f32 *,0xC) = (f32) lbl_80575100;
@@ -484,9 +483,8 @@ s32 i;
     M2C_FIELD(arg0,u8 *,0x9A) = 0;
     M2C_FIELD(arg0,f32 *,0xA0) = (f32) lbl_80575104;
     for(i=0;i<16;i++) M2C_FIELD(arg0,s16 *,0xA4+i*2)=-1;
-    return;
 }
-#pragma use_lmw_stmw reset
+#pragma cplusplus reset
 void fn_802A1420(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
     M2C_FIELD(arg0, s32 *, 0x20) = (s32) (arg1 + arg2);
@@ -1018,6 +1016,7 @@ extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  u32 index[2];
  s32 len1;
  s32 b;
+ char *full;
  char *path;
  s32 c;
  s32 len2;
@@ -1025,27 +1024,27 @@ extern "C" s32 fn_802A2700(s32 self,s32 arg1,s32 arg2,s32 arg3) {
  path=(char*)direct[2];
  if(path) {
  b=direct[0];
- if(*path=='/') {} else {
+ if(*path=='/') { full=path; } else {
  len1=strlen(path); len2=strlen(((VFileSys*)self)->root);
  if((u32)(len1+len2)>=256) return 0;
  fn_8021C474(buf1,((VFileSys*)self)->root,len2+1);
  fn_8021C4E4(buf1,path,len1+1);
- path=buf1;
+ full=buf1;
  }
- return ((VFileSys*)self)->openPath(arg2,arg3,path,0,b);
+ return ((VFileSys*)self)->openPath(arg2,arg3,full,0,b);
  }
  if(!fn_802A3800(((VFileSys*)self)->unk4,arg1,0,index)) return 0;
  if(!fn_802A3350(((VFileSys*)self)->unk4,index[0],&info)) return 0;
  if(!fn_802A3460(((VFileSys*)self)->unk4,index[0],index[1],entry)) return 0;
  path=info.path; b=info.unk8+entry[1]; c=entry[2];
  if(path) {
- if(*path=='/') {} else {
+ if(*path=='/') { full=path; } else {
  len1=strlen(path); len2=strlen(((VFileSys*)self)->root);
  if((u32)(len1+len2)>=256) return 0;
  fn_8021C474(buf2,((VFileSys*)self)->root,len2+1);
- fn_8021C4E4(buf2,path,len1+1); path=buf2;
+ fn_8021C4E4(buf2,path,len1+1); full=buf2;
  }
- return ((VFileSys*)self)->openPath(arg2,arg3,path,b,c);
+ return ((VFileSys*)self)->openPath(arg2,arg3,full,b,c);
  }
  return ((VFileSys*)self)->openId(arg2,arg3,b,c);
 }
