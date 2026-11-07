@@ -909,6 +909,13 @@ extern "C" s32 fn_801CC084(s32);
 extern "C" s32 fn_801CC6C0(s32);
 extern "C" s32 fn_801CC724(s32);
 extern "C" void fn_8039E270(void *, s32);
+static inline void SetNodeMtxRot(QuatA040 *n, f32 *mtx, QuatA040 *rot) {
+    QuatA040 *d;
+    fn_8039E270(&n[1], (s32)mtx);
+    M2C_FIELD(n, s32 *, 0x90) = 1;
+    d = (QuatA040 *)((u8 *)n + 0x94);
+    { f32 w, z, y, x; z = rot->z; y = rot->y; x = rot->x; w = rot->w; d->w = w; d->x = x; d->y = y; d->z = z; }
+}
 extern "C" M2C_UNK fn_8039E28C(void *);
 extern "C" M2C_UNK fn_8039E338(void *, void *, void *);
 extern "C" M2C_UNK fn_8039E3D0(void *, void *, void *);
@@ -1689,9 +1696,9 @@ void fn_801647BC(void *arg0) {
     } while (i < 2);
     {
         u8 *pp;
-        s32 done;
-        s32 v;
         s32 a, b;
+        s32 v;
+        s32 done;
         f32 t;
         pp = (u8 *) arg0 + 0x19C;
         if (fn_8014B3B8(pp)) {
@@ -1706,9 +1713,9 @@ void fn_801647BC(void *arg0) {
     }
     {
         u8 *pp;
-        s32 done;
-        s32 v;
         s32 a, b;
+        s32 v;
+        s32 done;
         f32 t;
         pp = (u8 *) arg0 + 0x1B4;
         if (fn_8014B3B8(pp)) {
@@ -2666,6 +2673,7 @@ s32 busy=0;
 if(M2C_FIELD(mgr,s32 *,4)!=0 || M2C_FIELD(mgr,s32 *,8)!=0) busy=1;
 return busy;
 }
+#pragma dont_inline off
 extern "C" void fn_80166BF0(void *arg0) {
     extern f32 lbl_805731A0;
     void *obj;
@@ -2722,15 +2730,14 @@ M2C_FIELD(arg0,u32 *,4)=flags&~1;
         break;
     case 8:
         if (fn_8014BFF0(arg0) != 0) {
-            void *parent;
-s32 busy;
-            parent = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+            s32 busy;
+            sub = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
+            obj = M2C_FIELD(sub,void **,0x8C);
             busy = 0;
-            obj = M2C_FIELD(parent,void **,0x8C);
             if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
                 busy = 1;
             }
-            if (!busy) {
+            if (busy == 0) {
                 if (fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == NULL ||
                     (M2C_FIELD(fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)), u32 *, 0x54) & 0x100000)) {
                     M2C_FIELD(obj, u32 *, 4) &= ~0x10;
@@ -2803,6 +2810,7 @@ if (held) {
         break;
     }
 }
+#pragma dont_inline reset
 
 #pragma cplusplus reset
 
