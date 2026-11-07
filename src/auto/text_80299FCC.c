@@ -1,5 +1,16 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+static inline void InitMemberA0890(void *p) {
+ extern u8 lbl_80415D10[];
+ M2C_FIELD(p,s32 *,4)=0;
+ M2C_FIELD(p,s32 *,8)=0;
+ M2C_FIELD(p,u8 *,12)=0;
+ M2C_FIELD(p,u8 **,0)=lbl_80415D10;
+ M2C_FIELD(p,s32 *,16)=0;
+ M2C_FIELD(p,s32 *,20)=0;
+ M2C_FIELD(p,s32 *,28)=0;
+ M2C_FIELD(p,s32 *,32)=0;
+}
 #pragma cplusplus off
 static inline s16 *SeqCommandRegister(void *snd, void *obj, s32 index) {
 u16 *fn_802A01D0(void*,s32);
