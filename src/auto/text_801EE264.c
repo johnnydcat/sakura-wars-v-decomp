@@ -2,6 +2,9 @@
 #include "common.h"
 
 static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
+    f32 xx = x;
+    f32 yy = y;
+    f32 zz = z;
     M2C_FIELD(p, f32 *, 4) = y;
     M2C_FIELD(p, f32 *, 0) = x;
     M2C_FIELD(p, f32 *, 8) = z;
@@ -2622,16 +2625,10 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, void **, 0x1E0) = obj;
         f29 = lbl_80574418 + fn_8039E128(lbl_8057441C);
         f30 = lbl_80574420 + fn_8039E128(lbl_8057441C);
-        M2C_FIELD(arg0, f32 *, 0x1E8) = lbl_805743FC;
-        M2C_FIELD(arg0, f32 *, 0x1E4) = f30;
-        M2C_FIELD(arg0, f32 *, 0x1EC) = f29;
-        M2C_FIELD(arg0, f32 *, 0x1F0) = lbl_805743D8;
+        SetEffectPosition((u8 *)arg0 + 0x1E4, f30, lbl_805743FC, f29, lbl_805743D8);
         f29 = lbl_80574424 + fn_8039E128(lbl_8057441C);
         f30 = lbl_80574428 + fn_8039E128(lbl_8057441C);
-        M2C_FIELD(arg0, f32 *, 0x254) = lbl_805743FC;
-        M2C_FIELD(arg0, f32 *, 0x250) = f30;
-        M2C_FIELD(arg0, f32 *, 0x258) = f29;
-        M2C_FIELD(arg0, f32 *, 0x25C) = lbl_805743D8;
+        SetEffectPosition((u8 *)arg0 + 0x250, f30, lbl_805743FC, f29, lbl_805743D8);
         ep = (u8 *)arg0;
         for (i = 0; i < 2; i++) {
             a = fn_80381544((f32) (u32) fn_8039E1C8(0x168)) - 0xB4;
@@ -2659,16 +2656,10 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, void **, 0x1E0) = obj;
         f29 = lbl_8057441C + fn_8039E128(lbl_8057442C);
         f30 = lbl_80574430 + fn_8039E128(lbl_80574434);
-        M2C_FIELD(arg0, f32 *, 0x1E8) = lbl_80574438;
-        M2C_FIELD(arg0, f32 *, 0x1E4) = f30;
-        M2C_FIELD(arg0, f32 *, 0x1EC) = f29;
-        M2C_FIELD(arg0, f32 *, 0x1F0) = lbl_805743D8;
+        SetEffectPosition((u8 *)arg0 + 0x1E4, f30, lbl_80574438, f29, lbl_805743D8);
         f29 = lbl_8057443C + fn_8039E128(lbl_8057442C);
         f30 = lbl_80574440 + fn_8039E128(lbl_80574434);
-        M2C_FIELD(arg0, f32 *, 0x254) = lbl_80574444;
-        M2C_FIELD(arg0, f32 *, 0x250) = f30;
-        M2C_FIELD(arg0, f32 *, 0x258) = f29;
-        M2C_FIELD(arg0, f32 *, 0x25C) = lbl_805743D8;
+        SetEffectPosition((u8 *)arg0 + 0x250, f30, lbl_80574444, f29, lbl_805743D8);
         f28 = lbl_80574448 + fn_8039E128(lbl_8057442C);
         f29 = lbl_805743D8;
         f30 = lbl_8057442C;
