@@ -4078,7 +4078,9 @@ if(zero) fn_801B417C(M2C_FIELD(arg0,void**,0x4C),0x29CC);
 
 #pragma cplusplus on
 #pragma exceptions on
-extern "C" void fn_801892E8(s32 arg0) { fn_801BE33C(arg0); }
+extern "C" void fn_801892E8(s32 arg0) {
+    fn_801BE33C(arg0);
+}
 #pragma exceptions reset
 #pragma cplusplus reset
 void *fn_80189314(void *arg0) {
@@ -12122,11 +12124,8 @@ extern "C" void fn_8019E1B0(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
 
-#pragma push
-#pragma cplusplus reset
-#pragma dont_inline off
 #pragma global_optimizer off
-void fn_8019E22C(void *arg0) {
+extern "C" void fn_8019E22C(void *arg0) {
 extern f32 lbl_80573508;
 extern const char lbl_803C2878[];
 extern void *lbl_8056FFC8;
@@ -12176,7 +12175,7 @@ M2C_FIELD(arg0,s32*,0x58)=0;M2C_FIELD(arg0,s32*,0x4)|=0x20000002;
 update:
 if(M2C_FIELD(arg0,s32*,0x4)&2) {
 mode=M2C_FIELD(arg0,s32*,0x60);
-Update_ClearPending_8019E22C(arg0);
+M2C_FIELD(arg0,s32*,4) = M2C_FIELD(arg0,volatile s32*,4) & ~2;
 if(mode==0)goto play;
 if(mode==1)goto show;
 goto finish;
@@ -12230,7 +12229,7 @@ if((M2C_FIELD(arg0,s32*,0x4)&8) && (M2C_FIELD(fn_80095D1C(0x1000),u32*,4)&0x40))
 fn_8019E820(arg0);M2C_FIELD(arg0,s32*,0x4)&=~8;
 }
 }
-#pragma pop
+#pragma global_optimizer reset
 
 #pragma cplusplus reset
 
@@ -19052,7 +19051,7 @@ void fn_801AB478(s32 self){
  u8 state[0x18];
  struct Quat direction,step,copy,delta,result;
  void *cam,*actor,*table,*row,*scene;
- s32 mode,active;u32 flags;
+ s32 mode,active;u32 flags;u32 w3,w2,w1,w0;
  f32 speed,rate,distance,factor,x,y,z,finalSpeed;
  M2C_FIELD(arg0,u32*,0xD4)&=~1;
  fn_801AC5E4(arg0);
@@ -19068,7 +19067,7 @@ void fn_801AB478(s32 self){
  if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)speed=lbl_805735D8;else speed=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
  fn_803A1240(&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
- fn_803A12B0(&result,&copy,distance);step.v[0]=result.v[0];step.v[1]=result.v[1];step.v[2]=result.v[2];step.v[3]=result.v[3];
+ fn_803A12B0(&result,&copy,distance);w0=M2C_FIELD(&result,volatile u32*,0);w1=M2C_FIELD(&result,volatile u32*,4);w2=M2C_FIELD(&result,volatile u32*,8);w3=M2C_FIELD(&result,volatile u32*,12);step.v[0]=w0;step.v[1]=w1;step.v[2]=w2;step.v[3]=w3;
  x=M2C_FIELD(arg0,f32*,0x4C)+M2C_FIELD(&step,f32*,0);
  y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
  z=M2C_FIELD(arg0,f32*,0x54)+M2C_FIELD(&step,f32*,8);
