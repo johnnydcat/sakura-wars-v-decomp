@@ -234,6 +234,7 @@ f32 fn_80293720(void) {
 extern const f32 lbl_80574FB0;
 struct FadeInit93760 { Fade80294480 fade; FadeInit93760() { fade.start=lbl_80574FB0; fade.end=lbl_80574FB0; fade.max=0; fade.cur=0; } };
 struct FadePair93760 { FadeInit93760 entries[2]; };
+struct FadeTriple93760 { FadeInit93760 entries[3]; };
 inline void *operator new(unsigned long, void *p) { return p; }
 extern "C" void fn_80293970(void *);
 extern "C" void *fn_80293990(void *,s32);
