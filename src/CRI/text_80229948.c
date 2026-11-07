@@ -19863,7 +19863,7 @@ u8 *g=lbl_8046E730;
 s32 valid,w,h;
 if(arg0) {s32 handle=fn_80253198(arg0); M2C_FIELD(g,void**,0x350C)=arg0;M2C_FIELD(g,s32*,0x3510)=handle;}
 else {arg0=0; M2C_FIELD(g,void**,0x350C)=0;M2C_FIELD(g,s32*,0x3510)=0;}
-if(arg1) {s32 n=M2C_FIELD(g,s32*,0x3514); *(s32 *)((u32)(g+0x3518) | (n*4))=arg1; if(n<15) M2C_FIELD(g,s32*,0x3514)=n+1;}
+if(arg1) {s32 n=M2C_FIELD(g,s32*,0x3514); ((s32 *)(g+0x3518))[n]=arg1; if(n<15) M2C_FIELD(g,s32*,0x3514)=n+1;}
 switch(arg1) {
 case -3: case -2: sprintf((char*)g+0x3558,(char*)lbl_803CFFB0+0xE0,arg1);break;
 case (s32)0xFF000431: case (s32)0xFF000F5B: sprintf((char*)g+0x3558,(char*)lbl_803CFFB0+0xF1,arg1,fn_802728C4());break;
