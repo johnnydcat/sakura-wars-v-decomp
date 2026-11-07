@@ -28718,6 +28718,22 @@ void fn_801BE0F0(void *arg0, s32 arg1) {
  }
 }
 
+void fn_801BE14C(void *arg0, s32 arg1, f32 farg0) {
+ void fn_801A0F9C(s32, s32, f32);
+ extern void *lbl_8056FF88;
+ void *base;
+ s32 first;
+ s32 second;
+ s32 value = M2C_FIELD((s8 *)M2C_FIELD(arg0, void **, 0x238) + arg1 * 0xC, s32 *, 0x3B0);
+ if (value < 0) return;
+ base = lbl_8056FF88;
+ if (base != NULL) first = M2C_FIELD(base, s32 *, 0x9C); else first = 0;
+ if (first != 0) {
+ if (base != NULL) second = M2C_FIELD(*(void * volatile *)&lbl_8056FF88, s32 *, 0x9C); else second = 0;
+ fn_801A0F9C(M2C_FIELD(second, s32 *, 0x4C), value, farg0);
+ }
+}
+
 M2C_UNK fn_801BE204(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     M2C_UNK fn_800177E8(void *, s32);
