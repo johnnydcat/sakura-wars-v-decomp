@@ -6854,8 +6854,8 @@ void fn_80233AB4(void *arg0) {
 
 #pragma global_optimizer on
 s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
- u32 tag,rawSize,kind,raw32;
- u16 raw16,mantissa,exponent;
+ u32 tag,rawSize,kind,raw32,frames;
+ u16 raw16,exponent,mantissa;
  s32 size;
  u8 *p,*end,*result;
  s32 haveCommon,haveSound;
@@ -6873,7 +6873,7 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  if(!haveCommon) {
  if(size<18)return 0;
  raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
- raw32=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((raw32<<24)|((raw32<<8)&0xFF0000)) | ((raw32>>24)|((raw32>>8)&0xFF00)));
+ frames=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((frames<<24)|((frames<<8)&0xFF0000)) | ((frames>>24)|((frames>>8)&0xFF00)));
  raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
  exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
  *arg1=(s32)(((mantissa>>8)&0xFF)|((mantissa<<8)&0xFF00))>>(0x400E - (((exponent>>8)&0xFF)|((exponent<<8)&0xFF00)));
@@ -8055,14 +8055,14 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     s32 b2;
     s16 x1, x2;
     s32 n;
-    s32 hist3;
     s16 sample1, sample2, state;
-    s32 hi1, hi2, lo1, lo2;
+    s32 lo1, lo2;
     s32 b1;
     u8 *p;
     s16 *outA, *outB;
     s16 *histA, *histB;
     s16 *statep;
+    s32 hist3;
 
     p = (u8 *) arg0;
     outA = (s16 *) arg2;
@@ -8095,14 +8095,12 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
             b1 = (s8)p[0];
             b2 = (s8)p[0x12];
             p++;
-            hi1 = (s8) b1 >> 4;
-            hist2 = ((arg6 * hist1 + arg7 * hist2) >> 12) + hi1 * x1;
+            hist2 = ((arg6 * hist1 + arg7 * hist2) >> 12) + (b1 >> 4) * x1;
             if ((u32)(hist2 + 0x8000) > 0xFFFF) {
                 if (hist2 < -0x8000) hist2 = -0x8000;
                 else if (hist2 > 0x7FFF) hist2 = 0x7FFF;
             }
-            hi2 = (s8) b2 >> 4;
-            hist4 = ((arg6 * hist3 + arg7 * hist4) >> 12) + hi2 * x2;
+            hist4 = ((arg6 * hist3 + arg7 * hist4) >> 12) + (b2 >> 4) * x2;
             if ((u32)(hist4 + 0x8000) > 0xFFFF) {
                 if (hist4 < -0x8000) hist4 = -0x8000;
                 else if (hist4 > 0x7FFF) hist4 = 0x7FFF;
@@ -10218,6 +10216,7 @@ result=(s32)CriRegisterNamedEntry(base,arg0,(void*)result);
 if(!result){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x46,0);}
 else {void (*set)(void(*)(void),s32)=M2C_FIELD(result,void(**)(void(*)(void),s32),4);if(set)set(fn_8023D33C,0);}
 }
+#pragma opt_propagation reset
 #pragma push
 #pragma opt_common_subs off
 void fn_8023D5C8(s32 arg0) {
@@ -35606,9 +35605,13 @@ void fn_8027EDBC(void) {
     s32 ok;
     s32 n;
     u8 *state;
+    s32 *px;
+    s32 *py;
     u8 *message;
 
     state=lbl_80477270;
+    px=&x;
+    py=&y;
     message=lbl_80415534;
     M2C_FIELD(state, s32 *, 0x19C)++;
     slots = (void **) (state + 0x1FC);
@@ -35650,8 +35653,8 @@ void fn_8027EDBC(void) {
                 obj = lbl_8047726C[0];
                 if (obj) {
                     M2C_FIELD(message, void **, 0xC) = p;
-                    M2C_FIELD(message, void **, 0x18) = &x;
-                    M2C_FIELD(message, void **, 0x24) = &y;
+                    M2C_FIELD(message, void **, 0x18) = px;
+                    M2C_FIELD(message, void **, 0x24) = py;
                     M2C_FIELD(*(void **) obj, void (**)(void *, void *), 0x24)(obj, message + 4);
                 }
             }
