@@ -1,5 +1,11 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+static inline void SetTableFields3CF4(u32 hi, u32 lo, void *dst) {
+    extern const s32 lbl_803DB968[4];
+    u64 value = ((u64)hi << 32) | lo;
+    M2C_FIELD(dst, s32 *, 0x80) = lbl_803DB968[lo & 3];
+    M2C_FIELD(dst, s32 *, 0x84) = lbl_803DB968[(value >> 2) & 3];
+}
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
 u16 out;
 if (a >= 0xE0)
@@ -6723,35 +6729,37 @@ void fn_803940E4(void) {
     }
 }
 
+#pragma global_optimizer off
 void fn_803941C8(void) {
-M2C_UNK fn_80316030(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK);
-M2C_UNK fn_80316070(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK);
-M2C_UNK fn_803160B0(s32,M2C_UNK,M2C_UNK,s32,M2C_UNK,M2C_UNK);
-M2C_UNK fn_80316110(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK);
-M2C_UNK fn_80316340(s32,M2C_UNK,M2C_UNK);
-M2C_UNK fn_803164D0(s32,M2C_UNK,M2C_UNK,M2C_UNK);
-extern u8 lbl_8056DE54[156];
-extern void *lbl_8056FBA8;
-extern Color4b lbl_80570B00;
-M2C_UNK fn_80316170(M2C_UNK,Color4b *);
-Color4b sp8;
-extern s32 lbl_80570B80;
-s32 temp_r30;
-u8 *base = lbl_8056DE54;
-if(lbl_8056FBA8 != NULL) {
-base=lbl_8056DE54;
-temp_r30=fn_80393BFC(0,M2C_FIELD(base,s32 *,0x94));
-sp8=lbl_80570B00;
-fn_80316170(2,&sp8);
-fn_80316340(temp_r30,0,0);
-fn_803164D0(temp_r30,255,255,255);
-fn_80316030(temp_r30,15,4,0,15);
-fn_80316070(temp_r30,7,2,0,7);
-fn_803160B0(temp_r30,0,0,0,1,0);
-fn_80316110(temp_r30,0,0,0,1,0);
-M2C_FIELD(base,s32 *,0x94)++;
+    M2C_UNK fn_80316030(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316070(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803160B0(s32, M2C_UNK, M2C_UNK, s32, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316110(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316340(s32, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803164D0(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+    extern u8 lbl_8056DE54[156];
+    extern s32 lbl_8056FBA8;
+    extern Color4b lbl_80570B00;
+    M2C_UNK fn_80316170(M2C_UNK, Color4b *);
+    Color4b sp8;
+    u8 *base;
+    s32 temp_r30;
+
+    if (lbl_8056FBA8 != 0) {
+        base = lbl_8056DE54;
+        temp_r30 = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
+        sp8 = lbl_80570B00;
+        fn_80316170(2, &sp8);
+        fn_80316340(temp_r30, 0, 0);
+        fn_803164D0(temp_r30, 0xFF, 0xFF, 0xFF);
+        fn_80316030(temp_r30, 0xF, 4, 0, 0xF);
+        fn_80316070(temp_r30, 7, 2, 0, 7);
+        fn_803160B0(temp_r30, 0, 0, 0, 1, 0);
+        fn_80316110(temp_r30, 0, 0, 0, 1, 0);
+        M2C_FIELD(base, s32 *, 0x94) += 1;
+    }
 }
-}
+#pragma global_optimizer reset
 
 #pragma global_optimizer on
 #pragma opt_propagation off
@@ -8754,13 +8762,26 @@ void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
 }
 
 void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
-u16 sp8; u32 v; u32 b; u32 g; u32 r; u8 a; u16 out;
-sp8=arg2[arg3]; v=__lhbrx(&sp8,0);
-a=-((v>>15)&1);
-g=((v>>2)&0xF8)|3;
-r=((v>>7)&0xF8)|3;
-b=((v<<3)&0xF8)|3;
-StoreRGB5A3(arg0,arg1,g,b,r,a);
+    u16 sp8;
+    u32 v;
+    u32 b;
+    u32 g;
+    u32 r;
+    u8 a;
+    u16 out;
+
+    sp8 = arg2[arg3];
+    v = __lhbrx(&sp8, 0);
+    a = -((v >> 15) & 1);
+    g = ((v >> 2) & 0xF8) | 3;
+    r = ((v >> 7) & 0xF8) | 3;
+    b = ((v << 3) & 0xF8) | 3;
+    if (a >= 0xE0) {
+        out = ((b << 7) & 0x7C00) | ((g << 2) & 0x3E0) | (0x8000 | ((r >> 3) & 0x1F));
+    } else {
+        out = ((b << 4) & 0xF00) | (g & 0xF0) | ((r >> 4) & 0xF) | ((a << 7) & 0x7000);
+    }
+    arg0[arg1] = out;
 }
 
 void fn_803986D4(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
@@ -11333,7 +11354,7 @@ void fn_8039E2A8(s32 arg0, s32 arg1, s32 arg2) {
 #pragma scheduling off
 void fn_8039E2BC(s32 arg0, s32 arg1) {
 f32 *m=(f32*)arg0, *v=(f32*)arg1;
-f32 x,c,b,a;
+f32 a,b,c,x;
 x=v[1]; a=x*m[1]; b=x*m[5]; c=x*m[9];
 x=v[0]; a=x*m[0]+a; b=x*m[4]+b; c=x*m[8]+c;
 x=v[2]; a=x*m[2]+a; b=x*m[6]+b; c=x*m[10]+c;
