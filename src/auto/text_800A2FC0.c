@@ -247,13 +247,13 @@ static inline s32 IsLeadByte_BB44C(u8 c) { s32 r = 1; if (!IsLeadLow_BB44C(c) &&
 static inline s32 IsKana_BAA9C(u8 c) { s32 r=0; if((u8)(c+0x60)<=0x3F)r=1;return r; }
 static inline u16 ConvertKana_BAA9C(u8 c) {
  extern u8 *lbl_8056F4A8;
- u32 offset;
- u32 base;
+ s32 offset;
+ u8 *base;
  s8 hi,lo;
  if(!IsKana_BAA9C(c))return 0;
  offset=(c-0xA0)*2;
- base=(u32)lbl_8056F4A8;
- hi=*(s8*)(base+offset);lo=*(s8*)(offset+base+1);
+ base=lbl_8056F4A8;
+ hi=base[offset];lo=base[offset+1];
  return ((u16)hi<<8)|lo;
 }
 static inline s32 CharType_BB44C(u8 c) { s32 t; s32 l; if (IsHalfChar_BB44C(c)) { t = 0; } else { l = IsLeadByte_BB44C(c); t = 3; if (l) t = 1; } return t; }
