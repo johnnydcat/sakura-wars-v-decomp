@@ -6288,16 +6288,16 @@ M2C_UNK fn_80014218(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma opt_common_subs off
-M2C_UNK fn_80014264(s32 arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80014264(s32 arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (M2C_FIELD(arg0, u32 *, 0x3F8 + i * 4) == (u32)arg1) {
+        if ((u32)arg1 == M2C_FIELD(arg0, u32 *, 0x3F8 + i * 4)) {
             M2C_FIELD(arg0, u32 *, 0x3F8 + i * 4) = 0;
         }
     }
 }
-#pragma opt_common_subs reset
+#pragma cplusplus reset
 void fn_800142F0(void *arg0) {
 Unk800142F0 *self=arg0;
 s32 *p;
@@ -20460,7 +20460,7 @@ s32 fn_80034CCC(void) {
 }
 
 void fn_80034CD4(void *arg0) {
-    M2C_UNK fn_80035C10(void *, s32);
+    void fn_80035C10(void *, s32);
 
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
         return;
@@ -20478,7 +20478,7 @@ extern "C" void fn_80034CF8(void *arg0, void *arg1, f32 farg0) {
     void fn_80035500(void*,void*);
     void fn_800356D4(void*);
     void fn_8003595C(void*);
-    M2C_UNK fn_80035C10(void *, s32);
+    void fn_80035C10(void *, s32);
     M2C_UNK fn_8036B39C(s32,f32);
     M2C_UNK fn_8036B3BC(s32);
     f32 fn_8039DF18(f32);
@@ -20924,7 +20924,7 @@ done:
 #pragma global_optimizer on
 #pragma dont_inline off
 #pragma global_optimizer on
-s32 fn_80035C10(void *arg0, s32 arg1) {
+void fn_80035C10(void *arg0, s32 arg1) {
     void fn_80035290(void *);
     void fn_8003649C(void *);
     void *fn_8001FE80(void *, s32);
@@ -21067,7 +21067,7 @@ void fn_8003649C(void *arg0) {
 }
 
 void fn_80036528(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_80035C10(void *, s32);
+    void fn_80035C10(void *, s32);
 
     switch (arg1) {
     case 0:
