@@ -227,9 +227,9 @@ typedef struct UnkVec3 {
 } UnkVec3;
 
 static inline void UnkVec3_SetXYZ(UnkVec3 *v, f32 x, f32 y, f32 z) {
+    v->x = z;
     v->y = y;
     v->z = x;
-    v->x = z;
 }
 
 static inline void UnkVec3_Set(UnkVec3 *v, f32 x, f32 y, f32 z) {
