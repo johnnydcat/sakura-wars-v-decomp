@@ -315,6 +315,21 @@ s32 fn_802B0810(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     return 1;
 }
 
+s32 fn_802B09B0(void *arg0) {
+M2C_UNK fn_802A7F50(void *,void *);
+s32 fn_802A7B20();
+M2C_UNK fn_803519D0(s32);
+M2C_UNK fn_80351AB0(s32);
+void *p;
+fn_803519D0(fn_802A7B20()+0x354);
+p=arg0;
+if(arg0!=NULL) p=(char*)arg0+0xC0;
+fn_802A7F50((void*)fn_802A7B20(),p);
+M2C_FIELD(arg0,u8*,0xCD)=1;
+fn_80351AB0(fn_802A7B20()+0x354);
+return 1;
+}
+
 void fn_802B0A20(void *arg0) {
  s32 fn_802A7B20(void);
  M2C_UNK fn_803519D0(s32);
