@@ -7,7 +7,8 @@ static inline s32 LookupResource6618(void *archive, u32 tag) {
  s32 fn_800AC05C(void*);
  s32 fn_800A8C9C(s32,u32,s32);
  s32 size=fn_800AC080(M2C_FIELD(archive,void**,0x100));
- return fn_800A8C9C(fn_800AC05C(M2C_FIELD(archive,void**,0x100)),tag,size);
+ size=fn_800A8C9C(fn_800AC05C(M2C_FIELD(archive,void**,0x100)),tag,size);
+ return size;
 }
 #pragma pop
 
@@ -581,8 +582,7 @@ p=fn_8001787C(0x164);
 if(p)p=fn_80097004(p,arg0,9);
 M2C_FIELD(arg0,void**,0xA4)=p;
 spr1=fn_800A8C9C(fn_800AC05C(M2C_FIELD(arg0,void**,0x100)),0x48535052,fn_800AC080(M2C_FIELD(arg0,void**,0x100)));
-tex=fn_800AC080(M2C_FIELD(arg0,void**,0x100));
-tex=fn_800A8C9C(fn_800AC05C(M2C_FIELD(arg0,void**,0x100)),0x48544558,tex);
+tex=LookupResource6618(arg0,0x48544558);
 if(!spr1||!tex){fn_800179FC(arg0,lbl_803C92E8+0x35);goto fail;}
 p=fn_8001787C(0x3c);
 if(p)p=fn_800985C4(p,arg0,spr1,tex,lbl_803C92E8);
