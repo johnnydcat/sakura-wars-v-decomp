@@ -8859,14 +8859,16 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
     u32 count;
     u32 i;
     s32 n;
+    void (*callback)(s32, s32, s32);
 
+    callback = arg4;
     count = (u32) (arg3 * arg2) >> 1;
     p = arg1;
     i = 0;
     n = 0;
     while (i < count) {
-        arg4(arg0, n, *p & 0xF);
-        arg4(arg0, n + 1, (*p >> 4) & 0xF);
+        callback(arg0, n, *p & 0xF);
+        callback(arg0, n + 1, (*p >> 4) & 0xF);
         i++;
         p++;
         n += 2;
@@ -14490,18 +14492,10 @@ s32 fn_803A3C7C(u64 *arg0, void *arg1) {
 
 s32 fn_803A3CF4(u64 *arg0, void *arg1) {
     extern const s32 lbl_803DB968[4];
-    union {
-        u64 q;
-        u32 w[2];
-    } v;
-
-    if (arg0 == NULL || arg1 == NULL) {
-        return 0;
-    }
+    union { u64 q; u32 w[2]; } v;
+    if(arg0 == NULL || arg1 == NULL) return 0;
     v.q = SwapU64(*arg0);
-    M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.q & 3];
-    M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
-    return 1;
+    return SetTableFields3CF4(v.w[0], v.w[1], arg1);
 }
 
 s32 fn_803A3D7C(u16 *arg0, void *arg1) {
@@ -18574,7 +18568,8 @@ void fn_803ACA8C(void **arg0) {
     it.vt = lbl_80439F78;
     fn_803AD05C(&it, (s32)arg0);
     for (len = fn_803AD0C0(&it); len != 0;
-         len = fn_803AD110(&it, 1)) {
+         len = fn_803AD110
+             (&it, 1)) {
         switch (it.type) {
         case 0:
             c = it.c0;
