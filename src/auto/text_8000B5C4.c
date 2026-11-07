@@ -2780,7 +2780,8 @@ M2C_UNK fn_8000ED4C(void *arg0, ...) {
     fn_8000EDF0(0, 0, arg0, list);
 }
 
-M2C_UNK fn_8000EDF0(s32 arg0, s32 arg1, void *arg2, void *arg3) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8000EDF0(s32 arg0, s32 arg1, void *arg2, void *arg3) {
 extern const u8 *lbl_8056EC58;
 extern s32 lbl_8056EC5C;
 extern char lbl_803B3AC0[];
@@ -2796,12 +2797,13 @@ fn_8021AD08(buffer,511,lbl_803B3AC0+3,arg1);
 buffer[511]=0;
 len=strlen(buffer);
 }
-vsnprintf(buffer+len,510-len,arg2,arg3);
+vsnprintf(buffer+len,(M2C_UNK)(510-len),(const char *)arg2,arg3);
 len=strlen(buffer);
 buffer[len]='\n';
 *(char *)(len+(u32)buffer+1)=0;
 fn_8000EC04(arg0,(s32)buffer);
 }
+#pragma cplusplus off
 
 void fn_8000EEEC(s32 arg0) {
     void *fn_8001787C(s32);
