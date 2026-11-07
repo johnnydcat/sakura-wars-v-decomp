@@ -12243,12 +12243,13 @@ s32 fn_80103810(s32 self, s32 arg1, s32 arg2) {
     fn_803A11D0((f32 *) ((u8 *) &cur + 0x10), (f32 *) &cur, arg2);
     fn_801C8D28(arg1);
     M2C_FIELD(&cur, f32 *, 0x20) = M2C_FIELD(arg1, f32 *, 0x264);
-    for (i = 0; i < count; i++) {
-        if (M2C_FIELD(base, void **, 0x228 + i * 4) != (void *) arg1) {
-            fn_8039EBFC(sp8, (u8 *) M2C_FIELD(base, void **, 0x228 + i * 4) + 0xBC, 0x10);
-            obj = M2C_FIELD(base, void **, 0x228 + i * 4);
-            fn_801C8D28(obj);
-            M2C_FIELD(sp8, f32 *, 0x10) = M2C_FIELD(obj, f32 *, 0x264);
+    list = (void **) ((u8 *) base + 0x228);
+    for (i = 0; i < count; list++, i++) {
+        if (*list != (void *) arg1) {
+            fn_8039EBFC(sp8, (u8 *) *list + 0xBC, 0x10);
+            base = *list;
+            fn_801C8D28(base);
+            M2C_FIELD(sp8, f32 *, 0x10) = M2C_FIELD(base, f32 *, 0x264);
             if (fn_8037686C(sp8, &cur) != 0) {
                 fn_80174E6C(&info, -1);
                 return 1;
@@ -26957,12 +26958,12 @@ extern "C" void fn_80120950(void *arg0) {
     if (time >= 0) {
         M2C_FIELD(self, s32 *, 0xD8) = time + 1;
         fade = lbl_80572994;
-        q = self;
         i = 0;
+        q = self;
         n = 0;
         off = 0;
         c = 0xE;
-        for (; i < 5; i++, q += 4, n += 3, off += 12) {
+        for (; i < 5; q += 4, i++, n += 3, off += 12) {
             switch (i) {
             case 0:
             case 1:
@@ -28802,7 +28803,7 @@ void fn_801255DC(void *arg0) {
  M2C_UNK fn_80197B48(); M2C_UNK fn_801B41DC(s32,s32); M2C_UNK fn_801B4214(s32,s32);
  f32 fn_8039DFA8(s32);
  extern const f32 lbl_80572A70,lbl_80572A74,lbl_80572A78,lbl_80572A7C,lbl_80572A80;
- f32 angle, current, height; void *actor; u32 tmp;
+ f32 angle, current, height; void *actor;
  fn_80197B48();
  if(M2C_FIELD(arg0,s32 *,0x60)) {
  angle=(f32)M2C_FIELD(arg0,s32 *,0x64);
@@ -28819,7 +28820,7 @@ void fn_801255DC(void *arg0) {
  else M2C_FIELD(actor,f32 *,0x1A4)=height;
  if(M2C_FIELD(arg0,s32 *,0x64)>=360) M2C_FIELD(arg0,s32 *,0x64)=0;
  actor=M2C_FIELD(arg0,void **,0x4C);
- if((M2C_FIELD(actor,u32 *,0xAC)&4)!=0) {tmp=M2C_FIELD(actor,u32 *,0xAC);M2C_FIELD(actor,s32 *,0xAC)=tmp&~0x400;return;}
+ if(M2C_FIELD(actor,s32 *,0xAC)&4) {M2C_FIELD(actor,u32 *,0xAC)&=~0x400;return;}
  M2C_FIELD(actor,u32 *,0x358)&=~2;
  if(fn_801253E4(M2C_FIELD(arg0,void **,0x4C))) {
  actor=M2C_FIELD(arg0,void **,0x4C); M2C_FIELD(actor,u32 *,0xAC)|=0x400;
@@ -43050,6 +43051,7 @@ f32 fn_80381560(s32);
 void fn_8019F690(s32,void *,s32 *);
 extern const f32 lbl_80572EB8,lbl_80572EBC;
 Vec4i_ED64 copy;
+s32 d,c,b,a;
 s32 angle;
 f32 value;
 s16 result,limit;
@@ -43075,7 +43077,7 @@ limit=M2C_FIELD(arg0,const s16 *,0x7A);
 if(result>=limit) *arg2=limit-1;
 }
 } else {
-{ s32 d,c,b,a; a=((s32 *)arg3)[0]; b=((s32 *)arg3)[1]; c=((s32 *)arg3)[2]; d=((s32 *)arg3)[3]; copy.v[0]=a; copy.v[1]=b; copy.v[2]=c; copy.v[3]=d; }
+{ a=((s32 *)arg3)[0]; b=((s32 *)arg3)[1]; c=((s32 *)arg3)[2]; d=((s32 *)arg3)[3]; copy.v[0]=a; copy.v[1]=b; copy.v[2]=c; copy.v[3]=d; }
 fn_8019F690(((const s32*)arg0)[23],&copy,&angle);
 value=(lbl_80572EBC*fn_80381560(angle))/M2C_FIELD(arg0,const f32 *,0x70);
 if(value<lbl_80572EB8) {
