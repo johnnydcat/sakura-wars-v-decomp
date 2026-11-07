@@ -1703,6 +1703,37 @@ void fn_80304C60(void) {
     fn_8030B5C0(0, 0, fn_80305500);
 }
 
+static inline s32 CheckCancel4D30(u32 cmd)
+{
+ extern s32 lbl_805704B0, lbl_805704B4, lbl_80570530;
+ extern u8 lbl_804E5D20[];
+ extern void (*lbl_80570520)(s32, void *);
+ void fn_80307250(void);
+ u8 *block;
+ void (*cb)(s32, void *);
+ s32 cancelled;
+        if (lbl_805704B0 != 0) {
+            block = (u8 *)lbl_80570530;
+            lbl_805704B4 = cmd;
+            lbl_805704B0 = 0;
+            lbl_80570530 = (s32)lbl_804E5D20;
+            M2C_FIELD(block, s32 *, 0xC) = 10;
+            cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
+            if (cb) {
+                cb(-3, block);
+            }
+            if (lbl_80570520) {
+                lbl_80570520(0, block);
+            }
+            fn_80307250();
+            cancelled = 1;
+        } else {
+            cancelled = 0;
+        }
+
+ return cancelled;
+}
+
 void fn_80304D30(arg0)
 u32 arg0;
 {
@@ -1792,7 +1823,7 @@ u32 arg0;
         s32 cancelled;
         if (lbl_805704B0 != 0) {
             block = (u8 *)lbl_80570530;
-            lbl_805704B4 = cmd;
+            *(volatile s32 *)&lbl_805704B4 = cmd;
             lbl_805704B0 = 0;
             lbl_80570530 = (s32)lbl_804E5D20;
             M2C_FIELD(block, s32 *, 0xC) = 10;
@@ -2175,6 +2206,9 @@ void fn_80305A80(u32 arg0) {
 }
 
 #pragma global_optimizer on
+#pragma global_optimizer on
+#pragma opt_common_subs off
+#pragma opt_loop_invariants off
 void fn_80305C20(u32 arg0) {
 M2C_UNK OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 OSGetTick(void); s32 fn_8030C880(s32);
@@ -2197,7 +2231,7 @@ if(arg0==32){fn_80309DF0(0x1234569,(void(*)(s32,s32))fn_80304B20);return;}
 if(arg0&1){
 lbl_805704B8=0;entry=(s32*)(base+0x4c00);lbl_805704F0=entry;lbl_805704EC=0;
 if(*(s32*)0x80003198){lbl_805704EC=entry;entry[1]=*(s32*)0x80003194;*lbl_805704EC=*(s32*)0x80003198;}
-else {i=0;while(*(u32*)lbl_805704F4>(u32)i){if((u32)entry[1]==*(u32*)0x80003194)lbl_805704EC=entry;entry+=2;lbl_805704F0=entry;++i;}}
+else {for(i=0;(u32)i<*(u32*)lbl_805704F4;i++){if((u32)entry[1]==*(u32*)0x80003194)lbl_805704EC=entry;entry+=2;lbl_805704F0=entry;}}
 if(lbl_805704EC){switch((s32)lbl_80570524){case 3:{u8 *info; M2C_UNK level; s32 partition,tick,offset;
 lbl_805704B8=0;fn_8030C880(0);
 partition=*lbl_805704EC;level=OSDisableInterrupts();
@@ -2226,7 +2260,7 @@ else fn_8030A920(*lbl_805704EC,0,0,0,(s32)(base+0x100),(s32)fn_80306230);
 else{
 s32 cancelled;
 if(lbl_805704B0){u8 *block=(u8*)lbl_80570530;void(*cb)(s32,void*);
-lbl_805704B4=1;lbl_805704B0=0;lbl_80570530=(s32)(base+0x4b20);M2C_FIELD(block,s32*,0xc)=10;
+lbl_805704B0=0;lbl_805704B4=1;lbl_80570530=(s32)(base+0x4b20);M2C_FIELD(block,s32*,0xc)=10;
 cb=M2C_FIELD(block,void(**)(s32,void*),0x28);if(cb)cb(-3,block);
 if(lbl_80570520)lbl_80570520(0,block);fn_80307250();cancelled=1;
 }else cancelled=0;
@@ -2235,6 +2269,9 @@ if(!lbl_805704C8&&!lbl_805704CC){lbl_805704C8=1;OSCreateAlarm(base+0x4b80);fn_80
 }
 }else{fn_803044A0(0x27,0,0);DVDLowRequestError(fn_80304D30);}
 }
+#pragma opt_loop_invariants reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_803060A0(u32 arg0){
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
