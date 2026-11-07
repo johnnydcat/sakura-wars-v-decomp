@@ -77,6 +77,12 @@ rg=(rg&~0xFF00)|(((s32)(scale*M2C_FIELD(node,f32*,0x3C))<<8)&0xFF00);
 return rg|(((s32)(scale*M2C_FIELD(node,f32*,0x44))<<24)|(((s32)(scale*M2C_FIELD(node,f32*,0x40))<<16)&0xFF0000));
 }
 typedef struct QuadVertex8001D424 { f32 x,y,z,u,v; u32 color; } QuadVertex8001D424;
+static inline void SetQuad8002B424(QuadVertex8001D424 *v, f32 x0, f32 y0, f32 x1, f32 y1, u32 color) {
+    v[0].x=x0;v[0].y=y0;v[0].z=0.0f;v[0].u=0.0f;v[0].v=0.0f;v[0].color=color;
+    v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=0.0f;v[1].v=1.0f;v[1].color=color;
+    v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=1.0f;v[2].v=0.0f;v[2].color=color;
+    v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=1.0f;v[3].v=1.0f;v[3].color=color;
+}
 extern const f32 lbl_80571030, lbl_80571034, lbl_80571044;
 extern const f64 lbl_80571038;
 extern const f32 lbl_805710D8, lbl_805710DC, lbl_805710E0, lbl_805710F0;
@@ -17066,13 +17072,13 @@ M2C_UNK fn_8039EBA4(),fn_8039E560(),fn_8039E750(),fn_80362420(),fn_80362408();
 f32 fn_8036EBA0(),fn_8036EBA8();
     extern f32 lbl_805710A8,lbl_805710AC,lbl_805710B0,lbl_805710B4,lbl_805710B8;
     f32 matrix[12], rotation[12], screen[16], temp[4], delta[4], origin[4], view[4], color[4], translate[4];
-    f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,distance,totalDistance,falloff;
+    f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
     f32 bounds[4], measured[2], d;
     f32 quadX0,quadX1,quadY0,quadY1;
 
     s32 camera,indexOffset,colorOffset,context,alpha,saved,idx,amount;
     s16 baseAlpha,i;
-    u32 packed,raw,size;
+    u32 packed,raw,size,heightSize;
     void *data,*entry,*texture,*colors;
     f32 *c;
 
@@ -17088,7 +17094,7 @@ f32 fn_8036EBA0(),fn_8036EBA8();
     fn_8036ED9C(camera,(s32)matrix,(s32)arg0+0x94,&x,&y);
     fn_8036ECB0(camera,&cx,&cy);
     fn_8036ED10(camera,&sx,&sy);
-    radius=fn_8036EBA0(camera)*lbl_805710B0;
+    cameraWidth=fn_8036EBA0(camera);radius=cameraWidth*lbl_805710B0;
     fn_8035E844(M2C_FIELD((void*)context,s32*,0x24),origin);
     c=M2C_FIELD(arg0,f32**,0x28);
     packed=(u8)(s32)(lbl_805710B4*c[0]);
@@ -17111,7 +17117,7 @@ packed|=((s32)(lbl_805710B4*c[3])<<24) | (((s32)(lbl_805710B4*c[2])<<16)&0xFF000
       SetVec4_80031B38(delta,px-x,py-y,0.0f,1.0f);
       distance=fn_803A1194(delta)/radius;
       delta[1]=y-cy;delta[2]=0.0f;delta[0]=x-cx;delta[3]=1.0f;
-      measured[0]=fn_803A1194(delta);totalDistance=measured[0];
+      totalDistance=fn_803A1194(delta);measured[0]=totalDistance;
 entry=M2C_FIELD(arg0,void**,0xA4);
       if(SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10))>SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18))){
         bounds[0]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));bounds[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
@@ -17139,8 +17145,8 @@ entry=M2C_FIELD(arg0,void**,0xA4);
       size=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983B8((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
       width=M2C_FIELD(arg0,f32*,0xB0)*size;
       texture=M2C_FIELD(arg0,void**,0x30);idx=M2C_FIELD(arg0,s32*,0xAC);
-      size=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983C0((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
-      height=M2C_FIELD(arg0,f32*,0xB0)*size;
+      heightSize=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983C0((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
+      height=M2C_FIELD(arg0,f32*,0xB0)*heightSize;
       entry=M2C_FIELD(arg0,void**,0xA4);
       if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x30)))alpha=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x34));
       else if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28))){
