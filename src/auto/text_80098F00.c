@@ -1859,8 +1859,8 @@ void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 i;
     s32 len;
     s32 ret;
+    s32 c, b, a;
     u16 d, e;
-    s32 a, b, c;
 
     obj = (void *)self[0x2B0 / 4];
     name = M2C_FIELD(arg1, const char **, 0x14);
@@ -1878,15 +1878,15 @@ void fn_8009C45C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
         self[0x2B0 / 4] = 0;
     }
     a = M2C_FIELD(arg1, volatile s32 *, 8);
-    b = M2C_FIELD(arg1, s32 *, 0xC);
-    c = M2C_FIELD(arg1, s32 *, 0x10);
-    d = M2C_FIELD(arg1, u16 *, 2);
-    e = M2C_FIELD(arg1, u16 *, 0);
-    self[1] = a;
-    self[2] = b;
-    self[3] = c;
-    M2C_FIELD(self, u16 *, 0x2BC) = d;
-    M2C_FIELD(self, u16 *, 0x2B4) = e;
+    b = M2C_FIELD(arg1, volatile s32 *, 0xC);
+    c = M2C_FIELD(arg1, volatile s32 *, 0x10);
+    d = M2C_FIELD(arg1, volatile u16 *, 2);
+    e = M2C_FIELD(arg1, volatile u16 *, 0);
+    M2C_FIELD(self, volatile s32 *, 4) = a;
+    M2C_FIELD(self, volatile s32 *, 8) = b;
+    M2C_FIELD(self, volatile s32 *, 0xC) = c;
+    M2C_FIELD(self, volatile u16 *, 0x2BC) = d;
+    M2C_FIELD(self, volatile u16 *, 0x2B4) = e;
     self[0x29C / 4] = 0;
     self[0x2AC / 4] = 0;
     obj = (void *)self[0x2A0 / 4];
