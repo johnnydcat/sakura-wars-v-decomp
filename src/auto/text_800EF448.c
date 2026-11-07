@@ -32993,7 +32993,7 @@ extern const f32 lbl_80572BD8;
 f32 matrix[12];
 void *p31,*p30,*p29;
 s32 i;
-u32 saved;
+u64 saved;
 s32 value;
 void *ctx;
 f32 time;
@@ -33714,7 +33714,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
     s32 fn_8012FD78(void *, void *);
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
-    u32 idx;
+    register s32 idx;
     void *p1;
     void *p0;
     const Vec4 *entry;
