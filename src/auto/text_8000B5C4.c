@@ -580,10 +580,11 @@ static inline f32 ReadSwapF32(f32 *p) {
     u32 u = __lwbrx(&v, 0);
     return *(f32 *)&u;
 }
-static inline f32 RandomComponent_80059364(f32 spread, f32 range, f32 center) {
+static inline f32 RandomComponent_80059364(f32 *p, f32 range, f32 center) {
     f32 fn_8039E128(f32);
-    f32 random = fn_8039E128(range) - center;
-    return spread * random;
+    f32 spread = SwapF32p_8004747C(p);
+    spread *= fn_8039E128(range) - center;
+    return spread;
 }
 
 static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
@@ -30661,7 +30662,7 @@ extern "C" void fn_80052E50(void *arg0,void *arg1,void *unused,f32 dt) {
   s32 a=(s32)(lbl_80571508*c[3]);
   s32 b=(s32)(lbl_80571508*c[2]);
   u32 low=r;
-  low|=(g<<8)&0xFF00;
+  low=((g<<8)&0xFF00)|low;
   color=low|((a<<24)|((b<<16)&0xFF0000));
  }
  if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x5C))>=1)
