@@ -2916,7 +2916,7 @@ void fn_8015D824(void *arg0) {
  s32 v;
  u32 mask;
  u32 bits;
- u32 first,second;
+ u32 second,first;
  void *input;
  if((M2C_FIELD(self,u32*,4)&0x40000000) || M2C_FIELD(self,s32*,0x4C)==7) return;
  if(M2C_FIELD(self,s32*,0x4C)!=4) return;
@@ -2924,15 +2924,15 @@ void fn_8015D824(void *arg0) {
  else { input=lbl_8056FF40; mask=0x100000; bits=M2C_FIELD(input,u32*,0x84)&(mask+16); v=bits ? 1 : 0; }
  if(v){if(!M2C_FIELD(self,s32*,0x19C)){fn_8015E89C(self);M2C_FIELD(self,u32*,0x18)|=0x08000000;}return;}
  if(!lbl_8056FF40 || !fn_80188764())v=0;
- else { mask=0x200020; v=(M2C_FIELD(lbl_8056FF40,u32*,0x84)&mask)!=0; }
+ else { input=lbl_8056FF40; mask=0x200000; bits=M2C_FIELD(input,u32*,0x84)&(mask+32); v=bits ? 1 : 0; }
  if(v){M2C_FIELD(self,s32*,0x4C)=5;fn_801A1818(3,0,1,-1,lbl_805730D8);return;}
  if(M2C_FIELD(self,s32*,0x19C))return;
  n=0;
  if(!lbl_8056FF40 || !fn_80188764())v=0;
- else { first=M2C_FIELD(lbl_8056FF40,u32*,0x90)&8; v=((M2C_FIELD(lbl_8056FF40,u32*,0x94)&8)|first)!=0; }
+ else { input=lbl_8056FF40; second=M2C_FIELD(input,u32*,0x94)&8; first=M2C_FIELD(input,u32*,0x90)&8; v=(second|first)!=0; }
  if(v)n=1;
  if(!lbl_8056FF40 || !fn_80188764())v=0;
- else { first=M2C_FIELD(lbl_8056FF40,u32*,0x90)&4; second=M2C_FIELD(lbl_8056FF40,u32*,0x94)&4; v=(second|first)!=0; }
+ else { input=lbl_8056FF40; second=M2C_FIELD(input,u32*,0x94)&4; first=M2C_FIELD(input,u32*,0x90)&4; v=(second|first)!=0; }
  if(v)n--;
  if(n)fn_8015E938((CycleList *)self,n>0);
 }
@@ -2960,9 +2960,7 @@ extern "C" void fn_8015DA0C(void *arg0) {
  s32 state,id;
  void *data,*obj;
  s32 *list;
- if(M2C_FIELD(arg0,u32 *,4)&0x40000000) return;
- state=M2C_FIELD(arg0,s32 *,0x4C);
- switch(state) {case 7:break;default:
+ if((M2C_FIELD(arg0,u32 *,4)&0x40000000) || (state=M2C_FIELD(arg0,s32 *,0x4C))==7) return;
  switch(state) {
  case 0:
  if(!fn_801661D0(M2C_FIELD(arg0,s32 *,0x194))) break;
@@ -2994,10 +2992,7 @@ extern "C" void fn_8015DA0C(void *arg0) {
  case 5:fn_8015E774(arg0);break;
  case 6:if(fn_8014BFF0(arg0)) M2C_FIELD(arg0,s32 *,0x4C)=7;break;
  case 8:if(fn_8014BFF0(arg0)) M2C_FIELD(arg0,s32 *,0x4C)=5;break;
- default:return;
  }
-return;
-}
 }
 
 #pragma cplusplus off
