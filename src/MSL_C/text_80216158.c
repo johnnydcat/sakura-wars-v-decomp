@@ -1292,7 +1292,7 @@ u32 wcstombs(u8 *dst, u16 *src, u32 n) {
 void fn_80218698(void* dst, const void* src, unsigned long n);
 void fn_80218754(void* dst, const void* src, unsigned long n);
 void fn_802187FC(void* dst, const void* src, unsigned long n);
-void fn_802188BC(void* dst, const void* src, unsigned long n);
+void fn_802188BC();
 void* memmove(void* dst, const void* src, unsigned long n)
 {
     const unsigned char* p;
@@ -1375,16 +1375,20 @@ void fn_80218698(void *dst, const void *src, u32 n) {
     u8 *d2;
     u8 *cpd;
     u32 *lpd;
-    s32 i;
+    u32 i;
+    u32 count;
     const u8 *s2;
     const u8 *cps;
     const u32 *lps;
+
     cps = (const u8 *) src - 1;
     cpd = (u8 *) dst - 1;
     i = -(u32) dst & 3;
     if (i != 0) {
         n -= i;
-        do { *++cpd = *++cps; } while (--i != 0);
+        do {
+            *++cpd = *++cps;
+        } while (--i != 0);
     }
     lps = (const u32 *) (cps - 3);
     lpd = (u32 *) (cpd - 3);
@@ -1401,15 +1405,19 @@ void fn_80218698(void *dst, const void *src, u32 n) {
             *(lpd += 8) = *(lps += 8);
         } while (--i != 0);
     }
-    i = (n & 31) >> 2;
-    if (i != 0) {
-        do { *++lpd = *++lps; } while (--i != 0);
+    count = (n & 31) >> 2;
+    if (count != 0) {
+        do {
+            *++lpd = *++lps;
+        } while (--count != 0);
     }
     n &= 3;
     s2 = (const u8 *) lps + 3;
     d2 = (u8 *) lpd + 3;
     if (n != 0) {
-        do { *++d2 = *++s2; } while (--n != 0);
+        do {
+            *++d2 = *++s2;
+        } while (--n != 0);
     }
 }
 #pragma opt_common_subs reset
@@ -1510,14 +1518,15 @@ void fn_802188BC(void *dst, const void *src, u32 n) {
     u32 count;
     u32 v1;
     u32 v2;
-    register const u8 *s;
+    const u8 *s;
     s32 src_offset;
     s32 left_shift;
     s32 right_shift;
     u8 *d;
 
     d = (u8 *) dst + n;
-    s = (const u8 *) src + n;
+    s = (const u8 *) src;
+    s += n;
     i = (u32) d & 3;
     if (i != 0) {
         n -= i;
@@ -2797,9 +2806,9 @@ s64 signed64=0;
 u64 unsigned64;
 void *original;
 void *originalString;
-scan_format spec;
 s32 scanned,negative,overflow;
 char c;
+scan_format spec;
 s32 (*read)(void*,s32,s32)=(s32(*)(void*,s32,s32))reader;
 char formatChar;
 s32 chars,assigned,converted;
