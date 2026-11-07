@@ -660,6 +660,7 @@ typedef struct CriInfo8023 { s32 unk0, unk4, unk8, unkC, unk10, unk14; s32 unk18
 extern u8 lbl_803D27E8[];
 s32 fn_80289840(s32, s32, void *, void *);
 typedef struct CriPair { s32 a, b; } CriPair;
+typedef struct CriTriple { s32 a, b, c; } CriTriple;
 typedef struct CriHeaderState {
  u8 pad[0x349];
  u8 ready;
@@ -6854,7 +6855,7 @@ void fn_80233AB4(void *arg0) {
 #pragma global_optimizer on
 s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  u32 tag,rawSize,kind,raw32;
- u16 raw16,exponent,mantissa;
+ u16 raw16,mantissa,exponent;
  s32 size;
  u8 *p,*end,*result;
  s32 haveCommon,haveSound;
@@ -35597,20 +35598,24 @@ void fn_8027EDBC(void) {
     M2C_UNK lockB;
     M2C_UNK lockA;
     s32 (*cb)(void *, s32 *, s32 *);
+    s32 step;
     void **slots;
     s32 i;
     void *p;
     void *obj;
     s32 ok;
     s32 n;
-    s32 step;
+    u8 *state;
+    u8 *message;
 
-    M2C_FIELD(lbl_80477270, s32 *, 0x19C)++;
-    slots = (void **) (lbl_80477270 + 0x1FC);
+    state=lbl_80477270;
+    message=lbl_80415534;
+    M2C_FIELD(state, s32 *, 0x19C)++;
+    slots = (void **) (state + 0x1FC);
     for (i = 0; i < 8; i++, slots++) {
         p = *slots;
         if (fn_80272D98(p) == -1) continue;
-        step = M2C_FIELD(p, s32 *, 0x1048) * M2C_FIELD(lbl_80477270, s32 *, 0x1AC) / M2C_FIELD(p, s32 *, 0x104C);
+        step = M2C_FIELD(p, s32 *, 0x1048) * M2C_FIELD(state, s32 *, 0x1AC) / M2C_FIELD(p, s32 *, 0x104C);
         if (M2C_FIELD(p, s32 *, 0x54) != 4) ok = 0;
         else if (M2C_FIELD(p, s32 *, 0x5C) != 0) ok = 0;
         else ok = M2C_FIELD(p, s32 *, 0x980) == 0;
@@ -35644,10 +35649,10 @@ void fn_8027EDBC(void) {
                 M2C_FIELD(p, s32 *, 0x102C) = y;
                 obj = lbl_8047726C[0];
                 if (obj) {
-                    M2C_FIELD(lbl_80415534, void **, 0xC) = p;
-                    M2C_FIELD(lbl_80415534, void **, 0x18) = &x;
-                    M2C_FIELD(lbl_80415534, void **, 0x24) = &y;
-                    M2C_FIELD(*(void **) obj, void (**)(void *, void *), 0x24)(obj, lbl_80415534 + 4);
+                    M2C_FIELD(message, void **, 0xC) = p;
+                    M2C_FIELD(message, void **, 0x18) = &x;
+                    M2C_FIELD(message, void **, 0x24) = &y;
+                    M2C_FIELD(*(void **) obj, void (**)(void *, void *), 0x24)(obj, message + 4);
                 }
             }
             M2C_FIELD(p, s32 *, 0x50) = 1;
