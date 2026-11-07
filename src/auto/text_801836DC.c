@@ -239,6 +239,10 @@ static inline void *Actor_MotionResSecond(void *p, s32 id) {
     }
     return result;
 }
+static inline void Actor_SetMotionResource(void *p, void *resource, s32 flags) {
+    M2C_FIELD(p,void**,0x398)=resource;
+    M2C_FIELD(p,s32*,0x3B0)=flags;
+}
 static inline s32 Actor_ListAt(void *p, u32 n) {
     void *list = M2C_FIELD(p, void **, 0x220);
     if (M2C_FIELD(list, void **, 0x58) == NULL || M2C_FIELD(list, u32 *, 0x54) <= n) return 0;
@@ -28903,7 +28907,8 @@ ActorUpdate23(arg0);
 #pragma global_optimizer on
 #pragma dont_inline off
 #pragma opt_common_subs off
-void fn_801BF250(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_801BF250(void *arg0) {
     M2C_UNK fn_801B2D10(void *, s32);
     extern const f32 lbl_80573830, lbl_80573848, lbl_8057384C, lbl_80573850;
     void *obj;
@@ -28936,11 +28941,11 @@ void fn_801BF250(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0x4E8) = (u8 *)M2C_FIELD(arg0,void**,0x238) + 0x98;
         break;
     case 3:
-        if (((s32 (*)(void *, s32, s32, s32))M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x9C))(arg0, 1, 1, 0) != 0) {
+        if (((ActorVt*)arg0)->v37(1,1,0) != 0) {
             M2C_FIELD(arg0, s32 *, 0x3B8) = 2;
-        } else if (((s32 (*)(void *, s32, s32, s32))M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0x90))(arg0, 1, 1, 0) != 0) {
+        } else if (((ActorVt*)arg0)->v34(1,1,0) != 0) {
             M2C_FIELD(arg0, s32 *, 0x3B8) = 3;
-        } else if (((s32 (*)(void *, s32, s32, s32))M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), void **, 0xA0))(arg0, 1, 1, 0) != 0) {
+        } else if (((ActorVt*)arg0)->v38(1,1,0) != 0) {
             M2C_FIELD(arg0, s32 *, 0x3B8) = 2;
         } else {
             M2C_FIELD(arg0, s32 *, 0x3B8) = 1;
@@ -28961,8 +28966,9 @@ void fn_801BF250(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0x3A4) = lbl_80573850;
             M2C_FIELD(arg0, f32 *, 0x3A8) = lbl_8057384C;
             M2C_FIELD(arg0, f32 *, 0x3AC) = lbl_8057384C;
-            M2C_FIELD(arg0, void **, 0x398) = Actor_MotionResSecond(arg0,0x2C);
+            e = Actor_MotionResSecond(arg0,0x2C);
             M2C_FIELD(arg0, s32 *, 0x3B0) = 4;
+            M2C_FIELD(arg0, void **, 0x398) = e;
             M2C_FIELD(arg0, s32 *, 0x39C) = 0;
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0x4E8) = NULL;
         } else {
@@ -29018,10 +29024,10 @@ void fn_801BF250(void *arg0) {
         if (v & 2) M2C_FIELD(arg0, s32 *, 0x3B0) = (v & ~2) | 4;
         else if (v & 4) M2C_FIELD(arg0, s32 *, 0x3B0) = (v & ~4) | 2;
     }
-    e=M2C_FIELD(arg0,void**,0x8C);
-    if(M2C_FIELD(e,void**,4)==arg0)
+    if(M2C_FIELD(M2C_FIELD(arg0,u8**,0x8C),u32*,4)==(u32)arg0)
         M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),u32*,0x4E4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x238)+M2C_FIELD(arg0,s32*,0x3B8)*4,u32*,0x70);
 }
+#pragma cplusplus reset
 #pragma opt_common_subs reset
 #pragma dont_inline reset
 #pragma global_optimizer reset
@@ -31555,7 +31561,6 @@ extern s32 lbl_8056FF6C;
 
 void *obj;
 void *p;
-u32 n,i,j;
 s32 id;
 obj=(void*)fn_8019F284((u8*)lbl_8056FFBC+0x64,arg1);
 if(obj) {
@@ -31587,13 +31592,15 @@ q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x4E0);
 for(k=0,off=0;k<m;off+=4,k++)if(M2C_FIELD((u8*)q+off,u32*,0x354)==arg1)break;
 if(k<m){for(;k<m-1;k++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+k*4,u32*,0x354)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+k*4,u32*,0x354+4);M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x4E0)--;}}
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)--;
-p=M2C_FIELD(arg0,void**,0x48);n=M2C_FIELD(p,u32*,0x350);
-for(i=0;i<n;i++)if(obj==M2C_FIELD((u8*)p+i*4,void**,0x1C4))break;
-for(j=i;j<n;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);
+{u32 k;u32 off;void *q;u32 m,j;
+q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x350);
+for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x1C4))break;
+for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);}
 if(M2C_FIELD(obj,s32*,0x4A4)>=0){M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x1C0)--;
-p=M2C_FIELD(arg0,void**,0x48);n=M2C_FIELD(p,u32*,0x1C0);
-for(i=0;i<n;i++)if(obj==M2C_FIELD((u8*)p+i*4,void**,0x34))break;
-for(j=i;j<n;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);
+{u32 k;u32 off;void *q;u32 m,j;
+q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x1C0);
+for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x34))break;
+for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);}
 if(obj)((ActorVt*)obj)->v11();
 }}}
 #pragma opt_strength_reduction reset
