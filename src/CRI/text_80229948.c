@@ -10779,7 +10779,7 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
-    struct W { s32 a; } tmp;
+    struct W { u8 a[4]; } tmp;
     u8 *p;
 
     p = lbl_804552B8;
@@ -11295,7 +11295,7 @@ s32 lock;
 s32 version = lbl_803CD5A8[0];
 fn_80240C10(&lock);
 if(lbl_80456480[0]==0) { memset(lbl_80456488,0,0x4700); fn_8023FBB4(0,0); }
-lbl_80456480[0]++;
+++lbl_80456480[0];
 fn_80240C14(&lock);
 }
 #pragma optimization_level reset
@@ -12159,9 +12159,9 @@ return;
 }
 count=arg0[2];
 old=arg0[1];
-size=arg0[4];
 arg0[1]=arg1;
 arg0[3]=(arg1+count-1)/arg1;
+size=arg0[4];
 arg0[4]=old*size/arg1;
 arg0[5]=arg0[6]*arg1;
 }
@@ -23174,29 +23174,27 @@ void fn_80257E4C(void *arg0) {
 #pragma push
 #pragma opt_lifetimes off
 s32 fn_80257EB0(void *arg0, void *arg1) {
-    typedef struct {
-        u32 words[0x20];
-    } Block80;
-    M2C_UNK fn_80257BE8();
-    s32 fn_8025A390();
-
-    if (fn_8025A390() != 0) {
-        return fn_80257BE8(NULL, 0xFF03020C);
-    }
-    *(Block80 *) arg1 = *(Block80 *) ((u8 *) arg0 + 0xB5C);
-    return 0;
+ typedef struct { u32 words[0x20]; } Block80;
+ M2C_UNK fn_80257BE8();
+ s32 fn_8025A390();
+ Block80 *dst;
+ void *owner;
+ dst = (Block80 *)arg1;
+ owner = arg0;
+ if (fn_8025A390(owner) != 0) return fn_80257BE8(NULL, 0xFF03020C);
+ *dst = *(Block80 *)((u8 *)owner + 0xB5C);
+ return 0;
 }
 #pragma pop
+#pragma opt_common_subs off
 s32 fn_80257F2C(void *arg0, s32 *arg1) {
 M2C_UNK fn_80257BE8();
 s32 fn_8025A390();
-void *ctx;
-s32 *out;
-out = (ctx = arg0, arg1);
-if(fn_8025A390(ctx)!=0) return fn_80257BE8(0,0xFF03020D);
-*out=M2C_FIELD(ctx,s32*,0xC48);
+if(fn_8025A390(arg0)!=0) return fn_80257BE8(0,0xFF03020D);
+*arg1=M2C_FIELD(arg0,s32*,0xC48);
 return 0;
 }
+#pragma opt_common_subs reset
 #pragma global_optimizer reset
 s32 fn_80257F8C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  s32 fn_8025A390();
@@ -23215,17 +23213,19 @@ s32 fn_80257F8C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
 }
 #pragma dont_inline reset
 
+#pragma global_optimizer off
 s32 fn_80258054(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_8025A390();
     M2C_UNK fn_80257BE8();
-
-    if (fn_8025A390(arg0) != 0) {
+    void *context;
+    if (fn_8025A390(context = arg0) != 0) {
         return fn_80257BE8(0, 0xFF03020E);
     }
-    *arg2 = M2C_FIELD(arg0, s32 *, 0xC58);
-    *arg1 = M2C_FIELD(arg0, s32 *, 0xC54);
+    *arg1 = M2C_FIELD(context, s32 *, 0xC54);
+    *arg2 = M2C_FIELD(context, s32 *, 0xC58);
     return 0;
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer off
 void fn_802580C8(void) {
@@ -30970,29 +30970,29 @@ void fn_8026FF2C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 }
 
 void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
-    s32 *p;
+    Unk74 *e;
     s32 v;
 
-    p = (s32 *) ((u8 *) arg0 + (arg3 * 0x74));
     v = arg2[arg3];
-    p[0] = 2;
-    p[1] = (u32) (-v | v) >> 31;
-    p[2] = 0;
-    p[3] = 0;
-    p[0x13] = 9;
-    p[0x14] = 9;
-    p[4] = arg1[arg3];
-    p[5] = arg2[arg3];
-    p[6] = 0;
-    p[7] = 0;
-    p[8] = 0;
-    p[9] = 0;
-    p[10] = 0;
-    p[11] = 0;
-    p[12] = 0;
-    p[13] = 0;
-    p[14] = 0;
-    p[15] = 0;
+    e = (Unk74 *) arg0 + arg3;
+    M2C_FIELD(e, s32 *, 0x0) = 2;
+    M2C_FIELD(e, s32 *, 0x4) = v != 0;
+    M2C_FIELD(e, s32 *, 0x8) = 0;
+    M2C_FIELD(e, s32 *, 0xC) = 0;
+    M2C_FIELD(e, s32 *, 0x4C) = 9;
+    M2C_FIELD(e, s32 *, 0x50) = 9;
+    M2C_FIELD(e, s32 *, 0x10) = arg1[arg3];
+    M2C_FIELD(e, s32 *, 0x14) = arg2[arg3];
+    M2C_FIELD(e, s32 *, 0x18) = 0;
+    M2C_FIELD(e, s32 *, 0x1C) = 0;
+    M2C_FIELD(e, s32 *, 0x20) = 0;
+    M2C_FIELD(e, s32 *, 0x24) = 0;
+    M2C_FIELD(e, s32 *, 0x28) = 0;
+    M2C_FIELD(e, s32 *, 0x2C) = 0;
+    M2C_FIELD(e, s32 *, 0x30) = 0;
+    M2C_FIELD(e, s32 *, 0x34) = 0;
+    M2C_FIELD(e, s32 *, 0x38) = 0;
+    M2C_FIELD(e, s32 *, 0x3C) = 0;
 }
 
 #pragma push
