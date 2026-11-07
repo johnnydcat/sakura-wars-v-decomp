@@ -1,31 +1,31 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
 static inline void CopySnapshot95DB0(void *dst,const void *src) {
-u16 v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11;
-v0=M2C_FIELD(src,u16*,0);
-v1=M2C_FIELD(src,u16*,2);
-v2=M2C_FIELD(src,u16*,4);
-v3=M2C_FIELD(src,u16*,6);
-v4=M2C_FIELD(src,u16*,8);
-v5=M2C_FIELD(src,u16*,10);
-v6=M2C_FIELD(src,u16*,12);
-v7=M2C_FIELD(src,u16*,14);
-v8=M2C_FIELD(src,u16*,16);
-v9=M2C_FIELD(src,u16*,18);
-v10=M2C_FIELD(src,u16*,20);
-v11=M2C_FIELD(src,u16*,22);
-M2C_FIELD(dst,u16*,0)=v0;
-M2C_FIELD(dst,u16*,2)=v1;
-M2C_FIELD(dst,u16*,4)=v2;
-M2C_FIELD(dst,u16*,6)=v3;
-M2C_FIELD(dst,u16*,8)=v4;
-M2C_FIELD(dst,u16*,10)=v5;
-M2C_FIELD(dst,u16*,12)=v6;
-M2C_FIELD(dst,u16*,14)=v7;
-M2C_FIELD(dst,u16*,16)=v8;
-M2C_FIELD(dst,u16*,18)=v9;
-M2C_FIELD(dst,u16*,20)=v10;
-M2C_FIELD(dst,u16*,22)=v11;
+u16 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
+v0=M2C_FIELD(src,volatile u16*,0);
+v1=M2C_FIELD(src,volatile u16*,2);
+v2=M2C_FIELD(src,volatile u16*,4);
+v3=M2C_FIELD(src,volatile u16*,6);
+v4=M2C_FIELD(src,volatile u16*,8);
+v5=M2C_FIELD(src,volatile u16*,10);
+v6=M2C_FIELD(src,volatile u16*,12);
+v7=M2C_FIELD(src,volatile u16*,14);
+v8=M2C_FIELD(src,volatile u16*,16);
+v9=M2C_FIELD(src,volatile u16*,18);
+v10=M2C_FIELD(src,volatile u16*,20);
+v11=M2C_FIELD(src,volatile u16*,22);
+M2C_FIELD(dst,volatile u16*,0)=v0;
+M2C_FIELD(dst,volatile u16*,2)=v1;
+M2C_FIELD(dst,volatile u16*,4)=v2;
+M2C_FIELD(dst,volatile u16*,6)=v3;
+M2C_FIELD(dst,volatile u16*,8)=v4;
+M2C_FIELD(dst,volatile u16*,10)=v5;
+M2C_FIELD(dst,volatile u16*,12)=v6;
+M2C_FIELD(dst,volatile u16*,14)=v7;
+M2C_FIELD(dst,volatile u16*,16)=v8;
+M2C_FIELD(dst,volatile u16*,18)=v9;
+M2C_FIELD(dst,volatile u16*,20)=v10;
+M2C_FIELD(dst,volatile u16*,22)=v11;
 }
 static inline void CopyValues95DB0(void *dst,u16 v0,u16 v1,u16 v2,u16 v3,u16 v4,u16 v5,u16 v6,u16 v7,u16 v8,u16 v9,u16 v10,u16 v11) {
 M2C_FIELD(dst,u16*,0)=v0;
@@ -936,7 +936,7 @@ flag=0;
 if(M2C_FIELD(arg0,void**,0)!=NULL&&M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0x38)==1)flag=1;
 if(flag)goto copied;
 }
-CopyValues95DB0((u8*)arg0+0x1E,M2C_FIELD(arg1,u16*,0),M2C_FIELD(arg1,u16*,2),M2C_FIELD(arg1,u16*,4),M2C_FIELD(arg1,u16*,6),M2C_FIELD(arg1,u16*,8),M2C_FIELD(arg1,u16*,10),M2C_FIELD(arg1,u16*,12),M2C_FIELD(arg1,u16*,14),M2C_FIELD(arg1,u16*,16),M2C_FIELD(arg1,u16*,18),M2C_FIELD(arg1,u16*,20),M2C_FIELD(arg1,u16*,22));
+CopySnapshot95DB0((u8*)arg0+0x1E,arg1);
 M2C_FIELD(arg0,u8*,0x1C)=0;
 copied:
 ret=fn_80295BA0(arg0,arg1);
