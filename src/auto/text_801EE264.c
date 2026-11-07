@@ -14,7 +14,7 @@ typedef struct { s32 x, y, z, w; } MoveVector3848;
 extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
 extern f32 lbl_805743D8, lbl_805743FC, lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C, lbl_80574450;
-extern const f64 lbl_80574458;
+const f64 lbl_80574458 = 4503599627370496.0;
 extern f32 lbl_805743DC, lbl_805743F0, lbl_80574460, lbl_80574464, lbl_80574468, lbl_8057446C, lbl_80574470, lbl_80574474;
 static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&0xFF0000)|(x<<24)); }
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
@@ -2291,15 +2291,15 @@ extern f32 lbl_80574408;
     void *temp_r16_2;
     void *temp_r16_3;
     void *temp_r16_4;
-    s32 temp_r18;
+    void *temp_r18;
     void *temp_r24;
     void *temp_r3_2;
     void *temp_r3_3;
     void *temp_r3_4;
     s32 var_r18;
 
-    temp_r18 = (s32)fn_8000FBB0(1);
-    fn_80362BB0((void*)temp_r18);
+    temp_r18 = fn_8000FBB0(1);
+    fn_80362BB0(temp_r18);
     fn_8035E06C(M2C_FIELD(temp_r18, s32 *, 0x120), -1, 0x800);
     fn_8000FB90(2);
     fn_80362950(lbl_805709A0);
@@ -2317,7 +2317,7 @@ extern f32 lbl_80574408;
     temp_f31 = lbl_80574404;
     temp_f30 = lbl_80574400;
     temp_f20 = lbl_80574408;
-    do {
+    for (var_r18 = 0; var_r18 < 0x13; var_r18++) {
         if (fn_801E7994(M2C_FIELD(arg0, s32 *, 0x34)) != 0) {
             if ((var_r18 == (s32) M2C_FIELD(arg0, s32 *, 0x1BC)) && ((u32) M2C_FIELD(var_r19, s32 *, 0x78) <= 4U)) {
                 if ((s32) M2C_FIELD(var_r19, s32 *, 0x7C) < 0x96) {
@@ -2455,9 +2455,8 @@ state_done:
                 fn_800BA014(M2C_FIELD(temp_r24, void * *, 0x0));
             }
         }
-        var_r18 += 1;
         var_r19 = (u8 *)var_r19 + 0x10;
-    } while (var_r18 < 0x13);
+    }
     fn_80362968(lbl_805709A0);
     temp_r16_4 = fn_8000FBB0(1);
     fn_80362BB0(temp_r16_4);
