@@ -11,6 +11,14 @@ v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=u;v[1].v=t1;v[1].color=color;
 v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=u+width;v[2].v=t;v[2].color=color;
 v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=u+width;v[3].v=t1;v[3].color=color;
 }
+static inline void SetRectVertices(Vert *v, f32 *r, f32 width, f32 height) {
+f32 x0,y0,y1,x1;
+y0=r[1];x0=r[0];y1=r[3];x1=r[2];
+v[0].x=x0;v[0].y=y0;v[0].z=0.0f;v[0].u=0.0f;v[0].v=0.0f;v[0].color=-1;
+v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=0.0f;v[1].v=height;v[1].color=-1;
+v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=width;v[2].v=0.0f;v[2].color=-1;
+v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=width;v[3].v=height;v[3].color=-1;
+}
 #pragma pop
 
 void fn_800943B0(void *,s32,s32 *);
@@ -302,7 +310,7 @@ for(x=0;x<4;x++){
 f32 u=((f32)x-1.5f)*spread/256.0f;
 f32 u1=u+width;
 for(y=0;y<4;y++){
-f32 t=((f32)y-1.5f)*spread*0.00390625f;
+f32 t=((f32)y-1.5f)*spread/256.0f;
 u32 color=(fn_802158B4(255.0f/(f32)++count)<<24)|0xffffff;
 SetQuadVertices(v,(f32*)arg1,u,t,width,height,color);
 v+=4;
@@ -312,10 +320,10 @@ fn_80362420(vertices,64,4,1);
 }else{
 f32 x0,y0,y1,x1;
 y0=M2C_FIELD(arg1,f32*,4);x0=M2C_FIELD(arg1,f32*,0);y1=M2C_FIELD(arg1,f32*,12);x1=M2C_FIELD(arg1,f32*,8);
-v[0].x=x0;v[0].y=y0;v[0].z=0.0f;v[0].u=0.0f;v[0].v=0.0f;v[0].color=-1;
-v[1].x=x0;v[1].y=y1;v[1].z=0.0f;v[1].u=0.0f;v[1].v=height;v[1].color=-1;
-v[2].x=x1;v[2].y=y0;v[2].z=0.0f;v[2].u=width;v[2].v=0.0f;v[2].color=-1;
-v[3].x=x1;v[3].y=y1;v[3].z=0.0f;v[3].u=width;v[3].v=height;v[3].color=-1;
+vertices[0].x=x0;vertices[0].y=y0;vertices[0].z=0.0f;vertices[0].u=0.0f;vertices[0].v=0.0f;vertices[0].color=-1;
+vertices[1].x=x0;vertices[1].y=y1;vertices[1].z=0.0f;vertices[1].u=0.0f;vertices[1].v=height;vertices[1].color=-1;
+vertices[2].x=x1;vertices[2].y=y0;vertices[2].z=0.0f;vertices[2].u=width;vertices[2].v=0.0f;vertices[2].color=-1;
+vertices[3].x=x1;vertices[3].y=y1;vertices[3].z=0.0f;vertices[3].u=width;vertices[3].v=height;vertices[3].color=-1;
 fn_80362428(v,4,1);
 }
 fn_80363074(lbl_805709A0);
