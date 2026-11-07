@@ -1,6 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 typedef struct DistanceBounds8002B424 { f32 distance; f32 bounds[4]; } DistanceBounds8002B424;
+typedef struct DistanceValue8002B424 { f32 value; } DistanceValue8002B424;
 static inline void ScaleBounds8002B424(f32 *scale, const f32 *value, const f32 *bounds) {
     if (*value > bounds[1]) *scale *= bounds[3];
     else if (*value < bounds[0]) *scale *= bounds[2];
@@ -17079,8 +17080,8 @@ f32 fn_8036EBA0(),fn_8036EBA8();
     extern f32 lbl_805710A8,lbl_805710AC,lbl_805710B0,lbl_805710B4,lbl_805710B8;
     f32 matrix[12], rotation[12], screen[16], temp[4], delta[4], origin[4], view[4], color[4], translate[4];
     f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
-    f32 bounds[4], d;
-    register f32 measured[2];
+    DistanceBounds8002B424 range;
+    f32 d;
     f32 quadX0,quadX1,quadY0,quadY1;
 
     s32 camera,indexOffset,colorOffset,context,alpha,saved,idx,amount;
@@ -17124,30 +17125,30 @@ packed|=((s32)(lbl_805710B4*c[3])<<24) | (((s32)(lbl_805710B4*c[2])<<16)&0xFF000
       SetVec4_80031B38(delta,px-x,py-y,0.0f,1.0f);
       distance=fn_803A1194(delta)/radius;
       delta[1]=y-cy;delta[2]=0.0f;delta[0]=x-cx;delta[3]=1.0f;
-      totalDistance=fn_803A1194(delta);measured[0]=totalDistance;
+      totalDistance=fn_803A1194(delta);
 entry=M2C_FIELD(arg0,void**,0xA4);
       if(SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10))>SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18))){
-        bounds[0]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));bounds[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
-        bounds[1]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10));bounds[3]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x14));
+        range.bounds[0]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));range.bounds[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
+        range.bounds[1]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10));range.bounds[3]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x14));
       }else{
-        bounds[0]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10));bounds[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x14));
-        bounds[1]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));bounds[3]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
+        range.bounds[0]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10));range.bounds[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x14));
+        range.bounds[1]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));range.bounds[3]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
       }
-      if(distance>bounds[1])M2C_FIELD(arg0,f32*,0xB0)=bounds[3];
-      else if(distance<bounds[0])M2C_FIELD(arg0,f32*,0xB0)=bounds[2];
-      else M2C_FIELD(arg0,f32*,0xB0)=(bounds[3]-bounds[2])*((distance-bounds[0])/(bounds[1]-bounds[0]))+bounds[2];
+      if(distance>range.bounds[1])M2C_FIELD(arg0,f32*,0xB0)=range.bounds[3];
+      else if(distance<range.bounds[0])M2C_FIELD(arg0,f32*,0xB0)=range.bounds[2];
+      else M2C_FIELD(arg0,f32*,0xB0)=(range.bounds[3]-range.bounds[2])*((distance-range.bounds[0])/(range.bounds[1]-range.bounds[0]))+range.bounds[2];
       fn_803A1010(temp,origin);fn_803A1240(delta,temp,(u8*)arg0+0x94);
-      measured[1]=fn_803A1194(delta);data=M2C_FIELD(arg0,void**,0x2C);
+      range.distance=fn_803A1194(delta);data=M2C_FIELD(arg0,void**,0x2C);
       if(SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))>SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14))){
-        bounds[0]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14));bounds[2]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x18));
-        bounds[1]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));bounds[3]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x10));
+        range.bounds[0]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14));range.bounds[2]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x18));
+        range.bounds[1]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));range.bounds[3]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x10));
       }else{
-        bounds[0]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));bounds[2]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x10));
-        bounds[1]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14));bounds[3]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x18));
+        range.bounds[0]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));range.bounds[2]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x10));
+        range.bounds[1]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14));range.bounds[3]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x18));
       }
-      if(measured[1]>bounds[1])M2C_FIELD(arg0,f32*,0xB0)*=bounds[3];
-      else if(measured[1]<bounds[0])M2C_FIELD(arg0,f32*,0xB0)*=bounds[2];
-      else M2C_FIELD(arg0,f32*,0xB0)*=(bounds[3]-bounds[2])*((measured[1]-bounds[0])/(bounds[1]-bounds[0]))+bounds[2];
+      if(range.distance>range.bounds[1])M2C_FIELD(arg0,f32*,0xB0)*=range.bounds[3];
+      else if(range.distance<range.bounds[0])M2C_FIELD(arg0,f32*,0xB0)*=range.bounds[2];
+      else M2C_FIELD(arg0,f32*,0xB0)*=(range.bounds[3]-range.bounds[2])*((range.distance-range.bounds[0])/(range.bounds[1]-range.bounds[0]))+range.bounds[2];
       texture=M2C_FIELD(arg0,void**,0x30);idx=M2C_FIELD(arg0,s32*,0xAC);
       size=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983B8((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
       width=M2C_FIELD(arg0,f32*,0xB0)*size;
