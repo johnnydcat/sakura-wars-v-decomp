@@ -24590,7 +24590,7 @@ i++;p+=0x18;
 s32 fn_801B6EE0(void *);
 void fn_801B7178(void *);
 void fn_801B6D88(void *,u32,s32,s32);
-extern const f64 lbl_805736F0;
+const f64 lbl_805736F0 = 4503601774854144.0;
 #pragma opt_common_subs off
 void fn_801B618C(void *arg0) {
 extern f32 lbl_805736C0,lbl_805736D4,lbl_805736E0,lbl_805736E4,lbl_805736E8,lbl_805736EC;
