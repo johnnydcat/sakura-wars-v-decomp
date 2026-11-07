@@ -3,8 +3,8 @@
 #include "common.h"
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
- void *objects;
  void *list;
+ void *objects;
  void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
  void *entry;
  u32 id;
