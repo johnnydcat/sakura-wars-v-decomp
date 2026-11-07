@@ -97,13 +97,6 @@ extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
 extern const f32 lbl_80575240, lbl_80575244;
-#pragma cplusplus on
-#pragma push
-#pragma dont_inline off
-static inline const f32 &MinLine4C60(const f32 &a,const f32 &b) { return a>b?b:a; }
-static inline const f32 &MaxLine4C60(const f32 &a,const f32 &b) { return a<b?b:a; }
-#pragma pop
-#pragma cplusplus reset
 
 
 typedef struct {
@@ -1301,30 +1294,33 @@ extern const f32 lbl_80575244;
 Writer4C60 *w = (Writer4C60 *)a0;
 Rect4C60 *rect = (Rect4C60 *)a1;
 const char **pStr = (const char **)a2;
-const char *end = *pStr + len;
-BOOL useLimit = w->limit < lbl_80575240;
-Context4C60 ctx = { w, *pStr, 0, 0, 0 };
+const char *start=*pStr;
+const char *end = start + len;
+bool useLimit = w->limit < lbl_80575240;
+Context4C60 ctx = { w, start, 0, 0, 0 };
 f32 x = lbl_80575244;
-BOOL space = 0;
-BOOL over = 0;
+f32 scale;
+bool space = 0;
+bool over = 0;
 const char *prev;
 Reader4C60 reader;
 u16 code;
+f32 top;
 f64 lh;
+Rect4C60 r = {lbl_80575244,lbl_80575244,lbl_80575244,lbl_80575244};
 ((void (*)(Reader4C60 *, void *))fn_80293280)(&reader, w->base.font);
 rect->l = lbl_80575244;
 rect->r = lbl_80575244;
-lh = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
-rect->t = lbl_80575244 > lh ? lh : lbl_80575244;
+top = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
+rect->t = lbl_80575244 > top ? top : lbl_80575244;
 lh = w->lineSpace + w->base.scaleY * (f32)(w->base.font ? ((Font4C60 *)w->base.font)->height() : 0);
 rect->b = lbl_80575244 < lh ? lh : lbl_80575244;
 prev = 0;
-reader.p = *pStr;
+reader.p = start;
 code = (reader.*reader.next)();
 while (reader.p <= end) {
 if (code < ' ') {
 s32 op;
-Rect4C60 r;
 r.t = lbl_80575244; r.r = lbl_80575244; r.b = lbl_80575244;
 ctx.str = reader.p;
 ctx.flags = !space;
@@ -1383,7 +1379,7 @@ else if (op == 3) break;
 f32 cx = lbl_80575244;
 if (space) cx += w->charSpace;
 if (w->base.flag) cx += w->base.width;
-else { f32 scale = w->base.scaleX; s32 width = ((Font4C60 *)w->base.font)->width(code); cx += (f32)width * scale; }
+else { scale = w->base.scaleX; s32 width = ((Font4C60 *)w->base.font)->width(code); cx += (f32)width * scale; }
 if (useLimit && prev != 0 && x + cx > w->limit) {
 over = 1; code = '\n'; reader.p = prev;
 continue;
