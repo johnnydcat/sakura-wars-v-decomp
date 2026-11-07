@@ -26655,7 +26655,6 @@ extern "C" void fn_800DACBC(void *arg0) {
  void *p;
  s32 next;
  s32 type;
- void **slot;
  state = M2C_FIELD(self,s32 *,0x4C);
  if (state == 0) goto s0;
  if (state == 1) goto s1;
@@ -26703,11 +26702,10 @@ m5:
 done:
   p=M2C_FIELD(self,void **,0xC8);
   if(p) { ((VTask *)p)->v11(); M2C_FIELD(self,void **,0xC8)=0; }
-  slot = (void **)((u8 *)self + 0xC8);
   p=fn_8001787C(0x8C);
   if(p) p=fn_800CC838(p,(s32)self,type);
   next=M2C_FIELD(self,s32 *,0x4C)+1;
-  *slot=p;
+  M2C_FIELD(self,void **,0xC8)=p;
   M2C_FIELD(self,f32 *,0x44)=lbl_805720B0;
   M2C_FIELD(self,s32 *,0x4C)=next;
   return;
@@ -28844,6 +28842,7 @@ void *fn_800DF958(void *arg0, s32 arg1) {
     return arg0;
 }
 
+#pragma opt_common_subs off
 void *fn_800DF998(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_800177E8(void *, s32);
     M2C_UNK fn_80215630(void*,void*,void*,s32,s32);
