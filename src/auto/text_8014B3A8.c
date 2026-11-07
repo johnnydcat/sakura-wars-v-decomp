@@ -3061,10 +3061,10 @@ M2C_UNK fn_80164E5C(void *); M2C_UNK fn_8000FC28(); void fn_8000FB90(s32); s32 f
 void fn_80362BB0(void *); void fn_80362950(void *); void fn_80362968(void *); void *fn_80362980(void *); void fn_8036298C(void *,void *);
 void fn_801C8D28(void *); void fn_8039E3D0(void *,void *,Vec4_150C *); void fn_8036B788(void *); void fn_8001A974(void *); void fn_8001AAF0(void *);
 Vec4_150C a,b;
-void *obj,*mgr,*child,*v;
+void *mgr,*child,*v,*obj;
 u16 saved;
-if (!(M2C_FIELD(arg0,u32 *,4)&0x40000000) && M2C_FIELD(arg0,s32 *,0x4C)!=3 && M2C_FIELD(arg0,s32 *,0x4C)!=1) {
-if (!M2C_FIELD(arg0,s32 *,0x60)) return;
+if ((M2C_FIELD(arg0,u32 *,4)&0x40000000) || state150C(arg0,3) || state150C(arg0,1) || !M2C_FIELD(arg0,s32 *,0x60)) return;
+{
 fn_8014B6A0(arg0);
 if (M2C_FIELD(arg0,void **,0x198)) fn_80164E5C(M2C_FIELD(arg0,void **,0x198));
 if ((u32)(M2C_FIELD(arg0,s32 *,0x48)-3)<=1 && (M2C_FIELD(arg0,u32 *,4)&2)) {
@@ -3981,11 +3981,16 @@ extern "C" u32 fn_8001FEB8(void*,u32);
 extern "C" s32 *fn_801C116C(void*);
 extern "C" void fn_8039E270(void*,void*);
 extern "C" void fn_80152F54(s32,void*,u32,u32);
+static inline void *UnitPosition(void *unit) {
+void *child=M2C_FIELD(unit,void**,0x46C);
+if(child){fn_801C8D28(child);return (u8*)child+0x150;}
+fn_801C8D28(unit);return (u8*)unit+0x150;
+}
 #pragma cplusplus on
 s32 fn_80152C04(s32 arg0) {
 extern void *lbl_8056FFBC; extern const f32 lbl_80572F7C;
 void *mgr,*list; s32 done; void *item,*child,*pos,*obj;
-u32 high,kind,word; s32 i,ok;
+u32 i,kind,high,word; s32 ok;
 mgr=fn_80166244(0);
 if(!M2C_FIELD(mgr,void**,0x4C)||!M2C_FIELD(mgr,s32*,0x50))list=0;
 else list=**(void***)((u8*)mgr+0x4C);
