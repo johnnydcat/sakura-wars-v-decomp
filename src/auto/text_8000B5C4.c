@@ -7889,6 +7889,7 @@ extern s32 lbl_8043B210[24];
 extern void *lbl_8043B948[4];
 #pragma push
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" s32 fn_80016F70(void *arg0) {
     void fn_80017C04(void);
     void fn_80017370(void);
@@ -7896,8 +7897,6 @@ extern "C" s32 fn_80016F70(void *arg0) {
     s32 fn_800171F8(s32);
     void fn_80017BB8(void);
     s32 fn_8001067C(void);
-    extern s32 lbl_8043B210[24];
-    extern void *lbl_8043B948[4];
 
     fn_80017C04();
     fn_80017370();
@@ -7905,10 +7904,10 @@ extern "C" s32 fn_80016F70(void *arg0) {
     fn_800171F8(M2C_FIELD(arg0, s32 *, 0x10));
     fn_80017BB8();
     fn_8001067C();
-    M2C_FIELD(*(void **) ((u8 *) lbl_8043B948 + 0), f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(*(void **) ((u8 *) lbl_8043B948 + 4), f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(*(void **) ((u8 *) lbl_8043B948 + 8), f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
-    M2C_FIELD(*(void **) ((u8 *) lbl_8043B948 + 12), f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[0], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[1], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[2], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
+    M2C_FIELD(lbl_8043B948[3], f32 *, 0x2C) = (f32) (u32) lbl_8043B210[0];
     return 1;
 }
 #pragma pop
@@ -14986,15 +14985,18 @@ extern "C" void fn_800264C8(void *arg0) {
     extern const f32 lbl_8057102C;
     s32 i;
     void *self = arg0;
+    s32 offset;
+    f32 *vp;
     u32 u;
     f32 v;
     s32 val;
     f32 f;
     void *entry;
     for (i = 0; i < M2C_FIELD(self, s32 *, 0x34) / 2; i++) {
-        s32 offset = i * 0x30;
+        offset = i * 0x30;
         v = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 8);
-        u = __lwbrx(&v, 0);
+        vp = &v;
+        u = __lwbrx(vp, 0);
         f = *(f32 *)&u;
         val = fn_80381544(lbl_8057102C * (M2C_FIELD(M2C_FIELD(self, u8 **, 0x78) + i * 4, f32 *, 0) - M2C_FIELD(self, f32 *, 0x50) * (M2C_FIELD(self, f32 *, 0x4C) - f)));
         if (val < 0) val = 0;
@@ -15413,7 +15415,8 @@ extern const f32 lbl_80571040;
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
-f32 width,time,step,frac,denom,zero;
+f32 width,time,step;
+f32 frac,denom,zero;
 s32 vertexOffset,j,i,index,next;
 u32 raw;
 f32 *p;
@@ -15455,7 +15458,7 @@ p=self->posB+self->index*4;
 Vec3Set_80025B28((Vec3_80025B28*)p,(Vec3_80025B28*)&b);p[3]=lbl_80571044;
 self->times[self->index]=time;
 if(farg0>lbl_80571040)self->valid[self->index]=1;
-index=self->index;
+index=(s32)self->index;
 fn_8037ED84(self->nodesA+index*0x58,self->times[index],(self->posA+index*4)[0],(self->posA+index*4)[1],(self->posA+index*4)[2],lbl_80571030,lbl_80571030,lbl_80571030,lbl_80571030,lbl_80571030);
 index=self->index;
 fn_8037ED84(self->nodesB+index*0x58,self->times[index],(self->posB+index*4)[0],(self->posB+index*4)[1],(self->posB+index*4)[2],lbl_80571030,lbl_80571030,lbl_80571030,lbl_80571030,lbl_80571030);
@@ -15478,7 +15481,7 @@ fn_80028794(arg0,(s32)&a,(s32)&b,(s32)&camera);
 next=j+1;out=self->vertices;
 Vec3Set_80025B28((Vec3_80025B28*)((u8*)out+vertexOffset),(Vec3_80025B28*)&a);next=j+1;out=self->vertices;Vec3Set_80025B28(&out[next].pos,(Vec3_80025B28*)&b);break;
 case 1:
-u0=M2C_FIELD(self->uv,f32*,0x3c)+width*(f32)i;
+u0=width*(f32)i+M2C_FIELD(self->uv,f32*,0x3c);
 if(u0>M2C_FIELD(self->uv,f32*,0x44))u0=M2C_FIELD(self->uv,f32*,0x44);
 fn_80028794(arg0,(s32)&a,(s32)&b,(s32)&camera);
 next=j+1;out=self->vertices;
