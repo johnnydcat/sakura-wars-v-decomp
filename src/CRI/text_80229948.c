@@ -13178,9 +13178,7 @@ fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
 return;
 }
-if(M2C_FIELD(arg2,s32*,4)>0) {
-total=M2C_FIELD(arg2,s32*,0);
-if(0==total) {
+if(M2C_FIELD(arg2,s32*,4)<=0 || !(total=M2C_FIELD(arg2,s32*,0))) {
 return;
 }
 if(arg1==0) {
@@ -13210,7 +13208,6 @@ M2C_FIELD(arg2,s32*,4)=0;
 M2C_FIELD(arg2,s32*,0)=0;
 cb=M2C_FIELD(arg0,void (**)(s32,s32),0x38);
 if(cb) cb(M2C_FIELD(arg0,s32*,0x3c),-3);
-}
 }
 }
 #pragma global_optimizer reset
