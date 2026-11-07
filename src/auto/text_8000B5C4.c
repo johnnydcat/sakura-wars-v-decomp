@@ -13574,11 +13574,20 @@ f32 fn_800233F0(s32 arg0) {
 
 #pragma push
 #pragma auto_inline off
-f32 fn_80023428(void) {
+#pragma cplusplus on
+#pragma scheduling 750
+#pragma cplusplus on
+extern "C" f32 fn_80023428(void) {
+    f32 fn_80381588(u32);
     extern u8 lbl_8056FDC0;
-
-    return fn_80023428_sin(++lbl_8056FDC0);
+    extern const u8 lbl_803B7918[256];
+    extern const f32 lbl_80570FDC;
+    u8 index;
+    index = ++lbl_8056FDC0;
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[index]);
 }
+#pragma cplusplus reset
+#pragma cplusplus reset
 
 void fn_8002346C(void *arg0, void *arg1, u32 arg2, s32 arg3, f32 farg0) {
 #pragma dont_inline on
@@ -36624,6 +36633,19 @@ fn_8036B2A0(M2C_FIELD(M2C_FIELD(arg0,void **,0x28),s32 *,0x20),spC+M2C_FIELD(arg
 }
 }
 }
+
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" M2C_UNK fn_8005FFA0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    extern u8 lbl_803E7038[];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E7038;
+    ((VBase4 *) arg0)->v13();
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+#pragma cplusplus reset
 
 void *fn_8005FFF0(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
