@@ -1039,27 +1039,29 @@ void fn_802B21B0(M2C_UNK arg0, void *arg1) {
 
 void fn_802B2220(void *arg0, void *arg1) {
     f32 fn_802B3220(void *);
-    f32 temp_f1;
-    f32 delta;
-    f32 temp_f3;
-    f32 var_f1;
-    f32 add;
-    s32 temp_r31;
-    void *temp_r30;
+    f32 step;
+    s32 n;
+    void *obj;
 
-    temp_r30 = M2C_FIELD(arg1, void **, 0);
-    temp_r31 = M2C_FIELD(temp_r30, s32 *, 0x58);
-    if (temp_r31 > 0) {
-        if ((s32) M2C_FIELD(temp_r30, u8 *, 0x43) != 0) {
-            var_f1 = M2C_FIELD(temp_r30, f32 *, 0x44);
+    obj = M2C_FIELD(arg1, void **, 0);
+    n = M2C_FIELD(obj, s32 *, 0x58);
+    if (n > 0) {
+        if ((s32) M2C_FIELD(obj, u8 *, 0x43) != 0) {
+            step = M2C_FIELD(obj, f32 *, 0x44);
         } else {
-            var_f1 = fn_802B3220(temp_r30);
+            step = fn_802B3220(obj);
         }
-        temp_f3 = M2C_FIELD(arg1, f32 *, 8);
-        temp_f1 = (f32) temp_r31 * var_f1;
-        delta = M2C_FIELD(temp_r30, f32 *, 0x2C) - temp_f3;
-        add = var_f1 * (f32) ((s32) (delta / temp_f1) + 1);
-        M2C_FIELD(temp_r30, f32 *, 0x2C) = temp_f3 + add;
+        {
+            f32 period = (f32) n * step;
+            f32 base;
+            f32 pos;
+            f32 add;
+            pos = M2C_FIELD(obj, f32 *, 0x2C);
+            base = M2C_FIELD(arg1, f32 *, 8);
+            pos -= base;
+            add = period * (f32) ((s32) (pos / period) + 1);
+            M2C_FIELD(obj, f32 *, 0x2C) = base + add;
+        }
     }
 }
 
