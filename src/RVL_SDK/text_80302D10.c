@@ -1240,23 +1240,21 @@ char *name1;
 char *name0;
 u32 directory;
 char *name2;
-FSTEntry *parents;
 extern char *FstStringStart_8057048C;
 if(entry<0){
 directory=lbl_80570478;
 {u32 len0,prefix0;s32 left,available;char *out;s32 parent0;
 if(directory==0){length=0;}else {
-parents=(FSTEntry*)((u8*)FstStart_80570490+4);
 name0=FstStringStart_8057048C+(FstStart_80570490[(s32)directory].flagsAndName&0xffffff);
-parent0=parents[(s32)directory].flagsAndName;
+parent0=FstStart_80570490[(s32)directory].position;
 {u32 len1,prefix1;s32 left,available;char *out;s32 parent1;
 if(parent0==0){len0=0;}else {
 name1=FstStringStart_8057048C+(FstStart_80570490[(s32)parent0].flagsAndName&0xffffff);
-parent1=parents[parent0].flagsAndName;
+parent1=FstStart_80570490[parent0].position;
 {u32 len2;s32 left,available;char *out;s32 parent2;
 if(parent1==0){len1=0;}else {
 name2=FstStringStart_8057048C+(FstStart_80570490[(s32)parent1].flagsAndName&0xffffff);
-parent2=parents[parent1].flagsAndName;
+parent2=FstStart_80570490[parent1].position;
 len2=fn_80304040(parent2,current,128);
 if(len2==128){len1=len2;}else {
 current[len2++]='/';
@@ -4421,6 +4419,7 @@ void lowCallback(s32 arg0) {
     lowDone_8056F778 = 1;
 }
 
+#pragma global_optimizer off
 s32 __DVDCheckDevice(void) {
  void OSFatal(Color,Color,const char*);
  u32 OSGetPhysicalMem2Size(void);void __OSGetIOSRev(void*);
@@ -4432,7 +4431,7 @@ s32 __DVDCheckDevice(void) {
  extern u8 CheckBuffer_804E6140[];
  extern volatile s32 lowDone_8056F778,lowIntType_80570550;
  extern const char *__DVDDeviceErrorMessage[];
- u8 rev[8];u32 version;u32 offset=0x460A0000;
+ u8 rev[8];u32 version;const char *msg;const char **msgs;Color fg;Color bg;u32 offset=0x460A0000;
  if(OSGetPhysicalMem2Size()==0x8000000)return 1;
  __OSGetIOSRev(rev);
  version=rev[1];
@@ -4440,22 +4439,22 @@ s32 __DVDCheckDevice(void) {
  if(*(u8*)0x8000319C==0x81)offset=0x7ED40000;
  lowDone_8056F778=0;
  DVDLowUnencryptedRead(CheckBuffer_804E6140,32,offset,(void(*)(u32))lowCallback);
- while(!lowDone_8056F778);
+ do {} while(!lowDone_8056F778);
  switch(lowIntType_80570550){
  case 2:
  lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
- while(!lowDone_8056F778);
+ do {} while(!lowDone_8056F778);
  DVDLowGetImmBufferReg();
  switch(lowIntType_80570550){case 1:break;default:goto fatal;}
  if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
  switch((s32)((u32)DVDLowGetImmBufferReg()&0xFFFFFF)){case 0x52100:break;default:goto device;}
  lowDone_8056F778=0;
  DVDLowReportKey((s32)CheckBuffer_804E6140,0x40000,0,(s32)lowCallback);
- while(!lowDone_8056F778);
+ do {} while(!lowDone_8056F778);
  switch(lowIntType_80570550) {
  case 2:
  lowDone_8056F778=0;DVDLowRequestError((void(*)(void))lowCallback);
- while(!lowDone_8056F778);
+ do {} while(!lowDone_8056F778);
  DVDLowGetImmBufferReg();
  switch(lowIntType_80570550){case 1:break;default:goto fatal;}
  if((u32)DVDLowGetImmBufferReg()&0xFF000000)goto unavailable;
@@ -4470,7 +4469,7 @@ s32 __DVDCheckDevice(void) {
  default:goto fatal;
  }
  device: {
- Color fg={255,255,255,0};Color bg={0,0,0,0};const char *msg;const char **msgs;
+ fg = (Color){255,255,255,0};bg = (Color){0,0,0,0};
  if(SCGetLanguage()==0)OSSetFontEncode(1);else OSSetFontEncode(0);
  msgs=__DVDDeviceErrorMessage;
  if(SCGetLanguage()>6)msg=msgs[1];else msg=msgs[SCGetLanguage()];
@@ -4701,33 +4700,50 @@ s32 fn_8030A920(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5){
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
 extern s32 lbl_8056F780,lbl_8057055C,lbl_80570560;
-extern u8 *lbl_80570574;extern u8 lbl_80570558;
+extern u8 *lbl_80570574;
+extern u8 lbl_80570558;
 M2C_UNK OSReport(const void*,...);
 s32 fn_8033CA70(s32,s32,s32,s32,void*,M2C_UNK*,void*);
-u8 *base=(u8*)lbl_804E6160;
+u8 *pool=(u8*)lbl_804E6160;
 char *messages=lbl_804210D0;
 DVDAsyncRequest *block,*entry;
 u32 *vec;
-s32 offset,index,result;
+u8 *base;
+s32 offset,index,result,next;
 s32 active;
 if(arg1 && (arg1&31)){OSReport(messages+0x360);return 0;}
 if(arg3 && (arg3&31)){OSReport(messages+0x398);return 0;}
 if(arg4 && (arg4&31)){OSReport(messages+0x398);return 0;}
-index=lbl_80570560;active=1;lbl_80570558=active;
-offset=index<<5;entry=(DVDAsyncRequest*)(base+offset);
+index=lbl_80570560;
+active=1;
+lbl_80570558=active;
+base=(u8*)lbl_804E6160;
+offset=index<<5;
+entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
-*(s32*)(base+offset)=arg5;entry->active=active;entry->busy=active;
-lbl_80570560=index+1;if(lbl_80570560>=4)lbl_80570560=0;
-block=(DVDAsyncRequest*)(base+(index<<5));
-lbl_8057055C++;if(lbl_8057055C>=4)lbl_8057055C=0;
-lbl_80570574[lbl_8057055C<<5]=0x8B;
-vec=(u32*)(base+0xC0);
+*(s32*)(base+offset)=arg5;
+entry->active=active;entry->busy=active;
+lbl_80570560=index+1;
+if(lbl_80570560>=4)lbl_80570560=0;
+block=(DVDAsyncRequest*)(pool+(index<<5));
+next=lbl_8057055C+1;
+lbl_8057055C=next;
+if(next>=4){next=0;lbl_8057055C=0;}
+lbl_80570574[next<<5]=0x8B;
+vec=(u32*)(pool+0xC0);
 M2C_FIELD(lbl_80570574+(lbl_8057055C<<5),s32*,4)=arg0;
-vec[1]=0x20;vec[0]=(u32)(lbl_80570574+(lbl_8057055C<<5));
-vec[2]=arg1;if(arg1==0)vec[3]=0;else vec[3]=0x2A4;
-vec=(u32*)(base+0xC0);vec[4]=arg3;if(arg3==0)vec[5]=0;else vec[5]=arg2;
-vec=(u32*)(base+0xC0);vec[6]=arg4;vec[7]=0x49E4;vec[8]=(u32)(base+0x120);vec[9]=0x20;
+vec[1]=0x20;
+*(u32*)(pool+0xC0)=(u32)(lbl_80570574+(lbl_8057055C<<5));
+vec[2]=arg1;
+if(arg1==0)vec[3]=0;else vec[3]=0x2A4;
+vec[4]=arg3;
+if(arg3==0)vec[5]=0;else vec[5]=arg2;
+vec[6]=arg4;
+vec[7]=0x49E4;
+vec=(u32*)(pool+0xC0);
+vec[8]=(u32)(pool+0x120);
+vec[9]=0x20;
 result=fn_8033CA70(lbl_8056F780,0x8B,3,2,vec,(M2C_UNK*)fn_8030A350,block);
 if(result){OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
@@ -6164,7 +6180,7 @@ s32 EXISync(s32 channel) {
  s32 OSGetConsoleType(void);
  M2C_UNK OSRestoreInterrupts(s32);
  u32 fn_8034AC30(void);
- u8 *ecb=&Ecb_804E6320[channel*64];
+ u8 *ecb=Ecb_804E6320+(channel<<6);
  s32 result=0;
  s32 enabled;
  while(M2C_FIELD(ecb,volatile u32*,0xC)&4) {
@@ -7995,17 +8011,17 @@ void GXSetGPFifo(void *arg0) {
  GXFifoInfo *fifo;
  void *gx;
  s32 enabled=OSDisableInterrupts();
- u32 reg;
- void *data;
+ unsigned long reg;
  u16 *cp;
+ void *data;
  u32 count,end,write,read,low,high,size,base;
  gx=__GXData;
 
 
- reg=__rlwimi(M2C_FIELD(gx,u32*,8),0,0,31,31);
+ reg=M2C_FIELD(gx,u32*,8)&~1;
  M2C_FIELD(gx,u32*,8)=reg;
  M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
- reg=__rlwimi(M2C_FIELD(gx,u32*,8),0,2,28,29);
+ reg=M2C_FIELD(gx,u32*,8)&~12;
  M2C_FIELD(gx,u32*,8)=reg;
  M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
  if(!arg0) {
@@ -8031,8 +8047,8 @@ void GXSetGPFifo(void *arg0) {
  fifo->high=high;
  fifo->low=low;
  fifo->read=read;
- fifo->write=write;
  fifo->count=count;
+ fifo->write=write;
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
  fifo->base=base;
  cp=__cpReg;
@@ -10983,11 +10999,11 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
         spC = var_f3 / (f32) (1 << (var_r28 + 1));
         temp_r3 = fn_802158B4(lbl_80575488 * var_f4);
         a=__rlwimi(0,temp_r3,0,8,31);
+        b=__rlwimi(0,var_r28+1,0,27,31);
+        sp8=var_f31;
         a=__rlwimi(a,0xEF,24,0,7);
         *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=a;
-        b=__rlwimi(0,var_r28+1,0,27,31);
         b=__rlwimi(b,0xF0,24,0,7);
-        sp8=var_f31;
         *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=b;
     }
     color=*arg1;
