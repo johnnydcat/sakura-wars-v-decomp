@@ -13750,6 +13750,50 @@ u32 fn_80359390(void) {
 #pragma dont_inline reset
 }
 #pragma optimization_level reset
+static inline void SITransferNext(s32 chan) {
+ s32 fn_80359B40(s32,void *,s32,void *,s32,void *);
+ void fn_8034B0C0(void *);
+ u64 __OSGetSystemTime(void);
+ s32 i;
+ SiPacket *packet;
+ for(i=0;i<4;++i) {
+  ++chan;
+  chan%=4;
+  packet=&Packet_804F72E0[chan];
+  if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)__OSGetSystemTime()) {
+   if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
+    fn_8034B0C0((u8 *)Packet_804F72E0+0xC0+chan*0x30);
+    packet->chan=-1;
+   }
+   break;
+  }
+ }
+}
+static inline s32 SIIsChanBusy(s32 chan) {
+ return Packet_804F72E0[chan].chan!=-1 || Si_80435820[0]==chan;
+}
+static inline u32 SIGetStatusInl(s32 chan) {
+ extern u32 Type_80435838[4];
+ s32 OSDisableInterrupts(void);
+ M2C_UNK OSRestoreInterrupts(s32);
+ s32 enabled;
+ u32 sr;
+ enabled=OSDisableInterrupts();
+ sr=(*(volatile u32 *)0xCD006438)>>((3-chan)*8);
+ if((sr&8) && !(Type_80435838[chan]&0x80)) Type_80435838[chan]=8;
+ OSRestoreInterrupts(enabled);
+ return sr;
+}
+static inline s32 SIGetResponseRaw(s32 chan) {
+ u32 sr=SIGetStatusInl(chan);
+ if(sr&0x20) {
+  ((u32 *)((u8 *)Packet_804F72E0+0x180))[chan*2]=((volatile u32 *)0xCD006400)[chan*3+1];
+  ((u32 *)((u8 *)Packet_804F72E0+0x180))[chan*2+1]=((volatile u32 *)0xCD006400)[chan*3+2];
+  ((s32 *)((u8 *)Packet_804F72E0+0x1A0))[chan]=1;
+  return 1;
+ }
+ return 0;
+}
 void SIInterruptHandler(s32 arg0, s32 arg1) {
  extern SiPacket Packet_804F72E0[4];
  extern s32 Si_80435820[];
