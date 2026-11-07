@@ -1694,11 +1694,9 @@ s32 fn_8009BDB0(void *arg0, s32 *arg1, s32 arg2) {
     return (size + 0xF) & ~0xF;
 }
 
-#pragma push
-#pragma dont_inline off
-#pragma intrinsic on
 #pragma use_lmw_stmw on
-s32 fn_8009BE50(void *arg0, s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
+#pragma dont_inline off
+s32 fn_8009BE50(void *arg0, const s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     s32 fn_800A9A44(void *, s32);
     s32 fn_800A9BEC(void *, s32, void *, u32);
@@ -1707,15 +1705,17 @@ s32 fn_8009BE50(void *arg0, s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     extern s32 lbl_8056FC10;
     u8 *base = (u8 *)arg3;
     u8 *hdr = base + 0x10;
-    u8 *p = hdr + 0x10;
-    u8 *end = p + arg2 * 0x10;
-    s32 *keyp = arg1;
     void *node;
-    void *str;
+    s32 k;
+    const s32 *keyp = arg1;
     s32 i;
-    s32 key;
+    u8 *p = hdr + 0x10;
+    u8 *end;
+    void *str;
     s32 len;
     s32 size;
+    s32 n;
+    s32 j;
     s32 aligned;
     u8 *q;
 
@@ -1725,13 +1725,15 @@ s32 fn_8009BE50(void *arg0, s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     M2C_FIELD(base, s16 *, 0xC) = 0;
     M2C_FIELD(hdr, s32 *, 0) = p - hdr;
     M2C_FIELD(hdr, s32 *, 4) = arg2;
-    for (i = 0; i < arg2; i++, keyp++, p += 0x10) {
+    end = p + arg2 * 0x10;
+    for (i = 0; i < arg2; i++) {
         M2C_FIELD(p, s32 *, 0) = end - hdr;
-        key = *keyp;
-        M2C_FIELD(p, s32 *, 4) = key;
-        M2C_FIELD(p, s32 *, 8) = fn_800A9A44(arg0, key);
+        M2C_FIELD(p, s32 *, 4) = *keyp;
+        M2C_FIELD(p, s32 *, 8) = fn_800A9A44(arg0, M2C_FIELD(p, s32 *, 4));
         M2C_FIELD(p, s32 *, 0xC) = 0;
         end += fn_800A9BEC(arg0, *keyp, end, arg4);
+        p += 0x10;
+        keyp++;
     }
     M2C_FIELD(hdr, s32 *, 8) = end - hdr;
     M2C_FIELD(hdr, s32 *, 0xC) = 0;
@@ -1742,7 +1744,7 @@ s32 fn_8009BE50(void *arg0, s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     }
     q = end + M2C_FIELD(hdr, s32 *, 0xC) * 0x10;
     node = M2C_FIELD(arg0, void **, 0xC);
-    for (i = 0; i < M2C_FIELD(hdr, s32 *, 0xC); i++) {
+    for (k = 0; k < M2C_FIELD(hdr, s32 *, 0xC); k++) {
         M2C_FIELD(end, s32 *, 0) = q - hdr;
         M2C_FIELD(end, s16 *, 4) = M2C_FIELD(node, s32 *, 0);
         M2C_FIELD(end, s16 *, 6) = M2C_FIELD(node, s32 *, 4);
@@ -1757,14 +1759,18 @@ s32 fn_8009BE50(void *arg0, s32 *arg1, s32 arg2, void *arg3, u32 arg4) {
     }
     size = q - hdr;
     aligned = (size + 0xF) & ~0xF;
-    memset(q, 0, aligned - size);
+    n = aligned - size;
+    for (j = 0; j < n; j++) {
+        q[j] = 0;
+    }
     M2C_FIELD(base, u32 *, 4) = Swap32(aligned);
     if (arg4 < Swap32(M2C_FIELD(base, u32 *, 4)) + Swap32(M2C_FIELD(base, u32 *, 8))) {
         fn_8000ED4C(lbl_803B8A98 + 0x13);
     }
     return Swap32(M2C_FIELD(base, u32 *, 4)) + Swap32(M2C_FIELD(base, u32 *, 8));
 }
-#pragma pop
+#pragma dont_inline on
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 #pragma dont_inline off
@@ -3250,7 +3256,7 @@ if(t==2 || u==2) {
 const char *x=VariantFormatString((Variant*)((u8*)arg0+0x14));
 const char *y=VariantFormatString((Variant*)((u8*)arg0+0x28));
 s32 unequal=fn_8021C530((s32)x,(s32)y)!=0;
-a.value.i=unequal;a.obj=0;a.type=0;
+a.obj=0;a.value.i=unequal;a.type=0;
 M2C_FIELD(arg0,u16 *,0x2BC)|=0x80;
 fn_8009AE54((s32)arg0+0x29C,&a);
 if(&a.obj!=0 && a.obj!=0){void *obj=a.obj;s32 n=M2C_FIELD(obj,s32 *,8)-1;M2C_FIELD(obj,s32 *,8)=n;if(n==0)fn_8037D0E8(obj,0);}
