@@ -11048,23 +11048,22 @@ void fn_8039D200(s32 arg0, s32 arg1) {
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer off
-void fn_8039D224(s32 arg0, s32 arg1, s32 arg2) {
- M2C_FIELD(lbl_8056E020,s32*,4)=arg0!=0;
- M2C_FIELD(lbl_8056E020,s32*,8)=arg1!=0;
- M2C_FIELD(lbl_8056E020,s32*,12)=arg2!=0;
+void fn_8039D224(s32 arg0,s32 arg1,s32 arg2) {
+ Flags8039D224 *flags=(Flags8039D224*)lbl_8056E020;
+ flags->first=arg0!=0;
+ flags->second=arg1!=0;
+ flags->third=arg2!=0;
 }
 #pragma global_optimizer reset
 
+#pragma global_optimizer off
 void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
-    extern s32 lbl_8056E020[];
-    s32 c = arg2 != 0;
-    s32 b = arg1 != 0;
-    s32 a = arg0 != 0;
-
-    lbl_8056E020[26] = a;
-    lbl_8056E020[27] = b;
-    lbl_8056E020[28] = c;
+extern s32 lbl_8056E020[];
+lbl_8056E020[26] = arg0 != 0;
+lbl_8056E020[27] = arg1 != 0;
+lbl_8056E020[28] = arg2 != 0;
 }
+#pragma global_optimizer reset
 
 void fn_8039D29C(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
