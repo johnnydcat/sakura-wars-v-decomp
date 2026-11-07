@@ -163,7 +163,7 @@ extern Vec2D690 lbl_80570668;
 extern f32 lbl_8056F838, lbl_8056F844, lbl_8056F84C, lbl_80570680, lbl_80570684;
 extern u16 lbl_8056F840;
 extern f32 lbl_805754A8, lbl_805754B0, lbl_805754B4, lbl_805754B8, lbl_805754BC;
-static inline void KpadAverageF7A0(f64 *out,const f64 *sample,u16 count) { *out=((s32)(count-1)* *out+*sample)/(u32)count; }
+static inline void KpadAverageF7A0(f64 *out,const f64 *sample,u16 count) { *out=(*sample+*out*(s32)(count-1))/(u32)count; }
 static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { *out=(weight* *out+*sample)/(one+weight); }
 static inline void KpadNormalizeF7A0(f32 *out, s32 min, s32 value, s32 max) {
  if(value<=min)*out=lbl_805754A8;else if(value>=max)*out=lbl_805754B4;else *out=(f32)(value-min)/(f32)(max-min);
@@ -2835,8 +2835,8 @@ void fn_8033F7A0(void *arg0, void *status) {
         KpadNormalize(&M2C_FIELD(p, f32 *, 0x1C), arg1[0x2C], lbl_8057065C, lbl_8056F884);
         KpadNormalize(&M2C_FIELD(p, f32 *, 0x20), arg1[0x2D], lbl_8057065C, lbl_8056F884);
     } else if (type == 3 && arg1[0x36] == 0xC) {
-        f64 *d;
-        f64 w;
+        f64 *d,*d1,*d2,*d3;
+        f32 w;
         s32 r;
         s32 i;
         if (M2C_FIELD(arg0, u8 *, 0x555) != 0) {
@@ -2863,18 +2863,18 @@ void fn_8033F7A0(void *arg0, void *status) {
         r = fn_802BF4D0(arg1, p + 8, 4);
         M2C_FIELD(p, s32 *, 0x48) = r;
         if (r >= 0) {
-            d = (f64 *)(p + 8);
+            d = (f64 *)(p + 8);d1=(f64*)(p+16);d2=(f64*)(p+24);d3=(f64*)(p+32);
             w = lbl_8056F890;
             KpadFilterF7A0(&lbl_804E9830[0],&d[0],w,lbl_805754B4);
-KpadFilterF7A0(&lbl_804E9830[1],&d[1],w,lbl_805754B4);
-KpadFilterF7A0(&lbl_804E9830[2],&d[2],w,lbl_805754B4);
-KpadFilterF7A0(&lbl_804E9830[3],&d[3],w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[1],d1,w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[2],d2,w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[3],d3,w,lbl_805754B4);
             if (lbl_8057067B != 0) {
                 lbl_80570678++;
                 KpadAverageF7A0(&lbl_804E9810[0],&d[0],lbl_80570678);
-KpadAverageF7A0(&lbl_804E9810[1],&d[1],lbl_80570678);
-KpadAverageF7A0(&lbl_804E9810[2],&d[2],lbl_80570678);
-KpadAverageF7A0(&lbl_804E9810[3],&d[3],lbl_80570678);
+KpadAverageF7A0(&lbl_804E9810[1],d1,lbl_80570678);
+KpadAverageF7A0(&lbl_804E9810[2],d2,lbl_80570678);
+KpadAverageF7A0(&lbl_804E9810[3],d3,lbl_80570678);
                 if ((f32)(u32)lbl_80570678 == w) {
                     lbl_8057067B = 0;
                     M2C_FIELD(p, s32 *, 0x48) = fn_802BF670(&lbl_80570670, arg1, lbl_804E9810[0] + lbl_804E9810[1] + lbl_804E9810[2] + lbl_804E9810[3]);
