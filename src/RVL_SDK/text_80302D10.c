@@ -1715,7 +1715,7 @@ static inline s32 CheckCancel4D30(u32 cmd)
         if (lbl_805704B0 != 0) {
             block = (u8 *)lbl_80570530;
             lbl_805704B4 = cmd;
-            lbl_805704B0 = 0;
+            lbl_805704B0 = cancelled = 0;
             lbl_80570530 = (s32)lbl_804E5D20;
             M2C_FIELD(block, s32 *, 0xC) = 10;
             cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
@@ -1726,7 +1726,7 @@ static inline s32 CheckCancel4D30(u32 cmd)
                 lbl_80570520(0, block);
             }
             fn_80307250();
-            cancelled = 1;
+            ++cancelled;
         } else {
             cancelled = 0;
         }
@@ -1734,6 +1734,8 @@ static inline s32 CheckCancel4D30(u32 cmd)
  return cancelled;
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_80304D30(arg0)
 u32 arg0;
 {
@@ -1820,11 +1822,11 @@ u32 arg0;
         cmd = 5;
     }
     {
-        s32 cancelled;
+        u8 cancelled;
         if (lbl_805704B0 != 0) {
             block = (u8 *)lbl_80570530;
-            *(volatile s32 *)&lbl_805704B4 = cmd;
-            lbl_805704B0 = 0;
+            lbl_805704B4 = cmd;
+            lbl_805704B0 = cancelled = 0;
             lbl_80570530 = (s32)lbl_804E5D20;
             M2C_FIELD(block, s32 *, 0xC) = 10;
             cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
@@ -1835,7 +1837,7 @@ u32 arg0;
                 lbl_80570520(0, block);
             }
             fn_80307250();
-            cancelled = 1;
+            ++cancelled;
         } else {
             cancelled = 0;
         }
@@ -1922,6 +1924,7 @@ u32 arg0;
         }
     }
 }
+#pragma pop
 
 void fn_80305240(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
