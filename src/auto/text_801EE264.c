@@ -22,11 +22,11 @@ typedef union { f64 d; u32 words[2]; } FloatBits3848;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline f32 UnsignedFloat3848(u32 value) {
+static inline f32 UnsignedFloat3848(u32 value, f64 magic) {
     FloatBits3848 bits;
     bits.words[0] = 0x43300000;
     bits.words[1] = value;
-    return (f32)(bits.d - lbl_80574458);
+    return (f32)(bits.d - magic);
 }
 #pragma pop
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
@@ -2287,12 +2287,12 @@ extern f32 lbl_80574408;
     void *temp_r16_2;
     void *temp_r16_3;
     void *temp_r16_4;
-    void *temp_r18;
     void *temp_r24;
     void *temp_r3_2;
     void *temp_r3_3;
     void *temp_r3_4;
     s32 var_r18;
+    void *temp_r18;
 
     temp_r18 = fn_8000FBB0(1);
     fn_80362BB0(temp_r18);
