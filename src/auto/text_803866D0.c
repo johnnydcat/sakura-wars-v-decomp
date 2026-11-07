@@ -18563,7 +18563,8 @@ void fn_803ACA8C(void **arg0) {
     fn_803AD000(&it);
     it.vt = lbl_80439F78;
     fn_803AD05C(&it, (s32)arg0);
-    for (len = fn_803AD0C0(&it); len != 0; len = fn_803AD110(&it, 1)) {
+    for (len = fn_803AD0C0(&it); len != 0;
+         len = fn_803AD110(&it, 1)) {
         switch (it.type) {
         case 0:
             c = it.c0;
