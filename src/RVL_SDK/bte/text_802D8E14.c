@@ -1239,7 +1239,7 @@ M2C_UNK fn_802D5CB0(s32);
 M2C_UNK fn_802D92C0(s32);
 M2C_UNK fn_8021C474(void*,s32,s32);
 void *fn_802E0C58(void*);
-SdpInitResult fn_802FD69C(void*,s32,s32,void*,s32,s32);
+SdpInitResult fn_802FD69C(void*,s32,SdpInitCount,void*,SdpInitCount,s32);
 s32 fn_802FDA70(void*,s32,s32);
 void fn_802DA830(s16);
 BteSearchUuid uuid;
