@@ -4655,12 +4655,12 @@ void fn_800AB130(void *arg0) {
     u8 *e;
 
     fn_800AB44C((s32)arg0);
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
+    if (M2C_FIELD(arg0, volatile s32 *, 4) & 0x2000) {
         pad = lbl_8043B948[1];
         if ((M2C_FIELD(pad, u64 *, 0x48) & 0x20800) || M2C_FIELD(arg0, f32 *, 0x54) > lbl_80571D1C) {
-            ((TaskFlags16 *)((u8 *)arg0 + 4))->bit8000 = 1;
+            M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         } else {
-            ((volatile TaskFlags16 *)((u8 *)arg0 + 4))->bit8000 = 0;
+            M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
         }
         if ((M2C_FIELD(arg0, s32 *, 4) & 0x8000) && !(M2C_FIELD(pad, u64 *, 0x48) & 0x10400)) {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xF0) |= 0x8000;
