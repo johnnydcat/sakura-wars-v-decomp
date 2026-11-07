@@ -591,6 +591,15 @@ typedef struct TaskFlags16 {
     u32 bit8000 : 1;
     u32 pad1 : 15;
 } TaskFlags16;
+
+typedef struct TaskObj800AB130 {
+    u8 pad[4];
+    u32 fpad0 : 16;
+    u32 fbit8000 : 1;
+    u32 fpad1 : 1;
+    u32 fbit2000 : 1;
+    u32 fpad2 : 13;
+} TaskObj800AB130;
 typedef struct TaskFlags32 {
     u32 pad0 : 16;
     u32 bit8000 : 1;
