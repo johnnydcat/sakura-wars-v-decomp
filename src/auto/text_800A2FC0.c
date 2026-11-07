@@ -12777,8 +12777,7 @@ extern "C" void fn_800BCA14(void *arg0) {
     void *obj;
 
     flags = M2C_FIELD(arg0, u32 *, 4);
-    if (!(flags & 0x80000000)) return;
-    if (flags & 0x40000000) goto done;
+    if (!(flags & 0x80000000) || (flags & 0x40000000)) return;
     switch (M2C_FIELD(arg0, s32 *, 0x44)) {
     default:
     fail:
@@ -12854,8 +12853,6 @@ extern "C" void fn_800BCA14(void *arg0) {
     case 6:
         break;
     }
-done:
-    ;
 }
 #pragma cplusplus reset
 
