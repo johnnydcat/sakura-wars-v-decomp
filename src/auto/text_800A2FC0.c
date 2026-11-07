@@ -417,6 +417,13 @@ struct VSlot10Arg {
     u8 pad[0x10];
     virtual void v00(s32);
 };
+struct VObj4Set {
+    u8 pad[4];
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03(s32, s32);
+};
 #pragma cplusplus reset
 struct Unk803ED228 { s32 a, b, c; };
 static inline void Mtx44_Ortho2D(f32 *m, f32 sx, f32 sy, f32 tx, f32 ty, f32 zero, f32 one, f32 z) {
