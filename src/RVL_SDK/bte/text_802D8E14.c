@@ -5743,7 +5743,7 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     const u8 *info = arg3;
     u16 buf[3];
     u16 state;
- u16 b,a;
+ u16 a,b;
     s32 flag = 0;
     u32 i;
 
@@ -5775,9 +5775,9 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
                         fn_802E5D68((u16) i, buf, buf[0], buf[1]);
                     }
                 } else if ((s32)arg3 != 0) {
-                    a=M2C_FIELD(info,u16*,0); b=M2C_FIELD(info,u16*,2);
+                    b=M2C_FIELD(info,u16*,2); a=M2C_FIELD(info,u16*,0);
  M2C_FIELD(entry,u16*,36)=a; M2C_FIELD(entry,u16*,38)=b;
-                    a=M2C_FIELD(info,u16*,4); b=M2C_FIELD(info,u16*,6);
+                    b=M2C_FIELD(info,u16*,6); a=M2C_FIELD(info,u16*,4);
  M2C_FIELD(entry,u16*,40)=a; M2C_FIELD(entry,u16*,42)=b;
                     M2C_FIELD(entry, u16 *, 0x2C) = M2C_FIELD(info, u16 *, 8);
                     M2C_FIELD(entry, u16 *, 0x2E) = M2C_FIELD(info, u16 *, 0xA);
@@ -13264,6 +13264,7 @@ break;
 
 #pragma push
 #pragma opt_propagation off
+typedef struct BteStateA3AC { u8 pad[0x68]; u8 state; u8 pad69[3]; void *connection; } BteStateA3AC;
 void fn_802FA3AC(void *arg0,u32 arg1,void *arg2) {
 #pragma global_optimizer on
 extern u8 lbl_804DC788[],lbl_8041F494[],lbl_8041F514[];
@@ -15634,6 +15635,7 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     return p;
 }
 
+#pragma opt_lifetimes off
 void fn_80300448(void) {
     void fn_802D8780(void *, const void *);
     u8 fn_802E6338(s32, const u8 *, s32, s32, s32, s32, s32);
@@ -15657,11 +15659,11 @@ void fn_80300448(void) {
     M2C_FIELD(lbl_804DCBA0, u16 *, 0x22) = 0xFFFF;
     M2C_FIELD(lbl_804DCBA0, u16 *, 0x462C) = 0xF0;
     M2C_FIELD(lbl_804DCBA0, u16 *, 0x462E) = 0x15;
-    if (fn_802E6338(0, lbl_8041FB58, 0, 0, 1, 0, 0) == 0) {
+    if (fn_802E6338(0, msg, 0, 0, 1, 0, 0) == 0) {
         if (lbl_804DCBA0[0x4630] >= 1) {
             fn_802D8780((void *)0xA0000, msg + 0x14);
         }
-    } else if (fn_802E6338(1, lbl_8041FB58, 0, 0, 1, 0, 0) == 0) {
+    } else if (fn_802E6338(1, msg, 0, 0, 1, 0, 0) == 0) {
         if (lbl_804DCBA0[0x4630] >= 1) {
             fn_802D8780((void *)0xA0000, msg + 0x38);
         }
@@ -15684,9 +15686,7 @@ void fn_80300448(void) {
         }
     }
 }
-
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes reset
 void fn_803005E8(void *arg0,u16 arg1,s32 arg2,s32 arg3) {
 ConnEntry *fn_80301D54(void);
 void *memcpy(void *,const void *,u32);
