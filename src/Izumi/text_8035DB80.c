@@ -1,5 +1,6 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct IzumiDrawRange { s32 first, last; } IzumiDrawRange;
 
 static inline s32 TextureFlags(s32 enabled) {
     s32 flags = 0;
@@ -3943,7 +3944,6 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
     u32 p;
     s32 off;
     u32 t;
-    u32 size;
 
     M2C_FIELD(arg0, u32 *, 4) &= 0xBFFFFFFF;
     fn_80362898(arg0);
@@ -3958,8 +3958,7 @@ M2C_UNK fn_80362720(Obj80362 *arg0, s32 arg1) {
         fn_80362898(arg0);
         return 0;
     }
-    size = 0x80;
-    p = (u32) fn_80372F00(size * (arg1 + 1));
+    p = (u32) fn_80372F00((arg1 + 1) * 0x80);
     arg0->unk19C = (void *) p;
     if (p == 0) {
         fn_8036A57C(3, 0x57);
@@ -5117,18 +5116,19 @@ void fn_8036491C(u8 *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_803649E0(void *arg0,s32 arg1,s32 arg2,u32 arg3) {
+s32 fn_803649E0(u8 *arg0,s32 arg1,u16 arg2,u32 arg3) {
  u8 *fn_80365348(u8*,u32);
  s32 fn_80364CF4(void*,u16);
  u8 fn_80363F84(s32);
  M2C_UNK DCFlushRange(void*,u32);
  u8 *ret;
- u8 *src;
+ s32 col,row,i,y,x;
  u8 byte;
  u8 pixel;
- s32 hi,lo;
- s32 x,y,i,row,col,shift;
- u32 off;
+ s32 shift;
+ u8 lo,hi;
+ u8 *src;
+ u32 off,a,b;
  if(!M2C_FIELD(arg0,void**,0xE3C)) return 0;
  pixel=0;
  if(arg3==1) ret=fn_80365348(arg0,arg2);
@@ -5172,13 +5172,15 @@ s32 fn_803649E0(void *arg0,s32 arg1,s32 arg2,u32 arg3) {
     pixel=(u8)((lo<<4)|hi);
     break;
    case 16:
-    pixel=(u8)((byte<<4)|(byte>>4));
+    pixel=(u8)(((byte&0xF)<<4)|(byte>>4));
     hi=(byte>>4)&0xF;
     lo=byte&0xF;
     i++; src++;
     break;
    }
-   off=((((col+y*M2C_FIELD(arg0,u16*,0xDE8))>>3)+(((row+x*M2C_FIELD(arg0,u16*,0xDE8))>>3)*(((u32)M2C_FIELD(arg0,u16*,0xDE6)+7)>>3)))<<5)+((((col+y*M2C_FIELD(arg0,u16*,0xDE8))>>1)&3)+(((row+x*M2C_FIELD(arg0,u16*,0xDE8))*4)&0x1C));
+   a=row+x*M2C_FIELD(arg0,u16*,0xDE8);
+   b=col+y*M2C_FIELD(arg0,u16*,0xDE8);
+   off=(((b>>3)+(a>>3)*(((u32)M2C_FIELD(arg0,u16*,0xDE6)+7)>>3))<<5)+(((b>>1)&3)+((a&7)<<2));
    if(pixel) M2C_FIELD(arg0,u8**,0xE3C)[off]=(u8)((hi<<4)|lo);
    else M2C_FIELD(arg0,u8**,0xE3C)[off]=0;
    pixel=0;
@@ -5439,8 +5441,7 @@ void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, 
  u8 fn_80363F84(s32);
  u32 px;
  s32 dx;
- u8 mask, initial, value;
- s32 output;
+ u8 mask, initial, value, output;
  u32 col,row;
  s32 offset;
  if(clip==0) clip=width;
@@ -5459,18 +5460,18 @@ void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, 
    case 4:
     switch(mask) {case 0xC0: value>>=6; break; case 0x30: value>>=4; break; case 0xC: value>>=2; break;}
     mask>>=2; if(!mask) {mask=initial; offset++;}
-    output=(u8)(fn_80363F84(value)<<((px&1)?4:0)); break;
+    output=fn_80363F84(value)<<((px&1)?4:0); break;
    case 8:
     if((s32)mask==0xF0) value>>=4;
     mask>>=4; if(!mask) {mask=initial; offset++;}
-    output=(u8)(fn_80363FA4(value)<<((px&1)?4:0)); break;
+    output=fn_80363FA4(value)<<((px&1)?4:0); break;
    case 16:
     if(value>0xF) value>>=4;
     mask>>=4; if(!mask) {mask=initial; offset++;}
-    { u32 pixel=value; if(pixel) { if(px&1) pixel=value<<4; output=(u8)pixel; } }
+    { u32 pixel=value; if(pixel) { if(px&1) pixel=value<<4; output=pixel; } }
     break;
    }
-   if(col<clip && (u8)output) dst[(dx+M2C_FIELD(arg0,u16 *,0xDE4)*(s32)(y+row))/2]|=output;
+   if(col<clip && output) dst[(dx+M2C_FIELD(arg0,u16 *,0xDE4)*(s32)(y+row))/2]|=output;
    output=0;
   }
  }
