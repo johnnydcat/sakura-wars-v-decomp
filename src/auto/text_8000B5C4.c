@@ -36355,6 +36355,19 @@ void fn_8005D81C(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+void fn_8005D85C(void *arg0, f32 farg0) {
+    extern const f32 lbl_80571638;
+    M2C_UNK fn_8005D9A8();
+    void fn_8005DE24(s32 *);
+    u32 raw;
+    if (M2C_FIELD(arg0, u32 *, 0) & 1) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x40);
+        if ((s32)((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)) == 3 && lbl_80571638 != farg0) fn_8005D9A8(arg0);
+        fn_8005DE24((s32 *)arg0);
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 1;
+}
+
 #pragma dont_inline on
 void fn_8005D8D8(void *arg0) {
     M2C_UNK fn_80022D84(void *);
