@@ -865,10 +865,6 @@ s32 fn_8000B214(s32,s32);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
-static inline void SetMenuStateDD498(void *obj, void (StateObj34::*state)()) {
- ((StateObj34*)obj)->state=state;
- ((StateObj34*)obj)->unk4C=0;
-}
 extern "C" static inline void SetStateDA7B8(void *obj, const Triple *state) {
  typedef void (StateObj34::*State)();
  ((StateObj34*)obj)->state=*(const State*)state;
