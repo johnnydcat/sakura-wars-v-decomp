@@ -14568,8 +14568,8 @@ s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
     u32 raw;
     u32 magic;
     s32 size;
-    u32 code;
     s32 value8;
+    u32 code;
     s32 blockSize;
 
     magic = (u32) p[0] | ((u32) p[1] << 8) | ((u32) p[2] << 16) | ((u32) p[3] << 24);
@@ -18423,10 +18423,8 @@ s32 fn_8024F868(void *arg0) {
  s32 fn_8024E93C();
  s32 fn_8024EBDC(void *);
  s32 f,e,d,c,b,a;
- s32 count,h,w;
+ s32 count,h,w,size,extra,result,total;
  s32 type, frame, sum, sum2;
- s32 result,total;
- s32 size,extra;
  if(!arg0) {fn_8024E658((s32)(lbl_803CF5AC+0x25));return 0;}
  type=M2C_FIELD(arg0,s32 *,0);
  if(type==7 || type==6 || type==10) {fn_8024E658((s32)(lbl_803CF5AC+0x52));return 0;}
@@ -29172,12 +29170,16 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     b0 = p[0];
     b1 = p[1];
     mark = b0 << 8 | b1;
-    mark = (mark << 8) | p[2];
-    mark = (mark << 8) | p[3];
+    mark <<= 8;
+    mark |= p[2];
+    mark <<= 8;
+    mark |= p[3];
     if (mark != 0x1BF) {
         mark2 = p[-2] << 8 | p[-1];
-        mark2 = (mark2 << 8) | b0;
-        mark2 = (mark2 << 8) | b1;
+        mark2 <<= 8;
+        mark2 |= b0;
+        mark2 <<= 8;
+        mark2 |= b1;
         p -= 2;
         q += 2;
         if (mark2 != 0x1BF) {
@@ -29219,11 +29221,11 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             fn_80272210(temp, (s32 *)arg0 + 0x22);
             fn_8028280C(temp);
         }
+        obj = M2C_FIELD(arg0, s32 *, 0x2670);
         a = M2C_FIELD(arg0, s32 *, 0xAC);
         b = M2C_FIELD(arg0, s32 *, 0xB0);
-        obj = M2C_FIELD(arg0, s32 *, 0x2670);
-        c = M2C_FIELD(arg0, s32 *, 0xB4);
         M2C_FIELD(arg0, s32 *, 0x940) = a;
+        c = M2C_FIELD(arg0, s32 *, 0xB4);
         M2C_FIELD(arg0, s32 *, 0x944) = b;
         M2C_FIELD(arg0, s32 *, 0x948) = c;
         if (obj == 0) {
@@ -40192,7 +40194,7 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
     s32 *dst;
     f64 nearValue = M2C_FIELD(arg0, f32 *, 0x3C);
     f64 farValue = M2C_FIELD(arg0, f32 *, 0x40);
-    f64 a, b, scale;
+    f64 scale, a, b;
     const f32 *constants = lbl_803D2500;
     s32 i;
     union { f64 d; u32 w[2]; } u;
@@ -40222,8 +40224,8 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
         src = (u32 *) arg1;
         dst = (s32 *) arg2;
         scale = M2C_FIELD(constants, const f64 *, 0x10) / (farValue - nearValue);
-        a = scale * (M2C_FIELD(constants, const f64 *, 0x30) * farValue);
-        b = farValue * (nearValue * (M2C_FIELD(constants, const f64 *, 0x30) * scale));
+        a = (M2C_FIELD(constants, const f64 *, 0x30) * farValue) * scale;
+        b = farValue * (M2C_FIELD(constants, const f64 *, 0x30) * scale * nearValue);
         for (i = 0; i < 0x100; i++) {
             if (*src == 0) {
                 *src = 1;
@@ -41572,8 +41574,9 @@ done:
         return -0xC8;
     }
     if (ret != 0) {
+        s16 st = 2;
         M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-        M2C_FIELD(arg0, s16 *, 0x38) = 2;
+        M2C_FIELD(arg0, s16 *, 0x38) = st;
         M2C_FIELD(arg0, s16 *, 0x36) = 1;
         M2C_FIELD(arg0, s32 *, 0x24) = 0;
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
