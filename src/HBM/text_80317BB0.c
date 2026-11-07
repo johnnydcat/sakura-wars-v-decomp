@@ -2061,6 +2061,8 @@ void fn_8031A6B0(u8 *arg0) {
     }
 }
 
+#pragma push
+#pragma dont_inline on
 void fn_8031A790(void *arg0) {
     M2C_UNK fn_8034B0C0(void *);
     s32 i;
@@ -2071,6 +2073,7 @@ void fn_8031A790(void *arg0) {
         arg0 = (u8 *)arg0 + 0x68;
     }
 }
+#pragma pop
 
 void fn_8031A7F0(void) {
     s32 fn_8034B500(void);
