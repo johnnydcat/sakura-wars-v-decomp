@@ -1703,39 +1703,8 @@ void fn_80304C60(void) {
     fn_8030B5C0(0, 0, fn_80305500);
 }
 
-static inline s32 CheckCancel4D30(u32 cmd)
-{
- extern s32 lbl_805704B0, lbl_805704B4, lbl_80570530;
- extern u8 lbl_804E5D20[];
- extern void (*lbl_80570520)(s32, void *);
- void fn_80307250(void);
- u8 *block;
- void (*cb)(s32, void *);
- s32 cancelled;
-        if (lbl_805704B0 != 0) {
-            block = (u8 *)lbl_80570530;
-            lbl_805704B4 = cmd;
-            lbl_805704B0 = cancelled = 0;
-            lbl_80570530 = (s32)lbl_804E5D20;
-            M2C_FIELD(block, s32 *, 0xC) = 10;
-            cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
-            if (cb) {
-                cb(-3, block);
-            }
-            if (lbl_80570520) {
-                lbl_80570520(0, block);
-            }
-            fn_80307250();
-            ++cancelled;
-        } else {
-            cancelled = 0;
-        }
-
- return cancelled;
-}
-
 #pragma push
-#pragma opt_common_subs off
+#pragma global_optimizer on
 void fn_80304D30(arg0)
 u32 arg0;
 {
@@ -1776,6 +1745,7 @@ u32 arg0;
     u32 saved;
     u32 status;
     u32 cmd;
+    s32 cancelled;
     u32 mask;
 
     level = OSDisableInterrupts();
@@ -1822,7 +1792,7 @@ u32 arg0;
         cmd = 5;
     }
     {
-        u8 cancelled;
+
         if (lbl_805704B0 != 0) {
             block = (u8 *)lbl_80570530;
             lbl_805704B4 = cmd;
