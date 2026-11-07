@@ -18,6 +18,13 @@ extern f64 lbl_80574458;
 extern f32 lbl_805743DC, lbl_805743F0, lbl_80574460, lbl_80574464, lbl_80574468, lbl_8057446C, lbl_80574470, lbl_80574474;
 static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&0xFF0000)|(x<<24)); }
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
+typedef union { f64 d; u32 words[2]; } FloatBits3848;
+static inline f32 UnsignedFloat3848(u32 value, f64 magic) {
+    FloatBits3848 bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = value;
+    return (f32)(bits.d - magic);
+}
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
@@ -2587,14 +2594,15 @@ void fn_801F32E8(void *arg0, s32 arg1) {
     s32 fn_8039E1C8(s32);
     u8 *ep;
     void *obj;
-    s32 mode, idx, i, a, b;
+    s32 mode, idx, i, a, b, j;
     f32 f29, f30, f28, x;
 
     if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) != 0) return;
     mode = M2C_FIELD(arg0, s32 *, 0x1B4);
     idx = M2C_FIELD(arg0, s32 *, 0x1B8) * 2 + 1;
     switch (mode) {
-    case 1:
+    case 1: {
+        f32 x, z;
         M2C_FIELD(arg0, s32 *, 0x1C4) = 2;
         obj = fn_8000D760(0x98);
         if (obj != NULL) obj = fn_8035F4FC(obj, fn_800BE474(arg1, idx));
@@ -2620,14 +2628,14 @@ void fn_801F32E8(void *arg0, s32 arg1) {
             obj = ((void *(*)(void *, void *, void *, void *))fn_8036A9B4)(obj, M2C_FIELD(arg0, void **, 0x1D0), M2C_FIELD(arg0, void **, 0x1D8), M2C_FIELD(arg0, void **, 0x1D4));
         }
         M2C_FIELD(arg0, void **, 0x1E0) = obj;
-        f29 = lbl_80574418 + fn_8039E128(lbl_8057441C);
+        z = lbl_80574418 + fn_8039E128(lbl_8057441C);
         f30 = lbl_80574420 + fn_8039E128(lbl_8057441C);
-        SetEffectPosition((u8 *)arg0 + 0x1E4, f30, lbl_805743FC, f29, lbl_805743D8);
-        f29 = lbl_80574424 + fn_8039E128(lbl_8057441C);
+        SetEffectPosition((u8 *)arg0 + 0x1E4, f30, lbl_805743FC, z, lbl_805743D8);
+        z = lbl_80574424 + fn_8039E128(lbl_8057441C);
         f30 = lbl_80574428 + fn_8039E128(lbl_8057441C);
-        SetEffectPosition((u8 *)arg0 + 0x250, f30, lbl_805743FC, f29, lbl_805743D8);
+        SetEffectPosition((u8 *)arg0 + 0x250, f30, lbl_805743FC, z, lbl_805743D8);
         ep = (u8 *)arg0;
-        for (i = 0; i < 2; i++) {
+        for (j = 0; j < 2; j++) {
             a = fn_80381544((f32) (u32) fn_8039E1C8(0x168)) - 0xB4;
             M2C_FIELD(ep, s32 *, 0x234) = (a << 16) / 360;
             M2C_FIELD(ep, f32 *, 0x238) = (f32) (u32) fn_8039E1C8(0x1E);
@@ -2635,6 +2643,7 @@ void fn_801F32E8(void *arg0, s32 arg1) {
             ep += 0x6C;
         }
         return;
+    }
     case 3:
         M2C_FIELD(arg0, s32 *, 0x1C4) = 3;
         obj = fn_8000D760(0x98);
