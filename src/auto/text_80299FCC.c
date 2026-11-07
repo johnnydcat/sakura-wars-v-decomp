@@ -239,8 +239,8 @@ static inline BOOL appendListNode(void *arg0) {
         M2C_FIELD(node, s32 *, 0xC) = 0;
         M2C_FIELD(node, s32 *, 0x10) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
-        M2C_FIELD(block, void **, 0xC) = (u8 *) node + 0xC;
-        M2C_FIELD(block, void **, 0x10) = (u8 *) node + 0xC;
+        M2C_FIELD(block, void **, 0xC) = (void *) ((u32) node + 0xC);
+        M2C_FIELD(block, void **, 0x10) = (void *) ((u32) node + 0xC);
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1723,22 +1723,24 @@ static inline s32 GetObjPriority(u8 *obj) {
 }
 
 s32 fn_8029C3E0(void *arg0, s32 arg1) {
-u8 *node;u8 *best; s32 bestPriority; s32 priority; s32 value;
+u8 *node;u8 *best; s32 bestPriority; 
 if(M2C_FIELD(arg0,s32 *,0xC)==0)return 0;
 if(M2C_FIELD(arg0,s32 *,0)>=M2C_FIELD(arg0,s32 *,0xC)) {
 bestPriority=128;best=NULL;
-node=M2C_FIELD(arg0,u8 **,4);
-arg0=(u8 *)arg0+4;
-for(;node!=arg0;node=*(u8 **)node) {
+for(node=M2C_FIELD(arg0,u8 **,4);node!=(u8 *)arg0+4;node=*(u8 **)node) {
 u8 *obj=node-0x108;
+s32 value;
+s32 priority;
 value=M2C_FIELD(obj,u8 *,0x98)+M2C_FIELD(obj,s32 *,0x50);
 priority=value>127?127:(value<0?0:value);
 if(bestPriority>priority){best=obj;bestPriority=priority;}
 }
 if(best==NULL)return 0;
+{ s32 value; s32 priority;
 value=M2C_FIELD(best,u8 *,0x98)+M2C_FIELD(best,s32 *,0x50);
 priority=value>127?127:(value<0?0:value);
 if(arg1<priority)return 0;
+}
 }
 return 1;
 }
