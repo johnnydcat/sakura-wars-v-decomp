@@ -8441,8 +8441,8 @@ void fn_8030A790(void *,void (*)(s32)); void fn_8034BE40(void *,s32);
 extern s32 lbl_80570718; extern s32 lbl_80570720;
 extern char lbl_804285D0[],lbl_804285F4[]; extern u8 lbl_804EE000[];
 u32 count; s32 size,type,remain;
-s32 rc; u32 *ticket,*table,*header,*part,*tmd,*views,*p;
-u64 title; u32 mem,arena; u8 i;
+u32 *views; s32 rc; u32 *ticket,*table,*header,*part,*tmd;
+u64 title; u32 arena,mem; u8 i; u32 *p;
 count=1; rc=-1; size=0;
 header=OSAllocFromMEM1ArenaLo(0x20,0x20);
 table=OSAllocFromMEM1ArenaLo(0x800,0x20);
@@ -8474,7 +8474,7 @@ p=table;part=0;
 for(i=0;i<header[0];p+=2,i++) {if(p[1]==(u32)lbl_80570718)part=p;}
 if(!part){p=table+8;for(i=0;i<header[2];p+=2,i++){if(p[1]==(u32)lbl_80570718)part=p;}}
 if(!part){OSReport(lbl_804285F4);fn_80352510();}
-*(u32 *)0x80003194=part[1];*(u32 *)0x80003198=part[0];
+*(volatile u32 *)0x80003194=part[1];*(volatile u32 *)0x80003198=part[0];
 lbl_80570720=0;
 if (*(u8 *)0x80003187==0x80) fn_8030AB90(part[0],ticket,size,tmd,0,0,fn_8034D760);
 else fn_8030A920(part[0],0,0,0,tmd,fn_8034D760);
@@ -8848,6 +8848,9 @@ void fn_8034EE50(void) {
     OSFatalParam *fp;
     u32 len;
     u32 retrace;
+    f32 Y, Cb, Cr;
+    u8 *p;
+    s32 i, j;
 
     OSEnableInterrupts();
     fp = &lbl_804EE2E8;
@@ -8858,27 +8861,21 @@ void fn_8034EE50(void) {
     fn_8034FB10(fontData, OSGetArenaLo());
     xfb = OSAllocFromMEM1ArenaLo(640 * 480 * 2, 32);
     bgRgb = fp->bg;
-    {
-        f32 Y, Cb, Cr;
-        Y = 0.257f * bgRgb.r + 0.504f * bgRgb.g + 0.098f * bgRgb.b + 16.0f + 0.5f;
-        Cb = -0.148f * bgRgb.r - 0.291f * bgRgb.g + 0.439f * bgRgb.b + 128.0f + 0.5f;
-        Cr = 0.439f * bgRgb.r - 0.368f * bgRgb.g - 0.071f * bgRgb.b + 128.0f + 0.5f;
-        bgYuv.r = (u8)(Y > 235.0f ? 235.0f : (Y < 16.0f ? 16.0f : Y));
-        bgYuv.g = (u8)(Cb > 240.0f ? 240.0f : (Cb < 16.0f ? 16.0f : Cb));
-        bgYuv.b = (u8)(Cr > 240.0f ? 240.0f : (Cr < 16.0f ? 16.0f : Cr));
-        bgYuv.a = 0;
-    }
+    Y = 0.257f * bgRgb.r + 0.504f * bgRgb.g + 0.098f * bgRgb.b + 16.0f + 0.5f;
+    Cb = -0.148f * bgRgb.r - 0.291f * bgRgb.g + 0.439f * bgRgb.b + 128.0f + 0.5f;
+    Cr = 0.439f * bgRgb.r - 0.368f * bgRgb.g - 0.071f * bgRgb.b + 128.0f + 0.5f;
+    bgYuv.r = (u8)(Y > 235.0f ? 235.0f : (Y < 16.0f ? 16.0f : Y));
+    bgYuv.g = (u8)(Cb > 240.0f ? 240.0f : (Cb < 16.0f ? 16.0f : Cb));
+    bgYuv.b = (u8)(Cr > 240.0f ? 240.0f : (Cr < 16.0f ? 16.0f : Cr));
+    bgYuv.a = 0;
     bgCopy = bgYuv;
-    {
-        u8 *p = xfb;
-        s32 y, x;
-        for (y = 0; y < 480; y++) {
-            for (x = 0; x < 640; x += 2) {
-                *p++ = bgCopy.r;
-                *p++ = bgCopy.g;
-                *p++ = bgCopy.r;
-                *p++ = bgCopy.b;
-            }
+    p = xfb;
+    for (j = 0; j < 480; j++) {
+        for (i = 0; i < 640; i += 2) {
+            *p++ = bgCopy.r;
+            *p++ = bgCopy.g;
+            *p++ = bgCopy.r;
+            *p++ = bgCopy.b;
         }
     }
     fn_802BC580(xfb);
@@ -8888,16 +8885,13 @@ void fn_8034EE50(void) {
     while ((s32)(fn_802BC670() - retrace) < 2) {
     }
     fgRgb = fp->fg;
-    {
-        f32 Y, Cb, Cr;
-        Y = 0.257f * fgRgb.r + 0.504f * fgRgb.g + 0.098f * fgRgb.b + 16.0f + 0.5f;
-        Cb = -0.148f * fgRgb.r - 0.291f * fgRgb.g + 0.439f * fgRgb.b + 128.0f + 0.5f;
-        Cr = 0.439f * fgRgb.r - 0.368f * fgRgb.g - 0.071f * fgRgb.b + 128.0f + 0.5f;
-        fgYuv.r = (u8)(Y > 235.0f ? 235.0f : (Y < 16.0f ? 16.0f : Y));
-        fgYuv.g = (u8)(Cb > 240.0f ? 240.0f : (Cb < 16.0f ? 16.0f : Cb));
-        fgYuv.b = (u8)(Cr > 240.0f ? 240.0f : (Cr < 16.0f ? 16.0f : Cr));
-        fgYuv.a = 0;
-    }
+    Y = 0.257f * fgRgb.r + 0.504f * fgRgb.g + 0.098f * fgRgb.b + 16.0f + 0.5f;
+    Cb = -0.148f * fgRgb.r - 0.291f * fgRgb.g + 0.439f * fgRgb.b + 128.0f + 0.5f;
+    Cr = 0.439f * fgRgb.r - 0.368f * fgRgb.g - 0.071f * fgRgb.b + 128.0f + 0.5f;
+    fgYuv.r = (u8)(Y > 235.0f ? 235.0f : (Y < 16.0f ? 16.0f : Y));
+    fgYuv.g = (u8)(Cb > 240.0f ? 240.0f : (Cb < 16.0f ? 16.0f : Cb));
+    fgYuv.b = (u8)(Cr > 240.0f ? 240.0f : (Cr < 16.0f ? 16.0f : Cr));
+    fgYuv.a = 0;
     fgCopy = fgYuv;
     fn_8034E810(xfb, 640, 480, (u8 *)&fgCopy, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
     DCFlushRange(xfb, 640 * 480 * 2);
