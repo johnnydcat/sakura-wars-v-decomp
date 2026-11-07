@@ -933,37 +933,16 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 
 #pragma dont_inline off
 void fn_80331020(void *arg0, s32 arg1) {
-    typedef struct {
-        Pair80333CA0 head;
-        s32 c;
-    } Triple2;
-    extern Triple2 lbl_80425338[4];
-    Triple2 *tbl;
-    Triple2 *src;
-
-    tbl = lbl_80425338;
-    switch (arg1) {
-    case 0:
-        src = &tbl[0];
-        ((Triple2 *) ((u8 *) arg0 + 4))->head = src->head;
-        ((Triple2 *) ((u8 *) arg0 + 4))->c = src->c;
-        return;
-    case 1:
-        src = &tbl[1];
-        ((Triple2 *) ((u8 *) arg0 + 4))->head = src->head;
-        ((Triple2 *) ((u8 *) arg0 + 4))->c = src->c;
-        return;
-    case 2:
-        src = &tbl[2];
-        ((Triple2 *) ((u8 *) arg0 + 4))->head = src->head;
-        ((Triple2 *) ((u8 *) arg0 + 4))->c = src->c;
-        return;
-    default:
-        src = &tbl[3];
-        ((Triple2 *) ((u8 *) arg0 + 4))->head = src->head;
-        ((Triple2 *) ((u8 *) arg0 + 4))->c = src->c;
-        return;
-    }
+typedef struct { Pair80333CA0 head; s32 c; } Triple2;
+extern Triple2 lbl_80425338[4];
+Triple2 *tbl; Triple2 *src;
+tbl=lbl_80425338;
+switch(arg1){
+case 0: src=&tbl[0]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; return;
+case 1: src=&tbl[1]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; return;
+case 2: src=&tbl[2]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; return;
+default: src=&tbl[3]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; return;
+}
 }
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
@@ -1614,8 +1593,9 @@ void fn_80332100(M2C_UNK arg0, void *arg1) {
         }
         temp_f1 = fn_80330A70((void *) temp_r30);
         temp_f3 = M2C_FIELD(arg1, f32 *, 8);
+        temp_f1 = temp_f1 - temp_f3;
         temp_f4 = (f32) temp_r31 * var_f31;
-        temp_r4 = (s32) ((temp_f1 - temp_f3) / temp_f4);
+        temp_r4 = (s32) (temp_f1 / temp_f4);
         temp_f0 = temp_f4 * (f32) (temp_r4 + 1);
         fn_80330A30((void *) temp_r30, temp_f3 + temp_f0);
     }
