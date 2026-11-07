@@ -82,6 +82,8 @@ typedef struct Scene83BF4 { u32 unk0, flags; u8 pad08[0x40]; s32 state; void *lo
 typedef struct { s32 a, b, c; } S3_801AE0DC;
 typedef struct NumConfigA3494 { u8 pad[0x4C]; u32 count; u8 *entries; } NumConfigA3494;
 extern u8 lbl_80405F50[];
+extern u8 lbl_804053F0[];
+extern const f64 lbl_80573340;
 extern const f32 lbl_805734F8,lbl_805734FC;
 extern const char lbl_803C25B8[];
 extern const f32 lbl_805735E8;
