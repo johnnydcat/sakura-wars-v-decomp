@@ -2,6 +2,11 @@
 #include "common.h"
 
 typedef s32 SdpInitResult;
+static inline void BteBuildCommandCD38(u8 *p, u8 b) {
+ M2C_FIELD(p,u16*,2)=4;
+ M2C_FIELD(p,u16*,4)=0;
+ p[8]=0xA; p[9]=0xC; p[10]=1; p[11]=b;
+}
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
 
 typedef struct BteHidConnView { u8 pad0[0xD]; u8 handle; u8 padE[0x5A]; u8 state; u8 pad69[3]; u8 *link; } BteHidConnView;
@@ -6634,8 +6639,8 @@ void fn_802E8700(void) {
         fn_802D8780((void *) 0xD0003, lbl_8041C9D8);
     }
     M2C_FIELD(p, u32 *, 0x194C) = 0;
-    memset((void *) (lbl_804D8ED8 + 0x1954), 0xFF, 6);
-    fn_802EBF38(p + 0x27B4);
+    memset(&lbl_804D8ED8[0x1954], 0xFF, 6);
+    fn_802EBF38(&p[0x27B4]);
 }
 
 #pragma push
@@ -7488,6 +7493,7 @@ void fn_802EA4E4(void) {
 }
 #pragma opt_common_subs reset
 #pragma global_optimizer off
+#pragma opt_propagation off
 void fn_802EA544(void) {
  void fn_802EA5B4(const void *,u16,u32,s32);
  void fn_802EA740(u16,s32);
@@ -7495,18 +7501,23 @@ void fn_802EA544(void) {
  void fn_802EAA58(u32,u16 *);
  void fn_802EAC44(u32,s32);
  void fn_802EAE3C(u32,s32);
- void fn_802EAF4C(u32 arg0, s32 arg1);
- *(void **)(lbl_804DB6A0 + 0x84)=(void*)fn_802EA5B4;
- *(void **)(lbl_804DB6A0 + 0x88)=(void*)fn_802EA740;
- *(void **)(lbl_804DB6A0 + 0x8C)=0;
- *(void **)(lbl_804DB6A0 + 0x90)=(void*)fn_802EA91C;
- *(void **)(lbl_804DB6A0 + 0x94)=(void*)fn_802EAA58;
- *(void **)(lbl_804DB6A0 + 0x98)=(void*)fn_802EAC44;
- *(void **)(lbl_804DB6A0 + 0x9C)=0;
- *(void **)(lbl_804DB6A0 + 0xA0)=0;
- *(void **)(lbl_804DB6A0 + 0xA4)=(void*)fn_802EAE3C;
- *(void **)(lbl_804DB6A0 + 0xA8)=(void*)fn_802EAF4C;
+ void fn_802EAF4C(u32,s32);
+ u8 *base;
+ void *first;
+ first=(void*)fn_802EA5B4;
+ base=lbl_804DB6A0;
+ *(void **)(base + 0x84)=first;
+ *(void **)(base + 0x88)=(void*)fn_802EA740;
+ *(void **)(base + 0x8C)=0;
+ *(void **)(base + 0x90)=(void*)fn_802EA91C;
+ *(void **)(base + 0x94)=(void*)fn_802EAA58;
+ *(void **)(base + 0x98)=(void*)fn_802EAC44;
+ *(void **)(base + 0x9C)=0;
+ *(void **)(base + 0xA0)=0;
+ *(void **)(base + 0xA4)=(void*)fn_802EAE3C;
+ *(void **)(base + 0xA8)=(void*)fn_802EAF4C;
 }
+#pragma opt_propagation reset
 
 #pragma global_optimizer off
 void fn_802EA5B4(const void *arg0, u16 arg1, u32 arg2, s32 arg3) {
@@ -8436,24 +8447,12 @@ fn_802E96E8(p);return 1;
 }
 #pragma pop
 s32 fn_802ED320(s32 arg0) {
-    void *fn_802D5BC0(s32);
-    void fn_802E96E8(void *);
-    struct { u16 event; u16 len; u16 offset; u16 layer; u8 data[4]; } *p;
-    u8 *pp;
-
-    p = fn_802D5BC0(2);
-    if (p == NULL) {
-        return 0;
-    }
-    p->len = 4;
-    p->offset = 0;
-    pp = (u8 *)(p) + 8 + p->offset;
-    *pp++ = 0x22;
-    *pp++ = 0xC;
-    *pp++ = 1;
-    *pp++ = arg0;
-    fn_802E96E8(p);
-    return 1;
+void *fn_802D5BC0(s32); void fn_802E96E8(void *);
+BteCommandPacket *p=fn_802D5BC0(2);
+if(!p)return 0;
+p->length=4;p->offset=0;p->opcodeLow=0x22;p->opcodeHigh=12;p->parameterLength=1;
+M2C_FIELD(p,u8*,11)=arg0;
+fn_802E96E8(p);return 1;
 }
 
 void fn_802ED394(void *arg0, void *arg1) {
@@ -10947,18 +10946,20 @@ void *fn_802F3ED0(u8 *arg0) {
 #pragma pop
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
-    struct Obj { u8 pad[0x50]; u8 *buf; } *obj = *(struct Obj **)(lbl_804DBFA0 + 0x7BC);
+    u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
     u8 *buf;
     u8 *q;
+    u16 len;
 
-    if (obj == NULL || (buf = obj->buf) == NULL) {
+    if (obj == NULL || (buf = *(u8 **)(obj + 0x50)) == NULL) {
         return 1;
     }
     q = buf + *(u16 *)(buf + 4);
-    if ((u16)(q[0xC] + (q[0xD] << 8)) > *(u16 *)(buf + 2) - 8) {
+    len = q[0xC] + (q[0xD] << 8);
+    if (len > *(u16 *)(buf + 2) - 8) {
         return 0;
     }
-    obj->buf = NULL;
+    *(u8 **)(obj + 0x50) = NULL;
     return 1;
 }
 
