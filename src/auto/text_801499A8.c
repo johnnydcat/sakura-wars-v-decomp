@@ -115,6 +115,10 @@ static inline GroupEntry *group_find(void *mgr, s32 id) {
     }
     return NULL;
 }
+#pragma push
+#pragma opt_loop_align off
+#pragma loop_align 4
+#pragma align_loops off
 static inline GroupEntry *group_find_n(void *mgr, s32 id, u32 count) {
     u32 i;
     for (i = 0; i < count; i++) {
@@ -520,6 +524,7 @@ extern "C" void *lbl_8056FF68;
 #pragma opt_common_subs off
 #pragma opt_loop_align off
 #pragma loop_align 4
+#pragma align_loops off
 extern "C" void fn_8014A4C4(void *arg0) {
 s32 fn_8019F184(void); void fn_801A1818(s32,s32,s32,s32,f32);
 s32 prev,next; s32 id; s32 removed,enabled; u32 count;
@@ -565,6 +570,7 @@ if(enabled) {p=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x80):NULL;M2C_FIELD(p
 if(id)((VObj801499A8*)((u8*)arg0+0x34))->slot1(0x7A);
 }
 }
+#pragma align_loops reset
 #pragma loop_align reset
 #pragma opt_loop_align reset
 #pragma opt_common_subs reset
