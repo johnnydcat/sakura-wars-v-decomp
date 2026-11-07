@@ -4421,7 +4421,6 @@ void lowCallback(s32 arg0) {
     lowDone_8056F778 = 1;
 }
 
-#pragma global_optimizer off
 s32 __DVDCheckDevice(void) {
  void OSFatal(Color,Color,const char*);
  u32 OSGetPhysicalMem2Size(void);void __OSGetIOSRev(void*);
@@ -9094,7 +9093,7 @@ void __GXPEInit(void) {
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
  u8 *gx=__GXData;
- u32 dirty=GXHasDirtyState(gx);
+ u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
  if(dirty&1) fn_80315670();
  if(dirty&2) fn_80315F20();
  if(dirty&4) {
@@ -9115,11 +9114,12 @@ if(mask&512) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4107; *
 if(mask&1024) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4108; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,176);}
 if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,180);}
 }
- {u32 mask; u32 reg; u8 *p; mask=dirty&0x100F000;
+ {u32 reg; u8 *p; u32 mask; mask=dirty&0x100F000;
  if(mask) {
  reg=0x100E;
  if(mask&0x1000000) {
- u32 value=M2C_FIELD(gx,u32*,0x254);
+ u32 value;
+ value=M2C_FIELD(gx,u32*,0x254);
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x1009; *(volatile u32*)0xCC008000=(value>>4)&7;
  }
  p=gx;
@@ -9129,11 +9129,12 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
  mask>>=1; p+=4;reg++;
  }
  }}
- {u32 mask; u32 reg; u8 *p; mask=dirty&0x2FF0000;
+ {u32 reg; u8 *p; u32 mask; mask=dirty&0x2FF0000;
  if(mask) {
  reg=0x1040;
  if(mask&0x2000000) {
- u32 value=M2C_FIELD(gx,u32*,0x254);
+ u32 value;
+ value=M2C_FIELD(gx,u32*,0x254);
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x103F; *(volatile u32*)0xCC008000=value&15;
  }
  p=gx;mask=(mask>>16)&255;
