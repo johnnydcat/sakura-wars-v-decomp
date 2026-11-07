@@ -5599,19 +5599,18 @@ void fn_801EC6F0(void *arg0) {
     void *mgr;
     s32 id;
 
-    if (fn_801E9438(arg0, 7) != 0) {
-        mgr = fn_801E61BC(arg0);
-        if (mgr != NULL) {
-            id = M2C_FIELD(arg0, s32 *, 0x468);
-            if (id != -1) {
-                if (id == 6) {
-                    goto done;
-                }
-                fn_801EF350(M2C_FIELD(arg0, s32 *, 0xB0), M2C_FIELD(arg0, s32 *, 0x468), fn_801E0B18(mgr));
-            }
-        }
+    if (fn_801E9438(arg0, 7) == 0) {
+        return;
     }
-done:;
+    mgr = fn_801E61BC(arg0);
+    if (mgr == NULL) {
+        return;
+    }
+    id = M2C_FIELD(arg0, s32 *, 0x468);
+    if (id == -1 || id == 6) {
+        return;
+    }
+    fn_801EF350(M2C_FIELD(arg0, s32 *, 0xB0), M2C_FIELD(arg0, s32 *, 0x468), fn_801E0B18(mgr));
 }
 #pragma opt_common_subs off
 M2C_UNK fn_801EC764(void *arg0, s32 arg1) {
