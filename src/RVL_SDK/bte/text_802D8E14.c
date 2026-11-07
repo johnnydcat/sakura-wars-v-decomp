@@ -1,12 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static inline void BteInitShortCommand(void *p, u16 len, u16 offset, u8 opcode, u8 group, u8 size) {
- M2C_FIELD(p,u16*,2)=len;
- M2C_FIELD(p,u16*,4)=offset;
- M2C_FIELD(p,u8*,8)=opcode;
- M2C_FIELD(p,u8*,9)=group;
- M2C_FIELD(p,u8*,10)=size;
-}
 
 typedef s32 SdpInitResult;
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
@@ -1519,7 +1512,7 @@ void fn_802DB2D4(void) {
     M2C_FIELD(lbl_804D8B74, void (**)(s32, s32), 0x50)(1, 0);
 }
 
-#pragma optimization_level 3
+#pragma scheduling 750
 void fn_802DB2F0(u8 *arg0) {
     void fn_802D8E14(void *, void *);
     u8 evt[8];
@@ -1531,7 +1524,7 @@ void fn_802DB2F0(u8 *arg0) {
         (*(void (**)(s32, void *))(lbl_804D8B74 + 0x50))(7, evt);
     }
 }
-#pragma optimization_level reset
+#pragma scheduling reset
 #pragma opt_common_subs off
 void fn_802DB35C(u8 *arg0) {
  extern u8 lbl_804D8B74[];
@@ -2835,7 +2828,7 @@ void fn_802DE320(s16 arg0) {
 M2C_UNK memset(void*,s32,s32);
 s16 *fn_802D5A20(s32);
 s16 *p=fn_802D5A20(28);
-if(p){memset(p,0,28);p[0]=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}
+if(p){memset(p,0,28);p[0]=0x170A;p[8]=p[0]-0x16FE;p[3]=arg0;fn_802D92C0((s32)p);}
 }
 #pragma scheduling reset
 #pragma pop
@@ -6034,11 +6027,11 @@ u8 *p=lbl_804D8ED8;
 s32 n=0;
 s32 v;
 v=M2C_FIELD(p,u16*,0x185C);
-if(7>v && 2<=v) n++;
+if(v<7) { if(2<=v) n++; }
 v=M2C_FIELD(p,u16*,0x1890);
-if(7>v && 2<=v) n++;
+if(v<7) { if(2<=v) n++; }
 v=M2C_FIELD(p,u16*,0x18C4);
-if(7>v && 2<=v) n++;
+if(v<7) { if(2<=v) n++; }
 return n;
 }
 #pragma opt_strength_reduction reset
@@ -8595,19 +8588,19 @@ void fn_802ED698(void *arg0) {
 
 #pragma push
 #pragma scheduling 750
+#pragma push
+#pragma dont_inline off
+#pragma inline on
 s32 fn_802ED6C0(void) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void *);
  BteCommandHeader *p = fn_802D5BC0(2);
  if ((s32)p == 0) return 0;
- p->len=3;
- p->offset=0;
- p->data[0]=9;
- p->data[1]=16;
- p->data[2]=0;
+ BteInitShortCommand(p,3,0,9,16,0);
  fn_802E96E8(p);
  return 1;
 }
+#pragma pop
 #pragma push
 #pragma scheduling 7400
 s32 fn_802ED720(u16 arg0) {
@@ -10954,18 +10947,18 @@ void *fn_802F3ED0(u8 *arg0) {
 #pragma pop
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
-    u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
+    struct Obj { u8 pad[0x50]; u8 *buf; } *obj = *(struct Obj **)(lbl_804DBFA0 + 0x7BC);
     u8 *buf;
     u8 *q;
 
-    if (obj == NULL || (buf = *(u8 **)(obj + 0x50)) == NULL) {
+    if (obj == NULL || (buf = obj->buf) == NULL) {
         return 1;
     }
     q = buf + *(u16 *)(buf + 4);
     if ((u16)(q[0xC] + (q[0xD] << 8)) > *(u16 *)(buf + 2) - 8) {
         return 0;
     }
-    *(u32 *)(obj + 0x50) = 0;
+    obj->buf = NULL;
     return 1;
 }
 
