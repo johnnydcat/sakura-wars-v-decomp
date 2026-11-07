@@ -1680,6 +1680,62 @@ extern "C" s32 fn_803B2280(void *arg0) {
 }
 
 #pragma cplusplus off
+s32 fn_803B232C(void *arg0, void *arg1, s32 arg2) {
+M2C_UNK fn_803B2CF8(void *);
+M2C_UNK fn_803B2C28(s32);
+M2C_UNK fn_803B2B24(s32);
+s32 fn_803B296C(void *,void *,void *);
+s32 fn_803B2A54(void *);
+s32 fn_803B2B8C(void *);
+s32 fn_803B2C7C(void *);
+s32 fn_803B2D4C(void *);
+s32 fn_803B2E14(void *);
+void fn_802536D4(s32,f32);
+void fn_802531F0(s32,s32);
+void fn_802551EC(s32,s32);
+void fn_80254798(s32,s32);
+void fn_80253264(s32,s32);
+M2C_UNK fn_8037EEDC(void *,s32,s32);
+extern f32 lbl_80575C80;
+u32 flags=M2C_FIELD(arg0,u32*,4);
+if(flags&0x40000000) return 0;
+if(flags&0x10000000) return 0;
+if(flags&0x80000000) return 0;
+if(!arg1) return 0;
+if(!M2C_FIELD(arg0,void**,0x20)) return 0;
+fn_803B2CF8(arg0);
+fn_803B2C28((s32)arg0);
+VLoad_reset(arg0);
+fn_803B2B24((s32)arg0);
+((FlagObj*)arg0)->unk4_2=0;
+((FlagObj*)arg0)->unk4_4=0;
+((FlagObj*)arg0)->unk4_17=0;
+if(!fn_803B296C(arg0,(u8*)arg0+0x30,arg1)) return 0;
+M2C_FIELD(arg0,s32*,0x24)=M2C_FIELD(arg1,s32*,0x14);
+if(!fn_803B2A54(arg0)) return 0;
+if(!VLoad_load(arg0)) return 0;
+if(!fn_803B2B8C(arg0)) return 0;
+if(!fn_803B2C7C(arg0)) return 0;
+fn_802536D4(M2C_FIELD(arg0,s32*,0x7c),lbl_80575C80);
+fn_8037EEDC((u8*)arg0+0x80,0,0xa8);
+switch(M2C_FIELD(arg0,s32*,0x24)) {
+case 0:fn_802531F0(M2C_FIELD(arg0,s32*,0x7c),M2C_FIELD(arg0,s32*,0x128));break;
+case 1:fn_802551EC(M2C_FIELD(arg0,s32*,0x7c),M2C_FIELD(arg0,s32*,0x128));break;
+case 2:fn_80254798(M2C_FIELD(arg0,s32*,0x7c),M2C_FIELD(arg0,s32*,0x128));break;
+}
+fn_80253264(M2C_FIELD(arg0,s32*,0x7c),M2C_FIELD(arg0,s32*,0x12c));
+if(arg2) M2C_FIELD(arg0,u32*,4)|=0x4000;
+if(!M2C_FIELD(M2C_FIELD(arg0,void**,0x20),s32*,0x20)) {
+if(!fn_803B2D4C(arg0)) return 0;
+} else {
+if(!fn_803B2E14(arg0)) return 0;
+}
+M2C_FIELD(arg0,u32*,4)|=0x90000000;
+return 1;
+}
+#pragma cplusplus on
+
+#pragma cplusplus off
 #pragma dont_inline on
 void fn_803B256C(void *arg0) {
     s32 fn_80253370(s32);
@@ -2068,6 +2124,7 @@ extern "C" void fn_8037413C(s32,void *,s32);
 #pragma opt_common_subs off
 #pragma opt_propagation off
 #pragma cplusplus on
+#pragma opt_register_copy off
 extern "C" void fn_803B2ED4(void *arg0) {
  s32 info[18];
  void *buffer;
