@@ -1,6 +1,5 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
-static inline void SetRoutePoint7FE8(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[2]=z; v[0]=x; v[1]=y; v[3]=w; }
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
 
 typedef struct { s32 x, y, z, w; } MoveVector3848;
@@ -4240,18 +4239,18 @@ void fn_801F7020(void *arg0, void *arg1) {
     s32 handle;
 
     type = fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6;
-    index = type + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34));
+    index = fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34)) + type;
     r31 = 1;
     d = lbl_803C7708[index];
+    params[7] = d.f[4];
     f31 = d.f[0];
     params[4] = d.f[1];
     params[5] = d.f[2];
     params[6] = d.f[3];
-    params[7] = d.f[4];
+    params[3] = d.f[8];
     params[0] = d.f[5];
     params[1] = d.f[6];
     params[2] = d.f[7];
-    params[3] = d.f[8];
     if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) == 1) {
         r31 = fn_801E6AF0(M2C_FIELD(arg0, s32 *, 0x34), (u8 *)arg0 + 0xE0, sp10, &sp8);
         if (r31 != 0) {
@@ -4271,9 +4270,9 @@ void fn_801F7020(void *arg0, void *arg1) {
             f31 = lbl_8057448C;
         }
     } else {
-        pos[0] = d.f[9];
-        pos[1] = d.f[10];
         pos[2] = d.f[11];
+        pos[1] = d.f[10];
+        pos[0] = d.f[9];
         pos[3] = lbl_8057448C;
     }
     fn_80362BB0(arg1);
@@ -4623,7 +4622,7 @@ void fn_801F7FE8(void *arg0){
  f32 fn_803A10FC(f32*,f32*);
  extern const f32 lbl_803C7AF8[];
  extern const f32 lbl_80574578,lbl_8057457C,lbl_805745A0,lbl_805745A4;
- f32 a[4],b[4],c[4]; f32 dist,best; s32 mode; const f32 *table=lbl_803C7AF8; s32 n; const f32 *p; s32 i; const f32 *entry; s32 offset; f32 w,y,x,z; f32 px,pz;
+ f32 a[4],b[4],c[4]; f32 dist,best; s32 mode; const f32 *table=lbl_803C7AF8; s32 n; const f32 *p; s32 i; const RouteNode7ADC *entry; s32 offset; f32 w,y,x,z; f32 px,pz;
  mode=fn_801E7ABC(M2C_FIELD(M2C_FIELD(arg0,void**,0x34),s32*,0x34));
  best=lbl_805745A0;
  if(mode==0)goto stage0;
@@ -4642,8 +4641,8 @@ void fn_801F7FE8(void *arg0){
  invalid:M2C_FIELD(arg0,u32*,4)|=0x40000000;return;
  selected:
  offset=M2C_FIELD(arg0,s32*,0x60)*0x28;
- entry=(const f32*)((u8*)p+offset);
- y=lbl_80574578;w=lbl_8057457C;x=entry[0];z=entry[1];
+ entry=(const RouteNode7ADC*)((u8*)p+offset);
+ y=lbl_80574578;w=lbl_8057457C;x=entry->x;z=entry->z;
  c[2]=z;c[0]=x;c[1]=y;c[3]=w;
  fn_803A1240(a,c,(s32)arg0+0x3C);
  for(i=0;i<n;p+=10,i++){
