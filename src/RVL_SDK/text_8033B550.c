@@ -13760,7 +13760,7 @@ static inline void SITransferNext(s32 chan) {
   ++chan;
   chan%=4;
   packet=&Packet_804F72E0[chan];
-  if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)__OSGetSystemTime()) {
+  if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
    if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
     fn_8034B0C0((u8 *)Packet_804F72E0+0xC0+chan*0x30);
     packet->chan=-1;
