@@ -6832,7 +6832,7 @@ s32 fn_802E90FC() {
     return 0;
 }
 
-static void BtuHcifDisconnectEvt(u8 *p) {
+static inline void BtuHcifDisconnectEvt(u8 *p) {
     s32 fn_802F35CC(u16, u8);
     u16 handle;
     u8 reason;
