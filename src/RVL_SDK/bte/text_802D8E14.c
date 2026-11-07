@@ -16473,6 +16473,7 @@ if(*arg2>=16) return 0;
  }
  return p;
 }
+#pragma pop
 #pragma global_optimizer reset
 u8 *fn_80302800(u8 *p, u8 type, u32 *len) {
     switch (type & 7) {
@@ -16836,7 +16837,6 @@ void fn_802DF158(void) {
 #pragma push
 #pragma optimization_level 4
 #pragma dont_inline off
-#pragma opt_common_subs off
 s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     extern u8 lbl_804D8ED8[], lbl_8041B6D0[];
     s32 fn_8021864C(void *, void *, s32);
@@ -16870,7 +16870,7 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     if ((u8)r != 0) return r;
     if ((u8)(sp8 + 0xFE) <= 1U) {
         opt.flags = 0;
-        if ((u8)fn_802E475C(0x80, p + 8, &opt) != 1) return 6;
+        if ((u8)((s32 (*)(u32, const void *, const BteLinkOptions *))fn_802E475C)(0x80, p + 8, &opt) != 1) return 6;
         p[0x11B] = 1;
     } else {
         q = fn_802E0ED0(arg0);
