@@ -1650,6 +1650,7 @@ void fn_8009536C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
 }
 
+#pragma function_align 4
 void fn_80095428(void *arg0, void *arg1) {
     void *node;
     void *prev;
@@ -1673,6 +1674,7 @@ void fn_80095428(void *arg0, void *arg1) {
         M2C_FIELD(arg1, void **, 0x38) = NULL;
     }
 }
+#pragma function_align reset
 
 #pragma function_align 4
 void fn_80095484(u8 *arg0, u8 *arg1) {
