@@ -14994,8 +14994,7 @@ extern "C" void fn_800264C8(void *arg0) {
     for (i = 0; i < M2C_FIELD(self, s32 *, 0x34) / 2; i++) {
         offset = i * 0x30;
         v = M2C_FIELD(M2C_FIELD(self, void **, 0x2C), f32 *, 8);
-        vp = &v;
-        u = __lwbrx(vp, 0);
+        u = __lwbrx(&v, 0);
         f = *(f32 *)&u;
         val = fn_80381544(lbl_8057102C * (M2C_FIELD(M2C_FIELD(self, u8 **, 0x78) + i * 4, f32 *, 0) - M2C_FIELD(self, f32 *, 0x50) * (M2C_FIELD(self, f32 *, 0x4C) - f)));
         if (val < 0) val = 0;
