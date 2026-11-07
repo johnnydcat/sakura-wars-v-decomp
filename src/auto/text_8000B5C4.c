@@ -21748,15 +21748,15 @@ s32 fn_80038D9C(void) {
     return 0x65;
 }
 
-#pragma push
-#pragma global_optimizer off
-#pragma dont_inline off
 f32 *fn_80038DA4(f32 *arg0) {
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) return arg0;
     M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
     return arg0;
 }
 
+#pragma push
+#pragma global_optimizer off
+#pragma dont_inline off
 void fn_80039524(void *arg0,s32 arg1,f32 dt) {
 void *fn_8003A98C(void *); void fn_8003A9C4(void *);
 s32 fn_800398CC(void *,void *,s32);
