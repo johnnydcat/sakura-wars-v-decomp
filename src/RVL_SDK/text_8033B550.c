@@ -3217,7 +3217,6 @@ void fn_803407C0(void) {
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
-#pragma opt_loop_invariants off
 void fn_803407D0(s32 arg0, u32 arg1) {
  s32 interrupts;
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -3283,14 +3282,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
             lbl_8057067A = 0;
             lbl_80570678 = 0;
             lbl_8057067B = 0;
-            M2C_FIELD(base,f64*,0x1610)=temp_f30;
-            M2C_FIELD(base,f64*,0x1630)=temp_f30;
-            M2C_FIELD(temp_r23,f64*,8)=temp_f30;
-            M2C_FIELD(temp_r24,f64*,8)=temp_f30;
-            M2C_FIELD(temp_r23,f64*,16)=temp_f30;
-            M2C_FIELD(temp_r24,f64*,16)=temp_f30;
-            M2C_FIELD(temp_r23,f64*,24)=temp_f30;
-            M2C_FIELD(temp_r24,f64*,24)=temp_f30;
+            for(j=0;j<4;j++){ ((f64*)temp_r23)[j]=temp_f30; ((f64*)temp_r24)[j]=temp_f30; }
             M2C_FIELD(var_r19, u8 *, 0x556) = 1;
             M2C_FIELD(var_r19, u8 *, 0x559) = fn_802C5790(var_r17);
             var_f27 = lbl_805754B4;
@@ -3349,28 +3341,10 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
                 M2C_FIELD(var_r19, s32 *, 0x4C0) = 0U;
                 M2C_FIELD(var_r19, s32 *, 0x4BC) = 0;
             }
-            M2C_FIELD(var_r19, s8 *, 0x165) = -1;
-            var_r5 = 0U;
-            var_r4 = 0;
-            M2C_FIELD(var_r19, s8 *, 0x19D) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x1D5) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x20D) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x245) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x27D) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x2B5) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x2ED) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x325) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x35D) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x395) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x3CD) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x405) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x43D) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x475) = -1;
-            M2C_FIELD(var_r19, s8 *, 0x4AD) = -1;
-            while (var_r5 < M2C_FIELD(var_r19, u32 *, 0x4C0)) {
-                var_r5 += 1;
+            temp_r3 = var_r19 + 0x13c;
+            for(j=0;j<16;j++,temp_r3+=0x38) M2C_FIELD(temp_r3,s8*,0x29)=-1;
+            for (var_r5=0,var_r4=0; var_r5 < M2C_FIELD(var_r19, u32 *, 0x4C0); var_r5++,var_r4+=0x38) {
                 temp_r3 = (u8*)M2C_FIELD(var_r19, s32 *, 0x4BC) + var_r4;
-                var_r4 += 0x38;
                 M2C_FIELD(temp_r3, s8 *, 0x29) = -1;
             }
             var_r17 += 1;
@@ -3385,16 +3359,13 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
         lbl_80570684 = temp_f0_3;
         lbl_80570680 = temp_f0_3;
         OSRestoreInterrupts(interrupts);
-        var_r15 = 3;
         var_r16 = base + 0x1068;
-        do {
+        for (var_r15 = 3; var_r15 >= 0; --var_r15, var_r16 -= 0x578) {
             if (fn_802C1A50() == 3) {
                 fn_802C3350(var_r15, 0);
             }
-            var_r15 -= 1;
             M2C_FIELD(var_r16, u8 *, 0x554) = 1;
-            var_r16 -= 0x578;
-        } while (var_r15 >= 0);
+        }
         temp_r14 = base + 0x15E0;
         M2C_FIELD(base, f32 *, 0x15E0) = (f32) lbl_805754B4;
         M2C_FIELD(temp_r14, f32 *, 0x4) = (f32) lbl_805754A8;
@@ -3414,7 +3385,6 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
         OSRegisterVersion(lbl_8056F818);
     }
 }
-#pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
 #pragma opt_pointer_results off
 void fn_80340C20(s32 arg0, s32 arg1) {
@@ -6945,6 +6915,9 @@ s32 NANDLoggingAddMessageAsync(void (*callback)(s32), const char *fmt, ...) {
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
+static char s_readBuf_804EDD40[0x100];
+static char s_writeBuf_804EDE40[0x100];
+
 void asyncRoutine(s32 result) {
 s32 fn_80310300(s32,s32,s32,void *,void *);
 M2C_UNK fn_803103B0(s32,s32,s32,void *,void *);
