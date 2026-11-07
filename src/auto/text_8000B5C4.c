@@ -5204,7 +5204,7 @@ void fn_800121F0(s32 arg0) {
 }
 
 void fn_800121FC(s32 arg0) {
-    M2C_UNK fn_80014264(s32, s32);
+    void fn_80014264(s32, s32);
     extern s32 lbl_8056FCF0;
     fn_80014264(lbl_8056FCF0, arg0);
 }
@@ -6381,7 +6381,7 @@ M2C_UNK fn_80014218(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_80014264(s32 arg0, s32 arg1) {
+extern "C" void fn_80014264(s32 arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 8; i++) {
         if ((u32)arg1 == M2C_FIELD(arg0, u32 *, 0x3F8 + i * 4)) {
@@ -9695,7 +9695,6 @@ extern "C" s32 fn_8001ED50(void *, u32);
 extern "C" M2C_UNK fn_8001A3EC(void *arg0, u32 arg1) {
     void **arr;
     void *p;
-    void *vtable;
     void (*fn)(void *, s32);
 
     arr = M2C_FIELD(arg0, void ***, 0xAC);
@@ -9704,8 +9703,7 @@ extern "C" M2C_UNK fn_8001A3EC(void *arg0, u32 arg1) {
         arr = M2C_FIELD(arg0, void ***, 0xAC);
         p = arr[arg1];
         if (p != 0) {
-            vtable = M2C_FIELD(p, void **, 4);
-            fn = (void (*)(void *, s32))M2C_FIELD(vtable, void **, 8);
+            fn = (void (*)(void *, s32))*(void **)(*(u8 **)((u8 *)p + 4) + 8);
             fn(p, 1);
         }
         M2C_FIELD(arg0, void ***, 0xAC)[arg1] = 0;
