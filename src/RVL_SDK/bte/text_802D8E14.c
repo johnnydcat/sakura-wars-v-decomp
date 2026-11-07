@@ -1237,8 +1237,10 @@ BteSearchUuid uuid;
 u16 attrs[2];
 s32 count=1;
 u8 *base=lbl_804D8AF8;
+u8 *name;
+u8 *packet;
 attrs[0]=lbl_80575398;attrs[1]=lbl_8057539A;
-for(;base[0x70]<23;base[0x70]++) {
+for(;base[0x70]<23U;base[0x70]++) {
 if(M2C_FIELD(base,u32*,12)&(1<<base[0x70])) {
 u8 *p=(u8*)fn_802D5A20(250);
 M2C_FIELD(base,u8**,0x14)=p;
@@ -1253,15 +1255,14 @@ fn_802D5CB0(M2C_FIELD(base,s32*,0x14));M2C_FIELD(base,s32*,0x14)=0;base[0x70]=23
 }
 }
 }
-if(base[0x70]>=23) {
-u8 *name;
-u8 *p=(u8*)fn_802D5A20(0x110);
-if(p) {
-M2C_FIELD(p,u16*,0)=0x208;M2C_FIELD(p,u32*,0x108)=M2C_FIELD(base,u32*,0x10);
-fn_802D8E14(p+8,base+0x1a);
+if(base[0x70]>=23U) {
+packet=(u8*)fn_802D5A20(0x110);
+if(packet) {
+M2C_FIELD(packet,u16*,0)=0x208;M2C_FIELD(packet,u32*,0x108)=M2C_FIELD(base,u32*,0x10);
+fn_802D8E14(packet+8,base+0x1a);
 name=base+0x20;
 if(*(s8*)(base+0x20)==0) {void *found=fn_802E0C58(base+0x1a);if(found)name=found;}
-fn_8021C474(p+14,(s32)name,32);fn_802D92C0((s32)p);
+fn_8021C474(packet+14,(s32)name,32);fn_802D92C0((s32)packet);
 }
 }
 }
@@ -4849,10 +4850,7 @@ s32 fn_802E3890(s32 arg0) {
  return 0;
 }
 
-static inline void fn_802E3960_ResetLinks(void) {
- extern u8 lbl_804D8ED8[];
- M2C_UNK fn_802D5CB0(s32);
- u8 *cb=lbl_804D8ED8;
+static inline void fn_802E3960_ResetLinks(u8 *cb) {
  u32 i;
  u8 *p;
  for(i=0,p=cb+0x16E4;i<0xC;i++,p+=0x1C) {
@@ -5735,7 +5733,7 @@ fn_802E5378(3,13,arg0,0);
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
+#pragma scheduling 7400
 void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     extern u8 lbl_804D8ED8[];
     s32 fn_8021864C(void *, void *, s32);
@@ -5789,7 +5787,7 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
         }
     }
 }
-#pragma global_optimizer reset
+#pragma scheduling reset
 
 #pragma push
 #pragma scheduling 7400
@@ -9626,7 +9624,7 @@ extern u8 lbl_8041D5F0[];
 u8 *str=lbl_8041D5F0;
 void *p;
 u32 b,a;
-if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,lbl_8041D5F0,arg0);
+if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,str+0,arg0);
 if(!((BteCallbacks10 *)arg1)->word[4] || !((BteCallbacks10 *)arg1)->word[3] || !((BteCallbacks10 *)arg1)->word[8] || !((BteCallbacks10 *)arg1)->word[5]) {
 if(lbl_804DBFA0[0]>=1U) fn_802D87A0((void*)0x80000,str+0x30,arg0);
 return 0;
