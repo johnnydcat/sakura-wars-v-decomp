@@ -1292,7 +1292,7 @@ u32 wcstombs(u8 *dst, u16 *src, u32 n) {
 void fn_80218698(void* dst, const void* src, unsigned long n);
 void fn_80218754(void* dst, const void* src, unsigned long n);
 void fn_802187FC(void* dst, const void* src, unsigned long n);
-void fn_802188BC(void* dst, const void* src, unsigned long n);
+void fn_802188BC();
 void* memmove(void* dst, const void* src, unsigned long n)
 {
     const unsigned char* p;
