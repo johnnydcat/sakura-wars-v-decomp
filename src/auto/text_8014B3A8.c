@@ -1257,22 +1257,16 @@ void fn_8014CDCC(void *arg0) {
     }
 }
 
+#pragma global_optimizer off
 void fn_8014D420(void *arg0) {
-    s32 flag;
-    s32 temp;
-
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
-    }
-    flag = 0;
-    temp = M2C_FIELD(arg0, u32 *, 0x4C);
-    if ((u32) (temp - 1) <= 0xE) {
-        flag = 1;
-    }
-    if (flag) {
-        fn_8014B6A0(arg0);
-    }
+u8 flag;
+if(M2C_FIELD(arg0,u32 *,4)&0x40000000) return;
+flag=0;
+if((u32)(M2C_FIELD(arg0,s32 *,0x4C)-1)<=14) flag=1;
+if(flag==0) return;
+fn_8014B6A0(arg0);
 }
+#pragma global_optimizer reset
 
 s32 fn_8014D488(void *arg0, s32 arg1) {
     s32 fn_8014BA5C(void *, s32, s32, s32);
@@ -2355,7 +2349,7 @@ p=M2C_FIELD(arg0,ChildA**,864);if(p){p->destroy();M2C_FIELD(arg0,void**,864)=0;}
 #pragma opt_common_subs off
 void fn_8014F55C(Obj50E50 *arg0) {
 s32 fn_8014F5EC(void *); s32 fn_8014FE34(void *); M2C_UNK fn_80150158(void *); s32 fn_80150234(void *);
-if ((arg0->unk04 & 0x40000000) || arg0->unk4C == 3 || (s32)M2C_FIELD(arg0, u32 *, 0x4C) == 1) return;
+if ((arg0->unk04 & 0x40000000) || M2C_FIELD(arg0, volatile s32 *, 0x4C) == 3 || (s32)M2C_FIELD(arg0, u32 *, 0x4C) == 1) return;
 switch (arg0->unk4C) {
 case 9: if (fn_8014F5EC(arg0) == 0 && fn_8014FE34(arg0) == 0) fn_80150158(arg0); break;
 case 5: fn_80150234(arg0); break;
