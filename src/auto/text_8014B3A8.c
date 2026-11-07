@@ -2357,7 +2357,7 @@ void fn_8014F55C(Obj50E50 *arg0) {
 s32 fn_8014F5EC(); s32 fn_8014FE34(void *); M2C_UNK fn_80150158(void *); s32 fn_80150234(void *);
 if ((arg0->unk04 & 0x40000000) || arg0->unk4C == 3 || (s32)M2C_FIELD(arg0, u32 *, 0x4C) == 1) return;
 switch (arg0->unk4C) {
-case 9: if (fn_8014F5EC() == 0 && fn_8014FE34(arg0) == 0) fn_80150158(arg0); break;
+case 9: if (fn_8014F5EC(arg0) == 0 && fn_8014FE34(arg0) == 0) fn_80150158(arg0); break;
 case 5: fn_80150234(arg0); break;
 }
 }
