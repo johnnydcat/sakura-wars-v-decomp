@@ -10553,7 +10553,8 @@ top--; lo=lows[top]; hi=highs[top];
 
 #pragma global_optimizer off
 #pragma dont_inline off
-void fn_8001D424(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_8001D424(void *arg0) {
 extern s32 lbl_805709A0,lbl_8056FDA0;
 M2C_UNK fn_80362950(void *); M2C_UNK fn_80362968(void *);
 s32 fn_80362980(void *); M2C_UNK fn_80362BB0(void *);
@@ -10610,6 +10611,7 @@ fn_80362BB0(ctx);M2C_FIELD(M2C_FIELD(ctx,void **,0x120),u16 *,0x42)=(u64)olddept
 if(oldbit) {fn_80362BB0(ctx);state=M2C_FIELD(ctx,void **,0x120);M2C_FIELD(state,u32 *,0x10)|=0x40;} else {fn_80362BB0(ctx);state=M2C_FIELD(ctx,void **,0x120);M2C_FIELD(state,u32 *,0x10)&=~0x40;}
 }
 }
+#pragma cplusplus reset
 #pragma global_optimizer reset
 #pragma global_optimizer off
 void fn_8001D834(void *arg0) {
