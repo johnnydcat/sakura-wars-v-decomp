@@ -3,14 +3,6 @@
 #include "common.h"
 #pragma push
 #pragma inline all
-static inline void *GetActorBB4(void) {
-    extern M2C_UNK lbl_8056FFBC;
-    return M2C_FIELD((void *)lbl_8056FFBC, void **, 0xBB4);
-}
-#pragma pop
-
-#pragma push
-#pragma inline all
 #pragma inline_max_size 1000
 static inline s16 ActorRoundHPFF940(void *p) {
  s16 b=M2C_FIELD(p,s16*,0x7E);
@@ -29829,23 +29821,20 @@ void fn_80129258(void) {
 
 #pragma push
 #pragma auto_inline off
-M2C_UNK fn_8012925C(void *arg0, s32 arg1) {
+M2C_UNK fn_8012925C(const void *arg0, s32 arg1) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     extern M2C_UNK lbl_8056FF88;
     extern M2C_UNK lbl_8056FFBC;
     extern const f32 lbl_80572B00;
     extern const f32 lbl_80572B04;
     extern const f32 lbl_80572B08;
-    void *temp_r31;
-    void *manager;
+    const void *temp_r31;
 
     if (arg1 == 0x30) {
-        manager = (void *)lbl_8056FF88;
         temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-        fn_801AF724(manager != NULL ? M2C_FIELD(manager, void **, 0x88) : NULL,
+        fn_801AF724((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B00, lbl_80572B04, lbl_80572B04);
-        manager = (void *)lbl_8056FF88;
         fn_801AF724((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B08, lbl_80572B04, lbl_80572B04);
