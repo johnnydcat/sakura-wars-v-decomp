@@ -26532,7 +26532,6 @@ extern "C" M2C_UNK fn_8000E67C(s32,s32);
 extern "C" void fn_800D9ED8(void *arg0) {
 extern u8 lbl_803BA568[];
 extern Triple lbl_803ED5A4, lbl_803ED5B0;
-extern const Triple lbl_803C9750;
 void *p;
 s32 state=M2C_FIELD(arg0,s32*,0x4C);
 switch(state) {
