@@ -19709,7 +19709,7 @@ void fn_800CA2F0(void *arg0) {
     case 0:
         flags = M2C_FIELD(arg0, s32 *, 4);
         M2C_FIELD(arg0, s32 *, 0x4C) = state + 1;
-        M2C_FIELD(arg0, s32 *, 4) = flags & 0x7FFFFFFF & 0xEFFFFFFF | 0x20000000;
+        M2C_FIELD(arg0, s32 *, 4) = (flags & 0x7FFFFFFF & 0xEFFFFFFF) | 0x20000000;
         return;
     case 1:
         if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x10000000) {
