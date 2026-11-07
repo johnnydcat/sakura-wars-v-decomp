@@ -8,8 +8,6 @@ else
 out = ((b << 4) & 0xF00) | (g & 0xF0) | ((r >> 4) & 0xF) | ((a << 7) & 0x7000);
 dst[idx] = out;
 }
-void fn_803AABF8(void *);
-static inline void Free803A1B84(void *ptr) { if (ptr != NULL) fn_803AABF8(ptr); }
 typedef struct Flags8039D224 { s32 reserved, first, second, third; } Flags8039D224;
 extern u8 lbl_8056D638[];
 extern f32 lbl_8056FB18,lbl_8056FB20,lbl_805758E8,lbl_805758F4;
@@ -8756,26 +8754,13 @@ void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
 }
 
 void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
-    u16 sp8;
-    u32 v;
-    u32 b;
-    u32 g;
-    u32 r;
-    u8 a;
-    u16 out;
-
-    sp8 = arg2[arg3];
-    v = __lhbrx(&sp8, 0);
-    a = -((v >> 15) & 1);
-    g = ((v >> 2) & 0xF8) | 3;
-    r = ((v >> 7) & 0xF8) | 3;
-    b = ((v << 3) & 0xF8) | 3;
-    if (a >= 0xE0) {
-        out = ((b << 7) & 0x7C00) | ((g << 2) & 0x3E0) | (0x8000 | ((r >> 3) & 0x1F));
-    } else {
-        out = ((b << 4) & 0xF00) | (g & 0xF0) | ((r >> 4) & 0xF) | ((a << 7) & 0x7000);
-    }
-    arg0[arg1] = out;
+u16 sp8; u32 v; u32 b; u32 g; u32 r; u8 a; u16 out;
+sp8=arg2[arg3]; v=__lhbrx(&sp8,0);
+a=-((v>>15)&1);
+g=((v>>2)&0xF8)|3;
+r=((v>>7)&0xF8)|3;
+b=((v<<3)&0xF8)|3;
+StoreRGB5A3(arg0,arg1,g,b,r,a);
 }
 
 void fn_803986D4(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
@@ -13351,10 +13336,10 @@ s32 fn_803A19DC(s32 arg0, s32 arg1) {
 #pragma global_optimizer on
 M2C_UNK fn_803A1B84(void *arg0) {
  void fn_803AABF8(void*);
+ void *q;
  s32 zero;
  u8 *p;
  s32 i;
- void *q;
  zero=0;
  p=arg0;
  M2C_FIELD(arg0,s32*,0)=zero;
@@ -13363,7 +13348,7 @@ M2C_UNK fn_803A1B84(void *arg0) {
  M2C_FIELD(arg0,s16*,14)=zero;
  for(i=0;i<4;i++) {
  q=M2C_FIELD(p,void**,16);
- if(q) {
+ if((u32)q > 0) {
  fn_803AABF8(q);
  M2C_FIELD(p,s32*,16)=zero;
  }
