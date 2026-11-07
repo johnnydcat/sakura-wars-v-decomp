@@ -3,7 +3,9 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+#pragma global_optimizer off
 static inline u32 InputMaskE0A94(void *p,u32 mask) { return M2C_FIELD(p,u32*,0x54)&mask; }
+#pragma global_optimizer reset
 #pragma pop
 #pragma cplusplus on
 struct D3F94Pad { unsigned pad; };
@@ -2603,7 +2605,7 @@ s8 *name;
 u8 *ev3,*cleanup,*buf;
 u8 *str;
 void *ref;
-s32 offset,i,len,n,m,idx;
+s32 offset,len,n,m,idx,i;
 s32 collection[4];
 Val t14,t18,t660,t628,t160;
 s32 range[2];
@@ -29617,6 +29619,7 @@ extern "C" void *fn_800E09F0(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma global_optimizer off
 extern "C" void fn_800E0A94(void *arg0) {
     void *fn_8000D760(s32);
     M2C_UNK fn_800E1464(void *, s32);
@@ -29633,7 +29636,7 @@ extern "C" void fn_800E0A94(void *arg0) {
     u8 buf[0x20];
     u8 buf2[0x20];
     void *h, *p;
-    u32 w;
+    u32 w, mask;
     f32 f, f0, f1;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
@@ -29651,7 +29654,7 @@ extern "C" void fn_800E0A94(void *arg0) {
         h = M2C_FIELD(p, void **, 0);
         w = (h != 0) ? (M2C_FIELD(h, u32 *, 4) & 0x80000000) : 0;
         if (w != 0) break;
-        M2C_FIELD(arg0, s32 *, 0x50) = fn_8037A468(M2C_FIELD(arg0, void **, 0x4C));
+        M2C_FIELD(arg0, s32 *, 0x50) = fn_8037A468(p);
         if (M2C_FIELD(arg0, s32 *, 0x50) == 0) { M2C_FIELD(arg0, u32 *, 4) |= 0x40000000; M2C_FIELD(arg0, s32 *, 0x34) = 0x10; break; }
         M2C_FIELD(arg0, s32 *, 0x34) = 2;
     case 2:
@@ -29690,7 +29693,7 @@ extern "C" void fn_800E0A94(void *arg0) {
         h = M2C_FIELD(p, void **, 0);
         w = (h != 0) ? (M2C_FIELD(h, u32 *, 4) & 0x80000000) : 0;
         if (w != 0) break;
-        M2C_FIELD(arg0, s32 *, 0x50) = fn_8037A468(M2C_FIELD(arg0, void **, 0x4C));
+        M2C_FIELD(arg0, s32 *, 0x50) = fn_8037A468(p);
         if (M2C_FIELD(arg0, s32 *, 0x50) == 0) { M2C_FIELD(arg0, u32 *, 4) |= 0x40000000; M2C_FIELD(arg0, s32 *, 0x34) = 0x10; break; }
         M2C_FIELD(arg0, s32 *, 0x34) = 7;
     case 7:
@@ -29748,7 +29751,8 @@ extern "C" void fn_800E0A94(void *arg0) {
         }
         if(M2C_FIELD(arg0,f32*,0x38)<=lbl_80572184/M2C_FIELD(arg0,f32*,0x44)-lbl_8057218C/M2C_FIELD(arg0,f32*,0x44)) {
           h=M2C_FIELD(arg0,void**,0x48);
-          if(M2C_FIELD(h,u32*,0x54)&0xFF3FFF) {
+          mask=0xFF3FFF;
+          if(M2C_FIELD(h,u32*,0x54)&mask) {
             M2C_FIELD(arg0,s32*,0x34)=0xD;
             M2C_FIELD(arg0,f32*,0x40)=lbl_8057217C/M2C_FIELD(arg0,f32*,0x44);
           }
@@ -29771,6 +29775,7 @@ extern "C" void fn_800E0A94(void *arg0) {
         break;
     }
 }
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 extern "C" M2C_UNK fn_800E11BC(M2C_UNK *, s32, M2C_UNK);
@@ -30600,14 +30605,14 @@ void fn_800E26B0(void *arg0) {
     s8 *p;
     s8 *q;
     s32 *groupTypes;
+    u8 *slot;
     s32 found;
-    s32 searchIndex, groupIndex, itemIndex;
+    s32 itemIndex, groupIndex, searchIndex;
     s32 type;
     s32 value;
     s32 idx;
     s32 count;
     s32 a, done;
-    u8 *slot;
     s32 entryId, entryType;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
