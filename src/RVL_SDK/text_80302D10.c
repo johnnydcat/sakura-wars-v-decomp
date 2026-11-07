@@ -1745,7 +1745,6 @@ u32 arg0;
     u32 saved;
     u32 status;
     u32 cmd;
-    s32 cancelled;
     u32 mask;
 
     level = OSDisableInterrupts();
@@ -1792,7 +1791,7 @@ u32 arg0;
         cmd = 5;
     }
     {
-
+        s32 cancelled;
         if (lbl_805704B0 != 0) {
             block = (u8 *)lbl_80570530;
             lbl_805704B4 = cmd;
@@ -3112,6 +3111,7 @@ void fn_80307570(void *arg0) {
     }
 }
 
+/* probe */
 void fn_80307B20(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
