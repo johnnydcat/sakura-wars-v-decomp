@@ -363,6 +363,10 @@ typedef struct DVDQueue {
     struct DVDQueue *next;
     struct DVDQueue *prev;
 } DVDQueue;
+static inline void InitDVDQueue(DVDQueue *q) {
+    q->next = q;
+    q->prev = q;
+}
 typedef struct GXFifoSave {
     u8 fifo[0x80];
     u8 state[0x600];
@@ -10883,22 +10887,24 @@ void fn_80316380(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+#pragma global_optimizer off
 M2C_UNK fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
-    extern void *__GXData;
-    void *gx;
-    u32 reg;
-
-    reg = 0xF3000000;
-    reg = __rlwimi(reg, arg1, 0, 24, 31);
-    reg = __rlwimi(reg, arg4, 8, 16, 23);
-    reg = __rlwimi(reg, arg0, 16, 13, 15);
-    reg = __rlwimi(reg, arg3, 19, 10, 12);
-    reg = __rlwimi(reg, arg2, 22, 8, 9);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = reg;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+ extern void *__GXData;
+ void *gx;
+ u32 reg;
+ u16 dirty=0;
+ reg=0xF3000000;
+ reg=__rlwimi(reg,arg1,0,24,31);
+ reg=__rlwimi(reg,arg4,8,16,23);
+ reg=__rlwimi(reg,arg0,16,13,15);
+ reg=__rlwimi(reg,arg3,19,10,12);
+ reg=__rlwimi(reg,arg2,22,8,9);
+ *(volatile u8 *)0xCC008000=0x61;
+ gx=__GXData;
+ *(volatile u32 *)0xCC008000=reg;
+ M2C_FIELD(gx,u16 *,2)=dirty;
 }
+#pragma global_optimizer reset
 
 void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     extern void *__GXData;
@@ -11206,8 +11212,8 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
     reg = __rlwimi(reg, arg1, 0, 31, 31);
     reg = __rlwimi(reg, arg0, 1, 30, 30);
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
+    ((volatile GXWritePipe *)0xCC008000)->byte = 0x61;
+    ((volatile GXWritePipe *)0xCC008000)->word = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
@@ -11493,7 +11499,7 @@ void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg
     M2C_FIELD(gx, s32 *, 0x5FC) |= 0x10000000;
 }
 
-#pragma global_optimizer off
+#pragma opt_strength_reduction off
 #pragma scheduling off
 void fn_803171F0(__vec2x32float__ *dst) {
  extern void *__GXData;
@@ -11506,7 +11512,7 @@ void fn_803171F0(__vec2x32float__ *dst) {
  dst[2]=c;
 }
 #pragma scheduling reset
-#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
 void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     extern void *__GXData;
     void *gx;
