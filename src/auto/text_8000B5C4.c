@@ -486,7 +486,6 @@ extern "C" void fn_800643CC(void *);
 extern "C" void fn_80063A94(void *, s32);
 #pragma cplusplus reset
 void fn_80022978();
-static inline u32 AddOff8003362C(s32 v, u16 off) { return (u32)v + off; }
 
 typedef struct Unk659C0 { s32 a, b; u8 pad[0x10]; s32 c, d; } Unk659C0;
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
@@ -2633,13 +2632,14 @@ void fn_8000E97C(void) {
     lbl_8056FC64 = 3;
 }
 
-#pragma opt_propagation off
-M2C_UNK fn_8000E998(void) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_8000E998(void) {
  extern void *lbl_8043B948[4];
  extern s32 lbl_8056FC58, lbl_8056FC64;
  s32 fn_8000F1B8(void);
  void fn_8000EA84(s32);
  void fn_8000EA88(void);
+ void fn_8000E978(void);
  s32 active=0;
  s32 timer;
  void *p;
@@ -2658,7 +2658,7 @@ M2C_UNK fn_8000E998(void) {
  if(active || lbl_8056FC58) fn_8000E978();
  }
 }
-#pragma opt_propagation reset
+#pragma cplusplus reset
 
 void fn_8000EA84(s32 arg0) {
 
@@ -23273,7 +23273,6 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
     f32 y;
     f32 len;
     void *cam;
-    void *params;
 
     if (arg1 == NULL) {
         return 0;
@@ -23310,8 +23309,7 @@ s32 fn_8003D2D0(void *arg0, void *arg1, s32 arg2) {
 #define JP(i, o) (pos[i] + lbl_8057124C * SWF(o))
 #define JR(i, o) (pos[i] - lbl_8057124C * SWF(o) + fn_8039E128(SWF(o)))
 #define OUT(xx, yy, zz) SetVec4_80046DF0((f32 *)((u8 *)arg1 + 0x20), xx, yy, zz, lbl_80571234)
-    params=M2C_FIELD(arg0, void **, 0x2C);
-    switch ((s32)SwapU32_80048E44(M2C_FIELD(params, u32 *, 0))) {
+    switch ((s32)SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x0))) {
     default:
         len = fn_8039E128(SWF(0x18));
         RNDV(dir);
