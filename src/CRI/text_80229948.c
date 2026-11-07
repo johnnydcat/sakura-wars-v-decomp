@@ -5880,7 +5880,6 @@ void fn_80231BE4(s32 arg, s32 arg1) {
     void fn_802498BC(void);
     extern const u8 lbl_803CB488[];
     extern s32 lbl_80450E24[];
-    void *arg0 = (void *)arg;
     s32 state;
     s32 n;
     s32 m;
@@ -5890,6 +5889,7 @@ void fn_80231BE4(s32 arg, s32 arg1) {
     s32 b;
     s32 v;
     void *obj;
+    void *arg0 = (void *)arg;
     void *r28;
     void *r27;
     void *r30;
@@ -27740,6 +27740,8 @@ void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80270D38(arg0, arg4, arg3);
 }
 
+#pragma push
+#pragma always_inline on
 static inline s32 fn_8026E334_decode(void *arg0, s32 *ofs) {
     s32 fn_80270350(s32, s32, s32);
     s32 fn_802704A8(s32, s32, s32);
