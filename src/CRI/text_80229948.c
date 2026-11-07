@@ -3131,7 +3131,7 @@ void fn_80237F68(void);
 void fn_8022D278(void);
 void fn_8024985C(void);
 void fn_8023FCAC(void);
-void fn_80249904(void);
+s32 fn_80249904(void);
 void fn_80231690(s32);
 void fn_8023FBB4(s32,s32);
 void fn_80249864(void);
