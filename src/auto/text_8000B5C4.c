@@ -27042,6 +27042,13 @@ void fn_80046220(void *arg0) {
     }
 }
 
+void fn_80046260(void *arg0, s32 arg1) {
+ M2C_UNK fn_8039EA48(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK);
+ u32 flags = M2C_FIELD(arg0, u32 *, 0);
+ if ((flags & 0x40000000) || !(flags & 0x10000000)) return;
+ fn_8039EA48(arg1, arg1, M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x38));
+}
+
 s32 fn_80046294(void *arg0, s32 arg1) {
     s32 fn_8038155C();
     f32 fn_80046558(void *, s32, f32, f32);
@@ -38464,6 +38471,7 @@ void fn_80061C28(void *arg0, void *arg1, void *arg2) {
 }
 
 #pragma pop
+#pragma scheduling off
 M2C_UNK fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
@@ -38483,6 +38491,7 @@ M2C_UNK fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg2, f32 *, 0x6C) = w;
     }
 }
+#pragma scheduling reset
 
 #pragma cplusplus on
 extern "C" s32 fn_80061D94(PmfObj *arg0, PmfObj *arg1, s32 arg2, s32 arg3) {
