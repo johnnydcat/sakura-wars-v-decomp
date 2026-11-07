@@ -1089,7 +1089,7 @@ s32 fn_803039D0(const char *pathPtr) {
     BOOL illegal;
     BOOL extention;
     s32 isDir;
-    s32 length;
+    u32 length;
 
     dirLookAt = lbl_80570478;
 
@@ -1144,7 +1144,7 @@ s32 fn_803039D0(const char *pathPtr) {
         }
 
         isDir = (*ptr == '\0') ? FALSE : TRUE;
-        length = ptr - pathPtr;
+        length = (u32)(ptr - pathPtr);
 
         for (i = dirLookAt + 1; i < FstStart_80570490[dirLookAt].length;
              i = (FstStart_80570490[i].flagsAndName & 0xFF000000) ? FstStart_80570490[i].length : (i + 1)) {
@@ -1158,7 +1158,7 @@ s32 fn_803039D0(const char *pathPtr) {
         return -1;
 
     next_hier:
-        if (isDir == FALSE) {
+        if (!isDir) {
             return (s32)i;
         }
         dirLookAt = i;
@@ -2837,10 +2837,10 @@ if(lbl_805704A4) {lbl_805704A8=1;lbl_80570530=0;return;}
 if(!fn_80309310()){lbl_80570530=0;return;}
 block=fn_80309270();lbl_80570530=(s32)block;
 if(lbl_805704AC){M2C_FIELD(block,s32*,12)=-1;previous=(void*)lbl_80570530;lbl_80570530=(s32)lbl_804E5D20;callback=M2C_FIELD(previous,void(**)(s32,void*),0x28);if(callback)callback(-1,previous);fn_80307250();return;}
-lbl_80570524=M2C_FIELD(block,u32*,8);
-if(lbl_80570524==32 || lbl_80570524==14 || lbl_80570524==35)lbl_805704B4=0;
-if(lbl_805704B4){
-state=lbl_805704B4;
+*(volatile u32*)&lbl_80570524=M2C_FIELD(block,u32*,8);
+if(*(volatile u32*)&lbl_80570524==32 || *(volatile u32*)&lbl_80570524==14 || *(volatile u32*)&lbl_80570524==35)lbl_805704B4=0;
+if(*(volatile s32*)&lbl_805704B4){
+state=*(volatile s32*)&lbl_805704B4;
 if((u32)(state-6)<=1)goto resume;
 if(state==2)goto case2;
 if(state==3)goto case3;
@@ -8050,7 +8050,7 @@ void GXSetGPFifo(void *arg0) {
  fifo->count=count;
  fifo->write=write;
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
- fifo->base=base;
+ M2C_FIELD(fifo,volatile u32*,0)=base;
  cp=__cpReg;
  M2C_FIELD(cp,volatile u16*,0x20)=((GXFifoInfo*)lbl_804E6A60)->base;
  cp=__cpReg;
