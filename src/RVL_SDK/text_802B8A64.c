@@ -4183,7 +4183,7 @@ fn_802CC7B0(chan);
 (&lbl_8057033C)[chan]=0;
 }
 
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_802C1730(void) {
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 void OSInitThreadQueue(void*);void OSCreateAlarm(void*);M2C_UNK OSRegisterVersion(s32);
@@ -4196,7 +4196,22 @@ extern u16 lbl_80570332;extern s32 lbl_80570378;
 void **slot;s32 level;u8 *a,*b,*c;s32 i;u8 *p;u8 *base=lbl_804A6CA0;u32 value;u8 volume,v;
 level=OSDisableInterrupts();*(volatile u32*)0xCD0000C0 |=0x100;OSRestoreInterrupts(level);
 p=base+0x1040;
-{s32 j;for(j=0;j<16;j++) ((s8*)p)[j]=-1;}
+((s8*)p)[0]=-1;
+((s8*)p)[1]=-1;
+((s8*)p)[2]=-1;
+((s8*)p)[3]=-1;
+((s8*)p)[4]=-1;
+((s8*)p)[5]=-1;
+((s8*)p)[6]=-1;
+((s8*)p)[7]=-1;
+((s8*)p)[8]=-1;
+((s8*)p)[9]=-1;
+((s8*)p)[10]=-1;
+((s8*)p)[11]=-1;
+((s8*)p)[12]=-1;
+((s8*)p)[13]=-1;
+((s8*)p)[14]=-1;
+((s8*)p)[15]=-1;
 
 fn_802CC980((s32)lbl_80417600,p);
 p=base+0x1060;slot=(void**)(base+0x30);i=0;a=&lbl_80570370;b=&lbl_80570338;c=&lbl_8057033C;
@@ -4210,7 +4225,7 @@ OSRegisterVersion((s32)lbl_8056F640);
 if(lbl_80570348)lbl_80570348();if(lbl_8057034C)lbl_8057034C();if(lbl_80570350)lbl_80570350();if(lbl_80570354)lbl_80570354();
 OSCreateAlarm(base);fn_8034B030(base,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000),(void(*)(void))fn_802C1490);
 }
-#pragma opt_common_subs reset
+#pragma opt_propagation reset
 void fn_802C1990(void) {
     void OSRegisterShutdownFunction(void *);
     void fn_802C1730(void);
@@ -10176,17 +10191,18 @@ static inline BOOL isSame(s8 *path, s8 *string) {
 s32 fn_802D3DA0(char *handle, char *pathPtr) {
     extern u8 lbl_8040B970[72];
     s8 *path = (s8 *)pathPtr;
+    u8 *loc;
+    u8 *locale=lbl_8040B970;
+    u32 end;
     s8 *ptr;
+    s32 length;
+    u32 dir;
+    u32 *fst;
     s8 *str;
     s8 *p;
     s8 *s;
     BOOL isDir;
-    s32 length;
-    u32 dir;
-    u32 end;
-    u32 *fst;
     BOOL same;
-    u8 *loc;
 
     dir = M2C_FIELD(handle, u32 *, 0x18);
     fst = M2C_FIELD(handle, u32 **, 4);
@@ -10216,7 +10232,7 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
         for (ptr = path; *ptr != '\0' && *ptr != '/'; ptr++) {
         }
         isDir = (*ptr == '\0') ? FALSE : TRUE;
-        loc = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
+        loc = M2C_FIELD(locale, u8 **, 0x38);
         length = ptr - path;
         end=fst[dir*3+2];
         for (++dir; dir < end; dir = (fst[dir * 3] & 0xFF000000) ? fst[dir * 3 + 2] : dir + 1) {
@@ -10234,14 +10250,8 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
             while (*s != '\0') {
                 s32 a, b;
                 BOOL big;
-                a = *s++;
-                big = TRUE;
-                if ((u32)a <= 0xFF) big = FALSE;
-                if (big) { a=a; } else a = M2C_FIELD(loc, u8 **, 0x10)[a];
-                b = *p++;
-                big = TRUE;
-                if ((u32)b <= 0xFF) big = FALSE;
-                if (big) { b=b; } else b = M2C_FIELD(loc, u8 **, 0x10)[b];
+                a = ArchiveLower(*s++,loc);
+                b = ArchiveLower(*p++,loc);
                 if (b != a) {
                     same = FALSE;
                     goto done;
@@ -12133,8 +12143,7 @@ u16 fn_802D82B0(s32 type,u8 *data,u16 size,u16 *unused) {
  M2C_UNK memcpy(void *,void *,s32);
  extern u8 lbl_804D5140[];
  u8 *packet0,*aligned0,*packet2,*aligned2;
- s32 result;
- result=0;
+ s32 result=0;
  if(lbl_804D5140[0x29]!=2)return 0;
  switch(type) {
  case 0:
