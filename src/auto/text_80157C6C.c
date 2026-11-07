@@ -417,7 +417,6 @@ s32 key, index;
 s32 angle;
 void *group;
 void *node;
-void *n0,*n1,*n2,*n3,*n4,*n5,*n6,*n7;
 fn_8014BEA0(arg0);
 fn_8014B938(arg0,lbl_80402800);
 sp14=0x41475041;
@@ -437,37 +436,37 @@ fn_801652EC(M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,0x68),M2C_FIELD(M2C_F
 node=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,0x2C);
 M2C_FIELD(node,u32 *,0xF0)&=~0x8000;
 angle=(lbl_803C0250[0][0]<<16)/360;
-n0=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,52);
-M2C_FIELD(n0,s32 *,0xD4)=angle;
-M2C_FIELD(n0,u32 *,0xF0)|=0x80000000;
+node=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,52);
+M2C_FIELD(node,s32 *,0xD4)=angle;
+M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
 angle=(lbl_803C0250[1][0]<<16)/360;
-n1=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,56);
-M2C_FIELD(n1,s32 *,0xD4)=angle;
-M2C_FIELD(n1,u32 *,0xF0)|=0x80000000;
+node=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,56);
+M2C_FIELD(node,s32 *,0xD4)=angle;
+M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
 angle=(lbl_803C0250[2][0]<<16)/360;
-n2=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,60);
-M2C_FIELD(n2,s32 *,0xD4)=angle;
-M2C_FIELD(n2,u32 *,0xF0)|=0x80000000;
+node=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,60);
+M2C_FIELD(node,s32 *,0xD4)=angle;
+M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
 angle=(lbl_803C0250[3][0]<<16)/360;
-n3=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,64);
-M2C_FIELD(n3,s32 *,0xD4)=angle;
-M2C_FIELD(n3,u32 *,0xF0)|=0x80000000;
+node=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,64);
+M2C_FIELD(node,s32 *,0xD4)=angle;
+M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
 angle=(lbl_803C0250[4][0]<<16)/360;
-n4=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,68);
-M2C_FIELD(n4,s32 *,0xD4)=angle;
-M2C_FIELD(n4,u32 *,0xF0)|=0x80000000;
+node=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,68);
+M2C_FIELD(node,s32 *,0xD4)=angle;
+M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
 angle=(lbl_803C0250[5][0]<<16)/360;
-n5=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,72);
-M2C_FIELD(n5,s32 *,0xD4)=angle;
-M2C_FIELD(n5,u32 *,0xF0)|=0x80000000;
+node=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,72);
+M2C_FIELD(node,s32 *,0xD4)=angle;
+M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
 angle=(lbl_803C0250[6][0]<<16)/360;
-n6=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,76);
-M2C_FIELD(n6,s32 *,0xD4)=angle;
-M2C_FIELD(n6,u32 *,0xF0)|=0x80000000;
+node=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,76);
+M2C_FIELD(node,s32 *,0xD4)=angle;
+M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
 angle=(lbl_803C0250[7][0]<<16)/360;
-n7=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,80);
-M2C_FIELD(n7,s32 *,0xD4)=angle;
-M2C_FIELD(n7,u32 *,0xF0)|=0x80000000;
+node=M2C_FIELD(M2C_FIELD(arg0,void **,0x60),void **,80);
+M2C_FIELD(node,s32 *,0xD4)=angle;
+M2C_FIELD(node,u32 *,0xF0)|=0x80000000;
 fn_80148020(M2C_FIELD(arg0,void **,0x224),M2C_FIELD(lbl_8056FFBC,s32 *,0x68));
 sp8=0x4147534B;
 key=__lwbrx(&sp8,0);
@@ -1103,7 +1102,7 @@ s32 fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
         if (rem) adjust = rem;
         M2C_FIELD(slot, s32 *, 0x14) = (s16)((s16)(count + (step - adjust)) / step);
     }
-    if (M2C_FIELD(slot, s32 *, 0x14) < 0 || M2C_FIELD(slot, s32 *, 0x14) > 0xA) {
+    if (M2C_FIELD(slot, volatile s32 *, 0x14) < 0 || M2C_FIELD(slot, volatile s32 *, 0x14) > 0xA) {
         s32 clamped;
         fn_8000ED4C(lbl_803C0480 + 0x1F);
         clamped = M2C_FIELD(slot, s32 *, 0x14);
@@ -1689,7 +1688,7 @@ void fn_8015B1E0(void *arg0, s32 arg1) {
     obj = M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x24);
     M2C_FIELD(obj, f32 *, 0x9C) = scale;
     M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
-    if (M2C_FIELD(arg0, u32 *, 0x198) != M2C_FIELD(arg0, u32 *, 0x19C)) {
+    if (M2C_FIELD(arg0, volatile u32 *, 0x198) != M2C_FIELD(arg0, u32 *, 0x19C)) {
         {
             s16 rem, count, step;
             data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
