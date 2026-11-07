@@ -18171,7 +18171,8 @@ void fn_8010EA5C(void *arg0) {
     fn_8010C708(arg0);
 }
 #pragma opt_common_subs reset
-#pragma peephole off
+#pragma push
+#pragma peephole on
 s32 fn_8010EA7C(void *arg0, s32 arg1) {
     s32 fn_801C8284(void *, s32);
 
@@ -18184,7 +18185,7 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
         return fn_801C8284(arg0, arg1);
     }
 }
-#pragma peephole reset
+#pragma pop
 #pragma global_optimizer reset
 void fn_8010ED2C(s32 arg0, s32 arg1) {
 #pragma dont_inline on
@@ -38287,6 +38288,8 @@ s32 fn_80137934(s32 arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma dont_inline off
+#pragma global_optimizer on
+#pragma opt_common_subs off
 extern "C" M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
 #pragma cplusplus off
     extern s32 lbl_8056FFBC;
@@ -41768,9 +41771,9 @@ void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#pragma push
-#pragma opt_propagation off
-void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#pragma opt_lifetimes off
+#pragma cplusplus on
+extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     extern u8 lbl_8040096C[];
     extern f32 lbl_80572E20;
@@ -41786,7 +41789,7 @@ void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 flagsB0;
     u32 type;
 
-    fn_801A3E10(arg0);
+    ((M2C_UNK (*)(void *,void *,s32,s32,s32))fn_801A3E10)(arg0,arg1,arg2,arg3,arg4);
     f2 = M2C_FIELD(arg0, f32 *, 0xC4);
     f1 = lbl_80572E20;
     f0 = M2C_FIELD(arg0, f32 *, 0xBC);
@@ -41828,7 +41831,8 @@ void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return arg0;
 }
-#pragma pop
+#pragma cplusplus reset
+#pragma opt_lifetimes reset
 s32 fn_8013DB50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *fn_8001787C(s32);
     void *fn_8013DD10();
@@ -46341,20 +46345,15 @@ void fn_80147F20(void *arg0) {
     }
 }
 
-void fn_80147FB0(void *arg0) {
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_80147FB0(void *arg0) {
     M2C_UNK fn_8014B5B4();
-    s32 v;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
-    }
-    v = M2C_FIELD(arg0, s32 *, 0x4C);
-    switch (v) {
-    case 4:
-        return;
-    }
+    if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || M2C_FIELD(arg0, s32 *, 0x4C) == 4) return;
     fn_8014B5B4();
 }
+#pragma pop
 
 #pragma push
 #pragma cplusplus on
