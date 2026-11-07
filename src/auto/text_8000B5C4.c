@@ -5059,6 +5059,7 @@ void fn_80012040(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+static inline char *AppendD12054(s32 n, char *p) { return (char *)n + (s32)p; }
 extern "C" s32 fn_80012054(s32 arg0) {
     u32 fn_800145BC(char *);
     char *strcpy(char *, const char *);
@@ -5075,7 +5076,7 @@ extern "C" s32 fn_80012054(s32 arg0) {
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
     len = strlen(sp8);
-    p = (char *)(len + (s32)sp8);
+    p = len + sp8;
     p[-4] = '\0';
     temp_r3 = fn_800145BC(sp8);
     for (i = 0; i < 0x180; i++) {
