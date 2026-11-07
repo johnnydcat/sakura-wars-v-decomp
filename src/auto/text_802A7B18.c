@@ -573,7 +573,7 @@ void fn_802A8120(void *arg0, s32 arg1, u32 arg2, u32 arg3) {
 
 s32 OSRestoreInterrupts(s32);
 s32 fn_802A81A0(BitPool *arg0) {
-s32 offset; u8 bits; s32 level; s32 count; s32 i; u32 mask; s32 j;
+u8 bits; s32 offset; s32 level; s32 count; s32 i; u32 mask; s32 j;
 level=OSDisableInterrupts();
 if(arg0->used>=arg0->capacity){OSRestoreInterrupts(level);return 0;}
 count=((arg0->capacity+7)&~7)/8;
@@ -1434,8 +1434,7 @@ s32 fn_802AA130(u8 *arg0, s32 arg1) {
     void *voice;
 
     level = OSDisableInterrupts();
-    start = arg0 + 0xB58;
-    entry = start;
+    entry = start = arg0 + 0xB58;
     for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x80C); i++) {
         if (entry[0] != 0) {
             voice = fn_802AF1B0(fn_802AF000(), M2C_FIELD(entry, s32 *, 0xC), arg1, 0xFF, fn_802AB250, entry);
@@ -2103,7 +2102,8 @@ void fn_802AB7A0(s32 arg0) {
 }
 
 #pragma opt_unroll_loops off
-#pragma optimization_level 3
+#pragma optimization_level 4
+#pragma opt_unroll_loops off
 void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     typedef struct {
         f32 a;
