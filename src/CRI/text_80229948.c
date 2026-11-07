@@ -26024,10 +26024,11 @@ M2C_UNK fn_8025F7F0(s32 *arg0) {
 
 #pragma opt_unroll_loops on
 static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
-    u32 a0 = M2C_FIELD(src, u32 *, 0);
-    u32 a1 = M2C_FIELD(src, u32 *, 4);
-    u32 a2 = M2C_FIELD(src, u32 *, 8);
-    u32 a3 = M2C_FIELD(src, u32 *, 12);
+    u32 a0, a3, a2, a1;
+    a0 = M2C_FIELD(src, u32 *, 0);
+    a1 = M2C_FIELD(src, u32 *, 4);
+    a2 = M2C_FIELD(src, u32 *, 8);
+    a3 = M2C_FIELD(src, u32 *, 12);
     dst[0] = a0;
     dst[1] = a1;
     dst[16] = a2;
@@ -26048,67 +26049,62 @@ void fn_8025F81C(void *arg0) {
     __dcbt(a, 0);
     switch ((u32) a & 7) {
     case 0: {
-        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
         s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~7;
-        s32 i;
-        u32 a0, a1, a2, a3;
-        for (i = 0; i < 8; i++) {
-            a0 = M2C_FIELD(a, u32 *, 0);
-            a1 = M2C_FIELD(a, u32 *, 4);
-            a2 = M2C_FIELD(a, u32 *, 8);
-            a3 = M2C_FIELD(a, u32 *, 12);
-            a += stride;
-            dst[0] = a0;
-            dst[1] = a1;
-            dst[16] = a2;
-            dst[17] = a3;
-            dst += 2;
-        }
-        dst += 16;
-        for (i = 0; i < 8; i++) {
-            a0 = M2C_FIELD(a, u32 *, 0);
-            a1 = M2C_FIELD(a, u32 *, 4);
-            a2 = M2C_FIELD(a, u32 *, 8);
-            a3 = M2C_FIELD(a, u32 *, 12);
-            a += stride;
-            dst[0] = a0;
-            dst[1] = a1;
-            dst[16] = a2;
-            dst[17] = a3;
-            dst += 2;
-        }
+        u64 *dst = M2C_FIELD(arg0, u64 **, 0x18);
+        u64 x0, x1, y0, y1;
+        x0 = M2C_FIELD(a, u64 *, 0); x1 = M2C_FIELD(a, u64 *, 8); a += stride;
+        y0 = M2C_FIELD(a, u64 *, 0); y1 = M2C_FIELD(a, u64 *, 8);
+        dst[0] = x0; dst[8] = x1;
+        a += stride; x0 = M2C_FIELD(a, u64 *, 0); x1 = M2C_FIELD(a, u64 *, 8);
+        dst[1] = y0; dst[9] = y1;
+        a += stride; y0 = M2C_FIELD(a, u64 *, 0); y1 = M2C_FIELD(a, u64 *, 8);
+        dst[2] = x0; dst[10] = x1;
+        a += stride; x0 = M2C_FIELD(a, u64 *, 0); x1 = M2C_FIELD(a, u64 *, 8);
+        dst[3] = y0; dst[11] = y1;
+        a += stride; y0 = M2C_FIELD(a, u64 *, 0); y1 = M2C_FIELD(a, u64 *, 8);
+        dst[4] = x0; dst[12] = x1;
+        a += stride; x0 = M2C_FIELD(a, u64 *, 0); x1 = M2C_FIELD(a, u64 *, 8);
+        dst[5] = y0; dst[13] = y1;
+        a += stride; y0 = M2C_FIELD(a, u64 *, 0); y1 = M2C_FIELD(a, u64 *, 8);
+        dst[6] = x0; dst[14] = x1;
+        a += stride; x0 = M2C_FIELD(a, u64 *, 0); x1 = M2C_FIELD(a, u64 *, 8);
+        dst[7] = y0; dst[15] = y1;
+        a += stride; y0 = M2C_FIELD(a, u64 *, 0); y1 = M2C_FIELD(a, u64 *, 8);
+        dst[16] = x0; dst[24] = x1;
+        a += stride; x0 = M2C_FIELD(a, u64 *, 0); x1 = M2C_FIELD(a, u64 *, 8);
+        dst[17] = y0; dst[25] = y1;
+        a += stride; y0 = M2C_FIELD(a, u64 *, 0); y1 = M2C_FIELD(a, u64 *, 8);
+        dst[18] = x0; dst[26] = x1;
+        a += stride; x0 = M2C_FIELD(a, u64 *, 0); x1 = M2C_FIELD(a, u64 *, 8);
+        dst[19] = y0; dst[27] = y1;
+        a += stride; y0 = M2C_FIELD(a, u64 *, 0); y1 = M2C_FIELD(a, u64 *, 8);
+        dst[20] = x0; dst[28] = x1;
+        a += stride; x0 = M2C_FIELD(a, u64 *, 0); x1 = M2C_FIELD(a, u64 *, 8);
+        dst[21] = y0; dst[29] = y1;
+        a += stride; y0 = M2C_FIELD(a, u64 *, 0); y1 = M2C_FIELD(a, u64 *, 8);
+        dst[22] = x0; dst[30] = x1;
+        dst[23] = y0; dst[31] = y1;
         return;
     }
     case 4: {
-        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
         s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~3;
-        s32 i;
-        u32 a0, a1, a2, a3;
-        for (i = 0; i < 8; i++) {
-            a0 = M2C_FIELD(a, u32 *, 0);
-            a1 = M2C_FIELD(a, u32 *, 4);
-            a2 = M2C_FIELD(a, u32 *, 8);
-            a3 = M2C_FIELD(a, u32 *, 12);
-            a += stride;
-            dst[0] = a0;
-            dst[1] = a1;
-            dst[16] = a2;
-            dst[17] = a3;
-            dst += 2;
-        }
-        dst += 16;
-        for (i = 0; i < 8; i++) {
-            a0 = M2C_FIELD(a, u32 *, 0);
-            a1 = M2C_FIELD(a, u32 *, 4);
-            a2 = M2C_FIELD(a, u32 *, 8);
-            a3 = M2C_FIELD(a, u32 *, 12);
-            a += stride;
-            dst[0] = a0;
-            dst[1] = a1;
-            dst[16] = a2;
-            dst[17] = a3;
-            dst += 2;
-        }
+        u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
+        CopyBlockRow8025F81C(dst + 0, a); a += stride;
+        CopyBlockRow8025F81C(dst + 2, a); a += stride;
+        CopyBlockRow8025F81C(dst + 4, a); a += stride;
+        CopyBlockRow8025F81C(dst + 6, a); a += stride;
+        CopyBlockRow8025F81C(dst + 8, a); a += stride;
+        CopyBlockRow8025F81C(dst + 10, a); a += stride;
+        CopyBlockRow8025F81C(dst + 12, a); a += stride;
+        CopyBlockRow8025F81C(dst + 14, a); a += stride;
+        CopyBlockRow8025F81C(dst + 32, a); a += stride;
+        CopyBlockRow8025F81C(dst + 34, a); a += stride;
+        CopyBlockRow8025F81C(dst + 36, a); a += stride;
+        CopyBlockRow8025F81C(dst + 38, a); a += stride;
+        CopyBlockRow8025F81C(dst + 40, a); a += stride;
+        CopyBlockRow8025F81C(dst + 42, a); a += stride;
+        CopyBlockRow8025F81C(dst + 44, a); a += stride;
+        CopyBlockRow8025F81C(dst + 46, a);
         return;
     }
     case 2:
