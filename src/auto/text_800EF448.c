@@ -5346,20 +5346,23 @@ void fn_800F72F4(s32 arg0) {
     fn_801A47CC(arg0);
 }
 
-#pragma inline all
+#pragma opt_common_subs off
 void fn_800F732C(void *arg0, s32 arg1) {
  s32 fn_800F6F0C(void *);
  M2C_UNK fn_801C8D28(void *);
  M2C_UNK fn_8039E270(void *,void *);
  M2C_UNK fn_8019A3D0(void *,s32);
  M2C_UNK fn_801BC388(s32);
- void *obj; void *mat; void *dst; f32 temp_f1; s32 index;
+ void *obj; void *dst; void *mat; f32 temp_f1; s32 index;
  if(arg1==0x10) {
  index=fn_800F6F0C(arg0)+1;
  if(index>4)index=4;
  if(index<0)index=0;
- dst=M2C_FIELD(arg0,void**,0x8C);
- CopyActor732C(dst,(u8*)M2C_FIELD(arg0,void**,0x238)+index*16);
+ mat=(u8*)M2C_FIELD(arg0,void**,0x238)+index*16;
+ M2C_FIELD((dst=M2C_FIELD(arg0,void**,0x8C)),f32*,1260)=M2C_FIELD(mat,f32*,152);
+M2C_FIELD(dst,f32*,1264)=M2C_FIELD(mat,f32*,156);
+M2C_FIELD(dst,f32*,1268)=M2C_FIELD(mat,f32*,160);
+M2C_FIELD(dst,f32*,1272)=M2C_FIELD(mat,f32*,164);
  obj=M2C_FIELD(arg0,void**,0x46C);
  dst=M2C_FIELD(arg0,void**,0x8C);
  temp_f1=M2C_FIELD(dst,f32*,0x4F0);
@@ -5369,7 +5372,7 @@ void fn_800F732C(void *arg0, s32 arg1) {
  fn_8019A3D0((u8*)arg0+0x34,arg1);
  }else{((M2C_UNK (*)(void*,s32))fn_801BC388)(arg0,arg1);}
 }
-#pragma inline reset
+#pragma opt_common_subs reset
 void fn_800F7408(void *arg0) {
     M2C_UNK fn_801B7410(void *);
     M2C_UNK fn_8039E270(void *, void *);
@@ -9724,10 +9727,10 @@ M2C_FIELD(arg0,s32 *,0x8C)=1;
 case 1:
 if ((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void **,0x5C),u32 *,0x18)&0x0ED00000)==0x0ED00000) var_f1=lbl_80572528;
 else var_f1=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
-temp_r4=M2C_FIELD(arg0,void **,0x88);
 M2C_FIELD(arg0,f32 *,0x90)+=var_f1;
-if (!(M2C_FIELD(temp_r4,u32 *,0xAC)&8) && M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C),f32 *,0x1C8)>lbl_80572544) {
-M2C_FIELD(temp_r4,u64 *,0xA8)|=8;
+temp_r4=M2C_FIELD(arg0,void **,0x88);
+if (!(M2C_FIELD(temp_r4,s32 *,0xAC)&8) && M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C),f32 *,0x1C8)>lbl_80572544) {
+M2C_FIELD(temp_r4,s32 *,0xAC)|=8;
 if(lbl_8056FF88) var_r3=M2C_FIELD(lbl_8056FF88,s32 *,0x88); else var_r3=0;
 fn_801C319C(var_r3);
 }
@@ -46988,6 +46991,7 @@ M2C_UNK fn_80149684(void *arg0) {
 #pragma opt_common_subs off
 #pragma push
 #pragma cplusplus on
+#pragma scheduling off
 extern "C" s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Entry lbl_80401440[];
     extern s32 lbl_8056FFBC;
