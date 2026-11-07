@@ -7912,14 +7912,26 @@ void fn_800FB878(void *arg0, s32 arg1) {
     fn_801BC2B8(arg0, arg1);
 }
 
+#pragma scheduling off
+#pragma global_optimizer off
 void fn_800FB8F8(void *arg0) {
     extern f32 lbl_80572480;
     extern f32 lbl_80572484;
     extern f32 lbl_80572488;
-
-    UnkVec3_Set((UnkVec3 *)((u8 *)arg0 + 0x4D0), lbl_80572480, lbl_80572484, lbl_80572488);
-    M2C_FIELD(arg0, s32 *, 0x4E4) = 0;
+    f32 z, y, x;
+    s32 zero;
+    f32 *q = (f32 *)((u8 *)arg0 + 0x4D0);
+    x = lbl_80572480;
+    zero = 0;
+    y = lbl_80572484;
+    z = lbl_80572488;
+    q[0] = x;
+    q[1] = y;
+    q[2] = z;
+    M2C_FIELD(arg0, s32 *, 0x4E4) = zero;
 }
+#pragma global_optimizer reset
+#pragma scheduling reset
 
 extern u8 lbl_803F9588[];
 void *fn_800FB91C(void *arg0) {
@@ -8882,9 +8894,10 @@ void fn_800FD644(void *arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
     extern const Vec4 lbl_803BC830;
     Vec4 q;
-    register void *p;
+    void *p;
     register s32 a;
     register s32 b;
+
     if (arg1 == 0x2C) {
         q = lbl_803BC830;
         fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
