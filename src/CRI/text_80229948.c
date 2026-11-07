@@ -14809,6 +14809,7 @@ void fn_80247580(void) {
 }
 
 #pragma optimization_level 0
+#pragma opt_common_subs on
 void fn_80247584(void) {
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern s32 lbl_80461348[];
@@ -14818,6 +14819,7 @@ const char *version = lbl_803CE2DC;
 if (lbl_80461348[0] == 0) memset(lbl_80461350,0,0xE40);
 lbl_80461348[0]++;
 }
+#pragma opt_common_subs reset
 #pragma optimization_level reset
 void fn_802475DC(void) {
     M2C_UNK fn_80247B38(s32);
@@ -42415,10 +42417,13 @@ void fn_80287BC4(s32 *arg0) {
     void fn_80287D44(s32 *);
     extern u8 lbl_8048A048[1320];
     s32 *b;
+    s32 *a;
 
     if (arg0 != NULL) {
-        b = CriDetachBC4(arg0);
-        fn_80287EEC(M2C_FIELD(arg0, s32 **, 0x24));
+        a = M2C_FIELD(arg0, s32 **, 0x24);
+        b = M2C_FIELD(arg0, s32 **, 0x30);
+        arg0[0] = 0;
+        fn_80287EEC(a);
         fn_80287D44(b);
         M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
     }
