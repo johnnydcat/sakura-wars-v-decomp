@@ -274,10 +274,10 @@ static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
 #pragma push
 #pragma dont_inline off
 static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
-u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
+u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);extern s32 lbl_80454E30[];
 u32 i;s32 len;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return ((u8**)(base+0x150))[i*4];i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return ((CriBackendTableE338*)lbl_80454E30)->entries[i].backend;i++;entry+=16;if(i>=32)return 0;}
 }
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
@@ -24714,7 +24714,7 @@ for(i=1;i>0;i--) { for(j=0;j<16;j++) p[j]=(i*16)|0x4403; p+=16; for(j=0;j<16;j++
 void fn_8025B6D8(void) {
 extern s16 lbl_80472D40[128],lbl_80472E40[32];
 s32 v,i;
-u16 j;
+s16 j,k;
 s16 *q;
 s16 *p=lbl_80472D40;
 *p++=0x240;
@@ -24754,6 +24754,7 @@ p[2]=v|0x880A; p[3]=v|0x880A;
 p[4]=v|0xA809; p[5]=v|0xA809; p[6]=v|0xA809; p[7]=v|0xA809;
 p+=8;
 }
+k=0x10;
 for(j=0x90;j>=0x80;j-=16) {
 p[0]=j|7; p[1]=j|7;
 p[2]=j|0xA00A; p[3]=j|0xA00A;
@@ -24768,11 +24769,11 @@ q=lbl_80472E40;
 *q++=0x44;*q++=-22459;
 *q++=0x33;*q++=0x8835;*q++=-22476; *q++=-22476;
 *q++=0x23;*q++=0x8825;*q++=-22492; *q++=-22492;
-for(j=0x10;j>0;j-=16) {
-*q++=j|1; *q++=j|1;
-*q++=j|0xA004; *q++=j|0xA004;
-*q++=j|0x8803; *q++=j|0x8803; *q++=j|0x8803; *q++=j|0x8803;
-*q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802; *q++=j|0xA802;
+for(;k>0;k-=16) {
+*q++=k|1; *q++=k|1;
+*q++=k|0xA004; *q++=k|0xA004;
+*q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803;
+*q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802;
 }
 }
 #pragma use_lmw_stmw reset
@@ -24805,7 +24806,7 @@ p=(s16*)lbl_80472E80;
 *p++=0x240;
 *p++=0x240;
 *p++=0x240;
-for(i=33;i>=22;i--) *p++=(i<<4)|11;
+for(value=33;value>=22;value--) *p++=(value<<4)|11;
 p[0]=346;p[1]=346;
 p[2]=330;p[3]=330;
 p[4]=314;p[5]=314;
@@ -24813,7 +24814,7 @@ p[6]=298;p[7]=298;
 p[8]=282;p[9]=282;
 p[10]=266;p[11]=266;
 p+=12;
-for(value=0xF0;value>=0xA0;) {
+value=0xF0; for(i=0;i<2;i++) {
 
 p[0]=value|8;p[1]=value|8;p[2]=value|0x900B;p[3]=value|0x980B;
 p[4]=value|0xB00A;p[5]=value|0xB00A;p[6]=value|0xB80A;p[7]=value|0xB80A;p+=8;
