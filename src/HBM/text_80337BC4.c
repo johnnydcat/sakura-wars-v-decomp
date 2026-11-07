@@ -6,7 +6,7 @@ extern f32 lbl_80426128[128];
 #pragma push
 #pragma fp_contract off
 #pragma sdata2_threshold 0
-#pragma pool_data off
+#pragma pool_data on
 static inline s32 EnvelopeTime39E80(s32 value,s32 scale,u8 key,const u8 *constants) {
 f64 fn_8022458C(f64,f64);
 f32 scaled,base,result;
