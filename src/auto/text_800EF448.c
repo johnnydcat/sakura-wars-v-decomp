@@ -6080,8 +6080,8 @@ void *fn_800F88F8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, void *ar
     void *entry;
     void *obj;
     void *cam;
-    s32 value;
     void *owner;
+    s32 value;
     void *p;
 
     fn_801963BC(arg0);
