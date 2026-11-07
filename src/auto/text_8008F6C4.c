@@ -1,5 +1,26 @@
 /* Functions from 0x8008F6C4 to 0x800924D8, found by decomp-toolkit. */
 #include "common.h"
+void *fn_803AF448(void *);
+M2C_UNK fn_8037D0E8(void *, M2C_UNK);
+s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
+s32 strlen(s32);
+static inline void PushIntArg80078F1C(void *list, s32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
+static inline void PushFloatArg80078F1C(void *list, f32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 1; M2C_FIELD(q, f32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
+extern s8 lbl_8056F40C[12];
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 
 static inline s32 Variant_GetInt(Variant *v) {
