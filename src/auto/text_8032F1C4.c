@@ -436,9 +436,10 @@ u16 fn_8032F500(u8 **arg0) {
     return c;
 }
 #pragma global_optimizer reset
-u16 fn_8032F580(u16 **arg0) {
+u16 fn_8032F580(u16 *volatile *arg0) {
     u16 v = **arg0;
-    (*arg0)++;
+
+    *arg0 = *arg0 + 1;
     return v;
 }
 
@@ -522,6 +523,117 @@ void fn_8032F9F0(void *arg0, s32 arg1) {
 
 s32 fn_8032FA00(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x48);
+}
+
+void fn_8032FA10(void *arg0) {
+    M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803127D0();
+    M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80312C50(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80312EA0(M2C_UNK);
+    M2C_UNK fn_80314AA0(M2C_UNK);
+    M2C_UNK fn_80314AD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80315EB0(M2C_UNK);
+    M2C_UNK fn_80315ED0(M2C_UNK);
+    M2C_UNK fn_80315F90(M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316030(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316070(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803160B0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316110(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316340(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316380(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316440(M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_803164D0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK fn_80316630(M2C_UNK);
+    M2C_UNK fn_80316660(M2C_UNK, void *, f32, f32, f32, f32);
+    M2C_UNK fn_803169A0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    void fn_80330D20(s32 *, s32 *);
+    extern u8 lbl_804E73E0[];
+    s32 sp20;
+    s32 sp1C;
+    s32 sp18;
+    s32 sp14;
+    s32 sp10;
+    s32 spC;
+    s32 sp8;
+    void *o;
+    u8 *s;
+#define INIT(sp) \
+    if ((s8) s[0] == 0) { \
+        M2C_FIELD(s, s32 *, 4) = 0; \
+        s[0] = 1; \
+    } \
+    sp = M2C_FIELD(s, s32 *, 4); \
+    fn_80316660(0, &sp, lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0], lbl_803D84F8[0]); \
+    fn_80316380(0, 0, 1, 2, 3); \
+    fn_80316440(0, 0x11, 0); \
+    fn_80314AA0(1); \
+    fn_80314AD0(4, 0, 0, 1, 0, 0, 2); \
+    fn_80314AD0(5, 0, 0, 0, 0, 0, 2); \
+    fn_80312EA0(1); \
+    fn_80312C50(0, 1, 4, 0x3C, 0, 0x7D); \
+    fn_80315EB0(0); \
+    fn_803169A0(1, 4, 5, 0xF); \
+    fn_80316630(1); \
+    fn_80315ED0(0); \
+    fn_80316340(0, 0, 0); \
+    fn_803164D0(0, 0, 0, 4);
+#define TAIL \
+    fn_80312810(0, 9, 1, 4, 0); \
+    fn_80312810(0, 0xB, 1, 5, 0); \
+    fn_80312810(0, 0xD, 1, 2, 0xF); \
+    fn_803127D0(); \
+    fn_80312380(9, 1); \
+    fn_80312380(0xB, 1); \
+    fn_80312380(0xD, 1);
+
+    s = lbl_804E73E0;
+    M2C_FIELD(s + 8, s32 *, 0) = 0xFF;
+    M2C_FIELD(s + 8, s32 *, 4) = 0;
+    if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
+        sp20 = M2C_FIELD(arg0, s32 *, 0);
+        sp1C = M2C_FIELD(arg0, s32 *, 4);
+        fn_80330D20(&sp20, &sp1C);
+        return;
+    }
+    o = M2C_FIELD(arg0, void **, 0x48);
+    if (o != NULL) {
+        switch ((*(u32 (**)(void *))(*(u8 **)o + 0x30))(o)) {
+        case 0:
+        case 1:
+            INIT(sp18)
+            fn_80316030(0, 0xF, 0xF, 0xF, 0xA);
+            fn_80316070(0, 7, 4, 5, 7);
+            fn_803160B0(0, 0, 0, 0, 1, 0);
+            fn_80316110(0, 0, 0, 0, 1, 0);
+            TAIL
+            break;
+        case 2:
+        case 3:
+            INIT(sp14)
+            fn_80315F90(0, 0);
+            TAIL
+            break;
+        case 4:
+        case 5:
+        case 6:
+            INIT(sp10)
+            fn_80315F90(0, 0);
+            TAIL
+            break;
+        default:
+            INIT(spC)
+            fn_80315F90(0, 0);
+            TAIL
+            break;
+        }
+        return;
+    }
+    INIT(sp8)
+    fn_80315F90(0, 0);
+    TAIL
+#undef INIT
+#undef TAIL
 }
 
 void fn_80330360(u8 *arg0, const u8 *arg1, const u8 *arg2) {
@@ -2992,9 +3104,8 @@ f32 fn_80334660(Obj80333770 *arg0, s32 arg1, s32 arg2) {
     f32 curGlyph;
     f32 r[4];
     f32 r2[4];
+    f32 x, y, cur, t, dy, ret, base;
     f32 offset;
-    f32 t, cur, x, y, dy, ret, base;
-
     s32 res, flag;
     u32 m;
     x = fn_80330A70(arg0);
