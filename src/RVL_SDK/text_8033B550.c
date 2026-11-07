@@ -11832,7 +11832,7 @@ void *temp_r29;
 temp_r31=arg0;
 temp_r30=OSDisableInterrupts();
 temp_r29=ResetCallback_805707AC;
-if(temp_r31!=NULL) ResetCallback_805707AC=temp_r31;
+if((s32)temp_r31!=0) ResetCallback_805707AC=temp_r31;
 else ResetCallback_805707AC=(void *)__OSDefaultResetCallback;
 if(StmEhRegistered_805707A0==0) {
 temp_r31=(void *)OSDisableInterrupts();
