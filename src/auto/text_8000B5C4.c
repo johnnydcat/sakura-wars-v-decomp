@@ -21006,8 +21006,8 @@ void fn_8003846C(void *arg0, f32 farg0) {
     u32 start;
     s32 changed;
     f32 elapsed, duration, remain, total;
-    void *data;
     u32 raw;
+    void *data;
 
     if ((s32) ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0, void **, 0x40), u32 *, 0)) == 3
      && lbl_805711B0 != farg0
