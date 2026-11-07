@@ -6,8 +6,8 @@ static inline s32 LookupResource6618(void *archive, u32 tag) {
  s32 fn_800AC080(void*);
  s32 fn_800AC05C(void*);
  s32 fn_800A8C9C(s32,u32,s32);
- s32 size=fn_800AC080(archive);
- return fn_800A8C9C(fn_800AC05C(archive),tag,size);
+ s32 size=fn_800AC080(M2C_FIELD(archive,void**,0x100));
+ return fn_800A8C9C(fn_800AC05C(M2C_FIELD(archive,void**,0x100)),tag,size);
 }
 #pragma pop
 
