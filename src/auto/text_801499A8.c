@@ -147,6 +147,13 @@ static inline s32 group_index_known(void *mgr, s32 id, u32 value) {
  for(i=0;i<n;list++,i++) { if(value==*list) return i; }
  return -1;
 }
+static inline s32 group_index_known_n(u32 groups, void *mgr, s32 id, u32 value) {
+ u32 n=group_count_n(mgr,id,groups);
+ u32 *list=group_list_n(mgr,id,groups);
+ u32 i;
+ for(i=0;i<n;list++,i++) { if(value==*list) return i; }
+ return -1;
+}
 #pragma pop
 static inline u32 group_count(void *mgr, s32 id) {
     GroupEntry *e = group_find(mgr, id);
