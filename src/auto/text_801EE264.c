@@ -1,5 +1,6 @@
 /* Functions from 0x801EE264 to 0x801FABD8, found by decomp-toolkit. */
 #include "common.h"
+static inline void SetRoutePoint7FE8(f32 *v, f32 x, f32 y, f32 z, f32 w) { v[2]=z; v[0]=x; v[1]=y; v[3]=w; }
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
 
 typedef struct { s32 x, y, z, w; } MoveVector3848;
@@ -4640,7 +4641,7 @@ void fn_801F7FE8(void *arg0){
  selected:
  offset=M2C_FIELD(arg0,s32*,0x60)*0x28;
  entry=(const f32*)((u8*)p+offset);
- y=lbl_80574578;w=lbl_8057457C;x=entry[0];z=entry[1];
+ x=entry[0];z=entry[1];y=lbl_80574578;w=lbl_8057457C;
  c[2]=z;c[0]=x;c[1]=y;c[3]=w;
  fn_803A1240(a,c,(s32)arg0+0x3C);
  for(i=0;i<n;p+=10,i++){
