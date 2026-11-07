@@ -7595,6 +7595,7 @@ void *GXInit(void *base, u32 size) {
 extern u8 lbl_80422060[];
 extern RenderMode80313 lbl_80422418, lbl_80422490, lbl_804224CC, lbl_80422454;
 extern const u32 lbl_805753FC, lbl_80575400;
+#pragma global_optimizer off
 void __GXInitGX(void) {
     void fn_803127D0(void);
     void fn_803129B0(u32, u8 *);
@@ -7670,6 +7671,7 @@ void __GXInitGX(void) {
     void fn_80317380(u32, u32);
     void fn_80317BA0(void);
     u32 i;
+    s32 fieldMode;
     GXColor clear = {64, 64, 64, 255};
     GXColor black = {0, 0, 0, 0};
     GXColor white = {255, 255, 255, 255};
@@ -7692,11 +7694,11 @@ void __GXInitGX(void) {
     case 1:
         rm = &lbl_80422490;
         break;
-    case 2:
-        rm = &lbl_80422454;
-        break;
     case 5:
         rm = &lbl_804224CC;
+        break;
+    case 2:
+        rm = &lbl_80422454;
         break;
     default:
         rm = &lbl_80422418;
@@ -7819,11 +7821,9 @@ void __GXInitGX(void) {
     fn_80316BC0(0, 0);
     fn_80316AC0(0, 0);
     fn_80316BF0(1, 1);
-    if (rm->viHeight == rm->xfbHeight * 2) {
-        fn_80316C30(rm->fieldRendering, 1);
-    } else {
-        fn_80316C30(rm->fieldRendering, 0);
-    }
+    if (rm->viHeight == rm->xfbHeight * 2) fieldMode=1;
+    else fieldMode=0;
+    fn_80316C30(rm->fieldRendering,fieldMode);
     fn_80313EE0(0, 0, rm->fbWidth, rm->efbHeight);
     ((void (*)(u32, u32))fn_80313F60)(rm->fbWidth, rm->efbHeight);
     fn_803140F0((f32)rm->xfbHeight / (f32)rm->efbHeight);
@@ -7843,6 +7843,7 @@ void __GXInitGX(void) {
     fn_80317380(0x23, 0x16);
     fn_80317BA0();
 }
+#pragma global_optimizer reset
 
 void fn_803117F0(s32 interrupt, void *context) {
 M2C_UNK OSClearContext(void *);
