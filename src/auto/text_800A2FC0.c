@@ -244,6 +244,14 @@ static inline s32 IsHalfChar_BB44C(u8 c) { s32 r = 0; if ((u8)(c + 0xE0) <= 0x5E
 static inline s32 IsLeadLow_BB44C(u8 c) { s32 r = 0; if ((u8)(c + 0x7F) <= 0x1E) r = 1; return r; }
 static inline s32 IsLeadHigh_BB44C(u8 c) { s32 r = 0; if (c >= 0xE0) r = 1; return r; }
 static inline s32 IsLeadByte_BB44C(u8 c) { s32 r = 1; if (!IsLeadLow_BB44C(c) && !IsLeadHigh_BB44C(c)) r = 0; return r; }
+static inline s32 IsKana_BAA9C(u8 c) { s32 r=0; if((u8)(c+0x60)<=0x3F)r=1;return r; }
+static inline u16 ConvertKana_BAA9C(u8 c) {
+ extern u8 *lbl_8056F4A8;
+ u8 *p;
+ if(!IsKana_BAA9C(c))return 0;
+ p=lbl_8056F4A8+((c-0xA0)<<1);
+ return ((u16)(s8)p[0]<<8)|(s8)p[1];
+}
 static inline s32 CharType_BB44C(u8 c) { s32 t; s32 l; if (IsHalfChar_BB44C(c)) { t = 0; } else { l = IsLeadByte_BB44C(c); t = 3; if (l) t = 1; } return t; }
 #pragma pop
 extern char lbl_803EC038[];
@@ -12052,6 +12060,7 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
 u8 *fn_800BAA9C(void *arg0, u8 *arg1) {
     void fn_800BB80C(void*,void*);
     s32 fn_800BBD30(s32);
@@ -12108,7 +12117,7 @@ loop:
         cur[1]=((s8(*)(void*,UnkBB714*))fn_800B95F0)((void*)lbl_8056FE78,(UnkBB714*)buf);goto end;
         case 'F':case 'f':
             p++;switch((s32)*p){
-            case 'C':case 'c':p++;if(fn_800BBC7C(arg0,&p,(s32*)&fontColor))M2C_FIELD(arg0,u32*,0x40)=((fontColor&0xFF00)|((fontColor>>16)&0xFF)) | (((fontColor&0xFF)<<16)|(fontColor&0xFF000000));goto loop;
+            case 'C':case 'c':p++;if(fn_800BBC7C(arg0,&p,(s32*)&fontColor))M2C_FIELD(arg0,u32*,0x40)=(((fontColor>>16)&0xFF)|(fontColor&0xFF00)) | ((fontColor&0xFF000000)|((fontColor&0xFF)<<16));goto loop;
             case 'S':case 's':p++;if(fn_800BBC18(arg0,&p,&fontSize))M2C_FIELD(arg0,f32*,0x34)=fontSize;goto loop;
             case 'K':case 'k':p++;if(fn_800BBC18(arg0,&p,&fontKern)){M2C_FIELD(arg0,f32*,0x54)=fontKern;M2C_FIELD(arg0,u32*,4)|=0x4000;}goto loop;
             case 'M':case 'm':p++;if(fn_800BBC18(arg0,&p,&fontMargin))M2C_FIELD(arg0,f32*,0x38)=fontMargin;goto loop;
@@ -12117,19 +12126,19 @@ loop:
             }
         case 'D':case 'd':
             p++;
-if((s32)*p=='c'||(s32)*p=='C')goto cmdDc;
-if((s32)*p=='b'||(s32)*p=='B')goto cmdDb;
-if((s32)*p=='t'||(s32)*p=='T')goto cmdDt;
+if((s32)*p=='c')goto cmdDc;if((s32)*p=='C')goto cmdDc;
+if((s32)*p=='b')goto cmdDb;if((s32)*p=='B')goto cmdDb;
+if((s32)*p=='t')goto cmdDt;if((s32)*p=='T')goto cmdDt;
 goto loop;
 
-            cmdDc: {p++;if(fn_800BBC7C(arg0,&p,(s32*)&drawColor))M2C_FIELD(arg0,u32*,0x44)=((drawColor&0xFF00)|((drawColor>>16)&0xFF)) | (((drawColor&0xFF)<<16)|(drawColor&0xFF000000));goto loop;}
+            cmdDc: {p++;if(fn_800BBC7C(arg0,&p,(s32*)&drawColor))M2C_FIELD(arg0,u32*,0x44)=(((drawColor>>16)&0xFF)|(drawColor&0xFF00)) | ((drawColor&0xFF000000)|((drawColor&0xFF)<<16));goto loop;}
             cmdDb: {p++;if(fn_800BBC18(arg0,&p,&drawBorder))M2C_FIELD(arg0,f32*,0x3c)=drawBorder;goto loop;}
             cmdDt: {p++;if(fn_800BBC18(arg0,&p,&drawType))M2C_FIELD(arg0,u8*,0x48)=(s32)drawType;goto loop;}
             goto loop;
         case 'P':case 'p':p++;
-if((s32)*p=='m'||(s32)*p=='M')goto cmdPm;
-if((s32)*p=='t'||(s32)*p=='T')goto cmdPt;
-if((s32)*p=='l'||(s32)*p=='L')goto cmdPl;
+if((s32)*p=='m')goto cmdPm;if((s32)*p=='M')goto cmdPm;
+if((s32)*p=='t')goto cmdPt;if((s32)*p=='T')goto cmdPt;
+if((s32)*p=='l')goto cmdPl;if((s32)*p=='L')goto cmdPl;
 goto loop;
 
         cmdPm: {p++;if(fn_800BBC18(arg0,&p,&move))fn_800BBAA4(arg0,move);goto loop;}
