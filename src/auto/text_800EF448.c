@@ -1,6 +1,23 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+extern s32 lbl_8056FFBC;
+static inline void *SelectionEntry36434(u32 index,u32 variant) {
+ void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
+ void *list=M2C_FIELD(data,void**,0x54);
+ void *entry;
+ u32 id;
+ if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
+ else entry=(u8*)list+index*16;
+ if(!entry)return 0;
+ list=M2C_FIELD(data,void**,0x38);
+ id=M2C_FIELD(entry,u32*,4+variant*4);
+ if(!list || id>=M2C_FIELD(data,u32*,0x3c))return 0;
+ return ((void**)list)[id];
+}
+static inline void SelectionVec36434(void *p,f32 x,f32 y,f32 z,f32 w) {
+ M2C_FIELD(p,f32*,0)=x;M2C_FIELD(p,f32*,4)=y;M2C_FIELD(p,f32*,8)=z;M2C_FIELD(p,f32*,12)=w;
+}
 M2C_UNK fn_80148AF0();
 static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
     return base + offset;
@@ -43731,7 +43748,9 @@ return 0;
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
-s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#pragma cplusplus on
+extern "C" s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+#pragma cplusplus reset
     void fn_80143EE0(void *, s32, s32, s32, s32, s16, s32, s16, s16);
     void *fn_8019F1A4(s32, s32);
     s32 fn_80381544(f32);
@@ -43743,7 +43762,7 @@ s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     Vec4 v40, v30, v20;
     s16 x1, x2, y1, y2;
     s16 sx, sy, px, py;
-    s32 cx1, cx2, cy1, cy2;
+    s16 cx1, cx2, cy1, cy2;
     s16 prevX, prevY;
     s16 i, count, adx, ady;
     s32 swap, rx, ry;
@@ -43878,6 +43897,7 @@ s32 fn_80143794(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return 1;
 }
+#pragma cplusplus reset
 
 void fn_80143EE0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s32 arg6, s16 arg7, s16 arg8) {
     M2C_UNK fn_801750D8();
@@ -45975,6 +45995,15 @@ break;
 #pragma cplusplus on
 #pragma dont_inline off
 #pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
+#pragma cplusplus on
+#pragma dont_inline off
+#pragma opt_loop_invariants off
 extern "C" void fn_80148220(void *self) {
 s32 fn_8019F8C0(s32); M2C_UNK fn_8014BEA0(void*);M2C_UNK fn_8014B810(void*,s32,s32,s32);
 void fn_80165394(void*,s32,s32,s32,f32,f32);M2C_UNK fn_80165224(void*);M2C_UNK fn_80164F2C(void*,void*,s32);M2C_UNK fn_80149684(void*);
@@ -46028,7 +46057,7 @@ fn_80165224(root);
 ((M2C_UNK (*)(void *,s32))fn_80148AF0)(self,M2C_FIELD(fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(self,s32*,0x194)),s32*,0x454));
 start=e[3]+1;id=e[2];
 for(k=1;k<start;k++){fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[k],ResolveNode48220(root,id));id+=0x1000000;}
-baseCount=e[3];secondCount=e[5];id=e[4];end=baseCount+secondCount+1;
+baseCount=e[3];secondCount=e[5];end=baseCount+secondCount+1;id=e[4];
 for(;start<end;start++){fn_80164F2C(root,M2C_FIELD(self,void***,0x60)[start],ResolveNode48220(root,id));id+=0x1000000;}
 if(M2C_FIELD(self,s32*,0x48)==2){
 k=baseCount+secondCount*2+1;id=e[6];end=e[3]+e[5]*2+e[7]+1;
@@ -46043,6 +46072,15 @@ case 2:M2C_FIELD(self,s32*,0x4c)=1;M2C_FIELD(self,f32*,0x54)=lbl_80572F00;break;
 }
 fn_80149684(self);
 }
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
+#pragma cplusplus reset
+#pragma opt_loop_invariants reset
+#pragma dont_inline reset
 #pragma cplusplus reset
 #pragma opt_loop_invariants reset
 #pragma dont_inline reset
