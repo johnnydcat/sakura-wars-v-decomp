@@ -4645,11 +4645,11 @@ void fn_8022F46C(void *arg0) {
    t4=M2C_FIELD(arg0,s32*,0x5C);
    r3v=M2C_FIELD(arg0,s32*,0x34)-t4;
    t5=sp8.size/2048;
-   if(t5<r3v)r3v=t5;
+   r3v=(t5<r3v)?t5:r3v;
    r0v=M2C_FIELD(arg0,s32*,0x18)-t4;
-   if(r3v<r0v)r0v=r3v;
+   r0v=(r3v<r0v)?r3v:r0v;
    ret=M2C_FIELD(arg0,s32*,0x30);
-   if(r0v<ret)ret=r0v;
+   ret=(r0v<ret)?r0v:ret;
    fn_8023E004(M2C_FIELD(arg0,s32*,8),M2C_FIELD(arg0,s32*,0xC)+t4,0);
    if(M2C_FIELD(arg0,u32*,0x60)!=0xFFFFF){
     r0v=M2C_FIELD(arg0,s32*,0x60)-(M2C_FIELD(arg0,s32*,0x38)/2048);
@@ -23677,7 +23677,8 @@ s32 fn_80258D30(void *arg0, void **arg1) {
     if (bits >= 0x16) {
         bits -= 0x16;
         if (bits != 0) {
-            M2C_FIELD(arg0, u32 *, 0xB70) = (first | (next >> (0xA - bits))) >> 0x16;
+            first |= next >> (0xA - bits);
+            M2C_FIELD(arg0, u32 *, 0xB70) = first >> 0x16;
             acc = next << bits;
         } else {
             M2C_FIELD(arg0, u32 *, 0xB70) = first >> 0x16;
@@ -23692,7 +23693,8 @@ s32 fn_80258D30(void *arg0, void **arg1) {
     if (bits >= 0x1D) {
         bits -= 0x1D;
         if (bits != 0) {
-            v = (acc | (next >> (3 - bits))) >> 0x1D;
+            acc |= next >> (3 - bits);
+            v = acc >> 0x1D;
             acc = next << bits;
         } else {
             v = acc >> 0x1D;
@@ -23708,7 +23710,8 @@ s32 fn_80258D30(void *arg0, void **arg1) {
     if (bits >= 0x10) {
         bits -= 0x10;
         if (bits != 0) {
-            M2C_FIELD(arg0, u32 *, 0xC5C) = (acc | (next >> (0x10 - bits))) >> 0x10;
+            acc |= next >> (0x10 - bits);
+            M2C_FIELD(arg0, u32 *, 0xC5C) = acc >> 0x10;
             acc = next << bits;
         } else {
             M2C_FIELD(arg0, u32 *, 0xC5C) = acc >> 0x10;
@@ -23744,7 +23747,8 @@ s32 fn_80258D30(void *arg0, void **arg1) {
         if (bits >= 0x1D) {
             bits -= 0x1D;
             if (bits != 0) {
-                v = (acc | (next >> (3 - bits))) >> 0x1D;
+                acc |= next >> (3 - bits);
+            v = acc >> 0x1D;
                 acc = next << bits;
             } else {
                 v = acc >> 0x1D;
@@ -23774,7 +23778,8 @@ s32 fn_80258D30(void *arg0, void **arg1) {
         if (bits >= 0x1D) {
             bits -= 0x1D;
             if (bits != 0) {
-                v = (acc | (next >> (3 - bits))) >> 0x1D;
+                acc |= next >> (3 - bits);
+            v = acc >> 0x1D;
                 acc = next << bits;
             } else {
                 v = acc >> 0x1D;
@@ -23792,7 +23797,7 @@ s32 fn_80258D30(void *arg0, void **arg1) {
         M2C_FIELD(arg0, u32 *, 0xCC0) = 1 << v;
     }
     t = M2C_FIELD(arg0, s32 *, 0xB28);
-    sel = ((3 - t) | (t - 3)) >> 31;
+    sel = (u32)((3 - t) | (t - 3)) >> 31;
     idx = mode * 4;
     M2C_FIELD(arg0, u32 *, 0xC60) = *(u32 *) (lbl_803D1470 + idx);
     M2C_FIELD(arg0, u32 *, 0xC64) = *(u32 *) (tbl + idx + sel * 0x14);
@@ -23809,11 +23814,7 @@ s32 fn_80258D30(void *arg0, void **arg1) {
                 bits -= 0x20;
                 p += 1;
             }
-            fn_802449D0((BufRange *) ((u8 *) arg0 + 0xD2C), (u32) p + ((bits + 7) >> 3) - 8 - M2C_FIELD(arg0, u32 *, 0xD2C), (BufRange *) ((u8 *) arg0 + 0xD2C), &sp8);
-            M2C_FIELD(*arg1, void (**)(void *, s32, void *), 0x20)(arg1, 0, (u8 *) arg0 + 0xD2C);
-            M2C_FIELD(*arg1, void (**)(void *, s32, void *), 0x1C)(arg1, 1, &sp8);
-            return 0;
-        }
+            break;     }
         bits += 9;
         if (bits >= 0x20) {
             bits -= 0x20;
@@ -23826,6 +23827,11 @@ s32 fn_80258D30(void *arg0, void **arg1) {
             return -3;
         }
     }
+            fn_802449D0((BufRange *) ((u8 *) arg0 + 0xD2C), (u32) p + ((bits + 7) >> 3) - 8 - M2C_FIELD(arg0, u32 *, 0xD2C), (BufRange *) ((u8 *) arg0 + 0xD2C), &sp8);
+            M2C_FIELD(*arg1, void (**)(void *, s32, void *), 0x20)(arg1, 0, (u8 *) arg0 + 0xD2C);
+            M2C_FIELD(*arg1, void (**)(void *, s32, void *), 0x1C)(arg1, 1, &sp8);
+            return 0;
+   
 }
 
 #pragma global_optimizer reset
@@ -32446,14 +32452,6 @@ void fn_80277B28(void *arg0, s32 arg1, s32 arg2raw) {
  M2C_FIELD(out,s32 *,0x34)=M2C_FIELD(arg0,s32 *,0xDFC);
  M2C_FIELD(out,s32 *,0)=1;
  }
-}
-
-static inline void SetPlane_80277C5C(u8 *p, s32 base, s32 w, s32 h) {
-    M2C_FIELD(p, s16 *, 0xE) = (w + 31) / 32 * 32;
-    M2C_FIELD(p, s16 *, 0xC) = (w / 2 + 31) / 32 * 32;
-    M2C_FIELD(p, s32 *, 0x8) = base;
-    M2C_FIELD(p, s32 *, 0x0) = M2C_FIELD(p, s32 *, 0x8) + h * ((w + 31) / 32 * 32);
-    M2C_FIELD(p, s32 *, 0x4) = M2C_FIELD(p, s32 *, 0x0) + (h / 2) * ((w / 2 + 31) / 32 * 32);
 }
 
 static inline s32 FrameSize_80277C5C(s32 w, s32 h) {
