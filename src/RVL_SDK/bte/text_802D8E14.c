@@ -9648,7 +9648,7 @@ void fn_802F10B8(void) {
     fn_802F1280(0x13);
 }
 
-#pragma scheduling 750
+#pragma scheduling 7400
 u8 fn_802F10E4(s32 arg0, void *arg1) {
 void *fn_802F6AB0(u32);
 void *fn_802F6A54(s32);
@@ -12021,12 +12021,15 @@ void fn_802F7458(void *arg0,s32 arg1,u16 arg2,u8 arg3,u8 arg4) {
  void fn_802FD2C4(void*);
  void *memcpy(void*,const void*,u32);
  extern u8 lbl_804DC788[],lbl_8041EC90[],lbl_8041ECB0[];
- u8 *a=arg0;
+ u8 *a;
+ s32 channel;
  u8 *p;
  u16 v;
  s32 x;
  u8 y;
- p=fn_802F88B0((s32)a,arg1);
+ channel=arg1;
+ a=arg0;
+ p=fn_802F88B0((s32)a,channel);
  if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,lbl_8041EC90,arg1,arg2);
  if(!p) {
   p=fn_802F8904(arg1);
@@ -12036,8 +12039,7 @@ void fn_802F7458(void *arg0,s32 arg1,u16 arg2,u8 arg3,u8 arg4) {
    if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,lbl_8041ECB0);
    return;
   }
-  v=p[0];
-  a[arg1+0x24]=v;
+  M2C_FIELD(a+arg1,u8*,0x24)=p[0];
  }
  memcpy(p+6,a+0x62,6);
  fn_802F8658(p);
