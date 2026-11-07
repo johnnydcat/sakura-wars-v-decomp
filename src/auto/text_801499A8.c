@@ -139,6 +139,9 @@ static inline u32 group_count_w(u32 i, void *mgr, s32 id) {
     if (e != NULL) return e->count;
     return 0;
 }
+static inline void *actor_items(void *arg0, s32 slot) {
+    return M2C_FIELD(arg0, void ***, 0x60)[slot];
+}
 static inline u32 *group_list(void *mgr, s32 id) {
     GroupEntry *e = group_find(mgr, id);
     if (e != NULL) return e->list;
@@ -549,12 +552,14 @@ extern "C" s32 fn_8019F8C0(void *);
 extern "C" void fn_8014A8C8(void *arg0) {
  extern void *lbl_8056FF68;
  extern s32 lbl_80401940[];
+ s32 slot;
  void *obj;
  s32 index;
- if(group_count(M2C_FIELD(lbl_8056FFBC,void **,0x50),M2C_FIELD(lbl_8056FF68,s32 *,0xC))<=1) return;
+ if(group_count_w(0,M2C_FIELD(lbl_8056FFBC,void **,0x50),M2C_FIELD(lbl_8056FF68,s32 *,0xC))<=1) return;
  if(fn_8019F8C0((u8 *)arg0+0x34)==4 && !M2C_FIELD(lbl_8056FF68,s32 *,0x248)) return;
  if(M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return;
- obj=M2C_FIELD(arg0,void ***,0x60)[lbl_80401940[0]];
+ slot=lbl_80401940[0];
+ obj=M2C_FIELD(arg0,void ***,0x60)[slot];
  index=lbl_80401940[0];
  if(((Actor801499A8 *)M2C_FIELD(arg0,void **,0x194))->test(1)) {
  if(!(M2C_FIELD(arg0,u32 *,4)&2) || !(M2C_FIELD(obj,u32 *,0xF0)&0x8000)) {
