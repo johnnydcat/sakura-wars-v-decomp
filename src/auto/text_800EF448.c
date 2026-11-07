@@ -11,7 +11,7 @@ static inline void *SelectionEntry36434(u32 index,u32 variant) {
  u32 id;
  list=M2C_FIELD(data,void**,0x54);
  if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
- else entry=(u8*)list+offset;
+ else entry=(u8*)list+index*16;
  if(!entry)return 0;
  objects=M2C_FIELD(data,void**,0x38);
  id=((u32*)entry)[variant+1];
