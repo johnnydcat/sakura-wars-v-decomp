@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct Flags8039D224 { s32 reserved, first, second, third; } Flags8039D224;
 extern u8 lbl_8056D638[];
 extern f32 lbl_8056FB18,lbl_8056FB20,lbl_805758E8,lbl_805758F4;
 extern s32 lbl_80570AFC;
