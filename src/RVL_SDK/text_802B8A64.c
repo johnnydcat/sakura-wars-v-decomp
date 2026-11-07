@@ -97,11 +97,11 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void fn_80358F10(void *);
 
-static f32 lbl_804AA400[4];
-static f32 lbl_804AA410[4];
-static f32 lbl_804AA420[4];
-static f32 lbl_804AA430[4];
-static f32 lbl_804AA440[4];
+f32 lbl_804AA400[20];
+#define lbl_804AA410 (lbl_804AA400 + 4)
+#define lbl_804AA420 (lbl_804AA400 + 8)
+#define lbl_804AA430 (lbl_804AA400 + 12)
+#define lbl_804AA440 (lbl_804AA400 + 16)
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -2346,11 +2346,11 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  extern u8 lbl_804A6660[];
  s32 enabled;
  void *timing;
- s32 x,maxX,y,parity,divisor,bottom2,bottom,limit,extra;
- s32 stride,words,adjustedY,fieldMode;
+ s32 x,maxX,y,parity,divisor,adjustedY,fieldMode;
  u16 active,py,ph; s16 yo;
- u32 dirty,ratio,changed;
- s32 top,top2,origin;
+ u32 dirty,ratio;
+ s32 limit,origin,top,bottom,bottom2,top2;
+ s32 stride,words;
  s32 width;
  u16 srcWidth,dispWidth,panX,scaledWidth;
  u8 pitch,offset;
@@ -2377,8 +2377,8 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  origin=yo+(s16)py;
  top=origin-parity;
  bottom=(s16)ph+origin-limit;
- top2=M2C_FIELD(lbl_804A66D8,s16*,2)+yo-parity;
  bottom2=M2C_FIELD(lbl_804A66D8,s16*,6)+origin-limit;
+ top2=M2C_FIELD(lbl_804A66D8,s16*,2)+yo-parity;
  M2C_FIELD(lbl_804A66D8,u16*,10)=adjustedY;
  M2C_FIELD(lbl_804A66D8,u16*,12)=ph+VINegativePart(top)-VIPositivePart(bottom);
  M2C_FIELD(lbl_804A66D8,u16*,14)=M2C_FIELD(lbl_804A66D8,u16*,0x18)-VINegativePart(top2)/divisor;
@@ -6446,11 +6446,13 @@ void fn_802CA9F0(u8 chan,u8 *data,void *arg2) {
  s32 fn_8021864C(void*,void*,s32);
  void fn_802CC4E0(s32,void*,u16,s32);
  void fn_802C9BA0(s32,void**,u8,void*,s32);
- void *out=arg2; void *original=arg2;
- u8 *p=lbl_804A6CD0[chan],*q,*cal;
+ void *out;
+ u8 *p,*q,*cal;
  void *dst,*dst2,*dst3;
  u32 state; u32 index;
  s16 y,x,y2,x2;
+ out=arg2;
+ p=M2C_FIELD(lbl_804A6CD0,u8**,chan*4);
  M2C_FIELD(arg2,u16*,0)=((data[2]<<8)|data[1])&0x9f1f;
  state=M2C_FIELD(p,u32*,0x8b8);
  if(state<=1 || state-3<=1 || state-6<=1 || state==13)M2C_FIELD(arg2,s8*,0x29)=0;
@@ -6484,7 +6486,7 @@ memcpy(lbl_804AA450,data+6,16);
  y2=x2; if(x2<-128)y2=-128; if(x2>127)y2=127; M2C_FIELD(dst2,u8*,0x31)=y2;
  }else if(p[0x8c1]==2)fn_802C9BA0(chan,&out,p[0x8c2],data+6,16);
  else if(p[0x8c1]==4) fn_802CA070(chan,&out,(u8)M2C_FIELD(p,u32*,0x8b8),data+6,16);
- if(fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,16)==0 && M2C_FIELD(original,s8*,0x29)==0)M2C_FIELD(original,s8*,0x29)=-7;
+ if(fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,16)==0 && M2C_FIELD(arg2,s8*,0x29)==0)M2C_FIELD(arg2,s8*,0x29)=-7;
  }
 }
 #pragma global_optimizer reset
@@ -10686,7 +10688,6 @@ void fn_802D4E70(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 s32 fn_802D4F90(void *arg0) {
-s32 tableOffset;
 u32 mode = M2C_FIELD(arg0,u32*,0x110);
 f32 delay;
 u8 *base=lbl_8041A650;
@@ -10704,6 +10705,7 @@ u8 *delayTable;
 u32 filterIndex;
 u32 sample;
 f32 damping, mix;
+f32 scaledDelay;
 if(mode>=8) return 0;
 delay=M2C_FIELD(arg0,f32*,0x118);
 if(delay<lbl_80575344 || delay>M2C_FIELD(arg0,f32*,0x114)) return 0;
@@ -10716,21 +10718,21 @@ if(M2C_FIELD(arg0,f32*,304)<lbl_80575344 || M2C_FIELD(arg0,f32*,304)>lbl_8057534
 if(M2C_FIELD(arg0,f32*,308)<lbl_80575344 || M2C_FIELD(arg0,f32*,308)>lbl_80575348) return 0;
 if(M2C_FIELD(arg0,f32*,320)<lbl_80575344 || M2C_FIELD(arg0,f32*,320)>lbl_80575348) return 0;
 if(M2C_FIELD(arg0,f32*,324)<lbl_80575344 || M2C_FIELD(arg0,f32*,324)>lbl_80575348) return 0;
+scaledDelay=lbl_80575340*delay;
 gain=M2C_FIELD(arg0,f32*,0x130);
-tableOffset=mode*12;
 delayTable=base;
-t=(u32*)(delayTable+tableOffset);
+t=(u32*)(delayTable+mode*12);
 gainTable=base+0x60;
-f=(f32*)(gainTable+tableOffset);
+f=(f32*)(gainTable+mode*12);
 n=t[2]; M2C_FIELD(arg0,u32*,0x18)=n;
-M2C_FIELD(arg0,u32*,12)=n-(*(u32*)(delayTable+tableOffset));
-M2C_FIELD(arg0,f32*,32)=lbl_8057534C*(gain*(*(f32*)(gainTable+tableOffset)));
+M2C_FIELD(arg0,u32*,12)=n-(*(u32*)(delayTable+mode*12));
+M2C_FIELD(arg0,f32*,32)=lbl_8057534C*(gain*(*(f32*)(gainTable+mode*12)));
 M2C_FIELD(arg0,u32*,16)=n-t[1];
-M2C_FIELD(arg0,f32*,36)=lbl_8057534C*(gain*(*(f32*)(gainTable+tableOffset+4)));
+M2C_FIELD(arg0,f32*,36)=lbl_8057534C*(gain*(*(f32*)(gainTable+mode*12+4)));
 M2C_FIELD(arg0,u32*,20)=n-t[2];
-M2C_FIELD(arg0,f32*,40)=lbl_8057534C*(gain*(*(f32*)(gainTable+tableOffset+8)));
+M2C_FIELD(arg0,f32*,40)=lbl_8057534C*(gain*(*(f32*)(gainTable+mode*12+8)));
 M2C_FIELD(arg0,u32*,0x38)=0;
-M2C_FIELD(arg0,s32*,0x3c)=fn_802158B4(lbl_80575340*delay);
+M2C_FIELD(arg0,s32*,0x3c)=fn_802158B4(scaledDelay);
 filters=base+0xc0;
 p=(u8*)arg0;
 for(i=0,offset=0;i<3;i++,offset+=4,p+=4) {
