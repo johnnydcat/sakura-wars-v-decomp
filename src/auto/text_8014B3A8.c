@@ -3142,17 +3142,16 @@ fn_8000FC40();
 }
 }
 
-s32 fn_80150E50(Obj50E50 *arg0) {
+s32 fn_80150E50(void *arg0) {
     s32 fn_8014B7F0(void *);
 
-    if (arg0->unk04 & 0x40000000) {
+    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return (s32) arg0;
     }
-    switch (arg0->unk4C) {
-    case 3:
+    if (M2C_FIELD(arg0, s32 *, 0x4C) == 3) {
         return (s32) arg0;
     }
-    if (arg0->unk4C == 1) {
+    if (M2C_FIELD(arg0, volatile s32 *, 0x4C) == 1) {
         return (s32) arg0;
     }
     return fn_8014B7F0(arg0);
