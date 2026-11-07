@@ -3423,7 +3423,9 @@ s32 fn_8000FD50(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(arg0,void **,8)=v;
         v=(void *)fn_8000D760(0x98);
         if(v) v=fn_803696A4(v);
-        if((p=M2C_FIELD(arg0,void **,0), M2C_FIELD(arg0,void **,12)=v, p) && M2C_FIELD(arg0,void **,4) && M2C_FIELD(arg0,void **,8) && v) {
+        p=M2C_FIELD(arg0,void **,0);
+        M2C_FIELD(arg0,void **,12)=v;
+        if(p && M2C_FIELD(arg0,void **,4) && M2C_FIELD(arg0,void **,8) && v) {
             if(arg1) {
                 fn_80362BB0(p);
                 fn_8035E06C(M2C_FIELD(p,s32 *,0x120),-1,0x800);
@@ -23864,7 +23866,7 @@ M2C_UNK fn_80042D48(void *arg0) {
     s32 firstOff;
     s32 off;
     s32 idx;
-    s32 rz, ry;
+    s32 rz, ry, rx;
     f32 *entry;
     f32 time;
 
@@ -23907,7 +23909,8 @@ selected:
     fn_8039E338((s32) arg0 + 0x30, (s32) arg0 + 0x30, (s32) &va);
     rz = fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 5));
     ry = fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 4));
-    fn_8039EA48((s32) arg0 + 0x30, (s32) arg0 + 0x30, fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 3)), ry, rz);
+    rx = fn_80381544(lbl_80571324 * SwapF32p_8004747C(entry + 3));
+    fn_8039EA48((s32) arg0 + 0x30, (s32) arg0 + 0x30, rx, ry, rz);
     SetVec4W_80050C8C(&vb, SwapF32p_8004747C(entry + 6), SwapF32p_8004747C(entry + 7), SwapF32p_8004747C(entry + 8));
     fn_8039E3D0((s32) arg0 + 0x30, (s32) arg0 + 0x30, &vb);
 }
