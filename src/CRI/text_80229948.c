@@ -14037,13 +14037,13 @@ M2C_UNK fn_80244D08(void) {
  }
 }
 #pragma pop
+#pragma push
+#pragma opt_propagation off
 M2C_UNK fn_80244D70(void) {
     extern HookState lbl_80460E38;
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
-    s32 *arg;
-    s32 value;
 
     if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
@@ -14053,11 +14053,10 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        arg = (s32 *) ((u8 *) state + 0x18);
-        value = arg[1];
-        state->callbacks[1].fn(value);
+        state->callbacks[1].fn(((HookCallback *)((u8 *)state + 0x18))->arg);
     }
 }
+#pragma pop
 
 void fn_80244E00(const u8 *fmt, ...) {
  void fn_802499D0(s32,M2C_UNK,s32,s32);
@@ -32533,8 +32532,10 @@ s32 fn_80277C5C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 typedef struct Fn80278088View { u8 pad0[0xE58]; s32 tm[11]; u8 pad1[0x2C]; s32 busy[1]; } Fn80278088View;
 #pragma push
-#pragma opt_propagation off
+#pragma cplusplus off
 #pragma dont_inline off
+#pragma opt_propagation off
+#pragma opt_common_subs off
 s32 fn_80278088(void *arg0, s32 *arg1) {
     s32 fn_80282314(void *, s32 *);
     s32 fn_80286470(s32, s32, s32, s32);
@@ -32552,6 +32553,8 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
     void *state;
     u8 *sub;
     s32 t;
+    s32 *busy;
+    s32 *tm;
 
     state = M2C_FIELD(arg0, void **, 0x2068);
     sub = (u8 *)state + 0x14;
@@ -32569,13 +32572,15 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
         return M2C_FIELD(state, s32 *, 0xF4);
     }
     kind = M2C_FIELD(sub, s32 *, 0x18);
+    busy = (s32 *)((u8 *)arg0 + 0xEB0);
+    tm = (s32 *)((u8 *)arg0 + 0xE58);
     t = M2C_FIELD(arg0, s32 *, 0x2678);
     if (t < 0) {
         ok = 0;
-    } else if ((*(s32 (*)[1])((u8 *)arg0 + 0xEB0))[0] != 0) {
+    } else if (*busy != 0) {
         ok = 0;
     } else {
-        ok = fn_80286470(t, M2C_FIELD(arg0, s32 *, 0x267C), (*(s32 (*)[11])((u8 *)arg0 + 0xE58))[9], (*(s32 (*)[11])((u8 *)arg0 + 0xE58))[10]) == 0;
+        ok = fn_80286470(t, M2C_FIELD(arg0, s32 *, 0x267C), tm[9], tm[10]) == 0;
     }
     if (ok) {
         obj = lbl_8047726C[0];
@@ -32985,7 +32990,7 @@ s32 fn_80278CE0(void *arg0, void *arg1, void *arg2, void **arg3) {
  extern u8 lbl_8041545C[];
  void *s=M2C_FIELD(arg0,void**,0x2068);
  s32 w,h;
- s32 base,halfsize,size,halfw,stride,ah;
+ s32 chroma,base,halfsize,stride,size,halfw,ah;
  s32 p2;
  s32 p1;
  if(M2C_FIELD(s,void**,0xf0)) {
@@ -33041,13 +33046,13 @@ s32 fn_80278CE0(void *arg0, void *arg1, void *arg2, void **arg3) {
   M2C_FIELD(arg2,s32*,8)=base;
   M2C_FIELD(arg2,s16*,0x1c)=halfw;
   M2C_FIELD(arg2,s16*,0x1e)=stride;
-  M2C_FIELD(arg2,s32*,0)=base+size;
+  M2C_FIELD(arg2,s32*,0)= (chroma=base+size);
   halfsize=(ah/2)*halfw;
-  M2C_FIELD(arg2,s32*,4)=base+size+halfsize;
+  M2C_FIELD(arg2,s32*,4)=chroma+halfsize;
   base=M2C_FIELD(p1,s32*,8);
   M2C_FIELD(arg2,s32*,0x18)=base;
-  M2C_FIELD(arg2,s32*,0x10)=base+size;
-  M2C_FIELD(arg2,s32*,0x14)=base+size+halfsize;
+  M2C_FIELD(arg2,s32*,0x10)= (chroma=base+size);
+  M2C_FIELD(arg2,s32*,0x14)=chroma+halfsize;
  } else {
   Q16 *tbl;
   if((u32)(M2C_FIELD(arg1,s32*,0x18)-1)<=1U) {
@@ -44830,20 +44835,17 @@ u32 selector;
 s32 j,i;
 s32 k,offset,blocks,base,empty;
 u32 state;
-u8 *key=arg4,*buf=(u8*)arg0;
-s32 block=arg2,seedbase=arg3,keylen=arg5;
-if(block%keylen!=0 || arg1%block!=0)return -100;
-if(key==NULL || keylen==0)return -100;
-for(k=0;k<keylen;k++){if(key[k]!=0){empty=0;goto key_checked;}}
+if(arg2%arg5!=0 || arg1%arg2!=0)return -100;
+if(arg4==NULL || arg5==0)return -100;
+for(k=0;k<arg5;k++){if(arg4[k]!=0){empty=0;goto key_checked;}}
 empty=1;
 key_checked: if(empty)return 0;
-offset=0;
-for(i=0;i<arg1/block;i++){
-offset=i*block;
-state=key[5];
-for(j=0;j<block;j+=keylen){
-u32 seed=state*(seedbase+i);
-dst=buf+(j+offset);
+for(i=0;i<arg1/arg2;i++){
+offset=i*arg2;
+state=arg4[5];
+for(j=0;j<arg2;j+=arg5){
+u32 seed=state*(arg3+i);
+dst=(u8*)arg0+(j+offset);
 if(params!=NULL){
 u32 v=seed*0x100001;
 input[3]=v;input[2]=v>>8;input[1]=v>>16;input[0]=v>>24;
@@ -44851,9 +44853,9 @@ fn_80291C34(input,4,&a,&b,&c);
 selector=(s16)a%9;
 params[1]=b;params[3]=c;params[0]=(s32)b>>8;params[2]=(s32)c>>8;
 }
-if(key!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](key,params,output);
+if(arg4!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](arg4,params,output);
 state=selector+j;
-for(k=0;k<keylen;k++){
+for(k=0;k<arg5;k++){
 dst[k]=output[k]^dst[k];
 state*=output[k];
 }
