@@ -156,6 +156,15 @@ static inline void PushInt8009B1B0(void *root,s32 value) {
  M2C_FIELD(p,void**,8)=0;
 }
 
+static inline void PushIntRev8009B1B0(s32 value,void *root) {
+ void *fn_803AF448(void*);
+ void *p=fn_803AF448(root),*obj;
+ M2C_FIELD(p,s32*,4)=0;M2C_FIELD(p,s32*,0x10)=0;M2C_FIELD(p,s32*,12)=value;
+ obj=M2C_FIELD(p,void**,8);
+ if(obj && --M2C_FIELD(obj,s32*,8)==0)fn_8037D0E8(obj,0);
+ M2C_FIELD(p,void**,8)=0;
+}
+
 static inline void PushFloat8009B1B0(void *root,f32 value) {
  void *fn_803AF448(void*);
  void *p=fn_803AF448(root),*obj;
@@ -1461,7 +1470,8 @@ void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  c2: {
  PushString8009B1B0(root,VariantFormatString(arg0));
  PushInt8009B1B0(root,arg0->unk8);
- PushInt8009B1B0(root,arg0->unkC);
+ value=arg0->unkC;
+ PushInt8009B1B0(root,value);
  }
 }
 #pragma dont_inline reset
