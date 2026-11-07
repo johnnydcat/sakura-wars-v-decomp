@@ -6832,6 +6832,31 @@ s32 fn_802E90FC() {
     return 0;
 }
 
+static void BtuHcifDisconnectEvt(u8 *p) {
+    s32 fn_802F35CC(u16, u8);
+    u16 handle;
+    u8 reason;
+    handle = (p[1] + (p[2] << 8)) & 0xFFF;
+    reason = p[3];
+    if (!((u8 (*)(u16, u8))fn_802F35CC)(handle, reason)) {
+        ((void (*)(u16, u8))fn_802E5B9C)(handle, reason);
+    }
+    ((void (*)(u16, u8))fn_802E82E8)(handle, reason);
+}
+
+static void BtuHcifEncryptionChangeEvt(u8 *p) {
+    void fn_802E7C30(void *, u32);
+    void fn_802DF3D8(u32, s32, s32);
+    u8 status;
+    u16 handle;
+    u8 enable;
+    status = p[0];
+    handle = p[1] + (p[2] << 8);
+    enable = p[3];
+    fn_802DF3D8(handle, status, enable);
+    ((void (*)(u16, u8, u8))fn_802E7C30)(handle, status, enable);
+}
+
 void fn_802E9130(u8 *msg) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041CC50[];
@@ -6894,16 +6919,15 @@ void fn_802E9130(u8 *msg) {
         break;
     case 0x7: {
         u8 bd[6];
-        u8 status = p[0xA];
-        u8 *name = p + 0x11;
-        bd[5] = p[0xB];
-        bd[4] = p[0xC];
-        bd[3] = p[0xD];
-        bd[2] = p[0xE];
-        bd[1] = p[0xF];
-        bd[0] = p[0x10];
-        fn_802E44AC((s32)bd, name, (u16)(len - 7), status);
-        fn_802E7508((s32)bd, (s32)name, status);
+        u8 status;
+        u8 *q = p + 0xA;
+        int i;
+        u8 *pbd;
+        status = *q++;
+        pbd = bd + 5;
+        for (i = 0; i < 6; i++) *pbd-- = *q++;
+        fn_802E44AC((s32)bd, q, (u16)(len - 7), status);
+        fn_802E7508((s32)bd, (s32)q, status);
         break;
     }
     case 0x8: {
@@ -14236,13 +14260,13 @@ fn_802FD638(arg0,(s32)p);
 #pragma scheduling reset
 u8 fn_802FC324(void *a,void *b,void *arg2) {
  u8 *arg0=a,*arg1=b;
+ BtHdrView *hdr=arg2;
  u8 fn_802FCEF4(u16,u8 *,u8);
  u8 *str=lbl_8041F7A8;
- u8 *base=(u8 *)arg2+M2C_FIELD(arg2,u16 *,4);
- u8 *p=base+8;
+ u8 *p=(u8 *)(hdr+1)+hdr->offset;
  u8 *start=p;
  s32 ea,lea,extra;
- u16 len=M2C_FIELD(arg2,u16 *,2);
+ u16 len=hdr->len;
  u8 uihDirection;
  u8 fcs; u8 direction;
  if(len<3U) { if(lbl_804DC788[0x414]>=1U) fn_802D87A0((void *)0x90000,str,len); return 0x32; }
@@ -14251,12 +14275,12 @@ u8 fn_802FC324(void *a,void *b,void *arg2) {
  arg1[1]=*p&~0x10; arg1[4]=(*p++&0x10)>>4;
  lea=*p&1; len=*p++>>1; if(!lea) len+=*p++<<7;
  extra=(lea==0); extra=(ea==0)+extra;
- M2C_FIELD(arg2,u16 *,2)-=extra+4;
- M2C_FIELD(arg2,u16 *,4)+=extra+3;
+ hdr->len-=extra+4;
+ hdr->offset+=extra+3;
  if(arg0[0x72]==2&&arg1[1]==0xEF&&arg1[0]!=0&&arg1[4]==1) {
- arg1[5]=*p++; M2C_FIELD(arg2,u16 *,2)-=1; M2C_FIELD(arg2,u16 *,4)+=1;
+ arg1[5]=*p++; hdr->len--; hdr->offset++;
  } else arg1[5]=0;
- if(M2C_FIELD(arg2,u16 *,2)!=len) { if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void *)0x90000,str+0x10,M2C_FIELD(arg2,u16 *,2),len); return 0x32; }
+ if(hdr->len!=len) { if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void *)0x90000,str+0x10,hdr->len,len); return 0x32; }
  fcs=p[len];
  switch(arg1[1]) {
 case 47:
@@ -15487,14 +15511,19 @@ u8 *fn_802FFEB0(u8 *arg0, void *arg1, void *arg2, u16 arg3, s32 arg4, s32 arg5) 
     void fn_802D87A0(void *, const void *, u32);
     extern u8 lbl_804DCBA0[];
     extern char lbl_8041F9F8[];
-    char *strings = lbl_8041F9F8;
-    u8 *p, *cur, *end, *dst, *node, *after;
-    u8 *out;
     u8 type;
+    u8 *p;
+    s32 depth;
+    s32 flag;
+    u8 *out;
+    s32 size;
+    char *strings;
+    u8 *cur, *end, *dst, *node, *after;
     u32 len;
-    s32 field, size, i, flag, depth, d;
+    s32 field, i, d;
 
     type = *arg0;
+    strings = lbl_8041F9F8;
     flag = arg5 & 0x80;
     depth = arg5 & 0x7F;
     p = fn_80302800(arg0 + 1, type, &len);
