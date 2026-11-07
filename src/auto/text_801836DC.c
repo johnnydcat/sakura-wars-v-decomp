@@ -11694,7 +11694,6 @@ void fn_8019D3C4(void *arg0) {
 }
 
 #pragma opt_strength_reduction reset
-#pragma global_optimizer reset
 #pragma cplusplus reset
 void fn_8019D67C(void *arg0) {
     extern void *lbl_80570010;
