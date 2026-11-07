@@ -61,10 +61,17 @@ typedef struct Color8_8032BD70 {
 } Color8_8032BD70;
 
 static inline s32 clamp8032BD70(s16 v) {
-    s32 result;
-    if (v < 0) result=0;
-    else result=v>255 ? 255 : v;
-    return result;
+    if (v < 0) return 0;
+    if (v > 0xFF) return 0xFF;
+    return v;
+}
+static inline u32 packColor8032BD70(const Color16_8032BD70 *in) {
+    Color8_8032BD70 out;
+    out.c[0]=clamp8032BD70(in->v[0]);
+    out.c[1]=clamp8032BD70(in->v[1]);
+    out.c[2]=clamp8032BD70(in->v[2]);
+    out.c[3]=clamp8032BD70(in->v[3]);
+    return *(u32*)&out;
 }
 
 #pragma cplusplus on
