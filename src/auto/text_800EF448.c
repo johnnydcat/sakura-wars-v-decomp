@@ -2319,14 +2319,14 @@ void *fn_800F1EBC(void *arg0) {
 }
 
 #pragma push
-#pragma opt_strength_reduction off
+#pragma peephole off
 s32 fn_800F1F00(s32 arg0, s32 arg1) {
     s32 fn_801A7E28(s32, s32);
     s32 temp_r0;
 
     if (M2C_FIELD(arg0, s32 *, 0x94) == 0x73) {
         temp_r0 = M2C_FIELD(arg1, s32 *, 0x94);
-        if (!(temp_r0 < 0x4E3B) && !(temp_r0 > 0x4E3E)) {
+        if (0x4E3B <= temp_r0 && 0x4E3E >= temp_r0) {
             return 0;
         }
     }
