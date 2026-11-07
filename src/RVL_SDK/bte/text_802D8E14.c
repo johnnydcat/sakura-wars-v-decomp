@@ -12599,6 +12599,7 @@ struct RfFlowFields {
 };
 #pragma push
 #pragma dont_inline off
+#pragma always_inline on
 static inline void RfBlockFlow(struct RfFlowFields *p, const struct RfFlowFields *view, void *link) {
 void fn_802FB6D4(s32,s32,s32);
 u8 channel=view->channel;
