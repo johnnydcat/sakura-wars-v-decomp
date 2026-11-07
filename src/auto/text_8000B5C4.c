@@ -1,5 +1,10 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+static inline u32 PackColor8002B424(f32 scale, const f32 *c) {
+    u32 rg=(u8)(s32)(scale*c[0]);
+    rg=(rg&~0xFF00)|(((s32)(scale*c[1])<<8)&0xFF00);
+    return rg|((s32)(scale*c[3])<<24)|(((s32)(scale*c[2])<<16)&0xFF0000);
+}
 typedef struct DistanceBounds8002B424 { f32 distance; f32 bounds[4]; } DistanceBounds8002B424;
 typedef struct DistanceValue8002B424 { f32 value; } DistanceValue8002B424;
 static inline void ScaleBounds8002B424(f32 *scale, const f32 *value, const f32 *bounds) {
@@ -17088,8 +17093,8 @@ M2C_UNK fn_8039EBA4(),fn_8039E560(),fn_8039E750(),fn_80362420(),fn_80362408();
 f32 fn_8036EBA0(),fn_8036EBA8();
     extern f32 lbl_805710A8,lbl_805710AC,lbl_805710B0,lbl_805710B4,lbl_805710B8;
     f32 matrix[12], rotation[12], screen[16], temp[4], delta[4], origin[4], view[4], color[4], translate[4];
-    f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
-    f32 range[5];
+    f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,textureHeight,distance,totalDistance,falloff;
+    DistanceBounds8002B424 range;
     f32 d;
     f32 quadX0,quadX1,quadY0,quadY1;
 
@@ -17137,33 +17142,33 @@ packed|=((s32)(lbl_805710B4*c[3])<<24) | (((s32)(lbl_805710B4*c[2])<<16)&0xFF000
       totalDistance=fn_803A1194(delta);
 entry=M2C_FIELD(arg0,void**,0xA4);
       if(SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10))>SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18))){
-        range[1]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));range[3]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
-        range[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10));range[4]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x14));
+        range.bounds[0]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));range.bounds[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
+        range.bounds[1]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10));range.bounds[3]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x14));
       }else{
-        range[1]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10));range[3]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x14));
-        range[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));range[4]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
+        range.bounds[0]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x10));range.bounds[2]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x14));
+        range.bounds[1]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x18));range.bounds[3]=SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x1C));
       }
-      if(distance>range[2])M2C_FIELD(arg0,f32*,0xB0)=range[4];
-      else if(distance<range[1])M2C_FIELD(arg0,f32*,0xB0)=range[3];
-      else M2C_FIELD(arg0,f32*,0xB0)=(range[4]-range[3])*((distance-range[1])/(range[2]-range[1]))+range[3];
+      if(distance>range.bounds[1])M2C_FIELD(arg0,f32*,0xB0)=range.bounds[3];
+      else if(distance<range.bounds[0])M2C_FIELD(arg0,f32*,0xB0)=range.bounds[2];
+      else M2C_FIELD(arg0,f32*,0xB0)=(range.bounds[3]-range.bounds[2])*((distance-range.bounds[0])/(range.bounds[1]-range.bounds[0]))+range.bounds[2];
       fn_803A1010(temp,origin);fn_803A1240(delta,temp,(u8*)arg0+0x94);
-      range[0]=fn_803A1194(delta);data=M2C_FIELD(arg0,void**,0x2C);
+      range.distance=fn_803A1194(delta);data=M2C_FIELD(arg0,void**,0x2C);
       if(SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))>SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14))){
-        range[1]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14));range[3]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x18));
-        range[2]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));range[4]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x10));
+        range.bounds[0]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14));range.bounds[2]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x18));
+        range.bounds[1]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));range.bounds[3]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x10));
       }else{
-        range[1]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));range[3]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x10));
-        range[2]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14));range[4]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x18));
+        range.bounds[0]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC));range.bounds[2]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x10));
+        range.bounds[1]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x14));range.bounds[3]=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0x18));
       }
-      if(range[0]>range[2])M2C_FIELD(arg0,f32*,0xB0)*=range[4];
-      else if(range[0]<range[1])M2C_FIELD(arg0,f32*,0xB0)*=range[3];
-      else M2C_FIELD(arg0,f32*,0xB0)*=(range[4]-range[3])*((range[0]-range[1])/(range[2]-range[1]))+range[3];
+      if(range.distance>range.bounds[1])M2C_FIELD(arg0,f32*,0xB0)*=range.bounds[3];
+      else if(range.distance<range.bounds[0])M2C_FIELD(arg0,f32*,0xB0)*=range.bounds[2];
+      else M2C_FIELD(arg0,f32*,0xB0)*=(range.bounds[3]-range.bounds[2])*((range.distance-range.bounds[0])/(range.bounds[1]-range.bounds[0]))+range.bounds[2];
       texture=M2C_FIELD(arg0,void**,0x30);idx=M2C_FIELD(arg0,s32*,0xAC);
       size=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983B8((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
       width=M2C_FIELD(arg0,f32*,0xB0)*size;
       texture=M2C_FIELD(arg0,void**,0x30);idx=M2C_FIELD(arg0,s32*,0xAC);
       size=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983C0((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
-      height=M2C_FIELD(arg0,f32*,0xB0)*size;
+      textureHeight=size;height=M2C_FIELD(arg0,f32*,0xB0)*textureHeight;
       entry=M2C_FIELD(arg0,void**,0xA4);
       if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x30)))alpha=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x34));
       else if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28))){
