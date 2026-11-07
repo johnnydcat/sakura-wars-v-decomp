@@ -10167,8 +10167,10 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
-        s32 a = ArchiveLower(*string++, loc);
-        s32 b = ArchiveLower(*path++, loc);
+        s32 b;
+        s32 a;
+        a = ArchiveLower(*string++, loc);
+        b = ArchiveLower(*path++, loc);
         if (b != a) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
@@ -10201,12 +10203,12 @@ static inline BOOL isSame(s8 *path, s8 *string) {
 s32 fn_802D3DA0(char *handle, char *pathPtr) {
     extern u8 lbl_8040B970[72];
     s8 *path = (s8 *)pathPtr;
-    u32 loc;
+    u8 *loc;
     u32 end;
     s8 *ptr;
     s32 length;
     u32 dir;
-    u32 *fst;
+    const u32 *fst;
     s8 *str;
     s8 *p;
     s8 *s;
@@ -10214,7 +10216,7 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
     BOOL same;
 
     dir = M2C_FIELD(handle, u32 *, 0x18);
-    fst = M2C_FIELD(handle, u32 **, 4);
+    fst = M2C_FIELD(handle, const u32 **, 4);
     while (1) {
         if (*path == '\0') {
             return dir;
@@ -10238,10 +10240,10 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
                 return dir;
             }
         }
+        loc = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
         for (ptr = path; *ptr != '\0' && *ptr != '/'; ptr++) {
         }
         isDir = (*ptr == '\0') ? FALSE : TRUE;
-        loc = M2C_FIELD(lbl_8040B970, u32 *, 0x38);
         length = ptr - path;
         end=fst[dir*3+2];
         for (++dir; dir < end; dir = (fst[dir * 3] & 0xFF000000) ? fst[dir * 3 + 2] : dir + 1) {
@@ -10254,7 +10256,7 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
                 dir++;
                 goto again;
             }
-            same=ArchiveSame(path,str,(u8*)loc);
+            same=ArchiveSame(path,str,loc);
             if (same == TRUE) {
                 goto found;
             }
