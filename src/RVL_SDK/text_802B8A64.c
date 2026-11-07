@@ -8385,10 +8385,11 @@ void fn_802CF800(void) {
     void fn_802DB968(void);
     extern u8 lbl_804AA480[1872];
     extern s32 lbl_805703AC;
-    u8 *base = lbl_804AA480;
+    u8 *base;
     u8 *state;
     s32 result;
 
+    base = lbl_804AA480;
     state = &lbl_804AA480[0];
     switch ((s32)state[17]) {
     case 1:
@@ -8756,7 +8757,7 @@ void fn_802D0650(s32 arg0) {
  msg[0]=(u8)n;
  p=base+0x1A4;
  bytes=count*0xD;
- memcpy(msg+1,p+(u8)lbl_805703C5*0xD+1,bytes);
+ memcpy(msg+1,(void *)((u32)p+(u8)lbl_805703C5*0xD+1),bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
@@ -11446,12 +11447,12 @@ void fn_802D6C00(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        (&((s32 *)(lbl_804AC628 + 0x28880))[i & 0xFF])[0] = 0;
-        (&((s32 *)(lbl_804AC628 + 0x28880))[i & 0xFF])[-8] = 0;
+        ((s32 *)(lbl_804AC628 + 0x28880))[(u8)i] = 0;
+        ((s32 *)(lbl_804AC628 + 0x28860))[(u8)i] = 0;
         break;
     case 1:
-        (&((s32 *)(lbl_804AC628 + 0x288C0))[i & 0xFF])[0] = 0;
-        (&((s32 *)(lbl_804AC628 + 0x288C0))[i & 0xFF])[-8] = 0;
+        ((s32 *)(lbl_804AC628 + 0x288C0))[(u8)i] = 0;
+        ((s32 *)(lbl_804AC628 + 0x288A0))[(u8)i] = 0;
         break;
     }
 }
@@ -12483,4 +12484,4 @@ s32 fn_802C7040(void *arg0,s32 arg1,s32 arg2,s32 arg3,void (*arg4)(s32,s32)) {
 }
 #pragma global_optimizer reset
 #pragma dont_inline off
-static inline void fn_802D6FF0_clear(u8 *p) { *p = 0; }
+
