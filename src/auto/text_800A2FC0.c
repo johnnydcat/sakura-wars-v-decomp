@@ -5472,8 +5472,8 @@ void fn_800AC6A4(void *arg0) {
     void *mtx;
     void *data;
     s32 lastTex;
-    f32 w, h, scale, rad;
-    f32 zero, one, half, sc, f255;
+    f32 sc, half, one, scale, w, h, f255, zero;
+    f32 rad;
     s32 i, j, k, hasTex, cull, multi, nquads, ntris, a, b, n;
     s32 tex0, tex1;
     u32 col;
@@ -5493,8 +5493,8 @@ void fn_800AC6A4(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x124) == 0) {
         u8 *s = (u8 *)data + M2C_FIELD(data, s32 *, 0x10);
         u8 *e;
-        M2C_FIELD(arg0, s32 *, 0x124) = 1;
         e = s + M2C_FIELD(s, s32 *, 4);
+        M2C_FIELD(arg0, s32 *, 0x124) = 1;
         for (i = M2C_FIELD(s, s16 *, 2); i > 0; i--) {
             n = M2C_FIELD(e, s32 *, 4);
             if ((n - 2) % 2 != 0) {
@@ -5514,7 +5514,7 @@ void fn_800AC6A4(void *arg0) {
         }
         M2C_FIELD(arg0, void **, 0x114) = obj;
         while (fn_803718D8(M2C_FIELD(arg0, void **, 0x114)) == 0) {
-            fn_80354900((u64)((*(u32 *)0x800000F8 / 4) / 1000) * 5);
+            fn_80354900((s64)5 * ((*(u32 *)0x800000F8 / 4) / 1000));
         }
         if (M2C_FIELD(arg0, s32 *, 0x118) != 0) {
             s32 t = M2C_FIELD(arg0, s32 *, 0x118);
@@ -5529,7 +5529,7 @@ void fn_800AC6A4(void *arg0) {
     fn_800B3E2C(rect, 0);
     mtx = (u8 *)arg0 + 0x14;
     scale = fn_8039DF20(M2C_FIELD(mtx, f32 *, 4) * M2C_FIELD(mtx, f32 *, 4) + M2C_FIELD(mtx, f32 *, 0x14) * M2C_FIELD(mtx, f32 *, 0x14));
-    scale = fn_8039DF20(fn_8039DF20(M2C_FIELD(mtx, f32 *, 0) * M2C_FIELD(mtx, f32 *, 0) + M2C_FIELD(mtx, f32 *, 0x10) * M2C_FIELD(mtx, f32 *, 0x10)) * scale);
+    scale = fn_8039DF20(scale * fn_8039DF20(M2C_FIELD(mtx, f32 *, 0) * M2C_FIELD(mtx, f32 *, 0) + M2C_FIELD(mtx, f32 *, 0x10) * M2C_FIELD(mtx, f32 *, 0x10)));
     hasTex = 1;
     if ((M2C_FIELD(arg0, u32 *, 0x84) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x88) >> 24) == 0 &&
         (M2C_FIELD(arg0, u32 *, 0x8C) >> 24) == 0 && (M2C_FIELD(arg0, u32 *, 0x90) >> 24) == 0) {
@@ -5537,7 +5537,8 @@ void fn_800AC6A4(void *arg0) {
         if (!(M2C_FIELD(arg0, u8 *, 0x120) & 0x80)) return;
     }
     lastTex = -1;
-    hdr = (u8 *)data + M2C_FIELD(data, s32 *, 0x10) + M2C_FIELD(arg0, s32 *, 0x11C) * 8;
+    hdr = (u8 *)data + M2C_FIELD(data, s32 *, 0x10);
+    hdr += M2C_FIELD(arg0, s32 *, 0x11C) * 8;
     strip = hdr + M2C_FIELD(hdr, s32 *, 4);
     fn_8036E2B0();
     fn_8036E4CC(3, 1);
@@ -36364,4 +36365,16 @@ void fn_800CFB4C(void *arg0) {
         }
         break;
     }
+}
+static inline void SetVtx_800AC6A4(void *v, f32 x, f32 y, f32 z, f32 u, f32 t, u32 c) {
+    M2C_FIELD(v, f32 *, 0) = x;
+    M2C_FIELD(v, f32 *, 4) = y;
+    M2C_FIELD(v, f32 *, 8) = z;
+    M2C_FIELD(v, f32 *, 0xC) = u;
+    M2C_FIELD(v, f32 *, 0x10) = t;
+    M2C_FIELD(v, u32 *, 0x14) = c;
+}
+static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
+    p[0] = x;
+    p[1] = y;
 }
