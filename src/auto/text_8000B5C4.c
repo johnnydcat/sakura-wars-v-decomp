@@ -1,6 +1,9 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
-static inline s32 BoundsReversed8002B424(f32 first, f32 last) { return first > last; }
+#pragma push
+#pragma cplusplus on
+static inline bool BoundsReversed8002B424(f32 first, f32 last) { return first > last; }
+#pragma pop
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);
     f32 fn_8036ED3C(s32);
