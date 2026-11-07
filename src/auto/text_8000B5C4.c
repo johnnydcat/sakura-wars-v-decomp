@@ -1119,6 +1119,15 @@ void fn_8000BE78(void) {
  fn_800D8064(lbl_8056FC30,&sp8[0],0,sp8[1].y,sp8[1].x,&lbl_803DDC30);
 }
 
+M2C_UNK fn_8000BECC(void) {
+ extern S lbl_803DDC3C;
+ extern s32 lbl_8056FC30;
+ S sp8[2];
+ sp8[1]=lbl_803DDC3C;
+ sp8[0]=sp8[1];
+ fn_800D8064(lbl_8056FC30,&sp8[0],0,sp8[1].y,sp8[1].x,&lbl_803DDC3C);
+}
+
 void fn_8000BF20(void) {
  extern S lbl_803DDC48;
  extern s32 lbl_8056FC30;
