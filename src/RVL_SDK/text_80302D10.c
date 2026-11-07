@@ -2648,7 +2648,7 @@ void fn_80306BF0(u32 arg0) {
  extern u32 lbl_80570534;
  s32 level0=OSDisableInterrupts();
  if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
- else {u32 index=lbl_805704A0; u8 *info=__ErrorInfo; index--; info+=index*0x14; M2C_FIELD(info,u32*,0x28)=arg0;}
+ else {u32 index=lbl_805704A0; u32 info=(u32)__ErrorInfo; info+=(index-1)*0x14; M2C_FIELD(info,u32*,0x28)=arg0;}
  OSRestoreInterrupts(level0);
  if(arg0==0x10) {fn_80309DF0(0x1234568,(void (*)(s32,s32))fn_80304B20);return;}
  if(arg0==0x20) {fn_80309DF0(0x1234569,(void (*)(s32,s32))fn_80304B20);return;}
@@ -4577,6 +4577,7 @@ s32 DVDLowInit(void) {
     u32 hi;
     s32 rv;
     s32 ok;
+    s32 i; DVDAsyncRequest *request;
 
     if (lbl_80570565 == 0) {
         lbl_80570565 = 1;
@@ -4620,7 +4621,7 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
-            s32 i; DVDAsyncRequest *request=lbl_804E6160;
+            request=lbl_804E6160;
             for(i=0;i<4;i++,request++){
                 request->callback=0;
                 request->active=0;
@@ -9071,45 +9072,6 @@ void __GXPEInit(void) {
     __peReg[5] |= 0xF;
 }
 
-#pragma push
-#pragma dont_inline off
-static inline void GXFlushDirtyChan(u8 *gx, u32 mask) {
- u32 reg; u8 *p;
-if(mask) {
- reg=0x100E;
- if(mask&0x1000000) {
- u32 value=M2C_FIELD(gx,u32*,0x254);
- *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x1009; *(volatile u32*)0xCC008000=(value>>4)&7;
- }
- p=gx;
- mask=(mask>>12)&15;
- while(mask) {
- if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xB8);}
- mask>>=1; p+=4;reg++;
- }
- }
-
-}
-static inline void GXFlushDirtyTex(u8 *gx, u32 mask) {
- u32 reg; u8 *p;
-if(mask) {
- reg=0x1040;
- if(mask&0x2000000) {
- u32 value=M2C_FIELD(gx,u32*,0x254);
- *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x103F; *(volatile u32*)0xCC008000=value&15;
- }
- p=gx;mask=(mask>>16)&255;
- while(mask) {
- u32 reg2=reg+16;
- if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xC8);
- *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg2; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xE8);}
- mask>>=1;reg++;p+=4;
- }
- }
-
-}
-
-#pragma pop
 
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
