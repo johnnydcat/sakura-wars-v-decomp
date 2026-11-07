@@ -288,6 +288,11 @@ extern "C" void fn_80335310(void *, f32);
 extern "C" void fn_80335320(void *, f32);
 extern "C" void fn_80325500(void *, void *, u8);
 extern "C" void fn_803303B0(void *, s32);
+static inline void SetGradient8032BD70(void *state,u32 a,u32 b) {
+    s32 mode=0;
+    if(a!=b) mode=2;
+    fn_803303B0(state,mode);
+}
 extern "C" void fn_80330500(void *, void *, void *);
 extern "C" void fn_80330360(u8 *, const u8 *, const u8 *);
 extern "C" void fn_80335390(void *, s32);
@@ -298,7 +303,7 @@ extern "C" s32 fn_8032C490(f32 *, void *, u16 *, s32, u8 *, f32);
 extern "C" void fn_8032CB30(f32 *, void *, u16 *, s32, f32);
 extern "C" void fn_80336660(void *, s32, s32);
 extern "C" void fn_803367C0(void *, char *);
-#pragma global_optimizer on
+#pragma fp_contract off
 extern "C" void fn_8032BD70(void *arg0) {
     const f32 *tbl;
     Obj8032BD70 state;
@@ -313,8 +318,7 @@ extern "C" void fn_8032BD70(void *arg0) {
     u32 fg, bg;
     u32 fg0, bg0;
     u32 fg1, bg1;
-    u32 fgWord, bgWord;
-    Color8_8032BD70 fg8, bg8;
+    u32 fgWord, bgWord, fgPacked, bgPacked;
     u8 overflow;
     f32 f0, f1, f2, f3, f4, f5, f6, f7, f29, f28, f30, f31;
     u16 *text;
@@ -347,18 +351,11 @@ extern "C" void fn_8032BD70(void *arg0) {
 
         p = M2C_FIELD(arg0, void **, 0x28);
         fg16 = *(Color16_8032BD70 *)((u8 *)p + 0x24);
-        fg8.c[0] = clamp8032BD70(fg16.v[0]);
-        fg8.c[1] = clamp8032BD70(fg16.v[1]);
-        fg8.c[2] = clamp8032BD70(fg16.v[2]);
-        fg8.c[3] = clamp8032BD70(fg16.v[3]);
+        fgPacked=packColor8032BD70(&fg16);
         p = M2C_FIELD(arg0, void **, 0x28);
         bg16 = *(Color16_8032BD70 *)((u8 *)p + 0x2C);
-        bg8.c[0] = clamp8032BD70(bg16.v[0]);
-        bg8.c[1] = clamp8032BD70(bg16.v[1]);
-        bg8.c[2] = clamp8032BD70(bg16.v[2]);
-        bg8.c[3] = clamp8032BD70(bg16.v[3]);
-        fgWord = *(u32 *)&fg8;
-        bgWord = *(u32 *)&bg8;
+        bgPacked=packColor8032BD70(&bg16);
+        fgWord=fgPacked; bgWord=bgPacked;
         fn_80330360((u8 *)&state, (const u8 *)&fgWord, (const u8 *)&bgWord);
 
         if (M2C_FIELD(arg0, u32 *, 0xF4) != 0) {
@@ -392,15 +389,9 @@ extern "C" void fn_8032BD70(void *arg0) {
         ((u32 *)origin)[1] = ((u32 *)&packed)[1];
 
         idx = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) % 3);
-        if (idx != 1) {
-            if (idx != 2) f6 = tbl[0];
-            else f6 = tbl[5];
-        } else f6 = tbl[4];
+        switch(idx) { default:f6=tbl[0];break; case 1:f6=tbl[4];break; case 2:f6=tbl[5];break; }
         dv = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) / 3);
-        if (dv != 1) {
-            if (dv != 2) f7 = tbl[0];
-            else f7 = tbl[5];
-        } else f7 = tbl[4];
+        switch(dv) { default:f7=tbl[0];break; case 1:f7=tbl[4];break; case 2:f7=tbl[5];break; }
 
         f4 = box[3] - box[1];
         f5 = box[2] - box[0];
@@ -416,10 +407,7 @@ extern "C" void fn_8032BD70(void *arg0) {
         box[2] = f1 + f5;
 
         idx = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) % 3);
-        if (idx != 1) {
-            if (idx != 2) f28 = tbl[0];
-            else f28 = tbl[5];
-        } else f28 = tbl[4];
+        switch(idx) { default:f28=tbl[0];break; case 1:f28=tbl[4];break; case 2:f28=tbl[5];break; }
 
         text = (u16 *)M2C_FIELD(arg0, u32 *, 0xD4);
         f1 = box[2];
@@ -427,8 +415,9 @@ extern "C" void fn_8032BD70(void *arg0) {
         f29 = f1 - f0;
         fn_80330A20(&state, box[0], box[1]);
         count = M2C_FIELD(arg0, u16 *, 0xFA);
+        if(count>0) {
         f31 = tbl[0];
-        while (count > 0) {
+        while(count>0) {
             f30 = M2C_FIELD(arg0, f32 *, 0x4C);
             chunk[0] = f31; chunk[1] = f31; chunk[2] = f31; chunk[3] = f31;
             line.head[0] = state.head[0]; line.head[1] = state.head[1];
@@ -458,10 +447,11 @@ extern "C" void fn_8032BD70(void *arg0) {
             count -= result;
             text += result;
         }
+        }
         fn_80335180(&state, -1);
     }
 }
-#pragma global_optimizer reset
+#pragma fp_contract reset
 
 #pragma cplusplus on
 extern "C" s32 fn_8032C490(f32 *arg0,void *writer,u16 *start,s32 count,u8 *overflow,f32 limit) {
