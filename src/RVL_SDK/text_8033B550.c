@@ -12015,7 +12015,7 @@ StmVdInUse_805707A4=1; OSRestoreInterrupts(level);
 lbl_804EEDE0[0]=(arg1<<3)|arg2|(arg0<<7);
 lbl_804EEDE0[1]=0;lbl_804EEDE0[2]=0;lbl_804EEDE0[3]=0;lbl_804EEDE0[4]=0;lbl_804EEDE0[5]=-1;lbl_804EEDE0[6]=0xFFFF0000;lbl_804EEDE0[7]=0;
 ret=IOS_IoctlAsync(StmImDesc_80570798,0x5001,lbl_804EEDE0,0x20,lbl_804EEE00,0x20,(void*)fn_803555F0,0);
-if(ret) { } else {ret=1;} return ret;
+switch (ret) { case 0: ret=1; break; default: break; } return ret;
 }
 #pragma global_optimizer reset
 
