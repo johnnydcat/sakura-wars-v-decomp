@@ -9,6 +9,7 @@ static inline void SetGradientVertex(GradientVertex *v, f32 x, f32 y, f32 z, f32
 
 #pragma push
 #pragma always_inline on
+#pragma optimization_level 2
 static inline void call803B1B38(void *p, s32 off) {
     void fn_803B1B38();
     fn_803B1B38((u8 *) p + *(s32 *) ((u8 *) p + off) - 0x18);
@@ -956,10 +957,7 @@ void fn_803B0D68(void *arg0) {
 #pragma pop
 
 void fn_803B0D7C(void *arg0) {
-    void fn_803B1B38();
-    register s32 off = 0x160;
-
-    fn_803B1B38((u8 *) arg0 + *(s32 *) ((u8 *) arg0 + off) - 0x18);
+    call803B1B38(arg0, 0x160);
 }
 
 void fn_803B0DF4(void *arg0, s32 arg1) {
