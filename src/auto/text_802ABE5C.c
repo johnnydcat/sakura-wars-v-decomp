@@ -2,15 +2,7 @@
 #include "common.h"
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
-#pragma cplusplus on
-extern "C" s32 OSDisableInterrupts(void);
-extern "C" M2C_UNK OSRestoreInterrupts(s32);
-struct ScopedInterruptLock {
-    s32 level;
-    ScopedInterruptLock() : level(OSDisableInterrupts()) {}
-    ~ScopedInterruptLock() { OSRestoreInterrupts(level); }
-};
-#pragma cplusplus reset
+
 
 typedef struct PrioLink802AF530 {
     struct PrioLink802AF530 *next;
@@ -929,6 +921,7 @@ M2C_UNK fn_802ACCB0(void *arg0) {
     return OSRestoreInterrupts(level);
 }
 
+#pragma opt_common_subs off
 s32 fn_802ACF70(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
@@ -998,7 +991,7 @@ fn_802AC8F0(arg0,rows,cols,arg4,arg5);
 M2C_FIELD(arg0,u8 *,0x9C)=1;
 OSRestoreInterrupts(irq.level);return 1;
 }
-
+#pragma opt_common_subs reset
 void fn_802AD1B0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
