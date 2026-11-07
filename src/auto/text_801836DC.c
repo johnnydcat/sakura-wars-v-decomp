@@ -26657,7 +26657,9 @@ extern "C" void fn_801BA068(void *arg0) {
         ((Sub14Vt *)((u8 *)obj + 0x14))->v03(mode, 1);
         if (M2C_FIELD(arg0, s32 *, 0x4C) == 1 && slot >= 0) {
             s32 st;
-            p = (void *)(slot * 8 + M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x238) + 0x554);
+            s32 address=M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x238);
+            address += slot * 8;
+            p=(void*)(address+0x554);
             st = fn_8019F8C0((u8 *)arg0 + 0x34);
             if (p && st != 0x15 && st != 0x16) {
                 fn_801A2CF0(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0xA8) : 0, M2C_FIELD(p, s32 *, 0), 0, M2C_FIELD(p, f32 *, 4));
