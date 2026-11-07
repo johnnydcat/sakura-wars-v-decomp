@@ -215,12 +215,6 @@ static inline void UnkVec3_SetRev(UnkVec3 *v, f32 z, f32 y, f32 x) {
     v->z = z;
 }
 
-static inline void UnkVec3_AddEntry(UnkVec3 *v, const UnkOffsetEntry *e, f32 lit) {
-    v->x = v->x + lit;
-    v->y = v->y + e->y;
-    v->z = v->z + lit;
-}
-
 typedef struct {
     union {
         f32 f;
@@ -37557,15 +37551,15 @@ s32 fn_80137934(s32 arg0) {
 
 M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
     extern s32 lbl_8056FFBC;
-    s32 q;
+    u8 *q;
     s32 obj;
     s32 i;
 
     if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x60) != 0) {
-        q = lbl_8056FFBC + 0x64;
+        q = (u8 *) (lbl_8056FFBC + 0x64);
         if ((M2C_FIELD(lbl_8056FFBC, s32 *, 0x224) == 0 ? 0 : M2C_FIELD(q, s32 *, 0x34)) != 0) {
             i = 0;
-            for (obj = fn_8019F208(q, M2C_FIELD(arg0, s32 *, 0x94), 0); (u32) obj != (u32) arg0;
+            for (obj = fn_8019F208((s32) q, M2C_FIELD(arg0, s32 *, 0x94), 0); (u32) obj != (u32) arg0;
                  obj = fn_8019F208(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x94), i)) {
                 i++;
             }
