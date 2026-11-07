@@ -65,9 +65,9 @@ static inline s32 GetResource2816(void *obj, u32 n) {
 extern void *lbl_8056FF68;
 extern void *lbl_8056FFBC;
 static inline void *FindStageEntry2816(void) {
+    void *t;
     s32 key;
     u32 i;
-    void *t;
     key = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
     t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     for (i = 0; i < M2C_FIELD(t, u32 *, 0xB7C); i++) {
