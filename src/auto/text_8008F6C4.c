@@ -21,7 +21,8 @@ static inline void PushFloatArg80078F1C(void *list, f32 v) {
     M2C_FIELD(q, void **, 8) = NULL;
 }
 extern s8 lbl_8056F40C[8];
-static inline void SetString90B48(u8 *p, s8 *name) {
+static inline void SetString90B48(u8 *p, s8 *text) {
+s8 *name = text;
 void *str;
 s32 len;
 M2C_FIELD(p,s32 *,4)=1;
@@ -785,11 +786,13 @@ f32 fn_800909CC(void *arg0) {
  return result;
 }
 
+#pragma global_optimizer off
 void fn_80090B48(void *arg0, void *arg1) {
-s8 *name;
-s32 len;
-void *str;
 u8 *p;
+void *str;
+s32 len;
+s8 *name;
+u16 flags;
 p = (u8 *)fn_803AF448(arg0);
 M2C_FIELD(p,s32 *,4)=1;
 M2C_FIELD(p,s32 *,0x10)=2;
@@ -818,8 +821,10 @@ PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xDC));
 PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xE4));
 PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xE8));
 PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0x94));
-PushIntArg80078F1C(p,(u16)M2C_FIELD(arg1,s32 *,0xF0));
+flags = M2C_FIELD(arg1,s32 *,0xF0);
+PushIntArg80078F1C(p,flags);
 }
+#pragma global_optimizer reset
 
 void fn_8009110C(void *arg0, void *arg1) {
     typedef union { u64 v; struct { s32 hi, lo; } i; struct { s32 hi; f32 lo; } f; } Val;
