@@ -4451,7 +4451,7 @@ if(cb)cb(arg0);
 void fn_802E2A78(void) {
 M2C_UNK memset(void*,s32,s32);
 extern u8 lbl_804D8ED8[];
-SdpInitResult fn_802FD69C(void*,s32,s32,void*,s32,s32);
+SdpInitResult fn_802FD69C(void*,s32,SdpInitCount,void*,SdpInitCount,s32);
 u8 *base=lbl_804D8ED8;
 M2C_FIELD(base,void**,0x1678)=base+0x6D4;
 memset(base+0x658,0,0x1020);
@@ -4475,7 +4475,7 @@ if(cb)cb(0);
 {
 M2C_UNK memset(void*,s32,s32);
 extern u8 lbl_804D8ED8[];
-SdpInitResult fn_802FD69C(void*,s32,s32,void*,s32,s32);
+SdpInitResult fn_802FD69C(void*,s32,SdpInitCount,void*,SdpInitCount,s32);
 u8 *base=lbl_804D8ED8;
 M2C_FIELD(base,void**,0x1678)=base+0x6D4;
 memset(base+0x658,0,0x1020);
