@@ -7005,21 +7005,21 @@ s32 fn_80372DA8(void) {
     s32 fn_803738AC(void);
     M2C_UNK fn_80360F2C(void);
     M2C_UNK fn_8037EDD0(void *, void *, s32);
-    u8 *clocks = lbl_8050D8D8;
-    u8 *output = lbl_8050D530;
     u64 now;
     s32 result;
+    u64 elapsed;
 
     now = fn_80382C50();
     fn_8039AB64();
-    M2C_FIELD(output, u64 *, 0x18) = fn_80382C54(M2C_FIELD(clocks, u64 *, 0x18) - M2C_FIELD(clocks, u64 *, 0x10));
-    M2C_FIELD(clocks, u64 *, 0x10) = fn_80382C50();
+    elapsed = M2C_FIELD(lbl_8050D8D8, u64 *, 0x18) - M2C_FIELD(lbl_8050D8D8, u64 *, 0x10);
+    M2C_FIELD(lbl_8050D530, u64 *, 0x18) = fn_80382C54(elapsed);
+    M2C_FIELD(lbl_8050D8D8, u64 *, 0x10) = fn_80382C50();
     fn_8036C318();
     result = fn_803738AC();
     fn_80360F2C();
-    M2C_FIELD(output, u64 *, 0) = fn_80382C54(M2C_FIELD(clocks, u64 *, 8) - M2C_FIELD(clocks, u64 *, 0));
-    M2C_FIELD(clocks, u64 *, 0) = now;
-    fn_8037EDD0(lbl_8050D480, output, 0x68);
+    M2C_FIELD(lbl_8050D530, u64 *, 0) = fn_80382C54(M2C_FIELD(lbl_8050D8D8, u64 *, 8) - M2C_FIELD(lbl_8050D8D8, u64 *, 0));
+    M2C_FIELD(lbl_8050D8D8, u64 *, 0) = now;
+    fn_8037EDD0(lbl_8050D480, lbl_8050D530, 0x68);
     return result;
 }
 #pragma use_lmw_stmw reset
@@ -10259,7 +10259,7 @@ void *fn_80379718(void *arg0, void *arg1) {
         s32 unk34;
         s32 unk38;
         s32 unk3C;
-        unsigned long unk40;
+        s32 unk40;
         s32 pad44[2];
         s32 unk4C;
         s32 unk50;
@@ -13053,14 +13053,6 @@ M2C_FIELD(arg2,f32*,0x20)=e*(a*dy+b*dx);
 M2C_FIELD(arg2,f32*,0x30)=f*(c*dy+d*dx);
 }
 
-static inline f32 fn_8037E794_axis(f32 p, f32 a, f32 b, f32 w, f32 scale) {
-    extern f32 lbl_805757DC;
-    extern f32 lbl_805757F0;
-    f32 d = b - p;
-    f32 e = a - p;
-    return scale * (d * lbl_805757DC + (d * w + lbl_805757F0 * (e - d * lbl_805757DC)));
-}
-
 void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     extern f32 lbl_805757D0;
     extern f32 lbl_805757D8;
@@ -13099,14 +13091,13 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
 
 void fn_8037E858(void *arg0,void *arg1,void *arg2,void *arg3) {
 extern f32 lbl_805757D0,lbl_805757D8,lbl_805757DC,lbl_805757EC,lbl_805757F0;
-f32 base2,base1,c,k,base0,w,scale,one,d,e,x0;
-x0=M2C_FIELD(arg3,f32 *,0);
+f32 base2,base1,c,k,base0,one,d,e,w,scale;
 base0=M2C_FIELD(arg3,f32 *,8);
 k=lbl_805757DC;
 c=lbl_805757F0;
 one=lbl_805757D0;
 d=base0-M2C_FIELD(arg1,f32 *,8);
-w=lbl_805757EC-(x0-M2C_FIELD(arg2,f32 *,0))/(lbl_805757D8*(x0-M2C_FIELD(arg1,f32 *,0)));
+w=lbl_805757EC-(M2C_FIELD(arg3,f32 *,0)-M2C_FIELD(arg2,f32 *,0))/(lbl_805757D8*(M2C_FIELD(arg3,f32 *,0)-M2C_FIELD(arg1,f32 *,0)));
 scale=one-M2C_FIELD(arg3,f32 *,0x44);
 base1=M2C_FIELD(arg3,f32 *,0xC);
 base2=M2C_FIELD(arg3,f32 *,0x10);
