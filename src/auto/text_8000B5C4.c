@@ -4355,18 +4355,12 @@ s32 fn_800116B4(s32 arg0) {
     return 0;
 }
 
-void fn_80011780(void) {
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_80011780(void) {
  extern s32 lbl_8056FCC8;
- if (lbl_8056FCC8) {
-  if (lbl_8056FCC8) {
-   u8 *o=(u8*)lbl_8056FCC8;
-   void **vt=*(void***)(o+0x10);
-   ((void(*)(void*,s32))vt[2])(o,1);
-  }
-  lbl_8056FCC8=0;
- }
+ if(lbl_8056FCC8) { delete (DelObj10 *)lbl_8056FCC8; lbl_8056FCC8=0; }
 }
-
 #pragma pop
 s32 fn_800117C8(void) {
     extern s32 lbl_8056FCC8;
