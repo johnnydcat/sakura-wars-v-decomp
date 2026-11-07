@@ -11411,7 +11411,6 @@ break;
 
 void fn_8019CDD4(void *arg0, s32 arg1) {
     M2C_UNK fn_801757AC(s32);
-    M2C_UNK fn_8018609C(s32);
     void fn_8019DFC4(s32);
     M2C_UNK fn_801C2A04(s32);
     extern s32 lbl_8056FF68;
@@ -11918,7 +11917,7 @@ p=lbl_8056FF90;
 for(i=0;i<4;i+=2) { if(p[i]) p[i]=0; }
 lbl_8056FF90=NULL;
 }
-#pragma pop
+#pragma opt_strength_reduction off
 s32 fn_8019DBA8(s32 arg0) {
  M2C_UNK fn_8000ECA8(const char*,...);
  M2C_UNK fn_8000ED4C(char*,...);
@@ -11933,6 +11932,7 @@ s32 fn_8019DBA8(s32 arg0) {
  extern s32 lbl_8056FF98,lbl_8056FF9C,lbl_8056FFA0;
  extern u32 lbl_8056FFA4,lbl_8056FFA8,lbl_8056FFAC;
  u8 *entry;
+ const char *str;
  s32 *buf; u32 used; u32 off; u32 limit; void *p;
  if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,4)=arg0;
  entry=lbl_80405FB0+(arg0<<5);
@@ -11961,7 +11961,7 @@ s32 fn_8019DBA8(s32 arg0) {
  used+=((u32)buf[3]+0x3F)&~0x3F;
  if(used>limit) { fn_8000ED4C((char*)lbl_803C2668+0x9D); goto fail; }
  if(fn_8000F1B8()!=0) {
-  const char *str=lbl_803C2668;
+  str=lbl_803C2668;
   fn_8000ECA8(str+0xCE);
   fn_8000ECA8(str+0xF3,lbl_8056FFAC);
   fn_8000ECA8(str+0x101,used-lbl_8056FFA4);
@@ -11992,7 +11992,7 @@ s32 fn_8019DBA8(s32 arg0) {
 fail:
  return 0;
 }
-
+#pragma opt_strength_reduction reset
 #pragma global_optimizer on
 #pragma cplusplus on
 extern "C" void fn_8019DEB4(void) {
@@ -17800,7 +17800,7 @@ void *fn_801A8EBC(void *arg0) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
     void *player;
-    s32 enabled;
+    void *enabled;
     s32 type;
     u32 group;
     s32 st;
@@ -17808,35 +17808,34 @@ void *fn_801A8EBC(void *arg0) {
     void *found;
     void *tbl;
     u32 rate;
-    void *self = arg0;
 
     player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
-    type = M2C_FIELD(self, s32 *, 0x94);
-    enabled = M2C_FIELD((void *)lbl_8056FF68, s32 *, 0);
-    group = M2C_FIELD(self, u32 *, 0x454);
-    if (player == self) return NULL;
+    type = M2C_FIELD(arg0, s32 *, 0x94);
+    enabled = M2C_FIELD((void *)lbl_8056FF68, void **, 0);
+    group = M2C_FIELD(arg0, u32 *, 0x454);
+    if (player == arg0) return NULL;
     if (fn_801A9228(8) != 0) return NULL;
-    st = fn_8019F8C0((char *)self + 0x34);
+    st = fn_8019F8C0((char *)arg0 + 0x34);
     if (enabled == 0) return NULL;
     if (st == 5 && type == 4) return NULL;
     if (type == 7) return NULL;
-    if (!isUnset(M2C_FIELD(self, s32 *, 0x94)) && type != 0x69) return NULL;
-    if (M2C_FIELD(self, u32 *, 0xA4) & 0x01000000) return NULL;
+    if (!isUnset(M2C_FIELD(arg0, s32 *, 0x94)) && type != 0x69) return NULL;
+    if (M2C_FIELD(arg0, u32 *, 0xA4) & 0x01000000) return NULL;
     if (!(M2C_FIELD(player, u32 *, 0xA4) & 0x04000000)) return NULL;
     if (group != M2C_FIELD(player, u32 *, 0x454)) return NULL;
-    flags = M2C_FIELD(self, u32 *, 0xAC);
+    flags = M2C_FIELD(arg0, u32 *, 0xAC);
     if (flags & 4) return NULL;
     if (flags & 8) return NULL;
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
-    if (Actor_CanPair(self, player) == 0) return NULL;
+    if (Actor_CanPair(arg0, player) == 0) return NULL;
     found = NULL;
     {
         u32 n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         void **list = (void **)((char *)lbl_8056FFBC + 0x228);
         u32 i;
         void *e;
-        if (isUnset(M2C_FIELD(self, s32 *, 0x94))) {
+        if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
             for (i = 0; i < n; i++, list++) {
                 e = *list;
                 if ((M2C_FIELD(e, u32 *, 0xA4) & 0x01000000) && isUnset(M2C_FIELD(e, s32 *, 0x94))
