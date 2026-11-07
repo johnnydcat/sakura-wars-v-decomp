@@ -11515,21 +11515,20 @@ s32 fn_8037BF8C(void) {
     return var_r3 != NULL;
 }
 
-s32 fn_8037BFF0(void) {
-    M2C_UNK fn_80379EB8(void *, ...);
-    extern s32 lbl_80570A80;
-    extern u8 lbl_803DA1F8[];
-
-    if (lbl_80570A80 != 0) {
-        if ((void *) lbl_80570A80 != NULL) {
-            (*(M2C_UNK (**)(s32, s32)) (M2C_FIELD((void *) lbl_80570A80, u8 **, 0x10) + 8))(lbl_80570A80, 1);
-        }
-        lbl_80570A80 = 0;
-        return 1;
-    }
-    fn_80379EB8(lbl_803DA1F8 + 0x1B);
-    return 0;
+#pragma cplusplus on
+extern "C" s32 fn_8037BFF0(void) {
+ M2C_UNK fn_80379EB8(void *, ...);
+ extern s32 lbl_80570A80;
+ extern u8 lbl_803DA1F8[];
+ if (lbl_80570A80 != 0) {
+ delete (DelObj10 *)lbl_80570A80;
+ lbl_80570A80=0;
+ return 1;
+ }
+ fn_80379EB8(lbl_803DA1F8+0x1B);
+ return 0;
 }
+#pragma cplusplus reset
 
 s32 fn_8037C058(void) {
     s32 fn_8037C320(s32);
