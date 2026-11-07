@@ -35051,6 +35051,12 @@ void fn_8005AA10(void *arg0) {
     }
 }
 
+void fn_8005AA50(void *arg0, s32 arg1) {
+    u32 flags = M2C_FIELD(arg0, u32 *, 0);
+    if ((flags & 0x40000000) || !(flags & 0x10000000)) return;
+    fn_8039E338(arg1, arg1, (s32)((char *)arg0 + 0x30));
+}
+
 M2C_UNK fn_8005AC64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
     s32 fn_8005B1CC(void *, f32);
