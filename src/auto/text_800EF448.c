@@ -1,6 +1,9 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline f32 ActorAddOffsetD63C(f32 base, f32 offset) {
+    return base + offset;
+}
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
@@ -30978,28 +30981,28 @@ M2C_FIELD(obj,s32 *,0xE8) |= 2;
 }
 }
 
-#pragma opt_propagation off
+#pragma opt_strength_reduction off
 void *fn_8012AB4C(void *arg0) {
     M2C_UNK fn_8018D934();
     extern const u8 lbl_803BE940[];
     extern u8 lbl_803FE3B8[];
-    ActorTableRec28 *tbl = (ActorTableRec28 *) lbl_803BE940;
+    ActorTableSetAB4C *tbl = (ActorTableSetAB4C *) lbl_803BE940;
 
     fn_8018D934();
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FE3B8;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE3B8 + 0x38;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, void **, 0x68) = &tbl[0].data[0];
+        M2C_FIELD(arg0, void **, 0x68) = &tbl->first[0];
         M2C_FIELD(arg0, s32 *, 0x6C) = 5;
-        M2C_FIELD(arg0, void **, 0x70) = &tbl[5].data[0];
+        M2C_FIELD(arg0, void **, 0x70) = &tbl->second[0];
         M2C_FIELD(arg0, s32 *, 0x74) = 0x35;
-        M2C_FIELD(arg0, void **, 0x78) = &tbl[0x3A].data[0];
-        M2C_FIELD(arg0, void **, 0x7C) = &tbl[0x3B].data[0];
+        M2C_FIELD(arg0, void **, 0x78) = &tbl->last[0];
+        M2C_FIELD(arg0, void **, 0x7C) = &tbl->last[1];
     }
     return arg0;
 }
-#pragma opt_propagation reset
+#pragma opt_strength_reduction reset
 
 #pragma cplusplus on
 extern "C" void fn_8012ABF0(void *arg0) {
