@@ -22565,22 +22565,24 @@ void fn_800D1F78(void *arg0) {
 
 #pragma dont_inline off
 void fn_800D1FEC(void *arg0) {
-extern Triple lbl_803ED078;
-s32 state=M2C_FIELD(arg0,s32*,0x4C);
-switch(state) {
-case 0:
-M2C_FIELD(arg0,s32*,0x4C)=state+1;
-M2C_FIELD(arg0,u32*,4)&=~0x80000000;
-M2C_FIELD(arg0,u32*,4)&=~0x10000000;
-M2C_FIELD(arg0,u32*,4)|=0x20000000;
-break;
-case 1:
-if(M2C_FIELD(arg0,u32*,4)&0x10000000) {
-M2C_FIELD(arg0,u32*,4)|=0x80000000;
-SetStateDA7B8(arg0,&lbl_803ED078);
-}
-break;
-}
+    extern Triple lbl_803ED078;
+    s32 flags;
+    s32 state = M2C_FIELD(arg0, s32 *, 0x4C);
+
+    switch (state) {
+    case 0:
+        flags = M2C_FIELD(arg0, s32 *, 4);
+        M2C_FIELD(arg0, s32 *, 0x4C) = state + 1;
+        M2C_FIELD(arg0, s32 *, 4) = flags & 0x7FFFFFFF & 0xEFFFFFFF | 0x20000000;
+        return;
+    case 1:
+        if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x10000000) {
+            M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
+            *(Triple *) ((u8 *) arg0 + 0x34) = lbl_803ED078;
+            M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        }
+        return;
+    }
 }
 #pragma global_optimizer reset
 void fn_800D2064(void *arg0) {
