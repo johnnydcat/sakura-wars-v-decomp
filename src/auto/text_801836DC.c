@@ -32968,6 +32968,10 @@ static inline void *CellAt801C8958(void *map, s32 x, s32 y) {
 extern "C" void *fn_80145C34(void *, void *);
 extern "C" s32 fn_80145D54(void *, s32, s32);
 
+extern "C" void fn_801428B4(void *,s16 *,s16 *,void *);
+extern "C" f64 fn_80223EB0(f64);
+extern "C" M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
+extern "C" M2C_UNK fn_801C8B90(void *);
 s32 fn_801C835C(void *arg0, void *arg1, s32 arg2) {
 return 0;
 }
