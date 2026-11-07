@@ -154,9 +154,9 @@ static inline s32 group_index_known_n(void *mgr, s32 id, u32 value, u32 groups) 
  void *manager=mgr;
  u32 n;
  e=group_find_n_w(0,manager,id,groups);
- n=e?e->count:0;
+ if(e) n=e->count; else n=0;
  e=group_find_n_w(0,manager,id,groups);
- list=e?e->list:NULL;
+ if(e) list=e->list; else list=NULL;
  for(i=0;i<n;list++,i++) { if(value==*list) return i; }
  return -1;
 }
