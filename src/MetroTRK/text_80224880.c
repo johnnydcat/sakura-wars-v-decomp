@@ -292,9 +292,10 @@ static inline s32 TRKEnableTrace(void) {
 }
 static inline void TRKStepDecrement(void) {
     extern u8 lbl_8044DF58[24];
+    s32 *s = (s32 *)(u32)lbl_8044DF58;
 
-    if (M2C_FIELD(lbl_8044DF58, s32 *, 4) == 0) {
-        M2C_FIELD(lbl_8044DF58, s32 *, 8)--;
+    if (s[1] == 0) {
+        s[2]--;
     }
 }
 static inline void TRKDoStep(void) {
