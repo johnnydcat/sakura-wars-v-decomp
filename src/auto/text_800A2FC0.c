@@ -28755,8 +28755,8 @@ void fn_800DF6A4(void *arg0) {
  switch(M2C_FIELD(arg0,s32 *,0x34)) {
  case 0:
  if(!(M2C_FIELD(arg0,u32 *,4)&0x10000000)) return;
+ M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD((short)arg0,u32 *,4)|0x80000000)&~0x30000000;
  M2C_FIELD(arg0,s32 *,0x34)=1;
- M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)|0x80000000)&~0x30000000;
  M2C_FIELD(arg0,s32 *,0x38)=0;
  case 1:
  if(++M2C_FIELD(arg0,s32 *,0x38)<10) break;
@@ -34398,6 +34398,10 @@ M2C_FIELD(arg0,s32*,0x34)++;
 #pragma global_optimizer reset
 
 #pragma cplusplus reset
+
+s32 fn_800ECD8C(void *arg0, s32 arg1) {
+return 0;
+}
 
 #pragma use_lmw_stmw off
 s32 fn_800ECFC8(void *arg0, s32 *p) {
