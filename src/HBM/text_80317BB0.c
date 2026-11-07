@@ -1522,17 +1522,7 @@ s32 fn_803193D0(void *arg0) {
 }
 #pragma push
 #pragma inline_depth(4)
-s32 fn_803194F0(void *arg0) {
-    void *p = M2C_FIELD(arg0, void **, 0x2C);
-
-    if (!fn_803194D0(p)) {
-        return 0;
-    }
-    if (fn_803194E0(p) == 0) {
-        return 1;
-    }
-    return fn_803193D0((void *) fn_803194E0(p));
-}
+s32 fn_803194F0(void *arg0) { void *p=M2C_FIELD(arg0,void **,0x2C); int i; for(i=0;i<5;i++) { if(!fn_803194D0(p)) return 0; p=(void *)fn_803194E0(p); if(!p) return 1; } return fn_803193D0(p); }
 #pragma pop
 void fn_803195D0(void) {
 
