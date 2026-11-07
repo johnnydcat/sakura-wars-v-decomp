@@ -7179,8 +7179,8 @@ void ICInvalidateRange(void *,u32);
 void OSDefaultExceptionHandler(void);
 extern void **OSExceptionTable_805706C8;
 u8 *vector=__OSEVStart;
-u32 *number=__OSEVSetNumber;
-u32 saved=*(u32 *)(void *)number;
+u32 *number;
+u32 saved=*(number=__OSEVSetNumber);
 char *messages=OSMessages_804279A0;
 u32 *numbers;
 u32 size=__OSEVEnd-vector;
@@ -7993,25 +7993,27 @@ void OSClearContext(void *arg0) {
 void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
- u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; void *old; char (*messages)[440]=&lbl_80428110;
- OSReport(*messages,arg0);
- for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(*messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
- OSReport(*messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
- OSReport(*messages+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
- OSReport(*messages+0xD8);
- for(p=(u32 *)arg0,i=0;i<4;i++,p++) OSReport(*messages+0xEC,i,*(u32 *)((u8 *)p+0x1A4),i+4,*(u32 *)((u8 *)p+0x1B4));
+ u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; void *old; char *messages=lbl_80428110;
+#pragma peephole off
+ OSReport(messages,arg0);
+ for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
+ OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
+ OSReport(messages+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
+ OSReport(messages+0xD8);
+ for(p=(u32 *)arg0,i=0;i<4;i++,p++) OSReport(messages+0xEC,i,*(u32 *)((u8 *)p+0x1A4),i+4,*(u32 *)((u8 *)p+0x1B4));
  if(M2C_FIELD(arg0,u16 *,0x1A2)&1) {
  enabled=OSDisableInterrupts(); old=*(void **)0x800000D4;
  OSClearContext(context);
- OSSetCurrentContext(context); OSReport(*messages+0x110);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(*messages+0x124,i,fn_802158B4(*(f64 *)((u8 *)p+0x90)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x98))); }
- OSReport(*messages+0x140);
- for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(*messages+0x154,i,fn_802158B4(*(f64 *)((u8 *)p+0x1C8)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x1D0))); }
+ OSSetCurrentContext(context); OSReport(messages+0x110);
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x124,i,fn_802158B4(*(f64 *)((u8 *)p+0x90)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x98))); }
+ OSReport(messages+0x140);
+ for(p=(u32 *)arg0,i=0;i<32;i+=2,p+=4) { OSReport(messages+0x154,i,fn_802158B4(*(f64 *)((u8 *)p+0x1C8)),i+1,fn_802158B4(*(f64 *)((u8 *)p+0x1D0))); }
  OSClearContext(context);
  OSSetCurrentContext(old); OSRestoreInterrupts(enabled);
  }
- OSReport(*messages+0x174);
- for(frame=M2C_FIELD(arg0,void **,4),i=0;frame && frame!=(void *)-1 && i++<16;frame=*(void **)frame) OSReport(*messages+0x19C,frame,*(u32 *)frame,M2C_FIELD(frame,u32 *,4));
+ OSReport(messages+0x174);
+ for(frame=M2C_FIELD(arg0,void **,4),i=0;frame && frame!=(void *)-1 && i++<16;frame=*(void **)frame) OSReport(messages+0x19C,frame,*(u32 *)frame,M2C_FIELD(frame,u32 *,4));
+#pragma peephole reset
 }
 
 #pragma peephole reset
@@ -12789,6 +12791,7 @@ void fn_80357DC0(u32 arg0) {
  }
 }
 #pragma opt_propagation reset
+#pragma global_optimizer off
 s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     M2C_UNK memcpy(void *, void *, s32);
     void *memmove(void *, const void *, u32);
