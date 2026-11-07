@@ -5743,7 +5743,7 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
     const u8 *info = arg3;
     u16 buf[3];
     u16 state;
- u16 a,b;
+ u16 b,a;
     s32 flag = 0;
     u32 i;
 
@@ -7831,8 +7831,8 @@ pp=p->data;
 p->len=0x19;p->offset=0;
 *pp++=(u8)0x040B;*pp++=(u8)(0x040B>>8);
 *pp++=0x16;
-for(i=0;i<6;i++)*pp++=address[5-i];
-for(i=0;i<16;i++)*pp++=key[15-i];
+{s32 ijk;for(ijk=0;ijk<6;ijk++)*pp++=address[5-ijk];}
+{s32 ijk;for(ijk=0;ijk<16;ijk++)*pp++=key[15-ijk];}
 fn_802E96E8(p);return 1;
 }
 #pragma scheduling reset
@@ -12410,6 +12410,7 @@ s32 fn_802F83CC(void *arg0) {
 #pragma push
 #pragma global_optimizer on
 #pragma push
+#pragma optimization_level 3
 #pragma scheduling 7400
 void fn_802F84C4(void *arg0,s32 arg1) {
  extern u8 lbl_804DC788[];extern char lbl_8041EEE4[],lbl_8041EF10[];
