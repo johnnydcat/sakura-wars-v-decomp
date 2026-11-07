@@ -1959,7 +1959,7 @@ s32 fn_80227104(void) {
     return 0;
 }
 
-#pragma auto_inline off
+#pragma dont_inline on
 s32 fn_80227170(void) {
     M2C_UNK fn_8022502C(s32 *, M2C_UNK, M2C_UNK);
     extern s32 lbl_805700D0;
@@ -1976,7 +1976,7 @@ s32 fn_80227170(void) {
     fn_8022540C();
     return 0;
 }
-#pragma auto_inline reset
+#pragma dont_inline reset
 
 s32 fn_802271DC(void *arg0) {
  extern s32 lbl_805700D0;
