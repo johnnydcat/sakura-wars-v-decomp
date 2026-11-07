@@ -21,14 +21,17 @@ static Vec3i lbl_803E9338 = { 1, 1, 1 };
 static Vec3i lbl_803E9344 = { 1, 1, 1 };
 static Vec3i lbl_803E9350 = { 1, 1, 1 };
 
+static inline void CopyVec3_80083BC4(Vec3i *dst, const Vec3i *src) {
+    *(s32 *)&dst->y = *(const s32 *)&src->y;
+    *(s32 *)&dst->x = *(const s32 *)&src->x;
+    *(s32 *)&dst->z = *(const s32 *)&src->z;
+}
+
 void fn_80083BC4(void) {
     extern const Vec3i lbl_803C9750;
-    Vec3i a = lbl_803E9338;
-    Vec3i b = lbl_803E9344;
-    Vec3i c = lbl_803E9350;
-    Vec3i d = lbl_803C9750;
-    lbl_803E9250.entries[0].v = a;
-    lbl_803E9250.entries[1].v = b;
-    lbl_803E9250.entries[2].v = c;
-    lbl_803E9250.entries[3].v = d;
+    Table80083BC4 *t = &lbl_803E9250;
+    t->entries[0].v = lbl_803E9338;
+    t->entries[1].v = lbl_803E9344;
+    t->entries[2].v = lbl_803E9350;
+    t->entries[3].v = lbl_803C9750;
 }
