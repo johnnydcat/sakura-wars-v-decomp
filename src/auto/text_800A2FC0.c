@@ -225,6 +225,7 @@ M2C_UNK fn_8000FCF8();
 M2C_UNK fn_8000FC40();
 #pragma push
 #pragma dont_inline off
+static inline void ClearChunkFlag_ABB80(u16 v, u8 *p) { s32 x = (u16)((v >> 8) | (v << 8)); x &= ~0x400; M2C_FIELD(p,u16*,12) = (x >> 8) | (x << 8); }
 static inline u16 Swap16_ABB80(u16 x) { return (x >> 8) | (x << 8); }
 static inline u32 Swap32_B071C(u32 x) { return (x >> 24) | ((x >> 8) & 0xFF00) | ((x << 24) | ((x << 8) & 0xFF0000)); }
 static inline s32 GetRes3C_E3108(void *o) { return (M2C_FIELD(o, u32 *, 4) & 0x20000000) ? M2C_FIELD(o, s32 *, 0x3C) : 0; }
@@ -5096,10 +5097,7 @@ extern "C" void fn_800ABB80(void *arg0) {
         fn_80379A38(hdr, (s32) (p + Swap32_B071C(nextOffset)));
         fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x50), Swap32_B071C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), u32 *, 8)));
         flags = M2C_FIELD(arg0, u8 **, 0x54);
-        v = M2C_FIELD(flags, u16 *, 0xC);
-        swapped = (u16) ((v >> 8) | (v << 8));
-        swapped &= ~0x400;
-        M2C_FIELD(flags, u16 *, 0xC) = (swapped >> 8) | (swapped << 8);
+        M2C_FIELD(flags, u16 *, 0xC) = Swap16_ABB80(Swap16_ABB80(M2C_FIELD(flags, u16 *, 0xC)) & ~0x400);
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u32 *, 4) = Swap32_B071C(hdr[0]);
         M2C_FIELD(arg0, s32 *, 0x38)++;
     case 11:
