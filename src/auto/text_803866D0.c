@@ -11056,14 +11056,15 @@ void fn_8039D224(s32 arg0,s32 arg1,s32 arg2) {
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_8039D260(s32 arg0, s32 arg1, s32 arg2) {
-extern s32 lbl_8056E020[];
-lbl_8056E020[26] = arg0 != 0;
-lbl_8056E020[27] = arg1 != 0;
-lbl_8056E020[28] = arg2 != 0;
+    extern s32 lbl_8056E020[];
+
+    lbl_8056E020[26] = arg0 != 0;
+    lbl_8056E020[27] = arg1 != 0;
+    lbl_8056E020[28] = arg2 != 0;
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 
 void fn_8039D29C(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
@@ -15213,11 +15214,16 @@ void fn_803A5854(void *arg0) {
 
 #pragma opt_common_subs off
 f32 fn_803A58AC(s32 arg0) {
+    extern s32 lbl_80570C2C;
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
     f32 var_f1;
 
-    var_f1 = (f32) arg0 / lbl_80575C30;
+    if (lbl_80570C2C != 0) {
+        var_f1 = (f32) arg0 / lbl_80575C30;
+    } else {
+        var_f1 = (f32) arg0 / lbl_80575C30;
+    }
     if (var_f1 > lbl_80575C34) {
         var_f1 = (f32) arg0 / lbl_80575C30;
     }
@@ -18827,25 +18833,22 @@ static inline s32 VReader_readCurrent(VReader *reader) {
     return reader->read(data + reader->unk8);
 }
 
+#pragma peephole off
 extern "C" s32 fn_803AD0C0(void *arg0) {
-    extern u8 *lbl_8056FC10;
-    VReader *reader = (VReader *) arg0;
-    void *node;
-    u8 *data;
-
-    node = reader->unk4;
-    if (node == NULL) {
-        return 0;
-    }
-    reader->unk8 = 0;
-    node = M2C_FIELD(node, void **, 0);
-    if (node != NULL) {
-        data = (u8 *) node + 0xC;
-    } else {
-        data = lbl_8056FC10;
-    }
-    return reader->read(data + reader->unk8);
+extern u8 *lbl_8056FC10;
+VReader *reader=(VReader *)arg0;
+void *node=reader->unk4;
+u8 *data;
+if(node==NULL) return 0;
+else {
+reader->unk8=0;
+node=M2C_FIELD(node,void **,0);
+if(node!=NULL) data=(u8 *)node+0xC;
+else data=lbl_8056FC10;
+return reader->read(data+reader->unk8);
 }
+}
+#pragma peephole reset
 #pragma cplusplus reset
 void fn_803AD10C(void) {
 
@@ -19560,21 +19563,18 @@ return self;
 
 #pragma push
 #pragma global_optimizer off
-s32 fn_803AE2F0(s32 arg0, s32 arg1, u8 *arg2) {
-    s32 fn_803AE6B4(s32, s32, u8 *);
-    s32 fn_803AE7C4(s32, s32, u8 *);
-    s32 ret = 0;
-
-    switch (*(s32 *)(arg2 + 4)) {
-    case 0:
-        ret = fn_803AE6B4(arg0, arg1, arg2 + 8);
-        break;
-    case 1:
-    case 2:
-        ret = fn_803AE7C4(arg0, arg1, arg2);
-        break;
-    }
-    return ret;
+s32 fn_803AE2F0(s32 arg0,s32 arg1,u8 *arg2) {
+ s32 fn_803AE6B4(s32,s32,u8*);
+ s32 fn_803AE7C4(s32,s32,u8*);
+ s32 t;
+ s32 ret;
+ t=*(s32*)(arg2+4);
+ ret=0;
+ if (!(t<1 || 2<t)) goto other;
+ if(t==0) ret=fn_803AE6B4(arg0,arg1,arg2+8);
+ goto end;
+ other: ret=fn_803AE7C4(arg0,arg1,arg2);
+ end: return ret;
 }
 #pragma pop
 s32 fn_803AE348(StringBucketTable *arg0, u8 *arg1) {
