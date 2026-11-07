@@ -1,11 +1,5 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
-typedef struct MenuStateDD498 { u64 function; s32 argument; } MenuStateDD498;
-static inline void CopyMenuStateDD498(void *dst, const MenuStateDD498 *src) {
- M2C_FIELD(dst,u64*,0x34)=src->function;
- M2C_FIELD(dst,s32*,0x3C)=src->argument;
- M2C_FIELD(dst,s32*,0x4C)=0;
-}
 typedef struct MenuItemE26B0 { s32 id, copy, status, type; } MenuItemE26B0;
 typedef struct MenuStateE26B0 { u8 pad[0x94]; MenuItemE26B0 items[72]; s32 count; s32 enabled[8]; void *child, *window; } MenuStateE26B0;
 
