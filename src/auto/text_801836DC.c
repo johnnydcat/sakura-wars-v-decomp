@@ -7532,6 +7532,11 @@ void fn_80192A78(void *arg0) {
     }
 }
 
+void fn_80192B84(void *arg0) {
+ fn_801BE33C(arg0);
+ if (arg0) return;
+}
+
 void fn_80192BB0(s32 arg0) {
     M2C_UNK fn_8011D900(s32);
     fn_8011D900(arg0 - 0x34);
@@ -14433,14 +14438,14 @@ s32 fn_801A1760(void *arg0, s32 arg1) {
     return 0;
 }
 
-#pragma global_optimizer on
+#pragma peephole on
 s32 fn_801A1818(s32 arg0,s32 arg1,s32 arg2,s32 arg3,f32 farg0) {
 M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
 extern void *lbl_8056FF88;
 if ((lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x9C):NULL)==NULL) return -1;
 return fn_801A0C20(M2C_FIELD(lbl_8056FF88 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88,void**,0x9C):NULL,s32*,0x48),arg0,arg1,arg2,arg3,farg0);
 }
-#pragma global_optimizer reset
+#pragma peephole reset
 
 void fn_801A187C(void) {
 
