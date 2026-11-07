@@ -8193,6 +8193,18 @@ s32 fn_8034C4E0(void *arg0) {
 }
 #pragma use_lmw_stmw reset
 
+#pragma dont_inline on
+void OSLoadContext(void *context) {
+    s32 OSDisableInterrupts(void);
+    u32 pc = M2C_FIELD(context,u32 *,0x198);
+    u16 state;
+    if (pc > (u32)OSDisableInterrupts && pc < (u32)OSDisableInterrupts + 12)
+        M2C_FIELD(context,u32 *,0x198) = (u32)OSDisableInterrupts;
+    state = M2C_FIELD(context,u16 *,0x1A2);
+    if (state & 2) M2C_FIELD(context,u16 *,0x1A2) = state & ~2;
+}
+#pragma dont_inline reset
+
 void *OSGetStackPointer(void) {
     register void *sp;
     sp = (void *)__getreg(1);
@@ -13369,16 +13381,16 @@ M2C_UNK fn_803581E0(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     u8 buf[0x20];
     u8 *base;
     s32 found;
-    u32 level;
+    s32 level;
     s32 result;
     u16 offset;
-    u32 tbl;
+    u16 *table;
 
     found = 0;
     level = OSDisableInterrupts();
-    if ((u32) arg0 != 0U) {
+    if ((u8 *)arg0 != (u8 *)NULL) {
         base = ConfBuf_804EF2E0;
-        if (((u32) arg2 < lbl_80570814) && ((tbl = ItemIDOffsetTblOffset_80570818) != 0) && ((offset = *(u16 *)(&base[tbl] + (-arg2 << 1))) != 0)) {
+        if (((u32) arg2 < lbl_80570814) && (ItemIDOffsetTblOffset_80570818 != 0) && ((table = (u16 *)(base + ItemIDOffsetTblOffset_80570818), offset = table[-arg2]) != 0)) {
             result = fn_80357C40(base + M2C_FIELD(base, u16 *, offset), buf);
         } else {
             result = 0;
@@ -13473,11 +13485,6 @@ OSRestoreInterrupts(level);
 return found;
 }
 #pragma pop
-
-static inline u16 SCGetItemOffset(u8 *base, u32 tableOffset, s32 item) {
-    u16 *table = (u16 *)(base + tableOffset);
-    return table[-item];
-}
 
 s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
     M2C_UNK OSDisableInterrupts(void);
