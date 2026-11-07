@@ -4553,7 +4553,7 @@ s32 fn_8030A4D0(void) {
     return 1;
 }
 
-#pragma optimization_level 3
+#pragma optimization_level 4
 s32 DVDLowInit(void) {
     s32 IPCCltInit();
     u32 IPCGetBufferLo(void);
@@ -4619,7 +4619,7 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
-            s32 i; DVDAsyncRequest *request=lbl_804E6160;
+            DVDAsyncRequest *request=lbl_804E6160; s32 i;
             for(i=0;i<4;request++){
                 request->callback=0;
                 request->active=0;
@@ -6156,23 +6156,6 @@ s32 EXIDma(s32 chan, void *buf, s32 len, s32 type, s32 callback) {
     return 1;
 }
 
-static inline void EXICompleteTransfer(s32 chan, u8 *exi) {
-    s32 i;
-    u32 data;
-    u8 *dst;
-    s32 len;
-    if (M2C_FIELD(exi, volatile u32 *, 0xC) & 3) {
-        if (M2C_FIELD(exi, volatile u32 *, 0xC) & 2) {
-            len = M2C_FIELD(exi, s32 *, 0x10);
-            if (len) {
-                dst = M2C_FIELD(exi, u8 **, 0x14);
-                data = __EXIRegsTC[chan * 5 + 0x1A04];
-                for (i = 0; i < len; i++) *dst++ = data >> ((3 - i) * 8);
-            }
-        }
-        M2C_FIELD(exi, volatile u32 *, 0xC) &= ~3;
-    }
-}
 #pragma push
 #pragma scheduling off
 s32 EXISync(s32 channel) {
@@ -6181,7 +6164,7 @@ s32 EXISync(s32 channel) {
  s32 OSGetConsoleType(void);
  M2C_UNK OSRestoreInterrupts(s32);
  u32 fn_8034AC30(void);
- u8 *ecb=Ecb_804E6320+(channel<<6);
+ u8 *ecb=&Ecb_804E6320[channel*64];
  s32 result=0;
  s32 enabled;
  while(M2C_FIELD(ecb,volatile u32*,0xC)&4) {
@@ -9089,7 +9072,7 @@ void __GXPEInit(void) {
 
 
 #pragma push
-#pragma dont_inline off
+#pragma opt_common_subs off
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
  u8 *gx=__GXData;
@@ -9114,12 +9097,11 @@ if(mask&512) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4107; *
 if(mask&1024) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4108; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,176);}
 if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; *(volatile u32*)0xCC008000=M2C_FIELD(gx,u32*,180);}
 }
- {u32 reg; u8 *p; u32 mask; mask=dirty&0x100F000;
+ {u32 mask; u32 reg; u8 *p; mask=dirty&0x100F000;
  if(mask) {
  reg=0x100E;
  if(mask&0x1000000) {
- u32 value;
- value=M2C_FIELD(gx,u32*,0x254);
+ u32 value=M2C_FIELD(gx,u32*,0x254);
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x1009; *(volatile u32*)0xCC008000=(value>>4)&7;
  }
  p=gx;
@@ -9129,12 +9111,11 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
  mask>>=1; p+=4;reg++;
  }
  }}
- {u32 reg; u8 *p; u32 mask; mask=dirty&0x2FF0000;
+ {u32 mask; u32 reg; u8 *p; mask=dirty&0x2FF0000;
  if(mask) {
  reg=0x1040;
  if(mask&0x2000000) {
- u32 value;
- value=M2C_FIELD(gx,u32*,0x254);
+ u32 value=M2C_FIELD(gx,u32*,0x254);
  *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x103F; *(volatile u32*)0xCC008000=value&15;
  }
  p=gx;mask=(mask>>16)&255;
@@ -11022,9 +11003,9 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
     b=__rlwimi(b,type,21,8,10);
     b=__rlwimi(b,0xF1,24,0,7);
     c=__rlwimi(0,color,24,8,31);
-    c=__rlwimi(c,0xF2,24,0,7);
     *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=a;
     *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=b;
+    c=__rlwimi(c,0xF2,24,0,7);
     gx=__GXData;
     *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=c;
     M2C_FIELD(gx,u16*,2)=0;
