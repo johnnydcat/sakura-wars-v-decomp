@@ -28975,6 +28975,19 @@ void fn_8004A8CC(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
+void fn_8004A90C(void *arg0, f32 farg0) {
+    extern f32 lbl_80571424;
+    void fn_8004A9E8(void *);
+    void fn_8004AF60(s32 *);
+    u32 raw;
+    if (M2C_FIELD(arg0, u32 *, 0) & 1) {
+        raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x40);
+        if ((s32)((raw << 24) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | (raw >> 24)) == 3 && lbl_80571424 != farg0) fn_8004A9E8(arg0);
+        fn_8004AF60((s32 *)arg0);
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 1;
+}
+
 void fn_8004A988(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
