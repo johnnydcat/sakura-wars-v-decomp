@@ -5,7 +5,7 @@ static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((cons
 typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC, unk4E0; f32 value; } ActorTailAC8C0;
 
 #include "ActorSpawnVt.h"
-typedef M2C_UNK Fn8018609CRet;
+typedef void Fn8018609CRet;
 Fn8018609CRet fn_8018609C(s32);
 s32 fn_801CD344(s32, s32);
 void *fn_801CC8E8(void *, void *, const char *, s32);
@@ -17011,7 +17011,6 @@ s32 fn_801A6F24(void) {
 }
 
 void fn_801A6F84(void *arg0) {
-#pragma opt_common_subs off
 M2C_UNK fn_8001A7F8(void*,f32);
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
 M2C_UNK fn_8039E270(void*,s32);
@@ -17073,7 +17072,6 @@ fn_8039E3D0((s32)m,(s32)mat,&scale3);
 fn_8039E270((u8*)M2C_FIELD(arg0,void**,0x5c)+0x10,(s32)m);
 alpha=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0x0ed00000)==0x0ed00000)?lbl_805735AC:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 fn_8001A7F8(M2C_FIELD(arg0,void**,0x5c),alpha);
-#pragma opt_common_subs reset
 }
 
 void fn_801A7298(void *arg0) {
