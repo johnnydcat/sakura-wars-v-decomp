@@ -16422,6 +16422,347 @@ L_8024A2A8:
     blr
 }
 
+extern f32 lbl_8046D900[];
+void _savegpr_14(void);
+void _restgpr_14(void);
+asm void fn_8024A2D8(s32 arg0, s32 arg1, s32* arg2) {
+    nofralloc
+    stwu r1, -0x80(r1)
+    mflr r0
+    stw r0, 0x84(r1)
+    addi r11, r1, 0x70
+    stfd f31, 0x70(r1)
+    psq_st f31, 0x78(r1), 0, 0
+    bl _savegpr_14
+    lwz r5, 0x0(r5)
+    addi r0, r5, 0x1000
+    addi r6, r5, 0x2000
+    mfspr r8, 916
+    li r9, 0x4
+    lis r7, lbl_8046D900@ha
+    oris r9, r9, 0x4
+    stw r8, lbl_8046D900@l(r7)
+    mtspr 916, r9
+    lwz r12, 0x8(r4)
+    lwz r11, 0x10(r4)
+    li r10, 0x10
+    lwz r7, 0x10(r3)
+    li r21, 0x0
+    subf r11, r12, r11
+    lwz r15, 0x8(r3)
+    mullw r10, r11, r10
+    slwi r8, r7, 2
+    lwz r23, 0x4(r4)
+    srawi r14, r15, 2
+    lwz r11, 0xc(r4)
+    subf r8, r7, r8
+    addze r4, r14
+    stw r4, 0xc(r1)
+    subf r4, r15, r7
+    lwz r9, 0x20(r3)
+    add r4, r8, r4
+    clrrwi r8, r7, 2
+    srawi r11, r11, 2
+    lwz r20, 0x4(r3)
+    lwz r16, 0x14(r3)
+    addi r22, r23, 0x20
+    lwz r15, 0x24(r3)
+    addze r3, r11
+    stw r3, 0x8(r1)
+    clrrwi r3, r9, 1
+    extlwi r7, r7, 29, 1
+    li r14, 0x0
+    stw r3, 0x10(r1)
+    clrrwi r3, r4, 2
+    stw r3, 0x14(r1)
+    extlwi r3, r9, 30, 1
+    stw r3, 0x18(r1)
+    clrrwi r3, r10, 2
+    stw r3, 0x1c(r1)
+    b L_8024A7C8
+L_8024A3AC:
+    lwz r3, 0x10(r1)
+    mr r19, r16
+    lwz r9, 0xc(r1)
+    mr r18, r15
+    add r4, r3, r15
+    add r3, r3, r16
+    mtctr r9
+    cmpwi r9, 0x0
+    ble L_8024A7A4
+L_8024A3D0:
+    lwz r25, 0x0(r20)
+    lhz r9, 0x0(r18)
+    lhz r17, 0x0(r19)
+    dcbz r23, r21
+    dcbz r22, r21
+    rlwinm r28, r25, 20, 20, 27
+    rlwinm r30, r25, 28, 20, 27
+    rlwinm r11, r9, 28, 20, 27
+    add r26, r6, r11
+    rlwinm r24, r25, 12, 20, 27
+    clrlslwi r10, r25, 24, 4
+    add r25, r5, r24
+    add r29, r5, r28
+    clrlslwi r9, r9, 24, 4
+    add r12, r6, r9
+    rlwinm r11, r17, 28, 20, 27
+    add r27, r0, r11
+    clrlslwi r9, r17, 24, 4
+    add r11, r0, r9
+    add r31, r5, r30
+    lfs f0, 0x4(r25)
+    add r9, r5, r10
+    lfs f3, 0x4(r29)
+    lfs f7, 0x8(r26)
+    ps_merge11 f1, f0, f3
+    lfs f8, 0x8(r27)
+    lfs f6, 0x4(r26)
+    ps_add f7, f7, f8
+    lfs f5, 0xc(r27)
+    lfs f4, 0x4(r31)
+    lfs f0, 0x4(r9)
+    ps_add f6, f1, f6
+    lfsx f11, r5, r24
+    ps_merge11 f2, f4, f0
+    lfs f3, 0x4(r12)
+    lfs f0, 0xc(r11)
+    ps_add f5, f1, f5
+    lfs f9, 0x8(r12)
+    ps_add f7, f1, f7
+    lfs f10, 0x8(r11)
+    ps_add f3, f2, f3
+    ps_add f0, f2, f0
+    lfsx f12, r5, r28
+    ps_add f9, f9, f10
+    lfsx f13, r5, r30
+    ps_merge10 f8, f11, f6
+    ps_merge00 f10, f7, f5
+    ps_add f4, f2, f9
+    lfsx f31, r5, r10
+    ps_merge10 f11, f13, f3
+    ps_merge11 f6, f12, f6
+    ps_merge00 f9, f4, f0
+    ps_merge11 f3, f31, f3
+    ps_merge11 f5, f7, f5
+    ps_merge11 f0, f4, f0
+    psq_st f8, 0x0(r23), 0, 4
+    psq_st f6, 0x2(r23), 0, 4
+    psq_st f11, 0x4(r23), 0, 4
+    psq_st f3, 0x6(r23), 0, 4
+    psq_st f10, 0x0(r22), 0, 4
+    psq_st f5, 0x2(r22), 0, 4
+    psq_st f9, 0x4(r22), 0, 4
+    psq_st f0, 0x6(r22), 0, 4
+    extrwi r24, r17, 8, 16
+    lwzx r25, r20, r8
+    lfs f6, 0x4(r26)
+    rlwinm r10, r25, 12, 20, 27
+    lfs f5, 0xc(r27)
+    add r9, r5, r10
+    lfsx f11, r5, r10
+    lfs f0, 0x4(r9)
+    extrwi r9, r25, 8, 8
+    lfs f7, 0x8(r26)
+    slwi r27, r9, 4
+    rlwinm r26, r25, 28, 20, 27
+    add r9, r5, r27
+    clrlslwi r10, r25, 24, 4
+    lfs f3, 0x4(r9)
+    slwi r17, r24, 4
+    add r24, r0, r17
+    add r9, r5, r10
+    ps_merge11 f1, f0, f3
+    add r17, r5, r26
+    lfs f8, 0x8(r24)
+    lfs f4, 0x4(r17)
+    lfs f0, 0x4(r9)
+    ps_add f7, f7, f8
+    ps_add f6, f1, f6
+    lfs f9, 0x8(r12)
+    lfs f10, 0x8(r11)
+    ps_merge11 f2, f4, f0
+    lfs f3, 0x4(r12)
+    ps_add f9, f9, f10
+    lfs f0, 0xc(r11)
+    ps_add f3, f2, f3
+    ps_add f7, f1, f7
+    lfsx f12, r5, r27
+    ps_add f5, f1, f5
+    ps_merge10 f8, f11, f6
+    lfsx f13, r5, r26
+    ps_add f4, f2, f9
+    ps_add f0, f2, f0
+    lfsx f31, r5, r10
+    ps_merge10 f11, f13, f3
+    ps_merge00 f10, f7, f5
+    ps_merge00 f9, f4, f0
+    ps_merge11 f6, f12, f6
+    ps_merge11 f3, f31, f3
+    ps_merge11 f5, f7, f5
+    ps_merge11 f0, f4, f0
+    psq_st f8, 0x8(r23), 0, 4
+    psq_st f6, 0xa(r23), 0, 4
+    psq_st f11, 0xc(r23), 0, 4
+    psq_st f3, 0xe(r23), 0, 4
+    psq_st f10, 0x8(r22), 0, 4
+    psq_st f5, 0xa(r22), 0, 4
+    psq_st f9, 0xc(r22), 0, 4
+    psq_st f0, 0xe(r22), 0, 4
+    lwzux r25, r20, r7
+    lhz r17, 0x0(r3)
+    rlwinm r24, r25, 12, 20, 27
+    rlwinm r29, r25, 20, 20, 27
+    rlwinm r27, r25, 28, 20, 27
+    lhz r9, 0x0(r4)
+    rlwinm r10, r17, 28, 20, 27
+    add r12, r5, r24
+    add r10, r0, r10
+    rlwinm r11, r9, 28, 20, 27
+    add r11, r6, r11
+    add r28, r5, r29
+    add r26, r5, r27
+    lfs f0, 0x4(r12)
+    lfsx f11, r5, r24
+    clrlwi r24, r17, 24
+    lfs f6, 0x4(r11)
+    clrlwi r12, r9, 24
+    lfs f5, 0xc(r10)
+    lfs f7, 0x8(r11)
+    lfs f8, 0x8(r10)
+    lfs f3, 0x4(r28)
+    lfsx f12, r5, r29
+    lfs f4, 0x4(r26)
+    lfsx f13, r5, r27
+    slwi r12, r12, 4
+    ps_merge11 f1, f0, f3
+    add r26, r6, r12
+    clrlslwi r25, r25, 24, 4
+    slwi r12, r24, 4
+    ps_add f7, f7, f8
+    add r24, r0, r12
+    add r12, r5, r25
+    lfs f9, 0x8(r26)
+    lfs f10, 0x8(r24)
+    ps_add f6, f1, f6
+    lfs f0, 0x4(r12)
+    ps_add f7, f1, f7
+    ps_add f9, f9, f10
+    lfs f3, 0x4(r26)
+    ps_merge11 f2, f4, f0
+    lfs f0, 0xc(r24)
+    ps_add f5, f1, f5
+    ps_merge10 f8, f11, f6
+    ps_add f3, f2, f3
+    lfsx f31, r5, r25
+    ps_merge00 f10, f7, f5
+    ps_add f4, f2, f9
+    ps_add f0, f2, f0
+    ps_merge10 f11, f13, f3
+    ps_merge11 f6, f12, f6
+    ps_merge00 f9, f4, f0
+    ps_merge11 f3, f31, f3
+    ps_merge11 f5, f7, f5
+    ps_merge11 f0, f4, f0
+    psq_st f8, 0x10(r23), 0, 4
+    psq_st f6, 0x12(r23), 0, 4
+    psq_st f11, 0x14(r23), 0, 4
+    psq_st f3, 0x16(r23), 0, 4
+    psq_st f10, 0x10(r22), 0, 4
+    psq_st f5, 0x12(r22), 0, 4
+    psq_st f9, 0x14(r22), 0, 4
+    psq_st f0, 0x16(r22), 0, 4
+    clrlslwi r9, r9, 24, 4
+    add r12, r6, r9
+    lwzx r25, r20, r8
+    clrlslwi r9, r17, 24, 4
+    add r9, r0, r9
+    lfs f7, 0x8(r11)
+    rlwinm r28, r25, 12, 20, 27
+    rlwinm r24, r25, 28, 20, 27
+    clrlslwi r30, r25, 24, 4
+    rlwinm r26, r25, 20, 20, 27
+    add r27, r5, r28
+    add r17, r5, r24
+    add r25, r5, r26
+    lfs f8, 0x8(r10)
+    lfs f0, 0x4(r27)
+    add r29, r5, r30
+    lfs f3, 0x4(r25)
+    ps_add f7, f7, f8
+    lfs f4, 0x4(r17)
+    ps_merge11 f1, f0, f3
+    lfs f0, 0x4(r29)
+    lfs f6, 0x4(r11)
+    ps_merge11 f2, f4, f0
+    lfs f5, 0xc(r10)
+    lfs f3, 0x4(r12)
+    lfs f0, 0xc(r9)
+    ps_add f6, f1, f6
+    lfsx f11, r5, r28
+    lfs f9, 0x8(r12)
+    ps_add f3, f2, f3
+    lfs f10, 0x8(r9)
+    ps_add f7, f1, f7
+    ps_add f5, f1, f5
+    lfsx f12, r5, r26
+    ps_add f9, f9, f10
+    ps_merge10 f8, f11, f6
+    lfsx f13, r5, r24
+    ps_merge00 f10, f7, f5
+    ps_add f0, f2, f0
+    lfsx f31, r5, r30
+    ps_add f4, f2, f9
+    ps_merge10 f11, f13, f3
+    ps_merge11 f6, f12, f6
+    ps_merge00 f9, f4, f0
+    ps_merge11 f3, f31, f3
+    ps_merge11 f5, f7, f5
+    ps_merge11 f0, f4, f0
+    psq_st f8, 0x18(r23), 0, 4
+    psq_st f6, 0x1a(r23), 0, 4
+    psq_st f11, 0x1c(r23), 0, 4
+    psq_st f3, 0x1e(r23), 0, 4
+    psq_st f10, 0x18(r22), 0, 4
+    psq_st f5, 0x1a(r22), 0, 4
+    psq_st f9, 0x1c(r22), 0, 4
+    psq_st f0, 0x1e(r22), 0, 4
+    addi r20, r20, 0x4
+    addi r22, r22, 0x40
+    subf r20, r7, r20
+    addi r19, r19, 0x2
+    addi r3, r3, 0x2
+    addi r18, r18, 0x2
+    addi r4, r4, 0x2
+    addi r23, r23, 0x40
+    bdnz L_8024A3D0
+L_8024A7A4:
+    lwz r3, 0x14(r1)
+    addi r14, r14, 0x1
+    add r20, r20, r3
+    lwz r3, 0x18(r1)
+    add r16, r16, r3
+    add r15, r15, r3
+    lwz r3, 0x1c(r1)
+    add r23, r23, r3
+    add r22, r22, r3
+L_8024A7C8:
+    lwz r3, 0x8(r1)
+    cmpw r14, r3
+    blt L_8024A3AC
+    lis r3, lbl_8046D900@ha
+    lwz r0, lbl_8046D900@l(r3)
+    mtspr 916, r0
+    addi r11, r1, 0x70
+    psq_l f31, 0x78(r1), 0, 0
+    lfd f31, 0x70(r1)
+    bl _restgpr_14
+    lwz r0, 0x84(r1)
+    mtlr r0
+    addi r1, r1, 0x80
+    blr
+}
+
 void fn_8024A800(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     u8 *r9;
     u8 *r10;
@@ -26012,7 +26353,7 @@ extern "C" s32 fn_80264004(void *arg0, u8 *arg1) {
 }
 
 #pragma use_lmw_stmw on
-int fn_80267624(char *p, int *q)
+extern "C" int fn_80267624(char *p, int *q)
 {
     int *blk = (int *)q[7];
     int i;

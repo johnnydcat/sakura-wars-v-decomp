@@ -32998,7 +32998,7 @@ extern "C" void fn_800E8A3C(void *arg0) {
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
 
-void fn_800E8B40(void *arg0) {
+extern "C" void fn_800E8B40(void *arg0) {
     (void) arg0;
 }
 

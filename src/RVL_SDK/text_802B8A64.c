@@ -10790,12 +10790,16 @@ void fn_802D52F0(s32 *arg0, s32 *arg1) {
     *arg1 = lbl_8056F69C;
 }
 
-s32 PPCMfmsr(void) {
-    return M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
+asm u32 PPCMfmsr(void) {
+    nofralloc
+    mfmsr r3
+    blr
 }
 
-s32 PPCMtmsr(void) {
-    return M2C_ERROR(/* unknown instruction: mtmsr $r3 */);
+asm void PPCMtmsr(u32 msr) {
+    nofralloc
+    mtmsr r3
+    blr
 }
 
 s32 PPCMfhid0(void) {

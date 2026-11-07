@@ -601,7 +601,7 @@ void fn_8029A190(void *arg0, s32 arg1, u16 *arg2, f32 farg0) {
 }
 
 #pragma cplusplus on
-void fn_8029A230(void *arg0,s32 arg1,u16 *arg2,f32 farg0) {
+extern "C" void fn_8029A230(void *arg0,s32 arg1,u16 *arg2,f32 farg0) {
 extern const u16 lbl_803D4F6C[][5];
 extern f32 lbl_80575038;
 s32 limit; f32 fval; s32 idx; u16 v0,v1,v2,v3,v4;

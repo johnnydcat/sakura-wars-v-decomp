@@ -25913,7 +25913,7 @@ extern "C" void fn_8011DE20(void *arg0) {
     fn_8018CEA4(arg0);
 }
 
-M2C_UNK fn_8011DEB4(s32 arg0) {
+extern "C" M2C_UNK fn_8011DEB4(s32 arg0) {
     return 0;
 }
 
@@ -29128,7 +29128,7 @@ extern "C" void fn_80126034(void *arg0) {
     }
 }
 
-s32 fn_80126108(s32 arg0) { return 0; }
+extern "C" s32 fn_80126108(s32 arg0) { return 0; }
 
 #pragma cplusplus reset
 void fn_80127D18(M2C_UNK arg0, Vec4 *arg1) {
@@ -41676,7 +41676,7 @@ extern "C" M2C_UNK fn_8013E878(void *arg0, s32 arg1) {
     return (M2C_UNK) arg0;
 }
 
-void fn_8013E914(void *arg0) {
+extern "C" void fn_8013E914(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF88;
