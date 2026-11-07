@@ -12,6 +12,17 @@ static inline void SetClockState14B0(void *self, s32 state, f32 elapsed) { M2C_F
 
 #pragma push
 #pragma always_inline on
+static inline void clearRecord801EC764(u8 *p) {
+    M2C_FIELD(p, s32 *, 0x48C) = -1;
+    M2C_FIELD(p, s32 *, 0x490) = 0;
+    M2C_FIELD(p, s32 *, 0x494) = 0;
+    M2C_FIELD(p, s32 *, 0x498) = 0;
+    M2C_FIELD(p, s32 *, 0x49C) = 0;
+}
+#pragma pop
+
+#pragma push
+#pragma always_inline on
 static inline void *StringData8588(void *ref) { extern void *lbl_8056FC10; return ref?(u8*)ref+12:lbl_8056FC10; }
 static inline s32 StringEquals8588(void *ref, void *str) {
  s32 fn_8021C530(void *,void *);extern void *lbl_8056FC10;
@@ -2830,17 +2841,12 @@ extern "C" s32 fn_801E5A74(SlotOwner *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
 
 #pragma cplusplus on
 extern "C" void fn_801E5DB8(SlotOwner *arg0, s32 arg1) {
-    s32 zero;
-    VChild **slot;
-
-    zero = 0;
-    arg0->recs[arg1].unk10 = zero;
-    arg0->recs[arg1].unk0 = -1;
-    slot = (VChild **) &arg0->unkA0[arg1];
-    if (*slot != NULL) {
-        (*slot)->destroy();
-        *(s32 *) slot = zero;
-    }
+s32 zero; VChild **slot; s32 invalid=-1;
+zero=0;
+arg0->recs[arg1].unk10=zero;
+arg0->recs[arg1].unk0=invalid;
+slot=(VChild **)&arg0->unkA0[arg1];
+if (*slot) { (*slot)->destroy(); *slot=0; }
 }
 #pragma cplusplus off
 
@@ -5614,12 +5620,13 @@ void fn_801EC6F0(void *arg0) {
 }
 #pragma opt_common_subs off
 M2C_UNK fn_801EC764(void *arg0, s32 arg1) {
+    typedef struct { u8 pad[0x24]; } Slot801EC764;
     s32 i;
-    u8 *slot;
+    Slot801EC764 *slot;
 
     if (arg1 < 0) {
         for (i = 0; i < 3; i++) {
-            slot = (u8 *) arg0 + i * 0x24;
+            slot = (Slot801EC764 *) arg0 + i;
             M2C_FIELD(slot, s32 *, 0x48C) = -1;
             M2C_FIELD(slot, s32 *, 0x490) = 0;
             M2C_FIELD(slot, s32 *, 0x494) = 0;
@@ -5627,7 +5634,8 @@ M2C_UNK fn_801EC764(void *arg0, s32 arg1) {
             M2C_FIELD(slot, s32 *, 0x49C) = 0;
         }
     } else {
-        slot = (u8 *) arg0 + arg1 * 0x24;
+        slot = (Slot801EC764 *) arg0;
+        slot += arg1;
         M2C_FIELD(slot, s32 *, 0x48C) = -1;
         M2C_FIELD(slot, s32 *, 0x490) = 0;
         M2C_FIELD(slot, s32 *, 0x494) = 0;
