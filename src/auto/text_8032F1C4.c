@@ -3378,6 +3378,23 @@ void *fn_80335180(void *arg0, s32 arg1) {
     return arg0;
 }
 
+void fn_803351E0(void *arg0, f32 farg0) {
+    void *obj;
+    register s32 v;
+    f32 t;
+
+    obj = (void *) fn_8032FA00(arg0);
+    if (obj != NULL) {
+#pragma cplusplus on
+        v = ((VObj80332 *) obj)->s11();
+#pragma cplusplus reset
+    } else {
+        v = 0;
+    }
+    t = (f32) v * fn_80330690(arg0);
+    M2C_FIELD(arg0, f32 *, 0x50) = farg0 - t;
+}
+
 void fn_80335310(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x50) = farg0;
 }
