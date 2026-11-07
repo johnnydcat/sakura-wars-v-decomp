@@ -7245,6 +7245,11 @@ break;
 }
 #pragma pop
 
+void fn_8019236C(void *arg0) {
+ fn_801BE33C(arg0);
+ if (arg0) return;
+}
+
 s32 fn_80192398(void *arg0) {
     return (M2C_FIELD(arg0, s32 *, 0x60) - 0xC) == 0;
 }
@@ -14423,20 +14428,14 @@ s32 fn_801A1760(void *arg0, s32 arg1) {
     return 0;
 }
 
-#pragma push
-#pragma dont_inline off
-s32 fn_801A1818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
-    M2C_UNK fn_801A0C20(s32, s32, s32, s32, s32, f32);
-    extern void *lbl_8056FF88;
-    void *p;
-
-    if ((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL) == NULL) {
-        return -1;
-    }
-    p = lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *) &lbl_8056FF88, void **, 0x9C) : NULL;
-    return fn_801A0C20(M2C_FIELD(p, s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
+#pragma global_optimizer on
+s32 fn_801A1818(s32 arg0,s32 arg1,s32 arg2,s32 arg3,f32 farg0) {
+M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
+extern void *lbl_8056FF88;
+if ((lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x9C):NULL)==NULL) return -1;
+return fn_801A0C20(M2C_FIELD(lbl_8056FF88 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88,void**,0x9C):NULL,s32*,0x48),arg0,arg1,arg2,arg3,farg0);
 }
-#pragma pop
+#pragma global_optimizer reset
 
 void fn_801A187C(void) {
 
