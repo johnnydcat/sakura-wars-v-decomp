@@ -7798,8 +7798,7 @@ void __AIClockInit(s32 mode){
  reg=*(volatile u32*)0xCD800180;reg&=~0x100;reg|=mode<<8;reg&=~0x80;*(volatile u32*)0xCD800180=reg;
  *(volatile u32*)0xCD8001D0&=0x3fffffff;
  start0=OSGetTick();
- while(((OSGetTick()-start0)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100)
- {}
+ while((((OSGetTick)()-start0)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
  if(mode==0){reg=*(volatile u32*)0xCD8001CC;reg&=0xfffc003f;reg|=0xfc0;reg&=0xf803ffc0;reg|=0x04640000;*(volatile u32*)0xCD8001CC=reg;}
  else *(volatile u32*)0xCD8001CC=((((*(volatile u32*)0xCD8001CC&0xfffc003f)|0xffc0)&0xffffffc0)|0xe)&0xf803ffff|0x04b00000;
  start1=OSGetTick();while(((OSGetTick()-start1)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
