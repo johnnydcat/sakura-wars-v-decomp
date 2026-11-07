@@ -3,6 +3,12 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline s32 MenuEntryTypeE26B0(void *self,s32 index,s32 type,s32 id) { M2C_FIELD((u8*)self+index*16,s32*,0xA0)=type; return id; }
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 #pragma global_optimizer off
 static inline u32 InputMaskE0A94(void *p,u32 mask) { return M2C_FIELD(p,u32*,0x54)&mask; }
 #pragma global_optimizer reset
@@ -2600,12 +2606,11 @@ void fn_8037D0E8(void*,s32);
 extern const char lbl_803B8C60[];
 extern s32 lbl_80571CA8;
 extern s32 lbl_80571CB0;
-u8 *ev,*ev2;
+u8 *ev,*ev2,*ev3,*node,*cursor,*cleanup,*buf;
 s8 *name;
-u8 *ev3,*cleanup,*buf;
 u8 *str;
 void *ref;
-s32 offset,len,n,m,idx,i;
+s32 offset,i,len,n,m,idx;
 s32 collection[4];
 Val t14,t18,t660,t628,t160;
 s32 range[2];
@@ -2647,14 +2652,14 @@ if(!name || len<=0) str=NULL;
 else str=(u8*)fn_803ACD98((void*)(ev2+8),(char*)name,len,0);
 M2C_FIELD(ev2,u8**,8)=str;
 } else M2C_FIELD(ev2,u8**,8)=NULL;
-for(i=0;i<M2C_FIELD(arg0,s32*,0x524);i++) {
-ev3=(u8*)fn_803AF448(ev2);
-M2C_FIELD(ev3,s32*,4)=0;
-M2C_FIELD(ev3,s32*,0x10)=0;
-M2C_FIELD(ev3,s32*,0xC)=M2C_FIELD((u8*)arg0+i*4,s32*,0x528);
-str=M2C_FIELD(ev3,u8**,8);
+for(i=0,cursor=(u8*)arg0;i<M2C_FIELD(arg0,s32*,0x524);i++,cursor+=4) {
+node=(u8*)fn_803AF448(ev2);
+M2C_FIELD(node,s32*,4)=0;
+M2C_FIELD(node,s32*,0x10)=0;
+M2C_FIELD(node,s32*,0xC)=M2C_FIELD(cursor,s32*,0x528);
+str=M2C_FIELD(node,u8**,8);
 if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
-M2C_FIELD(ev3,u8**,8)=NULL;
+M2C_FIELD(node,u8**,8)=NULL;
 }
 }
 if(M2C_FIELD(arg0,s32*,0x20)>0) {
