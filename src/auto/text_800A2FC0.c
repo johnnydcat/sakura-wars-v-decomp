@@ -181,6 +181,18 @@ static inline void SetTextValueBC29C(void *obj, f32 value) { u32 flags=M2C_FIELD
 static inline u32 TextColorBC29C(u32 color) { u32 result=color&0xFF000000; result=(result&~0xFF00)|(color&0xFF00); result=(result&~0xFF0000)|((color<<16)&0xFF0000); return (result&~0xFF)|((color>>16)&0xFF); }
 typedef struct TransformB527C { u8 pad0[0x74]; u32 colors[4]; u8 pad84[0x18]; f32 position[4]; f32 offset[4]; f32 scale[4]; s32 rotation[3]; u8 padD8[0x18]; u32 flags; } TransformB527C;
 typedef struct PointC0658 { f32 x,y; } PointC0658;
+static inline void SetVtx_800AC6A4(void *v, f32 x, f32 y, f32 z, f32 u, f32 t, u32 c) {
+    M2C_FIELD(v, f32 *, 0) = x;
+    M2C_FIELD(v, f32 *, 4) = y;
+    M2C_FIELD(v, f32 *, 8) = z;
+    M2C_FIELD(v, f32 *, 0xC) = u;
+    M2C_FIELD(v, f32 *, 0x10) = t;
+    M2C_FIELD(v, u32 *, 0x14) = c;
+}
+static inline void SetXY_800AC6A4(f32 *p, f32 x, f32 y) {
+    p[0] = x;
+    p[1] = y;
+}
 extern const f32 lbl_80571D50,lbl_80571D54,lbl_80571D58,lbl_80571D5C,lbl_80571D60,lbl_80571D64,lbl_80571D68,lbl_80571D6C;
 extern const char lbl_803B9118[];
 void *fn_800CF168(void *, s32);
