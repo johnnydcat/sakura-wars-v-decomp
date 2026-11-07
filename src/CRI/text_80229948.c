@@ -8051,10 +8051,10 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     s32 i, j;
     s16 x1, x2;
     s32 out1, out2, out3, out4;
-    s16 hist1, hist2, hist3, hist4;
+    s32 hist1, hist2, hist3, hist4;
     s16 sample1, sample2, state;
     s32 hi1, hi2, lo1, lo2;
-    u8 b1, b2;
+    s32 b1, b2;
     u8 *p;
     s16 *outA, *outB;
     s16 *histA, *histB;
@@ -8087,30 +8087,38 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
         statep[0] = (arg10 + state * arg9) & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
-            b1 = p[0];
-            b2 = p[0x12];
+            b1 = (s8)p[0];
+            b2 = (s8)p[0x12];
             p++;
             hi1 = (s8) b1 >> 4;
             hi2 = (s8) b2 >> 4;
             out1 = ((arg6 * hist1 + arg7 * hist2) >> 12) + hi1 * x1;
-            if (out1 < -0x8000) out1 = -0x8000;
-            else if (out1 > 0x7FFF) out1 = 0x7FFF;
+            if ((u32)(out1 + 0x8000) > 0xFFFF) {
+                if (out1 < -0x8000) out1 = -0x8000;
+                else if (out1 > 0x7FFF) out1 = 0x7FFF;
+            }
             hist2 = out1;
             out2 = ((arg6 * hist3 + arg7 * hist4) >> 12) + hi2 * x2;
-            if (out2 < -0x8000) out2 = -0x8000;
-            else if (out2 > 0x7FFF) out2 = 0x7FFF;
+            if ((u32)(out2 + 0x8000) > 0xFFFF) {
+                if (out2 < -0x8000) out2 = -0x8000;
+                else if (out2 > 0x7FFF) out2 = 0x7FFF;
+            }
             hist4 = out2;
             outA[0] = hist2;
             outB[0] = hist4;
             lo1 = lbl_803CC5B8[b1 & 0xF];
             lo2 = lbl_803CC5B8[b2 & 0xF];
             out3 = ((arg6 * hist2 + arg7 * hist1) >> 12) + lo1 * x1;
-            if (out3 < -0x8000) out3 = -0x8000;
-            else if (out3 > 0x7FFF) out3 = 0x7FFF;
+            if ((u32)(out3 + 0x8000) > 0xFFFF) {
+                if (out3 < -0x8000) out3 = -0x8000;
+                else if (out3 > 0x7FFF) out3 = 0x7FFF;
+            }
             hist1 = out3;
             out4 = ((arg6 * hist4 + arg7 * hist3) >> 12) + lo2 * x2;
-            if (out4 < -0x8000) out4 = -0x8000;
-            else if (out4 > 0x7FFF) out4 = 0x7FFF;
+            if ((u32)(out4 + 0x8000) > 0xFFFF) {
+                if (out4 < -0x8000) out4 = -0x8000;
+                else if (out4 > 0x7FFF) out4 = 0x7FFF;
+            }
             hist3 = out4;
             outA[1] = hist1;
             outA += 2;
@@ -16266,6 +16274,7 @@ void fn_8024B348(s32 *arg0, s32 *arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma global_optimizer on
 void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
     u8 *src;
     u32 *dest;
@@ -16285,12 +16294,39 @@ void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
     dest = (u32 *) arg1[0];
     for (j = 0; j < outer; j++) {
         for (i = 0; i < inner; i++) {
-            for (r = 0; r < 4; r++) {
+{
                 u32 a=lut[src[0]], b=lut[src[1]], c=lut[src[2]], d=lut[src[3]];
                 u32 first=(a<<24)|(b<<8);
                 u32 second=(c<<24)|(d<<8);
-                dest[r*2] &= first | 0x00FF00FF;
-                dest[r*2+1] &= second | 0x00FF00FF;
+                dest[0] &= first | 0x00FF00FF;
+                dest[1] &= second | 0x00FF00FF;
+                src += 4;
+                src += stride - 4;
+            }
+{
+                u32 a=lut[src[0]], b=lut[src[1]], c=lut[src[2]], d=lut[src[3]];
+                u32 first=(a<<24)|(b<<8);
+                u32 second=(c<<24)|(d<<8);
+                dest[2] &= first | 0x00FF00FF;
+                dest[3] &= second | 0x00FF00FF;
+                src += 4;
+                src += stride - 4;
+            }
+{
+                u32 a=lut[src[0]], b=lut[src[1]], c=lut[src[2]], d=lut[src[3]];
+                u32 first=(a<<24)|(b<<8);
+                u32 second=(c<<24)|(d<<8);
+                dest[4] &= first | 0x00FF00FF;
+                dest[5] &= second | 0x00FF00FF;
+                src += 4;
+                src += stride - 4;
+            }
+{
+                u32 a=lut[src[0]], b=lut[src[1]], c=lut[src[2]], d=lut[src[3]];
+                u32 first=(a<<24)|(b<<8);
+                u32 second=(c<<24)|(d<<8);
+                dest[6] &= first | 0x00FF00FF;
+                dest[7] &= second | 0x00FF00FF;
                 src += 4;
                 src += stride - 4;
             }
@@ -29144,6 +29180,7 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     u8 buffer1[0x18];
     u8 buffer2[0x18];
     s32 sp8;
+    s32 size;
     void *temp;
     u8 *q;
     u8 *p;
@@ -29152,11 +29189,10 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 ctx;
     s32 dec;
     s32 flag;
-    s32 b0;
     s32 b1;
+    s32 b0;
     s32 mark;
     s32 mark2;
-    s32 size;
     s32 n;
     s32 obj;
     s32 c, b, a;
@@ -29169,7 +29205,8 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     q = (u8 *)arg3 + 6;
     b0 = p[0];
     b1 = p[1];
-    mark = b0 << 8 | b1;
+    mark = b1;
+    mark |= b0 << 8;
     mark <<= 8;
     mark |= p[2];
     mark <<= 8;
@@ -29222,10 +29259,10 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             fn_8028280C(temp);
         }
         obj = M2C_FIELD(arg0, s32 *, 0x2670);
+        c = M2C_FIELD(arg0, s32 *, 0xB4);
         a = M2C_FIELD(arg0, s32 *, 0xAC);
         b = M2C_FIELD(arg0, s32 *, 0xB0);
         M2C_FIELD(arg0, s32 *, 0x940) = a;
-        c = M2C_FIELD(arg0, s32 *, 0xB4);
         M2C_FIELD(arg0, s32 *, 0x944) = b;
         M2C_FIELD(arg0, s32 *, 0x948) = c;
         if (obj == 0) {
@@ -33513,7 +33550,7 @@ void fn_8027B0F4(void) {
 void fn_8027B104(void) {
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
-    M2C_UNK fn_8027EDBC();
+    void fn_8027EDBC();
     M2C_UNK sp8;
 
     fn_80272DCC(&sp8);
@@ -35549,7 +35586,7 @@ s32 fn_8027ED88(void *arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_8027EDBC(void) {
+void fn_8027EDBC(void) {
     s32 fn_80272D98(void *);
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
@@ -42000,10 +42037,10 @@ u32 strlen(s8 *);
 u8 *entry;
 s32 count;
 s32 index;
-s32 channels;
-u8 *base;
 void *work;
 void *handle;
+s32 channels;
+u8 *base;
 if (strlen(name)-1>7U) return NULL;
 count=M2C_FIELD(lbl_80570108,s32*,8);
 channels=M2C_FIELD(lbl_80570108,s32*,12);
@@ -42014,9 +42051,10 @@ u8 *p=(u8*)name;
 for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 }
 if(fn_8028BF1C((s32)name,0)) return NULL;
+index=0;
 {
 u8 *p=base;
-for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
+for(;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
 }
 if(index>=count) return NULL;
 count=index*0x34;
@@ -44753,15 +44791,15 @@ if(!M2C_FIELD(obj,s32 *,0x48)) fn_802709C0(arg0,M2C_FIELD(arg0,s32 *,0x20B8),1);
 #pragma use_lmw_stmw reset
 #pragma pop
 
-#pragma opt_strength_reduction off
 #pragma use_lmw_stmw on
+#pragma opt_strength_reduction off
 s32 fn_80240520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 u32 strlen(s8 *);
 extern const char lbl_803CD608[920];
 u8 *entry;
 s32 prev;
 s32 id;
-s32 count;
+u32 count;
 s32 next;
 signed char state;
 u32 len,i;
@@ -44784,14 +44822,14 @@ M2C_FIELD(entry,s32*,0x50)=0;
 M2C_FIELD(entry,s32*,0x54)=0;
 next=(M2C_FIELD(arg0,s32*,0x1C)+1)%16;
 state=M2C_FIELD(arg0,signed char*,1);
-count=M2C_FIELD(arg0,s32*,0x24)+1;
+count=M2C_FIELD(arg0,u32*,0x24)+1;
 M2C_FIELD(arg0,s32*,0x1C)=next;
-M2C_FIELD(arg0,s32*,0x24)=count;
+M2C_FIELD(arg0,u32*,0x24)=count;
 if(state==1) M2C_FIELD(arg0,s8*,1)=2;
 return id;
 }
-#pragma use_lmw_stmw reset
 #pragma opt_strength_reduction reset
+#pragma use_lmw_stmw reset
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 #pragma global_optimizer off
