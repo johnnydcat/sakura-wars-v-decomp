@@ -374,6 +374,8 @@ void fn_80084C48(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma global_optimizer on
+#pragma opt_common_subs off
 void fn_80084CEC(void *arg0) {
     void fn_8009429C(void *, s32 *);
     M2C_UNK fn_8007711C(s32, s32);
