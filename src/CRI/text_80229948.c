@@ -1,13 +1,6 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 #pragma push
-#pragma sdata_threshold 0
-#pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-#pragma pop
-#pragma push
 #pragma dont_inline off
 #pragma always_inline on
 static inline void CriSetEntryActive(void *entry) { M2C_FIELD(entry,s32*,0x50)=1; }
@@ -10786,12 +10779,12 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
+    struct W { s32 a; } tmp;
     u8 *p;
-    s32 sp8[2];
 
     p = lbl_804552B8;
-    sp8[0] = M2C_FIELD(p, s32 *, 0);
-    M2C_FIELD(p, s32 *, 0) = sp8[0];
+    tmp = *(struct W *)p;
+    *(struct W *)p = tmp;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
@@ -11290,6 +11283,7 @@ if (callback) callback(base[1],(char *)(base+2));
 }
 #pragma global_optimizer reset
 
+#pragma optimization_level 0
 void fn_8023FCAC(void) {
 void fn_80240C10(void *);
 void fn_80240C14(void *);
@@ -11297,12 +11291,14 @@ M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern s32 lbl_803CD5A8[];
 extern s32 lbl_80456480[];
 extern u8 lbl_80456488[];
-s32 lock = lbl_803CD5A8[0];
+s32 lock;
+s32 version = lbl_803CD5A8[0];
 fn_80240C10(&lock);
 if(lbl_80456480[0]==0) { memset(lbl_80456488,0,0x4700); fn_8023FBB4(0,0); }
 lbl_80456480[0]++;
 fn_80240C14(&lock);
 }
+#pragma optimization_level reset
 
 void fn_8023FD20(void) {
     void fn_80240C10(void *);
