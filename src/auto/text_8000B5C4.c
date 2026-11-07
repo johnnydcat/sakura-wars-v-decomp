@@ -325,6 +325,9 @@ extern s32 lbl_8056FD48;
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_8038283C(void *);
+extern "C" f32 fn_8005263C(void *, f32, f32);
+extern "C" s32 fn_800532E0(void *);
+extern "C" const f32 lbl_80571500, lbl_80571504;
 struct ObjBase {
     u8 pad[0x10];
 };
