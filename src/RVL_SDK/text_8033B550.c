@@ -14399,12 +14399,13 @@ M2C_UNK SIGetType(s32 chan) {
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-typedef struct SiXYTable_80435848 { SiXY_80435848 ntsc[12]; SiXY_80435848 pal[12]; char msg[56]; } SiXYTable_80435848;
-static SiXYTable_80435848 XYNTSC_80435848 = {
-    {{0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}},
-    {{0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}},
-    "SISetSamplingRate: unknown TV format. Use default."
+static SiXY_80435848 XYNTSC_80435848[12] = {
+    {0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}
 };
+static SiXY_80435848 XYPAL_80435878[12] = {
+    {0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}
+};
+static char SiSamplingRateMsg_804358A8[56] = "SISetSamplingRate: unknown TV format. Use default.";
 M2C_UNK SISetSamplingRate(s32 msec) {
     extern s32 SamplingRate_80570830;
     s32 OSDisableInterrupts();
@@ -14413,7 +14414,6 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     void OSReport(const char *, ...);
     s32 SISetXY(s32, s32);
     s32 level;
-    SiXYTable_80435848 *table = &XYNTSC_80435848;
     SiXY_80435848 *xy;
     u32 rate = msec;
 
@@ -14426,15 +14426,15 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     case 0:
     case 2:
     case 5:
-        xy = table->ntsc;
+        xy = XYNTSC_80435848;
         break;
     case 1:
-        xy = table->pal;
+        xy = XYPAL_80435878;
         break;
     default:
-        OSReport(table->msg);
+        OSReport(SiSamplingRateMsg_804358A8);
         rate = 0;
-        xy = table->ntsc;
+        xy = XYNTSC_80435848;
         break;
     }
     SISetXY(((*(volatile u16 *)0xCC00206C & 1) + 1) * xy[rate].line, xy[rate].count);
