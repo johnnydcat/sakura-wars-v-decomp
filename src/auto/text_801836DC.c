@@ -32968,13 +32968,111 @@ static inline void *CellAt801C8958(void *map, s32 x, s32 y) {
 extern "C" void *fn_80145C34(void *, void *);
 extern "C" s32 fn_80145D54(void *, s32, s32);
 
+typedef struct TileSearchC835C { u8 pad[0x4C]; void *actor; s32 unk50; void *map; void *path; } TileSearchC835C;
 extern "C" void fn_801428B4(void *,s16 *,s16 *,void *);
 extern "C" f64 fn_80223EB0(f64);
 extern "C" M2C_UNK fn_80142AF8(s32,s32,s16,s16,M2C_UNK);
 extern "C" M2C_UNK fn_801C8B90(void *);
-s32 fn_801C835C(void *arg0, void *arg1, s32 arg2) {
-return 0;
+#pragma opt_propagation off
+#pragma dont_inline off
+extern "C" s32 fn_801C835C(void *arg0, void *arg1, s32 arg2) {
+extern const f32 lbl_8057388C,lbl_80573888;
+extern const s16 lbl_80573898[4],lbl_805738A0[4];
+extern const char lbl_803C48B8[];
+f32 rect[4],left[4],right[4],pos[4];
+s16 cx,cy,lx,ly,rx,ry,bx,by;
+void *mgr=M2C_FIELD(lbl_8056FFBC,void **,0x68);
+s32 old=M2C_FIELD(mgr,s32 *,0x3B4);
+u32 mask=0;
+s32 mode=M2C_FIELD(mgr,s32 *,0x45C);
+s32 x,y,bestx,besty,best;
+void *chosen,*map,*cell,*obj;
+f32 radius,f;
+s16 dx,dy;
+s32 wrap;
+u8 i;
+s16 nx,ny,e;
+if(mode==0)mask=0x400;else if(mode==1)mask=0x800;else if(mode==2)mask=0x1000;
+fn_801428B4(M2C_FIELD(arg0,void **,0x54),&cx,&cy,(u8*)mgr+0xBC);
+switch(arg2){case 0:arg2=2;break;case 1:arg2=0;break;case 2:arg2=3;break;}
+if(arg2!=M2C_FIELD(mgr,s32 *,0x3B4)) fn_801C06D0((ActorVt*)mgr,arg2);
+fn_801C8D28(arg1);
+rect[0]=M2C_FIELD(arg1,f32 *,0x29C);rect[1]=M2C_FIELD(arg1,f32 *,0x2A0);rect[2]=M2C_FIELD(arg1,f32 *,0x2A4);rect[3]=M2C_FIELD(arg1,f32 *,0x2A8);
+if(Actor_IsZero(M2C_FIELD(arg0,void **,0x4C))){
+radius=M2C_FIELD(arg1,f32 *,0x298);
+radius=M2C_FIELD(mgr,f32 *,0x3A4)+radius;
+Vec4Copy_Set((Vec4Copy*)left,rect[0]-radius,lbl_8057388C,rect[2]-radius,lbl_80573888);
+fn_801428B4(M2C_FIELD(arg0,void **,0x54),&lx,&ly,left);
+Vec4Copy_Set((Vec4Copy*)right,rect[0]+radius,lbl_8057388C,rect[2]+radius,lbl_80573888);
+fn_801428B4(M2C_FIELD(arg0,void **,0x54),&rx,&ry,right);
+}else{
+void *data=M2C_FIELD(lbl_8056FFBC,void **,0x50);
+void *actor=M2C_FIELD(arg0,void **,0x4C);
+if(data) data=(u8*)M2C_FIELD(data,void **,0x20)+M2C_FIELD((void*)lbl_8056FF68,s32 *,8)*0x17C;
+else data=NULL;
+radius=M2C_FIELD(actor,f32 *,0x3A4)/M2C_FIELD(M2C_FIELD(data,void **,0x140),f32 *,0xE0)+M2C_FIELD(arg1,f32 *,0x298);
+fn_801428B4(M2C_FIELD(arg0,void **,0x54),&bx,&by,rect);
+f=radius/M2C_FIELD(M2C_FIELD(arg0,void **,0x54),f32 *,0x54);
+if(f<lbl_8057388C) f=-(f32)fn_80223EB0(-f);else f=(f32)fn_80223EB0(f);
+dx=fn_80381544(f);
+f=radius/M2C_FIELD(M2C_FIELD(arg0,void **,0x54),f32 *,0x74);
+if(f<lbl_8057388C) f=-(f32)fn_80223EB0(-f);else f=(f32)fn_80223EB0(f);
+dy=fn_80381544(f);
+lx=bx-dx;rx=bx+dx;ly=by-dy<0?0:by-dy;
+y=by+dy;x=M2C_FIELD(M2C_FIELD(arg0,void **,0x54),s16 *,0x7A)-1;
+if(x<y)y=x;ry=y;
 }
+mask|=0x227;
+chosen=NULL;bestx=-1;besty=-1;best=-1;
+for(y=ly;(s16)y<=ry;y++){
+for(x=lx;(s16)x<=rx;x++){
+map=M2C_FIELD(arg0,void **,0x54);
+cell=CellAt801C8958(map,(s16)x,(s16)y);
+u32 flags=M2C_FIELD(cell,u32 *,4);
+if(!(flags&0x02000000))continue;
+if((s16)x!=cx || (s16)y!=cy){if(flags&0x0C000000)continue;if((flags&mask)!=1)continue;}
+fn_80142AF8(M2C_FIELD(arg0,s32 *,0x54),(s32)pos,(s16)x,(s16)y,0);
+if(!((PartnerVt*)M2C_FIELD(arg0,void **,0x4C))->CanPair(arg1,(s32)pos,0))continue;
+if(best<0 || best>M2C_FIELD(cell,s16 *,0xE)){best=M2C_FIELD(cell,s16 *,0xE);bestx=x;besty=y;chosen=cell;}
+}}
+if(old!=M2C_FIELD(mgr,s32 *,0x3B4))fn_801C06D0((ActorVt*)mgr,old);
+if(!chosen)return 0;
+fn_801C8B90(arg0);
+obj=fn_8000D760(0x24);
+if(obj)obj=fn_80145C34(obj,M2C_FIELD(arg0,void **,0x54));
+M2C_FIELD(arg0,void **,0x58)=obj;
+if(!obj)return 0;
+map=M2C_FIELD(arg0,void **,0x54);wrap=M2C_FIELD(map,s32 *,0x7C);
+cell=CellAt801C8958(map,(s16)bestx,(s16)besty);
+best=M2C_FIELD(cell,s16 *,0xE);
+do{
+fn_80145D54(M2C_FIELD(arg0,void **,0x58),(s16)bestx,(s16)besty);
+for(i=0;i<4;i++){
+nx=bestx+lbl_80573898[i];ny=besty+lbl_805738A0[i];
+if(ny<0)continue;
+map=M2C_FIELD(arg0,void **,0x54);
+if(ny>=M2C_FIELD(map,s16 *,0x7A))continue;
+if(!wrap){if(nx<0 || nx>=M2C_FIELD(map,s16 *,0x78))continue;}
+cell=CellAt801C8958(map,nx,ny);
+if(!cell)continue;
+u32 flags=M2C_FIELD(cell,u32 *,4);
+if(!(flags&0x02000000))continue;
+if(nx!=cx || ny!=cy){if(flags&0x0C000000)continue;if(flags&4)continue;}
+e=M2C_FIELD(cell,s16 *,0xE);
+if(e==0)goto success;
+if((s16)best>e){best=e;bestx=nx;besty=ny;M2C_FIELD(cell,u32 *,4)|=0x80000000;break;}
+}
+}while(i<4);
+if((s16)best!=0)goto fail;
+success:
+M2C_FIELD(chosen,u32 *,4)|=0x40000000;
+fn_8000ECA8(lbl_803C48B8,M2C_FIELD(arg1,s32 *,0x90),(s16)bestx,(s16)besty);
+return 1;
+fail:
+fn_801C8B90(arg0);return 0;
+}
+#pragma dont_inline reset
+#pragma opt_propagation reset
 
 
 #pragma use_lmw_stmw on
