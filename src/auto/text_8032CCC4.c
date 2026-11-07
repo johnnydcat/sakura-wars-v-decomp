@@ -523,8 +523,8 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     void fn_80325540(s32, u8);
     void fn_80325B90(void *, void *, u8, s32, void *, u8);
     extern const f32 lbl_803D84B8[];
-    f32 uv[4][2];
     s32 colors[4];
+    f32 uv[4][2];
     Vec2f8032 pos;
     f32 size[2];
     s32 base;
@@ -573,6 +573,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     fn_80325540(ret, 1);
     fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
 }
+#pragma pop
 #pragma pop
 extern "C" Rect8032 fn_8032F060(void *arg0, s32 arg1, void *arg2) {
     Rect8032 r = {0.0f, 0.0f, 0.0f, 0.0f};
