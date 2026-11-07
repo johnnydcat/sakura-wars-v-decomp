@@ -226,10 +226,8 @@ void fn_80149A94(void *arg0) {
 #pragma opt_strength_reduction reset
 void fn_80149BC0(void *arg0) {
  s32 fn_8014A344(void*,s32); void fn_8014A4C4(void*); void fn_8014A8C8(void*); void fn_8014ADEC(void*); void fn_8014B02C(void*,s32); s32 fn_8014BFF0(void*); void fn_803ABC68(void*);
- f32 delta; s32 busy; s32 state;
- if(M2C_FIELD(arg0,u32*,4)&0x40000000) return;
- state=M2C_FIELD(arg0,s32*,0x4C);
- if(state) {
+ f32 delta; s32 busy;
+ if((M2C_FIELD(arg0,u32*,4)&0x40000000) || M2C_FIELD(arg0,s32*,0x4C)==0) return;
  if(M2C_FIELD(arg0,f32*,0x198)>=lbl_80572F14) {
  if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000) delta=lbl_80572F14; else delta=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  M2C_FIELD(arg0,f32*,0x198)-=delta;
@@ -268,7 +266,6 @@ void fn_80149BC0(void *arg0) {
  break;
  }
  fn_803ABC68(arg0);
- } else return;
 }
 
 void fn_80149E14(void *arg0) {
@@ -746,13 +743,13 @@ void fn_8014B02C(void *arg0, s32 arg1) {
     }
 }
 
-#pragma opt_common_subs on
+#pragma opt_common_subs off
 s32 fn_8014B0F8(void *arg0, u32 arg1) {
     s32 fn_8019F8C0(void *);
     extern void *lbl_8056FF68;
     extern const s32 lbl_803BFC10[26][2];
     s32 kind;
-    s32 n;
+    const u32 *n;
     s32 idx;
     const s32 (*entry)[2];
     s32 i;
@@ -768,13 +765,10 @@ s32 fn_8014B0F8(void *arg0, u32 arg1) {
         u32 *list;
         u32 j;
 
-        GroupEntry *e;
         count = M2C_FIELD(mgr,u32 *,0xB7C);
-        e = group_find_n(mgr,id,count);
-        n = e ? e->count : 0;
-        e = group_find_n(mgr,id,count);
-        list = e ? e->list : NULL;
-        for(j=0;j<n;list++,j++) if(arg1==*list) { idx=j; goto found; }
+        n = (const u32 *)group_count_n(mgr,id,count);
+        list = group_list_n(mgr,id,count);
+        for(j=0;j<(u32)n;list++,j++) if(arg1==*list) { idx=j; goto found; }
         idx = -1;
         found:;
     }
