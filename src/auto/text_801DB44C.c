@@ -2,7 +2,6 @@
 #include "common.h"
 typedef struct EntryDBF30 { u32 id, flags; char *name; u8 data[20]; } EntryDBF30;
 typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
-static inline f32 Lerp801DEAE8(f32 goal, f32 cur, f32 rate) { return rate * (goal - cur) + cur; }
 #define ANGLE_SIGN (~0x7FFFFFFF)
 #define ANGLE_SUB_OK2(t) (!(((t) & ANGLE_SIGN) == ANGLE_SIGN && ((t) & ANGLE_SIGN) != (((t) - 0x8000) & ANGLE_SIGN)))
 #define ANGLE_ADD_OK2(t) (!((((t) - 0x8000) & ANGLE_SIGN) == 0 && (((t) + 0x7FFF) & ANGLE_SIGN) != 0))
