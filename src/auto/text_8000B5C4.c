@@ -1,5 +1,28 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+s32 fn_80012C94(s32, s32);
+void fn_80012D2C(void *);
+s32 fn_80010EB0(void);
+s32 fn_800194D0(void);
+s32 fn_800194F4(void);
+s32 fn_800116AC(void);
+s32 fn_8000D760(s32);
+M2C_UNK fn_802A4D90(s32);
+u8 fn_802158B4(f32);
+void *fn_80376110(s32, s32, void *);
+void fn_8037638C(void);
+s32 fn_803763C0(void *);
+M2C_UNK fn_803B1594(s32, s32, u32, u32, s32, u32);
+s32 fn_803738B4(void);
+s32 fn_8036C3A0(void);
+s32 fn_803B232C(s32, s32, s32);
+M2C_UNK fn_803B25D8(s32, s32);
+s32 fn_803B302C(s32);
+s32 fn_800BCF58(s32);
+M2C_UNK fn_803B269C(s32, s32, void *);
+f32 fn_803B25EC(s32, s32);
+f32 fn_80381588(u32);
+s32 fn_80381544(f32);
 typedef struct Flags8001AC78 { unsigned high:3; unsigned loading:1; unsigned low:28; } Flags8001AC78;
 typedef struct Obj13520 { u8 pad0[0x6C]; void *object; u8 pad70[0x40]; void *buffer; s32 id, active, valueBC, valueC0, valueC4, valueC8; } Obj13520;
 extern u8 lbl_803E7510[];
@@ -13832,7 +13855,7 @@ extern "C" void fn_80024560(void *arg0, void *arg1, f32 arg2) {
             M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x78);
             M2C_FIELD(arg0, f32 *, 0x4C) = M2C_FIELD(arg0, f32 *, 0x9C);
             M2C_FIELD(arg0, f32 *, 0x50) = M2C_FIELD(arg0, f32 *, 0xC0);
-            { f32 distance=fn_80377728(d,c); f32 radius=M2C_FIELD(arg0,f32*,0x44); f32 scale=lbl_80570FFC;
+            { f32 distance=fn_80377728(d,c); f32 scale=lbl_80570FFC; f32 radius=M2C_FIELD(arg0,f32*,0x44);
             M2C_FIELD(arg0, f32 *, 0x38) = -(distance-radius);
             M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x38) - scale * radius; }
             step = M2C_FIELD(arg0, f32 *, 0x38) / fn_80381560(abda_swap32s(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 4)));
@@ -19299,8 +19322,6 @@ extern "C" void fn_80033738(void *arg0) {
     void *o;
     u32 raw;
     f32 dur;
-    u32 lastRaw;
-    u32 *entry;
     void *self = arg0;
 
     hdr = M2C_FIELD(self, void **, 0x2C);
@@ -19408,15 +19429,14 @@ extern "C" void fn_80033738(void *arg0) {
             M2C_FIELD(self, f32 *, 0x44) = lbl_80571168;
         }
     }
-    entry = M2C_FIELD(self, u32 **, 0x3C);
-    lastRaw = entry[2];
-    M2C_FIELD(self, u32 *, 0x48) = ABDA_SWAP32(lastRaw);
-    M2C_FIELD(self, f32 *, 0x5C) = ReadSwapF32(&M2C_FIELD(entry, f32 *, 0x10));
-    M2C_FIELD(self, f32 *, 0x60) = ReadSwapF32(&M2C_FIELD(entry, f32 *, 0x14));
+    e = M2C_FIELD(self, void **, 0x3C);
+    M2C_FIELD(self, u32 *, 0x48) = ABDA_SWAP32(M2C_FIELD(e, u32 *, 8));
+    M2C_FIELD(self, f32 *, 0x5C) = ReadSwapF32(&M2C_FIELD(e, f32 *, 0x10));
+    M2C_FIELD(self, f32 *, 0x60) = ReadSwapF32(&M2C_FIELD(e, f32 *, 0x14));
     o = M2C_FIELD(self, void **, 0x28);
     if (M2C_FIELD(o, s32 *, 0x2C) == 0) {
-        lastRaw = M2C_FIELD(entry, u32 *, 0xC);
-        if (ABDA_SWAP32(lastRaw) == 0) {
+        raw = M2C_FIELD(e, u32 *, 0xC);
+        if (ABDA_SWAP32(raw) == 0) {
             ((M2C_UNK (*)(s32, f32))fn_8036AF3C)(M2C_FIELD(o, s32 *, 0x20), M2C_FIELD(self, f32 *, 0x40));
         } else {
             ((M2C_UNK (*)(s32, f32))fn_8036AF68)(M2C_FIELD(o, s32 *, 0x20), M2C_FIELD(self, f32 *, 0x40));
