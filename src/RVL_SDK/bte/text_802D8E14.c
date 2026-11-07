@@ -5656,6 +5656,8 @@ M2C_FIELD(p,u16*,0x20)=flags;
 }else fn_802EBA58(packet,arg2,0);
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma dont_inline off
 static inline u32 BteStart5554(u16 handle,u8 *p) {
 void fn_802E0804(s32);s32 fn_802EB9CC(s32,u16);s32 fn_802EC45C(s16,u32,u32,s16,s16,u8,u16);
 u16 mask;u32 result;
