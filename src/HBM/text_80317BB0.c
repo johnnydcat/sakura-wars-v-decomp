@@ -105,8 +105,7 @@ static inline void HBMNotify(void *arg0, s32 id) {
 }
 static inline void HBMNotifyT(void *arg0, s32 id) {
  s32 (*cb)(s32, s32) = M2C_FIELD(M2C_FIELD(arg0,void**,4),s32(**)(s32,s32),0x14);
- s32 r = cb ? cb(5, id) : 0;
- if (r == 0) fn_8031B010(id);
+ if (cb == NULL || cb(5, id) == 0) fn_8031B010(id);
 }
 static inline void HBMSetVolumeAll(void *arg0) {
  s32 i;
