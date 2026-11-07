@@ -112,7 +112,6 @@ static inline void HBMSetVolumeAll(void *arg0) {
  }
 }
 static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
- union { f64 d; u32 w[2]; } value;
  s32 i;
  u8 *p = (u8*)arg0;
  for (i = 0; i < 4; i++, p += 4) {
