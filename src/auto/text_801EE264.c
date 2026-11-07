@@ -22,11 +22,11 @@ typedef union { f64 d; u32 words[2]; } FloatBits3848;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline f32 UnsignedFloat3848(u32 value, f64 magic) {
+static inline f32 UnsignedFloat3848(u32 value) {
     FloatBits3848 bits;
     bits.words[0] = 0x43300000;
     bits.words[1] = value;
-    return (f32)(bits.d - magic);
+    return (f32)(bits.d - lbl_80574458);
 }
 #pragma pop
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
