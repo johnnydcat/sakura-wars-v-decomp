@@ -3,6 +3,14 @@
 #include "common.h"
 #pragma push
 #pragma inline all
+static inline void *GetActorBB4(void) {
+    extern M2C_UNK lbl_8056FFBC;
+    return M2C_FIELD((void *)lbl_8056FFBC, void **, 0xBB4);
+}
+#pragma pop
+
+#pragma push
+#pragma inline all
 #pragma inline_max_size 1000
 static inline s16 ActorRoundHPFF940(void *p) {
  s16 b=M2C_FIELD(p,s16*,0x7E);
