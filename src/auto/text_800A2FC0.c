@@ -25648,6 +25648,9 @@ s32 fn_800D8794(s32 arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 M2C_UNK fn_800D8848(M2C_UNK arg0) {
     s32 fn_800A6B18(void);
     s32 fn_800A31C0(s32, s32);
