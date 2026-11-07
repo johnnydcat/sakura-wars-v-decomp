@@ -6873,7 +6873,7 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  if(!haveCommon) {
  if(size<18)return 0;
  raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
- rawSize=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((rawSize<<24)|((rawSize<<8)&0xFF0000)) | ((rawSize>>24)|((rawSize>>8)&0xFF00)));
+ kind=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((kind<<24)|((kind<<8)&0xFF0000)) | ((kind>>24)|((kind>>8)&0xFF00)));
  raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
  exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));
  exponent=(((exponent>>8)&0xFF)|((exponent<<8)&0xFF00));
@@ -7684,13 +7684,15 @@ s32 fn_8023619C(s32 arg0, s32 arg1, s16 *arg2, void *arg3, void *arg4, void *arg
     s32 len;
     s32 i;
     char *tag;
+    s32 size = 0x14;
 
-    for (tag = lbl_8040C408[0], i = 0; i < arg1; i++) {
+    tag = lbl_8040C408[0];
+    for (i = 0; i < arg1; i++) {
         if (fn_8021864C((void *) (arg0 + i), tag, 4) == 0) break;
     }
     if (i == arg1) return -1;
-    p = (u8 *) (i + arg0) + 8;
-    memcpy(&fmt, p, 0x14);
+    p = (u8 *) (i + arg0);
+    memcpy(&fmt, p + 8, size);
     if ((s16) (((fmt.format >> 8) & 0xFF) | ((fmt.format & 0xFF) << 8)) > 1) return -1;
     tag = lbl_8040C40C[0];
     for (i = 0; i < arg1; i++) {
@@ -8049,15 +8051,14 @@ return arg1;
 
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
 s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10) {
     extern const s32 lbl_803CC5B8[];
     s32 hist1, hist2, hist4;
     s32 i, j;
-    s32 b2;
+    s32 hist3;
     s16 x1, x2;
     s32 n;
-    s32 hist3;
+    s32 b2;
     s16 sample1, sample2, state;
     s32 hi1, hi2, lo1, lo2;
     s32 b1;
@@ -8136,7 +8137,6 @@ s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     histB[1] = hist4;
     return arg1;
 }
-#pragma opt_common_subs reset
 #pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
@@ -14115,9 +14115,7 @@ void fn_802451B4(M2C_UNK arg0, s32 arg1) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8 *, ...);
 HookState *state = &lbl_80460E38;
-struct HookSlot *slots;
 struct HookSlot *row;
-HookCallback *cb;
 if (state->callbacks[0].fn != NULL) {
 state->callbacks[0].fn(lbl_80460E48[1]);
 if (state->depth == 0) state->state = 1;
@@ -14126,10 +14124,11 @@ state->depth = state->depth + 1;
 if ((u32)arg1 > 5) HookReportSlot(state, lbl_803CE0E0 + 0xA3);
 else if ((u32)arg0 > 7) HookReportSlot(state, lbl_803CE0E0 + 0xC3);
 else {
+s32 zero = 0;
 u8 *base=(u8*)state->slots;s32 column=arg1*12;s32 offset=arg0*72;
-M2C_FIELD(base,s32*,column+offset)=0;
+M2C_FIELD(base,s32*,column+offset)=zero;
 row=(struct HookSlot*)(column+(base+offset));
-row->arg=0;row->unk8=0;
+row->arg=zero;row->unk8=zero;
 }
 if (state->callbacks[1].fn != NULL) {
 state->depth = state->depth - 1;
@@ -27575,8 +27574,9 @@ void fn_8026E6C8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
     void *ctx, *base, *p;
     s32 count, channels;
     s32 pos2, pos1;
+    u8 *ptr;
     s32 amount;
-    u8 *ptr, *buf;
+    u8 *buf;
     s32 status, diff, left, limit, avail;
 
     buf = (u8 *)arg0 + 0xD98;
@@ -27614,7 +27614,9 @@ void fn_8026E6C8(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
         channels = 0;
         if (left > 0) {
             pos1 = left;
-            limit = (arg2 / pos2) * pos2;
+            limit = arg2;
+            limit /= pos2;
+            limit *= pos2;
             if (limit < left) pos1 = limit;
             ptr = arg1;
             channels = 0;
@@ -40271,7 +40273,7 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
         src = (u32 *) arg1;
         dst = (s32 *) arg2;
         scale = M2C_FIELD(constants, const f64 *, 0x10) / (farValue - nearValue);
-        a = (M2C_FIELD(constants, const f64 *, 0x30) * farValue) * scale;
+        a = M2C_FIELD(constants, const f64 *, 0x30) * farValue * scale;
         b = farValue * (M2C_FIELD(constants, const f64 *, 0x30) * scale * nearValue);
         for (i = 0; i < 0x100; i++) {
             if (*src == 0) {
