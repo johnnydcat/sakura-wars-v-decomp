@@ -2862,6 +2862,16 @@ void fn_8029EF20(s32 arg0) {
     OSRestoreInterrupts(temp_r31);
 }
 
+static inline void Stop_8029EF70(u8 *obj) {
+    void fn_8034B0C0(void *);
+
+    if (obj[7] != 0) {
+        fn_8034B0C0(obj + 0x40);
+        obj[6] = 0;
+    }
+    obj[7] = 0;
+}
+
 void fn_8029EF70(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
