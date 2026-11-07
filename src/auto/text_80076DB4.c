@@ -109,8 +109,7 @@ void *fn_80076DB4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     return arg0;
 }
 
-#pragma global_optimizer on
-#pragma switch_tables off
+#pragma opt_propagation off
 void fn_80076E60(void *arg0) {
 f32 fn_800773EC(); f32 fn_8007738C(); f32 fn_80077330(void *); f32 fn_800772DC(void *);
 extern const f32 lbl_80571890;
@@ -165,7 +164,7 @@ M2C_FIELD(arg0,u32*,4)&=~0x8000;
 flags=M2C_FIELD(arg0,s32*,4);
 if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,u32*,4)|=0x2000;
 }
-#pragma switch_tables reset
+#pragma opt_propagation reset
 
 s32 fn_80077060(void *arg0) {
     extern s32 lbl_8056FDF0;
@@ -369,21 +368,16 @@ void *fn_8007752C(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_8001169C(s32);
 extern "C" void fn_8007761C(void *arg0) {
-    extern s32 lbl_8056FDFC[1];
-    VChild *child;
-    child = M2C_FIELD(arg0, VChild **, 0x44);
-    if (child != NULL) {
-        child->destroy();
-        M2C_FIELD(arg0, void **, 0x44) = NULL;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x48) != 0 && (M2C_FIELD(arg0, s32 *, 4) & 0x4000)) {
-        fn_8001169C(M2C_FIELD(arg0, s32 *, 0x48));
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    }
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x2000) {
-        lbl_8056FDFC[0] -= 1;
-        M2C_FIELD(arg0, s32 *, 4) &= 0xFFFFDFFF;
-    }
+extern s32 lbl_8056FDFC[1];
+VChild *child;
+child = M2C_FIELD(arg0, VChild **, 0x44);
+if (child != NULL) { child->destroy(); M2C_FIELD(arg0, void **, 0x44) = NULL; }
+if (M2C_FIELD(arg0,s32*,0x48) != 0 && (M2C_FIELD(arg0,u32*,4)&0x4000)) {
+fn_8001169C(M2C_FIELD(arg0,s32*,0x48)); M2C_FIELD(arg0,s32*,0x48)=0;
+}
+if (M2C_FIELD(arg0,volatile u32*,4)&0x2000) {
+lbl_8056FDFC[0]-=1; M2C_FIELD(arg0,u32*,4)&=0xFFFFDFFF;
+}
 }
 
 extern "C" void fn_8008EE00(void *, ...);
@@ -396,11 +390,45 @@ extern "C" void *fn_8001787C(s32);
 extern "C" void *fn_800AEEC0(void *, void *, void *, void *, u32, s32, s32);
 extern "C" void *fn_8007823C(void *, s32, u32, u32);
 #pragma dont_inline on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma push
+#pragma optimize_for_size off
+#pragma opt_dead_code on
+#pragma opt_propagation on
+#pragma opt_common_subs off
 extern "C" void fn_800776B4(void *arg0) {
     extern s32 lbl_8056FDF8;
     extern u8 lbl_8043BBF8[];
     extern u8 lbl_803E85C0[];
     extern s32 lbl_8056FDFC[1];
+    s32 y;
+    s32 x;
     void *obj;
     void *child;
     void *s1;
@@ -408,8 +436,6 @@ extern "C" void fn_800776B4(void *arg0) {
     u32 f;
     u32 flags;
     u32 v;
-    s32 y;
-    s32 x;
     s32 mode;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
@@ -492,7 +518,10 @@ extern "C" void fn_800776B4(void *arg0) {
         void *t3;
         void *t4;
         u32 raw = M2C_FIELD(obj, u32 *, 4);
-        v = (raw << 24) | ((raw << 8) & 0xFF0000) | (((raw >> 8) & 0xFF00) | (raw >> 24));
+        v = raw << 24;
+        v = (v & 0xFF00FFFF) | ((raw << 8) & 0xFF0000);
+        v = (v & 0xFFFF00FF) | ((raw >> 8) & 0xFF00);
+        v = (v & 0xFFFFFF00) | (raw >> 24);
         x = (v & 0xFFFFF) << 11;
         y = (v >> 20) << 11;
         fn_8008EE00(&t3, 4, v);
@@ -527,6 +556,7 @@ extern "C" void fn_800776B4(void *arg0) {
             delete (DelObj *)child;
             M2C_FIELD(arg0, void **, 0x44) = NULL;
         }
+    case 31:
     state31:
         M2C_FIELD(arg0, s32 *, 0x34) = 31;
         mode = M2C_FIELD(arg0, s32 *, 0x40);
@@ -600,6 +630,16 @@ extern "C" void fn_800776B4(void *arg0) {
         break;
     }
 }
+#pragma pop
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
+#pragma optimize_for_size reset
 
 #pragma global_optimizer on
 #pragma dont_inline off
