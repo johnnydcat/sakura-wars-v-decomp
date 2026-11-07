@@ -19562,14 +19562,14 @@ void fn_800C9F20(void *arg0, s32 arg1, s32 arg2) {
 M2C_UNK fn_800C9F70(s32 arg0) {
     M2C_UNK fn_8001788C(s32, void *, ...);
     extern const char lbl_803B9B58[];
-    u32 flags;
+    s32 flags;
 
-    flags = M2C_FIELD(arg0, u32 *, 4) | 0x80000000;
-    M2C_FIELD(arg0, u32 *, 4) = flags;
+    flags = M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 0xB0) = 1;
+    M2C_FIELD(arg0, s32 *, 4) = flags | (s32) 0x80000000;
     M2C_FIELD(arg0, s32 *, 0xB4) = -1;
     M2C_FIELD(arg0, s32 *, 0xB8) = -1;
-    return fn_8001788C(arg0, (void *) (lbl_803B9B58 + 0x12B), 1, flags);
+    return fn_8001788C(arg0, (void *)(lbl_803B9B58 + 0x12B), 1, flags | (s32) 0x80000000);
 }
 
 s32 fn_800C9FA4(void *arg0) {
@@ -21677,8 +21677,8 @@ void fn_800CF910(void *arg0) {
  M2C_FIELD(arg0,s32*,4)=flags&0x7FFFFFFF&0xEFFFFFFF;
  return;
  case 1:
- if(M2C_FIELD(arg0,u32*,4)&0x10000000) {
- M2C_FIELD(arg0,u8*,4)|=0x80;
+ if(M2C_FIELD(arg0,volatile u32*,4)&0x10000000) {
+ M2C_FIELD(arg0,u32*,4)|=0x80000000;
  M2C_FIELD(arg0,Triple*,0x34)=lbl_803ECFB8;
  M2C_FIELD(arg0,s32*,0x4C)=0;
  }
@@ -25264,15 +25264,19 @@ M2C_FIELD(arg0,s32*,0x6C)=0;
 M2C_FIELD(arg0,s32*,0x68)=0;
 }}
 
+#pragma push
+#pragma scheduling off
 M2C_UNK fn_800D80E4(void *arg0, s32 arg1) {
     s32 fn_80215820(s32);
     extern const Triple lbl_803C9750;
 
     if (fn_80215820((s32) arg0 + 0x50) != 0) {
-        M2C_FIELD(arg0, Id12 *, 0x50) = *(const Id12 *) &lbl_803C9750;
+        *(Pair *)((u8 *)arg0 + 0x50) = *(const Pair *)&lbl_803C9750;
+        M2C_FIELD(arg0, s32 *, 0x58) = M2C_FIELD(&lbl_803C9750, s32 *, 8);
         M2C_FIELD(arg0, s32 *, 0x60) = arg1;
     }
 }
+#pragma pop
 
 void fn_800D8148(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = arg1;
