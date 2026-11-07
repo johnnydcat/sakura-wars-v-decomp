@@ -2402,6 +2402,12 @@ void fn_802DD2B4(void *arg0, void *arg1) {
     }
     fn_802D90D4(0x17, M2C_FIELD(arg0, u8 *, 0x15), (u32)((u8 *)arg0 + 8));
 }
+#pragma pop
+#pragma global_optimizer on
+#pragma dont_inline on
+#pragma push
+#pragma global_optimizer on
+#pragma dont_inline on
 extern u8 lbl_8041ABA8[];
 void fn_802DD51C(void *arg0,void *arg1) {
 extern u8 lbl_8041ABA8[],lbl_804D8CA8[];
@@ -5091,13 +5097,13 @@ u8 period,rep,count;
 u8 *base=lbl_804D8ED8;
 u8 i;
 u8 *entry;
-u32 j;
 u32 fresh=1;
 void (*callback)(void*);
 u8 scanMode=0;
 u8 rssi=0;
 u16 clock;
 u8 *cursor;
+u32 j;
 callback=M2C_FIELD(base,void (**)(void*),0x16b4);
 if(base[0x1848]) {
 count=arg0[0];cursor=arg0+1;
@@ -10008,7 +10014,10 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
  }
 }
 
-#pragma scheduling 7400
+#pragma push
+#pragma dont_inline on
+#pragma global_optimizer off
+#pragma scheduling 750
 void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
     void fn_802F6854(void *);
     void fn_802D8D90(void *, s16, s32);
@@ -10017,7 +10026,6 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
     void (*closed)(u16, u16);
     void (*cfm)(u16, u16);
     u16 id;
-    u16 value;
     void *hdr;
     hdr = M2C_FIELD(arg0, void **, 0x30);
     closed = (void (*)(u16, u16))M2C_FIELD(hdr, void **, 0x18);
@@ -10032,8 +10040,7 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
         closed(id, 0);
         break;
     case 11:
-        value = M2C_FIELD(arg2, u16 *, 0xe);
-        M2C_FIELD(arg0, u16 *, 0x16) = value;
+        M2C_FIELD(arg0, u16 *, 0x16) = M2C_FIELD(arg2, u16 *, 0xe);
         M2C_FIELD(arg0, u32 *, 4) = 5;
         fn_802D8D90((u8 *)arg0 + 0x18, 3, 30);
         if (lbl_804DBFA0[0] >= 3) fn_802D87A0((void *)0x80002, str + 0x2bc, M2C_FIELD(arg0, u16 *, 0x14));
@@ -10064,10 +10071,6 @@ void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
         break;
     }
 }
-
-#pragma push
-#pragma global_optimizer off
-#pragma scheduling 750
 void fn_802F24AC(void *arg0,u32 arg1,void *arg2) {
 void fn_802F6854(void*);
 void fn_802F58C8(void*,s32,u32);
