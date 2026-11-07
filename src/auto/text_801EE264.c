@@ -2,6 +2,8 @@
 #include "common.h"
 
 static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
+    extern f32 lbl_805743D8;
+    w = lbl_805743D8;
     M2C_FIELD(p, f32 *, 4) = y;
     M2C_FIELD(p, f32 *, 0) = x;
     M2C_FIELD(p, f32 *, 8) = z;
@@ -2588,7 +2590,7 @@ void fn_801F32E8(void *arg0, s32 arg1) {
     u8 *ep;
     void *obj;
     s32 mode, idx, i, a, b;
-    f32 f29, f30, f28;
+    f32 f29, f30, f28, x;
 
     if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) != 0) return;
     mode = M2C_FIELD(arg0, s32 *, 0x1B4);
@@ -2660,8 +2662,9 @@ void fn_801F32E8(void *arg0, s32 arg1) {
         f28 = lbl_80574448 + fn_8039E128(lbl_8057442C);
         f29 = lbl_805743D8;
         f30 = lbl_8057442C;
+        x = lbl_8057444C + fn_8039E128(lbl_80574434);
         M2C_FIELD(arg0, f32 *, 0x2C0) = lbl_80574424;
-        M2C_FIELD(arg0, f32 *, 0x2BC) = lbl_8057444C + fn_8039E128(lbl_80574434);
+        M2C_FIELD(arg0, f32 *, 0x2BC) = x;
         M2C_FIELD(arg0, f32 *, 0x2C4) = f28;
         M2C_FIELD(arg0, f32 *, 0x2C8) = f29;
         ep = (u8 *)arg0;
