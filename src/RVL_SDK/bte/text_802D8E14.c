@@ -8819,7 +8819,7 @@ void fn_802EE2D8(void) {
 }
 
 s32 fn_802EE324(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void fn_802FD69C(void *, s32, s32, void *, s32, s32);
+    SdpInitResult fn_802FD69C(void *, s32, s32, void *, s32, s32);
     s32 fn_802FDA14(void *, s32, s32);
     void fn_802EE3EC(s32);
     extern u8 lbl_804DBB98[];
