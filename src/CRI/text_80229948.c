@@ -26034,6 +26034,13 @@ static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
     dst[17] = a3;
 }
 
+static inline void CopyBlockRow64_8025F81C(u64 *dst, const u8 *src) {
+    u64 a0 = M2C_FIELD(src, u64 *, 0);
+    u64 a1 = M2C_FIELD(src, u64 *, 8);
+    dst[0] = a0;
+    dst[8] = a1;
+}
+
 void fn_8025F81C(void *arg0) {
     u8 *a;
 
