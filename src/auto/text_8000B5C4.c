@@ -1,5 +1,10 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+typedef struct RenderWork8002B424 {
+    f32 distance, bounds[4];
+    f32 translate[4], color[4], view[4], origin[4], delta[4], temp[4];
+    f32 screen[16], rotation[12], matrix[12];
+} RenderWork8002B424;
 static inline u32 PackColor8002B424(f32 scale, const f32 *c) {
     u32 rg=(u8)(s32)(scale*c[0]);
     rg=(rg&~0xFF00)|(((s32)(scale*c[1])<<8)&0xFF00);
@@ -17093,7 +17098,7 @@ M2C_UNK fn_8039EBA4(),fn_8039E560(),fn_8039E750(),fn_80362420(),fn_80362408();
 f32 fn_8036EBA0(),fn_8036EBA8();
     extern f32 lbl_805710A8,lbl_805710AC,lbl_805710B0,lbl_805710B4,lbl_805710B8;
     f32 matrix[12], rotation[12], screen[16], temp[4], delta[4], origin[4], view[4], color[4], translate[4];
-    f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,textureHeight,distance,totalDistance,falloff;
+    f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
     DistanceBounds8002B424 range;
     f32 d;
     f32 quadX0,quadX1,quadY0,quadY1;
@@ -17119,9 +17124,7 @@ f32 fn_8036EBA0(),fn_8036EBA8();
     cameraWidth=fn_8036EBA0(camera);radius=cameraWidth*lbl_805710B0;
     fn_8035E844(M2C_FIELD((void*)context,s32*,0x24),origin);
     c=M2C_FIELD(arg0,f32**,0x28);
-    packed=(u8)(s32)(lbl_805710B4*c[0]);
-packed=(packed&~0xFF00)|(((s32)(lbl_805710B4*c[1])<<8)&0xFF00);
-packed|=((s32)(lbl_805710B4*c[3])<<24) | (((s32)(lbl_805710B4*c[2])<<16)&0xFF0000);
+    packed=PackColor8002B424(lbl_805710B4,c);
     saved=M2C_FIELD(M2C_FIELD((void*)lbl_805709A0,void**,0x120),s8*,0x4C);
     falloff=lbl_805710AC;
     baseAlpha=(s16)(packed>>24);
@@ -17168,7 +17171,7 @@ entry=M2C_FIELD(arg0,void**,0xA4);
       width=M2C_FIELD(arg0,f32*,0xB0)*size;
       texture=M2C_FIELD(arg0,void**,0x30);idx=M2C_FIELD(arg0,s32*,0xAC);
       size=idx<M2C_FIELD(texture,s32*,0x3C)?fn_803983C0((u8*)M2C_FIELD(texture,void***,0x44)[idx]+0x68):0;
-      textureHeight=size;height=M2C_FIELD(arg0,f32*,0xB0)*textureHeight;
+      height=M2C_FIELD(arg0,f32*,0xB0)*size;
       entry=M2C_FIELD(arg0,void**,0xA4);
       if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x30)))alpha=baseAlpha*SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x34));
       else if(distance<SwapF32p_8004747C(&M2C_FIELD(entry,f32*,0x28))){
@@ -17194,13 +17197,9 @@ entry=M2C_FIELD(arg0,void**,0xA4);
         raw=M2C_FIELD(data,u32*,0x20);
         fn_80022E7C(arg0,color,ABDA_SWAP32(raw),(f32*)((u8*)M2C_FIELD(arg0,void**,0xBC)+colorOffset),M2C_FIELD(arg0,void**,0x28));
         fn_8002359C((u8*)M2C_FIELD(arg0,void**,0xBC)+colorOffset);c=color;
-      packed=(u8)(s32)(255.0f*c[0]);
-packed=(packed&~0xFF00)|(((s32)(255.0f*c[1])<<8)&0xFF00);
-packed|=((s32)(255.0f*c[3])<<24) | (((s32)(255.0f*c[2])<<16)&0xFF0000);
+      packed=PackColor8002B424(255.0f,c);
       }else {c=(f32*)((u8*)M2C_FIELD(arg0,void**,0xBC)+colorOffset);
-      packed=(u8)(s32)(255.0f*c[0]);
-packed=(packed&~0xFF00)|(((s32)(255.0f*c[1])<<8)&0xFF00);
-packed|=((s32)(255.0f*c[3])<<24) | (((s32)(255.0f*c[2])<<16)&0xFF0000);
+      packed=PackColor8002B424(255.0f,c);
 }
       packed=(packed&0xFFFFFF)|((u32)alpha<<24);
       
