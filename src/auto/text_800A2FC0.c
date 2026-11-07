@@ -121,6 +121,7 @@ AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+offset,f32*,0x10));
 }
 }
 #pragma pop
+#pragma pop
 
 #pragma cplusplus on
 struct VNodeB6D98 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(s32,s32); virtual s32 v03(s32); virtual void v04(); virtual s32 v05(); virtual void v06(); };
