@@ -1,10 +1,7 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 MenuEntryTypeE26B0(void *self,s32 index,s32 type,s32 id) { M2C_FIELD((u8*)self+index*16,s32*,0xA0)=type; return id; }
-#pragma pop
+typedef struct MenuItemE26B0 { s32 id, copy, status, type; } MenuItemE26B0;
+typedef struct MenuStateE26B0 { u8 pad[0x94]; MenuItemE26B0 items[72]; s32 count; s32 enabled[8]; void *child, *window; } MenuStateE26B0;
 
 #pragma push
 #pragma dont_inline off
@@ -2610,7 +2607,7 @@ u8 *ev,*ev2,*ev3,*node,*cursor,*cleanup,*buf;
 s8 *name;
 u8 *str;
 void *ref;
-s32 offset,i,len,n,m,idx;
+s32 offset,i,j,v,len,n,idx;
 s32 collection[4];
 Val t14,t18,t660,t628,t160;
 s32 range[2];
@@ -2652,11 +2649,12 @@ if(!name || len<=0) str=NULL;
 else str=(u8*)fn_803ACD98((void*)(ev2+8),(char*)name,len,0);
 M2C_FIELD(ev2,u8**,8)=str;
 } else M2C_FIELD(ev2,u8**,8)=NULL;
-for(i=0,cursor=(u8*)arg0;i<M2C_FIELD(arg0,s32*,0x524);i++,cursor+=4) {
+for(i=0,cursor=(u8*)arg0;i<M2C_FIELD(arg0,s32*,0x524);cursor+=4,i++) {
 node=(u8*)fn_803AF448(ev2);
+v=M2C_FIELD(cursor,s32*,0x528);
 M2C_FIELD(node,s32*,4)=0;
 M2C_FIELD(node,s32*,0x10)=0;
-M2C_FIELD(node,s32*,0xC)=M2C_FIELD(cursor,s32*,0x528);
+M2C_FIELD(node,s32*,0xC)=v;
 str=M2C_FIELD(node,u8**,8);
 if(str && --M2C_FIELD(str,s32*,8)==0) fn_8037D0E8(str,0);
 M2C_FIELD(node,u8**,8)=NULL;
@@ -2684,11 +2682,11 @@ range[0]=lbl_80571CA8; range[1]=n;
 collection[0]=0; collection[2]=0; collection[1]=0; collection[3]=0;
 fn_800A9274(collection,range,1,0);
 fn_8009BBE4(collection);
-i=0; offset=0;
-for(;i<n;offset+=20,i++) fn_8009B8D8((s32)collection,5,i,M2C_FIELD(arg0,u8**,0x658)+offset);
-m=fn_8009BDB0((void*)collection,(s32)&lbl_80571CB0,1);
-buf=(u8*)__alloca(m);
-fn_8009BE50((void*)collection,(s32*)&lbl_80571CB0,1,buf,m);
+j=0; offset=0;
+for(;j<n;offset+=20,j++) fn_8009B8D8((s32)collection,5,j,M2C_FIELD(arg0,u8**,0x658)+offset);
+j=fn_8009BDB0((void*)collection,(s32)&lbl_80571CB0,1);
+buf=(u8*)__alloca(j);
+fn_8009BE50((void*)collection,(s32*)&lbl_80571CB0,1,buf,j);
 idx=fn_800A4858((void*)fn_800A6B60(),buf);
 t160.value=idx; t160.str=NULL; t160.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60+0x160),&t160);
@@ -30622,6 +30620,7 @@ void fn_800E26B0(void *arg0) {
     s32 count;
     s32 a, done;
     s32 entryId, entryType;
+    u32 rawId;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
@@ -30689,11 +30688,12 @@ void fn_800E26B0(void *arg0) {
         q = lbl_803BA7D8;
         for (itemIndex = 0; (u32)itemIndex < 0x48; itemIndex++) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
-                type = fn_800E2514(arg0, q);
+                type = fn_800E2514(arg0, p);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
-                entryType=p[1];
-                entryId=p[0];
+                entryType=q[1];
+                rawId=((u8*)q)[0];
                 M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
+                entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
                     switch (type) {
