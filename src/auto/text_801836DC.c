@@ -6576,7 +6576,11 @@ case 8: fn_801912AC(arg0); break;
 }
 #pragma cplusplus reset
 
+#pragma cplusplus reset
+#pragma opt_dead_code off
 void fn_8019079C(s32 arg0) { fn_801BE33C(arg0); if (arg0) return; }
+#pragma opt_dead_code reset
+#pragma cplusplus reset
 
 #pragma cplusplus off
 void fn_801907C8(void *arg0) {
