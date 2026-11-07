@@ -2835,7 +2835,7 @@ void fn_8033F7A0(void *arg0, void *status) {
         KpadNormalize(&M2C_FIELD(p, f32 *, 0x1C), arg1[0x2C], lbl_8057065C, lbl_8056F884);
         KpadNormalize(&M2C_FIELD(p, f32 *, 0x20), arg1[0x2D], lbl_8057065C, lbl_8056F884);
     } else if (type == 3 && arg1[0x36] == 0xC) {
-        f64 *d,*d1,*d2,*d3;
+        f64 *d;
         f32 w;
         s32 r;
         s32 i;
@@ -2863,18 +2863,18 @@ void fn_8033F7A0(void *arg0, void *status) {
         r = fn_802BF4D0(arg1, p + 8, 4);
         M2C_FIELD(p, s32 *, 0x48) = r;
         if (r >= 0) {
-            d = (f64 *)(p + 8);d1=(f64*)(p+16);d2=(f64*)(p+24);d3=(f64*)(p+32);
+            d = (f64 *)(p + 8);
             w = lbl_8056F890;
             KpadFilterF7A0(&lbl_804E9830[0],&d[0],w,lbl_805754B4);
-KpadFilterF7A0(&lbl_804E9830[1],d1,w,lbl_805754B4);
-KpadFilterF7A0(&lbl_804E9830[2],d2,w,lbl_805754B4);
-KpadFilterF7A0(&lbl_804E9830[3],d3,w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[1],&d[1],w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[2],&d[2],w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[3],&d[3],w,lbl_805754B4);
             if (lbl_8057067B != 0) {
                 lbl_80570678++;
                 KpadAverageF7A0(&lbl_804E9810[0],&d[0],lbl_80570678);
-KpadAverageF7A0(&lbl_804E9810[1],d1,lbl_80570678);
-KpadAverageF7A0(&lbl_804E9810[2],d2,lbl_80570678);
-KpadAverageF7A0(&lbl_804E9810[3],d3,lbl_80570678);
+KpadAverageF7A0(&lbl_804E9810[1],&d[1],lbl_80570678);
+KpadAverageF7A0(&lbl_804E9810[2],&d[2],lbl_80570678);
+KpadAverageF7A0(&lbl_804E9810[3],&d[3],lbl_80570678);
                 if ((f32)(u32)lbl_80570678 == w) {
                     lbl_8057067B = 0;
                     M2C_FIELD(p, s32 *, 0x48) = fn_802BF670(&lbl_80570670, arg1, lbl_804E9810[0] + lbl_804E9810[1] + lbl_804E9810[2] + lbl_804E9810[3]);
@@ -5424,6 +5424,19 @@ void fn_803442E0(void *arg0, s32 arg1) {
 }
 
 void fn_80344310(void) {
+    u32 i;
+    u8 *e;
+
+    if (lbl_80570694 != 0) {
+        for (i = 0; i < (u32) lbl_80570694; i++) {
+            e = (u8 *) lbl_80570690 + i * 0x70;
+            if (*(s32 *)e == 0) continue;
+            if (*(u32 *)(e + 4) & 0x20000000) {
+                *(u16 *)(e + 0x3C) = *(u16 *)(e + 0x3E);
+                *(u32 *)(e + 4) &= ~0x20000000;
+            }
+        }
+    }
 }
 
 void fn_803459B0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
@@ -7324,6 +7337,10 @@ for(i=0;i<15;i++) OSExceptionTable_805706C8[i]=(void *)OSDefaultExceptionHandler
 DBPrintf(messages+0x488);
 }
 
+void __OSDBJump(void) {
+    M2C_ERROR(/* unknown instruction: bla 0x60 */);
+}
+
 void *__OSSetExceptionHandler(u8 exception, void *handler) {
     extern void **OSExceptionTable_805706C8;
     void *old;
@@ -7781,7 +7798,8 @@ void __AIClockInit(s32 mode){
  reg=*(volatile u32*)0xCD800180;reg&=~0x100;reg|=mode<<8;reg&=~0x80;*(volatile u32*)0xCD800180=reg;
  *(volatile u32*)0xCD8001D0&=0x3fffffff;
  start0=OSGetTick();
- while(((OSGetTick()-start0)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
+ while(((OSGetTick()-start0)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100)
+ {}
  if(mode==0){reg=*(volatile u32*)0xCD8001CC;reg&=0xfffc003f;reg|=0xfc0;reg&=0xf803ffc0;reg|=0x04640000;*(volatile u32*)0xCD8001CC=reg;}
  else *(volatile u32*)0xCD8001CC=((((*(volatile u32*)0xCD8001CC&0xfffc003f)|0xffc0)&0xffffffc0)|0xe)&0xf803ffff|0x04b00000;
  start1=OSGetTick();while(((OSGetTick()-start1)*8)/((*(volatile u32*)0x800000F8/4)/125000)<100){}
@@ -8044,9 +8062,8 @@ return value;
 }
 
 void OSSaveFPUContext(s32 arg0, s32 arg1) {
-    M2C_UNK __OSSaveFPUContext(s32, s32, s32);
-
-    __OSSaveFPUContext(arg0, arg1, arg0);
+M2C_UNK __OSSaveFPUContext(s32, s32, s32);
+__OSSaveFPUContext(arg0, arg1, arg0);
 }
 
 s32 fn_8034C4D0(void) {
@@ -8074,7 +8091,9 @@ s32 fn_8034C4E0(void *arg0) {
 #pragma use_lmw_stmw reset
 
 void *OSGetStackPointer(void) {
-    return (void *)__builtin_frame_address(0);
+    register void *sp;
+    sp = (void *)__getreg(1);
+    return sp;
 }
 
 void fn_8034C680(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, void (*arg4)(void *, void *), void *arg5, void *arg6, void *arg7) {
