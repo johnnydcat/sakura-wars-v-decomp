@@ -30688,7 +30688,7 @@ VisibilityUpdateReturn fn_801C355C(void *arg0) {
  }else if(p==first||p==second)M2C_FIELD(p,u32*,0xB0)&=~1;
  else if((M2C_FIELD(p,u32*,0xA4)&0x1000000)&&count<15){
  M2C_FIELD(p,u32*,0xB0)&=~1;q=M2C_FIELD(p,void**,0x46C);
- if(q){if(M2C_FIELD(q,u32*,0xB0)&1){count++;M2C_FIELD(q,u32*,0xB0)&=~1;}}else count++;
+ if(q){if(M2C_FIELD(q,volatile u32*,0xB0)&1){count++;M2C_FIELD(q,u32*,0xB0)&=~1;}}else count++;
  }else if(M2C_FIELD(p,u32*,0x54)&0x20)M2C_FIELD(p,u32*,0xB0)&=~1;
  }
  }
