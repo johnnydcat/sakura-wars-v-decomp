@@ -5387,6 +5387,7 @@ return 0;
 #pragma push
 #pragma cplusplus off
 s32 fn_802158B4x(f32);
+#pragma dont_inline off
 void fn_80012738(void *arg0) {
     extern const f32 lbl_80570E60, lbl_80570E64;
     void *o;
@@ -5402,11 +5403,7 @@ void fn_80012738(void *arg0) {
         case 0:
             o = M2C_FIELD(arg0, void **, 0x44);
             if (o) {
-                if (o) {
-                    void *fp = M2C_FIELD(o, void **, 0x10);
-                    fp = M2C_FIELD(fp, void **, 8);
-                    ((void (*)(void *, s32))fp)(o, 1);
-                }
+                DeleteObj10(o);
                 M2C_FIELD(arg0, void **, 0x44) = 0;
             }
             o = (void *)fn_8000D760(0x38);
@@ -5518,6 +5515,7 @@ void fn_80012738(void *arg0) {
     }
     if (M2C_FIELD(arg0, s32 *, 0xB8) != 0 && M2C_FIELD(arg0, u32 *, 0xB8) != 5) M2C_FIELD(arg0, s32 *, 0x38) = 0;
 }
+#pragma dont_inline on
 #pragma pop
 
 #pragma dont_inline reset
@@ -17102,9 +17100,10 @@ void fn_8002B340(void *arg0, void *arg1) {
 extern "C" void fn_8002B424(void *arg0, s32 arg1, f32 farg0) {
 #pragma cplusplus on
     extern f32 lbl_805710A8,lbl_805710AC,lbl_805710B0,lbl_805710B4,lbl_805710B8;
+    DistanceBounds8002B424 range;
     f32 matrix[12], rotation[12], screen[16], temp[4], delta[4], origin[4], view[4], color[4], translate[4];
     f32 cx,cy,x,y,sx,sy, radius,px,py,width,height,cameraWidth,distance,totalDistance,falloff;
-    DistanceBounds8002B424 range;
+    
     f32 d;
     f32 quadX0,quadX1,quadY0,quadY1;
 
