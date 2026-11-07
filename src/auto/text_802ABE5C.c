@@ -423,6 +423,26 @@ s32 fn_802AC360(void *arg0) {
 #pragma cplusplus on
 extern "C" M2C_UNK fn_802B1890(void *, void **);
 extern "C" M2C_UNK OSSleepThread(void *);
+static inline void Sched_cancelIn(void *list, VJob *target) {
+    ListNode *end = (ListNode *) ((u8 *) list + 4);
+    ListNode *it;
+    ListNode *cur;
+    VJob *job;
+    void *sp8;
+
+    for (it = end->next; it != end;) {
+        cur = it;
+        it = it->next;
+        job = (VJob *) ((u8 *) cur - 4);
+        if (job == target) {
+            sp8 = cur;
+            fn_802B1890(list, &sp8);
+            job->unkC = 0;
+            job->slot2();
+            return;
+        }
+    }
+}
 extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
     typedef struct {
         u32 count;
@@ -619,8 +639,7 @@ s32 fn_802AC710(void *arg0) {
     return 0;
 }
 
-#pragma push
-#pragma opt_unroll_loops off
+#pragma optimize_for_size on
 u8 *fn_802AC770(u8 *arg0) {
     extern u8 lbl_80415ED4[];
     UnkElem18 *p;
@@ -631,9 +650,19 @@ u8 *fn_802AC770(u8 *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, void **, 8) = lbl_80415ED4;
-    UnkElem18_init((UnkElem18 *) (arg0 + 0x2C));
+    ((UnkElem18 *)(arg0+0x2C))->a=1.0f;
+((UnkElem18 *)(arg0+0x2C))->b=1.0f;
+((UnkElem18 *)(arg0+0x2C))->c=0.0f;
+((UnkElem18 *)(arg0+0x2C))->d=0.0f;
+((UnkElem18 *)(arg0+0x2C))->e=0.0f;
+((UnkElem18 *)(arg0+0x2C))->f=0.0f;
     for (; p < end; p++) {
-        UnkElem18_init(p);
+        p->a=1.0f;
+p->b=1.0f;
+p->c=0.0f;
+p->d=0.0f;
+p->e=0.0f;
+p->f=0.0f;
     }
     M2C_FIELD(arg0, s32 *, 0x94) = 0;
     M2C_FIELD(arg0, u8 *, 0x9C) = 0;
@@ -653,7 +682,7 @@ u8 *fn_802AC770(u8 *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28) = 0;
     return arg0;
 }
-#pragma pop
+#pragma optimize_for_size reset
 
 #pragma push
 #pragma opt_strength_reduction off
@@ -990,42 +1019,26 @@ OSRestoreInterrupts(irq.level);return 1;
 }
 #pragma opt_common_subs reset
 void fn_802AD1B0(void *arg0) {
-    s32 OSDisableInterrupts();
-    M2C_UNK OSRestoreInterrupts(s32);
-    s32 fn_802976A0(void);
-    M2C_UNK fn_80297B50(s32, s32);
-    void *fn_802AF000();
-    void fn_802AF370(u8 *, u8 *);
-    s32 level;
-    void *p;
-    void *q;
-    s32 j;
-    s32 i;
-    s32 temp;
-
-    level = OSDisableInterrupts();
-    if (M2C_FIELD(arg0, u8 *, 0x9C) == 0) {
-        OSRestoreInterrupts(level);
-        return;
-    }
-    p = arg0;
-    for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
-        q = p;
-        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
-            temp = M2C_FIELD(q, s32 *, 0xC);
-            if (temp != 0) {
-                fn_80297B50(fn_802976A0(), temp);
-                M2C_FIELD(q, s32 *, 0xC) = 0;
-            }
-            q = (void *) ((char *) q + 4);
-        }
-        p = (void *) ((char *) p + 0x10);
-    }
-    M2C_FIELD(arg0, s32 *, 0x8C) = 0;
-    fn_802AF370(fn_802AF000(), arg0);
-    M2C_FIELD(arg0, u8 *, 0x9C) = 0;
-    OSRestoreInterrupts(level);
-    return;
+s32 OSDisableInterrupts(); M2C_UNK OSRestoreInterrupts(s32);
+s32 fn_802976A0(void); M2C_UNK fn_80297B50(s32,s32);
+void *fn_802AF000(); void fn_802AF370(u8*,u8*);
+register s32 level; void *p; void *q; s32 j; s32 i; s32 temp;
+level=OSDisableInterrupts();
+if(M2C_FIELD(arg0,u8*,0x9C)==0){OSRestoreInterrupts(level);return;}
+p=arg0;
+for(j=0;j<M2C_FIELD(arg0,s32*,0x8C);j++){
+q=p;
+for(i=0;i<M2C_FIELD(arg0,s32*,0x90);i++){
+temp=M2C_FIELD(q,s32*,0xC);
+if(temp!=0){fn_80297B50(fn_802976A0(),temp);M2C_FIELD(q,s32*,0xC)=0;}
+q=(char*)q+4;
+}
+p=(char*)p+0x10;
+}
+M2C_FIELD(arg0,s32*,0x8C)=0;
+fn_802AF370(fn_802AF000(),arg0);
+M2C_FIELD(arg0,u8*,0x9C)=0;
+OSRestoreInterrupts(level);
 }
 
 void fn_802AD280(void *arg0, void *arg1, s32 arg2) {
