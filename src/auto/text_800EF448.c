@@ -12,10 +12,10 @@ static inline void *SelectionEntry36434(u32 index,u32 variant) {
  if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
  else entry=(u8*)list+index*16;
  if(!entry)return 0;
- list=M2C_FIELD(data,void**,0x38);
+ objects=M2C_FIELD(data,void**,0x38);
  id=((u32*)entry)[variant+1];
- if(!list || id>=M2C_FIELD(data,u32*,0x3c))return 0;
- return ((void**)list)[id];
+ if(!objects || id>=M2C_FIELD(data,u32*,0x3c))return 0;
+ return ((void**)objects)[id];
 }
 static inline void SelectionVec36434(void *p,f32 x,f32 y,f32 z,f32 w) {
  M2C_FIELD(p,f32*,0)=x;M2C_FIELD(p,f32*,4)=y;M2C_FIELD(p,f32*,8)=z;M2C_FIELD(p,f32*,12)=w;
