@@ -408,6 +408,7 @@ static inline u32 HeapFreeSizeAligned(u32 align, void *heap) {
     u32 minOffset;
     void *block;
     u32 mask;
+    u32 start;
 
     if (*(u32 *)((u8 *)heap + 0x38) & 4) {
         fn_803519D0((u8 *)heap + 0x20);
@@ -4022,14 +4023,16 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     for (blk = M2C_FIELD(list, u8 **, 0); blk != NULL; blk = M2C_FIELD(blk, u8 **, 0xC)) {
         data = (u32) blk + 0x10;
         size = M2C_FIELD(blk, u32 *, 4);
-        candidate = ~(arg2 - 1) & (arg2 + data - 1);
+        candidate = (arg2 + data - 1) & ~(arg2 - 1);
 
-        if (size >= arg1 + (candidate - data) && best > size) {
-            found = blk;
-            best = size;
-            addr = candidate;
-            if (firstFit || size == arg1) {
-                break;
+        if (size >= arg1 + (candidate - data)) {
+            if (best > size) {
+                found = blk;
+                best = size;
+                addr = candidate;
+                if (firstFit || size == arg1) {
+                    break;
+                }
             }
         }
     }
