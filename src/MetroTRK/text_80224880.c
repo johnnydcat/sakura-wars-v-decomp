@@ -2719,12 +2719,11 @@ s32 fn_80228D9C(s32 arg0) {
             fn_80226A8C((TRKBufferBody *) arg0, *state);
             state++;
         }
-        state = (u32 *) gTRKCPUState;
-        fn_80226A8C((TRKBufferBody *) arg0, state[0x20]);
-        fn_80226A8C((TRKBufferBody *) arg0, state[0x21]);
-        fn_80226A8C((TRKBufferBody *) arg0, state[0x22]);
-        fn_80226A8C((TRKBufferBody *) arg0, state[0x23]);
-        err = fn_80226A8C((TRKBufferBody *) arg0, state[0x24]);
+        fn_80226A8C((TRKBufferBody *) arg0, M2C_FIELD(gTRKCPUState, u32 *, 0x80));
+        fn_80226A8C((TRKBufferBody *) arg0, M2C_FIELD(gTRKCPUState, u32 *, 0x84));
+        fn_80226A8C((TRKBufferBody *) arg0, M2C_FIELD(gTRKCPUState, u32 *, 0x88));
+        fn_80226A8C((TRKBufferBody *) arg0, M2C_FIELD(gTRKCPUState, u32 *, 0x8C));
+        err = fn_80226A8C((TRKBufferBody *) arg0, M2C_FIELD(gTRKCPUState, u32 *, 0x90));
     }
     if (err == 0) {
         reg = *fn_802298A0p(0xd4);
@@ -2740,7 +2739,7 @@ s32 fn_80228D9C(s32 arg0) {
     }
     if (err == 0) {
         size2 = 0x400;
-        err = fn_802282E8(reply, M2C_FIELD(gTRKCPUState, u32 *, 0x80) & ~0x3FF, &size2, 0, 1);
+        err = fn_802282E8(reply, M2C_FIELD(gTRKCPUState, s32 *, 0x80) & ~0x3FF, &size2, 0, 1);
         fn_80226958((TRKBufferBody *) arg0, (const u8 *) reply, 0x400);
     }
     return err;
