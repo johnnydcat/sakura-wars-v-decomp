@@ -24667,7 +24667,7 @@ s32 fn_801B6EE0(void *arg0) {
  valid=0;
  if((u32)(M2C_FIELD(M2C_FIELD(M2C_FIELD(lbl_8056FF88,void**,0x88),void**,0x80),s32*,0x4C)-1)<=14)valid=1;
  if(valid)return 0;
- if(other!=15 || state!=6 || ((id=M2C_FIELD(p,s32*,0x94),id!=5)&&(u32)id!=0xFFFFC355)){
+ if(other!=15 || state!=6 || ((id=M2C_FIELD(p,s32*,0x94),id!=5)&&id!=0xC355)){
  a=M2C_FIELD(arg0,s16*,0x60);
  if(a==0){
  b=M2C_FIELD(arg0,s16*,0x78);
