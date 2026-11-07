@@ -5058,7 +5058,8 @@ void fn_80012040(s32 arg0, s32 arg1) {
     fn_800141C4(lbl_8056FCF0, arg0, arg1);
 }
 
-s32 fn_80012054(s32 arg0) {
+#pragma cplusplus on
+extern "C" s32 fn_80012054(s32 arg0) {
     u32 fn_800145BC(char *);
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
