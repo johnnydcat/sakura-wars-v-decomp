@@ -8614,6 +8614,19 @@ void fn_80238668(void *arg0) {
 }
 
 extern const f32 lbl_803CC6D8;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 CriDot32(const f32 *a, const f32 *b) {
+    f32 s;
+    s = a[0]*b[0]; s += a[1]*b[1]; s += a[2]*b[2]; s += a[3]*b[3]; s += a[4]*b[4]; s += a[5]*b[5]; s += a[6]*b[6]; s += a[7]*b[7];
+    s += a[8]*b[8]; s += a[9]*b[9]; s += a[10]*b[10]; s += a[11]*b[11]; s += a[12]*b[12]; s += a[13]*b[13]; s += a[14]*b[14]; s += a[15]*b[15];
+    s += a[16]*b[16]; s += a[17]*b[17]; s += a[18]*b[18]; s += a[19]*b[19]; s += a[20]*b[20]; s += a[21]*b[21]; s += a[22]*b[22]; s += a[23]*b[23];
+    s += a[24]*b[24]; s += a[25]*b[25]; s += a[26]*b[26]; s += a[27]*b[27]; s += a[28]*b[28]; s += a[29]*b[29]; s += a[30]*b[30]; s += a[31]*b[31];
+    return s;
+}
+#pragma pop
+#pragma optimization_level 3
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *base = c;
     f32 *lo = out;
@@ -8622,7 +8635,6 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *hi2 = out + 63;
     s32 i;
     f32 sum;
-    f32 total;
 
 #define DOT32(a, b) \
     sum = a[0]*b[0]; sum += a[1]*b[1]; sum += a[2]*b[2]; sum += a[3]*b[3]; sum += a[4]*b[4]; sum += a[5]*b[5]; sum += a[6]*b[6]; sum += a[7]*b[7]; \
@@ -8646,13 +8658,14 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
         *lo2++ = sum;
         *hi2-- = sum;
     } while (--i);
-    total = in[0]; total += in[1]; total += in[2]; total += in[3]; total += in[4]; total += in[5]; total += in[6]; total += in[7];
-    total += in[8]; total += in[9]; total += in[10]; total += in[11]; total += in[12]; total += in[13]; total += in[14]; total += in[15];
-    total += in[16]; total += in[17]; total += in[18]; total += in[19]; total += in[20]; total += in[21]; total += in[22]; total += in[23];
-    total += in[24]; total += in[25]; total += in[26]; total += in[27]; total += in[28]; total += in[29]; total += in[30]; total += in[31];
-    out[48] = -total;
+    sum = in[0]; sum += in[1]; sum += in[2]; sum += in[3]; sum += in[4]; sum += in[5]; sum += in[6]; sum += in[7];
+    sum += in[8]; sum += in[9]; sum += in[10]; sum += in[11]; sum += in[12]; sum += in[13]; sum += in[14]; sum += in[15];
+    sum += in[16]; sum += in[17]; sum += in[18]; sum += in[19]; sum += in[20]; sum += in[21]; sum += in[22]; sum += in[23];
+    sum += in[24]; sum += in[25]; sum += in[26]; sum += in[27]; sum += in[28]; sum += in[29]; sum += in[30]; sum += in[31];
+    out[48] = -sum;
 #undef DOT32
 }
+#pragma optimization_level reset
 
 void fn_80238C88(f32 *arg0, f32 *arg1, s16 *arg2) {
     const f32 *c = lbl_803CC6E0;
@@ -24402,16 +24415,20 @@ void fn_8025A3C4(s32 *arg0) {
     arg0[3] = d;
 }
 
+#pragma push
+#pragma opt_propagation off
+#pragma opt_strength_reduction off
 void fn_8025A3F0(void *arg0) {
     typedef struct { u32 a, b; } Pair;
     u8 *p;
+    u32 *dst;
+    u32 stride;
     s32 i;
 
     p = M2C_FIELD(arg0, u8 **, 0x24);
     __dcbt(p, 0);
     switch ((u32)p & 7) {
     case 0: {
-        u32 stride;
         f64 *d;
         u8 *q = p;
         f64 v1, v2, v3, v4, v5, v6, v7;
@@ -24435,64 +24452,30 @@ void fn_8025A3F0(void *arg0) {
         break;
     }
     case 4: {
-        u32 stride;
-        u32 *dst;
-        stride = M2C_FIELD(arg0, u32 *, 0x20);
-        dst = M2C_FIELD(arg0, u32 **, 0x18);
-        {
-
-            *(Pair *)(dst + 0) = *(Pair *)p;
-            p += stride;
-
-        }
-        {
-
-            *(Pair *)(dst + 2) = *(Pair *)p;
-            p += stride;
-
-        }
-        {
-
-            *(Pair *)(dst + 4) = *(Pair *)p;
-            p += stride;
-
-        }
-        {
-
-            *(Pair *)(dst + 6) = *(Pair *)p;
-            p += stride;
-
-        }
-        {
-
-            *(Pair *)(dst + 8) = *(Pair *)p;
-            p += stride;
-
-        }
-        {
-
-            *(Pair *)(dst + 10) = *(Pair *)p;
-            p += stride;
-
-        }
-        {
-
-            *(Pair *)(dst + 12) = *(Pair *)p;
-            p += stride;
-
-        }
-        {
-
-            *(Pair *)(dst + 14) = *(Pair *)p;
-            p += stride;
-
-        }
+        u32 a,b,c,d;
+        u8 *q = p;
+        stride = M2C_FIELD(arg0,u32*,0x20);
+        dst = M2C_FIELD(arg0,u32**,0x18);
+        a=*(u32*)p; b=*(u32*)(p+4);
+        c=*(u32*)(q+=stride); d=*(u32*)(q+4);
+        dst[0]=a; dst[1]=b;
+        a=*(u32*)(q+=stride); b=*(u32*)(q+4);
+        dst[2]=c; dst[3]=d;
+        c=*(u32*)(q+=stride); d=*(u32*)(q+4);
+        dst[4]=a; dst[5]=b;
+        a=*(u32*)(q+=stride); b=*(u32*)(q+4);
+        dst[6]=c; dst[7]=d;
+        c=*(u32*)(q+=stride); d=*(u32*)(q+4);
+        dst[8]=a; dst[9]=b;
+        a=*(u32*)(q+=stride); b=*(u32*)(q+4);
+        dst[10]=c; dst[11]=d;
+        c=*(u32*)(q+=stride); d=*(u32*)(q+4);
+        dst[12]=a; dst[13]=b;
+        dst[14]=c; dst[15]=d;
         break;
     }
     case 2:
     case 6: {
-        u32 stride;
-        u32 *dst;
         u16 *q = (u16 *)p;
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
@@ -24571,9 +24554,7 @@ void fn_8025A3F0(void *arg0) {
         break;
     }
     case 1:
-    case 5: {
-        u32 stride;
-        u32 *dst;
+    case 5:
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         {
@@ -24673,11 +24654,8 @@ void fn_8025A3F0(void *arg0) {
 
         }
         break;
-    }
     case 3:
-    case 7: {
-        u32 stride;
-        u32 *dst;
+    case 7:
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         {
@@ -24778,8 +24756,8 @@ void fn_8025A3F0(void *arg0) {
         }
         break;
     }
-    }
 }
+#pragma pop
 
 #pragma dont_inline off
 void fn_8025A8D0(void *arg0) {
