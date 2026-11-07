@@ -97,11 +97,11 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void fn_80358F10(void *);
 
-f32 lbl_804AA400[20];
-#define lbl_804AA410 (lbl_804AA400 + 4)
-#define lbl_804AA420 (lbl_804AA400 + 8)
-#define lbl_804AA430 (lbl_804AA400 + 12)
-#define lbl_804AA440 (lbl_804AA400 + 16)
+static f32 lbl_804AA400[4];
+static f32 lbl_804AA410[4];
+static f32 lbl_804AA420[4];
+static f32 lbl_804AA430[4];
+static f32 lbl_804AA440[4];
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
@@ -4479,7 +4479,7 @@ else{p[0x8c1]=251;M2C_FIELD(p,s32*,0x8b8)=0;}
 p[0x8c3]=id;M2C_FIELD(p,s32*,0x8d8)=1;M2C_FIELD(p,s32*,0x8bc)=0;p[0x983]=100;p[0x986]=0;p[0x98d]=0;p[0x990]=p[0x8c1];
 address=0x1770;size=1;cmd.command=0x17;cmd.length=6;cmd.callback=fn_802C1CB0;
 memcpy(cmd.data,&address,4);memcpy(cmd.data+4,&size,2);
-cmd.buffer=(s32)(p+0x934);cmd.size=size;cmd.address=address;copy=cmd;
+cmd.size=size;cmd.buffer=(s32)(p+0x934);cmd.address=address;copy=cmd;
 {
 s32 level,inner; s8 count; s32 pos,end;
 level=OSDisableInterrupts();inner=OSDisableInterrupts();
