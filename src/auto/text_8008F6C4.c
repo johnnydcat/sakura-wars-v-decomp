@@ -1,5 +1,6 @@
 /* Functions from 0x8008F6C4 to 0x800924D8, found by decomp-toolkit. */
 #include "common.h"
+static inline u8 IterChar8F8D0(const void *it) { return M2C_FIELD(it, u8 *, 0xC); }
 void *fn_803AF448(void *);
 M2C_UNK fn_8037D0E8(void *, M2C_UNK);
 s32 fn_803ACD98(s32 *, s32, s32, M2C_UNK);
@@ -202,7 +203,23 @@ void fn_8008F73C(s32 *arg0, const Variant *arg1) {
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
+#pragma push
+#pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
 void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
@@ -250,33 +267,28 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
     const char *s;
     void *obj;
     s32 count;
+    s32 c;
+    void **tmp2obj, **tmp1obj;
+    const char *ch;
+    s32 zero=0;
+    const char *first,*second,*color,*close,*unknown,*endtag,*at;
+    s32 context=arg2;
+    s32 *self=arg0;
 
 #define APPEND(src) \
     s = (src); \
     if (s != NULL && *s != 0) { \
         len = strlen((s32) s); \
         cur = *arg0; \
-        if (s != NULL && len > 0) { \
-            if (cur == 0) { \
-                cur = fn_803ACD98(arg0, (s32) s, len, 0); \
-            } else { \
-                cur = fn_803ACF1C(arg0, cur, s); \
-            } \
-        } \
+        cur = String_AppendBuffer(arg0, cur, s, len); \
         *arg0 = cur; \
     }
 #define APPEND_CH() \
-    if ((s8) it.ch != 0) { \
-        s = (const char *) &it.ch; \
-        len = strlen((s32) s); \
+    if ((s8) c != 0) { \
+        s = ch; \
+        len = strlen((s32) &it.ch); \
         cur = *arg0; \
-        if (s != NULL && len > 0) { \
-            if (cur == 0) { \
-                cur = fn_803ACD98(arg0, (s32) s, len, 0); \
-            } else { \
-                cur = fn_803ACF1C(arg0, cur, s); \
-            } \
-        } \
+        cur = String_AppendBuffer(arg0, cur, s, len); \
         *arg0 = cur; \
     }
 #define RELEASE(o) \
@@ -289,52 +301,54 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
         } \
     }
 
-    *arg0 = 0;
+    *arg0 = zero;
     fn_803AD000(&it);
     it.vtable = lbl_80439F78;
     fn_803AD05C(&it, arg1);
     if (it.state != 2) {
+        ch=(const char *)&it.ch;tmp2obj=&tmp2.obj;tmp1obj=&tmp1.obj;
+        color=lbl_8056F3F0;close=lbl_8056F3F8;unknown=lbl_8056F3FC;endtag=lbl_8056F400;at=lbl_8056F404;second=lbl_8056F3EC;first=lbl_8056F3E4;
         while (it.state != 2) {
             if (fn_80090750(&it, (s32) lbl_8056F3E0)) {
-                APPEND(lbl_8056F3E4)
+                APPEND(first)
             } else if (fn_80090750(&it, (s32) lbl_8056F3E8)) {
-                APPEND(lbl_8056F3EC)
+                APPEND(second)
             } else if ((s8) it.ch == 0x3C) {
                 fn_803AD110(&it, 1);
-                if (it.ch == 0x63) {
-                    APPEND(lbl_8056F3F0)
+                if ((s32)it.ch == 0x63) {
+                    APPEND(color)
                     fn_803AD110(&it, 1);
-                    while (it.state != 2 && it.ch != 0x3E) {
+                    while (it.state != 2 && (c=it.ch) != 0x3E) {
                         APPEND_CH()
                         fn_803AD110(&it, 1);
                     }
-                    APPEND(lbl_8056F3F8)
+                    APPEND(close)
                     fn_803AD110(&it, 1);
                 } else {
                     tag = fn_8008F6C4(&it);
                     if (tag == -1) {
-                        APPEND(lbl_8056F3FC)
-                        while (it.state != 2 && it.ch != 0x3E) {
+                        APPEND(unknown)
+                        while (it.state != 2 && (c=it.ch) != 0x3E) {
                             APPEND_CH()
                             fn_803AD110(&it, 1);
                         }
-                        APPEND(lbl_8056F400)
+                        APPEND(endtag)
                         fn_803AD110(&it, 1);
                     } else {
                         num = fn_8009094C(&it);
-                        var.obj = NULL;
-                        var.value.i = 0;
-                        var.type = 0;
+                        var.obj = (void *)zero;
+                        var.value.i = zero;
+                        var.type = zero;
                         if (arg2 != 0) {
                             fn_800A5464(&tmp1, arg2, tag, num);
                             fn_8009AE54(&var, &tmp1);
-                            if (&tmp1.obj != NULL) {
+                            if (tmp1obj != NULL) {
                                 RELEASE(tmp1.obj)
                             }
                         } else {
                             fn_800A6B68(&tmp2, tag, num);
                             fn_8009AE54(&var, &tmp2);
-                            if (&tmp2.obj != NULL) {
+                            if (tmp2obj != NULL) {
                                 RELEASE(tmp2.obj)
                             }
                         }
@@ -351,22 +365,17 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                             } else {
                                 s = lbl_8056FC10;
                             }
-                            if (s != NULL && len > 0) {
-                                if (cur == 0) {
-                                    cur = fn_803ACD98(arg0, (s32) s, len, 0);
-                                } else {
-                                    cur = fn_803ACF1C(arg0, cur, s);
-                                }
-                            }
+                            cur = String_AppendBuffer(arg0, cur, s, len);
                             *arg0 = cur;
                         } else {
-                            if (str != 0) {
-                                M2C_FIELD(str, s32 *, 8) = M2C_FIELD(str, s32 *, 8) + 1;
+                            cur=str;
+                            if (cur != 0) {
+                                M2C_FIELD(cur, s32 *, 8) = M2C_FIELD(cur, s32 *, 8) + 1;
                             }
-                            *arg0 = str;
+                            *arg0 = cur;
                         }
                         RELEASE((void *) str)
-                        while (it.state != 2 && it.ch != 0x3E) {
+                        while (it.state != 2 && (s32)it.ch != 0x3E) {
                             fn_803AD110(&it, 1);
                         }
                         fn_803AD110(&it, 1);
@@ -376,9 +385,10 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
                     }
                 }
             } else if ((s8) it.ch == 0x40) {
-                APPEND(lbl_8056F404)
+                APPEND(at)
                 fn_803AD110(&it, 1);
             } else {
+                c=it.ch;
                 APPEND_CH()
                 fn_803AD110(&it, 1);
             }
@@ -389,6 +399,15 @@ void fn_8008F8D0(s32 *arg0, s32 arg1, s32 arg2) {
 #undef APPEND_CH
 #undef RELEASE
 }
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
+#pragma pop
+#pragma use_lmw_stmw reset
 #pragma pop
 
 #pragma push
