@@ -7,25 +7,24 @@ typedef struct {
 } Vec3;
 
 typedef struct {
-    s32 unk0[2];
-    Vec3 a;
-    s32 unk14[2];
-    Vec3 b;
-    s32 unk28[2];
-    Vec3 c;
-    u8 unk3C[0x6C];
-    Vec3 srcA;
-    Vec3 srcB;
-} Obj803EA948;
+    u32 unk0;
+    u32 unk4;
+    Vec3 v;
+} Entry800924D8;
 
-static inline void fn_800924D8_set(u8 *obj, const Vec3 *a, const Vec3 *b, const Vec3 *c) {
-    *(Vec3 *)(obj + 0x8) = *a;
-    *(Vec3 *)(obj + 0x1C) = *b;
-    *(Vec3 *)(obj + 0x30) = *c;
-}
+static Entry800924D8 lbl_803EA948[3] = {
+    { 0, 0, { 0.0f, 0.0f, 0.0f } },
+    { 0, 0, { 0.0f, 0.0f, 0.0f } },
+    { 0, 0, { 0.0f, 0.0f, 0.0f } },
+};
+static u8 lbl_803EA9A4_pad[0x6C] = { 0 };
+static Vec3 lbl_803EA9F0 = { 0.0f, 0.0f, 0.0f };
+static Vec3 lbl_803EA9FC = { 0.0f, 0.0f, 0.0f };
+
+extern const Vec3 lbl_803C9750;
 
 void fn_800924D8(void) {
-    extern const Vec3 lbl_803C9750;
-    extern u8 lbl_803EA948[];
-    fn_800924D8_set(lbl_803EA948, (Vec3 *)(lbl_803EA948 + 0xA8), (Vec3 *)(lbl_803EA948 + 0xB4), &lbl_803C9750);
+    lbl_803EA948[0].v = lbl_803EA9F0;
+    lbl_803EA948[1].v = lbl_803EA9FC;
+    lbl_803EA948[2].v = lbl_803C9750;
 }
