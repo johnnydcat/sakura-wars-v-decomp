@@ -4412,8 +4412,8 @@ s32 DVDSetAutoFatalMessaging(s32 arg0) {
  void __DVDShowFatalMessage();
  extern s32 FatalFunc_80570548;
  M2C_UNK level=OSDisableInterrupts();
- s32 old=FatalFunc_80570548 != 0;
- void (*func)()=0;
+ s32 old=(u32)FatalFunc_80570548 > 0;
+ register void (*func)()=0;
  if(arg0) func=__DVDShowFatalMessage;
  FatalFunc_80570548=(s32)func;
  OSRestoreInterrupts(level);
@@ -8783,6 +8783,7 @@ void GXSetMisc(s32 arg0, u32 arg1) {
     }
 }
 
+#pragma global_optimizer off
 void fn_80312F50(void) {
     extern void *__GXData;
     void fn_80313770(void);
@@ -8803,6 +8804,7 @@ void fn_80312F50(void) {
     *(volatile s32 *)0xCC008000 = 0;
     fn_802D5380();
 }
+#pragma global_optimizer reset
 void fn_80312FB0(void) {
     M2C_UNK PPCMtwpar(M2C_UNK);
     s32 fn_802D5480();
@@ -9488,35 +9490,33 @@ u32 fn_803140F0(f32 farg0) {
     return lines;
 }
 
-#pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_803141C0(u8 *arg0, u32 arg1) {
-    extern void *__GXData;
-    void *gx;
-    u32 reg0;
-    u32 reg1;
-    u32 reg2;
-
-    reg0 = 0;
-    reg0 = __rlwimi(reg0, arg0[0], 0, 24, 31);
-    reg0 = __rlwimi(reg0, arg0[3], 8, 16, 23);
-    reg0 = __rlwimi(reg0, 0x4F, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
-    reg1 = 0;
-    reg1 = __rlwimi(reg1, arg0[2], 0, 24, 31);
-    reg1 = __rlwimi(reg1, arg0[1], 8, 16, 23);
-    reg1 = __rlwimi(reg1, 0x50, 24, 0, 7);
-    reg2 = 0;
-    reg2 = __rlwimi(reg2, arg1, 0, 8, 31);
-    reg2 = __rlwimi(reg2, 0x51, 24, 0, 7);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
-    *(volatile u32 *) 0xCC008000 = reg1;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg2;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+ void *gx;
+ u32 reg0,reg1,reg2;
+ u32 component;
+ reg0=0;
+ reg0=__rlwimi(reg0,arg0[0],0,24,31);
+ reg0=__rlwimi(reg0,arg0[3],8,16,23);
+ reg0=__rlwimi(reg0,0x4F,24,0,7);
+ *(volatile u8*)0xCC008000=0x61;
+ *(volatile u32*)0xCC008000=reg0;
+ reg1=0;
+ reg1=__rlwimi(reg1,arg0[2],0,24,31);
+ component=arg0[1];
+ reg1=__rlwimi(reg1,component,8,16,23);
+ reg1=__rlwimi(reg1,0x50,24,0,7);
+ reg2=0;
+ reg2=__rlwimi(reg2,arg1,0,8,31);
+ reg2=__rlwimi(reg2,0x51,24,0,7);
+ *(volatile u8*)0xCC008000=0x61;
+ gx=__GXData;
+ *(volatile u32*)0xCC008000=reg1;
+ *(volatile u8*)0xCC008000=0x61;
+ *(volatile u32*)0xCC008000=reg2;
+ M2C_FIELD(gx,u16*,2)=0;
 }
-#pragma opt_common_subs reset
+#pragma global_optimizer reset
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
 u16 *gx;
@@ -10424,11 +10424,9 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     extern void *__GXData;
     void *gx;
     u32 reg;
-    s32 id;
 
     reg = 0;
     reg = __rlwimi(reg, arg1, 0, 30, 31);
-    id = arg0 + 0x10;
     reg = __rlwimi(reg, arg2, 2, 28, 29);
     reg = __rlwimi(reg, arg3, 4, 25, 27);
     reg = __rlwimi(reg, arg9, 7, 23, 24);
@@ -10437,7 +10435,7 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     reg = __rlwimi(reg, arg6, 16, 13, 15);
     reg = __rlwimi(reg, arg8, 19, 12, 12);
     reg = __rlwimi(reg, arg7, 20, 11, 11);
-    reg = __rlwimi(reg, id, 24, 0, 7);
+    reg = __rlwimi(reg, arg0 + 0x10, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
@@ -10719,30 +10717,28 @@ void fn_80316110(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
+#pragma opt_common_subs off
 void fn_80316170(s32 arg0, u32 *arg1) {
-    extern void *__GXData;
-    u32 color = *arg1;
-    u32 reg;
-    u32 reg2;
-    void *gx;
-
-    reg = (arg0 * 2 + 0xE0) << 24;
-    reg = __rlwimi(reg, color, 8, 24, 31);
-    reg = __rlwimi(reg, color, 12, 12, 19);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg;
-    reg2 = (arg0 * 2 + 0xE1) << 24;
-    gx = __GXData;
-    reg2 = __rlwimi(reg2, color, 24, 24, 31);
-    reg2 = __rlwimi(reg2, color, 28, 12, 19);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg2;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg2;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg2;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+extern void *__GXData;
+void *gx; u32 reg2; u32 reg; u32 color=*arg1; u32 id=arg0*2;
+reg=(id+0xE0)<<24;
+reg=__rlwimi(reg,color,8,24,31);
+reg=__rlwimi(reg,color,12,12,19);
+*(volatile u8 *)0xCC008000=0x61;
+*(volatile u32 *)0xCC008000=reg;
+id+=0xE1; reg2=id<<24;
+gx=__GXData;
+*(volatile u8 *)0xCC008000=0x61;
+reg2=__rlwimi(reg2,color,24,24,31);
+reg2=__rlwimi(reg2,color,28,12,19);
+*(volatile u32 *)0xCC008000=reg2;
+*(volatile u8 *)0xCC008000=0x61;
+*(volatile u32 *)0xCC008000=reg2;
+*(volatile u8 *)0xCC008000=0x61;
+*(volatile u32 *)0xCC008000=reg2;
+M2C_FIELD(gx,u16 *,2)=0;
 }
+#pragma opt_common_subs reset
 
 void fn_803161D0(s32 arg0, u32 *arg1) {
     extern void *__GXData;
@@ -10768,26 +10764,26 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
+#pragma global_optimizer off
 void fn_80316240(s32 arg0, u32 *arg1) {
-    extern void *__GXData;
-    u32 reg0;
-    u32 reg1;
-    u32 color = *arg1;
-
-    reg0 = (arg0 * 2 + 0xE0) << 24;
-    reg0 = __rlwimi(reg0, color, 8, 24, 31);
-    reg0 = __rlwimi(reg0, color, 12, 12, 19);
-    reg0 = __rlwimi(reg0, 8, 20, 8, 11);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
-    reg1 = (arg0 * 2 + 0xE1) << 24;
-    reg1 = __rlwimi(reg1, color, 24, 24, 31);
-    reg1 = __rlwimi(reg1, color, 28, 12, 19);
-    reg1 = __rlwimi(reg1, 8, 20, 8, 11);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
-    M2C_FIELD(__GXData, u16 *, 2) = 0;
+ u32 reg0, reg1;
+ u32 color=*arg1;
+ void *gx=__GXData;
+ reg0=(arg0*2+0xE0)<<24;
+ reg1=(arg0*2+0xE1)<<24;
+ reg0=__rlwimi(reg0,color,8,24,31);
+ reg0=__rlwimi(reg0,color,12,12,19);
+ reg0=__rlwimi(reg0,8,20,8,11);
+ *(volatile u8*)0xCC008000=0x61;
+ *(volatile u32*)0xCC008000=reg0;
+ reg1=__rlwimi(reg1,color,24,24,31);
+ reg1=__rlwimi(reg1,color,28,12,19);
+ reg1=__rlwimi(reg1,8,20,8,11);
+ *(volatile u8*)0xCC008000=0x61;
+ *(volatile u32*)0xCC008000=reg1;
+ M2C_FIELD(gx,u16*,2)=0;
 }
+#pragma global_optimizer reset
 
 void fn_803162A0(u32 arg0, u32 arg1) {
     extern void *__GXData;
@@ -11208,13 +11204,14 @@ void fn_80316C30(u32 arg0, u32 arg1) {
     extern void *__GXData;
     void __GXFlushTextureState(void);
     u32 *reg = (u32 *)((u8 *)__GXData + 0x7C);
+    u32 a = arg0;
 
     *reg = __rlwimi(*reg, arg1, 22, 9, 9);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = *reg;
     __GXFlushTextureState();
     *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = arg0 | 0x68000000;
+    *(volatile u32 *) 0xCC008000 = a | 0x68000000;
     __GXFlushTextureState();
 }
 
@@ -11289,12 +11286,12 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
-    register void *gx = __GXData;
+    s32 *gx = __GXData;
 
-    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
+    if (gx[0x5FC / 4]) {
         fn_80313770();
     }
-    if (M2C_FIELD(gx, s32 *, 0) == 0) {
+    if (!gx[0]) {
         fn_80313B40();
     }
     *(volatile u8 *)0xCC008000 = 0x40;
