@@ -8613,7 +8613,10 @@ void fn_80238668(void *arg0) {
     fn_80248F84();
 }
 
+#pragma push
+#pragma sdata_threshold 0
 extern const f32 lbl_803CC6D8;
+#pragma pop
 #pragma optimization_level 3
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *base = c;
