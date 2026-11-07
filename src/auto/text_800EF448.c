@@ -29829,17 +29829,18 @@ M2C_UNK fn_8012925C(void *arg0, s32 arg1) {
     extern const f32 lbl_80572B04;
     extern const f32 lbl_80572B08;
     void *temp_r31;
+    void *manager;
 
-    switch (arg1) {
-    case 0x30:
+    if (arg1 == 0x30) {
+        manager = (void *)lbl_8056FF88;
         temp_r31 = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
-        fn_801AF724(GetField88(),
+        fn_801AF724(manager != NULL ? M2C_FIELD(manager, void **, 0x88) : NULL,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B00, lbl_80572B04, lbl_80572B04);
-        fn_801AF724(GetField88(),
+        manager = (void *)lbl_8056FF88;
+        fn_801AF724((void *) lbl_8056FF88 != NULL ? M2C_FIELD((void *) lbl_8056FF88, void **, 0x88) : NULL,
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(temp_r31, s32 *, 0x90), 0, 1,
                     lbl_80572B08, lbl_80572B04, lbl_80572B04);
-        break;
     }
 }
 #pragma pop
@@ -46056,4 +46057,10 @@ s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
 extern f32 lbl_805724C0;
-
+#pragma push
+#pragma inline all
+static inline void *GetActorBB4(void) {
+    extern M2C_UNK lbl_8056FFBC;
+    return M2C_FIELD((void *)lbl_8056FFBC, void **, 0xBB4);
+}
+#pragma pop
