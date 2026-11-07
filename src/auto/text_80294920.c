@@ -1,5 +1,32 @@
 /* Functions from 0x80294920 to 0x80299FC0, found by decomp-toolkit. */
 #include "common.h"
+static inline void CopySnapshot95DB0(void *dst,const void *src) {
+u16 v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11;
+v0=M2C_FIELD(src,u16*,0);
+v1=M2C_FIELD(src,u16*,2);
+v2=M2C_FIELD(src,u16*,4);
+v3=M2C_FIELD(src,u16*,6);
+v4=M2C_FIELD(src,u16*,8);
+v5=M2C_FIELD(src,u16*,10);
+v6=M2C_FIELD(src,u16*,12);
+v7=M2C_FIELD(src,u16*,14);
+v8=M2C_FIELD(src,u16*,16);
+v9=M2C_FIELD(src,u16*,18);
+v10=M2C_FIELD(src,u16*,20);
+v11=M2C_FIELD(src,u16*,22);
+M2C_FIELD(dst,u16*,0)=v0;
+M2C_FIELD(dst,u16*,2)=v1;
+M2C_FIELD(dst,u16*,4)=v2;
+M2C_FIELD(dst,u16*,6)=v3;
+M2C_FIELD(dst,u16*,8)=v4;
+M2C_FIELD(dst,u16*,10)=v5;
+M2C_FIELD(dst,u16*,12)=v6;
+M2C_FIELD(dst,u16*,14)=v7;
+M2C_FIELD(dst,u16*,16)=v8;
+M2C_FIELD(dst,u16*,18)=v9;
+M2C_FIELD(dst,u16*,20)=v10;
+M2C_FIELD(dst,u16*,22)=v11;
+}
 static inline void CopyValues95DB0(void *dst,u16 v0,u16 v1,u16 v2,u16 v3,u16 v4,u16 v5,u16 v6,u16 v7,u16 v8,u16 v9,u16 v10,u16 v11) {
 M2C_FIELD(dst,u16*,0)=v0;
 M2C_FIELD(dst,u16*,2)=v1;
@@ -896,6 +923,7 @@ void fn_80295CD0(void *arg0, u16 *arg1) {
 
 #pragma cplusplus on
 extern "C" M2C_UNK fn_80296FC0(void*,void*,s32);
+#pragma cplusplus on
 extern "C" s32 fn_80295DB0(void *arg0, void *arg1) {
 s32 d1e,d20,d22,d24,d26,d28,d2a,d2c,d2e,d30,d32,d34;
 s32 ret;
@@ -908,7 +936,7 @@ flag=0;
 if(M2C_FIELD(arg0,void**,0)!=NULL&&M2C_FIELD(M2C_FIELD(arg0,void**,0),u16*,0x38)==1)flag=1;
 if(flag)goto copied;
 }
-*(P12*)((u8*)arg0+0x1E)=*(P12*)arg1;
+CopyValues95DB0((u8*)arg0+0x1E,M2C_FIELD(arg1,u16*,0),M2C_FIELD(arg1,u16*,2),M2C_FIELD(arg1,u16*,4),M2C_FIELD(arg1,u16*,6),M2C_FIELD(arg1,u16*,8),M2C_FIELD(arg1,u16*,10),M2C_FIELD(arg1,u16*,12),M2C_FIELD(arg1,u16*,14),M2C_FIELD(arg1,u16*,16),M2C_FIELD(arg1,u16*,18),M2C_FIELD(arg1,u16*,20),M2C_FIELD(arg1,u16*,22));
 M2C_FIELD(arg0,u8*,0x1C)=0;
 copied:
 ret=fn_80295BA0(arg0,arg1);
@@ -975,6 +1003,7 @@ if(M2C_FIELD(arg1,u16*,0x16)==0||d34==0)M2C_FIELD(arg0,u16*,0x34)=M2C_FIELD(arg1
 else M2C_FIELD(arg0,u16*,0x34)=M2C_FIELD(arg0,u16*,0x34)+d34*0x60;
 return ret;
 }
+#pragma cplusplus reset
 #pragma cplusplus reset
 void fn_802963D0(void *arg0, const u16 *arg1) {
  M2C_UNK fn_80297320(void *, u16 *);
