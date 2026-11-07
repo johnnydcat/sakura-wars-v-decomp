@@ -33974,7 +33974,8 @@ void fn_8012ED10(void *arg0) {
         fn_8016FB80(2);
         fn_8016F954(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x90));
         f31 = lbl_80572BC8;
-        f30 = lbl_803BF038[(u32)lbl_803BEFD0[M2C_FIELD(arg0, s32 *, 0x50)] - 1];
+        value = lbl_803BEFD0[M2C_FIELD(arg0, s32 *, 0x50)] - 1;
+        f30 = lbl_803BF038[value];
         M2C_FIELD(v4, u32 *, 0) = 0;
         M2C_FIELD(v4, u32 *, 4) = 0;
         M2C_FIELD(v4, u32 *, 8) = 0;
@@ -34061,7 +34062,7 @@ void fn_8012ED10(void *arg0) {
             for (i = 0; i < count; i++) {
                 obj = list[i];
                 if (obj != M2C_FIELD(arg0, void **, 0x2C) && M2C_FIELD(obj, s32 *, 0x94) != 0x1F40 && (M2C_FIELD(obj, u32 *, 0xA4) & 0x01000000)) {
-                    fn_803A1240(v2, (f32 *)obj + 0x33, (f32 *)obj + 0x2F);
+                    fn_803A1240(v2, (u8 *)obj + 0xCC, (u8 *)obj + 0xBC);
                     fn_803A12B0(v2, v2, lbl_80572BFC);
                     x = M2C_FIELD(obj, f32 *, 0xBC) + v2[0];
                     z = M2C_FIELD(obj, f32 *, 0xC4) + v2[2];
