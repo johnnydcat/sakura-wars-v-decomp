@@ -12269,7 +12269,6 @@ done:
 #pragma pop
 
 #pragma dont_inline on
-#pragma scheduling 7400
 #pragma global_optimizer off
 M2C_UNK __OSWriteStateFlags(void *arg0) {
     extern u32 lbl_804EF020[8];
@@ -12277,14 +12276,10 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     M2C_UNK memcpy(void *, void *, s32);
     u8 file[0x8C];
     u32 sum;
+    int i;
     memcpy(lbl_804EF020, arg0, 0x20);
-    sum = lbl_804EF020[1];
-    sum += lbl_804EF020[2];
-    sum += lbl_804EF020[3];
-    sum += lbl_804EF020[4];
-    sum += lbl_804EF020[5];
-    sum += lbl_804EF020[6];
-    sum += lbl_804EF020[7];
+    sum = 0;
+    for(i=1;i<8;++i) sum += lbl_804EF020[i];
     lbl_804EF020[0] = sum;
     if (fn_80347CF0((s32) lbl_804353A8, file, 2) == 0) {
         if ((u32) fn_803472B0((s32 *) file, (s32) lbl_804EF020, 0x20) != 0x20) {
@@ -12298,7 +12293,6 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
     return 1;
 }
 #pragma global_optimizer reset
-#pragma scheduling reset
 
 s32 __OSReadStateFlags(void *arg0) {
     M2C_UNK memcpy(void *,void *,s32);
@@ -13570,14 +13564,12 @@ u8 *base;
 u32 level;
 s32 found, result;
 u16 offset;
-u16 *table;
 found=0;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
 if(arg1>=lbl_80570814) goto missing;
 if(ItemIDOffsetTblOffset_80570818==0) goto missing;
-table=(u16 *)(base+ItemIDOffsetTblOffset_80570818);
-offset=table[-arg1];
+offset=((u16 *)(base+ItemIDOffsetTblOffset_80570818))[-arg1];
 if(offset==0) goto missing;
 result=fn_80357C40(base+M2C_FIELD(base,u16 *,offset),buf);
 goto done;
