@@ -8523,6 +8523,11 @@ void fn_80194C3C(void *arg0) {
     }
 }
 
+void fn_80194D64(void *arg0) {
+ fn_801BE33C(arg0);
+ if (arg0) return;
+}
+
 void fn_80194D90(s32 arg0) {
     M2C_UNK fn_8010FD18(s32);
     fn_8010FD18(arg0 - 0x34);
@@ -14447,8 +14452,10 @@ s32 fn_801A1760(void *arg0, s32 arg1) {
 s32 fn_801A1818(s32 arg0,s32 arg1,s32 arg2,s32 arg3,f32 farg0) {
 M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
 extern void *lbl_8056FF88;
-if ((lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x9C):NULL)==NULL) return -1;
-return fn_801A0C20(M2C_FIELD(lbl_8056FF88 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88,void**,0x9C):NULL,s32*,0x48),arg0,arg1,arg2,arg3,farg0);
+s32 result;
+if ((lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88,void**,0x9C):NULL)==NULL) { result=-1; } else {
+result=fn_801A0C20(M2C_FIELD(lbl_8056FF88 ? M2C_FIELD(*(void * volatile *)&lbl_8056FF88,void**,0x9C):NULL,s32*,0x48),arg0,arg1,arg2,arg3,farg0);
+} return result;
 }
 #pragma peephole reset
 
@@ -31299,12 +31306,14 @@ return fn_80377728(arg4,arg5);
 #pragma opt_common_subs off
 M2C_UNK fn_801C3E70(void *arg0) {
 s32 fn_801C3EDC(void*,s32,void*);
+s32 zero;
 void *p=M2C_FIELD(arg0,void**,0x48);
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F0C)=fn_801C3EDC(arg0,M2C_FIELD(p,s32*,4),(u8*)p+0x2EF0);
-M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F14)=0;
+zero=0;
+M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F14)=zero;
 p=M2C_FIELD(arg0,void**,0x48);
 if(M2C_FIELD(p,s32*,0x2F0C)) M2C_FIELD(p,s32*,0x2F18)=M2C_FIELD(p,s32*,0x2EF0);
-else M2C_FIELD(p,s32*,0x2F18)=0;
+else M2C_FIELD(p,s32*,0x2F18)=zero;
 }
 #pragma pop
 s32 fn_801C3EDC(void *unused, s32 arg1, void *arg2) {
@@ -33011,12 +33020,12 @@ return total;
 #pragma global_optimizer reset
 extern "C" M2C_UNK fn_801C7F0C(ActorVt *, s32);
 #pragma cplusplus on
-#pragma global_optimizer on
+#pragma opt_dead_code off
 extern "C" void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
  if (arg0->v17() != 0) return;
  fn_801C7F0C(arg0, arg1);
 }
-#pragma global_optimizer reset
+#pragma opt_dead_code reset
 
 extern "C" void *fn_80146298(void*,void*,void*);
 extern "C" void *fn_8014642C(void*,void*,void*);
