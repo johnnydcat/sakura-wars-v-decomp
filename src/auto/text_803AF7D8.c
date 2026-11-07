@@ -3,6 +3,8 @@
 
 #pragma function_align 4
 static inline void SetGradientColor(f32 *out, f32 a, f32 r, f32 g, f32 b) { out[3]=a; out[2]=r; out[1]=g; out[0]=b; }
+typedef struct { f32 x,y,z,u,v; u32 color; } GradientVertex;
+static inline void SetGradientVertex(GradientVertex *v, f32 x, f32 y, f32 z, f32 u, f32 t, u32 color) { v->x=x;v->y=y;v->z=z;v->u=u;v->v=t;v->color=color; }
 
 
 typedef struct StreamEntry {
@@ -610,6 +612,7 @@ s32 fn_803B034C(void *arg0) {
 #pragma dont_inline on
 #pragma push
 #pragma global_optimizer off
+#pragma opt_strength_reduction off
 void fn_803B0354(void *arg0) {
     extern void *lbl_805709A0;
     extern const f32 lbl_80575C60;
@@ -628,7 +631,7 @@ void fn_803B0354(void *arg0) {
     M2C_UNK fn_8036E564(s32);
     M2C_UNK fn_8036E6F8(void *, s32, s32);
     M2C_UNK fn_8039E28C(void);
-    M2C_UNK fn_8039E338(s32, f32 *);
+    M2C_UNK fn_8039E338(s32, s32, f32 *);
     s32 fn_803B028C(const s32 *);
     s32 fn_803B02B4(s32 *);
     s32 fn_803B27B0(s32);
@@ -758,7 +761,7 @@ void fn_803B0354(void *arg0) {
         ((f32 *)vec)[0] = vx;
         ((f32 *)vec)[1] = vy;
         ((f32 *)vec)[2] = vz;
-        fn_8039E338(value, (f32 *)vec);
+        fn_8039E338(value, value, (f32 *)vec);
         flag = 0;
         if (M2C_FIELD(fn_803B27B0(*(s32 *)arg0), s32 *, 0x20) == 0x11) {
             if ((M2C_FIELD(arg0, u32 *, 0x28) >> 24) != 0xFF || (M2C_FIELD(arg0, u32 *, 0x2C) >> 24) != 0xFF ||
