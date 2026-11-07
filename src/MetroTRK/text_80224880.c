@@ -2740,7 +2740,7 @@ s32 fn_80228D9C(s32 arg0) {
     }
     if (err == 0) {
         size2 = 0x400;
-        err = fn_802282E8(reply, M2C_FIELD(gTRKCPUState, s32 *, 0x80) & ~0x3FF, &size2, 0, 1);
+        err = fn_802282E8(reply, M2C_FIELD(gTRKCPUState, u32 *, 0x80) & ~0x3FF, &size2, 0, 1);
         fn_80226958((TRKBufferBody *) arg0, (const u8 *) reply, 0x400);
     }
     return err;
