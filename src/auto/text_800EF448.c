@@ -24770,7 +24770,7 @@ void fn_8011ABC0(void *arg0) {
         }
         var_f1 = M2C_FIELD(arg0, f32 *, 0x8C) * var_f2 + M2C_FIELD(arg0, f32 *, 0x88);
         M2C_FIELD(arg0, f32 *, 0x88) = var_f1;
-        if (M2C_FIELD(arg0, u32 *, 0x50) & 2) {
+        if (M2C_FIELD(arg0, volatile u32 *, 0x50) & 2) {
             if (var_f1 >= M2C_FIELD(arg0, f32 *, 0x90)) {
                 M2C_FIELD(arg0, f32 *, 0x8C) = lbl_805728E0;
                 M2C_FIELD(arg0, u32 *, 0x50) &= ~2;
