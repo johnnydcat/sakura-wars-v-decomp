@@ -927,6 +927,7 @@ extern "C" M2C_UNK fn_80296FC0(void*,void*,s32);
 extern "C" s32 fn_80295DB0(void *arg0, void *arg1) {
 s32 d1e,d20,d22,d24,d26,d28,d2a,d2c,d2e,d30,d32,d34;
 s32 ret;
+u16 target0;
 U16Pair buf[12];
 ScopedInterruptLock lock;
 if(M2C_FIELD(arg0,void**,0)==NULL)return 0;
@@ -941,6 +942,7 @@ M2C_FIELD(arg0,u8*,0x1C)=0;
 copied:
 ret=fn_80295BA0(arg0,arg1);
 buf[0].value=M2C_FIELD(arg0,u16*,0x1E);
+target0=M2C_FIELD(arg1,u16*,0);
 buf[1].value=M2C_FIELD(arg0,u16*,0x20);
 buf[8].value=M2C_FIELD(arg0,u16*,0x22);
 buf[2].value=M2C_FIELD(arg0,u16*,0x24);
@@ -952,7 +954,7 @@ buf[10].value=M2C_FIELD(arg0,u16*,0x2E);
 buf[6].value=M2C_FIELD(arg0,u16*,0x30);
 buf[7].value=M2C_FIELD(arg0,u16*,0x32);
 buf[11].value=M2C_FIELD(arg0,u16*,0x34);
-d1e=M2C_FIELD(arg0,u16*,0x1E)==M2C_FIELD(arg1,u16*,0x0)?0:(M2C_FIELD(arg1,u16*,0x0)-M2C_FIELD(arg0,u16*,0x1E))/96;
+d1e=M2C_FIELD(arg0,u16*,0x1E)==target0?0:(target0-M2C_FIELD(arg0,u16*,0x1E))/96;
 d20=M2C_FIELD(arg0,u16*,0x20)==M2C_FIELD(arg1,u16*,0x2)?0:(M2C_FIELD(arg1,u16*,0x2)-M2C_FIELD(arg0,u16*,0x20))/96;
 d22=M2C_FIELD(arg0,u16*,0x22)==M2C_FIELD(arg1,u16*,0x4)?0:(M2C_FIELD(arg1,u16*,0x4)-M2C_FIELD(arg0,u16*,0x22))/96;
 d24=M2C_FIELD(arg0,u16*,0x24)==M2C_FIELD(arg1,u16*,0x6)?0:(M2C_FIELD(arg1,u16*,0x6)-M2C_FIELD(arg0,u16*,0x24))/96;
