@@ -3112,6 +3112,8 @@ void fn_80307570(void *arg0) {
 }
 
 /* probe */
+#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_80307B20(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
