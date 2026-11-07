@@ -88,10 +88,10 @@ extern f32 lbl_803D83A0[6];
 extern f32 lbl_803D83D8[12];
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
 typedef struct HBMChannelState {
-    u8 active[1][8];
+    u8 active[8];
     u8 alarmsA[4][0x30];
     u8 alarmsB[4][0x30];
-    void *objects[1][4];
+    void *objects[4];
 } HBMChannelState;
 #pragma cplusplus on
 struct HBMDrawable {
