@@ -125,6 +125,10 @@ static inline void HBMSetVolumeAll(void *arg0) {
   fn_80319D80(M2C_FIELD(p,void**,0x2AC), 1);
  }
 }
+static inline void HBMStartAnimation(void *animation) {
+ fn_80317BF0(animation);
+ M2C_FIELD(animation,s32 *,0x14)=1;
+}
 static inline void *HBMPaneNameAt(void **names, s32 index) { return names[index]; }
 static inline f32 HBMIntToFloat(s32 value, const f64 *bias) {
  union { f64 d; struct { u32 hi,lo; } w; } convert;
@@ -3556,7 +3560,7 @@ void fn_8034B4F0(void *,s32);
     void fn_8035BEA0(u16);void fn_8035BEB0(s32);void fn_8035BEC0(s32);
     void fn_802C52D0(s32,f32);void fn_802C3690(s32);
     void fn_802BC460(void);
-    s32 d,c,b,a,probe,index,k,j,i;
+    s32 a,b,c,d,probe,index,k,j,i;
     void *pane;
     s32 (*callback)(s32,s32);
     u8 *strings;
