@@ -202,10 +202,10 @@ static inline void UnkVec3_Set(UnkVec3 *v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 
-static inline void UnkVec3_SetRev(UnkVec3 *v, f32 z, f32 y, f32 x) {
+static inline void UnkVec3_SetRev(UnkVec3 *v, f32 x, f32 y, f32 z) {
+    v->x = z;
     v->y = y;
-    v->z = z;
-    v->x = x;
+    v->z = x;
 }
 
 typedef struct {
@@ -12310,10 +12310,12 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     extern const f32 lbl_80572608;
     extern const f32 lbl_8057260C;
     extern const f32 lbl_805725F8;
+    s32 obj;
     u32 b0;
     u32 ac;
     u32 a4;
 
+    obj = arg1;
     if (arg1 != 0) {
         b0 = M2C_FIELD(arg1, u32 *, 0xB0);
         ac = M2C_FIELD(arg1, u32 *, 0xAC);
@@ -12327,7 +12329,7 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
         M2C_FIELD(arg1, u32 *, 0xA4) = a4 | 0x2000000;
         M2C_FIELD(arg1, u32 *, 0xB0) = b0 | 0x44;
         M2C_FIELD(arg1, s32 *, 0x3D4) = arg0 + 0x50C;
-        fn_801CBE8C(arg1);
+        fn_801CBE8C(obj);
     }
 }
 
