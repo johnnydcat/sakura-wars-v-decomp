@@ -16913,6 +16913,7 @@ extern "C" s32 fn_800C4D7C(void *arg0) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma inline_depth(4)
+#pragma opt_lifetimes off
 s32 fn_800C4E24(void *arg0) {
     s32 fn_800C5074();
     s32 fn_800C507C(void *);
