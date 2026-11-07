@@ -1,10 +1,11 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
-static inline void SetTableFields3CF4(u32 hi, u32 lo, void *dst) {
+static inline s32 SetTableFields3CF4(u32 hi, u32 lo, void *dst) {
     extern const s32 lbl_803DB968[4];
     u64 value = ((u64)hi << 32) | lo;
-    M2C_FIELD(dst, s32 *, 0x80) = lbl_803DB968[lo & 3];
+    M2C_FIELD(dst, s32 *, 0x80) = lbl_803DB968[value & 3];
     M2C_FIELD(dst, s32 *, 0x84) = lbl_803DB968[(value >> 2) & 3];
+    return 1;
 }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
 u16 out;
@@ -9850,18 +9851,27 @@ void fn_8039B1F8(void) {
 #pragma push
 #pragma global_optimizer off
 M2C_UNK fn_8039B1FC(void) {
-extern s32 lbl_8056E020[];
-M2C_UNK fn_8039EBF0(M2C_UNK,M2C_UNK);
-void fn_8039CDAC(void);void fn_8039C85C(void);void fn_8039B5E8(void);void fn_8039BF98(void);void fn_8039B950(void);
-u8 *p=(u8*)lbl_8056E020;
-fn_8039EBF0((M2C_UNK)(p+0),0x400);
-fn_8039EBF0((M2C_UNK)(p+0x400),0x80);
-fn_8039EBF0((M2C_UNK)(p+0x480),0x60);
-fn_8039EBF0((M2C_UNK)(p+0x4E0),0x54);
-fn_8039EBF0((M2C_UNK)(p+0x538),0x60);
-fn_8039EBF0((M2C_UNK)(p+0x598),0xC0);
-fn_8039EBF0((M2C_UNK)(p+0x658),0x378);
-fn_8039CDAC();fn_8039C85C();fn_8039B5E8();fn_8039BF98();fn_8039B950();
+    extern s32 lbl_8056E020[];
+    M2C_UNK fn_8039EBF0(M2C_UNK, M2C_UNK);
+    void fn_8039CDAC(void);
+    void fn_8039C85C(void);
+    void fn_8039B5E8(void);
+    void fn_8039BF98(void);
+    void fn_8039B950(void);
+    u8 *p = (u8 *) lbl_8056E020;
+
+    fn_8039EBF0((M2C_UNK) &p[0], 0x400);
+    fn_8039EBF0((M2C_UNK) &p[0x400], 0x80);
+    fn_8039EBF0((M2C_UNK) &p[0x480], 0x60);
+    fn_8039EBF0((M2C_UNK) &p[0x4E0], 0x54);
+    fn_8039EBF0((M2C_UNK) &p[0x538], 0x60);
+    fn_8039EBF0((M2C_UNK) &p[0x598], 0xC0);
+    fn_8039EBF0((M2C_UNK) &p[0x658], 0x378);
+    fn_8039CDAC();
+    fn_8039C85C();
+    fn_8039B5E8();
+    fn_8039BF98();
+    fn_8039B950();
 }
 #pragma pop
 void fn_8039B290(void) {
