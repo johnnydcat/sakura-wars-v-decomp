@@ -5336,13 +5336,10 @@ void fn_80391CBC(f32 *arg0, f32 *arg1, f32 *arg2, void *arg3, void *arg4, f32 fa
     temp_f31 = M2C_FIELD(arg4, f32 *, 0x84);
     if (lbl_80575984 != temp_f31) {
         temp_f30 = farg0 / temp_f31;
-        temp_f1 = M2C_FIELD(arg3, f32 *, 0x20);
         temp_f2 = (lbl_80575988 - fn_8039227C(-(temp_f31 * farg0))) / (temp_f31 * temp_f31);
-        *arg0 = (temp_f1 * temp_f30) + (temp_f2 * ((temp_f31 * M2C_FIELD(arg3, f32 *, 0x10)) - temp_f1));
-        temp_f1_2 = M2C_FIELD(arg3, f32 *, 0x24);
-        *arg1 = (temp_f1_2 * temp_f30) + (temp_f2 * ((temp_f31 * M2C_FIELD(arg3, f32 *, 0x14)) - temp_f1_2));
-        temp_f1_3 = M2C_FIELD(arg3, f32 *, 0x28);
-        *arg2 = (temp_f1_3 * temp_f30) + (temp_f2 * ((temp_f31 * M2C_FIELD(arg3, f32 *, 0x18)) - temp_f1_3));
+        *arg0 = M2C_FIELD(arg3, f32 *, 0x20) * temp_f30 + temp_f2 * (temp_f31 * M2C_FIELD(arg3, f32 *, 0x10) - M2C_FIELD(arg3, f32 *, 0x20));
+        *arg1 = M2C_FIELD(arg3, f32 *, 0x24) * temp_f30 + temp_f2 * (temp_f31 * M2C_FIELD(arg3, f32 *, 0x14) - M2C_FIELD(arg3, f32 *, 0x24));
+        *arg2 = M2C_FIELD(arg3, f32 *, 0x28) * temp_f30 + temp_f2 * (temp_f31 * M2C_FIELD(arg3, f32 *, 0x18) - M2C_FIELD(arg3, f32 *, 0x28));
     } else {
         *arg0 = (M2C_FIELD(arg3, f32 *, 0x10) * farg0) + (farg0 * ((lbl_805759A8 * M2C_FIELD(arg3, f32 *, 0x20)) * farg0));
         *arg1 = (M2C_FIELD(arg3, f32 *, 0x14) * farg0) + (farg0 * ((lbl_805759A8 * M2C_FIELD(arg3, f32 *, 0x24)) * farg0));
@@ -5732,7 +5729,7 @@ void fn_80392908(void) {
 }
 
 #pragma use_lmw_stmw on
-#pragma scheduling 7400
+#pragma scheduling off
 void fn_8039290C(void *arg0, void *arg1) {
     s32 fn_80392878(s32);
     M2C_UNK fn_80314AD0();
