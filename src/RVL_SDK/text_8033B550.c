@@ -8824,7 +8824,6 @@ static inline GXColor RGB2YUV(GXColor rgb) {
     yuv.a = 0;
     return yuv;
 }
-#pragma pop
 
 #pragma push
 #pragma dont_inline on
