@@ -26035,13 +26035,6 @@ static inline void CopyBlockRow8025F81C(u32 *dst, const u8 *src) {
     dst[17] = a3;
 }
 
-static inline void CopyBlockRow64_8025F81C(u64 *dst, const u8 *src) {
-    u64 a0 = M2C_FIELD(src, u64 *, 0);
-    u64 a1 = M2C_FIELD(src, u64 *, 8);
-    dst[0] = a0;
-    dst[8] = a1;
-}
-
 void fn_8025F81C(void *arg0) {
     u8 *a;
 
@@ -26049,8 +26042,8 @@ void fn_8025F81C(void *arg0) {
     __dcbt(a, 0);
     switch ((u32) a & 7) {
     case 0: {
-        s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~7;
         u64 *dst = M2C_FIELD(arg0, u64 **, 0x18);
+        s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~7;
         u64 x0, x1, y0, y1;
         x0 = M2C_FIELD(a, u64 *, 0); x1 = M2C_FIELD(a, u64 *, 8); a += stride;
         y0 = M2C_FIELD(a, u64 *, 0); y1 = M2C_FIELD(a, u64 *, 8);
@@ -26087,8 +26080,8 @@ void fn_8025F81C(void *arg0) {
         return;
     }
     case 4: {
-        s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~3;
         u32 *dst = M2C_FIELD(arg0, u32 **, 0x18);
+        s32 stride = M2C_FIELD(arg0, s32 *, 0x20) & ~3;
         CopyBlockRow8025F81C(dst + 0, a); a += stride;
         CopyBlockRow8025F81C(dst + 2, a); a += stride;
         CopyBlockRow8025F81C(dst + 4, a); a += stride;
@@ -32358,6 +32351,8 @@ s64 fn_80276C7C(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s64 *a
  return result;
 }
 #pragma use_lmw_stmw reset
+#pragma use_lmw_stmw on
+#pragma global_optimizer on
 void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     typedef struct { s16 a; s16 b; } RingEnt;
     typedef struct { s32 w[11]; } Blk44;
@@ -32371,10 +32366,10 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 idx;
     s32 j;
     s16 v;
-    RingEnt *e;
+    RingEnt *walk; RingEnt *e; RingEnt *previous;
     s32 t;
-    s32 sp8;
     s32 spC;
+    s32 sp8;
 
     ring = (RingEnt *)(arg0 + 0x1268);
     M2C_FIELD(arg0, s32 *, 0xDB4) = M2C_FIELD(arg1, s32 *, 0x10);
@@ -32388,8 +32383,8 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     M2C_FIELD(arg0, s16 *, 0xDD0) = M2C_FIELD(arg1, s8 *, 0x54);
     M2C_FIELD(arg0, s16 *, 0xDD2) = 0;
     if (arg2 != 0) {
-        for (i = 0; i < 64; i++) {
-            ring[i].a = -1;
+        for (i = 0,walk=ring; i < 64; i++,walk++) {
+            walk->a = -1;
         }
         ring[0].b = -1;
     } else if ((u32)(M2C_FIELD(arg1, s32 *, 0x18) - 1) <= 1) {
@@ -32415,8 +32410,9 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
     } else {
         for (i = 0; i < 64; i++) {
             j = (idx - i + 63) % 64;
-            if (ring[j].a != -1) {
-                ring[idx].b = ring[j].a + ring[j].b;
+            previous=&ring[j];
+            if (previous->a != -1) {
+                ring[idx].b = previous->a + previous->b;
                 break;
             }
         }
@@ -32450,6 +32446,8 @@ void fn_80276F54(u8 *arg0, u8 *arg1, s32 arg2) {
         }
     }
 }
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 #pragma opt_unroll_loops reset
 #pragma use_lmw_stmw reset
 
