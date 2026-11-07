@@ -324,23 +324,26 @@ void fn_80212994(void *arg0) {
  s32 fn_80011CDC(s32);
  void fn_80011CAC(s32,s32);
  void fn_80212DBC(void *);
- Owner80212C0C *obj=arg0;
  s32 i;
+ u8 *entry;
+ u8 *p;
  s32 force=0;
  s32 a,b;
  s32 last;
  if(fn_8000F1B8()!=0 && M2C_FIELD(arg0,s32*,0xD4)>0 &&
  fn_80092B34(0x440000ULL)!=0 && fn_80092B34(0x880000ULL)!=0) force=1;
+ p=arg0;
+ entry=(u8*)arg0+0x94;
  i=0;
  while(i<M2C_FIELD(arg0,s32*,0xD4)) {
- if(fn_80011FA0(obj->entries[i].data)!=0 || force) {
- fn_80011F78(obj->entries[i].data);
- if(force) fn_8001788C(arg0,lbl_803C9674,obj->entries[i].id);
+ if(fn_80011FA0(M2C_FIELD(p,s32*,0x98))!=0 || force) {
+ fn_80011F78(M2C_FIELD(p,s32*,0x98));
+ if(force) fn_8001788C(arg0,lbl_803C9674,M2C_FIELD(p,s32*,0x94));
  last=M2C_FIELD(arg0,s32*,0xD4)-1;
  if(i<last) {
- a=obj->entries[i].id;
- b=obj->entries[i].data;
- fn_8037EDD0(&obj->entries[i],(u8*)arg0+last*8+0x94,8);
+ a=M2C_FIELD(p,s32*,0x94);
+ b=M2C_FIELD(p,s32*,0x98);
+ fn_8037EDD0(entry,(u8*)arg0+last*8+0x94,8);
  { u8 *tail=(u8*)arg0+(M2C_FIELD(arg0,s32*,0xD4)-1)*8;
  M2C_FIELD(tail,s32*,0x94)=a;
  M2C_FIELD(tail,s32*,0x98)=b; }
@@ -350,7 +353,7 @@ void fn_80212994(void *arg0) {
  M2C_FIELD(arg0,s32*,0xD4)=last;
  break;
  }
- i++;
+ p+=8; entry+=8; i++;
  }
  if(M2C_FIELD(arg0,s32*,0xDC)!=-1) {
  if(M2C_FIELD(arg0,u32*,4)&0x8000) {
@@ -390,27 +393,33 @@ s32 fn_80212B20(void *arg0, s32 arg1) {
 void fn_80212C0C(Owner80212C0C *obj, s32 arg1) {
     M2C_UNK fn_80011F78(s32);
     void fn_8037EDD0(void *, void *, s32);
+    Owner80212C0C *cursor;
+    Entry80212C0C *entry;
     s32 i;
-    s32 id;
-    s32 data;
-    s32 last;
+    Entry80212C0C saved;
 
+    entry = obj->entries;
+    cursor = obj;
     i = 0;
     while (i < obj->count) {
-        if (arg1 == obj->entries[i].id || arg1 < 0) {
-            fn_80011F78(obj->entries[i].data);
+        if (arg1 == cursor->entries[0].id || arg1 < 0) {
+            fn_80011F78(cursor->entries[0].data);
             if (i < obj->count - 1) {
-                id = obj->entries[i].id;
-                data = obj->entries[i].data;
-                fn_8037EDD0(&obj->entries[i], &obj->entries[obj->count - 1], 8);
-                last = obj->count - 1;
-                obj->entries[last].id = id;
-                obj->entries[last].data = data;
+                saved.id = cursor->entries[0].id;
+                saved.data = cursor->entries[0].data;
+                fn_8037EDD0(entry, &obj->entries[obj->count - 1], 8);
+                {
+                    s32 last = obj->count - 1;
+                    obj->entries[last].id = saved.id;
+                    obj->entries[last].data = saved.data;
+                }
                 obj->count--;
                 continue;
             }
             obj->count--;
         }
+        cursor = (Owner80212C0C *)((u8 *)cursor + 8);
+        entry++;
         i++;
     }
 }
