@@ -93,35 +93,6 @@ if(name && *name) { len=strlen(name); if(!name || len<=0) str=0; else str=fn_803
 else M2C_FIELD(node,void**,8)=0;
 return node;
 }
-#pragma push
-#pragma inline all
-#pragma inline_max_size 4000
-static inline void AppendActionListB5738(void *group,void *item,const char *actionName) {
-extern char lbl_803B9430[];
-void *node,*child; const char *keyName; s32 i;
-for(;item;item=M2C_FIELD(item,void**,0x24)) {
-node=AppendGroupB5738(group, actionName);
-AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
-AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
-AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
-AppendFloatB5738(node, M2C_FIELD(item,f32*,4));
-AppendIntB5738(node, M2C_FIELD(item,s32*,0x14));
-AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
-i=0;
-if(M2C_FIELD(item,s32*,0x10)>0) {
-keyName=lbl_803B9430+0x75;
-for(;i<M2C_FIELD(item,s32*,0x10);i++) {
-child=AppendGroupB5738(node, keyName);
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0));
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,4));
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,8));
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0xC));
-AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0x10));
-}
-}
-}
-}
-#pragma pop
 #pragma pop
 
 #pragma cplusplus on
@@ -12094,6 +12065,7 @@ s32 fn_800BA7E8(void *arg0, void *arg1, u32 color, f32 x, f32 y, f32 w, f32 h, f
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
 u8 *fn_800BAA9C(void *arg0, u8 *arg1) {
     void fn_800BB80C(void*,void*);
     s32 fn_800BBD30(s32);
@@ -12193,7 +12165,8 @@ charpath:
     }
     if(!IsLeadByte_BB44C(c) && !IsKana_BAA9C(c)) goto invalid;
     if(M2C_FIELD(arg0,s32*,0x88)>=M2C_FIELD(arg0,s32*,0x1c)-1) { fn_800BBD30((s32)arg0); goto loop; }
-    islead=IsLeadByte_BB44C(c);
+    islead=1;half=0;if((u8)((u32)c+0x7FU)<=0x1E)half=1;
+    if(!half){half=0;if((u32)c>=0xE0)half=1;if(!half)islead=0;}
     if(islead) {
         v=p[1];
         p+=2;
