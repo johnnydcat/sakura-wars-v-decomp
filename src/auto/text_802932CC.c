@@ -16,6 +16,7 @@ inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 #pragma cplusplus reset
 
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
+typedef struct { f32 m[16]; } Mat4x4_80293720;
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
 if(v>lbl_80574FB4) return lbl_80574FB4;
@@ -61,35 +62,32 @@ static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
 void pad_03_802932CC_text(void) {
 }
 
-f32 fn_802932D0(f32 farg0) {
-    extern f32 lbl_80574F78;
-    extern f32 lbl_80574F7C;
-    f32 r = __frsqrte(farg0);
-    f32 result;
-
-    result = (lbl_80574F7C - r * r * farg0) * (r * lbl_80574F78);
-    return result;
+f32 fn_802932D0(f32 x) {
+extern f32 lbl_80574F78;
+extern f32 lbl_80574F7C;
+f32 r=__frsqrte(x);
+f32 half=r*lbl_80574F78;
+r=r*r;
+r=lbl_80574F7C-r*x;
+r=r*half;
+return r;
 }
 
 f32 fn_80293300(f32 farg0) {
     extern f32 lbl_803D2EC8[];
     extern f32 lbl_80574F80;
     extern const f32 lbl_80574F84;
-    u8 spC[4];
-    u8 sp8[4];
+    u8 index;
     f32 x;
-    f32 base;
     f32 *e;
 
     x = __fabsf(farg0);
     while (x > lbl_80574F80) {
         x -= lbl_80574F80;
     }
-    __psq_st0(spC, x, 1, 3);
-    *(u16 *) sp8 = *(u16 *) spC;
-    base = __psq_l(sp8, 0, 1, 3);
-    e = (f32 *) ((u8 *) lbl_803D2EC8 + ((spC[0] & 0xFF) << 4));
-    x = e[0] + (x - base) * e[2];
+    index = (u8)x;
+    e = lbl_803D2EC8 + index * 4;
+    x = e[0] + (x - (f32)index) * e[2];
     if (farg0 < lbl_80574F84) {
         x = -x;
     }
@@ -99,13 +97,13 @@ f32 fn_80293300(f32 farg0) {
 f32 fn_80293370(f32 x) {
 extern f32 lbl_803D2EC8[];
 extern f32 lbl_80574F80;
-u16 index;
-f32 fraction;
+u8 index;
+f32 *entry;
 x = __fabsf(x);
 while (x > lbl_80574F80) x -= lbl_80574F80;
-index = (u16)x;
-fraction = x - (f32)index;
-{ f32 *entry = lbl_803D2EC8 + (index & 255)*4; return entry[1] + fraction * entry[3]; }
+index = (u8)x;
+entry = lbl_803D2EC8 + index*4;
+return entry[1] + (x - (f32)index) * entry[3];
 }
 
 void fn_802933D0(f32 *arg0, f32 *arg1, f32 angle) {
