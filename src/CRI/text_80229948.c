@@ -905,19 +905,6 @@ static inline void HookCallback_Invoke(HookCallback *cb) {
 static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
-#pragma push
-#pragma cplusplus on
-struct HookCallbackCpp {
-    void (*fn)(s32);
-    s32 arg;
-    void invoke() { fn(arg); }
-};
-extern "C" {
-static inline void HookCallbackCppInvoke(HookCallback *cb) {
-    ((HookCallbackCpp *)cb)->invoke();
-}
-}
-#pragma pop
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
@@ -14027,7 +14014,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        HookCallbackCppInvoke(&state->callbacks[1]);
+        state->callbacks[1].fn(HookCallback_GetArg(&state->callbacks[1]));
     }
 }
 
