@@ -1,6 +1,5 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef struct IzumiDrawRange { s32 first, last; } IzumiDrawRange;
 
 static inline s32 TextureFlags(s32 enabled) {
     s32 flags = 0;
@@ -4596,13 +4595,10 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
         ent += 0x10;
     }
     fn_8036365C(M2C_FIELD(arg0, s32 *, 0x19C), M2C_FIELD(arg0, s32 *, 0x1B0));
-    {
-        s32 *p = (s32 *)(arg0 + 0x128);
-        p[0] = 0;
-        ok = 1;
-        p[1] = 0;
-        p[2] = 0;
-    }
+    M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    ok = 1;
+    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x130) = 0;
     M2C_FIELD(arg0, s32 *, 0x188) = 0;
     M2C_FIELD(arg0, s32 *, 0x18C) = 0x3FF;
     fn_8039B2C0();
