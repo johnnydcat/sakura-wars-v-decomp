@@ -2498,7 +2498,7 @@ void fn_802DD714(u8 *arg0, u8 *arg1) {
     }
     res[1] = arg0[0x16];
     res[0] = M2C_FIELD(arg1, u32 *, 8);
-    if (!(reason & 0x700) && reason != 0xF && reason != 0xE && arg0[0x1A] == 0) {
+    if ((reason & 0x700) || reason == 0xF || reason == 0xE || arg0[0x1A] == 0) {
         buf[7] = arg0[0x16];
         buf[6] = (M2C_FIELD(arg1, u32 *, 8) == 0xF) ? 0xC : 6;
         fn_802D8E14(buf, arg0 + 8);
