@@ -13438,6 +13438,7 @@ return found;
 #pragma global_optimizer reset
 #pragma push
 #pragma dont_inline on
+#pragma opt_propagation off
 s32 fn_803583F0(u8 *arg0, M2C_UNK arg1) {
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -13452,15 +13453,13 @@ u32 level;
 s32 found, result;
 u16 offset;
 u16 *table;
-s32 index;
 found=0;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
 if(arg1>=lbl_80570814) goto missing;
 if(ItemIDOffsetTblOffset_80570818==0) goto missing;
 table=(u16 *)(base+ItemIDOffsetTblOffset_80570818);
-index=-arg1;
-offset=table[index];
+offset=table[-arg1];
 if(offset==0) goto missing;
 result=fn_80357C40(base+M2C_FIELD(base,u16 *,offset),buf);
 goto done;
