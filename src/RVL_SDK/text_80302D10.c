@@ -8803,7 +8803,6 @@ void fn_80312F50(void) {
     *(volatile s32 *)0xCC008000 = 0;
     fn_802D5380();
 }
-#pragma opt_common_subs reset
 void fn_80312FB0(void) {
     M2C_UNK PPCMtwpar(M2C_UNK);
     s32 fn_802D5480();
@@ -10423,23 +10422,24 @@ void __GXSetTmemConfig(u32 config) {
 #pragma global_optimizer off
 void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8, s32 arg9) {
     extern void *__GXData;
-    u32 reg;
-    s32 id = arg0 + 0x10;
     void *gx;
+    u32 reg;
+    s32 id;
 
     reg = 0;
     reg = __rlwimi(reg, arg1, 0, 30, 31);
+    id = arg0 + 0x10;
     reg = __rlwimi(reg, arg2, 2, 28, 29);
     reg = __rlwimi(reg, arg3, 4, 25, 27);
     reg = __rlwimi(reg, arg9, 7, 23, 24);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    gx = __GXData;
     reg = __rlwimi(reg, arg4, 9, 19, 22);
     reg = __rlwimi(reg, arg5, 13, 16, 18);
     reg = __rlwimi(reg, arg6, 16, 13, 15);
     reg = __rlwimi(reg, arg8, 19, 12, 12);
     reg = __rlwimi(reg, arg7, 20, 11, 11);
     reg = __rlwimi(reg, id, 24, 0, 7);
+    *(volatile u8 *) 0xCC008000 = 0x61;
+    gx = __GXData;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
