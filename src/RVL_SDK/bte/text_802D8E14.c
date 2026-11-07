@@ -1,5 +1,13 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void BteInitShortCommand(void *p, u16 len, u16 offset, u8 opcode, u8 group, u8 size) {
+ M2C_FIELD(p,u16*,2)=len;
+ M2C_FIELD(p,u16*,4)=offset;
+ M2C_FIELD(p,u8*,8)=opcode;
+ M2C_FIELD(p,u8*,9)=group;
+ M2C_FIELD(p,u8*,10)=size;
+}
+
 typedef s32 SdpInitResult;
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
 
@@ -1073,9 +1081,9 @@ void fn_802D9E6C(u8 *arg0) {
 void fn_802D9FD8(u8 *arg0){
  s16 *fn_802D5A20(s32);
  M2C_UNK fn_802D92C0(s32);
- s16 *p=fn_802D5A20(0x110);
- if(p){*p=0x207;fn_802D92C0((s32)p);}
- M2C_FIELD(arg0, void **, 0x108) = NULL;
+ s16 *p;
+ if((p=fn_802D5A20(0x110)) != NULL){*p=0x207;fn_802D92C0((s32)p);}
+ M2C_FIELD(arg0, s32 *, 0x108) = 0;
  M2C_FIELD(lbl_804D8AF8,void (**)(s32,void*),0)(2, arg0 + 8);
 }
 #pragma pop
@@ -1524,7 +1532,7 @@ void fn_802DB2F0(u8 *arg0) {
     }
 }
 #pragma optimization_level reset
-#pragma scheduling on
+#pragma opt_common_subs off
 void fn_802DB35C(u8 *arg0) {
  extern u8 lbl_804D8B74[];
  void fn_802D8E14(void*,void*);
@@ -1536,7 +1544,7 @@ void fn_802DB35C(u8 *arg0) {
  M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50)(7,event);
  }
 }
-#pragma scheduling reset
+#pragma opt_common_subs reset
 
 #pragma dont_inline on
 s32 fn_802DB3C8(u8 *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8) {
@@ -1716,7 +1724,7 @@ fn_802D70B0();result=fn_802E1384();fn_802D70C0();
 return result;
 }
 
-#pragma scheduling 7400
+#pragma scheduling 750
 void fn_802DB9D8(s32 arg0) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
@@ -2773,7 +2781,7 @@ void fn_802DE0D0(s16 arg0) {
  memset(p,0,8);
  p[0]=0x1701;
  p[3]=arg0;
- fn_802D92C0((s32)p);
+ ((void (*)(s16 *))fn_802D92C0)(p);
  }
 }
 #pragma scheduling reset
@@ -2824,7 +2832,12 @@ void fn_802DE1E8(s16 arg0, s32 arg1) {
 #pragma opt_propagation off
 void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(28);if(p){memset(p,0,28);p[0]=0x170A;p[8]=11;p[3]=255;p[7]=arg1;((s8*)p)[18]=arg2;((s8*)p)[19]=arg3;memcpy(p+10,arg4,8);fn_802D8E14(p+4,arg0);fn_802D92C0((s32)p);}}
 #pragma pop
-void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(28);if(p){memset(p,0,28);p[0]=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}}
+void fn_802DE320(s16 arg0) {
+M2C_UNK memset(void*,s32,s32);
+s16 *fn_802D5A20(s32);
+s16 *p=fn_802D5A20(28);
+if(p){memset(p,0,28);p[0]=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}
+}
 #pragma pop
 void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(p!=NULL){memset(p,0,8);p[0]=0x170E;fn_802D92C0((s32)p);}}
 
