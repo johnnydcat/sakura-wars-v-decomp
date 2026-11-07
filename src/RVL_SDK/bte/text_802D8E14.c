@@ -5649,7 +5649,7 @@ extern u8 lbl_8041BF40[];
 u8 *p=0,*packet;u16 flags,a,b;s32 both;
 packet=fn_802D5BC0(2);
 if(!packet){if(lbl_804D8ED8[0x27c0]>=1)fn_802D8780((void*)0xd0000,lbl_8041BF40);return;}
-if(arg0<3)p=lbl_804D8ED8+arg0*0x34+0x1854;
+if(arg0<3)p=&lbl_804D8ED8[arg0*0x34]+0x1854;
 if(arg1){
 if(p)M2C_FIELD(p,u16*,8)=(M2C_FIELD(p,u16*,8)==2);
 if(!lbl_804D8ED8[0x1908])fn_802EBAB8(packet,arg2,arg1);
@@ -6178,7 +6178,7 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
         }
         if (p[0x7f] == 4) {
             p[0x7f] = 0;
-            if (arg1 != p[0x7f]) {
+            switch (arg1) { default:
                 if (M2C_FIELD(p, u32 *, 4) != 0) {
                     if (p[0x80]) {
                         q = M2C_FIELD(p, u32 **, 0);
@@ -6187,7 +6187,7 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
                     ((void (*)(void *, u32, s32))M2C_FIELD(p, u32 *, 4))(arg0, M2C_FIELD(p, u32 *, 8), arg1);
                     M2C_FIELD(p, u32 *, 4) = 0;
                 }
-            } else {
+            break; case 0:
                 r = fn_802E8B20(p);
                 if (r != 1 && M2C_FIELD(p, u32 *, 4) != 0) {
                     if (p[0x80]) {
@@ -7452,7 +7452,7 @@ void fn_802EA4E4(void) {
 #pragma global_optimizer off
 void fn_802EA544(void) {
  void fn_802EA5B4(const void *,u16,u32,s32);
- void fn_802EA740();
+ void fn_802EA740(u16,s32);
  void fn_802EA91C(u32,u8 *);
  void fn_802EAA58(u32,u16 *);
  void fn_802EAC44(u32,s32);
@@ -7502,7 +7502,7 @@ fn_802F16D4(arg1,p+0x24);
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-void fn_802EA740(u32 arg0, s32 arg1) {
+void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
   void fn_802F1280(u32);
@@ -10866,8 +10866,8 @@ void *fn_802F3ED0(u8 *arg0) {
     u8 *ret;
     u16 olen;
     u32 flag;
-    u8 *link;
     u8 *ohdr;
+    u8 *link;
     u8 *hdr;
     u32 handle;
 
@@ -16361,7 +16361,7 @@ u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
  if(arg1) length=arg2*3; else length=5;
  if(length>255) {arg0[0]=0x36;p=arg0+3;arg0[1]=length>>8;arg0[2]=length;}
  else {arg0[1]=length;p=arg0+2;arg0[0]=0x35;}
- if(!arg1) {i=0;p[0]=10;p[1]=0;p[2]=i;p[3]=255;p[4]=255;p+=5;}
+ if(!arg1) {p[0]=10;p[1]=0;p[2]=0;p[3]=255;p[4]=255;p+=5;}
  else {for(i=0;i<arg2;i++) {p[0]=9;p[1]=*arg1>>8;p[2]=*arg1++;p+=3;}}
  return p;
 }
