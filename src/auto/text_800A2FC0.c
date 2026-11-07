@@ -649,7 +649,6 @@ struct DelObjC {
     u8 pad[0xC];
     virtual ~DelObjC();
 };
-struct ResourceE0A94 { u8 pad[0xC]; virtual void destroy(s32); };
 struct DelObj4 {
     u8 pad[4];
     virtual ~DelObj4();
@@ -17663,10 +17662,10 @@ s32 fn_800C6158(void *arg0) {
     s32 *fn_8001E1F0(void *, u32 *);
     void *q;
     void *b;
-    void *a;
-    s32 off;
-    s32 ret;
     s32 i;
+    s32 ret;
+    s32 off;
+    void *a;
     s32 idx;
     s32 n;
     s32 id;
@@ -30698,6 +30697,8 @@ void fn_800E26B0(void *arg0) {
     s32 idx;
     s32 count;
     s32 a, done;
+    u8 *slot;
+    s32 entryId;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
@@ -30724,20 +30725,20 @@ void fn_800E26B0(void *arg0) {
                 p += 6;
             }
         }
-        for (i = 0; i < 8; i++) {
+        for (i = 0, slot=(u8*)arg0; i < 8; i++,slot+=4) {
             switch (lbl_803BA7B8[i]) {
             case 0:
-                M2C_FIELD(arg0, s32 *, 0x518 + i * 4) = 1;
+                M2C_FIELD(slot, s32 *, 0x518) = 1;
                 break;
             case 1:
-                M2C_FIELD(arg0, s32 *, 0x518 + i * 4) = found;
+                M2C_FIELD(slot, s32 *, 0x518) = found;
                 break;
             case 2:
                 fn_800A6B68(&v2, 0, 0x20);
                 if (v2.type == 0) value = v2.value.i;
                 else if (v2.type == 1) value = (s32)v2.value.f;
                 else value = 0;
-                M2C_FIELD(arg0, s32 *, 0x518 + i * 4) = value != 0;
+                M2C_FIELD(slot, s32 *, 0x518) = value != 0;
                 if (&v2.obj != NULL) {
                     ref = v2.obj;
                     if (ref != NULL && --M2C_FIELD(ref, s32 *, 8) == 0) {
@@ -30750,7 +30751,7 @@ void fn_800E26B0(void *arg0) {
                 if (v3.type == 0) value = v3.value.i;
                 else if (v3.type == 1) value = (s32)v3.value.f;
                 else value = 0;
-                M2C_FIELD(arg0, s32 *, 0x518 + i * 4) = value != 0;
+                M2C_FIELD(slot, s32 *, 0x518) = value != 0;
                 if (&v3.obj != NULL) {
                     ref = v3.obj;
                     if (ref != NULL && --M2C_FIELD(ref, s32 *, 8) == 0) {
@@ -30768,14 +30769,19 @@ void fn_800E26B0(void *arg0) {
                 type = fn_800E2514(arg0, q);
                 idx = M2C_FIELD(arg0, s32 *, 0x514);
                 M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0xA0) = (s32)p[1];
+                entryId=p[0];
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
                     switch (type) {
                     case 1:
                         M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x9C) = 0;
-                        M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x94) = (s32)p[0];
-                        M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x98) = (s32)p[0];
+                        M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x94) = entryId;
+                        M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x98) = entryId;
                         break;
                     case 2:
+                        M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x9C) = 2;
+                        M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x94) = -1;
+                        M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x98) = -1;
+                        break;
                     case 0:
                         M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x9C) = 2;
                         M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x94) = -1;
@@ -30802,8 +30808,8 @@ void fn_800E26B0(void *arg0) {
                     }
                 } else {
                     M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x9C) = 0;
-                    M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x94) = (s32)p[0];
-                    M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x98) = (s32)p[0];
+                    M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x94) = entryId;
+                    M2C_FIELD((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10, s32 *, 0x98) = entryId;
                 }
                 M2C_FIELD(arg0, s32 *, 0x514)++;
             }
