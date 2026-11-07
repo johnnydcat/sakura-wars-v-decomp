@@ -846,6 +846,10 @@ s32 fn_8000B214(s32,s32);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
+static inline void SetMenuStateDD498(void *obj, void (StateObj34::*state)()) {
+ ((StateObj34*)obj)->state=state;
+ ((StateObj34*)obj)->unk4C=0;
+}
 extern "C" static inline void SetStateDA7B8(void *obj, const Triple *state) {
  typedef void (StateObj34::*State)();
  ((StateObj34*)obj)->state=*(const State*)state;
@@ -28201,6 +28205,7 @@ extern "C" void fn_800DD498(void *arg0) {
     s32 delta;
     s32 cid;
     s32 id;
+    s32 selectMode;
 
     state = M2C_FIELD(arg0, s32 *, 0x4C);
     switch (state) {
@@ -28247,11 +28252,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                M2C_FIELD(arg0,u64*,0x34)=M2C_FIELD(tbl,u64*,0x30); M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(tbl,s32*,0x30+8); M2C_FIELD(arg0,s32*,0x4C)=0;
+                CopyStateC8A48(arg0, tbl + 0x30);
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            M2C_FIELD(arg0,u64*,0x34)=M2C_FIELD(tbl,u64*,0x3C); M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(tbl,s32*,0x3C+8); M2C_FIELD(arg0,s32*,0x4C)=0;
+            CopyStateC8A48(arg0, tbl + 0x3C);
             break;
         }
         delta = 0;
@@ -28286,20 +28291,20 @@ extern "C" void fn_800DD498(void *arg0) {
             M2C_FIELD(arg0, VEntry **, 0x58)->v03(id + 1, 1);
             list = M2C_FIELD(arg0, void **, 0x60);
             cur = M2C_FIELD(list, s32 *, 0x34) <= 0 ? NULL : fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C));
-            k = 4;
-            if (M2C_FIELD(cur, s32 *, 0x18) != 0) k = 2;
+            selectMode = 4;
+            if (M2C_FIELD(cur, s32 *, 0x18) != 0) selectMode = 2;
             list = M2C_FIELD(arg0, void **, 0x60);
             if (__rlwnm(1, __cntlzw(M2C_FIELD(list, u32 *, 0x34)), 31, 31)) id = -1;
             else id = M2C_FIELD(fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C)), s32 *, 0x14);
-            fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), id + 1, 0, k);
+            fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), id + 1, 0, selectMode);
             list = M2C_FIELD(arg0, void **, 0x60);
             cur = M2C_FIELD(list, s32 *, 0x34) <= 0 ? NULL : fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C));
-            k = 4;
-            if (M2C_FIELD(cur, s32 *, 0x18) != 0) k = 2;
+            selectMode = 4;
+            if (M2C_FIELD(cur, s32 *, 0x18) != 0) selectMode = 2;
             list = M2C_FIELD(arg0, void **, 0x60);
             if (__rlwnm(1, __cntlzw(M2C_FIELD(list, u32 *, 0x34)), 31, 31)) id = -1;
             else id = M2C_FIELD(fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C)), s32 *, 0x14);
-            fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), id + 0xB, 0, k);
+            fn_8001B480(M2C_FIELD(arg0, s32 *, 0x58), id + 0xB, 0, selectMode);
             list = M2C_FIELD(arg0, void **, 0x60);
             if (__rlwnm(1, __cntlzw(M2C_FIELD(list, u32 *, 0x34)), 31, 31)) id = -1;
             else id = M2C_FIELD(fn_800D85C8(list, M2C_FIELD(list, s32 *, 0x1C)), s32 *, 0x14);
@@ -28325,23 +28330,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    M2C_FIELD(arg0,u64*,0x34)=M2C_FIELD(tbl,u64*,0x48); M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(tbl,s32*,0x48+8); M2C_FIELD(arg0,s32*,0x4C)=0;
+                    CopyStateC8A48(arg0, tbl + 0x48);
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    M2C_FIELD(arg0,u64*,0x34)=M2C_FIELD(tbl,u64*,0x54); M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(tbl,s32*,0x54+8); M2C_FIELD(arg0,s32*,0x4C)=0;
+                    CopyStateC8A48(arg0, tbl + 0x54);
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    M2C_FIELD(arg0,u64*,0x34)=M2C_FIELD(tbl,u64*,0x60); M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(tbl,s32*,0x60+8); M2C_FIELD(arg0,s32*,0x4C)=0;
+                    CopyStateC8A48(arg0, tbl + 0x60);
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    M2C_FIELD(arg0,u64*,0x34)=M2C_FIELD(tbl,u64*,0x6C); M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(tbl,s32*,0x6C+8); M2C_FIELD(arg0,s32*,0x4C)=0;
+                    CopyStateC8A48(arg0, tbl + 0x6C);
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    M2C_FIELD(arg0,u64*,0x34)=M2C_FIELD(tbl,u64*,0x78); M2C_FIELD(arg0,s32*,0x3C)=M2C_FIELD(tbl,s32*,0x78+8); M2C_FIELD(arg0,s32*,0x4C)=0;
+                    CopyStateC8A48(arg0, tbl + 0x78);
                     break;
                 }
             } else {
