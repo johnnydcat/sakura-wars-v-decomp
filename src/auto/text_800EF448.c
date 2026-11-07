@@ -255,7 +255,7 @@ struct ActorVt {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual s32 v18(s32 arg); virtual void v19();
     virtual s32 v20(); virtual s32 v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
+    virtual s32 v24(); virtual s32 v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
@@ -41049,9 +41049,10 @@ s32 fn_8013D7B4(s32 arg0, s32 arg1) {
     return 8;
 }
 
-void fn_8013D7E0(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_8013D7E0(void *arg0) {
     M2C_UNK fn_801866F0(void *, s32);
-    M2C_UNK fn_80143794();
+    M2C_UNK fn_80143794(s32, void *, s32, s32, s32);
     extern M2C_UNK lbl_8056FF88;
     s32 var_r3;
     s32 temp_r3;
@@ -41066,7 +41067,7 @@ void fn_8013D7E0(void *arg0) {
         if (var_r3 != 0) {
             temp_r3 = fn_801866F0((void *) var_r3, M2C_FIELD(arg0, s32 *, 0x454));
             if (temp_r3 != 0) {
-                if (((VtblOwner *)arg0)->vtbl->fn(arg0) != 0) {
+                if (((ActorVt *)arg0)->v25() != 0) {
                     ret = fn_80143794(temp_r3, (char *) arg0 + 0x2E0, 1, 1, 0x2000);
                     M2C_FIELD(arg0, s32 *, 0x350) = temp_r3;
                     if (ret != 0) {
@@ -41081,7 +41082,7 @@ void fn_8013D7E0(void *arg0) {
         }
     }
 }
-
+#pragma cplusplus reset
 void fn_8013D8CC(void *arg0) {
     M2C_UNK fn_801866F0(void *, s32);
     M2C_UNK fn_80143794();
