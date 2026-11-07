@@ -1,6 +1,14 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+#pragma push
+#pragma global_optimizer off
+#pragma dont_inline off
+static inline void ResetSlot_801C4808(s32 slot) {
+ extern s32 lbl_8056FF6C, lbl_8056FF68;
+ if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68,s32*,slot*4)=0;
+}
+#pragma pop
 static inline u32 CellFlags801C8958(const void *p) { return *(const u32 *)((const u8 *)p + 4); }
 typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC, unk4E0; f32 value; } ActorTailAC8C0;
 
@@ -17252,7 +17260,7 @@ fn_8036E950();fn_8036E3A4();
 fn_80362968(lbl_805709A0);
 {void *restore=(void*)lbl_805709A0;
 fn_80362BB0((s32)restore);
-M2C_FIELD(M2C_FIELD(restore,void**,0x120),u16*,0x42)=saved&0xFFFF;}
+M2C_FIELD(M2C_FIELD(restore,void**,0x120),u16*,0x42)=saved%0x10000;}
 }
 }
 #pragma dont_inline reset
@@ -19051,7 +19059,7 @@ void fn_801AB478(s32 self){
  u8 state[0x18];
  struct Quat direction,step,copy,delta,result;
  void *cam,*actor,*table,*row,*scene;
- s32 mode,active;u32 flags;u32 w3,w2,w1,w0;
+ s32 mode,active;u32 flags;
  f32 speed,rate,distance,factor,x,y,z,finalSpeed;
  M2C_FIELD(arg0,u32*,0xD4)&=~1;
  fn_801AC5E4(arg0);
@@ -19067,7 +19075,7 @@ void fn_801AB478(s32 self){
  if((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000)speed=lbl_805735D8;else speed=M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  distance=rate*speed;if(distance>lbl_805735DC)distance=lbl_805735DC;
  fn_803A1240(&delta,(s32)arg0+0x5C,(s32)arg0+0x4C);copy=delta;
- fn_803A12B0(&result,&copy,distance);w0=M2C_FIELD(&result,volatile u32*,0);w1=M2C_FIELD(&result,volatile u32*,4);w2=M2C_FIELD(&result,volatile u32*,8);w3=M2C_FIELD(&result,volatile u32*,12);step.v[0]=w0;step.v[1]=w1;step.v[2]=w2;step.v[3]=w3;
+ fn_803A12B0(&result,&copy,distance);step.v[0]=result.v[0];step.v[1]=result.v[1];step.v[2]=result.v[2];step.v[3]=result.v[3];
  x=M2C_FIELD(arg0,f32*,0x4C)+M2C_FIELD(&step,f32*,0);
  y=M2C_FIELD(arg0,f32*,0x50)+M2C_FIELD(&step,f32*,4);
  z=M2C_FIELD(arg0,f32*,0x54)+M2C_FIELD(&step,f32*,8);
@@ -31286,6 +31294,9 @@ block_17:
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
+#pragma use_lmw_stmw on
+#pragma cplusplus on
+#pragma global_optimizer off
 extern "C" void fn_801C4808(void *arg0) {
     extern s32 lbl_8056FF6C;
     extern s32 lbl_8056FF68;
@@ -31301,11 +31312,11 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_8019F284(void *, s32);
     void *fn_8019F2E8(void *, s32, s32);
     s32 fn_80169618(s32, s32);
-    s32 *base;
-    u32 count;
-    s32 min;
-    s32 *walk;
-    u32 i;
+    register s32 *base;
+    register u32 count;
+    register s32 min;
+    register s32 *walk;
+    register u32 i;
     s32 offset;
     void *obj;
     s32 height;
@@ -31393,6 +31404,9 @@ extern "C" void fn_801C4808(void *arg0) {
         fn_801C2FA8(arg0, M2C_FIELD(a, s32 *, 0x90), 0);
     }
 }
+#pragma global_optimizer reset
+#pragma cplusplus reset
+#pragma use_lmw_stmw reset
 
 #pragma push
 #pragma cplusplus on
@@ -31592,7 +31606,7 @@ M2C_UNK fn_800A6B68(void*,s32,s32); M2C_UNK fn_8037D0E8(void*,s32);
 extern f32 lbl_80573878;
 struct {s32 zero;u32 entry[4];s32 id;Vec4Copy pos;u32 rot[4];Vec4Copy scale;s32 flag;} data;
 Variant v;
-s32 saved,state; s16 hp,mp,a,b; u32 flags,status; s32 team,index; void *info; s32 zero; void *old; void *self; s32 enabled; void **list; void *table; void *actor; s32 value;
+s32 state,saved; s16 hp,mp,a,b; u32 flags,status; s32 team,index; void *info; void *self; s32 zero; void *old; s32 enabled; void **list; void *table; void *actor; s32 value;
 void **walk; u32 i,count; void *p,*base;
 self=arg0;
 old=(void*)fn_8019F1A4((u8*)lbl_8056FFBC+0x64,M2C_FIELD(self,u32*,0x9C));
@@ -32125,8 +32139,8 @@ u32 count1;
 f32 distance, chance;
 config=M2C_FIELD(arg0,void**,0x23C);
 chance=M2C_FIELD(config,f32*,0x34);
-list1=(void**)((u8*)lbl_8056FFBC+0x98);
 count1=M2C_FIELD(lbl_8056FFBC,u32*,0x224);
+list1=(void**)((u8*)lbl_8056FFBC+0x98);
 list2=(void**)((u8*)lbl_8056FFBC+0x228);
 count2=M2C_FIELD(lbl_8056FFBC,u32*,0x3B4);
 distance=lbl_80573884;
