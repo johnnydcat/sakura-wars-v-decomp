@@ -84,6 +84,12 @@ typedef struct NumConfigA3494 { u8 pad[0x4C]; u32 count; u8 *entries; } NumConfi
 extern u8 lbl_80405F50[];
 extern u8 lbl_804053F0[];
 extern const f64 lbl_80573340;
+static inline f32 SignedIntToFloat73340(s32 value) {
+    union { f64 d; u32 words[2]; } bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = (u32)value ^ 0x80000000;
+    return (f32)(bits.d - lbl_80573340);
+}
 extern const f32 lbl_805734F8,lbl_805734FC;
 extern const char lbl_803C25B8[];
 extern const f32 lbl_805735E8;
