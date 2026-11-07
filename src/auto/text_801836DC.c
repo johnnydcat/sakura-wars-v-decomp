@@ -4347,7 +4347,7 @@ M2C_FIELD(camera,f32*,0x64)=value;
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_801BE14C(void *, s32, f32);
+extern "C" void fn_801BE14C(void *, s32, f32);
 extern "C" void fn_80189BD0(void *arg0) {
     extern const f32 lbl_80573334;
 
