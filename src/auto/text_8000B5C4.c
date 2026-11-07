@@ -5964,12 +5964,8 @@ return result==0;
 }
 
 void fn_800140C0(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80298C10(void *, s32);
-    void **a = (void **)arg1;
-
-    if (a == NULL) return;
-    if (a[0] == NULL) return;
-    fn_80298C10(a[0], 1);
+ M2C_UNK fn_80298C10(void *,s32);
+ if(arg1) { void *p=*(void **)arg1; if(p) { if(p) fn_80298C10(p,1); } }
 }
 
 M2C_UNK fn_800140E4(s32 arg0, s32 arg1) {
