@@ -708,6 +708,10 @@ extern "C" s32 fn_80092BDC(s32, u32);
 static inline s32 PadTrigger(u32 mask) {
     return fn_80092BDC(0, mask);
 }
+extern "C" s32 fn_80092B6C(s32, s32);
+static inline s32 PadRepeat(s32 mask) {
+    return fn_80092B6C(0, mask);
+}
 static inline void ReleaseVObj10(VObj10 **slot) {
     if (*slot != 0) {
         (*slot)->v11();
