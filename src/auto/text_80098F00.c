@@ -80,7 +80,7 @@ return 0;
 }
 extern u8 lbl_8056ED60[8];
 
-static inline void SetCopy8009C45C(s32 *dst, s32 a, s32 b, s32 c, u16 d, u16 e) {
+static inline void SetCopy8009C45C(s32 *dst, u16 e, u16 d, s32 c, s32 b, s32 a) {
     dst[1] = a;
     dst[2] = b;
     dst[3] = c;
