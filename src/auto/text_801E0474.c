@@ -154,7 +154,7 @@ void *fn_801E0474(void *arg0, s32 arg1) {
     fn_80093C3C(arg0, arg1, 0x1013);
     zero = 0;
     a = lbl_80573ED0;
-    b = lbl_80573ED4;
+    b = -100.0f;
     M2C_FIELD(arg0, void **, 0x10) = lbl_804087E0;
     c = lbl_80573ED8;
     M2C_FIELD(arg0, s32 *, 0x0) = 0x54434D41;
@@ -5620,13 +5620,12 @@ void fn_801EC6F0(void *arg0) {
 }
 #pragma opt_common_subs off
 M2C_UNK fn_801EC764(void *arg0, s32 arg1) {
-    typedef struct { u8 pad[0x24]; } Slot801EC764;
     s32 i;
-    Slot801EC764 *slot;
+    u8 *slot;
 
     if (arg1 < 0) {
         for (i = 0; i < 3; i++) {
-            slot = (Slot801EC764 *) arg0 + i;
+            slot = (u8 *) arg0 + i * 0x24;
             M2C_FIELD(slot, s32 *, 0x48C) = -1;
             M2C_FIELD(slot, s32 *, 0x490) = 0;
             M2C_FIELD(slot, s32 *, 0x494) = 0;
@@ -5634,8 +5633,7 @@ M2C_UNK fn_801EC764(void *arg0, s32 arg1) {
             M2C_FIELD(slot, s32 *, 0x49C) = 0;
         }
     } else {
-        slot = (Slot801EC764 *) arg0;
-        slot += arg1;
+        slot = (u8 *) arg0 + arg1 * 0x24;
         M2C_FIELD(slot, s32 *, 0x48C) = -1;
         M2C_FIELD(slot, s32 *, 0x490) = 0;
         M2C_FIELD(slot, s32 *, 0x494) = 0;
