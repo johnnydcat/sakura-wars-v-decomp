@@ -43185,7 +43185,7 @@ void fn_801424EC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) &= 0x9FFFFFFF;
 }
 
-s32 fn_80142588(void *self, void *arg1, s32 arg2, s32 arg3) {
+s32 fn_80142588(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 extern char lbl_803BF788[];
 extern s32 lbl_8056FF9C;
 extern s32 lbl_8056FFBC;
@@ -43195,7 +43195,6 @@ void fn_80145648(void *);
 void *fn_8037D2CC(s32,s32,s32);
 M2C_UNK fn_8000ECA8(void *,...);
 M2C_UNK fn_8000ED4C(char *,...);
-void *arg0=self;
 f32 a,b,c,d,e;
 u32 f;
 s16 g,h,j,k;
@@ -43242,13 +43241,12 @@ if(!obj)goto fail;
 dst=obj;
 x=M2C_FIELD(src,u32*,8);
 n=M2C_FIELD(arg0,s32*,0x48);
-i=0;
 src+=__rlwimi(__rlwinm(x,24,16,23),x,8,24,31) | __rlwimi(__rlwinm(x,8,8,15),x,24,0,7);
-while(i<n){
+for(i=0;i<n;i++){
 fn_80145648(dst);
 e=M2C_FIELD(src,f32*,4); M2C_FIELD(src,u32*,4)=__lwbrx(&e,0);
 f=M2C_FIELD(src,u32*,0); M2C_FIELD(src,u32*,0)=__lwbrx(&f,0);
-k=M2C_FIELD(src,s16*,8); ++i; M2C_FIELD(src,u16*,8)=__lhbrx(&k,0);
+k=M2C_FIELD(src,s16*,8); M2C_FIELD(src,u16*,8)=__lhbrx(&k,0);
 M2C_FIELD(dst,f32*,8)=M2C_FIELD(src,f32*,4);
 M2C_FIELD(dst,u32*,4)=M2C_FIELD(src,u32*,0);
 M2C_FIELD(dst,s16*,12)=M2C_FIELD(src,s16*,8);
@@ -43496,6 +43494,7 @@ M2C_FIELD(p,u32 *,4) &= ~0xC0000;
 }
 }
 
+#pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma opt_common_subs off
 s32 fn_8014342C(void *map,s16 *outX,s16 *outY,s16 centerX,s16 centerY,s16 width,s16 height,u32 mask,u32 flags) {
@@ -43546,7 +43545,7 @@ if(!wrap) { if(x<0)continue; if(x>=mapWidth)break; }
 n=fn_80142D30(map,x,y);
 if(n<0 || n>=M2C_FIELD(map,s32*,0x48))cell=NULL;
 else cell=M2C_FIELD(map,u8**,0x4C)+n*16;
-if((M2C_FIELD(cell,s32*,4)&0x40000)!=0)continue;
+if((M2C_FIELD(cell,volatile s32*,4)&0x40000)!=0)continue;
 ((MapCellVisit4342C*)cell)->visited=1;
 if((mask&M2C_FIELD(cell,u32*,4))!=flags) {
  M2C_FIELD(cell,u32*,4)|=0x80000;continue;
@@ -43560,7 +43559,7 @@ u8 *cell;
 n=fn_80142D30(map,xx,yy);
 if(n<0 || n>=M2C_FIELD(map,s32*,0x48))cell=NULL;
 else cell=M2C_FIELD(map,u8**,0x4C)+n*16;
-if((M2C_FIELD(cell,u32*,4)&mask)!=flags){valid=0;break;}
+if((mask&M2C_FIELD(cell,u32*,4))!=flags){valid=0;break;}
 }
 if(!valid)break;
 }
@@ -43570,7 +43569,9 @@ if(valid) {*outX=x;*outY=y;return 1;}
 }
 return 0;
 }
-
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 s32 fn_80143794(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_80143EE0(void *, s32, s32, s32, s32, s16, s32, s16, s16);
     void *fn_8019F1A4(s32, s32);
