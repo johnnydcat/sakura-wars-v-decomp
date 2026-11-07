@@ -5320,7 +5320,7 @@ void fn_80012738(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0xCC) = (f32)M2C_FIELD(arg0, s32 *, 0x79C);
         M2C_FIELD(arg0, s32 *, 0xD0) = 0;
         M2C_FIELD(arg0, f32 *, 0xD4) = (f32)M2C_FIELD(arg0, s32 *, 0x79C);
-        fn_803B269C((s32)M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), M2C_FIELD(arg0, s32 *, 0x79C), (void *)0);
+        ((void (*)(s32, s32))fn_803B269C)((s32)M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), M2C_FIELD(arg0, volatile s32 *, 0x79C));
         fn_800194D0();
     case 4:
         if (M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), s32 *, 0x15C) != 0) {
@@ -5346,7 +5346,7 @@ void fn_80012738(void *arg0) {
                     M2C_FIELD(arg0, f32 *, 0xCC) = (f32)M2C_FIELD(arg0, s32 *, 0x798);
                 }
             }
-            fn_803B269C((s32)M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), fn_80381544(M2C_FIELD(arg0, f32 *, 0xCC)), (void *)0);
+            ((void (*)(s32, s32))fn_803B269C)((s32)M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), void **, 0), fn_80381544(M2C_FIELD(arg0, f32 *, 0xCC)));
             M2C_FIELD(arg0, s32 *, 0xD0) = M2C_FIELD(arg0, s32 *, 0xD0) - 1;
         }
         {
@@ -5358,7 +5358,7 @@ void fn_80012738(void *arg0) {
         }
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0xB8) != 0 && M2C_FIELD(arg0, s32 *, 0xB8) != 5) M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    if (M2C_FIELD(arg0, s32 *, 0xB8) != 0 && M2C_FIELD(arg0, u32 *, 0xB8) != 5) M2C_FIELD(arg0, s32 *, 0x38) = 0;
 }
 #pragma pop
 
@@ -13951,10 +13951,10 @@ extern "C" void fn_80024560(void *arg0, void *arg1, f32 arg2) {
     f32 b[4];
     f32 a[4];
     s32 cam;
+    s32 idx;
     s32 i;
     s32 off, off2;
     s32 j;
-    s32 idx;
     u32 *keys;
     u8 *ch;
     f32 step, pos;
@@ -22014,6 +22014,7 @@ void fn_8003BF30(void *arg0, void *arg1, f32 dt) {
 
 #pragma push
 #pragma cplusplus off
+#pragma opt_common_subs off
 void fn_8003C028(void *arg0, void *arg1, f32 dt) {
  M2C_UNK fn_803A1018(f32*,f32*,f32*);
 void fn_803A1100(s32,s32);
@@ -22029,7 +22030,7 @@ f32 v[4][4], m[12], u[4], t[4], a[4], b[4], scale[4], look[4], side[4];
  if ((s32)ABDA_SWAP32(M2C_FIELD(data,u32*,0xDC))==1) {
  if (M2C_FIELD(arg1,f32*,0x5C)>dt) { M2C_FIELD(arg1,f32*,0x5C)-=dt; fn_8003B354(arg0,M2C_FIELD(arg1,s32*,0x64),u,t); }
  else { M2C_FIELD(arg1,f32*,0x5C)=SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xE8)); fn_8003B430(arg0,arg1,u,t); }
- } else { t[2]=t[0]=u[1]=u[0]=lbl_805711C0; t[3]=t[1]=u[3]=u[2]=lbl_805711C8; }
+ } else { t[2]=lbl_805711C0; t[0]=lbl_805711C0; u[1]=lbl_805711C0; u[0]=lbl_805711C0; t[3]=lbl_805711C8; t[1]=lbl_805711C8; u[3]=lbl_805711C8; u[2]=lbl_805711C8; }
  if ((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x58))==1) {
  M2C_FIELD(arg1,f32*,0x50)+=dt;
  if(M2C_FIELD(arg1,f32*,0x50)>M2C_FIELD(arg0,f32*,0xA8)) {
@@ -22038,10 +22039,10 @@ f32 v[4][4], m[12], u[4], t[4], a[4], b[4], scale[4], look[4], side[4];
  }
  if(ABDA_SWAP32(*M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32**,0x5C))==2) fn_8003C680(arg0,scale,M2C_FIELD(arg1,f32*,0x50));
  else fn_8037EAF8(M2C_FIELD(arg0,void**,0xDC),scale,M2C_FIELD(arg1,f32*,0x50));
- } else { scale[0]=scale[1]=scale[2]=scale[3]=lbl_805711C8; }
+ } else { scale[0]=lbl_805711C8;scale[1]=lbl_805711C8;scale[2]=lbl_805711C8;scale[3]=lbl_805711C8; }
  mode=M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0);
  if(ABDA_SWAP32(mode)==0 || (s32)ABDA_SWAP32(mode)==2) {
- v[0][0]=M2C_FIELD(arg1,f32*,0)*scale[0]; v[0][1]=M2C_FIELD(arg1,f32*,4)*scale[1]; v[0][2]=lbl_805711C0; v[0][3]=lbl_805711C8;
+ v[0][1]=M2C_FIELD(arg1,f32*,4)*scale[1]; v[0][0]=M2C_FIELD(arg1,f32*,0)*scale[0]; v[0][2]=lbl_805711C0; v[0][3]=lbl_805711C8;
 v[1][0]=M2C_FIELD(arg1,f32*,8)*scale[0]; v[1][1]=M2C_FIELD(arg1,f32*,12)*scale[1]; v[1][2]=lbl_805711C0; v[1][3]=lbl_805711C8;
 v[2][0]=M2C_FIELD(arg1,f32*,16)*scale[0]; v[2][1]=M2C_FIELD(arg1,f32*,20)*scale[1]; v[2][2]=lbl_805711C0; v[2][3]=lbl_805711C8;
 v[3][0]=M2C_FIELD(arg1,f32*,24)*scale[0]; v[3][1]=M2C_FIELD(arg1,f32*,28)*scale[1]; v[3][2]=lbl_805711C0; v[3][3]=lbl_805711C8;
