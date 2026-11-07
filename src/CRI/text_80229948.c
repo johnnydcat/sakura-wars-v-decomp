@@ -14568,8 +14568,8 @@ s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
     u32 raw;
     u32 magic;
     s32 size;
-    s32 value8;
     u32 code;
+    s32 value8;
     s32 blockSize;
 
     magic = (u32) p[0] | ((u32) p[1] << 8) | ((u32) p[2] << 16) | ((u32) p[3] << 24);
@@ -14581,10 +14581,10 @@ s32 fn_802464E4(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 *arg5, 
     if (size > arg1) {
         return 0;
     }
-    raw = (u32) p[12] | ((u32) p[13] << 8) | ((u32) p[14] << 16) | ((u32) p[15] << 24);
-    code = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
     raw = (u32) p[8] | ((u32) p[9] << 8) | ((u32) p[10] << 16) | ((u32) p[11] << 24);
     value8 = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
+    raw = (u32) p[12] | ((u32) p[13] << 8) | ((u32) p[14] << 16) | ((u32) p[15] << 24);
+    code = (raw >> 24) | ((raw >> 8) & 0xFF00) | ((raw << 8) & 0xFF0000) | (raw << 24);
     switch (code) {
     case 1:
         *arg6 = 2;
@@ -18422,9 +18422,11 @@ s32 fn_8024F868(void *arg0) {
  s32 fn_8024FA7C(void *);
  s32 fn_8024E93C();
  s32 fn_8024EBDC(void *);
- s32 count,h,w,size,extra,result,total;
- s32 type, frame, sum, sum2;
  s32 f,e,d,c,b,a;
+ s32 count,h,w;
+ s32 type, frame, sum, sum2;
+ s32 result,total;
+ s32 size,extra;
  if(!arg0) {fn_8024E658((s32)(lbl_803CF5AC+0x25));return 0;}
  type=M2C_FIELD(arg0,s32 *,0);
  if(type==7 || type==6 || type==10) {fn_8024E658((s32)(lbl_803CF5AC+0x52));return 0;}
@@ -25902,10 +25904,10 @@ forward+=8;
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
-    extern const f64 lbl_803D1640[];
     f64 tmp[64];
     s32 i, j, k;
     f64 sum;
+    extern const f64 lbl_803D1640[];
 
     for (i = 0; i < 8; i++) {
         for (j = 0; j < 8; j++) {
@@ -40190,7 +40192,7 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
     s32 *dst;
     f64 nearValue = M2C_FIELD(arg0, f32 *, 0x3C);
     f64 farValue = M2C_FIELD(arg0, f32 *, 0x40);
-    f64 scale, a, b;
+    f64 a, b, scale;
     const f32 *constants = lbl_803D2500;
     s32 i;
     union { f64 d; u32 w[2]; } u;
@@ -40220,8 +40222,8 @@ void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
         src = (u32 *) arg1;
         dst = (s32 *) arg2;
         scale = M2C_FIELD(constants, const f64 *, 0x10) / (farValue - nearValue);
-        b = farValue * (M2C_FIELD(constants, const f64 *, 0x30) * scale * nearValue);
-        a = (M2C_FIELD(constants, const f64 *, 0x30) * farValue) * scale;
+        a = scale * (M2C_FIELD(constants, const f64 *, 0x30) * farValue);
+        b = farValue * (nearValue * (M2C_FIELD(constants, const f64 *, 0x30) * scale));
         for (i = 0; i < 0x100; i++) {
             if (*src == 0) {
                 *src = 1;
@@ -41992,34 +41994,32 @@ u8 *fn_8028BF1C(s32 arg0, s32 arg1) {
 void *fn_8028C014(s8 *name, s32 value) {
 extern void *lbl_80570108;
 u32 strlen(s8 *);
-void *handle;
-void *work;
-s32 count;
-u8 *base;
-s32 channels;
-s32 index;
-s32 offset;
 u8 *entry;
-s8 *arg0=name;
-if (strlen(arg0)-1>7U) return NULL;
+s32 count;
+s32 index;
+s32 channels;
+u8 *base;
+void *work;
+void *handle;
+if (strlen(name)-1>7U) return NULL;
 count=M2C_FIELD(lbl_80570108,s32*,8);
 channels=M2C_FIELD(lbl_80570108,s32*,12);
 base=M2C_FIELD(lbl_80570108,u8**,0x28);
-if(arg0) {
-s32 n=strlen(arg0)+1;
-u8 *p=(u8*)arg0;
+if(name) {
+s32 n=strlen(name)+1;
+u8 *p=(u8*)name;
 for(;n>0;n--,p++) {u8 c=*p; if((u8)(c-'a')<=25U) *p=c-32;}
 }
-if(fn_8028BF1C((s32)arg0,0)) return NULL;
+if(fn_8028BF1C((s32)name,0)) return NULL;
 {
 u8 *p=base;
 for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
 }
 if(index>=count) return NULL;
-offset=index*0x34;
-entry=base+offset;
+count=index*0x34;
+entry=base+count;
 memset(entry,0,0x34);
-fn_80249920((s32)(entry+0x16),9,(s32)arg0,8);
+fn_80249920((s32)(entry+0x16),9,(s32)name,8);
 M2C_FIELD(entry,s32*,0)=value;
 M2C_FIELD(entry,s32*,0x20)=0;
 memset(entry+0x24,0,8);
@@ -42034,7 +42034,7 @@ if(entry) memset(entry,0,0x34);
 if(entry==M2C_FIELD(lbl_80570108,u8**,0x2C)) M2C_FIELD(lbl_80570108,u8**,0x2C)=NULL;
 return NULL;
 }
-{u8 *dest=base+offset;
+{u8 *dest=base+count;
 handle=fn_8028AD60(work,channels);
 M2C_FIELD(dest,void**,0x10)=handle;
 }
