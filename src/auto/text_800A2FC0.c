@@ -859,7 +859,7 @@ static Triple menuStateD6918_7={0,-1,(s32)fn_800D6918};
 extern "C" {
 extern const f32 lbl_80571F90,lbl_80571F94;
 extern const char lbl_803B9B58[];
-extern const Triple lbl_803C9750;
+extern Triple lbl_803C9750;
 void *fn_8000D760(s32);
 void *fn_8001480C(void *,s32);
 void *fn_8037A0D0(void *,const char *,s32,s32);
