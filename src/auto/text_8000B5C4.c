@@ -486,6 +486,7 @@ extern "C" void fn_800643CC(void *);
 extern "C" void fn_80063A94(void *, s32);
 #pragma cplusplus reset
 void fn_80022978();
+static inline u32 AddOff8003362C(s32 v, u16 off) { return (u32)v + off; }
 
 typedef struct Unk659C0 { s32 a, b; u8 pad[0x10]; s32 c, d; } Unk659C0;
 typedef struct { f32 x, y, z, w; } Vec4_80048EF0;
