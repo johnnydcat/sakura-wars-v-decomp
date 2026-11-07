@@ -2648,7 +2648,7 @@ void fn_80306BF0(u32 arg0) {
  extern u32 lbl_80570534;
  s32 level0=OSDisableInterrupts();
  if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
- else {u32 index=lbl_805704A0; u32 info=(u32)__ErrorInfo; index--; info+=index*0x14; M2C_FIELD(info,u32*,0x28)=arg0;}
+ else {u32 index=lbl_805704A0; u8 *info=__ErrorInfo; index--; info+=index*0x14; M2C_FIELD(info,u32*,0x28)=arg0;}
  OSRestoreInterrupts(level0);
  if(arg0==0x10) {fn_80309DF0(0x1234568,(void (*)(s32,s32))fn_80304B20);return;}
  if(arg0==0x20) {fn_80309DF0(0x1234569,(void (*)(s32,s32))fn_80304B20);return;}
@@ -2659,13 +2659,11 @@ void fn_80306BF0(u32 arg0) {
  int cancelled;
  lbl_805704B8=0;
  if (*(volatile s32 *)&lbl_805704B0 != 0) {
- void *def;
  void *block=(void *)lbl_80570530;
  void (*cb)(s32,void *);
  lbl_805704B4=0;
  lbl_805704B0=0;
- def=&lbl_804E5D20[0];
- lbl_80570530=(s32)def;
+ lbl_80570530=(s32)lbl_804E5D20;
  M2C_FIELD(block,s32*,0xC)=10;
  cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
  if(cb) cb(-3,block);
@@ -4556,7 +4554,7 @@ s32 fn_8030A4D0(void) {
     return 1;
 }
 
-#pragma global_optimizer on
+#pragma opt_common_subs off
 s32 DVDLowInit(void) {
     s32 IPCCltInit();
     u32 IPCGetBufferLo(void);
@@ -4622,7 +4620,7 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
-            s32 i; DVDAsyncRequest *request=lbl_804E6160;
+            u8 i; DVDAsyncRequest *request=lbl_804E6160;
             for(i=0;i<4;i++,request++){
                 request->callback=0;
                 request->active=0;
@@ -4640,22 +4638,20 @@ s32 DVDLowInit(void) {
     if (rv >= 0) {
         return 1;
     }
-    switch (rv) {
-    case -6:
-        OSReport(messages + 0x12C);
-        return 0;
-    case -1:
-        OSReport(messages + 0x178);
-        return 0;
-    case -5:
-        OSReport(messages + 0x1C0);
-        return 0;
-    default:
-        OSReport(messages + 0x20C, rv);
-        return 0;
-    }
+    if(rv == -5) goto error5;
+    if(rv < -5) { if(rv >= -6) goto error6; goto other; }
+    if(rv == -1) goto error1;
+    goto other;
+error6:
+    OSReport(messages+0x12C);return 0;
+error1:
+    OSReport(messages+0x178);return 0;
+error5:
+    OSReport(messages+0x1C0);return 0;
+other:
+    OSReport(messages+0x20C,rv);return 0;
 }
-#pragma global_optimizer reset
+#pragma opt_common_subs reset
 s32 fn_8030A790(void *arg0, void (*arg1)(u32)) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -6171,10 +6167,9 @@ s32 EXISync(s32 channel) {
  u32 fn_8034AC30(void);
  u8 *ecb=Ecb_804E6320+(channel<<6);
  s32 result=0;
- s32 offset=channel*0x14;
  s32 enabled;
  while(M2C_FIELD(ecb,volatile u32*,0xC)&4) {
- if(!(M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x680C)&1)) {
+ if(!(__EXIRegsTC[channel*5+0x1A03]&1)) {
  enabled=OSDisableInterrupts();
  if(M2C_FIELD(ecb,volatile u32*,0xC)&4) {
  if(M2C_FIELD(ecb,volatile u32*,0xC)&3) {
@@ -6182,14 +6177,14 @@ s32 EXISync(s32 channel) {
  s32 len=M2C_FIELD(ecb,s32*,0x10);
  if(len) {
  u8 *dst=M2C_FIELD(ecb,u8**,0x14);
- u32 data=M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6810);
+ u32 data=__EXIRegsTC[channel*5+0x1A04];
  s32 i;
  for(i=0;i<len;i++) *dst++=data>>((3-i)*8);
  }
  }
  M2C_FIELD(ecb,volatile u32*,0xC)&=~3;
  }
- if(fn_8034AC30()!=255 || (OSGetConsoleType()&0xF0000000)==0x20000000 || M2C_FIELD(ecb,s32*,0x10)!=4 || (M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6800)&0x70) || (M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6810)!=0x01010000 && M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6810)!=0x05070000 && M2C_FIELD((void*)0xCD000000,volatile u32*,offset+0x6810)!=0x04220001) || *(u16*)0x800030E6==0x8200) result=1;
+ if(fn_8034AC30()!=255 || (OSGetConsoleType()&0xF0000000)==0x20000000 || M2C_FIELD(ecb,s32*,0x10)!=4 || (__EXIRegsTC[channel*5+0x1A00]&0x70) || (__EXIRegsTC[channel*5+0x1A04]!=0x01010000 && __EXIRegsTC[channel*5+0x1A04]!=0x05070000 && __EXIRegsTC[channel*5+0x1A04]!=0x04220001) || *(u16*)0x800030E6==0x8200) result=1;
  }
  OSRestoreInterrupts(enabled);
  break;
@@ -9073,6 +9068,42 @@ void __GXPEInit(void) {
     __peReg[5] |= 0xF;
 }
 
+static inline void GXFlushDirtyChan(u8 *gx, u32 mask) {
+ u32 reg; u8 *p;
+if(mask) {
+ reg=0x100E;
+ if(mask&0x1000000) {
+ u32 value=M2C_FIELD(gx,u32*,0x254);
+ *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x1009; *(volatile u32*)0xCC008000=(value>>4)&7;
+ }
+ p=gx;
+ mask=(mask>>12)&15;
+ while(mask) {
+ if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xB8);}
+ mask>>=1; p+=4;reg++;
+ }
+ }
+
+}
+static inline void GXFlushDirtyTex(u8 *gx, u32 mask) {
+ u32 reg; u8 *p;
+if(mask) {
+ reg=0x1040;
+ if(mask&0x2000000) {
+ u32 value=M2C_FIELD(gx,u32*,0x254);
+ *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=0x103F; *(volatile u32*)0xCC008000=value&15;
+ }
+ p=gx;mask=(mask>>16)&255;
+ while(mask) {
+ u32 reg2=reg+16;
+ if(mask&1) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xC8);
+ *(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=reg2; *(volatile u32*)0xCC008000=M2C_FIELD(p,u32*,0xE8);}
+ mask>>=1;reg++;p+=4;
+ }
+ }
+
+}
+
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
  u8 *gx=__GXData;
@@ -10945,6 +10976,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
  extern const f32 lbl_80575460,lbl_80575464,lbl_80575468,lbl_80575478,lbl_80575488;
  extern const f64 lbl_80575470,lbl_80575480;
  u32 a,b,c,bitsA,bitsC,color;
+ void *gx;
     f32 spC;
     f32 sp8;
     f32 temp_f3;
@@ -11006,8 +11038,9 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
     c=__rlwimi(c,0xF2,24,0,7);
     *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=a;
     *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=b;
+    gx=__GXData;
     *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=c;
-    M2C_FIELD(__GXData,u16*,2)=0;
+    M2C_FIELD(gx,u16*,2)=0;
 }
 
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
