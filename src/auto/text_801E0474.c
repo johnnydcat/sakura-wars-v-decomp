@@ -1,12 +1,6 @@
 /* Functions from 0x801E0474 to 0x801ED024, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma always_inline on
-static inline void SetSelection1B4C(void *p, s32 state, f32 elapsed, s32 choice) { M2C_FIELD(p,s32*,0xBC)=state; M2C_FIELD(p,f32*,0xF0)=elapsed; M2C_FIELD(p,s32*,0xCC)=choice; }
-static inline s32 InputMask1B4C(void *p, u32 mask) { return M2C_FIELD(p,u32*,0x54) & mask; }
-static inline s32 InputRepeat1B4C(void *p, u32 mask) { u32 a=M2C_FIELD(p,u32*,0x64), b=M2C_FIELD(p,u32*,0x60); return (a&mask)||(b&mask); }
-static inline s32 AnimationDone1B4C(void *p) { return M2C_FIELD(p,f32*,0x118)==M2C_FIELD(p,f32*,0x124); }
-#pragma pop
+
 typedef union ScriptWordEA510 { u64 v; struct { s32 hi,lo; } i; } ScriptWordEA510;
 typedef struct ScriptPairEA510 { s32 hi,lo; } ScriptPairEA510;
 static inline void SetClockState14B0(void *self, s32 state, f32 elapsed) { M2C_FIELD(self,s32*,0xBC)=state; M2C_FIELD(self,f32*,0xF0)=elapsed; }
