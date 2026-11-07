@@ -8487,12 +8487,16 @@ void fn_800B351C(void) {
 
 #pragma opt_propagation off
 s32 fn_800B3520(void *arg0, s32 arg1) {
- if (__rlwinm(M2C_FIELD(arg0,u32*,4),0,0,0)) return 0;
- if(arg1==0) return 0;
- M2C_FIELD(arg0,s32*,0x38)=arg1;
- M2C_FIELD(arg0,u32*,4) = (M2C_FIELD(arg0,u32*,4)|0x80000000)&0x9FFFFFFF;
- M2C_FIELD(arg0,s32*,0x3C)=0;
- return 1;
+    if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x80000000) {
+        return 0;
+    }
+    if (arg1 == 0) {
+        return 0;
+    }
+    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) | 0x80000000) & 0x9FFFFFFF;
+    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    return 1;
 }
 #pragma opt_propagation reset
 void fn_800B3568(void *arg0) {
