@@ -1723,37 +1723,24 @@ static inline s32 GetObjPriority(u8 *obj) {
 }
 
 s32 fn_8029C3E0(void *arg0, s32 arg1) {
-    u8 *node;
-    u8 *best;
-    s32 bestPriority;
-    s32 priority;
-    s32 value;
-
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
-        return 0;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0) >= M2C_FIELD(arg0, s32 *, 0xC)) {
-        bestPriority = 0x80;
-        best = NULL;
-        for (node = M2C_FIELD(arg0, u8 **, 4); node != (u8 *) arg0 + 4; node = *(u8 **) node) {
-            u8 *obj = node - 0x108;
-            value = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
-            priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
-            if (bestPriority > priority) {
-                best = obj;
-                bestPriority = priority;
-            }
-        }
-        if (best == NULL) {
-            return 0;
-        }
-        value = M2C_FIELD(best, u8 *, 0x98) + M2C_FIELD(best, s32 *, 0x50);
-        priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
-        if (arg1 < priority) {
-            return 0;
-        }
-    }
-    return 1;
+u8 *node;u8 *best; s32 bestPriority; s32 priority; s32 value;
+if(M2C_FIELD(arg0,s32 *,0xC)==0)return 0;
+if(M2C_FIELD(arg0,s32 *,0)>=M2C_FIELD(arg0,s32 *,0xC)) {
+bestPriority=128;best=NULL;
+node=M2C_FIELD(arg0,u8 **,4);
+arg0=(u8 *)arg0+4;
+for(;node!=arg0;node=*(u8 **)node) {
+u8 *obj=node-0x108;
+value=M2C_FIELD(obj,u8 *,0x98)+M2C_FIELD(obj,s32 *,0x50);
+priority=value>127?127:(value<0?0:value);
+if(bestPriority>priority){best=obj;bestPriority=priority;}
+}
+if(best==NULL)return 0;
+value=M2C_FIELD(best,u8 *,0x98)+M2C_FIELD(best,s32 *,0x50);
+priority=value>127?127:(value<0?0:value);
+if(arg1<priority)return 0;
+}
+return 1;
 }
 
 void fn_8029C4B0(void *arg0) {
