@@ -28473,6 +28473,19 @@ void fn_8004B49C(void *arg0, s32 arg1) {
     }
 }
 
+#pragma cplusplus on
+#pragma dont_inline on
+extern "C" M2C_UNK fn_8004B4BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
+    extern u8 lbl_803E6478[];
+
+    fn_80022978(arg0);
+    M2C_FIELD(arg0, u8 **, 4) = lbl_803E6478;
+    ((VBase4 *) arg0)->v13();
+    return (M2C_UNK) arg0;
+}
+#pragma dont_inline off
+#pragma cplusplus reset
+
 void *fn_8004B50C(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
