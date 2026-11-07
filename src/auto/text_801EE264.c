@@ -14,7 +14,7 @@ typedef struct { s32 x, y, z, w; } MoveVector3848;
 extern s32 lbl_80408988[];
 extern u8 lbl_803C6B18[];
 extern f32 lbl_805743D8, lbl_805743FC, lbl_80574418, lbl_8057441C, lbl_80574420, lbl_80574424, lbl_80574428, lbl_8057442C, lbl_80574430, lbl_80574434, lbl_80574438, lbl_8057443C, lbl_80574440, lbl_80574444, lbl_80574448, lbl_8057444C, lbl_80574450;
-extern f64 lbl_80574458;
+extern const f64 lbl_80574458;
 extern f32 lbl_805743DC, lbl_805743F0, lbl_80574460, lbl_80574464, lbl_80574468, lbl_8057446C, lbl_80574470, lbl_80574474;
 static inline u32 SwapLoadE3FC(u32 x) { return ((x>>8)&0xFF00)|(x>>24)|(((x<<8)&0xFF0000)|(x<<24)); }
 typedef union { u64 v; struct { s32 hi; s32 lo; } i; } Word;
@@ -2291,15 +2291,15 @@ extern f32 lbl_80574408;
     void *temp_r16_2;
     void *temp_r16_3;
     void *temp_r16_4;
-    void *temp_r18;
+    s32 temp_r18;
     void *temp_r24;
     void *temp_r3_2;
     void *temp_r3_3;
     void *temp_r3_4;
     s32 var_r18;
 
-    temp_r18 = fn_8000FBB0(1);
-    fn_80362BB0(temp_r18);
+    temp_r18 = (s32)fn_8000FBB0(1);
+    fn_80362BB0((void*)temp_r18);
     fn_8035E06C(M2C_FIELD(temp_r18, s32 *, 0x120), -1, 0x800);
     fn_8000FB90(2);
     fn_80362950(lbl_805709A0);
