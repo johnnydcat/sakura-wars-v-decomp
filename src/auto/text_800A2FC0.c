@@ -26688,8 +26688,8 @@ done:
   if(p) { ((VTask *)p)->v11(); M2C_FIELD(self,void **,0xC8)=0; }
   p=fn_8001787C(0x8C);
   if(p) p=fn_800CC838(p,(s32)self,type);
-  next=M2C_FIELD(self,s32 *,0x4C)+1;
-  M2C_FIELD(self,s32 *,0xC8)=(s32)p;
+  next=M2C_FIELD(self,const s32 *,0x4C)+1;
+  M2C_FIELD(self,void **,0xC8)=p;
   M2C_FIELD(self,f32 *,0x44)=lbl_805720B0;
   M2C_FIELD(self,s32 *,0x4C)=next;
   return;
@@ -34389,7 +34389,7 @@ s32 fn_800ECFC8(void *, s32 *);
 void *fn_8001DF18(s32 *);
 void *fn_8001E0A4(void *, s32);
 M2C_UNK fn_8000ED4C(char *, ...);
-s32 *p; s32 *next; s32 i; s32 j; void *obj; u32 k;
+s32 *p; s32 *next; s32 i; s32 j; void *obj; s32 k;
 p=(s32*)arg1;
 while(p) {
 switch(*p) {
@@ -34427,7 +34427,7 @@ p=fn_800BE5A4(p);
 while(!fn_800ECFC8(arg0,(s32*)arg1)) fn_80354900((u64)((*(u32*)0x800000F8/4)/1000000));
 obj=fn_8001E0A4(fn_8001DF18((s32*)arg1),0);
 for(k=0;k<M2C_FIELD(obj,u32*,0x24);k++) {
-if(k==1||k==2||k==9||k==10) M2C_FIELD(M2C_FIELD(obj,u8***,0x28)[k],s32*,4)=0xD;
+if(k==1||k==2||(u32)(k-9)<=1) M2C_FIELD(M2C_FIELD(obj,u8***,0x28)[k],s32*,4)=0xD;
 }
 return 1;
 fail:
