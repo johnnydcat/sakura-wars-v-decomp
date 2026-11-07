@@ -735,23 +735,17 @@ void fn_802020D4(void *arg0) {
 #pragma push
 #pragma opt_propagation off
 void fn_80202154(void *arg0) {
-    typedef struct { u32 pad0 : 16; u32 flag : 1; u32 pad1 : 15; } Flags;
-    void fn_8006AAF0(void);
-    void fn_80095C58(s32, const char *, s32);
-    s32 fn_80095D08(void);
-    void *child;
-
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
-        if (fn_80095D08() != 0) {
-            fn_80095C58(fn_80095D08(), lbl_803C91C8, 0x13);
-        }
-        fn_8006AAF0();
-        child = M2C_FIELD(arg0, void **, 0x3C);
-        if (child != NULL) {
-            M2C_FIELD(child, u32 *, 0x18) &= 0xF10F7FFF;
-        }
-    }
+void fn_8006AAF0(void);
+void fn_80095C58(s32, const char *, s32);
+s32 fn_80095D08(void);
+void *child;
+if (M2C_FIELD(arg0, volatile u32 *, 4) & 0x8000) {
+M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
+if (fn_80095D08() != 0) fn_80095C58(fn_80095D08(), lbl_803C91C8, 0x13);
+fn_8006AAF0();
+child=M2C_FIELD(arg0, void **, 0x3C);
+if(child != NULL) M2C_FIELD(child,u32*,0x18)&=0xF10F7FFF;
+}
 }
 #pragma pop
 void fn_802021D8(s32 arg0) {
