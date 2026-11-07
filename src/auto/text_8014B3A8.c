@@ -789,7 +789,7 @@ s32 arg1;
 void fn_8014C468(void *arg0) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     void fn_8014E5D0(void *);
-    M2C_UNK fn_8014E918(void *);
+    void fn_8014E918(void *);
     extern const char lbl_803BFDF0[];
 
     fn_8014E918(arg0);
@@ -889,7 +889,7 @@ void fn_8014C6B0(void *arg0) {
     s32 fn_8014E710(void *);
     s32 fn_8014DF38(void *);
     void fn_8014E7F0(void *);
-    M2C_UNK fn_8014E918(void *);
+    void fn_8014E918(void *);
     void fn_8014DAE0(void *);
     void fn_8016615C(void);
     s32 fn_8014BFF0(void *);
@@ -1004,7 +1004,7 @@ void fn_8014CDCC(void *arg0) {
     void fn_8014E4EC(void *, s32);
     void fn_8014E6B8(void *);
     s32 fn_8014E750(void *);
-    M2C_UNK fn_8014E918(void *);
+    void fn_8014E918(void *);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
     s32 fn_801661D0(s32);
     void fn_801660D4(s32);
@@ -1521,7 +1521,7 @@ found:
 
 #pragma cplusplus on
 extern "C" s32 fn_8014E7C0(void *);
-extern "C" M2C_UNK fn_8014E918(void *);
+extern "C" void fn_8014E918(void *);
 extern "C" M2C_UNK fn_801A1818(s32,s32,s32,s32,f32);
 #pragma cplusplus on
 extern "C" void fn_8014DAE0(void *arg0){
@@ -1765,7 +1765,7 @@ body:
 #pragma pop
 void fn_8014E4EC(void *arg0, s32 arg1) {
     M2C_UNK fn_80165394(void *, s32, f32, s32, s32, f32);
-    M2C_UNK fn_8014E918(void *);
+    void fn_8014E918(void *);
     s32 fn_801A18C8(s32);
     M2C_UNK fn_801A1818(s32, s32, s32, s32, f32);
     extern const f32 lbl_80572F30;
@@ -1905,7 +1905,7 @@ void fn_8014E7F0(void *arg0) {
     }
 }
 
-M2C_UNK fn_8014E918(void *arg0) {
+void fn_8014E918(void *arg0) {
     s32 fn_800A6BDC(s32, s32, void *);
     M2C_UNK fn_8037D0E8(void *, s32);
     struct {
