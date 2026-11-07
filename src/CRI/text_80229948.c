@@ -767,13 +767,6 @@ extern s32 lbl_8040C3F8;
 #pragma pop
 void fn_802308DC(void *, s32);
 #pragma function_align 4
-#pragma push
-#pragma sdata_threshold 0
-#pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-#pragma pop
 void fn_80292FDC(void);
 typedef struct U64Pair {
     u64 a;
@@ -13999,7 +13992,7 @@ M2C_UNK fn_80244D08(void) {
  if (cb->fn) {
  cb->fn(cb->arg);
  if (state->depth == 0) state->state = 1;
- state->depth++;
+ return state->depth++;
  }
 }
 #pragma opt_common_subs reset
@@ -16978,12 +16971,13 @@ void fn_8024B788(s32 arg0) {
     void fn_8024B7D4(void);
     void fn_8024B954(void *, void *, void *);
     extern u8 lbl_8046D908[3][0x400];
-    u8 *p = lbl_8046D908[0];
+    s32 i;
 
-    M2C_FIELD(p, s32 *, 0xC48) = arg0;
-    M2C_FIELD(p, s32 *, 0xC4C) = arg0 + 0x1000;
-    M2C_FIELD(p, s32 *, 0xC50) = arg0 + 0x2000;
-    fn_8024B954(&p[0], &p[0x400], &p[0x800]);
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC48) = arg0;
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC4C) = arg0 + 0x1000;
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC50) = arg0 + 0x2000;
+    i = 0;
+    fn_8024B954(lbl_8046D908[i], lbl_8046D908[i + 1], lbl_8046D908[i + 2]);
     fn_8024B7D4();
 }
 #pragma pop
@@ -22093,15 +22087,26 @@ void fn_80255FE8(s32 arg0) {
 
 #pragma optimization_level 2
 M2C_UNK fn_80256028(s32 arg0) {
- s32 *entries = (s32 *)(arg0 + 0xAD8);
- s32 buffer = arg0 + 0x380;
- s32 mode = 4;
- if (M2C_FIELD(arg0,s32*,0xB24)==0) mode=-1;
- M2C_FIELD(arg0,s32*,0xAD4)=mode;
- entries[0]=buffer; entries[2]=buffer; entries[4]=buffer;
- entries[6]=buffer; entries[8]=buffer; entries[10]=buffer;
- entries[1]=8; entries[3]=8; entries[5]=8;
- entries[7]=8; entries[9]=8; entries[11]=8;
+    s32 *entries = (s32 *)(arg0 + 0xAD8);
+    s32 buffer = arg0 + 0x380;
+    s32 mode = 4;
+
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
+        mode = -1;
+    }
+    M2C_FIELD(arg0, s32 *, 0xAD4) = mode;
+    entries[0] = buffer;
+    entries[2] = buffer;
+    entries[4] = buffer;
+    entries[6] = buffer;
+    entries[8] = buffer;
+    entries[10] = buffer;
+    entries[1] = 8;
+    entries[3] = 8;
+    entries[5] = 8;
+    entries[7] = 8;
+    entries[9] = 8;
+    entries[11] = 8;
 }
 #pragma optimization_level reset
 #pragma global_optimizer off
@@ -42410,13 +42415,10 @@ void fn_80287BC4(s32 *arg0) {
     void fn_80287D44(s32 *);
     extern u8 lbl_8048A048[1320];
     s32 *b;
-    s32 *a;
 
     if (arg0 != NULL) {
-        arg0[0] = 0;
-        a = M2C_FIELD(arg0, s32 **, 0x24);
-        b = M2C_FIELD(arg0, s32 **, 0x30);
-        fn_80287EEC(a);
+        b = CriDetachBC4(arg0);
+        fn_80287EEC(M2C_FIELD(arg0, s32 **, 0x24));
         fn_80287D44(b);
         M2C_FIELD(lbl_8048A048, s32 *, 0) -= 1;
     }
