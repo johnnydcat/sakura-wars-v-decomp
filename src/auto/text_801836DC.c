@@ -32957,10 +32957,6 @@ extern "C" s16 fn_801C8284(void *arg0, s32 arg1) {
     }
 }
 
-s32 fn_801C835C(void *arg0, void *arg1, s32 arg2) {
-return 0;
-}
-
 extern "C" s32 fn_80142D30(void *, s32, s32);
 static inline void *CellAt801C8958(void *map, s32 x, s32 y) {
  s32 idx = fn_80142D30(map,x,y);
@@ -32971,6 +32967,12 @@ static inline void *CellAt801C8958(void *map, s32 x, s32 y) {
 }
 extern "C" void *fn_80145C34(void *, void *);
 extern "C" s32 fn_80145D54(void *, s32, s32);
+
+s32 fn_801C835C(void *arg0, void *arg1, s32 arg2) {
+return 0;
+}
+
+
 #pragma use_lmw_stmw on
 extern "C" s32 fn_801C8958(void *arg0, s16 arg1, s16 arg2) {
 extern const s16 lbl_805738A8[4], lbl_805738B0[4];
