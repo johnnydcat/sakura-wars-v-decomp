@@ -471,7 +471,7 @@ static inline s32 IsValidSeqHeader(SeqHeader *header) {
     return header->version <= 0x100;
 }
 
-extern S8029A190Rec lbl_803D4BC8[];
+extern const u16 lbl_803D4BC8[][5];
 extern u16 lbl_8048C208[];
 extern f32 lbl_80575038;
 
@@ -3749,15 +3749,14 @@ extern "C" void fn_802A09D0(FxObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma dont_inline on
 #pragma opt_common_subs off
-void fn_802A0A50(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8029FD30(void *, s32, s32);
 
-    fn_8029FA60(arg0 + 0x110, arg1, arg2);
+    fn_8029FA60((u8 *) arg0 + 0x110, arg1, arg2);
     if (arg4 > 0) {
-        fn_8029FD30(arg0 + 0x110, arg3, arg4);
+        fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
     }
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
-    return;
 }
 #pragma opt_common_subs reset
 #pragma dont_inline off
