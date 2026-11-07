@@ -21753,6 +21753,7 @@ f32 *fn_80038DA4(f32 *arg0) {
     M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
     return arg0;
 }
+#pragma global_optimizer reset
 
 #pragma push
 #pragma global_optimizer off
