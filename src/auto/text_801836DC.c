@@ -10347,6 +10347,11 @@ void fn_80199E84(void *arg0) {
     }
 }
 
+void fn_80199ED0(void *arg0) {
+ fn_801BE33C(arg0);
+ if (arg0) return;
+}
+
 void fn_80199EFC(s32 arg0) {
     M2C_UNK fn_800F3208(s32);
     fn_800F3208(arg0 - 0x34);
@@ -19400,6 +19405,7 @@ extern "C" M2C_UNK fn_8000ECA8(const char *, ...);
 extern "C" void fn_801AB3E8(s32 arg0) {
     extern const char lbl_803C3328[];
     DelObj4 *owned;
+    struct F { u32 pad0; u32 a0 : 4; u32 b4 : 1; u32 r : 27; u32 pad8[4]; u32 c0 : 1; u32 r2 : 31; } *f;
 
     fn_8000ECA8(lbl_803C3328 + 0x26);
     owned = M2C_FIELD(arg0, DelObj4 **, 0xD0);
@@ -19407,8 +19413,9 @@ extern "C" void fn_801AB3E8(s32 arg0) {
         delete owned;
         M2C_FIELD(arg0, void **, 0xD0) = NULL;
     }
-    M2C_FIELD(arg0, u32 *, 4) |= 0x08000000;
-    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
+    f = (struct F *)arg0;
+    f->b4 = 1;
+    f->c0 = 1;
 }
 #pragma pop
 #pragma cplusplus reset
@@ -31317,9 +31324,12 @@ return fn_80377728(arg4,arg5);
 #pragma opt_common_subs off
 M2C_UNK fn_801C3E70(void *arg0) {
 s32 fn_801C3EDC(void*,s32,void*);
-s32 zero=0;
+s32 zero;
+s32 ret;
 void *p=M2C_FIELD(arg0,void**,0x48);
-M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F0C)=fn_801C3EDC(arg0,M2C_FIELD(p,s32*,4),(u8*)p+0x2EF0);
+ret=fn_801C3EDC(arg0,M2C_FIELD(p,s32*,4),(u8*)p+0x2EF0);
+zero=0;
+M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F0C)=ret;
 M2C_FIELD(M2C_FIELD(arg0,void**,0x48),s32*,0x2F14)=zero;
 p=M2C_FIELD(arg0,void**,0x48);
 if(M2C_FIELD(p,s32*,0x2F0C)) M2C_FIELD(p,s32*,0x2F18)=M2C_FIELD(p,s32*,0x2EF0);
