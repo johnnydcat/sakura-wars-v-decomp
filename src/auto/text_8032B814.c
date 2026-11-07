@@ -288,6 +288,7 @@ extern "C" void fn_80335310(void *, f32);
 extern "C" void fn_80335320(void *, f32);
 extern "C" void fn_80325500(void *, void *, u8);
 extern "C" void fn_803303B0(void *, s32);
+static inline s32 GradientMode8032BD70(u32 a,u32 b) { s32 mode=0; if(a!=b)mode=2; return mode; }
 static inline void SetGradient8032BD70(void *state,u32 a,u32 b) {
     s32 mode=0;
     if(a!=b) mode=2;
@@ -344,8 +345,7 @@ extern "C" void fn_8032BD70(void *arg0) {
         bg0 = M2C_FIELD(arg0, u32 *, 0xDC);
         fn_80325500(&bg, &bg0, M2C_FIELD(arg0, u8 *, 0xCE));
 
-        flag=0; if(fg!=bg) flag=2;
-        fn_803303B0(&state,flag);
+        SetGradient8032BD70(&state,fg,bg);
         fg1 = fg; bg1 = bg;
         fn_80330500(&state, &fg1, &bg1);
 
