@@ -590,12 +590,14 @@ static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
 extern const f32 lbl_8057102C;
 static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     struct { f32 r, g, b, a; } c;
+    u32 lo, hi;
     c.a = a;
     c.r = r;
     c.g = g;
     c.b = b;
-    return ((u8)(s32)(lbl_8057102C * c.r) | (((s32)(lbl_8057102C * c.g) << 8) & 0xFF00)) |
-           (((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16));
+    lo = (u8)(s32)(lbl_8057102C * c.r) | ((u8)(s32)(lbl_8057102C * c.g) << 8);
+    hi = ((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16);
+    return lo | hi;
 }
 
 static inline void LoadColor_8002F978(void *self, f32 *p) {
@@ -42025,7 +42027,7 @@ void fn_8006E780(void *arg0) {
  s32 fn_8000FC40(void);
  char *str=lbl_803E7708;
  struct { s32 x, y; f32 pts[5][4]; } s;
- void *o;
+ f32 *o;
  void *p;
  void *ctx;
  s32 mgr;
@@ -42036,20 +42038,20 @@ void fn_8006E780(void *arg0) {
  if(mgr==0) return;
  o=0;
  p=fn_8007F8AC(mgr,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xf4));
- if(p) o=M2C_FIELD(p,void**,0xb8);
+ if(p) o=M2C_FIELD(p,f32**,0xb8);
  if(M2C_FIELD(M2C_FIELD(arg0,void**,0x38),void**,8)!=arg0) return;
  s.y=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x1c);
  s.x=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0x18)+M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc)*0x14;
  if(o) {
-  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x178,M2C_FIELD(o,f32*,0x9c),M2C_FIELD(o,f32*,0xa0));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x178,(f64)o[0x9c/4],(f64)o[0xa0/4]);
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x18c,M2C_FIELD(o,f32*,0xbc),M2C_FIELD(o,f32*,0xc0));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x18c,(f64)o[0xbc/4],(f64)o[0xc0/4]);
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1a0,M2C_FIELD(o,f32*,0xac),M2C_FIELD(o,f32*,0xb0));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1a0,(f64)o[0xac/4],(f64)o[0xb0/4]);
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
   fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1b4,M2C_FIELD(o,s32*,0xd4));
-  f5=M2C_FIELD(o,f32*,0xac);
-  f6=M2C_FIELD(o,f32*,0xb0);
+  f5=o[0xac/4];
+  f6=o[0xb0/4];
   f0=lbl_80571828;
   f4=lbl_80571810;
   f3=f5-f0;
