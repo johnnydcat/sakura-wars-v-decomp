@@ -1523,13 +1523,11 @@ if(p){delete p;M2C_FIELD(arg0,DelObj ***,0x60)[index]=0;}
 #pragma cplusplus reset
 
 extern "C" s32 fn_80156D7C(void *arg0, s32 arg1) {
-    extern const s32 lbl_803C01C8[5];
-    const s32 *p = lbl_803C01C8;
+    s32 ids[5] = {0, 1, 2, 3, 4};
     s32 i;
     for (i = 0; i < 5; i++) {
-        s32 id = p[i];
-        if (M2C_FIELD(arg0, s32 **, 0x60)[id] != 0 && --arg1 < 0) {
-            return id;
+        if (M2C_FIELD(arg0, s32 **, 0x60)[ids[i]] != 0 && --arg1 < 0) {
+            return ids[i];
         }
     }
     return -1;
