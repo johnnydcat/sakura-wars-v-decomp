@@ -1,16 +1,5 @@
 /* Functions from 0x80205688 to 0x80209288, found by decomp-toolkit. */
 #include "common.h"
-#pragma push
-#pragma always_inline on
-static inline s32 LookupResource6618(void *archive, u32 tag) {
- s32 fn_800AC080(void*);
- s32 fn_800AC05C(void*);
- s32 fn_800A8C9C(s32,u32,s32);
- s32 size=fn_800AC080(M2C_FIELD(archive,void**,0x100));
- size=fn_800A8C9C(fn_800AC05C(M2C_FIELD(archive,void**,0x100)),tag,size);
- return size;
-}
-#pragma pop
 
 typedef struct StringNode { s32 unk0, unk4; void *str; s32 unkC, unk10; } StringNode;
 #pragma cplusplus on
@@ -506,7 +495,7 @@ s32 fn_802065C0(void *arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_80206618(void *arg0) {
 void *fn_8001787C(s32);
 void *fn_800AEEC0(void*,void*,const u8*,const u8*,s32,s32,s32);
@@ -582,8 +571,8 @@ p=fn_8001787C(0x164);
 if(p)p=fn_80097004(p,arg0,9);
 M2C_FIELD(arg0,void**,0xA4)=p;
 spr1=fn_800A8C9C(fn_800AC05C(M2C_FIELD(arg0,void**,0x100)),0x48535052,fn_800AC080(M2C_FIELD(arg0,void**,0x100)));
-tex=LookupResource6618(arg0,0x48544558);
-if(!spr1||!tex){fn_800179FC(arg0,lbl_803C92E8+0x35);goto fail;}
+tex=fn_800A8C9C(fn_800AC05C(M2C_FIELD(arg0,void**,0x100)),0x48544558,fn_800AC080(M2C_FIELD(arg0,void**,0x100)));
+if(spr1==0 || tex==0){fn_800179FC(arg0,lbl_803C92E8+0x35);goto fail;}
 p=fn_8001787C(0x3c);
 if(p)p=fn_800985C4(p,arg0,spr1,tex,lbl_803C92E8);
 fn_8009625C(M2C_FIELD(M2C_FIELD(arg0,void**,0xA4),void**,0x40),0,p,1);
