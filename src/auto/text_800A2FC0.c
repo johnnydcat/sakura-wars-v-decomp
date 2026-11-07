@@ -22484,7 +22484,6 @@ typedef struct Obj800D1D80 {
 } Obj800D1D80;
 
 #pragma use_lmw_stmw on
-#pragma opt_propagation off
 M2C_UNK fn_800D1D80(void *arg0, f32 arg1) {
     M2C_UNK fn_8001A7F8(s32, f32);
     u32 i, j;
