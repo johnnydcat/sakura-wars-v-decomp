@@ -11316,15 +11316,14 @@ void fn_80316E90(void) {
  gx = __GXData;
  *(volatile u32 *)0xCC008000 = 0x61020;
  {
-  __vec2x32float__ *src = (__vec2x32float__ *)((u8 *)gx + 0x52C);
   volatile __vec2x32float__ *dst = (volatile __vec2x32float__ *)0xCC008000;
-  __vec2x32float__ a, b, c;
-  a = src[0];
-  b = src[1];
-  c = src[2];
-  dst[0]=a;
-  dst[0]=b;
-  dst[0]=c;
+  __vec2x32float__ *src = (__vec2x32float__ *)((u8 *)gx + 0x52C);
+  __vec2x32float__ c = src[0];
+  __vec2x32float__ b = src[1];
+  __vec2x32float__ a = src[2];
+  *dst=c;
+  *dst=b;
+  *dst=a;
  }
  *(volatile u32 *)0xCC008000=M2C_FIELD(gx,u32 *,0x528);
 }
@@ -11554,6 +11553,7 @@ void fn_80317280(s32 arg0, s32 arg1) {
 }
 #pragma global_optimizer reset
 
+#pragma global_optimizer off
 void fn_803172C0(u32 arg0) {
     extern void *__GXData;
     volatile u8 *fifo = (volatile u8 *)0xCC008000;
@@ -11565,6 +11565,7 @@ void fn_803172C0(u32 arg0) {
     *(volatile u32 *)fifo = arg0;
     M2C_FIELD(gx, u16 *, 2) = 1;
 }
+#pragma global_optimizer reset
 void fn_803172F0(s32 arg0) {
     extern void *__GXData;
     volatile u32 *pipe = (volatile u32 *) 0xCC008000;
