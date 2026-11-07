@@ -11,7 +11,9 @@ static inline bool MenuRepeat8014(u64 mask) {
  extern void *lbl_8056FF40;
  s32 fn_80188764(void);
  if (!lbl_8056FF40 || !fn_80188764()) return 0;
- return ((M2C_FIELD(lbl_8056FF40,u32*,0x94)&mask)|(M2C_FIELD(lbl_8056FF40,u32*,0x90)&mask))>0;
+ u64 first = M2C_FIELD(lbl_8056FF40,u32*,0x90)&mask;
+ u64 second = M2C_FIELD(lbl_8056FF40,u32*,0x94)&mask;
+ return (second|first)>0;
 }
 #pragma cplusplus reset
 typedef enum EventMode8014 { EventModeIdle8014 = 1, EventModeActive8014 = 2 } EventMode8014;
@@ -880,6 +882,9 @@ M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma opt_common_subs off
 void fn_8014C6B0(void *arg0) {
     s32 fn_80188764(void);
     s32 fn_8014E710(void *);
@@ -936,29 +941,29 @@ void fn_80162314(void*);
 switch(v){case 0:break;
 case 3:
 #pragma cplusplus on
-if(M2C_FIELD(p,ChildA**,0x1D4))M2C_FIELD(p,ChildA**,0x1D4)->destroy();
+if(M2C_FIELD(p,ChildA**,0x1D4)){M2C_FIELD(p,ChildA**,0x1D4)->destroy();M2C_FIELD(p,void**,0x1D4)=0;}
 #pragma cplusplus reset
-M2C_FIELD(p,void**,0x1D4)=0; child=fn_8001787C(0x370);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_8014EDB0(child,(s32)arg0,(s32)parent);}M2C_FIELD(p,void**,0x1D4)=child;break;
+ child=fn_8001787C(0x370);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_8014EDB0(child,(s32)arg0,(s32)parent);}M2C_FIELD(p,void**,0x1D4)=child;break;
 case 4:
 #pragma cplusplus on
-if(M2C_FIELD(p,ChildA**,0x1D8))M2C_FIELD(p,ChildA**,0x1D8)->destroy();
+if(M2C_FIELD(p,ChildA**,0x1D8)){M2C_FIELD(p,ChildA**,0x1D8)->destroy();M2C_FIELD(p,void**,0x1D8)=0;}
 #pragma cplusplus reset
-M2C_FIELD(p,void**,0x1D8)=0; child=fn_8001787C(0x204);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_80161948(child,arg0,parent);}M2C_FIELD(p,void**,0x1D8)=child;break;
+ child=fn_8001787C(0x204);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_80161948(child,arg0,parent);}M2C_FIELD(p,void**,0x1D8)=child;break;
 case 5:
 #pragma cplusplus on
-if(M2C_FIELD(p,ChildA**,0x1E0))M2C_FIELD(p,ChildA**,0x1E0)->destroy();
+if(M2C_FIELD(p,ChildA**,0x1E0)){M2C_FIELD(p,ChildA**,0x1E0)->destroy();M2C_FIELD(p,void**,0x1E0)=0;}
 #pragma cplusplus reset
-M2C_FIELD(p,void**,0x1E0)=0; child=fn_8001787C(0x1A0);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_8016678C(child,arg0,parent);}M2C_FIELD(p,void**,0x1E0)=child;break;
+ child=fn_8001787C(0x1A0);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_8016678C(child,arg0,parent);}M2C_FIELD(p,void**,0x1E0)=child;break;
 case 6:
 #pragma cplusplus on
-if(M2C_FIELD(p,ChildA**,0x1DC))M2C_FIELD(p,ChildA**,0x1DC)->destroy();
+if(M2C_FIELD(p,ChildA**,0x1DC)){M2C_FIELD(p,ChildA**,0x1DC)->destroy();M2C_FIELD(p,void**,0x1DC)=0;}
 #pragma cplusplus reset
-M2C_FIELD(p,void**,0x1DC)=0; child=fn_8001787C(0x1D8);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_8015EAB0(child,arg0,parent);}M2C_FIELD(p,void**,0x1DC)=child;break;
+ child=fn_8001787C(0x1D8);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_8015EAB0(child,arg0,parent);}M2C_FIELD(p,void**,0x1DC)=child;break;
 case 7:
 #pragma cplusplus on
-if(M2C_FIELD(p,ChildA**,0x1E4))M2C_FIELD(p,ChildA**,0x1E4)->destroy();
+if(M2C_FIELD(p,ChildA**,0x1E4)){M2C_FIELD(p,ChildA**,0x1E4)->destroy();M2C_FIELD(p,void**,0x1E4)=0;}
 #pragma cplusplus reset
-M2C_FIELD(p,void**,0x1E4)=0; child=fn_8001787C(0x1D4);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_8014EA08(child,arg0,parent);}M2C_FIELD(p,void**,0x1E4)=child;break;
+ child=fn_8001787C(0x1D4);if(child){parent=arg0;if(arg0)parent=(u8*)arg0+0x34;child=fn_8014EA08(child,arg0,parent);}M2C_FIELD(p,void**,0x1E4)=child;break;
 default:a=0;b=1;break;}
 if(a){fn_8014E7F0(arg0); first.obj=0;first.value.i=1;first.type=0;fn_800A6BDC(2,6,&first);releaseRef(&first.obj);second.obj=0;second.value.i=1;second.type=0;fn_800A6BDC(2,7,&second);releaseRef(&second.obj);}
                 if (b != 0) fn_8014E918(arg0);
@@ -970,12 +975,8 @@ if(a){fn_8014E7F0(arg0); first.obj=0;first.value.i=1;first.type=0;fn_800A6BDC(2,
                 fn_8014DAE0(arg0);
                 fn_8016615C();
             } else {
-                if (MenuRepeat8014(2)) {
-                    t = 1;
-                } else {
-                    t = 0;
-                }
-                v = t;
+                v=0;
+                if (MenuRepeat8014(2)) v++;
                 if (MenuRepeat8014(1)) {
                     v = v - 1;
                 }
@@ -995,6 +996,7 @@ switch(M2C_FIELD(p,s32*,0x50)+1){case 0:case 2:case 3:fn_8014BF38(arg0,(s32)(lbl
         }
     }
 }
+#pragma opt_common_subs reset
 
 void fn_8014CDCC(void *arg0) {
     s32 fn_8014BFF0(void *);
