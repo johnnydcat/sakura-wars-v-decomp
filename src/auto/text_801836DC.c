@@ -5402,6 +5402,11 @@ void fn_8018CEA4(void *arg0) {
     M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
 }
 
+void fn_8018D4E0(void *arg0) {
+ fn_801BE33C(arg0);
+ if (arg0) return;
+}
+
 #pragma global_optimizer reset
 void fn_8018D50C(void *arg0) {
     M2C_UNK fn_801BE340();
@@ -9440,10 +9445,11 @@ static void fn_80197728(void *arg0);
 #pragma global_optimizer off
 void fn_80197718(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    if (arg1 == 0x1E) {
-        M2C_FIELD(arg0, s32 *, 0x60) = 1;
-        fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
-    }
+    if (arg1 == 0x1E) goto activate;
+    return;
+activate:
+    M2C_FIELD(arg0, s32 *, 0x60) = 1;
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
 }
 #pragma global_optimizer reset
 
@@ -12615,12 +12621,13 @@ void fn_8019E710(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     extern const char lbl_803C2878[];
     extern f32 lbl_80573508;
+    s32 flags = M2C_FIELD(arg0, s32 *, 4);
 
     M2C_FIELD(arg0, s32 *, 0x64) = arg1;
     M2C_FIELD(arg0, s32 *, 0x68) = arg2;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, f32 *, 0x6C) = lbl_80573508;
-    M2C_FIELD(arg0, s32 *, 4) |= 2;
+    M2C_FIELD(arg0, s32 *, 4) = flags | 2;
     fn_8000ECA8(lbl_803C2878 + 0x92, arg2);
 }
 
@@ -14435,21 +14442,18 @@ void fn_801A1880(s32 arg0) {
         fn_801A0DC8(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *) &lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0);
     }
 }
-#pragma push
-#pragma dont_inline off
+#pragma opt_common_subs off
 s32 fn_801A18C8(s32 arg0) {
-    s32 fn_801A0F20(void *, s32);
-    extern void *lbl_8056FF88;
-    s32 ret;
-
-    if ((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL) == NULL) {
-        ret = 0;
-    } else {
-        ret = fn_801A0F20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL, void **, 0x48), arg0);
-    }
-    return ret;
+s32 fn_801A0F20(void *, s32);
+extern void *lbl_8056FF88;
+void *mgr=lbl_8056FF88;
+void *a;
+if(mgr) a=M2C_FIELD(mgr,void **,0x9C); else a=NULL;
+if(!a) return 0;
+if(mgr) a=M2C_FIELD(lbl_8056FF88,void **,0x9C); else a=NULL;
+return fn_801A0F20(M2C_FIELD(a,void **,0x48),arg0);
 }
-#pragma pop
+#pragma opt_common_subs reset
 void fn_801A1914(void) {
 
 }
