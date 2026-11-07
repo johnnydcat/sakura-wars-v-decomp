@@ -7813,6 +7813,16 @@ extern "C" s32 fn_803744FC(void *arg0, void *arg1) {
 
 #pragma peephole on
 #pragma opt_propagation on
+extern "C" {
+M2C_UNK fn_8036A57C(s32, s32);
+void fn_803981D4(void *);
+void fn_80398268(void *);
+void fn_8037195C(void *);
+void fn_8037404C(void *);
+void fn_8039B1D8(void *);
+u32 fn_8039B1D0(void);
+void fn_803983C8(void *, void *, s32);
+}
 void *fn_803745D0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
 #pragma global_optimizer on
 M2C_UNK fn_8036A57C(s32,s32);
