@@ -230,6 +230,8 @@ static inline void Vec3Set_80025B28(Vec3_80025B28 *d, const Vec3_80025B28 *s) {
     d->y = y;
     d->z = z;
 }
+static inline void Vec3Copy_80025B28(const Vec3_80025B28 *s, Vec3_80025B28 *d) { Vec3Set_80025B28(d, s); }
+static inline s32 TrailValid_80025B28(s32 index, const s32 *valid) { return valid[index]; }
 static inline void CopyVec4_80014FB4(Vec4_8003EB0C *dst, const Vec4_8003EB0C *src) {
  dst->x=src->x;dst->y=src->y;dst->z=src->z;dst->w=src->w;
 }
@@ -14762,7 +14764,6 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
     f32 width;
     f32 denominator;
     f32 zero;
-    f32 one;
     f32 *uv;
     u32 x;
 
@@ -14795,7 +14796,7 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
     }
     if (t->unk3C > 0) {
         j = t->unk3C - 1;
-        if (j[t->unk80] == 0) {
+        if (t->unk80[j] == 0) {
             t->unk3C = j;
         }
     }
@@ -14857,7 +14858,6 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
         vstep = (uv[17] - uv[15]) / fn_80381560(t->unk48);
     }
     width = t->unk54;
-    one = lbl_80571010;
     i = 0;
     k = 0;
     col = 0;
@@ -14878,13 +14878,13 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
         fn_803A1100((s32)&dir, (s32)&dir);
         fn_803A12B0(&dir, &dir, width);
         Vec3Sub_80025B28((Vec3_80025B28 *)&a, (Vec3_80025B28 *)(t->unk88 + off), (Vec3_80025B28 *)&dir);
-        a.w = one;
+        a.w = lbl_80571010;
         Vec3Add_80025B28((Vec3_80025B28 *)&b, (Vec3_80025B28 *)&dir, (Vec3_80025B28 *)(t->unk88 + off));
-        b.w = one;
+        b.w = lbl_80571010;
         if (abda_swap32s(t->unk2C[0xC]) == 1) {
             if (i > 0) {
                 Vec3Set_80025B28((Vec3_80025B28 *)&prev, &t->unk74[pi].pos);
-                prev.w = one;
+                prev.w = lbl_80571010;
                 alpha = fn_80377728(&prev, &b);
                 if (fn_80377728(&prev, &a) < alpha) {
                     Vec3Set_80025B28(&t->unk74[idx].pos, (Vec3_80025B28 *)&a);
@@ -15373,7 +15373,7 @@ extern const f32 lbl_80571040;
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
-f32 zero,time,denom,frac,width,step;
+f32 time,zero,denom,frac,width,step;
 s32 j,i,index,next;
 u32 raw;
 f32 *p;
@@ -15426,7 +15426,7 @@ p=self->uv;
 denom=fn_80381560(abda_swap32s(M2C_FIELD(self->data,u32*,0x14)));
 width=(p[17]-p[15])/denom;
 fn_8035E844(M2C_FIELD(lbl_805709A0,s32*,0x24),(f32*)&camera);
-for(i=0,j=0;j<self->vertexCount;i++,j+=2){
+for(j=0,i=0;j<self->vertexCount;i++,j+=2){
 fn_8037EAF8(self->curveA,&a,time);
 fn_8037EAF8(self->curveB,&b,time);
 fn_803A1240(&dir,&b,&a);fn_803A1100((s32)&dir,(s32)&dir);
@@ -21600,7 +21600,6 @@ s32 fn_800376BC(void) {
 
 void fn_800376C4(void *arg0) {
     extern s32 lbl_8056FDA0;
-    extern const f32 lbl_805711B4;
     extern const f32 lbl_805711B8;
     s32 fn_8037D2CC(s32, s32, s32);
     s32 fn_803914B0(void *);
@@ -21649,15 +21648,15 @@ void fn_800376C4(void *arg0) {
             work.b[3] = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x20));
             work.c = SwapU32_80048E44(M2C_FIELD(src, u32 *, 0x2C));
             work.d = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x30));
-            SetVec4_80046DF0(work.e, SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x34)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x38)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x3C)), 1.0f);
+            SetVec3One_800376C4(work.e, SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x34)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x38)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x3C)));
             work.f = SwapU32_80048E44(M2C_FIELD(src, u32 *, 0x40));
-            SetVec4_80046DF0(work.g, SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x44)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x48)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x4C)), 1.0f);
-            SetVec4_80046DF0(work.h, SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x50)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x54)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x58)), 1.0f);
+            SetVec3One_800376C4(work.g, SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x44)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x48)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x4C)));
+            SetVec3One_800376C4(work.h, SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x50)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x54)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x58)));
             work.i[0] = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x5C));
             work.i[1] = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x60));
             work.i[2] = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x64));
             work.i[3] = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x68));
-            SetVec4_80046DF0(work.j, SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x6C)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x70)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x74)), 1.0f);
+            SetVec3One_800376C4(work.j, SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x6C)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x70)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x74)));
             work.k = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x7C));
             work.l = SwapU32_80048E44(M2C_FIELD(src, u32 *, 0x80));
             work.m = SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0x84));
@@ -21691,7 +21690,7 @@ void fn_800376C4(void *arg0) {
                 src = M2C_FIELD(arg0, u8 **, 0x2C);
                 fn_80392674(M2C_FIELD(arg0, s32 *, 0x30), SwapU32_80048E44(M2C_FIELD(src, u32 *, 0xB8)), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0xBC)));
                 src = M2C_FIELD(arg0, u8 **, 0x2C);
-                if (1.0f != SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0xAC))) {
+                if (lbl_805711B4 != SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0xAC))) {
                     fn_803926AC(M2C_FIELD(arg0, s32 *, 0x30), SwapF32p_8004747C(&M2C_FIELD(src, f32 *, 0xAC)));
                 }
                 if (SwapU32_80048E44(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2C), u32 *, 0x28)) == 0) {
