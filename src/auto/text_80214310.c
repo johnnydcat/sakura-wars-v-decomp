@@ -179,6 +179,7 @@ void fn_8021486C(void) {
     }
 }
 
+#pragma scheduling off
 void fn_80214890(s32 arg0, s32 arg1) {
     extern void (*lbl_8057004C)(s32, s32);
 
@@ -187,6 +188,7 @@ void fn_80214890(s32 arg0, s32 arg1) {
         lbl_8057004C(arg0, arg1);
     }
 }
+#pragma scheduling reset
 
 #pragma scheduling off
 void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
@@ -264,7 +266,7 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return 0;
 }
-#pragma scheduling reset
+#pragma global_optimizer on
 s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -280,19 +282,15 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     s32 size;
     u32 addr;
     s32 level;
-    u8 cnt;
 
     level = OSDisableInterrupts();
     do {
         fn_80214F44(0x34000000, &spA, 1);
     } while (spA & 4);
     size = (arg1 + 3) & ~3;
-    cnt = lbl_8056F588;
-    cnt++;
-    lbl_8056F588 = cnt;
-    addr = EXI_bufAddr(cnt) | 0x80000000;
-    while (fn_8021524C(addr, (s32 *) arg0, size) == 0)
-        ;
+    addr = EXI_nextBuffer(&lbl_8056F588);
+    while (fn_8021524C(addr, (s32 *) arg0, size) == 0) {
+    }
     do {
         fn_80214F44(0x34000000, &sp9, 1);
     } while (sp9 & 4);
@@ -306,7 +304,7 @@ s32 fn_80214A88(s32 arg0, s32 arg1) {
     OSRestoreInterrupts(level);
     return 0;
 }
-#pragma opt_propagation reset
+#pragma global_optimizer reset
 void fn_80214B98(void) {
 
 }
@@ -335,7 +333,7 @@ s32 fn_80214BA0(void *arg0, s32 len, s32 dir) {
         u8 *data = arg0;
         v = *(volatile u32 *)0xCD006838;
         for (i = 0; i < len; i++) {
-            *data++ = v >> ((3 - i) << 3);
+            *data++ = (u8)(v >> ((3 - i) * 8));
         }
     }
     return 1;
@@ -346,7 +344,6 @@ void fn_80214E88(void) {
     M2C_UNK fn_80214BA0(void *, s32, s32);
     s32 spC;
     s32 sp8;
-    s32 err;
 
     __OSMaskInterrupts(0x18000);
     while ((*(volatile u32 *)0xCD006834 & 1) == 1) {
@@ -355,10 +352,10 @@ void fn_80214E88(void) {
     spC = 0xB4000000;
     sp8 = 0xD4000000;
     *(volatile u32 *)0xCD006828 = (*(volatile u32 *)0xCD006828 & 0x405) | 0xC0;
-    err = fn_80214BA0(&spC, 4, 1) == 0;
-    while (*(volatile u32 *)0xCD006834 & 1) {
-    }
-    err |= fn_80214BA0(&sp8, 4, 1) == 0;
+    fn_80214BA0(&spC, 4, 1);
+loop1:
+    if (*(volatile u32 *)0xCD006834 & 1) goto loop1;
+    fn_80214BA0(&sp8, 4, 1);
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
     *(volatile u32 *)0xCD006828 = *(volatile u32 *)0xCD006828 & 0x405;
@@ -366,20 +363,30 @@ void fn_80214E88(void) {
 
 #pragma global_optimizer off
 s32 fn_80214F44(s32 arg0, void *arg1, s32 arg2) {
- s32 err; u32 data; s32 cmd;
- cmd=arg0; data=0;
- *(volatile u32*)0xCD006828=(*(volatile u32*)0xCD006828&0x405)|0xC0;
+ s32 size;
+ void *dest;
+ s32 err;
+ u32 data;
+ s32 cmd;
+ volatile u32 *reg;
+ s32 ret;
+ ret=0;
+ cmd=arg0; data=ret;
+ size=arg2;
+ dest=arg1;
+ reg=(volatile u32*)0xCD000000;
+ reg[0x6828/4]=(reg[0x6828/4]&0x405)|0xC0;
  err=fn_80214BA0(&cmd,4,1)==0;
- while(*(volatile u32*)0xCD006834&1) {}
- err |= fn_80214BA0(&data,4,0)==0;
- while(*(volatile u32*)0xCD006834&1) {}
+ for(;;) { if (!(reg[0x6834/4]&1)) break; }
+ ret = err | (fn_80214BA0(&data,4,0)==0);
+ for(;;) { if (!(*(volatile u32*)0xCD006834&1)) break; }
  *(volatile u32*)0xCD006828=*(volatile u32*)0xCD006828&0x405;
- switch(arg2) {
- case 1: *(u8*)arg1=data>>24; break;
- case 2: *(u16*)arg1=(data>>24)|((data>>8)&0xFF00); break;
- default: *(u32*)arg1=((data<<24)|((data<<8)&0xFF0000))|((data>>24)|((data>>8)&0xFF00)); break;
+ switch(size) {
+ case 1: *(u8*)dest=data>>24; break;
+ case 2: *(u16*)dest=(data>>24)|((data>>8)&0xFF00); break;
+ default: *(u32*)dest=((data<<24)|((data<<8)&0xFF0000))|((data>>24)|((data>>8)&0xFF00)); break;
  }
- return err==0;
+ return ret==0;
 }
 #pragma global_optimizer reset
 #pragma global_optimizer off
@@ -387,11 +394,12 @@ s32 fn_80214F44(s32 arg0, void *arg1, s32 arg2) {
 #pragma loop_align 4
 #pragma scheduling 7400
 s32 fn_80215068(s32 arg0, s32 *arg1, s32 arg2) {
+    s32 ret;
     s32 err;
     u32 data;
     s32 cmd;
     volatile u32 *reg;
-    s32 ret;
+    u32 v;
 
     cmd = arg0;
     switch (arg2) {
@@ -413,9 +421,10 @@ s32 fn_80215068(s32 arg0, s32 *arg1, s32 arg2) {
     ret = err | (fn_80214BA0(&data, 4, 1) == 0);
     while (*(volatile u32 *)0xCD006834 & 1) {
     }
-    data = *(volatile u32 *)0xCD006828;
-    *(volatile u32 *)0xCD006828 = data & 0x405;
-    return ret == 0;
+    v = *(volatile u32 *)0xCD006828;
+    ret = ret == 0;
+    *(volatile u32 *)0xCD006828 = v & 0x405;
+    return ret;
 }
 #pragma scheduling reset
 #pragma loop_align reset
