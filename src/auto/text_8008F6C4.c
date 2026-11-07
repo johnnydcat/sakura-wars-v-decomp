@@ -20,7 +20,7 @@ static inline void PushFloatArg80078F1C(void *list, f32 v) {
     if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
     M2C_FIELD(q, void **, 8) = NULL;
 }
-extern s8 lbl_8056F40C[12];
+extern s8 lbl_8056F40C[8];
 typedef struct { union { s32 i; f32 f; } value; void *obj; s32 unk8, unkC, type; } Variant;
 
 static inline s32 Variant_GetInt(Variant *v) {
@@ -769,6 +769,41 @@ f32 fn_800909CC(void *arg0) {
  fn_803AD110(arg0,1);
  }
  return result;
+}
+
+void fn_80090B48(void *arg0, void *arg1) {
+u8 *p;
+void *str;
+s32 len;
+s8 *name = lbl_8056F40C;
+p = (u8 *)fn_803AF448(arg0);
+M2C_FIELD(p,s32 *,4)=1;
+M2C_FIELD(p,s32 *,0x10)=2;
+str=M2C_FIELD(p,void **,8);
+if(str && --M2C_FIELD(str,s32 *,8)==0) fn_8037D0E8(str,0);
+if(name && *name) {
+len=strlen((s32)name);
+if(!name || len<=0) str=NULL;
+else str=(void *)fn_803ACD98((s32 *)(p+8),(s32)name,len,0);
+M2C_FIELD(p,void **,8)=str;
+} else M2C_FIELD(p,void **,8)=NULL;
+PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0x9C));
+PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0xA0));
+PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0xA4));
+PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0xAC));
+PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0xB0));
+PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0xBC));
+PushFloatArg80078F1C(p,M2C_FIELD(arg1,f32 *,0xC0));
+PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xD4));
+PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0x74));
+PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0x78));
+PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0x7C));
+PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0x80));
+PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xDC));
+PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xE4));
+PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0xE8));
+PushIntArg80078F1C(p,M2C_FIELD(arg1,s32 *,0x94));
+PushIntArg80078F1C(p,(u16)M2C_FIELD(arg1,s32 *,0xF0));
 }
 
 void fn_8009110C(void *arg0, void *arg1) {
