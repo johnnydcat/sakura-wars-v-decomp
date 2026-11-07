@@ -683,13 +683,12 @@ u32 fn_801D6838(void *arg0, f32 farg0) {
     return color;
 }
 
-#pragma optimization_level 3
+#pragma function_align 4
 u32 fn_801D6934(void *arg0) {
     u32 fn_803A0C8C(u32, u32, f32);
     extern M2C_UNK lbl_8043B210[24];
     f32 t;
     f32 dt;
-
     if (M2C_FIELD(arg0, s32 *, 4) & 0x200) {
         return 0;
     }
@@ -705,7 +704,7 @@ u32 fn_801D6934(void *arg0) {
     t = M2C_FIELD(arg0, f32 *, 0xC4);
     return fn_803A0C8C(0xFF5B5BCC, 0xFFC62A7E, t < 30.0f ? t / 30.0f : (60.0f - t) / 30.0f);
 }
-#pragma optimization_level reset
+#pragma function_align reset
 void fn_801D6A14(Obj801D4150 *arg0, f32 arg1) {
     M2C_UNK fn_80096C94(s32);
     extern const f32 lbl_80573B88;
