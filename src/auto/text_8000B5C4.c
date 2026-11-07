@@ -8412,18 +8412,18 @@ void fn_800182E4(void *arg0) {
     f32 temp_f2_3;
     f32 temp_f31;
     f32 var_f0;
-    s32 temp_r0;
+    u32 temp_r0;
     s32 temp_r0_2;
-    s32 temp_r0_3;
+    u32 temp_r0_3;
     s32 temp_r3_2;
     s32 temp_r4;
-    s32 var_r29;
-    s32 var_r29_2;
     s32 var_r30;
     s32 var_r30_4;
     s32 var_r3;
     void **var_r30_2;
     void **var_r30_3;
+    s32 var_r29;
+    s32 var_r29_2;
     void *temp_r3;
 
     var_r30 = 0;
@@ -8530,6 +8530,11 @@ void fn_800182E4(void *arg0) {
                     case 1:                         /* switch 2 */
                         OSReport((char*)lbl_803B7618 + 0x197);
                         lbl_8056FCE0 = 1;
+                        goto block_43;
+                    case 2:                         /* switch 2 */
+                        OSReport((char*)lbl_803B7618 + 0x1AB);
+                        lbl_8056FCD8 = 1;
+                        goto block_43;
                     default:                        /* switch 2 */
 block_43:
                         fn_8031B830();
@@ -8544,10 +8549,7 @@ block_43:
                         fn_80010E90(M2C_FIELD(arg0,s32*,0x2FB0), 0);
                         fn_800192D8(arg0);
                         return;
-                    case 2:                         /* switch 2 */
-                        OSReport((char*)lbl_803B7618 + 0x1AB);
-                        lbl_8056FCD8 = 1;
-                        goto block_43;
+
                     }
                 }
             }
@@ -22747,6 +22749,9 @@ f32 fn_8003E13C(void *self, f32 farg0, f32 farg1) {
     return ((farg1 - farg0) * fn_80023428()) + farg0;
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma opt_common_subs off
 s32 fn_8003E18C(void *arg0, f32 t) {
     extern const f32 lbl_80571230, lbl_80571234, lbl_80571238, lbl_80571254, lbl_80571258;
     void *key;
