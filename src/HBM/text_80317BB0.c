@@ -88,10 +88,10 @@ extern f32 lbl_803D83A0[6];
 extern f32 lbl_803D83D8[12];
 typedef union HBMColor { u32 word; struct { u8 r,g,b,a; } c; } HBMColor;
 typedef struct HBMChannelState {
-    u8 active[8];
-    u8 alarm1[4][0x30];
-    u8 alarm2[4][0x30];
-    void *objects[4];
+    u8 active[1][8];
+    u8 alarmsA[4][0x30];
+    u8 alarmsB[4][0x30];
+    void *objects[1][4];
 } HBMChannelState;
 #pragma cplusplus on
 struct HBMDrawable {
@@ -1646,6 +1646,7 @@ extern u8 lbl_804E71B0[];
 M2C_UNK OSCreateAlarm(void *);
 u8 *base=lbl_804E71B0;
 s32 offset;
+u32 a;
 M2C_FIELD(arg0,s32*,0)=arg1;
 M2C_FIELD(arg0,u8*,0x1c)=0;
 M2C_FIELD(arg0,f32*,4)=lbl_803D8060[0];
@@ -1657,10 +1658,14 @@ M2C_FIELD(arg0,u8*,0x41)=0;
 M2C_FIELD(arg0,u8*,0x44)=1;
 if(arg1<4) {
 offset=arg1*0x30;
-base[arg1]=0;
-{ u8 *alarm = base + 8; OSCreateAlarm(&alarm[offset]); }
-{ u8 *alarm = base + 0xc8; OSCreateAlarm(&alarm[offset]); }
-((void **)(base+0x188))[arg1]=arg0;
+a=(u32)base;
+*(u8*)(a+arg1)=0;
+a=(u32)base+8;
+OSCreateAlarm((u8*)(a+offset));
+a=(u32)base+0xc8;
+OSCreateAlarm((u8*)(a+offset));
+a=(u32)base+0x188;
+*(void**)(a+arg1*4)=arg0;
 }
 return arg0;
 }
@@ -5116,7 +5121,6 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     u8 *p;
     s32 *table;
     void *r;
-    void *(*method)(void *, void *, s32);
     u16 i;
 
     i = 0;
@@ -5125,8 +5129,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
     for (; i < M2C_FIELD(p = M2C_FIELD(arg0, u8 **, 0xC), u16 *, 0xE); i++) {
         p += table[i];
         if (p[0x15] == 0) {
-            method = (void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C);
-            r = method(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x3C))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
@@ -5135,8 +5138,7 @@ void fn_80324540(void *arg0, void **arg1, s32 arg2) {
                 fn_8032AF30(r, M2C_FIELD(arg0, u8 **, 0x18) + off);
             }
         } else {
-            method = (void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40);
-            r = method(arg1, p, arg2);
+            r = ((void *(*)(void *, void *, s32))M2C_FIELD(*arg1, void **, 0x40))(arg1, p, arg2);
             if (r != NULL) {
                 s32 off = i * 16;
                 p = M2C_FIELD(arg0, u8 **, 0x18) + off;
