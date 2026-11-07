@@ -4655,14 +4655,14 @@ void fn_800AB130(void *arg0) {
     u8 *e;
 
     fn_800AB44C((s32)arg0);
-    if (M2C_FIELD(arg0, u64 *, 0) & 0x2000) {
+    if (M2C_FIELD(arg0, volatile s32 *, 4) & 0x2000) {
         pad = lbl_8043B948[1];
         if ((M2C_FIELD(pad, u64 *, 0x48) & 0x20800) || M2C_FIELD(arg0, f32 *, 0x54) > lbl_80571D1C) {
-            ((s32 *)arg0)[1] |= 0x8000;
+            M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         } else {
-            ((s32 *)arg0)[1] &= ~0x8000;
+            M2C_FIELD(arg0, s32 *, 4) &= ~0x8000;
         }
-        if (((u32)M2C_FIELD(arg0, u64 *, 0) & 0x8000) && !(M2C_FIELD(pad, u64 *, 0x48) & 0x10400)) {
+        if ((M2C_FIELD(arg0, s32 *, 4) & 0x8000) && !(M2C_FIELD(pad, u64 *, 0x48) & 0x10400)) {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xF0) |= 0x8000;
         } else {
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0xF0) &= ~0x8000;
@@ -4670,7 +4670,7 @@ void fn_800AB130(void *arg0) {
         if (M2C_FIELD(arg0, f32 *, 0x54) > lbl_80571D1C) {
             M2C_FIELD(arg0, f32 *, 0x54) -= lbl_80571D24;
         }
-        if (((s32 *)arg0)[1] & 0x8000) {
+        if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
             if (M2C_FIELD(pad, u64 *, 0x50) & 0x80000000) {
                 if (++M2C_FIELD(arg0, s32 *, 0x58) >= lbl_8056F49C) {
                     M2C_FIELD(arg0, s32 *, 0x58) = 0;
@@ -4704,7 +4704,7 @@ void fn_800AB130(void *arg0) {
             fn_800AB390(arg0);
         }
     }
-    if ((((s32 *)arg0)[1] & 0x2000) && (((s32 *)arg0)[1] & 0x8000)) {
+    if ((M2C_FIELD(arg0, s32 *, 4) & 0x2000) && (M2C_FIELD(arg0, s32 *, 4) & 0x8000)) {
         if (M2C_FIELD(arg0, void **, 0x34) != NULL) fn_800BA7B4(M2C_FIELD(arg0, void **, 0x34));
         if (M2C_FIELD(arg0, void **, 0x38) != NULL) fn_800BA7B4(M2C_FIELD(arg0, void **, 0x38));
     } else {
@@ -26622,6 +26622,7 @@ break;
 }
 
 #pragma cplusplus on
+#pragma opt_lifetimes off
 extern "C" void fn_800DACBC(void *arg0) {
  M2C_UNK fn_800DB2A4(void *);
  void fn_800DB414(void *);
@@ -26687,9 +26688,9 @@ done:
   if(p) { ((VTask *)p)->v11(); M2C_FIELD(self,void **,0xC8)=0; }
   p=fn_8001787C(0x8C);
   if(p) p=fn_800CC838(p,(s32)self,type);
-  next=M2C_FIELD(self,const s32 *,0x4C)+1;
   M2C_FIELD(self,void **,0xC8)=p;
   M2C_FIELD(self,f32 *,0x44)=lbl_805720B0;
+  next=M2C_FIELD(self,s32 *,0x4C)+1;
   M2C_FIELD(self,s32 *,0x4C)=next;
   return;
 s2:
@@ -26711,6 +26712,7 @@ s4:
   M2C_FIELD(self,Vec12 *,0x34)=*(Vec12 *)lbl_803ED6C8;
   M2C_FIELD(self,s32 *,0x4C)=0;
 }
+#pragma opt_lifetimes reset
 #pragma cplusplus reset
 
 #pragma global_optimizer reset
