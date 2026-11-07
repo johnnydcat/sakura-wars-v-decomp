@@ -264,8 +264,16 @@ extern "C" s32 strlen(const s8 *);
 extern "C" s32 fn_8007FAB4(void *);
 extern "C" void *fn_8007F9D4(void *,s32);
 extern "C" void *fn_8007FA0C(void *,void *,s32);
+static inline void PushIntArg7FD54(void *list, s32 v) {
+    u8 *q = (u8 *)fn_803AF448(list);
+    void *str;
+    M2C_FIELD(q, s32 *, 4) = 0; M2C_FIELD(q, s32 *, 0x10) = 0; M2C_FIELD(q, s32 *, 0xC) = v;
+    str = M2C_FIELD(q, void **, 8);
+    if (str && --M2C_FIELD(str, s32 *, 8) == 0) fn_8037D0E8(str, 0);
+    M2C_FIELD(q, void **, 8) = NULL;
+}
 #pragma use_lmw_stmw on
-#pragma dont_inline on
+#pragma dont_inline off
 #pragma global_optimizer on
 #pragma cplusplus on
 extern "C" void fn_8007FD54(void *arg0,void *arg1,s8 *arg2) {
