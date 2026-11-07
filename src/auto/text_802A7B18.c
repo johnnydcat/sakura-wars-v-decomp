@@ -1281,7 +1281,8 @@ void fn_802AAE50(void *);
 u16 a[16],b[16];
 s32 reader[3];
 s32 lock;
-s32 off,i;
+s32 i,off;
+s32 isAdpcm;
 s32 *guard;
 lock=(s32)lbl_804A6520;
 guard=&lock;
@@ -1298,7 +1299,8 @@ M2C_FIELD(arg0,s32 *,0x810)=n;
 for(i=0,off=0;i<M2C_FIELD(arg0,s32 *,0x80C);i++,off+=0x38) {
 if(!fn_802A8950(reader,(void*)((s32)arg0+off+0xB60),i)) { if(&lock != 0) fn_80351AB0(lock); return 0; }
 }
-if((u32)(M2C_FIELD(arg0,s32 *,0xC0)==3)) {
+isAdpcm=((M2C_FIELD(arg0,s32 *,0xC0)-3)==0);
+if(isAdpcm) {
 for(i=0,off=0;i<M2C_FIELD(arg0,s32 *,0x810);i++,off+=0x34) {
 if(!fn_802A8990(reader,(void*)((s32)arg0+off+0x81C),(u16*)((s32)arg0+off+0x844),i)) { if(&lock != 0) fn_80351AB0(lock); return 0; }
 }
@@ -1531,17 +1533,15 @@ u8 panByte;
 if (M2C_FIELD(arg1,u8*,0)==0) return;
 volume=lbl_80575160;
 pitch=lbl_80575160;
-volume*=M2C_FIELD(arg0,f32*,4);
-volume*= (f32)M2C_FIELD(arg1,u8*,8)/lbl_80575164;
-volume*=M2C_FIELD(arg1,f32*,0x30);
+volume*=M2C_FIELD(arg0,f32*,4)*((f32)M2C_FIELD(arg1,u8*,8)/lbl_80575164)*M2C_FIELD(arg1,f32*,0x30);
 pitch*=M2C_FIELD(arg0,f32*,8);
 pan=lbl_80575148;
 pan+=M2C_FIELD(arg0,f32*,12);
 panByte=M2C_FIELD(arg1,u8*,9);
 if (panByte<=1U) pan+=(f32)(panByte-63)/lbl_80575168;
 else pan+=(f32)(panByte-64)/lbl_80575168;
-surround=lbl_80575148;
 pan+=M2C_FIELD(arg1,f32*,0x34);
+surround=lbl_80575148;
 scale=lbl_80575160;
 surround+=M2C_FIELD(arg0,f32*,0x10);
 scale+=M2C_FIELD(arg0,f32*,0x14);
@@ -1982,27 +1982,16 @@ void fn_802AB3F0(void) {
 
 }
 
-void fn_802AB400(void *arg0) {
-char *__repair_addr;
-
-    M2C_UNK (*fp)(void *);
-    M2C_UNK (*fp2)(void *, s32, s32);
-
-    M2C_FIELD((__repair_addr = (char *)(M2C_FIELD(arg0, void **, 0x10))), u8 *, 0x105) = 1;
-    if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
-        fp = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void ***, 0), M2C_UNK (**)(void *), 0x54);
-        if (fp(M2C_FIELD(arg0, void **, 0x14)) != 0) {
-            fp = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void ***, 0), M2C_UNK (**)(void *), 0x28);
-            if (fp(M2C_FIELD(arg0, void **, 0x14)) != 0) {
-                fp2 = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void ***, 0), M2C_UNK (**)(void *, s32, s32), 0x4C);
-                fp2(M2C_FIELD(arg0, void **, 0x14), 0, 0);
-            } else {
-                fp = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), void ***, 0), M2C_UNK (**)(void *), 0x48);
-                fp(M2C_FIELD(arg0, void **, 0x14));
-            }
-        }
-    }
+#pragma cplusplus on
+extern "C" void fn_802AB400(void *arg0) {
+M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u8*,0x105)=1;
+if(M2C_FIELD(arg0,VPlayback802AB660**,0x14) && M2C_FIELD(arg0,VPlayback802AB660**,0x14)->slot19()) {
+if(M2C_FIELD(arg0,VPlayback802AB660**,0x14)->slot8())
+M2C_FIELD(arg0,VPlayback802AB660**,0x14)->slot17(0,0);
+else M2C_FIELD(arg0,VPlayback802AB660**,0x14)->slot16();
 }
+}
+#pragma cplusplus reset
 
 void fn_802AB4B0(void *arg0) {
     extern M2C_UNK lbl_80415E48[6];
