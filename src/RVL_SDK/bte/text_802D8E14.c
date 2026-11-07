@@ -5092,7 +5092,6 @@ u8 *base=lbl_804D8ED8;
 u8 i;
 u8 *entry;
 u32 j;
-u8 *data;
 u32 fresh=1;
 void (*callback)(void*);
 u8 scanMode=0;
@@ -5121,17 +5120,16 @@ if(j>=12){entry=0;break;}
 if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
-data=entry+8;
 entry[0x13]=rep;entry[0x14]=period;entry[0x15]=scanMode;
-{u8 a=cod[0],b=cod[1],c=cod[2];entry[0x10]=a;entry[0x11]=b;entry[0x12]=c;}
+entry[0x10]=cod[0];entry[0x11]=cod[1];entry[0x12]=cod[2];
 M2C_FIELD(entry,u16*,8)=clock|0x8000;
-if(arg1)data[14]=rssi;else data[14]=0x7f;
+if(arg1)entry[0x16]=rssi;else entry[0x16]=0x7f;
 M2C_FIELD(entry,s32*,0)=fn_802D6A90();
 M2C_FIELD(entry,u32*,4)=M2C_FIELD(base,u32*,0x16c0);
 base[0x183f]++;
 if(!(base[0x1848]&4) && base[0x1836] && base[0x183f]==base[0x1836])fn_802EB744();
 entry[0x18]=0;
-if(callback)callback(data);
+if(callback)callback(entry+8);
 if(M2C_FIELD(base,void (**)(void*,s32),0x16bc))M2C_FIELD(base,void (**)(void*,s32),0x16bc)(entry+8,1);
 }
 }
@@ -10190,18 +10188,8 @@ case 29:return;
 #pragma pop
 
 #pragma push
-#pragma dont_inline off
+#pragma dont_inline on
 #pragma global_optimizer off
-static inline void BteSetStateTimer(void *ccb, u32 state) {
-void fn_802D8D90(void*,s16,s32);
-M2C_FIELD(ccb,u32*,4)=state;
-fn_802D8D90((u8*)ccb+24,3,30);
-}
-static inline void BteForwardPacket(void *ccb, void *data) {
-void fn_802F2FE8(u8*,BtePacket*);
-M2C_FIELD(data,u16*,0)=M2C_FIELD(ccb,u16*,0x14);
-fn_802F2FE8((u8*)ccb,(BtePacket*)data);
-}
 void fn_802F2A4C(void *arg0,u32 event,void *data) {
 void fn_802F6854(void*);
 void fn_802D8D90(void*,s16,s32);
