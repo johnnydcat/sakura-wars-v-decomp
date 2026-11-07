@@ -13241,6 +13241,36 @@ s32 fn_80022970(void) {
     return lbl_8056FDB8;
 }
 
+#pragma push
+#pragma cplusplus off
+void fn_80022978(arg0, arg1, arg2, arg3)
+void *arg0;
+void *arg1;
+s32 arg2;
+s32 arg3;
+{
+    void fn_8001BAB4(void *);
+    extern M2C_UNK lbl_803E5180[16];
+    extern f32 lbl_80570FC8;
+    void *p;
+
+    fn_8001BAB4(arg0);
+    M2C_FIELD(arg0, void **, 4) = lbl_803E5180;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, void **, 0x20) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x24) = arg2;
+    M2C_FIELD(arg0, s32 *, 0x28) = arg3;
+    p = M2C_FIELD(arg1, void **, 0x60);
+    M2C_FIELD(arg0, void **, 8) = p;
+    M2C_FIELD(arg0, void **, 0xC) = M2C_FIELD(p, void **, 0x18);
+    M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(p, void **, 0x14);
+    M2C_FIELD(arg0, f32 *, 0x18) = lbl_80570FC8;
+    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    M2C_FIELD(arg0, u8 **, 0x2C) = M2C_FIELD(M2C_FIELD(p, u8 **, 0x18), u8 **, 0x18);
+    M2C_FIELD(arg0, u32 *, 0) &= 0x3FFFFFFF;
+}
+#pragma pop
+
 #pragma dont_inline on
 M2C_UNK fn_80022A28(void *arg0, s32 arg1) {
     void *fn_8001BAD4(void *, s32);
@@ -14795,9 +14825,10 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
     if (arg2 > lbl_80571028 && t->unk80[t->unk3C] != 0) {
         t->unk3C++;
     }
-    if (t->unk3C > 0) {
-        j = t->unk3C - 1;
-        if (TrailValid_80025B28(j, t->unk80) == 0) {
+    j = t->unk3C;
+    if (j > 0) {
+        --j;
+        if (t->unk80[j] == 0) {
             t->unk3C = j;
         }
     }
@@ -14896,7 +14927,7 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
                 }
             } else {
                 Vec3Set_80025B28(&t->unk74[0].pos, (Vec3_80025B28 *)&a);
-                Vec3Copy_80025B28((Vec3_80025B28 *)&b, &t->unk74[1].pos);
+                Vec3Values_80025B28(&t->unk74[1].pos, b.x, b.y, b.z);
             }
         } else {
             Vec3Set_80025B28(&t->unk74[idx].pos, (Vec3_80025B28 *)&a);
@@ -14921,7 +14952,7 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
         }
         if (i > 0 && i % t->unk48 == 0 && i < t->unk38 - 1) {
             s32 m = (k + 1) * 2;
-            Vec3Copy_80025B28(&t->unk74[idx].pos, &t->unk74[m].pos);
+            Vec3Values_80025B28(&t->unk74[m].pos, t->unk74[idx].pos.x, t->unk74[idx].pos.y, t->unk74[idx].pos.z);
             Vec3Set_80025B28(&t->unk74[m + 1].pos, &(t->unk74 + idx)[1].pos);
             switch (abda_swap32s(t->unk2C[7])) {
             case 1:
@@ -15374,7 +15405,7 @@ extern const f32 lbl_80571040;
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
-register f32 time,zero,denom,frac,width,step;
+f32 time,zero,denom,frac,width,step;
 s32 j,i,index,next;
 u32 raw;
 f32 *p;
@@ -15407,8 +15438,8 @@ fn_8037ED84(self->nodesB+j*0x58,self->times[j],(self->posB+j*4)[0],(self->posB+j
 }}
 self->index=self->capacity-1;
 raw=M2C_FIELD(self->data,u32*,0x10);
-denom=fn_80381560(self->samples);
-step=fn_80381560(abda_swap32s(raw))/denom;
+zero=fn_80381560(self->samples);
+step=fn_80381560(abda_swap32s(raw))/zero;
 }else step=time/fn_80381560(self->samples);
 p=self->posA+self->index*4;
 Vec3Set_80025B28((Vec3_80025B28*)p,(Vec3_80025B28*)&a);p[3]=lbl_80571044;
