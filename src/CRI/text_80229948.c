@@ -8614,18 +8614,6 @@ void fn_80238668(void *arg0) {
 }
 
 extern const f32 lbl_803CC6D8;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 CriDot32(const f32 *a, const f32 *b) {
-    f32 s;
-    s = a[0]*b[0]; s += a[1]*b[1]; s += a[2]*b[2]; s += a[3]*b[3]; s += a[4]*b[4]; s += a[5]*b[5]; s += a[6]*b[6]; s += a[7]*b[7];
-    s += a[8]*b[8]; s += a[9]*b[9]; s += a[10]*b[10]; s += a[11]*b[11]; s += a[12]*b[12]; s += a[13]*b[13]; s += a[14]*b[14]; s += a[15]*b[15];
-    s += a[16]*b[16]; s += a[17]*b[17]; s += a[18]*b[18]; s += a[19]*b[19]; s += a[20]*b[20]; s += a[21]*b[21]; s += a[22]*b[22]; s += a[23]*b[23];
-    s += a[24]*b[24]; s += a[25]*b[25]; s += a[26]*b[26]; s += a[27]*b[27]; s += a[28]*b[28]; s += a[29]*b[29]; s += a[30]*b[30]; s += a[31]*b[31];
-    return s;
-}
-#pragma pop
 #pragma optimization_level 3
 void fn_80238790(f32 *in, f32 *c, f32 *out) {
     f32 *base = c;
