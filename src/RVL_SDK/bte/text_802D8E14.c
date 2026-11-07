@@ -10757,9 +10757,9 @@ void fn_802F3C40(u16 arg0, void *arg1) {
  if(!active || p[0x5A]==1) {
  M2C_FIELD(p,u16*,0x34)=quota; M2C_FIELD(p,u16*,0x36)=quota;
  } else {M2C_FIELD(p,u16*,0x34)=3; M2C_FIELD(p,u16*,0x36)=3;}
- M2C_FIELD(p,u16*,0x3A)=M2C_FIELD(p,u16*,0x34)*120/100;
- n=M2C_FIELD(p,u16*,0x3A);
- M2C_FIELD(p,u16*,0x3C)=n>3 ? n-3 : 0;
+ n=M2C_FIELD(p,u16*,0x34)*120/100;
+ M2C_FIELD(p,u16*,0x3A)=n;
+ M2C_FIELD(p,u16*,0x3C)=(u32)n>3U ? (u32)n-3U : 0U;
  M2C_FIELD(p,u16*,0x3E)=n+2;
  if(lbl_804DBFA0[0]>=5) fn_802D8840((void*)0x80004,lbl_8041E768,(u16)i,p[0x5A],M2C_FIELD(p,u16*,0x36),M2C_FIELD(p,u16*,0x3A),M2C_FIELD(p,u16*,0x3C),M2C_FIELD(p,u16*,0x3E));
  }
@@ -11601,7 +11601,7 @@ max=M2C_FIELD(lbl_804D89B0,u16*,0x7e)<0x294 ? M2C_FIELD(lbl_804D89B0,u16*,0x7c):
 if(arg3>(u16)(max-12))arg3=0;
 p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),arg3,9,arg1);
 if(!p){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB44);}
-else {out=p+0x14;if(arg3){for(i=0;i<(s32)arg3;i++){*out=arg2[i];++out;}} fn_802F3974(arg0,0,p);}
+else {out=p+0x14;if(arg3){for(i=0;i<(s32)arg3;i++){out[0]=arg2[i];out++;}} fn_802F3974(arg0,0,p);}
 }
 
 #pragma global_optimizer reset
@@ -12406,7 +12406,7 @@ s32 fn_802F83CC(void *arg0) {
 #pragma push
 #pragma global_optimizer on
 #pragma push
-#pragma scheduling on
+#pragma scheduling 7400
 void fn_802F84C4(void *arg0,s32 arg1) {
  extern u8 lbl_804DC788[];extern char lbl_8041EEE4[],lbl_8041EF10[];
  M2C_UNK fn_802FD26C(void*);void fn_802FD2C4(void*);void fn_802F87D4(void*);
@@ -13979,29 +13979,28 @@ fn_802FD638(arg0,(s32)buffer);
 void fn_802FBB48(void *arg0,s32 arg1,void *arg2) {
 u8 fn_802FCEBC(u16,u8 *,u8);
 M2C_UNK fn_802FD638(void *,s32);
-u32 credit;
 u32 len;
+u32 credit;
 s32 direction;
 u8 flag;
 u8 *tail,*out,*header;
 BtePacket *p=arg2;
-direction=M2C_FIELD(arg0,u8 *,0x6D);
-if(direction)direction=1;
+if(M2C_FIELD(arg0,u8 *,0x6D)) direction=1; else direction=0;
 flag=(direction<<1)&0xFE;
 len=p->offset-3;
 p->offset=len;
-if(p->length>127)p->offset=len-1;
+if(p->length>127)p->offset=(u16)len-1;
 if(arg1)credit=(u8)p->layer;
 else credit=0;
 if(credit){len=p->offset-1;p->offset=len;}
-header=p->data+p->offset-8;
+header=(u8 *)p+p->offset;
 out=header+8;
 *out++=flag|1|((arg1&255)<<2);
 *out++=(credit?0x10:0)|0xEF;
 
 len=p->length;
 if(len<=127){
-*out=(len<<1)|1;
+*out=((u16)len<<1)|1;
 out++;
 len=p->length+3;
 p->length=len;
@@ -14020,6 +14019,7 @@ tail[8]=((u8 (*)(u16,u8 *))fn_802FCEBC)(2,header+8);
 if(!arg1)fn_802FD638(arg0,(s32)p);
 else fn_802F19A4(M2C_FIELD(arg0,u16 *,0x68),p);
 }
+#pragma global_optimizer reset
 M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  void *fn_802D5BC0(s32); void fn_802FBB48(void *,s32,void *);
  extern u8 lbl_804DC788[];
