@@ -2337,22 +2337,12 @@ void fn_8000DF08(s32 arg0, s32 arg1) {
     fn_8000DAA4(var_r3, arg0, arg1);
 }
 
-void fn_8000DF60(void) {
-    extern s32 lbl_8056FC50;
-    void *obj;
-    void (*fn)(void *, s32);
-
-    if (lbl_8056FC50) {
-        obj = (void *) lbl_8056FC50;
-        if (obj) {
-            fn = (void (*)(void *, s32)) M2C_FIELD(obj, void ***, 0x10);
-            fn = (void (*)(void *, s32)) M2C_FIELD((void *) fn, void **, 8);
-            fn(obj, 1);
-        }
-        lbl_8056FC50 = 0;
-    }
+#pragma cplusplus on
+extern "C" void fn_8000DF60(void) {
+ extern s32 lbl_8056FC50;
+ if(lbl_8056FC50) { delete (DelObj10 *)lbl_8056FC50; lbl_8056FC50=0; }
 }
-
+#pragma cplusplus reset
 void fn_8000DFA8(void) {
     void fn_8000DC98(void *);
     extern s32 lbl_8056FC50;
