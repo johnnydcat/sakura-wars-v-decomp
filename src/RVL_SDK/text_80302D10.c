@@ -3130,8 +3130,7 @@ void fn_80307570(void *arg0) {
     }
 }
 
-#pragma optimization_level reset
-#pragma switch_tables reset
+#pragma global_optimizer off
 
 void fn_80307B20(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
