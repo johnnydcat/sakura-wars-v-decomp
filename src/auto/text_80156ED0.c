@@ -83,22 +83,28 @@ void *fn_8015709C(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void fn_801570F4(void *arg0) {
-    M2C_UNK fn_8000ECA8(void *, ...);
+#pragma push
+#pragma cplusplus on
+struct Obj570F4 {
+    u8 pad[0x10];
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+};
+extern "C" M2C_UNK fn_8000ECA8(void *, ...);
+extern "C" void fn_801570F4(void *arg0) {
     extern u8 lbl_803C0310[];
-    void *obj;
-    void (*fn)(void *);
+    Obj570F4 *obj;
 
     fn_8000ECA8(lbl_803C0310 + 0x25, lbl_803C0310);
-    obj = M2C_FIELD(arg0, void **, 0x224);
+    obj = M2C_FIELD(arg0, Obj570F4 **, 0x224);
     if (obj != NULL) {
-        fn = (void (*)(void *)) M2C_FIELD(obj, void ***, 0x10);
-        fn = (void (*)(void *)) M2C_FIELD((void *) fn, void **, 0x34);
-        fn(obj);
+        obj->v11();
         M2C_FIELD(arg0, void **, 0x224) = NULL;
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x18) | 0x80000000;
+    M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
 }
+#pragma pop
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
