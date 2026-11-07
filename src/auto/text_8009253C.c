@@ -1628,27 +1628,26 @@ void fn_80095324(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
 }
 
+#pragma function_align 4
 void fn_8009536C(void *arg0) {
-    M2C_UNK fn_80093BC4(s32 *, s32);
-    void *p;
-
-    while ((p = M2C_FIELD(arg0, void **, 0x60)) != NULL) {
-        M2C_FIELD(arg0, void **, 0x60) = M2C_FIELD(p, void **, 0x3C);
-        M2C_FIELD(p, s32 *, 0x34) = 0;
-        M2C_FIELD(p, s32 *, 0x3C) = 0;
-        M2C_FIELD(p, u8 *, 0x40) &= 0xEF;
-        if (M2C_FIELD(p, s32 *, 0x34) == 0 && !(M2C_FIELD(p, u8 *, 0x40) & 0x80) && !(M2C_FIELD(p, u8 *, 0x40) & 0x10)) {
-            fn_80093BC4(p, 1);
-        }
-    }
-    while ((p = M2C_FIELD(arg0, void **, 0x68)) != NULL) {
-        M2C_FIELD(arg0, void **, 0x68) = M2C_FIELD(p, void **, 0x38);
-        M2C_FIELD(p, s32 *, 0x30) = 0;
-        M2C_FIELD(p, s32 *, 0x38) = 0;
-        M2C_FIELD(p, u8 *, 0x40) &= 0x3F;
-    }
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
+M2C_UNK fn_80093BC4(s32 *, s32);
+void *p;
+while ((p=M2C_FIELD(arg0,void**,0x60)) != NULL) {
+M2C_FIELD(arg0,void**,0x60)=M2C_FIELD(p,void**,0x3C);
+M2C_FIELD(p,s32*,0x34)=0;
+M2C_FIELD(p,s32*,0x3C)=0;
+M2C_FIELD(p,u8*,0x40)&=0xEF;
+if(M2C_FIELD(p,s32*,0x34)==0 && !(M2C_FIELD(p,u8*,0x40)&0x80) && !(M2C_FIELD(p,u8*,0x40)&0x10)) fn_80093BC4(p,1);
 }
+while((p=M2C_FIELD(arg0,void**,0x68)) != NULL) {
+M2C_FIELD(arg0,void**,0x68)=M2C_FIELD(p,void**,0x38);
+M2C_FIELD(p,s32*,0x30)=0;
+M2C_FIELD(p,s32*,0x38)=0;
+M2C_FIELD(p,u8*,0x40)&=0x3F;
+}
+M2C_FIELD(arg0,s32*,0x64)=0;
+}
+#pragma function_align reset
 
 #pragma function_align 4
 void fn_80095428(void *arg0, void *arg1) {
