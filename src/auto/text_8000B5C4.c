@@ -1111,13 +1111,12 @@ typedef struct {
 M2C_UNK fn_800D8064(s32, S *, s32, s32, s32, S *);
 
 void fn_8000BE78(void) {
-    extern S lbl_803DDC30;
-    extern s32 lbl_8056FC30;
-    S sp8[2];
-
-    sp8[0] = lbl_803DDC30;
-    sp8[1] = lbl_803DDC30;
-    fn_800D8064(lbl_8056FC30, &sp8[0], 0, sp8[1].y, sp8[1].x, &lbl_803DDC30);
+ extern S lbl_803DDC30;
+ extern s32 lbl_8056FC30;
+ S sp8[2];
+ sp8[1]=lbl_803DDC30;
+ sp8[0]=sp8[1];
+ fn_800D8064(lbl_8056FC30,&sp8[0],0,sp8[1].y,sp8[1].x,&lbl_803DDC30);
 }
 
 void fn_8000BF74(s32 a, s32 b, s32 *c, s32 *d) {
@@ -24281,6 +24280,7 @@ s32 fn_80041ED0(void) {
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
+#pragma global_optimizer off
 void fn_80041ED8(void *arg0) {
 s32 fn_8037D2CC(s32,s32,s32);
 void fn_803A1100(s32,s32);
@@ -24351,9 +24351,9 @@ total=0;count=M2C_FIELD(self,s32*,0x70)-1;for(i=count;i-- > 0;)total+=M2C_FIELD(
 elapsed=0;count=M2C_FIELD(self,s32*,0x70)-1;
 for(i=0;i<count;i++){
 points=M2C_FIELD(self,u8**,0x78);
-elapsed+=M2C_FIELD(points+i*24,s32*,0x10);
+elapsed = elapsed + (u32)M2C_FIELD(points+i*24,s32*,0x10);
 if(M2C_FIELD(M2C_FIELD(self,void**,0x28),u16*,0x56)<elapsed){
-segment=i;elapsed-=M2C_FIELD(points+i*24,s32*,0x10);break;}
+segment=i;elapsed = elapsed - (u32)M2C_FIELD(points+i*24,s32*,0x10);break;}
 }
 offset=segment*24;
 points=M2C_FIELD(self,u8**,0x78);
@@ -24391,6 +24391,7 @@ rotateMinus:fn_800429C0(self,delta,(f32*)((u8*)self+0x60),-0x4000);
 rotateEnd:fn_8004277C(self,(u8*)self+0x60,delta);
 } else M2C_FIELD(self,u32*,0)|=0x40000000;
 }
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
 
