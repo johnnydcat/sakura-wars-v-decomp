@@ -1,7 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-static inline void ActorReset188CC(void *arg0) {
+static inline s32 ActorReset188CC(void *arg0) {
 M2C_UNK fn_801C0370(s32);
 M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
 extern s32 lbl_8056FFBC;
@@ -19,7 +19,8 @@ fn_803A11D0(q,q,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C)+0xBC);
 M2C_FIELD(p,f32 *,0xBC)=q[0]; M2C_FIELD(p,f32 *,0xC0)=q[1]; M2C_FIELD(p,f32 *,0xC4)=q[2]; M2C_FIELD(p,f32 *,0xC8)=q[3];
 M2C_FIELD(p,s32 *,0xA4)|=0x2000000;
 M2C_FIELD(p,s32 *,0xB0)|=0x40;
-M2C_FIELD(arg0,s32 *,0x88)=zero;}
+M2C_FIELD(arg0,s32 *,0x88)=zero;return zero;
+}
 
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
