@@ -6873,10 +6873,12 @@ s32 fn_80233AD4(s32 arg0,s32 *arg1,s32 *arg2,s32 *arg3,s32 *arg4) {
  if(!haveCommon) {
  if(size<18)return 0;
  raw16=((u32)p[0] | ((u32)p[1]<<8));*arg2=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
- kind=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((kind<<24)|((kind<<8)&0xFF0000)) | ((kind>>24)|((kind>>8)&0xFF00)));
+ raw32=((u32)(p+2)[0] | ((u32)(p+2)[1]<<8) | ((u32)(p+2)[2]<<16) | ((u32)(p+2)[3]<<24));*arg4=(((raw32<<24)|((raw32<<8)&0xFF0000)) | ((raw32>>24)|((raw32>>8)&0xFF00)));
  raw16=((u32)(p+6)[0] | ((u32)(p+6)[1]<<8));*arg3=(((raw16>>8)&0xFF)|((raw16<<8)&0xFF00));
- exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
- *arg1=(s32)(((mantissa>>8)&0xFF)|((mantissa<<8)&0xFF00))>>(0x400E - (((exponent>>8)&0xFF)|((exponent<<8)&0xFF00)));
+ exponent=((u32)(p+8)[0] | ((u32)(p+8)[1]<<8));
+ exponent=(((exponent>>8)&0xFF)|((exponent<<8)&0xFF00));
+ mantissa=((u32)(p+10)[0] | ((u32)(p+10)[1]<<8));p+=18;
+ *arg1=(s32)(((mantissa>>8)&0xFF)|((mantissa<<8)&0xFF00))>>(0x400E - exponent);
  haveCommon=1;
  if(haveSound)return (s32)result;
  }
@@ -40226,7 +40228,7 @@ src++; dst++;
 }
 }
 
-#pragma peephole on
+#pragma peephole off
 void fn_80288E60(void *arg0, u8 *arg1, u8 *arg2) {
     extern s32 lbl_8048A698[];
     extern const f32 lbl_803D2500[];
@@ -44804,7 +44806,7 @@ extern const char lbl_803CD608[920];
 u8 *entry;
 s32 prev;
 s32 id;
-u32 count;
+s32 count;
 s32 next;
 signed char state;
 u32 len,i;
@@ -44827,9 +44829,9 @@ M2C_FIELD(entry,s32*,0x50)=0;
 M2C_FIELD(entry,s32*,0x54)=0;
 next=(M2C_FIELD(arg0,s32*,0x1C)+1)%16;
 state=M2C_FIELD(arg0,signed char*,1);
-count=M2C_FIELD(arg0,u32*,0x24)+1;
+count=M2C_FIELD(arg0,s32*,0x24)+1;
 M2C_FIELD(arg0,s32*,0x1C)=next;
-M2C_FIELD(arg0,u32*,0x24)=count;
+M2C_FIELD(arg0,s32*,0x24)=count;
 if(state==1) M2C_FIELD(arg0,s8*,1)=2;
 return id;
 }
