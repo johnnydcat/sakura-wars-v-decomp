@@ -41758,7 +41758,7 @@ void fn_8013D9D8(s32 arg0, s32 arg1) {
 }
 
 void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8013DA50();
+    void *fn_8013DA50(void *, void *, s32, s32, s32);
     void *fn_8001787C(s32);
     void *temp_r3;
 
@@ -41770,7 +41770,7 @@ void fn_8013D9E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma opt_propagation off
-void *fn_8013DA50(void *arg0) {
+void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     extern u8 lbl_8040096C[];
     extern f32 lbl_80572E20;
