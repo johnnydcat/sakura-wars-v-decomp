@@ -227,9 +227,9 @@ typedef struct UnkVec3 {
 } UnkVec3;
 
 static inline void UnkVec3_SetXYZ(UnkVec3 *v, f32 x, f32 y, f32 z) {
-    v->x = z;
     v->y = y;
     v->z = x;
+    v->x = z;
 }
 
 static inline void UnkVec3_Set(UnkVec3 *v, f32 x, f32 y, f32 z) {
@@ -28040,12 +28040,13 @@ M2C_UNK fn_8001B6A0(void*,s32,s32,s32,s32);
 s32 fn_8039E0C4(f32,f32);
 M2C_UNK fn_8039EBA4(void*);
 M2C_UNK fn_8039E338(void*,void*,void*);
+s32 special;
 EffectStep232D4 steps[2];
 f32 matrix[12];
 EffectStep232D4 step;
 Vec4 directionA,directionB;
 UnkVec4_1045 position;
-s32 special,kind,animationKind,action,resource,check;
+s32 kind,animationKind,action,resource,check;
 s32 variant,nextVariant;
 u32 i,n,total;
 void *self=arg0;
@@ -42965,15 +42966,25 @@ static inline void *GetTableEntry_80140C68(void *list, u32 index) {
     return M2C_FIELD(list, void ***, 0x38)[index];
 }
 
-#pragma scheduling 750
-M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 *arg4, s32 arg5) {
+#pragma cplusplus on
+extern "C" M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void * __restrict arg3, s32 *arg4, s32 arg5) {
     void *fn_8001787C(s32);
-    M2C_UNK fn_801A3E10();
-    M2C_UNK fn_801A3494();
+    M2C_UNK fn_801A3E10(void *, void *, s32, s32, s32 *);
+    M2C_UNK fn_801A3494(void *, void *, s32, s32, s32 *);
+    void **table;
+    u32 index;
+    void *entry;
     void *obj;
 #define CALL(f) ((void (*)(void *, s32, s32, s32 *)) (f))(arg0, arg1, arg2, arg4); break
 
-    switch (M2C_FIELD(GetTableEntry_80140C68(arg3, arg4[arg5 + 2]), s32 *, 0x1C)) {
+    table = M2C_FIELD(arg3, void ***, 0x38);
+    index = arg4[arg5 + 2];
+    if (table == NULL || index >= M2C_FIELD(arg3, u32 *, 0x3C)) {
+        entry = NULL;
+    } else {
+        entry = table[index];
+    }
+    switch (M2C_FIELD(entry, s32 *, 0x1C)) {
     case 1: case 0xC351: CALL(fn_80128C8C);
     case 2: case 0xC352: CALL(fn_8011D690);
     case 3: case 0xC353: CALL(fn_80122850);
@@ -43095,7 +43106,7 @@ M2C_UNK fn_80140C68(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 *arg4, s32 a
     }
 #undef CALL
 }
-#pragma scheduling reset
+#pragma cplusplus reset
 void *fn_80141A98(void *arg0) {
     M2C_UNK fn_801CD6E4(void *);
     extern u8 lbl_80401190[];
