@@ -281,7 +281,7 @@ void fn_80153D84(void *arg0) {
 #pragma global_optimizer off
 void fn_80153E1C(void *arg0) {
 M2C_UNK fn_8014B7F0();
-if ((M2C_FIELD(arg0,u32 *,4)&0x40000000) || M2C_FIELD(arg0,s32 *,0x4c)==8 || M2C_FIELD(arg0,s32 *,0x4c)==0) return;
+if ((M2C_FIELD(arg0,u32 *,4)&0x40000000) || M2C_FIELD(arg0,s32 *,0x4c)==8 || M2C_FIELD(arg0,volatile s32 *,0x4c)==0) return;
 fn_8014B7F0();
 }
 
