@@ -12356,6 +12356,10 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
     }
 }
 #pragma opt_lifetimes reset
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
+#pragma global_optimizer on
 void fn_80103B20(void *arg0, void *arg1) {
     s16 v;
 
@@ -12367,6 +12371,7 @@ void fn_80103B20(void *arg0, void *arg1) {
         ClearField248Bits(1 << M2C_FIELD(arg1, s32 *, 0x94));
     }
 }
+#pragma pop
 #pragma pop
 void *fn_80103B7C(void *arg0) {
     M2C_UNK fn_8018C9F0();
@@ -26529,7 +26534,11 @@ void *fn_8011FCE4(void *arg0) {
     return arg0;
 }
 
+#pragma push
+#pragma auto_inline off
 #pragma cplusplus on
+#pragma global_optimizer on
+#pragma peephole off
 extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
@@ -26541,7 +26550,7 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
         break;
     }
 }
-#pragma cplusplus reset
+#pragma pop
 
 void fn_8011FD78(void) {
 
@@ -41634,7 +41643,7 @@ void fn_8013E6C0(s32 arg0) {
 }
 
 void fn_8013E6C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *fn_8013E738();
+    void *fn_8013E738(void *, void *, s32, s32, s32);
     void *fn_8001787C(s32);
     void *temp_r3;
 
@@ -41644,7 +41653,7 @@ void fn_8013E6C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void *fn_8013E738(void *arg0) {
+void *fn_8013E738(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_801A3E10(void *);
     f32 fn_800B4758(s32);
     extern u8 lbl_80400D68[];
