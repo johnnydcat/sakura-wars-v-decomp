@@ -988,7 +988,7 @@ s32 fn_802B8DF0(void) {
     result = 0;
     level = OSDisableInterrupts();
     if (lbl_8056F5E8 != -1) {
-        fn_802B8C90(base + 0xC);
+        fn_802B8C90(base + 0xC, lbl_8056F5E8);
     } else {
         if (lbl_80570230 == 0) {
             lbl_80570230 = IPCGetBufferLo();
