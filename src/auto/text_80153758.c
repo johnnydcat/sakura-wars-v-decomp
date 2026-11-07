@@ -341,6 +341,8 @@ M2C_FIELD(arg0,u32*,0x338)=next;M2C_FIELD(arg0,f32*,0x33C)=fn_80381588(next);
 }
 #pragma global_optimizer reset
 
+#pragma global_optimizer on
+#pragma opt_common_subs off
 void fn_801541F8(void *arg0, s32 arg1) {
     typedef struct Motion801541F8 {
         s32 type;
@@ -386,20 +388,20 @@ void fn_801541F8(void *arg0, s32 arg1) {
     extern const f32 lbl_80572F98, lbl_80572FA8, lbl_80572FAC, lbl_80572FB0, lbl_80572FB4, lbl_80572FBC;
     extern const f32 lbl_80572FD8, lbl_80572FDC, lbl_80572FE0, lbl_80572FE4;
     extern s32 lbl_8056F4E8, lbl_8056F4EC, lbl_8056F4F0, lbl_8056F4F4, lbl_8056F4F8, lbl_8056F4FC;
-    Party801541F8 *o = (Party801541F8 *)arg0;
-    Motion801541F8 m;
-    u32 tag1, tag2, tag3, tag4, tag5, tag6, tag7, tag8, tag9, tag10, tag11, tag12, tag13;
+    f32 fB, fA, fC, fD;
+    f32 y, x;
+    u32 key;
+    void *res;
+    void *obj;
+    void **arr;
+    s32 cnt, sel, d;
+    s32 n;
+    u32 i, j, grp, k, group;
     void *player;
     s32 level;
-    u32 i, j, grp, k;
-    s32 n;
-    s32 cnt, sel, d;
-    void **arr;
-    void *obj;
-    void *res;
-    u32 key;
-    f32 y, x;
-    f32 fA, fB, fC, fD;
+    u32 tag1, tag2, tag3, tag4, tag5, tag6, tag7, tag8, tag9, tag10, tag11, tag12, tag13;
+    Motion801541F8 m;
+    Party801541F8 *o = (Party801541F8 *)arg0;
 
     player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     level = fn_801BEBE8(player);
@@ -415,7 +417,7 @@ void fn_801541F8(void *arg0, s32 arg1) {
         }
     }
     for (i = 0, j = 0; i < o->total; i++) {
-        if (i != o->pos) o->list[i] = o->members[j++];
+        if (i != o->pos) { o->list[i] = o->members[j]; ++j; }
         else o->list[i] = player;
     }
     fn_8014B810(arg0, o->total * 6 + 5, fn_80166244(0), 2);
@@ -499,10 +501,10 @@ void fn_801541F8(void *arg0, s32 arg1) {
                     fn_80165394(o->parts[i + 1], 0xB, 0, -1, lbl_80572F98, lbl_80572F98);
                     M2C_FIELD(o->parts[i + 1], u16 *, 0x128) |= 0x4000;
 #pragma cplusplus on
-                    DeleteSlot55A90((DelObj **)&o->parts[i + 2]);
-                    DeleteSlot55A90((DelObj **)&o->parts[i + 3]);
-                    DeleteSlot55A90((DelObj **)&o->parts[i + 4]);
-                    DeleteSlot55A90((DelObj **)&o->parts[i + 5]);
+                    if (o->parts[i + 2]) { delete (DelObj *)o->parts[i + 2]; o->parts[i + 2] = 0; }
+                    if (o->parts[i + 3]) { delete (DelObj *)o->parts[i + 3]; o->parts[i + 3] = 0; }
+                    if (o->parts[i + 4]) { delete (DelObj *)o->parts[i + 4]; o->parts[i + 4] = 0; }
+                    if (o->parts[i + 5]) { delete (DelObj *)o->parts[i + 5]; o->parts[i + 5] = 0; }
 #pragma cplusplus reset
                 }
                 grp++;
@@ -514,20 +516,22 @@ void fn_801541F8(void *arg0, s32 arg1) {
     fB = lbl_80572FDC;
     fC = lbl_80572FE0;
     fD = lbl_80572FD8;
-    grp = 0;
+    group = 0;
     k = 0;
     for (i = 0; i < o->numParts; i++) {
         arr = o->parts;
         if (arr[i] == 0 || i == 0) continue;
         switch (i) {
         case 1:
+            j = o->count * 6 + 5;
             tag1 = 0x534C5442;
             key = __lwbrx(&tag1, 0);
-            obj = arr[o->count * 6 + 5];
+            j *= 4;
+            obj = *(void **)((u8 *)arr + j);
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-            fn_80164F2C(obj, arr[i], res);
+            fn_80164F2C(*(void **)((u8 *)arr + j), arr[i], res);
             break;
         case 2:
             tag2 = 0x534C5443;
@@ -536,33 +540,33 @@ void fn_801541F8(void *arg0, s32 arg1) {
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-            fn_80164F2C(obj, arr[i], res);
+            fn_80164F2C(arr[5], arr[i], res);
             obj = o->parts[i];
             M2C_FIELD(obj, f32 *, 0x1E8) = fD;
+            M2C_FIELD(obj, f32 *, 0x1EC) = fB;
+            break;
+        case 4:
+            tag3 = 0x534C5443;
+            key = __lwbrx(&tag3, 0);
+            obj = arr[(s32)(o->mine * 6) + 5];
+#pragma cplusplus on
+            res = ((TagObj *)obj)->find(key);
+#pragma cplusplus reset
+            fn_80164F2C(arr[(s32)(o->mine * 6) + 5], arr[i], res);
+            obj = o->parts[i];
+            M2C_FIELD(obj, f32 *, 0x1E8) = fC;
             M2C_FIELD(obj, f32 *, 0x1EC) = fB;
             break;
         case 3:
             tag4 = 0x534C5443;
             key = __lwbrx(&tag4, 0);
-            obj = arr[sel];
+            obj = o->parts[sel];
 #pragma cplusplus on
             res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
             fn_80164F2C(obj, o->parts[i], res);
             obj = o->parts[i];
             M2C_FIELD(obj, f32 *, 0x1E8) = fA;
-            M2C_FIELD(obj, f32 *, 0x1EC) = fB;
-            break;
-        case 4:
-            tag3 = 0x534C5443;
-            key = __lwbrx(&tag3, 0);
-            obj = arr[o->mine * 6 + 5];
-#pragma cplusplus on
-            res = ((TagObj *)obj)->find(key);
-#pragma cplusplus reset
-            fn_80164F2C(obj, arr[i], res);
-            obj = o->parts[i];
-            M2C_FIELD(obj, f32 *, 0x1E8) = fC;
             M2C_FIELD(obj, f32 *, 0x1EC) = fB;
             break;
         default:
@@ -574,15 +578,16 @@ void fn_801541F8(void *arg0, s32 arg1) {
 #pragma cplusplus on
                 res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(obj, arr[i], res);
+                fn_80164F2C(arr[0], arr[i], res);
             } else {
                 tag6 = 0x534C5442;
                 key = __lwbrx(&tag6, 0);
-                obj = arr[i - 6];
+                j = (i - 6) * 4;
+                obj = *(void **)((u8 *)arr + j);
 #pragma cplusplus on
                 res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(obj, arr[i], res);
+                fn_80164F2C(*(void **)((u8 *)arr + j), arr[i], res);
             }
             if (o->icons[k]) {
                 tag7 = 0x534C5443;
@@ -591,10 +596,10 @@ void fn_801541F8(void *arg0, s32 arg1) {
 #pragma cplusplus on
                 res = ((TagObj *)obj)->find(key);
 #pragma cplusplus reset
-                fn_80164F2C(obj, o->icons[k], res);
+                fn_80164F2C(o->parts[i], o->icons[k], res);
             }
             k++;
-            if (grp != o->pos) {
+            if (group != o->pos) {
                 tag8 = 0x534C5444;
                 key = __lwbrx(&tag8, 0);
                 arr = o->parts + i;
@@ -639,11 +644,13 @@ void fn_801541F8(void *arg0, s32 arg1) {
 #pragma cplusplus reset
                 fn_80164F2C(arr[0], arr[1], res);
             }
-            grp++;
+            group++;
             break;
         }
     }
 }
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
 
 #pragma global_optimizer reset
 void fn_80154E14(void *arg0) {
@@ -1130,16 +1137,9 @@ void fn_80155A90(void *arg0) {
  }
 }
 void fn_80155DCC(void *arg0) {
-    void fn_8014B5B4(void *);
-
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x4C) == 5) {
-        return;
-    }
-    fn_8014B5B4(arg0);
-    return;
+void fn_8014B5B4(void *);
+if ((M2C_FIELD(arg0,u32 *,4)&0x40000000) || M2C_FIELD(arg0,s32 *,0x4c)==5) return;
+fn_8014B5B4(arg0);
 }
 
 #pragma cplusplus on
@@ -1193,9 +1193,7 @@ void fn_80155EC8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x4C) = 2;
 }
 
-#pragma push
-#pragma optimization_level 4
-#pragma cplusplus off
+#pragma opt_strength_reduction on
 void fn_80155F00(void *arg0){
 M2C_UNK fn_8014BEA0(void*);
 M2C_UNK fn_8014B938(void*,void*);
@@ -1275,12 +1273,12 @@ fn_80164F2C(M2C_FIELD(arg0,void***,0x60)[21],M2C_FIELD(arg0,void**,0x1e8),res);
 
 }
 {
-u32 *tagPtr=&tagB;
+u32 *tagPtr;
 s32 i;
 s32 *rp;
 void *walk;
 s32 j;
-walk=arg0;rp=ready;
+walk=arg0;rp=ready;tagPtr=&tagB;
 for(i=0,j=0;i<5;i++,walk=(u8*)walk+4,j+=4){
 obj=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x60)+j,void**,0);if(obj){
 if(*rp){m1.x=M2C_FIELD(obj,f32*,0x9c);m1.a=lbl_80573008;m1.type=1;m1.y=lbl_80573008;m1.b=lbl_8057301C;m1.c=lbl_80573008;fn_8037EDD0((u8*)obj+0x16c,&m1,0x18);
@@ -1335,7 +1333,7 @@ if(!mainReady)M2C_FIELD(M2C_FIELD(walk,void**,0x194),s32*,0x74)=lbl_8056F504;
 }
 ((void(*)(void*,void*,void**,s32,s32*))fn_801566A4)(arg0,owner,members,mainReady,ready);
 }
-#pragma pop
+#pragma opt_strength_reduction reset
 void fn_801566A4(void *arg0, void *arg1, void **arg2) {
     typedef struct { s32 v[8]; } Rect801566A4;
     M2C_UNK fn_8014BD84(void *, s32);
