@@ -204,7 +204,7 @@ void fn_802148B4(u8 **arg0, void (*arg1)(s32)) {
     fn_80214E88();
     OSRestoreInterrupts(level);
 }
-#pragma scheduling reset
+
 void fn_80214910(void) {
     M2C_UNK __OSMaskInterrupts(M2C_UNK);
     M2C_UNK __OSSetInterruptHandler(M2C_UNK, void (*)());
@@ -257,15 +257,16 @@ s32 fn_80214A08(s32 arg0, s32 arg1) {
     extern u32 lbl_80570054;
     extern s32 lbl_80570058;
     s32 level;
-    s32 zero;
 
     level = OSDisableInterrupts();
     fn_8021516C(((((-((lbl_80570054 >> 0x10) & 1)) & 0x800) + 0xD11000) << 6) & 0x3FFFFF00, (s32 *) arg0, (arg1 + 3) & ~3);
-    zero = 0;
-    lbl_80570058 = zero;
-    lbl_80570050 = zero;
-    OSRestoreInterrupts(level);
-    return zero;
+    lbl_80570058 = 0;
+    lbl_80570050 = 0;
+    {
+        s32 l = level;
+        OSRestoreInterrupts(l);
+    }
+    return 0;
 }
 #pragma global_optimizer on
 s32 fn_80214A88(s32 arg0, s32 arg1) {
