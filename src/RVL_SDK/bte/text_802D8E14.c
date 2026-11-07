@@ -5631,7 +5631,7 @@ void fn_802E5334(void) {
     extern u8 lbl_804D8ED8[];
 
     M2C_FIELD(lbl_804D8ED8, u16 *, 0x18F6) = 0xFFFF;
-    *(Blk16 *)(lbl_804D8ED8 + 0x18F8) = *(const Blk16 *)lbl_803D7E98;
+    *(Blk16 *)(lbl_804D8ED8 + 0x18F8) = *(Blk16 *)lbl_803D7E98;
     lbl_804D8ED8[0x1909] = 2;
 }
 
@@ -11892,16 +11892,18 @@ void fn_802F6CF0(void *arg0, void *arg1) {
 }
 
 #pragma scheduling off
+#pragma opt_propagation off
 void fn_802F6E00(void *arg0, void *arg1) {
-u32 b,a;
+u32 b,a,d,c,f,e;
 if (!M2C_FIELD(arg1,u8*,6)) return;
 a=M2C_FIELD(arg1,u32*,8); b=M2C_FIELD(arg1,u32*,12);
 M2C_FIELD(arg0,u32*,0x40)=a; M2C_FIELD(arg0,u32*,0x44)=b;
-a=M2C_FIELD(arg1,u32*,16); b=M2C_FIELD(arg1,u32*,20);
-M2C_FIELD(arg0,u32*,0x48)=a; M2C_FIELD(arg0,u32*,0x4C)=b;
-a=M2C_FIELD(arg1,u32*,24); b=M2C_FIELD(arg1,u32*,28);
-M2C_FIELD(arg0,u32*,0x50)=a; M2C_FIELD(arg0,u32*,0x54)=b;
+c=M2C_FIELD(arg1,u32*,16); d=M2C_FIELD(arg1,u32*,20);
+M2C_FIELD(arg0,u32*,0x48)=c; M2C_FIELD(arg0,u32*,0x4C)=d;
+e=M2C_FIELD(arg1,u32*,24); f=M2C_FIELD(arg1,u32*,28);
+M2C_FIELD(arg0,u32*,0x50)=e; M2C_FIELD(arg0,u32*,0x54)=f;
 }
+#pragma opt_propagation reset
 #pragma scheduling reset
 
 void fn_802F6E40(void) {
