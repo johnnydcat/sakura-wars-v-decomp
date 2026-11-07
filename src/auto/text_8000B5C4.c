@@ -685,8 +685,11 @@ static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 extern const f32 lbl_805711B4;
-static inline void LoadVec3One_800376C4(f32 *dst, f32 *p) {
-    SetVec4_80046DF0(dst, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), lbl_805711B4);
+static inline void SetVec3One_800376C4(f32 *dst, f32 x, f32 y, f32 z) {
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+    dst[3] = lbl_805711B4;
 }
 
 static inline void CenterBounds_8005E058(void *arg0, f32 x, f32 y, f32 z) {
@@ -14791,9 +14794,9 @@ void fn_80025B28(void *arg0, s32 arg1, f32 arg2) {
         t->unk3C++;
     }
     if (t->unk3C > 0) {
-        n = t->unk3C - 1;
-        if (t->unk80[n] == 0) {
-            t->unk3C = n;
+        j = t->unk3C - 1;
+        if (j[t->unk80] == 0) {
+            t->unk3C = j;
         }
     }
     if (t->unk3C >= t->unk40) {
@@ -15370,7 +15373,7 @@ extern const f32 lbl_80571040;
 SplineState27A10 *self=(SplineState27A10*)arg0;
 Vec80036E70 a,b,dir,camera,uvdir;
 f32 u0,v0,u1,v1;
-f32 time,zero,denom,frac,width,step;
+f32 zero,time,denom,frac,width,step;
 s32 j,i,index,next;
 u32 raw;
 f32 *p;
