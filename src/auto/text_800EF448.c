@@ -1,6 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,s32,s32); return fn_8019F208(queue,id,index); }
 
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
@@ -23521,12 +23522,12 @@ M2C_UNK fn_801C0370(s32);
 M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
 extern s32 lbl_8056FFBC;
 extern const f32 lbl_805728B0,lbl_805728B4,lbl_805728B8,lbl_805728BC;
-f32 q[4]; void *p; 
+f32 q[4]; void *p; s32 zero;
 if (arg1==0x2C) {
 fn_801C0370(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C));
-arg1=0;
+zero=0;
 p=M2C_FIELD(lbl_8056FFBC,void **,0xBB4);
-M2C_FIELD(p,s32 *,0xEC)=arg1;
+M2C_FIELD(p,s32 *,0xEC)=zero;
 M2C_FIELD(p,s32 *,0xA4)|=0x2000000;
 M2C_FIELD(p,s32 *,0xB0)|=0x40;
 q[0]=lbl_805728B0; q[1]=lbl_805728B4; q[2]=lbl_805728B8; q[3]=lbl_805728BC;
@@ -23534,7 +23535,7 @@ fn_803A11D0(q,q,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C)+0xBC);
 M2C_FIELD(p,f32 *,0xBC)=q[0]; M2C_FIELD(p,f32 *,0xC0)=q[1]; M2C_FIELD(p,f32 *,0xC4)=q[2]; M2C_FIELD(p,f32 *,0xC8)=q[3];
 M2C_FIELD(p,s32 *,0xA4)|=0x2000000;
 M2C_FIELD(p,s32 *,0xB0)|=0x40;
-M2C_FIELD(arg0,s32 *,0x88)=arg1;
+M2C_FIELD(arg0,s32 *,0x88)=zero;
 }
 }
 #pragma global_optimizer reset
@@ -38283,8 +38284,11 @@ s32 fn_80137934(s32 arg0) {
     return 0;
 }
 
-#pragma opt_common_subs off
-M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
+#pragma push
+#pragma cplusplus on
+#pragma dont_inline off
+extern "C" M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
+#pragma cplusplus off
     extern s32 lbl_8056FFBC;
     s32 i;
     s32 obj;
@@ -38294,7 +38298,7 @@ M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
         q = lbl_8056FFBC + 0x64;
         if ((M2C_FIELD(lbl_8056FFBC, s32 *, 0x224) == 0 ? 0 : M2C_FIELD(q, s32 *, 0x34)) != 0) {
             i = 0;
-            for (obj = fn_8019F208(q, M2C_FIELD(arg0, s32 *, 0x94), 0); (u32) obj != (u32) arg0;
+            for (obj = Lookup379A4(q, M2C_FIELD(arg0, s32 *, 0x94), 0); (u32) obj != (u32) arg0;
                  obj = fn_8019F208(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x94), i)) {
                 i++;
             }
@@ -38306,8 +38310,9 @@ M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
             }
         }
     }
+#pragma cplusplus on
 }
-#pragma opt_common_subs reset
+#pragma pop
 void *fn_80137A78(void *arg0) {
     M2C_UNK fn_80192BB8();
     M2C_UNK fn_801B3A84(s32, s32);
