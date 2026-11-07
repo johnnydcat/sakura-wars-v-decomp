@@ -126,13 +126,17 @@ static inline u32 group_count(void *mgr, s32 id) {
     if (e != NULL) return e->count;
     return 0;
 }
-static inline u32 group_count_w(void *mgr, s32 id) {
-    u32 i = 0;
-    while (i < M2C_FIELD(mgr, u32 *, 0xB7C)) {
-        if (id == M2C_FIELD(mgr, GroupEntry **, 0xB80)[i].id)
-            return M2C_FIELD(mgr, GroupEntry **, 0xB80)[i].count;
-        i++;
+static inline u32 group_count_w(u32 i, void *mgr, s32 id) {
+    GroupEntry *e;
+    for (i = 0; i < M2C_FIELD(mgr, u32 *, 0xB7C); i++) {
+        if (id == M2C_FIELD(mgr, GroupEntry **, 0xB80)[i].id) {
+            e = &M2C_FIELD(mgr, GroupEntry **, 0xB80)[i];
+            goto found;
+        }
     }
+    e = NULL;
+    found:
+    if (e != NULL) return e->count;
     return 0;
 }
 static inline u32 *group_list(void *mgr, s32 id) {
