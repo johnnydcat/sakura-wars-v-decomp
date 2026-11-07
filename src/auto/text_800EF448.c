@@ -1,6 +1,7 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+M2C_UNK fn_80148AF0();
 static inline const u8 *ActorTableAtEEE8(const u8 *base, s32 offset) {
     return base + offset;
 }
