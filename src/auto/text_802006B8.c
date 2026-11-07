@@ -44,6 +44,6 @@ lbl_80409FA0_tbl[3].v = s_init3;
 lbl_80409FA0_tbl[4].v = s_init4;
 lbl_80409FA0_tbl[5].v = s_init5;
 lbl_80409FA0_tbl[6].v = s_init6;
-UnkVec3_Copy(&lbl_80409FA0_tbl[7].v, &lbl_803C9750);
+lbl_80409FA0_tbl[7].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
