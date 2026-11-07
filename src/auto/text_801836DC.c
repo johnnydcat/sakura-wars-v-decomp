@@ -25130,7 +25130,8 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
         u8 *w = (u8 *) M2C_FIELD(arg0, void **, 0x8C);
         u8 **arr = (u8 **) (w + 0xCE8);
         u32 cnt = M2C_FIELD(w, u32 *, 0xCE4);
-        u32 b, a;
+        s32 b;
+        u32 a;
         for (a = 0; a < cnt; a++) {
             for (b = a + 1; b < cnt; b++) {
                 u8 *rhs=arr[b];
@@ -36297,10 +36298,11 @@ void fn_801D0F50(void *arg0) {
 }
 
 static inline s32 Kind801D0FF0(u32 flags) {
+    s32 kind = 4;
     if (flags & 0x800) {
-        return 5;
+        kind = 5;
     }
-    return 4;
+    return kind;
 }
 
 void fn_801D0FF0(void *arg0) {
