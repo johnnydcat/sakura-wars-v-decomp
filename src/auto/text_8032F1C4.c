@@ -289,18 +289,21 @@ f32 fn_8032F1D0(f32 arg0) {
 }
 #pragma paired_single reset
 
-#pragma push
-#pragma fp_contract off
+#pragma scheduling off
 f32 fn_8032F250(f32 arg0) {
- extern const f32 lbl_803D84D0[]; extern SinEntry lbl_80424220[];
- f32 x; u16 i; f32 fraction; SinEntry *e;
- arg0=__fabsf(arg0); x=arg0;
- while(x>=lbl_803D84D0[0]) x-=lbl_803D84D0[0];
- i=x; fraction=x-(f32)i; e=&lbl_80424220[(u8)i];
- x = fraction * e->d;
- return e->b+x;
+extern const f32 lbl_803D84D0[];
+extern SinEntry lbl_80424220[];
+u16 index;
+f32 fraction;
+SinEntry *entry;
+arg0=__fabsf(arg0);
+while(arg0>=lbl_803D84D0[0]) arg0-=lbl_803D84D0[0];
+index=(u16)arg0;
+fraction=arg0-(f32)index;
+entry=&lbl_80424220[(u8)index];
+return entry->b+fraction*entry->d;
 }
-#pragma pop
+#pragma scheduling reset
 f32 fn_8032F2C0(f32 farg0, f32 farg1) {
     typedef struct {
         f32 a;
@@ -420,20 +423,16 @@ s32 fn_8032F480(void *arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 #pragma global_optimizer off
-u16 fn_8032F500(u8 **arg0) {
-    u8 *s = *arg0;
-    u16 c = *s;
-
-    if (!(c & 0x80)) {
-        *(s32 *)arg0 += 1;
-    } else if ((c & 0xE0) == 0xC0) {
-        c = ((c & 0x1F) << 6) | (s[1] & 0x3F);
-        *(s32 *)arg0 += 2;
-    } else {
-        c = ((c & 0x1F) << 12) | ((s[1] & 0x3F) << 6) | (s[2] & 0x3F);
-        *(s32 *)arg0 += 3;
-    }
-    return c;
+u16 fn_8032F500(u8 *volatile *arg0) {
+ u8 *s=*arg0;
+ u16 c=*s;
+ if (!(c&0x80)) { *arg0+=1; }
+ else if ((c&0xE0)==0xC0) {
+ c=((c&0x1F)<<6)|(s[1]&0x3F); *arg0+=2;
+ } else {
+ c=((c&0x1F)<<12)|((s[1]&0x3F)<<6)|(s[2]&0x3F); *arg0+=3;
+ }
+ return c;
 }
 #pragma global_optimizer reset
 u16 fn_8032F580(u16 *volatile *arg0) {
@@ -1255,9 +1254,10 @@ s32 fn_803317B0(void *arg0) {
 }
 
 s32 fn_803317C0(void *arg0) {
-    u8 *p = M2C_FIELD(arg0, u8 **, 0x14);
+    void *temp_r4;
 
-    return (u32)(p[6] << 8) | ((u32)*(u16 *)(p + 4) << 16);
+    temp_r4 = M2C_FIELD(arg0, void **, 0x14);
+    return (M2C_FIELD(temp_r4, u8 *, 6) << 8) | (M2C_FIELD(temp_r4, u16 *, 4) << 0x10);
 }
 
 void fn_803317E0(void *arg0, void *arg1) {
@@ -1294,19 +1294,19 @@ void fn_803318A0(void *arg0, s8 arg1) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma global_optimizer off
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
-    u8 s[3];
-    u32 v;
-    u8 b;
-    s8 r;
-
-    v = arg0->slot17();
-    *(u16 *) s = v >> 16;
-    b = v >> 8;
-    r = b;
-    s[2] = b;
-    return r;
+ u8 s[3];
+ u32 v;
+ u8 b;
+ v=arg0->slot17();
+ *(u16 *)s=v>>16;
+ b=v>>8;
+ s[2]=b;
+ return (s8)b;
 }
+#pragma pop
 #pragma cplusplus reset
 
 CharWidths fn_80331900(void *arg0, u32 arg1) {
