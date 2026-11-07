@@ -25233,8 +25233,7 @@ if(prev==arg0->state && prev4C==arg0->unk4C) break;
 #pragma scheduling off
 M2C_UNK fn_800D7FE8(void *arg0, s32 arg1) {
  void *fn_800D7E74(void *,s32);
- extern const Triple lbl_803C9750;
- extern u8 lbl_803ED400[];
+   extern u8 lbl_803ED400[];
  fn_800D7E74(arg0,arg1);
  M2C_FIELD(arg0,void**,16)=lbl_803ED400;
  M2C_FIELD(arg0,s32*,0)=0x424C5353;
