@@ -10,7 +10,9 @@ typedef struct Src12 {
 
 typedef struct Dst28 {
     u8 pad0[8];
-    Src12 v;
+    s32 a;
+    s32 b;
+    s32 c;
     s32 pad[2];
 } Dst28;
 
@@ -21,7 +23,9 @@ typedef struct Tbl7 {
 } Tbl7;
 
 static inline void CopyEntry8017(Dst28 *d, const Src12 *s) {
-    d->v = *s;
+    d->a = s->a;
+    d->b = s->b;
+    d->c = s->c;
 }
 
 #pragma use_lmw_stmw on
