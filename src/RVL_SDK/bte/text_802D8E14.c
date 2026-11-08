@@ -4918,13 +4918,11 @@ s16 *fn_802E35DC(void *arg0) {
 #pragma push
 #pragma opt_dead_code off
 u8 *fn_802E369C(void) {
-    u8 *p = lbl_804D8ED8 + 0x16e4;
-    u32 i;
+    u8 *p;
+    u16 i;
 
-    for (i = 0; i < 0xc; i++, p += 0x1c) {
-        if (M2C_FIELD(p, u8 *, 0x1a) != 0) {
-            return p + 8;
-        }
+    for (p = lbl_804D8ED8 + 0x16E4, i = 0; i < 12; i++, p += 0x1C) {
+        if (p[0x1A] != 0) return p + 8;
     }
     return 0;
 }
@@ -7994,12 +7992,12 @@ s32 fn_802EB744(void) {
 #pragma push
 #pragma opt_common_subs off
 #pragma push
+#pragma opt_common_subs reset
 #pragma scheduling 604
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 c0,c1,c2,bhi; s32 hi; u16 off; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- off=0;
- M2C_FIELD(p,s16*,2)=12; M2C_FIELD(p,s16*,4)=off;
+ u8 c0,c1,c2,bhi; s32 hi; u8 *p=fn_802D5BC0(2); if(!p)return 0;
+ M2C_FIELD(p,s16*,2)=12; M2C_FIELD(p,s16*,4)=0;
  hi=a>>8;bhi=b>>8;c2=c[2]; p[8]=3; c1=c[1]; p[9]=4; c0=c[0]; p[10]=9;
  p[11]=a;p[12]=hi;p[13]=b;p[14]=bhi;
  p[15]=c2;p[16]=c1;p[17]=c0;p[18]=d;p[19]=e;
