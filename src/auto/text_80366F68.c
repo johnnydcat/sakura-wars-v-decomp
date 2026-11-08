@@ -9209,7 +9209,7 @@ return fn_8039DF20(total)<=arg1[4];
 
 s32 fn_80376F40(CollVec4 *arg0, CollSphere *arg1) {
 f32 fn_80377728(const void *,const void *);
-f32 fn_803778A8(f32 *,f32 *,s32);
+f32 fn_803778A8();
 void fn_8037860C(s32,s32);
 s32 fn_803788CC(void *,void *);
 void fn_803793C8(void *,const void *,const void *,const void *);
