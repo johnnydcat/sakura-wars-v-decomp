@@ -29,6 +29,16 @@ static inline void CriInitSlots8026DA70(s32 count, void *entries) {
  for(i=0;i<count;i++) M2C_FIELD(entries,s32*,i*0x130)=1;
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline s32 CriFindFreeSlot8028C014(u8 *base, s32 count) {
+ s32 index;
+ u8 *p=base;
+ for(index=0;index<count;p+=0x34,index++) if(!M2C_FIELD(p,s8*,0x16)) break;
+ return index;
+}
+#pragma pop
 typedef struct CriCoeffConstants { f32 angle, pad4; f64 root; f32 one, scale, two, pad1C; f64 bias; char copyright[8]; } CriCoeffConstants;
 extern const CriCoeffConstants lbl_803CC5F8;
 typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
@@ -47643,6 +47653,7 @@ if(!M2C_FIELD(obj,s32 *,0x48)) fn_802709C0(arg0,M2C_FIELD(arg0,s32 *,0x20B8),1);
 #pragma use_lmw_stmw reset
 #pragma pop
 
+#pragma push
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 s32 fn_80240520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -47680,8 +47691,7 @@ M2C_FIELD(arg0,s32*,0x24)=count;
 if(state==1) M2C_FIELD(arg0,s8*,1)=2;
 return id;
 }
-#pragma opt_strength_reduction reset
-#pragma use_lmw_stmw reset
+#pragma pop
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 #pragma global_optimizer off
