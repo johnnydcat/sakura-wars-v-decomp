@@ -57,17 +57,11 @@ return p;
 extern u8 lbl_8041D5C0[];
 
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
-#pragma push
-#pragma dont_inline off
-#pragma auto_inline on
-#pragma always_inline on
-#pragma inline_depth(8)
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
 fn_802D8D90(timer,event,timeout);
 }
-#pragma pop
 u8 fn_802FE9A8(s32,s32,s32,s32,void*);
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
@@ -14967,8 +14961,8 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  M2C_FIELD(arg0,s32*,8) = 0;
  M2C_FIELD(arg0,void**,0x68) = (u8*)arg0 + 0x6c;
  src = (BteSearchUuid*)arg3;
- for(i = 0; i < (u16)arg2; i++, src++) {
-  ((SdpInitDatabase*)arg0)->uuids[i] = *src;
+ for(i = 0; i < (u16)arg2; i++) {
+  ((SdpInitDatabase*)arg0)->uuids[i] = *src++;
  }
  M2C_FIELD(arg0,u16*,0xc) = arg2;
  src16 = (u16*)arg5;
