@@ -962,6 +962,8 @@ void fn_802D9B34(void *arg0) {
  if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);p[14]=0;M2C_FIELD(p,u16*,0)=0x204;fn_802D92C0((s32)p);}
  }
 }
+
+#pragma pop
 #pragma push
 #pragma dont_inline on
 #pragma scheduling reset
@@ -12377,18 +12379,14 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (lbl_804DC788[0x414] >= 4U) fn_802D8780((void *)0x90003, str + 0x150);
     if (p == NULL) {
         if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x160);
-        return;
-    }
-    if (arg3) {
-        fn_802FB810(arg0, (p[0xE] = 0xE, p[0xD]));
+    } else if (arg3 != 0) {
+        fn_802FB810((p[0xE] = 0xE, arg0), p[0xD]);
         fn_802F84C4(p, 0xE);
-        return;
-    }
-    if (!(p[0x64] & 1)) {
+    } else if (!(p[0x64] & 1)) {
         fn_802FB630(M2C_FIELD(p, s32 *, 0x6C), p[0xD], p + 0x5A);
-        return;
+    } else {
+        if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x178);
     }
-    if (lbl_804DC788[0x414] >= 2U) fn_802D8780((void *)0x90001, str + 0x178);
 }
 #pragma ANSI_alias reset
 void fn_802F7BF8(void *a,u8 b,void *arg2) {
