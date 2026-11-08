@@ -701,7 +701,7 @@ struct DelObj10 {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void DeleteObj10_800AC0A4(void *p) { delete (DelObj10 *)p; }
+extern "C" static inline void DeleteObj10_800AC0A4(void *p) { delete (DelObj10 *)p; }
 #pragma pop
 struct VObj4_800EEAD8 {
     u8 pad[4];
