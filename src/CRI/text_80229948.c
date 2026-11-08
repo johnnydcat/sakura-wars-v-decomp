@@ -4610,21 +4610,13 @@ static inline void CriFinish8022F270(void *arg0) {
 }
 #pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CriSetZeroOne8022F2E8(s32 a, u8 zero, u8 one) {
- M2C_FIELD(a,u8 *,1)=one; M2C_FIELD(a,u8 *,2)=zero; M2C_FIELD(a,s32 *,0x28)=zero;
-}
-#pragma pop
-
 #pragma opt_lifetimes off
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- CriSetZeroOne8022F2E8(arg0, 0, 1);
+ M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
  M2C_FIELD(arg0,u8 *,0x4C)=1;
