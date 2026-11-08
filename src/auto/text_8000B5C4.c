@@ -1558,6 +1558,8 @@ s32 fn_8000C7EC(void *arg0, s32 arg1) {
     return fn_80213DF0(entry->body) != 0;
 }
 
+#pragma push
+#pragma opt_propagation off
 s32 fn_8000C884(void *arg0, s32 arg1) {
  s32 fn_80008058();
  s8 fn_800084E8();
@@ -1571,6 +1573,7 @@ s32 fn_8000C884(void *arg0, s32 arg1) {
  s32 fn_80213CA4(void*,s32);
  u32 fn_80213EA0();
  M2C_UNK fn_8037EDD0(void *, void *, s32);
+ s32 flag=arg1;
  u8 *p;
  void *dst;
  void *src;
@@ -1583,8 +1586,8 @@ s32 fn_8000C884(void *arg0, s32 arg1) {
  M2C_FIELD(p, s8*, 0x2A0A) = fn_800084E8();
  M2C_FIELD(p, s32*, 0x2A10) = fn_800160C8();
  M2C_FIELD(p, s32*, 0x2A0C) = fn_800D9CCC();
- M2C_FIELD(p, u8*, 0x2A0B) = arg1;
- if ((u8)arg1 == 0) {
+ M2C_FIELD(p, u8*, 0x2A0B) = flag;
+ if ((u8)flag == 0) {
   src = fn_800D9724();
   size = fn_800D9760();
   dst = p + 0x2A14;
@@ -1608,6 +1611,7 @@ s32 fn_8000C884(void *arg0, s32 arg1) {
  }
  return 1;
 }
+#pragma pop
 
 s32 fn_8000C9CC(void *arg0) {
 M2C_UNK fn_8000ECA8(const void *, ...);
@@ -19174,6 +19178,7 @@ s32 fn_800317E8(void) {
 }
 
 #pragma global_optimizer off
+#pragma cplusplus on
 void fn_800317F0(void *arg0) {
 extern f32 lbl_8057113C;
 extern f32 lbl_80571140;
@@ -19210,6 +19215,7 @@ M2C_FIELD(arg0,f32 *,0x4C)=b;
 M2C_FIELD(arg0,f32 *,0x44)=d;
 M2C_FIELD(arg0,u32 *,0)|=0x10000000;
 }
+#pragma cplusplus off
 #pragma global_optimizer reset
 #pragma cplusplus on
 extern "C" 
@@ -38240,8 +38246,10 @@ void fn_80061018(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     fn_8006103C(arg0, arg1);
 }
 
-#pragma global_optimizer on
+#pragma cplusplus off
+#pragma push
 #pragma use_lmw_stmw on
+#pragma opt_propagation off
 s32 fn_8006103C(void *arg0,s32 arg1) {
     s32 fn_8035F198(void);
     s32 fn_8035F190(void);
@@ -38270,10 +38278,7 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
             group=*(void **)((u8 *)M2C_FIELD(M2C_FIELD(self,void **,8),void **,4)+offset);
             if(i==M2C_FIELD(self,u32 *,0x10)) {
                 node=M2C_FIELD(self,void **,0x14);
-                switch((s32)node) {
-                default: goto node_ready;
-                case 0: break;
-                }
+                if(node!=0) goto node_ready;
             }
             node=M2C_FIELD(group,void **,0x48);
 node_ready:
@@ -38294,8 +38299,7 @@ node_ready:
     fn_8035F18C(old2);
     return 0;
 }
-#pragma use_lmw_stmw reset
-#pragma global_optimizer reset
+#pragma pop
 
 void fn_80061188(void) {
     M2C_UNK fn_80062E30();
