@@ -7939,9 +7939,10 @@ s32 OSGetConsoleType(void) {
 static inline void ClearArenaRange(u32 size, u32 start) {
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
-    u32 flush;
-    if (size > 0x40000) flush = start + (size - 0x40000); else flush = start;
-    DCZeroRange((u8*)start, size);
+    u32 flush, len;
+    len = size;
+    if (len > 0x40000) flush = start + (len - 0x40000); else flush = start;
+    DCZeroRange((u8*)start, len);
     DCFlushRange((void*)flush, 0x40000);
 }
 void ClearArena(void){
@@ -7949,10 +7950,10 @@ extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
 u32 size, start;
-if(!(OSGetResetCode()>>31)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
+if(!(OSGetResetCode()>>31)){size=(u32)OSGetArenaHi();size-=(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){size=(u32)OSGetArenaHi();size-=(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
+if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetArenaHi();size-=(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
 size=(u32)__OSRebootParams[3]-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetArenaHi()>start){
@@ -7964,16 +7965,15 @@ void ClearMEM2Arena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
-u32 size,start;
-if(!(OSGetResetCode()>>31)){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
+u32 start;
+if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
 if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);return;}
-size=(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo();ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),size);
+if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
+ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo());
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetMEM2ArenaHi()>start){
-size=(u32)OSGetMEM2ArenaHi()-start;
-ClearMEM2ArenaRange(start,size);
+ClearMEM2ArenaRange(start,(u32)OSGetMEM2ArenaHi()-start);
 }
 }
 }
@@ -9654,21 +9654,17 @@ return 0;
 
 #pragma push
 #pragma global_optimizer on
-s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
+s32 fn_8034D510(u8 *base,s32 arg1,s32 *paths) {
  char *strcpy(char *,const char *);
  u32 strlen(const char *);
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  s32 *dst;
- s32 *paths;
  s32 n;
- u8 *base;
  u8 *top;
  s32 *entry;
  u32 j;
- base=(u8*)arg0;
- paths=arg2;
- memset(arg0,0,0x2000);
+ memset(base,0,0x2000);
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
  n=arg1;
@@ -12569,7 +12565,7 @@ s32 fn_80354340(s32 arg0) {
     s32 enabled, previous, effective;
     s32 state;
     void *thread=(void*)arg0;
-    void *next, *prev, *queue, *owner, *mutex, *head, *tail;
+    void *next, *prev, *queue, *owner, *mutex, *head, *tail, *empty;
     enabled=OSDisableInterrupts();
     previous=M2C_FIELD(thread,s32*,0x2CC);
     M2C_FIELD(thread,s32*,0x2CC)=previous+1;
@@ -12592,12 +12588,12 @@ s32 fn_80354340(s32 arg0) {
             M2C_FIELD(thread,s32*,0x2D0)=32;
             queue=M2C_FIELD(thread,void**,0x2DC);
             tail=M2C_FIELD(queue,void**,4);
+            empty=0;
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
-            next=thread;
-            M2C_FIELD(next,void**,0x2E4)=tail;
+            M2C_FIELD(thread,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(next,void**,0x2E0)=0;
+            M2C_FIELD(thread,void**,0x2E0)=empty;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -14485,9 +14481,8 @@ void fn_80357DC0(u32 arg0) {
  memset(base+(end-size),0,size);
  for(i=0;i<lbl_80570814;i++) {
  v=ids[-i];
- if(v>=offset) {
+ if(v<offset) continue;
  if(v>offset) ids[-i]=v-2; else ids[-i]=0;
- }
  }
  ItemRestSize_8057080C+=size;
  ItemNumTotal_80570810--;
