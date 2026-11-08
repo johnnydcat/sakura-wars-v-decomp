@@ -36,8 +36,12 @@ static inline u8 SoundAlpha(void *snd) {
 }
 static inline f32 SoundFadeOffset(void *snd) {
  if (M2C_FIELD(snd, f32 *, 0x84) == 0.0f) return 0.0f;
- if (M2C_FIELD(snd, s32 *, 0x88) >= M2C_FIELD(snd, s32 *, 0x8C)) return 0.0f;
- return M2C_FIELD(snd, f32 *, 0x84) * (f32)(M2C_FIELD(snd, s32 *, 0x8C) - M2C_FIELD(snd, s32 *, 0x88)) / (f32)M2C_FIELD(snd, s32 *, 0x8C);
+ {
+  s32 cur = M2C_FIELD(snd, s32 *, 0x88);
+  s32 end = M2C_FIELD(snd, s32 *, 0x8C);
+  if (cur >= end) return 0.0f;
+  return M2C_FIELD(snd, f32 *, 0x84) * (f32)(end - cur) / (f32)end;
+ }
 }
 extern s8 lbl_80570188;
 static inline u32 ReadSeq24(u8 **p) {
@@ -2705,8 +2709,8 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     u8 buf[0x14];
     s32 i;
     s32 empty;
-    s32 level;
     s32 *p;
+    s32 level;
     s32 start;
     s32 stop;
     s32 active;
@@ -3203,6 +3207,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma opt_strength_reduction reset
 
 #pragma cplusplus on
+#pragma opt_lifetimes off
 extern "C" s32 fn_8029F7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 fn_802A7B20(void);
     M2C_UNK fn_803519D0(s32);
@@ -3215,7 +3220,7 @@ extern "C" s32 fn_8029F7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     void *part;
-    s32 i, offset, count, irq;
+    s32 i, offset, irq, count;
     u32 tmp;
     void *p, *walk, *channel;
 
@@ -3292,7 +3297,8 @@ extern "C" s32 fn_8029F7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80351AB0(fn_802A7B20() + 0x354);
     return 0;
 }
-#pragma cplusplus off
+#pragma opt_lifetimes reset
+#pragma cplusplus reset
 
 void fn_8029FA60(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_802A1420(s32, s32, s32);
