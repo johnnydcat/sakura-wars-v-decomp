@@ -830,14 +830,6 @@ typedef struct Vec12 {
     f32 z;
 } Vec12;
 extern Vec12 lbl_803ED664;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SetStateC8A48(void *dst, Vec12 *src) {
-    M2C_FIELD(dst, Vec12 *, 0x34) = *src;
-    M2C_FIELD(dst, s32 *, 0x4C) = 0;
-}
-#pragma pop
 typedef struct { u8 pad0[0x44]; f32 timer; u32 unk48; u32 state; u8 pad50[0x6C]; f32 duration, elapsed; } StateDAAB4;
 extern void *lbl_8056FEDC;
 extern f32 lbl_805720B0, lbl_805720B4, lbl_805720C0, lbl_805720C4;
@@ -19878,8 +19870,7 @@ extern "C" void fn_800CA540(void *arg0) {
 #pragma dont_inline on
 s32 fn_8000C308(void);
 extern s32 lbl_803ECB90[3];
-typedef struct { u8 pad[0x30]; Vec12 states[4]; } StateTableC8A48;
-StateTableC8A48 *tbl=(StateTableC8A48 *)lbl_803ECB90;
+Vec12 *table=(Vec12 *)lbl_803ECB90;
 switch(M2C_FIELD(arg0,s32 *,0x4C)) {
 case 0:
 fn_800C9F20(M2C_FIELD(arg0,void **,0x5C),4,-1);
@@ -19888,17 +19879,17 @@ break;
 case 1:
 switch(fn_800C9FA4(M2C_FIELD(arg0,void **,0x5C))) {
 case 1:
-M2C_FIELD(arg0,Vec12 *,0x34)=tbl->states[0];
+M2C_FIELD(arg0,Vec12 *,0x34)=table[4];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 3:
-M2C_FIELD(arg0,Vec12 *,0x34)=tbl->states[1];
+M2C_FIELD(arg0,Vec12 *,0x34)=table[5];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 2:
-M2C_FIELD(arg0,Vec12 *,0x34)=tbl->states[2];
+M2C_FIELD(arg0,Vec12 *,0x34)=table[6];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 default:
 if(fn_8000C308()) {
-M2C_FIELD(arg0,Vec12 *,0x34)=tbl->states[3];
+M2C_FIELD(arg0,Vec12 *,0x34)=table[7];
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 } break;
@@ -32178,6 +32169,7 @@ extern const u8 lbl_803BB628[];
 extern char *lbl_803F7308[];
 extern void *lbl_8056FC10;
 u8 *tbl;
+struct Str *str;
 struct Str *p;
 s32 ko;
 s32 offset;
@@ -32187,10 +32179,11 @@ e=&lbl_803BB5B8[arg0];
 n=(e->count+8)/9;
 fn_8000ECA8(lbl_803BB628+0x18,lbl_803F7308[arg0]);
 tbl=e->tbl;
-for(i=0;i<n;i++) {
+i=0;
+while(i<n) {
 fn_8000ECA8(lbl_803BB628+0x31,i+1);
 for(j=0;j<3;j++) {
-struct Str *str=NULL;
+str=NULL;
 offset=i*0x7E + j*0x2A;
 for(k=0,ko=0;k<3;k++,ko+=0xE) {
 if(fn_800785A0(*(s16*)&tbl[ko+offset])!=0) fn_803AC8AC(&str,lbl_803BB628+0x42,*(s16*)&tbl[ko+offset]);
@@ -32200,6 +32193,7 @@ fn_8000ECA8(lbl_803BB628+0x51,str?(void*)((u8*)str+0xC):lbl_8056FC10);
 p=str;
 if(p && --p->ref==0) fn_8037D0E8(p,0);
 }
+i++;
 }
 fn_8000ECA8(lbl_803BB628+0x54);
 }
