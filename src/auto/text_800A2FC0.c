@@ -63,6 +63,15 @@ static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
     if (pos < size) value |= p[3];
     return value;
 }
+static inline void WriteBoundedWord(u8 *base, u32 size, const u32 *pos, u32 value) {
+    if (pos[0] + 3 < size) *(base + pos[0] + 3) = value;
+    value >>= 8;
+    if (pos[0] + 2 < size) *(base + pos[0] + 2) = value;
+    value >>= 8;
+    if (pos[0] + 1 < size) *(base + pos[0] + 1) = value;
+    value >>= 8;
+    if (pos[0] < size) base[pos[0]] = value;
+}
 #pragma pop
 #pragma push
 #pragma dont_inline off
