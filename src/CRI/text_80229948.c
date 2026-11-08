@@ -1086,6 +1086,10 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
 } SavedState;
+
+static inline void copySavedInfo(SavedInfo *dst, SavedInfo *src) {
+    *dst = *src;
+}
 SavedState lbl_80489F58;
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -15635,7 +15639,7 @@ void fn_8024909C(void) {
         cfg = (CfgX *) ((u8 *) base + 0x10);
         old = cfg->x18;
         base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), base[4]);
+        fn_803546C0((s32) (base + 0xE6), cfg->x0);
         i = 0;
         do {
             fn_803540A0(base + 0xE6);
@@ -15918,7 +15922,6 @@ void fn_80249794(s32 *arg0) {
  extern u8 lbl_803CE8D8[];
  extern CriInitOptions49794 lbl_803CE8D4;
  CriInitOptions49794 options=lbl_803CE8D4;
-
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
  fn_8023E840((s32)fn_8024978C,0);
@@ -35588,8 +35591,8 @@ SavedInfo *src;
 if(fn_80279D34()) return fn_80272BE8(0,0xFF000F15);
 src = &state->info;
 *(SavedInfo *)((u8 *)arg0+0x2780)=*src;
-memcpy((u8 *)arg0+0x27A4,state->unk28,8);
-memcpy((u8 *)arg0+0x27AC,state->unk30,0x40);
+memcpy((u8 *)arg0+0x27A4,(u8 *)src+0x28,8);
+memcpy((u8 *)arg0+0x27AC,(u8 *)src+0x30,0x40);
 return 0;
 }
 #pragma global_optimizer reset
@@ -42092,22 +42095,21 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
  return result;
 }
 
-#pragma opt_common_subs off
+#pragma opt_strength_reduction off
 void fn_8028678C(s32 arg0) {
 extern volatile s32 lbl_8048A028[];
 extern const s8 lbl_803D2208[];
 volatile s32 *s=lbl_8048A028;
-volatile u64 *t;
 s32 sp8;
 if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
 s[0]++;
 if(s[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
-if(arg0==-1){ t=(volatile u64 *)(s+2); *t=1; }
-else { t=(volatile u64 *)(s+2); *t=(u64)(*(u32 *)0x800000F8>>2); }
+if(arg0==-1){ *(volatile u64 *)(s+2)=1; }
+else { *(volatile u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
 }
 }
-#pragma opt_common_subs reset
+#pragma opt_strength_reduction reset
 extern volatile s32 lbl_8048A028[];
 extern s32 lbl_8048A02C;
 
