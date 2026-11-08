@@ -29813,6 +29813,7 @@ typedef struct {
     u32 lo : 4;
 } Bits;
 #pragma cplusplus on
+#pragma opt_lifetimes off
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
@@ -29834,6 +29835,7 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     }
     return var_r3;
 }
+#pragma opt_lifetimes reset
 #pragma cplusplus reset
 
 
