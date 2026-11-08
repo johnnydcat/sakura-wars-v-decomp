@@ -2356,7 +2356,7 @@ void fn_802DD014(u8 *arg0, u8 *arg1) {
 }
 
 #pragma push
-#pragma opt_propagation on
+#pragma opt_lifetimes off
 void fn_802DD07C(u8 *arg0,u8 *arg1) {
     M2C_UNK memset(void *,s32,s32);
     HidSendResult fn_802EEC9C(u8,s32,u8,s32,s32,s32);
@@ -2377,9 +2377,8 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
             (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,&event);
         } else *(u16 *)(arg0+0x10)=2;
     } else {
-        u8 *ev=(u8 *)&event;
         arg0[0x1A]=1;
-        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,ev);
+        (*(void (**)(s32,void *))(lbl_804D8CA8+0x224))(2,&event);
     }
     arg0[0x19]=0;
 }
@@ -13369,10 +13368,6 @@ default: if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2
 }
 #pragma push
 #pragma dont_inline off
-static inline void BteSetStatePair9C14(u8 *p, u8 state, u8 flag) {
-    M2C_FIELD(p, u8 *, 0x6C) = state;
-    M2C_FIELD(p, u8 *, 0x71) = flag;
-}
 void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], lbl_8041F364[], lbl_8041F238[];
     void fn_802FB9D4(void *, s32, s32);
@@ -13381,7 +13376,7 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     if (lbl_804DC788[0x414] >= 4U) fn_802D87A0((void *)0x90003, lbl_8041F364, arg1);
     switch (arg1) {
     case 14:
-        M2C_FIELD(arg0, volatile u8 *, 0x6C) = 0;
+        M2C_FIELD(arg0, u8 *, 0x6C) = 0;
         fn_802F7F64(arg0);
         break;
     case 0:
@@ -13392,8 +13387,7 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
             fn_802FB9D4((void *)arg0, 0, 1);
         } else {
             fn_802FB924((void *)arg0, 0);
-            M2C_FIELD(arg0, volatile u8 *, 0x6C) = 5;
-            M2C_FIELD(arg0, volatile u8 *, 0x71) = 1;
+            BteSetStatePair9C14((u8 *)arg0, 5, 1);
         }
         break;
     default:
