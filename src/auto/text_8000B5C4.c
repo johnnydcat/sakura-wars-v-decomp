@@ -15428,6 +15428,7 @@ fn_80363074(ctx);
 break;
 }
 }
+#pragma pop
 #pragma opt_propagation reset
 #pragma push
 #pragma cplusplus on
@@ -25030,8 +25031,10 @@ void fn_80041B9C(void *arg0) {
     u16 count;
     void *obj;
 
-    SetVec4_80031B38(&a, SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 0), SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 1), SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 2), lbl_805712D8);
-    SetVec4_80031B38(&b, SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 3), SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 4), SwapF32p_8004747C(M2C_FIELD(arg0, f32 **, 0x2C) + 5), lbl_805712D8);
+    SetVec3(&a, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)));
+    a.w=lbl_805712D8;
+    SetVec3(&b, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14)));
+    b.w=lbl_805712D8;
     obj = M2C_FIELD(arg0, void **, 0x28);
     count = M2C_FIELD(obj, u16 *, 0x54);
     if (count <= 1) {
@@ -29969,13 +29972,12 @@ void fn_8004CAB8(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x4C) = fn_80022DB8(arg0, count);
     sum = lbl_80571470; ok = 1;
     raw = M2C_FIELD(p, u32 *, 0);
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < (((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)); i++) {
         obj = M2C_FIELD(((void **) M2C_FIELD(p, void **, 4))[i], void **, 4);
         u0 = M2C_FIELD(obj, u32 *, 0x14);
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
         a = M2C_FIELD(obj, u8 **, 0x8);
-        if (!((a >= (u8 *)0x80760720 && a <= (u8 *)0x817E3840) || (a >= (u8 *)0x90000800 && a <= (u8 *)0x93E00800))) {
+        if ((a < (u8 *)0x80760720 || a > (u8 *)0x817E3840) && (a < (u8 *)0x90000800 || a > (u8 *)0x93E00800)) {
             v0 = M2C_FIELD(obj, f32 *, 0x8);
             u0 = __lwbrx(&v0, 0);
             sum += *(f32 *) &u0;
