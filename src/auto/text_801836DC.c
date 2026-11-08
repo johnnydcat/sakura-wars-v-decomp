@@ -20719,9 +20719,9 @@ static inline s32 StageEntryIndex_801AD3F0(u32 key) {
     return -1;
 }
 static inline s32 StageEntryIndexP_801AD3F0(u32 *keyp) {
+    u32 key = *keyp;
     u32 n = StageEntryCount_801AD3F0();
     u32 *list = StageEntryList_801AD3F0();
-    u32 key = *keyp;
     s32 i;
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
     return -1;
