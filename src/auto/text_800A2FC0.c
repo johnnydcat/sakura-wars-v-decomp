@@ -698,6 +698,7 @@ struct DelObj10 {
     u8 pad[0x10];
     virtual ~DelObj10();
 };
+extern "C" static inline void DeleteObj10_800AC0A4(void *p) { delete (DelObj10 *)p; }
 struct VObj4_800EEAD8 {
     u8 pad[4];
     virtual void v00();
@@ -13971,17 +13972,15 @@ void *fn_800BE374(void *arg0, u32 arg1, s32 arg2) {
 }
 
 void *fn_800BE474(void *arg0, u32 arg1) {
-    u32 off;
     u32 x;
-    u32 *p;
+    u32 off;
 
     x = M2C_FIELD(arg0, u32 *, 0x10);
     if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return NULL;
     }
     x = M2C_FIELD(arg0, u32 *, 0x14);
-    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
-    off = __rlwimi(__rlwimi(__rlwimi(p[arg1] << 24, p[arg1], 8, 8, 15), p[arg1], 24, 16, 23), p[arg1], 8, 24, 31);
+    off = KeepSwapB474(((u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))))[arg1]);
     if (off != 0) {
         return (u8 *) arg0 + off;
     }
