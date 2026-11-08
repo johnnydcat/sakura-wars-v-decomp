@@ -1105,6 +1105,7 @@ extern s32 lbl_80570694;
 extern u32 lbl_80570698, lbl_8057069C;
 volatile u32 __IPCRegs[8] : 0xCD000000;
 volatile u32 __SIRegsTC[0x1940] : 0xCD000000;
+volatile u32 __SIRegs[64] : 0xCD006400;
 extern u8 Scb_804EE300[84];
 typedef struct AlarmEntry {
     u8 pad0[8];
@@ -16125,32 +16126,31 @@ s32 fn_80359B40(s32 chan, void *output, s32 outputBytes, void *input, s32 inputB
     u32 status;
 u32 i, count;
 SIControlRegister rReg;
-volatile u32 *regs;
     enabled = OSDisableInterrupts();
     if (Si_80435820[0] != -1) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    regs = (volatile u32 *)0xCD006400;
-    status = regs[14];
+    status = __SIRegsTC[0x190E];
 status &= 0x0F000000 >> (chan * 8);
-regs[14] = status;
+__SIRegsTC[0x190E] = status;
     Si_80435820[0] = chan;
     Si_80435820[4] = (s32)callback;
     Si_80435820[2] = inputBytes;
     Si_80435820[3] = (s32)input;
-    for(i=0, count = ((u32)outputBytes + 3) / 4;i<count;i++) {
-        regs[32+i] = ((u32 *)output)[i];
+count = ((u32)outputBytes + 3) / 4;
+    for(i=0;i<count;i++) {
+        __SIRegsTC[0x1920+i] = ((u32 *)output)[i];
     }
     
-    rReg.word = regs[13];
+    rReg.word = __SIRegsTC[0x190D];
     rReg.bits.tcint = 1;
     rReg.bits.tcintmsk = callback != NULL;
     rReg.bits.outlength = outputBytes == 128 ? 0 : outputBytes;
     rReg.bits.inlength = inputBytes == 128 ? 0 : inputBytes;
     rReg.bits.channel = chan;
     rReg.bits.start = 1;
-    regs[13] = rReg.word;
+    __SIRegsTC[0x190D] = rReg.word;
     OSRestoreInterrupts(enabled);
     return 1;
 }
