@@ -184,7 +184,7 @@ struct VObj80326 {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual s32 s11(u32);
+    virtual u8 s11(u32);
     virtual void s12(u32, s32);
     virtual void *s13(s32, s32);
     virtual void *s14(s32, s32);
@@ -611,7 +611,7 @@ void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
 extern u8 lbl_80423E68[];
-void *end[1];
+void *end;
 s32 offset;
 u8 *entries;
 s32 i;
@@ -634,8 +634,8 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-end[0]=(u8*)arg0+0x10;
-fn_803311B0((void*)((u8*)arg0+0xC),(void*)&end,(void*)insert);
+*&end=(u8*)arg0+0x10;
+fn_803311B0((u8*)arg0+0xC,&end,insert);
 }
 }
 }
@@ -736,12 +736,13 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
 
 #pragma inline_depth(3)
 #pragma cplusplus on
-extern "C" void fn_803263C0(void *arg0,s32 value) {
+extern "C" void fn_803263C0(void *arg0,s32 arg1) {
  Type80326 *wanted=lbl_804E73D0;
  u8 *obj=(u8*)arg0;
- 
  u8 *end1,*end2,*end3;
- SetTree80326(obj,value,wanted);
+ s32 value;
+ SetTree80326(obj,arg1,wanted);
+ value=arg1;
  end1=obj+0x14;
  for(ListIter8032 a(M2C_FIELD(obj,void**,0x14));a!=ListIter8032(end1);a++) {
  obj=(u8*)a.node-4;
@@ -819,7 +820,6 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 #pragma push
 #pragma dont_inline on
 s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
-#pragma opt_common_subs off
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
  Resource80326 res;
@@ -852,9 +852,9 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  case 'grp1':
  if(!group){
  group=1;p=(void*)fn_803427D0(lbl_804E73B8[0],12);
- if(p){if(p){ void *sentinel=(u8*)p+4;
+ if(p){if(p){
  M2C_FIELD(p,void**,4)=0;M2C_FIELD(p,void**,8)=0;M2C_FIELD(p,u32*,0)=0;
- M2C_FIELD(p,void**,4)=sentinel;M2C_FIELD(p,void**,8)=sentinel;
+ M2C_FIELD(p,void**,4)=(u8*)p+4;M2C_FIELD(p,void**,8)=(u8*)p+4;
  }}else p=0;
  M2C_FIELD(arg0,void**,0x14)=p;
  }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
@@ -866,7 +866,6 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  case 'grs1':depth++;break;
  case 'gre1':depth--;break;
  }}
-#pragma opt_common_subs reset
  return 1;
 }
 #pragma pop
@@ -1059,19 +1058,14 @@ static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)fn_
 static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p) p=fn_8032CCD0(p,arg1,&r); return p; }
 static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p) p=fn_80324FA0(p,arg1,&r); return p; }
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
-
-if(tag==0x70616E31)goto case0;
-if(tag==0x70696331)goto case1;
-if(tag==0x74787431)goto case2;
-if(tag==0x776E6431)goto case3;
-if(tag==0x626E6431)goto case4;
-goto none;
-case0: {  void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0;}
-case1: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.a=a;copy.b=b;copy.c=c;copy.d=d; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
-case2: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.a=a;copy.b=b;copy.c=c;copy.d=d; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
-case3: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.a=a;copy.b=b;copy.c=c;copy.d=d; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
-case4: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.a=a;copy.b=b;copy.c=c;copy.d=d; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
-none: return 0;
+switch(tag) {
+case 0x70616E31: {  void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0;}
+case 0x70696331: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
+case 0x74787431: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
+case 0x776E6431: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
+case 0x626E6431: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
+}
+return 0;
 #pragma cplusplus reset
 }
 
@@ -1082,6 +1076,10 @@ none: return 0;
 #pragma global_optimizer reset
 #pragma cplusplus on
 #pragma fp_contract off
+#pragma cplusplus on
+#pragma fp_contract off
+#pragma push
+#pragma opt_propagation off
 extern "C" void fn_80327060(f32 *out, const Transform32 *in) {
 f32 fn_8032F250(f32);
 f32 fn_8032F1D0(f32);
@@ -1095,8 +1093,9 @@ c=fn_8032F250(lbl_803D8448[5]*angle);
 angle=in->angle;
 s=fn_8032F1D0(lbl_803D8448[5]*angle);
 {
-f32 nx,x,oy,ny,z,d,e,a,b;
-f32 sx=in->sx, sy=in->sy;
+f32 nx,x,oy,ny,z,d,e,a,b,sy;
+f32 sx=in->sx;
+sy=in->sy;
 z=lbl_803D8448[6];
 d=s*sx; a=c*sx; b=sy*-s; e=c*sy;
 oy=origin.y; x=in->x+origin.x;
@@ -1107,6 +1106,8 @@ out[3]=b*ny+(x+a*nx);out[7]=e*ny+(in->y+oy+d*nx);
 out[8]=z;out[9]=z;out[10]=lbl_803D8448[7];out[11]=z;
 }
 }
+#pragma pop
+#pragma cplusplus off
 #pragma cplusplus reset
 extern "C" void fn_80315BA0(s32,f32 *,s8);
 extern "C" void fn_80327180(s32 arg0, const f32 *in) {
@@ -1701,6 +1702,8 @@ void fn_80328FA0(void *arg0, u8 arg1, const s32 *arg2) {
     fn_80315140(dst, 0);
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
     u32 v;
     u8 *p;
@@ -1712,8 +1715,7 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
             if (arg1 <= 3) {
                 if (((M2C_FIELD(arg0, u32 *, 0x50) >> 7) & 1) >= 1) {
                     v = M2C_FIELD(arg0, u32 *, 0x4C);
-                    p = (u8 *)M2C_FIELD(arg0, u32 *, 0x58);
-                    p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (u32)(p + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
+                    p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
                     c = arg2 < 0 ? 0 : arg2;
                     b = (s16)c > 0xFF ? 0xFF : c;
                     switch (arg1 & 3) {
@@ -1745,6 +1747,7 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
         }
     }
 }
+#pragma pop
 
 #pragma global_optimizer on
 #pragma opt_common_subs on
@@ -2103,10 +2106,11 @@ extern "C" void fn_80329FE0(s32 arg0, Handler *arg1) {
 }
 #pragma cplusplus off
 
+#pragma opt_lifetimes off
 void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg1) {
     M2C_UNK fn_80331160(void *, void **);
     struct It { void *p; } it, end, pos;
-    void *cur;
+    register void *cur;
 
     end.p = &arg0->head;
     it.p = arg0->head;
@@ -2116,10 +2120,12 @@ void fn_8032A000(struct { u8 pad[0x18]; u32 size; void *head; } *arg0, void *arg
         if (arg1 == NULL || M2C_FIELD(cur, void **, 8) == arg1) {
             pos.p = cur;
             fn_80331160(&arg0->size, &pos.p);
-            M2C_FIELD(cur, u16 *, 0xC) = M2C_FIELD(cur, u32 *, 8) = 0;
+            M2C_FIELD(cur, void **, 8) = NULL;
+            M2C_FIELD(cur, u16 *, 0xC) = 0;
         }
     }
 }
+#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 extern "C" void fn_8032A080(Handler *arg0) {
@@ -2224,9 +2230,7 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma cplusplus on
-#pragma push
-#pragma opt_loop_invariants off
+#pragma opt_strength_reduction off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
     void *it;
@@ -2237,8 +2241,8 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
-        end = (char *) arg0 + 0x14;
         it = M2C_FIELD(arg0, void **, 0x14);
+        end = (char *) arg0 + 0x14;
         while (it != end) {
             current = it;
             it = M2C_FIELD(it, void **, 0);
@@ -2262,8 +2266,7 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma pop
-#pragma cplusplus reset
+#pragma opt_strength_reduction reset
 
 #pragma cplusplus off
 void fn_8032A530(u8 *arg0, u8 *arg1) {
@@ -2309,10 +2312,7 @@ void fn_8032A660(void) {
 
 #pragma cplusplus on
 extern "C" s32 fn_8032A670(VObj80326 *arg0, u32 arg1) {
-    if (arg1 == 0x10) {
-        return M2C_FIELD(arg0, u8 *, 0xCD);
-    }
-    return arg0->s11(arg1);
+    return arg1 == 0x10 ? M2C_FIELD(arg0, u8 *, 0xCD) : arg0->s11(arg1);
 }
 #pragma cplusplus reset
 
@@ -2322,11 +2322,14 @@ void fn_8032A690(void) {
 
 #pragma cplusplus on
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
-    if (arg1 == 0x10) {
+    switch (arg1) {
+    case 0x10:
         M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
-        return;
+        break;
+    default:
+        arg0->s12(arg1, arg2);
+        break;
     }
-    arg0->s12(arg1, arg2);
 }
 #pragma cplusplus reset
 
