@@ -27767,18 +27767,16 @@ void fn_80047B8C(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
-#pragma push
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_80047B9C(void *arg0) {
 f32 fn_80022DB8(void *,u32);
-extern const f32 lbl_805713D8;
 u32 raw;
 f32 t;
 raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC);
 t=fn_80022DB8(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
-SetScaledBiasVec80047B9C(arg0,M2C_FIELD(arg0,f32 **,0x2C),t,lbl_805713D8);
+SetScaledVec80047B9C(arg0,M2C_FIELD(arg0,f32 **,0x2C),t);
 }
-#pragma pop
+#pragma opt_propagation reset
 void fn_80047C50(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
@@ -29667,6 +29665,8 @@ void fn_8004C2F0(void *arg0) {
 }
 #pragma dont_inline off
 
+#pragma push
+#pragma opt_common_subs off
 void fn_8004C330(void *arg0) {
     u32 raw;
     u32 flags;
@@ -29694,6 +29694,7 @@ void fn_8004C330(void *arg0) {
         i += 1;
     }
 }
+#pragma pop
 
 void fn_8004C408(void *arg0) {
     extern const f32 lbl_80571460;
@@ -29802,9 +29803,10 @@ void fn_8004C7F0(void *arg0) {
     }
 }
 
-void fn_8004C830(void *arg0, f32 farg0) {
-    u32 flags;
+#pragma cplusplus on
+extern "C" void fn_8004C830(void *arg0, f32 farg0) {
     u32 raw;
+    u32 flags;
     u32 off;
     u32 count;
     u32 i;
@@ -29826,12 +29828,12 @@ void fn_8004C830(void *arg0, f32 farg0) {
         val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
         val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
         obj = M2C_FIELD(arg0, void **, 0x30);
-        fn = ((void (**)(void *, u32, f32)) M2C_FIELD(obj, void ***, 4))[0xE];
-        fn(obj, ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), scaled);
+        ((VBase4Update *)obj)->v12( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), scaled);
         off += 4;
         i += 1;
     }
 }
+#pragma cplusplus reset
 
 M2C_UNK fn_8004C920(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
  void fn_80022978();
@@ -35416,10 +35418,11 @@ void fn_8005B3FC(void *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
         y = M2C_FIELD(arg3, f32 *, 4);
         z = M2C_FIELD(arg3, f32 *, 8);
         w = M2C_FIELD(arg3, f32 *, 12);
-        M2C_FIELD(arg1, f32 *, 12) = w;
-        M2C_FIELD(arg1, f32 *, 0) = x;
-        M2C_FIELD(arg1, f32 *, 4) = y;
-        M2C_FIELD(arg1, f32 *, 8) = z;
+        ((f32 *)arg1)[0] = x;
+        ((f32 *)arg1)[1] = y;
+        ((f32 *)arg1)[2] = z;
+        ((f32 *)arg1)[3] = w;
+        return;
     }
 }
 #pragma push
