@@ -639,6 +639,10 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
+static inline f32 ReadSwapF32_8004B81C(f32 *p) {
+    return SwapF32p_8004747C(p);
+}
+
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -38838,20 +38842,24 @@ void fn_80061D18(s32 arg0, s32 arg1, s32 arg2) {
     struct Quat { f32 x, y, z, w; };
     struct Quat sp18;
     struct Quat sp8;
-    f32 x = -M2C_FIELD(arg2, f32 *, 0x60);
-    f32 z = -M2C_FIELD(arg2, f32 *, 0x68);
-    f32 y = -M2C_FIELD(arg2, f32 *, 0x64);
+    f32 x, y, z, w;
+    x = -M2C_FIELD(arg2, f32 *, 0x60);
+    z = -M2C_FIELD(arg2, f32 *, 0x68);
+    y = -M2C_FIELD(arg2, f32 *, 0x64);
     M2C_FIELD(arg2, s32 *, 0x78) = arg1;
-    sp8.x = x; sp8.y = y; sp8.z = z;
-    sp8.w = M2C_FIELD(arg2, f32 *, 0x6C);
+    M2C_FIELD(&sp8, f32 *, 0) = x;
+    M2C_FIELD(&sp8, f32 *, 4) = y;
+    M2C_FIELD(&sp8, f32 *, 8) = z;
+    M2C_FIELD(&sp8, f32 *, 12) = M2C_FIELD(arg2, f32 *, 0x6C);
     sp18 = sp8;
-    x = sp18.x; y = sp18.y; z = sp18.z;
-    { f32 w = sp18.w;
+    x = M2C_FIELD(&sp18, f32 *, 0);
+    y = M2C_FIELD(&sp18, f32 *, 4);
+    z = M2C_FIELD(&sp18, f32 *, 8);
+    w = M2C_FIELD(&sp18, f32 *, 12);
     M2C_FIELD(arg2, f32 *, 0x60) = x;
     M2C_FIELD(arg2, f32 *, 0x64) = y;
     M2C_FIELD(arg2, f32 *, 0x68) = z;
     M2C_FIELD(arg2, f32 *, 0x6C) = w;
-    }
 }
 #pragma scheduling reset
 
