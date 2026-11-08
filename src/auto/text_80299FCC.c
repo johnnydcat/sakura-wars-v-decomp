@@ -151,8 +151,8 @@ static inline void ClearGroupList(GroupList *arg0) {
  GroupLink *link;
  CallbackGroup *group;
    CallbackNode *node;
-  link=&arg0->head;
   if(arg0->handle!=0) {
+  link=&arg0->head;
  while(arg0->count!=0) {
    group=link->next;
   if(group!=0) {
@@ -2117,10 +2117,11 @@ block_4:
 
 #pragma push
 #pragma global_optimizer on
-f32 fn_8029D000(void *arg0) {
+f32 fn_8029D000(void *arg) {
  extern const f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
  extern const u8 lbl_803D5610[];
+ const void *arg0 = arg;
  s32 phase;
  s8 value;
  f32 result;
@@ -2129,7 +2130,7 @@ f32 fn_8029D000(void *arg0) {
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
- else if(phase<0x60) { const u8 *entry=lbl_803D5610+phase; value=-entry[-0x40]; }
+ else if(phase<0x60) value=-(phase+lbl_803D5610)[-0x40];
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
  result*=M2C_FIELD(arg0,f32 *,0);
