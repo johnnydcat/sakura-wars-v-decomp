@@ -1,5 +1,16 @@
 /* Functions from 0x800988B0 to 0x80098DB0, found by decomp-toolkit. */
 #include "common.h"
+extern const f64 lbl_80571B48;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 IntToFloatB7C(s32 value) {
+    union { f64 d; u32 words[2]; } bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = (u32)value ^ 0x80000000;
+    return (f32)(bits.d - lbl_80571B48);
+}
+#pragma pop
 
 typedef struct {
     u8 pad[0x18];
@@ -145,8 +156,7 @@ extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1);
 #pragma global_optimizer off
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     M2C_UNK fn_800BC29C(void *, s32, s32);
-    Msg800988B0 *msg = arg1;
-    s32 v = msg->unk8;
+    s32 v = GetUnk8_988BE0(arg1);
     s32 w = arg0->unk1D0;
     fn_800BC29C(&arg0->sub, w, v);
     return 1;
