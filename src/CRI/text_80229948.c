@@ -14456,7 +14456,7 @@ void fn_80245DA8(void) {
 #pragma push
 #pragma global_optimizer on
 #pragma peephole on
-#pragma opt_propagation on
+#pragma opt_propagation off
 #pragma opt_strength_reduction on
 #pragma opt_common_subs on
 s32 fn_80245E70(s32 *arg0) {
