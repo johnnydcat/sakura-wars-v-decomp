@@ -6462,8 +6462,6 @@ void fn_800AECB8(void *arg0, u32 arg1) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
-#pragma push
-#pragma opt_strength_reduction off
 M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8000FC28();
     M2C_UNK fn_8000FB90(s32);
