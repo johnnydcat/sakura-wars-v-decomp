@@ -12917,6 +12917,7 @@ void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
 }
 
 typedef union { f64 d; u32 words[2]; } IntFloatA0F2C;
+extern const f64 lbl_80575C08;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
