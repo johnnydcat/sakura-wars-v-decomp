@@ -830,6 +830,14 @@ typedef struct Vec12 {
     f32 z;
 } Vec12;
 extern Vec12 lbl_803ED664;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void SetStateC8A48(void *dst, Vec12 *src) {
+    M2C_FIELD(dst, Vec12 *, 0x34) = *src;
+    M2C_FIELD(dst, s32 *, 0x4C) = 0;
+}
+#pragma pop
 typedef struct { u8 pad0[0x44]; f32 timer; u32 unk48; u32 state; u8 pad50[0x6C]; f32 duration, elapsed; } StateDAAB4;
 extern void *lbl_8056FEDC;
 extern f32 lbl_805720B0, lbl_805720B4, lbl_805720C0, lbl_805720C4;
@@ -7150,6 +7158,9 @@ static inline u32 B0058SwapOffset(u32 value) {
  return (value>>24)|(result&0xffffff00);
 }
 #pragma pop
+#pragma push
+#pragma use_lmw_stmw on
+#pragma opt_common_subs off
 s32 fn_800B0058(void *arg0,s32 *arg1) {
 s32 fn_800BE65C(s32*);
 s32 fn_8000D7B8(s32);
@@ -7181,8 +7192,8 @@ a=p[1]; b=p[2];
 size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
-offset=((b>>8)&0xff00)|(offset&0xffff00ff);
-offset=(b>>24)|(offset&0xffffff00);
+offset=(offset&0xffff00ff)|((b>>8)&0xff00);
+offset=(offset&0xffffff00)|(b>>24);
 p=(s32*)((u8*)p+offset);
 end=size+(u32)p;
 while(p && (u32)p<end) {
@@ -7200,6 +7211,7 @@ p=fn_800BE5A4(p);
 return 1;
 fail: return 0;
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
@@ -7262,8 +7274,7 @@ s32 *fn_800BE5A4(s32 *);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 count, ptr, size, offset;
 s32 data;
-u32 hi,lo,off,end;
-register u32 b;
+u32 b,hi,lo,off,end,a;
 s32 *p;
 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x54)=count;
@@ -7284,14 +7295,13 @@ data=(s32)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x60),data,M2C_FIELD(arg0,s32 *,0x54)*4);
 size=M2C_FIELD(arg0,s32 *,0x54)*4;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x64),data+size,size);
-b=arg1[2];
-hi=((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00);
-lo=((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000);
-size=b<<24;
-size=((b<<8)&0xff0000)|((u32)size&0xff00ffff);
-size=((u32)size&0xffff00ff)|((b>>8)&0xff00);
-size=((u32)size&0xffffff00)|(b>>24);
-p=(s32*)((u8*)arg1+ (u32)size);
+a=arg1[1]; b=arg1[2];
+hi=(a>>24)|((a>>8)&0xff00); lo=(a<<24)|((a<<8)&0xff0000);
+off=b<<24;
+off=((b<<8)&0xff0000)|(off&0xff00ffff);
+off=(off&0xffff00ff)|((b>>8)&0xff00);
+off=(off&0xffffff00)|(b>>24);
+p=(s32*)((u8*)arg1+off);
 size=hi|lo;
 end=size+(u32)p;
 offset=0;
@@ -14980,14 +14990,14 @@ if(alpha<0) alpha=0;
 M2C_FIELD(arg0,s32*,0x7C)=alpha;
 }
 M2C_FIELD(arg0,u32*,0x74)=value;
-} else {
+return;
+}
 end=fade+M2C_FIELD(arg0,f32*,0x84);
 if(time<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,s32*,0x7C)=255; return; }
 duration=M2C_FIELD(arg0,f32*,0x88);
 end=duration+end;
 if(time<end) { M2C_FIELD(arg0,s32*,0x78)=0; M2C_FIELD(arg0,u32*,0x7C)=fn_802158B4(lbl_80571F2C*((end-time)/duration)); return; }
 fn_800BF56C(arg0);
-}
 }
 }
 
@@ -19868,9 +19878,8 @@ extern "C" void fn_800CA540(void *arg0) {
 #pragma dont_inline on
 s32 fn_8000C308(void);
 extern s32 lbl_803ECB90[3];
-u8 *table=(u8 *)lbl_803ECB90;
-s32 first;
-s32 *src;
+typedef struct { u8 pad[0x30]; Vec12 states[4]; } StateTableC8A48;
+StateTableC8A48 *tbl=(StateTableC8A48 *)lbl_803ECB90;
 switch(M2C_FIELD(arg0,s32 *,0x4C)) {
 case 0:
 fn_800C9F20(M2C_FIELD(arg0,void **,0x5C),4,-1);
@@ -19879,33 +19888,17 @@ break;
 case 1:
 switch(fn_800C9FA4(M2C_FIELD(arg0,void **,0x5C))) {
 case 1:
-first=M2C_FIELD(table,s32 *,0x30);
-src=(s32 *)(table+0x30);
-M2C_FIELD(arg0,s32 *,0x38)=src[1];
-M2C_FIELD(arg0,s32 *,0x34)=first;
-M2C_FIELD(arg0,s32 *,0x3C)=src[2];
+M2C_FIELD(arg0,Vec12 *,0x34)=tbl->states[0];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 3:
-first=M2C_FIELD(table,s32 *,0x3C);
-src=(s32 *)(table+0x3C);
-M2C_FIELD(arg0,s32 *,0x38)=src[1];
-M2C_FIELD(arg0,s32 *,0x34)=first;
-M2C_FIELD(arg0,s32 *,0x3C)=src[2];
+M2C_FIELD(arg0,Vec12 *,0x34)=tbl->states[1];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 2:
-first=M2C_FIELD(table,s32 *,0x48);
-src=(s32 *)(table+0x48);
-M2C_FIELD(arg0,s32 *,0x38)=src[1];
-M2C_FIELD(arg0,s32 *,0x34)=first;
-M2C_FIELD(arg0,s32 *,0x3C)=src[2];
+M2C_FIELD(arg0,Vec12 *,0x34)=tbl->states[2];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 default:
 if(fn_8000C308()) {
-first=M2C_FIELD(table,s32 *,0x54);
-src=(s32 *)(table+0x54);
-M2C_FIELD(arg0,s32 *,0x38)=src[1];
-M2C_FIELD(arg0,s32 *,0x34)=first;
-M2C_FIELD(arg0,s32 *,0x3C)=src[2];
+M2C_FIELD(arg0,Vec12 *,0x34)=tbl->states[3];
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 } break;
@@ -32175,47 +32168,40 @@ break;
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 void fn_800E5C68(s32 arg0) {
-    struct Str { u8 pad[8]; s32 ref; };
-    void fn_8000ECA8(const void *, ...);
-    s32 fn_800785A0(s32);
-    void fn_8037D0E8(void *, s32);
-    M2C_UNK fn_803AC8AC(void *, ...);
-    extern const ItemTable803BB5B8 lbl_803BB5B8[];
-    extern const u8 lbl_803BB628[];
-    extern char *lbl_803F7308[];
-    extern void *lbl_8056FC10;
-    u8 *tbl;
-    struct Str *str;
-    struct Str *p;
-    s32 ko;
-    s32 offset;
-    const ItemTable803BB5B8 *e;
-    s32 n, i, j, k;
-
-    e = &lbl_803BB5B8[arg0];
-    n = (e->count + 8) / 9;
-    fn_8000ECA8(lbl_803BB628 + 0x18, lbl_803F7308[arg0]);
-    tbl = e->tbl;
-    for (i = 0; i < n; i++) {
-        fn_8000ECA8(lbl_803BB628 + 0x31, i + 1);
-        for (j = 0; j < 3; j++) {
-            str = NULL;
-            offset = i * 0x7E + j * 0x2A;
-            for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
-                if (fn_800785A0(*(s16 *)&tbl[ko + offset]) != 0) {
-                    fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&tbl[ko + offset]);
-                } else {
-                    fn_803AC8AC(&str, lbl_803BB628 + 0x49);
-                }
-            }
-            fn_8000ECA8(lbl_803BB628 + 0x51, str ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
-            p = str;
-            if (p && --p->ref == 0) {
-                fn_8037D0E8(p, 0);
-            }
-        }
-    }
-    fn_8000ECA8(lbl_803BB628 + 0x54);
+struct Str { u8 pad[8]; s32 ref; };
+void fn_8000ECA8(const void *, ...);
+s32 fn_800785A0(s32);
+void fn_8037D0E8(void *, s32);
+M2C_UNK fn_803AC8AC(void *, ...);
+extern const ItemTable803BB5B8 lbl_803BB5B8[];
+extern const u8 lbl_803BB628[];
+extern char *lbl_803F7308[];
+extern void *lbl_8056FC10;
+u8 *tbl;
+struct Str *p;
+s32 ko;
+s32 offset;
+const ItemTable803BB5B8 *e;
+s32 n, i, j, k;
+e=&lbl_803BB5B8[arg0];
+n=(e->count+8)/9;
+fn_8000ECA8(lbl_803BB628+0x18,lbl_803F7308[arg0]);
+tbl=e->tbl;
+for(i=0;i<n;i++) {
+fn_8000ECA8(lbl_803BB628+0x31,i+1);
+for(j=0;j<3;j++) {
+struct Str *str=NULL;
+offset=i*0x7E + j*0x2A;
+for(k=0,ko=0;k<3;k++,ko+=0xE) {
+if(fn_800785A0(*(s16*)&tbl[ko+offset])!=0) fn_803AC8AC(&str,lbl_803BB628+0x42,*(s16*)&tbl[ko+offset]);
+else fn_803AC8AC(&str,lbl_803BB628+0x49);
+}
+fn_8000ECA8(lbl_803BB628+0x51,str?(void*)((u8*)str+0xC):lbl_8056FC10);
+p=str;
+if(p && --p->ref==0) fn_8037D0E8(p,0);
+}
+}
+fn_8000ECA8(lbl_803BB628+0x54);
 }
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -35130,12 +35116,19 @@ s32 fn_800ED0C0(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
 u32 *arg2=(u32 *)info;
-u32 value;
+register u32 value;
 u32 shift,mask;
 value=ReadBoundedWord(arg0,arg1,arg2[0]);
 shift=(arg2[1]+24)-(arg2[2]-1);
 mask=fn_800ED0C0(arg2[2]);
-WriteBoundedWord(arg0,arg1,arg2,(value&~(mask<<shift))|((arg3&mask)<<shift));
+value=(value&~(mask<<shift))|((arg3&mask)<<shift);
+if(arg2[0]+3<arg1) *(arg0+arg2[0]+3)=value;
+value>>=8;
+if(arg2[0]+2<arg1) *(arg0+arg2[0]+2)=value;
+value>>=8;
+if(arg2[0]+1<arg1) *(arg0+arg2[0]+1)=value;
+value>>=8;
+if(arg2[0]<arg1) arg0[arg2[0]]=value;
 return 1;
 }
 #pragma global_optimizer reset
