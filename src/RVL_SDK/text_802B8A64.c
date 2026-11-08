@@ -545,8 +545,9 @@ extern s32 lbl_805703B0;
 static inline u8 *WudGetDev802C(u32 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
     u8 *dev;
-    s32 level = OSDisableInterrupts();
+    level = OSDisableInterrupts();
     if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
     else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
     OSRestoreInterrupts(level);
@@ -7271,15 +7272,14 @@ s32 fn_802CD480(void) {
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
-    u8 *dev;
     s32 i;
+
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
-            dev = WudGetDev802C(i);
-            if (dev[0x59] != 8) continue;
-            {
+            u8 *dev = WudGetDev802C(i);
+            if (dev[0x59] == 8) {
                 *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
-                fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
+                fn_802E475C(lbl_804AA480[0x70A], (s32)dev + 0x40, data);
                 return 14;
             }
         }
@@ -8756,7 +8756,7 @@ void fn_802D0650(s32 arg0) {
  msg[0]=(u8)n;
  p=base+0x1A4;
  bytes=count*0xD;
- memcpy(msg+1,(void *)((u32)p+(u8)lbl_805703C5*0xD+1),bytes);
+ memcpy(msg+1,(u8 *)((u32)(base+0x1A4)+(u8)lbl_805703C5*0xD)+1,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
@@ -9554,6 +9554,7 @@ void fn_802D25F0(u32 arg0) {
 
 #pragma push
 #pragma peephole on
+#pragma opt_common_subs off
 void fn_802D2640(u8 *arg0) {
  void fn_802D33E0(s32,...);
  void *fn_802D1110(void*);
@@ -9624,6 +9625,7 @@ def:
 end:
   ;
 }
+#pragma opt_common_subs reset
 #pragma optimization_level 3
 void fn_802D29A0(u8 *arg0,s32 arg1,s32 arg2,u8 arg3) {
  void fn_802D33E0(s32,...);
@@ -11684,14 +11686,14 @@ void fn_802D6F60(void) {
     lbl_804AC628[0]++;
 }
 
-#pragma opt_alias_by_type off
+#pragma dont_inline off
 void fn_802D6FF0(void) {
 extern u8 lbl_804AC628[];
 s32 OSDisableInterrupts(void);
 s32 OSRestoreInterrupts(s32);
 ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
 lbl_804AC628[0]++;
-*(u8 *)((u32)lbl_804AC628 + 0x28802) = 0;
+fn_802D6FF0_clear(lbl_804AC628 + 0x28802);
 lbl_804AC628[0]--;
 OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
 while (lbl_804AC628[0] != 0) {
@@ -11699,7 +11701,6 @@ lbl_804AC628[0]--;
 OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
 }
 }
-#pragma opt_alias_by_type reset
 void fn_802D70A0(s32 arg0) {
 
 }
