@@ -14277,18 +14277,17 @@ M2C_UNK memcpy(void *, void *, s32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 extern M2C_UNK Control_804EF140[100];
 extern u8 BgJobStatus_80570808;
-SCControl *end;
+
 u8 *buf;
 SCControl *ctrl=(SCControl *)Control_804EF140;
 u8 status;
-void (*callback)(s32)=OpenCallbackFromReload;
 u32 index;
 again:
 index=ctrl->unk15A+1;
 ctrl->unk15A=index;
 if((u8)index < 2) {
 ctrl->unk159=0;
-if (NANDPrivateOpenAsync((s32)ctrl->unk164[(u8)index],(s32)ctrl->unk8,1,(s32)callback,ctrl->unk94)==0) return;
+if (NANDPrivateOpenAsync((s32)ctrl->unk164[(u8)index],(s32)ctrl->unk8,1,(s32)OpenCallbackFromReload,ctrl->unk94)==0) return;
 goto again;
 }
 if (ctrl->unk160 == 0) { status=3; } else {
@@ -14301,10 +14300,10 @@ ctrl->unk17C[0]=ctrl->unk174[0];
 status=3;
 }
 *(u8 *)0x800038FF=0;
-end=(SCControl *)Control_804EF140;
-if (M2C_FIELD(end,void **,0x15C)) {
-((void (*)(s32))M2C_FIELD(end,void **,0x15C))(end->unk160);
-M2C_FIELD(end,void **,0x15C)=0;
+
+if (M2C_FIELD(Control_804EF140,void **,0x15C)) {
+((void (*)(s32))M2C_FIELD(Control_804EF140,void **,0x15C))(((SCControl*)Control_804EF140)->unk160);
+M2C_FIELD(Control_804EF140,void **,0x15C)=0;
 }
 BgJobStatus_80570808=status;
 }
