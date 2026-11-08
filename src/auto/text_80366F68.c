@@ -5538,6 +5538,7 @@ void fn_8036FED0(s32 arg0) {
 
 #pragma push
 #pragma opt_common_subs reset
+#pragma opt_lifetimes off
 s32 fn_8036FED8(void *arg0,s32 arg1){
 void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -5550,13 +5551,11 @@ s32 mgr=lbl_805709A0;
 s32 handle;
 void *obj;
 s32 flags;
-s32 id;
 if(M2C_FIELD(arg0,s32*,0x78)&&M2C_FIELD(arg0,s32*,0x74)){
 M2C_FIELD(arg0,s32*,0x74)=0;fn_8036FDE4(arg0);}
 if(!(M2C_FIELD(arg0,u32*,4)&0x20000000))return 0;
 handle=fn_80372F34(0x58);if(!handle)return 0;
-id=3;
-fn_8039289C(handle,id,(flags=0,arg1 && (flags=2),flags));
+fn_8039289C(handle,3,(flags=0,arg1 && (flags=2),flags));
 if(!M2C_FIELD(arg0,void**,0x78))
 fn_803967D4((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x70),(u8*)arg0+0x5C,M2C_FIELD(arg0,f32*,0x6C),lbl_80575768);
 else fn_80396A64((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x78),lbl_80575768);
@@ -9382,7 +9381,7 @@ static inline f32 DeltaLenSq2(const void *a, const void *b, f32 *delta) {
 #pragma scheduling on
 #pragma opt_prologue on
 extern "C" f32 fn_80377790(void *a,void *b,f32 *arg2) {
- f32 *arg1=(f32*)b;
+ f32 *arg0=(f32*)a,*arg1=(f32*)b;
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A10FC(f32 *,f32 *);
  extern const f32 lbl_805757B4,lbl_805757B0,lbl_805757C4;
@@ -12895,15 +12894,15 @@ f32 a[3], b[3], c[3];
 const f32 *p=src;
 f32 *ap=a, *bp=b, *cp=c;
 int i;
-f32 yy=y*y;
 f32 k2=lbl_805757D8;
-f32 xx=x*x;
 f32 k4=lbl_805757E4;
-f32 twoYY=k2*yy;
 f32 zero=lbl_805757E8;
-f32 twoX=k2*x;
 f32 k3=lbl_805757E0;
 f32 k1=lbl_805757D0;
+f32 yy=y*y;
+f32 xx=x*x;
+f32 twoYY=k2*yy;
+f32 twoX=k2*x;
 f32 cross;
 a[2]=xx;
 cross=twoX*y+yy;
@@ -15589,8 +15588,8 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B38;
-*(void*volatile*)&s.b=lbl_8056B740;
-*(volatile s32*)&s.result=0;
+s.b=lbl_8056B740;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
