@@ -7705,6 +7705,12 @@ fn_800B167C(M2C_FIELD(arg0,s32*,0x50),&out1);
 fn_800B15F8(M2C_FIELD(arg0,s32*,0x50),&out2);
 }
 #pragma global_optimizer reset
+extern void *lbl_8056FF68;
+static inline void *GetLimits80170FD4(void) {
+void *p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+if(p) return (u8*)M2C_FIELD(p,void**,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C;
+return 0;
+}
 void fn_80170FD4(void *arg0,s32 arg1) {
 #pragma global_optimizer off
 s32 fn_8019F8C0(void*);
@@ -8790,12 +8796,11 @@ case 2: fn_80174140(arg0); return;
 case 3: fn_80174190(arg0); return;
 case 10: fn_801741D8(arg0); return;
 case 11: fn_801741E8(arg0); return;
-case 12: fn_801742DC(arg0); return;
-case 13: fn_801742EC(arg0); return;
 case 8: fn_80174280(arg0); return;
 case 16: fn_801742D4(); return;
 case 17: fn_801742D8(); return;
-
+case 12: fn_801742DC(arg0); return;
+case 13: fn_801742EC(arg0); return;
 case 4: M2C_FIELD(arg0,u32*,4)|=1;return;
 case 5: M2C_FIELD(arg0,u32*,4)&=~1;return;
 default: return;
