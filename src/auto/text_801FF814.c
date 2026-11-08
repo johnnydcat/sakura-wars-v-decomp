@@ -501,7 +501,7 @@ void fn_80200400(void *arg0) {
     }
 }
 
-s32 fn_802158B4(f32);
+u8 fn_802158B4(f32);
 f32 fn_8039DFA8(s32);
 f32 fn_8039DFF4(s32);
 void fn_80362998(s32, s32);
@@ -511,7 +511,8 @@ void fn_80362420(void *, s32, s32, s32);
 void fn_80200490(s32 arg0, s32 arg1) {
     s32 angle, next, color;
     f32 *base, *p;
-    s32 i, alpha;
+    s32 i;
+    u8 alpha;
     f32 y, x;
     f32 height, width, radius, z, cx, cy;
     f32 ratio;
