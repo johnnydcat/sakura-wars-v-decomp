@@ -3676,7 +3676,6 @@ s32 fn_802E475C(u32,void*,BteLinkOptions*);
 s32 fn_802EBFD8(s32,u16);
 BteLinkOptions options;
 u8 mode;
-u16 result;
 u8 *msg=lbl_8041B670;
 u32 i;
 u8 *p;
@@ -3684,7 +3683,7 @@ p=lbl_804D8ED8+0x34;
 if(arg0) {
 for(i=0;i<4;i++,p+=0x11c) {
 if(p[0x119]) {
-u16 requested;
+u16 requested,result;
 if(lbl_804D8ED8[0x27c0]>=5)fn_802D87A0((void*)0xd0004,msg+0x38c,M2C_FIELD(p,u16*,0));
 M2C_FIELD(p,u16*,4)=M2C_FIELD(p,u16*,2);
 requested=0x18;
@@ -3702,6 +3701,7 @@ if(lbl_804D8ED8[0x27c0]>=5)fn_802D87A0((void*)0xd0004,msg+0x3bc,M2C_FIELD(p,u16*
 options.flags=0;
 fn_802E475C(0x80,p+8,&options);
 } else {
+u16 result;
 if(lbl_804D8ED8[0x27c0]>=5)fn_802D87C0((void*)0xd0004,msg+0x3ec,M2C_FIELD(p,u16*,0),M2C_FIELD(p,u16*,2));
 result=BteLinkMask_802E0804(M2C_FIELD(p,u16*,4));
 if(lbl_804D8ED8[0x27c0]>=4)fn_802D87A0((void*)0xd0003,msg+0x40,result);
@@ -5160,7 +5160,7 @@ void fn_802E3DC0(u8 *arg0) {
  extern u8 lbl_8041BE88[];extern const u8 lbl_805753B8[4],lbl_805753BC[4];
  void fn_802E4258(s32);s32 fn_802EB69C(u8*,u8,u8);s32 fn_802EB7A4(s32,u32,u8*,u8,u8);
  s16 *fn_802D5A20(s32);M2C_UNK fn_802D5CB0(s32);M2C_UNK memset(void*,s32,s32);
- u8 *state;
+ u8 *state; s32 error;
  u8 status;u8 *base=lbl_804D8ED8;
  u8 *lap;
  void (*callback)(u8*)=M2C_FIELD(base,void(**)(u8*),0x16b8);
@@ -5175,7 +5175,7 @@ void fn_802E3DC0(u8 *arg0) {
  if(base[0x1847]==1){
  status=fn_802E3CDC(base[0x1837],base+0x1838);
  if(status==1){base[0x1847]=2;}
- else{base[0x1844]=0;fn_802E4258(10);}
+ else{error=10;base[0x1844]=0;fn_802E4258(error);}
  return;
  }
  base[0x1847]=3;base[0x1844]=0;
@@ -5659,7 +5659,9 @@ void fn_802E505C(s32 arg0) {
     }
     lbl_804D8ED8[0x564] = 4;
 }
+#pragma push
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
  s32 fn_802E6084(void);
  s32 fn_802EBFD8(s32,u16);
@@ -5704,7 +5706,7 @@ void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
  }
  }
 }
-#pragma global_optimizer reset
+#pragma pop
 
 void fn_802E5334(void) {
     typedef struct { s32 a, b, c, d; } Blk16;
