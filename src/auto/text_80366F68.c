@@ -235,7 +235,11 @@ u8 lbl_80510450[0x100];
 u8 lbl_80510550[0x100];
 u8 lbl_80510650[32];
 #pragma force_active reset
+#pragma force_active on
 static u8 *const init75B94First = lbl_80510450;
+static u8 *const init75B94Second = lbl_80510550;
+static u8 *const init75B94Third = lbl_80510650;
+#pragma force_active reset
 #define init75B94 (*(Init75B94 *)lbl_80510650)
 extern char lbl_803D9ED8[];
 extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
@@ -2809,10 +2813,10 @@ void fn_8036B3BC(void *arg0) {
 }
 
 #pragma push
+#pragma optimization_level 3
 #pragma dont_inline on
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
-#pragma opt_loop_invariants off
 s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  s32 fn_8036BF48();
  s32 fn_80372F34(s32);
@@ -8656,7 +8660,6 @@ struct {s32 n,m,k; void *memory;} cfg;
 char *a=0,*b=0;
 void *obj;
 s32 count,size,n,m,k;
-(void)lbl_80510450;(void)lbl_80510550;
 if(!arg0) return 0;
 if(lbl_80570A58) {fn_80379EB8(lbl_803D9ED8); return 1;}
 fn_8037EEDC(&init75B94,0,0x20); fn_8037EEDC(lbl_80510450,0,0x100); fn_8037EEDC(lbl_80510550,0,0x100);
