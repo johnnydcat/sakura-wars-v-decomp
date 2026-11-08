@@ -14473,7 +14473,6 @@ s32 fn_801A1444(void *arg0, s32 arg1) {
     }
     return 0;
 }
-#pragma pop
 
 #pragma global_optimizer off
 void *fn_801A150C(void *arg0, s32 arg1, s32 arg2) {
