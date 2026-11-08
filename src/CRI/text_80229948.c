@@ -15108,6 +15108,7 @@ static inline void SetLoop80247EFC(s32 h, u32 addr, u32 end, u32 mid) {
     cmd[7] = mid >> 1;
     fn_8035D890(h, cmd);
 }
+#pragma always_inline reset
 
 #pragma use_lmw_stmw on
 M2C_UNK fn_80247EFC(s32 arg0, s32 arg1) {
@@ -22519,8 +22520,7 @@ s32 fn_80256B2C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  } else {extra=word>>remain;bits+=width;word<<=width;}
  {s32 adjusted; s32 delta; value<<=width;delta=(arg1[3]-1)-extra;adjusted=value+delta;if(value>0) adjusted=value-delta;value=adjusted;}
  }
- *arg2=(s32)((value=*arg3+value)<<shift)>>shift;
- *arg3=*arg2;
+ *arg3=*arg2=(s32)((value+=*arg3)<<shift)>>shift;
  }
  if(arg1[0]) *arg2*=2;
  }
