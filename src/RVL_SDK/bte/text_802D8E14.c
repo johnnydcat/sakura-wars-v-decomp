@@ -12325,7 +12325,7 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
+#pragma scheduling 604
 void fn_802F784C(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041ED20[];
     void *fn_802F88B0();
