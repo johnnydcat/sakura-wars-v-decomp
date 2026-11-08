@@ -17144,8 +17144,8 @@ extern "C" s32 fn_801A62EC(void *arg0, void *arg1) {
     b = M2C_FIELD(arg1, s32 *, 0x34);
     M2C_FIELD(arg0, f32 *, 0x47C) = pos[2];
     c = M2C_FIELD(arg1, s32 *, 0x38);
-    M2C_FIELD(arg0, f32 *, 0x480) = pos[3];
     d = M2C_FIELD(arg1, s32 *, 0x3C);
+    M2C_FIELD(arg0, f32 *, 0x480) = pos[3];
     M2C_FIELD(arg0, s32 *, 0x484) = a;
     M2C_FIELD(arg0, s32 *, 0x488) = b;
     M2C_FIELD(arg0, s32 *, 0x48C) = c;
@@ -20539,11 +20539,12 @@ s32 fn_801ACF80(void *arg0) {
 }
 #pragma pop
 static inline void *fn_801AD110_Find(void *mgr, s32 id) {
-    u32 n;
-    for (n = 0; n < M2C_FIELD(mgr, u32 *, 0xB7C); n++) {
-        if (id == M2C_FIELD((u8 *)M2C_FIELD(mgr, void **, 0xB80) + n * 16, s32 *, 0)) {
-            return (u8 *)M2C_FIELD(mgr, void **, 0xB80) + n * 16;
-        }
+    u32 index;
+    u32 offset;
+    void *p;
+    for (index = 0, offset = 0; index < M2C_FIELD(mgr, u32 *, 0xB7C); offset += 16, index++) {
+        p = M2C_FIELD(mgr, void **, 0xB80);
+        if (id == M2C_FIELD(p, s32 *, offset)) return (u8 *)p + index * 16;
     }
     return NULL;
 }
@@ -31264,13 +31265,13 @@ extern void *lbl_8056FFBC;
 extern s32 lbl_8056FF68;
 s32 count;
 u32 i;
-s32 first;
+bool first;
 s32 off;
 void *obj;
 s32 mode;
 fn_801C319C(arg0);
 mode=fn_8019F8C0((void*)((s32)arg0+0x34));
-first=1;
+first=true;
 for(;;) {
 count=M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x4E0);
 off=0;
@@ -31303,7 +31304,7 @@ fn_801C319C(arg0);
 fn_801C2FA8(arg0,M2C_FIELD(obj,s32*,0x90),1);
 return;
 }
-if(first){first=0;fn_801C319C(arg0);}else break;
+if(first){first=false;fn_801C319C(arg0);}else break;
 }
 fn_8000ED4C((char*)lbl_803C4670+0x19E);
 }
@@ -36179,53 +36180,90 @@ void fn_801CFAAC(void *arg0) {
     }
 }
 
-void fn_801CFC7C(void *arg0) {
-    M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
-    M2C_UNK fn_800AEDE4(void *, s32);
-    M2C_UNK fn_803629A8(void *, s32, s32);
-    void fn_80362428(void *, s32, s32);
-    extern s32 lbl_805709A0;
-    extern const f32 lbl_80573970, lbl_80573974, lbl_80573988, lbl_8057398C, lbl_80573990, lbl_80573994;
-    typedef struct TexVert { f32 x, y, z, u, v; u32 color; } TexVert;
-    TexVert vtx[4];
-    u32 state[6];
-    Vec4Copy vec;
-    s32 ctx;
-    void *mat;
-    void *sub;
-    f32 s2;
-    f32 s1;
-    f32 k;
-    s32 val;
-    u32 flags;
-
-    flags = M2C_FIELD(arg0, u32 *, 4);
-    if (flags & 0x20000000) {
-        if (!(flags & 0x8000)) {
-            return;
-        }
-        fn_800AED0C(state, 3, 0, 1, 1);
-        ctx = lbl_805709A0;
-        fn_8039E28C(fn_80362980(ctx));
-        s1 = M2C_FIELD(arg0, f32 *, 0x58) / lbl_80573988 * M2C_FIELD(arg0, f32 *, 0x4C);
-        s2 = M2C_FIELD(arg0, f32 *, 0x54) / lbl_80573988 * M2C_FIELD(arg0, f32 *, 0x4C);
-        mat = (void *)fn_80362980(ctx);
-        Vec4Copy_Init(&vec, s2, s1, lbl_80573970);
-        fn_8039E338(mat, mat, &vec);
-        sub = M2C_FIELD(arg0, void **, 0x38);
-        val = (M2C_FIELD(sub, u32 *, 4) & 0x20000000) ? M2C_FIELD(sub, s32 *, 0x3C) : 0;
-        fn_803629A8((void *)ctx, val, 0);
-        k = lbl_8057398C * M2C_FIELD(arg0, f32 *, 0x4C);
-        if (k < lbl_80573970) {
-            k = lbl_80573970;
-        }
-        vtx[0].x = -k; vtx[0].y = -k; vtx[0].z = lbl_80573970; vtx[0].u = lbl_80573970; vtx[0].v = lbl_80573970; vtx[0].color = 0xFFFFFFFF;
-        vtx[1].x = -k; vtx[1].y = lbl_80573990 + k; vtx[1].z = lbl_80573970; vtx[1].u = lbl_80573970; vtx[1].v = lbl_80573974; vtx[1].color = 0xFFFFFFFF;
-        vtx[2].x = lbl_80573994 + k; vtx[2].y = -k; vtx[2].z = lbl_80573970; vtx[2].u = lbl_80573974; vtx[2].v = lbl_80573970; vtx[2].color = 0xFFFFFFFF;
-        vtx[3].x = lbl_80573994 + k; vtx[3].y = lbl_80573990 + k; vtx[3].z = lbl_80573970; vtx[3].u = lbl_80573974; vtx[3].v = lbl_80573974; vtx[3].color = 0xFFFFFFFF;
-        fn_80362428(vtx, 4, 1);
-        fn_800AEDE4(state, -1);
+void fn_801CFC7C(void *arg0)
+{
+  M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
+  M2C_UNK fn_800AEDE4(void *, s32);
+  M2C_UNK fn_803629A8(void *, s32, s32);
+  void fn_80362428(void *, s32, s32);
+  extern s32 lbl_805709A0;
+  extern const f32 lbl_80573970;
+  extern const f32 lbl_80573974;
+  extern const f32 lbl_80573988;
+  extern const f32 lbl_8057398C;
+  s8 *new_var;
+  extern const f32 lbl_80573990;
+  extern const f32 lbl_80573994;
+  typedef struct TexVert
+  {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
+    u32 color;
+  } TexVert;
+  TexVert vtx[4];
+  u32 state[6];
+  Vec4Copy vec;
+  s32 ctx;
+  void *mat;
+  void *sub;
+  f32 s2;
+  f32 s1;
+  f32 k;
+  s32 val;
+  u32 flags;
+  flags = M2C_FIELD(arg0, u32 *, 4);
+  if (flags & 0x20000000)
+  {
+    if (!(flags & 0x8000))
+    {
+      return;
     }
+    fn_800AED0C(state, 3, 0, 1, 1);
+    ctx = lbl_805709A0;
+    fn_8039E28C(fn_80362980(ctx));
+    s1 = ((M2C_FIELD(arg0, f32 *, 0x58)) / lbl_80573988) * (M2C_FIELD(arg0, f32 *, 0x4C));
+    s2 = ((M2C_FIELD(arg0, f32 *, 0x54)) / lbl_80573988) * (*((f32 *) (new_var = ((s8 *) arg0) + 0x4C)));
+    mat = (void *) fn_80362980(ctx);
+    Vec4Copy_Init(&vec, s2, s1, lbl_80573970);
+    fn_8039E338(mat, mat, &vec);
+    sub = M2C_FIELD(arg0, void **, 0x38);
+    val = ((M2C_FIELD(sub, u32 *, 4)) & 0x20000000) ? (M2C_FIELD(sub, s32 *, 0x3C)) : (0);
+    fn_803629A8((void *) ctx, val, 0);
+    k = lbl_8057398C * (M2C_FIELD(arg0, f32 *, 0x4C));
+    if (k < lbl_80573970)
+    {
+      k = lbl_80573970;
+    }
+    vtx[0].x = -k;
+    vtx[0].y = -k;
+    vtx[0].z = lbl_80573970;
+    vtx[0].u = lbl_80573970;
+    vtx[0].v = lbl_80573970;
+    vtx[0].color = 0xFFFFFFFF;
+    vtx[1].x = -k;
+    vtx[1].y = lbl_80573990 + k;
+    vtx[1].z = lbl_80573970;
+    vtx[1].u = lbl_80573970;
+    vtx[1].v = lbl_80573974;
+    vtx[1].color = 0xFFFFFFFF;
+    vtx[2].x = lbl_80573994 + k;
+    vtx[2].y = -k;
+    vtx[2].z = lbl_80573970;
+    vtx[2].u = lbl_80573974;
+    vtx[2].v = lbl_80573970;
+    vtx[2].color = 0xFFFFFFFF;
+    vtx[3].x = lbl_80573994 + k;
+    vtx[3].y = lbl_80573990 + k;
+    vtx[3].z = lbl_80573970;
+    vtx[3].u = lbl_80573974;
+    vtx[3].v = lbl_80573974;
+    vtx[3].color = 0xFFFFFFFF;
+    fn_80362428(vtx, 4, 1);
+    fn_800AEDE4(state, -1);
+  }
 }
 
 #pragma optimization_level 2
