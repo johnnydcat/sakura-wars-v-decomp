@@ -792,8 +792,7 @@ static inline void SetExtent_80046DF0(void *arg0, Vec4_80048EF0 *lo, Vec4_80048E
     f32 z = lbl_805713B0 * fn_8039DF18(hi->z - lo->z);
     f32 y = lbl_805713B0 * fn_8039DF18(hi->y - lo->y);
     f32 x = lbl_805713B0 * fn_8039DF18(hi->x - lo->x);
-    f32 w = lbl_805713B4;
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), x, y, z, w);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), x, y, z, lbl_805713B4);
 }
 
 static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
@@ -44413,13 +44412,13 @@ void fn_8006E780(void *arg0) {
  s.y=M2C_FIELD(p,s32*,0x1c);
  s.x=M2C_FIELD(p,s32*,0x18)+M2C_FIELD(p,s32*,0xc)*0x14;
  if(o) {
-  fn_8039F0F0(s.x,s.y,str+0x178,M2C_FIELD(o,f32*,0x9c),M2C_FIELD(o,f32*,0xa0));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x178,M2C_FIELD(o,f32*,0x9c),M2C_FIELD(o,f32*,0xa0));
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0(s.x,s.y,str+0x18c,M2C_FIELD(o,f32*,0xbc),M2C_FIELD(o,f32*,0xc0));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x18c,M2C_FIELD(o,f32*,0xbc),M2C_FIELD(o,f32*,0xc0));
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0(s.x,s.y,str+0x1a0,M2C_FIELD(o,f32*,0xac),M2C_FIELD(o,f32*,0xb0));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1a0,M2C_FIELD(o,f32*,0xac),M2C_FIELD(o,f32*,0xb0));
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0(s.x,s.y,str+0x1b4,M2C_FIELD(o,s32*,0xd4));
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1b4,M2C_FIELD(o,s32*,0xd4));
   f5=M2C_FIELD(o,f32*,0xac);
   f6=M2C_FIELD(o,f32*,0xb0);
   f0=lbl_80571828;
@@ -44451,13 +44450,13 @@ void fn_8006E780(void *arg0) {
   M2C_FIELD(M2C_FIELD(ctx,void**,0x120),u16*,0x42)=old;
   fn_8000FC40();
  } else {
-  fn_8039F0F0(s.x,s.y,str+0x1c0);
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1c0);
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0(s.x,s.y,str+0x1d4);
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1d4);
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0(s.x,s.y,str+0x1e8);
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1e8);
   s.y+=M2C_FIELD(M2C_FIELD(arg0,void**,0x38),s32*,0xc);
-  fn_8039F0F0(s.x,s.y,str+0x1fc);
+  fn_8039F0F0((f32)s.x,(f32)s.y,str+0x1fc);
  }
 }
 #pragma global_optimizer reset
