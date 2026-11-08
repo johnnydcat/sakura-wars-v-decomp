@@ -1057,11 +1057,6 @@ static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
     }
     return ret;
 }
-static inline s32 SCReadCount(u8 *p, u8 *end, u32 *value) {
-    if (p + 2 > end) return 0;
-    *value = (p[0] << 8) | p[1];
-    return 1;
-}
 typedef struct SCParsedItem { u8 value[8]; u8 type, arrayType; u8 pad[2]; u32 nameLength, dataLength; u8 *name, *data; u32 length; } SCParsedItem;
 static inline u64 PlayTimeTicks(u64 frequency, u64 seconds, u64 grace) {
     u64 duration;
@@ -7739,14 +7734,12 @@ s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u32 path;
-void (*callback)(s32,void *);
 if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-callback=fn_80348F90;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)callback,arg1);
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -14367,7 +14360,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         end += pad;
         memcpy(end, "SCed", 4);
     }
-    if (!SCReadCount(arg0+4,end,&count)) goto fail;
+    ok = (arg0 + 6 > end) ? 0 : (count = (arg0[4] << 8) | arg0[5], 1);
+    if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
     i = 0;
@@ -14514,6 +14508,7 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     u16 *last;
     u8 *p;
     u32 count;
+    u16 *tbl;
     u16 *ids;
 
     if (arg0 >= lbl_80570814) {
@@ -14596,12 +14591,12 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
         *p++ = (u8) ((u32) arg3 - 1);
     }
     memcpy(p, arg2, arg3);
-    count = ItemNumTotal_80570810 + 1;
-    ((u16 *) (base + ItemIDOffsetTblOffset_80570818))[-(s32) arg0] = (u16) ((u8 *) last - base);
+    tbl = (u16 *) (base + ItemIDOffsetTblOffset_80570818);
+    tbl[-(s32) arg0] = (u16) ((u8 *) last - base);
+    ItemNumTotal_80570810++;
     ItemRestSize_8057080C -= total + 2;
     last[1] = last[0] + total;
-    ItemNumTotal_80570810 = count;
-    M2C_FIELD(base, u16 *, 4) = (u16) count;
+    M2C_FIELD(base, u16 *, 4) = (u16) ItemNumTotal_80570810;
     lbl_8057081D = 1;
     return 1;
 fail:
