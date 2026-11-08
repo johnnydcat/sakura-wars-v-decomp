@@ -15095,6 +15095,7 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 
+#pragma always_inline on
 static inline void SetLoop80247EFC(s32 h, u32 addr, u32 end, u32 mid) {
     M2C_UNK fn_8035D890(s32, u16 *);
     u16 cmd[8];
