@@ -3619,7 +3619,8 @@ node=M2C_FIELD(node,void**,4);
 }
 }
 
-#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_lifetimes off
 void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f32 farg2) {
     void fn_8038E078(s32, s32, s32, s32, f32);
     void fn_8038E594(s32, s32, s32, s32);
@@ -3654,7 +3655,7 @@ void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f3
     ((void (*)(void *))fn_8038D0F4)(buf + M2C_FIELD(p,s16*,0x16)*0x30);
     fn_8038D124(p,buf,end,idx1);
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma use_lmw_stmw reset
 
@@ -16644,6 +16645,15 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
+#pragma dont_inline off
+static inline u32 ReadU32Swap(u32 *p, u32 def) {
+    u32 v;
+    if (p) {
+        v = *p;
+        def = __lwbrx(&v, 0);
+    }
+    return def;
+}
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
  u32 *swap1=&v1;
@@ -16663,9 +16673,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n=0; index+=4; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
+   case 1: {u32 *q; u32 n; n=0; q=arg1+(index+=4); if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n=0; index+=8; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
+   case 3: {u32 *q; u32 n; n=0; q=arg1+(index+=8); if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
@@ -16680,8 +16690,8 @@ checked_command: if(!valid) break;
    case 9: case 10: if(!fn_803A5154(arg0,(s32)p,cmd,1)) return; break;
   }
   if(!done && index<0x1000) again=1; else again=0;
-   } while(again);
- }
+ } while(again);
+}
 
 #pragma push
 #pragma dont_inline off
