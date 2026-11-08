@@ -27,14 +27,13 @@ static inline s32 EffectivePriorityB(void *thread) {
     return priority;
 }
 static inline s32 EffectivePriorityC(void *thread) {
-    s32 priority;
+    s32 priority, op;
     void *mutex, *owner;
     priority = M2C_FIELD(thread, s32 *, 0x2D4);
     for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
         owner = M2C_FIELD(mutex, void **, 0);
-        if (owner) {
-            s32 p = M2C_FIELD(owner, s32 *, 0x2D0);
-            if (p < priority) priority = p;
+        if (owner && (op = M2C_FIELD(owner, s32 *, 0x2D0)) < priority) {
+            priority = op;
         }
     }
     return priority;
@@ -2644,7 +2643,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = -__responses_804E7FC0[0];
+          full = 0x10 - __responses_804E7FC0[0] - 0x10;
           full = full + __responses_804E7FC0[1];
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
@@ -6702,6 +6701,12 @@ void fn_80346700(const f32 (*)[4], f32 (*)[4]);
 #pragma dont_inline on
 #pragma fp_contract off
 #pragma peephole on
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma peephole on
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma peephole on
 s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
     f32 a[4][4];
     s32 i, j, k, pivot;
@@ -6710,20 +6715,14 @@ s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
 
     fn_80346700(src, a);
     dst[0][0] = lbl_80575538;
-    dst[0][1] = lbl_80575540;
-    dst[0][2] = lbl_80575540;
-    dst[0][3] = lbl_80575540;
-    dst[1][0] = lbl_80575540;
+    *(__vec2x32float__ *)&dst[0][1] = (__vec2x32float__)lbl_80575540;
+    *(__vec2x32float__ *)&dst[0][3] = (__vec2x32float__)lbl_80575540;
     dst[1][1] = lbl_80575538;
-    dst[1][2] = lbl_80575540;
-    dst[1][3] = lbl_80575540;
-    dst[2][0] = lbl_80575540;
-    dst[2][1] = lbl_80575540;
+    *(__vec2x32float__ *)&dst[1][2] = (__vec2x32float__)lbl_80575540;
+    *(__vec2x32float__ *)&dst[2][0] = (__vec2x32float__)lbl_80575540;
     dst[2][2] = lbl_80575538;
-    dst[2][3] = lbl_80575540;
-    dst[3][0] = lbl_80575540;
-    dst[3][1] = lbl_80575540;
-    dst[3][2] = lbl_80575540;
+    *(__vec2x32float__ *)&dst[2][3] = (__vec2x32float__)lbl_80575540;
+    *(__vec2x32float__ *)&dst[3][1] = (__vec2x32float__)lbl_80575540;
     dst[3][3] = lbl_80575538;
     for (i = 0; i < 4; i++) {
         pivot = i;
@@ -6765,6 +6764,8 @@ s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
     }
     return 1;
 }
+#pragma dont_inline reset
+#pragma dont_inline reset
 #pragma dont_inline reset
 
 extern f32 lbl_80575550;
@@ -7726,7 +7727,7 @@ M2C_UNK fn_80348A00(s32 arg0, void *arg1) {
 
 #pragma cplusplus off
 #pragma global_optimizer off
-#pragma opt_lifetimes off
+#pragma use_frame_pointer off
 s32 fn_80348A40(const char *arg0,s8 *arg1,void *arg2,s32 arg3,s32 arg4) {
 u32 strlen(const char*);
 s32 fn_8030F520(const char*,s32,u32*);
@@ -7777,7 +7778,7 @@ if(result==-101) {*arg1=1;return 0;}
 return result;
 }
 }
-#pragma opt_lifetimes reset
+#pragma use_frame_pointer reset
 #pragma global_optimizer reset
 s32 fn_80348D20(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 nandConvertErrorCode();
@@ -12615,6 +12616,8 @@ OSRestoreInterrupts(level);return 0;
 #pragma always_inline on
 #pragma dont_inline off
 #pragma always_inline on
+#pragma dont_inline off
+#pragma always_inline on
 s32 fn_803540A0(void *arg0) {
     void *fn_803535C0(void *, s32);
     s32 OSDisableInterrupts(void);
@@ -12655,7 +12658,8 @@ s32 fn_803540A0(void *arg0) {
         else M2C_FIELD(next, void **, 0x2E4) = prev2;
         if (!prev2) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = next;
         else M2C_FIELD(prev2, void **, 0x2E0) = next;
-        M2C_FIELD(arg0, s32 *, 0x2D0) = EffectivePriorityB(arg0);
+        effective = EffectivePriorityA0(arg0);
+        M2C_FIELD(arg0, s32 *, 0x2D0) = effective;
         queue = M2C_FIELD(arg0, void **, 0x2DC);
         for (p = M2C_FIELD(queue, void **, 0); p && M2C_FIELD(p, s32 *, 0x2D0) <= M2C_FIELD(arg0, s32 *, 0x2D0); p = M2C_FIELD(p, void **, 0x2E0)) {
         }
@@ -15647,10 +15651,13 @@ void GetTypeCallback(s32 chan,s32 error){
 extern u32 Type_80435838[4],lbl_8057082C;
 u64 __OSGetSystemTime(void);
 u8 *base=(u8*)Packet_804F72E0;
+u64 now;
 u32 type,fix,id,mask,old; s32 i;void (**cb)(s32,u32);void (*f)(s32,u32);
 Type_80435838[chan]&=~0x80;
 Type_80435838[chan]|=error;
-((s64*)(base+0xA0))[chan]=__OSGetSystemTime();
+now=__OSGetSystemTime();
+((u32*)(base+0xA0))[chan*2+1]=(u32)now;
+((u32*)(base+0xA0))[chan*2]=(u32)(now>>32);
 type=Type_80435838[chan];mask=0x80000000U>>chan;old=lbl_8057082C;lbl_8057082C=old&~mask;fix=old&mask;
 if((error&15)||(type&0x18000000)!=0x08000000||!(type&0x80000000)||(type&0x04000000)){
 fn_80352E50(chan,0);type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0)+chan*4;
