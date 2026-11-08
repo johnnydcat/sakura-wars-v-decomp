@@ -17368,7 +17368,6 @@ extern "C" void fn_800C53A8(void *arg0, f32 farg0) {
     s32 fn_8001B7A4(s32, s32);
     void fn_800C35D4(void *);
     void fn_800C5F60(void *);
-    M2C_UNK fn_800C6094(void *);
     s32 fn_800C6158(void *);
     s32 fn_800C6740(void *);
     void fn_800C685C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
