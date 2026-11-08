@@ -101,11 +101,11 @@ s32 NANDInit(void);
 void fn_80347230(void *,void *,s32,void (*)(s32),void *);
 void fn_80358F10(void *);
 
-f32 lbl_804AA400[20];
-#define lbl_804AA410 (lbl_804AA400+4)
-#define lbl_804AA420 (lbl_804AA400+8)
-#define lbl_804AA430 (lbl_804AA400+12)
-#define lbl_804AA440 (lbl_804AA400+16)
+struct { f32 offX[4], offY[4], centerX[4], centerY[4], angle[4]; } lbl_804AA400;
+#define lbl_804AA410 (lbl_804AA400.offY)
+#define lbl_804AA420 (lbl_804AA400.centerX)
+#define lbl_804AA430 (lbl_804AA400.centerY)
+#define lbl_804AA440 (lbl_804AA400.angle)
 extern u8 lbl_80570394[4], lbl_80570398[4], lbl_8057039C[4];
 extern const u8 lbl_80575380[8];
 extern const u16 lbl_80575388[4];
