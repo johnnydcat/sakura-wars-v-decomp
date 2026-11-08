@@ -1466,10 +1466,9 @@ static inline void fn_80388418_set(s32 arg0, void *temp_r5, f32 farg2) {
 }
 
 #pragma opt_lifetimes off
-void fn_80388418(void *arg0, void **arg1, f32 farg2) {
+void fn_80388418(void *arg0, void *const *arg1, f32 farg2) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
-    void *self;
-    void *temp_r5;
+    void *temp_r5 = *arg1;
     u32 type;
     f32 a;
     f32 aa;
@@ -1477,27 +1476,25 @@ void fn_80388418(void *arg0, void **arg1, f32 farg2) {
     f32 b;
     f32 v[3];
 
-    temp_r5 = *arg1;
     fn_8039EF84((s32)arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
-    self = arg0;
-    type = M2C_FIELD(self, u32 *, 0xC) & 0xFF;
+    type = M2C_FIELD(arg0, u32 *, 0xC) & 0xFF;
     if (type == 1) {
-        v[0] = -M2C_FIELD(self, f32 *, 0);
-        v[1] = -M2C_FIELD(self, f32 *, 4);
-        v[2] = -M2C_FIELD(self, f32 *, 8);
+        v[0] = -M2C_FIELD(arg0, f32 *, 0);
+        v[1] = -M2C_FIELD(arg0, f32 *, 4);
+        v[2] = -M2C_FIELD(arg0, f32 *, 8);
         fn_803A1100(v, v);
-        M2C_FIELD(self, f32 *, 0) = v[0];
-        M2C_FIELD(self, f32 *, 4) = v[1];
-        M2C_FIELD(self, f32 *, 8) = v[2];
+        M2C_FIELD(arg0, f32 *, 0) = v[0];
+        M2C_FIELD(arg0, f32 *, 4) = v[1];
+        M2C_FIELD(arg0, f32 *, 8) = v[2];
     } else if (type == 2 || type == 0x12) {
-        a = M2C_FIELD(self, f32 *, 0x20);
-        b = M2C_FIELD(self, f32 *, 0x24);
+        a = M2C_FIELD(arg0, f32 *, 0x20);
+        b = M2C_FIELD(arg0, f32 *, 0x24);
         aa = a * a;
         bb = b * b;
-        M2C_FIELD(self, f32 *, 0x28) = aa;
-        M2C_FIELD(self, f32 *, 0x20) = 1.0f / a;
-        M2C_FIELD(self, f32 *, 0x24) = 1.0f / b;
-        M2C_FIELD(self, f32 *, 0x2C) = bb;
+        M2C_FIELD(arg0, f32 *, 0x28) = aa;
+        M2C_FIELD(arg0, f32 *, 0x20) = 1.0f / a;
+        M2C_FIELD(arg0, f32 *, 0x24) = 1.0f / b;
+        M2C_FIELD(arg0, f32 *, 0x2C) = bb;
     }
 }
 #pragma opt_lifetimes reset
@@ -2694,11 +2691,15 @@ void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
 #pragma opt_strength_reduction off
 #pragma push
 #pragma opt_strength_reduction off
+#pragma scheduling 750
 void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     f32 fn_80346AB0(f32 (*)[4]);
     extern const f32 lbl_80575908;
     const f32 one = lbl_80575908;
     f32 scale;
+    f32 x;
+    f32 y;
+    f32 z;
     s32 i;
 
     for (i = 0; i < 2; i++) {
@@ -2706,13 +2707,13 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
         if (i == 1) {
             scale = -scale;
         }
-        {
-            f32 x = scale * arg1[i][0], y = scale * arg1[i][1], z = scale * arg1[i][2], w = one;
-            arg0[i][0] = x;
-            arg0[i][1] = y;
-            arg0[i][2] = z;
-            arg0[i][3] = w;
-        }
+        x = scale * arg1[i][0];
+        y = scale * arg1[i][1];
+        z = scale * arg1[i][2];
+        arg0[i][0] = x;
+        arg0[i][1] = y;
+        arg0[i][2] = z;
+        arg0[i][3] = one;
     }
 }
 #pragma pop
@@ -14815,7 +14816,7 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 x;
-    s32 a, b, c, d;
+    s32 b, a, c, d;
 
     if ((arg0 == NULL) || (arg1 == NULL)) {
         return 0;
