@@ -996,6 +996,11 @@ static inline void HookInvokeAt(HookState *s, s32 i) {
     HookCallback *cb = &s->callbacks[i];
     cb->fn(cb->arg);
 }
+static inline void HookInvokeAtArg(HookState *s, s32 i) {
+    HookCallback *cb = &s->callbacks[i];
+    s32 arg = cb->arg;
+    cb->fn(arg);
+}
 extern HookState lbl_80460E38;
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
@@ -3632,12 +3637,12 @@ void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  u8 *objects;
  void *first;
  s32 i;
- s32 count;
  s32 half;
- first=M2C_FIELD(arg0,void **,0xC);
+ s32 count;
  objects=arg0;
  info=(s32)arg0+0x1C;
  i=0;
+ first=M2C_FIELD(arg0,void **,0xC);
  for(;i<fn_802355C0(M2C_FIELD(arg0,s32 *,4));info+=8,objects+=4,i++) {
  void **obj=M2C_FIELD(objects,void ***,0xC);
  M2C_FIELD(*obj,void (**)(void *,s32,s32,void *),0x18)(obj,0,0x4000,(void *)info);
@@ -12668,25 +12673,21 @@ arg=lbl_803CDBF8+0xD7;
 fn_80249918(sp48,64,arg);
 fn_8024992C(sp48,64,message);
 fn_80244D04(sp48);
-return;
-}
-if(!M2C_FIELD(arg0,s32 *,4)) {
+} else if(!M2C_FIELD(arg0,s32 *,4)) {
 message=lbl_803CDBF8+0x33;
 arg=lbl_803CDBF8+0xE3;
 fn_80249918(sp8,64,arg);
 fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
-return;
-}
-if(M2C_FIELD(arg2,s32 *,4)>0) {
-if(M2C_FIELD(arg2,s32 *,0)==0) { return; } else {
-if(arg1!=0 && arg1!=1) {
+} else if(M2C_FIELD(arg2,s32 *,4)<=0) {
+} else if(M2C_FIELD(arg2,s32 *,0)==0) {
+} else if(arg1==0) {
+} else if(arg1==1) {
+} else {
 M2C_FIELD(arg2,s32 *,4)=0;
 M2C_FIELD(arg2,s32 *,0)=0;
 callback=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
 if(callback!=0) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
-}
-}
 }
 }
 #pragma global_optimizer reset
@@ -15902,7 +15903,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
- if(ThreadStateState80249608((struct ThreadState80249608 *)ThreadStatePtr80249608(p))!=0x10) {
+ if(((struct ThreadState80249608 *)(void *)CriSettings802494A4())->state!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
@@ -37598,7 +37599,7 @@ M2C_FIELD(arg0,s32 *,0x1474)=0;
 return 0;
 }
 
-#pragma global_optimizer off
+#pragma opt_lifetimes off
 s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
@@ -37627,8 +37628,8 @@ result=0;
 if(result==-1) return fn_80272BE8((s32)arg0,0xFF000421);
 return 0;
 }
-
-#pragma global_optimizer reset
+#pragma opt_lifetimes reset
+#pragma opt_lifetimes reset
 s32 fn_8027DC7C(void *, u32, u32, s32);
 s32 fn_8027DB18(void *arg0, s32 arg1, u32 arg2, CriQueueEntry *arg3) {
 u8 *p;
@@ -46626,11 +46627,13 @@ u8 *src;
 s32 size;
 s32 first;
 s32 end;
-lbl_80570114=arg0;
+u8 *base;
+base=arg0;
+lbl_80570114=base;
 first=lbl_80415738[0];
 end=offset[1];
 size=end-first;
-memcpy(dst,arg0+first,size);
+memcpy(dst,base+first,size);
 begin=offset[1];
 src=lbl_80570114+begin;
 memcpy(dst+1,src,offset[2]-begin);
