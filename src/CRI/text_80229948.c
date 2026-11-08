@@ -6568,7 +6568,8 @@ M2C_UNK fn_80233268(s32 arg0) {
     fn_802371E8();
 }
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_propagation off
 void fn_802332A0(s32 arg) {
  M2C_UNK fn_80237FF8(s32);
  void fn_80232AA0(void *);
@@ -6603,7 +6604,7 @@ void fn_802332A0(s32 arg) {
  M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
  }
 }
-#pragma opt_lifetimes reset
+#pragma pop
 void fn_80233404(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     extern u8 lbl_804536C8[0x3C0];
@@ -15705,7 +15706,7 @@ extern void fn_80249158(); extern void fn_80249188(); extern void fn_80249230();
 s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
 s32 fn_80353450(); s32 fn_803547B0(); M2C_UNK fn_803546C0(s32,s32);
 s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
-s32 *thread; s32 *p; CriThreads4935C *storage; u8 *stack; s32 enabled; s32 priority;
+register s32 *thread; s32 *p; CriThreads4935C *storage; register u8 *stack; s32 enabled; s32 priority;
 p=(s32 *)lbl_80462198; storage=(CriThreads4935C *)p; thread=storage->config;
 stack=storage->stack0;
 fn_80353A10(p+0x1E,fn_80249158,0,stack+0x1000,0x1000,thread[1],1);
@@ -15729,6 +15730,9 @@ OSEnableScheduler(); OSRestoreInterrupts(enabled);
 static inline volatile s32 *CriSettings802494A4(void) {
     extern volatile s32 lbl_80462198[];
     return (volatile s32 *) lbl_80462198 + 4;
+}
+static inline s32 CriReadVersion802494A4(const s32 *p) {
+    return *p;
 }
 static inline void CriSettingsDefaults802494A4(s32 *s) {
     M2C_FIELD(s, s32 *, 0x14) = 0x10;
@@ -25774,7 +25778,7 @@ fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 void fn_8025E518(void *arg0,s32 arg1,s32 *arg2,void *arg3,void *arg4) {
 extern void *lbl_80473A00[8]; extern void *lbl_80473A20[8];
 s32 mode,tableoff,hx,hy,offx,offy,chromaY,ptr,ptr2,ptr3;
-u32 y,x;
+u32 x,y;
 void *table;
 s32 stride0,stride1;
 s32 off1,off0;
@@ -37044,10 +37048,8 @@ s32 fn_8027CC84(void *arg0) {
     s32 fn_80272BE8(s32, s32);
     s32 fn_80272D98();
     void fn_802709C0(s32, s32, s32);
-    s32 fn_8027CDF8(void *);
     extern void *lbl_8047726C[];
     extern u8 lbl_804148BC[];
-    extern u8 lbl_80477270[804];
     s32 result;
     s32 v;
     void *p;
@@ -37068,15 +37070,7 @@ s32 fn_8027CC84(void *arg0) {
         if (v != 0) {
             result = v;
         } else {
-            result = 0;
-            M2C_FIELD(arg0, s32 *, 0x58) = result;
-            M2C_FIELD(arg0, s32 *, 0x54) = result;
-            M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = 1;
-            v = fn_8027CDF8(arg0);
-            M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = result;
-            if (v != 0) {
-                result = v;
-            }
+            result = fn_8027CC84_reset(arg0);
         }
     }
     M2C_FIELD(arg0, s32 *, 0x50) = 1;
