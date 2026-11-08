@@ -28570,7 +28570,8 @@ void fn_8026B214(void *arg0, void **arg1, void *arg2, s16 arg3) {
         bits+=9;
         if(bits>=32) { bits-=32; acc=next<<bits; next=*p++; }
         else acc<<=9;
-        if(M2C_FIELD(arg0,s32*,0xD30)<=(s32)(((u32)p+((bits+7)>>3)-8)-M2C_FIELD(arg0,u32*,0xD2C))) return;
+        if(M2C_FIELD(arg0,s32*,0xD30)>(s32)(((u32)p+((bits+7)>>3)-8)-M2C_FIELD(arg0,u32*,0xD2C))) continue;
+        return;
     }
     mask=bits&7;
     M2C_FIELD(arg0,s32*,0xD34)=mask;
