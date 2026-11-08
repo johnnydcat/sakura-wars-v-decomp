@@ -330,7 +330,7 @@ void fn_80325260(void *arg0, u8 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 2
+#pragma optimization_level 3
 #pragma opt_unroll_loops off
 void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     extern const f32 lbl_803D8428[];
