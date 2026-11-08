@@ -34901,11 +34901,6 @@ if(M2C_FIELD(arg0,s32*,0x14c))fn_8037EAF8((u8*)arg0+0x34,(u8*)arg0+0x150,lbl_805
 }
 #pragma pop
 #pragma opt_propagation off
-static inline f32 RandSpread_80059364(f32 one) {
-    f32 fn_8039E128(f32);
-    extern const f32 lbl_805715C8;
-    return fn_8039E128(lbl_805715C8) - one;
-}
 void fn_80059364(void *arg0) {
 f32 fn_8039E128(f32);
 void fn_80059B48(void *, f32 *, const f32 *, const f32 *);
