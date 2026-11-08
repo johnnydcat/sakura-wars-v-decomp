@@ -20,7 +20,6 @@ extern u8 lbl_803EB1E8[];
 #pragma inline all
 #pragma inline_max_size 1000
 static inline s32 GetUnk8_988BE0(Msg800988B0 *m) { return m->unk8; }
-static inline s32 GetUnk1D0_988BE0(Obj800988B0 *o) { return o->unk1D0; }
 #pragma pop
 
 Obj800988B0 *fn_800988B0(Obj800988B0 *arg0) {
