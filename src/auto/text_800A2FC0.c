@@ -87,6 +87,7 @@ static inline void VCall14_800B14F4(void *p) { ((VObj10_800B14F4 *)p)->v14(); }
 #pragma pop
 #pragma cplusplus reset
 static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(src,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(src,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
+static inline void CopyStateOffC8A48(void *dst,const u8 *base,s32 off) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(base+off,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(base+off,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
 M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800C91EC(void*);void fn_800C9264(void*,s32*,s32*);void fn_800C9520(void*);void fn_800C95B0(void*);void fn_800C93A0(void*);void fn_800C9640(void*);void fn_800C9A94(void*);void fn_800C9B68(void*);void fn_800C9C98(void*);
 s32 fn_800D8434(void*,s32);
@@ -9791,23 +9792,23 @@ void fn_800B5660(void *arg0) {
 #pragma opt_common_subs off
 void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     extern char lbl_803B9430[];
-    void *item, *node;
+    void *group, *item, *node;
     const char *actionName, *keyName;
     s32 i;
 
-    arg1 = AppendGroupB5738(arg1, arg2);
-    AppendFloatB5738(arg1, M2C_FIELD(arg0,f32*,0x3C));
-    AppendFloatB5738(arg1, M2C_FIELD(arg0,f32*,0x40));
-    AppendFloatB5738(arg1, M2C_FIELD(arg0,f32*,0x44));
-    AppendFloatB5738(arg1, M2C_FIELD(arg0,f32*,0x48));
-    AppendIntB5738(arg1, M2C_FIELD(arg0,s32*,0x4C));
-    AppendIntB5738(arg1, M2C_FIELD(arg0,s32*,0x50));
-    AppendIntB5738(arg1, (u16)M2C_FIELD(arg0,u32*,4));
+    group = AppendGroupB5738(arg1, arg2);
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x3C));
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x40));
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x44));
+    AppendFloatB5738(group, M2C_FIELD(arg0,f32*,0x48));
+    AppendIntB5738(group, M2C_FIELD(arg0,s32*,0x4C));
+    AppendIntB5738(group, M2C_FIELD(arg0,s32*,0x50));
+    AppendIntB5738(group, (u16)M2C_FIELD(arg0,u32*,4));
     item=M2C_FIELD(arg0,void**,0x34);
     if(item) {
         actionName=lbl_803B9430+0x6E;
         for(;item;item=M2C_FIELD(item,void**,0x24)) {
-            node=AppendGroupB5738(arg1, actionName);
+            node=AppendGroupB5738(group, actionName);
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
             AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
