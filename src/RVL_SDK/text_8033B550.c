@@ -1104,7 +1104,6 @@ extern u8 *lbl_80570690;
 extern s32 lbl_80570694;
 extern u32 lbl_80570698, lbl_8057069C;
 volatile u32 __IPCRegs[8] : 0xCD000000;
-volatile u32 __SIRegsTC[0x1940] : 0xCD000000;
 volatile u32 __SIRegs[64] : 0xCD006400;
 extern u8 Scb_804EE300[84];
 typedef struct AlarmEntry {
