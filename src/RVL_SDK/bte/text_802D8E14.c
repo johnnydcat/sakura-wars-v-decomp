@@ -1,7 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef u8 BteArg944;
-typedef u8 BteArg822C;
+typedef s8 BteArg822C;
 
 
 
@@ -12573,12 +12573,12 @@ if(lbl_804DC788[0x414]>=4) { s32 v=p[0x5f]; ((void (*)(u32,void*,s32,s32,s32,s32
 void fn_802F7D70(void *arg0,u8 arg1,void *arg2){
 void *fn_802F88B0();s32 fn_802F83CC(void*);
 extern u8 lbl_804DC788[];extern u8 lbl_8041EE00[];
-u8 *p;u32 evt;u8 flags;void (*cb)(u32,u8);
+u8 *p;u32 evt;u8 flags;u8 active;void (*cb)(u32,u8);
 p=fn_802F88B0();evt=0;
 if(lbl_804DC788[0x414]>=4)fn_802D8780((void*)0x90003,lbl_8041EE00);
 if(p!=NULL){
 flags=p[0x64];
-if(!(flags&2)){flags|=2;p[0x64]=flags;if(flags&4)evt=*(u32*)(p+0x88)&0x200;}
+if(!(flags&2)){flags|=2;active=flags&4;p[0x64]=flags;if(active)evt=*(u32*)(p+0x88)&0x200;}
 if(flags&4)evt|=fn_802F83CC(p);
 if(evt){cb=*(void(**)(u32,u8))(p+0x8C);if(cb!=NULL)cb(evt,p[0]);}
 }
@@ -14524,8 +14524,7 @@ fn_802FBB48(arg0,0,arg2);
 }
 #pragma pop
 
-#pragma push
-#pragma opt_propagation off
+#pragma opt_propagation reset
 void fn_802FC264(void *arg0,s32 arg1,u8 arg2) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
@@ -14551,7 +14550,7 @@ M2C_FIELD(p,u16 *,2)=5;
 fn_802FD638(arg0,(s32)p);
 }
 }
-#pragma pop
+#pragma opt_propagation off
 u8 fn_802FC324(void *a,void *b,void *arg2) {
  struct Msgs { char m0[0x10]; char m1[0x14]; char m2[0xC]; char m3[0xC]; char m4[0x18]; char m5[0x10]; char m6[0x10]; };
  u8 *arg0=a,*arg1=b;
