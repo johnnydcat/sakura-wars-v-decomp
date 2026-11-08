@@ -13829,6 +13829,17 @@ void __OSStartPlayRecord(void) {
     }
 }
 
+static inline void PlayRecordUpdate(u32 *rec) {
+    u64 OSGetTime(void);
+    u32 sum, *p;
+    s32 i;
+    M2C_FIELD(rec,u64*,0x60)=OSGetTime();
+    p=rec+1;
+    sum=0;
+    for(i=31;i;i--) sum+=*p++;
+    rec[0]=sum;
+}
+
 #pragma push
 #pragma dont_inline on
 #pragma opt_unroll_loops off
