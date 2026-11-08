@@ -1385,7 +1385,7 @@ M2C_UNK fn_8009AE54(s32 arg0, Variant *arg1) {
     return arg0;
 }
 
-M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
+void fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
     s32 fn_803ACD98(void *, const char *, s32, M2C_UNK);
     s32 sp8[2];
     void *obj;
@@ -1410,7 +1410,7 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
         if (str == NULL || len <= 0) {
             res = 0;
         } else {
-            register res = fn_803ACD98(&arg0->obj, str, len, 0);
+            res = fn_803ACD98(&arg0->obj, str, len, 0);
         }
         arg0->obj = (void *) res;
     } else {
