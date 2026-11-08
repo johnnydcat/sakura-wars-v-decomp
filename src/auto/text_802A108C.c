@@ -2007,9 +2007,9 @@ static inline s32 InitTableA_802A4860(void *obj, void *src, s32 *cursor, s32 end
 }
 static inline s32 InitTableB_802A4860(void *obj, void *src, s32 *cursor, s32 end) {
  s32 start, next, size;
- u32 i; s32 offset;
- start=*cursor;
+ s32 offset; u32 i;
  size=fn_802A26D0(src)*8+4;
+ start=*cursor;
  next=(size+start+3)&~3;
  if(next-end>0) return 0;
  M2C_FIELD(obj,s32*,0x18)=start;*cursor=next;
