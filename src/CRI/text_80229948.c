@@ -354,11 +354,11 @@ return 0;
 
 typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
-typedef struct CriSlot64 { u8 used; u8 pad1; u8 state; u8 pad[0x61]; } CriSlot64;
 static inline s32 ReadSlotBusy(u8 *slots) {
- s32 i; CriSlot64 *s=(CriSlot64*)slots;
- for(i=0;i<40;i++,s++) {
-  if((s32)s->used==1 && (s32)s->state==2) return 1;
+ s32 i; u8 *slot;
+ for(i=0;i<40;i++) {
+  slot=slots+i*0x64;
+  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
  }
  return 0;
 }
@@ -32713,6 +32713,7 @@ void fn_80273898(void *arg0, u8 *arg1, s32 arg2, s32 *arg3) {
  *arg3=count;
 }
 
+#pragma push
 #pragma use_lmw_stmw on
 s32 fn_802739F4(void *arg0,s32 arg1,s32 arg2,s32 *arg3,s32 *arg4) {
 extern s32 lbl_80477F28[];
@@ -32750,6 +32751,7 @@ if(M2C_FIELD(cbarg,s32*,0x2038)!=8) fn_802709C0((s32)cbarg,M2C_FIELD(cbarg,s32*,
 return 0;
 }
 obj=M2C_FIELD((u8*)state+(id-0xBC)*4,s32*,0x40);
+(void)arg2;
 if(obj) {
 cbarg=M2C_FIELD(state,void**,0x154);
 cb=M2C_FIELD(state,void(**)(void*,s32),0x150);
@@ -32785,7 +32787,7 @@ ret=status;
 done:
 return ret;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 
 s32 fn_80273D0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     s32 fn_8027E748(s32, s32);
@@ -46264,10 +46266,7 @@ else fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-107,a,b,0x9B0);
 lbl_8057010C=-107;return -107;
 }
 M2C_FIELD(arg1,u8**,0)=p;
-{
-u8 *e = (u8 *)(n+0x18) + (r-1)*0x30;
-M2C_FIELD(arg1,s32*,4)=M2C_FIELD(e,s32*,8);
-}
+M2C_FIELD(arg1,s32*,4)=((s32 *)((u8 *)(n+0x18)+(r-1)*0x30))[2];
 return 0;
 }
 #pragma pop
@@ -46979,6 +46978,7 @@ if(arg4==NULL || arg5==0)return -100;
 for(k=0;k<arg5;k++){if(arg4[k]!=0){empty=0;goto key_checked;}}
 empty=1;
 key_checked: if(empty)return 0;
+offset=0;
 for(i=0;i<arg1/arg2;i++){
 offset=i*arg2;
 state=arg4[5];
