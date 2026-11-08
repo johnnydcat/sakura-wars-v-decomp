@@ -17786,15 +17786,13 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     void *obj;
     void *p;
     void *actor;
-    s32 a;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    a = M2C_FIELD(arg0, s32 *, 0x2C);
     M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84(a, 0x1ADB2);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -24718,12 +24716,15 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
         if (p != NULL) {
             cfg = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0x238);
             if (M2C_FIELD(cfg, s32 *, 0x39C) == 3) {
-                void *list;
-                u32 idx;
-                idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
-                list = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x54);
+                u32 idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
+                void *list = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x54);
                 if (list != NULL) {
-                    item = GetListItem2_8011A72C(list, idx);
+                    void **arr = M2C_FIELD(list, void ***, 0x48);
+                    if (arr == NULL || idx >= M2C_FIELD(list, u32 *, 0x44)) {
+                        item = NULL;
+                    } else {
+                        item = arr[idx];
+                    }
                 } else {
                     item = NULL;
                 }
@@ -37939,39 +37940,41 @@ extern "C" s32 fn_80137004(void *arg0) {
     f32 fn_80381588(u32);
     extern const f32 lbl_80572D40;
     void *obj;
+    f32 *vec;
     u32 i;
     f32 dist, step;
     f32 tmp[4];
     f32 v[4];
 
+    vec = (f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x4C) + 0x4DC);
     obj = M2C_FIELD(arg0, void **, 0x4C);
-    if (fn_80136CB0(arg0, tmp, (f32 *) ((u8 *) obj + 0x4DC)) == 0) {
+    if (fn_80136CB0(arg0, tmp, vec) == 0) {
         if (M2C_FIELD(obj, s32 *, 0x4CC) != 0x2715) {
             step = lbl_80572D40;
             for (i = 0; i < 5; i++) {
                 dist = fn_80381588(i);
-                v[0] = M2C_FIELD(obj, f32 *, 0x4DC);
-                v[1] = M2C_FIELD(obj, f32 *, 0x4E0);
-                v[2] = M2C_FIELD(obj, f32 *, 0x4E4);
-                v[3] = M2C_FIELD(obj, f32 *, 0x4E8);
+                v[0] = vec[0];
+                v[1] = vec[1];
+                v[2] = vec[2];
+                v[3] = vec[3];
                 v[0] -= step * dist;
                 if (fn_80136CB0(arg0, tmp, v) != 0) goto writeback;
-                v[0] = M2C_FIELD(obj, f32 *, 0x4DC);
-                v[1] = M2C_FIELD(obj, f32 *, 0x4E0);
-                v[2] = M2C_FIELD(obj, f32 *, 0x4E4);
-                v[3] = M2C_FIELD(obj, f32 *, 0x4E8);
+                v[0] = vec[0];
+                v[1] = vec[1];
+                v[2] = vec[2];
+                v[3] = vec[3];
                 v[0] += step * dist;
                 if (fn_80136CB0(arg0, tmp, v) != 0) goto writeback;
-                v[0] = M2C_FIELD(obj, f32 *, 0x4DC);
-                v[1] = M2C_FIELD(obj, f32 *, 0x4E0);
-                v[2] = M2C_FIELD(obj, f32 *, 0x4E4);
-                v[3] = M2C_FIELD(obj, f32 *, 0x4E8);
+                v[0] = vec[0];
+                v[1] = vec[1];
+                v[2] = vec[2];
+                v[3] = vec[3];
                 v[2] -= step * dist;
                 if (fn_80136CB0(arg0, tmp, v) != 0) goto writeback;
-                v[0] = M2C_FIELD(obj, f32 *, 0x4DC);
-                v[1] = M2C_FIELD(obj, f32 *, 0x4E0);
-                v[2] = M2C_FIELD(obj, f32 *, 0x4E4);
-                v[3] = M2C_FIELD(obj, f32 *, 0x4E8);
+                v[0] = vec[0];
+                v[1] = vec[1];
+                v[2] = vec[2];
+                v[3] = vec[3];
                 v[2] += step * dist;
                 if (fn_80136CB0(arg0, tmp, v) != 0) goto writeback;
             }
