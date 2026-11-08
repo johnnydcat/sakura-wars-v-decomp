@@ -20044,7 +20044,6 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
-
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
     M2C_FIELD(p, s32 *, 0x5C) = 0;
@@ -20059,7 +20058,7 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    M2C_FIELD(p, s32 *, 0x38) = 1;
+    M2C_FIELD(p, volatile s32 *, 0x38) = 1;
     M2C_FIELD(p, s32 *, 0x3C) = 0;
     M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
@@ -38831,18 +38830,25 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  *arg3 = remainder;
 }
 #pragma opt_propagation reset
-#pragma opt_reorder on
+#pragma push
+#pragma use_lmw_stmw off
+#pragma opt_propagation off
 void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
- s32 minutes = M2C_FIELD(arg1, s32 *, 12);
- s32 hours = M2C_FIELD(arg1, s32 *, 8);
- s32 seconds = M2C_FIELD(arg1, s32 *, 16);
- s32 frames = M2C_FIELD(arg1, s32 *, 20) + M2C_FIELD(arg1, s32 *, 24);
- s32 half = M2C_FIELD(arg1, s16 *, 30);
- s32 total = frames + ((minutes / 10 * 2 + hours * 86292) + (seconds * 24 + minutes * 1438));
- *arg2 = total * (1000 / arg4) + half * (1000 / arg4 / 2);
- *arg3 = arg0 / arg4;
+    s32 frames;
+    s32 seconds, minutes, extra, frame;
+    s32 result;
+    s32 rate;
+    rate = 1000 / arg4;
+    minutes = M2C_FIELD(arg1, s32 *, 0xC);
+    frame = M2C_FIELD(arg1, s32 *, 0x14);
+    extra = M2C_FIELD(arg1, s32 *, 0x18);
+    seconds = M2C_FIELD(arg1, s32 *, 0x10);
+    result = arg0 / arg4;
+    frames = (frame + extra) + ((minutes / 10 * 2 + M2C_FIELD(arg1, s32 *, 0x8) * 0x15114) + (seconds * 24 + minutes * 0x59E));
+    *arg2 = frames * rate + M2C_FIELD(arg1, s16 *, 0x1E) * (rate / 2);
+    *arg3 = result;
 }
-#pragma opt_reorder off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw off
 #pragma opt_propagation off
@@ -42683,7 +42689,6 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[22] = -1;
     arg0[25] = zero;
     arg0[0] = one;
-    return;
 }
 #pragma pop
 void fn_80287BC4(s32 *arg0) {
