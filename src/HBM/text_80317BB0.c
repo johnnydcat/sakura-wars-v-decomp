@@ -2377,7 +2377,7 @@ M2C_FIELD(list,void**,4)=obj;
 }
 }
 
-#pragma global_optimizer reset
+#pragma global_optimizer off
 void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 #pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
@@ -4966,7 +4966,7 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
         return pHi->value;
     }
     {
-        f32 t, inv, a, q, twoA, b, threeQ, c, twoC, negTwoC;
+        f32 t, inv, a, q, twoA, b, threeQ, twoC, negTwoC;
         f32 one, two, three, negTwo;
         f32 loVal, hiVal, loSlope, hiSlope, h00, h01, h10, h11, v, u;
 
@@ -4984,24 +4984,26 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
         q = a * inv;
         twoA = two * a;
         b = t * q;
-        c = b * inv;
         threeQ = three * q;
-        h10 = b - twoA;
-        h11 = b - a;
-        twoC = two * c;
-        negTwoC = negTwo * c;
-        h10 = t + h10;
-        h00 = twoC - threeQ;
-        h01 = negTwoC + threeQ;
-        h00 = one + h00;
-        v = loVal * h00;
-        u = hiVal * h01;
-        v = v + u;
-        u = loSlope * h10;
-        v = u + v;
-        u = hiSlope * h11;
-        v = u + v;
-        return v;
+        {
+            f32 c = b * inv;
+            h10 = b - twoA;
+            h11 = b - a;
+            twoC = two * c;
+            negTwoC = negTwo * c;
+            h10 = t + h10;
+            h00 = twoC - threeQ;
+            h01 = negTwoC + threeQ;
+            h00 = one + h00;
+            v = loVal * h00;
+            u = hiVal * h01;
+            v = v + u;
+            u = loSlope * h10;
+            v = u + v;
+            u = hiSlope * h11;
+            v = u + v;
+            return v;
+        }
     }
 }
 
