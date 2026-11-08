@@ -2,12 +2,7 @@
 #include "common.h"
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
-s32 fn_802976A0(void);
-static inline void FreeEntries802ACF70(s32 *e, s32 n) {
- M2C_UNK fn_80297B50(s32,s32);
- s32 i;
- for(i=0;i<n;i++) { fn_80297B50(fn_802976A0(),*e); e++; }
-}
+
 
 
 typedef struct PrioLink802AF530 {
