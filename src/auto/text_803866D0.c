@@ -525,15 +525,15 @@ static inline void Params_Copy3(Params *q, const Params *p) {
     s32 i1 = p->i[1];
     s32 i2 = p->i[2];
 
-    q->f[0] = f0;
-    q->f[1] = f1;
-    q->f[2] = f2;
-    q->f[3] = f3;
-    q->f[4] = f4;
-    q->f[5] = f5;
-    q->f[6] = f6;
-    q->f[7] = f7;
-    q->f[8] = f8;
+    *(volatile f32 *)&q->f[0] = f0;
+    *(volatile f32 *)&q->f[1] = f1;
+    *(volatile f32 *)&q->f[2] = f2;
+    *(volatile f32 *)&q->f[3] = f3;
+    *(volatile f32 *)&q->f[4] = f4;
+    *(volatile f32 *)&q->f[5] = f5;
+    *(volatile f32 *)&q->f[6] = f6;
+    *(volatile f32 *)&q->f[7] = f7;
+    *(volatile f32 *)&q->f[8] = f8;
     *(volatile s32 *)&q->i[0] = i0;
     *(volatile s32 *)&q->i[1] = i1;
     *(volatile s32 *)&q->i[2] = i2;
@@ -6856,7 +6856,7 @@ void fn_803940E4(void) {
 }
 #pragma opt_lifetimes reset
 
-#pragma global_optimizer off
+#pragma opt_lifetimes off
 void fn_803941C8(void) {
     M2C_UNK fn_80316030(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316070(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -6868,14 +6868,11 @@ void fn_803941C8(void) {
     extern s32 lbl_8056FBA8;
     extern Color4b lbl_80570B00;
     M2C_UNK fn_80316170(M2C_UNK, Color4b *);
-    Color4b sp8;
-    u8 *base;
-    s32 temp_r30;
 
     if (lbl_8056FBA8 != 0) {
-        base = lbl_8056DE54;
-        temp_r30 = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
-        sp8 = lbl_80570B00;
+        u8 *base = lbl_8056DE54;
+        s32 temp_r30 = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
+        Color4b sp8 = lbl_80570B00;
         fn_80316170(2, &sp8);
         fn_80316340(temp_r30, 0, 0);
         fn_803164D0(temp_r30, 0xFF, 0xFF, 0xFF);
@@ -6883,10 +6880,10 @@ void fn_803941C8(void) {
         fn_80316070(temp_r30, 7, 2, 0, 7);
         fn_803160B0(temp_r30, 0, 0, 0, 1, 0);
         fn_80316110(temp_r30, 0, 0, 0, 1, 0);
-        M2C_FIELD(base, s32 *, 0x94) += 1;
+        M2C_FIELD(base, s32 *, 0x94)++;
     }
 }
-#pragma global_optimizer reset
+#pragma opt_lifetimes reset
 
 #pragma global_optimizer on
 #pragma opt_propagation off
