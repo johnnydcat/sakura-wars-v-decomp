@@ -16826,10 +16826,10 @@ void fn_8010C708(void *arg0) {
     f32 f31, f30, x, f3, y, z;
     u32 cursor;
     u8 *obj2;
+    u8 *obj1;
     u32 count;
     unsigned i;
     void *p;
-    u8 *obj1;
     u32 state, t;
 
     buf.spec[0] = 0;
@@ -16843,8 +16843,8 @@ void fn_8010C708(void *arg0) {
     count = fn_801CC49C(buf.items, buf.spec);
     f30 = lbl_80572780;
     f31 = lbl_80572784;
-    for (i = 0; i < count; i++) {
-        p = buf.items[i];
+    for (i = 0, cursor = (u32)buf.items; i < count; cursor += 4, i++) {
+        p = *(void **)cursor;
         state = M2C_FIELD(p, s32 *, 0x454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
         obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
@@ -17788,11 +17788,15 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     void *actor;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803FBAF0;
-    M2C_FIELD(arg0, void **, 0x14) = lbl_803FBAF0 + 0xC;
+    {
+        u8 *vt = lbl_803FBAF0;
+        u8 *vt2 = vt + 0xC;
+        M2C_FIELD(arg0, u8 **, 0x10) = vt;
+        M2C_FIELD(arg0, u8 **, 0x14) = vt2;
+    }
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84((s32) M2C_FIELD(arg0, void **, 0x2C), 0x1ADB2);
+    fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -18062,13 +18066,15 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     void *entry;
     void *p;
     void *res;
+    s32 obj;
 
     fn_801474CC((void *) self, (s32) arg1, 0xB, arg2);
     M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
+    obj = M2C_FIELD(self, s32 *, 0x2C);
     M2C_FIELD(self, u8 **, 0x14) = lbl_803FBAC4 + 0xC;
     M2C_FIELD(self, s32 *, 0x34) = 0;
     M2C_FIELD(self, f32 *, 0x38) = lbl_80572780;
-    fn_801B1148(M2C_FIELD(self, s32 *, 0x2C), 0x45, 0, -1);
+    fn_801B1148(obj, 0x45, 0, -1);
     res = FindObject(0x1B65);
     if (res != NULL) {
         entry = GetActorResourceA9B8(M2C_FIELD(self, void **, 0x2C), 0x46);
