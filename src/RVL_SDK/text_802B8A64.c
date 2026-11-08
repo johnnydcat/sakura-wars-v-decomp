@@ -6685,7 +6685,6 @@ memcpy(lbl_804AA450,arg1+13,9);
 fn_802CC4E0(arg0,arg1+13,9,0);
 if(M2C_FIELD(p,s32*,0x840) && fn_8021864C(lbl_804AA450,(void*)lbl_803D7B60,9)==0 && M2C_FIELD(sp8,s8*,0x29)==0) M2C_FIELD(sp8,s8*,0x29)=-7;
 }
-#pragma scheduling reset
 
 #pragma global_optimizer on
 void fn_802CAEA0(u8 chan,u8 *data,void *arg2) {
@@ -7376,6 +7375,7 @@ void fn_802CD420(s32 arg0) {
 }
 
 #pragma dont_inline off
+#pragma opt_lifetimes off
 s32 fn_802CD480(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -7415,6 +7415,7 @@ s32 fn_802CD480(void) {
     fn_802D33E0((s32)lbl_804194A8);
     return 0;
 }
+#pragma opt_lifetimes reset
 
 #pragma push
 #pragma global_optimizer off
