@@ -131,6 +131,18 @@ if((p[0x76]&0x80) && fn_8021864C(p+0x1c,address,6)==0) return p;
 return 0;
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+static inline u8 *BtmFindStoredDeviceE0BAC(void *address) {
+extern u8 lbl_804D8ED8[];
+s32 fn_8021864C(void*,void*,s32);
+u8 *p=lbl_804D8ED8+0x1f30;
+s32 i;
+for(i=0;i<16;i++,p+=0x88)
+if((p[0x76]&0x80) && fn_8021864C(p+0x1c,address,6)==0) return p;
+return 0;
+}
+#pragma pop
 extern u8 lbl_8041BFCC[],lbl_8041C01C[];
 #pragma push
 #pragma global_optimizer off
