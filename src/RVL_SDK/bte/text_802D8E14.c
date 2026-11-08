@@ -12142,7 +12142,7 @@ flushOk=0;M2C_FIELD(arg1,u16 *,0x22)=0xFFFF;
 }
 if(M2C_FIELD(arg1,u8 *,6)) {
 if(M2C_FIELD(arg1,u8 *,9)<=2) {
-M2C_FIELD(arg0,BteFlowSpec *,0x40)=M2C_FIELD(arg1,BteFlowSpec *,8);
+M2C_FIELD(arg0,volatile BteFlowSpec *,0x40)=M2C_FIELD(arg1,BteFlowSpec *,8);
 } else {qosOk=0;M2C_FIELD(arg1,u8 *,9)=1;}
 }
 result=0;
@@ -12474,11 +12474,12 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
     p = fn_802F88B0((s32)arg0, arg1);
     if (lbl_804DC788[0x414] >= 4U) fn_802D87C0((void *)0x90003, lbl_8041ECFC, arg1, arg2);
     if (p == NULL) {
-        if ((p = fn_802F8904(arg1)) == NULL) {
+        p = fn_802F8904(arg1);
+        if (p == NULL) {
             fn_802FB3DC(arg0, arg1, 0, 1);
             return;
         }
-        *(arg0 + arg1 + 0x24) = *p;
+        M2C_FIELD(arg0 + arg1, u8 *, 0x24) = M2C_FIELD(p, u8 *, 0);
     }
     if (arg2 != 0 && arg2 < M2C_FIELD(p, u16 *, 0x14)) {
         M2C_FIELD(p, u16 *, 0x14) = arg2;
@@ -12496,7 +12497,7 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
 #pragma pop
 
 #pragma push
-#pragma schedule twice
+#pragma scheduling 7400
 void fn_802F784C(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041ED20[];
     void *fn_802F88B0();
@@ -16210,7 +16211,7 @@ void fn_803006AC(u16 handle, u32 reason) {
 }
 #pragma pop
 #pragma push
-#pragma scheduling 860
+#pragma scheduling 821
 void fn_8030083C(u32 handle, u8 *arg1) {
     ConnEntry *fn_80301CC4(u32);
     s32 fn_802F178C(u32, u8 *);
