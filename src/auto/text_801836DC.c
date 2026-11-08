@@ -20699,7 +20699,7 @@ static inline u8 *FindStageEntry_801AD3F0(void) {
     void *t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     u32 i;
     for (i = 0; i < M2C_FIELD(t, u32 *, 0xB7C); i++) {
-        if (key == *(s32 *)(M2C_FIELD(t, u8 **, 0xB80) + i * 16)) return M2C_FIELD(t, u8 **, 0xB80) + i * 16;
+        if (*(s32 *)(M2C_FIELD(t, u8 **, 0xB80) + i * 16) == key) return M2C_FIELD(t, u8 **, 0xB80) + i * 16;
     }
     return 0;
 }
