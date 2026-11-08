@@ -3505,17 +3505,19 @@ s32 fn_800A8400(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_800A84D0(void *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(void *, void *);
     extern void *lbl_8056FE40;
+    typedef union Flags4U { u32 w; s32 s; } Flags4U;
+    Flags4U *flags = (Flags4U *) ((u8 *) arg0 + 4);
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) {
+    if (flags->w & 0x80000000) {
         return 0;
     }
     if (lbl_8056FE40 == NULL) {
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        flags->w |= 0x40000000;
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
-    M2C_FIELD(arg0, s32 *, 4) &= ~0x60000000;
+    flags->w |= 0x80000000;
+    flags->w &= ~0x60000000;
     M2C_FIELD(arg0, s32 *, 0x14C) = arg2;
     M2C_FIELD(arg0, s32 *, 0x13C) = 3;
     M2C_FIELD(arg0, s32 *, 0x140) = 0;
@@ -8763,10 +8765,10 @@ void fn_800B3ACC(f32 *m, s32 arg1) {
     fn_8036ECD0(arg1, &x1, &y1);
     fn_8036ECF0(arg1, &w, &h);
     s = fn_8036EC88(arg1);
+    x0 -= x1;
+    y0 -= y1;
     sx = w * s;
     sy = -h * s;
-    y0 -= y1;
-    x0 -= x1;
     m[0] = lbl_80571DBC / sx;
     m[1] = lbl_80571DB8;
     m[2] = lbl_80571DB8;
