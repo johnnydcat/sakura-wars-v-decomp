@@ -3640,7 +3640,8 @@ void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f3
     result1 = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
     buf = (u8*)fn_80388CAC(result1 * 0x60);
     end = buf + result1 * 0x30;
-    idx1 = fn_80388CAC(result1 = (M2C_FIELD(p,s16*,4) * 2 + 63) & ~63);
+    result1 = (M2C_FIELD(p,s16*,4) * 2 + 63) & ~63;
+    idx1 = fn_80388CAC(result1);
     idx2 = fn_80388CAC(result1);
     result1 = fn_8038E7DC(p,q);
     result2 = fn_8038E7DC(p,r);
@@ -3836,12 +3837,13 @@ void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
 #pragma auto_inline on
 #pragma inline_depth 8
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 extern "C" s32 fn_8038DC78(void *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
 void fn_8039AFEC(u8 *,s32);
 void fn_80382D68(s32,s32);
-u8 *chunk,*data;
+u8 *chunk,*data,*p;
 s32 j;
 u32 w0;
 f32 f;
@@ -3860,7 +3862,6 @@ h0=M2C_FIELD(data,s16*,4); M2C_FIELD(data,s16*,4)=__lhbrx(&h0,0);
 h1=M2C_FIELD(data,s16*,6); M2C_FIELD(data,s16*,6)=__lhbrx(&h1,0);
 f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
-u8 *p;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
@@ -7102,7 +7103,7 @@ if(arg0) {
 aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
-sx=lbl_8056FBC8*p[20]; sy=lbl_8056FBC4*p[19];
+sy=lbl_8056FBC4*p[19]; sx=lbl_8056FBC8*p[20];
 ox=lbl_805759B4-(lbl_805759C4-lbl_8056FBC4/x);
 oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
 x=p[11]/sx; y=p[10]/sy;
@@ -12798,13 +12799,13 @@ void fn_803A0088(void) {
     lbl_80570C1C=fn_803422B0(lo,4);
     lbl_80570C18=fn_803427D0(sp8,lbl_80570C1C);
     if(fn_8034F730()==1) {
-        remaining=lbl_80570C1C;
         base=lbl_80570C18;
+        remaining=lbl_80570C1C;
         lbl_80570BEC=(void *)base;
         lbl_80570C18=base+0x120F00; lbl_80570C1C=remaining-0x120F00;
     } else {
-        remaining=lbl_80570C1C;
         base=lbl_80570C18;
+        remaining=lbl_80570C1C;
         lbl_80570BEC=(void *)base;
         lbl_80570C18=base+0x20120; lbl_80570C1C=remaining-0x20120;
     }
@@ -14379,10 +14380,10 @@ M2C_UNK fn_803A2D3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void (*arg4)(), void
     if (!arg0 || !obj1 || !obj2 || !arg3 || !callback4 || !callback5) return;
     {
         stream = arg3 + 4;
+        dest = arg0 + M2C_FIELD(obj2,s32*,0x1C) * 4;
         remaining = M2C_FIELD(obj2,s32*,0x20);
         width = M2C_FIELD(obj1,s32*,0);
         count = M2C_FIELD(obj1,s32*,4);
-        dest = arg0 + M2C_FIELD(obj2,s32*,0x1C) * 4;
         if (M2C_FIELD(obj2,s32*,0)) table = obj1 + 0x18;
         else table = (s32)lbl_803DB958;
         if (width >= count) {
