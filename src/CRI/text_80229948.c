@@ -5227,7 +5227,6 @@ M2C_UNK fn_802305E0(s32 arg0) {
 
 void fn_80230618(s32 arg0) {
 M2C_UNK fn_80237FF8(s32);
-M2C_UNK fn_8022EDE4(s32);
 M2C_UNK fn_80240878(s32);
 M2C_UNK fn_8022EA50();
 void fn_8024986C(s32);
@@ -38802,20 +38801,23 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     *arg3 = arg0 / arg4;
 }
 #pragma pop
+#pragma push
+#pragma opt_lifetimes off
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 a, b, t, remainder, sv;
+    s32 a, b, t, remainder;
     a = 30000;
     a /= arg4;
     b = 1000;
     b /= arg4;
     t = a * ((M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10)) + M2C_FIELD(arg1, s32 *, 8) * 3600);
-    sv = M2C_FIELD(arg1, s16 *, 0x1E);
     t += (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * b;
-    t = t + sv * (b / 2);
+    t = t + M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2);
     remainder = arg0 / arg4;
     *arg2 = t;
     *arg3 = remainder;
 }
+#pragma opt_lifetimes reset
+#pragma pop
 
 #pragma opt_propagation off
 void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
@@ -38827,7 +38829,7 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
  t += (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b;
  remainder = arg0 / arg4;
- *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + t;
+ *arg2 = t + M2C_FIELD(arg1,s16 *,0x1E)*(b/2);
  *arg3 = remainder;
 }
 #pragma opt_propagation reset
