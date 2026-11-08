@@ -2555,8 +2555,9 @@ void fn_8018609C(s32 arg0) {
   }
   if(M2C_FIELD(a0,void**,0x84)) {fn_8000D82C(M2C_FIELD(a0,void**,0x84));M2C_FIELD(a0,void**,0x84)=0;}
  }
+ p=(void*)M2C_FIELD(a0,volatile void**,0xd4);
  M2C_FIELD(a0,u32*,0x80)=0;
- if(M2C_FIELD(a0,volatile s32*,0xd4)) {
+ if(p) {
   for(i=0;i<M2C_FIELD(a0,u32*,0xd0);i++) {
    p=M2C_FIELD(a0,void***,0xd4)[i];
    if(p) {
@@ -2568,7 +2569,7 @@ void fn_8018609C(s32 arg0) {
   if(M2C_FIELD(a0,void**,0xd4)) {fn_8000D82C(M2C_FIELD(a0,void**,0xd4));M2C_FIELD(a0,void**,0xd4)=0;}
  }
  p=M2C_FIELD(a0,void**,0xd8);
- M2C_FIELD(a0,u32*,0xd0)=0;
+ M2C_FIELD(a0,volatile u32*,0xd0)=0;
  if(p) {fn_80187B08(p);M2C_FIELD(a0,void**,0xd8)=0;}
  if(M2C_FIELD(a0,void***,0xe0)) {
   for(i=0;i<M2C_FIELD(a0,u32*,0xdc);i++) {
@@ -2584,7 +2585,7 @@ void fn_8018609C(s32 arg0) {
  }
  if(M2C_FIELD(a0,void**,0xe4)) {fn_8037D0E8(M2C_FIELD(a0,void**,0xe4),0);M2C_FIELD(a0,void**,0xe4)=0;}
  p=M2C_FIELD(a0,void**,0xf0);
- M2C_FIELD(a0,s32*,0xdc)=0;
+ M2C_FIELD(a0,volatile s32*,0xdc)=0;
  if(p) {
   for(i=0;i<M2C_FIELD(a0,u32*,0xec);i++) {
    p=M2C_FIELD(a0,void***,0xf0)[i];
@@ -12406,6 +12407,16 @@ for(i=0;i<4;i+=2) { if(p[i]) p[i]=0; }
 lbl_8056FF90=NULL;
 }
 #pragma opt_common_subs off
+typedef struct MemRegion19D {
+    u32 addr;
+    u32 size;
+} MemRegion19D;
+
+static inline u32 AllocRegion19D(MemRegion19D *r, u32 used) {
+    r->addr = r->size ? used : 0;
+    return used + ((r->size + 0x3F) & ~0x3F);
+}
+
 s32 fn_8019DBA8(s32 arg0) {
  M2C_UNK fn_8000ECA8(const char*,...);
  M2C_UNK fn_8000ED4C(char*,...);
