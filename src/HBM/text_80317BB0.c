@@ -1364,13 +1364,13 @@ void fn_80331270(void *,void *);
 M2C_UNK fn_803427E0(s32,s32);
 M2C_UNK fn_8000D810(void *);
 extern s32 lbl_804E71A8[];
-void **end=(void**)&arg1->next;
-void **it=(void**)arg1->next;
+u8 *end=(u8*)&arg1->next;
+u8 *it=arg1->next;
 u8 *key;
 void *p;
 while(it!=end) {
 p=fn_803312E0(&arg0->list18,NULL);
-key=(u8*)it-4;
+key=it-4;
 while(p!=NULL) {
 if(M2C_FIELD(p,void**,0)==key)break;
 p=fn_803312E0(&arg0->list18,p);
@@ -1386,8 +1386,8 @@ VNode *child=M2C_FIELD(p,VNode**,4);
 if(child)child->v05(1);
 fn_8000D810(p);
 }
-arg0->v22((u8*)it+12);
-it=(void**)*it;
+arg0->v22(it+12);
+it=M2C_FIELD(it,u8**,0);
 }
 }
 #pragma opt_lifetimes reset
@@ -2513,6 +2513,7 @@ void fn_8031B3F0(void){
 }
 }
 
+#pragma opt_lifetimes off
 void fn_8031B5C0(f32 vol) {
     typedef struct { u8 pad[0x2E1C]; u8 active; u8 pad2[0xF]; } Elem;
     f64 fn_80224588(f64);
@@ -2524,6 +2525,7 @@ void fn_8031B5C0(f32 vol) {
     s32 db;
 
     if (lbl_804E7350[0] != NULL) {
+        offset = 0;
         if (vol <= tbl[10]) {
             db = -904;
         } else {
@@ -2537,7 +2539,7 @@ void fn_8031B5C0(f32 vol) {
         }
         {
             s32 i;
-            for (i = 0, offset=0; i < 4; i++, offset+=0x2E2C) {
+            for (i = 0, offset = 0; i < 4; i++, offset+=0x2E2C) {
                 if ((*(Elem *)((u8 *)lbl_804E7350[0]+offset)).active) {
                     fn_8033B540(&(*(Elem *)((u8 *)lbl_804E7350[0]+offset)), db);
                 }
@@ -2545,7 +2547,7 @@ void fn_8031B5C0(f32 vol) {
         }
         {
             s32 i;
-            for (i = 0, offset=0; i < 3; i++, offset+=0x2E2C) {
+            for (i = 0, offset = 0; i < 3; i++, offset+=0x2E2C) {
                 if ((*(Elem *)((u8 *)lbl_804E7350[0]+0xB8B0+offset)).active) {
                     fn_8033B540(&(*(Elem *)((u8 *)lbl_804E7350[0]+0xB8B0+offset)), db);
                 }
@@ -2553,6 +2555,7 @@ void fn_8031B5C0(f32 vol) {
         }
     }
 }
+#pragma opt_lifetimes reset
 
 #pragma pop
 
@@ -3215,8 +3218,7 @@ void fn_8031C9B0(void *arg0) {
  M2C_FIELD(arg0,void**,0xB0)=fn_8031B6F0(len+1);
  fn_8021C474(M2C_FIELD(arg0,void**,0xB0),start,len);
  M2C_FIELD(arg0,u8**,0xB0)[len]=0;
- start+=len;
- start++;
+ start+=len+1;
  len=0;
  for(scan=start;(s8)(c=*scan)!=0;scan++) {
  if((s8)c==',')break;
@@ -3226,8 +3228,7 @@ void fn_8031C9B0(void *arg0) {
  fn_8021C474(M2C_FIELD(arg0,void**,0xB4),start,len);
  M2C_FIELD(arg0,u8**,0xB4)[len]=0;
  start+=len;
- out=(s32*)arg0;
- for(i=0,count=0;(s8)start[i]!=0 && &start[i]<end;i++) {
+ for(i=0,count=0,out=(s32*)arg0;(s8)start[i]!=0 && &start[i]<end;i++) {
  if((s8)start[i]==',') {
  if((s32)start[i+1]=='1') out[40]=1;
  else out[40]=0;
@@ -4752,10 +4753,10 @@ M2C_UNK fn_80323C00(void *arg0) {
 extern "C" void fn_80323C20(void *arg0, s32 arg1) {
     HBMScale2 scale;
     u32 bits = -arg1 | arg1;
-    arg1 = bits >> 31;
-    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = bits >> 31;
-    M2C_FIELD(arg0, u8 *, 0x8F) = arg1;
-    if (arg1) {
+    u32 enabled = bits >> 31;
+    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
+    M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
+    if (enabled) {
         void *config = M2C_FIELD(arg0, void **, 4);
         scale = HBMScale2(M2C_FIELD(config, f32 *, 0x34), M2C_FIELD(config, f32 *, 0x38));
         void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
