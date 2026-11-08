@@ -297,7 +297,7 @@ static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
 u32 i;s32 len;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u8*p=base+0x150;return *(u8**)(p+i*16);}i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return ((u8**)base)[0x54+i*4];i++;entry+=16;if(i>=32)return 0;}
 }
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
@@ -25026,6 +25026,7 @@ for(k=0x10;k>0;k-=16) {
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
+#pragma global_optimizer on
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 void fn_8025BA74(void) {
@@ -25096,6 +25097,7 @@ q+=16;
 }
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
+#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
@@ -25152,33 +25154,34 @@ void fn_8025C00C(void) {
     for (i = 0; i < 24; i++) {
         *p++ = 0x7F;
     }
-    for (n = 16; n > 10; n--) {
+    for (n = 16; n >= 11; n--) {
         for (j = 0; j < 1; j++) *p++ = n | 0xB00;
         for (j = 0; j < 1; j++) *p++ = (u8)-n | 0xB00;
     }
-    for (n = 10; n > 7; n--) {
+    for (n = 10; n >= 8; n--) {
         for (j = 0; j < 2; j++) *p++ = n | 0xA00;
         for (j = 0; j < 2; j++) *p++ = (u8)-n | 0xA00;
     }
-    for (n = 7; n > 4; n--) {
+    for (n = 7; n >= 5; n--) {
         for (j = 0; j < 8; j++) *p++ = n | 0x800;
         for (j = 0; j < 8; j++) *p++ = (u8)-n | 0x800;
     }
     q = lbl_804729B0;
-    for (i = 0; i < 2; i++) *q++ = 0x7F;
-    for (n = 4; n > 3; n--) {
+    *q++ = 0x7F;
+    *q++ = 0x7F;
+    for (n = 4; n >= 4; n--) {
         for (j = 0; j < 16; j++) *p++ = n | 0x700;
         for (j = 0; j < 16; j++) *p++ = (u8)-n | 0x700;
     }
-    for (n = 3; n > 2; n--) {
+    for (n = 3; n >= 3; n--) {
         for (j = 0; j < 1; j++) *q++ = n | 0x500;
         for (j = 0; j < 1; j++) *q++ = (u8)-n | 0x500;
     }
-    for (n = 2; n > 1; n--) {
+    for (n = 2; n >= 2; n--) {
         for (j = 0; j < 2; j++) *q++ = n | 0x400;
         for (j = 0; j < 2; j++) *q++ = (u8)-n | 0x400;
     }
-    for (n = 1; n > 0; n--) {
+    for (n = 1; n >= 1; n--) {
         for (j = 0; j < 4; j++) *q++ = n | 0x300;
         for (j = 0; j < 4; j++) *q++ = (u8)-n | 0x300;
     }
