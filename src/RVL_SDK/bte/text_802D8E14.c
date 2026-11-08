@@ -1059,6 +1059,31 @@ void fn_802D9C48(u8 *arg0) {
 #pragma dont_inline on
 #pragma scheduling reset
 
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void BteStartNameRequest9E6C(void) {
+    s16 *fn_802D5A20(s32);
+    M2C_UNK fn_802D92C0(s32);
+    void fn_802E347C(void *, s32);
+    void fn_802DA994(u8 *);
+    u8 *base = lbl_804D8AF8;
+    if (((u8 (*)(void *, s32))fn_802E347C)(M2C_FIELD(base,u8 **,4)+2,(s32)fn_802DA994)!=1) {
+        u8 *addr;
+        s16 *p;
+        fn_802D92FC((s32)(base+0x58));
+        addr=M2C_FIELD(base,u8 **,4)+2;
+        p=fn_802D5A20(0x110);
+        if(p) {
+            fn_802D8E14((u8 *)p+8,addr);
+            ((u8 *)p)[0xE]=0;
+            p[0]=0x204;
+            fn_802D92C0((s32)p);
+        }
+    }
+}
+#pragma pop
+
 void fn_802D9E6C(u8 *arg0) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
@@ -10170,6 +10195,7 @@ void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
+#pragma scheduling 7400
 void fn_802F2100(void *arg0,u32 event,void *data) {
  extern char lbl_8041DF50[],lbl_8041DF78[];
  void fn_802E7454(s32); void fn_802F6854(void*);
@@ -10177,14 +10203,13 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
  void fn_802F58C8(void*,s32,u32);
  void fn_802F62D8(void*,s32,s32,u32);
  M2C_UNK fn_802D5CB0(s32);
- u8 *callback; void *timer;
+ u8 *callback;
  if(lbl_804DBFA0[0]>=4U)fn_802D87A0((void*)0x80003,lbl_8041DF50,event);
  switch(event) {
  case 3:
  fn_802E7454((s32)(M2C_FIELD(arg0,u8**,0x10)+0x2a));fn_802F6854(arg0);break;
  case 7:
- timer=(u8*)arg0+0x18;
- M2C_FIELD(arg0,u32*,4)=4;fn_802D8D90(timer,3,60);
+ M2C_FIELD(arg0,u32*,4)=4;fn_802D8D90((u8*)arg0+0x18,3,60);
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,lbl_8041DF78,M2C_FIELD(arg0,u16*,0x14));
  callback=M2C_FIELD(arg0,u8**,0x30);
  M2C_FIELD(callback,void (**)(void*,u16,u16,u8),4)(M2C_FIELD(arg0,u8**,0x10)+0x2a,M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(callback,u16*,2),M2C_FIELD(arg0,u8*,0x36));break;
@@ -10196,6 +10221,7 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
  fn_802E7454((s32)(M2C_FIELD(arg0,u8**,0x10)+0x2a));fn_802F6854(arg0);break;
  }
 }
+#pragma scheduling reset
 
 #pragma push
 #pragma dont_inline on
