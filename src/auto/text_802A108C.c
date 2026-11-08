@@ -2034,20 +2034,23 @@ M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
 static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
  s32 start, next, size;
- s32 lock;
  start=*cursor;
  size=count*elem;
  next=(size+start+3)&~3;
  if(next-end>0) return 0;
- lock=(s32)obj+off+0x10;
+ {
+ s32 lock=(s32)obj+off+0x10;
  fn_803519D0(lock);
  fn_8029CC20((u8*)obj+off,start,size,elem);
  fn_80351AB0(lock);
+ }
  *cursor=next;
  return 1;
 }
 
 #pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  s32 fn_802A4C60(void*,void*,s32*,s32);
  s32 info[7]; s32 cursor=arg2;
@@ -2066,6 +2069,7 @@ s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  M2C_FIELD(arg0,s32*,0xE8)=arg3;
  return 1;
 }
+#pragma pop
 #pragma dont_inline on
 void *fn_802A4B90(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     void *fn_8029E5A0(void *);
