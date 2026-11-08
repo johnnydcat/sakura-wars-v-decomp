@@ -4875,7 +4875,7 @@ s32 fn_8018C2FC(void *arg0, s32 arg1) {
     void *fn_8001787C(s32);
     void *fn_801CC8E8(void *, void *, const char *, s32);
     void fn_801CCE20(void *, s32, s32);
-    s32 fn_801CD344(s32, s32);
+    s32 fn_801CD344();
     extern const char lbl_803C2210[];
     s32 temp_r31;
     void *var_r3;
@@ -32105,9 +32105,10 @@ s32 fn_801C548C(void *arg0) {
  actor=M2C_FIELD(lbl_8056FFBC,void **,0x68);
  if(actor && M2C_FIELD(actor,s32 *,0x3B4)==1) {
  s32 enabled=0;
- count=(s32 *)((u8 *)lbl_8056FFBC+0xBB0);
- out=(void **)((u8 *)lbl_8056FFBC+0xBB4);
- M2C_FIELD(lbl_8056FFBC,s32 *,0xBB0)=0;
+ void *global=lbl_8056FFBC;
+ count=&M2C_FIELD(global,s32 *,0xBB0);
+ out=&M2C_FIELD(global,void **,0xBB4);
+ *count=0;
  if(lbl_80570010) enabled=M2C_FIELD(lbl_80570010,u32 *,0x58)&1;
  if(enabled) {
  n=M2C_FIELD(lbl_8056FFBC,u32 *,0x3B4);
@@ -35112,16 +35113,11 @@ s32 fn_801CD344(s32 arg0, s32 arg1) {
     extern char lbl_8044B738[256];
     extern const char lbl_803C4B0C[];
     s32 name;
-    void *table;
     char *p;
-    table=M2C_FIELD(arg0,void**,0x18);
-    if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
-    else name=M2C_FIELD(table,s32**,0)[(u8)arg1];
+    name=fn_801CD344_GetName((const void *)arg0,(u8)arg1,0);
     fn_8021C474((s32)lbl_8044B738,name,0xFF);
     if ((s8)lbl_8044B738[0]==0) {
-        table=M2C_FIELD(arg0,void**,0x18);
-        if (table==0 || (u8)arg1>=M2C_FIELD(table,u8*,0xC)) name=0;
-        else name=M2C_FIELD(table,s32**,4)[(u8)arg1];
+        name=fn_801CD344_GetName((const void *)arg0,(u8)arg1,4);
         fn_8021C474((s32)lbl_8044B738,name,0xFF);
     }
     if ((s8)lbl_8044B738[0]==0) {
