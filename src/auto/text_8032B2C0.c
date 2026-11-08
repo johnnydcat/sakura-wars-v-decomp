@@ -139,6 +139,7 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma push
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  f32 zero[2]; f32 size[2]; Color8032B2C0 copy, color;
  u32 n; void *p; u32 flags; u8 *dst; u8 equal; u8 yes;
@@ -158,7 +159,7 @@ extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  dst[0]=copy.c[0]; dst[1]=copy.c[1]; dst[2]=copy.c[2]; dst[3]=copy.c[3];
  fn_803252F0((u8*)arg0+0xE4,M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u32*,0x50)>>28);
  zero[0]=lbl_803D8498; zero[1]=lbl_803D8498;
- if(M2C_FIELD(arg0,f32*,0x4C)==zero[0] && M2C_FIELD(arg0,f32*,0x50)==zero[1]) equal=yes;
+ if(M2C_FIELD(arg0,f32*,0x4C)==zero[0] && M2C_FIELD(arg0,f32*,0x50)==zero[1]) equal=color.c[0];
  if(equal && (M2C_FIELD(M2C_FIELD(arg0,void**,0x28),u32*,0x50)>>28)==1) {
  fn_8032A1C0(size,M2C_FIELD(arg0,void**,0x28),0);
  M2C_FIELD(arg0,f32*,0x4C)=size[0]; M2C_FIELD(arg0,f32*,0x50)=size[1];
