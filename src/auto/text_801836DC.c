@@ -30633,23 +30633,30 @@ void fn_801C2254(void *arg0) {
     u32 n;
     s32 i;
     u32 j;
+
     if (M2C_FIELD(arg0, u32 *, 4) & 0x20000000) {
         obj = M2C_FIELD(arg0, void **, 0x48);
         base = (void **) ((u8 *) obj + 0x34);
         n = M2C_FIELD(obj, u32 *, 0x1C0);
-        i=0;
- while ((u32)i < n) { fn_801B3C70(base[i], 1); ++i; }
-        i=0;
- while ((u32)i < n) { fn_801B0EA0(base[i]); ++i; }
+        for (i = 0; i < n; i++) {
+            fn_801B3C70(base[i], 1);
+        }
+        for (i = 0; i < n; i++) {
+            fn_801B0EA0(base[i]);
+        }
         for (i = 1; i >= 0; i--) {
             if (i != 1) {
                 for (j = 0; j < n; j++) {
-                    if (M2C_FIELD(base[j], u32 *, 0xB0) & 0x800) fn_801B3C70(base[j], i);
+                    if (M2C_FIELD(base[j], u32 *, 0xB0) & 0x800) {
+                        fn_801B3C70(base[j], i);
+                    }
                 }
             }
         }
         fn_801AFA4C(arg0);
-        if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) == 2) fn_801B05AC(arg0);
+        if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) == 2) {
+            fn_801B05AC(arg0);
+        }
     }
 }
 #pragma use_lmw_stmw reset
