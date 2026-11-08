@@ -5881,7 +5881,7 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
 #pragma push
 #pragma scheduling on
 s32 fn_802E5A60(u32 arg0) {
-    u8 fn_802EB944(s32, s8);
+    u8 fn_802EB944(s32, BteArg944);
     u8 *base = lbl_804D8ED8 + arg0 * 0x34;
     u16 state;
 
@@ -6769,9 +6769,7 @@ reject=1;
 } else {
 memcpy(base+0x27b4,arg0,6);
 memcpy(base+0x27ba,device+0x22,3);
-p=(u8*)fn_802E8700;
-M2C_FIELD(base,u8**,0x194c)=p;
-fn_802D8D90(base+0x193c,0x16,0x3c);
+BteStartCallbackTimer(base+0x193c,0x16,(void(*)(void))fn_802E8700,0x3c);
 ((void(*)(void*,void*,void*))M2C_FIELD(base,void**,0x1910))(arg0,device+0x22,device+0x35);
 }
 } else reject=1;
@@ -16661,7 +16659,7 @@ fn_802F19A4(M2C_FIELD(arg0,u16*,0x22),buffer);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 u8 *fn_80302260(u8 *arg0, u32 limit, u16 *out) {
-u32 len; u32 type; u32 size; s32 entry_size; u8 header; u8 *end; int i; u8 *p;
+u32 len; u32 type; u32 size; u32 entry_size; u8 header; u8 *end; int i; u8 *p;
 p=arg0+1; *out=0; type=*arg0 >> 3; size=*arg0&7; if (type!=6) return 0;
 switch (size) { case 1: len=2; break; case 2: len=4; break; case 4: len=16; break; case 5: len=*p++; break; case 6: len=(u16)((p[0]<<8)+p[1]); p+=2; break; case 7: len=(p[0]<<24)+(p[1]<<16)+(p[3]+(p[2]<<8)); p+=4; break; case 0: case 3: return 0; }
 if(len>=limit)return 0; end=p+len;
