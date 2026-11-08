@@ -265,7 +265,7 @@ typedef struct {
 
 M2C_UNK fn_8018CC3C();
 M2C_UNK fn_801978CC();
-M2C_UNK fn_8018CEA4();
+void fn_8018CEA4();
 
 #pragma cplusplus on
 extern "C" u32 fn_801B2D10(void *, s32);
@@ -34947,11 +34947,7 @@ void fn_80130624(void *arg0) {
  }
  owner=(char *)owner+4;index++;
  }
- {
- s32 base=M2C_FIELD(arg0,s32 *,0x60)+15;
- void *tbl=M2C_FIELD(arg0,void **,0x4C);
- entry=(char *)M2C_FIELD(tbl,void **,0x238)+base*12;
- }
+ entry=(char *)((M2C_FIELD(arg0,s32 *,0x60)+15)*12+(u32)M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x238));
  if(M2C_FIELD(entry,s32 *,0x3B0)>=0){
  f32 f;
  if(lbl_8056FF88!=0) result=M2C_FIELD((void *)lbl_8056FF88,void **,0x9C);
