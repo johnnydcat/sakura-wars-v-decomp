@@ -2,7 +2,15 @@
 #include "common.h"
 
 
-typedef struct { u32 words[20]; } PadExtension80;typedef struct { u32 x,y; } PadCopyPair;
+typedef struct { u32 words[20]; } PadExtension80;
+static inline f32 DeltaLenSq(const void *a, const void *b, f32 *delta) {
+ const f32 *p=(const f32*)a,*q=(const f32*)b;
+ f32 y=p[1]-q[1];
+ f32 x=p[0]-q[0];
+ f32 z=p[2]-q[2];
+ delta[1]=y; delta[0]=x; delta[2]=z;
+ return delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
+}typedef struct { u32 x,y; } PadCopyPair;
 static inline void CopyPadSample(void *dst, const void *src) {
  M2C_FIELD(dst,s32*,0)=M2C_FIELD(src,s32*,0);
  M2C_FIELD(dst,s32*,4)=M2C_FIELD(src,s32*,4);
