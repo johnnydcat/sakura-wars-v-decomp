@@ -779,7 +779,8 @@ void fn_802ACA20(void *arg0) {
             if (M2C_FIELD(arg0, u8 *, 0xA1) == 0) {
                 vol *= M2C_FIELD((char *) arg0 + i * 0x18, f32 *, 0x30);
             }
-            for (j = 0, off = i * 4; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
+            off = i * 4;
+            for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
                 if (M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC) != 0) {
                     fn_80296460(M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC), vol, 0);
                 }
@@ -797,7 +798,8 @@ void fn_802ACA20(void *arg0) {
     if (M2C_FIELD(arg0, u16 *, 0xA2) & 0x20) {
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
             pitch = fn_802AFA50(M2C_FIELD(arg0, f32 *, 0xB4) + M2C_FIELD((char *) arg0 + i * 0x18, f32 *, 0x40));
-            for (j = 0, off = i * 4; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
+            off = i * 4;
+            for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
                 if (M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC) != 0) {
                     fn_80296750(M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC), pitch);
                 }
@@ -807,7 +809,8 @@ void fn_802ACA20(void *arg0) {
     }
     if (M2C_FIELD(arg0, u16 *, 0xA2) & 0x100) {
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
-            for (j = 0, off = i * 4; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
+            off = i * 4;
+            for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
                 if (M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC) != 0) {
                     fn_802968E0(M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC), M2C_FIELD(arg0, u8 *, 0xA5), M2C_FIELD(arg0, f32 *, 0xB8));
                 }
@@ -817,32 +820,14 @@ void fn_802ACA20(void *arg0) {
     }
     if (M2C_FIELD(arg0, u16 *, 0xA2) & 0x80) {
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x90); i++) {
-            for (j = 0, off = i * 4; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
+            off = i * 4;
+            for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x8C); j++) {
                 if (M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC) != 0) {
                     fn_80296B10(M2C_FIELD((char *) arg0 + off + j * 0x10, void **, 0xC), M2C_FIELD(arg0, u8 *, 0xA4));
                 }
             }
         }
         M2C_FIELD(arg0, u16 *, 0xA2) &= ~0x80;
-    }
-}
-
-static inline void Voices_Stop_802ACCB0(u8 *self) {
-    void fn_80296DE0(void *);
-    u8 *colp;
-    u8 *slot;
-    s32 j;
-    s32 i;
-    colp = self;
-    for (j = 0; j < M2C_FIELD(self, s32 *, 0x8C); j++) {
-        slot = colp;
-        for (i = 0; i < M2C_FIELD(self, s32 *, 0x90); i++) {
-            if (M2C_FIELD(slot, void **, 0xC) != 0) {
-                fn_80296DE0(M2C_FIELD(slot, void **, 0xC));
-            }
-            slot += 4;
-        }
-        colp += 0x10;
     }
 }
 
