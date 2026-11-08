@@ -4382,16 +4382,16 @@ break;
 }
 
 #pragma opt_common_subs off
-M2C_UNK fn_80320D60(s32 a0, s32 a1, void *a2) {
+void fn_80320D60(s32 a0, s32 a1, void *a2) {
     s32 fn_80323B50(void *, void *);
     void fn_80317BF0(void *);
     void fn_8031A0F0(void *);
-    void *arg0;
-    s32 *arg2;
-    BOOL played;
-    void *obj;
-    const f32 *pool;
     s32 idx;
+    const f32 *pool;
+    void *obj;
+    BOOL played;
+    s32 *arg2;
+    void *arg0;
     s32 k, k1, k2, k3, k4, st, st1, mode, state;
     BOOL en;
 
@@ -4797,7 +4797,7 @@ extern "C" void fn_80323D50(void *arg0, s32 arg1, u32 arg2, void *arg3) {
     d = M2C_FIELD(arg0, s32 *, 8);
     switch (arg2) {
     case 1:
-        fn_80320D60(d, c, arg3);
+        fn_80320D60(d, c, (s32 *)arg3);
         break;
     case 2:
         fn_80321BB0(d, c);
