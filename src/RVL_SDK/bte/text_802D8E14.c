@@ -1632,6 +1632,7 @@ void fn_802D87E0(void *, const void *, u32, u32, u32);
 if (op == 0) {
 u8 *p;
 u8 *base;
+u8 *logp;
 s32 offset;
 u8 j, k;
 s32 found;
@@ -1658,7 +1659,8 @@ p[7] = b;
 p[6] = a;
 fn_802D8E14(p, arg3);
 p[8] = 1;
-if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, base[offset+7], base[offset+6], ((u8*)((u32)base+offset))[8]);
+logp=base+offset;
+if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, base[offset+7], base[offset+6], logp[8]);
 }
 return;
 }
@@ -2418,38 +2420,19 @@ void fn_802DD2B4(void *arg0, void *arg1) {
     s32 st;
 
     if ((u8)lbl_80570448 >= 5U) {
-        switch (M2C_FIELD(arg0, u16 *, 0x10)) {
-        case 4:
-            msg = str + 0x16C;
-            break;
-        case 5:
-            msg = str + 0x180;
-            break;
-        case 6:
-            msg = str + 0x194;
-            break;
-        case 7:
-            msg = str + 0x1AC;
-            break;
-        case 8:
-            msg = str + 0x1C4;
-            break;
-        case 9:
-            msg = str + 0x1D8;
-            break;
-        case 2:
-            msg = str + 0x1F0;
-            break;
-        case 0:
-        case 1:
-        case 3:
-        default:
-            msg = str + 0x200;
-            break;
+        switch ((u32)M2C_FIELD(arg0, u16 *, 0x10)) {
+        case 4: msg = str + 0x16C; break;
+        case 5: msg = str + 0x180; break;
+        case 6: msg = str + 0x194; break;
+        case 7: msg = str + 0x1AC; break;
+        case 8: msg = str + 0x1C4; break;
+        case 9: msg = str + 0x1D8; break;
+        case 2: msg = str + 0x1F0; break;
+        default: msg = str + 0x200; break;
         }
         fn_802D87C0((void *)0x504, str + 0x210, (u32)msg, M2C_FIELD(arg1, u32 *, 8));
     }
-    switch (M2C_FIELD(arg0, u16 *, 0x10)) {
+    switch ((u32)M2C_FIELD(arg0, u16 *, 0x10)) {
     case 4:
     case 6:
     case 8:
@@ -2494,9 +2477,6 @@ void fn_802DD2B4(void *arg0, void *arg1) {
         M2C_FIELD(arg0, u16 *, 0x10) = 0;
         if (evC[6] == 0) M2C_FIELD(arg0, u8 *, 0x1A) = 1;
         break;
-    case 0:
-    case 1:
-    case 3:
     default:
         if ((u8)lbl_80570448 >= 5U) fn_802D8780((void *)0x504, str + 0x23C);
         break;
@@ -3334,11 +3314,10 @@ void fn_802DF84C(u8 *arg0) {
 }
 #pragma function_align reset
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 void fn_802DF8D8(u8 *arg0) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 s32 fn_8021864C(void*,void*,s32);void *memcpy(void*,const void*,u32);
-u8 *p=lbl_804D8ED8+0x34;u16 mask,value,handle;u8 *q;u32 i;u8 version;u32 allowed,supported;
+u8 *p=lbl_804D8ED8+0x34;u8 *q;u16 value,handle;u32 i;u16 mask;u8 version;u32 allowed,supported;
 if(arg0[0]==0) {
 handle=arg0[1]+(arg0[2]<<8);
 for(i=0;i<4;i++,p+=0x11C) {
@@ -3358,7 +3337,6 @@ break;
 }
 }
 }
-#pragma opt_lifetimes reset
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 
@@ -5186,7 +5164,7 @@ void fn_802E3DC0(u8 *arg0) {
  extern u8 lbl_8041BE88[];extern const u8 lbl_805753B8[4],lbl_805753BC[4];
  void fn_802E4258(s32);s32 fn_802EB69C(u8*,u8,u8);s32 fn_802EB7A4(s32,u32,u8*,u8,u8);
  s16 *fn_802D5A20(s32);M2C_UNK fn_802D5CB0(s32);M2C_UNK memset(void*,s32,s32);
- u8 *state; u16 *counts;
+ u8 *state;
  u8 status;u8 *base=lbl_804D8ED8;
  u8 *lap;
  void (*callback)(u8*)=M2C_FIELD(base,void(**)(u8*),0x16b8);
@@ -5215,7 +5193,7 @@ void fn_802E3DC0(u8 *arg0) {
  state=lbl_804D8ED8;
  p=M2C_FIELD(state,s16**,0x16dc);
  if(p){fn_802D5CB0((s32)p);M2C_FIELD(state,void**,0x16dc)=0;}
- counts=(u16*)(state+0x16e0); counts[0]=counts[1]=0;
+ M2C_FIELD(state,u16*,0x16e0)=M2C_FIELD(state,u16*,0x16e2)=0;
  p=fn_802D5A20(0x708);M2C_FIELD(base,void**,0x16dc)=p;
  if(p){M2C_FIELD(base,u16*,0x16e2)=150;memset(p,0,0x708);}
  if(!(u8)fn_802EB69C(lap,base[0x1835],0))fn_802E4258(3);
@@ -10430,8 +10408,9 @@ case 29:return;
 #pragma opt_lifetimes off
 static inline void BteSetStateTimer(void *ccb, u32 state) {
     void fn_802D8D90(void *, s16, s32);
+    u8 *timer = (u8 *)ccb + 24;
     M2C_FIELD(ccb, u32 *, 4) = state;
-    fn_802D8D90((u8 *)ccb + 24, 3, 30);
+    fn_802D8D90(timer, 3, 30);
 }
 
 static inline void BteForwardPacket(void *ccb, void *data) {
