@@ -138,10 +138,9 @@ extern "C" void fn_8032B4C0(Base8032B2C0 *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma push
-#pragma optimization_level 3
 extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  f32 zero[2]; f32 size[2]; Color8032B2C0 copy, color;
- u32 n; void *p; u32 flags; u8 *dst; u8 equal; u8 yes=1;
+ u32 n; void *p; u32 flags; u8 *dst; u8 equal; u8 yes;
  p=M2C_FIELD(arg0,void**,0x28);
  n=M2C_FIELD(p,u32*,0x50)>>28;
  flags=M2C_FIELD(p,u32*,0x4C);
@@ -151,7 +150,7 @@ extern "C" void fn_8032B510(void *arg0, s32 arg1) {
  fn_80328FA0(M2C_FIELD(arg0,void**,0x28),n,arg1);
  p=M2C_FIELD(arg0,void**,0x28);
  fn_80328DB0(p,M2C_FIELD(p,u32*,0x50)>>28);
- equal=0;
+ equal=0; yes=1;
  color.c[3]=equal; color.c[0]=yes; color.c[1]=4; color.c[2]=60;
  copy=color;
  dst=fn_80328CA0(M2C_FIELD(arg0,void**,0x28))+(u8)n*4;
