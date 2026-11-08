@@ -22494,8 +22494,9 @@ s32 fn_80256B2C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  u32 next=M2C_FIELD(arg0,u32*,0x984);
  u32 *ptr=M2C_FIELD(arg0,u32**,0x98c);
  s32 result;
- register s32 value=word>>21;
- register s32 width=arg1[1]; s32 shift=arg1[2];
+ s32 remain;
+ s32 value=word>>21;
+ s32 width=arg1[1]; s32 shift=arg1[2];
  s16 entry;
  u32 extra;
  result=0;
@@ -22512,7 +22513,7 @@ s32 fn_80256B2C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  if(value==0) *arg2=*arg3;
  else {
  if(width!=0) {
- s32 remain=32-width;
+ remain=32-width;
  if(bits>=remain) {
  bits-=remain;
  if(bits!=0) {word|=next>>(width-bits);extra=word>>remain;word=next<<bits;}
@@ -22521,7 +22522,9 @@ s32 fn_80256B2C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  } else {extra=word>>remain;bits+=width;word<<=width;}
  {s32 adjusted; s32 delta; value<<=width;delta=(arg1[3]-1)-extra;adjusted=value+delta;if(value>0) adjusted=value-delta;value=adjusted;}
  }
- *arg3=*arg2=(s32)((value+=*arg3)<<shift)>>shift;
+ value+=*arg3;
+ *arg2=(s32)(value<<shift)>>shift;
+ *arg3=*arg2;
  }
  if(arg1[0]) *arg2*=2;
  }
