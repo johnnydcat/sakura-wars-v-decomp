@@ -11078,18 +11078,19 @@ void fn_803087A0(void);
 s32 fn_80308C10(void *);
 void *arg0=object;
 u32 start;
-u32 p=(u32)lbl_804552B8;
+u8 *p=lbl_804552B8;
 u8 *msg, *sub;
 u32 now, elapsed, wrap;
 s32 result;
 void (*cb)(s32,u8*,void*);
+sub=(u8*)((u32)p+12);
 if (!arg0) {
 msg=lbl_803CD380+0x118;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=(u8*)(p+12); M2C_FIELD(sub,s32*,8)=1;
+M2C_FIELD(sub,s32*,8)=1;
 result=fn_80308C10((u8*)arg0+0x28);
 M2C_FIELD(sub,s32*,8)=0;
 if(result<0) {
@@ -11111,7 +11112,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; sub=(u8*)(p+12); M2C_FIELD(sub,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(sub,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -31058,7 +31059,6 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
 
 #pragma push
 #pragma dont_inline off
-#pragma opt_pointer_analysis off
 s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 fn_80272BE8(s32, s32);
     M2C_UNK fn_80272DCC(M2C_UNK *);
@@ -31067,13 +31067,16 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     u8 *entry;
+    u8 (*entries)[0x74]=(u8(*)[0x74])arg0;
+    s32 slot;
     CfgSlot_80270088 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
     }
-    entry = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74;
-    dst = (CfgSlot_80270088 *)(entry + 0x13C8);
+    slot=SelectSlot_80270088(arg0);
+    entry=entries[slot];
+    dst=(CfgSlot_80270088 *)&entries[slot][0x13C8];
     if (M2C_FIELD(entry, s32 *, 0x13B8) != 4) {
         return fn_80272BE8(arg0, 0xFF000409);
     }
@@ -34306,15 +34309,15 @@ s32 rate=lbl_803D1EE0[index];
 s32 fps=fpsTab[index];
 s32 doubled;
 s32 ticks;
-s32 raw;
 s32 frames;
+s32 raw;
 s32 hours,minutes,seconds,frame,blocks,remain;
 const s32 *table;
 doubled=rate*2;
 ticks=(s32)fn_80286634(time,doubled,90000000);
 raw=(ticks>>1)-offset;
 M2C_FIELD(out,s16*,0x1e)=ticks&1;
-frames=raw>0?raw:0;
+if(raw>0) frames=raw; else frames=0;
 M2C_FIELD(out,s32*,0)=index;
 M2C_FIELD(out,s32*,4)=drop;
 if(drop) {
@@ -34784,7 +34787,7 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     s32 delta;
     s32 err;
 
-    if (M2C_FIELD(arg0, s32 *, 0xE7C) < M2C_FIELD(arg0, s32 *, 0xED4)) {
+    if (latest->v[9] < M2C_FIELD(arg0, s32 *, 0xED4)) {
         *last = *latest;
     }
     t0 = fn_80243920((void *)arg1, 0, 1);
@@ -46468,35 +46471,50 @@ u8 *fn_80290C60(u8 *arg0) {
 s32 *offset=lbl_80415738;
 u8 *dst=lbl_8048AA20;
 s32 begin;
+u8 *src;
 lbl_80570114=arg0;
 begin=lbl_80415738[0];
-memcpy(dst,arg0+begin,offset[1]-begin);
+src=arg0+begin;
+memcpy(dst,src,offset[1]-begin);
 begin=offset[1];
-memcpy(dst+1,lbl_80570114+begin,offset[2]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+1,src,offset[2]-begin);
 begin=offset[2];
-memcpy(dst+4,lbl_80570114+begin,offset[3]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+4,src,offset[3]-begin);
 begin=offset[3];
-memcpy(dst+8,lbl_80570114+begin,offset[4]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+8,src,offset[4]-begin);
 begin=offset[4];
-memcpy(dst+12,lbl_80570114+begin,offset[5]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+12,src,offset[5]-begin);
 begin=offset[5];
-memcpy(dst+16,lbl_80570114+begin,offset[6]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+16,src,offset[6]-begin);
 begin=offset[6];
-memcpy(dst+20,lbl_80570114+begin,offset[7]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+20,src,offset[7]-begin);
 begin=offset[7];
-memcpy(dst+27,lbl_80570114+begin,offset[8]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+27,src,offset[8]-begin);
 begin=offset[8];
-memcpy(dst+28,lbl_80570114+begin,offset[9]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+28,src,offset[9]-begin);
 begin=offset[9];
-memcpy(dst+29,lbl_80570114+begin,offset[10]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+29,src,offset[10]-begin);
 begin=offset[10];
-memcpy(dst+30,lbl_80570114+begin,offset[11]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+30,src,offset[11]-begin);
 begin=offset[11];
-memcpy(dst+32,lbl_80570114+begin,offset[12]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+32,src,offset[12]-begin);
 begin=offset[12];
-memcpy(dst+34,lbl_80570114+begin,offset[13]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+34,src,offset[13]-begin);
 begin=offset[13];
-memcpy(dst+35,lbl_80570114+begin,offset[14]-begin);
+src=lbl_80570114+begin;
+memcpy(dst+35,src,offset[14]-begin);
 return dst;
 }
 #pragma pop
