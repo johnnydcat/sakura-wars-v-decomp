@@ -10081,7 +10081,7 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- return ((self[0x349]=1),(M2C_FIELD(self,u32 *,0x34C)=0),0);
+ return ((self[0x349]=1),(M2C_FIELD(self,s32 *,0x34C)=0),0);
 }
 
 #pragma dont_inline off
@@ -11424,7 +11424,7 @@ void fn_8023FF6C(void *arg0) {
     s32 cnt;
     u8 *p;
     p = (u8 *)arg0;
-    d = 0; c = 0; b = 0; a = 0;
+    a = b = c = d = 0;
     if (M2C_FIELD(p, s32 *, 0x28)) {
         if ((s32)M2C_FIELD(p, u8 *, 3) == 1) {
             p = (u8 *)p + (M2C_FIELD(arg0, s32 *, 0x20) << 5);
@@ -38484,8 +38484,8 @@ if(fn_8027E748((s32)arg0,0x47)==1) {
 delta=M2C_FIELD(arg0,s32 *,0x1044)-M2C_FIELD(arg0,s32 *,0x1070);
 divisor=M2C_FIELD(lbl_80477270,s32 *,0x1A8);
 } else {
+{ s32 end=M2C_FIELD(arg0,s32 *,0x1084); s32 start=M2C_FIELD(arg0,s32 *,0x1070); delta=end-start; }
 divisor=M2C_FIELD(arg0,s32 *,0x1088);
-{ s32 start=M2C_FIELD(arg0,s32 *,0x1070); s32 end=M2C_FIELD(arg0,s32 *,0x1084); delta=end-start; }
 }
 result=limit < delta/divisor;
 }
@@ -38943,12 +38943,12 @@ if(index==0) {scale=0;rate=0x7512;}
 else {scale=1000;rate=lbl_803D1EE0[index];}
 result=fn_802865DC(M2C_FIELD(lbl_80477270,s32 *,0x1A8),scale,rate);
 fn_80272DCC(&lock1);
-M2C_FIELD(arg0,s32 *,0x1044)+=result;
-M2C_FIELD(arg0,s32 *,0x106C)=result+M2C_FIELD(arg0,s32 *,0x106C);
+M2C_FIELD(arg0,volatile s32 *,0x1044)=M2C_FIELD(arg0,volatile s32 *,0x1044)+result;
+M2C_FIELD(arg0,volatile s32 *,0x106C)=M2C_FIELD(arg0,volatile s32 *,0x106C)+result;
 fn_80272DD0(&lock1);
 result=fn_802865DC(M2C_FIELD(arg0,s32 *,0x1088),scale,rate);
 fn_80272DCC(&lock2);
-M2C_FIELD(arg0,s32 *,0x1084)+=result;
+M2C_FIELD(arg0,volatile s32 *,0x1084)=M2C_FIELD(arg0,volatile s32 *,0x1084)+result;
 fn_80272DD0(&lock2);
 }
 }
@@ -46653,13 +46653,13 @@ void *fn_80290E2C(s32 arg0) {
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
     s32 begin;
-    s32 size;
     s32 first;
+    s32 size;
 
     lbl_80570114 = (u8 *) arg0;
     first = lbl_80415778[0];
     size = offset[1] - first;
-    memcpy(dst, (u8 *) arg0 + first, size);
+    memcpy(dst, first + (u8 *) arg0, size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
     begin = offset[2];
