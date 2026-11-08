@@ -740,10 +740,7 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
 
 #pragma inline_depth(3)
 #pragma cplusplus on
-#pragma push
-#pragma opt_lifetimes off
 extern "C" void fn_803263C0(void *arg0,s32 arg1) {
- ListIter8032 a(0),b(0),c(0);
  Type80326 *wanted=lbl_804E73D0;
  u8 *obj=(u8*)arg0;
  u8 *end1,*end2,*end3;
@@ -751,19 +748,18 @@ extern "C" void fn_803263C0(void *arg0,s32 arg1) {
  SetTree80326(obj,arg1,wanted);
  value=arg1;
  end1=obj+0x14;
- for(a=ListIter8032(M2C_FIELD(obj,void**,0x14));a!=ListIter8032(end1);a++) {
+ for(ListIter8032 a(M2C_FIELD(obj,void**,0x14));a!=ListIter8032(end1);a++) {
  obj=(u8*)a.node-4;
  SetTree80326(obj,value);
  end2=obj+0x14;
- for(b=ListIter8032(M2C_FIELD(obj,void**,0x14));b!=ListIter8032(end2);b++) {
+ for(ListIter8032 b(M2C_FIELD(obj,void**,0x14));b!=ListIter8032(end2);b++) {
  obj=(u8*)b.node-4;
  SetTree80326(obj,value);
  end3=obj+0x14;
- for(c=ListIter8032(M2C_FIELD(obj,void**,0x14));c!=ListIter8032(end3);c++) fn_803263C0((u8*)c.node-4,value);
+ for(ListIter8032 c(M2C_FIELD(obj,void**,0x14));c!=ListIter8032(end3);c++) fn_803263C0((u8*)c.node-4,value);
  }
  }
 }
-#pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus off
