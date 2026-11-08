@@ -1,5 +1,22 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void FinishConfSave589D0(void) {
+    extern M2C_UNK Control_804EF140[100];
+    extern u8 BgJobStatus_80570808,lbl_8057081D;
+    M2C_UNK fn_803545C0(M2C_UNK *);
+    u8 *end=(u8*)Control_804EF140;
+    void (*callback)(s32);
+    u32 zero;
+    if(M2C_FIELD(end,s32*,0x188))lbl_8057081D=1;
+    callback=M2C_FIELD(end,void (**)(s32),0x184);
+    if(callback){
+        zero=0;
+        M2C_FIELD(end,void (**)(s32),0x184)=(void (*)(s32))zero;
+        callback(M2C_FIELD(end,s32*,0x188));
+        if(M2C_FIELD(end,u32*,0)!=zero)fn_803545C0((M2C_UNK*)end);
+    }
+    BgJobStatus_80570808=M2C_FIELD(end,s32*,0x188);
+}
 #pragma push
 #pragma always_inline on
 static inline s32 EffectivePriorityA0(void *thread) {
@@ -10092,7 +10109,7 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
 
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row; s32 currentX; u32 col; s32 shade; u32 *rowData;
+ u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row; s32 currentX; u32 col; s32 shade; s32 off; u32 *rowData;
  nextLine:
  if(height-24<top) return;
  x=left;dst=buffer+2*(left+top*width);
@@ -10105,8 +10122,7 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  rowData=&glyph[(row&7)+(row>>3)*24];
  for(currentX=x,col=0;col<24;currentX++,col++){
  shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
- if(shade){s32 off; off=2*((s32)col+rowOffset);
- shade=(s32)color[0]*shade;
+ if(shade){off=2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
  shade = (shade*239)/255; dst[off]=shade/15+16;
  if(currentX&1){dst[off-1]=color[1];dst[off+1]=color[2];}
  else {dst[off-1]=color[2];dst[off+1]=color[1];}
