@@ -42,7 +42,6 @@ static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline f32 MulKeepB4E48(f32 a, f32 b) { return a * b; }
 static inline u32 MenuFlags63AC(void *p) { return M2C_FIELD(p,u32*,4); }
 static inline void MenuSetFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)|=mask; }
 static inline void MenuClearFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)&=~mask; }
@@ -9417,10 +9416,9 @@ f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
     extern const f32 lbl_80571DD4;
     extern const f32 lbl_80571DE0;
     f32 temp_f4;
-    f32 *new_var;
 
     temp_f4 = lbl_80571DD4 - farg0;
-    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * ((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)) * (*(new_var = &farg0)))));
+    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * ((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)) * (f32) farg0)));
 }
 #pragma optimization_level reset
 
