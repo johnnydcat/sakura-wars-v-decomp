@@ -30893,7 +30893,7 @@ retry:
     M2C_FIELD(arg0, s32 *, 0x58) = 10;
     mode = -1;
     if ((M2C_FIELD(arg0, u32 *, 4) & 0x8000) && (M2C_FIELD(arg0, u32 *, 4) & 0x4000)) {
-        M2C_FIELD(arg0, s32 *, 4) &= ~0x4000;
+        M2C_FIELD(arg0, volatile u32 *, 4) &= ~0x4000;
         mode = 2;
         v.obj = NULL;
         v.value.i = 1;
