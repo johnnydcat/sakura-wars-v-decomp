@@ -4598,6 +4598,7 @@ static inline void CriFinish8022F270(void *arg0) {
 }
 #pragma pop
 
+#pragma opt_lifetimes off
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
  fn_802371E4();
@@ -4613,6 +4614,7 @@ void fn_8022F2E8(s32 arg0) {
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
  fn_802371E8();
 }
+#pragma opt_lifetimes reset
 
 void fn_8022F3C8(void *arg0, s32 arg1, s32 arg2) {
     void fn_802371E4(void);
@@ -11421,8 +11423,8 @@ void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     s32 cnt;
     u8 *p;
-    d = 0; c = 0; b = 0; a = 0;
     p = (u8 *)arg0;
+    d = 0; c = 0; b = 0; a = 0;
     if (M2C_FIELD(p, s32 *, 0x28)) {
         if ((s32)M2C_FIELD(p, u8 *, 3) == 1) {
             p = (u8 *)p + (M2C_FIELD(arg0, s32 *, 0x20) << 5);
@@ -25567,6 +25569,7 @@ void fn_8025DC58(void) {
 }
 #pragma use_lmw_stmw reset
 
+static inline s32 *TableAt_8025DD2C(u8 *tbl, s32 off) { return (s32 *)(tbl + off); }
 #pragma push
 #pragma opt_strength_reduction off
 s32 *fn_8025DD2C(s32 *arg0) {
@@ -46648,8 +46651,8 @@ void *fn_80290E2C(s32 arg0) {
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
     s32 begin;
-    s32 first;
     s32 size;
+    s32 first;
 
     lbl_80570114 = (u8 *) arg0;
     first = lbl_80415778[0];
