@@ -1515,7 +1515,6 @@ void fn_800F07E4(void *arg0) {
     }
 }
 #pragma fp_contract reset
-#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 extern "C" void fn_800F09BC(void *arg0) {
