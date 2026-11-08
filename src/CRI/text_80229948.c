@@ -548,13 +548,6 @@ extern s32 lbl_8044ED58;
 typedef struct CriLogEntry { u8 type, phase; u16 serial; void *object; s32 arg0, arg1; } CriLogEntry;
 extern u8 lbl_8044EC38[256];
 extern u8 lbl_8044ED38[32];
-static inline void CriLog_Put(u8 type, u8 phase, u16 serial, void *object, s32 a0, s32 a1) {
-    s32 index = lbl_8044ED58 % 16;
-    CriLogEntry *entry = (CriLogEntry *)(lbl_8044EC38 + index * 16);
-    entry->type = type; entry->phase = phase; entry->serial = serial;
-    entry->object = object; entry->arg0 = a0; entry->arg1 = a1;
-    lbl_8044ED58 = index + 1;
-}
 #pragma push
 #pragma sdata_threshold 0
 extern s16 *lbl_804728A0, *lbl_804729A8;
@@ -3491,8 +3484,7 @@ void fn_8022D6A8(void *arg0) {
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type; s32 size;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- size=range.size;
- if(size<=0){
+ if((size=range.size)<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3501,8 +3493,7 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  size=range.size;
-  if(size<0x10){
+  if((size=range.size)<0x10){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
