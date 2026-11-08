@@ -1203,6 +1203,7 @@ void fn_802DA2BC(void *arg0){
 
 #pragma push
 #pragma dont_inline on
+#pragma peephole off
 #pragma global_optimizer off
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
@@ -1409,7 +1410,12 @@ void fn_802DAA20(u8 *arg0) {
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
  u8 *p;
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
- if((p=(u8*)fn_802D5A20(0x110)) != 0) {fn_802D8E14(p+8,lbl_804D8AF8+0x1a); fn_8021C474(p+14,(s32)(arg0+4),32); fn_802D92C0((M2C_FIELD(p,u16*,0)=0x204,(s32)p));}
+ p=(u8*)fn_802D5A20(0x110);
+ if(p == NULL) return;
+ fn_802D8E14(p+8,lbl_804D8AF8+0x1a);
+ fn_8021C474(p+14,(s32)(arg0+4),32);
+ *(u16*)p=0x204;
+ fn_802D92C0((s32)p);
 #pragma dont_inline reset
 }
 #pragma pop
@@ -2792,8 +2798,7 @@ void fn_802DDD78(u32 arg0,u32 arg1,u32 arg2,void *arg3) {
 
 #pragma push
 #pragma dont_inline on
-#pragma push
-#pragma scheduling reset
+#pragma scheduling 7400
 void fn_802DE010(s8 arg0,s32 arg1) {
  void fn_802D70B0(void); void fn_802D70C0(void);
  M2C_UNK fn_802D92C0(s32);
@@ -2801,11 +2806,12 @@ void fn_802DE010(s8 arg0,s32 arg1) {
  M2C_UNK memset(void *,s32,s32);
  extern const u8 lbl_805753B0[8];
  s16 *p;
+ s32 q;
  fn_802D70B0(); fn_802D92AC(0x17,(s32)lbl_805753B0); fn_802D70C0();
  p=fn_802D5A20(0x34);
- if(p) {memset(p,0,0x34); p[0]=0x170C; M2C_FIELD(p,s32*,0x30)=arg1; ((u8*)p)[8]=arg0; fn_802D92C0((s32)p);}
+ if(p) {q=(s32)p; memset(p,0,0x34); p[0]=0x170C; M2C_FIELD(p,s32*,0x30)=arg1; ((u8*)p)[8]=arg0; fn_802D92C0(q);}
 }
-#pragma pop
+#pragma scheduling reset
 void fn_802DE098(void) {
     s16 *fn_802D5A20(s32);
     M2C_UNK fn_802D92C0(s32);
@@ -8266,13 +8272,12 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 #pragma scheduling on
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 *pp;
- if(p==NULL && (p=fn_802D5BC0(2))==NULL) return 0;
- p->len=5;
- p->offset=0;
- pp=p->data;
- pp[0]=4; pp[1]=8; pp[2]=2; pp[3]=a; pp[4]=a>>8;
- fn_802E96E8(p);return 1;
+ BteCommandHeader *q = p;
+ if(q==NULL) { q=fn_802D5BC0(2); if(q==NULL) return 0; }
+ q->len=5;
+ q->offset=0;
+ q->data[0]=4; q->data[1]=8; q->data[2]=2; q->data[3]=a; q->data[4]=a>>8;
+ fn_802E96E8(q);return 1;
 }
 #pragma pop
 
