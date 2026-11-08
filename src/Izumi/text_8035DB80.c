@@ -1385,7 +1385,8 @@ void fn_8035E150(void *arg0) {
 }
 
 #pragma scheduling on
-void fn_8035E1D4(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_8035E1D4(void *arg0) {
 M2C_UNK fn_8039B6E0(M2C_UNK,M2C_UNK);
 M2C_UNK fn_8039B744(s32,M2C_UNK);
 M2C_UNK fn_8039B7C8(s32,M2C_UNK);
@@ -1399,7 +1400,7 @@ M2C_UNK fn_8039D388(s32);
 M2C_UNK fn_8039D398(f32);
 M2C_UNK fn_8039D3AC(s32);
 extern f32 lbl_803D8778[];
-f32 v[4];
+
 s32 a,b;
 u32 flags;
 fn_8039B8B4(-0x506,0);
@@ -1407,7 +1408,7 @@ flags=M2C_FIELD(arg0,u32 *,0x10);
 if(flags&0x30000023){
 f32 z,y,x,w;
 w=M2C_FIELD(arg0,f32 *,12);x=M2C_FIELD(arg0,f32 *,0);y=M2C_FIELD(arg0,f32 *,4);z=M2C_FIELD(arg0,f32 *,8);
-v[0]=x;v[1]=y;v[2]=z;v[3]=w;
+f32 v[4]={x,y,z,w};
 if(flags&1){fn_8039B8B4(-1,0x100);fn_8039BFD8(v);}
 else if(flags&2){fn_8039B8B4(-1,0x400);fn_8039C038(v);}
 flags=M2C_FIELD(arg0,u32 *,0x10);
@@ -1426,6 +1427,7 @@ fn_8039D388(((M2C_FIELD(arg0,u32 *,0x10)>>16)&1)^1);
 fn_8039D398(M2C_FIELD(arg0,f32 *,0x3C));
 fn_8039D3AC((M2C_FIELD(arg0,u32 *,0x10)>>22)&1);
 }
+#pragma cplusplus reset
 
 #pragma pop
 
@@ -1841,17 +1843,19 @@ s32 fn_8035EC28(void *arg0, void *arg1) {
 
 #pragma push
 #pragma auto_inline off
+#pragma opt_lifetimes off
 #pragma scheduling off
 M2C_UNK fn_8035ECF4(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
 f32 vz,vy,vx;
 if(arg1){vx=M2C_FIELD(arg0,f32*,0xC0);vy=M2C_FIELD(arg0,f32*,0xC4);vz=M2C_FIELD(arg0,f32*,0xC8);
 vx+=x;vy+=y;vz+=z;
 M2C_FIELD(arg0,f32*,0xC0)=vx;M2C_FIELD(arg0,f32*,0xC4)=vy;M2C_FIELD(arg0,f32*,0xC8)=vz;}
-if(arg2){f32 vz,vy,vx;vx=M2C_FIELD(arg0,f32*,0xD0);vz=M2C_FIELD(arg0,f32*,0xD8);vx+=x;vy=M2C_FIELD(arg0,f32*,0xD4);vz+=z;vy+=y;
-M2C_FIELD(arg0,f32*,0xD0)=vx;M2C_FIELD(arg0,f32*,0xD4)=vy;M2C_FIELD(arg0,f32*,0xD8)=vz;}
+if(arg2){vx=M2C_FIELD(arg0,f32*,0xD0);vz=M2C_FIELD(arg0,f32*,0xD8);vx+=x;vy=M2C_FIELD(arg0,f32*,0xD4);vz+=z;y=vy+y;
+M2C_FIELD(arg0,f32*,0xD0)=vx;M2C_FIELD(arg0,f32*,0xD4)=y;M2C_FIELD(arg0,f32*,0xD8)=vz;}
 M2C_FIELD(arg0,s32*,0xF4)=1;
 }
 #pragma scheduling reset
+#pragma opt_lifetimes reset
 M2C_UNK fn_8035ED58(s32 arg0, f32 x, f32 y, f32 z, s32 arg1, s32 arg2) {
     extern const f32 lbl_80575604;
     extern u8 lbl_804396A0[48];
@@ -3100,6 +3104,7 @@ void fn_8036108C(s32 arg0, void *arg1) {
 }
 
 #pragma global_optimizer off
+#pragma opt_lifetimes on
 s32 fn_803610E8(void *arg0, s32 arg1) {
     M2C_UNK fn_80388968(s32);
     M2C_UNK fn_80388A78(s32, s32, s32);
@@ -3314,7 +3319,6 @@ s32 fn_803610E8(void *arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma global_optimizer reset
 
 #pragma cplusplus off
 s32 fn_80361698(void *arg0) {
@@ -3730,7 +3734,8 @@ s32 obj,task,flags;
 if (!arg0) return 0;
 if (arg1<=2) return 0;
 if (arg2<=2) return 0;
-if (!(obj=fn_80372F34(0x64))) return 0;
+obj=fn_80372F34(0x64);
+if (!obj) return 0;
 flags=2; if(!arg3) flags=0;
 fn_8039289C(obj,3,flags);
 fn_8039316C(obj,arg0,arg1,arg2);
@@ -5124,81 +5129,100 @@ void fn_8036491C(u8 *arg0, s32 arg1) {
     }
 }
 
-#pragma use_lmw_stmw on
-s32 fn_803649E0(u8 *arg0,s32 arg1,u16 arg2,u32 arg3) {
- u8 *fn_80365348(u8*,u32);
- s32 fn_80364CF4(void*,u16);
- u8 fn_80363F84(s32);
- M2C_UNK DCFlushRange(void*,u32);
- u8 *ret;
- s32 col,row,i,y,x;
- u8 byte;
- u8 pixel;
- s32 shift;
- u8 lo,hi;
- u8 *src;
- u32 off,a,b;
- if(!M2C_FIELD(arg0,void**,0xE3C)) return 0;
- pixel=0;
- if(arg3==1) ret=fn_80365348(arg0,arg2);
- else ret=(u8*)fn_80364CF4(arg0,arg2);
- if(!ret) return 0;
- x=0; y=0;
- if(arg1&1) x=1;
- if(arg1&2) y=1;
- if(arg1&4) x+=2;
- if(arg1&8) y+=2;
- if(arg1&0x10) x+=4;
- if(arg1&0x20) y+=4;
- if(arg1&0x40) x+=8;
- if(arg1&0x80) y+=8;
- i=0;
- switch(M2C_FIELD(arg0,s32*,0xDD8)) {
- case 2: shift=3; break;
- case 4: shift=1; break;
- }
- for(row=0;row<M2C_FIELD(arg0,u16*,0xDE2);row++) {
-  src=ret+i;
-  for(col=0;col<M2C_FIELD(arg0,u16*,0xDE0);col+=2) {
-   hi=0;
-   byte=*src;
-   lo=0;
-   switch(M2C_FIELD(arg0,s32*,0xDD8)) {
-   case 2:
-    pixel=fn_80363F64((u8)(byte>>(shift*2)));
-    if(--shift<0) { shift=3; i++; src++; }
-    break;
-   case 4:
-    lo=fn_80363F84((u8)(byte>>(shift*4)));
-    hi=fn_80363F84((u8)(byte>>(shift*4+2)));
-    if(--shift<0) { shift=1; i++; src++; }
-    pixel=(u8)((lo<<4)|hi);
-    break;
-   case 8:
-    lo=fn_80363FA4(byte);
-    hi=fn_80363FA4((byte>>4)&0xF);
-    i++; src++;
-    pixel=(u8)((lo<<4)|hi);
-    break;
-   case 16:
-    pixel=(u8)(((byte&0xF)<<4)|(byte>>4));
-    hi=(byte>>4)&0xF;
-    lo=byte&0xF;
-    i++; src++;
-    break;
-   }
-   a=row+x*M2C_FIELD(arg0,u16*,0xDE8);
-   b=col+y*M2C_FIELD(arg0,u16*,0xDE8);
-   off=(((b>>3)+(a>>3)*(((u32)M2C_FIELD(arg0,u16*,0xDE6)+7)>>3))<<5)+(((b>>1)&3)+((a&7)<<2));
-   if(pixel) M2C_FIELD(arg0,u8**,0xE3C)[off]=(u8)((hi<<4)|lo);
-   else M2C_FIELD(arg0,u8**,0xE3C)[off]=0;
-   pixel=0;
+#pragma push
+#pragma opt_lifetimes off
+s32 fn_803649E0(void *arg0, s32 arg1, u16 arg2, u32 arg3)
+{
+  u8 *fn_80365348(u8 *, u32);
+  s32 fn_80364CF4(void *, u16);
+  u8 fn_80363F84(s32);
+  M2C_UNK DCFlushRange(void *, u32);
+  u8 *ret;
+  s32 col;
+  s32 row;
+  s32 i;
+  s32 y;
+  s32 x;
+  u8 byte;
+  u8 pixel;
+  s32 shift;
+  u8 lo;
+  u8 hi;
+  u8 *src;
+  u32 off;
+  u32 a;
+  u32 b;
+  if (!(M2C_FIELD(arg0, void **, 0xE3C)))
+    return 0;
+  pixel = 0;
+  if (arg3 == 1)
+    ret = fn_80365348(arg0, arg2);
+  else
+    ret = (u8 *) fn_80364CF4(arg0, arg2);
+  if (!ret)
+    return 0;
+  x = 0;
+  y = 0;
+  if (arg1 & 1) x = 1;
+  if (arg1 & 2) y = 1;
+  if (arg1 & 4) x += 2;
+  if (arg1 & 8) y += 2;
+  if (arg1 & 0x10) x += 4;
+  if (arg1 & 0x20) y += 4;
+  if (arg1 & 0x40) x += 8;
+  if (arg1 & 0x80) y += 8;
+  i = 0;
+  switch (M2C_FIELD(arg0, s32 *, 0xDD8))
+  {
+    case 2: shift = 3; break;
+    case 4: shift = 1; break;
   }
- }
- DCFlushRange(M2C_FIELD(arg0,void**,0xE3C),off+1);
- return 1;
+  for (row = 0; row < (M2C_FIELD(arg0, u16 *, 0xDE2)); row++)
+  {
+    src = ret + i;
+    for (col = 0; col < (M2C_FIELD(arg0, u16 *, 0xDE0)); col += 2)
+    {
+      hi = (lo = 0);
+      byte = *src;
+      switch (M2C_FIELD(arg0, s32 *, 0xDD8))
+      {
+        case 2:
+          pixel = fn_80363F64((u8) (byte >> (shift * 2)));
+          if ((--shift) < 0) { shift = 3; i++; src++; }
+          break;
+        case 4:
+          lo = fn_80363F84((u8) (byte >> (shift * 4)));
+          hi = fn_80363F84((u8) (byte >> ((shift * 4) + 2)));
+          if ((--shift) < 0) { shift = 1; i++; src++; }
+          pixel = (u8) ((lo << 4) | hi);
+          break;
+        case 8:
+          lo = fn_80363FA4(byte);
+          hi = fn_80363FA4((byte >> 4) & 0xF);
+          i++; src++;
+          pixel = (u8) ((lo << 4) | hi);
+          break;
+        case 16:
+          pixel = (u8) (((byte & 0xF) << 4) | (byte >> 4));
+          hi = (byte >> 4) & 0xF;
+          lo = byte & 0xF;
+          i++; src++;
+          break;
+      }
+      a = row + (x * (M2C_FIELD(arg0, u16 *, 0xDE8)));
+      b = col + (y * (M2C_FIELD(arg0, u16 *, 0xDE8)));
+      off = (((b >> 3) + ((a >> 3) * ((((u32) (M2C_FIELD(arg0, u16 *, 0xDE6))) + 7) >> 3))) << 5) + (((b >> 1) & 3) + ((a & 7) << 2));
+      if (pixel)
+        (M2C_FIELD(arg0, u8 **, 0xE3C))[off] = (u8) ((hi << 4) | lo);
+      else
+        (M2C_FIELD(arg0, u8 **, 0xE3C))[off] = 0;
+      pixel = 0;
+    }
+  }
+  DCFlushRange(M2C_FIELD(arg0, void **, 0xE3C), off + 1);
+  return 1;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 
 void fn_80364C90(void *arg0, s32 arg1) {
     s32 fn_8036734C(void *, s32, s32);
@@ -5447,12 +5471,14 @@ s32 fn_80365460(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xE4C) != 0;
 }
 
-#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_common_subs off
 void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, s32 x, s32 y, u32 clip) {
  u8 fn_80363F84(s32);
  u32 px;
  s32 dx;
- u8 mask, initial, value, output;
+ u8 mask, initial, value;
+ u16 output;
  u32 col,row;
  s32 offset;
  if(clip==0) clip=width;
@@ -5482,12 +5508,12 @@ void fn_80365474(void *arg0, u8 *src, s32 mode, u32 width, u32 height, u8 *dst, 
     { u32 pixel=value; if(pixel) { if(px&1) pixel=value<<4; output=pixel; } }
     break;
    }
-   if(col<clip && output) dst[(dx+M2C_FIELD(arg0,u16 *,0xDE4)*(s32)(y+row))/2]|=output;
+   if(col<clip && (u8)output) dst[(dx+M2C_FIELD(arg0,u16 *,0xDE4)*(s32)(y+row))/2]|=output;
    output=0;
   }
  }
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma pop
 
