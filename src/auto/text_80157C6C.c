@@ -617,11 +617,10 @@ extern "C" M2C_UNK fn_8000ECA8(const char*,...);
 #pragma global_optimizer reset
 #pragma opt_common_subs off
 extern "C" void fn_801583F8(void *arg0){
-
 extern const f32 lbl_8057305C,lbl_80573064;extern char lbl_803C0480[];
 Motion8015 motion;void *obj,*data;f32 inv,x;s16 rem,pad,count,step;s32 start;
-if(M2C_FIELD(arg0,u32*,4)&8)return;
-M2C_FIELD(arg0,u32*,4)=8|M2C_FIELD(arg0,u32*,4);
+if(M2C_FIELD(arg0,volatile u32*,4)&8)return;
+M2C_FIELD(arg0,volatile u32*,4)|=8;
 data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
 step=M2C_FIELD(data,s16*,0x7E);count=M2C_FIELD(data,s16*,0x78);
 rem=count%step;pad=rem ? rem : step;
@@ -773,7 +772,8 @@ extern const f32 lbl_80573068;
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
 f32 scale=lbl_80573068;
 struct Entry804027B8 *e=&lbl_804027B8[arg1];
-void *obj=M2C_FIELD(M2C_FIELD(arg0,u8**,0x60),void**,e->index*4);
+void **objs=M2C_FIELD(arg0,void***,0x60);
+void *obj=objs[e->index];
 s32 fn_801C0B18(s32);
 s32 level;
 void *data;
@@ -1174,54 +1174,58 @@ void fn_80159EE8(void *arg0, f32 farg0) {
 }
 #pragma auto_inline reset
 
+#pragma push
+#pragma opt_propagation off
+#pragma opt_common_subs off
 M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
     s32 fn_8015B594(const void *);
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
     void fn_8015A0F0(Obj8015 *, s32, s32, f32);
     s32 fn_8015ABE4(void *, s32);
     extern const f32 lbl_8057305C;
-    void *temp;
-    s32 state;
+    void *self = arg0;
     s32 offset;
+    s32 state;
     s32 dir;
-    s32 v;
+    s32 cur;
+    void *temp;
 
-    state = fn_8015B594(arg0);
-    dir = M2C_FIELD(arg0, s32 *, 0x220) % 4;
-    M2C_FIELD(arg0, s32 *, 0x50) = dir;
+    state = fn_8015B594(self);
+    dir = M2C_FIELD(self, s32 *, 0x220) % 4;
+    M2C_FIELD(self, s32 *, 0x50) = dir;
     if (dir != state) {
-        M2C_FIELD(arg0, s32 *, 0x210) = dir;
-        temp = M2C_FIELD(arg0, void **, 0x60);
-        M2C_FIELD(arg0, s32 *, 0x50) = state;
+        M2C_FIELD(self, s32 *, 0x210) = dir;
+        temp = M2C_FIELD(self, void **, 0x60);
+        M2C_FIELD(self, s32 *, 0x50) = state;
         fn_80165394(M2C_FIELD(temp, void **, 0x2C), 0x24, 0, -1, lbl_80573054, lbl_80573054);
-        dir = M2C_FIELD(arg0, s32 *, 0x210);
+        cur = M2C_FIELD(self, s32 *, 0x210);
         offset = 0;
         do {
-            v = isFlagged84();
-            if (v != 0) {
+            if (isFlagged84()) {
                 offset++;
-                dir--;
+                cur--;
             } else {
                 offset--;
-                dir++;
+                cur++;
             }
-            if (dir == 4) {
-                dir = 0;
-            } else if (dir == -1) {
-                dir = 3;
+            if (cur == 4) {
+                cur = 0;
+            } else if (cur == -1) {
+                cur = 3;
             }
-        } while (dir != M2C_FIELD(arg0, s32 *, 0x50));
-        fn_8015A0F0(arg0, offset * 0x2D, 0, farg0);
+        } while (cur != M2C_FIELD(self, s32 *, 0x50));
+        fn_8015A0F0(self, offset * 0x2D, 0, farg0);
         if (lbl_8057305C != farg0) {
             if (offset < 0) {
-                fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x5C), 0x3A, 0, -1, lbl_80573054, lbl_80573054);
+                fn_80165394(M2C_FIELD(M2C_FIELD(self, void **, 0x60), void **, 0x5C), 0x3A, 0, -1, lbl_80573054, lbl_80573054);
             } else if (offset > 0) {
-                fn_80165394(M2C_FIELD(M2C_FIELD(arg0, void **, 0x60), void **, 0x5C), 0x39, 0, -1, lbl_80573054, lbl_80573054);
+                fn_80165394(M2C_FIELD(M2C_FIELD(self, void **, 0x60), void **, 0x5C), 0x39, 0, -1, lbl_80573054, lbl_80573054);
             }
         }
-        fn_8015ABE4(arg0, 0);
+        fn_8015ABE4(self, 0);
     }
 }
+#pragma pop
 
 void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     typedef struct { s32 type; f32 a, b, c; s32 cur; s32 angle; } Rot8015;
@@ -1290,6 +1294,8 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     }
 }
 
+#pragma push
+#pragma opt_lifetimes off
 f32 fn_8015A540(void *arg0, f32 t) {
  M2C_UNK fn_80165394(void *,s32,s32,s32,f32,f32);
  M2C_UNK fn_801654C8(void *,s32,s32,f32,f32,f32);
@@ -1320,6 +1326,7 @@ f32 fn_8015A540(void *arg0, f32 t) {
  M2C_FIELD(obj,u16*,0x128)&=0xBFFF;
  }
 }
+#pragma pop
 
 void fn_8015A74C(void *arg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
