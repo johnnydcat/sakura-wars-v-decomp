@@ -673,6 +673,10 @@ typedef struct {
     void *a;
     void *b;
     u8 pad[0x60];
+    void *result;
+    s32 zero1, zero2;
+    void *param;
+    s32 count;
 } Param80382E3C;
 
 void *fn_80366F68(void *arg0) {
@@ -3817,32 +3821,39 @@ void fn_8036D040(s32 arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
-extern "C" s32 fn_8036D058(s32 arg0,s32 arg1,s32 arg2){
-void *fn_80362AA4(s32,s32,s32);
-s32 fn_80372F34(s32);
-void fn_803914A0(s32,s32);
-void fn_80392908(s32);
-s32 fn_8036D154(void*,s32);
-extern s32 lbl_805709A0;
-s32 temp_r31;
-s32 temp_r30;
-void *temp_r3;
-temp_r31=lbl_805709A0;
-if(arg0==0)return 0;
-temp_r30=fn_80372F34(0x54);
-if(temp_r30==0)return 0;
-fn_8039289C(temp_r30,0x13,Sound_mode(arg1));
-fn_803914A0(temp_r30,arg0);
-fn_80392908(temp_r30);
-M2C_FIELD(temp_r31,s32*,0x124)=1;
-M2C_FIELD(temp_r30,s32*,0x48)=M2C_FIELD(temp_r31,s32*,0x120);
-M2C_FIELD(temp_r30,s32*,0x50)=0;
-M2C_FIELD(temp_r30,s32*,0x4c)=M2C_FIELD(temp_r31,s32*,0x20);
-temp_r3=fn_80362AA4(temp_r31,7,2);
-if(temp_r3==NULL)return 0;
-M2C_FIELD(M2C_FIELD(temp_r3,void**,8),void**,4)=fn_8036D154;
-M2C_FIELD(M2C_FIELD(temp_r3,void**,8),s32*,0)=temp_r30;
-return 1;
+extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
+    void *fn_80362AA4(s32, s32, s32);
+    s32 fn_80372F34(s32);
+    void fn_803914A0(s32, s32);
+    void fn_80392908(s32);
+    s32 fn_8036D154(void *, s32);
+    extern s32 lbl_805709A0;
+    s32 temp_r31;
+    s32 temp_r30;
+    void *temp_r3;
+
+    temp_r31 = lbl_805709A0;
+    if (arg0 == 0) {
+        return 0;
+    }
+    temp_r30 = fn_80372F34(0x54);
+    if (temp_r30 == 0) {
+        return 0;
+    }
+    fn_8039289C(temp_r30, 0x13, arg1 ? 2 : arg1);
+    fn_803914A0(temp_r30, arg0);
+    fn_80392908(temp_r30);
+    M2C_FIELD(temp_r31, s32 *, 0x124) = 1;
+    M2C_FIELD(temp_r30, s32 *, 0x48) = M2C_FIELD(temp_r31, s32 *, 0x120);
+    M2C_FIELD(temp_r30, s32 *, 0x50) = 0;
+    M2C_FIELD(temp_r30, s32 *, 0x4C) = M2C_FIELD(temp_r31, s32 *, 0x20);
+    temp_r3 = fn_80362AA4(temp_r31, 7, 2);
+    if (temp_r3 == NULL) {
+        return 0;
+    }
+    M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), void **, 4) = fn_8036D154;
+    M2C_FIELD(M2C_FIELD(temp_r3, void **, 8), s32 *, 0) = temp_r30;
+    return 1;
 }
 #pragma pop
 #pragma cplusplus reset
@@ -4350,12 +4361,10 @@ s32 fn_8036E2B0(void) {
     s32 *ctx;
 
     mgr = lbl_805709A0;
-    obj = fn_80362AA4(mgr, 7, 2);
-    if (obj == NULL) {
+    if ((obj = fn_80362AA4(mgr, 7, 2)) == NULL) {
         return 0;
     }
-    ctx = (s32 *) fn_80372F34(0x18);
-    if (ctx == NULL) {
+    if ((ctx = (s32 *) fn_80372F34(0x18)) == NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
         M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
         return 0;
@@ -9074,7 +9083,7 @@ s32 fn_803767F0(void *arg0, void *arg1) {
     return fn_80377D60(0, 0, sp28, sp8) <= M2C_FIELD(arg0, f32 *, 0x20) + M2C_FIELD(arg1, f32 *, 0x20);
 }
 
-#pragma opt_prologue off
+#pragma opt_common_subs off
 s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
  f32 fn_80377728(const void *,const void *);
  f32 fn_80377790(void *,void *,f32 *);
@@ -9082,7 +9091,7 @@ s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
  M2C_UNK fn_80378884(void *,void *);
  extern const f32 lbl_805757B0, lbl_805757B4;
  f32 sp18[8], sp8[4], temp_f1;
- f32 radius=arg0->radius+arg1->radius;
+ const f32 radius=(f32)((double)arg0->radius+(double)arg1->radius);
  fn_80378884(sp18,arg1);
  if(fn_80377790(arg0,sp18,sp8)<=radius) {
  temp_f1=fn_8037872C(sp8,sp18);
@@ -9093,7 +9102,7 @@ s32 fn_8037686C(CollSphere *arg0, CollCapsule *arg1) {
  }
  return 0;
 }
-#pragma opt_prologue reset
+#pragma opt_common_subs reset
 
 #pragma push
 #pragma dont_inline off
@@ -9310,6 +9319,8 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
     return dx * dx + dy * dy + dz * dz;
 }
 
+#pragma push
+#pragma opt_common_subs off
 f32 fn_80377790(void *a,void *b,f32 *arg2) {
  f32 *arg0=(f32*)a,*arg1=(f32*)b;
  M2C_UNK fn_803A1100(f32 *,f32 *);
@@ -9333,6 +9344,7 @@ f32 fn_80377790(void *a,void *b,f32 *arg2) {
  arg2[3]=lbl_805757B4;
  return result;
 }
+#pragma pop
 
 #pragma push
 #pragma opt_prologue on
