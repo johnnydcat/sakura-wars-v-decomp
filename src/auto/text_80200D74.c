@@ -1416,9 +1416,11 @@ void fn_80203600(void *arg0, s32 arg1) {
 extern "C" { static inline void CallObjV34(void *p) { ((ObjBase10 *) p)->v34(); } }
 #pragma cplusplus reset
 
+#pragma push
+#pragma global_optimizer off
 void fn_80203768(void *arg0) {
     void *fn_8001787C(s32);
-    s32 fn_80092B6C(s32, s32);
+    s32 fn_80092B6C(u64);
     s32 fn_80096C94(s32);
     void fn_800B9CC8(void *, s32, s32, s32, s32, s32, s32);
     void *fn_800CC838(void *, void *, s32);
@@ -1426,18 +1428,22 @@ void fn_80203768(void *arg0) {
     extern u32 lbl_8043B210[];
     register void *elem;
     void *p;
-    f32 v;
+        f32 v;
     f32 step;
     f32 f;
     f32 t;
+    f32 rate;
     s32 i;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
         elem = arg0;
+
         for (i = 0; i < 0xB; i++, elem = (u8 *)elem + 0x28) {
             v = M2C_FIELD(elem, f32 *, 0xC4);
             if (v > 0.0f) {
-                step = 2.0f * ((f32)M2C_FIELD(lbl_8043B210, u32 *, 0) * M2C_FIELD(lbl_8043B210, f32 *, 0x44));
+                f=(f32)M2C_FIELD(lbl_8043B210,u32*,0);
+                rate=2.0f;
+                step=rate*(f*M2C_FIELD(lbl_8043B210,f32*,0x44));
                 M2C_FIELD(elem, f32 *, 0xC4) = M2C_FIELD(elem, f32 *, 0xC4) - step;
                 if (M2C_FIELD(elem, f32 *, 0xC4) < 0.0f) {
                     M2C_FIELD(elem, f32 *, 0xC4) = 0.0f;
@@ -1454,24 +1460,25 @@ void fn_80203768(void *arg0) {
         p = (void *)fn_80096C94(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x98), void **, 0x38), s32 *, 0));
         M2C_FIELD(p, f32 *, 0xA0) = t;
         M2C_FIELD(p, u32 *, 0xF0) |= 0x80000000;
-        if ((M2C_FIELD(arg0, u32 *, 4) & 0x200) && M2C_FIELD(arg0, void **, 0x1180) == NULL && fn_80092B6C((s32)NULL, (u8)0xC0) != 0) {
+        if ((M2C_FIELD(arg0, u32 *, 4) & 0x200) && M2C_FIELD(arg0, s32 *, 0x1180) == 0 && fn_80092B6C(0xC0ULL) != 0) {
             p = fn_8001787C(0x8C);
-            if (p != NULL) {
+            if ((s32)p != 0) {
                 p = fn_800CC838(p, arg0, 6);
             }
             M2C_FIELD(arg0, void **, 0x1180) = p;
             M2C_FIELD(arg0, u32 *, 4) |= 0x400;
         }
         p = M2C_FIELD(arg0, void **, 0x1180);
-        if (p != NULL && (M2C_FIELD(p, u32 *, 4) & 0x80000000) == 0) {
-            if (p != NULL) {
+        if ((s32)p != 0 && (M2C_FIELD(p, u32 *, 4) & 0x80000000) == 0) {
+            if ((s32)p != 0) {
                 CallObjV34(p);
+                M2C_FIELD(arg0, s32 *, 0x1180) = 0;
             }
-            M2C_FIELD(arg0, s32 *, 0x1180) = 0;
             M2C_FIELD(arg0, u32 *, 4) &= ~0x400;
         }
     }
 }
+#pragma pop
 
 #pragma use_lmw_stmw on
 void fn_8020396C(void *arg0, void *arg1, s8 *arg2) {
