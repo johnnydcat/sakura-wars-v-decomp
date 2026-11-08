@@ -15680,24 +15680,13 @@ M2C_UNK fn_803A5904(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma opt_lifetimes off
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u32 PackColorA88(const Color4f *c) {
-    extern const f32 lbl_80575C38;
-    return ((((s32)(lbl_80575C38 * c->g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c->r) & 0xFF)) | (((s32)(lbl_80575C38 * c->a) << 24) | (((s32)(lbl_80575C38 * c->b) & 0xFF) << 16));
-}
-#pragma pop
-
 M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
     void fn_803A580C();
     void fn_803A57F4();
     void fn_803A5854();
-    extern const f32 lbl_80575C38;
-    typedef struct { f32 r, g, b, a; } Col;
     u32 x;
-    Col c;
+    Color4f c;
     u32 t[16];
     u32 *p;
     s32 i;
@@ -15721,7 +15710,7 @@ M2C_UNK fn_803A5A88(s32 arg0, s32 arg1, s32 arg2) {
         c.r = *(f32 *) &t[8];
         c.g = *(f32 *) &t[9];
         c.b = *(f32 *) &t[10];
-        M2C_FIELD(arg0, u32 *, 0x38) = ((((s32)(lbl_80575C38 * c.g) & 0xFF) << 8) | ((s32)(lbl_80575C38 * c.r) & 0xFF)) | (((s32)(lbl_80575C38 * c.a) << 24) | (((s32)(lbl_80575C38 * c.b) & 0xFF) << 16));
+        M2C_FIELD(arg0, u32 *, 0x38) = PackColorA88(&c);
         fn_803A580C(arg0);
         fn_803A57F4(arg0);
         M2C_FIELD(arg0, f32 *, 0x3C) = *(f32 *) &t[12];
