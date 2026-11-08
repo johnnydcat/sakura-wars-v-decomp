@@ -2,7 +2,6 @@
 #pragma function_align 4
 #include "common.h"
 typedef void VOID;
-typedef struct LevelViewA6F84 { u8 pad[0x2f88]; u8 part[0x24]; f32 angles[3]; } LevelViewA6F84;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -12435,10 +12434,12 @@ s32 fn_8019DBA8(s32 arg0) {
  extern void *lbl_8056FF94;
  extern s32 lbl_8056FF98,lbl_8056FF9C,lbl_8056FFA0;
  extern u32 lbl_8056FFA4,lbl_8056FFA8,lbl_8056FFAC;
- u8 *entry;
+ u32 limit;
+ void *p;
  const char *str;
  MemRegion19D *regions;
- u32 used; u32 limit; void *p;
+ u8 *entry;
+ u32 used;
  if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,4)=arg0;
  entry=lbl_80405FB0+(arg0<<5);
  limit=lbl_8056FFA4+lbl_8056FFAC;
@@ -12449,10 +12450,9 @@ s32 fn_8019DBA8(s32 arg0) {
  if(used>limit) { fn_8000ED4C((char*)lbl_803C2668+0x9D); goto fail; }
  used=AllocRegion19D(&regions[1],used);
  if(used>limit) { fn_8000ED4C((char*)lbl_803C2668+0x9D); goto fail; }
- regions=(MemRegion19D*)(entry+0x10);
- used=AllocRegion19D(&regions[0],used);
+ used=AllocRegion19D(&regions[2],used);
  if(used>limit) { fn_8000ED4C((char*)lbl_803C2668+0x9D); goto fail; }
- used=AllocRegion19D(&regions[1],used);
+ used=AllocRegion19D(&regions[3],used);
  if(used>limit) { fn_8000ED4C((char*)lbl_803C2668+0x9D); goto fail; }
  if(fn_8000F1B8()!=0) {
   str=lbl_803C2668;
@@ -18406,12 +18406,7 @@ void *fn_801A8EBC(void *arg0) {
     s32 st;
     u32 flags;
     void *found;
-    void *tbl;
     u32 rate;
-    void **list;
-    u32 n;
-    u32 i;
-    void *e;
 
     player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     type = M2C_FIELD(arg0, s32 *, 0x94);
@@ -18434,6 +18429,11 @@ void *fn_801A8EBC(void *arg0) {
     if (flags & 0x1000) return NULL;
     if (Actor_CanPair(arg0, player) == 0) return NULL;
     found = NULL;
+    {
+        void **list;
+        u32 n;
+        u32 i;
+        void *e;
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
         if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
@@ -18458,8 +18458,9 @@ void *fn_801A8EBC(void *arg0) {
                 }
             }
         }
+    }
     if (found == NULL) return NULL;
-    tbl = (char *)M2C_FIELD(lbl_8056FFBC, void **, 0x50) + 0x198;
+    player = (char *)M2C_FIELD(lbl_8056FFBC, void **, 0x50) + 0x198;
     if (type == 6) {
         Variant v;
         void *obj;
@@ -18484,16 +18485,16 @@ void *fn_801A8EBC(void *arg0) {
             }
         }
         if (result == 0) {
-            rate = M2C_FIELD(tbl, u32 *, 0x18);
+            rate = M2C_FIELD(player, u32 *, 0x18);
             goto check;
         }
     }
     if (type == 0x69) {
-        rate = M2C_FIELD(tbl, u32 *, 0x1C);
+        rate = M2C_FIELD(player, u32 *, 0x1C);
     } else if (type == M2C_FIELD((void *)lbl_8056FF68, s32 *, 0x30)) {
-        rate = M2C_FIELD(tbl, u32 *, 0x14);
+        rate = M2C_FIELD(player, u32 *, 0x14);
     } else {
-        rate = ((u32 *)tbl)[fn_80169A2C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), type, M2C_FIELD(found, s32 *, 0x94))];
+        rate = ((u32 *)player)[fn_80169A2C(M2C_FIELD(lbl_8056FFBC, s32 *, 0x50), type, M2C_FIELD(found, s32 *, 0x94))];
     }
 check:
     if (rate < (u32)fn_8039E1C8(100)) return NULL;
