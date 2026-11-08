@@ -132,7 +132,7 @@ typedef struct {
     u16 gain, predScale, yn1, yn2;
 } VoiceAdpcm;
 
-static inline void SetAdpcmState(VoiceAdpcm *dst, u16 gain, u16 predScale, u16 yn1, u16 yn2) {
+static inline void SetAdpcmState(VoiceAdpcm *dst, u16 yn2, u16 yn1, u16 predScale, u16 gain) {
     dst->gain = gain;
     dst->predScale = predScale;
     dst->yn1 = yn1;
@@ -819,8 +819,7 @@ void fn_80295A50(void *arg0, u16 *arg1) {
     switch (M2C_FIELD(arg0,s32 *,0x14)) {
     case 3:
         memcpy(buf,arg1,0x20);
-        a=arg1[16]; b=arg1[17]; c=arg1[18]; d=arg1[19];
-        SetAdpcmState((VoiceAdpcm *)buf,a,b,c,d);
+        SetAdpcmState((VoiceAdpcm *)buf,arg1[16],arg1[17],arg1[18],arg1[19]);
         break;
     case 1:
         memset(buf,0,0x20);
@@ -1701,6 +1700,8 @@ M2C_UNK fn_80297C20(void *arg0, void *arg1) {
     OSRestoreInterrupts(level);
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_80297CC0(void *arg0) {
  M2C_UNK __register_global_object(void *, void *, void *);
  M2C_UNK fn_802B1960(void *, void *);
@@ -1712,7 +1713,7 @@ void fn_80297CC0(void *arg0) {
  extern s8 lbl_80570170;
  void *sp8;
  u8 *list0, *list1, *list2;
- s32 levels[2];
+ s32 level, level2;
  u8 *self;
  u8 *node;
  void (*callback)(void *, s32, s32);
@@ -1738,19 +1739,25 @@ void fn_80297CC0(void *arg0) {
  __register_global_object(self,fn_80297730,lbl_8048BEB0);
  lbl_80570170=1;
  }
- levels[0]=OSDisableInterrupts();
+ level=OSDisableInterrupts();
  if(M2C_FIELD(node,s32 *,0)) fn_8035A870((s32)M2C_FIELD(node,void **,0));
  fn_80294970(node,-1);
- levels[1]=OSDisableInterrupts();
+ level2=OSDisableInterrupts();
  if(node[0x1D]) { node+=0x40; fn_802B1960(self+0x18,node); }
  else { node+=0x40; fn_802B1960(self,node); }
- sp8=self+0x10;
+ sp8=lbl_8048BEBC+0x10;
  fn_802B1930(self+0xC,&sp8,node);
- OSRestoreInterrupts(levels[1]);
- OSRestoreInterrupts(levels[0]);
+ OSRestoreInterrupts(level2);
+ OSRestoreInterrupts(level);
  }
  }
 }
+#pragma pop
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
 #pragma dont_inline reset
 
 void *fn_80297E30(void *arg0) {
