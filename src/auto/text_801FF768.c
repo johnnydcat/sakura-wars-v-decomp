@@ -6,7 +6,9 @@ typedef struct { s32 x, y, z; } V3_1FF768;
 typedef struct { V3_1FF768 v; s32 pad[2]; } Ent_1FF768;
 typedef struct { s32 hdr[2]; Ent_1FF768 e[5]; s32 pad2[15]; V3_1FF768 def[4]; } Tbl_1FF768;
 static inline void V3Copy_1FF768(V3_1FF768 *dst, const V3_1FF768 *src) {
-    *dst = *src;
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
 }
 
 #pragma use_lmw_stmw on
