@@ -35686,13 +35686,10 @@ s32 fn_8027A3B4(void *input, void *arg1, s32 *arg2) {
  M2C_UNK fn_80272DCC(M2C_UNK *);
  M2C_UNK fn_80272DD0(M2C_UNK *);
  M2C_UNK lock;
- s32 result;
  u8 *frame=arg1;
  void *arg0=input;
  s32 *slot=arg2;
  s32 status;
- s32 i;
- u8 *p;
  fn_80272DCC(&lock);
  if(M2C_FIELD(arg0,s32 *,0x68)==2) {
  frame=CriFindFrameById(arg0,*slot);
@@ -35706,18 +35703,19 @@ s32 fn_8027A3B4(void *input, void *arg1, s32 *arg2) {
  }
  status=0;
  checked:
- result=status;
- if(status==0) {
+ if(status!=0) {
+ arg0=(void*)status;
+ } else {
  *slot=0;
  if(frame) {
  if(M2C_FIELD(frame,s32 *,0)==4) M2C_FIELD(frame,s32 *,0)=3;
  else M2C_FIELD(frame,s32 *,0)=0;
  M2C_FIELD(frame,s32 *,0x64)=-1;
  }
- result=0;
+ arg0=0;
  }
  fn_80272DD0(&lock);
- return result;
+ return (s32)arg0;
 }
 #pragma global_optimizer reset
 #pragma dont_inline reset
@@ -47212,49 +47210,67 @@ s32 fn_80293048(void *arg0) {
 }
 
 #pragma use_lmw_stmw off
-void fn_802930B4(s32 arg0,s32 arg1,s32 arg2,...) {
-void OSReport(const char *,...);
-void fn_8034CB60(s32,va_list);
-void OSCreateAlarm(void *);
-void fn_8034B0C0(void *);
-void OSSetAlarm(void *,u64,void (*)(void));
-void fn_80293250(void);
-extern void *lbl_8057013C;
-extern u32 lbl_80570138;
-extern u8 lbl_80570140,lbl_8056F5B0;
-extern char lbl_804157B8[],lbl_8056F5B4[2];
-extern u8 lbl_8048BA60[];
-va_list ap;
-u16 n;
-void *p;
-u32 delay;
-void *alarm;
-__builtin_va_info(&ap);
-if(lbl_8057013C) {
-p=lbl_8057013C;
-fn_80292FE0((s32)p,(s32)lbl_804157B8,arg0,arg1);
-fn_80292FE0((s32)lbl_8057013C,(s32)lbl_8056F5B4);
-p=lbl_8057013C;
-n=M2C_FIELD(p,u16*,0x20);
-if(fn_80293048(p)-n<0) M2C_FIELD(p,s32*,0x18)=0;
-if(lbl_8056F5B0) {
-delay=lbl_80570138;
-if(lbl_8057013C) {
-if(!lbl_80570140) {
-OSCreateAlarm(lbl_8048BA60);
-lbl_80570140=1;
-}
-alarm=lbl_8048BA60;
-fn_8034B0C0(alarm);
-M2C_FIELD(lbl_8057013C,u8*,0x22)=1;
-if(delay) OSSetAlarm(alarm,(u64)delay,fn_80293250);
-}
-}
-} else {
-OSReport(lbl_804157B8,arg0,arg1);
-fn_8034CB60(arg2,ap);
-OSReport(lbl_8056F5B4);
-}
+void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
+{
+  void OSReport(const char *, ...);
+  void fn_8034CB60(s32, va_list);
+  void OSCreateAlarm(void *);
+  void fn_8034B0C0(void *);
+  void OSSetAlarm(void *, u64, void (*)(void));
+  void fn_80293250(void);
+  extern void *lbl_8057013C;
+  extern u32 lbl_80570138;
+  extern u8 lbl_80570140;
+  extern u8 lbl_8056F5B0;
+  void **new_var;
+  extern char lbl_804157B8[];
+  extern char lbl_8056F5B4[2];
+  extern u8 lbl_8048BA60[];
+  va_list ap;
+  u16 n;
+  void *p;
+  void *buffer;
+  u32 delay;
+  void *alarm;
+  __builtin_va_info(&ap);
+  p = lbl_8057013C;
+  if (p)
+  {
+    new_var = &p;
+    fn_80292FE0((s32) (*new_var), (s32) lbl_804157B8, arg0, arg1);
+    fn_80292FE0((s32) lbl_8057013C, (s32) lbl_8056F5B4);
+    buffer = lbl_8057013C;
+    n = M2C_FIELD(buffer, u16 *, 0x20);
+    if ((fn_80293048(buffer) - n) < 0)
+    {
+      M2C_FIELD(buffer, s32 *, 0x18) = 0;
+    }
+    if (lbl_8056F5B0)
+    {
+      delay = lbl_80570138;
+      if (lbl_8057013C)
+      {
+        if (!lbl_80570140)
+        {
+          OSCreateAlarm(lbl_8048BA60);
+          lbl_80570140 = 1;
+        }
+        alarm = lbl_8048BA60;
+        fn_8034B0C0(alarm);
+        M2C_FIELD(lbl_8057013C, u8 *, 0x22) = 1;
+        if (delay)
+        {
+          OSSetAlarm(alarm, (u64) delay, fn_80293250);
+        }
+      }
+    }
+  }
+  else
+  {
+    OSReport(lbl_804157B8, arg0, arg1);
+    fn_8034CB60(arg2, ap);
+    OSReport(lbl_8056F5B4);
+  }
 }
 #pragma use_lmw_stmw reset
 
