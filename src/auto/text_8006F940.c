@@ -301,6 +301,7 @@ extern "C" void fn_8006FFBC(void *arg0) {
     Obj *o;
     void *p;
     u8 *e;
+    u8 *ent;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
@@ -364,28 +365,30 @@ extern "C" void fn_8006FFBC(void *arg0) {
         count = __lwbrx(&t32a, 0);
         t32b = M2C_FIELD(sec, u32 *, 4);
         hsize = __lwbrx(&t32b, 0);
+        ent = sec;
         chunk = sec + hsize;
         for (i = 0; i < count; i++) {
             if (M2C_FIELD(chunk, u32 *, 0) != 0x48544558) {
                 fn_800179FC(arg0, base + 0xB4);
                 goto fail;
             }
-            t16a = ((s16 *)(sec + 0x10))[i * 2];
+            t16a = M2C_FIELD(ent, s16 *, 0x10);
             x = (s16)__lhbrx(&t16a, 0);
-            t16b = ((s16 *)(sec + 0x12))[i * 2];
+            t16b = M2C_FIELD(ent, s16 *, 0x12);
             y = (s16)__lhbrx(&t16b, 0);
             if (y == M2C_FIELD(arg0, s32 *, 0x44) && x == M2C_FIELD(arg0, s32 *, 0x40)) {
                 break;
             }
             {
-                u32 a = M2C_FIELD(chunk, u32 *, 8);
                 u32 b = M2C_FIELD(chunk, u32 *, 4);
+                u32 a = M2C_FIELD(chunk, u32 *, 8);
                 chunk = ((b >> 24) | ((b >> 8) & 0xFF00) | ((b << 24) | ((b << 8) & 0xFF0000))) +
                         (((a >> 24) | ((a >> 8) & 0xFF00) | ((a << 24) | ((a << 8) & 0xFF0000))) + chunk);
             }
+            ent += 4;
         }
         if (i == count) {
-            chunk = sec + hsize;
+            chunk = (u8 *)hdr + off + hsize;
             M2C_FIELD(M2C_FIELD(arg0, u8 **, 0xB4), u16 *, 0x10) |= 0x1000;
         }
         p = fn_8001787C(0x48);
@@ -663,14 +666,14 @@ void *fn_800709A8(void *arg0, s32 arg1) {
     return arg0;
 }
 
+static inline void *Ptr80070A14(void *a) { return M2C_FIELD(a, void **, 8); }
+#pragma scheduling 7400
 s32 fn_80070A14(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(void *, ...);
     extern u8 lbl_803E7DD4[20];
-    void *p;
-    void *q;
+    void *p = M2C_FIELD(arg1, void **, 8);
+    void *q = M2C_FIELD(p, void **, 0x38);
 
-    p = M2C_FIELD(arg1, void **, 8);
-    q = M2C_FIELD(p, void **, 0x38);
     if (q == NULL) {
         fn_8000ED4C(lbl_803E7DD4);
         return 0;
@@ -678,6 +681,7 @@ s32 fn_80070A14(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0x12C) = q;
     return 1;
 }
+#pragma scheduling reset
 
 s32 fn_80070A60(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(void *, ...);
