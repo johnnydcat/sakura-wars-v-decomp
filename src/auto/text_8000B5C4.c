@@ -172,7 +172,6 @@ static inline void SetInt3_80044D10(s32 *p,s32 x,s32 y,s32 z) { p[0]=x; p[1]=y; 
 extern const f32 lbl_805714B4, lbl_805714B8;
 typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
 extern const Unk80015350Entry lbl_803B7148[];
-static inline u32 InputMaskDiff80015350(u32 low, u32 high) { return (low ^ 0xFFFFFFFF) | high; }
 f32 fn_8037F7C4(void *);
 extern void *lbl_8056FC40;
 extern u8 lbl_8043A210[4096];
@@ -6904,7 +6903,7 @@ s32 fn_80015330(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma cplusplus on
-#pragma opt_common_subs off
+#pragma opt_propagation off
 extern "C" f32 fn_80015350(void *arg0, s32 arg1) {
  f32 value = lbl_80570E88;
  const Unk80015350Entry *entry = &lbl_803B7148[arg1];
@@ -19335,11 +19334,11 @@ void fn_80031CB8(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-void fn_80031CF8(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_80031CF8(void *arg0) {
  s32 fn_80381544(f32);
  f32 fn_8039DFA8(s32);
  f32 fn_8039DFF4(s32);
- M2C_UNK fn_803A1010();
  extern const f32 lbl_8057114C;
  const f32 *data;
  u32 b;
@@ -19353,8 +19352,8 @@ void fn_80031CF8(void *arg0) {
  s32 ang;
  void *obj;
  f32 r;
- if (M2C_FIELD(arg0, u32*, 0) & 0x40000000) goto end;
- if (!(M2C_FIELD(arg0, u32*, 0) & 0x10000000)) goto end;
+ if (M2C_FIELD(arg0, u32*, 0) & 0x40000000) return;
+ if (M2C_FIELD(arg0, u32*, 0) & 0x10000000) {
   r = M2C_FIELD(arg0, f32*, 0x34);
   ang = fn_80381544(lbl_8057114C * r);
   obj = NULL;
@@ -19368,7 +19367,7 @@ void fn_80031CF8(void *arg0) {
   } else if (mode == 1) {
    obj = M2C_FIELD(M2C_FIELD(arg0, void**, 0x20), void**, 0x6C);
   }
-  if (obj == NULL) goto end;
+  if (obj == NULL) return;
   M2C_FIELD(obj, s32*, 0xC8) = 5;
   c = fn_8039DFF4(ang);
   M2C_FIELD(obj, f32*, 0x9C) = fn_8039DFA8(ang);
@@ -19385,10 +19384,11 @@ void fn_80031CF8(void *arg0) {
   M2C_FIELD(obj, f32*, 0xB4) = ya;
   M2C_FIELD(obj, f32*, 0xB8) = z;
   fn_803A1010((u8*)obj + 0x7C, (u8*)arg0 + 0x3C);
-end:
- ;
+ }
+ return;
 #pragma pop
 }
+#pragma cplusplus reset
 void fn_80031E68(void *arg0, u32 arg1, f32 farg0) {
     if (arg1 < 3U) {
         M2C_FIELD((s8 *) arg0 + arg1 * 4, f32 *, 0x30) += farg0;
@@ -29492,19 +29492,17 @@ void fn_8004B8A0(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_8004B8E0(void *arg0) {
     u32 raw;
+    u32 flags;
     u32 count;
     u32 i;
     f32 scale;
     void *obj;
-    u32 flags;
-    void *q;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
         return;
     }
-    q = M2C_FIELD(arg0, void **, 0x2C);
-    raw = M2C_FIELD(q, u32 *, 0xC);
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
     scale = fn_80023768(ABDA_SWAP32(raw),
                         M2C_FIELD(arg0, f32 *, 0x34),
                         ReadParticleFloat398CC(arg0, 0x10),
@@ -30326,7 +30324,8 @@ extern "C" void fn_8004D754(void *arg0) {
  vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
  ub=__lwbrx(&vb,0);
  vb=*(f32 *)&ub;
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ raw=((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+ value=fn_80023768(raw,M2C_FIELD(arg0,f32 *,0x34),vb,va);
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
