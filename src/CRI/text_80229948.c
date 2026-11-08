@@ -12516,7 +12516,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 n, remaining, offset;
+ s32 n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -12542,10 +12542,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- offset=M2C_FIELD(arg0,s32*,0x10)+arg2;
- remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)=offset;
- M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
+ CriAdvance41FF0((void*)arg0,(void*)arg3,arg2);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -14400,24 +14397,20 @@ void fn_80245DA8(void) {
  }
 }
 #pragma push
-#pragma global_optimizer on
-#pragma peephole off
-#pragma opt_propagation off
+#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
-HookState *state;
 s32 result; s32 old;
-s32 *ptr;
-state=&lbl_80460E38;
-ptr=arg0;
-if(state->unk3F8) result=((s32 (*)(s32 *))state->unk3F8)(ptr);
+HookState *state=&lbl_80460E38;
+if(state->unk3F8) result=((s32 (*)(s32 *))state->unk3F8)(arg0);
 else {
 if(state->callbacks[0].fn) {
 state->callbacks[0].fn(HookCallback_GetArg(&state->callbacks[0]));
 if(state->depth==0) state->state=1;
 state->depth++;
 }
-old=*ptr; *ptr=1; result=old!=1;
+old=*arg0; *arg0=1; result=old!=1;
 if(state->callbacks[1].fn) {
 state->depth--;
 if(state->depth==0) {
@@ -15478,7 +15471,8 @@ void fn_80248E40(void *arg0, s32 arg1) {
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ p=arg0; i=0;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -20079,6 +20073,8 @@ typedef struct { s32 state; u8 pad[0x690 - 4]; } Unk80251D28Ent;
 typedef struct { u8 pad[0x70]; Unk80251D28Ent ent[8]; } Unk80251D28Sub;
 typedef struct { s32 count; s32 flag; void *obj; u8 pad[4]; Unk80251D28Sub sub; } Unk80251D28G;
 
+#pragma push
+#pragma opt_propagation off
 void fn_80251D28(void) {
     void fn_80254510(void *, s32);
     s32 fn_80272AA0(void);
@@ -20089,27 +20085,25 @@ void fn_80251D28(void) {
     s32 *entry;
     s32 i, count;
     void *obj;
-    s32 *p;
+    u8 *p;
 
     g = lbl_8046E730;
     obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = (s32 *) (g + 0x10);
+    p = g + 0x10;
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
-        entry = (s32 *) ((u8 *) p + 0x70);
+        entry = (s32 *) (p + 0x70);
         count = 0;
-        i = 0;
-        do {
+        for (i = 0; i < 8; i++) {
             if (*entry == 1) {
                 fn_80251514(entry);
                 count++;
             }
-            i++;
             entry = (s32 *) ((u8 *) entry + 0x690);
-        } while (i < 8);
+        }
         if (count == 0) {
             fn_80254510(0, 1);
             fn_8024E774();
@@ -20133,6 +20127,7 @@ void fn_80251D28(void) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 0x6C);
     }
 }
+#pragma pop
 #pragma opt_common_subs reset
 s32 fn_80251E60(s32 arg0) {
     M2C_FIELD(lbl_8046E740, s32 *, 0x68) = arg0;
@@ -24941,6 +24936,7 @@ void fn_8025B0C0(s32 arg0) {
     extern u8 lbl_80472390[];
     u8 *base = lbl_80472390;
     s32 *p;
+    s32 **q;
 
     fn_8025B1C4();
     fn_8025B6D8();
@@ -24948,7 +24944,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC((u32)base + 0);
+    fn_8025C3FC(base);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -24958,8 +24954,9 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025DC58();
     if (arg0 != 0) {
         p = fn_8025DD2C(arg0 + 0x5B0);
-        M2C_FIELD(base, s32 **, 0x400) = p - 0x20;
-        fn_802864A0(p - 0x20, (s32 *)(base + 0x408), 0x20);
+        q = (s32 **)(base + 0x400);
+        *q = p - 0x20;
+        fn_802864A0(*q, (s32 *)(base + 0x408), 0x20);
         M2C_FIELD(base, s32 **, 0x488) = p - 0x40;
         fn_802864A0(p - 0x40, (s32 *)(base + 0x490), 0x20);
         M2C_FIELD(base, s32 **, 0x510) = p - 0x80;
@@ -25752,11 +25749,10 @@ offsets[1]=b16+a16*M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
 a=M2C_FIELD(arg0,s32*,0xCDC);
-a8=a*8;
 b=M2C_FIELD(arg0,s32*,0xCE0);
-a*=16; b8=b*8; b16=b*16;
+a8=a*8; a*=16; b8=b*8;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
-offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
+offsets[1]=b*16+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
 dst=(u8*)arg0+0xAA0;
 c=M2C_FIELD(arg0,s32*,0xC38);
@@ -36728,10 +36724,10 @@ M2C_UNK fn_8027C1F0(void *arg0, s32 arg1) {
             v = 0x7FFFFC17;
         }
         if (M2C_FIELD(arg0, s32 *, 0xDD4) != 0) {
-            t = M2C_FIELD(arg0, s32 *, 0xDFC);
-            if (t != 1) {
-                if (t >= 0x3E8) {
-                    v2 = (1 - (0x7FFFFFFF / t)) * -0x3E8;
+            arg1 = M2C_FIELD(arg0, s32 *, 0xDFC);
+            if (arg1 != 1) {
+                if (arg1 >= 0x3E8) {
+                    v2 = (1 - (0x7FFFFFFF / arg1)) * -0x3E8;
                 } else {
                     v2 = 0x7FFFFC17;
                 }
@@ -38870,6 +38866,8 @@ static inline s32 CheckCounter8027FF64(void *arg0, s32 arg1, s32 arg2, u8 *g) {
     s32 fn_80286470(s32, s32, s32, s32);
     return fn_80286470(arg1, arg2, M2C_FIELD(arg0, s32 *, 0x106C), M2C_FIELD(g, s32 *, 0x1A8));
 }
+#pragma push
+#pragma dont_inline off
 void fn_8027FF64(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
 void fn_80280070(void *, s32, s32, s32, s32, s32 *);
 s32 fn_80286470(s32, s32, s32, s32);
@@ -38894,7 +38892,7 @@ if (M2C_FIELD(arg0, s32 *, 0x106C) < 0) {
 *arg3 = 1;
 return;
 }
-if (fn_80286470(arg1, arg2, M2C_FIELD(arg0, u32 *, 0x106C), M2C_FIELD(g, s32 *, 0x1A8)) != 0) {
+if (CheckCounter8027FF64(arg0,arg1,arg2,g) != 0) {
 *arg3 = 1;
 return;
 }
@@ -38912,6 +38910,7 @@ return;
 }
 *arg3 = 0;
 }
+#pragma pop
 #pragma pop
 void fn_80280070(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 *arg5) {
 s32 fn_80286470(s32,s32,s32,s32);
