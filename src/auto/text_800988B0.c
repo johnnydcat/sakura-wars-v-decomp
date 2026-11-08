@@ -1,16 +1,5 @@
 /* Functions from 0x800988B0 to 0x80098DB0, found by decomp-toolkit. */
 #include "common.h"
-extern const f64 lbl_80571B48;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 IntToFloatB7C(s32 value) {
-    union { f64 d; u32 words[2]; } bits;
-    bits.words[1] = (u32)value ^ 0x80000000;
-    bits.words[0] = 0x43300000;
-    return bits.d - lbl_80571B48;
-}
-#pragma pop
 
 typedef struct {
     u8 pad[0x18];
