@@ -2461,7 +2461,6 @@ fn_8030C880(0);
 fn_8030C0A0(M2C_FIELD(bootInfo_80570528,void**,0x38),((lbl_804E5D00[2] << (~*(volatile s32 *)&__DVDLayoutFormat & 2))+31)&~31,lbl_804E5D00[1]>>*(volatile s32 *)&__DVDLayoutFormat,(void(*)(void))fn_80304850);
 }else{((void(*)(s32,s32,s32))fn_803044A0)(0x27,0,0);DVDLowRequestError(fn_80304D30);}
 }
-#pragma global_optimizer reset
 
 #pragma push
 #pragma switch_tables on
@@ -9503,6 +9502,7 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
 void *gx;
+volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
 if(arg0) {
 reg0=0;
 reg0=__rlwimi(reg0,arg1[0],0,28,31);
@@ -9537,10 +9537,10 @@ reg3=__rlwimi(reg3,arg1[22],16,12,15);
 reg3=__rlwimi(reg3,arg1[23],20,8,11);
 reg3=__rlwimi(reg3,4,24,0,7);
 } else { reg0=0x01666666;reg1=0x02666666;reg2=0x03666666;reg3=0x04666666; }
-*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg0;
-*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg1;
-*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg2;
-*(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg3;
+pipe->byte=0x61;pipe->word=reg0;
+pipe->byte=0x61;pipe->word=reg1;
+pipe->byte=0x61;pipe->word=reg2;
+pipe->byte=0x61;pipe->word=reg3;
 filter0=0;filter1=0;
 filter0=__rlwimi(filter0,0x53,24,0,7);
 filter1=__rlwimi(filter1,0x54,24,0,7);
@@ -9561,11 +9561,10 @@ filter1=__rlwimi(filter1,21,0,26,31);
 filter1=__rlwimi(filter1,0,6,20,25);
 filter1=__rlwimi(filter1,0,12,14,19);
 }
-*(volatile u8*)0xCC008000=0x61;
+pipe->byte=0x61;
 gx=__GXData;
-*(volatile u32*)0xCC008000=filter0;
-*(volatile u8*)0xCC008000=0x61;
-*(volatile u32*)0xCC008000=filter1;
+pipe->word=filter0;
+pipe->byte=0x61;pipe->word=filter1;
 M2C_FIELD(gx,u16*,2)=0;
 }
 
