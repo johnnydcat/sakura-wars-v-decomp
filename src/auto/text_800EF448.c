@@ -37921,20 +37921,24 @@ category_done:
  return 1;
 }
 #pragma pop
+#pragma push
+#pragma opt_common_subs off
 #pragma cplusplus on
 extern "C" s32 fn_80137004(void *arg0) {
     s32 fn_80136CB0(void *, f32 *, f32 *);
     f32 fn_80381588(u32);
     extern const f32 lbl_80572D40;
-    void *obj;
+    u8 *base;
     f32 *vec;
+    void *obj;
     u32 i;
     f32 dist, step;
     f32 tmp[4];
     f32 v[4];
 
-    vec = (f32 *) ((u8 *) M2C_FIELD(arg0, void **, 0x4C) + 0x4DC);
-    obj = M2C_FIELD(arg0, void **, 0x4C);
+    base = (u8 *) M2C_FIELD(arg0, void **, 0x4C);
+    vec = (f32 *) (base + 0x4DC);
+    obj = base;
     if (fn_80136CB0(arg0, tmp, vec) == 0) {
         if (M2C_FIELD(obj, s32 *, 0x4CC) != 0x2715) {
             step = lbl_80572D40;
@@ -37976,6 +37980,7 @@ writeback:
     return 1;
 }
 #pragma cplusplus reset
+#pragma pop
 
 #pragma dont_inline on
 M2C_UNK fn_801371D8(void *arg0, s32 arg1) {
