@@ -2429,7 +2429,6 @@ void fn_803063A0(u32 arg0) {
     }
 }
 
-#pragma global_optimizer off
 void fn_80306570(u32 arg0){
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
