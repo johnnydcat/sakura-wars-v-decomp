@@ -714,7 +714,7 @@ typedef struct {
 } Param80382E3C;
 
 void *fn_80366F68(void *arg0) {
-    M2C_UNK fn_80366FC0(void *);
+    void fn_80366FC0(void *);
     extern u8 lbl_80438B08[16];
 
     M2C_FIELD(arg0, s32 *, 0) = 0x45534142;
@@ -727,7 +727,7 @@ void *fn_80366F68(void *arg0) {
 }
 
 #pragma opt_strength_reduction off
-M2C_UNK fn_80366FC0(void *arg0) {
+void fn_80366FC0(void *arg0) {
 typedef struct Ent66 { u16 idx; u16 a; u16 b; struct Ent66 *next; } Ent66;
 typedef struct { u8 pad[0x14]; Ent66 ent[256]; } Pool66;
 Pool66 *pool = (Pool66 *)arg0;
