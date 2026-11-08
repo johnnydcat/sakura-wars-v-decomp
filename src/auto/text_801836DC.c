@@ -17228,7 +17228,7 @@ s32 fn_801A672C(void *arg0) {
     extern const char lbl_803C2EF8[];
     s32 temp_r31;
     void *var_r3;
-    if (M2C_FIELD(arg0, s32 *, 0xB4) & 8) return 1;
+    if (M2C_FIELD(arg0, u32 *, 0xB4) & 8) return 1;
     M2C_FIELD(arg0, u32 *, 0xB4) = M2C_FIELD(arg0, volatile u32 *, 0xB4) | 8;
     temp_r31 = fn_801CD344(M2C_FIELD(arg0, s32 *, 0x21C), 8);
     var_r3 = fn_8001787C(0x58);
