@@ -29525,7 +29525,7 @@ extern "C" void fn_801255DC(void *arg0) {
  if(fn_801887C4(actor)==0 || M2C_FIELD(arg0,s32 *,0x70)) {
  fn_801B41DC((s32)M2C_FIELD(arg0,void **,0x4C),10);
  fn_801B4214((s32)M2C_FIELD(arg0,void **,0x4C),0x283C);
- M2C_FIELD(arg0, ActorVt **, 0x4C)->v45(3);
+ ActorVt_v45(M2C_FIELD(arg0,void **,0x4C),3);
  actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x6C)=1;
  M2C_FIELD(actor,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
@@ -47156,6 +47156,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 #pragma use_lmw_stmw on
+#pragma cplusplus reset
 s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
     s32 fn_8019F2E8();
     s32 fn_8019F364(s32,s32);
