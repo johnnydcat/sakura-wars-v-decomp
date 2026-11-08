@@ -2,8 +2,7 @@
 #include "common.h"
 
 
-typedef struct { u32 words[20]; } PadExtension80;
-typedef struct { u32 x,y; } PadCopyPair;
+typedef struct { u32 words[20]; } PadExtension80;typedef struct { u32 x,y; } PadCopyPair;
 static inline void CopyPadSample(void *dst, const void *src) {
  M2C_FIELD(dst,s32*,0)=M2C_FIELD(src,s32*,0);
  M2C_FIELD(dst,s32*,4)=M2C_FIELD(src,s32*,4);
@@ -2771,7 +2770,7 @@ void fn_8036B320(void *arg0, u32 arg1, f32 farg0, f64 farg1) {
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x68);
     M2C_FIELD(arg0, u32 *, 0x60) = arg1;
     M2C_FIELD(arg0, f32 *, 0x64) = farg0;
-    M2C_FIELD((s32)arg0, f32 *, 0x68) = (f32) farg1;
+    M2C_FIELD(arg0, volatile f32 *, 0x68) = farg1;
     if (temp_f3 < lbl_805756F0) {
         M2C_FIELD(arg0, f32 *, 0x68) = lbl_805756F0;
     } else if (temp_f3 > lbl_805756F4) {
@@ -3877,7 +3876,7 @@ extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     if (temp_r30 == 0) {
         return 0;
     }
-    fn_8039289C(temp_r30, 0x13, arg1 == 0 ? arg1 : 2);
+    fn_8039289C(temp_r30, 0x13, arg1 != 0 ? 2 : arg1);
     fn_803914A0(temp_r30, arg0);
     fn_80392908(temp_r30);
     M2C_FIELD(temp_r31, s32 *, 0x124) = 1;
@@ -4387,9 +4386,6 @@ void fn_8036E29C(void) {
 
 #pragma opt_lifetimes off
 s32 fn_8036E2B0(void) {
-    typedef struct { s32 a, b, c, d, e, f; } Ctx;
-    typedef struct { void *data; void *func; } Cb;
-    typedef struct { s32 pad[2]; Cb *cb; } Obj;
     void *fn_80362AA4(s32, s32, s32);
     s32 fn_80372F34(s32);
     M2C_UNK fn_8036E17C();
@@ -4397,34 +4393,34 @@ s32 fn_8036E2B0(void) {
     extern s32 lbl_805709F8;
     extern s32 lbl_805709FC;
     extern s32 lbl_80570A00;
-    Obj *obj;
-    Ctx *ctx;
+    void *obj;
+    s32 ctx;
     s32 mgr;
 
     mgr = lbl_805709A0;
-    obj = (Obj *) fn_80362AA4(mgr, 7, 2);
+    obj = fn_80362AA4(mgr, 7, 2);
     if (obj == NULL) {
         return 0;
     }
-    ctx = (Ctx *) fn_80372F34(0x18);
-    if (ctx == NULL) {
-        obj->cb->func = NULL;
-        obj->cb->data = NULL;
+    ctx = fn_80372F34(0x18);
+    if (ctx == 0) {
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
         return 0;
     }
-    obj->cb->func = (void *) fn_8036E17C;
-    obj->cb->data = ctx;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = (void *) fn_8036E17C;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = ctx;
     M2C_FIELD(mgr, s32 *, 0x124) = 1;
-    ctx->c = M2C_FIELD(mgr, s32 *, 0x120);
+    M2C_FIELD(ctx, s32 *, 8) = M2C_FIELD(mgr, s32 *, 0x120);
     M2C_FIELD(mgr, s32 *, 0x184) = 1;
     fn_80369F88((Struct80369F88 *) M2C_FIELD(mgr, s32 *, 0x180));
-    ctx->d = M2C_FIELD(mgr, s32 *, 0x180);
-    ctx->a = 0;
-    ctx->b = 0;
-    ctx->e = 0;
-    ctx->f = 0;
+    M2C_FIELD(ctx, s32 *, 0xC) = M2C_FIELD(mgr, s32 *, 0x180);
+    M2C_FIELD(ctx, s32 *, 0) = 0;
+    M2C_FIELD(ctx, s32 *, 4) = 0;
+    M2C_FIELD(ctx, s32 *, 0x10) = 0;
+    M2C_FIELD(ctx, s32 *, 0x14) = 0;
     lbl_805709F8 = 1;
-    lbl_805709FC = (s32) ctx;
+    lbl_805709FC = ctx;
     lbl_80570A00 = 0;
     return 1;
 }
@@ -5553,13 +5549,12 @@ extern f32 lbl_80575768;
 s32 mgr=lbl_805709A0;
 s32 handle;
 void *obj;
-s32 mode;
+s32 flags;
 if(M2C_FIELD(arg0,s32*,0x78)&&M2C_FIELD(arg0,s32*,0x74)){
 M2C_FIELD(arg0,s32*,0x74)=0;fn_8036FDE4(arg0);}
 if(!(M2C_FIELD(arg0,u32*,4)&0x20000000))return 0;
 handle=fn_80372F34(0x58);if(!handle)return 0;
-mode=0;if(arg1)mode=2;
-fn_8039289C(handle,3,mode);
+fn_8039289C(handle,3,(flags=0,arg1 && (flags=2),flags));
 if(!M2C_FIELD(arg0,void**,0x78))
 fn_803967D4((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x70),(u8*)arg0+0x5C,M2C_FIELD(arg0,f32*,0x6C),lbl_80575768);
 else fn_80396A64((void*)handle,(u8*)arg0+0x3C,M2C_FIELD(arg0,void**,0x78),lbl_80575768);
@@ -9375,7 +9370,7 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
 #pragma scheduling on
 #pragma opt_prologue on
 f32 fn_80377790(void *a,void *b,f32 *arg2) {
- f32 *arg0=(f32*)a,*arg1=(f32*)b;
+ const f32 *arg0=(const f32*)a,*arg1=(const f32*)b;
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A10FC(f32 *,f32 *);
  extern const f32 lbl_805757B4,lbl_805757B0,lbl_805757C4;
@@ -9386,7 +9381,7 @@ f32 fn_80377790(void *a,void *b,f32 *arg2) {
  delta[1]=y; delta[0]=x; delta[2]=z;
  delta[3]=lbl_805757B4;
  len=delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
- fn_803A1100(dir,arg1+4);
+ fn_803A1100(dir,(f32*)arg1+4);
  dot=fn_803A10FC(delta,dir);
  result=len-(f32)(dot*dot);
  if(result>lbl_805757C4) result=fn_8039DF20(result);
@@ -15855,6 +15850,7 @@ void fn_80383D20(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
 }
 
+#pragma opt_lifetimes off
 s32 fn_80383D94(s32 arg0) {
     typedef struct {
         s32 unk0;
@@ -15882,7 +15878,7 @@ s32 fn_80383D94(s32 arg0) {
     s32 i;
 
     hdr->unk8 = count;
-    if (cap > ((u32) (count * 0x30) >> 4) + 2) {
+    if (((u32) (count * 0x30) >> 4) + 2 < cap) {
         hdr->unk30 = count;
         hdr->unk38 = 2;
         hdr->unk3C = 0;
@@ -15901,6 +15897,7 @@ s32 fn_80383D94(s32 arg0) {
     }
     return result;
 }
+#pragma opt_lifetimes reset
 
 #pragma dont_inline on
 void fn_80383E68(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
