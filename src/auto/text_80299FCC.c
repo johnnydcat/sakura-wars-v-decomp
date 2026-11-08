@@ -1235,6 +1235,13 @@ node=(RangeNode*)node->next;
 cur->notify(begin,end);
 }
 }
+static inline void NotifyRangeNodesFrom(NotifyNode *node, s32 begin, s32 end) {
+while(node!=(NotifyNode*)&GetRangeList()->next) {
+NotifyNode *cur=node;
+node=(NotifyNode*)node->next;
+cur->notify(begin,end);
+}
+}
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
