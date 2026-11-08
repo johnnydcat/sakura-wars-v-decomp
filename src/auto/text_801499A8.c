@@ -193,10 +193,6 @@ static inline u32 group_count_w(u32 i, void *mgr, s32 id) {
     if (e != NULL) return e->count;
     return 0;
 }
-static inline s32 actor_default_slot(void) {
-    extern s32 lbl_80401940[];
-    return lbl_80401940[0];
-}
 static inline void *actor_items(void *arg0, s32 slot) {
     return M2C_FIELD(arg0, void ***, 0x60)[slot];
 }
@@ -607,19 +603,17 @@ if(id)((VObj801499A8*)((u8*)arg0+0x34))->slot1(0x7A);
 #pragma cplusplus on
 extern "C" s32 fn_8019F8C0(void *);
 #pragma push
-#pragma global_optimizer on
-#pragma opt_common_subs off
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 extern "C" void fn_8014A8C8(void *arg0) {
  extern void *lbl_8056FF68;
  extern s32 lbl_80401940[];
- s32 index;
  void *obj;
+ s32 index;
  if(group_count_w(0,M2C_FIELD(lbl_8056FFBC,void **,0x50),M2C_FIELD(lbl_8056FF68,s32 *,0xC))<=1) return;
  if(fn_8019F8C0((u8 *)arg0+0x34)==4 && !M2C_FIELD(lbl_8056FF68,s32 *,0x248)) return;
  if(M2C_FIELD(lbl_8056FFBC,s32 *,0x90)) return;
- index=lbl_80401940[0];
  obj=actor_items(arg0,lbl_80401940[0]);
+ index=lbl_80401940[0];
  if(((Actor801499A8 *)M2C_FIELD(arg0,void **,0x194))->test(1)) {
  if(!(M2C_FIELD(arg0,u32 *,4)&2) || !(M2C_FIELD(obj,u32 *,0xF0)&0x8000)) {
  s32 flags=M2C_FIELD(arg0,s32 *,4);
@@ -636,6 +630,8 @@ extern "C" void fn_8014A8C8(void *arg0) {
  if(!(M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[lbl_80401940[20]],u32 *,0xF0)&0x8000)) M2C_FIELD(M2C_FIELD(arg0,void ***,0x58)[2],u32 *,0xA4)|=1;
 }
 #pragma pop
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 
