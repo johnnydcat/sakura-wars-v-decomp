@@ -1503,7 +1503,8 @@ void fn_800F07E4(void *arg0) {
     }
     if (obj != NULL) {
         fn_801AF97C(obj, 0);
-        for (i = 0; i < count; list++, i++) {
+        i = 0;
+        while (i < count) {
             actor = *list;
             height = M2C_FIELD(actor, f32 *, 0x264);
             height = fn_80377728((void *) (lbl_8056FFBC + 0x550), (u8 *) actor + 0xBC) - height;
@@ -1512,9 +1513,8 @@ void fn_800F07E4(void *arg0) {
                  (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 1) ||
                 (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0x6D &&
                  (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 3)) {
-                y = lbl_803BC278[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height;
                 fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-                    y, distance, lbl_805723B0);
+                    *(lbl_803BC278 + M2C_FIELD(arg0, s32 *, 0x60)) + lbl_805723AC * height, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
                 arr = lbl_803BC288;
@@ -1529,6 +1529,8 @@ void fn_800F07E4(void *arg0) {
                     }
                 }
             }
+            list++;
+            i++;
         }
     }
 }
@@ -9752,7 +9754,8 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    *(s32 *)(arg0 + 0x4D8) = *(s32 *)(arg0 + 0x4CC) = 0;
+    *(s32 *)(arg0 + 0x4CC) = 0;
+    *(s32 *)(arg0 + 0x4D8) = 0;
     *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
@@ -17055,7 +17058,6 @@ void fn_8010C708(void *arg0) {
         s32 spec[8];
     } buf;
     f32 f31, f30, x, f3, y, z;
-    u32 cursor;
     u8 *obj2;
     u8 *obj1;
     u32 count;
@@ -17074,8 +17076,8 @@ void fn_8010C708(void *arg0) {
     count = fn_801CC49C(buf.items, buf.spec);
     f30 = lbl_80572780;
     f31 = lbl_80572784;
-    for (i = 0, cursor = (u32)buf.items; i < count; cursor += 4, i++) {
-        p = *(void **)cursor;
+    for (i = 0; i < count; i++) {
+        p = buf.items[i];
         state = M2C_FIELD(p, s32 *, 0x454);
         switch (state) { case 0: t=1; break; case 1: t=2; break; default: continue; }
         obj1 = (u8 *) M2C_FIELD(M2C_FIELD((void *) lbl_8056FFBC, void **, 0x50), void **, 0x20) + state * 0x17C;
@@ -17806,9 +17808,8 @@ void fn_8010DD08(void *arg0) {
     extern void *lbl_8056FFC8;
     extern M2C_UNK lbl_8056FF88;
     extern const f32 lbl_80572780, lbl_8057278C, lbl_80572794, lbl_80572798, lbl_8057279C, lbl_805727A0;
-    void **base;
     u32 count;
-    u32 i;
+    void **base;
     f32 f1, f2;
 
     fn_8018DF0C();
@@ -17818,6 +17819,7 @@ void fn_8010DD08(void *arg0) {
             count = M2C_FIELD((void *) lbl_8056FFBC, u32 *, 0x3B4);
             base = (void **) (lbl_8056FFBC + 0x228);
             if (f1 >= lbl_80572794) {
+                u32 i;
                 for (i = 0; i < count; i++) {
                     void *obj = base[i];
                     if (fn_801CC724(M2C_FIELD(obj, s32 *, 0x94)) == 6) {
@@ -17825,8 +17827,10 @@ void fn_8010DD08(void *arg0) {
                     }
                 }
             } else if (f1 >= lbl_80572798) {
+                void *obj;
+                u32 i;
                 for (i = 0; i < count; i++) {
-                    void *obj = base[i];
+                    obj = base[i];
                     if (fn_801CC724(M2C_FIELD(obj, s32 *, 0x94)) == 6) {
                         M2C_FIELD(obj, u32 *, 0xB0) |= 4;
                     }
@@ -47166,10 +47170,13 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
     s32 sp8;
 
     if (M2C_FIELD(arg0, s32 *, 0x19C) != 0x12) return;
-    obj = M2C_FIELD(arg0, void ***, 0x60)[0];
+    {
+    void **list = M2C_FIELD(arg0, void ***, 0x60);
+    obj = list[0];
     entry = (u8 *)&lbl_80401440[M2C_FIELD(arg0, s32 *, 0x198)];
     k = M2C_FIELD(entry, s32 *, 0xC);
-    target = *(void **)((u8 *)M2C_FIELD(arg0, void ***, 0x60) + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (k + M2C_FIELD(entry, s32 *, 0x14) * 2) + 1) * 4);
+    target = *(void **)((u8 *)list + (M2C_FIELD(entry, s32 *, 0x20) + M2C_FIELD(entry, s32 *, 0x1C) + (M2C_FIELD(entry, s32 *, 0x14) * 2 + k) + 1) * 4);
+    }
     i = 1;
     j = 0;
     n = 4;
