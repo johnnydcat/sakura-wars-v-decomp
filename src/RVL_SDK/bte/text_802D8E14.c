@@ -1,6 +1,11 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 
+static inline void *BteMessagePayload(s16 *message, u16 event) {
+    message[0] = event;
+    return message + 4;
+}
+
 typedef s32 SdpInitResult;
 
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
@@ -8150,15 +8155,11 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 *pp;
- if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
- pp=p->data;
+ if(p==NULL && (p=fn_802D5BC0(2))==NULL) return 0;
  p->len=5;
  p->offset=0;
- *pp++=4;
- *pp++=8;
- *pp++=2;
- *pp++=(u8)a;
- *pp++=(u8)(a>>8);
+ pp=p->data;
+ pp[0]=4; pp[1]=8; pp[2]=2; pp[3]=a; pp[4]=a>>8;
  fn_802E96E8(p);return 1;
 }
 #pragma pop
@@ -8192,7 +8193,7 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     u8 *p;
-    u8 *d;
+    u16 len;
 
     p = arg0;
     if ((s32) p == 0) {
@@ -8201,14 +8202,14 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
             return 0;
         }
     }
-    *(u16 *)(p + 2) = 5;
+    len = 5;
     *(u16 *)(p + 4) = 0;
-    d = p + 8;
-    *d++ = 6;
-    *d++ = 8;
-    *d++ = 2;
-    *d++ = arg1;
-    *d++ = arg1 >> 8;
+    *(u16 *)(p + 2) = len;
+    p[8] = 6;
+    p[9] = 8;
+    p[10] = 2;
+    p[11] = arg1;
+    p[12] = arg1 >> 8;
     fn_802E96E8(p);
     return 1;
 }
