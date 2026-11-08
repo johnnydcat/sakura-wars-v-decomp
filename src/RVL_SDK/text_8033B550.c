@@ -8410,7 +8410,7 @@ extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
 u32 start;
-if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
+if(!(OSGetResetCode()>>31)){ClearMEM2ArenaAll((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
 if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
 if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
 if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
