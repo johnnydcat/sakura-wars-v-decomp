@@ -2230,7 +2230,7 @@ static inline s32 GetArg80165A94(void *args, u32 n) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma push
-#pragma scheduling 750
+#pragma scheduling off
 extern "C" s32 fn_80165A94(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     void *fn_8001787C(s32);
