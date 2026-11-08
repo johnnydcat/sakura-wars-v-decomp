@@ -13192,11 +13192,11 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
   extern f32 lbl_805757F0;
   f32 base2;
   f32 base1;
+  f32 w;
+  f32 scale;
   f32 c;
   f32 k;
   f32 base0;
-  f32 w;
-  f32 scale;
   f32 new_var;
   f32 one;
   f32 d;
@@ -13864,13 +13864,13 @@ void *fn_8037FE2C(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u8 **, 0x10) = lbl_80439680;
         entry = arg0;
         for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x478); i++) {
-            if (M2C_FIELD(entry, u8 *, 0x1A) & 0x80) {
-                M2C_FIELD(entry, u8 *, 0x1A) &= 0x7F;
+            if (M2C_FIELD(entry, volatile u8 *, 0x1A) & 0x80) {
+                M2C_FIELD(entry, u8 *, 0x1A) = M2C_FIELD(entry, volatile u8 *, 0x1A) & 0x7F;
             }
             entry += 0x118;
         }
-        if (M2C_FIELD(arg0, u32 *, 0x47C) & 0x80000000) {
-            M2C_FIELD(arg0, u32 *, 0x47C) &= 0x7FFFFFFF;
+        if (M2C_FIELD(arg0, volatile u32 *, 0x47C) & 0x80000000) {
+            M2C_FIELD(arg0, u32 *, 0x47C) = M2C_FIELD(arg0, volatile u32 *, 0x47C) & 0x7FFFFFFF;
         }
         fn_80215728((u8 *)arg0 + 0x18, fn_8038064C, 0x118, 4);
         if (arg0 != NULL) {
