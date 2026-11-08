@@ -548,8 +548,8 @@ static inline u8 *WudGetDev802C(u32 i) {
     s32 level;
     u8 *dev;
     level = OSDisableInterrupts();
-    if (i <= 9) dev = lbl_804AA480 + i * 0x60 + 0xE4;
-    else dev = lbl_804AA480 + (i - 10) * 0x60 + 0x4A4;
+    if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
+    else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
     OSRestoreInterrupts(level);
     return dev;
 }
