@@ -16053,6 +16053,7 @@ static SiXY_80435848 XYPAL_80435878_old[12] = {
     {0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}
 };
 static char SiSamplingRateMsg_804358A8_old[56] = "SISetSamplingRate: unknown TV format. Use default.";
+#pragma pool_data on
 M2C_UNK SISetSamplingRate(s32 msec) {
     extern s32 SamplingRate_80570830;
     s32 OSDisableInterrupts();
