@@ -9,6 +9,7 @@ static inline f32 UnsignedFloat8032F1C4(u32 value) {
     bits.words[1] = value;
     return (f32)(bits.d - lbl_803D8510);
 }
+typedef struct TextRec333 { s32 w[16]; u16 h40; u8 b42,b43; f32 f44; s32 i48; f32 f4C,f50; u32 i54; s32 i58,i5C; } TextRec333;
 typedef struct TextColorBytes32F { u8 r,g,b,a; } TextColorBytes32F;
 typedef union TextColor32F { u32 value; TextColorBytes32F c; } TextColor32F;
 typedef struct TextState32F {
@@ -615,7 +616,7 @@ extern "C" void fn_8032FA10(void *arg0) {
 
     s = lbl_804E73E0;
     M2C_FIELD(s, s32 *, 8) = 0xFF;
-    M2C_FIELD((u8 *) ((u32) s + 8), s32 *, 4) = 0;
+    M2C_FIELD(lbl_804E73E0 + 8, s32 *, 4) = 0;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
@@ -959,16 +960,24 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 #pragma dont_inline off
 #pragma opt_propagation off
 void fn_80331020(void *arg0, s32 arg1) {
-typedef struct { Pair80333CA0 head; s32 c; } Triple2;
-extern Triple2 lbl_80425338[4];
-Triple2 *tbl; Triple2 *src;
-tbl=lbl_80425338;
-switch(arg1){
-case 0: src=&tbl[0]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; break;
-case 1: src=&tbl[1]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; break;
-case 2: src=&tbl[2]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; break;
-default: src=&tbl[3]; ((Triple2 *)((u8 *)arg0+4))->head=src->head; ((Triple2 *)((u8 *)arg0+4))->c=src->c; break;
-}
+    typedef struct {
+        s32 a;
+        s32 b;
+        s32 c;
+    } Triple;
+    extern Triple lbl_80425338[4];
+    Triple *tbl;
+    Triple *s;
+    Triple *d = (Triple *) ((u8 *) arg0 + 4);
+    s32 a;
+
+    tbl = lbl_80425338;
+    switch (arg1) {
+    case 0: s = &tbl[0]; a = s->a; d->b = s->b; d->a = a; d->c = s->c; return;
+    case 1: s = &tbl[1]; a = s->a; d->b = s->b; d->a = a; d->c = s->c; return;
+    case 2: s = &tbl[2]; a = s->a; d->b = s->b; d->a = a; d->c = s->c; return;
+    default: s = &tbl[3]; a = s->a; d->b = s->b; d->a = a; d->c = s->c; return;
+    }
 }
 #pragma opt_propagation reset
 void *fn_803310D0(void *arg0, s32 arg1) {
@@ -1268,12 +1277,16 @@ s32 fn_803317B0(void *arg0) {
     return M2C_FIELD(M2C_FIELD(arg0, void **, 0x14), s8 *, 1);
 }
 
+#pragma opt_lifetimes off
 s32 fn_803317C0(void *arg0) {
-    void *temp_r4;
+    u8 *p;
+    s32 r;
 
-    temp_r4 = M2C_FIELD(arg0, void **, 0x14);
-    return (M2C_FIELD(temp_r4, u8 *, 6) << 8) | (M2C_FIELD(temp_r4, u16 *, 4) << 0x10);
+    p = M2C_FIELD(arg0, u8 **, 0x14);
+    r = *(u16 *)(p + 4);
+    return (p[6] << 8) | (r << 0x10);
 }
+#pragma opt_lifetimes reset
 
 void fn_803317E0(void *arg0, void *arg1) {
     void *temp_r3;
@@ -1312,14 +1325,15 @@ void fn_803318A0(void *arg0, s8 arg1) {
 #pragma push
 #pragma global_optimizer off
 extern "C" s8 fn_803318B0(VObj80331 *arg0) {
- u8 s[3];
- u32 v;
- u8 b;
- v=arg0->slot17();
- *(u16 *)s=v>>16;
- b=v>>8;
- s[2]=b;
- return (s8)b;
+    u8 s[3];
+    u32 v;
+    u32 b;
+
+    v = arg0->slot17();
+    *(u16 *) s = v >> 16;
+    b = (v >> 8) & 0xFF;
+    s[2] = b;
+    return (s8) b;
 }
 #pragma pop
 #pragma cplusplus reset
@@ -2546,10 +2560,11 @@ f32 fn_80333510(void *arg0, char *arg1) {
     s32 v2;
     s32 v1;
     s32 v0;
-    f32 zero;
     s32 len;
+    f32 zero;
     M2C_UNK strlen();
     len = strlen(arg1);
+    zero = lbl_803D8520[0];
     v0 = M2C_FIELD(arg0, s32 *, 0);
     v1 = M2C_FIELD(arg0, s32 *, 4);
     v2 = M2C_FIELD(arg0, s32 *, 8);
@@ -2576,7 +2591,6 @@ f32 fn_80333510(void *arg0, char *arg1) {
     v54 = M2C_FIELD(arg0, s32 *, 84);
     v58 = M2C_FIELD(arg0, s32 *, 88);
     v5C = M2C_FIELD(arg0, s32 *, 92);
-    zero = lbl_803D8520[0];
     f[0] = zero;
     f[1] = zero;
     f[2] = zero;
