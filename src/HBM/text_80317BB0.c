@@ -1358,15 +1358,6 @@ extern "C" void fn_80318E70(VNode *arg0, void *arg1) {
 
 #pragma optimization_level 3
 #pragma opt_lifetimes off
-static inline void *FindEntry18(VNodeList *self, void *key) {
-void *fn_803312E0(void *,void *);
-void *p=fn_803312E0(&self->list18,NULL);
-while(p!=NULL) {
-if(M2C_FIELD(p,void**,0)==key)break;
-p=fn_803312E0(&self->list18,p);
-}
-return p;
-}
 extern "C" void fn_80318E90(VNodeList *arg0, VSourceList *arg1) {
 void *fn_803312E0(void *,void *);
 void fn_80331270(void *,void *);
@@ -4760,13 +4751,11 @@ M2C_UNK fn_80323C00(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80323C20(void *arg0, s32 arg1) {
     HBMScale2 scale;
-    u32 enabled;
-    u32 bits;
-    bits = -arg1 | arg1;
-    enabled = bits >> 31;
-    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
-    M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
-    if (enabled) {
+    u32 bits = -arg1 | arg1;
+    arg1 = bits >> 31;
+    ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = bits >> 31;
+    M2C_FIELD(arg0, u8 *, 0x8F) = arg1;
+    if (arg1) {
         void *config = M2C_FIELD(arg0, void **, 4);
         scale = HBMScale2(M2C_FIELD(config, f32 *, 0x34), M2C_FIELD(config, f32 *, 0x38));
         void *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
