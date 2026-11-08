@@ -17038,8 +17038,6 @@ void fn_802E77F0(u16 handle, u32 status)
                     lbl_804D8ED8[0x197E] = saved;
                 } else {
                     old = dev2[0x7F];
-#pragma push
-#pragma scheduling 7400
                     if (old != 5) {
                         mode = saved;
                         dev2[0x7F] = 5;
