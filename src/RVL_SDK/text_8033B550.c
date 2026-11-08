@@ -20,11 +20,12 @@ typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, addr
 static inline u32 AlignDown41E10(u32 address, u32 alignment) { return address & ~(alignment - 1); }
 static inline u32 AlignmentMask41E10(u32 alignment) { return ~(alignment - 1); }
 static inline void ClearMEM2ArenaRange(u32 start, u32 size) {
-    u32 flush;
+    u32 len, flush;
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
-    if (size > 0x40000) flush = start + (size - 0x40000); else flush = start;
-    DCZeroRange((u8*)start, size);
+    len = size;
+    if (len > 0x40000) flush = start + (len - 0x40000); else flush = start;
+    DCZeroRange((u8*)start, len);
     DCFlushRange((void*)flush, 0x40000);
 }
 void __OSContextInit(void);
@@ -7947,12 +7948,11 @@ void ClearArena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
-register u32 size;
-u32 start;
-if(!(OSGetResetCode()>>31)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
+u32 size, start;
+if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){size=(u32)OSGetArenaHi()-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);return;}
+if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
 size=(u32)__OSRebootParams[3]-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetArenaHi()>start){
