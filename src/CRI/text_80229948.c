@@ -5441,7 +5441,6 @@ M2C_UNK fn_80230C80(void *arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     M2C_UNK fn_80237FF8(s32);
-    M2C_UNK fn_8022EDE4(s32);
     M2C_UNK fn_80240878(s32);
     void fn_80230BE0(s32);
     extern const u8 lbl_803CB488[];
@@ -14910,8 +14909,9 @@ void fn_80247660(u32 arg0) {
     for (i = 0; i < 0x10; i++) {
         for (j = 0; j < 2; j++) {
             if (arg0 == ((Entry *)lbl_80461350)[i].handle[j]) {
-                fn_80344220(((Entry *)lbl_80461350)[i].handle[j]);
-                ((Entry *)lbl_80461350)[i].handle[j] = 0;
+                u32 *p = (u32 *)(j * 4 + (lbl_80461350 + i * 0xE4));
+                fn_80344220(p[2]);
+                p[2] = 0;
                 return;
             }
         }
@@ -16975,7 +16975,7 @@ void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
 #pragma use_lmw_stmw reset
 #pragma push
 #pragma opt_propagation off
-void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
+void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
  void fn_8024B4D8(s32 *, s32 *, u8 *);
  s32 a[8], b[6];
  s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
@@ -42683,6 +42683,7 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     arg0[22] = -1;
     arg0[25] = zero;
     arg0[0] = one;
+    return;
 }
 #pragma pop
 void fn_80287BC4(s32 *arg0) {
