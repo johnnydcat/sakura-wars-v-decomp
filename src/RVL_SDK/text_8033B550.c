@@ -1057,6 +1057,11 @@ static inline s32 PlayTimeQuery(void *ticket, s32 *type, s32 *remain) {
     }
     return ret;
 }
+static inline s32 SCReadCount(u8 *p, u8 *end, u32 *value) {
+    if (p + 2 > end) return 0;
+    *value = (p[0] << 8) | p[1];
+    return 1;
+}
 typedef struct SCParsedItem { u8 value[8]; u8 type, arrayType; u8 pad[2]; u32 nameLength, dataLength; u8 *name, *data; u32 length; } SCParsedItem;
 static inline u64 PlayTimeTicks(u64 frequency, u64 seconds, u64 grace) {
     u64 duration;
@@ -7727,6 +7732,7 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return nandConvertErrorCode(fn_8030FE40(fn_80348DF0(), (u8 *) arg4 + 0x9C, (u8 *) arg4 + 0xA0, (void *) fn_80348F90, arg4));
 }
 
+#pragma push
 #pragma opt_propagation off
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
@@ -7737,8 +7743,7 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
-M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+arg0=fn_8030FE40((M2C_FIELD(arg1,u32 **,0xB4)++,(void*)path),(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -7766,7 +7771,7 @@ M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(0),arg1);
 } else { OSReport(lbl_80427934,lbl_8042791C); M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(-117),arg1); }
 } else M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 }
-#pragma opt_propagation reset
+#pragma pop
 s32 reserveFileDescriptor(void) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -7948,12 +7953,12 @@ void ClearArena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
-u32 start;
-if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
+u32 start, size;
+if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)(OSGetArenaHi()-OSGetArenaLo()));return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)(OSGetArenaHi()-OSGetArenaLo()));return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
-ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)__OSRebootParams[3]-(u32)OSGetArenaLo());
+if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)(OSGetArenaHi()-OSGetArenaLo()));return;}
+size=(u32)__OSRebootParams[3]-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetArenaHi()>start){
 ClearMEM2ArenaRange(start,(u32)OSGetArenaHi()-start);
@@ -14072,14 +14077,12 @@ void fn_80357050(s32 arg0) {
 
 #pragma pop
 
-#pragma push
-#pragma optimization_level 0
-#pragma peephole off
-#pragma global_optimizer off
-#pragma scheduling off
-#pragma opt_tail_calls off
-void __init_user(void) { void __init_cpp(void); __init_cpp(); }
-#pragma pop
+#pragma opt_tail_call off
+void __init_user(void) {
+    void __init_cpp(void);
+    if (__init_cpp) __init_cpp();
+}
+#pragma opt_tail_call reset
 void __init_cpp(void) {
     extern void (*_ctors[])(void);
     void (**ctor)(void);
@@ -14331,14 +14334,14 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     u32 count;
     u16 *ids;
     u16 *p;
-    register u32 offset;
-    u8 *entry;
+    u32 rest;
+    u32 offset;
     u32 i;
     u32 j;
     char *name;
-    u32 len;
     u32 pad;
-    u32 rest;
+    u32 len;
+    u8 *entry;
     u16 v;
     u8 *q;
     SCParsedItem item;
@@ -14362,7 +14365,8 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         ok = 0;
     } else {
         ok = 1;
-        count = (arg0[4] << 8) | arg0[5];
+        v = arg0[4];
+        count = (v << 8) | arg0[5];
     }
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
@@ -14574,8 +14578,9 @@ s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
         goto fail;
     }
     ids = (u16 *) (base + 6);
-    last = &ids[ItemNumTotal_80570810];
-    memmove(ids[0] + base + 2, ids[0] + base, *last - ids[0]);
+    count = ItemNumTotal_80570810;
+    last = &ids[count];
+    memmove(ids[0] + base + 2, ids[0] + base, ids[count] - ids[0]);
     do {
         *ids += 2;
         ids++;
@@ -14885,7 +14890,7 @@ void (*callback)(s32);
 s32 level;
 void (*operation)(s32,void*);
 u32 status;
-s32 zero;s32 dirty;
+u32 zero;s32 dirty;
 level=OSDisableInterrupts();
 status=BgJobStatus_80570808;
 if(status==0){
