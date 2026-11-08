@@ -5592,12 +5592,10 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80365934(arg0, arg1, arg2, temp_r3);
 }
 
-#pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
 f32 temp_f2;
-s32 product;
 u16 var_r7;
 u16 var_r8;
 if(M2C_FIELD(arg0,s32*,0xE44)==0)return 0;
@@ -5611,12 +5609,11 @@ if(arg3&32)var_r7+=4;
 if(arg3&64)var_r8+=8;
 if(arg3&128)var_r7+=8;
 temp_f2=lbl_80575690/(f32)M2C_FIELD(arg0,u16*,0xDE6);
-product=var_r7*M2C_FIELD(arg0,u16*,0xDE8);
-M2C_FIELD(arg1,f32*,0)=temp_f2*(f32)product;
+M2C_FIELD(arg1,f32*,0)=temp_f2*(f32)(var_r7*M2C_FIELD(arg0,u16*,0xDE8));
 M2C_FIELD(arg1,f32*,4)=temp_f2*(f32)(var_r8*M2C_FIELD(arg0,u16*,0xDE8));
 M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE0)+var_r7*M2C_FIELD(arg0,u16*,0xDE8));
 M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE2)+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
 return M2C_FIELD(arg0,s32*,0xE44);
 }
-#pragma pop
+#pragma opt_lifetimes reset
 
