@@ -5,13 +5,6 @@ static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 lo = (x & 0x01010101) + (a & b);
  return lo + ((x & 0xFEFEFEFE) >> 1);
 }
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CriDefaultInitA8023A540(void) { extern const s32 lbl_803CC728[]; return lbl_803CC728[0]; }
-static inline s32 CriDefaultInitB8023A540(void) { extern const s32 lbl_803CC728[]; return lbl_803CC728[0]; }
-#pragma pop
-
 typedef struct CriThreads4935C {
  u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
  u8 stack0[0x1000]; u8 pad19F8[0x318];
