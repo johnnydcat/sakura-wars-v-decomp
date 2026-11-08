@@ -11,6 +11,8 @@ typedef struct CriThreads4935C {
  u8 stack1[0x2000]; u8 pad3D10[0x318];
  u8 stack2[0x2000]; u8 stack3[0x2000];
 } CriThreads4935C;
+typedef struct CriFsSlotD7BC { void *obj; void *handle; } CriFsSlotD7BC;
+typedef struct CriFsTableD7BC { u8 pad0[0x10]; CriFsSlotD7BC slots[40]; } CriFsTableD7BC;
 void __dcbi(void *, unsigned int);
 void __dcbz_l(void *, unsigned int);
 typedef struct Fn8023FF6CQuad { s32 x, y, z, w; } Fn8023FF6CQuad;
