@@ -313,9 +313,10 @@ for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x
 }
 static inline u8 *CriLookupNameE338b(s8 *name,u8 *base) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
-u8 *entry;s32 len;u32 i;
-i=0;len=strlen(name);entry=base+0x150;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
+u32 i;s32 len;s8 *lookup;u8 *entry;
+lookup=name;if(!lookup)lookup=(s8*)base+0x350;
+len=strlen(lookup);entry=base+0x150;i=0;
+for(;;){if(fn_8021C64C(lookup,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
