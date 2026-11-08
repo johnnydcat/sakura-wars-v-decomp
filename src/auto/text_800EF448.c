@@ -47163,8 +47163,8 @@ s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
     extern s32 lbl_803BFB08[6][4];
     extern s32 lbl_8056FFBC;
     extern void *lbl_8056FF68;
-    s32 count;
     u32 value;
+    s32 count;
     s32 *entry;
     u32 i;
     u32 j;
