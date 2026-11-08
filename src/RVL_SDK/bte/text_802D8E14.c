@@ -2184,8 +2184,7 @@ static inline void fn_802DCA3C_else_inline(void) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma auto_inline on
+#pragma opt_propagation on
 void fn_802DCA3C(void) {
     u8 fn_802EE8FC(void);
     void fn_802D9560(void **);
@@ -2203,9 +2202,10 @@ void fn_802DCA3C(void) {
             (*(void (**)(s32, void *))(lbl_804D8CA8+0x224))(1,evt);
             memset(lbl_804D8CA8,0,0x230);
         } else {
+            u8 *p;
             lbl_804D8CA8[0x22E]=1;
             for(i=0;i<16;i++) {
-                u8 *p=lbl_804D8CA8+i*32;
+                p=lbl_804D8CA8+i*32;
                 if(p[0x2C]==3) fn_802DE3E0(p+0x10,0x1701,0);
             }
         }
@@ -3280,6 +3280,7 @@ void fn_802DF738(u16 arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
+#pragma scheduling 750
 void fn_802DF748(u8 *arg0) {
  M2C_UNK fn_802D8E00(void *);
  void *memcpy(void*,const void*,u32);
@@ -7291,11 +7292,8 @@ void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
  u8 status=arg0[0];
  u16 handle=arg0[1]+(arg0[2]<<8);
- u8 b0=arg0[3];
- u8 b1;
- M2C_FIELD(&spec,u8*,0)=b0;
- b1=arg0[4];
- M2C_FIELD(&spec,u8*,1)=b1;
+ M2C_FIELD(&spec,u8*,0)=arg0[3];
+ M2C_FIELD(&spec,u8*,1)=arg0[4];
  spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
  spec.words[3]=arg0[9]+(arg0[10]<<8)+(arg0[11]<<16)+(arg0[12]<<24);
  spec.words[4]=arg0[13]+(arg0[14]<<8)+(arg0[15]<<16)+(arg0[16]<<24);
@@ -11645,7 +11643,8 @@ void fn_802F541C(void *arg) {
     fn_802F3C40(count, lbl_804DBFA0);
     cb = M2C_FIELD(arg0, void (**)(s32), 0x54);
     if (cb != 0) {
-        M2C_FIELD(arg0, s32 *, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x54) = 0;
+        M2C_FIELD(arg0, u16 *, 0x56) = 0;
         cb(1);
     }
 }
