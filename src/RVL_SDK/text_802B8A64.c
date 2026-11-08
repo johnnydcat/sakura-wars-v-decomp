@@ -8564,21 +8564,21 @@ if(busy) fn_8034B0C0(base+0x710);
 buf=lbl_804AAD38;
 memset(buf+1,0,0x2bc);
 node=*(DevLruNode**)(lbl_804AA480+0x64);
-i=0;
+address=buf+1;name=buf+7;
 while(node) {
-memcpy(buf+1+i*0x46,node->dev+0x40,6);
-memcpy(buf+7+i*0x46,node->dev,0x40);
-node=node->newer; i++;
+memcpy(address,node->dev+0x40,6);
+memcpy(name,node->dev,0x40);
+node=node->newer; address+=0x46;name+=0x46;
 }
 inner=OSDisableInterrupts();count=lbl_804AA480[0x12];OSRestoreInterrupts(inner);
 lbl_804AAD38[0]=count;
 buf=lbl_804AC3E0;memset(buf+1,0,0x204);
 if(arg0) {
 node=*(DevLruNode**)(lbl_804AA480+0x14);
-i=0;
+address=buf+1;name=buf+7;key=buf+0x47;
 while(node) {
-memcpy(buf+1+i*0x56,node->dev+0x40,6);memcpy(buf+7+i*0x56,node->dev,0x40);memcpy(buf+0x47+i*0x56,node->dev+0x46,0x10);
-node=node->newer;i++;
+memcpy(address,node->dev+0x40,6);memcpy(name,node->dev,0x40);memcpy(key,node->dev+0x46,0x10);
+node=node->newer;address+=0x56;name+=0x56;key+=0x56;
 }
 inner=OSDisableInterrupts();count=lbl_804AA480[0x13];OSRestoreInterrupts(inner);
 lbl_804AC3E0[0]=count;
@@ -8791,7 +8791,7 @@ void fn_802D0650(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma scheduling 7400
 void fn_802D0740(s32 arg0) {
 void fn_802D33E0(s32,...);
 void fn_802E1240(void (*)(void));
@@ -8807,8 +8807,8 @@ if(arg0) {
 if((u32)lbl_805703D0==(u32)lbl_805703CC) {
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
 n=n<19?n:19;
-count=n; bytes=count*13; msg1[0]=count;
-{ u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
+count=n; bytes=count*13;
+{ u32 rp=(u32)base+0x1A4; msg1[0]=count; memcpy(msg1+1,(u8*)(rp+1),bytes); }
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
@@ -10193,8 +10193,8 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
-        s32 b;
         s32 a;
+        s32 b;
         a = ArchiveLower(*string++, loc);
         b = ArchiveLower(*path++, loc);
         if (b != a) return FALSE;
@@ -10226,6 +10226,8 @@ static inline BOOL isSame(s8 *path, s8 *string) {
     return FALSE;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_802D3DA0(char *handle, char *pathPtr) {
     extern u8 lbl_8040B970[72];
     s8 *path = (s8 *)pathPtr;
@@ -10295,6 +10297,7 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
         path += length + 1;
     }
 }
+#pragma pop
 
 u32 fn_802D4020(void *,u32,u8 *,u32);
 #pragma opt_propagation off
@@ -10989,21 +10992,23 @@ L_802D551C:
 }
 
 #pragma global_optimizer on
+#pragma push
+#pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_802D5530(u8 index,u32 size,u16 count,u8 *buffer){
 u16 i;u8 *last=0;
 u32 aligned=(size+3)&~3;
 u16 stride=aligned+12;
 u8 *base=lbl_804AC628+0x54;
 u8 *table=base+0x30000;
-u8 *t16=table+index*16;
 M2C_FIELD(table+index*4,u8**,-0x75e4)=buffer;
 M2C_FIELD(table+index*4,u8**,-0x75c0)=buffer+stride*count;
 M2C_FIELD(table+index*2,u16*,-0x759c)=stride;
-M2C_FIELD(t16,u16*,-0x766c)=aligned;
-M2C_FIELD(t16,u16*,-0x766a)=count;
-M2C_FIELD(t16,u16*,-0x7668)=0;
-M2C_FIELD(t16,u16*,-0x7666)=0;
-M2C_FIELD(t16,u8**,-0x7674)=buffer;
+M2C_FIELD(table+index*16,u16*,-0x766c)=aligned;
+M2C_FIELD(table+index*16,u16*,-0x766a)=count;
+M2C_FIELD(table+index*16,u16*,-0x7668)=0;
+M2C_FIELD(table+index*16,u16*,-0x7666)=0;
+M2C_FIELD(table+index*16,u8**,-0x7674)=buffer;
 for(i=0;i<count;i++){
 buffer[5]=0xf0;buffer[4]=index;buffer[6]=0;
 *(u32*)(buffer+aligned+8)=0xddbaddba;
@@ -11012,6 +11017,7 @@ buffer[5]=0xf0;buffer[4]=index;buffer[6]=0;
 *(u8**)last=0;
 M2C_FIELD(base+0x30000+index*16,u8**,-0x7670)=last;
 }
+#pragma pop
 #pragma global_optimizer reset
 void fn_802D5750(void) {
  u8 *base=lbl_804AC628+0x54;
@@ -12145,6 +12151,7 @@ extern s32 lbl_80570428,lbl_8057042C,lbl_8056F6A4,lbl_8056F6A0;
 extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
 s32 handle;
 u32 vid,pid;
+u32 mode;
 u8 *state;
 u8 pool;
 memset(lbl_804D5140,0,0x4c);
@@ -12173,7 +12180,7 @@ state[0x13]=0;
 pid=M2C_FIELD(state,u32*,0x18);
 vid=M2C_FIELD(state,u32*,0x14);
 if(lbl_80570420==1){
-if((s32)lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
+if(lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
 else if(lbl_8057041C==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 }else handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 if(handle>=0)lbl_8056F6A4=handle;
