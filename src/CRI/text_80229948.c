@@ -1521,14 +1521,13 @@ void fn_80229948(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_lifetimes off
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8022B988(void);
     extern S8044E4F0 lbl_8044E4F0;
-    S8044E4F0 *p = &lbl_8044E4F0;
-    s32 *cnt = &p->count;
-    if (--*cnt == 0) {
+    S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+    if (--p->count == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -4285,6 +4284,7 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
+#pragma scheduling off
 M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
@@ -4296,8 +4296,8 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
-        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
         prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
+        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
         if (prev == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
@@ -4314,6 +4314,7 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     fn_802371E0();
     fn_802371E8();
 }
+#pragma scheduling reset
 
 void fn_8022EE88(void *arg0) {
     void fn_802371DC(void);
@@ -15622,7 +15623,6 @@ void fn_80249188(void) {
     M2C_UNK fn_803540A0(volatile void *);
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
-    void (*func)(s32);
     volatile s32 *entry;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
@@ -15634,10 +15634,7 @@ void fn_80249188(void) {
         fn_80245990(lbl_80450E24[0]++, tmp);
         if (p[0x390 / 4] == 0) {
             fn_803540A0(&p[0x398 / 4]);
-            func = (void (*)(s32)) entry[0];
-            if (func != NULL) {
-                func(entry[1]);
-            }
+            RunCallback80049188(entry);
         }
     }
     p[0x9DC / 4] = 1;
@@ -20832,14 +20829,16 @@ s32 fn_8025367C(void *arg0) {
 }
 
 #pragma sdata2_threshold 0
-void fn_802536D4(void *arg0, f32 arg1) {
+void fn_802536D4(void *arg0, s32 arg1, f32 arg2) {
     s32 var_r31;
+    s32 temp_r5;
     f32 temp_f0;
 
     temp_f0 = M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048;
-    var_r31 = temp_f0 * arg1;
-    if (var_r31 > M2C_FIELD(arg0, s32 *, 0x50C)) {
-        var_r31 = M2C_FIELD(arg0, s32 *, 0x50C);
+    var_r31 = temp_f0 * arg2;
+    temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
+    if (var_r31 > temp_r5) {
+        var_r31 = temp_r5;
     }
     fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C), var_r31);
     fn_8024DEF4(arg0, var_r31);
@@ -23020,6 +23019,20 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
     return arg1;
 }
 
+static inline s32 SetHook80257B40(void *arg1, s32 arg2, s32 arg0) {
+s32 fn_8025A390();
+extern void *lbl_80471E10[];
+s32 *p;
+if(arg0==0) p=(s32 *)lbl_80471E10;
+else {
+if(fn_8025A390(arg0)!=0) return fn_80257BE8_inline(NULL,0xFF030203);
+p=(s32 *)(arg0+0xBDC);
+}
+p[0]=(s32)arg1;
+p[1]=arg2;
+return 0;
+}
+
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     s32 fn_8025A390();
     extern void *lbl_80471E10[];
@@ -23109,31 +23122,14 @@ return ret;
 #pragma use_lmw_stmw reset
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_80257DA4(s32 arg0, s32 arg1) {
-    M2C_UNK fn_80257BE8();
-    s32 fn_8025A390();
-    s32 fn_80259608(s32);
-    s32 fn_80259860(s32, s32, s32);
-    s32 code;
-    s32 status;
-
-    if (fn_8025A390()) {
-        fn_80257BE8(0, 0xFF03020A);
-        return;
-    }
-    code = 0xFF030305;
-    do {
-        status = fn_80259608(arg1);
-        if (status == 0) {
-            break;
-        }
-        if (status & 0xCC) {
-            code = 0;
-            break;
-        }
-    } while (fn_80259860(arg1, 1, 4) == 4);
-    fn_80257BE8(arg0, code);
+ M2C_UNK fn_80257BE8(); s32 fn_8025A390(); s32 fn_80259608(s32); s32 fn_80259860(s32,s32,s32);
+ s32 code; s32 status;
+ if(fn_8025A390()){fn_80257BE8(0,0xFF03020A);return;}
+ code=0xFF030305;
+ do {status=fn_80259608(arg1); if(!status)break; if(status&0xCC){code=0;break;}}while(fn_80259860(arg1,1,4)==4);
+ fn_80257BE8(arg0,code);
 }
 #pragma pop
 void fn_80257E4C(void *arg0) {
