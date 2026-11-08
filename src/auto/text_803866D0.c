@@ -712,6 +712,21 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64R(u64 v) {
+    union {
+        u64 q;
+        u32 w[2];
+    } r;
+    u32 b;
+    u32 a;
+
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(&a, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(&b, 0);
+    return r.q;
+}
+
 typedef struct { s32 x; s32 y; } SwPair;
 
 static inline SwPair SwPair_Swap(SwPair v) {
@@ -11227,7 +11242,8 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 #pragma opt_common_subs off
 void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
-    s32 v = arg1 != 0;
+    s32 v;
+    v = arg1 != 0;
     lbl_8056E020[arg0 + 1] = v;
 }
 #pragma opt_common_subs reset
@@ -15620,16 +15636,11 @@ void fn_803A5854(void *arg0) {
 
 #pragma opt_common_subs off
 f32 fn_803A58AC(s32 arg0) {
-    extern s32 lbl_80570C2C;
     extern f32 lbl_80575C30;
     extern f32 lbl_80575C34;
     f32 var_f1;
 
-    if (lbl_80570C2C == 0) {
-        var_f1 = (f32) arg0 / lbl_80575C30;
-    } else {
-        var_f1 = (f32) arg0 / lbl_80575C30;
-    }
+    var_f1 = (f32) arg0 / lbl_80575C30;
     if (var_f1 > lbl_80575C34) {
         var_f1 = (f32) arg0 / lbl_80575C30;
     }
@@ -19413,7 +19424,9 @@ static inline s32 VReader_readCurrent(VReader *reader) {
     return reader->read(data + reader->unk8);
 }
 
-#pragma optimization_level 3
+#pragma cplusplus on
+#pragma peephole on
+#pragma optimization_level 4
 extern "C" s32 fn_803AD0C0(void *arg0) {
     extern u8 *lbl_8056FC10;
     VReader *reader = (VReader *) arg0;
@@ -19426,10 +19439,15 @@ extern "C" s32 fn_803AD0C0(void *arg0) {
     }
     reader->unk8 = 0;
     node = M2C_FIELD(node, void **, 0);
-    data = (node != NULL) ? (u8 *) node + 0xC : lbl_8056FC10;
+    if (node != NULL) {
+        data = (u8 *) node + 0xC;
+    } else {
+        data = lbl_8056FC10;
+    }
     return reader->read(data + reader->unk8);
 }
 #pragma optimization_level reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 void fn_803AD10C(void) {
 
