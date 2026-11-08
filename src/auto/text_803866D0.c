@@ -687,10 +687,13 @@ static inline u64 SwapU64Words(u64 v) {
 
 static inline u64 SwapU64Local(u64 v) {
     union { u64 q; u32 w[2]; } r;
-    u32 a = ((u32 *)&v)[0];
-    u32 b = ((u32 *)&v)[1];
-    r.w[1] = __lwbrx(&a, 0);
-    r.w[0] = __lwbrx(&b, 0);
+    u32 b, a;
+    u32 *pb = &b;
+    u32 *pa = &a;
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(pa, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
 
@@ -3443,6 +3446,8 @@ void fn_8038D0F4(void) {
     fn_80394B80(1);
 }
 
+#pragma push
+#pragma scheduling 604
 #pragma use_lmw_stmw on
 M2C_UNK fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
@@ -3474,6 +3479,7 @@ if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
 #pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
@@ -12087,6 +12093,7 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 }
 
 #pragma opt_prologue reset
+#pragma scheduling 750
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
  
@@ -12125,6 +12132,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
+#pragma scheduling reset
 
 #pragma dont_inline on
 
