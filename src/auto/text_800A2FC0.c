@@ -7232,8 +7232,8 @@ s32 *fn_800BE5A4(s32 *);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 count, ptr, size, offset;
 s32 data;
+u32 b;
 u32 hi,lo,off,end;
-register u32 b;
 s32 *p;
 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x54)=count;
@@ -28606,8 +28606,8 @@ void *p;
 switch(state) {
 case 0: fn_800DE768(arg0); M2C_FIELD(arg0,f32*,0x44)=lbl_80572130; M2C_FIELD(arg0,s32*,0x4c)++; break;
 case 1: p=M2C_FIELD(arg0,void**,0x6c);
-if(p && !(M2C_FIELD(p,u8*,4)&0x80)) {
-M2C_FIELD(p,u32*,4)|=0x10000000;
+if(p && !(M2C_FIELD(p,u32*,4)&0x80000000)) {
+M2C_FIELD(p,u32*,4)=M2C_FIELD(p,volatile u32*,4)|0x10000000;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572128; M2C_FIELD(arg0,s32*,0x4c)++;
 } break;
 case 2: fn_800DEBEC(arg0); M2C_FIELD(arg0,s32*,0x4c)++; break;
