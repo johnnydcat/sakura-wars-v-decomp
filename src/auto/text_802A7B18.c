@@ -364,69 +364,12 @@ void *fn_802A7BE0(void *arg0, s32 arg1) {
 }
 
 #pragma opt_common_subs off
-static inline void fn_802A7B20_ctor(u8 *self) {
-    M2C_UNK OSInitThreadQueue(void *);
-    M2C_UNK fn_80350F10(void *, void *, s32);
-    M2C_UNK fn_80351990(void *);
-    void *list2;
-    void *list1;
-
-    M2C_FIELD(self, s32 *, 0x350) = 0;
-    M2C_FIELD(self, s32 *, 0x36C) = 0;
-    M2C_FIELD(self, s32 *, 0x370) = 0;
-    M2C_FIELD(self, s32 *, 0x378) = 0;
-    list1 = self + 0x37C;
-    M2C_FIELD(self, void **, 0x37C) = list1;
-    M2C_FIELD(self, void **, 0x380) = list1;
-    M2C_FIELD(self, s32 *, 0x384) = 0;
-    list2 = self + 0x388;
-    M2C_FIELD(self, void **, 0x388) = list2;
-    M2C_FIELD(self, void **, 0x38C) = list2;
-    M2C_FIELD(self, s8 *, 0x394) = 0;
-    M2C_FIELD(self, s8 *, 0x395) = 0;
-    fn_80350F10(self + 0x320, self + 0x340, 4);
-    OSInitThreadQueue(self + 0x318);
-    fn_80351990(self + 0x354);
-}
-
-static inline void fn_802A7B20_inline(void) {
-    M2C_UNK OSInitThreadQueue(void *);
+s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK __register_global_object(void *, void *, void *);
-    M2C_UNK fn_80350F10(void *, void *, s32);
-    M2C_UNK fn_80351990(void *);
     void *fn_802A7BE0(void *, s32);
     extern u8 lbl_804A2160[];
     extern u8 lbl_804A2170[];
     extern s8 lbl_805701B8;
-#define self lbl_804A2170
-    void *list2;
-    void *list1;
-
-    if (lbl_805701B8 == 0) {
-        M2C_FIELD(self, s32 *, 0x350) = 0;
-        M2C_FIELD(self, s32 *, 0x36C) = 0;
-        M2C_FIELD(self, s32 *, 0x370) = 0;
-        M2C_FIELD(self, s32 *, 0x378) = 0;
-        list1 = self + 0x37C;
-        M2C_FIELD(self, void **, 0x37C) = list1;
-        M2C_FIELD(self, void **, 0x380) = list1;
-        M2C_FIELD(self, s32 *, 0x384) = 0;
-        list2 = self + 0x388;
-        M2C_FIELD(self, void **, 0x388) = list2;
-        M2C_FIELD(self, void **, 0x38C) = list2;
-        M2C_FIELD(self, s8 *, 0x394) = 0;
-        M2C_FIELD(self, s8 *, 0x395) = 0;
-        fn_80350F10(self + 0x320, self + 0x340, 4);
-        OSInitThreadQueue(self + 0x318);
-        fn_80351990(self + 0x354);
-        __register_global_object(self, fn_802A7BE0, lbl_804A2160);
-        lbl_805701B8 = 1;
-    }
-#undef self
-}
-
-s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern u8 lbl_804A2170[];
     s32 fn_802A7E90(void *);
     s32 fn_80353A10(void *, void *, void *, s32, s32, s32, s32);
     void fn_803540A0(void *);
@@ -435,7 +378,11 @@ s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (M2C_FIELD(arg0, u8 *, 0x394)) return 1;
     M2C_FIELD(arg0, u8 *, 0x394) = 1;
     M2C_FIELD(arg0, s32 *, 0x350) = arg2;
-    fn_802A7B20_inline();
+    if (lbl_805701B8 == 0) {
+        fn_802A7B20_ctor(lbl_804A2170);
+        __register_global_object(lbl_804A2170, fn_802A7BE0, lbl_804A2160);
+        lbl_805701B8 = 1;
+    }
     result = fn_80353A10(arg0, fn_802A7E90, lbl_804A2170, arg2 + arg3, arg3, arg1, 0);
     if (result) fn_803540A0(arg0);
     return result != 0;
@@ -775,12 +722,14 @@ s32 fn_802A8950(void *arg0,void *arg1,s32 arg2) {
 }
 
 #pragma cplusplus reset
-s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
+#pragma push
+#pragma global_optimizer off
+s32 fn_802A8990(s32 *arg0, void *arg1, u16 *arg2, s32 arg3) {
     u8 *p;
     u8 *q;
     char *b;
 
-    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
+    if (arg0[1] == 0) {
         return 0;
     }
     b = M2C_FIELD(arg0, char **, 8) + 8;
@@ -802,6 +751,7 @@ s32 fn_802A8990(void *arg0, void *arg1, u16 *arg2, s32 arg3) {
     }
     return 1;
 }
+#pragma pop
 #pragma cplusplus on
 extern "C" s32 fn_802A8AE0(void *arg0, u16 *arg1, u16 *arg2, s32 arg3, s32 arg4) {
     u16 buf[16] __attribute__((aligned(32)));
@@ -2181,10 +2131,10 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_802AB870(void *arg0) {
  M2C_UNK fn_80298A90(void *);
  extern const f32 lbl_80575170, lbl_80575174;
- register s32 i;
- s32 j;
+ s32 i;
  fn_80298A90(arg0);
  for(i=0;i<4;i++) {
+ s32 j;
  for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
  }
 }
