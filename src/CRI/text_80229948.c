@@ -28643,8 +28643,9 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
         } else {
             *--q = -((u32) (0x400 - t) >> 11);
         }
-        t = c[3] * s;
+        t = c[3];
         c += 4;
+        t = t * s;
         if (t >= 0) {
             *--q = (u32) (t + 0x400) >> 11;
         } else {
