@@ -103,7 +103,6 @@ extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
 extern const f32 lbl_80575240, lbl_80575244;
-static inline f32 Zero80575244(void) { return lbl_80575244; }
 
 
 typedef struct {
