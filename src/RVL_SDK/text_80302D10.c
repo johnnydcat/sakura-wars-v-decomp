@@ -1458,7 +1458,6 @@ void DVDInit(void) {
     s32 result;
     u32 magic;
     u8 *disc;
-    u8 *info;
     M2C_UNK OSRegisterVersion(s32);
     M2C_UNK OSInitThreadQueue(M2C_UNK *);
     if (DVDInitialized_805704E0 != 0) return;
@@ -1482,12 +1481,11 @@ void DVDInit(void) {
     DVDLowMaskCoverInterrupt();
     magic = M2C_FIELD(bootInfo_80570528, u32 *, 0x20);
     if (magic != 0xE5207C22 && magic != 0x0D15EA5E) FirstTimeInBootrom_805704C0 = 1;
-    info = __ErrorInfo;
-    memset(info, 0, 0x80);
-    disc = (u8 *)bootInfo_80570528;
-    memcpy(info, disc, 4);
-    info[4] = disc[6];
-    info[5] = disc[7];
+    memset(__ErrorInfo, 0, 0x80);
+    disc = (u8 *)0x80000000;
+    memcpy(__ErrorInfo, disc, 4);
+    __ErrorInfo[4] = disc[6];
+    __ErrorInfo[5] = disc[7];
     __DVDLayoutFormat = 0;
     DVDSetAutoFatalMessaging(1);
 }
@@ -4033,7 +4031,8 @@ void fn_803094D0(u32 arg0) {
     }
 }
 
-#pragma dont_inline off
+#pragma push
+#pragma opt_propagation off
 void fn_803095D0(u32 arg0) {
     M2C_UNK DCFlushRange(void *, s32);
     s32 fn_80347320(void *, void *, s32, void *, void *);
@@ -4078,7 +4077,7 @@ void fn_803095D0(u32 arg0) {
         }
     }
 }
-#pragma dont_inline reset
+#pragma pop
 #pragma optimization_level 3
 void fn_80309730(u32 arg0) {
     s32 fn_80347320(void *, void *, s32, void *, void *);
@@ -8464,14 +8463,12 @@ M2C_FIELD(gx,u16 *,2)=1;
 void fn_803126A0(void) {
 extern void *__GXData;
 extern u8 lbl_8056F7C8[8],lbl_8056F7C0[4],lbl_8056F7C4[4];
-u32 lo,hi; u32 vatC; s32 nbt; u32 normal; u32 tex; u32 size;
+u32 lo,hi; s32 nbt; u32 normal; s32 n; u32 size;
 void *gx=__GXData;
 if(M2C_FIELD(gx,u16*,4)!=0){
 lo=M2C_FIELD(gx,u32*,0x14); hi=M2C_FIELD(gx,u32*,0x18);
-vatC=M2C_FIELD(gx,u32*,0x1C);
-nbt=(vatC>>9)&1;
+nbt=(M2C_FIELD(gx,u32*,0x1C)>>9)&1;
 normal=lbl_8056F7C8[(lo>>11)&3];
-tex=lbl_8056F7C8[(lo>>9)&3];
 size=lo&1;
 size+=((lo>>1)&1);
 size+=((lo>>2)&1);
@@ -8481,7 +8478,7 @@ size+=((lo>>5)&1);
 size+=((lo>>6)&1);
 size+=((lo>>7)&1);
 size+=((lo>>8)&1);
-size+=tex;
+size+=lbl_8056F7C8[(lo>>9)&3];
 size+=normal*(nbt==1?3:1);
 size+=lbl_8056F7C0[(lo>>13)&3];
 size+=lbl_8056F7C0[(lo>>15)&3];
@@ -9186,6 +9183,7 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
 #pragma pop
 #pragma push
 #pragma dont_inline off
+#pragma scheduling 750
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
@@ -9308,8 +9306,8 @@ else dst->xfbHeight = src->xfbHeight - dy;
 dst->viWidth = src->viWidth - dx;
 if(mode == 1) dst->viHeight = src->viHeight - dy * 2;
 else dst->viHeight = src->viHeight - dy;
-dst->viYOrigin = src->viYOrigin + y;
 dst->viXOrigin = src->viXOrigin + x;
+dst->viYOrigin = src->viYOrigin + y;
 }
 #pragma opt_common_subs reset
 void fn_80313EE0(u32 arg0, u32 arg1, s32 arg2, s32 arg3) {
@@ -9365,9 +9363,11 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 spC;
     s32 sp8;
     u32 v;
-    register void *gx = __GXData;
+    void *gx;
+    void *copy;
     s32 shift;
 
+    gx = __GXData;
     M2C_FIELD(gx, u8 *, 0x250) = 0;
     shift = arg2 & 0xF;
     if (arg2 == 0x13) {
@@ -9382,13 +9382,13 @@ void fn_80313F90(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     M2C_FIELD(gx, u8 *, 0x250) = (arg2 >> 4) & 1;
     *reg = __rlwimi(*reg, shift, 0, 28, 28);
-    gx = __GXData;
+    copy = __GXData;
     fn_80314CB0(arg2, arg0, arg1, &sp10, &spC, &sp8);
-    M2C_FIELD(gx, u32 *, 0x248) = 0;
+    M2C_FIELD(copy, u32 *, 0x248) = 0;
     v = 0;
     v = __rlwimi(v, sp10 * sp8, 0, 22, 31);
     v = __rlwimi(v, 0x4D, 24, 0, 7);
-    M2C_FIELD(gx, u32 *, 0x248) = v;
+    M2C_FIELD(copy, u32 *, 0x248) = v;
     *reg = __rlwimi(*reg, arg3, 9, 22, 22);
     *reg = __rlwimi(*reg, shift, 4, 25, 27);
 }
