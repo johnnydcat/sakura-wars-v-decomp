@@ -14526,6 +14526,7 @@ s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, voi
 #pragma pop
 
 #pragma push
+#pragma opt_lifetimes off
 s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s16 value;
 s16 extra;
@@ -15901,7 +15902,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
- if(ThreadStateState80249608((struct ThreadState80249608 *)((u8 *)p+0x10))!=0x10) {
+ if(ThreadStateState80249608((struct ThreadState80249608 *)ThreadStatePtr80249608(p))!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
