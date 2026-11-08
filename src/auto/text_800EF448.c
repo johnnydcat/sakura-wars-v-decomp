@@ -1,12 +1,16 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
 static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
  M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
  M2C_FIELD(dst,f32*,0x4F4)=M2C_FIELD(src,f32*,0xA0);
  M2C_FIELD(dst,f32*,0x4F8)=M2C_FIELD(src,f32*,0xA4);
 }
+#pragma pop
 static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,s32,s32); return fn_8019F208(queue,id,index); }
 
 extern s32 lbl_8056FFBC;
@@ -5353,13 +5357,14 @@ void fn_800F732C(void *arg0, s32 arg1) {
  M2C_UNK fn_8039E270(void *,void *);
  M2C_UNK fn_8019A3D0(void *,s32);
  M2C_UNK fn_801BC388(s32);
- void *obj; void *dst; void *mat; f32 temp_f1; s32 index;
+ void *dst; void *mat; void *obj; f32 temp_f1; s32 index;
  if(arg1==0x10) {
  index=fn_800F6F0C(arg0)+1;
  if(index>4)index=4;
  if(index<0)index=0;
+ dst=M2C_FIELD(arg0,void**,0x8C);
  mat=(u8*)M2C_FIELD(arg0,void**,0x238)+index*16;
- M2C_FIELD((dst=M2C_FIELD(arg0,void**,0x8C)),f32*,1260)=M2C_FIELD(mat,f32*,152);
+ M2C_FIELD(dst,f32*,1260)=M2C_FIELD(mat,f32*,152);
 M2C_FIELD(dst,f32*,1264)=M2C_FIELD(mat,f32*,156);
 M2C_FIELD(dst,f32*,1268)=M2C_FIELD(mat,f32*,160);
 M2C_FIELD(dst,f32*,1272)=M2C_FIELD(mat,f32*,164);
@@ -12433,7 +12438,7 @@ void fn_80103B20(void *arg0, void *arg1) {
         v = M2C_FIELD(arg1, s16 *, 0x78);
         M2C_FIELD(arg1, s16 *, 0x7A) = v;
         M2C_FIELD(arg1, s16 *, 0x7C) = v;
-        ClearField248Bits(1 << M2C_FIELD(arg1, s32 *, 0x94));
+        ClearField248Bits(1U << M2C_FIELD(arg1, u32 *, 0x94));
     }
 }
 #pragma pop
@@ -26955,10 +26960,8 @@ void *fn_8011FCE4(void *arg0) {
     return arg0;
 }
 
-#pragma push
-#pragma auto_inline off
 #pragma cplusplus on
-#pragma global_optimizer on
+#pragma auto_inline off
 #pragma peephole off
 extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
@@ -26971,7 +26974,9 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
         break;
     }
 }
-#pragma pop
+#pragma peephole reset
+#pragma auto_inline reset
+#pragma cplusplus reset
 
 void fn_8011FD78(void) {
 
@@ -27915,19 +27920,18 @@ void fn_80121F40(void *arg0,s32 arg1) {
 void *fn_8012233C(void *arg0) {
     M2C_UNK fn_8018D934();
     extern u8 lbl_803FDAB0[];
-    extern u8 lbl_803BD4E0[];
-    u32 base = (u32) lbl_803BD4E0;
-    u8 *tbl = (u8*)base;
+    extern u8 lbl_803BD4E0[][28];
+    u8 (*tbl)[28] = lbl_803BD4E0;
 
     fn_8018D934(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FDAB0;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FDAB0 + 0x38;
-    M2C_FIELD(arg0, void **, 0x68) = (u8 *) base;
+    M2C_FIELD(arg0, void **, 0x68) = &tbl[0];
     M2C_FIELD(arg0, s32 *, 0x6C) = 4;
-    M2C_FIELD(arg0, void **, 0x70) = tbl + 0x70;
+    M2C_FIELD(arg0, void **, 0x70) = &tbl[4];
     M2C_FIELD(arg0, s32 *, 0x74) = 0x2D;
-    M2C_FIELD(arg0, void **, 0x78) = tbl + 0x55C;
-    M2C_FIELD(arg0, void **, 0x7C) = tbl + 0x578;
+    M2C_FIELD(arg0, void **, 0x78) = &tbl[49];
+    M2C_FIELD(arg0, void **, 0x7C) = &tbl[50];
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     return arg0;
 }
@@ -29897,20 +29901,19 @@ extern "C" void fn_801285CC(void *arg0) {
 #pragma pool_data on
 void *fn_80128778(void *arg0) {
     M2C_UNK fn_8018D934(void *);
-    typedef struct Rec803BE200 { s32 a, b; f32 x, y, z; s32 c, d; } Rec803BE200;
-    extern const Rec803BE200 lbl_803BE200[];
+    extern const s32 lbl_803BE200[];
     extern u8 lbl_803FE050[];
     s32 tbl = (s32) lbl_803BE200;
 
     fn_8018D934(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FE050;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE050 + 0x38;
-    M2C_FIELD(arg0, void **, 0x68) = (void *) &lbl_803BE200[0];
+    M2C_FIELD(arg0, s32 *, 0x68) = tbl + 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 5;
-    M2C_FIELD(arg0, void **, 0x70) = (void *) (tbl + 0x8C);
+    M2C_FIELD(arg0, s32 *, 0x70) = tbl + 0x8C;
     M2C_FIELD(arg0, s32 *, 0x74) = 0x39;
-    M2C_FIELD(arg0, void **, 0x78) = (void *) (tbl + 0x6C8);
-    M2C_FIELD(arg0, void **, 0x7C) = (void *) (tbl + 0x6E4);
+    M2C_FIELD(arg0, s32 *, 0x78) = tbl + 0x6C8;
+    M2C_FIELD(arg0, s32 *, 0x7C) = tbl + 0x6E4;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     M2C_FIELD(arg0, s32 *, 0xA8) = -1;
     return arg0;
@@ -42247,23 +42250,21 @@ void fn_8013E6C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma cplusplus on
 #pragma fp_contract off
-extern "C" void *fn_8013E738(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" void *fn_8013E738(void *arg0) {
     M2C_UNK fn_801A3E10(void *);
     f32 fn_800B4758(s32);
     extern u8 lbl_80400D68[];
     extern f32 lbl_80572E38;
     f64 temp_f1;
     f32 temp_f2;
-    f32 temp_f3;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
     M2C_FIELD(arg0, void **, 0x34) = lbl_80400D68 + 0x38;
     temp_f1 = fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7AC);
     temp_f2 = (f32) temp_f1;
-    temp_f3 = temp_f2 / lbl_80572E38;
+    M2C_FIELD(arg0, f32 *, 0x4D0) = temp_f2 / lbl_80572E38;
     M2C_FIELD(arg0, f32 *, 0x4CC) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x4D0) = temp_f3;
     return arg0;
 }
 #pragma pop
