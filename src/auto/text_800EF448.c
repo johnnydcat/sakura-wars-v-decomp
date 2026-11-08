@@ -9495,7 +9495,7 @@ void fn_800FE830(void *arg0) {
 void fn_800FEA48(void *arg0, s32 arg1) {
 #pragma dont_inline on
 M2C_UNK fn_801BC2B8();
-M2C_UNK fn_800FEBF4(void *);
+void fn_800FEBF4(void *);
 s32 fn_800FED50(void *);
 void fn_800FED64(s32,s32);
 M2C_UNK fn_801C319C(s32);
@@ -9541,7 +9541,7 @@ s32 fn_800FEBC8(s32 arg0, s32 arg1) {
     return 4;
 }
 
-M2C_UNK fn_800FEBF4(void *arg0) {
+void fn_800FEBF4(void *arg0) {
     s32 fn_800FED50(void *);
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     M2C_UNK fn_801B27DC(void *, s32);
@@ -13498,8 +13498,7 @@ void fn_801056B0(void *arg0,s32 arg1) {
     void **p;
     void *obj;
     s32 flag;
-    f32 x,y,z;
-    f32 nx,ny,nz;
+    f32 x, nx, y, ny, z, nz;
     obj=M2C_FIELD(arg0,void**,0x4C);
     M2C_FIELD(obj,f32*,0xBC)=M2C_FIELD(obj,f32*,0xDC);
     M2C_FIELD(obj,f32*,0xC0)=M2C_FIELD(obj,f32*,0xE0);
@@ -13531,8 +13530,8 @@ void fn_801056B0(void *arg0,s32 arg1) {
                 y=M2C_FIELD(obj,f32*,0xC0);
                 z=M2C_FIELD(obj,f32*,0xC4);
                 ny=y+lbl_80572634;
-                nx=x+lbl_80572654;
                 nz=z+lbl_80572634;
+                nx=x+lbl_80572654;
                 M2C_FIELD(obj,f32*,0xBC)=nx;
                 M2C_FIELD(obj,f32*,0xC0)=ny;
                 M2C_FIELD(obj,f32*,0xC4)=nz;
@@ -34663,7 +34662,7 @@ void fn_80130624(void *arg0) {
  }
  slot=M2C_FIELD(arg0,s32 *,0x60)+15;
  table=M2C_FIELD(arg0,void **,0x4C);
- entry=(char *)M2C_FIELD(table,void **,0x238)+slot*12;
+ entry=((s32 (*)[3])M2C_FIELD(table,void **,0x238))[slot];
  if(M2C_FIELD(entry,s32 *,0x3B0)>=0){
  f32 f;
  if(lbl_8056FF88!=0) result=M2C_FIELD((void *)lbl_8056FF88,void **,0x9C);
@@ -40827,8 +40826,8 @@ extern "C" void fn_8013BD84(void *arg0) {
     x = M2C_FIELD(arg0, f32 *, 0xBC);
     y = M2C_FIELD(arg0, f32 *, 0xC0);
     q.x = x;
-    q.y = y;
     z = M2C_FIELD(arg0, f32 *, 0xC4);
+    q.y = y;
     q.w = M2C_FIELD(arg0, f32 *, 0xC8);
     q.y = fn_8039E128(lbl_80572DBC);
     q.z = z;
