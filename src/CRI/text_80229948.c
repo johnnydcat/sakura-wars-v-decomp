@@ -11200,7 +11200,6 @@ extern s32 lbl_804552C0[8];
 extern u8 lbl_803CD380[];
 s32 old;
 s32 count, pos;
-s32 t;
 void (*cb)(s32,u8 *,s32);
 u8 *base;
 u8 *msg;
@@ -11222,8 +11221,8 @@ pos = M2C_FIELD(arg0,s32 *,0x1C);
 M2C_FIELD(arg0,s32 *,0x10)=arg1;
 count = (arg1 + count - 1) / arg1;
 M2C_FIELD(arg0,s32 *,0x18)= count;
-pos = pos * old;
-M2C_FIELD(arg0,s32 *,0x1C)= pos / arg1;
+old = pos * old;
+M2C_FIELD(arg0,s32 *,0x1C)= old / arg1;
 M2C_FIELD(arg0,s32 *,0x20)= M2C_FIELD(arg0,s32 *,0x24) * arg1;
 }
 #pragma global_optimizer reset
@@ -15873,7 +15872,8 @@ void fn_8024978C(s32 arg0, s32 arg1) {
     fn_80237FF8(arg1);
 }
 
-#pragma global_optimizer off
+#pragma push
+#pragma opt_dead_code off
 void fn_80249794(s32 *arg0) {
  void fn_8023D360(void *,void *,M2C_UNK);
  void fn_8023D67C(void *);
@@ -15889,7 +15889,7 @@ void fn_80249794(s32 *arg0) {
  if(arg0) fn_8023FBA8(0,0,0,*arg0);
  else fn_8023FBA8(0,0,0,options.value);
 }
-#pragma global_optimizer reset
+#pragma pop
 void fn_8024985C(void) {
     void fn_80247584(void);
     fn_80247584();
@@ -38649,19 +38649,17 @@ void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma opt_propagation off
 void fn_8027FB98(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 frames;
-    s32 half, hours, seconds, minutes, frame, extra;
+    s32 seconds, minutes, frame, extra;
     s32 result;
     s32 rate;
     rate = 1000 / arg4;
     minutes = M2C_FIELD(arg1, s32 *, 0xC);
     frame = M2C_FIELD(arg1, s32 *, 0x14);
     extra = M2C_FIELD(arg1, s32 *, 0x18);
-    hours = M2C_FIELD(arg1, s32 *, 0x8);
     seconds = M2C_FIELD(arg1, s32 *, 0x10);
-    half = M2C_FIELD(arg1, s16 *, 0x1E);
     result = arg0 / arg4;
-    frames = (frame + extra) + ((minutes / 10 * 2 + hours * 0x1A574) + (seconds * 30 + minutes * 0x706));
-    *arg2 = frames * rate + half * (rate / 2);
+    frames = (frame + extra) + ((minutes / 10 * 2 + M2C_FIELD(arg1, s32 *, 0x8) * 0x1A574) + (seconds * 30 + minutes * 0x706));
+    *arg2 = frames * rate + M2C_FIELD(arg1, s16 *, 0x1E) * (rate / 2);
     *arg3 = result;
 }
 #pragma pop
