@@ -15532,13 +15532,13 @@ void fn_803459B0(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void fn_8035DAE0(s32,s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
-#pragma opt_propagation off
 void fn_80248E40(void *arg0, s32 arg1) {
- u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
+ u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d; s32 f;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ p=arg0; i=0; f=arg1;
+ m16=f&16; m1=f&1; m2=f&2; m4=f&4; m8=f&8; m15=f&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -15557,7 +15557,6 @@ void fn_80248E40(void *arg0, s32 arg1) {
  }
  }
 }
-#pragma opt_propagation reset
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
@@ -43887,7 +43886,9 @@ s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  if(len!=-1) break;
  {u32 offset=((cur-(u8*)arg1)&~2047)+2048;
  cur=(u8*)arg1+offset;
- if(cur>=end || remaining-offset<=0) break;}
+ if(cur>=end) break;
+ if(remaining-offset>0) continue;
+ break;}
  } else {
  if(count==0 && (u32)M2C_FIELD(entry,s32*,0)!=remaining) remaining=M2C_FIELD(entry,s32*,0);
  cur+=len;entry+=48;count++;
