@@ -1443,6 +1443,8 @@ static inline void fn_80388418_set(s32 arg0, void *temp_r5, f32 farg2) {
 void fn_80388418(void *arg0, void **arg1, f32 farg2) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
     void *temp_r5 = *arg1;
+    f32 scale = M2C_FIELD(temp_r5, f32 *, 4);
+    s32 mtx = M2C_FIELD(temp_r5, s32 *, 8);
     u32 type;
     f32 a;
     f32 aa;
@@ -1450,7 +1452,7 @@ void fn_80388418(void *arg0, void **arg1, f32 farg2) {
     f32 b;
     f32 v[3];
 
-    fn_8039EF84((s32)arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
+    fn_8039EF84((s32)arg0, mtx, farg2, scale);
     type = M2C_FIELD(arg0, u32 *, 0xC) & 0xFF;
     if (type == 1) {
         v[0] = -M2C_FIELD(arg0, f32 *, 0);
@@ -2663,19 +2665,17 @@ void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
 #pragma opt_strength_reduction off
 #pragma push
 #pragma opt_strength_reduction off
-#pragma opt_lifetimes off
 void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     f32 fn_80346AB0(f32 (*)[4]);
     extern const f32 lbl_80575908;
     const f32 one = lbl_80575908;
-    f32 scale;
-    f32 x;
-    f32 y;
-    f32 z;
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        scale = one / fn_80346AB0(arg1);
+        f32 z;
+        f32 y;
+        f32 x;
+        f32 scale = one / fn_80346AB0(arg1);
         if (i == 1) {
             scale = -scale;
         }
@@ -5032,7 +5032,10 @@ x=M2C_FIELD(src,f32*,0x10);
 y=M2C_FIELD(src,f32*,0x14);
 z=M2C_FIELD(src,f32*,0x18);
 w=M2C_FIELD(src,f32*,0x1C);
-q[1]=y; q[2]=z; q[3]=w; q[0]=x;
+((volatile f32 *)q)[0]=x;
+((volatile f32 *)q)[1]=y;
+((volatile f32 *)q)[2]=z;
+((volatile f32 *)q)[3]=w;
 fn_8039F7B4(q,q);
 fn_8039F828(m,q);
 fn_8039E2A8(dst,dst,(s32)m);
@@ -11960,7 +11963,7 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
-#pragma scheduling on
+#pragma scheduling 604
 f32 fn_8039ECE0(void *arg0, s32 arg1) {
     extern f32 lbl_80575B98;
     u16 raw;
@@ -17247,23 +17250,31 @@ s32 fn_803A9860(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
 
 #pragma scheduling 7400
 s32 fn_803A9AE4(s32 arg0, s32 arg1, void *arg2, u8 *arg3) {
+    typedef struct {
+        u8 pad[6];
+        u8 count;
+        u8 pos;
+        u8 *entries;
+    } AttrEntry;
     s32 fn_803A9860(s32, s32, s32, u8 *);
+    AttrEntry *a;
     u8 *p;
     s32 i;
     s32 result;
     s32 v;
 
-    p = M2C_FIELD(arg2, u8 **, 8);
-    M2C_FIELD(arg2, u8 *, 7) = 0;
-    result = M2C_FIELD(arg2, u8 *, 6);
-    for (i = 0; i < M2C_FIELD(arg2, u8 *, 6); i++, p += 8) {
+    a = arg2;
+    p = a->entries;
+    a->pos = 0;
+    result = a->count;
+    for (i = 0; i < a->count; i++, p += 8) {
         v = M2C_FIELD(p, s32 *, 4);
         if (v != 0) {
             result = i;
             if (fn_803A9860(arg0, arg1, v, arg3) == 0) {
                 return -1;
             }
-            M2C_FIELD(arg2, u8 *, 7)++;
+            a->pos++;
         }
     }
     return result;
