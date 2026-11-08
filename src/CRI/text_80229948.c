@@ -28667,6 +28667,7 @@ void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
 }
 
 #pragma dont_inline off
+#pragma always_inline on
 static inline void CriFillCoefficientRow(f64 *p, s16 *q1, s16 *q2, const f64 *row) {
  s32 j;
  const f64 *c=lbl_803D1648;
