@@ -3475,11 +3475,10 @@ s32 fn_800A8324(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 void fn_800A809C(void *, void *);
 M2C_UNK fn_8021C474(void *, s32, s32);
 extern void *lbl_8056FE40;
-if (MenuFlags63AC(arg0) & 0x80000000) return 0;
-if (lbl_8056FE40 == 0) { MenuSetFlags63AC(arg0, 0x40000000); return 0; }
+if (*(volatile u32 *)((u8 *)arg0+4) & 0x80000000) return 0;
+if (lbl_8056FE40 == 0) { *(volatile u32 *)((u8 *)arg0+4) |= 0x40000000; return 0; }
 M2C_FIELD(arg0,s32 *,0x34) = arg4;
-MenuSetFlags63AC(arg0, 0x80000000);
-MenuClearFlags63AC(arg0, 0x60000000);
+*(volatile u32 *)((u8 *)arg0+4) = (*(volatile u32 *)((u8 *)arg0+4) | 0x80000000) & 0x9FFFFFFF;
 M2C_FIELD(arg0,s32 *,0x38) = arg5;
 M2C_FIELD(arg0,u8 *,0x13B) = 0;
 fn_8021C474((u8 *)arg0+0x3C,arg3,0xFF);
