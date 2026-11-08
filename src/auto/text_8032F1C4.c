@@ -3417,6 +3417,33 @@ s32 fn_803353B0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
 }
 
+f32 fn_80335B00(const Obj80333140 *arg0, s32 arg1, s32 arg2) {
+    void fn_80336F20(void *, f32 *, s32, s32);
+    extern const f32 lbl_803D8520[4];
+    Obj80333140 obj;
+    f32 rect[4];
+    f32 zero;
+    zero = lbl_803D8520[0];
+    rect[0] = zero;
+    rect[1] = zero;
+    rect[2] = zero;
+    rect[3] = zero;
+    obj.head = arg0->head;
+    obj.unk40 = arg0->unk40;
+    obj.unk42 = arg0->unk42;
+    obj.unk43 = arg0->unk43;
+    obj.unk44 = arg0->unk44;
+    obj.unk48 = arg0->unk48;
+    obj.unk4C = arg0->unk4C;
+    obj.unk50 = arg0->unk50;
+    obj.unk54 = arg0->unk54;
+    obj.unk58 = arg0->unk58;
+    obj.unk5C = arg0->unk5C;
+    fn_80336F20(&obj, rect, arg1, arg2);
+    fn_8032F9B0(&obj, 0);
+    return rect[2] - rect[0];
+}
+
 #pragma opt_propagation off
 #pragma scheduling off
 void fn_80336020(Obj80333770 *arg0,f32 *out,s32 text,s32 count){
