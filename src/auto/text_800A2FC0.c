@@ -42,6 +42,7 @@ static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline f32 MulKeepB4E48(f32 a, f32 b) { return a * b; }
 static inline u32 MenuFlags63AC(void *p) { return M2C_FIELD(p,u32*,4); }
 static inline void MenuSetFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)|=mask; }
 static inline void MenuClearFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)&=~mask; }
@@ -4173,9 +4174,9 @@ typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEnt
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
-    s32 i;
     SumEntry *entry;
-    u32 sum;
+    s32 i;
+    s32 sum;
     entry = fn_800A9994(arg0, arg1);
     sum = 0;
     for (i = 0; i < entry->count; i++) {
@@ -9413,11 +9414,13 @@ return M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(count-1)*20,f32*,8);
 #pragma global_optimizer reset
 #pragma optimization_level 4
 f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
-extern const f32 lbl_80571DD4;
-extern const f32 lbl_80571DE0;
-f32 u = lbl_80571DD4 - farg0;
+    extern const f32 lbl_80571DD4;
+    extern const f32 lbl_80571DE0;
+    f32 temp_f4;
+    f32 *new_var;
 
-return farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0) + (u * (M2C_FIELD(arg1, f32 *, 0) * u) + u * ((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)) * farg0));
+    temp_f4 = lbl_80571DD4 - farg0;
+    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * ((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)) * (*(new_var = &farg0)))));
 }
 #pragma optimization_level reset
 
