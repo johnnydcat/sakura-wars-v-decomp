@@ -451,7 +451,7 @@ void *a,*b,*mgr;
 M2C_FIELD(arg0,f32*,0x200)=lbl_80573120;
 M2C_FIELD(arg0,s32*,0x194)=fn_80166244(1);
 if(M2C_FIELD(arg0,s32*,4)&1){
-M2C_FIELD(arg0,u32*,4)&=~1;
+*(volatile u32*)((u8*)arg0+4)&=~1;
 M2C_FIELD(arg0,s32*,0x4c)=2;
 }else M2C_FIELD(arg0,s32*,0x4c)=1;
 mgr=lbl_8056FF88;
