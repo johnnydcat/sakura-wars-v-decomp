@@ -1832,9 +1832,9 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
   }
  }
  fn_802D70B0();
- i=fn_802E0A24(first,0,0,0,data,second);
+ first=((s32 (*)(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32))fn_802E0A24)(first,0,0,0,data,second);
  fn_802D70C0();
- return (u8)(i==0);
+ return (u8)((u8)first==0);
 }
 #pragma pop
 u8 fn_802DBCCC(s32 arg0) {
@@ -2005,7 +2005,7 @@ void fn_802DC62C(void *arg0, u8 arg1, u16 arg2, u8 arg3) {
 #pragma global_optimizer on
 void fn_802DC6A4(void *arg0) {
  s16 *fn_802D5A20(s32);
- s16 *p; u32 i; u8 *base=lbl_804D8B74;
+ s16 *p; u8 i; u8 *base=lbl_804D8B74;
  i=0;
  if(base[0xB6] && base+0x98==arg0) base[0xB6]=0;
  else {i=1;
@@ -2014,7 +2014,7 @@ void fn_802DC6A4(void *arg0) {
  if(base[0xF6] && base+0xD8==arg0) base[0xF6]=0;
  else i=3;
  }}
- if(i!=3) {p=fn_802D5A20(14);if(p){p[0]=0x10A;fn_802D8E14(p+4,(lbl_804D8B74+((u8)i)*32)+0xB0);fn_802D92C0((s32)p);}}
+ if(i!=3) {p=fn_802D5A20(14);if(p){p[0]=0x10A;fn_802D8E14(p+4,lbl_804D8B74+i*32+0xB0);fn_802D92C0((s32)p);}}
 }
 
 #pragma dont_inline on
@@ -8121,15 +8121,16 @@ s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  u8 *p=fn_802D5BC0(2);
  u8 *q;
- if(!p) return 0;
+ if(p==NULL) return 0;
  M2C_FIELD(p,u16 *,2)=20;M2C_FIELD(p,u16 *,4)=0;
  q=p+8;
- *q++=0x28;*q++=4;*q++=17;
- *q++=arg0;*q++=arg0>>8;
- *q++=arg1;*q++=arg1>>8;*q++=arg1>>16;*q++=arg1>>24;
- *q++=arg2;*q++=arg2>>8;*q++=arg2>>16;*q++=arg2>>24;
- *q++=arg3;*q++=arg3>>8;*q++=arg4;*q++=arg4>>8;
- *q++=arg5;*q++=arg6;*q++=arg6>>8;
+ *q++=0x28;*q++=4;
+ *q++=17;
+ *q++=(u8)arg0;*q++=(u8)(arg0>>8);
+ *q++=(u8)arg1;*q++=(u8)(arg1>>8);*q++=(u8)(arg1>>16);*q++=(u8)(arg1>>24);
+ *q++=(u8)arg2;*q++=(u8)(arg2>>8);*q++=(u8)(arg2>>16);*q++=(u8)(arg2>>24);
+ *q++=(u8)arg3;*q++=(u8)(arg3>>8);*q++=(u8)arg4;*q++=(u8)(arg4>>8);
+ *q++=arg5;*q++=(u8)arg6;*q++=(u8)(arg6>>8);
  fn_802E96E8(p);return 1;
 }
 
@@ -8793,6 +8794,7 @@ fn_802E96E8(arg0);
 }
 
 #pragma push
+#pragma global_optimizer on
 #pragma scheduling reset
 void fn_802EDCC4(BteCommandPacket *arg0,s32 arg1,s32 arg2,u8 *arg3) {
  void fn_802E96E8(void *);
