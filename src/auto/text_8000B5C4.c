@@ -11031,17 +11031,18 @@ void fn_8001D034(void *arg0) {
     s32 byteoff;
     s32 i;
     u8 *entry;
+    u32 flags = M2C_FIELD(arg0, u32 *, 0);
 
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x08000000) {
+    if (flags & 0x08000000) {
         return;
     }
-    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
+    if (flags & 0x40000000) {
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0x98) == 0) {
         return;
     }
-    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x10000000)) {
+    if (!(flags & 0x10000000)) {
         if (M2C_FIELD(arg0, f32 *, 0xA0) >= M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), f32 *, 0x10)) {
             M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
         } else {
