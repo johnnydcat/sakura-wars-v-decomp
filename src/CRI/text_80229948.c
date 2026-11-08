@@ -23027,20 +23027,6 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
     return arg1;
 }
 
-static inline s32 SetHook80257B40(void *arg1, s32 arg2, s32 arg0) {
-s32 fn_8025A390();
-extern void *lbl_80471E10[];
-s32 *p;
-if(arg0==0) p=(s32 *)lbl_80471E10;
-else {
-if(fn_8025A390(arg0)!=0) return fn_80257BE8_inline(NULL,0xFF030203);
-p=(s32 *)(arg0+0xBDC);
-}
-p[0]=(s32)arg1;
-p[1]=arg2;
-return 0;
-}
-
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     s32 fn_8025A390();
     extern void *lbl_80471E10[];
