@@ -992,14 +992,6 @@ typedef struct HookState {
     /* 0x3E8 */ HookCallback extra[2];
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
-#pragma push
-#pragma cplusplus on
-extern "C" inline void HookInvokeCpp(void *element) {
-    struct CbCpp { void (*fn)(s32); s32 arg; };
-    CbCpp *cb = (CbCpp *)element;
-    cb->fn(cb->arg);
-}
-#pragma pop
 extern HookState lbl_80460E38;
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
@@ -3280,13 +3272,12 @@ void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
 Unk8022CEE0 *state=(Unk8022CEE0 *)(u8 *)&lbl_80450E10;u8 *p;s32 i;
 if(state->count<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));return;}
-if(--state->count==0){
+if(--state->count!=0) return;
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
 fn_802451B4(2,1);fn_802451B4(4,state->unk10);fn_802451B4(5,state->unk8);
 fn_80245DA8();fn_8022D2CC();fn_80237FB0();fn_80241900();fn_80242720();fn_80243A74();fn_802371E0();fn_802371B0();
-p=(u8 *)state+0x20;
-for(i=0;i<16;i++){if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}p+=0xC4;}
-}
+p=state->records[0];i=0;
+do{if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}i++;p+=0xC4;}while(i<16);
 }
 #pragma pop
 void fn_8022CFE0(void *arg0, void *arg1) {
@@ -15906,7 +15897,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
- if(CriSettingsPtr80249608((volatile s32 *)p)->state!=0x10) {
+ if(p[0x24/4]!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
