@@ -38574,8 +38574,9 @@ s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
     s32 var_r0;
     s32 var_r4;
     register s32 var_r6;
+    volatile s32 *ts;
 
-    temp_r0 = (*(s32 *)((char *)(arg0) + 0x54));
+    temp_r0 = M2C_FIELD(arg0, s32 *, 0x54);
     if ((temp_r0 != 4) && (temp_r0 != -4) && (temp_r0 != 6) && (temp_r0 != -6)) {
         *arg1 = -1;
         var_r6 = 0;
@@ -38586,31 +38587,32 @@ s32 fn_8027F518(void *arg0, s32 *arg1, s32 *arg2) {
     if (!var_r6) {
         return 0;
     }
-    temp_r12 = (*(s32 (**)(s32, s32 *, s32 *))((char *)(arg0) + 0x107C));
+    temp_r12 = M2C_FIELD(arg0, s32 (**)(s32, s32 *, s32 *), 0x107C);
     if (temp_r12 == NULL) {
         *arg1 = -2;
         *arg2 = 1;
         return 0;
     }
-    temp_r3 = temp_r12((*(s32 *)((char *)(arg0) + 0x1090)), &spC, &sp8);
-    if ((s32) (*(s32 *)((char *)(arg0) + 0x54)) != 4) {
+    temp_r3 = temp_r12(M2C_FIELD(arg0, s32 *, 0x1090), &spC, &sp8);
+    ts = (volatile s32 *)((char *)arg0 + 0x1080);
+    if (M2C_FIELD(arg0, s32 *, 0x54) != 4) {
         var_r0 = 0;
-    } else if ((s32) (*(s32 *)((char *)(arg0) + 0x5C)) != 0) {
+    } else if (M2C_FIELD(arg0, s32 *, 0x5C) != 0) {
         var_r0 = 0;
     } else {
-        var_r0 = (*(s32 *)((char *)(arg0) + 0x980)) == 0;
+        var_r0 = M2C_FIELD(arg0, s32 *, 0x980) == 0;
     }
-    if ((var_r0 != 0) && ((s32) (*(s32 *)((char *)(arg0) + 0x1080)) != -5)) {
-        var_r4 = spC - (*(s32 *)((char *)(arg0) + 0x1080));
+    if ((var_r0 != 0) && (ts[0] != -5)) {
+        var_r4 = spC - ts[0];
         if (0 > var_r4) {
-            var_r4 = var_r4 + (*(s32 *)((char *)(arg0) + 0x108C)) + 1;
+            var_r4 = var_r4 + ts[3] + 1;
         }
-        (*(s32 *)((char *)(arg0) + 0x1084)) = (s32) ((*(s32 *)((char *)(arg0) + 0x1084)) + var_r4);
+        ts[1] = ts[1] + var_r4;
     }
-    (*(s32 *)((char *)(arg0) + 0x1080)) = spC;
-    *arg2 = (*(s32 *)((char *)(arg0) + 0x1088));
-    *arg1 = (*(s32 *)((char *)(arg0) + 0x1084));
-    (*(s32 *)((char *)(arg0) + 0x1088)) = sp8;
+    ts[0] = spC;
+    ts[2] = sp8;
+    *arg1 = ts[1];
+    *arg2 = ts[2];
     return temp_r3;
 }
 
