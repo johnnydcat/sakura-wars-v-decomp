@@ -370,7 +370,8 @@ M2C_FIELD(p,u32*,0xF0)|=0x80000000;
 }
 }
 
-#pragma global_optimizer on
+#pragma push
+#pragma opt_common_subs off
 void fn_801E0C38(void *arg0,s32 arg1){
 s32 fn_801E0EAC(void *);
 void *p;
@@ -392,7 +393,7 @@ M2C_FIELD(q,s32*,0xD4)=((value2%100)*6<<16)/360;
 M2C_FIELD(q,u32*,0xF0)|=0x80000000;
 }
 }
-#pragma global_optimizer reset
+#pragma pop
 void fn_801E1F7C(void *, s32, s32, s32);
 
 void fn_801E0DE8(void *arg0, s32 arg1) {
@@ -1400,7 +1401,7 @@ void fn_801E2B7C(void *arg0) {
     void fn_801E3710(void *, M2C_UNK *);
     void fn_801E3944(void *, M2C_UNK *);
     void fn_801E3BB4(void *, M2C_UNK *);
-    M2C_UNK fn_801E3CD0(void *, M2C_UNK *);
+    void fn_801E3CD0(void *, M2C_UNK *);
     void fn_801E3F30(void *, M2C_UNK *);
     M2C_UNK fn_801E3FBC(void *, M2C_UNK *);
     void fn_801E68A0(s32, M2C_UNK *);
@@ -1858,7 +1859,7 @@ x=lbl_80573F54+x;
  M2C_FIELD(arg0,f32*,0x60)=lbl_805741A0*x+lbl_80574148;
 }
 
-M2C_UNK fn_801E3CD0(void *arg0, M2C_UNK *arg1) {
+void fn_801E3CD0(void *arg0, M2C_UNK *arg1) {
 extern const f32 lbl_80573F0C;
 extern const f32 lbl_80573F14;
 extern const f32 lbl_80573F2C;
@@ -4032,7 +4033,6 @@ void *ref;
 s32 length=0;
 s32 value;
 void *name;
-void *finalp;
 text=0;
 fn_803AC664(&text,arg1);
 if(fn_801E9438(arg0,2)){fn_8001788C(arg0,lbl_803C6320+0x1D1,arg1);{void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return;}
@@ -4054,8 +4054,8 @@ M2C_FIELD(arg0,s32*,0x500)=14;
 if(((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4FC)?(u8*)M2C_FIELD(arg0,void**,0x4FC)+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4FC),lbl_803C6320+0x22B);
 M2C_FIELD(arg0,s32*,0x47C)=1;M2C_FIELD(arg0,s32*,0x500)=14;
 }
-finalp=(void*)(text?(u8*)text+12:lbl_8056FC10);
-M2C_FIELD(arg0,s32*,0x464)=fn_800A3B68(fn_800A6B60(),M2C_FIELD(arg0,s32*,0x460),(s32)finalp,1,0);
+{s32 str=(s32)(text?(u8*)text+12:lbl_8056FC10);
+M2C_FIELD(arg0,s32*,0x464)=fn_800A3B68(fn_800A6B60(),M2C_FIELD(arg0,s32*,0x460),str,1,0);}
 fn_8001788C(arg0,lbl_803C6320+0x237,(text?(u8*)text+12:lbl_8056FC10));
 {void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}
 }
