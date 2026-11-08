@@ -47321,6 +47321,7 @@ extern "C" s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     return 0;
 }
+#pragma scheduling reset
 #pragma pop
 #pragma opt_common_subs reset
 extern u8 lbl_803F9958[];
