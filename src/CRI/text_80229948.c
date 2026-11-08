@@ -6667,7 +6667,7 @@ M2C_UNK fn_80233268(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_propagation on
+#pragma opt_propagation off
 void fn_802332A0(s32 arg) {
  M2C_UNK fn_80237FF8(s32);
  void fn_80232AA0(void *);
