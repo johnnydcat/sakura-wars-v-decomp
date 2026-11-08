@@ -4806,7 +4806,7 @@ return result;
 #pragma pop
 
 #pragma push
-#pragma global_optimizer off
+#pragma dont_inline off
 void fn_802E347C(void *arg0, s32 arg1) {
     s32 fn_8021864C(void *, void *, s32);
     u8 fn_802E435C(void *, void *, s32, s32, s32);
@@ -4821,16 +4821,7 @@ void fn_802E347C(void *arg0, s32 arg1) {
             ((void *) 0xd0002, lbl_8041BDF4, ((u8 *) arg0)[0], ((u8 *) arg0)[1],
              ((u8 *) arg0)[2], ((u8 *) arg0)[3], ((u8 *) arg0)[4], ((u8 *) arg0)[5]);
     }
-    for (i = 0, p = lbl_804D8ED8 + 0x16E4; i < 0xC; i++, p += 0x1C) {
-        if (p[0x1A]) {
-            switch (fn_8021864C(p + 0xA, arg0, 6)) {
-            case 0: goto found;
-            default: break;
-            }
-        }
-    }
-    p = 0;
-found:
+    p = BtmFindInquiryEntry3FE0(lbl_804D8ED8, arg0);
     if (p) found = p + 8;
     fn_802E435C(arg0, found, 1, 0x28, arg1);
 }
@@ -7243,15 +7234,15 @@ void fn_802E9ADC(u8 *arg0) {
  u8 address[6];
  u8 status;
  u16 handle;
- status=*arg0++;
- handle=(u16)(arg0[0]+(arg0[1]<<8)); arg0+=2;
- address[5]=*arg0++;address[4]=*arg0++;address[3]=*arg0++;address[2]=*arg0++;address[1]=*arg0++;address[0]=*arg0++;
- info[10]=*arg0++;info[11]=*arg0++;info[12]=*arg0++;
- *(u16 *)(info+0)=arg0[0]+(arg0[1]<<8); arg0+=2;
- *(u16 *)(info+2)=arg0[0]+(arg0[1]<<8); arg0+=2;
- info[13]=*arg0++;
+ status=arg0[0];
+ handle=*(arg0+1)+(*(arg0+2)<<8);
+ address[5]=arg0[3];address[4]=arg0[4];address[3]=arg0[5];address[2]=arg0[6];address[1]=arg0[7];address[0]=arg0[8];
+ info[10]=arg0[9];info[11]=arg0[10];info[12]=arg0[11];
+ *(u16 *)(info+0)=(u16)(arg0[12]+(arg0[13]<<8));
+ *(u16 *)(info+2)=(u16)(arg0[14]+(arg0[15]<<8));
+ info[13]=arg0[16];
  memcpy(info+4,address,6);
- fn_802E58C0(status,address,handle,info);
+ fn_802E58C0(status,address,(u16)handle,info);
 }
 #pragma pop
 void fn_802E9BBC(u16 arg0, void *arg1, u16 arg2) {
@@ -7929,8 +7920,7 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  fn_802E96E8(p);return 1;
 }
 #pragma pop
-#pragma push
-#pragma global_optimizer on
+#pragma optimization_level 4
 u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -7958,7 +7948,6 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     fn_802E96E8(p);
     return 1;
 }
-#pragma pop
 u8 fn_802EB944(s32 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->offset=0;p->len=6;p->data[0]=6;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=(u32)a>>8;p->data[5]=b;fn_802E96E8(p);return 1;}
 
 #pragma push
@@ -8046,10 +8035,10 @@ s32 fn_802EC0E4(u8 a,s8 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCom
 s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  u8 *p=fn_802D5BC0(2);
- u16 len, off;
+ u16 off;
  if(!p)return 0;
- len=13; off=0;
- ((u16 *)p)[1]=len; ((u16 *)p)[2]=off;
+ off=0;
+ ((u16 *)p)[1]=13; ((u16 *)p)[2]=off;
  p[8]=0x19;p[9]=4;p[10]=10;
  p[11]=arg0[5];p[12]=arg0[4];p[13]=arg0[3];p[14]=arg0[2];p[15]=arg0[1];p[16]=arg0[0];
  p[17]=arg1;p[18]=arg2;p[19]=arg3;p[20]=arg3>>8;
@@ -11099,19 +11088,17 @@ void fn_802F41F8(void *arg0) {
  u8 *p=(u8*)arg0+M2C_FIELD(arg0,u16*,4);
  u32 handle=(p[8]+(p[9]<<8))&0xFFF;
  u8 *link=fn_802F55A4(handle);
- if(!link) {
+ if(link==NULL) {
  if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041E7F0,handle);
  fn_802D5CB0((s32)arg0);
- return;
- }
- if(M2C_FIELD(link,s32*,4)==4) {
+ } else if(M2C_FIELD(link,s32*,4)==4) {
  M2C_FIELD(arg0,u16*,6)=0;
  fn_802D6220(link+0x44,arg0);
  link[0x40]=0;
  fn_802F3974(link,0,0);
- return;
- }
+ } else {
  fn_802D5CB0((s32)arg0);
+ }
 }
 #pragma pop
 void fn_802F42D4(void *arg0) {
