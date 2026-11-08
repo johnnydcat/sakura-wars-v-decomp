@@ -770,7 +770,7 @@ void fn_8017B828(void *arg0) {
  if(M2C_FIELD(arg0,s32*,0x4c)==0) amount=(f32)M2C_FIELD(arg0,s32*,0x3c);
  else if(M2C_FIELD(arg0,s32*,0x4c)==1) amount=M2C_FIELD(arg0,f32*,0x3c);
  { f32 elapsed=(f32)M2C_FIELD(lbl_8043B210,u32*,0)*M2C_FIELD(lbl_8043B210,f32*,0x44);
-amount=(amount/lbl_805732AC)*elapsed; }
+ amount=ScaleAmountA944(amount/lbl_805732AC,elapsed); }
  }
  param=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x9c):NULL;
  if(M2C_FIELD(arg0,s32*,0x24)==0) value=M2C_FIELD(arg0,s32*,0x14);
