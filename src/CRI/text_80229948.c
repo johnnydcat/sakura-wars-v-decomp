@@ -4340,21 +4340,19 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 }
 
 #pragma scheduling off
-M2C_UNK fn_8022EDE4(s32 arg0) {
+void fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
     register s32 prev;
-    register s32 one;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
         prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
-        one = 1;
-        M2C_FIELD(arg0, u8 *, 0x4C) = one;
+        M2C_FIELD(arg0, u8 *, 0x4C) = 1;
         if (prev == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
@@ -9228,19 +9226,21 @@ void fn_80239FFC(f32 *arg0, f32 *arg1, s16 *arg2) {
 }
 
 extern void (*lbl_8040E498[])(void *,s32,u8 *);
-M2C_UNK fn_8023A148(s32 arg0,s32 arg1,s32 arg2,u8 *arg3){
- void *dest; u32 n; s32 input; char *base; void *slot;
- slot=(char *)arg0+arg2*4;
- arg2 <<=12;
- base=(char *)(arg0+arg2+20);
- n=M2C_FIELD(slot,s32 *,4)-64;
- M2C_FIELD(slot,s32 *,4)=n&1023;
- input=M2C_FIELD(arg0,s32 *,12);
- dest=base+((n*4)&4092);
- if((arg1&31)||(input&31)){for(;;){}}
- fn_80238790((f32 *)arg1,(f32 *)input,dest);
- n=M2C_FIELD(slot,s32 *,4);
- lbl_8040E498[(s32)n>>6](base+n*4,M2C_FIELD(arg0,s32 *,16),arg3);
+M2C_UNK fn_8023A148(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
+void *slot;
+char *base;
+s32 n, input;
+void *dest;
+slot=(char *)arg0+arg2*4;
+n=M2C_FIELD(slot,s32 *,4)-64;
+base=(char *)(arg0+(arg2<<12)+20);
+M2C_FIELD(slot,s32 *,4)=n&1023;
+input=M2C_FIELD(arg0,s32 *,12);
+dest=base+((n*4)&4092);
+if((arg1&31)||(input&31)) {for(;;) {}}
+fn_80238790((f32 *)arg1,(f32 *)input,dest);
+n=M2C_FIELD(slot,s32 *,4);
+lbl_8040E498[n>>6](base+n*4,M2C_FIELD(arg0,s32 *,16),arg3);
 }
 
 s32 fn_8023A20C(arg0)
@@ -14413,7 +14413,6 @@ s32 fn_80245C60(void) {
 void fn_80245CF0(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     HookState *state = &lbl_80460E38;
-    s32 *counts;
 
     if (state->unk0 == 0) {
         memset(state->running, 0, 0x20);
@@ -14421,16 +14420,10 @@ void fn_80245CF0(void) {
         memset(&state->callbacks[1], 0, 8);
         memset(&state->extra[0], 0, 8);
         memset(&state->extra[1], 0, 8);
-        counts = state->counts;
-        counts[0] = 0;
-        counts[1] = 0;
-        counts[2] = 0;
-        counts[3] = 0;
-        counts[4] = 0;
-        counts[5] = 0;
+        HookCounts_Clear(state->counts);
         state->unk3F8 = 0;
     }
-    state->unk0++;
+    state->unk0 = state->unk0 + 1;
 }
 
 #pragma push
@@ -15673,11 +15666,11 @@ void fn_80249188(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
+    volatile u8 *entry;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
-    volatile u16 *entry;
 
-    entry = (volatile u16 *) &p[0x68 / 4];
+    entry = (volatile u8 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
         fn_802BB4A0();
         tmp = p[0x4C / 4]++;
@@ -20042,6 +20035,7 @@ void fn_80251C54(void *arg0) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8025446C(s32);
     u8 *p = lbl_8046E740;
+    s32 *q;
     memset(p, 0, 0x34F8);
     fn_8025446C(0);
     M2C_FIELD(p, s32 *, 0x5C) = 0;
@@ -20056,8 +20050,9 @@ void fn_80251C54(void *arg0) {
         M2C_FIELD(p, s32 *, 0xC) = 1;
         M2C_FIELD(p, s32 *, 0x10) = 0;
     }
-    M2C_FIELD(p, volatile s32 *, 0x38) = 1;
-    M2C_FIELD(p, s32 *, 0x3C) = 0;
+    q = (s32 *)(p + 0x38);
+    q[0] = 1;
+    q[1] = 0;
     M2C_FIELD(p, s32 *, 0x34F0) = 0;
 }
 #pragma pop
@@ -42094,17 +42089,22 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 
 #pragma opt_common_subs off
 void fn_8028678C(s32 arg0) {
-extern volatile s32 lbl_8048A028[];
-extern const s8 lbl_803D2208[];
-volatile s32 *s=lbl_8048A028;
-s32 sp8;
-if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
-s[0]++;
-if(s[0]<=1 || s[1]!=arg0){
-s[1]=arg0;
-if(arg0==-1){ *(volatile u64 *)(s+2)=1; }
-else { *(volatile u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
-}
+    typedef struct { s32 count; s32 mode; u64 timer; } State;
+    extern volatile s32 lbl_8048A028[];
+    extern const s8 lbl_803D2208[];
+    volatile State *st = (volatile State *)lbl_8048A028;
+    s32 sp8;
+
+    if (fn_8023D288((s8 *)lbl_803D2208, &sp8) == 0) arg0 = sp8;
+    st->count++;
+    if (st->count <= 1 || st->mode != arg0) {
+        st->mode = arg0;
+        if (arg0 == -1) {
+            st->timer = 1;
+        } else {
+            st->timer = (u64)(*(u32 *)0x800000F8 >> 2);
+        }
+    }
 }
 #pragma opt_common_subs reset
 extern volatile s32 lbl_8048A028[];
@@ -42221,18 +42221,23 @@ s32 fn_802869F0(void *arg0) {
 #pragma opt_propagation off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
-    s32 ay, ax, hy, hx;
+    s32 temp_r10;
+    s32 temp_r11;
+    s32 temp_r31;
+    s32 temp_r9;
+    u32 temp_r5;
+    u32 temp_r8;
 
-    ay = arg2 / 2 * 2;
-    ax = arg1 / 2 * 2;
-    hy = ay / 2;
-    hx = ax / 2;
-    y = (ay * M2C_FIELD(arg0, s32 *, 8)) + (ax + M2C_FIELD(arg0, s32 *, 4));
-    yh = M2C_FIELD(arg0, s32 *, 0xC) - ay;
-    u = (hy * M2C_FIELD(arg0, s32 *, 0x18)) + (hx + M2C_FIELD(arg0, s32 *, 0x14));
-    uh = M2C_FIELD(arg0, s32 *, 0x1C) - hy;
-    v = (hy * M2C_FIELD(arg0, s32 *, 0x28)) + (hx + M2C_FIELD(arg0, s32 *, 0x24));
-    vh = M2C_FIELD(arg0, s32 *, 0x2C) - hy;
+    temp_r10 = arg2 / 2 * 2;
+    temp_r11 = arg1 / 2 * 2;
+    temp_r31 = temp_r10 / 2;
+    temp_r9 = temp_r11 / 2;
+    y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
+    yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
+    u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
+    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
+    v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
+    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
     M2C_FIELD(arg0, s32 *, 4) = y;
     M2C_FIELD(arg0, s32 *, 0xC) = yh;
     M2C_FIELD(arg0, s32 *, 0x14) = u;
