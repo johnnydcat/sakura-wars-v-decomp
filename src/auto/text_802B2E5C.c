@@ -7,12 +7,6 @@ static inline f32 WriterScale7CB0(f32 value, f32 scale) { return value * scale; 
 static inline f32 WriterAdvance7CB0(s32 value, f32 scale) { return (f32)-value * scale; }
 #pragma pop
 typedef struct TextureState3470 { s32 kind; u32 image; s32 wrapS,wrapT; } TextureState3470;
-#pragma push
-#pragma always_inline on
-static inline s32 TextureStateDifferent3470(const TextureState3470 *a, const TextureState3470 *b) {
- return a->kind != b->kind || a->image != b->image || a->wrapS != b->wrapS || a->wrapT != b->wrapT;
-}
-#pragma pop
 #include "stdarg.h"
 typedef struct ColorBytes2B { u8 r,g,b,a; } ColorBytes2B;
 typedef union Color2B { u32 value; ColorBytes2B c; } Color2B;
@@ -370,6 +364,7 @@ f32 fn_802B3840(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 f32 fn_802B38C0(Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
@@ -380,8 +375,8 @@ f32 rect[4];
 va_list ap;
 extern const f32 lbl_80575244;
 void * v60t;
-s32 v58t;
 s32 v5Ct;
+s32 v58t;
 f32 v54t;
 f32 v50t;
 f32 v4Ct;
