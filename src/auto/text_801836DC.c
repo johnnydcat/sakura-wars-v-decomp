@@ -9577,8 +9577,8 @@ s32 fn_8019773C(void *arg0) {
 #pragma push
 #pragma opt_common_subs off
 static inline void ClearFlagsRange(u32 count, u8 *mgr) {
-    u32 i;
     void **walk;
+    u32 i;
 
     walk = (void **)(mgr + 0x228);
     for (i = 0; i < count; i++) {
