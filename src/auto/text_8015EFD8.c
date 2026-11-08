@@ -467,7 +467,7 @@ extern "C" void fn_8015FCAC(void *arg0) {
     if ((M2C_FIELD(arg0, u32 *, 4) & 0x40000000) || fn_8015FCAC_isDone(arg0)) {
         return;
     }
-    switch (M2C_FIELD(arg0, s32 *, 0x4C)) {
+    switch ((BteStepState)M2C_FIELD(arg0, s32 *, 0x4C)) {
     case 0:
         owned = M2C_FIELD(arg0, DelObj **, 0x194);
         if (owned != NULL) {
@@ -540,13 +540,16 @@ s32 fn_8015FE88(void *arg0) {
     return 0;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_8015FF18(void *arg0,s32 arg1) {
 void fn_8014B810(void *,s32,s32,s32);
 extern const f32 lbl_8057310C;
-s32 i,id;
+u32 i;
+s32 id;
 fn_8014B810(arg0,19,arg1,0);
 id=200;
-for(i=0;i<19;id++,i++) {
+for(i=0;i<19;i++,id++) {
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xE8)=id;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],s32 *,0xF0)|=0x1000;
 M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1F8)=lbl_8057310C;
@@ -555,6 +558,7 @@ M2C_FIELD(M2C_FIELD(arg0,void ***,0x60)[i],f32 *,0x1FC)=lbl_8057310C;
 M2C_FIELD(arg0,s32 *,0x4C)=5;
 return 1;
 }
+#pragma pop
 
 void fn_80160178(void *arg0, u32 arg1) {
     void *fn_8019F630(void *, s32);
@@ -953,108 +957,17 @@ case 1: result=id-80;break;
 case 2: result=id-462;break;
 case 3: {
 switch(id) {
-case 1000:
-case 1001:
-case 1002:
-case 1003:
-case 1004:
-case 1005:
-case 1006:
-case 1007:
-case 1008:
-case 1009:
-case 1010:
-case 1011:
-case 1012:
-case 1013:
-case 1014:
-case 1015:
-case 1016:
-case 1017:
-case 1018:
-case 1019:
-case 1020:
-case 1021:
-case 1022:
-case 1023:
-case 1024:
-case 1025:
-case 1026:
-case 1027:
-case 1028:
-case 1029:
-case 1030:
-case 1031:
-case 1032:
-case 1033:
-case 1034:
-case 1035:
-case 1036:
-case 1037:
-case 1038:
-case 1039:
-case 1040:
-case 1041:
-case 1042:
-case 1043:
-case 1044:
-case 1045:
-case 1046:
-case 1047:
-case 1048:
-case 1049:
-case 1050:
-case 1051:
-case 1052:
-case 1053:
-case 1054:
-case 1055:
-case 1056:
-case 1057:
-case 1058:
-case 1059:
-case 1060:
-case 1061:
-case 1062:
-case 1063:
-case 1064:
-case 1065:
-case 1066:
-case 1067:
-case 1068:
-case 1069:
-case 1070:
-case 1071:
-case 1072:
-case 1073:
-case 1074:
-case 1075:
-case 1076:
-case 1077:
-case 1078:
-case 1079:
-case 1080:
-case 1081:
-case 1082:
-case 1083:
-case 1084:
-case 1085:
-case 1086:
-case 1087:
-case 1088:
-case 1089:
-case 1090:
-case 1091:
-case 1092:
-case 1093:
-case 1094:
-case 1095:
-case 1096:
-case 1097:
-case 1098:
-case 1099:
-case 1100:
-case 1101:
+case 1000: case 1001: case 1002: case 1003: case 1004: case 1005: case 1006: case 1007: case 1008: case 1009:
+case 1010: case 1011: case 1012: case 1013: case 1014: case 1015: case 1016: case 1017: case 1018: case 1019:
+case 1020: case 1021: case 1022: case 1023: case 1024: case 1025: case 1026: case 1027: case 1028: case 1029:
+case 1030: case 1031: case 1032: case 1033: case 1034: case 1035: case 1036: case 1037: case 1038: case 1039:
+case 1040: case 1041: case 1042: case 1043: case 1044: case 1045: case 1046: case 1047: case 1048: case 1049:
+case 1050: case 1051: case 1052: case 1053: case 1054: case 1055: case 1056: case 1057: case 1058: case 1059:
+case 1060: case 1061: case 1062: case 1063: case 1064: case 1065: case 1066: case 1067: case 1068: case 1069:
+case 1070: case 1071: case 1072: case 1073: case 1074: case 1075: case 1076: case 1077: case 1078: case 1079:
+case 1080: case 1081: case 1082: case 1083: case 1084: case 1085: case 1086: case 1087: case 1088: case 1089:
+case 1090: case 1091: case 1092: case 1093: case 1094: case 1095: case 1096: case 1097: case 1098: case 1099:
+case 1100: case 1101:
 if(*lbl_8056FF68==7) break;
 if(*lbl_8056FF68==6) {
 switch(id) {
@@ -1084,84 +997,22 @@ case 1008:index=5;break;
 if(index!=-1) result=index+40;
 }
 break;
-case 2000:
-case 2001:
-case 2002:
-case 2003:
-case 2004:
-case 2005:
-case 2006:
-case 2007:
-case 2008:
-case 2009:
-case 2010:
+case 2000: case 2001: case 2002: case 2003: case 2004: case 2005: case 2006: case 2007: case 2008: case 2009: case 2010:
 result=id-1942;break;
-case 3000:
-case 3001:
-case 3002:
-case 3003:
-case 3004:
-case 3005:
+case 3000: case 3001: case 3002: case 3003: case 3004: case 3005:
 result=id-2932;break;
-case 4000:
-case 4001:
-case 4002:
-case 4003:
-case 4004:
-case 4005:
-case 4006:
-case 4007:
-case 4008:
-case 4009:
-case 4010:
-case 4011:
-case 4012:
-case 4013:
-case 4014:
-case 4015:
-case 4016:
-case 4017:
-case 4018:
-case 4019:
-case 4020:
-case 4021:
-case 4022:
-case 4023:
+case 4000: case 4001: case 4002: case 4003: case 4004: case 4005: case 4006: case 4007: case 4008: case 4009:
+case 4010: case 4011: case 4012: case 4013: case 4014: case 4015: case 4016: case 4017: case 4018: case 4019:
+case 4020: case 4021: case 4022: case 4023:
 result=id-3927;break;
-case 5000:
-case 5001:
-case 5002:
-case 5003:
-case 5004:
-case 5005:
-case 5006:
-case 5007:
-case 5008:
+case 5000: case 5001: case 5002: case 5003: case 5004: case 5005: case 5006: case 5007: case 5008:
 result=id-4905;break;
-case 6000:
-case 6001:
-case 6002:
-case 6003:
+case 6000: case 6001: case 6002: case 6003:
 result=id-5897;break;
-case 7000:
-case 7001:
-case 7002:
-case 7003:
-case 7004:
-case 7005:
-case 7006:
-case 7007:
-case 7008:
-case 7009:
-case 7010:
-case 7011:
-case 7012:
-case 7013:
-case 7014:
-case 7015:
+case 7000: case 7001: case 7002: case 7003: case 7004: case 7005: case 7006: case 7007: case 7008: case 7009:
+case 7010: case 7011: case 7012: case 7013: case 7014: case 7015:
 result=id-6894;break;
-case 8000:
-case 8001:
+case 8000: case 8001:
 result=id-7879;break;
 }
 }
@@ -1170,7 +1021,7 @@ case 4: result=id-0x2697;break;
 case 5: result=id-0x4D8E;break;
 case 7: result=id-0xC27A;break;
 }
-if(result<13 || (u32)result>221) return -1;
+if(!(13 <= result && 221 >= result)) return -1;
 return result;
 }
 
