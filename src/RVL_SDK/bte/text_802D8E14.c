@@ -414,10 +414,10 @@ typedef struct ConnEntry {
 } ConnEntry;
 #pragma push
 #pragma dont_inline off
-static inline s32 BteMarkReady(u8 *p) {
-    u8 flags = p[1] | 2;
-    s32 ready = flags & 4;
-    p[1] = flags;
+static inline s32 BteMarkReady(u8 *p, u8 set, u8 mask) {
+    u8 flags = *p | set;
+    s32 ready = flags & mask;
+    *p = flags;
     return ready;
 }
 #pragma pop
@@ -15319,12 +15319,12 @@ void fn_802FED40(s32 arg0,s32 arg1,u32 arg2,u16 *arg3) {
 #pragma opt_lifetimes off
 u8 fn_802FEE18(s32 arg0,u16 count,u16 *values) {
  u8 buffer[160];
- u8 *p=buffer;
  u16 i;
+ u8 *p=buffer;
  for(i=0;i<count;i++,values++) {
  *p++=0x19;
- *p++=*values>>8;
- *p++=*values;
+ *p++=(u8)(*values>>8);
+ *p++=(u8)*(s16 *)values;
  }
  return fn_802FE9A8(arg0,1,6,p-buffer,buffer);
 }
@@ -16026,7 +16026,7 @@ void fn_8030083C(u32 handle, u8 *arg1) {
 }
 #pragma pop
 #pragma push
-#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_80300978(u32 handle,u16 *arg1) {
 ConnEntry *fn_80301CC4(u32);
 void fn_80301DC8(ConnEntry *);
@@ -16046,10 +16046,11 @@ if(lbl_804DCBA0[0x4630]>=2)fn_802D87A0((void*)0xA0001,msg+0x138,handle);
 flags=conn->pad_01[0]|4;
 ready=flags&2;
 conn->pad_01[0]=flags;
-if(ready){
+switch(ready){case 0:break;default:
 conn->state=3;
 if(conn->pad_01[0]&1)fn_802FF3EC(conn);
 else fn_802D8D90((u8*)conn+8,5,0x1E);
+break;
 }
 }else{
 if(lbl_804DCBA0[0x4630]>=4)fn_802D87A0((void*)0xA0003,msg+0x1BC,conn->handle);
