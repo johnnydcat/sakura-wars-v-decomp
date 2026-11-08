@@ -179,8 +179,8 @@ M2C_UNK memcpy();
 #pragma dont_inline off
 #pragma always_inline on
 static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
- u8 *p;
  s32 count;
+ u8 *p;
  count=0x800;if(size<0x800)count=size;
  memcpy(lbl_804761B8,src,count);
  p=lbl_804761B8;
@@ -8677,11 +8677,14 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
         *lo2++ = sum;
         *hi2-- = sum;
     } while (--i);
-    sum = in[0]; sum += in[1]; sum += in[2]; sum += in[3]; sum += in[4]; sum += in[5]; sum += in[6]; sum += in[7];
-    sum += in[8]; sum += in[9]; sum += in[10]; sum += in[11]; sum += in[12]; sum += in[13]; sum += in[14]; sum += in[15];
-    sum += in[16]; sum += in[17]; sum += in[18]; sum += in[19]; sum += in[20]; sum += in[21]; sum += in[22]; sum += in[23];
-    sum += in[24]; sum += in[25]; sum += in[26]; sum += in[27]; sum += in[28]; sum += in[29]; sum += in[30]; sum += in[31];
-    out[48] = -sum;
+    {
+        f32 total;
+        total = in[0]; total += in[1]; total += in[2]; total += in[3]; total += in[4]; total += in[5]; total += in[6]; total += in[7];
+        total += in[8]; total += in[9]; total += in[10]; total += in[11]; total += in[12]; total += in[13]; total += in[14]; total += in[15];
+        total += in[16]; total += in[17]; total += in[18]; total += in[19]; total += in[20]; total += in[21]; total += in[22]; total += in[23];
+        total += in[24]; total += in[25]; total += in[26]; total += in[27]; total += in[28]; total += in[29]; total += in[30]; total += in[31];
+        out[48] = -total;
+    }
 #undef DOT32
 }
 #pragma pop
@@ -24453,8 +24456,8 @@ void fn_8025A3C4(s32 *arg0) {
 void fn_8025A3F0(void *arg0) {
     typedef struct { u32 a, b; } Pair;
     u32 *dst;
-    u8 *p;
     u8 *q;
+    u8 *p;
     u32 stride;
     s32 i;
 
@@ -24795,6 +24798,7 @@ void fn_8025A3F0(void *arg0) {
 void fn_8025A8D0(void *arg0) {
 u32 *out; u8 *a,*b; s32 stride,i; u32 align;
 u32 am,bm,a0,b0,a1,b1;
+u32 bh,ah;
 a=M2C_FIELD(arg0,u8**,0x24); b=M2C_FIELD(arg0,u8**,0x28);
 align=(u32)a&3; out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 switch(align) {
@@ -24804,23 +24808,26 @@ out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 1: a-=1; b-=1; for(i=0;i<8;i++) {
-am=*(u32*)(a+4); bm=*(u32*)(b+4);
-a0=(*(u32*)a<<8)|(am>>24); a1=(am<<8)|*(u8*)(a+8);
-b0=(*(u32*)b<<8)|(bm>>24); b1=(bm<<8)|*(u8*)(b+8);
+am=*(u32*)(a+4); bm=*(u32*)(b+4); ah=*(u32*)a; bh=*(u32*)b;
+a0=(ah<<8)|(am>>24);
+b0=(bh<<8)|(bm>>24);
+a1=(am<<8)|*(u8*)(a+8); b1=(bm<<8)|*(u8*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
-am=*(u32*)(a+4); bm=*(u32*)(b+4);
-a0=(*(u16*)(a+2)<<16)|(am>>16); a1=(am<<16)|*(u16*)(a+8);
-b0=(*(u16*)(b+2)<<16)|(bm>>16); b1=(bm<<16)|*(u16*)(b+8);
+am=*(u32*)(a+4); bm=*(u32*)(b+4); ah=*(u16*)(a+2); bh=*(u16*)(b+2);
+a0=(ah<<16)|(am>>16);
+b0=(bh<<16)|(bm>>16);
+a1=(am<<16)|*(u16*)(a+8); b1=(bm<<16)|*(u16*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 3: a-=3; b-=3; for(i=0;i<8;i++) {
 am=*(u32*)(a+4); bm=*(u32*)(b+4);
-a0=(*(u32*)a<<24)|(am>>8); a1=(am<<24)|(*(u32*)(a+8)>>8);
-b0=(*(u32*)b<<24)|(bm>>8); b1=(bm<<24)|(*(u32*)(b+8)>>8);
+a0=(*(u32*)a<<24)|(am>>8);
+b0=(*(u32*)b<<24)|(bm>>8);
+a1=(am<<24)|(*(u32*)(a+8)>>8); b1=(bm<<24)|(*(u32*)(b+8)>>8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
 } break;
