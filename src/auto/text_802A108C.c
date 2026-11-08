@@ -1999,9 +1999,9 @@ static inline s32 InitPool_802A4860(void *pool, s32 lock, s32 *cursor, s32 end, 
  size=count*elem;
  next=(size+start+3)&~3;
  if(next-end>0) return 0;
- fn_803519D0(lock);
+ fn_803519D0(l);
  fn_8029CC20(pool,start,size,elem);
- fn_80351AB0(lock);
+ fn_80351AB0(l);
  *cursor=next;
  return 1;
 }
