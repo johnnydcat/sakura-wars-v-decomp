@@ -1405,12 +1405,14 @@ static inline void fn_80388418_set(s32 arg0, void *temp_r5, f32 farg2) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_80388418(void *arg0, void **arg1, f32 farg2) {
+    void *temp_r5;
     u32 type;
     f32 a, aa, bb, b, v[3];
 
-    fn_80388418_set((s32)arg0, *arg1, farg2);
+    temp_r5 = *arg1;
+    fn_8039EF84((s32)arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
     type = M2C_FIELD(arg0, u32 *, 0xC) & 0xFF;
     if (type == 1) {
         v[0] = -M2C_FIELD(arg0, f32 *, 0);
@@ -3427,35 +3429,31 @@ M2C_UNK fn_8038D328(ObjRef arg0, ObjRef arg1, f32 farg0) {
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma opt_propagation off
 void fn_8038D420(void *arg0, s32 arg1, s32 arg2) {
-    void fn_8038E668(u16 *, u16 *, s32);
-    void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
-    M2C_UNK fn_8038D124(void *, void *, void *, s32);
-    void fn_8039E2A8(s32, s32, s32);
-    extern u8 lbl_8056EA30[48];
-    s32 mtx[12];
-    u8 *end;
-    u8 *buf;
-    s32 idx;
-    s32 n;
-    void *p;
-
-    p = *(void **) arg0;
-    fn_80388C98();
-    n = M2C_FIELD(p, s16 *, 4) + M2C_FIELD(p, s16 *, 0x14);
-    buf = (u8 *) fn_80388CAC(n * 0x60);
-    idx = fn_80388CAC(M2C_FIELD(p, s16 *, 4) * 2);
-    fn_8038E668((u16 *) idx, M2C_FIELD(p, u16 **, 8), M2C_FIELD(p, s16 *, 4));
-    end = buf + n * 0x30;
-    ((void (*)(void *)) fn_8038D0F4)(buf + M2C_FIELD(p, s16 *, 0x16) * 0x30);
-    while (arg2 > 0) {
-        fn_8039E2A8((s32) mtx, (s32) lbl_8056EA30, arg1);
-        fn_8038E8B8((s32) buf, M2C_FIELD(p, s32 *, 0x10), M2C_FIELD(p, s32 *, 0xC), idx, M2C_FIELD(p, s16 *, 4), mtx);
-        fn_8038D124(p, buf, end, idx);
-        arg2--;
-        arg1 += 0x30;
-    }
+void fn_8038E668(u16 *, u16 *, s32);
+void fn_8038E8B8(s32,s32,s32,s32,s32,s32 *);
+M2C_UNK fn_8038D124(void *,void *,void *,s32);
+void fn_8039E2A8(s32,s32,s32);
+extern u8 lbl_8056EA30[48];
+s32 mtx[12]; u8 *end; u8 *buf; s32 idx; s32 n; void *p;
+p=*(void **)arg0;
+fn_80388C98();
+n=M2C_FIELD(p,s16 *,4)+M2C_FIELD(p,s16 *,0x14);
+buf=(u8 *)fn_80388CAC(n*0x60);
+idx=fn_80388CAC(M2C_FIELD(p,s16 *,4)*2);
+fn_8038E668((u16 *)idx,M2C_FIELD(p,u16 **,8),M2C_FIELD(p,s16 *,4));
+end=buf+n*0x30;
+((void (*)(void *))fn_8038D0F4)(buf+M2C_FIELD(p,s16 *,0x16)*0x30);
+while(arg2>0){
+fn_8039E2A8((s32)mtx,(s32)lbl_8056EA30,arg1);
+fn_8038E8B8((s32)buf,M2C_FIELD(p,s32 *,0x10),M2C_FIELD(p,s32 *,0xC),idx,M2C_FIELD(p,s16 *,4),mtx);
+fn_8038D124(p,buf,end,idx);arg2--;arg1+=0x30;
 }
+}
+#pragma opt_propagation reset
+#pragma use_lmw_stmw reset
 
 void fn_8038D4F8(void *arg0, void *arg1) {
 void fn_8039E2A8(s32,s32,s32);
@@ -3951,22 +3949,21 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma push
-#pragma auto_inline off
+#pragma inline all
 void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u16 * __restrict dst = (u16 * __restrict )arg0;
-    u16 * __restrict a = (u16 * __restrict )arg1;
-    u16 * __restrict b = (u16 * __restrict )arg2;
+    u16 *dst = (u16 *)arg0;
+    u16 *a = (u16 *)arg1;
+    u16 *b = (u16 *)arg2;
     u16 x;
     u16 y;
 
     while (arg3-- > 0) {
         x = *a++;
         y = *b++;
-        *dst++ = x | y;
+        *dst++ = MergeHalfwordsE594(x,y);
     }
 }
-#pragma pop
+#pragma inline reset
 
 #pragma push
 #pragma auto_inline off
@@ -6056,8 +6053,8 @@ void fn_80392D70(void *arg0, void **arg1) {
 
 #pragma dont_inline on
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
-    u32 bytes;
     u32 sub;
+    u32 bytes;
 
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
@@ -6067,12 +6064,12 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     }
     arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     arg2 = arg3 >> 2;
-    sub = arg3 & 3;
-    arg3 = (arg4 & 3) << 2;
+    arg3 &= 3;
+    sub = (arg4 & 3) << 2;
     bytes = arg0 >> 3;
-    sub += arg3;
+    arg3 += sub;
     arg1 += arg2;
-    return ((arg1 << 4) + sub) * bytes;
+    return ((arg1 << 4) + arg3) * bytes;
 }
 
 extern s32 lbl_80570B70;
@@ -9949,49 +9946,30 @@ M2C_UNK fn_8039B318(void) {
 
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056E020[];
+#pragma opt_propagation off
+#pragma opt_common_subs off
     u32 mode;
     s32 v;
-
     *arg0 = 0;
     *arg1 = 1;
     *arg2 = 2;
     if (lbl_8056E020[0x17] != 0) {
-        if (M2C_FIELD(lbl_8056E020, u32 *, 0x48C) & 1) {
-            mode = M2C_FIELD(lbl_8056E020, u32 *, 0x570);
-            if (mode == 2) {
-                *arg1 = 2;
-                *arg0 = 2;
-                return;
-            }
-            if (mode == 1) {
-                v = *arg1;
-                *arg2 = v;
-                *arg0 = v;
-                return;
-            }
-            v = *arg0;
-            *arg2 = v;
-            *arg1 = v;
-            return;
+        if (((u32 *)((u32)lbl_8056E020 + 0x480))[3] & 1) {
+            mode = ((u32 *)((u32)lbl_8056E020 + 0x538))[14];
+            if (mode == 2) { *arg1 = 2; *arg0 = 2; return; }
+            if (mode == 1) { v = *arg1; *arg2 = v; *arg0 = v; return; }
+            v = *arg0; *arg2 = v; *arg1 = v; return;
         }
-        v = *arg0;
-        *arg2 = v;
-        *arg1 = v;
-        return;
+        v = *arg0; *arg2 = v; *arg1 = v; return;
     }
-    if (M2C_FIELD(lbl_8056E020, u32 *, 0x48C) & 1) {
-        mode = M2C_FIELD(lbl_8056E020, u32 *, 0x570);
-        if (mode == 2) {
-            *arg1 = 2;
-            *arg0 = 2;
-            return;
-        }
-        if ((s32) mode == 0) {
-            *arg2 = *arg0;
-            return;
-        }
+    if (((u32 *)((u32)lbl_8056E020 + 0x480))[3] & 1) {
+        mode = ((u32 *)((u32)lbl_8056E020 + 0x538))[14];
+        if (mode == 2) { *arg1 = 2; *arg0 = 2; return; }
+        if ((s32) mode == 0) { *arg2 = *arg0; return; }
         *arg2 = *arg1;
     }
+#pragma opt_propagation reset
+#pragma opt_common_subs reset
 }
 
 #pragma push
@@ -11738,6 +11716,17 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 #pragma scheduling on
+static inline f32 fn_8039ECE0_value(u8 *arg0, s32 arg1, s32 type) {
+extern f32 lbl_80575B98;
+u16 raw; f32 fv; union {u32 i; f32 f;} out; s32 v;
+switch(type) {
+case 2: raw=M2C_FIELD(arg0,u16**,12)[arg1]; v=(u16)__lhbrx(&raw,0); if(v&0x8000)v|=0xFFFF8000; break;
+case 1: fv=M2C_FIELD(arg0,f32**,12)[arg1];out.i=__lwbrx(&fv,0);return out.f;
+case 3: v=M2C_FIELD(arg0,u8**,12)[arg1];if(v&0x80)v|=0xFFFFFF80;break;
+default:v=0;break;
+}
+v <<= 15-(s8)arg0[2];return lbl_80575B98*(f32)v;
+}
 f32 fn_8039ECE0(u8 *arg0, s32 arg1) {
 extern f32 lbl_80575B98;
 u16 raw; f32 fv; union {u32 i; f32 f;} out; s32 v;
