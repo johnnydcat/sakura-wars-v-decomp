@@ -1045,6 +1045,17 @@ typedef struct IsoDirEntry {
 typedef struct SavedHead {
     s32 words[8];
 } SavedHead;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void CopySavedHead80279B(SavedHead *dst, const SavedHead *src) {
+    *dst = *src;
+}
+static inline void SetSavedSizes80279B(s32 *dst, const s32 *src) {
+    dst[0] = (src[0] + 0x1F) & ~0x1F;
+    dst[1] = (src[1] + 0x1F) & ~0x1F;
+}
+#pragma pop
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
     /* 0x04 */ u32 open_mode : 2;
@@ -12523,7 +12534,7 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  extern u8 lbl_803CDBF8[336];
  u8 sp48[64],sp8[64];
  void *message;
- s32 n;
+ s32 remaining, n;
  void (*cb)(s32,s32);
  if(!arg0) {
  message=lbl_803CDBF8+0xC;
@@ -12549,7 +12560,9 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- CriAdvance41FF0((void*)arg0,(void*)arg3,arg2);
+ remaining=M2C_FIELD(arg0,s32*,0xC);
+ M2C_FIELD(arg0,s32*,0x10)+=arg2;
+ M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
  M2C_FIELD(arg3,s32*,4)=0;
@@ -15478,7 +15491,8 @@ void fn_80248E40(void *arg0, s32 arg1) {
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- for(p=arg0, i=0, m16=arg1&16, m1=arg1&1, m2=arg1&2, m4=arg1&4, m8=arg1&8, m15=arg1&15; i<M2C_FIELD(arg0,s8*,2); i++) {
+ p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
+ while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
  if(m16) fn_803442E0(M2C_FIELD(p,s32*,8),M2C_FIELD(arg0,s32*,0x98));
@@ -15492,7 +15506,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  fn_8035DAE0(M2C_FIELD(p,s32*,8),1);
  } else fn_8035DAE0(M2C_FIELD(p,s32*,8),0);
  }
- fn_80247510(); p+=4;
+ fn_80247510(); p+=4; i++;
  }
  }
 }
@@ -15695,7 +15709,9 @@ void fn_80249358(void) {
 }
 
 #pragma push
+#pragma global_optimizer on
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_8024935C(void) {
 extern volatile s32 lbl_80462198[];
 extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
@@ -15703,16 +15719,16 @@ extern void fn_80249158(); extern void fn_80249188(); extern void fn_80249230();
 s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
 s32 fn_80353450(); s32 fn_803547B0(); M2C_UNK fn_803546C0(s32,s32);
 s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
-s32 *thread; s32 *p; u8 *stack; s32 size; s32 enabled; s32 priority;
-p=(s32 *)lbl_80462198; thread=p+4;
-size=0x1000; stack=(u8 *)(p+0x27E);
-fn_80353A10(p+0x1E,fn_80249158,0,stack+size,size,thread[1],1);
-size=0x2000; stack=(u8 *)(p+0x744);
-fn_80353A10(p+0x67E,fn_80249188,0,stack+size,size,thread[3],1);
-stack=(u8 *)(p+0x100A);
-fn_80353A10(p+0xF44,fn_80249230,0,stack+size,size,thread[4],1);
-stack=(u8 *)(p+0x180A);
-fn_80353A10(p+0xE6,fn_80249288,0,stack+size,size,thread[6],1);
+s32 *thread; s32 *p; CriThreads4935C *storage; u8 *stack; s32 enabled; s32 priority;
+p=(s32 *)lbl_80462198; storage=(CriThreads4935C *)p; thread=storage->config;
+stack=storage->stack0;
+fn_80353A10(p+0x1E,fn_80249158,0,stack+0x1000,0x1000,thread[1],1);
+stack=storage->stack1;
+fn_80353A10(p+0x67E,fn_80249188,0,stack+0x2000,0x2000,thread[3],1);
+stack=storage->stack2;
+fn_80353A10(p+0xF44,fn_80249230,0,stack+0x2000,0x2000,thread[4],1);
+stack=storage->stack3;
+fn_80353A10(p+0xE6,fn_80249288,0,stack+0x2000,0x2000,thread[6],1);
 lbl_8046A1C0[0]=fn_80353450();
 if(thread[5]!=0x10) {
 enabled=OSDisableInterrupts(); OSDisableScheduler(); p[0x70/4]=1;
@@ -15745,9 +15761,7 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
 #pragma push
-#pragma dont_inline off
-#pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma scheduling 7400
 void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
     void fn_80245854(s32, s32);
@@ -15765,9 +15779,21 @@ void fn_802494A4(s32 arg0) {
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         if (arg0 == 0) {
-            CriSettingsDefaults802494A4((s32 *)((u8 *) base + 0x10));
+            volatile s32 *settings = base + 4;
+            M2C_FIELD(settings, s32 *, 0x14) = 0x10;
+            base[4] = 1;
+            M2C_FIELD(settings, s32 *, 0x4) = 8;
+            M2C_FIELD(settings, s32 *, 0xC) = 0xC;
+            M2C_FIELD(settings, s32 *, 0x10) = 0xE;
+            M2C_FIELD(settings, s32 *, 0x18) = 0x18;
         } else {
-            CriSettingsCopy802494A4((s32 *)((u8 *) base + 0x10), (s32 *) arg0);
+            volatile s32 *settings = base + 4;
+            M2C_FIELD(settings, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x10);
+            base[4] = M2C_FIELD(arg0, s32 *, 0);
+            M2C_FIELD(settings, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 4);
+            M2C_FIELD(settings, s32 *, 0xC) = M2C_FIELD(arg0, s32 *, 8);
+            M2C_FIELD(settings, s32 *, 0x10) = M2C_FIELD(arg0, s32 *, 0xC);
+            M2C_FIELD(settings, s32 *, 0x18) = M2C_FIELD(arg0, s32 *, 0x14);
         }
         fn_8024935C();
         base[0x9E0 / 4] = 1;
@@ -15786,8 +15812,6 @@ void fn_802494A4(s32 arg0) {
     }
     base[1]++;
 }
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
 #pragma pop
 s32 fn_802495F0(void) {
     extern s32 lbl_8046219C[];
@@ -20072,25 +20096,27 @@ void fn_80251D28(void) {
     s32 *entry;
     s32 i, count;
     void *obj;
-    u8 *p;
+    s32 *p;
 
     g = lbl_8046E730;
     obj = M2C_FIELD(g, void **, 8);
     if (obj != NULL) {
         M2C_FIELD(M2C_FIELD(obj, void **, 0), Fn *, 0x24)(obj, lbl_8041258C + 4);
     }
-    p = g + 0x10;
+    p = (s32 *) (g + 0x10);
     if (--M2C_FIELD(g, s32 *, 0) == 0) {
         M2C_FIELD(g, s32 *, 4) = 0;
-        entry = (s32 *) (p + 0x70);
+        entry = (s32 *) ((u8 *) p + 0x70);
         count = 0;
-        for (i = 0; i < 8; i++) {
+        i = 0;
+        do {
             if (*entry == 1) {
                 fn_80251514(entry);
                 count++;
             }
+            i++;
             entry = (s32 *) ((u8 *) entry + 0x690);
-        }
+        } while (i < 8);
         if (count == 0) {
             fn_80254510(0, 1);
             fn_8024E774();
@@ -25736,11 +25762,8 @@ offsets[1]=b16+a16*M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
 a=M2C_FIELD(arg0,s32*,0xCDC);
-a8=a*8;
-a*=16;
 b=M2C_FIELD(arg0,s32*,0xCE0);
-b8=b*8;
-b16=b*16;
+a8=a*8; a*=16; b8=b*8; b16=b*16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
 offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
@@ -25932,6 +25955,7 @@ void fn_8025ED50(void *arg0, s32 arg1) {
 void fn_8025EE60(s32 *, void *, void *);
 s32 pos[2];
 s32 end;
+s32 row16, row8;
 s32 row, width, column;
 s32 n = arg1 - 1;
 end = M2C_FIELD(arg0,s32*,0xCD8);
@@ -25945,8 +25969,10 @@ M2C_FIELD(arg0,s32*,0xCDC)=row-1;
 M2C_FIELD(arg0,s32*,0xCE0)=column+width;
 }
 for (; M2C_FIELD(arg0,s32*,0xCD8) < end; M2C_FIELD(arg0,s32*,0xCD8)++) {
-pos[0] = M2C_FIELD(arg0,s32*,0xCE0) * 8 + M2C_FIELD(arg0,s32*,0xCDC) * 8 * M2C_FIELD(arg0,s16*,0xBFC);
-pos[1] = M2C_FIELD(arg0,s32*,0xCE0) * 16 + M2C_FIELD(arg0,s32*,0xCDC) * 16 * M2C_FIELD(arg0,s16*,0xBFE);
+row8=M2C_FIELD(arg0,s32*,0xCDC)*8;
+row16=M2C_FIELD(arg0,s32*,0xCDC)*16;
+pos[0] = M2C_FIELD(arg0,s32*,0xCE0) * 8 + row8 * M2C_FIELD(arg0,s16*,0xBFC);
+pos[1] = M2C_FIELD(arg0,s32*,0xCE0) * 16 + row16 * M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025EE60(pos, (u8*)arg0 + 0xBF0, (u8*)arg0 + 0xC00);
 if (++M2C_FIELD(arg0,s32*,0xCE0) >= M2C_FIELD(arg0,s32*,0xB64)) {
 M2C_FIELD(arg0,s32*,0xCE0) = 0;
@@ -35101,28 +35127,27 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 
 
 #pragma push
-#pragma optimization_level 2
+#pragma global_optimizer on
+#pragma optimization_level 4
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
 typedef struct { s32 hdr; Blk20 b; } SrcT;
 typedef struct { s32 state; Blk20 b; s32 t; s32 n; } DstT;
-typedef struct { u8 pad0[0xA2C]; s32 a2c; u8 pad1[0xDD4 - 0xA30]; s32 base[0x21]; SrcT src; u8 pad2[0xEB0 - 0xE58 - 0x24]; DstT dst; u8 pad3[0x2068 - 0xEB0 - 0x2C]; s32 *p2068; } Self;
 void fn_8027F824(s32 *, s32 *, s32 *);
-Self *self = (Self *)arg0;
-SrcT *src = &self->src;
-s32 *base = self->base;
-DstT *dst = &self->dst;
+SrcT *src = (SrcT *)(arg0 + 0xE58);
+s32 *base = (s32 *)(arg0 + 0xDD4);
+DstT *dst = (DstT *)(arg0 + 0xEB0);
 Blk20 tmp;
 s32 t, n;
 s32 flag;
-if (self->dst.state == 0) {
+if (dst->state == 0) {
 flag = 0;
 tmp = src->b;
-switch (self->p2068[1]) {
+switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
 case 2: flag = 1; break;
 case 3: flag = 1; break;
 }
-if (flag == 0 && self->a2c != 0) tmp.v[6] = 0;
+if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
 fn_8027F824(tmp.v, &t, &n);
 dst->b = tmp;
 dst->t = t - base[9];
@@ -35436,10 +35461,10 @@ void fn_80279B8C(void) {
 #pragma opt_propagation off
 void fn_80279BE8(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern SavedState lbl_80489F58;
-    SavedState *state = &lbl_80489F58;
-    SavedHead *head = (SavedHead *) &state->info;
-    s32 *sizes = (s32 *) state->unk28;
-    s32 *out = (s32 *) state->unk30;
+    register SavedState *state = &lbl_80489F58;
+    register SavedHead *head = (SavedHead *) &state->info;
+    register s32 *sizes = (s32 *) state->unk28;
+    register s32 *out = (s32 *) state->unk30;
     s32 i;
     s32 zero=0;
     *head = *(SavedHead *) arg0;
