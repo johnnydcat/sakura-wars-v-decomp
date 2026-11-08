@@ -134,7 +134,7 @@ while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; }
 return length+(left-remaining);
 }
 static inline u32 AppendArchivePath2(u8 *buf,u32 length,const s8 *src,u32 capacity) {
-u32 next,remaining,left; u8 *dst;
+u32 left,remaining,next; u8 *dst;
 if(length==capacity) return length;
 next=length+1;
 buf[length]='/';
@@ -1844,7 +1844,6 @@ if(!lbl_805702B8){
 *(volatile u16*)0xCC002074=M2C_FIELD(p,u16*,36);
 }
 *(volatile u16*)0xCC002000=M2C_FIELD(p,u8*,0);
-if ((tv-1)>2) format=0; else format=tv;
 *(volatile u16*)0xCC00200E=M2C_FIELD(p,u16*,4)+M2C_FIELD(p,u16*,2)*2-2;
 *(volatile u16*)0xCC00200C=M2C_FIELD(p,u16*,8)+2;
 *(volatile u16*)0xCC002012=M2C_FIELD(p,u16*,6)+M2C_FIELD(p,u16*,2)*2-2;
@@ -1859,6 +1858,7 @@ if ((tv-1)>2) format=0; else format=tv;
 {u16 half=((u32)M2C_FIELD(p,u16*,24)>>1)+1;
 *(volatile u16*)0xCC002032=M2C_FIELD(p,u16*,26)+1;
 *(volatile u16*)0xCC002030=half|0x1000;}
+format=((tv-1)<=2)?tv:0;
 if(mode<=1){
 *(volatile u16*)0xCC002002=(((format<<8)|1)&~4)|((mode<<2)&4);
 *(volatile u16*)0xCC00206C=0;
@@ -3433,17 +3433,17 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  u16 table0[3],table1[3],x[3],y[3];
  u8 *base=(u8*)lbl_804A6778;
  s32 i,j;
- u16 *v;u32 info;u8 *out;
+ u16 *v;u8 *info;u8 *out;
  M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
  M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
  if(arg1==0) {
  base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=(u32)base+0x418;
+ {u32 crc=fn_802BECB0();info=base+0x418;
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
  u16 first=v[0];
- for(j=0;j<3;j++){if(M2C_FIELD(info,u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+ for(j=0;j<3;j++){u16 *dst=&x[j]; if(info[3]==1)*dst=table1[j];else *dst=table0[j];y[j]=v[j]-first;}
  {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
  for(j=0;j<2;j++,px++,py++,m++,b++) {
  f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
@@ -3820,7 +3820,7 @@ s32 fn_802BFA90(s32 arg0,s32 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_strength_reduction off
 void fn_802BFC60(s32 arg0, void *arg1) {
     extern void *lbl_804A6CD0[];
     extern s32 lbl_80570378;
@@ -3893,11 +3893,11 @@ void fn_802BFC60(s32 arg0, void *arg1) {
     fn_802CC980((s32) lbl_80417558, (s8) handle, type);
     q = fn_802D5A20((u8) (len + 0x12));
     M2C_FIELD(q, u16 *, 2) = (u8) (len + 1);
-    body = q + 0x12;
-    M2C_FIELD(q, u16 *, 4) = 0xA;
-    *body++ = type;
-    memcpy(body, data, len);
+    body = q + 0x13;
     --body;
+    M2C_FIELD(q, u16 *, 4) = 0xA;
+    *body = type;
+    memcpy(body + 1, data, len);
     if (masked != 0) {
         body[1] = body[1] | 1;
     } else {
@@ -11911,10 +11911,14 @@ void fn_802D7630(void *arg0, s32 arg1) {
         p += 2;
         hi = h >> 8;
         while (m[1] > M2C_FIELD(b, u16 *, 0x7E)) {
+            u16 off;
+            u16 mtu;
             u16 len;
             fn_802D82B0(type, p, M2C_FIELD(b, u16 *, 0x7E), m);
+            off = m[2];
+            mtu = M2C_FIELD(b, u16 *, 0x7C);
             len = m[1];
-            m[2] += M2C_FIELD(b, u16 *, 0x7C);
+            m[2] = off + mtu;
             p = (u8 *)(m + 4) + m[2];
             m[1] = len - M2C_FIELD(b, u16 *, 0x7C);
             *p++ = h;
