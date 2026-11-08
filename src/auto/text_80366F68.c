@@ -235,6 +235,7 @@ u8 lbl_80510450[0x100];
 u8 lbl_80510550[0x100];
 u8 lbl_80510650[32];
 #pragma force_active reset
+static u8 *const init75B94First = lbl_80510450;
 #define init75B94 (*(Init75B94 *)lbl_80510650)
 extern char lbl_803D9ED8[];
 extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
@@ -733,7 +734,7 @@ typedef struct { u8 pad[0x14]; Ent66 ent[256]; } Pool66;
 Pool66 *pool = (Pool66 *)arg0;
 u8 *p = arg0;
 s32 i;
-s32 j;
+u32 j;
 Ent66 *e;
 for (i = 0; i < 256; i++, p += 12) {
 M2C_FIELD(p, u16 *, 0x14) = i;
@@ -2811,6 +2812,7 @@ void fn_8036B3BC(void *arg0) {
 #pragma dont_inline on
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
+#pragma opt_loop_invariants off
 s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  s32 fn_8036BF48();
  s32 fn_80372F34(s32);
@@ -2820,9 +2822,8 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  extern const s32 lbl_803D9CF0[];
  extern s32 lbl_805709A0;
  void *ctx=(void*)lbl_805709A0;
- u8 *buf;
+ u8 *out,*buf;
  s32 size,mode;
- u8 *out;
  while(arg0) {
  if(fn_8036ABB4(arg0)||fn_8036AD0C(arg0)||M2C_FIELD(arg0,s32*,0xC0)) {
  if(arg4) {
@@ -8655,6 +8656,7 @@ struct {s32 n,m,k; void *memory;} cfg;
 char *a=0,*b=0;
 void *obj;
 s32 count,size,n,m,k;
+(void)lbl_80510450;(void)lbl_80510550;
 if(!arg0) return 0;
 if(lbl_80570A58) {fn_80379EB8(lbl_803D9ED8); return 1;}
 fn_8037EEDC(&init75B94,0,0x20); fn_8037EEDC(lbl_80510450,0,0x100); fn_8037EEDC(lbl_80510550,0,0x100);
@@ -8674,7 +8676,7 @@ fn_803814D0(a,(s32)b,arg1,arg0->flags); fn_8022CDB0(); fn_80249358(fn_80375EE8,0
 if(arg0->enabled) {
 n=arg0->n; cfg.n=n; m=arg0->m; cfg.m=m; k=arg0->k; cfg.k=k;
 if(arg0->memory) {cfg.memory=arg0->memory; lbl_80570A5C=1;}
-else {lbl_80570A5C=0; count=n+1; size=m*(k*48+76); size=size+count*60; cfg.memory=fn_8037CF7C(size+0x10D0,0);
+else {lbl_80570A5C=0; count=n+1; size=(k*48+76)*m; size=count*60+size; cfg.memory=fn_8037CF7C(size+0x10D0,0);
 if(!cfg.memory) {fn_80379EB8(lbl_803D9ED8+0x1A); return 0;}
 ((Init75B94 *)(&init75B94))->memory=cfg.memory;
 }
@@ -13246,7 +13248,6 @@ void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
  u8 *base;
  f32 *pos;
  s32 i;
- f32 numerator,denominator;
  if(t<lbl_805757E8)t=lbl_805757E8;
  else { f32 end=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);if(t>=end)t=end-lbl_805757F4; }
  if(M2C_FIELD(arg0,s32*,0x20)||M2C_FIELD(arg0,s32*,0x24)) {
@@ -13268,9 +13269,7 @@ void fn_8037EB04(void *arg0,f32 *arg1,f32 *arg2,f32 *arg3,f32 t) {
 
  startTime=M2C_FIELD(base,f32*,i*0x58);
  endTime=M2C_FIELD(base,f32*,(i+1)*0x58);
- denominator=endTime-startTime;
- numerator=t-startTime;
- t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))fn_8037E5C4)(arg0,base+(i+1)*0x58,base+i*0x58,numerator/denominator,M2C_FIELD(base+i*0x58,f32*,0x54),M2C_FIELD(base+(i+1)*0x58,f32*,0x50),endTime);
+ t=((f32(*)(void*,void*,void*,f32,f32,f32,f32))fn_8037E5C4)(arg0,base+(i+1)*0x58,base+i*0x58,(t-startTime)/(endTime-startTime),M2C_FIELD(base+i*0x58,f32*,0x54),M2C_FIELD(base+(i+1)*0x58,f32*,0x50),endTime);
  t2=t*t;t3=t2*t;threeT2=lbl_805757D4*t2;
  h[0]=lbl_805757D0+(lbl_805757D8*t3-threeT2);
  h[1]=lbl_805757E0*t3+threeT2;
