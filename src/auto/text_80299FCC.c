@@ -3526,6 +3526,8 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
     return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x100);
 }
 
+#pragma push
+#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  s32 fn_802A7B20(void);
@@ -3568,6 +3570,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  fn_80351AB0(fn_802A7B20()+0x354);
  return 0;
 }
+#pragma pop
 #pragma cplusplus reset
 u16 *fn_802A01D0(void *arg0, s32 arg1) {
     if (arg1 < 0x10) {
