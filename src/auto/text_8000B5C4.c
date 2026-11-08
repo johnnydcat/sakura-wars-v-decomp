@@ -658,21 +658,6 @@ static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
 
 s32 fn_80381544(f32);
 extern const f32 lbl_805714DC;
-static inline void ApplyTR_80050C8C(u8 *mtx, Vec4W_80050C8C *t, f32 *p, s32 rx, s32 ry, s32 rz) {
-    M2C_UNK fn_8039E338(s32, s32, s32);
-    M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
-    SetVec4W_80050C8C(t, SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]), SwapF32p_8004747C(&p[4]));
-    fn_8039E338((s32)mtx, (s32)mtx, (s32)t);
-    fn_8039EA48((s32)mtx, (s32)mtx, rx, ry, rz);
-}
-
-static inline void ApplyTRS_80050C8C(u8 *mtx, Vec4W_80050C8C *t, Vec4W_80050C8C *s, f32 *p, s32 rx, s32 ry, s32 rz) {
-    M2C_UNK fn_8039E3D0(s32, s32, void *);
-    ApplyTR_80050C8C(mtx, t, p, rx, ry, rz);
-    SetVec4W_80050C8C(s, SwapF32p_8004747C(&p[8]), SwapF32p_8004747C(&p[9]), SwapF32p_8004747C(&p[10]));
-    fn_8039E3D0((s32)mtx, (s32)mtx, s);
-}
-
 static inline s32 SwapAngle_80050C8C(f32 v) {
     return fn_80381544(lbl_805714DC * v);
 }
