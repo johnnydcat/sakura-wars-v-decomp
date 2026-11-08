@@ -2908,7 +2908,7 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
     M2C_UNK memset(void *, s32, s32);
     char *fn_802DE880(u32);
     char *msg = lbl_8041B0D0;
-    u32 evt = 0;
+    u16 evt = 0;
     u8 buf[32];
     u8 state;
     u8 next;
@@ -2949,16 +2949,16 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
             }
             break;
         case 0x1701:
-            evt = 3;
             buf[0] = 0xD;
+            evt = 3;
             buf[1] = M2C_FIELD(data, u16 *, 6);
             break;
         default:
-            if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, &msg[0], M2C_FIELD(data, u16 *, 6));
+            if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, msg, M2C_FIELD(data, u16 *, 6));
             break;
         }
-        if ((u16)evt) {
-            M2C_FIELD(lbl_804D8CA8, void (**)(u16, void *, void *), 0x224)((u16)evt, buf, lbl_804D8CA8);
+        if (evt) {
+            M2C_FIELD(lbl_804D8CA8, void (**)(u16, void *, void *), 0x224)(evt, buf, lbl_804D8CA8);
         }
         return;
     }
@@ -17009,7 +17009,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
 #pragma global_optimizer off
 void fn_802E77F0(u16 handle, u32 status)
 {
-    void *fn_802E0E18(void *); u8 fn_802EB944(s32, s8); u8 fn_802E8B20(void *); s32 fn_802ED2AC(u8); s32 fn_802ECD38(u8);
+    void *fn_802E0E18(void *); u8 fn_802EB944(s32, BteArg944); u8 fn_802E8B20(void *); s32 fn_802ED2AC(u8); s32 fn_802ECD38(u8);
     extern u8 lbl_8041C84C[]; extern u8 lbl_8041C53C[];
     typedef struct { u8 pad0[0x20]; u8 id; u8 pad1[0x197C - 0x21]; u8 pending; } Ctl;
     u8 *dev;
