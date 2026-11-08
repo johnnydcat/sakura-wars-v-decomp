@@ -11388,7 +11388,7 @@ void fn_80240B80(void);
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
     u8 *p;
-    a = b = c = d = 0;
+    d = 0; c = 0; b = 0; a = 0;
     p = (u8 *)arg0;
     if (M2C_FIELD(p, s32 *, 0x28)) {
         if ((s32)M2C_FIELD(p, u8 *, 3) == 1) {
@@ -15850,6 +15850,7 @@ s32 fn_802495F0(void) {
 }
 
 struct ThreadState80249608 { s32 w[5]; s32 state; };
+static inline s32 *ThreadStatePtr80249608(s32 *p) { return p + 4; }
 #pragma global_optimizer off
 void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
@@ -37448,17 +37449,19 @@ return 0;
 s32 fn_8027DA1C(void *arg0,s32 arg1,CriQueueEntry *arg2,s32 *arg3) {
 s32 fn_80272BE8(M2C_UNK,M2C_UNK);
 u8 *p;
+CriQueueEntry *entries;
 s32 index,next,count,result,wrapped;
 *arg3=0;
 if(arg2->time<0) return 0;
 p=(u8 *)arg0+arg1*0x74;
-if(!M2C_FIELD(p,CriQueueEntry **,0x13F0)) return 0;
+entries=M2C_FIELD(p,CriQueueEntry **,0x13F0);
+if(!entries) return 0;
 if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 *arg3=1; result=-1;
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
+entries[index]=*arg2;
 next=index+1;
-M2C_FIELD(p,CriQueueEntry **,0x13F0)[index]=*arg2;
 wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
 if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
 count=M2C_FIELD(p,s32 *,0x13F8)+1;
