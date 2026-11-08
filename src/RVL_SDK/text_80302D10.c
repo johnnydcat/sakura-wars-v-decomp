@@ -2502,6 +2502,27 @@ break;
 }
 }
 #pragma pop
+static inline s32 CheckCancel067E0(void) {
+extern s32 lbl_805704B0,lbl_805704B4,lbl_80570530;
+extern u8 lbl_804E5D20[];
+extern void (*lbl_80570520)(s32,void *);
+void fn_80307250(void);
+if (*(volatile s32 *)&lbl_805704B0) {
+void *block=(void *)lbl_80570530;
+void (*cb)(s32,void *);
+lbl_805704B4=0;
+lbl_805704B0=0;
+lbl_80570530=(s32)lbl_804E5D20;
+M2C_FIELD(block,s32*,0xC)=10;
+cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
+if(cb) cb(-3,block);
+if(lbl_80570520) lbl_80570520(0,block);
+fn_80307250();
+return 1;
+}
+return 0;
+}
+
 void fn_803067E0(void) {
 M2C_UNK fn_8030C880(s32);
 M2C_UNK OSDisableInterrupts(void);
@@ -2547,7 +2568,8 @@ lbl_805704B8=0;
 if(*(volatile s32*)&lbl_805704B0) {
 void *block=(void*)lbl_80570530;
 void (*cb)(s32,void *);
-lbl_805704B0=lbl_805704B4=0;
+lbl_805704B4=0;
+lbl_805704B0=0;
 lbl_80570530=(s32)lbl_804E5D20;
 M2C_FIELD(block,s32*,0xC)=10;
 cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
@@ -9987,9 +10009,11 @@ void fn_80314CB0(s32 fmt, s32 wd, s32 ht, s32 *rowTiles, s32 *colTiles, s32 *cmp
 
 M2C_UNK memset(void*,s32,s32);
 #pragma global_optimizer off
+#pragma push
+#pragma opt_common_subs off
 void fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s32 wrapT,s32 mipmap){
  extern const f32 lbl_80575430;
- u32 fmt; u32 level; s32 x,y; u32 *w;
+ u32 imageWord; u32 fmt; u32 level; s32 x,y; u32 *w;
  w=obj;
  memset(w,0,32);
  w[0]=__rlwimi(w[0],wrapS,0,30,31);
@@ -10003,10 +10027,11 @@ void fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s
  }else w[0]=__rlwimi(w[0],4,5,24,26);
  fmt=format&15;
  w[2]=__rlwimi(w[2],width-1,0,22,31);
+ imageWord=w[3];
  w[2]=__rlwimi(w[2],height-1,10,12,21);
  w[2]=__rlwimi(w[2],fmt,20,8,11);
  w[5]=format;
- w[3]=__rlwimi(w[3],(u32)image,27,8,31);
+ w[3]=__rlwimi(imageWord,(u32)image,27,8,31);
 
  switch(fmt){
  case 0:case 8:M2C_FIELD(w,u8*,30)=1;x=3;y=3;break;
@@ -10019,6 +10044,7 @@ void fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s
  M2C_FIELD(w,u16*,28)=((((s32)width+(1<<x)-1)>>x)*(((s32)height+(1<<y)-1)>>y))&0x7fff;
  M2C_FIELD(w,u8*,31)|=2;
 }
+#pragma pop
 M2C_UNK fn_80314F80(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
 #pragma global_optimizer reset
 #pragma scheduling reset
@@ -10950,6 +10976,8 @@ void fn_80316630(s32 arg0) {
     M2C_FIELD(gx, u32 *, 0x5FC) |= 4;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
  u32 fn_802158B4(f32);
  extern const f32 lbl_80575460,lbl_80575464,lbl_80575468,lbl_80575478,lbl_80575488;
@@ -11021,6 +11049,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
     *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=c;
     M2C_FIELD(gx,u16*,2)=0;
 }
+#pragma pop
 
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
 extern void *__GXData;
