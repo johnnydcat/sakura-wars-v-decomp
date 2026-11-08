@@ -3416,7 +3416,41 @@ void fn_802BEBD0(void) {
     lbl_80570314 = 1;
 }
 
-#pragma opt_common_subs off
+#pragma push
+#pragma dont_inline off
+static inline void WpadPackCalib(u16 *v, u8 *e, u8 *buf) {
+    u16 x0=v[0];
+    u16 x1=v[3];
+    u16 x2=v[6];
+    u16 x3=v[9];
+    u16 x4=v[1];
+    u16 x5=v[4];
+    u16 x6=v[7];
+    u16 x7=v[10];
+    u16 x8=v[2];
+    u16 x9=v[5];
+    u16 x10=v[8];
+    u16 x11=v[11];
+    buf[0] = (x0 >> 8) & 0xFF; buf[1] = x0 & 0xFF;
+    buf[2] = (x1 >> 8) & 0xFF; buf[3] = x1 & 0xFF;
+    buf[4] = (x2 >> 8) & 0xFF; buf[5] = x2 & 0xFF;
+    buf[6] = (x3 >> 8) & 0xFF; buf[7] = x3 & 0xFF;
+    buf[8] = (x4 >> 8) & 0xFF; buf[9] = x4 & 0xFF;
+    buf[10] = (x5 >> 8) & 0xFF; buf[11] = x5 & 0xFF;
+    buf[12] = (x6 >> 8) & 0xFF; buf[13] = x6 & 0xFF;
+    buf[14] = (x7 >> 8) & 0xFF; buf[15] = x7 & 0xFF;
+    buf[16] = (x8 >> 8) & 0xFF; buf[17] = x8 & 0xFF;
+    buf[18] = (x9 >> 8) & 0xFF; buf[19] = x9 & 0xFF;
+    buf[20] = (x10 >> 8) & 0xFF; buf[21] = x10 & 0xFF;
+    buf[22] = (x11 >> 8) & 0xFF; buf[23] = x11 & 0xFF;
+    buf[24] = e[0];
+    buf[25] = e[1];
+    buf[26] = e[2];
+    buf[27] = e[3];
+}
+#pragma pop
+#pragma push
+#pragma opt_propagation off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
     extern u32 lbl_804A6778[];
@@ -3460,13 +3494,13 @@ s32 fn_802BECB0(void) {
         fn_802BEBD0();
     }
     crc = -1;
- n=28;
+    n = 28;
     while (--n >= 0) {
         crc = (crc >> 8) ^ base[(u8)crc ^ *p++];
     }
     return crc ^ -1;
 }
-#pragma opt_common_subs reset
+#pragma pop
 #pragma fp_contract off
 #pragma function_align 4
 #pragma opt_propagation off
@@ -7316,7 +7350,7 @@ s32 fn_802CD150(void) {
  p=base+0x8B8;
  memset(p+1,0,0x2BC);
  r=OSDisableInterrupts();
- node=lbl_804AA480;
+ node=base;
  temp=((u8 *)node)[0x12];
  OSRestoreInterrupts(r);
  base[0x8B8]=temp;
@@ -7386,7 +7420,7 @@ void fn_802CD420(s32 arg0) {
 }
 
 #pragma dont_inline off
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 s32 fn_802CD480(void) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -7426,7 +7460,7 @@ s32 fn_802CD480(void) {
     fn_802D33E0((s32)lbl_804194A8);
     return 0;
 }
-#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 
 #pragma push
 #pragma global_optimizer off
