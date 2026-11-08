@@ -17086,8 +17086,7 @@ return 0;
 #pragma push
 #pragma dont_inline on
 #pragma opt_common_subs off
-#pragma opt_lifetimes off
-extern "C" s32 fn_801A62EC(void *arg0, void *arg1) {
+extern "C" s32 fn_801A62EC(void *__restrict arg0, void *__restrict arg1) {
     extern void *lbl_8056FF88;
     extern const f32 lbl_80573594, lbl_80573598, lbl_8057359C, lbl_805735A0;
     extern const char lbl_803C2EF8[];
