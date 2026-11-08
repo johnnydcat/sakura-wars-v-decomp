@@ -10242,13 +10242,6 @@ void fn_800B6B1C(void) {
 
 }
 
-static inline void BteInitNegs800B6B20(void *p, s32 v) {
-    M2C_FIELD(p, s32 *, 0x74) = v;
-    M2C_FIELD(p, s32 *, 0x78) = v;
-    M2C_FIELD(p, s32 *, 0x7C) = v;
-    M2C_FIELD(p, s32 *, 0x80) = v;
-}
-
 void fn_800B6B20(void *arg0) {
     extern const f32 lbl_80571DF8;
     extern const f32 lbl_80571DFC;
