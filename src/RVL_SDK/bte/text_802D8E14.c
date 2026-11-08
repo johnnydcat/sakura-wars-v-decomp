@@ -187,6 +187,7 @@ typedef struct BtePortParameters { u8 baud, dataBits, stopBits, parity, parityTy
 typedef struct BtePortControl { u8 pad0[0x51]; BtePortParameters params; } BtePortControl;
 #pragma options align=reset
 typedef struct BtePortState { u8 id; u8 pad[0x50]; BtePortParameters params; } BtePortState;
+typedef struct BteBytePair { u8 a, b; } BteBytePair;
 extern u8 lbl_8041ED50[];
 extern u8 lbl_8041D0F0[];
 typedef struct BteClassOfDevice { u8 bytes[3]; } BteClassOfDevice;
@@ -14910,6 +14911,8 @@ u8 fn_802FCEF4(u16 len, u8 *data, u8 rx) {
 }
 
 #pragma global_optimizer off
+#pragma push
+#pragma opt_lifetimes off
 u8 *fn_802FCF40(void *arg0,s32 arg1) {
 extern u8 lbl_804DC788[],lbl_8041F880[],lbl_8041F890[];
 s32 fn_8021864C(void *,void *,s32);
@@ -14943,6 +14946,7 @@ lbl_804DC788[0x65]=i;return p;
 }
 return 0;
 }
+#pragma pop
 #pragma global_optimizer off
 void fn_802FD098(u8 *arg0) {
     extern u8 lbl_804DC788[];
