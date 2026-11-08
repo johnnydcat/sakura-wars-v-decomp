@@ -20278,13 +20278,13 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     void fn_801CAC58(void *);
     void fn_801CBE8C(void *);
     void *src;
-    s32 flagsA, flagsB;
+ s32 flagsA, flagsB;
     fn_801A3E10(arg0, (s32)arg1, (s32)arg2, arg3, arg4);
     M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
     src=M2C_FIELD(arg0,void**,0x240);
     M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
-    flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
     M2C_FIELD(arg0,s32*,0x4CC)=0;
+    flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
     M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
     flagsB=M2C_FIELD(arg0,s32*,0xB0)|0x40;
     M2C_FIELD(arg0,s32*,0x4D4)=0;
@@ -29813,7 +29813,6 @@ typedef struct {
     u32 lo : 4;
 } Bits;
 #pragma cplusplus on
-#pragma opt_lifetimes off
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
     s32 var_r3;
@@ -29835,7 +29834,6 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     }
     return var_r3;
 }
-#pragma opt_lifetimes reset
 #pragma cplusplus reset
 
 
