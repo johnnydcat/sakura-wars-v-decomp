@@ -23370,10 +23370,10 @@ extern "C" void fn_800D3AC0(void *arg0, u32 arg1, s32 arg2) {
     void fn_800D2ECC(void *, s32, u32);
     u32 offset=arg1*4;
     u8 *row;
+    u8 *cur;
 
-    row=(u8*)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
-    row += offset;
-    M2C_FIELD(row, VMotion **, 0x90)->v03(-1, 1);
+    cur=(u8*)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
+    M2C_FIELD(cur + offset, VMotion **, 0x90)->v03(-1, 1);
     fn_800D2ECC(arg0, M2C_FIELD(arg0, s32 *, 0x58), arg1);
     if ((s32) M2C_FIELD(arg0, s32 *, 0x54) == (s32) arg1) {
         row=(u8*)arg0+(M2C_FIELD(arg0,s32*,0x58)<<5);
