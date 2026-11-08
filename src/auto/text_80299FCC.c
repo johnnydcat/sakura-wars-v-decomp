@@ -1,9 +1,5 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
-static inline void ClearSequenceSlots(void **slots) {
-    s32 i;
-    for (i=0;i<16;i++) slots[i]=0;
-}
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
  M2C_FIELD(p,s32 *,4)=0;
@@ -1232,20 +1228,21 @@ void fn_8029B550(void) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
+extern "C" void fn_8029B560(NotifyNode *node, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
-NotifyNode *cur;
 s32 begin=start;
 s32 end=begin+size;
-NotifyNode *node;
+
 fn_803519D0(fn_802A7B20()+0x354);
 node=(NotifyNode*)GetRangeList()->next;
 while(node!=(NotifyNode*)&GetRangeList()->next) {
-cur=node;
+NotifyNode *cur=node;
 node=node->next;
 cur->notify(begin,end);
 }
@@ -1258,13 +1255,12 @@ extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
 RangeNode *node;
-RangeNode *next;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()->next) {
-next=(RangeNode*)node->next;
-node->notify(begin,end);
-node=next;
+RangeNode *cur=node;
+node=(RangeNode*)node->next;
+cur->notify(begin,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
@@ -2068,6 +2064,7 @@ block_4:
 }
 
 #pragma push
+#pragma global_optimizer on
 f32 fn_8029D000(void *arg0) {
  extern const f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
