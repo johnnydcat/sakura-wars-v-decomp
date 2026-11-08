@@ -364,6 +364,31 @@ void *fn_802A7BE0(void *arg0, s32 arg1) {
 }
 
 #pragma opt_common_subs off
+static inline void fn_802A7B20_ctor(u8 *self) {
+    M2C_UNK OSInitThreadQueue(void *);
+    M2C_UNK fn_80350F10(void *, void *, s32);
+    M2C_UNK fn_80351990(void *);
+    void *list2;
+    void *list1;
+
+    M2C_FIELD(self, s32 *, 0x350) = 0;
+    M2C_FIELD(self, s32 *, 0x36C) = 0;
+    M2C_FIELD(self, s32 *, 0x370) = 0;
+    M2C_FIELD(self, s32 *, 0x378) = 0;
+    list1 = self + 0x37C;
+    M2C_FIELD(self, void **, 0x37C) = list1;
+    M2C_FIELD(self, void **, 0x380) = list1;
+    M2C_FIELD(self, s32 *, 0x384) = 0;
+    list2 = self + 0x388;
+    M2C_FIELD(self, void **, 0x388) = list2;
+    M2C_FIELD(self, void **, 0x38C) = list2;
+    M2C_FIELD(self, s8 *, 0x394) = 0;
+    M2C_FIELD(self, s8 *, 0x395) = 0;
+    fn_80350F10(self + 0x320, self + 0x340, 4);
+    OSInitThreadQueue(self + 0x318);
+    fn_80351990(self + 0x354);
+}
+
 static inline void fn_802A7B20_inline(void) {
     M2C_UNK OSInitThreadQueue(void *);
     M2C_UNK __register_global_object(void *, void *, void *);
@@ -2156,7 +2181,8 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_802AB870(void *arg0) {
  M2C_UNK fn_80298A90(void *);
  extern const f32 lbl_80575170, lbl_80575174;
- s32 i,j;
+ register s32 i;
+ s32 j;
  fn_80298A90(arg0);
  for(i=0;i<4;i++) {
  for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
