@@ -1992,16 +1992,16 @@ s32 fn_802A4810(void *arg0, void *arg1) {
 
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
-static inline s32 InitPool_802A4860(void *pool, s32 lock, s32 *cursor, s32 end, s32 count, s32 elem) {
- s32 l=lock;
- s32 next, size, start;
- start=*cursor;
- size=count*elem;
- next=(size+start+3)&~3;
+static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
+ s32 start=*cursor;
+ s32 size=count*elem;
+ s32 next=(size+start+3)&~3;
+ s32 lock;
  if(next-end>0) return 0;
- fn_803519D0(l);
- fn_8029CC20(pool,start,size,elem);
- fn_80351AB0(l);
+ lock=(s32)obj+off+0x10;
+ fn_803519D0(lock);
+ fn_8029CC20((u8*)obj+off,start,size,elem);
+ fn_80351AB0(lock);
  *cursor=next;
  return 1;
 }
