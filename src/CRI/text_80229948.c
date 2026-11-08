@@ -11347,7 +11347,7 @@ if (callback) callback(base[1],(char *)(base+2));
 }
 #pragma global_optimizer reset
 
-#pragma optimization_level 0
+#pragma optimization_level 4
 void fn_8023FCAC(void) {
 void fn_80240C10(void *);
 void fn_80240C14(void *);
@@ -11356,7 +11356,7 @@ extern const s32 lbl_803CD5A8[];
 extern s32 lbl_80456480[];
 extern u8 lbl_80456488[];
 s32 lock;
-s32 version = lbl_803CD5A8[0];
+s32 version = *(volatile s32 *)lbl_803CD5A8;
 fn_80240C10(&lock);
 if(lbl_80456480[0]==0) { memset(lbl_80456488,0,0x4700); fn_8023FBB4(0,0); }
 lbl_80456480[0]++;
