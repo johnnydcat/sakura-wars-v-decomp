@@ -5182,7 +5182,6 @@ void fn_8009442C(void*,s32,void*,void*);
 void fn_801F1C40(void*);
 void fn_801F53F8(void*,s32);
 void fn_801ECA0C(void*);
-M2C_UNK fn_801EC764(void*,s32);
 extern u8 lbl_803C6320[];
 u8 *rec,*child;
 Variant v;
