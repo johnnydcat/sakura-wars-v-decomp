@@ -18987,7 +18987,7 @@ fn_8003101C(arg0,off+1,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+4),Sw
 fn_8003101C(arg0,off+2,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+8),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+9)),
 fn_8003101C(arg0,off+3,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xC),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xD)),
 fn_8003101C(arg0,off+4,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0x10),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0x11)));
-SetVec4_80031B38(v,
+SetTrackVec4_800582EC(v,
 fn_8003101C(arg0,off+5,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+2),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+3)),
 fn_8003101C(arg0,off+6,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+6),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+7)),
 fn_8003101C(arg0,off+7,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xA),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xB)),
