@@ -59,12 +59,6 @@ if(*index!=16)p=lbl_804DBB98+*index*0x34+0x10;
 return p;
 }
 
-static inline void BtePortStartTimer(void *obj, void *timer, u32 state, s16 event, s32 timeout) {
-    void fn_802D8D90(void *, s16, s32);
-    M2C_FIELD(obj, u32 *, 4) = state;
-    fn_802D8D90(timer, event, timeout);
-}
-
 extern u8 lbl_8041D5C0[];
 
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
@@ -10249,13 +10243,15 @@ void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
  void (*closed)(u32,s32)=M2C_FIELD(header,void (**)(u32,s32),0x18);
  void (*failed)(u32,s32)=M2C_FIELD(header,void (**)(u32,s32),8);
  u32 id=M2C_FIELD(arg0,u16*,0x14);
+ u8 *timer;
  if(lbl_804DBFA0[0]>=4U) fn_802D87A0((void*)0x80003,messages+0x13C,arg1);
  switch(arg1) {
  case 3:
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,messages+0x40,M2C_FIELD(arg0,u16*,0x14));
  fn_802F6854(arg0);closed(id,0);break;
  case 7:
- M2C_FIELD(arg0,s32*,4)=3;fn_802D8D90((u8*)arg0+0x18,3,60);
+ timer=(u8*)arg0+0x18;
+ M2C_FIELD(arg0,s32*,4)=3;fn_802D8D90(timer,3,60);
  fn_802F5804(arg0);M2C_FIELD(arg0,u8*,0x37)=0;break;
  case 8:
  if(lbl_804DBFA0[0]>=3U)fn_802D87C0((void*)0x80002,messages+0x84,M2C_FIELD(arg0,u16*,0x14),5);
