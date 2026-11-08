@@ -89,6 +89,16 @@ struct SoundCallback {
 };
 #pragma cplusplus reset
 typedef struct { s32 enabled; } InterruptLock;
+static inline u32 VoiceBase94E60(u32 address,s32 format) {
+ u32 base=0;
+ if(address) address+=0x80000000;
+ switch(format) {
+ case 3: base=address*2+2;break;
+ case 2: base=address;break;
+ case 1: base=address>>1;break;
+ }
+ return base;
+}
 static inline void SetVoiceRatioParams(void *arg0, u16 *params) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void *memcpy(void *,const void *,u32);
 s32 inner; void *obj;
@@ -537,18 +547,21 @@ void fn_80294DC0(void *arg0, s16 arg1) {
     OSRestoreInterrupts(level);
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802939F0(void);
  void *fn_80294050(void*);
- u32 base,end,address;
- s32 format;
- u32 level;
- level=(u32)OSDisableInterrupts();
- if(!M2C_FIELD(arg0,void**,0)) { OSRestoreInterrupts(level);return; }
+ u32 base;
+ void *self=arg0;
+ u32 end,address;
+ s32 level,format;
+ level=OSDisableInterrupts();
+ if(!M2C_FIELD(self,void**,0)) { OSRestoreInterrupts(level);return; }
  address=(u32)fn_80294050(fn_802939F0());
- format=M2C_FIELD(arg0,s32*,0x14);
+ format=M2C_FIELD(self,s32*,0x14);
  if(address) address+=0x80000000;
  base=0;
  switch(format) {
@@ -557,11 +570,12 @@ void fn_80294E60(void *arg0,u32 arg1,u32 arg2) {
  case 1: base=address>>1;break;
  }
  end=CalcField9E(format,arg1,arg2);
- SetVoiceAddress(arg0,base);
- SetField9E(arg0,end);
- SetField96(arg0,0);
+ SetVoiceAddress(self,base);
+ SetField9E(self,end);
+ SetField96(self,0);
  OSRestoreInterrupts(level);
 }
+#pragma pop
 
 s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
     s32 OSDisableInterrupts();
@@ -1265,8 +1279,8 @@ void fn_80296DE0(void *arg0) {
     M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
     s32 temp_r4_2;
-    s32 var_r0;
     s32 var_r4;
+    s32 var_r0;
     s16 var_r6;
     u16 temp_r7;
     s16 temp_r0;
@@ -1274,9 +1288,9 @@ void fn_80296DE0(void *arg0) {
     void *temp_r5;
     void *temp_r5_2;
     s32 temp_r6_2;
+    s32 limit;
     void *temp_r6;
     s32 temp_r0_2;
-    s32 limit;
 
     enabled = OSDisableInterrupts();
     temp_r5 = M2C_FIELD(arg0,void **,0);
@@ -1291,8 +1305,9 @@ void fn_80296DE0(void *arg0) {
     if (((s16) temp_r0 + ((s16) temp_r0 > 0)) != 0) {
         var_r6 = 1;
     }
+    var_r0 = M2C_FIELD(arg0,volatile u16 *,8);
     var_r4 = temp_r7 - (M2C_FIELD(arg0,volatile u16 *,8) + (var_r6 * 0x60));
-    var_r0 = M2C_FIELD(arg0,volatile u16 *,8) + ((s16) temp_r0 * 0x60);
+    var_r0 = var_r0 + ((s16) temp_r0 * 0x60);
     if (var_r4 < 0) {
         var_r4 = -var_r4;
     }
