@@ -1,13 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u8 *BteReverseAddress9E2C(u8 *dst, const u8 *src) {
- dst[5]=src[1]; dst[4]=src[2]; dst[3]=src[3]; dst[2]=src[4]; dst[1]=src[5]; dst[0]=src[6];
- return dst;
-}
-#pragma pop
 
 
 static inline void *BteMessagePayload(s16 *message, u16 event) {
@@ -2505,13 +2497,11 @@ void fn_802D90D4(u32,u32,u32);
 void fn_802D9560(void**);
 u8 ev[10];
 void *packet;
-void *input;
 u8 *payload;
 u8 *name;
 u8 *msg=lbl_8041ABA8;
-input=M2C_FIELD(arg1,void**,12);
-packet=input;
-payload=(u8*)input+M2C_FIELD(input,u16*,4);
+packet=M2C_FIELD(arg1,void**,12);
+payload=(u8*)packet+M2C_FIELD(packet,u16*,4);
 if((u8)lbl_80570448>=5U) {
 switch(M2C_FIELD(arg0,u16*,0x10)) {
 case 4:name=msg+0x16c;break;
@@ -2715,9 +2705,10 @@ void fn_802D90A0(u32,u32,u32);
 u8 ev[2];
 u8 saved, status;
  s32 command;
+u8 *e = ev;
 M2C_FIELD(ev,u16*,0) = 0;
 saved = arg1[8];
-M2C_FIELD(ev,u8*,1) = arg0[0x16];
+e[1] = arg0[0x16];
 status = fn_802EEC9C(arg0[0x16],arg1[8],arg1[9],M2C_FIELD(arg1,u16*,0xc),arg1[0xa],M2C_FIELD(arg1,u32*,0x10));
 if(status) {
 if((u8)lbl_80570448>=1U) fn_802D87A0((void*)0x500,lbl_8041AF10,status);
@@ -5803,7 +5794,6 @@ i++;p+=0x34;
 void fn_802E56E0(u8 *arg0, void *arg1, u8 arg2) {
 s32 fn_8021864C(void*,void*,s32);
 void *memcpy(void*,const void*,u32);
-#pragma scheduling off
 BteSyncRequest event;
 BteSyncRecord *q;
 u16 j;
@@ -7372,7 +7362,8 @@ fn_802E96E8(0);
 #pragma global_optimizer off
 #pragma push
 #pragma global_optimizer off
-#pragma opt_lifetimes off
+#pragma opt_common_subs on
+#pragma opt_propagation on
 void fn_802E9E2C(u16 arg0,u8 arg1,void *arg2) {
 void fn_802DFD90(u8,void *,u8);
 void fn_802E7508(s32,s32,s32);
@@ -7385,22 +7376,20 @@ u8 *p=arg2;
 u16 handle;
 u8 status;
 s32 opcode=arg0;
-if(opcode!=0x802){
-if(opcode<0x802){if(opcode>=0x801)goto scan;}
-else if(opcode<0x807){
-scan:fn_802E505C(arg1);return;
-}
+switch(opcode) {
+case 0x801: case 0x803: case 0x804: case 0x805: case 0x806:
+fn_802E505C(arg1); return;
 }
 if(arg1){
-if(opcode==0x419)goto c419;
-if(opcode<0x419){
-if(opcode==0x401)goto c401;
-if(opcode<0x401){if(opcode==13)goto c13;goto other;}
-if(opcode==0x405)goto c405;goto other;
+switch(opcode) {
+case 0x401: goto c401;
+case 0x419: goto c419;
+case 13: goto c13;
+case 0x80B: goto c80b;
+case 0x405: goto c405;
+case 0x428: goto c428;
+default: goto other;
 }
-if(opcode==0x80B)goto c80b;
-if(opcode>=0x80B)goto other;
-if(opcode==0x428)goto c428;goto other;
 c401:fn_802E4258(arg1);return;
 c419:fn_802E44AC(0,0,0,arg1);fn_802E7508(0,0,arg1);return;
 c13:fn_802E01C4(arg1,0,0);return;
@@ -7721,6 +7710,8 @@ if(flags&4){p[1]=flags;p[0]=4;(*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100
 #pragma global_optimizer on
 #pragma optimization_level 4
 #pragma optimize_for_size off
+#pragma push
+#pragma global_optimizer on
 void fn_802EAA58(u32 arg0,u16 *arg1) {
  void *fn_802D6360(void *);
  M2C_UNK fn_802D5CB0(s32);
@@ -7745,6 +7736,7 @@ void fn_802EAA58(u32 arg0,u16 *arg1) {
  }
  }
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline off
@@ -13707,7 +13699,7 @@ void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
 #pragma pop
 
 #pragma push
-#pragma global_optimizer on
+#pragma scheduling on
 void fn_802FA854(void *arg0,u32 arg1,void *arg2) {
 extern u8 lbl_804DC788[],lbl_8041F494[],lbl_8041F6B8[];
 M2C_UNK fn_802FD1EC(void*,s32);
