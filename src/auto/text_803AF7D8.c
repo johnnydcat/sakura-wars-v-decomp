@@ -960,12 +960,24 @@ void *fn_803B0CB4(void *arg0, s32 arg1) {
 #pragma dont_inline on
 void fn_803B0D68(void *arg0) {
     void fn_803B0B20(void *);
-    fn_803B0B20((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x160) - 0x68);
+    s32 *base = (s32 *) arg0;
+    fn_803B0B20((u8 *) arg0 + base[0x160 / 4] - 0x68);
 }
 #pragma pop
 
 void fn_803B0D7C(void *arg0) {
     call803B1B38(arg0, 0x160);
+}
+
+s32 fn_803B0D90(void *arg0, u32 arg1, u32 arg2) {
+    s32 fn_803B18B8(void *, u32, u32);
+    u32 off = 0x160;
+    return fn_803B18B8((u8 *) arg0 + M2C_FIELD((u8 *) arg0 + off, s32 *, 0) - 0x18, arg1, arg2);
+}
+
+s32 fn_803B1CC8(void *arg0, u32 arg1);
+s32 fn_803B0DA4(u8 *arg0, u32 arg1) {
+    return fn_803B1CC8(arg0 + *(s32 *)(arg0 + 0x160) - 0x18, arg1);
 }
 
 void fn_803B0DF4(void *arg0, s32 arg1) {
@@ -1953,8 +1965,8 @@ s32 fn_803B296C(void *arg0, void *arg1, void *arg2) {
     void *fn_803AFE7C(void *);
     void *handle;
     s32 e;
-    unsigned d;
-    long c;
+    s32 d;
+    s32 c;
     s32 b;
     s32 a;
 
@@ -1963,16 +1975,16 @@ s32 fn_803B296C(void *arg0, void *arg1, void *arg2) {
     }
     fn_8037EEDC(arg1, 0, 0x4C);
     handle = M2C_FIELD(arg0, void **, 0x2C);
-    a = M2C_FIELD(arg2, s32 *, 0xC);
-    b = M2C_FIELD(arg2, s32 *, 0);
-    c = M2C_FIELD(arg2, s32 *, 4);
-    d = M2C_FIELD(arg2, s32 *, 8);
-    e = M2C_FIELD(arg2, s32 *, 0x10);
-    M2C_FIELD(arg1, s32 *, 0x20) = a;
-    M2C_FIELD(arg1, s32 *, 4) = b;
-    M2C_FIELD(arg1, s32 *, 0x14) = d;
-    M2C_FIELD(arg1, s32 *, 0x24) = e;
-    M2C_FIELD(arg1, s32 *, 0x10) = c;
+    a = M2C_FIELD(arg2, volatile s32 *, 0xC);
+    b = M2C_FIELD(arg2, volatile s32 *, 0);
+    c = M2C_FIELD(arg2, volatile s32 *, 4);
+    d = M2C_FIELD(arg2, volatile s32 *, 8);
+    e = M2C_FIELD(arg2, volatile s32 *, 0x10);
+    M2C_FIELD(arg1, volatile s32 *, 0x20) = a;
+    M2C_FIELD(arg1, volatile s32 *, 4) = b;
+    M2C_FIELD(arg1, volatile s32 *, 0x10) = c;
+    M2C_FIELD(arg1, volatile s32 *, 0x14) = d;
+    M2C_FIELD(arg1, volatile s32 *, 0x24) = e;
     if (handle != NULL) {
         temp_r3 = fn_803AFE7C(handle);
         if (temp_r3 == NULL) {
@@ -1982,12 +1994,12 @@ s32 fn_803B296C(void *arg0, void *arg1, void *arg2) {
         M2C_FIELD(arg1, s32 *, 8) = M2C_FIELD(temp_r3, s32 *, 8);
         M2C_FIELD(arg1, s32 *, 0xC) = M2C_FIELD(temp_r3, s32 *, 0xC);
     } else {
-        a = M2C_FIELD(arg2, s32 *, 0x1C);
-        c = M2C_FIELD(arg2, s32 *, 0x24);
-        b = M2C_FIELD(arg2, s32 *, 0x20);
-        M2C_FIELD(arg1, s32 *, 0) = a;
-        M2C_FIELD(arg1, s32 *, 8) = b;
-        M2C_FIELD(arg1, s32 *, 0xC) = c;
+        c = M2C_FIELD(arg2, volatile s32 *, 0x1C);
+        b = M2C_FIELD(arg2, volatile s32 *, 0x20);
+        a = M2C_FIELD(arg2, volatile s32 *, 0x24);
+        M2C_FIELD(arg1, volatile s32 *, 0) = c;
+        M2C_FIELD(arg1, volatile s32 *, 8) = b;
+        M2C_FIELD(arg1, volatile s32 *, 0xC) = a;
     }
     return 1;
 }
