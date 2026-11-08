@@ -4475,9 +4475,9 @@ void fn_801F7020(void *arg0, void *arg1) {
     M2C_UNK fn_80369938(s32, void *, void *);
     M2C_UNK fn_80369E98(s32, s32);
     M2C_UNK fn_80369EA0(s32, s32, s32);
-    extern const AnimRow7708 lbl_803C7708[];
+    extern const AnimEntry7708 lbl_803C7708[];
     extern const f32 lbl_8057448C, lbl_8057456C, lbl_80574570, lbl_80574574;
-    AnimRow7708 d = lbl_803C7708[fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))];
+    AnimEntry7708 d;
     f32 params[8];
     f32 pos[4];
     f32 sp10[4];
@@ -4486,16 +4486,17 @@ void fn_801F7020(void *arg0, void *arg1) {
     f32 f31;
     s32 handle;
 
+    d = lbl_803C7708[fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))];
     r31 = 1;
-    params[7] = d.a.w;
+    params[7] = d.a[3];
     f31 = d.scale;
-    params[4] = d.a.x;
-    params[5] = d.a.y;
-    params[6] = d.a.z;
-    params[3] = d.b.w;
-    params[0] = d.b.x;
-    params[1] = d.b.y;
-    params[2] = d.b.z;
+    params[4] = d.a[0];
+    params[5] = d.a[1];
+    params[6] = d.a[2];
+    params[3] = d.b[3];
+    params[0] = d.b[0];
+    params[1] = d.b[1];
+    params[2] = d.b[2];
     if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) == 1) {
         r31 = fn_801E6AF0(M2C_FIELD(arg0, s32 *, 0x34), (u8 *)arg0 + 0xE0, sp10, &sp8);
         if (r31 != 0) {
@@ -4515,9 +4516,9 @@ void fn_801F7020(void *arg0, void *arg1) {
             f31 = lbl_8057448C;
         }
     } else {
-        pos[0] = d.pos.x;
-        pos[1] = d.pos.y;
-        pos[2] = d.pos.z;
+        pos[2] = d.pos[2];
+        pos[1] = d.pos[1];
+        pos[0] = d.pos[0];
         pos[3] = lbl_8057448C;
     }
     fn_80362BB0(arg1);
@@ -4886,6 +4887,22 @@ if(distance<best) { best=distance; M2C_FIELD(arg0,s32*,0x68)=index; }
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma opt_propagation off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma scheduling 750
+#pragma opt_propagation off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma scheduling 750
+#pragma opt_propagation off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma scheduling 750
+#pragma opt_propagation off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma scheduling 750
+#pragma opt_propagation off
 void fn_801F7FE8(void *arg0){
  s32 fn_801E7ABC(s32);
  M2C_UNK fn_803A1240(f32*,f32*,s32);
@@ -4916,7 +4933,7 @@ void fn_801F7FE8(void *arg0){
  y=lbl_80574578;w=lbl_8057457C;x=entry[0];z=entry[1];
  cp=c;
  cp[2]=z;cp[0]=x;cp[1]=y;cp[3]=w;
- fn_803A1240(a,c,(s32)arg0+0x3C);
+ fn_803A1240(a,(f32*)((u8*)a-0x20),(s32)arg0+0x3C);
  for(i=0;i<n;p+=10,i++){
  pz=p[1];px=p[0];b[0]=px;b[1]=lbl_80574578;b[2]=pz;b[3]=lbl_8057457C;
  fn_803A1240(c,b,(s32)arg0+0x3C);
@@ -4934,6 +4951,22 @@ void fn_801F7FE8(void *arg0){
  M2C_FIELD(arg0,s32*,0x6C)=M2C_FIELD(arg0,s32*,0x68);
  M2C_FIELD(arg0,s32*,0x70)=M2C_FIELD(arg0,s32*,0x68);
 }
+#pragma peephole reset
+#pragma scheduling reset
+#pragma dont_inline reset
+#pragma global_optimizer reset
+#pragma peephole reset
+#pragma scheduling reset
+#pragma dont_inline reset
+#pragma global_optimizer reset
+#pragma peephole reset
+#pragma scheduling reset
+#pragma dont_inline reset
+#pragma global_optimizer reset
+#pragma peephole reset
+#pragma scheduling reset
+#pragma dont_inline reset
+#pragma global_optimizer reset
 #pragma peephole reset
 #pragma scheduling reset
 #pragma dont_inline reset
