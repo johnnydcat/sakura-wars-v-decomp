@@ -3042,7 +3042,7 @@ s32 fn_802A6850(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 fn_802A25B0(void *);
     s32 fn_802A2650(void *, s32, void *);
     s32 fn_802A26A0(void *, s32, void *);
-    s32 fn_802A5150(s32, s32);
+    s32 fn_802A5150();
     void fn_80297E30(void *, s32);
     void fn_80297E70(void *, s32);
     s32 fn_80297EB0(void *, s32);
