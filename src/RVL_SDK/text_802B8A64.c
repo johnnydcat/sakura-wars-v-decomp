@@ -10896,10 +10896,17 @@ asm void PPCMthid2(void) {
 }
 
 #pragma intrinsic on
-u32 fn_802D5480(void) { __sync(); return __mfspr(921); }
+asm u32 fn_802D5480(void) {
+    nofralloc
+    sync
+    mfspr r3, 921
+    blr
+}
 #pragma intrinsic reset
-void PPCMtwpar(void) {
-    M2C_ERROR(/* unknown instruction: mtspr WPAR, $r3 */);
+asm void PPCMtwpar(void) {
+    nofralloc
+    mtspr 921, r3
+    blr
 }
 
 void PPCDisableSpeculation(void) {

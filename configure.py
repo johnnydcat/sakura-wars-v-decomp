@@ -250,7 +250,11 @@ cflags_sdk = [
 # The game's own code (0x800067A0-0x8021532C): -inline noauto. The auto/ files hold many of the game's
 # original source files each, and -inline auto inlined calls the original keeps as calls; with noauto only
 # functions marked inline are inlined. No match in these files depends on automatic inlining (tested 11-06).
-cflags_game_extra = ["-inline noauto"]
+# and -func_align 4: the game's code (like the Izumi engine's, CRI's, MSL's, MetroTRK's and the Bluetooth stack's) has
+# its functions on 4-byte boundaries, packed; the compiler's default pads each to 16, which moved every later function
+# of a file and changed where its loops are aligned (a stray nop in functions whose C was right)
+cflags_game_extra = ["-inline noauto", "-func_align 4"]
+cflags_align4 = ["-func_align 4"]
 
 # REL flags
 cflags_rel = [
@@ -375,7 +379,7 @@ config.libs = [
             Object(NonMatching, "auto/text_8021213C.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_80213264.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_80214310.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_80215820.c"),
+            Object(NonMatching, "auto/text_80215820.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_8029327C.c"),
             Object(NonMatching, "auto/text_802932CC.c"),
             Object(NonMatching, "auto/text_80294920.c"),
@@ -388,10 +392,10 @@ config.libs = [
             Object(NonMatching, "auto/text_802B242C.c"),
             Object(NonMatching, "auto/text_802B2A6C.c"),
             Object(NonMatching, "auto/text_802B2E5C.c"),
-            Object(NonMatching, "Izumi/text_8035DB80.c"),
-            Object(NonMatching, "auto/text_80366F68.c"),
-            Object(NonMatching, "auto/text_803866D0.c"),
-            Object(NonMatching, "auto/text_803AF7D8.c"),
+            Object(NonMatching, "Izumi/text_8035DB80.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_80366F68.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_803866D0.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_803AF7D8.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_8000B590.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_8006EDB4.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_8006F894.c", extra_cflags=cflags_game_extra),
@@ -462,11 +466,11 @@ config.libs = [
             Object(NonMatching, "auto/text_80211860.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_802131C4.c", extra_cflags=cflags_game_extra),
             Object(NonMatching, "auto/text_80214264.c", extra_cflags=cflags_game_extra),
-            Object(NonMatching, "auto/text_80215470.c"),
-            Object(NonMatching, "auto/text_80215574.c"),
-            Object(NonMatching, "auto/text_80215630.c"),
-            Object(NonMatching, "auto/text_80215728.c"),
-            Object(NonMatching, "auto/text_802157A0.c"),
+            Object(NonMatching, "auto/text_80215470.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_80215574.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_80215630.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_80215728.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_802157A0.c", extra_cflags=cflags_align4),
             Object(NonMatching, "auto/text_80293270.c"),
             Object(NonMatching, "auto/text_802932C0.c"),
             Object(NonMatching, "auto/text_802948E0.c"),
@@ -480,9 +484,9 @@ config.libs = [
             Object(NonMatching, "auto/text_802B2A60.c"),
             Object(NonMatching, "auto/text_802B2E50.c"),
             Object(NonMatching, "auto/text_802B89E0.c"),
-            Object(NonMatching, "auto/text_80365A94.c"),
-            Object(NonMatching, "auto/text_8038669C.c"),
-            Object(NonMatching, "auto/text_803AF6FC.c"),
+            Object(NonMatching, "auto/text_80365A94.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_8038669C.c", extra_cflags=cflags_align4),
+            Object(NonMatching, "auto/text_803AF6FC.c", extra_cflags=cflags_align4),
         ],
     },
     {
@@ -492,8 +496,8 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(Matching, "Runtime.PPCEABI.H/__mem.c", extra_cflags=["-func_align 4"]),
-            Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp"),
-            Object(NonMatching, "Runtime.PPCEABI.H/text_802160E4.c", cflags=cflags_base),
+            Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp", extra_cflags=cflags_align4),
+            Object(NonMatching, "Runtime.PPCEABI.H/text_802160E4.c", cflags=cflags_base, extra_cflags=cflags_align4),
         ],
     },
     {
@@ -502,7 +506,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "MSL_C/text_80216158.c"),
+            Object(NonMatching, "MSL_C/text_80216158.c", extra_cflags=cflags_align4),
         ],
     },
     {
@@ -511,7 +515,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "MetroTRK/text_80224880.c"),
+            Object(NonMatching, "MetroTRK/text_80224880.c", extra_cflags=cflags_align4),
         ],
     },
     {
@@ -520,7 +524,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "CRI/text_80229948.c", mw_version="Wii/1.1"),
+            Object(NonMatching, "CRI/text_80229948.c", mw_version="Wii/1.1", extra_cflags=cflags_align4),
         ],
     },
     {
@@ -553,7 +557,7 @@ config.libs = [
             Object(NonMatching, "RVL_SDK/os/__start.c"),
             Object(Matching, "RVL_SDK/os/__ppc_eabi_init.c"),
             Object(NonMatching, "RVL_SDK/text_802B8A64.c"),
-            Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", cflags=cflags_base),
+            Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", cflags=cflags_base, extra_cflags=cflags_align4),
             Object(NonMatching, "RVL_SDK/text_80302D10.c"),
             Object(NonMatching, "RVL_SDK/text_8033B550.c"),
         ],

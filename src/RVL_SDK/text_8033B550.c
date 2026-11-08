@@ -214,6 +214,23 @@ static inline ExpBlock *ExpInitFreeBlock(MemoryRange *range) {
 }
 #pragma global_optimizer off
 extern f32 lbl_8056F898[];
+extern const f32 lbl_80575520;
+extern const f32 lbl_80575524;
+asm void fn_80345F00(void) {
+    nofralloc
+    lfs f0, lbl_80575524(r0)
+    lfs f1, lbl_80575520(r0)
+    psq_st f0, 0x8(r3), 0, 0
+    ps_merge10 f2, f1, f0
+    ps_merge01 f1, f0, f1
+    psq_st f0, 0x18(r3), 0, 0
+    psq_st f0, 0x20(r3), 0, 0
+    psq_st f1, 0x10(r3), 0, 0
+    psq_st f2, 0x0(r3), 0, 0
+    psq_st f2, 0x28(r3), 0, 0
+    blr
+}
+
 asm void fn_80345F70(const void* a, const void* b, void* ab) {
     nofralloc
     stwu r1, -0x40(r1)
@@ -363,6 +380,82 @@ L_80346104:
 
 extern const f32 lbl_80575538;
 extern const f32 lbl_80575540;
+asm M2C_UNK fn_80346210(s32 arg0, s8 arg1, f32 arg2, f32 arg3) {
+    nofralloc
+    frsp f5, f1
+    ori r0, r4, 0x20
+    frsp f4, f2
+    cmplwi r0, 0x78
+    lfs f0, lbl_80575524(r0)
+    ps_neg f2, f5
+    lfs f1, lbl_80575520(r0)
+    beq L_80346244
+    cmplwi r0, 0x79
+    beq L_8034626C
+    cmplwi r0, 0x7a
+    beq L_80346298
+    blr
+L_80346244:
+    ps_merge00 f3, f5, f4
+    psq_st f1, 0x0(r3), 1, 0
+    ps_merge00 f1, f4, f2
+    psq_st f0, 0x4(r3), 0, 0
+    psq_st f0, 0xc(r3), 0, 0
+    psq_st f0, 0x1c(r3), 0, 0
+    psq_st f0, 0x2c(r3), 1, 0
+    psq_st f3, 0x24(r3), 0, 0
+    psq_st f1, 0x14(r3), 0, 0
+    blr
+L_8034626C:
+    ps_merge00 f3, f4, f0
+    psq_st f0, 0x18(r3), 0, 0
+    ps_merge00 f1, f0, f1
+    ps_merge00 f2, f2, f0
+    psq_st f3, 0x0(r3), 0, 0
+    ps_merge00 f0, f5, f0
+    psq_st f3, 0x28(r3), 0, 0
+    psq_st f1, 0x10(r3), 0, 0
+    psq_st f0, 0x8(r3), 0, 0
+    psq_st f2, 0x20(r3), 0, 0
+    blr
+L_80346298:
+    ps_merge00 f3, f5, f4
+    psq_st f0, 0x8(r3), 0, 0
+    ps_merge00 f2, f4, f2
+    ps_merge00 f1, f1, f0
+    psq_st f0, 0x18(r3), 0, 0
+    psq_st f0, 0x20(r3), 0, 0
+    psq_st f3, 0x10(r3), 0, 0
+    psq_st f2, 0x0(r3), 0, 0
+    psq_st f1, 0x28(r3), 0, 0
+    blr
+}
+
+asm void fn_80346510(void * arg0, void * arg1, void * arg2) {
+    nofralloc
+    psq_l f0, 0x0(r4), 0, 0
+    psq_l f2, 0x0(r3), 0, 0
+    psq_l f1, 0x8(r4), 1, 0
+    ps_mul f4, f2, f0
+    psq_l f3, 0x8(r3), 0, 0
+    ps_madd f5, f3, f1, f4
+    psq_l f8, 0x10(r3), 0, 0
+    ps_sum0 f6, f5, f6, f5
+    psq_l f9, 0x18(r3), 0, 0
+    ps_mul f10, f8, f0
+    psq_st f6, 0x0(r5), 1, 0
+    ps_madd f11, f9, f1, f10
+    psq_l f2, 0x20(r3), 0, 0
+    ps_sum0 f12, f11, f12, f11
+    psq_l f3, 0x28(r3), 0, 0
+    ps_mul f4, f2, f0
+    psq_st f12, 0x4(r5), 1, 0
+    ps_madd f5, f3, f1, f4
+    ps_sum0 f6, f5, f6, f5
+    psq_st f6, 0x8(r5), 1, 0
+    blr
+}
+
 asm void fn_80346A20(void) {
     nofralloc
     lfs f0, lbl_80575540(r0)
@@ -403,6 +496,87 @@ asm void fn_80346AB0(void) {
     blr
 }
 
+extern f64 ZeroF_805706D8;
+extern u8 ZeroPS_805706D0[8];
+asm void __OSFPRInit(void) {
+    nofralloc
+    mfmsr r3
+    ori r3, r3, 0x2000
+    mtmsr r3
+    mfspr r3, 920
+    extrwi. r3, r3, 1, 2
+    beq L_80349860
+    lis r3, ZeroPS_805706D0@ha
+    addi r3, r3, ZeroPS_805706D0@l
+    psq_l f0, 0x0(r3), 0, 0
+    ps_mr f1, f0
+    ps_mr f2, f0
+    ps_mr f3, f0
+    ps_mr f4, f0
+    ps_mr f5, f0
+    ps_mr f6, f0
+    ps_mr f7, f0
+    ps_mr f8, f0
+    ps_mr f9, f0
+    ps_mr f10, f0
+    ps_mr f11, f0
+    ps_mr f12, f0
+    ps_mr f13, f0
+    ps_mr f14, f0
+    ps_mr f15, f0
+    ps_mr f16, f0
+    ps_mr f17, f0
+    ps_mr f18, f0
+    ps_mr f19, f0
+    ps_mr f20, f0
+    ps_mr f21, f0
+    ps_mr f22, f0
+    ps_mr f23, f0
+    ps_mr f24, f0
+    ps_mr f25, f0
+    ps_mr f26, f0
+    ps_mr f27, f0
+    ps_mr f28, f0
+    ps_mr f29, f0
+    ps_mr f30, f0
+    ps_mr f31, f0
+L_80349860:
+    lfd f0, ZeroF_805706D8(r0)
+    fmr f1, f0
+    fmr f2, f0
+    fmr f3, f0
+    fmr f4, f0
+    fmr f5, f0
+    fmr f6, f0
+    fmr f7, f0
+    fmr f8, f0
+    fmr f9, f0
+    fmr f10, f0
+    fmr f11, f0
+    fmr f12, f0
+    fmr f13, f0
+    fmr f14, f0
+    fmr f15, f0
+    fmr f16, f0
+    fmr f17, f0
+    fmr f18, f0
+    fmr f19, f0
+    fmr f20, f0
+    fmr f21, f0
+    fmr f22, f0
+    fmr f23, f0
+    fmr f24, f0
+    fmr f25, f0
+    fmr f26, f0
+    fmr f27, f0
+    fmr f28, f0
+    fmr f29, f0
+    fmr f30, f0
+    fmr f31, f0
+    mtfsf 255, f0
+    blr
+}
+
 asm void __OSDBIntegrator(void) {
     nofralloc
     li r5, 0x40
@@ -428,6 +602,85 @@ L_8034BF4C:
     mfspr r4, 920
     rlwinm r4, r4, 0, 4, 2
     mtspr 920, r4
+    blr
+}
+
+asm M2C_UNK __OSSaveFPUContext(s32 arg0, s32 arg1, s32 arg2) {
+    nofralloc
+    lhz r3, 0x1a2(r5)
+    ori r3, r3, 0x1
+    sth r3, 0x1a2(r5)
+    stfd f0, 0x90(r5)
+    stfd f1, 0x98(r5)
+    stfd f2, 0xa0(r5)
+    stfd f3, 0xa8(r5)
+    stfd f4, 0xb0(r5)
+    stfd f5, 0xb8(r5)
+    stfd f6, 0xc0(r5)
+    stfd f7, 0xc8(r5)
+    stfd f8, 0xd0(r5)
+    stfd f9, 0xd8(r5)
+    stfd f10, 0xe0(r5)
+    stfd f11, 0xe8(r5)
+    stfd f12, 0xf0(r5)
+    stfd f13, 0xf8(r5)
+    stfd f14, 0x100(r5)
+    stfd f15, 0x108(r5)
+    stfd f16, 0x110(r5)
+    stfd f17, 0x118(r5)
+    stfd f18, 0x120(r5)
+    stfd f19, 0x128(r5)
+    stfd f20, 0x130(r5)
+    stfd f21, 0x138(r5)
+    stfd f22, 0x140(r5)
+    stfd f23, 0x148(r5)
+    stfd f24, 0x150(r5)
+    stfd f25, 0x158(r5)
+    stfd f26, 0x160(r5)
+    stfd f27, 0x168(r5)
+    stfd f28, 0x170(r5)
+    stfd f29, 0x178(r5)
+    stfd f30, 0x180(r5)
+    stfd f31, 0x188(r5)
+    mffs f0
+    stfd f0, 0x190(r5)
+    lfd f0, 0x90(r5)
+    mfspr r3, 920
+    extrwi. r3, r3, 1, 2
+    beq L_8034C454
+    psq_st f0, 0x1c8(r5), 0, 0
+    psq_st f1, 0x1d0(r5), 0, 0
+    psq_st f2, 0x1d8(r5), 0, 0
+    psq_st f3, 0x1e0(r5), 0, 0
+    psq_st f4, 0x1e8(r5), 0, 0
+    psq_st f5, 0x1f0(r5), 0, 0
+    psq_st f6, 0x1f8(r5), 0, 0
+    psq_st f7, 0x200(r5), 0, 0
+    psq_st f8, 0x208(r5), 0, 0
+    psq_st f9, 0x210(r5), 0, 0
+    psq_st f10, 0x218(r5), 0, 0
+    psq_st f11, 0x220(r5), 0, 0
+    psq_st f12, 0x228(r5), 0, 0
+    psq_st f13, 0x230(r5), 0, 0
+    psq_st f14, 0x238(r5), 0, 0
+    psq_st f15, 0x240(r5), 0, 0
+    psq_st f16, 0x248(r5), 0, 0
+    psq_st f17, 0x250(r5), 0, 0
+    psq_st f18, 0x258(r5), 0, 0
+    psq_st f19, 0x260(r5), 0, 0
+    psq_st f20, 0x268(r5), 0, 0
+    psq_st f21, 0x270(r5), 0, 0
+    psq_st f22, 0x278(r5), 0, 0
+    psq_st f23, 0x280(r5), 0, 0
+    psq_st f24, 0x288(r5), 0, 0
+    psq_st f25, 0x290(r5), 0, 0
+    psq_st f26, 0x298(r5), 0, 0
+    psq_st f27, 0x2a0(r5), 0, 0
+    psq_st f28, 0x2a8(r5), 0, 0
+    psq_st f29, 0x2b0(r5), 0, 0
+    psq_st f30, 0x2b8(r5), 0, 0
+    psq_st f31, 0x2c0(r5), 0, 0
+L_8034C454:
     blr
 }
 
@@ -522,6 +775,21 @@ asm s32 OSDisableInterrupts(void) {
     rlwinm r4, r3, 0, 17, 15
     mtmsr r4
     extrwi r3, r3, 1, 16
+    blr
+}
+
+asm M2C_UNK OSRestoreInterrupts(s32 arg0) {
+    nofralloc
+    cmpwi r3, 0x0
+    mfmsr r4
+    beq L_80350774
+    ori r5, r4, 0x8000
+    b L_80350778
+L_80350774:
+    rlwinm r5, r4, 0, 17, 15
+L_80350778:
+    mtmsr r5
+    extrwi r3, r4, 1, 16
     blr
 }
 
@@ -6399,10 +6667,16 @@ asm void fn_80346A60(void) {
     blr
 }
 
-f32 fn_80346B00(void) {
-    M2C_ERROR(/* unknown instruction: ps_mul $f2, $f2, $f3 */);
-    M2C_ERROR(/* unknown instruction: ps_madd $f3, $f5, $f4, $f2 */);
-    return M2C_ERROR(/* unknown instruction: ps_sum0 $f1, $f3, $f2, $f2 */);
+asm f32 fn_80346B00(void) {
+    nofralloc
+    psq_l f2, 0x4(r3), 0, 0
+    psq_l f3, 0x4(r4), 0, 0
+    ps_mul f2, f2, f3
+    psq_l f5, 0x0(r3), 0, 0
+    psq_l f4, 0x0(r4), 0, 0
+    ps_madd f3, f5, f4, f2
+    ps_sum0 f1, f3, f2, f2
+    blr
 }
 
 asm f32 fn_80346B20(void *arg0, void *arg1) {
@@ -8695,14 +8969,20 @@ L_8034BE8C:
 
 #pragma pop
 
-void DCZeroRange(u8 *addr, u32 nBytes) {
-    if (nBytes > 0) {
-        nBytes = (nBytes + ((u32) addr & 0x1F) + 0x1F) >> 5;
-        do {
-            __dcbz(addr, 0);
-            addr += 0x20;
-        } while (--nBytes != 0);
-    }
+asm void DCZeroRange(u8 *addr, u32 nBytes) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi r5, r3, 27
+    add r4, r4, r5
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+L_8034BEBC:
+    dcbz r0, r3
+    addi r3, r3, 0x20
+    bdnz L_8034BEBC
+    blr
 }
 
 #pragma dont_inline on
@@ -8829,11 +9109,83 @@ void __OSCacheInit(void) {
     DBPrintf(msg + 0x204);
 }
 #pragma dont_inline reset
-f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
-if (M2C_FIELD(context,u16*,0x1A2)&1) {
-value=M2C_FIELD(context,f64*,0x98);
-}
-return value;
+asm f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
+    nofralloc
+    lhz r5, 0x1a2(r4)
+    clrlwi. r5, r5, 31
+    beq L_8034C320
+    lfd f0, 0x190(r4)
+    mtfsf 255, f0
+    mfspr r5, 920
+    extrwi. r5, r5, 1, 2
+    beq L_8034C2A0
+    psq_l f0, 0x1c8(r4), 0, 0
+    psq_l f1, 0x1d0(r4), 0, 0
+    psq_l f2, 0x1d8(r4), 0, 0
+    psq_l f3, 0x1e0(r4), 0, 0
+    psq_l f4, 0x1e8(r4), 0, 0
+    psq_l f5, 0x1f0(r4), 0, 0
+    psq_l f6, 0x1f8(r4), 0, 0
+    psq_l f7, 0x200(r4), 0, 0
+    psq_l f8, 0x208(r4), 0, 0
+    psq_l f9, 0x210(r4), 0, 0
+    psq_l f10, 0x218(r4), 0, 0
+    psq_l f11, 0x220(r4), 0, 0
+    psq_l f12, 0x228(r4), 0, 0
+    psq_l f13, 0x230(r4), 0, 0
+    psq_l f14, 0x238(r4), 0, 0
+    psq_l f15, 0x240(r4), 0, 0
+    psq_l f16, 0x248(r4), 0, 0
+    psq_l f17, 0x250(r4), 0, 0
+    psq_l f18, 0x258(r4), 0, 0
+    psq_l f19, 0x260(r4), 0, 0
+    psq_l f20, 0x268(r4), 0, 0
+    psq_l f21, 0x270(r4), 0, 0
+    psq_l f22, 0x278(r4), 0, 0
+    psq_l f23, 0x280(r4), 0, 0
+    psq_l f24, 0x288(r4), 0, 0
+    psq_l f25, 0x290(r4), 0, 0
+    psq_l f26, 0x298(r4), 0, 0
+    psq_l f27, 0x2a0(r4), 0, 0
+    psq_l f28, 0x2a8(r4), 0, 0
+    psq_l f29, 0x2b0(r4), 0, 0
+    psq_l f30, 0x2b8(r4), 0, 0
+    psq_l f31, 0x2c0(r4), 0, 0
+L_8034C2A0:
+    lfd f0, 0x90(r4)
+    lfd f1, 0x98(r4)
+    lfd f2, 0xa0(r4)
+    lfd f3, 0xa8(r4)
+    lfd f4, 0xb0(r4)
+    lfd f5, 0xb8(r4)
+    lfd f6, 0xc0(r4)
+    lfd f7, 0xc8(r4)
+    lfd f8, 0xd0(r4)
+    lfd f9, 0xd8(r4)
+    lfd f10, 0xe0(r4)
+    lfd f11, 0xe8(r4)
+    lfd f12, 0xf0(r4)
+    lfd f13, 0xf8(r4)
+    lfd f14, 0x100(r4)
+    lfd f15, 0x108(r4)
+    lfd f16, 0x110(r4)
+    lfd f17, 0x118(r4)
+    lfd f18, 0x120(r4)
+    lfd f19, 0x128(r4)
+    lfd f20, 0x130(r4)
+    lfd f21, 0x138(r4)
+    lfd f22, 0x140(r4)
+    lfd f23, 0x148(r4)
+    lfd f24, 0x150(r4)
+    lfd f25, 0x158(r4)
+    lfd f26, 0x160(r4)
+    lfd f27, 0x168(r4)
+    lfd f28, 0x170(r4)
+    lfd f29, 0x178(r4)
+    lfd f30, 0x180(r4)
+    lfd f31, 0x188(r4)
+L_8034C320:
+    blr
 }
 
 void OSSaveFPUContext(s32 arg0, s32 arg1) {

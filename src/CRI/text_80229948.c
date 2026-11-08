@@ -42022,6 +42022,29 @@ void fn_80286844(void) {
     }
 }
 
+asm u64 fn_80286870(void) {
+    nofralloc
+    lis r3, lbl_8048A028@ha
+    lwz r0, lbl_8048A028@l(r3)
+    cmpwi cr1, r0, 0x0
+    ble cr1, L_80286890
+    lis r3, lbl_8048A02C@ha
+    lwz r0, lbl_8048A02C@l(r3)
+    cmpwi cr1, r0, -0x1
+    bne cr1, L_8028689C
+L_80286890:
+    li r4, 0x0
+    li r3, 0x0
+    blr
+L_8028689C:
+    mftb r3, 269
+    mftb r4, 268
+    mftb r0, 269
+    cmpw r0, r3
+    bne L_8028689C
+    blr
+}
+
 s32 fn_802868B4(void) {
     extern u64 lbl_8048A030[];
 

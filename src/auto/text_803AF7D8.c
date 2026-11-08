@@ -863,33 +863,39 @@ asm void fn_803B0B70(void *arg0) {
 #pragma dont_inline on
 #pragma optimization_level 1
 #pragma scheduling off
-void fn_803B0B84(void *arg0) {
- M2C_UNK fn_803B034C(void *);
- u8 *base=(u8*)arg0;
- u32 offset=0x160;
- offset=*(s32*)(base+offset);
- fn_803B034C(base+offset-0x50);
+asm void fn_803B0B84(void *arg0) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x50
+    b fn_803B034C
 }
 #pragma pop
 
 #pragma push
 #pragma dont_inline on
 #pragma optimization_level 0
-void fn_803B0B98(void *arg0) {
- s32 fn_803B09DC(void *);
- u32 offset=0x160;
- u8 *base=(u8*)arg0;
- fn_803B09DC(base+*(s32*)(base+offset)-0x50);
+asm void fn_803B0B98(void *arg0) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x50
+    b fn_803B09DC
 }
 #pragma pop
 
 #pragma push
 #pragma dont_inline on
 #pragma optimization_level 1
-void fn_803B0BAC(void *arg0, s32 arg1) {
-    u32 offset = 0x160;
-    u8 *base = (u8 *)arg0;
-    fn_803B01F0((struct VInit *)(base + *(s32 *)(base + offset) - 0x50), arg1);
+asm void fn_803B0BAC(void *arg0, s32 arg1) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x50
+    b fn_803B01F0
 }
 #pragma pop
 
