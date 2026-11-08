@@ -246,7 +246,7 @@ f32 right,bottom;
 u16 u0,v0,u1,v1;
 u8 width,height;
 u16 tx,ty,tw,th;
-bool changed=false;
+s32 changed=0;
 width=M2C_FIELD(arg1,u8*,5); height=M2C_FIELD(arg1,u8*,7);
 tx=M2C_FIELD(arg1,u16*,0x10); ty=M2C_FIELD(arg1,u16*,0x12);
 tw=M2C_FIELD(arg1,u16*,0xC); th=M2C_FIELD(arg1,u16*,0xE);
@@ -257,7 +257,7 @@ v1=((u32)(ty+height)<<15)/th;
 right=x+(f32)width*M2C_FIELD(arg0,f32*,0x24);
 bottom=y+(f32)height*M2C_FIELD(arg0,f32*,0x28);
 state.kind=0; state.image=M2C_FIELD(arg1,s32*,0); state.wrapS=M2C_FIELD(arg0,s32*,0x38); state.wrapT=M2C_FIELD(arg0,s32*,0x3C);
-if(state.kind!=lbl_804A65C0.kind || (u32)state.image!=(u32)lbl_804A65C0.image || state.wrapS!=lbl_804A65C0.wrapS || state.wrapT!=lbl_804A65C0.wrapT) changed=true;
+if(state.kind!=lbl_804A65C0.kind || (u32)state.image!=(u32)lbl_804A65C0.image || state.wrapS!=lbl_804A65C0.wrapS || state.wrapT!=lbl_804A65C0.wrapT) changed=1;
 if(changed) {
 fn_80314D70(tex,state.image,tw,th,M2C_FIELD(arg1,u32*,8),0,0,0);
 fn_80314FD0(tex,M2C_FIELD(arg0,s32*,0x38),M2C_FIELD(arg0,s32*,0x3C),0,0,0,lbl_80575220,lbl_80575220,lbl_80575220);
@@ -364,7 +364,6 @@ f32 fn_802B3840(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 f32 fn_802B38C0(Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
@@ -468,12 +467,14 @@ obj.tail.unk54 = v54t;
 obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
-((M2C_UNK (*)(void *, void *, char *, s32))fn_802B5230)(&obj, rect, buf, n);
+fn_802B5230(&obj, rect, buf, n);
 fn_802B31E0(&obj, 0);
 return rect[2] - rect[0];
 }
 #pragma pop
 
+#pragma push
+#pragma opt_propagation off
 f32 fn_802B3AD0(Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
@@ -484,15 +485,15 @@ f32 rect[4];
 va_list ap;
 extern const f32 lbl_80575244;
 void * v60t;
-s32 v58t;
 s32 v5Ct;
+s32 v58t;
 f32 v54t;
 f32 v50t;
 f32 v4Ct;
 void * v48t;
 f32 v44t;
-u8 v42t;
 u8 v43t;
+u8 v42t;
 u16 v40t;
 s32 v15;
 s32 v14;
@@ -509,9 +510,9 @@ s32 v4;
 s32 v3;
 s32 v2;
 s32 v1;
+s32 v0;
 s32 n;
 char *buf;
-volatile s32 v0;
 rect[0] = lbl_80575244;
 rect[1] = lbl_80575244;
 rect[2] = lbl_80575244;
@@ -583,6 +584,7 @@ fn_802B31E0(&obj, 0);
 return rect[3] - rect[1];
 }
 }
+#pragma pop
 
 void fn_802B3CE0(Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
 extern void *lbl_80570218;
