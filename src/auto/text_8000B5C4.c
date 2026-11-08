@@ -5872,9 +5872,11 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
     return lbl_80570E5C;
 }
 
+#pragma cplusplus on
 #pragma opt_common_subs off
 #pragma opt_propagation off
-s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+#pragma scheduling 750
+extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     void *fn_803B0BC0(void *, s32, s32, s32);
     void *fn_8001787C(s32);
     void *fn_800BCC64(void *, s32, s32);
@@ -5931,8 +5933,10 @@ s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     return 1;
 }
+#pragma scheduling reset
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
+#pragma cplusplus reset
 M2C_UNK fn_800136A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern s32 lbl_8056FCF4;
     extern s32 lbl_8056FCF8;
@@ -26828,64 +26832,33 @@ void fn_80045B14(void *arg0, s32 arg1) {
 void fn_80045B3C(void *arg0) {
     s32 fn_8038155C();
     f32 fn_80045CC8(void *, s32, f32, f32);
-    extern f32 lbl_80571388;
     void *obj;
     void *other;
     u32 raw;
+    s32 type;
     s32 off;
-    s32 kind;
-    u32 uE;
-    f32 vE;
-    u32 uF;
-    f32 vF;
-    u32 uC;
-    f32 vC;
-    u32 uD;
-    f32 vD;
-    u32 uA;
-    f32 vA;
-    u32 uB;
-    f32 vB;
-    f32 res44;
-    f32 res48;
-    f32 res40;
+    s32 base, converted;
 
     off = 0;
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x18);
-    kind = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-    switch (kind) {
+    type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    switch (type) {
     case 0:
         obj = M2C_FIELD(arg0, void **, 0x28);
-        off = M2C_FIELD(obj, u16 *, 0x56);
+        base = M2C_FIELD(obj, u16 *, 0x56);
         fn_80022D94(arg0);
-        off = off + fn_8038155C();
+        converted = fn_8038155C();
+        off = converted + base;
         break;
     case 1:
         other = M2C_FIELD(arg0, void **, 0x24);
         obj = M2C_FIELD(arg0, void **, 0x28);
-        off = M2C_FIELD(obj, u16 *, 0x56);
-        off = off + fn_8038155C(obj, other, M2C_FIELD(other, f32 *, 0x30));
+        base = M2C_FIELD(obj, u16 *, 0x56);
+        converted = fn_8038155C(obj, other, M2C_FIELD(other, f32 *, 0x30));
+        off = converted + base;
         break;
     }
-    vB = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14);
-    uB = __lwbrx(&vB, 0);
-    vA = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 8);
-    uA = __lwbrx(&vA, 0);
-    res48 = fn_80045CC8(arg0, off + 2, *(f32 *) &uA, *(f32 *) &uB);
-    vC = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10);
-    uC = __lwbrx(&vC, 0);
-    vD = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
-    uD = __lwbrx(&vD, 0);
-    res44 = fn_80045CC8(arg0, off + 1, *(f32 *) &uC, *(f32 *) &uD);
-    vF = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC);
-    uF = __lwbrx(&vF, 0);
-    vE = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0);
-    uE = __lwbrx(&vE, 0);
-    res40 = fn_80045CC8(arg0, off, *(f32 *) &uE, *(f32 *) &uF);
-    M2C_FIELD(arg0, f32 *, 0x40) = res40;
-    M2C_FIELD(arg0, f32 *, 0x44) = res44;
-    M2C_FIELD(arg0, f32 *, 0x48) = res48;
-    M2C_FIELD(arg0, f32 *, 0x4C) = lbl_80571388;
+    SetVec4_80031B38((u8 *)arg0 + 0x40, fn_80045CC8(arg0, off, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC))), fn_80045CC8(arg0, off + 1, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10))), fn_80045CC8(arg0, off + 2, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14))), 1.0f);
 }
 
 f32 fn_80045CC8(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
@@ -36835,6 +36808,8 @@ s32 fn_8005E050(void) {
 }
 
 #pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes off
 void fn_8005E058(void *arg0) {
  f32 fn_8039DF18(f32);
  extern const f32 lbl_80571654,lbl_80571658,lbl_8057165C;
@@ -36848,6 +36823,7 @@ void fn_8005E058(void *arg0) {
  M2C_FIELD(arg0,f32 *,0x54)=rx; M2C_FIELD(arg0,f32 *,0x58)=ry; M2C_FIELD(arg0,f32 *,0x5C)=rz; M2C_FIELD(arg0,f32 *,0x60)=lbl_80571654;
  M2C_FIELD(arg0,u32 *,0)|=0x10000000;
 }
+#pragma pop
 void fn_8005E1EC(void *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
