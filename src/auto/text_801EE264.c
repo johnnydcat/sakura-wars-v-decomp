@@ -1052,24 +1052,21 @@ void fn_801F0420(void *arg0,s32 arg1){
  M2C_UNK fn_800179FC(void*,void*,...);
  M2C_UNK fn_8001788C(void*,void*,...);
  extern u8 lbl_803C6EC8[];
- static s32 t0[7]={1,2,3,4,5,6,7};
- static s32 t1[7]={1,2,3,4,5,6,7};
- static s32 t2[7]={1,2,3,4,5,6,7};
  s32 kind;
  if(M2C_FIELD(arg0,s32*,0x3C)){fn_800179FC(arg0,lbl_803C6EC8+13);return;}
  kind=fn_801E7A80(M2C_FIELD(arg0,s32*,0x34));
  switch(kind){
  case 0:{
  s32 p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,t0[arg1],0,0,0);
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,lbl_80408A38[arg1],0,0,0);
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 1:{
  s32 p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,t1[arg1],0,0,0);
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,lbl_80408A54[arg1],0,0,0);
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 2:{
  s32 p=fn_8001787C(0x168);
- if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,t2[arg1],0,0,0);
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,lbl_80408A70[arg1],0,0,0);
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
  default:M2C_FIELD(arg0,s32*,0x3C)=0;fn_800179FC(arg0,lbl_803C6EC8+0x2E);break;
  }
