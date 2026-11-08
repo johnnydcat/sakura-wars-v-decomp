@@ -749,9 +749,9 @@ struct VObj10 {
     virtual void v10();
     virtual void v11();
 };
-extern "C" s32 fn_80092BDC(s32, u32);
-static inline s32 PadTrigger(u32 mask) {
-    return fn_80092BDC(0, mask);
+extern "C" s32 fn_80092BDC(u64);
+static inline s32 PadTrigger(u64 mask) {
+    return fn_80092BDC(mask);
 }
 extern "C" s32 fn_80092B6C(s32, s32);
 static inline s32 PadRepeat(s32 mask) {
