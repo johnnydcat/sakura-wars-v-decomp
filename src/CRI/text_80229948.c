@@ -25717,7 +25717,7 @@ void fn_8025E518(void *,s32,s32 *,void *,void *);
 void fn_8025E83C(void *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
-s32 a8,a16,b8,b16;
+u32 a8,a16,b8,b16;
 s16 count;
 u8 *dst;
 a=M2C_FIELD(arg0,s32*,0xCDC);
@@ -25729,9 +25729,9 @@ fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0x
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
 a=M2C_FIELD(arg0,s32*,0xCDC);
 b=M2C_FIELD(arg0,s32*,0xCE0);
-a8=a*8; a*=16; b8=b*8;
+a8=a*8; a*=16; b8=b*8; b16=b*16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
-offsets[1]=b*16+a*M2C_FIELD(arg0,s16*,0xC42);
+offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
 dst=(u8*)arg0+0xAA0;
 c=M2C_FIELD(arg0,s32*,0xC38);
@@ -25927,15 +25927,15 @@ end = M2C_FIELD(arg0,s32*,0xCD8);
 M2C_FIELD(arg0,s32*,0xCD8) = end - n;
 M2C_FIELD(arg0,s32*,0xCE0) -= n;
 while (M2C_FIELD(arg0,s32*,0xCE0) < 0) {
-row=M2C_FIELD(arg0,s32*,0xCDC)-1;
+row=M2C_FIELD(arg0,s32*,0xCDC);
 column=M2C_FIELD(arg0,s32*,0xCE0);
 width=M2C_FIELD(arg0,s32*,0xB64);
-M2C_FIELD(arg0,s32*,0xCDC)=row;
+M2C_FIELD(arg0,s32*,0xCDC)=row-1;
 M2C_FIELD(arg0,s32*,0xCE0)=width+column;
 }
 for (; M2C_FIELD(arg0,s32*,0xCD8) < end; M2C_FIELD(arg0,s32*,0xCD8)++) {
-pos[0] = M2C_FIELD(arg0,u32*,0xCE0) * 8 + M2C_FIELD(arg0,u32*,0xCDC) * 8 * M2C_FIELD(arg0,s16*,0xBFC);
-pos[1] = M2C_FIELD(arg0,u32*,0xCE0) * 16 + M2C_FIELD(arg0,u32*,0xCDC) * 16 * M2C_FIELD(arg0,s16*,0xBFE);
+pos[0] = M2C_FIELD(arg0,s32*,0xCE0) * 8 + M2C_FIELD(arg0,s32*,0xCDC) * 8 * M2C_FIELD(arg0,s16*,0xBFC);
+pos[1] = M2C_FIELD(arg0,s32*,0xCE0) * 16 + M2C_FIELD(arg0,s32*,0xCDC) * 16 * M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025EE60(pos, (u8*)arg0 + 0xBF0, (u8*)arg0 + 0xC00);
 if (++M2C_FIELD(arg0,s32*,0xCE0) >= M2C_FIELD(arg0,s32*,0xB64)) {
 M2C_FIELD(arg0,s32*,0xCE0) = 0;
@@ -35089,6 +35089,8 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 }
 
 
+#pragma push
+#pragma optimization_level 2
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
 typedef struct { s32 hdr; Blk20 b; } SrcT;
@@ -35100,7 +35102,7 @@ DstT *dst = (DstT *)(arg0 + 0xEB0);
 Blk20 tmp;
 s32 t, n;
 s32 flag;
-if (dst->state == 0) {
+if (M2C_FIELD(arg0, s32 *, 0xEB0) == 0) {
 flag = 0;
 tmp = src->b;
 switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
@@ -35115,6 +35117,7 @@ dst->n = n;
 dst->state = 1;
 }
 }
+#pragma pop
 
 
 s32 fn_802791F0(s32 arg0,s32 arg1,s32 arg2) {
@@ -47617,9 +47620,4 @@ s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  *(s16*)arg3=(s16)(lbl_803CC5F8.scale*(-c*c));
 }
 #pragma global_optimizer reset
-typedef struct CriThreads4935C {
- u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
- u8 stack0[0x1000]; u8 pad19F8[0x318];
- u8 stack1[0x2000]; u8 pad3D10[0x318];
- u8 stack2[0x2000]; u8 stack3[0x2000];
-} CriThreads4935C;
+
