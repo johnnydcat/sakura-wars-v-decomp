@@ -9247,7 +9247,7 @@ M2C_UNK DCFlushRange(void*,s32);
 s32 OSGetTick(void);
 M2C_UNK memcpy(void*,void*,s32);
 s32 tick;
-u16 reg;
+u32 reg;
 if(!__OSInIPL)__AIClockInit(1);
 memcpy((void*)(OSGetArenaHi()-128),(void*)0x81000000,128);
 memcpy((void*)0x81000000,DSPInitCode_80427E58,128);
@@ -9264,17 +9264,19 @@ while(((*(volatile u16*)0xCC005004<<16)|*(volatile u16*)0xCC005006)&0x80000000){
 reg=*(volatile u16*)0xCC00500A;
 while(!(reg&0x20))reg=*(volatile u16*)0xCC00500A;
 *(volatile u16*)0xCC00500A=reg;
-tick=(OSGetTick)();
-while((s32)((OSGetTick)()-tick)<0x892){}
+tick=OSGetTick();
+while((s32)(OSGetTick()-tick)<0x892){}
 *(volatile u32*)0xCC005020=0x01000000;
 *(volatile u32*)0xCC005024=0;
 *(volatile u32*)0xCC005028=0x20;
 reg=*(volatile u16*)0xCC00500A;
 while(!(reg&0x20))reg=*(volatile u16*)0xCC00500A;
 *(volatile u16*)0xCC00500A=reg;
-*(volatile u16*)0xCC00500A&=~0x800;
+reg=*(volatile u16*)0xCC00500A&~0x800;
+*(volatile u16*)0xCC00500A=reg;
 while(*(volatile u16*)0xCC00500A&0x400){}
-*(volatile u16*)0xCC00500A&=~4;
+reg=*(volatile u16*)0xCC00500A&~4;
+*(volatile u16*)0xCC00500A=reg;
 reg=*(volatile u16*)0xCC005004;
 while(!(reg&0x8000))reg=*(volatile u16*)0xCC005004;
 (void)*(volatile u16*)0xCC005006;
@@ -9867,7 +9869,7 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- char *messages = lbl_804282F0;
+ const char *messages = lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
@@ -10026,6 +10028,7 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+    s32 *argv;
     u8 *s;
     u8 *top;
     s32 *dst;
@@ -10034,22 +10037,23 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     u32 offset;
 
     memset(arg0, 0, 0x2000);
+    argv = arg2;
     if (arg1 == 0) {
         M2C_FIELD(arg0, s32 *, 8) = 0;
     } else {
         top = (u8 *)arg0 + 0x2000;
         n = arg1;
         while (--arg1 >= 0) {
-            s = (u8 *)arg2[arg1];
+            s = (u8 *)argv[arg1];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
-            arg2[arg1] = (s32)(top - (u8 *)arg0);
+            argv[arg1] = (s32)(top - (u8 *)arg0);
         }
         offset=(u32)(top-(u8 *)arg0)&~3;
         dst=(s32 *)((u8 *)arg0+offset);
         dst-=n+1;
         for (j = 0; j < n + 1; j++) {
-            dst[j] = arg2[j];
+            dst[j] = argv[j];
         }
         dst[-1] = n;
         M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - (u8 *)arg0);
@@ -11059,11 +11063,10 @@ s32 fn_803503F0(void *arg0) {
  return 1;
 }
 
-#pragma push
 #pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 sheet, rem, row, col; s32 glyph; M2C_UNK result;
+void *font; s32 glyph; s32 sheet, rem, row, col; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
@@ -11076,7 +11079,7 @@ col=rem-row*M2C_FIELD(font,u16*,0x1A);
 if(arg4) *arg4 = *((u8*)font+M2C_FIELD(font,u16*,0x22)+glyph);
 return result;
 }
-#pragma pop
+#pragma opt_propagation reset
 
 asm s32 OSEnableInterrupts(void) {
     nofralloc
@@ -12266,8 +12269,10 @@ if((u32)(scb[0x13]&3)>2U)scb[0x13]&=0xFC;
 M2C_FIELD(scb,u16*,2)=0;
 M2C_FIELD(scb,u16*,0)=0;
 for(p=(u16*)(scb+0xC);(u32)p<(u32)(Scb_804EE300+0x14);p++){
+s32 inv;
 M2C_FIELD(scb,u16*,0)+=*p;
-M2C_FIELD(scb,u16*,2)+=~*p;
+inv=~*p;
+M2C_FIELD(scb,u16*,2)+=inv;
 }
 }
 if((u32)arg1<M2C_FIELD(Scb_804EE300,u32*,0x40))M2C_FIELD(Scb_804EE300,u32*,0x40)=arg1;
@@ -14567,12 +14572,14 @@ s32 __PADDisableRecalibration(s32 disable) {
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
     s32 prev;
+    u8 *p;
 
     enabled = OSDisableInterrupts();
-    prev = (*(u8 *) 0x800030E3 & 0x40) ? 1 : 0;
-    *(u8 *) 0x800030E3 = *(u8 *) 0x800030E3 & ~0x40;
+    p = (u8 *) 0x800030E3;
+    prev = (*p & 0x40) ? 1 : 0;
+    *p = *p & ~0x40;
     if (disable) {
-        *(u8 *) 0x800030E3 = *(u8 *) 0x800030E3 | 0x40;
+        *p = *p | 0x40;
     }
     OSRestoreInterrupts(enabled);
     return prev;
@@ -15689,14 +15696,15 @@ s32 fn_803590F0(s32 arg0) {
 }
 
 s32 fn_80359100(char *key, char *out, s32 size) {
-s32 found; u32 i; u32 seed; s32 pos; u32 n; u8 ch;
+u8 ch; char k; u32 n; s32 pos; s32 found; u32 i; u32 seed;
 seed=0x73B5DBFA; found=0; pos=0; n=0;
 for(i=0;i<256;i++) {
 ch=*((u8*)0x80000000+i+0x3800);
 if(ch) {
-ch^=seed;
-if(key[pos]==0 && ch=='=') { found=1; break; }
-pos=(((ch^key[pos])&0xDF)==0) ? pos+1 : 0;
+ch=(u8)(ch^seed);
+k=key[pos];
+if(k==0 && ch=='=') { found=1; break; }
+pos=(((ch^k)&0xDF)==0) ? pos+1 : 0;
 }
 seed=(seed>>31)|(seed<<1);
 }
@@ -15704,7 +15712,7 @@ if(found) {
 for(i++;i<256 && n<(u32)size;i++) {
 seed=(seed>>31)|(seed<<1);
 ch=*((u8*)0x80000000+i+0x3800);
-if(ch) { ch^=seed; if(ch=='\r'||ch=='\n') ch=0; }
+if(ch) { ch=(u8)(ch^seed); if(ch=='\r'||ch=='\n') ch=0; }
 *out=ch; n++; out++;
 if(ch==0) return 1;
 }
