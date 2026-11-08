@@ -7617,20 +7617,31 @@ s32 fn_80235B18(void *arg0) {
 
 #pragma opt_common_subs off
 void fn_80235B20(void *arg0) {
-    s32 size = M2C_FIELD(arg0, s32 *, 0x58);
-    s32 pos = M2C_FIELD(arg0, s32 *, 0x70);
-    s32 base = M2C_FIELD(arg0, s32 *, 0x68);
-    s32 end60 = M2C_FIELD(arg0, s32 *, 0x60);
-    s32 ch = M2C_FIELD(arg0, s32 *, 0x50);
-    s32 tmp = pos + size - 1;
-    s32 last = tmp / size;
-    s32 first = (size + (end60 - base) - 1) / size;
-    s32 rem = (size - 1) - tmp % size;
-    s32 count = M2C_FIELD(arg0, s32 *, 0x4C) / ch;
-    s32 cur = M2C_FIELD(arg0, s32 *, 0x6C);
+    s32 size;
+    s32 pos;
+    s32 base;
+    s32 end60;
+    s32 ch;
+    s32 last;
+    s32 first;
+    s32 rem;
+    s32 count;
+    s32 cur;
+    s32 tmp;
     s32 b;
     void *a;
 
+    size = M2C_FIELD(arg0, s32 *, 0x58);
+    pos = M2C_FIELD(arg0, s32 *, 0x70);
+    base = M2C_FIELD(arg0, s32 *, 0x68);
+    end60 = M2C_FIELD(arg0, s32 *, 0x60);
+    ch = M2C_FIELD(arg0, s32 *, 0x50);
+    tmp = pos + size - 1;
+    last = tmp / size;
+    first = (size + (end60 - base) - 1) / size;
+    rem = (size - 1) - tmp % size;
+    count = M2C_FIELD(arg0, s32 *, 0x4C) / ch;
+    cur = M2C_FIELD(arg0, s32 *, 0x6C);
     if (last < first && (base + first * size - rem) < end60) {
         first += 1;
     }
@@ -15084,6 +15095,20 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
 }
 #pragma use_lmw_stmw reset
 
+static inline void SetLoop80247EFC(s32 h, u32 addr, u32 end, u32 mid) {
+    M2C_UNK fn_8035D890(s32, u16 *);
+    u16 cmd[8];
+    cmd[0] = 1;
+    cmd[1] = 10;
+    cmd[2] = addr >> 17;
+    cmd[3] = addr >> 1;
+    cmd[4] = end >> 17;
+    cmd[5] = end >> 1;
+    cmd[6] = mid >> 17;
+    cmd[7] = mid >> 1;
+    fn_8035D890(h, cmd);
+}
+
 #pragma use_lmw_stmw on
 M2C_UNK fn_80247EFC(s32 arg0, s32 arg1) {
 void fn_8024750C(void); void fn_80247510(void);
@@ -22494,7 +22519,7 @@ s32 fn_80256B2C(void *arg0,s32 *arg1,s32 *arg2,s32 *arg3) {
  } else {extra=word>>remain;bits+=width;word<<=width;}
  {s32 adjusted; s32 delta; value<<=width;delta=(arg1[3]-1)-extra;adjusted=value+delta;if(value>0) adjusted=value-delta;value=adjusted;}
  }
- *arg2=(s32)((value+*arg3)<<shift)>>shift;
+ *arg2=(s32)((value=*arg3+value)<<shift)>>shift;
  *arg3=*arg2;
  }
  if(arg1[0]) *arg2*=2;
