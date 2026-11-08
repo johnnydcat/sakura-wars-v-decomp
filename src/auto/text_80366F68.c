@@ -3865,7 +3865,6 @@ void fn_8036D040(s32 arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
-#pragma global_optimizer off
 extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     void *fn_80362AA4(s32, s32, s32);
     s32 fn_80372F34(s32);
@@ -4402,11 +4401,8 @@ s32 fn_8036E2B0(void) {
     extern s32 lbl_805709F8;
     extern s32 lbl_805709FC;
     extern s32 lbl_80570A00;
-    typedef struct Slot { s32 *unk0; void *unk4; } Slot;
-    typedef struct Obj { u8 pad[8]; Slot *slot; } Obj;
-    typedef struct Ctx { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Ctx;
-    Obj *obj;
-    Ctx *ctx;
+    void *obj;
+    void *ctx;
     s32 mgr;
 
     mgr = lbl_805709A0;
@@ -4414,23 +4410,23 @@ s32 fn_8036E2B0(void) {
     if (obj == NULL) {
         return 0;
     }
-    ctx = (Ctx *)fn_80372F34(0x18);
+    ctx = (void *) fn_80372F34(0x18);
     if (ctx == NULL) {
-        obj->slot->unk4 = NULL;
-        obj->slot->unk0 = 0;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
+        M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
         return 0;
     }
-    obj->slot->unk4 = (void *) fn_8036E17C;
-    obj->slot->unk0 = (s32 *) ctx;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = (void *) fn_8036E17C;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = (s32) ctx;
     M2C_FIELD(mgr, s32 *, 0x124) = 1;
-    ctx->unk8 = M2C_FIELD(mgr, s32 *, 0x120);
+    M2C_FIELD(ctx, s32 *, 8) = M2C_FIELD(mgr, s32 *, 0x120);
     M2C_FIELD(mgr, s32 *, 0x184) = 1;
     fn_80369F88((Struct80369F88 *) M2C_FIELD(mgr, s32 *, 0x180));
-    ctx->unkC = M2C_FIELD(mgr, s32 *, 0x180);
-    ctx->unk0 = 0;
-    ctx->unk4 = 0;
-    ctx->unk10 = 0;
-    ctx->unk14 = 0;
+    M2C_FIELD(ctx, s32 *, 0xC) = M2C_FIELD(mgr, s32 *, 0x180);
+    M2C_FIELD(ctx, s32 *, 0) = 0;
+    M2C_FIELD(ctx, s32 *, 4) = 0;
+    M2C_FIELD(ctx, s32 *, 0x10) = 0;
+    M2C_FIELD(ctx, s32 *, 0x14) = 0;
     lbl_805709F8 = 1;
     lbl_805709FC = (s32) ctx;
     lbl_80570A00 = 0;
