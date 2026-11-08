@@ -156,10 +156,6 @@ static inline void *getChild38(void *obj) {
 #pragma global_optimizer off
 #pragma opt_common_subs off
 void fn_801ED598(void *arg0) {
-    u32 fn_8000EF38();
-    s32 fn_801E9438(void *, s32);
-    s32 fn_801E6198(void *);
-    f32 fn_8037F78C(void *, s32);
     extern void *lbl_8043B948[];
     extern const f32 lbl_805743A0;
     extern const f32 lbl_805743A4;
@@ -168,6 +164,7 @@ void fn_801ED598(void *arg0) {
     void *temp_b;
     void *a2;
     s32 v0, v1;
+    u32 mask;
 
     if (M2C_FIELD(arg0, s32 *, 0x34) == 0) {
         return;
@@ -181,20 +178,21 @@ void fn_801ED598(void *arg0) {
     }
     if ((M2C_FIELD(lbl_8043B948[1], s32 *, 0x4C) & 0x400000) &&
         (M2C_FIELD(lbl_8043B948[1], s32 *, 0x54) & 0x400)) {
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x48) =
-            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x48) == 0;
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x4C) =
-            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void **, 0x38), s32 *, 0x48);
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void *volatile *, 0x38), s32 *, 0x48) =
+            !M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void *volatile *, 0x38), s32 *, 0x48);
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void *volatile *, 0x38), s32 *, 0x4C) =
+            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x34), void *volatile *, 0x38), s32 *, 0x48);
     }
     temp_r4 = M2C_FIELD(arg0, void **, 0x34);
-    if ((M2C_FIELD(temp_r4, u32 *, 0x18) & 0x0EF08000) == 0x0EF08000) {
+    mask = 0x0EF08000;
+    if ((mask & M2C_FIELD(temp_r4, u32 *, 0x18)) == 0x0EF08000) {
         return;
     }
-    if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x38), s32 *, 0x48) == 0) {
+    if (M2C_FIELD(M2C_FIELD(temp_r4, void *volatile *, 0x38), s32 *, 0x48) == 0) {
         return;
     }
     objs = lbl_8043B948;
-    temp_b = M2C_FIELD(temp_r4, void **, 0x38);
+    temp_b = M2C_FIELD(temp_r4, void *volatile *, 0x38);
     M2C_FIELD(temp_b, void **, 0x28) = objs[1];
     if (M2C_FIELD(objs[1], s32 *, 0x4C) & 0x400000) {
         v0 = (s32) (lbl_805743A0 * fn_8037F78C(objs[1], 0));
