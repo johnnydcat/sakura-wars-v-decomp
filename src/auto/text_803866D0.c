@@ -687,12 +687,11 @@ static inline u64 SwapU64Words(u64 v) {
 static inline u64 SwapU64Local(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
-    u32 *pb = &b;
     u32 *pa = &a;
     a = ((u32 *)&v)[0];
     r.w[1] = __lwbrx(pa, 0);
     b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(pb, 0);
+    r.w[0] = __lwbrx(&b, 0);
     return r.q;
 }
 
@@ -13553,7 +13552,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
  p=M2C_FIELD(data,u64 **,8);
- if(p) { u64 value=*p; value=SwapU64(value); *p=value; }
+ if(p) { u64 value=*p; value=SwapU64Local(value); *p=value; }
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
