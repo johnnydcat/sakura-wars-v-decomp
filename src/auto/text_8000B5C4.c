@@ -31072,6 +31072,39 @@ void fn_8004F0B8(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+#pragma global_optimizer off
+extern "C" void fn_8004F0F8(void *arg0) {
+    u32 raw;
+    u32 flags;
+    u32 off;
+    u32 count;
+    u32 i;
+    u32 val;
+    void *p;
+    void *obj;
+
+    flags = M2C_FIELD(arg0, u32 *, 0);
+    if ((flags & 0x40000000) || !(flags & 0x10000000)) {
+        return;
+    }
+    i = 0;
+    off = 0;
+    raw = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    while (i < count) {
+        p = *(void **)((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off);
+        p = M2C_FIELD(p, void **, 4);
+        val = M2C_FIELD(p, u32 *, 0);
+        obj = M2C_FIELD(arg0, void **, 0x30);
+        ((VBase4Update *)obj)->v12( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), M2C_FIELD(arg0, f32 *, 0x34));
+        off += 4;
+        i += 1;
+    }
+}
+#pragma global_optimizer reset
+#pragma cplusplus reset
+
 #pragma global_optimizer on
 void fn_8004F1D0(void *arg0) {
 s32 fn_8038155C();
