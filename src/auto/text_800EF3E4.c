@@ -27,21 +27,15 @@ static inline void InitEntriesEF3E4(Ent800EF3E4 *dst, Vec800EF3E4 a, Vec800EF3E4
  dst[0].v=a; dst[1].v=b; dst[2].v=c;
 }
 
+static Ent800EF3E4 lbl_803F7990[3] = { 0 };
+static u8 lbl_803F79CC_pad[0x4C] = { 0 };
+static Vec800EF3E4 lbl_803F7A18 = { 0 };
+static Vec800EF3E4 lbl_803F7A24 = { 0 };
+extern const Vec800EF3E4 lbl_803C9750;
+
 void fn_800EF3E4(void) {
-    extern Obj800EF3E4 lbl_803F7990;
-    extern const Vec800EF3E4 lbl_803C9750;
-    Vec800EF3E4 *a = &lbl_803F7990.v88;
-    Vec800EF3E4 *b = &lbl_803F7990.v94;
-    const Vec800EF3E4 *c = &lbl_803C9750;
-    Ent800EF3E4 *entries=(Ent800EF3E4*)&lbl_803F7990;
-    entries[0].v.x = a->x;
-    entries[0].v.y = a->y;
-    entries[0].v.z = a->z;
-    entries[1].v.x = b->x;
-    entries[1].v.y = b->y;
-    entries[1].v.z = b->z;
-    entries[2].v.x = c->x;
-    entries[2].v.y = c->y;
-    entries[2].v.z = c->z;
+    lbl_803F7990[0].v = lbl_803F7A18;
+    lbl_803F7990[1].v = lbl_803F7A24;
+    lbl_803F7990[2].v = lbl_803C9750;
 }
 
