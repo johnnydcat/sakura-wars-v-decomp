@@ -356,10 +356,9 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
- slot=slots;
  for(i=0;i<40;i++) {
+  slot=slots+i*0x64;
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
-  slot+=0x64;
  }
  return 0;
 }
