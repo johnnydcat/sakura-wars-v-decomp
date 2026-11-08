@@ -12323,6 +12323,7 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
 
 #pragma push
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_802F784C(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041ED20[];
     void *fn_802F88B0();
@@ -15957,7 +15958,7 @@ void fn_8030083C(u32 handle, u8 *arg1) {
     void fn_802D8D90(void *, s16, s32);
     extern u8 lbl_804DCBA0[], lbl_8041FC90[], lbl_8041FCBC[];
     ConnEntry *conn = fn_80301CC4(handle);
-    u8 x;
+    u32 x;
 
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) {
@@ -15979,7 +15980,8 @@ void fn_8030083C(u32 handle, u8 *arg1) {
             fn_802D87A0((void *) 0xA0003, lbl_8041FCBC, handle);
         }
         x = M2C_FIELD(conn, u8 *, 1) | 2;
-        if ((M2C_FIELD(conn, u8 *, 1) = x) & 4) {
+        M2C_FIELD(conn, u8 *, 1) = x;
+        if (x & 4) {
             M2C_FIELD(conn, u8 *, 0) = 3;
             if (M2C_FIELD(conn, u8 *, 1) & 1) {
                 fn_802FF3EC(conn);
