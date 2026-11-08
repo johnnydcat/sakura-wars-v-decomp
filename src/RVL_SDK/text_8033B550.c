@@ -12560,7 +12560,6 @@ s32 fn_803540A0(void *arg0) {
 }
 #pragma push
 #pragma dont_inline on
-#pragma opt_propagation off
 s32 fn_80354340(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -12570,7 +12569,7 @@ s32 fn_80354340(s32 arg0) {
     s32 enabled, previous, effective;
     s32 state;
     void *thread=(void*)arg0;
-    void *next, *prev, *queue, *owner, *mutex, *head, *tail, *empty;
+    void *next, *prev, *queue, *owner, *mutex, *head, *tail;
     enabled=OSDisableInterrupts();
     previous=M2C_FIELD(thread,s32*,0x2CC);
     M2C_FIELD(thread,s32*,0x2CC)=previous+1;
@@ -12595,10 +12594,10 @@ s32 fn_80354340(s32 arg0) {
             tail=M2C_FIELD(queue,void**,4);
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
-            empty=0;
-            M2C_FIELD(thread,void**,0x2E4)=tail;
+            next=thread;
+            M2C_FIELD(next,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,void**,0x2E0)=empty;
+            M2C_FIELD(next,void**,0x2E0)=0;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -14449,6 +14448,7 @@ s32 fn_80357C40(void *input, u8 *arg1) {
  return item->dataLength!=0;
 }
 
+#pragma push
 #pragma opt_propagation off
 void fn_80357DC0(u32 arg0) {
  void *memmove(void*,const void*,u32);
@@ -14465,6 +14465,7 @@ void fn_80357DC0(u32 arg0) {
  u16 *first;
  u16 *last;
  u16 *p;
+ u16 v;
  u32 i;
  if(arg0<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0) {
  ids=(u16*)(base+ItemIDOffsetTblOffset_80570818);
@@ -14483,8 +14484,9 @@ void fn_80357DC0(u32 arg0) {
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
  for(i=0;i<lbl_80570814;i++) {
- if(ids[-i]>=offset) {
- if(ids[-i]>offset) ids[-i]-=2; else ids[-i]=0;
+ v=ids[-i];
+ if(v>=offset) {
+ if(v>offset) ids[-i]=v-2; else ids[-i]=0;
  }
  }
  ItemRestSize_8057080C+=size;
@@ -14494,7 +14496,7 @@ void fn_80357DC0(u32 arg0) {
  }
  }
 }
-#pragma opt_propagation reset
+#pragma pop
 #pragma global_optimizer off
 s32 fn_80357F60(u32 arg0, s32 arg1, void *arg2, s32 arg3) {
     M2C_UNK memcpy(void *, void *, s32);
@@ -15493,8 +15495,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     }
     if (now < delay) {
         OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay - now, fn_80359D50);
-    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)
-               ) {
+    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback) != 0) {
         OSRestoreInterrupts(enabled);
         return 1;
     }
