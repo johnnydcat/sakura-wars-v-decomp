@@ -3,8 +3,7 @@
 #include "common.h"
 
 static inline s32 SwapTag(s32 tag) {
-    s32 v = tag;
-    return __lwbrx(&v, 0);
+    return __lwbrx(&tag, 0);
 }
 
 void fn_80157B44(void) {
