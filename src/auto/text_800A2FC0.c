@@ -698,7 +698,10 @@ struct DelObj10 {
     u8 pad[0x10];
     virtual ~DelObj10();
 };
+#pragma push
+#pragma always_inline on
 extern "C" static inline void DeleteObj10_800AC0A4(void *p) { delete (DelObj10 *)p; }
+#pragma pop
 struct VObj4_800EEAD8 {
     u8 pad[4];
     virtual void v00();
