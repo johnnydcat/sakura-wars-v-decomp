@@ -12872,6 +12872,15 @@ void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
     arg0[3] = w;
 }
 
+typedef union { f64 d; u32 words[2]; } IntFloatA0F2C;
+extern const f64 lbl_80575C08;
+static inline f32 SignedIntToFloatA0F2C(s32 value) {
+    IntFloatA0F2C bits;
+    bits.words[0] = 0x43300000;
+    bits.words[1] = (u32)value ^ 0x80000000;
+    return (f32)(bits.d - lbl_80575C08);
+}
+
 void fn_803A0F2C(void *arg0, void *arg1, void *arg2, f32 farg0) {
     extern const f32 lbl_80575BF8;
     f32 temp_f8;
