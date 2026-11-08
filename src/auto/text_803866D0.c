@@ -687,7 +687,7 @@ static inline u64 SwapU64Words(u64 v) {
 
 static inline u64 SwapU64Local(u64 v) {
     union { u64 q; u32 w[2]; } r;
-    u32 b, a;
+    u32 a, b;
     u32 *pb = &b;
     u32 *pa = &a;
     a = ((u32 *)&v)[0];
