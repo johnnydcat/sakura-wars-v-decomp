@@ -15374,6 +15374,8 @@ void fn_800273A8(void) {
 }
 
 #pragma opt_propagation off
+#pragma push
+#pragma cplusplus off
 void fn_800273AC(void *arg0) {
 M2C_UNK fn_803623F8(s32,s32,s32);
 M2C_UNK fn_80362950(void *);
