@@ -11454,8 +11454,8 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022FCC0(M2C_FIELD(arg0, void **, 0x28), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
-        M2C_FIELD(arg0, volatile u8 *, 2) = 1;
-        M2C_FIELD(e, s32 *, 0x50) = 1;
+        CriSetReady(arg0, 1);
+        CriSetEntryActive(e);
     }
 }
 #pragma cplusplus reset
@@ -24034,8 +24034,8 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     u8 *buf;
     u8 *self;
     s32 n;
-    s32 found;
     s32 ret;
+    s32 found;
     s32 size;
 
     self = (u8 *) arg0;
@@ -31267,7 +31267,11 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     arg0 = (u32)arg1[1] != 0;
     fn_80272DCC(&sp8);
     M2C_FIELD(entry, s32 *, 0x13BC) = arg0;
-    SetCfg_80270088(dst, (Cfg24_80270088 *)arg1);
+    dst->cfg = *(Cfg24_80270088 *)arg1;
+    dst->w[0] = 0;
+    dst->w[1] = 0;
+    dst->w[2] = 0;
+    dst->w[3] = 0;
     fn_80272DD0(&sp8);
     fn_8027D944(dst + 1);
     return 0;
@@ -34493,21 +34497,23 @@ s32 rate=lbl_803D1EE0[index];
 s32 fps=fpsTab[index];
 s32 doubled;
 s32 ticks;
+s32 half;
 s32 frames;
 s32 raw;
 s32 hours,minutes,seconds,frame,blocks,remain;
 const s32 *table;
 doubled=rate*2;
 ticks=(s32)fn_80286634(time,doubled,90000000);
-raw=(ticks>>1)-offset;
+half=ticks>>1;
+raw=half-offset;
 M2C_FIELD(out,s16*,0x1e)=ticks&1;
 if(raw>0) frames=raw; else frames=0;
 M2C_FIELD(out,s32*,0)=index;
 M2C_FIELD(out,s32*,4)=drop;
 if(drop) {
 if(rate==29970) goto rate30;
-if(rate==59940) goto rate60;
-goto normal;
+if(rate!=59940) goto normal;
+goto rate60;
 rate30: table=(s32*)(lbl_803D1C28+0x60); goto convert;
 rate60: table=(s32*)(lbl_803D1C28+0x80);
 convert:
@@ -39273,11 +39279,12 @@ s32 fn_80280398(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma fp_precision single
+#pragma fp_relaxed on
 void fn_80280434(s32 arg0, s32 *arg1, s32 *arg2) {
     extern const s32 lbl_803D1EE0[];
     extern u8 lbl_80477270[804];
-    union { f64 d; u32 w[2]; } a, b;
+    union { f64 d; u32 w[2]; } b, a;
     const f64 *bias = (const f64 *)(lbl_803D1EE0 + 0x26);
     const f32 *constants = (const f32 *)lbl_803D1EE0;
     f32 temp_f2;
