@@ -10090,8 +10090,6 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
  fn_8034DED0(-1,arg1,a,b,0,count+1,args);
 }
 
-#pragma push
-#pragma opt_lifetimes off
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
  u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row; s32 currentX; u32 col; s32 shade; u32 *rowData;
@@ -10116,7 +10114,6 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  x+=advance;dst+=advance*2;
  }
 }
-#pragma pop
 
 #pragma pop
 void fn_8034EB40(s16 arg0, s16 arg1) {
