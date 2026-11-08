@@ -1,5 +1,8 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+u8 lbl_804F7600[4608];
+u8 lbl_804F8800[4608];
+u8 lbl_804F9A00[3456];
 #pragma push
 #pragma always_inline on
 static inline s32 EffectivePriorityA0(void *thread) {
