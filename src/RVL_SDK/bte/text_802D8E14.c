@@ -973,6 +973,7 @@ void fn_802D9B34(void *arg0) {
  u8 *p;
  s32 value;
  u8 status;
+ u16 event;
  value=M2C_FIELD(arg0,s32*,0x14); M2C_FIELD(lbl_804D8AF8,s32*,0)=value;
  value=M2C_FIELD(arg0,s32*,0x10); M2C_FIELD(lbl_804D8AF8,s32*,8)=value; M2C_FIELD(lbl_804D8AF8,s32*,12)=value;
  lbl_804D8AF8[0x70]=0; M2C_FIELD(lbl_804D8AF8,s32*,0x10)=0; lbl_804D8AF8[0x20]=0;
@@ -983,10 +984,9 @@ void fn_802D9B34(void *arg0) {
  if(((u8 (*)(void*,s32))fn_802E347C)(lbl_804D8AF8+0x1a,(s32)fn_802DAA20)!=1) {
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=(u8*)fn_802D5A20(0x110);
-   if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);status=0;p[14]=status;M2C_FIELD(p,u16*,0)=0x204;fn_802D92C0((s32)p);}
-  }
+ if(p){fn_802D8E14(p+8,lbl_804D8AF8+0x1a);status=0;event=0x204;p[14]=status;M2C_FIELD(p,u16*,0)=event;fn_802D92C0((s32)p);}
+   }
  }
-
 #pragma pop
 #pragma push
 #pragma dont_inline on
@@ -5951,8 +5951,8 @@ void fn_802E5B9C(u32 arg0, s16 arg1) {
     u16 i;
     u8 *p;
 
-    M2C_FIELD(base, u16 *, 0x18F6) = arg1;
-    v = M2C_FIELD(base, u16 *, 0x185C);
+    M2C_FIELD(base, volatile u16 *, 0x18F6) = arg1;
+    v = M2C_FIELD(base, volatile u16 *, 0x185C);
     switch (v) {
     case 2: case 3: case 4: case 5: case 6:
         n++;
@@ -11985,8 +11985,7 @@ void fn_802F66A4(void *arg0,s32 arg1,u32 arg2) {
  }
 }
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma optimization_level 3
 void *fn_802F6748(void *arg0) {
 u8 *next;
 u8 *base=lbl_804DBFA0;
@@ -12017,7 +12016,7 @@ p[0x34]=0; M2C_FIELD(p,u32 *,4)=0; p[0x37]=1;
 M2C_FIELD(p,void **,0x28)=p;
 return p;
 }
-#pragma pop
+#pragma optimization_level reset
 
 #pragma push
 #pragma global_optimizer on
