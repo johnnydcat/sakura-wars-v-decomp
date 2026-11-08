@@ -138,7 +138,7 @@ u32 left,remaining,next; u8 *dst;
 if(length==capacity) return length;
 next=length+1;
 buf[length]='/';
-left=capacity-next; dst=buf+next; remaining=left;
+dst=buf+next; left=capacity-next; remaining=left;
 while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; }
 return next+(left-remaining);
 }
@@ -1844,9 +1844,9 @@ if(!lbl_805702B8){
 *(volatile u16*)0xCC002074=M2C_FIELD(p,u16*,36);
 }
 *(volatile u16*)0xCC002000=M2C_FIELD(p,u8*,0);
-*(volatile u16*)0xCC00200E=M2C_FIELD(p,u16*,4)+M2C_FIELD(p,u16*,2)*2-2;
+*(volatile u16*)0xCC00200E=M2C_FIELD(p,u16*,2)*2+M2C_FIELD(p,u16*,4)-2;
 *(volatile u16*)0xCC00200C=M2C_FIELD(p,u16*,8)+2;
-*(volatile u16*)0xCC002012=M2C_FIELD(p,u16*,6)+M2C_FIELD(p,u16*,2)*2-2;
+*(volatile u16*)0xCC002012=M2C_FIELD(p,u16*,2)*2+M2C_FIELD(p,u16*,6)-2;
 *(volatile u16*)0xCC002010=M2C_FIELD(p,u16*,10)+2;
 *(volatile u16*)0xcc002016=M2C_FIELD(p,u8*,12)|(M2C_FIELD(p,u16*,16)<<5);
 *(volatile u16*)0xcc002014=M2C_FIELD(p,u8*,14)|(M2C_FIELD(p,u16*,20)<<5);
@@ -3844,7 +3844,7 @@ void fn_802BFC60(s32 arg0, void *arg1) {
     s64 now;
     s64 delay;
     u8 *q;
-    u8 *body;
+    s32 body;
 
     p = lbl_804A6CD0[arg0];
     type = M2C_FIELD(arg1, u32 *, 0) & 0xFF;
@@ -3894,15 +3894,15 @@ void fn_802BFC60(s32 arg0, void *arg1) {
     fn_802CC980((s32) lbl_80417558, (s8) handle, type);
     q = fn_802D5A20((u8) (len + 0x12));
     M2C_FIELD(q, u16 *, 2) = (u8) (len + 1);
-    body = q + 0x13;
+    body = (s32)(q + 0x13);
     --body;
     M2C_FIELD(q, u16 *, 4) = 0xA;
-    *body = type;
-    memcpy(body + 1, data, len);
+    *(u8 *)body = type;
+    memcpy((void *)(body + 1), data, len);
     if (masked != 0) {
-        body[1] = body[1] | 1;
+        ((u8 *)body)[1] = ((u8 *)body)[1] | 1;
     } else {
-        body[1] = body[1] & ~1;
+        ((u8 *)body)[1] = ((u8 *)body)[1] & ~1;
     }
     fn_802DE1E8(handle, q);
 }
@@ -10081,12 +10081,12 @@ void fn_802D3830(void) {
         *(volatile u32 *)0xCD006C00 &= ~1;
         e = ((s64) (u32) lbl_80570400 << 32) | (u32) lbl_80570404;
         a = ((s64) (u32) lbl_805703E0 << 32) | (u32) lbl_805703E4;
-        if (e - a > delta) {
+        if (delta < e - a) {
             c = ((s64) (u32) lbl_805703F0 << 32) | (u32) lbl_805703F4;
             offset = c;
             retry = 1;
-        } else if (e + a <= delta &&
-                   (((s64) (u32) lbl_805703F8 << 32) | (u32) lbl_805703FC) - a > delta) {
+        } else if (delta >= e + a &&
+                   delta < (((s64) (u32) lbl_805703F8 << 32) | (u32) lbl_805703FC) - a) {
             b = ((s64) (u32) lbl_805703E8 << 32) | (u32) lbl_805703EC;
             offset = b;
             retry = 1;
