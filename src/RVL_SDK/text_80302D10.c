@@ -4052,7 +4052,7 @@ void fn_803095D0(u32 arg0) {
             if ((u32) -1 == count * 0x80) {
                 if (lbl_8057053C == 0) {
                     buf = work->bufs[0].pad_00;
-                    M2C_FIELD(buf, u32 *, 0x18) = count % 7;
+                    work->bufs[0].index = count % 7;
                 }
                 DCFlushRange(work->bufs[0].pad_00, 0x80);
                 if (fn_80347320((u8 *) work, work->bufs[0].pad_00, 0x80, fn_80309470, work->block) != 0) {
@@ -7860,11 +7860,9 @@ extern u32 lbl_805705EC;
 extern s32 lbl_805705F4;
 u8 localContext[0x2C8];
 void *gx;
-u32 status;
 u32 value;
 gx=__GXData;
-status=*(u16 *)__cpReg;
-M2C_FIELD(gx,u32 *,0xC)=status;
+M2C_FIELD(gx,u32 *,0xC)=M2C_FIELD(__cpReg,u16 *,0);
 if(((M2C_FIELD(gx,u32 *,8)>>3)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>1)&1)) {
 fn_803540A0(lbl_805705FC);
 lbl_805705F8=0;
@@ -9183,11 +9181,10 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
 #pragma pop
 #pragma push
 #pragma dont_inline off
-#pragma scheduling 750
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
-void *gx=__GXData;
+register void *gx=__GXData;
 if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
@@ -10289,11 +10286,9 @@ void fn_803155E0(u32 arg0, u32 arg1) {
 void fn_80315670(void){
 extern void *__GXData;
 void fn_803155E0(u32,u32);
-u8 *orders;
-u8 *p;
-void *gx;
 u32 indcount,i,count,map,coord;
 void *data;
+void *gx;
 gx=__GXData;
 if(M2C_FIELD(gx,u32*,0x5E4)!=255){
 u32 gen=M2C_FIELD(gx,u32*,0x254);
@@ -10306,17 +10301,13 @@ case 2:map=(M2C_FIELD(gx,u32*,0x170)>>12)&7;coord=(M2C_FIELD(gx,u32*,0x170)>>15)
 case 3:map=(M2C_FIELD(gx,u32*,0x170)>>18)&7;coord=(M2C_FIELD(gx,u32*,0x170)>>21)&7;break;}
 if(!(M2C_FIELD(gx,u32*,0x5E4)&(1<<coord)))fn_803155E0(map,coord);
 }
-{
 data=__GXData;
-p=data;
-orders=(u8*)data+0x150;
-for(i=0;i<count;i++,p+=4){
+for(i=0;i<count;i++){
 u32 offset=__rlwinm(i,1,0,29);
-map=M2C_FIELD(p,u32*,0x5A4)&~0x100;
-if(i&1)coord=(M2C_FIELD(orders,u32*,offset)>>15)&7;
-else coord=(M2C_FIELD(orders,u32*,offset)>>3)&7;
+map=((u32*)data)[0x5A4/4+i]&~0x100;
+if(i&1)coord=(M2C_FIELD((u8*)data+0x150,u32*,offset)>>15)&7;
+else coord=(M2C_FIELD((u8*)data+0x150,u32*,offset)>>3)&7;
 if(map!=255 && !(M2C_FIELD(gx,u32*,0x5E4)&(1<<coord)) && (M2C_FIELD(data,u32*,0x5E8)&(1<<i)))fn_803155E0(map,coord);
-}
 }
 }
 }
@@ -10405,10 +10396,10 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
 #pragma global_optimizer reset
 #pragma push
 #pragma opt_propagation off
-void fn_80315BA0(s32 arg0, const f32 (*arg1)[3], s8 arg2) {
+void fn_80315BA0(s32 arg0, const f32 *arg1, s8 arg2) {
     extern void *__GXData;
     extern const f32 lbl_80575458;
-    s32 m0,m1,m2,m3,m4,m5;
+    s32 mtx[6];
     u32 reg;
     u32 id;
 
@@ -10433,32 +10424,32 @@ void fn_80315BA0(s32 arg0, const f32 (*arg1)[3], s8 arg2) {
         break;
     }
 
-    m0 = (s32) (lbl_80575458 * arg1[0][0]) & 0x7FF;
-    m1 = (s32) (lbl_80575458 * arg1[1][0]) & 0x7FF;
+    mtx[0] = (s32) (lbl_80575458 * arg1[0]) & 0x7FF;
+    mtx[1] = (s32) (lbl_80575458 * arg1[3]) & 0x7FF;
     arg2 += 0x11;
     reg = 0;
-    reg = __rlwimi(reg, m0, 0, 21, 31);
-    reg = __rlwimi(reg, m1, 11, 10, 20);
+    reg = __rlwimi(reg, mtx[0], 0, 21, 31);
+    reg = __rlwimi(reg, mtx[1], 11, 10, 20);
     reg = __rlwimi(reg, arg2 & 3, 22, 8, 9);
     reg = __rlwimi(reg, id * 3 + 6, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
 
-    m2 = (s32) (lbl_80575458 * arg1[0][1]) & 0x7FF;
-    m3 = (s32) (lbl_80575458 * arg1[1][1]) & 0x7FF;
+    mtx[2] = (s32) (lbl_80575458 * arg1[1]) & 0x7FF;
+    mtx[3] = (s32) (lbl_80575458 * arg1[4]) & 0x7FF;
     reg = 0;
-    reg = __rlwimi(reg, m2, 0, 21, 31);
-    reg = __rlwimi(reg, m3, 11, 10, 20);
+    reg = __rlwimi(reg, mtx[2], 0, 21, 31);
+    reg = __rlwimi(reg, mtx[3], 11, 10, 20);
     reg = __rlwimi(reg, (arg2 >> 2) & 3, 22, 8, 9);
     reg = __rlwimi(reg, id * 3 + 7, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
 
-    m4 = (s32) (lbl_80575458 * arg1[0][2]) & 0x7FF;
-    m5 = (s32) (lbl_80575458 * arg1[1][2]) & 0x7FF;
+    mtx[4] = (s32) (lbl_80575458 * arg1[2]) & 0x7FF;
+    mtx[5] = (s32) (lbl_80575458 * arg1[5]) & 0x7FF;
     reg = 0;
-    reg = __rlwimi(reg, m4, 0, 21, 31);
-    reg = __rlwimi(reg, m5, 11, 10, 20);
+    reg = __rlwimi(reg, mtx[4], 0, 21, 31);
+    reg = __rlwimi(reg, mtx[5], 11, 10, 20);
     reg = __rlwimi(reg, (arg2 >> 4) & 3, 22, 8, 9);
     reg = __rlwimi(reg, id * 3 + 8, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
