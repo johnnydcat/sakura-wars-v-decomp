@@ -96,10 +96,6 @@ static inline void *ResChunk85888(void *res, u32 index) {
     return M2C_FIELD(res, void ***, 0x5C)[index];
 }
 extern void *lbl_8056FFBC;
-static inline u32 GroupEntry85888(u32 id) {
-    extern s32 lbl_8056FF68;
-    return ((u32 *) lbl_8056FF68)[id + 0xB0];
-}
 static inline void *StageEntry85888(s32 index) {
     void *stage = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     if (stage != NULL) return M2C_FIELD(stage, u8 **, 0x20) + index * 0x17C;
