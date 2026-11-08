@@ -154,12 +154,12 @@ static inline void ClearGroupList(GroupList *arg0) {
  if(arg0->handle!=0) {
  link=&arg0->head;
  while(arg0->count!=0) {
- group=link->next;
- if(group!=NULL) {
- node=&group->head;
- while(node!=group->head.prev) {
- node=node->next;
- if(node!=NULL && node->func!=NULL) node->func(node->arg0,node->arg1,node->arg2);
+   group=link->next;
+  if(group!=0) {
+  node=&group->head;
+  while(node!=group->head.prev) {
+  node=node->next;
+  if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
  }
  if(&group->count!=NULL)fn_802B1800(&group->count,0);
  }
@@ -1764,8 +1764,8 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
     u8 *node;
     u8 *best;
     s32 bestPriority;
-    s32 priority;
     s32 value;
+    s32 priority;
 
     if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
         return 0;
