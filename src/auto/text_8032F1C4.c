@@ -205,6 +205,20 @@ typedef struct {
     s32 unk54, unk58, unk5C;
 } Obj80333770;
 
+typedef struct {
+    s32 v[16];
+} Head80333140;
+
+typedef struct {
+    Head80333140 head;
+    u16 unk40;
+    u8 unk42, unk43;
+    f32 unk44;
+    s32 unk48;
+    f32 unk4C, unk50;
+    s32 unk54, unk58, unk5C;
+} Obj80333140;
+
 typedef struct { s32 v[2]; } Pair80333CA0;
 
 typedef struct Ctx3BF0 {
@@ -1449,8 +1463,8 @@ static inline void GetGlyphInl_unused(void *font, s32 out, u16 code) {
 
 void fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     u8 *widths;
-    void *font;
-    u8 *sheet;
+    void *font = M2C_FIELD(arg0, void **, 0x14);
+    u8 *sheet = M2C_FIELD(font, u8 **, 8);
     u32 cellsPerSheet;
     u32 sheetNo;
     u32 px;
@@ -1460,8 +1474,6 @@ void fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     u32 cols;
     u32 rem;
 
-    font = M2C_FIELD(arg0, void **, 0x14);
-    sheet = M2C_FIELD(font, u8 **, 8);
     cols = M2C_FIELD(sheet, u16 *, 0xC);
     cellsPerSheet = cols * M2C_FIELD(sheet, u16 *, 0xE);
     sheetNo = arg2 / cellsPerSheet;
@@ -2334,7 +2346,7 @@ f32 fn_80333140(const void *arg0, s32 arg1, s32 arg2) {
     return f[2] - f[0];
 }
 #pragma use_lmw_stmw on
-f32 fn_80333280(void *arg0, char *arg1) {
+f32 fn_80333280(const void *arg0, char *arg1) {
     M2C_UNK fn_80334540();
     M2C_UNK fn_8032F9B0();
     extern const f32 lbl_803D8520[4];
@@ -2728,6 +2740,9 @@ M2C_UNK strlen();
 M2C_UNK fn_80334540();
 s32 obj[24];
 s32 len;
+u8 v43;
+u8 v42;
+u16 v40;
 s32 v5C;
 s32 v58;
 s32 v54;
@@ -2735,9 +2750,6 @@ f32 v50;
 f32 v4C;
 s32 v48;
 f32 v44;
-u8 v43;
-u8 v42;
-u16 v40;
 s32 v15;
 s32 v14;
 s32 v13;
