@@ -13842,7 +13842,7 @@ static inline void PlayRecordUpdate(u32 *rec) {
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma auto_inline off
 #pragma opt_unroll_loops off
 #pragma global_optimizer off
 void __OSStopPlayRecord(void) {
