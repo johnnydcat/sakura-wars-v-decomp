@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+const f64 lbl_80575C08 = 4503599627370496.0;
 M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
 typedef struct { s32 x, y, z; } Values803A902C;
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
@@ -16663,10 +16664,8 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
-#pragma push
-#pragma opt_propagation on
-#pragma opt_common_subs on
-s32 fn_803A902C(s32 arg0, s32 arg1) {
+#pragma cplusplus on
+extern "C" s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
         s32 unkC;
@@ -16706,7 +16705,7 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma pop
+#pragma cplusplus reset
 
 #pragma push
 #pragma global_optimizer off
