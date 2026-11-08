@@ -806,13 +806,13 @@ s32 fn_8014E750(void *);
 extern void *lbl_8056FFBC;
 extern const char lbl_803BFDF0[];
 extern const f32 lbl_80572F30,lbl_80572F38,lbl_80572F3C,lbl_80572F40;
-s32 flag;
 s32 temp;
+s32 flag;
 switch (arg1) {
 case 0x16:
 if (M2C_FIELD(arg0, s32 *, 0x4C) != 1) {
 flag = 0;
-temp = M2C_FIELD(arg0, u32 *, 0x4C);
+temp = M2C_FIELD(arg0, volatile u32 *, 0x4C);
 if (temp >= 1 && temp <= 15) flag = 1;
 if (flag) {
 M2C_FIELD(arg0, u32 *, 4) |= 8;
@@ -822,7 +822,7 @@ fn_8014DAE0(arg0);
 break;
 case 0x19:
 if (M2C_FIELD(arg0, u32 *, 4) & 8) {
-M2C_FIELD(arg0, u32 *, 4) ^= 8u;
+M2C_FIELD(arg0, volatile u32 *, 4) &= ~8u;
 M2C_FIELD(arg0, s32 *, 0x1E8) = -1;
 M2C_FIELD(arg0, s32 *, 0x4C) = 2;
 M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F30;
@@ -3600,6 +3600,7 @@ for(i=0,offset=0;i<count;p++,offset+=4,i++) {
 }
 #pragma opt_loop_invariants reset
 #pragma global_optimizer reset
+#pragma opt_lifetimes off
 void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     f32 fn_803819B8(s32, s32);
     extern char lbl_803BFFA0[];
@@ -3621,6 +3622,7 @@ void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
         div /= 10;
     }
 }
+#pragma opt_lifetimes reset
 void fn_80151C38(void *arg0) {
     s32 off;
     s32 i;
@@ -4191,22 +4193,23 @@ case 4: ((SoundIface*)((u8*)arg0+0x34))->play(109); break;
 }
 #pragma optimization_level 4
 extern "C" void fn_80153488(void *arg0, s32 arg1) {
+    SoundIface *s;
     switch (arg1) {
     case 0:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
-        return;
+        (s = (SoundIface *) ((u8 *) arg0 + 0x34))->play(0x66);
+        break;
     case 1:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
-        return;
+        (s = (SoundIface *) ((u8 *) arg0 + 0x34))->play(0x68);
+        break;
     case 2:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
-        return;
+        (s = (SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6A);
+        break;
     case 3:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
-        return;
+        (s = (SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6C);
+        break;
     case 4:
-        ((SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
-        return;
+        (s = (SoundIface *) ((u8 *) arg0 + 0x34))->play(0x6E);
+        break;
     }
 }
 #pragma optimization_level reset
