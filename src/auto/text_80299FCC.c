@@ -2365,15 +2365,15 @@ else if(cmd<=65535){s32 op=cmd&255;s16 *p=0;
 if((cmd&0xF0)==0x80 || (cmd&0xF0)==0x90){p=SeqCommandRegister(snd,obj,a);if(p==0)return;}
 switch(op){
 case 0x80:*p=value;break;
-case 0x81:*p+=value;break;
-case 0x82:*p-=value;break;
-case 0x83:*p*=value;break;
+case 0x81:*p=*p+value;break;
+case 0x82:*p=*p-value;break;
+case 0x83:*p=*p*value;break;
 case 0x84:if(value)*p/=value;break;
 case 0x85:if(value>=0)*p<<=value;else *p>>=-value;break;
 case 0x86:{s32 n;s32 neg=0;if(value<0){neg=1;value=(s16)-value;}n=fn_802AFB40();n*=value+1;n>>=16;if(neg)n=-n;*p=n;break;}
-case 0x87:*p&=value;break;
-case 0x88:*p|=value;break;
-case 0x89:*p^=value;break;
+case 0x87:*p=*p&value;break;
+case 0x88:*p=*p|value;break;
+case 0x89:*p=*p^value;break;
 case 0x8A:*p=~(u16)value;break;
 case 0x8B:if(value)*p%=value;break;
 case 0x90:M2C_FIELD(seq,bool*,8)=*p==value;break;
