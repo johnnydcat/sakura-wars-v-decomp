@@ -9978,7 +9978,7 @@ u32 i;
 void *p;
 u32 flags=M2C_FIELD(arg0,u32*,0);
 if (!(flags&0x10000000) && !(flags&0x80000000) && !(flags&0x08000000) && arg1) {
-M2C_FIELD(arg0,u16*,0)|=0x1000;
+M2C_FIELD(arg0,u32*,0)|=0x10000000;
 fn_8001EA6C((void*)arg1,arg2);
 M2C_FIELD(arg0,void**,0x70)=(void*)arg1;
 M2C_FIELD(arg0,s32*,8)=arg2;
@@ -15345,7 +15345,7 @@ extern "C" void fn_800271A4(void *arg0,s32 arg1,f32 dt) {
  void *owner; void *data;
  if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
  owner=M2C_FIELD(M2C_FIELD(arg0,void**,0x24),void**,0x40);
- if(owner!=0) {
+ if(owner==0) { return; } else {
  data=M2C_FIELD(arg0,void**,0x2C);
  if(SwapU32_80048E44(M2C_FIELD(data,u32*,0))) {
  f32 current=M2C_FIELD(owner,f32*,0x4C);
