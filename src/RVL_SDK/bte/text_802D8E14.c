@@ -16891,8 +16891,8 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
 {
   extern u8 lbl_804D8ED8[];
   void *fn_802E0ED0(void *);
-  u8 fn_802E8B20(void *);
-  u8 fn_802EB944(s32, s8);
+      u8 fn_802E8B20(void *);
+  u8 fn_802EB944(s32, BteArg944);
   void fn_802D87C0(void *, const void *, u32, u32);
   void *memcpy(void *, const void *, unsigned long);
   u8 *p;
