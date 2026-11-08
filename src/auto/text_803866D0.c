@@ -6710,6 +6710,7 @@ void fn_803940E4(void) {
         M2C_FIELD(base, s32 *, 0x94) += 1;
     }
 }
+#pragma global_optimizer reset
 
 #pragma global_optimizer off
 void fn_803941C8(void) {
