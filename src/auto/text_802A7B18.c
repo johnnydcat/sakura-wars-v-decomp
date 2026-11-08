@@ -4,6 +4,7 @@
 struct SoundCommandB730 { virtual s32 slot0(); virtual s32 slot1(); virtual s32 slot2(); };
 #pragma cplusplus reset
 typedef struct StreamPair92E0 { u32 a,b; } StreamPair92E0;
+static inline void InitAdpcmStateAAA00(u16 *s,u16 ps) { s[0]=ps; s[1]=0; s[2]=0; }
 static inline u8 *StreamChannelAAA00(void *arg0,u8 *entry,s32 j) { s32 index; if(j>=2) return 0; index=entry[0x10+j]; if(index>=16) return 0; return (u8 *)arg0+index*0x34+0x818; }
 
 typedef struct StreamChannel92E0 { u8 *data; s32 w4,w8,wC,w10,w14,w18,w1C,w20; u16 s24,s26,s28,s2A,s2C,s2E,s30; } StreamChannel92E0;
@@ -1119,12 +1120,12 @@ return 1;
 }
 #pragma pop
 extern "C" void fn_802A9640(void *arg0) {
+    u8 *v;
     u8 *p;
     s32 i;
+    s32 enabled;
     s32 mgr;
     void *obj;
-    u8 *v;
-    s32 enabled;
 
     fn_803519D0(fn_802A7B20() + 0x354);
     p = (u8 *) arg0;
@@ -1658,7 +1659,6 @@ void fn_802AAA00(void *arg0) {
     s32 i;
     void *obj;
     s32 j;
-    u32 p;
     s32 count;
     M2C_FIELD(arg0,s32 *,0x13C)++;
     if(M2C_FIELD(arg0,s32 *,0x13C)>M2C_FIELD(arg0,s32 *,0x144) && M2C_FIELD(arg0,u8 *,0xC4)) {
@@ -1682,9 +1682,7 @@ void fn_802AAA00(void *arg0) {
                     if(obj && fn_802AD590(obj)==3) {
                         level=OSDisableInterrupts();
                         for(j=0;j<M2C_FIELD(entry,s32 *,0xC);j++) {
-                            if(j>=2) p=0;
-                            else { s32 index=entry[0x10+j]; if(index>=16) p=0; else p=(u32)arg0+index*0x34+0x818; }
-                            state[0]=M2C_FIELD(p,u16 *,0x32);
+                            state[0]=M2C_FIELD(StreamChannelAAA00(arg0,entry,j),u16 *,0x32);
                             state[1]=0; state[2]=0;
                             fn_802ADA60(obj,j,state);
                         }
