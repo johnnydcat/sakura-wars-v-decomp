@@ -400,9 +400,16 @@ s32 fn_801D7628(void *arg0, s32 arg1, void *arg2) {
 
 #pragma global_optimizer off
 void fn_801D76C8(void *arg0) {
-extern s32 lbl_803C5058[][7];
+extern M2C_UNK lbl_803C5058[];
 extern f32 lbl_80573BF8;
-ConfigInit_801D76C8((Config801D76C8*)((u8*)arg0+0x48), 7, lbl_803C5058[0], lbl_803C5058[1], 0xC0222D34, lbl_803C5058[2], lbl_80573BF8);
+f32 scale=lbl_80573BF8;
+Config801D76C8 *config=(Config801D76C8*)((u8*)arg0+0x48);
+config->count=7;
+config->first=&lbl_803C5058[0];
+config->second=&lbl_803C5058[7];
+config->color=0xC0222D34;
+config->third=&lbl_803C5058[14];
+config->scale=scale;
 }
 #pragma global_optimizer reset
 #pragma push
@@ -803,10 +810,26 @@ void fn_801D8350(void *arg0) {
 }
 
 void fn_801D8390(void *arg0) {
-    s32 sp;
+    s32 fn_80095D1C(s32);
+    void fn_800943B0(s32, s32, void *);
+    s32 fn_80096D40(s32, s32, void *);
+    M2C_UNK fn_8009429C(void *, s32 *);
+    s32 i;
+    s32 off;
+    s32 a, b, c;
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
     case -1:
         M2C_FIELD(arg0, s32 *, 0x58) = -1;
+        a = 1;
+        fn_800943B0(fn_80095D1C(0x1000), 0x10001002, &a);
+        b = 0;
+        fn_8009429C(arg0, &b);
+        break;
+    case 0:
+        for (i = 0, off = 0; i < 19; i++, off += 4) {
+            c = 3;
+            fn_80096D40(M2C_FIELD((u8 *)M2C_FIELD(M2C_FIELD(arg0, void **, 0x94), void **, 0x38) + off, s32 *, 0), 3, &c);
+        }
         break;
     default:
         break;
