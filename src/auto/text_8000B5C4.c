@@ -29964,29 +29964,25 @@ void fn_8004CAB8(void *arg0) {
     f64 fn_80224580(f32, f32);
     extern const f32 lbl_80571470;
     void *p; void *q;
-    u32 i; u32 raw; u32 count;
-    f32 sum; u32 u0; f32 v0; s32 ok; void *obj; u8 *a;
+    u32 i; u32 count;
+    f32 sum; f32 v0; s32 ok; void *obj; u8 *a;
     M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(arg0, void **, 0x1C);
     while (M2C_FIELD(arg0, void **, 0x30) && fn_80022E70(M2C_FIELD(arg0, void **, 0x30))) {
         M2C_FIELD(arg0, void **, 0x30) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void **, 0x1C);
     }
     if (M2C_FIELD(arg0, void **, 0x30)) {
     q = M2C_FIELD(arg0, void **, 0x2C);
-    raw = M2C_FIELD(q, u32 *, 0x8);
+    count = SwapU32_80048E44(M2C_FIELD(q, u32 *, 0x8));
     p = M2C_FIELD(q, void **, 0);
-    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     M2C_FIELD(arg0, f32 *, 0x4C) = fn_80022DB8(arg0, count);
     sum = lbl_80571470; ok = 1;
-    raw = M2C_FIELD(p, u32 *, 0);
-    for (i = 0; i < (((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)); i++) {
+    count = SwapU32_80048E44(M2C_FIELD(p, u32 *, 0));
+    for (i = 0; i < count; i++) {
         obj = M2C_FIELD(((void **) M2C_FIELD(p, void **, 4))[i], void **, 4);
-        u0 = M2C_FIELD(obj, u32 *, 0x14);
-        if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
+        if (SwapU32_80048E44(M2C_FIELD(obj, u32 *, 0x14)) == 0) { ok = 0; break; }
         a = M2C_FIELD(obj, u8 **, 0x8);
         if ((a < (u8 *)0x80760720 || a > (u8 *)0x817E3840) && (a < (u8 *)0x90000800 || a > (u8 *)0x93E00800)) {
-            v0 = M2C_FIELD(obj, f32 *, 0x8);
-            u0 = __lwbrx(&v0, 0);
-            sum += *(f32 *) &u0;
+            sum += SwapF32p_8004747C(&M2C_FIELD(obj, f32 *, 0x8));
         }
     }
     if (ok != 0) {
