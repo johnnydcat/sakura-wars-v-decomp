@@ -172,6 +172,7 @@ static inline void SetInt3_80044D10(s32 *p,s32 x,s32 y,s32 z) { p[0]=x; p[1]=y; 
 extern const f32 lbl_805714B4, lbl_805714B8;
 typedef struct Unk80015350Entry { s32 unk0, unk4; u64 unk8, unk10; } Unk80015350Entry;
 extern const Unk80015350Entry lbl_803B7148[];
+static inline u32 InputMaskDiff80015350(u32 low, u32 high) { return (low ^ 0xFFFFFFFF) | high; }
 f32 fn_8037F7C4(void *);
 extern void *lbl_8056FC40;
 extern u8 lbl_8043A210[4096];
@@ -1559,7 +1560,7 @@ s32 fn_8000C7EC(void *arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma global_optimizer on
 s32 fn_8000C884(void *arg0, s32 arg1) {
  s32 fn_80008058();
  s8 fn_800084E8();
@@ -1573,7 +1574,6 @@ s32 fn_8000C884(void *arg0, s32 arg1) {
  s32 fn_80213CA4(void*,s32);
  u32 fn_80213EA0();
  M2C_UNK fn_8037EDD0(void *, void *, s32);
- s32 flag=arg1;
  u8 *p;
  void *dst;
  void *src;
@@ -1586,8 +1586,8 @@ s32 fn_8000C884(void *arg0, s32 arg1) {
  M2C_FIELD(p, s8*, 0x2A0A) = fn_800084E8();
  M2C_FIELD(p, s32*, 0x2A10) = fn_800160C8();
  M2C_FIELD(p, s32*, 0x2A0C) = fn_800D9CCC();
- M2C_FIELD(p, u8*, 0x2A0B) = flag;
- if ((u8)flag == 0) {
+ M2C_FIELD(p, u8*, 0x2A0B) = arg1;
+ if ((u8)arg1 == 0) {
   src = fn_800D9724();
   size = fn_800D9760();
   dst = p + 0x2A14;
@@ -38273,9 +38273,10 @@ void fn_80061018(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 
 #pragma cplusplus off
+#pragma cplusplus off
 #pragma push
 #pragma use_lmw_stmw on
-#pragma opt_propagation off
+#pragma opt_common_subs off
 s32 fn_8006103C(void *arg0,s32 arg1) {
     s32 fn_8035F198(void);
     s32 fn_8035F190(void);
