@@ -9706,10 +9706,10 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     M2C_UNK fn_8036AFF0(void *, void *, s32);
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
+    void *p;
     f32 sp8[12];
     void *entry;
     void *table;
-    void *p;
     void *child;
     u32 index;
     s32 id;
@@ -9758,10 +9758,9 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     if (p == NULL) {
         return;
     }
-    arg1 = (s32) p;
-    fn_801B3040((void *) arg1, M2C_FIELD(temp, s32 *, 0x90), arg3);
-    fn_8039E270((u8 *) arg1 + 0x114, (s32) sp8);
-    M2C_FIELD((void *) arg1, u32 *, 0xE8) |= 3;
+    fn_801B3040(p, M2C_FIELD(temp, s32 *, 0x90), arg3);
+    fn_8039E270((u8 *) p + 0x114, (s32) sp8);
+    M2C_FIELD(p, u32 *, 0xE8) |= 3;
 }
 #pragma opt_lifetimes reset
 
@@ -23507,16 +23506,15 @@ void *mgr3;
 f32 limit, old;
 s32 done;
 flags=M2C_FIELD(arg0,u32 *,0x14);
-if (flags&0x40000000) return;
-if (flags&0x20000000) {
-} else {
-return;
+if (!(flags&0x40000000)) {
+if(flags&0x20000000) goto active;
 }
+return;
+active:
 limit=M2C_FIELD(arg0,f32 *,0x100);
 done=0;
 if (limit>lbl_80573694 && M2C_FIELD(arg0,f32 *,0xF8)>=limit) done=1;
-if (done) return;
-if ((flags=M2C_FIELD(arg0,u32 *,0xE8))&8) return;
+if (!done && !((flags=M2C_FIELD(arg0,u32 *,0xE8))&8)) {
 switch(flags&0x10) { case 0: break; default: return; }
 id=M2C_FIELD(arg0,u32 *,0x10C);
 if(id!=fn_8000FCE0()) fn_8000FB90(id);
@@ -23543,6 +23541,7 @@ fn_8039E28C(fn_80362980(lbl_805709A0));
 fn_801B3670(arg0);
 fn_8001A974((s32)arg0+0x14);
 fn_80362968(lbl_805709A0);
+}
 }
 }
 #pragma global_optimizer reset
