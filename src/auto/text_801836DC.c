@@ -35262,7 +35262,7 @@ M2C_UNK fn_801CD7AC(void *arg0) {
         u32 w[2];
     };
     u64 fn_803AD394(void *);
-    u64 fn_801CD824(void *, void *);
+    u64 fn_801CD824();
     char *p;
     struct Self *self;
     union Time old;
