@@ -14987,8 +14987,6 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  p[1]=flags|1; }
  fn_80247510();
  }else if(arg1==0) {
- 
-
  for(i=0;i<(s8)base[3];p+=4,i++) {
  for(j=0;j<200;j++)if(M2C_FIELD(p,volatile s32*,0x58)==0)break;
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0xd5));return;}
@@ -14996,7 +14994,7 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  if(j==200){fn_80247528((s32)(lbl_803CE2E0+0x10b));return;}
  }
  base[1]&=2;
- }else fn_80247528((s32)(lbl_803CE2E0+0x142));
+ }else{fn_80247528((s32)(lbl_803CE2E0+0x142));}
 }
 #pragma use_lmw_stmw reset
 
@@ -20279,7 +20277,7 @@ void fn_802527C0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_8024D714(void *, s32);
     void fn_8024DF1C(void *, s32);
     M2C_UNK fn_802529CC(void *);
-    M2C_UNK fn_8024C624(s32, s32, void *);
+    
     void fn_802522BC(void *);
     void fn_8024FBDC(void *);
     extern const char lbl_803D0380[1552];
