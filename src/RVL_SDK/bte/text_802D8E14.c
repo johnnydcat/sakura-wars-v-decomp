@@ -405,9 +405,11 @@ typedef struct ConnEntry {
 } ConnEntry;
 #pragma push
 #pragma dont_inline off
-static inline void SetL2capState(u8 *obj, u8 state, u8 active) {
-    obj[0x6C] = state;
-    obj[0x71] = active;
+static inline s32 BteMarkReady(u8 *p) {
+    u8 flags = p[1] | 2;
+    s32 ready = flags & 4;
+    p[1] = flags;
+    return ready;
 }
 #pragma pop
 typedef struct ConnFlags {
@@ -3557,6 +3559,7 @@ void fn_802D8D90(void *,s16,s32);
 M2C_UNK fn_802D8E00(void *);
 s32 fn_802ED720(u16);
 u8 *p;
+u8 status;
 if(lbl_804D8ED8[0x27c0]>=3U) {
 ((void (*)(void *,const void *,u8,u8,u8,u8,u8,u8))fn_802D8840)((void*)0xd0002,lbl_8041B950,M2C_FIELD(arg0,u8*,0),M2C_FIELD(arg0,u8*,1),M2C_FIELD(arg0,u8*,2),M2C_FIELD(arg0,u8*,3),M2C_FIELD(arg0,u8*,4),M2C_FIELD(arg0,u8*,5));
 }
@@ -3567,7 +3570,8 @@ fn_802D8D90(lbl_804D8ED8+0x5e4,9,3);
 M2C_FIELD(lbl_804D8ED8,s32*,0x5fc)=(s32)arg1;
 if((u8)fn_802ED720(M2C_FIELD(p,u16*,0))==0) {
 fn_802D8E00(lbl_804D8ED8+0x5e4);
-return (M2C_FIELD(lbl_804D8ED8,s32*,0x5fc)=0, 3);
+status=3;
+M2C_FIELD(lbl_804D8ED8,s32*,0x5fc)=0;return status;
 }
 return 1;
 }
@@ -15067,7 +15071,7 @@ u8 fn_802FE640(u8 *,u32,u8 *,u32,s32);
 extern u8 lbl_804DCBA0[];
 u8 *end;
 u8 *base;
-u16 *arg1=input;
+u16 *arg1;
 u16 i;
 u8 *record;
 u8 *query,*uuid;
@@ -15077,9 +15081,9 @@ base=lbl_804DCBA0+M2C_FIELD(lbl_804DCBA0,u16 *,0x1222)*0x298;
 end=base+0x1224;
 if(!arg0)record=lbl_804DCBA0+0x1224;
 else record=(u8 *)arg0+0x298;
-while(record<end){
-i=0;
-while(i<*arg1){
+arg1=input;
+for(;record<end;record+=0x298){
+for(i=0;i<*arg1;i++){
 entry=record+12;
 query=(u8 *)arg1+i*18;
 uuid=query+4;
@@ -15091,10 +15095,8 @@ if(fn_802FE640(M2C_FIELD(entry,u8 **,4),M2C_FIELD(entry,u32 *,0),uuid,M2C_FIELD(
 }
 }
 if(j==M2C_FIELD(record,u16 *,8))break;
-i++;
 }
 if(i==*arg1)return record;
-record+=0x298;
 }
 return 0;
 }
