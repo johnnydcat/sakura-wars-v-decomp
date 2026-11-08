@@ -29997,18 +29997,6 @@ void fn_8026E328(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_802704A8(s32, s32, s32);
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 CriSetLen8026E334(void *arg0, s32 len) {
-    s32 r = fn_802704A8((s32)arg0, M2C_FIELD(arg0, s32 *, 0x20B4), len);
-    if (r != 0) {
-        return r;
-    }
-    return 0;
-}
-#pragma pop
 s32 fn_8026E334(void *arg0) {
     s32 fn_8027E748(s32, s32);
     s32 fn_80270350(s32, s32, s32);
