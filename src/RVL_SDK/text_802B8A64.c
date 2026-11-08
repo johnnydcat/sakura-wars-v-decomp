@@ -11549,8 +11549,8 @@ void fn_802D6860(u32 arg0) {
     if(arg0 >= 9 || (index4=(u8)arg0*4, page=base+0x30000, M2C_FIELD(page + index4, s32 *, -0x75E4)==0)) return;
     fn_802D71D0();
     page=base+0x30000;
-    entry = page + (u8)arg0 * 16;
-    if (M2C_FIELD(entry, u16 *, -0x7668) == 0) {
+    if (M2C_FIELD(page + (u8)arg0 * 16, u16 *, -0x7668) == 0) {
+        entry = page + (u8)arg0 * 16;
         cleared=0;
         M2C_FIELD(entry, u16 *, -0x766C) = cleared;
         M2C_FIELD(entry, u16 *, -0x766A) = cleared;
@@ -11560,9 +11560,10 @@ void fn_802D6860(u32 arg0) {
         M2C_FIELD(entry, s32 *, -0x7670) = cleared;
         table=page + index4;
         ((void (*)(s32)) fn_802D7260)(M2C_FIELD(table, s32 *, -0x75E4));
+        page=base+0x30000;
         M2C_FIELD(table, s32 *, -0x75E4) = cleared;
-        M2C_FIELD(base + 0x30000 + index4, s32 *, -0x75C0) = cleared;
-        M2C_FIELD(base + 0x30000 + (u8)arg0 * 2, u16 *, -0x759C) = cleared;
+        M2C_FIELD(page + index4, s32 *, -0x75C0) = cleared;
+        M2C_FIELD(page + (u8)arg0 * 2, u16 *, -0x759C) = cleared;
         arr8 = root + 0x54;
         count = M2C_FIELD(arr8, u8 *, 0x28A87);
         for (i = 0; i < count; i++) {
