@@ -1,11 +1,5 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
-static inline void ClearWords8029F3C0(s32 *p) {
- s32 i;
- for (i = 0; i < 16; i++) {
-  p[i] = 0;
- }
-}
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
  M2C_FIELD(p,s32 *,4)=0;
@@ -1261,14 +1255,13 @@ fn_80351AB0(fn_802A7B20()+0x354);
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
-RangeNode *cur;
 RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=(RangeNode*)GetRangeList()->next;
-while(node!=(RangeNode*)&GetRangeList()->next) {
-cur=node;
-node=(RangeNode*)node->next;
-cur->notify(begin,end);
+node=RangeBegin();
+while(node!=RangeEnd()) {
+RangeNode *next=(RangeNode*)node->next;
+node->notify(begin,end);
+node=next;
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
