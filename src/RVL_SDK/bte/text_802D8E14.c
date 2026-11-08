@@ -6474,7 +6474,7 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
     s32 fn_802ED2AC(u8);
     s32 fn_802ECD38(u8);
     u8 fn_802E8B20(void *);
-    u8 fn_802EB944(s32, s8);
+    u8 fn_802EB944(s32, BteArg944);
     extern u8 lbl_804D8ED8[], lbl_8041C8E4[], lbl_8041C53C[];
     u8 *p;
     u8 *tp;
