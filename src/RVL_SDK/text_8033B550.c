@@ -2,9 +2,6 @@
 #include "common.h"
 #pragma push
 #pragma always_inline on
-static inline u32 AlignUp80341D30(u32 value, u32 align) {
-    return (value + align - 1) & ~(align - 1);
-}
 static inline s32 EffectivePriorityA0(void *thread) {
     s32 priority;
     void *mutex, *owner;
