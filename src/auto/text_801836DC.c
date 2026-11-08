@@ -7655,6 +7655,7 @@ extern "C" void fn_801BE51C(void *);
 #pragma push
 #pragma opt_strength_reduction off
 extern "C" void fn_80192DD4(void *arg0) {
+    s32 fn_801CD344(s32, s32);
     extern s32 lbl_8056FF6C;
     extern const char lbl_803C24A0[];
     extern f32 lbl_80573420, lbl_80573424, lbl_80573428, lbl_8057342C, lbl_80573430;
