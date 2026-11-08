@@ -30782,9 +30782,8 @@ void fn_801C2630(void *arg0) {
             t = speed * v + M2C_FIELD(arg0, f32 *, 0xA4);
             M2C_FIELD(arg0, f32 *, 0xA4) = t;
             if (t > max) {
-                v = lbl_8057386C;
-                M2C_FIELD(arg0, f32 *, 0xA8) = v;
                 M2C_FIELD(arg0, f32 *, 0xA4) = max;
+                M2C_FIELD(arg0, f32 *, 0xA8) = 0.0f;
             }
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 0xC) = Lerp(M2C_FIELD(arg0, f32 *, 0xAC), M2C_FIELD(arg0, f32 *, 0xB0), M2C_FIELD(arg0, f32 *, 0xA4));
         }
