@@ -11051,13 +11051,6 @@ M2C_FIELD(base+0x30000+index*16,u8**,-0x7670)=last;
 #pragma global_optimizer reset
 #pragma push
 #pragma opt_lifetimes off
-static inline void InitPoolOrder_802D5750(u8 *base) {
- u8 k=0;
- base[0x28A7E]=k;
- k=1; base[0x28A7F]=k;
- base[0x28A80]=2; base[0x28A81]=3; base[0x28A82]=4;
- k=5; base[0x28A87]=k;
-}
 #pragma push
 #pragma opt_propagation on
 void fn_802D5750(void) {
