@@ -15,16 +15,6 @@ inline void ListObj802945_release(void *obj) {
 inline void ListObj802945_mode(void *obj) { ((ListObj802945 *)obj)->v18(); }
 #pragma cplusplus reset
 
-u8 *fn_802939F0(void);
-static inline void DestroyList80294320(void) {
-    void *node = M2C_FIELD(fn_802939F0(), void **, 0xC);
-    while (node != (void *)(fn_802939F0() + 0xC)) {
-        void *current = node;
-        node = M2C_FIELD(node, void **, 0);
-        M2C_FIELD(current, void (**)(void *), 8)(current);
-    }
-}
-
 typedef struct { f32 start, end; s32 max, cur; } Fade80294480;
 static inline f32 ClampFade80293C80(f32 v) {
 extern const f32 lbl_80574FB0,lbl_80574FB4;
