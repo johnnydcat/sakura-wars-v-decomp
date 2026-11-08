@@ -8276,11 +8276,12 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=arg0;
  if(!p) { p=fn_802D5BC0(2); if(!p)return 0; }
- p->len=13;p->data[0]=3;p->offset=0;
- p->data[1]=8;p->data[2]=10;
+ p->len=13;
+ p->data[0]=3;p->data[1]=8;p->data[2]=10;
  p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;
  p->data[7]=c;p->data[8]=c>>8;p->data[9]=d;p->data[10]=d>>8;
  p->data[11]=e;p->data[12]=e>>8;
+ p->offset=0;
  fn_802E96E8(p);return 1;
 }
 #pragma pop
@@ -10812,6 +10813,17 @@ fn_802F541C(p);
 }
 return 1;
 }
+void fn_802F1CB0(void*,u32,void*);
+#pragma push
+#pragma dont_inline off
+static inline void BteSendLinkEvent(u8 *p, s32 event, void *data) {
+    u8 *next;
+    for (; p; p = next) {
+        next = *(u8 **)(p + 8);
+        fn_802F1CB0(p, (u8)(event + 8), data);
+    }
+}
+#pragma pop
 #pragma push
 #pragma opt_strength_reduction off
 void fn_802F3518(void *arg0, s32 arg1, u8 arg2) {
