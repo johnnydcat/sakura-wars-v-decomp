@@ -1227,6 +1227,14 @@ void fn_8029B550(void) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma cplusplus on
+static inline void NotifyRangeNodes(s32 begin, s32 end) {
+RangeNode *node=(RangeNode*)GetRangeList()->next;
+while(node!=(RangeNode*)&GetRangeList()->next) {
+RangeNode *cur=node;
+node=(RangeNode*)node->next;
+cur->notify(begin,end);
+}
+}
 #pragma cplusplus on
 #pragma opt_propagation off
 #pragma opt_lifetimes off
