@@ -14743,6 +14743,8 @@ inline BOOL fn_801A1DEC_InRange(void *q) {
     }
 }
 
+#pragma push
+#pragma dont_inline off
 extern "C" s32 fn_801A1DEC(void) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FFC8;
@@ -14753,9 +14755,7 @@ extern "C" s32 fn_801A1DEC(void) {
     BOOL check;
     void *p;
     void *q;
-    void *r;
     void *actor;
-    s32 inRange;
 
     if (M2C_FIELD(lbl_8056FFBC, s32 *, 0x10) != 0) {
         return 0;
@@ -14775,16 +14775,7 @@ extern "C" s32 fn_801A1DEC(void) {
     if (q == NULL) {
         return 0;
     }
-    r = M2C_FIELD(q, void **, 0x80);
-    if (r == NULL) {
-        inRange = 0;
-    } else {
-        inRange = 0;
-        if ((u32) (M2C_FIELD(r, s32 *, 0x4C) - 5) <= 0xA) {
-            inRange = 1;
-        }
-    }
-    if (inRange != 0) {
+    if (fn_801A1DEC_InRange(q)) {
         return 0;
     }
     actor = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
@@ -14803,6 +14794,7 @@ extern "C" s32 fn_801A1DEC(void) {
     }
     return 1;
 }
+#pragma pop
 
 extern "C" void fn_801A1F48(void) {
     void *fn_800A6B60(void);
@@ -16695,6 +16687,8 @@ extern "C" void fn_801A54EC(void *arg0) {
 #pragma cplusplus reset
 
 #pragma cplusplus reset
+#pragma push
+#pragma opt_propagation off
 void fn_801A5624(void *arg0) {
  M2C_UNK fn_801C8D28(void *);
  M2C_UNK fn_803A12B0(struct Quat *,struct Quat *,f32);
@@ -16723,6 +16717,7 @@ void fn_801A5624(void *arg0) {
  }
  }
 }
+#pragma pop
 
 #pragma cplusplus reset
 void fn_801A5778(void *arg0) {
