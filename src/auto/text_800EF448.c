@@ -566,16 +566,16 @@ static inline void ClearField248Bits(s32 mask) {
 #pragma push
 #pragma inline all
 #pragma inline_max_size 1000
-static inline void AddField24CBits(s32 mask) {
+static inline void AddField24CBits(s32 owner) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
-    s32 flag;
+    s32 mask;
     s32 sum;
 
+    mask = 1 << M2C_FIELD(owner, s32 *, 0x94);
     if (lbl_8056FF6C == 0) {
-        flag = lbl_8056FF6C;
         sum = mask + M2C_FIELD(lbl_8056FF68, s32 *, 0x24C);
-        if (flag == 0) M2C_FIELD(lbl_8056FF68, s32 *, 0x24C) = sum;
+        if (lbl_8056FF6C == 0) M2C_FIELD(lbl_8056FF68, s32 *, 0x24C) = sum;
     }
 }
 #pragma pop
