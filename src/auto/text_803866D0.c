@@ -6341,9 +6341,9 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
                     x = src->x;
                     y = src->y;
                     z = src->z;
-                    v[0] = x;
-                    v[1] = y;
-                    v[2] = z;
+                    ((volatile f32 *)v)[0] = x;
+                    ((volatile f32 *)v)[1] = y;
+                    ((volatile f32 *)v)[2] = z;
                 }
                 fn_8039E5C8(v, arg4, v);
                 buf[j].x = v[0];
