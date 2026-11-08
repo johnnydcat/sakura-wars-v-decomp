@@ -7512,7 +7512,6 @@ fn_802E96E8(0);
 #pragma global_optimizer off
 #pragma push
 #pragma opt_common_subs off
-#pragma peephole off
 void fn_802EA154(void) {
  void *fn_802D6360(void*);
  void fn_802D8D90(void*,s16,s32);
