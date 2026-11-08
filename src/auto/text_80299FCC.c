@@ -1246,15 +1246,16 @@ fn_80351AB0(fn_802A7B20()+0x354);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
-RangeNode *node;
 s32 begin=start;
 s32 end=begin+size;
+RangeNode *node;
+RangeNode *next;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()->next) {
-RangeNode *cur=node;
-node=(RangeNode*)node->next;
-cur->notify(begin,end);
+next=(RangeNode*)node->next;
+node->notify(begin,end);
+node=next;
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
@@ -2506,7 +2507,6 @@ void *fn_8029E5D0(void *arg0, s32 arg1) {
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
-    M2C_UNK fn_8029B560(void *, s32, s32, s32);
     M2C_UNK fn_8029B690(void *, s32, s32, s32);
     M2C_UNK fn_8000D810(void *);
     extern u8 lbl_80415C60[];
@@ -3119,6 +3119,8 @@ if(arg1>0) fn_8000D810((void*)arg0);
 return (s32)arg0;
 #pragma cplusplus reset
 }
+#pragma push
+#pragma dont_inline off
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs reset
@@ -3151,10 +3153,13 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, void **, 0x100 + i * 4) = (void *)0;
-    }
+    ClearSequenceSlots((void **)((u8 *)arg0+0x100));
 }
+#pragma pop
+#pragma scheduling reset
+#pragma opt_common_subs reset
+#pragma global_optimizer reset
+#pragma opt_strength_reduction reset
 
 #pragma cplusplus on
 extern "C" s32 fn_8029F7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -3469,9 +3474,11 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  void *slot, *channel;
  s32 busy, i;
  void *p;
+ void *empty;
  fn_803519D0(fn_802A7B20()+0x354);
  busy=0;
  i=0;
+ empty=(void*)busy;
  offset=0;
  do {
  slot=(void *)((u32)arg0+offset);
@@ -3485,7 +3492,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  else {
  fn_802A1450(p);
  M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,void**,0x100)=NULL;
+ M2C_FIELD(slot,void**,0x100)=empty;
  fn_80351AB0(fn_802A7B20()+0x354);
  }
  }
