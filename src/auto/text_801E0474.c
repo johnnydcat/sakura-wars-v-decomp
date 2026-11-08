@@ -3,6 +3,13 @@
 
 #pragma push
 #pragma always_inline on
+static inline void SetVector3CD0(f32 *v, f32 x, f32 y, f32 z, f32 w) {
+    v[0]=x; v[1]=y; v[2]=z; v[3]=w;
+}
+#pragma pop
+
+#pragma push
+#pragma always_inline on
 static inline void *RegionEntry6AF0(void *table, s32 index) { return (u8 *)table + index * 16; }
 #pragma pop
 
