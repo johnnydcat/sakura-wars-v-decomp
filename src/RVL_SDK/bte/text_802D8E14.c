@@ -2396,7 +2396,7 @@ void fn_802DD07C(u8 *arg0,u8 *arg1) {
 #pragma dont_inline on
 void fn_802DD1A4(void *arg0,void *arg1) {
  void fn_802DE3E0(void *,s32,void *);
- void fn_802D8E14(void *,void *); void fn_802DCD18(void *,void *);
+ void fn_802D8E14(void *,void *); void fn_802DCD18();
  M2C_UNK memset(void *,s32,s32);
  extern u8 lbl_8041ACEC[];
  u8 buffer[16]; u8 v;
@@ -16230,7 +16230,7 @@ if(lbl_804DCBA0[0x4630]>=4) fn_802D87A0((void*)0xa0003,lbl_8041FBD0,*(u16*)(p+0x
 void fn_803006AC(u16 handle, u32 reason) {
     ConnEntry *fn_80301CC4(u32);
     void fn_80301DC8(ConnEntry *);
-    
+
     extern u8 lbl_804DCBA0[];
     extern u8 lbl_8041FB58[];
     u8 *msg = lbl_8041FB58;
@@ -16239,8 +16239,9 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
+        u8 *bte = lbl_804DCBA0;
         conn->state = 2;
-        fn_802F16D4(handle, lbl_804DCBA0);
+        fn_802F16D4(handle, bte);
         if (lbl_804DCBA0[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87C0((void *)0xa0001, msg + 0x108, reason, conn->handle);
