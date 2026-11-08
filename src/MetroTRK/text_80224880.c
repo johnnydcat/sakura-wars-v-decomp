@@ -1001,6 +1001,15 @@ u8 *fn_802253A4(u8 *arg0) {
     return arg0;
 }
 
+static inline void TRKCopyVector(u32 offset) {
+    M2C_UNK fn_80224D90(void *, M2C_UNK);
+    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
+    extern u8 gTRKInterruptVectorTable[];
+    u8 *dest = fn_802253A4((u8 *) offset);
+    fn_80224EF0((void *) dest, gTRKInterruptVectorTable + offset, 0x100);
+    fn_80224D90((void *) dest, 0x100);
+}
+
 #pragma use_lmw_stmw on
 void fn_8022540C(void) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
@@ -3556,8 +3565,10 @@ asm void fn_8022963C(f64 *arg0) {
     blr
 }
 
+#pragma push
+#pragma global_optimizer reset
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
+#pragma scheduling 750
 s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     s32 fn_80229828(s32, M2C_UNK (*)(s32, M2C_UNK *));
     extern const u32 lbl_803CA740[10];
@@ -3598,8 +3609,7 @@ s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     }
     return result;
 }
-#pragma global_optimizer reset
-#pragma use_lmw_stmw reset
+#pragma pop
 
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
