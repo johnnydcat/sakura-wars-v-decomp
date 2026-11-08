@@ -4361,15 +4361,15 @@ M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
-    s32 prev;
+    register u8 prev;
 
     fn_802371E4();
     fn_802371E4();
     fn_802371DC();
     if ((s32) M2C_FIELD(arg0, u8 *, 1) == 2 && (s32) M2C_FIELD(arg0, u8 *, 2) == 1) {
-        prev = (s32) M2C_FIELD(arg0, u8 *, 0x4B);
+        prev = M2C_FIELD(arg0, u8 *, 0x4B);
         M2C_FIELD(arg0, u8 *, 0x4C) = 1;
-        if (prev == 1) {
+        if ((s32) prev == 1) {
             M2C_FIELD(arg0, u8 *, 0x4B) = 0;
         }
     } else {
@@ -28667,6 +28667,16 @@ void fn_8026B588(f64 *arg0, f64 *arg1, f64 *mtx) {
 }
 
 #pragma dont_inline off
+static inline void CriFillCoefficientRow(f64 *p, s16 *q1, s16 *q2, const f64 *row) {
+ s32 j;
+ const f64 *c=lbl_803D1648;
+ for(j=0;j<8;j++) {
+  f64 product=row[j]*c[j];
+  *p++=product;
+  *q1++=CriFloorCoefficient(c[11]*product+c[10]);
+  *q2++=CriFloorCoefficient(c[12]*product+c[10]);
+ }
+}
 void fn_8026B7B4(void) {
  s32 fn_8026C168(void);
  void fn_8026B944(void);
