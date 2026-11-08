@@ -24,15 +24,7 @@ a=*alpha;
 static inline u32 KeepSwapB474(u32 v) {
     return __rlwimi(__rlwimi(__rlwimi(v << 24, v, 8, 8, 15), v, 24, 16, 23), v, 8, 24, 31);
 }
-static inline u32 KeepSwap2B474(u32 v) {
-    u32 r;
 
-    r = v << 24;
-    r = __rlwimi(r, v, 8, 8, 15);
-    r = __rlwimi(r, v, 24, 16, 23);
-    r = __rlwimi(r, v, 8, 24, 31);
-    return r;
-}
 #pragma pop
 typedef struct MenuItemE26B0 { s32 id, copy, status, type; } MenuItemE26B0;
 typedef struct MenuStateE26B0 { u8 pad[0x94]; MenuItemE26B0 items[72]; s32 count; s32 enabled[8]; void *child, *window; } MenuStateE26B0;
@@ -13996,16 +13988,15 @@ void *fn_800BE374(void *arg0, u32 arg1, s32 arg2) {
 
 void *fn_800BE474(void *arg0, u32 arg1) {
     u32 x;
-    u32 off;
 
     x = M2C_FIELD(arg0, u32 *, 0x10);
     if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return NULL;
     }
     x = M2C_FIELD(arg0, u32 *, 0x14);
-    off = KeepSwapB474(((u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))))[arg1]);
-    if (off != 0) {
-        return (u8 *) arg0 + off;
+    arg1 = KeepSwapB474(((u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))))[arg1]);
+    if (arg1 != 0) {
+        return (u8 *) arg0 + arg1;
     }
     return NULL;
 }
