@@ -1104,6 +1104,7 @@ extern u8 *lbl_80570690;
 extern s32 lbl_80570694;
 extern u32 lbl_80570698, lbl_8057069C;
 volatile u32 __IPCRegs[8] : 0xCD000000;
+volatile u32 __SIRegsTC[0x1940] : 0xCD000000;
 extern u8 Scb_804EE300[84];
 typedef struct AlarmEntry {
     u8 pad0[8];
@@ -2936,7 +2937,6 @@ void fn_8033D690(void *arg0) {
     p = (s8 *)arg0 + 0x114;
     M2C_FIELD(arg0, u8 *, 0x554)=clear;
     hi=lbl_805754BC;
-    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     zero=lbl_805754A8;
     M2C_FIELD(arg0, f32 *, 0x528)=minus+lbl_8056F844;
     M2C_FIELD(arg0, f32 *, 0x530)=one-lbl_8056F844;
@@ -2948,6 +2948,7 @@ void fn_8033D690(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x548)=lbl_80570684;
     sensitivity=lbl_80570680;
     M2C_FIELD(arg0, f32 *, 0x544)=sensitivity;
+    scale=M2C_FIELD(arg0, f32 *, 0xd0);
     inv=sensitivity/scale;
     M2C_FIELD(arg0,s32 *,8)=clear;
     M2C_FIELD(arg0,s32 *,4)=clear;
@@ -8377,22 +8378,24 @@ static inline void ClearArenaRange(u32 size, u32 start) {
     DCZeroRange((u8*)start, size);
     DCFlushRange((void*)flush, 0x40000);
 }
+#pragma opt_lifetimes off
 void ClearArena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
-u32 start, size;
-if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)(OSGetArenaHi()-OSGetArenaLo()));return;}
-if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)(OSGetArenaHi()-OSGetArenaLo()));return;}
+u32 start;
+if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)(OSGetArenaHi()-OSGetArenaLo()));return;}
-size=(u32)__OSRebootParams[3]-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);
+if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
+ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)__OSRebootParams[3]-(u32)OSGetArenaLo());
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetArenaHi()>start){
 ClearMEM2ArenaRange(start,(u32)OSGetArenaHi()-start);
 }
 }
 }
+#pragma opt_lifetimes reset
 void ClearMEM2Arena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
@@ -10095,9 +10098,9 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  u32 strlen(const char *);
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
+ u8 *top;
  s32 *dst;
  s32 n;
- u8 *top;
  s32 *entry;
  u32 j;
  memset(arg0,0,0x2000);
@@ -13033,7 +13036,7 @@ s32 fn_80354340(s32 arg0) {
     s32 enabled, previous, effective;
     s32 state;
     void *thread=(void*)arg0;
-    void *next, *prev, *queue, *owner, *mutex, *head;
+    void *next, *prev, *queue, *owner, *mutex, *head, *tail;
     enabled=OSDisableInterrupts();
     previous=M2C_FIELD(thread,s32*,0x2CC);
     M2C_FIELD(thread,s32*,0x2CC)=previous+1;
@@ -13055,12 +13058,12 @@ s32 fn_80354340(s32 arg0) {
             else M2C_FIELD(prev,void**,0x2E0)=next;
             M2C_FIELD(thread,s32*,0x2D0)=32;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            next=M2C_FIELD(queue,void**,4);
-            if(!next) M2C_FIELD(queue,void**,0)=thread;
-            else M2C_FIELD(next,void**,0x2E0)=thread;
-            M2C_FIELD(thread,void**,0x2E4)=next;
+            tail=M2C_FIELD(queue,void**,4);
+            if(!tail) M2C_FIELD(queue,void**,0)=thread;
+            else M2C_FIELD(tail,void**,0x2E0)=thread;
+            M2C_FIELD(thread,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,s32*,0x2E0)=0;
+            M2C_FIELD(thread,void**,0x2E0)=0;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -14924,7 +14927,7 @@ void fn_80357DC0(u32 arg0) {
  extern u8 ConfBuf_804EF2E0[];
  u8 *base=ConfBuf_804EF2E0;
  u16 offset;
- u32 size;
+ s32 size;
  u16 *ids;
  u16 *item;
  u16 end;
@@ -14941,11 +14944,12 @@ void fn_80357DC0(u32 arg0) {
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
  p=item;
+ p+=1;
  size=item[1]-item[0]+2;
  end=*last;
- memmove(item,p+1,item[0]-(offset+2));
+ memmove(item,p,item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
- if(p<item) *p-=2; else *p-=size;
+ if(p<item) *p=*p-2; else *p=*p-size;
  }
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
@@ -16107,10 +16111,8 @@ s32 fn_80359B40(s32 chan, void *output, s32 outputBytes, void *input, s32 inputB
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
-    u32 i;
-u32 status;
-u32 count;
-u32 *src;
+    u32 status;
+u32 i, count;
 SIControlRegister rReg;
 volatile u32 *regs;
     enabled = OSDisableInterrupts();
@@ -16118,28 +16120,26 @@ volatile u32 *regs;
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    status = *(volatile u32 *)0xCD006438;
+    regs = (volatile u32 *)0xCD006400;
+    status = regs[14];
 status &= 0x0F000000 >> (chan * 8);
-*(volatile u32 *)0xCD006438 = status;
+regs[14] = status;
     Si_80435820[0] = chan;
     Si_80435820[4] = (s32)callback;
     Si_80435820[2] = inputBytes;
     Si_80435820[3] = (s32)input;
-    regs = (volatile u32 *)0xCD006400;
-count = ((u32)outputBytes + 3) >> 2;
-    src = (u32 *)output;
-for(i=0;i<count;i++) {
-        regs[i+32] = src[i];
+    for(i=0, count = ((u32)outputBytes + 3) / 4;i<count;i++) {
+        regs[32+i] = ((u32 *)output)[i];
     }
     
-    rReg.word = *(volatile u32 *)0xCD006434;
+    rReg.word = regs[13];
     rReg.bits.tcint = 1;
     rReg.bits.tcintmsk = callback != NULL;
     rReg.bits.outlength = outputBytes == 128 ? 0 : outputBytes;
     rReg.bits.inlength = inputBytes == 128 ? 0 : inputBytes;
     rReg.bits.channel = chan;
     rReg.bits.start = 1;
-    *(volatile u32 *)0xCD006434 = rReg.word;
+    regs[13] = rReg.word;
     OSRestoreInterrupts(enabled);
     return 1;
 }
