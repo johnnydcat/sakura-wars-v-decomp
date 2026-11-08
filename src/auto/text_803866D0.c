@@ -1,5 +1,18 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void ReverseElementDC78(void *value, u32 size) {
+    u8 *p = (u8 *)value;
+    u32 k;
+    for (k = 0; k < size / 2; ++k) {
+        u8 t = p[k];
+        p[k] = p[size - 1 - k];
+        p[size - 1 - k] = t;
+    }
+}
+#pragma pop
 const f64 lbl_80575C08 = 4503599627370496.0;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
@@ -1941,23 +1954,10 @@ void fn_803898D0(Mesh803898D0 *dst, const Mesh803898D0 *src) {
 void fn_8039EBFC();
 u32 count;
 void *vertices;
-dst->count=src->count;
-dst->unk4=src->unk4;
-dst->vertices=src->vertices;
-dst->colors=src->colors;
-dst->texcoords=src->texcoords;
-dst->unk14=src->unk14;
-dst->unk18=src->unk18;
-dst->unk1c=src->unk1c;
-dst->unk20=src->unk20;
-dst->count24=src->count24;
-dst->items=src->items;
-dst->unk2c=src->unk2c;
-dst->unk30=src->unk30;
-dst->unk34=src->unk34;
+*dst=*src;
 count=dst->count;
 vertices=dst->vertices;
-if(vertices) { dst->vertices=(void*)fn_80388CF0(count*16); fn_8039EBFC(dst->vertices,vertices,count*16); }
+if(dst->vertices) { dst->vertices=(void*)fn_80388CF0(count*16); fn_8039EBFC(dst->vertices,vertices,count*16); }
 if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); fn_8039EBFC(dst->colors,src->colors,src->count*4); }
 if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->texcoords,src->texcoords,src->count*8); }
 if(src->unk14) { dst->unk14=(void*)fn_80388CF0(src->count*16); fn_8039EBFC(dst->unk14,src->unk14,src->count*16); }
@@ -6982,7 +6982,7 @@ f64 fn_80223C80(f64);
 void fn_80346570(void *,f32,f32,f32,f32);
 M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
 M2C_UNK fn_80316EE0(u8 *,s32);
-f32 x,y,aspect,near,far,angle,ox,oy,sx,sy,dx,dy;
+f32 y,x,aspect,near,far,angle,ox,oy,sx,sy;
 f32 *p;
 fn_8039C840();
 p=(f32*)lbl_8056E500;
@@ -6995,8 +6995,8 @@ sx=lbl_8056FBC8*p[20]; sy=lbl_8056FBC4*p[19];
 ox=lbl_805759C4-lbl_8056FBC4/x;
 oy=lbl_805759C4-lbl_8056FBC8/y;
 x=p[11]/sx; y=p[10]/sy;
-oy=lbl_805759B4-oy;
 ox=lbl_805759B4-ox;
+oy=lbl_805759B4-oy;
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
 fn_80316EE0((u8*)lbl_8056DF30,0);
@@ -12549,10 +12549,10 @@ void fn_803A0088(void) {
     extern u8 lbl_803DB890[];
     extern void *lbl_80570BEC;
     extern s32 lbl_80570C10, lbl_80570C14, lbl_80570C18, lbl_80570C1C;
+    s32 base, remaining;
     u8 sp18[16], sp8[16];
     u32 size;
     s32 lo, hi;
-    register s32 base, remaining;
     DVDInit(); fn_802BAF50(); fn_802BB4A0();
     lo=OSGetMEM1ArenaLo(); hi=OSGetMEM1ArenaHi(); size=hi-lo;
     fn_8021AAB4(lbl_803DB890,lo,hi,size,size>>20);
