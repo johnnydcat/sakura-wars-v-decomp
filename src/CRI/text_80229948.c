@@ -15771,9 +15771,10 @@ void fn_802494A4(s32 arg0) {
     M2C_UNK fn_803540A0(volatile void *);
     extern volatile s32 lbl_80462198[];
     extern void *volatile lbl_803CE860[];
-    volatile s32 *base = lbl_80462198;
+    volatile s32 *base;
 
     (void) lbl_803CE860[0];
+    base = lbl_80462198;
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
@@ -25955,7 +25956,7 @@ void fn_8025ED50(void *arg0, s32 arg1) {
 void fn_8025EE60(s32 *, void *, void *);
 s32 pos[2];
 s32 end;
-s32 row16, row8;
+s32 row8, row16, col16, col8;
 s32 row, width, column;
 s32 n = arg1 - 1;
 end = M2C_FIELD(arg0,s32*,0xCD8);
@@ -25971,8 +25972,10 @@ M2C_FIELD(arg0,s32*,0xCE0)=column+width;
 for (; M2C_FIELD(arg0,s32*,0xCD8) < end; M2C_FIELD(arg0,s32*,0xCD8)++) {
 row8=M2C_FIELD(arg0,s32*,0xCDC)*8;
 row16=M2C_FIELD(arg0,s32*,0xCDC)*16;
-pos[0] = M2C_FIELD(arg0,s32*,0xCE0) * 8 + row8 * M2C_FIELD(arg0,s16*,0xBFC);
-pos[1] = M2C_FIELD(arg0,s32*,0xCE0) * 16 + row16 * M2C_FIELD(arg0,s16*,0xBFE);
+col8=M2C_FIELD(arg0,s32*,0xCE0)*8;
+col16=M2C_FIELD(arg0,s32*,0xCE0)*16;
+pos[0] = col8 + row8 * M2C_FIELD(arg0,s16*,0xBFC);
+pos[1] = col16 + row16 * M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025EE60(pos, (u8*)arg0 + 0xBF0, (u8*)arg0 + 0xC00);
 if (++M2C_FIELD(arg0,s32*,0xCE0) >= M2C_FIELD(arg0,s32*,0xB64)) {
 M2C_FIELD(arg0,s32*,0xCE0) = 0;
@@ -35134,13 +35137,16 @@ typedef struct { s32 v[8]; } Blk20;
 typedef struct { s32 hdr; Blk20 b; } SrcT;
 typedef struct { s32 state; Blk20 b; s32 t; s32 n; } DstT;
 void fn_8027F824(s32 *, s32 *, s32 *);
-SrcT *src = (SrcT *)(arg0 + 0xE58);
-s32 *base = (s32 *)(arg0 + 0xDD4);
-DstT *dst = (DstT *)(arg0 + 0xEB0);
+DstT *dst;
+s32 *base;
+SrcT *src;
 Blk20 tmp;
 s32 t, n;
 s32 flag;
-if (dst->state == 0) {
+src = (SrcT *)(arg0 + 0xE58);
+base = (s32 *)(arg0 + 0xDD4);
+dst = (DstT *)(arg0 + 0xEB0);
+if (dst->state != 0) return;
 flag = 0;
 tmp = src->b;
 switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
@@ -35153,7 +35159,6 @@ dst->b = tmp;
 dst->t = t - base[9];
 dst->n = n;
 dst->state = 1;
-}
 }
 #pragma pop
 
