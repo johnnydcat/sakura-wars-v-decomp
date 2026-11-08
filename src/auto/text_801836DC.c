@@ -33857,7 +33857,7 @@ void *world,*sub,*hit;
 struct V4 *chosen;
 flags[4]=0;flags[0]=0;flags[1]=0;flags[2]=0;flags[3]=0;
 if(M2C_FIELD(actor,f32*,0x248)<=M2C_FIELD(actor,f32*,0x258))chosen=(struct V4*)((u8*)actor+0x244);else chosen=(struct V4*)((u8*)actor+0x254);
-pos.x=chosen->x;mx=((struct V4*)movement)->x;pos.y=chosen->y;my=((struct V4*)movement)->y;pos.z=chosen->z;mz=((struct V4*)movement)->z;pos.w=chosen->w;mw=((struct V4*)movement)->w;((struct V4*)((u8*)actor+0x3BC))->y=my;((struct V4*)((u8*)actor+0x3BC))->z=mz;((struct V4*)((u8*)actor+0x3BC))->w=mw;((struct V4*)((u8*)actor+0x3BC))->x=mx;
+pos.x=chosen->x;mx=((struct V4*)movement)->x;pos.y=chosen->y;my=((struct V4*)movement)->y;pos.z=chosen->z;mz=((struct V4*)movement)->z;pos.w=chosen->w;mw=((struct V4*)movement)->w;M2C_FIELD(actor,volatile f32*,0x3BC)=mx;M2C_FIELD(actor,volatile f32*,0x3C0)=my;M2C_FIELD(actor,volatile f32*,0x3C4)=mz;M2C_FIELD(actor,volatile f32*,0x3C8)=mw;
 test=((s32(*)(void*))fn_801C113C)(actor)==0;
 if(test){
 fn_80174E00(first,0);
@@ -33912,7 +33912,7 @@ if(hit){
 correction=V4_Scale((struct V4*)((u8*)hit+0x60),M2C_FIELD(hit,f32*,0x70));
 { x=M2C_FIELD(actor,f32*,0x3BC)+correction.x;y=M2C_FIELD(actor,f32*,0x3C0)+correction.y;z=M2C_FIELD(actor,f32*,0x3C4)+correction.z;M2C_FIELD(actor,f32*,0x3BC)=x;M2C_FIELD(actor,f32*,0x3C0)=y;M2C_FIELD(actor,f32*,0x3C4)=z; }
 }
-if(hit){zero=lbl_805738BC;one=lbl_805738C0;M2C_FIELD(actor,f32*,0x3C0)=zero;M2C_FIELD(actor,f32*,0x3BC)=zero;M2C_FIELD(actor,f32*,0x3C8)=one;M2C_FIELD(actor,f32*,0x3C4)=zero;}
+if(hit){zero=lbl_805738BC;one=lbl_805738C0;M2C_FIELD(actor,volatile f32*,0x3C4)=zero;M2C_FIELD(actor,volatile f32*,0x3C0)=zero;M2C_FIELD(actor,volatile f32*,0x3BC)=zero;M2C_FIELD(actor,volatile f32*,0x3C8)=one;}
 else{
 fn_801CAD48((s32)actor,(s32)&dest,(s32)actor+0x444,(s32)actor+0x434,(s32)actor+0x404);
 delta=V4_Sub(&dest,(u8*)actor+0xBC);V4_CopyFloats((struct V4*)((u8*)actor+0x3BC),&delta);
@@ -35793,7 +35793,8 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     extern const f64 lbl_80573940;
     Word801CE w, x, y, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15;
     Pose801CE *pose;
-    s32 count, found;
+    s32 count;
+    BOOL found;
     s32 i, j;
     void *node, *item, *v;
     f32 fBottom, fTop;
@@ -35811,7 +35812,6 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
             pose++;
         }
     }
-    found = 0;
     if (M2C_FIELD(arg0, s32 *, 0x5C) != 0) {
         node = fn_803AF2EC((void *)M2C_FIELD(arg0, s32 *, 0x5C), (s32)(lbl_803C4D3C + 0x21), 0);
         if (node != NULL) {
