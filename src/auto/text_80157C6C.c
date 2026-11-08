@@ -136,7 +136,7 @@ return (s16)(count+(step-adjust))/step;
 static inline s16 GaugeMax(void *data) {
 s16 step,count,adjust,rem;
 step=M2C_FIELD(data,s16*,0x7E); count=M2C_FIELD(data,s16*,0x7C);
-adjust=step; if((rem=count%step)!=0) adjust=rem;
+rem=count%step; adjust=rem?rem:step;
 return (s16)(count+(step-adjust))/step;
 }
 
