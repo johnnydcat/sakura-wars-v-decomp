@@ -1025,6 +1025,52 @@ void *fn_802B1E50(void *arg0, s32 arg1) {
     return arg0;
 }
 
+s32 fn_802B1E90(M2C_UNK arg0, s32 arg1, void *arg2) {
+    f32 fn_802B3220(void *);
+    f32 fn_802B61A0(void *);
+    f32 temp_f1;
+    f32 temp_f31;
+    f32 temp_f30;
+    f32 var_f1;
+    void *temp_r31;
+    s32 temp_r30;
+
+    switch (arg1) {
+    case 10:
+        temp_r31 = M2C_FIELD(arg2, void **, 0);
+        temp_f31 = M2C_FIELD(arg2, f32 *, 8);
+        temp_f30 = M2C_FIELD(temp_r31, f32 *, 0x30);
+        temp_f1 = fn_802B61A0(temp_r31);
+        M2C_FIELD(temp_r31, f32 *, 0x2C) = temp_f31;
+        M2C_FIELD(temp_r31, f32 *, 0x30) = (f32) (temp_f30 + temp_f1);
+        return 3;
+    case 9:
+        temp_r31 = M2C_FIELD(arg2, void **, 0);
+        temp_r30 = M2C_FIELD(temp_r31, s32 *, 0x58);
+        if (temp_r30 > 0) {
+            if ((s32) M2C_FIELD(temp_r31, u8 *, 0x43) != 0) {
+                var_f1 = M2C_FIELD(temp_r31, f32 *, 0x44);
+            } else {
+                var_f1 = fn_802B3220(temp_r31);
+            }
+            {
+                f32 period = (f32) temp_r30 * var_f1;
+                f32 base;
+                f32 pos;
+                f32 add;
+                pos = M2C_FIELD(temp_r31, f32 *, 0x2C);
+                base = M2C_FIELD(arg2, f32 *, 8);
+                pos -= base;
+                add = period * (f32) ((s32) (pos / period) + 1);
+                M2C_FIELD(temp_r31, f32 *, 0x2C) = base + add;
+            }
+        }
+        return 1;
+    default:
+        return 0;
+    }
+}
+
 void fn_802B21B0(M2C_UNK arg0, void *arg1) {
     f32 fn_802B61A0(void *);
     f32 temp_f1;
