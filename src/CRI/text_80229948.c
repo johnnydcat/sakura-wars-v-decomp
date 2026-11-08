@@ -10843,11 +10843,6 @@ s32 fn_8023ECFC(void *arg0) {
 
 typedef struct W8023ED88 { u32 v; } W8023ED88;
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void StoreW8023ED88(W8023ED88 *p, W8023ED88 v) { *p = v; }
-#pragma pop
-#pragma push
 #pragma global_optimizer off
 u8 *fn_8023ED88(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
