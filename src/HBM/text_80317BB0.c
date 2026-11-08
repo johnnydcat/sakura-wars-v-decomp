@@ -152,13 +152,8 @@ static inline f32 HBMScale201F0(f32 value,f32 scale) { return value*scale; }
 static inline void HBMSetVolumeAllPool(void *arg0, const f32 *pool) {
  s32 i;
  u8 *p = (u8*)arg0;
- union { f64 d; s32 w[2]; } convert;
  for (i = 0; i < 4; i++, p += 4) {
-  f32 value;
-  convert.w[1] = M2C_FIELD(arg0,s32*,0x84) ^ 0x80000000;
-  convert.w[0] = 0x43300000;
-  value = (f32)(convert.d - *(const f64*)((const u8*)pool + 0x310));
-  ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), value / pool[0x30C/4]);
+     ((void (*)(void *, f32))fn_80319D70)(M2C_FIELD(p,void**,0x2AC), (f32)M2C_FIELD(arg0,s32*,0x84) / pool[0x30C/4]);
   ((void (*)(void *, s32))fn_80319D80)(M2C_FIELD(p,void**,0x2AC), 1);
  }
 }
