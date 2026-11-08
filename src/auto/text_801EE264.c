@@ -56,7 +56,9 @@ extern u8 lbl_803C6DB0[];
 extern u8 lbl_803C6DC4[];
 extern u8 lbl_803C6DD8[];
 extern u8 lbl_803C6DEC[];
-s32 lbl_80408A38[22] = {(s32)lbl_803C6C70,(s32)lbl_803C6C84,(s32)lbl_803C6C98,(s32)lbl_803C6CAC,(s32)lbl_803C6CC0,(s32)lbl_803C6CD4,(s32)lbl_803C6CE8,(s32)lbl_803C6CFC,(s32)lbl_803C6D10,(s32)lbl_803C6D24,(s32)lbl_803C6D38,(s32)lbl_803C6D4C,(s32)lbl_803C6D60,(s32)lbl_803C6D74,(s32)lbl_803C6D88,(s32)lbl_803C6D9C,(s32)lbl_803C6DB0,(s32)lbl_803C6DC4,(s32)lbl_803C6D4C,(s32)lbl_803C6DD8,(s32)lbl_803C6DEC,0};
+static s32 lbl_80408A38[7] = {(s32)lbl_803C6C70,(s32)lbl_803C6C84,(s32)lbl_803C6C98,(s32)lbl_803C6CAC,(s32)lbl_803C6CC0,(s32)lbl_803C6CD4,(s32)lbl_803C6CE8};
+static s32 lbl_80408A54[7] = {(s32)lbl_803C6CFC,(s32)lbl_803C6D10,(s32)lbl_803C6D24,(s32)lbl_803C6D38,(s32)lbl_803C6D4C,(s32)lbl_803C6D60,(s32)lbl_803C6D74};
+static s32 lbl_80408A70[8] = {(s32)lbl_803C6D88,(s32)lbl_803C6D9C,(s32)lbl_803C6DB0,(s32)lbl_803C6DC4,(s32)lbl_803C6D4C,(s32)lbl_803C6DD8,(s32)lbl_803C6DEC,0};
 
 static inline s32 StringEquals(s32 a, s32 b) {
     s32 fn_8021C530(s32, s32);
@@ -1050,24 +1052,24 @@ void fn_801F0420(void *arg0,s32 arg1){
  M2C_UNK fn_800179FC(void*,void*,...);
  M2C_UNK fn_8001788C(void*,void*,...);
  extern u8 lbl_803C6EC8[];
- u8 *tables=(u8*)lbl_80408A38;
+ static s32 t0[7]={1,2,3,4,5,6,7};
+ static s32 t1[7]={1,2,3,4,5,6,7};
+ static s32 t2[7]={1,2,3,4,5,6,7};
  s32 kind;
- u32 offset;
- u32 slots;
  if(M2C_FIELD(arg0,s32*,0x3C)){fn_800179FC(arg0,lbl_803C6EC8+13);return;}
  kind=fn_801E7A80(M2C_FIELD(arg0,s32*,0x34));
  switch(kind){
  case 0:{
  s32 p=fn_8001787C(0x168);
- if(p) { offset=arg1<<2; slots=(u32)tables+0; p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)(slots+offset),0,0,0); }
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,t0[arg1],0,0,0);
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 1:{
  s32 p=fn_8001787C(0x168);
- if(p) { offset=arg1<<2; slots=(u32)tables+0x1C; p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)(slots+offset),0,0,0); }
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,t1[arg1],0,0,0);
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
 case 2:{
  s32 p=fn_8001787C(0x168);
- if(p) { offset=arg1<<2; slots=(u32)tables+0x38; p=fn_800AEEC0(p,arg0,lbl_803C6EC8,*(s32*)(slots+offset),0,0,0); }
+ if(p) p=fn_800AEEC0(p,arg0,lbl_803C6EC8,t2[arg1],0,0,0);
  M2C_FIELD(arg0,s32*,0x3C)=p;break;}
  default:M2C_FIELD(arg0,s32*,0x3C)=0;fn_800179FC(arg0,lbl_803C6EC8+0x2E);break;
  }
