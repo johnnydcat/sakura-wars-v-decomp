@@ -7668,7 +7668,7 @@ void fn_80170C50(void *arg0) {
 void fn_80170D1C(void *arg0) {
 extern void *lbl_8056FF68;
 extern const f32 lbl_80573200;
-extern f32 lbl_80573204,lbl_8057320C;
+extern f32 lbl_8057320C;
 M2C_UNK fn_8039E28C(void*);
 M2C_UNK fn_8039E544(void*,void*);
 M2C_UNK fn_8039E338(void*,void*,void*);
