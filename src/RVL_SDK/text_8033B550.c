@@ -26,6 +26,19 @@ static inline s32 EffectivePriorityB(void *thread) {
     }
     return priority;
 }
+static inline s32 EffectivePriorityC(void *thread) {
+    s32 priority;
+    void *mutex, *owner;
+    priority = M2C_FIELD(thread, s32 *, 0x2D4);
+    for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
+        owner = M2C_FIELD(mutex, void **, 0);
+        if (owner) {
+            s32 p = M2C_FIELD(owner, s32 *, 0x2D0);
+            if (p < priority) priority = p;
+        }
+    }
+    return priority;
+}
 #pragma pop
 typedef struct DSPTaskC270 { u32 unk0, state, unk8; void *code; u32 length, address; void *data; u32 dataLength, priority; u16 start, resume; void *init, *resumed, *done, *request; } DSPTaskC270;
 
@@ -2631,7 +2644,8 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = (-__responses_804E7FC0[0]) + __responses_804E7FC0[1];
+          full = -__responses_804E7FC0[0];
+          full = full + __responses_804E7FC0[1];
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
         }
