@@ -6685,7 +6685,6 @@ void fn_80393EFC(void) {
 
 #pragma push
 #pragma dont_inline on
-#pragma scheduling on
 void fn_803940E4(void) {
     M2C_UNK fn_80316030(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80316070(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
