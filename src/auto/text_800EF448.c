@@ -6244,16 +6244,15 @@ void fn_800F8CA8(void *arg0) {
 
 #pragma opt_common_subs off
 void fn_800F8CE0(void *arg0) {
-    void **p;
+    extern s32 lbl_8056FFBC;
     u32 i;
     u32 count;
-    u8 *base;
+    void **p;
     fn_8018CEA4(arg0);
     if (!(M2C_FIELD(arg0,u32*,4)&0x40000000) && M2C_FIELD(arg0,s32*,0x88)==1) {
         if (!(M2C_FIELD(arg0,f32*,0x64)<=M2C_FIELD(arg0,f32*,0x90))) {
-            base=(u8*)lbl_8056FFBC;
-            p=(void**)(base+0xBB4);
-            count=M2C_FIELD(base,u32*,0xBB0);
+            count=M2C_FIELD((void*)lbl_8056FFBC,u32*,0xBB0);
+            p=(void**)((u8*)lbl_8056FFBC+0xBB4);
             for(i=0;i<count;i++) M2C_FIELD(p[i],u32*,0xB0)|=1;
             M2C_FIELD(arg0,s32*,0x88)++;
         }
@@ -9541,6 +9540,8 @@ static inline s32 fn_800FEBF4_GetEntry(void *list) {
     return M2C_FIELD(M2C_FIELD(list, void **, 0x28), s32 *, 4);
 }
 
+#pragma dont_inline off
+#pragma dont_inline off
 void fn_800FEBF4(void *arg0) {
     s32 fn_800FED50(void *);
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
@@ -9550,22 +9551,15 @@ void fn_800FEBF4(void *arg0) {
     extern const f32 lbl_80572528;
     Vec4 a;
     Vec4 b;
-    void *temp_r3;
-    register void *temp_r3_2;
     void *owner;
-    s32 var_r30;
-    register u32 temp;
-    register u32 temp_a4;
+    u32 temp_a4;
+    u32 temp;
     s32 obj;
+    s32 var_r30;
+    void *temp_r3 = (void *) fn_800FED50(arg0);
 
-    temp_r3 = (void *) fn_800FED50(arg0);
     if (temp_r3 != NULL) {
-        temp_r3_2 = M2C_FIELD(arg0, void **, 0x220);
-        if (M2C_FIELD(temp_r3_2, void **, 0x28) == NULL || M2C_FIELD(temp_r3_2, u32 *, 0x24) <= 1) {
-            var_r30 = 0;
-        } else {
-            var_r30 = M2C_FIELD(M2C_FIELD(temp_r3_2, void **, 0x28), s32 *, 4);
-        }
+        var_r30 = fn_800FEBF4_GetEntry(M2C_FIELD(arg0, void **, 0x220));
         if (var_r30 != 0) {
             a = lbl_803BC850;
             owner = M2C_FIELD(arg0, void **, 0x46C);
@@ -21680,8 +21674,24 @@ void *fn_80114FB4(void *arg0, s32 arg1) {
     return arg0;
 }
 
-#pragma opt_common_subs off
-void fn_80115128(void *arg0) {
+#pragma push
+#pragma cplusplus on
+extern "C" void fn_80115128(void *arg0) {
+ struct Obj80115128 {
+  u8 pad[0x10];
+  virtual void v00() = 0; virtual void v01() = 0; virtual void v02() = 0; virtual void v03() = 0;
+  virtual void v04() = 0; virtual void v05() = 0; virtual void v06() = 0; virtual void v07() = 0;
+  virtual void v08() = 0; virtual void v09() = 0; virtual void v10() = 0; virtual void v11() = 0;
+  virtual void v12() = 0; virtual void v13() = 0; virtual void v14() = 0; virtual void v15() = 0;
+  virtual void v16() = 0; virtual void v17() = 0; virtual void v18() = 0; virtual void v19() = 0;
+  virtual void v20() = 0; virtual void v21() = 0; virtual void v22() = 0; virtual void v23() = 0;
+  virtual void v24() = 0; virtual void v25() = 0; virtual void v26() = 0; virtual void v27() = 0;
+  virtual void v28() = 0; virtual void v29() = 0; virtual void v30() = 0; virtual void v31() = 0;
+  virtual void v32() = 0; virtual void v33() = 0; virtual void v34() = 0; virtual void v35() = 0;
+  virtual void v36() = 0; virtual void v37() = 0; virtual void v38() = 0; virtual void v39() = 0;
+  virtual void v40() = 0; virtual void v41() = 0; virtual void v42() = 0; virtual void v43() = 0;
+  virtual void v44(s32,s32,s32) = 0;
+ };
  u32 fn_801B2D10(void *,s32);
  void *fn_801B3700(void *,s32,s32,s32);
  M2C_UNK fn_801B27DC(void *,s32);
@@ -21742,10 +21752,7 @@ void fn_80115128(void *arg0) {
   count=M2C_FIELD(arg0,s32*,0x38)+1;
   M2C_FIELD(arg0,s32*,0x38)=count;
   if(count==0x3A) {
-   void (*fp)(void*,s32,s32,s32);
-   obj1=M2C_FIELD(arg0,void**,0x2C);
-   fp=(void (*)(void*,s32,s32,s32))M2C_FIELD(M2C_FIELD(obj1,u32*,0x10),u32*,0xB8);
-   fp(obj1,0x19,1,-1);
+   ((Obj80115128*)M2C_FIELD(arg0,void**,0x2C))->v44(0x19,1,-1);
   }
   if(M2C_FIELD(arg0,s32*,0x38)==0x96) {
    fn_801153D8(arg0);
@@ -21766,7 +21773,7 @@ void fn_80115128(void *arg0) {
   break;
  }
 }
-#pragma opt_common_subs reset
+#pragma pop
 void fn_801153D8(void *arg0) {
     M2C_UNK fn_8036B1F4();
     M2C_UNK fn_8039E28C();
