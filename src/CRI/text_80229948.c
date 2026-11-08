@@ -2,6 +2,7 @@
 #include "common.h"
 void __dcbi(void *, unsigned int);
 void __dcbz_l(void *, unsigned int);
+typedef struct Fn8023FF6CQuad { s32 x, y, z, w; } Fn8023FF6CQuad;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -10021,7 +10022,6 @@ s32 fn_8023C3CC(s32 arg0) {
  void fn_8023C960(void *,void *,void *,void *,void *);
  u8 *self=(u8 *)arg0;
  s32 status;
- s32 one;
  if(!M2C_FIELD(self,void **,0x350)) return -1;
  status=fn_8023B5D8(M2C_FIELD(self,void **,0x350));
  if(status==-1) return -1;
@@ -10031,10 +10031,7 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- one=1;
- self[0x349]=one;
- M2C_FIELD(self,u32 *,0x34C)=0;
- return 0;
+ return ((self[0x349]=1),(M2C_FIELD(self,u32 *,0x34C)=0),0);
 }
 
 #pragma dont_inline off
@@ -38741,7 +38738,8 @@ else {scale=1000;rate=lbl_803D1EE0[index];}
 result=fn_802865DC(M2C_FIELD(lbl_80477270,s32 *,0x1A8),scale,rate);
 fn_80272DCC(&lock1);
 M2C_FIELD(arg0,s32 *,0x1044)+=result;
-((s32 *)((u8 *)arg0+0x1044))[index * 0 + 10]+=result;
+M2C_FIELD(arg0,u8 *,0x106C);
+*(s32 *)((char *)arg0+0x106C)+=result;
 fn_80272DD0(&lock1);
 result=fn_802865DC(M2C_FIELD(arg0,s32 *,0x1088),scale,rate);
 fn_80272DCC(&lock2);
