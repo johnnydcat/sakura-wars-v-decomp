@@ -15608,7 +15608,7 @@ u8 fn_80358E70(void) {
 s32 fn_80358ED0(void) {
     s32 sp8;
 
-    if (fn_803585B0(&sp8, 0) == 0) {
+    if (fn_803585B0((void *)&sp8, 0) == 0) {
         sp8 = 0x0B49D800;
     }
     return sp8;
