@@ -651,13 +651,10 @@ p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
 p->start=v; p->end=lbl_80574FB0; p->max=0; p->cur=0;
 }
 } else {
-s32 max, cur;
-Fade80294480 *q;
+p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
+if(p->cur>=p->max) v=p->end; else v=p->start+(f32)p->cur*(p->end-p->start)/(f32)p->max;
 p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
-max=p->max; cur=p->cur;
-if(cur>=max) v=p->end; else v=p->start+(f32)cur*(p->end-p->start)/(f32)max;
-q=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
-q->start=v; q->end=lbl_80574FB0; q->max=(arg2+2)/3; q->cur=0;
+p->start=v; p->end=lbl_80574FB0; p->max=(arg2+2)/3; p->cur=0;
 }
 }
 #pragma pop
