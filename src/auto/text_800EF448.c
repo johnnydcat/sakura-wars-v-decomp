@@ -28588,7 +28588,6 @@ M2C_FIELD(effect,u32*,0xE8)|=2;
 #pragma cplusplus reset
 
 void fn_80123058(void) {
-    M2C_UNK fn_8018CEA4();
     fn_8018CEA4();
 }
 
