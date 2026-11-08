@@ -4890,7 +4890,10 @@ void fn_8036ED78(void *arg0, void *arg1, void *arg2) {
 #pragma opt_propagation off
 s32 fn_8036ED9C(s32 arg0,s32 arg1,s32 arg2,f32 *outX,f32 *outY) {
  extern const f32 lbl_8057572C;
- f32 p[3],x,sy,originX,scaleX,sx,depth;
+ f32 p[3];
+ f32 depth;
+ f32 x;
+ f32 y;
  s32 result;
  ((void (*)(f32 *,s32,s32))fn_8039E5C8)(p,arg1,arg2);
  depth=p[2];
@@ -4898,26 +4901,15 @@ s32 fn_8036ED9C(s32 arg0,s32 arg1,s32 arg2,f32 *outX,f32 *outY) {
  *outX=lbl_8057572C; *outY=lbl_8057572C; return 0;
  }
  if(lbl_8057572C!=depth) {
- sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
- scaleX=M2C_FIELD(arg0,f32*,0x54);
- originX=M2C_FIELD(arg0,f32*,0x4C);
- sx/=depth; sy/=depth;
- scaleX*=sx;
- x=originX+-scaleX;
- sy=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
+ x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*(p[0]*M2C_FIELD(arg0,f32*,0x5C)/depth));
+ y=M2C_FIELD(arg0,f32*,0x58)*(p[1]*M2C_FIELD(arg0,f32*,0x5C)/depth)+M2C_FIELD(arg0,f32*,0x50);
  } else {
- sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
- scaleX=M2C_FIELD(arg0,f32*,0x54);
- originX=M2C_FIELD(arg0,f32*,0x4C);
- scaleX*=sx;
- x=originX+-scaleX;
- sy=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
+ x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*(p[0]*M2C_FIELD(arg0,f32*,0x5C)));
+ y=M2C_FIELD(arg0,f32*,0x58)*(p[1]*M2C_FIELD(arg0,f32*,0x5C))+M2C_FIELD(arg0,f32*,0x50);
  }
  result=0;
- if(M2C_FIELD(arg0,f32*,0x3C)<=x && x<=M2C_FIELD(arg0,f32*,0x44) && M2C_FIELD(arg0,f32*,0x40)<=sy && sy<=M2C_FIELD(arg0,f32*,0x48)) result=1;
- *outX=x; *outY=sy;
+ if(M2C_FIELD(arg0,f32*,0x3C)<=x && x<=M2C_FIELD(arg0,f32*,0x44) && M2C_FIELD(arg0,f32*,0x40)<=y && y<=M2C_FIELD(arg0,f32*,0x48)) result=1;
+ *outX=x; *outY=y;
  return result;
 }
 #pragma opt_propagation reset
@@ -15579,7 +15571,7 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.fields[9]=v9;
 *(volatile s32*)&s.fields[10]=v10;
 *(volatile s32*)&s.fields[11]=v11;
-*(volatile void**)&s.param=arg2;
+*(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B38;
