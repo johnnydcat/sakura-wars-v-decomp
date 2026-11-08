@@ -27,8 +27,9 @@ static inline s32 EffectivePriorityB(void *thread) {
     return priority;
 }
 static inline s32 EffectivePriorityC(void *thread) {
-    void *mutex, *owner;
+    void *mutex;
     s32 priority;
+    void *owner;
     priority = M2C_FIELD(thread, s32 *, 0x2D4);
     for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
         owner = M2C_FIELD(mutex, void **, 0);
@@ -2619,11 +2620,11 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   M2C_UNK memcpy(void *, void *, s32);
   s32 result;
   void *req;
+  M2C_UNK level;
   void *r;
   u8 *next;
   s32 full;
   s32 empty;
-  M2C_UNK level;
   level = OSDisableInterrupts();
   if (lbl_80570638) {
     OSRestoreInterrupts(level);
@@ -2645,7 +2646,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = -__responses_804E7FC0[0];
+          full = 0 - __responses_804E7FC0[0];
           full = full + __responses_804E7FC0[1];
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
@@ -2663,7 +2664,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         } else {
           if (__mailboxAck_8056F810 > 0) {
             if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-              empty = -__responses_804E7FC0[0];
+              empty = 0 - __responses_804E7FC0[0];
               empty = empty + __responses_804E7FC0[1];
             } else {
               empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
@@ -6710,22 +6711,26 @@ void fn_80346700(const f32 (*)[4], f32 (*)[4]);
 #pragma dont_inline on
 #pragma fp_contract off
 #pragma peephole on
+#pragma dont_inline on
+#pragma fp_contract off
 s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
     f32 a[4][4];
     s32 i, j, k, pivot;
     f32 max, t, scale;
+    union { f32 f; __vec2x32float__ v; } z;
     void fn_80346700(const f32 (*)[4], f32 (*)[4]);
 
+    z.f = lbl_80575540;
     fn_80346700(src, a);
     dst[0][0] = lbl_80575538;
-    *(__vec2x32float__ *)&dst[0][1] = (__vec2x32float__)lbl_80575540;
-    *(__vec2x32float__ *)&dst[0][3] = (__vec2x32float__)lbl_80575540;
+    *(__vec2x32float__ *)&dst[0][1] = z.v;
+    *(__vec2x32float__ *)&dst[0][3] = z.v;
     dst[1][1] = lbl_80575538;
-    *(__vec2x32float__ *)&dst[1][2] = (__vec2x32float__)lbl_80575540;
-    *(__vec2x32float__ *)&dst[2][0] = (__vec2x32float__)lbl_80575540;
+    *(__vec2x32float__ *)&dst[1][2] = z.v;
+    *(__vec2x32float__ *)&dst[2][0] = z.v;
     dst[2][2] = lbl_80575538;
-    *(__vec2x32float__ *)&dst[2][3] = (__vec2x32float__)lbl_80575540;
-    *(__vec2x32float__ *)&dst[3][1] = (__vec2x32float__)lbl_80575540;
+    *(__vec2x32float__ *)&dst[2][3] = z.v;
+    *(__vec2x32float__ *)&dst[3][1] = z.v;
     dst[3][3] = lbl_80575538;
     for (i = 0; i < 4; i++) {
         pivot = i;
@@ -6767,6 +6772,7 @@ s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
     }
     return 1;
 }
+#pragma dont_inline reset
 #pragma dont_inline reset
 #pragma dont_inline reset
 #pragma dont_inline reset
