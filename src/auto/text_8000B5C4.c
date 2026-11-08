@@ -602,10 +602,8 @@ static inline void SetColor_8002F978(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, s32 *, 0) |= 0x10000000;
 }
 
-static inline Vec4_80048EF0 MakeVec4_80041B9C(f32 x, f32 y, f32 z, f32 w) {
-    Vec4_80048EF0 v;
-    v.x=x; v.y=y; v.z=z; v.w=w;
-    return v;
+static inline void InitVec4_80041B9C(f32 w, Vec4_80048EF0 *v, f32 x, f32 y, f32 z) {
+    v->x=x; v->y=y; v->z=z; v->w=w;
 }
 
 static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
