@@ -14731,6 +14731,14 @@ break;
 }
 #pragma cplusplus on
 }
+inline BOOL fn_801A1DEC_InRange(void *q) {
+    void *r = M2C_FIELD(q, void **, 0x80);
+    if (r == NULL) {
+        return FALSE;
+    }
+    return (u32) (M2C_FIELD(r, s32 *, 0x4C) - 5) <= 0xA;
+}
+
 extern "C" s32 fn_801A1DEC(void) {
     extern void *lbl_8056FFBC;
     extern void *lbl_8056FFC8;
@@ -16696,13 +16704,13 @@ void fn_801A5624(void *arg0) {
  struct Quat v;
  f32 dt;
  void *p;
- void *q;
+ u8 (*q)[0x28];
  if (ActorCheck25(arg0)) {
  if(M2C_FIELD(arg0,s32*,0x46C)|| (M2C_FIELD(arg0,u32*,0xA4)&0x02000000)) fn_801C8D28(arg0);
  if(M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),void**,4)==arg0 && *fn_801C116C(arg0)==2) {
  dt=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000?lbl_80573584:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
- if(p) { q=(u8*)(((M2C_FIELD(lbl_8056FF68,u32*,(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)*4)&15)*0x28)+(s32)M2C_FIELD(p,void**,0x40)); }
+ if(p) { q=&M2C_FIELD(p,u8(**)[0x28],0x40)[M2C_FIELD(lbl_8056FF68,u32*,(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)*4)&15]; }
  else q=0;
  fn_803A12B0(&v,(struct Quat*)((u8*)q+0x10),dt);
  copy=*(struct V4*)&v;
