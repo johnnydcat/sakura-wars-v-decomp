@@ -43018,14 +43018,14 @@ void *fn_80140420(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void fn_801404FC(void *arg0) {
  f32 t, dt;
+ s32 active;
  void *p;
  if (M2C_FIELD(arg0,s32*,0x34)==0) {
  t=M2C_FIELD(arg0,f32*,0x38);
  if (t < lbl_80572EA8) {
  if (t >= lbl_80572EAC) {
- bool active;
- if (!lbl_8056FF40 || !fn_80188764()) active=false;
- else active=(M2C_FIELD(lbl_8056FF40,s32*,0x84)&0x200020)!=0;
+ if (!lbl_8056FF40 || !fn_80188764()) active=0;
+ else active=(M2C_FIELD(lbl_8056FF40,u64*,0x80)&0x200020)!=0;
  if(active) goto start;
  }
  } else {
