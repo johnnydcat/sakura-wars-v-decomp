@@ -14575,14 +14575,14 @@ s32 __PADDisableRecalibration(s32 disable) {
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
     s32 prev;
-    u8 *p;
+    u8 v;
 
     enabled = OSDisableInterrupts();
-    p = (u8 *) 0x800030E3;
-    prev = (*p & 0x40) ? 1 : 0;
-    *p = *p & ~0x40;
+    v = *(u8 *) 0x800030E3;
+    *(u8 *) 0x800030E3 = v & ~0x40;
+    prev = (v >> 6) & 1;
     if (disable) {
-        *p = *p | 0x40;
+        *(u8 *) 0x800030E3 |= 0x40;
     }
     OSRestoreInterrupts(enabled);
     return prev;
@@ -15256,7 +15256,8 @@ level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
 if(arg1>=lbl_80570814) goto missing;
 if(ItemIDOffsetTblOffset_80570818==0) goto missing;
-offset=*(u16 *)(base+ItemIDOffsetTblOffset_80570818+(-arg1<<1));
+table=(u16 *)(base+ItemIDOffsetTblOffset_80570818);
+offset=table[-arg1];
 if(offset==0) goto missing;
 result=fn_80357C40(base+M2C_FIELD(base,u16 *,offset),buf);
 goto done;
@@ -15605,7 +15606,6 @@ u8 fn_80358E70(void) {
 }
 
 s32 fn_80358ED0(void) {
-    s32 fn_803585B0(s32 *, M2C_UNK);
     s32 sp8;
 
     if (fn_803585B0(&sp8, 0) == 0) {
@@ -17162,7 +17162,7 @@ s32 fn_8035C620(void) {
 s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
 extern s32 lbl_805708BC,lbl_805708C0,lbl_805708C4;
 extern s16 lbl_804FA8C0[][180];
-s32 space,pos,i;
+s32 space,i,pos;
 s16 *src;
 space=lbl_805708C0-0x24;
 if(space<0)space+=lbl_805708C4;
