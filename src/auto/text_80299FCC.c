@@ -1249,6 +1249,14 @@ node=(NotifyNode*)node->next;
 cur->notify(begin,end);
 }
 }
+template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
+T *node=(T*)GetRangeList()->next;
+while(node!=(T*)&GetRangeList()->next) {
+T *cur=node;
+node=(T*)node->next;
+cur->notify(begin,end);
+}
+}
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
@@ -1258,7 +1266,7 @@ M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
+NotifyRangeNodesRev(begin,end,(NotifyNode*)GetRangeList()->next);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
