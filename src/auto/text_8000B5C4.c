@@ -734,6 +734,11 @@ static inline void SetVec4_80046DF0(f32 *dst, f32 x, f32 y, f32 z, f32 w) {
     dst[3] = w;
 }
 
+static inline void SetScaledVec80047B9C(void *self, f32 *src, f32 t) {
+extern const f32 lbl_805713D8;
+SetVec4_80046DF0(&M2C_FIELD(self,f32 *,0x30),t*SwapF32p_8004747C(src)+lbl_805713D8,t*SwapF32p_8004747C(src+1)+lbl_805713D8,t*SwapF32p_8004747C(src+2)+lbl_805713D8,lbl_805713D8);
+}
+
 extern const f32 lbl_805711B4;
 static inline void SetVec3One_800376C4(f32 *dst, f32 x, f32 y, f32 z) {
     dst[0] = x;
@@ -28271,6 +28276,7 @@ void fn_80048E44(void *arg0) {
     extern const f32 lbl_80571400;
     f32 t;
     f32 scale;
+    f32 factor;
     u32 raw;
     u32 swapped;
     f32 x;
@@ -28283,10 +28289,10 @@ void fn_80048E44(void *arg0) {
     if (swapped != 0) {
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
         scale = lbl_80571400 * t;
-        scale = scale * t;
-        z = M2C_FIELD(arg0, f32 *, 0x58) * scale + lbl_805713F8;
-        y = M2C_FIELD(arg0, f32 *, 0x54) * scale + lbl_805713F8;
-        x = M2C_FIELD(arg0, f32 *, 0x50) * scale + lbl_805713F8;
+        factor = scale * t;
+        z = M2C_FIELD(arg0, f32 *, 0x58) * factor + lbl_805713F8;
+        y = M2C_FIELD(arg0, f32 *, 0x54) * factor + lbl_805713F8;
+        x = M2C_FIELD(arg0, f32 *, 0x50) * factor + lbl_805713F8;
         M2C_FIELD(arg0, f32 *, 0x38) = z;
         M2C_FIELD(arg0, f32 *, 0x30) = x;
         M2C_FIELD(arg0, f32 *, 0x34) = y;
@@ -29318,8 +29324,7 @@ void *fn_8004B64C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         return arg0;
     }
     f = lbl_80571450;
-    M2C_FIELD(arg0, volatile u32 *, 0x30) = 0;
-    ret = arg0;
+    ret = (M2C_FIELD(arg0, volatile u32 *, 0x30) = 0, arg0);
     M2C_FIELD(arg0, volatile f32 *, 0x34) = f;
     return ret;
 }
@@ -38298,19 +38303,13 @@ void fn_80061648(void) {
 }
 
 #pragma opt_common_subs off
-void fn_8006164C(void *arg0, void *arg1) {
+void fn_8006164C(void *arg0, void * __restrict arg1) {
     M2C_UNK fn_803A1240();
-    typedef struct {
-        f32 x;
-        f32 y;
-        f32 z;
-        f32 w;
-    } Vec4;
+    typedef struct { f32 x; f32 y; f32 z; f32 w; } Vec4;
     Vec4 sp18;
     Vec4 sp8;
     f32 qw, qz, qy, qx;
     f32 px, py, pz;
-
     fn_803A1240(&sp8, arg1, arg0);
     sp18 = sp8;
     qx = M2C_FIELD(arg1, f32 *, 0);
