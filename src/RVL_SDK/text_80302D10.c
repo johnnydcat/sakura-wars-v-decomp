@@ -3857,8 +3857,10 @@ void __DVDClearWaitingQueue(void) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        WaitingQueue_804E5EB0[i].next = &WaitingQueue_804E5EB0[i];
-        WaitingQueue_804E5EB0[i].prev = &WaitingQueue_804E5EB0[i];
+        void *q;
+        q = (void *)&WaitingQueue_804E5EB0[i];
+        M2C_FIELD(q, void **, 0) = q;
+        M2C_FIELD(q, void **, 4) = q;
     }
 }
 
@@ -9658,13 +9660,15 @@ void fn_803146F0(void) {
     extern void *__GXData;
     u32 reg0 = 0x550003FF;
     u32 reg1 = 0x560003FF;
+    volatile u8 *p8;
     void *gx;
 
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
+    p8 = (volatile u8 *) 0xCC008000;
+    *p8 = 0x61;
+    *(volatile u32 *) p8 = reg0;
     gx = __GXData;
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
+    *p8 = 0x61;
+    *(volatile u32 *) p8 = reg1;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 #pragma opt_common_subs reset
@@ -11181,11 +11185,11 @@ M2C_UNK fn_80316BC0(M2C_UNK arg0, M2C_UNK arg1) {
 
 void fn_80316BF0(s32 arg0, s32 arg1) {
     extern void *__GXData;
-    u32 reg;
+    u32 reg = 0;
 
-    reg = __rlwimi(0, arg1, 0, 31, 31);
-    reg = __rlwimi(reg, arg0, 1, 30, 30);
     reg = __rlwimi(reg, 0x44, 24, 0, 7);
+    reg = __rlwimi(reg, arg1, 0, 31, 31);
+    reg = __rlwimi(reg, arg0, 1, 30, 30);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(__GXData, u16 *, 2) = 0;
@@ -11476,14 +11480,14 @@ void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg
 #pragma opt_strength_reduction off
 #pragma scheduling off
 void fn_803171F0(__vec2x32float__ *dst) {
- extern void *__GXData;
- __vec2x32float__ c,b,a;
- a=M2C_FIELD(__GXData,__vec2x32float__ *,0x544);
- b=M2C_FIELD(__GXData,__vec2x32float__ *,0x54C);
- c=M2C_FIELD(__GXData,__vec2x32float__ *,0x554);
- *dst=a;
- dst[1]=b;
- dst[2]=c;
+    extern void *__GXData;
+    __vec2x32float__ c, b, a;
+    a = M2C_FIELD(__GXData, __vec2x32float__ *, 0x544);
+    b = M2C_FIELD(__GXData, __vec2x32float__ *, 0x54C);
+    c = M2C_FIELD(__GXData, __vec2x32float__ *, 0x554);
+    dst[0] = a;
+    dst[1] = b;
+    dst[2] = c;
 }
 #pragma scheduling reset
 #pragma opt_strength_reduction reset
