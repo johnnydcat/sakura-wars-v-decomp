@@ -7,6 +7,12 @@ static inline f32 WriterScale7CB0(f32 value, f32 scale) { return value * scale; 
 static inline f32 WriterAdvance7CB0(s32 value, f32 scale) { return (f32)-value * scale; }
 #pragma pop
 typedef struct TextureState3470 { s32 kind; u32 image; s32 wrapS,wrapT; } TextureState3470;
+#pragma push
+#pragma always_inline on
+static inline s32 TextureStateDifferent3470(const TextureState3470 *a, const TextureState3470 *b) {
+ return a->kind != b->kind || a->image != b->image || a->wrapS != b->wrapS || a->wrapT != b->wrapT;
+}
+#pragma pop
 #include "stdarg.h"
 typedef struct ColorBytes2B { u8 r,g,b,a; } ColorBytes2B;
 typedef union Color2B { u32 value; ColorBytes2B c; } Color2B;
@@ -229,6 +235,8 @@ M2C_FIELD(arg0,f32 *,0x2C)+=width;
 return width;
 }
 
+#pragma cplusplus on
+#pragma push
 #pragma fp_contract off
 #pragma global_optimizer off
 extern "C" void fn_802B3470(void *arg0,void *arg1,f32 x,f32 y,f32 z) {
@@ -238,14 +246,13 @@ void fn_80314FD0(void *,s32,s32,s32,s32,s32,f32,f32,f32);
 void fn_80315350(void *,s32);
 extern TextureState3470 lbl_804A65C0;
 extern const f32 lbl_80575220;
-s32 changed=0;
 u8 tex[32];
 TextureState3470 state;
 f32 right,bottom;
 u16 u0,v0,u1,v1;
 u8 width,height;
 u16 tx,ty,tw,th;
-
+bool changed=false;
 width=M2C_FIELD(arg1,u8*,5); height=M2C_FIELD(arg1,u8*,7);
 tx=M2C_FIELD(arg1,u16*,0x10); ty=M2C_FIELD(arg1,u16*,0x12);
 tw=M2C_FIELD(arg1,u16*,0xC); th=M2C_FIELD(arg1,u16*,0xE);
@@ -256,7 +263,7 @@ v1=((u32)(ty+height)<<15)/th;
 right=x+(f32)width*M2C_FIELD(arg0,f32*,0x24);
 bottom=y+(f32)height*M2C_FIELD(arg0,f32*,0x28);
 state.kind=0; state.image=M2C_FIELD(arg1,s32*,0); state.wrapS=M2C_FIELD(arg0,s32*,0x38); state.wrapT=M2C_FIELD(arg0,s32*,0x3C);
-if(state.kind!=lbl_804A65C0.kind || (u32)state.image!=(u32)lbl_804A65C0.image || state.wrapS!=lbl_804A65C0.wrapS || state.wrapT!=lbl_804A65C0.wrapT) changed=1;
+if(state.kind!=lbl_804A65C0.kind || (u32)state.image!=(u32)lbl_804A65C0.image || state.wrapS!=lbl_804A65C0.wrapS || state.wrapT!=lbl_804A65C0.wrapT) changed=true;
 if(changed) {
 fn_80314D70(tex,state.image,tw,th,M2C_FIELD(arg1,u32*,8),0,0,0);
 fn_80314FD0(tex,M2C_FIELD(arg0,s32*,0x38),M2C_FIELD(arg0,s32*,0x3C),0,0,0,lbl_80575220,lbl_80575220,lbl_80575220);
@@ -292,8 +299,8 @@ fn_803139F0(0x80,0,4);
 *(volatile u16*)0xCC008000=u0;
 *(volatile u16*)0xCC008000=v1;
 }
-#pragma global_optimizer reset
-#pragma fp_contract reset
+#pragma pop
+#pragma cplusplus reset
 #pragma cplusplus reset
 
 void *fn_802B36F0(void *arg0) {
@@ -361,6 +368,8 @@ f32 fn_802B3840(void *arg0) {
 }
 #pragma scheduling reset
 
+#pragma push
+#pragma opt_propagation off
 f32 fn_802B38C0(Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
@@ -370,7 +379,6 @@ Obj802B42E0 obj;
 f32 rect[4];
 va_list ap;
 extern const f32 lbl_80575244;
-s32 v0;
 void * v60t;
 s32 v58t;
 s32 v5Ct;
@@ -397,6 +405,7 @@ s32 v4;
 s32 v3;
 s32 v2;
 s32 v1;
+s32 v0;
 s32 n;
 char *buf;
 rect[0] = lbl_80575244;
@@ -410,8 +419,7 @@ if (lbl_80570218 != NULL) buf = (char *)lbl_80570218;
 else buf = (char *)__alloca(lbl_8056F5D8);
 n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
 if (n > lbl_8056F5D8 - 1) n = lbl_8056F5D8 - 1;
-{
-s32 v0 = arg0->head.v[0];
+v0 = arg0->head.v[0];
 v1 = arg0->head.v[1];
 v2 = arg0->head.v[2];
 v3 = arg0->head.v[3];
@@ -469,7 +477,7 @@ obj.tail.unk60 = v60t;
 fn_802B31E0(&obj, 0);
 return rect[2] - rect[0];
 }
-}
+#pragma pop
 
 f32 fn_802B3AD0(Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
