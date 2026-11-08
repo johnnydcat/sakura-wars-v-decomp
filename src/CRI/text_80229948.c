@@ -1093,10 +1093,6 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
 } SavedState;
-
-static inline void copySavedInfo(SavedInfo *dst, SavedInfo *src) {
-    *dst = *src;
-}
 SavedState lbl_80489F58;
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
@@ -15739,16 +15735,39 @@ static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, v
  }
 }
 
-#pragma push
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
 void fn_80249288(void) {
+ s32 fn_80245BD0(void);
+ M2C_UNK fn_803540A0(volatile void *);
+ M2C_UNK fn_80354340(void *);
+ M2C_UNK fn_803546C0(s32,s32);
  extern volatile s32 lbl_80462198[];
  volatile s32 *p=lbl_80462198;
- fn_80249288_Update(p, p+4, p+0x68/4);
+ s32 result;
+ volatile s32 *settings;
+ volatile s32 *callback;
+ s32 zero;
+ void (*func)(s32);
+ zero=0;
+ settings=p+4;
+ callback=p+0x68/4;
+ while(p[0x9E8/4]==1) {
+ p[0x54/4]++;
+ result=fn_80245BD0();
+ if(result==0 || p[0x44/4]==1) {
+ if(p[0x44/4]==1) {
+ p[0x44/4]=zero;
+ fn_803546C0((s32)(p+0x398/4),settings[6]);
+ }
+ func=(void (*)(s32))callback[0];
+ if(func) func(callback[1]);
+ if(result==0 && p[8/4]==1) fn_803540A0(p+0x6B8/4);
+ fn_80354340((void *)(p+0x398/4));
+ }
+ }
  p[0x390/4]=1;
 }
-#pragma pop
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -25523,6 +25542,7 @@ void fn_8025D9C8(void) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 void fn_8025DC58(void) {
+    typedef struct { u8 first; } ByteT;
     extern u8 lbl_803D1550[];
     extern u8 lbl_80472390[];
     u8 *base;
@@ -25540,12 +25560,12 @@ void fn_8025DC58(void) {
     *(u8 **) (base + 0x6A8) = base + 0x6B0;
     *(u8 **) (base + 0x510) = base + 0x518;
     *(u8 **) (base + 0x618) = base + 0x620;
-    *(u8 **) (base + 0x1648) = base;
+    *(u8 **) (base + 0x1648) = &((ByteT *) lbl_80472390)->first;
     *(u8 **) (base + 0x400) = base + 0x408;
     *(u8 **) (base + 0x488) = base + 0x490;
     *(u8 **) (base + 0x164C) = base + 0xC30;
     *(u8 **) (base + 0x1650) = base + 0x1030;
-    *(u8 **) (base + 0x1654) = tbl;
+    *(u8 **) (base + 0x1654) = &((ByteT *) lbl_803D1550)->first;
     *(u8 **) (base + 0x1658) = tbl + 0x20;
     *(u8 **) (base + 0x165C) = tbl + 0x40;
     *(u8 **) (base + 0x1660) = tbl + 0x60;
@@ -46625,8 +46645,8 @@ void *fn_80290E2C(s32 arg0) {
     u8 *dst = lbl_8048AA20;
     s32 begin;
 
-    lbl_80570114 = (u8 *) arg0;
     begin = lbl_80415778[0];
+    lbl_80570114 = (u8 *) arg0;
     memcpy(dst, (u8 *) arg0 + begin, offset[1] - begin);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
