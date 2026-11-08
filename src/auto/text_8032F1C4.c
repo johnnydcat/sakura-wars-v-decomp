@@ -1991,6 +1991,8 @@ return small[2] - small[0];
 }
 
 #pragma use_lmw_stmw off
+#pragma push
+#pragma opt_propagation off
 f32 fn_80332C00(const Obj80333770 *arg0, char *fmt, ...) {
 M2C_UNK vsnprintf();
 extern M2C_UNK lbl_80425590[24];
@@ -2000,17 +2002,17 @@ M2C_UNK fn_80334540();
 f32 rect[4];
 va_list ap;
 Obj80333770 obj;
-s32 v0;
 s32 v58;
+s32 v0;
 s32 v5C;
 s32 v54;
 f32 v50;
 f32 v4C;
 s32 v48;
 f32 v44;
-u8 v43;
-u8 v42;
-u16 v40;
+s32 v43;
+s32 v42;
+s32 v40;
 s32 v15;
 s32 v14;
 s32 v13;
@@ -2035,6 +2037,7 @@ rect[3] = lbl_803D8520[0];
 __builtin_va_info(&ap);
 if (lbl_804E7410[0] != 0) { buf = (char *)lbl_804E7410[0]; } else { buf = (char *)__alloca(lbl_80425590[0]); }
 len = vsnprintf(buf, lbl_80425590[0], fmt, ap);
+v0 = arg0->head[0];
 v1 = arg0->head[1];
 v2 = arg0->head[2];
 v3 = arg0->head[3];
@@ -2060,7 +2063,6 @@ v50 = arg0->unk50;
 v54 = arg0->unk54;
 v58 = arg0->unk58;
 v5C = arg0->unk5C;
-v0 = arg0->head[0];
 obj.head[0] = v0;
 obj.head[1] = v1;
 obj.head[2] = v2;
@@ -2091,6 +2093,7 @@ fn_80334540(&obj, rect, buf, len);
 fn_8032F9B0(&obj, 0);
 return rect[3] - rect[1];
 }
+#pragma pop
 #pragma push
 #pragma opt_propagation off
 void fn_80332E00(const Obj80333770 *arg0, s32 arg1, char *fmt, ...) {
