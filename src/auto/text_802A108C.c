@@ -2223,7 +2223,7 @@ fn_80215728(buckets,fn_802A4490,12,128);fn_80351AB0((s32)lock);
 
 #pragma cplusplus on
 #pragma scheduling on
-extern "C" s32 fn_802A5150(s32 arg0, s32 arg1_) {
+extern "C" s32 fn_802A5150(const void *arg0, s32 arg1_) {
 #pragma dont_inline on
     u32 sp20[8];
     u32 sp10[4];
@@ -2234,10 +2234,9 @@ extern "C" s32 fn_802A5150(s32 arg0, s32 arg1_) {
     s32 base;
     u32 i;
     u32 idx;
-    u32 arg1;
+    u32 arg1 = arg1_;
 
     obj = M2C_FIELD(arg0, VLookup **, 0x1C);
-    arg1 = arg1_;
     if (obj != NULL) {
         r = obj->get();
         if (r != 0) return r;
