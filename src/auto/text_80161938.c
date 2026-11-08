@@ -7997,7 +7997,6 @@ void fn_801718B8(void *arg0, void *arg1, void *arg2, void *arg3) {
     void fn_8039E270(void *, s32);
     M2C_UNK fn_801CAD48(void *, void *, s32, void *, void *);
     extern void *lbl_8056FF30;
-    extern f32 lbl_80573204;
     extern const f32 lbl_80573200, lbl_80573210, lbl_80573214, lbl_80573234, lbl_80573238, lbl_8057323C, lbl_80573240, lbl_80573244, lbl_80573248, lbl_8057324C;
     extern void *lbl_8056FFBC;
     QuatA040 a;
