@@ -290,18 +290,20 @@ static inline s32 TRKEnableTrace(void) {
     M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) = (M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) | 0x400) & ~0x8000;
     return 0;
 }
-static inline void TRKStepDecrement(s32 *s) {
+static inline void TRKStepDecrement(void) {
+    extern u8 lbl_8044DF58[24];
+    s32 *s = (s32 *)(u32)lbl_8044DF58;
+
     if (s[1] == 0) {
         s[2]--;
     }
 }
 static inline void TRKDoStep(void) {
     M2C_UNK TRKTargetSetStopped(M2C_UNK);
-    extern u8 lbl_8044DF58[24];
     s32 err = TRKEnableTrace();
 
     if (err == 0) {
-        TRKStepDecrement((s32 *)(u32)lbl_8044DF58);
+        TRKStepDecrement();
     }
     TRKTargetSetStopped(0);
 }
