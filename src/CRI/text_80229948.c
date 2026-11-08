@@ -14456,7 +14456,7 @@ void fn_80245DA8(void) {
 }
 #pragma push
 #pragma global_optimizer on
-#pragma peephole on
+#pragma peephole off
 #pragma opt_propagation on
 #pragma opt_strength_reduction on
 #pragma opt_common_subs on
@@ -14467,7 +14467,7 @@ s32 result; s32 old;
 if(state->unk3F8) result=((s32 (*)(s32 *))state->unk3F8)(arg0);
 else {
 if(state->callbacks[0].fn) {
-state->callbacks[0].fn(HookCallback_GetArg(state->callbacks));
+state->callbacks[0].fn(HookCallback_GetArg(&state->callbacks[0]));
 if(state->depth==0) state->state=1;
 state->depth++;
 }
@@ -14478,7 +14478,7 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-state->callbacks[1].fn(HookCallback_GetArg(state->callbacks+1));
+state->callbacks[1].fn(HookCallback_GetArg(&state->callbacks[1]));
 }
 }
 return result;
@@ -24993,13 +24993,12 @@ void fn_8025AF9C(void *arg0) {
     u8 *b;
     s32 stride;
     s32 count;
-    s32 p1,p2,p3,p4,p0,p5,p6,p7;
-    s32 prev,cur;
     a=M2C_FIELD(arg0,u8**,0x24);
     b=M2C_FIELD(arg0,u8**,0x28);
     out=M2C_FIELD(arg0,u32**,0x18);
     stride=M2C_FIELD(arg0,s32*,0x20);
     for(count=0;count<8;count++) {
+        s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
         s32 a0=a[0], b0=b[0];
         __dcbt(b,stride);
         prev=b0+a0;
@@ -25816,12 +25815,17 @@ void fn_8025E2F8(void *arg0) {
  void fn_8025E518(void *,s32,s32 *,void *,void *);
  void fn_8025E67C(void *,void *,s32);
  s32 offsets[2];
- s32 c,e,d;
+ s32 a,b,c,e,d;
+ s32 a8,b8,b16;
  u8 *q2;
  CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xC0C));
  fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
  q2=(u8*)arg0+0xAA0;
- CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xC40));
+ a=M2C_FIELD(arg0,s32*,0xCDC);
+ b=M2C_FIELD(arg0,s32*,0xCE0);
+ a8=a*8; a*=16; b8=b*8; b16=b*16;
+ offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
+ offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
  c=M2C_FIELD(arg0,s32*,0xC38);
  M2C_FIELD(q2,s32*,0x4)=M2C_FIELD(arg0,s32*,0xC34)+offsets[0];
  M2C_FIELD(q2,s32*,0xC)=c+offsets[0];
