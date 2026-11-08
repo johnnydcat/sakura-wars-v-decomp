@@ -4172,12 +4172,10 @@ typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEnt
 #pragma opt_common_subs off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 i;
-    SumEntry *entry;
-    s32 sum;
-    entry = fn_800A9994(arg0, arg1);
-    sum = 0;
+    SumEntry *entry = fn_800A9994(arg0, arg1);
+    s32 sum = 0;
     for (i = 0; i < entry->count; i++) {
-        sum += entry->items[i].value;
+        sum = sum + entry->items[i].value;
     }
     return sum;
 }
@@ -6492,7 +6490,6 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
     return (s32)arg0;
 }
-#pragma pop
 #pragma use_lmw_stmw reset
 #pragma pop
 #pragma global_optimizer off
@@ -9719,7 +9716,8 @@ obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
 }
 #pragma pop
 #pragma push
-#pragma global_optimizer off
+#pragma opt_dead_assignments off
+#pragma opt_loop_invariants off
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
