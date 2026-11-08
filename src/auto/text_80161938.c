@@ -38,7 +38,6 @@ static inline QuatA040 conjugateA040(const QuatA040 *q) {
  QuatA040 r; r.x=-q->x; r.y=-q->y; r.z=-q->z; r.w=q->w; return r;
 }
 static inline void setA040(QuatA040 *q, f32 x, f32 y, f32 z, f32 w) { q->x=x; q->y=y; q->z=z; q->w=w; }
-static inline void resetPosA040(void *p, f32 w, f32 v) { M2C_FIELD(p,f32*,8)=v; M2C_FIELD(p,f32*,4)=v; M2C_FIELD(p,f32*,0)=v; M2C_FIELD(p,f32*,0xC)=w; }
 static inline void assignA040(QuatA040 *q, const QuatA040 *r) { q->x=r->x; q->y=r->y; q->z=r->z; q->w=r->w; }
 extern void *lbl_8056FFE8;
 void *fn_8019F284(void *, s32);
