@@ -209,13 +209,7 @@ extern const f32 lbl_80570E88, lbl_80570E98;
 typedef struct Unk80014E60Entry { f32 unk0; u32 unk4; u64 unk8; s16 unk10[8]; } Unk80014E60Entry;
 typedef struct Unk80014E60 { u8 pad0[0x1C0]; s32 unk1C0; u8 pad1C4[0x14]; Unk80014E60Entry *unk1D8, *unk1DC; f32 unk1E0, unk1E4; u64 unk1E8; s16 unk1F0[8]; } Unk80014E60;
 typedef struct Vec4_8003EB0C { f32 x, y, z, w; } Vec4_8003EB0C;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SetVec4D03C(Vec4_8003EB0C *dst, f32 w, f32 z, f32 y, f32 x) {
-dst->x=x; dst->y=y; dst->z=z; dst->w=w;
-}
-#pragma pop
+
 typedef struct Vec3_80025B28 { f32 x, y, z; } Vec3_80025B28;
 static inline void SplineNode27A10(void *node, f32 time, const f32 *v,f32 zero) {
  void fn_8037ED84(void*,f32,f32,f32,f32,f32,f32,f32,f32,f32);
@@ -3141,8 +3135,10 @@ f32 unk8;
 u16 unk6;
 Unk8000F39C *dest;
 u16 unk4;
+s32 *g;
 u32 unk0;
 dest=(Unk8000F39C*)lbl_8043B210;
+g=lbl_8043B210;
 unk0=M2C_FIELD(arg0,u32*,0);
 unk4=M2C_FIELD(arg0,u16*,4);
 unk6=M2C_FIELD(arg0,u16*,6);
@@ -3164,7 +3160,7 @@ unk50=M2C_FIELD(arg0,u32*,80);
 unk54=M2C_FIELD(arg0,u32*,84);
 unk58=M2C_FIELD(arg0,u32*,88);
 unk5C=M2C_FIELD(arg0,u32*,92);
-M2C_FIELD(lbl_8043B210,u32*,0)=unk0;
+M2C_FIELD(g,u32*,0)=unk0;
 dest->unk4=unk4;
 dest->unk6=unk6;
 dest->unk8=unk8;
@@ -35649,8 +35645,8 @@ void fn_8005B3FC(void *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
     }
 }
 #pragma push
-#pragma opt_common_subs on
-#pragma global_optimizer on
+#pragma dont_inline off
+#pragma always_inline on
 void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3) {
  M2C_UNK fn_8036B194(void *, void *, s32, s32);
  M2C_UNK fn_8039E528(f32 *, void *);
@@ -35673,8 +35669,8 @@ void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  break;
  }
  case 0: case 1:
- w=arg3->w; z=arg3->z; y=arg3->y; x=arg3->x;
- arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w;
+ x=arg3->x; y=arg3->y; z=arg3->z; w=arg3->w;
+ SetVec4D03C(arg1,x,y,z,w);
  break;
  case 2:
  fn_8039E528((f32 *)arg1,(void *)arg2);
