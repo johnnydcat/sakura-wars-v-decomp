@@ -549,6 +549,13 @@ extern s32 lbl_8044ED58;
 typedef struct CriLogEntry { u8 type, phase; u16 serial; void *object; s32 arg0, arg1; } CriLogEntry;
 extern u8 lbl_8044EC38[256];
 extern u8 lbl_8044ED38[32];
+static inline void CriLog_Put(u8 type, u8 phase, u16 serial, void *object, s32 a0, s32 a1) {
+    s32 index = lbl_8044ED58 % 16;
+    CriLogEntry *entry = (CriLogEntry *)(lbl_8044EC38 + index * 16);
+    entry->type = type; entry->phase = phase; entry->serial = serial;
+    entry->object = object; entry->arg0 = a0; entry->arg1 = a1;
+    lbl_8044ED58 = index + 1;
+}
 #pragma push
 #pragma sdata_threshold 0
 extern s16 *lbl_804728A0, *lbl_804729A8;
@@ -21821,6 +21828,8 @@ extern u8 lbl_80471DA8[], lbl_803D1258[];
 #pragma sdata_threshold 0
 extern s32 lbl_804739E4,lbl_804739E8,lbl_804739EC,lbl_804739F0,lbl_804739F4,lbl_804739F8;
 #pragma pop
+#pragma push
+#pragma scheduling 7400
 M2C_UNK memcpy(void*,const void*,u32);
 void fn_802864A0(s32*,s32*,u32);
 void fn_802609AC(s32,s32,s32,s32,s32,s32,s32,s32);
@@ -21867,6 +21876,7 @@ M2C_FIELD(arg0,s32*,0x1224)=0x10;
 M2C_FIELD(arg0,s32*,0x1228)=lbl_804739E4-0x20;
 M2C_FIELD(arg0,s32*,0x122C)=0x0F;
 fn_802609AC(lbl_804739E4-0x20,0x10,lbl_804739E8-0x20,0x11,lbl_804739EC-0x20,0x12,lbl_804739F0-0x20,0x13);
+#pragma pop
 }
 #pragma use_lmw_stmw reset
 
