@@ -8389,7 +8389,6 @@ M2C_UNK fn_801727E0(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 
     typedef struct { QuatA040 origin, dir; } Ray8;
     extern void *lbl_8056FF88;
     extern const f32 lbl_80573200;
-    extern f32 lbl_80573204;
     extern const f32 lbl_80573250;
     void fn_80175364(s32 *, u32);
     M2C_UNK fn_803A1240(void *, void *, void *);
