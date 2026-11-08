@@ -51,7 +51,7 @@ extern const CriCoeffConstants lbl_803CC5F8;
 typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma force_active on
-u8 lbl_80471E28[0x28];
+extern u8 lbl_80471E28[];
 static u8 table802580C8B[0x50];
 static u8 table802580C8C[0x28];
 static u8 table802580C8D[0x28];
@@ -14463,21 +14463,24 @@ s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 s32 result; s32 old;
+HookCallback *cb;
 if(state->unk3F8) result=((s32 (*)(s32 *))state->unk3F8)(arg0);
 else {
-if(state->callbacks[0].fn) {
-state->callbacks[0].fn(HookCallback_GetArg(&state->callbacks[0]));
+cb=&state->callbacks[0];
+if(cb->fn) {
+cb->fn(cb->arg);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
 old=*arg0; *arg0=1; result=old!=1;
-if(state->callbacks[1].fn) {
+cb=&state->callbacks[1];
+if(cb->fn) {
 state->depth--;
 if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-state->callbacks[1].fn(HookCallback_GetArg(&state->callbacks[1]));
+cb->fn(cb->arg);
 }
 }
 return result;
@@ -23268,15 +23271,14 @@ void fn_802580C8(void) {
     extern void fn_8025ED50();
     extern void fn_8025F704();
     extern u8 lbl_80471E28[];
-    
 
     memset(&((Unk802580C8Entry*)lbl_80471E28)[0], 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8B), 0, 0x50);
     memset(((Unk802580C8Entry*)table802580C8C), 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8D), 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8E), 0, 0x28);
-    
-((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
+
+    ((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
     ((Unk802580C8Entry*)lbl_80471E28)[0].unk8 = fn_8025ED50;
     ((Unk802580C8Entry*)lbl_80471E28)[0].unkC = fn_8025F704;
     ((Unk802580C8Entry*)table802580C8B)[0].unk4 = fn_8025DFF0;
@@ -25028,8 +25030,9 @@ s32 fn_8025B0B8(void) {
 #pragma push
 #pragma push
 #pragma push
+#pragma push
+#pragma global_optimizer off
 void fn_8025B0C0(s32 arg0) {
-    typedef struct { s16 first; } Work8025Head;
     void fn_8025B1C4(void);
     void fn_8025B6D8(void);
     void fn_8025BA74(void);
@@ -25056,7 +25059,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(&((Work8025Head *)base)->first);
+    fn_8025C3FC(base + 0);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
