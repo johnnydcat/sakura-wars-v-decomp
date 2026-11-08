@@ -413,10 +413,9 @@ typedef struct ConnEntry {
 } ConnEntry;
 #pragma push
 #pragma dont_inline off
-static inline u16 ConnStart(ConnEntry *conn, void *addr) {
-    u16 fn_802F1310(s32, void *);
-    conn->state = 1;
-    return fn_802F1310(1, addr);
+static inline void SetL2capState(u8 *obj, u8 state, u8 active) {
+    obj[0x6C] = state;
+    obj[0x71] = active;
 }
 #pragma pop
 typedef struct ConnFlags {
