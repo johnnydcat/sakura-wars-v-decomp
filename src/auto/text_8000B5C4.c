@@ -781,6 +781,19 @@ static inline void SetVec3One_800376C4(f32 *dst, f32 x, f32 y, f32 z) {
     dst[3] = lbl_805711B4;
 }
 
+static inline void CenterBoundsW_8005E058(void *arg0, f32 x, f32 y, f32 z, f32 w) {
+ extern const f32 lbl_8057165C;
+ f32 dx=M2C_FIELD(arg0,f32 *,0x54)-x;
+ f32 dy=M2C_FIELD(arg0,f32 *,0x58)-y;
+ f32 dz=M2C_FIELD(arg0,f32 *,0x5C)-z;
+ M2C_FIELD(arg0,f32 *,0x50)=w;
+ M2C_FIELD(arg0,f32 *,0x5C)=dz*lbl_8057165C;
+ M2C_FIELD(arg0,f32 *,0x58)=dy*lbl_8057165C;
+ M2C_FIELD(arg0,f32 *,0x54)=dx*lbl_8057165C;
+ M2C_FIELD(arg0,f32 *,0x44)=x+M2C_FIELD(arg0,f32 *,0x54);
+ M2C_FIELD(arg0,f32 *,0x48)=y+M2C_FIELD(arg0,f32 *,0x58);
+ M2C_FIELD(arg0,f32 *,0x4C)=z+M2C_FIELD(arg0,f32 *,0x5C);
+}
 static inline void CenterBounds_8005E058(void *arg0, f32 x, f32 y, f32 z) {
  extern const f32 lbl_80571654, lbl_8057165C;
  f32 dx=M2C_FIELD(arg0,f32 *,0x54)-x;
@@ -15466,8 +15479,9 @@ void *ctx;
 s32 old;
 void *restore,*state;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
-switch(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)) {
-case 0: return;
+for(;;) {
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)!=0) break;
+return;
 }
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
@@ -38644,12 +38658,7 @@ void *fn_80060E50(void *arg0) {
  for(;i<count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
  group=*(void**)((u8*)M2C_FIELD(M2C_FIELD(self,void**,8),void**,4)+offset);
- if(i==M2C_FIELD(self,u32*,0x10)) {
- node=M2C_FIELD(self,void**,0x14);
- if(node==NULL) node=M2C_FIELD(group,void**,0x48);
- } else {
- node=M2C_FIELD(group,void**,0x48);
- }
+ node=SavedNode80060E50(self,group,i);
  end=(u8*)group+0x70;
  for(;node!=end;node=M2C_FIELD(node,void**,0x48)) {
  if(node!=M2C_FIELD(self,void**,4)&&TestCollision80060E50(M2C_FIELD(self,void**,4),node,M2C_FIELD(self,s32*,0xC))&&
