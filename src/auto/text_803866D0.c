@@ -19149,12 +19149,10 @@ static inline s32 fn_803ACF94_alloc(void *arg0, s32 size) {
 }
 
 static inline s32 fn_803ACF94_copy(void *arg0, void *data, s32 size) {
-    void *p = data;
-    s32 n = size;
-    if (p == NULL || n <= 0) {
+    if (data == NULL || size <= 0) {
         return 0;
     }
-    return fn_803ACD98(arg0, p, n);
+    return fn_803ACD98(arg0, data, size);
 }
 
 #pragma opt_lifetimes off
