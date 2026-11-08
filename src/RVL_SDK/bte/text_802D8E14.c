@@ -1,7 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef u8 BteArg944;
-typedef s32 BteArg822C;
+typedef u8 BteArg822C;
 
 
 
@@ -11708,11 +11708,11 @@ u8 *p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),8,3,arg2);
 if(p==0) {
 if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB44);
 } else {
-u8 *s=p+0x14;
-*s++=0;*s++=0;
-*s++=(u8)arg1;*s++=(u8)(arg1>>8);
-*s++=(u8)arg3;*s++=(u8)(arg3>>8);
-*s++=0;*s++=0;
+u8 hi1=arg1>>8, hi3=arg3>>8;
+p[0x14]=0;p[0x15]=0;
+p[0x16]=arg1;p[0x17]=hi1;
+p[0x18]=arg3;p[0x19]=hi3;
+p[0x1a]=0;p[0x1b]=0;
 fn_802F3974(arg0,0,p);
 }
 }
