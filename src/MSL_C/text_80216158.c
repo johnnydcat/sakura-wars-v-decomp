@@ -1363,51 +1363,47 @@ M2C_UNK fn_8021864C(void *arg0, void *arg1, s32 arg2) {
 
 #pragma opt_common_subs off
 void fn_80218698(void *dst, const void *src, u32 n) {
-    u8 *d2;
-    u8 *cpd;
-    u32 *lpd;
     u32 i;
-    u32 count;
-    const u8 *s2;
     const u8 *cps;
     const u32 *lps;
+    const u8 *s2;
 
     cps = (const u8 *) src - 1;
-    cpd = (u8 *) dst - 1;
     i = -(u32) dst & 3;
+    dst = (u8 *) dst - 1;
     if (i != 0) {
         n -= i;
         do {
-            *++cpd = *++cps;
+            *++((u8 *) dst) = *++cps;
         } while (--i != 0);
     }
     lps = (const u32 *) (cps - 3);
-    lpd = (u32 *) (cpd - 3);
+    dst = (u8 *) dst - 3;
     i = n >> 5;
     if (i != 0) {
         do {
-            lpd[1] = lps[1];
-            lpd[2] = lps[2];
-            lpd[3] = lps[3];
-            lpd[4] = lps[4];
-            lpd[5] = lps[5];
-            lpd[6] = lps[6];
-            lpd[7] = lps[7];
-            *(lpd += 8) = *(lps += 8);
+            ((u32 *) dst)[1] = lps[1];
+            ((u32 *) dst)[2] = lps[2];
+            ((u32 *) dst)[3] = lps[3];
+            ((u32 *) dst)[4] = lps[4];
+            ((u32 *) dst)[5] = lps[5];
+            ((u32 *) dst)[6] = lps[6];
+            ((u32 *) dst)[7] = lps[7];
+            *(u32 *) (dst = (u32 *) dst + 8) = *(lps += 8);
         } while (--i != 0);
     }
-    count = (n & 31) >> 2;
-    if (count != 0) {
+    i = (n & 31) >> 2;
+    if (i != 0) {
         do {
-            *++lpd = *++lps;
-        } while (--count != 0);
+            *++((u32 *) dst) = *++lps;
+        } while (--i != 0);
     }
     n &= 3;
     s2 = (const u8 *) lps + 3;
-    d2 = (u8 *) lpd + 3;
+    dst = (u8 *) dst + 3;
     if (n != 0) {
         do {
-            *++d2 = *++s2;
+            *++((u8 *) dst) = *++s2;
         } while (--n != 0);
     }
 }
@@ -2168,9 +2164,9 @@ char *float2str(f64 value, char *buff, print_format format) {
                 *--p = '0';
             }
         }
-        q = dec.sig.text + dec.sig.length;
+        s = (char *)dec.sig.text + dec.sig.length;
         for (n = dec.sig.length; --n;) {
-            *--p = *--q;
+            *--p = *--s;
         }
         if (format.precision || format.alternate_form) {
             *--p = radix_marker;
@@ -2203,12 +2199,12 @@ char *float2str(f64 value, char *buff, print_format format) {
         if (int_digits + frac_digits > 509) {
             return 0;
         }
-        q = dec.sig.text + dec.sig.length;
+        s = (char *)dec.sig.text + dec.sig.length;
         for (digits = 0; digits < format.precision - frac_digits; digits++) {
             *--p = '0';
         }
         for (digits = 0; digits < frac_digits && digits < dec.sig.length; digits++) {
-            *--p = *--q;
+            *--p = *--s;
         }
         for (; digits < frac_digits; digits++) {
             *--p = '0';
@@ -2221,7 +2217,7 @@ char *float2str(f64 value, char *buff, print_format format) {
                 *--p = '0';
             }
             for (; digits < int_digits; digits++) {
-                *--p = *--q;
+                *--p = *--s;
             }
         } else {
             *--p = '0';
@@ -2244,6 +2240,8 @@ char *float2str(f64 value, char *buff, print_format format) {
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format, va_list arg, s32 check) {
+    s32 value;
+    s64 llvalue;
     char pad = ' ';
     char *format_ptr = (char *) format;
     print_format format_spec;
@@ -2284,106 +2282,100 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
         format_ptr = (char *) parse_format_80218A0C(percent, (va_list *) arg, &format_spec);
         switch (format_spec.conversion_char) {
         case 'd':
-        case 'i': {
-            s32 value;
-            s64 llvalue;
+        case 'i':
             if (format_spec.argument_options == 3) {
-                value = *(s32 *) __va_arg(arg, 1);
+                value = *(long *) __va_arg(arg, 1);
             } else if (format_spec.argument_options == 4) {
                 llvalue = *(s64 *) __va_arg(arg, 2);
             } else if (format_spec.argument_options == 6) {
                 llvalue = *(s64 *) __va_arg(arg, 2);
             } else if (format_spec.argument_options == 7) {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(unsigned long *) __va_arg(arg, 1);
             } else if (format_spec.argument_options == 8) {
-                value = *(s32 *) __va_arg(arg, 1);
+                value = *(long *) __va_arg(arg, 1);
             } else {
-                value = *(s32 *) __va_arg(arg, 1);
+                value = *(int *) __va_arg(arg, 1);
             }
             if (format_spec.argument_options == 2) {
                 value = (s16) value;
-            } else if (format_spec.argument_options == 1) {
+            }
+            if (format_spec.argument_options == 1) {
                 value = (s8) value;
             }
             if (format_spec.argument_options == 4 || format_spec.argument_options == 6) {
                 print_format temp;
                 temp = format_spec;
-                char_ptr = longlong2str(llvalue, buffer_end + 1, &temp);
+                if ((char_ptr = longlong2str(llvalue, &buffer[0x200], &temp)) == 0) goto fail;
             } else {
                 print_format temp;
                 temp = format_spec;
-                char_ptr = long2str(value, buffer_end + 1, &temp);
+                if ((char_ptr = long2str(value, &buffer[0x200], &temp)) == 0) goto fail;
             }
-            if (char_ptr == 0) goto fail;
             length = buffer_end - char_ptr;
             break;
-        }
         case 'u':
         case 'o':
         case 'x':
-        case 'X': {
-            u32 value;
-            u64 llvalue;
+        case 'X':
             if (format_spec.argument_options == 3) {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(unsigned long *) __va_arg(arg, 1);
             } else if (format_spec.argument_options == 4) {
                 llvalue = *(u64 *) __va_arg(arg, 2);
             } else if (format_spec.argument_options == 6) {
                 llvalue = *(u64 *) __va_arg(arg, 2);
             } else if (format_spec.argument_options == 7) {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(unsigned long *) __va_arg(arg, 1);
             } else if (format_spec.argument_options == 8) {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(int *) __va_arg(arg, 1);
             } else {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(unsigned int *) __va_arg(arg, 1);
             }
             if (format_spec.argument_options == 2) {
                 value = (u16) value;
-            } else if (format_spec.argument_options == 1) {
+            }
+            if (format_spec.argument_options == 1) {
                 value = (u8) value;
             }
             if (format_spec.argument_options == 4 || format_spec.argument_options == 6) {
                 print_format temp;
                 temp = format_spec;
-                char_ptr = longlong2str(llvalue, buffer_end + 1, &temp);
+                if ((char_ptr = longlong2str(llvalue, &buffer[0x200], &temp)) == 0) goto fail;
             } else {
                 print_format temp;
                 temp = format_spec;
-                char_ptr = long2str(value, buffer_end + 1, &temp);
+                if ((char_ptr = long2str(value, &buffer[0x200], &temp)) == 0) goto fail;
             }
-            if (char_ptr == 0) goto fail;
             length = buffer_end - char_ptr;
             break;
-        }
         case 'f':
         case 'F':
         case 'e':
         case 'E':
         case 'g':
         case 'G': {
-            f64 value;
+            f64 dvalue;
             if (format_spec.argument_options == 9) {
-                value = *(long double *) __va_arg(arg, 3);
+                dvalue = *(long double *) __va_arg(arg, 3);
             } else {
-                value = *(f64 *) __va_arg(arg, 3);
+                dvalue = *(f64 *) __va_arg(arg, 3);
             }
-            char_ptr = float2str(value, buffer_end + 1, format_spec);
-            if (char_ptr == 0) goto fail;
+            if ((char_ptr = float2str(dvalue, &buffer[0x200], format_spec)) == 0) goto fail;
             length = buffer_end - char_ptr;
             break;
         }
         case 'a':
         case 'A': {
-            f64 value;
-            print_format temp;
+            f64 dvalue;
             if (format_spec.argument_options == 9) {
-                value = *(long double *) __va_arg(arg, 3);
+                dvalue = *(long double *) __va_arg(arg, 3);
             } else {
-                value = *(f64 *) __va_arg(arg, 3);
+                dvalue = *(f64 *) __va_arg(arg, 3);
             }
-            temp = format_spec;
-            char_ptr = double2hex(buffer_end + 1, &temp, value);
-            if (char_ptr == 0) goto fail;
+            {
+                print_format temp;
+                temp = format_spec;
+                if ((char_ptr = double2hex(&buffer[0x200], &temp, dvalue)) == 0) goto fail;
+            }
             length = buffer_end - char_ptr;
             break;
         }
@@ -2402,13 +2394,13 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
                 char_ptr = buffer;
             } else {
                 char_ptr = *(char **) __va_arg(arg, 1);
-                if (check && char_ptr == 0) {
-                    __msl_runtime_constraint_violation_s(0, 0, -1);
-                    return -1;
-                }
-                if (char_ptr == 0) {
-                    char_ptr = "";
-                }
+            }
+            if (check && char_ptr == 0) {
+                __msl_runtime_constraint_violation_s(0, 0, -1);
+                return -1;
+            }
+            if (char_ptr == 0) {
+                char_ptr = "";
             }
             if (format_spec.alternate_form) {
                 length = *(u8 *) char_ptr;
@@ -2431,7 +2423,7 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
         case 'n': {
             s32 *ptr;
             ptr = *(s32 **) __va_arg(arg, 1);
-            if (check && ptr == 0) {
+            if (check) {
                 __msl_runtime_constraint_violation_s(0, 0, -1);
                 return -1;
             }
@@ -2463,14 +2455,14 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
             continue;
         }
         case 'c': {
-            buffer[0] = (char) *(s32 *) __va_arg(arg, 1);
             char_ptr = buffer;
+            *char_ptr = (char) *(s32 *) __va_arg(arg, 1);
             length = 1;
             break;
         }
         case '%': {
-            buffer[0] = '%';
             char_ptr = buffer;
+            *char_ptr = '%';
             length = 1;
             break;
         }
@@ -2488,6 +2480,8 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
         if (format_spec.justification_options != 0) {
             if (format_spec.justification_options == 2) {
                 pad = '0';
+            } else {
+                pad = ' ';
             }
             if ((*char_ptr == '+' || *char_ptr == '-' || *char_ptr == ' ') && pad == '0') {
                 if (((s32 (*)(void *, const char *, u32)) output_fn)(output_arg, char_ptr, 1) == 0) {
@@ -2504,8 +2498,8 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
                 if (((s32 (*)(void *, const char *, u32)) output_fn)(output_arg, char_ptr, 2) == 0) {
                     return -1;
                 }
-                char_ptr += 2;
                 length -= 2;
+                char_ptr += 2;
             }
             while (num_chars < format_spec.field_width) {
                 if (((s32 (*)(void *, const char *, u32)) output_fn)(output_arg, &pad, 1) == 0) {
@@ -2513,13 +2507,11 @@ s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format,
                 }
                 num_chars++;
             }
-            if (length != 0 && ((s32 (*)(void *, const char *, u32)) output_fn)(output_arg, char_ptr, length) == 0) {
-                return -1;
-            }
-        } else {
-            if (length != 0 && ((s32 (*)(void *, const char *, u32)) output_fn)(output_arg, char_ptr, length) == 0) {
-                return -1;
-            }
+        }
+        if (length != 0 && ((s32 (*)(void *, const char *, u32)) output_fn)(output_arg, char_ptr, length) == 0) {
+            return -1;
+        }
+        if (format_spec.justification_options == 0) {
             while (num_chars < format_spec.field_width) {
                 char left_pad = ' ';
                 if (((s32 (*)(void *, const char *, u32)) output_fn)(output_arg, &left_pad, 1) == 0) {
@@ -2617,6 +2609,8 @@ s32 sprintf(char *s, const char *format, ...) {
     return vsnprintf(s, 0xFFFFFFFF, format, args);
 }
 
+#pragma push
+#pragma opt_pointer_aliasing off
 char *fn_8021AED0(char *s, scan_format *format) {
     s32 c;
     s32 flag_found;
@@ -2775,6 +2769,7 @@ char *fn_8021AED0(char *s, scan_format *format) {
     *format = f;
     return s + 1;
 }
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
@@ -4218,16 +4213,14 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
                 *--p = '0';
             }
         }
-        n = d.sig.length;
-        q = &d.sig.text[n];
-        for (; --n;) {
+        for (n = d.sig.length, q = d.sig.text + d.sig.length; --n;) {
             *--p = *--q;
         }
         if (format->precision || format->alternate_form) {
             *--p = point;
         }
         *--p = d.sig.text[0];
-        if (*(volatile char *)&d.sign) {
+        if (d.sign) {
             *--p = '-';
         } else if (format->sign_options == 1) {
             *--p = '+';
@@ -4254,9 +4247,8 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
         if (int_digits + frac_digits > 0x1FD) {
             return 0;
         }
-        digits = 0;
-        q = &d.sig.text[d.sig.length];
-        for (; digits < format->precision - frac_digits; digits++) {
+        q = d.sig.text + d.sig.length;
+        for (digits = 0; digits < format->precision - frac_digits; digits++) {
             *--p = '0';
         }
         for (digits = 0; digits < frac_digits && digits < *(volatile u8 *)&d.sig.length; digits++) {
@@ -4268,7 +4260,6 @@ u16 *fn_8021F50C(u16 *buff, wprint_format *format, f64 value) {
         if (format->precision || format->alternate_form) {
             *--p = point;
         }
-        *--p = d.sig.text[0];
         if (int_digits) {
             for (digits = 0; digits < int_digits - *(volatile u8 *)&d.sig.length; digits++) {
                 *--p = '0';
@@ -4309,14 +4300,16 @@ extern const char lbl_803CA3C0[];
 s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 check) {
     extern const u16 lbl_8040C088[];
     extern const char lbl_803CA3C0[];
-    s32 total = 0;
-    u16 *format_ptr = (u16 *) format;
-    u16 *percent;
-    u16 *u16_ptr;
     u16 pad = ' ';
+    u16 *format_ptr = (u16 *) format;
     wprint_format format_spec;
+    s32 value;
+    s64 llvalue;
     u16 buffer[0x200];
     u16 *buffer_end = &buffer[0x1FF];
+    u16 *percent;
+    u16 *u16_ptr;
+    s32 total = 0;
     s32 length;
     s32 num_u16s;
     void *__va_arg(va_list, s32);
@@ -4350,21 +4343,19 @@ u32 strlen(s8 *);
         format_ptr = (u16 *) fn_8021E500(percent, (va_list *) arg, &format_spec);
         switch (format_spec.conversion_char) {
         case 'd':
-        case 'i': {
-            s32 value;
-            s64 llvalue;
+        case 'i':
             if (format_spec.argument_options == 3) {
-                value = *(s32 *) __va_arg(arg, 1);
+                value = *(long *) __va_arg(arg, 1);
             } else if (format_spec.argument_options == 4) {
                 llvalue = *(s64 *) __va_arg(arg, 2);
             } else if (format_spec.argument_options == 6) {
                 llvalue = *(s64 *) __va_arg(arg, 2);
             } else if (format_spec.argument_options == 7) {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(unsigned long *) __va_arg(arg, 1);
             } else if (format_spec.argument_options == 8) {
-                value = *(s32 *) __va_arg(arg, 1);
+                value = *(long *) __va_arg(arg, 1);
             } else {
-                value = *(s32 *) __va_arg(arg, 1);
+                value = *(int *) __va_arg(arg, 1);
             }
             if (format_spec.argument_options == 2) {
                 value = (s16) value;
@@ -4372,34 +4363,30 @@ u32 strlen(s8 *);
             if (format_spec.argument_options == 4 || format_spec.argument_options == 6) {
                 wprint_format temp;
                 temp = format_spec;
-                u16_ptr = fn_8021ECD4(llvalue, buffer_end + 1, &temp);
+                if ((u16_ptr = fn_8021ECD4(llvalue, &buffer[0x200], &temp)) == 0) goto fail;
             } else {
                 wprint_format temp;
                 temp = format_spec;
-                u16_ptr = fn_8021EA90(value, buffer_end + 1, temp);
+                if ((u16_ptr = fn_8021EA90(value, &buffer[0x200], temp)) == 0) goto fail;
             }
-            if (u16_ptr == 0) goto fail;
             length = buffer_end - u16_ptr;
             break;
-        }
         case 'u':
         case 'o':
         case 'x':
-        case 'X': {
-            u32 value;
-            u64 llvalue;
+        case 'X':
             if (format_spec.argument_options == 3) {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(unsigned long *) __va_arg(arg, 1);
             } else if (format_spec.argument_options == 4) {
                 llvalue = *(u64 *) __va_arg(arg, 2);
             } else if (format_spec.argument_options == 6) {
                 llvalue = *(u64 *) __va_arg(arg, 2);
             } else if (format_spec.argument_options == 7) {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(unsigned long *) __va_arg(arg, 1);
             } else if (format_spec.argument_options == 8) {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(int *) __va_arg(arg, 1);
             } else {
-                value = *(u32 *) __va_arg(arg, 1);
+                value = *(unsigned int *) __va_arg(arg, 1);
             }
             if (format_spec.argument_options == 2) {
                 value = (u16) value;
@@ -4407,45 +4394,39 @@ u32 strlen(s8 *);
             if (format_spec.argument_options == 4 || format_spec.argument_options == 6) {
                 wprint_format temp;
                 temp = format_spec;
-                u16_ptr = fn_8021ECD4(llvalue, buffer_end + 1, &temp);
+                if ((u16_ptr = fn_8021ECD4(llvalue, &buffer[0x200], &temp)) == 0) goto fail;
             } else {
                 wprint_format temp;
                 temp = format_spec;
-                u16_ptr = fn_8021EA90(value, buffer_end + 1, temp);
+                if ((u16_ptr = fn_8021EA90(value, &buffer[0x200], temp)) == 0) goto fail;
             }
-            if (u16_ptr == 0) goto fail;
             length = buffer_end - u16_ptr;
             break;
-        }
         case 'f':
         case 'F':
         case 'e':
         case 'E':
         case 'g':
         case 'G': {
-            f64 value;
+            f64 dvalue;
             if (format_spec.argument_options == 9) {
-                value = *(long double *) __va_arg(arg, 3);
+                dvalue = *(long double *) __va_arg(arg, 3);
             } else {
-                value = *(f64 *) __va_arg(arg, 3);
+                dvalue = *(f64 *) __va_arg(arg, 3);
             }
-            { wprint_format temp=format_spec; u16_ptr = fn_8021F50C(buffer_end + 1,&temp,value); }
-            if (u16_ptr == 0) goto fail;
+            { wprint_format temp=format_spec; if ((u16_ptr = fn_8021F50C(&buffer[0x200],&temp,dvalue)) == 0) goto fail; }
             length = buffer_end - u16_ptr;
             break;
         }
         case 'a':
         case 'A': {
-            f64 value;
-            wprint_format temp;
+            f64 dvalue;
             if (format_spec.argument_options == 9) {
-                value = *(long double *) __va_arg(arg, 3);
+                dvalue = *(long double *) __va_arg(arg, 3);
             } else {
-                value = *(f64 *) __va_arg(arg, 3);
+                dvalue = *(f64 *) __va_arg(arg, 3);
             }
-            temp = format_spec;
-            u16_ptr = fn_8021EF90(buffer_end + 1, &temp, value);
-            if (u16_ptr == 0) goto fail;
+            { wprint_format temp=format_spec; if ((u16_ptr = fn_8021EF90(&buffer[0x200], &temp, dvalue)) == 0) goto fail; }
             length = buffer_end - u16_ptr;
             break;
         }
@@ -4453,7 +4434,7 @@ u32 strlen(s8 *);
 if(format_spec.argument_options==5) {
 u16_ptr=*(u16**)__va_arg(arg,1);
 if(check && !u16_ptr){__msl_runtime_constraint_violation_s(0,0,-1);return -1;}
-if(!u16_ptr)u16_ptr=(u16*)((u8*)lbl_8040C088+0x6C);
+if(!u16_ptr)u16_ptr=(u16*)lbl_8040C088+54;
 if(format_spec.alternate_form){length=(u8)*u16_ptr++;if(format_spec.precision_specified&&length>format_spec.precision)length=format_spec.precision;}
 else if(format_spec.precision_specified){u16 *found;length=format_spec.precision;found=fn_8021E4D8(u16_ptr,0,length);if(found)length=found-u16_ptr;}
 else length=fn_80220720(u16_ptr);
@@ -4464,7 +4445,7 @@ if(!str)str=(char*)lbl_803CA3C0;
 if(format_spec.alternate_form){len=(u8)*u16_ptr;if(format_spec.precision_specified&&len>format_spec.precision)len=format_spec.precision;}
 else if(format_spec.precision_specified){char *found;len=format_spec.precision;found=memchr(str,0,len);if(found)len=found-str;}
 else len=strlen((s8*)str);
-length=fn_802183B0(buffer,(s8*)str,len);if(length<0)goto fail;u16_ptr=buffer;
+if((length=fn_802183B0(buffer,(s8*)str,len))<0)goto fail;u16_ptr=buffer;
 }break;}
         case 'n': {
             s32 *ptr;
@@ -4502,8 +4483,8 @@ length=fn_802183B0(buffer,(s8*)str,len);if(length<0)goto fail;u16_ptr=buffer;
         }
 case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)__va_arg(arg,1);length=1;}else{char c=*(s32*)__va_arg(arg,1);length=fn_80218330(buffer,(u8*)&c,1);}break;}
         case '%': {
-            buffer[0] = '%';
             u16_ptr = buffer;
+            *u16_ptr = '%';
             length = 1;
             break;
         }
@@ -4521,6 +4502,8 @@ case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)_
         if (format_spec.justification_options != 0) {
             if (format_spec.justification_options == 2) {
                 pad = '0';
+            } else {
+                pad = ' ';
             }
             if ((*u16_ptr == '+' || *u16_ptr == '-' || *u16_ptr == ' ') && pad == '0') {
                 if (((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, u16_ptr, 1) == 0) {
@@ -4537,8 +4520,8 @@ case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)_
                 if (((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, u16_ptr, 2) == 0) {
                     return -1;
                 }
-                u16_ptr += 2;
                 length -= 2;
+                u16_ptr += 2;
             }
             while (num_u16s < format_spec.field_width) {
                 if (((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, &pad, 1) == 0) {
@@ -4546,13 +4529,11 @@ case 'c': {u16_ptr=buffer;if(format_spec.argument_options==5){buffer[0]=*(s32*)_
                 }
                 num_u16s++;
             }
-            if (length != 0 && ((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, u16_ptr, length) == 0) {
-                return -1;
-            }
-        } else {
-            if (length != 0 && ((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, u16_ptr, length) == 0) {
-                return -1;
-            }
+        }
+        if (length != 0 && ((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, u16_ptr, length) == 0) {
+            return -1;
+        }
+        if (format_spec.justification_options == 0) {
             while (num_u16s < format_spec.field_width) {
                 u16 left_pad = ' ';
                 if (((s32 (*)(void *, const u16 *, u32)) output_fn)(output_arg, &left_pad, 1) == 0) {
