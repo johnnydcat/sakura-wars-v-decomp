@@ -967,7 +967,7 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static inline s32 HookCallback_GetArg(HookCallback *cb) {
+static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
 typedef struct HookState {
@@ -6112,11 +6112,11 @@ s32 fn_80231F74(void *arg0, s32 arg1) {
     void fn_80230F34(void *, s32 *, s32 *);
     s32 fn_802158B4(f64);
     extern s32 lbl_80450E24[];
-    s32 sp8;
     s32 spC;
+    s32 sp8;
     s32 temp_r29;
     s32 var_r28;
-    CriIntFloat80231BE4 ua, ub, uc;
+    CriIntFloat80231BE4 ub, ua, uc;
     fn_802371E4();
     if (M2C_FIELD(arg0, s8 *, 0x72) == 0) {
         var_r28 = 0;
@@ -14464,24 +14464,21 @@ s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
 HookState *state=&lbl_80460E38;
 s32 result; s32 old;
-HookCallback *cb;
 if(state->unk3F8) result=((s32 (*)(s32 *))state->unk3F8)(arg0);
 else {
-cb=&state->callbacks[0];
-if(cb->fn) {
-cb->fn(cb->arg);
+if(state->callbacks[0].fn) {
+state->callbacks[0].fn(HookCallback_GetArg(state->callbacks));
 if(state->depth==0) state->state=1;
 state->depth++;
 }
 old=*arg0; *arg0=1; result=old!=1;
-cb=&state->callbacks[1];
-if(cb->fn) {
+if(state->callbacks[1].fn) {
 state->depth--;
 if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-cb->fn(cb->arg);
+state->callbacks[1].fn(HookCallback_GetArg(state->callbacks+1));
 }
 }
 return result;
@@ -25819,26 +25816,22 @@ void fn_8025E2F8(void *arg0) {
  void fn_8025E518(void *,s32,s32 *,void *,void *);
  void fn_8025E67C(void *,void *,s32);
  s32 offsets[2];
- s32 x,y,a,c,b,d;
- s16 h;
- u8 *q1;
+ s32 c,e,d;
+ u8 *q2;
  CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xC0C));
  fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
+ q2=(u8*)arg0+0xAA0;
  CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xC40));
- h=M2C_FIELD(arg0,s16*,0xC42);
- a=M2C_FIELD(arg0,s32*,0xC34);
- b=M2C_FIELD(arg0,s32*,0xC38);
- M2C_FIELD(arg0,s32*,0xAA4)=a+offsets[0];
- c=M2C_FIELD(arg0,s32*,0xC3C);
- M2C_FIELD(arg0,s32*,0xAAC)=b+offsets[0];
- c+=offsets[1];
- M2C_FIELD(arg0,s32*,0xAB4)=c;
- d=c+h*8;
- M2C_FIELD(arg0,s32*,0xABC)=c+8;
- M2C_FIELD(arg0,s32*,0xAC4)=d;
- M2C_FIELD(arg0,s32*,0xACC)=d+8;
- q1=(u8*)arg0+0xA90;
- fn_8025E67C(q1,(u8*)arg0+0xAA0,M2C_FIELD(arg0,s32*,0xCEC));
+ c=M2C_FIELD(arg0,s32*,0xC38);
+ M2C_FIELD(q2,s32*,0x4)=M2C_FIELD(arg0,s32*,0xC34)+offsets[0];
+ M2C_FIELD(q2,s32*,0xC)=c+offsets[0];
+ d=M2C_FIELD(arg0,s32*,0xC3C)+offsets[1];
+ M2C_FIELD(q2,s32*,0x14)=d;
+ e=d+M2C_FIELD(arg0,s16*,0xC42)*8;
+ M2C_FIELD(q2,s32*,0x1C)=d+8;
+ M2C_FIELD(q2,s32*,0x24)=e;
+ M2C_FIELD(q2,s32*,0x2C)=e+8;
+ fn_8025E67C((u8*)arg0+0xA90,q2,M2C_FIELD(arg0,s32*,0xCEC));
 }
 #pragma opt_propagation reset
 void fn_8025E3FC(void *arg0) {
@@ -25846,6 +25839,7 @@ void fn_8025E518(void *,s32,s32 *,void *,void *);
 void fn_8025E83C(void *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
+s32 a2,b2;
 s32 a8,a16,b8,b16;
 s16 count;
 u8 *dst;
@@ -25856,11 +25850,11 @@ offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xBFC);
 offsets[1]=b16+a16*M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
-a=M2C_FIELD(arg0,s32*,0xCDC);
-b=M2C_FIELD(arg0,s32*,0xCE0);
-a8=a*8; a*=16; b8=b*8; b16=b*16;
+a2=M2C_FIELD(arg0,s32*,0xCDC);
+b2=M2C_FIELD(arg0,s32*,0xCE0);
+a8=a2*8; a2*=16; b8=b2*8; b16=b2*16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
-offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
+offsets[1]=b16+a2*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
 dst=(u8*)arg0+0xAA0;
 c=M2C_FIELD(arg0,s32*,0xC38);
