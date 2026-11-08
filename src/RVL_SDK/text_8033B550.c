@@ -12270,7 +12270,7 @@ M2C_FIELD(scb,u16*,2)=0;
 M2C_FIELD(scb,u16*,0)=0;
 for(p=(u16*)(scb+0xC);(u32)p<(u32)(Scb_804EE300+0x14);p++){
 M2C_FIELD(scb,u16*,0)+=*p;
-M2C_FIELD(scb,u16*,2)+=~(u32)*p;
+M2C_FIELD(scb,u16*,2)=M2C_FIELD(scb,u16*,2)+~*p;
 }
 }
 if((u32)arg1<M2C_FIELD(Scb_804EE300,u32*,0x40))M2C_FIELD(Scb_804EE300,u32*,0x40)=arg1;
@@ -14316,7 +14316,7 @@ void fn_80356890(void) {
 }
 
 #pragma dont_inline on
-#pragma opt_propagation off
+#pragma opt_propagation reset
 s32 fn_80356A50(void) {
 extern char lbl_80435558[17];
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -14326,8 +14326,7 @@ unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
-s32 zero=0;
-ret=fn_80346BC0(lbl_80435558,63,zero);
+ret=fn_80346BC0(lbl_80435558,63,opened);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
