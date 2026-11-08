@@ -1455,7 +1455,6 @@ void *fn_800F0778(void *arg0, s32 arg1) {
 }
 
 #pragma fp_contract off
-#pragma opt_lifetimes off
 void fn_800F07E4(void *arg0) {
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
     f32 fn_801AFD10(void *, void *, void *, s32, s32, s32);
@@ -1495,8 +1494,9 @@ void fn_800F07E4(void *arg0) {
                  (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 1) ||
                 (M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x94) == 0x6D &&
                  (u32) M2C_FIELD(arg0, s32 *, 0x60) <= 3)) {
+                y = lbl_803BC278[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height;
                 fn_801AF724(obj, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(actor, s32 *, 0x90), 0, 1,
-                    lbl_803BC278[M2C_FIELD(arg0, s32 *, 0x60)] + lbl_805723AC * height, distance, lbl_805723B0);
+                    y, distance, lbl_805723B0);
             } else {
                 height = lbl_805723AC * height;
                 arr = lbl_803BC288;
