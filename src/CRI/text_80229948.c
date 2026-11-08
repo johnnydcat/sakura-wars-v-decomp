@@ -50,8 +50,9 @@ typedef struct CriCoeffConstants { f32 angle, pad4; f64 root; f32 one, scale, tw
 extern const CriCoeffConstants lbl_803CC5F8;
 typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
+#pragma pool_data on
 #pragma force_active on
-extern u8 lbl_80471E28[];
+u8 lbl_80471E28[0x28];
 static u8 table802580C8B[0x50];
 static u8 table802580C8C[0x28];
 static u8 table802580C8D[0x28];
@@ -25054,7 +25055,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(base + 0);
+    fn_8025C3FC(&((s32 *)lbl_80472390)[0]);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
