@@ -16646,11 +16646,12 @@ s32 fn_803A780C(void *, void *, u32);
 #pragma dont_inline off
 static inline u32 ReadU32Swap(u32 *p, s32 i, u32 def) {
     u32 v;
+    u32 r = def;
     if (p) {
         v = p[i];
-        def = __lwbrx(&v, 0);
+        r = __lwbrx(&v, 0);
     }
-    return def;
+    return r;
 }
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
