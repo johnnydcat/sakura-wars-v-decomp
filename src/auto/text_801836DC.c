@@ -2555,8 +2555,8 @@ void fn_8018609C(s32 arg0) {
   }
   if(M2C_FIELD(a0,void**,0x84)) {fn_8000D82C(M2C_FIELD(a0,void**,0x84));M2C_FIELD(a0,void**,0x84)=0;}
  }
- p=M2C_FIELD(a0,void**,0xd4);
  M2C_FIELD(a0,u32*,0x80)=0;
+ p=M2C_FIELD(a0,void**,0xd4);
  if(p) {
   for(i=0;i<M2C_FIELD(a0,u32*,0xd0);i++) {
    p=M2C_FIELD(a0,void***,0xd4)[i];
@@ -2568,8 +2568,8 @@ void fn_8018609C(s32 arg0) {
   }
   if(M2C_FIELD(a0,void**,0xd4)) {fn_8000D82C(M2C_FIELD(a0,void**,0xd4));M2C_FIELD(a0,void**,0xd4)=0;}
  }
- p=M2C_FIELD(a0,void**,0xd8);
  M2C_FIELD(a0,u32*,0xd0)=0;
+ p=M2C_FIELD(a0,void**,0xd8);
  if(p) {fn_80187B08(p);M2C_FIELD(a0,void**,0xd8)=0;}
  if(M2C_FIELD(a0,void***,0xe0)) {
   for(i=0;i<M2C_FIELD(a0,u32*,0xdc);i++) {
@@ -2584,8 +2584,8 @@ void fn_8018609C(s32 arg0) {
   if(M2C_FIELD(a0,void**,0xe0)) {fn_8000D82C(M2C_FIELD(a0,void**,0xe0));M2C_FIELD(a0,void**,0xe0)=0;}
  }
  if(M2C_FIELD(a0,void**,0xe4)) {fn_8037D0E8(M2C_FIELD(a0,void**,0xe4),0);M2C_FIELD(a0,void**,0xe4)=0;}
- p=M2C_FIELD(a0,void**,0xf0);
  M2C_FIELD(a0,s32*,0xdc)=0;
+ p=M2C_FIELD(a0,void**,0xf0);
  if(p) {
   for(i=0;i<M2C_FIELD(a0,u32*,0xec);i++) {
    p=M2C_FIELD(a0,void***,0xf0)[i];
@@ -12420,6 +12420,13 @@ static inline u32 AllocRegion19D(MemRegion19D *r, u32 used) {
     return used + ((r->size + 0x3F) & ~0x3F);
 }
 
+static inline void AllocRegionP19D(MemRegion19D *r, u32 *used) {
+    u32 addr = 0;
+    if (r->size != 0) addr = *used;
+    r->addr = addr;
+    *used += (r->size + 0x3F) & ~0x3F;
+}
+
 static inline BOOL AllocRegionPair19D(MemRegion19D *pair, u32 *used, u32 limit) {
     M2C_UNK fn_8000ED4C(char *, ...);
     extern const char lbl_803C2668[];
@@ -17582,11 +17589,9 @@ s32 rot[4];
 struct Quat offset,t0,t1,t2;
 struct Quat trans1,scale1,trans2,scale2,scale3;
 f32 length,radius,alpha;
-u8 *part;
-f32 *angles;
+register u8 *part=(u8*)lbl_8056FFBC+0x2f88;
+register f32 *angles=(f32*)((u8*)lbl_8056FFBC+0x2fac);
 void *m;
-part=(u8*)lbl_8056FFBC+0x2f88;
-angles=(f32*)((u8*)lbl_8056FFBC+0x2fac);
 fn_803A1240(&t0,(s32)part+0x10,(s32)part);
 direction=t0;
 length=fn_803A1194(&direction);
@@ -18442,7 +18447,6 @@ void *fn_801A8EBC(void *arg0) {
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
     if (Actor_CanPair(arg0, player) == 0) return NULL;
-    found = NULL;
     {
         void **list;
         u32 n;
@@ -18450,6 +18454,7 @@ void *fn_801A8EBC(void *arg0) {
         void *e;
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
+        found = NULL;
         if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
             for (i = 0; i < n; i++, list++) {
                 e = *list;
