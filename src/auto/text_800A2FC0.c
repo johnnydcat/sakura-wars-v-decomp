@@ -28553,7 +28553,6 @@ void fn_800DE9AC(void*); void fn_800DEBEC(void*); void fn_800DECD8(void*); void 
 extern s32 lbl_803EDA28[3],lbl_803EDA34[3];
 extern const f32 lbl_80572128,lbl_80572130;
 s32 state=M2C_FIELD(arg0,s32*,0x4C),next;
-void *p;
 u32 flags;
 switch(state) {
 case 0:
@@ -28563,12 +28562,13 @@ M2C_FIELD(arg0,f32*,0x44)=lbl_80572130;
 M2C_FIELD(arg0,s32*,0x4C)=next;
 break;
 case 1:
-p=M2C_FIELD(arg0,void**,0x68);
-if(p && TaskFlags0DDDD8(p)) break;
-M2C_FIELD(p,u32*,4)|=0x10000000;
+if (M2C_FIELD(arg0, void **, 0x68) != NULL
+    && !(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 4) & 0x80000000)) {
+M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), volatile u32 *, 4) |= 0x10000000;
 next=M2C_FIELD(arg0,s32*,0x4C)+1;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572128;
 M2C_FIELD(arg0,s32*,0x4C)=next;
+}
 break;
 case 2:
 fn_800DEBEC(arg0); M2C_FIELD(arg0,s32*,0x4C)++;
