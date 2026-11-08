@@ -801,11 +801,6 @@ static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
     return fn_800471D0(arg0, idx, SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs)), SwapF32p_8004747C(&M2C_FIELD(data, f32 *, ofs + 4)));
 }
 
-static inline Vec4_80048EF0 ScaleVec4_80046DF0(Vec4_80048EF0 *src, f32 scale) {
-    Vec4_80048EF0 out;
-    fn_803A12B0(&out, src, scale);
-    return out;
-}
 
 static inline void SetSlot_800222C8(void *obj, s32 slot, s32 val) {
     M2C_UNK fn_80362C34(void *);
