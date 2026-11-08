@@ -546,17 +546,15 @@ static inline void ClearField248Bits(s32 mask) {
     s32 neg;
     s32 sum;
     s32 cur;
-    void *p;
 
-    p = lbl_8056FF68;
-    cur = M2C_FIELD(p, s32 *, 0x248);
+    cur = M2C_FIELD(lbl_8056FF68, s32 *, 0x248);
     if (cur & mask) {
         flag = lbl_8056FF6C;
         neg = -mask;
         if (flag == 0) {
             sum = neg + cur;
             if (flag == 0) {
-                M2C_FIELD(p, s32 *, 0x248) = sum;
+                M2C_FIELD(lbl_8056FF68, s32 *, 0x248) = sum;
             }
         }
     }
@@ -4707,18 +4705,16 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     void *sub;
     void *p;
     void *o;
-    f32 f;
     s32 idx;
     s32 n;
     u32 index;
     s32 value;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
-    f = lbl_80572420;
     M2C_FIELD(arg0, void **, 0x10) = lbl_803F89F4;
     M2C_FIELD(arg0, void **, 0x14) = lbl_803F89F4 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, f32 *, 0x38) = f;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572420;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = arg3;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
@@ -5245,9 +5241,9 @@ void *fn_800F6FAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *ent;
     void *pos;
     u32 idx;
+    u32 temp;
     s32 val;
     s32 angle;
-    u32 temp;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return NULL;
@@ -5286,10 +5282,10 @@ void *fn_800F6FAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     }
                 }
                 if (eff != NULL) {
-                    temp = (u32) M2C_FIELD(arg0, void **, 0x46C);
-                    if (temp != 0) {
-                        fn_801C8D28((void *) temp);
-                        pos = (u8 *) temp + 0x150;
+                    p = M2C_FIELD(arg0, void **, 0x46C);
+                    if (p != NULL) {
+                        fn_801C8D28(p);
+                        pos = (u8 *) p + 0x150;
                     } else {
                         fn_801C8D28(arg0);
                         pos = (u8 *) arg0 + 0x150;
@@ -23802,27 +23798,18 @@ void fn_80118D18(void *arg0) {
     s32 fn_80188764(void);
     M2C_UNK fn_801C0370(s32);
     M2C_UNK fn_80194C3C(void *);
-    void *entry;
+    void *obj;
     s32 i;
-    s32 value, value2, enabled;
+    s32 enabled;
 
     switch (M2C_FIELD(arg0, s32 *, 0x64)) {
     case 0:
-        entry = LookupEntry_80118D18(M2C_FIELD(arg0, void **, 0x4C), 0x43);
-        if (entry) {
-            if (M2C_FIELD(entry, u8 *, 9) <= 1) value = 0;
-            else value = M2C_FIELD(entry, s32 *, 4) + 12;
-        } else value = 0;
-        if (value == 0) return;
-        entry = LookupEntry_80118D18(M2C_FIELD(arg0, void **, 0x4C), 0x44);
-        if (entry) {
-            if (M2C_FIELD(entry, u8 *, 9) == 0) value2 = 0;
-            else value2 = M2C_FIELD(entry, s32 *, 4);
-        } else value2 = 0;
-        entry = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value2, 0x4E20, 1);
-        if (entry == NULL) return;
+        if (GetParamStr_80118D18(M2C_FIELD(arg0, void **, 0x4C), 0x43) == 0) return;
+        i = GetParam_80118D18(M2C_FIELD(arg0, void **, 0x4C), 0x44);
+        obj = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), i, 0x4E20, 1);
+        if (obj == NULL) return;
         fn_801B3A84((s32) M2C_FIELD(arg0, void **, 0x4C), 0x2B5C);
-        fn_801B3040(entry, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), s32 *, 0x90), -1);
+        fn_801B3040(obj, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), s32 *, 0x90), -1);
         M2C_FIELD(arg0, s32 *, 0x68) = 0;
         M2C_FIELD(arg0, s32 *, 0x64) = 1;
         ActorVt_v44_19(M2C_FIELD(arg0, void **, 0x4C));
@@ -27073,15 +27060,14 @@ void *fn_8011FCE4(void *arg0) {
 #pragma cplusplus on
 #pragma auto_inline off
 #pragma peephole off
-extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
+extern "C" s32 fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
         M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
         break;
     case 0x2B:
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
-        M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-        break;
+        return M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
     }
 }
 #pragma peephole reset
