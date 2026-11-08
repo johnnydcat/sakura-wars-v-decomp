@@ -3615,15 +3615,12 @@ extern s32 lbl_805709A0;
 s32 ctx = lbl_805709A0;
 s32 obj;
 s32 node;
-s32 flags;
 if (!arg0) return 0;
 if (arg1 <= 2) return 0;
 if (arg2 <= 2) return 0;
 obj = fn_80372F34(0x64);
 if (!obj) return 0;
-flags=2;
-if(arg3 == 0) flags=0;
-fn_8039289C(obj,2,flags);
+fn_8039289C(obj,2,arg3 != 0 ? 2 : arg3);
 fn_80393174(obj,arg0,arg1,arg2);
 fn_80392908(obj);
 M2C_FIELD(ctx,s32*,0x124)=1;
@@ -3720,6 +3717,8 @@ M2C_FIELD(M2C_FIELD(node,void**,8),u32*,8)|=0x800;
 return 1;
 }
 #pragma global_optimizer reset
+void fn_8039289C(s32,s32,s32);
+static inline void fn_803622B0_setmode(s32 obj, s32 on) { fn_8039289C(obj, 3, on ? 2 : 0); }
 #pragma use_lmw_stmw on
 s32 fn_803622B0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
@@ -4494,10 +4493,10 @@ SortEntry803634 *a=(SortEntry803634*)arg0;
 u64 pivot=a[low+(high-low)/2].key;
 s32 i=low,j=high;
 SortEntry803634 tmp;
-while(i<j) {
+for(;i<j;) {
 if(a[i].key<pivot) {i++; continue;}
-if(a[j].key>pivot) {j--; continue;}
-{ tmp.value=a[i].value; tmp.extra=a[i].extra; tmp.key=a[i].key;
+if(pivot<a[j].key) {j--; continue;}
+{ tmp.key=a[i].key; tmp.value=a[i].value; tmp.extra=a[i].extra;
 a[i].key=a[j].key; a[i].value=a[j].value; a[i].extra=a[j].extra;
 a[j].key=tmp.key; a[j].value=tmp.value; a[j].extra=tmp.extra; }
 i++; j--;
@@ -5552,6 +5551,7 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
 f32 temp_f2;
+s32 product;
 u16 var_r7;
 u16 var_r8;
 if(M2C_FIELD(arg0,s32*,0xE44)==0)return 0;
@@ -5565,12 +5565,11 @@ if(arg3&32)var_r7+=4;
 if(arg3&64)var_r8+=8;
 if(arg3&128)var_r7+=8;
 temp_f2=lbl_80575690/(f32)M2C_FIELD(arg0,u16*,0xDE6);
-M2C_FIELD(arg1,f32*,0)=temp_f2*(f32)(var_r7*M2C_FIELD(arg0,u16*,0xDE8));
+product=var_r7*M2C_FIELD(arg0,u16*,0xDE8);
+M2C_FIELD(arg1,f32*,0)=temp_f2*(f32)product;
 M2C_FIELD(arg1,f32*,4)=temp_f2*(f32)(var_r8*M2C_FIELD(arg0,u16*,0xDE8));
-unused=M2C_FIELD(arg0,u16*,0xDE0);
-M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(unused+var_r7*M2C_FIELD(arg0,u16*,0xDE8));
-unused=M2C_FIELD(arg0,u16*,0xDE2);
-M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(unused+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
+M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE0)+var_r7*M2C_FIELD(arg0,u16*,0xDE8));
+M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE2)+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
 return M2C_FIELD(arg0,s32*,0xE44);
 }
 #pragma pop
