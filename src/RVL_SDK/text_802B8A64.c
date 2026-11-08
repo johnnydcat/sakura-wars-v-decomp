@@ -567,6 +567,17 @@ static inline u8 *WudGetDev802C(u32 i) {
     OSRestoreInterrupts(level);
     return dev;
 }
+static inline u8 *WudGetDev802COfs(u32 i, s32 ofs) {
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    s32 level;
+    u8 *dev;
+    level = OSDisableInterrupts();
+    if (i <= 9) dev = lbl_804AA480 + 0xE4 + ofs;
+    else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
+    OSRestoreInterrupts(level);
+    return dev;
+}
 extern const char lbl_8041A7F0[];
 extern u8 lbl_804D5108[56];
 extern u8 lbl_804199DC[];
