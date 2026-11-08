@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef struct { s32 x, y, z; } Values803A902C;
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
 u16 out;
@@ -6251,26 +6252,44 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma dont_inline on
-s32 fn_803934F8(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
-M2C_UNK fn_8039E5C8(f32 *,s32,f32 *);
-f32 vec[3]; f32 buf[256][4]; f32 *q; s32 total; s32 i; s32 j; f32 z; f32 y; f32 x;
-total=0;
-if(arg3<0x100) {
-for(i=0;i<arg2;i+=arg3) {
-q=buf[0];
-for(j=0;j<arg3;j++){
-s32 k=i+j;
-x=((f32 (*)[4])arg1)[k][0];
-y=((f32 (*)[4])arg1)[k][1];
-z=((f32 (*)[4])arg1)[k][2];
-vec[1]=y;vec[0]=x;vec[2]=z;
-if(arg5!=0)fn_8039E5C8(vec,arg5,vec);
-q[0]=vec[0];q[1]=vec[1];q[2]=vec[2];M2C_FIELD(q,s32 *,0xC)=arg4;q+=4;
-}
-total+=fn_803930D4((void *)arg0,buf,arg3,0x10,2);
-}
-}
-return total;
+s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
+    f32 vec[3];
+    f32 buf[256][4];
+    f32 *q;
+    s32 total;
+    s32 i;
+    s32 j;
+    f32 z;
+    f32 y;
+    f32 x;
+
+    total = 0;
+    if (arg3 < 0x100) {
+        for (i = 0; i < arg2; i += arg3) {
+            q = buf[0];
+            for (j = 0; j < arg3; j++) {
+                s32 k = i + j;
+
+                x = ((f32 (*)[4]) arg1)[k][0];
+                y = ((f32 (*)[4]) arg1)[k][1];
+                z = ((f32 (*)[4]) arg1)[k][2];
+                vec[2] = z;
+                vec[1] = y;
+                vec[0] = x;
+                if (arg5 != 0) {
+                    fn_8039E5C8(vec, arg5, vec);
+                }
+                q[0] = vec[0];
+                q[1] = vec[1];
+                q[2] = vec[2];
+                M2C_FIELD(q, s32 *, 0xC) = arg4;
+                q += 4;
+            }
+            total += fn_803930D4((void *) arg0, buf, arg3, 0x10, 2);
+        }
+    }
+    return total;
 }
 #pragma pop
 
