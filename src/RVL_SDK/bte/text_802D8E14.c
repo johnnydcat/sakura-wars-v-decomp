@@ -578,7 +578,7 @@ void fn_802D2D70(u8 arg0, s32 arg1);
 void fn_802D2DB0(u8 arg0, u16 arg1);
 void fn_802D2DD0(u8 arg0, u16 arg1);
 void fn_802D33B0();
-void fn_802D33C0(void);
+void fn_802D33C0();
 s32 fn_802D33D0();
 void fn_802D33E0(s32 arg0, ...);
 s32 fn_802D3430(s32 arg0);
@@ -13699,7 +13699,7 @@ void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
 #pragma pop
 
 #pragma push
-#pragma scheduling on
+#pragma global_optimizer on
 void fn_802FA854(void *arg0,u32 arg1,void *arg2) {
 extern u8 lbl_804DC788[],lbl_8041F494[],lbl_8041F6B8[];
 M2C_UNK fn_802FD1EC(void*,s32);
