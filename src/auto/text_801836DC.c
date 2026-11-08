@@ -14160,8 +14160,8 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
 
     fn_801A0730(arg0);
     if (!M2C_FIELD(arg0, struct Flags *, 4).ready) {
-        M2C_FIELD(arg0, struct Flags *, 4).failed = 1;
         M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
         return 0;
     }
     child = M2C_FIELD(arg0, ActorVt **, 0x50);
@@ -14177,7 +14177,7 @@ extern "C" s32 fn_801A0B1C(s32 arg0, s32 arg1) {
     M2C_FIELD(arg0, void **, 0x50) = obj;
     M2C_FIELD(arg0, s32 *, 0x114) = arg1;
     M2C_FIELD(arg0, s32 *, 0x118) = fn_80012054(arg1);
-    M2C_FIELD(arg0, struct Flags *, 4).busy = 1;
+    M2C_FIELD(arg0, u32 *, 4) |= 0x80000000;
     M2C_FIELD(arg0, s32 *, 0x48) = 1;
     return 1;
 }
@@ -20044,7 +20044,7 @@ s32 fn_801AC0AC(void *arg0, void *arg1) {
 }
 
 #pragma global_optimizer off
-#pragma scheduling off
+#pragma scheduling on
 s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2, void *arg3) {
     s32 fn_800629C8(void *, void *, s32);
     Req req;
@@ -20087,25 +20087,25 @@ s32 fn_801AC2D0(void *arg0, void *arg1, void *arg2, void *arg3) {
     b_g = b->g;
     b_h = b->h;
     b_i = b->i;
-    req.a.a = a_a;
-    req.a.b = a_b;
-    req.a.c = a_c;
-    req.a.d = a_d;
-    req.a.e = a_e;
-    req.a.f = a_f;
-    req.a.g = a_g;
-    req.a.h = a_h;
-    req.type = type;
-    req.b.a = b_a;
-    req.b.b = b_b;
-    req.b.c = b_c;
-    req.b.d = b_d;
-    req.b.e = b_e;
-    req.b.f = b_f;
-    req.b.g = b_g;
-    req.b.h = b_h;
-    req.b.i = b_i;
-    req.one = 1;
+    M2C_FIELD(&req, volatile s32 *, 0x0) = a_a;
+    M2C_FIELD(&req, volatile s32 *, 0x4) = a_b;
+    M2C_FIELD(&req, volatile s32 *, 0x8) = a_c;
+    M2C_FIELD(&req, volatile s32 *, 0xC) = a_d;
+    M2C_FIELD(&req, volatile s32 *, 0x10) = a_e;
+    M2C_FIELD(&req, volatile s32 *, 0x14) = a_f;
+    M2C_FIELD(&req, volatile s32 *, 0x18) = a_g;
+    M2C_FIELD(&req, volatile s32 *, 0x1C) = a_h;
+    M2C_FIELD(&req, volatile s32 *, 0x40) = type;
+    M2C_FIELD(&req, volatile s32 *, 0x44) = b_a;
+    M2C_FIELD(&req, volatile s32 *, 0x48) = b_b;
+    M2C_FIELD(&req, volatile s32 *, 0x4C) = b_c;
+    M2C_FIELD(&req, volatile s32 *, 0x50) = b_d;
+    M2C_FIELD(&req, volatile s32 *, 0x54) = b_e;
+    M2C_FIELD(&req, volatile s32 *, 0x58) = b_f;
+    M2C_FIELD(&req, volatile s32 *, 0x5C) = b_g;
+    M2C_FIELD(&req, volatile s32 *, 0x60) = b_h;
+    M2C_FIELD(&req, volatile f32 *, 0x64) = b_i;
+    M2C_FIELD(&req, volatile s32 *, 0x84) = 1;
     return ((s32 (*)(void *, void *, s32, void *))fn_800629C8)(&req.b, &req.a, 0, arg3);
 }
 #pragma scheduling reset
