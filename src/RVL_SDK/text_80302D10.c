@@ -5151,7 +5151,7 @@ index=lbl_80570560;
 lbl_80570558=active;
 offset=index<<5;
 entry=(DVDAsyncRequest*)(base+offset);
-if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240);OSReport(messages+0x278);while(1){}}
+if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
 *(s32*)((u8*)lbl_804E6160+offset)=(s32)arg0;
 entry->active=active;
