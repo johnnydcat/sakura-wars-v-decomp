@@ -17788,11 +17788,11 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     void *actor;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
-    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
-    M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803FBAF0;
+    M2C_FIELD(arg0, void **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
-    fn_801B3A84(*(volatile s32 *)((u8 *)arg0 + 0x2C), 0x1ADB2);
+    fn_801B3A84((s32) M2C_FIELD(arg0, void **, 0x2C), 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) {
         value = 0;
@@ -25586,6 +25586,7 @@ void *fn_8011D1F0(void *arg0) {
     return arg0;
 }
 
+#pragma opt_strength_reduction off
 void fn_8011D234(void *arg0, s32 arg1) {
     typedef struct { f32 v[44]; } Tbl803BD0B0;
     typedef struct { s32 v[11]; } Tbl803BD160;
@@ -25594,6 +25595,7 @@ void fn_8011D234(void *arg0, s32 arg1) {
     extern const u8 lbl_803BD160[];
     Tbl803BD160 b;
     Tbl803BD0B0 a;
+    s32 mgr;
     void **list;
     s32 count;
     s32 index;
@@ -25601,11 +25603,12 @@ void fn_8011D234(void *arg0, s32 arg1) {
     void *actor;
 
     if (arg1 != 0x35) return;
-    count = M2C_FIELD(lbl_8056FFBC, s32 *, 0xBB0);
+    mgr = lbl_8056FFBC;
+    count = M2C_FIELD(mgr, s32 *, 0xBB0);
     index = 0;
     a = *(const Tbl803BD0B0 *)lbl_803BD0B0;
     b = *(const Tbl803BD160 *)lbl_803BD160;
-    list = (void **)(lbl_8056FFBC + 0xBB4);
+    list = (void **)(mgr + 0xBB4);
     for (n = count; n > 0; n--) {
         actor = list[0];
         if (M2C_FIELD(actor, s32 *, 0x94) != 5 && M2C_FIELD(actor, s32 *, 0x94) != 0xC355) {
@@ -25628,6 +25631,7 @@ void fn_8011D234(void *arg0, s32 arg1) {
         list++;
     }
 }
+#pragma opt_strength_reduction reset
 
 void *fn_8011D3D0(void *arg0) {
     M2C_UNK fn_8018D934();
