@@ -6,6 +6,14 @@ typedef struct { u8 type; } BteDevTail802EA2AC;
 typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
 typedef s8 BteArg822C;
 typedef struct BteHalf5 { u16 v[5]; } BteHalf5;
+typedef struct BteSlot802F3C40 {
+    u8 active;
+    u8 pad1[0x33];
+    u16 f34, f36, f38, f3A, f3C, f3E;
+    u8 pad40[0x1A];
+    u8 f5A;
+    u8 pad5B;
+} BteSlot802F3C40;
 
 
 
@@ -2268,7 +2276,7 @@ fn_802DE3E0(p,0x1707,sp);
 
 #pragma push
 #pragma global_optimizer on
-void fn_802DCD18(void *arg0, void *arg1) {
+void fn_802DCD18(u8 *p, const u8 *q) {
     extern u8 lbl_804D8CA8[], lbl_8041AC00[], lbl_8041AC30[];
     extern u8 *lbl_8056F6D0;
     void fn_802DEAF0(void *, s32, u16, void *, s32, s32);
@@ -2278,19 +2286,13 @@ void fn_802DCD18(void *arg0, void *arg1) {
     void fn_802DE3E0(void *, s32, void *);
     s32 fn_802EE324(void *, s32, s32, s32);
     void fn_802DCBE4(s32, u16, u8 *);
-    u8 *p = arg0;
-    u8 *q = arg1;
     u8 status;
     u8 sp8;
     s16 *buf;
-    register u8 active;
-    register u8 value;
     status = 0x10;
-    active = p[0x15];
-    value = q[0xE];
-    p[0x14] = value;
+    p[0x14] = q[0xE];
     p[0x1B] = q[0xF];
-    if (active != 0) {
+    if (p[0x15] != 0) {
         status = 0;
         if ((u8)lbl_80570448 >= 5U) fn_802D8780((void *)0x504, lbl_8041AC00);
         if (p[0x16] == 0xFF) {
@@ -2307,7 +2309,7 @@ void fn_802DCD18(void *arg0, void *arg1) {
         buf = fn_802D5A20(M2C_FIELD(lbl_8056F6D0, u16 *, 8));
         M2C_FIELD(lbl_804D8CA8, s16 **, 0x228) = buf;
         M2C_FIELD(lbl_804D8CA8, void **, 0x210) = p;
-        status = fn_802EE324(q + 8, (s32)buf, M2C_FIELD(lbl_8056F6D0, u16 *, 8), (s32)fn_802DCBE4);
+        status = fn_802EE324((void *)(q + 8), (s32)buf, M2C_FIELD(lbl_8056F6D0, u16 *, 8), (s32)fn_802DCBE4);
         if (status != 0) {
             if ((u8)lbl_80570448 >= 5U) fn_802D87A0((void *)0x504, lbl_8041AC30, status);
             status = 7;
@@ -9303,8 +9305,8 @@ if(i==16) return 3;
 offset=i*0x34;
 p=lbl_804DBB98;
 if(!p[offset]) {
-p[offset]=1;
 entry=p+offset;
+p[offset]=1;
 memcpy(entry+1,arg0,6);
 entry=p+offset; entry[10]=0; entry[12]=0;
 }
@@ -11075,6 +11077,7 @@ void fn_802F3C40(u16 arg0, void *arg1) {
  u16 quota;
  s32 active=0;
  u16 n;
+ u16 lower;
  u8 *base=lbl_804DBFA0;
  s32 count=M2C_FIELD(base,u16*,0x7B8);
  if(count) {
@@ -11091,7 +11094,8 @@ void fn_802F3C40(u16 arg0, void *arg1) {
  } else {M2C_FIELD(p,u16*,0x34)=3; M2C_FIELD(p,u16*,0x36)=3;}
  n=M2C_FIELD(p,u16*,0x34)*120/100;
  M2C_FIELD(p,u16*,0x3A)=n;
- M2C_FIELD(p,u16*,0x3C)=n>3 ? n-3 : 0;
+ lower=n>3 ? n-3 : 0;
+ M2C_FIELD(p,u16*,0x3C)=lower;
  M2C_FIELD(p,u16*,0x3E)=n+2;
  if(lbl_804DBFA0[0]>=5) fn_802D8840((void*)0x80004,lbl_8041E768,(u16)i,p[0x5A],M2C_FIELD(p,u16*,0x36),M2C_FIELD(p,u16*,0x3A),M2C_FIELD(p,u16*,0x3C),M2C_FIELD(p,u16*,0x3E));
  }
@@ -12800,6 +12804,7 @@ s32 fn_802F83CC(void *arg0) {
 #pragma global_optimizer on
 #pragma push
 #pragma scheduling on
+#pragma opt_store_scheduling off
 void fn_802F84C4(void *arg0,s32 arg1) {
  extern u8 lbl_804DC788[];extern char lbl_8041EEE4[],lbl_8041EF10[];
  M2C_UNK fn_802FD26C(void*);void fn_802FD2C4(void*);void fn_802F87D4(void*);
@@ -16239,8 +16244,9 @@ void fn_803006AC(u16 handle, u32 reason) {
     if (conn == NULL) {
         if (lbl_804DCBA0[0x4630] >= 2) fn_802D87A0((void *)0xa0001, msg + 0xB0, handle);
     } else if (reason == 0 && conn->state == 1) {
+        u8 state = 2;
         u8 *bte = lbl_804DCBA0;
-        conn->state = 2;
+        conn->state = state;
         fn_802F16D4(handle, bte);
         if (lbl_804DCBA0[0x4630] >= 4) fn_802D87A0((void *)0xa0003, msg + 0xDC, conn->handle);
     } else {
