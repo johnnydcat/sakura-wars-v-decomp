@@ -559,8 +559,8 @@ extern s32 lbl_805703B0;
 static inline u8 *WudGetDev802C(u32 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
-    s32 level;
     u8 *dev;
+    s32 level;
     level = OSDisableInterrupts();
     if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
     else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
