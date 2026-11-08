@@ -2,32 +2,32 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3;
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct { u32 unk0, unk4; Vec3 v; } Entry80081BB4;
+static Entry80081BB4 lbl_803E8F60[9] = {
+    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+};
+static u8 lbl_803E8FB4_pad[4] = { 1 };
+static Vec3 lbl_803E8FB8 = { 1.0f, 0.0f, 0.0f };
+static Vec3 lbl_803E8FC4 = { 1.0f, 0.0f, 0.0f };
+static Vec3 lbl_803E8FD0 = { 1.0f, 0.0f, 0.0f };
+static Vec3 lbl_803E8FDC = { 1.0f, 0.0f, 0.0f };
+extern const Vec3 lbl_803C9750;
 
-typedef struct {
-    u8 unk00[8];
-    Vec3 v0;
-    u8 unk14[8];
-    Vec3 v1;
-    u8 unk28[8];
-    Vec3 v2;
-    u8 unk3C[8];
-    Vec3 v3;
-    u8 unk50[8];
-    Vec3 v4;
-} Dest;
-
+#pragma use_lmw_stmw on
 void fn_80081BB4(void) {
-    extern u8 lbl_803E8F60[];
-    extern u8 lbl_803C9750[];
-
-    *(Vec3 *) (lbl_803E8F60 + 0x8) = *(Vec3 *) (lbl_803E8F60 + 0xB8);
-    *(Vec3 *) (lbl_803E8F60 + 0x1C) = *(Vec3 *) (lbl_803E8F60 + 0xC4);
-    *(Vec3 *) (lbl_803E8F60 + 0x30) = *(Vec3 *) (lbl_803E8F60 + 0xD0);
-    *(Vec3 *) (lbl_803E8F60 + 0x44) = *(Vec3 *) (lbl_803E8F60 + 0xDC);
-    *(Vec3 *) (lbl_803E8F60 + 0x58) = *(Vec3 *) (lbl_803C9750);
+    lbl_803E8F60[0].v = lbl_803E8FB8;
+    lbl_803E8F60[1].v = lbl_803E8FC4;
+    lbl_803E8F60[2].v = lbl_803E8FD0;
+    lbl_803E8F60[3].v = lbl_803E8FDC;
+    lbl_803E8F60[4].v = lbl_803C9750;
 }
+#pragma use_lmw_stmw reset
