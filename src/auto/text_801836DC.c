@@ -46,7 +46,7 @@ typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC,
 
 #include "ActorSpawnVt.h"
 void fn_8018609C(s32);
-s32 fn_801CD344(s32, s32);
+s32 fn_801CD344();
 void *fn_801CC8E8(void *, void *, const char *, s32);
 s32 fn_800116AC(void);
 void fn_801CCE20(void *, s32, s32);
@@ -21925,7 +21925,7 @@ void *fn_801AF724(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f
 #pragma use_lmw_stmw reset
 
 #pragma push
-#pragma opt_common_subs off
+#pragma scheduling 750
 void *fn_801AF86C(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     void *fn_8000D760(s32);
     s32 fn_8019F284(void *, s32);
@@ -29854,10 +29854,8 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     ia = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
     b = ((Bits *) lbl_8056FF68)[ib];
     a = ((Bits *) lbl_8056FF68)[ia];
-    if (a.lo == b.lo) {
-        if (a.hi == b.hi) {
-            ret = 1;
-        }
+    if (a.lo == b.lo && a.hi == b.hi) {
+        ret = 1;
     }
     return ret;
 }
@@ -32108,9 +32106,8 @@ s32 fn_801C548C(void *arg0) {
  actor=M2C_FIELD(lbl_8056FFBC,void **,0x68);
  if(actor && M2C_FIELD(actor,s32 *,0x3B4)==1) {
  s32 enabled=0;
- void *global=lbl_8056FFBC;
- count=&M2C_FIELD(global,s32 *,0xBB0);
- out=&M2C_FIELD(global,void **,0xBB4);
+ count=(s32 *)((u8 *)lbl_8056FFBC+0xBB0);
+ out=(void **)((u8 *)lbl_8056FFBC+0xBB4);
  *count=0;
  if(lbl_80570010) enabled=M2C_FIELD(lbl_80570010,u32 *,0x58)&1;
  if(enabled) {
