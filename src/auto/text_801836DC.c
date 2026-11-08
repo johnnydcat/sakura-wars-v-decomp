@@ -8247,6 +8247,7 @@ void fn_80193FB8(s32 arg0, s32 arg1) {
     fn_80193F4C((char *) arg0 - 0x34, arg1);
 }
 
+#pragma scheduling 7400
 #pragma cplusplus on
 extern "C" void *fn_80193FC0(void *arg0) {
     extern u8 lbl_80405958[88];
