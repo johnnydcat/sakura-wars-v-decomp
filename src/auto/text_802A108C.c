@@ -676,7 +676,7 @@ elapsed=M2C_FIELD(self,s16*,0x86);
 if(elapsed>=duration) levelS=(s8)M2C_FIELD(self,u8*,0x83);
 else {u8 start=M2C_FIELD(self,u8*,0x82);levelS=start+elapsed*((s8)M2C_FIELD(self,u8*,0x83)-(s8)start)/duration;}
 }
-pitch=((f32)levelS*lbl_8057510C)*(f32)M2C_FIELD(self,u8*,0x8a);
+pitch=(f32)M2C_FIELD(self,u8*,0x8a)*((f32)levelS*lbl_8057510C);
 rate=lbl_80575100;rate*=M2C_FIELD(params,f32*,8);rate*=M2C_FIELD(self,f32*,0xc);
 pan=lbl_80575104;
 {
@@ -1504,8 +1504,8 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
     s32 index;
     s32 key;
     s32 len;
-    s32 *table;
     char *path;
+    s32 *table;
     s32 mask;
 
     if (arg1 == 0) {
@@ -1535,10 +1535,11 @@ s32 fn_802A3920(void *arg0, s32 arg1, s32 arg2) {
             path = NULL;
         } else {
             path = (char *) M2C_FIELD(arg0, s32 *, 0x2C);
-            if (table[key + 1] == 0) {
+            key = table[key + 1];
+            if (key == 0) {
                 path = NULL;
             } else {
-                path = path + table[key + 1];
+                path = (char *) key + (s32) path;
             }
         }
     }
