@@ -3438,15 +3438,17 @@ return arg0;
 
 #pragma cplusplus reset
 #pragma push
-#pragma opt_propagation off
+#pragma dont_inline off
+#pragma optimization_level 2
 s32 fn_800A8324(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 void fn_800A809C(void *, void *);
 M2C_UNK fn_8021C474(void *, s32, s32);
 extern void *lbl_8056FE40;
-if (M2C_FIELD(arg0,u32 *,4) & 0x80000000) return 0;
-if (lbl_8056FE40 == 0) { M2C_FIELD(arg0,u32 *,4) |= 0x40000000; return 0; }
+if (MenuFlags63AC(arg0) & 0x80000000) return 0;
+if (lbl_8056FE40 == 0) { MenuSetFlags63AC(arg0, 0x40000000); return 0; }
 M2C_FIELD(arg0,s32 *,0x34) = arg4;
-M2C_FIELD(arg0,u32 *,4) = (M2C_FIELD(arg0,u32 *,4) | 0x80000000) & 0x9FFFFFFF;
+MenuSetFlags63AC(arg0, 0x80000000);
+MenuClearFlags63AC(arg0, 0x60000000);
 M2C_FIELD(arg0,s32 *,0x38) = arg5;
 M2C_FIELD(arg0,u8 *,0x13B) = 0;
 fn_8021C474((u8 *)arg0+0x3C,arg3,0xFF);
@@ -3462,7 +3464,6 @@ return 1;
 }
 #pragma pop
 
-#pragma opt_propagation off
 s32 fn_800A8400(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_UNK fn_8021C474(void *, s32, s32);
     extern void *lbl_8056FE40;
@@ -3489,7 +3490,7 @@ s32 fn_800A8400(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_800A809C(lbl_8056FE40, arg0);
     return 1;
 }
-#pragma opt_propagation reset
+#pragma optimization_level reset
 s32 fn_800A84D0(void *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(void *, void *);
     extern void *lbl_8056FE40;
@@ -4169,17 +4170,21 @@ s32 fn_800A9A44(void) {
 
 typedef struct SumItem { s32 value; u16 tag; u16 flags; } SumItem;
 typedef struct SumEntry { s32 id; s32 count; s32 total; SumItem *items; } SumEntry;
+#pragma push
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 s32 fn_800A9A78(void *arg0, s32 arg1) {
     s32 i;
-    SumEntry *entry = fn_800A9994(arg0, arg1);
-    s32 sum = 0;
+    SumEntry *entry;
+    u32 sum;
+    entry = fn_800A9994(arg0, arg1);
+    sum = 0;
     for (i = 0; i < entry->count; i++) {
-        sum = sum + entry->items[i].value;
+        sum += entry->items[i].value;
     }
     return sum;
 }
-#pragma opt_common_subs reset
+#pragma pop
 
 s32 fn_800A9B78(void **arg0, s32 arg1) {
     M2C_UNK fn_8000ED4C(char *, ...);
@@ -6479,7 +6484,7 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
     mgr = lbl_805709A0;
     fn_80362BB0(mgr);
-    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = arg2 % 65536U;
+    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = arg2 % 65536;
     if (arg3) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         fn_80362950(lbl_805709A0);
@@ -9722,20 +9727,21 @@ void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
 
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x48) * ((f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44)) + M2C_FIELD(arg0, f32 *, 0x3C);
-        if (M2C_FIELD(arg0, f32 *, 0x44) >= lbl_80571DD0 && M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
-            if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
-                while (M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
-                    M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x3C) - (M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x40));
-                }
-            } else {
-                M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x44);
-                M2C_FIELD(arg0, u32 *, 0x4) &= ~0x8000;
-            }
-        }
-        fn_800B5078(arg0);
+    if (!(M2C_FIELD(arg0, u32 *, 4) & 0x8000)) {
+        return;
     }
+    M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x48) * ((f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44)) + M2C_FIELD(arg0, f32 *, 0x3C);
+    if (M2C_FIELD(arg0, f32 *, 0x44) >= lbl_80571DD0 && M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
+        if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
+            while (M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
+                M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x3C) - (M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x40));
+            }
+        } else {
+            M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x44);
+            M2C_FIELD(arg0, u32 *, 0x4) &= ~0x8000;
+        }
+    }
+    fn_800B5078(arg0);
 }
 #pragma pop
 
