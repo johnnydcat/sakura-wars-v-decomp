@@ -6284,8 +6284,9 @@ void fn_80232680(void *arg0) {
     fn_8022F0B0((void *) temp_r31, var / 2048);
 }
 
+#pragma push
 #pragma use_lmw_stmw on
-void fn_80232740(void *arg0) {
+void fn_80232740(u8 *arg0) {
     void fn_802371DC(void); void fn_802371E0(void);
     s32 fn_80237F30(u16 *, s32, s16 *);
     s32 fn_802370E0(u8 *, s32, s16 *); s32 fn_802379C8(u8 *, s32, s16 *);
@@ -6298,8 +6299,8 @@ void fn_80232740(void *arg0) {
     s32 okA;
     s32 okB;
     s32 m;
-    void *sj;
     void *stream;
+    void *sj;
 
     stream = M2C_FIELD(self, void **, 4);
     sj = M2C_FIELD(self, void **, 0x14);
@@ -6360,7 +6361,7 @@ void fn_80232740(void *arg0) {
     fn_8022E62C(stream, 0);
     fn_8022E624(stream, 0);
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 #pragma global_optimizer on
 #pragma opt_common_subs off
 #pragma use_lmw_stmw on
