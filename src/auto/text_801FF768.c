@@ -10,9 +10,6 @@ static inline void V3Copy_1FF768(V3_1FF768 *dst, const V3_1FF768 *src) {
     dst->y = src->y;
     dst->z = src->z;
 }
-static inline void V3Set_1FF768(V3_1FF768 *dst, V3_1FF768 src) {
-    *dst = src;
-}
 
 #pragma use_lmw_stmw on
 void fn_801FF768(void) {
