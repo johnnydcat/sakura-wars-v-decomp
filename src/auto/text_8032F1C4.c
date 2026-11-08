@@ -710,7 +710,7 @@ p[23]=p[23]*p[0x42]/255;
 }
 
 #pragma opt_propagation off
-void fn_80330500(u8 *p, u8 *s1, u8 *s2) {
+void fn_80330500(u8 *p, const u8 *s1, const u8 *s2) {
 u8 b3,b2,b1,b0,a3,a2,a1,a0;
 u8 *c;
 
