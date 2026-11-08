@@ -22555,6 +22555,13 @@ break;
 
 #pragma opt_common_subs reset
 #pragma push
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 GetFlagsB0(u8 *p) { return *(u32 *)(p + 0xB0); }
+static inline void OrFlagsB0(u8 *p, u32 mask) { *(u32 *)(p + 0xB0) |= mask; }
+#pragma pop
+#pragma push
 #pragma opt_loads off
 void fn_801B0EA0(u8 *arg0) {
     extern void *fn_8019F2E8(void *, s32, s32);
@@ -29624,7 +29631,7 @@ void fn_801BFC14(s32 arg0) {
                 if (is0) {
                     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
                     list = (u8 *) lbl_8056FFBC + 0x228;
-                    for (i = 0; i < count; i++) {
+                    for (i = 0; count > i; i++) {
                         void *e;
                         s32 hit;
                         e = (void *) M2C_FIELD(list, s32 *, i * 4);
@@ -29644,7 +29651,7 @@ void fn_801BFC14(s32 arg0) {
                     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
                     list = (u8 *) lbl_8056FFBC + 0x228;
                     ptr = (u8 *) M2C_FIELD(self, void **, 0x8C) + 0x2F64;
-                    for (i = 0; i < count; i++) {
+                    for (i = 0; count > i; i++) {
                         void *e;
                         s32 hit;
                         e = (void *) M2C_FIELD(list, s32 *, i * 4);
