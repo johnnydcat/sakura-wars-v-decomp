@@ -31,6 +31,9 @@ static inline f32 UnsignedFloat3848(u32 value) {
 #pragma pop
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
+static inline void SetAnimVector7708(f32 *v, f32 x, f32 y, f32 z, f32 w) {
+    v[0] = x; v[1] = y; v[2] = z; v[3] = w;
+}
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
 typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
 typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
@@ -4475,9 +4478,9 @@ void fn_801F7020(void *arg0, void *arg1) {
     M2C_UNK fn_80369938(s32, void *, void *);
     M2C_UNK fn_80369E98(s32, s32);
     M2C_UNK fn_80369EA0(s32, s32, s32);
-    extern const AnimRow7708 lbl_803C7708[];
+    extern const AnimEntry7708 lbl_803C7708[];
     extern const f32 lbl_8057448C, lbl_8057456C, lbl_80574570, lbl_80574574;
-    AnimRow7708 d;
+    AnimEntry7708 d;
     f32 params[8];
     f32 pos[4];
     f32 sp10[4];
@@ -4488,15 +4491,15 @@ void fn_801F7020(void *arg0, void *arg1) {
 
     d = lbl_803C7708[fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))];
     r31 = 1;
-    params[7] = d.a.w;
+    params[7] = d.a[3];
     f31 = d.scale;
-    params[4] = d.a.x;
-    params[5] = d.a.y;
-    params[6] = d.a.z;
-    params[3] = d.b.w;
-    params[0] = d.b.x;
-    params[1] = d.b.y;
-    params[2] = d.b.z;
+    params[4] = d.a[0];
+    params[5] = d.a[1];
+    params[6] = d.a[2];
+    params[3] = d.b[3];
+    params[0] = d.b[0];
+    params[1] = d.b[1];
+    params[2] = d.b[2];
     if (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) == 1) {
         r31 = fn_801E6AF0(M2C_FIELD(arg0, s32 *, 0x34), (u8 *)arg0 + 0xE0, sp10, &sp8);
         if (r31 != 0) {
@@ -4516,9 +4519,9 @@ void fn_801F7020(void *arg0, void *arg1) {
             f31 = lbl_8057448C;
         }
     } else {
-        pos[0] = d.pos.x;
-        pos[1] = d.pos.y;
-        pos[2] = d.pos.z;
+        pos[2] = d.pos[2];
+        pos[1] = d.pos[1];
+        pos[0] = d.pos[0];
         pos[3] = lbl_8057448C;
     }
     fn_80362BB0(arg1);
