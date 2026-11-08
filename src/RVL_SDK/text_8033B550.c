@@ -27,13 +27,13 @@ static inline s32 EffectivePriorityB(void *thread) {
     return priority;
 }
 static inline s32 EffectivePriorityC(void *thread) {
-    s32 priority, op;
     void *mutex, *owner;
+    s32 priority;
     priority = M2C_FIELD(thread, s32 *, 0x2D4);
     for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
         owner = M2C_FIELD(mutex, void **, 0);
-        if (owner && (op = M2C_FIELD(owner, s32 *, 0x2D0)) < priority) {
-            priority = op;
+        if (owner && M2C_FIELD(owner, s32 *, 0x2D0) < priority) {
+            priority = M2C_FIELD(owner, s32 *, 0x2D0);
         }
     }
     return priority;
@@ -2596,6 +2596,8 @@ s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   extern s32 hid_8056F814;
@@ -2643,7 +2645,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = 0x10 - __responses_804E7FC0[0] - 0x10;
+          full = -__responses_804E7FC0[0];
           full = full + __responses_804E7FC0[1];
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
@@ -2694,6 +2696,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   }
   return result;
 }
+#pragma pop
 
 s32 iosCreateHeap(s32 base, s32 size) {
 extern u8 lbl_804E8080[128];
@@ -12618,6 +12621,8 @@ OSRestoreInterrupts(level);return 0;
 #pragma always_inline on
 #pragma dont_inline off
 #pragma always_inline on
+#pragma dont_inline off
+#pragma always_inline on
 s32 fn_803540A0(void *arg0) {
     void *fn_803535C0(void *, s32);
     s32 OSDisableInterrupts(void);
@@ -12658,7 +12663,7 @@ s32 fn_803540A0(void *arg0) {
         else M2C_FIELD(next, void **, 0x2E4) = prev2;
         if (!prev2) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = next;
         else M2C_FIELD(prev2, void **, 0x2E0) = next;
-        effective = EffectivePriorityA0(arg0);
+        effective = EffectivePriorityC(arg0);
         M2C_FIELD(arg0, s32 *, 0x2D0) = effective;
         queue = M2C_FIELD(arg0, void **, 0x2DC);
         for (p = M2C_FIELD(queue, void **, 0); p && M2C_FIELD(p, s32 *, 0x2D0) <= M2C_FIELD(arg0, s32 *, 0x2D0); p = M2C_FIELD(p, void **, 0x2E0)) {
@@ -15438,7 +15443,7 @@ u32 fn_80359390(void) {
  *(volatile u32*)0xCD006434=(*(volatile u32*)0xCD006434|0x80000000)&~1;
  if(*(volatile s32*)&Si_80435820[0]!=-1) {
  lbl_804F7360[*(volatile s32*)&Si_80435820[0]]=((u64 (*)(void))__OSGetSystemTime)();
- words=(u32)Si_80435820[2]>>2;
+ words=Si_80435820[2]>>2;
  dest=(u8*)Si_80435820[3];
  for(i=0;i<words;i++) {
  *(u32*)dest=((u32*)0xCD006400)[32+i];
