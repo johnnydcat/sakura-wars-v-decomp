@@ -29865,11 +29865,17 @@ return (s32)arg0;
 #pragma push
 #pragma opt_propagation off
 s32 fn_8026DFA8(s32 *arg0) {
-    if (inline_8026DDDC(arg0) != 0) {
-        return inline_8026DCA4_global(0xFF020103);
-    }
-    *arg0 = 1;
-    return 0;
+extern void *lbl_80476174[];
+if (inline_8026DDDC(arg0) != 0) {
+void *base=lbl_80476174[0];
+void (*callback)(s32,s32);
+M2C_FIELD(base,s32*,8)=0xFF020103;
+callback=M2C_FIELD(base,void (**)(s32,s32),0);
+if(callback!=NULL) callback(M2C_FIELD(base,s32*,4),0xFF020103);
+return 0xFF020103;
+}
+*arg0=1;
+return 0;
 }
 #pragma pop
 s32 fn_8026E040(u8 *arg0, s32 arg1, s32 *arg2) {
@@ -38587,7 +38593,7 @@ void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     *arg3 = arg0 / arg4;
 }
 
-#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 a = 60000 / arg4;
  s32 b = 1000 / arg4;
@@ -38596,7 +38602,7 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + t;
  *arg3 = remainder;
 }
-#pragma global_optimizer reset
+#pragma opt_propagation reset
 #pragma opt_reorder on
 void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  s32 scale = 1000 / arg4;
