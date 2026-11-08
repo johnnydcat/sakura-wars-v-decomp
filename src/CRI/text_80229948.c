@@ -42269,7 +42269,6 @@ void fn_80287830(void) {
         p->unk0 += 1;
     }
 }
-#pragma pop
 void fn_802878BC(void) {
     extern u8 lbl_8048A038[];
     void fn_80287E6C(void);
