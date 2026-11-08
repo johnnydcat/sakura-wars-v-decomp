@@ -3399,7 +3399,6 @@ void fn_8038D268(s32 arg0) {
 #pragma use_lmw_stmw on
 M2C_UNK fn_8038D328(ObjRef arg0, ObjRef arg1, f32 farg0) {
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
-    M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
     s32 fn_8038E7DC(void *, void *);
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
     M2C_UNK fn_8038D124(void *, void *, void *, s32);
@@ -12981,7 +12980,8 @@ void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2) {
     f32 b[3];
     f32 z1, y1, x1, z0, y0, x0;
     if ((s32)arg2 != 0) {
-        x0 = arg1[0]; x1 = arg2[0]; y0 = arg1[1]; y1 = arg2[1]; z0 = arg1[2]; z1 = arg2[2];
+        x1 = arg2[0]; y1 = arg2[1]; z1 = arg2[2];
+        x0 = arg1[0]; y0 = arg1[1]; z0 = arg1[2];
         a[0] = x0; a[1] = y0; a[2] = z0;
         b[0] = x1; b[1] = y1; b[2] = z1;
         fn_80346B20(a, b, a);
@@ -16663,6 +16663,9 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
+#pragma push
+#pragma opt_propagation on
+#pragma opt_common_subs on
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
@@ -16703,6 +16706,7 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     }
     return 1;
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
