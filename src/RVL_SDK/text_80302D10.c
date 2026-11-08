@@ -2433,8 +2433,6 @@ void fn_803063A0(u32 arg0) {
     }
 }
 
-#pragma push
-#pragma opt_lifetimes off
 void fn_80306570(u32 arg0){
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -2467,7 +2465,6 @@ fn_8030C880(0);
 fn_8030C0A0(M2C_FIELD(bootInfo_80570528,void**,0x38),((lbl_804E5D00[2] << (~*(volatile s32 *)&__DVDLayoutFormat & 2))+31)&~31,lbl_804E5D00[1]>>*(volatile s32 *)&__DVDLayoutFormat,(void(*)(void))fn_80304850);
 }else{((void(*)(s32,s32,s32))fn_803044A0)(0x27,0,0);DVDLowRequestError(fn_80304D30);}
 }
-#pragma pop
 
 #pragma push
 #pragma switch_tables on
@@ -4693,8 +4690,8 @@ char *messages=lbl_804210D0;
 u8 *requests=(u8 *)lbl_804E6160;
 index=lbl_80570560;
 lbl_80570558=1;
-offset=index<<5;
-entry=(DVDAsyncRequest *)(requests+offset);
+offset=index*sizeof(DVDAsyncRequest);
+entry=&lbl_804E6160[index];
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -4704,9 +4701,9 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(s32 *)((u32)requests+offset)=(s32)arg1;
-entry->active=lbl_80570558;
-entry->busy=lbl_80570558;
+*(s32 *)(requests+offset)=(s32)arg1;
+entry->active=1;
+entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
@@ -8013,14 +8010,13 @@ s32 fn_803119E0(void) {
 #pragma global_optimizer on
 void GXSetCPUFifo(void *arg0) {
     typedef struct { u32 w[8]; u8 wrap, bind_cpu, bind_gp, pad; } FifoCopy;
-    typedef struct { u32 a,b,c,d,e,f,g,h; } FifoBody;
     extern u8 lbl_804E6A84[];
     extern u8 lbl_805705E8,lbl_80570600;
     extern void *__piReg;
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_803119E0(void);
-    FifoCopy *fifo = arg0;
+    const FifoCopy *fifo = arg0;
     s32 enabled=OSDisableInterrupts();
     void *gx;
     u32 reg;
