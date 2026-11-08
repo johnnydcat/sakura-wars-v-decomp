@@ -6467,8 +6467,8 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 }
 
 #pragma cplusplus on
-#pragma opt_lifetimes off
-#pragma opt_common_subs off
+#pragma global_optimizer off
+#pragma opt_common_subs on
 #pragma dont_inline on
 extern "C" M2C_UNK fn_80014458(s32 arg0) {
     void OSPanic(void *, s32, void *, ...);
@@ -6515,7 +6515,7 @@ extern "C" M2C_UNK fn_80014458(s32 arg0) {
 }
 #pragma dont_inline off
 #pragma opt_common_subs reset
-#pragma opt_lifetimes reset
+#pragma global_optimizer reset
 #pragma cplusplus reset
 
 u32 fn_800145BC(char *arg0) {
@@ -16352,10 +16352,8 @@ fn_8039F828(arg1,q); return 1;
 }
 
 #pragma opt_strength_reduction reset
-#pragma push
 #pragma cplusplus on
 #pragma global_optimizer off
-#pragma opt_propagation off
 extern "C" void *fn_800299FC(void *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
 
 void fn_8002A190(void *,s32);
@@ -16373,11 +16371,8 @@ void *q;
 fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
-initial=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
-count=initial<<24;
-count=__rlwimi(count,initial,8,8,15);
-count=__rlwimi(count,initial,24,16,23);
-count=__rlwimi(count,initial,8,24,31);
+initial=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8),u32 *,0);
+count=__rlwimi(__rlwimi(__rlwimi(initial<<24,initial,8,8,15),initial,24,16,23),initial,8,24,31);
 if(count>=1) {
 M2C_FIELD(arg0,u32 *,0x34)=count;
 mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
@@ -16415,7 +16410,8 @@ return arg0;
 M2C_FIELD(arg0,u32 *,0)|=0x40000000;
 return arg0;
 }
-#pragma pop
+#pragma global_optimizer reset
+#pragma cplusplus reset
 M2C_UNK fn_80029B70(void *arg0, s32 arg1) {
     M2C_UNK fn_8037D388(s32, s32, s32);
     M2C_UNK fn_80022A28(void *, s32);
@@ -19395,7 +19391,6 @@ void fn_80031CB8(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma global_optimizer on
 #pragma cplusplus on
 extern "C" void fn_80031CF8(void *arg0) {
  s32 fn_80381544(f32);
@@ -44354,9 +44349,9 @@ s32 set26[2];
  extern const f32 lbl_80571810,lbl_80571808,lbl_80571814,lbl_80571818,lbl_8057180C,lbl_8057181C;
  extern s32 lbl_8056FDF8;
  u8 *control;
- void *group;
  s32 manager=fn_80095D1C(0x105);
  void *obj; void *event;
+ void *group;
  if(!manager) {fn_80063770(arg0);return;}
  group=fn_8007F8AC(manager,M2C_FIELD(M2C_FIELD(arg0,void**,0x108),s32*,0xF4));
  obj=0;
