@@ -20712,11 +20712,9 @@ static inline u32 *StageEntryList_801AD3F0(void) {
     return e ? M2C_FIELD(e, u32 **, 8) : 0;
 }
 static inline s32 StageEntryIndex_801AD3F0(u32 key) {
+    u32 n = StageEntryCount_801AD3F0();
+    u32 *list = StageEntryList_801AD3F0();
     s32 i;
-    u32 *list;
-    u32 n;
-    n = StageEntryCount_801AD3F0();
-    list = StageEntryList_801AD3F0();
     for (i = 0; i < n; i++, list++) if (key == *list) return i;
     return -1;
 }
@@ -25568,7 +25566,7 @@ if (((PartnerVt *)arg0)->CanPair(item,0,(s32)&dist) != 0) {
                 }
             }
             if (M2C_FIELD(elem, s32 *, 0x50) == 0) {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) * 4 + 0xCE8) = elem;
+                M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0xCE8 + M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) * 4) = elem;
                 M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) = M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), u32 *, 0xCE4) + 1;
             }
         }
@@ -36865,7 +36863,7 @@ void fn_801D0F50(void *arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
+#pragma scheduling on
 void fn_801D0FF0(void *arg0) {
     extern const f32 lbl_805739F8, lbl_805739FC, lbl_80573A28;
     extern const char lbl_803C4E48[];
@@ -36876,7 +36874,6 @@ void fn_801D0FF0(void *arg0) {
     void *fn_800A3CB4(void *, s32);
     void fn_800A3CDC(void *, s32);
     void *fn_8001787C(s32);
-    void *fn_800CC838(void *, void *, s32);
     M2C_UNK fn_8000CD34(s32, s32, s32);
     M2C_UNK fn_800179FC(void *, const char *, ...);
     M2C_UNK fn_8009429C(void *, s32 *);
