@@ -13021,6 +13021,7 @@ static inline void *BteFindCb802F9174(u32 handle) {
  }
  return p;
 }
+#pragma pop
 #pragma push
 #pragma cplusplus reset
 #pragma dont_inline on
