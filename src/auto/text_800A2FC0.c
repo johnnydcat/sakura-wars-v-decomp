@@ -354,6 +354,7 @@ static inline void releaseRef(void **slot) {
 #pragma pop
 typedef struct Vec4B111C { f32 x, y, z, w; } Vec4B111C;
 typedef struct Rotation4AA110 { s32 x,y,z,w; } Rotation4AA110;
+typedef struct RotCopy30AA110 { f32 f[4]; u32 w[4]; f32 g[4]; } RotCopy30AA110;
 
 typedef struct ItemTable803BB5B8 { s32 unk0; u8 *tbl; s32 count; } ItemTable803BB5B8;
 static inline s32 ValidateLanguage(void *obj,s32 n,const char *text) {
@@ -5032,6 +5033,7 @@ void fn_800AB744(void *arg0) {
 #pragma dont_inline off
 s32 fn_800AB7B4(void *arg0) {
 s32 pos, length, offset;
+s32 hi;
 u8 *dst;
 u8 a,b,c,bit;
 dst=M2C_FIELD(arg0,u8**,0x2c);pos=0;
@@ -5045,16 +5047,17 @@ bit=ReadBitAB7B4(arg0);
 }
 if(ReadBitAB7B4(arg0)){
 length=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);
-offset=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);
-if((offset|length)==0)break;
-offset=(offset<<5)+((u32)length>>3)-0x2000;
+hi=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);
+if((hi|length)==0)break;
+offset=(hi<<5)+((u32)length>>3)-0x2000;
 length &= 7;
 if(length)length+=2;
 else { length=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);length++; }
 }else{
 a=ReadBitAB7B4(arg0);
 b=ReadBitAB7B4(arg0);
-length=(a<<1)+b+2;
+hi=(a<<1)+b;
+length=hi+2;
 offset=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);
 offset-=0x100;
 }
@@ -10666,7 +10669,7 @@ void fn_800B7588(void *arg0, s32 arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg
 }
 
 #pragma global_optimizer off
-void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 depth) {
+void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 farg0) {
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_80362950(void *);
@@ -10687,9 +10690,7 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     s32 dir;
     s32 pos;
     s32 color;
-    f32 sv, cv, t;
-    f32 farg0=depth;
-    f32 zero;
+    f32 zero, sv, cv, t;
     u8 *q;
     u8 *p;
     s32 v[4];
