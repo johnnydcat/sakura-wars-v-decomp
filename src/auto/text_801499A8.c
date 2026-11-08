@@ -148,17 +148,16 @@ static inline s32 group_index_known(void *mgr, s32 id, u32 value) {
  return -1;
 }
 static inline s32 group_index_known_n(void *mgr, s32 id, u32 value, u32 groups) {
- u32 i;
- u32 *list;
- GroupEntry *e;
- void *manager=mgr;
- u32 n;
- e=group_find_n_w(0,manager,id,groups);
- if(e) n=e->count; else n=0;
- e=group_find_n_w(0,manager,id,groups);
- if(e) list=e->list; else list=NULL;
- for(i=0;i<n;list++,i++) { if(value==*list) return i; }
- return -1;
+  u32 i;
+  u32 *list;
+  GroupEntry *e;
+  u32 n;
+  e=group_find_n_w(0,mgr,id,groups);
+  if(e) n=e->count; else n=0;
+  e=group_find_n_w(0,mgr,id,groups);
+  if(e) list=e->list; else list=NULL;
+  for(i=0;i<n;list++,i++) { if(value==*list) return i; }
+  return -1;
 }
 
 static inline s32 group_index_value(u32 value, void *mgr, u32 groups, s32 id) {
