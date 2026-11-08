@@ -1,6 +1,10 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
 #pragma push
+#pragma always_inline on
+static inline u32 GetFlags800A84D0(void *p) { return M2C_FIELD(p, u32 *, 4); }
+#pragma pop
+#pragma push
 #pragma dont_inline off
 #pragma always_inline on
 static inline u32 KeepSwapB474(u32 v) {
