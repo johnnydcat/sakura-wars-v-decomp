@@ -194,6 +194,24 @@ virtual s16 axis(s32);
 };
 #pragma cplusplus reset
 typedef void Fn_8037D88C_t(s32, s32);
+typedef struct HeapHead8037 {
+    u32 magic, flags;
+    struct HeapHead8037 *self;
+    u32 size, align;
+    void *freeHead, *usedHead;
+    void *unk1C;
+    u32 n20, unk24, n28;
+    u32 name;
+    u32 unk30, unk34;
+} HeapHead8037;
+typedef struct BlockHead8037 {
+    u32 magic, tag;
+    struct BlockHead8037 *prev, *next;
+    struct BlockHead8037 *prevFree, *nextFree;
+    struct HeapHead8037 *heap;
+    u32 size;
+    u32 unk20, unk24, unk28, unk2C;
+} BlockHead8037;
 typedef struct HeapNode8037 {
     u32 magic;
     u32 unk4;
@@ -4857,7 +4875,7 @@ void fn_8036ED78(void *arg0, void *arg1, void *arg2) {
 #pragma opt_propagation off
 s32 fn_8036ED9C(s32 arg0,s32 arg1,s32 arg2,f32 *outX,f32 *outY) {
  extern const f32 lbl_8057572C;
- f32 p[3],x,y,depth;
+ f32 p[3],x,sy,originX,scaleX,sx,depth;
  s32 result;
  ((void (*)(f32 *,s32,s32))fn_8039E5C8)(p,arg1,arg2);
  depth=p[2];
@@ -4865,20 +4883,26 @@ s32 fn_8036ED9C(s32 arg0,s32 arg1,s32 arg2,f32 *outX,f32 *outY) {
  *outX=lbl_8057572C; *outY=lbl_8057572C; return 0;
  }
  if(lbl_8057572C!=depth) {
- f32 sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- f32 sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
+ sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
+ sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
+ scaleX=M2C_FIELD(arg0,f32*,0x54);
+ originX=M2C_FIELD(arg0,f32*,0x4C);
  sx/=depth; sy/=depth;
- x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*sx);
- y=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
+ scaleX*=sx;
+ x=originX+-scaleX;
+ sy=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
  } else {
- f32 sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
- f32 sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
- x=M2C_FIELD(arg0,f32*,0x4C)+-(M2C_FIELD(arg0,f32*,0x54)*sx);
- y=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
+ sx=p[0]*M2C_FIELD(arg0,f32*,0x5C);
+ sy=p[1]*M2C_FIELD(arg0,f32*,0x5C);
+ scaleX=M2C_FIELD(arg0,f32*,0x54);
+ originX=M2C_FIELD(arg0,f32*,0x4C);
+ scaleX*=sx;
+ x=originX+-scaleX;
+ sy=M2C_FIELD(arg0,f32*,0x58)*sy+M2C_FIELD(arg0,f32*,0x50);
  }
  result=0;
- if(M2C_FIELD(arg0,f32*,0x3C)<=x && x<=M2C_FIELD(arg0,f32*,0x44) && M2C_FIELD(arg0,f32*,0x40)<=y && y<=M2C_FIELD(arg0,f32*,0x48)) result=1;
- *outX=x; *outY=y;
+ if(M2C_FIELD(arg0,f32*,0x3C)<=x && x<=M2C_FIELD(arg0,f32*,0x44) && M2C_FIELD(arg0,f32*,0x40)<=sy && sy<=M2C_FIELD(arg0,f32*,0x48)) result=1;
+ *outX=x; *outY=sy;
  return result;
 }
 #pragma opt_propagation reset
@@ -12965,12 +12989,9 @@ void fn_8037E42C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
 }
 
+#pragma push
+#pragma optimization_level 3
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
-    typedef struct Key58 {
-        f32 f0;
-        s32 i[16];
-        f32 f[5];
-    } Key58;
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
@@ -13018,6 +13039,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     fn_8037E9B4(arg0);
     return 1;
 }
+#pragma pop
 
 f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
     extern f32 lbl_805757D0;
@@ -15464,7 +15486,7 @@ void fn_80382E20(void *arg0) {
 }
 
 #pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 void *fn_80382E3C(void *arg0,s32 arg1,void *arg2) {
 s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
