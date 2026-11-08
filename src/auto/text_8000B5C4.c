@@ -29479,18 +29479,20 @@ void fn_8004B81C(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     extern f32 lbl_80571454;
     u32 raw;
-    f32 t;
-    f32 square;
     f32 k;
-    f32 *pp;
+    f32 t;
+    u32 u;
+    f32 v;
+
     if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
-        square = t * t;
+        t = t * t;
         k = lbl_80571454;
-        square = k * square;
-        pp = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
-        M2C_FIELD(arg0, f32 *, 0x34) = square * SwapF32p_8004747C(pp);
+        v = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
+        k = k * t;
+        u = __lwbrx(&v, 0);
+        M2C_FIELD(arg0, f32 *, 0x34) = k * *(f32 *)&u;
     }
 }
 #pragma dont_inline off
@@ -31662,13 +31664,16 @@ M2C_FIELD(arg0,f32*,0x38)=M2C_FIELD(arg0,f32*,0x34);
 }
 }
 
+#pragma opt_lifetimes off
 void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8036AF3C(s32, void *, f32);
     s32 fn_8036AFF0(void *, void *, s32);
+    s32 fn_80381544(f32);
     M2C_UNK fn_8039E338(s32, s32, s32);
     M2C_UNK fn_8039EA48(s32, s32, s32, s32, s32);
     M2C_UNK fn_8039E3D0(s32, s32, void *);
     extern const f32 lbl_805714D8;
+    extern const f32 lbl_805714DC;
     f32 *p = arg1;
     u8 mtx[0x30];
     Vec4W_80050C8C t;
@@ -31681,9 +31686,9 @@ void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     }
     id = ((u32 *)p)[1];
     fn_8036AFF0(arg2, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24));
-    rz = SwapAngle_80050C8C(SwapF32p_8004747C(&p[7]));
-    ry = SwapAngle_80050C8C(SwapF32p_8004747C(&p[6]));
-    rx = SwapAngle_80050C8C(SwapF32p_8004747C(&p[5]));
+    rz = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[7]));
+    ry = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[6]));
+    rx = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[5]));
     SetVec4W_80050C8C(&t, SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]), SwapF32p_8004747C(&p[4]));
     fn_8039E338((s32)mtx, (s32)mtx, (s32)&t);
     fn_8039EA48((s32)mtx, (s32)mtx, rx, ry, rz);
@@ -31692,6 +31697,7 @@ void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     id = ((u32 *)p)[1];
     M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), void (**)(s32, void *, u32, f32), 0x74)(3, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24), SwapF32p_8004747C(&p[0]));
 }
+#pragma opt_lifetimes reset
 
 M2C_UNK fn_80050EF0(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern u8 lbl_803E68F8[];
