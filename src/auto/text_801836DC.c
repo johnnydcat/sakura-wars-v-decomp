@@ -35268,7 +35268,7 @@ M2C_UNK fn_801CD7AC(void *arg0) {
 
 #pragma auto_inline off
 #pragma global_optimizer off
-u64 fn_801CD824(void *arg0, void *arg1) {
+u64 fn_801CD824(void *arg0, const void *arg1) {
     union Time { u64 v; u32 w[2]; };
     u64 fn_803AD7F8(void *);
     u64 fn_803AD9B8(void *);
@@ -35278,8 +35278,8 @@ u64 fn_801CD824(void *arg0, void *arg1) {
     union Time tmp1;
     union Time tmp2;
     union Time tmp3;
-    cur.w[0] = ((union Time *)arg1)->w[0];
-    cur.w[1] = ((union Time *)arg1)->w[1];
+    cur.w[0] = ((const union Time *)arg1)->w[0];
+    cur.w[1] = ((const union Time *)arg1)->w[1];
     tmp1.v = fn_803AD7F8(&cur);
     ret = tmp1;
     while (fn_803AD36C(&ret) == 0xC0) {
