@@ -676,18 +676,19 @@ void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0,
 }
 #pragma opt_lifetimes reset
 
+#pragma push
+#pragma opt_strength_reduction off
 #pragma cplusplus on
 extern "C" void *fn_80326230(void *arg0, s32 arg1) {
-    void *end;
     void *it;
+    void *end;
     void *pos;
     u8 *cur;
     DtorObj8032 *obj;
 
     if (arg0 != NULL) {
         end = (u8 *) arg0 + 4;
-        it = *(void **) end;
-        while (it != end) {
+        for (it = M2C_FIELD(arg0, void **, 4); it != end;) {
             cur = (u8 *) it;
             it = M2C_FIELD(it, void **, 0);
             pos = cur;
@@ -708,6 +709,7 @@ extern "C" void *fn_80326230(void *arg0, s32 arg1) {
     return arg0;
 }
 #pragma cplusplus reset
+#pragma pop
 
 #pragma cplusplus reset
 
@@ -739,6 +741,7 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
 #pragma inline_depth(3)
 #pragma cplusplus on
 extern "C" void fn_803263C0(void *arg0,s32 arg1) {
+ ListIter8032 a(0),b(0),c(0);
  Type80326 *wanted=lbl_804E73D0;
  u8 *obj=(u8*)arg0;
  u8 *end1,*end2,*end3;
@@ -746,15 +749,15 @@ extern "C" void fn_803263C0(void *arg0,s32 arg1) {
  SetTree80326(obj,arg1,wanted);
  value=arg1;
  end1=obj+0x14;
- for(ListIter8032 a(M2C_FIELD(obj,void**,0x14));a!=ListIter8032(end1);a++) {
+ for(a=ListIter8032(M2C_FIELD(obj,void**,0x14));a!=ListIter8032(end1);a++) {
  obj=(u8*)a.node-4;
  SetTree80326(obj,value);
  end2=obj+0x14;
- for(ListIter8032 b(M2C_FIELD(obj,void**,0x14));b!=ListIter8032(end2);b++) {
+ for(b=ListIter8032(M2C_FIELD(obj,void**,0x14));b!=ListIter8032(end2);b++) {
  obj=(u8*)b.node-4;
  SetTree80326(obj,value);
  end3=obj+0x14;
- for(ListIter8032 c(M2C_FIELD(obj,void**,0x14));c!=ListIter8032(end3);c++) fn_803263C0((u8*)c.node-4,value);
+ for(c=ListIter8032(M2C_FIELD(obj,void**,0x14));c!=ListIter8032(end3);c++) fn_803263C0((u8*)c.node-4,value);
  }
  }
 }
@@ -1705,6 +1708,9 @@ void fn_80328FA0(void *arg0, u8 arg1, const s32 *arg2) {
 
 #pragma push
 #pragma opt_propagation off
+static inline u8 *Row80329000(void *obj, u32 v) {
+    return M2C_FIELD(obj, u8 **, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0));
+}
 void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
     u32 v;
     u8 *p;
@@ -1716,7 +1722,7 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
             if (arg1 <= 3) {
                 if (((M2C_FIELD(arg0, u32 *, 0x50) >> 7) & 1) >= 1) {
                     v = M2C_FIELD(arg0, u32 *, 0x4C);
-                    p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
+                    p = (u8 *)(((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14 + (u32)(M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
                     c = arg2 < 0 ? 0 : arg2;
                     b = (s16)c > 0xFF ? 0xFF : c;
                     switch (arg1 & 3) {
@@ -2236,24 +2242,24 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
-    void *it;
+    void **it;
     void *end;
     void *sp8;
     DtorObj8032 *child;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
-        it = M2C_FIELD(arg0, void **, 0x14);
+        it = M2C_FIELD(arg0, void ***, 0x14);
         end = (char *) arg0 + 0x14;
         while (it != end) {
-            void *current = it;
-            it = M2C_FIELD(it, void **, 0);
+            void **current = it;
+            it = (void **)*current;
             sp8 = current;
             fn_80331160((char *) arg0 + 0x10, &sp8);
             if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
                 child = (DtorObj8032 *) ((char *) current - 4);
                 child->~DtorObj8032();
-                fn_803427E0(*(s32 *)lbl_804E73B8, (s32) child);
+                fn_803427E0(lbl_804E73B8[0], (s32) child);
             }
         }
         ((VObj8032A3 *) arg0)->s18(0);
