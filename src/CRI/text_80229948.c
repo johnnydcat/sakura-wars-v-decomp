@@ -1578,8 +1578,9 @@ void fn_802299FC(void) {
     void fn_8022B988(void);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+    u8 *base = (u8 *) p;
 
-    if (--*(volatile s32 *)&p->count == 0) {
+    if (--p->count == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -1587,10 +1588,10 @@ void fn_802299FC(void) {
         p->g = 0;
         p->f = 0;
         p->e = 0;
-        memset(p->d, 0, 0x20);
-        memset(p->c, 0xFF, 0x100);
-        memset(p->b, 0, 0x400);
-        memset(p->a, 0, 0x340);
+        memset(base + 0x848, 0, 0x20);
+        memset(base + 0x748, 0xFF, 0x100);
+        memset(base + 0x348, 0, 0x400);
+        memset(base + 0x8, 0, 0x340);
     }
 }
 #pragma pop
@@ -15677,11 +15678,11 @@ void fn_80249188(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
-    volatile u8 *entry;
+    volatile u16 *entry;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
 
-    entry = (volatile u8 *) &p[0x68 / 4];
+    entry = (volatile u16 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
         fn_802BB4A0();
         tmp = p[0x4C / 4]++;
@@ -18645,7 +18646,6 @@ s32 fn_8024E8B8(s32 arg0) {
 }
 
 void fn_8024E8BC(s32 arg0) {
-    M2C_UNK fn_8022EDE4(s32);
     M2C_UNK fn_8022F270();
     fn_8022F270();
     fn_8022EDE4(arg0);
