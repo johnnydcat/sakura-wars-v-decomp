@@ -322,6 +322,10 @@ typedef struct Pair8 {
     u32 unk0;
     u32 unk4;
 } Pair8;
+typedef struct PairOwner801B49EC {
+    u8 pad[0x7B4];
+    Pair8 pairs[9];
+} PairOwner801B49EC;
 
 
 
@@ -31950,16 +31954,16 @@ s32 fn_801C548C(void *arg0) {
  s32 fn_801C8D28(void *);
  s32 fn_803767F0(void *,void *);
  s32 fn_80377264(void *,void *);
+ void *actor;
  s32 *count;
  void **out;
- void *actor;
  u32 n,i;
  void **p;
  void *other;
- void *global=lbl_8056FFBC;
- actor=M2C_FIELD(global,void **,0x68);
+ actor=M2C_FIELD(lbl_8056FFBC,void **,0x68);
  if(actor && M2C_FIELD(actor,s32 *,0x3B4)==1) {
  s32 enabled=0;
+ void *global=lbl_8056FFBC;
  M2C_FIELD(global,s32 *,0xBB0)=0;
  count=(s32 *)((u8 *)global+0xBB0);
  out=(void **)((u8 *)global+0xBB4);
