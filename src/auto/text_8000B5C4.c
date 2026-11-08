@@ -29973,7 +29973,7 @@ void fn_8004CAB8(void *arg0) {
         u0 = M2C_FIELD(obj, u32 *, 0x14);
         if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
         a = M2C_FIELD(obj, u8 **, 0x8);
-        if ((a < (u8 *)0x80760720 || a > (u8 *)0x817E3840) && (a < (u8 *)0x90000800 || a > (u8 *)0x93E00800)) {
+        if (!((a >= (u8 *)0x80760720 && a <= (u8 *)0x817E3840) || (a >= (u8 *)0x90000800 && a <= (u8 *)0x93E00800))) {
             v0 = M2C_FIELD(obj, f32 *, 0x8);
             u0 = __lwbrx(&v0, 0);
             sum += *(f32 *) &u0;
@@ -35840,7 +35840,7 @@ s32 fn_8005BA74(void) {
 
 #pragma global_optimizer off
 void fn_8005BA7C(void *arg0) {
-M2C_UNK fn_8005BD54();
+void fn_8005BD54(void *);
 void fn_803A12B0(void *,void *,f32);
 f32 fn_80022DB8(void *,u32);
 extern f32 lbl_80571618;
@@ -35865,7 +35865,7 @@ M2C_FIELD(arg0,u32 *,0)|=0x10000000;
 #pragma global_optimizer reset
 void fn_8005BB48(void *arg0, f32 farg0) {
 f32 fn_80022DB8(void *, u32);
-M2C_UNK fn_8005BD54();
+void fn_8005BD54(void *);
 void fn_803A12B0(void *, void *, f32);
 extern f32 lbl_80571610, lbl_80571618;
 Vec4_80048EF0 sp18;
@@ -36807,7 +36807,7 @@ s32 fn_8005E050(void) {
 
 #pragma dont_inline off
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_8005E058(void *arg0) {
  f32 fn_8039DF18(f32);
  extern const f32 lbl_80571654,lbl_80571658,lbl_8057165C;
