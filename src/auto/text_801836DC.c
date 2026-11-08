@@ -22562,7 +22562,7 @@ static inline u32 GetFlagsB0(u8 *p) { return *(u32 *)(p + 0xB0); }
 static inline void OrFlagsB0(u8 *p, u32 mask) { *(u32 *)(p + 0xB0) |= mask; }
 #pragma pop
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_801B0EA0(u8 *arg0) {
     extern void *fn_8019F2E8(void *, s32, s32);
     extern f32 fn_801BC04C();
