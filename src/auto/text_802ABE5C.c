@@ -2,6 +2,12 @@
 #include "common.h"
 
 typedef struct InterruptState802ACF70 { s32 level; } InterruptState802ACF70;
+s32 fn_802976A0(void);
+static inline void FreeEntries802ACF70(s32 *e, s32 n) {
+ M2C_UNK fn_80297B50(s32,s32);
+ s32 i;
+ for(i=0;i<n;i++) { fn_80297B50(fn_802976A0(),*e); e++; }
+}
 
 
 typedef struct PrioLink802AF530 {
@@ -964,7 +970,7 @@ if(!entry) {
 remaining=total-i;
 link=fn_802AF000();
 end=(u32)link+8;
-link=M2C_FIELD(link,void **,8);
+link=*(void **)end;
 while((u32)link!=end) {
 if(arg3<M2C_FIELD(link,s32 *,-0x54)) break;
 remaining-=M2C_FIELD(link,s32 *,-0x70)*M2C_FIELD(link,s32 *,-0x6C);
@@ -1971,6 +1977,7 @@ void fn_802AF100(u8 *arg0, u8 *arg1, u32 arg2) {
 }
 
 #pragma opt_loop_invariants off
+#pragma global_optimizer on
 void *fn_802AF1B0(u8 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 s32 fn_802ACF70(void *, s32,s32,s32,s32,s32);
 s32 fn_8029B430(void);
@@ -2024,6 +2031,7 @@ fn_8029B520(fn_8029B430(),obj);
 OSRestoreInterrupts(outer);
 return obj;
 }
+#pragma global_optimizer reset
 void fn_802AF370(u8 *arg0, u8 *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2122,12 +2130,12 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     outer = OSDisableInterrupts();
     level1 = OSDisableInterrupts();
     node = arg1 + 0xFC;
-    ((void (*)(s32, s32))fn_802B1960)((s32) arg0 + 4, (s32) node);
+    fn_802B1960((s32) arg0 + 4, (s32) node);
     it1 = arg0 + 0x14;
     fn_802B1930(arg0 + 0x10, &it1, node);
     OSRestoreInterrupts(level1);
     level2 = OSDisableInterrupts();
-    ((void (*)(s32, s32))fn_802B1960)((s32) arg0 + 0x10, (s32) node);
+    fn_802B1960((s32) arg0 + 0x10, (s32) node);
     p = (Link *) (arg0 + 8);
     while (p != ((Link *) (arg0 + 8))->next) {
         Link *prev = p->prev;
