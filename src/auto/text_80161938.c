@@ -7470,7 +7470,6 @@ void fn_80170570(void *arg0, void *arg1) {
     typedef struct { QuatA040 p, n; } Hit8;
     typedef struct { QuatA040 origin, dir; } Ray8;
     extern const f32 lbl_80573200, lbl_80573208;
-    extern f32 lbl_80573204;
     void fn_80171F90(void *, void *, void *, void *);
     void fn_801720E0(void *, void *, void *, void *);
     void fn_80171598(void *, void *, void *, void *);
