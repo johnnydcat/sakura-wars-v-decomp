@@ -297,7 +297,7 @@ static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
 u32 i;s32 len;u8 *entry;
 len=strlen(name);entry=base+0x150;i=0;
-for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0)return ((CriBackendEntryE338*)(base+0x150))[i].backend;i++;entry+=16;if(i>=32)return 0;}
+for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u8*p=base+0x150;return *(u8**)(p+i*16);}i++;entry+=16;if(i>=32)return 0;}
 }
 static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
@@ -25018,11 +25018,10 @@ q=lbl_80472E40;
 *q++=0x33;*q++=0x8835;*q++=-22476; *q++=-22476;
 *q++=0x23;*q++=0x8825;*q++=-22492; *q++=-22492;
 for(k=0x10;k>0;k-=16) {
-q[0]=k|1; q[1]=k|1;
-q[2]=k|0xA004; q[3]=k|0xA004;
-q[4]=k|0x8803; q[5]=k|0x8803; q[6]=k|0x8803; q[7]=k|0x8803;
-q[8]=k|0xA802; q[9]=k|0xA802; q[10]=k|0xA802; q[11]=k|0xA802; q[12]=k|0xA802; q[13]=k|0xA802; q[14]=k|0xA802; q[15]=k|0xA802;
-q+=16;
+*q++=k|1; *q++=k|1;
+*q++=k|0xA004; *q++=k|0xA004;
+*q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803; *q++=k|0x8803;
+*q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802; *q++=k|0xA802;
 }
 }
 #pragma use_lmw_stmw reset
@@ -25030,8 +25029,10 @@ q+=16;
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 void fn_8025BA74(void) {
-s32 i, value; s16 *p;
-p=(s16*)lbl_80472E80;
+s32 v,i;
+s16 j,k;
+s16 *q;
+s16 *p=(s16*)lbl_80472E80;
 *p++=0x240;
 *p++=0x240;
 *p++=0x240;
@@ -25056,46 +25057,41 @@ p=(s16*)lbl_80472E80;
 *p++=0x240;
 *p++=0x240;
 *p++=0x240;
-for(i=33;i>=22;i--) *p++=(i<<4)|11;
-p[0]=346;p[1]=346;
-p[2]=330;p[3]=330;
-p[4]=314;p[5]=314;
-p[6]=298;p[7]=298;
-p[8]=282;p[9]=282;
-p[10]=266;p[11]=266;
-p+=12;
-value=0xF0; for(i=0;i<2;i++) {
-
-{ s32 a=value|8, b=value|0x900B, c=value|0x980B, d=value|0xB00A, e=value|0xB80A;
-p[0]=a;p[1]=a;p[2]=b;p[3]=c;p[4]=d;p[5]=d;p[6]=e;p[7]=e;p+=8; }
-
-value-=16;
-
-{ s32 a=value|8, b=value|0x900B, c=value|0x980B, d=value|0xB00A, e=value|0xB80A;
-p[0]=a;p[1]=a;p[2]=b;p[3]=c;p[4]=d;p[5]=d;p[6]=e;p[7]=e;p+=8; }
-
-value-=16;
-
-{ s32 a=value|8, b=value|0x900B, c=value|0x980B, d=value|0xB00A, e=value|0xB80A;
-p[0]=a;p[1]=a;p[2]=b;p[3]=c;p[4]=d;p[5]=d;p[6]=e;p[7]=e;p+=8; }
-
-value-=16;
+for(v=0x210;v>=0x160;v-=16) *p++=v|11;
+*p++=0x15a; *p++=0x15a;
+*p++=0x14a; *p++=0x14a;
+*p++=0x13a; *p++=0x13a;
+*p++=0x12a; *p++=0x12a;
+*p++=0x11a; *p++=0x11a;
+*p++=0x10a; *p++=0x10a;
+for(i=0,v=0xF0;i<6;i++,v-=16) {
+p[0]=v|8; p[1]=v|8;
+p[2]=v|0x900B; p[3]=v|0x980B;
+p[4]=v|0xB00A; p[5]=v|0xB00A; p[6]=v|0xB80A; p[7]=v|0xB80A;
+p+=8;
 }
-for(value=0x90;value>=0x80;value-=16) {
-p[0]=value|7;p[1]=value|7;p[2]=value|0xA00B;p[3]=value|0xA80B;
-p[4]=value|0x900A;p[5]=value|0x900A;p[6]=value|0x980A;p[7]=value|0x980A;
-p[8]=value|0xB009;p[9]=value|0xB009;p[10]=value|0xB009;p[11]=value|0xB009;p[12]=value|0xB809;p[13]=value|0xB809;p[14]=value|0xB809;p[15]=value|0xB809;p+=16;
-}
-p=(s16*)lbl_80472F80;
-p[0]=0x240;p[1]=0x240;p[2]=0x75;p[3]=0x65;
-p[4]=0x54;p[5]=0x54;p[6]=0x44;p[7]=0x44;
-p[8]=0x33;p[9]=0x33;p[10]=0xB035;p[11]=0xB835;
-p[12]=0x23;p[13]=0x23;p[14]=0xB025;p[15]=0xB825;
+for(j=0x90;j>=0x80;j-=16) {
+p[0]=j|7; p[1]=j|7;
+p[2]=j|0xA00B; p[3]=j|0xA80B;
+p[4]=j|0x900A; p[5]=j|0x900A; p[6]=j|0x980A; p[7]=j|0x980A;
+p[8]=j|0xB009; p[9]=j|0xB009; p[10]=j|0xB009; p[11]=j|0xB009;
+p[12]=j|0xB809; p[13]=j|0xB809; p[14]=j|0xB809; p[15]=j|0xB809;
 p+=16;
-for(value=0x10;value>=0x10;value-=16) {
-p[0]=value|1;p[1]=value|1;p[2]=value|0xA005;p[3]=value|0xA805;
-p[4]=value|0x9004;p[5]=value|0x9004;p[6]=value|0x9804;p[7]=value|0x9804;
-p[8]=value|0xB003;p[9]=value|0xB003;p[10]=value|0xB003;p[11]=value|0xB003;p[12]=value|0xB803;p[13]=value|0xB803;p[14]=value|0xB803;p[15]=value|0xB803;p+=16;
+}
+q=(s16*)lbl_80472F80;
+*q++=0x240; *q++=0x240;
+*q++=0x75;*q++=0x65;
+*q++=0x54;*q++=0x54;
+*q++=0x44;*q++=0x44;
+*q++=0x33;*q++=0x33;*q++=0xB035; *q++=0xB835;
+*q++=0x23;*q++=0x23;*q++=0xB025; *q++=0xB825;
+for(k=0x10;k>0;k-=16) {
+q[0]=k|1; q[1]=k|1;
+q[2]=k|0xA005; q[3]=k|0xA805;
+q[4]=k|0x9004; q[5]=k|0x9004; q[6]=k|0x9804; q[7]=k|0x9804;
+q[8]=k|0xB003; q[9]=k|0xB003; q[10]=k|0xB003; q[11]=k|0xB003;
+q[12]=k|0xB803; q[13]=k|0xB803; q[14]=k|0xB803; q[15]=k|0xB803;
+q+=16;
 }
 }
 #pragma opt_common_subs reset
@@ -25156,36 +25152,35 @@ void fn_8025C00C(void) {
     for (i = 0; i < 24; i++) {
         *p++ = 0x7F;
     }
-    for (n = 16; n >= 11; n--) {
+    for (n = 16; n > 10; n--) {
         for (j = 0; j < 1; j++) *p++ = n | 0xB00;
-        for (j = 0; j < 1; j++) *p++ = (-n & 0xFF) | 0xB00;
+        for (j = 0; j < 1; j++) *p++ = (u8)-n | 0xB00;
     }
-    for (n = 10; n >= 8; n--) {
+    for (n = 10; n > 7; n--) {
         for (j = 0; j < 2; j++) *p++ = n | 0xA00;
-        for (j = 0; j < 2; j++) *p++ = (-n & 0xFF) | 0xA00;
+        for (j = 0; j < 2; j++) *p++ = (u8)-n | 0xA00;
     }
-    for (n = 7; n >= 5; n--) {
+    for (n = 7; n > 4; n--) {
         for (j = 0; j < 8; j++) *p++ = n | 0x800;
-        for (j = 0; j < 8; j++) *p++ = (-n & 0xFF) | 0x800;
+        for (j = 0; j < 8; j++) *p++ = (u8)-n | 0x800;
     }
     q = lbl_804729B0;
-    *q++ = 0x7F;
-    *q++ = 0x7F;
-    for (n = 4; n >= 4; n--) {
+    for (i = 0; i < 2; i++) *q++ = 0x7F;
+    for (n = 4; n > 3; n--) {
         for (j = 0; j < 16; j++) *p++ = n | 0x700;
-        for (j = 0; j < 16; j++) *p++ = (-n & 0xFF) | 0x700;
+        for (j = 0; j < 16; j++) *p++ = (u8)-n | 0x700;
     }
-    for (n = 3; n >= 3; n--) {
+    for (n = 3; n > 2; n--) {
         for (j = 0; j < 1; j++) *q++ = n | 0x500;
-        for (j = 0; j < 1; j++) *q++ = (-n & 0xFF) | 0x500;
+        for (j = 0; j < 1; j++) *q++ = (u8)-n | 0x500;
     }
-    for (n = 2; n >= 2; n--) {
+    for (n = 2; n > 1; n--) {
         for (j = 0; j < 2; j++) *q++ = n | 0x400;
-        for (j = 0; j < 2; j++) *q++ = (-n & 0xFF) | 0x400;
+        for (j = 0; j < 2; j++) *q++ = (u8)-n | 0x400;
     }
-    for (n = 1; n >= 1; n--) {
+    for (n = 1; n > 0; n--) {
         for (j = 0; j < 4; j++) *q++ = n | 0x300;
-        for (j = 0; j < 4; j++) *q++ = (-n & 0xFF) | 0x300;
+        for (j = 0; j < 4; j++) *q++ = (u8)-n | 0x300;
     }
     for (n = 0; n >= 0; n--) {
         for (j = 0; j < 16; j++) *q++ = n | 0x100;
