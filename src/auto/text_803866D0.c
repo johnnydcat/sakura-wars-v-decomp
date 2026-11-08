@@ -12901,25 +12901,15 @@ void fn_803A1018(f32 *arg0, f32 *arg1, f32 *arg2) {
     M2C_UNK fn_80346B20(f32 *, f32 *, f32 *);
     f32 a[3];
     f32 b[3];
-    f32 z1, y1, x1, z0, y0, x0;
-
+    f32 y1, x1, z0, y0, x0;
+ double z1;
     if (arg2 != NULL) {
-        x0 = arg1[0];
-        y0 = arg1[1];
-        z0 = arg1[2];
-        x1 = arg2[0];
-        y1 = arg2[1];
-        z1 = arg2[2];
-        a[0] = x0;
-        a[1] = y0;
-        a[2] = z0;
-        b[0] = x1;
-        b[1] = y1;
-        b[2] = z1;
+        x0 = arg1[0]; y0 = arg1[1]; z0 = arg1[2];
+        x1 = arg2[0]; y1 = arg2[1]; z1 = arg2[2];
+        a[0] = x0; a[1] = y0; a[2] = z0;
+        b[0] = x1; b[1] = y1; b[2] = z1;
         fn_80346B20(a, b, a);
-        arg0[0] = a[0];
-        arg0[1] = a[1];
-        arg0[2] = a[2];
+        arg0[0] = a[0]; arg0[1] = a[1]; arg0[2] = a[2];
     } else {
         a[0] = arg0[0];
         x1 = arg1[0];
@@ -12928,13 +12918,9 @@ void fn_803A1018(f32 *arg0, f32 *arg1, f32 *arg2) {
         z0 = arg0[2];
         z1 = arg1[2];
         a[2] = z0;
-        b[0] = x1;
-        b[1] = y1;
-        b[2] = z1;
+        b[0] = x1; b[1] = y1; b[2] = z1;
         fn_80346B20(a, b, a);
-        arg0[0] = a[0];
-        arg0[1] = a[1];
-        arg0[2] = a[2];
+        arg0[0] = a[0]; arg0[1] = a[1]; arg0[2] = a[2];
     }
 }
 #pragma pop
@@ -15192,6 +15178,8 @@ u8 fn_803A57EC(u32 arg0) {
 }
 #pragma pop
 
+#pragma push
+#pragma auto_inline off
 void fn_803A57F4(void *arg0) {
     extern const f32 lbl_80575C20;
     M2C_FIELD(arg0, f32 *, 0x3C) = (f32) lbl_80575C20;
@@ -15199,10 +15187,9 @@ void fn_803A57F4(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x44) = (f32) lbl_80575C20;
     M2C_FIELD(arg0, f32 *, 0x48) = (f32) lbl_80575C20;
 }
-
 void fn_803A580C(void) {
-
 }
+#pragma pop
 
 void fn_803A5810(void *arg0) {
     extern const f32 lbl_80575C20;
