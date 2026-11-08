@@ -12658,33 +12658,36 @@ s32 fn_8024245C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma use_frame_pointer off
+#pragma push
+#pragma opt_propagation off
 s32 fn_802424CC(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
 void fn_80244D04(void *);
 void fn_80249918(void *,s32,void *);
 void fn_8024992C(void *,s32,void *);
 extern u8 lbl_803CDBF8[336];
 u8 sp48[64],sp8[64];
-s32 result;
-register u8 *message;
+s32 result, available;
+u8 *message;
 void (*cb)(s32,s32);
 if(!arg0) {
 message=lbl_803CDBF8+0xC;
-fn_80249918(sp48,64,message+0xFB);
+fn_80249918(sp48,64,lbl_803CDBF8+0x107);
 fn_8024992C(sp48,64,message);
 fn_80244D04(sp48);
 return 0;
 }
 if(!M2C_FIELD(arg0,s32 *,4)) {
 message=lbl_803CDBF8+0x33;
-fn_80249918(sp8,64,message+0xE0);
+fn_80249918(sp8,64,lbl_803CDBF8+0x113);
 fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
 return 0;
 }
 if(arg1==0) result=0;
 else if(arg1==1) {
-s32 n=M2C_FIELD(arg0,s32 *,0xC);
-result=n<arg2?n:arg2;
+available=M2C_FIELD(arg0,s32 *,0xC);
+result=arg2;
+if(available<arg2) result=available;
 } else {
 cb=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
 result=0;
@@ -12693,6 +12696,7 @@ if(cb) cb(M2C_FIELD(arg0,s32 *,0x20),-3);
 *(s32 *)arg3=result;
 return result==arg2;
 }
+#pragma pop
 
 #pragma dont_inline on
 #pragma global_optimizer off
@@ -24944,7 +24948,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(&M2C_FIELD(base, s32 **, 0x0));
+    fn_8025C3FC((u32)base + 0);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -24955,7 +24959,7 @@ void fn_8025B0C0(s32 arg0) {
     if (arg0 != 0) {
         p = fn_8025DD2C(arg0 + 0x5B0);
         M2C_FIELD(base, s32 **, 0x400) = p - 0x20;
-        fn_802864A0(M2C_FIELD(base, s32 **, 0x400), (s32 *)(base + 0x408), 0x20);
+        fn_802864A0(p - 0x20, (s32 *)(base + 0x408), 0x20);
         M2C_FIELD(base, s32 **, 0x488) = p - 0x40;
         fn_802864A0(p - 0x40, (s32 *)(base + 0x490), 0x20);
         M2C_FIELD(base, s32 **, 0x510) = p - 0x80;
@@ -25952,7 +25956,7 @@ row=M2C_FIELD(arg0,s32*,0xCDC)-1;
 column=M2C_FIELD(arg0,s32*,0xCE0);
 width=M2C_FIELD(arg0,s32*,0xB64);
 M2C_FIELD(arg0,s32*,0xCDC)=row;
-M2C_FIELD(arg0,s32*,0xCE0)=column+width;
+M2C_FIELD(arg0,s32*,0xCE0)=width+column;
 }
 for (; M2C_FIELD(arg0,s32*,0xCD8) < end; M2C_FIELD(arg0,s32*,0xCD8)++) {
 pos[0] = M2C_FIELD(arg0,s32*,0xCE0) * 8 + M2C_FIELD(arg0,s32*,0xCDC) * 8 * M2C_FIELD(arg0,s16*,0xBFC);
