@@ -16127,7 +16127,6 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 }
 }
 
-#pragma push
 #pragma global_optimizer off
 void fn_80249CF4(void) {
     
@@ -16150,7 +16149,7 @@ void fn_80249CF4(void) {
         a[i] = y;
     }
 }
-#pragma pop
+#pragma global_optimizer reset
 void fn_80249E5C(s32 arg0, s32 arg1, s32 *arg2) {
     void fn_80249E70(s32, s32, s32 *);
     void fn_8024A2D8(s32, s32, s32 *);
@@ -34487,14 +34486,17 @@ M2C_FIELD(out,s32*,20)=frame;
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
-#pragma use_lmw_stmw off
+#pragma push
+#pragma opt_propagation off
 void fn_802778A8(void *arg0,void *arg1) {
-s32 half,type,hours,minutes,seconds,frames,field,rate;
+s32 half,type,hours,minutes,seconds,frames,field,rate,v,w;
 hours=M2C_FIELD(arg0,s32*,8);
 minutes=M2C_FIELD(arg0,s32*,0xC);
 seconds=M2C_FIELD(arg0,s32*,0x10);
 type=M2C_FIELD(arg0,s32*,0);
-half=M2C_FIELD(arg0,s16*,0x1E)+M2C_FIELD(arg0,s16*,0x1C);
+v=M2C_FIELD(arg0,volatile s16*,0x1E);
+w=M2C_FIELD(arg0,s16*,0x1C);
+half=w+v;
 rate=lbl_803D1C64[type];
 frames=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x18)+1;
 frames+=half/2;
@@ -34514,7 +34516,7 @@ M2C_FIELD(arg1,s32*,0x10)=seconds;
 M2C_FIELD(arg1,s32*,0x14)=frames;
 M2C_FIELD(arg1,s16*,0x1E)=field;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 s32 fn_802779F8(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 fn_8027E748(s32,s32);
     s32 fn_80272BE8(s32,s32);
