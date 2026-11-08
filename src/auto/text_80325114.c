@@ -1058,7 +1058,6 @@ static inline void *New80326A(void *arg1) { void *p=(void *)fn_803427D0(lbl_804E
 static inline void *New80326B(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p) p=fn_8032B2C0(p,arg1,&r); return p; }
 static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p) p=fn_8032B880(p,arg1,&r); return p; }
 static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p) p=fn_8032CCD0(p,arg1,&r); return p; }
-static inline void Free8032(void *p) { fn_803427E0(lbl_804E73B8[0], (s32)p); }
 static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p) p=fn_80324FA0(p,arg1,&r); return p; }
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
 switch(tag) {
@@ -1099,7 +1098,7 @@ s=fn_8032F1D0(lbl_803D8448[5]*angle);
 f32 nx,x,oy,ny,z,d,e,a,b;
 f32 sx=in->sx, sy=in->sy;
 z=lbl_803D8448[6];
-b=sy*-s; d=s*sx; a=c*sx; e=c*sy;
+d=s*sx; a=c*sx; b=sy*-s; e=c*sy;
 oy=origin.y; x=in->x+origin.x;
 nx=-origin.x; ny=-oy;
 out[0]=a;out[1]=b;out[2]=z;
