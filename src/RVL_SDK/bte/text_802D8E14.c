@@ -57,11 +57,15 @@ return p;
 extern u8 lbl_8041D5C0[];
 
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void BteStartCallbackTimer(void *timer, s16 event, void (*callback)(void), s32 timeout) {
 void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
 fn_802D8D90(timer,event,timeout);
 }
+#pragma pop
 u8 fn_802FE9A8(s32,s32,s32,s32,void*);
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
