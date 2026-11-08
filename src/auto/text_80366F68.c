@@ -13193,17 +13193,6 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     M2C_FIELD(arg1, f32 *, 0x30) = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
-#pragma push
-#pragma dont_inline off
-static inline f32 fn_8037E858_calc(f32 base, f32 a, f32 b, f32 c, f32 k, f32 w, f32 scale) {
-    f32 d;
-    f32 e;
-
-    d = base - a;
-    e = base - b;
-    return scale * (d * k + (d * w + c * (e - d * k)));
-}
-#pragma pop
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
 {
   extern f32 lbl_805757D0;
