@@ -1242,6 +1242,13 @@ node=(NotifyNode*)node->next;
 cur->notify(begin,end);
 }
 }
+static inline void NotifyRangeNodesRev(s32 begin, s32 end, NotifyNode *node) {
+while(node!=(NotifyNode*)&GetRangeList()->next) {
+NotifyNode *cur=node;
+node=(NotifyNode*)node->next;
+cur->notify(begin,end);
+}
+}
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
