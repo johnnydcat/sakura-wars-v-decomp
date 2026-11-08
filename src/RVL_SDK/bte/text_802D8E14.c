@@ -11739,7 +11739,7 @@ p[10]=M2C_FIELD(arg1,u16*,0x2E)>>8;
 fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,pkt);
 }
 
-#pragma scheduling 750
+#pragma scheduling 604
 void fn_802F5D58(void *arg0,void *arg1) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void*,s32,void*);
