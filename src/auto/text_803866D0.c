@@ -8854,6 +8854,7 @@ void fn_80398650(s32 arg0, s32 arg1, u8 arg2) {
     ((u8 *) arg1)[arg0] = arg2;
 }
 
+#pragma opt_lifetimes off
 void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     u16 sp8;
     u32 v;
@@ -8876,6 +8877,7 @@ void fn_80398658(u16 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     }
     arg0[arg1] = out;
 }
+#pragma opt_lifetimes reset
 
 void fn_803986D4(u32 *arg0, s32 arg1, u32 *arg2, s32 arg3) {
     u32 c;
@@ -15511,12 +15513,13 @@ f32 fn_803A58AC(s32 arg0) {
     extern f32 lbl_80575C34;
     f32 var_f1;
 
-    var_f1 = (f32) arg0 / lbl_80575C30;
-    if (var_f1 > lbl_80575C34) {
+    if (lbl_80570C2C == 0) {
+        var_f1 = (f32) arg0 / lbl_80575C30;
+    } else {
         var_f1 = (f32) arg0 / lbl_80575C30;
     }
-    if (lbl_80570C2C == 0) {
-        return var_f1;
+    if (var_f1 > lbl_80575C34) {
+        var_f1 = (f32) arg0 / lbl_80575C30;
     }
     return var_f1;
 }
@@ -19146,12 +19149,15 @@ static inline s32 fn_803ACF94_alloc(void *arg0, s32 size) {
 }
 
 static inline s32 fn_803ACF94_copy(void *arg0, void *data, s32 size) {
-    if (data == NULL || size <= 0) {
+    void *p = data;
+    s32 n = size;
+    if (p == NULL || n <= 0) {
         return 0;
     }
-    return fn_803ACD98(arg0, data, size);
+    return fn_803ACD98(arg0, p, n);
 }
 
+#pragma opt_lifetimes off
 s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     s32 fn_803ACE58();
     s32 count;
@@ -19166,6 +19172,7 @@ s32 fn_803ACF94(void *arg0, void *arg1, s32 arg2) {
     }
     return fn_803ACE58(arg0, arg1, arg2);
 }
+#pragma opt_lifetimes reset
 
 void fn_803AD000(void *arg0) {
     extern u8 lbl_80439F84[];
@@ -19214,16 +19221,19 @@ static inline s32 VReader_readCurrent(VReader *reader) {
 
 #pragma optimization_level 3
 extern "C" s32 fn_803AD0C0(void *arg0) {
-extern u8 *lbl_8056FC10;
-VReader *reader=(VReader *)arg0;
-void *node=reader->unk4;
-u8 *data;
-if(node==NULL) return 0;
-reader->unk8=0;
-node=M2C_FIELD(node,void **,0);
-if(node!=NULL) data=(u8 *)node+0xC;
-else data=lbl_8056FC10;
-return reader->read(data+reader->unk8);
+    extern u8 *lbl_8056FC10;
+    VReader *reader = (VReader *) arg0;
+    void *node;
+    u8 *data;
+
+    node = reader->unk4;
+    if (node == NULL) {
+        return 0;
+    }
+    reader->unk8 = 0;
+    node = M2C_FIELD(node, void **, 0);
+    data = (node != NULL) ? (u8 *) node + 0xC : lbl_8056FC10;
+    return reader->read(data + reader->unk8);
 }
 #pragma optimization_level reset
 #pragma cplusplus reset
