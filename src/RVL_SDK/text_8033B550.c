@@ -6973,6 +6973,7 @@ void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     m[3][3] = 1.0f;
 }
 
+#pragma scheduling off
 void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]) {
     __vec2x32float__ *s = (__vec2x32float__ *)src;
     __vec2x32float__ *d = (__vec2x32float__ *)dst;
@@ -6985,6 +6986,7 @@ void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]) {
     d[6] = s[6];
     d[7] = s[7];
 }
+#pragma scheduling reset
 
 #pragma fp_contract off
 extern const f32 lbl_80575538, lbl_80575540;
