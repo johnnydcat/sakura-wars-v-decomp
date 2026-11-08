@@ -5,6 +5,7 @@ typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
 typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
 typedef s8 BteArg822C;
+typedef struct BteHalf5 { u16 v[5]; } BteHalf5;
 
 
 
@@ -15049,7 +15050,7 @@ void fn_802FD3C4(void *arg0,void *arg1,s8 arg2) {
 
 #pragma scheduling on
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 750
 void fn_802FD418(void *arg0) {
  M2C_UNK fn_802D8E00(void *);
  void fn_802D8D90(void *,s16,s32);
@@ -15059,7 +15060,6 @@ void fn_802FD418(void *arg0) {
  u8 *link;
  u8 *p=arg0;
  u16 i;
- u8 *active;
  link=M2C_FIELD(p,u8 **,0x6C);
  if(lbl_804DC788[0x414]>=5U)fn_802D8780((void*)0x90004,str+0x68);
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void*)0x90003,str+0x54);
@@ -15072,9 +15072,8 @@ void fn_802FD418(void *arg0) {
  if(M2C_FIELD(link+i,u8 *,0x24)) { link[0x74]=0; goto done; }
  }
  if(link[0x74]) {
- active=link;
- active[0x74]=0;
- fn_802F9564((M2C_UNK)active,8,0);
+ link[0x74]=0;
+ fn_802F9564((M2C_UNK)link,8,0);
  } else {
  if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void*)0x90003,str+0x10,2);
  M2C_FIELD(link,void **,0x10)=link;
