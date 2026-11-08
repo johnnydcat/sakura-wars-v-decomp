@@ -145,7 +145,7 @@ void fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD((unsigned short)arg0, s32 *, 0xE8) = 0;
+    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
@@ -530,7 +530,6 @@ extern s32 lbl_8056F57C;
 Pair pair;
 s32 sp20,sp1C,sp18,sp14,sp10,spC,zero;
 s32 flags,spr,tex,spr1,gt,ghsl,size;
-
 u32 w0,w1,b0,b1;
 void *p;
 
@@ -572,7 +571,7 @@ if(p)p=fn_80097004(p,arg0,9);
 M2C_FIELD(arg0,void**,0xA4)=p;
 spr1=fn_800A8C9C(fn_800AC05C(M2C_FIELD(arg0,void**,0x100)),0x48535052,fn_800AC080(M2C_FIELD(arg0,void**,0x100)));
 tex=fn_800A8C9C(fn_800AC05C(M2C_FIELD(arg0,void**,0x100)),0x48544558,fn_800AC080(M2C_FIELD(arg0,void**,0x100)));
-if(spr1==0 || tex==0){fn_800179FC(arg0,lbl_803C92E8+0x35);goto fail;}
+if(!spr1||!tex){fn_800179FC(arg0,lbl_803C92E8+0x35);goto fail;}
 p=fn_8001787C(0x3c);
 if(p)p=fn_800985C4(p,arg0,spr1,tex,lbl_803C92E8);
 fn_8009625C(M2C_FIELD(M2C_FIELD(arg0,void**,0xA4),void**,0x40),0,p,1);
@@ -974,6 +973,8 @@ return;
 }
 }
 
+#pragma push
+#pragma opt_lifetimes off
 #pragma use_lmw_stmw on
 s32 fn_80208E28(void *arg0,s32 arg1) {
  M2C_UNK fn_800179FC(void*,const u8*,...);
@@ -990,7 +991,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  Word x,t1,t2,t3,t4,t5,t6,t7;
  s32 a,b,c;
  s32 script,count,slot,change,j;
- u32 id; s32 kind;
+ u32 id,kind;
  s32 i;
  void *p;
  const u8 *message;
@@ -1011,7 +1012,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  t5.v=fn_803ADAB8(&x,lbl_8056F570);id=t5.i.lo;
  t6.v=fn_803ADAB8(&x,lbl_8056F574);kind=t6.i.lo;
  fn_803ADAB8(&x,lbl_8056F578);
- if((u32)(kind-1)>2) {fn_800179FC(arg0,lbl_803C92E8+0x8d,M2C_FIELD(arg0,s32*,0xf0));return 0;}
+ if(kind-1>2) {fn_800179FC(arg0,lbl_803C92E8+0x8d,M2C_FIELD(arg0,s32*,0xf0));return 0;}
  p=M2C_FIELD(fn_80096314(M2C_FIELD(M2C_FIELD(arg0,void**,0xa4),s32*,0x40),2),void**,0x38);
  if(M2C_FIELD(p,u32*,4)&0x20000000)script=M2C_FIELD(p,s32*,0x34);else script=0;
  count=fn_8001ED38(script);
@@ -1034,7 +1035,7 @@ s32 fn_80208E28(void *arg0,s32 arg1) {
  }
  return 1;
 }
-#pragma use_lmw_stmw reset
+#pragma pop
 
 #pragma fp_contract reset
 void fn_80209170(void *arg0) {
