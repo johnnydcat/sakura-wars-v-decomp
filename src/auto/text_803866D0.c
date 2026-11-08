@@ -3631,18 +3631,18 @@ void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f3
     extern u8 lbl_8056EA30[48];
     u8 *buf;
     void *p, *q, *r;
-    s32 n, size, result1, result2, idx1, idx2;
+    s32 result1, result2, idx1, idx2;
     u8 *end;
     p = *arg0;
     q = *arg1;
     r = *arg2;
     fn_80388C98();
-    n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
-    buf = (u8*)fn_80388CAC(n * 0x60);
-    end = buf + n * 0x30;
-    size = (M2C_FIELD(p,s16*,4) * 2 + 63) & ~63;
-    idx1 = fn_80388CAC(size);
-    idx2 = fn_80388CAC(size);
+    result1 = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
+    buf = (u8*)fn_80388CAC(result1 * 0x60);
+    end = buf + result1 * 0x30;
+    result1 = (M2C_FIELD(p,s16*,4) * 2 + 63) & ~63;
+    idx1 = fn_80388CAC(result1);
+    idx2 = fn_80388CAC(result1);
     result1 = fn_8038E7DC(p,q);
     result2 = fn_8038E7DC(p,r);
     fn_8038E6EC(idx1,M2C_FIELD(p,s32*,8),M2C_FIELD(p,s16*,4),M2C_FIELD(q,s32*,0x10),result1);
@@ -16643,16 +16643,6 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
-#pragma dont_inline off
-static inline u32 ReadU32Swap(u32 *p, s32 i, u32 def) {
-    u32 v;
-    u32 r = def;
-    if (p) {
-        v = p[i];
-        r = __lwbrx(&v, 0);
-    }
-    return r;
-}
 void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
  u32 v3, v2, v1;
  u32 *swap1=&v1;
