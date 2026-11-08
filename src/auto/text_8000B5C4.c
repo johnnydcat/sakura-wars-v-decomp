@@ -6195,12 +6195,15 @@ void fn_80013BF8(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma cplusplus on
-extern "C" M2C_UNK fn_80013C0C(s32 arg0, s32 arg1) {
-s32 fn_80231B9C(s32,s32);
-if(arg1==0) {
-arg0=M2C_FIELD((u8 *)arg0+arg1*0x118,s32 *,0x680);
-if(arg0!=0) fn_80231B9C(arg0,arg1);
-}
+extern "C" void fn_80013C0C(s32 arg0, s32 arg1) {
+    M2C_UNK fn_80231B9C(s32, s32);
+
+    if (arg1 == 0) {
+        arg0 = M2C_FIELD((char *) arg0 + arg1 * 0x118, s32 *, 0x680);
+        if (arg0 != 0) {
+            fn_80231B9C(arg0, 0);
+        }
+    }
 }
 #pragma pop
 
@@ -39624,6 +39627,7 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     f32 fn_803A1194(void *);
     void fn_803A1100(s32, s32);
     extern const f32 lbl_805716F4;
+    struct Obj80062E30 { u8 pad[0x60]; Vec4_80048EF0 rot; };
     Vec4_80048EF0 sp38;
     Vec4_80048EF0 sp28;
     Vec4_80048EF0 sp18;
@@ -39643,7 +39647,7 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
         M2C_FIELD(arg3, f32 *, 4) = sp38.y;
         M2C_FIELD(arg3, f32 *, 8) = sp38.z;
         M2C_FIELD(arg3, f32 *, 0xC) = sp38.w;
-        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((f32 *) arg3 + 0x18);
+        M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194(&((struct Obj80062E30 *) arg3)->rot);
         fn_803A1100((s32) ((u8 *) arg3 + 0x60), (s32) ((u8 *) arg3 + 0x60));
         M2C_FIELD(arg3, s32 *, 0x78) = arg1;
     }
