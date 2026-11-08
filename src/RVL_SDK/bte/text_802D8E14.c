@@ -17044,7 +17044,6 @@ void fn_802E77F0(u16 handle, u32 status)
                         if (!fn_802EB944(handle, mode))
                             dev2[0x7F] = old;
                     }
-#pragma pop
                 }
             }
         }
