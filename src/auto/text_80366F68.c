@@ -3884,7 +3884,7 @@ extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     if (temp_r30 == 0) {
         return 0;
     }
-    fn_8039289C(temp_r30, 0x13, arg1 != 0 ? 2 : arg1);
+    fn_8039289C(temp_r30, 0x13, arg1 ? 2 : arg1);
     fn_803914A0(temp_r30, arg0);
     fn_80392908(temp_r30);
     M2C_FIELD(temp_r31, s32 *, 0x124) = 1;
@@ -9407,34 +9407,36 @@ extern "C" f32 fn_80377790(void *a,void *b,f32 *arg2) {
 f32 fn_803778A8(f32 *arg0, f32 *arg1, s32 output) {
     f32 fn_8039DF18(f32);
     extern const f32 lbl_805757B4, lbl_805757BC;
+    const f32 *p0 = arg0;
+    const f32 *p1 = arg1;
     f32 dir[4], delta[4], point[4];
     f32 length, distance;
     f32 x, y, z;
     f32 *arg2=(f32 *)output;
-    length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
-    dir[1]=arg1[5]/length;
-    dir[0]=arg1[4]/length;
-    dir[2]=arg1[6]/length;
+    length=fn_8039DF20(p1[4]*p1[4]+p1[5]*p1[5]+p1[6]*p1[6]);
+    dir[1]=p1[5]/length;
+    dir[0]=p1[4]/length;
+    dir[2]=p1[6]/length;
     dir[3]=lbl_805757B4;
-    y=arg0[1]-arg1[1];
-    x=arg0[0]-arg1[0];
-    z=arg0[2]-arg1[2];
+    y=p0[1]-p1[1];
+    x=p0[0]-p1[0];
+    z=p0[2]-p1[2];
     delta[3]=lbl_805757B4;
     delta[1]=y; delta[0]=x; delta[2]=z;
     distance=__fabs(dir[0]*x+dir[1]*y+dir[2]*z);
     if(arg2) {
-        y=dir[1]*distance+arg0[1];
-        x=dir[0]*distance+arg0[0];
-        z=dir[2]*distance+arg0[2];
+        y=dir[1]*distance+p0[1];
+        x=dir[0]*distance+p0[0];
+        z=dir[2]*distance+p0[2];
         point[3]=lbl_805757B4;
         point[1]=y; point[0]=x; point[2]=z;
-        x-=arg1[0]; y-=arg1[1]; z-=arg1[2];
-        if(fn_8039DF18(arg1[4]*x+arg1[5]*y+arg1[6]*z)<lbl_805757BC) {
+        x-=p1[0]; y-=p1[1]; z-=p1[2];
+        if(fn_8039DF18(p1[4]*x+p1[5]*y+p1[6]*z)<lbl_805757BC) {
             arg2[0]=point[0]; arg2[1]=point[1]; arg2[2]=point[2]; arg2[3]=lbl_805757B4;
         } else {
-            z=-dir[2]*distance+arg0[2];
-            y=-dir[1]*distance+arg0[1];
-            x=-dir[0]*distance+arg0[0];
+            z=-dir[2]*distance+p0[2];
+            y=-dir[1]*distance+p0[1];
+            x=-dir[0]*distance+p0[0];
             arg2[3]=lbl_805757B4;
             arg2[1]=y; arg2[0]=x; arg2[2]=z;
         }
@@ -9448,7 +9450,7 @@ f32 fn_80377A4C(const f32 *arg0, f32 *arg1, f32 *arg2) {
     M2C_UNK fn_803A1100(f32 *, f32 *);
     f32 fn_803A10FC(f32 *, f32 *);
     f32 fn_8039DF18(f32);
-    f32 fn_803778A8(f32 *, f32 *, s32);
+    f32 fn_803778A8();
     extern const f32 lbl_805757B0;
     extern const f32 lbl_805757B4;
     extern const f32 lbl_805757BC;
