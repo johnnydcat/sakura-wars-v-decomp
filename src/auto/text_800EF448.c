@@ -24677,13 +24677,12 @@ static inline void *GetListItem_8011A72C(void *list, u32 index) {
     return M2C_FIELD(list, void ***, 0x48)[index];
 }
 
-static inline void *GetGlobalItem_8011A72C(u32 index) {
-    extern s32 lbl_8056FFBC;
-    void *list = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x54);
-    if (list == NULL) {
+static inline void *GetListItem2_8011A72C(void *list, u32 index) {
+    void **arr = M2C_FIELD(list, void ***, 0x48);
+    if (arr == NULL || index >= M2C_FIELD(list, u32 *, 0x44)) {
         return NULL;
     }
-    return GetListItem_8011A72C(list, index);
+    return arr[index];
 }
 
 #pragma cplusplus on
