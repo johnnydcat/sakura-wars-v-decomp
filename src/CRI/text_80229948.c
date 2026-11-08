@@ -1,5 +1,12 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static u32 t_savedInfo[9];
+static u8 t_saved28[8];
+static u8 t_saved30[0x40];
+static s32 t_saved70[1];
+static s32 t_saved74;
+static s32 t_saved78;
+static s32 t_saved7C;
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -4346,7 +4353,7 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
 
 #pragma push
 #pragma scheduling off
-void fn_8022EDE4(s32 arg0) {
+M2C_UNK fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
