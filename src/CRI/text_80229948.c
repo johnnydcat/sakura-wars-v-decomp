@@ -10854,13 +10854,12 @@ u8 *fn_8023ED88(void) {
     extern u8 lbl_80411EE8[];
     extern u8 lbl_804552B8[];
     extern u8 lbl_80456278[];
-    struct W { u32 a : 1; u32 b : 31; } tmp;
-    struct W *p;
+    volatile W8023ED88 t;
+    W8023ED88 *p;
 
-    p = (struct W *)lbl_804552B8;
-    tmp = *p;
-    tmp.a = tmp.a;
-    *p = tmp;
+    p = (W8023ED88 *)lbl_804552B8;
+    t = *p;
+    *p = t;
     memset(lbl_80456278, 0, 0x100);
     M2C_FIELD(p, s32 *, 4) = 0;
     M2C_FIELD(p, s32 *, 8) = 0;
@@ -39060,46 +39059,47 @@ static inline s32 CheckCounter8027FF64(void *arg0, s32 arg1, s32 arg2, u8 *g) {
 #pragma push
 #pragma dont_inline off
 void fn_8027FF64(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
-void fn_80280070(void *, s32, s32, s32, s32, s32 *);
-s32 fn_80286470(s32, s32, s32, s32);
-extern u8 lbl_80477270[804];
-u8 *g;
-s32 temp_r9;
-s32 temp_r10;
-s32 temp_r11;
-s32 *pc;
-g = lbl_80477270;
-temp_r9 = M2C_FIELD(arg0, s32 *, 0xA58);
-if (temp_r9 == 0) {
-*arg3 = 1;
-return;
-}
-temp_r11 = M2C_FIELD(arg0, s32 *, 0x102C);
-temp_r10 = M2C_FIELD(arg0, s32 *, 0x1028);
-if (temp_r11 == 1) {
-pc = (s32 *)((u8 *)arg0 + 0x106C);
-if (M2C_FIELD(arg0, s32 *, 0x106C) < 0) {
-*pc = 0;
-*arg3 = 1;
-return;
-}
-if (CheckCounter8027FF64(arg0,arg1,arg2,g) != 0) {
-*arg3 = 1;
-return;
-}
-*arg3 = 0;
-return;
-}
-temp_r10 = temp_r10 + (temp_r11 * arg4) / M2C_FIELD(g, s32 *, 0x1A4);
-if (temp_r9 != 1) {
-fn_80280070(arg0, arg1, arg2, temp_r10, temp_r11, arg3);
-return;
-}
-if (fn_80286470(arg1, arg2, temp_r10, temp_r11) != 0) {
-*arg3 = 1;
-return;
-}
-*arg3 = 0;
+    void fn_80280070(void *, s32, s32, s32, s32, s32 *);
+    s32 fn_80286470(s32, s32, s32, s32);
+    extern u8 lbl_80477270[804];
+    u8 *g;
+    s32 temp_r9;
+    s32 temp_r10;
+    s32 temp_r11;
+    s32 counter;
+
+    g = lbl_80477270;
+    temp_r9 = M2C_FIELD(arg0, s32 *, 0xA58);
+    if (temp_r9 == 0) {
+        *arg3 = 1;
+        return;
+    }
+    temp_r11 = M2C_FIELD(arg0, s32 *, 0x102C);
+    temp_r10 = M2C_FIELD(arg0, s32 *, 0x1028);
+    if (temp_r11 == 1) {
+        if (M2C_FIELD(arg0, s32 *, 0x106C) < 0) {
+            M2C_FIELD(arg0, s32 *, 0x106C) = 0;
+            *arg3 = 1;
+            return;
+        }
+        counter = M2C_FIELD(arg0, volatile s32 *, 0x106C);
+        if (fn_80286470(arg1, arg2, counter, M2C_FIELD(g, s32 *, 0x1A8)) != 0) {
+            *arg3 = 1;
+            return;
+        }
+        *arg3 = 0;
+        return;
+    }
+    temp_r10 = temp_r10 + (temp_r11 * arg4) / M2C_FIELD(g, s32 *, 0x1A4);
+    if (temp_r9 != 1) {
+        fn_80280070(arg0, arg1, arg2, temp_r10, temp_r11, arg3);
+        return;
+    }
+    if (fn_80286470(arg1, arg2, temp_r10, temp_r11) != 0) {
+        *arg3 = 1;
+        return;
+    }
+    *arg3 = 0;
 }
 #pragma pop
 #pragma pop
