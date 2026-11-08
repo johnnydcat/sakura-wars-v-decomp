@@ -16,6 +16,11 @@ typedef struct {
 } Msg800988B0;
 
 extern u8 lbl_803EB1E8[];
+#pragma push
+#pragma inline all
+#pragma inline_max_size 1000
+static inline s32 GetUnk8_988BE0(Msg800988B0 *m) { return m->unk8; }
+#pragma pop
 
 Obj800988B0 *fn_800988B0(Obj800988B0 *arg0) {
     M2C_UNK fn_80096928(void *);
@@ -127,20 +132,26 @@ s32 fn_80098B54(s32 arg0) {
     return 1;
 }
 
-s32 fn_80098B7C(void *arg0, void *arg1) {
-    M2C_UNK fn_800BB284(void *, s32, f32, f32);
-    fn_800BB284((u8 *) arg0 + 0x130, 1, ((s32 *) arg1)[2], ((s32 *) arg1)[3]);
-    return 1;
-}
-
 #pragma cplusplus on
+extern "C" s32 fn_80098B7C(void *arg0, void *arg1) {
+M2C_UNK fn_800BB284(void *,s32,f32,f32);
+f32 x=(f32)M2C_FIELD(arg1,s32*,8);
+f32 y=(f32)M2C_FIELD(arg1,s32*,12);
+fn_800BB284((u8*)arg0+0x130,1,x,y);
+return 1;
+}
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1);
-s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
-    M2C_UNK fn_800BC29C(s32, s32, s32);
-
-    fn_800BC29C((s32) arg0->sub, arg0->unk1D0, arg1->unk8);
+#pragma push
+#pragma global_optimizer off
+extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
+    M2C_UNK fn_800BC29C(void *, s32, s32);
+    Msg800988B0 *msg = arg1;
+    s32 v = msg->unk8;
+    s32 w = arg0->unk1D0;
+    fn_800BC29C(&arg0->sub, w, v);
     return 1;
 }
+#pragma pop
 
 #pragma cplusplus reset
 
