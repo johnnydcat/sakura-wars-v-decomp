@@ -35799,7 +35799,7 @@ void *fn_8027A7E8(void*); s32 fn_8027FECC(void*,void*); s32 fn_80280398(void*);
 void *p; s32 *slot;
 if(fn_8027E748((s32)arg0,15)==0 && M2C_FIELD(arg0,s32*,0x5C)==1) {*arg1=0; return 0;}
 p=fn_8027A7E8(arg0);if(!p) {*arg1=0;return 0;}
-slot=(s32*)CriFindFrameSlot(arg0,p);
+slot=CriFindFrameSlotA23C(arg0,p);
 *slot=1;
 M2C_FIELD(arg0,void**,0x27F4)=p;
 *arg1=(u8*)slot+8;arg3(arg0,p,(u8*)slot+8);
@@ -35811,7 +35811,7 @@ if(M2C_FIELD(arg0,s32*,0x68)==2) {
 s32 old=M2C_FIELD(arg0,s32*,0x6C);
 M2C_FIELD(arg0,s32*,0x6C)=old+1;
 if(M2C_FIELD(arg0,s32*,0x6C)<0) M2C_FIELD(arg0,s32*,0x6C)=0;
-*arg2=old;M2C_FIELD(p,s32*,0x64)=old;
+M2C_FIELD(p,s32*,0x64)=old;*arg2=old;
 } return 0;
 }
 #pragma pop
