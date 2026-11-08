@@ -338,8 +338,8 @@ typedef struct Locale {
 
 static inline BOOL isSame(s8 *path, s8 *string) {
     extern Locale lbl_8040B970;
-    s32 a, b;
     BOOL big;
+    s32 a, b;
     while (*string != '\0') {
         a = *string++;
         big = TRUE;
@@ -1162,7 +1162,7 @@ s32 fn_803039D0(const char *pathPtr) {
         return -1;
 
     next_hier:
-        if (!isDir) {
+        if (isDir == FALSE) {
             return (s32)i;
         }
         dirLookAt = i;
@@ -8068,7 +8068,8 @@ void GXSetCPUFifo(void *arg0) {
 }
 #pragma global_optimizer reset
 
-#pragma global_optimizer off
+#pragma push
+#pragma opt_pointer_analysis off
 void GXSetGPFifo(void *arg0) {
  s32 OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(s32);
@@ -8077,9 +8078,9 @@ void GXSetGPFifo(void *arg0) {
  void *gx;
  s32 enabled=OSDisableInterrupts();
  unsigned long reg;
- u16 *cp;
  void *data;
- u32 count,end,write,read,low,high,size,base;
+ u16 *cp;
+ u32 base,size,high,low,read,write,end,count;
  gx=__GXData;
 
 
@@ -8112,10 +8113,10 @@ void GXSetGPFifo(void *arg0) {
  fifo->high=high;
  fifo->low=low;
  fifo->read=read;
- fifo->count=count;
  fifo->write=write;
+ fifo->count=count;
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
- M2C_FIELD(fifo,volatile u32*,0)=base;
+ fifo->base=base;
  cp=__cpReg;
  M2C_FIELD(cp,volatile u16*,0x20)=((GXFifoInfo*)lbl_804E6A60)->base;
  cp=__cpReg;
@@ -8138,7 +8139,7 @@ void GXSetGPFifo(void *arg0) {
  M2C_FIELD(__cpReg,volatile u16*,0x2A)=((GXFifoInfo*)lbl_804E6A60)->high>>16;
  M2C_FIELD(__cpReg,volatile u16*,0x2E)=((GXFifoInfo*)lbl_804E6A60)->low>>16;
  fn_802D5380();
- if((u8)fn_803119E0()!=0) {
+ if((u8)fn_803119E0()) {
  lbl_80570600=1; lbl_804E6A60[0x21]=1;
  reg=(M2C_FIELD(gx,u32*,8)|4)&~8;
  M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
@@ -8151,10 +8152,11 @@ void GXSetGPFifo(void *arg0) {
  reg=M2C_FIELD(gx,u32*,8)&~16;
  M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
  }
- data=__GXData;
  reg=M2C_FIELD(gx,u32*,8);
+ cp=__cpReg;
+ data=__GXData;
  reg&=~2; reg&=~32;
- M2C_FIELD(__cpReg,volatile u16*,2)=reg;
+ M2C_FIELD(cp,volatile u16*,2)=reg;
  M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
  reg=M2C_FIELD(data,u32*,16)|3;
  M2C_FIELD(data,u32*,16)=reg;
@@ -8163,7 +8165,7 @@ void GXSetGPFifo(void *arg0) {
  M2C_FIELD(gx,u32*,8)=reg; M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
  OSRestoreInterrupts(enabled);
 }
-#pragma global_optimizer reset
+#pragma pop
 s32 fn_80311F50(void) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
