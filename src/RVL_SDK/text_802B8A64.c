@@ -548,8 +548,8 @@ static inline u8 *WudGetDev802C(u32 i) {
     s32 level;
     u8 *dev;
     level = OSDisableInterrupts();
-    if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
-    else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
+    if (i <= 9) dev = lbl_804AA480 + i * 0x60 + 0xE4;
+    else dev = lbl_804AA480 + (i - 10) * 0x60 + 0x4A4;
     OSRestoreInterrupts(level);
     return dev;
 }
@@ -7272,14 +7272,15 @@ s32 fn_802CD480(void) {
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
+    u8 *dev;
     s32 i;
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
-            u8 *dev = WudGetDev802C(i);
+            dev = WudGetDev802C(i);
             if (dev[0x59] == 8) {
                 *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
-                fn_802E475C(lbl_804AA480[0x70A], (s32)dev + 0x40, data);
+                fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
                 return 14;
             }
         }
