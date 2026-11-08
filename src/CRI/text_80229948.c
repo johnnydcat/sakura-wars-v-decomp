@@ -47496,6 +47496,7 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
   void *buffer;
   u32 delay;
   void *alarm;
+  s32 d;
   __builtin_va_info(&ap);
   p = lbl_8057013C;
   if (p)
@@ -47505,10 +47506,12 @@ void fn_802930B4(s32 arg0, s32 arg1, s32 arg2, ...)
     fn_80292FE0((s32) lbl_8057013C, (s32) lbl_8056F5B4);
     buffer = lbl_8057013C;
     n = M2C_FIELD(buffer, u16 *, 0x20);
-    if ((fn_80293048(buffer) - n) < 0)
+    d = fn_80293048(buffer) - n;
+    if (d < 0)
     {
-      M2C_FIELD(buffer, s32 *, 0x18) = 0;
+      d = 0;
     }
+    M2C_FIELD(buffer, s32 *, 0x18) = d;
     if (lbl_8056F5B0)
     {
       delay = lbl_80570138;
