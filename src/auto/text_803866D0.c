@@ -6696,17 +6696,17 @@ void fn_803940E4(void) {
     extern u8 lbl_8056DE54[156];
     extern s32 lbl_80570B7C;
     extern s32 lbl_80570B80;
+    s32 temp_r30;
 
     if (lbl_80570B7C != 0) {
-        u8 *base = lbl_8056DE54;
-        s32 temp_r30 = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
+        temp_r30 = fn_80393BFC(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x94));
         fn_803164D0(temp_r30, 0xFF, 0xFF, 0xFF);
         fn_80316340(temp_r30, 0, 0);
         fn_80316030(temp_r30, 0xF, 0, 0, 0xF);
         fn_80316070(temp_r30, 7, 6, 0, 7);
         fn_803160B0(temp_r30, 0, 0, lbl_80570B80, 1, 0);
         fn_80316110(temp_r30, 0, 0, 0, 1, 0);
-        M2C_FIELD(base, s32 *, 0x94) += 1;
+        M2C_FIELD(lbl_8056DE54, s32 *, 0x94) += 1;
     }
 }
 
@@ -9939,7 +9939,8 @@ M2C_UNK fn_8039B318(void) {
 }
 
 #pragma push
-#pragma optimization_level 2
+#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056E020[];
     u32 mode;
@@ -11709,21 +11710,6 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 #pragma scheduling on
-#pragma push
-#pragma dont_inline off
-#pragma inline all
-static inline f32 fn_8039ECE0_value(u8 *arg0, s32 arg1, s32 type) {
-extern f32 lbl_80575B98;
-u16 raw; f32 fv; union {u32 i; f32 f;} out; s32 v;
-switch(type) {
-case 2: raw=M2C_FIELD(arg0,u16**,12)[arg1]; v=(u16)__lhbrx(&raw,0); if(v&0x8000)v|=0xFFFF8000; break;
-case 1: fv=M2C_FIELD(arg0,f32**,12)[arg1];out.i=__lwbrx(&fv,0);return out.f;
-case 3: v=M2C_FIELD(arg0,u8**,12)[arg1];if(v&0x80)v|=0xFFFFFF80;break;
-default:v=0;break;
-}
-v <<= 15-(s8)arg0[2];return lbl_80575B98*(f32)v;
-}
-#pragma pop
 f32 fn_8039ECE0(u8 *arg0, s32 arg1) {
 extern f32 lbl_80575B98;
 u16 raw; f32 fv; union {u32 i; f32 f;} out; s32 v;
