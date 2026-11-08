@@ -14789,12 +14789,19 @@ u8 *base;
 s32 level;
 s32 result;
 s32 found;
-u32 offset;
+u16 offset;
+u16 *table;
 level=OSDisableInterrupts();
 base=ConfBuf_804EF2E0;
-if(arg1<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0 && (offset=*((u16 *)(base + ItemIDOffsetTblOffset_80570818) + (0 - arg1)))!=0)
-result=fn_80357C40(base+M2C_FIELD(base,u16*,offset),buf);
-else result=0;
+if(arg1>=lbl_80570814) goto missing;
+if(ItemIDOffsetTblOffset_80570818==0) goto missing;
+table=(u16 *)(base+ItemIDOffsetTblOffset_80570818);
+offset=table[-arg1];
+if(offset==0) goto missing;
+result=fn_80357C40(base+M2C_FIELD(base,u16 *,offset),buf);
+goto have;
+missing: result=0;
+have:
 if(result) {
 if(buf[8]==0x60) {
 if(fn_8021864C(M2C_FIELD(buf,void**,0x18),&value,M2C_FIELD(buf,s32*,0x10))) {
