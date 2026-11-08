@@ -37031,6 +37031,24 @@ static inline s32 fn_8027CC84_stop(void *arg0) {
     return 0;
 }
 
+static inline s32 fn_8027CC84_reset(void *arg0) {
+    s32 fn_8027CDF8(void *);
+    extern u8 lbl_80477270[804];
+    s32 ret;
+    s32 v;
+
+    ret = 0;
+    M2C_FIELD(arg0, s32 *, 0x58) = ret;
+    M2C_FIELD(arg0, s32 *, 0x54) = ret;
+    M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = 1;
+    v = fn_8027CDF8(arg0);
+    M2C_FIELD(lbl_80477270, s32 *, 0x1F0) = ret;
+    if (v != 0) {
+        ret = v;
+    }
+    return ret;
+}
+
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
