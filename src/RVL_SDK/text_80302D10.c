@@ -1441,6 +1441,8 @@ void fn_80304560(void) {
 }
 
 #pragma dont_inline on
+#pragma push
+#pragma opt_propagation off
 void DVDInit(void) {
     void __DVDClearWaitingQueue(void);
     s32 DVDLowInit(void);
@@ -1489,6 +1491,7 @@ void DVDInit(void) {
     __DVDLayoutFormat = 0;
     DVDSetAutoFatalMessaging(1);
 }
+#pragma pop
 
 #pragma opt_common_subs off
 void fn_803046D0(void) {
@@ -9181,6 +9184,8 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
  M2C_FIELD(gx,u32*,0x5FC)=0;
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
 void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
@@ -9192,6 +9197,7 @@ GXFlushPrimitive(gx);
 *(volatile u8*)0xCC008000=arg1|arg0;
 *(volatile u16*)0xCC008000=arg2;
 }
+#pragma pop
 void fn_80313B40(void)
 {
     extern void *__GXData;
@@ -9288,66 +9294,16 @@ void fn_80313D50(void) {
 
 #pragma opt_common_subs off
 void fn_80313D80(const RenderMode80313 *src, RenderMode80313 *dst, u16 x, u16 y) {
-u16 dx = x * 2, dy = y * 2;
+u16 dx = x * 2;
+u16 dy = y * 2;
+u32 scaled;
 u32 mode;
-u32 xfbMode;
-u16 xfb, height;
-if(src != dst) {
-u32 w14;
-u32 w13;
-u32 w12;
-u32 w11;
-u32 w10;
-u32 w9;
-u32 w8;
-u32 w7;
-u32 w6;
-u32 w5;
-u32 w4;
-u32 w3;
-u32 w2;
-u32 w1;
-u32 w0;
-
-w0 = ((const u32*)src)[0];
-w1 = ((const u32*)src)[1];
-w2 = ((const u32*)src)[2];
-w3 = ((const u32*)src)[3];
-w4 = ((const u32*)src)[4];
-w5 = ((const u32*)src)[5];
-w6 = ((const u32*)src)[6];
-w7 = ((const u32*)src)[7];
-w8 = ((const u32*)src)[8];
-w9 = ((const u32*)src)[9];
-w10 = ((const u32*)src)[10];
-w11 = ((const u32*)src)[11];
-w12 = ((const u32*)src)[12];
-w13 = ((const u32*)src)[13];
-w14 = ((const u32*)src)[14];
-
-((u32*)dst)[1] = w1;
-((u32*)dst)[2] = w2;
-((u32*)dst)[3] = w3;
-((u32*)dst)[4] = w4;
-((u32*)dst)[5] = w5;
-((u32*)dst)[6] = w6;
-((u32*)dst)[7] = w7;
-((u32*)dst)[8] = w8;
-((u32*)dst)[9] = w9;
-((u32*)dst)[10] = w10;
-((u32*)dst)[11] = w11;
-((u32*)dst)[12] = w12;
-((u32*)dst)[13] = w13;
-((u32*)dst)[14] = w14;
-((u32*)dst)[0] = w0;
-}
-height = src->efbHeight;
-xfb = src->xfbHeight;
-xfbMode = src->xfbMode;
+if(src != dst) *dst = *src;
 mode = src->tvMode & 3;
 dst->fbWidth = src->fbWidth - dx;
-dst->efbHeight = height - ((u32)(dy * height) / xfb);
-if(xfbMode == 0 && mode == 0) dst->xfbHeight = xfb - dy / 2;
+scaled = (u32)(dy * src->efbHeight) / src->xfbHeight;
+dst->efbHeight = src->efbHeight - scaled;
+if(src->xfbMode == 0 && mode == 0) dst->xfbHeight = src->xfbHeight - dy / 2;
 else dst->xfbHeight = src->xfbHeight - dy;
 dst->viWidth = src->viWidth - dx;
 if(mode == 1) dst->viHeight = src->viHeight - dy * 2;
@@ -9608,9 +9564,9 @@ void *gx;
 void *data;
 if(clear){
 data=__GXData;
-reg=M2C_FIELD(data,u32*,0x228)|15;
+reg=M2C_FIELD(data,u32*,0x228); reg=__rlwimi(reg,1,0,31,31); reg=__rlwimi(reg,1,1,30,30); reg=__rlwimi(reg,1,2,29,29); reg=__rlwimi(reg,1,3,28,28);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
-reg=M2C_FIELD(data,u32*,0x220)&~3U;
+reg=M2C_FIELD(data,u32*,0x220); reg=__rlwimi(reg,0,0,31,31); reg=__rlwimi(reg,0,1,30,30);
 *(volatile u8*)0xCC008000=0x61; *(volatile u32*)0xCC008000=reg;
 }
 restore=0;
@@ -10447,10 +10403,12 @@ void fn_80315B30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma opt_propagation off
 void fn_80315BA0(s32 arg0, const f32 (*arg1)[3], s8 arg2) {
     extern void *__GXData;
     extern const f32 lbl_80575458;
-    s32 mtx[6];
+    s32 m0,m1,m2,m3,m4,m5;
     u32 reg;
     u32 id;
 
@@ -10475,32 +10433,32 @@ void fn_80315BA0(s32 arg0, const f32 (*arg1)[3], s8 arg2) {
         break;
     }
 
-    mtx[0] = (s32) (lbl_80575458 * arg1[0][0]) & 0x7FF;
-    mtx[1] = (s32) (lbl_80575458 * arg1[1][0]) & 0x7FF;
+    m0 = (s32) (lbl_80575458 * arg1[0][0]) & 0x7FF;
+    m1 = (s32) (lbl_80575458 * arg1[1][0]) & 0x7FF;
     arg2 += 0x11;
     reg = 0;
-    reg = __rlwimi(reg, mtx[0], 0, 21, 31);
-    reg = __rlwimi(reg, mtx[1], 11, 10, 20);
+    reg = __rlwimi(reg, m0, 0, 21, 31);
+    reg = __rlwimi(reg, m1, 11, 10, 20);
     reg = __rlwimi(reg, arg2 & 3, 22, 8, 9);
     reg = __rlwimi(reg, id * 3 + 6, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
 
-    mtx[2] = (s32) (lbl_80575458 * arg1[0][1]) & 0x7FF;
-    mtx[3] = (s32) (lbl_80575458 * arg1[1][1]) & 0x7FF;
+    m2 = (s32) (lbl_80575458 * arg1[0][1]) & 0x7FF;
+    m3 = (s32) (lbl_80575458 * arg1[1][1]) & 0x7FF;
     reg = 0;
-    reg = __rlwimi(reg, mtx[2], 0, 21, 31);
-    reg = __rlwimi(reg, mtx[3], 11, 10, 20);
+    reg = __rlwimi(reg, m2, 0, 21, 31);
+    reg = __rlwimi(reg, m3, 11, 10, 20);
     reg = __rlwimi(reg, (arg2 >> 2) & 3, 22, 8, 9);
     reg = __rlwimi(reg, id * 3 + 7, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
 
-    mtx[4] = (s32) (lbl_80575458 * arg1[0][2]) & 0x7FF;
-    mtx[5] = (s32) (lbl_80575458 * arg1[1][2]) & 0x7FF;
+    m4 = (s32) (lbl_80575458 * arg1[0][2]) & 0x7FF;
+    m5 = (s32) (lbl_80575458 * arg1[1][2]) & 0x7FF;
     reg = 0;
-    reg = __rlwimi(reg, mtx[4], 0, 21, 31);
-    reg = __rlwimi(reg, mtx[5], 11, 10, 20);
+    reg = __rlwimi(reg, m4, 0, 21, 31);
+    reg = __rlwimi(reg, m5, 11, 10, 20);
     reg = __rlwimi(reg, (arg2 >> 4) & 3, 22, 8, 9);
     reg = __rlwimi(reg, id * 3 + 8, 24, 0, 7);
     *(volatile u8 *) 0xCC008000 = 0x61;
@@ -10508,6 +10466,7 @@ void fn_80315BA0(s32 arg0, const f32 (*arg1)[3], s8 arg2) {
 
     M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
+#pragma pop
 
 void fn_80315CE0(s32 arg0, s32 arg1, s32 arg2) {
     extern void *__GXData;
