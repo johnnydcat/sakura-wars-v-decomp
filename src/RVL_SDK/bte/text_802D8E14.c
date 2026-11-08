@@ -10812,6 +10812,7 @@ fn_802F541C(p);
 }
 return 1;
 }
+static inline u8 BteFnLevel(s32 e) { return (u8)(e + 8); }
 #pragma push
 #pragma opt_strength_reduction off
 void fn_802F3518(void *arg0, s32 arg1, u8 arg2) {
