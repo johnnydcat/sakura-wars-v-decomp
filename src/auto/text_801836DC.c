@@ -11823,9 +11823,8 @@ if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,s32*,0x200)=arg3;
 if(!lbl_8056FF6C){
 s32 id=M2C_FIELD(lbl_8056FF68,s32*,8);
 if(!lbl_8056FF6C){
-u32 *slot=&M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
-u32 value=*slot;
-if(!lbl_8056FF6C)*slot=(value&~15)|(arg3&15);
+u32 value=M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4);
+if(!lbl_8056FF6C)M2C_FIELD(lbl_8056FF68,u32*,(id+0xB0)*4)=(value&~15)|(arg3&15);
 }}
 changed=1;
 }
@@ -12418,6 +12417,13 @@ static inline u32 AllocRegion19D(MemRegion19D *r, u32 used) {
     if (r->size != 0) addr = used;
     r->addr = addr;
     return used + ((r->size + 0x3F) & ~0x3F);
+}
+
+static inline void AllocRegionP19D(MemRegion19D *r, u32 *used) {
+    u32 addr = 0;
+    if (r->size != 0) addr = *used;
+    r->addr = addr;
+    *used += (r->size + 0x3F) & ~0x3F;
 }
 
 
