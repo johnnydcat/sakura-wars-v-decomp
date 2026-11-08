@@ -15580,7 +15580,6 @@ fail:
 M2C_FIELD(arg0,u32*,0x4)|=0x40000000;
 return arg0;
 }
-#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 
 #pragma cplusplus on
