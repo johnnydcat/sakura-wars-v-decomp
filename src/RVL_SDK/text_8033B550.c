@@ -1,8 +1,5 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
 #pragma push
 #pragma always_inline on
 static inline s32 EffectivePriorityA0(void *thread) {
@@ -4156,7 +4153,7 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
 }
 #pragma opt_common_subs reset
 #pragma push
-#pragma opt_common_subs off
+#pragma optimization_level 3
 void fn_80340C20(s32 arg0, s32 arg1) {
     extern u8 lbl_804E8200[];
     extern f64 lbl_805754E0;
@@ -9440,18 +9437,18 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- struct { char a[0x18]; char b[0x28]; char c[0x1C]; } *messages = (void *)lbl_804282F0;
+ char *messages = lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages->a,file,line);
- OSReport(messages->b);
+ OSReport(lbl_804282F0,file,line);
+ OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
  while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
- OSReport(messages->c,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
  frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
@@ -9594,11 +9591,13 @@ void __OSUnhandledException(s16 type, void *context, u32 cause, u32 addr) {
     PPCHalt();
 }
 
-s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
+#pragma push
+#pragma optimization_level 3
+s32 fn_8034D230(register void *arg0, s32 arg1, register s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    u8 *s;
+    register u8 *s;
     u8 *top;
     s32 *dst;
     u32 j;
@@ -9628,6 +9627,7 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     }
     return 1;
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline on
@@ -10630,19 +10630,22 @@ s32 fn_803503F0(void *arg0) {
  return 1;
 }
 
+#pragma push
+#pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 glyph; s32 sheet, rem, row; M2C_UNK result;
+void *font; s32 glyph; s32 rem, sheet, row; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
 rem = glyph - sheet*M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
 row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
-*arg2 = (rem % M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
+*arg2 = (rem-row*M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
 if(arg4) *arg4 = *((u8*)font+M2C_FIELD(font,u16*,0x22)+glyph);
 return result;
 }
+#pragma pop
 
 asm s32 OSEnableInterrupts(void) {
     nofralloc
