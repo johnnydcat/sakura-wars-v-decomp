@@ -7280,6 +7280,30 @@ return 7;
 #pragma global_optimizer reset
 
 #pragma pop
+static inline u8 SaveRegList802CD150(u8 *st, u8 *p) {
+ s32 OSDisableInterrupts(void);
+ s32 OSRestoreInterrupts(s32);
+ M2C_UNK memcpy(void*,void*,s32);
+ void *node;
+ s32 offset;
+ s32 temp;
+ u8 i;
+ s32 r;
+ r=OSDisableInterrupts();
+ temp=st[0x12];
+ OSRestoreInterrupts(r);
+ lbl_804AA480[0x8B8]=temp;
+ i=0;
+ node=M2C_FIELD(st,void**,0x64);
+ while(node) {
+  offset=i*0x46;
+  memcpy(p+offset+1,(u8*)M2C_FIELD(node,void**,0)+0x40,6);
+  memcpy((p+7)+offset,M2C_FIELD(node,void**,0),0x40);
+  node=M2C_FIELD(node,void**,8);
+  i++;
+ }
+ return i;
+}
 #pragma opt_loads off
 s32 fn_802CD150(void) {
  s32 SCCheckStatus(void);
