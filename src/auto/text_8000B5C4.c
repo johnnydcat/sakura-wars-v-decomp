@@ -36719,10 +36719,10 @@ void fn_8005CF6C(void *arg0, f32 *arg1, void *arg2, f32 *arg3) {
         y = arg3[1];
         z = arg3[2];
         w = arg3[3];
-        arg1[1] = y;
-        arg1[2] = z;
-        arg1[3] = w;
-        arg1[0] = x;
+        M2C_FIELD(arg1, volatile f32 *, 0) = x;
+        M2C_FIELD(arg1, volatile f32 *, 4) = y;
+        M2C_FIELD(arg1, volatile f32 *, 8) = z;
+        M2C_FIELD(arg1, volatile f32 *, 12) = w;
     }
 }
 #pragma opt_propagation reset
