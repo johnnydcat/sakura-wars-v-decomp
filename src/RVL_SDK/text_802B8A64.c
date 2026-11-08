@@ -1,5 +1,8 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
+static inline u32 ReadU32BE802D0BC0(const u8 *p) {
+    return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
+}
 #pragma push
 #pragma dont_inline off
 static inline void fn_802D6FF0_clear(u8 *p) { *p = 0; }
@@ -8496,9 +8499,8 @@ void fn_802CF800(void) {
 s32 SCCheckStatus(void);void fn_803587B0(s32);s32 fn_80358F20(void *);s32 fn_80358F40(void *);
 void fn_8034B0C0(void *);void fn_802DB968(void);
 extern s32 lbl_805703AC;
-u8 *state;
+u8 *state=lbl_804AA480;
 s32 result;
-state=lbl_804AA480;
 switch((s32)state[17]) {
 case 1:
 result=lbl_805703AC;
@@ -8509,7 +8511,7 @@ if(result) {state[17]=2;fn_803587B0((s32)fn_802CF7B0);}
 else state[17]=3;
 }
 break;
-case 3:fn_8034B0C0(lbl_804AA480+0x710);fn_802DB968();break;
+case 3:fn_8034B0C0(state+0x710);fn_802DB968();break;
 }
 }
 #pragma pop
@@ -8838,8 +8840,6 @@ void fn_802D0650(s32 arg0) {
  void fn_802D0620(void);
  extern u8 lbl_80419158[];
  extern u8 lbl_805703C5,lbl_805703C6;
- struct Rec { u8 unk0; u8 data[12]; };
- struct Tbl { u8 pad[0x1A4]; struct Rec rec[1]; };
  u8 *base=lbl_80419158;
  u8 msg[0x100];
  s32 n;
@@ -8855,7 +8855,7 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- memcpy(msg+1,&((struct Tbl *)base)->rec[(u8)lbl_805703C5].data[0],bytes);
+ memcpy(msg+1,base+0x1A4+(u8)lbl_805703C5*0xD+1,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
