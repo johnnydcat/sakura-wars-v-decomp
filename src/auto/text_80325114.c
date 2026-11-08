@@ -600,12 +600,18 @@ void *fn_80326030(void *arg0, s32 arg1) {
 #pragma cplusplus on
 struct It80326 { void *p; It80326(void *q) : p(q) {} };
 #pragma cplusplus reset
+#pragma cplusplus on
+extern "C" void *memcpy(void *, const void *, unsigned long);
+#pragma cplusplus reset
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma push
 #pragma global_optimizer off
 void *fn_80326070(void *arg0, void *arg1, void *arg2) {
 s32 fn_803427D0(s32,s32);
 int fn_803311B0();
 extern u8 lbl_80423E68[];
-void *end;
+void *end[1];
 s32 offset;
 u8 *entries;
 s32 i;
@@ -628,14 +634,18 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-end=(u8*)arg0+0x10;
+end[0]=(u8*)arg0+0x10;
 fn_803311B0((void*)((u8*)arg0+0xC),(void*)&end,(void*)insert);
 }
 }
 }
 return arg0;
 }
-#pragma global_optimizer reset
+#pragma pop
+#pragma cplusplus off
+#pragma cplusplus off
+#pragma cplusplus reset
+#pragma cplusplus reset
 void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0, s32 arg1) {
     extern u8 lbl_80423E68[];
     void fn_8000D810();
@@ -1743,7 +1753,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     M2C_UNK fn_80312C50();
     M2C_UNK fn_80312EA0();
     M2C_UNK fn_803149C0();
-    M2C_UNK fn_80314AA0();
+    M2C_UNK fn_80314AA0(M2C_UNK);
     M2C_UNK fn_80314AD0();
     M2C_UNK fn_80315100();
     void *fn_80315150();
