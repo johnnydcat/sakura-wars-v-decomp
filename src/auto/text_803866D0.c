@@ -12083,7 +12083,7 @@ void fn_8039F364(s32 arg0) {
     fn_80315350(obj, 0);
 }
 
-M2C_UNK fn_8039F3DC(void) {
+void fn_8039F3DC(void) {
  M2C_UNK fn_80316EE0(u8*,s32); M2C_UNK fn_80345F00(); void fn_80316A50(s32,s32,s32); M2C_UNK fn_80312EA0(u8); M2C_UNK fn_80316630(u8); M2C_UNK fn_80314AA0(s32); M2C_UNK fn_80312C50(s32,s32,s32,s32,s32,s32); M2C_UNK fn_803164D0(s32,s32,s32,s32); M2C_UNK fn_803169A0(s32,s32,s32,s32);
  M2C_UNK fn_80346660(u8*,f32,f32,f32,f32,f32,f32);
  M2C_UNK fn_80346350(void*,f32,f32,f32);
@@ -12110,7 +12110,7 @@ s32 fn_8039F59C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 
     u8 *fn_803505D0(u8 *, s32 *, s32 *, s32 *, s32 *);
     void fn_8039F244(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
     void fn_8039F364(s32);
-    M2C_UNK fn_8039F3DC();
+    void fn_8039F3DC();
     s32 a;
     s32 b;
     s32 c;
