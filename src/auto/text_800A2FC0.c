@@ -36467,15 +36467,3 @@ void fn_800CFB4C(void *arg0) {
         break;
     }
 }
-typedef struct BBD30State {
- u8 pad0[0x18];
- void *entries;
- s32 width;
- s32 count;
- u8 pad24[0x48];
- s32 totalHeight;
- s32 totalWidth;
- u8 pad74[0x10];
- s32 row;
- s32 column;
-} BBD30State;
