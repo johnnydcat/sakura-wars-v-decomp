@@ -35174,6 +35174,38 @@ s32 fn_8005A66C(void) {
     return 0xA;
 }
 
+void fn_8005A674(void *arg0) {
+    f32 fn_80022DB8(void *, u32);
+    f64 fn_80224580(f32, f32);
+    extern const f32 lbl_805715F8;
+    void *p; void *q;
+    u32 i; u32 raw; u32 count;
+    f32 sum; u32 u0; f32 v0; s32 ok; void *obj;
+    q = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(q, u32 *, 4);
+    p = M2C_FIELD(q, void **, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    M2C_FIELD(arg0, f32 *, 0x7C) = fn_80022DB8(arg0, count);
+    sum = lbl_805715F8; ok = 1;
+    raw = M2C_FIELD(p, u32 *, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    for (i = 0; i < count; i++) {
+        obj = M2C_FIELD(((void **) M2C_FIELD(p, void **, 4))[i], void **, 4);
+        u0 = M2C_FIELD(obj, u32 *, 0x1C);
+        if ((((u0 << 24) & 0xFF000000) | ((u0 << 8) & 0xFF0000) | ((u0 >> 8) & 0xFF00) | ((u0 >> 24) & 0xFF)) == 0) { ok = 0; break; }
+        v0 = M2C_FIELD(obj, f32 *, 0x10);
+        u0 = __lwbrx(&v0, 0);
+        sum += *(f32 *) &u0;
+    }
+    if (ok != 0) {
+        if (!(M2C_FIELD(arg0, f32 *, 0x7C) <= sum)) {
+            v0 = fn_80224580(M2C_FIELD(arg0, f32 *, 0x7C), sum);
+            M2C_FIELD(arg0, f32 *, 0x7C) = v0 + sum;
+        }
+    }
+    M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
+}
+
 #pragma dont_inline on
 void fn_8005AA10(void *arg0) {
     M2C_UNK fn_80022D84(void *);
