@@ -14228,9 +14228,11 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *obj;
     s32 i;
     s32 x;
+    f32 alpha;
 
     if (arg1 == 0x2C) {
-        Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), lbl_80572680, lbl_80572680, lbl_80572680, lbl_8057267C);
+        alpha=lbl_8057267C;
+        Actor_SetColor69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), lbl_80572680, lbl_80572680, lbl_80572680, alpha);
         Actor_SetRot69BC(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), 0, -0x4000, 0);
         {
             void *p = M2C_FIELD((void *) lbl_8056FFBC, void **, 0xBB4);
@@ -14239,7 +14241,7 @@ void fn_801069BC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             q.x = lbl_80572684;
             q.y = lbl_80572688;
             q.z = lbl_80572680;
-            q.w = lbl_8057267C;
+            q.w = alpha;
             fn_803A11D0(&q.x, &q.x, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x46C) + 0xBC);
             M2C_FIELD(p, f32 *, 0xBC) = q.x;
             M2C_FIELD(p, f32 *, 0xC0) = q.y;
@@ -24669,21 +24671,6 @@ extern "C" void fn_8011A698(void *arg0) {
         M2C_FIELD(arg0, void **, 0x120) = NULL;
     }
     M2C_FIELD(arg0, u32 *, 0x18) |= 0x80000000;
-}
-
-static inline void *GetListItem_8011A72C(void *list, u32 index) {
-    if (M2C_FIELD(list, void ***, 0x48) == NULL || index >= M2C_FIELD(list, u32 *, 0x44)) {
-        return NULL;
-    }
-    return M2C_FIELD(list, void ***, 0x48)[index];
-}
-
-static inline void *GetListItem2_8011A72C(void *list, u32 index) {
-    void **arr = M2C_FIELD(list, void ***, 0x48);
-    if (arr == NULL || index >= M2C_FIELD(list, u32 *, 0x44)) {
-        return NULL;
-    }
-    return arr[index];
 }
 
 #pragma cplusplus on
