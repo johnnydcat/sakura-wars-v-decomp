@@ -40213,7 +40213,7 @@ extern "C" void fn_800641FC(void *arg0) {
             if (p != NULL) {
                 M2C_FIELD(M2C_FIELD(p, void **, 0x38), void **, 4) = p;
             } else {
-                M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), void **, 4) = NULL;
+                M2C_FIELD(*(void * volatile *)((u8 *) arg0 + 0x38), void **, 4) = NULL;
             }
         }
     }
