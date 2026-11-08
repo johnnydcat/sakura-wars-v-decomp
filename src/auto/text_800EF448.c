@@ -47158,7 +47158,7 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 #pragma cplusplus reset
 s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
-    s32 fn_8019F2E8();
+    s32 fn_8019F2E8(s32,s32,s32);
     s32 fn_8019F364(s32,s32);
     extern s32 lbl_803BFB08[6][4];
     extern s32 lbl_8056FFBC;
