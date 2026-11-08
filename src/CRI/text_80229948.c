@@ -3271,13 +3271,15 @@ void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void
 void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_802371E0(void);void fn_802371B0(void);
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
 Unk8022CEE0 *state=(Unk8022CEE0 *)(u8 *)&lbl_80450E10;u8 *p;s32 i;
-if(state->count<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));return;}
-if(--state->count!=0) return;
+s32 *pc=&state->count;
+if(*pc<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));return;}
+if(--*pc==0){
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
 fn_802451B4(2,1);fn_802451B4(4,state->unk10);fn_802451B4(5,state->unk8);
 fn_80245DA8();fn_8022D2CC();fn_80237FB0();fn_80241900();fn_80242720();fn_80243A74();fn_802371E0();fn_802371B0();
 p=state->records[0];i=0;
 do{if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}i++;p+=0xC4;}while(i<16);
+}
 }
 #pragma pop
 void fn_8022CFE0(void *arg0, void *arg1) {
@@ -10839,6 +10841,12 @@ s32 fn_8023ECFC(void *arg0) {
     return 1;
 }
 
+typedef struct W8023ED88 { u32 v; } W8023ED88;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void StoreW8023ED88(W8023ED88 *p, W8023ED88 v) { *p = v; }
+#pragma pop
 #pragma push
 #pragma global_optimizer off
 u8 *fn_8023ED88(void) {
@@ -14260,21 +14268,18 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
+#pragma cplusplus off
 #pragma opt_common_subs off
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8*,...);
 HookState *state=&lbl_80460E38;
-HookCallback *cb;
 HookCallback *entry;
 void (*unlock)(s32);
 s32 offset;
-s32 callbackArg;
 if(state->callbacks[0].fn) {
-cb=&state->callbacks[0];
-unlock=cb->fn;
-callbackArg=cb->arg;
-unlock(callbackArg);
+unlock=state->callbacks[0].fn;
+unlock((&state->callbacks[0])->arg);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
@@ -14290,12 +14295,12 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-cb=&state->callbacks[1];
-callbackArg=cb->arg;
-cb->fn(callbackArg);
+unlock=state->callbacks[1].fn;
+unlock((&state->callbacks[1])->arg);
 }
 }
 #pragma opt_common_subs reset
+#pragma cplusplus reset
 
 M2C_UNK fn_80245738(M2C_UNK arg0) {
     if (lbl_804611A0[arg0].fn != NULL) {
@@ -34893,17 +34898,22 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     void fn_802708D4(void *, s32, s32);
     s32 fn_80272BE8(s32, s32);
     void fn_8027C910(void *, s32, s32);
-    s32 *state = M2C_FIELD(arg0, s32 **, 0x2068);
-    s32 prev = *state;
-    CriTimeRecord76504 *latest = (CriTimeRecord76504 *)((u8 *)arg0 + 0xE58);
-    CriTimeRecord76504 *last = (CriTimeRecord76504 *)((u8 *)arg0 + 0xE84);
+    struct Copy44 { s32 w[11]; };
+    struct Copy44 *src;
+    struct Copy44 *dst;
+    s32 *state;
+    s32 prev;
     s32 t0;
     s32 t1;
     s32 delta;
     s32 err;
 
-    if (latest->v[9] < M2C_FIELD(arg0, s32 *, 0xED4)) {
-        *last = *latest;
+    src = (struct Copy44 *)((u8 *)arg0 + 0xE58);
+    dst = (struct Copy44 *)((u8 *)arg0 + 0xE84);
+    state = M2C_FIELD(arg0, s32 **, 0x2068);
+    prev = *state;
+    if (M2C_FIELD(arg0, s32 *, 0xE7C) < M2C_FIELD(arg0, s32 *, 0xED4)) {
+        *dst = *src;
     }
     t0 = fn_80243920((void *)arg1, 0, 1);
     t1 = ((s32 (*)(s32, s32))fn_80257DA4)(prev, arg1);
