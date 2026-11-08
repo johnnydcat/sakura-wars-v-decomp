@@ -188,7 +188,6 @@ typedef struct BtePortParameters { u8 baud, dataBits, stopBits, parity, parityTy
 typedef struct BtePortControl { u8 pad0[0x51]; BtePortParameters params; } BtePortControl;
 #pragma options align=reset
 typedef struct BtePortState { u8 id; u8 pad[0x50]; BtePortParameters params; } BtePortState;
-typedef struct BteBytePair { u8 a, b; } BteBytePair;
 extern u8 lbl_8041ED50[];
 extern u8 lbl_8041D0F0[];
 typedef struct BteClassOfDevice { u8 bytes[3]; } BteClassOfDevice;
@@ -9387,7 +9386,6 @@ return 0;
 }
 
 u8 fn_802EF0A4(void) {
-    typedef struct { u8 a; u8 pad[0xF]; u8 b; u8 pad2[0x23]; } Ent;
     extern u8 lbl_804DBB98[], lbl_803D7EB8[], lbl_8041D208[], lbl_8041D228[];
     u8 fn_802F10E4(s32, void *);
     void fn_802F1280(u32);
@@ -9407,8 +9405,8 @@ u8 fn_802EF0A4(void) {
         return 0xE;
     }
     for (i = 0; i < 16; i++) {
-        ((Ent *)lbl_804DBB98)[i].a = 0;
-        ((Ent *)lbl_804DBB98)[i].b = 0;
+        lbl_804DBB98[i * 0x34] = 0;
+        lbl_804DBB98[i * 0x34 + 0x10] = 0;
     }
     return 0;
 }
@@ -12128,7 +12126,7 @@ return 0;
 }
 
 #pragma scheduling on
-#pragma peephole off
+#pragma opt_store_scheduling off
 s32 fn_802F6B68(void *arg0,void *arg1) {
 s32 mtuOk,qosOk,flushOk;
 s32 result,valid;
@@ -12162,7 +12160,7 @@ M2C_FIELD(arg1,u8 *,0x24)=0;
 }
 return result;
 }
-#pragma peephole reset
+#pragma opt_store_scheduling reset
 #pragma global_optimizer reset
 #pragma scheduling on
 #pragma scheduling on
@@ -12544,10 +12542,10 @@ p=fn_802F8904(arg1);
 if(!p) {
 BtePortParameters *d=&p->params;
 u8 a,b;
-b=arg2->dataBits; a=arg2->baud; d->baud=a; d->dataBits=b;
-b=arg2->parity; a=arg2->stopBits; d->stopBits=a; d->parity=b;
-b=arg2->flow; a=arg2->parityType; d->parityType=a; d->flow=b;
-b=arg2->xoff; a=arg2->xon; d->xon=a; d->xoff=b;
+a=arg2->baud; b=arg2->dataBits; d->baud=a; d->dataBits=b;
+a=arg2->stopBits; b=arg2->parity; d->stopBits=a; d->parity=b;
+a=arg2->parityType; b=arg2->flow; d->parityType=a; d->flow=b;
+a=arg2->xon; b=arg2->xoff; d->xon=a; d->xoff=b;
 d->mask=arg2->mask;
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
@@ -12557,10 +12555,10 @@ M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p->pad0[0];
 {
 BtePortParameters *d=&p->params;
 u8 a,b;
-b=arg2->dataBits; a=arg2->baud; d->baud=a; d->dataBits=b;
-b=arg2->parity; a=arg2->stopBits; d->stopBits=a; d->parity=b;
-b=arg2->flow; a=arg2->parityType; d->parityType=a; d->flow=b;
-b=arg2->xoff; a=arg2->xon; d->xon=a; d->xoff=b;
+a=arg2->baud; b=arg2->dataBits; d->baud=a; d->dataBits=b;
+a=arg2->stopBits; b=arg2->parity; d->stopBits=a; d->parity=b;
+a=arg2->parityType; b=arg2->flow; d->parityType=a; d->flow=b;
+a=arg2->xon; b=arg2->xoff; d->xon=a; d->xoff=b;
 d->mask=arg2->mask;
 }
 fn_802FB610(arg0,arg1,(s32)arg2,arg3);
@@ -14922,10 +14920,10 @@ void fn_802D8D90(void *,s16,s32);
 void *memcpy(void *,const void *,u32);
 M2C_UNK memset(void *,s32,s32);
 u8 *base=lbl_804DC788;
-s32 i;
+s32 i=0;
 u8 *p;
-u8 *address;
-for(i=0,address=base+0x3FE;i<1;i++,address+=0x78){
+u8 *address=base+0x3FE;
+for(;i<1;i++,address+=0x78){
 if(base[0x408+i*0x78] && fn_8021864C(address,arg0,6)==0){
 if(base[0x414]>=4)fn_802D8780((void *)0x90003,lbl_8041F880);
 base=lbl_804DC788+0x39C+i*0x78;
