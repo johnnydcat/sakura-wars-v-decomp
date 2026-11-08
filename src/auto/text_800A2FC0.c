@@ -1,5 +1,12 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 KeepSwapB474(u32 v) {
+    return __rlwimi(__rlwimi(__rlwimi(v << 24, v, 8, 8, 15), v, 24, 16, 23), v, 8, 24, 31);
+}
+#pragma pop
 typedef struct MenuItemE26B0 { s32 id, copy, status, type; } MenuItemE26B0;
 typedef struct MenuStateE26B0 { u8 pad[0x94]; MenuItemE26B0 items[72]; s32 count; s32 enabled[8]; void *child, *window; } MenuStateE26B0;
 
@@ -9418,7 +9425,7 @@ f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
     f32 temp_f4;
 
     temp_f4 = lbl_80571DD4 - farg0;
-    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * ((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)) * (f32) farg0)));
+    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + (temp_f4 * (((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4)) * farg0))));
 }
 #pragma optimization_level reset
 
@@ -13964,16 +13971,17 @@ void *fn_800BE374(void *arg0, u32 arg1, s32 arg2) {
 }
 
 void *fn_800BE474(void *arg0, u32 arg1) {
-    u32 x;
     u32 off;
+    u32 x;
+    u32 *p;
 
     x = M2C_FIELD(arg0, u32 *, 0x10);
     if (arg1 >= (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))) {
         return NULL;
     }
     x = M2C_FIELD(arg0, u32 *, 0x14);
-    x = ((u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000)))))[arg1];
-    off = __rlwimi(__rlwimi(__rlwimi(x << 24, x, 8, 8, 15), x, 24, 16, 23), x, 8, 24, 31);
+    p = (u32 *) ((u8 *) arg0 + (((x >> 24) | ((x >> 8) & 0xFF00)) | ((x << 24) | ((x << 8) & 0xFF0000))));
+    off = __rlwimi(__rlwimi(__rlwimi(p[arg1] << 24, p[arg1], 8, 8, 15), p[arg1], 24, 16, 23), p[arg1], 8, 24, 31);
     if (off != 0) {
         return (u8 *) arg0 + off;
     }
