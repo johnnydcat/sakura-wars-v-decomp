@@ -2894,6 +2894,10 @@ if(p){memset(p,0,28);p[0]=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}
 void fn_802DE38C(void) {M2C_UNK memset(void*,s32,s32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(8);if(p!=NULL){memset(p,0,8);p[0]=0x170E;fn_802D92C0((s32)p);}}
 
 #pragma global_optimizer off
+static inline void fn_802DE3E0_notify(u16 evt, u8 *buf, u8 *cb) {
+    if (evt) M2C_FIELD(cb, void (**)(u16, void *), 0x224)(evt, buf);
+}
+
 void fn_802DE3E0(void *obj, s32 arg1, void *data) {
     extern char lbl_8041B0D0[];
     extern u8 lbl_804D8CA8[];
