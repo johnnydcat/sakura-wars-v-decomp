@@ -216,7 +216,7 @@ static inline s32 isFlagged84(void) {
     if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
         return 0;
     }
-    return !!(M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & 1);
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & 1) != 0;
 }
 
 typedef struct Tween8015 {
@@ -1985,11 +1985,14 @@ void fn_8015B674(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40;
         break;
     case 42:
-        if ((M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, u32 *, 4) & 0x40)) && !(M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
-            M2C_FIELD(arg0, s32 *, 0x4C) = 7;
+        if (M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, u32 *, 4) & 0x40)) {
+            if (!(M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
+                M2C_FIELD(arg0, s32 *, 0x4C) = 7;
+            }
         }
         clearFlag10IfFree(arg0);
-        M2C_FIELD(arg0, volatile u32 *, 4) &= ~0x40;
+        M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
+        arg1 = 0;
         break;
     case 43:
         fn_8015C3CC(arg0, arg1);
@@ -2337,7 +2340,20 @@ void fn_8015C4A0(void *arg0) {
 }
 #pragma global_optimizer reset
 
-void fn_8015C4D0(void *arg0) { void fn_8015B170(void *, s32); s32 fn_8019F284(s32,s32); extern s32 lbl_8056FFBC; s32 i; fn_8015B170(arg0,fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x19C))); for (i = 0; i < 5; i++) { (&lbl_80402718[0] + i)->flag = 0; } }
+#pragma opt_strength_reduction off
+void fn_8015C4D0(void *arg0) {
+    s32 fn_8019F284(s32, s32);
+    extern s32 lbl_8056FFBC;
+    s32 i;
+
+    fn_8015B170(arg0, fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x19C)));
+    for (i = 0; i < 5; i++) {
+        if (i < 5) {
+            lbl_80402718[i].flag = 0;
+        }
+    }
+}
+#pragma opt_strength_reduction reset
 
 void fn_8015C538(void *arg0) {
     void fn_801583F8(void *);
