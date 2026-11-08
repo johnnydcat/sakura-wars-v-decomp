@@ -2548,7 +2548,6 @@ void fn_8009DEF0(void *arg0) {
 
 void fn_8009DF84(void *arg0) {
     M2C_UNK fn_8009AE54(s32, Variant *);
-    M2C_UNK fn_8009AEFC(Variant *, s32, s32);
     M2C_UNK fn_8037D0E8(void *, M2C_UNK);
     Variant v;
     void *obj;
