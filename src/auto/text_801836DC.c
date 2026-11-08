@@ -3463,7 +3463,39 @@ extern "C" M2C_UNK fn_80187980(void *arg0) {
     fn_800A8954((u8 *) arg0 + 0x14);
 }
 
+#pragma use_lmw_stmw on
+extern "C" VOID fn_80187A18(void *arg0, s32 arg1) {
+    extern void *lbl_8056FFBC;
+    extern s32 lbl_8056FF68;
+    extern void *lbl_8056FF88;
+    s32 fn_801866F0(void *, s32);
+    u32 i;
+    u32 j;
+    u32 count;
+    void *obj;
+    u32 count2;
+    u8 *temp;
 
+    if (M2C_FIELD(arg0, u8 ***, 0x3C) != NULL) {
+        count = M2C_FIELD(arg0, u32 *, 0x30);
+        for (i = 0; i < count; i++) {
+            fn_80175CA0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), M2C_FIELD(arg0, u8 ***, 0x3C)[i], 1, arg1);
+        }
+        obj = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
+        if (obj != NULL) {
+            obj = (void *) fn_801866F0(obj, ((s32 *) lbl_8056FF68)[2]);
+            if (obj != NULL) {
+                count2 = M2C_FIELD(arg0, u32 *, 0x30);
+                for (j = 0; j < count2; j++) {
+                    temp = M2C_FIELD(arg0, u8 ***, 0x3C)[j];
+                    fn_80143794(obj, temp, 1, 0, 0);
+                    M2C_FIELD(temp, void **, 0x70) = obj;
+                }
+            }
+        }
+    }
+}
+#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 extern "C" void fn_80187B08(void *arg0) {
@@ -30751,8 +30783,8 @@ void fn_801C2630(void *arg0) {
             M2C_FIELD(arg0, f32 *, 0xA4) = t;
             if (t > max) {
                 v = lbl_8057386C;
-                M2C_FIELD(arg0, f32 *, 0xA4) = max;
                 M2C_FIELD(arg0, f32 *, 0xA8) = v;
+                M2C_FIELD(arg0, f32 *, 0xA4) = max;
             }
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), f32 *, 0xC) = Lerp(M2C_FIELD(arg0, f32 *, 0xAC), M2C_FIELD(arg0, f32 *, 0xB0), M2C_FIELD(arg0, f32 *, 0xA4));
         }
