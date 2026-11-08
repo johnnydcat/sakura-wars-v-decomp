@@ -223,7 +223,6 @@ extern const f32 lbl_80571D50,lbl_80571D54,lbl_80571D58,lbl_80571D5C,lbl_80571D6
 extern const char lbl_803B9118[];
 void *fn_800CF168(void *, s32);
 void *fn_8000E708(void *, s32, s32, s32);
-void fn_8000BF74(s32, s32, s32 *, s32 *);
 s32 fn_8000CB44(void *);
 s32 fn_8000C10C(void);
 s32 fn_8000C150(void);
@@ -8086,10 +8085,6 @@ void fn_800B3584(void *, s32);
 #pragma optimization_level 4
 void fn_800B1AF8(void *arg0) {
     switch (M2C_FIELD(arg0, u32 *, 0x38)) {
-    case 0:
-        goto done;
-    case 1:
-        goto one;
     case 2:
         fn_800B1B50(arg0);
         return;
@@ -8111,6 +8106,10 @@ void fn_800B1AF8(void *arg0) {
     case 8:
         fn_800B351C();
         return;
+    case 0:
+        goto done;
+    case 1:
+        goto one;
     }
     return;
 done:
