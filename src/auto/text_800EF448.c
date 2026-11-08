@@ -17575,9 +17575,9 @@ void fn_8010DD08(void *arg0) {
     extern void *lbl_8056FFC8;
     extern M2C_UNK lbl_8056FF88;
     extern const f32 lbl_80572780, lbl_8057278C, lbl_80572794, lbl_80572798, lbl_8057279C, lbl_805727A0;
-    u32 i;
     void **base;
     u32 count;
+    u32 i;
     f32 f1, f2;
 
     fn_8018DF0C();
@@ -17788,13 +17788,9 @@ extern "C" s32 fn_8010E278(s32 self, void *arg1, s32 arg2) {
     void *actor;
 
     fn_801474CC(arg0, (s32) arg1, 0xA, arg2);
-    {
-        u8 *vt = lbl_803FBAF0;
-        u8 *vt2 = vt + 0xC;
-        M2C_FIELD(arg0, u8 **, 0x10) = vt;
-        M2C_FIELD(arg0, u8 **, 0x14) = vt2;
-    }
+    M2C_FIELD(arg0, u8 **, 0x10) = lbl_803FBAF0;
     M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, u8 **, 0x14) = lbl_803FBAF0 + 0xC;
     M2C_FIELD(arg0, f32 *, 0x38) = lbl_80572780;
     fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x2C), 0x1ADB2);
     obj = M2C_FIELD(arg0, void **, 0x2C);
@@ -18067,11 +18063,13 @@ extern "C" s32 fn_8010E650(s32 self, void *arg1, s32 arg2) {
     void *p;
     void *res;
     s32 obj;
+    u8 *vt;
 
     fn_801474CC((void *) self, (s32) arg1, 0xB, arg2);
-    M2C_FIELD(self, u8 **, 0x10) = lbl_803FBAC4;
+    vt = lbl_803FBAC4;
+    M2C_FIELD(self, u8 **, 0x10) = vt;
     obj = M2C_FIELD(self, s32 *, 0x2C);
-    M2C_FIELD(self, u8 **, 0x14) = lbl_803FBAC4 + 0xC;
+    M2C_FIELD(self, u8 **, 0x14) = vt + 0xC;
     M2C_FIELD(self, s32 *, 0x34) = 0;
     M2C_FIELD(self, f32 *, 0x38) = lbl_80572780;
     fn_801B1148(obj, 0x45, 0, -1);
@@ -24682,6 +24680,15 @@ static inline void *GetListItem_8011A72C(void *list, u32 index) {
     return M2C_FIELD(list, void ***, 0x48)[index];
 }
 
+static inline void *GetGlobalItem_8011A72C(u32 index) {
+    extern s32 lbl_8056FFBC;
+    void *list = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x54);
+    if (list == NULL) {
+        return NULL;
+    }
+    return GetListItem_8011A72C(list, index);
+}
+
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
@@ -24696,6 +24703,7 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
     ActorVt *child;
     f32 one;
     f32 zero;
+    u32 idx;
 
     size = arg2 * 0x1C;
     M2C_FIELD(arg0, s32 *, 0x98) = 1;
@@ -24713,13 +24721,9 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
         if (p != NULL) {
             cfg = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0x238);
             if (M2C_FIELD(cfg, s32 *, 0x39C) == 3) {
-                u32 idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
+                idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
                 list = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x54);
-                if (list != NULL) {
-                    item = GetListItem_8011A72C(list, idx);
-                } else {
-                    item = NULL;
-                }
+                item = list != NULL ? GetListItem_8011A72C(list, idx) : NULL;
                 if (item != NULL) {
                     M2C_FIELD(M2C_FIELD(arg0, void **, 0x110), s32 *, 0xC8) = 7;
                     ((M2C_UNK (*)(void *, s32, void *, s32))fn_8036AFA8)(M2C_FIELD(arg0, void **, 0x110), M2C_FIELD(cfg, s32 *, 0x3A0), item, 0);
