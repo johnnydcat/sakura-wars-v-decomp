@@ -16973,18 +16973,18 @@ void fn_8024B4D8(s32 *arg0, s32 *arg1, u8 *lut) {
 }
 #pragma use_lmw_stmw reset
 #pragma push
-#pragma peephole off
 #pragma opt_propagation off
 void fn_8024B6EC(void *arg0, void *arg1, s32 *arg2) {
  void fn_8024B4D8(s32 *, s32 *, u8 *);
  s32 a[8], b[6];
- s32 mode = *arg2;
  s32 b3,b2,b1,b0,a5,a4,a3,a2,a1,a0;
+ s32 mode;
+ mode = *arg2;
  a0=M2C_FIELD(arg0,s32 *,4); a1=M2C_FIELD(arg0,s32 *,0x14); a2=M2C_FIELD(arg0,s32 *,0x24);
  a3=M2C_FIELD(arg0,s32 *,0x10); a4=M2C_FIELD(arg0,s32 *,0x20); a5=M2C_FIELD(arg0,s32 *,0x30);
  b0=M2C_FIELD(arg1,s32 *,4); b1=M2C_FIELD(arg1,s32 *,8); b2=M2C_FIELD(arg1,s32 *,12); b3=M2C_FIELD(arg1,s32 *,16);
- a[0]=a0; a[1]=a1; a[2]=a2; a[3]=a3; a[4]=a4; a[5]=a5;
- b[0]=b0; b[1]=b1; b[2]=b2; b[3]=b3;
+ *(volatile s32 *)&a[0]=a0; *(volatile s32 *)&a[1]=a1; *(volatile s32 *)&a[2]=a2; *(volatile s32 *)&a[3]=a3; *(volatile s32 *)&a[4]=a4; *(volatile s32 *)&a[5]=a5;
+ *(volatile s32 *)&b[0]=b0; *(volatile s32 *)&b[1]=b1; *(volatile s32 *)&b[2]=b2; *(volatile s32 *)&b[3]=b3;
  if(mode==0) fn_8024B348(a,b); else fn_8024B4D8(a,b,(u8 *)mode);
 }
 #pragma pop
@@ -20848,20 +20848,23 @@ s32 fn_8025367C(void *arg0) {
 }
 
 #pragma sdata2_threshold 0
+#pragma opt_lifetimes off
 void fn_802536D4(void *arg0, f32 arg1) {
-    f32 temp_f0;
-    s32 temp_r5;
-    s32 var_r31;
+    s32 temp;
+    f32 t;
+    s32 var;
 
-    temp_f0 = M2C_FIELD(arg0, s32 *, 0xC) / 8 / 2048 * 2048;
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x50C);
-    var_r31 = temp_f0 * arg1;
-    if (var_r31 > temp_r5) {
-        var_r31 = temp_r5;
+    temp = M2C_FIELD(arg0, s32 *, 0xC);
+    t = temp / 8 / 2048 * 2048;
+    var = t * arg1;
+    temp = M2C_FIELD(arg0, s32 *, 0x50C);
+    if (var > temp) {
+        var = temp;
     }
-    fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C), var_r31);
-    fn_8024DEF4(arg0, var_r31);
+    fn_8024E82C(M2C_FIELD(arg0, s32 *, 0x5C), var);
+    fn_8024DEF4(arg0, var);
 }
+#pragma opt_lifetimes reset
 void fn_80253774(s32 arg0) {
     M2C_UNK fn_8027E418(s32, M2C_UNK, s32);
     fn_8027E418(0, 0x3D, arg0);
@@ -38535,10 +38538,11 @@ return 0;
 #pragma optimization_level 2
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
-    u8 *sub;
+    s32 *sub;
     s32 temp_r6;
 
-    sub = (u8 *) arg0 + 0xEB0;
+    sub = (s32 *) 0xEB0;
+    sub = (s32 *) ((s32) sub + (s32) arg0);
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
     temp_r6 = M2C_FIELD(arg0, s32 *, 0x102C);
     *arg2 = temp_r6;
@@ -38547,8 +38551,8 @@ s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     }
     if (temp_r6 == M2C_FIELD(arg0, s32 *, 0xEE0)) {
         *arg1 += M2C_FIELD(arg0, s32 *, 0xEDC);
-    } else if (M2C_FIELD(sub, s32 *, 0) != 0) {
-        *arg1 += fn_802865DC(M2C_FIELD(sub, s32 *, 0x24), temp_r6, M2C_FIELD(sub, s32 *, 0x28));
+    } else if (sub[0] != 0) {
+        *arg1 += fn_802865DC(sub[9], temp_r6, sub[10]);
     }
     return 0;
 }
@@ -38799,15 +38803,18 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 }
 #pragma pop
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 rate;
-    s32 sub;
-    s32 secsum;
-
-    rate = 0x7530 / arg4;
-    sub = 0x3E8 / arg4;
-    secsum = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
-    *arg2 = (M2C_FIELD(arg1, s16 *, 0x1E) * (sub / 2)) + ((rate * ((M2C_FIELD(arg1, s32 *, 8) * 0xE10) + (M2C_FIELD(arg1, s32 *, 0x10) + (M2C_FIELD(arg1, s32 *, 0xC) * 0x3C)))) + (secsum * sub));
-    *arg3 = arg0 / arg4;
+    s32 a, b, t, remainder, sv;
+    a = 30000;
+    a /= arg4;
+    b = 1000;
+    b /= arg4;
+    t = a * ((M2C_FIELD(arg1, s32 *, 0xC) * 60 + M2C_FIELD(arg1, s32 *, 0x10)) + M2C_FIELD(arg1, s32 *, 8) * 3600);
+    sv = M2C_FIELD(arg1, s16 *, 0x1E);
+    t += (M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * b;
+    t = t + sv * (b / 2);
+    remainder = arg0 / arg4;
+    *arg2 = t;
+    *arg3 = remainder;
 }
 
 #pragma opt_propagation off
@@ -38817,7 +38824,8 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  a /= arg4;
  b = 1000;
  b /= arg4;
- t = (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b + a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
+ t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
+ t += (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b;
  remainder = arg0 / arg4;
  *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + t;
  *arg3 = remainder;
