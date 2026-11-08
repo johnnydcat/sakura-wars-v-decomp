@@ -7842,7 +7842,6 @@ M2C_UNK fn_8039EA48(void *,void *,s32,s32,s32);
 M2C_UNK fn_8039E338(void *,void *,void *);
 M2C_UNK fn_8039E528(void *,void *);
 M2C_UNK fn_803A1308(void *,void *,void *,f32);
-extern f32 lbl_80573204;
 f32 mtx[12],pos[4],rot[4];
 u32 move[4];
 f32 t;
