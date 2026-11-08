@@ -14317,6 +14317,9 @@ void fn_80356890(void) {
 
 #pragma dont_inline on
 #pragma opt_propagation reset
+#pragma dont_inline on
+#pragma opt_propagation off
+#pragma optimization_level 3
 s32 fn_80356A50(void) {
 extern char lbl_80435558[17];
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
@@ -14326,7 +14329,7 @@ unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
-ret=fn_80346BC0(lbl_80435558,63,opened);
+ret=fn_80346BC0(lbl_80435558,63,0);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
@@ -14346,6 +14349,9 @@ if(opened) fn_80347F90(file);
 if(ret==0) return 1;
 return 0;
 }
+#pragma optimization_level reset
+#pragma opt_propagation reset
+#pragma dont_inline reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
 s32 __OSWriteExpiredFlagIfSet(void) {
@@ -17151,6 +17157,8 @@ s32 fn_8035C620(void) {
 #pragma opt_common_subs off
 #pragma dont_inline off
 #pragma inline_depth(8)
+#pragma global_optimizer off
+#pragma opt_propagation off
 s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
 extern s32 lbl_805708BC,lbl_805708C0,lbl_805708C4;
 extern s16 lbl_804FA8C0[][180];
