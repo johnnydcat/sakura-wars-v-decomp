@@ -5101,7 +5101,7 @@ extern "C" void fn_800ABB80(void *arg0) {
     u32 magic;
     u8 *p;
     u32 nextSize, nextOffset;
-    u8 *flags;
+    u16 *flags;
     u16 v;
     s32 swapped;
     u8 *d;
@@ -5176,11 +5176,11 @@ extern "C" void fn_800ABB80(void *arg0) {
         nextOffset = M2C_FIELD(p, u32 *, 8);
         fn_80379A38(hdr, (s32) (p + Swap32_B071C(nextOffset)));
         fn_8037EDD0(M2C_FIELD(arg0, s32 *, 0x54), M2C_FIELD(arg0, s32 *, 0x50), Swap32_B071C(M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x50), u32 *, 8)));
-        flags = M2C_FIELD(arg0, u8 **, 0x54);
-        v = M2C_FIELD(flags, u16 *, 0xC);
+        flags = (u16 *)(M2C_FIELD(arg0, u8 **, 0x54) + 0xC);
+        v = *flags;
         swapped = (u16) ((v >> 8) | (v << 8));
         swapped &= ~0x400;
-        M2C_FIELD(flags, u16 *, 0xC) = (swapped >> 8) | (swapped << 8);
+        *flags = (swapped >> 8) | (swapped << 8);
         M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x54), u32 *, 4) = Swap32_B071C(hdr[0]);
         M2C_FIELD(arg0, s32 *, 0x38)++;
     case 11:
@@ -30615,20 +30615,18 @@ void fn_800E2438(void) {
     void *fn_8001787C(s32);
     void *fn_800BFEDC(void *, void *, s32, s32);
     extern f32 lbl_805721E0;
-    void *temp_r30;
-    M2C_UNK temp_r5;
     void *var_r31;
+    void *temp_r30;
 
     temp_r30 = (void *) fn_800C136C();
     var_r31 = fn_8001787C(0x84);
     if (var_r31 != NULL) {
-        temp_r5 = fn_8000FD20();
-        var_r31 = fn_800BFEDC(var_r31, temp_r30, temp_r5, 0xFFFF);
-        fn_800BFF78((void *)((u8 *)var_r31), lbl_805721E0);
-        fn_800BF478(var_r31, 1);
-        fn_800BF484(var_r31);
-        fn_800C124C(temp_r30, var_r31);
+        var_r31 = fn_800BFEDC(var_r31, temp_r30, fn_8000FD20(), 0xFFFF);
     }
+    fn_800BFF78(var_r31, lbl_805721E0);
+    fn_800BF478(var_r31, 1);
+    fn_800BF484(var_r31);
+    fn_800C124C(temp_r30, var_r31);
 }
 
 #pragma dont_inline on
@@ -35240,12 +35238,12 @@ return 1;
 M2C_UNK fn_800ED39C(const void *arg0, s32 arg1) {
     struct Entry { u32 id; u32 size; };
     const struct Entry *p;
-    u32 i;
+    s32 i;
     unsigned long total;
 
     total = 0;
     p = arg0;
-    for (i = (unsigned)arg1; (s32)i > 0; i--) {
+    for (i = arg1; (u32)i >= 1; i--) {
         total += p->size;
         p++;
     }
