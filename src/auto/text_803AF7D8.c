@@ -977,7 +977,8 @@ s32 fn_803B0D90(void *arg0, u32 arg1, u32 arg2) {
 
 s32 fn_803B1CC8(void *arg0, u32 arg1);
 s32 fn_803B0DA4(u8 *arg0, u32 arg1) {
-    return fn_803B1CC8(arg0 + *(s32 *)(arg0 + 0x160) - 0x18, arg1);
+    u32 off = 0x160;
+    return fn_803B1CC8(arg0 + *(s32 *)(arg0 + off) - 0x18, arg1);
 }
 
 void fn_803B0DF4(void *arg0, s32 arg1) {
@@ -2190,7 +2191,7 @@ extern "C" void fn_803B2ED4(void *arg0) {
  fn_8037413C(M2C_FIELD(((VStream *)arg0)->v6(),s32 *,0x3C),buffer,0);
  }
  if(M2C_FIELD(arg0,s32 *,4)&0x80000000)
- M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,u32 *,4)&0x7fffffff)|0x20000000;
+ M2C_FIELD(arg0,u32 *,4)=(M2C_FIELD(arg0,volatile u32 *,4)&0x7fffffff)|0x20000000;
  fn_8024C51C(((VStream *)arg0)->handle);
  }
  }
