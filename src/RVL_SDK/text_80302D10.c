@@ -7244,15 +7244,11 @@ s32 fn_80310300(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 s32 fn_80310390(s32 arg0, u32 arg1) {
-    s32 fn_8033C2C0(s32);
-
-    if (arg1 != 0) {
-        if (arg1 & 0x1F) {
-            return -0x65;
-        }
-    } else {
-        return fn_8033C2C0(arg0);
+    s32 fn_8033C2C0(s32, u32);
+    if (arg1 == 0 || (arg1 & 0x1F) != 0) {
+        return -0x65;
     }
+    return fn_8033C2C0(arg0, arg1);
 }
 
 #pragma push
