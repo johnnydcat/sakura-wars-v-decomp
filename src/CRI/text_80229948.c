@@ -11300,6 +11300,8 @@ void fn_8023FD20(void) {
 }
 
 #pragma cplusplus on
+#pragma push
+#pragma opt_register_coloring off
 extern "C" void fn_8023FDC0(void *arg) {
 extern u8 lbl_803CD5B0[88];
 u32 strlen(s8 *);
@@ -11314,7 +11316,7 @@ fn_8022EDE4(M2C_FIELD(arg0,s32*,0x28));
 name=M2C_FIELD(e,s8**,0x3C);
 len=strlen(name); sum=0;
 for(i=0;i<len;i++) sum+=(u8)name[i];
-if(sum!=M2C_FIELD(e,u32*,0x40)){ fn_8023FBE8((const char*)lbl_803CD5B0,name);} else {
+if(sum!=M2C_FIELD(e,u32*,0x40)){ fn_8023FBE8((const char*)lbl_803CD5B0,name);return; }
 fn_8022ECA4(M2C_FIELD(arg0,void**,0x28),(s32)name,M2C_FIELD(e,s32*,0x44),M2C_FIELD(e,s32*,0x48),(s64)M2C_FIELD(e,s32*,0x4C)<<11);
 fn_8022F418(M2C_FIELD(arg0,s32*,0x28),M2C_FIELD(e,s32*,0x4C));
 M2C_FIELD(arg0,s32*,0x2C)=M2C_FIELD(e,s32*,0x4C);
@@ -11325,7 +11327,8 @@ fn_8022F0B0(M2C_FIELD(arg0,void**,0x28),0);
 fn_8022F154(M2C_FIELD(arg0,void**,0x28));
 M2C_FIELD(arg0,u8*,2)=1;
 M2C_FIELD(e,s32*,0x50)=1;
-}}}
+}}
+#pragma pop
 #pragma cplusplus reset
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 void fn_80240B80(void);
@@ -33920,6 +33923,14 @@ static inline s32 IsChannelFree_80278088(void *arg0, s32 kind) {
 }
 
 #pragma global_optimizer off
+static inline s32 StreamDelta_80276340(s32 *sub, s32 *base) {
+void fn_802778A8(void *,void *);
+void fn_8027F824(s32 *,s32 *,s32 *);
+s32 tmp[8]; s32 t, n;
+if (*sub == 0) return 0;
+fn_802778A8(sub + 1, tmp); tmp[6] = 0; fn_8027F824(tmp, &t, &n);
+return t - base[9];
+}
 s32 fn_80276340(void *arg0) {
 void fn_802778A8(void *,void *);
 void fn_8027F824(s32 *,s32 *,s32 *);
