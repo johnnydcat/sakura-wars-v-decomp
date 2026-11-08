@@ -147,7 +147,6 @@ static inline f32 SoundRampValue(SoundRamp *r) {
     if (r->elapsed >= r->duration) return r->end;
     return r->start + ((f32)r->elapsed * (r->end-r->start))/(f32)r->duration;
 }
-static inline f32 Add3_80299650(f32 base, f32 x, f32 y) { return base + x + y; }
 static inline void SoundRampSet(SoundRamp *r, f32 target, s32 duration) {
     r->start = SoundRampValue(r);
     r->end = target;
