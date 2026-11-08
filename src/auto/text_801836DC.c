@@ -20285,8 +20285,8 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
     M2C_FIELD(arg0,void**,0x10)=lbl_80406808;
     src=M2C_FIELD(arg0,void**,0x240);
     M2C_FIELD(arg0,void**,0x34)=lbl_80406808+0x38;
-    M2C_FIELD(arg0,s32*,0x4CC)=0;
     flagsA=M2C_FIELD(arg0,s32*,0xA4)|0x02000000;
+    M2C_FIELD(arg0,s32*,0x4CC)=0;
     M2C_FIELD(arg0,f32*,0x4D0)=lbl_80573600;
     flagsB=M2C_FIELD(arg0,s32*,0xB0)|0x40;
     M2C_FIELD(arg0,s32*,0x4D4)=0;
@@ -35469,7 +35469,7 @@ f32 fn_801CDCD0(void *arg0) {
         f32 f[2];
     };
     u64 fn_803AD394(void *);
-    u64 fn_801CD824(void *, void *);
+    u64 fn_801CD824();
     struct Self *self;
     union Time old;
     union Time cur;
