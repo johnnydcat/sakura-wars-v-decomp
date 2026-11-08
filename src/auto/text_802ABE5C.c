@@ -1036,7 +1036,7 @@ void fn_802AD1B0(void *arg0) {
     M2C_UNK fn_80297B50(s32, s32);
     void *fn_802AF000();
     void fn_802AF370(u8 *, u8 *);
-    s32 level;
+    register s32 level;
     void *p;
     void *q;
     s32 j;
@@ -1106,7 +1106,7 @@ u32 w0;
         if(M2C_FIELD(outer,s32 *,0xC)) {
             value=M2C_FIELD(src,s32 *,0x18);
             if(M2C_FIELD(arg1,s32 *,0)==3) {
-                w0=M2C_FIELD(src,u32 *,28);
+                w0=M2C_FIELD(src,volatile u32 *,28);
 w1=M2C_FIELD(src,u32 *,32);
 w2=M2C_FIELD(src,u32 *,36);
 w3=M2C_FIELD(src,u32 *,40);
@@ -1118,18 +1118,18 @@ h0=M2C_FIELD(src,u16 *,60);
 h1=M2C_FIELD(src,u16 *,62);
 h2=M2C_FIELD(src,u16 *,64);
 h3=M2C_FIELD(src,u16 *,66);
-params.value3=h3;
-params.word0=w0;
-params.word1=w1;
-params.word2=w2;
-params.word3=w3;
-params.word4=w4;
-params.word5=w5;
-params.word6=w6;
-params.word7=w7;
-params.value0=h0;
-params.value1=h1;
-params.value2=h2;
+M2C_FIELD(&params,volatile u32 *,0)=w0;
+M2C_FIELD(&params,volatile u32 *,4)=w1;
+M2C_FIELD(&params,volatile u32 *,8)=w2;
+M2C_FIELD(&params,volatile u32 *,0xc)=w3;
+M2C_FIELD(&params,volatile u32 *,0x10)=w4;
+M2C_FIELD(&params,volatile u32 *,0x14)=w5;
+M2C_FIELD(&params,volatile u32 *,0x18)=w6;
+M2C_FIELD(&params,volatile u32 *,0x1c)=w7;
+M2C_FIELD(&params,volatile u16 *,0x20)=h0;
+M2C_FIELD(&params,volatile u16 *,0x22)=h1;
+M2C_FIELD(&params,volatile u16 *,0x24)=h2;
+M2C_FIELD(&params,volatile u16 *,0x26)=h3;
 
                 fn_80296CA0(&params.value1,&params.value2,&params.value3,arg2,value,&params);
             }
@@ -2011,14 +2011,14 @@ void fn_802AF100(u8 *arg0, u8 *arg1, u32 arg2) {
 }
 
 #pragma opt_loop_invariants off
-#pragma global_optimizer on
+#pragma opt_lifetimes off
 void *fn_802AF1B0(u8 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 s32 fn_802ACF70(void *, s32,s32,s32,s32,s32);
 s32 fn_8029B430(void);
 M2C_UNK fn_8029B520(s32,void *);
 M2C_UNK fn_802B1930(void *,void **,void *);
 void *pos;
-s32 outer; u8 *node; u8 *obj; s32 count; u8 *end;
+s32 outer; s32 count; u8 *obj; u8 *end;
 ListNode *p;
 ListNode *prev;
 u8 *arg0=self;
@@ -2026,9 +2026,9 @@ outer=OSDisableInterrupts();
 if (M2C_FIELD(arg0,s32 *,0x10)==0) {
 count=0;
 if (M2C_FIELD(arg0,s32 *,0x10)==0) {
-node=M2C_FIELD(arg0,u8 **,8);
-obj=node-0xFC;
-if(M2C_FIELD(node,s32 *,-0x54)>arg3) count=0;
+arg5=(s32)M2C_FIELD(arg0,u8 **,8);
+obj=(u8*)arg5-0xFC;
+if(M2C_FIELD((u8*)arg5,s32 *,-0x54)>arg3) count=0;
 else {
 count=M2C_FIELD(obj,s32 *,0x8C)*M2C_FIELD(obj,s32 *,0x90);
 fn_802AD4A0(obj);
@@ -2043,8 +2043,8 @@ obj=M2C_FIELD(arg0,u8 **,0x14)-0xFC;
 if(!fn_802ACF70(obj,arg1,arg2,arg3,arg4,arg5)){OSRestoreInterrupts(outer);return 0;}
 M2C_FIELD(obj,s32 *,0xA8)=(u8)arg3;
 count=OSDisableInterrupts();
-node=obj+0xFC;
-fn_802B1960((s32)arg0+0x10,(s32)node);
+arg5=(s32)(obj+0xFC);
+fn_802B1960((s32)arg0+0x10,arg5);
 p=(ListNode *)(arg0+8);
 while(p!=M2C_FIELD(arg0,ListNode **,8)){
 prev=p->prev;
@@ -2052,20 +2052,20 @@ if(M2C_FIELD(prev,s32 *,-0x54)<=M2C_FIELD(obj,s32 *,0xA8))break;
 p=prev;
 }
 pos=p;
-fn_802B1930(arg0+4,&pos,node);
+fn_802B1930(arg0+4,&pos,(u8*)arg5);
 OSRestoreInterrupts(count);
 end=arg0+8;
-while(node!=end){
-u8 *cur=node-0xFC;
-if(M2C_FIELD(node,s32 *,-0x54)<=1)break;
-if(M2C_FIELD(node,s32 *,-0x54)!=255)fn_802AD9D0(cur);
-node=M2C_FIELD(node,u8 **,0);
+while((u8*)arg5!=end){
+u8 *cur=(u8*)arg5-0xFC;
+if(M2C_FIELD((u8*)arg5,s32 *,-0x54)<=1)break;
+if(M2C_FIELD((u8*)arg5,s32 *,-0x54)!=255)fn_802AD9D0(cur);
+arg5=(s32)M2C_FIELD((u8*)arg5,u8 **,0);
 }
 fn_8029B520(fn_8029B430(),obj);
 OSRestoreInterrupts(outer);
 return obj;
 }
-#pragma global_optimizer reset
+#pragma opt_lifetimes reset
 void fn_802AF370(u8 *arg0, u8 *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2143,8 +2143,7 @@ void fn_802AF4C0(void *arg0) {
     OSRestoreInterrupts(level);
 }
 
-#pragma push
-#pragma opt_loop_invariants off
+#pragma opt_lifetimes off
 void fn_802AF530(u8 *arg0, u8 *arg1) {
     typedef struct Link {
         struct Link *next;
@@ -2158,8 +2157,7 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     s32 level2;
     u8 *node;
     void *it1;
-    void *it2;
-    Link *p;
+    Link *it2;
 
     outer = OSDisableInterrupts();
     level1 = OSDisableInterrupts();
@@ -2170,16 +2168,19 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     OSRestoreInterrupts(level1);
     level2 = OSDisableInterrupts();
     fn_802B1960((s32) arg0 + 0x10, (s32) node);
-    p = (Link *) (arg0 + 8);
-    while (p != ((Link *) (arg0 + 8))->next) {
-        Link *prev = p->prev;
-        if (M2C_FIELD(prev, s32 *, -0x54) <= M2C_FIELD(arg1, s32 *, 0xA8)) {
-            break;
+    {
+        Link *p = (Link *) (arg0 + 8);
+        Link *prev;
+        while (p != ((Link *) (arg0 + 8))->next) {
+            prev = p->prev;
+            if (M2C_FIELD(prev, s32 *, -0x54) <= M2C_FIELD(arg1, s32 *, 0xA8)) {
+                break;
+            }
+            p = prev;
         }
-        p = prev;
+        it2 = p;
     }
-    it2 = p;
-    fn_802B1930(arg0 + 4, &it2, node);
+    fn_802B1930(arg0 + 4, (void **) &it2, node);
     OSRestoreInterrupts(level2);
     {
         u8 *end = arg0 + 8;
@@ -2196,7 +2197,7 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     }
     OSRestoreInterrupts(outer);
 }
-#pragma pop
+#pragma opt_lifetimes reset
 #pragma global_optimizer off
 void fn_802AF640(void *arg0, u32 arg1) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
