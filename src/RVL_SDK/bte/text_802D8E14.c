@@ -5315,6 +5315,8 @@ else result=3;
 return result;
 }
 
+#pragma push
+#pragma scheduling 750
 void fn_802E44AC(s32 arg0,u8 *arg1,u16 arg2,s32 arg3) {
 M2C_UNK memset(void *,s32,s32);
 M2C_UNK fn_802D8E00(void *);
@@ -5329,7 +5331,7 @@ callback=M2C_FIELD(base,void (**)(void *),0x167c);
 flags=base[0x16ae];
 fn_802D8E00(base+0x1680);
 base[0x16ae]=0;
-if(!arg3) {
+if(arg3==0) {
 dst=event+4;
 count=arg2<248U?arg2:248;
 M2C_FIELD(event,u16*,2)=count;
@@ -5343,9 +5345,10 @@ event[4]=0;
 memset(base+0x16a8,0,6);
 if(flags&1) {
 M2C_FIELD(base,void (**)(void *),0x167c)=0;
-if(callback) callback(event);
+if(callback!=0) callback(event);
 }
 }
+#pragma pop
 
 #pragma global_optimizer reset
 
@@ -7451,18 +7454,18 @@ void fn_802EA154(void) {
  u8 status;
  u8 *base;
  u8 *packet;
- u16 opcode;
+ s32 opcode;
  M2C_FIELD(lbl_804D89B0,u16*,0x80)=1;
  packet=fn_802D6360(lbl_804D89B0+0x70);
  if(!packet){fn_802D8780((void*)0x70001,lbl_8041CC90);return;}
  if(!fn_802D6500(lbl_804D89B0+0x70))fn_802D8D90(lbl_804D89B0+0x4c,60,8);
  base=packet+M2C_FIELD(packet,u16*,4);
- opcode=base[8]+(base[9]<<8);
+ opcode=(u16)(base[8]+(base[9]<<8));
  fn_802D87A0((void*)0x70001,lbl_8041CCB0,opcode);
  switch((s32)opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
- default:fn_802E9BBC((status=31,opcode),&status,1);break;
+ default:status=31;fn_802E9BBC(opcode,&status,1);break;
  }
  fn_802D5CB0((s32)packet);
  fn_802E2A58((void*)2);
@@ -9392,7 +9395,7 @@ fn_802F1544(arg0,arg3,arg1,0,0);fn_802F16D4(arg1,lbl_804DBB98+0x344);
 if(lbl_804DBB98[0x401]>=4U) fn_802D87C0((void*)0x1e0003,messages+0x120,arg2,arg1);
 }
 #pragma scheduling reset
-void fn_802EF628(void *arg0) {
+s32 fn_802EF628(void *arg0) {
     u16 fn_802F1310(s32, void *);
     void fn_802D8780(void *, const void *);
     extern u8 lbl_8041D36C[];
@@ -12336,7 +12339,6 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
 
 #pragma push
 #pragma opt_common_subs off
-#pragma scheduling 601
 void fn_802F784C(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041ED20[];
     void *fn_802F88B0(s32, u32);
