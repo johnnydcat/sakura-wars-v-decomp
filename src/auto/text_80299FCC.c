@@ -243,7 +243,7 @@ static inline BOOL appendListNode(void *arg0) {
         M2C_FIELD(node, s32 *, 0xC) = 0;
         M2C_FIELD(node, s32 *, 0x10) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
-        M2C_FIELD(node, void **, 0xC) = (u8 *) node + 0xC;
+        M2C_FIELD(node, void * volatile *, 0xC) = (u8 *) node + 0xC;
         M2C_FIELD(node, void **, 0x10) = (u8 *) node + 0xC;
     }
     end = (s32) arg0 + 8;
@@ -977,20 +977,13 @@ extern "C" void fn_8029A710(void *arg0, s32 arg1) {
     mode = M2C_FIELD(arg0, u8 *, 0x3C);
     f24 = lbl_80575040;
     f24 += M2C_FIELD(arg0, f32 *, 0x60);
-    pos[0] = lbl_80575040;
-    pos[1] = lbl_80575040;
-    pos[2] = lbl_80575040;
-    pos[0] += M2C_FIELD(arg0, f32 *, 0x64);
-    pos[1] += M2C_FIELD(arg0, f32 *, 0x68);
-    pos[2] += M2C_FIELD(arg0, f32 *, 0x6C);
-    scale[0] = lbl_80575044;
-    scale[1] = lbl_80575044;
-    scale[2] = lbl_80575044;
-    scale[3] = lbl_80575044;
-    scale[0] *= M2C_FIELD(arg0, f32 *, 0x70);
-    scale[1] *= M2C_FIELD(arg0, f32 *, 0x74);
-    scale[2] *= M2C_FIELD(arg0, f32 *, 0x78);
-    scale[3] *= M2C_FIELD(arg0, f32 *, 0x7C);
+    pos[0] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x64);
+    pos[1] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x68);
+    pos[2] = lbl_80575040 + M2C_FIELD(arg0, f32 *, 0x6C);
+    scale[0] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x70);
+    scale[1] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x74);
+    scale[2] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x78);
+    scale[3] = lbl_80575044 * M2C_FIELD(arg0, f32 *, 0x7C);
     if (arg1 != 0) {
         if (M2C_FIELD(arg0, u8 *, 0x38) != 0) {
             max = M2C_FIELD(arg0, s32 *, 0x8C);
@@ -2926,14 +2919,14 @@ void fn_8029EF70(s32 arg0) {
     M2C_UNK fn_8034B500(s32);
     void fn_8034B0C0(void *);
     s32 level;
-    u8 *obj;
 
     level = OSDisableInterrupts();
-    if ((obj = (u8 *)fn_8034B500(arg0))[7] != 0) {
-        fn_8034B0C0(obj + 0x40);
-        obj[6] = 0;
+    arg0 = (s32)fn_8034B500(arg0);
+    if (M2C_FIELD(arg0, u8 *, 7) != 0) {
+        fn_8034B0C0((u8 *)arg0 + 0x40);
+        M2C_FIELD(arg0, u8 *, 6) = 0;
     }
-    obj[7] = 0;
+    M2C_FIELD(arg0, u8 *, 7) = 0;
     OSRestoreInterrupts(level);
 }
 #pragma pop
