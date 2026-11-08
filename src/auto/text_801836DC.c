@@ -35110,8 +35110,6 @@ static inline s32 fn_801CD344_GetName(const void *obj, u8 idx, s32 which) {
 }
 
 #pragma dont_inline off
-#pragma opt_aliasing reset
-#pragma scheduling 750
 s32 fn_801CD344(s32 arg0, s32 arg1) {
     void fn_8021C474(s32,s32,s32);
     M2C_UNK fn_8021AD08(char*,s32,const char*,...);
