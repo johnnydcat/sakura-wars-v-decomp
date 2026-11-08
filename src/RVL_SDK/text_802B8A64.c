@@ -7280,16 +7280,6 @@ return 7;
 #pragma global_optimizer reset
 
 #pragma pop
-static inline u8 GetRegCount802CD150(u8 *st) {
- s32 OSDisableInterrupts(void);
- s32 OSRestoreInterrupts(s32);
- s32 r;
- u8 temp;
- r=OSDisableInterrupts();
- temp=st[0x12];
- OSRestoreInterrupts(r);
- return temp;
-}
 #pragma opt_loads off
 s32 fn_802CD150(void) {
  s32 SCCheckStatus(void);
