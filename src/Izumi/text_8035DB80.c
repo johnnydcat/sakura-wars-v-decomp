@@ -1369,7 +1369,7 @@ static inline void SetMode8035E150(u32 mode) {
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma dont_inline off
 #pragma opt_lifetimes off
 void fn_8035E150(void *arg0) {
     extern const s32 lbl_803D8758[];
@@ -1378,16 +1378,16 @@ void fn_8035E150(void *arg0) {
     void fn_80392750(s32);
     void fn_803927B0(s32);
     u32 mode;
-    const s32 *tbl;
+    u8 bits;
 
     fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
-    mode = (M2C_FIELD(arg0, u8 *, 0x4D) >> 3) & 7;
-    if (!(mode & 4)) {
+    bits = M2C_FIELD(arg0, u8 *, 0x4D);
+    mode = (bits >> 3) & 7;
+    if (!((bits >> 3) & 4)) {
         if (mode >= 4) {
             mode = 3;
         }
-        tbl = lbl_803D8768;
-        fn_80392750(tbl[mode]);
+        fn_80392750(lbl_803D8768[mode]);
     } else {
         fn_803927B0(0);
     }
@@ -1546,6 +1546,8 @@ void *fn_8035E538(void *arg0, const f32 *arg1, const f32 *arg2, s32 arg3) {
  return arg0;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void *fn_8035E644(void *arg0, s32 arg1) {
  extern f32 lbl_80575600;
  extern u8 lbl_804389C0[32];
@@ -1561,7 +1563,7 @@ void *fn_8035E644(void *arg0, s32 arg1) {
  u8 pad14[8]; s32 unk1C; s32 unk20; u8 pad24[0x18];
  f32 mtx[0x21]; f32 unkC0[4]; f32 unkD0[4]; f32 unkE0[4]; s32 unkF0;
  } *a=arg0;
- f32 sp8[4]; f32 z;
+ f32 sp8[4]; f32 z; u32 flags; s32 zero;
  fn_8035F2E4(arg0,arg1);
  a->unk10=lbl_804389C0;
  fn_8035EF20(a,lbl_804389C0);
@@ -1574,11 +1576,14 @@ void *fn_8035E644(void *arg0, s32 arg1) {
  fn_803A15E0(a->unkE0,a->mtx);
  fn_803A15EC(sp8,a->mtx);
  z=-sp8[2];
- a->flags|=0x20000000;
+ zero=0;
+ flags=a->flags;
+ a->flags=flags|0x20000000;
  a->unkF0=lbl_80575600*z;
- a->unk1C=0;
+ a->unk1C=zero;
  return a;
 }
+#pragma pop
 
 #pragma pop
 
