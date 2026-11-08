@@ -3012,8 +3012,8 @@ static inline void SendGammaTableAt(const u8 *base, s32 offset) {
     const u8 *table = base + offset;
     s32 i;
 
-    for (i = 1; i < 0x1B; i++) {
-        buf[i] = table[i - 1];
+    for (i = 0; i < 0x1A; i++) {
+        buf[i + 1] = *table++;
     }
     buf[0] = 0x40;
     fn_802BCF60(0xE0, buf, 0x1B);
