@@ -3,6 +3,24 @@
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
+static inline void DrawVertexE1084(s16 x, s16 y, u8 *alpha) {
+u8 a;
+*(volatile s16*)0xCC008000=x;
+*(volatile s16*)0xCC008000=y;
+*(volatile s16*)0xCC008000=0;
+a=*alpha;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=255;
+*(volatile u8*)0xCC008000=a;
+*(volatile s16*)0xCC008000=x;
+*(volatile s16*)0xCC008000=y;
+}
+#pragma pop
+
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline u32 KeepSwapB474(u32 v) {
     return __rlwimi(__rlwimi(__rlwimi(v << 24, v, 8, 8, 15), v, 24, 16, 23), v, 8, 24, 31);
 }
@@ -3505,19 +3523,17 @@ s32 fn_800A8400(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_800A84D0(void *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(void *, void *);
     extern void *lbl_8056FE40;
-    typedef union Flags4U { u32 w; s32 s; } Flags4U;
-    Flags4U *flags = (Flags4U *) ((u8 *) arg0 + 4);
 
-    if (flags->w & 0x80000000) {
+    if (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) {
         return 0;
     }
     if (lbl_8056FE40 == NULL) {
-        flags->w |= 0x40000000;
+        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
-    flags->w |= 0x80000000;
-    flags->w &= ~0x60000000;
+    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
+    M2C_FIELD(arg0, s32 *, 4) &= ~0x60000000;
     M2C_FIELD(arg0, s32 *, 0x14C) = arg2;
     M2C_FIELD(arg0, s32 *, 0x13C) = 3;
     M2C_FIELD(arg0, s32 *, 0x140) = 0;
