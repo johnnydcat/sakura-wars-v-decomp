@@ -42214,6 +42214,18 @@ s32 fn_802869F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x64);
 }
 
+typedef struct {
+    s32 unk0;
+    s32 pos;
+    s32 stride;
+    s32 height;
+} CriPlane869F8;
+typedef struct {
+    CriPlane869F8 y;
+    CriPlane869F8 u;
+    CriPlane869F8 v;
+} CriPlanes869F8;
+
 #pragma opt_propagation off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
