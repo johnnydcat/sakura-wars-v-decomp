@@ -1071,9 +1071,9 @@ typedef struct OSPanicMessages {
  char frame[1];
 } OSPanicMessages;
 extern char lbl_804282F0[];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
+extern u8 lbl_804F7600[4608];
+extern u8 lbl_804F8800[4608];
+extern u8 lbl_804F9A00[3456];
 typedef struct AXBufferStorage { s32 a[1152]; s32 b[1152]; s32 c[864]; } AXBufferStorage;
 extern u8 lbl_804E9878[], lbl_804EC278[];
 extern u8 *lbl_80570690;
@@ -4161,6 +4161,7 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     void fn_80340F00();
     s32 fn_802C2E40(s32, void (*)(void));
     void fn_802C7410(s32);
+    u8 *base;
     u8 *p;
     f64 v;
     u32 off;
@@ -4169,7 +4170,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     f64 *d1;
     f64 *d2;
 
-    p = lbl_804E8200 + arg0 * 0x578;
+    base = lbl_804E8200;
+    p = base + arg0 * 0x578;
     if (arg1 == 0) {
         M2C_FIELD(p, u32 *, 0x570) = 0;
         M2C_FIELD(p, u8 *, 0x574) = 1;
@@ -4180,8 +4182,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
             v = lbl_805754E0;
-            d1 = (f64 *) (lbl_804E8200 + 0x1610);
-            d2 = (f64 *) (lbl_804E8200 + 0x1630);
+            d1 = (f64 *) (base + 0x1610);
+            d2 = (f64 *) (base + 0x1630);
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
@@ -9436,18 +9438,18 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- char *messages = lbl_804282F0;
+ struct { char a[0x18]; char b[0x28]; char c[0x1C]; } *messages = (void *)lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(messages,file,line);
- OSReport(messages+0x18);
+ OSReport(messages->a,file,line);
+ OSReport(messages->b);
  i=0;
  frame=OSGetStackPointer();
  while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
- OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ OSReport(messages->c,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
  frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
@@ -13852,8 +13854,7 @@ unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
-char *path=lbl_80435558;
-ret=fn_80346BC0(path,63,0);
+ret=fn_80346BC0(lbl_80435558,63,0);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
@@ -15484,7 +15485,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     }
     if (now < delay) {
         OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay - now, fn_80359D50);
-    } else if ((fn_80359B40)(chan, output, outputBytes, input, inputBytes, callback)) {
+    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)) {
         OSRestoreInterrupts(enabled);
         return 1;
     }
