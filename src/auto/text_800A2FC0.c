@@ -21050,6 +21050,7 @@ static inline void SetFlag10CDE70(void *p) {
     M2C_FIELD(p, u32 *, 4) |= 0x10000000;
 }
 
+#pragma dont_inline off
 void fn_800CDE70(void *arg0) {
 void fn_800CED80(void*);
 void fn_800CEE94(void*);
@@ -21058,15 +21059,11 @@ void fn_800CF050(void*);
 extern s32 lbl_803ECE9C[3];
 extern const f32 lbl_80572008, lbl_8057200C;
 s32 next;
-void *p;
 switch(M2C_FIELD(arg0,s32*,0x4C)) {
 case 0: fn_800CED80(arg0); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 1:
-p=M2C_FIELD(arg0,void**,0x84);
-if(p==0) break;
-if(*(u32*)((u8*)p+4)&0x80000000) break;
-{
-M2C_FIELD(p,u32*,4)|=0x10000000;
+if(M2C_FIELD(arg0,void**,0x84)!=0 && !(M2C_FIELD(M2C_FIELD(arg0,void**,0x84),u32*,4)&0x80000000)){
+SetFlag10CDE70(M2C_FIELD(arg0,void**,0x84));
 next=M2C_FIELD(arg0,s32*,0x4C)+1;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572008;
 M2C_FIELD(arg0,s32*,0x4C)=next;
@@ -27881,8 +27878,7 @@ if(!(M2C_FIELD(p,u32 *,4)&0x80000000)) {
 fn_8001595C(p);
 data=(Triple *)&lbl_803C9750;
 M2C_FIELD(arg0,s32 *,0x40)=1;
-M2C_FIELD(arg0,u64 *,0x34)=M2C_FIELD(data,u64 *,0);
-M2C_FIELD(arg0,s32 *,0x3C)=data->unk8;
+M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)data;
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 }
