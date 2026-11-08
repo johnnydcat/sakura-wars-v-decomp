@@ -3,9 +3,11 @@
 extern void *fn_803ACD98(void **, char *, s32, s32);
 extern void *fn_803ACF1C(void **, void *, char *, s32);
 static inline void Append_801D98C0(void **self, void **value, char *str, s32 n) {
+    void *result;
     if (!str || n <= 0) return;
-    if (!*value) *value = fn_803ACD98(self,str,n,0);
-    else *value = fn_803ACF1C(self,*value,str,n);
+    if (*value) result = fn_803ACF1C(self,*value,str,n);
+    else result = fn_803ACD98(self,str,n,0);
+    *value = result;
 }
 
 #pragma cplusplus on
@@ -436,7 +438,8 @@ void fn_801D77B4(s32 arg0, s32 arg1) {
     fn_801D77C4(arg1, arg0);
 }
 
-#pragma global_optimizer off
+#pragma push
+#pragma opt_lifetimes off
 void fn_801D77C4(s32 arg0,s32 arg1){
 s32 fn_800B7C78(s32,f32);
 s32 fn_800B0B68(s32,s32,f32);
@@ -444,7 +447,6 @@ void fn_800B7CC8(s32,s32,s32,s32,s32,f32,f32,f32);
 extern f32 lbl_80573BE0,lbl_80573C08,lbl_80573C0C;
 f32 t;
 s32 value,i;
-s32 *values;
 f32 blend;
 if(M2C_FIELD(arg0,u32*,4)&0x4000){
 t=M2C_FIELD(arg0,f32*,0x3C)/M2C_FIELD(arg0,f32*,0x38);
@@ -454,8 +456,7 @@ M2C_FIELD(arg0,s32*,0x40)=i;
 if(M2C_FIELD(arg0,s32**,0x58)[i]) M2C_FIELD(arg0,f32*,0x44)=M2C_FIELD(arg0,f32*,0x5C);
 }
 blend=M2C_FIELD(arg0,f32*,0x44);
-values=M2C_FIELD(arg0,s32**,0x4C);
-value=values[i];
+value=*(i + M2C_FIELD(arg0,s32**,0x4C));
 if(blend>lbl_80573BE0)
 value=fn_800B0B68(value,M2C_FIELD(arg0,s32**,0x50)[i],blend/M2C_FIELD(arg0,f32*,0x5C));
 fn_800B7CC8(M2C_FIELD(arg0,s32*,0x34),value,value,1,0,lbl_80573BE0,t,lbl_80573C08);
@@ -463,7 +464,7 @@ i=M2C_FIELD(arg0,s32*,0x54);
 fn_800B7CC8(M2C_FIELD(arg0,s32*,0x34),i,i,1,0,t,lbl_80573C0C,lbl_80573C08);
 }
 }
-#pragma global_optimizer reset
+#pragma pop
 void *fn_801D78C8(void *arg0, M2C_UNK arg1) {
     M2C_UNK fn_80093C3C(void *, M2C_UNK, s32);
     M2C_UNK fn_80215630(void *, void *, void *, s32, s32);
@@ -894,6 +895,8 @@ void fn_801D97B0(void *arg) {
 }
 
 #pragma global_optimizer reset
+#pragma push
+#pragma opt_dead_code off
 void fn_801D98C0(void **arg0, char *arg1) {
 void *fn_803ACD98(void **, char *, s32, s32);
 void *fn_803ACF1C(void **, void *, char *, s32);
@@ -973,6 +976,7 @@ value=result;
 }
 }
 }
+#pragma pop
 void fn_801D9B7C(void) {
 
 }
