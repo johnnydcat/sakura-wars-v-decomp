@@ -50,7 +50,6 @@ typedef struct CriCoeffConstants { f32 angle, pad4; f64 root; f32 one, scale, tw
 extern const CriCoeffConstants lbl_803CC5F8;
 typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
-#pragma pool_data on
 #pragma force_active on
 u8 lbl_80471E28[0x28];
 static u8 table802580C8B[0x50];
@@ -14462,8 +14461,8 @@ void fn_80245DA8(void) {
 #pragma opt_common_subs on
 s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
-s32 result; s32 old;
 HookState *state=&lbl_80460E38;
+s32 result; s32 old;
 if(state->unk3F8) result=((s32 (*)(s32 *))state->unk3F8)(arg0);
 else {
 if(state->callbacks[0].fn) {
@@ -25028,7 +25027,9 @@ s32 fn_8025B0B8(void) {
 #pragma push
 #pragma push
 #pragma push
+#pragma push
 void fn_8025B0C0(s32 arg0) {
+    typedef struct { s16 first; } Work8025Head;
     void fn_8025B1C4(void);
     void fn_8025B6D8(void);
     void fn_8025BA74(void);
@@ -25048,7 +25049,6 @@ void fn_8025B0C0(s32 arg0) {
     extern u8 lbl_80472390[];
     u8 *base = lbl_80472390;
     s32 *p;
-    s32 off;
 
     fn_8025B1C4();
     fn_8025B6D8();
@@ -25056,8 +25056,7 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    off = 0;
-    fn_8025C3FC(base + off);
+    fn_8025C3FC(&((Work8025Head *)base)->first);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
