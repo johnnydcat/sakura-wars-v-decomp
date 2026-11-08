@@ -3698,6 +3698,9 @@ M2C_FIELD(M2C_FIELD(node,void**,8),s32*,0)=obj;
 return 1;
 }
 #pragma pop
+#pragma push
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
 s32 fn_8036217C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -3709,15 +3712,13 @@ extern s32 lbl_805709A0;
 s32 ctx = lbl_805709A0;
 s32 obj;
 s32 node;
-u8 flags;
+s32 flags;
 if (!arg0) return 0;
-if(arg1<=2) return 0;
-if(arg2<=2) return 0;
+if (arg1 <= 2) return 0;
+if (arg2 <= 2) return 0;
 obj = fn_80372F34(0x64);
 if (!obj) return 0;
-flags=2;
-if(arg3 == 0) flags=0;
-fn_8039289C(obj,4,flags);
+fn_8039289C(obj,4,(flags=0,arg3 && (flags=2),flags));
 fn_80393174(obj,arg0,arg1,arg2);
 fn_80392908(obj);
 M2C_FIELD(ctx,s32*,0x124)=1;
@@ -3735,6 +3736,7 @@ M2C_FIELD(M2C_FIELD(node,void**,8),s32*,0)=obj;
 M2C_FIELD(M2C_FIELD(node,void**,8),u32*,8)|=0x800;
 return 1;
 }
+#pragma pop
 #pragma global_optimizer reset
 #pragma use_lmw_stmw on
 s32 fn_803622B0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
@@ -4151,8 +4153,8 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
  count=arg0->unk1B0;
- arg0->unk1B0=count+1;
  mask=0xFFFF;
+ arg0->unk1B0=count+1;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  child=M2C_FIELD(p,void**,8);
  bits=M2C_FIELD(arg0->unk120,u32*,0x10);
