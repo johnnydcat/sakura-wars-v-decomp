@@ -10,6 +10,14 @@ static inline void PrintCompEntry8006EB54(s32 *a, s32 *b, char *base, void *p, f
         M2C_FIELD(p, s32 *, 0x94), M2C_FIELD(p, s32 *, 0x98),
         b[M2C_FIELD(p, s32 *, 0xA4)], M2C_FIELD(p, s32 *, 0xAC));
 }
+static inline u32 SwapU32Rot_800299FC(const u32 *p) {
+    u32 v = *p;
+    u32 r = v << 24;
+    r = __rlwimi(r, v, 8, 8, 15);
+    r = __rlwimi(r, v, 24, 16, 23);
+    r = __rlwimi(r, v, 8, 24, 31);
+    return r;
+}
 #pragma pop
 s32 fn_8038155C();
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
