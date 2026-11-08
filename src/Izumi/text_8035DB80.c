@@ -3717,8 +3717,6 @@ M2C_FIELD(M2C_FIELD(node,void**,8),u32*,8)|=0x800;
 return 1;
 }
 #pragma global_optimizer reset
-void fn_8039289C(s32,s32,s32);
-static inline void fn_803622B0_setmode(s32 obj, s32 on) { fn_8039289C(obj, 3, on ? 2 : 0); }
 #pragma use_lmw_stmw on
 s32 fn_803622B0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
