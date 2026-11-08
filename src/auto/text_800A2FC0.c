@@ -18486,7 +18486,6 @@ s32 fn_800C78C0(void *arg0, s32 arg1) {
 }
 
 void fn_800C7938(void *arg0, s32 arg1) {
-    M2C_UNK fn_800C6094(void *);
     s32 fn_800C7E30();
     void *temp_r3;
 
