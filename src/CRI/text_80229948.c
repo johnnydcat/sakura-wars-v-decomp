@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+void __dcbi(void *, unsigned int);
+void __dcbz_l(void *, unsigned int);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -11218,12 +11220,11 @@ return;
 count = M2C_FIELD(arg0,s32 *,0x14);
 pos = M2C_FIELD(arg0,s32 *,0x1C);
 M2C_FIELD(arg0,s32 *,0x10)=arg1;
-t = arg1 + count - 1;
-M2C_FIELD(arg0,s32 *,0x18)= t / arg1;
-t = pos * old;
-M2C_FIELD(arg0,s32 *,0x1C)= t / arg1;
-t = M2C_FIELD(arg0,s32 *,0x24) * arg1;
-M2C_FIELD(arg0,s32 *,0x20)= t;
+count = (arg1 + count - 1) / arg1;
+M2C_FIELD(arg0,s32 *,0x18)= count;
+pos = pos * old;
+M2C_FIELD(arg0,s32 *,0x1C)= pos / arg1;
+M2C_FIELD(arg0,s32 *,0x20)= M2C_FIELD(arg0,s32 *,0x24) * arg1;
 }
 #pragma global_optimizer reset
 s32 fn_8023FB1C(void *arg0) {
@@ -41884,11 +41885,11 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 void fn_8028678C(s32 arg0) {
 extern volatile s32 lbl_8048A028[];
 extern const s8 lbl_803D2208[];
-volatile s32 *s=lbl_8048A028;
+s32 *s=(s32 *)lbl_8048A028;
 s32 sp8;
 if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
-s[0]++;
-if(s[0]<=1 || s[1]!=arg0){
+((volatile s32 *)s)[0]++;
+if(((volatile s32 *)s)[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
 if(arg0==-1){ *(u64 *)(s+2)=1; }
 else { *(u64 *)(s+2)=(u64)(*(u32 *)0x800000F8>>2); }
