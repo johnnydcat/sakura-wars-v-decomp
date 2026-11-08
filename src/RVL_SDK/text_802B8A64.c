@@ -8839,6 +8839,7 @@ void fn_802D0650(s32 arg0) {
  extern u8 lbl_80419158[];
  extern u8 lbl_805703C5,lbl_805703C6;
  struct Rec { u8 unk0; u8 data[12]; };
+ struct Tbl { u8 pad[0x1A4]; struct Rec rec[1]; };
  u8 *base=lbl_80419158;
  u8 msg[0x100];
  s32 n;
@@ -8854,7 +8855,7 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- memcpy(msg+1,((struct Rec *)(base+0x1A4))[(u8)lbl_805703C5].data,bytes);
+ memcpy(msg+1,&((struct Tbl *)base)->rec[(u8)lbl_805703C5].data[0],bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
@@ -11823,9 +11824,9 @@ void fn_802D6FF0(void) {
     s32 OSDisableInterrupts(void);
     s32 OSRestoreInterrupts(s32);
     ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
-    lbl_804AC628[0]++;
-    *(u8 *)((s32)lbl_804AC628 + 0x28802) = 0;
-    lbl_804AC628[0]--;
+    (*(volatile u8 *)lbl_804AC628)++;
+    M2C_FIELD(lbl_804AC628, volatile u8 *, 0x28802) = 0;
+    lbl_804AC628[0] = *(volatile u8 *)lbl_804AC628 - 1;
     OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
     while (lbl_804AC628[0] != 0) {
         lbl_804AC628[0]--;
