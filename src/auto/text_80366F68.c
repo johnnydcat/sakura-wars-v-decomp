@@ -9388,8 +9388,10 @@ extern "C" f32 fn_80377790(void *a,void *b,f32 *arg2) {
  f32 delta[4],dir[4];
  f32 len,dot,result;
  f32 x,y,z;
- len=DeltaLenSq2(a,b,delta);
+ y=arg0[1]-arg1[1]; x=arg0[0]-arg1[0]; z=arg0[2]-arg1[2];
+ delta[1]=y; delta[0]=x; delta[2]=z;
  delta[3]=lbl_805757B4;
+ len=delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
  fn_803A1100(dir,arg1+4);
  dot=fn_803A10FC(delta,dir);
  result=len-(f32)(dot*dot);
