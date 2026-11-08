@@ -15525,7 +15525,6 @@ extern "C" void *fn_800C1A40(void *, void *);
 extern "C" void *fn_800C29F0(void *, void *);
 extern "C" s32 fn_800C4AEC(void *);
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 extern "C" void *fn_800C16A4(void *arg0, s32 arg1) {
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
