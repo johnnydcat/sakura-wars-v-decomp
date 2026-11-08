@@ -1244,16 +1244,8 @@ M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-NotifyList *list;
-NotifyNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-list=GetRangeList();
-node=(NotifyNode*)list->next;
-while(node!=(NotifyNode*)&GetRangeList()->next) {
-NotifyNode *cur=node;
-node=node->next;
-cur->notify(begin,end);
-}
+NotifyRangeNodes(begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -3535,7 +3527,7 @@ s32 fn_802A0080(s32 arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_propagation off
 #pragma cplusplus on
 extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  s32 fn_802A7B20(void);
