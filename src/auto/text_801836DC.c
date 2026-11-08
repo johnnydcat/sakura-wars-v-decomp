@@ -3159,6 +3159,7 @@ void fn_8018727C(void *arg0) {
     }
 }
 
+#pragma opt_lifetimes off
 void fn_801872F0(void *arg0) {
     extern s32 lbl_805709A0;
     extern void *lbl_8056FFBC;
@@ -3175,7 +3176,6 @@ void fn_801872F0(void *arg0) {
     u8 *var_r4;
     u8 *var_r4_2;
     f32 var_f1;
-    s32 h;
 
     if (M2C_FIELD(arg0, s32 *, 0xC4) != 0) {
         temp_r29 = (void *) lbl_805709A0;
@@ -3194,21 +3194,20 @@ void fn_801872F0(void *arg0) {
         } else {
             var_r4_2 = NULL;
         }
-        h = M2C_FIELD(arg0, s32 *, 0xC4);
-        fn_8039E270((void *) (h + 0x10), (s32) var_r4_2);
+        fn_8039E270((void *) (M2C_FIELD(arg0, s32 *, 0xC4) + 0x10), (s32) var_r4_2);
         temp_r4 = lbl_8056FFC8;
         if ((M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000) {
             var_f1 = lbl_8057330C;
         } else {
             var_f1 = M2C_FIELD(temp_r4, f32 *, 0x50);
         }
-        h = M2C_FIELD(arg0, s32 *, 0xC4);
-        fn_8001A7F8((void *) h, var_f1);
+        fn_8001A7F8((void *) M2C_FIELD(arg0, s32 *, 0xC4), var_f1);
         temp_r29_2 = (void *) lbl_805709A0;
         fn_80362BB0(temp_r29_2);
         M2C_FIELD(M2C_FIELD(temp_r29_2, void **, 0x120), u16 *, 0x42) = temp_r31 & 0xFFFF;
     }
 }
+#pragma opt_lifetimes reset
 
 #pragma pop
 
@@ -9579,12 +9578,12 @@ s32 fn_8019773C(void *arg0) {
 #pragma opt_common_subs off
 void fn_801977C8(void) {
     extern void *lbl_8056FFBC;
-    u32 n;
-    void **list;
+    register u32 n;
     u32 i;
+    void **list;
 
-    list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
     n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
+    list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
     for (i = 0; i < n; i++) {
         M2C_FIELD(list[i], u32 *, 0xA4) &= ~0x01000000;
     }
@@ -30774,12 +30773,12 @@ void fn_801C220C(void *arg0) {
     }
 }
 
-#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 void fn_801C2254(void *arg0) {
     extern void *lbl_8056FFBC;
     void *obj;
-    void **base;
     u32 n;
+    void **base;
     s32 i;
     u32 j;
 
@@ -30808,7 +30807,7 @@ void fn_801C2254(void *arg0) {
         }
     }
 }
-#pragma use_lmw_stmw reset
+#pragma opt_lifetimes reset
 
 #pragma dont_inline on
 void fn_801C2348(void *arg0) {
