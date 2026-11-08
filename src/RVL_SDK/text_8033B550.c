@@ -4170,7 +4170,7 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     f64 *d1;
     f64 *d2;
 
-    p = lbl_804E8200 + arg0 * 0x578;
+    p = &lbl_804E8200[arg0 * 0x578];
     if (arg1 == 0) {
         M2C_FIELD(p, u32 *, 0x570) = 0;
         M2C_FIELD(p, u8 *, 0x574) = 1;
@@ -4181,8 +4181,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
             v = lbl_805754E0;
-            d1 = (f64 *) (lbl_804E8200 + 0x1610);
-            d2 = (f64 *) (lbl_804E8200 + 0x1630);
+            d1 = (f64 *) &lbl_804E8200[0x1610];
+            d2 = (f64 *) &lbl_804E8200[0x1630];
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
@@ -8174,8 +8174,7 @@ messages=OSMessages_804279A0;
 size=__OSEVEnd-vector;
 if(*(u32 *)0x80000060==0) {
 DBPrintf(messages+0x40C);
-intSize=__OSDBINTEND-__OSDBINTSTART;
-memcpy((void *)0x80000060,__OSDBINTSTART,intSize);
+memcpy((void *)0x80000060,__OSDBINTSTART,intSize=__OSDBINTEND-__OSDBINTSTART);
 DCFlushRangeNoSync((void *)0x80000060,intSize);
 __sync();
 ICInvalidateRange((void *)0x80000060,intSize);
@@ -9060,7 +9059,8 @@ void DMAErrorHandler(u16 error, void *context, ...) {
 
 typedef struct { char text[0x230]; } CacheMsgPool;
 
-#pragma dont_inline on
+#pragma push
+#pragma optimization_level 3
 void __OSCacheInit(void) {
     extern char lbl_80427ED8[];
     void DBPrintf(const char *, ...);
@@ -9098,7 +9098,7 @@ void __OSCacheInit(void) {
         if (!(PPCMfl2cr() & 1)) {
             PPCMtl2cr(PPCMfl2cr() & 0xFFDFFFFF);
         } else {
-            DBPrintf(&msg[0]);
+            DBPrintf(msg + 0);
             while (PPCMfl2cr() & 1) {
             }
         }
@@ -9109,7 +9109,7 @@ void __OSCacheInit(void) {
     OSSetErrorHandler(1, DMAErrorHandler);
     DBPrintf(msg + 0x204);
 }
-#pragma dont_inline reset
+#pragma pop
 asm f64 __OSLoadFPUContext(void *unused, void *context, f64 value) {
     nofralloc
     lhz r5, 0x1a2(r4)
@@ -9385,7 +9385,7 @@ asm void fn_8034C6E0(void *arg0, void *arg1, void *arg2) {
 void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
- u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; const u8 *arg0=input; void *old; const char *messages=lbl_80428110;
+ u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; void *old; char *messages=lbl_80428110;
  OSReport(messages,arg0);
  for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
  OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
@@ -9437,18 +9437,18 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK OSDisableInterrupts(void);
  void PPCHalt(void);
  va_list ap;
- struct { char a[0x18]; char b[0x28]; char c[0x1C]; } *messages = (void *)lbl_804282F0;
+ char *messages = lbl_804282F0;
  u32 i;
  void *frame;
  OSDisableInterrupts();
  __builtin_va_info(&ap);
  vprintf(fmt,ap);
- OSReport(&messages->a[0],file,line);
- OSReport(messages->b);
+ OSReport(messages,file,line);
+ OSReport(messages+0x18);
  i=0;
  frame=OSGetStackPointer();
  while(frame!=NULL && frame!=(void*)0xFFFFFFFF && i++<16) {
- OSReport(messages->c,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
+ OSReport(messages+0x40,frame, M2C_FIELD(frame,void**,0),M2C_FIELD(frame,u32*,4));
  frame=M2C_FIELD(frame,void**,0);
  }
  PPCHalt();
@@ -10634,13 +10634,15 @@ s32 fn_803503F0(void *arg0) {
 #pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 glyph; s32 rem, sheet, row; M2C_UNK result;
+void *font; s32 glyph; s32 sheet, rem, row, col; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
-sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
-*arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
-rem = glyph - sheet*M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C);
+col = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
+*arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*col;
+rem = col*M2C_FIELD(font,u16*,0x1A);
+rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
 row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
-*arg2 = (rem-row*M2C_FIELD(font,u16*,0x1A))*M2C_FIELD(font,u16*,0x10);
+col=rem-row*M2C_FIELD(font,u16*,0x1A);
+*arg2=col*M2C_FIELD(font,u16*,0x10);
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
 if(arg4) *arg4 = *((u8*)font+M2C_FIELD(font,u16*,0x22)+glyph);
 return result;
@@ -12556,6 +12558,9 @@ s32 fn_803540A0(void *arg0) {
     OSRestoreInterrupts(enabled);
     return orig;
 }
+#pragma push
+#pragma dont_inline on
+#pragma opt_propagation off
 s32 fn_80354340(s32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -12565,7 +12570,7 @@ s32 fn_80354340(s32 arg0) {
     s32 enabled, previous, effective;
     s32 state;
     void *thread=(void*)arg0;
-    void *next, *prev, *queue, *owner, *mutex, *head, *tail;
+    void *next, *prev, *queue, *owner, *mutex, *head, *tail, *empty;
     enabled=OSDisableInterrupts();
     previous=M2C_FIELD(thread,s32*,0x2CC);
     M2C_FIELD(thread,s32*,0x2CC)=previous+1;
@@ -12590,9 +12595,10 @@ s32 fn_80354340(s32 arg0) {
             tail=M2C_FIELD(queue,void**,4);
             if(!tail) M2C_FIELD(queue,void**,0)=thread;
             else M2C_FIELD(tail,void**,0x2E0)=thread;
+            empty=0;
             M2C_FIELD(thread,void**,0x2E4)=tail;
             queue=M2C_FIELD(thread,void**,0x2DC);
-            M2C_FIELD(thread,void**,0x2E0)=0;
+            M2C_FIELD(thread,void**,0x2E0)=empty;
             M2C_FIELD(queue,void**,4)=thread;
             owner=M2C_FIELD(thread,void**,0x2F0);
             if(owner) {
@@ -12615,6 +12621,7 @@ s32 fn_80354340(s32 arg0) {
     OSRestoreInterrupts(enabled);
     return previous;
 }
+#pragma pop
 
 #pragma global_optimizer reset
 M2C_UNK OSSleepThread(void *queue) {
@@ -14453,12 +14460,11 @@ void fn_80357DC0(u32 arg0) {
  u16 offset;
  u32 size;
  u16 *ids;
- u16 end;
  u16 *item;
+ u16 end;
  u16 *first;
  u16 *last;
  u16 *p;
- u16 v;
  u32 i;
  if(arg0<lbl_80570814 && ItemIDOffsetTblOffset_80570818!=0) {
  ids=(u16*)(base+ItemIDOffsetTblOffset_80570818);
@@ -14467,18 +14473,18 @@ void fn_80357DC0(u32 arg0) {
  item=(u16*)(base+offset);
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
+ p=item;
  size=item[1]-item[0]+2;
  end=*last;
- memmove(item,&item[1],item[0]-(offset+2));
+ memmove(item,p+1,item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p-=2; else *p-=size;
  }
  memmove(base+item[0],item[0]+(base+size),end-(item[0]+size));
  memset(base+(end-size),0,size);
  for(i=0;i<lbl_80570814;i++) {
- v=ids[-i];
- if(v>=offset) {
- if(v>offset) ids[-i]=v-2; else ids[-i]=0;
+ if(ids[-i]>=offset) {
+ if(ids[-i]>offset) ids[-i]-=2; else ids[-i]=0;
  }
  }
  ItemRestSize_8057080C+=size;
@@ -15487,7 +15493,8 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     }
     if (now < delay) {
         OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay - now, fn_80359D50);
-    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)) {
+    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)
+               ) {
         OSRestoreInterrupts(enabled);
         return 1;
     }
