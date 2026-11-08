@@ -8035,8 +8035,8 @@ void fn_802371E8(void) {
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
     s32 j;
-    s16 x;
     s32 hi;
+    s16 x;
     s32 sample;
     u8 *p;
     s16 *out;
@@ -8045,7 +8045,6 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
     s32 hist1;
     s32 hist2;
     s32 i;
-    s32 scale;
 
     p = (u8 *)arg0;
     out = (s16 *)arg2;
@@ -8059,9 +8058,8 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
             return i;
         }
         hi = statep[0];
-        scale = ((sample ^ hi) & 0x1FFF) + 1;
+        x = ((sample ^ hi) & 0x1FFF) + 1;
         statep[0] = (arg_sp8 + hi * arg7) & 0x7FFF;
-        x = scale;
         p += 2;
         for (j = 0; j < 16; j++) {
             sample = *(s8 *)p++;
@@ -10883,8 +10881,8 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  size=M2C_FIELD(arg0,s32*,0x24)*M2C_FIELD(arg0,s32*,0x10);
  DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
  total=M2C_FIELD(arg0,s32*,0x1C)+M2C_FIELD(arg0,s32*,0x24);
- limit=M2C_FIELD(arg0,s32*,0x14);
  bytes=total*M2C_FIELD(arg0,s32*,0x10);
+ limit=M2C_FIELD(arg0,s32*,0x14);
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
  if(limit<bytes) {
@@ -15791,15 +15789,15 @@ extern void fn_80249158(); extern void fn_80249188(); extern void fn_80249230();
 s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
 s32 fn_80353450(); s32 fn_803547B0(); M2C_UNK fn_803546C0(s32,s32);
 s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
-register s32 *thread; s32 *p; CriThreads4935C *storage; register u8 *stack; s32 enabled; s32 priority;
-p=(s32 *)lbl_80462198; storage=(CriThreads4935C *)p; thread=storage->config;
-stack=storage->stack0;
+s32 *p; volatile CriThreads4935C *storage; volatile s32 *thread; u8 *stack; s32 enabled; s32 priority;
+p=(s32 *)lbl_80462198; storage=(volatile CriThreads4935C *)p; thread=storage->config;
+stack=(u8 *)storage->stack0;
 fn_80353A10(p+0x1E,fn_80249158,0,stack+0x1000,0x1000,thread[1],1);
-stack=storage->stack1;
+stack=(u8 *)storage->stack1;
 fn_80353A10(p+0x67E,fn_80249188,0,stack+0x2000,0x2000,thread[3],1);
-stack=storage->stack2;
+stack=(u8 *)storage->stack2;
 fn_80353A10(p+0xF44,fn_80249230,0,stack+0x2000,0x2000,thread[4],1);
-stack=storage->stack3;
+stack=(u8 *)storage->stack3;
 fn_80353A10(p+0xE6,fn_80249288,0,stack+0x2000,0x2000,thread[6],1);
 lbl_8046A1C0[0]=fn_80353450();
 if(thread[5]!=0x10) {
@@ -15832,6 +15830,7 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
+#pragma opt_strength_reduction off
 #pragma cplusplus on
 extern "C" void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
@@ -15884,6 +15883,7 @@ extern "C" void fn_802494A4(s32 arg0) {
     base[1]++;
 }
 #pragma cplusplus off
+#pragma opt_strength_reduction reset
 s32 fn_802495F0(void) {
     extern s32 lbl_8046219C[];
     return lbl_8046219C[0] != 0;
@@ -35265,31 +35265,27 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 #pragma opt_lifetimes off
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
-typedef struct { s32 hdr; Blk20 b; } SrcT;
-typedef struct { s32 state; Blk20 b; s32 t; s32 n; } DstT;
 void fn_8027F824(s32 *, s32 *, s32 *);
-DstT *dst;
-s32 *base;
-SrcT *src;
+u8 *src = arg0 + 0xE58;
+u8 *base = arg0 + 0xDD4;
+u8 *dst = arg0 + 0xEB0;
 Blk20 tmp;
 s32 t, n;
 s32 flag;
-src = (SrcT *)(arg0 + 0xE58);
-base = (s32 *)(arg0 + 0xDD4);
-dst = (DstT *)(arg0 + 0xEB0);
-if (dst->state != 0) return;
+if (M2C_FIELD(dst, s32 *, 0) == 0) {
 flag = 0;
-tmp = src->b;
+tmp = *(Blk20 *)(src + 4);
 switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
 case 2: flag = 1; break;
 case 3: flag = 1; break;
 }
 if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
 fn_8027F824(tmp.v, &t, &n);
-dst->b = tmp;
-dst->t = t - base[9];
-dst->n = n;
-dst->state = 1;
+*(Blk20 *)(dst + 4) = tmp;
+M2C_FIELD(dst, s32 *, 0x24) = t - M2C_FIELD(base, s32 *, 0x24);
+M2C_FIELD(dst, s32 *, 0x28) = n;
+M2C_FIELD(dst, s32 *, 0) = 1;
+}
 }
 #pragma pop
 
@@ -43956,8 +43952,7 @@ if(result!=-1) break;
 offset=((cur-arg0)&~0x7FF)+0x800;
 cur=arg0+offset;
 if(cur>=arg0+size) break;
-if(size-offset!=0) continue;
-break;
+if(size-offset==0) break;
 } else {
 if(count==0 && M2C_FIELD(entry,u32*,0)!=size) size=M2C_FIELD(entry,u32*,0);
 cur+=result;
