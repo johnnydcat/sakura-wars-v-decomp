@@ -6332,17 +6332,18 @@ void fn_802C9BA0(s32 chan, void **status, u8 format, void *data, s32 len) {
 
 #pragma global_optimizer off
 void fn_802CA070(s32 arg0, void **arg1, u8 arg2, void *arg3, s32 len) {
+u16 low, high;
 u8 *data=arg3;
 M2C_FIELD(*arg1,u8*,64)=data[0];
 M2C_FIELD(*arg1,u16*,54)=(u16)(data[1]<<2) | (data[6] >> 6);
-M2C_FIELD(*arg1,u16*,56)=((data[2]*4)&0xFFFC) | ((u16)(data[6] >> 4)&3);
-M2C_FIELD(*arg1,u16*,58)=((data[3]*4)&0xFFFC) | ((u16)(data[6] >> 2)&3);
+{low=data[6];high=data[2];low>>=4;high<<=2;M2C_FIELD(*arg1,u16*,56)=(high&0xFFFC)|(low&3);}
+{low=data[6];high=data[3];low>>=2;high<<=2;M2C_FIELD(*arg1,u16*,58)=(high&0xFFFC)|(low&3);}
 M2C_FIELD(*arg1,u16*,60)=((data[4]*4)&0xFFFC) | ((data[6] >> 0)&3);
 M2C_FIELD(*arg1,u16*,62)=(u16)(data[5]<<2) | (data[7] >> 6);
 M2C_FIELD(*arg1,u8*,52)=data[8];
 M2C_FIELD(*arg1,u16*,42)=(u16)(data[9]<<2) | (data[14] >> 6);
-M2C_FIELD(*arg1,u16*,44)=((data[10]*4)&0xFFFC) | ((u16)(data[14] >> 4)&3);
-M2C_FIELD(*arg1,u16*,46)=((data[11]*4)&0xFFFC) | ((u16)(data[14] >> 2)&3);
+{low=data[14];high=data[10];low>>=4;high<<=2;M2C_FIELD(*arg1,u16*,44)=(high&0xFFFC)|(low&3);}
+{low=data[14];high=data[11];low>>=2;high<<=2;M2C_FIELD(*arg1,u16*,46)=(high&0xFFFC)|(low&3);}
 M2C_FIELD(*arg1,u16*,48)=((data[12]*4)&0xFFFC) | ((data[14] >> 0)&3);
 M2C_FIELD(*arg1,u16*,50)=(u16)(data[13]<<2) | (data[15] >> 6);
 M2C_FIELD(*arg1,u16*,0x42)=((u16)(data[7]<<4)&0xF3F0)|((u16)(data[15]>>2)&15);
