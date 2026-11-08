@@ -87,7 +87,7 @@ struct VObj {
 };
 extern "C" M2C_UNK fn_80299A20(void *);
 extern "C" M2C_UNK fn_8029CEC0(void *, void *);
-extern "C" M2C_UNK fn_802B1960(s32, s32);
+extern "C" void fn_802B1960(s32, s32);
 extern "C" M2C_UNK fn_803519D0(s32);
 extern "C" M2C_UNK fn_80351AB0(s32);
 extern "C" s32 fn_80299C00(void *);
@@ -2122,12 +2122,12 @@ void fn_802AF530(u8 *arg0, u8 *arg1) {
     outer = OSDisableInterrupts();
     level1 = OSDisableInterrupts();
     node = arg1 + 0xFC;
-    fn_802B1960((s32) arg0 + 4, (s32) node);
+    ((void (*)(s32, s32))fn_802B1960)((s32) arg0 + 4, (s32) node);
     it1 = arg0 + 0x14;
     fn_802B1930(arg0 + 0x10, &it1, node);
     OSRestoreInterrupts(level1);
     level2 = OSDisableInterrupts();
-    fn_802B1960((s32) arg0 + 0x10, (s32) node);
+    ((void (*)(s32, s32))fn_802B1960)((s32) arg0 + 0x10, (s32) node);
     p = (Link *) (arg0 + 8);
     while (p != ((Link *) (arg0 + 8))->next) {
         Link *prev = p->prev;
