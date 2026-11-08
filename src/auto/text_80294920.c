@@ -147,6 +147,7 @@ static inline f32 SoundRampValue(SoundRamp *r) {
     if (r->elapsed >= r->duration) return r->end;
     return r->start + ((f32)r->elapsed * (r->end-r->start))/(f32)r->duration;
 }
+static inline f32 Add3_80299650(f32 base, f32 x, f32 y) { return base + x + y; }
 static inline void SoundRampSet(SoundRamp *r, f32 target, s32 duration) {
     r->start = SoundRampValue(r);
     r->end = target;
@@ -1584,9 +1585,9 @@ void *fn_80297890(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
  u8 *voice, *link;
  u8 *self;
  u8 *node;
+ InterruptLock outer, inner, level, level2;
  u8 *list2, *list1, *list0;
  void (*callback)(void *, s32, s32);
- InterruptLock outer, inner, level, level2;
  outer.enabled=OSDisableInterrupts();
  inner.enabled=OSDisableInterrupts();
  if(((VoicePool *)arg0)->pending.count) {
@@ -2447,8 +2448,9 @@ if(mode==0) {mode=M2C_FIELD(parent,s32*,0x3C); amount=M2C_FIELD(parent,f32*,0x40
 gain=lbl_80575020; gain*=M2C_FIELD(arg0,f32*,0xCC); gain*=M2C_FIELD(parent,f32*,0x38);
 kind=M2C_FIELD(arg0,s32*,0xC8);
 walk=(u8*)arg0; p=a; for(i=0;i<4;i++){*p=lbl_80575020; *p*=fn_802A6F70(M2C_FIELD(arg0,void**,0x10),i); *p*=M2C_FIELD(walk,f32*,0xE0); walk+=4; p++;}
-for(i=0;i<3;i++) b[i]=lbl_80575024+M2C_FIELD(arg0,f32*,0xD4+i*4)+M2C_FIELD(M2C_FIELD(arg0,void**,0x10),f32*,0x58+i*4);
-extra=lbl_80575024; extra+=M2C_FIELD(arg0,f32*,0xD0); extra+=M2C_FIELD(M2C_FIELD(arg0,void**,0x10),f32*,0x54);
+parent=M2C_FIELD(arg0,void**,0x10);
+extra=lbl_80575024; extra+=M2C_FIELD(arg0,f32*,0xD0); extra+=M2C_FIELD(parent,f32*,0x54);
+for(i=0;i<3;i++) b[i]=lbl_80575024+M2C_FIELD(arg0,f32*,0xD4+i*4)+M2C_FIELD(parent,f32*,0x58+i*4);
 b[0]+=M2C_FIELD(arg0,f32*,0x40);
 out=arg0->state();
 M2C_FIELD(out,f32*,4)=volume;
