@@ -4365,6 +4365,8 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
 #pragma push
 #pragma optimization_level 3
 void fn_80340C20(s32 arg0, s32 arg1) {
+    struct Chan { u8 b[0x578]; };
+    struct G { struct Chan ch[4]; u8 pad[0x1610 - 0x15E0]; f64 a[4]; f64 c[4]; };
     extern u8 lbl_804E8200[];
     extern f64 lbl_805754E0;
     extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
@@ -4380,7 +4382,7 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     f64 *d1;
     f64 *d2;
 
-    p = &lbl_804E8200[arg0 * 0x578];
+    p = ((struct G *)lbl_804E8200)->ch[arg0].b;
     if (arg1 == 0) {
         M2C_FIELD(p, u32 *, 0x570) = 0;
         M2C_FIELD(p, u8 *, 0x574) = 1;
@@ -4391,8 +4393,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
             v = lbl_805754E0;
-            d1 = (f64 *) &lbl_804E8200[0x1610];
-            d2 = (f64 *) &lbl_804E8200[0x1630];
+            d1 = ((struct G *)lbl_804E8200)->a;
+            d2 = ((struct G *)lbl_804E8200)->c;
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
@@ -10024,16 +10026,16 @@ void __OSUnhandledException(s16 type, void *context, u32 cause, u32 addr) {
 
 #pragma push
 #pragma optimization_level 3
-s32 fn_8034D230(register void *arg0, s32 arg1, register s32 *arg2) {
+s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    register u8 *s;
+    u8 *s;
     u8 *top;
     s32 *dst;
     u32 j;
     s32 n;
- u32 offset;
+    u32 offset;
 
     memset(arg0, 0, 0x2000);
     if (arg1 == 0) {
@@ -10048,8 +10050,8 @@ s32 fn_8034D230(register void *arg0, s32 arg1, register s32 *arg2) {
             arg2[arg1] = (s32)(top - (u8 *)arg0);
         }
         offset=(u32)(top-(u8 *)arg0)&~3;
- dst=(s32 *)((u8 *)arg0+offset);
- dst-=n+1;
+        dst=(s32 *)((u8 *)arg0+offset);
+        dst-=n+1;
         for (j = 0; j < n + 1; j++) {
             dst[j] = arg2[j];
         }
@@ -17834,6 +17836,3 @@ return NULL;
 #pragma opt_common_subs reset
 extern char lbl_80435558[17];
 extern u8 lbl_804E8080[128];
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
