@@ -128,7 +128,7 @@ M2C_FIELD(arg0,u32*,4)|=0x8000;
 }
 }
 }
-if(M2C_FIELD(arg0,u32*,4)&0x8000) {
+if(M2C_FIELD(arg0,volatile u32*,4)&0x8000) {
 switch(M2C_FIELD(arg0,s32*,0x34)) {
 case 3: case 0:
 M2C_FIELD(arg0,f32*,0x3C)+=fn_800773EC(arg0);
@@ -158,11 +158,11 @@ M2C_FIELD(arg0,u32*,4)&=~0x8000;
 }
 break;
 default:
-M2C_FIELD(arg0,u32*,4)&=~0x8000;
+M2C_FIELD(arg0,volatile u32*,4)&=~0x8000;
 }
 }
 flags=M2C_FIELD(arg0,s32*,4);
-if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,u32*,4)|=0x2000;
+if((flags&0x4000) && !(flags&0x8000)) M2C_FIELD(arg0,volatile u32*,4)|=0x2000;
 }
 #pragma opt_propagation reset
 
