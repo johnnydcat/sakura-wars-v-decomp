@@ -3,8 +3,6 @@
 
 
 
-static inline void BtePutPair(u8 *p, u8 a, u8 b) { p[0] = a; p[1] = b; }
-
 static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
     return message + 4;
@@ -13001,6 +12999,7 @@ void fn_802F9050(u32 arg0,s32 arg1) {
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma global_optimizer on
+#pragma opt_lifetimes off
 void fn_802F9174(u32 arg0,void *arg1) {
  extern u8 lbl_804DC788[];
  M2C_UNK fn_802D5CB0(s32);
@@ -13052,7 +13051,7 @@ void fn_802F9174(u32 arg0,void *arg1) {
  if(lbl_804DC788[5])fn_802FD570(q,lbl_804DC788[5]);
  }else{fn_802FA1A8(q,event,0);fn_802D5CB0((s32)arg1);}
 }
-#pragma pop
+#pragma opt_lifetimes reset
 
 #pragma global_optimizer reset
 void fn_802F9414(u32 arg0, s32 arg1) {
@@ -16871,63 +16870,124 @@ void fn_802E7454(s32 arg0) {
 }
 
 #pragma opt_common_subs off
-void fn_802E7508(s32 arg0, s32 arg1, s32 arg2) {
- extern u8 lbl_804D8ED8[];
- void *fn_802E0ED0(void *);
- u8 fn_802E8B20(void *);
- u8 fn_802EB944(s32,s8);
- void fn_802D87C0(void *,const void*,u32,u32);
- void *memcpy(void *, const void *, unsigned long);
- u8 *p;
- u8 *base;
- s32 i, search;
- u8 result;
- void (*cb)(void *,void *,void *);
- void (*notify)(void *,void *,void *,void *,u8);
- void (*done)(void *,void *,u8);
- if(arg0) p=fn_802E0ED0((void*)arg0);
- else {
- p=lbl_804D8ED8+0x1F30;
- for(search=0;search<16;search++,p+=0x88) if((p[0x76]&0x80) && p[0x7F]==3) break;
- if(search==16)p=0;
- }
- if(lbl_804D8ED8[0x27C0]>=4) fn_802D87C0((void*)0xD0003,lbl_8041C814,arg2,p?p[0x7F]:0);
- if(!p)return;
- if(arg2==0) {
- memcpy(p+0x35,(void*)arg1,0x40);p[0x76]|=8;
- base=lbl_804D8ED8;
- for(i=0;i<2;i++,base+=4) {
- cb=*(void (**)(void *,void *,void *))(base+0x192C);
- if(cb)cb((void*)arg0,p+0x22,p+0x35);
- }
- }
- if(p[0x82]) {
- if((p[0x81]&0x40) && !p[0x85]) return;
- p[0x82]=0;
- notify=*(void (**)(void *,void *,void *,void *,u8))(lbl_804D8ED8+0x1914);
- if(notify)notify(p+0x1C,p+0x22,p+0x35,p+0x25,p[0x83]);
- base=lbl_804D8ED8;
- for(i=0;i<2;i++,base+=4) {
- notify=*(void (**)(void *,void *,void *,void *,u8))(base+0x1924);
- if(notify)notify(p+0x1C,p+0x22,p+0x35,p+0x25,p[0x83]);
- }
- }
- if((p[0x81]&0x40) && (p[0x76]&2)) {
- p[0x81]&=~0x50;fn_802EB944(*(u16*)(p+0x18),0x13);return;
- }
- if(p[0x7F]==3) {
- M2C_FIELD(p,volatile u8*,0x7F)=0;
- if(arg2) {
- done=*(void (**)(void *,void *,u8))(p+4);
- if(done) {done(p+0x1C,*(void**)(p+8),10);*(void**)(p+4)=0;}
- } else {
- result=fn_802E8B20(p);
- if(result!=1) {
- done=*(void (**)(void *,void *,u8))(p+4);
- if(done) {done(p+0x1C,*(void**)(p+8),result);*(void**)(p+4)=0;}
- }
- }
- }
+void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
+{
+  extern u8 lbl_804D8ED8[];
+  void *fn_802E0ED0(void *);
+  u8 fn_802E8B20(void *);
+  u8 fn_802EB944(s32, s8);
+  void fn_802D87C0(void *, const void *, u32, u32);
+  void *memcpy(void *, const void *, unsigned long);
+  u8 *p;
+  u8 *base;
+  s32 i;
+  s32 search;
+  u8 result;
+  void (*cb)(void *, void *, void *);
+  volatile unsigned int new_var2;
+  int new_var;
+  void (*notify)(void *, void *, void *, void *, u8);
+  void (*done)(void *, void *, u8);
+  if (arg0)
+  {
+    p = fn_802E0ED0((void *) arg0);
+  }
+  else
+  {
+    p = lbl_804D8ED8 + 0x1F30;
+    for (search = 0; search < 16; search++, p += 0x88)
+    {
+      new_var = p[0x76] & 0x80;
+      if (new_var && (p[0x7F] == 3))
+      {
+        break;
+      }
+    }
+
+    if (search == 16)
+    {
+      p = 0;
+    }
+  }
+  if (lbl_804D8ED8[0x27C0] >= 4)
+  {
+    fn_802D87C0((void *) 0xD0003, lbl_8041C814, arg2, (p) ? (p[0x7F]) : (0));
+  }
+  if (!p)
+  {
+    return;
+  }
+  if (arg2 == 0)
+  {
+    memcpy(p + 0x35, (void *) arg1, 0x40);
+    p[0x76] |= 8;
+    base = lbl_804D8ED8;
+    for (i = 0; i < 2; i++, base += 4)
+    {
+      cb = *((void (**)(void *, void *, void *)) (base + 0x192C));
+      if (cb)
+      {
+        cb((void *) arg0, p + 0x22, p + 0x35);
+      }
+    }
+
+  }
+  if (p[0x82])
+  {
+    if ((p[0x81] & 0x40) && (!p[0x85]))
+    {
+      return;
+    }
+    p[0x82] = 0;
+    notify = *((void (**)(void *, void *, void *, void *, u8)) (lbl_804D8ED8 + 0x1914));
+    if (notify)
+    {
+      notify(p + 0x1C, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
+    }
+    base = lbl_804D8ED8;
+    for (i = 0; i < 2; i++, base += 4)
+    {
+      notify = *((void (**)(void *, void *, void *, void *, u8)) (base + 0x1924));
+      if (notify)
+      {
+        notify(p + 0x1C, p + 0x22, p + 0x35, p + 0x25, p[0x83]);
+      }
+    }
+
+  }
+  if ((p[0x81] & 0x40) && (p[0x76] & 2))
+  {
+    p[0x81] &= ~0x50;
+    fn_802EB944(*((u16 *) (p + 0x18)), 0x13);
+    return;
+  }
+  if (p[0x7F] == 3)
+  {
+    new_var2 = 0;
+    p[0x7F] = new_var2;
+    if (arg2)
+    {
+      done = *((void (**)(void *, void *, u8)) (p + 4));
+      if (done)
+      {
+        done(p + 0x1C, *((void **) (p + 8)), 10);
+        *((void **) (p + 4)) = 0;
+      }
+    }
+    else
+    {
+      result = fn_802E8B20(p);
+      if (result != 1)
+      {
+        done = *((void (**)(void *, void *, u8)) (p + 4));
+        if (done)
+        {
+          done(p + 0x1C, *((void **) (p + 8)), result);
+          *((void **) (p + 4)) = 0;
+        }
+      }
+    }
+  }
 }
 
 #pragma push
