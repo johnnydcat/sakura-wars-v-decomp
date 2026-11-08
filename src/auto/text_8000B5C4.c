@@ -9978,7 +9978,7 @@ u32 i;
 void *p;
 u32 flags=M2C_FIELD(arg0,u32*,0);
 if (!(flags&0x10000000) && !(flags&0x80000000) && !(flags&0x08000000) && arg1) {
-M2C_FIELD(arg0,u32*,0)|=0x10000000;
+M2C_FIELD(arg0,volatile u32*,0)|=0x10000000;
 fn_8001EA6C((void*)arg1,arg2);
 M2C_FIELD(arg0,void**,0x70)=(void*)arg1;
 M2C_FIELD(arg0,s32*,8)=arg2;
@@ -14267,7 +14267,8 @@ void fn_80024ABC(void *,s32);
 s32 fn_8037D2CC(s32,s32,s32);
 extern M2C_UNK lbl_803E51E0[16];
 extern f32 lbl_80570FF8;
-s32 off,i;
+u32 off;
+s32 i;
 void *data,*p;
 u32 c,a,b;
 f32 zero;
@@ -29713,9 +29714,6 @@ void fn_8004C408(void *);
 extern const f32 lbl_80571460;
 void *p;
 u32 u0; f32 v0;
-u32 u1; f32 v1;
-u32 u2; f32 v2;
-u32 u3; f32 v3;
 u32 cnt, index, raw, mode, initial;
 f32 remain,rawf,t,fcheck,fa,fb,fc;
 if (!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
@@ -29741,6 +29739,9 @@ v0=rawf; u0=__lwbrx(&v0,0);
 fcheck=*(f32*)&u0;
 if(lbl_80571460==fcheck) M2C_FIELD(arg0,f32*,0x38)=M2C_FIELD(arg0,f32*,0x40);
 else {
+u32 u1; f32 v1;
+u32 u2; f32 v2;
+u32 u3; f32 v3;
 v3=M2C_FIELD(p,f32*,0xC); u3=__lwbrx(&v3,0);
 fc=*(f32*)&u3;
 mode=M2C_FIELD(p,u32*,0x10);
@@ -30039,6 +30040,7 @@ void fn_8004CC70(void *arg0, f32 farg0) {
     u32 u1C; f32 v18;
     u32 u14; f32 v10;
     u32 uC; f32 v8;
+    f32 t;
     f32 c;
     f32 a;
     f32 b;
@@ -30067,8 +30069,9 @@ void fn_8004CC70(void *arg0, f32 farg0) {
             return;
         }
     }
-    M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x4C);
+    t = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x4C);
     M2C_FIELD(arg0, f32 *, 0x4C) = farg0;
+    M2C_FIELD(arg0, f32 *, 0x48) = t;
     obj = M2C_FIELD(arg0, void **, 0x44);
     v20 = M2C_FIELD(obj, f32 *, 0x8); u24 = __lwbrx(&v20, 0);
     if (*(f32 *)&u24 == lbl_80571470) {
@@ -30078,7 +30081,7 @@ void fn_8004CC70(void *arg0, f32 farg0) {
     v8 = M2C_FIELD(obj, f32 *, 0xC); uC = __lwbrx(&v8, 0); c = *(f32 *)&uC;
     mode = M2C_FIELD(obj, u32 *, 0x10);
     v10 = M2C_FIELD(obj, f32 *, 0x8); u14 = __lwbrx(&v10, 0); b = *(f32 *)&u14;
-    v18 = M2C_FIELD(obj, f32 *, 0x8); u1C = __lwbrx(&v18, 0); a = *(f32 *)&u1C - M2C_FIELD(arg0, f32 *, 0x48);
+    v18 = M2C_FIELD(obj, f32 *, 0x8); u1C = __lwbrx(&v18, 0); a = *(f32 *)&u1C - t;
     kind = M2C_FIELD(obj, u32 *, 0x4);
     r = fn_800232F0(arg0, SwapU32_80048E44(kind), SwapU32_80048E44(mode), a, b, c);
     M2C_FIELD(arg0, f32 *, 0x34) = r * (M2C_FIELD(arg0, f32 *, 0x3C) - M2C_FIELD(arg0, f32 *, 0x38)) + M2C_FIELD(arg0, f32 *, 0x38);
