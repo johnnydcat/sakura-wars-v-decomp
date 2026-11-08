@@ -10642,8 +10642,7 @@ void fn_802F318C(void *arg0) {
                 u8 mode=fn_802F5634();
                 p[0x30]=mode;
                 fn_802EBA58(buffer,arg0,mode);
-                *(s32 *)(p+4)=3;
-                fn_802D8D90(p+0x10,2,60);
+                fn_802D8D90(p+0x10,2,(*(s32 *)(p+4)=3,60));
             }
         } else if(*(s32 *)(p+4)==3 || *(s32 *)(p+4)==1) {
             fn_802EBA58(buffer,arg0,p[0x30]);
@@ -11954,8 +11953,10 @@ return 0;
 }
 
 #pragma scheduling on
+#pragma push
+#pragma global_optimizer off
 s32 fn_802F6B68(void *arg0,void *arg1) {
-u32 mtuOk=1,qosOk=1,flushOk=1;
+s32 mtuOk=1,qosOk=1,flushOk=1;
 s32 result,valid;
 u16 mtu;
 if(M2C_FIELD(arg1,u8 *,2)) {
@@ -11986,6 +11987,8 @@ M2C_FIELD(arg1,u8 *,0x24)=0;
 }
 return result;
 }
+#pragma pop
+#pragma global_optimizer reset
 #pragma scheduling on
 #pragma scheduling on
 
@@ -12284,8 +12287,7 @@ void fn_802F7608(void *arg0, s32 arg1, u16 arg2, u8 arg3, u8 arg4) {
 #pragma pop
 #pragma push
 #pragma global_optimizer on
-#pragma dont_inline off
-#pragma auto_inline on
+#pragma scheduling off
 void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
     extern u8 lbl_804DC788[], lbl_8041ECFC[];
     void *fn_802F88B0(s32, u32);
@@ -12362,18 +12364,16 @@ p=fn_802F8904(arg1);
 if(!p) {
 u8 *d=(u8*)&p->params,*s=(u8*)arg2;
 s32 i;
-for(i=0;i<8;i+=2){u8 a=s[i],b=s[i+1];d[i]=a;d[i+1]=b;}
-d[8]=s[8];
+for(i=0;i<8;i+=2){u8 a,b;b=s[i+1];a=s[i];d[i]=a;d[i+1]=b;} d[8]=s[8];
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
-M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p->pad0[0];
+{u8 id=p->pad0[0];M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=id;}
 }
 {
 u8 *d=(u8*)&p->params,*s=(u8*)arg2;
 s32 i;
-for(i=0;i<8;i+=2){u8 a=s[i],b=s[i+1];d[i]=a;d[i+1]=b;}
-d[8]=s[8];
+for(i=0;i<8;i+=2){u8 a,b;b=s[i+1];a=s[i];d[i]=a;d[i+1]=b;} d[8]=s[8];
 }
 fn_802FB610(arg0,arg1,(s32)arg2,arg3);
 }
@@ -16520,7 +16520,6 @@ u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
 }
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 7400
 u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     s32 i;
     u8 *p;
@@ -16538,12 +16537,12 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
         return p;
     }
     switch(arg1[0]) {
-    case 1: arg0[3]=type<<3; p=arg0+4; break;
+    case 1: p=arg0+4; arg0[3]=type<<3; break;
     case 2: arg0[3]=(type<<3)|1; p=arg0+4; break;
     case 4: arg0[3]=(type<<3)|2; p=arg0+4; break;
     case 8: arg0[3]=(type<<3)|3; p=arg0+4; break;
     case 16: arg0[3]=(type<<3)|4; p=arg0+4; break;
-    default: arg0[3]=(type<<3)|5; arg0[4]=arg1[0]; p=arg0+5; break;
+    default: p=arg0+5; arg0[3]=(type<<3)|5; arg0[4]=arg1[0]; break;
     }
     for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
     return p;
