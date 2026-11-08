@@ -34009,7 +34009,7 @@ if(fn_801CA40C(actor,(f32*)((u8*)lbl_8056FFBC+0x74))){fn_80174E6C(capsule,-1);fn
 fn_80174E6C(capsule,-1);fn_80174E6C(ray,-1);fn_80174E6C(query,-1);return 1;
 }
 #pragma push
-#pragma global_optimizer off
+#pragma opt_common_subs off
 s32 fn_801CA40C(void *arg0, f32 *arg1) {
 void fn_80174E00(void*,s32);
 M2C_UNK fn_80174E6C(void*,s32);
@@ -34037,8 +34037,8 @@ M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~8;
 M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x60),u32*,0xF4)&=~16;
 pos[0]=x;pos[1]=y;pos[2]=z;pos[3]=w;
 pos[4]=M2C_FIELD(arg0,f32*,0x264);
-*(Pair8*)obj=*(volatile Pair8*)pos;
-*(Pair8*)(obj+8)=*(volatile Pair8*)(pos+2);
+*(Pair8*)obj=*(Pair8*)pos;
+*(Pair8*)(obj+8)=*(Pair8*)(pos+2);
 M2C_FIELD(obj,f32*,0x10)=pos[4];
 M2C_FIELD(obj,s32*,0x40)=0;
 fn_8006063C(obj+0x4C,obj);
