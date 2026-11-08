@@ -822,6 +822,7 @@ s32 fn_8022502C(s32 *arg0, s32 arg1, s32 arg2) {
         addr++;
         count--;
     }
+    return (s32) arg0;
 }
 
 s32 TRKDispatchMessage(TRKMessageBuffer *msg) {
