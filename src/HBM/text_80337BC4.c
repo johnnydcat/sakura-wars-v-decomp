@@ -25,6 +25,7 @@ extern u8 lbl_80426AA8[];
 static inline u32 AdpcmAddressA620(u32 sample,u32 base) { u32 block=sample/14; u32 offset=sample%14; return offset+base+block*16+2; }
 static inline u32 AdpcmNibbleA620(u32 sample) { u32 block=sample/14; u32 offset=sample%14; return block*16+offset+2; }
 typedef struct ControllerInitState { s8 channels[16]; s8 voices[96]; s32 mode; u8 *entries; u8 storage[0x640]; s32 initialized; } ControllerInitState;
+static inline void FillBytes37C70(s8 *q, s32 n) { s32 j; for(j=0;j<n;j++) *q++=-1; }
 
 static inline void SendControllerB3E0(void *arg0, s32 channel) {
 s32 OSDisableInterrupts(void);
@@ -585,7 +586,7 @@ void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
 ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j;
 if(fn_8035A570() && state->initialized==0) {
-{ register s8 *q=state->channels; for(j=0;j<16;j++) *q++=-1; }
+{ s8 *q=state->channels; for(j=0;j<16;j++) q[j]=-1; }
 { s8 *q=state->voices; for(j=0;j<96;j++) *q++=-1; }
 state->entries=state->storage;
 for(i=0,off=0;i<16;i++,off+=0x64) {
@@ -975,21 +976,18 @@ M2C_UNK fn_80339540(void *arg0) {
     OSRestoreInterrupts(level);
 }
 
+#pragma opt_common_subs off
 void fn_803395D0(void) {
-    s32 fn_8035A570(void);
-    extern void *lbl_804E7AE8[];
-    AlarmTable *table = (AlarmTable *) lbl_804E7AE8;
-    s32 i;
-
-    if (fn_8035A570() != 0 && table->unk4C8 == 0) {
-        table->unk4 = table->unk8;
-        for (i = 0; i < 16; i++) {
-            table->unk4[i].unk8 = 0;
-        }
-        table->unk0 = 0;
-        table->unk4C8 = 1;
-    }
-}
+s32 fn_8035A570(void);
+extern void *lbl_804E7AE8[];
+AlarmTable *table=(AlarmTable*)lbl_804E7AE8;
+s32 i;
+if(fn_8035A570()!=0 && table->unk4C8==0) {
+table->unk4=(void*)((u8*)table+8);
+for(i=0;i<16;i++) M2C_FIELD((u8*)table->unk4+i*0x4C,s32*,8)=0;
+table->unk0=0; table->unk4C8=1;
+}}
+#pragma opt_common_subs reset
 
 #pragma pop
 
@@ -1793,7 +1791,6 @@ u8 *cursor=arg1;
 s32 size;
 u32 tag;
 s32 count=arg2;
-MidiDoubleBits converted;
 while(count!=0) {
 next_chunk:
 ;
@@ -1805,11 +1802,7 @@ M2C_FIELD(track,void **,0)=arg0;
 M2C_FIELD(track,u8 **,4)=cursor;
 M2C_FIELD(track,u8 **,8)=cursor+size;
 M2C_FIELD(track,u8 **,12)=cursor;
-{ f32 ticks; f32 tempo;
-converted.words.hi=0x43300000;
-converted.words.lo=(u32)(s32)M2C_FIELD(arg0,s16 *,10)^0x80000000;
-ticks=converted.value-M2C_FIELD(lbl_803D8570,const f64 *,0x18);
-tempo = M2C_FIELD(lbl_803D8570,const f32 *,4)*(M2C_FIELD(lbl_803D8570,const f32 *,8)/(M2C_FIELD(lbl_803D8570,const f32 *,0x20)/ticks)); M2C_FIELD(track,s32 *,0x18)=fn_802158B4(tempo); }
+M2C_FIELD(track,s32 *,0x18)=fn_802158B4(65536.0f*(96.0f/(16000.0f/(f32)M2C_FIELD(arg0,s16 *,10))));
 cursor+=size;
 M2C_FIELD(track,s32 *,0x24)=0;
 } else {cursor+=size;goto next_chunk;}
