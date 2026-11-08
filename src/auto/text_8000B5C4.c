@@ -32559,15 +32559,7 @@ extern "C" void fn_80052E50(void *arg0,void *arg1,void *unused,f32 dt) {
   } else if(M2C_FIELD(arg1,f32*,0x34)>=M2C_FIELD(arg0,f32*,0xA4)) M2C_FIELD(arg1,f32*,0x34)=M2C_FIELD(arg0,f32*,0xA4);
   color=fn_8005268C(arg0,M2C_FIELD(arg1,f32*,0x34));
  } else {
-  f32 *c=M2C_FIELD(arg0,f32**,0x28);
-  s32 g,a,b;u32 r,low;
-  r=(u8)(s32)(lbl_80571508*c[0]);
-  g=(s32)(lbl_80571508*c[1]);
-  a=(s32)(lbl_80571508*c[3]);
-  b=(s32)(lbl_80571508*c[2]);
-  low=r;
-  low|=(g<<8)&0xFF00;
-  color=low|((a<<24)|((b<<16)&0xFF0000));
+  color=PackColor8002B424(lbl_80571508,M2C_FIELD(arg0,f32**,0x28));
  }
  if((s32)ABDA_SWAP32(M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,0x5C))>=1)
  M2C_FIELD(arg1,s32*,0x4C)=fn_800534DC(arg0,(f32*)((u8*)arg1+0x10));
