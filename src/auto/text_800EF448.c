@@ -1,16 +1,12 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-#pragma push
-#pragma inline all
-#pragma inline_max_size 1000
 static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
  M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
  M2C_FIELD(dst,f32*,0x4F4)=M2C_FIELD(src,f32*,0xA0);
  M2C_FIELD(dst,f32*,0x4F8)=M2C_FIELD(src,f32*,0xA4);
 }
-#pragma pop
 static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,s32,s32); return fn_8019F208(queue,id,index); }
 
 extern s32 lbl_8056FFBC;
@@ -5357,20 +5353,20 @@ void fn_800F732C(void *arg0, s32 arg1) {
  M2C_UNK fn_8039E270(void *,void *);
  M2C_UNK fn_8019A3D0(void *,s32);
  M2C_UNK fn_801BC388(s32);
- void *dst; void *mat; void *obj; f32 temp_f1; s32 index;
+ void *obj; void *dst; void *dst2; void *mat; f32 temp_f1; s32 index;
  if(arg1==0x10) {
  index=fn_800F6F0C(arg0)+1;
  if(index>4)index=4;
  if(index<0)index=0;
- dst=M2C_FIELD(arg0,void**,0x8C);
  mat=(u8*)M2C_FIELD(arg0,void**,0x238)+index*16;
- M2C_FIELD(dst,f32*,1260)=M2C_FIELD(mat,f32*,152);
-M2C_FIELD(dst,f32*,1264)=M2C_FIELD(mat,f32*,156);
-M2C_FIELD(dst,f32*,1268)=M2C_FIELD(mat,f32*,160);
-M2C_FIELD(dst,f32*,1272)=M2C_FIELD(mat,f32*,164);
- obj=M2C_FIELD(arg0,void**,0x46C);
  dst=M2C_FIELD(arg0,void**,0x8C);
- temp_f1=M2C_FIELD(dst,f32*,0x4F0);
+ M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(mat,f32*,0x98);
+ M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(mat,f32*,0x9C);
+ M2C_FIELD(dst,f32*,0x4F4)=M2C_FIELD(mat,f32*,0xA0);
+ M2C_FIELD(dst,f32*,0x4F8)=M2C_FIELD(mat,f32*,0xA4);
+ obj=M2C_FIELD(arg0,void**,0x46C);
+ dst2=M2C_FIELD(arg0,void**,0x8C);
+ temp_f1=M2C_FIELD(dst2,f32*,0x4F0);
  M2C_FIELD(arg0,f32*,0xC0)=temp_f1+M2C_FIELD(obj,f32*,0xC0);
  fn_801C8D28(obj); fn_801C8D28(arg0);
  fn_8039E270((u8*)arg0+0x150,(u8*)obj+0x150);
