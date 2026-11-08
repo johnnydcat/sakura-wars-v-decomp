@@ -9752,17 +9752,14 @@ extern "C" s32 fn_8001ED50(void *, u32);
 #pragma cplusplus on
 extern "C" void fn_8001A3EC(void *arg0, u32 arg1) {
     void **arr;
-    void *p;
-    void (*fn)(void *, s32);
+    VSlot4 *p;
 
     arr = M2C_FIELD(arg0, void ***, 0xAC);
     if (arr != 0 && arr[arg1] != 0) {
         fn_8001ED50(M2C_FIELD(arg0, void **, 0x70), arg1);
-        arr = M2C_FIELD(arg0, void ***, 0xAC);
-        p = arr[arg1];
+        p = (VSlot4 *) M2C_FIELD(arg0, void ***, 0xAC)[arg1];
         if (p != 0) {
-            fn = (void (*)(void *, s32))*(void **)(*(u8 **)((u8 *)p + 4) + 8);
-            fn(p, 1);
+            p->v00(1);
         }
         M2C_FIELD(arg0, void ***, 0xAC)[arg1] = 0;
     }
