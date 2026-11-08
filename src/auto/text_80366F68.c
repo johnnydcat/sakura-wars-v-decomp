@@ -5545,7 +5545,7 @@ void fn_8036FED0(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_common_subs reset
 s32 fn_8036FED8(void *arg0,s32 arg1){
 void *fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -7346,9 +7346,8 @@ void *fn_8037343C(void *arg) {
 
     while (lbl_80570A50 != 0) {
         p = lbl_8050D938;
-        i = 0;
         q = p;
-        for (; i < 0x200; i++) {
+        for (i = 0; i < 0x200; i++) {
             switch (p->active) {
             case 1:
                 if (fn_8035F774(&q->a) != 0) {
@@ -9375,21 +9374,21 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
 }
 
 #pragma push
+#pragma inline all
+#pragma inline_max_size 1000
 #pragma scheduling on
 #pragma opt_prologue on
 f32 fn_80377790(void *a,void *b,f32 *arg2) {
- const f32 *arg0=(const f32*)a,*arg1=(const f32*)b;
+ f32 *arg1=(f32*)b;
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A10FC(f32 *,f32 *);
  extern const f32 lbl_805757B4,lbl_805757B0,lbl_805757C4;
  f32 delta[4],dir[4];
  f32 len,dot,result;
  f32 x,y,z;
- y=arg0[1]-arg1[1]; x=arg0[0]-arg1[0]; z=arg0[2]-arg1[2];
- delta[1]=y; delta[0]=x; delta[2]=z;
+ len=DeltaLenSq(a,b,delta);
  delta[3]=lbl_805757B4;
- len=delta[2]*delta[2]+(delta[0]*delta[0]+delta[1]*delta[1]);
- fn_803A1100(dir,(f32*)arg1+4);
+ fn_803A1100(dir,arg1+4);
  dot=fn_803A10FC(delta,dir);
  result=len-(f32)(dot*dot);
  if(result>lbl_805757C4) result=fn_8039DF20(result);
@@ -15567,25 +15566,25 @@ v8=M2C_FIELD(arg0,s32*,32);
 v9=M2C_FIELD(arg0,s32*,36);
 v10=M2C_FIELD(arg0,s32*,40);
 v11=M2C_FIELD(arg0,s32*,44);
-s.count=arg1;
-s.fields[0]=v0;
-s.fields[1]=v1;
-s.fields[2]=v2;
-s.fields[3]=v3;
-s.fields[4]=v4;
-s.fields[5]=v5;
-s.fields[6]=v6;
-s.fields[7]=v7;
-s.fields[8]=v8;
-s.fields[9]=v9;
-s.fields[10]=v10;
-s.fields[11]=v11;
-s.param=arg2;
-s.zero2=0;
-s.zero1=0;
-s.a=lbl_80439B38;
-s.b=lbl_8056B740;
-s.result=NULL;
+*(volatile s32*)&s.count=arg1;
+*(volatile s32*)&s.fields[0]=v0;
+*(volatile s32*)&s.fields[1]=v1;
+*(volatile s32*)&s.fields[2]=v2;
+*(volatile s32*)&s.fields[3]=v3;
+*(volatile s32*)&s.fields[4]=v4;
+*(volatile s32*)&s.fields[5]=v5;
+*(volatile s32*)&s.fields[6]=v6;
+*(volatile s32*)&s.fields[7]=v7;
+*(volatile s32*)&s.fields[8]=v8;
+*(volatile s32*)&s.fields[9]=v9;
+*(volatile s32*)&s.fields[10]=v10;
+*(volatile s32*)&s.fields[11]=v11;
+*(volatile void**)&s.param=arg2;
+*(volatile s32*)&s.zero2=0;
+*(volatile s32*)&s.zero1=0;
+*(void*volatile*)&s.a=lbl_80439B38;
+*(void*volatile*)&s.b=lbl_8056B740;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
