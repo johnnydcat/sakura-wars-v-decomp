@@ -1,5 +1,11 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+static inline void ClearWords8029F3C0(s32 *p) {
+ s32 i;
+ for (i = 0; i < 16; i++) {
+  p[i] = 0;
+ }
+}
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
  M2C_FIELD(p,s32 *,4)=0;
@@ -1236,8 +1242,8 @@ M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
-register NotifyNode *node;
 NotifyList *list;
+NotifyNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
 list=GetRangeList();
 node=(NotifyNode*)list->next;
@@ -1251,17 +1257,18 @@ fn_80351AB0(fn_802A7B20()+0x354);
 #pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
+RangeNode *cur;
+RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-{
-RangeNode *node=(RangeNode*)GetRangeList()->next;
+node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()->next) {
-RangeNode *cur=node;
+cur=node;
 node=(RangeNode*)node->next;
 cur->notify(begin,end);
-}
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
@@ -1991,23 +1998,20 @@ else {if(arg1<arg0->count)link=&arg0->head;while(arg1<arg0->count){CallbackGroup
 s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **list = (void **)arg0;
     s32 level;
-    u32 start;
+    u8 *p;
     u32 elemSize;
     u32 count;
     u32 i;
-    void **p;
 
     level = OSDisableInterrupts();
-    start = (arg1 + 3) & ~3;
+    p = (u8 *)((arg1 + 3) & ~3);
     elemSize = (arg3 + 3) & ~3;
-    count = (u32)(arg2 - (start - arg1)) / elemSize;
-    p = (void **)start;
-    i = 0;
-    while (i < count) {
-        *p = *list;
+    count = (u32)(arg2 - (p - (u8 *)arg1)) / elemSize;
+    for (i = 0; i < count; i++) {
+        void *head = *list;
         *list = p;
-        p = (void **)((u8 *)p + elemSize);
-        i++;
+        *(void **)p = head;
+        p += elemSize;
     }
     OSRestoreInterrupts(level);
     return count;
@@ -3541,9 +3545,11 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  void *slot, *channel;
  s32 busy, i;
  void *p;
+ s32 empty;
  fn_803519D0(fn_802A7B20()+0x354);
  busy=0;
  i=0;
+ empty=busy;
  offset=0;
  do {
  slot=(void *)((u32)arg0+offset);
@@ -3557,7 +3563,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  else {
  fn_802A1450(p);
  M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,s32*,0x100)=busy&0;
+ M2C_FIELD(slot,s32*,0x100)=empty;
  fn_80351AB0(fn_802A7B20()+0x354);
  }
  }
