@@ -338,8 +338,8 @@ typedef struct Locale {
 
 static inline BOOL isSame(s8 *path, s8 *string) {
     extern Locale lbl_8040B970;
-    BOOL big;
     s32 a, b;
+    BOOL big;
     while (*string != '\0') {
         a = *string++;
         big = TRUE;
@@ -1162,7 +1162,7 @@ s32 fn_803039D0(const char *pathPtr) {
         return -1;
 
     next_hier:
-        if (isDir == FALSE) {
+        if (!isDir) {
             return (s32)i;
         }
         dirLookAt = i;
