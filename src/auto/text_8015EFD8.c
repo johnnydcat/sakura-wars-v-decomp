@@ -451,6 +451,7 @@ static inline void fn_8015FCAC_step(void *arg0) {
         break;
     }
 }
+typedef enum BteStepState { BTE_STEP_0, BTE_STEP_1, BTE_STEP_2, BTE_STEP_3, BTE_STEP_4, BTE_STEP_5 } BteStepState;
 static inline BOOL fn_8015FCAC_isDone(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x4C) == 5;
 }
