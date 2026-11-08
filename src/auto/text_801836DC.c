@@ -12421,28 +12421,6 @@ static inline u32 AllocRegion19D(MemRegion19D *r, u32 used) {
     return used + ((r->size + 0x3F) & ~0x3F);
 }
 
-static inline void AllocRegionP19D(MemRegion19D *r, u32 *used) {
-    u32 addr = 0;
-    if (r->size != 0) addr = *used;
-    r->addr = addr;
-    *used += (r->size + 0x3F) & ~0x3F;
-}
-
-static inline BOOL AllocRegionPair19D(MemRegion19D *pair, u32 *used, u32 limit) {
-    M2C_UNK fn_8000ED4C(char *, ...);
-    extern const char lbl_803C2668[];
-    *used = AllocRegion19D(&pair[0], *used);
-    if (*used > limit) {
-        fn_8000ED4C((char *)lbl_803C2668 + 0x9D);
-        return FALSE;
-    }
-    *used = AllocRegion19D(&pair[1], *used);
-    if (*used > limit) {
-        fn_8000ED4C((char *)lbl_803C2668 + 0x9D);
-        return FALSE;
-    }
-    return TRUE;
-}
 
 s32 fn_8019DBA8(s32 arg0) {
  M2C_UNK fn_8000ECA8(const char*,...);
