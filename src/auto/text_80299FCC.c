@@ -1243,7 +1243,6 @@ cur->notify(begin,end);
 }
 }
 #pragma cplusplus on
-#pragma opt_propagation off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
@@ -3541,15 +3540,14 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  M2C_UNK fn_802A1520(void *);
  s32 fn_802A15F0(void *, s32);
  M2C_UNK fn_802A1450(void *);
- void *empty;
  s32 offset;
  void *slot, *channel;
  s32 busy, i;
  void *p;
+ void *empty = NULL;
  fn_803519D0(fn_802A7B20()+0x354);
  busy=0;
  i=0;
- empty=NULL;
  offset=0;
  do {
  slot=(void *)((u32)arg0+offset);
