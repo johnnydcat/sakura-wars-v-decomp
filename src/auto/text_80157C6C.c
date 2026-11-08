@@ -212,11 +212,16 @@ static inline s32 TestFlag84(u32 mask) {
  return (M2C_FIELD(lbl_8056FF40,u32*,0x84)&mask)!=0;
 }
 #pragma pop
-static inline s32 isFlagged84(void) {
-    if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
+#pragma cplusplus on
+static inline bool isFlagged84Mask(u64 mask) {
+    if (!lbl_8056FF40 || !fn_80188764()) {
         return 0;
     }
-    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & 1) != 0;
+    return (M2C_FIELD(lbl_8056FF40, u32 *, 0x84) & mask) > 0;
+}
+#pragma cplusplus reset
+static inline s32 isFlagged84(void) {
+    return isFlagged84Mask(1);
 }
 
 typedef struct Tween8015 {
@@ -2078,17 +2083,8 @@ void fn_8015BDD8(void *arg0) {
 #pragma push
 #pragma opt_propagation off
 void fn_8015BE24(void *arg0) {
-    s32 fn_80188764();
-    extern void *lbl_8056FF40;
-    s32 var_r0;
-
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x214) == 0) {
-        if (((void *) lbl_8056FF40 == NULL) || (fn_80188764() == 0)) {
-            var_r0 = 0;
-        } else {
-            var_r0 = (M2C_FIELD(lbl_8056FF40, s32 *, 0x84) & 1) != 0;
-        }
-        if (var_r0 != 0) {
+    if (M2C_FIELD(arg0, s32 *, 0x214) == 0) {
+        if (isFlagged84()) {
             M2C_FIELD(arg0, s32 *, 0x21C) = 5;
             return;
         }
