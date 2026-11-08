@@ -15236,8 +15236,10 @@ return found;
 }
 #pragma pop
 
-#pragma opt_lifetimes off
-s32 fn_803585B0(s32 *arg0, M2C_UNK arg1) {
+#pragma push
+#pragma dont_inline on
+#pragma opt_propagation off
+s32 fn_803585B0(u8 *arg0, M2C_UNK arg1) {
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
 s32 fn_80357C40(void *,u8 *);
@@ -15270,7 +15272,7 @@ found=1;
 OSRestoreInterrupts(level);
 return found;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
