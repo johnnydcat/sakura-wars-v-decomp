@@ -38649,7 +38649,7 @@ void fn_8027FAE4(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma opt_propagation off
 void fn_8027FB98(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 frames;
-    s32 seconds, minutes, frame, extra;
+    s32 seconds, minutes, extra, frame;
     s32 result;
     s32 rate;
     rate = 1000 / arg4;
