@@ -84,11 +84,11 @@ extern void *lbl_80570868,*lbl_80570860,*lbl_80570864,*lbl_8057085C,*lbl_8057085
 extern s32 lbl_805708A8;
 extern u32 lbl_80435928[32], lbl_804359A8[6];
 typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u16 format, columns, rows, sheetWidth, sheetHeight, widthOffset; u32 imageOffset; } Font8034FEF0;
-u8 lbl_804FA880[64];
 u8 DefaultThread_804EE358[0x318];
 u8 lbl_804EE670[256];
 u8 lbl_804EE770[712];
 extern s64 lbl_804F7360[4];
+u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
 extern u32 lbl_80429150[];
 extern s16 __OSLastInterrupt;
@@ -7739,11 +7739,14 @@ s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
 void OSReport(const char *, ...);
 u32 path;
+void (*callback)(s32,void *);
 if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
-arg0=fn_8030FE40((M2C_FIELD(arg1,u32 **,0xB4)++,(void*)path),(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+M2C_FIELD(arg1,u32 **,0xB4)++;
+callback=fn_80348F90;
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)callback,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -14322,6 +14325,9 @@ void fn_803579E0(void) {
     fn_803578B0();
 }
 
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline on
 s32 fn_803579F0(u8 *arg0, u32 arg1) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     M2C_UNK memcpy(void *, void *, s32);
@@ -14361,14 +14367,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         end += pad;
         memcpy(end, "SCed", 4);
     }
-    if ((u32)(arg0 + 6) > (u32)end) {
-        ok = 0;
-    } else {
-        ok = 1;
-        v = arg0[4];
-        count = (v << 8) | arg0[5];
-    }
-    if (ok == 0) goto fail;
+    if (!SCReadCount(arg0+4,end,&count)) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
     i = 0;
@@ -14414,6 +14413,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
 fail:
     return 2;
 }
+#pragma pop
 
 s32 fn_80357C40(void *input, u8 *arg1) {
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
