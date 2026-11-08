@@ -1728,11 +1728,10 @@ typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 M2C_UNK fn_80387F80(void *); void fn_80369D3C(void *,s32); void fn_80369BD8(void *,const void *); void fn_80369B04(s32,s32); void fn_80369B1C(s32,s32); M2C_UNK fn_80369C7C(void *,f32,f32);
 extern const u8 lbl_803D8D38[48]; extern const f32 lbl_805756DC; extern const f32 lbl_805756E0;
-const u8 *colors=lbl_803D8D38;
-const void *first=colors;
+s32 colors=(s32)lbl_803D8D38;
 M2C_FIELD(arg0,s32 *,0)=0x54494C48;M2C_FIELD(arg0,u32 *,4)&=~0x20000000;
 fn_80387F80((u8 *)arg0+0x3C);fn_80369D3C(arg0,2);
-fn_80369BD8(arg0,first);fn_80369B04((s32)arg0,(s32)(colors+0x10));fn_80369B1C((s32)arg0,(s32)(colors+0x20));fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
+fn_80369BD8(arg0,(const void *)(colors+0));fn_80369B04((s32)arg0,colors+0x10);fn_80369B1C((s32)arg0,colors+0x20);fn_80369C7C(arg0,lbl_805756DC,lbl_805756E0);
 }
 #pragma global_optimizer reset
 void fn_80369938(void *arg0, const f32 *arg1, const f32 *arg2) {
@@ -12105,17 +12104,16 @@ void fn_8037CEB0(void) {
     fn_80351AB0((s32) &lbl_80510680);
 }
 
-#pragma dont_inline on
-#pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 u32 fn_8037CEBC(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     s32 fn_8037D184(void *, s32);
     M2C_UNK fn_8037EEDC(void *, s32, s32);
     s32 fn_80379B6C(void);
+    u32 key;
     u32 fill;
-    u8 *dst;
     u8 mask;
     s32 count;
-    u32 key;
+    u8 *dst;
 
     dst = arg0;
     count = fn_8037D184(dst, 0);
@@ -12135,8 +12133,7 @@ u32 fn_8037CEBC(u8 *arg0, u32 arg1, u32 arg2, u8 arg3) {
     }
     return key;
 }
-#pragma use_lmw_stmw reset
-#pragma dont_inline reset
+#pragma opt_lifetimes reset
 
 void fn_8037CF54(s32 arg0) {
     extern s32 lbl_80570A88;
@@ -12160,7 +12157,7 @@ void fn_8037CF68(s32 arg0) {
     }
 }
 
-#pragma dont_inline on
+#pragma opt_lifetimes off
 void *fn_8037CF7C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_8037D2CC(s32, s32, s32);
@@ -12172,25 +12169,25 @@ void *fn_8037CF7C(s32 arg0, s32 arg1) {
     extern s8 lbl_80570A91;
     extern s32 lbl_80570A94;
     void *var_r31;
-    s32 var_r30;
+    s32 size;
 
-    var_r30 = arg1;
-    if (var_r30 == 0) {
-        var_r30 = 0;
+    size = arg0;
+    if (arg1 == 0) {
+        arg1 = 0;
     }
     if (lbl_80570A94 != 0) {
-        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, arg0, var_r30);
+        var_r31 = (void *)fn_8037D2CC(lbl_80570A94, size, arg1);
     } else {
-        var_r31 = fn_8037DF48(arg0, 0x20, var_r30);
+        var_r31 = fn_8037DF48(size, 0x20, arg1);
         if (var_r31 == NULL) {
-            fn_80379D08(lbl_803DA3D0, var_r30);
+            fn_80379D08(lbl_803DA3D0, arg1);
         } else if (lbl_80570A88 & 1) {
             lbl_80570A8C = fn_8037CEBC(var_r31, lbl_80570A8C, (u8)lbl_80570A90, (u8)lbl_80570A91);
         }
     }
     return var_r31;
 }
-#pragma dont_inline reset
+#pragma opt_lifetimes reset
 void *fn_8037D034(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_8037D2CC(s32, s32, s32);
