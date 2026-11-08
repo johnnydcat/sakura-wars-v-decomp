@@ -1780,7 +1780,7 @@ void fn_80388D7C(f32 *arg0, const f32 *arg1, s32 arg2) {
     arg0[3] = arg1[3];
 }
 
-M2C_UNK fn_80388E20(void) {
+void fn_80388E20(void) {
 f32 pos[4],dir[4],c[4];
 Color4b color;
 u32 count=0,mask=0,used=0,n=4;
@@ -3332,7 +3332,7 @@ void fn_8038CDD8(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
 #pragma use_lmw_stmw reset
 
 void fn_8038D0F4(void) {
-    M2C_UNK fn_80388E20();
+    void fn_80388E20();
     M2C_UNK fn_80394B80(M2C_UNK);
     M2C_UNK fn_8039B318();
     M2C_UNK fn_8039BF84();
@@ -3624,7 +3624,7 @@ void fn_8038DA18(s32 arg0, s32 arg1) {
 }
 
 void fn_8038DA60(void) {
-    M2C_UNK fn_803A1B84();
+    void fn_803A1B84();
     fn_803A1B84();
 }
 
@@ -13402,7 +13402,7 @@ s32 fn_803A193C(void *arg0, s32 arg1, void *arg2) {
 void *fn_803A1974(void *arg0) {
     M2C_UNK fn_803A21D0(void *, s32);
     void fn_8038D90C(void *);
-    M2C_UNK fn_803AA9CC(void *);
+    void fn_803AA9CC(void *);
     u32 temp_r3;
 
     fn_803A21D0(arg0, 1);
@@ -13453,7 +13453,7 @@ s32 fn_803A19DC(s32 arg0, s32 arg1) {
 }
 
 #pragma global_optimizer on
-M2C_UNK fn_803A1B84(void *arg0) {
+void fn_803A1B84(void *arg0) {
  void fn_803AABF8(void*);
  void *q;
  s32 zero;
@@ -17488,7 +17488,7 @@ s32 fn_803AA9C0(void) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_803AA9CC(void *arg0) {
+void fn_803AA9CC(void *arg0) {
     s32 off;
     u32 i;
     u32 j;

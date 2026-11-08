@@ -25558,7 +25558,7 @@ void *fn_8011D1F0(void *arg0) {
     return arg0;
 }
 
-M2C_UNK fn_8011D234(void *arg0, s32 arg1) {
+void fn_8011D234(void *arg0, s32 arg1) {
     typedef struct { f32 v[44]; } Tbl803BD0B0;
     typedef struct { s32 v[11]; } Tbl803BD160;
     extern s32 lbl_8056FFBC;
@@ -27082,7 +27082,7 @@ void *fn_80120054(void *arg0) {
 }
 
 #pragma fp_contract off
-s32 fn_801200A4(s32 arg0, s32 arg1) {
+void fn_801200A4(s32 arg0, s32 arg1) {
     typedef struct { f32 v[5]; } F5;
     typedef struct { f32 v[6]; } F6;
     M2C_UNK fn_801AF724(void *, s32, s32, s32, s32, f32, f32, f32);
@@ -28086,7 +28086,7 @@ void fn_80122818(s32 arg0) {
 }
 
 void fn_80122820(s32 arg0, s32 arg1) {
-    M2C_UNK fn_801200A4(s32, s32);
+    void fn_801200A4(s32, s32);
     fn_801200A4(arg0 - 0x34, arg1);
 }
 
@@ -38112,7 +38112,7 @@ void *fn_80137534(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 void fn_801375B4(s32 arg0) {
     M2C_UNK fn_801BFFF8(s32);
-    M2C_UNK fn_801379A4(s32, M2C_UNK);
+    void fn_801379A4(s32, M2C_UNK);
 
     fn_801BFFF8(arg0);
     if (M2C_FIELD(arg0, u32 *, 0xAC) & 1) {
@@ -38123,7 +38123,7 @@ void fn_801375B4(s32 arg0) {
 }
 
 void fn_80137608(s32 arg0) {
-    M2C_UNK fn_801379A4(s32, M2C_UNK);
+    void fn_801379A4(s32, M2C_UNK);
     M2C_UNK fn_801C01AC();
     fn_801C01AC();
     fn_801379A4(arg0, 1);
@@ -38283,7 +38283,7 @@ s32 fn_80137934(s32 arg0) {
 #pragma dont_inline off
 #pragma global_optimizer on
 #pragma opt_common_subs off
-extern "C" M2C_UNK fn_801379A4(s32 arg0, s32 arg1) {
+extern "C" void fn_801379A4(s32 arg0, s32 arg1) {
 #pragma cplusplus off
     extern s32 lbl_8056FFBC;
     s32 i;
@@ -46310,7 +46310,7 @@ void fn_80147ED8(void *arg0) {
 
 void fn_80147F20(void *arg0) {
     M2C_UNK fn_8014895C(void *);
-    M2C_UNK fn_80149350();
+    void fn_80149350();
     s32 fn_8014BFF0();
     s32 temp_r0;
 
@@ -46879,7 +46879,7 @@ s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
     return 0;
 }
 #pragma use_lmw_stmw reset
-s32 fn_80149350(void *self) {
+void fn_80149350(void *self) {
     s32 fn_8019F284(s32, s32);
     void *fn_801A60F4(void *);
     s32 fn_80148A1C(void *, s32);

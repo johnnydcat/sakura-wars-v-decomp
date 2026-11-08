@@ -1427,7 +1427,7 @@ M2C_UNK fn_8009AEFC(Variant *arg0, s32 arg1, s32 arg2) {
 #pragma auto_inline off
 #pragma global_optimizer off
 #pragma opt_propagation off
-M2C_UNK fn_8009AFF8(void **arg0,s32 value) {
+void fn_8009AFF8(void **arg0,s32 value) {
 Variant *arg1=(Variant *)value;
 M2C_UNK fn_803AC664(void **,const char *,...);
 s32 fn_803ACD98(void *,const char *,s32,M2C_UNK);
@@ -1957,7 +1957,7 @@ void fn_8009C748(void *arg0) {
 void fn_8009C750(void *arg0,s32 arg1,s32 arg2) {
 M2C_UNK fn_803AC664(void**,const char*,...);
 M2C_UNK fn_803AC148(void**,s32,s32);
-M2C_UNK fn_8009AFF8(void**,s32);
+void fn_8009AFF8(void**,s32);
 s32 fn_800A6B60(void);
 M2C_UNK fn_800A40B4(s32,const char*);
 s32 fn_803ACD98(void*,const char*,s32,M2C_UNK);
@@ -2039,7 +2039,7 @@ other=msg;if(other && --M2C_FIELD(other,s32*,8)==0)fn_8037D0E8(other,0);
 void fn_8009CB30(void *arg0) {
     s32 fn_800A6B60(void);
     M2C_UNK fn_800A40B4(s32, const char *);
-    M2C_UNK fn_8009AFF8(void **, s32);
+    void fn_8009AFF8(void **, s32);
     M2C_UNK fn_803AC664(void **, const char *, ...);
     extern const char lbl_803B8AD8[];
     void *msg;
@@ -2360,7 +2360,7 @@ void fn_8009D888(void *arg0,s32 arg1) {
 s32 fn_8021C530(s32,s32);s32 fn_8021AD08(char*,u32,const char*,...);
 char *fn_8021C4B8(char*,const char*);
 s32 fn_800A6B60(void);M2C_UNK fn_800A40B4(s32,const char*);
-M2C_UNK fn_8009AFF8(void**,s32);
+void fn_8009AFF8(void**,s32);
 extern const char lbl_803B8BCC[];
 char textA[512],padA[512],textB[512],padB[512];
 void *first,*second,*replacement;
@@ -4030,7 +4030,7 @@ if((s32)&v2.obj!=0){obj=v2.obj;if(obj!=NULL){count=M2C_FIELD(obj,s32*,8)-1;M2C_F
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-M2C_UNK fn_800A19D4(void *arg0) {
+void fn_800A19D4(void *arg0) {
     s32 fn_800A6B60(void);
     s32 fn_800A3B68(void *, s32, s32, s32, s32);
     void *fn_800A3CB4(s32, s32);
@@ -4111,7 +4111,7 @@ M2C_UNK fn_800A19D4(void *arg0) {
 #pragma use_lmw_stmw reset
 
 void fn_800A1B60(void) {
-    M2C_UNK fn_800A19D4();
+    void fn_800A19D4();
     fn_800A19D4();
 }
 

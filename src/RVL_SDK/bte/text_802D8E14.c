@@ -12846,7 +12846,7 @@ void fn_802F9174(u32 arg0,void *arg1) {
  u8 fn_802FC324(void*,void*,void*);
  void fn_802FC898(void*,void*);
  void fn_802FD570(void*,s32);
- M2C_UNK fn_802FA1A8(void*,M2C_UNK,M2C_UNK);
+ void fn_802FA1A8(void*,M2C_UNK,M2C_UNK);
  u8 *messages=lbl_8041F088;
  s32 index=arg0-0x40;
  void *p;
@@ -12930,7 +12930,7 @@ void fn_802F9548(void *arg0, u16 arg1) {
 M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     void fn_802F95A8(void *, s32, u8 *);
     void fn_802F97BC(s32, s32, s16 *);
-    M2C_UNK fn_802F9978(M2C_UNK, M2C_UNK, s16 *);
+    void fn_802F9978(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9AA0(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9C14(M2C_UNK, M2C_UNK, s16 *);
     void fn_802F9D34(M2C_UNK, M2C_UNK, s16 *);
@@ -13053,7 +13053,7 @@ default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C
 
 #pragma push
 #pragma switch_tables on
-M2C_UNK fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
+void fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     void fn_802D87A0(void *, const void *, u32);
     void fn_802D87C0(void *, const void *, u32, u32);
@@ -13311,7 +13311,7 @@ void fn_802FA0B8(void *arg0, void *arg1) {
     }
 }
 #pragma pop
-M2C_UNK fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
+void fn_802FA1A8(void *arg0,M2C_UNK arg1,M2C_UNK arg2) {
  void fn_802FA238();
  void fn_802FA3AC();
  void fn_802FA548();
@@ -13847,7 +13847,7 @@ void fn_802FB348(M2C_UNK arg0, s16 arg1) {
 void fn_802FB374(void *arg0, s32 arg1) {
     
     void *fn_802F88B0();
-    M2C_UNK fn_802FA1A8(void *, M2C_UNK, M2C_UNK);
+    void fn_802FA1A8(void *, M2C_UNK, M2C_UNK);
     void *temp;
 
     temp = fn_802F88B0();
@@ -13861,7 +13861,7 @@ void fn_802FB374(void *arg0, s32 arg1) {
 void fn_802FB3DC(void *arg0, s32 arg1, M2C_UNK arg2, u16 arg3) {
     M2C_UNK fn_802F7EFC(void *, s32);
     void *fn_802F88B0();
-    M2C_UNK fn_802FA1A8(void *, M2C_UNK, M2C_UNK);
+    void fn_802FA1A8(void *, M2C_UNK, M2C_UNK);
     void *temp;
     u16 sp8;
 
@@ -13986,13 +13986,13 @@ void fn_802FB778(s32 arg0, s32 arg1, s32 arg2) {
 #pragma pop
 void fn_802FB810(void *arg0, s32 arg1) {
 void *fn_802F88B0();
-M2C_UNK fn_802FA1A8(void*,s32,s32);
+void fn_802FA1A8(void*,s32,s32);
 fn_802FA1A8(fn_802F88B0(),12,0);
 }
 
 void fn_802FB83C(s32 a,s32 b,s32 c) {
 void *fn_802F88B0();
-M2C_UNK fn_802FA1A8(void*,s32,s32);
+void fn_802FA1A8(void*,s32,s32);
 fn_802FA1A8(fn_802F88B0(),14,c);
 }
 
@@ -14653,7 +14653,7 @@ void fn_802FD2C4(void *arg0) {
 #pragma scheduling reset
 void fn_802FD388(void *arg0) {
  M2C_UNK fn_802F9564(M2C_UNK,M2C_UNK,s16 *);
- M2C_UNK fn_802FA1A8(void *,s32,s32);
+ void fn_802FA1A8(void *,s32,s32);
  switch(M2C_FIELD(arg0,u16 *,0x14)) {
  case 11: fn_802F9564(M2C_FIELD(arg0,s32 *,0x10),5,0); return;
  case 12: fn_802FA1A8(M2C_FIELD(arg0,void **,0x10),5,0); return;
@@ -14662,7 +14662,7 @@ void fn_802FD388(void *arg0) {
 
 #pragma peephole off
 void fn_802FD3C4(void *arg0,void *arg1,s8 arg2) {
- M2C_UNK fn_802FA1A8(void *,s32,s32);
+ void fn_802FA1A8(void *,s32,s32);
  s8 sp8=arg2; u8 v;
  if(M2C_FIELD(arg1,u8 *,1)) {
  v=M2C_FIELD(arg1,u8 *,0x68);

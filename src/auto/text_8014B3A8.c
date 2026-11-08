@@ -798,7 +798,7 @@ void fn_8014C468(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) |= 0x80000000;
 }
 
-M2C_UNK fn_8014C4BC(void *arg0, s32 arg1) {
+void fn_8014C4BC(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(const char *, ...);
     void fn_8014DAE0(void *);
     void fn_8014E4EC(void *, s32);
@@ -1977,7 +1977,7 @@ void fn_8014E9F8(s32 arg0) {
 #pragma dont_inline off
 
 void fn_8014EA00(s32 arg0, s32 arg1) {
-    M2C_UNK fn_8014C4BC(void *, s32);
+    void fn_8014C4BC(void *, s32);
     fn_8014C4BC((void *) (arg0 - 0x34), arg1);
 }
 
@@ -3668,7 +3668,7 @@ void fn_80151C38(void *arg0) {
     }
 }
 
-s32 fn_80151CFC(void *arg0, s32 arg1, s32 arg2) {
+void fn_80151CFC(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_801685E8(s32, s32);
     M2C_UNK fn_80165234(s32, s32);
     s32 off;
@@ -3756,7 +3756,7 @@ extern "C" void fn_80151E18(void *arg0, void *arg1) {
 #pragma cplusplus off
 }
 void fn_80151FD4(void *arg0, s32 arg1) {
-    M2C_UNK fn_80151CFC(void *, s32, s32);
+    void fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
 
     fn_80151CFC(arg0, 0, fn_801523E0(arg0, arg1, 0));
@@ -3812,7 +3812,7 @@ fn_80151CFC(arg0,11,fn_801523E0(arg0,(s32)arg1,3));
 
 #pragma push
 void fn_80152358(void *arg0, s32 arg1) {
-    M2C_UNK fn_80151CFC(void *, s32, s32);
+    void fn_80151CFC(void *, s32, s32);
     s32 fn_801523E0(void *, s32, s32);
     s32 id;
 

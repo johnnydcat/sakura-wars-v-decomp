@@ -1567,7 +1567,7 @@ void fn_802ADDA0(void *arg0) {
 }
 
 u32 fn_802ADE90(void *arg0) {
-    M2C_UNK fn_802AE2F0(void *, s32, s32, void *, void *);
+    void fn_802AE2F0(void *, s32, s32, void *, void *);
     u32 fn_80295DB0(s32, void *);
     M2C_UNK fn_80295400(s32, s32);
     M2C_UNK fn_802963D0(s32, void *);
@@ -1678,7 +1678,7 @@ void fn_802AE150(void *arg0, f32 *arg1, f32 *arg2, f32 farg0, f32 farg1) {
 }
 
 #pragma dont_inline off
-M2C_UNK fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
+void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     M2C_UNK fn_802939F0();
     s32 fn_80294240();
     f32 send[4];

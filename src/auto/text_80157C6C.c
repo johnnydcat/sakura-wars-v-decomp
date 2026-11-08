@@ -507,7 +507,7 @@ void fn_80158064(void *arg0) {
     void fn_801595B4(void *);
     s32 fn_8019F284(s32, s32);
     f32 fn_80381560(s32);
-    M2C_UNK fn_80159B94(void *, s32, f32);
+    void fn_80159B94(void *, s32, f32);
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80573058;
     void *r;
@@ -807,7 +807,7 @@ extern struct Entry804027B8 lbl_804027B8[];
 extern const f32 lbl_80573060,lbl_8057306C,lbl_80573048;
 M2C_UNK fn_800B8A9C(void*,s32);
 M2C_UNK fn_80165394(void*,s32,s32,s32,f32,f32);
-M2C_UNK fn_80159420(void*,s32,s32,f32);
+void fn_80159420(void*,s32,s32,f32);
 struct Entry804027B8 *e=&lbl_804027B8[arg1];
 void *data,*obj,*positionObj; s16 rem,count,step,level; s32 adjust; f32 pos,frame,zero; u32 flags;
 if(arg2<1 || arg2>10) {M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[e->index],u32*,0xf0)&=~0x8000;return;}
@@ -830,7 +830,7 @@ fn_80159420(arg0,arg1,e->enabled,lbl_80573054);
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
 M2C_UNK fn_801590DC(void *arg0,f32 arg1) {
- M2C_UNK fn_80159420(void*,s32,s32,f32);
+ void fn_80159420(void*,s32,s32,f32);
  void *data=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
  s16 level=GetGaugeLevel((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),0);
  if((M2C_FIELD(data,u32*,0x60)&0x10) && !(M2C_FIELD(data,u32*,0xA4)&2) && M2C_FIELD(data,s16*,0x74)<M2C_FIELD(data,s16*,0x72)) {
@@ -849,7 +849,7 @@ M2C_UNK fn_801590DC(void *arg0,f32 arg1) {
 }
 
 M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
-    M2C_UNK fn_80159420(void *, s32, s32, f32);
+    void fn_80159420(void *, s32, s32, f32);
     s32 fn_8019F284(s32, s32);
     extern s32 lbl_8056FFBC;
     s16 level;
@@ -879,7 +879,7 @@ M2C_UNK fn_8015927C(void *arg0, f32 farg0) {
 
 #pragma push
 #pragma global_optimizer on
-M2C_UNK fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
+void fn_80159420(void *arg0, s32 arg1, s32 arg2, f32 farg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
     M2C_UNK fn_801654C8(void *, s32, s32, f32, f32, f32);
     extern struct Entry804027B8 lbl_804027B8[];
@@ -1077,7 +1077,7 @@ void fn_80159660(void *arg0, s32 arg1) {
  }
  }
 }
-s32 fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
+void fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
     f32 fn_8039DF18(f32);
     M2C_UNK fn_8000ED4C(const char *,...);
     extern struct Entry804027B8 lbl_804027B8[];
@@ -1163,7 +1163,7 @@ done:
 void fn_80159EE8(void *arg0, f32 farg0) {
     M2C_UNK fn_801590DC(void *, f32);
     M2C_UNK fn_8015927C(void *, f32);
-    M2C_UNK fn_80159B94(void *, s32, f32);
+    void fn_80159B94(void *, s32, f32);
     s32 saved;
 
     saved = lbl_80402718[1].flag;
@@ -1178,7 +1178,7 @@ void fn_80159EE8(void *arg0, f32 farg0) {
 M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
     s32 fn_8015B594(const void *);
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
-    M2C_UNK fn_8015A0F0(Obj8015 *, s32, s32, f32);
+    void fn_8015A0F0(Obj8015 *, s32, s32, f32);
     s32 fn_8015ABE4(void *, s32);
     extern const f32 lbl_8057305C;
     void *temp;
@@ -1224,7 +1224,7 @@ M2C_UNK fn_80159F58(void *arg0, f32 farg0) {
     }
 }
 
-M2C_UNK fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
+void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     typedef struct { s32 type; f32 a, b, c; s32 cur; s32 angle; } Rot8015;
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_8057305C;
@@ -2336,7 +2336,7 @@ void fn_8015C4D0(void *arg0) { void fn_8015B170(void *, s32); s32 fn_8019F284(s3
 
 void fn_8015C538(void *arg0) {
     void fn_801583F8(void *);
-    M2C_UNK fn_80159B94(void *, s32, f32);
+    void fn_80159B94(void *, s32, f32);
     extern s32 lbl_8056FF88;
     extern f32 lbl_805730C0;
     void *temp;

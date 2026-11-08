@@ -1317,7 +1317,7 @@ found:
 
 void fn_80331A00(void *arg0, s32 arg1, u32 arg2) {
     s32 fn_80331AC0(void *, void *, u32);
-    M2C_UNK fn_80331B90(void *, s32, u16);
+    void fn_80331B90(void *, s32, u16);
     s32 glyph;
     void *node;
 
@@ -1408,7 +1408,7 @@ static inline void GetGlyphInl_unused(void *font, s32 out, u16 code) {
     M2C_FIELD(out, u16 *, 0x12) = py + 1;
 }
 
-M2C_UNK fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
+void fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     u32 py;
     u32 px;
     u32 sheetNo;

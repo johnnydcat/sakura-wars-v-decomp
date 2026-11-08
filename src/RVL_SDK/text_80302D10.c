@@ -10131,7 +10131,7 @@ s32 fn_803151D0(void *arg0) {
     return M2C_FIELD(arg0, u8 *, 0x1F) & 1;
 }
 
-M2C_UNK fn_803151E0(u8 *arg0,s32 arg1,s32 arg2) {
+void fn_803151E0(u8 *arg0,s32 arg1,s32 arg2) {
 extern void *__GXData;
 extern u8 lbl_8056F7D0[8],lbl_8056F7D8[8],lbl_8056F7E0[8],lbl_8056F7E8[8],lbl_8056F7F0[8],lbl_8056F7F8[8],lbl_8056F800[8];
 u32 a,b,c,d,e,f; void *tlut; void *gx;
@@ -10174,7 +10174,7 @@ M2C_FIELD(gx,u16*,2)=0;
 
 #pragma global_optimizer off
 M2C_UNK fn_80315350(u8 *arg0, s32 arg1) {
- M2C_UNK fn_803151E0(u8 *, s32, s32);
+ void fn_803151E0(u8 *, s32, s32);
  s32 result=M2C_FIELD(__GXData, s32 (**)(u8 *, s32), 0x518)(arg0,arg1);
  fn_803151E0(arg0,result,arg1);
 }
