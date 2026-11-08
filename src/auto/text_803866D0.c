@@ -12051,7 +12051,7 @@ f32 fn_8039ECE0(void *arg0, s32 arg1) {
     return lbl_80575B98 * (f32) v;
 }
 #pragma scheduling reset
-f32 fn_8039EDB4(const void *arg0,s32 input,f32 time,f32 end) {
+f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
  extern f32 lbl_80575BA8,lbl_80575BAC;
  f32 startTime, duration;
@@ -12104,7 +12104,7 @@ f32 fn_8039EDB4(const void *arg0,s32 input,f32 time,f32 end) {
 #pragma opt_prologue reset
 #pragma scheduling 750
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
- f32 fn_8039EDB4(const void*,s32,f32,f32);
+ f32 fn_8039EDB4(s32,s32,f32,f32);
 
  s32 index;
  f32 temp1;
@@ -12133,7 +12133,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4((const void*)curve,index,time,scale);
+ if(curve) *arg0+=fn_8039EDB4(curve,index,time,scale);
  }
  curves++; values++;
  }
@@ -14810,6 +14810,8 @@ s32 fn_803A3628(void *arg0, void *arg1) {
 
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma peephole off
 s32 fn_803A36C0(f32 *arg0, void *arg1) {
     u16 sp8;
     s32 x;
@@ -14827,6 +14829,7 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     *arg0 = (f32) ((b + c) + (a + d) + (((x >> 9) & 8) + ((x >> 0xB) & 4) + (((x >> 0xF) & 1) + ((x >> 0xD) & 2))));
     return 1;
 }
+#pragma pop
 
 void fn_803A3764(s32 high,u32 low,void *arg2) {
 s64 type=(s64)(((u64)(u32)high<<32)|low);
