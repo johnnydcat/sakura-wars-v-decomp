@@ -9046,6 +9046,7 @@ s32 fn_80398D20(void *arg0,s32 arg1,u8 *arg2) {
 void fn_8039EBFC(); void DCFlushRange(void *,u32);
 u8 second[512],first[512];
 u8 *src;
+u16 raw;
 u32 i,index,size,offset;
 u32 flushSize;
 u8 bits;u16 count;
@@ -9078,11 +9079,11 @@ plane1=first;
 for(i=0;i<M2C_FIELD(arg0,u16 *,0x16);i++) {
 if(M2C_FIELD(arg0,u16 *,0x16)>16) index=(i&0xE7)|((i<<1)&0x10)|((i>>1)&8); else index=i;
 {
-u16 raw=((u16 *)arg2)[index];
-u32 v=(u16)__lhbrx(&raw,0);
+u32 v;
 u32 b,g,r;
 u8 a;
 u16 out;
+raw=((u16 *)arg2)[index];v=(u16)__lhbrx(&raw,0);
 a=-((v>>15)&1);
 g=((v>>2)&0xF8)|3; r=((v>>7)&0xF8)|3; b=((v<<3)&0xF8)|3;
 if(a>=0xE0) out=((b<<7)&0x7C00)|((g<<2)&0x3E0)|(0x8000|((r>>3)&31));
@@ -13560,7 +13561,7 @@ void fn_803A1BF8(void) {
 
 void *fn_803A1BFC(void *arg0) {
     M2C_UNK fn_803A25A0(void *, s32);
-    M2C_UNK fn_803AAD04(void *);
+    void fn_803AAD04(void *);
     void fn_803A1BF8();
     u32 temp_r3;
 
