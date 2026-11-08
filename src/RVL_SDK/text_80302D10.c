@@ -2897,6 +2897,8 @@ motor0:M2C_FIELD(block,s32*,12)=1;fn_80307570((void*)lbl_80570530);return;
 #pragma global_optimizer reset
 
 void fn_80307B20();
+#pragma push
+#pragma switch_tables on
 void fn_80307570(void *arg0) {
     extern volatile u32 lbl_805704A0;
     extern u32 lbl_80570534;
@@ -2938,24 +2940,6 @@ void fn_80307570(void *arg0) {
     lbl_80570534 = (u32) fn_80307570;
     state = M2C_FIELD(arg0, u32 *, 8);
     switch (state) {
-    case 0:
-    case 1:
-    case 4:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-        break;
     case 2:
     case 3:
     case 5:
@@ -3145,9 +3129,11 @@ void fn_80307570(void *arg0) {
         break;
     }
 }
+#pragma pop
 
 #pragma global_optimizer off
 
+#pragma global_optimizer off
 #pragma global_optimizer off
 void fn_80307B20(u32 arg0) {
     M2C_UNK OSDisableInterrupts(void);
@@ -3402,6 +3388,7 @@ void fn_80307B20(u32 arg0) {
     fn_803044A0(0x27, 0, 0);
     DVDLowRequestError(fn_80304D30);
 }
+#pragma global_optimizer reset
 #pragma global_optimizer reset
 
 #pragma dont_inline on
@@ -7289,6 +7276,15 @@ s32 fn_803103B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(temp_r3, s32 *, 0x108) = 0;
     return fn_8033C1C0(arg0, arg1, arg2, (M2C_UNK *)_isfsFuncCb, temp_r3);
 }
+
+s32 fn_80310460(s32 arg0, u32 arg1) {
+    s32 fn_8033C4D0(s32, u32);
+    if (arg1 == 0 || (arg1 & 0x1F) != 0) {
+        return -0x65;
+    }
+    return fn_8033C4D0(arg0, arg1);
+}
+
 #pragma push
 #pragma use_lmw_stmw off
 s32 fn_80310480(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -7512,10 +7508,11 @@ void *GXInit(void *base, u32 size) {
         u32 dirtyState;
     } GXInitData;
     static s32 shutdownFuncRegistered;
-    GXTlutRegionInit *tlut;
+    u32 reg;
     GXInitData *gx;
     GXInitData *g2;
     GXInitData *g;
+    GXTlutRegionInit *tlut;
     u32 i;
     u32 freqBase;
     u32 hid2;
@@ -7528,10 +7525,11 @@ void *GXInit(void *base, u32 size) {
     gx->unk5E4 = 0;
     gx->unk5E8 = 0;
     GXSetMisc(1, 0);
-    __cpReg = (void *)0xCC000000;
-    __piReg = (void *)0xCC003000;
-    __peReg = (volatile u16 *)0xCC001000;
-    __memReg = (volatile u16 *)0xCC004000;
+    reg = 0xCC000000u;
+    __cpReg = (void *)reg;
+    __piReg = (void *)(reg + 0x3000);
+    __peReg = (volatile u16 *)(reg + 0x1000);
+    __memReg = (volatile u16 *)(reg + 0x4000);
     __GXFifoInit();
     GXInitFifoBase(FifoObj_804E63E0, base, size);
     GXSetCPUFifo(FifoObj_804E63E0);
