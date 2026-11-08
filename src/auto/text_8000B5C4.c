@@ -25014,6 +25014,8 @@ s32 fn_80041B94(void) {
     return 0x3D;
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_80041B9C(void *arg0) {
     M2C_UNK fn_803A11D0();
     void fn_803A12B0(void *, void *, f32);
@@ -25030,10 +25032,8 @@ void fn_80041B9C(void *arg0) {
     u16 count;
     void *obj;
 
-    SetVec3(&a, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)));
-    a.w=lbl_805712D8;
-    SetVec3(&b, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14)));
-    b.w=lbl_805712D8;
+    SetVec4_80031B38(&a, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)), lbl_805712D8);
+    SetVec4_80031B38(&b, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14)), lbl_805712D8);
     obj = M2C_FIELD(arg0, void **, 0x28);
     count = M2C_FIELD(obj, u16 *, 0x54);
     if (count <= 1) {
@@ -25050,6 +25050,7 @@ void fn_80041B9C(void *arg0) {
     cnt2 = M2C_FIELD(obj, u16 *, 0x56);
     fn_803A1308((u8 *) arg0 + 0x30, &a, &b, fn_80381588(cnt2) / fn_80381588(count - 1));
 }
+#pragma pop
 
 void fn_80041D54(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039E338(s32, s32, s32);
@@ -27213,13 +27214,13 @@ s32 fn_80046808(void) {
 }
 
 void fn_80046810(s32 *arg0) {
-    M2C_UNK fn_80046998();
+    void fn_80046998();
     fn_80046998();
     *arg0 |= 0x10000000;
 }
 
 void fn_80046848(void *arg0, f32 farg0) {
-M2C_UNK fn_80046998(); s32 fn_80381544(f32);
+void fn_80046998(); s32 fn_80381544(f32);
 extern const f32 lbl_80571398;
 extern const f32 lbl_8057139C;
 s32 y; s32 z; u32 raw;
