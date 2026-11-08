@@ -2147,7 +2147,7 @@ void fn_802DC8C8(u8 *arg0) {
  if(fn_802EE880((s32)fn_802DDD78)==0) {
   M2C_FIELD(lbl_804D8CA8,void **,0x224)=M2C_FIELD(arg0,void **,0x30);
   sp8=0;
-  for(i=0;i!=16;i+=8) {
+  for(i=0;i<16;i+=8) {
    p=lbl_804D8CA8 + (u8)i*0x20;
    q=lbl_804D8CA8 + (u8)i;
    p[0x2C]=1; p[0x26]=0xFF; p[0x22]=i;   q[0x214]=0x10;
@@ -10271,7 +10271,7 @@ void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
 #pragma dont_inline on
 #pragma global_optimizer off
 #pragma push
-#pragma scheduling 750
+#pragma dont_inline off
 void fn_802F2100(void *arg0,u32 event,void *data) {
  extern char lbl_8041DF50[],lbl_8041DF78[];
  void fn_802E7454(s32); void fn_802F6854(void*);
@@ -10280,15 +10280,12 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
  void fn_802F62D8(void*,s32,s32,u32);
  M2C_UNK fn_802D5CB0(s32);
  u8 *callback;
- u8 *timer;
  if(lbl_804DBFA0[0]>=4U)fn_802D87A0((void*)0x80003,lbl_8041DF50,event);
  switch(event) {
  case 3:
  fn_802E7454((s32)(M2C_FIELD(arg0,u8**,0x10)+0x2a));fn_802F6854(arg0);break;
  case 7:
- timer=(u8*)arg0+0x18;
- M2C_FIELD(arg0,u32*,4)=4;
- fn_802D8D90(timer,3,60);
+ BtePortStartTimer(arg0,(u8*)arg0+0x18,4,3,60);
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,lbl_8041DF78,M2C_FIELD(arg0,u16*,0x14));
  callback=M2C_FIELD(arg0,u8**,0x30);
  M2C_FIELD(callback,void (**)(void*,u16,u16,u8),4)(M2C_FIELD(arg0,u8**,0x10)+0x2a,M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(callback,u16*,2),M2C_FIELD(arg0,u8*,0x36));break;
@@ -15605,7 +15602,7 @@ u8 fn_802FEE18(s32 arg0,u16 count,u16 *values) {
  for(i=0;i<count;i++,values++) {
  *p++=0x19;
  *p++=(u8)(*values>>8);
- *p++=(u8)*(s16 *)values;
+ *p++=(u8)*(volatile u16 *)values;
  }
  return fn_802FE9A8(arg0,1,6,p-buffer,buffer);
 }
