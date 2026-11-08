@@ -1067,30 +1067,6 @@ void fn_802D9C48(u8 *arg0) {
 #pragma dont_inline on
 #pragma scheduling reset
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void BteStartNameRequest9E6C(void) {
-    s16 *fn_802D5A20(s32);
-    M2C_UNK fn_802D92C0(s32);
-    void fn_802E347C(void *, s32);
-    void fn_802DA994(u8 *);
-    u8 *base = lbl_804D8AF8;
-    if (((u8 (*)(void *, s32))fn_802E347C)(M2C_FIELD(base,u8 **,4)+2,(s32)fn_802DA994)!=1) {
-        u8 *addr;
-        s16 *p;
-        fn_802D92FC((s32)(base+0x58));
-        addr=M2C_FIELD(base,u8 **,4)+2;
-        p=fn_802D5A20(0x110);
-        if(p) {
-            fn_802D8E14((u8 *)p+8,addr);
-            ((u8 *)p)[0xE]=0;
-            p[0]=0x204;
-            fn_802D92C0((s32)p);
-        }
-    }
-}
-#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
@@ -12465,7 +12441,7 @@ void fn_802F7AE0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #pragma pop
 #pragma push
-#pragma dont_inline off
+#pragma opt_propagation off
 void fn_802F7BF8(void *a,u8 b,void *arg2) {
 void *fn_802F88B0(s32,u32);
 s32 fn_802F89FC(void*,s32,s32);
@@ -12487,7 +12463,7 @@ if(flags&2) events|=fn_802F83CC(p); }
 p[0x64]|=12;
 if(data[1]) events|=M2C_FIELD(p,u32*,0x88)&0x40;
 if(events) { cb=M2C_FIELD(p,void (**)(s32,u8),0x8c); if(cb) cb(events,p[0]); }
-if(lbl_804DC788[0x414]>=4) { u8 v=p[0x5f]; LogPortFlags802F7BF8(0x90003,lbl_8041EDC0,v); }
+if(lbl_804DC788[0x414]>=4) { u8 v=p[0x5f]; ((void (*)(u32,void*,s32,s32,s32,s32))fn_802D8800)(0x90003,lbl_8041EDC0,v&1,(v>>1)&1,(v>>2)&1,(v>>3)&1); }
 }
 }
 #pragma pop
@@ -15351,10 +15327,10 @@ u8 fn_802FEE18(s32 arg0,u16 count,u16 *values) {
  u8 buffer[160];
  u8 *p=buffer;
  u16 i;
- for(i=0;i<count;i++) {
+ for(i=0;i<count;i++,values++) {
  *p++=0x19;
  *p++=(u8)(*values>>8);
- *p++=(u8)*values++;
+ *p++=(u8)(*values&0xFF);
  }
  return fn_802FE9A8(arg0,1,6,p-buffer,buffer);
 }
