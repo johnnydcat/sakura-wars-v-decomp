@@ -1597,6 +1597,7 @@ default:return 0;
 }
 
 #pragma dont_inline on
+#pragma global_optimizer off
 s32 fn_80009C68(s32 arg0) {
     extern const IdEntry lbl_803B32F8[];
     const IdEntry *p = lbl_803B32F8;
@@ -1609,6 +1610,7 @@ s32 fn_80009C68(s32 arg0) {
     }
     return fn_80009C68(0);
 }
+#pragma global_optimizer reset
 
 void fn_80009CB4(void) {
 
@@ -2344,13 +2346,15 @@ s32 fn_8000B214(void *arg0, u32 arg1) {
 
 #pragma cplusplus on
 extern "C" u32 fn_8001ED38(s32);
+#pragma cplusplus on
+#pragma opt_lifetimes off
 extern "C" void fn_8000B2C0(void *arg0, s32 arg1) {
     DelObj4 *obj;
     s32 off;
-    s32 zero;
 
     if (arg1 < 0) {
         u32 i;
+        s32 zero;
         i = 0;
         off = 0;
         zero = 0;
@@ -2361,13 +2365,16 @@ extern "C" void fn_8000B2C0(void *arg0, s32 arg1) {
             off += 4;
         }
     } else if ((u32)arg1 < fn_8001ED38(M2C_FIELD(arg0, s32 *, 0x64))) {
-        obj = *(DelObj4 **)(M2C_FIELD(arg0, u8 **, 0x68) + arg1 * 4);
+        off = arg1 * 4;
+        obj = *(DelObj4 **)(M2C_FIELD(arg0, u8 **, 0x68) + off);
         if (obj != NULL) {
             delete obj;
-            *(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + arg1 * 4) = 0;
+            *(s32 *)(M2C_FIELD(arg0, u8 **, 0x68) + off) = 0;
         }
     }
 }
+#pragma opt_lifetimes reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 
 s32 fn_8000B3AC(void *arg0, u32 arg1) {
