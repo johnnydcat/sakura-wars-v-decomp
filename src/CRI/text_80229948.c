@@ -14264,36 +14264,11 @@ s32 fn_8024587C(void) {
     return RunCallbacks(0);
 }
 
-#pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma use_lmw_stmw on
 s32 fn_80245900(void) {
-    struct HookSlot (*slots)[6];
-    struct HookSlot *slot;
-    s32 i;
-    s32 result;
-    s32 (*fn)(s32);
-    s32 arg;
-    s32 *running;
-    HookState *state;
-
-    state = &lbl_80460E38;
-    result = 0;
-    slots = state->slots;
-    running = state->running;
-    for (i = 0, slot = slots[1]; i < 6; i++, slot++) {
-        fn = slot->fn;
-        arg = slot->arg;
-        if (fn) {
-            running[1] = 1;
-            result |= fn(arg);
-            running[1] = 0;
-        }
-    }
-    state->counts[1]++;
-    return result;
+return RunSlots(&s_slots[0][0],s_running,s_counts,1);
 }
-#pragma opt_common_subs reset
-#pragma opt_propagation reset
+#pragma use_lmw_stmw reset
 M2C_UNK fn_80245990(s32 arg0, s32 arg1) {
     s32 result;
     s32 i;
