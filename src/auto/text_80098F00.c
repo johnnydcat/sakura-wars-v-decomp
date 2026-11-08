@@ -3504,12 +3504,15 @@ void fn_800A07C0(void *arg0) {
         M2C_FIELD(arg0, u16 *, 0x2BC) |= 0x80;
         fn_8009AE54((s32) arg0 + 0x29C, r);
     } else {
-        s32 x, y;
-        if (M2C_FIELD(arg0, s32 *, 0x24) == 0) x = M2C_FIELD(arg0, s32 *, 0x14);
-        else if (M2C_FIELD(arg0, s32 *, 0x24) == 1) x = (s32) M2C_FIELD(arg0, f32 *, 0x14);
+        s32 x;
+        s32 y;
+        x = M2C_FIELD(arg0, s32 *, 0x24);
+        if (x == 0) x = M2C_FIELD(arg0, s32 *, 0x14);
+        else if (x == 1) x = (s32) M2C_FIELD(arg0, f32 *, 0x14);
         else x = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x38) == 0) y = M2C_FIELD(arg0, s32 *, 0x28);
-        else if (M2C_FIELD(arg0, s32 *, 0x38) == 1) y = (s32) M2C_FIELD(arg0, f32 *, 0x28);
+        y = M2C_FIELD(arg0, s32 *, 0x38);
+        if (y == 0) y = M2C_FIELD(arg0, s32 *, 0x28);
+        else if (y == 1) y = (s32) M2C_FIELD(arg0, f32 *, 0x28);
         else y = 0;
         if (x <= y) r = (Variant *) ((s32) arg0 + 0x14);
         else r = (Variant *) ((s32) arg0 + 0x28);
