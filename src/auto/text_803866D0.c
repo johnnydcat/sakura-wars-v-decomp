@@ -4876,7 +4876,6 @@ s32 fn_80390640(void *arg0, void *const *arg1, const void *arg2) {
 s32 fn_803906C0(void *arg0, void *const *arg1, void *arg2, void *const *arg3, f32 farg0, f32 farg1) {
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
     void fn_8038E078(s32, s32, s32, s32, f32);
-    M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
     s32 fn_8038E7DC(void *, void *);
     extern s32 lbl_80570BB0;
     s32 buf;
