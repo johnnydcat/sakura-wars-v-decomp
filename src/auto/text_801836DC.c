@@ -26827,7 +26827,6 @@ extern "C" void fn_801B9ECC(void *arg0) {
 #pragma dont_inline off
 #pragma inline_depth 8
 extern "C" void fn_801BA068(void *arg0) {
-    s32 fn_801CD344(s32, s32);
     extern const f32 lbl_80573764, lbl_80573768;
     extern f32 lbl_8057376C, lbl_80573770;
     extern const char lbl_803C3550[];
