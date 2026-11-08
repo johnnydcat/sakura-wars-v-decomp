@@ -14336,7 +14336,6 @@ s32 fn_800241D8(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_strength_reduction off
-#pragma scheduling 7400
 /* Constructor uses the offset loop form. */
 extern "C" s32 fn_80024224(void *__restrict arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80024ABC(void *,s32);
@@ -25091,7 +25090,7 @@ s32 fn_80041B94(void) {
 }
 
 #pragma opt_common_subs reset
-#pragma scheduling 750
+#pragma opt_lifetimes off
 void fn_80041B9C(void *arg0) {
     M2C_UNK fn_803A11D0();
     void fn_803A12B0(void *, void *, f32);
@@ -25126,7 +25125,7 @@ void fn_80041B9C(void *arg0) {
     cnt2 = M2C_FIELD(obj, u16 *, 0x56);
     fn_803A1308((u8 *) arg0 + 0x30, &a, &b, fn_80381588(cnt2) / fn_80381588(count - 1));
 }
-#pragma scheduling reset
+#pragma opt_lifetimes reset
 
 void fn_80041D54(s32 arg0, s32 arg1) {
     M2C_UNK fn_8039E338(s32, s32, s32);
@@ -29789,10 +29788,10 @@ void fn_8004C0F8(void *arg0, f32 farg0) {
 void fn_8004C408(void *);
 extern const f32 lbl_80571460;
 void *p;
-u32 u0; f32 v0;
-u32 u1; f32 v1;
-u32 u2; f32 v2;
-u32 u3; f32 v3;
+s32 u0; f32 v0;
+s32 u1; f32 v1;
+s32 u2; f32 v2;
+s32 u3; f32 v3;
 u32 cnt, index, raw, mode, initial;
 f32 remain,rawf,t,fcheck,fa,fb,fc;
 if (!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
@@ -29811,8 +29810,8 @@ fn_8004C408(arg0);
 }
 remain=M2C_FIELD(arg0,f32*,0x4C)-M2C_FIELD(arg0,f32*,0x50);
 M2C_FIELD(arg0,f32*,0x50)=farg0;
-M2C_FIELD(arg0,f32*,0x4C)=remain;
 p=M2C_FIELD(arg0,void**,0x48);
+M2C_FIELD(arg0,f32*,0x4C)=remain;
 rawf=M2C_FIELD(p,f32*,8);
 v0=rawf; u0=__lwbrx(&v0,0);
 fcheck=*(f32*)&u0;
@@ -29825,7 +29824,8 @@ v2=rawf; u2=__lwbrx(&v2,0);
 fb=*(f32*)&u2;
 v1=rawf; u1=__lwbrx(&v1,0);
 fa=*(f32*)&u1;
-t=fn_800232F0(arg0,(((M2C_FIELD(p,u32*,4)>>24)&0xFF)|((M2C_FIELD(p,u32*,4)>>8)&0xFF00))|((M2C_FIELD(p,u32*,4)<<24)|((M2C_FIELD(p,u32*,4)<<8)&0xFF0000)),(((mode>>24)&0xFF)|((mode>>8)&0xFF00))|((mode<<24)|((mode<<8)&0xFF0000)),fa-remain,fb,fc);
+raw=M2C_FIELD(p,u32*,4);
+t=fn_800232F0(arg0,(((raw>>24)&0xFF)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)),(((mode>>24)&0xFF)|((mode>>8)&0xFF00))|((mode<<24)|((mode<<8)&0xFF0000)),fa-remain,fb,fc);
 M2C_FIELD(arg0,f32*,0x38)=t*(M2C_FIELD(arg0,f32*,0x40)-M2C_FIELD(arg0,f32*,0x3C))+M2C_FIELD(arg0,f32*,0x3C);
 }
 done:
