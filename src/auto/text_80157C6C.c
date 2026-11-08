@@ -134,7 +134,7 @@ adjust=step; rem=count%step; if(rem) adjust=rem;
 return (s16)(count+(step-adjust))/step;
 }
 static inline s16 GaugeMax(void *data) {
-s16 adjust,rem,count,step;
+s16 step,count,rem,adjust;
 step=M2C_FIELD(data,s16*,0x7E); count=M2C_FIELD(data,s16*,0x7C);
 adjust=step; rem=count%step; if(rem) adjust=rem;
 return (s16)(count+(step-adjust))/step;
@@ -968,7 +968,7 @@ void fn_80159660(void *arg0, s32 arg1) {
  s32 amount=0;
  f32 count,speed;
  void *node;
- s32 value,color,first,second,level;
+ s32 value,color,first,second;
  if(arg1==1) amount=GetGaugeLevel((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),0);
  else if(arg1==2) amount=1;
  else if(arg1==4) amount=GetGaugeLevel((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),1);
@@ -1046,14 +1046,13 @@ void fn_80159660(void *arg0, s32 arg1) {
  M2C_FIELD(table,s32*,0x98)=amount;
  M2C_FIELD(table,s32*,0x94)=0;
  {f32 scale=count/lbl_80573058;
- f32 rate=(lbl_8057305C/count)/lbl_80573074;
  M2C_FIELD(node,f32*,0x18)=lbl_80573054;
  M2C_FIELD(node,f32*,0x1C)=scale;
  M2C_FIELD(node,f32*,0x24)=lbl_80573054;
  M2C_FIELD(node,s32*,0x20)=1;
  M2C_FIELD(node,f32*,0x30)=scale;
  M2C_FIELD(node,f32*,0x34)=lbl_80573054;
- M2C_FIELD(node,f32*,0x28)=rate;
+ M2C_FIELD(node,f32*,0x28)=(lbl_8057305C/count)/lbl_80573074;
  M2C_FIELD(node,f32*,0x2C)=lbl_80573078; }
  fn_80165394(M2C_FIELD(arg0,void***,0x60)[1],0,1,-1,lbl_80573054,lbl_80573054);
  node=M2C_FIELD(arg0,void***,0x60)[1];
@@ -1065,14 +1064,10 @@ void fn_80159660(void *arg0, s32 arg1) {
  else if(arg1==2){fn_801590DC(arg0,lbl_80573054);fn_8015927C(arg0,lbl_80573054);}
  if(first!=-1) {
  fn_80159420(arg0,first,2,lbl_80573054);
- level=GetGaugeLevel((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),second);
- {s16 step,total,rem,adjust;
  node=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
- step=M2C_FIELD(node,s16*,0x7E);total=M2C_FIELD(node,s16*,0x7C);
- adjust=step;rem=total%step;if(rem)adjust=rem;
- if(level>(s16)((s16)(total+(step-adjust))/step))
+ arg1=GetGaugeLevel(node,second);
+ if(arg1>GaugeMax((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198))))
  fn_80159420(arg0,second,2,lbl_80573054);
- }
  }
  }
 }
@@ -1088,20 +1083,22 @@ void fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
     void *obj;
     f32 cur, dur, scale, speed;
     s32 var, level;
+    s32 v;
 
     slot = &lbl_80402718[arg1];
     if (arg1 == 0 || slot->flag != 0) goto done;
     if ((u32)(arg1 - 1) <= 2) {
-        s16 step, count, adjust, rem;
+        s16 rem, count, step;
+        s32 adjust;
         data = (void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
         step = M2C_FIELD(data, s16 *, 0x7E);
         count = M2C_FIELD(data, s16 *, 0x7C);
-        adjust = step;
         rem = count % step;
-        if (rem) adjust = rem;
+        adjust = rem ? rem : step;
         M2C_FIELD(slot, s32 *, 0x14) = (s16)((s16)(count + (step - adjust)) / step);
     }
-    if (M2C_FIELD(slot, volatile s32 *, 0x14) < 0 || M2C_FIELD(slot, volatile s32 *, 0x14) > 0xA) {
+    v = M2C_FIELD(slot, volatile s32 *, 0x14);
+    if (0 > v || 0xA < v) {
         s32 clamped;
         fn_8000ED4C(lbl_803C0480 + 0x1F);
         clamped = M2C_FIELD(slot, s32 *, 0x14);
@@ -1232,9 +1229,9 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_8057305C;
     extern const f32 lbl_80573054;
+    s32 angle;
     Rot8015 base;
     Rot8015 sub;
-    s32 angle;
     void *node;
     s32 offset;
     s32 i;
