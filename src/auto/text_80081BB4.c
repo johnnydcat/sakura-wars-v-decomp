@@ -4,18 +4,21 @@
 
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u32 unk0, unk4; Vec3 v; } Entry80081BB4;
-static Entry80081BB4 lbl_803E8F60[9] = {
-    { 1, 0, { 0.0f, 0.0f, 0.0f } },
-    { 1, 0, { 0.0f, 0.0f, 0.0f } },
-    { 1, 0, { 0.0f, 0.0f, 0.0f } },
-    { 1, 0, { 0.0f, 0.0f, 0.0f } },
-    { 1, 0, { 0.0f, 0.0f, 0.0f } },
-    { 1, 0, { 0.0f, 0.0f, 0.0f } },
-    { 1, 0, { 0.0f, 0.0f, 0.0f } },
-    { 1, 0, { 0.0f, 0.0f, 0.0f } },
-    { 1, 0, { 0.0f, 0.0f, 0.0f } },
+typedef struct { Entry80081BB4 e[9]; u32 pad; } Table80081BB4;
+static Table80081BB4 lbl_803E8F60 = {
+    {
+        { 1, 0, { 0.0f, 0.0f, 0.0f } },
+        { 1, 0, { 0.0f, 0.0f, 0.0f } },
+        { 1, 0, { 0.0f, 0.0f, 0.0f } },
+        { 1, 0, { 0.0f, 0.0f, 0.0f } },
+        { 1, 0, { 0.0f, 0.0f, 0.0f } },
+        { 1, 0, { 0.0f, 0.0f, 0.0f } },
+        { 1, 0, { 0.0f, 0.0f, 0.0f } },
+        { 1, 0, { 0.0f, 0.0f, 0.0f } },
+        { 1, 0, { 0.0f, 0.0f, 0.0f } },
+    },
+    1
 };
-static u8 lbl_803E8FB4_pad[4] = { 1 };
 static Vec3 lbl_803E8FB8 = { 1.0f, 0.0f, 0.0f };
 static Vec3 lbl_803E8FC4 = { 1.0f, 0.0f, 0.0f };
 static Vec3 lbl_803E8FD0 = { 1.0f, 0.0f, 0.0f };
@@ -24,10 +27,10 @@ extern const Vec3 lbl_803C9750;
 
 #pragma use_lmw_stmw on
 void fn_80081BB4(void) {
-    lbl_803E8F60[0].v = lbl_803E8FB8;
-    lbl_803E8F60[1].v = lbl_803E8FC4;
-    lbl_803E8F60[2].v = lbl_803E8FD0;
-    lbl_803E8F60[3].v = lbl_803E8FDC;
-    lbl_803E8F60[4].v = lbl_803C9750;
+    lbl_803E8F60.e[0].v = lbl_803E8FB8;
+    lbl_803E8F60.e[1].v = lbl_803E8FC4;
+    lbl_803E8F60.e[2].v = lbl_803E8FD0;
+    lbl_803E8F60.e[3].v = lbl_803E8FDC;
+    lbl_803E8F60.e[4].v = lbl_803C9750;
 }
 #pragma use_lmw_stmw reset
