@@ -1409,6 +1409,7 @@ static inline void GetGlyphInl_unused(void *font, s32 out, u16 code) {
 }
 
 void fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
+    u32 cellX,cellY;
     u32 py;
     u32 px;
     u32 sheetNo;
@@ -1423,8 +1424,10 @@ void fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
     cellsPerSheet = M2C_FIELD(sheet, u16 *, 0xC) * M2C_FIELD(sheet, u16 *, 0xE);
     sheetNo = arg2 / cellsPerSheet;
     rem = arg2 % cellsPerSheet;
-    px = (rem % M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[0] + 1);
-    py = (rem / M2C_FIELD(sheet, u16 *, 0xC)) * (sheet[1] + 1);
+    cellX=rem % M2C_FIELD(sheet,u16*,0xC);
+ px=cellX * (sheet[0]+1);
+    cellY=rem / M2C_FIELD(sheet,u16*,0xC);
+ py=cellY * (sheet[1]+1);
     M2C_FIELD(arg1, u32 *, 0) = M2C_FIELD(sheet, u32 *, 0x14) + sheetNo * M2C_FIELD(sheet, u32 *, 4);
     widths = GetCharWidthsInl(font, arg2);
     M2C_FIELD(arg1, u8 *, 4) = widths[0];
@@ -2585,11 +2588,14 @@ f32 fn_80333510(void *arg0, char *arg1) {
     return f[3] - f[1];
 }
 
-#pragma use_lmw_stmw off
-void fn_80333660(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma push
+#pragma opt_propagation off
+#pragma scheduling off
+void fn_80333660(Obj80333770 *arg0,f32 *out,s32 text,s32 count){
 M2C_UNK fn_80334540();
-s32 v0;
-s32 obj[24];
+Obj80333770 obj;
+Obj80333770 *copy;
+s32 v5C;
 s32 v58;
 s32 v54;
 f32 v50;
@@ -2599,79 +2605,79 @@ f32 v44;
 u8 v43;
 u8 v42;
 u16 v40;
-s32 v15;
-s32 v14;
-s32 v13;
-s32 v12;
-s32 v11;
-s32 v10;
-s32 v9;
-s32 v8;
-s32 v7;
-s32 v6;
-s32 v5;
-s32 v4;
-s32 v3;
-s32 v2;
-s32 v1;
-s32 v5C;
-v5C = M2C_FIELD(arg0, s32 *, 92);
-v0 = (s32) M2C_FIELD(arg0, void **, 0);
-v1 = M2C_FIELD(arg0, s32 *, 4);
-v2 = M2C_FIELD(arg0, s32 *, 8);
-v3 = M2C_FIELD(arg0, s32 *, 12);
-v4 = M2C_FIELD(arg0, s32 *, 16);
-v5 = M2C_FIELD(arg0, s32 *, 20);
-v6 = M2C_FIELD(arg0, s32 *, 24);
-v7 = M2C_FIELD(arg0, s32 *, 28);
-v8 = M2C_FIELD(arg0, s32 *, 32);
-v9 = M2C_FIELD(arg0, s32 *, 36);
-v10 = M2C_FIELD(arg0, s32 *, 40);
-v11 = M2C_FIELD(arg0, s32 *, 44);
-v12 = M2C_FIELD(arg0, s32 *, 48);
-v13 = M2C_FIELD(arg0, s32 *, 52);
-v14 = M2C_FIELD(arg0, s32 *, 56);
-v15 = M2C_FIELD(arg0, s32 *, 60);
-v40 = M2C_FIELD(arg0, u16 *, 64);
-v42 = M2C_FIELD(arg0, u8 *, 66);
-v43 = M2C_FIELD(arg0, u8 *, 67);
-v44 = M2C_FIELD(arg0, f32 *, 68);
-v48 = M2C_FIELD(arg0, s32 *, 72);
-v4C = M2C_FIELD(arg0, f32 *, 76);
-v50 = M2C_FIELD(arg0, f32 *, 80);
-v54 = M2C_FIELD(arg0, s32 *, 84);
-v58 = M2C_FIELD(arg0, s32 *, 88);
-M2C_FIELD(obj, s32 *, 0) = v0;
-M2C_FIELD(obj, s32 *, 4) = v1;
-M2C_FIELD(obj, s32 *, 8) = v2;
-M2C_FIELD(obj, s32 *, 12) = v3;
-M2C_FIELD(obj, s32 *, 16) = v4;
-M2C_FIELD(obj, s32 *, 20) = v5;
-M2C_FIELD(obj, s32 *, 24) = v6;
-M2C_FIELD(obj, s32 *, 28) = v7;
-M2C_FIELD(obj, s32 *, 32) = v8;
-M2C_FIELD(obj, s32 *, 36) = v9;
-M2C_FIELD(obj, s32 *, 40) = v10;
-M2C_FIELD(obj, s32 *, 44) = v11;
-M2C_FIELD(obj, s32 *, 48) = v12;
-M2C_FIELD(obj, s32 *, 52) = v13;
-M2C_FIELD(obj, s32 *, 56) = v14;
-M2C_FIELD(obj, s32 *, 60) = v15;
-M2C_FIELD(obj, u16 *, 64) = v40;
-M2C_FIELD(obj, u8 *, 66) = v42;
-M2C_FIELD(obj, u8 *, 67) = v43;
-M2C_FIELD(obj, f32 *, 68) = v44;
-M2C_FIELD(obj, s32 *, 72) = v48;
-M2C_FIELD(obj, f32 *, 76) = v4C;
-M2C_FIELD(obj, f32 *, 80) = v50;
-M2C_FIELD(obj, s32 *, 84) = v54;
-M2C_FIELD(obj, s32 *, 88) = v58;
-M2C_FIELD(obj, s32 *, 92) = v5C;
-fn_80334540(obj, arg1, arg2, arg3);
-fn_8032F9B0(obj, 0);
+s32 h15;
+s32 h14;
+s32 h13;
+s32 h12;
+s32 h11;
+s32 h10;
+s32 h9;
+s32 h8;
+s32 h7;
+s32 h6;
+s32 h5;
+s32 h4;
+s32 h3;
+s32 h2;
+s32 h1;
+s32 h0;
+h0=arg0->head[0];
+h1=arg0->head[1];
+h2=arg0->head[2];
+h3=arg0->head[3];
+h4=arg0->head[4];
+h5=arg0->head[5];
+h6=arg0->head[6];
+h7=arg0->head[7];
+h8=arg0->head[8];
+h9=arg0->head[9];
+h10=arg0->head[10];
+h11=arg0->head[11];
+h12=arg0->head[12];
+h13=arg0->head[13];
+h14=arg0->head[14];
+h15=arg0->head[15];
+v40=arg0->unk40;
+v42=arg0->unk42;
+v43=arg0->unk43;
+v44=arg0->unk44;
+v48=arg0->unk48;
+v4C=arg0->unk4C;
+v50=arg0->unk50;
+v54=arg0->unk54;
+v58=arg0->unk58;
+v5C=arg0->unk5C;
+copy=&obj;
+obj.head[0]=h0;
+obj.head[1]=h1;
+obj.head[2]=h2;
+obj.head[3]=h3;
+obj.head[4]=h4;
+obj.head[5]=h5;
+obj.head[6]=h6;
+obj.head[7]=h7;
+obj.head[8]=h8;
+obj.head[9]=h9;
+obj.head[10]=h10;
+obj.head[11]=h11;
+obj.head[12]=h12;
+obj.head[13]=h13;
+obj.head[14]=h14;
+obj.head[15]=h15;
+obj.unk40=v40;
+obj.unk42=v42;
+obj.unk43=v43;
+obj.unk44=v44;
+obj.unk48=v48;
+obj.unk4C=v4C;
+obj.unk50=v50;
+obj.unk54=v54;
+obj.unk58=v58;
+obj.unk5C=v5C;
+fn_80334540(copy,out,text,count);
+fn_8032F9B0(&obj,0);
 }
-
-#pragma use_lmw_stmw on
+#pragma pop
 
 #pragma use_lmw_stmw off
 void fn_80333770(void *arg0, s32 arg1, char *arg2) {
