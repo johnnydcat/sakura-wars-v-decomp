@@ -6212,7 +6212,7 @@ void fn_802C9480(s32 chan, void **out, u32 mode, void *arg3, s32 len) {
  s32 off=(u8)j*8;u8 *base=*out;u8 *q=base+off;s16 x=M2C_FIELD(q,s16*,8);
  if(x!=0 || M2C_FIELD(q,s16*,10)!=0x2ff) {
  u8 *p=base+off;
- f32 dx=(f32)x+M2C_FIELD((u8*)lbl_804AA400+channelOffset,f32*,0)-M2C_FIELD((u8*)lbl_804AA420+channelOffset,f32*,0);
+ f32 dx=(f32)x+M2C_FIELD((u8*)&lbl_804AA400+channelOffset,f32*,0)-M2C_FIELD((u8*)lbl_804AA420+channelOffset,f32*,0);
  f32 tmp;
  f32 dy=(f32)M2C_FIELD(p,s16*,10)+M2C_FIELD((u8*)lbl_804AA410+channelOffset,f32*,0)-M2C_FIELD((u8*)lbl_804AA430+channelOffset,f32*,0);
  tmp=dy*(f32)fn_80224434(lbl_80575308*M2C_FIELD((u8*)lbl_804AA440+channelOffset,f32*,0));
