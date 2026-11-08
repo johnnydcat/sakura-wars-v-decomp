@@ -7186,8 +7186,8 @@ s32 fn_802CD150(void) {
  if(notReady) return 0x16;
  p=base+0x8B8;
  memset(p+1,0,0x2BC);
- node=base;
  r=OSDisableInterrupts();
+ node=&base[0];
  temp=((u8 *)node)[0x12];
  OSRestoreInterrupts(r);
  base[0x8B8]=temp;
@@ -7887,8 +7887,8 @@ s32 fn_802CE780(void) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
- u8 *p; void *q; s32 offset; u8 *base; s32 i; s32 level;
- if((base=lbl_804AA480)[0xE]==0) {
+ u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
+ if(base[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
  if((u32)i<=9) p=base+0xE4+offset;
@@ -8902,7 +8902,8 @@ fn_802DBA3C(0,1);
 
 #pragma global_optimizer on
 #pragma push
-#pragma opt_common_subs on
+#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
@@ -9947,16 +9948,16 @@ void fn_802D3590(u32 arg0) {
     if (lbl_805703D8 != 1) {
         OSRegisterVersion(lbl_8056F688);
         ticks = *(u32 *)0x800000F8 / 4 / 125000;
-        lbl_80570400 = 0;
-        lbl_805703F8 = 0;
-        lbl_805703F0 = 0;
-        lbl_805703E8 = 0;
-        lbl_805703E0 = 0;
         lbl_80570404 = ticks * 0x7B24 / 8000;
+        lbl_80570400 = 0;
         lbl_805703FC = ticks * 0xA428 / 8000;
+        lbl_805703F8 = 0;
         lbl_805703F4 = ticks * 0xA410 / 8000;
+        lbl_805703F0 = 0;
         lbl_805703EC = ticks * 0xF618 / 8000;
+        lbl_805703E8 = 0;
         lbl_805703E4 = ticks * 0xBB8 / 8000;
+        lbl_805703E0 = 0;
         *(volatile u32 *)0xCD006C00 &= ~0x15;
         *(volatile u32 *)0xCD006C04 = 0;
         *(volatile u32 *)0xCD006C0C = 0;
@@ -11404,8 +11405,8 @@ void fn_802D6860(u32 arg0) {
     u8 *base;
     u8 *root=lbl_804AC628;
     u32 index4;
-    u8 *page;
     u8 *entry;
+    u8 *page;
     u8 i;
     u8 *arr8;
     u8 count;
@@ -11413,9 +11414,7 @@ void fn_802D6860(u32 arg0) {
     base = root + 0x54;
     if(arg0 >= 9 || (index4=(u8)arg0*4, page=base+0x30000, M2C_FIELD(page + index4, s32 *, -0x75E4)==0)) return;
     fn_802D71D0();
-    page=base+0x30000;
-    entry = page + (u8)arg0 * 16;
-    if (M2C_FIELD(entry, u16 *, -0x7668) == 0) {
+    if (M2C_FIELD((entry = (page=base+0x30000) + (u8)arg0 * 16), u16 *, -0x7668) == 0) {
         cleared=0;
         M2C_FIELD(entry, u16 *, -0x766C) = cleared;
         M2C_FIELD(entry, u16 *, -0x766A) = cleared;
