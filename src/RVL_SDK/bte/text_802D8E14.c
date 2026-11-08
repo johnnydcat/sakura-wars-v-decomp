@@ -128,7 +128,7 @@ extern u8 lbl_8041E590[];
 s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
 extern const u16 lbl_803D7C30[];
-typedef struct BteSearchUuid {u16 size; u16 pad; u16 uuid; u8 rest[14];} BteSearchUuid;
+typedef struct BteSearchUuid {u16 size; u16 pad; union { u16 uuid; u32 uuid32; u8 uuid128[16]; }; } BteSearchUuid;
 typedef u16 SdpInitCount;
 typedef struct SdpInitDatabase { u32 size, remaining; void *record; u16 uuidCount, reserved; BteSearchUuid uuids[3]; u16 attrCount, attrs[12]; u8 pad66[2]; void *free; } SdpInitDatabase;
 typedef struct BteCallbacks10 { u32 word[10]; } BteCallbacks10;
@@ -1955,7 +1955,7 @@ else if(arg0==5){mask=*(u16*)(lbl_803D7B90+4);fn_802DF548(arg3,&mask);}
 }
 for(i=1;i<=lbl_8056F6B8[1];i++){p=lbl_8056F6B8+i*3;if(arg1==p[0] && (p[1]==255 || arg2==p[1]))break;}
 if(i>lbl_8056F6B8[1])return;
-for(n=0;n<3;n++){off=(u8)n*32;p=lbl_804D8B74+off;if(p[0xB6] && fn_802D8E48(p+0xB0,arg3)==0){fn_802D92FC((s32)(lbl_804D8B74+off)+0x98);p[0xB6]=0;break;}}
+for(n=0;n<3;n++){off=(u8)n*32;p=lbl_804D8B74+off;if(p[0xB6] && fn_802D8E48(p+0xB0,arg3)==0){fn_802D92FC((s32)p+0x98);p[0xB6]=0;break;}}
 off=i*3;mode=arg0*8;
 if(!(lbl_8056F6BC+lbl_8056F6B8[off+2]*74)[mode+2])return;
 for(j=0;j<lbl_804D8C78[0];j++){p=lbl_804D8C78+j*9;if(arg1==p[7] && arg2==p[8] && fn_802D8E48(p+1,arg3)==0)break;}
