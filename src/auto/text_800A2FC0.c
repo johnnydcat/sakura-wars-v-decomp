@@ -63,15 +63,6 @@ static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
     if (pos < size) value |= p[3];
     return value;
 }
-static inline void WriteBoundedWord(u8 *base, u32 size, const u32 *pos, u32 value) {
-    if (pos[0] + 3 < size) *(base + pos[0] + 3) = value;
-    value >>= 8;
-    if (pos[0] + 2 < size) *(base + pos[0] + 2) = value;
-    value >>= 8;
-    if (pos[0] + 1 < size) *(base + pos[0] + 1) = value;
-    value >>= 8;
-    if (pos[0] < size) base[pos[0]] = value;
-}
 #pragma pop
 #pragma push
 #pragma dont_inline off
@@ -7105,7 +7096,7 @@ s32 *fn_800BE5A4(s32 *);
 s32 index;
 u8 *table;
 u32 end;
-u32 b,size;
+u32 b,a,size;
 void *p;
 s32 *cur;
 u32 offset;
@@ -7121,13 +7112,13 @@ if(!M2C_FIELD(arg0,s32 *,0x30)) goto fail;
 table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x2C),(s32)table,M2C_FIELD(arg0,s32 *,0x24)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x30),(s32)table+M2C_FIELD(arg0,s32 *,0x24)*4,M2C_FIELD(arg0,s32 *,0x24)*4);
-size=arg1[1];b=arg1[2];
+a=arg1[1];b=arg1[2];
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);
 offset=(b>>24)|(offset&0xffffff00);
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 cur=(s32 *)((u8 *)arg1+offset);
-size=((size>>24)|((size>>8)&0xff00))|((size<<24)|((size<<8)&0xff0000));
 end=size+(u32)cur;
 for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
