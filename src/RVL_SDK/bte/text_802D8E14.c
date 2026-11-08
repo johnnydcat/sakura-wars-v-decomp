@@ -1330,7 +1330,7 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
- M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
+ M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
  p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
@@ -15275,8 +15275,8 @@ return 0;
 #pragma push
 #pragma opt_propagation off
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
- u16 i;u8 *length;s32 j;
- *out=0x35; length=++out; ++out;
+ u16 i;u8 *length;s32 j; u8 *start=out;
+ out++; length=out++; *start=0x35;
  for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
