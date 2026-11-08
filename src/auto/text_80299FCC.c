@@ -1,5 +1,9 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+static inline void ClearSequenceSlots(void **slots) {
+    s32 i;
+    for (i=0;i<16;i++) slots[i]=0;
+}
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
  M2C_FIELD(p,s32 *,4)=0;
@@ -1242,9 +1246,9 @@ fn_80351AB0(fn_802A7B20()+0x354);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
+RangeNode *node;
 s32 begin=start;
 s32 end=begin+size;
-RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()->next) {
@@ -2068,7 +2072,7 @@ f32 fn_8029D000(void *arg0) {
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
- else if(phase<0x60) { const u8 *entry=lbl_803D5610+phase; value=-entry[-0x40]; }
+ else if(phase<0x60) { const u8 *entry=(const u8 *)((s32)phase+(s32)lbl_803D5610); value=-entry[-0x40]; }
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
  result*=M2C_FIELD(arg0,f32 *,0);
@@ -3026,20 +3030,18 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    u8 *base;
     s32 i;
-    M2C_UNK result;
+    s32 j;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
-    base = lbl_80415C70;
     M2C_FIELD(arg0, s32 *, 0xB4) = 0;
     M2C_FIELD(arg0, s32 *, 0xB8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     M2C_FIELD(arg0, s32 *, 0xC4) = 0;
-    M2C_FIELD(arg0, void **, 0) = base;
-    M2C_FIELD(arg0, void **, 0xBC) = base + 0x24;
-    M2C_FIELD(arg0, void **, 0xC8) = base + 0x38;
+    M2C_FIELD(arg0, void **, 0) = lbl_80415C70;
+    M2C_FIELD(arg0, void **, 0xBC) = lbl_80415C70 + 0x24;
+    M2C_FIELD(arg0, void **, 0xC8) = lbl_80415C70 + 0x38;
     M2C_FIELD(arg0, s8 *, 0xCC) = 0;
     M2C_FIELD(arg0, s8 *, 0xCD) = 0;
     M2C_FIELD(arg0, s8 *, 0xCE) = 0;
@@ -3061,11 +3063,10 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0U;
+    for (j = 0; j < 16; j++) {
+        M2C_FIELD(arg0, s32 *, 0x100 + j * 4) = j * 0;
     }
-    result = (M2C_UNK) arg0;
-    return result;
+    return (M2C_UNK) arg0;
 }
 
 #pragma scheduling reset
@@ -3473,7 +3474,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  i=0;
  offset=0;
  do {
- slot=(void *)((u32)arg0+(i<<2));
+ slot=(void *)((u32)arg0+offset);
  channel=M2C_FIELD(slot,void**,0x100);
  if(channel) {
  fn_802A1520(channel);
@@ -3490,7 +3491,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  }
  if(M2C_FIELD(channel,u8*,5)!=0) busy=1;
  }
- i++;
+ i++; offset+=4;
  } while(i<16);
  if(busy==0) {fn_80351AB0(fn_802A7B20()+0x354);return 1;}
  fn_80351AB0(fn_802A7B20()+0x354);
