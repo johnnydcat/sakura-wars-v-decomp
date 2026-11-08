@@ -16870,25 +16870,27 @@ void fn_800C4170(s32 arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 
 #pragma cplusplus on
-#pragma opt_common_subs off
 extern "C" void fn_800C4224(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
+    void *end = (u8 *)arg0 + 0x54;
     s32 remainder = arg2 % 3;
     void *node = M2C_FIELD(arg0, void **, 0x50);
-    while (node != (void *)((u8 *)arg0 + 0x54)) {
-        if (M2C_FIELD(node, void **, 0x14) == arg1 &&
-            M2C_FIELD(node, void **, 0x18) == (void *)arg3 &&
-            M2C_FIELD(node, s32 *, 0x20) == arg4 &&
-            remainder == M2C_FIELD(node, s32 *, 0x1C) % 3) {
-            M2C_FIELD(M2C_FIELD(node, void **, 0x24), void **, 0x28) = M2C_FIELD(node, void **, 0x28);
-            M2C_FIELD(M2C_FIELD(node, void **, 0x28), void **, 0x24) = M2C_FIELD(node, void **, 0x24);
-            if (M2C_FIELD(arg0, void **, 0xC0) == node) M2C_FIELD(arg0, s32 *, 0x14) = 6;
-            delete (VDeleteC4224 *)node;
-            return;
+    while (node != end) {
+        if (M2C_FIELD(node, void **, 0x14) == arg1) {
+            if (M2C_FIELD(node, void **, 0x18) == (void *)arg3) {
+                if (M2C_FIELD(node, s32 *, 0x20) == arg4) {
+                    if (remainder == M2C_FIELD(node, s32 *, 0x1C) % 3) {
+                        M2C_FIELD(M2C_FIELD(node, void **, 0x24), void **, 0x28) = M2C_FIELD(node, void **, 0x28);
+                        M2C_FIELD(M2C_FIELD(node, void **, 0x28), void **, 0x24) = M2C_FIELD(node, void **, 0x24);
+                        if (M2C_FIELD(arg0, void **, 0xC0) == node) M2C_FIELD(arg0, s32 *, 0x14) = 6;
+                        delete (VDeleteC4224 *)node;
+                        return;
+                    }
+                }
+            }
         }
         node = M2C_FIELD(node, void **, 0x28);
     }
 }
-#pragma opt_common_subs reset
 #pragma cplusplus reset
 void fn_800C42F0(void *arg0) {
     M2C_UNK fn_80379D08(const char *, ...);
@@ -17753,8 +17755,8 @@ void fn_800C6094(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, f32 *, 0x60) = lbl_80571F78;
     M2C_FIELD(arg0, s32 *, 4) = flags | 4;
-    if (idx >= 0)
-        fn_800C3A38(M2C_FIELD(arg0, s32 *, 0x7C), M2C_FIELD(arg0, void **, 0x14), idx);
+    if (idx < 0) return;
+    fn_800C3A38(M2C_FIELD(arg0, s32 *, 0x7C), M2C_FIELD(arg0, void **, 0x14), idx);
 }
 
 #pragma push
@@ -26144,12 +26146,10 @@ extern "C" void fn_800D8D14(void *arg0) {
     case 1:
         p = M2C_FIELD(arg0, VTask **, 0x38);
         if (!(M2C_FIELD(p, u32 *, 4) & 0x80000000)) {
-            if (p == NULL) {
-                goto after_call;
+            if (p != NULL) {
+                p->v11();
+                *(VTask * volatile *)((u8 *)arg0 + 0x38) = (VTask *) NULL;
             }
-            p->v11();
-after_call:
-            *(VTask * volatile *)((u8 *)arg0 + 0x38) = (VTask *) NULL;
             flags = (M2C_FIELD(arg0, volatile u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
             state = M2C_FIELD(arg0, s32 *, 0x34);
             M2C_FIELD(arg0, volatile u32 *, 4) = flags;
@@ -35805,7 +35805,7 @@ s32 arg0;
 
 #pragma cplusplus on
 extern "C" void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
-    register u32 i;
+    u32 i;
     u32 bit;
     u32 base;
     u32 result;
@@ -35818,8 +35818,7 @@ extern "C" void fn_800EE1B8(u8 *arg0, u32 arg1, void *arg2) {
     }
     exp = M2C_FIELD(arg2, u32 *, 0);
     mod = M2C_FIELD(arg2, u32 *, 4);
-    i = 0;
-    for (; i < arg1; i++, arg0++) {
+    for (i = 0; i < arg1; i++, arg0++) {
         v = *arg0 + 1;
         result = 1;
         if (exp & 1) {
