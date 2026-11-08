@@ -717,13 +717,13 @@ static inline u64 SwapU64R(u64 v) {
         u64 q;
         u32 w[2];
     } r;
-    u32 b;
     u32 a;
+    u32 b;
 
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(&a, 0);
     b = ((u32 *)&v)[1];
     r.w[0] = __lwbrx(&b, 0);
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(&a, 0);
     return r.q;
 }
 
@@ -14896,7 +14896,7 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    v.q = SwapU64(*arg0);
+    v.q = SwapU64Local(*arg0);
     M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.q & 3];
     M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
     return 1;
