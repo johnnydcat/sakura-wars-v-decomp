@@ -292,6 +292,49 @@ void fn_800755D4(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma dont_inline off
+void fn_80075644(void *arg0,void *arg1,u8 *arg2){
+ void fn_80090B48(void*,void*);
+ s8 *grpName,*itmName;
+ u8 *root;
+ void *g;
+ u8 *grp;
+ void *it;
+ u8 *itm;
+ root=PushStringArg75(arg1,(s8*)arg2);
+ PushIntArg75(root,M2C_FIELD(arg0,s32*,0x9C));
+ g=M2C_FIELD(arg0,void**,0x98);
+ if(g){
+  grpName=(s8*)lbl_803E8478;
+  while(g){
+   grp=PushStringArg75(root,grpName);
+   PushIntArg75(grp,M2C_FIELD(g,s32*,0));
+   PushIntArg75(grp,M2C_FIELD(g,s32*,0xC));
+   it=M2C_FIELD(g,void**,8);
+   if(it){
+    itmName=(s8*)lbl_8056F028;
+    while(it){
+     itm=PushStringArg75(grp,itmName);
+     PushIntArg75(itm,M2C_FIELD(it,s32*,4));
+     PushIntArg75(itm,M2C_FIELD(it,s32*,8));
+     PushIntArg75(itm,M2C_FIELD(M2C_FIELD(it,void**,0),s32*,0x124));
+     PushIntArg75(itm,M2C_FIELD(M2C_FIELD(it,void**,0),u16*,0x11C)&0x8000);
+     PushIntArg75(itm,M2C_FIELD(M2C_FIELD(it,void**,0),u16*,0x11C)&0x4000);
+     PushIntArg75(itm,M2C_FIELD(M2C_FIELD(it,void**,0),u16*,0x11C)&0x2000);
+     fn_80090B48(itm,M2C_FIELD(it,void**,0));
+     it=M2C_FIELD(it,void**,0xC);
+    }
+   }
+   g=M2C_FIELD(g,void**,0x10);
+  }
+ }
+}
+#pragma dont_inline on
+
+#pragma use_lmw_stmw on
 #pragma dont_inline on
 void fn_80075B00(void *arg0) {
 void fn_803AD26C(void *); s32 fn_803AD36C(void *);
