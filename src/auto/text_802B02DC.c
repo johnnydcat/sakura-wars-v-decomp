@@ -164,43 +164,32 @@ arg1->unk10=lbl_805751E8;
 return 1;
 }
 #pragma cplusplus reset
+#pragma opt_propagation off
 s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
-    void fn_802AFBA0(void *, s32);
-    s32 fn_802AFC20(void *, u32);
-    void fn_802AFCB0(void *, s32);
-    void fn_802AFCD0(void *, u32);
-    s32 fn_802AFCE0(void *, s32, s32);
-    struct {
-        void *unk0;
-        void *unk4;
-    } reader;
-    s32 entry;
-    s32 file;
-    u32 *table;
-    s32 offset;
-    u32 ptr;
-
-    table = M2C_FIELD(arg0, u32 **, 8);
-    if (table == NULL) {
-        fn_802AFBA0(&reader, arg3);
-        offset = fn_802AFC20(&reader, arg1);
-        if (offset == 0) {
-            return 0;
-        }
-        fn_802AFCB0(&entry, offset);
-        return fn_802AFCE0(&entry, arg2, 0);
-    }
-    if (M2C_FIELD(*(void **) arg0, u16 *, 6) >= 0x101) {
-        if (arg1 >= table[2]) {
-            return 0;
-        }
-        ptr = table[arg1 + 3] + (u32) table;
-    } else {
-        ptr = table[arg1 + 2] + (u32) table;
-    }
-    fn_802AFCD0(&file, ptr);
-    return fn_802AFCE0(&file, arg2, arg3);
+void fn_802AFBA0(void*,s32); s32 fn_802AFC20(void*,u32);
+void fn_802AFCB0(void*,s32); void fn_802AFCD0(void*,u32);
+s32 fn_802AFCE0(void*,s32,s32);
+struct { void *unk0; void *unk4; } reader;
+s32 entry,file;
+u32 *table;
+s32 offset;
+u32 ptr;
+table=M2C_FIELD(arg0,u32**,8);
+if(table==NULL){
+fn_802AFBA0(&reader,arg3);
+offset=fn_802AFC20(&reader,arg1);
+if(offset==0)return 0;
+fn_802AFCB0(&entry,offset);
+return fn_802AFCE0(&entry,arg2,0);
 }
+if(M2C_FIELD(*(void**)arg0,u16*,6)>=0x101){
+if(arg1>=table[2])return 0;
+offset=table[arg1+3]; ptr=offset+(u32)table;
+}else{offset=table[arg1+2]; ptr=offset+(u32)table;}
+fn_802AFCD0(&file,ptr);
+return fn_802AFCE0(&file,arg2,arg3);
+}
+#pragma opt_propagation reset
 
 void *fn_802B06F0(void *arg0) {
     M2C_UNK fn_80298840();
@@ -854,10 +843,6 @@ void *fn_802B19A0(void *arg0, s32 arg1) {
 s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
     f32 fn_802B3220(void *);
     f32 fn_802B3840(void *);
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f2;
-    f32 cnv;
     f32 temp_f1;
     f32 temp_f31;
     f32 temp_f30;
@@ -883,13 +868,17 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
             } else {
                 var_f1 = fn_802B3220(temp_r31);
             }
-            cnv = (f32)temp_r30;
-            temp_f4 = M2C_FIELD(temp_r31, f32 *, 0x2C);
-            temp_f3 = M2C_FIELD(arg2, f32 *, 8);
-            temp_f1 = cnv * var_f1;
-            temp_f4 = temp_f4 - temp_f3;
-            temp_f2 = temp_f1 * (f32) ((s32) (temp_f4 / temp_f1) + 1);
-            M2C_FIELD(temp_r31, f32 *, 0x2C) = (f32) (temp_f3 + temp_f2);
+            {
+                f32 period = (f32) temp_r30 * var_f1;
+                f32 base;
+                f32 pos;
+                f32 add;
+                pos = M2C_FIELD(temp_r31, f32 *, 0x2C);
+                base = M2C_FIELD(arg2, f32 *, 8);
+                pos -= base;
+                add = period * (f32) ((s32) (pos / period) + 1);
+                M2C_FIELD(temp_r31, f32 *, 0x2C) = base + add;
+            }
         }
         return 1;
     default:
