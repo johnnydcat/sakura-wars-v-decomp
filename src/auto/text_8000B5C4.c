@@ -10,6 +10,10 @@ static inline void PrintCompEntry8006EB54(s32 *a, s32 *b, char *base, void *p, f
         M2C_FIELD(p, s32 *, 0x94), M2C_FIELD(p, s32 *, 0x98),
         b[M2C_FIELD(p, s32 *, 0xA4)], M2C_FIELD(p, s32 *, 0xAC));
 }
+static inline void PrintPair8006E780(void *self, s32 *x, s32 *y, const char *fmt, f32 a, f32 b) {
+    fn_8039F0F0((f32)*x, (f32)*y, fmt, a, b);
+    *y += M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0xc);
+}
 #pragma pop
 s32 fn_8038155C();
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
@@ -18978,7 +18982,7 @@ break;
 M2C_FIELD(arg0,f32*,0x40)=lbl_80571120/fn_8003101C(arg0,off,
 SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0),
 SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+1));
-SetVec4_80031B38((u8*)arg0+0x44,
+SetTrackVec4_800582EC((f32*)((u8*)arg0+0x44),
 fn_8003101C(arg0,off+1,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+4),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+5)),
 fn_8003101C(arg0,off+2,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+8),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+9)),
 fn_8003101C(arg0,off+3,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xC),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xD)),
@@ -18988,7 +18992,7 @@ fn_8003101C(arg0,off+5,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+2),Sw
 fn_8003101C(arg0,off+6,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+6),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+7)),
 fn_8003101C(arg0,off+7,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xA),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xB)),
 fn_8003101C(arg0,off+8,SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xE),SwapF32p_8004747C((f32*)M2C_FIELD(arg0,void**,0x2C)+0xF)));
-SetVec4_80031B38((u8*)arg0+0x54,
+SetTrackVec4_800582EC((f32*)((u8*)arg0+0x54),
 lbl_80571124*(v[0]-M2C_FIELD(arg0,f32*,0x44)),
 lbl_80571124*(v[1]-M2C_FIELD(arg0,f32*,0x48)),
 lbl_80571124*(v[2]-M2C_FIELD(arg0,f32*,0x4C)),
