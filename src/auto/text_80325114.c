@@ -1708,9 +1708,6 @@ void fn_80328FA0(void *arg0, u8 arg1, const s32 *arg2) {
 
 #pragma push
 #pragma opt_propagation off
-static inline u8 *Row80329000(void *obj, u32 v) {
-    return M2C_FIELD(obj, u8 **, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0));
-}
 void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
     u32 v;
     u8 *p;
