@@ -21316,18 +21316,19 @@ void fn_800CF050(void*);
 extern s32 lbl_803ECE9C[3];
 extern const f32 lbl_80572008, lbl_8057200C;
 s32 next;
-u32 *flags;
+void *p;
 switch(M2C_FIELD(arg0,s32*,0x4C)) {
 case 0: fn_800CED80(arg0); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 1:
-if(M2C_FIELD(arg0,void**,0x84)!=0) {
-flags=&M2C_FIELD(M2C_FIELD(arg0,void**,0x84),u32*,4);
-if(!(*flags&0x80000000)){
-*flags=*flags|0x10000000;
+p=M2C_FIELD(arg0,void**,0x84);
+if(p==0) break;
+if(M2C_FIELD(p,volatile u32*,4)&0x80000000) break;
+{
+M2C_FIELD(p,volatile u32*,4)|=0x10000000;
 next=M2C_FIELD(arg0,s32*,0x4C)+1;
 M2C_FIELD(arg0,f32*,0x44)=lbl_80572008;
 M2C_FIELD(arg0,s32*,0x4C)=next;
-}} break;
+} break;
 case 2: fn_800CEFAC(arg0); M2C_FIELD(arg0,s32*,0x4C)++; break;
 case 3:
 if(!(M2C_FIELD(M2C_FIELD(arg0,void**,0x84),u32*,4)&0x10000000) && !(M2C_FIELD(M2C_FIELD(arg0,void**,0x84),u32*,4)&0x80000000)){
