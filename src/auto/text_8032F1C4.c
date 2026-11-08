@@ -544,9 +544,13 @@ struct VObj8032FA10 {
     virtual void s9();
     virtual u32 s10();
 };
+static inline void ClearSecond8032FA10(s32 *p) {
+    p[1] = 0;
+}
 #pragma cplusplus reset
 
-void fn_8032FA10(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_8032FA10(void *arg0) {
     M2C_UNK fn_80312380(M2C_UNK, M2C_UNK);
     M2C_UNK fn_803127D0();
     M2C_UNK fn_80312810(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -609,17 +613,17 @@ void fn_8032FA10(void *arg0) {
     fn_80312380(0xD, 1);
 
     s = lbl_804E73E0;
-    M2C_FIELD(s + 8, s32 *, 0) = 0xFF;
-    M2C_FIELD(s + 8, s32 *, 4) = 0;
+    M2C_FIELD(s, s32 *, 8) = 0xFF;
+    M2C_FIELD((u8 *) ((u32) s + 8), s32 *, 4) = 0;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
-        sp20 = M2C_FIELD(arg0, s32 *, 0);
+        sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
         fn_80330D20(&sp20, &sp1C);
         return;
     }
     o = M2C_FIELD(arg0, void **, 0x48);
     if (o != NULL) {
-        switch ((*(u32 (**)(void *))(*(u8 **)o + 0x30))(o)) {
+        switch (((VObj8032FA10 *) o)->s10()) {
         case 0:
         case 1:
             INIT(sp18)
@@ -656,6 +660,7 @@ void fn_8032FA10(void *arg0) {
 #undef INIT
 #undef TAIL
 }
+#pragma cplusplus reset
 
 void fn_80330360(u8 *arg0, const u8 *arg1, const u8 *arg2) {
     arg0[0] = arg1[0];
