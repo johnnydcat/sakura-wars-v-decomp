@@ -4,7 +4,7 @@
 extern u8 lbl_803E8C10[];
 
 static inline u32 ChunkSwap32(u32 value) { return (__rlwinm(value,24,16,23) | (value>>24)) | (__rlwinm(value,8,8,15) | (value<<24)); }
-static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+(p+offset); }
+static inline u8 *ChunkNext(u8 *p) { u32 offset=M2C_FIELD(p,u32*,8),size=M2C_FIELD(p,u32*,4);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+(offset+p); }
 static inline u32 ChunkSize(u8 *p) { u32 size=M2C_FIELD(p,u32*,4),offset=M2C_FIELD(p,u32*,8);offset=(__rlwinm(offset,24,16,23)|(offset>>24))|(__rlwinm(offset,8,8,15)|(offset<<24));size=(__rlwinm(size,24,16,23)|(size>>24))|(__rlwinm(size,8,8,15)|(size<<24));return size+offset; }
 static inline u8 *ChunkPayload(u8 *p) { return p+ChunkSwap32(M2C_FIELD(p,u32*,8)); }
 
@@ -409,7 +409,7 @@ palette:
 M2C_FIELD(obj,s32*,0x58)=50;
 if(M2C_FIELD(obj,void**,0xe0)){fn_800179FC(obj,messages+0x100);M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;}
 header=M2C_FIELD(obj,u8**,0x540);size=ChunkSize(header);
-p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0xe0)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,void**,0x540),size);
+p=(u8*)fn_80010E2C(size,0);M2C_FIELD(obj,void**,0xe0)=p;if(p)fn_8037EDD0(p,M2C_FIELD(obj,u8**,0x540),size);
 M2C_FIELD(obj,u8**,0x540)=ChunkNext(M2C_FIELD(obj,u8**,0x540));goto dispatch;
 case 60:
 sync:
@@ -543,7 +543,8 @@ void fn_8007DF10(void *arg0) {
             f5 = M2C_FIELD(q, f32 *, 0x24); M2C_FIELD(q, u32 *, 0x24) = __lwbrx(&f5, 0);
             v2 = M2C_FIELD(q, u32 *, 0x28); M2C_FIELD(q, u32 *, 0x28) = __lwbrx(&v2, 0);
             v3 = M2C_FIELD(q, u32 *, 0x2C); M2C_FIELD(q, u32 *, 0x2C) = __lwbrx(&v3, 0);
-            chunk = fn_800A8C9C(q + M2C_FIELD(q, u32 *, 4), 0x4D4E4341, 0);
+            raw = 0x4D4E4341;
+            chunk = fn_800A8C9C(q + M2C_FIELD(q, u32 *, 4), raw, 0);
             found = NULL;
             while (chunk != NULL) {
                 raw = M2C_FIELD(chunk, u32 *, 8);
