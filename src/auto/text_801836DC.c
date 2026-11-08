@@ -23440,7 +23440,7 @@ f32 limit, old;
 s32 done;
 flags=M2C_FIELD(arg0,u32 *,0x14);
 if (!(flags&0x40000000)) {
-switch(~flags&0x20000000) { case 0: break; default: return; }
+if (!(flags&0x20000000)) { return; } else {
 limit=M2C_FIELD(arg0,f32 *,0x100);
 done=0;
 if (limit>lbl_80573694 && M2C_FIELD(arg0,f32 *,0xF8)>=limit) done=1;
@@ -23471,6 +23471,7 @@ fn_8039E28C(fn_80362980(lbl_805709A0));
 fn_801B3670(arg0);
 fn_8001A974((s32)arg0+0x14);
 fn_80362968(lbl_805709A0);
+}
 }
 }
 }
@@ -33643,7 +33644,7 @@ void fn_801C8D20(s32 arg0) {
 
 #pragma push
 #pragma opt_common_subs off
-M2C_UNK fn_801C8D28(void *arg0) {
+M2C_UNK fn_801C8D28_tmp(void *arg0) {
     void *fn_800AA4B4(void *, s32, s32);
     M2C_UNK fn_800AA6C8(void *, void *);
     void fn_801B8538(s32);
