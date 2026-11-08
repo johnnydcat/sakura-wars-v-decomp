@@ -36076,7 +36076,7 @@ s32 fn_8005C0C8(void) {
 }
 
 void fn_8005C0D0(void *arg0) {
-    M2C_UNK fn_8005C330(void *);
+    void fn_8005C330(void *);
     void fn_803A12B0(void *, void *, f32);
     f32 fn_80022DB8(void *, u32);
     typedef struct {
@@ -36101,7 +36101,7 @@ void fn_8005C0D0(void *arg0) {
 }
 
 void fn_8005C178(void *arg0, f32 farg0) {
-    M2C_UNK fn_8005C330(void *);
+    void fn_8005C330(void *);
     void fn_803A12B0(void *, void *, f32);
     extern const f32 lbl_80571620;
     typedef struct {
@@ -38291,8 +38291,8 @@ void fn_80060E00(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_80060E50(arg0);
 }
 
-#pragma global_optimizer on
-#pragma use_lmw_stmw on
+#pragma push
+#pragma opt_lifetimes off
 void *fn_80060E50(void *arg0) {
  s32 fn_8035F198(void); s32 fn_8035F190(void);
  void fn_8035F194(s32); void fn_8035F18C(s32);
@@ -38336,8 +38336,7 @@ void *fn_80060E50(void *arg0) {
  }
  fn_8035F194(old1);fn_8035F18C(old2);return 0;
 }
-#pragma use_lmw_stmw reset
-#pragma global_optimizer reset
+#pragma pop
 
 void fn_80061018(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 fn_8006103C(void *, s32);
