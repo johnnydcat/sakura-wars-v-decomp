@@ -345,22 +345,27 @@ void fn_802B37B0(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x54) = farg0 - (f * m);
 }
 
-#pragma scheduling on
+#pragma opt_lifetimes off
 f32 fn_802B3840(void *arg0) {
     s32 var_r3;
     void *temp_r0;
-    f32 f, m, temp;
-    if ((temp_r0 = M2C_FIELD(arg0, void **, 0x48)) != NULL) {
+    f32 f;
+    f32 m;
+    f32 temp;
+    temp_r0 = M2C_FIELD(arg0, void **, 0x48);
+    if (temp_r0 != NULL) {
 #pragma cplusplus on
         var_r3 = ((Font802B6110 *) temp_r0)->v11();
 #pragma cplusplus reset
-    } else { var_r3 = 0; }
+    } else {
+        var_r3 = 0;
+    }
     f = (f32) var_r3;
     m = M2C_FIELD(arg0, f32 *, 0x28);
     temp = f * m;
     return M2C_FIELD(arg0, f32 *, 0x54) + temp;
 }
-#pragma scheduling reset
+#pragma opt_lifetimes reset
 
 #pragma push
 #pragma opt_propagation off
@@ -990,9 +995,12 @@ fn_802B31E0(&obj, 0);
 return rect[3] - rect[1];
 }
 #pragma global_optimizer reset
+#pragma scheduling off
+#pragma global_optimizer off
 void fn_802B42E0(Obj802B42E0 *arg0,f32 *out,s32 text,s32 count) {
 void fn_802B5230(void*,f32*,s32,s32);
 Obj802B42E0 obj;
+Obj802B42E0 *copy;
 void * v60;
 s32 v5C;
 s32 v58;
@@ -1020,7 +1028,6 @@ s32 h3;
 s32 h2;
 s32 h1;
 s32 h0;
-v60=arg0->tail.unk60;
 h0=arg0->head.v[0];
 h1=arg0->head.v[1];
 h2=arg0->head.v[2];
@@ -1047,6 +1054,8 @@ v50=arg0->tail.unk50;
 v54=arg0->tail.unk54;
 v58=arg0->tail.unk58;
 v5C=arg0->tail.unk5C;
+v60=arg0->tail.unk60;
+copy=&obj;
 obj.head.v[0]=h0;
 obj.head.v[1]=h1;
 obj.head.v[2]=h2;
@@ -1074,9 +1083,11 @@ obj.tail.unk54=v54;
 obj.tail.unk58=v58;
 obj.tail.unk5C=v5C;
 obj.tail.unk60=v60;
-fn_802B5230(&obj,out,text,count);
+fn_802B5230(copy,out,text,count);
 fn_802B31E0(&obj,0);
 }
+#pragma global_optimizer reset
+#pragma scheduling reset
 
 f32 fn_802B4400(Obj802B42E0 *arg0, char *fmt, ...) {
     f32 fn_802B5340(void *, char *, s32, s32);
