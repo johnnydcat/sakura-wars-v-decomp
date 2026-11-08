@@ -89,16 +89,6 @@ struct SoundCallback {
 };
 #pragma cplusplus reset
 typedef struct { s32 enabled; } InterruptLock;
-static inline u32 VoiceBase94E60(u32 address,s32 format) {
- u32 base=0;
- if(address) address+=0x80000000;
- switch(format) {
- case 3: base=address*2+2;break;
- case 2: base=address;break;
- case 1: base=address>>1;break;
- }
- return base;
-}
 static inline void SetVoiceRatioParams(void *arg0, u16 *params) {
 s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void *memcpy(void *,const void *,u32);
 s32 inner; void *obj;
