@@ -348,17 +348,7 @@ extern const f64 lbl_805716A8;
 extern const f32 lbl_805716B0;
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u32 ReadBECount299FC(const u32 *p) {
-u32 raw=*p;
-u32 value=raw<<24;
-value=__rlwimi(value,raw,8,8,15);
-value=__rlwimi(value,raw,24,16,23);
-return __rlwimi(value,raw,8,24,31);
-}
-#pragma pop
+
 
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
@@ -16296,6 +16286,7 @@ fn_8039F828(arg1,q); return 1;
 #pragma push
 #pragma cplusplus on
 #pragma global_optimizer off
+#pragma opt_propagation off
 extern "C" void *fn_800299FC(void *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
 
 void fn_8002A190(void *,s32);
@@ -16314,13 +16305,13 @@ fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
 initial=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
-arg2=initial<<24;
-arg2=__rlwimi(arg2,initial,8,8,15);
-arg2=__rlwimi(arg2,initial,24,16,23);
-arg2=__rlwimi(arg2,initial,8,24,31);
-if((u32)arg2>=1) {
-M2C_FIELD(arg0,u32 *,0x34)=arg2;
-mem=fn_8037D2CC(lbl_8056FDA0,arg2*16,0);
+count=initial<<24;
+count=__rlwimi(count,initial,8,8,15);
+count=__rlwimi(count,initial,24,16,23);
+count=__rlwimi(count,initial,8,24,31);
+if(count>=1) {
+M2C_FIELD(arg0,u32 *,0x34)=count;
+mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
 M2C_FIELD(arg0,s32 *,0x40)=mem;
 if(mem) {
 M2C_FIELD(arg0,s32 *,0x30)=mem;
@@ -19369,8 +19360,9 @@ extern "C" void fn_80031CF8(void *arg0) {
  void *obj;
  f32 r;
  if (M2C_FIELD(arg0, u32*, 0) & 0x40000000) goto end;
- if (!(M2C_FIELD(arg0, u32*, 0) & 0x10000000)) {
- } else {
+ if (M2C_FIELD(arg0, u32*, 0) & 0x10000000) goto body;
+ goto end;
+body:
   r = M2C_FIELD(arg0, f32*, 0x34);
   ang = fn_80381544(lbl_8057114C * r);
   obj = NULL;
@@ -19401,7 +19393,6 @@ extern "C" void fn_80031CF8(void *arg0) {
   M2C_FIELD(obj, f32*, 0xB4) = ya;
   M2C_FIELD(obj, f32*, 0xB8) = z;
   fn_803A1010((u8*)obj + 0x7C, (u8*)arg0 + 0x3C);
- }
 end:
  ;
 #pragma pop
@@ -30496,7 +30487,7 @@ extern "C" void fn_8004DD0C(void *arg0) {
  vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
  ub=__lwbrx(&vb,0);
  vb=*(f32 *)&ub;
- value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),((f32 *)arg0)[0xD],vb,va);
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
