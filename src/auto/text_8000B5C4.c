@@ -10,9 +10,8 @@ static inline void PrintCompEntry8006EB54(s32 *a, s32 *b, char *base, void *p, f
         M2C_FIELD(p, s32 *, 0x94), M2C_FIELD(p, s32 *, 0x98),
         b[M2C_FIELD(p, s32 *, 0xA4)], M2C_FIELD(p, s32 *, 0xAC));
 }
-static inline void PrintPair8006E780(void *self, s32 *x, s32 *y, const char *fmt, f32 a, f32 b) {
-    fn_8039F0F0((f32)*x, (f32)*y, fmt, a, b);
-    *y += M2C_FIELD(M2C_FIELD(self, void **, 0x38), s32 *, 0xc);
+static inline void PrintPair8006E780(f32 x, f32 y, const char *fmt, f32 a, f32 b) {
+    fn_8039F0F0(x, y, fmt, a, b);
 }
 #pragma pop
 s32 fn_8038155C();
