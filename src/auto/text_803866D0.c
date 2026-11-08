@@ -3457,10 +3457,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 type=M2C_FIELD(arg0,u32*,0)>>28;
 s32 mode=0;
-lbl_80570AF0=type;
-switch(type) {
+lbl_80570AF0=M2C_FIELD(arg0,u32*,0)>>28;
+switch(lbl_80570AF0) {
 case 0: case 1:
 if(lbl_8056FB10!=-1) return;
 break;
@@ -3752,8 +3751,9 @@ s32 fn_8038DA64(u32 **arg0) {
 
 s32 fn_8038DAB0(void **arg0, s32 arg1, s32 arg2) {
     u16 *p = M2C_FIELD(*arg0, u16 **, 8);
+    u32 v = p[arg1];
 
-    p[arg1] |= arg2;
+    p[arg1] = v | arg2;
     return 1;
 }
 
