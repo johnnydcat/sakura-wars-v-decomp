@@ -31512,7 +31512,7 @@ void fn_800E36EC(void *arg0) {
                 fn_8000CD34(6, 0, 0);
                 goto state15;
             }
-            if (fn_80092BDC(0, 0x80000000) != 0) {
+            if (PadTrigger(0x80000000) != 0) {
                 fn_8000CD34(6, 0, 0);
                 goto state20;
             }
