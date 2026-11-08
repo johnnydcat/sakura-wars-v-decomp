@@ -3009,12 +3009,13 @@ static inline void SendGammaTableAt(const u8 *base, s32 offset) {
     void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(u8, u8 *, s32);
     u8 buf[0x1B];
+    const u8 *table = base + offset;
     s32 i;
 
-    buf[0] = 0x40;
     for (i = 1; i < 0x1B; i++) {
-        buf[i] = base[offset + i - 1];
+        buf[i] = table[i - 1];
     }
+    buf[0] = 0x40;
     fn_802BCF60(0xE0, buf, 0x1B);
     fn_802BCB80(2);
 }
@@ -3104,53 +3105,53 @@ void fn_802BD6C0(void) {
     case 2:
         switch (lbl_8056F620) {
         case 0:
-            SendGammaTable(lbl_80416E40 + 0x420);
+            SendGammaTableAt(lbl_80416E40, 0x420);
             break;
         case 1:
-            SendGammaTable(lbl_80416E40 + 0x474);
+            SendGammaTableAt(lbl_80416E40, 0x474);
             break;
         case 2:
-            SendGammaTable(lbl_80416E40 + 0x51C);
+            SendGammaTableAt(lbl_80416E40, 0x51C);
             break;
         case 5:
-            SendGammaTable(lbl_80416E40 + 0x4C8);
+            SendGammaTableAt(lbl_80416E40, 0x4C8);
             break;
         }
         break;
     case 3:
         switch (lbl_8056F620) {
         case 0:
-            SendGammaTable(lbl_80416E40 + 0x43C);
+            SendGammaTableAt(lbl_80416E40, 0x43C);
             break;
         case 1:
-            SendGammaTable(lbl_80416E40 + 0x490);
+            SendGammaTableAt(lbl_80416E40, 0x490);
             break;
         case 2:
-            SendGammaTable(lbl_80416E40 + 0x538);
+            SendGammaTableAt(lbl_80416E40, 0x538);
             break;
         case 5:
-            SendGammaTable(lbl_80416E40 + 0x4E4);
+            SendGammaTableAt(lbl_80416E40, 0x4E4);
             break;
         }
         break;
     case 4:
         switch (lbl_8056F620) {
         case 0:
-            SendGammaTable(lbl_80416E40 + 0x458);
+            SendGammaTableAt(lbl_80416E40, 0x458);
             break;
         case 1:
-            SendGammaTable(lbl_80416E40 + 0x4AC);
+            SendGammaTableAt(lbl_80416E40, 0x4AC);
             break;
         case 2:
-            SendGammaTable(lbl_80416E40 + 0x554);
+            SendGammaTableAt(lbl_80416E40, 0x554);
             break;
         case 5:
-            SendGammaTable(lbl_80416E40 + 0x500);
+            SendGammaTableAt(lbl_80416E40, 0x500);
             break;
         }
         break;
     case 1:
-        SendGammaTable(lbl_804A6758);
+        SendGammaTableAt(lbl_804A6758, 0);
         break;
     }
 }
