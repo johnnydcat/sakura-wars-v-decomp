@@ -16997,12 +16997,14 @@ extern "C" M2C_UNK fn_8002AEFC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 other;
     f32 one;
     u32 flags;
+    M2C_UNK *tbl;
 
     fn_80022978(arg0);
     flags = M2C_FIELD(arg0, u32 *, 0x14);
     other = lbl_805710AC;
     one = lbl_805710A8;
-    M2C_FIELD(arg0, void **, 0x4) = lbl_803E55A0;
+    tbl = lbl_803E55A0;
+    M2C_FIELD(arg0, void **, 0x4) = tbl;
     M2C_FIELD(arg0, u32 *, 0x14) = flags | 0x40;
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
     M2C_FIELD(arg0, f32 *, 0x34) = one;
@@ -21132,6 +21134,46 @@ void fn_80035230(s32 *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_80035290(void *arg0) {
+    f32 fn_80022D94(void *);
+    u8 fn_800233DC(s32);
+    s32 fn_8039E1C8(s32);
+    void *obj;
+    void *other;
+    u32 raw;
+    s32 kind;
+    s32 off;
+
+
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
+    kind = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    switch (kind) {
+    case 0: {
+        s32 v;
+        obj = M2C_FIELD(arg0, void **, 0x28);
+        off = M2C_FIELD(obj, u16 *, 0x56);
+        fn_80022D94(arg0);
+        v = fn_8038155C();
+        M2C_FIELD(arg0, u32 *, 0x30) = fn_800233DC(v + off) % M2C_FIELD(arg0, u32 *, 0x34);
+        break;
+    }
+    case 1: {
+        s32 v;
+        other = M2C_FIELD(arg0, void **, 0x24);
+        obj = M2C_FIELD(arg0, void **, 0x28);
+        off = M2C_FIELD(obj, u16 *, 0x56);
+        v = fn_8038155C(obj, other, M2C_FIELD(other, f32 *, 0x30));
+        M2C_FIELD(arg0, u32 *, 0x30) = fn_800233DC(v + off) % M2C_FIELD(arg0, u32 *, 0x34);
+        break;
+    }
+    case 2:
+        M2C_FIELD(arg0, s32 *, 0x30) = fn_8039E1C8(M2C_FIELD(arg0, s32 *, 0x34));
+        break;
+    }
+}
+#pragma cplusplus reset
+
 void fn_8003536C(void *arg0) {
     M2C_UNK fn_8036AEF4(s32, u32);
     M2C_UNK fn_8036AF3C(s32, void *, f32);
@@ -22486,7 +22528,7 @@ f32 *fn_80038DA4(f32 *arg0) {
     u32 raw, raw2, cnt, w;
     s32 n, total, mode;
     u32 color;
-    f32 d, c, b, a, s;
+    f32 a, b, c, d, s;
     f32 acc;
     f32 *q;
     s32 obj;
