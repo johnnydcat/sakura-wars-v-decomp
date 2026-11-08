@@ -13848,11 +13848,12 @@ extern char lbl_80435558[17];
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 s32 ESP_InitLib(void);
 s32 ESP_GetTitleId(void *);
-unsigned char file[0x8C];
 unsigned char title[32] __attribute__((aligned(32)));
+unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
-ret=fn_80346BC0(lbl_80435558,63,0);
+char *path=lbl_80435558;
+ret=fn_80346BC0(path,63,0);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
@@ -14255,6 +14256,21 @@ void fn_80357820(s32 arg0) {
 }
 
 #pragma global_optimizer off
+#pragma push
+#pragma dont_inline off
+static inline void FinishReload578B0(u8 status) {
+extern M2C_UNK Control_804EF140[100];
+extern u8 BgJobStatus_80570808;
+SCControl *end;
+*(u8 *)0x800038FF=0;
+end=(SCControl *)Control_804EF140;
+if(M2C_FIELD(end,void **,0x15C)) {
+((void (*)(s32))M2C_FIELD(end,void **,0x15C))(end->unk160);
+M2C_FIELD(end,void **,0x15C)=0;
+}
+BgJobStatus_80570808=status;
+}
+#pragma pop
 void fn_803578B0(void) {
 M2C_UNK memcpy(void *, void *, s32);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
