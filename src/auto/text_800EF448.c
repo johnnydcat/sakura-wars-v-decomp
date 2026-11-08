@@ -44781,15 +44781,14 @@ void fn_8014425C(s32 arg0, s32 arg1) {
     fn_801423C4((void *) (arg0 - 0x34), arg1);
 }
 
-s32 fn_80144264(s32 arg0, void *arg1) {
+#pragma cplusplus on
+extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000D868(s32, s32);
-    M2C_UNK fn_8000ECA8(void *, ...);
+    M2C_UNK fn_8000ECA8(const char *, ...);
     extern u8 lbl_80401200[];
     extern const u8 lbl_803BF800[];
     s32 base;
-    u8 *tail;
-    u8 *vt;
 
     base = (s32) arg1;
     if (arg1 != NULL) {
@@ -44797,21 +44796,23 @@ s32 fn_80144264(s32 arg0, void *arg1) {
     }
     fn_8019A248(arg0, base);
     fn_8000D868(arg0 + 0x14, 0);
-    vt = lbl_80401200;
-    tail = (u8 *) arg0 + 0x180000;
-    M2C_FIELD(arg0, void **, 0) = vt;
-    M2C_FIELD(arg0, void **, 0x24) = vt + 0x14;
+    M2C_FIELD(arg0, void **, 0) = lbl_80401200;
+    M2C_FIELD(arg0, void **, 0x24) = lbl_80401200 + 0x14;
     M2C_FIELD(arg0, void **, 0x34) = arg1;
-    M2C_FIELD(arg0, void **, 0x38) = NULL;
-    M2C_FIELD(arg0, void **, 0x44) = NULL;
-    M2C_FIELD(tail, void **, 0x6A58) = NULL;
-    M2C_FIELD(tail, void **, 0x6A5C) = NULL;
-    M2C_FIELD(tail, void **, 0x6A60) = NULL;
-    M2C_FIELD(tail, void **, 0x6A64) = NULL;
-    M2C_FIELD(tail, void **, 0x6A54) = NULL;
-    fn_8000ECA8((void *) lbl_803BF800);
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    {
+        s32 *p = (s32 *)(arg0 + 0x186A54);
+        s32 i;
+        for (i = 0; i < 4; i++) {
+            p[i + 1] = 0;
+        }
+        p[0] = 0;
+    }
+    fn_8000ECA8((const char *) lbl_803BF800);
     return arg0;
 }
+#pragma cplusplus reset
 void *fn_80144310(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(void *, ...);
     M2C_UNK fn_8000D95C();
@@ -47300,7 +47301,6 @@ M2C_UNK fn_80149684(void *arg0) {
 #pragma opt_common_subs off
 #pragma push
 #pragma cplusplus on
-#pragma scheduling 750
 extern "C" s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Entry lbl_80401440[];
     extern s32 lbl_8056FFBC;
