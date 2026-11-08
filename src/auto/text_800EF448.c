@@ -24691,8 +24691,6 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
     void *p;
     void *cfg;
     void *list;
-    u32 idx;
-    u32 offset;
     void *item;
     void *buf;
     ActorVt *child;
@@ -24715,15 +24713,10 @@ extern "C" void fn_8011A72C(void *arg0, void *arg1, s32 arg2) {
         if (p != NULL) {
             cfg = M2C_FIELD(M2C_FIELD(arg0, void **, 0x48), void **, 0x238);
             if (M2C_FIELD(cfg, s32 *, 0x39C) == 3) {
-                idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
+                u32 idx = M2C_FIELD(fn_801C116C(), u32 *, 0x13C);
                 list = M2C_FIELD((void *) lbl_8056FFBC, void **, 0x54);
                 if (list != NULL) {
-                    if (M2C_FIELD(list, void **, 0x48) == NULL || idx >= M2C_FIELD(list, u32 *, 0x44)) {
-                        item = NULL;
-                    } else {
-                        offset=idx<<2;
-                        item = *(void **)((u8 *)M2C_FIELD(list, void **, 0x48) + offset);
-                    }
+                    item = GetListItem_8011A72C(list, idx);
                 } else {
                     item = NULL;
                 }
@@ -25593,6 +25586,7 @@ void *fn_8011D1F0(void *arg0) {
 }
 
 #pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void fn_8011D234(void *arg0, s32 arg1) {
     typedef struct { f32 v[44]; } Tbl803BD0B0;
     typedef struct { s32 v[11]; } Tbl803BD160;
