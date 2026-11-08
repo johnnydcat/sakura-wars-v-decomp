@@ -356,9 +356,10 @@ typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
+ slot=slots;
  for(i=0;i<40;i++) {
-  slot=slots+i*0x64;
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  slot+=0x64;
  }
  return 0;
 }
@@ -2511,13 +2512,14 @@ fn_8022ED38(M2C_FIELD(p,void**,4),(s32)(device+16),M2C_FIELD(p,s32*,0x30),sp14,(
 if(fn_8022F074(M2C_FIELD(p,void**,4))==4){fn_8022EE88(M2C_FIELD(p,void**,4));status=-1;}else status=0;
 }
 if(status<0){
-index=lbl_8044ED58%16;
+s32 *cnt=&lbl_8044ED58;
+index=*cnt%16;
 entry=(CriLogEntry*)(lbl_8044EC38+index*16);
 serial=M2C_FIELD(lbl_8044ED38,u16*,6)+1;
 M2C_FIELD(lbl_8044ED38,u16*,6)=serial;
 entry->type=3;entry->phase=0;entry->serial=serial;
 entry->object=p;entry->arg0=-1;entry->arg1=-1;
-lbl_8044ED58=index+1;
+*cnt=index+1;
 if(p){
 for(;;){
 if(!p){fn_80237FF8((s32)(lbl_803CA7C8+0x9D));status=0;}else status=fn_8022F00C(M2C_FIELD(p,void**,4));
@@ -2527,21 +2529,23 @@ fn_8022CC3C();
 if((s32)M2C_FIELD(p,u8*,1)==2)fn_8022BF7C(p);
 if(M2C_FIELD(p,void**,4)){M2C_FIELD(p,u8*,0)=0;handle=M2C_FIELD(p,void**,4);M2C_FIELD(p,void**,4)=0;fn_8022EE88(handle);fn_8022EA50(handle);}
 memset(p,0,0x34);
-index=lbl_8044ED58%16;
+cnt=&lbl_8044ED58;
+index=*cnt%16;
 entry=(CriLogEntry*)(lbl_8044EC38+index*16);
 entry->type=3;entry->phase=1;
 entry->serial=M2C_FIELD(lbl_8044ED38,u16*,6);
 entry->object=p;entry->arg0=-1;entry->arg1=-1;
-lbl_8044ED58=index+1;
+*cnt=index+1;
 }
 p=0;
 }}
-index=lbl_8044ED58%16;
+{s32 *cnt=&lbl_8044ED58;
+index=*cnt%16;
 entry=(CriLogEntry*)(lbl_8044EC38+index*16);
 entry->type=2;entry->phase=1;
 entry->serial=M2C_FIELD(lbl_8044ED38,u16*,4);
 entry->object=(void*)arg0;entry->arg0=arg1;entry->arg1=-1;
-lbl_8044ED58=index+1;
+*cnt=index+1;}
 fn_802371E8();return p;
 }
 #pragma opt_common_subs reset
@@ -3478,10 +3482,11 @@ void fn_8022D6A8(void *arg0) {
  M2C_UNK memcpy();
  extern u8 lbl_803CB248[]; extern void (*lbl_80451A9C[])(void *, s32);
  BufRange range, rest;
- void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
+ void *handle; void *stream; s32 n; s32 a, b, c; s32 type; s32 size;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- if(range.size<=0){
+ size=range.size;
+ if(size<=0){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3490,7 +3495,8 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  if(range.size<0x10){
+  size=range.size;
+  if(size<0x10){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
@@ -4773,7 +4779,7 @@ common:
             fn_802371E4();
         }
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x18) < 0) {
+        if (0 > M2C_FIELD(arg0, s32 *, 0x18)) {
             M2C_FIELD(arg0, s32 *, 0x5C) = M2C_FIELD(arg0, s32 *, 0x18);
         }
         fn_802371E8();
