@@ -3969,6 +3969,7 @@ void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
+#pragma dont_inline on
 M2C_UNK fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     void fn_8038E594(s32, s32, s32, s32);
 
@@ -3983,6 +3984,7 @@ M2C_UNK fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         }
     }
 }
+#pragma dont_inline reset
 
 s32 fn_8038E7DC(void *arg0, void *arg1) {
     u16 result;
@@ -6243,44 +6245,26 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma dont_inline on
-s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
-    f32 vec[3];
-    f32 buf[256][4];
-    f32 *q;
-    s32 total;
-    s32 i;
-    s32 j;
-    f32 z;
-    f32 y;
-    f32 x;
-
-    total = 0;
-    if (arg3 < 0x100) {
-        for (i = 0; i < arg2; i += arg3) {
-            q = buf[0];
-            for (j = 0; j < arg3; j++) {
-                s32 k = i + j;
-
-                x = ((f32 (*)[4]) arg1)[k][0];
-                y = ((f32 (*)[4]) arg1)[k][1];
-                z = ((f32 (*)[4]) arg1)[k][2];
-                vec[2] = z;
-                vec[1] = y;
-                vec[0] = x;
-                if (arg5 != 0) {
-                    fn_8039E5C8(vec, arg5, vec);
-                }
-                q[0] = vec[0];
-                q[1] = vec[1];
-                q[2] = vec[2];
-                M2C_FIELD(q, s32 *, 0xC) = arg4;
-                q += 4;
-            }
-            total += fn_803930D4((void *) arg0, buf, arg3, 0x10, 2);
-        }
-    }
-    return total;
+s32 fn_803934F8(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
+M2C_UNK fn_8039E5C8(f32 *,s32,f32 *);
+f32 vec[3]; f32 buf[256][4]; f32 *q; s32 total; s32 i; s32 j; f32 z; f32 y; f32 x;
+total=0;
+if(arg3<0x100) {
+for(i=0;i<arg2;i+=arg3) {
+q=buf[0];
+for(j=0;j<arg3;j++){
+s32 k=i+j;
+x=((f32 (*)[4])arg1)[k][0];
+y=((f32 (*)[4])arg1)[k][1];
+z=((f32 (*)[4])arg1)[k][2];
+vec[1]=y;vec[0]=x;vec[2]=z;
+if(arg5!=0)fn_8039E5C8(vec,arg5,vec);
+q[0]=vec[0];q[1]=vec[1];q[2]=vec[2];M2C_FIELD(q,s32 *,0xC)=arg4;q+=4;
+}
+total+=fn_803930D4((void *)arg0,buf,arg3,0x10,2);
+}
+}
+return total;
 }
 #pragma pop
 
@@ -9971,20 +9955,24 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma push
 #pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
 extern s32 lbl_8056EB40[],lbl_8056E020[];
-u8 *p=(u8 *)lbl_8056E020;
+register u8 *p=(u8 *)lbl_8056E020;
+register u8 *state=p;
+register u8 *flags=p+0x480;
+register u8 *settings=p+0x538;
 s32 v;u32 mode;
 *arg0=lbl_8056EB40[0];*arg1=lbl_8056EB40[1];v=lbl_8056EB40[2];*arg2=v;
-if(M2C_FIELD(p,s32 *,0x5C)!=0){
-if(M2C_FIELD(p+0x480,u32 *,0xC)&1){
-mode=M2C_FIELD(p+0x538,u32 *,0x38);
+if(M2C_FIELD(state,s32 *,0x5C)!=0){
+if(M2C_FIELD(flags,u32 *,0xC)&1){
+mode=M2C_FIELD(settings,u32 *,0x38);
 if(mode==2){*arg0=*arg1=v;}
 else if(mode==1){*arg0=*arg2=*arg1;}
 else {*arg1=*arg2=*arg0;}
 }else{*arg1=*arg2=*arg0;}
-}else if(M2C_FIELD(p+0x480,u32 *,0xC)&1){
-mode=M2C_FIELD(p+0x538,u32 *,0x38);
+}else if(M2C_FIELD(flags,u32 *,0xC)&1){
+mode=M2C_FIELD(settings,u32 *,0x38);
 if(mode==2){*arg0=*arg1=v;}
 else if(mode==0){*arg2=*arg0;}
 else {*arg2=*arg1;}
@@ -12940,14 +12928,14 @@ void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {
 
 #pragma push
 #pragma opt_common_subs off
-void fn_803A1018(f32 *arg0, f32 *arg1, f32 * __restrict arg2) {
+void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 *arg2) {
     M2C_UNK fn_80346B20(f32 *, f32 *, f32 *);
     f32 a[3];
     f32 b[3];
     f32 z1, y1, x1, z0, y0, x0;
     if (arg2 != NULL) {
-        x0 = arg1[0]; y0 = arg1[1]; z0 = arg1[2];
         x1 = arg2[0]; y1 = arg2[1]; z1 = arg2[2];
+        x0 = arg1[0]; y0 = arg1[1]; z0 = arg1[2];
         a[0] = x0; a[1] = y0; a[2] = z0;
         b[0] = x1; b[1] = y1; b[2] = z1;
         fn_80346B20(a, b, a);
@@ -16791,7 +16779,7 @@ void fn_803A9610(s32 arg0, s32 arg1) {
     }
 }
 
-static inline void fn_803A966C_set(void *obj, f32 b, f32 g, f32 r, f32 z, f32 y, f32 x) {
+static inline void fn_803A966C_set(void *obj, f32 x, f32 y, f32 z, f32 r, f32 g, f32 b) {
     M2C_FIELD(obj, f32 *, 0) = x;
     M2C_FIELD(obj, f32 *, 4) = y;
     M2C_FIELD(obj, f32 *, 8) = z;
