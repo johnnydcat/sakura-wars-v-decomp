@@ -25,11 +25,6 @@ static inline u32 KeepSwapB474(u32 v) {
     return __rlwimi(__rlwimi(__rlwimi(v << 24, v, 8, 8, 15), v, 24, 16, 23), v, 8, 24, 31);
 }
 #pragma pop
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 LerpB7CC8(f32 s, f32 t, f32 a, f32 b) { return s*a+t*b; }
-#pragma pop
 typedef struct MenuItemE26B0 { s32 id, copy, status, type; } MenuItemE26B0;
 typedef struct MenuStateE26B0 { u8 pad[0x94]; MenuItemE26B0 items[72]; s32 count; s32 enabled[8]; void *child, *window; } MenuStateE26B0;
 
@@ -25881,6 +25876,8 @@ extern "C" void fn_800D8D14(void *arg0) {
     extern u8 lbl_803ED47C[];
     extern u8 lbl_803ED470[];
     VTask *p;
+    s32 state;
+    u32 flags;
 
     switch (M2C_FIELD(arg0, s32 *, 0x34)) {
     case 0:
@@ -25898,8 +25895,10 @@ extern "C" void fn_800D8D14(void *arg0) {
                 p->v11();
             }
             *(VTask * volatile *)((u8 *)arg0 + 0x38) = (VTask *) NULL;
-            M2C_FIELD(arg0, volatile u32 *, 4) = (M2C_FIELD(arg0, volatile u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
-            M2C_FIELD(arg0, volatile s32 *, 0x34) = M2C_FIELD(arg0, volatile s32 *, 0x34) + 1;
+            flags = (M2C_FIELD(arg0, volatile u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
+            state = M2C_FIELD(arg0, s32 *, 0x34);
+            M2C_FIELD(arg0, volatile u32 *, 4) = flags;
+            M2C_FIELD(arg0, s32 *, 0x34) = state + 1;
         }
         break;
     }
