@@ -7205,9 +7205,10 @@ void fn_802E9950(void *arg0) {
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
  u8 status=arg0[0];
- u16 handle=arg0[1]+(arg0[2]<<8);
- u8 b0=arg0[3];
- M2C_FIELD(&spec,u8*,0)=b0;
+ u32 sum=arg0[1]+(arg0[2]<<8);
+ u16 handle;
+ M2C_FIELD(&spec,u8*,0)=arg0[3];
+ handle=(u16)sum;
  M2C_FIELD(&spec,u8*,1)=arg0[4];
  spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
  spec.words[3]=arg0[9]+(arg0[10]<<8)+(arg0[11]<<16)+(arg0[12]<<24);
@@ -8785,8 +8786,7 @@ fn_802E96E8(arg0);
 
 #pragma push
 #pragma global_optimizer on
-#pragma optimization_level 4
-#pragma scheduling 603
+#pragma scheduling reset
 void fn_802EDCC4(BteCommandPacket *arg0,s32 arg1,s32 arg2,u8 *arg3) {
  void fn_802E96E8(void *);
  s32 opcode=arg1|0xFC00;
