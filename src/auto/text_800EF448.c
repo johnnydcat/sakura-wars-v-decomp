@@ -6242,13 +6242,6 @@ void fn_800F8CA8(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
-inline void fn_800F8CE0_setAll(u8 *base) {
-    u32 i;
-    for (i = 0; i < M2C_FIELD(base, u32 *, 0xBB0); i++) {
-        M2C_FIELD(((void **)(base + 0xBB4))[i], u32 *, 0xB0) |= 1;
-    }
-}
-
 #pragma opt_common_subs off
 void fn_800F8CE0(void *arg0) {
     u32 i;
