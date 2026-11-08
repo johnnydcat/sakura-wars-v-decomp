@@ -712,20 +712,6 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
-static inline u64 SwapU64R(u64 v) {
-    union {
-        u64 q;
-        u32 w[2];
-    } r;
-    u32 a;
-    u32 b;
-
-    b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(&b, 0);
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(&a, 0);
-    return r.q;
-}
 
 typedef struct { s32 x; s32 y; } SwPair;
 
