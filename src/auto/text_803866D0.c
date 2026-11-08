@@ -6916,7 +6916,7 @@ extern f32 lbl_805759B0;
     const u8 *temp_r3_3;
     u8 *temp_r5;
 
-    table=*(const TexSetupTable*)lbl_803DB500;
+    table=((const Data803DB500*)lbl_803DB500)->table;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -6924,11 +6924,11 @@ extern f32 lbl_805759B0;
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
         if ((u32)arg2==0x80) {
-t80=*(const TexSetupTriple*)(lbl_803DB500+0x30);ctx->settings=t80;} else if ((u32)arg2==0x40) {
-t40=*(const TexSetupTriple*)(lbl_803DB500+0x3C);ctx->settings=t40;} else if ((u32)arg2==0x20) {
-t20=*(const TexSetupTriple*)(lbl_803DB500+0x48);ctx->settings=t20;} else {                                    
+t80=((const Data803DB500*)lbl_803DB500)->t80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
+t40=((const Data803DB500*)lbl_803DB500)->t40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
+t20=((const Data803DB500*)lbl_803DB500)->t20;ctx->settings=t20;} else {                                    
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            defaults=*(const TexSetupTable*)(lbl_803DB500+0x58);
+            defaults=((const Data803DB500*)lbl_803DB500)->defaults;
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -11265,26 +11265,6 @@ void fn_8039D3AC(s32 arg0) {
     fn_8039B2D0(1);
 }
 
-void fn_8039D3CC(f32 a, f32 b, f32 c, f32 d){
-s32 i;
-i=(s32)a;
-switch(i){
-case 0x7D1:break;
-case 0x7D2:break;
-case 0x7D3:break;
-case 0x7D4:break;
-case 0x7D5:break;
-case 0x7D6:break;
-case 0x7D7:break;
-case 0x7D8:break;
-case 0x7D9:break;
-case 0x7DA:break;
-case 0x7DB:break;
-case 0x7DC:break;
-case 0x7DD:break;
-case 0x7DE:break;
-}
-}
 
 void fn_8039DEFC(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern s32 lbl_8056E020[];
