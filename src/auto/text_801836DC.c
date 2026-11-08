@@ -46,7 +46,6 @@ typedef struct ActorTailAC8C0 { s32 state; f32 time; s32 unk4D4, unk4D8, unk4DC,
 
 #include "ActorSpawnVt.h"
 void fn_8018609C(s32);
-s32 fn_801CD344();
 void *fn_801CC8E8(void *, void *, const char *, s32);
 s32 fn_800116AC(void);
 void fn_801CCE20(void *, s32, s32);
