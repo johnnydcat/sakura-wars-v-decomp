@@ -31326,10 +31326,10 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s64 carry = arg1 > arg2;
+    s32 carry = arg1 > arg2;
 
     arg1 = arg2;
-    return ((carry + arg0) << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma global_optimizer reset
 
@@ -38603,10 +38603,12 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 }
 #pragma pop
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 temp_r30;
+    s32 rate;
+    s32 subrate;
 
-    temp_r30 = 0x3E8 / arg4;
-    *arg2 = (M2C_FIELD(arg1, s16 *, 0x1E) * ((s32) (((u32) temp_r30 >> 0x1FU) + temp_r30) >> 1)) + (((0x7530 / arg4) * ((M2C_FIELD(arg1, s32 *, 8) * 0xE10) + (M2C_FIELD(arg1, s32 *, 0x10) + (M2C_FIELD(arg1, s32 *, 0xC) * 0x3C)))) + ((M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * temp_r30));
+    rate = 0x7530 / arg4;
+    subrate = 0x3E8 / arg4;
+    *arg2 = (M2C_FIELD(arg1, s16 *, 0x1E) * (subrate / 2)) + (rate * ((M2C_FIELD(arg1, s32 *, 8) * 0xE10) + (M2C_FIELD(arg1, s32 *, 0x10) + (M2C_FIELD(arg1, s32 *, 0xC) * 0x3C))) + ((M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * subrate));
     *arg3 = arg0 / arg4;
 }
 
@@ -42243,9 +42245,6 @@ s32 fn_80287828(void) {
     return 0x11;
 }
 
-#pragma push
-#pragma peephole off
-#pragma opt_propagation off
 void fn_80287830(void) {
     extern u8 lbl_8048A038[];
     extern u8 lbl_803D2460[];
@@ -42262,7 +42261,7 @@ void fn_80287830(void) {
         q = &p->unk10;
         q->unk4 = 8;
         q->unk14 = 1;
-        fn_8024BC5C();
+        ((void (*)(void *))fn_8024BC5C)(q);
         fn_80289068();
         fn_80287E20();
         fn_80287C70();
