@@ -708,17 +708,16 @@ static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
 extern const f32 lbl_8057102C;
 static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     struct { f32 r, g, b, a; } c;
+    u32 lo;
     u32 hi;
-    u32 gb;
-    u32 rb;
     c.a = a;
     c.r = r;
     c.g = g;
     c.b = b;
-    rb = (u8)(s32)(lbl_8057102C * c.r);
-    gb = ((s32)(lbl_8057102C * c.g) << 8) & 0xFF00;
+    lo = (u8)(s32)(lbl_8057102C * c.r);
+    lo = (lo & ~0xFF00) | (((s32)(lbl_8057102C * c.g) << 8) & 0xFF00);
     hi = ((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16);
-    return (rb & ~0xFF00) | gb | hi;
+    return lo | hi;
 }
 
 static inline void LoadColor_8002F978(void *self, f32 *p) {
