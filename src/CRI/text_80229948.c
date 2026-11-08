@@ -1,5 +1,11 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriThreads4935C {
+ u8 pad0[0x10]; s32 config[7]; u8 pad2C[0x9F8-0x2C];
+ u8 stack0[0x1000]; u8 pad19F8[0x318];
+ u8 stack1[0x2000]; u8 pad3D10[0x318];
+ u8 stack2[0x2000]; u8 stack3[0x2000];
+} CriThreads4935C;
 void __dcbi(void *, unsigned int);
 void __dcbz_l(void *, unsigned int);
 typedef struct Fn8023FF6CQuad { s32 x, y, z, w; } Fn8023FF6CQuad;
@@ -7943,7 +7949,7 @@ void fn_802371E8(void) {
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
     s32 j;
-    s32 x;
+    s16 x;
     s32 hi;
     s32 sample;
     u8 *p;
@@ -7953,6 +7959,7 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
     s32 hist1;
     s32 hist2;
     s32 i;
+    s32 scale;
 
     p = (u8 *)arg0;
     out = (s16 *)arg2;
@@ -7966,8 +7973,9 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
             return i;
         }
         hi = statep[0];
-        x = (s16)(((sample ^ hi) & 0x1FFF) + 1);
+        scale = ((sample ^ hi) & 0x1FFF) + 1;
         statep[0] = (arg_sp8 + hi * arg7) & 0x7FFF;
+        x = scale;
         p += 2;
         for (j = 0; j < 16; j++) {
             sample = *(s8 *)p++;
@@ -25717,7 +25725,7 @@ void fn_8025E518(void *,s32,s32 *,void *,void *);
 void fn_8025E83C(void *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
-u32 a8,a16,b8,b16;
+s32 a8,a16,b8,b16;
 s16 count;
 u8 *dst;
 a=M2C_FIELD(arg0,s32*,0xCDC);
@@ -25728,8 +25736,11 @@ offsets[1]=b16+a16*M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
 a=M2C_FIELD(arg0,s32*,0xCDC);
+a8=a*8;
+a*=16;
 b=M2C_FIELD(arg0,s32*,0xCE0);
-a8=a*8; a*=16; b8=b*8; b16=b*16;
+b8=b*8;
+b16=b*16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
 offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
@@ -25921,7 +25932,7 @@ void fn_8025ED50(void *arg0, s32 arg1) {
 void fn_8025EE60(s32 *, void *, void *);
 s32 pos[2];
 s32 end;
-s32 width, column, row;
+s32 row, width, column;
 s32 n = arg1 - 1;
 end = M2C_FIELD(arg0,s32*,0xCD8);
 M2C_FIELD(arg0,s32*,0xCD8) = end - n;
@@ -25931,7 +25942,7 @@ row=M2C_FIELD(arg0,s32*,0xCDC);
 column=M2C_FIELD(arg0,s32*,0xCE0);
 width=M2C_FIELD(arg0,s32*,0xB64);
 M2C_FIELD(arg0,s32*,0xCDC)=row-1;
-M2C_FIELD(arg0,s32*,0xCE0)=width+column;
+M2C_FIELD(arg0,s32*,0xCE0)=column+width;
 }
 for (; M2C_FIELD(arg0,s32*,0xCD8) < end; M2C_FIELD(arg0,s32*,0xCD8)++) {
 pos[0] = M2C_FIELD(arg0,s32*,0xCE0) * 8 + M2C_FIELD(arg0,s32*,0xCDC) * 8 * M2C_FIELD(arg0,s16*,0xBFC);
@@ -35095,21 +35106,23 @@ void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
 typedef struct { s32 hdr; Blk20 b; } SrcT;
 typedef struct { s32 state; Blk20 b; s32 t; s32 n; } DstT;
+typedef struct { u8 pad0[0xA2C]; s32 a2c; u8 pad1[0xDD4 - 0xA30]; s32 base[0x21]; SrcT src; u8 pad2[0xEB0 - 0xE58 - 0x24]; DstT dst; u8 pad3[0x2068 - 0xEB0 - 0x2C]; s32 *p2068; } Self;
 void fn_8027F824(s32 *, s32 *, s32 *);
-SrcT *src = (SrcT *)(arg0 + 0xE58);
-s32 *base = (s32 *)(arg0 + 0xDD4);
-DstT *dst = (DstT *)(arg0 + 0xEB0);
+Self *self = (Self *)arg0;
+SrcT *src = &self->src;
+s32 *base = self->base;
+DstT *dst = &self->dst;
 Blk20 tmp;
 s32 t, n;
 s32 flag;
-if (M2C_FIELD(arg0, s32 *, 0xEB0) == 0) {
+if (self->dst.state == 0) {
 flag = 0;
 tmp = src->b;
-switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
+switch (self->p2068[1]) {
 case 2: flag = 1; break;
 case 3: flag = 1; break;
 }
-if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
+if (flag == 0 && self->a2c != 0) tmp.v[6] = 0;
 fn_8027F824(tmp.v, &t, &n);
 dst->b = tmp;
 dst->t = t - base[9];
