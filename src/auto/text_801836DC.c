@@ -2,6 +2,7 @@
 #pragma function_align 4
 #include "common.h"
 typedef void VOID;
+typedef struct LevelViewA6F84 { u8 pad[0x2f88]; u8 part[0x24]; f32 angles[3]; } LevelViewA6F84;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -2522,7 +2523,7 @@ s32 fn_80185FC4(void *arg0, s32 arg1) {
     return 0;
 }
 
-#pragma opt_common_subs off
+#pragma scheduling 604
 void fn_8018609C(s32 arg0) {
  void fn_801867F0(void*);
  M2C_UNK fn_8000D82C(void*);
@@ -2603,7 +2604,7 @@ void fn_8018609C(s32 arg0) {
  if(p) {fn_8037D0E8(p,0);M2C_FIELD(a0,void**,0x6c)=0;}
  M2C_FIELD(a0,u32*,4)&=0xDFFFFFFF;
 }
-#pragma opt_common_subs reset
+#pragma scheduling reset
 void fn_801863A4(void *arg0, u32 arg1) {
     void fn_801868B0(void *);
     extern s32 lbl_8056FF68;
@@ -17589,9 +17590,12 @@ s32 rot[4];
 struct Quat offset,t0,t1,t2;
 struct Quat trans1,scale1,trans2,scale2,scale3;
 f32 length,radius,alpha;
-register u8 *part=(u8*)lbl_8056FFBC+0x2f88;
-register f32 *angles=(f32*)((u8*)lbl_8056FFBC+0x2fac);
+s32 angleoff;
+u8 *part=(u8*)lbl_8056FFBC+0x2f88;
+f32 *angles;
 void *m;
+angleoff=0x2fac;
+angles=(f32*)((u8*)lbl_8056FFBC+angleoff);
 fn_803A1240(&t0,(s32)part+0x10,(s32)part);
 direction=t0;
 length=fn_803A1194(&direction);
@@ -18426,6 +18430,10 @@ void *fn_801A8EBC(void *arg0) {
     void *found;
     void *tbl;
     u32 rate;
+    void **list;
+    u32 n;
+    u32 i;
+    void *e;
 
     player = M2C_FIELD(lbl_8056FFBC, void **, 0x68);
     type = M2C_FIELD(arg0, s32 *, 0x94);
@@ -18447,14 +18455,9 @@ void *fn_801A8EBC(void *arg0) {
     if (flags & 0x800) return NULL;
     if (flags & 0x1000) return NULL;
     if (Actor_CanPair(arg0, player) == 0) return NULL;
-    {
-        void **list;
-        u32 n;
-        u32 i;
-        void *e;
+    found = NULL;
         n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
         list = (void **)((char *)lbl_8056FFBC + 0x228);
-        found = NULL;
         if (isUnset(M2C_FIELD(arg0, s32 *, 0x94))) {
             for (i = 0; i < n; i++, list++) {
                 e = *list;
@@ -18477,7 +18480,6 @@ void *fn_801A8EBC(void *arg0) {
                 }
             }
         }
-    }
     if (found == NULL) return NULL;
     tbl = (char *)M2C_FIELD(lbl_8056FFBC, void **, 0x50) + 0x198;
     if (type == 6) {
