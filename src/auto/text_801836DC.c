@@ -6960,7 +6960,7 @@ extern "C" void fn_80191518(void *arg0) {
  s32 ready;
  fn_803ABC60(arg0);
  if (!(M2C_FIELD(arg0,u32*,0x48)&3)) {
- if (!(M2C_FIELD(arg0,u32*,4)&0x20000000)) {
+ if (!(CellFlags801C8958(arg0)&0x20000000)) {
  Actor_MarkStarted(arg0);
  if (Actor_fn_801C113C_Is1(M2C_FIELD(arg0,void**,0x4C))) {
  p=M2C_FIELD(arg0,void**,0x4C);
@@ -8838,11 +8838,11 @@ void fn_801958C4(void *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_80195970(void *arg0, u32 arg1) {
- void *manager;
  u8 *slot;
  s32 kind;
  void *obj;
  s32 value;
+ void *manager;
  switch(arg1) {
  case 0: { BOOL check=Actor_IsZero(M2C_FIELD(arg0,void**,0x68)); kind=3; if(check) kind=1; break; }
  case 1: { BOOL check=Actor_IsOne(M2C_FIELD(arg0,void**,0x4C)); if(check) return; kind=4; break; }
@@ -9683,12 +9683,12 @@ void fn_80198684(void *arg0, s32 arg1, void *arg2, s32 arg3) {
     M2C_UNK fn_8036AFF0(void *, void *, s32);
     M2C_UNK fn_8039E414(void *, void *);
     extern s32 lbl_8056FF50;
+    void *p;
+    s32 var;
     f32 sp8[12];
     void *child;
     s32 type;
     void *temp;
-    s32 var;
-    void *p;
 
     temp = (void *) fn_8019F284((u8 *) lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0xF0));
     if (temp == NULL || (type = M2C_FIELD(temp, s32 *, 0x94)) == 6 || type == 0xC356) {
@@ -19888,8 +19888,6 @@ M2C_UNK fn_8039E544(s32, void *);
 M2C_UNK fn_803A1100(struct Quat *, struct Quat *);
 M2C_UNK fn_803A1240(struct Quat *, s32, s32);
 M2C_UNK fn_803A1018(f32 *,void *,void *);
-extern void *lbl_8056FFBC;
-extern s32 lbl_8056FF68;
 f32 mat[12];
 struct V4 pos;
 struct V4 z;
@@ -19897,15 +19895,9 @@ struct Quat y;
 struct Quat x;
 struct Quat copy;
 struct Quat result;
-s32 *entry;
-s32 type;
-void *table;
 s32 cam;
-if(fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xD8))==0)return;
-table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
-if(table)entry=(s32*)(M2C_FIELD(table,s32*,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C);else entry=0;
-if(entry)type=*entry;else type=0;
-if(type!=0){
+if(fn_8019F284((u8*)lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0xD8))!=0) {
+if(StageType_ABF18()==0)goto end;
 fn_8039E528((f32*)&pos,arg1);
 cam=M2C_FIELD(fn_8000FBB0(1),s32*,0x24);
 fn_8035EAF4(cam,mat);
@@ -19925,9 +19917,8 @@ fn_8039EBD0((s32)arg1,0,(s32)&x);
 fn_8039EBD0((s32)arg1,1,(s32)&y);
 fn_8039EBD0((s32)arg1,2,(s32)&z);
 fn_8039E544((s32)arg1,&pos);
-}else{
-return;
 }
+end:;
 }
 
 s32 fn_801AC0AC(void *arg0, void *arg1) {
