@@ -1,14 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void BtmInitDeviceFlags(u8 *p, u8 flags, u8 status) {
-    p[0x76] = flags;
-    p[0x85] = status;
-}
-#pragma pop
 
 static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
@@ -2205,15 +2197,14 @@ void fn_802DE3E0(void*,s32,void*);
 void fn_802DEAF0(void*,s32,u16,void*,s32,s32);
 s32 fn_802DEBAC(void*,u32);
 u8 fn_802EE9E0(void*,u16,u8*);
-u8 sp9; u8 sp8; u8 *p; u8 status;
-sp8=16; p=((u8**)lbl_804D8CA8)[0x210/4];
+u8 sp9; u8 sp8; u8 *p;
+sp8=16; p=*(u8**)(lbl_804D8CA8+0x210);
 if(arg0==0) {
 if(p[0x14]) arg1=arg1|0x8000;
 if((u8)lbl_80570448>=4U) fn_802D87E0((void*)0x503,lbl_8041ABA8,(u32)p,arg0,arg1);
 if((u8)fn_802DEBAC(p,arg2[0x64])!=0) {
 if(p[0x16]==255) {
-status=fn_802EE9E0(p+8,arg1,&sp9);sp8=status;
-if(status==0) {
+if((sp8=fn_802EE9E0(p+8,arg1,&sp9))==0) {
 (lbl_804D8CA8+sp9)[0x214]=p[0x12];
 fn_802DEAF0(p,sp9,arg1,arg2+0x68,arg2[0x64],p[0x15]);
 } else p[0x15]=0;
@@ -6617,8 +6608,7 @@ void fn_802E82E8(void *arg0,u32 arg1) {
         }
         if(*(s32 *)(lbl_804D8ED8+0x194C) && !fn_8021864C(lbl_804D8ED8+0x1954,p+0x1C,6)) {
             fn_802D8E00(lbl_804D8ED8+0x193C);
-            *(u8 **)(lbl_804D8ED8+0x194C)=0;
-            memset(&lbl_804D8ED8[0x1954],0xFF,6);
+            memset((*(s32 *)(lbl_804D8ED8+0x194C)=0, lbl_804D8ED8+0x1954),0xFF,6);
             if(*(void **)(lbl_804D8ED8+0x191C))
                 (*(void (**)(void *,void *,void *,s32))(lbl_804D8ED8+0x191C))(p+0x1C,p+0x22,p+0x35,14);
         }
@@ -7665,20 +7655,23 @@ void fn_802EA740(u16 arg0, s32 arg1) {
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-void fn_802EA91C(u32 arg0, u8 *arg1) {
- s32 fn_802F178C(u32,u8 *);
- u8 *p=BteFindChannel802EAE3C(arg0);
- u32 flags, ready;
- if(p) {
- if(arg1[2]==0 || M2C_FIELD(arg1,u16*,4)>0x69B) M2C_FIELD(p,u16*,0x12)=0x69B;
- else M2C_FIELD(p,u16*,0x12)=M2C_FIELD(arg1,u16*,4);
- arg1[0x20]=0; arg1[2]=0; M2C_FIELD(arg1,u16*,0)=0;
- fn_802F178C(arg0,arg1);
- flags=p[1]|2;
- p[1]=flags;
- if(p[1]&4) { p[0]=4; (*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100); }
- }
+#pragma push
+#pragma global_optimizer on
+#pragma dont_inline off
+void fn_802EA91C(u32 arg0,u8 *arg1) {
+s32 fn_802F178C(u32,u8 *);
+u8 *p=BteFindChannel802EAE3C(arg0);
+u8 flags;
+if(p) {
+if(arg1[2]==0 || M2C_FIELD(arg1,u16*,4)>0x69B) M2C_FIELD(p,u16*,0x12)=0x69B;
+else M2C_FIELD(p,u16*,0x12)=M2C_FIELD(arg1,u16*,4);
+arg1[0x20]=0;arg1[2]=0;M2C_FIELD(arg1,u16*,0)=0;
+fn_802F178C(arg0,arg1);
+flags=p[1]|2;
+if(flags&4){p[1]=flags;p[0]=4;(*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100);} else {p[1]=flags;}
 }
+}
+#pragma pop
 
 #pragma push
 #pragma dont_inline off
@@ -11401,7 +11394,8 @@ event4:
  fn_802F521C(1);
 }
 
-#pragma scheduling 750
+#pragma push
+#pragma opt_propagation off
 void fn_802F521C(s32 arg0) {
  extern char lbl_8041EAFC[],lbl_8041EB10[];
  void *fn_802D64E0(void*);
@@ -11419,7 +11413,7 @@ void fn_802F521C(s32 arg0) {
  p=(u8*)fn_802D64D0((s32*)queue);
  while(p) {
  next=fn_802D64E0(p);
- if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || !(u16)(timeout=timeout-1, *(u16*)(p+6)=timeout)) {
+ if(!arg0 || !(timeout=M2C_FIELD(p,u16*,6)) || (timeout=timeout-1,M2C_FIELD(p,u16*,6)=timeout,(u16)timeout==0)) {
  fn_802D6400(queue,p);M2C_FIELD(p,u16*,6)=0xffff;fn_802F442C(p);
  }
  p=next;
@@ -11427,7 +11421,7 @@ void fn_802F521C(s32 arg0) {
  if(M2C_FIELD(queue,u16*,8))fn_802D8D90(lbl_804DBFA0+0x7cc,4,1);
  }
 }
-#pragma scheduling reset
+#pragma pop
 
 #pragma scheduling 7400
 u8 *fn_802F5348(void *arg0) {
@@ -16962,7 +16956,7 @@ void fn_802E7B34(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma opt_common_subs off
 void fn_802E7C30(void *arg0,u32 arg1) {
 void *fn_802E0E18(void*); u8 fn_802E8B20(void*); void fn_802E901C(void); void fn_802D8D90(void*,s16,s32);
 extern u8 lbl_8041C8B0[];
