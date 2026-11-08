@@ -1501,14 +1501,14 @@ void fn_802187FC(void *dst, const void *src, u32 n) {
 }
 
 static inline void copy_longs_rev_unaligned_u8(void *dst, const u8 *src, u32 n) {
-    u32 i;
-    u32 count;
-    u32 v1;
-    u32 v2;
-    s32 src_offset;
-    s32 left_shift;
-    s32 right_shift;
     u8 *d;
+    s32 right_shift;
+    s32 left_shift;
+    s32 src_offset;
+    u32 v2;
+    u32 v1;
+    u32 count;
+    u32 i;
 
     d = (u8 *) dst + n;
     src += n;
