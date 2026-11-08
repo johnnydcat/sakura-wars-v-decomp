@@ -14316,6 +14316,7 @@ fail:
 M2C_FIELD(arg0,u32*,0)|=0x40000000;
 return (s32)arg0;
 }
+/* Restore the surrounding C compilation state. */
 #pragma cplusplus off
 #pragma pop
 M2C_UNK fn_800243F4(void *arg0, s32 arg1) {
@@ -30031,6 +30032,9 @@ void fn_8004CC70(void *arg0, f32 farg0) {
     f32 fn_800232F0(void *, s32, s32, f32, f32, f32);
     s32 fn_8004CF88(void *);
     extern const f32 lbl_80571470;
+    void *obj;
+    u32 start;
+    s32 changed;
     u32 u24; f32 v20;
     u32 u1C; f32 v18;
     u32 u14; f32 v10;
@@ -30040,10 +30044,6 @@ void fn_8004CC70(void *arg0, f32 farg0) {
     f32 b;
     f32 r;
     u32 kind, mode;
-    void *obj;
-    u32 start;
-    s32 changed;
-    f32 t;
 
     if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
         return;
@@ -30067,10 +30067,9 @@ void fn_8004CC70(void *arg0, f32 farg0) {
             return;
         }
     }
-    t = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x4C);
+    M2C_FIELD(arg0, f32 *, 0x48) = M2C_FIELD(arg0, f32 *, 0x48) - M2C_FIELD(arg0, f32 *, 0x4C);
     M2C_FIELD(arg0, f32 *, 0x4C) = farg0;
     obj = M2C_FIELD(arg0, void **, 0x44);
-    M2C_FIELD(arg0, f32 *, 0x48) = t;
     v20 = M2C_FIELD(obj, f32 *, 0x8); u24 = __lwbrx(&v20, 0);
     if (*(f32 *)&u24 == lbl_80571470) {
         M2C_FIELD(arg0, f32 *, 0x34) = M2C_FIELD(arg0, f32 *, 0x3C);
@@ -30079,7 +30078,7 @@ void fn_8004CC70(void *arg0, f32 farg0) {
     v8 = M2C_FIELD(obj, f32 *, 0xC); uC = __lwbrx(&v8, 0); c = *(f32 *)&uC;
     mode = M2C_FIELD(obj, u32 *, 0x10);
     v10 = M2C_FIELD(obj, f32 *, 0x8); u14 = __lwbrx(&v10, 0); b = *(f32 *)&u14;
-    v18 = M2C_FIELD(obj, f32 *, 0x8); u1C = __lwbrx(&v18, 0); a = *(f32 *)&u1C - t;
+    v18 = M2C_FIELD(obj, f32 *, 0x8); u1C = __lwbrx(&v18, 0); a = *(f32 *)&u1C - M2C_FIELD(arg0, f32 *, 0x48);
     kind = M2C_FIELD(obj, u32 *, 0x4);
     r = fn_800232F0(arg0, SwapU32_80048E44(kind), SwapU32_80048E44(mode), a, b, c);
     M2C_FIELD(arg0, f32 *, 0x34) = r * (M2C_FIELD(arg0, f32 *, 0x3C) - M2C_FIELD(arg0, f32 *, 0x38)) + M2C_FIELD(arg0, f32 *, 0x38);
@@ -38379,7 +38378,12 @@ void *fn_80060E50(void *arg0) {
  for(;i<count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
  group=*(void**)((u8*)M2C_FIELD(M2C_FIELD(self,void**,8),void**,4)+offset);
- if(i!=M2C_FIELD(self,u32*,0x10)||(node=M2C_FIELD(self,void**,0x14))==NULL) node=M2C_FIELD(group,void**,0x48);
+ if(i==M2C_FIELD(self,u32*,0x10)) {
+ node=M2C_FIELD(self,void**,0x14);
+ if(node==NULL) node=M2C_FIELD(group,void**,0x48);
+ } else {
+ node=M2C_FIELD(group,void**,0x48);
+ }
  end=(u8*)group+0x70;
  for(;node!=end;node=M2C_FIELD(node,void**,0x48)) {
  if(node!=M2C_FIELD(self,void**,4)&&TestCollision80060E50(M2C_FIELD(self,void**,4),node,M2C_FIELD(self,s32*,0xC))&&
