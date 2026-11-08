@@ -495,7 +495,9 @@ extern const u8 lbl_803D7B60[];
 extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
+#pragma pool_data off
 u8 lbl_804AA480[1872]={0};
+#pragma pool_data on
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -8836,12 +8838,12 @@ void fn_802D0650(s32 arg0) {
  void fn_802D0620(void);
  extern u8 lbl_80419158[];
  extern u8 lbl_805703C5,lbl_805703C6;
+ struct Rec { u8 unk0; u8 data[12]; };
  u8 *base=lbl_80419158;
  u8 msg[0x100];
  s32 n;
  u8 count;
  s32 bytes;
- u8 *p;
  if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
   fn_802D33E0((s32)(base+0x8B0));
   fn_802E1240(fn_802D0620);
@@ -8851,9 +8853,8 @@ void fn_802D0650(s32 arg0) {
  if((u8)lbl_805703C6-(u8)lbl_805703C5<0x13) n=(u8)lbl_805703C6-(u8)lbl_805703C5;
  count=(u8)n;
  msg[0]=(u8)n;
- p=base+0x1A4;
  bytes=count*0xD;
- memcpy(msg+1,(u8 *)((u32)(base+0x1A4)+(u8)lbl_805703C5*0xD)+1,bytes);
+ memcpy(msg+1,((struct Rec *)(base+0x1A4))[(u8)lbl_805703C5].data,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
@@ -11671,12 +11672,12 @@ void fn_802D6C00(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        ((s32 *)(lbl_804AC628 + 0x28880) + (u8)i)[0] = 0;
-        ((s32 *)(lbl_804AC628 + 0x28860) + (u8)i)[0] = 0;
+        ((s32 *)(lbl_804AC628 + 0x28880))[(u8)i] = 0;
+        ((s32 *)(lbl_804AC628 + 0x28860))[(u8)i] = 0;
         break;
     case 1:
-        ((s32 *)(lbl_804AC628 + 0x288C0) + (u8)i)[0] = 0;
-        ((s32 *)(lbl_804AC628 + 0x288A0) + (u8)i)[0] = 0;
+        ((s32 *)(lbl_804AC628 + 0x288C0))[(u8)i] = 0;
+        ((s32 *)(lbl_804AC628 + 0x288A0))[(u8)i] = 0;
         break;
     }
 }
