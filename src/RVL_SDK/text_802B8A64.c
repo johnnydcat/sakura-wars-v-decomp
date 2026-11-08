@@ -10193,11 +10193,7 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
-        s32 b;
-        s32 a;
-        a = ArchiveLower(*string++, loc);
-        b = ArchiveLower(*path++, loc);
-        if (b != a) return FALSE;
+        if (ArchiveLower(*string++, loc) != ArchiveLower(*path++, loc)) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
     return FALSE;
@@ -10226,8 +10222,7 @@ static inline BOOL isSame(s8 *path, s8 *string) {
     return FALSE;
 }
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_common_subs off
 s32 fn_802D3DA0(char *handle, char *pathPtr) {
     extern u8 lbl_8040B970[72];
     s8 *path = (s8 *)pathPtr;
@@ -10237,9 +10232,8 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
     s32 length;
     u32 dir;
     u32 *fst;
+    u32 entry;
     s8 *str;
-    s8 *p;
-    s8 *s;
     BOOL isDir;
     BOOL same;
 
@@ -10268,18 +10262,19 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
                 return dir;
             }
         }
-        loc = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
         for (ptr = path; *ptr != '\0' && *ptr != '/'; ptr++) {
         }
         isDir = (*ptr == '\0') ? FALSE : TRUE;
+        loc = M2C_FIELD(lbl_8040B970, u8 **, 0x38);
         length = ptr - path;
         end=fst[dir*3+2];
         for (++dir; dir < end; dir = (fst[dir * 3] & 0xFF000000) ? fst[dir * 3 + 2] : dir + 1) {
         again:
-            if (!(fst[dir * 3] & 0xFF000000) && isDir == TRUE) {
+            entry = fst[dir * 3];
+            if (!(entry & 0xFF000000) && isDir == TRUE) {
                 continue;
             }
-            str = M2C_FIELD(handle, s8 **, 0x10) + (fst[dir * 3] & 0xFFFFFF);
+            str = M2C_FIELD(handle, s8 **, 0x10) + (entry & 0xFFFFFF);
             if (str[0] == '.' && str[1] == '\0') {
                 dir++;
                 goto again;
@@ -10297,7 +10292,7 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
         path += length + 1;
     }
 }
-#pragma pop
+#pragma opt_common_subs reset
 
 u32 fn_802D4020(void *,u32,u8 *,u32);
 #pragma opt_propagation off
