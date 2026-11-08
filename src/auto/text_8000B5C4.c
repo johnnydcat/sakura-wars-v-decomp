@@ -650,14 +650,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
-static inline f32 SwapF32pB_80047B9C(f32 *p) {
-    u32 u;
-    f32 v;
-    v = *p;
-    u = __lwbrx(&v, 0);
-    return *(f32 *)&u;
-}
-
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -27747,13 +27739,11 @@ void fn_80047934(s32 *arg0) {
     *arg0 |= 0x10000000;
 }
 
-#pragma push
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_80047944(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     extern const f32 lbl_805713D0;
     extern const f32 lbl_805713D4;
-    f32 *src;
     u32 raw;
     f32 t;
     f32 scale;
@@ -27763,7 +27753,7 @@ void fn_80047944(void *arg0) {
     scale = t * lbl_805713D4;
     SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), scale * SwapF32p_8004747C((M2C_FIELD(arg0, f32 **, 0x2C) + 0)) + lbl_805713D0, scale * SwapF32p_8004747C((M2C_FIELD(arg0, f32 **, 0x2C) + 1)) + lbl_805713D0, scale * SwapF32p_8004747C((M2C_FIELD(arg0, f32 **, 0x2C) + 2)) + lbl_805713D0, lbl_805713D0);
 }
-#pragma pop
+#pragma opt_lifetimes reset
 void fn_80047A04(void *arg0) {
     M2C_UNK fn_80022D84(void *);
 
@@ -27843,7 +27833,7 @@ void fn_80047B9C(void *arg0) {
     f32 t;
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
     t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), t * SwapF32p_8004747C((M2C_FIELD(arg0, f32 **, 0x2C) + 0)) + lbl_805713D8, t * SwapF32p_8004747C((M2C_FIELD(arg0, f32 **, 0x2C) + 1)) + lbl_805713D8, t * SwapF32p_8004747C((M2C_FIELD(arg0, f32 **, 0x2C) + 2)) + lbl_805713D8, lbl_805713D8);
+    SetScaledBiasVec80047B9C(arg0, M2C_FIELD(arg0, f32 **, 0x2C), t, lbl_805713D8);
 }
 #pragma pop
 void fn_80047C50(void *arg0) {
