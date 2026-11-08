@@ -27761,16 +27761,12 @@ void fn_80047B8C(s32 *arg0) {
 #pragma push
 #pragma opt_common_subs off
 void fn_80047B9C(void *arg0) {
-    f32 fn_80022DB8(void *, u32);
-    extern const f32 lbl_805713D8;
-    f32 *src;
-    u32 raw;
-    f32 t;
-
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    t = fn_80022DB8(arg0, ((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000)));
-    src = M2C_FIELD(arg0, f32 **, 0x2C);
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x30), t * SwapF32p_8004747C(&src[0]) + lbl_805713D8, t * SwapF32p_8004747C(&src[1]) + lbl_805713D8, t * SwapF32p_8004747C(&src[2]) + lbl_805713D8, lbl_805713D8);
+f32 fn_80022DB8(void *,u32);
+u32 raw;
+f32 t;
+raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC);
+t=fn_80022DB8(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
+SetScaledVec80047B9C(arg0,M2C_FIELD(arg0,f32 **,0x2C),t);
 }
 #pragma pop
 void fn_80047C50(void *arg0) {
@@ -28274,14 +28270,13 @@ void fn_80048E44(void *arg0) {
     void fn_8004908C(void *);
     extern const f32 lbl_805713F8;
     extern const f32 lbl_80571400;
-    f32 t;
     f32 scale;
-    f32 factor;
+    f32 t;
     u32 raw;
     u32 swapped;
-    f32 x;
     f32 y;
     f32 z;
+    f32 x;
 
     fn_8004908C(arg0);
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x1C);
@@ -28289,10 +28284,10 @@ void fn_80048E44(void *arg0) {
     if (swapped != 0) {
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
         scale = lbl_80571400 * t;
-        factor = scale * t;
-        z = M2C_FIELD(arg0, f32 *, 0x58) * factor + lbl_805713F8;
-        y = M2C_FIELD(arg0, f32 *, 0x54) * factor + lbl_805713F8;
-        x = M2C_FIELD(arg0, f32 *, 0x50) * factor + lbl_805713F8;
+        scale *= t;
+        z = M2C_FIELD(arg0, f32 *, 0x58) * scale + lbl_805713F8;
+        y = M2C_FIELD(arg0, f32 *, 0x54) * scale + lbl_805713F8;
+        x = M2C_FIELD(arg0, f32 *, 0x50) * scale + lbl_805713F8;
         M2C_FIELD(arg0, f32 *, 0x38) = z;
         M2C_FIELD(arg0, f32 *, 0x30) = x;
         M2C_FIELD(arg0, f32 *, 0x34) = y;
@@ -29312,7 +29307,6 @@ void *fn_8004B64C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     u32 raw;
     u32 type;
     f32 f;
-    void *ret;
 
     fn_80022978(arg0);
     M2C_FIELD(arg0, u8 **, 4) = lbl_803E64B8;
@@ -29324,9 +29318,9 @@ void *fn_8004B64C(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         return arg0;
     }
     f = lbl_80571450;
-    ret = (M2C_FIELD(arg0, volatile u32 *, 0x30) = 0, arg0);
+    M2C_FIELD(arg0, volatile u32 *, 0x30) = 0;
     M2C_FIELD(arg0, volatile f32 *, 0x34) = f;
-    return ret;
+    return arg0;
 }
 #pragma dont_inline reset
 
@@ -35411,10 +35405,10 @@ void fn_8005B3FC(void *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
         y = M2C_FIELD(arg3, f32 *, 4);
         z = M2C_FIELD(arg3, f32 *, 8);
         w = M2C_FIELD(arg3, f32 *, 12);
+        M2C_FIELD(arg1, f32 *, 12) = w;
         M2C_FIELD(arg1, f32 *, 0) = x;
         M2C_FIELD(arg1, f32 *, 4) = y;
         M2C_FIELD(arg1, f32 *, 8) = z;
-        M2C_FIELD(arg1, f32 *, 12) = w;
     }
 }
 #pragma push
@@ -38303,7 +38297,7 @@ void fn_80061648(void) {
 }
 
 #pragma opt_common_subs off
-void fn_8006164C(void *arg0, void * __restrict arg1) {
+void fn_8006164C(f32 * __restrict arg0, f32 * __restrict arg1) {
     M2C_UNK fn_803A1240();
     typedef struct { f32 x; f32 y; f32 z; f32 w; } Vec4;
     Vec4 sp18;
@@ -38312,20 +38306,20 @@ void fn_8006164C(void *arg0, void * __restrict arg1) {
     f32 px, py, pz;
     fn_803A1240(&sp8, arg1, arg0);
     sp18 = sp8;
-    qx = M2C_FIELD(arg1, f32 *, 0);
-    qy = M2C_FIELD(arg1, f32 *, 4);
-    qz = M2C_FIELD(arg1, f32 *, 8);
-    qw = M2C_FIELD(arg1, f32 *, 0xC);
-    px = M2C_FIELD(arg0, f32 *, 0x10) + sp18.x;
-    py = M2C_FIELD(arg0, f32 *, 0x14) + sp18.y;
-    pz = M2C_FIELD(arg0, f32 *, 0x18) + sp18.z;
-    M2C_FIELD(arg0, f32 *, 0) = qx;
-    M2C_FIELD(arg0, f32 *, 4) = qy;
-    M2C_FIELD(arg0, f32 *, 8) = qz;
-    M2C_FIELD(arg0, f32 *, 0xC) = qw;
-    M2C_FIELD(arg0, f32 *, 0x10) = px;
-    M2C_FIELD(arg0, f32 *, 0x14) = py;
-    M2C_FIELD(arg0, f32 *, 0x18) = pz;
+    qx = arg1[0];
+    qy = arg1[1];
+    qz = arg1[2];
+    qw = arg1[3];
+    px = arg0[4] + sp18.x;
+    py = arg0[5] + sp18.y;
+    pz = arg0[6] + sp18.z;
+    arg0[0] = qx;
+    arg0[1] = qy;
+    arg0[2] = qz;
+    arg0[3] = qw;
+    arg0[4] = px;
+    arg0[5] = py;
+    arg0[6] = pz;
 }
 #pragma opt_common_subs reset
 void fn_800616FC(void *arg0, const void *arg1) {
