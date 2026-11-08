@@ -12,16 +12,16 @@ typedef struct {
     Vec800977EC v30;
 } Obj800977EC;
 static Obj800977EC lbl_803EADD8 = {
-    0, 0,
+    1, 0,
     { 0.0f, 0.0f, 0.0f },
     { 0 },
     { 0.0f, 0.0f, 0.0f },
     { 0 },
     { 0.0f, 0.0f, 0.0f },
 };
-static u8 lbl_803EAE14_pad[0x30] = { 0 };
-static Vec800977EC lbl_803EAE44 = { 0.0f, 0.0f, 0.0f };
-static Vec800977EC lbl_803EAE50 = { 0.0f, 0.0f, 0.0f };
+static u8 lbl_803EAE14_pad[0x2C] = { 1 };
+static Vec800977EC lbl_803EAE44 = { 1.0f, 0.0f, 0.0f };
+static Vec800977EC lbl_803EAE50 = { 1.0f, 0.0f, 0.0f };
 extern const Vec800977EC lbl_803C9750;
 
 void fn_800977EC(void) {
