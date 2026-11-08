@@ -15,7 +15,7 @@ typedef struct Unk801D6D70Entry {
 
 typedef struct Unk801D6D70Table {
     Unk801D6D70Entry entries[14];
-    u8 pad118[0xC];
+    u8 pad118[0x8];
 } Unk801D6D70Table;
 
 static u8 lbl_80407778[0x150] = {1};
