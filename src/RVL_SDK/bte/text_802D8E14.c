@@ -84,6 +84,7 @@ for(;i<12;i++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
 return 0;
 }
 typedef struct BteHidConnection { u8 state,flags,unk2,pad3; u16 control,interrupt,unk8,unkA; } BteHidConnection;
+static inline u32 BteHidSecurityValue(u16 flags) { return (flags & 0x8000) ? 1 : 2; }
 typedef struct BteHidRecord { u8 active,address[6],pad7; u16 flags; u8 padA[6]; u8 state,unk11,unk12,pad13; u16 control,interrupt,unk18,unk1A; u8 rest[24]; } BteHidRecord;
 extern u8 lbl_8041E600[],lbl_8041E628[];
 typedef struct BteLinkControl { u32 flags; s32 state; u8 pad8[0x20]; u16 handle; } BteLinkControl;
@@ -1944,7 +1945,7 @@ void fn_802DBF2C(u8 arg0,u8 arg1,u8 arg2,void *arg3) {
 extern u8 *lbl_8056F6BC; extern u8 lbl_8041AB58[];
 s32 fn_802E2138(u16*); s32 fn_802DF548(void*,u16*); void fn_802DC2AC(s32,s32);
 void *memcpy(void*,const void*,u32);
-u32 n; u16 info[5]; u16 mask; s32 mode,off; u8 i,j,k; u8 *p;
+u16 info[5]; u16 mask; s32 mode,off; u8 i,j,k; u32 n; u8 *p;
 if((u8)fn_802E2138(info)==0 && info[3]==15 && *(u8*)info<3U) {
 if(arg0==4){mask=*(u16*)(lbl_803D7B90+4)&11;fn_802DF548(arg3,&mask);}
 else if(arg0==5){mask=*(u16*)(lbl_803D7B90+4);fn_802DF548(arg3,&mask);}
@@ -15107,11 +15108,11 @@ if(!status){p=buf;*p++=0;*p++=9;if(!fn_802FE9A8(handle,0x200,1,2,buf))status=7;}
 if(!status && M2C_FIELD(arg0,s8*,9) && ((u32)(strlen((char*)arg0+9)+1)>0x50 || !fn_802FE9A8(handle,11,8,strlen((char*)arg0+9)+1,(u8*)arg0+9)))status=7;
 if(!status && M2C_FIELD(arg0,s8*,89) && ((u32)(strlen((char*)arg0+89)+1)>0x50 || !fn_802FE9A8(handle,257,4,strlen((char*)arg0+89)+1,(u8*)arg0+89)))status=7;
 if(!status && M2C_FIELD(arg0,s8*,169) && ((u32)(strlen((char*)arg0+169)+1)>0x50 || !fn_802FE9A8(handle,10,8,strlen((char*)arg0+169)+1,(u8*)arg0+169)))status=7;
-if(!status){p=buf;*p++=(s32)M2C_FIELD(arg0,u16*,0)/256;*p++=M2C_FIELD(arg0,volatile u16*,0);if(!fn_802FE9A8(handle,513,1,2,buf))status=7;}
-if(!status){p=buf;*p++=(s32)M2C_FIELD(arg0,u16*,4)/256;*p++=M2C_FIELD(arg0,volatile u16*,4);if(!fn_802FE9A8(handle,514,1,2,buf))status=7;}
-if(!status){p=buf;*p++=(s32)M2C_FIELD(arg0,u16*,6)/256;*p++=M2C_FIELD(arg0,volatile u16*,6);if(!fn_802FE9A8(handle,515,1,2,buf))status=7;}
+if(!status){p=buf;*p++=M2C_FIELD(arg0,u16*,0)/256;*p++=M2C_FIELD(arg0,volatile u16*,0);if(!fn_802FE9A8(handle,513,1,2,buf))status=7;}
+if(!status){p=buf;*p++=M2C_FIELD(arg0,u16*,4)/256;*p++=M2C_FIELD(arg0,volatile u16*,4);if(!fn_802FE9A8(handle,514,1,2,buf))status=7;}
+if(!status){p=buf;*p++=M2C_FIELD(arg0,u16*,6)/256;*p++=M2C_FIELD(arg0,volatile u16*,6);if(!fn_802FE9A8(handle,515,1,2,buf))status=7;}
 if(!status && !fn_802FE9A8(handle,0x204,5,1,(u8*)arg0+8))status=7;
-if(!status){p=buf;*p++=(s32)M2C_FIELD(arg0,u16*,2)/256;*p++=M2C_FIELD(arg0,volatile u16*,2);if(!fn_802FE9A8(handle,517,1,2,buf))status=7;}
+if(!status){p=buf;*p++=M2C_FIELD(arg0,u16*,2)/256;*p++=M2C_FIELD(arg0,volatile u16*,2);if(!fn_802FE9A8(handle,517,1,2,buf))status=7;}
 if(status)fn_802FE894(handle);
 else if(M2C_FIELD(arg0,u8*,8)==1)M2C_FIELD(lbl_804DCBA0,s32*,0x121c)=handle;
 return status;
@@ -17003,7 +17004,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
 #pragma global_optimizer off
 void fn_802E77F0(u16 handle, u32 status)
 {
-    void *fn_802E0E18(void *); u8 fn_802EB944(s32, BteArg944); u8 fn_802E8B20(void *); s32 fn_802ED2AC(u8); s32 fn_802ECD38(u8);
+    void *fn_802E0E18(void *); u8 fn_802EB944(s32, u8); u8 fn_802E8B20(void *); s32 fn_802ED2AC(u8); s32 fn_802ECD38(u8);
     extern u8 lbl_8041C84C[]; extern u8 lbl_8041C53C[];
     typedef struct { u8 pad0[0x20]; u8 id; u8 pad1[0x197C - 0x21]; u8 pending; } Ctl;
     u8 *dev;
@@ -17012,6 +17013,7 @@ void fn_802E77F0(u16 handle, u32 status)
     u8 old;
     u8 res;
     u8 queued;
+    u32 mode;
 
     dev = fn_802E0E18((void *)handle);
     if (lbl_804D8ED8[0x27C0] >= 4)
@@ -17038,9 +17040,13 @@ void fn_802E77F0(u16 handle, u32 status)
                 } else {
                     old = dev2[0x7F];
                     if (old != 5) {
+#pragma push
+#pragma opt_propagation off
+                        mode = saved;
                         dev2[0x7F] = 5;
-                        if (!fn_802EB944(handle, saved))
+                        if (!fn_802EB944(handle, mode))
                             dev2[0x7F] = old;
+#pragma pop
                     }
                 }
             }
