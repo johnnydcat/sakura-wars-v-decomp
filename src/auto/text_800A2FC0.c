@@ -7105,9 +7105,10 @@ s32 *fn_800BE5A4(s32 *);
 s32 index;
 u8 *table;
 u32 end;
-u32 offset,b,a,size;
+u32 b,a,size;
 void *p;
 s32 *cur;
+u32 offset;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x24)=count;
 if(!count) return 1;
@@ -7336,12 +7337,12 @@ table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x74),(s32)table,M2C_FIELD(arg0,s32 *,0x68)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x78),(s32)table+M2C_FIELD(arg0,s32 *,0x68)*4,M2C_FIELD(arg0,s32 *,0x68)*4);
 a=arg1[1];b=arg1[2];
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);
 offset=(b>>24)|(offset&0xffffff00);
 p=(s32 *)((u8 *)arg1+offset);
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 end=size+(u32)p;
 for(index=0;p && (u32)p<end;) {
 if(*p==0x4E554C4C) {
@@ -10098,27 +10099,31 @@ s32 fn_800B6764(void *arg0) {
 }
 
 void fn_800B676C(void *arg0,s32 arg1,s32 arg2) {
-u32 *keys=(u32 *)((u8 *)arg0+0x484);
-u32 *items=(u32 *)((u8 *)arg0+0x84);
-s32 left=arg1;
-s32 right=arg2;
-s32 pivot=(s32)keys[arg1+(arg2-arg1)/2];
-s32 temp;
+u32 pivot;
+s32 right;
+s32 left;
+u32 *items;
+u32 *keys;
+keys=(u32 *)((u8 *)arg0+0x484);
+items=(u32 *)((u8 *)arg0+0x84);
+left=arg1;
+right=arg2;
+pivot=keys[arg1+(arg2-arg1)/2];
 while(left<right) {
-if(keys[left]<(u32)pivot) left++;
-else if(keys[right]>(u32)pivot) right--;
+if(keys[left]<pivot) left++;
+else if(keys[right]>pivot) right--;
 else {
-temp=(s32)items[left]; items[left]=items[right]; items[right]=(u32)temp;
-temp=(s32)keys[left]; keys[left]=keys[right]; keys[right]=(u32)temp;
+u32 ti=items[left];
+u32 tk;
+items[left]=items[right]; items[right]=ti;
+tk=keys[left]; keys[left]=keys[right]; keys[right]=tk;
 left++; right--;
 }
 }
 if(left==right) {
 if(arg2-arg1==1) return;
-{ s32 less=(u32)pivot>keys[left];
-if(less) left++;
-if(!less) right--;
-}
+if(pivot>keys[left]) left++;
+else right--;
 }
 if(arg1<right) fn_800B676C(arg0,arg1,right);
 if(left<arg2) fn_800B676C(arg0,left,arg2);
@@ -19862,7 +19867,6 @@ extern "C" void fn_800CA540(void *arg0) {
 #pragma dont_inline on
 s32 fn_8000C308(void);
 extern s32 lbl_803ECB90[3];
-Vec12 state;
 u8 *table=(u8 *)lbl_803ECB90;
 switch(M2C_FIELD(arg0,s32 *,0x4C)) {
 case 0:
@@ -19872,21 +19876,21 @@ break;
 case 1:
 switch(fn_800C9FA4(M2C_FIELD(arg0,void **,0x5C))) {
 case 1:
-state=*(Vec12 *)(table+0x30);
-M2C_FIELD(arg0,Vec12 *,0x34)=state;
+M2C_FIELD(arg0,u64 *,0x34)=M2C_FIELD(table,const u64 *,0x30);
+M2C_FIELD(arg0,s32 *,0x3C)=M2C_FIELD(table,s32 *,0x38);
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 3:
-state=*(Vec12 *)(table+0x3C);
-M2C_FIELD(arg0,Vec12 *,0x34)=state;
+M2C_FIELD(arg0,u64 *,0x34)=M2C_FIELD(table,const u64 *,0x3C);
+M2C_FIELD(arg0,s32 *,0x3C)=M2C_FIELD(table,s32 *,0x44);
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 2:
-state=*(Vec12 *)(table+0x48);
-M2C_FIELD(arg0,Vec12 *,0x34)=state;
+M2C_FIELD(arg0,u64 *,0x34)=M2C_FIELD(table,const u64 *,0x48);
+M2C_FIELD(arg0,s32 *,0x3C)=M2C_FIELD(table,s32 *,0x50);
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 default:
 if(fn_8000C308()) {
-state=*(Vec12 *)(table+0x54);
-M2C_FIELD(arg0,Vec12 *,0x34)=state;
+M2C_FIELD(arg0,u64 *,0x34)=M2C_FIELD(table,const u64 *,0x54);
+M2C_FIELD(arg0,s32 *,0x3C)=M2C_FIELD(table,s32 *,0x5C);
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 } break;
@@ -35105,19 +35109,15 @@ s32 fn_800ED1C8(u8 *arg0, u32 arg1, const u32 *arg2) {
 #pragma global_optimizer off
 s32 fn_800ED274(s32 base,s32 size,void *info,u32 arg3) {
 s32 fn_800ED0C0(u32);
+u8 *arg0=(u8 *)base;
+u32 arg1=(u32)size;
+u32 *arg2=(u32 *)info;
 u32 value;
 u32 shift,mask;
-value=ReadBoundedWord((u8*)base,size,((u32*)info)[0]);
-shift=(((u32*)info)[1]+24)-(((u32*)info)[2]-1);
-mask=fn_800ED0C0(((u32*)info)[2]);
-value=(value&~(mask<<shift))|((arg3&mask)<<shift);
-if(((u32*)info)[0]+3<(u32)size) *((u8*)base+((u32*)info)[0]+3)=value;
-value>>=8;
-if(((u32*)info)[0]+2<(u32)size) *((u8*)base+((u32*)info)[0]+2)=value;
-value>>=8;
-if(((u32*)info)[0]+1<(u32)size) *((u8*)base+((u32*)info)[0]+1)=value;
-value>>=8;
-if(((u32*)info)[0]<(u32)size) ((u8*)base)[((u32*)info)[0]]=value;
+value=ReadBoundedWord(arg0,arg1,arg2[0]);
+shift=(arg2[1]+24)-(arg2[2]-1);
+mask=fn_800ED0C0(arg2[2]);
+WriteBoundedWord(arg0,arg1,arg2,(value&~(mask<<shift))|((arg3&mask)<<shift));
 return 1;
 }
 #pragma global_optimizer reset
