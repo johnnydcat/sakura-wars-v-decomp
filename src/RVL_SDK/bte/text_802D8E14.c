@@ -7922,6 +7922,13 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  fn_802E96E8(p);return 1;
 }
 #pragma pop
+static inline void BteHdr802EB864(BteCommandPacket *p, u16 len, u8 plen, u8 high, u8 low) {
+    p->length = len;
+    p->offset = 0;
+    p->opcodeLow = low;
+    p->opcodeHigh = high;
+    p->parameterLength = plen;
+}
 #pragma optimization_level 4
 u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     void *fn_802D5BC0(s32);
