@@ -15585,6 +15585,9 @@ void fn_80249034(void) {
 }
 
 #pragma opt_strength_reduction off
+static inline s32 CriGetS32_8024909C(volatile s32 *p, s32 i) {
+    return p[i];
+}
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK fn_803540A0(volatile void *);
@@ -35457,10 +35460,8 @@ extern SavedState lbl_80489F58;
 M2C_UNK memcpy();
 M2C_UNK fn_80272BE8();
 SavedState *state=&lbl_80489F58;
-SavedInfo *dst;
 if(fn_80279D34()) return fn_80272BE8(0,0xFF000F15);
-dst = (SavedInfo *)((u8 *)arg0+0x2780);
-dst[0]=state[0].info;
+*(SavedInfo *)((u8 *)arg0+0x2780)=*(SavedInfo *)((u32)state + 0);
 memcpy((u8 *)arg0+0x27A4,state->unk28,8);
 memcpy((u8 *)arg0+0x27AC,state->unk30,0x40);
 return 0;
@@ -35472,9 +35473,9 @@ void fn_80279E98(void *arg0) {
     *(SavedInfo *) s_savedInfo = *(SavedInfo *) ((u8 *) arg0 + 0x2780);
     memcpy(s_saved28, (u8 *) arg0 + 0x27A4, 8);
     memcpy(s_saved30, (u8 *) arg0 + 0x27AC, 0x40);
-    M2C_FIELD(s_saved30, s32 *, 0x40) = M2C_FIELD(arg0, s32 *, 0x38F8);
-    M2C_FIELD(s_saved30, s32 *, 0x44) = M2C_FIELD(arg0, s32 *, 0x38FC);
-    M2C_FIELD(s_saved30, s32 *, 0x48) = M2C_FIELD(arg0, s32 *, 0x3900);
+    s_saved70[0] = M2C_FIELD(arg0, s32 *, 0x38F8);
+    s_saved70[1] = M2C_FIELD(arg0, s32 *, 0x38FC);
+    s_saved70[2] = M2C_FIELD(arg0, s32 *, 0x3900);
 }
 
 void fn_80279F54(s32 base, s32 width, s32 height, void *arg3) {
