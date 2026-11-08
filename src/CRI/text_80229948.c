@@ -19876,7 +19876,7 @@ M2C_UNK fn_802517D8(s32 arg0) {
 
 void fn_80251818(s32 arg0,s32 arg1,CriInfo72 *arg2) {
 M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
-M2C_UNK fn_8024C624(s32,s32,void *);
+
 void fn_80270EA4(s32,s32,void *);
 CriInfo72 info;
 u8 data[64];
