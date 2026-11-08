@@ -11973,6 +11973,7 @@ void fn_802F62D8(void *arg0,s32 arg1,s32 arg2,u32 arg3) {
 
 #pragma global_optimizer on
 #pragma scheduling on
+#pragma scheduling 603
 void fn_802F6398(u8 *arg0,u8 *arg1,s32 arg2) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void*,s32,void*);
@@ -16310,7 +16311,7 @@ void fn_8030083C(u32 handle, u8 *arg1) {
 }
 #pragma pop
 #pragma push
-#pragma dont_inline off
+#pragma scheduling 7400
 void fn_80300978(u32 handle, u16 *arg1) {
     ConnEntry *fn_80301CC4(u32);
     void fn_80301DC8(ConnEntry *);
@@ -16332,14 +16333,13 @@ void fn_80300978(u32 handle, u16 *arg1) {
         }
     } else if (*arg1 == 0) {
         M2C_FIELD(conn, u8 *, 1) |= 4;
-        if ((M2C_FIELD(conn, u8 *, 1) & 2) == 0) {
-            return;
-        }
-        M2C_FIELD(conn, u8 *, 0) = 3;
-        if (M2C_FIELD(conn, u8 *, 1) & 1) {
-            fn_802FF3EC(conn);
-        } else {
-            fn_802D8D90((u8 *) conn + 8, 5, 0x1E);
+        if (M2C_FIELD(conn, u8 *, 1) & 2) {
+            M2C_FIELD(conn, u8 *, 0) = 3;
+            if (M2C_FIELD(conn, u8 *, 1) & 1) {
+                fn_802FF3EC(conn);
+            } else {
+                fn_802D8D90((u8 *) conn + 8, 5, 0x1E);
+            }
         }
     } else {
         if (lbl_804DCBA0[0x4630] >= 4) {
