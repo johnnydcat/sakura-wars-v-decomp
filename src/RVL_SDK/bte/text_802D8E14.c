@@ -1,5 +1,14 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+static inline void BteAcceptLink2268(void *link, u16 handle) {
+    void fn_802D8D90(void *, s16, s32);
+    M2C_FIELD(link, u16 *, 0x16) = handle;
+    M2C_FIELD(link, u32 *, 4) = 5;
+    fn_802D8D90((u8 *)link + 0x18, 3, 30);
+}
+#pragma pop
 
 
 static inline void *BteMessagePayload(s16 *message, u16 event) {
@@ -1134,7 +1143,7 @@ void fn_802DA954(s32,s32,s32);M2C_UNK fn_802E6234(void(*)(s32,s32,s32));
 s16 *fn_802D5A20(s32);void *fn_802E0C58(void*);
 M2C_UNK fn_8021C474(void*,s32,s32);M2C_UNK fn_802D92C0(s32);
 u16 status=M2C_FIELD(arg0,u16*,8);
-void *record=0;u16 uuid;u16 ev=0x208;BteDiscoveryResult *p,*errorPacket;u8 *errorName,*name;void *cached; s32 found=0;
+void *record=0;u16 uuid;u16 ev=0x208;u16 st=1;BteDiscoveryResult *p,*errorPacket;u8 *errorName,*name;void *cached; s32 found=0;
 if(status==0 || status==0xfff0 || status==0xfff4) {
 uuid=lbl_803D7C30[lbl_804D8AF8[0x70]-1];
 if(status==0xfff4 || (record=fn_802FDAFC(M2C_FIELD(lbl_804D8AF8,void**,0x14),uuid,0))!=0) {
@@ -1166,7 +1175,7 @@ M2C_FIELD(lbl_804D8AF8,s32*,0x14)=0;
 fn_802E6234(fn_802DA954);
 errorPacket=(BteDiscoveryResult*)fn_802D5A20(0x110);
 if(errorPacket) {
-errorPacket->event=ev;errorPacket->status=1;
+errorPacket->event=ev;errorPacket->status=st;
 errorPacket->services=M2C_FIELD(lbl_804D8AF8,u32*,0x10);
 fn_802D8E14(errorPacket->address,lbl_804D8AF8+0x1a);
 errorName=lbl_804D8AF8+0x20;
@@ -16686,7 +16695,7 @@ if(p!=end)return 0; return p;
 #pragma global_optimizer reset
 #pragma push
 #pragma global_optimizer off
-#pragma opt_lifetimes off
+#pragma scheduling 750
 u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
  u32 length,size;
  s32 type,innerType;
