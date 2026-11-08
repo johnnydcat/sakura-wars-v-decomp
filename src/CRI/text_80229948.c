@@ -4621,16 +4621,14 @@ static inline void CriSetZeroOne8022F2E8(s32 a, u8 zero, u8 one) {
 #pragma opt_lifetimes off
 void fn_8022F2E8(s32 arg0) {
  void fn_802371DC(void); void fn_802371E0(void); void fn_802371E4(void); void fn_802371E8(void); void fn_8023E184(void *);
- u8 zero = 0;
- u8 one = 1;
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- M2C_FIELD(arg0,u8 *,1)=one; M2C_FIELD(arg0,u8 *,2)=zero; M2C_FIELD(arg0,s32 *,0x28)=zero;
+ CriSetZeroOne8022F2E8(arg0, 0, 1);
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
- M2C_FIELD(arg0,u8 *,0x4C)=one;
- if((s32)M2C_FIELD(arg0,u8 *,0x4B)==1) M2C_FIELD(arg0,u8 *,0x4B)=zero;
+ M2C_FIELD(arg0,u8 *,0x4C)=1;
+ if((s32)M2C_FIELD(arg0,u8 *,0x4B)==1) M2C_FIELD(arg0,u8 *,0x4B)=0;
  } else M2C_FIELD(arg0,u8 *,1)=1;
  fn_802371E0(); fn_802371E8();
  for (;;) { if((s32)M2C_FIELD(arg0,u8 *,1)==1 && M2C_FIELD(arg0,s32 *,0x28)==0) break; fn_8022CC3C(); }
@@ -43974,7 +43972,8 @@ if(result!=-1) break;
 offset=((cur-arg0)&~0x7FF)+0x800;
 cur=arg0+offset;
 if(cur>=arg0+size) break;
-if(size-offset==0) break;
+if(size-offset!=0) continue;
+break;
 } else {
 if(count==0 && M2C_FIELD(entry,u32*,0)!=size) size=M2C_FIELD(entry,u32*,0);
 cur+=result;
