@@ -9538,9 +9538,11 @@ static void fn_80197728(void *arg0);
 #pragma global_optimizer on
 void fn_80197718(void *arg0, s32 arg1) {
     M2C_UNK fn_801B3A84(s32, M2C_UNK);
-    if (arg1 == 0x1E) {
+    switch (arg1) {
+    case 0x1E:
         M2C_FIELD(arg0, s32 *, 0x60) = 1;
         fn_801B3A84(M2C_FIELD(arg0, s32 *, 0x4C), 0x2A94);
+        break;
     }
 }
 #pragma global_optimizer reset
@@ -29879,6 +29881,11 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 
 
 s32 fn_801C0458(void *arg0, void *arg1) {
+    typedef struct {
+        u32 pad : 24;
+        u32 hi : 4;
+        u32 lo : 4;
+    } Bits;
     extern s32 lbl_8056FF68;
     s32 ret;
     s32 ib;
@@ -29891,7 +29898,7 @@ s32 fn_801C0458(void *arg0, void *arg1) {
     ia = M2C_FIELD(arg0, s32 *, 0x454) + 0xB0;
     b = ((Bits *) lbl_8056FF68)[ib];
     a = ((Bits *) lbl_8056FF68)[ia];
-    if (a.lo == b.lo && a.hi == b.hi) {
+    if (b.lo == a.lo && b.hi == a.hi) {
         ret = 1;
     }
     return ret;
@@ -31447,7 +31454,8 @@ void fn_801C3994(void *arg0, f32 farg0, f32 farg1) {
 
     if (farg1 <= lbl_80573874) {
         f32 zero = lbl_8057386C;
-        M2C_FIELD(arg0, f32 *, 0xA4) = lbl_80573868;
+        f32 one = lbl_80573868;
+        M2C_FIELD(arg0, f32 *, 0xA4) = one;
         M2C_FIELD(arg0, f32 *, 0xA8) = zero;
         M2C_FIELD(arg0, f32 *, 0xAC) = farg0;
         M2C_FIELD(arg0, f32 *, 0xB0) = farg0;
@@ -33311,8 +33319,12 @@ extern "C" M2C_UNK fn_801C7F0C(ActorVt *, s32);
 #pragma cplusplus on
 #pragma optimization_level 0
 extern "C" void fn_801C7EB0(ActorVt *arg0, s32 arg1) {
- if (arg0->v17() != 0) return;
- fn_801C7F0C(arg0, arg1);
+    s32 ret = arg0->v17();
+    if (ret != 0) {
+        ret = 0;
+    } else {
+        fn_801C7F0C(arg0, arg1);
+    }
 }
 #pragma optimization_level reset
 
