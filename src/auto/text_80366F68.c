@@ -10313,7 +10313,7 @@ void *fn_80379718(void *arg0, void *arg1) {
         s32 unk34;
         s32 unk38;
         s32 unk3C;
-        unsigned long unk40;
+        s32 unk40;
         s32 pad44[2];
         s32 unk4C;
         s32 unk50;
@@ -10322,12 +10322,10 @@ void *fn_80379718(void *arg0, void *arg1) {
         s32 unk0;
         struct Inner inner;
     } *self = arg0;
-    const struct Inner *src = arg1;
+    struct Inner *src = arg1;
     s32 v11, v10, v9, v8, v7, v6, v5, v4, v3, v2, v1, v0, eight, zero;
 
     fn_80379AF8(&self->inner);
-    zero = 0;
-    eight = 8;
     v0 = src->unk0[0];
     v1 = src->unk0[1];
     v2 = src->unk0[2];
@@ -10340,7 +10338,9 @@ void *fn_80379718(void *arg0, void *arg1) {
     v9 = src->unk14[5];
     v10 = src->unk14[6];
     v11 = src->unk14[7];
-    self->inner.unk34 = zero;
+    zero = 0;
+    eight = 8;
+    M2C_FIELD(self, volatile s32 *, 0x38) = zero;
     self->inner.unk38 = zero;
     self->inner.unk3C = eight;
     self->inner.unk40 = zero;
@@ -10356,7 +10356,7 @@ void *fn_80379718(void *arg0, void *arg1) {
     self->inner.unk14[4] = v8;
     self->inner.unk14[5] = v9;
     self->inner.unk14[6] = v10;
-    M2C_FIELD(self, s32 *, 0x34) = v11;
+    M2C_FIELD(self, volatile s32 *, 0x34) = v11;
     self->inner.unk50 = zero;
     self->inner.pad44[1] = fn_80379B64(&self->inner);
     self->inner.pad44[0] = zero;
@@ -13183,26 +13183,42 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     M2C_FIELD(arg1, f32 *, 0x30) = scale * (d * c + (d * w + f * (e - d * c)));
 }
 
-void fn_8037E858(void *arg0,void *arg1,void *arg2,void *arg3) {
-extern f32 lbl_805757D0,lbl_805757D8,lbl_805757DC,lbl_805757EC,lbl_805757F0;
-f32 base2,base1,c,k,base0,one,d,e,w,scale;
-base0=M2C_FIELD(arg3,f32 *,8);
-k=lbl_805757DC;
-c=lbl_805757F0;
-one=lbl_805757D0;
-d=base0-M2C_FIELD(arg1,f32 *,8);
-w=lbl_805757EC-(M2C_FIELD(arg3,f32 *,0)-M2C_FIELD(arg2,f32 *,0))/(lbl_805757D8*(M2C_FIELD(arg3,f32 *,0)-M2C_FIELD(arg1,f32 *,0)));
-scale=one-M2C_FIELD(arg3,f32 *,0x44);
-base1=M2C_FIELD(arg3,f32 *,0xC);
-base2=M2C_FIELD(arg3,f32 *,0x10);
-e=base0-M2C_FIELD(arg2,f32 *,8);
-M2C_FIELD(arg3,f32 *,0x18)=scale*(d*k+(d*w+c*(e-d*k)));
-d=base1-M2C_FIELD(arg1,f32 *,0xC);
-e=base1-M2C_FIELD(arg2,f32 *,0xC);
-M2C_FIELD(arg3,f32 *,0x1C)=scale*(d*k+(d*w+c*(e-d*k)));
-d=base2-M2C_FIELD(arg1,f32 *,0x10);
-e=base2-M2C_FIELD(arg2,f32 *,0x10);
-M2C_FIELD(arg3,f32 *,0x20)=scale*(d*k+(d*w+c*(e-d*k)));
+void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
+{
+  extern f32 lbl_805757D0;
+  extern f32 lbl_805757D8;
+  extern f32 lbl_805757DC;
+  extern f32 lbl_805757EC;
+  extern f32 lbl_805757F0;
+  f32 base2;
+  f32 base1;
+  f32 c;
+  f32 k;
+  f32 base0;
+  f32 w;
+  f32 scale;
+  f32 new_var;
+  f32 one;
+  f32 d;
+  f32 e;
+  f32 d1, e1, d2, e2;
+  base0 = M2C_FIELD(arg3, f32 *, 8);
+  k = lbl_805757DC;
+  c = lbl_805757F0;
+  one = lbl_805757D0;
+  d = base0 - (M2C_FIELD(arg1, f32 *, 8));
+  w = lbl_805757EC - (((M2C_FIELD(arg3, f32 *, 0)) - (new_var = M2C_FIELD(arg2, f32 *, 0))) / (lbl_805757D8 * ((M2C_FIELD(arg3, f32 *, 0)) - (M2C_FIELD(arg1, f32 *, 0)))));
+  scale = one - (M2C_FIELD(arg3, f32 *, 0x44));
+  base1 = M2C_FIELD(arg3, f32 *, 0xC);
+  base2 = M2C_FIELD(arg3, f32 *, 0x10);
+  e = base0 - (M2C_FIELD(arg2, f32 *, 8));
+  M2C_FIELD(arg3, f32 *, 0x18) = scale * ((d * k) + ((d * w) + (c * (e - (d * k)))));
+  d1 = base1 - (M2C_FIELD(arg1, f32 *, 0xC));
+  e1 = base1 - (M2C_FIELD(arg2, f32 *, 0xC));
+  M2C_FIELD(arg3, f32 *, 0x1C) = scale * ((d1 * k) + ((d1 * w) + (c * (e1 - (d1 * k)))));
+  d2 = base2 - (M2C_FIELD(arg1, f32 *, 0x10));
+  e2 = base2 - (M2C_FIELD(arg2, f32 *, 0x10));
+  M2C_FIELD(arg3, f32 *, 0x20) = scale * ((d2 * k) + ((d2 * w) + (c * (e2 - (d2 * k)))));
 }
 
 void fn_8037E91C(void *arg0, void *arg1, void *arg2) {
