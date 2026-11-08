@@ -35279,6 +35279,8 @@ void fn_8005AA50(void *arg0, s32 arg1) {
     fn_8039E338(arg1, arg1, (s32)((char *)arg0 + 0x30));
 }
 
+#pragma push
+#pragma opt_common_subs off
 void fn_8005AB5C(void *arg0,s32 arg1,u32 arg2) {
 void fn_8005AA7C(void *, f32);
 u32 n,raw;
@@ -35293,7 +35295,7 @@ M2C_FIELD(arg0,f32*,96)=M2C_FIELD(arg0,f32*,64);
 M2C_FIELD(arg0,f32*,100)=M2C_FIELD(arg0,f32*,68);
 M2C_FIELD(arg0,f32*,104)=M2C_FIELD(arg0,f32*,72);
 M2C_FIELD(arg0,f32*,108)=M2C_FIELD(arg0,f32*,76);
-fn_8005AA7C(arg0,M2C_FIELD(arg0,f32*,104)); return;
+((void (*)(void *))fn_8005AA7C)(arg0); return;
 case 1:
 if((s32)arg2<0) return;
 n=**M2C_FIELD(arg0,u32***,0x2C);
@@ -35303,8 +35305,9 @@ M2C_FIELD(arg0,f32*,96)=M2C_FIELD(arg0,f32*,64);
 M2C_FIELD(arg0,f32*,100)=M2C_FIELD(arg0,f32*,68);
 M2C_FIELD(arg0,f32*,104)=M2C_FIELD(arg0,f32*,72);
 M2C_FIELD(arg0,f32*,108)=M2C_FIELD(arg0,f32*,76);
-fn_8005AA7C(arg0,M2C_FIELD(arg0,f32*,104)); return;
+((void (*)(void *))fn_8005AA7C)(arg0); return;
 }}
+#pragma pop
 
 M2C_UNK fn_8005AC64(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void fn_80022978();
