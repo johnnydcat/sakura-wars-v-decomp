@@ -11086,32 +11086,31 @@ void fn_8001CE78(void *arg0, void **arg1) {
  }
 }
 
-void fn_8001D034(void *arg0) {
+#pragma cplusplus on
+extern "C" void fn_8001D034(void *arg0) {
     void fn_8001C034(void *);
     void fn_8001C25C(void *);
     void fn_8001C2F8(void *);
     void fn_8001C848(void *, s32, s32, s32);
     void fn_8001CB5C(void *, void *, void *, s32);
     void fn_8001DBD8(void *, void *, u32, s32, u32);
-    M2C_UNK fn_8039E270();
     s32 off;
     s32 byteoff;
     s32 i;
     u8 *entry;
-    u32 flags = M2C_FIELD(arg0, u32 *, 0);
 
-    if (flags & 0x08000000) {
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x08000000) {
         return;
     }
-    if (flags & 0x40000000) {
+    if (M2C_FIELD(arg0, u32 *, 0) & 0x40000000) {
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0x98) == 0) {
         return;
     }
-    if (!(flags & 0x10000000)) {
+    if (!(M2C_FIELD(arg0, u32 *, 0) & 0x10000000)) {
         if (M2C_FIELD(arg0, f32 *, 0xA0) >= M2C_FIELD(M2C_FIELD(arg0, void **, 0x90), f32 *, 0x10)) {
-            M2C_FIELD(arg0, u32 *, 0) |= 0x10000000;
+            M2C_FIELD(arg0, volatile u32 *, 0) |= 0x10000000;
         } else {
             M2C_FIELD(arg0, f32 *, 0xA0) = M2C_FIELD(arg0, f32 *, 0xA0) + M2C_FIELD(M2C_FIELD(arg0, void **, 0x88), f32 *, 0x7C);
         }
@@ -11148,6 +11147,7 @@ void fn_8001D034(void *arg0) {
         }
     }
 }
+#pragma cplusplus reset
 #pragma global_optimizer on
 #pragma use_lmw_stmw off
 
