@@ -15641,7 +15641,7 @@ void fn_80358F40(M2C_UNK arg0) {
 u32 fn_80358F50(void) {
     u32 sp8;
 
-    if (fn_803585B0((s32 *) &sp8, 0x1E) == 0) {
+    if (fn_803585B0((void *) &sp8, 0x1E) == 0) {
         sp8 = 2;
     } else if (sp8 < 1) {
         sp8 = 1;
