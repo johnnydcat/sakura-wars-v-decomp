@@ -2630,8 +2630,11 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
 }
 
 #pragma push
-#pragma scheduling on
 #pragma cplusplus on
+#pragma opt_prologue on
+#pragma push
+#pragma cplusplus on
+#pragma scheduling 750
 extern "C" void fn_8038B770(s32 arg0, s32 arg1) {
 M2C_UNK fn_80345F70(s32,s32,s32);
 f64 fn_80223C80(f64);
@@ -2660,6 +2663,8 @@ void fn_80346380(f32 *,f32,f32,f32,f32,f32,f32);
     }
     fn_80345F70((s32)matrix,arg1,arg0);
 }
+#pragma cplusplus reset
+#pragma pop
 #pragma cplusplus reset
 #pragma pop
 
@@ -3076,6 +3081,8 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
 }
 
 #pragma dont_inline on
+#pragma push
+#pragma global_optimizer off
 void fn_8038C7AC(void *arg0, const void *arg1) {
  void fn_8039E528(void *,const void *);
  M2C_UNK fn_803A1100(f32 *,f32 *);
@@ -3086,7 +3093,7 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  extern s32 lbl_8056E500[];
  extern f32 lbl_80439BD8[4],lbl_80439BE8[4];
  extern f32 lbl_8056FB64,lbl_8056FB68,lbl_805758E8,lbl_805758F0;
- f32 angle,limit,scale,one,value,neg,ratio,length,dot,zero,len7;
+ f32 angle,limit,scale,one,value,neg,ratio,length,dot,zero;
  fn_8039E528(lbl_8056DC08,arg1);
  fn_803A1100(lbl_8056DC08+4,(f32*)(lbl_8056E558+0x50));
  length=fn_803A1194((f32*)(lbl_8056E558+0x50));
@@ -3097,8 +3104,7 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  lbl_8056DC08[3]=ratio;
  lbl_8056DC08[10]=fn_803A10FC(lbl_8056DC08+4,lbl_80439BD8);
  dot=fn_803A10FC(lbl_8056DC08+4,lbl_80439BE8);
- len7=lbl_8056DC08[7];
- limit=len7*lbl_8056FB64;
+ limit=lbl_8056DC08[7]*lbl_8056FB64;
  angle=lbl_8056DC08[10];
  zero=lbl_805758F0;
  one=lbl_805758E8;
@@ -3113,6 +3119,7 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  if(value<limit) lbl_8056DC08[8]=value;
  }
 }
+#pragma pop
 
 #pragma dont_inline on
 void fn_8038C8B4(void *arg0, void *arg1, u8 *arg2) {
@@ -9474,8 +9481,7 @@ void fn_8039A840(void) {
 }
 
 #pragma push
-#pragma global_optimizer off
-#pragma opt_prologue on
+#pragma global_optimizer on
 s32 fn_8039A8B0(s32 arg0, s32 arg1) {
     M2C_UNK fn_80312C50(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK fn_80315350(u8 *, M2C_UNK);
@@ -9488,8 +9494,8 @@ s32 fn_8039A8B0(s32 arg0, s32 arg1) {
     s32 fn_80392878(s32);
     extern u8 lbl_8056DF70[];
     extern u8 lbl_8056DFE8[];
-    extern void *lbl_8056FBE4;
-    if (lbl_8056FBE4 != NULL && fn_80392878(M2C_FIELD(lbl_8056DF70, s32 *, 0xC)) != 0) {
+    extern const s32 lbl_8056FBE4;
+    if (lbl_8056FBE4 != 0 && fn_80392878(M2C_FIELD(lbl_8056DF70, s32 *, 0xC)) != 0) {
         fn_80316340(arg0, 0, 0);
         fn_803164D0(arg0, arg1, 7, 0xFF);
         fn_80312C50(arg1, 0, 0, 0x30, 0, 0x7D);
@@ -17579,6 +17585,8 @@ for (n = 0, noff = 0; n < *(u32 *)(ent + 8); noff += 0xC, n++) {
     }
 }
 #pragma use_lmw_stmw reset
+#pragma push
+#pragma opt_common_subs off
 void fn_803AABF8(void *arg0) {
     typedef struct { s32 pad[2]; s32 p; } C;
     typedef struct { s32 pad[3]; s32 p; } B;
@@ -17621,6 +17629,7 @@ void fn_803AABF8(void *arg0) {
         }
     }
 }
+#pragma pop
 
 void fn_803AB03C(void *arg0, s32 arg1, s32 arg2) {
     u8 sp8[0x2E8];
