@@ -11865,8 +11865,9 @@ extern "C" s32 fn_8001ED8C(void *arg0, u32 arg1, s32 arg2) {
             M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1], u32 *, 0x20) = SwapU32p_8004747C(&t);
         }
         {
-            u32 t = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1], u32 *, 0x24);
-            M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1], u32 *, 0x24) = SwapU32p_8004747C(&t);
+            u32 *p = M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), u32 ***, 0x28)[arg1];
+            u32 t = p[9];
+            p[9] = SwapU32p_8004747C(&t);
         }
         {
             u32 t = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xC), void ***, 0x28)[arg1], u32 *, 0x28);
