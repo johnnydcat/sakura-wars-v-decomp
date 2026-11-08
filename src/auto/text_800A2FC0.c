@@ -9767,28 +9767,31 @@ obj->colors[0]=c0; obj->colors[1]=c1; obj->colors[2]=c2; obj->colors[3]=c3; }
 }
 #pragma pop
 #pragma push
-#pragma global_optimizer off
-#pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma optimization_level 1
 void fn_800B5660(void *arg0) {
     void fn_800B5078(void *);
     extern const f32 lbl_80571DD0;
+    f32 cur;
+    f32 max;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x8000) {
-        M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x48) * ((f32) (u32) lbl_8043B210[0] * M2C_FIELD(&lbl_8043B210, f32 *, 0x44)) + M2C_FIELD(arg0, f32 *, 0x3C);
-        if (M2C_FIELD(arg0, f32 *, 0x44) >= lbl_80571DD0 && M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
+        cur = M2C_FIELD(arg0, f32 *, 0x48) * ((f32) (u32) M2C_FIELD(lbl_8043B210, s32 *, 0) * M2C_FIELD(&lbl_8043B210, f32 *, 0x44)) + M2C_FIELD(arg0, f32 *, 0x3C);
+        M2C_FIELD(arg0, f32 *, 0x3C) = cur;
+        max = M2C_FIELD(arg0, f32 *, 0x44);
+        if (max >= lbl_80571DD0 && cur >= max) {
             if (M2C_FIELD(arg0, s32 *, 0x4C) != 0) {
                 while (M2C_FIELD(arg0, f32 *, 0x3C) >= M2C_FIELD(arg0, f32 *, 0x44)) {
                     M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x3C) - (M2C_FIELD(arg0, f32 *, 0x44) - M2C_FIELD(arg0, f32 *, 0x40));
                 }
             } else {
-                M2C_FIELD(arg0, f32 *, 0x3C) = M2C_FIELD(arg0, f32 *, 0x44);
-                M2C_FIELD(arg0, u32 *, 0x4) &= ~0x8000;
+                M2C_FIELD(arg0, f32 *, 0x3C) = max;
+                M2C_FIELD(arg0, u32 *, 4) &= ~0x8000;
             }
         }
         fn_800B5078(arg0);
     }
 }
+#pragma optimization_level reset
 #pragma pop
 
 #pragma opt_common_subs off
@@ -18467,7 +18470,6 @@ void fn_800C7844(void *arg0, s32 arg1) {
 s32 fn_800C78C0(void *arg0, s32 arg1) {
     M2C_UNK fn_800C5FAC(void *);
     s32 fn_800C7E30();
-    M2C_UNK fn_800C6094();
     M2C_UNK fn_800C7DA8();
     s32 temp_r3;
 
