@@ -23995,12 +23995,13 @@ void *fn_801B49EC(void *arg0) {
     void fn_8037EEDC(void *, s32, s32);
     extern u32 lbl_80406AE0[];
     Pair8 *p;
+    Pair8 (*pairs)[9] = (Pair8 (*)[9])((u8 *)arg0 + 0x7B4);
 
     fn_801CD6E4(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80406AE0;
     M2C_FIELD(arg0, s32 *, 0x7AC) = 0;
     M2C_FIELD(arg0, s32 *, 0x7B0) = 0;
-    for (p = (Pair8 *) ((u8 *) arg0 + 0x7B4); p < (Pair8 *) ((u8 *) arg0 + 0x7FC); p++) {
+    for (p = &(*pairs)[0]; p < &(*pairs)[9]; p++) {
         p->unk0 = 0;
         p->unk4 = 0;
     }
@@ -34845,6 +34846,12 @@ char *fn_801CD270(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma opt_aliasing on
+static inline s32 fn_801CD344_GetName(s32 obj, u8 idx, s32 which) {
+    void *table = M2C_FIELD(obj, void **, 0x18);
+    if (table == 0 || idx >= M2C_FIELD(table, u8 *, 0xC)) return 0;
+    return M2C_FIELD(table, s32 **, which)[idx];
+}
+
 s32 fn_801CD344(s32 arg0, s32 arg1) {
     void fn_8021C474(s32,s32,s32);
     M2C_UNK fn_8021AD08(char*,s32,const char*,...);
