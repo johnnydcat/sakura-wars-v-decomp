@@ -639,10 +639,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
-static inline f32 ReadSwapF32_8004B81C(f32 *p) {
-    return SwapF32p_8004747C(p);
-}
-
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -29473,6 +29469,12 @@ void fn_8004B79C(void *arg0) {
 
 #pragma dont_inline off
 #pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
 void fn_8004B81C(void *arg0) {
     f32 fn_80022DB8(void *, u32);
     extern f32 lbl_80571454;
@@ -29480,15 +29482,23 @@ void fn_8004B81C(void *arg0) {
     f32 t;
     f32 square;
     f32 k;
+    f32 *pp;
     if (!(M2C_FIELD(arg0, s32 *, 0) & 0x40000000)) {
         raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 8);
         t = fn_80022DB8(arg0, ABDA_SWAP32(raw));
         square = t * t;
         k = lbl_80571454;
         square = k * square;
-        M2C_FIELD(arg0, f32 *, 0x34) = square * SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4));
+        pp = &M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 4);
+        M2C_FIELD(arg0, f32 *, 0x34) = square * SwapF32p_8004747C(pp);
     }
 }
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
+#pragma dont_inline off
 #pragma dont_inline off
 #pragma dont_inline off
 
