@@ -295,7 +295,7 @@ static inline void CriSetCodePair(s16* p, int v, int len, int cnt) {
 #pragma dont_inline off
 static inline u8 *CriLookupNameE338(u8 *base,s8 *name) {
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);
-u32 i;s32 len;u8 *entry;
+u8 *entry;s32 len;u32 i;
 len=strlen(name);entry=base+0x150;i=0;
 for(;;){if(fn_8021C64C(name,(s8*)entry+4,len)==0){u32 off=i<<4;u8 *slots=base+0x150;return *(u8**)(slots+off);}i++;entry+=16;if(i>=32)return 0;}
 }
@@ -10564,12 +10564,13 @@ s32 fn_8023E278(void *arg0) {
 #pragma auto_inline off
 #pragma global_optimizer on
 #pragma opt_common_subs off
+#pragma opt_propagation off
 s32 fn_8023E338(s32 a0){
 extern s32 lbl_80454E30[];extern const u8 lbl_803CC7D0[];
 u32 strlen(s8*);s32 fn_8021C64C(void*,s8*,s32);M2C_UNK memcpy(void*,const void*,u32);
 void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);
 s8 path[0x12C],file[0x12C];u8 *base=(u8*)lbl_80454E30;
-s8 *name; s8 *arg0=(s8*)a0;u8 *found,*entry,*entry2;u32 i,j;s32 len,len2,ret;
+s8 *name; s8 *arg0=(s8*)a0;u8 *found,*entry,*entry2;u32 i,j;s32 len,len2,ret;s8 *lookup;
 void (*cb)(s32,const u8*,s32);s32 (*query)(s32,s32,s32,s32);s32 (*open)(s8*);
 if(!arg0){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x2ED,0);return 0;}
 fn_8023DCEC(path,file,arg0);
@@ -10577,7 +10578,7 @@ if(!file[0]){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD
 name=path;
 if(!path[0]){len=strlen((s8*)base+0x350);if(!*(s8*)(base+0x350))path[0]=0;else memcpy(name,base+0x350,len+1);if(!path[0]){found=0;goto done;}}
 {
-s8 *lookup=name;
+lookup=name;
 if(!lookup)lookup=(s8*)base+0x350;
 found=CriLookupNameE338(base,lookup);
 if(!found)ret=0;else {query=M2C_FIELD(found,s32(**)(s32,s32,s32,s32),0x60);if(query)ret=query(0,100,0,0);else ret=0;}
@@ -10589,9 +10590,11 @@ if(!found)found=0;else fn_80249918(file,0x129,arg0);}
 done:
 return CriOpenNameE338(base,path,found,file);
 }
+#pragma opt_propagation reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
 #pragma pop
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 
@@ -25026,7 +25029,6 @@ for(k=0x10;k>0;k-=16) {
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
-#pragma global_optimizer on
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
 void fn_8025BA74(void) {
@@ -25066,18 +25068,18 @@ for(v=0x210;v>=0x160;v-=16) *p++=v|11;
 *p++=0x11a; *p++=0x11a;
 *p++=0x10a; *p++=0x10a;
 for(i=0,v=0xF0;i<6;i++,v-=16) {
-p[0]=v|8; p[1]=v|8;
-p[2]=v|0x900B; p[3]=v|0x980B;
-p[4]=v|0xB00A; p[5]=v|0xB00A; p[6]=v|0xB80A; p[7]=v|0xB80A;
+s32 a=v|8, b=v|0x900B, c=v|0x980B, d=v|0xB00A, e=v|0xB80A;
+p[0]=a; p[1]=a;
+p[2]=b; p[3]=c;
+p[4]=d; p[5]=d; p[6]=e; p[7]=e;
 p+=8;
 }
 for(j=0x90;j>=0x80;j-=16) {
-p[0]=j|7; p[1]=j|7;
-p[2]=j|0xA00B; p[3]=j|0xA80B;
-p[4]=j|0x900A; p[5]=j|0x900A; p[6]=j|0x980A; p[7]=j|0x980A;
-p[8]=j|0xB009; p[9]=j|0xB009; p[10]=j|0xB009; p[11]=j|0xB009;
-p[12]=j|0xB809; p[13]=j|0xB809; p[14]=j|0xB809; p[15]=j|0xB809;
-p+=16;
+*p++=j|7; *p++=j|7;
+*p++=j|0xA00B; *p++=j|0xA80B;
+*p++=j|0x900A; *p++=j|0x900A; *p++=j|0x980A; *p++=j|0x980A;
+*p++=j|0xB009; *p++=j|0xB009; *p++=j|0xB009; *p++=j|0xB009;
+*p++=j|0xB809; *p++=j|0xB809; *p++=j|0xB809; *p++=j|0xB809;
 }
 q=(s16*)lbl_80472F80;
 *q++=0x240; *q++=0x240;
@@ -25087,17 +25089,15 @@ q=(s16*)lbl_80472F80;
 *q++=0x33;*q++=0x33;*q++=0xB035; *q++=0xB835;
 *q++=0x23;*q++=0x23;*q++=0xB025; *q++=0xB825;
 for(k=0x10;k>0;k-=16) {
-q[0]=k|1; q[1]=k|1;
-q[2]=k|0xA005; q[3]=k|0xA805;
-q[4]=k|0x9004; q[5]=k|0x9004; q[6]=k|0x9804; q[7]=k|0x9804;
-q[8]=k|0xB003; q[9]=k|0xB003; q[10]=k|0xB003; q[11]=k|0xB003;
-q[12]=k|0xB803; q[13]=k|0xB803; q[14]=k|0xB803; q[15]=k|0xB803;
-q+=16;
+*q++=k|1; *q++=k|1;
+*q++=k|0xA005; *q++=k|0xA805;
+*q++=k|0x9004; *q++=k|0x9004; *q++=k|0x9804; *q++=k|0x9804;
+*q++=k|0xB003; *q++=k|0xB003; *q++=k|0xB003; *q++=k|0xB003;
+*q++=k|0xB803; *q++=k|0xB803; *q++=k|0xB803; *q++=k|0xB803;
 }
 }
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw reset
