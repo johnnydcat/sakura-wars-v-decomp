@@ -145,7 +145,7 @@ void fn_802057B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE8) = 0;
+    M2C_FIELD((unsigned short)arg0, s32 *, 0xE8) = 0;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, f32 *, 0xFC) = lbl_8057490C;
     M2C_FIELD(arg0, f32 *, 0xF8) = lbl_8057490C;
@@ -494,8 +494,7 @@ s32 fn_802065C0(void *arg0) {
     return 0;
 }
 
-#pragma push
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_80206618(void *arg0) {
 void *fn_8001787C(s32);
 void *fn_800AEEC0(void*,void*,const u8*,const u8*,s32,s32,s32);
@@ -529,7 +528,7 @@ extern u8 lbl_8040A4E8[256];
 extern s32 lbl_8056F57C;
 Pair pair;
 s32 sp20,sp1C,sp18,sp14,sp10,spC,zero;
-s32 flags,spr,tex,spr1,gt,ghsl,size;
+s32 flags,spr1,spr,tex,gt,ghsl,size;
 u32 w0,w1,b0,b1;
 void *p;
 
@@ -639,7 +638,7 @@ fn_8009429C(arg0,&zero);
 break;
 }
 }
-#pragma pop
+#pragma opt_lifetimes reset
 
 void fn_80206C74(void *arg0) {
     void fn_8020596C(void *);
