@@ -1817,11 +1817,11 @@ void fn_802DBB50(u8 *arg0,u8 arg1,u8 arg2,u8 *arg3) {
 u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  u8 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
  M2C_UNK memset(void*,s32,s32);
- u8 r;
  u32 data[2];
  u8 i;
  u32 bits=arg2;
  s32 second=arg1;
+ u8 r;
  s32 first=arg0;
  u32 mask;
  u32 bit;
@@ -8813,6 +8813,8 @@ void fn_802EDCC4(BteCommandPacket *arg0,s32 arg1,s32 arg2,u8 *arg3) {
  for(i=0;i<arg2;i++) *dst++=arg3[i];
  fn_802E96E8(arg0);
 }
+#pragma pop
+#pragma scheduling 7400
 void fn_802EDDB8(void) {
 M2C_UNK memset(void *,s32,s32);
 memset(lbl_804DBA50,0,0x144);
@@ -13311,8 +13313,7 @@ void fn_802F9E4C(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 
 #pragma pop
 #pragma push
-#pragma scheduling reset
-#pragma global_optimizer on
+#pragma opt_store_scheduling off
 void fn_802F9FC4(void *arg0,u16 *arg1) {
 void fn_802F725C(void *,u16);
 s32 fn_802F185C(u16);
