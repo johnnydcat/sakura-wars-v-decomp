@@ -295,11 +295,11 @@ static inline s32 Sound_mode(s32 loop) {
     return mode;
 }
 
-static u8 lbl_8050D8D8[32];
-static u8 lbl_8050D8B0[40];
-static u8 lbl_8050D7E0[208];
-static u8 lbl_8050D530[0x2B0];
 static u8 lbl_8050D480[0xB0];
+static u8 lbl_8050D530[0x2B0];
+static u8 lbl_8050D7E0[208];
+static u8 lbl_8050D8B0[40];
+static u8 lbl_8050D8D8[32];
 
 typedef struct { u8 pad[0xC]; } TagSub;
 typedef struct { s32 f0; u32 key; u32 count; TagSub *subs; } TagItem;
@@ -6620,7 +6620,7 @@ void fn_80371FB8(M2C_UNK *arg0, s32 arg1, s32 arg2, f32 farg0) {
     f32 x;
     f32 y;
     f32 z;
-    f32 t;
+    register f32 t;
 
     fn_80371EA0(sp8, arg2, arg1);
     fn_803A1100(sp8, sp8);
@@ -13164,16 +13164,15 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 e;
 
     base0 = M2C_FIELD(arg1, f32 *, 0);
-    w = (M2C_FIELD(arg2, f32 *, 0) - base0) / (lbl_805757D8 * (M2C_FIELD(arg3, f32 *, 0) - base0));
     base8 = M2C_FIELD(arg1, f32 *, 8);
-    d = M2C_FIELD(arg3, f32 *, 8) - base8;
-    c = lbl_805757DC;
-    w = lbl_805757EC - w;
-    f = lbl_805757F0;
-    scale = lbl_805757D0 - M2C_FIELD(arg1, f32 *, 0x44);
     baseC = M2C_FIELD(arg1, f32 *, 0xC);
-    e = M2C_FIELD(arg2, f32 *, 8) - base8;
     base10 = M2C_FIELD(arg1, f32 *, 0x10);
+    c = lbl_805757DC;
+    f = lbl_805757F0;
+    w = lbl_805757EC - (M2C_FIELD(arg2, f32 *, 0) - base0) / (lbl_805757D8 * (M2C_FIELD(arg3, f32 *, 0) - base0));
+    scale = lbl_805757D0 - M2C_FIELD(arg1, f32 *, 0x44);
+    d = M2C_FIELD(arg3, f32 *, 8) - base8;
+    e = M2C_FIELD(arg2, f32 *, 8) - base8;
     M2C_FIELD(arg1, f32 *, 0x28) = scale * (d * c + (d * w + f * (e - d * c)));
     d = M2C_FIELD(arg3, f32 *, 0xC) - baseC;
     e = M2C_FIELD(arg2, f32 *, 0xC) - baseC;
