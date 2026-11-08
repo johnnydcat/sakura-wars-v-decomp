@@ -29670,7 +29670,6 @@ void fn_8004C330(void *arg0) {
     u32 i;
     u32 val;
     void *entry;
-    void (*fn)(void *, u32, f32);
     void (**vtable)(void *, u32, f32);
 
     flags = M2C_FIELD(arg0, u32 *, 0);
@@ -29685,8 +29684,7 @@ void fn_8004C330(void *arg0) {
         entry = *(void **)((u8 *)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0), void **, 4) + off);
         val = M2C_FIELD(M2C_FIELD(entry, void **, 4), u32 *, 0);
         vtable = M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void (***)(void *, u32, f32), 4);
-        fn = vtable[14];
-        fn(M2C_FIELD(arg0, void **, 0x30), ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), M2C_FIELD(arg0, f32 *, 0x34));
+        vtable[14](M2C_FIELD(arg0, void **, 0x30), ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), M2C_FIELD(arg0, f32 *, 0x34));
         off += 4;
         i += 1;
     }
@@ -30730,6 +30728,38 @@ void fn_8004EB94(void *arg0) {
         M2C_FIELD(arg0, u32 *, 0) &= 0xEFFFFFFF;
     }
 }
+
+#pragma cplusplus on
+extern "C" void fn_8004EBD4(void *arg0, f32 farg0) {
+    u32 raw;
+    u32 flags;
+    u32 off;
+    u32 count;
+    u32 i;
+    u32 val;
+    void *obj;
+    void (*fn)(void *, u32, f32);
+    f32 scaled;
+
+    flags = M2C_FIELD(arg0, u32 *, 0);
+    if ((flags & 0x40000000) || !(flags & 0x10000000)) {
+        return;
+    }
+    i = 0;
+    off = 0;
+    scaled = M2C_FIELD(arg0, f32 *, 0x34) * farg0;
+    raw = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    while (i < count) {
+        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
+        val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+        obj = M2C_FIELD(arg0, void **, 0x30);
+        ((VBase4Update *)obj)->v12( ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), scaled);
+        off += 4;
+        i += 1;
+    }
+}
+#pragma cplusplus reset
 
 M2C_UNK fn_8004ECC4(void *arg0) {
 s32 fn_8038155C();
@@ -39035,6 +39065,7 @@ s32 fn_80062D24(void *arg0,void *arg1,void *arg2,void *arg3) {
 }
 #pragma global_optimizer reset
 #pragma push
+#pragma opt_propagation off
 s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
     f32 fn_80377D60(void *, void *, void *, s32);
     f32 fn_803A1194(void *);
@@ -39059,10 +39090,8 @@ s32 fn_80062E30(void *arg0, s32 arg1, M2C_UNK arg2, void *arg3) {
         M2C_FIELD(arg3, f32 *, 4) = sp38.y;
         M2C_FIELD(arg3, f32 *, 8) = sp38.z;
         M2C_FIELD(arg3, f32 *, 0xC) = sp38.w;
-#pragma opt_common_subs off
         M2C_FIELD(arg3, f32 *, 0x70) = fn_803A1194((f32 *) arg3 + 0x18);
         fn_803A1100((s32) ((u8 *) arg3 + 0x60), (s32) ((u8 *) arg3 + 0x60));
-#pragma opt_common_subs reset
         M2C_FIELD(arg3, s32 *, 0x78) = arg1;
     }
     return 1;
