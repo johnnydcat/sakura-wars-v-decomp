@@ -3970,23 +3970,7 @@ void fn_8038E668(u16 *arg0, u16 *arg1, s32 arg2) {
     }
 }
 
-#pragma dont_inline on
-M2C_UNK fn_8038E6EC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void fn_8038E594(s32, s32, s32, s32);
 
-    fn_8038E594(arg0, arg1, arg3, arg4);
-    if (arg2 > arg4) {
-        arg1 += arg4 * 2;
-        arg0 += arg4 * 2;
-        for (; arg4 < arg2; arg4++) {
-            *(u16 *) arg0 = *(u16 *) arg1;
-            arg1 += 2;
-            arg0 += 2;
-        }
-    }
-    return;
-}
-#pragma dont_inline reset
 
 s32 fn_8038E7DC(void *arg0, void *arg1) {
     u16 result;
@@ -16659,8 +16643,9 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
-#pragma cplusplus on
-extern "C" s32 fn_803A902C(s32 arg0, s32 arg1) {
+#pragma push
+#pragma optimization_level 3
+s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
         s32 unkC;
@@ -16700,7 +16685,7 @@ extern "C" s32 fn_803A902C(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma cplusplus reset
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
