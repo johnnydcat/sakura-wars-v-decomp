@@ -2645,7 +2645,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = 0 - __responses_804E7FC0[0];
+          full = result - __responses_804E7FC0[0];
           full = full + __responses_804E7FC0[1];
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
@@ -2663,7 +2663,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         } else {
           if (__mailboxAck_8056F810 > 0) {
             if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-              empty = 0 - __responses_804E7FC0[0];
+              empty = result - __responses_804E7FC0[0];
               empty = empty + __responses_804E7FC0[1];
             } else {
               empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
@@ -10090,9 +10090,11 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
  fn_8034DED0(-1,arg1,a,b,0,count+1,args);
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row; s32 currentX; u32 col; s32 shade; u8 *pixel; u32 *rowData;
+ u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row; s32 currentX; u32 col; s32 shade; u32 *rowData;
  nextLine:
  if(height-24<top) return;
  x=left;dst=buffer+2*(left+top*width);
@@ -10105,14 +10107,16 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  rowData=&glyph[(row&7)+(row>>3)*24];
  for(currentX=x,col=0;col<24;currentX++,col++){
  shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
- if(shade){pixel=dst+2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
- shade = (shade*239)/255; *pixel=shade/15+16;
- if(currentX&1){pixel[-1]=color[1];pixel[1]=color[2];}
- else {pixel[-1]=color[2];pixel[1]=color[1];}
+ if(shade){s32 off; off=2*((s32)col+rowOffset);
+ shade=(s32)color[0]*shade;
+ shade = (shade*239)/255; dst[off]=shade/15+16;
+ if(currentX&1){dst[off-1]=color[1];dst[off+1]=color[2];}
+ else {dst[off-1]=color[2];dst[off+1]=color[1];}
  }}}
  x+=advance;dst+=advance*2;
  }
 }
+#pragma pop
 
 #pragma pop
 void fn_8034EB40(s16 arg0, s16 arg1) {
@@ -12628,6 +12632,16 @@ OSRestoreInterrupts(level);return 0;
 #pragma always_inline on
 #pragma dont_inline off
 #pragma always_inline on
+#pragma dont_inline off
+#pragma always_inline on
+#pragma dont_inline off
+#pragma always_inline on
+#pragma dont_inline off
+#pragma always_inline on
+#pragma dont_inline off
+#pragma always_inline on
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_803540A0(void *arg0) {
     void *fn_803535C0(void *, s32);
     s32 OSDisableInterrupts(void);
@@ -12668,7 +12682,7 @@ s32 fn_803540A0(void *arg0) {
         else M2C_FIELD(next, void **, 0x2E4) = prev2;
         if (!prev2) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = next;
         else M2C_FIELD(prev2, void **, 0x2E0) = next;
-        effective = EffectivePriorityC(arg0);
+        effective = EffectivePriorityA0(arg0);
         M2C_FIELD(arg0, s32 *, 0x2D0) = effective;
         queue = M2C_FIELD(arg0, void **, 0x2DC);
         for (p = M2C_FIELD(queue, void **, 0); p && M2C_FIELD(p, s32 *, 0x2D0) <= M2C_FIELD(arg0, s32 *, 0x2D0); p = M2C_FIELD(p, void **, 0x2E0)) {
@@ -12704,6 +12718,7 @@ s32 fn_803540A0(void *arg0) {
     OSRestoreInterrupts(enabled);
     return orig;
 }
+#pragma pop
 #pragma push
 #pragma dont_inline on
 s32 fn_80354340(s32 arg0) {
