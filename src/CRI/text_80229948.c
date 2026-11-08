@@ -34970,7 +34970,7 @@ s32 fn_80278874(void *arg0, s32 arg1) {
 M2C_UNK memcpy(void*,const void*,u32);
 s32 fn_80278CE0(void*,void*,void*,void**);
 void fn_80279034(void*,void*,s32*,s32*);
-void fn_802790B4(u8*);
+void fn_802790B4();
 void fn_8027A780(s32*);void fn_8027A794(s32*);void fn_8027A7A8(s32*);
 void fn_8027C8E0(void*,s32,s32);
 u64 fn_8028111C(void*);
