@@ -2121,7 +2121,7 @@ void fn_802DC8BC(s32 arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
+#pragma opt_common_subs off
 void fn_802DC8C8(u8 *arg0) {
  void fn_802EE83C(void);
  u8 fn_802EE880(s32);
@@ -2141,7 +2141,7 @@ void fn_802DC8C8(u8 *arg0) {
  if(fn_802EE880((s32)fn_802DDD78)==0) {
   M2C_FIELD(lbl_804D8CA8,void **,0x224)=M2C_FIELD(arg0,void **,0x30);
   sp8=0;
-  for(i=0;i<16;i+=8) {
+  for(i=0;i!=16;i+=8) {
    p=lbl_804D8CA8 + (u8)i*0x20;
    q=lbl_804D8CA8 + (u8)i;
    p[0x2C]=1; p[0x26]=0xFF; p[0x22]=i;   q[0x214]=0x10;
@@ -10231,6 +10231,12 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
 #pragma pop
 #pragma pop
 
+static inline void BteSetStateStartTimer(void *ccb,u32 state,s32 delay) {
+ void fn_802D8D90(void*,s16,s32);
+ u8 *timer=(u8*)ccb+0x18;
+ M2C_FIELD(ccb,u32*,4)=state;
+ fn_802D8D90(timer,3,(s16)delay);
+}
 #pragma global_optimizer off
 void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
  void fn_802F6854(void*);
@@ -10944,8 +10950,8 @@ void fn_802F36F8(void *arg0) {
     {
         void (*cb)(s32) = M2C_FIELD(arg0, void (**)(s32), 0x54);
         if (cb != NULL) {
-            M2C_FIELD(arg0, void **, 0x54) = 0;
-            cb(2);
+            M2C_FIELD(arg0, void **, 0x54) = NULL;
+            (*cb)(2);
             if (lbl_804DBFA0[0] >= 2U) fn_802D8780((void *)0x80001, lbl_8041E684);
             for (p = M2C_FIELD(arg0, u8 **, 8); p != NULL; p = next) {
                 next = M2C_FIELD(p, u8 **, 8);
@@ -10953,13 +10959,13 @@ void fn_802F36F8(void *arg0) {
             }
         }
         if (M2C_FIELD(arg0, void **, 8) == NULL) {
-            u16 v;
             u8 r = (u8)fn_802E822C(M2C_FIELD(arg0, u16 *, 0x28), 0x13);
+            u16 v;
             if (r == 1) {
-                M2C_FIELD(arg0, s32 *, 4) = 5;
+                M2C_FIELD(arg0, s32 *, 4) = state = 5;
                 v = 0x1E;
             } else if (r == 0) {
-                M2C_FIELD(arg0, s32 *, 4) = 5;
+                M2C_FIELD(arg0, s32 *, 4) = state = 5;
                 v = 0xFFFF;
             } else {
                 v = 1;
@@ -16304,30 +16310,48 @@ void fn_8030083C(u32 handle, u8 *arg1) {
 #pragma pop
 #pragma push
 #pragma dont_inline off
-void fn_80300978(u32 handle,u16 *arg1) {
-ConnEntry *fn_80301CC4(u32);
-void fn_80301DC8(ConnEntry *);
-void fn_802FF3EC(ConnEntry *);
-void fn_802D8D90(void *,s16,s32);
-M2C_UNK fn_802F185C(u16);
-extern u8 lbl_804DCBA0[],lbl_8041FB58[];
-u8 *msg=lbl_8041FB58;
-ConnEntry *conn;
-if(lbl_804DCBA0[0x4630]>=4)fn_802D87C0((void*)0xA0003,msg+0x190,handle,*arg1);
-conn=fn_80301CC4(handle);
-if(conn==NULL){
-if(lbl_804DCBA0[0x4630]>=2)fn_802D87A0((void*)0xA0001,msg+0x138,handle);
-}else if(*arg1==0){
-if(BteMarkReady(conn->pad_01,4,2)){
-conn->state=3;
-if(conn->pad_01[0]&1)fn_802FF3EC(conn);
-else fn_802D8D90((u8*)conn+8,5,0x1E);
-}
-}else{
-if(lbl_804DCBA0[0x4630]>=4)fn_802D87A0((void*)0xA0003,msg+0x1BC,conn->handle);
-if(conn->state!=1){fn_802F185C(conn->handle);conn->status=0xFFF2;}
-else {if(conn->callback!=NULL)conn->callback(0xFFF2);fn_80301DC8(conn);}
-}
+void fn_80300978(u32 handle, u16 *arg1) {
+    ConnEntry *fn_80301CC4(u32);
+    void fn_80301DC8(ConnEntry *);
+    void fn_802FF3EC(ConnEntry *);
+    void fn_802D8D90(void *, s16, s32);
+    M2C_UNK fn_802F185C(u16);
+    extern u8 lbl_804DCBA0[];
+    extern u8 lbl_8041FB58[];
+    u8 *msg = lbl_8041FB58;
+    ConnEntry *conn;
+
+    if (lbl_804DCBA0[0x4630] >= 4) {
+        fn_802D87C0((void *) 0xA0003, msg + 0x190, handle, *arg1);
+    }
+    conn = fn_80301CC4(handle);
+    if (conn == NULL) {
+        if (lbl_804DCBA0[0x4630] >= 2) {
+            fn_802D87A0((void *) 0xA0001, msg + 0x138, handle);
+        }
+    } else if (*arg1 == 0) {
+        if ((M2C_FIELD(conn, u8 *, 1) = M2C_FIELD(conn, u8 *, 1) | 4) & 2) {
+            M2C_FIELD(conn, u8 *, 0) = 3;
+            if (M2C_FIELD(conn, u8 *, 1) & 1) {
+                fn_802FF3EC(conn);
+            } else {
+                fn_802D8D90((u8 *) conn + 8, 5, 0x1E);
+            }
+        }
+    } else {
+        if (lbl_804DCBA0[0x4630] >= 4) {
+            fn_802D87A0((void *) 0xA0003, msg + 0x1BC, conn->handle);
+        }
+        if (conn->state != 1) {
+            fn_802F185C(conn->handle);
+            conn->status = 0xFFF2;
+        } else {
+            if (conn->callback != NULL) {
+                conn->callback(0xFFF2);
+            }
+            fn_80301DC8(conn);
+        }
+    }
 }
 #pragma pop
 
