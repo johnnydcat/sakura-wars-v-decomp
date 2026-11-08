@@ -13241,16 +13241,24 @@ void fn_803A1010(M2C_UNK arg0, M2C_UNK arg1) {
 
 #pragma push
 #pragma global_optimizer off
-void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 *arg2) {
+void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2) {
     M2C_UNK fn_80346B20(f32 *, f32 *, f32 *);
     f32 a[3];
     f32 b[3];
     f32 z1, y1, x1, z0, y0, x0;
     if ((s32)arg2 != 0) {
-        x0 = arg1[0]; y0 = arg1[1]; z0 = arg1[2];
-        x1 = arg2[0]; y1 = arg2[1]; z1 = arg2[2];
-        a[0] = x0; a[1] = y0; a[2] = z0;
-        b[0] = x1; b[1] = y1; b[2] = z1;
+        x0 = *(volatile f32 *)(arg1 + 0);
+        y0 = *(volatile f32 *)(arg1 + 1);
+        z0 = *(volatile f32 *)(arg1 + 2);
+        x1 = *(volatile f32 *)(arg2 + 0);
+        y1 = *(volatile f32 *)(arg2 + 1);
+        z1 = *(volatile f32 *)(arg2 + 2);
+        M2C_FIELD(a, volatile f32 *, 0) = x0;
+        M2C_FIELD(a, volatile f32 *, 4) = y0;
+        M2C_FIELD(a, volatile f32 *, 8) = z0;
+        M2C_FIELD(b, volatile f32 *, 0) = x1;
+        M2C_FIELD(b, volatile f32 *, 4) = y1;
+        M2C_FIELD(b, volatile f32 *, 8) = z1;
         fn_80346B20(a, b, a);
         arg0[0] = a[0]; arg0[1] = a[1]; arg0[2] = a[2];
     } else {
@@ -16974,9 +16982,9 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     if (arg0 == 0 || M2C_FIELD(arg0, s32 *, 8) != 0 || M2C_FIELD(arg0, s32 *, 0x10) != 0 || arg1 == 0) {
         return 0;
     }
-    x = M2C_FIELD(arg1, s32 *, 4);
     z = M2C_FIELD(arg1, s32 *, 0xC);
     y = M2C_FIELD(arg1, s32 *, 8);
+    x = M2C_FIELD(arg1, s32 *, 4);
     sp10 = x;
     spC = y;
     sp8 = z;
