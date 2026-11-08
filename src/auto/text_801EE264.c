@@ -5619,6 +5619,9 @@ void fn_801F932C(void *arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline off
+#pragma push
+#pragma dont_inline off
+#pragma auto_inline off
 void fn_801F93E8(void *arg0) {
     s32 fn_80095D1C(s32);
     M2C_UNK fn_8009AE54(s32, Variant *);
@@ -5667,14 +5670,15 @@ void fn_801F93E8(void *arg0) {
         ((Variant *)((u8 *)arg0 + 0x50))->obj = NULL;
     }
     if (tgt != NULL) {
-        switch (VARIANT_INT((Variant *)((u8 *)arg0 + 0x28))) {
+        s32 kind = ((Variant *)((u8 *)arg0 + 0x28))->type;
+        switch (VariantIntOfType93E8((Variant *)((u8 *)arg0 + 0x28), kind)) {
         case 2:
         case 3:
-            fn_801E98FC(mgr, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x14)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x3C)));
+            fn_801E98FC(mgr, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x14)), VariantIntOfType93E8((Variant *)((u8 *)arg0 + 0x28), kind), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x3C)));
             fn_801F4FFC(tgt, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x3C)), 0);
             break;
         case 4:
-            fn_801E98FC(mgr, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x14)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x3C)));
+            fn_801E98FC(mgr, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x14)), VariantIntOfType93E8((Variant *)((u8 *)arg0 + 0x28), kind), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x3C)));
             fn_801F4FFC(tgt, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x3C)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x50)));
             if (VariantInt2E3C((Variant *)((u8 *)arg0 + 0x50)) != 0) {
                 M2C_FIELD(fn_801E8A24(mgr, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x14))), u32 *, 0x10) |= 0x400;
@@ -5682,7 +5686,7 @@ void fn_801F93E8(void *arg0) {
             }
             break;
         case 6:
-            fn_801E98FC(mgr, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x14)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28)), -1);
+            fn_801E98FC(mgr, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x14)), VariantIntOfType93E8((Variant *)((u8 *)arg0 + 0x28), kind), -1);
             fn_801F4FFC(tgt, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28)), 0, 0);
             break;
         }
