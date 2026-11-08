@@ -2607,7 +2607,7 @@ void fn_8038A7F0(void *arg0, void *arg1) {
     M2C_FIELD(arg0, u8 **, 0x14) = buf2;
 }
 
-void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
+void fn_8038B270(Mesh803898D0 *arg0, const f32 *arg1) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
@@ -2622,7 +2622,7 @@ void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
     normal = arg0->unk14;
     dst = vertices;
     for (i = 0; i < arg0->count; i++) {
-        f32 *m = arg1 + ((s32 *)src)[3]*12;
+        const f32 *m = arg1 + ((s32 *)src)[3]*12;
         f32 x = src[0], y = src[1], z = src[2];
         f32 nx = normal[0], ny = normal[1], nz = normal[2];
         f32 dx,dy,dz,ox,oy,oz;
@@ -7087,6 +7087,7 @@ t20=((const Data803DB500*)lbl_803DB500)->t20;ctx->settings=t20;} else {
 #pragma opt_propagation reset
 #pragma global_optimizer reset
 
+#pragma opt_lifetimes off
 M2C_UNK fn_80394B80(s32 arg0) {
 void *fn_8039C840(void);
 f64 fn_80223C80(f64);
@@ -7114,6 +7115,7 @@ fn_80346660((u8*)lbl_8056DEF0,lbl_805759B0,y,lbl_805759B0,x,lbl_8056FBB8,lbl_805
 fn_80316EE0((u8*)lbl_8056DEF0,1);
 }
 }
+#pragma opt_lifetimes reset
 
 void fn_80394D28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern u8 lbl_8056E558[96];
@@ -12798,13 +12800,13 @@ void fn_803A0088(void) {
     lbl_80570C1C=fn_803422B0(lo,4);
     lbl_80570C18=fn_803427D0(sp8,lbl_80570C1C);
     if(fn_8034F730()==1) {
-        base=lbl_80570C18;
         remaining=lbl_80570C1C;
+        base=lbl_80570C18;
         lbl_80570BEC=(void *)base;
         lbl_80570C18=base+0x120F00; lbl_80570C1C=remaining-0x120F00;
     } else {
-        base=lbl_80570C18;
         remaining=lbl_80570C1C;
+        base=lbl_80570C18;
         lbl_80570BEC=(void *)base;
         lbl_80570C18=base+0x20120; lbl_80570C1C=remaining-0x20120;
     }
