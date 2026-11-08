@@ -2433,6 +2433,11 @@ void fn_803063A0(u32 arg0) {
     }
 }
 
+static inline u32 *ErrorInfoSlot_80306570(void) {
+    extern volatile u32 lbl_805704A0;
+    extern u8 __ErrorInfo[];
+    return (u32 *)(__ErrorInfo + (lbl_805704A0 - 1) * 0x14);
+}
 void fn_80306570(u32 arg0){
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -5376,10 +5381,10 @@ u8 *requests;
 s32 offset;
 s32 index;
 entry=&lbl_804E6160[lbl_80570560];
+lbl_80570558=1;
 requests=(u8 *)lbl_804E6160;
 index=lbl_80570560;
 offset=index<<5;
-lbl_80570558=1;
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5390,8 +5395,8 @@ OSReport(messages+0x2A8);
 while(1) {}
 }
 *(s32 *)((u32)requests+offset)=arg3;
-entry->active=lbl_80570558;
-entry->busy=lbl_80570558;
+entry->active=1;
+entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
