@@ -22661,6 +22661,7 @@ void fn_801B0EA0(u8 *arg0) {
         *(u32 *)(arg0 + 0xB0) |= 0x1000;
     }
 }
+#pragma pop
 
 #pragma opt_strength_reduction off
 s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
