@@ -6985,7 +6985,6 @@ void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]) {
     d[6] = s[6];
     d[7] = s[7];
 }
-#pragma scheduling reset
 
 #pragma fp_contract off
 extern const f32 lbl_80575538, lbl_80575540;
