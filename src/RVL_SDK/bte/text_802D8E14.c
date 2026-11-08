@@ -5897,7 +5897,7 @@ void fn_802E58C0(u8 arg0, void *arg1, s32 arg2, void *arg3) {
 #pragma pop
 
 #pragma push
-#pragma optimization_level 3
+#pragma opt_propagation off
 s32 fn_802E5A60(u32 arg0) {
     u8 fn_802EB944(s32, BteArg944);
     u8 *base = lbl_804D8ED8 + arg0 * 0x34;
@@ -5910,10 +5910,13 @@ s32 fn_802E5A60(u32 arg0) {
         *(u32*)(base + 0x1864) = 0;
         return 0;
     }
-    *(u16*)(base + 0x185C) = 5;
-    if (!fn_802EB944(*(u16*)(base + 0x185E), 0x13)) {
-        *(u16*)(base + 0x185C) = state;
-        return 3;
+    {
+        u8 mode = 0x13;
+        *(u16*)(base + 0x185C) = 5;
+        if (!fn_802EB944(*(u16*)(base + 0x185E), mode)) {
+            *(u16*)(base + 0x185C) = state;
+            return 3;
+        }
     }
     return 1;
 }
@@ -7985,7 +7988,7 @@ s32 fn_802EB744(void) {
 #pragma push
 #pragma opt_common_subs off
 #pragma push
-#pragma opt_common_subs reset
+#pragma optimization_level 4
 #pragma scheduling 604
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
@@ -11984,7 +11987,7 @@ void fn_802F6854(void *arg0) {
     M2C_UNK fn_802D8E00(void *);
     void *fn_802D6360(void *);
     M2C_UNK fn_802D5CB0(s32);
-    s32 fn_802E822C(s32, s8);
+    s32 fn_802E822C(s32, BteArg822C);
     void fn_802D8D90(void *, s16, s32);
     u8 *p = M2C_FIELD(arg0, u8 **, 0x10);
     u8 *q;
