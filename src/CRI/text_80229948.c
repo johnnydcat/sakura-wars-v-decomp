@@ -8036,8 +8036,8 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
     extern const s32 lbl_803CC5B8[];
     s32 j;
     s32 hi;
-    s16 x;
     s32 sample;
+    s16 x;
     u8 *p;
     s16 *out;
     s16 *hist;
@@ -10862,6 +10862,7 @@ u8 *fn_8023ED88(void) {
     return lbl_80411EE8;
 }
 #pragma pop
+#pragma push
 #pragma global_optimizer off
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
@@ -10882,10 +10883,9 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
  total=M2C_FIELD(arg0,s32*,0x1C)+M2C_FIELD(arg0,s32*,0x24);
  bytes=total*M2C_FIELD(arg0,s32*,0x10);
- limit=M2C_FIELD(arg0,s32*,0x14);
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
- if(limit<bytes) {
+ if((limit=M2C_FIELD(arg0,s32*,0x14))<bytes) {
  tail=M2C_FIELD(arg0,u8**,8)+size-(excess=bytes-limit);
  memset(tail,0,excess);
  fn_8034BE40(tail,excess);
@@ -10905,7 +10905,7 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  }
  }
 }
-#pragma global_optimizer reset
+#pragma pop
 void fn_8023EF4C(void) {
     void fn_8023EDFC(u8 *);
     extern u8 lbl_804552D0[];
@@ -29755,8 +29755,8 @@ if((u32)mask==0x80000) goto endcode;
 if((u32)mask==0x10000) goto pack;
 if((u32)mask==0x20000) goto system;
 if((u32)mask==0xffff0000) goto all;
-if((u32)mask!=0x40000) goto general;
-goto packet;
+if((u32)mask==0x40000) goto packet;
+goto general;
 any:result=CriFindPrefix(data,size);return (s32)result;
 endcode:result=CriFindCode(data,size,0xb9);return (s32)result;
 pack:result=CriFindCode(data,size,0xba);return (s32)result;
