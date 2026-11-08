@@ -1,5 +1,9 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+static inline void StoreTailF13A44(void *p, f32 a, f32 b) {
+    M2C_FIELD(p, volatile f32 *, 0x68C) = a;
+    M2C_FIELD(p, volatile f32 *, 0x694) = b;
+}
 void fn_8039F0F0(f32, f32, const char *, ...);
 #pragma push
 #pragma dont_inline off
@@ -6121,6 +6125,7 @@ void fn_80013978(void *arg0, s32 arg1, f32 farg0) {
 #pragma cplusplus off
 #pragma cplusplus off
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 fn_80230D1C(s32);
     M2C_UNK fn_8022CFE0(s32,void *);
@@ -6147,11 +6152,12 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     }
     a=lbl_80570E4C;
     b=lbl_80570E5C;
-    M2C_FIELD(arg0,volatile f32*,0x68C)=a;
-    M2C_FIELD(arg0,volatile f32*,0x694)=b;
+    M2C_FIELD(arg0,f32*,0x68C)=a;
+    M2C_FIELD(arg0,f32*,0x694)=b;
     fn_80013D00((s32)arg0,0,a);
     return 0;
 }
+#pragma opt_lifetimes reset
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 s32 fn_80013B70(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -36778,11 +36784,11 @@ void fn_8005D03C(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  }
  break;
  }
- case 0: case 1: { f32 w,z,y,x; w=arg3->w; z=arg3->z; y=arg3->y; x=arg3->x; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
+ case 0: case 1: { f32 w,z,y,x; x=arg3->x; y=arg3->y; z=arg3->z; w=arg3->w; M2C_FIELD(arg1,volatile f32*,0)=x; M2C_FIELD(arg1,volatile f32*,4)=y; M2C_FIELD(arg1,volatile f32*,8)=z; M2C_FIELD(arg1,volatile f32*,12)=w; break; }
  case 2: {
- f32 z,y,x;
+ f32 x,y,z;
  fn_8039E528((f32 *)arg1,(void *)arg2);
- x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=arg3->z+arg1->z;
+ x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=M2C_FIELD(arg1,volatile f32*,8)+arg3->z;
  arg1->x=x; arg1->y=y; arg1->z=z;
  break;
  }
