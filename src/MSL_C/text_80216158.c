@@ -571,21 +571,17 @@ void fn_80216268(u8 *d, u64 x) {
 void fn_80216344(decimal *arg0,decimal *arg1,decimal *arg2) {
 decimal *out=arg0; decimal *a=arg1; decimal *b=arg2;
 u32 carry; u8 buffer[72]; s32 k=a->sig.length+b->sig.length-1;
-u8 *p=buffer+(k+1); u8 *q; u8 *end=p;
+u8 *p=&buffer[k]; u8 *q; u8 *end=++p;
 s32 j,i,n; u8 *pa,*pb; s32 len;
-carry=0;
-out->sign=0;
+carry=0; out->sign=0;
 while(k>0) {
-j=b->sig.length-1;
-i=k-j-1;
+j=b->sig.length-1; i=k-j-1;
 if(i<0) {i=0;j=k-1;}
 pa=a->sig.text+i;pb=b->sig.text+j;
 n=j+1;
 if(n>a->sig.length-i)n=a->sig.length-i;
 while(n-->0) carry+=*pa++ * *pb--;
-*--p=carry%10;
-carry/=10;
-k--;
+*--p=carry%10; carry/=10; k--;
 }
 out->exp=a->exp+b->exp;
 if(carry) {*--p=carry;out->exp++;}
@@ -597,17 +593,12 @@ for(q=p+1;q<end;q++) if(*q) goto round_up;
 if(!(p[-1]&1)) return;
 }
 round_up:
-{
-pb=out->sig.text;
-pa=pb+out->sig.length-1;
+{pb=out->sig.text;pa=pb+out->sig.length-1;
 for(;;) {
 if(*pa<9) {++*pa;break;}
 if(pa==pb) {*pa=1;out->exp++;break;}
 *pa--=0;
-}
-}
-}
-}
+}}}}
 #pragma pop
 
 #pragma pop
@@ -833,10 +824,8 @@ void fn_80217094(decimal *dst, f64 x) {
     union { f64 d; u32 w[2]; } bits;
     s32 exponent;
     s8 sign;
-    f64 fraction;
     decimal *d;
     s32 n;
-    s32 trailing;
     d = dst;
     sign = fn_80218968(x) != 0;
     if (x == 0.0) {
@@ -849,17 +838,17 @@ void fn_80217094(decimal *dst, f64 x) {
         return;
     }
     if (sign) x = -x;
-    fraction = fn_80224240(x, &exponent);
-    bits.d = fraction;
+    x = fn_80224240(x, &exponent);
+    bits.d = x;
     {
         u32 high = bits.w[0] | 0x100000;
         u32 low = bits.w[1];
-        trailing = countTrailingBits(low);
-        if (low == 0) trailing = countTrailingBits(high) + 32;
+        s32 t = countTrailingBits(low);
+        if (low == 0) t = countTrailingBits(high) + 32;
+        n = 53 - t;
     }
-    n = 53 - trailing;
     fn_802166B8(&b, exponent - n);
-    fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(fraction, n)));
+    fn_80216268((u8 *)&a, fn_80215FCC(fn_802242C8(x, n)));
     fn_80216344(d, &a, &b);
     d->sign = sign;
 }
@@ -975,6 +964,8 @@ s32 __flush_buffer(MslFile *file, u32 *bytes_flushed) {
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
+#pragma push
+#pragma opt_lifetimes off
 u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
     s32 fwide(void *, s32);
     M2C_UNK memcpy();
@@ -988,12 +979,11 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
     u32 written;
     u32 bytes;
     u32 n;
-    const u8 *arg0=data;
     const u8 *line;
     u8 *saved_buffer;
     u32 saved_size;
     s32 ioresult;
-
+    const u8 *arg0=data;
 
     if (fwide(file, 0) == 0) {
         fwide(file, -1);
@@ -1087,9 +1077,10 @@ u32 __fwrite(const void *data, u32 arg1, u32 arg2, MslFile *file) {
     if (file->buffer_mode != 2) {
         file->buffer_len = 0;
     }
-#pragma dont_inline reset
     return written / arg1;
 }
+#pragma pop
+#pragma dont_inline reset
 #pragma use_lmw_stmw reset
 s32 fn_80217ED0(MslFile *file) {
     void fn_8000D744(void *);
@@ -4053,7 +4044,7 @@ if(digit<10)digit+='0';
 else if(format->conversion_char=='a')digit+=87;
 else digit+=55;
 } else digit='0';
-*--p=digit & 255;bit-=4;
+*--p=(u8)digit;bit-=4;
 }
 if(format->precision || format->alternate_form)*--p=point;
 absolute=__fabs(value);
@@ -4855,7 +4846,7 @@ f64 fn_80220EC8(f64 x,f64 y) {
  if(ix>=-1022) hx=(hx&0xfffff)|0x100000;
  else {n=-1022-ix;if(n<=31) {hx=(hx<<n)|(lx>>(32-n));lx<<=n;} else {hx=lx<<(n-32);lx=0;}}
  if(iy>=-1022) hy=(hy&0xfffff)|0x100000;
- else {n=-1022-iy;if(n<=31) {hy=(hy<<n)|(ly>>(32-n));ly<<=n;} else {hy=ly<<(n-32);ly=0;}}
+ else {i=-1022-iy;if(i<=31) {hy=(hy<<i)|(ly>>(32-i));ly<<=i;} else {hy=ly<<(i-32);ly=0;}}
  n=ix-iy;shift=n+2;tail=ly>>shift;
  while(n--) {
  hz=hx-hy;lz=lx-ly;
