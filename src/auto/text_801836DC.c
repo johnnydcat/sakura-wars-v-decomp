@@ -9576,19 +9576,17 @@ s32 fn_8019773C(void *arg0) {
 
 #pragma push
 #pragma opt_common_subs off
-static inline void ClearFlagsRange(u32 count, u8 *mgr) {
-    void **walk;
-    u32 i;
-
-    walk = (void **)(mgr + 0x228);
-    for (i = 0; i < count; i++) {
-        M2C_FIELD(walk[i], u32 *, 0xA4) &= ~0x01000000;
-    }
-}
 void fn_801977C8(void) {
     extern void *lbl_8056FFBC;
+    u32 n;
+    void **list;
+    u32 i;
 
-    ClearFlagsRange(M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4), (u8 *)lbl_8056FFBC);
+    list = (void **) ((u8 *) lbl_8056FFBC + 0x228);
+    n = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
+    for (i = 0; i < n; i++) {
+        M2C_FIELD(list[i], u32 *, 0xA4) &= ~0x01000000;
+    }
 }
 #pragma pop
 void fn_801978C4(s32 arg0) {
