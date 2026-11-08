@@ -1,16 +1,5 @@
 /* Functions from 0x8017A33C to 0x8017BE40, found by decomp-toolkit. */
 #include "common.h"
-extern const f64 lbl_805732B0, lbl_805732B8;
-static inline f32 SignedToFloatB828(s32 value) {
- union { f64 d; u32 words[2]; } bits;
- bits.words[0]=0x43300000; bits.words[1]=(u32)value^0x80000000;
- return (f32)(bits.d-lbl_805732B0);
-}
-static inline f32 UnsignedToFloatB828(u32 value) {
- union { f64 d; u32 words[2]; } bits;
- bits.words[0]=0x43300000; bits.words[1]=value;
- return (f32)(bits.d-lbl_805732B8);
-}
 static inline f32 ScaleAmountA944(f32 ratio, f32 elapsed) { return ratio * elapsed; }
 typedef struct {
     u8 pad[4];
