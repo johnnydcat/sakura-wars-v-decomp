@@ -581,35 +581,33 @@ void fn_80160178(void *arg0, u32 arg1) {
             break;
         case 41:
             v = M2C_FIELD(ctx, s32 *, 0x94);
-            if (v == 6 || (u32) v == 0xC356) {
+            if (v == 6 || v == 0xC356) {
                 if (M2C_FIELD(arg0, s32 *, 0x4C) == 4 || M2C_FIELD(arg0, s32 *, 0x4C) == 5) break;
                 M2C_FIELD(arg0, s32 *, 0x4C) = 3;
                 break;
             }
             if (mode != 1) break;
-            if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
+            if (M2C_FIELD(arg0, s32 *, 0x198) == 0) x = 0;
+            else {
                 v = M2C_FIELD(arg0, s32 *, 0x4C);
-                if (v < 0) x = 0;
-                else if (v > 2) x = 0;
+                if (0 > v || 2 < v) x = 0;
                 else x = fn_80161720(arg0, ctx) == M2C_FIELD(arg0, s32 *, 0x48);
-            } else x = 0;
+            }
             if (x) break;
             fn_801605A4(arg0, (s32) fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0), 0, 1, 1);
             break;
         case 28:
             if (mode == 0 || mode == 2 || mode == 3) {
-                v = (s32) M2C_FIELD(base, void **, 0xCDC);
-                if (v != 0) v = (s32) M2C_FIELD((void *) v, void **, 0);
-                fn_801605A4(arg0, v, 0, 1, 1);
+                fn_801605A4(arg0, M2C_FIELD(base, void **, 0xCDC) ? *M2C_FIELD(base, s32 **, 0xCDC) : 0, 0, 1, 1);
                 break;
             }
             if (mode != 1) break;
-            if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
+            if (M2C_FIELD(arg0, s32 *, 0x198) == 0) x = 0;
+            else {
                 v = M2C_FIELD(arg0, s32 *, 0x4C);
-                if (v < 0) x = 0;
-                else if (v > 2) x = 0;
+                if (0 > v || 2 < v) x = 0;
                 else x = fn_80161720(arg0, ctx) == M2C_FIELD(arg0, s32 *, 0x48);
-            } else x = 0;
+            }
             if (x) break;
             fn_801605A4(arg0, (s32) fn_8019F630((u8 *) lbl_8056FFBC + 0x64, 0), 0, 1, 1);
             break;
@@ -631,12 +629,12 @@ void fn_80160178(void *arg0, u32 arg1) {
             break;
         case 65:
             if (mode != 1) break;
-            if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
+            if (M2C_FIELD(arg0, s32 *, 0x198) == 0) x = 0;
+            else {
                 v = M2C_FIELD(arg0, s32 *, 0x4C);
-                if (v < 0) x = 0;
-                else if (v > 2) x = 0;
+                if (0 > v || 2 < v) x = 0;
                 else x = fn_80161720(arg0, ctx) == M2C_FIELD(arg0, s32 *, 0x48);
-            } else x = 0;
+            }
             if (x) break;
             v = M2C_FIELD(ctx, s32 *, 0x3FC);
             if (v == 0x16 || v == 0x19) {
@@ -652,8 +650,8 @@ void fn_80160178(void *arg0, u32 arg1) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 3;
             break;
         case 97:
-            if (!(M2C_FIELD(arg0, u32 *, 4) & 1u)) break;
-            M2C_FIELD(arg0, u32 *, 4) &= ~1u;
+            if (!(M2C_FIELD(arg0, s32 *, 4) & 1)) break;
+            *(volatile u32 *)((u8 *)arg0 + 4) &= ~1u;
             if (mode != 1) break;
             fn_801605A4(arg0, M2C_FIELD(arg0, s32 *, 0x198), 1, 0, 1);
             break;
@@ -667,8 +665,8 @@ void fn_80160178(void *arg0, u32 arg1) {
             fn_801605A4(arg0, M2C_FIELD(arg0, s32 *, 0x198), 0, 1, 1);
             break;
         case 70:
-            if (!(M2C_FIELD(arg0, u32 *, 4) & 1u)) break;
-            M2C_FIELD(arg0, u32 *, 4) &= ~1u;
+            if (!(M2C_FIELD(arg0, s32 *, 4) & 1)) break;
+            *(volatile u32 *)((u8 *)arg0 + 4) &= ~1u;
             if (mode != 1) break;
             fn_801605A4(arg0, M2C_FIELD(arg0, s32 *, 0x198), 1, 0, 0);
             break;
