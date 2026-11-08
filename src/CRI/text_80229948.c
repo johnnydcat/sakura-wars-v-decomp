@@ -992,15 +992,6 @@ typedef struct HookState {
     /* 0x3E8 */ HookCallback extra[2];
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
-static inline void HookInvokeAt(HookState *s, s32 i) {
-    HookCallback *cb = &s->callbacks[i];
-    cb->fn(cb->arg);
-}
-static inline void HookInvokeAtArg(HookState *s, s32 i) {
-    HookCallback *cb = &s->callbacks[i];
-    s32 arg = cb->arg;
-    cb->fn(arg);
-}
 extern HookState lbl_80460E38;
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
@@ -3279,16 +3270,14 @@ void fn_80230878(void);void fn_80249860(void);void fn_8022E7CC(void);void fn_802
 void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void fn_80237FB0(void);
 void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_802371E0(void);void fn_802371B0(void);
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
-Unk8022CEE0 *state;u8 *p;s32 i;
-state=(Unk8022CEE0 *)(u8 *)&lbl_80450E10;
+Unk8022CEE0 *state=(Unk8022CEE0 *)(u8 *)&lbl_80450E10;u8 *p;s32 i;
 if(state->count<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));return;}
-state->count--;
-if(state->count==0){
+if(--state->count==0){
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
 fn_802451B4(2,1);fn_802451B4(4,state->unk10);fn_802451B4(5,state->unk8);
 fn_80245DA8();fn_8022D2CC();fn_80237FB0();fn_80241900();fn_80242720();fn_80243A74();fn_802371E0();fn_802371B0();
-p=state->records[0];i=0;
-do{if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}i++;p+=0xC4;}while(i<16);
+p=(u8 *)state+0x20;
+for(i=0;i<16;i++){if((s8)*p!=0){fn_80244ED8((s32)(lbl_803CAFF8+0x7E));fn_802305E0((s32)p);}p+=0xC4;}
 }
 }
 #pragma pop
@@ -12675,21 +12664,29 @@ arg=lbl_803CDBF8+0xD7;
 fn_80249918(sp48,64,arg);
 fn_8024992C(sp48,64,message);
 fn_80244D04(sp48);
-} else if(!M2C_FIELD(arg0,s32 *,4)) {
+return;
+}
+if(!M2C_FIELD(arg0,s32 *,4)) {
 message=lbl_803CDBF8+0x33;
 arg=lbl_803CDBF8+0xE3;
 fn_80249918(sp8,64,arg);
 fn_8024992C(sp8,64,message);
 fn_80244D04(sp8);
-} else if(M2C_FIELD(arg2,s32 *,4)<=0) {
-} else if(M2C_FIELD(arg2,s32 *,0)==0) {
-} else if(arg1==0) {
-} else if(arg1==1) {
-} else {
+return;
+}
+if(M2C_FIELD(arg2,s32 *,4)>0) {
+switch(M2C_FIELD(arg2,s32 *,0)) {
+case 0:
+break;
+default:
+if(arg1!=0 && arg1!=1) {
 M2C_FIELD(arg2,s32 *,4)=0;
 M2C_FIELD(arg2,s32 *,0)=0;
 callback=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
 if(callback!=0) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
+}
+break;
+}
 }
 }
 #pragma global_optimizer reset
@@ -14534,7 +14531,7 @@ s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s16 value;
 s16 extra;
 arg0->unk2=1;
-if(fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra)<0) return 0;
+if(((s32 (*)(s32,s32,s16 *,s8 *,s8 *,s8 *,s8 *,s32 *,s32 *,s32 *,s16 *))fn_80245F84)(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra)<0) return 0;
 arg0->unk1C=0;
 arg0->unk26=0;
 arg0->unk24=0;
@@ -15906,7 +15903,7 @@ void fn_80249608(void) {
  p[0x9D0/4]=0;
  fn_803540A0((u8 *)p+0x78);
  while(p[0x9D4/4]==0) fn_803540A0((u8 *)p+0x78);
- if(((struct ThreadState80249608 *)(void *)CriSettings802494A4())->state!=0x10) {
+ if(CriSettingsPtr80249608((volatile s32 *)p)->state!=0x10) {
  enabled=OSDisableInterrupts(); OSDisableScheduler();
  p[0x70/4]=1; fn_803546C0(lbl_8046A1C0[0],lbl_8046A1C4[0]); p[0x70/4]=0;
  OSEnableScheduler(); OSRestoreInterrupts(enabled);
@@ -37617,7 +37614,7 @@ if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 *arg3=1; result=-1;
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
-entries[index]=*arg2;
+*(CriQueueEntry *)((u8 *)entries+index*sizeof(CriQueueEntry))=*arg2;
 next=index+1;
 wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
 if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
@@ -46627,14 +46624,14 @@ s32 *offset=lbl_80415738;
 u8 *dst=lbl_8048AA20;
 s32 begin;
 u8 *src;
-s32 size;
-s32 first;
-s32 end;
+u32 size;
+u32 first;
+u32 end;
 lbl_80570114=arg0;
 first=lbl_80415738[0];
 end=offset[1];
 size=end-first;
-memcpy(dst,&arg0[first],size);
+memcpy(dst,arg0+first,size);
 begin=offset[1];
 src=lbl_80570114+begin;
 memcpy(dst+1,src,offset[2]-begin);
