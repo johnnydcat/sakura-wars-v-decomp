@@ -10067,10 +10067,6 @@ case 8: fn_802F2E8C(p,event,data); break; } }
 #pragma opt_propagation off
 #pragma push
 #pragma dont_inline off
-static inline void BteSetState802F1CFC(void *ccb, s32 state) {
-    M2C_FIELD(ccb, s32 *, 4) = state;
-}
-#pragma pop
 void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
     void fn_802F6854(void *);
     void fn_802F5804(void *);
@@ -10094,7 +10090,7 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         closed(id, 0);
         break;
     case 3:
-        M2C_FIELD(arg0, s32 *, 4) = 1;
+        BteSetState802F1CFC(arg0, 1);
         fn_802E6BCC((u8 *) M2C_FIELD(arg0, u8 **, 0x10) + 0x2a,
                     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x30), u16 *, 2),
                     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), u16 *, 0x28),
@@ -10115,7 +10111,7 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         break;
     case 7:
         fn_802F5804(arg0);
-        M2C_FIELD(arg0, s32 *, 4) = 3;
+        BteSetState802F1CFC(arg0, 3);
         fn_802D8D90((u8 *) arg0 + 0x18, 3, 0x3c);
         break;
     case 8:
@@ -10124,7 +10120,7 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
         failed(id, 3);
         break;
     case 10:
-        M2C_FIELD(arg0, s32 *, 4) = 2;
+        BteSetState802F1CFC(arg0, 2);
         fn_802E6BCC((u8 *) M2C_FIELD(arg0, u8 **, 0x10) + 0x2a,
                     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x30), u16 *, 2),
                     M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x10), u16 *, 0x28),
@@ -10141,10 +10137,9 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
     case 26:
         fn_802F6854(arg0);
         break;
-    default:
-        break;
     }
 }
+#pragma pop
 #pragma pop
 
 #pragma global_optimizer off
