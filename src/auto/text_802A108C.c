@@ -1993,10 +1993,11 @@ s32 fn_802A4810(void *arg0, void *arg1) {
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
 static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
- s32 start=*cursor;
- s32 size=count*elem;
- s32 next=(size+start+3)&~3;
+ s32 start, next, size;
  s32 lock;
+ start=*cursor;
+ size=count*elem;
+ next=(size+start+3)&~3;
  if(next-end>0) return 0;
  lock=(s32)obj+off+0x10;
  fn_803519D0(lock);
@@ -2750,15 +2751,15 @@ extern f32 lbl_80575130;
     s32 spC;
     s32 sp8;
     s32 var_r24;
-    s32 temp_r24;
-    s32 temp_r3;
     s32 temp_r4;
-    s32 var_r23;
     s32 var_r3;
-    u32 temp_r0;
-    u32 temp_r25;
-    u32 var_r3_2;
+    s32 temp_r24;
     s32 temp_r3_2;
+    u32 temp_r25;
+    u32 temp_r0;
+    u32 var_r3_2;
+    s32 temp_r3;
+    s32 var_r23;
     s32 var_r22;
 
     sp8 = M2C_FIELD(arg3, s32 *, 0x8);
@@ -2773,9 +2774,7 @@ extern f32 lbl_80575130;
             return 0xB;
         }
         spC = fn_8029E360(fn_8029F2A0(sp20), spC, &sp8);
-        goto block_5;
     }
-block_5:
     if (var_r23 == 0) {
         temp_r3 = fn_802A5150((s32)arg0, M2C_FIELD(arg2, s32 *, 0x0));
         spC = M2C_FIELD(arg3, s32 *, 0x0);
@@ -2806,9 +2805,7 @@ block_5:
 #pragma cplusplus reset
             return 5;
         }
-        goto block_16;
     }
-block_16:
     var_r3 = fn_802A09D0(arg1, M2C_FIELD(arg0, s32 *, 0x30), sp8, (u8 *)arg0 + 0x20);
     while (var_r3 != 0) {
       if (var_r3 == 1) {
