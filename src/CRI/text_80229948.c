@@ -11454,8 +11454,9 @@ extern "C" void fn_8023FDC0(void *arg) {
         fn_8022FCC0(M2C_FIELD(arg0, void **, 0x28), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18));
         fn_8022F0B0(M2C_FIELD(arg0, void **, 0x28), 0);
         fn_8022F154(M2C_FIELD(arg0, void **, 0x28));
-        CriSetReady(arg0, 1);
-        CriSetEntryActive(e);
+        M2C_FIELD(arg0, s8 *, 2) = 1;
+        M2C_FIELD(e, u16 *, 0x50) = 0;
+        M2C_FIELD(e, u32 *, 0x50) = 1;
     }
 }
 #pragma cplusplus reset
@@ -26641,7 +26642,7 @@ void fn_8026077C(void *arg0) {
     u8 *a;
     u8 *b;
     s32 stride;
-    u32 s0, s1, w0, w1;
+    u32 s0, s1;
     u32 p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15;
 
     a=M2C_FIELD(arg0,u8**,0x24);
@@ -26659,10 +26660,8 @@ void fn_8026077C(void *arg0) {
         s0=a[6]+b[6]; p5=s0+s1+2;
         s1=a[7]+b[7]; p6=s1+s0+2;
         s0=a[8]+b[8]; p7=s0+s1+2;
-        w0=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
-        w1=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
-        out[0]=w0;
-        out[1]=w1;
+        out[0]=__rlwimi(((p2)<<6)&0xFF00,p3,30,24,31) | __rlwimi(((p1)<<14)&0xFF0000,p0,22,0,7);
+        out[1]=__rlwimi(((p6)<<6)&0xFF00,p7,30,24,31) | __rlwimi(((p5)<<14)&0xFF0000,p4,22,0,7);
         s1=a[9]+b[9]; p8=s1+s0+2;
         s0=a[10]+b[10]; p9=s0+s1+2;
         s1=a[11]+b[11]; p10=s1+s0+2;
@@ -30734,6 +30733,9 @@ static inline s32 CheckCfg_80270088(s32 *cfg) {
 typedef struct { s32 v[6]; } Cfg24_80270088;
 typedef struct { Cfg24_80270088 cfg; s32 w[4]; } CfgSlot_80270088;
 
+static inline CfgSlot_80270088 *GetSlot_80270088(u8 *entry) {
+    return (CfgSlot_80270088 *)(entry + 0x13C8);
+}
 static inline void SetCfg_80270088(CfgSlot_80270088 *dst, Cfg24_80270088 *src) {
     dst->cfg = *src;
     dst->w[0] = 0;
@@ -31244,8 +31246,9 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
 #pragma global_optimizer reset
 
 #pragma push
-#pragma optimization_level 3
 #pragma dont_inline off
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 fn_80272BE8(s32, s32);
     M2C_UNK fn_80272DCC(M2C_UNK *);
@@ -31267,11 +31270,7 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     arg0 = (u32)arg1[1] != 0;
     fn_80272DCC(&sp8);
     M2C_FIELD(entry, s32 *, 0x13BC) = arg0;
-    dst->cfg = *(Cfg24_80270088 *)arg1;
-    dst->w[0] = 0;
-    dst->w[1] = 0;
-    dst->w[2] = 0;
-    dst->w[3] = 0;
+    SetCfg_80270088(dst, (Cfg24_80270088 *)arg1);
     fn_80272DD0(&sp8);
     fn_8027D944(dst + 1);
     return 0;
@@ -34495,17 +34494,15 @@ extern u8 lbl_803D1C28[];
 const s32 *fpsTab=(const s32*)(lbl_803D1C28+0x3c);
 s32 rate=lbl_803D1EE0[index];
 s32 fps=fpsTab[index];
-s32 doubled;
-s32 ticks;
-s32 half;
 s32 frames;
 s32 raw;
+s32 doubled;
+s32 ticks;
 s32 hours,minutes,seconds,frame,blocks,remain;
 const s32 *table;
 doubled=rate*2;
 ticks=(s32)fn_80286634(time,doubled,90000000);
-half=ticks>>1;
-raw=half-offset;
+raw=(ticks>>1)-offset;
 M2C_FIELD(out,s16*,0x1e)=ticks&1;
 if(raw>0) frames=raw; else frames=0;
 M2C_FIELD(out,s32*,0)=index;
