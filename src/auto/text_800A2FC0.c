@@ -75,6 +75,7 @@ static inline void MenuClearFlags63AC(void *p,u32 mask) { M2C_FIELD(p,u32*,4)&=~
 #pragma pop
 void DCFlushRange(void *, u32);
 #pragma cplusplus on
+typedef struct { f32 x, y, z, w; } V4_800B14F4;
 struct VObj10_800B14F4 {
     u8 pad[0x10];
     virtual void v08();
@@ -7810,13 +7811,13 @@ void fn_800B13AC(void *arg0) {
 extern "C" void fn_800B14F4(void *arg0) {
 extern const f32 lbl_80571DA4;
 f32 temp_f1,temp_f2,temp_f3,temp_f4,temp_f5,temp_f6,temp_f7,temp_f8;
-s32 zero,temp_r4,temp_r3;
+s32 temp_r4,temp_r3;
 if(M2C_FIELD(arg0,VObj10_800B14F4 **,0xE8)) {
 M2C_FIELD(arg0,VObj10_800B14F4 **,0xE8)->v14();
 M2C_FIELD(arg0,void **,0xE8)=0;
 }
 if(M2C_FIELD(arg0,s32 *,0xEC)) {
-zero=0;
+M2C_FIELD(arg0,s32 *,0xEC)=0;
 temp_f8=M2C_FIELD(arg0,f32 *,0x100);
 temp_f7=M2C_FIELD(arg0,f32 *,0x104);
 temp_f6=M2C_FIELD(arg0,f32 *,0x108);
@@ -7827,7 +7828,6 @@ temp_f2=M2C_FIELD(arg0,f32 *,0x118);
 temp_f1=M2C_FIELD(arg0,f32 *,0x11c);
 temp_r4=M2C_FIELD(arg0,s32 *,0x120);
 temp_r3=M2C_FIELD(arg0,s32 *,0x124);
-M2C_FIELD(arg0,s32 *,0xEC)=zero;
 M2C_FIELD(arg0,f32 *,0x50)=temp_f8;
 M2C_FIELD(arg0,f32 *,0x54)=temp_f7;
 M2C_FIELD(arg0,f32 *,0x58)=temp_f6;
@@ -35524,12 +35524,13 @@ s32 fn_800ED0C0(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
 u32 *arg2=(u32 *)info;
-register u32 value;
+u32 value;
 u32 shift,mask;
 value=ReadBoundedWord(arg0,arg1,arg2[0]);
 shift=(arg2[1]+24)-(arg2[2]-1);
 mask=fn_800ED0C0(arg2[2]);
-value=(value&~(mask<<shift))|((arg3&mask)<<shift);
+value&=~(mask<<shift);
+value|=(arg3&mask)<<shift;
 if(arg2[0]+3<arg1) *(arg0+arg2[0]+3)=value;
 value>>=8;
 if(arg2[0]+2<arg1) *(arg0+arg2[0]+2)=value;
