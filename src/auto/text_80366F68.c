@@ -231,9 +231,9 @@ static inline void HeapNode8037_unlink(HeapNode8037 **head, HeapNode8037 *blk) {
 }
 typedef struct Init75B94 { char *a,*b; s32 enabled; void *memory; s32 n,m,k,flags; } Init75B94;
 #pragma force_active on
-static u8 lbl_80510450[0x100];
-static u8 lbl_80510550[0x100];
-static u8 lbl_80510650[32];
+u8 lbl_80510450[0x100];
+u8 lbl_80510550[0x100];
+u8 lbl_80510650[32];
 #pragma force_active reset
 #define init75B94 (*(Init75B94 *)lbl_80510650)
 extern char lbl_803D9ED8[];
@@ -2807,6 +2807,7 @@ void fn_8036B3BC(void *arg0) {
     }
 }
 
+#pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
@@ -2819,8 +2820,9 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  extern const s32 lbl_803D9CF0[];
  extern s32 lbl_805709A0;
  void *ctx=(void*)lbl_805709A0;
- u8 *out,*buf;
+ u8 *buf;
  s32 size,mode;
+ u8 *out;
  while(arg0) {
  if(fn_8036ABB4(arg0)||fn_8036AD0C(arg0)||M2C_FIELD(arg0,s32*,0xC0)) {
  if(arg4) {
@@ -2857,9 +2859,7 @@ s32 fn_8036B3F4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
  }
  return (s32)arg5;
 }
-#pragma use_lmw_stmw reset
-#pragma global_optimizer reset
-#pragma dont_inline reset
+#pragma pop
 
 #pragma use_lmw_stmw on
 #pragma dont_inline on
@@ -3807,7 +3807,7 @@ M2C_UNK fn_8036CD14(ListObj *arg0, s32 arg1) {
 s32 fn_8036CDEC(void *arg0,void *arg1){
 M2C_UNK fn_8037EDD0(void*,void*,s32);M2C_UNK fn_8039EBFC(void*,s32,s32);void DCFlushRange(void*,u32);s32 fn_803725FC(void*);
 extern const f32 lbl_805756F8,lbl_805756FC;
-u8 first[512],second[512];u8 *p,*q,*pixel;u32 index;u32 i;u8 *base;u32 j;u16 *dest; s32 r,g,b,a;u16 color,result,count;f32 alpha;
+u8 first[512],second[512];u8 *p,*q,*pixel;u32 index;u32 i;u8 *base; s32 a,b,g,r;u16 color,result,count;u32 j;u16 *dest;f32 alpha;
 u32 flags=M2C_FIELD(arg0,u32*,4);
 if(flags&0x40000000)return 0;
 if(flags&0x80000000){fn_8036A57C(3,0x3A);return 0;}
@@ -3828,11 +3828,11 @@ dest=M2C_FIELD(arg0,u16**,0x48);
 for(j=0;j<M2C_FIELD(arg0,u16*,0x52);j++){
 color=*dest;a=color&0x8000;
 if((s32)(((u32)color>>15)&1)>=0xE0){
-r=(((u32)color>>7)&0xF8)|3;g=(((u32)color>>2)&0xF8)|3;b=((color<<3)&0xF8)|3;
-result=0x8000|((b&0xF8)<<7)|((g&0xF8)<<2)|((r&0xF8)>>3U);
+r=(((u32)color>>7)&0xF8)|3;b=((color<<3)&0xF8)|3;g=(((u32)color>>2)&0xF8)|3;
+result=0x8000|(((r&0xF8)>>3)|(((b&0xF8)<<7)|((g&0xF8)<<2)));
 }else{
-r=((color&0x7C00)>>7)|3;g=((color&0x3E0)>>2)|3;b=((color<<3)&0xF8)|3;
-result=(((a?-1:0)<<7)&0x7000)|((b&0xF0)<<4)|(g&0xF0)|((r&0xF0)>>4);
+r=((color&0x7C00)>>7)|3;b=((color<<3)&0xF8)|3;g=((color&0x3E0)>>2)|3;
+result=(((r&0xF0)>>4)|(((b&0xF0)<<4)|(g&0xF0)))|(((a?-1:0)<<7)&0x7000);
 }
 *dest++=result;
 }
@@ -12502,6 +12502,7 @@ if(!block){fail:return NULL;}
 
 #pragma push
 #pragma dont_inline off
+#pragma opt_lifetimes off
 void fn_8037D88C(s32 arg0, s32 arg1) {
     M2C_UNK fn_80379D08(void *, ...);
     M2C_UNK fn_80379DBC(void *, ...);
@@ -12528,8 +12529,9 @@ void fn_8037D88C(s32 arg0, s32 arg1) {
         M2C_FIELD(node, u32 *, 0x28)--;
         return;
     }
+    magic &= 0x7FFFFFFF;
     block = M2C_FIELD(node, u8 **, 0xC);
-    M2C_FIELD(node, u32 *, 0) = magic & 0x7FFFFFFF;
+    M2C_FIELD(node, u32 *, 0) = magic;
     if (block) {
         M2C_FIELD(block, u8 **, 0x8) = M2C_FIELD(node, u8 **, 0x8);
     }
