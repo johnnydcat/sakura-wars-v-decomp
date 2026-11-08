@@ -780,27 +780,25 @@ void TRKNubMainLoop(void)
 
 static inline u8 TRKReadByteAligned(u32);
 static inline void TRKWriteByteAligned(u32, u8);
-#pragma opt_common_subs off
+#pragma push
+#pragma opt_common_subs on
 M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
-    u32 dst = (u32)dest;
     u32 src = (u32)source;
-    for (; n != 0; n--) {
+    u32 dst = (u32)dest;
+    while (n-- != 0) {
         u32 db = dst & ~3;
         u32 sb = src & ~3;
-        u32 shift;
+        u32 shift = (3 - (dst - db)) * 8;
         u8 b = *(u32 *)sb >> ((3 - (src - sb)) * 8);
-        u32 mask;
-        u32 val;
-        shift = (3 - (dst - db)) * 8;
-        mask = 255U << shift;
-        val = (u32)b << shift;
+        u32 mask = 255U << shift;
+        u32 val = (u32)b << shift;
         *(u32 *)db = (*(u32 *)db & ~mask) | (mask & val);
         dst++;
         src++;
     }
     return (M2C_UNK)dest;
 }
-#pragma opt_common_subs reset
+#pragma pop
 s32 fn_8022502C(s32 *arg0, s32 arg1, s32 arg2) {
     u32 addr;
     u8 value;
@@ -1014,13 +1012,14 @@ void fn_8022540C(void) {
     u32 *table;
     s32 i;
     u32 mask;
-    u8 *mapped;
     u32 value;
+    u8 *mapped;
+
     mask = *(u32 *) fn_802253A4((u8 *) 0x44);
     table = lbl_8040C168;
     i = 0;
     do {
-        if ((mask & (1L << i)) && (i != 4)) {
+        if ((mask & (1 << i)) && (i != 4)) {
             value = *table;
             mapped = fn_802253A4((u8 *) value);
             fn_80224EF0((void *) mapped, gTRKInterruptVectorTable + value, 0x100);
@@ -3599,8 +3598,6 @@ s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     }
     return result;
 }
-#pragma global_optimizer reset
-#pragma use_lmw_stmw reset
 
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
