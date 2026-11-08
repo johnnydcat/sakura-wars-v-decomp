@@ -1368,13 +1368,16 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  M2C_UNK fn_8037EEDC(s32,s32,s32);
  extern const char lbl_803C0808[];
  extern void *lbl_8056FF68;
- u32 i;
- s32 offset, manager, index;
- void *created;
- s32 next, second, ready;
- void *child;
- s32 data;
  u32 count, flags;
+ s32 ready;
+ void *created;
+ s32 index;
+ s32 offset;
+ u32 i;
+ s32 next;
+ s32 data;
+ s32 manager, second;
+ void *child;
  if(arg0->flags&0x40000000) return;
  switch(arg0->state) {
  case 0:
@@ -2230,7 +2233,7 @@ static inline s32 GetArg80165A94(void *args, u32 n) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma push
-#pragma scheduling off
+#pragma scheduling on
 extern "C" s32 fn_80165A94(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(const char *, ...);
     void *fn_8001787C(s32);
