@@ -454,6 +454,11 @@ static inline void fn_8015FCAC_step(void *arg0) {
 static inline BOOL fn_8015FCAC_isDone(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x4C) == 5;
 }
+static inline s32 fn_8015FCAC_state(void *arg0) {
+    return M2C_FIELD(arg0, s32 *, 0x4C);
+}
+#pragma push
+#pragma opt_common_subs off
 extern "C" void fn_8015FCAC(void *arg0) {
     DelObj *owned;
     s32 i;
@@ -498,6 +503,7 @@ extern "C" void fn_8015FCAC(void *arg0) {
         break;
     }
 }
+#pragma pop
 #pragma cplusplus reset
 
 void fn_8015FE0C(void *arg0) {
@@ -669,6 +675,8 @@ void fn_80160178(void *arg0, u32 arg1) {
     }
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_801605A4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 extern void *lbl_8056FF88; extern void *lbl_8056FFBC;
 void *g88; void *g; void *obj; void *other; void *p;
@@ -694,6 +702,7 @@ if(arg4 && (M2C_FIELD(obj,u32 *,0xAC)&0x400)) return;
 M2C_FIELD(arg0,s32 *,0x198)=arg1; M2C_FIELD(arg0,s32 *,0x4C)=0; M2C_FIELD(arg0,s32 *,0x19C)=arg2;
 }
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
