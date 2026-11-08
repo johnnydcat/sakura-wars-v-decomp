@@ -2149,13 +2149,12 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     return 1;
 }
 
-static inline void SortList_802A4D90(u8 *list, void *a, void *b) {
 M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
 M2C_UNK fn_803519D0(s32);M2C_UNK fn_80351AB0(s32);
+inline void SortList_802A4D90(u8 *list, void *a, void *b) {
 s32 buckets[128][3];s32 end,removed,position,first;
 u8 *lock; s32 n; s32 *bucket;void *node; s32 priority;
-if(M2C_FIELD(list,u32*,0)<2) return;
 lock=list+12;
 fn_803519D0((s32)lock);
 fn_80215630(buckets,a,b,12,128);
