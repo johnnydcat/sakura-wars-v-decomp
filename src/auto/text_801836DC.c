@@ -6489,7 +6489,7 @@ void fn_801900D4(void *arg0) {
  M2C_UNK fn_803ABC60(); s32 fn_800116AC(); M2C_UNK fn_8039E270(); void fn_8019EE44(void *);
 void *fn_801B3780(void *,s32,s32,s32,s32);
 M2C_UNK fn_801A0C20(s32,s32,s32,s32,s32,f32);
-    s32 fn_801CD344(a0, a1); void *fn_8001787C(s32);
+    s32 fn_801CD344(s32,s32); void *fn_8001787C(s32);
 void *fn_801CC8E8(void *,void *,const char *,s32);
  void fn_801CCE20(void *,s32,s32);
 s32 fn_801B3688(const void *,s32); void *fn_8000D760(s32); void *fn_800BE474(void *,u32);
@@ -35112,6 +35112,7 @@ static inline s32 fn_801CD344_GetName(const void *obj, u8 idx, s32 which) {
 
 #pragma dont_inline off
 #pragma opt_aliasing reset
+#pragma scheduling 750
 s32 fn_801CD344(s32 arg0, s32 arg1) {
     void fn_8021C474(s32,s32,s32);
     M2C_UNK fn_8021AD08(char*,s32,const char*,...);
