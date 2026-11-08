@@ -635,7 +635,7 @@ static inline u64 SwapU64Local(u64 v) {
     a = ((u32 *)&v)[0];
     r.w[1] = __lwbrx(pa, 0);
     b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(pb, 0);
+    r.w[0] = __lwbrx(&b, 0);
     return r.q;
 }
 
@@ -6191,7 +6191,7 @@ s32 fn_8039318C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  dst=buf;
  for(j=0;j<arg3;j++) {
  src=&((Vertex8039318C *)arg1)[i+j];
- { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; v[2]=z; v[1]=y; v[0]=x; }
+ { f32 z; f32 y; f32 x; x=src->x; y=src->y; z=src->z; v[1]=y; v[2]=z; v[0]=x; }
  fn_8039E5C8(v,arg4,v);
  dst->x=v[0]; dst->y=v[1]; dst->z=v[2]; dst->u=src->u; dst->v=src->v; dst->c=src->c; dst++;
  }
@@ -11862,10 +11862,10 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
  return result;
 }
 
-#pragma dont_inline on
-void fn_8039EF84(s32 dst, s32 arg1, const f32 time, f32 scale) {
+#pragma push
+#pragma opt_prologue off
+void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
- void fn_8039ADDC(s32*, const f32*);
  
  s32 index;
  f32 temp1;
@@ -11902,7 +11902,7 @@ void fn_8039EF84(s32 dst, s32 arg1, const f32 time, f32 scale) {
  }
  }
 }
-#pragma dont_inline reset
+#pragma pop
 
 #pragma dont_inline on
 
