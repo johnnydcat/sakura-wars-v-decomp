@@ -733,6 +733,9 @@ static inline void fn_80093C3C_clear(u32 *p, u32 *end) {
     }
 }
 
+#pragma push
+#pragma optimization_level 2
+#pragma optimize_for_size on
 #pragma use_lmw_stmw reset
 void *fn_80093C3C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
@@ -743,6 +746,7 @@ void *fn_80093C3C(void *arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_803EAA70[];
     u32 *end;
     u32 *p;
+    u32 n;
 
     fn_800177E8(arg0, arg1);
     p = (u32 *)((u8 *)arg0 + 0x3C);
@@ -750,9 +754,11 @@ void *fn_80093C3C(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, void **, 0x10) = lbl_803EAB08;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     if (p < end) {
-        for (; p < end; p++) {
-            *p = 0;
-        }
+        n = (u32)end + 3 - (u32)p;
+        n >>= 2;
+        do {
+            *p++ = 0;
+        } while (--n);
     }
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
@@ -766,6 +772,7 @@ void *fn_80093C3C(void *arg0, s32 arg1, s32 arg2) {
 }
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
+#pragma pop
 
 void *fn_80093D04(u8 *arg0, s32 arg1) {
     void fn_8009536C(void *);
