@@ -3512,7 +3512,6 @@ M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg
     void fn_8038E078(s32, s32, s32, s32, f32);
     void fn_8038E594(s32, s32, s32, s32);
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
-    M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
     s32 fn_8038E7DC(void *, void *);
     void fn_8038E8B8(s32, s32, s32, s32, s32, s32 *);
     M2C_UNK fn_8038D124(void *, void *, void *, s32);
