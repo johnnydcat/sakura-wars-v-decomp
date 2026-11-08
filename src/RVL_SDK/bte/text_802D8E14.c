@@ -3645,7 +3645,7 @@ callback(event);
 }
 #pragma pop
 s32 fn_802E0748(void *arg0) {
-    u8 fn_802EB944(s32, s8);
+    u8 fn_802EB944(s32, BteArg944);
     u16 value = BtmGetConnectionValue(arg0);
     if (((u8 (*)(u16, s8))fn_802EB944)(value, 0x13) == 0) return 3;
     return 0;
