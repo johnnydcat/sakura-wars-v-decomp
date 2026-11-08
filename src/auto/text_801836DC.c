@@ -9586,24 +9586,9 @@ static inline void ClearFlagsRange(u32 count, u8 *mgr) {
     }
 }
 void fn_801977C8(void) {
-    typedef struct {
-        u8 pad0[0x228];
-        void *list[1];
-        u8 pad1[0x3B4 - 0x22C];
-        u32 count;
-    } Manager;
     extern void *lbl_8056FFBC;
-    Manager *mgr;
-    u32 n;
-    void **list;
-    u32 i;
 
-    mgr = lbl_8056FFBC;
-    n = mgr->count;
-    list = mgr->list;
-    for (i = 0; i < n; i++) {
-        M2C_FIELD(list[i], u32 *, 0xA4) &= ~0x01000000;
-    }
+    ClearFlagsRange(M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4), (u8 *)lbl_8056FFBC);
 }
 #pragma pop
 void fn_801978C4(s32 arg0) {
@@ -35460,7 +35445,7 @@ u32 fn_801CDC78(void *arg0) {
         u32 w[2];
     };
     u64 fn_803AD394(void *);
-    u64 fn_801CD824(void *, void *);
+    u64 fn_801CD824();
     struct Self *self;
     union Time old;
     union Time cur;
