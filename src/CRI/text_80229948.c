@@ -1571,14 +1571,12 @@ void fn_80229948(void) {
 }
 #pragma pop
 
-#pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8022B988(void);
     extern S8044E4F0 lbl_8044E4F0;
     S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
-    u8 *base = (u8 *) p;
 
     if (--p->count == 0) {
         fn_8022B988();
@@ -1588,13 +1586,13 @@ void fn_802299FC(void) {
         p->g = 0;
         p->f = 0;
         p->e = 0;
-        memset(base + 0x848, 0, 0x20);
-        memset(base + 0x748, 0xFF, 0x100);
-        memset(base + 0x348, 0, 0x400);
-        memset(base + 0x8, 0, 0x340);
+        memset(p->d, 0, 0x20);
+        memset(p->c, 0xFF, 0x100);
+        memset(p->b, 0, 0x400);
+        memset(p->a, 0, 0x340);
     }
 }
-#pragma pop
+#pragma opt_propagation reset
 void fn_80229AA0(void) {
     void fn_8023D360(void *, void *, M2C_UNK);
     extern M2C_UNK fn_80289220[];
@@ -42219,18 +42217,6 @@ s32 fn_802869E8(void *arg0) {
 s32 fn_802869F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x64);
 }
-
-typedef struct {
-    s32 unk0;
-    s32 pos;
-    s32 stride;
-    s32 height;
-} CriPlane869F8;
-typedef struct {
-    CriPlane869F8 y;
-    CriPlane869F8 u;
-    CriPlane869F8 v;
-} CriPlanes869F8;
 
 #pragma opt_propagation off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
