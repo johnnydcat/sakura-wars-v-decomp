@@ -1669,7 +1669,7 @@ void fn_80297B50(void *arg0, void *arg1) {
 
     level = OSDisableInterrupts();
     if (M2C_FIELD(arg1, s32 *, 0) != 0) {
-        fn_8035A870(M2C_FIELD(arg1, s32 *, 0));
+        fn_8035A870(M2C_FIELD(arg1, volatile s32 *, 0));
     }
     fn_80294970(arg1, -1);
     level2 = OSDisableInterrupts();
