@@ -486,8 +486,9 @@ extern const u8 lbl_803D7B60[];
 extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
-#pragma pool_data on
+#pragma pool_data off
 u8 lbl_804AA480[1872]={0};
+#pragma pool_data on
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -9567,8 +9568,7 @@ void fn_802D2640(u8 *arg0) {
  s32 j; s32 type;
  const u8 *str=lbl_80419158; u8 *p; u8 *base=lbl_804AA480;
  s32 i; s32 level; u8 *dev; u8 *q;
- type=arg0[0];
- switch(type) {
+ switch(type=arg0[0]) {
  case 1:
   fn_802D33E0((s32)(str+0xE7C));
   p=arg0+2;
