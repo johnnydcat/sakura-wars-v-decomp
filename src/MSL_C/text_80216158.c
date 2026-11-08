@@ -1525,8 +1525,7 @@ void fn_802188BC(void *dst, const void *src, u32 n) {
     u8 *d;
 
     d = (u8 *) dst + n;
-    s = (const u8 *) src;
-    s += n;
+    s = (const u8 *) src + n;
     i = (u32) d & 3;
     if (i != 0) {
         n -= i;
@@ -3138,101 +3137,72 @@ s32 fn_8021C4E4(s32 dst, s32 src, s32 n) {
 }
 
 s32 fn_8021C530(u8 *arg0, u8 *arg1) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r0_4;
-    s32 temp_r0_5;
-    s32 var_ctr;
-    u32 temp_r6;
-    u32 var_r7;
-    u32 var_r8;
-    u8 *var_r3;
-    u8 *var_r4;
-    u8 temp_r0_6;
-    u8 temp_r0_7;
-    u8 temp_r5;
-    u8 temp_r5_2;
-    u8 var_r5;
+    register u8 *left = arg0;
+    register u8 *right = arg1;
+    u32 align, l1, r1, x;
 
-    var_r3 = arg0;
-    var_r4 = arg1;
-    var_r5 = *var_r3;
-    temp_r0_4 = var_r5 - *var_r4;
-    if (temp_r0_4 != 0) {
-        return temp_r0_4;
+    l1 = *left;
+    r1 = *right;
+    if (l1 - r1) {
+        return l1 - r1;
     }
-    temp_r6 = (s32) var_r3 & 3;
-    if ((u32) ((s32) var_r4 & 3) == temp_r6) {
-        if ((s32) temp_r6 != 0) {
-            if ((s32) var_r5 == 0) {
+    if ((align = ((u32)left & 3)) != ((u32)right & 3)) {
+        goto bytecopy;
+    }
+    if (align) {
+        if (l1 == 0) {
+            return 0;
+        }
+        for (align = 3 - align; align; align--) {
+            l1 = *(++left);
+            r1 = *(++right);
+            if (l1 - r1) {
+                return l1 - r1;
+            }
+            if (l1 == 0) {
                 return 0;
             }
-            temp_r0_5 = 3 - temp_r6;
-            var_ctr = temp_r0_5;
-            if (temp_r0_5 != 0) {
-loop_7:
-                temp_r5 = M2C_FIELD(var_r3, u8 *, 1);
-                var_r3 += 1;
-                temp_r0_6 = M2C_FIELD(var_r4, u8 *, 1);
-                var_r4 += 1;
-                temp_r0_3 = temp_r5 - temp_r0_6;
-                if (temp_r0_3 != 0) {
-                    return temp_r0_3;
-                }
-                if ((s32) temp_r5 == 0) {
-                    return 0;
-                }
-                var_ctr -= 1;
-                if (var_ctr == 0) {
-                    goto block_12;
-                }
-                goto loop_7;
-            }
-block_12:
-            var_r3 += 1;
-            var_r4 += 1;
-            goto block_13;
         }
-block_13:
-        var_r7 = *var_r3;
-        var_r8 = *var_r4;
-        if (!((var_r7 + 0xFEFEFEFF) & ~var_r7 & 0x80808080)) {
-loop_16:
-            if (var_r7 == var_r8) {
-                var_r7 = M2C_FIELD(var_r3, u32 *, 4);
-                var_r3 += 4;
-                var_r8 = M2C_FIELD(var_r4, u32 *, 4);
-                var_r4 += 4;
-                if (!((var_r7 + 0xFEFEFEFF) & 0x80808080)) {
-                    goto loop_16;
-                }
-            }
-        }
-        var_r5 = *var_r3;
-        temp_r0_2 = var_r5 - *var_r4;
-        if (temp_r0_2 != 0) {
-            return temp_r0_2;
-        }
-        goto block_19;
+        left++;
+        right++;
     }
-block_19:
-    if ((s32) var_r5 == 0) {
+    l1 = *(u32 *)left;
+    r1 = *(u32 *)right;
+    x = l1 + 0xFEFEFEFF;
+    x &= ~l1;
+    if (x & 0x80808080) {
+        goto adjust;
+    }
+    while (l1 == r1) {
+        left += 4;
+        right += 4;
+        l1 = *(u32 *)left;
+        r1 = *(u32 *)right;
+        x = l1 + 0xFEFEFEFF;
+        if (x & 0x80808080) {
+            goto adjust;
+        }
+    }
+adjust:
+    l1 = *left;
+    r1 = *right;
+    if (l1 - r1) {
+        return l1 - r1;
+    }
+bytecopy:
+    if (l1 == 0) {
         return 0;
     }
-loop_21:
-    temp_r5_2 = M2C_FIELD(var_r3, u8 *, 1);
-    var_r3 += 1;
-    temp_r0_7 = M2C_FIELD(var_r4, u8 *, 1);
-    var_r4 += 1;
-    temp_r0 = temp_r5_2 - temp_r0_7;
-    if (temp_r0 != 0) {
-        return temp_r0;
-    }
-    if ((s32) temp_r5_2 == 0) {
-        return 0;
-    }
-    goto loop_21;
+    do {
+        l1 = *(++left);
+        r1 = *(++right);
+        if (l1 - r1) {
+            return l1 - r1;
+        }
+        if (l1 == 0) {
+            return 0;
+        }
+    } while (1);
 }
 
 s32 fn_8021C64C(void *str1, s8 *str2, s32 n) {
