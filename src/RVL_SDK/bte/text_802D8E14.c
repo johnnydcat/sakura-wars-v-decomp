@@ -8529,20 +8529,21 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
 }
 #pragma pop
 
-#pragma scheduling 7400
+#pragma push
+#pragma scheduling 750
 void fn_802ED07C(void *arg0, void *arg1) {
  s32 strlen(const char *); void fn_802E96E8(void *);
  BteCommandHeader *p=arg0; u8 *name=arg1;
  u16 length; u8 *out; s32 i;
  length=strlen((const char *)name)+1;
- out=p->data+3;
  p->len=0xFB;
+ out=p->data+3;
  p->offset=0;
  p->data[0]=0x13;p->data[1]=0xC;p->data[2]=0xF8;
  for(i=0;i<length;i++) *out++=name[i];
  fn_802E96E8(p);
 }
-#pragma scheduling reset
+#pragma pop
 
 #pragma pop
 void fn_802ED1BC(void *arg0, u16 arg1) {
@@ -16209,7 +16210,7 @@ void fn_803006AC(u16 handle, u32 reason) {
 }
 #pragma pop
 #pragma push
-#pragma scheduling 821
+#pragma scheduling 860
 void fn_8030083C(u32 handle, u8 *arg1) {
     ConnEntry *fn_80301CC4(u32);
     s32 fn_802F178C(u32, u8 *);
@@ -16854,11 +16855,10 @@ u8 *fn_803025B0(u8 *arg0,u32 arg1,u16 *arg2) {
  u32 length,size;
  s32 type,innerType;
 u8 innerHeader;
-u32 a,b,c,d;
-s32 value;
+u32 a,b,c,d,value;
  u8 *p,*end;
  u8 header;
-s32 count;
+u32 count;
  *arg2=0;
  header=*arg0;
  type=header&7;
@@ -16893,7 +16893,7 @@ s32 count;
  value=(p[2]<<8)+p[3];
  M2C_FIELD((u8*)arg2+*arg2*4,u16*,4)=value;p+=4;
  } else return 0;
- count=1+*arg2;*arg2=count;if((u16)count>=16) return 0;
+ count=*arg2;*arg2=count+1;if((u16)(count+1)>=16) return 0;
  }
  return p;
 }
