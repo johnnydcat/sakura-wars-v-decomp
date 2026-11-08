@@ -5,27 +5,19 @@ typedef struct Vec3_80200CD4 { s32 x,y,z; } Vec3_80200CD4;
 typedef struct InitState_80200CD4 {
 u8 pad0[8]; Vec3_80200CD4 a; u8 pad14[8]; Vec3_80200CD4 b; u8 pad28[8]; Vec3_80200CD4 c; u8 pad3C[8]; Vec3_80200CD4 d;
 } InitState_80200CD4;
-extern u8 lbl_8040A138[];
+typedef struct Big_80200CD4 {
+ InitState_80200CD4 st;
+ u8 pad50[0x40];
+ Vec3_80200CD4 s0, s1, s2;
+} Big_80200CD4;
+extern Big_80200CD4 lbl_8040A138;
 extern Vec3_80200CD4 lbl_803C9750;
-static inline void CopyVec3_80200CD4(Vec3_80200CD4 *dst,const Vec3_80200CD4 *src) {
-s32 x=src->x,y=src->y,z=src->z;
-dst->y=y;dst->x=x;dst->z=z;
-}
 
-static inline void CopyVecs_80200CD4(InitState_80200CD4 *st,const Vec3_80200CD4 *a,const Vec3_80200CD4 *b,const Vec3_80200CD4 *c,const Vec3_80200CD4 *d) {
-st->a=*a;
-st->b=*b;
-st->c=*c;
-st->d=*d;
-}
-
-#pragma global_optimizer off
-#pragma dont_inline off
+#pragma global_optimizer on
 void fn_80200CD4(void) {
-CopyVec3_80200CD4((Vec3_80200CD4*)(lbl_8040A138+8),(Vec3_80200CD4*)(lbl_8040A138+0x90));
-CopyVec3_80200CD4((Vec3_80200CD4*)(lbl_8040A138+0x1C),(Vec3_80200CD4*)(lbl_8040A138+0x9C));
-CopyVec3_80200CD4((Vec3_80200CD4*)(lbl_8040A138+0x30),(Vec3_80200CD4*)(lbl_8040A138+0xA8));
-CopyVec3_80200CD4((Vec3_80200CD4*)(lbl_8040A138+0x44),&lbl_803C9750);
+ lbl_8040A138.st.a = lbl_8040A138.s0;
+ lbl_8040A138.st.b = lbl_8040A138.s1;
+ lbl_8040A138.st.c = lbl_8040A138.s2;
+ lbl_8040A138.st.d = lbl_803C9750;
 }
-#pragma dont_inline reset
 #pragma global_optimizer reset
