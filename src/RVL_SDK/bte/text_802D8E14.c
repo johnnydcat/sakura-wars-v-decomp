@@ -12995,6 +12995,21 @@ void fn_802F9050(u32 arg0,s32 arg1) {
  } else fn_802F9564((s32)p,14,0);
 }
 
+extern u8 lbl_804DC788[];
+static inline void *BteFindCb802F9174(u32 handle) {
+ s32 index=handle-0x40;
+ void *p;
+ if(index>=10) {
+ if(lbl_804DC788[0x414]>=1)fn_802D87A0((void*)0x90000,lbl_8041F088,handle);
+ return 0;
+ }
+ p=*(u8**)(lbl_804DC788+index*4+0x3c);
+ if(p && M2C_FIELD(p,u16*,0x68)!=handle) {
+ if(lbl_804DC788[0x414]>=2)fn_802D87C0((void*)0x90001,lbl_8041F0A4,handle,M2C_FIELD(p,u16*,0x68));
+ return 0;
+ }
+ return p;
+}
 #pragma push
 #pragma cplusplus reset
 #pragma dont_inline on
