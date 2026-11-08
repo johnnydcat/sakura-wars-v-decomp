@@ -25,6 +25,11 @@ static inline u32 KeepSwapB474(u32 v) {
     return __rlwimi(__rlwimi(__rlwimi(v << 24, v, 8, 8, 15), v, 24, 16, 23), v, 8, 24, 31);
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline f32 LerpB7CC8(f32 s, f32 t, f32 a, f32 b) { return s*a+t*b; }
+#pragma pop
 typedef struct MenuItemE26B0 { s32 id, copy, status, type; } MenuItemE26B0;
 typedef struct MenuStateE26B0 { u8 pad[0x94]; MenuItemE26B0 items[72]; s32 count; s32 enabled[8]; void *child, *window; } MenuStateE26B0;
 
@@ -10902,10 +10907,10 @@ void fn_800B7CC8(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, f32 farg0
 plain[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
 plain[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
 plain[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
-plain[2].x=(one-t1)*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
-plain[2].y=(one-t1)*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
-plain[3].x=(one-t1)*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
-plain[3].y=(one-t1)*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
+plain[2].x=M2C_FIELD(record,f32*,8)*(one-t1)+t1*M2C_FIELD(record,f32*,24);
+plain[2].y=M2C_FIELD(record,f32*,12)*(one-t1)+t1*M2C_FIELD(record,f32*,28);
+plain[3].x=M2C_FIELD(record,f32*,16)*(one-t1)+t1*M2C_FIELD(record,f32*,32);
+plain[3].y=M2C_FIELD(record,f32*,20)*(one-t1)+t1*M2C_FIELD(record,f32*,36);
 plain[0].z=plain[1].z=plain[2].z=plain[3].z=lbl_80571E00;
 plain[0].color=plain[1].color=c0;
 plain[2].color=plain[3].color=c1;
@@ -10923,10 +10928,10 @@ plain[2].color=plain[3].color=c1;
 textured[0].y=a*M2C_FIELD(record,f32*,12)+t0*M2C_FIELD(record,f32*,28);
 textured[1].x=a*M2C_FIELD(record,f32*,16)+t0*M2C_FIELD(record,f32*,32);
 textured[1].y=a*M2C_FIELD(record,f32*,20)+t0*M2C_FIELD(record,f32*,36);
-textured[2].x=(one-t1)*M2C_FIELD(record,f32*,8)+t1*M2C_FIELD(record,f32*,24);
-textured[2].y=(one-t1)*M2C_FIELD(record,f32*,12)+t1*M2C_FIELD(record,f32*,28);
-textured[3].x=(one-t1)*M2C_FIELD(record,f32*,16)+t1*M2C_FIELD(record,f32*,32);
-textured[3].y=(one-t1)*M2C_FIELD(record,f32*,20)+t1*M2C_FIELD(record,f32*,36);
+textured[2].x=M2C_FIELD(record,f32*,8)*(one-t1)+t1*M2C_FIELD(record,f32*,24);
+textured[2].y=M2C_FIELD(record,f32*,12)*(one-t1)+t1*M2C_FIELD(record,f32*,28);
+textured[3].x=M2C_FIELD(record,f32*,16)*(one-t1)+t1*M2C_FIELD(record,f32*,32);
+textured[3].y=M2C_FIELD(record,f32*,20)*(one-t1)+t1*M2C_FIELD(record,f32*,36);
 textured[0].z=textured[1].z=textured[2].z=textured[3].z=lbl_80571E00;
 textured[0].color=textured[1].color=c0;
 textured[2].color=textured[3].color=c1;
@@ -10946,8 +10951,8 @@ textured[2].color=textured[3].color=c1;
                 }
             } else if(M2C_FIELD(record,s32*,0)==1) {
                 fn_800B75A8(record+0x28,
-                    (s32)((f32)M2C_FIELD(record,s32*,0x44)*(one-t0)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
-                    (s32)((f32)M2C_FIELD(record,s32*,0x44)*(one-t1)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
+                    (s32)((one-t0)*(f32)M2C_FIELD(record,s32*,0x44)+t0*(f32)M2C_FIELD(record,s32*,0x48)),
+                    (s32)((one-t1)*(f32)M2C_FIELD(record,s32*,0x44)+t1*(f32)M2C_FIELD(record,s32*,0x48)),
                     c0,c1,arg3,farg2);
             }
             distance+=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+off,f32*,4);
@@ -25892,9 +25897,9 @@ extern "C" void fn_800D8D14(void *arg0) {
             if (p != NULL) {
                 p->v11();
             }
-            M2C_FIELD(arg0, VTask **, 0x38) = (VTask *) NULL;
-            M2C_FIELD(arg0, u32 *, 4) = (M2C_FIELD(arg0, u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
-            M2C_FIELD(arg0, s32 *, 0x34) = M2C_FIELD(arg0, s32 *, 0x34) + 1;
+            *(VTask * volatile *)((u8 *)arg0 + 0x38) = (VTask *) NULL;
+            M2C_FIELD(arg0, volatile u32 *, 4) = (M2C_FIELD(arg0, volatile u32 *, 4) & 0x7FFFFFFF) | 0x20000000;
+            M2C_FIELD(arg0, volatile s32 *, 0x34) = M2C_FIELD(arg0, volatile s32 *, 0x34) + 1;
         }
         break;
     }
