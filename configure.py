@@ -496,7 +496,7 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(Matching, "Runtime.PPCEABI.H/__mem.c", extra_cflags=["-func_align 4"]),
-            Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp", extra_cflags=cflags_align4),
+            Object(Matching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp", extra_cflags=cflags_align4),
             Object(NonMatching, "Runtime.PPCEABI.H/text_802160E4.c", cflags=cflags_base, extra_cflags=cflags_align4),
         ],
     },
@@ -524,7 +524,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(NonMatching, "CRI/text_80229948.c", mw_version="Wii/1.1", extra_cflags=cflags_align4),
+            Object(NonMatching, "CRI/text_80229948.c", extra_cflags=cflags_align4, mw_version="Wii/1.1"),
         ],
     },
     {
