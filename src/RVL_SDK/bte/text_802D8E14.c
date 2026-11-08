@@ -1,6 +1,9 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef u8 BteArg944;
+typedef struct { u8 b[22]; } BteDevBody802EA2AC;
+typedef struct { u8 type; } BteDevTail802EA2AC;
+typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
 typedef s8 BteArg822C;
 
 
@@ -1864,6 +1867,7 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  s32 first=arg0;
  u32 mask;
  u32 bit;
+ u8 r;
  i=0;
  memset(data,0,8);
  if(arg3!=0) {
@@ -1878,9 +1882,9 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
   }
  }
  fn_802D70B0();
- first=((s32 (*)(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32))fn_802E0A24)(first,0,0,0,data,second);
+ r=fn_802E0A24(first,0,0,0,data,second);
  fn_802D70C0();
- return (u8)((u8)first==0);
+ return (u8)(r==0);
 }
 #pragma pop
 u8 fn_802DBCCC(s32 arg0) {
@@ -7527,29 +7531,28 @@ void fn_802EA2AC(u8 *arg0) {
  u8 key[16];
  u8 addr[6];
  const u8 *type = arg0 + 22;
- u8 *p = arg0;
- addr[5]=p[0];
- addr[4]=p[1];
- addr[3]=p[2];
- addr[2]=p[3];
- addr[1]=p[4];
- addr[0]=p[5];
- key[15]=p[6];
- key[14]=p[7];
- key[13]=p[8];
- key[12]=p[9];
- key[11]=p[10];
- key[10]=p[11];
- key[9]=p[12];
- key[8]=p[13];
- key[7]=p[14];
- key[6]=p[15];
- key[5]=p[16];
- key[4]=p[17];
- key[3]=p[18];
- key[2]=p[19];
- key[1]=p[20];
- key[0]=p[21];
+ addr[5]=arg0[0];
+ addr[4]=arg0[1];
+ addr[3]=arg0[2];
+ addr[2]=arg0[3];
+ addr[1]=arg0[4];
+ addr[0]=arg0[5];
+ key[15]=arg0[6];
+ key[14]=arg0[7];
+ key[13]=arg0[8];
+ key[12]=arg0[9];
+ key[11]=arg0[10];
+ key[10]=arg0[11];
+ key[9]=arg0[12];
+ key[8]=arg0[13];
+ key[7]=arg0[14];
+ key[6]=arg0[15];
+ key[5]=arg0[16];
+ key[4]=arg0[17];
+ key[3]=arg0[18];
+ key[2]=arg0[19];
+ key[1]=arg0[20];
+ key[0]=arg0[21];
  fn_802E8424(addr,key,*type);
 }
 #pragma pop
@@ -8038,8 +8041,8 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     p->parameters[9] = arg3;
     p->parameters[10] = arg4;
     p->parameters[11] = (u32)arg4 >> 8;
-    p->parameters[12] = arg5;
     p->offset = 0;
+    p->parameters[12] = arg5;
     fn_802E96E8(p);
     return 1;
 }
@@ -13534,6 +13537,7 @@ void fn_802FB874(void *, s32);
 void fn_802FA0B8(void *arg0, void *arg1) {
     extern u8 lbl_804DC788[];
     extern u8 lbl_8041F464[];
+    u8 *msg = arg1;
 
     if (lbl_804DC788[0x414] >= 4) {
         fn_802D87A0((void *) 0x90003, lbl_8041F464, (u32) arg1);
@@ -13543,10 +13547,10 @@ void fn_802FA0B8(void *arg0, void *arg1) {
     } else {
         M2C_FIELD(arg0, u16 *, 0x6A) = 0x29A;
     }
-    M2C_FIELD(arg1, u8 *, 2) = 0;
-    M2C_FIELD(arg1, u8 *, 0x20) = 0;
-    M2C_FIELD(arg1, u8 *, 6) = 0;
-    M2C_FIELD(arg1, u16 *, 0) = 0;
+    msg[2] = 0;
+    msg[0x20] = 0;
+    msg[6] = 0;
+    *(u16 *)msg = 0;
     fn_802F178C(M2C_FIELD(arg0, u16 *, 0x68), arg1);
     M2C_FIELD(arg0, u8 *, 0x6F) = 1;
     if (M2C_FIELD(arg0, u8 *, 0x6C) == 2 && M2C_FIELD(arg0, u8 *, 0x6E)) {
@@ -15557,13 +15561,14 @@ return 0;
 #pragma scheduling 7400
 #pragma push
 #pragma opt_lifetimes off
-u8 *fn_802FF1D0(u8 *buf,u16 count,u8 *entry) {
- u16 i;u8 *length;s32 j;u8 *out;
- out=buf+1; *buf=0x35; length=out++;
- for(i=0;i<count;i++,entry+=0x14){
+u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
+ u16 i;u8 *length;s32 j;
+ *out++=0x35; length=out++;
+ for(i=0;i<count;i++){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
  else{*out++=0x1C;for(j=0;j<M2C_FIELD(entry,u16*,0);j++)*out++=(entry+j)[4];}
+ entry+=0x14;
  }
  *length=out-length-1;return out;
 }
