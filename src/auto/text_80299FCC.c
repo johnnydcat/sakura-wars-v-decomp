@@ -1,6 +1,10 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void *ChannelAtFEC0(s32 self,s32 offset) { return M2C_FIELD(self+offset,void**,0x100); }
+#pragma pop
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
  M2C_FIELD(p,s32 *,4)=0;
@@ -1692,34 +1696,60 @@ void fn_8029C140(void *arg0, s32 arg1) {
 
 #pragma cplusplus off
 #pragma opt_common_subs off
-s32 fn_8029C1E0(void *arg0,void *arg1) {
- s32 pos;
- u8 *node;
- s32 priority,best,p,sum;
- u8 *obj,*candidate;
- fn_803519D0(fn_802A7B20()+0x354);
- sum=M2C_FIELD(arg1,u8*,0x98)+M2C_FIELD(arg1,s32*,0x50);
- priority=sum>127?127:(sum<0?0:sum);
- if(M2C_FIELD(arg0,s32*,0xC)==0) {
-  fn_80351AB0(fn_802A7B20()+0x354);return 0;
- }
- while(M2C_FIELD(arg0,s32*,0)>=M2C_FIELD(arg0,s32*,0xC)) {
-  best=0x80;obj=0;
-  for(node=M2C_FIELD(arg0,u8**,4);node!=(u8*)arg0+4;node=*(u8**)node) {
-   candidate=node-0x108;
-   sum=M2C_FIELD(node,u8*,-0x70)+M2C_FIELD(node,s32*,-0xB8);
-   p=sum>127?127:(sum<0?0:sum);
-   if(best>p) {obj=candidate;best=p;}
+s32 fn_8029C1E0(void *arg0, void *arg1)
+{
+  u8 *new_var;
+  s32 pos;
+  u8 *node;
+  s32 priority;
+  s32 best;
+  s32 p;
+  s32 sum;
+  u8 *obj;
+  u8 *candidate;
+  fn_803519D0(fn_802A7B20() + 0x354);
+  sum = (M2C_FIELD(arg1, u8 *, 0x98)) + (M2C_FIELD(arg1, s32 *, 0x50));
+  priority = (sum > 127) ? (127) : ((sum < 0) ? (0) : (sum));
+  if ((M2C_FIELD(arg0, s32 *, 0xC)) == 0)
+  {
+    fn_80351AB0(fn_802A7B20() + 0x354);
+    return 0;
   }
-  if(!obj) {fn_80351AB0(fn_802A7B20()+0x354);return 0;}
-  if(priority<GetPriority(obj)) {fn_80351AB0(fn_802A7B20()+0x354);return 0;}
-  UpdatePriorityObj(obj);
- }
- pos=(s32)arg0+4;
- fn_802B1930((s32)arg0,&pos,(u8*)arg1+0x108);
- fn_80299BE0(arg1,arg0);
- fn_80351AB0(fn_802A7B20()+0x354);
- return 1;
+  while ((M2C_FIELD(arg0, s32 *, 0)) >= (M2C_FIELD(arg0, s32 *, 0xC)))
+  {
+    best = 0x80;
+    obj = 0;
+    new_var = (u8 *) arg0;
+    for (node = M2C_FIELD(arg0, u8 **, 4); node != (new_var + 4); node = *((u8 **) node))
+    {
+      candidate = node - 0x108;
+      sum = (M2C_FIELD(node, u8 *, (-0x70))) + (M2C_FIELD(node, s32 *, (-0xB8)));
+      p = (sum > 127) ? (127) : ((sum < 0) ? (0) : (sum));
+      if (best > p)
+      {
+        obj = candidate;
+        best = p;
+      }
+    }
+
+    if (!obj)
+    {
+      fn_80351AB0(fn_802A7B20() + 0x354);
+      return 0;
+    }
+    if (priority < GetPriority(obj))
+    {
+      fn_80351AB0(fn_802A7B20() + 0x354);
+      return 0;
+    }
+    UpdatePriorityObj(obj);
+  }
+
+  pos = ((s32) arg0) + 4;
+  fn_802B1930((s32) arg0, &pos, ((u8 *) arg1) + 0x108);
+  fn_80299BE0(arg1, arg0);
+  fn_80351AB0(fn_802A7B20() + 0x354);
+  return 1;
 }
 #pragma cplusplus reset
 #pragma opt_common_subs reset
