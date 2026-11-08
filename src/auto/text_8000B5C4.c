@@ -5941,16 +5941,14 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     void *obj;
     void *buf;
     s32 *p;
-    s32 id;
 
     fn_800137A0(arg0);
     obj = (void *)fn_8000D760(0x1D0);
     if (obj != NULL) {
         obj = fn_803B0BC0(obj, 1, arg1, arg2);
     }
-    id = M2C_FIELD(arg0, s32 *, 0xB4);
     M2C_FIELD(arg0, void **, 0x6C) = obj;
-    if (id != -1) {
+    if (M2C_FIELD(arg0, s32 *, 0xB4) != -1) {
         buf = fn_8001787C(0x10C);
         if (buf != 0) {
             buf = fn_800BCC64(buf, arg0, (s32) M2C_FIELD(arg0, void **, 0x6C));
@@ -14338,7 +14336,6 @@ s32 fn_800241D8(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_strength_reduction off
-#pragma scheduling 750
 /* Constructor uses the offset loop form. */
 extern "C" s32 fn_80024224(void *__restrict arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80024ABC(void *,s32);
@@ -15480,10 +15477,8 @@ void *ctx;
 s32 old;
 void *restore,*state;
 if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
-for(;;) {
-if(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)!=0) break;
-return;
-}
+if(M2C_FIELD(M2C_FIELD(arg0,void**,0x58),s32*,4)==0) {
+} else {
 ctx=(void*)lbl_805709A0;
 fn_80363004(ctx);
 fn_803629A8(ctx,M2C_FIELD(arg0,s32*,0x34),M2C_FIELD(arg0,s32*,0x70));
@@ -15510,6 +15505,7 @@ fn_80362968((void*)lbl_805709A0);
 restore=(void*)lbl_805709A0;
 SetSlot_800373F4(restore,old);
 fn_80363074(ctx);
+}
 }
 #pragma pop
 #pragma opt_propagation reset
@@ -25136,8 +25132,8 @@ void fn_80041B9C(void *arg0) {
     u16 count;
     void *obj;
 
-    SetVec4_80031B38(&a, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)), lbl_805712D8);
-    SetVec4_80031B38(&b, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14)), lbl_805712D8);
+    SetVec4_80031B38(&a, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)), 1.0f);
+    SetVec4_80031B38(&b, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14)), 1.0f);
     obj = M2C_FIELD(arg0, void **, 0x28);
     count = M2C_FIELD(obj, u16 *, 0x54);
     if (count <= 1) {
@@ -38659,9 +38655,7 @@ void *fn_80060E50(void *arg0) {
  for(;i<count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
  group=*(void**)((u8*)M2C_FIELD(M2C_FIELD(self,void**,8),void**,4)+offset);
- node=SavedNode80060E50(self,group,i);
- end=(u8*)group+0x70;
- for(;node!=end;node=M2C_FIELD(node,void**,0x48)) {
+ for(node=SavedNode80060E50(self,group,i),end=(u8*)group+0x70;node!=end;node=M2C_FIELD(node,void**,0x48)) {
  if(node!=M2C_FIELD(self,void**,4)&&TestCollision80060E50(M2C_FIELD(self,void**,4),node,M2C_FIELD(self,s32*,0xC))&&
  ((M2C_FIELD(self,u32*,0xAC)&2)||fn_80060A8C((u8*)M2C_FIELD(self,void**,4)+0x4C,(u8*)node+0x4C))) {
  if(!(M2C_FIELD(self,u32*,0xAC)&1)) {
