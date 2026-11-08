@@ -12840,8 +12840,8 @@ void fn_803A0234(const s32 *arg0, s32 arg1, s32 arg2) {
     rmode = fn_8039C840();
     M2C_FIELD(lbl_8056EAF0, s32 *, 0x14) = arg1;
     addr = M2C_FIELD(lbl_8056EAF0, s32 *, 0xC);
+    addr = (s32)&((u8 *)arg1)[addr];
     size = ((M2C_FIELD(rmode, u16 *, 4) + 15) & 0xFFF0) * M2C_FIELD(rmode, u16 *, 8) * sizeof(u16);
-    addr = arg1 + addr;
     M2C_FIELD(lbl_8056EAF0, s32 *, 0) = addr;
     M2C_FIELD(lbl_8056EAF0, s32 *, 0x18) = arg2;
     addr += size;
