@@ -12419,12 +12419,6 @@ static inline u32 AllocRegion19D(MemRegion19D *r, u32 used) {
     return used + ((r->size + 0x3F) & ~0x3F);
 }
 
-static inline void AllocRegionP19D(MemRegion19D *r, u32 *used) {
-    u32 addr = 0;
-    if (r->size != 0) addr = *used;
-    r->addr = addr;
-    *used += (r->size + 0x3F) & ~0x3F;
-}
 
 
 s32 fn_8019DBA8(s32 arg0) {
@@ -12440,12 +12434,10 @@ s32 fn_8019DBA8(s32 arg0) {
  extern void *lbl_8056FF94;
  extern s32 lbl_8056FF98,lbl_8056FF9C,lbl_8056FFA0;
  extern u32 lbl_8056FFA4,lbl_8056FFA8,lbl_8056FFAC;
- u32 limit;
- void *p;
- const char *str;
- MemRegion19D *regions;
  u8 *entry;
  u32 used;
+ MemRegion19D *regions;
+ u32 limit; void *p;
  if(lbl_8056FF6C==0) M2C_FIELD(lbl_8056FF68,s32*,4)=arg0;
  entry=lbl_80405FB0+(arg0<<5);
  limit=lbl_8056FFA4+lbl_8056FFAC;
@@ -12461,7 +12453,7 @@ s32 fn_8019DBA8(s32 arg0) {
  used=AllocRegion19D(&regions[3],used);
  if(used>limit) { fn_8000ED4C((char*)lbl_803C2668+0x9D); goto fail; }
  if(fn_8000F1B8()!=0) {
-  str=lbl_803C2668;
+  const char *str=lbl_803C2668;
   fn_8000ECA8(str+0xCE);
   fn_8000ECA8(str+0xF3,lbl_8056FFAC);
   fn_8000ECA8(str+0x101,used-lbl_8056FFA4);
@@ -17574,12 +17566,10 @@ s32 rot[4];
 struct Quat offset,t0,t1,t2;
 struct Quat trans1,scale1,trans2,scale2,scale3;
 f32 length,radius,alpha;
-s32 angleoff;
-u8 *part=(u8*)lbl_8056FFBC+0x2f88;
-f32 *angles;
+void *base=lbl_8056FFBC;
+u8 *part=(u8*)base+0x2f88;
+f32 *angles=(f32*)((u8*)base+0x2fac);
 void *m;
-angleoff=0x2fac;
-angles=(f32*)((u8*)lbl_8056FFBC+angleoff);
 fn_803A1240(&t0,(s32)part+0x10,(s32)part);
 direction=t0;
 length=fn_803A1194(&direction);
