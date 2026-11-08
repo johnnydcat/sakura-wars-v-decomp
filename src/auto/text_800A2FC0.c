@@ -1,6 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
-M2C_UNK fn_800C6094(void *);
+void fn_800C6094(void *);
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
