@@ -2372,14 +2372,6 @@ case 5: fn_80150234(arg0); break;
 }
 }
 #pragma opt_common_subs reset
-static inline s32 stateKind8014F5EC(s32 state) {
-    s32 kind = 3;
-
-    if (state == 3) {
-        kind = 4;
-    }
-    return kind;
-}
 s32 fn_8014F5EC(void *arg0) {
     s32 fn_80188764(void);
     void fn_80151718(void *);
@@ -2402,6 +2394,7 @@ s32 fn_8014F5EC(void *arg0) {
     s32 motion;
     s32 var_r0;
     void *obj;
+    u32 id;
 
     ret = 0;
     confirm = 0;
@@ -2599,11 +2592,7 @@ s32 fn_8014F5EC(void *arg0) {
             var_r0 = (M2C_FIELD(lbl_8056FF40, u64 *, 0x80) & 0x300) != 0;
         }
         if (var_r0 != 0) {
-            s32 kind = 3;
-            if (M2C_FIELD(arg0, s32 *, 0x48) == 3) {
-                kind = 4;
-            }
-            fn_8015334C(arg0, 7, kind, lbl_80572F68);
+            fn_8015334C(arg0, 7, stateKind8014F5EC(M2C_FIELD(arg0, s32 *, 0x48)), lbl_80572F68);
             return 1;
         }
         if (lbl_8056FF40 == NULL || fn_80188764() == 0) {
@@ -2623,7 +2612,6 @@ s32 fn_8014F5EC(void *arg0) {
         break;
     }
     if (confirm != 0) {
-        u32 id;
         fn_80151718(arg0);
         M2C_FIELD(arg0, s32 *, 0x4C) = 2;
         M2C_FIELD(arg0, f32 *, 0x54) = lbl_80572F6C;
