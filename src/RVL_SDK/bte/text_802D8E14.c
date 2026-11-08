@@ -1365,7 +1365,7 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
- M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
+ M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
  p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
@@ -7310,8 +7310,8 @@ void fn_802E9ADC(u8 *arg0)
   u8 address[6];
   u16 handle;
   new_var = arg0[1] + (arg0[2] << 8);
-  status = arg0[0];
   handle = new_var;
+  status = arg0[0];
   address[5] = arg0[3];
   address[4] = arg0[4];
   address[3] = arg0[5];
@@ -7522,9 +7522,6 @@ void fn_802EA154(void) {
 #pragma pop
 
 #pragma push
-#pragma opt_lifetimes off
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
 void fn_802EA2AC(u8 *arg0) {
  void fn_802E8424(u8 *,u8 *,u8);
  u8 key[16];
@@ -8026,7 +8023,6 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     BteCommandPacket *p = fn_802D5BC0(2);
     if (p == NULL) return 0;
     p->length = 16;
-    p->offset = 0;
     p->opcodeLow = 5;
     p->opcodeHigh = 4;
     p->parameterLength = 13;
@@ -8041,8 +8037,9 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     p->parameters[8] = arg2;
     p->parameters[9] = arg3;
     p->parameters[10] = arg4;
-    p->parameters[11] = arg4 >> 8;
+    p->parameters[11] = (u32)arg4 >> 8;
     p->parameters[12] = arg5;
+    p->offset = 0;
     fn_802E96E8(p);
     return 1;
 }
@@ -15560,9 +15557,9 @@ return 0;
 #pragma scheduling 7400
 #pragma push
 #pragma opt_lifetimes off
-u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
- s32 j;u16 i;u8 *length;
- *out++=0x35; length=out++;
+u8 *fn_802FF1D0(u8 *buf,u16 count,u8 *entry) {
+ u16 i;u8 *length;s32 j;u8 *out;
+ out=buf+1; *buf=0x35; length=out++;
  for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
