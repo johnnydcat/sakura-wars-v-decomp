@@ -1577,9 +1577,9 @@ void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8022B988(void);
     extern S8044E4F0 lbl_8044E4F0;
-    register S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+    S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
 
-    if (--p->count == 0) {
+    if (--*(volatile s32 *)&p->count == 0) {
         fn_8022B988();
         p->j = 1;
         p->i = -1;
@@ -9324,11 +9324,9 @@ void fn_8023A540(void) {
     void fn_8023BF84(void);
     extern s32 lbl_80454C08[];
     extern const s32 lbl_803CC728[];
-    s32 spC;
-    s32 sp8;
+    s32 spC = lbl_803CC728[0];
+    s32 sp8 = lbl_803CC728[0];
 
-    spC = lbl_803CC728[0];
-    sp8 = lbl_803CC728[0];
     if (lbl_80454C08[0] == 0) {
         fn_8023B088(&spC, &sp8);
         fn_8023BF6C(spC, sp8);
@@ -14909,7 +14907,9 @@ void fn_80247660(u32 arg0) {
     for (i = 0; i < 0x10; i++) {
         for (j = 0; j < 2; j++) {
             if (arg0 == ((Entry *)lbl_80461350)[i].handle[j]) {
-                u32 *p = (u32 *)(j * 4 + (lbl_80461350 + i * 0xE4));
+                s32 col = j * 4;
+                u8 *row = lbl_80461350 + i * 0xE4;
+                u32 *p = (u32 *)(row + col);
                 fn_80344220(p[2]);
                 p[2] = 0;
                 return;
@@ -18631,7 +18631,6 @@ void fn_8024E848(void) {
 
 #pragma use_lmw_stmw on
 void fn_8024E84C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_UNK fn_8022EDE4(s32);
     void fn_8022ECA4();
     M2C_UNK fn_8022F418(s32, s32);
     fn_8022EDE4(arg0);
@@ -23059,6 +23058,7 @@ static inline s32 fn_80257BE8_inline(void *arg0, s32 arg1) {
     return arg1;
 }
 
+#pragma opt_lifetimes off
 s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     s32 fn_8025A390();
     extern void *lbl_80471E10[];
@@ -23080,6 +23080,7 @@ s32 fn_80257B40(s32 arg0, void *arg1, s32 arg2) {
     var_r4[0] = (s32) arg1;
     return 0;
 }
+#pragma opt_lifetimes reset
 
 #pragma push
 #pragma auto_inline off
@@ -25579,25 +25580,23 @@ void fn_8025DE08(void) {
     extern void fn_8026077C();
     extern void *lbl_80473A00[8];
     extern void *lbl_80473A20[8];
-    void **p = lbl_80473A00;
-    void **q = lbl_80473A20;
 
-    p[0] = fn_8025A3F0;
-    p[1] = fn_8025AD5C;
-    p[2] = fn_8025A8D0;
-    p[3] = fn_8025AF9C;
-    p[4] = fn_8025A3F0;
-    p[5] = fn_8025AD5C;
-    p[6] = fn_8025A8D0;
-    p[7] = fn_8025A8D0;
-    q[0] = fn_8025F81C;
-    q[1] = fn_80260324;
-    q[2] = fn_8025FE6C;
-    q[3] = fn_8026077C;
-    q[4] = fn_8025F81C;
-    q[5] = fn_80260324;
-    q[6] = fn_8025FE6C;
-    q[7] = fn_8025FE6C;
+    lbl_80473A00[0] = fn_8025A3F0;
+    lbl_80473A00[1] = fn_8025AD5C;
+    lbl_80473A00[2] = fn_8025A8D0;
+    lbl_80473A00[3] = fn_8025AF9C;
+    lbl_80473A00[4] = fn_8025A3F0;
+    lbl_80473A00[5] = fn_8025AD5C;
+    lbl_80473A00[6] = fn_8025A8D0;
+    lbl_80473A00[7] = fn_8025A8D0;
+    lbl_80473A20[0] = fn_8025F81C;
+    lbl_80473A20[1] = fn_80260324;
+    lbl_80473A20[2] = fn_8025FE6C;
+    lbl_80473A20[3] = fn_8026077C;
+    lbl_80473A20[4] = fn_8025F81C;
+    lbl_80473A20[5] = fn_80260324;
+    lbl_80473A20[6] = fn_8025FE6C;
+    lbl_80473A20[7] = fn_8025FE6C;
 }
 
 void fn_8025DEB8(void) {
