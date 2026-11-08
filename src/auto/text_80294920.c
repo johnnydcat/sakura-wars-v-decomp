@@ -905,15 +905,15 @@ void fn_80295CD0(void *arg0, u16 *arg1) {
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0x14) == 3) {
-        u16 a;
-        u16 b;
         u16 c;
-        c = arg1[2];
-        b = arg1[1];
-        a = arg1[0];
-        buf[0] = a;
-        buf[1] = b;
-        buf[2] = c;
+        u16 b;
+        u16 a;
+        a = ((volatile u16 *)arg1)[0];
+        b = ((volatile u16 *)arg1)[1];
+        c = ((volatile u16 *)arg1)[2];
+        ((volatile u16 *)buf)[0] = a;
+        ((volatile u16 *)buf)[1] = b;
+        ((volatile u16 *)buf)[2] = c;
     } else {
         buf[0] = 0;
         buf[1] = 0;
