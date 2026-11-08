@@ -1058,25 +1058,32 @@ extern "C" s32 fn_802A2930(VFileSys *arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct { s32 a; char *path; s32 b; s32 c; s32 d; s32 e; } info;
     char buf[256];
     s32 len1;
-    s32 len2;
     s32 b;
     s32 c;
     char *path;
-    if (fn_802A3350(arg0->unk4, arg1, &info) == 0) return 0;
+    s32 len2;
+
+    if (fn_802A3350(arg0->unk4, arg1, &info) == 0) {
+        return 0;
+    }
     path = info.path;
     if (path != NULL) {
         c = info.c;
         b = info.b;
-        if (*path == '/') goto open_path;
-        goto relative;
-    relative:
-        len1 = strlen(path);
-        len2 = strlen(arg0->root);
-        if ((u32)(len1 + len2) >= 0x100) return 0;
-        fn_8021C474(buf, arg0->root, len2 + 1);
-        fn_8021C4E4(buf, path, len1 + 1);
-        path = buf;
-    open_path:
+        switch (*path) {
+        case '/':
+            break;
+        default:
+            len1 = strlen(path);
+            len2 = strlen(arg0->root);
+            if ((u32) (len1 + len2) >= 0x100) {
+                return 0;
+            }
+            fn_8021C474(buf, arg0->root, len2 + 1);
+            fn_8021C4E4(buf, path, len1 + 1);
+            path = buf;
+            break;
+        }
         return arg0->openPath(arg2, arg3, path, b, c);
     }
     return arg0->openId(arg2, arg3, info.b, info.c);
@@ -2155,9 +2162,8 @@ void fn_802A4D90(void *arg0) {
 void fn_802A6EF0(void*); M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
 M2C_UNK fn_803519D0(s32);M2C_UNK fn_80351AB0(s32);
-u8 *lock; s32 n; s32 *bucket;void *node; s32 priority;
-{u32 i; s32 offset;
-for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x3C);offset+=100,i++)fn_802A6EF0((u8*)M2C_FIELD(arg0,void**,0x40)+offset);}
+u8 *lock; s32 n; s32 *bucket;void *node; s32 priority;u32 i; s32 offset;
+for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x3C);offset+=100,i++)fn_802A6EF0((u8*)M2C_FIELD(arg0,void**,0x40)+offset);
 if(M2C_FIELD(arg0,u32*,72)>=2){
 s32 buckets[128][3];s32 end,removed,position,first;
 lock=(u8*)arg0+84;
@@ -2228,9 +2234,10 @@ extern "C" s32 fn_802A5150(s32 arg0, s32 arg1_) {
     s32 base;
     u32 i;
     u32 idx;
-    u32 arg1 = arg1_;
+    u32 arg1;
 
     obj = M2C_FIELD(arg0, VLookup **, 0x1C);
+    arg1 = arg1_;
     if (obj != NULL) {
         r = obj->get();
         if (r != 0) return r;
@@ -2308,6 +2315,7 @@ s32 arg4;
     fn_802A5490(arg0, arg1, arg2, 0, 0, arg3, arg4);
 }
 
+#pragma global_optimizer off
 #pragma global_optimizer off
 M2C_UNK fn_802A5490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 fn_802A25B0(void *);
@@ -2727,6 +2735,7 @@ block_167:
     fn_80351AB0(fn_802A7B20() + 0x354);
     return 0;
 }
+#pragma global_optimizer reset
 #pragma opt_lifetimes off
 s32 fn_802A5ED0(void *arg0, void *arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
 M2C_UNK fn_80298C10(s32,s32);
@@ -2745,7 +2754,7 @@ void fn_802A0AC0(void *,void *,s32,s32,s32);
 void fn_802A0D90(void *,s32);
 void fn_802A0DA0(void *,u8);
 void fn_802A0DB0(void *,s32,s32);
-s32 fn_802A5150(s32,s32);
+s32 fn_802A5150();
 extern f32 lbl_80575130;
     u8 sp20[8];
     u8 sp18[8];
