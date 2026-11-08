@@ -326,10 +326,21 @@ static inline s32 CriOpenNameE338(u8 *base,s8 *name,u8 *found,s8 *file){
 extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*);
 if((s32)name==0){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x312,0);}
 if(!found){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x339,0);}
-open=M2C_FIELD(found,s32(**)(s8*),8);if(open)return open(file);
-cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x35D,0);return 0;
-}
-#pragma pop
+ open=M2C_FIELD(found,s32(**)(s8*),8);if(open)return open(file);
+ cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x35D,0);return 0;
+ }
+ static inline s32 CriOpenSlotD7BC(u8 *base,s8 *name,u8 *found,u8 *slot,s8 *file,s32 a1,s32 a2){
+ extern const u8 lbl_803CC7D0[];void (*cb)(s32,const u8*,s32);s32 (*open)(s8*,s32,s32);
+ M2C_FIELD(slot,u8**,0)=found;
+ if((s32)name==0){M2C_FIELD(slot,s32*,4)=0;M2C_FIELD(slot,s32*,0)=0;cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x11B,0);return 0;}
+ if(!M2C_FIELD(slot,u8**,0)){M2C_FIELD(slot,s32*,4)=0;M2C_FIELD(slot,s32*,0)=0;cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x13B,0);return 0;}
+ open=M2C_FIELD(M2C_FIELD(slot,u8**,0),s32(**)(s8*,s32,s32),0x10);
+ if(open)M2C_FIELD(slot,s32*,4)=open(file,a1,a2);
+ else{M2C_FIELD(slot,s32*,4)=0;M2C_FIELD(slot,s32*,0)=0;cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x158,0);return 0;}
+ if(!M2C_FIELD(slot,s32*,4)){M2C_FIELD(slot,s32*,4)=0;M2C_FIELD(slot,s32*,0)=0;cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(base,s32*,4),lbl_803CC7D0+0x16F,0);return 0;}
+ return (s32)slot;
+ }
+ #pragma pop
 
 static inline s32 CriCheckPending755C0(void *obj) {
 s32 fn_802707E8(s32,s32);s32 fn_802709F8(s32,s32);s32 fn_80272BE8(s32,s32);
@@ -8677,14 +8688,11 @@ void fn_80238790(f32 *in, f32 *c, f32 *out) {
         *lo2++ = sum;
         *hi2-- = sum;
     } while (--i);
-    {
-        f32 total;
-        total = in[0]; total += in[1]; total += in[2]; total += in[3]; total += in[4]; total += in[5]; total += in[6]; total += in[7];
-        total += in[8]; total += in[9]; total += in[10]; total += in[11]; total += in[12]; total += in[13]; total += in[14]; total += in[15];
-        total += in[16]; total += in[17]; total += in[18]; total += in[19]; total += in[20]; total += in[21]; total += in[22]; total += in[23];
-        total += in[24]; total += in[25]; total += in[26]; total += in[27]; total += in[28]; total += in[29]; total += in[30]; total += in[31];
-        out[48] = -total;
-    }
+    sum = in[0]; sum += in[1]; sum += in[2]; sum += in[3]; sum += in[4]; sum += in[5]; sum += in[6]; sum += in[7];
+    sum += in[8]; sum += in[9]; sum += in[10]; sum += in[11]; sum += in[12]; sum += in[13]; sum += in[14]; sum += in[15];
+    sum += in[16]; sum += in[17]; sum += in[18]; sum += in[19]; sum += in[20]; sum += in[21]; sum += in[22]; sum += in[23];
+    sum += in[24]; sum += in[25]; sum += in[26]; sum += in[27]; sum += in[28]; sum += in[29]; sum += in[30]; sum += in[31];
+    out[48] = -sum;
 #undef DOT32
 }
 #pragma pop
@@ -11130,9 +11138,9 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=p+12; M2C_FIELD(sub,s32*,8)=1;
+sub=&p[12]; ((s32*)sub)[2]=1;
 result=fn_80308C10((u8*)arg0+0x28);
-M2C_FIELD(sub,s32*,8)=0;
+((s32*)sub)[2]=0;
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -11152,7 +11160,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; sub=p+12; M2C_FIELD(sub,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; sub=&p[12]; sub[4]=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -24798,7 +24806,6 @@ void fn_8025A3F0(void *arg0) {
 void fn_8025A8D0(void *arg0) {
 u32 *out; u8 *a,*b; s32 stride,i; u32 align;
 u32 am,bm,a0,b0,a1,b1;
-u32 bh,ah;
 a=M2C_FIELD(arg0,u8**,0x24); b=M2C_FIELD(arg0,u8**,0x28);
 align=(u32)a&3; out=M2C_FIELD(arg0,u32**,0x18); stride=M2C_FIELD(arg0,s32*,0x20);
 switch(align) {
@@ -24808,17 +24815,17 @@ out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 1: a-=1; b-=1; for(i=0;i<8;i++) {
-am=*(u32*)(a+4); bm=*(u32*)(b+4); ah=*(u32*)a; bh=*(u32*)b;
-a0=(ah<<8)|(am>>24);
-b0=(bh<<8)|(bm>>24);
+am=*(u32*)(a+4); bm=*(u32*)(b+4);
+a0=(*(u32*)a<<8)|(am>>24);
+b0=(*(u32*)b<<8)|(bm>>24);
 a1=(am<<8)|*(u8*)(a+8); b1=(bm<<8)|*(u8*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
-am=*(u32*)(a+4); bm=*(u32*)(b+4); ah=*(u16*)(a+2); bh=*(u16*)(b+2);
-a0=(ah<<16)|(am>>16);
-b0=(bh<<16)|(bm>>16);
+am=*(u32*)(a+4); bm=*(u32*)(b+4);
+a0=(*(u16*)(a+2)<<16)|(am>>16);
+b0=(*(u16*)(b+2)<<16)|(bm>>16);
 a1=(am<<16)|*(u16*)(a+8); b1=(bm<<16)|*(u16*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
@@ -25896,8 +25903,8 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
     s32 pitch;
     s32 n;
     s32 i;
-    u32 a;
-    u32 b;
+#define AVG_PK(a, b) (((((a) >> 24) + 1 + ((b) >> 24)) << 23 & 0xFF000000) | ((((a) >> 16 & 0xFF) + 1 + ((b) >> 16 & 0xFF)) << 15 & 0xFF0000) | ((((a) >> 8 & 0xFF) + 1 + ((b) >> 8 & 0xFF)) << 7 & 0xFF00) | ((((a) & 0xFF) + 1 + ((b) & 0xFF)) >> 1 & 0xFF))
+#define AVG_CL(a, b, d) ((clip[((((a) >> 24) + 1 + ((b) >> 24)) >> 1) + (d)[0]] << 24) | (clip[((((a) >> 16 & 0xFF) + 1 + ((b) >> 16 & 0xFF)) >> 1) + (d)[1]] << 16) | (clip[((((a) >> 8 & 0xFF) + 1 + ((b) >> 8 & 0xFF)) >> 1) + (d)[2]] << 8) | clip[((((a) & 0xFF) + 1 + ((b) & 0xFF)) >> 1) + (d)[3]])
 
     blk = (u32 *)((u8 *)arg1 + 4);
     dc = M2C_FIELD(arg0, s16 **, 0x4);
@@ -25912,26 +25919,18 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
             if (arg2 >= 0) {
                 dc += 0x40;
                 for (i = 8; i != 0; i--) {
-                    a = src0[0];
-                    b = src1[0];
                     __dcbz(dst, 0);
-                    dst[0] = ((((a >> 24) + 1 + (b >> 24)) << 23) & 0xFF000000) | (((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) << 15) & 0xFF0000) | (((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) << 7) & 0xFF00) | ((((a & 0xFF) + 1 + (b & 0xFF)) >> 1) & 0xFF);
-                    a = src0[1];
-                    b = src1[1];
-                    dst[1] = ((((a >> 24) + 1 + (b >> 24)) << 23) & 0xFF000000) | (((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) << 15) & 0xFF0000) | (((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) << 7) & 0xFF00) | ((((a & 0xFF) + 1 + (b & 0xFF)) >> 1) & 0xFF);
+                    dst[0] = AVG_PK(src0[0], src1[0]);
+                    dst[1] = AVG_PK(src0[1], src1[1]);
                     src0 += 2;
                     src1 += 2;
                     dst = (u32 *)((u8 *)dst + pitch);
                 }
             } else {
                 for (i = 8; i != 0; i--) {
-                    a = src0[0];
-                    b = src1[0];
                     __dcbz(dst, 0);
-                    dst[0] = (clip[(((a >> 24) + 1 + (b >> 24)) >> 1) + dc[0]] << 24) | (clip[((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) >> 1) + dc[1]] << 16) | (clip[((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) >> 1) + dc[2]] << 8) | clip[(((a & 0xFF) + 1 + (b & 0xFF)) >> 1) + dc[3]];
-                    a = src0[1];
-                    b = src1[1];
-                    dst[1] = (clip[(((a >> 24) + 1 + (b >> 24)) >> 1) + dc[4]] << 24) | (clip[((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) >> 1) + dc[5]] << 16) | (clip[((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) >> 1) + dc[6]] << 8) | clip[(((a & 0xFF) + 1 + (b & 0xFF)) >> 1) + dc[7]];
+                    dst[0] = AVG_CL(src0[0], src1[0], dc);
+                    dst[1] = AVG_CL(src0[1], src1[1], dc + 4);
                     src0 += 2;
                     src1 += 2;
                     dc += 8;
@@ -25941,24 +25940,16 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
         } else if (arg2 >= 0) {
             dc += 0x40;
             for (i = 8; i != 0; i--) {
-                a = src0[0];
-                b = src1[0];
-                dst[0] = ((((a >> 24) + 1 + (b >> 24)) << 23) & 0xFF000000) | (((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) << 15) & 0xFF0000) | (((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) << 7) & 0xFF00) | ((((a & 0xFF) + 1 + (b & 0xFF)) >> 1) & 0xFF);
-                a = src0[1];
-                b = src1[1];
-                dst[1] = ((((a >> 24) + 1 + (b >> 24)) << 23) & 0xFF000000) | (((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) << 15) & 0xFF0000) | (((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) << 7) & 0xFF00) | ((((a & 0xFF) + 1 + (b & 0xFF)) >> 1) & 0xFF);
+                dst[0] = AVG_PK(src0[0], src1[0]);
+                dst[1] = AVG_PK(src0[1], src1[1]);
                 src0 += 2;
                 src1 += 2;
                 dst = (u32 *)((u8 *)dst + pitch);
             }
         } else {
             for (i = 8; i != 0; i--) {
-                a = src0[0];
-                b = src1[0];
-                dst[0] = (clip[(((a >> 24) + 1 + (b >> 24)) >> 1) + dc[0]] << 24) | (clip[((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) >> 1) + dc[1]] << 16) | (clip[((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) >> 1) + dc[2]] << 8) | clip[(((a & 0xFF) + 1 + (b & 0xFF)) >> 1) + dc[3]];
-                a = src0[1];
-                b = src1[1];
-                dst[1] = (clip[(((a >> 24) + 1 + (b >> 24)) >> 1) + dc[4]] << 24) | (clip[((((a >> 16) & 0xFF) + 1 + ((b >> 16) & 0xFF)) >> 1) + dc[5]] << 16) | (clip[((((a >> 8) & 0xFF) + 1 + ((b >> 8) & 0xFF)) >> 1) + dc[6]] << 8) | clip[(((a & 0xFF) + 1 + (b & 0xFF)) >> 1) + dc[7]];
+                dst[0] = AVG_CL(src0[0], src1[0], dc);
+                dst[1] = AVG_CL(src0[1], src1[1], dc + 4);
                 src0 += 2;
                 src1 += 2;
                 dc += 8;
@@ -25966,6 +25957,8 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
             }
         }
     }
+#undef AVG_PK
+#undef AVG_CL
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
@@ -31593,8 +31586,8 @@ M2C_FIELD(arg2,s32*,36)=0;
 M2C_FIELD(arg2,u8*,0x28)=0;M2C_FIELD(arg2,s32*,0x2c)=0;
 if(!CriTryContainer70EA4((u8*)arg0,arg1,arg2,&rate) && !fn_80271B58((s32)arg0,arg1,arg2)) {
 if(!CriTryAdxFour7169C((u8*)arg0,arg1,arg2,&l0,&l1,&l2,&l3)) {
-arg0=(s32)CriScanMpeg7169C((u8*)arg0,arg1,&header);
-if(arg0) {
+u8 *p=CriScanMpeg7169C((u8*)arg0,arg1,&header);
+if(p) {
 M2C_FIELD(arg2,u8*,0x28)=lbl_803D1850[header.mode];
 M2C_FIELD(arg2,s32*,0x2c)=lbl_803D1860[header.rate];
 M2C_FIELD(arg2,s32*,12)=0;
