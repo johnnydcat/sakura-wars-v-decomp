@@ -2916,7 +2916,7 @@ s32 fn_802A63F0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5) 
     M2C_UNK fn_80299D30(s32, s32);
     M2C_UNK fn_80299D70(s32, s32);
     M2C_UNK fn_80299DB0(s32, s32);
-    s32 fn_802A5150(s32, s32);
+    s32 fn_802A5150();
     s32 fn_802AFFD0(s32, s32, s32, M2C_UNK, s32, s32, s32);
     M2C_UNK fn_802B0150(s32, s32);
     M2C_UNK fn_802B0160(s32, u8);
