@@ -14460,8 +14460,11 @@ void fn_80245DA8(void) {
  memset(&state->report,0,8);
 }
 #pragma push
-#pragma opt_strength_reduction off
-#pragma opt_common_subs off
+#pragma global_optimizer on
+#pragma peephole on
+#pragma opt_propagation on
+#pragma opt_strength_reduction on
+#pragma opt_common_subs on
 s32 fn_80245E70(s32 *arg0) {
 extern const u8 lbl_803CE0E0[440];
 s32 result; s32 old;
@@ -25028,6 +25031,8 @@ s32 fn_8025B0B8(void) {
 }
 
 #pragma push
+#pragma push
+#pragma push
 void fn_8025B0C0(s32 arg0) {
     void fn_8025B1C4(void);
     void fn_8025B6D8(void);
@@ -25048,7 +25053,7 @@ void fn_8025B0C0(s32 arg0) {
     extern u8 lbl_80472390[];
     u8 *base = lbl_80472390;
     s32 *p;
-    s32 **q;
+    s32 off;
 
     fn_8025B1C4();
     fn_8025B6D8();
@@ -25056,7 +25061,8 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025BE20();
     fn_8025BEC4();
     fn_8025C00C();
-    fn_8025C3FC(base);
+    off = 0;
+    fn_8025C3FC(base + off);
     fn_8025C5A4();
     fn_8025CCC8();
     fn_8025CEF4();
@@ -25066,9 +25072,8 @@ void fn_8025B0C0(s32 arg0) {
     fn_8025DC58();
     if (arg0 != 0) {
         p = fn_8025DD2C(arg0 + 0x5B0);
-        q = (s32 **)(base + 0x400);
-        *q = p - 0x20;
-        fn_802864A0(*q, (s32 *)(base + 0x408), 0x20);
+        M2C_FIELD(base, s32 **, 0x400) = p - 0x20;
+        fn_802864A0(p - 0x20, (s32 *)(base + 0x408), 0x20);
         M2C_FIELD(base, s32 **, 0x488) = p - 0x40;
         fn_802864A0(p - 0x40, (s32 *)(base + 0x490), 0x20);
         M2C_FIELD(base, s32 **, 0x510) = p - 0x80;
