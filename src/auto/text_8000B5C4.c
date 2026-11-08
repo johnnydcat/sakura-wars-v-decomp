@@ -29666,13 +29666,14 @@ void fn_8004C2F0(void *arg0) {
 #pragma dont_inline off
 
 void fn_8004C330(void *arg0) {
-    
+    u32 raw;
     u32 flags;
     u32 off;
     u32 count;
     u32 i;
     u32 val;
     void (*fn)(void *, u32, f32);
+    void *obj;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
@@ -29680,13 +29681,14 @@ void fn_8004C330(void *arg0) {
     }
     i = 0;
     off = 0;
-    flags = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
-    count = ((flags << 24) & 0xFF000000) | ((flags << 8) & 0xFF0000) | ((flags >> 8) & 0xFF00) | ((flags >> 24) & 0xFF);
+    raw = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
         val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
         val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
-        fn = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void ***, 4), void (**)(void *, u32, f32), 0x38);
-        fn(M2C_FIELD(arg0, void **, 0x30), ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), M2C_FIELD(arg0, f32 *, 0x34));
+        obj = M2C_FIELD(arg0, void **, 0x30);
+        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 4), void (**)(void *, u32, f32), 0x38);
+        fn(obj, ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), M2C_FIELD(arg0, f32 *, 0x34));
         off += 4;
         i += 1;
     }
@@ -36139,7 +36141,7 @@ void fn_8005CF6C(void *arg0, f32 *arg1, void *arg2, f32 *arg3) {
     f32 mtx[12];
     s32 cond;
     u32 raw;
-    f32 w, z, y, x;
+    f64 w, z, y, x;
 
     raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), u32 *, 0x30);
     if ((((raw >> 24) | ((raw >> 8) & 0xFF00)) | ((raw << 24) | ((raw << 8) & 0xFF0000))) == 0) {
@@ -40287,31 +40289,19 @@ s32 fn_80065930(void *arg0, const Unk80065930 *arg1, u32 arg2) {
 
 #pragma cplusplus on
 extern "C" void *fn_800659C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    void *fn_80065304(void *, s32, s32, s32, s32);
-    s32 fn_8006560C(void *, s32, char *, void *);
+    s32 fn_8006560C(void *, s32, char *, Unk80064A44Value *);
     extern M2C_UNK lbl_803E7260[18];
     extern char lbl_803B7D78[];
-    s32 sp[10];
-    s32 id;
-
-    fn_80065304(arg0, arg1, arg2, arg3, arg5);
-    M2C_FIELD(arg0, s32 *, 0) = 0x57534447;
-    M2C_FIELD(arg0, void **, 0x10) = lbl_803E7260;
-    sp[2] = 0;
-    sp[3] = 1;
-    sp[8] = 0;
-    id = M2C_FIELD(arg0, s32 *, 0x13C);
-    sp[9] = 1;
-    fn_8006560C(arg0, id, lbl_803B7D78 + 8, &sp[2]);
-    sp[0] = 1;
-    sp[1] = 1;
-    sp[6] = 1;
-    id = M2C_FIELD(arg0, s32 *, 0x13C);
-    sp[7] = 1;
-    fn_8006560C(arg0, id, lbl_803B7D78 + 0xC, &sp[0]);
-    sp[5] = 1;
-    sp[4] = arg4 != 0;
-    ((VTask *) arg0)->v14(&sp[4]);
+    Unk80064A44Value a,b,c,ta,tb;
+    fn_80065304(arg0,arg1,arg2,arg3,arg5);
+    M2C_FIELD(arg0,void **,0x10)=lbl_803E7260;
+    M2C_FIELD(arg0,s32 *,0)=0x57534447;
+    a.value=0; a.type=1; ta=a;
+    fn_8006560C(arg0,M2C_FIELD(arg0,s32 *,0x13C),lbl_803B7D78+8,&ta);
+    b.value=1; b.type=1; tb=b;
+    fn_8006560C(arg0,M2C_FIELD(arg0,s32 *,0x13C),lbl_803B7D78+12,&tb);
+    c.value=arg4!=0; c.type=1;
+    ((VTask *)arg0)->v14(&c);
     return arg0;
 }
 
