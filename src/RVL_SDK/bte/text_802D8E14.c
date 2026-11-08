@@ -1,6 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef s8 BteArg944;
+typedef u8 BteArg944;
 
 
 
@@ -14967,8 +14967,8 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  M2C_FIELD(arg0,s32*,8) = 0;
  M2C_FIELD(arg0,void**,0x68) = (u8*)arg0 + 0x6c;
  src = (BteSearchUuid*)arg3;
- for(i = 0; i < (u16)arg2; i++) {
-  ((SdpInitDatabase*)arg0)->uuids[i] = *src++;
+ for(i = 0; i < (u16)arg2; i++, src++) {
+  ((SdpInitDatabase*)arg0)->uuids[i] = *src;
  }
  M2C_FIELD(arg0,u16*,0xc) = arg2;
  src16 = (u16*)arg5;
