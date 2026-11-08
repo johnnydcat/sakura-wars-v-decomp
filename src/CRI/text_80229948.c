@@ -15532,13 +15532,14 @@ void fn_803459B0(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
 void fn_8035DAE0(s32,s32);
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
+#pragma push
+#pragma opt_lifetimes off
 void fn_80248E40(void *arg0, s32 arg1) {
- u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d; s32 f;
+ u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
  M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
- p=arg0; i=0; f=arg1;
- m16=f&16; m1=f&1; m2=f&2; m4=f&4; m8=f&8; m15=f&15;
+ p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
  if(M2C_FIELD(p,s32*,8)) {
@@ -15557,6 +15558,7 @@ void fn_80248E40(void *arg0, s32 arg1) {
  }
  }
 }
+#pragma pop
 #pragma opt_strength_reduction reset
 #pragma use_lmw_stmw reset
 
@@ -29753,8 +29755,8 @@ if((u32)mask==0x80000) goto endcode;
 if((u32)mask==0x10000) goto pack;
 if((u32)mask==0x20000) goto system;
 if((u32)mask==0xffff0000) goto all;
-if((u32)mask==0x40000) goto packet;
-goto general;
+if((u32)mask!=0x40000) goto general;
+goto packet;
 any:result=CriFindPrefix(data,size);return (s32)result;
 endcode:result=CriFindCode(data,size,0xb9);return (s32)result;
 pack:result=CriFindCode(data,size,0xba);return (s32)result;
@@ -35260,8 +35262,7 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 
 
 #pragma push
-#pragma global_optimizer on
-#pragma optimization_level 4
+#pragma opt_lifetimes off
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
 typedef struct { s32 hdr; Blk20 b; } SrcT;
