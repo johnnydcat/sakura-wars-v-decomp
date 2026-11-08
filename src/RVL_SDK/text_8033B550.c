@@ -52,6 +52,14 @@ static inline void ClearMEM2ArenaRange(u32 start, u32 size) {
     DCZeroRange((u8*)start, len);
     DCFlushRange((void*)flush, 0x40000);
 }
+static inline void ClearMEM2ArenaAll(u32 start, u32 size) {
+    u32 flush;
+    void DCZeroRange(u8*,u32);
+    M2C_UNK DCFlushRange(void*,s32);
+    if (size > 0x40000) flush = start + (size - 0x40000); else flush = start;
+    DCZeroRange((u8*)start, size);
+    DCFlushRange((void*)flush, 0x40000);
+}
 void __OSContextInit(void);
 void OSSwitchFPUContext(s32 exception, void *context);
 extern char lbl_804282C8[];
