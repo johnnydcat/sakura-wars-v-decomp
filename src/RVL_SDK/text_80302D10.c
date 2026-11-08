@@ -2433,11 +2433,6 @@ void fn_803063A0(u32 arg0) {
     }
 }
 
-static inline u32 *ErrorInfoSlot_80306570(void) {
-    extern volatile u32 lbl_805704A0;
-    extern u8 __ErrorInfo[];
-    return (u32 *)(__ErrorInfo + (lbl_805704A0 - 1) * 0x14);
-}
 void fn_80306570(u32 arg0){
 M2C_UNK OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -9593,10 +9588,11 @@ filter1=__rlwimi(filter1,21,0,26,31);
 filter1=__rlwimi(filter1,0,6,20,25);
 filter1=__rlwimi(filter1,0,12,14,19);
 }
-pipe->byte=0x61;
-gx=__GXData;
-pipe->word=filter0;
-pipe->byte=0x61;pipe->word=filter1;
+*(volatile u8 *)0xCC008000 = 0x61;
+gx = __GXData;
+*(volatile u32 *)0xCC008000 = filter0;
+*(volatile u8 *)0xCC008000 = 0x61;
+*(volatile u32 *)0xCC008000 = filter1;
 M2C_FIELD(gx,u16*,2)=0;
 }
 
