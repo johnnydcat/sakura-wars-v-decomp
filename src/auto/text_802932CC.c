@@ -61,15 +61,13 @@ static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
 void pad_03_802932CC_text(void) {
 }
 
-f32 fn_802932D0(f32 x) {
-extern f32 lbl_80574F78;
-extern f32 lbl_80574F7C;
-f32 r=__frsqrte(x);
-f32 half=r*lbl_80574F78;
-r=r*r;
-r=lbl_80574F7C-r*x;
-r=r*half;
-return r;
+f32 fn_802932D0(f32 farg0) {
+    extern f32 lbl_80574F78;
+    extern f32 lbl_80574F7C;
+    f32 temp_f0;
+
+    temp_f0 = __frsqrte(farg0);
+    return -((temp_f0 * temp_f0 * farg0) - lbl_80574F7C) * (temp_f0 * lbl_80574F78);
 }
 
 f32 fn_80293300(f32 farg0) {
@@ -307,7 +305,7 @@ void *fn_80293990(void *,s32);
 void fn_80215630(void *,void (*)(void *),void *(*)(void *,s32),s32,s32);
 extern const f32 lbl_80574FB0,lbl_80574FB4;
 Fade80294480 *p,*end;
-register u32 count;
+u32 count;
 u8 *self=(u8*)arg0;
 M2C_FIELD(self,s32*,0)=0;
 M2C_FIELD(self,s32*,4)=0;
@@ -620,6 +618,7 @@ void fn_80294250(void *arg0, s32 arg1, f32 arg2) {
     }
 }
 
+#pragma optimization_level 3
 void fn_80294320(void) {
 void *current; void *node; void *p;
 p=fn_802939F0();
@@ -633,7 +632,10 @@ p=fn_802939F0();
 M2C_FIELD(p,void (**)(void *),0x14)(p);
 }
 }
+#pragma optimization_level reset
 
+#pragma push
+#pragma opt_propagation off
 void fn_80294480(void *arg0,s32 arg1,s32 arg2) {
 extern const f32 lbl_80574FB0;
 void fn_802945E0(void *,s32);
@@ -650,13 +652,15 @@ p->start=v; p->end=lbl_80574FB0; p->max=0; p->cur=0;
 }
 } else {
 s32 max, cur;
+Fade80294480 *q;
 p=(Fade80294480 *)((u8 *)arg0+arg1*16+0x54);
 max=p->max; cur=p->cur;
 if(cur>=max) v=p->end; else v=p->start+(f32)cur*(p->end-p->start)/(f32)max;
-p=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
-p->start=v; p->end=lbl_80574FB0; p->max=(arg2+2)/3; p->cur=0;
+q=&((Fade80294480 *)((u8 *)arg0+0x54))[arg1];
+q->start=v; q->end=lbl_80574FB0; q->max=(arg2+2)/3; q->cur=0;
 }
 }
+#pragma pop
 
 void fn_802945E0(void *arg0, s32 arg1) {
     s32 OSDisableInterrupts();
@@ -745,7 +749,7 @@ void fn_802947B0(void) {
         }
     }
     if (M2C_FIELD(p, s32 *, 0x50) > 0) {
-        M2C_FIELD(p, s32 *, 0x50) = M2C_FIELD((unsigned short)p, s32 *, 0x50) - 1;
+        M2C_FIELD(p, s32 *, 0x50) = M2C_FIELD(p, volatile s32 *, 0x50) - 1;
     }
 }
 
