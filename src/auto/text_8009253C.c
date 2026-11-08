@@ -733,7 +733,6 @@ static inline void fn_80093C3C_clear(u32 *p, u32 *end) {
     }
 }
 
-#pragma optimize_for_size on
 #pragma use_lmw_stmw reset
 void *fn_80093C3C(void *arg0, s32 arg1, s32 arg2) {
     M2C_UNK fn_800177E8(void *, s32);
