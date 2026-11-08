@@ -5174,17 +5174,16 @@ s32 fn_80342420(s32 arg0) {
     return arg0;
 }
 
-#pragma optimization_level 3
+#pragma opt_lifetimes off
 u32 fn_80342450(void *arg0, u32 arg1, s32 arg2) {
 M2C_UNK fn_803519D0(void *);
 M2C_UNK fn_80351AB0(void *);
 M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
 
-register u32 size = arg1;
+u32 size = arg1;
 s32 align = arg2;
 if(size==0) size=1;
-size += 3;
-size &= ~3;
+size = (size + 3) & ~3;
 if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_803519D0((u8 *)arg0+0x20);
 if(align>=0) {
 u32 start=M2C_FIELD(arg0,u32 *,0x3C);
@@ -5209,7 +5208,7 @@ M2C_FIELD(arg0,u32 *,0x40)=align;
 if(M2C_FIELD(arg0,u32 *,0x38)&4) fn_80351AB0((u8 *)arg0+0x20);
 return align;
 }
-#pragma optimization_level reset
+#pragma opt_lifetimes reset
 void fn_80342570(void *arg0, s32 arg1) {
     M2C_UNK fn_803519D0(void *);
     M2C_UNK fn_80351AB0(void *);
@@ -6975,16 +6974,15 @@ void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
 
 #pragma scheduling off
 void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]) {
-    __vec2x32float__ *s = (__vec2x32float__ *)src;
-    __vec2x32float__ *d = (__vec2x32float__ *)dst;
-    d[0] = s[0];
-    d[1] = s[1];
-    d[2] = s[2];
-    d[3] = s[3];
-    d[4] = s[4];
-    d[5] = s[5];
-    d[6] = s[6];
-    d[7] = s[7];
+    __vec2x32float__ v;
+    v = *(__vec2x32float__ *)&src[0][0]; *(__vec2x32float__ *)&dst[0][0] = v;
+    v = *(__vec2x32float__ *)&src[0][2]; *(__vec2x32float__ *)&dst[0][2] = v;
+    v = *(__vec2x32float__ *)&src[1][0]; *(__vec2x32float__ *)&dst[1][0] = v;
+    v = *(__vec2x32float__ *)&src[1][2]; *(__vec2x32float__ *)&dst[1][2] = v;
+    v = *(__vec2x32float__ *)&src[2][0]; *(__vec2x32float__ *)&dst[2][0] = v;
+    v = *(__vec2x32float__ *)&src[2][2]; *(__vec2x32float__ *)&dst[2][2] = v;
+    v = *(__vec2x32float__ *)&src[3][0]; *(__vec2x32float__ *)&dst[3][0] = v;
+    v = *(__vec2x32float__ *)&src[3][2]; *(__vec2x32float__ *)&dst[3][2] = v;
 }
 #pragma scheduling reset
 
@@ -9860,7 +9858,8 @@ void fn_8034CB60(void) {
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_strength_reduction off
+#pragma push
+#pragma scheduling 750
 void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  M2C_UNK vprintf();
  M2C_UNK OSDisableInterrupts(void);
@@ -9882,7 +9881,7 @@ void OSPanic(const char *file, s32 line, const char *fmt, ...) {
  }
  PPCHalt();
 }
-#pragma opt_strength_reduction reset
+#pragma pop
 void (*OSSetErrorHandler(u16 error, void (*handler)(u16,void*,...)))(u16,void*,...) {
 s32 OSDisableInterrupts(void);
 M2C_UNK OSRestoreInterrupts(s32);
@@ -13412,7 +13411,7 @@ u8 *fn_80354DE0(u8 *arg0, u32 *arg1) {
 u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
     u16 c;
     u16 c2;
-    u32 out;
+    u32 out = 0;
 
     c = *arg0;
     if (c != 0) {
@@ -14323,7 +14322,8 @@ unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
-ret=fn_80346BC0(lbl_80435558,63,0);
+const s32 zero=0;
+ret=fn_80346BC0(lbl_80435558,63,zero);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
 if(ret==0) {
@@ -15958,7 +15958,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     }
     if (now < delay) {
         OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay - now, fn_80359D50);
-    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback) != 0) {
+    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)) {
         OSRestoreInterrupts(enabled);
         return 1;
     }
