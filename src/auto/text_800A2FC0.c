@@ -86,8 +86,7 @@ struct VObj10_800B14F4 {
 static inline void VCall14_800B14F4(void *p) { ((VObj10_800B14F4 *)p)->v14(); }
 #pragma pop
 #pragma cplusplus reset
-typedef struct StateC8A48 { u64 lo; s32 hi; } StateC8A48;
-static inline void CopyStateC8A48(void *dst,const void *src) { const StateC8A48 *s=(const StateC8A48 *)src; M2C_FIELD(dst,u64*,0x34)=s->lo;M2C_FIELD(dst,s32*,0x3C)=s->hi;M2C_FIELD(dst,s32*,0x4C)=0; }
+static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(src,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(src,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
 M2C_UNK fn_8001788C(s32,void*,...);
 void fn_800C91EC(void*);void fn_800C9264(void*,s32*,s32*);void fn_800C9520(void*);void fn_800C95B0(void*);void fn_800C93A0(void*);void fn_800C9640(void*);void fn_800C9A94(void*);void fn_800C9B68(void*);void fn_800C9C98(void*);
 s32 fn_800D8434(void*,s32);
