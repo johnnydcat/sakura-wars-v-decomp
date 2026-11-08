@@ -47188,6 +47188,7 @@ s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
     return 0;
 }
 #pragma use_lmw_stmw reset
+#pragma cplusplus reset
 void fn_80149350(void *self) {
     s32 fn_8019F284(s32, s32);
     void *fn_801A60F4(void *);
