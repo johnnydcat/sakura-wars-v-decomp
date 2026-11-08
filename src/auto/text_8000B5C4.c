@@ -3139,7 +3139,6 @@ s32 fn_8000F2F4(s32 arg0) {
 extern "C" void fn_8000F39C(s32 arg0) {
 extern s32 lbl_8043B210[24];
 extern const f32 lbl_80570CA0, lbl_80570CA4, lbl_80570CA8;
-s32 *g;
 u32 unk5C;
 u32 unk58;
 u32 unk54;
@@ -3149,7 +3148,6 @@ u32 unk38;
 u32 unk34;
 u32 unk30;
 u32 unk2C;
-u32 unk28;
 u32 unk24;
 u32 unk20;
 u32 unk1C;
@@ -3162,8 +3160,8 @@ u16 unk6;
 Unk8000F39C *dest;
 u16 unk4;
 u32 unk0;
-g=lbl_8043B210;
-dest=(Unk8000F39C*)g;
+u32 unk28;
+dest=(Unk8000F39C*)lbl_8043B210;
 unk0=M2C_FIELD(arg0,u32*,0);
 unk4=M2C_FIELD(arg0,u16*,4);
 unk6=M2C_FIELD(arg0,u16*,6);
@@ -3185,7 +3183,7 @@ unk50=M2C_FIELD(arg0,u32*,80);
 unk54=M2C_FIELD(arg0,u32*,84);
 unk58=M2C_FIELD(arg0,u32*,88);
 unk5C=M2C_FIELD(arg0,u32*,92);
-M2C_FIELD(g,u32*,0)=unk0;
+M2C_FIELD(lbl_8043B210,u32*,0)=unk0;
 dest->unk4=unk4;
 dest->unk6=unk6;
 dest->unk8=unk8;
@@ -6945,7 +6943,7 @@ extern "C" f32 fn_80015350(void *arg0, s32 arg1) {
  } else {
   u32 low = M2C_FIELD(entry,u32 *,0xC);
  u32 high = M2C_FIELD(entry,u32 *,8);
- if ((high | (low ^ -1)) != 0) value = fn_8037F7C4(arg0);
+ if (((low ^ -1) | high) != 0) value = fn_8037F7C4(arg0);
   if (entry->unk0 && entry->unk10 != 0xFFFFFFFFULL) value -= fn_8037F7C4(arg0);
  }
  return value;
