@@ -27256,6 +27256,38 @@ void fn_80046970(void *arg0, s32 arg1) {
     }
 }
 
+void fn_80046998(void *arg0) {
+    s32 fn_8038155C();
+    f32 fn_80046B24(void *, s32, f32, f32);
+    void *obj;
+    void *other;
+    u32 raw;
+    s32 type;
+    s32 off;
+    s32 base, converted;
+
+    off = 0;
+    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0x18);
+    type = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    switch (type) {
+    case 0:
+        obj = M2C_FIELD(arg0, void **, 0x28);
+        base = M2C_FIELD(obj, u16 *, 0x56);
+        fn_80022D94(arg0);
+        converted = fn_8038155C();
+        off = converted + base;
+        break;
+    case 1:
+        other = M2C_FIELD(arg0, void **, 0x24);
+        obj = M2C_FIELD(arg0, void **, 0x28);
+        base = M2C_FIELD(obj, u16 *, 0x56);
+        converted = fn_8038155C(obj, other, M2C_FIELD(other, f32 *, 0x30));
+        off = converted + base;
+        break;
+    }
+    SetVec4_80031B38((u8 *)arg0 + 0x40, fn_80046B24(arg0, off, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x0)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0xC))), fn_80046B24(arg0, off + 1, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x4)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x10))), fn_80046B24(arg0, off + 2, SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x8)), SwapF32p_8004747C(&M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), f32 *, 0x14))), 1.0f);
+}
+
 f32 fn_80046B24(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
     f32 fn_800233F0(s32);
     f32 fn_8039E128(f32);
