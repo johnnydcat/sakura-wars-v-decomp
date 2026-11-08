@@ -1365,7 +1365,7 @@ void fn_802DA750(void) {
   fn_802DA5B0(M2C_FIELD(lbl_804D8AF8,s32*,4)+2);
   return;
  }
- M2C_FIELD((unsigned short)lbl_804D8AF8,s32*,8)=0;
+ M2C_FIELD(lbl_804D8AF8,s32*,8)=0;
  p=fn_802D5A20(0x110);
  if(p) {
   *p=0x207;
@@ -3527,9 +3527,10 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  M2C_UNK fn_802D8E00(void*);
  extern u8 lbl_8041B8F4[];
  u8 data[28];
- void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618);
+ void (**slot)(void*)=(void (**)(void*))(lbl_804D8ED8+0x618);
+ void (*callback)(void*)=*slot;
  fn_802D8E00(lbl_804D8ED8+0x600);
- M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618)=NULL;
+ *slot=NULL;
  if(callback) {
  data[26]=arg0; M2C_FIELD(data,u16*,24)=arg1;
  if(arg2) {
@@ -5075,6 +5076,7 @@ s32 fn_802E3AFC(void *arg0) {
     }
     return 0;
 }
+#pragma scheduling 604
 #pragma pop
 
 #pragma push
@@ -7237,16 +7239,17 @@ void fn_802E9874(u8 *arg0) {
  u8 status;
  s32 handle;
  u8 kind, encryption;
- status=arg0[0];
- handle=(arg0[1]+(arg0[2]<<8))&0xFFF;
- addr[5]=arg0[3];
- addr[4]=arg0[4];
- addr[3]=arg0[5];
- addr[2]=arg0[6];
- addr[1]=arg0[7];
- addr[0]=arg0[8];
- kind=arg0[9];
- encryption=arg0[10];
+ u8 *p=arg0;
+ status=p[0];
+ handle=(p[1]+(p[2]<<8))&0xFFF;
+ addr[5]=p[3];
+ addr[4]=p[4];
+ addr[3]=p[5];
+ addr[2]=p[6];
+ addr[1]=p[7];
+ addr[0]=p[8];
+ kind=p[9];
+ encryption=p[10];
  if(kind==1) {
  fn_802E7DAC(addr,handle,status,encryption);
  fn_802F32E0(status,handle,addr);
@@ -7297,22 +7300,32 @@ void fn_802E99DC(u8 *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-void fn_802E9ADC(u8 *arg0) {
- void *memcpy(void *,const void *,u32);
- void fn_802E58C0(u8,void *,s32,void *);
- u8 info[14];
- u8 address[6];
- u8 status;
- u16 handle;
- status=arg0[0];
- handle=arg0[1]+(arg0[2]<<8);
- address[5]=arg0[3];address[4]=arg0[4];address[3]=arg0[5];address[2]=arg0[6];address[1]=arg0[7];address[0]=arg0[8];
- info[10]=arg0[9];info[11]=arg0[10];info[12]=arg0[11];
- *(u16 *)(info+0)=arg0[12]+(arg0[13]<<8);
- *(u16 *)(info+2)=arg0[14]+(arg0[15]<<8);
- info[13]=arg0[16];
- memcpy(info+4,address,6);
- fn_802E58C0(status,address,handle,info);
+void fn_802E9ADC(u8 *arg0)
+{
+  void *memcpy(void *, const void *, u32);
+  void fn_802E58C0(u8, void *, s32, void *);
+  u8 status;
+  int new_var;
+  u8 info[14];
+  u8 address[6];
+  u16 handle;
+  new_var = arg0[1] + (arg0[2] << 8);
+  status = arg0[0];
+  handle = new_var;
+  address[5] = arg0[3];
+  address[4] = arg0[4];
+  address[3] = arg0[5];
+  address[2] = arg0[6];
+  address[1] = arg0[7];
+  address[0] = arg0[8];
+  info[10] = arg0[9];
+  info[11] = arg0[10];
+  info[12] = arg0[11];
+  *((u16 *) (info + 0)) = arg0[12] + (arg0[13] << 8);
+  *((u16 *) (info + 2)) = arg0[14] + (arg0[15] << 8);
+  info[13] = arg0[16];
+  memcpy(info + 4, address, 6);
+  fn_802E58C0(status, address, handle, info);
 }
 #pragma pop
 void fn_802E9BBC(u16 arg0, void *arg1, u16 arg2) {
@@ -7517,28 +7530,29 @@ void fn_802EA2AC(u8 *arg0) {
  u8 key[16];
  u8 addr[6];
  const u8 *type = arg0 + 22;
- addr[5]=*arg0++;
- addr[4]=*arg0++;
- addr[3]=*arg0++;
- addr[2]=*arg0++;
- addr[1]=*arg0++;
- addr[0]=*arg0++;
- key[15]=*arg0++;
- key[14]=*arg0++;
- key[13]=*arg0++;
- key[12]=*arg0++;
- key[11]=*arg0++;
- key[10]=*arg0++;
- key[9]=*arg0++;
- key[8]=*arg0++;
- key[7]=*arg0++;
- key[6]=*arg0++;
- key[5]=*arg0++;
- key[4]=*arg0++;
- key[3]=*arg0++;
- key[2]=*arg0++;
- key[1]=*arg0++;
- key[0]=*arg0++;
+ u8 *p = arg0;
+ addr[5]=p[0];
+ addr[4]=p[1];
+ addr[3]=p[2];
+ addr[2]=p[3];
+ addr[1]=p[4];
+ addr[0]=p[5];
+ key[15]=p[6];
+ key[14]=p[7];
+ key[13]=p[8];
+ key[12]=p[9];
+ key[11]=p[10];
+ key[10]=p[11];
+ key[9]=p[12];
+ key[8]=p[13];
+ key[7]=p[14];
+ key[6]=p[15];
+ key[5]=p[16];
+ key[4]=p[17];
+ key[3]=p[18];
+ key[2]=p[19];
+ key[1]=p[20];
+ key[0]=p[21];
  fn_802E8424(addr,key,*type);
 }
 #pragma pop
@@ -8130,7 +8144,8 @@ s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  BteCommandHeader *p=fn_802D5BC0(2);
  if(!p)return 0;
- p->len=13; p->offset=0;
+ p->offset=0;
+ p->len=13;
  p->data[0]=0x19;p->data[1]=4;p->data[2]=10;
  p->data[3]=arg0[5];p->data[4]=arg0[4];p->data[5]=arg0[3];p->data[6]=arg0[2];p->data[7]=arg0[1];p->data[8]=arg0[0];
  p->data[9]=arg1;p->data[10]=arg2;p->data[11]=arg3;p->data[12]=arg3>>8;
@@ -8277,7 +8292,8 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  BteCommandHeader *p=arg0;
  if(!p) { p=fn_802D5BC0(2); if(!p)return 0; }
  p->len=13;
- p->data[0]=3;p->data[1]=8;p->data[2]=10;
+ p->data[0]=3;p->data[1]=8;
+ p->data[2]=10;
  p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;
  p->data[7]=c;p->data[8]=c>>8;p->data[9]=d;p->data[10]=d>>8;
  p->data[11]=e;p->data[12]=e>>8;
@@ -11238,26 +11254,28 @@ void fn_802F418C(void) {
 
 #pragma push
 #pragma optimization_level 3
-void fn_802F41F8(void *arg0) {
+void fn_802F41F8(u8 *arg0) {
  M2C_UNK fn_802D5CB0(s32);
  void fn_802D6220(void *,void *);
  void *fn_802F55A4(u32);
  void fn_802F3974(void*,s32,void*);
  extern u8 lbl_8041E7F0[];
- u8 *p=(u8*)arg0+M2C_FIELD(arg0,u16*,4);
+ u8 *p=arg0+*(u16*)(arg0+4);
  u32 handle=(p[8]+(p[9]<<8))&0xFFF;
  u8 *link=fn_802F55A4(handle);
- if(link==NULL) {
+ if(!link) {
  if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041E7F0,handle);
  fn_802D5CB0((s32)arg0);
- } else if(M2C_FIELD(link,s32*,4)==4) {
- M2C_FIELD(arg0,u16*,6)=0;
+ return;
+ }
+ if(*(s32*)(link+4)==4) {
+ ((u16*)arg0)[3]=0;
  fn_802D6220(link+0x44,arg0);
  link[0x40]=0;
  fn_802F3974(link,0,0);
- } else {
- fn_802D5CB0((s32)arg0);
+ return;
  }
+ fn_802D5CB0((s32)arg0);
 }
 #pragma pop
 void fn_802F42D4(void *arg0) {
@@ -11689,7 +11707,7 @@ void fn_802F5804(void *arg0){
 }
 
 #pragma global_optimizer off
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_802F58C8(void *arg0,s32 arg1,u32 arg2){
  void *fn_802F5644(u16,s32,s32,s32);void fn_802F3974(void*,s32,void*);
  u8 *p=fn_802F5644(M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28),8,3,M2C_FIELD(arg0,u8*,0x36));
@@ -14369,6 +14387,8 @@ if(!arg1)fn_802FD638(arg0,(s32)p);
 else fn_802F19A4(M2C_FIELD(arg0,u16 *,0x68),p);
 }
 #pragma pop
+#pragma push
+#pragma scheduling 604
 M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  void *fn_802D5BC0(s32); void fn_802FBB48(void *,s32,void *);
  extern u8 lbl_804DC788[];
@@ -14380,11 +14400,12 @@ M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  *out++=(arg2?2:0)|0x81;
  *out++=0x11;*out++=arg1;*out++=arg4;
  if(arg2) *out++=0;else *out++=lbl_804DC788[11];
- *out++=0;*out++=arg3;*out++=arg3>>8;*out++=0;*out=arg5;
+ *out++=0;*out++=arg3;*out++=(u16)arg3>>8;*out++=0;*out=arg5;
  M2C_FIELD(p,u16 *,2)=10;
  fn_802FBB48(arg0,0,p);
  }
 }
+#pragma pop
 
 #pragma push
 #pragma scheduling on
