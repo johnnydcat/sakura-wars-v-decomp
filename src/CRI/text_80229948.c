@@ -3279,9 +3279,11 @@ void fn_80230878(void);void fn_80249860(void);void fn_8022E7CC(void);void fn_802
 void fn_802451B4(M2C_UNK,s32);void fn_80245DA8(void);void fn_8022D2CC(void);void fn_80237FB0(void);
 void fn_80241900(void);M2C_UNK fn_80242720(void);void fn_80243A74(void);void fn_802371E0(void);void fn_802371B0(void);
 void fn_80244ED8(s32);M2C_UNK fn_802305E0(s32);
-Unk8022CEE0 *state=(Unk8022CEE0 *)(u8 *)&lbl_80450E10;u8 *p;s32 i;
+Unk8022CEE0 *state;u8 *p;s32 i;
+state=(Unk8022CEE0 *)(u8 *)&lbl_80450E10;
 if(state->count<=0){fn_80244ED8((s32)(lbl_803CAFF8+0x33));return;}
-if(--state->count==0){
+state->count--;
+if(state->count==0){
 fn_80230878();fn_80249860();fn_802299FC();fn_8022E7CC();fn_8023FD20();fn_802371DC();
 fn_802451B4(2,1);fn_802451B4(4,state->unk10);fn_802451B4(5,state->unk8);
 fn_80245DA8();fn_8022D2CC();fn_80237FB0();fn_80241900();fn_80242720();fn_80243A74();fn_802371E0();fn_802371B0();
@@ -15889,6 +15891,7 @@ s32 fn_802495F0(void) {
 struct ThreadState80249608 { s32 w[5]; s32 state; };
 static inline s32 *ThreadStatePtr80249608(volatile s32 *p) { return (s32 *) ((volatile s32 *) p + 4); }
 static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
+static inline volatile struct ThreadState80249608 *CriSettingsPtr80249608(volatile s32 *p) { return (volatile struct ThreadState80249608 *) (p + 4); }
 #pragma global_optimizer off
 void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
@@ -46627,13 +46630,11 @@ u8 *src;
 s32 size;
 s32 first;
 s32 end;
-u8 *base;
-base=arg0;
-lbl_80570114=base;
+lbl_80570114=arg0;
 first=lbl_80415738[0];
 end=offset[1];
 size=end-first;
-memcpy(dst,base+first,size);
+memcpy(dst,&arg0[first],size);
 begin=offset[1];
 src=lbl_80570114+begin;
 memcpy(dst+1,src,offset[2]-begin);
