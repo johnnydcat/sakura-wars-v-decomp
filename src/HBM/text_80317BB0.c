@@ -2377,7 +2377,7 @@ M2C_FIELD(list,void**,4)=obj;
 }
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer reset
 void fn_8031B150(s32 arg0,s32 buffer,s32 size) {
 #pragma dont_inline on
 s32 fn_802D3580(void); void fn_802D3590(s32); void fn_8035A4C0(void);
@@ -3414,13 +3414,11 @@ void fn_8031D050(void *arg0) {
     s32 k2, r2;
     const s32 *tbl2;
     f32 t;
-    u8 volume;
-    volume = fn_802C5290();
-    t = pool[194] * volume;
+    t = pool[194] * (f32)fn_802C5290();
     M2C_FIELD(arg0, s32 *, 0x84) = (s32)(pool[193] + t);
     fn_802C52D0(0x7F, t);
     for (cursor = arg0, i = 0; i < 4; i++, cursor += 4) {
-        fn_80319D70(M2C_FIELD(cursor, void **, 0x2AC), M2C_FIELD(arg0, s32 *, 0x84) / pool[195]);
+        fn_80319D70(M2C_FIELD(cursor, void **, 0x2AC), (f32)M2C_FIELD(arg0, s32 *, 0x84) / pool[195]);
         fn_80319D50(M2C_FIELD(cursor, void **, 0x2AC));
     }
     for (j = 0; j < 10; j++) {
@@ -4986,8 +4984,8 @@ f32 fn_80324140(void *arg0_, u32 n, f32 f) {
         q = a * inv;
         twoA = two * a;
         b = t * q;
-        threeQ = three * q;
         c = b * inv;
+        threeQ = three * q;
         h10 = b - twoA;
         h11 = b - a;
         twoC = two * c;
@@ -5165,6 +5163,7 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u8 *animation;
     u16 visible;
     u8 color;
+    u8 *cp=&color;
     resource=M2C_FIELD(arg0,u8**,0xC);
 
     animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
@@ -5196,8 +5195,8 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                     track=group+*tracks;
                     f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                     value+=bias;
-                    color=(u8)value;
-                    SetHBMPaneColor(arg2,track[1],color);
+                    *cp=(u8)value;
+                    SetHBMPaneColor(arg2,track[1],*cp);
                 }
             }
             break; }
