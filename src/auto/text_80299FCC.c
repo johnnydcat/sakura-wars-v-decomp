@@ -150,9 +150,9 @@ static inline void ClearGroupList(GroupList *arg0) {
  M2C_UNK fn_80342570(s32,s32);
  GroupLink *link;
  CallbackGroup *group;
- CallbackNode *node;
- if(arg0->handle!=0) {
- link=&arg0->head;
+   CallbackNode *node;
+  link=&arg0->head;
+  if(arg0->handle!=0) {
  while(arg0->count!=0) {
    group=link->next;
   if(group!=0) {
