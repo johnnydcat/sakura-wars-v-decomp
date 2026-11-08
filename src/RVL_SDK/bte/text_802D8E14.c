@@ -262,6 +262,11 @@ static inline u8 *BtmFindConnection802DFC58(void *address) {
  }
  return 0;
 }
+static inline u16 BtmGetConnectionValue(void *address) {
+ u8 *p=BtmFindConnection802DFC58(address);
+ if(p)return *(u16*)p;
+ return 0xFFFF;
+}
 extern u8 lbl_804D8AF8[124];
 extern s8 lbl_80570448;
 extern char lbl_8041AA38[29];
@@ -5852,7 +5857,7 @@ s32 fn_802E5A60(u32 arg0) {
 
     if (arg0 >= 3U || (state = *(u16*)(base + 0x185C)) == 0) return 7;
     if (*(u16*)(base + 0x185E) == 0xFFFF || state == 6) {
-        *(u16*)(base + 0x185E) = 0x10000 - 1;
+        *(u16*)(base + 0x185E) = 0xFFFF;
         *(u16*)(base + 0x185C) = 0;
         *(u32*)(base + 0x1864) = 0;
         return 0;
@@ -6540,19 +6545,19 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
 
 #pragma push
 #pragma dont_inline on
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_802E822C(s32 arg0,s8 arg1) {
  void *fn_802E0E18();
  u8 fn_802EB944(s32,s8);
  extern u8 lbl_804D8ED8[];
- u8 old;
+ s8 reason=arg1; u8 old;
  u8 *p=fn_802E0E18(arg0);
  if(!p)return 5;
  if(p[0x81]&0x40) {lbl_804D8ED8[0x197E]=arg1;return 0;}
  old=p[0x7F];
  if(old==5)return 1;
  p[0x7F]=5;
- if(fn_802EB944(arg0,arg1))return 1;
+ if(fn_802EB944(arg0,reason))return 1;
  p[0x7F]=old;
  return 3;
 }
@@ -7897,6 +7902,8 @@ s32 fn_802EB744(void) {
 
 #pragma push
 #pragma opt_common_subs off
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 c0,c1,c2,bhi; s32 hi; u8 *p=fn_802D5BC0(2); if(!p)return 0;
@@ -7906,6 +7913,7 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  p[15]=c2;p[16]=c1;p[17]=c0;p[18]=d;p[19]=e;
  fn_802E96E8(p);return 1;
 }
+#pragma pop
 #pragma push
 #pragma optimization_level 3
 u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
@@ -8159,11 +8167,11 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 *q;
  if(p==NULL){p=fn_802D5BC0(2);if(p==NULL)return 0;}
- p->len=9;
  q=p->data;
+ p->len=9;
  p->offset=0;
- *q++=1;*q++=8;*q++=6;
- *q++=a;*q++=a>>8;*q++=b;*q++=b>>8;*q++=c;*q++=c>>8;
+ q[0]=1;q[1]=8;q[2]=6;
+ q[3]=a;q[4]=a>>8;q[5]=b;q[6]=b>>8;q[7]=c;q[8]=c>>8;
  fn_802E96E8(p);return 1;
 }
 s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
@@ -8543,19 +8551,19 @@ s32 fn_802ED41C(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
     if (p == NULL) {
         return 0;
     }
+    d = p + 8;
     *(u16 *)(p + 2) = 0xA;
     *(u16 *)(p + 4) = 0;
-    d = p + 8;
-    *d++ = 0x33;
-    *d++ = 0xC;
-    *d++ = 7;
-    *d++ = arg0;
-    *d++ = arg0 >> 8;
-    *d++ = arg1;
-    *d++ = arg2;
-    *d++ = arg2 >> 8;
-    *d++ = arg3;
-    *d++ = arg3 >> 8;
+    d[0] = 0x33;
+    d[1] = 0xC;
+    d[2] = 7;
+    d[3] = arg0;
+    d[4] = arg0 >> 8;
+    d[5] = arg1;
+    d[6] = arg2;
+    d[7] = arg2 >> 8;
+    d[8] = arg3;
+    d[9] = arg3 >> 8;
     fn_802E96E8(p);
     return 1;
 }
