@@ -2084,7 +2084,7 @@ void fn_8015BDD8(void *arg0) {
 #pragma opt_propagation off
 void fn_8015BE24(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x214) == 0) {
-        if (isFlagged84()) {
+        if (isFlagged84Mask(1)) {
             M2C_FIELD(arg0, s32 *, 0x21C) = 5;
             return;
         }
