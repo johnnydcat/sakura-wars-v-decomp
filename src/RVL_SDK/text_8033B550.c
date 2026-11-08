@@ -27,14 +27,13 @@ static inline s32 EffectivePriorityB(void *thread) {
     return priority;
 }
 static inline s32 EffectivePriorityC(void *thread) {
-    void *mutex;
-    s32 priority;
-    void *owner;
+    s32 priority, op;
+    void *mutex, *owner;
     priority = M2C_FIELD(thread, s32 *, 0x2D4);
     for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
         owner = M2C_FIELD(mutex, void **, 0);
-        if (owner && M2C_FIELD(owner, s32 *, 0x2D0) < priority) {
-            priority = M2C_FIELD(owner, s32 *, 0x2D0);
+        if (owner && (op = M2C_FIELD(owner, s32 *, 0x2D0)) < priority) {
+            priority = op;
         }
     }
     return priority;
