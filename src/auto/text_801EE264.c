@@ -31,9 +31,13 @@ static inline f32 UnsignedFloat3848(u32 value) {
 #pragma pop
 static inline s32 F0420TableEntry(const s32 *table, s32 index) { return table[index]; }
 typedef struct F0420Tables { s32 a[7], b[7], c[7], tail; } F0420Tables;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline void SetAnimVector7708(f32 *v, f32 x, f32 y, f32 z, f32 w) {
     v[0] = x; v[1] = y; v[2] = z; v[3] = w;
 }
+#pragma pop
 typedef struct AnimData7708 { f32 f[12]; } AnimData7708;
 typedef struct AnimEntry7708 { f32 scale; f32 a[4]; f32 b[4]; f32 pos[3]; } AnimEntry7708;
 typedef struct AnimVec4_7708 { f32 x, y, z, w; } AnimVec4_7708;
@@ -4867,6 +4871,10 @@ if(distance<best) { best=distance; M2C_FIELD(arg0,s32*,0x68)=index; }
 #pragma dont_inline off
 #pragma scheduling 750
 #pragma opt_propagation off
+#pragma global_optimizer off
+#pragma dont_inline off
+#pragma scheduling 750
+#pragma opt_propagation off
 void fn_801F7FE8(void *arg0){
  s32 fn_801E7ABC(s32);
  M2C_UNK fn_803A1240(f32*,f32*,s32);
@@ -4894,7 +4902,7 @@ void fn_801F7FE8(void *arg0){
  selected:
  offset=M2C_FIELD(arg0,s32*,0x60)*0x28;
  entry=(const f32*)((u8*)p+offset);
- y=lbl_80574578;w=lbl_8057457C;x=entry[0];z=entry[1];
+ x=entry[0];z=entry[1];y=lbl_80574578;w=lbl_8057457C;
  c[2]=z;c[0]=x;c[1]=y;c[3]=w;
  fn_803A1240(a,c,(s32)arg0+0x3C);
  for(i=0;i<n;p+=10,i++){
@@ -4914,6 +4922,10 @@ void fn_801F7FE8(void *arg0){
  M2C_FIELD(arg0,s32*,0x6C)=M2C_FIELD(arg0,s32*,0x68);
  M2C_FIELD(arg0,s32*,0x70)=M2C_FIELD(arg0,s32*,0x68);
 }
+#pragma peephole reset
+#pragma scheduling reset
+#pragma dont_inline reset
+#pragma global_optimizer reset
 #pragma peephole reset
 #pragma scheduling reset
 #pragma dont_inline reset
