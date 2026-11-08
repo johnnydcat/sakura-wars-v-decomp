@@ -5318,18 +5318,17 @@ extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 char *messages=lbl_804210D0;
-s32 result, next, offset, index;
 DVDAsyncRequest *block;
-u32 requests;
 DVDAsyncRequest *entry;
+u8 *base;
+s32 offset,index,result,next;
 s32 active;
-entry=&lbl_804E6160[lbl_80570560];
-requests=(u32)lbl_804E6160;
-index=lbl_80570560;
+base=(u8*)lbl_804E6160;
 active=1;
+index=lbl_80570560;
 lbl_80570558=active;
 offset=index<<5;
-
+entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5339,7 +5338,7 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(s32 *)((u32)requests+offset)=(s32)arg2;
+*(s32*)((u8*)lbl_804E6160+offset)=(s32)arg2;
 entry->active=active;
 entry->busy=active;
 lbl_80570560=index+1;
@@ -8010,6 +8009,7 @@ s32 fn_803119E0(void) {
 #pragma global_optimizer on
 void GXSetCPUFifo(void *arg0) {
     typedef struct { u32 w[8]; u8 wrap, bind_cpu, bind_gp, pad; } FifoCopy;
+    typedef struct { u32 a,b,c,d,e,f,g,h; } FifoBody;
     extern u8 lbl_804E6A84[];
     extern u8 lbl_805705E8,lbl_80570600;
     extern void *__piReg;
@@ -8039,9 +8039,7 @@ void GXSetCPUFifo(void *arg0) {
         gx=__GXData;
         M2C_FIELD(__piReg,volatile u32*,0xC)=((FifoCopy*)lbl_804E6A84)->w[0]&0x3FFFFFFF;
         M2C_FIELD(__piReg,volatile u32*,0x10)=((FifoCopy*)lbl_804E6A84)->w[1]&0x3FFFFFFF;
-        reg=0;
-        reg=__rlwimi(reg,((FifoCopy*)lbl_804E6A84)->w[6],0,3,26);
-        M2C_FIELD(__piReg,volatile u32*,0x14)=reg;
+        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,((FifoCopy*)lbl_804E6A84)->w[6],0,3,26);
         reg=M2C_FIELD(gx,u32*,0x10)|3;
         M2C_FIELD(gx,u32*,0x10)=reg;
         M2C_FIELD(__cpReg,volatile u16*,4)=reg;
@@ -8066,9 +8064,7 @@ void GXSetCPUFifo(void *arg0) {
         M2C_FIELD(__cpReg,volatile u16*,2)=reg;
         M2C_FIELD(__piReg,volatile u32*,0xC)=((FifoCopy*)lbl_804E6A84)->w[0]&0x3FFFFFFF;
         M2C_FIELD(__piReg,volatile u32*,0x10)=((FifoCopy*)lbl_804E6A84)->w[1]&0x3FFFFFFF;
-        reg=0;
-        reg=__rlwimi(reg,((FifoCopy*)lbl_804E6A84)->w[6],0,3,26);
-        M2C_FIELD(__piReg,volatile u32*,0x14)=reg;
+        M2C_FIELD(__piReg,volatile u32*,0x14)=__rlwimi(0,((FifoCopy*)lbl_804E6A84)->w[6],0,3,26);
     }
     fn_802D5380();
     OSRestoreInterrupts(enabled);
