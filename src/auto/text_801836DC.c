@@ -5511,7 +5511,6 @@ void fn_8018D7CC(void *arg0) {
     extern void *lbl_8056FF88;
     extern const f32 lbl_805733AC,lbl_805733B0;
     register void *a;
-    void *self;
     void *b;
     register void *selected;
     u8 *data;
@@ -5520,11 +5519,10 @@ void fn_8018D7CC(void *arg0) {
     unsigned mode;
     void *old;
     selected=0;
-    self=arg0;
-    obj=M2C_FIELD(self,void**,0x4C);
+    obj=M2C_FIELD(arg0,void**,0x4C);
     data=M2C_FIELD(obj,u8**,0x238);
     if (!(M2C_FIELD(obj,u32*,0xAC)&4)) {
-        mode=M2C_FIELD(self,u32*,0x60);
+        mode=M2C_FIELD(arg0,u32*,0x60);
         if (mode==0) goto zero;
         if (mode==2) goto two;
         if (mode==4) goto four;
@@ -5545,10 +5543,10 @@ void fn_8018D7CC(void *arg0) {
         }
         chosen:
         if (selected) {
-            old=M2C_FIELD(self,void**,0x80);
+            old=M2C_FIELD(arg0,void**,0x80);
             if (old) fn_801A2FA0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,M2C_FIELD(old,s32*,0));
             fn_801A2CF0(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0,M2C_FIELD(selected,s32*,0),0,M2C_FIELD(selected,f32*,4));
-            M2C_FIELD(self,void**,0x80)=selected;
+            M2C_FIELD(arg0,void**,0x80)=selected;
         }
     }
 }
@@ -16759,6 +16757,7 @@ void fn_801A5624(void *arg0) {
  struct V4 copy;
  struct Quat v;
  f32 dt;
+ u32 idx;
  void *p;
  void *q;
  if (ActorCheck25(arg0)) {
@@ -16766,7 +16765,7 @@ void fn_801A5624(void *arg0) {
  if(M2C_FIELD(M2C_FIELD(arg0,void**,0x8C),void**,4)==arg0 && *fn_801C116C(arg0)==2) {
  dt=(M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5C),u32*,0x18)&0x0ED00000)==0x0ED00000?lbl_80573584:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
  p=M2C_FIELD(lbl_8056FFBC,void**,0x50);
- if(p) { q=(u8*)M2C_FIELD(p,void**,0x40)+(M2C_FIELD(lbl_8056FF68,u32*,(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)*4)&15)*0x28; }
+ if(p) { idx=M2C_FIELD(lbl_8056FF68,u32*,(M2C_FIELD(lbl_8056FF68,s32*,8)+0xB0)*4)&15; q=(u8*)M2C_FIELD(p,void**,0x40)+idx*0x28; }
  else q=0;
  fn_803A12B0(&v,(struct Quat*)((u8*)q+0x10),dt);
  copy=*(struct V4*)&v;
@@ -23848,7 +23847,7 @@ M2C_FIELD(M2C_FIELD(mgr,void**,0x120),u16*,0x42)=(u64)state&0xFFFF;
 }
 }
 #pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 extern "C" M2C_UNK fn_801B3DF0(void *arg0) {
 u32 fn_8000FCE0(void);
 void fn_8000FB90(u32);
