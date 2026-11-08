@@ -3566,7 +3566,7 @@ void fn_80151944(void *arg0) {
 
 #pragma global_optimizer reset
 void fn_8015197C(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
-void fn_80151B28(void*,s16*,s16,s32);
+void fn_80151B28(void*,s16*,s32,s32);
 M2C_UNK fn_80165394(void*,s32,f32,s32,s32,f32);
 extern char lbl_803BFFA0[];
 extern const f32 lbl_80572F68;
@@ -3607,9 +3607,7 @@ for(i=0,offset=0;i<count;p++,offset+=4,i++) {
 }
 #pragma opt_loop_invariants reset
 #pragma global_optimizer reset
-#pragma push
-#pragma opt_propagation off
-void fn_80151B28(void *arg0, s16 *arg1, s16 arg2, s32 arg3) {
+void fn_80151B28(void *arg0, s16 *arg1, s32 arg2, s32 arg3) {
     f32 fn_803819B8(s32, s32);
     extern char lbl_803BFFA0[];
     s16 div;
@@ -3630,7 +3628,6 @@ void fn_80151B28(void *arg0, s16 *arg1, s16 arg2, s32 arg3) {
         div /= 10;
     }
 }
-#pragma pop
 void fn_80151C38(void *arg0) {
     s32 off;
     s32 i;
