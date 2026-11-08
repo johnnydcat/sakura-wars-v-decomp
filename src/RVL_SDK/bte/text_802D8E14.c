@@ -282,15 +282,7 @@ extern void (*const lbl_803D7CD8[13])(u16 *);
 extern const u8 lbl_803D7D0C[44];
 #pragma options align=mac68k
 typedef struct BteLocalInfo2138 { u16 values[5]; } BteLocalInfo2138;
-#pragma push
-#pragma dont_inline off
-static inline void BteCopyHalfPair(u16 *dst, const u16 *src) {
-    u16 first = src[0];
-    u16 second = src[1];
-    dst[0] = first;
-    dst[1] = second;
-}
-#pragma pop
+
 #pragma options align=reset
 extern u8 lbl_804DBFA0[];
 extern u8 lbl_8041EB44[];
@@ -15323,8 +15315,8 @@ u8 fn_802FEE18(s32 arg0,u16 count,u16 *values) {
  u8 *p=buffer;
  for(i=0;i<count;i++,values++) {
  *p++=0x19;
- *p++=(u8)(*values>>8);
- *p++=(u8)*(s16 *)values;
+ *p++=(u8)(*(s16 *)values>>8);
+ *p++=(u8)*values;
  }
  return fn_802FE9A8(arg0,1,6,p-buffer,buffer);
 }
@@ -16026,7 +16018,7 @@ void fn_8030083C(u32 handle, u8 *arg1) {
 }
 #pragma pop
 #pragma push
-#pragma opt_common_subs off
+#pragma dont_inline off
 void fn_80300978(u32 handle,u16 *arg1) {
 ConnEntry *fn_80301CC4(u32);
 void fn_80301DC8(ConnEntry *);
@@ -16036,21 +16028,15 @@ M2C_UNK fn_802F185C(u16);
 extern u8 lbl_804DCBA0[],lbl_8041FB58[];
 u8 *msg=lbl_8041FB58;
 ConnEntry *conn;
-u32 flags;
-s32 ready;
 if(lbl_804DCBA0[0x4630]>=4)fn_802D87C0((void*)0xA0003,msg+0x190,handle,*arg1);
 conn=fn_80301CC4(handle);
 if(conn==NULL){
 if(lbl_804DCBA0[0x4630]>=2)fn_802D87A0((void*)0xA0001,msg+0x138,handle);
 }else if(*arg1==0){
-flags=conn->pad_01[0]|4;
-ready=flags&2;
-conn->pad_01[0]=flags;
-switch(ready){case 0:break;default:
+if(BteMarkReady(conn->pad_01,4,2)){
 conn->state=3;
 if(conn->pad_01[0]&1)fn_802FF3EC(conn);
 else fn_802D8D90((u8*)conn+8,5,0x1E);
-break;
 }
 }else{
 if(lbl_804DCBA0[0x4630]>=4)fn_802D87A0((void*)0xA0003,msg+0x1BC,conn->handle);
