@@ -53,6 +53,8 @@ void *fn_800A6B60(void);
 void *fn_800A3CB4(void *,s32);
 extern const f32 lbl_80571A88;
 extern u8 lbl_8043B210[];
+union { f64 d; u32 w[2]; } ticks;
+extern const f64 lbl_80571A90;
 s32 sp8;
 s32 mask;
 s32 handle;
