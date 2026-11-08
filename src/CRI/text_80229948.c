@@ -17433,7 +17433,7 @@ s32 fn_8024C5E8(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_8024C624(s32 arg0, s32 arg1, void *info) {
+void fn_8024C624(s32 arg0, s32 arg1, void *info) {
     void *fn_80282778(s32, s32, void *);
     s32 fn_80282818(void *, s32 *);
     s32 fn_80282BD4();
@@ -22640,6 +22640,7 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     u32 next;
     s32 pos;
     u32 *p;
+    u32 bit;
 
     p = (u32 *)(arg0 & ~3);
     pos = (arg0 - (s32)p) * 8;
@@ -22669,7 +22670,7 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         buf <<= 5;
         pos += 5;
     }
-    v = buf >> 31;
+    bit = buf >> 31;
     if (pos == 31) {
         buf = next;
         next = *p++;
@@ -22678,10 +22679,10 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         buf <<= 1;
         pos++;
     }
-    if (v != 0) {
+    if (bit != 0) {
         return 0;
     }
-    v = buf >> 31;
+    bit = buf >> 31;
     if (pos == 31) {
         buf = next;
         next = *p++;
@@ -22690,7 +22691,7 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         buf <<= 1;
         pos++;
     }
-    if (v == 0) {
+    if (bit == 0) {
         return 0;
     }
     v = buf >> 26;
