@@ -735,6 +735,8 @@ M2C_FIELD(lastObj,f32*,0xA0)=lbl_80573048;
 M2C_FIELD(lastObj,u32*,0xF0)=flags|0x80000000;
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma global_optimizer on
 void fn_80158A6C(void *arg0, s32 arg1) {
     s32 fn_8019F284(s32, s32);
     f32 fn_80381560(s32);
@@ -748,12 +750,11 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     s32 level;
     f32 t;
     void *obj;
-
     e = &lbl_804027B8[arg1];
     if (lbl_804027B8[arg1].enabled == 0) return;
     level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
     if (level < 1) return;
-    if (level > 10) return;
+    switch (level) { default: if (level <= 10) break; return; }
     t = fn_80381560(level) - lbl_8057305C;
     fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
     obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
@@ -762,6 +763,7 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     if (arg1 == 1) fn_8015927C(arg0, t);
     else if (arg1 == 0) fn_801590DC(arg0, t);
 }
+#pragma pop
 
 M2C_UNK fn_801654C8(void*,s32,s32,f32,f32,f32);
 #pragma opt_common_subs off
@@ -2919,15 +2921,15 @@ void fn_8015D824(void *arg0) {
  else { input=lbl_8056FF40; mask=0x100000; bits=M2C_FIELD(input,u32*,0x84)&(mask+16); v=bits ? 1 : 0; }
  if(v){if(!M2C_FIELD(self,s32*,0x19C)){fn_8015E89C(self);M2C_FIELD(self,u32*,0x18)|=0x08000000;}return;}
  if(!lbl_8056FF40 || !fn_80188764())v=0;
- else { input=lbl_8056FF40; mask=0x200000; bits=M2C_FIELD(input,u32*,0x84)&(mask+32); v=bits ? 1 : 0; }
+ else { v=(M2C_FIELD(lbl_8056FF40,u64*,0x80)&0x200020ULL)!=0; }
  if(v){M2C_FIELD(self,s32*,0x4C)=5;fn_801A1818(3,0,1,-1,lbl_805730D8);return;}
  if(M2C_FIELD(self,s32*,0x19C))return;
  n=0;
  if(!lbl_8056FF40 || !fn_80188764())v=0;
- else { input=lbl_8056FF40; second=M2C_FIELD(input,u32*,0x94)&8; first=M2C_FIELD(input,u32*,0x90)&8; v=(second|first)!=0; }
+ else { v=(M2C_FIELD(lbl_8056FF40,u64*,0x90)&0x800000008ULL)!=0; }
  if(v)n=1;
  if(!lbl_8056FF40 || !fn_80188764())v=0;
- else { input=lbl_8056FF40; second=M2C_FIELD(input,u32*,0x94)&4; first=M2C_FIELD(input,u32*,0x90)&4; v=(second|first)!=0; }
+ else { v=(M2C_FIELD(lbl_8056FF40,u64*,0x90)&0x400000004ULL)!=0; }
  if(v)n--;
  if(n)fn_8015E938((CycleList *)self,n>0);
 }
