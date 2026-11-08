@@ -495,8 +495,9 @@ extern const u8 lbl_803D7B60[];
 extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
-#pragma pool_data on
+#pragma pool_data off
 u8 lbl_804AA480[1872]={0};
+#pragma pool_data on
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -8789,6 +8790,8 @@ void fn_802D0650(s32 arg0) {
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_802D0740(s32 arg0) {
 void fn_802D33E0(s32,...);
 void fn_802E1240(void (*)(void));
@@ -8798,8 +8801,8 @@ extern u8 lbl_80419158[];
 extern u8 lbl_805703C5,lbl_805703C6;
 extern s32 lbl_805703C8,lbl_805703CC,lbl_805703D0;
 u8 msg1[256]; u8 msg[256];
-s32 n; u8 count; u8 chunk; s32 bytes; s32 i; u32 address,remaining;
 u8 *base=lbl_80419158;
+s32 n; u8 count; u8 chunk; s32 bytes; s32 i; u32 address,remaining;
 if(arg0) {
 if((u32)lbl_805703D0==(u32)lbl_805703CC) {
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
@@ -8824,6 +8827,7 @@ fn_802D33E0((s32)(base+0x8B0));
 fn_802E1240(fn_802D0620);
 }
 }
+#pragma pop
 
 void fn_802D09A0(s32 arg0) {
 void fn_802D33E0(s32,...);
@@ -10991,14 +10995,15 @@ u32 aligned=(size+3)&~3;
 u16 stride=aligned+12;
 u8 *base=lbl_804AC628+0x54;
 u8 *table=base+0x30000;
+u8 *t16=table+index*16;
 M2C_FIELD(table+index*4,u8**,-0x75e4)=buffer;
 M2C_FIELD(table+index*4,u8**,-0x75c0)=buffer+stride*count;
 M2C_FIELD(table+index*2,u16*,-0x759c)=stride;
-M2C_FIELD(table+index*16,u16*,-0x766c)=aligned;
-M2C_FIELD(table+index*16,u16*,-0x766a)=count;
-M2C_FIELD(table+index*16,u16*,-0x7668)=0;
-M2C_FIELD(table+index*16,u16*,-0x7666)=0;
-M2C_FIELD(table+index*16,u8**,-0x7674)=buffer;
+M2C_FIELD(t16,u16*,-0x766c)=aligned;
+M2C_FIELD(t16,u16*,-0x766a)=count;
+M2C_FIELD(t16,u16*,-0x7668)=0;
+M2C_FIELD(t16,u16*,-0x7666)=0;
+M2C_FIELD(t16,u8**,-0x7674)=buffer;
 for(i=0;i<count;i++){
 buffer[5]=0xf0;buffer[4]=index;buffer[6]=0;
 *(u32*)(buffer+aligned+8)=0xddbaddba;
@@ -12140,7 +12145,6 @@ extern s32 lbl_80570428,lbl_8057042C,lbl_8056F6A4,lbl_8056F6A0;
 extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
 s32 handle;
 u32 vid,pid;
-u32 mode;
 u8 *state;
 u8 pool;
 memset(lbl_804D5140,0,0x4c);
@@ -12169,7 +12173,7 @@ state[0x13]=0;
 pid=M2C_FIELD(state,u32*,0x18);
 vid=M2C_FIELD(state,u32*,0x14);
 if(lbl_80570420==1){
-if(lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
+if((s32)lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
 else if(lbl_8057041C==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 }else handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 if(handle>=0)lbl_8056F6A4=handle;
