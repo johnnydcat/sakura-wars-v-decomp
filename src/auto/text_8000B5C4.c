@@ -1674,8 +1674,8 @@ size = fn_800D9760();
 if (size > 0x106E0) return 0;
 fn_8037EDD0(src, dst, 0x106E0);
 } else {
-void *src;
 void *dst;
+void *src;
 u32 size;
 dst = p + 0x2A14;
 src = fn_800D980C();
