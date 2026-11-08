@@ -4706,8 +4706,7 @@ void fn_801F7588(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x68) = -1;
     fn_801F7FE8((void *)arg0);
 }
-#pragma opt_lifetimes reset
-#pragma scheduling reset
+#pragma pop
 
 s32 fn_801F7A94(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x5C);
