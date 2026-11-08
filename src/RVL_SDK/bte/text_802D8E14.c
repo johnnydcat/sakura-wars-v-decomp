@@ -59,6 +59,12 @@ if(*index!=16)p=lbl_804DBB98+*index*0x34+0x10;
 return p;
 }
 
+static inline void BtePortStartTimer(void *obj, void *timer, u32 state, s16 event, s32 timeout) {
+    void fn_802D8D90(void *, s16, s32);
+    M2C_FIELD(obj, u32 *, 4) = state;
+    fn_802D8D90(timer, event, timeout);
+}
+
 extern u8 lbl_8041D5C0[];
 
 static inline void BteWriteDeviceIdU16(u8 **p, const u16 *v) { *(*p)++=*v>>8; *(*p)++=*v; }
