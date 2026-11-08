@@ -4928,6 +4928,7 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
         u16 mode : 1;
     } *list;
     u32 data;
+    u32 mask;
     u32 size;
     s32 firstFit;
     u8 *blk;
@@ -4941,10 +4942,11 @@ s32 fn_80341D30(s32 arg0, s32 arg1, s32 arg2) {
     best = -1;
     addr = 0;
     firstFit = list->mode == 0;
+    mask = ~(arg2 - 1);
     for (blk = M2C_FIELD(list, u8 **, 0); blk != NULL; blk = M2C_FIELD(blk, u8 **, 0xC)) {
         data = (u32) (blk + 0x10);
         size = M2C_FIELD(blk, u32 *, 4);
-        candidate = (u32) ((s32) (arg2 + data - 1) & ~(arg2 - 1));
+        candidate = (arg2 + data - 1) & mask;
 
         if (size >= candidate - data + arg1 && best > size) {
             found = blk;
