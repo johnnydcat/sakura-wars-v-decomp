@@ -1904,6 +1904,7 @@ extern const f32 lbl_805741C8;
 extern const f32 lbl_805741CC;
 
 
+    f32 zero, base, z, y;
     f32 temp_f2;
     f32 temp_f3;
     f32 var_f1_2;
@@ -1926,21 +1927,25 @@ block_1:
     M2C_FIELD(arg0, s32 *, 0x8C) = 1;
     goto block_18;
 block_3:
+    zero=lbl_80573F0C;
+    base=lbl_80573F50;
     M2C_FIELD(arg0, f32 *, 0x50) = (f32) lbl_80574154;
-    M2C_FIELD(arg0, f32 *, 0x54) = (f32) lbl_80573FF8;
-    M2C_FIELD(arg0, f32 *, 0x58) = (f32) lbl_80574010;
-    M2C_FIELD(arg0, f32 *, 0x5C) = (f32) lbl_80573F0C;
+    y=lbl_80573FF8;
+    z=lbl_80574010;
+    M2C_FIELD(arg0, f32 *, 0x54) = y;
+    M2C_FIELD(arg0, f32 *, 0x58) = z;
+    M2C_FIELD(arg0, f32 *, 0x5C) = zero;
     M2C_FIELD(arg0, f32 *, 0x60) = (f32) lbl_80573F6C;
-    M2C_FIELD(arg0, f32 *, 0x64) = (f32) lbl_80573F50;
-    M2C_FIELD(arg0, f32 *, 0x6C) = (f32) lbl_80573F0C;
-    M2C_FIELD(arg0, f32 *, (u32)0x68) = (f32) lbl_80573F50;
+    M2C_FIELD(arg0, f32 *, 0x64) = base;
+    M2C_FIELD(arg0, f32 *, 0x68) = base;
+    M2C_FIELD(arg0, f32 *, 0x6C) = zero;
     var_f2 = M2C_FIELD(arg1, f32 *, 0x8);
     if (!(var_f2 < lbl_80573F48)) {
         goto block_5;
     }
     temp_f2 = lbl_80573F14 + var_f2;
-    M2C_FIELD(arg0, f32 *, 0x58) = (f32) ((lbl_8057415C * temp_f2) + lbl_80574010);
-    M2C_FIELD(arg0, f32 *, 0x68) = (f32) ((lbl_8057411C * temp_f2) + lbl_80573F50);
+    M2C_FIELD(arg0, f32 *, 0x58) = (f32) ((lbl_8057415C * temp_f2) + z);
+    M2C_FIELD(arg0, f32 *, 0x68) = (f32) ((lbl_8057411C * temp_f2) + base);
     goto block_9;
 block_5:
     if (!(var_f2 > lbl_80573F6C)) {
