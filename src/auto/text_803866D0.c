@@ -7093,7 +7093,7 @@ f64 fn_80223C80(f64);
 void fn_80346570(void *,f32,f32,f32,f32);
 M2C_UNK fn_80346660(u8 *,f32,f32,f32,f32,f32,f32);
 M2C_UNK fn_80316EE0(u8 *,s32);
-f32 x,y,aspect,near,far,angle,ox,oy,sx,sy,dx,dy;
+f32 x,y,aspect,near,far,angle,ox,oy,sx,sy;
 f32 *p;
 fn_8039C840();
 p=(f32*)lbl_8056E500;
@@ -7103,11 +7103,9 @@ aspect=x/y; near=-p[15]; far=-p[16];
 angle=lbl_805759BC*(lbl_805759B8*(f32)fn_80223C80((y*lbl_805759B4)/p[14]));
 if(lbl_80570B6C) angle=lbl_805759C0;
 sx=lbl_8056FBC8*p[20]; sy=lbl_8056FBC4*p[19];
-ox=lbl_805759C4-lbl_8056FBC4/x;
-oy=lbl_805759C4-lbl_8056FBC8/y;
+ox=lbl_805759B4-(lbl_805759C4-lbl_8056FBC4/x);
+oy=lbl_805759B4-(lbl_805759C4-lbl_8056FBC8/y);
 x=p[11]/sx; y=p[10]/sy;
-ox=lbl_805759B4-ox;
-oy=lbl_805759B4-oy;
 fn_80346570(lbl_8056DF30,angle,aspect,near,far);
 lbl_8056DF30[2]=ox-y; lbl_8056DF30[6]=oy-x;
 fn_80316EE0((u8*)lbl_8056DF30,0);
@@ -16646,10 +16644,10 @@ void fn_803A7E00(void *arg0, s32 arg1, s32 arg2) {
 s32 fn_803A780C(void *, void *, u32);
 #pragma use_lmw_stmw on
 #pragma dont_inline off
-static inline u32 ReadU32Swap(u32 *p, u32 def) {
+static inline u32 ReadU32Swap(u32 *p, s32 i, u32 def) {
     u32 v;
     if (p) {
-        v = *p;
+        v = p[i];
         def = __lwbrx(&v, 0);
     }
     return def;
