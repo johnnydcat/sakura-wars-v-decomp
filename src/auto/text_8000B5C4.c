@@ -1,5 +1,16 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+void fn_8039F0F0(f32, f32, const char *, ...);
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline void PrintCompEntry8006EB54(s32 *a, s32 *b, char *base, void *p, f32 x, f32 y) {
+    fn_8039F0F0(x, y, base + 0x208,
+        M2C_FIELD(p, s32 *, 0xA0), a[M2C_FIELD(p, s32 *, 0x9C)],
+        M2C_FIELD(p, s32 *, 0x94), M2C_FIELD(p, s32 *, 0x98),
+        b[M2C_FIELD(p, s32 *, 0xA4)], M2C_FIELD(p, s32 *, 0xAC));
+}
+#pragma pop
 s32 fn_8038155C();
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
     M2C_UNK fn_8035EB38();
