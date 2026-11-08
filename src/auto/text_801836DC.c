@@ -3462,39 +3462,7 @@ extern "C" M2C_UNK fn_80187980(void *arg0) {
     fn_800A8954((u8 *) arg0 + 0x14);
 }
 
-#pragma use_lmw_stmw on
-extern "C" M2C_UNK fn_80187A18(void *arg0, s32 arg1) {
-    extern void *lbl_8056FFBC;
-    extern s32 lbl_8056FF68;
-    extern void *lbl_8056FF88;
-    s32 fn_801866F0(void *, s32);
-    u32 i;
-    u32 j;
-    u32 count;
-    void *obj;
-    u32 count2;
-    u8 *temp;
 
-    if (M2C_FIELD(arg0, u8 ***, 0x3C) != NULL) {
-        count = M2C_FIELD(arg0, u32 *, 0x30);
-        for (i = 0; i < count; i++) {
-            fn_80175CA0(M2C_FIELD(lbl_8056FFBC, s32 *, 0x60), M2C_FIELD(arg0, u8 ***, 0x3C)[i], 1, arg1);
-        }
-        obj = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x80) : NULL;
-        if (obj != NULL) {
-            obj = (void *) fn_801866F0(obj, ((s32 *) lbl_8056FF68)[2]);
-            if (obj != NULL) {
-                count2 = M2C_FIELD(arg0, u32 *, 0x30);
-                for (j = 0; j < count2; j++) {
-                    temp = M2C_FIELD(arg0, u8 ***, 0x3C)[j];
-                    fn_80143794(obj, temp, 1, 0, 0);
-                    M2C_FIELD(temp, void **, 0x70) = obj;
-                }
-            }
-        }
-    }
-}
-#pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 extern "C" void fn_80187B08(void *arg0) {
@@ -9560,14 +9528,12 @@ s32 fn_8019773C(void *arg0) {
 #pragma opt_common_subs off
 void fn_801977C8(void) {
 extern void *lbl_8056FFBC;
-void *mgr;
-u32 n;
+s32 n;
 void **list;
 u32 i;
-mgr=lbl_8056FFBC;
-n=M2C_FIELD(mgr,u32*,0x3B4);
-list=(void **)((u8*)mgr+0x228);
-for(i=0;i<n;i++) M2C_FIELD(M2C_FIELD((u8*)list+i*4,void**,0),u32*,0xA4)&=~0x01000000;
+list = (void **)((u8 *)lbl_8056FFBC + 0x228);
+n = M2C_FIELD(lbl_8056FFBC,s32*,0x3B4);
+for(i=0;i<(u32)n;i++) M2C_FIELD(list[i],u32*,0xA4) &= ~0x01000000;
 }
 #pragma pop
 void fn_801978C4(s32 arg0) {
