@@ -1,12 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 
-static inline s16 *BteClearPendingAndAllocate(s32 *pending, s32 size) {
-    s16 *fn_802D5A20(s32);
-    *pending = 0;
-    return fn_802D5A20(size);
-}
-
 static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
     return message + 4;
@@ -1821,7 +1815,6 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  u8 i;
  u32 bits=arg2;
  s32 second=arg1;
- u8 r;
  s32 first=arg0;
  u32 mask;
  u32 bit;
@@ -1839,9 +1832,9 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
   }
  }
  fn_802D70B0();
- r=fn_802E0A24(first,0,0,0,data,second);
+ i=fn_802E0A24(first,0,0,0,data,second);
  fn_802D70C0();
- return (u8)(r==0);
+ return (u8)(i==0);
 }
 #pragma pop
 u8 fn_802DBCCC(s32 arg0) {
@@ -2021,7 +2014,7 @@ void fn_802DC6A4(void *arg0) {
  if(base[0xF6] && base+0xD8==arg0) base[0xF6]=0;
  else i=3;
  }}
- if(i!=3) {p=fn_802D5A20(14);if(p){base=lbl_804D8B74; *p=0x10A;fn_802D8E14((u8*)p+8,base+((u8)i)*32+0xB0);fn_802D92C0((s32)p);}}
+ if(i!=3) {p=fn_802D5A20(14);if(p){p[0]=0x10A;fn_802D8E14(p+4,(lbl_804D8B74+((u8)i)*32)+0xB0);fn_802D92C0((s32)p);}}
 }
 
 #pragma dont_inline on
@@ -8127,14 +8120,16 @@ s32 fn_802EC3E0(u32 a) {
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  u8 *p=fn_802D5BC0(2);
+ u8 *q;
  if(!p) return 0;
  M2C_FIELD(p,u16 *,2)=20;M2C_FIELD(p,u16 *,4)=0;
- p[8]=0x28;p[9]=4;p[10]=17;
- p[11]=arg0;p[12]=arg0>>8;
- p[13]=arg1;p[14]=arg1>>8;p[15]=arg1>>16;p[16]=arg1>>24;
- p[17]=arg2;p[18]=arg2>>8;p[19]=arg2>>16;p[20]=arg2>>24;
- p[21]=arg3;p[22]=arg3>>8;p[23]=arg4;p[24]=arg4>>8;
- p[25]=arg5;p[26]=arg6;p[27]=arg6>>8;
+ q=p+8;
+ *q++=0x28;*q++=4;*q++=17;
+ *q++=arg0;*q++=arg0>>8;
+ *q++=arg1;*q++=arg1>>8;*q++=arg1>>16;*q++=arg1>>24;
+ *q++=arg2;*q++=arg2>>8;*q++=arg2>>16;*q++=arg2>>24;
+ *q++=arg3;*q++=arg3>>8;*q++=arg4;*q++=arg4>>8;
+ *q++=arg5;*q++=arg6;*q++=arg6>>8;
  fn_802E96E8(p);return 1;
 }
 
@@ -13313,7 +13308,7 @@ void fn_802F9E4C(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 
 #pragma pop
 #pragma push
-#pragma opt_store_scheduling off
+#pragma scheduling 750
 void fn_802F9FC4(void *arg0,u16 *arg1) {
 void fn_802F725C(void *,u16);
 s32 fn_802F185C(u16);
@@ -13344,6 +13339,7 @@ void fn_802FB874(void *, s32);
 void fn_802FA0B8(void *arg0, void *arg1) {
     extern u8 lbl_804DC788[];
     extern u8 lbl_8041F464[];
+    u8 *msg = arg1;
 
     if (lbl_804DC788[0x414] >= 4) {
         fn_802D87A0((void *) 0x90003, lbl_8041F464, (u32) arg1);
@@ -13357,7 +13353,7 @@ void fn_802FA0B8(void *arg0, void *arg1) {
     M2C_FIELD(arg1, u8 *, 0x20) = 0;
     M2C_FIELD(arg1, u8 *, 6) = 0;
     M2C_FIELD(arg1, u16 *, 0) = 0;
-    fn_802F178C(M2C_FIELD(arg0, u16 *, 0x68), arg1);
+    fn_802F178C(M2C_FIELD(arg0, u16 *, 0x68), msg);
     M2C_FIELD(arg0, u8 *, 0x6F) = 1;
     if (M2C_FIELD(arg0, u8 *, 0x6C) == 2 && M2C_FIELD(arg0, u8 *, 0x6E)) {
         if (M2C_FIELD(arg0, u8 *, 0x6D)) {
@@ -15273,10 +15269,10 @@ return 0;
 #pragma push
 #pragma scheduling 7400
 #pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
- u16 i;u8 *length;s32 j; u8 *start=out;
- out++; length=out++; *start=0x35;
+ s32 j;u16 i;u8 *length;
+ *out++=0x35; length=out++;
  for(i=0;i<count;i++,entry+=0x14){
  if(M2C_FIELD(entry,u16*,0)==2){out[0]=0x19;out[1]=M2C_FIELD(entry,u16*,4)>>8;out[2]=M2C_FIELD(entry,u16*,4);out+=3;}
  else if(M2C_FIELD(entry,u16*,0)==4){out[0]=0x1A;out[1]=M2C_FIELD(entry,u32*,4)>>24;out[2]=M2C_FIELD(entry,u32*,4)>>16;out[3]=M2C_FIELD(entry,u32*,4)>>8;out[4]=M2C_FIELD(entry,u32*,4);out+=5;}
