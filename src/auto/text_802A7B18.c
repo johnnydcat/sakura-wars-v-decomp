@@ -410,6 +410,8 @@ s32 fn_802A7C50(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return result != 0;
 }
 #pragma opt_common_subs reset
+#pragma push
+#pragma opt_propagation off
 void fn_802A7D80(void) {
     M2C_UNK OSInitThreadQueue(void *);
     M2C_UNK __register_global_object(void *, void *, void *);
@@ -422,7 +424,7 @@ void fn_802A7D80(void) {
     M2C_UNK fn_80350F70(void *, s32, s32);
     s32 fn_802AF4C0();
     void *node;
-    register void *end;
+    register u8 *end;
     void *list1;
     void *list2;
     u8 *self;
@@ -448,14 +450,15 @@ void fn_802A7D80(void) {
         __register_global_object(self, fn_802A7BE0, lbl_804A2160);
         lbl_805701B8 = 1;
     }
-    self=lbl_804A2170;
-    if(!self[0x395]) fn_80350F70(self+0x320,1,0);
-    end=self+0x388;
+    end=lbl_804A2170;
+    if(!end[0x395]) fn_80350F70(end+0x320,1,0);
+    end+=0x388;
     node=*(void**)end;
     while(node!=end) { void *current=node; node=*(void**)node; NotifyNode(current); }
     fn_802AF000();
     fn_802AF4C0();
 }
+#pragma pop
 
 #pragma cplusplus on
 extern "C" s32 fn_802A7E90(void *arg0) {
@@ -529,18 +532,26 @@ extern "C" void fn_802AFB40();
 extern "C" void fn_802AF410();
 #pragma opt_common_subs off
 extern "C" void fn_802A8020(void *arg0) {
-s32 lock;
-s32 start;
-lock=(s32)arg0+0x354;
-fn_803519D0(lock);
-VList_Call1((VNode **)((u8 *)arg0+0x37C));
-start=OSGetTick();
-fn_802976A0();fn_80297CC0();fn_802939F0();fn_80293C80();
-VList_Call1((VNode **)((u8 *)arg0+0x388));
-fn_8029A410();fn_8029A5A0();fn_802AFB40();fn_802AF000();fn_802AF410();
-*(u32 *)((u8 *)arg0+0x390)=OSGetTick()-start;
-VList_Call2((VNode **)((u8 *)arg0+0x37C));
-fn_80351AB0(lock);
+    u32 start;
+    s32 lock;
+
+    lock = (s32) arg0 + 0x354;
+    fn_803519D0(lock);
+    VList_Call1((VNode **) ((u8 *) arg0 + 0x37C));
+    start = OSGetTick();
+    fn_802976A0();
+    fn_80297CC0();
+    fn_802939F0();
+    fn_80293C80();
+    VList_Call1((VNode **) ((u8 *) arg0 + 0x388));
+    fn_8029A410();
+    fn_8029A5A0();
+    fn_802AFB40();
+    fn_802AF000();
+    fn_802AF410();
+    *(u32 *) ((u8 *) arg0 + 0x390) = OSGetTick() - start;
+    VList_Call2((VNode **) ((u8 *) arg0 + 0x37C));
+    fn_80351AB0(lock);
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
@@ -806,18 +817,18 @@ void *fn_802A8CA0(void *arg0) {
     extern u8 lbl_805701C0;
     Self *self;
     s32 zero;
-    u8 *vtbl;
     void *list;
+    void **vtbl;
 
     self = arg0;
     fn_80298840(self);
     zero = 0;
-    vtbl = lbl_80415E00;
+    vtbl = (void **)lbl_80415E00;
     list = &self->head;
-    M2C_FIELD(self, void **, 0) = vtbl;
+    M2C_FIELD(self, void ***, 0) = vtbl;
     M2C_FIELD(self, s32 *, 0xB4) = zero;
     M2C_FIELD(self, s32 *, 0xB8) = zero;
-    M2C_FIELD(self, void **, 0xBC) = vtbl + 0x24;
+    M2C_FIELD(self, void ***, 0xBC) = &vtbl[9];
     M2C_FIELD(self, u8 *, 0x100) = zero;
     M2C_FIELD(self, u8 *, 0x101) = zero;
     M2C_FIELD(self, s32 *, 0x158) = zero;
@@ -838,7 +849,7 @@ void *fn_802A8CA0(void *arg0) {
         lbl_805701C0 = 1;
     }
     fn_8029CC20(&self->count, self->pool, 0x680, 0x34);
-    return self;
+    return arg0;
 }
 
 void *fn_802A8D90(void *arg0, s32 arg1) {
