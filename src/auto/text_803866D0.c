@@ -18022,6 +18022,56 @@ void fn_803AAD04(void *arg0) {
 }
 #pragma pop
 
+#pragma push
+#pragma opt_common_subs off
+void fn_803AAF30(void *arg0) {
+    typedef struct { s32 pad[2]; s32 p; } C;
+    typedef struct { s32 pad[3]; s32 p; } B;
+    typedef struct { u32 nb; B *b; u32 nc; C *c; } A;
+    typedef struct { u32 n; A *a; } L;
+    typedef struct { u8 pad[0x20]; L l[3]; u8 pad2[0x28]; } E;
+    void fn_803A27D4(s32);
+    M2C_UNK fn_803AA978(s32);
+    u32 ioff;
+    L *l;
+    u32 koff;
+    u32 moff;
+    u32 noff;
+    u32 i;
+
+    for (i = 0, ioff = 0; i < M2C_FIELD(arg0, s16 *, 4); i++) {
+        u32 j;
+        E *e = (E *)((u8 *)M2C_FIELD(arg0, void **, 0xC) + ioff);
+        l = e->l;
+        for (j = 0; j < 3; j++, l++) {
+            u32 k;
+            for (k = 0, koff = 0; k < l->n; koff += 0x10, k++) {
+                A *a = (A *)((u8 *)l->a + koff);
+                u32 m;
+                for (m = 0, moff = 0; m < a->nb; moff += 0x10, m++) {
+                    B *b = (B *)((u8 *)a->b + moff);
+                    if (b->p != 0) {
+                        fn_803A27D4(b->p);
+                        b->p = 0;
+                    }
+                }
+                {
+                    u32 n;
+                    for (n = 0, noff = 0; n < a->nc; noff += 0xC, n++) {
+                        C *c = (C *)((u8 *)a->c + noff);
+                        if (c->p != 0) {
+                            fn_803AA978(c->p);
+                            c->p = 0;
+                        }
+                    }
+                }
+            }
+        }
+        ioff += 0x60;
+    }
+}
+#pragma pop
+
 void fn_803AB03C(void *arg0, s32 arg1, s32 arg2) {
     u8 sp8[0x2E8];
     s32 temp_r31;
