@@ -7153,7 +7153,6 @@ void fn_802E9130(u8 *msg) {
         break;
     }
 }
-#pragma pop
 
 #pragma global_optimizer off
 void fn_802E96E8(void *arg0) {
