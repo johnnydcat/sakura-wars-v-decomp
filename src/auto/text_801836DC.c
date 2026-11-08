@@ -27486,12 +27486,8 @@ extern const f32 lbl_80573778,lbl_8057377C,lbl_80573780,lbl_80573784,lbl_8057378
     var_r29 = 0;
     v248.w = M2C_FIELD(arg2,f32*,0xC);
     fn_803A1100((struct Quat*)&v238,(struct Quat*)&v248);
-    V4_CopyFloats(&v228,(struct V4*)arg3);
+    V4_CopyFloatsOrdered(&v228,(struct V4*)arg3);
     v198 = V4_Add(arg3, &v248);
-
-
-
-
     v218.x = v198.x;
     v218.y = v198.y;
     v218.z = v198.z;
@@ -27536,10 +27532,6 @@ M2C_FIELD(var_r29,u32*,0xAC) |= 0x80;
         temp_r5 = M2C_FIELD(var_r29,void**,0x238);
     temp_f26 *= M2C_FIELD(temp_r5,f32*,0x2EC);temp_f26 *= temp_f30;
     v1D8 = V4_Scale(&v1E8,temp_f26);
-
-
-
-
         fn_801C92AC(var_r29,&v1D8);
         var_r4_2 = M2C_FIELD(lbl_8056FFBC,s32*,0x60);
         if (var_r4_2 != 0) {
@@ -27560,19 +27552,11 @@ block_19:
         v1F8.z = M2C_FIELD(var_r28,f32*,0x68);
         v1F8.w = M2C_FIELD(var_r28,f32*,0x6C);
     v188 = V4_Scale(&v248, lbl_80573784);
-
-
-
-
         v208.x = v188.x;
         v208.y = v188.y;
         v208.z = v188.z;
         v208.w = v188.w;
     v178 = V4_Add(&v228, &v208);
-
-
-
-
         v218.x = v178.x;
         v218.y = v178.y;
         v218.z = v178.z;
@@ -27590,29 +27574,17 @@ block_19:
             v1F8.z = M2C_FIELD(temp_r3_5,f32*,0x68);
             v1F8.w = M2C_FIELD(temp_r3_5,f32*,0x6C);
     v168 = V4_Scale(&v248, lbl_80573788);
-
-
-
-
             v208.x -= v168.x;
             v208.y -= v168.y;
             v208.z -= v168.z;
         } else {
     v158 = V4_Scale(&v248, lbl_80573788);
             var_r30 = 1;
-
-
-
-
             v208.x += v158.x;
             v208.y += v158.y;
             v208.z += v158.z;
         }
     v148 = V4_Add(&v228, &v208);
-
-
-
-
         v218.x = v148.x;
         v218.y = v148.y;
         v218.z = v148.z;
@@ -27630,15 +27602,8 @@ block_19:
             v1F8.z = M2C_FIELD(temp_r3_6,f32*,0x68);
             v1F8.w = M2C_FIELD(temp_r3_6,f32*,0x6C);
     v138 = V4_Scale(&v248, lbl_80573788);
-
-
-
             v208.x-=v138.x;v208.y-=v138.y;v208.z-=v138.z;
     v128 = V4_Add(&v228, &v208);
-
-
-
-
             v218.x = v128.x;
             v218.y = v128.y;
             v218.z = v128.z;
@@ -27664,10 +27629,6 @@ if(fn_80377790(&v1C8,&v268[0],0)<M2C_FIELD(var_r29,f32*,0x264))goto finish;
 }
 {
     v1B8 = V4_Sub(&v248, &v208);
-
-
-
-
             temp_f27_2 = fn_803A1194((struct Quat*)&v1B8);
             fn_803A1100((struct Quat*)&v1A8,(struct Quat*)&v1B8);
             temp_f1_4 = fn_8039DF18(fn_803A10FC((f32*)&v1A8, &v1F8));
@@ -27684,15 +27645,7 @@ if(fn_80377790(&v1C8,&v268[0],0)<M2C_FIELD(var_r29,f32*,0x264))goto finish;
                 v1F8.w = v118.w;
             }
     vF8 = V4_Scale(&v1F8, (temp_f27_2 * var_f26));
-
-
-
-
     v108 = V4_Add(&v1B8, &vF8);
-
-
-
-
             v248.x = v108.x;
             v248.y = v108.y;
             v248.z = v108.z;
@@ -27700,10 +27653,6 @@ if(fn_80377790(&v1C8,&v268[0],0)<M2C_FIELD(var_r29,f32*,0x264))goto finish;
             fn_803A1100((struct Quat*)&v238,(struct Quat*)&v248);
     vE8 = V4_Add(&v228, &v248);
             var_r31 += 1;
-
-
-
-
             v218.x = vE8.x;
             v218.y = vE8.y;
             v218.z = vE8.z;
