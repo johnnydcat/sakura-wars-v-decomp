@@ -5079,7 +5079,6 @@ void fn_801EB238(void *arg0) {
 #pragma pop
 
 void fn_801EB34C(void *arg0) {
-    M2C_UNK fn_801EC764(void *, s32);
     M2C_UNK fn_803AC664(void *, void *, ...);
     extern u8 lbl_803C6320[];
 
@@ -5644,12 +5643,12 @@ M2C_UNK fn_801EC764(void *arg0, s32 arg1) {
             M2C_FIELD(slot, s32 *, 0x49C) = 0;
         }
     } else {
-        slot = (u8 *) arg0 + arg1 * 0x24;
-        M2C_FIELD(slot, s32 *, 0x48C) = -1;
-        M2C_FIELD(slot, s32 *, 0x490) = 0;
-        M2C_FIELD(slot, s32 *, 0x494) = 0;
-        M2C_FIELD(slot, s32 *, 0x498) = 0;
-        M2C_FIELD(slot, s32 *, 0x49C) = 0;
+        arg0 = (u8 *) arg0 + arg1 * 0x24;
+        M2C_FIELD(arg0, s32 *, 0x48C) = -1;
+        M2C_FIELD(arg0, s32 *, 0x490) = 0;
+        M2C_FIELD(arg0, s32 *, 0x494) = 0;
+        M2C_FIELD(arg0, s32 *, 0x498) = 0;
+        M2C_FIELD(arg0, s32 *, 0x49C) = 0;
     }
 }
 #pragma opt_common_subs reset
