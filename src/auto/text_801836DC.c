@@ -20872,6 +20872,7 @@ extern "C" void fn_801ADA10(void *arg0) {
     f32 x;
     f32 y;
     f32 z;
+    f32 m;
     f32 dec;
 
     if (!(M2C_FIELD(arg0, u32 *, 4) & 0x20000000) || (M2C_FIELD(arg0, u32 *, 4) & 0x08000000)) {
@@ -20933,12 +20934,13 @@ extern "C" void fn_801ADA10(void *arg0) {
             } else {
                 fn_801C8D28(obj);
                 z = lbl_80573610 * (M2C_FIELD(obj, f32 *, 0x280) + M2C_FIELD(obj, f32 *, 0x290));
-                t = M2C_FIELD(obj, f32 *, 0x27C) > M2C_FIELD(obj, f32 *, 0x28C) ? M2C_FIELD(obj, f32 *, 0x27C) : M2C_FIELD(obj, f32 *, 0x28C);
+                m = M2C_FIELD(obj, f32 *, 0x27C);
+                t = m > M2C_FIELD(obj, f32 *, 0x28C) ? m : M2C_FIELD(obj, f32 *, 0x28C);
                 y = M2C_FIELD(obj, f32 *, 0x298) + t;
                 x = lbl_80573610 * (M2C_FIELD(obj, f32 *, 0x278) + M2C_FIELD(obj, f32 *, 0x288));
-                M2C_FIELD(arg0, f32 *, 0x5C) = x;
-                M2C_FIELD(arg0, f32 *, 0x60) = y;
                 M2C_FIELD(arg0, f32 *, 0x64) = z;
+                M2C_FIELD(arg0, f32 *, 0x60) = y;
+                M2C_FIELD(arg0, f32 *, 0x5C) = x;
                 M2C_FIELD(arg0, f32 *, 0x68) = lbl_80573604;
             }
         } else {
@@ -29548,6 +29550,8 @@ void fn_801BFB38(void *arg0) {
     M2C_FIELD(arg0, f32 *, 0x3CC) = fn_800B4758(fn_801A64EC(arg0, check == 0)) + M2C_FIELD(arg0, f32 *, 0x3D0) * (f32) M2C_FIELD(arg0, s16 *, 0x7A);
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_801BFC14(s32 arg0) {
     s32 fn_801C113C();
     s32 fn_801887C4(void);
@@ -29565,7 +29569,6 @@ void fn_801BFC14(s32 arg0) {
     u32 count;
     u8 *list;
     u32 i;
-    void *e;
     u8 *ptr;
     s32 state;
     BOOL is0;
@@ -29619,6 +29622,7 @@ void fn_801BFC14(s32 arg0) {
                     count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
                     list = (u8 *) lbl_8056FFBC + 0x228;
                     for (i = 0; i < count; i++) {
+                        void *e;
                         s32 hit;
                         e = (void *) M2C_FIELD(list, s32 *, i * 4);
 #pragma cplusplus on
@@ -29638,6 +29642,7 @@ void fn_801BFC14(s32 arg0) {
                     list = (u8 *) lbl_8056FFBC + 0x228;
                     ptr = (u8 *) M2C_FIELD(self, void **, 0x8C) + 0x2F64;
                     for (i = 0; i < count; i++) {
+                        void *e;
                         s32 hit;
                         e = (void *) M2C_FIELD(list, s32 *, i * 4);
 #pragma cplusplus on
@@ -29659,6 +29664,7 @@ void fn_801BFC14(s32 arg0) {
         fn_801A5B18(self, 6, 0, 0, 1, lbl_80573830);
     }
 }
+#pragma pop
 
 #pragma push
 #pragma dont_inline off
