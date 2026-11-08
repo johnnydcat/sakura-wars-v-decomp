@@ -827,6 +827,25 @@ void fn_802ACA20(void *arg0) {
     }
 }
 
+static inline void Voices_Stop_802ACCB0(u8 *self) {
+    void fn_80296DE0(void *);
+    u8 *colp;
+    u8 *slot;
+    s32 j;
+    s32 i;
+    colp = self;
+    for (j = 0; j < M2C_FIELD(self, s32 *, 0x8C); j++) {
+        slot = colp;
+        for (i = 0; i < M2C_FIELD(self, s32 *, 0x90); i++) {
+            if (M2C_FIELD(slot, void **, 0xC) != 0) {
+                fn_80296DE0(M2C_FIELD(slot, void **, 0xC));
+            }
+            slot += 4;
+        }
+        colp += 0x10;
+    }
+}
+
 M2C_UNK fn_802ACCB0(void *arg0) {
     M2C_UNK fn_80296460(void *, f32, s32);
     void fn_80296DE0(void *);
@@ -965,7 +984,7 @@ if(!entry) {
 remaining=total-i;
 link=fn_802AF000();
 end=(u32)link+8;
-link=*(void **)end;
+link=M2C_FIELD(link,void **,8);
 while((u32)link!=end) {
 if(arg3<M2C_FIELD(link,s32 *,-0x54)) break;
 remaining-=M2C_FIELD(link,s32 *,-0x70)*M2C_FIELD(link,s32 *,-0x6C);
