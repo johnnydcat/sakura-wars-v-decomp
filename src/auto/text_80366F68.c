@@ -235,11 +235,6 @@ u8 lbl_80510450[0x100];
 u8 lbl_80510550[0x100];
 u8 lbl_80510650[32];
 #pragma force_active reset
-#pragma force_active on
-static u8 *const init75B94First = lbl_80510450;
-static u8 *const init75B94Second = lbl_80510550;
-static u8 *const init75B94Third = lbl_80510650;
-#pragma force_active reset
 #define init75B94 (*(Init75B94 *)lbl_80510650)
 extern char lbl_803D9ED8[];
 extern s32 lbl_80570A58,lbl_80570A5C,lbl_80570A64,lbl_80570A68,lbl_8056FAC0;
