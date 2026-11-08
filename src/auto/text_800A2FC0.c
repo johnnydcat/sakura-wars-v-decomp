@@ -17280,13 +17280,13 @@ s32 fn_800C51C8(void *arg0) {
 }
 
 #pragma global_optimizer off
+#pragma scheduling 750
 void *fn_800C51D0(void *arg0) {
 extern u8 lbl_803ECB00[];
 extern f32 lbl_80571F78;
 void *fn_8000D760(s32);
 void *obj;
 f32 value;
-s32 neg;
 M2C_FIELD(arg0,s32 *,4)=0;
 M2C_FIELD(arg0,s32 *,0)=0x45534142;
 M2C_FIELD(arg0,s32 *,8)=0;
@@ -17299,9 +17299,8 @@ M2C_FIELD(arg0,s32 *,0)=0x54534147;
 M2C_FIELD(arg0,s32 *,116)=0;
 M2C_FIELD(arg0,s32 *,120)=0;
 M2C_FIELD(arg0,s32 *,80)=0;
-neg=-1;
-M2C_FIELD(arg0,s32 *,84)=neg;
-M2C_FIELD(arg0,s32 *,72)=neg;
+M2C_FIELD(arg0,s32 *,84)=-1;
+M2C_FIELD(arg0,s32 *,72)=-1;
 M2C_FIELD(arg0,s32 *,76)=0;
 M2C_FIELD(arg0,s32 *,124)=0;
 M2C_FIELD(arg0,f32 *,0x5c)=value;
@@ -17318,6 +17317,7 @@ if(obj) return arg0;
 M2C_FIELD(arg0,u32 *,4)|=0x40000000;
 return arg0;
 }
+#pragma scheduling reset
 #pragma global_optimizer reset
 #pragma cplusplus on
 extern "C" void *fn_800C52C8(void *arg0, s32 arg1) {
@@ -34811,7 +34811,7 @@ M2C_UNK fn_800EC504(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 
 M2C_UNK fn_800EC560(s32 arg0) {
-    M2C_UNK fn_800ED39C(const void *, s32);
+    M2C_UNK fn_800ED39C();
     const void *temp_r31;
 
     temp_r31 = fn_800EC4A4(arg0);
