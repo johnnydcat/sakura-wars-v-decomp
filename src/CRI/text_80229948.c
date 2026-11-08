@@ -1013,11 +1013,11 @@ static inline void HookReport(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
 
     if (message == NULL) {
-        state->report.fn(state->report.arg, NULL);
+        HookReportInvoke(&state->report, NULL);
     } else {
         fn_80249920((s32) state->message, 0x100, (s32) message, 0xFF);
         if (state->report.fn != NULL) {
-            state->report.fn(state->report.arg, state->message);
+            HookReportInvoke(&state->report, state->message);
         }
     }
 }
@@ -10882,11 +10882,13 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  size=M2C_FIELD(arg0,s32*,0x24)*M2C_FIELD(arg0,s32*,0x10);
  DCInvalidateRange(M2C_FIELD(arg0,void**,8),size);
  total=M2C_FIELD(arg0,s32*,0x1C)+M2C_FIELD(arg0,s32*,0x24);
+ limit=M2C_FIELD(arg0,s32*,0x14);
  bytes=total*M2C_FIELD(arg0,s32*,0x10);
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
- if((limit=M2C_FIELD(arg0,s32*,0x14))<bytes) {
- tail=M2C_FIELD(arg0,u8**,8)+size-(excess=bytes-limit);
+ if(limit<bytes) {
+ excess=bytes-limit;
+ tail=M2C_FIELD(arg0,u8**,8)+size-excess;
  memset(tail,0,excess);
  fn_8034BE40(tail,excess);
  }
@@ -10902,6 +10904,7 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  M2C_FIELD(arg0,s32*,0x1C)=completed;
  M2C_FIELD(arg0,s32*,0x20)=bytes;
  lbl_804552C4[4]=0;
+
  }
  }
 }
@@ -15830,7 +15833,6 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
-#pragma opt_strength_reduction off
 #pragma cplusplus on
 extern "C" void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
@@ -15842,6 +15844,7 @@ extern "C" void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
+    volatile s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
@@ -15849,7 +15852,8 @@ extern "C" void fn_802494A4(s32 arg0) {
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         if (arg0 == 0) {
-            volatile s32 *settings = base + 4;
+            settings = base;
+            settings += 4;
             M2C_FIELD(settings, s32 *, 0x14) = 0x10;
             base[4] = 1;
             M2C_FIELD(settings, s32 *, 0x4) = 8;
@@ -15857,7 +15861,8 @@ extern "C" void fn_802494A4(s32 arg0) {
             M2C_FIELD(settings, s32 *, 0x10) = 0xE;
             M2C_FIELD(settings, s32 *, 0x18) = 0x18;
         } else {
-            volatile s32 *settings = base + 4;
+            settings = base;
+            settings += 4;
             M2C_FIELD(settings, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x10);
             base[4] = M2C_FIELD(arg0, s32 *, 0);
             M2C_FIELD(settings, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 4);
@@ -15883,7 +15888,6 @@ extern "C" void fn_802494A4(s32 arg0) {
     base[1]++;
 }
 #pragma cplusplus off
-#pragma opt_strength_reduction reset
 s32 fn_802495F0(void) {
     extern s32 lbl_8046219C[];
     return lbl_8046219C[0] != 0;
