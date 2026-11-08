@@ -2050,16 +2050,21 @@ static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s3
 #pragma dont_inline off
 s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  s32 fn_802A4C60(void*,void*,s32*,s32);
+ void fn_8029E540(void*,s32,s32);
  s32 info[7]; s32 cursor=arg2;
  s32 end=arg2+arg3;
+ s32 next, size, ok;
  if(!fn_802A4C60(arg0,arg1,&cursor,end))return 0;
  if(!InitTableA_802A4860(arg0,arg1,&cursor,end))return 0;
  if(!InitTableB_802A4860(arg0,arg1,&cursor,end))return 0;
- if(fn_802A2690(arg1,info)){
+if(fn_802A2690(arg1,info)){
  if(!InitPool_802A4860(arg0,0x44,&cursor,end,info[0],0x4B4))return 0;
  if(!InitPool_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
  if(!InitPool_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
- if(!InitHeap_802A4860(arg0,&cursor,end,info[1]))return 0;
+size=((s32*)info)[1]*0xD0;next=(size+cursor+3)&~3;
+ if(next-end>0)ok=0;
+ else{fn_8029E540((u8*)arg0+0xBC,cursor,size);ok=1;}
+ if(!ok)return 0;
  }
  M2C_FIELD(arg0,void**,0x10)=arg1;
  M2C_FIELD(arg0,s32*,0xE4)=arg2;
@@ -2144,14 +2149,39 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
     return 1;
 }
 
+static void SortList_802A4D90(u8 *list, void *a, void *b) {
+M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
+M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
+M2C_UNK fn_803519D0(s32);M2C_UNK fn_80351AB0(s32);
+s32 buckets[128][3];s32 end,removed,position,first;
+u8 *lock; s32 n; s32 *bucket;void *node; s32 priority;
+if(M2C_FIELD(list,u32*,0)<2) return;
+lock=list+12;
+fn_803519D0((s32)lock);
+fn_80215630(buckets,a,b,12,128);
+while(M2C_FIELD(list,s32*,0)){
+node=M2C_FIELD(list,void**,4);first=(s32)node;fn_802B1890((s32)list,&first);
+priority=M2C_FIELD(node,u8*,-0x58)+M2C_FIELD(node,s32*,-0xA0);
+priority=priority>127?127:(priority<0?0:priority);
+bucket=buckets[priority];position=(s32)(bucket+1);fn_802B1930((s32)bucket,&position,(s32)node);
+}
+bucket=buckets[0];n=0;
+do{if(bucket[0]){while(bucket[0]){
+node=(void*)bucket[1];removed=(s32)node;fn_802B1890((s32)bucket,&removed);
+end=(s32)list+4;fn_802B1930((s32)list,&end,(s32)node);
+}}n++;bucket+=3;}while(n<128);
+fn_80215728(buckets,b,12,128);fn_80351AB0((s32)lock);
+}
+
 #pragma push
 #pragma opt_loop_invariants off
 void fn_802A4D90(void *arg0) {
 void fn_802A6EF0(void*); M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
 M2C_UNK fn_803519D0(s32);M2C_UNK fn_80351AB0(s32);
-u8 *lock; s32 n; s32 *bucket;void *node; s32 priority;u32 i; s32 offset;
-for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x3C);offset+=100,i++)fn_802A6EF0((u8*)M2C_FIELD(arg0,void**,0x40)+offset);
+u8 *lock; s32 n; s32 *bucket;void *node; s32 priority;
+{u32 i; s32 offset;
+for(i=0,offset=0;i<M2C_FIELD(arg0,u32*,0x3C);offset+=100,i++)fn_802A6EF0((u8*)M2C_FIELD(arg0,void**,0x40)+offset);}
 if(M2C_FIELD(arg0,u32*,72)>=2){
 s32 buckets[128][3];s32 end,removed,position,first;
 lock=(u8*)arg0+84;
