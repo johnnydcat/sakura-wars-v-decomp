@@ -3559,29 +3559,30 @@ void fn_8022D9F4(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
  s32 fn_802355A8(void *);
  s32 fn_802355C0(s32);
  s32 fn_802436D4(void *);
+ void *self=arg0;
  s32 info;
  u8 *objects;
  void *first;
  s32 i;
  s32 count;
  s32 half;
- objects=arg0;
- info=(s32)arg0+0x1C;
+ objects=self;
+ info=(s32)self+0x1C;
  i=0;
- first=M2C_FIELD(arg0,void **,0xC);
- for(;i<fn_802355C0(M2C_FIELD(arg0,s32 *,4));info+=8,objects+=4,i++) {
+ first=M2C_FIELD(self,void **,0xC);
+ for(;i<fn_802355C0(M2C_FIELD(self,s32 *,4));info+=8,objects+=4,i++) {
  void **obj=M2C_FIELD(objects,void ***,0xC);
  M2C_FIELD(*obj,void (**)(void *,s32,s32,void *),0x18)(obj,0,0x4000,(void *)info);
  }
- *arg1=(M2C_FIELD(arg0,s32 *,0x1C)-fn_802436D4(first))/2;
- half=M2C_FIELD(arg0,s32 *,0x20)/2;
- count=M2C_FIELD(arg0,s32 *,0x38);
+ *arg1=(M2C_FIELD(self,s32 *,0x1C)-fn_802436D4(first))/2;
+ half=M2C_FIELD(self,s32 *,0x20)/2;
+ count=M2C_FIELD(self,s32 *,0x38);
  if(half<count) count=half;
  *arg2=count;
- count=M2C_FIELD(arg0,s32 *,0x3C);
- if(count>=0) *arg3=count-M2C_FIELD(arg0,s32 *,0x40);
+ count=M2C_FIELD(self,s32 *,0x3C);
+ if(count>=0) *arg3=count-M2C_FIELD(self,s32 *,0x40);
  else *arg3=0x1FFFFFFF;
- fn_802355A8(M2C_FIELD(arg0,void **,4));
+ fn_802355A8(M2C_FIELD(self,void **,4));
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
@@ -14071,29 +14072,27 @@ void fn_80244ED8(s32 arg0) {
 }
 
 #pragma use_lmw_stmw on
-#pragma global_optimizer off
-s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
+s32 fn_80244F60(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
  s32 fn_80245058(s32,s32,s32,s32);
  extern const u8 lbl_803CE0E0[440];
  HookState *state=&lbl_80460E38;
  s32 result;
- if(state->callbacks[0].fn) {
+ if(state->callbacks[0].fn){
  state->callbacks[0].fn(lbl_80460E48[1]);
- if(state->depth==0) state->state=1;
+ if(state->depth==0)state->state=1;
  ++state->depth;
  }
  result=fn_80245058(arg0,arg1,arg2,arg3);
- if(state->callbacks[1].fn) {
+ if(state->callbacks[1].fn){
  --state->depth;
- if(state->depth==0) {
- if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
+ if(state->depth==0){
+ if(state->state!=1)fn_80244E00(lbl_803CE0E0,state->state,1);
  state->state=0;
  }
- state->callbacks[1].fn(lbl_80460E48[3]);
+ HookCallback_Invoke(&state->callbacks[1]);
  }
  return result;
 }
-#pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 s32 fn_80245058(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern const u8 lbl_803CE0E0[440];
@@ -14149,32 +14148,29 @@ state->callbacks[1].fn(lbl_80460E48[3]);
 }
 }
 #pragma opt_loop_invariants reset
+#pragma use_lmw_stmw on
 M2C_UNK fn_80245390(M2C_UNK arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     M2C_UNK fn_80245488(s32, s32, s32, s32, s32);
     HookState *state;
-
     state = &lbl_80460E38;
     if (state->callbacks[0].fn != NULL) {
-        HookCallback_Invoke(&state->callbacks[0]);
-        if (state->depth == 0) {
-            state->state = 1;
-        }
+        state->callbacks[0].fn(lbl_80460E48[1]);
+        if (state->depth == 0) state->state = 1;
         state->depth = state->depth + 1;
     }
     fn_80245488(arg0, arg1, arg2, arg3, arg4);
     if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
-            if (state->state != 1) {
-                fn_80244E00(lbl_803CE0E0, state->state, 1);
-            }
+            if (state->state != 1) fn_80244E00(lbl_803CE0E0, state->state, 1);
             state->state = 0;
         }
-        HookCallback_Invoke(&state->callbacks[1]);
+        state->callbacks[1].fn(lbl_80460E48[3]);
     }
 }
+#pragma use_lmw_stmw reset
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw on
@@ -14498,10 +14494,14 @@ s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, voi
 }
 #pragma pop
 
+#pragma push
+#pragma global_optimizer off
 s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s16 value;
+s32 ret;
 arg0->unk2=1;
-if(fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C)<0) return 0;
+ret=fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C);
+if(ret<0) return 0;
 arg0->unk1C=0;
 arg0->unk26=0;
 arg0->unk24=0;
@@ -14521,6 +14521,7 @@ arg0->unk88=0;
 arg0->unk98=2;
 return value;
 }
+#pragma pop
 
 #pragma pop
 
@@ -28472,6 +28473,7 @@ f64 *row;
 f64 *col;
 f64 scale,v;
 s32 i,j;
+union {f64 d; s32 w[2];} uj, ui;
 t->handle=fn_8026C168();
 forward=&t->fwd[0][0];
 inverse=&t->inv[0][0];
@@ -28481,7 +28483,9 @@ scale=i==0?k[0]:k[1];
 row=forward;
 col=(f64 *)((u8 *)inverse+offset);
 for(j=0;j<8;j++){
-v=scale*fn_80224028(k[2]*i*(k[1]+j));
+ui.w[1]=i^0x80000000; ui.w[0]=0x43300000;
+uj.w[1]=j^0x80000000; uj.w[0]=0x43300000;
+v=scale*fn_80224028(k[2]*(ui.d-k[3])*(k[1]+(uj.d-k[3])));
 *row++=v;
 *col=v;
 col+=8;
@@ -38749,8 +38753,7 @@ else {scale=1000;rate=lbl_803D1EE0[index];}
 result=fn_802865DC(M2C_FIELD(lbl_80477270,s32 *,0x1A8),scale,rate);
 fn_80272DCC(&lock1);
 M2C_FIELD(arg0,s32 *,0x1044)+=result;
-M2C_FIELD(arg0,u8 *,0x106C);
-*(s32 *)((char *)arg0+0x106C)+=result;
+M2C_FIELD(arg0,s32 *,0x106C)=result+M2C_FIELD(arg0,s32 *,0x106C);
 fn_80272DD0(&lock1);
 result=fn_802865DC(M2C_FIELD(arg0,s32 *,0x1088),scale,rate);
 fn_80272DCC(&lock2);
@@ -46394,12 +46397,9 @@ void *fn_80290E2C(s32 arg0) {
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
     s32 begin;
-    s32 end;
 
-    begin = lbl_80415778[0];
-    end = offset[1];
     lbl_80570114 = (u8 *) arg0;
-    memcpy(dst, (u8 *) arg0 + begin, end - begin);
+    memcpy(dst, (u8 *) arg0 + lbl_80415778[0], lbl_80415778[1] - lbl_80415778[0]);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
     begin = offset[2];
