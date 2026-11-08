@@ -1272,6 +1272,7 @@ static inline s32 inline_8025A390(void *arg0) {
     lbl_80472384[0] = arg0;
     return 0;
 }
+static inline s32 *GetSub8027F204(void *self) { return (s32 *)((u8 *)self + 0xEB0); }
 static inline s32 inline_decrement(volatile s32 *count) {
     --*count;
     return *count;
@@ -11377,9 +11378,10 @@ void fn_80240B80(void);
 #pragma use_lmw_stmw on
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
-    u8 *self = arg0;
+    u8 *self;
     u8 *p;
     a = 0; b = 0; c = 0; d = 0;
+    self = arg0;
     if (M2C_FIELD(self, s32 *, 0x28)) {
         if ((s32)M2C_FIELD(self, u8 *, 3) == 1) {
             p = (u8 *)self + (M2C_FIELD(self, s32 *, 0x20) << 5);
@@ -14399,21 +14401,21 @@ M2C_UNK fn_80245CF0(void) {
 #pragma peephole off
 #pragma opt_propagation off
 M2C_UNK fn_80245DA8(void) {
-M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-HookState *state = &lbl_80460E38;
-s32 *counts;
-state->unk0--;
-if(state->unk0==0) {
-memset(state->running,0,0x20);
-memset(&state->callbacks[0],0,8);
-memset(&state->callbacks[1],0,8);
-memset(&state->extra[0],0,8);
-memset(&state->extra[1],0,8);
-counts=state->counts;
-*counts++=0; *counts++=0; *counts++=0; *counts++=0; *counts++=0; *counts=0;
-state->unk3F8=0;
-memset(&state->report,0,8);
-}
+ M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
+ HookState *state = &lbl_80460E38;
+ s32 *counts;
+ state->unk0--;
+ if(state->unk0==0) {
+ memset(state->running,0,0x20);
+ memset(&state->callbacks[0],0,8);
+ memset(&state->callbacks[1],0,8);
+ memset(&state->extra[0],0,8);
+ memset(&state->extra[1],0,8);
+ counts=(s32 *)((u32)state+0x3C8);
+ counts[0]=0;counts[1]=0;counts[2]=0;counts[3]=0;counts[4]=0;counts[5]=0;
+ state->unk3F8=0;
+ memset(&state->report,0,8);
+ }
 }
 #pragma push
 #pragma global_optimizer off
@@ -30930,15 +30932,39 @@ s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
-#pragma global_optimizer on
-#pragma dont_inline off
+#pragma push
+#pragma global_optimizer off
+#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_8026FE60(void *arg0) {
-ReleaseSlot_8026FE60(M2C_FIELD(arg0,s32 *,0x13B8),(void **)((u8 *)arg0+0x13CC));
-ReleaseSlot_8026FE60(M2C_FIELD(arg0,s32 *,0x142C),(void **)((u8 *)arg0+0x1440));
-ReleaseSlot_8026FE60(M2C_FIELD(arg0,s32 *,0x14A0),(void **)((u8 *)arg0+0x14B4));
+u8 *p;
+void *obj;
+p=(u8 *)arg0+0x13C8;
+if(M2C_FIELD(arg0,s32 *,0x13B8)==5) {
+obj=M2C_FIELD(p,void **,4);
+if(obj) {
+M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+M2C_FIELD(p,void **,4)=0;
 }
-#pragma dont_inline reset
-#pragma global_optimizer reset
+}
+p=(u8 *)arg0+0x143C;
+if(M2C_FIELD(arg0,s32 *,0x142C)==5) {
+obj=M2C_FIELD(p,void **,4);
+if(obj) {
+M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+M2C_FIELD(p,void **,4)=0;
+}
+}
+p=(u8 *)arg0+0x14B0;
+if(M2C_FIELD(arg0,s32 *,0x14A0)==5) {
+obj=M2C_FIELD(p,void **,4);
+if(obj) {
+M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
+M2C_FIELD(p,void **,4)=0;
+}
+}
+}
+#pragma pop
 void fn_8026FF2C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     void *temp_r10;
     s32 flag;
