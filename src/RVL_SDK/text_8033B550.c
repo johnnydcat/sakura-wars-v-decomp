@@ -12269,10 +12269,8 @@ if((u32)(scb[0x13]&3)>2U)scb[0x13]&=0xFC;
 M2C_FIELD(scb,u16*,2)=0;
 M2C_FIELD(scb,u16*,0)=0;
 for(p=(u16*)(scb+0xC);(u32)p<(u32)(Scb_804EE300+0x14);p++){
-s32 inv;
 M2C_FIELD(scb,u16*,0)+=*p;
-inv=~*p;
-M2C_FIELD(scb,u16*,2)+=inv;
+M2C_FIELD(scb,u16*,2)+=~(u32)*p;
 }
 }
 if((u32)arg1<M2C_FIELD(Scb_804EE300,u32*,0x40))M2C_FIELD(Scb_804EE300,u32*,0x40)=arg1;
@@ -15696,7 +15694,7 @@ s32 fn_803590F0(s32 arg0) {
 }
 
 s32 fn_80359100(char *key, char *out, s32 size) {
-u8 ch; char k; u32 n; s32 pos; s32 found; u32 i; u32 seed;
+u8 ch; char k; s32 found; u32 i; u32 seed; u32 n; s32 pos;
 seed=0x73B5DBFA; found=0; pos=0; n=0;
 for(i=0;i<256;i++) {
 ch=*((u8*)0x80000000+i+0x3800);
