@@ -1448,7 +1448,6 @@ s32 fn_8000C4E0(void *arg0) {
 struct Entry { u16 id; u8 pad2[2]; u8 used; u8 pad5[3]; s32 val; u8 body[0x11CC - 0xC]; };
 s32 fn_8000C5EC(void *);
 s32 i;
-struct Entry *e;
 u8 *p;
 if(!arg0) return 0;
 M2C_FIELD(arg0,u16*,0)=27;
@@ -1456,10 +1455,15 @@ M2C_FIELD(arg0,u16*,2)=6;
 if(!fn_8000C5EC(arg0)) return 0;
 p=arg0;
 for(i=0;i<6;i++) {
-e=(struct Entry *)(p+0xD3C4);
+((struct Entry *)(p+0xD3C4))[0].used=0;
+((struct Entry *)(p+0xD3C4))[1].used=0;
+((struct Entry *)(p+0xD3C4))[2].used=0;
+((struct Entry *)(p+0xD3C4))[3].used=0;
+((struct Entry *)(p+0xD3C4))[4].used=0;
+((struct Entry *)(p+0xD3C4))[5].used=0;
+((struct Entry *)(p+0xD3C4))[6].used=0;
+((struct Entry *)(p+0xD3C4))[7].used=0;
 p+=0x8E60;
-e[0].used=0;e[1].used=0;e[2].used=0;e[3].used=0;
-e[4].used=0;e[5].used=0;e[6].used=0;e[7].used=0;
 }
 M2C_FIELD(arg0,u8*,0x42A08)=0;
 M2C_FIELD(arg0,u8*,0x530F4)=0;
