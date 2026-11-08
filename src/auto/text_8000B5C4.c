@@ -657,10 +657,6 @@ static inline s32 SwapAngle_80032560(f32 v) {
 return fn_80381544(lbl_80571160 * v);
 }
 
-static inline s32 SwapAngleP_80032560(f32 *p) {
-    return fn_80381544(lbl_80571160 * SwapF32p_8004747C(p));
-}
-
 static inline s32 SwapAngle_80031FD4(f32 v) {
     return fn_80381544(lbl_80571158 * v);
 }
@@ -32027,8 +32023,6 @@ void fn_803A1100(s32,s32);
 void fn_803A12B0(void*,void*,f32);
 M2C_UNK fn_8039EBFC(M2C_UNK,M2C_UNK,s32);
 extern const f32 lbl_80571500,lbl_80571504;
-u32 mode;
-void *data;
 f32 vec[4];
 u32 bitsd0;f32 rawd0;
 u32 bitsc8;f32 rawc8;
@@ -32058,6 +32052,8 @@ u32 bits10;f32 raw10;
 u32 bits8;f32 raw8;
 f32 x,y,z,lo,hi,base;
 f32 size;
+void *data;
+u32 mode;
 if(!arg1)return 0;
 M2C_FIELD(arg1,s32*,0x50)=0;
 fn_803A1010((u8*)arg1+0x20,arg2);
