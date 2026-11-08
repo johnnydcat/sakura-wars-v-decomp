@@ -137,6 +137,12 @@ static inline s32 VariantInt2E3C(const Variant *v) {
     return 0;
 }
 
+static inline s32 VariantIntOfType93E8(const Variant *v, s32 type) {
+    if (type == 0) return v->value.i;
+    if (type == 1) return (s32)v->value.f;
+    return 0;
+}
+
 
 
 
@@ -1623,8 +1629,9 @@ void fn_801F151C(void *arg0) {
     void fn_801F3280(u32, s32);
     extern char lbl_803C7628[];
     extern void *lbl_8043B948[4];
-    u8 *cursor;
     s32 k;
+    u8 *cursor;
+    s32 r;
 
     switch (M2C_FIELD(arg0, s32 *, 0x1C0)) {
     default:
@@ -1633,7 +1640,6 @@ void fn_801F151C(void *arg0) {
     case 0: {
         u8 *q;
         s32 i;
-        s32 r;
         for (q = arg0, i = 0; i < M2C_FIELD(arg0, s32 *, 0x1B8); q += 4, i++) {
             r = fn_8001BB14(0xD0);
             if (r != 0) {
@@ -1649,7 +1655,6 @@ void fn_801F151C(void *arg0) {
         s32 data;
         u8 *q;
         s32 j;
-        s32 r;
         data = M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x48);
         if (data == 0) goto error;
         if (M2C_FIELD(arg0, s32 *, 0x1CC) == 0) {
@@ -1732,7 +1737,6 @@ void fn_801F151C(void *arg0) {
         return;
     }
     case 6: {
-        s32 r;
         void *pad;
         if (M2C_FIELD(arg0, s32 *, 0x1B4) >= 4) {
             fn_8000FB90(0);
@@ -5663,13 +5667,10 @@ void fn_801F93E8(void *arg0) {
         ((Variant *)((u8 *)arg0 + 0x50))->obj = NULL;
     }
     if (tgt != NULL) {
-        switch (VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28))) {
+        switch (VARIANT_INT((Variant *)((u8 *)arg0 + 0x28))) {
         case 2:
         case 3:
-            {
-            s32 a = VariantInt2E3C((Variant *)((u8 *)arg0 + 0x14));
-            fn_801E98FC(mgr, a, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x3C)));
-            }
+            fn_801E98FC(mgr, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x14)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x3C)));
             fn_801F4FFC(tgt, VariantInt2E3C((Variant *)((u8 *)arg0 + 0x28)), VariantInt2E3C((Variant *)((u8 *)arg0 + 0x3C)), 0);
             break;
         case 4:
@@ -5718,7 +5719,6 @@ void fn_801F93E8(void *arg0) {
         }
     }
 }
-#pragma pop
 
 void fn_801F99C4(void *arg0) {
 s32 fn_80095D1C(s32);
