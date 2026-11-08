@@ -14457,7 +14457,7 @@ void fn_80245DA8(void) {
 #pragma push
 #pragma global_optimizer on
 #pragma peephole on
-#pragma opt_propagation off
+#pragma opt_propagation on
 #pragma opt_strength_reduction on
 #pragma opt_common_subs on
 s32 fn_80245E70(s32 *arg0) {
@@ -23272,14 +23272,15 @@ void fn_802580C8(void) {
     extern void fn_8025ED50();
     extern void fn_8025F704();
     extern u8 lbl_80471E28[];
+    
 
     memset(&((Unk802580C8Entry*)lbl_80471E28)[0], 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8B), 0, 0x50);
     memset(((Unk802580C8Entry*)table802580C8C), 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8D), 0, 0x28);
     memset(((Unk802580C8Entry*)table802580C8E), 0, 0x28);
-
-    ((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
+    
+((Unk802580C8Entry*)lbl_80471E28)[0].unk4 = fn_8025ED50;
     ((Unk802580C8Entry*)lbl_80471E28)[0].unk8 = fn_8025ED50;
     ((Unk802580C8Entry*)lbl_80471E28)[0].unkC = fn_8025F704;
     ((Unk802580C8Entry*)table802580C8B)[0].unk4 = fn_8025DFF0;
