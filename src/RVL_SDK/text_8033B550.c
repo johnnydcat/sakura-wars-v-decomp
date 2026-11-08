@@ -7939,11 +7939,10 @@ s32 OSGetConsoleType(void) {
 static inline void ClearArenaRange(u32 size, u32 start) {
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
-    u32 flush, len;
-    len = size;
-    if (len > 0x40000) flush = start + (len - 0x40000); else flush = start;
-    DCZeroRange((u8*)start, len);
-    DCFlushRange((void*)flush, 0x40000);
+    u32 address = start;
+    if (size > 0x40000) start = address + (size - 0x40000); else start = address;
+    DCZeroRange((u8*)address, size);
+    DCFlushRange((void*)start, 0x40000);
 }
 void ClearArena(void){
 extern s32 __OSRebootParams[7];
@@ -9657,19 +9656,26 @@ return 0;
 
 #pragma push
 #pragma global_optimizer on
-s32 fn_8034D510(u8 *base,s32 arg1,s32 *paths) {
+s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  char *strcpy(char *,const char *);
  u32 strlen(const char *);
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
- memset(base,0,0x2000);
+ s32 *dst;
+ s32 *paths;
+ s32 n;
+ u8 *base;
+ u8 *top;
+ s32 *entry;
+ u32 j;
+ base=(u8*)arg0;
+ paths=arg2;
+ memset(arg0,0,0x2000);
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
- u8 *top=base+0x2000;
- s32 n=arg1;
- s32 *entry=paths+arg1;
- s32 *dst;
- u32 j;
+ n=arg1;
+ top=base+0x2000;
+ entry=paths+arg1;
  while(--arg1, --entry, arg1>=0) {
  if(arg1<2 || arg1%2) {
  u8 *s=(u8*)*entry;
