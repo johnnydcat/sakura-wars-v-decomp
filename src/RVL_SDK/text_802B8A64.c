@@ -9985,8 +9985,35 @@ lbl_805703DC=0;
 OSClearContext(context);OSSetCurrentContext(arg1);
 }
 
-void fn_802D37C0(s32 callback) {
-    ((void (*)(void))callback)();
+extern u32 lbl_80570408;
+extern s32 lbl_8057040C;
+asm void fn_802D37C0(s32 callback) {
+    nofralloc
+    stwu r1, -0x10(r1)
+    mflr r0
+    stw r0, 0x14(r1)
+    stw r31, 0xc(r1)
+    mr r31, r1
+    mr r31, r3
+    lis r5, lbl_80570408@ha
+    addi r5, r5, lbl_80570408@l
+    stw r1, 0x0(r5)
+    lis r5, lbl_8057040C@ha
+    addi r5, r5, lbl_8057040C@l
+    lwz r1, 0x0(r5)
+    subi r1, r1, 0x8
+    mtlr r31
+    blrl
+    lis r5, lbl_80570408@ha
+    addi r5, r5, lbl_80570408@l
+    lwz r1, 0x0(r5)
+    mr r10, r1
+    lwz r31, 0xc(r10)
+    lwz r10, 0x0(r1)
+    lwz r0, 0x4(r10)
+    mr r1, r10
+    mtlr r0
+    blr
 }
 
 void fn_802D3830(void) {
@@ -10748,8 +10775,10 @@ asm void PPCMtmsr(u32 msr) {
     blr
 }
 
-s32 PPCMfhid0(void) {
-    return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */);
+asm s32 PPCMfhid0(void) {
+    nofralloc
+    mfspr r3, 1008
+    blr
 }
 
 asm M2C_UNK fn_802D5340(s32 arg0) {
@@ -10758,8 +10787,10 @@ asm M2C_UNK fn_802D5340(s32 arg0) {
     blr
 }
 
-u32 PPCMfl2cr(void) {
-    return 0;
+asm u32 PPCMfl2cr(void) {
+    nofralloc
+    mfspr r3, 1017
+    blr
 }
 
 asm void PPCMtl2cr(u32 l2cr) {
@@ -10768,63 +10799,100 @@ asm void PPCMtl2cr(u32 l2cr) {
     blr
 }
 
-s32 PPCMtdec(void) {
-    return M2C_ERROR(/* unknown instruction: mtdec $r3 */);
+asm s32 PPCMtdec(void) {
+    nofralloc
+    mtdec r3
+    blr
 }
 
-void fn_802D5380(void) {
-    M2C_ERROR(/* unknown instruction: sc */);
+asm void fn_802D5380(void) {
+    nofralloc
+    sc
+    blr
 }
 
-void PPCHalt(void) {
-    M2C_SYNC();
-loop_1:
-    goto loop_1;
+asm void PPCHalt(void) {
+    nofralloc
+    sync
+L_802D5394:
+    nop
+    li r3, 0x0
+    nop
+    b L_802D5394
 }
 
-void PPCMtmmcr0(void) {
-    M2C_ERROR(/* unknown instruction: mtspr MMCR0, $r3 */);
+asm void PPCMtmmcr0(void) {
+    nofralloc
+    mtspr 952, r3
+    blr
 }
 
-void PPCMtmmcr1(void) {
-    M2C_ERROR(/* unknown instruction: mtspr MMCR1, $r3 */);
+asm void PPCMtmmcr1(void) {
+    nofralloc
+    mtspr 956, r3
+    blr
 }
 
-void PPCMtpmc1(void) {
-    M2C_ERROR(/* unknown instruction: mtspr PMC1, $r3 */);
+asm void PPCMtpmc1(void) {
+    nofralloc
+    mtspr 953, r3
+    blr
 }
 
-void PPCMtpmc2(void) {
-    M2C_ERROR(/* unknown instruction: mtspr PMC2, $r3 */);
+asm void PPCMtpmc2(void) {
+    nofralloc
+    mtspr 954, r3
+    blr
 }
 
-void PPCMtpmc3(void) {
-    M2C_ERROR(/* unknown instruction: mtspr PMC3, $r3 */);
+asm void PPCMtpmc3(void) {
+    nofralloc
+    mtspr 957, r3
+    blr
 }
 
-void PPCMtpmc4(void) {
-    M2C_ERROR(/* unknown instruction: mtspr PMC4, $r3 */);
+asm void PPCMtpmc4(void) {
+    nofralloc
+    mtspr 958, r3
+    blr
 }
 
-s32 PPCMffpscr(void) {
-    f64 f;
-    f = __mffs();
-    return M2C_FIELD(&f, s32 *, 4);
+asm s32 PPCMffpscr(void) {
+    nofralloc
+    stwu r1, -0x20(r1)
+    stfd f31, 0x18(r1)
+    mffs f31
+    stfd f31, 0x8(r1)
+    lfd f31, 0x18(r1)
+    lwz r3, 0xc(r1)
+    addi r1, r1, 0x20
+    blr
 }
 
-void PPCMtfpscr(s32 arg0) {
- f64 f;
- M2C_FIELD(&f, s32 *, 0) = 0;
- M2C_FIELD(&f, s32 *, 4) = arg0;
- __mtfsf(255, f);
+asm void PPCMtfpscr(s32 arg0) {
+    nofralloc
+    stwu r1, -0x20(r1)
+    stfd f31, 0x18(r1)
+    li r4, 0x0
+    stw r4, 0x8(r1)
+    stw r3, 0xc(r1)
+    lfd f31, 0x8(r1)
+    mtfsf 255, f31
+    lfd f31, 0x18(r1)
+    addi r1, r1, 0x20
+    blr
 }
 
-s32 PPCMfhid2(void) {
-    return M2C_ERROR(/* unknown instruction: mfspr $r3, HID2 */);
+asm s32 PPCMfhid2(void) {
+    nofralloc
+    mfspr r3, 920
+    blr
 }
 
-void PPCMthid2(void) {
-    M2C_ERROR(/* unknown instruction: mtspr HID2, $r3 */);
+asm void PPCMthid2(void) {
+    nofralloc
+    mtspr 920, r3
+    blr
 }
 
 #pragma intrinsic on
@@ -10840,19 +10908,37 @@ void PPCDisableSpeculation(void) {
     fn_802D5340(PPCMfhid0() | 0x200);
 }
 
-void PPCSetFpNonIEEEMode(void) {
-    M2C_ERROR(/* unknown instruction: mtfsb1 cr7gt */);
+asm void PPCSetFpNonIEEEMode(void) {
+    nofralloc
+    mtfsb1 29
+    blr
 }
 
-void PPCMthid4(u32 arg0) {
-    void OSReport(const char *, ...);
-    if (arg0 & 0x80000000) {
-        __mtspr(1011, arg0);
-    } else {
-        OSReport(lbl_8041A7F0);
-        arg0 |= 0x80000000;
-        __mtspr(1011, arg0);
-    }
+void OSReport(const char *, ...);
+asm void PPCMthid4(u32 arg0) {
+    nofralloc
+    stwu r1, -0x10(r1)
+    mflr r0
+    stw r0, 0x14(r1)
+    clrrwi. r0, r3, 31
+    stw r31, 0xc(r1)
+    mr r31, r3
+    beq L_802D5504
+    mtspr 1011, r3
+    b L_802D551C
+L_802D5504:
+    lis r3, lbl_8041A7F0@ha
+    addi r3, r3, lbl_8041A7F0@l
+    crclr 6
+    bl OSReport
+    oris r31, r31, 0x8000
+    mtspr 1011, r31
+L_802D551C:
+    lwz r0, 0x14(r1)
+    lwz r31, 0xc(r1)
+    mtlr r0
+    addi r1, r1, 0x10
+    blr
 }
 
 #pragma global_optimizer on

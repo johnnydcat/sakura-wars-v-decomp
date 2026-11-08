@@ -847,12 +847,13 @@ extern "C" void fn_803B0B20(void *arg0) {
 #pragma dont_inline on
 #pragma optimization_level 1
 #pragma scheduling off
-void fn_803B0B70(void *arg0) {
- void fn_803B0B20(void *);
- u8 *base=(u8*)arg0;
- u32 offset=0x160;
- offset=*(s32*)(base+offset);
- fn_803B0B20(base+offset-0x50);
+asm void fn_803B0B70(void *arg0) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x50
+    b fn_803B0B20
 }
 #pragma pop
 

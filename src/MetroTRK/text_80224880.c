@@ -706,6 +706,25 @@ fn_80224B4C(&ring->lock);
 return 0;
 }
 
+asm M2C_UNK fn_80224D90(void *, M2C_UNK) {
+    nofralloc
+    lis r5, 0xffff
+    ori r5, r5, 0xfff1
+    and r5, r5, r3
+    subf r3, r5, r3
+    add r4, r4, r3
+L_80224DA4:
+    dcbst r0, r5
+    dcbf r0, r5
+    sync
+    icbi r0, r5
+    addic r5, r5, 0x8
+    subic. r4, r4, 0x8
+    bge L_80224DA4
+    isync
+    blr
+}
+
 void TRK_main(void) {
     s32 TRKInitializeNub(void);
     void TRKNubWelcome(void);
@@ -871,9 +890,50 @@ void InitMetroTRK(s32 arg0, s32 arg1, s32 channel) {
 }
 
 #pragma use_lmw_stmw on
-void InitMetroTRK_BBA(void) {
 s32 InitMetroTRKCommTable(s32);
-if (InitMetroTRKCommTable(2) != 1) TRK_main();
+void TRKSaveExtended1Block(void);
+extern u8 _db_stack_addr[];
+extern u8 gTRKCPUState[1072];
+asm void InitMetroTRK_BBA(void) {
+    nofralloc
+    subi r1, r1, 0x4
+    stw r3, 0x0(r1)
+    lis r3, gTRKCPUState@h
+    ori r3, r3, gTRKCPUState@l
+    stmw r0, 0x0(r3)
+    lwz r4, 0x0(r1)
+    addi r1, r1, 0x4
+    stw r1, 0x4(r3)
+    stw r4, 0xc(r3)
+    mflr r4
+    stw r4, 0x84(r3)
+    stw r4, 0x80(r3)
+    mfcr r4
+    stw r4, 0x88(r3)
+    mfmsr r4
+    ori r3, r4, 0x8000
+    mtmsr r3
+    mtsrr1 r4
+    bl TRKSaveExtended1Block
+    lis r3, gTRKCPUState@h
+    ori r3, r3, gTRKCPUState@l
+    opword 0xB8030000
+    li r0, 0x0
+    mtspr 1010, r0
+    mtspr 1013, r0
+    lis r1, _db_stack_addr@h
+    ori r1, r1, _db_stack_addr@l
+    li r3, 0x2
+    bl InitMetroTRKCommTable
+    cmpwi r3, 0x1
+    bne L_80225398
+    lwz r4, 0x84(r3)
+    mtlr r4
+    opword 0xB8030000
+    blr
+L_80225398:
+    b TRK_main
+    blr
 }
 #pragma use_lmw_stmw reset
 
@@ -951,9 +1011,45 @@ void fn_80225588(void) {
     OSResetSystem(0, 0, 0);
 }
 
-void TRKLoadContext(void *context, s32 arg1) {
- u16 state = M2C_FIELD(context,u16 *,0x1A2);
- if(state & 2) M2C_FIELD(context,u16 *,0x1A2)=state & ~2;
+void TRKInterruptHandler(void);
+asm void TRKLoadContext(void *context, s32 arg1) {
+    nofralloc
+    lwz r0, 0x0(r3)
+    lwz r1, 0x4(r3)
+    lwz r2, 0x8(r3)
+    lhz r5, 0x1a2(r3)
+    rlwinm. r6, r5, 0, 30, 30
+    beq L_802255C0
+    rlwinm r5, r5, 0, 31, 29
+    sth r5, 0x1a2(r3)
+    lmw r5, 0x14(r3)
+    b L_802255C4
+L_802255C0:
+    lmw r13, 0x34(r3)
+L_802255C4:
+    mr r31, r3
+    mr r3, r4
+    lwz r4, 0x80(r31)
+    mtcrf 255, r4
+    lwz r4, 0x84(r31)
+    mtlr r4
+    lwz r4, 0x88(r31)
+    mtctr r4
+    lwz r4, 0x8c(r31)
+    mtxer r4
+    mfmsr r4
+    rlwinm r4, r4, 0, 17, 15
+    rlwinm r4, r4, 0, 31, 29
+    mtmsr r4
+    mtsprg 1, r2
+    lwz r4, 0xc(r31)
+    mtsprg 2, r4
+    lwz r4, 0x10(r31)
+    mtsprg 3, r4
+    lwz r2, 0x198(r31)
+    lwz r4, 0x19c(r31)
+    lwz r31, 0x7c(r31)
+    b TRKInterruptHandler
 }
 
 void TRKEXICallBack(s16 arg0, void *ctx) {
@@ -2651,6 +2747,52 @@ return err;
 #pragma global_optimizer reset
 #pragma use_lmw_stmw reset
 
+extern u8 gTRKExceptionStatus_8040C3D0[16];
+asm void TRKExceptionHandler(void) {
+    nofralloc
+    lis r2, gTRKExceptionStatus_8040C3D0@h
+    ori r2, r2, gTRKExceptionStatus_8040C3D0@l
+    sth r3, 0x8(r2)
+    mfsrr0 r3
+    stw r3, 0x0(r2)
+    lhz r3, 0x8(r2)
+    cmpwi r3, 0x200
+    beq L_80228B40
+    cmpwi r3, 0x300
+    beq L_80228B40
+    cmpwi r3, 0x400
+    beq L_80228B40
+    cmpwi r3, 0x600
+    beq L_80228B40
+    cmpwi r3, 0x700
+    beq L_80228B40
+    cmpwi r3, 0x800
+    beq L_80228B40
+    cmpwi r3, 0x1000
+    beq L_80228B40
+    cmpwi r3, 0x1100
+    beq L_80228B40
+    cmpwi r3, 0x1200
+    beq L_80228B40
+    cmpwi r3, 0x1300
+    beq L_80228B40
+    b L_80228B4C
+L_80228B40:
+    mfsrr0 r3
+    addi r3, r3, 0x4
+    mtsrr0 r3
+L_80228B4C:
+    lis r2, gTRKExceptionStatus_8040C3D0@h
+    ori r2, r2, gTRKExceptionStatus_8040C3D0@l
+    li r3, 0x1
+    stb r3, 0xd(r2)
+    mfsprg r3, 3
+    mtcrf 255, r3
+    mfsprg r2, 1
+    mfsprg r3, 2
+    rfi
+}
+
 void TRKPostInterruptEvent(void) {
     extern u8 gTRKState[164];
     extern u8 gTRKCPUState[1072];
@@ -2683,6 +2825,87 @@ void TRKPostInterruptEvent(void) {
     }
     fn_80225B40(event, type);
     fn_80225A74(event);
+}
+
+void TRKInterruptHandlerEnableInterrupts(void);
+extern u8 gTRKState[164];
+asm M2C_UNK TRKSwapAndGo(void) {
+    nofralloc
+    lis r3, gTRKState@h
+    ori r3, r3, gTRKState@l
+    stmw r0, 0x0(r3)
+    mfmsr r0
+    stw r0, 0x8c(r3)
+    mflr r0
+    stw r0, 0x80(r3)
+    mfctr r0
+    stw r0, 0x84(r3)
+    mfxer r0
+    stw r0, 0x88(r3)
+    mfdsisr r0
+    stw r0, 0x94(r3)
+    mfdar r0
+    stw r0, 0x90(r3)
+    li r1, -0x7ffe
+    nor r1, r1, r1
+    mfmsr r3
+    and r3, r3, r1
+    mtmsr r3
+    lis r2, gTRKState@h
+    ori r2, r2, gTRKState@l
+    lwz r2, 0xa0(r2)
+    lbz r2, 0x0(r2)
+    cmpwi r2, 0x0
+    beq L_80228CA4
+    lis r2, gTRKState@h
+    ori r2, r2, gTRKState@l
+    li r3, 0x1
+    stb r3, 0x9c(r2)
+    b TRKInterruptHandlerEnableInterrupts
+L_80228CA4:
+    lis r2, gTRKExceptionStatus_8040C3D0@h
+    ori r2, r2, gTRKExceptionStatus_8040C3D0@l
+    li r3, 0x0
+    stb r3, 0xc(r2)
+    bl TRKRestoreExtended1Block
+    lis r2, gTRKCPUState@h
+    ori r2, r2, gTRKCPUState@l
+    lmw r27, 0x80(r2)
+    mtsrr0 r27
+    mtlr r28
+    mtcrf 255, r29
+    mtctr r30
+    mtxer r31
+    lmw r3, 0xc(r2)
+    lwz r0, 0x0(r2)
+    lwz r1, 0x4(r2)
+    lwz r2, 0x8(r2)
+    rfi
+}
+
+asm void TRKInterruptHandlerEnableInterrupts(void) {
+    nofralloc
+    lis r2, gTRKState@h
+    ori r2, r2, gTRKState@l
+    lwz r0, 0x8c(r2)
+    sync
+    mtmsr r0
+    sync
+    lwz r0, 0x80(r2)
+    mtlr r0
+    lwz r0, 0x84(r2)
+    mtctr r0
+    lwz r0, 0x88(r2)
+    mtxer r0
+    lwz r0, 0x94(r2)
+    mtdsisr r0
+    lwz r0, 0x90(r2)
+    mtdar r0
+    lmw r3, 0xc(r2)
+    lwz r0, 0x0(r2)
+    lwz r1, 0x4(r2)
+    lwz r2, 0x8(r2)
+    b TRKPostInterruptEvent
 }
 
 s32 TRKTargetInterrupt(s32 *arg0) {
@@ -2949,14 +3172,30 @@ void fn_80229570(s32 arg0, s32 arg1, s32 arg2) {
 
 #pragma push
 #pragma optimization_level 0
-void fn_80229618(f64 *arg0) {
-    *arg0 = __mffs();
+asm void fn_80229618(f64 *arg0) {
+    nofralloc
+    stwu r1, -0x40(r1)
+    stfd f31, 0x10(r1)
+    psq_st f31, 0x20(r1), 0, 0
+    mffs f31
+    stfd f31, 0x0(r3)
+    psq_l f31, 0x20(r1), 0, 0
+    lfd f31, 0x10(r1)
+    addi r1, r1, 0x40
+    blr
 }
 #pragma pop
-void fn_8022963C(f64 *arg0) {
-    register f64 f = *arg0;
-
-    __mtfsf(255, f);
+asm void fn_8022963C(f64 *arg0) {
+    nofralloc
+    stwu r1, -0x40(r1)
+    stfd f31, 0x10(r1)
+    psq_st f31, 0x20(r1), 0, 0
+    lfd f31, 0x0(r3)
+    mtfsf 255, f31
+    psq_l f31, 0x20(r1), 0, 0
+    lfd f31, 0x10(r1)
+    addi r1, r1, 0x40
+    blr
 }
 
 #pragma use_lmw_stmw on

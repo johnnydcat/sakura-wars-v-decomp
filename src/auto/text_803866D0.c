@@ -13000,30 +13000,49 @@ f32 fn_803A10FC(const f32 *arg0, const f32 *arg1) {
     return fn_80346B00(arg0, arg1);
 }
 
-M2C_UNK fn_803A1100(f32 *arg0, f32 *arg1) {
-    void fn_80346A60(f32 *, f32 *);
-    extern f32 lbl_80575C10;
-    f32 input[3];
-    f32 output[3];
-    f32 z;
-    f32 y;
-    f32 x;
-    x = arg1[0];
-    y = arg1[1];
-    z = arg1[2];
-    input[0] = x;
-    input[1] = y;
-    input[2] = z;
-    if ((x*x + z*z) + y*y > lbl_80575C10) {
-        fn_80346A60(input, output);
-        arg0[0] = output[0];
-        arg0[1] = output[1];
-        arg0[2] = output[2];
-    } else {
-        arg0[0] = x;
-        arg0[1] = y;
-        arg0[2] = z;
-    }
+void fn_80346A60(f32 *, f32 *);
+extern f32 lbl_80575C10;
+asm M2C_UNK fn_803A1100(f32 *arg0, f32 *arg1) {
+    nofralloc
+    stwu r1, -0x30(r1)
+    mflr r0
+    lfs f3, 0x0(r4)
+    stw r0, 0x34(r1)
+    addi r5, r1, 0x14
+    lfs f2, 0x4(r4)
+    stw r31, 0x2c(r1)
+    mr r31, r3
+    lfs f1, 0x8(r4)
+    stfs f3, 0x14(r1)
+    lfs f0, lbl_80575C10(r0)
+    stfs f2, 0x18(r1)
+    psq_l f5, 0x0(r5), 0, 0
+    stfs f1, 0x1c(r1)
+    ps_mul f5, f5, f5
+    ps_madd f4, f1, f1, f5
+    ps_sum0 f4, f4, f5, f5
+    fcmpo cr0, f4, f0
+    ble L_803A1174
+    mr r3, r5
+    addi r4, r1, 0x8
+    bl fn_80346A60
+    lfs f0, 0x8(r1)
+    stfs f0, 0x0(r31)
+    lfs f0, 0xc(r1)
+    stfs f0, 0x4(r31)
+    lfs f0, 0x10(r1)
+    stfs f0, 0x8(r31)
+    b L_803A1180
+L_803A1174:
+    stfs f3, 0x0(r3)
+    stfs f2, 0x4(r3)
+    stfs f1, 0x8(r3)
+L_803A1180:
+    lwz r0, 0x34(r1)
+    lwz r31, 0x2c(r1)
+    mtlr r0
+    addi r1, r1, 0x30
+    blr
 }
 
 f32 fn_803A1194(const f32 *arg0) {

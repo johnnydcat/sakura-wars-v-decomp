@@ -269,50 +269,487 @@ asm void fn_80345F70(const void* a, const void* b, void* ab) {
     blr
 }
 
-s32 fn_80346090(void *arg0) {
-    M2C_ERROR(/* unknown instruction: ps_merge10 $f6, $f1, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_merge10 $f7, $f3, $f2 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f11, $f3, $f6 */);
-    M2C_ERROR(/* unknown instruction: ps_merge10 $f8, $f5, $f4 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f13, $f5, $f7 */);
-    M2C_ERROR(/* unknown instruction: ps_msub $f11, $f1, $f7, $f11 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f12, $f1, $f8 */);
-    M2C_ERROR(/* unknown instruction: ps_msub $f13, $f3, $f8, $f13 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f10, $f3, $f4 */);
-    M2C_ERROR(/* unknown instruction: ps_msub $f12, $f5, $f6, $f12 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f7, $f0, $f13 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f9, $f0, $f5 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f8, $f1, $f2 */);
-    M2C_ERROR(/* unknown instruction: ps_madd $f7, $f2, $f12, $f7 */);
-    M2C_ERROR(/* unknown instruction: ps_sub $f6, $f6, $f6 */);
-    M2C_ERROR(/* unknown instruction: ps_msub $f10, $f2, $f5, $f10 */);
-    M2C_ERROR(/* unknown instruction: ps_madd $f7, $f4, $f11, $f7 */);
-    M2C_ERROR(/* unknown instruction: ps_msub $f9, $f1, $f4, $f9 */);
-    M2C_ERROR(/* unknown instruction: ps_msub $f8, $f0, $f3, $f8 */);
-    M2C_ERROR(/* unknown instruction: ps_cmpo0 $cr0, $f7, $f6 */);
-    if (M2C_ERROR(/* Read from unset register $cr0_eq */)) {
-        return 0;
-    }
-    M2C_ERROR(/* unknown instruction: ps_add $f6, $f0, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f5, $f7, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_nmsub $f0, $f0, $f5, $f6 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f13, $f13, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f12, $f12, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f11, $f11, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_merge00 $f5, $f13, $f12 */);
-    M2C_ERROR(/* unknown instruction: ps_merge11 $f4, $f13, $f12 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f6, $f13, $f1 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f10, $f10, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f9, $f9, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_madd $f6, $f12, $f2, $f6 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f8, $f8, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_nmadd $f6, $f11, $f3, $f6 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f7, $f10, $f1 */);
-    M2C_ERROR(/* unknown instruction: ps_merge00 $f5, $f11, $f6 */);
-    M2C_ERROR(/* unknown instruction: ps_madd $f7, $f9, $f2, $f7 */);
-    M2C_ERROR(/* unknown instruction: ps_merge11 $f4, $f11, $f6 */);
-    M2C_ERROR(/* unknown instruction: ps_nmadd $f7, $f8, $f3, $f7 */);
-    return 1;
+extern const f32 lbl_80575524;
+asm void fn_80346040(void) {
+    nofralloc
+    psq_l f1, 0x0(r3), 0, 0
+    psq_l f2, 0x10(r3), 0, 0
+    lfs f0, lbl_80575524(r0)
+    ps_merge00 f4, f1, f2
+    psq_l f3, 0x8(r3), 1, 0
+    ps_merge11 f5, f1, f2
+    psq_l f2, 0x18(r3), 1, 0
+    psq_l f1, 0x20(r3), 0, 0
+    ps_merge00 f2, f3, f2
+    psq_st f4, 0x0(r4), 0, 0
+    ps_merge00 f4, f1, f0
+    lfs f3, 0x28(r3)
+    psq_st f5, 0x10(r4), 0, 0
+    ps_merge10 f5, f1, f0
+    stfs f0, 0x2c(r4)
+    psq_st f2, 0x20(r4), 0, 0
+    psq_st f4, 0x8(r4), 0, 0
+    psq_st f5, 0x18(r4), 0, 0
+    stfs f3, 0x28(r4)
+    blr
+}
+
+asm s32 fn_80346090(void *arg0) {
+    nofralloc
+    psq_l f0, 0x0(r3), 1, 0
+    psq_l f1, 0x4(r3), 0, 0
+    psq_l f2, 0x10(r3), 1, 0
+    ps_merge10 f6, f1, f0
+    psq_l f3, 0x14(r3), 0, 0
+    psq_l f4, 0x20(r3), 1, 0
+    ps_merge10 f7, f3, f2
+    psq_l f5, 0x24(r3), 0, 0
+    ps_mul f11, f3, f6
+    ps_merge10 f8, f5, f4
+    ps_mul f13, f5, f7
+    ps_msub f11, f1, f7, f11
+    ps_mul f12, f1, f8
+    ps_msub f13, f3, f8, f13
+    ps_mul f10, f3, f4
+    ps_msub f12, f5, f6, f12
+    ps_mul f7, f0, f13
+    ps_mul f9, f0, f5
+    ps_mul f8, f1, f2
+    ps_madd f7, f2, f12, f7
+    ps_sub f6, f6, f6
+    ps_msub f10, f2, f5, f10
+    ps_madd f7, f4, f11, f7
+    ps_msub f9, f1, f4, f9
+    ps_msub f8, f0, f3, f8
+    ps_cmpo0 cr0, f7, f6
+    bne L_80346104
+    li r3, 0x0
+    blr
+L_80346104:
+    fres f0, f7
+    ps_add f6, f0, f0
+    ps_mul f5, f7, f0
+    ps_nmsub f0, f0, f5, f6
+    lfs f1, 0xc(r3)
+    ps_muls0 f13, f13, f0
+    lfs f2, 0x1c(r3)
+    ps_muls0 f12, f12, f0
+    lfs f3, 0x2c(r3)
+    ps_muls0 f11, f11, f0
+    ps_merge00 f5, f13, f12
+    ps_merge11 f4, f13, f12
+    ps_mul f6, f13, f1
+    psq_st f5, 0x0(r4), 0, 0
+    psq_st f4, 0x10(r4), 0, 0
+    ps_muls0 f10, f10, f0
+    ps_muls0 f9, f9, f0
+    ps_madd f6, f12, f2, f6
+    psq_st f10, 0x20(r4), 1, 0
+    ps_muls0 f8, f8, f0
+    ps_nmadd f6, f11, f3, f6
+    psq_st f9, 0x24(r4), 1, 0
+    ps_mul f7, f10, f1
+    ps_merge00 f5, f11, f6
+    psq_st f8, 0x28(r4), 1, 0
+    ps_madd f7, f9, f2, f7
+    ps_merge11 f4, f11, f6
+    psq_st f5, 0x8(r4), 0, 0
+    ps_nmadd f7, f8, f3, f7
+    psq_st f4, 0x18(r4), 0, 0
+    psq_st f7, 0x2c(r4), 1, 0
+    li r3, 0x1
+    blr
+}
+
+extern const f32 lbl_80575538;
+extern const f32 lbl_80575540;
+asm void fn_80346A20(void) {
+    nofralloc
+    lfs f0, lbl_80575540(r0)
+    lfs f4, lbl_80575538(r0)
+    stfs f1, 0x0(r3)
+    psq_st f0, 0x4(r3), 0, 0
+    psq_st f0, 0xc(r3), 0, 0
+    stfs f2, 0x14(r3)
+    psq_st f0, 0x18(r3), 0, 0
+    psq_st f0, 0x20(r3), 0, 0
+    stfs f3, 0x28(r3)
+    psq_st f0, 0x2c(r3), 0, 0
+    psq_st f0, 0x34(r3), 0, 0
+    stfs f4, 0x3c(r3)
+    blr
+}
+
+extern f32 lbl_80575550;
+extern f32 lbl_80575554;
+asm void fn_80346AB0(void) {
+    nofralloc
+    psq_l f0, 0x0(r3), 0, 0
+    lfs f4, lbl_80575550(r0)
+    ps_mul f0, f0, f0
+    lfs f1, 0x8(r3)
+    fsubs f2, f4, f4
+    ps_madd f1, f1, f1, f0
+    ps_sum0 f1, f1, f0, f0
+    fcmpu cr0, f1, f2
+    beqlr
+    frsqrte f0, f1
+    lfs f3, lbl_80575554(r0)
+    fmuls f2, f0, f0
+    fmuls f0, f0, f4
+    fnmsubs f2, f2, f1, f3
+    fmuls f0, f2, f0
+    fmuls f1, f1, f0
+    blr
+}
+
+asm void __OSDBIntegrator(void) {
+    nofralloc
+    li r5, 0x40
+    mflr r3
+    stw r3, 0xc(r5)
+    lwz r3, 0x8(r5)
+    oris r3, r3, 0x8000
+    mtlr r3
+    li r3, 0x30
+    mtmsr r3
+    blr
+}
+
+asm void LCDisable(void) {
+    nofralloc
+    lis r3, 0xe000
+    li r4, 0x200
+    mtctr r4
+L_8034BF4C:
+    dcbi r0, r3
+    addi r3, r3, 0x20
+    bdnz L_8034BF4C
+    mfspr r4, 920
+    rlwinm r4, r4, 0, 4, 2
+    mtspr 920, r4
+    blr
+}
+
+asm void OSSetCurrentContext(void *) {
+    nofralloc
+    lis r4, 0x8000
+    stw r3, 0xd4(r4)
+    clrlwi r5, r3, 2
+    stw r5, 0xc0(r4)
+    lwz r5, 0xd8(r4)
+    cmpw r5, r3
+    bne L_8034C4A8
+    lwz r6, 0x19c(r3)
+    ori r6, r6, 0x2000
+    stw r6, 0x19c(r3)
+    mfmsr r6
+    ori r6, r6, 0x2
+    mtmsr r6
+    blr
+L_8034C4A8:
+    lwz r6, 0x19c(r3)
+    rlwinm r6, r6, 0, 19, 17
+    stw r6, 0x19c(r3)
+    mfmsr r6
+    rlwinm r6, r6, 0, 19, 17
+    ori r6, r6, 0x2
+    mtmsr r6
+    isync
+    blr
+}
+
+asm void fn_8034C650(void *, s32) {
+    nofralloc
+    mflr r0
+    mr r5, r1
+    stwu r5, -0x8(r4)
+    mr r1, r4
+    stw r0, 0x4(r5)
+    mtlr r3
+    blrl
+    lwz r5, 0x0(r1)
+    lwz r0, 0x4(r5)
+    mtlr r0
+    mr r1, r5
+    blr
+}
+
+f64 __OSLoadFPUContext(void *unused, void *context, f64 value);
+M2C_UNK __OSSaveFPUContext(s32, s32, s32);
+asm void OSSwitchFPUContext(s32 exception, void *context) {
+    nofralloc
+    mfmsr r5
+    ori r5, r5, 0x2000
+    mtmsr r5
+    isync
+    lwz r5, 0x19c(r4)
+    ori r5, r5, 0x2000
+    mtsrr1 r5
+    lis r3, 0x8000
+    lwz r5, 0xd8(r3)
+    stw r4, 0xd8(r3)
+    cmpw r5, r4
+    beq L_8034CA40
+    cmpwi r5, 0x0
+    beq L_8034CA3C
+    bl __OSSaveFPUContext
+L_8034CA3C:
+    bl __OSLoadFPUContext
+L_8034CA40:
+    lwz r3, 0x80(r4)
+    mtcrf 255, r3
+    lwz r3, 0x84(r4)
+    mtlr r3
+    lwz r3, 0x198(r4)
+    mtsrr0 r3
+    lwz r3, 0x88(r4)
+    mtctr r3
+    lwz r3, 0x8c(r4)
+    mtxer r3
+    lhz r3, 0x1a2(r4)
+    rlwinm r3, r3, 0, 31, 29
+    sth r3, 0x1a2(r4)
+    lwz r5, 0x14(r4)
+    lwz r3, 0xc(r4)
+    lwz r4, 0x10(r4)
+    rfi
+}
+
+asm s32 OSDisableInterrupts(void) {
+    nofralloc
+    mfmsr r3
+    rlwinm r4, r3, 0, 17, 15
+    mtmsr r4
+    extrwi r3, r3, 1, 16
+    blr
+}
+
+asm void fn_80351330(void) {
+    nofralloc
+    li r7, 0x0
+    lis r4, 0x1000
+    addi r4, r4, 0x2
+    lis r3, 0x9000
+    addi r3, r3, 0x3ff
+    lis r6, 0x1000
+    addi r6, r6, 0x2a
+    lis r5, 0xd000
+    addi r5, r5, 0x7ff
+    isync
+    mtspr 568, r7
+    mtspr 569, r4
+    mtspr 568, r3
+    isync
+    mtspr 560, r7
+    mtspr 561, r7
+    isync
+    mtspr 570, r7
+    mtspr 571, r6
+    mtspr 570, r5
+    isync
+    mtspr 562, r7
+    mtspr 563, r7
+    isync
+    lis r4, 0x1200
+    addi r4, r4, 0x2
+    lis r3, 0x9200
+    addi r3, r3, 0x1ff
+    lis r6, 0x1300
+    addi r6, r6, 0x2
+    lis r5, 0x9300
+    addi r5, r5, 0x7f
+    isync
+    mtspr 572, r7
+    mtspr 573, r4
+    mtspr 572, r3
+    isync
+    mtspr 564, r7
+    mtspr 565, r7
+    isync
+    mtspr 574, r7
+    mtspr 575, r6
+    mtspr 574, r5
+    isync
+    mtspr 566, r7
+    mtspr 567, r7
+    isync
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    mflr r3
+    mtsrr0 r3
+    rfi
+}
+
+asm void fn_80351410(void) {
+    nofralloc
+    li r7, 0x0
+    lis r4, 0x1000
+    addi r4, r4, 0x2
+    lis r3, 0x9000
+    addi r3, r3, 0x3ff
+    lis r6, 0x1000
+    addi r6, r6, 0x2a
+    lis r5, 0xd000
+    addi r5, r5, 0x7ff
+    isync
+    mtspr 568, r7
+    mtspr 569, r4
+    mtspr 568, r3
+    isync
+    mtspr 560, r7
+    mtspr 561, r7
+    isync
+    mtspr 570, r7
+    mtspr 571, r6
+    mtspr 570, r5
+    isync
+    mtspr 562, r7
+    mtspr 563, r7
+    isync
+    lis r4, 0x1200
+    addi r4, r4, 0x2
+    lis r3, 0x9200
+    addi r3, r3, 0x1ff
+    lis r6, 0x1300
+    addi r6, r6, 0x2
+    lis r5, 0x9300
+    addi r5, r5, 0xff
+    isync
+    mtspr 572, r7
+    mtspr 573, r4
+    mtspr 572, r3
+    isync
+    mtspr 564, r7
+    mtspr 565, r7
+    isync
+    mtspr 574, r7
+    mtspr 575, r6
+    mtspr 574, r5
+    isync
+    mtspr 566, r7
+    mtspr 567, r7
+    isync
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    mflr r3
+    mtsrr0 r3
+    rfi
+}
+
+asm void fn_803515A0(void) {
+    nofralloc
+    li r7, 0x0
+    lis r4, 0x1000
+    addi r4, r4, 0x2
+    lis r3, 0x9000
+    addi r3, r3, 0x7ff
+    lis r6, 0x1000
+    addi r6, r6, 0x2a
+    lis r5, 0xd000
+    addi r5, r5, 0xfff
+    isync
+    mtspr 568, r7
+    mtspr 569, r4
+    mtspr 568, r3
+    isync
+    mtspr 560, r7
+    mtspr 561, r7
+    isync
+    mtspr 570, r7
+    mtspr 571, r6
+    mtspr 570, r5
+    isync
+    mtspr 562, r7
+    mtspr 563, r7
+    isync
+    lis r4, 0x1400
+    addi r4, r4, 0x2
+    lis r3, 0x9400
+    addi r3, r3, 0x3ff
+    lis r6, 0x1600
+    addi r6, r6, 0x2
+    lis r5, 0x9600
+    addi r5, r5, 0x1ff
+    isync
+    mtspr 572, r7
+    mtspr 573, r4
+    mtspr 572, r3
+    isync
+    mtspr 564, r7
+    mtspr 565, r7
+    isync
+    mtspr 574, r7
+    mtspr 575, r6
+    mtspr 574, r5
+    isync
+    mtspr 566, r7
+    mtspr 567, r7
+    isync
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    mflr r3
+    mtsrr0 r3
+    rfi
+}
+
+asm void fn_80351680(void) {
+    nofralloc
+    li r7, 0x0
+    lis r4, 0x1000
+    addi r4, r4, 0x2
+    lis r3, 0x9000
+    addi r3, r3, 0xfff
+    lis r6, 0x1000
+    addi r6, r6, 0x2a
+    lis r5, 0xd000
+    addi r5, r5, 0xfff
+    isync
+    mtspr 568, r7
+    mtspr 569, r4
+    mtspr 568, r3
+    isync
+    mtspr 560, r7
+    mtspr 561, r7
+    isync
+    mtspr 570, r7
+    mtspr 571, r6
+    mtspr 570, r5
+    isync
+    mtspr 562, r7
+    mtspr 563, r7
+    isync
+    mtspr 564, r7
+    mtspr 565, r7
+    isync
+    mtspr 566, r7
+    mtspr 567, r7
+    isync
+    mtspr 572, r7
+    mtspr 573, r7
+    isync
+    mtspr 574, r7
+    mtspr 575, r7
+    isync
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    mflr r3
+    mtsrr0 r3
+    rfi
+}
+
+asm void fn_80351730(void *) {
+    nofralloc
+    clrlwi r3, r3, 2
+    mtsrr0 r3
+    mfmsr r3
+    rlwinm r3, r3, 0, 28, 25
+    mtsrr1 r3
+    rfi
 }
 
 u32 SCCheckStatus(void) {
@@ -5704,8 +6141,21 @@ void fn_80345EA0(s32 arg0) {
     e->unk24 = 0;
 }
 
-f32 fn_80345F30(void) {
-    return M2C_ERROR(/* psq_l unimplemented */);
+asm f32 fn_80345F30(void) {
+    nofralloc
+    psq_l f0, 0x0(r3), 0, 0
+    psq_st f0, 0x0(r4), 0, 0
+    psq_l f1, 0x8(r3), 0, 0
+    psq_st f1, 0x8(r4), 0, 0
+    psq_l f2, 0x10(r3), 0, 0
+    psq_st f2, 0x10(r4), 0, 0
+    psq_l f3, 0x18(r3), 0, 0
+    psq_st f3, 0x18(r4), 0, 0
+    psq_l f4, 0x20(r3), 0, 0
+    psq_st f4, 0x20(r4), 0, 0
+    psq_l f5, 0x28(r3), 0, 0
+    psq_st f5, 0x28(r4), 0, 0
+    blr
 }
 
 void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
@@ -5718,51 +6168,59 @@ void fn_80346190(s32 arg0, s8 arg1, f32 farg0) {
     fn_80346210(arg0, arg1, temp_f31, (f32) fn_80224028(farg0));
 }
 
-void fn_803462C0(f32 (*m)[4], f32 x, f32 y, f32 z) {
-    extern const f32 lbl_80575520;
-    extern const f32 lbl_80575524;
-    f32 zero = lbl_80575524;
-    f32 one = lbl_80575520;
-    __vec2x32float__ v = (__vec2x32float__)zero;
-    m[0][3] = x;
-    m[1][3] = y;
-    *(__vec2x32float__ *)&m[0][1] = v;
-    *(__vec2x32float__ *)&m[2][0] = v;
-    m[1][0] = zero;
-    m[1][1] = one;
-    m[1][2] = zero;
-    m[2][2] = one;
-    m[2][3] = z;
-    m[0][0] = one;
+extern const f32 lbl_80575520;
+asm void fn_803462C0(f32 (*m)[4], f32 x, f32 y, f32 z) {
+    nofralloc
+    lfs f0, lbl_80575524(r0)
+    lfs f4, lbl_80575520(r0)
+    stfs f1, 0xc(r3)
+    stfs f2, 0x1c(r3)
+    psq_st f0, 0x4(r3), 0, 0
+    psq_st f0, 0x20(r3), 0, 0
+    stfs f0, 0x10(r3)
+    stfs f4, 0x14(r3)
+    stfs f0, 0x18(r3)
+    stfs f4, 0x28(r3)
+    stfs f3, 0x2c(r3)
+    stfs f4, 0x0(r3)
+    blr
 }
 
-void fn_80346300(void *src, void *dst, f32 x, f32 y, f32 z) {
-    M2C_FIELD(dst, f32 *, 0x0) = M2C_FIELD(src, f32 *, 0x0);
-    M2C_FIELD(dst, f32 *, 0x4) = M2C_FIELD(src, f32 *, 0x4);
-    M2C_FIELD(dst, f32 *, 0x8) = M2C_FIELD(src, f32 *, 0x8);
-    M2C_FIELD(dst, f32 *, 0xC) = x;
-    M2C_FIELD(dst, f32 *, 0x10) = M2C_FIELD(src, f32 *, 0x10);
-    M2C_FIELD(dst, f32 *, 0x14) = M2C_FIELD(src, f32 *, 0x14);
-    M2C_FIELD(dst, f32 *, 0x18) = M2C_FIELD(src, f32 *, 0x18);
-    M2C_FIELD(dst, f32 *, 0x1C) = y;
-    M2C_FIELD(dst, f32 *, 0x20) = M2C_FIELD(src, f32 *, 0x20);
-    M2C_FIELD(dst, f32 *, 0x24) = M2C_FIELD(src, f32 *, 0x24);
-    M2C_FIELD(dst, f32 *, 0x28) = M2C_FIELD(src, f32 *, 0x28);
-    M2C_FIELD(dst, f32 *, 0x2C) = z;
+asm void fn_80346300(void *src, void *dst, f32 x, f32 y, f32 z) {
+    nofralloc
+    psq_l f4, 0x0(r3), 0, 0
+    frsp f1, f1
+    psq_l f5, 0x8(r3), 0, 0
+    frsp f2, f2
+    psq_l f7, 0x18(r3), 0, 0
+    frsp f3, f3
+    psq_l f8, 0x28(r3), 0, 0
+    psq_st f4, 0x0(r4), 0, 0
+    ps_sum1 f5, f1, f5, f5
+    psq_l f6, 0x10(r3), 0, 0
+    psq_st f5, 0x8(r4), 0, 0
+    ps_sum1 f7, f2, f7, f7
+    psq_l f9, 0x20(r3), 0, 0
+    psq_st f6, 0x10(r4), 0, 0
+    ps_sum1 f8, f3, f8, f8
+    psq_st f7, 0x18(r4), 0, 0
+    psq_st f9, 0x20(r4), 0, 0
+    psq_st f8, 0x28(r4), 0, 0
+    blr
 }
 
-void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
-    extern const f32 lbl_80575524;
-    f32 zero = lbl_80575524;
-    __vec2x32float__ v = (__vec2x32float__)zero;
-    m[0][0] = x;
-    *(__vec2x32float__ *)&m[0][1] = v;
-    *(__vec2x32float__ *)&m[0][3] = v;
-    m[1][1] = y;
-    *(__vec2x32float__ *)&m[1][2] = v;
-    *(__vec2x32float__ *)&m[2][0] = v;
-    m[2][2] = z;
-    m[2][3] = zero;
+asm void fn_80346350(f32 (*m)[4], f32 x, f32 y, f32 z) {
+    nofralloc
+    lfs f0, lbl_80575524(r0)
+    stfs f1, 0x0(r3)
+    psq_st f0, 0x4(r3), 0, 0
+    psq_st f0, 0xc(r3), 0, 0
+    stfs f2, 0x14(r3)
+    psq_st f0, 0x18(r3), 0, 0
+    psq_st f0, 0x20(r3), 0, 0
+    stfs f3, 0x28(r3)
+    stfs f0, 0x2c(r3)
+    blr
 }
 
 void fn_80346380(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
@@ -5918,12 +6376,27 @@ for(j=0;j<4;j++)if(j!=i){t=a[j][i];for(k=0;k<4;k++){a[j][k]-=t*a[i][k];dst[j][k]
 return 1;
 }
 
-void fn_80346A60(void) {
-    M2C_ERROR(/* unknown instruction: ps_mul $f5, $f2, $f2 */);
-    M2C_ERROR(/* unknown instruction: ps_madd $f4, $f3, $f3, $f5 */);
-    M2C_ERROR(/* unknown instruction: ps_sum0 $f4, $f4, $f3, $f5 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f2, $f2, $f5 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f3, $f3, $f5 */);
+extern f32 lbl_80575550;
+extern f32 lbl_80575554;
+asm void fn_80346A60(void) {
+    nofralloc
+    psq_l f2, 0x0(r3), 0, 0
+    psq_l f3, 0x8(r3), 1, 0
+    ps_mul f5, f2, f2
+    lfs f0, lbl_80575550(r0)
+    lfs f1, lbl_80575554(r0)
+    ps_madd f4, f3, f3, f5
+    ps_sum0 f4, f4, f3, f5
+    frsqrte f5, f4
+    fmuls f6, f5, f5
+    fmuls f0, f5, f0
+    fnmsubs f6, f6, f4, f1
+    fmuls f5, f6, f0
+    ps_muls0 f2, f2, f5
+    ps_muls0 f3, f3, f5
+    psq_st f2, 0x0(r4), 0, 0
+    psq_st f3, 0x8(r4), 1, 0
+    blr
 }
 
 f32 fn_80346B00(void) {
@@ -5932,27 +6405,51 @@ f32 fn_80346B00(void) {
     return M2C_ERROR(/* unknown instruction: ps_sum0 $f1, $f3, $f2, $f2 */);
 }
 
-f32 fn_80346B20(void *arg0, void *arg1) {
-    M2C_ERROR(/* unknown instruction: ps_merge10 $f6, $f1, $f1 */);
-    M2C_ERROR(/* unknown instruction: ps_mul $f4, $f1, $f2 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f7, $f1, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_msub $f5, $f0, $f3, $f4 */);
-    M2C_ERROR(/* unknown instruction: ps_msub $f8, $f0, $f6, $f7 */);
-    M2C_ERROR(/* unknown instruction: ps_merge11 $f9, $f5, $f5 */);
-    M2C_ERROR(/* unknown instruction: ps_merge01 $f10, $f5, $f8 */);
-    M2C_ERROR(/* unknown instruction: ps_neg $f10, $f10 */);
-    return M2C_ERROR(/* psq_l unimplemented */);
+asm f32 fn_80346B20(void *arg0, void *arg1) {
+    nofralloc
+    psq_l f1, 0x0(r4), 0, 0
+    lfs f2, 0x8(r3)
+    psq_l f0, 0x0(r3), 0, 0
+    ps_merge10 f6, f1, f1
+    lfs f3, 0x8(r4)
+    ps_mul f4, f1, f2
+    ps_muls0 f7, f1, f0
+    ps_msub f5, f0, f3, f4
+    ps_msub f8, f0, f6, f7
+    ps_merge11 f9, f5, f5
+    ps_merge01 f10, f5, f8
+    psq_st f9, 0x0(r5), 1, 0
+    ps_neg f10, f10
+    psq_st f10, 0x4(r5), 0, 0
+    blr
 }
 
-f32 fn_80346B60(void) {
-    M2C_ERROR(/* unknown instruction: ps_mul $f2, $f0, $f0 */);
-    M2C_ERROR(/* unknown instruction: ps_sub $f5, $f4, $f4 */);
-    M2C_ERROR(/* unknown instruction: ps_madd $f2, $f1, $f1, $f2 */);
-    M2C_ERROR(/* unknown instruction: ps_sum0 $f2, $f2, $f2, $f2 */);
-    M2C_ERROR(/* unknown instruction: ps_sub $f4, $f2, $f4 */);
-    M2C_ERROR(/* unknown instruction: ps_sel $f3, $f4, $f3, $f5 */);
-    M2C_ERROR(/* unknown instruction: ps_muls0 $f0, $f0, $f3 */);
-    return M2C_ERROR(/* unknown instruction: ps_muls0 $f1, $f1, $f3 */);
+extern f32 lbl_80575558;
+extern f32 lbl_8057555C;
+extern u8 lbl_80575560[8];
+asm f32 fn_80346B60(void) {
+    nofralloc
+    psq_l f0, 0x0(r3), 0, 0
+    lfs f4, lbl_80575558(r0)
+    ps_mul f2, f0, f0
+    psq_l f1, 0x8(r3), 0, 0
+    lfs f7, lbl_8057555C(r0)
+    ps_sub f5, f4, f4
+    lfs f8, lbl_80575560(r0)
+    ps_madd f2, f1, f1, f2
+    ps_sum0 f2, f2, f2, f2
+    frsqrte f3, f2
+    ps_sub f4, f2, f4
+    fmul f6, f3, f3
+    fmul f3, f3, f7
+    fnmsub f6, f6, f2, f8
+    fmul f3, f6, f3
+    ps_sel f3, f4, f3, f5
+    ps_muls0 f0, f0, f3
+    ps_muls0 f1, f1, f3
+    psq_st f0, 0x0(r4), 0, 0
+    psq_st f1, 0x8(r4), 0, 0
+    blr
 }
 
 #pragma fp_contract reset
@@ -7435,8 +7932,9 @@ for(i=0;i<15;i++) OSExceptionTable_805706C8[i]=(void *)OSDefaultExceptionHandler
 DBPrintf(messages+0x488);
 }
 
-void __OSDBJump(void) {
-    M2C_ERROR(/* unknown instruction: bla 0x60 */);
+asm void __OSDBJump(void) {
+    nofralloc
+    bla 0x60
 }
 
 void *__OSSetExceptionHandler(u8 exception, void *handler) {
@@ -7453,38 +7951,106 @@ void *__OSGetExceptionHandler(u8 exception) {
     return OSExceptionTable_805706C8[exception];
 }
 
-void OSExceptionVector(u32 r3, u32 r4, u32 r5) {
-    u8 *context = *(u8 **)0xC0;
-    M2C_FIELD(context, u32 *, 0x0C) = r3;
-    M2C_FIELD(context, u32 *, 0x10) = r4;
-    M2C_FIELD(context, u32 *, 0x14) = r5;
-    M2C_FIELD(context, u16 *, 0x1A2) |= 2;
+void OSDefaultExceptionHandler(void);
+asm void OSExceptionVector(u32 r3, u32 r4, u32 r5) {
+    nofralloc
+    mtsprg 0, r4
+    lwz r4, 0xc0(r0)
+    stw r3, 0xc(r4)
+    mfsprg r3, 0
+    stw r3, 0x10(r4)
+    stw r5, 0x14(r4)
+    lhz r3, 0x1a2(r4)
+    ori r3, r3, 0x2
+    sth r3, 0x1a2(r4)
+    mfcr r3
+    stw r3, 0x80(r4)
+    mflr r3
+    stw r3, 0x84(r4)
+    mfctr r3
+    stw r3, 0x88(r4)
+    mfxer r3
+    stw r3, 0x8c(r4)
+    mfsrr0 r3
+    stw r3, 0x198(r4)
+    mfsrr1 r3
+    stw r3, 0x19c(r4)
+    mr r5, r3
+    nop
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    li r3, 0x0
+    lwz r4, 0xd4(r0)
+    rlwinm. r5, r5, 0, 30, 30
+    bne L_8034AB58
+    lis r5, OSDefaultExceptionHandler@ha
+    addi r5, r5, OSDefaultExceptionHandler@l
+    mtsrr0 r5
+    rfi
+L_8034AB58:
+    clrlslwi r5, r3, 24, 2
+    lwz r5, 0x3000(r5)
+    mtsrr0 r5
+    rfi
+    nop
 }
 
 #pragma use_lmw_stmw on
-void OSDefaultExceptionHandler(void) {
- void __OSUnhandledException(s16, void *, u32, u32);
- void *context = *(void **)0x800000C0;
- M2C_FIELD(context, u32 *, 0x1A8) = __mfspr(913);
- M2C_FIELD(context, u32 *, 0x1AC) = __mfspr(914);
- M2C_FIELD(context, u32 *, 0x1B0) = __mfspr(915);
- M2C_FIELD(context, u32 *, 0x1B4) = __mfspr(916);
- M2C_FIELD(context, u32 *, 0x1B8) = __mfspr(917);
- M2C_FIELD(context, u32 *, 0x1BC) = __mfspr(918);
- M2C_FIELD(context, u32 *, 0x1C0) = __mfspr(919);
- __OSUnhandledException(0, context, __mfspr(18), __mfspr(19));
+void __OSUnhandledException(s16, void *, u32, u32);
+asm void OSDefaultExceptionHandler(void) {
+    nofralloc
+    stw r0, 0x0(r4)
+    stw r1, 0x4(r4)
+    stw r2, 0x8(r4)
+    stmw r6, 0x18(r4)
+    mfspr r0, 913
+    stw r0, 0x1a8(r4)
+    mfspr r0, 914
+    stw r0, 0x1ac(r4)
+    mfspr r0, 915
+    stw r0, 0x1b0(r4)
+    mfspr r0, 916
+    stw r0, 0x1b4(r4)
+    mfspr r0, 917
+    stw r0, 0x1b8(r4)
+    mfspr r0, 918
+    stw r0, 0x1bc(r4)
+    mfspr r0, 919
+    stw r0, 0x1c0(r4)
+    mfdsisr r5
+    mfdar r6
+    stwu r1, -0x8(r1)
+    b __OSUnhandledException
 }
 #pragma use_lmw_stmw reset
 
-s32 __OSPSInit(void) {
-    u32 PPCMfhid2(void);
-    void PPCMthid2(u32);
-    s32 ICFlashInvalidate(void);
-
-    PPCMthid2(PPCMfhid2() | 0xA0000000);
-    ICFlashInvalidate();
-    __sync();
-    return 0;
+s32 ICFlashInvalidate(void);
+u32 PPCMfhid2(void);
+void PPCMthid2(u32);
+asm s32 __OSPSInit(void) {
+    nofralloc
+    stwu r1, -0x10(r1)
+    mflr r0
+    stw r0, 0x14(r1)
+    bl PPCMfhid2
+    oris r3, r3, 0xa000
+    bl PPCMthid2
+    bl ICFlashInvalidate
+    sync
+    li r3, 0x0
+    mtspr 912, r3
+    mtspr 913, r3
+    mtspr 914, r3
+    mtspr 915, r3
+    mtspr 916, r3
+    mtspr 917, r3
+    mtspr 918, r3
+    mtspr 919, r3
+    lwz r0, 0x14(r1)
+    mtlr r0
+    addi r1, r1, 0x10
+    blr
 }
 
 u8 fn_8034AC30(void) {
@@ -7702,15 +8268,28 @@ void DecrementerExceptionCallback(s32 exception, OSContext *context) {
 }
 
 #pragma use_lmw_stmw on
-void DecrementerExceptionHandler(u8 exception, void *context) {
-M2C_FIELD(context,u32 *,0x1A8)=__mfspr(913);
-M2C_FIELD(context,u32 *,0x1AC)=__mfspr(914);
-M2C_FIELD(context,u32 *,0x1B0)=__mfspr(915);
-M2C_FIELD(context,u32 *,0x1B4)=__mfspr(916);
-M2C_FIELD(context,u32 *,0x1B8)=__mfspr(917);
-M2C_FIELD(context,u32 *,0x1BC)=__mfspr(918);
-M2C_FIELD(context,u32 *,0x1C0)=__mfspr(919);
-DecrementerExceptionCallback(exception, context);
+asm void DecrementerExceptionHandler(u8 exception, void *context) {
+    nofralloc
+    stw r0, 0x0(r4)
+    stw r1, 0x4(r4)
+    stw r2, 0x8(r4)
+    stmw r6, 0x18(r4)
+    mfspr r0, 913
+    stw r0, 0x1a8(r4)
+    mfspr r0, 914
+    stw r0, 0x1ac(r4)
+    mfspr r0, 915
+    stw r0, 0x1b0(r4)
+    mfspr r0, 916
+    stw r0, 0x1b4(r4)
+    mfspr r0, 917
+    stw r0, 0x1b8(r4)
+    mfspr r0, 918
+    stw r0, 0x1bc(r4)
+    mfspr r0, 919
+    stw r0, 0x1c0(r4)
+    stwu r1, -0x8(r1)
+    b DecrementerExceptionCallback
 }
 #pragma use_lmw_stmw reset
 
@@ -8037,51 +8616,81 @@ void __OSStopAudioSystem(void) {
     }
 }
 
-void DCEnable(void) {
-    __sync();
-    __mtspr(1008, __mfspr(1008) | 0x4000);
+asm void DCEnable(void) {
+    nofralloc
+    sync
+    mfspr r3, 1008
+    ori r3, r3, 0x4000
+    mtspr 1008, r3
+    blr
 }
 
 #pragma push
 #pragma auto_inline off
-void DCInvalidateRange(void *arg0, u32 arg1) {
-    u8 *p = (u8 *)arg0;
-    if (arg1 > 0U) {
-        u32 n = (arg1 + ((u32)p & 31) + 31) >> 5;
-        do {
-            __dcbi(p, 0);
-            p += 32;
-        } while (--n);
-    }
+asm void DCInvalidateRange(void *arg0, u32 arg1) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi r5, r3, 27
+    add r4, r4, r5
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+L_8034BDFC:
+    dcbi r0, r3
+    addi r3, r3, 0x20
+    bdnz L_8034BDFC
+    blr
 }
 
-M2C_UNK DCFlushRange(void *addr, s32 size) {
-    if ((u32)size > 0) {
-        u32 count = ((u32)size + ((u32)addr & 31) + 31) >> 5;
-        do { __dcbf(addr, 0); addr = (u8*)addr + 32; } while (--count);
-        __sync();
-    }
+asm M2C_UNK DCFlushRange(void *addr, s32 size) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi r5, r3, 27
+    add r4, r4, r5
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+L_8034BE2C:
+    dcbf r0, r3
+    addi r3, r3, 0x20
+    bdnz L_8034BE2C
+    sc
+    blr
 }
 
-void fn_8034BE40(void *p, s32 size) {
-if ((u32)size > 0) {
-u32 n = ((u32)size + ((u32)p & 31) + 31) >> 5;
-do { __dcbst(p, 0); p=(char*)p+32; } while (--n);
-__sync();
-}
+asm void fn_8034BE40(void *p, s32 size) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi r5, r3, 27
+    add r4, r4, r5
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+L_8034BE5C:
+    dcbst r0, r3
+    addi r3, r3, 0x20
+    bdnz L_8034BE5C
+    sc
+    blr
 }
 
-M2C_UNK DCFlushRangeNoSync(void *arg0, u32 arg1) {
-    u32 count;
-
-    if (arg1 <= 0) {
-        return;
-    }
-    count = (arg1 + ((u32) arg0 & 0x1F) + 0x1F) >> 5;
-    do {
-        __dcbf(arg0, 0);
-        arg0 = (u8 *) arg0 + 0x20;
-    } while (--count);
+asm M2C_UNK DCFlushRangeNoSync(void *arg0, u32 arg1) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi r5, r3, 27
+    add r4, r4, r5
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+L_8034BE8C:
+    dcbf r0, r3
+    addi r3, r3, 0x20
+    bdnz L_8034BE8C
+    blr
 }
 
 #pragma pop
@@ -8097,23 +8706,40 @@ void DCZeroRange(u8 *addr, u32 nBytes) {
 }
 
 #pragma dont_inline on
-void ICInvalidateRange(void *p, u32 size) {
-    if (size > 0) {
-        u32 n = (size + ((u32)p & 31) + 31) >> 5;
-        for (; n; --n) { __icbi(p, 0); p = (char *)p + 32; }
-        __sync(); __isync();
-    }
+asm void ICInvalidateRange(void *p, u32 size) {
+    nofralloc
+    cmplwi r4, 0x0
+    blelr
+    clrlwi r5, r3, 27
+    add r4, r4, r5
+    addi r4, r4, 0x1f
+    srwi r4, r4, 5
+    mtctr r4
+L_8034BEEC:
+    icbi r0, r3
+    addi r3, r3, 0x20
+    bdnz L_8034BEEC
+    sync
+    isync
+    blr
 }
 #pragma dont_inline reset
 
-s32 ICFlashInvalidate(void) {
-    M2C_ERROR(/* unknown instruction: mtspr HID0, $r3 */);
-    return M2C_ERROR(/* unknown instruction: mfspr $r3, HID0 */) | 0x800;
+asm s32 ICFlashInvalidate(void) {
+    nofralloc
+    mfspr r3, 1008
+    ori r3, r3, 0x800
+    mtspr 1008, r3
+    blr
 }
 
-void ICEnable(void) {
-__isync();
-__mtspr(1008, __mfspr(1008) | 0x8000);
+asm void ICEnable(void) {
+    nofralloc
+    isync
+    mfspr r3, 1008
+    ori r3, r3, 0x8000
+    mtspr 1008, r3
+    blr
 }
 
 void DMAErrorHandler(u16 error, void *context, ...) {
@@ -8220,45 +8846,127 @@ s32 fn_8034C4D0(void) {
 }
 
 #pragma use_lmw_stmw on
-s32 fn_8034C4E0(void *arg0) {
- M2C_FIELD(arg0,u32*,0x1A8)=__mfspr(913);
- M2C_FIELD(arg0,u32*,0x1AC)=__mfspr(914);
- M2C_FIELD(arg0,u32*,0x1B0)=__mfspr(915);
- M2C_FIELD(arg0,u32*,0x1B4)=__mfspr(916);
- M2C_FIELD(arg0,u32*,0x1B8)=__mfspr(917);
- M2C_FIELD(arg0,u32*,0x1BC)=__mfspr(918);
- M2C_FIELD(arg0,u32*,0x1C0)=__mfspr(919);
- M2C_FIELD(arg0,u32*,0x80)=__mfcr();
- M2C_FIELD(arg0,u32*,0x84)=__mflr();
- M2C_FIELD(arg0,u32*,0x198)=M2C_FIELD(arg0,u32*,0x84);
- M2C_FIELD(arg0,u32*,0x19C)=__mfmsr();
- M2C_FIELD(arg0,u32*,0x88)=__mfctr();
- M2C_FIELD(arg0,u32*,0x8C)=__mfxer();
- M2C_FIELD(arg0,u32*,0xC)=1;
- return 0;
+asm s32 fn_8034C4E0(void *arg0) {
+    nofralloc
+    stmw r13, 0x34(r3)
+    mfspr r0, 913
+    stw r0, 0x1a8(r3)
+    mfspr r0, 914
+    stw r0, 0x1ac(r3)
+    mfspr r0, 915
+    stw r0, 0x1b0(r3)
+    mfspr r0, 916
+    stw r0, 0x1b4(r3)
+    mfspr r0, 917
+    stw r0, 0x1b8(r3)
+    mfspr r0, 918
+    stw r0, 0x1bc(r3)
+    mfspr r0, 919
+    stw r0, 0x1c0(r3)
+    mfcr r0
+    stw r0, 0x80(r3)
+    mflr r0
+    stw r0, 0x84(r3)
+    stw r0, 0x198(r3)
+    mfmsr r0
+    stw r0, 0x19c(r3)
+    mfctr r0
+    stw r0, 0x88(r3)
+    mfxer r0
+    stw r0, 0x8c(r3)
+    stw r1, 0x4(r3)
+    stw r2, 0x8(r3)
+    li r0, 0x1
+    stw r0, 0xc(r3)
+    li r3, 0x0
+    blr
 }
 #pragma use_lmw_stmw reset
 
 #pragma dont_inline on
-void OSLoadContext(void *context) {
-    s32 OSDisableInterrupts(void);
-    u32 pc = M2C_FIELD(context,u32 *,0x198);
-    u16 state;
-    if (pc > (u32)OSDisableInterrupts && pc < (u32)OSDisableInterrupts + 12)
-        M2C_FIELD(context,u32 *,0x198) = (u32)OSDisableInterrupts;
-    state = M2C_FIELD(context,u16 *,0x1A2);
-    if (state & 2) M2C_FIELD(context,u16 *,0x1A2) = state & ~2;
+s32 OSDisableInterrupts(void);
+asm void OSLoadContext(void *context) {
+    nofralloc
+    lis r4, OSDisableInterrupts@ha
+    lwz r6, 0x198(r3)
+    addi r5, r4, OSDisableInterrupts@l
+    cmplw r6, r5
+    ble L_8034C588
+    lis r4, OSDisableInterrupts+0xC@ha
+    addi r0, r4, OSDisableInterrupts+0xC@l
+    cmplw r6, r0
+    bge L_8034C588
+    stw r5, 0x198(r3)
+L_8034C588:
+    lwz r0, 0x0(r3)
+    lwz r1, 0x4(r3)
+    lwz r2, 0x8(r3)
+    lhz r4, 0x1a2(r3)
+    rlwinm. r5, r4, 0, 30, 30
+    beq L_8034C5B0
+    rlwinm r4, r4, 0, 31, 29
+    sth r4, 0x1a2(r3)
+    lmw r5, 0x14(r3)
+    b L_8034C5B4
+L_8034C5B0:
+    lmw r13, 0x34(r3)
+L_8034C5B4:
+    lwz r4, 0x1a8(r3)
+    mtspr 913, r4
+    lwz r4, 0x1ac(r3)
+    mtspr 914, r4
+    lwz r4, 0x1b0(r3)
+    mtspr 915, r4
+    lwz r4, 0x1b4(r3)
+    mtspr 916, r4
+    lwz r4, 0x1b8(r3)
+    mtspr 917, r4
+    lwz r4, 0x1bc(r3)
+    mtspr 918, r4
+    lwz r4, 0x1c0(r3)
+    mtspr 919, r4
+    lwz r4, 0x80(r3)
+    mtcrf 255, r4
+    lwz r4, 0x84(r3)
+    mtlr r4
+    lwz r4, 0x88(r3)
+    mtctr r4
+    lwz r4, 0x8c(r3)
+    mtxer r4
+    mfmsr r4
+    rlwinm r4, r4, 0, 17, 15
+    rlwinm r4, r4, 0, 31, 29
+    mtmsr r4
+    lwz r4, 0x198(r3)
+    mtsrr0 r4
+    lwz r4, 0x19c(r3)
+    mtsrr1 r4
+    lwz r4, 0x10(r3)
+    lwz r3, 0xc(r3)
+    rfi
 }
 #pragma dont_inline reset
 
-void *OSGetStackPointer(void) {
-    register void *sp;
-    sp = (void *)__getreg(1);
-    return sp;
+asm void *OSGetStackPointer(void) {
+    nofralloc
+    mr r3, r1
+    blr
 }
 
-void fn_8034C680(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, void (*arg4)(void *, void *), void *arg5, void *arg6, void *arg7) {
-    arg4(arg5, arg6);
+asm void fn_8034C680(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, void (*arg4)(void *, void *), void *arg5, void *arg6, void *arg7) {
+    nofralloc
+    mflr r0
+    mr r9, r1
+    stwu r9, -0x8(r8)
+    mr r1, r8
+    stw r0, 0x4(r9)
+    mtlr r7
+    blrl
+    lwz r5, 0x0(r1)
+    lwz r0, 0x4(r5)
+    mtlr r0
+    mr r1, r5
+    blr
 }
 
 void OSClearContext(void *arg0) {
@@ -8269,53 +8977,55 @@ void OSClearContext(void *arg0) {
     }
 }
 
-void fn_8034C6E0(void *arg0, void *arg1, void *arg2) {
-extern u8 _SDA_BASE_[], _SDA2_BASE_[];
-void OSClearContext(void *);
-M2C_FIELD(arg0,void **,0x198)=arg1;
-M2C_FIELD(arg0,void **,4)=arg2;
-M2C_FIELD(arg0,u32 *,0x19C)=0x9032;
-M2C_FIELD(arg0,u32 *,0x80)=0;
-M2C_FIELD(arg0,u32 *,0x8C)=0;
-M2C_FIELD(arg0,void **,8)=_SDA2_BASE_;
-M2C_FIELD(arg0,void **,0x34)=_SDA_BASE_;
-M2C_FIELD(arg0,u32 *,12)=0;
-M2C_FIELD(arg0,u32 *,16)=0;
-M2C_FIELD(arg0,u32 *,20)=0;
-M2C_FIELD(arg0,u32 *,24)=0;
-M2C_FIELD(arg0,u32 *,28)=0;
-M2C_FIELD(arg0,u32 *,32)=0;
-M2C_FIELD(arg0,u32 *,36)=0;
-M2C_FIELD(arg0,u32 *,40)=0;
-M2C_FIELD(arg0,u32 *,44)=0;
-M2C_FIELD(arg0,u32 *,48)=0;
-M2C_FIELD(arg0,u32 *,56)=0;
-M2C_FIELD(arg0,u32 *,60)=0;
-M2C_FIELD(arg0,u32 *,64)=0;
-M2C_FIELD(arg0,u32 *,68)=0;
-M2C_FIELD(arg0,u32 *,72)=0;
-M2C_FIELD(arg0,u32 *,76)=0;
-M2C_FIELD(arg0,u32 *,80)=0;
-M2C_FIELD(arg0,u32 *,84)=0;
-M2C_FIELD(arg0,u32 *,88)=0;
-M2C_FIELD(arg0,u32 *,92)=0;
-M2C_FIELD(arg0,u32 *,96)=0;
-M2C_FIELD(arg0,u32 *,100)=0;
-M2C_FIELD(arg0,u32 *,104)=0;
-M2C_FIELD(arg0,u32 *,108)=0;
-M2C_FIELD(arg0,u32 *,112)=0;
-M2C_FIELD(arg0,u32 *,116)=0;
-M2C_FIELD(arg0,u32 *,120)=0;
-M2C_FIELD(arg0,u32 *,124)=0;
-M2C_FIELD(arg0,u32 *,420)=0;
-M2C_FIELD(arg0,u32 *,424)=0;
-M2C_FIELD(arg0,u32 *,428)=0;
-M2C_FIELD(arg0,u32 *,432)=0;
-M2C_FIELD(arg0,u32 *,436)=0;
-M2C_FIELD(arg0,u32 *,440)=0;
-M2C_FIELD(arg0,u32 *,444)=0;
-M2C_FIELD(arg0,u32 *,448)=0;
-OSClearContext(arg0);
+asm void fn_8034C6E0(void *arg0, void *arg1, void *arg2) {
+    nofralloc
+    stw r4, 0x198(r3)
+    stw r5, 0x4(r3)
+    li r11, 0x0
+    ori r11, r11, 0x9032
+    stw r11, 0x19c(r3)
+    li r0, 0x0
+    stw r0, 0x80(r3)
+    stw r0, 0x8c(r3)
+    stw r2, 0x8(r3)
+    stw r13, 0x34(r3)
+    stw r0, 0xc(r3)
+    stw r0, 0x10(r3)
+    stw r0, 0x14(r3)
+    stw r0, 0x18(r3)
+    stw r0, 0x1c(r3)
+    stw r0, 0x20(r3)
+    stw r0, 0x24(r3)
+    stw r0, 0x28(r3)
+    stw r0, 0x2c(r3)
+    stw r0, 0x30(r3)
+    stw r0, 0x38(r3)
+    stw r0, 0x3c(r3)
+    stw r0, 0x40(r3)
+    stw r0, 0x44(r3)
+    stw r0, 0x48(r3)
+    stw r0, 0x4c(r3)
+    stw r0, 0x50(r3)
+    stw r0, 0x54(r3)
+    stw r0, 0x58(r3)
+    stw r0, 0x5c(r3)
+    stw r0, 0x60(r3)
+    stw r0, 0x64(r3)
+    stw r0, 0x68(r3)
+    stw r0, 0x6c(r3)
+    stw r0, 0x70(r3)
+    stw r0, 0x74(r3)
+    stw r0, 0x78(r3)
+    stw r0, 0x7c(r3)
+    stw r0, 0x1a4(r3)
+    stw r0, 0x1a8(r3)
+    stw r0, 0x1ac(r3)
+    stw r0, 0x1b0(r3)
+    stw r0, 0x1b4(r3)
+    stw r0, 0x1b8(r3)
+    stw r0, 0x1bc(r3)
+    stw r0, 0x1c0(r3)
+    b OSClearContext
 }
 
 #pragma dont_inline off
@@ -8637,11 +9347,23 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
 
 #pragma pop
 #pragma dont_inline on
-void fn_8034D6E0(void (*entry)(void)) {
-ICFlashInvalidate();
-__sync();
-__isync();
-entry();
+asm void fn_8034D6E0(void (*entry)(void)) {
+    nofralloc
+    stwu r1, -0x10(r1)
+    mflr r0
+    stw r0, 0x14(r1)
+    stw r31, 0xc(r1)
+    mr r31, r3
+    bl ICFlashInvalidate
+    sync
+    isync
+    mtctr r31
+    bctr
+    lwz r31, 0xc(r1)
+    lwz r0, 0x14(r1)
+    mtlr r0
+    addi r1, r1, 0x10
+    blr
 }
 #pragma dont_inline reset
 
@@ -9568,9 +10290,13 @@ if(arg4) *arg4 = *((u8*)font+M2C_FIELD(font,u16*,0x22)+glyph);
 return result;
 }
 
-s32 OSEnableInterrupts(void) {
-    M2C_ERROR(/* unknown instruction: mtmsr $r4 */);
-    return ((u32) M2C_ERROR(/* unknown instruction: mfmsr $r3 */) >> 0xFU) & 1;
+asm s32 OSEnableInterrupts(void) {
+    nofralloc
+    mfmsr r3
+    ori r4, r3, 0x8000
+    mtmsr r4
+    extrwi r3, r3, 1, 16
+    blr
 }
 
 s32 __OSSetInterruptHandler(s32 arg0, s32 arg1) {
@@ -9812,18 +10538,28 @@ OSLoadContext(context);
 }
 
 #pragma use_lmw_stmw on
-void ExternalInterruptHandler(s32 exception, void *context) {
-M2C_FIELD(context,u32*,0)=__getreg(0);
-M2C_FIELD(context,u32*,4)=__getreg(1);
-M2C_FIELD(context,u32*,8)=__getreg(2);
-M2C_FIELD(context,u32*,0x1A8)=__mfspr(913);
-M2C_FIELD(context,u32*,0x1AC)=__mfspr(914);
-M2C_FIELD(context,u32*,0x1B0)=__mfspr(915);
-M2C_FIELD(context,u32*,0x1B4)=__mfspr(916);
-M2C_FIELD(context,u32*,0x1B8)=__mfspr(917);
-M2C_FIELD(context,u32*,0x1BC)=__mfspr(918);
-M2C_FIELD(context,u32*,0x1C0)=__mfspr(919);
-fn_80350BF0(exception,context);
+asm void ExternalInterruptHandler(s32 exception, void *context) {
+    nofralloc
+    stw r0, 0x0(r4)
+    stw r1, 0x4(r4)
+    stw r2, 0x8(r4)
+    stmw r6, 0x18(r4)
+    mfspr r0, 913
+    stw r0, 0x1a8(r4)
+    mfspr r0, 914
+    stw r0, 0x1ac(r4)
+    mfspr r0, 915
+    stw r0, 0x1b0(r4)
+    mfspr r0, 916
+    stw r0, 0x1b4(r4)
+    mfspr r0, 917
+    stw r0, 0x1b8(r4)
+    mfspr r0, 918
+    stw r0, 0x1bc(r4)
+    mfspr r0, 919
+    stw r0, 0x1c0(r4)
+    stwu r1, -0x8(r1)
+    b fn_80350BF0
 }
 #pragma use_lmw_stmw reset
 
@@ -9965,33 +10701,86 @@ void MEMIntrruptHandler(s16 exception, void *context) {
     __OSUnhandledException(15, context, cause, addr);
 }
 
-void fn_803512B0(void) {
-    __isync();
-    __mtspr(536, 0); __mtspr(537, 2); __mtspr(536, 0x800001FF);
-    __isync();
-    __mtspr(528, 0); __mtspr(529, 2); __mtspr(528, 0x800001FF);
-    __isync();
-    __mtspr(540, 0); __mtspr(541, 0x01000002); __mtspr(540, 0x810000FF);
-    __isync();
-    __mtspr(532, 0); __mtspr(533, 0x01000002); __mtspr(532, 0x810000FF);
-    __isync();
-    __mtspr(27, __mfmsr() | 0x30);
-    __mtspr(26, __mflr());
-    __rfi();
+asm void fn_803512B0(void) {
+    nofralloc
+    li r7, 0x0
+    lis r4, 0x0
+    addi r4, r4, 0x2
+    lis r3, 0x8000
+    addi r3, r3, 0x1ff
+    lis r6, 0x100
+    addi r6, r6, 0x2
+    lis r5, 0x8100
+    addi r5, r5, 0xff
+    isync
+    mtdbatu 0, r7
+    mtdbatl 0, r4
+    mtdbatu 0, r3
+    isync
+    mtibatu 0, r7
+    mtibatl 0, r4
+    mtibatu 0, r3
+    isync
+    mtdbatu 2, r7
+    mtdbatl 2, r6
+    mtdbatu 2, r5
+    isync
+    mtibatu 2, r7
+    mtibatl 2, r6
+    mtibatu 2, r5
+    isync
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    mflr r3
+    mtsrr0 r3
+    rfi
 }
 
-void fn_803514F0(void) {
-u32 zero=0, lower=0x10000002, upper=0x900007FF, lower2=0x1000002A, upper2=0xD00007FF;
-__isync();
-__mtspr(568,zero);__mtspr(569,lower);__mtspr(568,upper);
-__isync();__mtspr(560,zero);__mtspr(561,zero);
-__isync();__mtspr(570,zero);__mtspr(571,lower2);__mtspr(570,upper2);
-__isync();__mtspr(562,zero);__mtspr(563,zero);
-__isync();__mtspr(564,zero);__mtspr(565,zero);
-__isync();__mtspr(566,zero);__mtspr(567,zero);
-__isync();__mtspr(572,zero);__mtspr(573,zero);
-__isync();__mtspr(574,zero);__mtspr(575,zero);
-__isync();__mtspr(27,__mfmsr()|0x30);__mtspr(26,__mflr());__rfi();
+asm void fn_803514F0(void) {
+    nofralloc
+    li r7, 0x0
+    lis r4, 0x1000
+    addi r4, r4, 0x2
+    lis r3, 0x9000
+    addi r3, r3, 0x7ff
+    lis r6, 0x1000
+    addi r6, r6, 0x2a
+    lis r5, 0xd000
+    addi r5, r5, 0x7ff
+    isync
+    mtspr 568, r7
+    mtspr 569, r4
+    mtspr 568, r3
+    isync
+    mtspr 560, r7
+    mtspr 561, r7
+    isync
+    mtspr 570, r7
+    mtspr 571, r6
+    mtspr 570, r5
+    isync
+    mtspr 562, r7
+    mtspr 563, r7
+    isync
+    mtspr 564, r7
+    mtspr 565, r7
+    isync
+    mtspr 566, r7
+    mtspr 567, r7
+    isync
+    mtspr 572, r7
+    mtspr 573, r7
+    isync
+    mtspr 574, r7
+    mtspr 575, r7
+    isync
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtsrr1 r3
+    mflr r3
+    mtsrr0 r3
+    rfi
 }
 
 void BATConfig(u32 arg0) {
@@ -10838,13 +11627,16 @@ s32 __OSClearRTCFlags(void) {
     return temp_r31 == 0;
 }
 
-void fn_80353120(void) {
-u32 hid = __mfspr(1008);
-__mtspr(1008, hid | 8);
-__isync();
-__sync();
-__mtspr(1008, hid);
-__rfi();
+asm void fn_80353120(void) {
+    nofralloc
+    mfspr r9, 1008
+    ori r10, r9, 0x8
+    mtspr 1008, r10
+    isync
+    sync
+    mtspr 1008, r9
+    rfi
+    nop
 }
 
 void __OSInitSystemCall(void) {
@@ -11681,20 +12473,21 @@ void fn_80354900(u64 ticks) {
     OSRestoreInterrupts(level);
 }
 
-u64 OSGetTime(void) {
-s32 hi, check;
-u32 lo;
-do {
-hi = __mftbu();
-lo = __mftb();
-check = __mftbu();
-} while (hi != check);
-return ((u64)(u32)hi << 32) | lo;
+asm u64 OSGetTime(void) {
+    nofralloc
+    mftb r3, 269
+    mftb r4, 268
+    mftb r5, 269
+    cmpw r3, r5
+    bne OSGetTime
+    blr
 }
 
 #pragma pop
-s32 OSGetTick(void) {
-    return M2C_ERROR(/* unknown instruction: mftb $r3, 0x10c */);
+asm s32 OSGetTick(void) {
+    nofralloc
+    mftb r3, 268
+    blr
 }
 
 u64 __OSGetSystemTime(void) {

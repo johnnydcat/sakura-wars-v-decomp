@@ -24171,43 +24171,82 @@ M2C_FIELD(arg0,u8*,0x64)=255;
 M2C_FIELD(arg0,s32*,0x68)=0;
 }
 
-M2C_UNK fn_80259EE4(void) {
-    void fn_8025DEB8(void);
-    void fn_8026B0A8(void);
-    void fn_80260980(void);
-    extern s32 lbl_80471F20[];
-    s32 i;
-    s32 off;
-    u8 *p;
-
-    fn_8025DEB8();
-    fn_8026B0A8();
-    fn_80260980();
-    p = (u8 *)lbl_80471F20[0x50 / 4];
-    if (lbl_80471F20[0x48 / 4] & 0x10000000) {
-        off = 0;
-        for (i = 0xDF; i != 0; i--) {
-            __dcbi(p, off);
-            off += 0x20;
-        }
-    }
+void fn_8025DEB8(void);
+void fn_80260980(void);
+void fn_8026B0A8(void);
+extern s32 lbl_80471F20[];
+asm M2C_UNK fn_80259EE4(void) {
+    nofralloc
+    stwu r1, -0x10(r1)
+    mflr r0
+    stw r0, 0x14(r1)
+    bl fn_8025DEB8
+    bl fn_8026B0A8
+    bl fn_80260980
+    lis r3, lbl_80471F20@ha
+    addi r3, r3, lbl_80471F20@l
+    lwz r0, 0x48(r3)
+    lwz r3, 0x50(r3)
+    rlwinm. r0, r0, 0, 3, 3
+    beq L_80259F2C
+    li r0, 0xdf
+    li r4, 0x0
+    mtctr r0
+L_80259F20:
+    dcbi r3, r4
+    addi r4, r4, 0x20
+    bdnz L_80259F20
+L_80259F2C:
+    lwz r0, 0x14(r1)
+    mtlr r0
+    addi r1, r1, 0x10
+    blr
 }
 
 #pragma pop
 
-M2C_UNK fn_80259F3C(void) {
- M2C_UNK fn_80259FBC();
- extern s32 lbl_80471F20[];
- u8 *p = inline_80259F3C();
- s32 off;
- if (p == NULL) return 0;
- if (lbl_80471F20[0x12] & 0x10000000) {
-  for (off = 0; off < 0xDC0; off += 0x20) {
-   __dcbi(p, off);
-   __dcbz_l(p, off);
-  }
- }
- return fn_80259FBC(p);
+M2C_UNK fn_80259FBC();
+asm M2C_UNK fn_80259F3C(void) {
+    nofralloc
+    lis r3, lbl_80471F20@ha
+    addi r3, r3, lbl_80471F20@l
+    lwz r0, 0x54(r3)
+    lwz r3, 0x58(r3)
+    mtctr r0
+    cmpwi r0, 0x0
+    ble L_80259F70
+L_80259F58:
+    lwz r0, 0xb08(r3)
+    cmpwi r0, 0x1
+    bne L_80259F68
+    b L_80259F74
+L_80259F68:
+    addi r3, r3, 0xdc0
+    bdnz L_80259F58
+L_80259F70:
+    li r3, 0x0
+L_80259F74:
+    cmpwi r3, 0x0
+    bne L_80259F84
+    li r3, 0x0
+    blr
+L_80259F84:
+    lis r4, lbl_80471F20@ha
+    addi r4, r4, lbl_80471F20@l
+    lwz r0, 0x48(r4)
+    rlwinm. r0, r0, 0, 3, 3
+    beq L_80259FB4
+    li r0, 0x6e
+    li r4, 0x0
+    mtctr r0
+L_80259FA4:
+    dcbi r3, r4
+    dcbz_l r3, r4
+    addi r4, r4, 0x20
+    bdnz L_80259FA4
+L_80259FB4:
+    b fn_80259FBC
+    blr
 }
 
 #pragma use_lmw_stmw on

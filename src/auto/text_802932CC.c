@@ -105,18 +105,41 @@ entry = lbl_803D2EC8 + index*4;
 return entry[1] + (x - (f32)index) * entry[3];
 }
 
-void fn_802933D0(f32 *arg0, f32 *arg1, f32 angle) {
- extern f32 lbl_80574F80;
- extern f32 lbl_803D2EC8[];
- f32 magnitude = angle < 0.0f ? -angle : angle;
- u32 index;
- f32 fraction;
- while (magnitude > lbl_80574F80) magnitude -= lbl_80574F80;
- index = (u32)magnitude;
- fraction = magnitude - index;
- *arg1 = lbl_803D2EC8[(index & 255)*4+1] + lbl_803D2EC8[(index & 255)*4+3]*fraction;
- *arg0 = lbl_803D2EC8[(index & 255)*4] + lbl_803D2EC8[(index & 255)*4+2]*fraction;
- if (angle < 0.0f) *arg0 = -*arg0;
+extern f32 lbl_803D2EC8[];
+extern f32 lbl_80574F80;
+asm void fn_802933D0(f32 *arg0, f32 *arg1, f32 angle) {
+    nofralloc
+    fabs f0, f1
+    lis r5, lbl_803D2EC8@ha
+    lfs f2, lbl_80574F80(r0)
+    addi r5, r5, lbl_803D2EC8@l
+    psq_st f0, 0x0(r3), 1, 3
+    fcmpu cr0, f0, f2
+    ble L_80293400
+    nop
+L_802933F0:
+    fsubs f0, f0, f2
+    fcmpu cr0, f0, f2
+    bgt L_802933F0
+    psq_st f0, 0x0(r3), 1, 3
+L_80293400:
+    lhz r0, 0x0(r3)
+    fsubs f4, f2, f2
+    clrlslwi r0, r0, 24, 4
+    add r5, r5, r0
+    psq_l f2, 0x0(r3), 1, 3
+    psq_l f3, 0x0(r5), 0, 0
+    fcmpu cr0, f1, f4
+    fsubs f2, f0, f2
+    psq_l f0, 0x8(r5), 0, 0
+    ps_madds0 f0, f0, f2, f3
+    ps_merge10 f2, f0, f0
+    psq_st f2, 0x0(r4), 1, 0
+    bge L_80293438
+    ps_neg f0, f0
+L_80293438:
+    psq_st f0, 0x0(r3), 1, 0
+    blr
 }
 
 #pragma fp_contract off

@@ -617,10 +617,12 @@ M2C_UNK fn_80302D40(M2C_UNK arg0) {
     PPCHalt();
 }
 
-void __DBExceptionDestination(void) {
-    M2C_UNK fn_80302D40(M2C_UNK);
-    M2C_ERROR(/* unknown instruction: mfmsr $r3 */);
-    fn_80302D40(M2C_ERROR(/* unknown instruction: mtmsr $r3 */));
+asm void __DBExceptionDestination(void) {
+    nofralloc
+    mfmsr r3
+    ori r3, r3, 0x30
+    mtmsr r3
+    b fn_80302D40
 }
 
 s32 __DBIsExceptionMarked(s32 arg0) {
