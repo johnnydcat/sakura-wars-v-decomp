@@ -3598,6 +3598,8 @@ s32 fn_80229660(u64 *data, u32 fpr, s32 isRead) {
     }
     return result;
 }
+#pragma global_optimizer reset
+#pragma use_lmw_stmw reset
 
 s32 fn_80229828(s32 arg0, M2C_UNK (*arg1)(s32, M2C_UNK *)) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
