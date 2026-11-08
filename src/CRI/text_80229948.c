@@ -25535,7 +25535,6 @@ void fn_8025D9C8(void) {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
 void fn_8025DC58(void) {
-    typedef struct { u8 first; } ByteT;
     extern u8 lbl_803D1550[];
     extern u8 lbl_80472390[];
     u8 *base;
@@ -25553,12 +25552,12 @@ void fn_8025DC58(void) {
     *(u8 **) (base + 0x6A8) = base + 0x6B0;
     *(u8 **) (base + 0x510) = base + 0x518;
     *(u8 **) (base + 0x618) = base + 0x620;
-    *(u8 **) (base + 0x1648) = &((ByteT *) lbl_80472390)->first;
+    *(u8 **) (base + 0x1648) = (u8 *) ((u32) lbl_80472390 + 0u);
     *(u8 **) (base + 0x400) = base + 0x408;
     *(u8 **) (base + 0x488) = base + 0x490;
     *(u8 **) (base + 0x164C) = base + 0xC30;
     *(u8 **) (base + 0x1650) = base + 0x1030;
-    *(u8 **) (base + 0x1654) = &((ByteT *) lbl_803D1550)->first;
+    *(u8 **) (base + 0x1654) = (u8 *) ((u32) lbl_803D1550 + 0u);
     *(u8 **) (base + 0x1658) = tbl + 0x20;
     *(u8 **) (base + 0x165C) = tbl + 0x40;
     *(u8 **) (base + 0x1660) = tbl + 0x60;
@@ -31065,6 +31064,16 @@ s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
     return 0;
 }
 
+typedef struct Unk8026FE60Slot {
+    u32 unk0;
+    void *unk4;
+} Unk8026FE60Slot;
+typedef struct Unk8026FE60Rec {
+    s32 unk0;
+    u8 pad4[0xC];
+    Unk8026FE60Slot slot;
+    u8 pad18[0x5C];
+} Unk8026FE60Rec;
 #pragma push
 #pragma global_optimizer off
 #pragma opt_propagation off
@@ -35612,12 +35621,10 @@ extern SavedState lbl_80489F58;
 M2C_UNK memcpy();
 M2C_UNK fn_80272BE8();
 SavedState *state=&lbl_80489F58;
-SavedInfo *src;
 if(fn_80279D34()) return fn_80272BE8(0,0xFF000F15);
-src = &state->info;
-*(SavedInfo *)((u8 *)arg0+0x2780)=*src;
-memcpy((u8 *)arg0+0x27A4,(u8 *)src+0x28,8);
-memcpy((u8 *)arg0+0x27AC,(u8 *)src+0x30,0x40);
+*(SavedInfo *)((u8 *)arg0+0x2780)=state->info;
+memcpy((u8 *)arg0+0x27A4,state->unk28,8);
+memcpy((u8 *)arg0+0x27AC,state->unk30,0x40);
 return 0;
 }
 #pragma global_optimizer reset
@@ -46641,12 +46648,13 @@ void *fn_80290E2C(s32 arg0) {
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
     s32 begin;
+    s32 first;
     s32 size;
 
     lbl_80570114 = (u8 *) arg0;
-    begin = lbl_80415778[0];
-    size = offset[1] - begin;
-    memcpy(dst, (u8 *) arg0 + begin, size);
+    first = lbl_80415778[0];
+    size = offset[1] - first;
+    memcpy(dst, (u8 *) arg0 + first, size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
     begin = offset[2];
