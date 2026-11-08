@@ -28,6 +28,9 @@ extern "C" void fn_80164F2C(void *, void *, s32);
 extern "C" f32 fn_80381560(s32);
 #pragma cplusplus off
 typedef struct { u32 v[8]; } Params673B4;
+typedef struct { u32 b31 : 1; u32 pad1 : 14; u32 b15 : 1; u32 pad2 : 16; } Flags647BC_F0;
+typedef struct { u32 pad : 29; u32 b2 : 1; u32 b1 : 1; u32 b0 : 1; } Flags647BC_13C;
+typedef struct { u32 pad : 25; u32 b6 : 1; u32 pad2 : 5; u32 b0 : 1; } Flags647BC_A4;
 static inline void SetStyle673B4(void *p, s32 id, f32 a, f32 b, u32 c, u32 d) {
 M2C_FIELD(p,s32*,0x14)=id; M2C_FIELD(p,f32*,0x18)=a; M2C_FIELD(p,f32*,0x1C)=b; M2C_FIELD(p,u32*,0x38)=c; M2C_FIELD(p,u32*,0x3C)=d;
 }
@@ -1689,9 +1692,9 @@ void fn_801647BC(void *arg0) {
     } while (i < 2);
     {
         u8 *pp;
-        s32 a, b;
-        s32 v;
         s32 done;
+        s32 v;
+        s32 a, b;
         f32 t;
         pp = (u8 *) arg0 + 0x19C;
         if (fn_8014B3B8(pp)) {
@@ -1706,9 +1709,9 @@ void fn_801647BC(void *arg0) {
     }
     {
         u8 *pp;
-        s32 a, b;
-        s32 v;
         s32 done;
+        s32 v;
+        s32 a, b;
         f32 t;
         pp = (u8 *) arg0 + 0x1B4;
         if (fn_8014B3B8(pp)) {
@@ -2737,16 +2740,13 @@ M2C_FIELD(arg0,u32 *,4)=flags&~1;
     case 8:
         if (fn_8014BFF0(arg0) != 0) {
             s32 busy;
-            void *bm;
-            sub = lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL;
-            bm = lbl_8056FFBC;
+            obj = M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL, void **, 0x8C);
             busy = 0;
-            obj = M2C_FIELD(sub,void **,0x8C);
-            if (M2C_FIELD(bm, s32 *, 4) != 0 || M2C_FIELD(bm, s32 *, 8) != 0) {
+            if (M2C_FIELD(lbl_8056FFBC, s32 *, 4) != 0 || M2C_FIELD(lbl_8056FFBC, s32 *, 8) != 0) {
                 busy = 1;
             }
             if (!busy) {
-                if (fn_8019F284((u8 *)bm + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == NULL ||
+                if (fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)) == NULL ||
                     (M2C_FIELD(fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(obj, s32 *, 0x198)), u32 *, 0x54) & 0x100000)) {
                     M2C_FIELD(obj, u32 *, 4) &= ~0x10;
                 }
