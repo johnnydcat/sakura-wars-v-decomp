@@ -715,17 +715,12 @@ static inline void SetRandomVector(f32 *v, f32 x, f32 y, f32 z, f32 w) {
 extern const f32 lbl_8057102C;
 static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     struct { f32 r, g, b, a; } c;
-    u32 lo;
-    u32 hi;
     c.a = a;
     c.r = r;
     c.g = g;
     c.b = b;
-    lo = (u8)(s32)(lbl_8057102C * c.r);
-    hi = ((s32)(lbl_8057102C * c.b) << 16) & 0xFF0000;
-    lo = (lo & ~0xFF00) | (((s32)(lbl_8057102C * c.g) << 8) & 0xFF00);
-    hi = (hi & ~0xFF000000) | ((s32)(lbl_8057102C * c.a) << 24);
-    return lo | hi;
+    return (((u8)(s32)(lbl_8057102C * c.g) << 8) | (u8)(s32)(lbl_8057102C * c.r)) |
+           (((u8)(s32)(lbl_8057102C * c.a) << 24) | ((u8)(s32)(lbl_8057102C * c.b) << 16));
 }
 
 static inline void LoadColor_8002F978(void *self, f32 *p) {
@@ -34907,9 +34902,9 @@ void fn_80059B48(void *, f32 *, const f32 *, const f32 *);
 extern const f32 lbl_805715C0;
 extern const f32 lbl_805715C8;
 extern f32 lbl_805715C4;
-f32 x, y, z;
-f32 one, zero;
 Vec4_80048EF0 d1, d2, pos;
+f32 one, zero;
+f32 x, y, z;
 u8 *e;
 u32 i;
 if (M2C_FIELD(arg0,u32*,0) & 2) fn_80059B48(arg0,(f32*)((u8*)arg0+0x84),(f32*)((u8*)arg0+0x94),(f32*)((u8*)arg0+0xA4));
