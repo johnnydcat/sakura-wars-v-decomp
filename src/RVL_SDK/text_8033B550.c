@@ -1,8 +1,5 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-u8 lbl_804F7600[4608];
-u8 lbl_804F8800[4608];
-u8 lbl_804F9A00[3456];
 #pragma push
 #pragma always_inline on
 static inline s32 EffectivePriorityA0(void *thread) {
@@ -10024,8 +10021,7 @@ void __OSUnhandledException(s16 type, void *context, u32 cause, u32 addr) {
     PPCHalt();
 }
 
-#pragma push
-#pragma optimization_level 3
+#pragma opt_lifetimes off
 s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
@@ -10060,7 +10056,7 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     }
     return 1;
 }
-#pragma pop
+#pragma opt_lifetimes reset
 
 #pragma push
 #pragma dont_inline on
@@ -11067,11 +11063,11 @@ s32 fn_803503F0(void *arg0) {
 #pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-void *font; s32 glyph; s32 sheet, rem, row, col; M2C_UNK result;
+void *font; s32 sheet, rem, row, col; s32 glyph; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,void**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
-col = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
-*arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*col;
-rem = col*M2C_FIELD(font,u16*,0x1A);
+sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
+*arg1 = (u8*)font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
+rem = sheet*M2C_FIELD(font,u16*,0x1A);
 rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
 row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
 col=rem-row*M2C_FIELD(font,u16*,0x1A);
@@ -14327,7 +14323,7 @@ unsigned char title[32] __attribute__((aligned(32)));
 unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
-const s32 zero=0;
+s32 zero=0;
 ret=fn_80346BC0(lbl_80435558,63,zero);
 if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
@@ -14571,11 +14567,13 @@ s32 __PADDisableRecalibration(s32 disable) {
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
     s32 prev;
+    u8 v;
 
     enabled = OSDisableInterrupts();
-    prev = (*(u8 *) 0x800030E3 & 0x40) ? 1 : 0;
-    *(u8 *) 0x800030E3 &= ~0x40;
-    if (disable != 0) {
+    v = *(u8 *) 0x800030E3;
+    *(u8 *) 0x800030E3 = v & ~0x40;
+    prev = (v >> 6) & 1;
+    if (disable) {
         *(u8 *) 0x800030E3 |= 0x40;
     }
     OSRestoreInterrupts(enabled);
