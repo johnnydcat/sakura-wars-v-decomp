@@ -544,7 +544,8 @@ struct VObj8032FA10 {
     virtual void s9();
     virtual u32 s10();
 };
-static inline void ClearSecond8032FA10(s32 *p) {
+static inline void SetPair8032FA10(s32 *p) {
+    p[0] = 0xFF;
     p[1] = 0;
 }
 #pragma cplusplus reset
