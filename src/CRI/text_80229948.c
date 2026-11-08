@@ -14456,7 +14456,7 @@ void fn_80245DA8(void) {
 }
 #pragma push
 #pragma global_optimizer on
-#pragma peephole off
+#pragma peephole on
 #pragma opt_propagation on
 #pragma opt_strength_reduction on
 #pragma opt_common_subs on
@@ -25823,7 +25823,7 @@ void fn_8025E2F8(void *arg0) {
  q2=(u8*)arg0+0xAA0;
  a=M2C_FIELD(arg0,s32*,0xCDC);
  b=M2C_FIELD(arg0,s32*,0xCE0);
- a8=a*8; a*=16; b8=b*8; b16=b*16;
+ a8=a*8; a*=16; b16=b*16; b8=b*8;
  offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
  offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
  c=M2C_FIELD(arg0,s32*,0xC38);
@@ -25843,7 +25843,6 @@ void fn_8025E518(void *,s32,s32 *,void *,void *);
 void fn_8025E83C(void *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
-s32 a2,b2;
 s32 a8,a16,b8,b16;
 s16 count;
 u8 *dst;
@@ -25854,11 +25853,11 @@ offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xBFC);
 offsets[1]=b16+a16*M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
-a2=M2C_FIELD(arg0,s32*,0xCDC);
-b2=M2C_FIELD(arg0,s32*,0xCE0);
-a8=a2*8; a2*=16; b8=b2*8; b16=b2*16;
+a=M2C_FIELD(arg0,s32*,0xCDC);
+b=M2C_FIELD(arg0,s32*,0xCE0);
+a8=a*8; a*=16; b8=b*8; b16=b*16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
-offsets[1]=b16+a2*M2C_FIELD(arg0,s16*,0xC42);
+offsets[1]=b16+a*M2C_FIELD(arg0,s16*,0xC42);
 count=M2C_FIELD(arg0,s16*,0xC42);
 dst=(u8*)arg0+0xAA0;
 c=M2C_FIELD(arg0,s32*,0xC38);
@@ -47859,10 +47858,7 @@ extern s32 lbl_8048A02C;
 s32 fn_802378A4(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  f64 fn_80224028(f64);
  f32 a,b,c;
- f32 numerator,denominator;
- numerator=lbl_803CC5F8.angle*(f32)arg0;
- denominator=(f32)arg1;
- a=(f32)fn_80224028(numerator/denominator);
+ a=(f32)fn_80224028((lbl_803CC5F8.angle*(f32)arg0)/(f32)arg1);
  a=(f32)fn_802247DC(lbl_803CC5F8.root)-a;
  b=(f32)fn_802247DC(lbl_803CC5F8.root)-lbl_803CC5F8.one;
  c=(a-(f32)fn_802247DC((a+b)*(a-b)))/b;
