@@ -20715,7 +20715,7 @@ static inline s32 StageEntryIndex_801AD3F0(u32 key) {
     u32 n = StageEntryCount_801AD3F0();
     u32 *list = StageEntryList_801AD3F0();
     s32 i;
-    for (i = 0; i < n; i++, list++) if (key == *list) return i;
+    for (i = 0; i < n; list++, i++) if (key == *list) return i;
     return -1;
 }
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
@@ -20745,7 +20745,8 @@ extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
             f32 z, t, x, y;
             fn_801C8D28(p);
             z = lbl_80573610 * (M2C_FIELD(p, f32 *, 0x280) + M2C_FIELD(p, f32 *, 0x290));
-            t = M2C_FIELD(p, f32 *, 0x27C) > M2C_FIELD(p, f32 *, 0x28C) ? M2C_FIELD(p, f32 *, 0x27C) : M2C_FIELD(p, f32 *, 0x28C);
+            t = M2C_FIELD(p, f32 *, 0x27C);
+            t = t > M2C_FIELD(p, f32 *, 0x28C) ? t : M2C_FIELD(p, f32 *, 0x28C);
             y = M2C_FIELD(p, f32 *, 0x298) + t;
             x = lbl_80573610 * (M2C_FIELD(p, f32 *, 0x278) + M2C_FIELD(p, f32 *, 0x288));
             M2C_FIELD(arg0, f32 *, 0x108) = z;
