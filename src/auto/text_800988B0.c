@@ -6,9 +6,9 @@ extern const f64 lbl_80571B48;
 #pragma always_inline on
 static inline f32 IntToFloatB7C(s32 value) {
     union { f64 d; u32 words[2]; } bits;
-    bits.words[0] = 0x43300000;
     bits.words[1] = (u32)value ^ 0x80000000;
-    return (f32)(bits.d - lbl_80571B48);
+    bits.words[0] = 0x43300000;
+    return bits.d - lbl_80571B48;
 }
 #pragma pop
 
