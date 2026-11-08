@@ -136,6 +136,96 @@ typedef struct {
     s32 v[2];
 } Pair802B47E0;
 
+#pragma push
+#pragma always_inline on
+static inline void CopyWriter3CE0(Obj802B42E0 *dst, Obj802B42E0 *src) {
+void * v60t;
+s32 v58t;
+s32 v5Ct;
+f32 v54t;
+f32 v50t;
+f32 v4Ct;
+void * v48t;
+f32 v44t;
+u8 v43t;
+u8 v42t;
+u16 v40t;
+s32 v15;
+s32 v14;
+s32 v13;
+s32 v12;
+s32 v11;
+s32 v10;
+s32 v9;
+s32 v8;
+s32 v7;
+s32 v6;
+s32 v5;
+s32 v4;
+s32 v3;
+s32 v2;
+s32 v1;
+s32 v0;
+
+v0=src->head.v[0];
+v1=src->head.v[1];
+v2 = src->head.v[2];
+v3 = src->head.v[3];
+v4 = src->head.v[4];
+v5 = src->head.v[5];
+v6 = src->head.v[6];
+v7 = src->head.v[7];
+v8 = src->head.v[8];
+v9 = src->head.v[9];
+v10 = src->head.v[10];
+v11 = src->head.v[11];
+v12 = src->head.v[12];
+v13 = src->head.v[13];
+v14 = src->head.v[14];
+v15 = src->head.v[15];
+v40t = src->tail.unk40;
+v42t = src->tail.unk42;
+v43t = src->tail.unk43;
+v44t = src->tail.unk44;
+v48t = src->tail.unk48;
+v4Ct = src->tail.unk4C;
+v50t = src->tail.unk50;
+v54t = src->tail.unk54;
+v58t = src->tail.unk58;
+v5Ct = src->tail.unk5C;
+src = (Obj802B42E0 *)src->tail.unk60;
+dst->head.v[0]=v0;
+dst->head.v[1]=v1;
+dst->head.v[2] = v2;
+dst->head.v[3] = v3;
+dst->head.v[4] = v4;
+dst->head.v[5] = v5;
+dst->head.v[6] = v6;
+dst->head.v[7] = v7;
+dst->head.v[8] = v8;
+dst->head.v[9] = v9;
+dst->head.v[10] = v10;
+dst->head.v[11] = v11;
+dst->head.v[12] = v12;
+dst->head.v[13] = v13;
+dst->head.v[14] = v14;
+dst->head.v[15] = v15;
+dst->tail.unk40 = v40t;
+dst->tail.unk42 = v42t;
+dst->tail.unk43 = v43t;
+dst->tail.unk44 = v44t;
+dst->tail.unk48 = v48t;
+dst->tail.unk4C = v4Ct;
+dst->tail.unk50 = v50t;
+dst->tail.unk54 = v54t;
+dst->tail.unk58 = v58t;
+dst->tail.unk5C = v5Ct;
+dst->tail.unk60 = src;
+
+}
+#pragma pop
+
+
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus off
@@ -613,6 +703,7 @@ s32 v4;
 s32 v3;
 s32 v2;
 s32 v1;
+Pair802B47E0 first;
 s32 n;
 char *buf;
 *(u32 *)&ap = 0x03000000;
@@ -623,7 +714,7 @@ else buf = (char *)__alloca(lbl_8056F5D8);
 n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
 if (n > lbl_8056F5D8 - 1) n = lbl_8056F5D8 - 1;
 {
-Pair802B47E0 first = M2C_FIELD(arg0, Pair802B47E0 *, 0);
+first = M2C_FIELD(arg0, Pair802B47E0 *, 0);
 v2 = arg0->head.v[2];
 v3 = arg0->head.v[3];
 v4 = arg0->head.v[4];
