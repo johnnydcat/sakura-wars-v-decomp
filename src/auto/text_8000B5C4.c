@@ -34293,8 +34293,7 @@ void fn_80057F14(void *arg0, f32 dt) {
  M2C_UNK fn_800581C8(void *);
  u32 bits; f32 raw;
  u32 flags=M2C_FIELD(arg0,u32*,0);
- if (!(flags & 0x40000000)) {
- if (!(flags & 0x08000000)) {
+ if ((flags & 0x40000000) || (flags & 0x08000000)) return;
  for (;;) {
  f32 time=M2C_FIELD(arg0,f32*,0x44);
  if ((time>=dt)!=0) { M2C_FIELD(arg0,f32*,0x44)=time-dt; return; }
@@ -34314,8 +34313,7 @@ void fn_80057F14(void *arg0, f32 dt) {
  }}
  fn_800581C8(arg0); fn_80058134(arg0);
  }
- }
- }
+end:;
 }
 
 void fn_800580C4(void *arg0) {
