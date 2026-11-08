@@ -6973,8 +6973,6 @@ void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
     m[3][3] = 1.0f;
 }
 
-typedef struct Mtx44Copy { f32 m[4][4]; } Mtx44Copy;
-#pragma scheduling off
 void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]) {
     __vec2x32float__ *s = (__vec2x32float__ *)src;
     __vec2x32float__ *d = (__vec2x32float__ *)dst;
