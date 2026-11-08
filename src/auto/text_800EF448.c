@@ -19199,9 +19199,6 @@ void fn_8010FE50(void *arg0) {
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
-static inline s32 Field88_801100C0(void *p) {
-    return p != NULL ? M2C_FIELD(p, s32 *, 0x88) : 0;
-}
 #pragma push
 #pragma opt_propagation off
 void *fn_801100C0(s32 arg0) {
@@ -44975,10 +44972,11 @@ extern "C" s32 fn_80145118(const void *arg0,s16 arg1,s16 arg2,s16 arg3,s16 arg4,
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
- void *map; void *cell; s32 n;
+ void *map; void *cell; s32 n; s32 flag;
  map=M2C_FIELD(arg0,void **,0x34);
  xmin=arg1-arg3; xmax=arg1+arg3;
- if(M2C_FIELD(map,s32 *,0x7C)==0) {
+ flag=M2C_FIELD(map,s32 *,0x7C);
+ if(flag==0) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
