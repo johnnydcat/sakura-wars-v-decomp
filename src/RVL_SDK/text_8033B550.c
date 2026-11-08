@@ -2584,41 +2584,102 @@ s32 IOS_Ioctlv(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     return ret;
 }
 
-s32 fn_8033CC40(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
-extern s32 hid_8056F814,lbl_80570638;
-extern u32 lbl_80570640;
-s32 iosFree(u32,void*);
-s32 fn_8033C930(void*,s32,s32,s32,s32);
-void OSInitThreadQueue(void*);
-M2C_UNK OSDisableInterrupts(void);
-M2C_UNK OSRestoreInterrupts(M2C_UNK);
-M2C_UNK memcpy(void*,void*,s32);
-s32 result;
-void *req,*r;
-M2C_UNK level;
-level=OSDisableInterrupts();
-if(lbl_80570638) {OSRestoreInterrupts(level);result=-10;}
-else {
-lbl_80570638=1;
-OSRestoreInterrupts(level);
-result=IosAllocRequest(&req,7,arg0);
-if(result==0) {
-lbl_80570640=(u32)req;
-M2C_FIELD(req,s32*,0x28)=1;
-result=fn_8033C930(req,arg1,arg2,arg3,arg4);
-if(result==0) {
-memcpy(lbl_804E8040,req,64);
-lbl_8057063C=lbl_804E8040;
-r=req;
-OSInitThreadQueue(lbl_8057063C+0x2C);
-result=IosSendRequestSync(r);
-}
-}
-lbl_80570638=0;
-lbl_80570640=0;
-if(req!=NULL && result!=0) iosFree(hid_8056F814,req);
-}
-return result;
+s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+  extern s32 hid_8056F814;
+  extern s32 lbl_80570638;
+  extern s32 __mailboxAck_8056F810;
+  extern u32 lbl_80570640;
+  extern u32 __responses_804E7FC0[];
+  extern u8 *lbl_8057063C;
+  s32 iosFree(u32, void *);
+  s32 fn_8033C930(void *, s32, s32, s32, s32);
+  void OSInitThreadQueue(void *);
+  M2C_UNK DCFlushRange(void *, s32);
+  M2C_UNK OSDisableInterrupts(void);
+  M2C_UNK OSRestoreInterrupts(M2C_UNK);
+  M2C_UNK OSSleepThread(void *);
+  void IPCWriteReg(u32, u32);
+  u32 IPCReadReg(u32);
+  void IPCiProfQueueReq(u32, s32);
+  M2C_UNK memcpy(void *, void *, s32);
+  s32 result;
+  void *req;
+  void *r;
+  u8 *next;
+  s32 full;
+  s32 empty;
+  M2C_UNK level;
+  level = OSDisableInterrupts();
+  if (lbl_80570638) {
+    OSRestoreInterrupts(level);
+    result = -10;
+  } else {
+    lbl_80570638 = 1;
+    OSRestoreInterrupts(level);
+    result = IosAllocRequest(&req, 7, arg0);
+    if (result == 0) {
+      lbl_80570640 = (u32) req;
+      M2C_FIELD(req, s32 *, 0x28) = 1;
+      result = fn_8033C930(req, arg1, arg2, arg3, arg4);
+      if (result == 0) {
+        memcpy(lbl_804E8040, req, 64);
+        lbl_8057063C = lbl_804E8040;
+        r = req;
+        OSInitThreadQueue(lbl_8057063C + 0x2C);
+        DCFlushRange(r, 32);
+        level = OSDisableInterrupts();
+        result = 0;
+        if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
+          full = (-__responses_804E7FC0[0]) + __responses_804E7FC0[1];
+        } else {
+          full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
+        }
+        if (full) {
+          result = -8;
+        } else {
+          __responses_804E7FC0[4 + __responses_804E7FC0[3]] = (u32) r;
+          __responses_804E7FC0[3] = (__responses_804E7FC0[3] + 1) & 15;
+          __responses_804E7FC0[1]++;
+          IPCiProfQueueReq((u32) r, M2C_FIELD(r, s32 *, 8));
+        }
+        if (result) {
+          OSRestoreInterrupts(level);
+        } else {
+          if (__mailboxAck_8056F810 > 0) {
+            if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
+              empty = -__responses_804E7FC0[0];
+              empty = empty + __responses_804E7FC0[1];
+            } else {
+              empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
+            }
+            if (!empty) {
+              next = (u8 *) __responses_804E7FC0[4 + __responses_804E7FC0[2]];
+              if (next != NULL) {
+                if (M2C_FIELD(next, s32 *, 0x28)) {
+                  --__mailboxAck_8056F810;
+                }
+                IPCWriteReg(0, ((u32) next) + 0x80000000);
+                __responses_804E7FC0[2] = (__responses_804E7FC0[2] + 1) & 15;
+                __responses_804E7FC0[0]++;
+                --__mailboxAck_8056F810;
+                IPCWriteReg(1, (IPCReadReg(1) & 0x30) | 1);
+              }
+            }
+          }
+          OSSleepThread(lbl_8057063C + 0x2C);
+          OSRestoreInterrupts(level);
+          result = M2C_FIELD(lbl_8057063C, s32 *, 4);
+        }
+      }
+    }
+    lbl_80570638 = 0;
+    lbl_80570640 = 0;
+    if ((req != NULL) && (result != 0)) {
+      iosFree(hid_8056F814, req);
+    }
+  }
+  return result;
 }
 
 s32 iosCreateHeap(s32 base, s32 size) {
@@ -6624,38 +6685,73 @@ extern const f32 lbl_80575538, lbl_80575540;
 void fn_80346700(const f32 (*)[4], f32 (*)[4]);
 #pragma fp_contract off
 #pragma peephole on
+#pragma dont_inline on
+#pragma fp_contract off
+#pragma peephole on
 s32 fn_80346750(const f32 src[4][4], f32 dst[4][4]) {
-f32 a[4][4];
-s32 i,j,k,pivot;
-f32 max, t, scale;
-fn_80346700(src,a);
-dst[0][0]=lbl_80575538;
-dst[0][1]=lbl_80575540;
-dst[0][2]=lbl_80575540;
-dst[0][3]=lbl_80575540;
-dst[1][0]=lbl_80575540;
-dst[1][1]=lbl_80575538;
-dst[1][2]=lbl_80575540;
-dst[1][3]=lbl_80575540;
-dst[2][0]=lbl_80575540;
-dst[2][1]=lbl_80575540;
-dst[2][2]=lbl_80575538;
-dst[2][3]=lbl_80575540;
-dst[3][0]=lbl_80575540;
-dst[3][1]=lbl_80575540;
-dst[3][2]=lbl_80575540;
-dst[3][3]=lbl_80575538;
-for(i=0;i<4;i++){
-pivot=i; max=lbl_80575540;
-for(j=i;j<4;j++){ t=__fabs(a[j][i]); if(t>max){max=t; pivot=j;} }
-if(lbl_80575540==max)return 0;
-if(pivot!=i)for(k=0;k<4;k++){t=a[i][k];a[i][k]=a[pivot][k];a[pivot][k]=t;t=dst[i][k];dst[i][k]=dst[pivot][k];dst[pivot][k]=t;}
-scale=lbl_80575538/a[i][i];
-for(k=0;k<4;k++){a[i][k]*=scale;dst[i][k]*=scale;}
-for(j=0;j<4;j++)if(j!=i){t=a[j][i];for(k=0;k<4;k++){a[j][k]-=t*a[i][k];dst[j][k]-=t*dst[i][k];}}
+    f32 a[4][4];
+    s32 i, j, k, pivot;
+    f32 max, t, scale;
+    void fn_80346700(const f32 (*)[4], f32 (*)[4]);
+
+    fn_80346700(src, a);
+    dst[0][0] = lbl_80575538;
+    dst[0][1] = lbl_80575540;
+    dst[0][2] = lbl_80575540;
+    dst[0][3] = lbl_80575540;
+    dst[1][0] = lbl_80575540;
+    dst[1][1] = lbl_80575538;
+    dst[1][2] = lbl_80575540;
+    dst[1][3] = lbl_80575540;
+    dst[2][0] = lbl_80575540;
+    dst[2][1] = lbl_80575540;
+    dst[2][2] = lbl_80575538;
+    dst[2][3] = lbl_80575540;
+    dst[3][0] = lbl_80575540;
+    dst[3][1] = lbl_80575540;
+    dst[3][2] = lbl_80575540;
+    dst[3][3] = lbl_80575538;
+    for (i = 0; i < 4; i++) {
+        pivot = i;
+        max = lbl_80575540;
+        for (j = i; j < 4; j++) {
+            t = __fabs(a[j][i]);
+            if (t > max) {
+                max = t;
+                pivot = j;
+            }
+        }
+        if (lbl_80575540 == max) {
+            return 0;
+        }
+        if (pivot != i) {
+            for (k = 0; k < 4; k++) {
+                t = a[i][k];
+                a[i][k] = a[pivot][k];
+                a[pivot][k] = t;
+                t = dst[i][k];
+                dst[i][k] = dst[pivot][k];
+                dst[pivot][k] = t;
+            }
+        }
+        scale = lbl_80575538 / a[i][i];
+        for (k = 0; k < 4; k++) {
+            a[i][k] *= scale;
+            dst[i][k] *= scale;
+        }
+        for (j = 0; j < 4; j++) {
+            if (j != i) {
+                t = a[j][i];
+                for (k = 0; k < 4; k++) {
+                    a[j][k] -= t * a[i][k];
+                    dst[j][k] -= t * dst[i][k];
+                }
+            }
+        }
+    }
+    return 1;
 }
-return 1;
-}
+#pragma dont_inline reset
 
 extern f32 lbl_80575550;
 extern f32 lbl_80575554;
@@ -12503,6 +12599,8 @@ OSRestoreInterrupts(level);return 0;
 #pragma always_inline on
 #pragma dont_inline off
 #pragma always_inline on
+#pragma dont_inline off
+#pragma always_inline on
 s32 fn_803540A0(void *arg0) {
     void *fn_803535C0(void *, s32);
     s32 OSDisableInterrupts(void);
@@ -12543,7 +12641,7 @@ s32 fn_803540A0(void *arg0) {
         else M2C_FIELD(next, void **, 0x2E4) = prev2;
         if (!prev2) M2C_FIELD(M2C_FIELD(arg0, void **, 0x2DC), void **, 0) = next;
         else M2C_FIELD(prev2, void **, 0x2E0) = next;
-        M2C_FIELD(arg0, s32 *, 0x2D0) = EffectivePriorityA0(arg0);
+        M2C_FIELD(arg0, s32 *, 0x2D0) = EffectivePriorityB(arg0);
         queue = M2C_FIELD(arg0, void **, 0x2DC);
         for (p = M2C_FIELD(queue, void **, 0); p && M2C_FIELD(p, s32 *, 0x2D0) <= M2C_FIELD(arg0, s32 *, 0x2D0); p = M2C_FIELD(p, void **, 0x2E0)) {
         }
@@ -12567,7 +12665,7 @@ s32 fn_803540A0(void *arg0) {
             owner = M2C_FIELD(owner, void **, 8);
             do {
                 if (M2C_FIELD(owner, s32 *, 0x2CC) > 0) break;
-                effective = EffectivePriorityA0(owner);
+                effective = EffectivePriorityB(owner);
                 if (M2C_FIELD(owner, s32 *, 0x2D0) == effective) break;
                 owner = fn_803535C0(owner, effective);
             } while (owner);
@@ -15530,6 +15628,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
 #pragma push
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
+#pragma opt_lifetimes off
 void GetTypeCallback(s32 chan,s32 error){
 extern u32 Type_80435838[4],lbl_8057082C;
 u64 __OSGetSystemTime(void);
@@ -15537,28 +15636,28 @@ u8 *base=(u8*)Packet_804F72E0;
 u32 type,fix,id,mask,old; s32 i;void (**cb)(s32,u32);void (*f)(s32,u32);
 Type_80435838[chan]&=~0x80;
 Type_80435838[chan]|=error;
-((s64*)((u32)base+0xA0))[chan]=__OSGetSystemTime();
+((s64*)(base+0xA0))[chan]=__OSGetSystemTime();
 type=Type_80435838[chan];mask=0x80000000U>>chan;old=lbl_8057082C;lbl_8057082C=old&~mask;fix=old&mask;
 if((error&15)||(type&0x18000000)!=0x08000000||!(type&0x80000000)||(type&0x04000000)){
-fn_80352E50(chan,0);type=Type_80435838[chan];cb=(void(**)(s32,u32))((u32)base+0x1E0)+chan*4;
+fn_80352E50(chan,0);type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0)+chan*4;
 for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}return;}
 id=(u32)fn_80352DD0(chan)<<8;
 if(fix && (id&0x100000)){
-Type_80435838[chan]=0x80;((u32*)((u32)base+0x1D0))[chan]=(id&0xCFFF00)|0x4E100000;
-SITransfer(chan,(u32*)((u32)base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+Type_80435838[chan]=0x80;((u32*)(base+0x1D0))[chan]=(id&0xCFFF00)|0x4E100000;
+SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
 if(type&0x100000){
 u32 bits=type&0xCFFF00;
 if((id&0xCFFF00)!=bits){
 if(!(id&0x100000))id=bits|0x100000;
 fn_80352E50(chan,(u16)(id>>8));
-((u32*)((u32)base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
-SITransfer(chan,(u32*)((u32)base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
 }else if(type&0x40000000){
 id=(type&0xCFFF00)|0x100000;fn_80352E50(chan,(u16)(id>>8));
-((u32*)((u32)base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
-SITransfer(chan,(u32*)((u32)base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
+((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
 }else fn_80352E50(chan,0);
-type=Type_80435838[chan];cb=(void(**)(s32,u32))((u32)base+0x1E0)+chan*4;
+type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0)+chan*4;
 for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}
 #pragma pop
 }
@@ -17165,9 +17264,9 @@ for(n=lbl_80570954*0x10;n!=0;n--) *p++=0;
 p=(u32*)lbl_80570950;
 for(n=lbl_80570954*0x5A;n!=0;n--) *p++=0;
 for(i=0,offA=0,offB=0,offC=0;i<(u32)lbl_80570954;offA+=0x140,offB+=0x40,offC+=0x168,i++){
-voice=(u8*)lbl_80570950+offC;
-a=(u8*)lbl_80570948+offA;
-b=(u8*)lbl_8057094C+offB;
+a=(u8*)(lbl_80570948+offA);
+b=(u8*)(lbl_8057094C+offB);
+voice=(u8*)(lbl_80570950+offC);
 M2C_FIELD(voice,u32 *,0x18)=i;
 M2C_FIELD(voice,void **,0x24)=b;
 M2C_FIELD(voice,u16 *,0x38)=0;
