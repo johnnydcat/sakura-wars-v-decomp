@@ -666,6 +666,13 @@ static inline void ApplyTR_80050C8C(u8 *mtx, Vec4W_80050C8C *t, f32 *p, s32 rx, 
     fn_8039EA48((s32)mtx, (s32)mtx, rx, ry, rz);
 }
 
+static inline void ApplyTRS_80050C8C(u8 *mtx, Vec4W_80050C8C *t, Vec4W_80050C8C *s, f32 *p, s32 rx, s32 ry, s32 rz) {
+    M2C_UNK fn_8039E3D0(s32, s32, void *);
+    ApplyTR_80050C8C(mtx, t, p, rx, ry, rz);
+    SetVec4W_80050C8C(s, SwapF32p_8004747C(&p[8]), SwapF32p_8004747C(&p[9]), SwapF32p_8004747C(&p[10]));
+    fn_8039E3D0((s32)mtx, (s32)mtx, s);
+}
+
 static inline s32 SwapAngle_80050C8C(f32 v) {
     return fn_80381544(lbl_805714DC * v);
 }
