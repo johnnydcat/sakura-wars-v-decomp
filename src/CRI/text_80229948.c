@@ -1013,11 +1013,11 @@ static inline void HookReport(HookState *state, const u8 *message) {
     void fn_80249920(s32, M2C_UNK, s32, s32);
 
     if (message == NULL) {
-        HookReportInvoke(&state->report, NULL);
+        state->report.fn(HookCallback_GetArg((HookCallback *) &state->report), NULL);
     } else {
         fn_80249920((s32) state->message, 0x100, (s32) message, 0xFF);
         if (state->report.fn != NULL) {
-            HookReportInvoke(&state->report, state->message);
+            state->report.fn(HookCallback_GetArg((HookCallback *) &state->report), state->message);
         }
     }
 }
@@ -8035,9 +8035,9 @@ void fn_802371E8(void) {
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
     s32 j;
+    s16 x;
     s32 hi;
     s32 sample;
-    s16 x;
     u8 *p;
     s16 *out;
     s16 *hist;
@@ -15833,6 +15833,7 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x10) = M2C_FIELD(src, s32 *, 0xC);
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
+#pragma optimization_level 3
 #pragma cplusplus on
 extern "C" void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
@@ -15844,7 +15845,6 @@ extern "C" void fn_802494A4(s32 arg0) {
     extern volatile s32 lbl_80462198[];
     extern void *volatile lbl_803CE860[];
     volatile s32 *base = lbl_80462198;
-    volatile s32 *settings;
 
     (void) lbl_803CE860[0];
     if (base[1] == 0) {
@@ -15852,8 +15852,7 @@ extern "C" void fn_802494A4(s32 arg0) {
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         if (arg0 == 0) {
-            settings = base;
-            settings += 4;
+            volatile s32 *settings = base + 4;
             M2C_FIELD(settings, s32 *, 0x14) = 0x10;
             base[4] = 1;
             M2C_FIELD(settings, s32 *, 0x4) = 8;
@@ -15861,8 +15860,7 @@ extern "C" void fn_802494A4(s32 arg0) {
             M2C_FIELD(settings, s32 *, 0x10) = 0xE;
             M2C_FIELD(settings, s32 *, 0x18) = 0x18;
         } else {
-            settings = base;
-            settings += 4;
+            volatile s32 *settings = base + 4;
             M2C_FIELD(settings, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x10);
             base[4] = M2C_FIELD(arg0, s32 *, 0);
             M2C_FIELD(settings, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 4);
@@ -15888,6 +15886,7 @@ extern "C" void fn_802494A4(s32 arg0) {
     base[1]++;
 }
 #pragma cplusplus off
+#pragma optimization_level reset
 s32 fn_802495F0(void) {
     extern s32 lbl_8046219C[];
     return lbl_8046219C[0] != 0;
@@ -25899,7 +25898,7 @@ void *sub;
 void (*f)(void *,s32); void (*g)(void *,s32);
 s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
-y=M2C_FIELD(arg4,u32 *,0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
+x=M2C_FIELD(arg4,u32 *,0x18); y=M2C_FIELD(arg4,u32 *,0x1C);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
 hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
