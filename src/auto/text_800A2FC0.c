@@ -7149,6 +7149,16 @@ return 0;
 
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 B0058SwapOffset(u32 value) {
+ u32 result=value<<24;
+ result=((value<<8)&0xff0000)|(result&0xff00ffff);
+ result=((value>>8)&0xff00)|(result&0xffff00ff);
+ return (value>>24)|(result&0xffffff00);
+}
+#pragma pop
 s32 fn_800B0058(void *arg0,s32 *arg1) {
 s32 fn_800BE65C(s32*);
 s32 fn_8000D7B8(s32);
