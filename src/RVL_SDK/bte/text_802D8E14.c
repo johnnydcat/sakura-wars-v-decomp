@@ -5582,27 +5582,38 @@ return 0;
 
 #pragma push
 #pragma opt_propagation on
-u32 fn_802E4CC8(u32 arg0,BteLocalInfo2138 *arg1,BteLocalInfo2138 *arg2,BteLocalInfo2138 *arg3) {
-s32 fn_802E4AAC(void*,void*,void*);
-u8 *base; BteLocalInfo2138 *p; s32 i; u16 b,a;
-BteLocalInfo2138 *current=0;
-if(arg2 && (((u8*)arg2)[8]&16)){
-{const u16 *src=arg2->values;u16 *dst=arg3->values;s32 j;
-for(j=0;j<2;++j){a=*src++;b=*src++;dst[0]=a;dst[1]=b;dst+=2;}*dst=*src;}
-{u32 flags=((u8*)arg3)[8]&~16U;((u8*)arg3)[8]=flags;return flags;}
-}
-p=arg1;base=lbl_804D8ED8;
-for(i=0;i<2;i++,base+=8,p++){
-if(base[0x558]&1){
-if(!((u8*)p)[8])return 0;
-if(!fn_802E4AAC(current,p,arg3))return 0;
-current=arg3;
-}
-}
-if(!current){if(arg2){{const u16 *src=arg2->values;u16 *dst=arg3->values;s32 j;
-for(j=0;j<2;++j){a=*src++;b=*src++;dst[0]=a;dst[1]=b;dst+=2;}*dst=*src;}}else return 0;}
-else if(arg0==0x80 && !fn_802E4AAC(arg2,current,arg3))return 0;
-return ((u8*)arg3)[8];
+u32 fn_802E4CC8(u32 arg0, BteLocalInfo2138 *arg1, BteLocalInfo2138 *arg2, BteLocalInfo2138 *arg3) {
+ s32 fn_802E4AAC(void*,void*,void*);
+ u8 *base;
+ BteLocalInfo2138 *p;
+ s32 i;
+u16 b,a;
+ BteLocalInfo2138 *current=0;
+ if(arg2 && (((u8*)arg2)[8]&16)) {
+ a=arg2->values[0];b=arg2->values[1];
+((volatile u16 *)arg3->values)[0]=a;((volatile u16 *)arg3->values)[1]=b;
+a=arg2->values[2];b=arg2->values[3];
+((volatile u16 *)arg3->values)[2]=a;((volatile u16 *)arg3->values)[3]=b;
+arg3->values[4]=arg2->values[4];
+ { u32 flags=((u8*)arg3)[8] & ~16U; ((u8*)arg3)[8]=flags; return flags; }
+ }
+ p=arg1; base=lbl_804D8ED8;
+ for(i=0;i<2;i++,base+=8,p++) {
+ if(base[0x558]&1) {
+ if(!((u8*)p)[8]) return 0;
+ if(!fn_802E4AAC(current,p,arg3)) return 0;
+ current=arg3;
+ }
+ }
+ if(!current) {
+ if(arg2) {a=arg2->values[0];b=arg2->values[1];
+((volatile u16 *)arg3->values)[0]=a;((volatile u16 *)arg3->values)[1]=b;
+a=arg2->values[2];b=arg2->values[3];
+((volatile u16 *)arg3->values)[2]=a;((volatile u16 *)arg3->values)[3]=b;
+arg3->values[4]=arg2->values[4];}
+ else return 0;
+ }else if(arg0==0x80 && !fn_802E4AAC(arg2,current,arg3)) return 0;
+ return ((u8*)arg3)[8];
 }
 #pragma pop
 
@@ -14921,12 +14932,12 @@ void fn_802D8D90(void *,s16,s32);
 void *memcpy(void *,const void *,u32);
 M2C_UNK memset(void *,s32,s32);
 u8 *base=lbl_804DC788;
-s32 i=0;
+s32 i;
 u8 *p;
-u8 *address=base+0x3FE;
-for(;i<1;i++,address+=0x78){
-if(base[0x408+i*0x78] && fn_8021864C(address,arg0,6)==0){
-if(base[0x414]>=4)fn_802D8780((void *)0x90003,lbl_8041F880);
+u8 *address;
+for(i=0,address=base+0x3FE;i<1;i++,address+=0x78){
+if(base[0x408+i*0x78] && !fn_8021864C(address,arg0,6)){
+if(lbl_804DC788[0x414]>=4)fn_802D8780((void *)0x90003,lbl_8041F880);
 base=lbl_804DC788+0x39C+i*0x78;
 fn_802D8E00(base);return base;
 }
