@@ -422,6 +422,8 @@ void *fn_802A1180(void *arg0, s32 arg1) {
 extern "C" s32 fn_8029CF10(void *);
 extern "C" const f32 lbl_80575100, lbl_80575104;
 extern "C" void fn_802A1290(void *arg0) {
+M2C_UNK fn_8029CF10(void *);
+extern const f32 lbl_80575100, lbl_80575104;
 s32 i;
     M2C_FIELD(arg0,f32 *,0x8) = (f32) lbl_80575100;
     M2C_FIELD(arg0,f32 *,0xC) = (f32) lbl_80575100;
@@ -482,7 +484,7 @@ s32 i;
     M2C_FIELD(arg0,f32 *,0x9C) = (f32) lbl_80575104;
     M2C_FIELD(arg0,u8 *,0x9A) = 0;
     M2C_FIELD(arg0,f32 *,0xA0) = (f32) lbl_80575104;
-    for(i=0;i<16;i++) M2C_FIELD(arg0,s16 *,0xA4+i*2)=-1;
+    for(i=0;i<16;i++) ((s16 *)((u8 *)arg0+0xA4))[i]=-1;
 }
 #pragma cplusplus reset
 void fn_802A1420(void *arg0, s32 arg1, s32 arg2) {
@@ -1988,6 +1990,20 @@ s32 fn_802A4810(void *arg0, void *arg1) {
     return var_r31 * 0xA000;
 }
 
+M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
+void fn_8029CC20(void*,s32,s32,s32);
+static inline s32 InitPool_802A4860(void *pool, s32 lock, s32 *cursor, s32 end, s32 count, s32 elem) {
+ s32 start=*cursor;
+ s32 size=count*elem;
+ s32 next=(size+start+3)&~3;
+ if(next-end>0) return 0;
+ fn_803519D0(lock);
+ fn_8029CC20(pool,start,size,elem);
+ fn_80351AB0(lock);
+ *cursor=next;
+ return 1;
+}
+
 #pragma push
 s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  s32 fn_802A4C60(void*,void*,s32*,s32);
@@ -2209,8 +2225,8 @@ extern "C" s32 fn_802A5150(s32 arg0, s32 arg1_) {
     u32 idx;
     u32 arg1 = arg1_;
 
-    if (M2C_FIELD(arg0, s32 *, 0x1C) != 0) {
-        obj = M2C_FIELD(arg0, VLookup **, 0x1C);
+    obj = M2C_FIELD(arg0, VLookup **, 0x1C);
+    if (obj != NULL) {
         r = obj->get();
         if (r != 0) return r;
     }
