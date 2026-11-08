@@ -992,6 +992,14 @@ typedef struct HookState {
     /* 0x3E8 */ HookCallback extra[2];
     /* 0x3F8 */ s32 unk3F8;
 } HookState;
+#pragma push
+#pragma cplusplus on
+extern "C" inline void HookInvokeCpp(void *element) {
+    struct CbCpp { void (*fn)(s32); s32 arg; };
+    CbCpp *cb = (CbCpp *)element;
+    cb->fn(cb->arg);
+}
+#pragma pop
 extern HookState lbl_80460E38;
 static s32 lbl_80460E48[0x46];
 static struct HookSlot s_slots[8][6];
@@ -12675,17 +12683,13 @@ fn_80244D04(sp8);
 return;
 }
 if(M2C_FIELD(arg2,s32 *,4)>0) {
-switch(M2C_FIELD(arg2,s32 *,0)) {
-case 0:
-break;
-default:
+if(M2C_FIELD(arg2,s32 *,0)==0) { return; } else {
 if(arg1!=0 && arg1!=1) {
 M2C_FIELD(arg2,s32 *,4)=0;
 M2C_FIELD(arg2,s32 *,0)=0;
 callback=M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
 if(callback!=0) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
 }
-break;
 }
 }
 }
@@ -14530,7 +14534,7 @@ s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s16 value;
 s16 extra;
 arg0->unk2=1;
-if(((s32 (*)(s32,s32,s16 *,s8 *,s8 *,s8 *,s8 *,s32 *,s32 *,s32 *,s16 *))fn_80245F84)(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra)<0) return 0;
+if(fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&extra)<0) return 0;
 arg0->unk1C=0;
 arg0->unk26=0;
 arg0->unk24=0;
@@ -37613,7 +37617,7 @@ if(M2C_FIELD(p,s32 *,0x13F8)==M2C_FIELD(p,s32 *,0x13F4)) {
 *arg3=1; result=-1;
 } else {
 index=M2C_FIELD(p,s32 *,0x13FC);
-*(CriQueueEntry *)((u8 *)entries+index*sizeof(CriQueueEntry))=*arg2;
+entries[index]=*arg2;
 next=index+1;
 wrapped=next-M2C_FIELD(p,s32 *,0x13F4);
 if(next<M2C_FIELD(p,s32 *,0x13F4)) wrapped=next;
