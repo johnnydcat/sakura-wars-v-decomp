@@ -7207,11 +7207,11 @@ void *fn_80370FFC(void *,s32,s32);
 M2C_UNK fn_8037EDD0(s32,s32,s32);
 s32 *fn_800BE5A4(s32 *);
 s32 *cur;
-s32 index;
 u8 *table;
 u32 end;
-u32 offset,a,b,size;
+u32 b,offset,size;
 void *p;
+s32 index;
 s32 count=fn_800BE65C(arg1);
 M2C_FIELD(arg0,s32 *,0x44)=count;
 if(!count) return 1;
@@ -7224,13 +7224,13 @@ if(!M2C_FIELD(arg0,s32 *,0x50)) goto fail;
 table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x4C),(s32)table,M2C_FIELD(arg0,s32 *,0x44)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x50),(s32)table+M2C_FIELD(arg0,s32 *,0x44)*4,M2C_FIELD(arg0,s32 *,0x44)*4);
-a=arg1[1];b=arg1[2];
+b=arg1[2];
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);
 offset=(b>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
+size=(((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00))|(((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000));
 end=size+(u32)cur;
 for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
@@ -10570,7 +10570,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < 2; p += 8, arg3 += 2) {
         for (j = 0; j < 2; j++) {
             c = M2C_FIELD(arg1, u32 *, 0x30);
             if (c != 0xFFFFFFFF) {
@@ -10583,8 +10583,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
                 arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
-        p += 8;
-        arg3 += 2;
+        i++;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
@@ -15526,6 +15525,7 @@ extern "C" void *fn_800C1A40(void *, void *);
 extern "C" void *fn_800C29F0(void *, void *);
 extern "C" s32 fn_800C4AEC(void *);
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 extern "C" void *fn_800C16A4(void *arg0, s32 arg1) {
 s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
@@ -15581,6 +15581,7 @@ fail:
 M2C_FIELD(arg0,u32*,0x4)|=0x40000000;
 return arg0;
 }
+#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 
 #pragma cplusplus on
@@ -18521,22 +18522,22 @@ s32 fn_800C79B4(void *arg0) {
  array=(void**)fn_8000D7B8(bytes);
  if(!array) goto fail;
  fn_8037EEDC((s32)array,0,bytes);
- {u8 *out=(u8 *)array;
- u32 i;
+ {void **out=array;
  s32 offset;
- for(offset=0,i=0;i<count;offset+=4,out+=4,i++) {
+ u32 i;
+ for(offset=0,i=0;i<count;i++,out++,offset+=4) {
  if(i>=M2C_FIELD(M2C_FIELD(group,void**,0x14),u32*,0x14))item=0;
  else item=M2C_FIELD(M2C_FIELD(group,void**,0x18),void**,offset);
  found=fn_800C7494(self,item);
  if(found>=0)old=M2C_FIELD(self,void***,0x74)[found]; else old=0;
  if(old && M2C_FIELD(old,s32*,0x1C) && !fn_8001B544(M2C_FIELD(old,s32*,0x1C))) {
  M2C_FIELD(old,void**,0x18)=item;
- *(void **)out=old;
+ *out=old;
  M2C_FIELD(self,void***,0x74)[found]=0;
  } else {
  void *p=fn_8000D760(0x24);
  if(p)p=fn_800C1374(p,M2C_FIELD(self,void**,0x14),item,(s32)fn_800C7790);
- *(void **)out=p;
+ *out=p;
  }
  }
  }
@@ -30946,6 +30947,7 @@ void fn_800E26B0(void *arg0) {
     s32 itemIndex, groupIndex, searchIndex;
     s32 type;
     s32 value;
+    u8 *ent;
     s32 count;
     s32 a, done;
     s32 entryId, entryType;
@@ -31018,9 +31020,10 @@ void fn_800E26B0(void *arg0) {
         for (itemIndex = 0; (u32)itemIndex < 0x48; itemIndex++) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
+                ent = (u8 *)arg0 + (M2C_FIELD(arg0, s32 *, 0x514) << 4);
                 entryType=q[1];
                 rawId=((u8*)q)[0];
-                ((MenuStateE26B0*)arg0)->items[((MenuStateE26B0*)arg0)->count].type = entryType;
+                M2C_FIELD(ent, s32 *, 0xA0) = entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
@@ -32422,8 +32425,6 @@ extern const ItemTable803BB5B8 lbl_803BB5B8[];
 extern const u8 lbl_803BB628[];
 extern char *lbl_803F7308[];
 extern void *lbl_8056FC10;
-struct Str *str;
-struct Str *p;
 u8 *tbl;
 s32 ko;
 s32 offset;
@@ -32436,6 +32437,8 @@ tbl=e->tbl;
 for(i=0;i<n;i++) {
 fn_8000ECA8(lbl_803BB628+0x31,i+1);
 for(j=0;j<3;j++) {
+struct Str *str;
+struct Str *p;
 str=NULL;
 offset=i*0x7E + j*0x2A;
 for(k=0,ko=0;k<3;k++,ko+=0xE) {
