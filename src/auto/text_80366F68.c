@@ -7375,8 +7375,6 @@ void fn_80373558(void) {
 }
 
 #pragma global_optimizer on
-#pragma global_optimizer reset
-#pragma optimization_level 3
 void fn_803735D4(void) {
 void fn_80354900(u64);
 s32 fn_80353460(s32);
@@ -7388,13 +7386,11 @@ extern void *lbl_80570A4C;
 extern s32 lbl_80570A50;
 s32 busy;
 s32 i;
-s32 count;
 fn_803540A0((s32)lbl_80510138);
-count=512;
 busy=1;
 while(busy) {
 busy=0;
-for(i=0;i<count;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
+for(i=0;i<512;i++) { if(lbl_8050D938[i].active) {busy=1;break;} }
 fn_80354900((s64)100*((*(u32*)0x800000F8/4)/1000));
 }
 lbl_80570A50=0;
