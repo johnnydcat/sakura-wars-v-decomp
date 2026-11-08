@@ -495,9 +495,7 @@ extern const u8 lbl_803D7B60[];
 extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
-#pragma pool_data off
 u8 lbl_804AA480[1872]={0};
-#pragma pool_data on
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -3090,53 +3088,53 @@ void fn_802BD6C0(void) {
     case 2:
         switch (lbl_8056F620) {
         case 0:
-            SendGammaTableAt(lbl_80416E40, 0x420);
+            SendGammaTable(lbl_80416E40 + 0x420);
             break;
         case 1:
-            SendGammaTableAt(lbl_80416E40, 0x474);
+            SendGammaTable(lbl_80416E40 + 0x474);
             break;
         case 2:
-            SendGammaTableAt(lbl_80416E40, 0x51C);
+            SendGammaTable(lbl_80416E40 + 0x51C);
             break;
         case 5:
-            SendGammaTableAt(lbl_80416E40, 0x4C8);
+            SendGammaTable(lbl_80416E40 + 0x4C8);
             break;
         }
         break;
     case 3:
         switch (lbl_8056F620) {
         case 0:
-            SendGammaTableAt(lbl_80416E40, 0x43C);
+            SendGammaTable(lbl_80416E40 + 0x43C);
             break;
         case 1:
-            SendGammaTableAt(lbl_80416E40, 0x490);
+            SendGammaTable(lbl_80416E40 + 0x490);
             break;
         case 2:
-            SendGammaTableAt(lbl_80416E40, 0x538);
+            SendGammaTable(lbl_80416E40 + 0x538);
             break;
         case 5:
-            SendGammaTableAt(lbl_80416E40, 0x4E4);
+            SendGammaTable(lbl_80416E40 + 0x4E4);
             break;
         }
         break;
     case 4:
         switch (lbl_8056F620) {
         case 0:
-            SendGammaTableAt(lbl_80416E40, 0x458);
+            SendGammaTable(lbl_80416E40 + 0x458);
             break;
         case 1:
-            SendGammaTableAt(lbl_80416E40, 0x4AC);
+            SendGammaTable(lbl_80416E40 + 0x4AC);
             break;
         case 2:
-            SendGammaTableAt(lbl_80416E40, 0x554);
+            SendGammaTable(lbl_80416E40 + 0x554);
             break;
         case 5:
-            SendGammaTableAt(lbl_80416E40, 0x500);
+            SendGammaTable(lbl_80416E40 + 0x500);
             break;
         }
         break;
     case 1:
-        SendGammaTableAt(lbl_804A6758, 0);
+        SendGammaTable(lbl_804A6758);
         break;
     }
 }
@@ -6466,7 +6464,7 @@ M2C_FIELD(*arg1,u8*,0x49)=data[20];
 #pragma opt_common_subs off
 void fn_802CA230(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
-    M2C_FIELD(out, u16 *, 0) = (u16)(data[1] | (data[2] << 8)) & 0x9F1F;
+    M2C_FIELD(out, u16 *, 0) = (data[1] | (data[2] << 8)) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
     if (M2C_FIELD(p, s32 *, 0x8B8) == 0) M2C_FIELD(out, s8 *, 0x29) = 0;
     else M2C_FIELD(out, s8 *, 0x29) = -4;
@@ -8493,38 +8491,24 @@ fn_802D33E0((s32)lbl_80419878,arg0,lbl_804AA480[17]);lbl_804AA480[17]=3;
 #pragma push
 #pragma opt_propagation off
 void fn_802CF800(void) {
-    s32 SCCheckStatus(void);
-    void fn_803587B0(s32);
-    s32 fn_80358F20(void *);
-    s32 fn_80358F40(void *);
-    void fn_8034B0C0(void *);
-    void fn_802DB968(void);
-    extern u8 lbl_804AA480[1872];
-    extern s32 lbl_805703AC;
-    u8 *base = lbl_804AA480;
-    void *state;
-    s32 result;
-
-    state = &lbl_804AA480[0];
-    switch ((s32) ((u8 *) state)[17]) {
-    case 1:
-        result = lbl_805703AC;
-        if ((u32)SCCheckStatus() != 1) {
-            result &= fn_80358F20(base + 0x8B8);
-            result &= fn_80358F40(base + 0x1F60);
-            if (result) {
-                ((u8 *) state)[17] = 2;
-                fn_803587B0((s32)fn_802CF7B0);
-            } else {
-                ((u8 *) state)[17] = 3;
-            }
-        }
-        break;
-    case 3:
-        fn_8034B0C0((u8 *) state + 0x710);
-        fn_802DB968();
-        break;
-    }
+s32 SCCheckStatus(void);void fn_803587B0(s32);s32 fn_80358F20(void *);s32 fn_80358F40(void *);
+void fn_8034B0C0(void *);void fn_802DB968(void);
+extern s32 lbl_805703AC;
+u8 *state;
+s32 result;
+state=lbl_804AA480;
+switch((s32)state[17]) {
+case 1:
+result=lbl_805703AC;
+if((u32)SCCheckStatus()!=1) {
+result &= fn_80358F20(lbl_804AAD38);
+result &= fn_80358F40(lbl_804AC3E0);
+if(result) {state[17]=2;fn_803587B0((s32)fn_802CF7B0);}
+else state[17]=3;
+}
+break;
+case 3:fn_8034B0C0(lbl_804AA480+0x710);fn_802DB968();break;
+}
 }
 #pragma pop
 void fn_802CF8C0(s32 arg0, s32 arg1) {
@@ -11687,12 +11671,12 @@ void fn_802D6C00(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        ((s32 *)(lbl_804AC628 + 0x28880))[(u8)i] = 0;
-        ((s32 *)(lbl_804AC628 + 0x28860))[(u8)i] = 0;
+        ((s32 *)(lbl_804AC628 + 0x28880) + (u8)i)[0] = 0;
+        ((s32 *)(lbl_804AC628 + 0x28860) + (u8)i)[0] = 0;
         break;
     case 1:
-        ((s32 *)(lbl_804AC628 + 0x288C0))[(u8)i] = 0;
-        ((s32 *)(lbl_804AC628 + 0x288A0))[(u8)i] = 0;
+        ((s32 *)(lbl_804AC628 + 0x288C0) + (u8)i)[0] = 0;
+        ((s32 *)(lbl_804AC628 + 0x288A0) + (u8)i)[0] = 0;
         break;
     }
 }
@@ -11834,18 +11818,18 @@ void fn_802D6F60(void) {
 
 #pragma dont_inline off
 void fn_802D6FF0(void) {
-extern u8 lbl_804AC628[];
-s32 OSDisableInterrupts(void);
-s32 OSRestoreInterrupts(s32);
-((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
-lbl_804AC628[0]++;
-fn_802D6FF0_clear(lbl_804AC628 + 0x28802);
-lbl_804AC628[0]--;
-OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
-while (lbl_804AC628[0] != 0) {
-lbl_804AC628[0]--;
-OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
-}
+    extern u8 lbl_804AC628[];
+    s32 OSDisableInterrupts(void);
+    s32 OSRestoreInterrupts(s32);
+    ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSDisableInterrupts();
+    lbl_804AC628[0]++;
+    *(u8 *)((s32)lbl_804AC628 + 0x28802) = 0;
+    lbl_804AC628[0]--;
+    OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
+    while (lbl_804AC628[0] != 0) {
+        lbl_804AC628[0]--;
+        OSRestoreInterrupts(((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]]);
+    }
 }
 void fn_802D70A0(s32 arg0) {
 
