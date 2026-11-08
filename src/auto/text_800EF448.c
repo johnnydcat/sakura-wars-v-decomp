@@ -9731,7 +9731,7 @@ else var_f1=M2C_FIELD(lbl_8056FFC8,f32 *,0x50);
 M2C_FIELD(arg0,f32 *,0x90)+=var_f1;
 temp_r4=M2C_FIELD(arg0,void **,0x88);
 if (!(M2C_FIELD(temp_r4,s32 *,0xAC)&8) && M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C),f32 *,0x1C8)>lbl_80572544) {
-M2C_FIELD(temp_r4,s32 *,0xAC)|=8;
+M2C_FIELD(temp_r4,volatile s32 *,0xAC)|=8;
 if(lbl_8056FF88) var_r3=M2C_FIELD(lbl_8056FF88,s32 *,0x88); else var_r3=0;
 fn_801C319C(var_r3);
 }
