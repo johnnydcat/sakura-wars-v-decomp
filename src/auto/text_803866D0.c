@@ -269,6 +269,13 @@ extern u8 lbl_8056E4A0[720];
 extern u8 lbl_8056E420[128];
 extern const f32 lbl_803DB860[4];
 extern const f32 lbl_80575AA8, lbl_80575AAC, lbl_80575AB0, lbl_80575AB4, lbl_80575AB8, lbl_80575ABC;
+extern const f32 lbl_80575AC8, lbl_80575ACC, lbl_80575AD0, lbl_80575AD4;
+extern const f32 lbl_80575AE0, lbl_80575AE4, lbl_80575AE8, lbl_80575AEC, lbl_80575AF0, lbl_80575AF4;
+extern const f32 lbl_80575AF8, lbl_80575AFC, lbl_80575B00, lbl_80575B04, lbl_80575B08, lbl_80575B0C;
+extern const f32 lbl_80575B10, lbl_80575B14, lbl_80575B18, lbl_80575B1C, lbl_80575B20, lbl_80575B24;
+extern const f32 lbl_80575B28, lbl_80575B2C, lbl_80575B30, lbl_80575B34, lbl_80575B38, lbl_80575B3C, lbl_80575B40;
+extern const f64 lbl_80575AD8;
+extern const CursorRec39D lbl_80439C08, lbl_80439C38, lbl_80439C88, lbl_80439CB8, lbl_80439CF8, lbl_80439D38, lbl_80439D78, lbl_80439D98, lbl_80439DC8, lbl_80439DE8, lbl_80439DF8, lbl_80439E08, lbl_80439E28, lbl_80439E38;
 void fn_8039CEF4(f32, f32, f32, f32);
 #pragma push
 #pragma dont_inline off
@@ -11265,6 +11272,26 @@ void fn_8039D3AC(s32 arg0) {
     fn_8039B2D0(1);
 }
 
+void fn_8039D3CC(s32 sel, f32 a, f32 b, f32 c, f32 d){
+s32 i;
+i=sel;
+switch(i){
+case 0x7D1:break;
+case 0x7D2:break;
+case 0x7D3:break;
+case 0x7D4:break;
+case 0x7D5:break;
+case 0x7D6:break;
+case 0x7D7:break;
+case 0x7D8:break;
+case 0x7D9:break;
+case 0x7DA:break;
+case 0x7DB:break;
+case 0x7DC:break;
+case 0x7DD:break;
+case 0x7DE:break;
+}
+}
 
 void fn_8039DEFC(f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
     extern s32 lbl_8056E020[];
