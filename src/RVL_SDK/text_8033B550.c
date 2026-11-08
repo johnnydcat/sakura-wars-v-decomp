@@ -7939,21 +7939,21 @@ s32 OSGetConsoleType(void) {
 static inline void ClearArenaRange(u32 size, u32 start) {
     void DCZeroRange(u8*,u32);
     M2C_UNK DCFlushRange(void*,s32);
-    u32 address = start;
-    if (size > 0x40000) start = address + (size - 0x40000); else start = address;
-    DCZeroRange((u8*)address, size);
-    DCFlushRange((void*)start, 0x40000);
+    u32 flush;
+    if (size > 0x40000) flush = start + (size - 0x40000); else flush = start;
+    DCZeroRange((u8*)start, size);
+    DCFlushRange((void*)flush, 0x40000);
 }
 void ClearArena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
-u32 size, start;
+u32 start;
 if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
 if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
 if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
-size=(u32)__OSRebootParams[3]-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);
+ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)__OSRebootParams[3]-(u32)OSGetArenaLo());
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetArenaHi()>start){
 ClearMEM2ArenaRange(start,(u32)OSGetArenaHi()-start);
@@ -7965,16 +7965,14 @@ extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetMEM2ArenaHi(void);s32 OSGetMEM2ArenaLo(void);
 u32 start;
-if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());}
-else if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());}
-else if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
-if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());}
-else {
+if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
+if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)!=0x10000000){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
+if((u32)OSGetMEM2ArenaLo()<(u32)__OSRebootParams[3]){
+if((u32)OSGetMEM2ArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)OSGetMEM2ArenaHi()-(u32)OSGetMEM2ArenaLo());return;}
 ClearMEM2ArenaRange((u32)OSGetMEM2ArenaLo(),(u32)__OSRebootParams[3]-(u32)OSGetMEM2ArenaLo());
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetMEM2ArenaHi()>start){
 ClearMEM2ArenaRange(start,(u32)OSGetMEM2ArenaHi()-start);
-}
 }
 }
 }
@@ -13300,9 +13298,7 @@ if(!result)PlayRecordState_8056F960=4;else{PlayRecordError_805707BC=1;PlayRecord
 case 4:PlayRecordState_8056F960=5;break;
 case 5:
 if((u32)result==128){
-s64 elapsed=(s64)OSGetTime()-lbl_805707D0;
-s64 limit=(s64)(*(u32*)0x800000F8>>2)*300;
-if(elapsed>limit)PlayRecordState_8056F960=6;
+if((s64)OSGetTime()-lbl_805707D0>(s64)(*(u32*)0x800000F8>>2)*300)PlayRecordState_8056F960=6;
 else PlayRecordState_8056F960=3;
 }else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 6:
