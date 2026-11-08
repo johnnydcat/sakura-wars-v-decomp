@@ -9368,6 +9368,7 @@ f32 fn_8037775C(const void *arg0, const void *arg1) {
 }
 
 #pragma push
+#pragma cplusplus on
 #pragma inline all
 #pragma inline_max_size 1000
 static inline f32 DeltaLenSq2(const void *a, const void *b, f32 *delta) {
@@ -9380,7 +9381,7 @@ static inline f32 DeltaLenSq2(const void *a, const void *b, f32 *delta) {
 }
 #pragma scheduling on
 #pragma opt_prologue on
-f32 fn_80377790(void *a,void *b,f32 *arg2) {
+extern "C" f32 fn_80377790(void *a,void *b,f32 *arg2) {
  f32 *arg1=(f32*)b;
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A10FC(f32 *,f32 *);
@@ -9388,7 +9389,7 @@ f32 fn_80377790(void *a,void *b,f32 *arg2) {
  f32 delta[4],dir[4];
  f32 len,dot,result;
  f32 x,y,z;
- len=DeltaLenSq(a,b,delta);
+ len=DeltaLenSq2(a,b,delta);
  delta[3]=lbl_805757B4;
  fn_803A1100(dir,arg1+4);
  dot=fn_803A10FC(delta,dir);
@@ -12901,14 +12902,16 @@ f32 k4=lbl_805757E4;
 f32 twoYY=k2*yy;
 f32 zero=lbl_805757E8;
 f32 twoX=k2*x;
+f32 k3=lbl_805757E0;
+f32 k1=lbl_805757D0;
 f32 cross;
 a[2]=xx;
 cross=twoX*y+yy;
 b[2]=cross;
 b[0]=cross-k2*y;
 b[1]=k2*y+(k4*x*y-twoYY);
-a[0]=lbl_805757D0+(xx-k2*x);
-a[1]=lbl_805757E0*xx+twoX;
+a[0]=k1+(xx-k2*x);
+a[1]=k3*xx+twoX;
 c[0]=twoYY;
 c[1]=k4*yy;
 c[2]=twoYY;
@@ -15587,7 +15590,7 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B38;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(void*volatile*)&s.result=0;
+*(volatile s32*)&s.result=0;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
