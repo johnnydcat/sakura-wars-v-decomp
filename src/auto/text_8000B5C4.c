@@ -30098,6 +30098,35 @@ void fn_8004D2D8(void *arg0) {
     }
 }
 
+#pragma cplusplus on
+extern "C" void fn_8004D318(void *arg0, f32 farg0) {
+    u32 raw;
+    u32 flags;
+    u32 off;
+    u32 count;
+    u32 i;
+    u32 val;
+    void *obj;
+    void (*fn)(void *, u32, f32);
+    f32 scaled;
+    flags = M2C_FIELD(arg0, u32 *, 0);
+    if ((flags & 0x40000000) || !(flags & 0x10000000)) return;
+    i = 0;
+    off = 0;
+    scaled = M2C_FIELD(arg0, f32 *, 0x34) * farg0;
+    raw = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
+    count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
+    while (i < count) {
+        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
+        val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
+        obj = M2C_FIELD(arg0, void **, 0x30);
+        ((VBase4Update *)obj)->v12(((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), scaled);
+        off += 4;
+        i += 1;
+    }
+}
+#pragma cplusplus reset
+
 M2C_UNK fn_8004D408(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
     extern u8 lbl_803E6638[];
     extern const f32 lbl_80571480;
@@ -39625,6 +39654,7 @@ void *fn_8006418C(void *arg0, s32 arg1) {
 #pragma cplusplus on
 #pragma cplusplus on
 #pragma push
+#pragma opt_common_subs off
 #pragma opt_propagation off
 extern "C" void fn_800641FC(void *arg0) {
     VTask *child;
