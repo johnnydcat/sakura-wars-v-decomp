@@ -3507,6 +3507,28 @@ fn_8032F9B0(&obj,0);
 }
 #pragma scheduling reset
 #pragma opt_propagation reset
+
+void fn_80336130(const Obj80333140 *arg0, s32 arg1, char *arg2) {
+    M2C_UNK fn_80220720();
+    void fn_80336F20(void *, f32 *, s32, s32);
+    Obj80333140 obj;
+    s32 len;
+    len = fn_80220720(arg2);
+    obj.head = arg0->head;
+    obj.unk40 = arg0->unk40;
+    obj.unk42 = arg0->unk42;
+    obj.unk43 = arg0->unk43;
+    obj.unk44 = arg0->unk44;
+    obj.unk48 = arg0->unk48;
+    obj.unk4C = arg0->unk4C;
+    obj.unk50 = arg0->unk50;
+    obj.unk54 = arg0->unk54;
+    obj.unk58 = arg0->unk58;
+    obj.unk5C = arg0->unk5C;
+    fn_80336F20(&obj, (f32 *) arg1, (s32) arg2, len);
+    fn_8032F9B0(&obj, 0);
+}
+
 f32 fn_80336260(void *arg0, char *fmt, ...) {
     f32 fn_80337040();
     M2C_UNK fn_80220694();
