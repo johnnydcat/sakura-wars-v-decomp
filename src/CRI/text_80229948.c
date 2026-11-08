@@ -14404,7 +14404,8 @@ M2C_UNK fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state = &lbl_80460E38;
  s32 *counts;
- state->unk0--;
+ s32 count = state->unk0;
+ state->unk0=count-1;
  if(state->unk0==0) {
  memset(state->running,0,0x20);
  memset(&state->callbacks[0],0,8);
@@ -14412,7 +14413,7 @@ M2C_UNK fn_80245DA8(void) {
  memset(&state->extra[0],0,8);
  memset(&state->extra[1],0,8);
  counts=(s32 *)((u32)state+0x3C8);
- counts[0]=0;counts[1]=0;counts[2]=0;counts[3]=0;counts[4]=0;counts[5]=0;
+ counts[0]=counts[1]=counts[2]=counts[3]=counts[4]=counts[5]=0;
  state->unk3F8=0;
  memset(&state->report,0,8);
  }
@@ -15673,6 +15674,28 @@ void fn_80249230(void) {
 #pragma push
 #pragma optimization_level 2
 #pragma use_lmw_stmw on
+static inline void fn_80249288_Update(volatile s32 *p, volatile s32 *settings, volatile s32 *callback) {
+ s32 fn_80245BD0(void);
+ M2C_UNK fn_803540A0(volatile void *);
+ M2C_UNK fn_80354340(void *);
+ M2C_UNK fn_803546C0(s32,s32);
+ s32 result;
+ void (*func)(s32);
+ while(p[0x9E8/4]==1) {
+ p[0x54/4]++;
+ result=fn_80245BD0();
+ if(result!=0 && p[0x44/4]!=1) continue;
+ if(p[0x44/4]==1) {
+ p[0x44/4]=0;
+ fn_803546C0((s32)(p+0x398/4),settings[6]);
+ }
+ func=(void (*)(s32))callback[0];
+ if(func) func(callback[1]);
+ if(result==0 && p[8/4]==1) fn_803540A0(p+0x6B8/4);
+ fn_80354340((void *)(p+0x398/4));
+ }
+}
+
 void fn_80249288(void) {
  s32 fn_80245BD0(void);
  M2C_UNK fn_803540A0(volatile void *);
@@ -15882,7 +15905,7 @@ void fn_8024978C(s32 arg0, s32 arg1) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 2
 void fn_80249794(s32 *arg0) {
  void fn_8023D360(void *,void *,M2C_UNK);
  void fn_8023D67C(void *);
