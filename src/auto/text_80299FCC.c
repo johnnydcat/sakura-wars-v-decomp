@@ -2562,7 +2562,6 @@ void fn_8029E700(void *arg0) {
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
-    M2C_UNK fn_8029B560(void *, s32, s32, s32);
     M2C_UNK fn_8029B690(void *, s32, s32, s32);
     s32 start;
 
