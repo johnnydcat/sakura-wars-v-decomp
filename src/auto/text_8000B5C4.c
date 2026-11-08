@@ -36567,13 +36567,13 @@ s32 fn_8005D2B8(void) {
 }
 
 void fn_8005D2C0(s32 *arg0) {
-    M2C_UNK fn_8005D4A0();
+    void fn_8005D4A0();
     fn_8005D4A0();
     *arg0 |= 0x10000000;
 }
 
 void fn_8005D2F8(void *arg0, f32 farg0) {
-    M2C_UNK fn_8005D4A0(void *);
+    void fn_8005D4A0(void *);
     void fn_803A12B0(void *, void *, f32);
     extern f32 lbl_80571630;
     typedef struct {
