@@ -10,9 +10,6 @@ static inline void PrintCompEntry8006EB54(s32 *a, s32 *b, char *base, void *p, f
         M2C_FIELD(p, s32 *, 0x94), M2C_FIELD(p, s32 *, 0x98),
         b[M2C_FIELD(p, s32 *, 0xA4)], M2C_FIELD(p, s32 *, 0xAC));
 }
-static inline void PrintPair8006E780(s32 x, s32 y, const char *fmt, f32 a, f32 b) {
-    fn_8039F0F0((f32)x, (f32)y, fmt, a, b);
-}
 #pragma pop
 s32 fn_8038155C();
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
