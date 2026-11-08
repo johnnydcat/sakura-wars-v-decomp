@@ -10,6 +10,12 @@ static inline u32 SwapTag(u32 tag) {
     return __lwbrx(&value, 0);
 }
 
+static inline void PutTag(u8 *base, u32 off, u32 pos, u32 tag) {
+    u8 *group = base + off;
+    u32 value = tag;
+    M2C_FIELD(group, u32 *, pos) = __lwbrx(&value, 0);
+}
+
 
 
 static inline void InitFirstTags(TagEntry *group) {
@@ -38,3 +44,69 @@ group[2].tag=SwapTag(0x534C4855);
 static inline void InitFourthTags(TagEntry *group) {
 group[0].tag=SwapTag(0x534C4847);
 }
+
+#pragma opt_common_subs off
+void fn_801617AC(void) {
+extern u8 lbl_80402F08[616];
+TagEntry *group=(TagEntry*)lbl_80402F08;
+TagEntry *group2=(TagEntry*)lbl_80402F08+10;
+TagEntry *group3=(TagEntry*)lbl_80402F08+16;
+TagEntry *group4=(TagEntry*)lbl_80402F08+20;
+u32 v0,v1,v2,v3,v4,v5,v6,v7,v8,v9,v10,v11,v12,v13,v14,v15,v16,v17;
+u32 value;
+v0=0x534c4842;
+value=__lwbrx(&v0,0);
+group[0].tag=value;
+v1=0x534c4843;
+value=__lwbrx(&v1,0);
+group[1].tag=value;
+v2=0x534c4844;
+value=__lwbrx(&v2,0);
+group[2].tag=value;
+v3=0x534c4845;
+value=__lwbrx(&v3,0);
+group[3].tag=value;
+v4=0x534c4846;
+value=__lwbrx(&v4,0);
+group[4].tag=value;
+v5=0x534c4852;
+value=__lwbrx(&v5,0);
+group[5].tag=value;
+v6=0x534c4855;
+value=__lwbrx(&v6,0);
+group[6].tag=value;
+v7=0x534c484f;
+value=__lwbrx(&v7,0);
+group[7].tag=value;
+v8=0x534c4850;
+value=__lwbrx(&v8,0);
+group[8].tag=value;
+v9=0x534c4848;
+value=__lwbrx(&v9,0);
+group2[0].tag=value;
+v10=0x534c4849;
+value=__lwbrx(&v10,0);
+group2[1].tag=value;
+v11=0x534c484a;
+value=__lwbrx(&v11,0);
+group2[2].tag=value;
+v12=0x534c484b;
+value=__lwbrx(&v12,0);
+group2[3].tag=value;
+v13=0x534c484c;
+value=__lwbrx(&v13,0);
+group2[4].tag=value;
+v14=0x534c484d;
+value=__lwbrx(&v14,0);
+group3[0].tag=value;
+v15=0x534c484e;
+value=__lwbrx(&v15,0);
+group3[1].tag=value;
+v16=0x534c4855;
+value=__lwbrx(&v16,0);
+group3[2].tag=value;
+v17=0x534c4847;
+value=__lwbrx(&v17,0);
+group4[0].tag=value;
+}
+#pragma opt_common_subs reset
