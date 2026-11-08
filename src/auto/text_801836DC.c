@@ -20718,6 +20718,14 @@ static inline s32 StageEntryIndex_801AD3F0(u32 key) {
     for (i = 0; i < n; list++, i++) if (key == *list) return i;
     return -1;
 }
+static inline s32 StageEntryIndexP_801AD3F0(u32 *keyp) {
+    u32 n = StageEntryCount_801AD3F0();
+    u32 *list = StageEntryList_801AD3F0();
+    u32 key = *keyp;
+    s32 i;
+    for (i = 0; i < n; list++, i++) if (key == *list) return i;
+    return -1;
+}
 extern "C" void fn_801AD3F0(void *arg0, s32 arg1) {
     typedef struct { f32 x, y, z, w; } V4b;
     M2C_UNK fn_801AB88C(void *, s32);
