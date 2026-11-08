@@ -1045,17 +1045,6 @@ typedef struct IsoDirEntry {
 typedef struct SavedHead {
     s32 words[8];
 } SavedHead;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void CopySavedHead80279B(SavedHead *dst, const SavedHead *src) {
-    *dst = *src;
-}
-static inline void SetSavedSizes80279B(s32 *dst, const s32 *src) {
-    dst[0] = (src[0] + 0x1F) & ~0x1F;
-    dst[1] = (src[1] + 0x1F) & ~0x1F;
-}
-#pragma pop
 typedef struct MslFile {
     /* 0x00 */ u32 handle;
     /* 0x04 */ u32 open_mode : 2;
@@ -10815,11 +10804,9 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  M2C_FIELD(arg0,s32*,0x20)=size;
  M2C_FIELD(arg0,s32*,0x1C)=total;
  if(limit<bytes) {
- excess=bytes-limit;
- tail=M2C_FIELD(arg0,u8**,8)+size-excess;
+ tail=M2C_FIELD(arg0,u8**,8)+size-(excess=bytes-limit);
  memset(tail,0,excess);
  fn_8034BE40(tail,excess);
- } else {
  }
  M2C_FIELD(arg0,u8*,2)=1; lbl_804552C4[4]=1; return;
  partial:
@@ -10833,7 +10820,6 @@ error: M2C_FIELD(arg0,u8*,2)=3; lbl_804552C4[4]=3; return;
  M2C_FIELD(arg0,s32*,0x1C)=completed;
  M2C_FIELD(arg0,s32*,0x20)=bytes;
  lbl_804552C4[4]=0;
-
  }
  }
 }
@@ -15761,7 +15747,8 @@ static inline void CriSettingsCopy802494A4(s32 *s, s32 *src) {
     M2C_FIELD(s, s32 *, 0x18) = M2C_FIELD(src, s32 *, 0x14);
 }
 #pragma push
-#pragma scheduling 7400
+#pragma opt_propagation off
+#pragma opt_common_subs off
 void fn_802494A4(s32 arg0) {
     void fn_80245CF0(void);
     void fn_80245854(s32, s32);
@@ -15771,16 +15758,16 @@ void fn_802494A4(s32 arg0) {
     M2C_UNK fn_803540A0(volatile void *);
     extern volatile s32 lbl_80462198[];
     extern void *volatile lbl_803CE860[];
-    volatile s32 *base;
+    volatile s32 *base = lbl_80462198;
 
     (void) lbl_803CE860[0];
-    base = lbl_80462198;
     if (base[1] == 0) {
         fn_80245CF0();
         fn_80245854((s32) fn_80248F88, 0);
         fn_80245868((s32) fn_80249034, 0);
         if (arg0 == 0) {
-            volatile s32 *settings = base + 4;
+            s32 offset = 0x10;
+            s32 *settings = (s32 *)((u32)base + offset);
             M2C_FIELD(settings, s32 *, 0x14) = 0x10;
             base[4] = 1;
             M2C_FIELD(settings, s32 *, 0x4) = 8;
@@ -15788,7 +15775,8 @@ void fn_802494A4(s32 arg0) {
             M2C_FIELD(settings, s32 *, 0x10) = 0xE;
             M2C_FIELD(settings, s32 *, 0x18) = 0x18;
         } else {
-            volatile s32 *settings = base + 4;
+            s32 offset = 0x10;
+            s32 *settings = (s32 *)((u32)base + offset);
             M2C_FIELD(settings, s32 *, 0x14) = M2C_FIELD(arg0, s32 *, 0x10);
             base[4] = M2C_FIELD(arg0, s32 *, 0);
             M2C_FIELD(settings, s32 *, 0x4) = M2C_FIELD(arg0, s32 *, 4);
@@ -44285,7 +44273,6 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  if(arg2==1) goto current;
  if(arg2==2) goto end;
  goto invalid;
- goto bounds;
  current: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
  invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
