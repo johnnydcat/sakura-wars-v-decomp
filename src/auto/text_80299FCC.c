@@ -1244,7 +1244,6 @@ cur->notify(begin,end);
 }
 #pragma cplusplus on
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
@@ -1252,7 +1251,7 @@ M2C_UNK fn_80351AB0(s32);
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodes(begin,end);
+NotifyRangeNodesFrom((NotifyNode*)GetRangeList()->next,begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -2408,12 +2407,12 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u16 *fn_802A01D0(void *, s32);
     s32 fn_802A2100(void *, s32);
     u16 fn_802AFB40(void);
+    s16 lo;
+    u16 hi;
     s32 val;
     u8 c;
     s32 idx;
     s16 *p;
-    u16 hi;
-    s16 lo;
 
     switch (arg4) {
     case 1:
@@ -3092,6 +3091,7 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     f32 value2;
     f32 value1;
     s32 i;
+    s32 j;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
@@ -3123,8 +3123,8 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0U;
+    for (j = 0; j < 16; j++) {
+        M2C_FIELD(arg0, s32 *, 0x100 + j * 4) = j - j;
     }
     return (M2C_UNK) arg0;
 }
