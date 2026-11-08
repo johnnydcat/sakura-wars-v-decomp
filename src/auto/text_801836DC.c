@@ -19910,45 +19910,6 @@ if(table)entry=(s32*)(M2C_FIELD(table,s32*,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*
 if(entry)return *entry;
 return 0;
 }
-static inline void AlignToCamera_ABF18(void *arg1) {
-void *fn_8000FBB0(s32);
-void fn_8039E528(f32 *, void *);
-void fn_8035EAF4(s32, void *);
-void fn_8039E508(void *, void *);
-void fn_8039EBA8(void *, void *, s32);
-M2C_UNK fn_8039EBD0(s32, s32, s32);
-M2C_UNK fn_8039E544(s32, void *);
-M2C_UNK fn_803A1100(struct Quat *, struct Quat *);
-M2C_UNK fn_803A1240(struct Quat *, s32, s32);
-M2C_UNK fn_803A1018(f32 *,void *,void *);
-f32 mat[12];
-struct V4 pos;
-struct V4 z;
-struct Quat y;
-struct Quat x;
-struct Quat copy;
-struct Quat result;
-s32 cam;
-fn_8039E528((f32*)&pos,arg1);
-cam=M2C_FIELD(fn_8000FBB0(1),s32*,0x24);
-fn_8035EAF4(cam,mat);
-fn_8039E508(mat,mat);
-fn_8039EBA8(&y,mat,1);
-fn_803A1100(&y,&y);
-fn_803A1240(&result,cam+0xC0,(s32)&pos);
-copy=result;
-z.x=((struct V4*)&copy)->x;
-z.y=((struct V4*)&copy)->y;
-z.z=((struct V4*)&copy)->z;
-z.w=((struct V4*)&copy)->w;
-fn_803A1100((struct Quat*)&z,(struct Quat*)&z);
-fn_803A1018((f32*)&x,&y,&z);
-fn_803A1100(&x,&x);
-fn_8039EBD0((s32)arg1,0,(s32)&x);
-fn_8039EBD0((s32)arg1,1,(s32)&y);
-fn_8039EBD0((s32)arg1,2,(s32)&z);
-fn_8039E544((s32)arg1,&pos);
-}
 void fn_801ABF18(void *arg0, void *arg1) {
 void *fn_8000FBB0(s32);
 void fn_8039E528(f32 *, void *);
