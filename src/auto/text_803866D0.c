@@ -1939,11 +1939,24 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,4)=weight*input[1]+M2C_FIEL
 void fn_803898D0(Mesh803898D0 *dst, const Mesh803898D0 *src) {
 #pragma dont_inline on
 void fn_8039EBFC();
-void *vertices;
 u32 count;
-*dst=*src;
-vertices=dst->vertices;
+void *vertices;
+dst->count=src->count;
+dst->unk4=src->unk4;
+dst->vertices=src->vertices;
+dst->colors=src->colors;
+dst->texcoords=src->texcoords;
+dst->unk14=src->unk14;
+dst->unk18=src->unk18;
+dst->unk1c=src->unk1c;
+dst->unk20=src->unk20;
+dst->count24=src->count24;
+dst->items=src->items;
+dst->unk2c=src->unk2c;
+dst->unk30=src->unk30;
+dst->unk34=src->unk34;
 count=dst->count;
+vertices=dst->vertices;
 if(vertices) { dst->vertices=(void*)fn_80388CF0(count*16); fn_8039EBFC(dst->vertices,vertices,count*16); }
 if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); fn_8039EBFC(dst->colors,src->colors,src->count*4); }
 if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->texcoords,src->texcoords,src->count*8); }
@@ -2569,8 +2582,8 @@ void fn_8038B270(Mesh803898D0 *arg0, f32 *arg1) {
         dst += 4;
         out += 4;
     }
-    arg0->vertices = vertices;
     arg0->unk14 = normals;
+    arg0->vertices = vertices;
     OSRestoreInterrupts(level);
 }
 
@@ -3538,7 +3551,7 @@ node=M2C_FIELD(node,void**,4);
 }
 
 #pragma use_lmw_stmw on
-M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg2) {
+void fn_8038D6C0(ObjRef arg0, ObjRef arg1, ObjRef arg2, f32 farg0, f32 farg1, f32 farg2) {
     void fn_8038E078(s32, s32, s32, s32, f32);
     void fn_8038E594(s32, s32, s32, s32);
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
@@ -3548,14 +3561,10 @@ M2C_UNK fn_8038D6C0(void *a0, void *a1, void *a2, f32 farg0, f32 farg1, f32 farg
     extern u8 lbl_8056EA30[48];
     u8 *buf;
     void *p, *q, *r;
-    ObjRef arg2, arg1, arg0;
     s32 n, size, result1, result2, idx1, idx2;
     u8 *end;
-    arg0 = a0;
     p = *arg0;
-    arg1 = a1;
     q = *arg1;
-    arg2 = a2;
     r = *arg2;
     fn_80388C98();
     n = M2C_FIELD(p,s16*,4) + M2C_FIELD(p,s16*,0x14);
@@ -11821,8 +11830,8 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
  f32 startTime, duration;
  u32 frame;
  u32 raw0,raw1,raw2;
- u16 half0,half1;
  s32 arg1;
+ u16 half0,half1;
  f32 first,second;
  double result;
  u32 count,table;
@@ -16087,7 +16096,7 @@ s32 fn_803A715C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma opt_strength_reduction off
-M2C_UNK fn_803A7214(s32 arg0, u32 *arg1, s32 arg2) {
+void fn_803A7214(s32 arg0, u32 *arg1, s32 arg2) {
 #pragma dont_inline on
 void fn_803A580C();
 f32 fn_803A58AC();
@@ -16120,7 +16129,7 @@ M2C_FIELD(arg0,s32*,76)=M2C_FIELD(arg1,s32*,12);fn_803A5854((void*)arg0);
 #pragma opt_strength_reduction reset
 M2C_UNK fn_803A73D0(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
-    M2C_UNK fn_803A7214(s32, u32 *, s32);
+    void fn_803A7214(s32, u32 *, s32);
     M2C_UNK fn_803A5454(s32, u32 *, u8, f32 (*)(s32));
     u32 x;
     u32 t[24];
@@ -16145,7 +16154,7 @@ M2C_UNK fn_803A73D0(s32 arg0, s32 arg1, s32 arg2) {
 #pragma auto_inline off
 M2C_UNK fn_803A7484(s32 arg0, s32 arg1, s32 arg2) {
     void fn_8039EBFC();
-    M2C_UNK fn_803A7214(s32, u32 *, s32);
+    void fn_803A7214(s32, u32 *, s32);
     u32 x;
     u32 t[24];
     u32 *p;
@@ -16390,9 +16399,9 @@ void fn_803A7E60(void *arg0, u32 *arg1, void *arg2) {
   kind=cmd&15;
   switch(kind) {
    case 0: goto valid_command;
-   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n*4; goto valid_command;}
+   case 1: {u32 *q; u32 n; index+=4; n=0; q=arg1+index; if(q) {v2=*q; n=__lwbrx(swap2,0);} index+=n<<2; goto valid_command;}
    case 2: index+=16; goto valid_command;
-   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n*16; goto valid_command;}
+   case 3: {u32 *q; u32 n; index+=8; n=0; q=arg1+index; if(q) {v3=*q; n=__lwbrx(&v3,0);} index+=n<<4; goto valid_command;}
    case 4: index+=24; goto valid_command;
    case 8: index+=size1; goto valid_command;
    case 9: case 10: index+=size2; goto valid_command;
