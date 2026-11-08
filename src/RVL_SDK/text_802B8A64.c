@@ -6676,7 +6676,7 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-*arg2=(u16)(arg1[1]|(arg1[2]<<8))&0x9F1F;
+*arg2=(u16)((arg1[2]<<8)|arg1[1])&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]&0x80)>>7;
@@ -7279,6 +7279,16 @@ return 7;
 #pragma global_optimizer reset
 
 #pragma pop
+static inline u8 GetRegCount802CD150(u8 *st) {
+ s32 OSDisableInterrupts(void);
+ s32 OSRestoreInterrupts(s32);
+ s32 r;
+ u8 temp;
+ r=OSDisableInterrupts();
+ temp=st[0x12];
+ OSRestoreInterrupts(r);
+ return temp;
+}
 #pragma opt_loads off
 s32 fn_802CD150(void) {
  s32 SCCheckStatus(void);
@@ -7388,8 +7398,8 @@ s32 fn_802CD480(void) {
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
-    u8 *dev;
     s32 i;
+    u8 *dev;
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
@@ -11627,12 +11637,11 @@ s32 fn_802D6A90(void) {
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
-s32 bad;
 s32 index=fn_802D7190();
+s32 bad=0;
 s32 limit,delta;
 s32 current;
 TimerGlobals802D69D0 *g;
-bad=0;
 if(arg1<=0)arg1=1;
 arg2=arg2?arg1:0;
 fn_802D71D0();
