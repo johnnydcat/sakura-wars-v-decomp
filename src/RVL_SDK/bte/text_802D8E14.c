@@ -13387,7 +13387,8 @@ void fn_802F9C14(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
             fn_802FB9D4((void *)arg0, 0, 1);
         } else {
             fn_802FB924((void *)arg0, 0);
-            BteSetStatePair9C14((u8 *)arg0, 5, 1);
+            M2C_FIELD(arg0, u8 *, 0x6C) = 5;
+            M2C_FIELD(arg0, u8 *, 0x71) = 1;
         }
         break;
     default:
