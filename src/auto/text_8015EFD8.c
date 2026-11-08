@@ -458,7 +458,7 @@ static inline s32 fn_8015FCAC_state(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x4C);
 }
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 extern "C" void fn_8015FCAC(void *arg0) {
     DelObj *owned;
     s32 i;
@@ -676,17 +676,16 @@ void fn_80160178(void *arg0, u32 arg1) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_801605A4(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
 extern void *lbl_8056FF88; extern void *lbl_8056FFBC;
-void *g88; void *g; void *obj; void *other; void *p;
+void *g88; void *other; void *obj; void *g; void *p;
 s32 mode,flag,test; s16 den,num,n,rem,num2,n2,rem2;
 g88=lbl_8056FF88;
 g=lbl_8056FFBC;
 obj=M2C_FIELD(g,void **,0x68);
 if(g88) other=M2C_FIELD(g88,void **,0x88); else other=NULL;
-if(obj && other) {
-if(arg1==0) return;
+if(!obj || !other || !arg1) return;
 mode=M2C_FIELD(obj,s32 *,0x3F8); flag=M2C_FIELD(obj,s32 *,0x3B4);
 if(M2C_FIELD(g,s32 *,0x10)!=0) return;
 if(arg3) { p=M2C_FIELD(other,void **,0x80); if(!p) test=0; else { test=0; if((u32)(M2C_FIELD(p,s32 *,0x4C)-1)<=14) test=1; } if(test) return; }
@@ -700,7 +699,6 @@ if((s16)((s16)(num2+(den-n2))/den)==0) return;
 if(mode==2) return; if(flag!=1 && mode==7) return;
 if(arg4 && (M2C_FIELD(obj,u32 *,0xAC)&0x400)) return;
 M2C_FIELD(arg0,s32 *,0x198)=arg1; M2C_FIELD(arg0,s32 *,0x4C)=0; M2C_FIELD(arg0,s32 *,0x19C)=arg2;
-}
 }
 #pragma pop
 
