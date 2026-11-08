@@ -686,8 +686,8 @@ static inline u64 SwapU64Words(u64 v) {
 }
 
 static inline u64 SwapU64Local(u64 v) {
-    union { u64 q; u32 w[2]; } r;
     u32 a, b;
+    union { u64 q; u32 w[2]; } r;
     u32 *pb = &b;
     u32 *pa = &a;
     a = ((u32 *)&v)[0];
@@ -3447,7 +3447,8 @@ void fn_8038D0F4(void) {
 }
 
 #pragma push
-#pragma scheduling 604
+#pragma use_lmw_stmw on
+#pragma scheduling 750
 #pragma use_lmw_stmw on
 M2C_UNK fn_8038D124(void *arg0, void *arg1, void *arg2, s32 arg3) {
 void fn_8038E4B0(u8*,const u8*,u8*);
@@ -3456,8 +3457,8 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode=0;
 u32 type=M2C_FIELD(arg0,u32*,0)>>28;
+s32 mode=0;
 lbl_80570AF0=type;
 switch(type) {
 case 0: case 1:
@@ -3478,6 +3479,7 @@ fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
+#pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 #pragma pop
 
@@ -12097,6 +12099,7 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
  
+ f32 sc=scale;
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
@@ -12124,7 +12127,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4(curve,index,time,scale);
+ if(curve) *arg0+=fn_8039EDB4(curve,index,time,sc);
  }
  curves++; values++;
  }
