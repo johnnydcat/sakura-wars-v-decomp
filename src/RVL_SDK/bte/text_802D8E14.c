@@ -8149,16 +8149,16 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
 #pragma scheduling on
 s32 fn_802EC820(BteCommandHeader *p,u32 a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- BteCommandPacket *pk;
+ u8 *pp;
  if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
- pk=(BteCommandPacket*)p;
- pk->length=5;
- pk->offset=0;
- pk->opcodeLow=4;
- pk->opcodeHigh=8;
- pk->parameterLength=2;
- pk->parameters[0]=a;
- pk->parameters[1]=a>>8;
+ pp=p->data;
+ p->len=5;
+ p->offset=0;
+ *pp++=4;
+ *pp++=8;
+ *pp++=2;
+ *pp++=(u8)a;
+ *pp++=(u8)(a>>8);
  fn_802E96E8(p);return 1;
 }
 #pragma pop
@@ -8192,6 +8192,7 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
     u8 *p;
+    u8 *d;
 
     p = arg0;
     if ((s32) p == 0) {
@@ -8202,11 +8203,12 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
     }
     *(u16 *)(p + 2) = 5;
     *(u16 *)(p + 4) = 0;
-    p[8] = 6;
-    p[9] = 8;
-    p[10] = 2;
-    p[11] = arg1;
-    p[12] = arg1 >> 8;
+    d = p + 8;
+    *d++ = 6;
+    *d++ = 8;
+    *d++ = 2;
+    *d++ = arg1;
+    *d++ = arg1 >> 8;
     fn_802E96E8(p);
     return 1;
 }
@@ -17023,7 +17025,4 @@ void *fn_802E0E18(void *arg0) {
 #pragma dont_inline reset
 extern u8 lbl_8041A9E0[], lbl_8041A9F4[];
 extern u8 lbl_8041F494[], lbl_8041F718[];
-static inline void *BteMessagePayload(s16 *message, u16 event) {
-    message[0] = event;
-    return message + 4;
-}
+
