@@ -12665,33 +12665,34 @@ void fn_800BBD30(s32 arg0) {
     } ElemBBD30;
     f32 fn_800BB714(void *, u8 *, BB714Arg, s32, s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
+    BBD30StateView *state=(BBD30StateView*)arg0;
     u8 *first;
     s32 i;
     s32 n;
 
-    i = M2C_FIELD(arg0, s32 *, 0x84);
-    M2C_FIELD(M2C_FIELD(arg0, ElemBBD30 **, 0x18)[i].unk0, u8 *, M2C_FIELD(arg0, s32 *, 0x88) * 2) = 0xA;
-    i = M2C_FIELD(arg0, s32 *, 0x84) + 1;
-    n = M2C_FIELD(arg0, const s32 *, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x84) = i;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
+    i = state->row;
+    M2C_FIELD(((ElemBBD30*)state->entries)[i].unk0, u8 *, state->column * 2) = 0xA;
+    i = state->row + 1;
+    n = state->count;
+    state->row = i;
+    state->column = 0;
     if (i == n) {
         ElemBBD30 *array;
         ElemBBD30 *elem;
 
         i--;
         n--;
-        M2C_FIELD(arg0, s32 *, 0x84) = i;
-        array = M2C_FIELD(arg0, ElemBBD30 *const *, 0x18);
+        state->row = i;
+        array = ((ElemBBD30*)state->entries);
         elem = &array[i];
-        M2C_FIELD(arg0, s32 *, 0x70) -= elem->unk12;
-        M2C_FIELD(arg0, s32 *, 0x6C) -= elem->unk14;
+        state->totalWidth -= elem->unk12;
+        state->totalHeight -= elem->unk14;
         first = array[0].unk0;
         fn_8037EDD0((s32) array, (s32) (array + 1), n * 0x18);
-        M2C_FIELD(arg0, ElemBBD30 **, 0x18)[M2C_FIELD(arg0, s32 *, 0x84)].unk0 = first;
+        ((ElemBBD30*)state->entries)[state->row].unk0 = first;
     }
     {
-        ElemBBD30 *elem = &M2C_FIELD(arg0, ElemBBD30 **, 0x18)[M2C_FIELD(arg0, s32 *, 0x84)];
+        ElemBBD30 *elem = &((ElemBBD30*)state->entries)[state->row];
 
         fn_800BB714((void *) arg0, elem->unk0, 0, 0, 0);
         elem->unkE = 0;
@@ -17527,9 +17528,10 @@ void fn_800C58A4(void *arg0) {
 void fn_800C152C(void*); M2C_UNK fn_800C7DA8(void*); s32 fn_800C7E00(void*);
 extern s32 lbl_8056FEA4;
 u32 flags; u32 i; void *p;
-if(TaskIsActive(arg0) && (M2C_FIELD(arg0,u32*,4)&2)) {
-flags=((u32*)arg0)[1];
-((u32*)arg0)[1]=flags&0xFFFFFF87;
+flags=M2C_FIELD(arg0,u32*,4);
+if(!(flags&0x40000000) && (flags&2)) {
+flags=*(volatile u32 *)((u8 *)arg0 + 4);
+M2C_FIELD(arg0,u32*,4)=flags&0xFFFFFF87;
 if(flags&0x10000000) {
 for(i=0;i<M2C_FIELD(arg0,u32*,0x78);i++) {
 p=M2C_FIELD(arg0,void***,0x74)[i];
