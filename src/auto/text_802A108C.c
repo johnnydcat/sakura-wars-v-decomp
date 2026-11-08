@@ -419,8 +419,14 @@ void *fn_802A1180(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+static inline void BteClearS16x16(s16 *p) {
+    s32 i;
+    for (i = 0; i < 16; i++) p[i] = -1;
+}
+
 extern "C" s32 fn_8029CF10(void *);
 extern "C" const f32 lbl_80575100, lbl_80575104;
+#pragma scheduling 750
 extern "C" void fn_802A1290(void *arg0) {
 M2C_UNK fn_8029CF10(void *);
 extern const f32 lbl_80575100, lbl_80575104;
@@ -486,6 +492,7 @@ s32 i;
     M2C_FIELD(arg0,f32 *,0xA0) = (f32) lbl_80575104;
     for(i=0;i<16;i++) ((s16 *)((u8 *)arg0+0xA4))[i]=-1;
 }
+#pragma scheduling reset
 #pragma cplusplus reset
 void fn_802A1420(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
