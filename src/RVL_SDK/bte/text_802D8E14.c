@@ -3280,7 +3280,6 @@ void fn_802DF738(u16 arg0) {
 #pragma push
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
-#pragma scheduling 602
 void fn_802DF748(u8 *arg0) {
  M2C_UNK fn_802D8E00(void *);
  void *memcpy(void*,const void*,u32);
@@ -5118,8 +5117,7 @@ static inline void *fn_802E3BD8_init(u8 *p, void *addr) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma auto_inline on
+#pragma opt_propagation off
 void *fn_802E3BD8(void *arg0) {
     void *memcpy(void *, const void *, unsigned long);
     M2C_UNK memset(void *, s32, s32);
@@ -5128,14 +5126,12 @@ void *fn_802E3BD8(void *arg0) {
     u8 *old=p;
     u8 i;
     u32 age=0xFFFFFFFF;
-    void *ret;
     for(i=0;i<12;i++,p+=0x1C) {
         if(!p[0x1A]) {
             memset(p,0,0x1C);
             memcpy(p+0xA,arg0,6);
-            ret=p;
             p[0x1A]=1;
-            return ret;
+            return p;
         }
         if(*(u32 *)p<age) {old=p;age=*(u32 *)p;}
     }
@@ -5143,9 +5139,8 @@ void *fn_802E3BD8(void *arg0) {
         (*(void (**)(void *,s32))(lbl_804D8ED8+0x16BC))(old+8,0);
     memset(old,0,0x1C);
     memcpy(old+0xA,arg0,6);
-    ret=old;
     old[0x1A]=1;
-    return ret;
+    return old;
 }
 #pragma pop
 
