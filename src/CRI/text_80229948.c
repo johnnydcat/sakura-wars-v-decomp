@@ -25715,6 +25715,7 @@ void fn_8025E2F8(void *arg0) {
  s32 offsets[2];
  s32 x,y,a,c,b,d;
  s16 h;
+ u8 *q1;
  CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xC0C));
  fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
  CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xC40));
@@ -25730,7 +25731,8 @@ void fn_8025E2F8(void *arg0) {
  M2C_FIELD(arg0,s32*,0xABC)=c+8;
  M2C_FIELD(arg0,s32*,0xAC4)=d;
  M2C_FIELD(arg0,s32*,0xACC)=d+8;
- fn_8025E67C((u8*)arg0+0xA90,(u8*)arg0+0xAA0,M2C_FIELD(arg0,s32*,0xCEC));
+ q1=(u8*)arg0+0xA90;
+ fn_8025E67C(q1,(u8*)arg0+0xAA0,M2C_FIELD(arg0,s32*,0xCEC));
 }
 #pragma opt_propagation reset
 void fn_8025E3FC(void *arg0) {
@@ -25938,7 +25940,7 @@ void fn_8025E83C(void *arg0, void *arg1, s32 arg2) {
 #pragma use_lmw_stmw reset
 
 #pragma push
-#pragma opt_loop_invariants off
+#pragma global_optimizer off
 void fn_8025ED50(void *arg0, s32 arg1) {
 void fn_8025EE60(s32 *, void *, void *);
 s32 pos[2];
@@ -25947,8 +25949,9 @@ s32 n = arg1 - 1;
 end = M2C_FIELD(arg0,s32*,0xCD8);
 M2C_FIELD(arg0,s32*,0xCD8) = end - n;
 M2C_FIELD(arg0,s32*,0xCE0) -= n;
-for (; M2C_FIELD(arg0,s32*,0xCE0) < 0; M2C_FIELD(arg0,s32*,0xCE0) += M2C_FIELD(arg0,s32*,0xB64)) {
-M2C_FIELD(arg0,s32*,0xCDC)--;
+while (M2C_FIELD(arg0,s32*,0xCE0) < 0) {
+M2C_FIELD(arg0,s32*,0xCDC) -= 1;
+M2C_FIELD(arg0,s32*,0xCE0) += M2C_FIELD(arg0,s32*,0xB64);
 }
 for (; M2C_FIELD(arg0,s32*,0xCD8) < end; M2C_FIELD(arg0,s32*,0xCD8)++) {
 pos[0] = M2C_FIELD(arg0,s32*,0xCE0) * 8 + M2C_FIELD(arg0,s32*,0xCDC) * 8 * M2C_FIELD(arg0,s16*,0xBFC);
@@ -38827,7 +38830,7 @@ s32 fn_8027FE28(void *arg0, s32 *arg1) {
 }
 
 s32 fn_8027FECC(void *arg0, void *arg1) {
-    M2C_UNK fn_8027FF64(void *, s32, s32, s32 *, s32);
+    void fn_8027FF64(void *, s32, s32, s32 *, s32);
     s32 sp8;
     s32 b;
     s32 a;
@@ -38845,7 +38848,7 @@ s32 fn_8027FECC(void *arg0, void *arg1) {
 }
 
 s32 fn_8027FF24(void *arg0, s32 arg1, s32 arg2) {
-    M2C_UNK fn_8027FF64(void *, s32, s32, s32 *, s32);
+    void fn_8027FF64(void *, s32, s32, s32 *, s32);
     s32 sp8;
 
     if (M2C_FIELD(arg0, s32 *, 0xA54) != 0) {
@@ -38857,7 +38860,7 @@ s32 fn_8027FF24(void *arg0, s32 arg1, s32 arg2) {
 
 #pragma optimization_level 2
 #pragma opt_common_subs off
-s32 fn_8027FF64(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
+void fn_8027FF64(void *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4) {
 void fn_80280070(void *, s32, s32, s32, s32, s32 *);
 s32 fn_80286470(s32, s32, s32, s32);
 extern u8 lbl_80477270[804];
