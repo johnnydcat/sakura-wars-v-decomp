@@ -32017,6 +32017,27 @@ void fn_800E58E4(void) {
 
 }
 
+void fn_800E58E8(void *arg0) {
+    M2C_UNK fn_8000FD20(void);
+    M2C_UNK fn_800C124C(void *, void *);
+    M2C_UNK fn_800BF484(void *);
+    void *fn_8001787C(s32);
+    void *fn_800BFEDC(void *, void *, s32, s32);
+    extern f32 lbl_80572230;
+    void *var_r31;
+    void *temp_r30;
+
+    temp_r30 = (void *) fn_800C136C();
+    var_r31 = fn_8001787C(0x84);
+    if (var_r31 != NULL) {
+        var_r31 = fn_800BFEDC(var_r31, temp_r30, fn_8000FD20(), 0xFFFF);
+    }
+    fn_800BFF78(var_r31, lbl_80572230);
+    fn_800BF478(var_r31, 1);
+    fn_800BF484(var_r31);
+    fn_800C124C(temp_r30, var_r31);
+}
+
 #pragma use_lmw_stmw on
 void fn_800E597C(void *arg0) {
     struct Item { s16 id; s16 unk2; s16 val; u8 pad[8]; };
