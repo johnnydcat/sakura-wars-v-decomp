@@ -1065,7 +1065,8 @@ void fn_80159660(void *arg0, s32 arg1) {
  else if(arg1==2){fn_801590DC(arg0,lbl_80573054);fn_8015927C(arg0,lbl_80573054);}
  if(first!=-1) {
  fn_80159420(arg0,first,2,lbl_80573054);
- level=GetGaugeLevel((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198)),second);
+ first=fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
+ level=GetGaugeLevel((void*)first,second);
  if(level>GaugeMax((void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198))))
  fn_80159420(arg0,second,2,lbl_80573054);
  }
@@ -1829,7 +1830,7 @@ static inline void clearFlag10IfFree(void *arg0) {
     if (!isBusy8015()) {
         if (fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)) == 0 ||
             (M2C_FIELD(fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), u32 *, 0x54) & 0x100000)) {
-            M2C_FIELD(arg0, volatile u32 *, 4) &= ~0x10;
+            M2C_FIELD(arg0, u32 *, 4) &= ~0x10;
         }
     }
 }
@@ -1984,13 +1985,11 @@ void fn_8015B674(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u32 *, 4) |= 0x40;
         break;
     case 42:
-        if (M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (((u32 *)arg0)[1] & 0x40)) {
-            if (!(((u32 *)arg0)[1] & 0x80)) {
-                M2C_FIELD(arg0, s32 *, 0x4C) = 7;
-            }
+        if ((M2C_FIELD(arg0, s32 *, 0x4C) == 6 || (M2C_FIELD(arg0, u32 *, 4) & 0x40)) && !(M2C_FIELD(arg0, u32 *, 4) & 0x80)) {
+            M2C_FIELD(arg0, s32 *, 0x4C) = 7;
         }
         clearFlag10IfFree(arg0);
-        M2C_FIELD(arg0, u32 *, 4) &= ~0x40;
+        M2C_FIELD(arg0, volatile u32 *, 4) &= ~0x40;
         break;
     case 43:
         fn_8015C3CC(arg0, arg1);
@@ -3143,8 +3142,8 @@ return;
 }
 {
 u8 *entry;
-u32 k;
 s32 part;
+u32 k;
 entry=(u8 *)arg0;
 for(k=0,part=7;k<M2C_FIELD(arg0,u32*,0x1C4);entry+=4,part+=3,k++){
 M2C_FIELD(arg0,s32**,0x1A4)[k]=fn_80163DF0(M2C_FIELD(entry,void**,0x1A8),0x69);
