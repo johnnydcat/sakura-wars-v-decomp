@@ -1,6 +1,8 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
 
+typedef struct HitMeshHeader { u8 reserved[0x10]; u32 count; u32 reserved14; u32 offset; } HitMeshHeader;
+
 typedef struct { u32 words[20]; } PadExtension80;
 typedef struct { u32 x,y; } PadCopyPair;
 static inline void CopyPadSample(void *dst, const void *src) {
@@ -7374,6 +7376,7 @@ void fn_80373558(void) {
 }
 
 #pragma global_optimizer on
+#pragma global_optimizer reset
 void fn_803735D4(void) {
 void fn_80354900(u64);
 s32 fn_80353460(s32);
@@ -9300,15 +9303,13 @@ return fn_80376F40(arg0,(CollSphere*)sphere);
 f32 ez,ey,ex,z,y,x;
 x=arg1->start.x;y=arg1->start.y;z=arg1->start.z;
 ex=arg1->end.x;ey=arg1->end.y;ez=arg1->end.z;
-f32 *start=&segment[0].x, *end=&segment[1].x;
-start[0]=x; start[1]=y; start[2]=z;
-end[0]=ex; end[1]=ey; end[2]=ez;
+segment[0].x=x;segment[0].y=y;segment[0].z=z;
+segment[1].x=ex;segment[1].y=ey;segment[1].z=ez;
 }
 for(i=0;i<12;i++){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
 fn_80378D00(segment,triangle,&distance);
 if(distance<=arg1->radius)return 1;
-#pragma cplusplus reset
 }
 for(i=0;i<12;i+=2){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
@@ -9336,6 +9337,7 @@ if(fn_803A10FC(&normal2->x,&delta[1].x)<lbl_805757B0)return 0;
 }
 return 1;
 }
+#pragma cplusplus reset
 #pragma dont_inline reset
 
 void fn_8037771C(s32 arg0, s32 arg1) {
@@ -9395,34 +9397,34 @@ f32 fn_80377790(void *a,void *b,f32 *arg2) {
 f32 fn_803778A8(f32 *arg0, f32 *arg1, s32 output) {
     f32 fn_8039DF18(f32);
     extern const f32 lbl_805757B4, lbl_805757BC;
-    CollVec4 dir, delta, point;
+    f32 dir[4], delta[4], point[4];
     f32 length, distance;
     f32 x, y, z;
     f32 *arg2=(f32 *)output;
     length=fn_8039DF20(arg1[4]*arg1[4]+arg1[5]*arg1[5]+arg1[6]*arg1[6]);
-    dir.y=arg1[5]/length;
-    dir.x=arg1[4]/length;
-    dir.z=arg1[6]/length;
-    dir.w=lbl_805757B4;
+    dir[1]=arg1[5]/length;
+    dir[0]=arg1[4]/length;
+    dir[2]=arg1[6]/length;
+    dir[3]=lbl_805757B4;
     y=arg0[1]-arg1[1];
     x=arg0[0]-arg1[0];
     z=arg0[2]-arg1[2];
-    delta.w=lbl_805757B4;
-    delta.y=y; delta.x=x; delta.z=z;
-    distance=__fabs(dir.x*x+dir.y*y+dir.z*z);
+    delta[3]=lbl_805757B4;
+    delta[1]=y; delta[0]=x; delta[2]=z;
+    distance=__fabs(dir[0]*x+dir[1]*y+dir[2]*z);
     if(arg2) {
-        y=dir.y*distance+arg0[1];
-        x=dir.x*distance+arg0[0];
-        z=dir.z*distance+arg0[2];
-        point.w=lbl_805757B4;
-        point.y=y; point.x=x; point.z=z;
+        y=dir[1]*distance+arg0[1];
+        x=dir[0]*distance+arg0[0];
+        z=dir[2]*distance+arg0[2];
+        point[3]=lbl_805757B4;
+        point[1]=y; point[0]=x; point[2]=z;
         x-=arg1[0]; y-=arg1[1]; z-=arg1[2];
         if(fn_8039DF18(arg1[4]*x+arg1[5]*y+arg1[6]*z)<lbl_805757BC) {
-            arg2[0]=point.x; arg2[1]=point.y; arg2[2]=point.z; arg2[3]=lbl_805757B4;
+            arg2[0]=point[0]; arg2[1]=point[1]; arg2[2]=point[2]; arg2[3]=lbl_805757B4;
         } else {
-            z=-dir.z*distance+arg0[2];
-            y=-dir.y*distance+arg0[1];
-            x=-dir.x*distance+arg0[0];
+            z=-dir[2]*distance+arg0[2];
+            y=-dir[1]*distance+arg0[1];
+            x=-dir[0]*distance+arg0[0];
             arg2[3]=lbl_805757B4;
             arg2[1]=y; arg2[0]=x; arg2[2]=z;
         }
@@ -12992,6 +12994,11 @@ void fn_8037E42C(void *arg0) {
 #pragma push
 #pragma optimization_level 3
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
+    typedef struct Key58 {
+        f32 f0;
+        s32 i[16];
+        f32 f[5];
+    } Key58;
     s32 fn_8000D7B8(s32);
     M2C_UNK fn_8000D82C(s32);
     void fn_8037E9B4(void *);
