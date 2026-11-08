@@ -7305,7 +7305,7 @@ s32 fn_802CD150(void) {
  p=base+0x8B8;
  memset(p+1,0,0x2BC);
  r=OSDisableInterrupts();
- node=base;
+ node=lbl_804AA480;
  temp=((u8 *)node)[0x12];
  OSRestoreInterrupts(r);
  base[0x8B8]=temp;
@@ -7324,7 +7324,6 @@ s32 fn_802CD150(void) {
  if(lbl_8056F638!=0 && fn_8021864C(base+0x858,lbl_804193D4,0x10)==0 && fn_80359300()==0) result=0x64;
  return result;
 }
-#pragma opt_loads reset
 void fn_802CD290(s32 arg0) {
     void fn_802D33E0(s32, ...);
     if (lbl_804AA480[0xC]) {
@@ -7437,7 +7436,6 @@ extern u8 lbl_805703D6,lbl_805703D7;
 extern s32 lbl_8056F638;
     u8 *str=lbl_80419158;
     u8 temp_r30;
-
     s8 params[4];
     s32 level;
     s32 sp28;
@@ -7484,11 +7482,11 @@ extern s32 lbl_8056F638;
     u8 temp_r25;
     u8 *temp_r25_6;
 
-    switch ((s32) state[0xC]) {              
-    case 0x1:                                       
+    switch ((s32) state[0xC]) {
+    case 0x1:
         state[0xC] = fn_802CCB00();
         return;
-    case 0x1D:                                      
+    case 0x1D:
         if ((s8) state[0x6E8] == 0) {
             var_r0 = 0xE;
         } else {
@@ -7509,7 +7507,7 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r0;
         return;
-    case 0x2:                                       
+    case 0x2:
         params[0] = 1;
         params[2] = 1;
         params[3] = 0;
@@ -7541,7 +7539,7 @@ extern s32 lbl_8056F638;
         fn_802DBA94(&params[0], 0, &fn_802D2130);
         state[0xC] = 3U;
         return;
-    case 0x4:                                       
+    case 0x4:
         var_r29 = 1;
         if ((s32) lbl_805703D7 != 0) {
             if (fn_8021864C(lbl_804AABD0 + 6, str + 0x268, 0x10) == 0) {
@@ -7575,7 +7573,7 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r29;
         return;
-    case 0x5:                                       
+    case 0x5:
         var_r29 = 0x11;
         temp_r3 = fn_802D1110(lbl_804AABD0);
         if (temp_r3 != 0) {
@@ -7584,7 +7582,7 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r29;
         return;
-    case 0x10:                                      
+    case 0x10:
         temp_r29_5 = lbl_804AACD8;
         M2C_FIELD(temp_r29_5,u8*,0x59) = 1;
         switch ((s32)M2C_FIELD(temp_r29_5,u8*,0x5B)) {
@@ -7597,7 +7595,6 @@ extern s32 lbl_8056F638;
             }
             M2C_FIELD(temp_r29_5,u8*,0x5B)=4;
             goto state15;
-
         case 1: case 3:
             fn_802D1310(temp_r29_5);
             fn_802D0F90(*M2C_FIELD(lbl_804AA480,u8***,0x18)+0x40);
@@ -7607,7 +7604,7 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r0_4;
         return;
-    case 0x11:                                      
+    case 0x11:
         temp_r29_5 = lbl_804AACD8;
         M2C_FIELD(temp_r29_5,u8*,0x59) = 1;
         if ((s32) state[0x6E9] == 0) {
@@ -7621,34 +7618,34 @@ extern s32 lbl_8056F638;
         memset(temp_r29_5 + 0x46, 0, 0x10);
         state[0xC] = 0xFU;
         return;
-    case 0xF:                                       
+    case 0xF:
         state[0xC] = fn_802CCC60();
         return;
-    case 0x12:                                      
+    case 0x12:
         var_r0_6 = M2C_FIELD(lbl_804AACD8,u8*,0x5B);
-        switch ((s32) var_r0_6) {                   
-        case 1:                                     
+        switch ((s32) var_r0_6) {
+        case 1:
             var_r0_6 = 0x13;
             break;
-        case 0:                                     
+        case 0:
             var_r0_6 = 0x14;
             break;
-        case 5:                                     
+        case 5:
             var_r0_6 = 0x15;
             break;
-        case 3:                                     
+        case 3:
             var_r0_6 = 0x17;
             break;
-        case 4:                                     
+        case 4:
             var_r0_6 = 7;
             break;
-        case 2:                                     
+        case 2:
             var_r0_6 = 7;
             break;
         }
         state[0xC] = var_r0_6;
         return;
-    case 0x13:                                      
+    case 0x13:
         level = OSDisableInterrupts();
         temp_r25 = state[0x13];
         OSRestoreInterrupts(level);
@@ -7684,15 +7681,15 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r5;
         return;
-    case 0x14:                                      
+    case 0x14:
         state[0xC] = fn_802CCDD0();
         return;
-    case 0x15:                                      
+    case 0x15:
         fn_802D1310(lbl_804AACD8);
         fn_802D0F90(*M2C_FIELD(state,u8***,0x18) + 0x40);
         state[0xC] = fn_802CCDD0();
         return;
-    case 0x7:                                       
+    case 0x7:
         if ((s32) state[0xE] != 0) {
             var_r0_7 = 1;
         } else {
@@ -7713,7 +7710,7 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r0_8;
         return;
-    case 0x8:                                       
+    case 0x8:
         if ((s32) state[0xE] != 0) {
             var_r0_9 = 1;
         } else {
@@ -7726,16 +7723,16 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r0_10;
         return;
-    case 0x16:                                      
+    case 0x16:
         state[0xC] = fn_802CD150();
         return;
-    case 0x19:                                      
+    case 0x19:
         level = OSDisableInterrupts();
         state[0xC] = 0xDU;
         OSRestoreInterrupts(level);
         fn_803587B0((s32)fn_802CCA80);
         return;
-    case 0xA:                                       
+    case 0xA:
         temp_r25 = 0xA;
         if ((s32) state[0xE] != 0) {
             var_r0_11 = 1;
@@ -7748,7 +7745,7 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = temp_r25;
         return;
-    case 0x17:                                      
+    case 0x17:
         temp_r6 = state[0x6E6];
         state[0x6E6] = (u8) (temp_r6 + 1);
         memset(lbl_804AACD8, 0, 0x60);
@@ -7759,7 +7756,7 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r0_12;
         return;
-    case 0xFF:                                      
+    case 0xFF:
         memset(lbl_804AACD8, 0, 0x60);
         if ((s32) state[0x6E9] == 0) {
             var_r0_13 = 0xE;
@@ -7768,10 +7765,10 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r0_13;
         return;
-    case 0xE:                                       
+    case 0xE:
         state[0xC] = fn_802CD480();
         return;
-    case 0x3:                                       
+    case 0x3:
         level = OSDisableInterrupts();
         temp_r25 = state[0x6E5];
         OSRestoreInterrupts(level);
@@ -7784,7 +7781,7 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r0_14;
         return;
-    case 0x18:                                      
+    case 0x18:
         var_r26_2 = 0x18;
         level = OSDisableInterrupts();
         temp_r25 = state[0x6E5];
@@ -7804,7 +7801,7 @@ extern s32 lbl_8056F638;
         }
         state[0xC] = var_r26_2;
         return;
-    case 0x64:                                      
+    case 0x64:
         temp_r25_6 = str + 0x428;
         if ((u8) lbl_805703C4 == 0) {
             fn_802D33E0((s32)(str + 0x454), temp_r25_6);
@@ -7812,13 +7809,13 @@ extern s32 lbl_8056F638;
             fn_80347E10(temp_r25_6, lbl_804AB280, 2, &fn_802CD290, lbl_804AB30C);
         }
         return;
-    case 0x65:                                      
+    case 0x65:
         if ((u8) lbl_805703C4 == 0) {
             lbl_805703C4 = 1;
             fn_803473A0(lbl_804AB280, 0x4AF18, 0, &fn_802CD310, lbl_804AB30C);
         }
         break;
-    case 0x66:                                      
+    case 0x66:
         if ((u8) lbl_805703C4 == 0) {
             fn_802D33E0((s32)(str + 0x468));
             state = lbl_804AB1A0;
@@ -7834,14 +7831,14 @@ extern s32 lbl_8056F638;
             return;
         }
         break;
-    case 0x67:                                      
+    case 0x67:
         if ((u8) lbl_805703C4 == 0) {
             lbl_805703C4 = 1;
             fn_80348000(lbl_804AB280, &fn_802CD420, lbl_804AB30C);
             return;
         }
         break;
-    default:                                        
+    default:
         fn_802D33E0((s32)(str + 0x4D8));
         break;
     case 6: case 13: case 26: break;
@@ -9746,18 +9743,14 @@ void fn_802D29A0(u8 *arg0,s32 arg1,s32 arg2,u8 arg3) {
  fn_802D33E0((s32)(base+0x1054));
  fn_802D33E0((s32)(base+0x1078),arg3);
  p=fn_802D1110(arg0);
- if(!p){
+ if(p!=NULL){
+ } else if(fn_8021864C(lbl_804AACD8+0x40,arg0,6)==0){
  p=lbl_804AACD8;
- switch(fn_8021864C(p+0x40,arg0,6)) {
-default: break;
-case 0: goto found;
-}
-
+ } else {
  fn_802D33E0((s32)(base+0x108C));
  fn_802D33E0((s32)(base+0x10D0),arg0[0],arg0[1],arg0[2],arg0[3],arg0[4],arg0[5],arg1);
  return;
  }
-found:
  switch(arg1) {
  case 0:p[0x59]=8;break;
  case 2:p[0x59]=9;break;
