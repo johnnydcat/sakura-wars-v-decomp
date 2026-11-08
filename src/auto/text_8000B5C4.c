@@ -26140,50 +26140,36 @@ void fn_80044504(void *arg0)
   }
 }
 
-void fn_800445E4(void *arg0, s32 arg1, u32 arg2) {
-    void fn_80044504(void *);
-    void *obj;
-    void *base;
-    u32 other;
-    u32 raw;
-
-    switch (arg1) {
-    case 0:
-        obj = M2C_FIELD(arg0, void **, 0x74);
-        raw = M2C_FIELD(obj, u32 *, 0x20);
-        if ((s32) (((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) < 0) {
-            return;
-        }
-        base = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0);
-        other = M2C_FIELD(base, u32 *, 0);
-        if ((((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF)) >= (((other & 0xFF) << 24) | ((other & 0xFF00) << 8) | ((other >> 8) & 0xFF00) | ((other >> 24) & 0xFF))) {
-            return;
-        }
-        M2C_FIELD(arg0, u32 *, 0x70) = ((raw & 0xFF) << 24) | ((raw & 0xFF00) << 8) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
-        M2C_FIELD(arg0, f32 *, 0x60) = M2C_FIELD(arg0, f32 *, 0x40);
-        M2C_FIELD(arg0, f32 *, 0x64) = M2C_FIELD(arg0, f32 *, 0x44);
-        M2C_FIELD(arg0, f32 *, 0x68) = M2C_FIELD(arg0, f32 *, 0x48);
-        M2C_FIELD(arg0, f32 *, 0x6C) = M2C_FIELD(arg0, f32 *, 0x4C);
-        fn_80044504(arg0);
-        break;
-    case 1:
-        if ((s32) arg2 < 0) {
-            return;
-        }
-        base = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0);
-        other = M2C_FIELD(base, u32 *, 0);
-        if (arg2 >= (((other & 0xFF) << 24) | ((other & 0xFF00) << 8) | ((other >> 8) & 0xFF00) | ((other >> 24) & 0xFF))) {
-            return;
-        }
-        M2C_FIELD(arg0, u32 *, 0x70) = arg2;
-        M2C_FIELD(arg0, f32 *, 0x60) = M2C_FIELD(arg0, f32 *, 0x40);
-        M2C_FIELD(arg0, f32 *, 0x64) = M2C_FIELD(arg0, f32 *, 0x44);
-        M2C_FIELD(arg0, f32 *, 0x68) = M2C_FIELD(arg0, f32 *, 0x48);
-        M2C_FIELD(arg0, f32 *, 0x6C) = M2C_FIELD(arg0, f32 *, 0x4C);
-        fn_80044504(arg0);
-        break;
-    }
-}
+#pragma push
+#pragma global_optimizer on
+#pragma opt_common_subs off
+void fn_800445E4(void *arg0,s32 arg1,u32 arg2) {
+void fn_80044504(void *);
+u32 n,raw;
+switch(arg1) {
+case 0:
+raw=M2C_FIELD(M2C_FIELD(arg0,void**,0x74),u32*,0x20);
+if((s32)ABDA_SWAP32(raw)<0) return;
+n=**M2C_FIELD(arg0,u32***,0x2C);
+if(ABDA_SWAP32(raw)>=ABDA_SWAP32(n)) return;
+M2C_FIELD(arg0,u32*,0x70)=ABDA_SWAP32(raw);
+M2C_FIELD(arg0,f32*,96)=M2C_FIELD(arg0,f32*,64);
+M2C_FIELD(arg0,f32*,100)=M2C_FIELD(arg0,f32*,68);
+M2C_FIELD(arg0,f32*,104)=M2C_FIELD(arg0,f32*,72);
+M2C_FIELD(arg0,f32*,108)=M2C_FIELD(arg0,f32*,76);
+fn_80044504(arg0); return;
+case 1:
+if((s32)arg2<0) return;
+n=**M2C_FIELD(arg0,u32***,0x2C);
+if(arg2>=ABDA_SWAP32(n)) return;
+M2C_FIELD(arg0,u32*,0x70)=arg2;
+M2C_FIELD(arg0,f32*,96)=M2C_FIELD(arg0,f32*,64);
+M2C_FIELD(arg0,f32*,100)=M2C_FIELD(arg0,f32*,68);
+M2C_FIELD(arg0,f32*,104)=M2C_FIELD(arg0,f32*,72);
+M2C_FIELD(arg0,f32*,108)=M2C_FIELD(arg0,f32*,76);
+fn_80044504(arg0); return;
+}}
+#pragma pop
 
 #pragma dont_inline on
 /* vtable setup for lbl_803E5F78 */
