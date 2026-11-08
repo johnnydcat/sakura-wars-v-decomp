@@ -384,7 +384,8 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
 }
 #pragma pop
 #pragma push
-#pragma optimization_level 2
+#pragma opt_unroll_loops off
+#pragma optimization_level 4
 void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, s32 arg2) {
 s32 i;
 arg0->unk1=arg0->unk1<(u32)arg2?arg2:arg0->unk1;
@@ -678,15 +679,22 @@ void *fn_80326180(struct { void *vtbl; u8 pad[8]; u32 size; void *head; } *arg0,
 
 #pragma cplusplus on
 extern "C" void *fn_80326230(void *arg0, s32 arg1) {
+    void *end;
+    void *it;
+    void *pos;
+    u8 *cur;
+    DtorObj8032 *obj;
+
     if (arg0 != NULL) {
-        void *end = (u8 *) arg0 + 4;
-        for (void *it = M2C_FIELD(arg0, void **, 4); it != end;) {
-            u8 *cur = (u8 *) it;
+        end = (u8 *) arg0 + 4;
+        it = *(void **) end;
+        while (it != end) {
+            cur = (u8 *) it;
             it = M2C_FIELD(it, void **, 0);
-            void *pos = cur;
+            pos = cur;
             fn_80331160(arg0, &pos);
             if (cur[0x24] == 0) {
-                DtorObj8032 *obj = (DtorObj8032 *) (cur - 4);
+                obj = (DtorObj8032 *) (cur - 4);
                 obj->~DtorObj8032();
                 fn_803427E0(lbl_804E73B8[0], (s32) obj);
             }
@@ -2672,37 +2680,35 @@ void fn_8032B0B0(void *arg0, void *arg1) {
 #pragma cplusplus reset
 #pragma scheduling 7400
 u64 fn_8032B1C0(void *arg0) {
-    extern const f32 lbl_803D8478[];
-    extern const f32 lbl_803D8490[];
-    f32 v[2];
+    struct { f32 x; f32 y; } v;
     u8 mode;
 
     mode = M2C_FIELD(arg0, u8 *, 0xCC);
-    v[0] = lbl_803D8478[0];
-    v[1] = lbl_803D8478[0];
+    v.x = lbl_803D8478[0];
+    v.y = lbl_803D8478[0];
     switch (mode % 3) {
     default:
-        v[0] = lbl_803D8478[0];
+        v.x = lbl_803D8478[0];
         break;
     case 1:
-        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
+        v.x = -M2C_FIELD(arg0, f32 *, 0x4C) * lbl_803D8490[0];
         break;
     case 2:
-        v[0] = -M2C_FIELD(arg0, f32 *, 0x4C);
+        v.x = -M2C_FIELD(arg0, f32 *, 0x4C);
         break;
     }
     switch (mode / 3) {
     default:
-        v[1] = lbl_803D8478[0];
+        v.y = lbl_803D8478[0];
         break;
     case 1:
-        v[1] = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
+        v.y = -M2C_FIELD(arg0, f32 *, 0x50) * lbl_803D8490[0];
         break;
     case 2:
-        v[1] = -M2C_FIELD(arg0, f32 *, 0x50);
+        v.y = -M2C_FIELD(arg0, f32 *, 0x50);
         break;
     }
-    return *(u64 *) v;
+    return *(u64 *) &v;
 }
 #pragma scheduling reset
 
