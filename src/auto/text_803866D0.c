@@ -11067,7 +11067,7 @@ void fn_8039CEDC(void) {
 #pragma opt_strength_reduction off
 void fn_8039CEF4(f32 farg0,f32 farg1,f32 farg2,f32 farg3) {
 s32 fn_800160C8(void);
-void fn_8039D3CC(f32,f32,f32,f32);
+void fn_8039D3CC(s32,f32,f32,f32,f32);
 void fn_8039DEFC(f32,f32,f32,f32);
 M2C_UNK fn_8039B2D0(M2C_UNK);
 f32 delta, span, a,b,numerator;
@@ -11093,7 +11093,7 @@ M2C_FIELD(q,f32*,0x1C)=-(delta/span);
 } else {
 mode=fn_800160C8();
 farg1=-farg1; farg0=-farg0;
-if(2000<mode && 3000>mode)fn_8039D3CC(farg0,farg1,farg2,farg3);
+if(2000<mode && 3000>mode)fn_8039D3CC(mode,farg0,farg1,farg2,farg3);
 else if(mode>1000)fn_8039DEFC(farg0,farg1,farg2,farg3);
 }
 fn_8039B2D0(1);
