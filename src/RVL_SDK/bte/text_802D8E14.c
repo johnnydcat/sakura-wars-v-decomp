@@ -11990,6 +11990,7 @@ fn_802F3974(arg0,0,packet);
 }
 }
 
+#pragma scheduling reset
 void fn_802F6508(void *arg0, s32 arg1, const u8 *arg2, u32 arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
 u16 max; u8 *p,*out; s32 i; u8 *src=(u8*)arg2;
@@ -16330,13 +16331,15 @@ void fn_80300978(u32 handle, u16 *arg1) {
             fn_802D87A0((void *) 0xA0001, msg + 0x138, handle);
         }
     } else if (*arg1 == 0) {
-        if ((M2C_FIELD(conn, u8 *, 1) = M2C_FIELD(conn, u8 *, 1) | 4) & 2) {
-            M2C_FIELD(conn, u8 *, 0) = 3;
-            if (M2C_FIELD(conn, u8 *, 1) & 1) {
-                fn_802FF3EC(conn);
-            } else {
-                fn_802D8D90((u8 *) conn + 8, 5, 0x1E);
-            }
+        M2C_FIELD(conn, u8 *, 1) |= 4;
+        if ((M2C_FIELD(conn, u8 *, 1) & 2) == 0) {
+            return;
+        }
+        M2C_FIELD(conn, u8 *, 0) = 3;
+        if (M2C_FIELD(conn, u8 *, 1) & 1) {
+            fn_802FF3EC(conn);
+        } else {
+            fn_802D8D90((u8 *) conn + 8, 5, 0x1E);
         }
     } else {
         if (lbl_804DCBA0[0x4630] >= 4) {
