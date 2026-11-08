@@ -693,8 +693,7 @@ fn_802B31E0(&obj, 0);
 }
 }
 
-#pragma push
-#pragma use_lmw_stmw off
+#pragma opt_lifetimes off
 void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     extern void *lbl_80570218;
     extern s32 lbl_8056F5D8;
@@ -726,11 +725,9 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     s32 v4;
     s32 v3;
     s32 v2;
-    s32 v1;
-    s32 v0;
+    Pair802B47E0 first;
     s32 n;
     char *buf;
-    Obj802B42E0 *src;
 
     if (lbl_80570218 != NULL) {
         buf = (char *) lbl_80570218;
@@ -741,36 +738,34 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     if (n > lbl_8056F5D8 - 1) {
         n = lbl_8056F5D8 - 1;
     }
-    src = arg0;
-    v0 = src->head.v[0];
-    v1 = src->head.v[1];
-    v2 = src->head.v[2];
-    v3 = src->head.v[3];
-    v4 = src->head.v[4];
-    v5 = src->head.v[5];
-    v6 = src->head.v[6];
-    v7 = src->head.v[7];
-    v8 = src->head.v[8];
-    v9 = src->head.v[9];
-    v10 = src->head.v[10];
-    v11 = src->head.v[11];
-    v12 = src->head.v[12];
-    v13 = src->head.v[13];
-    v14 = src->head.v[14];
-    v15 = src->head.v[15];
-    v40 = src->tail.unk40;
-    v42 = src->tail.unk42;
-    v43 = src->tail.unk43;
-    v44 = src->tail.unk44;
-    v48 = src->tail.unk48;
-    v4C = src->tail.unk4C;
-    v50 = src->tail.unk50;
-    v54 = src->tail.unk54;
-    v58 = src->tail.unk58;
-    v5C = src->tail.unk5C;
-    v60 = src->tail.unk60;
-    obj.head.v[0] = v0;
-    obj.head.v[1] = v1;
+    {
+    first = M2C_FIELD(arg0, Pair802B47E0 *, 0);
+    v2 = arg0->head.v[2];
+    v3 = arg0->head.v[3];
+    v4 = arg0->head.v[4];
+    v5 = arg0->head.v[5];
+    v6 = arg0->head.v[6];
+    v7 = arg0->head.v[7];
+    v8 = arg0->head.v[8];
+    v9 = arg0->head.v[9];
+    v10 = arg0->head.v[10];
+    v11 = arg0->head.v[11];
+    v12 = arg0->head.v[12];
+    v13 = arg0->head.v[13];
+    v14 = arg0->head.v[14];
+    v15 = arg0->head.v[15];
+    v40 = arg0->tail.unk40;
+    v42 = arg0->tail.unk42;
+    v43 = arg0->tail.unk43;
+    v44 = arg0->tail.unk44;
+    v48 = arg0->tail.unk48;
+    v4C = arg0->tail.unk4C;
+    v50 = arg0->tail.unk50;
+    v54 = arg0->tail.unk54;
+    v58 = arg0->tail.unk58;
+    v5C = arg0->tail.unk5C;
+    v60 = arg0->tail.unk60;
+    M2C_FIELD(&obj, Pair802B47E0 *, 0) = first;
     obj.head.v[2] = v2;
     obj.head.v[3] = v3;
     obj.head.v[4] = v4;
@@ -798,8 +793,9 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     obj.tail.unk60 = v60;
     ((M2C_UNK (*)(void *, s32, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
     fn_802B31E0(&obj, 0);
+    }
 }
-#pragma pop
+#pragma opt_lifetimes reset
 
 #pragma global_optimizer reset
 f32 fn_802B4040(void *arg0, s32 arg1, s32 arg2) {
@@ -897,104 +893,36 @@ f32 fn_802B4040(void *arg0, s32 arg1, s32 arg2) {
  fn_802B31E0(&obj, 0);
  return rect[2] - rect[0];
 }
-#pragma global_optimizer off
-f32 fn_802B4190(Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
+#pragma push
+#pragma scheduling 750
+f32 fn_802B4190(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B5230();
 extern const f32 lbl_80575244;
 Obj802B42E0 obj;
 f32 rect[4];
-void * v60;
-s32 v5C;
-s32 v58;
-f32 v54;
-f32 v50;
-f32 v4C;
-void * v48;
-f32 v44;
-u8 v43;
-u8 v42;
-u16 v40;
-s32 v15;
-s32 v14;
-s32 v13;
-s32 v12;
-s32 v11;
-s32 v10;
-s32 v9;
-s32 v8;
-s32 v7;
-s32 v6;
-s32 v5;
-s32 v4;
-s32 v3;
-s32 v2;
-s32 v1;
-s32 v0;
-register f32 zero;
+f32 zero;
 zero = lbl_80575244;
-v0 = arg0->head.v[0];
-v1 = arg0->head.v[1];
-v2 = arg0->head.v[2];
-v3 = arg0->head.v[3];
-v4 = arg0->head.v[4];
-v5 = arg0->head.v[5];
-v6 = arg0->head.v[6];
-v7 = arg0->head.v[7];
-v8 = arg0->head.v[8];
-v9 = arg0->head.v[9];
-v10 = arg0->head.v[10];
-v11 = arg0->head.v[11];
-v12 = arg0->head.v[12];
-v13 = arg0->head.v[13];
-v14 = arg0->head.v[14];
-v15 = arg0->head.v[15];
-v40 = arg0->tail.unk40;
-v42 = arg0->tail.unk42;
-v43 = arg0->tail.unk43;
-v44 = arg0->tail.unk44;
-v48 = arg0->tail.unk48;
-v4C = arg0->tail.unk4C;
-v50 = arg0->tail.unk50;
-v54 = arg0->tail.unk54;
-v58 = arg0->tail.unk58;
-v5C = arg0->tail.unk5C;
-v60 = arg0->tail.unk60;
 rect[0] = zero;
 rect[1] = zero;
 rect[2] = zero;
 rect[3] = zero;
-obj.head.v[0] = v0;
-obj.head.v[1] = v1;
-obj.head.v[2] = v2;
-obj.head.v[3] = v3;
-obj.head.v[4] = v4;
-obj.head.v[5] = v5;
-obj.head.v[6] = v6;
-obj.head.v[7] = v7;
-obj.head.v[8] = v8;
-obj.head.v[9] = v9;
-obj.head.v[10] = v10;
-obj.head.v[11] = v11;
-obj.head.v[12] = v12;
-obj.head.v[13] = v13;
-obj.head.v[14] = v14;
-obj.head.v[15] = v15;
-obj.tail.unk40 = v40;
-obj.tail.unk42 = v42;
-obj.tail.unk43 = v43;
-obj.tail.unk44 = v44;
-obj.tail.unk48 = v48;
-obj.tail.unk4C = v4C;
-obj.tail.unk50 = v50;
-obj.tail.unk54 = v54;
-obj.tail.unk58 = v58;
-obj.tail.unk5C = v5C;
-obj.tail.unk60 = v60;
+obj.head = arg0->head;
+obj.tail.unk40 = arg0->tail.unk40;
+obj.tail.unk42 = arg0->tail.unk42;
+obj.tail.unk43 = arg0->tail.unk43;
+obj.tail.unk44 = arg0->tail.unk44;
+obj.tail.unk48 = arg0->tail.unk48;
+obj.tail.unk4C = arg0->tail.unk4C;
+obj.tail.unk50 = arg0->tail.unk50;
+obj.tail.unk54 = arg0->tail.unk54;
+obj.tail.unk58 = arg0->tail.unk58;
+obj.tail.unk5C = arg0->tail.unk5C;
+obj.tail.unk60 = arg0->tail.unk60;
 ((M2C_UNK (*)(void *, void *, s32, s32))fn_802B5230)(&obj, rect, arg1, arg2);
 fn_802B31E0(&obj, 0);
 return rect[3] - rect[1];
 }
-#pragma global_optimizer reset
+#pragma pop
 #pragma scheduling off
 #pragma global_optimizer off
 void fn_802B42E0(Obj802B42E0 *arg0,f32 *out,s32 text,s32 count) {
