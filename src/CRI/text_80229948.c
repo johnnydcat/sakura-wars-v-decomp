@@ -8008,7 +8008,7 @@ s32 mix1,hist3,hist1,hist2,hist4,i;
 s32 b2;
 s16 x1,x2;
 s32 blocks;
-s32 sample1,sample2;
+s16 sample1,sample2;
 s32 hi1,lo1,lo2;
 s32 b1;
 s32 mix2,j;
@@ -22628,6 +22628,8 @@ s32 fn_80257470(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     extern const s16 lbl_803D1428[];
     s32 e;
@@ -22635,7 +22637,6 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     s32 len;
     s32 n;
     u32 v;
-    u32 bit;
     u32 buf;
     u32 w;
     u32 next;
@@ -22670,7 +22671,7 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         buf <<= 5;
         pos += 5;
     }
-    bit = buf >> 31;
+    v = buf >> 31;
     if (pos == 31) {
         buf = next;
         next = *p++;
@@ -22679,10 +22680,10 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         buf <<= 1;
         pos++;
     }
-    if (bit != 0) {
+    if (v != 0) {
         return 0;
     }
-    bit = buf >> 31;
+    v = buf >> 31;
     if (pos == 31) {
         buf = next;
         next = *p++;
@@ -22691,7 +22692,7 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
         buf <<= 1;
         pos++;
     }
-    if (bit == 0) {
+    if (v == 0) {
         return 0;
     }
     v = buf >> 26;
