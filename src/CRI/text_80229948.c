@@ -14524,10 +14524,8 @@ s32 fn_80245F84(s32 arg0, s32 arg1, s16 *arg2, void *a3, void *a4, void *a5, voi
 #pragma push
 s32 fn_802460A4(Unk80236408 *arg0,s32 arg1,s32 arg2) {
 s16 value;
-s32 ret;
 arg0->unk2=1;
-ret=fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C);
-if(ret<0) return 0;
+if(fn_80245F84(arg1,arg2,&value,&arg0->unkC,&arg0->unkD,&arg0->unkF,&arg0->unkE,&arg0->unk14,&arg0->unk18,&arg0->unk10,&arg0->unk9C)<0) return 0;
 arg0->unk1C=0;
 arg0->unk26=0;
 arg0->unk24=0;
@@ -15882,6 +15880,7 @@ s32 fn_802495F0(void) {
 
 struct ThreadState80249608 { s32 w[5]; s32 state; };
 static inline s32 *ThreadStatePtr80249608(s32 *p) { return p + 4; }
+static inline s32 ThreadStateState80249608(struct ThreadState80249608 *t) { return t->state; }
 #pragma global_optimizer off
 void fn_80249608(void) {
  extern volatile s32 lbl_80462198[];
@@ -25582,12 +25581,12 @@ s32 *fn_8025DD2C(s32 *arg0) {
     s32 (*tbl)[8] = (s32 (*)[8])lbl_803D1550;
     s32 *p;
     p = arg0 - 0x80; slots[6] = p; fn_802864A0(p, (s32 *)(lbl_80472390 + 0x1430), 0x80);
-    p = arg0 - 0x84; slots[5] = p; fn_802864A0(p, tbl[5], 4);
-    p = arg0 - 0x8C; slots[4] = p; fn_802864A0(p, tbl[4], 8);
-    p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, tbl[3], 8);
-    p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, tbl[2], 8);
-    p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, tbl[1], 8);
-    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, (s32 *)((u8 *)tbl + 0), 8);
+    p = arg0 - 0x84; slots[5] = p; fn_802864A0(p, (s32 *)((u16 *)tbl + 0x50), 4);
+    p = arg0 - 0x8C; slots[4] = p; fn_802864A0(p, (s32 *)((u16 *)tbl + 0x40), 8);
+    p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, (s32 *)((u16 *)tbl + 0x30), 8);
+    p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, (s32 *)((u16 *)tbl + 0x20), 8);
+    p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, (s32 *)((u16 *)tbl + 0x10), 8);
+    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, (s32 *)((u16 *)tbl + 0x0), 8);
     return arg0 - 0xAC;
 }
 #pragma pop
@@ -46673,10 +46672,10 @@ void *fn_80290E2C(s32 arg0) {
     s32 end;
 
     lbl_80570114 = (u8 *) arg0;
-    first = lbl_80415778[0];
     end = offset[1];
+    first = lbl_80415778[0];
     size = end - first;
-    memcpy(dst, (u8 *) (arg0 + first), size);
+    memcpy(dst, (u8 *) arg0 + first, size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
     begin = offset[2];
