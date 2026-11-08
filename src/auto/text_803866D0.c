@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
 u16 out;
 if (a >= 0xE0)
@@ -1404,14 +1405,12 @@ static inline void fn_80388418_set(s32 arg0, void *temp_r5, f32 farg2) {
 }
 
 #pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 void fn_80388418(void *arg0, void **arg1, f32 farg2) {
-    void *temp_r5;
     u32 type;
     f32 a, aa, bb, b, v[3];
 
-    temp_r5 = *arg1;
-    fn_8039EF84((s32)arg0, M2C_FIELD(temp_r5, s32 *, 8), farg2, M2C_FIELD(temp_r5, f32 *, 4));
+    fn_80388418_set((s32)arg0, *arg1, farg2);
     type = M2C_FIELD(arg0, u32 *, 0xC) & 0xFF;
     if (type == 1) {
         v[0] = -M2C_FIELD(arg0, f32 *, 0);
@@ -2613,20 +2612,18 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     extern const f32 lbl_80575908;
     const f32 one = lbl_80575908;
     f32 scale;
-    double x;
-    f32 y;
-    f32 z;
+
     s32 i;
     for (i = 0; i < 2; i++) {
         scale = one / fn_80346AB0(arg1);
         if (i == 1) scale = -scale;
-        x = scale * arg1[i][0];
-        y = scale * arg1[i][1];
-        z = scale * arg1[i][2];
+        { f32 x = scale * arg1[i][0];
+        f32 y = scale * arg1[i][1];
+        f32 z = scale * arg1[i][2];
         arg0[i][0] = x;
         arg0[i][1] = y;
         arg0[i][2] = z;
-        arg0[i][3] = one;
+        arg0[i][3] = one; }
     }
 }
 
@@ -3957,19 +3954,16 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
 #pragma push
 #pragma auto_inline off
 void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u16 *dst = (u16 *)arg0;
-    u16 *a = (u16 *)arg1;
-    u16 *b = (u16 *)arg2;
+    u16 * __restrict dst = (u16 * __restrict )arg0;
+    u16 * __restrict a = (u16 * __restrict )arg1;
+    u16 * __restrict b = (u16 * __restrict )arg2;
     u16 x;
     u16 y;
 
     while (arg3-- > 0) {
-        x = *a;
-        y = *b;
-        a++;
-        b++;
-        *dst = x | y;
-        dst++;
+        x = *a++;
+        y = *b++;
+        *dst++ = x | y;
     }
 }
 #pragma pop
@@ -11743,7 +11737,7 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
     return arg1;
 }
 
-#pragma opt_common_subs off
+#pragma scheduling on
 f32 fn_8039ECE0(u8 *arg0, s32 arg1) {
 extern f32 lbl_80575B98;
 u16 raw; f32 fv; union {u32 i; f32 f;} out; s32 v;
@@ -11755,7 +11749,7 @@ default:v=0;break;
 }
 v <<= 15-(s8)arg0[2];return lbl_80575B98*(f32)v;
 }
-#pragma opt_common_subs reset
+#pragma scheduling reset
 f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
  extern f32 lbl_80575BA8,lbl_80575BAC;
@@ -12126,16 +12120,64 @@ void fn_8039F7B4(f32 *arg0, const f32 *arg1) {
 
 #pragma opt_propagation off
 void fn_8039F828(f32 *m, const f32 *q) {
-extern f32 lbl_80575BC8, lbl_80575BCC, lbl_80575BD0;
-f32 zz,yy,xx,z2,y2,w2,x2,x,y,z,c1,c2,c3,w,two,one,zero,a,b;
-x=q[0];two=lbl_80575BD0;y=q[1];z=q[2];w=q[3];
-x2=two*x;y2=two*y;z2=two*z;w2=two*w;
-zero=lbl_80575BCC;yy=y2*y;one=lbl_80575BC8;xx=x2*x;zz=z2*z;
-m[3]=zero;c1=one-yy;c2=one-xx;m[7]=zero;c3=one-zz;m[11]=zero;
-m[0]=c1-zz;m[5]=c3-xx;m[10]=c2-yy;
-a=x2*y;b=w2*z;m[4]=a+b;m[1]=a-b;
-a=y2*z;b=w2*x;m[6]=a-b;m[9]=a+b;
-a=z2*x;b=w2*y;m[2]=a+b;m[8]=a-b;
+    extern f32 lbl_80575BC8;
+    extern f32 lbl_80575BCC;
+    extern f32 lbl_80575BD0;
+    f32 zz;
+    f32 yy;
+    f32 xx;
+    f32 z2;
+    f32 y2;
+    f32 w2;
+    f32 x2;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 c1;
+    f32 c2;
+    f32 c3;
+    f32 w;
+    f32 two;
+    f32 one;
+    f32 zero;
+    f32 a;
+    f32 b;
+
+    x = q[0];
+    two = lbl_80575BD0;
+    y = q[1];
+    z = q[2];
+    w = q[3];
+    x2 = two * x;
+    y2 = two * y;
+    z2 = two * z;
+    w2 = two * w;
+    zero = lbl_80575BCC;
+    yy = y2 * y;
+    one = lbl_80575BC8;
+    xx = x2 * x;
+    zz = z2 * z;
+    m[3] = zero;
+    c1 = one - yy;
+    c2 = one - xx;
+    m[7] = zero;
+    c3 = one - zz;
+    m[11] = zero;
+    m[0] = c1 - zz;
+    m[5] = c3 - xx;
+    m[10] = c2 - yy;
+    a = x2 * y;
+    b = w2 * z;
+    m[4] = a + b;
+    m[1] = a - b;
+    a = y2 * z;
+    b = w2 * x;
+    m[6] = a - b;
+    m[9] = a + b;
+    a = z2 * x;
+    b = w2 * y;
+    m[2] = a + b;
+    m[8] = a - b;
 }
 #pragma opt_propagation reset
 
