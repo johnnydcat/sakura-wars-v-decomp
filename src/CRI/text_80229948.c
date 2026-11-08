@@ -1577,7 +1577,8 @@ void fn_802299FC(void) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     void fn_8022B988(void);
     extern S8044E4F0 lbl_8044E4F0;
-    S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+    register S8044E4F0 *p = (S8044E4F0 *) (s32 *) &lbl_8044E4F0;
+
     if (--p->count == 0) {
         fn_8022B988();
         p->j = 1;
@@ -5353,7 +5354,6 @@ M2C_UNK fn_80230AA8(void *arg0, s32 arg1) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     M2C_UNK fn_80237FF8(s32);
-    M2C_UNK fn_8022EDE4(s32);
     M2C_UNK fn_80240878(s32);
     void fn_80230BE0(s32);
     extern const u8 lbl_803CB488[];
@@ -14895,27 +14895,29 @@ void fn_802475DC(void) {
     }
 }
 
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_80247660(u32 arg0) {
-typedef struct Entry { u8 pad0[8]; u32 handle[2]; u8 pad10[0xD4]; } Entry;
-M2C_UNK fn_80344220(u32);
-extern u8 lbl_80461350[];
-s32 i;
-s32 j;
-for(i=0;i<16;i++){
-for(j=0;j<2;j++){
-if(arg0==((Entry *)lbl_80461350)[i].handle[j]){
-u32 row=i*0xE4;
-u32 col=j*4;
-u32 *p=(u32 *)(lbl_80461350+row+col);
-fn_80344220(p[2]);
-p[2]=0;
-return;
+    typedef struct Entry {
+        u8 pad0[8];
+        u32 handle[2];
+        u8 pad10[0xD4];
+    } Entry;
+    M2C_UNK fn_80344220(u32);
+    extern u8 lbl_80461350[];
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < 0x10; i++) {
+        for (j = 0; j < 2; j++) {
+            if (arg0 == ((Entry *)lbl_80461350)[i].handle[j]) {
+                fn_80344220(((Entry *)lbl_80461350)[i].handle[j]);
+                ((Entry *)lbl_80461350)[i].handle[j] = 0;
+                return;
+            }
+        }
+    }
 }
-}
-}
-}
-#pragma opt_common_subs reset
+#pragma opt_lifetimes reset
 
 #pragma use_lmw_stmw on
 s32 fn_802476F4(s32 *arg0, s32 arg1, s32 arg2) {
@@ -38802,7 +38804,7 @@ void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 }
 #pragma pop
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_strength_reduction off
 void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 a, b, t, remainder;
     a = 30000;
@@ -38816,7 +38818,7 @@ void fn_8027F9D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     *arg2 = t;
     *arg3 = remainder;
 }
-#pragma opt_lifetimes reset
+#pragma opt_strength_reduction reset
 #pragma pop
 
 #pragma opt_propagation off
