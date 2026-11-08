@@ -5240,17 +5240,16 @@ void *fn_800F6FAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void fn_8039E9C0(void *, void *, s32);
     extern s32 lbl_8056FFBC;
     extern u8 lbl_803F8DE0[];
-    f32 sp8[3][4];
+    f32 sp8[12];
     void *p;
     void *eff;
     void *tbl;
     void *ent;
     void *pos;
     u32 idx;
-
     s32 val;
     s32 angle;
-    u32 temp;
+    s32 temp;
 
     if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
         return NULL;
@@ -5271,7 +5270,7 @@ void *fn_800F6FAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                         ent = M2C_FIELD(tbl, u8 **, 0x1C) + idx * 0xC;
                     }
                     if (ent != NULL) {
-                        idx = (temp >> 31) ^ 1;
+                        idx = ((u32) temp >> 31) ^ 1;
                         if (idx >= M2C_FIELD(ent, u8 *, 9)) {
                             val = 0;
                         } else {
@@ -5282,7 +5281,7 @@ void *fn_800F6FAC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                     }
                 }
                 eff = fn_801B3700(arg0, val, 0x7530, 1);
-                if ((s32) temp >= 0) {
+                if (temp >= 0) {
                     angle = temp * 0x2D;
                     if (M2C_FIELD(arg0, s32 *, 0x94) == 0x138A) {
                         angle = -angle;
@@ -6492,17 +6491,19 @@ f32 fn_80381560(s32);
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572450, lbl_80572454, lbl_80572458;
     extern const s32 lbl_803BC648[6];
-    void *objs[6];
+    s32 current;
+void *obj;
+void *objs[6];
     s32 ids[6];
     const s32 *src;
-    s32 max,current;
+    s32 max;
 f32 denom;
-void *obj;
     f32 ratio;
     f32 value;
     u32 i, k, count;
     s32 flag;
     void *tmp;
+
 
     obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
     if (obj != NULL) {
@@ -23765,11 +23766,26 @@ u32 fn_801B2D10(void *, s32);
 inline void *LookupEntry_80118D18(void *obj, s32 id) {
     u32 index;
     void *table;
-    if (M2C_FIELD(obj, void **, 0x21C) == NULL) return NULL;
     index = fn_801B2D10(obj, id);
     table = M2C_FIELD(obj, void **, 0x21C);
     if (index >= M2C_FIELD(M2C_FIELD(table, void **, 0x18), u32 *, 8)) return NULL;
     return (u8 *) M2C_FIELD(table, void **, 0x1C) + index * 12;
+}
+inline s32 GetParamStr_80118D18(void *obj, s32 id) {
+    void *entry;
+    if (M2C_FIELD(obj, void **, 0x21C) == NULL) return 0;
+    entry = LookupEntry_80118D18(obj, id);
+    if (entry == NULL) return 0;
+    if (M2C_FIELD(entry, u8 *, 9) <= 1) return 0;
+    return M2C_FIELD(entry, s32 *, 4) + 12;
+}
+inline s32 GetParam_80118D18(void *obj, s32 id) {
+    void *entry;
+    if (M2C_FIELD(obj, void **, 0x21C) == NULL) return 0;
+    entry = LookupEntry_80118D18(obj, id);
+    if (entry == NULL) return 0;
+    if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
+    return M2C_FIELD(entry, s32 *, 4);
 }
 
 #pragma opt_common_subs off
@@ -23785,35 +23801,27 @@ void fn_80118D18(void *arg0) {
     s32 fn_80188764(void);
     M2C_UNK fn_801C0370(s32);
     M2C_UNK fn_80194C3C(void *);
-    void *obj, *entry;
+    void *entry;
     s32 i;
     s32 value, value2, enabled;
 
     switch (M2C_FIELD(arg0, s32 *, 0x64)) {
     case 0:
-        obj = M2C_FIELD(arg0, void **, 0x4C);
-        if (M2C_FIELD(obj, void **, 0x21C) == NULL) value = 0;
-        else {
-            entry = LookupEntry_80118D18(obj, 0x43);
-            if (entry) {
-                if (M2C_FIELD(entry, u8 *, 9) <= 1) value = 0;
-                else value = M2C_FIELD(entry, s32 *, 4) + 12;
-            } else value = 0;
-        }
+        entry = LookupEntry_80118D18(M2C_FIELD(arg0, void **, 0x4C), 0x43);
+        if (entry) {
+            if (M2C_FIELD(entry, u8 *, 9) <= 1) value = 0;
+            else value = M2C_FIELD(entry, s32 *, 4) + 12;
+        } else value = 0;
         if (value == 0) return;
-        obj = M2C_FIELD(arg0, void **, 0x4C);
-        if (M2C_FIELD(obj, void **, 0x21C) == NULL) value2 = 0;
-        else {
-            entry = LookupEntry_80118D18(obj, 0x44);
-            if (entry) {
-                if (M2C_FIELD(entry, u8 *, 9) == 0) value2 = 0;
-                else value2 = M2C_FIELD(entry, s32 *, 4);
-            } else value2 = 0;
-        }
-        obj = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value2, 0x4E20, 1);
-        if (obj == NULL) return;
+        entry = LookupEntry_80118D18(M2C_FIELD(arg0, void **, 0x4C), 0x44);
+        if (entry) {
+            if (M2C_FIELD(entry, u8 *, 9) == 0) value2 = 0;
+            else value2 = M2C_FIELD(entry, s32 *, 4);
+        } else value2 = 0;
+        entry = fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), value2, 0x4E20, 1);
+        if (entry == NULL) return;
         fn_801B3A84((s32) M2C_FIELD(arg0, void **, 0x4C), 0x2B5C);
-        fn_801B3040(obj, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), s32 *, 0x90), -1);
+        fn_801B3040(entry, M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), void **, 0x46C), s32 *, 0x90), -1);
         M2C_FIELD(arg0, s32 *, 0x68) = 0;
         M2C_FIELD(arg0, s32 *, 0x64) = 1;
         ActorVt_v44_19(M2C_FIELD(arg0, void **, 0x4C));
@@ -31603,12 +31611,12 @@ extern "C" void fn_8012AE5C(void *arg0) {
  void *fn_801B437C(s32);
  extern M2C_UNK lbl_8056FF88,lbl_8056FFBC;
  extern const f32 lbl_80572B04,lbl_80572B30,lbl_80572B4C,lbl_80572B50,lbl_80572B54,lbl_80572B58,lbl_80572B5C,lbl_80572B60;
- s32 a; void *copy;
+ s32 b; void *copy;
  void *obj,*p;
  s32 id;
   void **table;
  u32 i,count;
- void *target; s32 b;
+ void *target; s32 a;
  bool inactive;
  
  f32 f31,f30,f29,f28,f27,f26,t;
