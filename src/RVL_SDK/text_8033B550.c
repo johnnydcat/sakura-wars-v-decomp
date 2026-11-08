@@ -1,5 +1,8 @@
 /* Functions from 0x8033B550 to 0x8035DB80, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+u8 lbl_804F7600[4608];
+u8 lbl_804F8800[4608];
+u8 lbl_804F9A00[3456];
 #pragma push
 #pragma always_inline on
 static inline s32 EffectivePriorityA0(void *thread) {
@@ -4152,7 +4155,8 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
     }
 }
 #pragma opt_common_subs reset
-#pragma opt_pointer_results off
+#pragma push
+#pragma opt_common_subs off
 void fn_80340C20(s32 arg0, s32 arg1) {
     extern u8 lbl_804E8200[];
     extern f64 lbl_805754E0;
@@ -4161,7 +4165,6 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     void fn_80340F00();
     s32 fn_802C2E40(s32, void (*)(void));
     void fn_802C7410(s32);
-    u8 *base;
     u8 *p;
     f64 v;
     u32 off;
@@ -4170,8 +4173,7 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     f64 *d1;
     f64 *d2;
 
-    base = lbl_804E8200;
-    p = base + arg0 * 0x578;
+    p = lbl_804E8200 + arg0 * 0x578;
     if (arg1 == 0) {
         M2C_FIELD(p, u32 *, 0x570) = 0;
         M2C_FIELD(p, u8 *, 0x574) = 1;
@@ -4182,8 +4184,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
             v = lbl_805754E0;
-            d1 = (f64 *) (base + 0x1610);
-            d2 = (f64 *) (base + 0x1630);
+            d1 = (f64 *) (lbl_804E8200 + 0x1610);
+            d2 = (f64 *) (lbl_804E8200 + 0x1630);
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
@@ -4225,7 +4227,7 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         cb(arg0, arg1);
     }
 }
-#pragma opt_pointer_results reset
+#pragma pop
 void fn_80340D90(s32 arg0, s32 arg1) {
     extern u8 lbl_8057067D;
     extern u8 lbl_8057067E;
@@ -9596,32 +9598,30 @@ s32 fn_8034D230(void *arg0, s32 arg1, s32 *arg2) {
     char *strcpy(char *, const char *);
     u32 strlen(const char *);
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
-    register u8 *s;
+    u8 *s;
     u8 *top;
     s32 *dst;
     u32 j;
     s32 n;
- s32 *paths;
  u32 offset;
 
-    paths=arg2;
- memset(arg0, 0, 0x2000);
+    memset(arg0, 0, 0x2000);
     if (arg1 == 0) {
         M2C_FIELD(arg0, s32 *, 8) = 0;
     } else {
         top = (u8 *)arg0 + 0x2000;
         n = arg1;
         while (--arg1 >= 0) {
-            s = (u8 *)paths[arg1];
+            s = (u8 *)arg2[arg1];
             top -= strlen((char *)s) + 1;
             strcpy((char *)top, (char *)s);
-            paths[arg1] = (s32)(top - (u8 *)arg0);
+            arg2[arg1] = (s32)(top - (u8 *)arg0);
         }
         offset=(u32)(top-(u8 *)arg0)&~3;
  dst=(s32 *)((u8 *)arg0+offset);
  dst-=n+1;
         for (j = 0; j < n + 1; j++) {
-            dst[j] = paths[j];
+            dst[j] = arg2[j];
         }
         dst[-1] = n;
         M2C_FIELD(arg0, s32 *, 8) = (s32)((u8 *)dst - 4 - (u8 *)arg0);
