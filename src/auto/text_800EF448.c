@@ -6489,21 +6489,19 @@ f32 fn_80381560(s32);
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572450, lbl_80572454, lbl_80572458;
     extern const s32 lbl_803BC648[6];
-    s32 current;
-void *obj;
-void *objs[6];
+    void *objs[6];
     s32 ids[6];
     const s32 *src;
-    s32 max;
-f32 denom;
+    
+void *obj;
     f32 ratio;
     f32 value;
     u32 i, k, count;
     s32 flag;
     void *tmp;
 
-
-    obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
+    { s32 max,current; f32 denom; void *obj;
+obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
     if (obj != NULL) {
         max=M2C_FIELD(obj,s16*,0x6C);
 if(max<=0) ratio=lbl_80572450;
@@ -6517,6 +6515,7 @@ if(ratio<lbl_80572450) ratio=lbl_80572450;
 if (ratio <= lbl_80572458) {
             return (s32) obj;
         }
+    }
     }
     src = lbl_803BC648;
     for (i = 0; i < 6; i++) {
@@ -23783,9 +23782,11 @@ inline s32 GetParam_80118D18(void *obj, s32 id) {
     void *entry;
     if (M2C_FIELD(obj, void **, 0x21C) == NULL) return 0;
     entry = LookupEntry_80118D18(obj, id);
-    if (entry == NULL) return 0;
-    if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
-    return M2C_FIELD(entry, s32 *, 4);
+    if (entry) {
+        if (M2C_FIELD(entry, u8 *, 9) == 0) return 0;
+        return M2C_FIELD(entry, s32 *, 4);
+    }
+    return 0;
 }
 
 #pragma opt_common_subs off
