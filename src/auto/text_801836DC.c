@@ -32107,7 +32107,7 @@ s32 fn_801C548C(void *arg0) {
  s32 enabled=0;
  count=(s32 *)((u8 *)lbl_8056FFBC+0xBB0);
  out=(void **)((u8 *)lbl_8056FFBC+0xBB4);
- *count=0;
+ M2C_FIELD(lbl_8056FFBC,s32 *,0xBB0)=0;
  if(lbl_80570010) enabled=M2C_FIELD(lbl_80570010,u32 *,0x58)&1;
  if(enabled) {
  n=M2C_FIELD(lbl_8056FFBC,u32 *,0x3B4);
@@ -35098,7 +35098,7 @@ char *fn_801CD270(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 #pragma opt_aliasing on
-static inline s32 fn_801CD344_GetName(s32 obj, u8 idx, s32 which) {
+static inline s32 fn_801CD344_GetName(const void *obj, u8 idx, s32 which) {
     void *table = M2C_FIELD(obj, void **, 0x18);
     if (table == 0 || idx >= M2C_FIELD(table, u8 *, 0xC)) return 0;
     return M2C_FIELD(table, s32 **, which)[idx];
