@@ -35900,10 +35900,10 @@ void fn_8005B3FC(void *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
         y = M2C_FIELD(arg3, f32 *, 4);
         z = M2C_FIELD(arg3, f32 *, 8);
         w = M2C_FIELD(arg3, f32 *, 12);
-        M2C_FIELD(arg1, f32 *, 0) = x;
-        M2C_FIELD(arg1, f32 *, 4) = y;
-        M2C_FIELD(arg1, f32 *, 8) = z;
-        M2C_FIELD(arg1, f32 *, 12) = w;
+        M2C_FIELD(arg1, volatile f32 *, 0) = x;
+        M2C_FIELD(arg1, volatile f32 *, 4) = y;
+        M2C_FIELD(arg1, volatile f32 *, 8) = z;
+        M2C_FIELD(arg1, volatile f32 *, 12) = w;
     }
 }
 #pragma push
