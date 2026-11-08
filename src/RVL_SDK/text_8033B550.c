@@ -14567,14 +14567,12 @@ s32 __PADDisableRecalibration(s32 disable) {
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
     s32 prev;
-    u8 v;
 
     enabled = OSDisableInterrupts();
-    v = *(u8 *) 0x800030E3;
-    *(u8 *) 0x800030E3 = v & ~0x40;
-    prev = (v >> 6) & 1;
+    prev = (*(u8 *) 0x800030E3 & 0x40) ? 1 : 0;
+    *(u8 *) 0x800030E3 = *(u8 *) 0x800030E3 & ~0x40;
     if (disable) {
-        *(u8 *) 0x800030E3 |= 0x40;
+        *(u8 *) 0x800030E3 = *(u8 *) 0x800030E3 | 0x40;
     }
     OSRestoreInterrupts(enabled);
     return prev;
@@ -17834,3 +17832,6 @@ return NULL;
 #pragma opt_common_subs reset
 extern char lbl_80435558[17];
 extern u8 lbl_804E8080[128];
+u8 lbl_804F7600[4608];
+u8 lbl_804F8800[4608];
+u8 lbl_804F9A00[3456];
