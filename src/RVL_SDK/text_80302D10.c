@@ -2146,6 +2146,9 @@ break;
 }
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_80305A80(u32 arg0) {
 #pragma dont_inline on
  M2C_UNK OSDisableInterrupts(void);
@@ -2162,30 +2165,31 @@ void fn_80305A80(u32 arg0) {
  extern volatile u32 lbl_805704A0;
  extern u8 lbl_804E5DE0[],lbl_804E5E00[];
  extern void *lbl_805704F4;
- M2C_UNK level;
+ u8 *info;
+ s32 level,tick,offset;
  level=OSDisableInterrupts();
- if (lbl_805704A0==0) {M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;}
- else {M2C_FIELD(__ErrorInfo+(lbl_805704A0-1)*0x14,u32*,0x28)=arg0;}
+ if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
+ else {u32 index=lbl_805704A0; u32 base=(u32)__ErrorInfo; u32 addr=base+(index-1)*0x14; M2C_FIELD(addr,u32*,0x28)=arg0;}
  OSRestoreInterrupts(level);
  if(arg0==0x10) {fn_80309DF0(0x01234568,(void (*)(s32,s32))fn_80304B20);return;}
  if(arg0==0x20) {fn_80309DF0(0x01234569,(void (*)(s32,s32))fn_80304B20);return;}
  if(arg0&1) {
+ M2C_UNK level2;
  lbl_805704B8=0;lbl_805704F4=lbl_804E5DE0;fn_8030C880(0);
- {
- M2C_UNK level2; s32 offset; s32 tick;
  level2=OSDisableInterrupts();
  if(lbl_805704A0>=5)lbl_805704A0=0;
- M2C_FIELD(__ErrorInfo+lbl_805704A0*0x14,s32*,0x1C)=0x21;
- M2C_FIELD(__ErrorInfo+lbl_805704A0*0x14,s32*,0x20)=0x10008;
- M2C_FIELD(__ErrorInfo+lbl_805704A0*0x14,s32*,0x24)=0x20;
+ info=__ErrorInfo;
+ M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x1C)=0x21;
+ M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x20)=0x10008;
+ M2C_FIELD(info+lbl_805704A0*0x14,s32*,0x24)=0x20;
  tick=OSGetTick();offset=lbl_805704A0*0x14;lbl_805704A0=lbl_805704A0+1;
- M2C_FIELD(__ErrorInfo+offset,s32*,0x2C)=tick;
+ M2C_FIELD(info+offset,s32*,0x2C)=tick;
  OSRestoreInterrupts(level2);
- }
  DVDLowUnencryptedRead(lbl_804E5E00,0x20,0x10008,fn_80305C20);return;
  }
  fn_803044A0(0x27,0,0);DVDLowRequestError(fn_80304D30);
 }
+#pragma pop
 
 #pragma global_optimizer on
 #pragma global_optimizer on
