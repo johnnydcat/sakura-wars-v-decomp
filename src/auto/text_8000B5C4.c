@@ -14336,7 +14336,6 @@ s32 fn_800241D8(void *arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_strength_reduction off
-#pragma peephole off
 /* Constructor uses the offset loop form. */
 extern "C" s32 fn_80024224(void *__restrict arg0, s32 arg1, s32 arg2, s32 arg3) {
 void fn_80024ABC(void *,s32);
