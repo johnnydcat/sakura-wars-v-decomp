@@ -7,6 +7,7 @@ typedef struct DstTriple801FABD8 { u32 fn, arg, unk, pad[4]; } DstTriple801FABD8
 #pragma cplusplus on
 struct Obj801FABD8 { void f(); };
 typedef void (Obj801FABD8::*Pmf801FABD8)();
+#define PMF_COPY801FABD8(i) (*(Pmf801FABD8 *)(lbl_80409770 + 8 + (i) * 28) = *(Pmf801FABD8 *)(lbl_80409770 + 1000 + (i) * 12))
 #pragma cplusplus reset
 extern u8 lbl_80409770[];
 
