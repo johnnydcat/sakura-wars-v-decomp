@@ -6600,7 +6600,7 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
 #pragma opt_propagation off
 s32 fn_802E822C(s32 arg0,s8 arg1) {
  void *fn_802E0E18();
- u8 fn_802EB944(s32,s8);
+   u8 fn_802EB944(s32,BteArg944);
  extern u8 lbl_804D8ED8[];
  u32 old;
  u8 *p=fn_802E0E18(arg0);
@@ -15115,11 +15115,11 @@ if(!status){p=buf;*p++=0;*p++=9;if(!fn_802FE9A8(handle,0x200,1,2,buf))status=7;}
 if(!status && M2C_FIELD(arg0,s8*,9) && ((u32)(strlen((char*)arg0+9)+1)>0x50 || !fn_802FE9A8(handle,11,8,strlen((char*)arg0+9)+1,(u8*)arg0+9)))status=7;
 if(!status && M2C_FIELD(arg0,s8*,89) && ((u32)(strlen((char*)arg0+89)+1)>0x50 || !fn_802FE9A8(handle,257,4,strlen((char*)arg0+89)+1,(u8*)arg0+89)))status=7;
 if(!status && M2C_FIELD(arg0,s8*,169) && ((u32)(strlen((char*)arg0+169)+1)>0x50 || !fn_802FE9A8(handle,10,8,strlen((char*)arg0+169)+1,(u8*)arg0+169)))status=7;
-if(!status){p=buf;*p++=M2C_FIELD(arg0,u16*,0)/256;*p++=M2C_FIELD(arg0,volatile u16*,0);if(!fn_802FE9A8(handle,513,1,2,buf))status=7;}
-if(!status){p=buf;*p++=M2C_FIELD(arg0,u16*,4)/256;*p++=M2C_FIELD(arg0,volatile u16*,4);if(!fn_802FE9A8(handle,514,1,2,buf))status=7;}
-if(!status){p=buf;*p++=M2C_FIELD(arg0,u16*,6)/256;*p++=M2C_FIELD(arg0,volatile u16*,6);if(!fn_802FE9A8(handle,515,1,2,buf))status=7;}
+if(!status){p=buf;*p++=(s32)M2C_FIELD(arg0,u16*,0)/256;*p++=M2C_FIELD(arg0,volatile u16*,0);if(!fn_802FE9A8(handle,513,1,2,buf))status=7;}
+if(!status){p=buf;*p++=(s32)M2C_FIELD(arg0,u16*,4)/256;*p++=M2C_FIELD(arg0,volatile u16*,4);if(!fn_802FE9A8(handle,514,1,2,buf))status=7;}
+if(!status){p=buf;*p++=(s32)M2C_FIELD(arg0,u16*,6)/256;*p++=M2C_FIELD(arg0,volatile u16*,6);if(!fn_802FE9A8(handle,515,1,2,buf))status=7;}
 if(!status && !fn_802FE9A8(handle,0x204,5,1,(u8*)arg0+8))status=7;
-if(!status){p=buf;*p++=M2C_FIELD(arg0,u16*,2)/256;*p++=M2C_FIELD(arg0,volatile u16*,2);if(!fn_802FE9A8(handle,517,1,2,buf))status=7;}
+if(!status){p=buf;*p++=(s32)M2C_FIELD(arg0,u16*,2)/256;*p++=M2C_FIELD(arg0,volatile u16*,2);if(!fn_802FE9A8(handle,517,1,2,buf))status=7;}
 if(status)fn_802FE894(handle);
 else if(M2C_FIELD(arg0,u8*,8)==1)M2C_FIELD(lbl_804DCBA0,s32*,0x121c)=handle;
 return status;
