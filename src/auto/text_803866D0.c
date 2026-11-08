@@ -1237,8 +1237,6 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
     f32 aa;
     f32 bb;
     f32 b;
-    f32 ra;
-    f32 rb;
 
     fn_8039EBF0((M2C_UNK) arg0, 0x50);
     M2C_FIELD(arg0, void **, 0x50) = NULL;
@@ -1254,14 +1252,12 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
             } else if (type == 2 || type == 0x12) {
                 one = lbl_805758D0;
                 a = M2C_FIELD(arg0, f32 *, 0x20);
-                b = M2C_FIELD(arg0, f32 *, 0x24);
                 aa = a * a;
+                b = M2C_FIELD(arg0, f32 *, 0x24);
                 bb = b * b;
-                ra = one / a;
-                rb = one / b;
                 M2C_FIELD(arg0, f32 *, 0x28) = aa;
-                M2C_FIELD(arg0, f32 *, 0x20) = ra;
-                M2C_FIELD(arg0, f32 *, 0x24) = rb;
+                M2C_FIELD(arg0, f32 *, 0x20) = one / a;
+                M2C_FIELD(arg0, f32 *, 0x24) = one / b;
                 M2C_FIELD(arg0, f32 *, 0x2C) = bb;
             }
             M2C_FIELD(arg0, void **, 0x50) = arg1;
@@ -2729,6 +2725,7 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_prologue off
+#pragma opt_prologue on
 extern "C" void fn_8038B770(s32 arg0, s32 arg1) {
 M2C_UNK fn_80345F70(s32,s32,s32);
 f64 fn_80223C80(f64);
@@ -2757,6 +2754,7 @@ void fn_80346380(f32 *,f32,f32,f32,f32,f32,f32);
     }
     fn_80345F70((s32)matrix,arg1,arg0);
 }
+#pragma opt_prologue off
 #pragma cplusplus reset
 #pragma pop
 #pragma cplusplus reset
@@ -3199,8 +3197,8 @@ void fn_8038C7AC(void *arg0, const void *arg1) {
  lbl_8056DC08[3]=ratio;
  lbl_8056DC08[10]=fn_803A10FC(lbl_8056DC08+4,lbl_80439BD8);
  dot=fn_803A10FC(lbl_8056DC08+4,lbl_80439BE8);
- limit=lbl_8056DC08[7]*lbl_8056FB64;
  angle=lbl_8056DC08[10];
+ limit=lbl_8056DC08[7]*lbl_8056FB64;
  zero=lbl_805758F0;
  one=lbl_805758E8;
  scale=M2C_FIELD(arg0,f32*,0x3C);
@@ -7503,10 +7501,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) {
-                u64 v = SwapU64(*p);
-                *p = v;
-            }
+            if (p) *p = SwapU64Local(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
@@ -16982,9 +16977,9 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     if (arg0 == 0 || M2C_FIELD(arg0, s32 *, 8) != 0 || M2C_FIELD(arg0, s32 *, 0x10) != 0 || arg1 == 0) {
         return 0;
     }
+    x = M2C_FIELD(arg1, s32 *, 4);
     z = M2C_FIELD(arg1, s32 *, 0xC);
     y = M2C_FIELD(arg1, s32 *, 8);
-    x = M2C_FIELD(arg1, s32 *, 4);
     sp10 = x;
     spC = y;
     sp8 = z;
@@ -17892,38 +17887,42 @@ void fn_803AABF8(void *arg0) {
     typedef struct { u8 pad[0x20]; L l[3]; u8 pad2[0x28]; } E;
     void fn_803A27D4(s32);
     M2C_UNK fn_803AA978(s32);
+    u32 ioff;
     L *l;
+    u32 koff;
+    u32 moff;
+    u32 noff;
     u32 i;
 
-    for (i = 0; i < M2C_FIELD(arg0, s16 *, 4); i++) {
+    for (i = 0, ioff = 0; i < M2C_FIELD(arg0, s16 *, 4); i++) {
         u32 j;
-        E *e;
-        e = &M2C_FIELD(arg0, E **, 0xC)[i];
+        E *e = (E *)((u8 *)M2C_FIELD(arg0, void **, 0xC) + ioff);
         l = e->l;
         for (j = 0; j < 3; j++, l++) {
             u32 k;
-            for (k = 0; k < l->n; k++) {
-                A *a = &l->a[k];
-                { u32 m;
-                for (m = 0; m < a->nb; m++) {
-                    B *b = &a->b[m];
+            for (k = 0, koff = 0; k < l->n; koff += 0x10, k++) {
+                A *a = (A *)((u8 *)l->a + koff);
+                u32 m;
+                for (m = 0, moff = 0; m < a->nb; moff += 0x10, m++) {
+                    B *b = (B *)((u8 *)a->b + moff);
                     if (b->p != 0) {
                         fn_803A27D4(b->p);
                         b->p = 0;
                     }
                 }
-                }
-                { u32 n;
-                for (n = 0; n < a->nc; n++) {
-                    C *c = &a->c[n];
-                    if (c->p != 0) {
-                        fn_803AA978(c->p);
-                        c->p = 0;
+                {
+                    u32 n;
+                    for (n = 0, noff = 0; n < a->nc; noff += 0xC, n++) {
+                        C *c = (C *)((u8 *)a->c + noff);
+                        if (c->p != 0) {
+                            fn_803AA978(c->p);
+                            c->p = 0;
+                        }
                     }
-                }
                 }
             }
         }
+        ioff += 0x60;
     }
 }
 #pragma pop
