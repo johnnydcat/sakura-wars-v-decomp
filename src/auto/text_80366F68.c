@@ -4394,21 +4394,6 @@ void fn_8036E29C(void) {
 }
 
 #pragma opt_lifetimes off
-static inline void Sound_finishCtx(s32 *ctx, s32 val) {
-    extern s32 lbl_805709F8;
-    extern s32 lbl_805709FC;
-    extern s32 lbl_80570A00;
-
-    ctx[3] = val;
-    ctx[0] = 0;
-    ctx[1] = 0;
-    ctx[4] = 0;
-    ctx[5] = 0;
-    lbl_805709F8 = 1;
-    lbl_805709FC = (s32) ctx;
-    lbl_80570A00 = 0;
-}
-
 s32 fn_8036E2B0(void) {
     void *fn_80362AA4(s32, s32, s32);
     s32 fn_80372F34(s32);
