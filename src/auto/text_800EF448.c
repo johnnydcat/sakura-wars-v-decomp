@@ -38153,7 +38153,11 @@ extern "C" s32 fn_80136CB0(void *arg0, f32 *out, f32 *in) {
  void *other;
  s32 type,slot;
  f32 w,z,y,x;
- x=in[0];y=in[1];z=in[2];w=in[3];out[1]=y;out[2]=z;out[3]=w;out[0]=x;
+ x=in[0];y=in[1];z=in[2];w=in[3];
+ M2C_FIELD(out,volatile f32*,0)=x;
+ M2C_FIELD(out,volatile f32*,4)=y;
+ M2C_FIELD(out,volatile f32*,8)=z;
+ M2C_FIELD(out,volatile f32*,12)=w;
  if(M2C_FIELD(actor,s32*,0x4d8)==1){
  row=(u8*)M2C_FIELD(M2C_FIELD(lbl_8056FFBC,void**,0x50),void**,0x20)+kind*0x17c;
  fn_803787CC(&origin,in,(u8*)row+0x70);
