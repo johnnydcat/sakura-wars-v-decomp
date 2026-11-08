@@ -8384,12 +8384,12 @@ void ClearArena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
-u32 start;
+u32 start, size;
 if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
 if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
 if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
-ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)__OSRebootParams[3]-(u32)OSGetArenaLo());
+size=(u32)__OSRebootParams[3]-(u32)OSGetArenaLo();ClearMEM2ArenaRange((u32)OSGetArenaLo(),size);
 start=(u32)__OSRebootParams[4];
 if((u32)OSGetArenaHi()>start){
 ClearMEM2ArenaRange(start,(u32)OSGetArenaHi()-start);
@@ -8397,6 +8397,7 @@ ClearMEM2ArenaRange(start,(u32)OSGetArenaHi()-start);
 }
 }
 #pragma opt_lifetimes reset
+#pragma opt_lifetimes off
 void ClearMEM2Arena(void){
 extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
@@ -8413,6 +8414,7 @@ ClearMEM2ArenaRange(start,(u32)OSGetMEM2ArenaHi()-start);
 }
 }
 }
+#pragma opt_lifetimes reset
 
 #pragma pop
 
@@ -16124,33 +16126,33 @@ s32 fn_80359B40(s32 chan, void *output, s32 outputBytes, void *input, s32 inputB
     M2C_UNK OSRestoreInterrupts(s32);
     s32 enabled;
     u32 status;
-u32 i, count;
+u32 count, i;
 SIControlRegister rReg;
     enabled = OSDisableInterrupts();
     if (Si_80435820[0] != -1) {
         OSRestoreInterrupts(enabled);
         return 0;
     }
-    status = __SIRegsTC[0x190E];
+    status = __SIRegs[14];
 status &= 0x0F000000 >> (chan * 8);
-__SIRegsTC[0x190E] = status;
+__SIRegs[14] = status;
     Si_80435820[0] = chan;
     Si_80435820[4] = (s32)callback;
     Si_80435820[2] = inputBytes;
     Si_80435820[3] = (s32)input;
 count = ((u32)outputBytes + 3) / 4;
     for(i=0;i<count;i++) {
-        __SIRegsTC[0x1920+i] = ((u32 *)output)[i];
+        __SIRegs[32+i] = ((u32 *)output)[i];
     }
     
-    rReg.word = __SIRegsTC[0x190D];
+    rReg.word = __SIRegs[13];
     rReg.bits.tcint = 1;
     rReg.bits.tcintmsk = callback != NULL;
     rReg.bits.outlength = outputBytes == 128 ? 0 : outputBytes;
     rReg.bits.inlength = inputBytes == 128 ? 0 : inputBytes;
     rReg.bits.channel = chan;
     rReg.bits.start = 1;
-    __SIRegsTC[0x190D] = rReg.word;
+    __SIRegs[13] = rReg.word;
     OSRestoreInterrupts(enabled);
     return 1;
 }
