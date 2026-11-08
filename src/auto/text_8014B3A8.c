@@ -3675,6 +3675,7 @@ void fn_80151CFC(void *arg0, s32 arg1, s32 arg2) {
     s32 saved;
     s32 cur;
     s32 next;
+    s32 currentObj;
     s32 scaled;
     s32 obj;
 
@@ -3682,7 +3683,7 @@ void fn_80151CFC(void *arg0, s32 arg1, s32 arg2) {
     obj = *(s32 *)(M2C_FIELD(arg0, u8 **, 0x58) + off);
     saved = M2C_FIELD(obj, s32 *, 0xC0);
     if (arg2 >= 0) {
-        fn_801685E8(obj, M2C_FIELD(arg0, s32 *, 0x1B4));
+        ((M2C_UNK (*)(s32,s32,s32))fn_801685E8)(obj, M2C_FIELD(arg0, s32 *, 0x1B4), arg2);
         obj = *(s32 *)(M2C_FIELD(arg0, u8 **, 0x58) + off);
         M2C_FIELD(obj, s32 *, 0xA4) &= ~1;
         obj = *(s32 *)(M2C_FIELD(arg0, u8 **, 0x58) + off);
@@ -3693,17 +3694,17 @@ void fn_80151CFC(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(obj, s32 *, 0xA4) &= ~0x40;
         return;
     }
-    obj = *(s32 *)(M2C_FIELD(arg0, u8 **, 0x58) + off);
-    cur = M2C_FIELD(obj, s32 *, 0xC0);
-    next = M2C_FIELD(obj, s32 *, 0xC4);
+    currentObj = *(s32 *)(M2C_FIELD(arg0, u8 **, 0x58) + off);
+    cur = M2C_FIELD(currentObj, s32 *, 0xC0);
+    next = M2C_FIELD(currentObj, s32 *, 0xC4);
     if (saved < 0) {
         scaled = cur * 4;
-        M2C_FIELD(obj, s32 *, 0xBC) = *(s32 *)(M2C_FIELD(arg0, u8 **, 0x60) + scaled);
+        M2C_FIELD(currentObj, s32 *, 0xBC) = *(s32 *)(M2C_FIELD(arg0, u8 **, 0x60) + scaled);
         if (cur != -1) {
-            M2C_FIELD(obj, s32 *, 0xC0) = cur;
+            M2C_FIELD(currentObj, s32 *, 0xC0) = cur;
         }
         if (next != -1) {
-            M2C_FIELD(obj, s32 *, 0xC4) = next;
+            M2C_FIELD(currentObj, s32 *, 0xC4) = next;
         }
         fn_80165234(*(s32 *)(M2C_FIELD(arg0, u8 **, 0x60) + scaled), *(s32 *)(M2C_FIELD(arg0, u8 **, 0x58) + off));
         return;
