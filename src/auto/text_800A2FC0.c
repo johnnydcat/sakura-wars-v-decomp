@@ -14787,9 +14787,8 @@ M2C_FIELD(p,s32*,0x5AC)=M2C_FIELD(p,s32*,0x5A4);
 if(a || b){
 base=(VoiceEntry18*)((u8*)M2C_FIELD(arg0,void**,0x8C)+offset);
 for(n=0;n<30;n++){
-VoiceEntry18 *e=&base[n<<1];
-e[0].field14=(a<<24)|(e[0].field14&0xFFFFFF);
-e[1].field14=(b<<24)|(e[1].field14&0xFFFFFF);
+base[n<<1].field14=(a<<24)|(base[n<<1].field14&0xFFFFFF);
+base[(n<<1)+1].field14=(b<<24)|(base[(n<<1)+1].field14&0xFFFFFF);
 }
 fn_8036E6F8((s32)M2C_FIELD(arg0,void**,0x8C)+offset,0x3C,0x3C);
 }
