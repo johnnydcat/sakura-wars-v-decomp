@@ -24192,7 +24192,7 @@ s32 fn_801B4B80(s32 arg0, s32 arg1) {
 #pragma global_optimizer off
 s32 fn_801B4C0C(s32 object, void *arg1) {
     Word801CE temp_ret, temp_ret_2, temp_ret_3, temp_ret_4, temp_ret_5, temp_ret_6, temp_ret_7, temp_ret_8, temp_ret_9, temp_ret_10, temp_ret_11, temp_ret_12, temp_ret_13, temp_ret_14, temp_ret_15, temp_ret_16, temp_ret_17, temp_ret_18, temp_ret_19, temp_ret_20, temp_ret_21, temp_ret_22, temp_ret_23, temp_ret_24, temp_ret_25, temp_ret_26, temp_ret_27, temp_ret_28, temp_ret_29, temp_ret_30, temp_ret_31, temp_ret_32, temp_ret_33, temp_ret_34, temp_ret_35, temp_ret_36, temp_ret_37, temp_ret_38;
-    s32 j, shift, i;
+    s32 i, j, shift;
     u8 *arg0 = (u8 *)object;
     u8 *p;
     s32 fn_801CD99C(void *);
