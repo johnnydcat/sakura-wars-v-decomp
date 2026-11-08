@@ -12657,6 +12657,8 @@ typedef struct BBD30StateView {
  u8 pad24[0x48]; s32 totalHeight; s32 totalWidth;
  u8 pad74[0x10]; s32 row; s32 column;
 } BBD30StateView;
+#pragma push
+#pragma opt_common_subs off
 void fn_800BBD30(s32 arg0) {
     typedef struct ElemBBD30 {
         u8 *unk0;
@@ -12705,6 +12707,7 @@ void fn_800BBD30(s32 arg0) {
         elem->unk14 = 0;
     }
 }
+#pragma pop
 
 M2C_UNK fn_800BBE38(void *arg0) {
     M2C_UNK fn_800B694C();
@@ -21044,6 +21047,10 @@ break;
 #pragma always_inline on
 static inline int TaskIsReadyCDE70(void *p) { return !(M2C_FIELD(p,u32*,4)&0x80000000); }
 #pragma pop
+static inline void SetFlag10CDE70(void *p) {
+    M2C_FIELD(p, u32 *, 4) |= 0x10000000;
+}
+
 void fn_800CDE70(void *arg0) {
 void fn_800CED80(void*);
 void fn_800CEE94(void*);
