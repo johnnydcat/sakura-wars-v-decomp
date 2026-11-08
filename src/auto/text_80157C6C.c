@@ -526,12 +526,9 @@ void fn_80158064(void *arg0) {
     r = (void *) fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198));
     total = M2C_FIELD(r, s16 *, 0x7E);
     cur = M2C_FIELD(r, s16 *, 0x7A);
-    q = total;
     rem = cur % total;
-    if (rem != 0) {
-        q = (s16) (cur + (total - rem)) / total;
-    }
-    q = (s16) q;
+    q = rem != 0 ? rem : total;
+    q = (s16)((s16)(cur + (total - q)) / total);
     scale = fn_80381560(q) / lbl_80573058;
     M2C_FIELD(lbl_80402718, s32 *, 0x34) = q;
     M2C_FIELD(lbl_80402718, s32 *, 0x38) = q;
@@ -2070,6 +2067,8 @@ void fn_8015BDD8(void *arg0) {
     }
 }
 
+#pragma push
+#pragma opt_propagation off
 void fn_8015BE24(void *arg0) {
     s32 fn_80188764();
     extern void *lbl_8056FF40;
@@ -2088,6 +2087,7 @@ void fn_8015BE24(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x21C) = -5;
     }
 }
+#pragma pop
 
 void fn_8015BEA8(void *arg0) {
     M2C_UNK fn_80165394(void *, s32, s32, s32, f32, f32);
@@ -2332,7 +2332,7 @@ void fn_8015C4A0(void *arg0) {
 }
 #pragma global_optimizer reset
 
-void fn_8015C4D0(void *arg0) { void fn_8015B170(void *, s32); s32 fn_8019F284(s32,s32); extern s32 lbl_8056FFBC; s32 i; fn_8015B170(arg0,fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x19C))); for(i=5;i>0;--i) lbl_80402718[5-i].flag=0; }
+void fn_8015C4D0(void *arg0) { void fn_8015B170(void *, s32); s32 fn_8019F284(s32,s32); extern s32 lbl_8056FFBC; s32 i; fn_8015B170(arg0,fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x19C))); for (i = 0; i < 5; i++) { (&lbl_80402718[0] + i)->flag = 0; } }
 
 void fn_8015C538(void *arg0) {
     void fn_801583F8(void *);
@@ -3021,9 +3021,11 @@ void fn_8015DCB0(void *arg0) {
     if (v == 7) {
         return;
     }
-    if ((u32) v <= 1) {
+    switch (v) {
+    case 0:
+    case 1:
         return;
-    } else {
+    default:
         fn_8014B7F0();
     }
 }
