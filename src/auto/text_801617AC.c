@@ -10,11 +10,6 @@ static inline u32 SwapTag(u32 tag) {
     return __lwbrx(&value, 0);
 }
 
-static inline void PutTag(u8 *base, u32 off, u32 pos, u32 tag) {
-    u8 *group = base + off;
-    u32 value = tag;
-    M2C_FIELD(group, u32 *, pos) = __lwbrx(&value, 0);
-}
 
 
 
