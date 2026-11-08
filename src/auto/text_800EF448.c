@@ -19199,6 +19199,9 @@ void fn_8010FE50(void *arg0) {
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
+static inline s32 Field88_801100C0(void *p) {
+    return p != NULL ? M2C_FIELD(p, s32 *, 0x88) : 0;
+}
 #pragma push
 #pragma opt_propagation off
 void *fn_801100C0(s32 arg0) {
@@ -19212,14 +19215,20 @@ void *fn_801100C0(s32 arg0) {
     UnkVec4_1045 vec;
     s32 rot[3];
     UnkVec4_1045 tmp;
+    s32 manager;
     void *p;
     fn_803A11D0(&tmp.x, (f32 *)((u8 *)M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C)+0xBC), (s32)(lbl_803BCCB0 + M2C_FIELD(arg0,s32 *,0x6C)*5+1));
-    p=(void *)lbl_8056FF88;
+    manager = (s32)lbl_8056FF88;
     vec = tmp;
     rot[2] = 0;
     rot[1] = 0;
     rot[0] = 0;
-    p = fn_801C39F0(p != 0 ? M2C_FIELD(p,s32 *,0x88) : 0,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),0,1,&vec,rot,-1);
+    if (manager != 0) {
+        manager = M2C_FIELD((void *)manager, s32 *, 0x88);
+    } else {
+        manager = 0;
+    }
+    p = fn_801C39F0(manager,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),0,1,&vec,rot,-1);
     if (p == NULL) return NULL;
     M2C_FIELD(p,f32 *,0xBC) = vec.x;
     M2C_FIELD(p,f32 *,0xC0) = vec.y;
@@ -47157,14 +47166,14 @@ extern "C" void fn_801490C0(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
+extern "C" s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
     s32 fn_8019F2E8(s32,s32,s32);
     s32 fn_8019F364(s32,s32);
     extern s32 lbl_803BFB08[6][4];
     extern s32 lbl_8056FFBC;
     extern void *lbl_8056FF68;
-    u32 value;
     s32 count;
+    u32 value;
     s32 *entry;
     u32 i;
     u32 j;
@@ -47180,7 +47189,7 @@ s32 fn_8014924C(void *arg0,s32 arg1,s32 arg2) {
             value=entry[1];
             j=0;
             while (j<(u32)count) {
-                if (value==M2C_FIELD(fn_8019F2E8(lbl_8056FFBC+0x64,entry[0],j),u32*,0x454)) return 1;
+                if (M2C_FIELD(fn_8019F2E8(lbl_8056FFBC+0x64,entry[0],j),u32*,0x454)==value) return 1;
                 ++j;
             }
         }
