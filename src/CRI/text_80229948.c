@@ -31081,33 +31081,35 @@ typedef struct Unk8026FE60Rec {
 #pragma global_optimizer off
 #pragma opt_propagation off
 void fn_8026FE60(void *arg0) {
-    u8 *base;
-    u8 *state;
-    void ***obj;
+    Unk8026FE60Rec *rec;
+    Unk8026FE60Slot *slot;
+    void *obj;
 
-    base = (u8 *)arg0;
-    state = base + 0x13C8;
-    if (M2C_FIELD(base, s32 *, 0x13B8) == 5) {
-        obj = M2C_FIELD(state, void ****, 4);
+    rec = (Unk8026FE60Rec *)((u8 *)arg0 + 0x13B8);
+    slot = &rec->slot;
+    if (rec->unk0 == 5) {
+        obj = slot->unk4;
         if (obj != 0) {
-            ((void (*)(void *))(*obj)[3])(obj);
-            M2C_FIELD(state, void ****, 4) = 0;
+            M2C_FIELD(*(void **)obj, void (**)(void *), 0xC)(obj);
+            slot->unk4 = 0;
         }
     }
-    state = base + 0x143C;
-    if (M2C_FIELD(base, s32 *, 0x142C) == 5) {
-        obj = M2C_FIELD(state, void ****, 4);
+    rec = (Unk8026FE60Rec *)((u8 *)arg0 + 0x142C);
+    slot = &rec->slot;
+    if (rec->unk0 == 5) {
+        obj = slot->unk4;
         if (obj != 0) {
-            ((void (*)(void *))(*obj)[3])(obj);
-            M2C_FIELD(state, void ****, 4) = 0;
+            M2C_FIELD(*(void **)obj, void (**)(void *), 0xC)(obj);
+            slot->unk4 = 0;
         }
     }
-    state = base + 0x14B0;
-    if (M2C_FIELD(base, s32 *, 0x14A0) == 5) {
-        obj = M2C_FIELD(state, void ****, 4);
+    rec = (Unk8026FE60Rec *)((u8 *)arg0 + 0x14A0);
+    slot = &rec->slot;
+    if (rec->unk0 == 5) {
+        obj = slot->unk4;
         if (obj != 0) {
-            ((void (*)(void *))(*obj)[3])(obj);
-            M2C_FIELD(state, void ****, 4) = 0;
+            M2C_FIELD(*(void **)obj, void (**)(void *), 0xC)(obj);
+            slot->unk4 = 0;
         }
     }
 }
