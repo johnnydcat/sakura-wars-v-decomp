@@ -1228,23 +1228,32 @@ void fn_8029B550(void) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma cplusplus on
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
 s32 fn_802A7B20(void);
 M2C_UNK fn_803519D0(s32);
 M2C_UNK fn_80351AB0(s32);
-s32 end=start+size;
+NotifyNode *cur;
+s32 begin=start;
+s32 end=begin+size;
 NotifyNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
 node=(NotifyNode*)GetRangeList()->next;
 while(node!=(NotifyNode*)&GetRangeList()->next) {
-NotifyNode *cur=node;
+cur=node;
 node=node->next;
-cur->notify(start,end);
+cur->notify(begin,end);
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
@@ -1940,17 +1949,17 @@ s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 elemSize;
     u32 count;
     u32 i;
-    void **p;
+    void *p;
 
     level = OSDisableInterrupts();
     start = (arg1 + 3) & ~3;
     elemSize = (arg3 + 3) & ~3;
     count = (u32)(arg2 - (start - arg1)) / elemSize;
-    p = (void **)start;
+    p = (void *)start;
     for (i = 0; i < count; i++) {
-        *p = *list;
+        *(void **)p = *list;
         *list = p;
-        p = (void **)((u32)p + elemSize);
+        p = (u8 *)p + elemSize;
     }
     OSRestoreInterrupts(level);
     return count;
@@ -2059,8 +2068,6 @@ block_4:
 }
 
 #pragma push
-#pragma optimization_level 4
-#pragma scheduling 750
 f32 fn_8029D000(void *arg0) {
  extern const f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
@@ -2073,7 +2080,7 @@ f32 fn_8029D000(void *arg0) {
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
- else if(phase<0x60) { const u8 *entry=(const u8 *)((s32)phase+(s32)lbl_803D5610); value=-entry[-0x40]; }
+ else if(phase<0x60) { const u8 *entry=lbl_803D5610+phase; value=-entry[-0x40]; }
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
  result*=M2C_FIELD(arg0,f32 *,0);
@@ -2346,13 +2353,12 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
     u16 *fn_802A01D0(void *, s32);
     s32 fn_802A2100(void *, s32);
     u16 fn_802AFB40(void);
-    s16 lo;
-    u16 hi;
     s32 val;
-    s32 span;
     u8 c;
     s32 idx;
     s16 *p;
+    u16 hi;
+    s16 lo;
 
     switch (arg4) {
     case 1:
@@ -2385,8 +2391,7 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         lo = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
         hi = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
         val = fn_802AFB40();
-        span = (s16)hi - lo + 1;
-        val = (val * span) >> 16;
+        val = (val * ((s16)hi - lo + 1)) >> 16;
         return val + lo;
     }
     return arg0;
@@ -3022,6 +3027,8 @@ void fn_8029F370(void) {
     }
 }
 
+#pragma push
+#pragma opt_common_subs off
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
@@ -3030,7 +3037,6 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     f32 value2;
     f32 value1;
     s32 i;
-    s32 j;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
@@ -3062,11 +3068,12 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    for (j = 0; j < 16; j++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + j * 4) = j * 0;
+    for (i = 0; i < 16; i++) {
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = 0;
     }
     return (M2C_UNK) arg0;
 }
+#pragma pop
 
 #pragma scheduling reset
 #pragma cplusplus on
@@ -3118,8 +3125,6 @@ if(arg1>0) fn_8000D810((void*)arg0);
 return (s32)arg0;
 #pragma cplusplus reset
 }
-#pragma push
-#pragma dont_inline off
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs reset
@@ -3131,6 +3136,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     f32 value2;
     f32 value1;
     s32 i;
+    void **slot;
 
     fn_80298900();
     value1 = lbl_805750E8;
@@ -3152,9 +3158,12 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    ClearSequenceSlots((void **)((u8 *)arg0+0x100));
+    slot=(void **)((u8 *)arg0+0x100);
+    for (i = 0; i < 16; i++) {
+        *slot++ = 0;
+    }
 }
-#pragma pop
+#pragma opt_common_subs reset
 #pragma scheduling reset
 #pragma opt_common_subs reset
 #pragma global_optimizer reset
@@ -3473,11 +3482,9 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  void *slot, *channel;
  s32 busy, i;
  void *p;
- void *empty;
  fn_803519D0(fn_802A7B20()+0x354);
  busy=0;
  i=0;
- empty=(void*)busy;
  offset=0;
  do {
  slot=(void *)((u32)arg0+offset);
@@ -3491,7 +3498,7 @@ extern "C" s32 fn_802A00A0(void *arg0, s32 arg1) {
  else {
  fn_802A1450(p);
  M2C_FIELD(arg0,ChannelOwner**,0xF4)->release(M2C_FIELD(slot,void**,0x100));
- M2C_FIELD(slot,void**,0x100)=empty;
+ M2C_FIELD(slot,s32*,0x100)=busy&0;
  fn_80351AB0(fn_802A7B20()+0x354);
  }
  }
