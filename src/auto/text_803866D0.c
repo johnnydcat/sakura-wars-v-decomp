@@ -1252,8 +1252,8 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
             } else if (type == 2 || type == 0x12) {
                 one = lbl_805758D0;
                 a = M2C_FIELD(arg0, f32 *, 0x20);
-                aa = a * a;
                 b = M2C_FIELD(arg0, f32 *, 0x24);
+                aa = a * a;
                 bb = b * b;
                 M2C_FIELD(arg0, f32 *, 0x28) = aa;
                 M2C_FIELD(arg0, f32 *, 0x20) = one / a;
@@ -13794,8 +13794,8 @@ s32 fn_803A1C64(s32 *arg0, u8 *arg1) {
 }
 #pragma pop
 void fn_803A1CF4(s32 *arg0) {
-    M2C_UNK fn_803AAF30(s32);
-    fn_803AAF30(*arg0);
+    void fn_803AAF30(void *);
+    fn_803AAF30((void *)*arg0);
 }
 
 #pragma push
