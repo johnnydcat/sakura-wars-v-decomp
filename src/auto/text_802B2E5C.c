@@ -103,6 +103,7 @@ extern "C" Reader4C60 fn_80293280(void *);
 #pragma cplusplus reset
 
 extern const f32 lbl_80575240, lbl_80575244;
+static inline f32 Zero80575244(void) { return lbl_80575244; }
 
 
 typedef struct {
@@ -139,6 +140,9 @@ typedef struct {
 #pragma global_optimizer off
 #pragma dont_inline off
 #pragma cplusplus off
+void pad_03_802B2E5C_text(void) {
+}
+
 M2C_UNK fn_802B2E60(TextState2B *s) {
  extern TextureState3470 lbl_804A65C0;
  extern const f32 lbl_80575220,lbl_80575224;
@@ -340,21 +344,22 @@ void fn_802B37B0(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x54) = farg0 - (f * m);
 }
 
+#pragma scheduling on
 f32 fn_802B3840(void *arg0) {
-    void *obj;
     s32 var_r3;
-    u32 (*fn)(void *);
-    f32 temp;
-
-    if ((obj = M2C_FIELD(arg0, void **, 0x48)) != NULL) {
-        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 0), u32 (**)(void *), 0x34);
-        var_r3 = fn(obj);
-    } else {
-        var_r3 = 0;
-    }
-    temp = (f32) var_r3 * M2C_FIELD(arg0, f32 *, 0x28);
+    void *temp_r0;
+    f32 f, m, temp;
+    if ((temp_r0 = M2C_FIELD(arg0, void **, 0x48)) != NULL) {
+#pragma cplusplus on
+        var_r3 = ((Font802B6110 *) temp_r0)->v11();
+#pragma cplusplus reset
+    } else { var_r3 = 0; }
+    f = (f32) var_r3;
+    m = M2C_FIELD(arg0, f32 *, 0x28);
+    temp = f * m;
     return M2C_FIELD(arg0, f32 *, 0x54) + temp;
 }
+#pragma scheduling reset
 
 f32 fn_802B38C0(Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
@@ -678,7 +683,7 @@ fn_802B31E0(&obj, 0);
 
 #pragma push
 #pragma use_lmw_stmw off
-void fn_802B3EC0(Obj802B42E0 *arg0, void *arg1, char *fmt, void *ap) {
+void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     extern void *lbl_80570218;
     extern s32 lbl_8056F5D8;
     void fn_802B5230();
@@ -710,8 +715,10 @@ void fn_802B3EC0(Obj802B42E0 *arg0, void *arg1, char *fmt, void *ap) {
     s32 v3;
     s32 v2;
     s32 v1;
+    s32 v0;
     s32 n;
     char *buf;
+    Obj802B42E0 *src;
 
     if (lbl_80570218 != NULL) {
         buf = (char *) lbl_80570218;
@@ -722,34 +729,34 @@ void fn_802B3EC0(Obj802B42E0 *arg0, void *arg1, char *fmt, void *ap) {
     if (n > lbl_8056F5D8 - 1) {
         n = lbl_8056F5D8 - 1;
     }
-    {
-    s32 v0 = M2C_FIELD(arg0, s32 *, 0);
-    v1 = arg0->head.v[1];
-    v2 = arg0->head.v[2];
-    v3 = arg0->head.v[3];
-    v4 = arg0->head.v[4];
-    v5 = arg0->head.v[5];
-    v6 = arg0->head.v[6];
-    v7 = arg0->head.v[7];
-    v8 = arg0->head.v[8];
-    v9 = arg0->head.v[9];
-    v10 = arg0->head.v[10];
-    v11 = arg0->head.v[11];
-    v12 = arg0->head.v[12];
-    v13 = arg0->head.v[13];
-    v14 = arg0->head.v[14];
-    v15 = arg0->head.v[15];
-    v40 = arg0->tail.unk40;
-    v42 = arg0->tail.unk42;
-    v43 = arg0->tail.unk43;
-    v44 = arg0->tail.unk44;
-    v48 = arg0->tail.unk48;
-    v4C = arg0->tail.unk4C;
-    v50 = arg0->tail.unk50;
-    v54 = arg0->tail.unk54;
-    v58 = arg0->tail.unk58;
-    v5C = arg0->tail.unk5C;
-    v60 = arg0->tail.unk60;
+    src = arg0;
+    v0 = src->head.v[0];
+    v1 = src->head.v[1];
+    v2 = src->head.v[2];
+    v3 = src->head.v[3];
+    v4 = src->head.v[4];
+    v5 = src->head.v[5];
+    v6 = src->head.v[6];
+    v7 = src->head.v[7];
+    v8 = src->head.v[8];
+    v9 = src->head.v[9];
+    v10 = src->head.v[10];
+    v11 = src->head.v[11];
+    v12 = src->head.v[12];
+    v13 = src->head.v[13];
+    v14 = src->head.v[14];
+    v15 = src->head.v[15];
+    v40 = src->tail.unk40;
+    v42 = src->tail.unk42;
+    v43 = src->tail.unk43;
+    v44 = src->tail.unk44;
+    v48 = src->tail.unk48;
+    v4C = src->tail.unk4C;
+    v50 = src->tail.unk50;
+    v54 = src->tail.unk54;
+    v58 = src->tail.unk58;
+    v5C = src->tail.unk5C;
+    v60 = src->tail.unk60;
     obj.head.v[0] = v0;
     obj.head.v[1] = v1;
     obj.head.v[2] = v2;
@@ -777,9 +784,8 @@ void fn_802B3EC0(Obj802B42E0 *arg0, void *arg1, char *fmt, void *ap) {
     obj.tail.unk58 = v58;
     obj.tail.unk5C = v5C;
     obj.tail.unk60 = v60;
-    ((M2C_UNK (*)(void *, void *, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
+    ((M2C_UNK (*)(void *, s32, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
     fn_802B31E0(&obj, 0);
-    }
 }
 #pragma pop
 
@@ -879,6 +885,7 @@ f32 fn_802B4040(void *arg0, s32 arg1, s32 arg2) {
  fn_802B31E0(&obj, 0);
  return rect[2] - rect[0];
 }
+#pragma global_optimizer off
 f32 fn_802B4190(Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B5230();
 extern const f32 lbl_80575244;
@@ -911,7 +918,7 @@ s32 v3;
 s32 v2;
 s32 v1;
 s32 v0;
-f32 zero;
+register f32 zero;
 zero = lbl_80575244;
 v0 = arg0->head.v[0];
 v1 = arg0->head.v[1];
@@ -975,92 +982,93 @@ obj.tail.unk60 = v60;
 fn_802B31E0(&obj, 0);
 return rect[3] - rect[1];
 }
-void fn_802B42E0(Obj802B42E0 *arg0) {
- void fn_802B5230();
- Obj802B42E0 sp8;
- void * v60t;
- s32 v5Ct;
- s32 v58t;
- f32 v54t;
- f32 v50t;
- f32 v4Ct;
- void * v48t;
- f32 v44t;
- u8 v43t;
- u8 v42t;
- u16 v40t;
- s32 v15;
- s32 v14;
- s32 v13;
- s32 v12;
- s32 v11;
- s32 v10;
- s32 v9;
- s32 v8;
- s32 v7;
- s32 v6;
- s32 v5;
- s32 v4;
- s32 v3;
- s32 v2;
- s32 v1;
- s32 v0;
- v0 = M2C_FIELD(arg0, volatile s32 *, 0);
- v1 = arg0->head.v[1];
- v2 = arg0->head.v[2];
- v3 = arg0->head.v[3];
- v4 = arg0->head.v[4];
- v5 = arg0->head.v[5];
- v6 = arg0->head.v[6];
- v7 = arg0->head.v[7];
- v8 = arg0->head.v[8];
- v9 = arg0->head.v[9];
- v10 = arg0->head.v[10];
- v11 = arg0->head.v[11];
- v12 = arg0->head.v[12];
- v13 = arg0->head.v[13];
- v14 = arg0->head.v[14];
- v15 = arg0->head.v[15];
- v40t = arg0->tail.unk40;
- v42t = arg0->tail.unk42;
- v43t = arg0->tail.unk43;
- v44t = arg0->tail.unk44;
- v48t = arg0->tail.unk48;
- v4Ct = arg0->tail.unk4C;
- v50t = arg0->tail.unk50;
- v54t = arg0->tail.unk54;
- v58t = arg0->tail.unk58;
- v5Ct = arg0->tail.unk5C;
- v60t = arg0->tail.unk60;
- sp8.head.v[0] = v0;
- sp8.head.v[1] = v1;
- sp8.head.v[2] = v2;
- sp8.head.v[3] = v3;
- sp8.head.v[4] = v4;
- sp8.head.v[5] = v5;
- sp8.head.v[6] = v6;
- sp8.head.v[7] = v7;
- sp8.head.v[8] = v8;
- sp8.head.v[9] = v9;
- sp8.head.v[10] = v10;
- sp8.head.v[11] = v11;
- sp8.head.v[12] = v12;
- sp8.head.v[13] = v13;
- sp8.head.v[14] = v14;
- sp8.head.v[15] = v15;
- sp8.tail.unk40 = v40t;
- sp8.tail.unk42 = v42t;
- sp8.tail.unk43 = v43t;
- sp8.tail.unk44 = v44t;
- sp8.tail.unk48 = v48t;
- sp8.tail.unk4C = v4Ct;
- sp8.tail.unk50 = v50t;
- sp8.tail.unk54 = v54t;
- sp8.tail.unk58 = v58t;
- sp8.tail.unk5C = v5Ct;
- sp8.tail.unk60 = v60t;
- fn_802B5230(&sp8);
- fn_802B31E0(&sp8, 0);
+#pragma global_optimizer reset
+void fn_802B42E0(Obj802B42E0 *arg0,f32 *out,s32 text,s32 count) {
+void fn_802B5230(void*,f32*,s32,s32);
+Obj802B42E0 obj;
+void * v60;
+s32 v5C;
+s32 v58;
+f32 v54;
+f32 v50;
+f32 v4C;
+void * v48;
+f32 v44;
+u8 v43;
+u8 v42;
+u16 v40;
+s32 h15;
+s32 h14;
+s32 h13;
+s32 h12;
+s32 h11;
+s32 h10;
+s32 h9;
+s32 h8;
+s32 h7;
+s32 h6;
+s32 h5;
+s32 h4;
+s32 h3;
+s32 h2;
+s32 h1;
+s32 h0;
+v60=arg0->tail.unk60;
+h0=arg0->head.v[0];
+h1=arg0->head.v[1];
+h2=arg0->head.v[2];
+h3=arg0->head.v[3];
+h4=arg0->head.v[4];
+h5=arg0->head.v[5];
+h6=arg0->head.v[6];
+h7=arg0->head.v[7];
+h8=arg0->head.v[8];
+h9=arg0->head.v[9];
+h10=arg0->head.v[10];
+h11=arg0->head.v[11];
+h12=arg0->head.v[12];
+h13=arg0->head.v[13];
+h14=arg0->head.v[14];
+h15=arg0->head.v[15];
+v40=arg0->tail.unk40;
+v42=arg0->tail.unk42;
+v43=arg0->tail.unk43;
+v44=arg0->tail.unk44;
+v48=arg0->tail.unk48;
+v4C=arg0->tail.unk4C;
+v50=arg0->tail.unk50;
+v54=arg0->tail.unk54;
+v58=arg0->tail.unk58;
+v5C=arg0->tail.unk5C;
+obj.head.v[0]=h0;
+obj.head.v[1]=h1;
+obj.head.v[2]=h2;
+obj.head.v[3]=h3;
+obj.head.v[4]=h4;
+obj.head.v[5]=h5;
+obj.head.v[6]=h6;
+obj.head.v[7]=h7;
+obj.head.v[8]=h8;
+obj.head.v[9]=h9;
+obj.head.v[10]=h10;
+obj.head.v[11]=h11;
+obj.head.v[12]=h12;
+obj.head.v[13]=h13;
+obj.head.v[14]=h14;
+obj.head.v[15]=h15;
+obj.tail.unk40=v40;
+obj.tail.unk42=v42;
+obj.tail.unk43=v43;
+obj.tail.unk44=v44;
+obj.tail.unk48=v48;
+obj.tail.unk4C=v4C;
+obj.tail.unk50=v50;
+obj.tail.unk54=v54;
+obj.tail.unk58=v58;
+obj.tail.unk5C=v5C;
+obj.tail.unk60=v60;
+fn_802B5230(&obj,out,text,count);
+fn_802B31E0(&obj,0);
 }
 
 f32 fn_802B4400(Obj802B42E0 *arg0, char *fmt, ...) {
@@ -1813,7 +1821,8 @@ f32 fn_802B61A0(void *arg0) {
     f32 f;
     f32 m;
 
-    if ((temp_r0 = M2C_FIELD(arg0, void **, 0x48)) != NULL) {
+    temp_r0 = M2C_FIELD(arg0, void **, 0x48);
+    if (temp_r0 != NULL) {
 #pragma cplusplus on
         var_r3 = ((Font802B6110 *) temp_r0)->v11();
 #pragma cplusplus reset
