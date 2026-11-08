@@ -928,6 +928,9 @@ static inline void HookCallback_Invoke(HookCallback *cb) {
 static inline s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
+#pragma cplusplus on
+struct HookCallbackCppAAA { void (*fn)(s32); s32 arg; void invoke() { fn(arg); } };
+#pragma cplusplus reset
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
     /* 0x04 */ volatile s32 depth;
@@ -13997,7 +14000,7 @@ M2C_UNK fn_80244D70(void) {
     HookState *state = &lbl_80460E38;
     HookCallback *cb = &state->callbacks[1];
 
-    if (state->callbacks[1].fn != NULL) {
+    if (cb->fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14005,7 +14008,7 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
-        state->callbacks[1].fn(cb->arg);
+        cb->fn(cb->arg);
     }
 }
 #pragma opt_propagation reset
@@ -22643,9 +22646,9 @@ s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
 
     p = (u32 *)(arg0 & ~3);
     pos = (arg0 - (s32)p) * 8;
+    w = p[1];
     next = p[0];
     next <<= pos;
-    w = p[1];
     if (pos != 0) {
         buf = w << pos;
         next |= w >> (32 - pos);
