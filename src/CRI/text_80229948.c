@@ -930,6 +930,9 @@ static inline s32 HookCallback_GetArg(HookCallback *cb) {
 }
 #pragma cplusplus on
 struct HookCallbackCppAAA { void (*fn)(s32); s32 arg; void invoke() { fn(arg); } };
+extern "C" static inline void HookCallback_InvokeCppAAA(HookCallback *cb) {
+    ((HookCallbackCppAAA *)cb)->invoke();
+}
 #pragma cplusplus reset
 typedef struct HookState {
     /* 0x00 */ volatile s32 unk0;
