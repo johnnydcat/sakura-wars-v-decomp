@@ -19192,19 +19192,19 @@ f32 d,c,b,a;
 void *p;
 f32 f0,f1,f2,f3,f4,f5,f6,f7,f8;
 p=M2C_FIELD(arg0,void **,0x2C);
-v0=M2C_FIELD(p,f32 *,0); *(u32*)&u0=__lwbrx(&v0,0); f0=u0;
+v0=M2C_FIELD(p,f32 *,0); *(u32*)&u0=SwapU32p_8004747C(&v0); f0=u0;
 M2C_FIELD(arg0,f32 *,0x40)=lbl_8057113C / f0;
-v1=M2C_FIELD(p,f32 *,0x20); *(u32*)&u1=__lwbrx(&v1,0); f1=u1;
-v2=M2C_FIELD(p,f32 *,0x1C); *(u32*)&u2=__lwbrx(&v2,0); f2=u2;
+v1=M2C_FIELD(p,f32 *,0x20); *(u32*)&u1=SwapU32p_8004747C(&v1); f1=u1;
+v2=M2C_FIELD(p,f32 *,0x1C); *(u32*)&u2=SwapU32p_8004747C(&v2); f2=u2;
 a=lbl_80571140 * (f2-f1);
-v3=M2C_FIELD(p,f32 *,0x18); *(u32*)&u3=__lwbrx(&v3,0); f3=u3;
-v4=M2C_FIELD(p,f32 *,0x14); *(u32*)&u4=__lwbrx(&v4,0); f4=u4;
+v3=M2C_FIELD(p,f32 *,0x18); *(u32*)&u3=SwapU32p_8004747C(&v3); f3=u3;
+v4=M2C_FIELD(p,f32 *,0x14); *(u32*)&u4=SwapU32p_8004747C(&v4); f4=u4;
 b=lbl_80571140 * (f4-f3);
-v5=M2C_FIELD(p,f32 *,0x10); *(u32*)&u5=__lwbrx(&v5,0); f5=u5;
-v6=M2C_FIELD(p,f32 *,0xC); *(u32*)&u6=__lwbrx(&v6,0); f6=u6;
+v5=M2C_FIELD(p,f32 *,0x10); *(u32*)&u5=SwapU32p_8004747C(&v5); f5=u5;
+v6=M2C_FIELD(p,f32 *,0xC); *(u32*)&u6=SwapU32p_8004747C(&v6); f6=u6;
 c=lbl_80571140 * (f6-f5);
-v7=M2C_FIELD(p,f32 *,8); *(u32*)&u7=__lwbrx(&v7,0); f7=u7;
-v8=M2C_FIELD(p,f32 *,4); *(u32*)&u8=__lwbrx(&v8,0); f8=u8;
+v7=M2C_FIELD(p,f32 *,8); *(u32*)&u7=SwapU32p_8004747C(&v7); f7=u7;
+v8=M2C_FIELD(p,f32 *,4); *(u32*)&u8=SwapU32p_8004747C(&v8); f8=u8;
 d=lbl_80571140 * (f8-f7);
 M2C_FIELD(arg0,f32 *,0x50)=a;
 M2C_FIELD(arg0,f32 *,0x48)=c;
@@ -29497,12 +29497,14 @@ extern "C" void fn_8004B8E0(void *arg0) {
     f32 scale;
     void *obj;
     u32 flags;
+    void *q;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
         return;
     }
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
+    q = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(q, u32 *, 0xC);
     scale = fn_80023768(ABDA_SWAP32(raw),
                         M2C_FIELD(arg0, f32 *, 0x34),
                         ReadParticleFloat398CC(arg0, 0x10),
@@ -36393,7 +36395,6 @@ void fn_8005D03C(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  f32 matrix[12];
  u32 value;
  void *data;
- f32 w,z,y,x;
  data = M2C_FIELD(arg0,void **,0x68);
  value = M2C_FIELD(data,u32 *,0x30);
  switch ((s32)ABDA_SWAP32(value)) {
@@ -36407,15 +36408,14 @@ void fn_8005D03C(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  }
  break;
  }
- case 0: case 1:
- w=arg3->w; z=arg3->z; y=arg3->y; x=arg3->x;
- arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w;
- break;
- case 2:
+ case 0: case 1: { f32 w,z,y,x; w=arg3->w; z=arg3->z; y=arg3->y; x=arg3->x; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
+ case 2: {
+ f32 z,y,x;
  fn_8039E528((f32 *)arg1,(void *)arg2);
  x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=arg3->z+arg1->z;
  arg1->x=x; arg1->y=y; arg1->z=z;
  break;
+ }
  }
 }
 #pragma pop
@@ -38267,6 +38267,10 @@ static inline void *SavedNode8006103C(void *self, void *group, u32 i) {
     }
     return M2C_FIELD(group,void**,0x48);
 }
+#pragma cplusplus off
+#pragma push
+#pragma use_lmw_stmw on
+#pragma dont_inline off
 s32 fn_8006103C(void *arg0,s32 arg1) {
     s32 fn_8035F198(void);
     s32 fn_8035F190(void);
@@ -38293,12 +38297,7 @@ s32 fn_8006103C(void *arg0,s32 arg1) {
     for(;i<count;offset+=4,i++) {
         if(M2C_FIELD(self,s32 *,0)<0 || i==M2C_FIELD(self,u32 *,0)) {
             group=*(void **)((u8 *)M2C_FIELD(M2C_FIELD(self,void **,8),void **,4)+offset);
-            if(i==M2C_FIELD(self,u32 *,0x10)) {
-                node=M2C_FIELD(self,void **,0x14);
-                if(node!=0) goto node_ready;
-            }
-            node=M2C_FIELD(group,void **,0x48);
-node_ready:
+            node=SavedNode8006103C(self,group,i);
             end=(u8 *)group+0x70;
             for(;node!=end;node=M2C_FIELD(node,void **,0x48)) {
                 if(node!=M2C_FIELD(self,void **,4) && M2C_FIELD(node,s32 *,0x40)==2 &&
@@ -38316,6 +38315,7 @@ node_ready:
     fn_8035F18C(old2);
     return 0;
 }
+#pragma pop
 #pragma pop
 
 void fn_80061188(void) {
