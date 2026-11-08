@@ -5849,11 +5849,12 @@ void fn_80013384(void *arg0, s32 arg1, s32 arg2) {
 extern "C" M2C_UNK fn_800133BC(s32 arg0, s32 arg1) {
 #pragma cplusplus off
     s32 fn_80230D1C(s32);
-    if (arg1 < 0) return;
-    if (arg1 >= 2) return;
+    if (arg1 < 0) goto done;
+    if (arg1 >= 2) goto done;
     arg0 = M2C_FIELD(arg0 + arg1 * 0x118, s32 *, 0x450);
-    if (arg0 != 0) arg0 = fn_80230D1C(arg0) == 3;
-    return arg0;
+    if (arg0 != 0) arg0 = fn_80230D1C(arg0);
+done:
+    return arg0 == 3;
 #pragma cplusplus on
 }
 #pragma global_optimizer reset
@@ -13795,7 +13796,8 @@ extern "C" f32 fn_80023428(void) {
     extern u8 lbl_8056FDC0;
     extern const u8 lbl_803B7918[256];
     extern const f32 lbl_80570FDC;
-    return fn_80381588(lbl_803B7918[++lbl_8056FDC0]) * lbl_80570FDC;
+    f32 s = fn_80381588(lbl_803B7918[++lbl_8056FDC0]);
+    return lbl_80570FDC * s;
 #pragma cplusplus on
 }
 #pragma pop
@@ -44549,29 +44551,35 @@ void fn_8006EB50(void) {
 
 }
 
+#pragma opt_common_subs off
 void fn_8006EB54(void *arg0) {
 void *fn_8007F9D4(s32, M2C_UNK);
 void *fn_8007FA0C(s32, void *, M2C_UNK);
+void fn_8039F0F0(f32,f32,const char *,...);
 extern char lbl_803E7708[];
 s32 y;
 void *p;
 s32 x;
-char *base=lbl_803E7708;
+s32 *base=(s32 *)lbl_803E7708;
 s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=(s32 *)base;
-b=(s32 *)(base+0x10);
+a=base;
+b=base+4;
 while(p) {
-PrintCompEntry8006EB54(a,b,base,p,(f32)x,(f32)y);
+fn_8039F0F0((f32)x,(f32)y,(char *)base+0x208,
+M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
+M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
+b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
 y+=12;
 p=fn_8007FA0C(M2C_FIELD(arg0,s32 *,0x34),p,-1);
 }
 }
 }
+#pragma opt_common_subs reset
 void *fn_8006EC50(void *arg0, s32 arg1) {
     M2C_UNK fn_80017824(void *, s32);
     M2C_UNK fn_80017884(void *);
