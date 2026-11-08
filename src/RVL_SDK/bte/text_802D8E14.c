@@ -6461,6 +6461,7 @@ s32 fn_802E7D6C(void) {
 
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 603
 void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
     void *fn_802E0ED0(void *);
     void *fn_802E0CF8(void *);
@@ -6522,8 +6523,8 @@ void fn_802E7DAC(void *arg0, s32 arg1, u8 arg2, u8 arg3) {
             p[0x76] = p[0x76] & ~0x10;
             if (M2C_FIELD(lbl_804D8ED8, s32 *, 0x194C) != 0) {
                 fn_802D8E00(lbl_804D8ED8 + 0x193C);
-                z = 0;
                 arg2 = 0xE;
+                z = 0;
                 *(volatile s32 *)(lbl_804D8ED8 + 0x194C) = z;
             }
             if (lbl_804D8ED8[0x27BF] == 0xE) arg2 = 0xE;
