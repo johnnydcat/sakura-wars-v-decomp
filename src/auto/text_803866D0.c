@@ -630,12 +630,12 @@ static inline u64 SwapU64Words(u64 v) {
 static inline u64 SwapU64Local(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 a, b;
-    u32 *pa = &a;
     u32 *pb = &b;
+    u32 *pa = &a;
     a = ((u32 *)&v)[0];
     r.w[1] = __lwbrx(pa, 0);
     b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(&b, 0);
+    r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
 
@@ -1189,6 +1189,8 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
     f32 aa;
     f32 bb;
     f32 b;
+    f32 ra;
+    f32 rb;
 
     fn_8039EBF0((M2C_UNK) arg0, 0x50);
     M2C_FIELD(arg0, void **, 0x50) = NULL;
@@ -1207,9 +1209,11 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
                 b = M2C_FIELD(arg0, f32 *, 0x24);
                 aa = a * a;
                 bb = b * b;
+                ra = one / a;
+                rb = one / b;
                 M2C_FIELD(arg0, f32 *, 0x28) = aa;
-                M2C_FIELD(arg0, f32 *, 0x20) = one / a;
-                M2C_FIELD(arg0, f32 *, 0x24) = one / b;
+                M2C_FIELD(arg0, f32 *, 0x20) = ra;
+                M2C_FIELD(arg0, f32 *, 0x24) = rb;
                 M2C_FIELD(arg0, f32 *, 0x2C) = bb;
             }
             M2C_FIELD(arg0, void **, 0x50) = arg1;
@@ -4955,7 +4959,7 @@ x=M2C_FIELD(src,f32*,0x10);
 y=M2C_FIELD(src,f32*,0x14);
 z=M2C_FIELD(src,f32*,0x18);
 w=M2C_FIELD(src,f32*,0x1C);
-q[1]=y; q[2]=z; q[0]=x; q[3]=w;
+q[1]=y; q[2]=z; q[3]=w; q[0]=x;
 fn_8039F7B4(q,q);
 fn_8039F828(m,q);
 fn_8039E2A8(dst,dst,(s32)m);
@@ -6227,9 +6231,9 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
                     x = src->x;
                     y = src->y;
                     z = src->z;
-                    v[2] = z;
                     v[0] = x;
                     v[1] = y;
+                    v[2] = z;
                 }
                 fn_8039E5C8(v, arg4, v);
                 buf[j].x = v[0];
