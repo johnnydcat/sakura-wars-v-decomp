@@ -84,7 +84,6 @@ for(;i<12;i++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
 return 0;
 }
 typedef struct BteHidConnection { u8 state,flags,unk2,pad3; u16 control,interrupt,unk8,unkA; } BteHidConnection;
-static inline u32 BteHidSecurityValue(u16 flags) { return (flags & 0x8000) ? 1 : 2; }
 typedef struct BteHidRecord { u8 active,address[6],pad7; u16 flags; u8 padA[6]; u8 state,unk11,unk12,pad13; u16 control,interrupt,unk18,unk1A; u8 rest[24]; } BteHidRecord;
 extern u8 lbl_8041E600[],lbl_8041E628[];
 typedef struct BteLinkControl { u32 flags; s32 state; u8 pad8[0x20]; u16 handle; } BteLinkControl;
@@ -5347,7 +5346,7 @@ dst=event+4;
 count=arg2<248U?arg2:248;
 M2C_FIELD(event,u16*,2)=count;
 M2C_FIELD(event,u16*,0)=0;
-for(;count;count--) { *dst=*arg1; arg1++; dst++; }
+while(count) { count--; *dst=*arg1; arg1++; dst++; }
 } else {
 M2C_FIELD(event,u16*,2)=0;
 M2C_FIELD(event,u16*,0)=9;
@@ -17039,15 +17038,15 @@ void fn_802E77F0(u16 handle, u32 status)
                     lbl_804D8ED8[0x197E] = saved;
                 } else {
                     old = dev2[0x7F];
-                    if (old != 5) {
 #pragma push
-#pragma opt_propagation off
+#pragma scheduling 7400
+                    if (old != 5) {
                         mode = saved;
                         dev2[0x7F] = 5;
                         if (!fn_802EB944(handle, mode))
                             dev2[0x7F] = old;
-#pragma pop
                     }
+#pragma pop
                 }
             }
         }
