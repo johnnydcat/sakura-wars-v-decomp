@@ -1086,6 +1086,7 @@ typedef struct SavedState {
     /* 0x78 */ s32 unk78;
     /* 0x7C */ u32 pad7C;
 } SavedState;
+SavedState lbl_80489F58;
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 unk4;
@@ -4339,13 +4340,14 @@ void fn_8022ED38(void *arg0, s32 arg1, s32 arg2, s32 arg3, s64 arg4) {
     fn_802371E8();
 }
 
+#pragma push
 #pragma scheduling off
 void fn_8022EDE4(s32 arg0) {
     void fn_802371DC(void);
     void fn_802371E0(void);
     void fn_802371E4(void);
     void fn_802371E8(void);
-    register s32 prev;
+    s32 prev;
 
     fn_802371E4();
     fn_802371E4();
@@ -4369,7 +4371,7 @@ void fn_8022EDE4(s32 arg0) {
     fn_802371E0();
     fn_802371E8();
 }
-#pragma scheduling reset
+#pragma pop
 
 void fn_8022EE88(void *arg0) {
     void fn_802371DC(void);
@@ -14434,19 +14436,19 @@ void fn_80245DA8(void) {
  M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
  HookState *state = &lbl_80460E38;
  s32 *counts;
+ s32 i;
  state->unk0--;
  if(state->unk0!=0) return;
- {
  memset(state->running,0,0x20);
  memset(&state->callbacks[0],0,8);
  memset(&state->callbacks[1],0,8);
  memset(&state->extra[0],0,8);
  memset(&state->extra[1],0,8);
- counts=(s32 *)((u32)state+0x3C8);
- counts[0]=0;counts[1]=0;counts[2]=0;counts[3]=0;counts[4]=0;counts[5]=0;
- state->unk3F8=0;
+ counts=state->counts;
+ i=0;
+ counts[0]=i;counts[1]=i;counts[2]=i;counts[3]=i;counts[4]=i;counts[5]=i;
+ state->unk3F8=i;
  memset(&state->report,0,8);
- }
 }
 #pragma push
 #pragma opt_strength_reduction off
@@ -15621,18 +15623,19 @@ void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK fn_803540A0(volatile void *);
     void fn_80244ED8();
+    typedef struct { s32 x0, x4, x8, xC, x10, x14, x18; } CfgX;
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    s32 *sub;
+    CfgX *cfg;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (s32 *) base + 4;
-        old = sub[6];
+        cfg = (CfgX *) ((u8 *) base + 0x10);
+        old = cfg->x18;
         base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), sub[0]);
+        fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
         do {
             fn_803540A0(base + 0xE6);
@@ -38861,6 +38864,7 @@ void fn_8027FB98(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     *arg3 = result;
 }
 #pragma pop
+#pragma opt_lifetimes off
 void fn_8027FC4C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 scale;
     s32 half;
@@ -38883,6 +38887,7 @@ void fn_8027FC4C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     *arg2 = total * scale + sub * half;
     *arg3 = arg0;
 }
+#pragma opt_lifetimes reset
 
 #pragma opt_aliasing off
 M2C_UNK fn_8027FD00(void *arg0, s32 arg1) {
@@ -42089,22 +42094,18 @@ s64 fn_80286634(s64 a, s64 b, s64 c) {
 
 #pragma opt_common_subs off
 void fn_8028678C(s32 arg0) {
-    typedef struct { s32 count; s32 mode; u64 timer; } State;
-    extern volatile s32 lbl_8048A028[];
-    extern const s8 lbl_803D2208[];
-    volatile State *st = (volatile State *)lbl_8048A028;
-    s32 sp8;
-
-    if (fn_8023D288((s8 *)lbl_803D2208, &sp8) == 0) arg0 = sp8;
-    st->count++;
-    if (st->count <= 1 || st->mode != arg0) {
-        st->mode = arg0;
-        if (arg0 == -1) {
-            st->timer = 1;
-        } else {
-            st->timer = (u64)(*(u32 *)0x800000F8 >> 2);
-        }
-    }
+extern volatile s32 lbl_8048A028[];
+extern const s8 lbl_803D2208[];
+volatile s32 *s=lbl_8048A028;
+volatile u64 *t;
+s32 sp8;
+if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
+s[0]++;
+if(s[0]<=1 || s[1]!=arg0){
+s[1]=arg0;
+if(arg0==-1){ t=(volatile u64 *)(s+2); *t=1; }
+else { t=(volatile u64 *)(s+2); *t=(u64)(*(u32 *)0x800000F8>>2); }
+}
 }
 #pragma opt_common_subs reset
 extern volatile s32 lbl_8048A028[];
