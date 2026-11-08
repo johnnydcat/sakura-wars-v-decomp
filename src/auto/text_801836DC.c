@@ -8838,8 +8838,8 @@ void fn_801958C4(void *arg0) {
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void fn_80195970(void *arg0, u32 arg1) {
- u8 *slot;
  void *manager;
+ u8 *slot;
  s32 kind;
  void *obj;
  s32 value;
@@ -13402,7 +13402,7 @@ void fn_8019F990(void *arg0) {
 }
 
 #pragma opt_propagation off
-void fn_8019F9F4(u8 *arg0)
+void fn_8019F9F4(u8 *p)
 {
   M2C_UNK fn_8000FC28();
   M2C_UNK fn_8000FC40();
@@ -13415,15 +13415,12 @@ void fn_8019F9F4(u8 *arg0)
   M2C_UNK fn_8039E28C();
   extern s32 lbl_805709A0;
   extern const f32 lbl_80573528;
-  s32 i;
-  f32 z;
   u32 limit;
-  u8 *p = arg0;
+  f32 z;
+  s32 i;
   fn_8000FC28();
   z = lbl_80573528;
-  i = 0;
-  limit = 65536;
-  do
+  for (i = 0, limit = 65536; i < 4; i++, p += 0x14)
   {
     u32 color = M2C_FIELD(p, u32 *, 0x44);
     if (color >> 24)
@@ -13431,9 +13428,9 @@ void fn_8019F9F4(u8 *arg0)
       DrawQuad v;
       f32 rect[4];
       f32 left, top, bottom, right;
+      s32 mode;
       void *ctx;
       u32 old;
-      s32 mode;
       fn_8000FB90(i);
       ctx = (void *) lbl_805709A0;
       fn_800B3E2C(rect, M2C_FIELD(ctx, s32 *, 0x28));
@@ -13485,10 +13482,7 @@ void fn_8019F9F4(u8 *arg0)
         M2C_FIELD((M2C_FIELD(ctx, void **, 0x120)), u16 *, 0x42) = old & (limit - 1);
       }
     }
-    i++;
-    p += 0x14;
   }
-  while (i < 4);
   fn_8000FC40();
 }
 #pragma opt_propagation reset
@@ -19874,6 +19868,15 @@ void fn_801ABB94(void *arg0) {
     }
 }
 #pragma global_optimizer reset
+static inline s32 StageType_ABF18(void) {
+extern void *lbl_8056FFBC;
+extern s32 lbl_8056FF68;
+void *table=M2C_FIELD(lbl_8056FFBC,void**,0x50);
+s32 *entry;
+if(table)entry=(s32*)(M2C_FIELD(table,s32*,0x20)+M2C_FIELD(lbl_8056FF68,s32*,8)*0x17C);else entry=0;
+if(entry)return *entry;
+return 0;
+}
 void fn_801ABF18(void *arg0, void *arg1) {
 void *fn_8000FBB0(s32);
 void fn_8039E528(f32 *, void *);
@@ -20480,6 +20483,7 @@ void fn_801ACEB4(void *arg0, void *arg1) {
     M2C_FIELD(arg1, f32 *, 0xC) = sp18.w;
 }
 
+#pragma push
 #pragma opt_common_subs off
 s32 fn_801ACF80(void *arg0) {
  s32 fn_801C113C(void *);
@@ -20510,7 +20514,7 @@ s32 fn_801ACF80(void *arg0) {
  }
  return M2C_FIELD(arg0,void **,0x4D4)!=0;
 }
-#pragma opt_common_subs reset
+#pragma pop
 static inline void *fn_801AD110_Find(void *mgr, s32 id) {
     u32 n;
     for (n = 0; n < M2C_FIELD(mgr, u32 *, 0xB7C); n++) {
@@ -23409,7 +23413,7 @@ s32 done;
 flags=M2C_FIELD(arg0,u32 *,0x14);
 if (!(flags&0x40000000)) {
 if(flags&0x20000000) goto active;
-goto end;
+return;
 active:
 limit=M2C_FIELD(arg0,f32 *,0x100);
 done=0;
@@ -23444,7 +23448,6 @@ fn_80362968(lbl_805709A0);
 }
 }
 }
-end:;
 }
 #pragma global_optimizer reset
 void fn_801B354C(void *arg0) {
