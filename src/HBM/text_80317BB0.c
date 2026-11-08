@@ -1717,9 +1717,11 @@ p=M2C_FIELD(arg1,void**,0);
 if(p!=NULL) {
 if(arg2!=0) {
 if(M2C_FIELD(p,u8*,0x5C)==2 && M2C_FIELD(arg1,u32*,0xC)==2U) {
-f32 y;f32 x;x=M2C_FIELD(arg1,f32*,4);y=M2C_FIELD(arg1,f32*,8);
-M2C_FIELD(arg0,f32*,12)=y;
-M2C_FIELD(arg0,f32*,8)=x;
+f32 y;f32 x;
+x=M2C_FIELD(arg1,f32*,4);
+y=M2C_FIELD(arg1,f32*,8);
+M2C_FIELD(arg0,volatile f32*,8)=x;
+M2C_FIELD(arg0,volatile f32*,12)=y;
 } else {
 M2C_FIELD(arg0,f32*,8)=M2C_FIELD(p,f32*,0x20);
 M2C_FIELD(arg0,f32*,12)=M2C_FIELD(M2C_FIELD(arg1,void**,0),f32*,0x24);
