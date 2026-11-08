@@ -3850,6 +3850,7 @@ u32 w1;
 s16 h0,h1;
 u16 h2;
 s16 h3;
+u64 t;
 *(void**)arg0=0; M2C_FIELD(arg0,void**,4)=0;
 if(fn_8039B1D0((s32*)arg1)==0x484D4F54) {
 chunk=fn_8039B1D8(arg1);
@@ -3867,7 +3868,8 @@ s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
 for(off=0,half=0;i<M2C_FIELD(data,s16*,4);off+=16,half+=2,i++) {
 p=M2C_FIELD(data,u8**,12)+off;
-M2C_FIELD(p,u64*,0)=SwapU64(M2C_FIELD(p,u64*,0));
+t=SwapU64(M2C_FIELD(p,u64*,0));
+M2C_FIELD(p,u64*,0)=t;
 h2=M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0); M2C_FIELD(M2C_FIELD(data,u8**,16)+half,u16*,0)=__lhbrx(&h2,0);
 }
 }
@@ -12052,7 +12054,7 @@ f32 fn_8039ECE0(void *arg0, s32 arg1) {
     return lbl_80575B98 * (f32) v;
 }
 #pragma scheduling reset
-f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
+f32 fn_8039EDB4(const void *arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
  extern f32 lbl_80575BA8,lbl_80575BAC;
  f32 startTime, duration;
@@ -12105,8 +12107,8 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_prologue reset
 #pragma scheduling 750
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
- f32 fn_8039EDB4(s32,s32,f32,f32);
- 
+ f32 fn_8039EDB4(const void*,s32,f32,f32);
+
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
@@ -12134,7 +12136,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
  {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4(curve,index,time,scale);
+ if(curve) *arg0+=fn_8039EDB4((const void*)curve,index,time,scale);
  }
  curves++; values++;
  }
