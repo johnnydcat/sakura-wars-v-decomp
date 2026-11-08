@@ -1,12 +1,5 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-static u32 t_savedInfo[9];
-static u8 t_saved28[8];
-static u8 t_saved30[0x40];
-static s32 t_saved70[1];
-static s32 t_saved74;
-static s32 t_saved78;
-static s32 t_saved7C;
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -31073,34 +31066,38 @@ s32 fn_8026FCFC(u8 *arg0, s32 *arg1, s32 *arg2, s32 arg3, s32 arg4) {
 }
 
 #pragma push
+#pragma global_optimizer off
 #pragma opt_propagation off
 void fn_8026FE60(void *arg0) {
-Unk8026F320Slot *p;
-void *obj;
-p=(Unk8026F320Slot *)((u8 *)arg0+0x13C8);
-if(M2C_FIELD(arg0,s32 *,0x13B8)==5) {
-obj=(void *)p->unk4;
-if(obj) {
-M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
-p->unk4=0;
-}
-}
-p=(Unk8026F320Slot *)((u8 *)arg0+0x143C);
-if(M2C_FIELD(arg0,s32 *,0x142C)==5) {
-obj=(void *)p->unk4;
-if(obj) {
-M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
-p->unk4=0;
-}
-}
-p=(Unk8026F320Slot *)((u8 *)arg0+0x14B0);
-if(M2C_FIELD(arg0,s32 *,0x14A0)==5) {
-obj=(void *)p->unk4;
-if(obj) {
-M2C_FIELD(*(void **)obj,void (**)(void *),0xC)(obj);
-p->unk4=0;
-}
-}
+    u8 *base;
+    u8 *state;
+    void ***obj;
+
+    base = (u8 *)arg0;
+    state = base + 0x13C8;
+    if (M2C_FIELD(base, s32 *, 0x13B8) == 5) {
+        obj = M2C_FIELD(state, void ****, 4);
+        if (obj != 0) {
+            ((void (*)(void *))(*obj)[3])(obj);
+            M2C_FIELD(state, void ****, 4) = 0;
+        }
+    }
+    state = base + 0x143C;
+    if (M2C_FIELD(base, s32 *, 0x142C) == 5) {
+        obj = M2C_FIELD(state, void ****, 4);
+        if (obj != 0) {
+            ((void (*)(void *))(*obj)[3])(obj);
+            M2C_FIELD(state, void ****, 4) = 0;
+        }
+    }
+    state = base + 0x14B0;
+    if (M2C_FIELD(base, s32 *, 0x14A0) == 5) {
+        obj = M2C_FIELD(state, void ****, 4);
+        if (obj != 0) {
+            ((void (*)(void *))(*obj)[3])(obj);
+            M2C_FIELD(state, void ****, 4) = 0;
+        }
+    }
 }
 #pragma pop
 void fn_8026FF2C(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
@@ -46644,10 +46641,12 @@ void *fn_80290E2C(s32 arg0) {
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
     s32 begin;
+    s32 size;
 
-    begin = lbl_80415778[0];
     lbl_80570114 = (u8 *) arg0;
-    memcpy(dst, (u8 *) arg0 + begin, offset[1] - begin);
+    begin = lbl_80415778[0];
+    size = offset[1] - begin;
+    memcpy(dst, (u8 *) arg0 + begin, size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
     begin = offset[2];
