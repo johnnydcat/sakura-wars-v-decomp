@@ -1347,6 +1347,8 @@ static inline s32 inline_8025A390(void *arg0) {
     return 0;
 }
 static inline s32 *GetSub8027F204(void *self) { return (s32 *)((u8 *)self + 0xEB0); }
+s32 fn_802865DC(s32, s32, s32);
+static inline void AddSub8027F204(s32 *sub, s32 *out, s32 value) { if (sub[0] != 0) *out += fn_802865DC(sub[9], value, sub[10]); }
 static inline s32 inline_decrement(volatile s32 *count) {
     --*count;
     return *count;
@@ -15629,24 +15631,23 @@ void fn_80249034(void) {
     }
 }
 
-#pragma opt_strength_reduction off
+#pragma opt_common_subs off
 void fn_8024909C(void) {
     M2C_UNK fn_803546C0(s32, s32);
     M2C_UNK fn_803540A0(volatile void *);
     void fn_80244ED8();
-    typedef struct { s32 x0, x4, x8, xC, x10, x14, x18; } CfgX;
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    CfgX *cfg;
+    s32 *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        cfg = (CfgX *) ((u8 *) base + 0x10);
-        old = cfg->x18;
+        sub = (s32 *) (base + 4);
+        old = sub[6];
         base[0x11] = 1;
-        fn_803546C0((s32) (base + 0xE6), cfg->x0);
+        fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
         do {
             fn_803540A0(base + 0xE6);
@@ -15661,7 +15662,7 @@ void fn_8024909C(void) {
         fn_803546C0((s32) (base + 0xE6), old);
     }
 }
-#pragma opt_strength_reduction reset
+#pragma opt_common_subs reset
 void fn_80249158(void) {
     extern volatile s32 lbl_80462198[];
     volatile s32 *p = lbl_80462198;
