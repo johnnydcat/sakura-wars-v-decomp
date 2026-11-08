@@ -7913,14 +7913,8 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
  fn_802E96E8(p);return 1;
 }
 #pragma pop
-static inline void BteHdr802EB864(BteCommandPacket *p, u16 len, u8 plen, u8 high, u8 low) {
-    p->length = len;
-    p->offset = 0;
-    p->opcodeLow = low;
-    p->opcodeHigh = high;
-    p->parameterLength = plen;
-}
-#pragma optimization_level 4
+#pragma push
+#pragma optimization_level 3
 u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -11426,7 +11420,7 @@ u8 *fn_802F5348(void *arg0) {
 void fn_802F541C(void *arg) {
  M2C_UNK fn_802D8E00(void *); M2C_UNK fn_802D5CB0(s32);
  void *fn_802D6360(void *); void fn_802F3C40(u16, void *); void fn_802F6854(void *);
- u8 *arg0=arg; void (*cb)(s32); void *p; u16 count;
+ u8 *arg0=arg; void (*cb)(u16); void *p; u16 count;
  arg0[0]=0; fn_802D8E00(arg0+0x10);
  if(M2C_FIELD(arg0,s32 *,0x50)!=0){fn_802D5CB0(M2C_FIELD(arg0,s32 *,0x50));M2C_FIELD(arg0,s32 *,0x50)=0;}
  fn_802E5B18((s32)(arg0+0x2A));
@@ -11437,8 +11431,8 @@ void fn_802F541C(void *arg) {
  count=M2C_FIELD(lbl_804DBFA0,u16 *,4);
  M2C_FIELD(lbl_804DBFA0,u16 *,4)=count+M2C_FIELD(arg0,u16 *,0x38);
  fn_802F3C40(count,lbl_804DBFA0);
- cb=M2C_FIELD(arg0,void (**)(s32),0x54);
- if(cb!=0){cb((M2C_FIELD(arg0,s32 *,0x54)=0)+1);}
+ cb=M2C_FIELD(arg0,void (**)(u16),0x54);
+ if(cb!=0){M2C_FIELD(arg0,void (**)(u16),0x54)=0;cb(1);}
 }
 #pragma global_optimizer reset
 
