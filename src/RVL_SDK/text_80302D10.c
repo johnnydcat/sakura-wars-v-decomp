@@ -9339,15 +9339,17 @@ void fn_80313D50(void) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 void fn_80313D80(const RenderMode80313 *src, RenderMode80313 *dst, u16 x, u16 y) {
 u16 dx = x * 2;
 u16 dy = y * 2;
+u32 scaled;
 u32 mode;
 if(src != dst) *dst = *src;
 mode = src->tvMode & 3;
 dst->fbWidth = src->fbWidth - dx;
-dst->efbHeight = src->efbHeight - (u32)(dy * src->efbHeight) / src->xfbHeight;
+scaled = (u32)(dy * src->efbHeight) / src->xfbHeight;
+dst->efbHeight = src->efbHeight - scaled;
 if(src->xfbMode == 0 && mode == 0) dst->xfbHeight = src->xfbHeight - dy / 2;
 else dst->xfbHeight = src->xfbHeight - dy;
 dst->viWidth = src->viWidth - dx;
@@ -9356,7 +9358,7 @@ else dst->viHeight = src->viHeight - dy;
 dst->viXOrigin = src->viXOrigin + x;
 dst->viYOrigin = src->viYOrigin + y;
 }
-#pragma opt_common_subs reset
+#pragma opt_lifetimes reset
 void fn_80313EE0(u32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     extern void *__GXData;
     void *gx = __GXData;
