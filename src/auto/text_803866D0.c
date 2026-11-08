@@ -66,6 +66,7 @@ static inline void V4M_Set(V4M *d, V4M s) { f32 x = s.x, y = s.y, z = s.z, w = s
 typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
+typedef struct { TexSetupTable table; TexSetupTriple t80, t40, t20; s32 unk54; TexSetupTable defaults; } Data803DB500;
 extern const u8 lbl_803DB500[];
 extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
@@ -6881,7 +6882,6 @@ extern u8 lbl_8056FBAC;
 extern f32 lbl_805759B0;
 
 
-    const u8 *data=lbl_803DB500;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -6916,7 +6916,7 @@ extern f32 lbl_805759B0;
     const u8 *temp_r3_3;
     u8 *temp_r5;
 
-    table=*(const TexSetupTable*)data;
+    table=*(const TexSetupTable*)lbl_803DB500;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -6928,7 +6928,7 @@ t80=*(const TexSetupTriple*)(lbl_803DB500+0x30);ctx->settings=t80;} else if ((u3
 t40=*(const TexSetupTriple*)(lbl_803DB500+0x3C);ctx->settings=t40;} else if ((u32)arg2==0x20) {
 t20=*(const TexSetupTriple*)(lbl_803DB500+0x48);ctx->settings=t20;} else {                                    
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            defaults=*(const TexSetupTable*)(data+0x58);
+            defaults=*(const TexSetupTable*)(lbl_803DB500+0x58);
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -16495,9 +16495,7 @@ void fn_803A8004(void *arg0, u8 *data, u32 size) {
     s32 k;
     VifStateA9C20 *st;
     u32 *wordp,*rowp,*colp; s32 *outp; u8 *statep; s32 *rowvp,*colvp;
-    void *a0;
 
-    a0 = arg0;
     s.cl = 1;
     s.wl = 1;
     s.cycleSet = 0;
@@ -16604,7 +16602,7 @@ success:st->next=p;valid=1;goto parsed;
 failure:valid=0;
 parsed:;
 if(!valid)return;
-if(st->kind==0x17000000) fn_803A7E60(a0,(u32 *)buf,st);
+if(st->kind==0x17000000) fn_803A7E60(arg0,(u32 *)buf,st);
 p=st->next;
 if((u32)(p-st->data)<st->size) {st->current=p;more=1;}else more=0;
     } while(more);
