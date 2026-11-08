@@ -2083,6 +2083,35 @@ void fn_802BB4A0(void) {
     OSRestoreInterrupts(level);
 }
 
+#pragma push
+#pragma dont_inline off
+static inline void BtVertexDesc(u8 *arg0, u32 *pa, u32 *pb, u32 baseoff) {
+    s32 mode;
+    u32 addr;
+    u32 addr2;
+    u32 tmp;
+    s32 odd;
+    u32 stride;
+    stride = M2C_FIELD(arg0, u8 *, 0x2C) << 5;
+    mode = M2C_FIELD(arg0, s32 *, 0x20);
+    odd = M2C_FIELD(arg0, u16 *, 0xA);
+    addr = stride * M2C_FIELD(arg0, u16 *, 0xE) + (M2C_FIELD(arg0, u32 *, baseoff) + ((M2C_FIELD(arg0, u16 *, 0x16) << 1) & ~0x1F));
+    *pa = addr;
+    addr2 = addr;
+    if (mode == 0) {
+    } else {
+        addr2 += stride;
+    }
+    *pb = addr2;
+    if (odd % 2 == 1) {
+        tmp = *pa;
+        *pa = addr2;
+        *pb = tmp;
+    }
+    *pa &= 0x3FFFFFFF;
+    *pb &= 0x3FFFFFFF;
+}
+#pragma pop
 void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     extern volatile u32 lbl_80570278;
     extern volatile u32 lbl_8057027C;
@@ -2092,14 +2121,14 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     u32 *arg2 = p2;
     u32 *arg3 = p3;
     u32 *arg4 = p4;
-    u32 stride;
+    s32 mode;
     u32 addr;
     u32 addr2;
     u32 tmp;
     s32 big;
     u32 flags;
-    s32 mode;
     s32 odd;
+    u32 stride;
 
     stride = M2C_FIELD(arg0, u8 *, 0x2C) << 5;
     mode = M2C_FIELD(arg0, s32 *, 0x20);
@@ -2112,9 +2141,10 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
         addr2 = addr + stride;
     }
     *arg2 = addr2;
+    addr = addr2;
     if (odd % 2 == 1) {
         tmp = *arg1;
-        *arg1 = addr2;
+        *arg1 = addr;
         *arg2 = tmp;
     }
     *arg1 &= 0x3FFFFFFF;
@@ -2131,9 +2161,10 @@ void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
             addr2 = addr + stride;
         }
         *arg4 = addr2;
+        addr = addr2;
         if (odd % 2 == 1) {
             tmp = *arg3;
-            *arg3 = addr2;
+            *arg3 = addr;
             *arg4 = tmp;
         }
         *arg3 &= 0x3FFFFFFF;
@@ -3717,11 +3748,13 @@ s32 fn_802BF670(f64 *out, u8 *p, f64 x) {
     *out = value * lbl_80570320;
     return 0;
 }
+#pragma push
 #pragma opt_common_subs off
+#pragma opt_lifetimes off
 s32 fn_802BF754(s32 *state,s32 flags,s16 *input,s32 count,u8 *output) {
 M2C_UNK memset(void*,s32,s32);
 f64 table[8]={0.8984375,0.8984375,0.8984375,0.8984375,1.19921875,1.59765625,2.0,2.3984375};
-s32 i,sign,b2,b1,b0,difference,negative,qpart,spart,hpart,base;
+s32 i,sign,b2,b1,b0,qpart,spart,hpart;
 s32 predictor,step,delta,remainder,half,quarter;
 memset(output,0,(count+1)/2);
 if(!(flags&1)) {predictor=0;step=127;delta=0;remainder=0;half=0;quarter=0;}
@@ -3730,23 +3763,22 @@ for(i=0;i<count;i++) {
 s16 sample=*input++;
 b0=0;b1=0;b2=0;sign=0;
 if(sample<predictor)sign=1;
-difference=sample-predictor;
-negative=difference>>31;remainder=(negative^difference)-negative;
+remainder=__abs(sample-predictor);
 if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-qpart=quarter*b0;spart=step*b2;hpart=half*b1;base=quarter/2;
-delta=(1-sign*2)*((qpart+spart)+(base+hpart));
+qpart=quarter*b0;spart=step*b2;hpart=half*b1;
+delta=(1-sign*2)*((qpart+spart)+(quarter/2+hpart));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
 output[i/2]|=(u8)(sign*8+(b0+(b1*2+b2*4)))<<(((i&1)-1)&4);
-step=(s32)((f64)step*table[b1*2+(b0+b2*4)]);
+step=(s32)(step*table[b0+(b1*2+b2*4)]);
 if(step<=127)step=127;if(step>=0x6000)step=0x6000;
 }
 state[0]=predictor;state[1]=step;state[2]=delta;state[3]=remainder;state[4]=half;state[5]=quarter;
 return count;
 }
-#pragma opt_common_subs reset
+#pragma pop
 s32 fn_802BFA30(void) {
     return 0;
 }
@@ -9539,18 +9571,21 @@ void fn_802D2130(s32 arg0, u8 *arg1) {
 }
 
 #pragma dont_inline off
+#pragma push
+#pragma opt_lifetimes off
 void fn_802D2340(s32 arg0,u8 *arg1){
 s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
 void fn_802D33E0(s32,...);s32 fn_802D0180(s8,s8,s8,s32);
 void OSCreateAlarm(void*);s64 OSGetTime(void);void fn_8034B030(void*,s64,s64,void(*)(void));
 void OSPanic(const char*,s32,const char*,...);
 extern u8 lbl_80419158[];extern char lbl_8056F680[6];
+void (*cb2)(s32,s32);
+u8 *p; s32 state;
 u8 *str=lbl_80419158;
 s32 level,result;void (*cb)(s32);
 u8 *base=lbl_804AA480;
 switch(arg1[0]){
 case 8:{
-void (*cb2)(s32,s32);
 fn_802D33E0((s32)(str+0xDE8));
 if(!WudBusy802CFE00()){
 level=OSDisableInterrupts();cb2=M2C_FIELD(base,void(**)(s32,s32),0);OSRestoreInterrupts(level);
@@ -9561,17 +9596,19 @@ fn_802D33E0((s32)(str+0xE00));
 level=OSDisableInterrupts();cb=M2C_FIELD(base,void(**)(s32),8);
 result=-(u32)(WudBusy802CFE00()!=0);OSRestoreInterrupts(level);
 if(cb)cb(result);else {
-u8 *p=lbl_804AA480;s32 state;
+p=lbl_804AA480;
 fn_802D33E0((s32)(str+0x800));
 level=OSDisableInterrupts();state=(s8)p[0x708];OSRestoreInterrupts(level);
 if((u32)state==3 && !WudBusy802CFE00()){
-level=OSDisableInterrupts();p[13]=1;OSCreateAlarm(p+0x710);
-fn_8034B030(p+0x710,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))fn_802CE760);OSRestoreInterrupts(level);
+s32 inner;
+inner=OSDisableInterrupts();p[13]=1;OSCreateAlarm(p+0x710);
+fn_8034B030(p+0x710,OSGetTime(),(u64)((*(u32*)0x800000F8/4)/1000*20),(void(*)(void))fn_802CE760);OSRestoreInterrupts(inner);
 }}break;
 case 10:base[0x709]=arg1[1];break;
 case 16:OSPanic(lbl_8056F680,0x14DE,(char*)str+0xE18);break;
 }
 }
+#pragma pop
 
 #pragma pop
 
