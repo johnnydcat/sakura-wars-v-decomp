@@ -2,7 +2,6 @@
 #include "common.h"
 const f64 lbl_80575C08 = 4503599627370496.0;
 M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
-typedef struct { s32 x, y, z; } Values803A902C;
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
 static inline void StoreRGB5A3(u16 *dst, s32 idx, u32 g, u32 b, u32 r, u8 a) {
 u16 out;
