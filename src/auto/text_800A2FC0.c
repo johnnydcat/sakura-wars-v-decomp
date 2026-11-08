@@ -17286,6 +17286,7 @@ extern f32 lbl_80571F78;
 void *fn_8000D760(s32);
 void *obj;
 f32 value;
+s32 neg;
 M2C_FIELD(arg0,s32 *,4)=0;
 M2C_FIELD(arg0,s32 *,0)=0x45534142;
 M2C_FIELD(arg0,s32 *,8)=0;
@@ -17298,8 +17299,9 @@ M2C_FIELD(arg0,s32 *,0)=0x54534147;
 M2C_FIELD(arg0,s32 *,116)=0;
 M2C_FIELD(arg0,s32 *,120)=0;
 M2C_FIELD(arg0,s32 *,80)=0;
-M2C_FIELD(arg0,s32 *,84)=-1;
-M2C_FIELD(arg0,s32 *,72)=-1;
+neg=-1;
+M2C_FIELD(arg0,s32 *,84)=neg;
+M2C_FIELD(arg0,s32 *,72)=neg;
 M2C_FIELD(arg0,s32 *,76)=0;
 M2C_FIELD(arg0,s32 *,124)=0;
 M2C_FIELD(arg0,f32 *,0x5c)=value;
@@ -25320,7 +25322,7 @@ if(prev==arg0->state && prev4C==arg0->unk4C) break;
 }
 #pragma cplusplus reset
 
-#pragma scheduling off
+#pragma scheduling on
 M2C_UNK fn_800D7FE8(void *arg0, s32 arg1) {
     void *fn_800D7E74(void *, s32);
     extern u8 lbl_803ED400[];
@@ -25335,7 +25337,6 @@ M2C_UNK fn_800D7FE8(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x68) = 0;
     return (M2C_UNK)arg0;
 }
-#pragma scheduling reset
 void fn_800D8064(s32 arg0, void *arg1, s32 arg2) {
 s32 __ptmf_test(s32);
 if (__ptmf_test(arg0+0x50)==0) {
@@ -25354,12 +25355,17 @@ M2C_FIELD(arg0,s32*,0x68)=0;
 #pragma push
 #pragma scheduling off
 M2C_UNK fn_800D80E4(void *arg0, s32 arg1) {
-    typedef struct { u32 w[2]; } Pair2;
-    s32 fn_80215820(s32);
+    s32 __ptmf_test(s32);
+    const s32 *src;
 
-    if (fn_80215820((s32) arg0 + 0x50) != 0) {
-        *(Pair2 *)((u8 *)arg0 + 0x50) = *(const Pair2 *)&lbl_803C9750;
-        M2C_FIELD(arg0, s32 *, 0x58) = lbl_803C9750.unk8;
+    if (__ptmf_test((s32) arg0 + 0x50) != 0) {
+        s32 first, second;
+        src = (const s32 *)&lbl_803C9750;
+        first = src[0];
+        second = src[1];
+        M2C_FIELD(arg0, s32 *, 0x54) = second;
+        M2C_FIELD(arg0, s32 *, 0x50) = first;
+        M2C_FIELD(arg0, s32 *, 0x58) = src[2];
         M2C_FIELD(arg0, s32 *, 0x60) = arg1;
     }
 }
@@ -34662,9 +34668,9 @@ void fn_800EC114(void *arg0) {
     s32 sp8[4];
     void *m;
     void *temp_r31;
+    u64 temp_r30;
     void *temp_r29;
     void *temp_r4;
-    u64 temp_r30;
 
     if (M2C_FIELD(arg0, s32 *, 0x44) != 0) {
         fn_8000FC28();
