@@ -2152,25 +2152,6 @@ s32 fn_802A4C60(void *arg0, void *arg1, s32 *arg2, s32 arg3) {
 M2C_UNK fn_802B1890(s32,s32*);M2C_UNK fn_802B1930(s32,s32*,s32);
 M2C_UNK fn_80215630(void*,void*,void*,s32,s32); M2C_UNK fn_80215728(void*,void*,s32,s32);
 M2C_UNK fn_803519D0(s32);M2C_UNK fn_80351AB0(s32);
-inline void SortList_802A4D90(u8 *list, void *a, void *b) {
-s32 buckets[128][3];s32 end,removed,position,first;
-u8 *lock; s32 n; s32 *bucket;void *node; s32 priority;
-lock=list+12;
-fn_803519D0((s32)lock);
-fn_80215630(buckets,a,b,12,128);
-while(M2C_FIELD(list,s32*,0)){
-node=M2C_FIELD(list,void**,4);first=(s32)node;fn_802B1890((s32)list,&first);
-priority=M2C_FIELD(node,u8*,-0x58)+M2C_FIELD(node,s32*,-0xA0);
-priority=priority>127?127:(priority<0?0:priority);
-bucket=buckets[priority];position=(s32)(bucket+1);fn_802B1930((s32)bucket,&position,(s32)node);
-}
-bucket=buckets[0];n=0;
-do{if(bucket[0]){while(bucket[0]){
-node=(void*)bucket[1];removed=(s32)node;fn_802B1890((s32)bucket,&removed);
-end=(s32)list+4;fn_802B1930((s32)list,&end,(s32)node);
-}}n++;bucket+=3;}while(n<128);
-fn_80215728(buckets,b,12,128);fn_80351AB0((s32)lock);
-}
 
 #pragma push
 #pragma opt_loop_invariants off
