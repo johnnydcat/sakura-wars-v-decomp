@@ -152,8 +152,7 @@ static inline void ClearGroupList(GroupList *arg0) {
  CallbackGroup *group;
    CallbackNode *node;
   if(arg0->handle!=0) {
-  link=&arg0->head;
- while(arg0->count!=0) {
+    for(link=&arg0->head;arg0->count!=0;) {
    group=link->next;
   if(group!=0) {
   node=&group->head;
@@ -1254,13 +1253,14 @@ fn_80351AB0(fn_802A7B20()+0x354);
 extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
-RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=(RangeNode*)GetRangeList()->next;
+{
+RangeNode *node=(RangeNode*)GetRangeList()->next;
 while(node!=(RangeNode*)&GetRangeList()->next) {
 RangeNode *cur=node;
 node=(RangeNode*)node->next;
 cur->notify(begin,end);
+}
 }
 fn_80351AB0(fn_802A7B20()+0x354);
 }
