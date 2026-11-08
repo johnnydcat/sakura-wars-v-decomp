@@ -3553,13 +3553,15 @@ return 7;
 }
 #pragma pop
 #pragma global_optimizer off
+#pragma push
+#pragma global_optimizer on
+#pragma opt_common_subs off
 s32 fn_802E03D8(void *arg0,void (*arg1)(u8 *)) {
 extern u8 lbl_8041B950[];
 void fn_802D8D90(void *,s16,s32);
 M2C_UNK fn_802D8E00(void *);
 s32 fn_802ED720(u16);
 u8 *p;
-u8 status;
 if(lbl_804D8ED8[0x27c0]>=3U) {
 ((void (*)(void *,const void *,u8,u8,u8,u8,u8,u8))fn_802D8840)((void*)0xd0002,lbl_8041B950,M2C_FIELD(arg0,u8*,0),M2C_FIELD(arg0,u8*,1),M2C_FIELD(arg0,u8*,2),M2C_FIELD(arg0,u8*,3),M2C_FIELD(arg0,u8*,4),M2C_FIELD(arg0,u8*,5));
 }
@@ -3570,13 +3572,13 @@ fn_802D8D90(lbl_804D8ED8+0x5e4,9,3);
 M2C_FIELD(lbl_804D8ED8,s32*,0x5fc)=(s32)arg1;
 if((u8)fn_802ED720(M2C_FIELD(p,u16*,0))==0) {
 fn_802D8E00(lbl_804D8ED8+0x5e4);
-status=3;
-M2C_FIELD(lbl_804D8ED8,s32*,0x5fc)=0;return status;
+M2C_FIELD(lbl_804D8ED8,s32*,0x5fc)=0;return 3;
 }
 return 1;
 }
 return 7;
 }
+#pragma pop
 void fn_802E0514(u8 *arg0) {
 M2C_UNK fn_802D8E00(void *);
 extern u8 lbl_8041B98C[];
@@ -7678,9 +7680,7 @@ else M2C_FIELD(p,u16*,0x12)=M2C_FIELD(arg1,u16*,4);
 arg1[0x20]=0;arg1[2]=0;M2C_FIELD(arg1,u16*,0)=0;
 fn_802F178C(arg0,arg1);
 flags=p[1]|2;
-if(!(flags&4)){p[1]=flags;return;}
-p[1]=flags;
-{p[0]=4;(*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100);}
+if(flags&4){p[1]=flags;p[0]=4;(*(void (**)(u16,s32))(p+0x20))(*(u16*)(p+4),0x100);} else {p[1]=flags;}
 }
 }
 #pragma pop
@@ -11957,7 +11957,7 @@ return 0;
 s32 fn_802F6B68(void *arg0,void *arg1) {
 s32 mtuOk=1,qosOk=1,flushOk=1;
 s32 result,valid;
-u16 mtu; u32 first, second;
+u16 mtu; u32 second, first;
 if(M2C_FIELD(arg1,u8 *,2)) {
 mtu=M2C_FIELD(arg1,u16 *,4);
 if(mtu>=0x30) {
@@ -13610,6 +13610,8 @@ void fn_802FA548(u8 *arg0, u32 event, u8 *arg2) {
 #pragma switch_tables on
 #pragma optimize_for_size off
 #pragma switch_minimum_density 0
+#pragma push
+#pragma global_optimizer off
 void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
  extern u8 lbl_804DC788[],lbl_8041F480[];
  void fn_802F784C();
@@ -13649,6 +13651,7 @@ void fn_802FA704(u8 *arg0,u32 arg1,u8 *arg2) {
  break;
  }
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer on
