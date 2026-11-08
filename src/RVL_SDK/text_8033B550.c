@@ -5385,20 +5385,14 @@ void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
     s16 *vol;
     s16 *sur;
-    s32 *vol32;
-    u8 *base = (u8 *)&lbl_80426B88;
-    s32 left;
-    s32 right;
-    s32 invLeft;
-    s32 invRight;
-
-    left = M2C_FIELD(arg0, s32 *, 0x18);
-    right = M2C_FIELD(arg0, s32 *, 0x1C);
-    invLeft = 0x7F - left;
-    invRight = 0x7F - right;
+    AiTables *tables = &lbl_80426B88;
+    s32 left = M2C_FIELD(arg0, s32 *, 0x18);
+    s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
+    s32 invLeft = 0x7F - left;
+    s32 invRight = 0x7F - right;
     if (lbl_8057069C == 3) {
-        vol = (s16 *)(base + 0x990);
-        sur = (s16 *)(base + 0xA90);
+        vol = tables->volume16;
+        sur = tables->surround;
         M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
         M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
         M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
@@ -5406,11 +5400,11 @@ void fn_80342930(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = sur[invLeft];
         M2C_FIELD(arg0, s32 *, 0x38) = sur[left];
     } else {
-        vol32 = (s32 *)(base + 0x790);
-        M2C_FIELD(arg0, s32 *, 0x24) = vol32[left];
-        M2C_FIELD(arg0, s32 *, 0x28) = vol32[invLeft];
-        M2C_FIELD(arg0, s32 *, 0x2C) = vol32[invRight];
-        M2C_FIELD(arg0, s32 *, 0x30) = vol32[right];
+        s32 *vol = tables->volume;
+        M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
+        M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
+        M2C_FIELD(arg0, s32 *, 0x30) = vol[right];
         M2C_FIELD(arg0, s32 *, 0x34) = 0;
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
@@ -16051,13 +16045,8 @@ M2C_UNK SIGetType(s32 chan) {
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-static SiXY_80435848 XYNTSC_80435848[12] = {
-    {0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}
-};
-static SiXY_80435848 XYPAL_80435878[12] = {
-    {0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}
-};
-static char SiSamplingRateMsg_804358A8[56] = "SISetSamplingRate: unknown TV format. Use default.";
+typedef struct SiXYTables_80435848 { SiXY_80435848 ntsc[12]; SiXY_80435848 pal[12]; char msg[56]; } SiXYTables_80435848;
+extern SiXYTables_80435848 XYNTSC_80435848;
 M2C_UNK SISetSamplingRate(s32 msec) {
     extern s32 SamplingRate_80570830;
     s32 OSDisableInterrupts();
@@ -16078,15 +16067,15 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     case 0:
     case 2:
     case 5:
-        xy = XYNTSC_80435848;
+        xy = XYNTSC_80435848.ntsc;
         break;
     case 1:
-        xy = XYPAL_80435878;
+        xy = XYNTSC_80435848.pal;
         break;
     default:
-        OSReport(SiSamplingRateMsg_804358A8);
+        OSReport(XYNTSC_80435848.msg);
         rate = 0;
-        xy = XYNTSC_80435848;
+        xy = XYNTSC_80435848.ntsc;
         break;
     }
     SISetXY(((*(volatile u16 *)0xCC00206C & 1) + 1) * xy[rate].line, xy[rate].count);
@@ -17009,7 +16998,7 @@ void fn_8035C260(void) {
 }
 
 #pragma dont_inline on
-#pragma push
+#pragma opt_lifetimes off
 void fn_8035C270(void) {
     extern u8 lbl_804FB5E0[96];
     extern u8 lbl_804FB640[64];
@@ -17046,9 +17035,9 @@ void fn_8035C270(void) {
     }
     fn_80302F40(lbl_804FB5E0);
     do {
-    } while (!lbl_805708E0);
+    } while (lbl_805708E0 == 0);
 }
-#pragma pop
+#pragma opt_lifetimes reset
 
 #pragma global_optimizer off
 #pragma opt_common_subs off
