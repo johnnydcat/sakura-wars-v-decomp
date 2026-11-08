@@ -1994,11 +1994,15 @@ M2C_FIELD((u8*)M2C_FIELD(arg0,void **,40)+index,f32*,4)=weight*input[1]+M2C_FIEL
 void fn_803898D0(Mesh803898D0 *dst, const Mesh803898D0 *src) {
 #pragma dont_inline on
 void fn_8039EBFC();
-u32 count;
 void *vertices;
-M2C_FIELD(dst,u32*,0)=M2C_FIELD(src,u32*,0);
-M2C_FIELD(dst,u32*,4)=M2C_FIELD(src,u32*,4);
-M2C_FIELD(dst,u32*,8)=M2C_FIELD(src,u32*,8);
+u32 unk4;
+u32 count;
+count=M2C_FIELD(src,u32*,0);
+unk4=M2C_FIELD(src,u32*,4);
+vertices=M2C_FIELD(src,void**,8);
+M2C_FIELD(dst,u32*,0)=count;
+M2C_FIELD(dst,u32*,4)=unk4;
+M2C_FIELD(dst,void**,8)=vertices;
 M2C_FIELD(dst,u32*,12)=M2C_FIELD(src,u32*,12);
 M2C_FIELD(dst,u32*,16)=M2C_FIELD(src,u32*,16);
 M2C_FIELD(dst,u32*,20)=M2C_FIELD(src,u32*,20);
@@ -2010,8 +2014,6 @@ M2C_FIELD(dst,u32*,40)=M2C_FIELD(src,u32*,40);
 M2C_FIELD(dst,u32*,44)=M2C_FIELD(src,u32*,44);
 M2C_FIELD(dst,u32*,48)=M2C_FIELD(src,u32*,48);
 M2C_FIELD(dst,u32*,52)=M2C_FIELD(src,u32*,52);
-count=dst->count;
-vertices=dst->vertices;
 if(vertices) { dst->vertices=(void*)fn_80388CF0(count*16); fn_8039EBFC(dst->vertices,vertices,count*16); }
 if(src->colors) { dst->colors=(void*)fn_80388CF0(src->count*4); fn_8039EBFC(dst->colors,src->colors,src->count*4); }
 if(src->texcoords) { dst->texcoords=(void*)fn_80388CF0(src->count*8); fn_8039EBFC(dst->texcoords,src->texcoords,src->count*8); }
@@ -2884,10 +2886,10 @@ void fn_8038BBFC(void *arg0, void *original) {
 u8 *fn_8038BD7C(void *arg0, u8 *arg1) {
     void fn_8039EBFC();
     extern u8 lbl_8056D908[];
-    u16 spA;
-    u16 sp8;
     u16 a;
     u16 b;
+    u16 spA;
+    u16 sp8;
     s32 i;
     u16 *p;
 
@@ -10005,9 +10007,8 @@ M2C_UNK fn_8039B1FC(void) {
     void fn_8039BF98(void);
     void fn_8039B950(void);
     u8 *p = (u8 *) lbl_8056E020;
-    s32 i = 0;
 
-    fn_8039EBF0((M2C_UNK) (p + i), 0x400);
+    fn_8039EBF0((M2C_UNK) (p + 0), 0x400);
     fn_8039EBF0((M2C_UNK) (p + 0x400), 0x80);
     fn_8039EBF0((M2C_UNK) (p + 0x480), 0x60);
     fn_8039EBF0((M2C_UNK) (p + 0x4E0), 0x54);
@@ -14882,7 +14883,7 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    v.q = SwapU64Local(*arg0);
+    v.q = SwapU64(*arg0);
     M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.q & 3];
     M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
     return 1;
