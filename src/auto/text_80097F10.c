@@ -3,6 +3,7 @@
 #include "common.h"
 typedef struct { s32 x, y, z; } CopyVec3;
 inline void CopyVec3_Set(CopyVec3 *d, const CopyVec3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
+inline void CopyVec3_SetArr(s32 *d, const s32 *s) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; }
 
 void fn_80097F10(void) {
     extern s32 lbl_803EAE60[];
