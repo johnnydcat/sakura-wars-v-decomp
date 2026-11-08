@@ -13444,14 +13444,17 @@ M2C_UNK __OSWriteStateFlags(void *arg0) {
 }
 #pragma global_optimizer reset
 
+#pragma push
+#pragma global_optimizer off
 s32 __OSReadStateFlags(void *arg0) {
     M2C_UNK memcpy(void *,void *,s32);
     extern u32 lbl_804EF020[8];
     M2C_UNK memset(void *,M2C_UNK,M2C_UNK);
     extern char lbl_804353A8[];
     u8 file[0x8C];
-    unsigned sum;
+    u32 sum;
     u32 result;
+    int i;
     if(fn_80347CF0((s32)lbl_804353A8,file,1)==0) {
         result=fn_803471C0((s32 *)file,(s32)lbl_804EF020,0x20);
         fn_80347F90(file);
@@ -13464,12 +13467,8 @@ s32 __OSReadStateFlags(void *arg0) {
         memset(arg0,0,0x20);
         return 0;
     }
-    sum=lbl_804EF020[1]+lbl_804EF020[2];
-    sum+=lbl_804EF020[5];
-    sum+=lbl_804EF020[3];
-    sum+=lbl_804EF020[4];
-    sum+=lbl_804EF020[7];
-    sum+=lbl_804EF020[6];
+    sum=0;
+    for(i=1;i<8;++i) sum += lbl_804EF020[i];
     if(lbl_804EF020[0]!=sum) {
         memset(arg0,0,0x20);
         return 0;
@@ -13477,6 +13476,7 @@ s32 __OSReadStateFlags(void *arg0) {
     memcpy(arg0,lbl_804EF020,0x20);
     return 1;
 }
+#pragma pop
 
 #pragma dont_inline reset
 
