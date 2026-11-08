@@ -375,10 +375,10 @@ s32 fn_80083914(s32 arg0, s32 arg1, void *arg2) {
     u8 *p;
     u8 *tab;
     s32 n;
-    s32 m;
+    u8 *entry;
     s32 q;
     s32 r;
-    u8 *entry;
+    s32 m;
     u8 *found;
     s32 total;
     u8 c;
@@ -397,21 +397,21 @@ s32 fn_80083914(s32 arg0, s32 arg1, void *arg2) {
         return 0x3F;
     }
     q = arg0 / 4;
-    r = arg0 % 4;
     entry = p + M2C_FIELD(tab, s32 *, arg1 * 4);
+    r = arg0 % 4;
     found = NULL;
     total = 0;
     while (found == NULL) {
         c = M2C_FIELD(entry, u8 *, 0);
         if (c == 0) {
             cnt = M2C_FIELD(entry, u8 *, 1);
-            if (total + cnt <= q) {
+            if (cnt + total <= q) {
                 total += cnt;
-                entry = entry + cnt * 3 + 2;
+                entry += cnt * 3 + 2;
             } else {
-                found = entry + (q - total) * 3 + 2;
+                found = (u8 *)((s32)entry + (q - total) * 3 + 2);
             }
-        } else if (total + c <= q) {
+        } else if (c + total <= q) {
             total += c;
             entry += 4;
         } else {
