@@ -796,7 +796,8 @@ static inline void SetExtent_80046DF0(void *arg0, Vec4_80048EF0 *lo, Vec4_80048E
     extern f32 lbl_805713B4;
     f32 z = lbl_805713B0 * fn_8039DF18(hi->z - lo->z);
     f32 y = lbl_805713B0 * fn_8039DF18(hi->y - lo->y);
-    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), lbl_805713B0 * fn_8039DF18(hi->x - lo->x), y, z, lbl_805713B4);
+    f32 x = lbl_805713B0 * fn_8039DF18(hi->x - lo->x);
+    SetVec4_80046DF0(&M2C_FIELD(arg0, f32 *, 0x54), x, y, z, lbl_805713B4);
 }
 
 static inline f32 EvalKey_80046DF0(void *arg0, s32 idx, s32 ofs) {
