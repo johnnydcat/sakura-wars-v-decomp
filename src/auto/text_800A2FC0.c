@@ -21024,7 +21024,7 @@ case 0: {fn_800CED80(arg0); M2C_FIELD(arg0,s32 *,0x4C)++;} break;
 case 1: {
 p=M2C_FIELD(arg0,void **,0x7C);
 if(p && !(M2C_FIELD(p,u32 *,4)&0x80000000)) {
-M2C_FIELD(p,u32 *,4)|=0x10000000;
+M2C_FIELD(p,u32 *,4)=M2C_FIELD(p,volatile u32 *,4)|0x10000000;
 next=M2C_FIELD(arg0,s32 *,0x4C)+1;
 M2C_FIELD(arg0,f32 *,0x44)=lbl_80572008;
 M2C_FIELD(arg0,s32 *,0x4C)=next;
