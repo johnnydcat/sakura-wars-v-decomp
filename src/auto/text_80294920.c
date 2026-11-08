@@ -1244,11 +1244,12 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  u16 yn1,ps,gain,yn2;
  u32 base;
  memcpy(state,arg5,0x20);
- gain=arg5[16];ps=arg5[17];yn1=arg5[18];yn2=arg5[19];
- M2C_FIELD(state, volatile u16 *, 0x26)=yn2;
+ gain=M2C_FIELD(arg5, volatile u16 *, 0x20);ps=M2C_FIELD(arg5, volatile u16 *, 0x22);
+ yn1=M2C_FIELD(arg5, volatile u16 *, 0x24);yn2=M2C_FIELD(arg5, volatile u16 *, 0x26);
  M2C_FIELD(state, volatile u16 *, 0x20)=gain;
  M2C_FIELD(state, volatile u16 *, 0x22)=ps;
  M2C_FIELD(state, volatile u16 *, 0x24)=yn1;
+ M2C_FIELD(state, volatile u16 *, 0x26)=yn2;
  base=arg4;
  if(arg4!=0)base=arg4+0x80000000;
  pos=base*2+2;
