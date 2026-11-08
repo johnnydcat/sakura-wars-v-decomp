@@ -7462,7 +7462,7 @@ void fn_802EA154(void) {
  switch((s32)opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
- default:status=31;fn_802E9BBC(opcode,&status,1);break;
+ default:fn_802E9BBC((status=31,opcode),&status,1);break;
  }
  fn_802D5CB0((s32)packet);
  fn_802E2A58((void*)2);
@@ -10624,6 +10624,12 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
 
 #pragma push
 #pragma peephole off
+static inline void SetStateStartTimer802F318C(u8 *p, s32 state, s32 type, s32 timeout) {
+    void fn_802D8D90(void *,s16,s32);
+    *(s32 *)(p+4)=state;
+    fn_802D8D90(p+0x10,type,timeout);
+}
+
 void fn_802F318C(void *arg0) {
     void *fn_802D5BC0(s32);
     M2C_UNK fn_802D5CB0(s32);
@@ -15961,7 +15967,7 @@ void fn_803006AC(u16 handle, u32 reason) {
     }
 }
 #pragma push
-#pragma scheduling 740
+#pragma scheduling 821
 void fn_8030083C(u32 handle, u8 *arg1) {
     ConnEntry *fn_80301CC4(u32);
     s32 fn_802F178C(u32, u8 *);
@@ -16530,11 +16536,11 @@ u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
 }
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 604
 u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     s32 i;
     u8 *p;
     u8 type;
+    u8 v;
     arg0[0]=9;
     arg0[1]=M2C_FIELD(arg1,u16*,8)>>8;
     arg0[2]=M2C_FIELD(arg1,u16*,8);
@@ -16548,12 +16554,12 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
         return p;
     }
     switch(arg1[0]) {
-    case 1: arg0[3]=type<<3; p=arg0+4; break;
+    case 1: v=type<<3; p=arg0+4; arg0[3]=v; break;
     case 2: arg0[3]=(type<<3)|1; p=arg0+4; break;
     case 4: arg0[3]=(type<<3)|2; p=arg0+4; break;
     case 8: arg0[3]=(type<<3)|3; p=arg0+4; break;
     case 16: arg0[3]=(type<<3)|4; p=arg0+4; break;
-    default: arg0[3]=(type<<3)|5; arg0[4]=arg1[0]; p=arg0+5; break;
+    default: v=(type<<3)|5; p=arg0+5; arg0[3]=v; arg0[4]=arg1[0]; break;
     }
     for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
     return p;
