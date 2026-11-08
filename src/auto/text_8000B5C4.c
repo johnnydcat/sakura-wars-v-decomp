@@ -720,6 +720,16 @@ static inline u32 PackColor_8002576C(f32 r, f32 g, f32 b, f32 a) {
     return lo | hi;
 }
 
+static inline u32 PackColor_80059708(f32 r, f32 g, f32 b, f32 a) {
+    extern const f32 lbl_805715D0;
+    u32 lo;
+    u32 hi;
+    lo = (u8)(s32)(lbl_805715D0 * r);
+    lo = (lo & ~0xFF00) | (((s32)(lbl_805715D0 * g) << 8) & 0xFF00);
+    hi = ((u8)(s32)(lbl_805715D0 * b) << 16) | ((u8)(s32)(lbl_805715D0 * a) << 24);
+    return lo | hi;
+}
+
 static inline void LoadColor_8002F978(void *self, f32 *p) {
     SetColor_8002F978(self, SwapF32p_8004747C(&p[0]), SwapF32p_8004747C(&p[1]), SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]));
 }
@@ -11176,9 +11186,7 @@ if(M2C_FIELD(arg0,void **,0x84)&&M2C_FIELD(arg0,s32 *,0x80)) {
 lasttex=0;lastmode=-1;
 fn_80362950(ctx);fn_8039E28C((void*)fn_80362980(ctx));fn_8036E2B0();fn_8036E4CC(1,1);
 arr=(Unk8001D20CEntry*)M2C_FIELD(arg0,void **,0x84);fn_8001D2AC(arg0,arr,M2C_FIELD(arg0,u32 *,0x80));fn_8036E664(3);
-j=0;
-scale=lbl_80570FA8;
-for(;j<M2C_FIELD(arg0,u32 *,0x80);arr++,j++) {
+for(j=0,scale=lbl_80570FA8;j<M2C_FIELD(arg0,u32 *,0x80);arr++,j++) {
 node=(void*)arr->unk0;
 texture=M2C_FIELD(node,u32 *,0x6C);
 if(lasttex!=texture||lastmode!=M2C_FIELD(node,u32 *,0x70)) {
@@ -34941,9 +34949,10 @@ void fn_80059708(void *arg0, s32 arg1) {
  Vec4_8003EB0C view, direction, side, color;
  Vec4_8003EB0C sum, delta0, delta1;
  Vec4_8003EB0C tview, tsum, tdelta0, tdelta1;
- u8 *node, *previous, *out, *camera;
+ u8 *previous, *node, *out;
  Vec4_8003EB0C *position;
  u32 i;
+ u8 *camera;
  camera=M2C_FIELD(lbl_805709A0,u8 **,0x24);
  fn_803A1240(&tview,camera+0xD0,camera+0xC0);
  view=tview;
