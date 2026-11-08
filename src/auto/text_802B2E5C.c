@@ -1714,6 +1714,34 @@ f32 fn_802B61A0(void *arg0) {
     return M2C_FIELD(arg0, f32 *, 0x54) + (f * m);
 }
 
+f32 fn_802B69A0(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
+void fn_802B7B90();
+extern const f32 lbl_80575244;
+Obj802B42E0 obj;
+f32 rect[4];
+f32 zero;
+zero = lbl_80575244;
+rect[0] = zero;
+rect[1] = zero;
+rect[2] = zero;
+rect[3] = zero;
+obj.head = arg0->head;
+obj.tail.unk40 = arg0->tail.unk40;
+obj.tail.unk42 = arg0->tail.unk42;
+obj.tail.unk43 = arg0->tail.unk43;
+obj.tail.unk44 = arg0->tail.unk44;
+obj.tail.unk48 = arg0->tail.unk48;
+obj.tail.unk4C = arg0->tail.unk4C;
+obj.tail.unk50 = arg0->tail.unk50;
+obj.tail.unk54 = arg0->tail.unk54;
+obj.tail.unk58 = arg0->tail.unk58;
+obj.tail.unk5C = arg0->tail.unk5C;
+obj.tail.unk60 = arg0->tail.unk60;
+((M2C_UNK (*)(void *, void *, s32, s32))fn_802B7B90)(&obj, rect, arg1, arg2);
+fn_802B31E0(&obj, 0);
+return rect[2] - rect[0];
+}
+
 f32 fn_802B6AF0(const Obj802B42E0 *arg0, s32 arg1, s32 arg2) {
 void fn_802B7B90();
 extern const f32 lbl_80575244;
