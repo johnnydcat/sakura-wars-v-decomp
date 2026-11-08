@@ -11058,8 +11058,11 @@ static inline void InitPoolOrder_802D5750(u8 *base) {
  base[0x28A80]=2; base[0x28A81]=3; base[0x28A82]=4;
  k=5; base[0x28A87]=k;
 }
+#pragma push
+#pragma opt_propagation on
 void fn_802D5750(void) {
- u8 k;
+ u8 k,c,b,a;
+u8 *order;
  u8 *base=lbl_804AC628+0x54;
  u8 *first;
 u8 i;
@@ -11096,10 +11099,12 @@ row=base+j*16;
  fn_802D5530(2,0x294,0x2D,base+0x1C78);
  fn_802D5530(3,0x708,0x1E,base+0x9298);
  fn_802D5530(4,0x2000,9,base+0x166F0);
- k=0; base[0x28A7E]=k;
-k=1; base[0x28A7F]=k; base[0x28A80]=2;
- base[0x28A81]=3; base[0x28A82]=4; k=5; base[0x28A87]=k;
+ order=base+0x28A7E;
+k=0; order[0]=k;
+k=1; order[1]=k; a=2; order[2]=a;
+ b=3; order[3]=b; c=4; order[4]=c; k=5; order[9]=k;
 }
+#pragma pop
 #pragma pop
 
 void fn_802D5A00(void *arg0) {
