@@ -534,8 +534,8 @@ static inline void Params_Copy3(Params *q, const Params *p) {
     q->f[6] = f6;
     q->f[7] = f7;
     q->f[8] = f8;
-    q->i[0] = i0;
-    q->i[1] = i1;
+    *(volatile s32 *)&q->i[0] = i0;
+    *(volatile s32 *)&q->i[1] = i1;
     *(volatile s32 *)&q->i[2] = i2;
 }
 
@@ -6375,15 +6375,13 @@ M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
 
     p = arg1;
     sum = 0;
-    i = 0;
-    while (i < arg2) {
-        Params_Copy(&tmp, p);
+    for (i = 0; i < arg2; i++) {
+        Params_Copy3(&tmp, p);
         if (arg3 != 0) {
             fn_8039E5C8((f32 *) &tmp, arg3, (f32 *) arg1);
         }
         sum += fn_803930D4((void *) arg0, &tmp, 1, 0x30, 3);
         p++;
-        i++;
     }
     return sum;
 }
@@ -6413,9 +6411,9 @@ s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
                 x = ((f32 (*)[4]) arg1)[k][0];
                 y = ((f32 (*)[4]) arg1)[k][1];
                 z = ((f32 (*)[4]) arg1)[k][2];
-                vec[2] = z;
-                vec[1] = y;
-                vec[0] = x;
+                ((volatile f32 *)vec)[2] = z;
+                ((volatile f32 *)vec)[1] = y;
+                ((volatile f32 *)vec)[0] = x;
                 if (arg5 != 0) {
                     fn_8039E5C8(vec, arg5, vec);
                 }
@@ -12012,6 +12010,7 @@ u32 fn_8039EC84(u16 *arg0, u32 arg1, u32 arg2, u32 arg3) {
 #pragma scheduling 750
 f32 fn_8039ECE0(void *arg0, s32 arg1) {
     extern f32 lbl_80575B98;
+    s32 type = M2C_FIELD(arg0, u8 *, 1);
     u16 raw;
     f32 fv;
     union {
@@ -12019,9 +12018,7 @@ f32 fn_8039ECE0(void *arg0, s32 arg1) {
         f32 f;
     } out;
     s32 v;
-    s32 type;
 
-    type = M2C_FIELD(arg0, u8 *, 1);
     switch (type) {
     case 2:
         raw = M2C_FIELD(arg0, u16 **, 0xC)[arg1];
