@@ -2020,6 +2020,16 @@ static inline s32 InitTableB_802A4860(void *obj, void *src, s32 *cursor, s32 end
  }
  return 1;
 }
+void fn_8029E540(void*,s32,s32);
+static inline s32 InitHeap_802A4860(void *obj, s32 *cursor, s32 end, s32 count) {
+ s32 start, next, size;
+ start=*cursor;
+ size=count*0xD0;
+ next=(size+start+3)&~3;
+ if(next-end>0) return 0;
+ fn_8029E540((u8*)obj+0xBC,start,size);
+ return 1;
+}
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
 static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
@@ -2043,29 +2053,10 @@ s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  void fn_8029E540(void*,s32,s32);
  s32 info[7]; s32 cursor=arg2;
  s32 end=arg2+arg3;
- s32 next, size, ok, start;
- u32 i; s32 offset;
+ s32 next, size, ok;
  if(!fn_802A4C60(arg0,arg1,&cursor,end))return 0;
-size=fn_802A2610(arg1)*8+4;start=cursor;next=(size+start+3)&~3;
- if(next-end>0)ok=0;
- else{
- M2C_FIELD(arg0,s32*,0x14)=start;cursor=next;
- *M2C_FIELD(arg0,u32**,0x14)=fn_802A2610(arg1);
- for(i=0,offset=0;i<*M2C_FIELD(arg0,u32**,0x14);i++,offset+=8){
- M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+offset,u32*,4)=0;
- M2C_FIELD(M2C_FIELD(arg0,u8**,0x14)+offset,u32*,8)=0;
- }ok=1;
- }if(!ok)return 0;
-size=fn_802A26D0(arg1)*8+4;start=cursor;next=(size+start+3)&~3;
- if(next-end>0)ok=0;
- else{
- M2C_FIELD(arg0,s32*,0x18)=start;cursor=next;
- *M2C_FIELD(arg0,u32**,0x18)=fn_802A26D0(arg1);
- for(i=0,offset=0;i<*M2C_FIELD(arg0,u32**,0x18);i++,offset+=8){
- M2C_FIELD(M2C_FIELD(arg0,u8**,0x18)+offset,u32*,4)=0;
- M2C_FIELD(M2C_FIELD(arg0,u8**,0x18)+offset,u32*,8)=0;
- }ok=1;
- }if(!ok)return 0;
+ if(!InitTableA_802A4860(arg0,arg1,&cursor,end))return 0;
+ if(!InitTableB_802A4860(arg0,arg1,&cursor,end))return 0;
 if(fn_802A2690(arg1,info)){
  if(!InitPool_802A4860(arg0,0x44,&cursor,end,info[0],0x4B4))return 0;
  if(!InitPool_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
