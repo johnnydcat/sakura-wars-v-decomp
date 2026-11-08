@@ -956,9 +956,7 @@ fn_80302E50(M2C_FIELD(arg1,u32*,32)); while(fn_80302E10()!=0){}}
 #pragma global_optimizer off
 #pragma dont_inline on
 void fn_803036E0(void *arg0) {
-    extern u8 lbl_80420088[];
     volatile u32 mail;
-    u8 *base = lbl_80420088;
 
     while (!fn_80302E20()) {
     }
@@ -993,12 +991,12 @@ void fn_803036E0(void *arg0) {
     fn_80302E50(M2C_FIELD(arg0, u16 *, 0x24));
     while (fn_80302E10() != 0) {
     }
-    fn_803030B0((s32) base, arg0);
-    fn_803030B0((s32) (base + 0x20), M2C_FIELD(arg0, u32 *, 0xC));
-    fn_803030B0((s32) (base + 0x50), M2C_FIELD(arg0, u32 *, 0x14));
-    fn_803030B0((s32) (base + 0x80), M2C_FIELD(arg0, u32 *, 0x10));
-    fn_803030B0((s32) (base + 0xB0), M2C_FIELD(arg0, u32 *, 0x1C));
-    fn_803030B0((s32) (base + 0xE0), M2C_FIELD(arg0, u16 *, 0x24));
+    fn_803030B0((s32) "DSP is booting task: 0x%08X\n", arg0);
+    fn_803030B0((s32) "__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", M2C_FIELD(arg0, u32 *, 0xC));
+    fn_803030B0((s32) "__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", M2C_FIELD(arg0, u32 *, 0x14));
+    fn_803030B0((s32) "__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", M2C_FIELD(arg0, u32 *, 0x10));
+    fn_803030B0((s32) "__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", M2C_FIELD(arg0, u32 *, 0x1C));
+    fn_803030B0((s32) "__DSP_boot_task()  : Start Vector  : 0x%08X\n", M2C_FIELD(arg0, u16 *, 0x24));
 }
 #pragma dont_inline reset
 #pragma global_optimizer reset
@@ -2267,7 +2265,7 @@ s32 level,tick,offset;
 u8 *info;
 level=OSDisableInterrupts();
 if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
-else ((u32*)(__ErrorInfo+(lbl_805704A0-1)*0x14))[10]=arg0;
+else {offset=(lbl_805704A0-1)*0x14; M2C_FIELD(__ErrorInfo+offset,u32*,0x28)=arg0;}
 OSRestoreInterrupts(level);
 if(arg0==0x10)fn_80309DF0(0x1234568,(void(*)(s32,s32))fn_80304B20);
 else if(arg0==0x20)fn_80309DF0(0x1234569,(void(*)(s32,s32))fn_80304B20);
