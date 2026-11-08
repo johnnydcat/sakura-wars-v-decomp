@@ -6226,7 +6226,7 @@ s32 fn_803932D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma push
 #pragma dont_inline off
 #pragma use_lmw_stmw off
-#pragma scheduling 7400
+#pragma opt_propagation off
 M2C_UNK fn_80393404(s32 arg0, Params *arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_8039E5C8(f32 *, s32, f32 *);
     Params tmp;
@@ -12937,7 +12937,7 @@ void fn_803A0ED0(f32 *arg0, const f32 *arg1, const f32 *arg2, f32 t) {
 }
 
 typedef union { f64 d; u32 words[2]; } IntFloatA0F2C;
-const f64 lbl_80575C08 = 4503599627370496.0;
+extern const f64 lbl_80575C08;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -12980,8 +12980,7 @@ void fn_803A1018(f32 *arg0, f32 * __restrict arg1, f32 * __restrict arg2) {
     f32 b[3];
     f32 z1, y1, x1, z0, y0, x0;
     if ((s32)arg2 != 0) {
-        x1 = arg2[0]; y1 = arg2[1]; z1 = arg2[2];
-        x0 = arg1[0]; y0 = arg1[1]; z0 = arg1[2];
+        x0 = arg1[0]; x1 = arg2[0]; y0 = arg1[1]; y1 = arg2[1]; z0 = arg1[2]; z1 = arg2[2];
         a[0] = x0; a[1] = y0; a[2] = z0;
         b[0] = x1; b[1] = y1; b[2] = z1;
         fn_80346B20(a, b, a);
