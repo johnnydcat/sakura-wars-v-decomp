@@ -814,7 +814,6 @@ void fn_80295A50(void *arg0, u16 *arg1) {
     void *memcpy(void *, const void *, u32);
     void *memset(void *, s32, u32);
     u16 buf[20];
-    u16 d,c,b,a;
     s32 outer, inner;
     void *obj;
     outer = OSDisableInterrupts();
@@ -823,10 +822,13 @@ void fn_80295A50(void *arg0, u16 *arg1) {
         return;
     }
     switch (M2C_FIELD(arg0,s32 *,0x14)) {
-    case 3:
+    case 3: {
+        u16 d, c, b, a;
         memcpy(buf,arg1,0x20);
-        SetAdpcmState((VoiceAdpcm *)buf,arg1[19],arg1[18],arg1[17],arg1[16]);
+        a=((volatile u16 *)arg1)[16]; b=((volatile u16 *)arg1)[17]; c=((volatile u16 *)arg1)[18]; d=((volatile u16 *)arg1)[19];
+        ((volatile u16 *)buf)[16]=a; ((volatile u16 *)buf)[17]=b; ((volatile u16 *)buf)[18]=c; ((volatile u16 *)buf)[19]=d;
         break;
+    }
     case 1:
         memset(buf,0,0x20);
         buf[16]=0x800;
@@ -1243,7 +1245,10 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  u32 base;
  memcpy(state,arg5,0x20);
  gain=arg5[16];ps=arg5[17];yn1=arg5[18];yn2=arg5[19];
- state[19]=yn2;state[18]=yn1;state[17]=ps;state[16]=gain;
+ M2C_FIELD(state, volatile u16 *, 0x26)=yn2;
+ M2C_FIELD(state, volatile u16 *, 0x20)=gain;
+ M2C_FIELD(state, volatile u16 *, 0x22)=ps;
+ M2C_FIELD(state, volatile u16 *, 0x24)=yn1;
  base=arg4;
  if(arg4!=0)base=arg4+0x80000000;
  pos=base*2+2;
