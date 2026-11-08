@@ -4604,7 +4604,7 @@ void fn_8022F2E8(s32 arg0) {
  fn_802371E4();
  if(M2C_FIELD(arg0,void **,8) && !M2C_FIELD(arg0,s8 *,0x4A)) fn_8023E184(M2C_FIELD(arg0,void **,8));
  fn_802371DC();
- M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,u8 *,2)=0; M2C_FIELD(arg0,s32 *,0x28)=0;
+ M2C_FIELD(arg0,u8 *,1)=1; M2C_FIELD(arg0,s32 *,0x28)=M2C_FIELD(arg0,u8 *,2)=0;
  fn_802371E0(); fn_802371E4(); fn_802371DC();
  if((s32)M2C_FIELD(arg0,u8 *,1)==2 && (s32)M2C_FIELD(arg0,u8 *,2)==1) {
  M2C_FIELD(arg0,u8 *,0x4C)=1;
@@ -25569,7 +25569,7 @@ void fn_8025DC58(void) {
 }
 #pragma use_lmw_stmw reset
 
-static inline s32 *TableAt_8025DD2C(u8 *tbl, s32 off) { return (s32 *)(tbl + off); }
+static inline s32 *TableAt_8025DD2C(s32 (*tbl)[8], s32 n) { return (s32 *)(tbl + n); }
 #pragma push
 #pragma opt_strength_reduction off
 s32 *fn_8025DD2C(s32 *arg0) {
@@ -38546,24 +38546,35 @@ void fn_8027F1F8(void *arg0, s32 arg1, s32 arg2) {
 #pragma push
 #pragma dont_inline off
 #pragma global_optimizer off
-s32 fn_8027F204(void *arg0, s32 *arg1, s32 *arg2) {
-s32 fn_80272BE8(M2C_UNK,M2C_UNK);
-s32 fn_80272D98();
-s32 fn_802865DC(s32,s32,s32);
-s32 value;
-s32 *sub;
-if(fn_80272D98()!=0) return fn_80272BE8(0,0xFF000121);
-sub=GetSub8027F204(arg0);
-*arg1=M2C_FIELD(arg0,s32 *,0x1028);
-value=M2C_FIELD(arg0,s32 *,0x102C);
-*arg2=value;
-if(value==1) return 0;
-if(value==M2C_FIELD(arg0,s32 *,0xEE0)) {
-*arg1+=M2C_FIELD(arg0,s32 *,0xEDC);
-} else if(sub[0]!=0) {
-*arg1+=fn_802865DC(sub[9],value,sub[10]);
-}
-return 0;
+s32 fn_8027F204(void *arg0, s32 *arg1, s32 *arg2)
+{
+  s32 fn_80272BE8(M2C_UNK, M2C_UNK);
+  s32 fn_80272D98();
+  s32 fn_802865DC(s32, s32, s32);
+  s32 value;
+  s32 *sub;
+  if (fn_80272D98() != 0)
+  {
+    return fn_80272BE8(0, 0xFF000121);
+  }
+  *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
+  value = M2C_FIELD(arg0, s32 *, 0x102C);
+  *arg2 = value;
+  if (value == 1)
+  {
+    return 0;
+  }
+  if (value == (M2C_FIELD(arg0, s32 *, 0xEE0)))
+  {
+    *arg1 += M2C_FIELD(arg0, s32 *, 0xEDC);
+    sub = (s32 *) (((char *) arg0) + 0xEB0);
+  }
+  else
+    if (sub[0] != 0)
+  {
+    *arg1 += fn_802865DC(sub[9], value, sub[10]);
+  }
+  return 0;
 }
 #pragma pop
 #pragma push
