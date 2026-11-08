@@ -2892,7 +2892,7 @@ void fn_802DE1E8(s16 arg0, s32 arg1) {
 #pragma pop
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 604
+#pragma scheduling 602
 void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);u8 *p=(u8*)fn_802D5A20(28);if(p){memset(p,0,28);M2C_FIELD(p,u16*,0)=0x170A;M2C_FIELD(p,u16*,16)=11;M2C_FIELD(p,u16*,6)=255;M2C_FIELD(p,u16*,14)=arg1;p[18]=arg2;p[19]=arg3;memcpy(p+20,arg4,8);fn_802D8E14(p+8,arg0);fn_802D92C0((s32)p);}}
 #pragma pop
 #pragma scheduling 750
@@ -3744,12 +3744,11 @@ return 1;
 #pragma scheduling 7400
 u8 fn_802E0BAC(s32 arg0) {
     s32 fn_802E26BC(s32, s32);
-    s32 a = arg0;
-    u8 *p = BtmFindStoredDeviceE0BAC((void *)a);
+    u8 *p = BtmFindStoredDeviceE0BAC((void *)arg0);
     if (p == NULL) return 0;
-    p[0x76] = 0;
-    fn_802E26BC(a, 0);
-    return 1;
+    *(p + 0x76) = FALSE;
+    fn_802E26BC(arg0, FALSE);
+    return TRUE;
 }
 #pragma pop
 static inline u8 *fn_802E0C58_find(void *arg0) {
@@ -5653,7 +5652,7 @@ void fn_802E505C(s32 arg0) {
     p = lbl_804D8ED8 + state * 0x22;
     if (arg0 == 0) {
         status = 4;
-        p[0x4EC] = (u8)status;
+        p[0x4EC] = 4;
     } else {
         status = 5;
     }
@@ -7965,10 +7964,10 @@ void fn_802EB488(u8 *arg0) {
 
 s32 fn_802EB69C(u8 *a,u8 b,u8 c) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- u8 a0,a1,a2; u8 *p=fn_802D5BC0(2); if(!p)return 0;
- M2C_FIELD(p,s16*,2)=8; M2C_FIELD(p,s16*,4)=0;
- a2=a[2]; p[8]=1; a1=a[1]; p[9]=4; a0=a[0]; p[10]=5;
- p[11]=a2;p[12]=a1;p[13]=a0;p[14]=b;p[15]=c;
+ u8 a0,a1,a2; BteCommandPacket *p=fn_802D5BC0(2); if(!p)return 0;
+ p->length=8; p->offset=0;
+ a2=a[2]; p->opcodeLow=1; a1=a[1]; p->opcodeHigh=4; a0=a[0]; p->parameterLength=5;
+ p->parameters[0]=a2;p->parameters[1]=a1;p->parameters[2]=a0;p->parameters[3]=b;p->parameters[4]=c;
  fn_802E96E8(p);return 1;
 }
 
@@ -8055,8 +8054,9 @@ fn_802E96E8(p);return 1;
 }
 #pragma pop
 #pragma push
-#pragma opt_common_subs off
-s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=9;p->data[0]=12;p->offset=0;p->data[1]=4;p->data[2]=6;p->data[3]=a[5];p->data[4]=a[4];p->data[5]=a[3];p->data[6]=a[2];p->data[7]=a[1];p->data[8]=a[0];fn_802E96E8(p);return 1;}
+#pragma global_optimizer on
+#pragma scheduling 604
+s32 fn_802EBCB4(u8 *a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=9;p->offset=0;p->data[0]=12;p->data[1]=4;p->data[2]=6;p->data[3]=a[5];p->data[4]=a[4];p->data[5]=a[3];p->data[6]=a[2];p->data[7]=a[1];p->data[8]=a[0];fn_802E96E8(p);return 1;}
 #pragma pop
 
 #pragma scheduling 7400
@@ -9341,8 +9341,7 @@ u8 fn_802EEDDC(u32 arg0) {
  u8 *base=lbl_804DBB98; u8 *p; s32 offset;
  if(!base[0x400])return 1;
  if(arg0>16 || (offset=arg0*0x34,p=base+offset,!p[0]))return 5;
- M2C_FIELD(p, volatile u8 *, 12) = 1;
- fn_802D8E00(p+0x1C);
+   p[12]=1;fn_802D8E00(p+0x1C);
  if(p[10]!=1)return 4;
  base[offset+12]=1;return fn_802EF1FC(arg0);
 }
@@ -14185,12 +14184,10 @@ void fn_802FB6D4(s32 a,s32 b,s32 c) {
 M2C_UNK fn_802FBED0(s32,s32,s32,s32);
 M2C_UNK fn_802FD1EC(void*,s32);
 void *p=fn_802F88B0(a,b);
-u8 *s;
 if(M2C_FIELD(p,u8*,2)!=2 || (u32)M2C_FIELD(p,u8*,0x68)!=4) return;
-s=(u8*)p+0x5A;
 M2C_FIELD(p,u8*,0x5E)=c==0;
 M2C_FIELD(p,u8*,0x69)|=8;
-fn_802FBED0(a,b,1,(s32)s);
+fn_802FBED0(a,b,1,(s32)p+0x5A);
 fn_802FD1EC(p,0x3C);
 }
 #pragma push
@@ -14492,13 +14489,13 @@ s32 fn_802FC0A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma scheduling 604
 void fn_802FC1BC(void *arg0,s32 arg1,void *arg2) {
 void fn_802FBB48(void*,s32,void*);
+u32 offset=M2C_FIELD(arg2,u16 *,4);
 u8 *src;
 u16 i;
 u8 *dst,*p;
-u32 offset=M2C_FIELD(arg2,u16 *,4);
 if(offset<16) {
-src=(u8*)arg2+8+offset+M2C_FIELD(arg2,u16 *,2)-1;
-dst=(u8*)arg2+8+16+M2C_FIELD(arg2,u16 *,2)-1;
+src=(u8*)arg2+offset+M2C_FIELD(arg2,u16 *,2)+7;
+dst=(u8*)arg2+M2C_FIELD(arg2,u16 *,2)+23;
 for(i=0;i<M2C_FIELD(arg2,u16 *,2);i++) *dst--=*src--;
 M2C_FIELD(arg2,u16 *,4)=16;
 }
