@@ -11043,21 +11043,22 @@ void fn_8039D0B4(s32 arg0, s32 arg1, s32 arg2) {
 
 void fn_8039D0D4(void) {
 void fn_80316660(s32, Color4b, f32,f32,f32,f32);
-extern s32 lbl_8056FC00,lbl_8056FC04;
+extern const s32 lbl_8056FC00;
+extern s32 lbl_8056FC04;
 extern f32 lbl_8056FC08,lbl_80570BC4;
 u32 packed;
 u8 *base=(u8*)lbl_8056E020;
-s32 *state=(s32*)lbl_8056E4A0;
-if(lbl_8056FC00 != 0) {
+u8 *state=lbl_8056E4A0;
+if(lbl_8056FC00) {
 Color4b color;
 s32 *view=lbl_8056E500;
-if(state[2] != 0) {
+if(M2C_FIELD(state,s32*,8)) {
 packed=M2C_FIELD(base,u32*,0xA4);
 color.r=packed;
 color.g=packed>>8;
 color.b=packed>>16;
 color.a=255;
-if(lbl_8056FC04 != 0) {
+if(lbl_8056FC04) {
 lbl_8056FC08=M2C_FIELD(base,f32*,0x28);
 lbl_80570BC4=M2C_FIELD(base,f32*,0x24);
 }
