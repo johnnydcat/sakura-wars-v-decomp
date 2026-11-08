@@ -3837,13 +3837,12 @@ void fn_8038DC5C(void *arg0, s32 arg1, f32 farg0) {
 #pragma auto_inline on
 #pragma inline_depth 8
 #pragma opt_propagation off
-#pragma opt_lifetimes off
 extern "C" s32 fn_8038DC78(void *arg0, u8 *arg1) {
 s32 fn_8039B1D0(s32 *);
 u8 *fn_8039B1D8(u8 *);
 void fn_8039AFEC(u8 *,s32);
 void fn_80382D68(s32,s32);
-u8 *chunk,*data,*p;
+u8 *chunk,*data;
 s32 j;
 u32 w0;
 f32 f;
@@ -3862,6 +3861,7 @@ h0=M2C_FIELD(data,s16*,4); M2C_FIELD(data,s16*,4)=__lhbrx(&h0,0);
 h1=M2C_FIELD(data,s16*,6); M2C_FIELD(data,s16*,6)=__lhbrx(&h1,0);
 f=M2C_FIELD(data,f32*,8); M2C_FIELD(data,u32*,8)=__lwbrx(&f,0);
 w1=M2C_FIELD(data,u32*,28); M2C_FIELD(data,u32*,28)=__lwbrx(&w1,0);
+u8 *p;
 s32 off,half;
 s32 i=0;
 if(M2C_FIELD(data,s16*,4)>0) {
