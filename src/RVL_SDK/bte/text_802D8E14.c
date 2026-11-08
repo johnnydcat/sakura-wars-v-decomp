@@ -9316,7 +9316,7 @@ u8 fn_802EF0A4(void) {
 extern u8 lbl_804DBB98[], lbl_803D7EB8[], lbl_8041D208[], lbl_8041D228[];
 u8 fn_802F10E4(s32, void *);
 void fn_802F1280(u32);
-s32 i; u8 result;
+s32 i; u8 zero;
 lbl_804DBB98[0x346] = 1;
 M2C_FIELD(lbl_804DBB98, u16 *, 0x348) = 0x280;
 lbl_804DBB98[0x364] = 1;
@@ -9330,12 +9330,12 @@ fn_802F1280(0x11);
 if (lbl_804DBB98[0x401] >= 1U) fn_802D8780((void *)0x1E0000, lbl_8041D228);
 return 0xE;
 }
-result=0;
+zero=0;
 for (i = 0; i < 16; i++) {
-lbl_804DBB98[i * 0x34] = 0;
-lbl_804DBB98[i * 0x34 + 0x10] = 0;
+lbl_804DBB98[i * 0x34] = zero;
+lbl_804DBB98[i * 0x34 + 0x10] = zero;
 }
-return result;
+return 0;
 }
 
 #pragma pop
@@ -10640,15 +10640,6 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
 
 #pragma push
 #pragma peephole off
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline void SetStateStartTimer802F318C(u8 *p, s32 state, s32 type, s32 timeout) {
-    void fn_802D8D90(void *,s16,s32);
-    *(s32 *)(p+4)=state;
-    fn_802D8D90(p+0x10,type,timeout);
-}
-#pragma pop
 
 #pragma push
 #pragma dont_inline off
