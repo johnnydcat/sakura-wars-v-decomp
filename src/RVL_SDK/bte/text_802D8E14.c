@@ -10231,12 +10231,6 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
 #pragma pop
 #pragma pop
 
-static inline void BteSetStateStartTimer(void *ccb,u32 state,s32 delay) {
- void fn_802D8D90(void*,s16,s32);
- u8 *timer=(u8*)ccb+0x18;
- M2C_FIELD(ccb,u32*,4)=state;
- fn_802D8D90(timer,3,(s16)delay);
-}
 #pragma global_optimizer off
 void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
  void fn_802F6854(void*);
