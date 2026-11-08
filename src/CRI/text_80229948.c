@@ -22628,6 +22628,8 @@ s32 fn_80257470(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
+#pragma push
+#pragma opt_lifetimes off
 s32 fn_802574C8(s32 arg0, s32 arg1, s32 arg2) {
     extern const s16 lbl_803D1428[];
     s32 e;
