@@ -9046,7 +9046,6 @@ s32 fn_80398D20(void *arg0,s32 arg1,u8 *arg2) {
 void fn_8039EBFC(); void DCFlushRange(void *,u32);
 u8 second[512],first[512];
 u8 *src;
-u16 raw;
 u32 i,index,size,offset;
 u32 flushSize;
 u8 bits;u16 count;
@@ -9079,11 +9078,11 @@ plane1=first;
 for(i=0;i<M2C_FIELD(arg0,u16 *,0x16);i++) {
 if(M2C_FIELD(arg0,u16 *,0x16)>16) index=(i&0xE7)|((i<<1)&0x10)|((i>>1)&8); else index=i;
 {
-u32 v;
-u32 b,g,r;
+u16 raw=((u16 *)arg2)[index];
+u32 v=(u16)__lhbrx(&raw,0);
+u32 b,r,g;
 u8 a;
-u16 out;
-raw=((u16 *)arg2)[index];v=(u16)__lhbrx(&raw,0);
+u32 out;
 a=-((v>>15)&1);
 g=((v>>2)&0xF8)|3; r=((v>>7)&0xF8)|3; b=((v<<3)&0xF8)|3;
 if(a>=0xE0) out=((b<<7)&0x7C00)|((g<<2)&0x3E0)|(0x8000|((r>>3)&31));
@@ -17686,6 +17685,101 @@ void fn_803AABF8(void *arg0) {
                         c->p = 0;
                     }
                 }
+                }
+            }
+        }
+    }
+}
+#pragma pop
+
+#pragma push
+#pragma opt_propagation on
+#pragma opt_lifetimes off
+void fn_803AAD04(void *arg0) {
+    s32 off;
+    u32 i;
+    u32 j;
+    u64 value;
+    union { u64 q; u32 w[2]; } swapped;
+    SwPair sw2;
+    u32 word1, word0;
+    struct {
+        s32 u0;
+        s32 base;
+        s32 u8;
+        s32 uC;
+        s32 u10;
+        s32 u14;
+        s32 u18;
+        s32 u1C;
+        s32 u20[3];
+        u8 u2C[0x34];
+        s32 u60;
+        u8 rest[0x278];
+    } ctx;
+    s32 base;
+    u8 *grp;
+    s32 koff;
+    s32 moff;
+    u8 *ctxe;
+    u32 kind;
+    u8 *set;
+    u32 k;
+    u8 *ent;
+    u32 m;
+    u8 *el;
+    u8 *data;
+    u8 b;
+    u8 *obj;
+    void *res;
+    s32 noff;
+    u32 n;
+    u8 *q;
+
+    base = ((s32 (*)(void))fn_803A27C0)();
+    kind = *(u32 *)arg0 >> 28;
+    for (i = 0, off = 0; i < *(s16 *)((u8 *)arg0 + 4); off += 0x60, i++) {
+        set = *(u8 **)((u8 *)arg0 + 0xC) + off;
+        grp = set + 0x20;
+        for (j = 0; j < 3; j++, grp += 8) {
+            for (k = 0, koff = 0; k < *(u32 *)grp; koff += 0x10, k++) {
+                ent = *(u8 **)(grp + 4) + koff;
+                fn_803A7E00(&ctx, *(s32 *)(set + 4), *(s32 *)((u8 *)arg0 + 0x34));
+                ctx.uC = base + 0x57FFA8;
+                ctxe = (u8 *)&ctx;
+                ctx.base = base;
+                ctx.u1C = base + 0x53FFAC;
+                ctx.u14 = base + 0x59FFA6;
+                ctx.u60 = *(u32 *)ent;
+                for (m = 0, moff = 0; m < *(u32 *)ent; moff += 0x10, ctxe += 0xB4, m++) {
+                    el = *(u8 **)(ent + 4) + moff;
+                    obj = *(u8 **)(el + 8);
+                    if (obj != NULL) {
+                        if (*(u16 *)(el + 2) & 0x4000) {
+                            b = obj[0x36];
+                            *(u8 *)(ctxe + 0x114) = (u32)((b << 8) - b) >> 7;
+                        }
+                        *(s16 *)(ctxe + 0x68) = obj[0x34];
+                    }
+                    res = (void *)fn_803AA5C4(&ctx, kind, *(void **)(el + 0xC));
+                    *(void **)(el + 0xC) = res;
+                    if (res != NULL) {
+                        *(s16 *)((u8 *)res + 4) = fn_803A3048(ctx.u2C, m);
+                        data = *(u8 **)(el + 8);
+                        if (data != NULL) {
+                            value = *(u64 *)(data + 0x10);
+                            word0 = ((u32 *)&value)[0];
+                            swapped.w[1] = __lwbrx(&word0, 0);
+                            word1 = ((u32 *)&value)[1];
+                            swapped.w[0] = __lwbrx(&word1, 0);
+                            *(u64 *)&sw2 = swapped.q;
+                            fn_803A3764(sw2.x, sw2.y, res);
+                        }
+                    }
+                }
+                for (n = 0, noff = 0; n < *(u32 *)(ent + 8); noff += 0xC, n++) {
+                    q = *(u8 **)(ent + 0xC) + noff;
+                    *(s32 *)(q + 8) = fn_803AA668(&ctx, kind, *(s32 *)(q + 8));
                 }
             }
         }
