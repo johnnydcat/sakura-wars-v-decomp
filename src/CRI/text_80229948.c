@@ -11083,14 +11083,13 @@ u8 *msg, *sub;
 u32 now, elapsed, wrap;
 s32 result;
 void (*cb)(s32,u8*,void*);
-sub=(u8*)((u32)p+12);
 if (!arg0) {
 msg=lbl_803CD380+0x118;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-M2C_FIELD(sub,s32*,8)=1;
+sub=p+12; M2C_FIELD(sub,s32*,8)=1;
 result=fn_80308C10((u8*)arg0+0x28);
 M2C_FIELD(sub,s32*,8)=0;
 if(result<0) {
@@ -11112,7 +11111,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(sub,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; sub=p+12; M2C_FIELD(sub,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -11301,8 +11300,6 @@ void fn_8023FD20(void) {
 }
 
 #pragma cplusplus on
-#pragma push
-#pragma opt_register_coloring off
 extern "C" void fn_8023FDC0(void *arg) {
 extern u8 lbl_803CD5B0[88];
 u32 strlen(s8 *);
@@ -11326,10 +11323,9 @@ M2C_FIELD(arg0,u8*,2)=0;
 fn_8022FCC0(M2C_FIELD(arg0,void**,0x28),M2C_FIELD(arg0,s32*,0x14),M2C_FIELD(arg0,s32*,0x18));
 fn_8022F0B0(M2C_FIELD(arg0,void**,0x28),0);
 fn_8022F154(M2C_FIELD(arg0,void**,0x28));
-M2C_FIELD(arg0,u8*,2)=1;
-M2C_FIELD(e,s32*,0x50)=1;
+M2C_FIELD(arg0,bool*,2)=true;
+CriSetEntryActive(e);
 }}
-#pragma pop
 #pragma cplusplus reset
 s32 fn_802404C0(s32,s32,s32,s32,s32);
 void fn_80240B80(void);
@@ -23840,9 +23836,9 @@ s32 fn_80259358(CriBufferOwner *arg0, s32 arg1, s32 arg2) {
     s32 i;
     u8 *buf;
     u8 *self;
-    s32 ret;
-    s32 found;
     s32 n;
+    s32 found;
+    s32 ret;
     s32 size;
 
     self = (u8 *) arg0;
@@ -31058,6 +31054,7 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
 }
 
 #pragma push
+#pragma optimization_level 3
 #pragma dont_inline off
 s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 fn_80272BE8(s32, s32);
@@ -31067,16 +31064,13 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     u8 *entry;
-    u8 (*entries)[0x74]=(u8(*)[0x74])arg0;
-    s32 slot;
     CfgSlot_80270088 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
     }
-    slot=SelectSlot_80270088(arg0);
-    entry=entries[slot];
-    dst=(CfgSlot_80270088 *)&entries[slot][0x13C8];
+    entry = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74;
+    dst = (CfgSlot_80270088 *)(entry + 0x13C8);
     if (M2C_FIELD(entry, s32 *, 0x13B8) != 4) {
         return fn_80272BE8(arg0, 0xFF000409);
     }
@@ -33926,14 +33920,6 @@ static inline s32 IsChannelFree_80278088(void *arg0, s32 kind) {
 }
 
 #pragma global_optimizer off
-static inline s32 StreamDelta_80276340(s32 *sub, s32 *base) {
-void fn_802778A8(void *,void *);
-void fn_8027F824(s32 *,s32 *,s32 *);
-s32 tmp[8]; s32 t, n;
-if (*sub == 0) return 0;
-fn_802778A8(sub + 1, tmp); tmp[6] = 0; fn_8027F824(tmp, &t, &n);
-return t - base[9];
-}
 s32 fn_80276340(void *arg0) {
 void fn_802778A8(void *,void *);
 void fn_8027F824(s32 *,s32 *,s32 *);
@@ -34772,6 +34758,7 @@ s32 fn_80278554(void *arg0, s32 arg1) {
 
 #pragma use_lmw_stmw on
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_802786A8(void *arg0, s32 arg1) {
     s32 fn_80243920(void *, s32, s32);
     void fn_80257DA4(s32, s32);
@@ -34829,6 +34816,7 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     fn_8027C910(arg0, 1, M2C_FIELD(state, s32 *, 0x2C));
     return 0;
 }
+#pragma opt_lifetimes reset
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -42968,6 +42956,7 @@ f64 scale,a,b;
 const f32 *constants=lbl_803D2500;
 s32 i;
 union { f64 d; u32 w[2]; } u;
+s32 j;
 if(lbl_8048A698[1]==1) {
 for(i=0;i<16;i++) {
 dst[0]=src[0]>>15;
@@ -42990,9 +42979,9 @@ src+=16;dst+=16;
 }
 } else {
 scale=M2C_FIELD(constants,const f64*,0x10)/(farValue-nearValue);
-a=(M2C_FIELD(constants,const f64*,0x18)*farValue)*scale;
-b=farValue*((M2C_FIELD(constants,const f64*,0x18)*scale)*nearValue);
-for(i=0;i<256;i++) {
+a=scale*(M2C_FIELD(constants,const f64*,0x18)*farValue);
+b=farValue*(nearValue*(M2C_FIELD(constants,const f64*,0x18)*scale));
+for(j=0;j<256;j++) {
 if(*src==0) *src=1;
 u.w[1]=*src;
 u.w[0]=0x43300000;
@@ -46467,6 +46456,7 @@ memcpy(dst+1395,lbl_80570114+lbl_80415698[38],lbl_80415698[39]-lbl_80415698[38])
 
 #pragma push
 #pragma global_optimizer off
+#pragma opt_lifetimes off
 u8 *fn_80290C60(u8 *arg0) {
 s32 *offset=lbl_80415738;
 u8 *dst=lbl_8048AA20;
