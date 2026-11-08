@@ -7290,30 +7290,6 @@ return 7;
 #pragma global_optimizer reset
 
 #pragma pop
-static inline u8 SaveRegList802CD150(u8 *st, u8 *p) {
- s32 OSDisableInterrupts(void);
- s32 OSRestoreInterrupts(s32);
- M2C_UNK memcpy(void*,void*,s32);
- void *node;
- s32 offset;
- s32 temp;
- u8 i;
- s32 r;
- r=OSDisableInterrupts();
- temp=st[0x12];
- OSRestoreInterrupts(r);
- lbl_804AA480[0x8B8]=temp;
- i=0;
- node=M2C_FIELD(st,void**,0x64);
- while(node) {
-  offset=i*0x46;
-  memcpy(p+offset+1,(u8*)M2C_FIELD(node,void**,0)+0x40,6);
-  memcpy((p+7)+offset,M2C_FIELD(node,void**,0),0x40);
-  node=M2C_FIELD(node,void**,8);
-  i++;
- }
- return i;
-}
 #pragma opt_loads off
 s32 fn_802CD150(void) {
  s32 SCCheckStatus(void);
@@ -11662,13 +11638,15 @@ s32 fn_802D6A90(void) {
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
-s32 index=fn_802D7190();
-s32 bad=0;
-s32 limit,delta;
 s32 current;
+s32 limit,delta;
 TimerGlobals802D69D0 *g;
+s32 bad;
+s32 index;
+index=fn_802D7190();
+bad=0;
 if(arg1<=0)arg1=1;
-arg2=arg1&((-arg2|arg2)>>31);
+arg2=arg2?arg1:0;
 fn_802D71D0();
 #define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
 g=(TimerGlobals802D69D0 *)lbl_804AC628;
