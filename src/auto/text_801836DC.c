@@ -1,9 +1,6 @@
 /* Functions from 0x801836DC to 0x801D1B10, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
-static const s32 table803A1444_0[] = {0,1000,1,1000,2,1000,3,1000,4,1000,5,1000,6,1000,7,1000,8,1000,9,1000,10,1000,11,1000,20,10000,21,10000,23,10000,-1,0};
-static const s32 table803A1444_1[] = {60,100000,61,100000,62,100000,64,100000,65,100000,67,100000,67,100000,69,100000,74,100000,75,100000,-1,0};
-static const s32 table803A1444_2[] = {0,10000,1,10000,2,10000,3,10000,4,10000,5,10000,-1,0};
 
 
 void fn_801C319C(void *);
@@ -21582,12 +21579,12 @@ static inline void *GetUnk88Checked(void *mgr) {
 M2C_UNK fn_801AF384(s32 arg0, s32 arg1) {
     M2C_UNK fn_801605A4(void *, s32, s32, s32, s32);
     extern void *lbl_8056FF88;
-    void *obj;
     void *mgr;
+    void *obj;
 
     mgr = lbl_8056FF88;
     if ((mgr != NULL ? M2C_FIELD(mgr, void **, 0x88) : NULL) != NULL) {
-        obj = M2C_FIELD(mgr != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x88) : NULL, void **, 0x90);
+        obj = *(void **)((mgr != NULL ? M2C_FIELD(lbl_8056FF88, u32 *, 0x88) : 0) + 0x90);
         if (obj != NULL) {
             if (arg1 == 0 || !IsAtIndex(obj, arg0)) {
                 fn_801605A4(obj, arg0, 0, 1, 1);
