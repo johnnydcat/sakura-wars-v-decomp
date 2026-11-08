@@ -31508,7 +31508,7 @@ void fn_800E36EC(void *arg0) {
     state10:
         M2C_FIELD(arg0, s32 *, 0x58) = 10;
         if (fn_800E35D8(arg0) > 1) {
-            if (fn_80092BDC(0, 0x40000000) != 0) {
+            if (PadTrigger(0x40000000) != 0) {
                 fn_8000CD34(6, 0, 0);
                 goto state15;
             }
