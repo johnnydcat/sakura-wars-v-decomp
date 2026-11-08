@@ -6270,6 +6270,7 @@ void fn_800F8CA8(void *arg0) {
     fn_8018CC3C(arg0);
 }
 
+#pragma opt_lifetimes off
 void fn_800F8CE0(void *arg0) {
     extern s32 lbl_8056FFBC;
     u32 i;
@@ -6293,6 +6294,7 @@ void fn_800F8CE0(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0x88)++;
 }
+#pragma opt_lifetimes reset
 #pragma opt_common_subs reset
 #pragma push
 #pragma dont_inline on
@@ -23955,6 +23957,8 @@ inline s32 GetParam_80118D18(void *obj, s32 id) {
 
 #pragma opt_common_subs off
 #pragma opt_propagation off
+#pragma push
+#pragma opt_lifetimes off
 void fn_80118D18(void *arg0) {
     extern void *lbl_8056FF40;
     extern void *lbl_8056FF68;
@@ -24012,6 +24016,7 @@ void fn_80118D18(void *arg0) {
         break;
     }
 }
+#pragma pop
 
 void fn_80118FF8(void *arg0, s32 arg1) {
  M2C_UNK fn_801B2D98(s32,s32,s32);
@@ -41118,7 +41123,7 @@ extern "C" void fn_8013BD84(void *arg0) {
     x = M2C_FIELD(arg0, f32 *, 0xBC);
     y = M2C_FIELD(arg0, f32 *, 0xC0);
     q.x = x;
-    M2C_FIELD(&q, volatile f32 *, 4) = y;
+    q.y = y;
     q.w = M2C_FIELD(arg0, f32 *, 0xC8);
     z = M2C_FIELD(arg0, f32 *, 0xC4);
     q.y = fn_8039E128(lbl_80572DBC);
