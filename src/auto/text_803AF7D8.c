@@ -1860,44 +1860,24 @@ void fn_803B269C(void *arg0, s32 arg1) {
     }
 }
 
-#pragma push
-#pragma opt_common_subs off
+#pragma optimization_level 3
 void fn_803B26D4(FlagObj *arg0) {
-    s32 fn_80253370(s32);
-    void fn_803AFD60(void *);
-    M2C_UNK fn_803B2CF8(void *);
-    void fn_803B2ED4(void *);
-    s32 state;
-
-    if (M2C_FIELD(arg0, u32 *, 4) & 0x40000000) {
-        return;
-    }
-    if (M2C_FIELD(arg0, void **, 0x2C) != NULL) {
-        fn_803AFD60(M2C_FIELD(arg0, void **, 0x2C));
-        if ((M2C_FIELD(arg0, u32 *, 4) & 0x80000000) && !(M2C_FIELD(arg0, u32 *, 4) & 0x10000000)) {
-            if (M2C_FIELD(M2C_FIELD(arg0, FlagObj **, 0x2C), u32 *, 4) & 0x08000000) {
-                M2C_FIELD(arg0, u32 *, 4) &= ~0x80000000;
-            }
-        }
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x7C) != 0) {
-        state = fn_80253370(M2C_FIELD(arg0, s32 *, 0x7C));
-        if ((u32) state > 2) {
-            if (state == 3) {
-                fn_803B2CF8(arg0);
-                arg0->unk4_4 = 1;
-                arg0->unk4_3 = 0;
-                arg0->unk4_17 = 0;
-            } else {
-                fn_80379EB8(lbl_803DC210 + 0x24);
-                M2C_FIELD(arg0, s32 *, 0x1C) = 1;
-                return;
-            }
-        }
-    }
-    fn_803B2ED4(arg0);
+s32 fn_80253370(s32); void fn_803AFD60(void*); M2C_UNK fn_803B2CF8(void*); void fn_803B2ED4(void*);
+s32 state;
+if(M2C_FIELD(arg0,u32*,4)&0x40000000)return;
+if(M2C_FIELD(arg0,void**,0x2C)) {
+fn_803AFD60(M2C_FIELD(arg0,void**,0x2C));
+if((M2C_FIELD(arg0,u32*,4)&0x80000000) && !(M2C_FIELD(arg0,u32*,4)&0x10000000) && (M2C_FIELD(M2C_FIELD(arg0,void**,0x2C),u32*,4)&0x08000000)) M2C_FIELD(arg0,volatile u32*,4)&=~0x80000000;
 }
-#pragma pop
+if(M2C_FIELD(arg0,s32*,0x7C)) {
+state=fn_80253370(M2C_FIELD(arg0,s32*,0x7C));
+if((u32)state>2) {
+if(state==3) {fn_803B2CF8(arg0);arg0->unk4_4=1;arg0->unk4_3=0;arg0->unk4_17=0;}
+else {fn_80379EB8(lbl_803DC210+0x24);M2C_FIELD(arg0,s32*,0x1C)=1;return;}
+}}
+fn_803B2ED4(arg0);
+}
+#pragma optimization_level reset
 s32 fn_803B27B0(s32 arg0) {
     return arg0 + 0x30;
 }
@@ -1967,7 +1947,7 @@ return 1;
 #pragma cplusplus reset
 #pragma dont_inline reset
 
-extern "C" s32 fn_803B296C(void *arg0, void *arg1, void *arg2) {
+s32 fn_803B296C(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8037EEDC(void *, M2C_UNK, M2C_UNK);
     void *temp_r3;
     void *fn_803AFE7C(void *);
