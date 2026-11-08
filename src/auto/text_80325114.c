@@ -384,8 +384,7 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
 }
 #pragma pop
 #pragma push
-#pragma opt_unroll_loops off
-#pragma optimization_level 4
+#pragma optimization_level 2
 void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, s32 arg2) {
 s32 i;
 arg0->unk1=arg0->unk1<(u32)arg2?arg2:arg0->unk1;
