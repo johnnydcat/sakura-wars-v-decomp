@@ -290,20 +290,18 @@ static inline s32 TRKEnableTrace(void) {
     M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) = (M2C_FIELD(gTRKCPUState, u32 *, 0x1F8) | 0x400) & ~0x8000;
     return 0;
 }
-static inline void TRKStepDecrement(void) {
-    extern u8 lbl_8044DF58[24];
-    s32 *s = (s32 *)(u32)lbl_8044DF58;
-
+static inline void TRKStepDecrement(s32 *s) {
     if (s[1] == 0) {
         s[2]--;
     }
 }
 static inline void TRKDoStep(void) {
     M2C_UNK TRKTargetSetStopped(M2C_UNK);
+    extern u8 lbl_8044DF58[24];
     s32 err = TRKEnableTrace();
 
     if (err == 0) {
-        TRKStepDecrement();
+        TRKStepDecrement((s32 *)(u32)lbl_8044DF58);
     }
     TRKTargetSetStopped(0);
 }
@@ -781,17 +779,16 @@ void TRKNubMainLoop(void)
 static inline u8 TRKReadByteAligned(u32);
 static inline void TRKWriteByteAligned(u32, u8);
 #pragma push
-#pragma opt_common_subs on
+#pragma opt_lifetimes off
 M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
-    u32 src = (u32)source;
     u32 dst = (u32)dest;
-    while (n-- != 0) {
+    u32 src = (u32)source;
+    for (; n != 0; n--) {
         u32 db = dst & ~3;
         u32 sb = src & ~3;
         u32 shift = (3 - (dst - db)) * 8;
-        u8 b = *(u32 *)sb >> ((3 - (src - sb)) * 8);
         u32 mask = 255U << shift;
-        u32 val = (u32)b << shift;
+        u32 val = (u32)(u8)(*(u32 *)sb >> ((3 - (src - sb)) * 8)) << shift;
         *(u32 *)db = (*(u32 *)db & ~mask) | (mask & val);
         dst++;
         src++;
@@ -1012,31 +1009,17 @@ static inline void TRKCopyVector(u32 offset) {
 
 #pragma use_lmw_stmw on
 void fn_8022540C(void) {
-    M2C_UNK fn_80224D90(void *, M2C_UNK);
-    M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
-    extern u8 gTRKCPUState[1072];
-    extern s32 lbl_805700A8;
     extern u32 lbl_8040C168[];
-    extern u8 gTRKInterruptVectorTable[];
-    u32 *table;
     s32 i;
     u32 mask;
-    u32 value;
-    u8 *mapped;
 
     mask = *(u32 *) fn_802253A4((u8 *) 0x44);
-    table = lbl_8040C168;
-    i = 0;
-    do {
+    for (i = 0; i <= 0xE; i++) {
         if ((mask & (1 << i)) && (i != 4)) {
-            value = *table;
-            mapped = fn_802253A4((u8 *) value);
-            fn_80224EF0((void *) mapped, gTRKInterruptVectorTable + value, 0x100);
-            fn_80224D90((void *) mapped, 0x100);
+            u32 vec = lbl_8040C168[i];
+            TRKCopyVector(vec);
         }
-        i++;
-        table++;
-    } while (i <= 0xE);
+    }
 }
 #pragma use_lmw_stmw reset
 
@@ -3430,6 +3413,7 @@ if(M2C_FIELD(lbl_8044DF58,s32 *,4)==0 || M2C_FIELD(lbl_8044DF58,s32 *,4)==1) M2C
 TRKTargetSetStopped(0);return 0;
 }
 #pragma opt_common_subs reset
+#pragma opt_lifetimes off
 s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
     extern u8 lbl_8044DF58[24];
 
@@ -3442,6 +3426,7 @@ s32 fn_802291E4(s32 arg0, s32 arg1, s32 arg2) {
     TRKDoStep();
     return 0;
 }
+#pragma opt_lifetimes reset
 
 s32 fn_80229258(void) {
     extern u8 gTRKCPUState[1072];
