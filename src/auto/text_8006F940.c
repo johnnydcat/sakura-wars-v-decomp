@@ -666,14 +666,13 @@ void *fn_800709A8(void *arg0, s32 arg1) {
     return arg0;
 }
 
-static inline void *Ptr80070A14(void *a) { return M2C_FIELD(a, void **, 8); }
 #pragma scheduling 7400
 s32 fn_80070A14(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(void *, ...);
     extern u8 lbl_803E7DD4[20];
-    void *p = M2C_FIELD(arg1, void **, 8);
-    void *q = M2C_FIELD(p, void **, 0x38);
+    void *q;
 
+    q = M2C_FIELD(Ptr80070A14(arg1), void **, 0x38);
     if (q == NULL) {
         fn_8000ED4C(lbl_803E7DD4);
         return 0;
@@ -681,7 +680,6 @@ s32 fn_80070A14(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0x12C) = q;
     return 1;
 }
-#pragma scheduling reset
 
 s32 fn_80070A60(void *arg0, void *arg1) {
     M2C_UNK fn_8000ED4C(void *, ...);
