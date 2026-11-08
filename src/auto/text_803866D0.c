@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+extern s32 lbl_8056E020[];
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -12088,8 +12089,7 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
  return result;
 }
 
-#pragma push
-#pragma opt_prologue off
+#pragma opt_prologue reset
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
  
@@ -12128,7 +12128,6 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  }
  }
 }
-#pragma pop
 
 #pragma dont_inline on
 
