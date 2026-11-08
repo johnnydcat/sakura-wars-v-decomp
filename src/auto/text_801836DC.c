@@ -12478,14 +12478,14 @@ s32 fn_8019DFF8(void) {
     extern const char lbl_803C2668[];
     extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
     extern s32 *lbl_8056FF90;
-    u32 sum;
+    s32 sum;
     s32 i;
 
     lbl_804060D0.a = lbl_8056FF90[0];
     lbl_804060D0.b = lbl_8056FF90[1];
     sum = 0;
     for (i = 0; i < 5; i++) {
-        sum += lbl_804060D0.c[i];
+        sum += (s32)lbl_804060D0.c[i];
     }
     if (sum > lbl_804060D0.b) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
@@ -29650,30 +29650,29 @@ extern "C" s32 fn_801C03C4(void *arg0) {
     s32 var_r3;
     u32 a;
     u32 b;
+    u32 lo;
+    u32 hi;
 
     if (((ActorVt *) arg0)->v24() != 0) {
         return 1;
     }
     var_r3 = 0;
     a = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(lbl_8056FF68, s32 *, 8) + 0xB0) * 4);
-    b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4);
-    {
-        u32 hi = (a >> 4) & 0xF;
-        u32 lo = a & 0xF;
-        if (lo == (b & 0xF) && hi == ((b >> 4) & 0xF)) {
-            var_r3 = 1;
-        }
+    lo = a & 0xF;
+    hi = (a >> 4) & 0xF;
+    if (lo == ((b = *(u32 *) (lbl_8056FF68 + (M2C_FIELD(arg0, s32 *, 0x454) + 0xB0) * 4)) & 0xF) && hi == ((b >> 4) & 0xF)) {
+        var_r3 = 1;
     }
     return var_r3;
 }
 #pragma cplusplus reset
 
+typedef struct {
+    u32 pad : 24;
+    u32 hi : 4;
+    u32 lo : 4;
+} Bits;
 s32 fn_801C0458(void *arg0, void *arg1) {
-    typedef struct {
-        u32 pad : 24;
-        u32 hi : 4;
-        u32 lo : 4;
-    } Bits;
     extern s32 lbl_8056FF68;
     s32 ret;
     s32 ib;
@@ -35522,6 +35521,7 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
             pose++;
         }
     }
+    found = 0;
     if (M2C_FIELD(arg0, s32 *, 0x5C) != 0) {
         node = fn_803AF2EC((void *)M2C_FIELD(arg0, s32 *, 0x5C), (s32)(lbl_803C4D3C + 0x21), 0);
         if (node != NULL) {
@@ -35580,8 +35580,8 @@ s32 fn_801CE60C(void *arg0, s32 arg1, s32 arg2, void *arg3) {
             }
             if (fn_803AD36C((void *)&w) == 0) {
                 s32 n, k;
-                found = 1;
                 n = fn_803AD524((void *)&w, (s32)(lbl_803C4D3C + 0x3F));
+                found = 1;
                 k = 0;
                 while (k < n) {
                     t6.v = (s64)fn_803AD6E0((void *)&w, (s32)(lbl_803C4D3C + 0x3F), k);
