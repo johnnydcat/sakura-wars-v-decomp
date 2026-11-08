@@ -506,6 +506,7 @@ struct VBase4Update {
     virtual void v00(); virtual void v01(s32, f32); virtual void v02(s32, f32); virtual void v03(s32, f32);
     virtual void v04(s32, f32); virtual void v05(s32, f32); virtual void v06(); virtual void v07(s32, f32);
     virtual void v08(); virtual void v09(s32, f32); virtual void v10(s32, f32);
+    virtual void v11(); virtual void v12(u32, f32);
 };
 struct VBase4Args {
     u8 pad[4];
@@ -27770,11 +27771,12 @@ void fn_80047B8C(s32 *arg0) {
 #pragma opt_common_subs off
 void fn_80047B9C(void *arg0) {
 f32 fn_80022DB8(void *,u32);
+extern const f32 lbl_805713D8;
 u32 raw;
 f32 t;
 raw=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 *,0xC);
 t=fn_80022DB8(arg0,((raw>>24)|((raw>>8)&0xFF00))|((raw<<24)|((raw<<8)&0xFF0000)));
-SetScaledVec80047B9C(arg0,M2C_FIELD(arg0,f32 **,0x2C),t);
+SetScaledBiasVec80047B9C(arg0,M2C_FIELD(arg0,f32 **,0x2C),t,lbl_805713D8);
 }
 #pragma pop
 void fn_80047C50(void *arg0) {
@@ -29672,8 +29674,8 @@ void fn_8004C330(void *arg0) {
     u32 count;
     u32 i;
     u32 val;
+    void *entry;
     void (*fn)(void *, u32, f32);
-    void *obj;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
@@ -29684,11 +29686,10 @@ void fn_8004C330(void *arg0) {
     raw = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
     count = ((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
     while (i < count) {
-        val = M2C_FIELD((u8 *) M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 4) + off, u32 *, 0);
-        val = M2C_FIELD((u8 *) M2C_FIELD((u8 *) val + 4, u32 *, 0), u32 *, 0);
-        obj = M2C_FIELD(arg0, void **, 0x30);
-        fn = M2C_FIELD(M2C_FIELD(obj, void ***, 4), void (**)(void *, u32, f32), 0x38);
-        fn(obj, ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), M2C_FIELD(arg0, f32 *, 0x34));
+        entry = *(void **)((u8 *)M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0), void **, 4) + off);
+        val = M2C_FIELD(M2C_FIELD(entry, void **, 4), u32 *, 0);
+        fn = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x30), void ***, 4), void (**)(void *, u32, f32), 0x38);
+        fn(M2C_FIELD(arg0, void **, 0x30), ((val << 24) & 0xFF000000) | ((val << 8) & 0xFF0000) | ((val >> 8) & 0xFF00) | ((val >> 24) & 0xFF), M2C_FIELD(arg0, f32 *, 0x34));
         off += 4;
         i += 1;
     }
