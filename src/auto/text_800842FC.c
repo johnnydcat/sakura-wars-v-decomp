@@ -3,6 +3,8 @@
 #include "common.h"
 
 typedef struct { f32 x, y, z; } Vec3;
+typedef struct { u32 unk0, unk4; Vec3 v; } Entry800842FC;
+typedef struct { Entry800842FC e[9]; u32 pad; Vec3 source[4]; } Table800842FC;
 
 #pragma use_lmw_stmw on
 void fn_800842FC(void) {
