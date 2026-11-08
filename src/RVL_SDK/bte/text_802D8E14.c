@@ -3,6 +3,8 @@
 
 
 
+static inline void BtePutPair(u8 *p, u8 a, u8 b) { p[0] = a; p[1] = b; }
+
 static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
     return message + 4;
@@ -11685,19 +11687,19 @@ pkt[0x15]=M2C_FIELD(arg0,u16*,0x16)>>8;
 pkt[0x16]=0;
 pkt[0x17]=0;
 if(arg1[2]) {
-p[0]=1;p[1]=2;
+p[0]=1,p[1]=2;
 p[2]=M2C_FIELD(arg1,u16*,4);
 p[3]=M2C_FIELD(arg1,u16*,4)>>8;
 p+=4;
 }
 if(arg1[0x20]) {
-p[0]=2;p[1]=2;
+p[0]=2,p[1]=2;
 p[2]=M2C_FIELD(arg1,u16*,0x22);
 p[3]=M2C_FIELD(arg1,u16*,0x22)>>8;
 p+=4;
 }
 if(arg1[6]) {
-p[0]=3;p[1]=0x16;
+p[0]=3,p[1]=0x16;
 p[2]=arg1[8];
 p[3]=arg1[9];
 p[4]=M2C_FIELD(arg1,u32*,0xC);
@@ -11723,7 +11725,7 @@ p[23]=M2C_FIELD(arg1,u32*,0x1C)>>24;
 p+=0x18;
 }
 if(arg1[0x24]) {
-p[0]=4;p[1]=9;
+p[0]=4,p[1]=9;
 p[2]=arg1[0x26];
 p[3]=arg1[0x27];
 p[4]=arg1[0x28];
