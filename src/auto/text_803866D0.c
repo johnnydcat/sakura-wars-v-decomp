@@ -13,6 +13,14 @@ static inline void ReverseElementDC78(void *value, u32 size) {
     }
 }
 #pragma pop
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u8 SwapByteDC78(u8 value) {
+    ReverseElementDC78(&value, sizeof(value));
+    return value;
+}
+#pragma pop
 const f64 lbl_80575C08 = 4503599627370496.0;
 void fn_8038E6EC(s32, s32, s32, s32, s32);
 static inline u16 MergeHalfwordsE594(u16 a, u16 b) { return a | b; }
