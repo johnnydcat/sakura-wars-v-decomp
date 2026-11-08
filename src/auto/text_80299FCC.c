@@ -3465,7 +3465,8 @@ extern "C" void fn_8029FEC0(s32 arg0, u32 arg1, u32 arg2) {
  fn_803519D0(fn_802A7B20()+0x354);
  if(M2C_FIELD(arg0,u8*,0xCC)) {
  for(offset=0;offset<64;offset+=4) {
- void *entry=M2C_FIELD(arg0+offset,void**,0x100);
+ s32 address=arg0+offset;
+ void *entry=M2C_FIELD(address,void**,0x100);
  if(entry && arg1<=M2C_FIELD(entry,u32*,0x1C) && M2C_FIELD(entry,u32*,0x1C)<=arg2) {
  fn_803519D0(fn_802A7B20()+0x354);
  fn_803519D0(fn_802A7B20()+0x354);
