@@ -2296,6 +2296,7 @@ extern "C" s32 fn_80165A94(void *arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0x58) = obj;
     return 1;
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 #pragma cplusplus off
 #pragma dont_inline on
