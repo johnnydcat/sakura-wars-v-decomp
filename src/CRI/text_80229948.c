@@ -14903,16 +14903,13 @@ void fn_80247660(u32 arg0) {
     M2C_UNK fn_80344220(u32);
     extern u8 lbl_80461350[];
     s32 i;
-    s32 j;
+    u32 j;
 
     for (i = 0; i < 0x10; i++) {
         for (j = 0; j < 2; j++) {
             if (arg0 == ((Entry *)lbl_80461350)[i].handle[j]) {
-                s32 col = j * 4;
-                u8 *row = lbl_80461350 + i * 0xE4;
-                u32 *p = (u32 *)(row + col);
-                fn_80344220(p[2]);
-                p[2] = 0;
+                fn_80344220(((Entry *)lbl_80461350)[i].handle[j]);
+                ((Entry *)lbl_80461350)[i].handle[j] = 0;
                 return;
             }
         }
@@ -15678,9 +15675,9 @@ void fn_80249188(void) {
     extern volatile s32 lbl_80462198[];
     extern s32 lbl_80450E24[];
     void (*func)(s32);
-    volatile u16 *entry;
     volatile s32 *p = lbl_80462198;
     s32 tmp;
+    volatile u16 *entry;
 
     entry = (volatile u16 *) &p[0x68 / 4];
     while (p[0x9D8 / 4] == 1) {
@@ -42220,23 +42217,18 @@ s32 fn_802869F0(void *arg0) {
 #pragma opt_propagation off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
-    s32 temp_r10;
-    s32 temp_r11;
-    s32 temp_r31;
-    s32 temp_r9;
-    u32 temp_r5;
-    u32 temp_r8;
+    s32 ay, ax, hy, hx;
 
-    temp_r10 = arg2 / 2 * 2;
-    temp_r11 = arg1 / 2 * 2;
-    temp_r31 = temp_r10 / 2;
-    temp_r9 = temp_r11 / 2;
-    y = (s32) ((temp_r10 * M2C_FIELD(arg0, s32 *, 8)) + (temp_r11 + M2C_FIELD(arg0, s32 *, 4)));
-    yh = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - temp_r10);
-    u = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x18)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x14)));
-    uh = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - temp_r31);
-    v = (s32) ((temp_r31 * M2C_FIELD(arg0, s32 *, 0x28)) + (temp_r9 + M2C_FIELD(arg0, s32 *, 0x24)));
-    vh = (s32) (M2C_FIELD(arg0, s32 *, 0x2C) - temp_r31);
+    ay = arg2 / 2 * 2;
+    ax = arg1 / 2 * 2;
+    hy = ay / 2;
+    hx = ax / 2;
+    y = (ay * M2C_FIELD(arg0, s32 *, 8)) + (ax + M2C_FIELD(arg0, s32 *, 4));
+    yh = M2C_FIELD(arg0, s32 *, 0xC) - ay;
+    u = (hy * M2C_FIELD(arg0, s32 *, 0x18)) + (hx + M2C_FIELD(arg0, s32 *, 0x14));
+    uh = M2C_FIELD(arg0, s32 *, 0x1C) - hy;
+    v = (hy * M2C_FIELD(arg0, s32 *, 0x28)) + (hx + M2C_FIELD(arg0, s32 *, 0x24));
+    vh = M2C_FIELD(arg0, s32 *, 0x2C) - hy;
     M2C_FIELD(arg0, s32 *, 4) = y;
     M2C_FIELD(arg0, s32 *, 0xC) = yh;
     M2C_FIELD(arg0, s32 *, 0x14) = u;
@@ -42505,11 +42497,9 @@ void fn_80287830(void) {
     void fn_80287C70(void);
     Unk8048A038 *p = (Unk8048A038 *)lbl_8048A038;
     UnkInner8048A048 *q;
-    u8 *tbl;
 
     if (p->unk0 < 1) {
-        tbl = lbl_803D2460;
-        p->unk8 = tbl;
+        p->unk8 = lbl_803D2460;
         memset(&p->unk10, 0, 0x528);
         q = &p->unk10;
         q->unk4 = 8;
@@ -42656,7 +42646,6 @@ s32 fn_80287920(u8 *arg0, s32 arg1) {
     return (s32)p;
 }
 #pragma push
-#pragma schedule_mode modulo
 void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u8 *base;
