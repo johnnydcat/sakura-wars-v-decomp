@@ -348,6 +348,18 @@ extern const f64 lbl_805716A8;
 extern const f32 lbl_805716B0;
 #define ABDA_SWAP32(x) ((((x) >> 24) | (((x) >> 8) & 0xFF00)) | (((x) << 24) | (((x) << 8) & 0xFF0000)))
 #define ABDA_SWAP16(x) ((u16) (((x) >> 8) | ((x) << 8)))
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
+static inline u32 ReadBECount299FC(const u32 *p) {
+u32 raw=*p;
+u32 value=raw<<24;
+value=__rlwimi(value,raw,8,8,15);
+value=__rlwimi(value,raw,24,16,23);
+return __rlwimi(value,raw,8,24,31);
+}
+#pragma pop
+
 static inline s32 abda_swap32s(u32 x) { return ABDA_SWAP32(x); }
 
 typedef struct Unk8000D224Sub {
@@ -19357,7 +19369,8 @@ extern "C" void fn_80031CF8(void *arg0) {
  void *obj;
  f32 r;
  if (M2C_FIELD(arg0, u32*, 0) & 0x40000000) goto end;
- if (M2C_FIELD(arg0, u32*, 0) & 0x10000000) {
+ if (!(M2C_FIELD(arg0, u32*, 0) & 0x10000000)) {
+ } else {
   r = M2C_FIELD(arg0, f32*, 0x34);
   ang = fn_80381544(lbl_8057114C * r);
   obj = NULL;
@@ -19389,7 +19402,6 @@ extern "C" void fn_80031CF8(void *arg0) {
   M2C_FIELD(obj, f32*, 0xB8) = z;
   fn_803A1010((u8*)obj + 0x7C, (u8*)arg0 + 0x3C);
  }
- goto end;
 end:
  ;
 #pragma pop
