@@ -6865,14 +6865,17 @@ void fn_803941C8(void) {
     M2C_UNK fn_80316340(s32, M2C_UNK, M2C_UNK);
     M2C_UNK fn_803164D0(s32, M2C_UNK, M2C_UNK, M2C_UNK);
     extern u8 lbl_8056DE54[156];
-    extern s32 lbl_8056FBA8;
+    extern const s32 lbl_8056FBA8;
     extern Color4b lbl_80570B00;
     M2C_UNK fn_80316170(M2C_UNK, Color4b *);
+    Color4b sp8;
+    u8 *base;
+    s32 temp_r30;
 
     if (lbl_8056FBA8 != 0) {
-        u8 *base = lbl_8056DE54;
-        s32 temp_r30 = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
-        Color4b sp8 = lbl_80570B00;
+        base = lbl_8056DE54;
+        temp_r30 = fn_80393BFC(0, M2C_FIELD(base, s32 *, 0x94));
+        sp8 = lbl_80570B00;
         fn_80316170(2, &sp8);
         fn_80316340(temp_r30, 0, 0);
         fn_803164D0(temp_r30, 0xFF, 0xFF, 0xFF);
@@ -6880,7 +6883,7 @@ void fn_803941C8(void) {
         fn_80316070(temp_r30, 7, 2, 0, 7);
         fn_803160B0(temp_r30, 0, 0, 0, 1, 0);
         fn_80316110(temp_r30, 0, 0, 0, 1, 0);
-        M2C_FIELD(base, s32 *, 0x94)++;
+        M2C_FIELD(base, s32 *, 0x94) += 1;
     }
 }
 #pragma opt_lifetimes reset
