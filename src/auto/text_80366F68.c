@@ -4393,6 +4393,21 @@ void fn_8036E29C(void) {
 }
 
 #pragma opt_lifetimes off
+static inline void Sound_finishCtx(s32 *ctx, s32 val) {
+    extern s32 lbl_805709F8;
+    extern s32 lbl_805709FC;
+    extern s32 lbl_80570A00;
+
+    ctx[3] = val;
+    ctx[0] = 0;
+    ctx[1] = 0;
+    ctx[4] = 0;
+    ctx[5] = 0;
+    lbl_805709F8 = 1;
+    lbl_805709FC = (s32) ctx;
+    lbl_80570A00 = 0;
+}
+
 s32 fn_8036E2B0(void) {
     void *fn_80362AA4(s32, s32, s32);
     s32 fn_80372F34(s32);
@@ -4401,8 +4416,11 @@ s32 fn_8036E2B0(void) {
     extern s32 lbl_805709F8;
     extern s32 lbl_805709FC;
     extern s32 lbl_80570A00;
-    void *obj;
-    s32 ctx;
+    typedef struct Slot { s32 *unk0; void *unk4; } Slot;
+    typedef struct Obj { u8 pad[8]; Slot *slot; } Obj;
+    typedef struct Ctx { s32 unk0, unk4, unk8, unkC, unk10, unk14; } Ctx;
+    Obj *obj;
+    Ctx *ctx;
     s32 mgr;
 
     mgr = lbl_805709A0;
@@ -4410,25 +4428,25 @@ s32 fn_8036E2B0(void) {
     if (obj == NULL) {
         return 0;
     }
-    ctx = fn_80372F34(0x18);
-    if (ctx == 0) {
-        M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
-        M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
+    ctx = (Ctx *)fn_80372F34(0x18);
+    if (ctx == NULL) {
+        obj->slot->unk4 = NULL;
+        obj->slot->unk0 = 0;
         return 0;
     }
-    M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = (void *) fn_8036E17C;
-    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = ctx;
+    obj->slot->unk4 = (void *) fn_8036E17C;
+    obj->slot->unk0 = (s32 *) ctx;
     M2C_FIELD(mgr, s32 *, 0x124) = 1;
-    M2C_FIELD(ctx, s32 *, 8) = M2C_FIELD(mgr, s32 *, 0x120);
+    ctx->unk8 = M2C_FIELD(mgr, s32 *, 0x120);
     M2C_FIELD(mgr, s32 *, 0x184) = 1;
     fn_80369F88((Struct80369F88 *) M2C_FIELD(mgr, s32 *, 0x180));
-    M2C_FIELD(ctx, s32 *, 0xC) = M2C_FIELD(mgr, s32 *, 0x180);
-    M2C_FIELD(ctx, s32 *, 0) = 0;
-    M2C_FIELD(ctx, s32 *, 4) = 0;
-    M2C_FIELD(ctx, s32 *, 0x10) = 0;
-    M2C_FIELD(ctx, s32 *, 0x14) = 0;
+    ctx->unkC = M2C_FIELD(mgr, s32 *, 0x180);
+    ctx->unk0 = 0;
+    ctx->unk4 = 0;
+    ctx->unk10 = 0;
+    ctx->unk14 = 0;
     lbl_805709F8 = 1;
-    lbl_805709FC = ctx;
+    lbl_805709FC = (s32) ctx;
     lbl_80570A00 = 0;
     return 1;
 }
@@ -13207,17 +13225,22 @@ void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
   f32 c;
   f32 k;
   f32 base0;
-  f32 new_var;
   f32 one;
   f32 d;
   f32 e;
   f32 d1, e1, d2, e2;
+  f32 wb;
+  f32 wa;
+  f32 wp;
   base0 = M2C_FIELD(arg3, f32 *, 8);
   k = lbl_805757DC;
   c = lbl_805757F0;
   one = lbl_805757D0;
   d = base0 - (M2C_FIELD(arg1, f32 *, 8));
-  w = lbl_805757EC - (((M2C_FIELD(arg3, f32 *, 0)) - (new_var = M2C_FIELD(arg2, f32 *, 0))) / (lbl_805757D8 * ((M2C_FIELD(arg3, f32 *, 0)) - (M2C_FIELD(arg1, f32 *, 0)))));
+  wb = M2C_FIELD(arg3, f32 *, 0);
+  wa = M2C_FIELD(arg1, f32 *, 0);
+  wp = M2C_FIELD(arg2, f32 *, 0);
+  w = lbl_805757EC - ((wb - wp) / (lbl_805757D8 * (wb - wa)));
   scale = one - (M2C_FIELD(arg3, f32 *, 0x44));
   base1 = M2C_FIELD(arg3, f32 *, 0xC);
   base2 = M2C_FIELD(arg3, f32 *, 0x10);
