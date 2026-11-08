@@ -2197,20 +2197,22 @@ void fn_802DE3E0(void*,s32,void*);
 void fn_802DEAF0(void*,s32,u16,void*,s32,s32);
 s32 fn_802DEBAC(void*,u32);
 u8 fn_802EE9E0(void*,u16,u8*);
-u8 sp9; u8 sp8; u8 *p;
-sp8=16; p=*(u8**)(lbl_804D8CA8+0x210);
-if(arg0==0) {
+u8 sp9; u8 sp8; u8 *p; u8 status;
+p=*(u8**)(lbl_804D8CA8+0x210);
+sp8=16;
+if(arg0!=0) goto done;
 if(p[0x14]) arg1=arg1|0x8000;
 if((u8)lbl_80570448>=4U) fn_802D87E0((void*)0x503,lbl_8041ABA8,(u32)p,arg0,arg1);
 if((u8)fn_802DEBAC(p,arg2[0x64])!=0) {
 if(p[0x16]==255) {
-if((sp8=fn_802EE9E0(p+8,arg1,&sp9))==0) {
+status=fn_802EE9E0(p+8,arg1,&sp9);sp8=status;
+if(status==0) {
 (lbl_804D8CA8+sp9)[0x214]=p[0x12];
 fn_802DEAF0(p,sp9,arg1,arg2+0x68,arg2[0x64],p[0x15]);
 } else p[0x15]=0;
 }
 } else sp8=255;
-}
+done:
 fn_802D9560((void**)(lbl_804D8CA8+0x228));
 fn_802DE3E0(p,0x1707,&sp8);
 }
@@ -13141,6 +13143,8 @@ default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C
 #pragma switch_tables on
 #pragma scheduling reset
 #pragma switch_tables on
+#pragma scheduling 750
+#pragma switch_tables on
 void fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     void fn_802D87A0(void *, const void *, u32);
@@ -15326,7 +15330,7 @@ u8 *fn_802FF1D0(u8 *out,u16 count,u8 *entry) {
 #pragma pop
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 604
+#pragma scheduling 750
 void fn_802FF2BC(ConnEntry *arg0,u8 arg1,void *arg2) {
 void *fn_802D5BC0(s32);
 void fn_80300DD4(ConnEntry*,u16);
