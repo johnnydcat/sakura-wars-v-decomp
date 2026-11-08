@@ -11843,8 +11843,8 @@ extern "C" void fn_80102964(void *arg0, s32 arg1) {
         }
         break;
     case 0x2E:
-        { void *obj;
-        for (u32 i = 0; i < n; ++i) {
+        { u32 i; void *obj;
+        for (i = 0; i < n; ++i) {
             obj = *objs;
             fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725C4, lbl_805725BC, lbl_805725BC);
             fn_801AF724(owner, M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 0x90), M2C_FIELD(obj, s32 *, 0x90), 0, 1, lbl_805725C8, lbl_805725BC, lbl_805725BC);
