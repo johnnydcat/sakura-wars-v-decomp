@@ -3278,6 +3278,8 @@ void fn_802DF738(u16 arg0) {
 }
 
 #pragma push
+#pragma global_optimizer off
+#pragma opt_strength_reduction off
 void fn_802DF748(u8 *arg0) {
  M2C_UNK fn_802D8E00(void *);
  void *memcpy(void*,const void*,u32);
@@ -3291,7 +3293,8 @@ void fn_802DF748(u8 *arg0) {
  fn_802D8E00(base+0x5AC);
  *(void (**)(void*))(base+0x5C4)=0;
  if(callback) {
- if((event[1]=*arg0++)==0) {
+ event[1]=*arg0;
+ if(*arg0++==0) {
  event[0]=0;
  handle=arg0[0]+(arg0[1]<<8);
  *(u16*)(event+8)=arg0[2]+(arg0[3]<<8);
@@ -12412,7 +12415,8 @@ void fn_802F7458(void *arg0,s32 arg1,u16 arg2,u8 arg3,u8 arg4) {
 }
 #pragma scheduling 750
 #pragma push
-#pragma opt_lifetimes off
+#pragma scheduling reset
+#pragma opt_lifetimes reset
 void fn_802F7608(void *arg0, s32 arg1, u16 arg2, u8 arg3, u8 arg4) {
     void *fn_802F88B0();
     void fn_802FB374(void *, s32);
