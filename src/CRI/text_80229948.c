@@ -29,11 +29,11 @@ typedef union CriDoubleWords { f64 value; u32 words[2]; } CriDoubleWords;
 #pragma push
 #pragma pool_data on
 #pragma force_active on
-u8 lbl_80471E28[0x28];
-static u8 table802580C8B[0x50];
-static u8 table802580C8C[0x28];
-static u8 table802580C8D[0x28];
 static u8 table802580C8E[0x28];
+static u8 table802580C8D[0x28];
+static u8 table802580C8C[0x28];
+static u8 table802580C8B[0x50];
+u8 lbl_80471E28[0x28];
 #pragma pop
 
 
@@ -14172,7 +14172,9 @@ void fn_80245488(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset
 
+#pragma push
 #pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8*,...);
@@ -14181,8 +14183,10 @@ HookCallback *cb;
 HookCallback *entry;
 void (*unlock)(s32);
 s32 offset;
+s32 callbackOffset;
 if(state->callbacks[0].fn) {
-cb=&state->callbacks[0];
+callbackOffset=0x10;
+cb=(HookCallback *)((u8 *)state+callbackOffset);
 unlock=cb->fn;
 unlock(cb->arg);
 if(state->depth==0) state->state=1;
@@ -14200,11 +14204,12 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-cb=&state->callbacks[1];
+callbackOffset=0x18;
+cb=(HookCallback *)((u8 *)state+callbackOffset);
 cb->fn(cb->arg);
 }
 }
-#pragma opt_common_subs reset
+#pragma pop
 
 M2C_UNK fn_80245738(M2C_UNK arg0) {
     if (lbl_804611A0[arg0].fn != NULL) {
@@ -25676,7 +25681,7 @@ void fn_8025E1F4(void *arg0) {
 void fn_8025E518(void *,s32,s32 *,void *,void *);
 void fn_8025E67C(void *,void *,s32);
 s32 offsets[2];
-s32 a,b,c,e,d;
+s32 b,a,c,e,d;
 s32 a8,a16,b8,b16;
 u8 *q2;
 a=M2C_FIELD(arg0,s32*,0xCDC);
@@ -25685,8 +25690,9 @@ a8=a*8; a*=16; b8=b*8; b*=16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xBFC);
 offsets[1]=b+a*M2C_FIELD(arg0,s16*,0xBFE);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
+{
+u8 *q2=(u8*)arg0+0xAA0;
 a=M2C_FIELD(arg0,s32*,0xCDC);
-q2=(u8*)arg0+0xAA0;
 b=M2C_FIELD(arg0,s32*,0xCE0);
 a8=a*8; a*=16; b8=b*8; b*=16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
@@ -25701,6 +25707,7 @@ M2C_FIELD(q2,s32*,0x1C)=d+8;
 M2C_FIELD(q2,s32*,0x24)=e;
 M2C_FIELD(q2,s32*,0x2C)=e+8;
 fn_8025E67C((u8*)arg0+0xA90,q2,M2C_FIELD(arg0,s32*,0xCEC));
+}
 }
 
 #pragma opt_propagation off
