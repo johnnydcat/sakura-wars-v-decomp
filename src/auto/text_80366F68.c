@@ -6929,7 +6929,7 @@ void fn_8037264C(void) {
 #pragma opt_common_subs off
 s32 fn_80372650(const s32 *arg0) {
     s32 fn_8039AA1C(s32 *);
-
+    extern u8 lbl_8050D7E0[208];
     s32 sp8[6];
     s32 size;
     s32 a;
@@ -6940,10 +6940,10 @@ s32 fn_80372650(const s32 *arg0) {
     sp8[3] = arg0[0x18 / 4];
     sp8[4] = arg0[0x1C / 4];
     sp8[5] = arg0[0x20 / 4];
-    a = (fn_8039AA1C(sp8) + 0x3F) & ~0x3F;
-    size = arg0[0x30 / 4];
+    size = fn_8039AA1C(sp8);
+    a = (size + 0x3F) & ~0x3F;
     M2C_FIELD(lbl_8050D7E0, s32 *, 0xC0) = a;
-    size = a + size;
+    size = a + arg0[0x30 / 4];
     size += (arg0[0x3C / 4] + 0x3F) & ~0x3F;
     return size;
 }
