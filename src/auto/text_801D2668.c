@@ -234,7 +234,6 @@ void fn_801D2AD8(void *arg0, s32 arg1, f32 farg0) {
                     farg0);
     }
 }
-#pragma opt_lifetimes reset
 void fn_801D2BC0(void *arg0, const f32 *arg1, u32 arg2) {
 void fn_80362428(Vert *, s32, s32);
 void fn_803629A8(s32,s32,s32);
