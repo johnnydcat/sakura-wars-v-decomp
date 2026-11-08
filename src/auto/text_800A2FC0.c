@@ -9789,35 +9789,6 @@ void fn_800B5660(void *arg0) {
 #pragma pop
 
 #pragma opt_common_subs off
-static inline void WriteItemsB5738(void *group, void *item) {
-    extern char lbl_803B9430[];
-    void *node;
-    s32 i;
-    if(item) {
-        const char *actionName=lbl_803B9430+0x6E;
-        for(;item;item=M2C_FIELD(item,void**,0x24)) {
-            node=AppendGroupB5738(group, actionName);
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0x18));
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0x1C));
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0x20));
-            AppendFloatB5738(node, M2C_FIELD(item,f32*,4));
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0x14));
-            AppendIntB5738(node, M2C_FIELD(item,s32*,0xC));
-            i=0;
-            if(M2C_FIELD(item,s32*,0x10)>0) {
-                const char *keyName=lbl_803B9430+0x75;
-                for(;i<M2C_FIELD(item,s32*,0x10);i++) {
-                    void *child=AppendGroupB5738(node, keyName);
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0));
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,4));
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,8));
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0xC));
-                    AppendFloatB5738(child, M2C_FIELD(M2C_FIELD(item,u8**,8)+i*0x14,f32*,0x10));
-                }
-            }
-        }
-    }
-}
 void fn_800B5738(void *arg0, void *arg1, const char *arg2) {
     extern char lbl_803B9430[];
     void *item, *node;
