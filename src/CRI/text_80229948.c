@@ -10614,7 +10614,6 @@ return CriOpenNameE338(base,path,found,file);
 #pragma pop
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
-#pragma use_lmw_stmw reset
 
 s32 fn_8023E6C0(void *arg0) {
 extern s32 lbl_80454E30[];
