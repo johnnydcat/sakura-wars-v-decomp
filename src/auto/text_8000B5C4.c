@@ -1,5 +1,6 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
+s32 fn_8038155C();
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);
@@ -1445,9 +1446,12 @@ if(!arg0) return 0;
 M2C_FIELD(arg0,u16*,0)=27;
 M2C_FIELD(arg0,u16*,2)=6;
 if(!fn_8000C5EC(arg0)) return 0;
+p=arg0;
 for(i=0;i<6;i++) {
-p=(u8*)arg0+i*0x8E60;
-for(j=0;j<8;j++) ((struct Entry *)(p+0xD3C4))[j].used=0;
+struct Entry *e=(struct Entry *)(p+0xD3C4);
+e[0].used=0;e[1].used=0;e[2].used=0;e[3].used=0;
+e[4].used=0;e[5].used=0;e[6].used=0;e[7].used=0;
+p+=0x8E60;
 }
 M2C_FIELD(arg0,u8*,0x42A08)=0;
 M2C_FIELD(arg0,u8*,0x530F4)=0;
@@ -35347,7 +35351,7 @@ s32 fn_8005B1CC(void *arg0,f32 arg1) {
  void *data; void *old; void **arr; void *header;
  u32 u10; f32 v10; u32 u0; f32 v0; u32 u4; f32 v4; u32 u8_; f32 v8;
  f32 w, t, z, y, x;
- register void *p;
+ void *p;
  data=M2C_FIELD(arg0,void **,0x2C);
  header=M2C_FIELD(data,void **,0);
  old=M2C_FIELD(arg0,void **,0x68);
@@ -35360,8 +35364,7 @@ s32 fn_8005B1CC(void *arg0,f32 arg1) {
  else M2C_FIELD(arg0,s32 *,0x60)=0;
  }
  arr=M2C_FIELD(header,void ***,4);
- p=arr[M2C_FIELD(arg0,s32 *,0x64)];
- p=M2C_FIELD(p,void **,4);
+ p=M2C_FIELD(arr[M2C_FIELD(arg0,s32 *,0x64)],void **,4);
  M2C_FIELD(arg0,void **,0x68)=p;
  v10=M2C_FIELD(p,f32 *,0x10); u10=__lwbrx(&v10,0); t=*(f32 *)&u10;
  M2C_FIELD(arg0,f32 *,0x6C)=t;
