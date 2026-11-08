@@ -1058,6 +1058,7 @@ static inline void *New80326A(void *arg1) { void *p=(void *)fn_803427D0(lbl_804E
 static inline void *New80326B(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p) p=fn_8032B2C0(p,arg1,&r); return p; }
 static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p) p=fn_8032B880(p,arg1,&r); return p; }
 static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p) p=fn_8032CCD0(p,arg1,&r); return p; }
+static inline void Free8032(void *p) { fn_803427E0(lbl_804E73B8[0], (s32)p); }
 static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p) p=fn_80324FA0(p,arg1,&r); return p; }
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
 switch(tag) {
@@ -1095,11 +1096,10 @@ c=fn_8032F250(lbl_803D8448[5]*angle);
 angle=in->angle;
 s=fn_8032F1D0(lbl_803D8448[5]*angle);
 {
-f32 nx,x,oy,ny,z,d,e,a,b,sy;
-f32 sx=in->sx;
-sy=in->sy;
+f32 nx,x,oy,ny,z,d,e,a,b;
+f32 sx=in->sx, sy=in->sy;
 z=lbl_803D8448[6];
-d=s*sx; a=c*sx; b=sy*-s; e=c*sy;
+b=sy*-s; d=s*sx; a=c*sx; e=c*sy;
 oy=origin.y; x=in->x+origin.x;
 nx=-origin.x; ny=-oy;
 out[0]=a;out[1]=b;out[2]=z;
@@ -2233,13 +2233,13 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
     return arg0;
 }
 
-#pragma opt_strength_reduction off
+#pragma push
+#pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
     void *it;
     void *end;
     void *sp8;
-    void *current;
     DtorObj8032 *child;
 
     if (arg0 != NULL) {
@@ -2247,14 +2247,14 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
         it = M2C_FIELD(arg0, void **, 0x14);
         end = (char *) arg0 + 0x14;
         while (it != end) {
-            current = it;
+            void *current = it;
             it = M2C_FIELD(it, void **, 0);
             sp8 = current;
             fn_80331160((char *) arg0 + 0x10, &sp8);
             if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
                 child = (DtorObj8032 *) ((char *) current - 4);
                 child->~DtorObj8032();
-                fn_803427E0(lbl_804E73B8[0], (s32) child);
+                fn_803427E0(*(s32 *)lbl_804E73B8, (s32) child);
             }
         }
         ((VObj8032A3 *) arg0)->s18(0);
@@ -2269,7 +2269,7 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma opt_strength_reduction reset
+#pragma pop
 
 #pragma cplusplus off
 void fn_8032A530(u8 *arg0, u8 *arg1) {
