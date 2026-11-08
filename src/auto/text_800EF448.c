@@ -311,6 +311,7 @@ extern "C" static inline void ActorVt_v18(void *obj, s32 value) { ((ActorVt *) o
 extern "C" static inline s32 ActorVt_IsActive(void *obj) { return ((ActorVt *) obj)->v25(); }
 extern "C" static inline s32 ActorVt_v21(void *obj) { return ((ActorVt *) obj)->v21(); }
 extern "C" static inline void ActorVt_v45(void *obj, s32 arg) { ((ActorVt *) obj)->v45(arg); }
+extern "C" static inline void ActorApply255DC(void *self, void *actor) { M2C_FIELD(self, s32 *, 0x6C) = 1; M2C_FIELD(actor, s32 *, 0xF0) = M2C_FIELD(self, s32 *, 0x68); M2C_FIELD(actor, u32 *, 0xA4) |= 0x2000000; M2C_FIELD(actor, u32 *, 0xB0) |= 0x40; }
 extern "C" static inline void ActorVt_v48(void *obj) { ((ActorVt *) obj)->v48(); }
 
 extern "C" s32 fn_801CC084(s32);
@@ -29526,8 +29527,8 @@ void fn_801255DC(void *arg0) {
  fn_801B41DC((s32)M2C_FIELD(arg0,void **,0x4C),10);
  fn_801B4214((s32)M2C_FIELD(arg0,void **,0x4C),0x283C);
  ActorVt_v45(M2C_FIELD(arg0,void **,0x4C),3);
- actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(arg0,s32 *,0x6C)=1;
+ actor=M2C_FIELD(arg0,void **,0x4C);
  M2C_FIELD(actor,s32 *,0xF0)=M2C_FIELD(arg0,s32 *,0x68);
  M2C_FIELD(actor,u32 *,0xA4)|=0x2000000;
  M2C_FIELD(actor,u32 *,0xB0)|=0x40;
@@ -44782,10 +44783,10 @@ void fn_8014425C(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+#pragma opt_lifetimes off
 extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     M2C_UNK fn_8019A248(s32, s32);
     M2C_UNK fn_8000D868(s32, s32);
-    M2C_UNK fn_8000ECA8(const char *, ...);
     extern u8 lbl_80401200[];
     extern const u8 lbl_803BF800[];
     s32 base;
@@ -44801,17 +44802,15 @@ extern "C" s32 fn_80144264(s32 arg0, void *arg1) {
     M2C_FIELD(arg0, void **, 0x34) = arg1;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    {
-        s32 *p = (s32 *)(arg0 + 0x186A54);
-        s32 i;
-        for (i = 0; i < 4; i++) {
-            p[i + 1] = 0;
-        }
-        p[0] = 0;
-    }
-    fn_8000ECA8((const char *) lbl_803BF800);
+    M2C_FIELD(arg0, s32 *, 0x186A58) = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A5C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A60) = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A64) = 0;
+    M2C_FIELD(arg0, s32 *, 0x186A54) = 0;
+    fn_8000ECA8((void *) lbl_803BF800);
     return arg0;
 }
+#pragma opt_lifetimes reset
 #pragma cplusplus reset
 void *fn_80144310(void *arg0, s32 arg1) {
     M2C_UNK fn_8000ECA8(void *, ...);
