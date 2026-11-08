@@ -31664,7 +31664,6 @@ M2C_FIELD(arg0,f32*,0x38)=M2C_FIELD(arg0,f32*,0x34);
 }
 }
 
-#pragma opt_lifetimes off
 void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     M2C_UNK fn_8036AF3C(s32, void *, f32);
     s32 fn_8036AFF0(void *, void *, s32);
