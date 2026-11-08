@@ -16045,22 +16045,15 @@ M2C_UNK SIGetType(s32 chan) {
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-#pragma pool_data off
-static SiXY_80435848 XYNTSC_80435848_old[12] = {
-    {0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}
-};
-static SiXY_80435848 XYPAL_80435878_old[12] = {
-    {0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}
-};
-static char SiSamplingRateMsg_804358A8_old[56] = "SISetSamplingRate: unknown TV format. Use default.";
-#pragma pool_data on
 M2C_UNK SISetSamplingRate(s32 msec) {
     extern s32 SamplingRate_80570830;
+    extern SiXY_80435848 XYNTSC_80435848[];
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
     u32 VIGetTvFormat();
     void OSReport(const char *, ...);
     s32 SISetXY(s32, s32);
+    SiXY_80435848 *base = XYNTSC_80435848;
     s32 level;
     SiXY_80435848 *xy;
     u32 rate = msec;
@@ -16074,15 +16067,15 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     case 0:
     case 2:
     case 5:
-        xy = XYNTSC_80435848_old;
+        xy = base;
         break;
     case 1:
-        xy = XYPAL_80435878_old;
+        xy = base + 12;
         break;
     default:
-        OSReport(SiSamplingRateMsg_804358A8_old);
+        OSReport((const char *)(base + 24));
         rate = 0;
-        xy = XYNTSC_80435848_old;
+        xy = base;
         break;
     }
     SISetXY(((*(volatile u16 *)0xCC00206C & 1) + 1) * xy[rate].line, xy[rate].count);
