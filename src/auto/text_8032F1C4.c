@@ -3,6 +3,7 @@
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 extern const f32 lbl_803D84F8[], lbl_803D84FC[];
 extern const f64 lbl_803D8510;
+void fn_80336F20(void*,f32*,s32,s32);
 static inline f32 UnsignedFloat8032F1C4(u32 value) {
     union { f64 d; u32 words[2]; } bits;
     bits.words[0] = 0x43300000;
