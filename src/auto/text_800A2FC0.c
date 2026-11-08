@@ -3490,7 +3490,6 @@ s32 fn_800A8400(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     fn_800A809C(lbl_8056FE40, arg0);
     return 1;
 }
-#pragma optimization_level reset
 s32 fn_800A84D0(void *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(void *, void *);
     extern void *lbl_8056FE40;
