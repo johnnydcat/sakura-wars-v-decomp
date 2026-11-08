@@ -153,14 +153,6 @@ if((p[0x76]&0x80) && fn_8021864C(p+0x1c,address,6)==0) return p;
 return 0;
 }
 #pragma pop
-#pragma push
-#pragma dont_inline off
-static inline void L2capExecConfigReq(void *ccb, u8 *cfg) {
-void fn_802F1CB0(void*,u32,void*);
-cfg[0x24]=0;
-fn_802F1CB0(ccb,0x17,cfg);
-}
-#pragma pop
 extern u8 lbl_8041BFCC[],lbl_8041C01C[];
 #pragma push
 #pragma global_optimizer off
