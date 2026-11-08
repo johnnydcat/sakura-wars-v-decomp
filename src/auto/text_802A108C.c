@@ -2033,7 +2033,7 @@ static inline s32 InitHeap_802A4860(void *obj, s32 *cursor, s32 end, s32 count) 
 M2C_UNK fn_803519D0(s32); M2C_UNK fn_80351AB0(s32);
 void fn_8029CC20(void*,s32,s32,s32);
 static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
- s32 start, next, size;
+ s32 next, start, size;
  s32 lock;
  start=*cursor;
  size=count*elem;
@@ -2055,12 +2055,12 @@ s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  if(!fn_802A4C60(arg0,arg1,&cursor,end))return 0;
  if(!InitTableA_802A4860(arg0,arg1,&cursor,end))return 0;
  if(!InitTableB_802A4860(arg0,arg1,&cursor,end))return 0;
- if(fn_802A2690(arg1,info)){
+ if(!fn_802A2690(arg1,info)) goto done;
  if(!InitPool_802A4860(arg0,0x44,&cursor,end,info[0],0x4B4))return 0;
  if(!InitPool_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
  if(!InitPool_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
  if(!InitHeap_802A4860(arg0,&cursor,end,info[1]))return 0;
- }
+done:
  M2C_FIELD(arg0,void**,0x10)=arg1;
  M2C_FIELD(arg0,s32*,0xE4)=arg2;
  M2C_FIELD(arg0,s32*,0xE8)=arg3;
