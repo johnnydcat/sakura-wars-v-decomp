@@ -161,7 +161,7 @@ static inline void ClearGroupList(GroupList *arg0) {
   node=node->next;
   if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
  }
- if(&group->count!=NULL)fn_802B1800(&group->count,0);
+   if(&group->count!=0)fn_802B1800(&group->count,0);
  }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
@@ -3174,6 +3174,7 @@ if(arg1>0) fn_8000D810((void*)arg0);
 return (s32)arg0;
 #pragma cplusplus reset
 }
+#pragma opt_lifetimes off
 void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 #pragma opt_common_subs reset
@@ -3184,8 +3185,8 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    s32 zero;
     s32 i;
-    void **slot;
 
     fn_80298900();
     value1 = lbl_805750E8;
@@ -3207,11 +3208,12 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    slot=(void **)((u8 *)arg0+0x100);
+    zero = 0;
     for (i = 0; i < 16; i++) {
-        *slot++ = 0;
+        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
     }
 }
+#pragma opt_lifetimes reset
 #pragma opt_common_subs reset
 #pragma scheduling reset
 #pragma opt_common_subs reset
