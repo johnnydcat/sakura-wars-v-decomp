@@ -3,7 +3,7 @@
 extern const f32 lbl_803D84A0[];
 extern u16 lbl_80424088[];
 #pragma cplusplus on
-struct Rect32 { f32 l,t,r,b; Rect32() {} Rect32(f32 a,f32 c,f32 d,f32 e):l(a),t(c),r(d),b(e) {} };
+struct Rect32 { f32 l,t,r,b; Rect32() {} Rect32(f32 a,f32 c,f32 d,f32 e):l(a),t(c),r(d),b(e) {} void Set(f32 a,f32 c,f32 d,f32 e) { l=a; t=c; r=d; b=e; } };
 struct Reader32 { u16 *p; u16 (Reader32::*next)(); };
 struct Context32 { void *writer; u16 *p; s32 a,b,first; };
 struct Font32 {
@@ -323,7 +323,7 @@ extern "C" void fn_8032BD70(void *arg0) {
     u32 fg1, bg1;
     u32 fgWord, bgWord, fgPacked, bgPacked;
     u8 overflow;
-    f32 f0, f1, f2, f3, f4, f5, f6, f7, f29, f28, f30, f31;
+    f32 f1, f0, f2, f3, f4, f5, f6, f7, f29, f28, f30, f31;
     u16 *text;
     s32 result, count, flag, idx, dv;
     u16 *mtext;
@@ -347,8 +347,9 @@ extern "C" void fn_8032BD70(void *arg0) {
         bg0 = M2C_FIELD(arg0, u32 *, 0xDC);
         fn_80325500(&bg, &bg0, M2C_FIELD(arg0, u8 *, 0xCE));
 
+        p=&state;
         flag=0; if(fg!=bg) flag=2;
-        fn_803303B0(&state,flag);
+        fn_803303B0(p,flag);
         fg1 = fg; bg1 = bg;
         fn_80330500(&state, &fg1, &bg1);
 
@@ -397,16 +398,16 @@ extern "C" void fn_8032BD70(void *arg0) {
         switch(dv) { default:f7=tbl[0];break; case 1:f7=tbl[4];break; case 2:f7=tbl[5];break; }
 
         f3 = box[3]; f2 = box[1]; f1 = box[2]; f0 = box[0];
-        f4 = f3 - f2;
-        f5 = f1 - f0;
+        f4 = Sub8032BD70(f3,f2);
+        f5 = Sub8032BD70(f1,f0);
         f3 = M2C_FIELD(arg0, f32 *, 0x50) - f4;
         f1 = M2C_FIELD(arg0, f32 *, 0x4C) - f5;
         f2 = origin[1] + f3 * f7;
         f1 = origin[0] + f1 * f6;
-        box[1] = f2;
         box[0] = f1;
-        box[3] = f2 + f4;
         box[2] = f1 + f5;
+        box[1] = f2;
+        box[3] = f2 + f4;
 
         idx = (u8) (M2C_FIELD(arg0, u8 *, 0xFC) % 3);
         switch(idx) { default:f28=tbl[0];break; case 1:f28=tbl[4];break; case 2:f28=tbl[5];break; }
