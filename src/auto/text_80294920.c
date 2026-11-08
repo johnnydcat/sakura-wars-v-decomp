@@ -587,13 +587,15 @@ s32 fn_80295060(void *arg0, u32 arg1, u32 arg2) {
     return result;
 }
 
-#pragma opt_lifetimes off
+#pragma push
+#pragma opt_propagation off
 s32 fn_80295100(void *arg0) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 fn_80294A30(void *);
-    s32 enabled,format,result;
+    s32 format,enabled;
     u32 pos,address,offset;
+ s32 result;
     void *p;
     enabled=OSDisableInterrupts();
     if(!M2C_FIELD(arg0,void **,0)) { OSRestoreInterrupts(enabled); return 0; }
@@ -610,9 +612,10 @@ s32 fn_80295100(void *arg0) {
         case 2: result=pos-address; break;
         case 1: result=pos-(address>>1); break;
         }
-        result++;
-        OSRestoreInterrupts(enabled);
-        return result;
+        { s32 saved=enabled; enabled=result+1;
+        OSRestoreInterrupts(saved);
+        return enabled; }
+
     }
     p=M2C_FIELD(arg0,void **,0);
     if(p) pos=(M2C_FIELD(p,u16 *,0xA2)<<16)+M2C_FIELD(p,u16 *,0xA4); else pos=0;
@@ -628,7 +631,7 @@ s32 fn_80295100(void *arg0) {
     OSRestoreInterrupts(enabled);
     return result;
 }
-#pragma opt_lifetimes reset
+#pragma pop
 void fn_802952B0(void *arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -819,7 +822,7 @@ void fn_80295A50(void *arg0, u16 *arg1) {
     switch (M2C_FIELD(arg0,s32 *,0x14)) {
     case 3:
         memcpy(buf,arg1,0x20);
-        SetAdpcmState((VoiceAdpcm *)buf,arg1[16],arg1[17],arg1[18],arg1[19]);
+        SetAdpcmState((VoiceAdpcm *)buf,arg1[19],arg1[18],arg1[17],arg1[16]);
         break;
     case 1:
         memset(buf,0,0x20);
@@ -1233,12 +1236,11 @@ void fn_80296CA0(u16 *arg0,u16 *arg1,u16 *arg2,u32 arg3,u32 arg4,u16 *arg5) {
  u32 pos, end;
  s32 nibble;
  u8 byte;
- u16 yn2,yn1,ps,gain;
+ u16 yn1,ps,gain,yn2;
  u32 base;
  memcpy(state,arg5,0x20);
  gain=arg5[16];ps=arg5[17];yn1=arg5[18];yn2=arg5[19];
- state[16]=gain;state[17]=ps;state[18]=yn1;
- state[19]=yn2;
+ state[19]=yn2;state[18]=yn1;state[17]=ps;state[16]=gain;
  base=arg4;
  if(arg4!=0)base=arg4+0x80000000;
  pos=base*2+2;
@@ -1285,12 +1287,12 @@ void fn_80296DE0(void *arg0) {
     M2C_FIELD(temp_r5,u16 *,0x92) = (u16) M2C_FIELD(arg0,u16 *,8);
     var_r6 = -1;
     temp_r7 = M2C_FIELD(arg0,u16 *,0xE);
-    temp_r0 = (temp_r7 - M2C_FIELD(arg0,u16 *,8)) / 96;
+    temp_r0 = (temp_r7 - M2C_FIELD(arg0,volatile u16 *,8)) / 96;
     if (((s16) temp_r0 + ((s16) temp_r0 > 0)) != 0) {
         var_r6 = 1;
     }
-    var_r4 = temp_r7 - (M2C_FIELD(arg0,u16 *,8) + (var_r6 * 0x60));
-    var_r0 = M2C_FIELD(arg0,u16 *,8) + ((s16) temp_r0 * 0x60);
+    var_r4 = temp_r7 - (M2C_FIELD(arg0,volatile u16 *,8) + (var_r6 * 0x60));
+    var_r0 = M2C_FIELD(arg0,volatile u16 *,8) + ((s16) temp_r0 * 0x60);
     if (var_r4 < 0) {
         var_r4 = -var_r4;
     }
@@ -1304,13 +1306,13 @@ void fn_80296DE0(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0,void **,0),s16 *,0x94) = var_r6;
     }
     temp_r6 = M2C_FIELD(arg0,void **,0);
-    temp_r0_2 = M2C_FIELD(arg0,u16 *,8) + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60);
+    temp_r0_2 = M2C_FIELD(arg0,volatile u16 *,8) + (M2C_FIELD(temp_r6,s16 *,0x94) * 0x60);
     if (temp_r0_2 < 0) {
-        M2C_FIELD(temp_r6,s16 *,0x94) = (s16) (-(s32) M2C_FIELD(arg0,u16 *,8) / 96);
+        M2C_FIELD(temp_r6,s16 *,0x94) = (s16) (-(s32) M2C_FIELD(arg0,volatile u16 *,8) / 96);
     } else {
       limit=0xFFFF;
       if (temp_r0_2 > limit) {
-        M2C_FIELD(temp_r6,s16 *,0x94) = (s16) ((limit - M2C_FIELD(arg0,u16 *,8)) / 96);
+        M2C_FIELD(temp_r6,s16 *,0x94) = (s16) ((limit - M2C_FIELD(arg0,volatile u16 *,8)) / 96);
     }
     }
     temp_r4 = M2C_FIELD(arg0,void **,0);
@@ -1700,8 +1702,6 @@ M2C_UNK fn_80297C20(void *arg0, void *arg1) {
     OSRestoreInterrupts(level);
 }
 
-#pragma push
-#pragma opt_propagation off
 void fn_80297CC0(void *arg0) {
  M2C_UNK __register_global_object(void *, void *, void *);
  M2C_UNK fn_802B1960(void *, void *);
@@ -1716,10 +1716,11 @@ void fn_80297CC0(void *arg0) {
  s32 level, level2;
  u8 *self;
  u8 *node;
+ u8 *link;
  void (*callback)(void *, s32, s32);
  if(M2C_FIELD(arg0,s32 *,0x18)) {
  while(M2C_FIELD(arg0,s32 *,0x18)) {
- { u8 *link=M2C_FIELD(arg0,u8 **,0x1C);
+ { link=M2C_FIELD(arg0,u8 **,0x1C);
  callback=M2C_FIELD(link,void (**)(void *,s32,s32),-8);
  node=link-0x40; }
  if(callback) callback(node,1,M2C_FIELD(node,s32 *,0x3C));
@@ -1740,7 +1741,7 @@ void fn_80297CC0(void *arg0) {
  lbl_80570170=1;
  }
  level=OSDisableInterrupts();
- if(M2C_FIELD(node,s32 *,0)) fn_8035A870((s32)M2C_FIELD(node,void **,0));
+ if(M2C_FIELD(node,s32 *,0)) fn_8035A870(M2C_FIELD(link,s32 *,-0x40));
  fn_80294970(node,-1);
  level2=OSDisableInterrupts();
  if(node[0x1D]) { node+=0x40; fn_802B1960(self+0x18,node); }
@@ -1752,7 +1753,9 @@ void fn_80297CC0(void *arg0) {
  }
  }
 }
-#pragma pop
+#pragma dont_inline reset
+#pragma dont_inline reset
+#pragma dont_inline reset
 #pragma dont_inline reset
 #pragma dont_inline reset
 #pragma dont_inline reset
