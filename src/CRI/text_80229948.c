@@ -16043,13 +16043,13 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 void fn_80249CF4(void) {
     
     extern f32 lbl_8046C500[];
-    f32 *a=lbl_8046C500, *b=lbl_8046C500+256, *c=lbl_8046C500+512, *d=lbl_8046C500+768, *e=lbl_8046C500+1024;
+    f32 (*tables)[256]=(f32 (*)[256])lbl_8046C500;
+    f32 *a=tables[0], *b=tables[1], *c=tables[2], *d=tables[3], *e=tables[4];
     s32 i;
-    f32 y, v, luma;
+    f32 y, v;
 
     for (i = 0; i < 0x100; i++) {
-        luma = (f32)(i - 0x10);
-        v = 1.164383f * luma;
+        v = 1.164383f * (f32)(i - 0x10);
         y = 0.5f + v;
         v = -0.391762f * (f32)(i - 0x80);
         b[i] = v;
@@ -34351,11 +34351,11 @@ M2C_FIELD(out,s32*,20)=frame;
 #pragma use_lmw_stmw off
 void fn_802778A8(void *arg0,void *arg1) {
 s32 type,hours,minutes,seconds,frames,field,rate,half;
+type=M2C_FIELD(arg0,s32*,0);
+half=M2C_FIELD(arg0,s16*,0x1E)+M2C_FIELD(arg0,s16*,0x1C);
 hours=M2C_FIELD(arg0,s32*,8);
 minutes=M2C_FIELD(arg0,s32*,0xC);
 seconds=M2C_FIELD(arg0,s32*,0x10);
-type=M2C_FIELD(arg0,s32*,0);
-half=M2C_FIELD(arg0,s16*,0x1E)+M2C_FIELD(arg0,s16*,0x1C);
 rate=lbl_803D1C64[type];
 frames=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x18)+1;
 frames+=half/2;
@@ -37045,6 +37045,7 @@ static inline s32 fn_8027CC84_reset(void *arg0) {
 #pragma push
 #pragma dont_inline off
 #pragma auto_inline on
+#pragma opt_propagation off
 s32 fn_8027CC84(void *arg0) {
     s32 fn_80272BE8(s32, s32);
     s32 fn_80272D98();
