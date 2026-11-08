@@ -3295,7 +3295,7 @@ void fn_801875BC(void *arg0) {
     extern void *lbl_8056FFBC;
     extern s32 lbl_8056FF68;
     void fn_80186EC0(void *);
-    M2C_UNK fn_80187A18(void *, s32);
+    void fn_80187A18(void *, s32);
     void fn_80187B08(void *);
     s32 index;
     void *self;
@@ -14343,17 +14343,17 @@ s32 fn_801A1360(void *arg0, s32 arg1) {
 
 s32 fn_801A1444(void *arg0, s32 arg1) {
     s32 fn_80012194(s32);
-    extern u8 lbl_803C2A90[];
-    u8 *base;
+    extern s32 lbl_803C2A90[];
+    s32 *base;
     s32 *table;
     s32 *found;
 
     base = lbl_803C2A90;
     table = NULL;
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        table = (s32 *)(base + 0);
+        table = base;
     } else if (M2C_FIELD(arg0, u32 *, 0x4C) == 1) {
-        table = (s32 *)(base + 0xD8);
+        table = (s32 *)((u8 *)base + 0xD8);
     }
     arg1 += fn_80012194(M2C_FIELD(arg0, s32 *, 0x118));
     found = fn_801A0478(arg1, table);
@@ -14362,7 +14362,7 @@ s32 fn_801A1444(void *arg0, s32 arg1) {
     }
     table = NULL;
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        table = (s32 *)(base + 0x80);
+        table = (s32 *)((u8 *)base + 0x80);
     }
     found = fn_801A0478(arg1, table);
     if (found != NULL) {
