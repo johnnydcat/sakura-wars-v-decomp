@@ -4081,13 +4081,11 @@ void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *b = (u16 *)arg2;
     u16 x;
     u16 y;
-    u16 z;
 
     while (arg3-- > 0) {
         x = *a++;
         y = *b++;
-        z = x | y;
-        *dst++ = z;
+        *dst++ = x | y;
     }
 }
 #pragma opt_pointer_aliasing reset
@@ -6411,9 +6409,9 @@ s32 fn_803934F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
                 x = ((f32 (*)[4]) arg1)[k][0];
                 y = ((f32 (*)[4]) arg1)[k][1];
                 z = ((f32 (*)[4]) arg1)[k][2];
-                ((volatile f32 *)vec)[2] = z;
-                ((volatile f32 *)vec)[1] = y;
                 ((volatile f32 *)vec)[0] = x;
+                ((volatile f32 *)vec)[1] = y;
+                ((volatile f32 *)vec)[2] = z;
                 if (arg5 != 0) {
                     fn_8039E5C8(vec, arg5, vec);
                 }
