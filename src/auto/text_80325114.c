@@ -740,6 +740,8 @@ void *fn_80326340(struct { u32 size; void *head; } *arg0, s32 arg1) {
 
 #pragma inline_depth(3)
 #pragma cplusplus on
+#pragma push
+#pragma opt_lifetimes off
 extern "C" void fn_803263C0(void *arg0,s32 arg1) {
  ListIter8032 a(0),b(0),c(0);
  Type80326 *wanted=lbl_804E73D0;
@@ -761,6 +763,7 @@ extern "C" void fn_803263C0(void *arg0,s32 arg1) {
  }
  }
 }
+#pragma pop
 #pragma cplusplus reset
 
 #pragma cplusplus off
@@ -1719,7 +1722,7 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
             if (arg1 <= 3) {
                 if (((M2C_FIELD(arg0, u32 *, 0x50) >> 7) & 1) >= 1) {
                     v = M2C_FIELD(arg0, u32 *, 0x4C);
-                    p = (u8 *)(((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14 + (u32)(M2C_FIELD(arg0, u8 **, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
+                    p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
                     c = arg2 < 0 ? 0 : arg2;
                     b = (s16)c > 0xFF ? 0xFF : c;
                     switch (arg1 & 3) {
