@@ -357,8 +357,8 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 typedef struct CriSlot64 { u8 used; u8 pad1; u8 state; u8 pad[0x61]; } CriSlot64;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; CriSlot64 *s=(CriSlot64*)slots;
- for(i=0;i<40;i++) {
-  if(s[i].used==1 && s[i].state==2) return 1;
+ for(i=0;i<40;i++,s++) {
+  if((s32)s->used==1 && (s32)s->state==2) return 1;
  }
  return 0;
 }
@@ -46263,10 +46263,11 @@ else fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-107,a,b,0x9B0);
 }
 lbl_8057010C=-107;return -107;
 }
-n += 0x18;
-r = (r - 1) * 0x30;
 M2C_FIELD(arg1,u8**,0)=p;
-M2C_FIELD(arg1,s32*,4)=M2C_FIELD((u8 *)(n + r),s32*,8);
+{
+u8 *e = (u8 *)(n+0x18) + (r-1)*0x30;
+M2C_FIELD(arg1,s32*,4)=M2C_FIELD(e,s32*,8);
+}
 return 0;
 }
 #pragma pop
