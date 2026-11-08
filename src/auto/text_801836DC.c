@@ -29644,6 +29644,11 @@ void fn_801C0370(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xB0) |= 0x80;
 }
 
+typedef struct {
+    u32 pad : 24;
+    u32 hi : 4;
+    u32 lo : 4;
+} Bits;
 #pragma cplusplus on
 extern "C" s32 fn_801C03C4(void *arg0) {
     extern s32 lbl_8056FF68;
@@ -29667,11 +29672,7 @@ extern "C" s32 fn_801C03C4(void *arg0) {
 }
 #pragma cplusplus reset
 
-typedef struct {
-    u32 pad : 24;
-    u32 hi : 4;
-    u32 lo : 4;
-} Bits;
+
 s32 fn_801C0458(void *arg0, void *arg1) {
     extern s32 lbl_8056FF68;
     s32 ret;
