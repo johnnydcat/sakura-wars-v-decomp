@@ -4819,7 +4819,6 @@ void fn_8039040C(void *arg0, void **arg1) {
 #pragma use_lmw_stmw on
 s32 fn_80390434(void *arg0, void *const *arg1, void *const *arg2, f32 farg0) {
     M2C_UNK fn_8038DE88(s32, void *const *, void *const *, s32, f32);
-    M2C_UNK fn_8038E6EC(s32, s32, s32, s32, s32);
     s32 fn_8038E7DC(void *, void *);
     s32 count;
     s32 result;
