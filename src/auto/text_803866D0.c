@@ -9280,7 +9280,6 @@ void fn_80399F5C(void *arg0, void *arg1, f32 farg0) {
 void fn_80399FB4(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1, f32 farg2) {
     void fn_80399D94(void);
     void fn_80399E34(void);
-    M2C_UNK fn_8038D6C0(void *, void *, void *, f32, f32, f32);
 
     fn_80399D94();
     fn_8038D6C0(arg0, arg1, arg2, farg0, farg1, farg2);
