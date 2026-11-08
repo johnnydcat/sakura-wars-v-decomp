@@ -1261,11 +1261,11 @@ void *fn_80318B20(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" void fn_80318B60(VNode *arg0, void *arg1) {
+extern "C" void fn_80318B60(void *arg0, void *arg1) {
     extern s32 lbl_804E71A8[];
 
     lbl_804E71A8[0] = 0;
-    arg0->v21((u8 *)M2C_FIELD(arg1, void **, 0x10) + 0x10);
+    M2C_FIELD(*(u8 **) arg0, void (**)(void *, u8 *), 0x5C)(arg0, M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
 
 extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
@@ -1357,20 +1357,29 @@ extern "C" void fn_80318E70(VNode *arg0, void *arg1) {
 }
 
 #pragma optimization_level 3
-#pragma opt_loop_invariants off
+#pragma opt_lifetimes off
+static inline void *FindEntry18(VNodeList *self, void *key) {
+void *fn_803312E0(void *,void *);
+void *p=fn_803312E0(&self->list18,NULL);
+while(p!=NULL) {
+if(M2C_FIELD(p,void**,0)==key)break;
+p=fn_803312E0(&self->list18,p);
+}
+return p;
+}
 extern "C" void fn_80318E90(VNodeList *arg0, VSourceList *arg1) {
 void *fn_803312E0(void *,void *);
 void fn_80331270(void *,void *);
 M2C_UNK fn_803427E0(s32,s32);
 M2C_UNK fn_8000D810(void *);
 extern s32 lbl_804E71A8[];
-u8 *end=(u8*)&arg1->next;
-u8 *it=arg1->next;
+void **end=(void**)&arg1->next;
+void **it=(void**)arg1->next;
 u8 *key;
 void *p;
 while(it!=end) {
 p=fn_803312E0(&arg0->list18,NULL);
-key=it-4;
+key=(u8*)it-4;
 while(p!=NULL) {
 if(M2C_FIELD(p,void**,0)==key)break;
 p=fn_803312E0(&arg0->list18,p);
@@ -1386,11 +1395,11 @@ VNode *child=M2C_FIELD(p,VNode**,4);
 if(child)child->v05(1);
 fn_8000D810(p);
 }
-arg0->v22(it+12);
-it=M2C_FIELD(it,u8**,0);
+arg0->v22((u8*)it+12);
+it=(void**)*it;
 }
 }
-#pragma opt_loop_invariants reset
+#pragma opt_lifetimes reset
 #pragma optimization_level 4
 
 extern "C" s32 fn_80318FB0(VLookup *arg0, u32 arg1) {
@@ -4382,21 +4391,19 @@ break;
 }
 
 #pragma opt_common_subs off
-void fn_80320D60(s32 a0, s32 a1, void *a2) {
+void fn_80320D60(s32 a0, s32 a1, s32 *arg2) {
     s32 fn_80323B50(void *, void *);
     void fn_80317BF0(void *);
     void fn_8031A0F0(void *);
-    s32 idx;
-    const f32 *pool;
-    void *obj;
-    BOOL played;
-    s32 *arg2;
     void *arg0;
+    BOOL played;
+    void *obj;
+    const f32 *pool;
+    s32 idx;
     s32 k, k1, k2, k3, k4, st, st1, mode, state;
     BOOL en;
 
     arg0 = (void *)a0;
-    arg2 = (s32 *)a2;
     pool = lbl_803D80A8;
     idx = fn_80323B50(arg0, (void *)a1);
     played = 0;
@@ -4667,8 +4674,6 @@ return 0;
 #pragma push
 #pragma dont_inline on
 s32 fn_80322680(s32 arg0, s32 arg1) {
-    (void)arg0;
-    (void)arg1;
     return 0;
 }
 #pragma pop
@@ -4755,8 +4760,10 @@ M2C_UNK fn_80323C00(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80323C20(void *arg0, s32 arg1) {
     HBMScale2 scale;
-    u32 bits = -arg1 | arg1;
-    u32 enabled = bits >> 31;
+    u32 enabled;
+    u32 bits;
+    bits = -arg1 | arg1;
+    enabled = bits >> 31;
     ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
     M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
     if (enabled) {
