@@ -1005,7 +1005,7 @@ extern "C" void fn_80326C20(void *arg0) {
     }
 }
 
-extern "C" void fn_80326C40(void *arg0, void *arg1) {
+extern "C" void fn_80326C40(void *arg0, const void *arg1) {
     extern const f32 lbl_803D8440[];
     extern const f32 lbl_803D8444[];
 
@@ -1223,12 +1223,13 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     VFn8032 fn;
     void *res;
     u8 tmpl[16];
-    u32 zero = 0;
+    void *head;
 
     M2C_FIELD(arg0, void **, 0) = (void *) lbl_80423F20;
-    M2C_FIELD(arg0, s32 *, 0x18) = zero;
-    M2C_FIELD(arg0, void **, 0x1C) = (u8 *) arg0 + 0x1C;
-    M2C_FIELD(arg0, void **, 0x20) = (u8 *) arg0 + 0x1C;
+    head = (u8 *) arg0 + 0x1C;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, void **, 0x1C) = head;
+    M2C_FIELD(arg0, void **, 0x20) = head;
     fn_80215630((u8 *) arg0 + 0x3C, (void *) fn_80327390, (void *) fn_803250B0, 4, 4);
 
     v4c = M2C_FIELD(arg0, u32 *, 0x4C) & 0x1F;
@@ -1247,8 +1248,8 @@ extern "C" void *fn_803273A0(BitObj *arg0, u8 *arg1, u8 *arg2) {
     M2C_FIELD(arg0, s16 *, 0x3A) = 0xFF;
     M2C_FIELD(arg0, u32 *, 0x4C) = v4c;
     M2C_FIELD(arg0, u32 *, 0x50) = v50;
-    M2C_FIELD(arg0, u8 *, 0x54) = zero;
-    M2C_FIELD(arg0, u8 **, 0x58) = (u8 *) zero;
+    M2C_FIELD(arg0, u8 *, 0x54) = 0;
+    M2C_FIELD(arg0, u8 **, 0x58) = 0;
 
     fn_8021C474((u8 *) arg0 + 4, arg1, 0x14);
 
@@ -2262,23 +2263,23 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
-    u8 *it;
-    u8 *end;
-    u8 *sp8;
-    u8 *current;
+    void *it;
+    void *end;
+    void *sp8;
+    void *current;
     DtorObj8032 *child;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
-        it = M2C_FIELD(arg0, u8 **, 0x14);
-        end = (u8 *) arg0 + 0x14;
+        it = M2C_FIELD(arg0, void **, 0x14);
+        end = (char *) arg0 + 0x14;
         while (it != end) {
             current = it;
-            it = M2C_FIELD(it, u8 **, 0);
+            it = M2C_FIELD(it, void **, 0);
             sp8 = current;
-            fn_80331160((u8 *) arg0 + 0x10, (void **) &sp8);
+            fn_80331160((char *) arg0 + 0x10, &sp8);
             if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
-                child = (DtorObj8032 *) (current - 4);
+                child = (DtorObj8032 *) ((char *) current - 4);
                 child->~DtorObj8032();
                 fn_803427E0(lbl_804E73B8[0], (s32) child);
             }
@@ -2289,8 +2290,8 @@ extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
             child->~DtorObj8032();
             fn_803427E0(lbl_804E73B8[0], M2C_FIELD(arg0, s32 *, 0x28));
         }
-        if ((u8 *) arg0 + 0x1C != NULL) fn_803310D0((u8 *) arg0 + 0x1C, 0);
-        if ((u8 *) arg0 + 0x10 != NULL) fn_803310D0((u8 *) arg0 + 0x10, 0);
+        if ((char *) arg0 + 0x1C != NULL) fn_803310D0((char *) arg0 + 0x1C, 0);
+        if ((char *) arg0 + 0x10 != NULL) fn_803310D0((char *) arg0 + 0x10, 0);
         if (arg1 > 0) fn_8000D810(arg0);
     }
     return arg0;
