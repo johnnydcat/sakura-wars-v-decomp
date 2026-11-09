@@ -82,6 +82,8 @@ typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
 typedef struct { TexSetupTable table; TexSetupTriple t80, t40, t20; s32 unk54; TexSetupTable defaults; } Data803DB500;
+static inline void CopyTable803942C4(TexSetupTable *dst, const TexSetupTable *src) { *dst = *src; }
+static inline void CopyTriple803942C4(TexSetupTriple *dst, const TexSetupTriple *src) { *dst = *src; }
 extern const u8 lbl_803DB500[];
 extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
@@ -10552,6 +10554,9 @@ M2C_UNK fn_8039BBA8(void *arg0) {
     u8 *p31, *p30, *p29, *p28, *p27, *p26, *p25, *p24;
     u8 *p23b, *p22b;
     u32 count, mask;
+    u8 *p20, *p21, *p22, *p23;
+    u32 bits, mask1;
+    s32 k;
     u8 *base020, *base678;
     s32 n, i;
     u8 *p15;
@@ -10573,7 +10578,7 @@ M2C_UNK fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 4) {
             fn_803A0C68(base678 + 0x78, base020 + 0xE8);
         } else {
-            fn_803A0C68(base678 + 0x78, baseB7D0);
+            fn_803A0C68(base678 + 0x78, &baseB7D0[0]);
         }
     }
     if (M2C_FIELD(base020, u32 *, 0xB0) & 8) {
@@ -10584,42 +10589,36 @@ M2C_UNK fn_8039BBA8(void *arg0) {
             fn_803A0C68(base678 + 0x88, baseB7D0 + 0x10);
         }
     }
-    {
-        u8 *p20, *p21, *p22, *p23;
-        u32 bits, mask1;
-        s32 k;
-        p20 = base020 + 0x108;
-        p21 = base678 + 0x98;
-        p22 = base020 + 0x118;
-        bits = (M2C_FIELD(base020, u32 *, 0xB0) >> 4) & 7;
-        p23 = base678 + 0xA8;
-        i = 0;
-        n = 0;
-        mask1 = 0x10;
-        k = 0;
-        for (; k < 3; k++, bits >>= 1, mask1 <<= 1) {
-            if (M2C_FIELD(base020, u32 *, 0xAC) & mask1) {
-                if (bits & 1) {
-                    fn_8039E750(p21, lbl_8056EA90, p20);
-                    fn_803A0C68(p23, p22);
-                }
-                p21 += 0x20;
-                p23 += 0x20;
-                n += 1;
+    p20 = base020 + 0x108;
+    p21 = base678 + 0x98;
+    p22 = base020 + 0x118;
+    bits = (M2C_FIELD(base020, u32 *, 0xB0) >> 4) & 7;
+    p23 = base678 + 0xA8;
+    i = 0;
+    n = 0;
+    mask1 = 0x10;
+    k = 0;
+    for (; k < 3; k++, bits >>= 1, mask1 <<= 1) {
+        if (M2C_FIELD(base020, u32 *, 0xAC) & mask1) {
+            if (bits & 1) {
+                fn_8039E750(p21, lbl_8056EA90, p20);
+                fn_803A0C68(p23, p22);
             }
-            p20 += 0x20;
-            p22 += 0x20;
+            p21 += 0x20;
+            p23 += 0x20;
+            n += 1;
         }
+        p20 += 0x20;
+        p22 += 0x20;
     }
     count = M2C_FIELD(base020, u32 *, 0xB0) & 0x7F80;
     if (count != 0) {
-        u8 *base = base678 + (n << 5);
         p23b = base020;
         p22b = base678;
         count >>= 7;
         p31 = base020 + 0x168;
-        p30 = base + 0x98;
-        p29 = base + 0xA8;
+        p30 = base678 + (n << 5) + 0x98;
+        p29 = base678 + (n << 5) + 0xA8;
         p28 = base020 + 0x188;
         p27 = base678 + 0x118;
         p26 = base678 + 0xF8;
