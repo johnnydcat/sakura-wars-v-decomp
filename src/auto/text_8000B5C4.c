@@ -3174,7 +3174,7 @@ s32 fn_8000F2F4(s32 arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" void fn_8000F39C(Arg8000F39C arg0) {
+extern "C" void fn_8000F39C(const void *arg0) {
 extern s32 lbl_8043B210[24];
 extern const f32 lbl_80570CA0, lbl_80570CA4, lbl_80570CA8;
 u32 unk5C;
@@ -6183,6 +6183,7 @@ void fn_80013978(void *arg0, s32 arg1, f32 farg0) {
 M2C_UNK fn_80013D00(s32,s32,f32);
 #pragma cplusplus off
 #pragma opt_common_subs off
+#pragma scheduling 750
 s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 fn_80230D1C(s32);
     M2C_UNK fn_8022CFE0(s32,void *);
@@ -6193,7 +6194,6 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
     s32 sprintf(char *,const char *,...);
     extern char lbl_803B6F6C[];
     extern const f32 lbl_80570E4C,lbl_80570E5C;
-    f32 a,b;
     if(fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==5 || fn_80230D1C(M2C_FIELD(arg0,s32*,0x680))==0)
         fn_80013BF8((void*)arg0,0);
     sprintf((char*)arg0+0x698,(char*)lbl_803B6F6C+0x61,arg1,arg2);
@@ -6207,15 +6207,13 @@ s32 fn_80013A44(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4) {
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),0,-128);
         fn_8023137C(M2C_FIELD(arg0,s32*,0x680),1,-128);
     }
-    a=*(volatile const f32*)&lbl_80570E4C;
-    b=*(volatile const f32*)&lbl_80570E5C;
-    M2C_FIELD(arg0,f32*,0x68C)=a;
-    M2C_FIELD(arg0,f32*,0x694)=b;
-    fn_80013D00((s32)arg0,0,a);
+    M2C_FIELD(arg0,f32*,0x68C)=lbl_80570E4C;
+    M2C_FIELD(arg0,f32*,0x694)=lbl_80570E5C;
+    fn_80013D00((s32)arg0,0,lbl_80570E4C);
     return 0;
 }
+#pragma scheduling reset
 #pragma opt_common_subs reset
-#pragma cplusplus reset
 s32 fn_80013B70(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 lbl_8056FCFC;
     extern s32 lbl_8056FD00;
@@ -6533,7 +6531,7 @@ for(i=0;i<8;i++) if(!self->slots[i]) { self->index=i; return; }
 #pragma optimization_level 4
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
-extern "C" M2C_UNK fn_80014458(s32 arg0) {
+extern "C" M2C_UNK fn_80014458(const void *arg0) {
     void OSPanic(void *, s32, void *, ...);
     s32 fn_8000D7B8(s32);
     s32 fn_8029B8A0(void *, const char *);
@@ -16426,17 +16424,18 @@ extern const f32 lbl_80571078;
 s32 offset;
 s32 i;
 u32 raw,count;
+u32 initial;
 s32 mem;
 void *p;
 void *q;
 fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
-raw=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8),u32 *,0);
-count=__rlwimi(__rlwimi(__rlwimi(raw<<24,raw,8,8,15),raw,24,16,23),raw,8,24,31);
-if(count>=1) {
-M2C_FIELD(arg0,u32 *,0x34)=count;
-mem=fn_8037D2CC(lbl_8056FDA0,M2C_FIELD(arg0,u32 *,0x34)*16,0);
+initial=*M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8);
+raw=__rlwimi(__rlwimi(__rlwimi(initial<<24,initial,8,8,15),initial,24,16,23),initial,8,24,31);
+if(raw>=1) {
+M2C_FIELD(arg0,u32 *,0x34)=raw;
+mem=fn_8037D2CC(lbl_8056FDA0,raw*16,0);
 M2C_FIELD(arg0,s32 *,0x40)=mem;
 if(mem) {
 M2C_FIELD(arg0,s32 *,0x30)=mem;
@@ -36194,7 +36193,7 @@ void fn_8005ADD0(void *arg0) {
 }
 
 #pragma opt_propagation on
-typedef Vec4_8003EB0C Arg8005B4CC;
+typedef const Vec4_8003EB0C Arg8005B4CC;
 #pragma opt_common_subs on
 void fn_8005AEF4(void *arg0,s32 arg1,f32 dt) {
 s32 fn_8005B1CC(void *, f32);
@@ -36402,7 +36401,7 @@ void fn_8005B3FC(void *arg0, void *arg1, M2C_UNK *arg2, void *arg3) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3) {
+void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Arg8005B4CC *arg3) {
  M2C_UNK fn_8036B194(void *, void *, s32, s32);
  M2C_UNK fn_8039E528(f32 *, void *);
  M2C_UNK fn_8039E5C8(f32 *, void *, f32 *);
@@ -36432,11 +36431,8 @@ void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Vec4_8003EB0C *arg3)
  break;
  case 2:
  fn_8039E528((f32 *)arg1,(void *)arg2);
- {
- f32 sx, sy, sz;
- sx = arg1->x+arg3->x; sy = arg1->y+arg3->y; sz = arg3->z+arg1->z;
- arg1->x=sx; arg1->y=sy; arg1->z=sz;
- }
+ x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=arg3->z+arg1->z;
+ arg1->x=x; arg1->y=y; arg1->z=z;
  break;
  }
 }
