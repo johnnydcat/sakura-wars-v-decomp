@@ -5426,7 +5426,7 @@ return result;
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 604
 void fn_802E44AC(s32 arg0,u8 *arg1,u16 arg2,s32 arg3) {
 M2C_UNK memset(void *,s32,s32);
 M2C_UNK fn_802D8E00(void *);
@@ -9524,7 +9524,7 @@ return 0;
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling reset
 u8 fn_802EF0A4(void) {
     extern u8 lbl_804DBB98[], lbl_803D7EB8[], lbl_8041D208[], lbl_8041D228[];
     u8 fn_802F10E4(s32, void *);
