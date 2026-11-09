@@ -16622,7 +16622,7 @@ p4bc=M2C_FIELD(arg0,ActorVt**,0x4BC);if(p4bc){p4bc->v11();M2C_FIELD(arg0,s32*,0x
 extern "C" s32 fn_80188764(void);
 extern "C" s32 fn_801887C4(void);
 extern "C" s32 fn_801B8144(void *, s32);
-extern "C" M2C_UNK fn_801C3E70(void *);
+extern "C" Ret801C3E70 fn_801C3E70(void *);
 extern "C" void fn_801A4B90(void *arg0) {
     extern void *lbl_8056FF40, *lbl_8056FF88, *lbl_8056FFBC;
     extern const f32 lbl_80573584;
