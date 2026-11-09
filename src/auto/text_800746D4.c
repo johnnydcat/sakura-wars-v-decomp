@@ -25,15 +25,10 @@ extern const Vec3 lbl_803C9750;
 
 #pragma push
 #pragma use_lmw_stmw on
-#pragma scheduling 604
+#pragma scheduling 750
 void fn_800746D4(void) {
-    Entry *t = lbl_803E7FC0.entries;
-    t[0].pos = lbl_803E7FC0.src[0];
-    t[1].pos = lbl_803E7FC0.src[1];
-    t[2].pos = lbl_803E7FC0.src[2];
-    t[3].pos = lbl_803E7FC0.src[3];
-    t[4].pos = lbl_803E7FC0.src[4];
-    t[5].pos = lbl_803E7FC0.src[5];
-    t[6].pos = lbl_803C9750;
+    s32 i;
+    for (i = 0; i < 6; i++) lbl_803E7FC0.entries[i].pos = lbl_803E7FC0.src[i];
+    lbl_803E7FC0.entries[6].pos = lbl_803C9750;
 }
 #pragma pop
