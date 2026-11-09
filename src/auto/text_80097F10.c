@@ -22,7 +22,7 @@ static CopyVec3 lbl_803EAF90 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF9C = { 1, 1, 1 };
 static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
-#define lbl_803EAE60_tbl lbl_803EAE60_tbl_unused
+static CopyVec3 lbl_803EAF60_arr[8] = { { 1, 1, 1 } };
 
 void fn_80097F10(void) {
     s32 *lbl_803EAE60_p = (s32 *)&lbl_803EAE60;
