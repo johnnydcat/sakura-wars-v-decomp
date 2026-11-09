@@ -1283,6 +1283,13 @@ node=(T*)node->next;
 cur->notify(begin,end);
 }
 }
+static inline void NotifyRangeNodesFromNode(RangeNode *node, s32 begin, s32 end) {
+while(node!=(RangeNode*)&GetRangeList()->next) {
+RangeNode *cur=node;
+node=(RangeNode*)node->next;
+cur->notify(begin,end);
+}
+}
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
@@ -2123,7 +2130,7 @@ f32 fn_8029D000(Arg8029D000 arg0) {
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
- else if(phase<0x60) value=-lbl_803D5610[phase+-0x40];
+ else if(phase<0x60) { const u8 *p=lbl_803D5610; p+=phase; value=-p[-0x40]; }
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
  result*=M2C_FIELD(arg0,f32 *,0);
@@ -2721,7 +2728,7 @@ void fn_8029E920(AlarmOwner *arg0, void *arg1) {
     s32 i;
     s32 empty;
     s32 *p;
-    u32 level;
+    s32 level;
     s32 start;
     s32 stop;
     s32 active;
