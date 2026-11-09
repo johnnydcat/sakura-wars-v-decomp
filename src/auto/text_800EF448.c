@@ -47576,7 +47576,7 @@ M2C_UNK fn_80149684(void *arg0) {
 #pragma opt_common_subs off
 #pragma push
 #pragma cplusplus on
-extern "C" s32 fn_80149714(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s32 fn_80149714(const void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern Entry lbl_80401440[];
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572EF0;
