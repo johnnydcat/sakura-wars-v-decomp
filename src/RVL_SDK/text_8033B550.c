@@ -5407,8 +5407,8 @@ void fn_80342930(void *arg0) {
     s16 *sur;
     s32 *vol32;
     s32 left;
-    s32 invLeft;
     s32 right;
+    s32 invLeft;
     s32 invRight;
     AiTables *tables;
 
@@ -16107,13 +16107,8 @@ M2C_UNK SIGetType(s32 chan) {
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-static SiXY_80435848 XYNTSC_80435848[12] = {
-    {0x00F6, 0x02}, {0x000E, 0x13}, {0x001E, 0x09}, {0x002C, 0x06}, {0x0034, 0x05}, {0x0041, 0x04}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0057, 0x03}, {0x0083, 0x02}, {0x0083, 0x02}, {0x0083, 0x02}
-};
-static SiXY_80435848 XYPAL_80435878[12] = {
-    {0x0128, 0x02}, {0x000F, 0x15}, {0x001D, 0x0B}, {0x002D, 0x07}, {0x0034, 0x06}, {0x003F, 0x05}, {0x004E, 0x04}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x0068, 0x03}, {0x009C, 0x02}
-};
-static char SiSamplingRateMsg_804358A8[56] = "SISetSamplingRate: unknown TV format. Use default.";
+typedef struct SiXYTable_80435848 { SiXY_80435848 ntsc[12]; SiXY_80435848 pal[12]; char msg[56]; } SiXYTable_80435848;
+extern SiXYTable_80435848 XYNTSC_80435848;
 M2C_UNK SISetSamplingRate(s32 msec) {
     extern s32 SamplingRate_80570830;
     s32 OSDisableInterrupts();
@@ -16122,6 +16117,7 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     void OSReport(const char *, ...);
     s32 SISetXY(s32, s32);
     s32 level;
+    SiXYTable_80435848 *table = &XYNTSC_80435848;
     SiXY_80435848 *xy;
     u32 rate = msec;
 
@@ -16134,15 +16130,15 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     case 0:
     case 2:
     case 5:
-        xy = XYNTSC_80435848;
+        xy = table->ntsc;
         break;
     case 1:
-        xy = XYPAL_80435878;
+        xy = table->pal;
         break;
     default:
-        OSReport(SiSamplingRateMsg_804358A8);
+        OSReport(table->msg);
         rate = 0;
-        xy = XYNTSC_80435848;
+        xy = table->ntsc;
         break;
     }
     SISetXY(((*(volatile u16 *)0xCC00206C & 1) + 1) * xy[rate].line, xy[rate].count);
@@ -17091,13 +17087,13 @@ void fn_8035C270(void) {
     M2C_FIELD(lbl_804FB5E0, void **, 0x30) = fn_8035C250;
     M2C_FIELD(lbl_804FB5E0, void **, 0x34) = fn_8035C260;
     lbl_805708DC = 0;
-    OSInitThreadQueue(&lbl_805708D0);
-    if (fn_80302F30() == 0) {
+    OSInitThreadQueue((void *)&lbl_805708D0);
+    if (!fn_80302F30()) {
         fn_80302E70();
     }
     fn_80302F40(lbl_804FB5E0);
-    do {
-    } while (lbl_805708E0 == 0);
+    while (!lbl_805708E0) {
+    }
 }
 #pragma opt_lifetimes reset
 
