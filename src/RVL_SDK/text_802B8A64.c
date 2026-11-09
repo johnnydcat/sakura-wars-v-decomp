@@ -87,7 +87,7 @@ static char wudEventString464[] = "BTA_HH_GET_IDLE_EVT\n";
 static char wudEventString488[] = "BTA_HH_GET_DCSP_EVT\n";
 static char wudEventString512[] = "BTA_HH_API_ERR_EVT\n";
 #pragma pop
-extern u8 lbl_80419158[],lbl_804AA480[1872];
+extern u8 lbl_80419158[];
 extern char lbl_8056F670[5],lbl_8056F678[5],lbl_8056F680[6];
 extern s32 lbl_805703B8,lbl_805703C0;
 extern u32 lbl_805703BC;
@@ -2964,7 +2964,6 @@ extern s32 lbl_805702F0;
 s32 level;
 s32 count;
 u8 *p;
-u8 data;
 s32 i;
 p=arg1;count=arg2;
 if(lbl_805702F0==0){lbl_8056F618=1;lbl_805702F0=1;}
@@ -2976,9 +2975,9 @@ I2CWait(2);I2CWait(2);
 if(!fn_802BCC10(arg0)){OSRestoreInterrupts(level);return 0;}
 *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0xC000;
 while(count!=0) {
-data=*p++;
+arg0=*p++;
     for (i = 0; i < 8; i++) {
-        if (data & 0x80) {
+        if (arg0 & 0x80) {
             if (lbl_8056F618 == 0) {
                 *(volatile u32 *)0xCD8000C0 &= ~0x8000;
             } else {
@@ -2994,7 +2993,7 @@ data=*p++;
         I2CWait(2);
         *(volatile u32 *)0xCD8000C0 = (*(volatile u32 *)0xCD8000C0 & ~0x4000) | 0x4000;
         I2CWait(2);
-        data <<= 1;
+        arg0 <<= 1;
         *(volatile u32 *)0xCD8000C0 &= ~0x4000;
     }
     *(volatile u32 *)0xCD8000C4 = (*(volatile u32 *)0xCD8000C4 & ~0x8000) | 0x4000;
@@ -8709,8 +8708,7 @@ M2C_UNK memset(void*,s32,s32); M2C_UNK memcpy(void*,void*,s32);
 s32 level,inner,busy;
 u8 count;
 u8 *buf,*address,*name,*key;
-DevLruNode *node; s32 i;
-u8 *base=lbl_804AA480;
+DevLruNode *node; u8 *base=lbl_804AA480; s32 i;
 fn_802D33E0((s32)lbl_804198F4);
 level=OSDisableInterrupts();
 inner=OSDisableInterrupts();
@@ -8928,7 +8926,6 @@ void fn_802D0650(s32 arg0) {
  s32 n;
  u8 count;
  s32 bytes;
- BteCfg_802D0650 *cfg;
  if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
   fn_802D33E0((s32)(base+0x8B0));
   fn_802E1240(fn_802D0620);
@@ -8939,9 +8936,8 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- cfg=(BteCfg_802D0650 *)base;
- memcpy(msg+1,cfg->rec[(u8)lbl_805703C5].b+1,bytes);
- lbl_805703C5=(u8)((u8)lbl_805703C5+count);
+ memcpy(&msg[1],&((u8(*)[0xD])(base+0x1A4))[lbl_805703C5][1],bytes);
+ lbl_805703C5+=count;
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
 }
@@ -9106,7 +9102,7 @@ void fn_802D0E30(void *arg0) {
  status=fn_802DBBDC(p+0x40,p+0x46,0,0);
  fn_802D33E0((s32)(str+0x97C),status);
  if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=&lbl_80419158[0];
+ config.value=0xD9; config.data=lbl_80419158;
  fn_802D33E0((s32)(str+0x998));
  copy=config;
  fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
@@ -9500,9 +9496,11 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
     void fn_802CE9E0(s32, s32);
     extern u8 lbl_80419158[], lbl_804AA480[1872];
     extern u8 lbl_805703D4;
+    struct St { u8 a[0x858]; u8 b[0x60]; u8 c[0x298]; };
+    struct St *st = (struct St *)lbl_804AA480;
     u8 *state = lbl_804AA480;
     u8 *str = lbl_80419158;
-    u8 *p = lbl_804AA480;
+    u8 *p = st->a;
     u8 *data = arg1;
     u8 *q;
     u8 *dev;
@@ -9535,7 +9533,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
         } else {
             q = data;
         }
-        dev = state + 0x858;
+        dev = st->b;
         if (dev[0x5b] == 4) {
             fn_802D0F90(dev + 0x40);
             fn_802E0748(dev + 0x40);
@@ -9560,7 +9558,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
             return;
         }
         q = (u8 *) fn_802D1110(data);
-        dev = state + 0x858;
+        dev = st->b;
         if (fn_8021864C(dev + 0x40, data, 6) == 0) {
             dev[0x59] = 0xc;
             if (q == NULL) {
@@ -9575,7 +9573,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
         fn_802D33E0((s32) (str + 0xbbc));
         fn_802D33E0((s32) (str + 0xbd0), data[0], data[1], data[2], data[3], data[4], data[5]);
         q = (u8 *) fn_802D1110(data);
-        dev = state + 0x858;
+        dev = st->b;
         if (fn_8021864C(dev + 0x40, data, 6) == 0) {
             q = dev;
         }
@@ -9601,7 +9599,7 @@ void fn_802D1BD0(u32 arg0, u8 *arg1) {
         fn_802D33E0((s32) (str + 0xbd0), data[0], data[1], data[2], data[3], data[4], data[5]);
         fn_802D33E0((s32) (str + 0xc58), data[6]);
         q = (u8 *) fn_802D1110(data);
-        dev = state + 0x858;
+        dev = st->b;
         if (q != NULL) {
             q[0x59] = 1;
             v = p[0x6e5];
@@ -10453,11 +10451,10 @@ s32 fn_802D3DA0(char *handle, char *pathPtr) {
 #pragma opt_common_subs reset
 
 u32 fn_802D4020(void *,u32,u8 *,u32);
-#pragma opt_propagation off
-#pragma opt_strength_reduction off
+#pragma global_optimizer off
 u32 fn_802D4020(void *arg0,u32 arg1,u8 *arg2,u32 arg3) {
 u8 *p1,*p0; u8 *table,*base,*p2;
-u32 r,n,off;
+register u32 r; u32 n,off;
 table=M2C_FIELD(arg0,u8**,4);
 if(arg1==0) return 0;
 base=M2C_FIELD(arg0,u8**,0x10);
@@ -10475,8 +10472,7 @@ r=AppendArchivePath5(arg2,r,(s8*)p1,arg3);
 }
 return AppendArchivePath5(arg2,r,(s8*)p0,arg3);
 }
-#pragma opt_strength_reduction reset
-#pragma opt_propagation reset
+#pragma global_optimizer reset
 s32 fn_802D41F0(void *arg0) {
     return *M2C_FIELD(arg0, s32 **, 0) + M2C_FIELD(arg0, s32 *, 4);
 }
