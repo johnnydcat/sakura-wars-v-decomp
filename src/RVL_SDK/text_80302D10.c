@@ -4545,7 +4545,7 @@ s32 __DVDCheckDevice(void) {
  extern u8 CheckBuffer_804E6140[];
  extern volatile s32 lowDone_8056F778,lowIntType_80570550;
  extern const char *__DVDDeviceErrorMessage[];
- u8 rev[8];u32 version;const char *msg;const char **msgs;Color fg;Color bg;u32 offset=0x460A0000;
+ Color fg;Color bg;u8 rev[8];u32 version;const char *msg;const char **msgs;u32 offset=0x460A0000;
  if(OSGetPhysicalMem2Size()==0x8000000)return 1;
  __OSGetIOSRev(rev);
  version=rev[1];
@@ -4734,8 +4734,8 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
-            request=lbl_804E6160;
             i=0;
+            request=lbl_804E6160;
             while(i<4){
                 request->callback=0;
                 request->active=0;
@@ -4889,7 +4889,7 @@ char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
 DVDAsyncRequest *entry;
 u32 *vec;
-u8 *base;
+DVDAsyncRequest *base;
 s32 offset,index,result;
 s32 active;
 if(arg5 && (arg5&31)) return 0;
@@ -4901,11 +4901,11 @@ index=lbl_80570560;
 active=1;
 lbl_80570558=active;
 offset=index<<5;
-base=(u8*)&((DVDAsyncRequest*)pool)[0];
-entry=(DVDAsyncRequest*)(base+offset);
+base=(DVDAsyncRequest*)pool;
+entry=(DVDAsyncRequest*)((u8*)base+offset);
 if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
-*(s32*)(base+offset)=arg6;
+*(s32*)((u8*)base+offset)=arg6;
 entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
@@ -4930,6 +4930,7 @@ result=fn_8033CA70(lbl_8056F780,0x94,4,1,vec,(M2C_UNK*)fn_8030A350,block);
 if(result) {OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
 }
+#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma global_optimizer reset
 s32 fn_8030AE00(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
