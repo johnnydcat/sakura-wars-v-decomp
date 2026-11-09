@@ -19833,7 +19833,7 @@ extern "C" s32 fn_8000C308(void);
 extern "C" void fn_800CA540(void *arg0) {
 #pragma dont_inline on
 s32 fn_8000C308(void);
-extern s32 lbl_803ECB90[3];
+extern BteLblType lbl_803ECB90;
 u8 *table=(u8 *)lbl_803ECB90;
 switch(M2C_FIELD(arg0,s32 *,0x4C)) {
 case 0:
