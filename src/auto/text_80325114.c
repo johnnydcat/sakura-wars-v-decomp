@@ -110,6 +110,11 @@ static inline void CopyPair32(Pair32 *dst, const Pair32 *src) {
     dst->y = y;
 }
 
+static inline void SetPair32(Pair32 *dst, f32 x, f32 y) {
+    dst->x = x;
+    dst->y = y;
+}
+
 #pragma cplusplus on
 struct VNode8032A {
     virtual void s0();
@@ -383,21 +388,21 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
     }
 }
 #pragma pop
-#pragma push
-#pragma optimization_level 2
+#pragma optimization_level 4
+#pragma optimize_for_size on
 void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, s32 arg2) {
 s32 i;
 arg0->unk1=arg0->unk1<(u32)arg2?arg2:arg0->unk1;
 for(i=0;i<arg2;i++){
-arg0->unk4[i].v[0].x=arg1->v[0].x;
-arg0->unk4[i].v[0].y=arg1->v[0].y;
+Pair32 *d = &arg0->unk4[i].v[0];
+d->x = arg1->v[0].x;
+d->y = arg1->v[0].y;
 CopyPair32(&arg0->unk4[i].v[1],&arg1->v[1]);
 CopyPair32(&arg0->unk4[i].v[2],&arg1->v[2]);
 CopyPair32(&arg0->unk4[i].v[3],&arg1->v[3]);
 arg1++;
 }}
-#pragma pop
-#pragma optimization_level reset
+#pragma optimize_for_size reset
 s32 fn_80325490(void *arg0, u8 arg1) {
     if (arg1 != 0xFF) {
         return 1;
@@ -857,8 +862,8 @@ s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  if(!group){
  group=1;p=(void*)fn_803427D0(lbl_804E73B8[0],12);
  if(p){if(p){
- M2C_FIELD(p,void**,4)=0;M2C_FIELD(p,void**,8)=0;M2C_FIELD(p,u32*,0)=0;
- M2C_FIELD(p,void**,4)=(u8*)p+4;M2C_FIELD(p,void**,8)=(u8*)p+4;
+ M2C_FIELD(p,u32*,4)=0;M2C_FIELD(p,u32*,8)=0;M2C_FIELD(p,u32*,0)=0;
+ M2C_FIELD(p,u32*,4)=(u32)p+4;M2C_FIELD(p,u32*,8)=(u32)p+4;
  }}else p=0;
  M2C_FIELD(arg0,void**,0x14)=p;
  }else if(M2C_FIELD(arg0,void**,0x14)&&depth==1){
@@ -1759,7 +1764,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     M2C_UNK fn_80312C50();
     M2C_UNK fn_80312EA0();
     M2C_UNK fn_803149C0();
-    M2C_UNK fn_80314AA0(M2C_UNK);
+    M2C_UNK fn_80314AA0();
     M2C_UNK fn_80314AD0();
     M2C_UNK fn_80315100();
     void *fn_80315150();
@@ -1807,7 +1812,7 @@ s32 fn_803291C0(void *arg0, s32 arg1, u8 arg2) {
     u32 f;
     u8 *base;
     u8 *p;
-    s32 ok, ret, any, anyTex, both;
+    s32 ok, both, ret, any, anyTex;
     u32 i;
     s32 r;
     f32 sc, sn, scale;
@@ -2316,13 +2321,11 @@ void fn_8032A660(void) {
 
 #pragma cplusplus on
 extern "C" u8 fn_8032A670(VObj80326 *arg0, u32 arg1) {
-    u8 r;
     if (arg1 == 0x10) {
-        r = M2C_FIELD(arg0, u8 *, 0xCD);
+        return M2C_FIELD(arg0, u8 *, 0xCD);
     } else {
-        r = arg0->s11(arg1);
+        return arg0->s11(arg1);
     }
-    return r;
 }
 #pragma cplusplus reset
 
@@ -2332,13 +2335,10 @@ void fn_8032A690(void) {
 
 #pragma cplusplus on
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
-    switch (arg1) {
-    case 0x10:
+    if (arg1 == 0x10) {
         M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
-        break;
-    default:
+    } else {
         arg0->s12(arg1, arg2);
-        break;
     }
 }
 #pragma cplusplus reset
