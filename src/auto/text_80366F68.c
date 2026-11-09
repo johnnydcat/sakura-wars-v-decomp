@@ -16053,7 +16053,7 @@ static inline s32 *fn_80383AF0_next(s32 *entry) {
 
 s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
 
-    extern s32 lbl_80439B48[];
+    extern S32_80439B48 lbl_80439B48[];
     extern s32 lbl_8056B740[];
     struct {
         void *a;
