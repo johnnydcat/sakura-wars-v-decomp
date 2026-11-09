@@ -9410,8 +9410,7 @@ s32 fn_800B4AC8(void *arg0, f32 start, f32 end, f32 a, f32 b, f32 blend) {
 #pragma global_optimizer off
 f32 fn_800B4CC0(void *arg0, f32 t) {
 M2C_UNK fn_8000ED4C(char *,...);
-typedef void *Arg800B4E48;
-f32 fn_800B4E48(void *,Arg800B4E48,f32);
+f32 fn_800B4E48(void *,Arg800B4E48T,f32);
 extern char lbl_803B9430[];
 extern const f32 lbl_80571DD0;
 u8 *base;
