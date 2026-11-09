@@ -862,6 +862,7 @@ typedef struct Triple {
     s32 unk8;
 } Triple;
 typedef Triple BteLblType[];
+inline void Triple_Set(Triple *dst, Triple *src) { *dst = *src; }
 #pragma push
 #pragma pool_data on
 void fn_800D1F78(void *); void fn_800D1FEC(void *); void fn_800D2064(void *); void fn_800D2174(void *); void fn_800D2C44(void *); void fn_800D25A8(void *); void fn_800D28EC(void *); void fn_800D29B0(void *);
@@ -30959,10 +30960,10 @@ void fn_800E26B0(void *arg0) {
     s32 itemIndex, groupIndex, searchIndex;
     s32 type;
     s32 value;
-    u8 *entry;
+    s32 idx;
     s32 count;
     s32 a, done;
-    s32 entryId, entryType;
+    s32 entryId;
     u8 rawId;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
@@ -31032,11 +31033,10 @@ void fn_800E26B0(void *arg0) {
         for (itemIndex = 0; (u32)itemIndex < 0x48; itemIndex++) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
-                entry = (u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x514) * 0x10;
-                entryType=q[1];
-                rawId=((u8*)q)[0];
-                M2C_FIELD(entry, s32 *, 0xA0) = entryType;
-                entryId=(s8)rawId;
+                idx = M2C_FIELD(arg0, s32 *, 0x514);
+                rawId = ((u8*)q)[0];
+                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = q[1];
+                entryId = (s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
                     switch (type) {
