@@ -343,11 +343,9 @@ static inline f64 SignedToDouble8032(s32 x) {
 static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size, u8 kind, Vec2f8032 tex, s32 a, s32 bx, s32 by) {
     extern u8 lbl_80424138[];
     u8 *T = lbl_80424138 + kind * 10;
-    f32 s[2];
+    f32 *s = &tex.x;
     u8 i1 = T[9];
     u8 i2 = T[8];
-    s[0] = tex.x;
-    s[1] = tex.y;
     qa[i2] = qc[i2] = T[a + i2];
     qa[i1] = qb[i1] = T[a + i1];
     qd[i2] = qb[i2] = T[a + i2] + size[0] / ((f32)(T[bx + i2] - T[a + i2]) * s[i2]);
