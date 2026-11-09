@@ -508,42 +508,76 @@ void fn_80362998(s32, s32);
 void fn_80362420(void *, s32, s32, s32);
 #pragma global_optimizer reset
 #pragma scheduling reset
-void fn_80200490(s32 arg0, s32 arg1) {
-    s32 angle, next, color;
-    f32 *base, *p;
-    s32 i;
-    u8 alpha;
-    f32 y, x;
-    f32 height, width, radius, z, cx, cy;
-    f32 ratio;
-    if (M2C_FIELD(arg0,u32*,4) & 0x10) {
-        ratio = M2C_FIELD(arg0,f32*,0xA0) / M2C_FIELD(arg0,f32*,0xA4);
-        alpha = fn_802158B4(ratio * (f32)(M2C_FIELD(arg1,u32*,0x74) >> 24));
-        M2C_FIELD(arg0,f32*,0xA4) = M2C_FIELD(arg0,f32*,0xA0);
-        if (alpha) {
-            base = __alloca(0x900);
-            color = (alpha << 24) | 0xFFFFFF;
-            cy = lbl_805746C8[1]; cx = lbl_805746C8[0]; z = lbl_805746F4;
-            p = base; radius = lbl_80574718; width = lbl_8057471C; height = lbl_80574720;
-            i = 0; angle = 0;
-            do {
-                p[0]=cx; p[1]=cy; p[2]=z;
-                y = radius * fn_8039DFA8(angle) + cy;
-                p[6] = radius * fn_8039DFF4(angle) + cx;
-                next = (i+1)<<11;
-                p[7]=y; p[8]=z;
-                y = radius * fn_8039DFA8(next) + cy;
-                x = radius * fn_8039DFF4(next) + cx;
-                p[12]=x; p[13]=y; p[14]=z;
-                p[3]=p[0]/width; p[4]=p[1]/height; ((u32*)p)[5]=color;
-                p[9]=p[6]/width; p[10]=p[7]/height; ((u32*)p)[11]=color;
-                p[15]=x/width; p[16]=y/height; ((u32*)p)[17]=color;
-                ++i; angle+=0x800; p+=18;
-            } while (i<32);
-            fn_80362998(lbl_805709A0,M2C_FIELD(arg0,s32*,0xA8));
-            fn_80362420(base,96,3,1);
-        }
+void fn_80200490(s32 arg0, s32 arg1)
+{
+  s32 angle;
+  s32 next;
+  s32 color;
+  f32 *base;
+  f32 *p;
+  s32 i;
+  u8 alpha;
+  f32 y;
+  f32 x;
+  f32 height;
+  f32 width;
+  f32 radius;
+  f32 z;
+  f32 cx;
+  f32 cy;
+  f32 ratio;
+  if ((M2C_FIELD(arg0, u32 *, 4)) & 0x10)
+  {
+    ratio = (M2C_FIELD(arg0, f32 *, 0xA0)) / (M2C_FIELD(arg0, f32 *, 0xA4));
+    alpha = fn_802158B4(ratio * ((f32) ((M2C_FIELD(arg1, u32 *, 0x74)) >> 24)));
+    M2C_FIELD(arg0, f32 *, 0xA4) = M2C_FIELD(arg0, f32 *, 0xA0);
+    if (alpha)
+    {
+      color = (alpha << 24) | 0xFFFFFF;
+      base = __alloca(0x900);
+      cy = lbl_805746C8[1];
+      cx = lbl_805746C8[0];
+      z = lbl_805746F4;
+      p = base;
+      radius = lbl_80574718;
+      width = lbl_8057471C;
+      height = lbl_80574720;
+      i = 0;
+      angle = 0;
+      do
+      {
+        p[0] = cx;
+        p[1] = cy;
+        p[2] = z;
+        y = (radius * fn_8039DFA8(angle)) + cy;
+        p[6] = (radius * fn_8039DFF4(angle)) + cx;
+        next = (i + 1) << 11;
+        p[7] = y;
+        p[8] = z;
+        y = (radius * fn_8039DFA8(next)) + cy;
+        x = (radius * fn_8039DFF4(next)) + cx;
+        p[12] = x;
+        p[13] = y;
+        p[14] = z;
+        p[3] = p[0] / width;
+        p[4] = p[1] / height;
+        ((u32 *) p)[5] = color;
+        p[9] = p[6] / width;
+        p[10] = p[7] / height;
+        ((u32 *) p)[11] = color;
+        p[15] = x / width;
+        p[16] = y / height;
+        ((u32 *) p)[17] = color;
+        ++i;
+        angle += 0x800;
+        p += 18;
+      }
+      while (i < 32);
+      fn_80362998(lbl_805709A0, M2C_FIELD(arg0, s32 *, 0xA8));
+      fn_80362420(base, 96, 3, 1);
     }
+  }
+#pragma scheduling reset
 }
 void fn_802006A8(s32 arg0, s32 arg1) {
     void fn_80200490(s32, s32);
