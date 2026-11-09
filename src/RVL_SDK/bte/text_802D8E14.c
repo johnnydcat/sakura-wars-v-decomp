@@ -9938,9 +9938,9 @@ data_size = bytes_copied = 1;
 }
 if (seg_req) {
 memcpy(p_out, (u8 *)arg5 + ((u16 *)arg5)[2] + 8, bytes_copied);
-{u16 offset = ((volatile u16 *)arg5)[2] + bytes_copied; u16 len = ((volatile u16 *)arg5)[1] - bytes_copied;
+{u16 offset = ((u16 *)arg5)[2] + bytes_copied; u16 len = ((u16 *)arg5)[1] - bytes_copied;
 ((u16 *)arg5)[1] = len;
-((volatile u16 *)arg5)[2] = offset;}
+((u16 *)arg5)[2] = offset;}
 } else if (use_data == 1) {
 *(p_out + bytes_copied) = (u8)(data & 0xFF);
 } else if (use_data == 2) {
@@ -13215,7 +13215,7 @@ static inline void *FindLCID_802F9174(u32 arg0) {
  } else {
   p=M2C_FIELD(lbl_804DC788+index*4,void**,0x3C);
   if(p && M2C_FIELD(p,u16*,0x68)!=arg0) {
-   if(lbl_804DC788[0x414]>=2) fn_802D87C0((void*)0x90001,lbl_8041F0A4,arg0,M2C_FIELD(p,u16*,0x68));
+   if(lbl_804DC788[0x414]>=2) fn_802D87C0((void*)0x90001,lbl_8041F088+0x1c,arg0,M2C_FIELD(p,u16*,0x68));
    p=0;
   }
  }
@@ -13227,7 +13227,7 @@ static inline void *FindLCID_802F9174(u32 arg0) {
 #pragma cplusplus reset
 #pragma dont_inline on
 #pragma global_optimizer on
-#pragma opt_lifetimes off
+#pragma dont_inline off
 void fn_802F9174(u32 arg0,void *arg1) {
  extern u8 lbl_804DC788[];
  M2C_UNK fn_802D5CB0(s32);
@@ -13240,22 +13240,12 @@ void fn_802F9174(u32 arg0,void *arg1) {
  void fn_802FD570(void*,s32);
  void fn_802FA1A8(void*,M2C_UNK,M2C_UNK);
  u8 *messages=lbl_8041F088;
- s32 index=arg0-0x40;
  void *p;
  u8 *q;
  u8 event;
- if(index>=10) {
- if(lbl_804DC788[0x414]>=1)fn_802D87A0((void*)0x90000,lbl_8041F088,arg0);
- p=0;
- } else {
- p=*(u8**)(lbl_804DC788+index*4+0x3c);
- if(p && M2C_FIELD(p,u16*,0x68)!=arg0) {
- if(lbl_804DC788[0x414]>=2)fn_802D87C0((void*)0x90001,lbl_8041F0A4,arg0,M2C_FIELD(p,u16*,0x68));
- p=0;
- }
- }
+ p=FindLCID_802F9174(arg0);
  if(!p) {
- if(lbl_804DC788[0x414]>=2)fn_802D87A0((void*)0x90001,lbl_8041F150,arg0);
+ if(lbl_804DC788[0x414]>=2)fn_802D87A0((void*)0x90001,messages+0xc8,arg0);
  fn_802D5CB0((s32)arg1);return;
  }
  event=fn_802FC324(p,lbl_804DC788,arg1);
@@ -13279,7 +13269,7 @@ void fn_802F9174(u32 arg0,void *arg1) {
  if(lbl_804DC788[5])fn_802FD570(q,lbl_804DC788[5]);
  }else{fn_802FA1A8(q,event,0);fn_802D5CB0((s32)arg1);}
 }
-#pragma opt_lifetimes reset
+#pragma dont_inline on
 
 #pragma global_optimizer reset
 void fn_802F9414(u32 arg0, s32 arg1) {
