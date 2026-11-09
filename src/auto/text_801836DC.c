@@ -9461,7 +9461,7 @@ extern "C" void fn_801974BC(void *arg0) {
     void fn_801977C8(void);
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
     void fn_801B8538(s32);
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     s32 *fn_801C116C(void *);
     void fn_801CBC9C(void *, const void *);
     s32 fn_803767F0(void *, void *);
