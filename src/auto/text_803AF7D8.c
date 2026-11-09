@@ -958,27 +958,71 @@ void *fn_803B0CB4(void *arg0, s32 arg1) {
 
 #pragma push
 #pragma dont_inline on
-void fn_803B0D68(void *arg0) {
-    void fn_803B0B20(void *);
-    s32 *base = (s32 *) arg0;
-    fn_803B0B20((u8 *) arg0 + base[0x160 / 4] - 0x68);
+asm void fn_803B0D68(void *arg0) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x68
+    b fn_803B0B20
 }
 #pragma pop
 
-void fn_803B0D7C(void *arg0) {
-    call803B1B38(arg0, 0x160);
+void fn_803B1B38();
+asm void fn_803B0D7C(void *arg0) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x18
+    b fn_803B1B38
 }
 
-s32 fn_803B0D90(void *arg0, u32 arg1, u32 arg2) {
-    s32 fn_803B18B8(void *, u32, u32);
-    u32 off = 0x160;
-    return fn_803B18B8((u8 *) arg0 + M2C_FIELD((u8 *) arg0 + off, s32 *, 0) - 0x18, arg1, arg2);
+s32 fn_803B18B8(void *, u32, u32);
+asm s32 fn_803B0D90(void *arg0, u32 arg1, u32 arg2) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x18
+    b fn_803B18B8
 }
 
 s32 fn_803B1CC8(void *arg0, u32 arg1);
-s32 fn_803B0DA4(u8 *arg0, u32 arg1) {
-    u32 off = 0x160;
-    return fn_803B1CC8(arg0 + *(s32 *)(arg0 + off) - 0x18, arg1);
+asm s32 fn_803B0DA4(u8 *arg0, u32 arg1) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x18
+    b fn_803B1CC8
+}
+
+asm void fn_803B0DB8(void) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x68
+    b fn_803B034C
+}
+
+asm void fn_803B0DCC(void) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x68
+    b fn_803B09DC
+}
+
+asm void fn_803B0DE0(void) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x68
+    b fn_803B0CB4
 }
 
 void fn_803B0DF4(void *arg0, s32 arg1) {
@@ -1590,6 +1634,15 @@ s32 fn_803B1D98(void *arg0, void *arg1) {
 }
 
 #pragma cplusplus on
+extern "C" asm void fn_803B1DDC(void) {
+    nofralloc
+    li r11, 0x160
+    lwzx r11, r3, r11
+    add r3, r3, r11
+    subi r3, r3, 0x18
+    b fn_803B14DC
+}
+
 void fn_803B1DF0(VStream *arg0, void *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         fn_80379EB8(lbl_803DC210);

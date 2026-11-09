@@ -30081,8 +30081,8 @@ if((u32)mask==0x80000) goto endcode;
 if((u32)mask==0x10000) goto pack;
 if((u32)mask==0x20000) goto system;
 if((u32)mask==0xffff0000) goto all;
-if((u32)mask!=0x40000) goto general;
-goto packet;
+if((u32)mask==0x40000) goto packet;
+goto general;
 any:result=CriFindPrefix(data,size);return (s32)result;
 endcode:result=CriFindCode(data,size,0xb9);return (s32)result;
 pack:result=CriFindCode(data,size,0xba);return (s32)result;
@@ -44439,8 +44439,7 @@ s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  {u32 offset=((cur-(u8*)arg1)&~2047)+2048;
  cur=(u8*)arg1+offset;
  if(cur>=end) break;
- if(remaining-(s64)offset>0) continue;
- break;
+ if(remaining-(s64)offset<=0) break;
  }
  } else {
  if(count==0 && (u32)M2C_FIELD(entry,s32*,0)!=remaining) remaining=M2C_FIELD(entry,s32*,0);
@@ -44507,8 +44506,7 @@ if(result!=-1) break;
 offset=((cur-arg0)&~0x7FF)+0x800;
 cur=arg0+offset;
 if(cur>=arg0+size) break;
-if(size-offset!=0) continue;
-break;
+if(size-offset==0) break;
 } else {
 if(count==0 && M2C_FIELD(entry,u32*,0)!=size) size=M2C_FIELD(entry,u32*,0);
 cur+=result;

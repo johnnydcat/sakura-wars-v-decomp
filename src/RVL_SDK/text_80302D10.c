@@ -9831,35 +9831,40 @@ void fn_80314850(void *arg0, s32 *arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = (s32) *arg1;
 }
 
-void fn_80314860(void *arg0, u32 arg1) {
-    extern void *__GXData;
-    register u8 *obj = arg0;
-    register volatile u32 *fifo = (volatile u32 *) 0xCC008000;
-    register volatile __vec2x32float__ *dst;
-    register __vec2x32float__ a, b, c, d, e, f;
-    u32 hdr;
-
-    hdr = ((31 - __cntlzw(arg1)) & 7) << 4;
-    *(volatile u8 *) fifo = 0x10;
-    *fifo = hdr + 0x600 | 0xF0000;
-    dst = (volatile __vec2x32float__ *) fifo;
-    f = *(__vec2x32float__ *) (obj + 0x10);
-    e = *(__vec2x32float__ *) (obj + 0x18);
-    d = *(__vec2x32float__ *) (obj + 0x20);
-    c = *(__vec2x32float__ *) (obj + 0x28);
-    b = *(__vec2x32float__ *) (obj + 0x30);
-    a = *(__vec2x32float__ *) (obj + 0x38);
-    *fifo = 0;
-    *fifo = 0;
-    *fifo = 0;
-    *fifo = M2C_FIELD(obj, u32 *, 0xC);
-    *dst = f;
-    *dst = e;
-    *dst = d;
-    *dst = c;
-    *dst = b;
-    *dst = a;
-    M2C_FIELD(__GXData, u16 *, 2) = 1;
+asm void fn_80314860(void *arg0, u32 arg1) {
+    nofralloc
+    cntlzw r0, r4
+    lis r4, 0xcc01
+    subfic r5, r0, 0x1f
+    clrlslwi r5, r5, 29, 4
+    li r0, 0x10
+    stb r0, -0x8000(r4)
+    addi r0, r5, 0x600
+    oris r0, r0, 0xf
+    addi r5, r4, -0x8000
+    stw r0, -0x8000(r4)
+    lwz r0, 0xc(r3)
+    xor r6, r6, r6
+    psq_l f5, 0x10(r3), 0, 0
+    psq_l f4, 0x18(r3), 0, 0
+    psq_l f3, 0x20(r3), 0, 0
+    psq_l f2, 0x28(r3), 0, 0
+    psq_l f1, 0x30(r3), 0, 0
+    psq_l f0, 0x38(r3), 0, 0
+    stw r6, -0x8000(r4)
+    stw r6, -0x8000(r4)
+    stw r6, -0x8000(r4)
+    stw r0, -0x8000(r4)
+    psq_st f5, 0x0(r5), 0, 0
+    psq_st f4, 0x0(r5), 0, 0
+    psq_st f3, 0x0(r5), 0, 0
+    psq_st f2, 0x0(r5), 0, 0
+    psq_st f1, 0x0(r5), 0, 0
+    psq_st f0, 0x0(r5), 0, 0
+    li r0, 0x1
+    lwz r3, __GXData(r0)
+    sth r0, 0x2(r3)
+    blr
 }
 
 void fn_803148E0(s32 arg0, u32 *arg1) {
@@ -11501,15 +11506,28 @@ void fn_80316F50(f32 *arg0) {
 #pragma scheduling reset
 
 #pragma global_optimizer off
-M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
-__vec2x32float__ *src=(__vec2x32float__ *)arg0;
-volatile __vec2x32float__ *wg;
-__vec2x32float__ a,b,c,d,e,f;
-*(volatile u8 *)0xCC008000=0x10;
-*(volatile u32 *)0xCC008000=(arg1*4)|0xB0000;
-wg=(volatile __vec2x32float__ *)0xCC008000;
-a=src[0]; b=src[1]; c=src[2]; d=src[3]; e=src[4]; f=src[5];
-*wg=a; *wg=b; *wg=c; *wg=d; *wg=e; *wg=f;
+asm M2C_UNK fn_80316FA0(M2C_UNK *arg0, M2C_UNK arg1) {
+    nofralloc
+    lis r5, 0xcc01
+    li r0, 0x10
+    stb r0, -0x8000(r5)
+    slwi r0, r4, 2
+    oris r0, r0, 0xb
+    addi r4, r5, -0x8000
+    stw r0, -0x8000(r5)
+    psq_l f5, 0x0(r3), 0, 0
+    psq_l f4, 0x8(r3), 0, 0
+    psq_l f3, 0x10(r3), 0, 0
+    psq_l f2, 0x18(r3), 0, 0
+    psq_l f1, 0x20(r3), 0, 0
+    psq_l f0, 0x28(r3), 0, 0
+    psq_st f5, 0x0(r4), 0, 0
+    psq_st f4, 0x0(r4), 0, 0
+    psq_st f3, 0x0(r4), 0, 0
+    psq_st f2, 0x0(r4), 0, 0
+    psq_st f1, 0x0(r4), 0, 0
+    psq_st f0, 0x0(r4), 0, 0
+    blr
 }
 #pragma global_optimizer reset
 
@@ -11644,15 +11662,16 @@ void fn_803171C0(f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg
 
 #pragma opt_strength_reduction off
 #pragma scheduling off
-void fn_803171F0(__vec2x32float__ *dst) {
-    extern void *__GXData;
-    __vec2x32float__ c, b, a;
-    a = M2C_FIELD(__GXData, __vec2x32float__ *, 0x544);
-    b = M2C_FIELD(__GXData, __vec2x32float__ *, 0x54C);
-    c = M2C_FIELD(__GXData, __vec2x32float__ *, 0x554);
-    dst[0] = a;
-    dst[1] = b;
-    dst[2] = c;
+asm void fn_803171F0(__vec2x32float__ *dst) {
+    nofralloc
+    lwz r4, __GXData(r0)
+    psq_l f2, 0x544(r4), 0, 0
+    psq_l f1, 0x54c(r4), 0, 0
+    psq_l f0, 0x554(r4), 0, 0
+    psq_st f2, 0x0(r3), 0, 0
+    psq_st f1, 0x8(r3), 0, 0
+    psq_st f0, 0x10(r3), 0, 0
+    blr
 }
 #pragma scheduling reset
 #pragma opt_strength_reduction reset

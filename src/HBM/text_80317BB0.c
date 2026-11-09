@@ -5317,75 +5317,216 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
 #pragma cplusplus reset
 #pragma push
 #pragma opt_lifetimes off
-void fn_803248E0(u8 *arg0,s32 arg1,u8 *arg2) {
-u16 fn_80324050(FKey*,u32,f32);
-f32 fn_80324140(void*,u32,f32);
+void _restgpr_21(void);
+void _savegpr_21(void);
 void *fn_80328C80(void*);
 void *fn_80328CC0(void*);
 void fn_80328F10(void*,u8,void*);
 void fn_80329000(void*,u8,s16);
-f32 bias,frame,value;
-u8 *resource,*group,*animation,*track;
-u32 *tracks,*offsets;
-s32 colorIndex;
-s32 j,i;
-void **textures;
-u32 component,index;
-s16 color,low,high;
-resource=M2C_FIELD(arg0,u8**,0xC);
-bias=lbl_803D8424[0];
-animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
-offsets=(u32*)(animation+0x18);
-for(i=0;i<animation[0x14];offsets++,i++) {
-group=animation+*offsets;
-tracks=(u32*)(group+8);
-switch(*(u32*)group-0x524C0000) {
-case 0x4D43: {
-f32 colorFrame;
-colorFrame=M2C_FIELD(arg0,f32*,0x10);
-colorIndex=0;
-if((s32)group[4]>0) {
-for(;colorIndex<group[4];tracks++,colorIndex++) {
-track=group+*tracks;
-value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),colorFrame);
-color=(s16)(s32)(value+bias);
-low=-1024; if(color>=-1024) low=color;
-high=low > 1023 ? 1023 : low;
-fn_80329000(arg2,track[1],high);
-}}
-break; }
-case 0x5453:
-frame=M2C_FIELD(arg0,f32*,0x10);
-for(j=0;j<group[4];tracks++,j++) {
-track=group+*tracks;
-if(track[0]<((M2C_FIELD(arg2,u32*,0x4C)>>24)&15)) {
-value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
-component=track[1]; index=track[0];
-M2C_FIELD(fn_80328C80(arg2),f32*,index*20+component*4)=value;
-}}
-break;
-case 0x5450:
-textures=M2C_FIELD(arg0,void***,0x14);
-if(textures) {
-frame=M2C_FIELD(arg0,f32*,0x10);
-for(j=0;j<group[4];tracks++,j++) {
-track=group+*tracks;
-if(track[0]<(M2C_FIELD(arg2,u32*,0x50)>>28)&&track[1]==0)
-fn_80328F10(arg2,track[0],textures[fn_80324050((FKey*)(track+M2C_FIELD(track,u32*,8)),M2C_FIELD(track,u16*,4),frame)]);
-}}
-break;
-case 0x494D:
-frame=M2C_FIELD(arg0,f32*,0x10);
-for(j=0;j<group[4];tracks++,j++) {
-track=group+*tracks;
-if(track[0]<((M2C_FIELD(arg2,u32*,0x4C)>>18)&3)) {
-value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
-component=track[1]; index=track[0];
-M2C_FIELD(fn_80328CC0(arg2),f32*,index*20+component*4)=value;
-}}
-break;
-}
-}
+asm void fn_803248E0(u8 *arg0,s32 arg1,u8 *arg2) {
+    nofralloc
+    stwu r1, -0x70(r1)
+    mflr r0
+    stw r0, 0x74(r1)
+    addi r11, r1, 0x40
+    stfd f31, 0x60(r1)
+    psq_st f31, 0x68(r1), 0, 0
+    stfd f30, 0x50(r1)
+    psq_st f30, 0x58(r1), 0, 0
+    stfd f29, 0x40(r1)
+    psq_st f29, 0x48(r1), 0, 0
+    bl _savegpr_21
+    lwz r7, 0xc(r3)
+    lis r6, lbl_803D8424@ha
+    slwi r4, r4, 2
+    lfs f30, lbl_803D8424@l(r6)
+    lwz r0, 0x10(r7)
+    mr r22, r3
+    mr r23, r5
+    addi r31, r1, 0x8
+    add r0, r7, r0
+    li r24, 0x0
+    lwzx r0, r4, r0
+    add r29, r7, r0
+    addi r27, r29, 0x18
+    b L_80324B7C
+L_80324944:
+    lwz r0, 0x0(r27)
+    lwzx r3, r29, r0
+    add r28, r29, r0
+    addi r26, r28, 0x8
+    subis r0, r3, 0x524c
+    cmplwi r0, 0x4d43
+    beq L_8032497C
+    cmplwi r0, 0x5453
+    beq L_80324A08
+    cmplwi r0, 0x5450
+    beq L_80324A80
+    cmplwi r0, 0x494d
+    beq L_80324B00
+    b L_80324B74
+L_8032497C:
+    lbz r0, 0x4(r28)
+    li r25, 0x0
+    lfs f31, 0x10(r22)
+    cmpwi r0, 0x0
+    ble L_80324B74
+    b L_803249F8
+L_80324994:
+    lwz r0, 0x0(r26)
+    fmr f1, f31
+    add r21, r28, r0
+    lwz r0, 0x8(r21)
+    lhz r4, 0x4(r21)
+    add r3, r21, r0
+    bl fn_80324140
+    fadds f0, f1, f30
+    psq_st f0, 0x0(r31), 1, 5
+    li r6, -0x400
+    lha r0, 0x8(r1)
+    cmpwi r0, -0x400
+    blt L_803249CC
+    mr r6, r0
+L_803249CC:
+    extsh r0, r6
+    lbz r4, 0x1(r21)
+    cmpwi r0, 0x3ff
+    mr r3, r23
+    li r5, 0x3ff
+    bgt L_803249E8
+    mr r5, r6
+L_803249E8:
+    extsh r5, r5
+    bl fn_80329000
+    addi r26, r26, 0x4
+    addi r25, r25, 0x1
+L_803249F8:
+    lbz r0, 0x4(r28)
+    cmpw r25, r0
+    blt L_80324994
+    b L_80324B74
+L_80324A08:
+    lfs f29, 0x10(r22)
+    li r30, 0x0
+    b L_80324A70
+L_80324A14:
+    lwz r3, 0x0(r26)
+    lwz r0, 0x4c(r23)
+    add r21, r28, r3
+    lbzx r3, r28, r3
+    extrwi r0, r0, 4, 4
+    cmplw r3, r0
+    bge L_80324A68
+    lwz r0, 0x8(r21)
+    fmr f1, f29
+    lhz r4, 0x4(r21)
+    add r3, r21, r0
+    bl fn_80324140
+    fmr f31, f1
+    lbz r25, 0x1(r21)
+    lbz r21, 0x0(r21)
+    mr r3, r23
+    bl fn_80328C80
+    mulli r4, r21, 0x14
+    slwi r0, r25, 2
+    add r3, r3, r4
+    stfsx f31, r3, r0
+L_80324A68:
+    addi r26, r26, 0x4
+    addi r30, r30, 0x1
+L_80324A70:
+    lbz r0, 0x4(r28)
+    cmpw r30, r0
+    blt L_80324A14
+    b L_80324B74
+L_80324A80:
+    lwz r25, 0x14(r22)
+    cmpwi r25, 0x0
+    beq L_80324B74
+    lfs f29, 0x10(r22)
+    li r30, 0x0
+    b L_80324AF0
+L_80324A98:
+    lwz r3, 0x0(r26)
+    lwz r0, 0x50(r23)
+    add r21, r28, r3
+    lbzx r3, r28, r3
+    srwi r0, r0, 28
+    cmplw r3, r0
+    bge L_80324AE8
+    lbz r0, 0x1(r21)
+    cmpwi r0, 0x0
+    bne L_80324AE8
+    lwz r0, 0x8(r21)
+    fmr f1, f29
+    lhz r4, 0x4(r21)
+    add r3, r21, r0
+    bl fn_80324050
+    clrlslwi r0, r3, 16, 2
+    lbz r4, 0x0(r21)
+    lwzx r5, r25, r0
+    mr r3, r23
+    bl fn_80328F10
+L_80324AE8:
+    addi r26, r26, 0x4
+    addi r30, r30, 0x1
+L_80324AF0:
+    lbz r0, 0x4(r28)
+    cmpw r30, r0
+    blt L_80324A98
+    b L_80324B74
+L_80324B00:
+    lfs f29, 0x10(r22)
+    li r30, 0x0
+    b L_80324B68
+L_80324B0C:
+    lwz r3, 0x0(r26)
+    lwz r0, 0x4c(r23)
+    add r25, r28, r3
+    lbzx r3, r28, r3
+    extrwi r0, r0, 2, 12
+    cmplw r3, r0
+    bge L_80324B60
+    lwz r0, 0x8(r25)
+    fmr f1, f29
+    lhz r4, 0x4(r25)
+    add r3, r25, r0
+    bl fn_80324140
+    fmr f31, f1
+    lbz r21, 0x1(r25)
+    lbz r25, 0x0(r25)
+    mr r3, r23
+    bl fn_80328CC0
+    mulli r4, r25, 0x14
+    slwi r0, r21, 2
+    add r3, r3, r4
+    stfsx f31, r3, r0
+L_80324B60:
+    addi r26, r26, 0x4
+    addi r30, r30, 0x1
+L_80324B68:
+    lbz r0, 0x4(r28)
+    cmpw r30, r0
+    blt L_80324B0C
+L_80324B74:
+    addi r27, r27, 0x4
+    addi r24, r24, 0x1
+L_80324B7C:
+    lbz r0, 0x14(r29)
+    cmpw r24, r0
+    blt L_80324944
+    addi r11, r1, 0x40
+    psq_l f31, 0x68(r1), 0, 0
+    lfd f31, 0x60(r1)
+    psq_l f30, 0x58(r1), 0, 0
+    lfd f30, 0x50(r1)
+    psq_l f29, 0x48(r1), 0, 0
+    lfd f29, 0x40(r1)
+    bl _restgpr_21
+    lwz r0, 0x74(r1)
+    mtlr r0
+    addi r1, r1, 0x70
+    blr
 }
 #pragma pop
 

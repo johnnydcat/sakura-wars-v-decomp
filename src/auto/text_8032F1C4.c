@@ -320,18 +320,39 @@ f32 fn_8032F1D0(f32 arg0) {
 #pragma paired_single reset
 
 #pragma scheduling off
-f32 fn_8032F250(f32 arg0) {
 extern const f32 lbl_803D84D0[];
 extern SinEntry lbl_80424220[];
-u16 index;
-f32 fraction;
-SinEntry *entry;
-arg0=__fabsf(arg0);
-while(arg0>=lbl_803D84D0[0]) arg0-=lbl_803D84D0[0];
-index=(u16)arg0;
-fraction=arg0-(f32)index;
-entry=&lbl_80424220[(u8)index];
-return entry->b+fraction*entry->d;
+asm f32 fn_8032F250(f32 arg0) {
+    nofralloc
+    lis r3, lbl_803D84D0@ha
+    fabs f1, f1
+    stwu r1, -0x10(r1)
+    lfs f0, lbl_803D84D0@l(r3)
+    b L_8032F26C
+    nop
+L_8032F268:
+    fsubs f1, f1, f0
+L_8032F26C:
+    fcmpo cr0, f1, f0
+    cror eq, gt, eq
+    beq L_8032F268
+    addi r3, r1, 0xc
+    psq_st f1, 0x0(r3), 1, 3
+    addi r3, r1, 0x8
+    lhz r0, 0xc(r1)
+    sth r0, 0x8(r1)
+    psq_l f0, 0x0(r3), 1, 3
+    lis r3, lbl_80424220@ha
+    clrlslwi r0, r0, 24, 4
+    addi r3, r3, lbl_80424220@l
+    fsubs f2, f1, f0
+    add r3, r3, r0
+    lfs f1, 0xc(r3)
+    lfs f0, 0x4(r3)
+    fmuls f1, f2, f1
+    fadds f1, f0, f1
+    addi r1, r1, 0x10
+    blr
 }
 #pragma scheduling reset
 f32 fn_8032F2C0(f32 farg0, f32 farg1) {
