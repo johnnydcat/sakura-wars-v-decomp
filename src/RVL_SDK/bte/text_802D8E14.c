@@ -2322,7 +2322,6 @@ fn_802DE3E0(p,0x1707,&sp8);
 
 #pragma push
 #pragma global_optimizer on
-#pragma scheduling 750
 void fn_802DCD18(u8 *p, const u8 *q) {
     extern u8 lbl_804D8CA8[], lbl_8041AC00[], lbl_8041AC30[];
     extern u8 *lbl_8056F6D0;
