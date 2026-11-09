@@ -10881,7 +10881,6 @@ u8 *fn_8023ED88(void) {
 }
 #pragma pop
 #pragma push
-#pragma global_optimizer off
 void fn_8023EDFC(u8 *arg0) {
  M2C_UNK DCInvalidateRange();
  s32 size, excess, bytes, total, count, limit, result, received, completed;
