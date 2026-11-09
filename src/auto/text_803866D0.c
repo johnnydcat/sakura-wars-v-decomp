@@ -4012,7 +4012,7 @@ static inline void SwapMtx_8038E1F4(f32 *dst, const f32 *src) {
 #pragma dont_inline off
 #pragma optimization_level 4
 void fn_8038E1F4(void *arg0, const void *arg1) {
-    extern s32 lbl_8056FB88;
+    extern const s32 lbl_8056FB88;
     f32 *dst = (f32 *)arg0;
     const f32 *src = (const f32 *)arg1;
 
