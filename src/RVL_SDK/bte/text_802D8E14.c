@@ -2,7 +2,7 @@
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
-typedef void *BteArg784C;
+typedef const void *BteArg784C;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
