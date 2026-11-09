@@ -1545,15 +1545,19 @@ static inline s32 VISetRegsBA380(u8 *base) {
     extern u32 lbl_805702A8;
     u64 fn_80215E54(u64, int);
     s32 regIndex;
+    u16 *shdw;
+    u8 *hv;
     if (!(lbl_80570280 == 1 && VIGetCurrentFieldEvenOdd() == 0)) {
+        shdw = (u16 *)base;
         while (*(volatile u64 *)&lbl_80570288) {
             regIndex = VICntlzd(*(volatile u64 *)&lbl_80570288);
-            __VIRegsBA380[regIndex] = lbl_804A65E8[regIndex];
+            __VIRegsBA380[regIndex] = shdw[regIndex];
             *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - regIndex);
         }
+        hv = base + 0xf0;
         lbl_80570280 = 0;
-        lbl_805702B4 = M2C_FIELD(base + 0xf0, void **, 0x54);
-        CurrTvMode_805702B0 = M2C_FIELD(base + 0xf0, u32 *, 0x28);
+        lbl_805702B4 = M2C_FIELD(hv, void **, 0x54);
+        CurrTvMode_805702B0 = M2C_FIELD(hv, u32 *, 0x28);
         lbl_805702A8 = lbl_805702AC;
         return 1;
     }
@@ -1605,9 +1609,9 @@ void fn_802BA380(s16 intr, void *context) {
     s16 a, b;
     u16 v;
     u32 reg, mode, level, hct, vct;
-    s32 tv;
     u32 cur;
     u8 *base = (u8 *)lbl_804A65E8;
+    s32 tv;
     s32 i;
     u32 bit;
     s32 *p;
@@ -3813,7 +3817,7 @@ remainder=__abs(sample-predictor);
 if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-base=quarter/2;qpart=quarter*b0;spart=step*b2;hpart=half*b1;
+qpart=quarter*b0;spart=step*b2;hpart=half*b1;base=quarter/2;
 delta=(1-sign*2)*((qpart+spart)+(base+hpart));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
@@ -6925,8 +6929,8 @@ void fn_802CB6F0(s32 arg0) {
     u8 idx;
     u8 off;
     u8 i;
-    u8 *tbl;
     u8 *sb;
+    u8 *tbl;
 
     p = lbl_804A6CD0[arg0];
     tbl = lbl_80417E30;
