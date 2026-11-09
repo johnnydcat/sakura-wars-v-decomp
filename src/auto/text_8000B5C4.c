@@ -30570,7 +30570,7 @@ void *fn_8004DAB4(void *arg0, s32 arg1) {
 }
 
 void fn_8004DB0C(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    M2C_UNK fn_8004DA24(void *, void *, M2C_UNK, M2C_UNK);
+    void *fn_8004DA24();
     void *ptr;
 
     ptr = (void *) fn_8001BB14(0x3C);
