@@ -1346,8 +1346,6 @@ void fn_8039D30C(f32);
 void fn_80392710(s32);
 void fn_80392750(s32);
 void fn_803927B0(s32);
-#pragma push
-#pragma auto_inline off
 void fn_8035E0C8(const void *arg0) {
     s32 flags = M2C_FIELD(arg0, const s32 *, 0x10);
 
@@ -1362,9 +1360,8 @@ void fn_8035E0C8(const void *arg0) {
     }
     fn_8039D30C(M2C_FIELD(arg0, const f32 *, 0x38));
 }
-#pragma pop
 
-static inline void SetMode8035E150(u32 bits, u32 mode) {
+static inline void SetMode8035E150(u32 mode) {
     extern const s32 lbl_803D8768[];
     void fn_80392750(s32);
     if (mode >= 4) {
@@ -1388,7 +1385,7 @@ void fn_8035E150(void *arg0) {
     fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
     bits = M2C_FIELD(arg0, u8 *, 0x4D);
     mode = (bits >> 3) & 7;
-    if (!(mode & 4)) {
+    if (!((bits >> 3) & 4)) {
         if (mode >= 4) {
             mode = 3;
         }
