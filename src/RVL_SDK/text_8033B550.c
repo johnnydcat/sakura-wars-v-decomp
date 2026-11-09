@@ -14592,12 +14592,10 @@ s32 __PADDisableRecalibration(s32 disable) {
     s32 OSRestoreInterrupts(s32);
     s32 enabled;
     s32 prev;
-    u8 v;
 
     enabled = OSDisableInterrupts();
-    v = *(u8 *) 0x800030E3;
-    *(u8 *) 0x800030E3 = v & ~0x40;
-    prev = (v >> 6) & 1;
+    prev = (*(u8 *) 0x800030E3 & 0x40) ? 1 : 0;
+    *(u8 *) 0x800030E3 &= ~0x40;
     if (disable) {
         *(u8 *) 0x800030E3 |= 0x40;
     }
@@ -14836,6 +14834,7 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
     SCParsedItem item;
     u8 *tbl;
     u8 *endEntry;
+    s32 ok;
 
     entry = lbl_80435628;
     if ((u32)(arg1 - 0xC) > 0x3FF4) goto fail;
@@ -14849,18 +14848,13 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         end += pad;
         memcpy(end, "SCed", 4);
     }
-    {
-        u8 hi;
-        s32 ok;
-        if ((u32)(arg0 + 6) > (u32)end) {
-            ok = 0;
-        } else {
-            hi = arg0[4];
-            ok = 1;
-            count = (hi << 8) | arg0[5];
-        }
-        if (ok == 0) goto fail;
+    if ((u32)(arg0 + 6) > (u32)end) {
+        ok = 0;
+    } else {
+        ok = 1;
+        count = (arg0[4] << 8) | arg0[5];
     }
+    if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
     i = 0;
@@ -16042,33 +16036,34 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
 void GetTypeCallback(s32 chan,s32 error){
 extern u32 Type_80435838[4],lbl_8057082C;
 u64 __OSGetSystemTime(void);
-u8 *base=(u8*)Packet_804F72E0;
-u32 type,fix,id,mask,old; s32 i;void (**cb)(s32,u32);void (*f)(s32,u32);
+struct SIBss { u8 pkt[0xA0]; s64 typeTime[4]; u8 pad[0x110]; u32 cmdFix[4]; void (*cb[4][4])(s32,u32); };
+struct SIBss *base=(struct SIBss*)Packet_804F72E0;
+u32 type,fix,id,mask,old; s32 i;void (*f)(s32,u32);
 Type_80435838[chan]&=~0x80;
 Type_80435838[chan]|=error;
-((s64*)(base+0xA0))[chan]=__OSGetSystemTime();
+base->typeTime[chan]=__OSGetSystemTime();
 type=Type_80435838[chan];mask=0x80000000U>>chan;old=lbl_8057082C;lbl_8057082C=old&~mask;fix=old&mask;
 if((error&15)||(type&0x18000000)!=0x08000000||!(type&0x80000000)||(type&0x04000000)){
-fn_80352E50(chan,0);type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0)+chan*4;
-for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}return;}
+fn_80352E50(chan,0);type=Type_80435838[chan];
+for(i=0;i<4;i++){f=base->cb[chan][i];if(f){base->cb[chan][i]=0;f(chan,type);}}return;}
 id=(u32)fn_80352DD0(chan)<<8;
 if(fix && (id&0x100000)){
-Type_80435838[chan]=0x80;((u32*)(base+0x1D0))[chan]=(id&0xCFFF00)|0x4E100000;
-SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+Type_80435838[chan]=0x80;base->cmdFix[chan]=(id&0xCFFF00)|0x4E100000;
+SITransfer(chan,&base->cmdFix[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
 if(type&0x100000){
 u32 bits=type&0xCFFF00;
 if((id&0xCFFF00)!=bits){
 if(!(id&0x100000))id=bits|0x100000;
 fn_80352E50(chan,(u16)(id>>8));
-((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
-SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
+base->cmdFix[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,&base->cmdFix[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;}
 }else if(type&0x40000000){
 id=(type&0xCFFF00)|0x100000;fn_80352E50(chan,(u16)(id>>8));
-((u32*)(base+0x1D0))[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
-SITransfer(chan,(u32*)(base+0x1D0)+chan,3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
+base->cmdFix[chan]=id|0x4E000000;Type_80435838[chan]=0x80;
+SITransfer(chan,&base->cmdFix[chan],3,&Type_80435838[chan],3,(void*)GetTypeCallback,0);return;
 }else fn_80352E50(chan,0);
-type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0)+chan*4;
-for(i=0;i<4;i++,cb++){f=*cb;if(f){*cb=0;f(chan,type);}}
+type=Type_80435838[chan];
+for(i=0;i<4;i++){f=base->cb[chan][i];if(f){base->cb[chan][i]=0;f(chan,type);}}
 #pragma pop
 }
 M2C_UNK SIGetType(s32 chan) {
