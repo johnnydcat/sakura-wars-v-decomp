@@ -2568,8 +2568,8 @@ lbl_805704B8=0;
 if(*(volatile s32*)&lbl_805704B0) {
 void *block=(void*)lbl_80570530;
 void (*cb)(s32,void *);
-lbl_805704B4=0;
-lbl_805704B0=0;
+*(volatile s32*)&lbl_805704B4=0;
+*(volatile s32*)&lbl_805704B0=0;
 lbl_80570530=(s32)lbl_804E5D20;
 M2C_FIELD(block,s32*,0xC)=10;
 cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
@@ -2659,6 +2659,8 @@ void fn_80306B20(void) {
     fn_8030BF10(0x20000, fn_80306BF0);
 }
 
+#pragma push
+#pragma opt_lifetimes off
 void fn_80306BF0(u32 arg0) {
  M2C_UNK OSDisableInterrupts(void);
  M2C_UNK OSRestoreInterrupts(M2C_UNK);
@@ -2670,8 +2672,11 @@ void fn_80306BF0(u32 arg0) {
  s32 fn_8030A790(void *, void (*)(u32));
  extern volatile u32 lbl_805704A0;
  extern u32 lbl_80570524;
- extern s32 lbl_805704B0, lbl_805704B4, lbl_80570530;
- extern u8 lbl_804E5D20[], lbl_804E5DC0[];
+ extern s32 lbl_805704B0;
+ extern s32 lbl_805704B4;
+ extern s32 lbl_80570530;
+ extern u8 lbl_804E5D20[];
+ extern u8 lbl_804E5DC0[];
  extern void (*lbl_80570520)(s32, void *);
  M2C_UNK DCInvalidateRange(void *,u32);
  void fn_80306E30(void);
@@ -2683,7 +2688,7 @@ void fn_80306BF0(u32 arg0) {
  extern u32 lbl_80570534;
  s32 level0=OSDisableInterrupts();
  if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
- else {u32 index=lbl_805704A0; u8 *info=__ErrorInfo; index--; info=info+index*0x14; *(u32*)(info+0x28)=arg0;}
+ else {u32 index; u8 *info; index=lbl_805704A0; info=__ErrorInfo; index--; M2C_FIELD(info+index*0x14,u32*,0x28)=arg0;}
  OSRestoreInterrupts(level0);
  if(arg0==0x10) {fn_80309DF0(0x1234568,(void (*)(s32,s32))fn_80304B20);return;}
  if(arg0==0x20) {fn_80309DF0(0x1234569,(void (*)(s32,s32))fn_80304B20);return;}
@@ -2694,9 +2699,10 @@ void fn_80306BF0(u32 arg0) {
  int cancelled;
  lbl_805704B8=0;
  if (*(volatile s32 *)&lbl_805704B0 != 0) {
- void *block=(void *)lbl_80570530;
+ u8 *block=(u8 *)lbl_80570530;
  void (*cb)(s32,void *);
- lbl_805704B4=lbl_805704B0=0;
+ *(volatile s32 *)&lbl_805704B4=0;
+ *(volatile s32 *)&lbl_805704B0=0;
  lbl_80570530=(s32)lbl_804E5D20;
  M2C_FIELD(block,s32*,0xC)=10;
  cb=M2C_FIELD(block,void (**)(s32,void *),0x28);
@@ -2725,8 +2731,9 @@ void fn_80306BF0(u32 arg0) {
  OSRestoreInterrupts(level);
  fn_8030A790(lbl_804E5DC0,fn_80306FB0);
  }
- } else {fn_803044A0(0x27,0,0);DVDLowRequestError(fn_80304D30);}
+ } else {((void(*)(s32,s32,s32))fn_803044A0)(0x27,0,0);DVDLowRequestError(fn_80304D30);}
 }
+#pragma pop
 
 #pragma push
 #pragma opt_common_subs off
