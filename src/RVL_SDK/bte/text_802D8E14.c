@@ -107,7 +107,7 @@ static inline u8 *BtmFindInquiryEntry3FE0b(u8 *base,void *address) {
 s32 fn_8021864C(void*,void*,s32);
 u8 *p=base+0x16e4;
 u32 i=0;
-for(i=0;i<12;i++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
+for(;i<12;i++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
 return 0;
 }
 typedef struct BteHidConnection { u8 state,flags,unk2,pad3; u16 control,interrupt,unk8,unkA; } BteHidConnection;
@@ -5314,7 +5314,7 @@ if(arg1)rssi=*arg0++;
 if(!(u8)fn_802E3AFC(address)) {
 u8 (*filter)(void*,void*)=M2C_FIELD(base,u8 (**)(void*,void*),0x184c);
 if(!filter || filter(address,cod)) {
-entry=BtmFindInquiryEntry3FE0(base,address);
+entry=BtmFindInquiryEntry3FE0b(base,address);
 if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
