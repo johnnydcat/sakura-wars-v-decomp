@@ -43,7 +43,6 @@ static inline QuatA040 conjugateA040(const QuatA040 *q) {
 }
 static inline void setA040(QuatA040 *q, f32 x, f32 y, f32 z, f32 w) { q->x=x; q->y=y; q->z=z; q->w=w; }
 static inline void assignA040(QuatA040 *q, const QuatA040 *r) { q->x=r->x; q->y=r->y; q->z=r->z; q->w=r->w; }
-static inline void clearA040(QuatA040 *q) { *(u32 *)&q->x=0; *(u32 *)&q->y=0; *(u32 *)&q->z=0; *(u32 *)&q->w=0; }
 extern void *lbl_8056FFE8;
 void *fn_8019F284(void *, s32);
     typedef struct {
