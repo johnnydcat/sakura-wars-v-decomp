@@ -2201,7 +2201,7 @@ extern "C" s32 fn_8029D1D0(s32 arg0, void *arg1, s32 arg2) {
  s32 mode=0, type, override=0, active=1;
  u32 cmd = *M2C_FIELD(arg1,u8**,0x20)++;
  s32 value,note,pitch; s32 b,a; u32 velocity;
- s32 v81,vE; u8 hi,mid,last;
+ s32 v81,vE; u32 hi,mid,last;
  b = arg2;
  
  if(cmd==0xA2) {active=M2C_FIELD(arg1,u8*,0x24)!=0; cmd=*M2C_FIELD(arg1,u8**,0x20)++;}
@@ -2245,16 +2245,16 @@ goto end_0;
  v81=fn_8029E1F0(arg0,(u8**)((u8*)arg1+0x20),bank,arg1,override?type:3);
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,v81,0);goto end_0;
  case_0_0x88:
- a=*M2C_FIELD(arg1,u8**,0x20)++;
- hi=*M2C_FIELD(arg1,u8**,0x20)++; mid=*M2C_FIELD(arg1,u8**,0x20)++; last=*M2C_FIELD(arg1,u8**,0x20)++;
+ a=SeqReadByte8029D1D0(arg1);
+ hi=SeqReadByte8029D1D0(arg1); mid=SeqReadByte8029D1D0(arg1); last=SeqReadByte8029D1D0(arg1);
  b=(hi<<8)|mid; b<<=8; b|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,b);goto end_0;
  case_0_0x89:
- hi=*M2C_FIELD(arg1,u8**,0x20)++; mid=*M2C_FIELD(arg1,u8**,0x20)++; last=*M2C_FIELD(arg1,u8**,0x20)++;
+ hi=SeqReadByte8029D1D0(arg1); mid=SeqReadByte8029D1D0(arg1); last=SeqReadByte8029D1D0(arg1);
  a=(hi<<8)|mid; a<<=8; a|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
  case_0_0x8A:
- hi=*M2C_FIELD(arg1,u8**,0x20)++; mid=*M2C_FIELD(arg1,u8**,0x20)++; last=*M2C_FIELD(arg1,u8**,0x20)++;
+ hi=SeqReadByte8029D1D0(arg1); mid=SeqReadByte8029D1D0(arg1); last=SeqReadByte8029D1D0(arg1);
  a=(hi<<8)|mid; a<<=8; a|=last;
  if(active)((SeqCommandParser*)arg0)->command(arg1,cmd,a,0);goto end_0;
  
@@ -2926,18 +2926,6 @@ void fn_8029EF20(s32 arg0) {
     OSRestoreInterrupts(temp_r31);
 }
 
-static inline void Stop_8029EF70(u8 *obj) {
-    void fn_8034B0C0(void *);
-
-    if (obj[7] != 0) {
-        fn_8034B0C0(obj + 0x40);
-        obj[6] = 0;
-    }
-    obj[7] = 0;
-}
-
-#pragma push
-#pragma opt_propagation off
 void fn_8029EF70(s32 arg0) {
     s32 OSDisableInterrupts();
     M2C_UNK OSRestoreInterrupts(s32);
@@ -2955,7 +2943,6 @@ void fn_8029EF70(s32 arg0) {
     obj[7] = 0;
     OSRestoreInterrupts(level);
 }
-#pragma pop
 
 #pragma dont_inline off
 void *fn_8029EFE0(void) {
