@@ -558,7 +558,7 @@ config.libs = [
             Object(Matching, "RVL_SDK/os/__ppc_eabi_init.c"),
             Object(NonMatching, "RVL_SDK/text_802B8A64.c"),
             Object(NonMatching, "RVL_SDK/bte/text_802D8E14.c", cflags=cflags_base, extra_cflags=cflags_align4),
-            Object(NonMatching, "RVL_SDK/text_80302D10.c", mw_version="Wii/0x4201_127"),
+            Object(NonMatching, "RVL_SDK/text_80302D10.c"),
             Object(NonMatching, "RVL_SDK/text_8033B550.c", mw_version="Wii/1.7"),
         ],
     },
