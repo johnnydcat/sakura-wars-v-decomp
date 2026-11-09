@@ -11894,7 +11894,6 @@ void fn_802D6F60(void) {
     ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSEnableInterrupts();
     lbl_804AC628[0]++;
 }
-#pragma pop
 
 #pragma dont_inline off
 void fn_802D6FF0(void) {
