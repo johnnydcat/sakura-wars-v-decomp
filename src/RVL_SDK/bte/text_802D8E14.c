@@ -1900,14 +1900,12 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
 #pragma pop
 
 #pragma push
-#pragma opt_lifetimes off
 #pragma global_optimizer off
 #pragma opt_common_subs off
 u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  BteResult0A24 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
  M2C_UNK memset(void*,s32,s32);
  u32 data[2];
- u8 r;
  u8 i;
  u32 bits=arg2;
  s32 second=arg1;
@@ -1928,9 +1926,9 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
   }
  }
  fn_802D70B0();
- r=fn_802E0A24(first,0,0,0,data,second);
+ first=fn_802E0A24(first,0,0,0,data,second);
  fn_802D70C0();
- return (u8)(r==0);
+ return (u8)((u8)first==0);
 }
 #pragma pop
 u8 fn_802DBCCC(s32 arg0) {
@@ -2280,6 +2278,8 @@ void fn_802DCB40(void) {
     memset(lbl_804D8CA8, 0, 0x230);
 }
 
+#pragma push
+#pragma scheduling 604
 #pragma global_optimizer off
 void fn_802DCBE4(s32 arg0,u16 arg1,u8 *arg2) {
 extern u8 lbl_804D8CA8[],lbl_8041ABA8[];
@@ -2306,6 +2306,7 @@ fn_802DEAF0(p,sp[1],arg1,arg2+0x68,arg2[0x64],p[0x15]);
 fn_802D9560((void**)&lbl_804D8CA8[0x228]);
 fn_802DE3E0(p,0x1707,sp);
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer on
