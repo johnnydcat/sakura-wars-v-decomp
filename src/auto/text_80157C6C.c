@@ -3076,7 +3076,7 @@ extern "C" void fn_8015DCDC(void *arg0) {
 }
 
 #pragma cplusplus on
-extern "C" M2C_UNK fn_8015DD94(void *arg0) {
+extern "C" Ret8015DD94 fn_8015DD94(void *arg0) {
 extern Table8015 lbl_80402D70[];
 extern const f32 lbl_805730D8,lbl_805730E0,lbl_805730E4,lbl_805730E8,lbl_805730EC,lbl_805730F0,lbl_805730F4,lbl_805730F8,lbl_805730FC;
 Motion8015 first,second;
