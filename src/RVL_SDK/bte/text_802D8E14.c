@@ -8,7 +8,7 @@ static inline void BteCopy3B(u8 *dst, const u8 *src) {
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
 typedef void *BteArg784C;
-typedef u32 BteArgE180;
+typedef u8 BteArgE180;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
@@ -2380,7 +2380,10 @@ s32 fn_802EEB70(u32); u32 fn_802EEC38(u32); s32 fn_802EEE7C(void*,u8);
 extern u8 lbl_8041AC80[],lbl_8041ACA0[],lbl_804D8CA8[],lbl_8056F6F8[8];
 u8 event[8];u8 status;
 if((u8)lbl_80570448>=5U)fn_802D87A0((void*)0x504,lbl_8041AC80,*arg1);
+#pragma push
+#pragma scheduling 604
 memset(event,0,8);event[7]=arg0[0x16];fn_802D8E14(event,arg0+8);
+#pragma pop
 status=*arg1;
 if(!status) {
 if(!arg0[0x19]){
