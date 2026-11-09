@@ -247,9 +247,12 @@ u16 u0,v0,u1,v1;
 u8 width,height;
 u16 tx,ty,tw,th;
 s32 changed=0;
-width=M2C_FIELD(arg1,u8*,5); height=M2C_FIELD(arg1,u8*,7);
-tx=M2C_FIELD(arg1,u16*,0x10); ty=M2C_FIELD(arg1,u16*,0x12);
-tw=M2C_FIELD(arg1,u16*,0xC); th=M2C_FIELD(arg1,u16*,0xE);
+width=M2C_FIELD(arg1,u8*,5);
+tx=M2C_FIELD(arg1,u16*,0x10);
+height=M2C_FIELD(arg1,u8*,7);
+ty=M2C_FIELD(arg1,u16*,0x12);
+tw=M2C_FIELD(arg1,u16*,0xC);
+th=M2C_FIELD(arg1,u16*,0xE);
 u0=((u32)tx<<15)/tw;
 v0=((u32)ty<<15)/th;
 u1=((u32)(tx+width)<<15)/tw;
@@ -370,7 +373,7 @@ f32 fn_802B3840(void *arg0) {
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 750
-f32 fn_802B38C0(Obj802B42E0 *arg0, char *fmt, ...) {
+f32 fn_802B38C0(const Obj802B42E0 *arg0, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
 void fn_802B5230();
@@ -387,9 +390,9 @@ f32 v50t;
 f32 v4Ct;
 void * v48t;
 f32 v44t;
-u8 v43t;
-u8 v42t;
-u16 v40t;
+s32 v43t;
+s32 v42t;
+s32 v40t;
 s32 v15;
 s32 v14;
 s32 v13;
@@ -625,7 +628,6 @@ s32 v4;
 s32 v3;
 s32 v2;
 s32 v1;
-Pair802B47E0 first;
 s32 n;
 char *buf;
 *(u32 *)&ap = 0x03000000;
@@ -636,7 +638,7 @@ else buf = (char *)__alloca(lbl_8056F5D8);
 n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
 if (n > lbl_8056F5D8 - 1) n = lbl_8056F5D8 - 1;
 {
-first = M2C_FIELD(arg0, Pair802B47E0 *, 0);
+Pair802B47E0 first = M2C_FIELD(arg0, Pair802B47E0 *, 0);
 v2 = arg0->head.v[2];
 v3 = arg0->head.v[3];
 v4 = arg0->head.v[4];
@@ -688,7 +690,7 @@ obj.tail.unk54 = v54t;
 obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
-((M2C_UNK (*)(void *, void *, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
+fn_802B5230(&obj, arg1, buf, n);
 fn_802B31E0(&obj, 0);
 }
 }
