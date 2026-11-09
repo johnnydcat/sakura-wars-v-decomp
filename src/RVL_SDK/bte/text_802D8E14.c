@@ -279,6 +279,11 @@ typedef struct BteState802E {
     u16 limit;
 } BteState802E;
 typedef struct BtmPairingEvent { u8 address[6]; u8 name[248]; u8 hasKey; u8 key[16]; u8 valid; } BtmPairingEvent;
+
+static inline void BtmCopyBytes(const void *src, void *dst, u32 len) {
+    void *memcpy(void *, const void *, u32);
+    memcpy(dst, src, len);
+}
 extern u8 lbl_804DBA50[328];
 void fn_802EDEE0(void);
 static inline u8 BtaCloseInl802EEDDC(u32 arg0) {
@@ -8239,20 +8244,19 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
 #pragma scheduling on
 
 #pragma push
-#pragma optimization_level 4
-#pragma global_optimizer on
-#pragma opt_common_subs on
-#pragma opt_propagation on
+#pragma opt_lifetimes off
 #pragma scheduling 604
 s32 fn_802EBF38(void *a) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  u8 *q=(u8*)a;
- BteCommandHeader *p=fn_802D5BC0(2);
- if(!p)return 0;
+ BteCommandHeader *p;
+ u8 *pp;
+ if((p=fn_802D5BC0(2))==NULL)return 0;
+ pp=(u8*)p+8;
  p->len=9;
  p->offset=0;
- p->data[0]=14; p->data[1]=4; p->data[2]=6;
- p->data[3]=q[5];p->data[4]=q[4];p->data[5]=q[3];p->data[6]=q[2];p->data[7]=q[1];p->data[8]=q[0];
+ *pp++=14; *pp++=4; *pp++=6;
+ *pp++=q[5];*pp++=q[4];*pp++=q[3];*pp++=q[2];*pp++=q[1];*pp++=q[0];
  fn_802E96E8(p);return 1;
 }
 #pragma pop
@@ -8951,16 +8955,18 @@ void fn_802ED698(void *arg0) {
 s32 fn_802ED6C0(void) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    u8 *p;
+    BteCommandHeader *p;
+    u8 *pp;
 
     if (!(p = fn_802D5BC0(2))) {
         return 0;
     }
-    *(u16 *)(p + 2) = 3;
-    *(u16 *)(p + 4) = 0;
-    p[8] = 9;
-    p[9] = 0x10;
-    p[10] = 0;
+    pp = p->data;
+    p->len = 3;
+    p->offset = 0;
+    *pp++ = 9;
+    *pp++ = 0x10;
+    *pp++ = 0;
     fn_802E96E8(p);
     return 1;
 }
