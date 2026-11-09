@@ -3586,14 +3586,15 @@ s32 fn_802E0180(s32 arg0) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma scheduling 750
 void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  M2C_UNK fn_802D8E00(void*);
  extern u8 lbl_8041B8F4[];
  u8 data[28];
  void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618);
  fn_802D8E00(lbl_804D8ED8+0x600);
- if((M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618)=0,callback)) {
+ M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618)=NULL;
+ if(callback) {
  data[26]=arg0; M2C_FIELD(data,u16*,24)=arg1;
  if(arg2) {
  data[0]=M2C_FIELD(arg2,u8*,0); data[1]=M2C_FIELD(arg2,u8*,1);
@@ -12789,7 +12790,7 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
 
 #pragma push
 #pragma opt_lifetimes off
-void fn_802F784C(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
+void fn_802F784C(BteArg784C arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041ED20[];
     void *fn_802F88B0();
     void fn_802F84C4(void *, s32);
