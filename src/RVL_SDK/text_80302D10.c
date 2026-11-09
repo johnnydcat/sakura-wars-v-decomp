@@ -2488,7 +2488,7 @@ void fn_80306710(void) {
     void fn_80307570(void *);
     void fn_80306A30();
     s32 fn_8030BA40(s32);
-    s32 fn_8030BA50(void *);
+    s32 fn_8030BA50(Arg8030BA50);
     u8 *block;
     void (*cb)(s32, void *);
 
@@ -9715,11 +9715,9 @@ reg=*pe;
 if(((reg>>6)&1)==1){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg&~0x40U;restore=1;}
 }
 *(volatile u8*)0xCC008000=0x61;
-copy=0;
+copy=0;copy=__rlwimi(copy,dest,27,8,31);
 data=__GXData;
-copy=__rlwimi(copy,dest,27,8,31);
-dest=0x4B;
-copy=__rlwimi(copy,dest,24,0,7);
+copy=__rlwimi(copy,0x4B,24,0,7);
 *(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x230);
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x234);
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x238);
@@ -9729,7 +9727,7 @@ reg=__rlwimi(reg,clear,11,20,20);reg|=0x4000;reg=__rlwimi(reg,0x52,24,0,7);
 M2C_FIELD(data,u32*,0x23C)=reg;
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x23C);
 if(clear){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x228);*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x220);}
-if(restore){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=*pe;}
+if(restore!=0){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=*pe;}
 M2C_FIELD(gx,u16*,2)=0;
 }
 
