@@ -80,6 +80,8 @@ typedef struct {
     s32 c;
 } Triple;
 
+#pragma push
+#pragma always_inline on
 static inline void Triple_Set(Triple *dst, const Triple *src) {
     s32 a;
     s32 b;
@@ -90,6 +92,7 @@ static inline void Triple_Set(Triple *dst, const Triple *src) {
     dst->a = a;
     dst->c = src->c;
 }
+#pragma pop
 #include "stdarg.h"
 extern const f64 lbl_803D8518;
 
