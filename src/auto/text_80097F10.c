@@ -14,7 +14,6 @@ typedef struct {
 } Table80097F10;
 
 Table80097F10 lbl_803EAE60_tbl = { { { { 1 } } } };
-#define lbl_803EAE60 lbl_803EAE60_old
 static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
