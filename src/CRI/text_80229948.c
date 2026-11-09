@@ -1125,10 +1125,6 @@ typedef struct SavedState {
     /* 0x7C */ u32 pad7C;
 } SavedState;
 SavedState lbl_80489F58;
-#pragma push
-#pragma always_inline on
-static inline void CopySavedInfo_80279DD0(SavedInfo *dst, SavedInfo *src) { *dst = *src; }
-#pragma pop
 typedef struct IsoDirEntry {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 unk4;
@@ -36093,14 +36089,15 @@ s32 fn_80279D34(void) {
 M2C_UNK memcpy(void *, const void *, unsigned long);
 M2C_UNK fn_80272BE8(s32, s32);
 #pragma push
-#pragma global_optimizer on
+#pragma dont_inline off
+#pragma always_inline on
 s32 fn_80279DD0(void *arg0) {
 extern SavedState lbl_80489F58;
 M2C_UNK memcpy();
 M2C_UNK fn_80272BE8();
 SavedState *state=&lbl_80489F58;
 if(fn_80279D34()) return fn_80272BE8(0,0xFF000F15);
-*(SavedInfo *)((u8 *)arg0+0x2780)=state[0].info;
+CopySavedInfo_80279DD0((SavedInfo *)((u8 *)arg0+0x2780), &state->info);
 memcpy((u8 *)arg0+0x27A4,state->unk28,8);
 memcpy((u8 *)arg0+0x27AC,state->unk30,0x40);
 return 0;
