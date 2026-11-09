@@ -198,21 +198,6 @@ static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
  }
  return 0;
 }
-static inline s32 CriScanAdxB7169C(u8 *src,s32 size,void *out,s32 *length){
- u8 *p=lbl_804761B8;
- s32 count=0x800;
- if(size<0x800)count=size;
- memcpy(p,src,count);
- for(;count>0;p+=4,count-=4){
- if(fn_8026E040(p,count,length)){
- M2C_FIELD(out,const u8**,12)=lbl_803D1778;
- M2C_FIELD(out,u8*,0x28)=p[7];
- M2C_FIELD(out,u32*,0x2C)=(p[11]|(p[10]<<8))|((p[8]<<24)|(p[9]<<16));
- return 1;
- }
- }
- return 0;
-}
 static inline s32 CriTryAdxFour7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1,s32 *l2,s32 *l3){
  if(CriScanAdx7169C(src,size,out,l0))return 1;
  if(CriScanAdx7169C(src+2,size-2,out,l1))return 1;
@@ -24605,12 +24590,10 @@ void fn_8025A3C4(s32 *arg0) {
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 void fn_8025A3F0(void *arg0) {
-    typedef struct { u32 a, b; } Pair;
     u32 *dst;
-    u8 *q;
     u8 *p;
+    u8 *q;
     u32 stride;
-    s32 i;
 
     p = M2C_FIELD(arg0, u8 **, 0x24);
     __dcbt(p, 0);
@@ -24635,7 +24618,7 @@ void fn_8025A3F0(void *arg0) {
         ((f64 *)dst)[5] = v5;
         ((f64 *)dst)[6] = v6;
         ((f64 *)dst)[7] = v7;
-        break;
+        return;
     }
     case 4: {
         u32 a,b,c,d;
@@ -24658,7 +24641,7 @@ void fn_8025A3F0(void *arg0) {
         c=*(u32*)(q+=stride); d=*(u32*)(q+4);
         dst[12]=a; dst[13]=b;
         dst[14]=c; dst[15]=d;
-        break;
+        return;
     }
     case 2:
     case 6: {
@@ -24666,85 +24649,67 @@ void fn_8025A3F0(void *arg0) {
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         {
-
             u32 m = *(u32 *)(qh + 1);
             u32 hi = qh[0], lo = qh[3];
             dst[0] = (hi << 16) | (m >> 16);
             dst[1] = (m << 16) | lo;
             qh += stride / 2;
-
         }
         {
-
             u32 m = *(u32 *)(qh + 1);
             u32 hi = qh[0], lo = qh[3];
             dst[2] = (hi << 16) | (m >> 16);
             dst[3] = (m << 16) | lo;
             qh += stride / 2;
-
         }
         {
-
             u32 m = *(u32 *)(qh + 1);
             u32 hi = qh[0], lo = qh[3];
             dst[4] = (hi << 16) | (m >> 16);
             dst[5] = (m << 16) | lo;
             qh += stride / 2;
-
         }
         {
-
             u32 m = *(u32 *)(qh + 1);
             u32 hi = qh[0], lo = qh[3];
             dst[6] = (hi << 16) | (m >> 16);
             dst[7] = (m << 16) | lo;
             qh += stride / 2;
-
         }
         {
-
             u32 m = *(u32 *)(qh + 1);
             u32 hi = qh[0], lo = qh[3];
             dst[8] = (hi << 16) | (m >> 16);
             dst[9] = (m << 16) | lo;
             qh += stride / 2;
-
         }
         {
-
             u32 m = *(u32 *)(qh + 1);
             u32 hi = qh[0], lo = qh[3];
             dst[10] = (hi << 16) | (m >> 16);
             dst[11] = (m << 16) | lo;
             qh += stride / 2;
-
         }
         {
-
             u32 m = *(u32 *)(qh + 1);
             u32 hi = qh[0], lo = qh[3];
             dst[12] = (hi << 16) | (m >> 16);
             dst[13] = (m << 16) | lo;
             qh += stride / 2;
-
         }
         {
-
             u32 m = *(u32 *)(qh + 1);
             u32 hi = qh[0], lo = qh[3];
             dst[14] = (hi << 16) | (m >> 16);
             dst[15] = (m << 16) | lo;
-            qh += stride / 2;
-
         }
-        break;
+        return;
     }
     case 1:
     case 5:
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 3);
@@ -24753,10 +24718,8 @@ void fn_8025A3F0(void *arg0) {
             dst[0] = (hi << 8) | (m >> 24);
             dst[1] = (m << 8) | lo;
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 3);
@@ -24765,10 +24728,8 @@ void fn_8025A3F0(void *arg0) {
             dst[2] = (hi << 8) | (m >> 24);
             dst[3] = (m << 8) | lo;
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 3);
@@ -24777,10 +24738,8 @@ void fn_8025A3F0(void *arg0) {
             dst[4] = (hi << 8) | (m >> 24);
             dst[5] = (m << 8) | lo;
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 3);
@@ -24789,10 +24748,8 @@ void fn_8025A3F0(void *arg0) {
             dst[6] = (hi << 8) | (m >> 24);
             dst[7] = (m << 8) | lo;
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 3);
@@ -24801,10 +24758,8 @@ void fn_8025A3F0(void *arg0) {
             dst[8] = (hi << 8) | (m >> 24);
             dst[9] = (m << 8) | lo;
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 3);
@@ -24813,10 +24768,8 @@ void fn_8025A3F0(void *arg0) {
             dst[10] = (hi << 8) | (m >> 24);
             dst[11] = (m << 8) | lo;
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 3);
@@ -24825,27 +24778,21 @@ void fn_8025A3F0(void *arg0) {
             dst[12] = (hi << 8) | (m >> 24);
             dst[13] = (m << 8) | lo;
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
-            if (0) __dcbt(p, stride);
             m = *(u32 *)(p + 3);
             lo = p[7];
             hi = *(u32 *)(p - 1);
             dst[14] = (hi << 8) | (m >> 24);
             dst[15] = (m << 8) | lo;
-            p += stride;
-
         }
-        break;
+        return;
     case 3:
     case 7:
         stride = M2C_FIELD(arg0, u32 *, 0x20);
         dst = M2C_FIELD(arg0, u32 **, 0x18);
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 1);
@@ -24854,10 +24801,8 @@ void fn_8025A3F0(void *arg0) {
             dst[0] = (hi << 24) | (m >> 8);
             dst[1] = (m << 24) | (lo >> 8);
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 1);
@@ -24866,10 +24811,8 @@ void fn_8025A3F0(void *arg0) {
             dst[2] = (hi << 24) | (m >> 8);
             dst[3] = (m << 24) | (lo >> 8);
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 1);
@@ -24878,10 +24821,8 @@ void fn_8025A3F0(void *arg0) {
             dst[4] = (hi << 24) | (m >> 8);
             dst[5] = (m << 24) | (lo >> 8);
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 1);
@@ -24890,10 +24831,8 @@ void fn_8025A3F0(void *arg0) {
             dst[6] = (hi << 24) | (m >> 8);
             dst[7] = (m << 24) | (lo >> 8);
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 1);
@@ -24902,10 +24841,8 @@ void fn_8025A3F0(void *arg0) {
             dst[8] = (hi << 24) | (m >> 8);
             dst[9] = (m << 24) | (lo >> 8);
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 1);
@@ -24914,10 +24851,8 @@ void fn_8025A3F0(void *arg0) {
             dst[10] = (hi << 24) | (m >> 8);
             dst[11] = (m << 24) | (lo >> 8);
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
             __dcbt(p, stride);
             m = *(u32 *)(p + 1);
@@ -24926,21 +24861,16 @@ void fn_8025A3F0(void *arg0) {
             dst[12] = (hi << 24) | (m >> 8);
             dst[13] = (m << 24) | (lo >> 8);
             p += stride;
-
         }
         {
-
             u32 m, hi, lo;
-            if (0) __dcbt(p, stride);
             m = *(u32 *)(p + 1);
             lo = *(u32 *)(p + 5);
             hi = *(u32 *)(p - 3);
             dst[14] = (hi << 24) | (m >> 8);
             dst[15] = (m << 24) | (lo >> 8);
-            p += stride;
-
         }
-        break;
+        return;
     }
 }
 #pragma pop
