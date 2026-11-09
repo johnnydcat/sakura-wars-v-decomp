@@ -607,6 +607,7 @@ extern "C" void fn_8032FA10(void *arg0) {
     s32 sp8;
     void *o;
     u8 *s;
+    Pair8032FA10 t;
 #define INIT(sp) \
     if ((s8) s[0] == 0) { \
         M2C_FIELD(s, s32 *, 4) = 0; \
@@ -637,8 +638,9 @@ extern "C" void fn_8032FA10(void *arg0) {
     fn_80312380(0xD, 1);
 
     s = lbl_804E73E0;
-    M2C_FIELD(s, s32 *, 8) = 0xFF;
-    M2C_FIELD(lbl_804E73E0 + 8, s32 *, 4) = 0;
+    t.a = 0xFF;
+    t.b = 0;
+    *(Pair8032FA10 *)(s + 8) = t;
     if (M2C_FIELD(arg0, s32 *, 0) != 0 || M2C_FIELD(arg0, u32 *, 4) != 0xFFFFFFFF) {
         sp20 = M2C_FIELD(arg0, volatile s32 *, 0);
         sp1C = M2C_FIELD(arg0, s32 *, 4);
@@ -1301,12 +1303,10 @@ s32 fn_803317B0(void *arg0) {
 
 #pragma opt_lifetimes off
 s32 fn_803317C0(void *arg0) {
-    u8 *p;
-    s32 r;
+    void *temp_r4;
 
-    p = M2C_FIELD(arg0, u8 **, 0x14);
-    r = *(u16 *)(p + 4);
-    return (p[6] << 8) | (r << 0x10);
+    temp_r4 = M2C_FIELD(arg0, void **, 0x14);
+    return (M2C_FIELD(temp_r4, u8 *, 6) << 8) | (M2C_FIELD(temp_r4, u16 *, 4) << 0x10);
 }
 #pragma opt_lifetimes reset
 
@@ -4104,14 +4104,15 @@ f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
     f64 v80;
     f32 r[4];
     f32 r2[4];
-    f32 x, y;
-    f32 zero, dy, ret, base, t, cur, w;
+    f32 x, y, cur, t, dy, ret, base;
+    f32 offset;
+    f32 curGlyph;
+    f32 adv;
     s32 res, flag, p;
     u32 m;
-
     x = fn_80330A70(arg0);
-    base = v80 = fn_80330A80(arg0);
-    y = v80;
+    y = fn_80330A80(arg0);
+    base = y;
     flag = 0;
     ret = fn_80337610(arg0, &x, &y, arg1, arg2);
     fn_80330A70(arg0);
@@ -4128,7 +4129,6 @@ f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
     it.read = fn;
     it.pos = arg1;
     c = (it.*it.read)();
-    zero = lbl_803D8520[0];
     while ((it.pos - arg1) / 2 <= arg2) {
         if ((s32) c < 0x20) {
             ctx.pos = it.pos;
@@ -4137,11 +4137,11 @@ f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
             if (res == 3) {
                 m = arg0->unk58 & 3;
                 if (m == 1) {
-                    r[0] = zero;
-                    r[1] = zero;
-                    r[2] = zero;
-                    r[3] = zero;
                     p = ctx.pos;
+                    r[0] = lbl_803D8520[0];
+                    r[1] = lbl_803D8520[0];
+                    r[2] = lbl_803D8520[0];
+                    r[3] = lbl_803D8520[0];
                     obj.head[0] = arg0->head[0];
                     obj.head[1] = arg0->head[1];
                     obj.head[2] = arg0->head[2];
@@ -4158,18 +4158,19 @@ f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
                     obj.unk40 = arg0->unk40; obj.unk42 = arg0->unk42; obj.unk43 = arg0->unk43; obj.unk44 = arg0->unk44;
                     obj.unk48 = arg0->unk48; obj.unk4C = arg0->unk4C; obj.unk50 = arg0->unk50; obj.unk54 = arg0->unk54;
                     obj.unk58 = arg0->unk58; obj.unk5C = arg0->unk5C;
-                    fn_80330A20(&obj, zero, zero);
+                    fn_80330A20(&obj, lbl_803D8520[0], lbl_803D8520[0]);
                     fn_80336B20(&obj, r, p, arg2 - (p - arg1) / 2);
                     t = r[2] - r[0];
                     fn_8032F9B0(&obj, 0);
-                    w = lbl_803D8530[0] * (ret - t);
-                    fn_80330A30(arg0, M2C_FIELD(&ctx, f32 *, 8) + w);
+                    offset=ret-t;
+                    offset*=lbl_803D8530[0];
+                    fn_80330A30(arg0, M2C_FIELD(&ctx, f32 *, 8) + offset);
                 } else if (m == 2) {
-                    r2[0] = zero;
-                    r2[1] = zero;
-                    r2[2] = zero;
-                    r2[3] = zero;
                     p = ctx.pos;
+                    r2[0] = lbl_803D8520[0];
+                    r2[1] = lbl_803D8520[0];
+                    r2[2] = lbl_803D8520[0];
+                    r2[3] = lbl_803D8520[0];
                     obj2.head[0] = arg0->head[0];
                     obj2.head[1] = arg0->head[1];
                     obj2.head[2] = arg0->head[2];
@@ -4186,14 +4187,14 @@ f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
                     obj2.unk40 = arg0->unk40; obj2.unk42 = arg0->unk42; obj2.unk43 = arg0->unk43; obj2.unk44 = arg0->unk44;
                     obj2.unk48 = arg0->unk48; obj2.unk4C = arg0->unk4C; obj2.unk50 = arg0->unk50; obj2.unk54 = arg0->unk54;
                     obj2.unk58 = arg0->unk58; obj2.unk5C = arg0->unk5C;
-                    fn_80330A20(&obj2, zero, zero);
+                    fn_80330A20(&obj2, lbl_803D8520[0], lbl_803D8520[0]);
                     fn_80336B20(&obj2, r2, p, arg2 - (p - arg1) / 2);
                     t = r2[2] - r2[0];
                     fn_8032F9B0(&obj2, 0);
                     fn_80330A30(arg0, M2C_FIELD(&ctx, f32 *, 8) + (ret - t));
                 } else {
                     t = fn_80330A70(arg0) - M2C_FIELD(&ctx, f32 *, 8);
-                    ret = (ret < t) ? t : ret;
+                    ret = ret < t ? t : ret;
                     fn_80330A30(arg0, M2C_FIELD(&ctx, f32 *, 8));
                 }
                 flag = 0;
@@ -4206,21 +4207,21 @@ f32 fn_80337040(Obj80333770 *arg0, s32 arg1, s32 arg2) {
             }
             it.pos = ctx.pos;
         } else {
-            cur = fn_80330A80(arg0);
+            curGlyph = fn_80330A80(arg0);
             if (flag) {
                 fn_80330A50(arg0, arg0->unk4C);
             }
             flag = 1;
             font = (FontObj80336 *) fn_8032FA00(arg0);
             t = fn_80330690(arg0);
-            fn_80330A60(arg0, t * (f32) -font->s5());
+            adv = -font->s5();
+            fn_80330A60(arg0, adv * t);
             fn_803308E0(arg0, c);
-            fn_80330A40(arg0, cur);
+            fn_80330A40(arg0, curGlyph);
         }
         c = (it.*it.read)();
     }
-    m = arg0->unk58 & 0x300;
-    if (m == 0x100 || m == 0x200) {
+    if (((u32)arg0->unk58 & 0x300) == 0x100 || ((u32)arg0->unk58 & 0x300) == 0x200) {
         fn_80330A40(arg0, base);
     } else {
         fn_80330A60(arg0, dy);
