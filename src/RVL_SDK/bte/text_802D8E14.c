@@ -3582,9 +3582,10 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  M2C_UNK fn_802D8E00(void*);
  extern u8 lbl_8041B8F4[];
  u8 data[28];
- void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618);
- fn_802D8E00(lbl_804D8ED8+0x600);
- M2C_FIELD(lbl_804D8ED8,void (*volatile*)(void*),0x618)=NULL;
+ u8 *base=lbl_804D8ED8;
+ void (*callback)(void*)=M2C_FIELD(base,void (**)(void*),0x618);
+ fn_802D8E00(base+0x600);
+ M2C_FIELD(base,void (**)(void*),0x618)=NULL;
  if(callback) {
  data[26]=arg0; M2C_FIELD(data,u16*,24)=arg1;
  if(arg2) {
@@ -5135,8 +5136,10 @@ s32 fn_802E3AFC(void *arg0) {
         entry += 0xC;
     }
     if (i < M2C_FIELD(base, u16 *, 0x16E2)) {
-        M2C_FIELD(entry, volatile u32 *, 0) = M2C_FIELD(base, u32 *, 0x16C0);
-        memcpy(entry + 4, arg0, 6);
+        u32 tag = M2C_FIELD(base, u32 *, 0x16C0);
+        u32 n = 6;
+        M2C_FIELD(entry, volatile u32 *, 0) = tag;
+        memcpy(entry + 4, arg0, n);
         M2C_FIELD(base, u16 *, 0x16E0) = M2C_FIELD(base, u16 *, 0x16E0) + 1;
     }
     return 0;
@@ -7382,11 +7385,11 @@ void fn_802E99DC(u8 *arg0) {
 #pragma pop
 
 #pragma push
-#pragma opt_propagation off
+#pragma scheduling 604
 void fn_802E9ADC(u8 *arg0)
 {
   void *memcpy(void *, const void *, u32);
-  
+
   u8 status;
   int new_var;
   u8 info[14];
@@ -8403,9 +8406,9 @@ s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
  p->len=13;
  p->offset=0;
  p->data[0]=3;p->data[1]=8;p->data[2]=10;
- p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;
- p->data[7]=c;p->data[8]=c>>8;p->data[9]=d;p->data[10]=d>>8;
- p->data[11]=e;p->data[12]=e>>8;
+ p->data[3]=(u8)a;p->data[4]=(u8)(a>>8);p->data[5]=(u8)b;p->data[6]=(u8)(b>>8);
+ p->data[7]=(u8)c;p->data[8]=(u8)(c>>8);p->data[9]=(u8)d;p->data[10]=(u8)(d>>8);
+ p->data[11]=(u8)e;p->data[12]=(u8)(e>>8);
  fn_802E96E8(p);return 1;
 }
 #pragma pop
@@ -11540,9 +11543,7 @@ void fn_802F41F8(u8 *arg0) {
  return;
  }
  if(*(s32*)(link+4)==4) {
- u16 *h=(u16*)arg0;
- h[3]=0;
- fn_802D6220(link+0x44,arg0);
+ fn_802D6220((M2C_FIELD(arg0,u16*,6)=0, link+0x44),arg0);
  link[0x40]=0;
  fn_802F3974(link,0,0);
  return;
@@ -15793,7 +15794,7 @@ s32 fn_802FE894(u32 arg0) {
 
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
-u8 fn_802FE9A8(s32 handle, s32 id, s32 type, s32 len, void *val) {
+u8 fn_802FE9A8(s32 handle, BteAttrId id, s32 type, s32 len, void *val) {
     typedef struct { u32 handle; u32 used; u16 num; u16 pad; SdpStoredAttribute attrs[25]; u8 pool[0x160]; } SdpRec;
     extern u8 lbl_804DCBA0[], lbl_8041F960[];
     void *memcpy(void *, const void *, unsigned long);
