@@ -7390,11 +7390,13 @@ void fn_802E9ADC(u8 *arg0)
   void *memcpy(void *, const void *, u32);
 
   u8 status;
+  int new_var;
   u8 info[14];
   u8 address[6];
   u16 handle;
-  handle = arg0[1] + (arg0[2] << 8);
-  status = arg0[0];
+  new_var = arg0[1] + (arg0[2] << 8);
+  handle = new_var;
+  status = *arg0;
   address[5] = arg0[3];
   address[4] = arg0[4];
   address[3] = arg0[5];
@@ -11844,7 +11846,7 @@ void fn_802F521C(s32 arg0) {
 #pragma pop
 
 #pragma scheduling 7400
-u8 *fn_802F5348(void *arg0) {
+u8 *fn_802F5348(BteAddr5348 arg0) {
     M2C_UNK memset(void *, s32, s32);
     void *memcpy(void *, const void *, u32);
     void fn_802F3C40(u16, void *);
