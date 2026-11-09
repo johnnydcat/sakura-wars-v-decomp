@@ -8180,7 +8180,7 @@ path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
 M2C_FIELD(arg1,u32 **,0xB4)++;
-arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+arg0=fn_8030FE40((void*)path,&M2C_FIELD(arg1,u32 *,0xAC),&M2C_FIELD(arg1,u32 *,0xB0),(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -8593,6 +8593,8 @@ void OSInit(void) {
  if(!__OSInIPL&&!__OSInNandBoot&&!__OSInReboot) __OSStartPlayRecord();
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma opt_lifetimes off
 void OSExceptionInit(void) {
 void DBPrintf(const char *,...);
 s32 __DBIsExceptionMarked(s32);
@@ -8608,8 +8610,6 @@ u32 saved;
 u8 *vector;
 u32 size;
 u32 *numbers;
-u32 jump;
-u32 intSize;
 s32 j;
 u32 *p;
 void *dest;
@@ -8619,12 +8619,11 @@ messages=OSMessages_804279A0;
 size=__OSEVEnd-vector;
 if(*(u32 *)0x80000060==0) {
 DBPrintf(messages+0x40C);
-memcpy((void *)0x80000060,__OSDBINTSTART,intSize=__OSDBINTEND-__OSDBINTSTART);
-DCFlushRangeNoSync((void *)0x80000060,intSize);
+memcpy((void *)0x80000060,__OSDBINTSTART,__OSDBINTEND-__OSDBINTSTART);
+DCFlushRangeNoSync((void *)0x80000060,__OSDBINTEND-__OSDBINTSTART);
 __sync();
-ICInvalidateRange((void *)0x80000060,intSize);
+ICInvalidateRange((void *)0x80000060,__OSDBINTEND-__OSDBINTSTART);
 }
-jump=__OSDBJUMPEND-__OSDBJUMPSTART;
 numbers=(u32 *)(messages+0x3D0);
 for(i=0;i<15;i++) {
 if(BI2DebugFlag_805706EC && *BI2DebugFlag_805706EC>=2 && __DBIsExceptionMarked((u8)i)) {
@@ -8633,10 +8632,10 @@ DBPrintf(messages+0x428,(u8)i);
 *number=saved|(u8)i;
 if(__DBIsExceptionMarked((u8)i)) {
 DBPrintf(messages+0x458,(u8)i);
-memcpy(__DBVECTOR,__OSDBJUMPSTART,jump);
+memcpy(__DBVECTOR,__OSDBJUMPSTART,__OSDBJUMPEND-__OSDBJUMPSTART);
 } else {
 p=__DBVECTOR;
-for(j=0;j<jump;j+=4) *p++=0x60000000;
+for(j=0;j<(u32)(__OSDBJUMPEND-__OSDBJUMPSTART);j+=4) *p++=0x60000000;
 }
 dest=(void *)(numbers[(u8)i]+0x80000000);
 memcpy(dest,vector,size);
@@ -8650,6 +8649,7 @@ for(i=0;i<15;i++) OSExceptionTable_805706C8[i]=(void *)OSDefaultExceptionHandler
 *number=saved;
 DBPrintf(messages+0x488);
 }
+#pragma pop
 
 asm void __OSDBJump(void) {
     nofralloc
@@ -9833,7 +9833,7 @@ void OSDumpContext(void *input) {
  void OSReport(const char *, ...); s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32); void OSSetCurrentContext(void *);
  u32 fn_802158B4(f64); void OSClearContext(void *); extern char lbl_80428110[440];
  u8 context[712]; u32 i; u32 *p; void *frame; s32 enabled; u8 *arg0=input; void *old; char *messages=lbl_80428110;
- OSReport(messages,arg0);
+ OSReport(&messages[0],arg0);
  for(p=(u32 *)arg0,i=0;i<16;i++,p++) OSReport(messages+0x48,i,*(u32 *)p,*(u32 *)p,i+16,*(u32 *)((u8 *)p+0x40),*(u32 *)((u8 *)p+0x40));
  OSReport(messages+0x78,M2C_FIELD(arg0,u32 *,0x84),M2C_FIELD(arg0,u32 *,0x80));
  OSReport(messages+0xA8,M2C_FIELD(arg0,u32 *,0x198),M2C_FIELD(arg0,u32 *,0x19C));
@@ -13850,11 +13850,10 @@ void __OSStopPlayRecord(void) {
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
     extern u8 lbl_804EEE20[];
-    PlayRecordWork *work=(PlayRecordWork*)lbl_804EEE20;
     u8 *base=lbl_804EEE20;
     s32 enabled;
     s64 start;
-    u32 sum, *p;
+    u32 sum, *p, *rec;
     s32 i;
     enabled=OSDisableInterrupts();
     PlayRecordTerminate_805707C0=1;
@@ -13869,12 +13868,13 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(base+0x80);
         OSRestoreInterrupts(enabled);
-        M2C_FIELD(work->record,u64*,0x60)=OSGetTime();
-        p=work->record+1;
+        M2C_FIELD(base,s64*,0x60)=OSGetTime();
+        rec=(u32*)base;
+        p=rec+1;
         sum=0;
         for(i=31;i;i--) sum+=*p++;
-        work->record[0]=sum;
-        fn_803472B0((s32*)(base+0xB0),(s32)work->record,0x80);
+        *rec=sum;
+        fn_803472B0((s32*)(base+0xB0),(s32)rec,0x80);
         fn_80347F90(base+0xB0);
         goto done;
     }
@@ -14844,7 +14844,12 @@ s32 fn_803579F0(u8 *arg0, u32 arg1) {
         end += pad;
         memcpy(end, "SCed", 4);
     }
-    ok = (arg0 + 6 > end) ? 0 : (count = (arg0[4] << 8) | arg0[5], 1);
+    if ((u32)(arg0 + 6) > (u32)end) {
+        ok = 0;
+    } else {
+        ok = 1;
+        count = (arg0[4] << 8) | arg0[5];
+    }
     if (ok == 0) goto fail;
     ids = (u16 *)(arg0 + 6);
     offset = (u8 *)(ids + count + 1) - arg0;
@@ -15372,7 +15377,7 @@ M2C_UNK memcpy(void*,void*,s32);
 M2C_UNK fn_803545C0(M2C_UNK*);
 void (*arg0)(s32)=callbackAddress;
 u8 *base=(u8*)Control_804EF140;
-u8 *ctrl=(u8*)Control_804EF140;
+u8 *ctrl=base+0;
 u8 *end,*job;
 void (*callback)(s32);
 s32 level;
