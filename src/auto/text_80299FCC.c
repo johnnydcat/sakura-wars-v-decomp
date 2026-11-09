@@ -155,6 +155,17 @@ static inline void DestroyCount(s32 *p) {
  if(p!=0)fn_802B1800(p,0);
 }
 
+static inline void ClearGroup(CallbackGroup *group) {
+ M2C_UNK fn_802B1800(void*,s32);
+ CallbackNode *node;
+ node=&group->head;
+ while(node!=group->head.prev) {
+ node=node->next;
+ if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
+ }
+ if(&group->count!=0)fn_802B1800(&group->count,0);
+}
+
 static inline void ClearGroupList(GroupList *arg0) {
  M2C_UNK fn_802B1800(void*,s32);
  M2C_UNK fn_802B1960(s32,s32);
