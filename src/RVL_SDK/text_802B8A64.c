@@ -1502,6 +1502,30 @@ static inline u32 VIGetCurrentFieldEvenOdd(void *timing) {
     return ((u32)equ << __cntlzw(equ ^ nhalf)) >> 31;
 }
 
+static inline s32 VISetRegsBA380(u8 *base) {
+    extern volatile u32 lbl_80570280;
+    extern volatile u32 lbl_80570288;
+    extern void *lbl_805702B4;
+    extern u32 CurrTvMode_805702B0;
+    extern volatile u32 lbl_805702AC;
+    extern u32 lbl_805702A8;
+    u64 fn_80215E54(u64, int);
+    s32 regIndex;
+    if (!(lbl_80570280 == 1 && VIGetCurrentFieldEvenOdd(lbl_805702B4) == 0)) {
+        while (*(volatile u64 *)&lbl_80570288) {
+            regIndex = VICntlzd(*(volatile u64 *)&lbl_80570288);
+            ((volatile u16 *)0xCC002000)[regIndex] = ((u16 *)base)[regIndex];
+            *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - regIndex);
+        }
+        lbl_80570280 = 0;
+        lbl_805702B4 = M2C_FIELD(base + 0xf0, void **, 0x54);
+        CurrTvMode_805702B0 = M2C_FIELD(base + 0xf0, u32 *, 0x28);
+        lbl_805702A8 = lbl_805702AC;
+        return 1;
+    }
+    return 0;
+}
+
 void fn_802BA380(s16 intr, void *context) {
     extern void (*lbl_80570268)(s32, s32);
     extern volatile u32 lbl_805702EC;
