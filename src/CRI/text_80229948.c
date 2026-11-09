@@ -9794,8 +9794,8 @@ void fn_8023B1D0(s32 arg0,s32 arg1,s32 arg2) {
  M2C_FIELD(arg0,s32 *,0x20)=0;
  M2C_FIELD(arg0,s32 *,0x1C)=0;
  M2C_FIELD(arg0,s32 *,0x24)=0;
- M2C_FIELD(arg0,s32 *,0x14)=total;
  M2C_FIELD(arg0,s32 *,0)=1;
+ M2C_FIELD(arg0,s32 *,0x14)=total;
  }
 }
 #pragma pop
@@ -25840,7 +25840,7 @@ s32 *fn_8025DD2C(s32 *arg0) {
     p = arg0 - 0x94; slots[3] = p; fn_802864A0(p, tbl[3], 8);
     p = arg0 - 0x9C; slots[2] = p; fn_802864A0(p, tbl[2], 8);
     p = arg0 - 0xA4; slots[1] = p; fn_802864A0(p, tbl[1], 8);
-    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, tbl[0], 8);
+    p = arg0 - 0xAC; slots[0] = p; fn_802864A0(p, (s32 *)lbl_803D1550, 8);
     return arg0 - 0xAC;
 }
 #pragma pop
@@ -42696,7 +42696,7 @@ void fn_8028678C(s32 arg0) {
     s[0]++;
     if (s[0] <= 1 || s[1] != arg0) {
         s[1] = arg0;
-        timer = (volatile u64 *) &s[2];
+        timer = (volatile u64 *) ((u8 *) s + 8);
         if (arg0 == -1) {
             *timer = 1;
         } else {
@@ -42820,6 +42820,7 @@ s32 fn_802869F0(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x64);
 }
 
+#pragma opt_propagation off
 void fn_802869F8(void *arg0, s32 arg1, s32 arg2) {
     s32 vh, v, uh, u, yh, y;
     s32 temp_r10;
@@ -47248,7 +47249,7 @@ return dst;
 
 #pragma push
 #pragma global_optimizer off
-#pragma scheduling 602
+#pragma scheduling 603
 void *fn_80290E2C(s32 arg0) {
     M2C_UNK memcpy(void *, const void *, u32);
     s32 *offset = lbl_80415778;
@@ -47258,10 +47259,10 @@ void *fn_80290E2C(s32 arg0) {
     s32 size;
     s32 end;
 
-    first = lbl_80415778[0];
-    end = offset[1];
-    size = end - first;
     lbl_80570114 = (u8 *) arg0;
+    end = offset[1];
+    first = lbl_80415778[0];
+    size = end - first;
     memcpy(dst, (u8 *) arg0 + first, size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
