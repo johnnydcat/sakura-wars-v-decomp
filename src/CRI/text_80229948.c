@@ -38933,15 +38933,14 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     }
     if (var_r3 == 0) {
         return 0;
-    } else {
-        func = M2C_FIELD(arg0, s32 (**)(s32, s32 *, s32 *), 0x1074);
-        if (func == NULL) {
-            *arg1 = -2;
-            *arg2 = 1;
-            return 0;
-        }
-        return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
     }
+    func = M2C_FIELD(arg0, s32 (**)(s32, s32 *, s32 *), 0x1074);
+    if (func == NULL) {
+        *arg1 = -2;
+        *arg2 = 1;
+        return 0;
+    }
+    return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
 }
 #pragma pop
 
@@ -46946,9 +46945,8 @@ return dst;
 
 #pragma push
 #pragma global_optimizer off
-void *fn_80290E2C_tmp(s32 arg0) {
+void *fn_80290E2C(u8 *arg0) {
     M2C_UNK memcpy(void *, const void *, u32);
-    s32 base;
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
     s32 begin;
@@ -46956,12 +46954,11 @@ void *fn_80290E2C_tmp(s32 arg0) {
     s32 size;
     s32 end;
 
-    base = arg0;
-    lbl_80570114 = (u8 *) base;
-    first = lbl_80415778[0];
+    lbl_80570114 = arg0;
     end = offset[1];
+    first = lbl_80415778[0];
     size = end - first;
-    memcpy(dst, (u8 *) base + first, size);
+    memcpy(dst, arg0 + first, size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
     begin = offset[2];
