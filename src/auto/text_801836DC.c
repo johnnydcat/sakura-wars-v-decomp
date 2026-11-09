@@ -36389,7 +36389,6 @@ void fn_801CFAAC(void *arg0) {
     }
 }
 
-#pragma opt_branch_folding off
 void fn_801CFC7C(void *arg0)
 {
   M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
