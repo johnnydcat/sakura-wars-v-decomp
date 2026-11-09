@@ -2315,7 +2315,6 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     s32 mul;
     s32 flag;
     u32 flags;
-    u32 bit;
 
     flag = arg8;
     if ((u32)(M2C_FIELD(lbl_804A66D8, u32 *, 0x24) - 2) <= 1) {
@@ -2350,10 +2349,9 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
         s16 = 0;
     }
     flags = lbl_80570278;
-    bit = 0x80000000;
     M2C_FIELD(lbl_804A6660, u16 *, 0) = arg2 | (s16 << 4);
     lbl_8057027C = lbl_8057027C;
-    lbl_80570278 = flags | bit;
+    lbl_80570278 = flags | 0x80000000;
     flags = lbl_80570278;
     M2C_FIELD(lbl_804A6660, u16 *, 0xC) = vC;
     lbl_8057027C = lbl_8057027C;
@@ -3534,6 +3532,7 @@ static inline void Calib_802BEE30(u8 *info, u8 *base, u16 *table0, u16 *table1, 
  }
  }
  }
+ { extern s32 lbl_80570310; lbl_80570310=1; }
  }
 }
 void fn_802BEE30(s32 arg0, s32 arg1) {
