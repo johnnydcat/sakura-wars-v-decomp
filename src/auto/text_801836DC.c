@@ -14618,7 +14618,7 @@ s32 fn_801A1360(void *arg0, s32 arg1) {
     return -1;
 }
 
-s32 fn_801A1444(void *arg0, s32 arg1) {
+s32 fn_801A1444(Arg801A1444 arg0, s32 arg1) {
     s32 fn_80012194(s32);
     extern s32 lbl_803C2A90[];
     s32 *base;
