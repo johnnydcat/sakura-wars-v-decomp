@@ -4755,6 +4755,7 @@ other:
     OSReport(messages+0x20C,rv);return 0;
 }
 #pragma optimization_level reset
+#pragma global_optimizer off
 s32 fn_8030A790(void *arg0, void (*arg1)(u32)) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -5370,7 +5371,6 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-s32 active=1;
 u8 *requests=(u8 *)lbl_804E6160;
 s32 index;
 u32 offset;
@@ -5378,12 +5378,12 @@ DVDAsyncRequest *entry;
 u8 *block;
 s32 result;
 char *messages=lbl_804210D0;
-index=lbl_80570560;lbl_80570558=active;offset=index<<5;
+index=lbl_80570560;lbl_80570558=1;offset=index<<5;
 entry=(DVDAsyncRequest *)(requests+offset);
 if((u32)(entry->busy!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
 *(s32*)((u32)requests+offset)=(s32)arg0;
-entry->active=active;entry->busy=active;
+entry->active=lbl_80570558;entry->busy=lbl_80570558;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
 block=(u8*)&lbl_804E6160[index];
@@ -7980,10 +7980,10 @@ extern u32 lbl_805705EC;
 extern s32 lbl_805705F4;
 u8 localContext[0x2C8];
 void *gx;
-u32 value;
 void *cp;
-gx=__GXData;
+u32 value;
 cp=__cpReg;
+gx=__GXData;
 M2C_FIELD(gx,u32 *,0xC)=M2C_FIELD(cp,u16 *,0);
 if(((M2C_FIELD(gx,u32 *,8)>>3)&1) && ((M2C_FIELD(gx,u32 *,0xC)>>1)&1)) {
 fn_803540A0(lbl_805705FC);
