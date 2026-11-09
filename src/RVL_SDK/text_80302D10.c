@@ -5537,6 +5537,7 @@ if(result!=0){OSReport(messages+0xC4C,result);block[8]=0;return 0;}
 return 1;
 }
 #pragma opt_propagation reset
+#pragma global_optimizer off
 s32 fn_8030C0A0(void *arg0,u32 arg1,u32 arg2,void (*arg3)(void)) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
