@@ -11,6 +11,10 @@ static inline void MarkDirty188CC(void *p) {
  M2C_FIELD(p,s32*,0xA4)|=0x2000000;
  M2C_FIELD(p,s32*,0xB0)|=0x40;
 }
+static inline void SetColor188CC(void *p, f32 *c) {
+ M2C_FIELD(p,f32*,0xBC)=c[0]; M2C_FIELD(p,f32*,0xC0)=c[1]; M2C_FIELD(p,f32*,0xC4)=c[2]; M2C_FIELD(p,f32*,0xC8)=c[3];
+ MarkDirty188CC(p);
+}
 static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,s32,s32); return fn_8019F208(queue,id,index); }
 
 extern s32 lbl_8056FFBC;
@@ -12664,13 +12668,13 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
 #pragma auto_inline on
 #pragma global_optimizer on
 void fn_80103B20(void *arg0, void *arg1) {
-    s16 volume;
+    s16 v;
 
     if (arg1 != NULL) {
         M2C_FIELD(arg1, u32 *, 0xAC) &= ~0x200;
-        volume = M2C_FIELD(arg1, s16 *, 0x78);
-        M2C_FIELD(arg1, s16 *, 0x7A) = volume;
-        M2C_FIELD(arg1, s16 *, 0x7C) = volume;
+        v = M2C_FIELD(arg1, s16 *, 0x78);
+        M2C_FIELD(arg1, s16 *, 0x7A) = v;
+        M2C_FIELD(arg1, s16 *, 0x7C) = v;
         ClearField248Bits(1 << M2C_FIELD(arg1, s32 *, 0x94));
     }
 }
@@ -23818,7 +23822,7 @@ case 148: Actor_Call19C8(p,6); break;
 }
 
 #pragma global_optimizer off
-void fn_801188CC(void *arg0, s32 arg1) {
+void fn_801188CC(s32 arg0, s32 arg1) {
 M2C_UNK fn_801C0370(s32);
 M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
 extern s32 lbl_8056FFBC;
@@ -23827,7 +23831,7 @@ f32 q[4]; void *p; s32 zero;
 if (arg1==0x2C) {
 fn_801C0370(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C));
 zero=0;
-p=M2C_FIELD(lbl_8056FFBC,void **,0xBB4);
+p=M2C_FIELD((void *)lbl_8056FFBC,void **,0xBB4);
 M2C_FIELD(p,s32 *,0xEC)=zero;
 M2C_FIELD(p,s32 *,0xA4)|=0x2000000;
 M2C_FIELD(p,s32 *,0xB0)|=0x40;
