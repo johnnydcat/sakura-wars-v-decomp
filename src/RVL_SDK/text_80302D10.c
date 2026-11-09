@@ -21,7 +21,7 @@ extern u8 lbl_804E6A60[], lbl_804E6A84[];
 extern u8 lbl_805705E9, lbl_80570600;
 extern s32 lbl_805705F0;
 extern volatile u16 *__memReg;
-extern void *__cpReg;
+extern void *volatile __cpReg;
 extern void *__GXData;
 typedef struct GXColorS10 { s16 r, g, b, a; } GXColorS10;
 typedef enum {
