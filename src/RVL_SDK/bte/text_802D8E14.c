@@ -8273,7 +8273,7 @@ s32 fn_802EC068(u16 a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommand
 #pragma push
 #pragma opt_propagation off
 #pragma scheduling 604
-s32 fn_802EC0E4(u8 a,s8 b){
+s32 fn_802EC0E4(BteHandleC0E4 a,s8 b){
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2);
  if(!p)return 0;
