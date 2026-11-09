@@ -12897,7 +12897,7 @@ void fn_803A0088(void) {
     u8 sp18[16], sp8[16];
     u32 size;
     s32 lo, hi;
-    s32 base, remaining;
+    s32 base, remaining, next;
     DVDInit(); fn_802BAF50(); fn_802BB4A0();
     lo=OSGetMEM1ArenaLo(); hi=OSGetMEM1ArenaHi(); size=hi-lo;
     fn_8021AAB4(lbl_803DB890,lo,hi,size,size>>20);
@@ -12914,13 +12914,19 @@ void fn_803A0088(void) {
     if(fn_8034F730()==1) {
         base=lbl_80570C18;
         remaining=lbl_80570C1C;
+        next=base+0x120000;
         lbl_80570BEC=(void *)base;
-        lbl_80570C18=base+0x120F00; lbl_80570C1C=remaining-0x120F00;
+        lbl_80570C18=next+0xF00;
+        remaining-=0x120000;
+        lbl_80570C1C=remaining-0xF00;
     } else {
         base=lbl_80570C18;
         remaining=lbl_80570C1C;
+        next=base+0x20000;
         lbl_80570BEC=(void *)base;
-        lbl_80570C18=base+0x20120; lbl_80570C1C=remaining-0x20120;
+        lbl_80570C18=next+0x120;
+        remaining-=0x20000;
+        lbl_80570C1C=remaining-0x120;
     }
     fn_803503F0(); fn_8039C770();
 }
