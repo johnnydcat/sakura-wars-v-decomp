@@ -2313,8 +2313,11 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
     s32 mul2, t, u;
     u16 v12, v10, vE, vC, s16;
     s32 mul;
+    s32 flag;
     u32 flags;
+    u32 bit;
 
+    flag = arg8;
     if ((u32)(M2C_FIELD(lbl_804A66D8, u32 *, 0x24) - 2) <= 1) {
         mul = 1;
         mul2 = 2;
@@ -2338,7 +2341,7 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
         v12 = arg4 + u;
     }
     s16 = (u16)(arg1 / mul);
-    if (arg8 != 0) {
+    if (flag != 0) {
         t = (s16 << 1) - 2;
         vC += 2;
         v10 += 2;
@@ -2347,9 +2350,10 @@ void fn_802BB890(s32 arg0, u16 arg1, u8 arg2, u16 arg3, u16 arg4, u16 arg5, u16 
         s16 = 0;
     }
     flags = lbl_80570278;
+    bit = 0x80000000;
     M2C_FIELD(lbl_804A6660, u16 *, 0) = arg2 | (s16 << 4);
     lbl_8057027C = lbl_8057027C;
-    lbl_80570278 = flags | 0x80000000;
+    lbl_80570278 = flags | bit;
     flags = lbl_80570278;
     M2C_FIELD(lbl_804A6660, u16 *, 0xC) = vC;
     lbl_8057027C = lbl_8057027C;
@@ -3508,21 +3512,11 @@ s32 fn_802BECB0(void) {
 #pragma fp_contract off
 #pragma function_align 4
 #pragma opt_propagation off
-void fn_802BEE30(s32 arg0, s32 arg1) {
- extern u32 lbl_804A6778[];
- extern const u32 lbl_80575260,lbl_80575268;
- extern const u16 lbl_80575264,lbl_8057526C;
+static inline void Calib_802BEE30(u8 *info, u8 *base, u16 *table0, u16 *table1, u32 crc) {
  extern const f64 lbl_80575270;
- extern u8 lbl_8057032C;extern s32 lbl_80570310;
- u16 table0[3],table1[3],x[3],y[3];
- u8 *base=(u8*)lbl_804A6778;
+ u16 x[3],y[3];
  s32 i,j;
- u16 *v;u8 *info;u8 *out;
- M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
- M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
- if(arg1==0) {
- base[0x418]=lbl_8057032C;
- {u32 crc=fn_802BECB0();info=(u8*)&lbl_804A6778[0x106];
+ u16 *v;u8 *out;
  if(M2C_FIELD(info,u32*,4)==crc) {
  v=(u16*)(base+0x400);out=base+0x430;
  for(i=0;i<4;i++,v+=3,out+=0x38) {
@@ -3540,8 +3534,41 @@ void fn_802BEE30(s32 arg0, s32 arg1) {
  }
  }
  }
- lbl_80570310=1;
  }
+}
+void fn_802BEE30(s32 arg0, s32 arg1) {
+ extern u32 lbl_804A6778[];
+ extern const u32 lbl_80575260,lbl_80575268;
+ extern const u16 lbl_80575264,lbl_8057526C;
+ extern const f64 lbl_80575270;
+ extern u8 lbl_8057032C;extern s32 lbl_80570310;
+ u16 table0[3],table1[3],x[3],y[3];
+ u8 *base=(u8*)lbl_804A6778;
+ s32 i,j;
+ u16 *v;u8 *info;u8 *out;
+ M2C_FIELD(table0,u32*,0)=lbl_80575260;table0[2]=lbl_80575264;
+ M2C_FIELD(table1,u32*,0)=lbl_80575268;table1[2]=lbl_8057526C;
+ if(arg1==0) {
+ info=base+0x418;
+ info[0]=lbl_8057032C;
+ if(M2C_FIELD(info,u32*,4)==fn_802BECB0()) {
+ v=(u16*)(base+0x400);out=base+0x430;
+ for(i=0;i<4;i++,v+=3,out+=0x38) {
+ u16 first=v[0];
+ for(j=0;j<3;j++){if(M2C_FIELD(info,volatile u8*,3)==1)x[j]=table1[j];else x[j]=table0[j];y[j]=v[j]-first;}
+ {u16 *px=x,*py=y; f64 *m=(f64*)out,*b=(f64*)(out+0x18);
+ for(j=0;j<2;j++,px++,py++,m++,b++) {
+ f64 dx=(s32)px[1]-(s32)px[0],dy=(s32)py[1]-(s32)py[0];
+ if(lbl_80575270==dx||lbl_80575270==dy) {
+ *m=lbl_80575270;*b=(f64)py[0];
+ }else{
+ *m=dy/dx;
+ *b=(f64)py[0]-*m*(f64)px[0];
+ }
+ }
+ }
+ }
+ lbl_80570310=1;
  }
  }
 }
@@ -7450,16 +7477,15 @@ s32 fn_802CD480(void) {
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
+    u8 *dev;
     s32 i;
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
-            u8 *dev = WudGetDev802C(i);
-            u8 *addr;
+            dev = WudGetDev802C(i);
             if (dev[0x59] == 8) {
-                addr = dev + 0x40;
                 *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
-                fn_802E475C(lbl_804AA480[0x70A], (s32)addr, data);
+                fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
                 return 14;
             }
         }
@@ -11249,7 +11275,7 @@ if(!arg0){((void (*)(u16,void *))fn_802D7220)(0xFFF6,lbl_8041A828);return 0;}
 total=base->count;
 for(i=0;i<total;i++){
 offset=base->order[i]*16+0x28994;
-if(arg0<=*(u16 *)((u8 *)base+offset))break;
+if(arg0<=*(u16 *)(offset+(u8 *)base))break;
 }
 if(i==total){((void (*)(u16,void *))fn_802D7220)(0xFFF7,lbl_8041A840);return 0;}
 fn_802D71D0();
