@@ -44628,8 +44628,8 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
 #pragma use_lmw_stmw reset
 
 static inline s32 IsoSegLen_8028A7F0(s8 *a, s8 *seps) {
-    s32 len;
     s8 *s;
+    s32 len;
     for (len = 0; *a != 0; a++, len++) {
         for (s = seps; *s != 0; s++) {
             if (*a == *s) {
@@ -44713,8 +44713,6 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     u8 *ent;
     s32 n;
     s32 ret;
-    s8 *a;
-    s8 *s;
     s8 *seps;
 
     end = (u8 *)arg1 + 0x800;
@@ -44749,21 +44747,10 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
                 if (index != 1) {
                     arg4++;
                 }
-                a = (s8 *)arg4;
                 seps = (s8 *)&lbl_803D2880[0x27];
-                for (len = 0; *a != 0; a++, len++) {
-                    s = seps;
-                    while (*s != 0) {
-                        if (*a != *s) {
-                            s++;
-                            continue;
-                        }
-                        goto next;
-                    }
-                }
+                len = IsoSegLen_8028A7F0((s8 *)arg4, seps);
             }
         }
-    next:
         index++;
         total += ent[0] + ent[0] % 2 + 8;
         cur += ent[0] + ent[0] % 2 + 8;
