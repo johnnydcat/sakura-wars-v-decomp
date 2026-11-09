@@ -31378,7 +31378,6 @@ s32 fn_802704A8(s32 arg0, s32 arg1, s32 arg2) {
 #pragma push
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
-#pragma opt_propagation off
 s32 fn_802704B0(void *arg0,s32 arg1,s32 arg2,s32 arg3){
  s32 range[2], extra[2], second[2], first[2];
  s32 left,total,result,opposite;
