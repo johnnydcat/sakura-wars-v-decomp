@@ -3271,6 +3271,7 @@ done:;
 #pragma opt_propagation off
 void fn_801F4A54(void *arg0) {
     typedef struct { f32 x, y, z, w; } V4;
+    typedef struct { V4 t0; u8 pad[0x360]; V4 c370; V4 c380; } Tbl;
     s32 fn_801F4FE8(void *, s32);
     M2C_UNK fn_8036AEF4(s32, s32);
     M2C_UNK fn_8036AF3C(s32, f32);
@@ -3300,7 +3301,7 @@ void fn_801F4A54(void *arg0) {
     extern s32 lbl_805709A0;
     extern const f32 lbl_8057448C, lbl_80574494, lbl_80574498, lbl_8057449C, lbl_805744A0;
     extern const f32 lbl_803C76F8[];
-    const u8 *tbl;
+    const Tbl *tbl;
     s32 v;
     void *obj;
     f32 *m;
@@ -3311,7 +3312,7 @@ void fn_801F4A54(void *arg0) {
     V4 t2;
     V4 t3;
 
-    tbl = (const u8 *) lbl_803C76F8;
+    tbl = (const Tbl *) lbl_803C76F8;
     if (M2C_FIELD(arg0, s32 *, 0x70) != 4 || !fn_801F4FE8(arg0, 1)) return;
     fn_8036AEF4(M2C_FIELD(arg0, s32 *, 0x58), M2C_FIELD((u8 *) arg0 + M2C_FIELD(arg0, s32 *, 0x80) * 4, s32 *, 0x44));
     fn_8036AF3C(M2C_FIELD(arg0, s32 *, 0x58), M2C_FIELD(arg0, f32 *, 0xD0));
@@ -3321,7 +3322,7 @@ void fn_801F4A54(void *arg0) {
     fn_8000FC28();
     fn_8000FB90(1);
     fn_80362950(lbl_805709A0);
-    col = *(const V4 *) (tbl + 0x370);
+    col = tbl->c370;
     m = fn_80362980(lbl_805709A0);
     fn_8039E338(m, m, (u8 *) arg0 + 0xE0);
     v = M2C_FIELD(arg0, s32 *, 0x110);
@@ -3360,7 +3361,7 @@ void fn_801F4A54(void *arg0) {
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 2);
         fn_80362BB0(obj);
         fn_8035E06C(M2C_FIELD(obj, s32 *, 0x120), -1, 8);
-        col2 = *(const V4 *) (tbl + 0x380);
+        col2 = tbl->c380;
         col2.w = M2C_FIELD(arg0, f32 *, 0xDC);
         fn_80362BB0(obj);
         d = M2C_FIELD(obj, f32 **, 0x120);
@@ -3418,7 +3419,7 @@ void fn_801F4A54(void *arg0) {
     t2.y = lbl_805744A0;
     fn_8039E338(m, m, &t2);
     m = fn_80362980(lbl_805709A0);
-    t3 = *(const V4 *) tbl;
+    t3 = tbl->t0;
     t3.y = lbl_80574494;
     fn_8039E3D0(m, m, &t3);
     fn_8036B730(M2C_FIELD(arg0, s32 *, 0x58));
@@ -4442,8 +4443,7 @@ void fn_801F6F5C(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 #pragma fp_contract off
-#pragma scheduling on
-#pragma opt_store_scheduling off
+#pragma scheduling 604
 void fn_801F7020(void *arg0, void *arg1) {
     s32 fn_801E7A80(s32);
     s32 fn_801E7ABC(s32);
