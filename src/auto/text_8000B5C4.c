@@ -3174,6 +3174,7 @@ s32 fn_8000F2F4(s32 arg0) {
 #pragma push
 #pragma cplusplus on
 #pragma opt_propagation reset
+#pragma opt_lifetimes off
 extern "C" void fn_8000F39C(const void *arg0) {
 extern s32 lbl_8043B210[24];
 extern const f32 lbl_80570CA0, lbl_80570CA4, lbl_80570CA8;
@@ -19554,11 +19555,11 @@ extern "C" void fn_80031CF8(void *arg0) {
  f32 fn_8039DFA8(s32);
  f32 fn_8039DFF4(s32);
  extern const f32 lbl_8057114C;
+ const f32 *data;
  u32 b;
  f32 vb;
  u32 a;
  f32 va;
- const f32 *data;
  f32 c;
  f32 z, ya;
  u32 x, y;
