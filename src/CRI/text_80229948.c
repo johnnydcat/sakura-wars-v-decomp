@@ -11468,7 +11468,7 @@ extern "C" void fn_8023FDC0(void *arg) {
 }
 #pragma cplusplus reset
 s32 fn_802404C0(s32,s32,s32,s32,s32);
-void fn_80240B80();
+Ret80240B80 fn_80240B80();
 #pragma use_lmw_stmw on
 void fn_8023FF6C(void *arg0) {
     s32 a, b, c, d;
