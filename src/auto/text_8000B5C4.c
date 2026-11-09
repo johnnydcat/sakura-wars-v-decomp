@@ -694,11 +694,6 @@ static inline f32 ReadParticleFloat398CC(void *obj, s32 offset) {
     return *(f32 *)&bits;
 }
 
-f32 fn_8039DF18(f32);
-extern const f32 lbl_80571440;
-static inline f32 Angle_8004B150(f32 *a, f32 *b) {
-    return lbl_80571440 * fn_8039DF18(SwapF32p_8004747C(a) - SwapF32p_8004747C(b));
-}
 static inline f32 ReadSwapF32(f32 *p) {
     f32 v = *p;
     u32 u = __lwbrx(&v, 0);
