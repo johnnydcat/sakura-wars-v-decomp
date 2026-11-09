@@ -4724,8 +4724,9 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     actor = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C);
     if (arg3 != 0) {
         idx = fn_800F6AA4(arg0);
-        if (idx < 0) idx = 0;
-        if (idx > 2) idx = 0;
+        if (idx < 0 || idx >= 3 || idx == 3) {
+            idx = 0;
+        }
         n = idx + 0x47;
         M2C_FIELD(arg0, s32 *, 0x3C) = n;
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94) == 0x138C) {
@@ -20735,6 +20736,13 @@ typedef struct Rec80112F6C {
     f32 dir[4];
     s32 active;
 } Rec80112F6C;
+
+typedef struct Owner80112F6C {
+    u8 unk0[0x4C];
+    void *unk4C;
+    u8 unk50[0x48];
+    Rec80112F6C recs[7];
+} Owner80112F6C;
 
 void fn_80112F6C(void *arg0) {
     M2C_UNK fn_8019F2E8();
