@@ -7390,12 +7390,10 @@ void fn_802E9ADC(u8 *arg0)
   void *memcpy(void *, const void *, u32);
 
   u8 status;
-  int new_var;
   u8 info[14];
   u8 address[6];
   u16 handle;
-  new_var = arg0[1] + (arg0[2] << 8);
-  handle = new_var;
+  handle = arg0[1] + (arg0[2] << 8);
   status = arg0[0];
   address[5] = arg0[3];
   address[4] = arg0[4];
@@ -14729,7 +14727,7 @@ M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  *out++=(arg2?2:0)|0x81;
  *out++=0x11;*out++=arg1;*out++=arg4;
  if(arg2) *out++=0;else *out++=lbl_804DC788[11];
- *out++=0;*out++=arg3;*out++=(u16)arg3>>8;*out++=0;*out=arg5;
+ out[0]=0;out[1]=arg3;out[2]=(u16)arg3>>8;out[3]=0;out[4]=arg5;
  M2C_FIELD(p,u16 *,2)=10;
  fn_802FBB48(arg0,0,p);
  }
@@ -15858,7 +15856,7 @@ void fn_802FED40(s32 arg0,s32 arg1,u32 arg2,u16 *arg3) {
  }
  i++;arg3++;
  }
- fn_802FE9A8(arg0,arg1,6,p-buffer,buffer);
+   ((u8 (*)(s32,s32,s32,s32,void*))fn_802FE9A8)(arg0,arg1,6,p-buffer,buffer);
 }
 #pragma pop
 #pragma opt_common_subs off
