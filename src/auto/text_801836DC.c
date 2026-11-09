@@ -2,6 +2,7 @@
 #pragma function_align 4
 #include "common.h"
 typedef void VOID;
+typedef void *Arg801A64EC;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
