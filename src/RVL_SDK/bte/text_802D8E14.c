@@ -10377,7 +10377,7 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
  case 3:
  fn_802E7454((s32)(M2C_FIELD(arg0,u8**,0x10)+0x2a));fn_802F6854(arg0);break;
  case 7:
- ((u32*)arg0)[1]=4;fn_802D8D90((u32*)arg0+6,3,60);
+ M2C_FIELD(arg0,u32*,4)=4;fn_802D8D90((u8*)arg0+0x18,3,60);
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,lbl_8041DF78,M2C_FIELD(arg0,u16*,0x14));
  callback=M2C_FIELD(arg0,u8**,0x30);
  M2C_FIELD(callback,void (**)(void*,u16,u16,u8),4)(M2C_FIELD(arg0,u8**,0x10)+0x2a,M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(callback,u16*,2),M2C_FIELD(arg0,u8*,0x36));break;
@@ -11035,7 +11035,7 @@ void fn_802DED80(void*,void*,void*,s32,u8);
 void fn_802F521C(s32);
 M2C_UNK fn_802D8E00(void*);
 void fn_802D8D90(void*,s16,s32);
-void fn_802F6398(u8*,u8*,s32);
+void fn_802F6398();
 s32 fn_802F7124(void);
 void fn_802F541C(void*);
 u8 event[16];
@@ -12195,7 +12195,13 @@ void fn_802F62D8(void *arg0,s32 arg1,s32 arg2,u32 arg3) {
 
 #pragma global_optimizer on
 #pragma scheduling on
-#pragma scheduling 7400
+#pragma push
+#pragma optimization_level 4
+#pragma opt_common_subs on
+#pragma opt_propagation on
+#pragma opt_loop_invariants on
+#pragma opt_lifetimes on
+#pragma opt_dead_code on
 void fn_802F6398(u8 *arg0,u8 *arg1,s32 arg2) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void*,s32,void*);
@@ -12212,7 +12218,7 @@ for(i=0;i<arg2;i++) *dst++=arg1[i];
 fn_802F3974(arg0,0,packet);
 }
 }
-#pragma scheduling reset
+#pragma pop
 void fn_802F6508(void *arg0, s32 arg1, const u8 *arg2, u32 arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
 u16 max; u8 *p; u8 *out; s32 i;
@@ -16427,6 +16433,8 @@ void fn_80300448(void) {
     }
 }
 #pragma opt_lifetimes reset
+#pragma push
+#pragma opt_propagation off
 void fn_803005E8(void *arg0,u16 arg1,s32 arg2,s32 arg3) {
 ConnEntry *fn_80301D54(void);
 void *memcpy(void *,const void *,u32);
@@ -16442,6 +16450,7 @@ fn_802F16D4(arg1,lbl_804DCBA0);
 if(lbl_804DCBA0[0x4630]>=4) fn_802D87A0((void*)0xa0003,lbl_8041FBD0,*(u16*)(p+0x22));
 }
 }
+#pragma pop
 #pragma push
 #pragma opt_lifetimes off
 #pragma push
