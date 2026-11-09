@@ -167,7 +167,7 @@ length=next+(left-remaining);
 return length;
 }
 static inline u32 AppendArchivePath5(u8 *buf,u32 length,const s8 *src,u32 capacity) {
-u32 left,remaining; u8 *dst;
+u8 *dst; u32 left,remaining;
 if(length==capacity) return length;
 buf[length++]='/';
 left=capacity-length;
@@ -10459,11 +10459,11 @@ if(n==0) r=0;
 else {
 off=n*12; p2=base+(M2C_FIELD(table,u32*,off)&0xFFFFFF);
 r=fn_802D4020(arg0,((u32*)(table+off))[1],arg2,arg3);
-r=AppendArchivePath(arg2,r,(s8*)p2,arg3);
+r=AppendArchivePath5(arg2,r,(s8*)p2,arg3);
 }
-r=AppendArchivePath(arg2,r,(s8*)p1,arg3);
+r=AppendArchivePath5(arg2,r,(s8*)p1,arg3);
 }
-return AppendArchivePath(arg2,r,(s8*)p0,arg3);
+return AppendArchivePath5(arg2,r,(s8*)p0,arg3);
 }
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset
@@ -12077,9 +12077,11 @@ void fn_802D7630(void *arg0, s32 arg1) {
         hi = h >> 8;
         while (m[1] > M2C_FIELD(b, u16 *, 0x7E)) {
             u16 len;
+            u16 off;
             fn_802D82B0(type, p, M2C_FIELD(b, u16 *, 0x7E), m);
+            off = m[2] + M2C_FIELD(b, u16 *, 0x7C);
             len = m[1];
-            m[2] += M2C_FIELD(b, u16 *, 0x7C);
+            m[2] = off;
             p = (u8 *)(m + 4) + m[2];
             m[1] = len - M2C_FIELD(b, u16 *, 0x7C);
             *p++ = h;
@@ -12091,12 +12093,10 @@ void fn_802D7630(void *arg0, s32 arg1) {
                 *p++ = m[1] - 4;
                 *p++ = (m[1] - 4) >> 8;
             }
-            if (m[3] != 0) {
-                if (--m[3] == 0) {
+            if (m[3] != 0 && --m[3] == 0) {
                 m[0] = 0x1900;
                 fn_802D5E70(lbl_804D5108[0x1F], 0, (s32)m);
                 return;
-                }
             }
         }
     }
