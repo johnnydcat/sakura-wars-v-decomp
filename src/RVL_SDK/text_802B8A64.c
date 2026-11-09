@@ -1,6 +1,7 @@
 /* Functions from 0x802B8A64 to 0x802D8E14 (Wii SDK: USB, VI, WPAD/KPAD, PPC), found by decomp-toolkit. */
 #include "common.h"
 typedef struct { u8 b[13]; } BteRec13_802D0650;
+typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
 static u8 lbl_80419240[8] = { 0 };
 static inline u32 ReadU32BE802D0BC0(const u8 *p) {
     return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
@@ -8863,7 +8864,7 @@ void fn_802D0650(s32 arg0) {
  s32 n;
  u8 count;
  s32 bytes;
- u8 *p;
+ BteRec13_802D0650 *recs;
  if((((u8)lbl_805703C6==(u8)lbl_805703C5)&&(arg0!=0))||(arg0==0)) {
   fn_802D33E0((s32)(base+0x8B0));
   fn_802E1240(fn_802D0620);
@@ -8874,8 +8875,8 @@ void fn_802D0650(s32 arg0) {
  count=(u8)n;
  msg[0]=(u8)n;
  bytes=count*0xD;
- p=base+0x1A4;
- memcpy(msg+1,p+(u8)lbl_805703C5*0xD+1,bytes);
+ recs=(BteRec13_802D0650 *)(base+0x1A4);
+ memcpy(msg+1,recs[(u8)lbl_805703C5].b+1,bytes);
  lbl_805703C5=(u8)((u8)lbl_805703C5+count);
  fn_802D33E0((s32)(base+0x8C0));
  fn_802E223C(0xFC4F,(u8)(bytes+1),msg,(void (*)(void))fn_802D0650);
