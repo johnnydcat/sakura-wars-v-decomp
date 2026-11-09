@@ -1697,12 +1697,12 @@ void fn_802B6110(void *arg0, f32 farg0) {
     M2C_FIELD(arg0, f32 *, 0x54) = farg0 - (f * m);
 }
 
-f32 fn_802B61A0(void *arg0) {
+f32 fn_802B61A0(const void *arg0) {
     s32 var_r3;
     void *temp_r0;
     f32 f;
     f32 m;
-
+    f32 temp;
     temp_r0 = M2C_FIELD(arg0, void **, 0x48);
     if (temp_r0 != NULL) {
 #pragma cplusplus on
@@ -1713,7 +1713,8 @@ f32 fn_802B61A0(void *arg0) {
     }
     f = (f32) var_r3;
     m = M2C_FIELD(arg0, f32 *, 0x28);
-    return M2C_FIELD(arg0, f32 *, 0x54) + (f * m);
+    temp = f * m;
+    return M2C_FIELD(arg0, f32 *, 0x54) + temp;
 }
 
 #pragma push
