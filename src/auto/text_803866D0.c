@@ -752,6 +752,19 @@ static inline u64 SwapU64(u64 v) {
 }
 
 
+static inline u64 SwapU64Both(u64 v) {
+    union {
+        u64 q;
+        u32 w[2];
+    } r;
+    u32 a = ((u32 *)&v)[0];
+    u32 b = ((u32 *)&v)[1];
+
+    r.w[1] = __lwbrx(&a, 0);
+    r.w[0] = __lwbrx(&b, 0);
+    return r.q;
+}
+
 typedef struct { s32 x; s32 y; } SwPair;
 
 static inline SwPair SwPair_Swap(SwPair v) {
@@ -1482,7 +1495,8 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             data[0] = __lwbrx(&x, 0);
             y = M2C_FIELD(data, f32 *, 4);
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
-            if ((block = (u64 *) M2C_FIELD(data, void **, 8)) != NULL) {
+            block = (u64 *) M2C_FIELD(data, void **, 8);
+            if (block != NULL) {
                 *block = SwapU64Local(*block);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
