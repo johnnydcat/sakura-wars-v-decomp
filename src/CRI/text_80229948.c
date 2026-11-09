@@ -6704,10 +6704,10 @@ void fn_802332A0(s32 arg) {
  }
  }
  if(M2C_FIELD(arg0,void**,8)!=0 && fn_8022F074(M2C_FIELD(arg0,void**,8))==4) {
- M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
+ M2C_FIELD(arg0,u16*,0x60)=(u16)-1;M2C_FIELD(arg0,s8*,1)=6;
  }
  if(M2C_FIELD(arg0,void**,0x94)!=0 && fn_80240A34(M2C_FIELD(arg0,void**,0x94))==3) {
- M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
+ M2C_FIELD(arg0,u16*,0x60)=(u16)-1;M2C_FIELD(arg0,s8*,1)=6;
  }
 }
 #pragma pop
@@ -8053,9 +8053,9 @@ void fn_802371E8(void) {
 #pragma use_lmw_stmw on
 s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, void *arg6, s16 arg7, s16 arg_sp8) {
     extern const s32 lbl_803CC5B8[];
-    s32 j;
-    s16 x;
     s32 hi;
+    s16 x;
+    s32 j;
     s32 sample;
     u8 *p;
     s16 *out;
@@ -8076,10 +8076,9 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
         if (sample & 0x8000) {
             return i;
         }
-        hi = statep[0];
-        sample = ((sample ^ hi) & 0x1FFF) + 1;
-        statep[0] = (arg_sp8 + hi * arg7) & 0x7FFF;
-        x = sample;
+        j = statep[0];
+        x = ((sample ^ j) & 0x1FFF) + 1;
+        statep[0] = (arg_sp8 + j * arg7) & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
             sample = *(s8 *)p++;
@@ -26065,7 +26064,7 @@ L_8025E1E0:
 }
 
 void fn_8025E1F4(void *arg0) {
-void fn_8025E518(void *,s32,s32 *,void *,void *);
+void fn_8025E518();
 void fn_8025E67C(void *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
@@ -35720,26 +35719,28 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
+typedef struct { s32 state; Blk20 blk; s32 t; s32 n; } Dst790B4;
+typedef struct { s32 pad; Blk20 blk; } Src790B4;
 void fn_8027F824(s32 *, s32 *, s32 *);
-s32 *src = (s32 *)(arg0 + 0xE58);
+Src790B4 *src = (Src790B4 *)(arg0 + 0xE58);
 s32 *base = (s32 *)(arg0 + 0xDD4);
-s32 *dst = (s32 *)(arg0 + 0xEB0);
+Dst790B4 *dst = (Dst790B4 *)(arg0 + 0xEB0);
 Blk20 tmp;
 s32 t, n;
 s32 flag;
-if (M2C_FIELD(arg0, s32 *, 0xEB0) == 0) {
+if (dst->state == 0) {
 flag = 0;
-tmp = *(Blk20 *)&src[1];
+tmp = src->blk;
 switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
 case 2: flag = 1; break;
 case 3: flag = 1; break;
 }
 if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
 fn_8027F824(tmp.v, &t, &n);
-*(Blk20 *)&dst[1] = tmp;
-dst[9] = t - base[9];
-dst[10] = n;
-dst[0] = 1;
+dst->blk = tmp;
+dst->t = t - base[9];
+dst->n = n;
+dst->state = 1;
 }
 }
 
