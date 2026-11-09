@@ -24007,16 +24007,15 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-void *owner; s32 id; u32 level; void *next; void *e; void *prev; s32 mgr; f32 zero;
-owner=arg0; id=arg1;
-e=M2C_FIELD(owner,void**,0x3E0); prev=NULL;
+u32 level; void *next; void *e; void *prev; s32 mgr; f32 zero;
+e=M2C_FIELD(arg0,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
 {
 u32 state;
 zero=lbl_805736A0;
 state=M2C_FIELD(M2C_FIELD(lbl_805709A0,void**,0x120),u16*,0x42);
 while(e) {
-if(id==M2C_FIELD(e,s32*,0x104)) {
+if(arg1==M2C_FIELD(e,s32*,0x104)) {
 if(!(M2C_FIELD(e,u32*,0xE8)&0x20) && fn_8001B544((u8*)e+0x14)) goto remove;
 {
 s32 expired=0;
@@ -24029,7 +24028,7 @@ if(expired) goto remove;
 prev=e; e=M2C_FIELD(e,void**,0xF4); continue;
 remove:
 next=M2C_FIELD(e,void**,0xF4);
-if(prev) M2C_FIELD(prev,void**,0xF4)=next; else M2C_FIELD(owner,void**,0x3E0)=next;
+if(prev) M2C_FIELD(prev,void**,0xF4)=next; else M2C_FIELD(arg0,void**,0x3E0)=next;
 delete (ListObj*)e;
 e=next;
 }
@@ -30081,7 +30080,7 @@ void fn_801C04AC(void *arg0, s32 arg1, s32 arg2) {
 void *p;
 void *created;
 s32 zero;
-M2C_UNK fn_801C548C(void *);
+ Ret801C548C fn_801C548C(void *);
 void *fn_801B3780(void *,s32,s32,s32,s32);
 void fn_801B3040(void *,s32,s32);
 void fn_801B8538(s32);
