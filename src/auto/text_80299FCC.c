@@ -168,7 +168,7 @@ static inline void ClearGroupList(GroupList *arg0) {
   node=node->next;
   if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
  }
-   if(&group->count!=NULL)fn_802B1800(&group->count,0);
+        DestroyCount(&group->count);
  }
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
@@ -1820,21 +1820,23 @@ s32 fn_8029C3E0(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, s32 *, 0) >= M2C_FIELD(arg0, s32 *, 0xC)) {
         bestPriority = 0x80;
         best = NULL;
-        for (node = M2C_FIELD(arg0, u8 **, 4); node != (u8 *) arg0 + 4; node = *(u8 **) node) {
+        node = M2C_FIELD(arg0, u8 **, 4);
+        while ((u8 *) arg0 + 4 != node) {
             u8 *obj = node - 0x108;
-            value = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
-            priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
+            priority = M2C_FIELD(obj, u8 *, 0x98) + M2C_FIELD(obj, s32 *, 0x50);
+            priority = priority > 0x7F ? 0x7F : (priority < 0 ? 0 : priority);
             if (bestPriority > priority) {
                 best = obj;
                 bestPriority = priority;
             }
+            node = *(u8 **) node;
         }
         if (best == NULL) {
             return 0;
         }
         value = M2C_FIELD(best, u8 *, 0x98) + M2C_FIELD(best, s32 *, 0x50);
-        priority = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
-        if (arg1 < priority) {
+        value = value > 0x7F ? 0x7F : (value < 0 ? 0 : value);
+        if (arg1 < value) {
             return 0;
         }
     }
@@ -1893,38 +1895,38 @@ return 1;
 #pragma global_optimizer reset
 
 #pragma global_optimizer off
+#pragma push
+#pragma opt_propagation off
 #pragma global_optimizer on
+#pragma opt_dead_code off
 void fn_8029C780(GroupList *arg0) {
     M2C_UNK fn_802B1800(void *, s32);
     M2C_UNK fn_802B1960(s32, s32);
     M2C_UNK fn_80342420(s32);
     M2C_UNK fn_80342570(s32, s32);
     GroupLink *link;
-    CallbackGroup *group;
-    CallbackNode *node;
-    GroupList *list = arg0;
-    link = &list->head;
-    if (list->handle != 0) {
-        if (list->count != 0) {
-            while (list->count != 0) {
-                group = link->next;
-                if (group != 0) {
-                    node = &group->head;
-                    while (node != group->head.prev) {
-                        node = node->next;
-                        if (node != 0 && node->func != 0) node->func(node->arg0, node->arg1, node->arg2);
-                    }
-                    if (&group->count != 0) fn_802B1800(&group->count, 0);
+
+    if (arg0->handle != 0) {
+        if (arg0->count) link = &arg0->head;
+        while (arg0->count != 0) {
+            CallbackNode *node;
+            CallbackGroup *group = link->next;
+            if (group) {
+                node = &group->head;
+                while (node != group->head.prev) {
+                    node = node->next;
+                    if (node && node->func) node->func(node->arg0, node->arg1, node->arg2);
                 }
-                fn_802B1960((s32) &list->count, (s32) group);
+                if (&group->count) fn_802B1800(&group->count, 0);
             }
+            fn_802B1960((s32) &arg0->count, (s32) group);
         }
-        fn_80342570(list->handle, 3);
-        fn_80342420(list->handle);
-        list->handle = 0;
+        fn_80342570(arg0->handle, 3);
+        fn_80342420(arg0->handle);
+        arg0->handle = 0;
     }
 }
-#pragma global_optimizer reset
+#pragma pop
 #pragma optimization_level reset
 void *fn_8029C870(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK fn_802B1930(s32, s32 *, void *);
