@@ -3778,6 +3778,47 @@ f32 fn_80335D90(const Obj80333140 *arg0, s32 arg1, s32 arg2) {
     return rect[3] - rect[1];
 }
 
+f32 fn_80335ED0(const Obj80333770 *arg0, char *arg1) {
+    extern const f32 lbl_803D8520[4];
+    f32 f[4];
+    Obj80333770 obj;
+    s32 len;
+    len = fn_80220720(arg1);
+    f[0] = lbl_803D8520[0];
+    f[1] = lbl_803D8520[0];
+    f[2] = lbl_803D8520[0];
+    f[3] = lbl_803D8520[0];
+    obj.head[0] = arg0->head[0];
+    obj.head[1] = arg0->head[1];
+    obj.head[2] = arg0->head[2];
+    obj.head[3] = arg0->head[3];
+    obj.head[4] = arg0->head[4];
+    obj.head[5] = arg0->head[5];
+    obj.head[6] = arg0->head[6];
+    obj.head[7] = arg0->head[7];
+    obj.head[8] = arg0->head[8];
+    obj.head[9] = arg0->head[9];
+    obj.head[10] = arg0->head[10];
+    obj.head[11] = arg0->head[11];
+    obj.head[12] = arg0->head[12];
+    obj.head[13] = arg0->head[13];
+    obj.head[14] = arg0->head[14];
+    obj.head[15] = arg0->head[15];
+    obj.unk40 = arg0->unk40;
+    obj.unk42 = arg0->unk42;
+    obj.unk43 = arg0->unk43;
+    obj.unk44 = arg0->unk44;
+    obj.unk48 = arg0->unk48;
+    obj.unk4C = arg0->unk4C;
+    obj.unk50 = arg0->unk50;
+    obj.unk54 = arg0->unk54;
+    obj.unk58 = arg0->unk58;
+    obj.unk5C = arg0->unk5C;
+    fn_80336F20(&obj, f, (s32)arg1, len);
+    fn_8032F9B0(&obj, 0);
+    return f[3] - f[1];
+}
+
 #pragma opt_propagation off
 #pragma scheduling off
 void fn_80336020(Obj80333770 *arg0,f32 *out,s32 text,s32 count){
