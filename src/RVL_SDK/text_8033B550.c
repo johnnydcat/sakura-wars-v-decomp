@@ -2654,7 +2654,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = result - __responses_804E7FC0[0];
+          full = 0U - __responses_804E7FC0[0];
           full = full + __responses_804E7FC0[1];
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
@@ -2672,7 +2672,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         } else {
           if (__mailboxAck_8056F810 > 0) {
             if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-              empty = result - __responses_804E7FC0[0];
+              empty = 0U - __responses_804E7FC0[0];
               empty = empty + __responses_804E7FC0[1];
             } else {
               empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
@@ -8048,10 +8048,10 @@ void fn_80348D70(s32,void*);
 char *strcpy(char*,const char*);
 extern char s_currentDir_80427780[];
 s32 result;
+s32 relative,len;
+u32 count;
 if(strlen(arg0)==0) return -101;
 if(arg3) {
-{
-s32 relative,len;
 if(strlen(arg0)==0) { strcpy(((char*)arg2+0x34),""); }
 else {
 if(*arg0=='/') relative=0; else relative=1;
@@ -8062,15 +8062,11 @@ len=strlen(((char*)arg2+0x34));
 if(len!=0 && (((char*)arg2+0x34))[len-1]=='/' && len-1!=0) (((char*)arg2+0x34))[len-1]=0;
 }
 }
-}
 if(!arg4 && fn_803484D0((char*)arg2+0x34)) return -102;
 M2C_FIELD(arg2,s8**,0x88)=arg1;
 return fn_8030F680((char*)arg2+0x34,0,(u8*)arg2+0x30,fn_80348D70,arg2);
 } else {
 char path[64]={0};
-u32 count;
-{
-s32 relative,len;
 if(strlen(arg0)==0) { strcpy(path,""); }
 else {
 if(*arg0=='/') relative=0; else relative=1;
@@ -8079,7 +8075,6 @@ else {
 strcpy(path,arg0);
 len=strlen(path);
 if(len!=0 && (path)[len-1]=='/' && len-1!=0) (path)[len-1]=0;
-}
 }
 }
 if(!arg4 && fn_803484D0(path)) return -102;
@@ -13027,9 +13022,9 @@ s32 fn_803540A0(void *arg0) {
                 owner = fn_803535C0(owner, effective);
             } while (owner);
         }
-    done: ;
+    done:
+        if (RunQueueHint_8057077C != 0) SelectThread(0);
     }
-    if (RunQueueHint_8057077C != 0) SelectThread(0);
     OSRestoreInterrupts(enabled);
     return orig;
 }
@@ -16013,13 +16008,10 @@ void GetTypeCallback(s32 chan,s32 error){
 extern u32 Type_80435838[4],lbl_8057082C;
 u64 __OSGetSystemTime(void);
 u8 *base=(u8*)Packet_804F72E0;
-u64 now;
 u32 type,fix,id,mask,old; s32 i;void (**cb)(s32,u32);void (*f)(s32,u32);
 Type_80435838[chan]&=~0x80;
 Type_80435838[chan]|=error;
-now=__OSGetSystemTime();
-((u32*)(base+0xA0))[chan*2+1]=(u32)now;
-((u32*)(base+0xA0))[chan*2]=(u32)(now>>32);
+((s64*)(base+0xA0))[chan]=__OSGetSystemTime();
 type=Type_80435838[chan];mask=0x80000000U>>chan;old=lbl_8057082C;lbl_8057082C=old&~mask;fix=old&mask;
 if((error&15)||(type&0x18000000)!=0x08000000||!(type&0x80000000)||(type&0x04000000)){
 fn_80352E50(chan,0);type=Type_80435838[chan];cb=(void(**)(s32,u32))(base+0x1E0)+chan*4;
