@@ -7584,10 +7584,10 @@ void fn_802EA154(void) {
  base=packet+M2C_FIELD(packet,u16*,4);
  opcode=base[8]+(base[9]<<8);
  fn_802D87A0((void*)0x70001,lbl_8041CCB0,opcode);
- switch(opcode) {
+ switch((s32)opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
- default:status=31;fn_802E9BBC(opcode,&status,1);break;
+ default:status=0x1F;fn_802E9BBC(opcode,&status,1);break;
  }
  fn_802D5CB0((s32)packet);
  fn_802E2A58((void*)2);
@@ -10330,12 +10330,6 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
 #pragma opt_lifetimes reset
 
 #pragma global_optimizer off
-static inline void fn_802F1F90_start_timer(void *p, s32 state) {
- void fn_802D8D90(void*,s16,s32);
- M2C_FIELD(p,s32*,4)=state;
- fn_802D8D90((u8*)p+0x18,3,60);
-}
-
 void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
  void fn_802F6854(void*);
  void fn_802F5804(void*);
@@ -12781,7 +12775,9 @@ extern u8 lbl_804DC788[];
 BtePortControl *p=fn_802F88B0((s32)arg0,arg1);
 if(lbl_804DC788[0x414]>=4) fn_802D8780((void*)0x90003,lbl_8041ED50);
 if(!p) {
+const u8 *id;
 p=fn_802F8904(arg1);
+id=p->pad0;
 if(!p) {
 volatile BtePortParameters *d=&p->params;
 volatile BtePortParameters *s=arg2;
@@ -12794,7 +12790,7 @@ d->mask=s->mask;
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
-((u8*)arg0+arg1)[0x24]=*(volatile u8*)p->pad0;
+M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=*id;
 }
 {
 volatile BtePortParameters *d=&p->params;
