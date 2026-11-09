@@ -213,8 +213,8 @@ static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
  s32 count;
  u8 *p;
  count=0x800;if(size<0x800)count=size;
- p=src;
- memcpy(lbl_804761B8,p,count);
+ { u8 *s=src;
+ memcpy(lbl_804761B8,s,count); }
  p=lbl_804761B8;
  while(count>0){
  if(fn_8026E040(p,count,length)){
