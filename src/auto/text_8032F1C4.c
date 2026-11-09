@@ -1002,7 +1002,6 @@ void fn_80331020(void *arg0, s32 arg1) {
     default: s = &tbl[3]; a = s->a; d->b = s->b; d->a = a; d->c = s->c; return;
     }
 }
-#pragma opt_propagation reset
 void *fn_803310D0(void *arg0, s32 arg1) {
     M2C_UNK fn_8000D810(void *);
     void *var_r7;
