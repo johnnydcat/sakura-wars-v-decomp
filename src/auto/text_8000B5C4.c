@@ -45150,7 +45150,7 @@ s32 y;
 void *p;
 s32 x;
 char *base=lbl_803E7708;
-register s32 *a;
+s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
@@ -45159,10 +45159,7 @@ x=300;
 a=(s32 *)base;
 b=(s32 *)(base+0x10);
 while(p) {
-fn_8039F0F0((f32)x,(f32)y,base+0x208,
-M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
-M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
-b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
+Report8006EB54((f32)x,(f32)y,a,b,p);
 y+=12;
 p=fn_8007FA0C(M2C_FIELD(arg0,s32 *,0x34),p,-1);
 }
