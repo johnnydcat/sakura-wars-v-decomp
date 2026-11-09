@@ -1267,8 +1267,8 @@ cur->notify(begin,end);
 }
 }
 template <class T> static inline void NotifyRangeNodesT(s32 begin, s32 end) {
-T *node=(T*)RangeBegin();
-while(node!=(T*)RangeEnd()) {
+T *node=(T*)GetRangeList()->next;
+while(node!=(T*)&GetRangeList()->next) {
 T *cur=node;
 node=(T*)node->next;
 cur->notify(begin,end);
