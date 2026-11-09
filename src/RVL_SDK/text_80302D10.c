@@ -10978,7 +10978,7 @@ M2C_FIELD(gx,u16 *,2)=0;
 }
 
 #pragma global_optimizer off
-M2C_UNK fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
+Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
     extern void *__GXData;
     void *gx;
     u32 reg;
@@ -11344,7 +11344,7 @@ void fn_80316BF0(s32 arg0, s32 arg1) {
     reg = __rlwimi(reg, arg0, 1, 30, 30);
     *(volatile u8 *) 0xCC008000 = 0x61;
     *(volatile u32 *) 0xCC008000 = reg;
-    *(u16 *)((u8 *)__GXData + 2) = 0;
+    M2C_FIELD(__GXData, u16 *, 2) = 0;
 }
 
 #pragma push
