@@ -2257,15 +2257,15 @@ else fn_8030A920(*lbl_805704EC,0,0,0,(s32)(base+0x100),(s32)fn_80306230);
 }break;}}
 else{
 s32 cancelled;
-if(lbl_805704B0){u8 *block=(u8*)lbl_80570530;void(*cb)(s32,void*);
-lbl_805704B0=0;lbl_805704B4=1;lbl_80570530=(s32)(base+0x4b20);M2C_FIELD(block,s32*,0xc)=10;
+if(*(volatile s32 *)&lbl_805704B0){u8 *block=(u8*)lbl_80570530;void(*cb)(s32,void*);
+*(volatile s32 *)&lbl_805704B4=1;*(volatile s32 *)&lbl_805704B0=0;lbl_80570530=(s32)(base+0x4b20);M2C_FIELD(block,s32*,0xc)=10;
 cb=M2C_FIELD(block,void(**)(s32,void*),0x28);if(cb)cb(-3,block);
 if(lbl_80570520)lbl_80570520(0,block);fn_80307250();cancelled=1;
 }else cancelled=0;
 if(!cancelled){M2C_FIELD(lbl_80570530,s32*,0xc)=6;MotorState_80570510=1;
 if(!lbl_805704C8&&!lbl_805704CC){lbl_805704C8=1;OSCreateAlarm(base+0x4b80);fn_8034B030(base+0x4b80,(u32)OSGetTick(),(*(u32*)0x800000f8/4/1000)*100,(void*)fn_80307220);}}
 }
-}else{fn_803044A0(0x27,0,0);DVDLowRequestError(fn_80304D30);}
+}else{((void(*)(s32,s32,s32))fn_803044A0)(0x27,0,0);DVDLowRequestError(fn_80304D30);}
 }
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset
@@ -5478,11 +5478,13 @@ DVDAsyncRequest *entry;
 u8 *requests;
 s32 offset;
 s32 index;
+s32 active;
 entry=&lbl_804E6160[lbl_80570560];
 requests=(u8 *)lbl_804E6160;
 index=lbl_80570560;
 offset=index<<5;
-lbl_80570558=1;
+active=1;
+lbl_80570558=active;
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5493,8 +5495,8 @@ OSReport(messages+0x2A8);
 while(1) {}
 }
 *(s32 *)((u32)requests+offset)=arg3;
-entry->active=1;
-entry->busy=1;
+entry->active=active;
+entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
@@ -6591,7 +6593,6 @@ void EXTIntrruptHandler(s16 interrupt, void *context) {
 volatile u32 __EXIRegs[0x1A10] : 0xCD000000;
 volatile u32 __EXIStore[16] : 0xCD006800;
 #pragma global_optimizer off
-#pragma opt_common_subs off
 void EXIInit(void) {
     s32 __EXIProbe(s32);
     s32 EXIGetID(s32, s32, u32 *);
