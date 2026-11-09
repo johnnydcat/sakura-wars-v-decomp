@@ -15117,6 +15117,7 @@ M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  base[1]&=2;
  }else fn_80247528((s32)(lbl_803CE2E0+0x142));
 }
+#pragma pop
 #pragma use_lmw_stmw reset
 
 #pragma always_inline on
@@ -17641,9 +17642,8 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
     s32 var_r29;
     s32 var_r27;
     s32 var_r0_2;
-    s32 var_r0_6;
-    s32 sp40[9];
     u64 sp38;
+    s32 sp40[9];
     s32 sp30;
     s32 sp2C;
     s32 sp28;
@@ -17693,11 +17693,7 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
                     if (fn_80282D64(temp_r3, (u8) var_r28, &sp10) != 1) {
                         var_r29 = 0;
                     } else {
-                        var_r0_6 = sp10;
-                        if (var_r29 > var_r0_6) {
-                            var_r0_6 = var_r29;
-                        }
-                        var_r29 = var_r0_6;
+                        var_r29 = (var_r29 > sp10) ? var_r29 : sp10;
                     }
                 }
                 var_r28 += 1;
