@@ -25982,7 +25982,7 @@ s32 fn_801B8264(void *arg0, s32 arg1, void *arg2) {
 #pragma dont_inline off
 void fn_801B8538(s32 arg0) {
 #pragma dont_inline off
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     s32 fn_801C113C(void *);
     void *fn_8019F630(void *, s32);
     s32 fn_80169A2C(s32, s32, s32);
