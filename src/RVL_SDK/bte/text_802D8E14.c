@@ -3583,10 +3583,9 @@ void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  M2C_UNK fn_802D8E00(void*);
  extern u8 lbl_8041B8F4[];
  u8 data[28];
- u8 *base=lbl_804D8ED8;
- void (*callback)(void*)=M2C_FIELD(base,void (**)(void*),0x618);
- fn_802D8E00(base+0x600);
- M2C_FIELD(base,void (**)(void*),0x618)=NULL;
+ void (*callback)(void*)=M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x618);
+ fn_802D8E00(lbl_804D8ED8+0x600);
+ M2C_FIELD(lbl_804D8ED8,u32*,0x618)=0;
  if(callback) {
  data[26]=arg0; M2C_FIELD(data,u16*,24)=arg1;
  if(arg2) {
@@ -5137,8 +5136,8 @@ s32 fn_802E3AFC(void *arg0) {
         entry += 0xC;
     }
     if (i < M2C_FIELD(base, u16 *, 0x16E2)) {
-        M2C_FIELD(entry, volatile u32 *, 0) = M2C_FIELD(base, volatile u32 *, 0x16C0);
-        memcpy(entry + 4, arg0, 6);
+        M2C_FIELD(entry, u32 *, 0) = M2C_FIELD(base, u32 *, 0x16C0);
+        ((void (*)(void *, void *, u32))memcpy)(entry + 4, arg0, 6);
         M2C_FIELD(base, u16 *, 0x16E0) = M2C_FIELD(base, u16 *, 0x16E0) + 1;
     }
     return 0;
@@ -7068,7 +7067,8 @@ static inline void BtuHcifEncryptionChangeEvt(u8 *p) {
 void fn_802E9130(u8 *msg) {
     extern u8 lbl_804D8ED8[];
     extern u8 lbl_8041CC50[];
-    void fn_802E9874(u8 *);
+    typedef u8 *Arg802E9874;
+void fn_802E9874(Arg802E9874);
     void fn_802E9950(void *);
     void fn_802E99DC(u8 *);
     void fn_802E9D14(u8 *, s32);
@@ -7384,7 +7384,7 @@ void fn_802E99DC(u8 *arg0) {
 #pragma pop
 
 #pragma push
-#pragma opt_propagation reset
+#pragma scheduling 750
 void fn_802E9ADC(u8 *arg0)
 {
   void *memcpy(void *, const void *, u32);
@@ -8104,7 +8104,7 @@ s32 fn_802EB7A4(s32 a,u32 b,u8 *c,u8 d,u8 e) {
 }
 #pragma pop
 #pragma push
-#pragma optimization_level 3
+#pragma scheduling 604
 u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -8112,6 +8112,7 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     BteCommandPacket *p = fn_802D5BC0(2);
     if (p == NULL) return 0;
     p->length = 16;
+    p->offset = 0;
     p->opcodeLow = 5;
     p->opcodeHigh = 4;
     p->parameterLength = 13;
@@ -8127,7 +8128,6 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     p->parameters[9] = arg3;
     p->parameters[10] = arg4;
     p->parameters[11] = (u32)arg4 >> 8;
-    p->offset = 0;
     p->parameters[12] = arg5;
     fn_802E96E8(p);
     return 1;
