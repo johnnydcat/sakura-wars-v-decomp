@@ -2712,8 +2712,7 @@ void fn_802DDA94(void) {
  M2C_FIELD(control,void (**)(s32,void *),0x224)(15,data);
 }
 #pragma pop
-#pragma push
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void fn_802DDBB0(u8 *arg0, u8 *arg1) {
 extern s8 lbl_80570448;
 extern u8 lbl_8041AF10[], lbl_8041AF2C[], lbl_804D8CA8[];
@@ -2761,7 +2760,6 @@ return;
 if(arg1[9]==3) fn_802D90A0(0x17,arg0[0x15],(u32)(arg0+8));
 else if(arg1[9]==4) fn_802D9108(0x17,arg0[0x15],(u32)(arg0+8));
 }
-#pragma pop
 
 #pragma push
 #pragma cplusplus reset
@@ -8521,9 +8519,9 @@ void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
  p[11]=count;
  out=p+12;
  for(i=0;i<(s32)count;i++){
- for(j=0;j<6;j++) *out++=address[5-j];
- for(j=0;j<16;j++) *out++=key[15-j];
+ for(j=0;j<6;j++) *out++=*(address+5-j);
  address+=6;
+ for(j=0;j<16;j++) *out++=key[15-j];
  key+=16;
  }
  fn_802E96E8(p);
@@ -12433,7 +12431,7 @@ void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
    if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,lbl_8041ECB0);
    return;
   }
-  ((u8*)arg0+0x24)[(u32)arg1]=p[0];
+  ((u8*)arg0+0x24)[arg1]=p[0];
  }
  memcpy(p+6,(u8*)arg0+0x62,6);
  fn_802F8658(p);
@@ -12984,10 +12982,10 @@ if(p->blocked && p->queued<5000 && p->count<8) {
 p->blocked=0; if(!p->paused) fn_802FB6D4((s32)link,p->channel,1);
 }
 } else {
-if(p->pending) {p->blocked=1;fn_802FB6D4((s32)link,p->channel,0);return;}
+if(p->pending) {fn_802FB6D4((s32)link,p->channel,(p->blocked=1,0));return;}
 if((p->queued>8000 || p->count>16) && !p->blocked) {
 if(lbl_804DC788[0x414]>=4) fn_802D8780((void *)0x90003,lbl_8041F058);
-p->blocked=1; fn_802FB6D4((s32)p->link,p->channel,0);
+fn_802FB6D4((s32)p->link,(p->blocked=1,p->channel),0);
 }
 }
 }
@@ -13326,7 +13324,7 @@ void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
 #pragma switch_tables on
 #pragma global_optimizer off
 #pragma push
-#pragma opt_propagation off
+#pragma opt_propagation reset
 void fn_802F97BC(s32 arg0, s32 arg1, s16 *arg2) {
 extern u8 jumptable_8041F1C8[];
 M2C_UNK memset(void*,s32,s32);
@@ -13810,7 +13808,7 @@ void fn_802FA548(u8 *arg0, u32 event, u8 *arg2) {
         return;
     case 3:
         fn_802E7454((s32)(*(u8 **)(arg0 + 0x6C) + 0x62));
-        fn_802FB924(*(void **)(arg0+0x6C), (arg0[0x68]=0, arg0[0xD]));
+        fn_802FB924((arg0[0x68] = 0, *(void **)(arg0 + 0x6C)), arg0[0xD]);
         fn_802F7EFC(*(void **)(arg0 + 0x6C), arg0[0xD]);
         break;
     case 4:
