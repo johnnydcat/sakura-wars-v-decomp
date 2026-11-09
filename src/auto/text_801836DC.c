@@ -32299,19 +32299,18 @@ if(obj)((ActorVt*)obj)->v11();
 
 extern "C" s32 fn_803767F0(void *,void *);
 extern "C" s32 fn_80377264(void *,void *);
-static inline s32 *SelCount801C548C(void *p) { return (s32 *)((u8 *)p + 0xBB0); }
-static inline void **SelOut801C548C(void *p) { return (void **)((u8 *)p + 0xBB4); }
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_propagation off
 void fn_801C548C(void *arg0) {
+ struct HitList { s32 n; void *items[1]; };
  extern void *lbl_8056FFBC;
  extern void *lbl_80570010;
  Ret801C8D28 fn_801C8D28(void *);
  s32 fn_803767F0(void *,void *);
  s32 fn_80377264(void *,void *);
  void *actor;
- s32 *count;
+ struct HitList *list;
  void **out;
  u32 n,i;
  void **p;
@@ -32319,9 +32318,9 @@ void fn_801C548C(void *arg0) {
  actor=M2C_FIELD(lbl_8056FFBC,void **,0x68);
  if(actor && M2C_FIELD(actor,s32 *,0x3B4)==1) {
  s32 enabled=0;
- count=(s32 *)((u8 *)lbl_8056FFBC+0xBB0);
- out=(void **)((u8 *)lbl_8056FFBC+0xBB4);
- *count=0;
+ list=(struct HitList *)((u8 *)lbl_8056FFBC+0xBB0);
+ list->n=0;
+ out=(void **)((u8 *)list+4);
  if(lbl_80570010) enabled=M2C_FIELD(lbl_80570010,u32 *,0x58)&1;
  if(enabled) {
  n=M2C_FIELD(lbl_8056FFBC,u32 *,0x3B4);
@@ -32336,7 +32335,7 @@ void fn_801C548C(void *arg0) {
  fn_801C8D28(other);
  if(!fn_80377264((u8 *)M2C_FIELD(arg0,void **,0x48)+0x2F64,(u8 *)other+0x278)) continue;
  }
- out[*count]=other; (*count)++;
+ out[list->n]=other; list->n++;
  }
  }
  }
