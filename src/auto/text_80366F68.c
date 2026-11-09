@@ -1746,8 +1746,7 @@ void fn_8036989C(void) {
 
 }
 
-#pragma push
-#pragma global_optimizer on
+#pragma global_optimizer off
 typedef struct { f32 a[4]; f32 b[4]; f32 c[4]; } Colors698A0;
 void fn_803698A0(void *arg0, u8 *arg1) {
 typedef struct { f32 x, y, z, w; } DefVec698A0;
@@ -4426,7 +4425,7 @@ s32 fn_8036E2B0(void) {
     extern s32 lbl_805709FC;
     extern s32 lbl_80570A00;
     void *obj;
-    void *ctx;
+    s32 ctx;
     s32 mgr;
 
     mgr = lbl_805709A0;
@@ -4434,14 +4433,14 @@ s32 fn_8036E2B0(void) {
     if (obj == NULL) {
         return 0;
     }
-    ctx = (void *) fn_80372F34(0x18);
-    if (ctx == NULL) {
+    ctx = fn_80372F34(0x18);
+    if (ctx == 0) {
         M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = NULL;
         M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = 0;
         return 0;
     }
     M2C_FIELD(M2C_FIELD(obj, void **, 8), void **, 4) = (void *) fn_8036E17C;
-    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = (s32) ctx;
+    M2C_FIELD(M2C_FIELD(obj, void **, 8), s32 *, 0) = ctx;
     M2C_FIELD(mgr, s32 *, 0x124) = 1;
     M2C_FIELD(ctx, s32 *, 8) = M2C_FIELD(mgr, s32 *, 0x120);
     M2C_FIELD(mgr, s32 *, 0x184) = 1;
@@ -4452,7 +4451,7 @@ s32 fn_8036E2B0(void) {
     M2C_FIELD(ctx, s32 *, 0x10) = 0;
     M2C_FIELD(ctx, s32 *, 0x14) = 0;
     lbl_805709F8 = 1;
-    lbl_805709FC = (s32) ctx;
+    lbl_805709FC = ctx;
     lbl_80570A00 = 0;
     return 1;
 }
@@ -13380,20 +13379,14 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 f = lbl_805757F0;
     f32 w = lbl_805757EC - t;
     f32 scale = lbl_805757D0 - p[0x11];
-    f32 d, e;
+    f32 x, y, z;
 
-    for (; ; ) {
-        break;
-    }
-    d = b[2] - p[2];
-    e = a[2] - p[2];
-    p[10] = (d * c + (d * w + f * (e - d * c))) * scale;
-    d = b[3] - p[3];
-    e = a[3] - p[3];
-    p[11] = (d * c + (d * w + f * (e - d * c))) * scale;
-    d = b[4] - p[4];
-    e = a[4] - p[4];
-    p[12] = (d * c + (d * w + f * (e - d * c))) * scale;
+    x = b[2] - p[2];
+    p[10] = scale * (x * c + (x * w + f * ((a[2] - p[2]) - x * c)));
+    y = b[3] - p[3];
+    p[11] = scale * (y * c + (y * w + f * ((a[3] - p[3]) - y * c)));
+    z = b[4] - p[4];
+    p[12] = scale * (z * c + (z * w + f * ((a[4] - p[4]) - z * c)));
 }
 
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
