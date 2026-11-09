@@ -15769,11 +15769,8 @@ s32 fn_803846C0(s32 *,void **,void *,s32 *,s32 *,s32,s32,s32);
 extern s32 lbl_8056B740[],lbl_80439B38[],lbl_8056B760[];
 Param80382E3C s;
 s32 v11,v10,v9,v8,v7,v6,v5,v4,v3,v2,v1,v0;
-void *a, *b;
 if(!arg1 || !arg0)return NULL;
 if(!arg2)arg2=lbl_8056B760;
-a=lbl_80439B38;
-b=lbl_8056B740;
 v0=M2C_FIELD(arg0,s32*,0);
 v1=M2C_FIELD(arg0,s32*,4);
 v2=M2C_FIELD(arg0,s32*,8);
@@ -15802,8 +15799,8 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=a;
-*(void*volatile*)&s.b=b;
+*(void*volatile*)&s.a=lbl_80439B38;
+*(void*volatile*)&s.b=lbl_8056B740;
 *(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
@@ -15963,6 +15960,7 @@ return s.result;
 #pragma push
 #pragma cplusplus on
 #pragma opt_propagation off
+#pragma scheduling 7400
 extern "C" s32 fn_803838E4(void *arg0, void *arg1) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
@@ -16139,7 +16137,7 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B58;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(void*volatile*)&s.result=NULL;
+*(void*volatile*)&s.result=(void*)s.zero1;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return (s32)s.result;
@@ -16312,22 +16310,20 @@ u32 i;
 void *mesh;
 s32 result;
 CollVec4 *vertices;
+
 f32 nearest;
 HitRecord60 *dst;
-u32 j;
-u16 *pair;
-u32 d, s;
-u32 *out; u32 *in;
 mesh=M2C_FIELD(arg1,void**,8);
 result=0;
 if(!mesh) return 0;
 nearest=lbl_80575870;
-for(j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
-pair=M2C_FIELD(arg1,u16**,4)+j*2;
+for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
+u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
 dstIndex=pair[1];
-d=(u16)__lhbrx(&dstIndex,0);
+u32 d=(u16)__lhbrx(&dstIndex,0);
+u32 *out; u32 *in;
 srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
-s=(u16)__lhbrx(&srcIndex,0);
+u32 s=(u16)__lhbrx(&srcIndex,0);
 in=(u32*)((u8*)arg2+s*48);
 out=(u32*)(lbl_8056CF70+d*48);
 M2C_FIELD(out,u32*,0)=M2C_FIELD(in,u32*,0);
