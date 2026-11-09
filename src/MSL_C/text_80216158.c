@@ -2277,6 +2277,7 @@ char *float2str(f64 value, char *buff, print_format format) {
     return p;
 }
 
+extern const char doubleHexStrings[37];
 #pragma push
 #pragma readonly_strings on
 #pragma sdata_threshold 0
