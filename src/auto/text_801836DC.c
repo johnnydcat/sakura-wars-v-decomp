@@ -32721,7 +32721,7 @@ void fn_801C6608(void *arg0) {
 s32 fn_801C6614(void *arg0) {
 extern void *lbl_8056FFBC; extern u8 lbl_8044AF00[]; extern const f32 lbl_80573880;
 s32 fn_801C6B74(void*); u32 fn_801C1CD4(void*,void*); s32 fn_801C113C();
-M2C_UNK fn_801C8D28(void*);f32 fn_80377728(void*,void*);f32 fn_80381560(s32);
+Ret801C8D28 fn_801C8D28(void*);f32 fn_80377728(void*,void*);f32 fn_80381560(s32);
 u8 *base; u8 *config; void **list; u32 count; s32 old; void **p;
 s32 paired,kind;
 f32 margin,radius,range,distance;
