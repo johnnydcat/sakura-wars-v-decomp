@@ -5747,4 +5747,4 @@ s32 fn_802247E0(s8 *arg0, s8 *arg1) {
         if (a == 0) return 0;
     }
 }
-static const char doubleHexStrings[37]="-INF\0-inf\0INF\0inf\0-NAN\0-nan\0NAN\0nan\0";
+const char doubleHexStrings[37]="-INF\0-inf\0INF\0inf\0-NAN\0-nan\0NAN\0nan\0";
