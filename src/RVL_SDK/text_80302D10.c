@@ -10020,7 +10020,7 @@ void fn_80314CB0(s32 fmt, s32 wd, s32 ht, s32 *rowTiles, s32 *colTiles, s32 *cmp
 M2C_UNK memset(void*,s32,s32);
 #pragma global_optimizer off
 #pragma push
-#pragma opt_common_subs off
+#pragma scheduling 7400
 void fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s32 wrapT,s32 mipmap){
  extern const f32 lbl_80575430;
  u32 fmt; u32 level; s32 x,y; u32 *w;
@@ -10035,9 +10035,9 @@ void fn_80314D70(void *obj,s32 image,s32 width,s32 height,s32 format,s32 wrapS,s
  if((u32)width>(u32)height)level=31-__cntlzw(width);else level=31-__cntlzw(height);
  w[1]=__rlwimi(w[1],(s32)(lbl_80575430*(f32)level),8,16,23);
  }else w[0]=__rlwimi(w[0],4,5,24,26);
- fmt=format&15;
  w[2]=__rlwimi(w[2],width-1,0,22,31);
  w[2]=__rlwimi(w[2],height-1,10,12,21);
+ fmt=format&15;
  w[2]=__rlwimi(w[2],fmt,20,8,11);
  w[5]=format;
  w[3]=__rlwimi(w[3],(u32)image,27,8,31);
