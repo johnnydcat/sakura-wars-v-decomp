@@ -14619,15 +14619,15 @@ s32 fn_801A1360(void *arg0, s32 arg1) {
     return -1;
 }
 
-s32 fn_801A1444(Arg801A1444 arg0, s32 arg1) {
+s32 fn_801A1444(const void *arg0, s32 arg1) {
     s32 fn_80012194(s32);
     extern s32 lbl_803C2A90[];
     s32 *base;
     s32 *table;
     s32 *found;
 
-    table = NULL;
     base = lbl_803C2A90;
+    table = NULL;
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
         table = base;
     } else if (M2C_FIELD(arg0, u32 *, 0x4C) == 1) {
@@ -20511,8 +20511,7 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
 M2C_UNK fn_801AC9B4(void *arg0, s32 arg1) {
     void fn_801CAC58(void *);
     void fn_801CBE8C(void *);
-    typedef M2C_UNK Ret801BC2B8;
-Ret801BC2B8 fn_801BC2B8(void *, s32);
+    Ret801BC2B8 fn_801BC2B8(void *, s32);
     void *src;
 
     if (arg1 == 0xB) {
