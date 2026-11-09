@@ -2288,7 +2288,7 @@ extern "C" s32 fn_8000ED4C(const char *,...);
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma opt_loop_invariants off
-extern "C" s32 fn_8009D604(const s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
+extern "C" s32 fn_8009D604(Arg8009D604 arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern const char lbl_803B8AD8[];
  s32 count=M2C_FIELD(arg0,const s32*,4);
  s32 offset=0;
