@@ -15960,16 +15960,19 @@ return s.result;
 #pragma push
 #pragma cplusplus on
 #pragma opt_propagation off
+#pragma scheduling 750
 extern "C" s32 fn_803838E4(void *arg0, void *arg1) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
-u32 count=M2C_FIELD(arg1,u32*,0x10);
+typedef struct { u8 pad[0x10]; u32 count; s32 pad2; u32 offset; } MeshHdr;
+MeshHdr *hdr=(MeshHdr*)arg1;
+u32 count=hdr->count;
 f32 *tri;
 u32 i;
 HitRecord60 *dst;
 lbl_80570AC0=0;
 i=0;
-tri=(f32*)((u8*)arg1+M2C_FIELD(arg1,u32*,0x18)*16);
+tri=(f32*)((u8*)hdr+hdr->offset*16);
 for(;i<count;tri+=12,i++) {
 if(((HitTest*)arg0)->test(tri)) {
 f32 v11;
