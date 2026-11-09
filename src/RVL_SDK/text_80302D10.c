@@ -2960,6 +2960,24 @@ void fn_80307570(void *arg0) {
     lbl_80570534 = (u32) fn_80307570;
     state = M2C_FIELD(arg0, u32 *, 8);
     switch (state) {
+    case 0:
+    case 1:
+    case 4:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+        break;
     case 2:
     case 3:
     case 5:
@@ -3151,6 +3169,20 @@ void fn_80307570(void *arg0) {
 }
 #pragma pop
 
+extern u32 lbl_8056F76C;
+extern u32 lbl_804205B0[];
+static inline BOOL IsDmaCommand_80307B20(u32 cmd) {
+    if (cmd == 1 || cmd == 4 || cmd == 5 || cmd == 0x21 || cmd == 0xE) return TRUE;
+    if (cmd == lbl_8056F76C) return TRUE;
+    return FALSE;
+}
+static inline BOOL IsImmCommand_80307B20(u32 cmd) {
+    if (cmd == 9 || cmd == 0xA || cmd == 0xB || cmd == 0xC) return TRUE;
+    if (cmd == lbl_804205B0[0]) return TRUE;
+    if (cmd == lbl_804205B0[1]) return TRUE;
+    if (cmd == lbl_804205B0[2]) return TRUE;
+    return FALSE;
+}
 #pragma global_optimizer off
 
 #pragma global_optimizer off
@@ -7523,11 +7555,11 @@ void *GXInit(void *base, u32 size) {
         u32 dirtyState;
     } GXInitData;
     static s32 shutdownFuncRegistered;
-    u32 reg;
     GXInitData *gx;
     GXInitData *g2;
     GXInitData *g;
     GXTlutRegionInit *tlut;
+    u32 j;
     u32 i;
     u32 freqBase;
     u32 hid2;
@@ -7540,11 +7572,10 @@ void *GXInit(void *base, u32 size) {
     gx->unk5E4 = 0;
     gx->unk5E8 = 0;
     GXSetMisc(1, 0);
-    reg = 0xCC000000u;
-    __cpReg = (void *)reg;
-    __piReg = (void *)(reg + 0x3000);
-    __peReg = (volatile u16 *)(reg + 0x1000);
-    __memReg = (volatile u16 *)(reg + 0x4000);
+    __cpReg = (void *)0xCC000000;
+    __piReg = (void *)((u32)0xCC000000 + 0x3000);
+    __peReg = (volatile u16 *)((u32)0xCC000000 + 0x1000);
+    __memReg = (volatile u16 *)((u32)0xCC000000 + 0x4000);
     __GXFifoInit();
     GXInitFifoBase(FifoObj_804E63E0, base, size);
     GXSetCPUFifo(FifoObj_804E63E0);
@@ -7604,10 +7635,10 @@ void *GXInit(void *base, u32 size) {
     ((volatile GXWritePipe *)0xCC008000)->word = (freqBase / 4224) | 0x200 | 0x46000000;
     __GXInitRevisionBits();
 
-    for (i = 0; i < 8; i++) {
-        GXInitTexCacheRegion(g2->texRegions0[i], 0, GXTexRegionAddrTable_804221D0[i], 0, GXTexRegionAddrTable_804221D0[i + 8], 0);
-        GXInitTexCacheRegion(g2->texRegions1[i], 0, GXTexRegionAddrTable_804221D0[i + 16], 0, GXTexRegionAddrTable_804221D0[i + 24], 0);
-        GXInitTexCacheRegion(g2->texRegions2[i], 1, GXTexRegionAddrTable_804221D0[i + 32], 0, GXTexRegionAddrTable_804221D0[i + 40], 0);
+    for (j = 0; j < 8; j++) {
+        GXInitTexCacheRegion(g2->texRegions0[j], 0, GXTexRegionAddrTable_804221D0[j], 0, GXTexRegionAddrTable_804221D0[j + 8], 0);
+        GXInitTexCacheRegion(g2->texRegions1[j], 0, GXTexRegionAddrTable_804221D0[j + 16], 0, GXTexRegionAddrTable_804221D0[j + 24], 0);
+        GXInitTexCacheRegion(g2->texRegions2[j], 1, GXTexRegionAddrTable_804221D0[j + 32], 0, GXTexRegionAddrTable_804221D0[j + 40], 0);
     }
     for (i = 0; i < 16; i++) {
         GXInitTlutRegion((u32 *)&gx->tlutRegions[i], 0xC0000 + i * 0x2000, 0x10);
