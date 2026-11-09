@@ -2137,6 +2137,7 @@ f32 fn_8029D000(Arg8029D000 arg0) {
  result*=(f32)M2C_FIELD(arg0,u8 *,0xC);
  return result;
 }
+#pragma peephole reset
 #pragma pop
 void fn_8029D120(void) {
     void fn_802A0210();
