@@ -531,7 +531,7 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma force_active on
 #pragma pool_data off
 u8 lbl_804AA480[1872]={0};
-#pragma pool_data on
+#pragma pool_data off
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
 static u8 lbl_804AAD38[1128]={0};
@@ -3813,7 +3813,7 @@ remainder=__abs(sample-predictor);
 if(remainder>=step){b2=1;remainder-=step;}
 half=step/2;if(remainder>=half){b1=1;remainder-=half;}
 quarter=half/2;if(remainder>=quarter){b0=1;remainder-=quarter;}
-qpart=quarter*b0;spart=step*b2;hpart=half*b1;base=quarter/2;
+base=quarter/2;qpart=quarter*b0;spart=step*b2;hpart=half*b1;
 delta=(1-sign*2)*((qpart+spart)+(base+hpart));
 if(delta>65535)delta=65535;if(delta< -65536)delta=-65536;
 predictor+=delta;if(predictor>32767)predictor=32767;if(predictor< -32768)predictor=-32768;
