@@ -33,3 +33,4 @@ v8=0x4E464143; lbl_8044B870[8]=__lwbrx(&v8,0);
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
+#pragma global_optimizer reset
