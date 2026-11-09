@@ -21634,7 +21634,7 @@ extern void *lbl_8056FFBC;
 extern const f32 lbl_80573620,lbl_80573624,lbl_80573628,lbl_80573634;
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
-M2C_UNK fn_801C8D28(void*);
+Ret801C8D28 fn_801C8D28(void*);
 M2C_UNK fn_8039E28C(s32);
 M2C_UNK fn_8039E544(s32,void*);
 M2C_UNK fn_8039EA48(s32,s32,s32,s32,s32);
