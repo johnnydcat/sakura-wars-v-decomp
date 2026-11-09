@@ -1494,7 +1494,7 @@ static inline s32 IosSendRequestSync(void *r) {
     return result;
 }
 static inline s32 IpcQueueWrap(s32 base, u32 head, u32 tail) {
-    return (s32)(base - head) + (s32)tail;
+    return base - head + tail;
 }
 static inline void AddReqInfo(u32 req, s32 fd) {
     s32 i;
@@ -4501,6 +4501,7 @@ void fn_80340E60(s32 arg0, s32 arg1) {
 void fn_80340F00(s32 arg0) {
     typedef struct { f64 a[4]; } Avg80340F00;
     typedef struct { u8 data[0x578]; } Pad80340F00;
+    typedef struct { Pad80340F00 ch[4]; u8 pad[0x30]; Avg80340F00 avg[2]; } Big80340F00;
     extern u8 lbl_804E8200[];
     extern u8 lbl_80426B70[];
     extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
@@ -4522,7 +4523,7 @@ void fn_80340F00(s32 arg0) {
     s32 fn_802BF3F0(void);
     u8 fn_802BF460(void);
     void fn_802BF470(void *, s32);
-    u8 *base;
+    Big80340F00 *base;
     u8 *p;
     u8 *s;
     u8 *e;
@@ -4542,8 +4543,8 @@ void fn_80340F00(s32 arg0) {
     f64 d,avg3,avg2,avg1,avg0;
     void (*cb)(s32);
 
-    base = lbl_804E8200;
-    p = ((Pad80340F00 *)(base + 0))[arg0].data;
+    base = (Big80340F00 *)lbl_804E8200;
+    p = base->ch[arg0].data;
     if (fn_802C2DB0(arg0, (s32)&status) == -1) {
         goto end;
     }
@@ -4691,13 +4692,12 @@ void fn_80340F00(s32 arg0) {
                 v = M2C_FIELD(s, s8 *, 0x32);
                 if (v == 0x7F || v == -0x80) {
                     d = lbl_805754E0;
-                    q = (Avg80340F00 *)(base + 0x1610);
                     lbl_8057067A = 0;
                     lbl_80570678 = 0;
                     lbl_8057067B = 0;
                     for (i = 0; i < 4; i++) {
-                        q[0].a[i] = d;
-                        q[1].a[i] = d;
+                        base->avg[0].a[i] = d;
+                        base->avg[1].a[i] = d;
                     }
                 } else {
                     if (++lbl_80570678 > lbl_8056F88C) {
@@ -4708,7 +4708,7 @@ void fn_80340F00(s32 arg0) {
                 break;
             case 2:
                 if (M2C_FIELD(s, s8 *, 0x29) == 0) {
-                    q = (Avg80340F00 *)(base + 0x1610);
+                    q = &base->avg[0];
                     n = ++lbl_80570678;
                     avg3=q->a[3];avg2=q->a[2];avg1=q->a[1];avg0=q->a[0];
                     q->a[0] = ((s32)(n - 1) * avg0 + M2C_FIELD(s, u16 *, 0x2A)) / n;
