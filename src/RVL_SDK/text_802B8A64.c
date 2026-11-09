@@ -7368,7 +7368,7 @@ s32 fn_802CD150(void) {
  p=base+0x8B8;
  memset(p+1,0,0x2BC);
  r=OSDisableInterrupts();
- node=(void*)(s32)base;
+ node=(void*)((u32)base+0);
  temp=((u8 *)node)[0x12];
  OSRestoreInterrupts(r);
  base[0x8B8]=temp;
@@ -8077,7 +8077,7 @@ s32 fn_802CE780(void) {
  void *fn_802D1110(void *); void fn_802D2640(void); void fn_802E26BC(void *,void (*)(void));
  M2C_UNK memset(void *,s32,s32);
  u8 *p; void *q; s32 offset; u8 *base=lbl_804AA480; s32 i; s32 level;
- if(base[0xE]==0) {
+ if(lbl_804AA480[0xE]==0) {
  for(i=0,offset=0;i<16;i++,offset+=0x60) {
  level=OSDisableInterrupts();
  if((u32)i<=9) p=base+0xE4+offset;
@@ -9089,9 +9089,9 @@ fn_802DBA3C(0,1);
 }
 
 #pragma global_optimizer on
+#pragma global_optimizer on
 #pragma push
 #pragma opt_propagation off
-#pragma opt_common_subs off
 void fn_802D0E30(void *arg0) {
  s32 OSDisableInterrupts(void); M2C_UNK OSRestoreInterrupts(s32);
  void *fn_802D1110(void *); s32 fn_8021864C(void *,void *,s32);
@@ -9105,7 +9105,7 @@ void fn_802D0E30(void *arg0) {
  status=fn_802DBBDC(p+0x40,p+0x46,0,0);
  fn_802D33E0((s32)(str+0x97C),status);
  if(fn_8021864C(p,str+0x268,16)==0 || (fn_8021864C(p,str+0x27C,16)==0 && lbl_8056F638)) {
- config.value=0xD9; config.data=lbl_80419158;
+ config.value=0xD9; config.data=&lbl_80419158[0];
  fn_802D33E0((s32)(str+0x998));
  copy=config;
  fn_802DE278(p+0x40,M2C_FIELD(p,u16 *,0x5E),p[0x57],p[0x58],&copy);
