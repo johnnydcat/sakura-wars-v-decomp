@@ -1346,6 +1346,8 @@ void fn_8039D30C(f32);
 void fn_80392710(s32);
 void fn_80392750(s32);
 void fn_803927B0(s32);
+#pragma push
+#pragma auto_inline off
 void fn_8035E0C8(const void *arg0) {
     s32 flags = M2C_FIELD(arg0, const s32 *, 0x10);
 
@@ -1360,8 +1362,9 @@ void fn_8035E0C8(const void *arg0) {
     }
     fn_8039D30C(M2C_FIELD(arg0, const f32 *, 0x38));
 }
+#pragma pop
 
-static inline void SetMode8035E150(u32 mode) {
+static inline void SetMode8035E150(u32 bits, u32 mode) {
     extern const s32 lbl_803D8768[];
     void fn_80392750(s32);
     if (mode >= 4) {
@@ -1385,7 +1388,7 @@ void fn_8035E150(void *arg0) {
     fn_80392710(lbl_803D8758[M2C_FIELD(arg0, u8 *, 0x4D) & 7]);
     bits = M2C_FIELD(arg0, u8 *, 0x4D);
     mode = (bits >> 3) & 7;
-    if (!((bits >> 3) & 4)) {
+    if (!(mode & 4)) {
         if (mode >= 4) {
             mode = 3;
         }
@@ -4236,18 +4239,17 @@ s32 fn_80362CB8(void *arg0, void *arg1) {
 
 #pragma push
 #pragma dont_inline on
-#pragma scheduling 750
 s32 fn_80362D40(s32 arg0, s32 arg1) {
     void *v = (void *)arg1;
+    u8 *self = (u8 *)arg0;
 
-    if (M2C_FIELD(arg0, void **, 0x128) != v) {
-        M2C_FIELD(arg0, void **, 0x128) = v;
+    if (*(void **)(self + 0x128) != v) {
+        *(void **)(self + 0x128) = v;
         fn_8035E35C(v);
         fn_8035E3D8(v);
     }
-    if (M2C_FIELD(arg0, void **, 0x130) != v) {
-        M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-        M2C_FIELD(arg0, void **, 0x130) = v;
+    if (*(void **)(self + 0x130) != v) {
+        *(u32 *)(self + 0x12C) = 0, *(void **)(self + 0x130) = v;
         fn_8035E150(v);
         fn_8035E080(v);
         fn_8035E42C(v);
