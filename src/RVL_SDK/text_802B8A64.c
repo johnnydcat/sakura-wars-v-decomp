@@ -531,7 +531,7 @@ extern char lbl_80419970[24], lbl_80419988[27];
 #pragma push
 #pragma force_active on
 #pragma pool_data off
-static u8 lbl_804AA480[1872]={0};
+u8 lbl_804AA480[1872]={0};
 #pragma pool_data on
 static u8 lbl_804AABD0[264]={0};
 static u8 lbl_804AACD8[96]={0};
@@ -8708,7 +8708,8 @@ M2C_UNK memset(void*,s32,s32); M2C_UNK memcpy(void*,void*,s32);
 s32 level,inner,busy;
 u8 count;
 u8 *buf,*address,*name,*key;
-DevLruNode *node; u8 *base=lbl_804AA480; s32 i;
+DevLruNode *node; s32 i;
+u8 *base=lbl_804AA480;
 fn_802D33E0((s32)lbl_804198F4);
 level=OSDisableInterrupts();
 inner=OSDisableInterrupts();
