@@ -10578,7 +10578,7 @@ case 29: return;
 #pragma push
 #pragma dont_inline on
 #pragma global_optimizer off
-void fn_802F2684(void *arg0, u32 event, void *data)
+void fn_802F2684(void *arg0, u32 event, Arg802F2684 data)
 {
   void fn_802F6854(void *);
   void fn_802F2FE8(u8 *, BtePacket *);
