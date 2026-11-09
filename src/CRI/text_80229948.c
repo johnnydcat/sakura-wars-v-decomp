@@ -26054,7 +26054,7 @@ L_8025E1E0:
     blr
 }
 
-void fn_8025E1F4(const void *arg0) {
+void fn_8025E1F4(void *arg0) {
 void fn_8025E518(void *,s32,s32 *,void *,void *);
 void fn_8025E67C(void *,void *,s32);
 s32 offsets[2];
@@ -26065,12 +26065,12 @@ b=M2C_FIELD(arg0,s32*,0xCE0);
 a8=a*8; a*=16; b8=b*8; b*=16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xBFC);
 offsets[1]=b+a*M2C_FIELD(arg0,s16*,0xBFE);
-fn_8025E518((void*)arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
+fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 {
 u8 *q2=(u8*)arg0+0xAA0;
 a=M2C_FIELD(arg0,s32*,0xCDC);
 b=M2C_FIELD(arg0,s32*,0xCE0);
-a8=a*8; a*=16; b8=b*8; b*=16;
+b8=b*8; b*=16; a8=a*8; a*=16;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
 offsets[1]=b+a*M2C_FIELD(arg0,s16*,0xC42);
 c=M2C_FIELD(arg0,s32*,0xC38);
@@ -44421,8 +44421,7 @@ if(result!=-1) break;
 offset=((cur-arg0)&~0x7FF)+0x800;
 cur=arg0+offset;
 if(cur>=arg0+size) break;
-if(size-offset!=0) continue;
-break;
+if(size-offset==0) break;
 } else {
 if(count==0 && M2C_FIELD(entry,u32*,0)!=size) size=M2C_FIELD(entry,u32*,0);
 cur+=result;
