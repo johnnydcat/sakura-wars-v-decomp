@@ -871,8 +871,7 @@ static inline void SoundStop(void *arg0) {
     }
 }
 extern "C" void fn_8029A710(void *arg0, s32 arg1) {
-    typedef void *Arg8029D000;
-f32 fn_8029D000(Arg8029D000);
+    f32 fn_8029D000(Arg8029D000);
     f32 fn_8029BEC0(void *);
     f32 fn_802AF870(f32);
     f32 fn_802AF6C0(s32);
