@@ -2612,7 +2612,7 @@ fn_8022ED38(M2C_FIELD(p,void**,4),(s32)(device+16),M2C_FIELD(p,s32*,0x30),sp14,(
 if(fn_8022F074(M2C_FIELD(p,void**,4))==4){fn_8022EE88(M2C_FIELD(p,void**,4));status=-1;}else status=0;
 }
 if(status<0){
-{ void *entry; s32 index; u16 serial;
+{ void *entry; u16 serial;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 serial=M2C_FIELD(lbl_8044ED38,u16*,6)+1;
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=0;
@@ -2630,7 +2630,7 @@ fn_8022CC3C();
 if((s32)M2C_FIELD(p,u8*,1)==2)fn_8022BF7C(p);
 if(M2C_FIELD(p,void**,4)){M2C_FIELD(p,u8*,0)=0;handle=M2C_FIELD(p,void**,4);M2C_FIELD(p,void**,4)=0;fn_8022EE88(handle);fn_8022EA50(handle);}
 memset(p,0,0x34);
-{ void *entry; s32 index; u16 serial;
+{ void *entry;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=1;
@@ -2642,7 +2642,7 @@ M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
 }
 p=0;
 }}
-{ void *entry; s32 index; u16 serial;
+{ void *entry;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 
 M2C_FIELD(entry,u8*,0)=2;M2C_FIELD(entry,u8*,1)=1;
@@ -4793,6 +4793,8 @@ void fn_8022F46C(void *arg0) {
  }
 }
 #pragma pop
+#pragma push
+#pragma opt_dead_assignments off
 void fn_8022F8CC(void *arg0) {
     void fn_8022F46C(void *);
     void fn_802371DC(void);
@@ -4807,9 +4809,9 @@ void fn_8022F8CC(void *arg0) {
     s32 fn_8023E278(void *);
     M2C_UNK fn_8023807C(s32, s32);
     extern u8 lbl_803CB2D8[];
-    void *p;
-    s64 value;
     s32 count;
+    s64 value;
+    void *p;
 
     if ((s8) M2C_FIELD(arg0, u8 *, 2) != 0) {
         goto end;
@@ -4863,10 +4865,10 @@ void fn_8022F8CC(void *arg0) {
             goto end;
         }
         if ((s32) M2C_FIELD(arg0, s32 *, 0x58) == 0) {
-            value = (s64) fn_8023E338(M2C_FIELD(arg0, s32 *, 0x54));
+            value = fn_8023E338(M2C_FIELD(arg0, s32 *, 0x54));
             if (value < 0) {
-                value = (s64) fn_8023E338(M2C_FIELD(arg0, s32 *, 0x54));
-                count = (s32) ((value + 0x7FF) / 0x800);
+                value = fn_8023E338(M2C_FIELD(arg0, s32 *, 0x54));
+                count = (value + 0x7FF) / 0x800;
                 goto common;
             }
         }
@@ -4917,6 +4919,7 @@ end:
         fn_8022F46C(arg0);
     }
 }
+#pragma pop
 #pragma opt_propagation reset
 void fn_8022FC10(void) {
     void fn_802371E4(void);
@@ -39340,10 +39343,9 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 a = 0x5DC0 / arg4;
     s32 b = 0x3E8 / arg4;
-    s32 sec = M2C_FIELD(arg1, s32 *, 8) * 3600 + (M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) * 60);
-    s32 ms = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
+    s32 *f = (s32 *)arg1;
 
-    *arg2 = M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2) + (a * sec + ms * b);
+    *arg2 = a * (f[2] * 3600 + (f[4] + f[3] * 60)) + (f[5] + f[6]) * b + ((s16 *)arg1)[0xF] * (b / 2);
     *arg3 = arg0 / arg4;
 }
 #pragma pop
@@ -47703,7 +47705,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
 #pragma dont_inline off
 #pragma opt_lifetimes off
 typedef u8 *Arg80292680;
-s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,u8 *arg4,s32 arg5) {
+s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,Arg80292680 arg4,s32 arg5) {
 s32 fn_80291C34(u8*,s32,u16*,u16*,u16*);
 u8 *key;
 u8 output[8],params[4],input[4];
@@ -47713,7 +47715,7 @@ u32 selector;
 s32 j,i;
 s32 k,offset,blocks,base,empty;
 u32 state;
-key=arg4;
+key=(u8*)arg4;
 if(arg2%arg5!=0 || arg1%arg2!=0)return -100;
 if(key==NULL || arg5==0)return -100;
 for(k=0;k<arg5;k++){if(key[k]!=0){empty=0;goto key_checked;}}
