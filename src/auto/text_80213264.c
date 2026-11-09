@@ -186,6 +186,23 @@ success=0;fn_8009429C(arg0,&success);return;
 }
 
 #pragma cplusplus on
+extern "C" static inline void SaveSlotSetName(void *obj, const char *name) {
+    void *old;
+    s32 len;
+    void *fn_803ACD98(void **, const char *, s32, s32);
+    void fn_8037D0E8(void *, s32);
+    s32 strlen(const char *);
+    old = M2C_FIELD(obj, void **, 0xbc);
+    if (old && --M2C_FIELD(old, s32 *, 8) == 0) fn_8037D0E8(old, 0);
+    if (name && *(const s8 *)name) {
+        len = strlen(name);
+        if (name == 0 || len <= 0) old = 0;
+        else old = fn_803ACD98((void **)((u8 *)obj + 0xbc), name, len, 0);
+        M2C_FIELD(obj, void **, 0xbc) = old;
+    } else {
+        M2C_FIELD(obj, void **, 0xbc) = 0;
+    }
+}
 #pragma opt_dead_assignments off
 #pragma opt_dead_code off
 #pragma opt_propagation off
@@ -203,7 +220,7 @@ void fn_8009497C(void*,void*,s32,void*);void fn_80094904(void*,void*,u32);void f
 void fn_8037D0E8(void*,s32);s32 strlen(const char*);void *fn_803ACD98(void**,char*,s32,s32);
 extern const f32 lbl_80574A5C,lbl_80574A60;extern char lbl_803C96B0[];
 SaveWord137F0 word,temp,copy,assigned; s32 success,error;void *param;
-u8 *data,*chunk;void *p; s32 manager,other;void *owner;char *name; s32 len;
+u8 *data;void *p;u8 *chunk; s32 manager,other;char *name;void *owner; s32 len;
 switch(M2C_FIELD(arg0,s32*,0x58)){
 case 0:
 M2C_FIELD(arg0,void**,0x94)=fn_800D9724();M2C_FIELD(arg0,s32*,0x98)=fn_800D9760();M2C_FIELD(arg0,s32*,0x9c)=0;
@@ -245,8 +262,8 @@ M2C_FIELD(arg0,s32*,0x58)=10;
 {void *child=M2C_FIELD(arg0,void**,0xa0);if(child){
 ((VChild*)child)->destroy();
 M2C_FIELD(arg0,void**,0xa0)=0;}}
-owner=(void*)fn_80095D1C(0x1000);name=lbl_803C96B0+0x1c;
-p=M2C_FIELD(owner,void**,0xbc);if(p&&--M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);
+owner=(void*)fn_80095D1C(0x1000);p=M2C_FIELD(owner,void**,0xbc);name=lbl_803C96B0+0x1c;
+if(p&&--M2C_FIELD(p,s32*,8)==0)fn_8037D0E8(p,0);
 if(name&&*name){len=strlen(name);if(!name||len<=0)p=0;else p=fn_803ACD98((void**)((u8*)owner+0xbc),name,len,0);M2C_FIELD(owner,void**,0xbc)=p;}
 else M2C_FIELD(owner,void**,0xbc)=0;
 fn_80094904(arg0,owner,0x10001000);M2C_FIELD(arg0,s32*,0x58)++;break;
