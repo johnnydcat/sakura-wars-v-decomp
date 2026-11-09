@@ -14709,6 +14709,7 @@ M2C_FIELD(buffer,u16*,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer on
