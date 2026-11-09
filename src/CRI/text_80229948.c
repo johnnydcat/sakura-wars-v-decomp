@@ -2619,7 +2619,7 @@ M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=0;
 M2C_FIELD(entry,u16*,2)=serial;
 M2C_FIELD(entry,s32*,4)=(s32)p;M2C_FIELD(entry,s32*,8)=-1;
 M2C_FIELD(lbl_8044ED38,u16*,6)=serial;
-M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=++index;
+M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
 }
 if(p){
 for(;;){
@@ -2637,7 +2637,7 @@ M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=1;
 M2C_FIELD(entry,u16*,2)=M2C_FIELD(lbl_8044ED38,u16*,6);
 M2C_FIELD(entry,s32*,4)=(s32)p;M2C_FIELD(entry,s32*,8)=-1;
 
-M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=++index;
+M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
 }
 }
 p=0;
@@ -2649,7 +2649,7 @@ M2C_FIELD(entry,u8*,0)=2;M2C_FIELD(entry,u8*,1)=1;
 M2C_FIELD(entry,u16*,2)=M2C_FIELD(lbl_8044ED38,u16*,4);
 M2C_FIELD(entry,s32*,4)=(s32)arg0;M2C_FIELD(entry,s32*,8)=arg1;
 
-M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=++index;
+M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
 }
 fn_802371E8();return p;
 }
@@ -3594,7 +3594,7 @@ void fn_8022D6A8(void *arg0) {
  void *handle; void *stream; s32 n; s32 a, b, c; s32 type;
  stream=M2C_FIELD(arg0,void**,8);handle=M2C_FIELD(arg0,void**,4);
  M2C_FIELD(*(void**)stream,void (**)(void*,s32,s32,BufRange*),0x18)(stream,1,0xC800,&range);
- if(range.size<=0){
+ if(!(range.size>0)){
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
   return;
  }
@@ -3603,7 +3603,7 @@ void fn_8022D6A8(void *arg0) {
   for(p=(char*)range.start,i=0;i<0;p++,i++){ if(*p!=0)break; }
   fn_802449D0(&range,i,&rest,&range);
   M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x20)(stream,0,&rest);
-  if(range.size<0x10){
+  if(!(range.size>=0x10)){
    M2C_FIELD(*(void**)stream,void (**)(void*,s32,BufRange*),0x1C)(stream,1,&range);
    return;
   }
@@ -4794,7 +4794,7 @@ void fn_8022F46C(void *arg0) {
 }
 #pragma pop
 #pragma push
-#pragma opt_dead_assignments off
+#pragma optimization_level 3
 void fn_8022F8CC(void *arg0) {
     void fn_8022F46C(void *);
     void fn_802371DC(void);
@@ -4865,10 +4865,10 @@ void fn_8022F8CC(void *arg0) {
             goto end;
         }
         if ((s32) M2C_FIELD(arg0, s32 *, 0x58) == 0) {
-            value = fn_8023E338(M2C_FIELD(arg0, s32 *, 0x54));
+            value = (s64) fn_8023E338(M2C_FIELD(arg0, s32 *, 0x54));
             if (value < 0) {
-                value = fn_8023E338(M2C_FIELD(arg0, s32 *, 0x54));
-                count = (value + 0x7FF) / 0x800;
+                value = (s64) fn_8023E338(M2C_FIELD(arg0, s32 *, 0x54));
+                count = (s32) ((value + 0x7FF) / 0x800);
                 goto common;
             }
         }
@@ -9368,10 +9368,9 @@ void fn_8023A540(void) {
     void fn_8023BF84(void);
     extern s32 lbl_80454C08[];
     extern const s32 lbl_803CC728[];
-    s32 spC;
-    s32 sp8;
+    s32 spC = lbl_803CC728[0];
+    s32 sp8 = lbl_803CC728[0];
 
-    spC = sp8 = lbl_803CC728[0];
     if (lbl_80454C08[0] == 0) {
         fn_8023B088(&spC, &sp8);
         fn_8023BF6C(spC, sp8);
@@ -25466,7 +25465,7 @@ s16 *p=(s16*)lbl_80472E80;
 *p++=0x240;
 *p++=0x240;
 *p++=0x240;
-for(v=0x210;v>=0x160;v-=16) *p++=v|11;
+for(k=0x210;k>=0x160;k-=16) *p++=k|11;
 *p++=0x15a; *p++=0x15a;
 *p++=0x14a; *p++=0x14a;
 *p++=0x13a; *p++=0x13a;
@@ -25568,7 +25567,7 @@ void fn_8025C00C(void) {
     }
     for (n = 10; n >= 8; n--) {
         for (j = 0; j < 2; j++) *p++ = n | 0xA00;
-        for (j = 0; j < 2; j++) *p++ = (u8)-n | 0xA00;
+    	for (j = 0; j < 2; j++) *p++ = (u8)-n | 0xA00;
     }
     for (n = 7; n >= 5; n--) {
         for (j = 0; j < 8; j++) *p++ = n | 0x800;
@@ -25593,9 +25592,7 @@ void fn_8025C00C(void) {
         for (j = 0; j < 4; j++) *q++ = n | 0x300;
         for (j = 0; j < 4; j++) *q++ = (u8)-n | 0x300;
     }
-    for (n = 0; n >= 0; n--) {
-        for (j = 0; j < 16; j++) *q++ = n | 0x100;
-    }
+    for (j = 0; j < 16; j++) *q++ = 0x100;
 }
 
 #pragma use_lmw_stmw on
@@ -44626,7 +44623,7 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
 
 #pragma use_lmw_stmw reset
 
-static inline s32 IsoSegLen_8028A7F0(s8 *seps, s8 *a) {
+static inline s32 IsoSegLen_8028A7F0(s8 *a, s8 *seps) {
     s32 len;
     for (len = 0; *a != 0; a++, len++) {
         s8 c = *a;
@@ -44749,8 +44746,8 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
                 if (index != 1) {
                     arg4++;
                 }
-                name = (s8 *)arg4;
                 seps = (s8 *)&lbl_803D2880[0x27];
+                name = (s8 *)arg4;
                 len = IsoSegLen_8028A7F0(seps, name);
             }
         }
