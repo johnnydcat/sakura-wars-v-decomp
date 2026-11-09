@@ -14686,7 +14686,7 @@ fn_802FD638(arg0,(s32)buffer);
 
 #pragma global_optimizer off
 #pragma push
-#pragma scheduling 604
+#pragma global_optimizer on
 void fn_802FB924(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 u8 fn_802FCEBC(u16,u8*,u8);
@@ -14888,10 +14888,10 @@ u8 *pp;
 if(p) {
 p->offset=12;
 pp=p->data+p->offset;
-*pp++=(arg2?2:0)|0x51;
+*pp++=0x51|(arg2?2:0);
 *pp++=5;
-*pp++=((arg1&255)<<2)|3;
-*pp=arg3|1;
+*pp++=3|((arg1&255)<<2);
+*pp++=1|arg3;
 p->len=4;
 fn_802FBB48((void*)arg0,0,p);
 }
