@@ -9358,7 +9358,7 @@ extern "C" void fn_80196A94(ActorVt *arg0) {
 void fn_80196AF4(void *arg0,s32 arg1) {
 void fn_801977C8(void);
 M2C_UNK fn_801B1148(s32,s32,s32,s32);
-M2C_UNK fn_801C8D28(void*); void fn_801CBC9C(void*,const void*);
+Ret801C8D28 fn_801C8D28(void*); void fn_801CBC9C(void*,const void*);
 void fn_801B8538(void*); s32 fn_801CC084(s32);
 s32 fn_8035F198(void); s32 fn_8035F190(void);
 void fn_8035F194(s32); void fn_8035F18C(s32);
