@@ -161,6 +161,21 @@ static inline s32 group_index_known_n(void *mgr, s32 id, u32 value, u32 groups) 
   return -1;
 }
 
+static inline s32 group_index_known_w(void *mgr, s32 id, u32 value) {
+  u32 i;
+  u32 *list;
+  GroupEntry *e;
+  u32 n;
+  u32 groups;
+  groups=M2C_FIELD(mgr,u32*,0xB7C);
+  e=group_find_n_w(mgr,id,groups);
+  if(e) n=e->count; else n=0;
+  e=group_find_n_w(mgr,id,groups);
+  if(e) list=e->list; else list=NULL;
+  for(i=0;i<n;list++,i++) { if(value==*list) return i; }
+  return -1;
+}
+
 static inline s32 group_index_value(u32 value, void *mgr, u32 groups, s32 id) {
  u32 i;
  u32 *list;
@@ -575,7 +590,7 @@ extern "C" void fn_8014A4C4(void *arg0)
       {
         new_var[1] = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
         groups = M2C_FIELD(new_var[1], u32 *, 0xB7C);
-        id = group_index_known_n(new_var[1], id, M2C_FIELD(lbl_8056FF68, u32 *, 8), groups);
+        id = group_index_value(M2C_FIELD(lbl_8056FF68, u32 *, 8), new_var[1], groups, id);
         prev = id - 1;
         next = id + 1;
         if (fn_8019F8C0(((u8 *) arg0) + 0x34) == 0x12)
