@@ -389,17 +389,25 @@ void fn_803252F0(QuadBuf *arg0, u8 arg1) {
 }
 #pragma pop
 #pragma optimization_level 4
+#pragma optimization_level 4
+#pragma optimization_level 4
 #pragma optimize_for_size on
-void fn_803253F0(QuadBuf *arg0, Quad32 *arg1, s32 arg2) {
+void fn_803253F0(QuadBuf *arg0, const Quad32 *arg1, s32 arg2) {
 s32 i;
 arg0->unk1=arg0->unk1<(u32)arg2?arg2:arg0->unk1;
 for(i=0;i<arg2;i++){
 Pair32 *d = &arg0->unk4[i].v[0];
 d->x = arg1->v[0].x;
 d->y = arg1->v[0].y;
-CopyPair32(&arg0->unk4[i].v[1],&arg1->v[1]);
-CopyPair32(&arg0->unk4[i].v[2],&arg1->v[2]);
-CopyPair32(&arg0->unk4[i].v[3],&arg1->v[3]);
+d = &arg0->unk4[i].v[1];
+d->x = arg1->v[1].x;
+d->y = arg1->v[1].y;
+d = &arg0->unk4[i].v[2];
+d->x = arg1->v[2].x;
+d->y = arg1->v[2].y;
+d = &arg0->unk4[i].v[3];
+d->x = arg1->v[3].x;
+d->y = arg1->v[3].y;
 arg1++;
 }}
 #pragma optimize_for_size reset
