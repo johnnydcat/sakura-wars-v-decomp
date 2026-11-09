@@ -859,7 +859,7 @@ extern "C" void fn_80330A90(void *arg0, void *arg1, f32 x, f32 y, f32 z) {
     Fifo *fifo = (Fifo *)0xCC008000;
     TexKey key;
     u8 texobj[0x20];
-    u8 w, h;
+    u32 w, h;
     u16 s0, t0, s1, t1;
     f32 x2, y2;
     s32 changed;
@@ -2940,6 +2940,7 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
     TagCtx80336 ctx;
     CharIter it;
     f32 r[4];
+    CharReadFn fn;
     FontObj80336 *font;
     s32 h;
     s32 res;
@@ -2956,13 +2957,11 @@ extern "C" s32 fn_80334160(void *arg0, f32 *rect, u8 *str, s32 maxLen) {
     ctx.c = 0;
     ctx.printer = arg0;
     ctx.pos = (s32)str;
-    {
-        CharReadFn fn = ((FontObj80336 *)fn_8032FA00(arg0))->read;
-        flag = 0;
-        x = lbl_803D8520[0];
-        it.pos = 0;
-        it.read = fn;
-    }
+    fn = ((FontObj80336 *)fn_8032FA00(arg0))->read;
+    flag = 0;
+    x = lbl_803D8520[0];
+    it.pos = 0;
+    it.read = fn;
     rect[0] = x;
     rect[2] = x;
     font = (FontObj80336 *)fn_8032FA00(arg0);
@@ -3998,9 +3997,9 @@ extern "C" s32 fn_80336B20(void *arg0, f32 *rect, s32 str, s32 maxLen) {
     ctx.pos = str;
     {
         FontObj80336 *f = (FontObj80336 *)fn_8032FA00(arg0);
+        x = lbl_803D8520[0];
         CharReadFn fn = f->read;
         flag = 0;
-        x = lbl_803D8520[0];
         it.pos = 0;
         it.read = fn;
     }
