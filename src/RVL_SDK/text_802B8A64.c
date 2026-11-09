@@ -10276,9 +10276,8 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
  return 1;
 }
 
-static inline s32 ArchiveLower(u8 *loc, s32 ch) {
-    BOOL big;
-    big = TRUE;
+static inline s32 ArchiveLower(s32 ch, u8 *loc) {
+    BOOL big = TRUE;
     if ((u32)ch <= 0xFF) big = FALSE;
     if (big) return ch;
     return M2C_FIELD(loc, u8 **, 0x10)[ch];
@@ -10286,8 +10285,7 @@ static inline s32 ArchiveLower(u8 *loc, s32 ch) {
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
-        s32 c = ArchiveLower(loc, *string++);
-        if (ArchiveLower(loc, *path++) != c) return FALSE;
+        if (ArchiveLower(*string++, loc) != ArchiveLower(*path++, loc)) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
     return FALSE;
@@ -12280,9 +12278,9 @@ M2C_FIELD(lbl_804D5140,s32*,0x18)=0x305;
 state=lbl_804D5140;
 state[0x10]=0;
 state[0x11]=0;
+pid=M2C_FIELD(state,u32*,0x18);
 state[0x12]=0;
 state[0x13]=0;
-pid=M2C_FIELD(state,u32*,0x18);
 vid=M2C_FIELD(state,u32*,0x14);
 if(lbl_80570420==1){
 mode=lbl_8057041C;
