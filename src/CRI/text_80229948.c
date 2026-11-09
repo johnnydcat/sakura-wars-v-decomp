@@ -6704,10 +6704,10 @@ void fn_802332A0(s32 arg) {
  }
  }
  if(M2C_FIELD(arg0,void**,8)!=0 && fn_8022F074(M2C_FIELD(arg0,void**,8))==4) {
- M2C_FIELD(arg0,u16*,0x60)=(u16)-1;M2C_FIELD(arg0,s8*,1)=6;
+ M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
  }
  if(M2C_FIELD(arg0,void**,0x94)!=0 && fn_80240A34(M2C_FIELD(arg0,void**,0x94))==3) {
- M2C_FIELD(arg0,u16*,0x60)=(u16)-1;M2C_FIELD(arg0,s8*,1)=6;
+ M2C_FIELD(arg0,u16*,0x60)=0xFFFFU;M2C_FIELD(arg0,u8*,1)=6U;
  }
 }
 #pragma pop
@@ -16191,10 +16191,15 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 void fn_80249CF4(void) {
     
     extern f32 lbl_8046C500[];
-    f32 *a=lbl_8046C500, *b=lbl_8046C500+256, *c=lbl_8046C500+512, *d=lbl_8046C500+768, *e=lbl_8046C500+1024;
+    f32 *a, *b, *c, *d, *e;
     s32 i;
     f32 y, v;
 
+    a = lbl_8046C500;
+    b = a + 256;
+    c = a + 512;
+    d = a + 768;
+    e = a + 1024;
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
         y = 0.5f + v;
@@ -36044,21 +36049,6 @@ void fn_80279B8C(void) {
     memset(s_saved30, 0, sizeof(s_saved30));
 }
 
-static inline void SetSavedState_80279BE8(SavedHead *head, s32 *sizes, s32 *out, s32 *arg0, s32 *arg1, s32 *arg2) {
-    s32 i;
-    *head = *(SavedHead *) arg0;
-    head->words[4] = 0;
-    ((s32 *) head)[8] = 0;
-    sizes[0] = (arg1[0] + 0x1F) & ~0x1F;
-    sizes[1] = (arg1[1] + 0x1F) & ~0x1F;
-    for (i = 0; i < 16; i++) {
-        if (i < arg0[7]) {
-            out[i] = (arg2[i] + 0x1F) & ~0x1F;
-        } else {
-            out[i] = 0;
-        }
-    }
-}
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
