@@ -2770,16 +2770,15 @@ extern "C" void fn_8000E998(void) {
  void fn_8000E978(void);
  s32 active=0;
  s32 timer;
- u32 *p;
+ void *p;
  if(fn_8000F1B8()) {
- p=(u32 *)lbl_8043B948[1];
- if(p) {
- if(!lbl_8056FC58 && (p[0x13]&0x41000LL)) {
+ if(lbl_8043B948[1]) {
+ if(lbl_8056FC58==0 && (M2C_FIELD(lbl_8043B948[1],u32 *,0x4C)&0x41000LL)) {
  timer=lbl_8056FC64;
  if(timer>0) lbl_8056FC64=--timer;
  if(timer==0) fn_8000EA84(1);
  else { fn_8000EA84(0); active=1; }
- } else if(lbl_8056FC58 && (p[0x15]&0x82000LL)) {
+ } else if(lbl_8056FC58!=0 && (M2C_FIELD(lbl_8043B948[1],u32 *,0x54)&0x82000LL)) {
  fn_8000EA88(); lbl_8056FC64=3;
  } else lbl_8056FC64=3;
  }
