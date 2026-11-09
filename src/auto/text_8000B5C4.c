@@ -12,7 +12,7 @@ static inline void PrintCompEntry8006EB54(s32 *a, s32 *b, char *base, void *p, f
 }
 #pragma pop
 s32 fn_8038155C();
-typedef f32 F32_710A8;
+typedef const f32 F32_710A8;
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);
