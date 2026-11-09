@@ -2974,7 +2974,7 @@ void fn_802DE278(void *arg0,s16 arg1,s8 arg2,s8 arg3,void *arg4) {M2C_UNK memset
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
-void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(28);if(p){memset(p,0,28);p[0]=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}}
+void fn_802DE320(s16 arg0) {M2C_UNK memset(void*,s32,s32);void *memcpy(void*,const void*,u32);s16 *fn_802D5A20(s32);s16 *p=fn_802D5A20(28);if(p){memset(p,0,28);*p=0x170A;p[8]=12;p[3]=arg0;fn_802D92C0((s32)p);}}
 #pragma pop
 #pragma pop
 #pragma scheduling 604
@@ -11480,23 +11480,21 @@ void *fn_802F3ED0(u8 *arg0) {
 }
 #pragma pop
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 750
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
     u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
     u8 *buf;
     u8 *q;
-    u16 len;
 
     if (obj == NULL || (buf = *(u8 **)(obj + 0x50)) == NULL) {
         return 1;
     }
     q = buf + *(u16 *)(buf + 4);
-    len = q[0xC] + (q[0xD] << 8);
-    if (len > *(u16 *)(buf + 2) - 8) {
+    if ((u16)(q[0xC] + (q[0xD] << 8)) > *(u16 *)(buf + 2) - 8) {
         return 0;
     }
-    *(void **)(obj + 0x50) = 0;
+    *(u8 **)(obj + 0x50) = NULL;
     return 1;
 }
 #pragma pop
