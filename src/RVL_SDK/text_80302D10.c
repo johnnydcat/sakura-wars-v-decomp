@@ -2953,7 +2953,7 @@ void fn_80307570(void *arg0) {
     s32 fn_8030BBD0(u32, u32, void (*)(u32));
     s32 fn_8030B760(s32, s32);
     s32 fn_8030BA40(s32);
-    s32 fn_8030BA50(void *);
+    s32 fn_8030BA50(Arg8030BA50);
     s32 fn_8030A920(s32, s32, s32, s32, s32, s32);
     s32 fn_8030B2B0(s32);
     s32 fn_8030C400(void (*)(void));
