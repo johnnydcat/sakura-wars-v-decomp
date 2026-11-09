@@ -10,6 +10,7 @@ typedef void Ret801BC0DC;
 typedef void Ret801C8D28;
 typedef void Ret801C3E70;
 typedef void Ret801BC2B8;
+typedef s32 Ret801C548C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -24006,12 +24007,12 @@ extern "C" void fn_801B3C70(void *arg0,s32 arg1) {
 extern s32 lbl_805709A0;
 extern void *lbl_8056FFC8;
 extern const f32 lbl_805736A0;
-u32 level; void *next; void *e; void *prev;
-e=M2C_FIELD(arg0,void**,0x3E0); prev=NULL;
+void *owner; s32 id; u32 level; void *next; void *e; void *prev; s32 mgr; f32 zero;
+owner=arg0; id=arg1;
+e=M2C_FIELD(owner,void**,0x3E0); prev=NULL;
 level=fn_8000FCE0();
 {
-u32 state; s32 mgr; f32 zero; void *owner; s32 id;
-owner=arg0; id=arg1;
+u32 state;
 zero=lbl_805736A0;
 state=M2C_FIELD(M2C_FIELD(lbl_805709A0,void**,0x120),u16*,0x42);
 while(e) {
@@ -24342,19 +24343,22 @@ void *fn_801B49EC(void *arg0) {
     void *fn_801CD6E4(void *);
     void fn_8037EEDC(void *, s32, s32);
     extern u32 lbl_80406AE0[];
+    PairOwner801B49EC *o = arg0;
     Pair8 *p;
 
-    fn_801CD6E4(arg0);
-    M2C_FIELD(arg0, void **, 0x10) = lbl_80406AE0;
-    M2C_FIELD(arg0, s32 *, 0x7AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7B0) = 0;
-    for (p = &((PairOwner801B49EC *)arg0)->pairs[0]; p < &((PairOwner801B49EC *)arg0)->pairs[9]; p++) {
+    fn_801CD6E4(o);
+    M2C_FIELD(o, void **, 0x10) = lbl_80406AE0;
+    M2C_FIELD(o, s32 *, 0x7AC) = 0;
+    M2C_FIELD(o, s32 *, 0x7B0) = 0;
+    p = o->pairs;
+    while (p < o->pairs + 9) {
         p->unk0 = 0;
         p->unk4 = 0;
+        p++;
     }
-    fn_8037EEDC((u8 *) arg0 + 0x98, 0, 0xF0);
-    fn_8037EEDC((u8 *) arg0 + 0x188, 0, 0xF0);
-    return arg0;
+    fn_8037EEDC((u8 *) o + 0x98, 0, 0xF0);
+    fn_8037EEDC((u8 *) o + 0x188, 0, 0xF0);
+    return o;
 }
 #pragma pop
 
