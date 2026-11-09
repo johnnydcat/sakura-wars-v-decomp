@@ -5527,9 +5527,10 @@ s32 fn_802E475C(u32 arg0,void *arg1,BteLinkOptions *arg2) {
  if(arg0!=0x80 && ((lbl_804D8ED8+(u8)arg0*8)[0x558]&1)){
  const u16 *src=(const u16 *)arg2;
  u16 *dst=(u16*)(state+arg0*10);
- u16 a,b;
- b=src[1];a=src[0];dst[0]=a;dst[1]=b;
- b=src[3];a=src[2];dst[2]=a;dst[3]=b;
+ u16 a=src[0],b=src[1],c,d;
+ dst[0]=a;dst[1]=b;
+ c=src[2];d=src[3];
+ dst[2]=c;dst[3]=d;
  dst[4]=src[4];
  state[0x21]=1;
  }
@@ -6380,12 +6381,13 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
         M2C_FIELD(p, u32 *, 0x14) = M2C_FIELD(arg2, u32 *, 4);
     }
     if (p[0x7f] != 4) return;
-    p[0x7f] = 0;
+    arg2 = 0;
+    p[0x7f] = (u32)arg2;
     if (arg1 != 0) {
         if (M2C_FIELD(p, u32 *, 4) == 0) return;
         if (p[0x80]) {
             q = M2C_FIELD(p, u32 **, 0);
-            if (q != 0 && q[0] == 3) q[1] = 0;
+            if (q != 0 && q[0] == 3) q[1] = (u32)arg2;
         }
         ((void (*)(void *, u32, s32))M2C_FIELD(p, u32 *, 4))(arg0, M2C_FIELD(p, u32 *, 8), arg1);
         M2C_FIELD(p, u32 *, 4) = 0;
@@ -6395,7 +6397,7 @@ void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
     if (r != 1 && M2C_FIELD(p, u32 *, 4) != 0) {
         if (p[0x80]) {
             q = M2C_FIELD(p, u32 **, 0);
-            if (q != 0 && q[0] == 3) q[1] = 0;
+            if (q != 0 && q[0] == 3) q[1] = (u32)arg2;
         }
         ((void (*)(void *, u32, u8))M2C_FIELD(p, u32 *, 4))(arg0, M2C_FIELD(p, u32 *, 8), r);
         M2C_FIELD(p, u32 *, 4) = 0;
@@ -7779,7 +7781,7 @@ fn_802F16D4(arg1,p+0x24);
 #pragma global_optimizer off
 #pragma optimization_level 4
 #pragma optimize_for_size off
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_802EA740(u16 arg0, s32 arg1) {
   M2C_UNK fn_802D5CB0(s32);
   void *fn_802D6360(void *);
