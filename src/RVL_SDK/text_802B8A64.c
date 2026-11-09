@@ -3060,8 +3060,6 @@ typedef struct GammaMsg {
     GammaTable table;
 } GammaMsg;
 
-#pragma push
-#pragma dont_inline off
 static inline void SendGammaTable(const u8 *table) {
     void fn_802BCB80(s32);
     M2C_UNK fn_802BCF60(u8, u8 *, s32);
