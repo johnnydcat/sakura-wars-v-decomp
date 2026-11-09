@@ -15047,7 +15047,7 @@ return (s32)p;
 #pragma use_lmw_stmw reset
 
 M2C_UNK fn_80247B38(s32 arg0) {
-M2C_UNK fn_80247EFC(s32,s32);
+Ret80247EFC fn_80247EFC(s32,s32);
 M2C_UNK fn_80247BFC(s32,s32);
 M2C_UNK fn_80344220(u32);
 void fn_8035A870(u32);
