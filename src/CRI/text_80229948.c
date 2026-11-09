@@ -35721,25 +35721,25 @@ void fn_80279034(void *arg0, void *arg1, s32 *arg2, s32 *arg3) {
 void fn_802790B4(u8 *arg0) {
 typedef struct { s32 v[8]; } Blk20;
 void fn_8027F824(s32 *, s32 *, s32 *);
-u8 *src = arg0 + 0xE58;
-u8 *base = arg0 + 0xDD4;
-u8 *dst = arg0 + 0xEB0;
+s32 *src = (s32 *)(arg0 + 0xE58);
+s32 *base = (s32 *)(arg0 + 0xDD4);
+s32 *dst = (s32 *)(arg0 + 0xEB0);
 Blk20 tmp;
 s32 t, n;
 s32 flag;
-if (M2C_FIELD(dst, s32 *, 0) == 0) {
+if (M2C_FIELD(arg0, s32 *, 0xEB0) == 0) {
 flag = 0;
-tmp = *(Blk20 *)(src + 4);
+tmp = *(Blk20 *)&src[1];
 switch (M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x2068), s32 *, 4)) {
 case 2: flag = 1; break;
 case 3: flag = 1; break;
 }
 if (flag == 0 && M2C_FIELD(arg0, s32 *, 0xA2C) != 0) tmp.v[6] = 0;
 fn_8027F824(tmp.v, &t, &n);
-*(Blk20 *)(dst + 4) = tmp;
-M2C_FIELD(dst, s32 *, 0x24) = t - M2C_FIELD(base, s32 *, 0x24);
-M2C_FIELD(dst, s32 *, 0x28) = n;
-M2C_FIELD(dst, s32 *, 0) = 1;
+*(Blk20 *)&dst[1] = tmp;
+dst[9] = t - base[9];
+dst[10] = n;
+dst[0] = 1;
 }
 }
 
@@ -36043,6 +36043,21 @@ void fn_80279B8C(void) {
     memset(s_saved30, 0, sizeof(s_saved30));
 }
 
+static inline void SetSavedState_80279BE8(SavedHead *head, s32 *sizes, s32 *out, s32 *arg0, s32 *arg1, s32 *arg2) {
+    s32 i;
+    *head = *(SavedHead *) arg0;
+    head->words[4] = 0;
+    ((s32 *) head)[8] = 0;
+    sizes[0] = (arg1[0] + 0x1F) & ~0x1F;
+    sizes[1] = (arg1[1] + 0x1F) & ~0x1F;
+    for (i = 0; i < 16; i++) {
+        if (i < arg0[7]) {
+            out[i] = (arg2[i] + 0x1F) & ~0x1F;
+        } else {
+            out[i] = 0;
+        }
+    }
+}
 #pragma push
 #pragma opt_common_subs off
 #pragma opt_propagation off
