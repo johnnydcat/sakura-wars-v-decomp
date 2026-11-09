@@ -7136,7 +7136,7 @@ t20=*(const TexSetupTriple*)(lbl_803DB500+0x48);ctx->settings=t20;} else {
 #pragma opt_propagation reset
 #pragma global_optimizer reset
 
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 M2C_UNK fn_80394B80(s32 arg0) {
 void *fn_8039C840(void);
 f64 fn_80223C80(f64);
