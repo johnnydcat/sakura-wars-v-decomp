@@ -582,6 +582,29 @@ static inline s32 WrapAngle801BEDF0(s32 v) {
     }
     return a;
 }
+static inline s32 WrapAngleS16(s32 v) {
+    s32 a = (s32)(s16)v;
+    if (a >= 0x8000) {
+        a -= 0xFFFF;
+    } else if (a < -0x8000) {
+        a += 0xFFFF;
+    }
+    return a;
+}
+static inline s32 WrapAngleSplit(s32 v) {
+    s32 a;
+    if (v >= 0) {
+        a = v & 0xFFFF;
+    } else {
+        a = (v & 0xFFFF) | 0xFFFF0000;
+    }
+    if (a >= 0x8000) {
+        a -= 0xFFFF;
+    } else if (a < -0x8000) {
+        a += 0xFFFF;
+    }
+    return a;
+}
 s32 fn_8019F8C0(void *);
 void fn_801A3434(u8 *);
 M2C_UNK fn_80175CB0(s32, u8 *, s32);
@@ -11425,7 +11448,6 @@ void fn_8019B844(void *arg0) {
 }
 
 #pragma push
-#pragma dont_inline on
 #pragma opt_common_subs off
 void fn_8019B858(void *arg0) {
     void fn_800E2288(void);
@@ -11470,11 +11492,11 @@ void fn_8019B858(void *arg0) {
     extern const f32 lbl_805734FC;
     extern s32 lbl_8056FF68;
     extern void *lbl_8056FFBC;
-    s32 value;
     Variant a, b, c, d;
     void *obj;
     s32 g;
     void *p;
+    s32 value;
     s32 n;
     s32 idx;
     u32 size;
@@ -11487,9 +11509,7 @@ void fn_8019B858(void *arg0) {
     case 0:
         fn_800E2288();
         fn_800A6B68(&a, 1, 5);
-        if (a.type == 0) value = a.value.i;
-        else if (a.type == 1) value = (s32)a.value.f;
-        else value = 0;
+        value = VariantToInt801A(&a);
         if (&a.obj != NULL) { obj = a.obj; if (obj && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
         if (value == 0) {
             n = fn_800160C8() - 0x7D1;
@@ -11681,15 +11701,11 @@ void fn_8019B858(void *arg0) {
             ((void (*)(void *, s32))M2C_FIELD(M2C_FIELD((u8 *)arg0 + 0x34, void **, 0), void **, 0xC))((u8 *)arg0 + 0x34, 0x13);
             M2C_FIELD(arg0, u32 *, 4) |= 0x20000000;
             fn_800A6B68(&b, 1, 5);
-            if (b.type == 0) value = b.value.i;
-            else if (b.type == 1) value = (s32)b.value.f;
-            else value = 0;
+            value = VariantToInt801A(&b);
             if (&b.obj != NULL) { obj = b.obj; if (obj && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
             if (value == 1) { M2C_FIELD(arg0, s32 *, 0x4C) = 0x15; break; }
             fn_800A6B68(&c, 1, 5);
-            if (c.type == 0) value = c.value.i;
-            else if (c.type == 1) value = (s32)c.value.f;
-            else value = 0;
+            value = VariantToInt801A(&c);
             if (&c.obj != NULL) { obj = c.obj; if (obj && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
             if (value == 2) { M2C_FIELD(arg0, s32 *, 0x4C) = 0x18; break; }
             M2C_FIELD(arg0, s32 *, 0x4C)++;
@@ -11718,9 +11734,7 @@ void fn_8019B858(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x4C)++;
     case 21:
             fn_800A6B68(&d, 1, 5);
-            if (d.type == 0) value = d.value.i;
-            else if (d.type == 1) value = (s32)d.value.f;
-            else value = 0;
+            value = VariantToInt801A(&d);
             if (&d.obj != NULL) { obj = d.obj; if (obj && --M2C_FIELD(obj, s32 *, 8) == 0) fn_8037D0E8(obj, 0); }
             if (value != 0) break;
             fn_8018420C((void *)M2C_FIELD(arg0, s32 *, 0x98));
@@ -11742,14 +11756,13 @@ void fn_8019B858(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x4C) = 0x13;
             break;
     case 23:
-        break;
     case 24:
-        break;
     case 25:
-        break;
+        goto done;
     default:
         break;
     }
+done:
     f = (M2C_FIELD(M2C_FIELD(lbl_8056FFC8, void **, 0x5C), u32 *, 0x18) & 0x0ED00000) == 0x0ED00000 ? lbl_805734FC : M2C_FIELD(lbl_8056FFC8, f32 *, 0x50);
     if (lbl_8056FF70 != 0) fn_8001A7F8((void *)lbl_8056FF70, f);
 }
@@ -22780,11 +22793,13 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *obj;
     f32 cur;
     f32 zero;
+    f32 *fp;
 
 #define SEG_FLOATS(s) \
     if (M2C_FIELD(s, s32 *, 0) != 0) { \
         for (i = 0, off = 0; i < 2; i++, off += 4) { \
-            fn_8038DC5C(M2C_FIELD(s, u8 **, 0) + 0x40, i, M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x238) + off, f32 *, 0x3A8)); \
+            fp = (f32 *)((u8 *)M2C_FIELD(arg0, u8 **, 0x238) + off + 0x3A8); \
+            fn_8038DC5C(M2C_FIELD(s, u8 **, 0) + 0x40, i, *fp); \
         } \
     }
 
@@ -22871,7 +22886,6 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         M2C_FIELD(arg0, void **, 0x1AC) = NULL;
     }
     M2C_FIELD(arg0, u32 *, 0x1B0) = 0;
-#pragma global_optimizer off
     if (arg3 < 0) {
         for (j = 0; j < M2C_FIELD(M2C_FIELD(arg0, void **, 0x1BC), u8 *, 8); j++) {
             seg = Motion_Seg(M2C_FIELD(arg0, void **, 0x1BC), j);
@@ -22921,7 +22935,6 @@ s32 fn_801B1148(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             }
         }
     }
-#pragma global_optimizer reset
     return 1;
 fail:
     fn_8000ED4C(lbl_803C3450, M2C_FIELD(arg0, s32 *, 0x90), id);
@@ -25131,7 +25144,7 @@ u32 a,b,c,d,e,f,g,h,j,k,l,m;
 u32 *table,*color;
 s32 i,n;
 void *ctx,*mat,*other;
-f32 left,top,right,bottom,step,z,y0,y1,x,dt;
+f32 left,top,right,bottom,z,y0,y1,x,dt,step;
 u32 ca,cb,tag;
 if((M2C_FIELD(arg0,u32*,4)&0x40000000)||!fn_801B6EE0(arg0)||!M2C_FIELD(arg0,s32*,0xB0)||M2C_FIELD(arg0,f32*,0x94)>lbl_805736C0)return;
 fn_801B7178(arg0);fn_8000FC28();fn_8000FB90(2);ctx=fn_8000FBB0(2);
@@ -32166,12 +32179,12 @@ M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x350)--;
 {u32 k;u32 off;void *q;u32 m,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x350);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x1C4))break;
-for(j=k;m>j;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);}
+for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x1C4+4);}
 if(M2C_FIELD(obj,s32*,0x4A4)>=0){M2C_FIELD(M2C_FIELD(arg0,void**,0x48),u32*,0x1C0)--;
 {u32 k;u32 off;void *q;u32 m,j;
 q=M2C_FIELD(arg0,void**,0x48);m=M2C_FIELD(q,u32*,0x1C0);
 for(k=0,off=0;k<m;off+=4,k++)if(obj==M2C_FIELD((u8*)q+off,void**,0x34))break;
-for(j=k;m>j;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);}
+for(j=k;j<m;j++)M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34)=M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x48)+j*4,u32*,0x34+4);}
 if(obj)((ActorVt*)obj)->v11();
 }}}
 #pragma opt_lifetimes reset
