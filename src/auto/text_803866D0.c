@@ -1,5 +1,6 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
+typedef const void *Arg8038CDD8;
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056E558[];
