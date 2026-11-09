@@ -4482,7 +4482,7 @@ s32 fn_802E2514(s32 arg0, s32 arg1) {
 #pragma global_optimizer off
 s32 fn_802E25EC(u32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  void *fn_802D5BC0(s32);
- void fn_802ECE0C(void *,u32,s32,s32);
+ void fn_802ECE0C();
  extern u8 lbl_804D8ED8[],lbl_8041BC8C[];
  void *p;
  if(M2C_FIELD(lbl_804D8ED8,s32*,0x570)!=0) return 2;
