@@ -33753,6 +33753,7 @@ void fn_801C8D20(s32 arg0) {
 }
 
 #pragma push
+#pragma opt_common_subs off
 Ret801C8D28 fn_801C8D28(void *arg0) {
     void *fn_800AA4B4(void *, s32, s32);
     M2C_UNK fn_800AA6C8(void *, void *);
