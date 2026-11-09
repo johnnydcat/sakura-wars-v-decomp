@@ -107,7 +107,7 @@ static inline u8 *BtmFindInquiryEntry3FE0b(u8 *base,void *address) {
 s32 fn_8021864C(void*,void*,s32);
 u8 *p=base+0x16e4;
 u32 i=0;
-for(;i<12;i++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
+for(i=0;i<12;i++,p+=28)if(p[0x1a] && fn_8021864C(p+10,address,6)==0)return p;
 return 0;
 }
 typedef struct BteHidConnection { u8 state,flags,unk2,pad3; u16 control,interrupt,unk8,unkA; } BteHidConnection;
@@ -1732,7 +1732,7 @@ p[7] = b;
 p[6] = a;
 fn_802D8E14(p, arg3);
 (base + offset)[8] = 1;
-if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, p[7], p[6], (base+offset)[8]);
+if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, p[7], p[6], base[offset + 8]);
 }
 return;
 }
@@ -17287,10 +17287,10 @@ u32 count;
  value=(p[2]<<8)+p[3];
  M2C_FIELD((u8*)arg2+*arg2*4,u16*,4)=value;p+=4;
  } else return 0;
- count=*arg2;
- count+=1;
+ count=*arg2+1;
  *arg2=count;
- if((u16)count>=16) return 0;
+ count=(u16)count;
+ if(count>=16) return 0;
  }
  return p;
 }
