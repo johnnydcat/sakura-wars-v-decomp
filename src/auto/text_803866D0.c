@@ -10205,7 +10205,8 @@ void fn_8039B314(void *arg0, s32 arg1, s32 arg2) {
 
 typedef void Ret8039BBA8;
 Ret8039BBA8 fn_8039BBA8(void *);
-static inline void fn_8039B318_flush(u8 *p) {
+static inline void fn_8039B318_flush(u8 *b, s32 i) {
+    u8 *p = b + i * 0x400;
     if (M2C_FIELD(p, s32 *, 0xB0) != 0) {
         fn_8039BBA8(p);
     }
@@ -12271,9 +12272,10 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 temp2;
  union {u32 i; f32 f;} swap2;
  f32 *arg0=(f32*)dst;
- u64 bits=M2C_FIELD(arg1,u64*,0);
- s32 *curves=M2C_FIELD(arg1,s32**,8);
- f32 *values=M2C_FIELD(arg1,f32**,12);
+ const u8 *src=(const u8*)arg1;
+ u64 bits=*(const u64*)src;
+ s32 *curves=*(s32**)(src+8);
+ f32 *values=*(f32**)(src+12);
  fn_8039ADDC(&index,&time);
  if(curves==0) {
  while(bits != 0) {
@@ -13720,7 +13722,7 @@ void fn_803A15F8(void *arg0) {
 #pragma optimization_level 3
 s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  s32 fn_8039B1D0(s32 *); u8 *fn_8039B1D8(u8 *); void fn_8039AFEC(u8 *, s32); void fn_80382D68(s32,s32);
- u8 *header; u8 *data; u32 x; f32 y; u64 *p; u64 v;
+ u8 *header; u8 *data; u32 x; f32 y; u64 *p;
  arg0[1]=0;
  if(fn_8039B1D0((s32 *)arg1)==0x48434D54) {
  header=fn_8039B1D8(arg1);
@@ -13729,7 +13731,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) { v=SwapU64(*p); *p=v; }
+ p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64Ptrs(*p);
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
