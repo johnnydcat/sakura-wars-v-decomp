@@ -5,9 +5,6 @@
 typedef struct { u32 unk0[4]; u32 tag; u32 unk14[2]; } TagEntry;
 typedef struct { TagEntry first[10]; TagEntry second[6]; TagEntry third[4]; TagEntry fourth[2]; } TagGroups;
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
 static inline u32 SwapTag(u32 tag) {
     u32 value = tag;
     return __lwbrx(&value, 0);
