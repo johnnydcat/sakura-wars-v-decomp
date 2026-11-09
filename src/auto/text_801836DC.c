@@ -27478,7 +27478,7 @@ void *fn_801BAF78(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 fn_801BB434(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4, s32 arg5, s32 arg6) {
 void *fn_80060BCC(void*);void *fn_80060C78(void*,s32);void *fn_80060E00(void*,void*,void*,void*,s32);
 M2C_UNK fn_80061DD8(void*,void*);M2C_UNK fn_80060A94(void*,void*);
-s32 fn_801C113C(void*);s32 fn_8019F284(void*,s32);M2C_UNK fn_801C8D28(void*);
+s32 fn_801C113C(void*);s32 fn_8019F284(void*,s32);Ret801C8D28 fn_801C8D28(void*);
 void fn_801C92AC(void*,void*);f32 fn_80377790(void*,void*,f32*);
 f32 fn_803A1194(struct Quat*);f32 fn_803A10FC(f32*,void*);f32 fn_8039DF18(f32);
 M2C_UNK fn_803A1100(struct Quat*,struct Quat*);
