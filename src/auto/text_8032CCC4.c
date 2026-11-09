@@ -346,19 +346,16 @@ static inline void SetPieceUV8032(f32 *qa, f32 *qb, f32 *qc, f32 *qd, f32 *size,
     f32 *s = &tex.x;
     u8 i1 = T[9];
     u8 i2 = T[8];
-    s32 d0 = (s32)T[bx + i2] - (s32)T[a + i2];
-    s32 d1 = (s32)T[by + i1] - (s32)T[a + i1];
-    f32 fx = size[0] / ((f32)d0 * s[i2]);
-    f32 fy = size[1] / ((f32)d1 * s[i1]);
-    f32 v0 = (f32)T[a + i2];
-    f32 v1 = (f32)T[a + i1];
-    f32 x;
-    qa[i2] = v0; qc[i2] = v0;
-    qa[i1] = v1; qb[i1] = v1;
-    x = v0 + fx;
-    qb[i2] = x; qd[i2] = x;
-    x = v1 + fy;
-    qc[i1] = x; qd[i1] = x;
+    f32 fx = size[0] / ((f32)((s32)T[bx + i2] - (s32)T[a + i2]) * s[i2]);
+    f32 fy = size[1] / ((f32)((s32)T[by + i1] - (s32)T[a + i1]) * s[i1]);
+    qa[i2] = (f32)T[a + i2];
+    qc[i2] = (f32)T[a + i2];
+    qa[i1] = (f32)T[a + i1];
+    qb[i1] = (f32)T[a + i1];
+    qb[i2] = (f32)T[a + i2] + fx;
+    qd[i2] = (f32)T[a + i2] + fx;
+    qc[i1] = (f32)T[a + i1] + fy;
+    qd[i1] = (f32)T[a + i1] + fy;
 }
 
 #pragma push
@@ -414,7 +411,7 @@ fn_80325B90(&pos,size,1,(s32)uv,(void*)((u32)colors&-(ret!=0)),arg4);
 #pragma global_optimizer reset
 
 #pragma push
-#pragma sdata2_threshold 0
+#pragma opt_propagation off
 extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg3, u8 arg4) {
     extern u8 lbl_80424138[];
     s32 fn_80325490(void *, u8);
@@ -449,7 +446,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     size[0] = arg3->x1;
     size[1] = M2C_FIELD(self, f32 *, 0x50) - arg3->y1;
     kind = arg2[8];
-    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 0xC), 0); SetPieceUV8032(uv[0], uv[1], uv[2], uv[3], size, kind, tex, 2, 0, 6); }
+    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 0xC), 0); SetPieceUV8032(uv[1], uv[0], uv[3], uv[2], size, kind, tex, 2, 0, 6); }
     fn_80325540(ret, 1);
     fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
 
@@ -458,7 +455,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     size[0] = M2C_FIELD(self, f32 *, 0x4C) - arg3->x0;
     size[1] = arg3->y1;
     kind = arg2[0x18];
-    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 0x1C), 0); SetPieceUV8032(uv[0], uv[1], uv[2], uv[3], size, kind, tex, 6, 4, 2); }
+    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 0x1C), 0); SetPieceUV8032(uv[3], uv[2], uv[1], uv[0], size, kind, tex, 6, 4, 2); }
     fn_80325540(ret, 1);
     fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
 
@@ -467,7 +464,7 @@ extern "C" void fn_8032DC60(void *arg0, Vec2f8032 *arg1, u8 *arg2, Rect8032 *arg
     size[0] = arg3->x0;
     size[1] = M2C_FIELD(self, f32 *, 0x50) - arg3->y0;
     kind = arg2[0x10];
-    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 0x14), 0); SetPieceUV8032(uv[0], uv[1], uv[2], uv[3], size, kind, tex, 4, 6, 0); }
+    { Vec2f8032 tex = fn_8032A1C0(M2C_FIELD(arg2, void **, 0x14), 0); SetPieceUV8032(uv[2], uv[3], uv[0], uv[1], size, kind, tex, 4, 6, 0); }
     fn_80325540(ret, 1);
     fn_80325B90(&pos, size, 1, (s32)uv[0], (void *)((u32)colors & -(ret != 0)), arg4);
 }
