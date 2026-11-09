@@ -1455,13 +1455,11 @@ void fn_802DA954(s32 arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline on
 #pragma dont_inline on
 void fn_802DA994(u8 *arg0) {
-#pragma dont_inline on
  s16 *fn_802D5A20(s32); M2C_UNK fn_8021C474(void*,s32,s32);
  u8 *p;
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=(u8*)fn_802D5A20(0x110);
-#pragma dont_inline reset
- if(p) {fn_802D8E14(p+8,*(u8**)(lbl_804D8AF8+4)+2); fn_8021C474(p+14,(s32)(arg0+4),32); BteSendEvt(p,0x204);}
+ if(p) {fn_802D8E14(p+8,*(u8**)(lbl_804D8AF8+4)+2); fn_8021C474(p+14,(s32)(arg0+4),32); *(u16*)p=0x204; fn_802D92C0((s32)p);}
 }
 #pragma dont_inline reset
 #pragma push
@@ -2936,24 +2934,23 @@ void fn_802DE134(void *arg0, s8 arg1, s8 arg2) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma push
-#pragma global_optimizer on
+#pragma opt_common_subs off
 void fn_802DE1E8(s16 arg0, s32 arg1) {
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK memset(void *, s32, s32);
- BteCommandHeader *p = (BteCommandHeader*)fn_802D5A20(0x14);
+ s16 *p = fn_802D5A20(0x14);
  if(p) {
  memset(p,0,0x14);
- p->event=0x1708;
- p->data[0]=10;
- p->layer=arg0;
- M2C_FIELD(p,s16 *,12)=0;
- p->data[1]=2;
+ p[0]=0x1708;
+ M2C_FIELD(p,u8 *,8)=10;
+ p[3]=arg0;
+ p[6]=0;
+ M2C_FIELD(p,u8 *,9)=2;
  M2C_FIELD(p,s32 *,16)=arg1;
- p->data[2]=0;
+ M2C_FIELD(p,u8 *,10)=0;
  fn_802D92C0((s32)p);
  }
 }
-#pragma pop
+#pragma opt_common_subs reset
 #pragma push
 #pragma global_optimizer on
 #pragma scheduling 602
@@ -8145,7 +8142,7 @@ u8 fn_802EB944(s32 a,BteArg944 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*)
 #pragma opt_common_subs on
 #pragma opt_propagation on
 #pragma scheduling 604
-s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=7;p->offset=0;p->data[0]=7;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=b>>8;fn_802E96E8(p);return 1;}
+s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(p==NULL){return 0;}else{p->len=7;p->offset=0;p->data[0]=7;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=(u32)b>>8;fn_802E96E8(p);return 1;}}
 #pragma pop
 void fn_802EBA58(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u16*)(p+4)=0;p[8]=9;p[9]=4;p[10]=7;p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];p[17]=b;fn_802E96E8(p);}
 
