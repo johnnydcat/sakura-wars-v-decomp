@@ -1480,7 +1480,8 @@ void fn_802DAA20(u8 *arg0) {
  s16 *p;
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
  p=fn_802D5A20(0x110);
- if(p) {fn_802D8E14((u8*)p+8,lbl_804D8AF8+0x1a); fn_8021C474((u8*)p+14,(s32)(arg0+4),32); ((void(*)(s16*))fn_802D92C0)((*p=0x204,p));}
+ if(p==NULL) return;
+ fn_802D8E14((u8*)p+8,lbl_804D8AF8+0x1a); fn_8021C474((u8*)p+14,(s32)(arg0+4),32); *(volatile s16*)p=0x204; fn_802D92C0((s32)p);
 #pragma dont_inline reset
 }
 #pragma pop
@@ -8484,7 +8485,7 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
 }
 #pragma scheduling reset
 
-#pragma scheduling 604
+#pragma scheduling 603
 s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
@@ -13192,6 +13193,8 @@ return lbl_804DC788+(index-1)*0xA4+0x68;
 
 #pragma dont_inline reset
 #pragma global_optimizer reset
+#pragma push
+#pragma scheduling 7450
 void *fn_802F8904(u32 arg0) {
 extern u8 lbl_804DC788[];
 s32 value;
@@ -13208,6 +13211,7 @@ if((arg0&1) && (s32)(arg0-1)==value) { ++p[0xD]; return p; }
 }
 return 0;
 }
+#pragma pop
 
 #pragma global_optimizer reset
 s32 fn_802F898C(void *arg0) {
