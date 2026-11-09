@@ -1515,7 +1515,7 @@ static inline s32 VISetRegsBA380(u8 *base) {
     if (!(lbl_80570280 == 1 && VIGetCurrentFieldEvenOdd() == 0)) {
         while (*(volatile u64 *)&lbl_80570288) {
             regIndex = VICntlzd(*(volatile u64 *)&lbl_80570288);
-            ((volatile u16 *)0xCC002000)[regIndex] = ((u16 *)base)[regIndex];
+            ((volatile u16 *)0xCC002000)[regIndex] = lbl_804A65E8[regIndex];
             *(volatile u64 *)&lbl_80570288 &= ~fn_80215E54(1, 63 - regIndex);
         }
         lbl_80570280 = 0;
