@@ -5749,7 +5749,6 @@ s32 DVDLowMaskCoverInterrupt(void) {
     return 1;
 }
 
-#pragma opt_lifetimes off
 s32 fn_8030C6E0(void *arg0) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
@@ -5794,6 +5793,7 @@ return 0;
 }
 return 1;
 }
+#pragma global_optimizer reset
 #pragma opt_lifetimes reset
 
 #pragma global_optimizer off
