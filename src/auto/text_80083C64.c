@@ -98,16 +98,15 @@ void fn_80083E58(void *arg0) {
     void fn_80083D58();
     u32 fn_8001FEB8(s32, s32);
     void fn_8009429C(void *, s32 *);
-    extern u8 lbl_805719B8[8];
-    extern u8 lbl_805719C0[8];
+    extern const u8 lbl_805719B8[8];
+    extern const u8 lbl_805719C0[8];
     s32 sp8;
     u32 idx;
     s32 var_r3;
     void *temp_r3;
     u32 hi;
     u8 b;
-    u8 a;
-    u8 zero;
+    register u8 a;
 
     if (M2C_FIELD(arg0, s32 *, 0x58) == 0) {
         fn_80083D58(arg0);
@@ -123,14 +122,13 @@ void fn_80083E58(void *arg0) {
         hi = idx >> 16;
         a = lbl_805719B8[hi];
         b = lbl_805719C0[hi];
-        zero = 0;
         M2C_FIELD(arg0, u32 *, 0xC4) = idx;
         M2C_FIELD(arg0, u8 *, 0xBC) = a;
         M2C_FIELD(arg0, u8 *, 0xBD) = b;
         M2C_FIELD(arg0, u8 *, 0xBE) = idx;
+        M2C_FIELD(arg0, u8 *, 0xBF) = 0;
         M2C_FIELD(arg0, s32 *, 0x94) = (s8)a;
         M2C_FIELD(arg0, s32 *, 0x98) = (s8)b;
-        M2C_FIELD(arg0, u8 *, 0xBF) = zero;
         ((struct Flags80083E58 *)arg0)->loaded = 1;
         sp8 = 0;
         fn_8009429C(arg0, &sp8);
