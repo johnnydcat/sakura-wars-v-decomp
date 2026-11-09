@@ -151,6 +151,7 @@ static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u3
 }
 extern void *BootInfo_805706F0;
 static M2C_UNK Control_804EF140[100];
+static u8 ConfBuf_804EF2E0[0x4000] __attribute__((aligned(32)));
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
 extern PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
@@ -15383,7 +15384,7 @@ M2C_UNK memcpy(void*,void*,s32);
 M2C_UNK fn_803545C0(M2C_UNK*);
 void (*arg0)(s32)=callbackAddress;
 u8 *base=(u8*)Control_804EF140;
-u8 *ctrl=(u8*)&Control_804EF140[0];
+u8 *ctrl=(u8*)Control_804EF140;
 u8 *end,*job;
 void (*callback)(s32);
 s32 level;
