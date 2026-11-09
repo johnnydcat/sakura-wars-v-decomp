@@ -1494,11 +1494,12 @@ static inline void VIGetCurrentDisplayPos(u32 *hct, u32 *vct) {
     *vct = vcount;
 }
 
-static inline u32 VIGetCurrentFieldEvenOdd(void *timing) {
+static inline u32 VIGetCurrentFieldEvenOdd(void) {
+    extern void *lbl_805702B4;
     u32 hct, vct, nhalf, equ;
     VIGetCurrentDisplayPos(&hct, &vct);
-    equ = *(u16 *)((u8 *)timing + 0x18);
-    nhalf = ((vct - 1) << 1) + (hct - 1) / *(u16 *)((u8 *)timing + 0x1a);
+    nhalf = ((vct - 1) << 1) + (hct - 1) / *(u16 *)((u8 *)lbl_805702B4 + 0x1a);
+    equ = *(u16 *)((u8 *)lbl_805702B4 + 0x18);
     return ((u32)equ << __cntlzw(equ ^ nhalf)) >> 31;
 }
 
@@ -1511,7 +1512,7 @@ static inline s32 VISetRegsBA380(u8 *base) {
     extern u32 lbl_805702A8;
     u64 fn_80215E54(u64, int);
     s32 regIndex;
-    if (!(lbl_80570280 == 1 && VIGetCurrentFieldEvenOdd(lbl_805702B4) == 0)) {
+    if (!(lbl_80570280 == 1 && VIGetCurrentFieldEvenOdd() == 0)) {
         while (*(volatile u64 *)&lbl_80570288) {
             regIndex = VICntlzd(*(volatile u64 *)&lbl_80570288);
             ((volatile u16 *)0xCC002000)[regIndex] = ((u16 *)base)[regIndex];
@@ -4520,7 +4521,8 @@ s32 level,inner;
 u8 *p=lbl_804A6CD0[arg0];
 s32 address;
 u8 mask;
-s8 count0,count1,count2,count3;
+s8 count0,countLast,count1,count2,count3;
+s32 levelLast;
 s32 pos,end,diff,equal;
 if(arg1==-1)return;
 level=OSDisableInterrupts();
@@ -4584,26 +4586,26 @@ address4=address;size4=size;cmd4.command=0x17;cmd4.length=6;cmd4.callback=fn_802
 memcpy(cmd4.data,&address4,4);memcpy(cmd4.data+4,&size4,2);
 cmd4.size=size4;cmd4.buffer=(s32)(p+0x934);cmd4.address=address4;
 copy4=cmd4;
-level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count3=p[0x161]-p[0x160];if(count3<0)count3+=M2C_FIELD(p,s32*,0x168);
+levelLast=OSDisableInterrupts();inner=OSDisableInterrupts();
+countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count3){OSRestoreInterrupts(level);}else {
+if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy4,0x30);
 pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
 p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level);}
+OSRestoreInterrupts(levelLast);}
 cmd5.command=0x15;cmd5.length=1;cmd5.data[0]=0;cmd5.callback=0;cmd5.unk28=0;
 copy5=cmd5;
-level=OSDisableInterrupts();inner=OSDisableInterrupts();
-count3=p[0x161]-p[0x160];if(count3<0)count3+=M2C_FIELD(p,s32*,0x168);
+levelLast=OSDisableInterrupts();inner=OSDisableInterrupts();
+countLast=p[0x161]-p[0x160];if(countLast<0)countLast+=M2C_FIELD(p,s32*,0x168);
 OSRestoreInterrupts(inner);
-if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)count3){OSRestoreInterrupts(level);}else {
+if((u32)(M2C_FIELD(p,s32*,0x168)-1)==(u32)countLast){OSRestoreInterrupts(levelLast);}else {
 memset((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,0,0x30);
 memcpy((u8*)M2C_FIELD(p,void**,0x164)+(s8)p[0x161]*0x30,&copy5,0x30);
 pos=(s8)p[0x161];end=M2C_FIELD(p,s32*,0x168)-1;
 p[0x161]=pos==end?0:pos+1;
-OSRestoreInterrupts(level);}
+OSRestoreInterrupts(levelLast);}
 }
 #pragma global_optimizer reset
 
