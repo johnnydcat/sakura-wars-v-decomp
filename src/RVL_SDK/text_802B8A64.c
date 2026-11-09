@@ -4339,7 +4339,7 @@ p=base+0x1040;
 
 fn_802CC980((s32)lbl_80417600,p);
 p=base+0x1060;slot=(void**)(base+0x30);i=0;a=&lbl_80570370;b=&lbl_80570338;c=&lbl_8057033C;
-do {*slot=p;*a=0;M2C_FIELD(p,s32*,0x8A4)=0;fn_802C14B0(i);OSInitThreadQueue(p+0x8E4);i++;*b=0;*c=0;slot++;a++;b++;c++;p+=0x9C0;}while(i<4);
+do {*slot=p;*a=0;M2C_FIELD(p,s32*,0x8A4)=0;fn_802C14B0(i);OSInitThreadQueue(p+0x8E4);i++;*b=0;slot++;*c=0;a++;b++;c++;p+=0x9C0;}while(i<4);
 lbl_8057037E=5;lbl_80570380=fn_8034AC50();lbl_80570384=fn_8034ACE0();
 value=fn_80358F50();if(value<1)value=1;if(value>5)value=5;lbl_8057037D=value;
 lbl_8057037C=fn_80359030()==1;lbl_80570378=fn_80358FC0()==1;
@@ -8898,8 +8898,8 @@ if(arg0) {
 if((u32)lbl_805703D0==(u32)lbl_805703CC) {
 n=base[0x1A4]; lbl_805703C5=0; lbl_805703C6=n;
 n=n<19?n:19;
-count=n; bytes=count*13;
-{ u32 rp=(u32)base+0x1A4; msg1[0]=count; memcpy(msg1+1,(u8*)(rp+1),bytes); }
+count=n; bytes=count*13; msg1[0]=count;
+{ u8 *records=base+0x1A4; memcpy(msg1+1,records+1,bytes); }
 lbl_805703C5+=count;
 fn_802D33E0((s32)(base+0x8C0));
 fn_802E223C(0xFC4F,(u8)(bytes+1),msg1,(void (*)(void))fn_802D0650);
@@ -10279,9 +10279,11 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
 
 static inline s32 ArchiveLower(s32 ch, u8 *loc) {
     BOOL big = TRUE;
-    if ((u32)ch <= 0xFF) big = FALSE;
-    if (big) return ch;
-    return M2C_FIELD(loc, u8 **, 0x10)[ch];
+    s32 c;
+    c = ch;
+    if ((u32)c <= 0xFF) big = FALSE;
+    if (big) return c;
+    return M2C_FIELD(loc, u8 **, 0x10)[c];
 }
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
@@ -11095,10 +11097,12 @@ M2C_FIELD(table+index*16,u16*,-0x766a)=count;
 M2C_FIELD(table+index*16,u16*,-0x7668)=0;
 M2C_FIELD(table+index*16,u16*,-0x7666)=0;
 M2C_FIELD(table+index*16,u8**,-0x7674)=buffer;
-for(i=0;i<count;i++){
+i=0;
+while(i<count){
 buffer[5]=0xf0;buffer[4]=index;buffer[6]=0;
 *(u32*)(buffer+aligned+8)=0xddbaddba;
 *(u8**)buffer=buffer+stride;last=buffer;buffer=*(u8**)buffer;
+i++;
 }
 *(u8**)last=0;
 M2C_FIELD(base+0x30000+index*16,u8**,-0x7670)=last;
@@ -12253,7 +12257,7 @@ extern u32 lbl_80570420,lbl_8057041C;
 extern s32 lbl_80570428,lbl_8057042C,lbl_8056F6A4,lbl_8056F6A0;
 extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
 s32 handle;
-u32 vid,pid;
+u32 pid,vid;
 u32 mode;
 u8 *state;
 u8 pool;
