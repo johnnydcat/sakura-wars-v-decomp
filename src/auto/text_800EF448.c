@@ -6537,6 +6537,20 @@ void fn_800F9270(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+static inline f32 F92E0Ratio(void *actor, f32 fallback) {
+ f32 fn_80381560(s32);
+ extern const f32 lbl_80572450,lbl_80572454;
+ s32 max,current;
+ f32 denom,ratio;
+ max=M2C_FIELD(actor,s16*,0x6C);
+ if(max<=0) return fallback;
+ current=M2C_FIELD(actor,s16*,0x6E);
+ denom=fn_80381560(max);
+ ratio=fn_80381560(current)/denom;
+ if(ratio>lbl_80572454) ratio=lbl_80572454;
+ if(ratio<lbl_80572450) ratio=lbl_80572450;
+ return ratio;
+}
 s32 fn_800F92E0(void) {
     M2C_UNK fn_8019F2E8();
     extern s32 lbl_8056FFBC;
@@ -20808,7 +20822,7 @@ void fn_80112F6C(void *arg0) {
             o->recs[j].pos[2] = M2C_FIELD(obj, f32 *, 0xC4);
             o->recs[j].pos[3] = M2C_FIELD(obj, f32 *, 0xC8);
             fn_803A1240(o->recs[j].dir, (u8 *)obj + 0xBC, (u8 *)M2C_FIELD(arg0, void **, 0x4C) + 0xBC);
-            M2C_FIELD(p, f32 *, 0x70) = fn_803A1194(o->recs[j].dir);
+            M2C_FIELD(p, f32 *, 0x70) = fn_803A1194(&o->recs[j]);
             M2C_FIELD(p, s32 *, 0x94) = 1;
         } else {
             M2C_FIELD(p, f32 *, 0x7C) = lbl_805727EC;
