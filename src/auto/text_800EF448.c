@@ -135,20 +135,9 @@ f64 fn_80223EB0(f64);
 extern const f32 lbl_80572EB8;
 #define ClampPos80142D94(v) (lbl_80572EB8 > (v) ? lbl_80572EB8 : (v))
 #define RoundAway80142D94(v) ((v) < lbl_80572EB8 ? -(f32)fn_80223EB0(-(v)) : (f32)fn_80223EB0(v))
-static inline f32 F92E0Ratio(void *actor, f32 fallback) {
-f32 fn_80381560(s32);
-extern const f32 lbl_80572450,lbl_80572454;
-s32 max,current;
-f32 denom,ratio;
-max=M2C_FIELD(actor,s16*,0x6C);
-if(max<=0) return fallback;
-current=M2C_FIELD(actor,s16*,0x6E);
-denom=fn_80381560(max);
-ratio=fn_80381560(current)/denom;
-if(ratio>lbl_80572454) ratio=lbl_80572454;
-if(ratio<lbl_80572450) ratio=lbl_80572450;
-return ratio;
-}
+#if 0
+#endif
+
 
 extern u8 lbl_803FC1E0[];
 
@@ -20816,11 +20805,10 @@ void fn_80112F6C(void *arg0) {
         obj = (void *)fn_8019F2E8(lbl_8056FFBC + 0x64, i, 0);
         if (obj != NULL) {
             j = i - 1;
-            q = (u8 *)arg0 + j * 0x2C;
-            M2C_FIELD(q, f32 *, 0xA0) = M2C_FIELD(obj, f32 *, 0xBC);
-            M2C_FIELD(q, f32 *, 0xA4) = M2C_FIELD(obj, f32 *, 0xC0);
-            M2C_FIELD(q, f32 *, 0xA8) = M2C_FIELD(obj, f32 *, 0xC4);
-            M2C_FIELD(q, f32 *, 0xAC) = M2C_FIELD(obj, f32 *, 0xC8);
+            o->recs[j].pos[0] = M2C_FIELD(obj, f32 *, 0xBC);
+            o->recs[j].pos[1] = M2C_FIELD(obj, f32 *, 0xC0);
+            o->recs[j].pos[2] = M2C_FIELD(obj, f32 *, 0xC4);
+            o->recs[j].pos[3] = M2C_FIELD(obj, f32 *, 0xC8);
             fn_803A1240(o->recs[j].dir, (u8 *)obj + 0xBC, (u8 *)M2C_FIELD(arg0, void **, 0x4C) + 0xBC);
             M2C_FIELD(p, f32 *, 0x70) = fn_803A1194(o->recs[j].dir);
             M2C_FIELD(p, s32 *, 0x94) = 1;
@@ -44157,9 +44145,10 @@ s32 fn_80141B3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     return 0;
 }
 
+#pragma cplusplus on
 #pragma global_optimizer off
 #pragma use_lmw_stmw on
-s32 fn_80141BE0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+extern "C" s32 fn_80141BE0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     typedef union { u64 v; u32 w[2]; } Word;
     typedef s32 (*Fn99C)(void *);
     u64 fn_803AD5E0(void *, s32);
@@ -44232,6 +44221,7 @@ s32 fn_80141BE0(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
+#pragma cplusplus reset
 
 #pragma use_lmw_stmw reset
 
