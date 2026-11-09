@@ -46657,7 +46657,7 @@ void fn_80147ED8(void *arg0) {
 
 void fn_80147F20(void *arg0) {
     M2C_UNK fn_8014895C(void *);
-    void fn_80149350();
+    void fn_80149350(void *);
     s32 fn_8014BFF0();
     s32 temp_r0;
 
