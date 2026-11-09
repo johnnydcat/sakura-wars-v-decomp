@@ -11,10 +11,10 @@ static inline int Lookup379A4(s32 queue,s32 id,s32 index) { int fn_8019F208(s32,
 
 extern s32 lbl_8056FFBC;
 static inline void *SelectionEntry36434(u32 index,u32 variant) {
+ void *objects;
  void *list;
  void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
  void *entry;
- void *objects;
  u32 id;
  list=M2C_FIELD(data,void**,0x54);
  if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
