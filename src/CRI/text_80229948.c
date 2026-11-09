@@ -398,14 +398,15 @@ return 0;
 typedef struct CriWords128 { u32 w[32]; } CriWords128;
 typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline s32 ReadSlotBusy(u8 *slots) {
- s32 i;
+ s32 i; u8 *slot;
+ slot=slots;
  for(i=0;i<32;i+=4) {
-  if((s32)slots[0]==1 && (s32)slots[2]==2) return 1;
-  if((s32)slots[0x64]==1 && (s32)slots[0x66]==2) return 1;
-  if((s32)slots[0xc8]==1 && (s32)slots[0xca]==2) return 1;
-  if((s32)slots[0x12c]==1 && (s32)slots[0x12e]==2) return 1;
-  if((s32)slots[0x190]==1 && (s32)slots[0x192]==2) return 1;
-  slots+=0x1f4;
+  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
+  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
+  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
+  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
+  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
+  slot+=0x1f4;
  }
  return 0;
 }
@@ -46492,10 +46493,13 @@ s32 fn_802900BC(s32 arg0, u8 *arg1) {
 extern s32 lbl_8057010C;
 extern u8 lbl_8048A910[],lbl_803D2B50[];
 extern void *lbl_80570108;
+typedef struct { u8 pad8[8]; s32 v; u8 rest[0x24]; } Ent30;
+typedef struct { u8 pad18[0x18]; Ent30 e[1]; } Head30;
 u8 sp18[32];u8 sp8[16];
 u8 *p;
 s32 n;
 s32 r;
+s32 i;
 if(!arg1){
 const u8 *a=lbl_803D2B50+0x219, *b=lbl_803D2B50+0x1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
@@ -46537,8 +46541,9 @@ else fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-107,a,b,0x9B0);
 }
 lbl_8057010C=-107;return -107;
 }
+i=r-1;
 M2C_FIELD(arg1,u8**,0)=p;
-M2C_FIELD(arg1,s32*,4)=M2C_FIELD((r-1)*0x30+(u8*)(n+0x18),s32*,8);
+M2C_FIELD(arg1,s32*,4)=((Head30*)n)->e[i].v;
 return 0;
 }
 #pragma pop
