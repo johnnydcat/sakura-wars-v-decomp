@@ -77,6 +77,11 @@ void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
 fn_802D8D90(timer,event,timeout);
 }
+static inline void BteStartTimer92DC(void *timer, void (*callback)(void), s32 timeout) {
+void fn_802D92DC(s32,s32,s32);
+M2C_FIELD(timer,void(**)(void),8)=callback;
+fn_802D92DC((s32)timer,0,timeout);
+}
 u8 fn_802FE9A8(s32,s32,s32,s32,void*);
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
@@ -1609,7 +1614,7 @@ fn_802D92FC((s32)(lbl_804D8AF8+0x40));fn_802DA750();
 }
 if(lbl_804D8B74[0x72] && fn_802DFBEC()==0) {
 lbl_804D8B74[0x72]=0;fn_802D92FC((s32)(lbl_804D8B74+0x74));
-M2C_FIELD(lbl_804D8B74,void (**)(void),0x7C)=fn_802DB2D4;
+M2C_FIELD(lbl_804D8B74+0x74,void (**)(void),8)=fn_802DB2D4;
 fn_802D92DC((s32)(lbl_804D8B74+0x74),0,1000);
 }
 fn_802D8E14(event,addr);event[6]=fn_802DFC48();
@@ -1707,7 +1712,7 @@ p = base + offset;
 p[7] = b;
 p[6] = a;
 fn_802D8E14(p, arg3);
-(base + offset)[8] = 1;
+base[offset + 8] = 1;
 if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, p[7], p[6], (base+offset)[8]);
 }
 return;
@@ -5279,7 +5284,7 @@ if(arg1)rssi=*arg0++;
 if(!(u8)fn_802E3AFC(address)) {
 u8 (*filter)(void*,void*)=M2C_FIELD(base,u8 (**)(void*,void*),0x184c);
 if(!filter || filter(address,cod)) {
-entry=BtmFindInquiryEntry3FE0b(base,address);
+entry=BtmFindInquiryEntry3FE0(base,address);
 if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
@@ -5671,9 +5676,7 @@ u8 idx=index;
 u32 mode=arg0;
 u8 *p;
 u8 change=0;u32 state;void *packet;u16 interval;
-p=lbl_804D8ED8+idx*0x22;
-p+=0x4cc;
-state=fn_802E4CC8(mode,(BteLocalInfo2138*)p,arg2,&info);
+state=fn_802E4CC8(mode,(BteLocalInfo2138*)(p=lbl_804D8ED8+idx*0x22+0x4cc),arg2,&info);
 ((u8*)&info)[8]=state;
 if(p[0x20]==(u8)state){
 if(!(u8)state)goto unchanged;
@@ -5736,9 +5739,8 @@ void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
  u8 *link;
  s32 offset;
  u8 index=(u8)fn_802DECFC(handle);
- u8 *state,*request,*entry,*device,*address;
+ u8 *state,*request,*entry,*device,*address,*link2;
  s32 i,j;
- u8 *link2;
  if((s32)index<4) {
  offset=index*0x11C;link=lbl_804D8ED8+offset;
  if(mode==0 && *(u16*)(link+0x38)!=0 && (u8)fn_802E6084()==0){
@@ -5761,7 +5763,7 @@ void fn_802E510C(u8 status,u8 handle,u8 mode,u16 interval) {
  if(device && (device[0x76]&4)){
  if((u8)fn_802EC0E4(handle,0)){link2[0x14F]=2;return;}
  }else{
- if((u8)((s32 (*)(void*,u8))fn_802EC9DC)(address,(u8)(*(u8*)((u32)lbl_804D8ED8+offset+0x14E)==0))){link2[0x14F]=0;return;}
+ if((u8)((s32 (*)(void*,u8))fn_802EC9DC)(address,(u8)((lbl_804D8ED8+offset)[0x14E]==0))){link2[0x14F]=0;return;}
  }
  link2[0x14F]=0;
  if(M2C_FIELD(lbl_804D8ED8,void (**)(void*),0x62C)){
