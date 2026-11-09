@@ -29581,7 +29581,7 @@ void fn_801BFC14(s32 arg0) {
     s32 fn_801C113C();
     s32 fn_801887C4(void);
     s32 fn_801C128C(void *);
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     s32 fn_803767F0(void *, void *);
     s32 fn_80377264(void *, void *);
     void fn_801B7C8C(s32);
