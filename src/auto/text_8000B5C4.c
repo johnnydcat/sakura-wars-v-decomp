@@ -7733,8 +7733,8 @@ fn_8039F0F0(lbl_80570EC0,lbl_80570EA8,lbl_803B7400+0x4D,lbl_8056EC74);
 fn_8039F0F0(lbl_80570EC0,lbl_80570EC4,lbl_803B7400+0x50);
 fn_8039F0F0(lbl_80570EC8,lbl_80570EC4,lbl_803B7400+0x52);
 fn_8039F0F0(lbl_80570EC0,lbl_80570ECC,lbl_803B7400+0x4D,lbl_8056EC74);
-n=(s32)fn_8000F2E4();
-fn_8039F0F0(lbl_80570ED0,lbl_80570ED4,lbl_803B7400+0x54,fn_8000F2D8(),n);
+p=(s32*)fn_8000F2E4();
+fn_8039F0F0(lbl_80570ED0,lbl_80570ED4,lbl_803B7400+0x54,fn_8000F2D8(),(s32)p);
 if(M2C_FIELD(pad,u32*,0x64)&1){
  if(--M2C_FIELD(arg0,s32*,0x74)<0){fn_80016564(arg0);M2C_FIELD(arg0,s32*,0x74)=22;}
 }
@@ -27669,8 +27669,7 @@ M2C_UNK fn_80047690(s32 *arg0) {
     f32 sp8;
     void *obj;
     u32 raw;
-    s32 z;
-    s32 y;
+    s32 z, y;
     f32 t;
     f32 scale;
     f32 base;
