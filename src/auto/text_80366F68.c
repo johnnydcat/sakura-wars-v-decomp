@@ -10321,13 +10321,6 @@ void fn_803793C8(void *arg0, const void *arg1, const void *arg2, const void *arg
 
 #pragma push
 #pragma global_optimizer off
-#pragma push
-#pragma dont_inline off
-static inline BOOL fn_80379434_bad(f32 a, f32 b, f32 pa, f32 pb) {
-    extern const f32 lbl_805757B0, lbl_805757BC;
-    return a < lbl_805757BC && (lbl_805757B0 != pb || (lbl_805757B0 != pa && b < lbl_805757BC));
-}
-#pragma pop
 s32 fn_80379434(const f32 *arg0, const f32 *arg1) {
     f32 fn_8039DF18(f32);
     extern const f32 lbl_805757B0, lbl_805757BC;
