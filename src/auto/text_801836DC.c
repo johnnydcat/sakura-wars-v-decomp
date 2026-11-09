@@ -22143,7 +22143,7 @@ f32 fn_801AFD10(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5) 
     s32 fn_8019F8C0(void *);
     f32 fn_800B4758(s32);
     s32 fn_801C128C(void *);
-    M2C_UNK fn_801A64EC(void *, s32);
+    M2C_UNK fn_801A64EC(Arg801A64EC, s32);
     s32 fn_8016951C(s32, s32);
     s32 fn_80169420(s32, s32);
     s32 fn_801C0BD0(void *);
