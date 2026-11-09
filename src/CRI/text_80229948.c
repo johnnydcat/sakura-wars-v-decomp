@@ -17067,8 +17067,6 @@ void fn_8024B6EC(void *arg0, void *arg1, const s32 *arg2) {
 }
 #pragma pop
 
-typedef struct Blk8046D908 { u8 m0[0x400]; u8 m1[0x400]; u8 m2[0x400]; u8 pad[0x58]; } Blk8046D908;
-
 #pragma push
 #pragma global_optimizer off
 void fn_8024B788(s32 arg0) {
