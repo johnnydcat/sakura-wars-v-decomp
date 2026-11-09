@@ -326,7 +326,7 @@ void fn_802B0A20(void *arg0) {
  M2C_UNK fn_802A7FC0(s32,void *);
  s32 fn_8029B430(void);
  M2C_UNK fn_8029B550(s32,void *);
- M2C_UNK fn_802B1200(void *);
+ Ret802B1200 fn_802B1200(void *);
  M2C_UNK fn_8029AE70(void *);
  M2C_UNK fn_8029B410(s32);
  void *part;
