@@ -10276,7 +10276,7 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
  return 1;
 }
 
-static inline s32 ArchiveLower(s32 ch, u8 *loc) {
+static inline s32 ArchiveLower(u8 *loc, s32 ch) {
     BOOL big;
     big = TRUE;
     if ((u32)ch <= 0xFF) big = FALSE;
@@ -10286,7 +10286,7 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
-        if (ArchiveLower(*string++, loc) != ArchiveLower(*path++, loc)) return FALSE;
+        if (ArchiveLower(loc, *string++) != ArchiveLower(loc, *path++)) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
     return FALSE;
