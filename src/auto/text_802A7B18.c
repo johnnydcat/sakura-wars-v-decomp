@@ -1056,10 +1056,11 @@ s32 index;
 u32 start;
 s32 advance;
 u8 *q,*src;
-s32 j,level;
+s32 j;
 u32 samples,length;
 u8 *p;
 s32 i;
+s32 level;
 fn_803519D0(fn_802A7B20()+0x354);
 if(!M2C_FIELD(arg0,u8*,0x103)) {
  fn_80351AB0(fn_802A7B20()+0x354); return 0;
@@ -1069,7 +1070,7 @@ if(!M2C_FIELD(arg0,u8*,0x102)) {
   for(p=(u8*)arg0,i=0;i<M2C_FIELD(arg0,s32*,0x810);p+=0x34,i++) {
    if(M2C_FIELD(p,s32*,0x818)) {
     fn_802A8290(M2C_FIELD(arg0,void**,0x804),M2C_FIELD(p,s32*,0x818));
-    M2C_FIELD(p,u8**,0x818)=src=0;
+    M2C_FIELD(p,void**,0x818)=0;
    }
   }
   fn_80351AB0(fn_802A7B20()+0x354); return 0;
@@ -1134,6 +1135,8 @@ fn_80351AB0(fn_802A7B20()+0x354);
 return 1;
 }
 #pragma pop
+#pragma push
+#pragma opt_lifetimes off
 extern "C" void fn_802A9640(void *arg0) {
     u8 *p;
     s32 i;
@@ -1153,11 +1156,11 @@ extern "C" void fn_802A9640(void *arg0) {
         p += 0x38;
     } while (i < 8);
     if (M2C_FIELD(arg0, u8 *, 0x101) != 0) {
-        v = (u8 *) arg0;
+        i = (s32) arg0;
         if (arg0 != NULL) {
-            v = (u8 *) arg0 + 0xB4;
+            i = (s32) arg0 + 0xB4;
         }
-        fn_802A7FC0(fn_802A7B20(), (s32) v);
+        fn_802A7FC0(fn_802A7B20(), i);
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
     fn_802AC3E0(fn_802ABEE0(), (s32) ((u8 *) arg0 + 0x154));
@@ -1198,6 +1201,7 @@ extern "C" void fn_802A9640(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x102) = 0;
     M2C_FIELD(arg0, u8 *, 0x103) = 0;
     M2C_FIELD(arg0, u8 *, 0x101) = 0;
+#pragma pop
 }
 
 #pragma dont_inline reset
@@ -1300,8 +1304,9 @@ void fn_802AAE50(void *);
 u16 a[16],b[16];
 s32 reader[3];
 s32 lock;
-s32 off,i;
+s32 off;
 s32 *guard;
+s32 i;
 lock=(s32)lbl_804A6520;
 guard=&lock;
 fn_803519D0(lock);
@@ -1367,7 +1372,7 @@ s32 fn_802A9F30(void *arg0) {
     s32 start;
     u32 numerator;
     u32 divisor;
-    u32 quotient;
+    u32 size;
 
     elem = M2C_FIELD(M2C_FIELD(arg0, BitPool **, 0x804), s32 *, 8);
     sp10 = 0;
@@ -1376,16 +1381,17 @@ s32 fn_802A9F30(void *arg0) {
     if (fn_802AB140(arg0, &sp10, &spC, &sp8) == 0) {
         return 0;
     }
+    size=M2C_FIELD(arg0,u32 *,0xE4);
     numerator=M2C_FIELD(arg0,u32 *,0xD4);
     divisor=M2C_FIELD(arg0,u32 *,0xE8);
-    M2C_FIELD(arg0, s32 *, 0x11C) = M2C_FIELD(arg0,s32 *,0xE4);
+    M2C_FIELD(arg0, s32 *, 0x11C) = size;
     end=M2C_FIELD(arg0,s32 *,0xE0)-1;
     M2C_FIELD(arg0, s32 *, 0x144) = end;
     M2C_FIELD(arg0, s32 *, 0x140) = numerator/divisor;
-    if (M2C_FIELD(arg0,s32 *,0xE4) > 0x2000) {
+    if ((s32)size > 0x2000) {
         return 0;
     }
-    M2C_FIELD(arg0, u32 *, 0x120) = (u32) elem / M2C_FIELD(arg0,u32 *,0xE4);
+    M2C_FIELD(arg0, u32 *, 0x120) = (u32) elem / size;
     if (M2C_FIELD(arg0, s32 *, 0x120) < 4) {
         return 0;
     }
@@ -1557,9 +1563,9 @@ volume=lbl_80575160;
 pitch=lbl_80575160;
 volume*=M2C_FIELD(arg0,f32*,4)*((f32)M2C_FIELD(arg1,u8*,8)/lbl_80575164)*M2C_FIELD(arg1,f32*,0x30);
 pitch*=M2C_FIELD(arg0,f32*,8);
+panByte=M2C_FIELD(arg1,u8*,9);
 pan=lbl_80575148;
 pan+=M2C_FIELD(arg0,f32*,12);
-panByte=M2C_FIELD(arg1,u8*,9);
 if (panByte<=1U) pan+=(f32)(panByte-63)/lbl_80575168;
 else pan+=(f32)(panByte-64)/lbl_80575168;
 pan+=M2C_FIELD(arg1,f32*,0x34);
@@ -1679,6 +1685,7 @@ void fn_802AAA00(void *arg0) {
     void fn_802ADA60(void *,s32,void *);
     u16 state[3];
     s32 level;
+    s32 zero;
     u8 *entry;
     s32 i;
     void *obj;
@@ -1701,6 +1708,7 @@ void fn_802AAA00(void *arg0) {
     if(M2C_FIELD(arg0,s32 *,0x138)==M2C_FIELD(arg0,s32 *,0x134)-1) {
         if(!M2C_FIELD(arg0,u8 *,0x10B) && M2C_FIELD(arg0,u8 *,0x10C)) {
             entry=(u8 *)arg0+0xB58;
+            zero=0;
             for(i=0;i<M2C_FIELD(arg0,s32 *,0x80C);entry+=0x38,i++) {
                 if(entry[0]) {
                     obj=M2C_FIELD(entry,void **,4);
@@ -1710,7 +1718,7 @@ void fn_802AAA00(void *arg0) {
                             if(j>=2) p=0;
                             else { s32 index=entry[0x10+j]; if(index>=16) p=0; else p=(u32)arg0+index*0x34+0x818; }
                             state[0]=M2C_FIELD(p,u16 *,0x32);
-                            state[1]=0; state[2]=0;
+                            state[1]=zero; state[2]=zero;
                             fn_802ADA60(obj,j,state);
                         }
                         fn_802ADD10(obj,1);
