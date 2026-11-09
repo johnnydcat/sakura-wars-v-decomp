@@ -10176,7 +10176,6 @@ static inline void fn_8039B318_flush(u8 *p) {
 
 M2C_UNK fn_8039B318(void) {
     extern s32 lbl_8056E020[];
-    M2C_UNK fn_8039BBA8(void *);
     register u8 *base = (u8 *)lbl_8056E020;
 
     if (M2C_FIELD((short)base, s32 *, 0xB0) != 0) {
