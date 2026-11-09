@@ -43,6 +43,7 @@ static inline QuatA040 conjugateA040(const QuatA040 *q) {
 }
 static inline void setA040(QuatA040 *q, f32 x, f32 y, f32 z, f32 w) { q->x=x; q->y=y; q->z=z; q->w=w; }
 static inline void assignA040(QuatA040 *q, const QuatA040 *r) { q->x=r->x; q->y=r->y; q->z=r->z; q->w=r->w; }
+static inline void clearA040(QuatA040 *q) { *(u32 *)&q->x=0; *(u32 *)&q->y=0; *(u32 *)&q->z=0; *(u32 *)&q->w=0; }
 extern void *lbl_8056FFE8;
 void *fn_8019F284(void *, s32);
     typedef struct {
@@ -1004,8 +1005,8 @@ for (i = 0, off = 0; i < count; i++, off += 4) {
         case 4:
         case 6:
         common62FC8:
-            M2C_FIELD(actor, u32 *, 0xB0) |= 0x40;
             M2C_FIELD(actor, u32 *, 0xA4) |= 0x02000000;
+            M2C_FIELD(actor, u32 *, 0xB0) |= 0x40;
             fn_8039E28C(mtxE8);
             fn_8039E544(mtxE8, &cC8);
             fn_801C8D28(actor);
@@ -3549,7 +3550,6 @@ s32 fn_801688D0(void *arg0, u32 *arg1) {
     u32 hi;
     u32 lo;
     void *p;
-    void *mgr;
     s32 list;
     u32 sizeB;
 
@@ -3598,9 +3598,9 @@ s32 fn_801688D0(void *arg0, u32 *arg1) {
         goto fail;
     }
     fn_8037EDD0(M2C_FIELD(lbl_8056FF90, s32 *, 8), (s32)arg1, size);
-    mgr = Mgr_get();
+    p = lbl_8056FF88;
     list = M2C_FIELD(lbl_8056FF90, s32 *, 8);
-    fn_80184E94(mgr ? M2C_FIELD(mgr, void **, 0x98) : NULL, fn_800BE474(list, 1));
+    fn_80184E94(p != NULL ? M2C_FIELD(p, void **, 0x98) : NULL, fn_800BE474(list, 1));
     fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 2));
     fn_80184E94(lbl_8056FF88 ? M2C_FIELD(lbl_8056FF88, void **, 0x98) : NULL, fn_800BE474(list, 3));
     p = fn_8000D760(0x7C);
@@ -9840,14 +9840,10 @@ void fn_80175A34(void *arg0, s32 arg1) {
     void fn_80175A60(void *, u32);
     extern void *lbl_8056FF68;
 
-    switch (arg1) {
-    case 0xB:
-        goto body;
-    }
-    return;
-body:
-    if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
-        fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
+    if (arg1 == 0xB) {
+        if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
+            fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
+        }
     }
 }
 #pragma pop
