@@ -26453,17 +26453,20 @@ void fn_8025F704(void *arg0, s32 arg1)
 {
   s32 limit;
   void (*cb)(void *);
+  s32 row, width, column;
   arg1--;
   limit = M2C_FIELD(arg0, s32 *, 0xCD8);
   M2C_FIELD(arg0, s32 *, 0xCEC) = 0;
   M2C_FIELD(arg0, s32 *, 0xCD8) = limit - arg1;
   M2C_FIELD(arg0, s32 *, 0xCE0) -= arg1;
   cb = M2C_FIELD(arg0, void (**)(void *), 0xC74);
-  while ((M2C_FIELD(arg0, s32 *, 0xCE0)) < 0)
+  while ((M2C_FIELD(arg0, volatile s32 *, 0xCE0)) < 0)
   {
-    s32 t = M2C_FIELD(arg0, s32 *, 0xCE0);
-    (M2C_FIELD(arg0, s32 *, 0xCDC))--;
-    M2C_FIELD(arg0, s32 *, 0xCE0) = (M2C_FIELD(arg0, s32 *, 0xB64)) + t;
+    row = M2C_FIELD(arg0, s32 *, 0xCDC);
+    column = M2C_FIELD(arg0, s32 *, 0xCE0);
+    width = M2C_FIELD(arg0, s32 *, 0xB64);
+    M2C_FIELD(arg0, s32 *, 0xCDC) = row - 1;
+    M2C_FIELD(arg0, s32 *, 0xCE0) = column + width;
   }
 
   while ((M2C_FIELD(arg0, s32 *, 0xCD8)) < limit)
