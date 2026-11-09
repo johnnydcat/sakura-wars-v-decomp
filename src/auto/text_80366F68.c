@@ -13395,7 +13395,6 @@ void fn_8037E968(void *arg0, void *arg1, void *arg2) {
 #pragma push
 #pragma opt_strength_reduction off
 void fn_8037E9B4(void *arg0) {
-typedef void *Arg8037E640;
 void fn_8037E640(void *,Arg8037E640,void *,Arg8037E640);
 void fn_8037E794(void *,void *,void *,void *);
 void fn_8037E858(void *,void *,void *,void *);
