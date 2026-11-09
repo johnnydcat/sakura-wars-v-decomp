@@ -21,8 +21,8 @@ typedef struct BteSlot802F3C40 {
     u8 pad5B;
 } BteSlot802F3C40;
 typedef struct BteLinkView { s32 unk0; s32 state; u8 pad8[8]; u8 timer[0x18]; u16 handle; u8 pad2A[6]; u8 mode; } BteLinkView;
-typedef u32 Arg6508L;
-typedef const u8 *Arg6508P;
+typedef s32 Arg6508L;
+typedef u8 *Arg6508P;
 
 
 
@@ -12286,14 +12286,14 @@ fn_802F3974(arg0,0,packet);
 #pragma opt_loop_invariants on
 #pragma opt_lifetimes on
 #pragma opt_dead_code on
-void fn_802F6508(void *arg0, s32 arg1, const u8 *arg2, u32 arg3) {
+void fn_802F6508(void *arg0, s32 arg1, Arg6508P arg2, Arg6508L arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
 u16 max; u8 *p,*out; s32 i;
 max=M2C_FIELD(lbl_804D89B0,u16*,0x7e)<0x294 ? M2C_FIELD(lbl_804D89B0,u16*,0x7c):0x294;
 if(arg3>(u16)(max-12))arg3=0;
 p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),arg3,9,arg1);
 if(!p){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB44);}
-else {out=p+0x14;if(arg3){for(i=0;i<(s32)arg3;i++)*out++=*(arg2+i);} fn_802F3974(arg0,0,p);}
+else {out=p+0x14;if(arg3){for(i=0;i<(s32)arg3;i++)*out++=arg2[i];} fn_802F3974(arg0,0,p);}
 }
 #pragma pop
 
@@ -12689,7 +12689,6 @@ void fn_802F73BC(u32 arg0) {
 #pragma scheduling 750
 #pragma scheduling 7400
 void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
-#pragma scheduling 750
  void *fn_802F88B0(s32,u32);
  void *fn_802F8904(u32);
  void fn_802F8658(void*);
@@ -12699,6 +12698,8 @@ void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
  void *memcpy(void*,const void*,u32);
  extern u8 lbl_804DC788[],lbl_8041EC90[],lbl_8041ECB0[];
  u8 *p;
+ u8 *q;
+ s32 c;
  u16 v;
  s32 x;
  u8 y;
@@ -12712,7 +12713,9 @@ void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
    if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,lbl_8041ECB0);
    return;
   }
-  ((u8*)arg0+0x24)[arg1]=p[0];
+  c=p[0];
+  q=(u8*)arg0+arg1;
+  q[0x24]=c;
  }
  memcpy(p+6,(u8*)arg0+0x62,6);
  fn_802F8658(p);
