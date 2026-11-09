@@ -3206,6 +3206,7 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
 
 #pragma dont_inline on
 #pragma push
+#pragma global_optimizer off
 void fn_8038C7AC(void *arg0, const void *arg1) {
 #pragma scheduling 750
  void fn_8039E528(void *,const void *);
@@ -11341,8 +11342,8 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 }
 
 #pragma push
-#pragma opt_lifetimes off
-void fn_8039D200(s32 arg0, u32 arg1) {
+#pragma optimization_level 3
+void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
 
     lbl_8056E020[arg0 + 1] = arg1 != 0;
