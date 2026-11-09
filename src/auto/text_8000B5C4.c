@@ -27211,7 +27211,7 @@ void fn_80045ED0(void *arg0) {
 
 void fn_80045FF4(void *arg0,f32 farg0) {
 s32 fn_80046294(void *,s32);
-M2C_UNK fn_803A0F2C(void *,void *,void *);
+Ret803A0F2C fn_803A0F2C(void *,void *,void *);
 extern const f32 lbl_80571390;
 u32 raw,flags,start;
 u32 next;
