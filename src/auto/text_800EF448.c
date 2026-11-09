@@ -153,8 +153,9 @@ extern s32 lbl_8056FFBC;
 extern const f32 lbl_80572450, lbl_80572458;
 void *obj;
 obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
-if (obj != NULL && F92E0Ratio(obj, lbl_80572450) <= lbl_80572458) return obj;
-return NULL;
+if (obj == NULL) return NULL;
+if (F92E0Ratio(obj, lbl_80572450) > lbl_80572458) return NULL;
+return obj;
 }
 
 static inline BOOL F92E0IsLow(void *obj) {
