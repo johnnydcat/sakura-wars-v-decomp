@@ -8445,6 +8445,7 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
     fn_802E96E8(p);
     return 1;
 }
+#pragma opt_lifetimes reset
 #pragma scheduling reset
 
 #pragma global_optimizer reset
@@ -14729,12 +14730,14 @@ void fn_802FBDC8(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
 void *p=fn_802D5BC0(2);
+void *q;
 if(p) {
+q=p;
 M2C_FIELD(p,u16 *,4)=12;
 M2C_FIELD(p,u8 *,20)=(arg1?2:0)|0xA1;
 M2C_FIELD(p,u8 *,21)=1;
 M2C_FIELD(p,u16 *,2)=2;
-fn_802FBB48(arg0,0,p);
+fn_802FBB48(arg0,0,q);
 }
 }
 #pragma push
