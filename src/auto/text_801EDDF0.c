@@ -3,11 +3,6 @@
 #include "common.h"
 typedef struct Entry801EDDF0 { u8 *name; s32 id; s32 flag; } Entry801EDDF0;
 extern u8 lbl_8044B898[];
-static Entry801EDDF0 tblA_801EDDF0[4];
-static Entry801EDDF0 tblE_801EDDF0[7];
-static Entry801EDDF0 tblB_801EDDF0[2];
-static Entry801EDDF0 tblC_801EDDF0[36];
-static Entry801EDDF0 tblD_801EDDF0[9];
 
 #pragma use_lmw_stmw on
 void fn_801EDDF0(void) {
