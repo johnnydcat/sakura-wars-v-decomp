@@ -15798,7 +15798,7 @@ s32 fn_802FE894(u32 arg0) {
 
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
-u8 fn_802FE9A8(s32 handle, BteAttrId id, s32 type, s32 len, void *val) {
+u8 fn_802FE9A8(s32 handle, s32 id, s32 type, s32 len, void *val) {
     typedef struct { u32 handle; u32 used; u16 num; u16 pad; SdpStoredAttribute attrs[25]; u8 pool[0x160]; } SdpRec;
     extern u8 lbl_804DCBA0[], lbl_8041F960[];
     void *memcpy(void *, const void *, unsigned long);
