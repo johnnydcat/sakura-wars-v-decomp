@@ -22175,22 +22175,20 @@ void fn_80255FE8(s32 arg0) {
 
 #pragma global_optimizer on
 M2C_UNK fn_80256028(s32 arg0) {
-    typedef struct { s32 ptr; s32 stride; } Entry;
-    typedef struct { Entry e[6]; u8 pad[0x1C]; s32 flag; } Block;
-    Block *blk = (Block *)(arg0 + 0xAD8);
+    s32 *p = (s32 *)(arg0 + 0xAD8);
     s32 buffer = arg0 + 0x380;
     s32 mode = 4;
     s32 i;
 
-    if (blk->flag == 0) {
+    if (p[0x13] == 0) {
         mode = -1;
     }
-    *(s32 *)(arg0 + 0xAD4) = mode;
-    for (i = 0; i < 6; i++) {
-        blk->e[i].ptr = buffer;
+    p[-1] = mode;
+    for (i = 0; i < 12; i += 2) {
+        p[i] = buffer;
     }
-    for (i = 0; i < 6; i++) {
-        blk->e[i].stride = 8;
+    for (i = 1; i < 12; i += 2) {
+        p[i] = 8;
     }
 }
 #pragma global_optimizer off
@@ -31219,8 +31217,8 @@ void fn_8027000C(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     void *temp_r8;
     s32 flag;
 
-    temp_r8 = (u8 *) arg0 + (arg3 * 0x74);
     flag = arg2[arg3] != 0;
+    temp_r8 = (u8 *) arg0 + (arg3 * 0x74);
     M2C_FIELD(temp_r8, s32 *, 0x0) = 2;
     M2C_FIELD(temp_r8, s32 *, 0x4) = flag;
     M2C_FIELD(temp_r8, s32 *, 0x8) = 0;
@@ -38935,15 +38933,15 @@ s32 fn_8027F494(void *arg0, s32 *arg1, s32 *arg2) {
     }
     if (var_r3 == 0) {
         return 0;
+    } else {
+        func = M2C_FIELD(arg0, s32 (**)(s32, s32 *, s32 *), 0x1074);
+        if (func == NULL) {
+            *arg1 = -2;
+            *arg2 = 1;
+            return 0;
+        }
+        return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
     }
-    func = M2C_FIELD(arg0, s32 (**)(s32, s32 *, s32 *), 0x1074);
-    switch (func == NULL) {
-    case 1:
-        *arg1 = -2;
-        *arg2 = 1;
-        return 0;
-    }
-    return func(M2C_FIELD(arg0, s32 *, 0x1078), arg1, arg2);
 }
 #pragma pop
 
@@ -43575,16 +43573,24 @@ void fn_80289254(void) {
 
 #pragma scheduling off
 #pragma optimization_level 3
-s32 fn_80289258(s32 arg0,s32 arg1,s32 arg2) {
-s32 fn_8028AEDC(s32,s32,s32);
-s32 mode;
-switch(arg2) {
-case 0: mode=0; break;
-case 1: mode=1; break;
-case 2: mode=2; break;
-default: return -0xCD;
-}
-return fn_8028AEDC(arg0,arg1,mode);
+s32 fn_80289258(s32 arg0, s32 arg1, s32 arg2) {
+    s32 fn_8028AEDC(s32, s32, s32);
+    s32 var_r5;
+
+    switch (arg2) {
+    case 0:
+        var_r5 = 0;
+        break;
+    case 1:
+        var_r5 = 1;
+        break;
+    case 2:
+        var_r5 = 2;
+        break;
+    default:
+        return -0xCD;
+    }
+    return fn_8028AEDC(arg0, arg1, var_r5);
 }
 #pragma optimization_level 4
 #pragma scheduling reset
@@ -46940,7 +46946,7 @@ return dst;
 
 #pragma push
 #pragma global_optimizer off
-void *fn_80290E2C_tmp(s32 arg0) {
+void *fn_80290E2C(s32 arg0) {
     M2C_UNK memcpy(void *, const void *, u32);
     s32 base;
     s32 *offset = lbl_80415778;
