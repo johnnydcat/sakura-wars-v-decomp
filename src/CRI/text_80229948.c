@@ -389,7 +389,7 @@ if(!found){cb=M2C_FIELD(base,void(**)(s32,const u8*,s32),0);if(cb)cb(M2C_FIELD(b
   extern const u8 lbl_803CC7D0[];void fn_80249918(void*,s32,void*);void fn_80249940(s32,s32,s32,...);
   u8 *found;s32 ret;s32 (*query)(s32,s32,s32,s32);
   if(!name)name=(s8*)base+0x350;
-  found=CriLookupNameE338b(name,base);
+  found=CriLookupNameE338e(name,base);
   if(!found)ret=0;else {query=M2C_FIELD(found,s32(**)(s32,s32,s32,s32),0x60);if(query)ret=query(0,100,0,0);else ret=0;}
   if(ret==1){fn_80249918(base+0x35C,0x129,file);fn_80249940((s32)file,0x129,(s32)(lbl_803CC7D0+0x115),name,base+0x35C);}
   }
@@ -31987,7 +31987,7 @@ if(arg0) {
 CriAudioHeader7169C *dst=&lbl_804769B8;
 M2C_FIELD(arg2,u8*,0x28)=lbl_803D1850[header.mode];
 M2C_FIELD(arg2,s32*,0x2c)=lbl_803D1860[header.rate];
-M2C_FIELD(arg2,s32*,12)=0;
+M2C_FIELD(arg2,const u8**,12)=0;
 *dst=header;
 }
 }
