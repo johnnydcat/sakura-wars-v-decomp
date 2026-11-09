@@ -14646,7 +14646,7 @@ fn_802FD1EC(p,0x3C);
 #pragma push
 #pragma opt_strength_reduction off
 void fn_802FB6D4(s32 a,s32 b,s32 c) {
-M2C_UNK fn_802FBED0(s32,s32,s32,s32);
+Ret802FBED0 fn_802FBED0(s32,s32,s32,s32);
 M2C_UNK fn_802FD1EC(void*,s32);
 void *p=fn_802F88B0(a,b);
 if(M2C_FIELD(p,u8*,2)!=2 || (u32)M2C_FIELD(p,u8*,0x68)!=4) return;
