@@ -1,7 +1,5 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef struct CriFsaSub8023F7E4 { s32 result; u8 busy; u8 pad5[3]; s32 state; } CriFsaSub8023F7E4;
-typedef struct CriFsaGlob8023F7E4 { u8 pad0[4]; void (*cb)(s32, u8 *, void *); s32 context; CriFsaSub8023F7E4 sub; } CriFsaGlob8023F7E4;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
@@ -11212,38 +11210,41 @@ void fn_803087A0(void);
 s32 fn_80308C10(void *);
 void *arg0=object;
 u32 start;
-CriFsaGlob8023F7E4 *g=(CriFsaGlob8023F7E4*)lbl_804552B8;
-u8 *msg;
-CriFsaSub8023F7E4 *sub;
+u8 *p=lbl_804552B8;
+u8 *msg, *sub;
 u32 now, elapsed, wrap;
 s32 result;
+void (*cb)(s32,u8*,void*);
 if (!arg0) {
 msg=lbl_803CD380+0x118;
-if(g->cb) g->cb(g->context,msg,0);
+cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
+if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=&g->sub;
-sub->state=1;
+sub=p+12;
+SetWord8023F7E4(sub,1);
 result=fn_80308C10((u8*)arg0+0x28);
-sub->state=0;
+SetWord8023F7E4(sub,0);
 if(result<0) {
 msg=lbl_803CD380+0x16f;
-if(g->cb) g->cb(g->context,msg,arg0);
+cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
+if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 } else {
 start=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 wrap=-1-start;
 while((M2C_FIELD(arg0,s32*,12)==0 || M2C_FIELD(arg0,s32*,12)==10)==0) {
 result=fn_803086D0((u8*)arg0+0x28);
-M2C_FIELD(arg0,s32*,12)=result; M2C_FIELD(g,s32*,12)=result;
+M2C_FIELD(arg0,s32*,12)=result; M2C_FIELD(p,s32*,12)=result;
 now=OSGetTick()/(*(u32*)0x800000F8/4/1000);
 elapsed=now>=start ? now-start : wrap+now;
 if((elapsed << __cntlzw(elapsed ^ 2000)) >> 31) {
 msg=lbl_803CD380+0x18a;
-if(g->cb) g->cb(g->context,msg,arg0);
+cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
+if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; sub->busy=0;
+M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(sub,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -26649,12 +26650,12 @@ void fn_8025FE6C(void *arg0) {
         for (i = 0; i < 16; i++) {
             __dcbt(b, stride);
             a0 = M2C_FIELD(a, u32 *, 0);
-            b0 = M2C_FIELD(b, u32 *, 0);
             a1 = M2C_FIELD(a, u32 *, 4);
-            b1 = M2C_FIELD(b, u32 *, 4);
             a2 = M2C_FIELD(a, u32 *, 8);
-            b2 = M2C_FIELD(b, u32 *, 8);
             a3 = M2C_FIELD(a, u32 *, 12);
+            b0 = M2C_FIELD(b, u32 *, 0);
+            b1 = M2C_FIELD(b, u32 *, 4);
+            b2 = M2C_FIELD(b, u32 *, 8);
             b3 = M2C_FIELD(b, u32 *, 12);
             x0 = (a0 << 8) | (a1 >> 24); y0 = (b0 << 8) | (b1 >> 24);
             x1 = (a1 << 8) | (a2 >> 24); y1 = (b1 << 8) | (b2 >> 24);
@@ -26674,17 +26675,18 @@ void fn_8025FE6C(void *arg0) {
         a -= 2;
         b -= 2;
         for (i = 0; i < 16; i++) {
+            u32 c1, c2, c3, d1, d2, d3;
             __dcbt(b, stride);
-            a1 = M2C_FIELD(a, u32 *, 4);
-            b1 = M2C_FIELD(b, u32 *, 4);
-            a2 = M2C_FIELD(a, u32 *, 8);
-            b2 = M2C_FIELD(b, u32 *, 8);
-            a3 = M2C_FIELD(a, u32 *, 12);
-            b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (M2C_FIELD(a, u16 *, 2) << 16) | (a1 >> 16); y0 = (M2C_FIELD(b, u16 *, 2) << 16) | (b1 >> 16);
-            x1 = (a1 << 16) | (a2 >> 16); y1 = (b1 << 16) | (b2 >> 16);
-            x2 = (a2 << 16) | (a3 >> 16); y2 = (b2 << 16) | (b3 >> 16);
-            x3 = M2C_FIELD(a, u16 *, 16) | (a3 << 16); y3 = M2C_FIELD(b, u16 *, 16) | (b3 << 16);
+            c1 = M2C_FIELD(a, u32 *, 4);
+            c2 = M2C_FIELD(a, u32 *, 8);
+            c3 = M2C_FIELD(a, u32 *, 12);
+            d1 = M2C_FIELD(b, u32 *, 4);
+            d2 = M2C_FIELD(b, u32 *, 8);
+            d3 = M2C_FIELD(b, u32 *, 12);
+            x0 = (M2C_FIELD(a, u16 *, 2) << 16) | (c1 >> 16); y0 = (M2C_FIELD(b, u16 *, 2) << 16) | (d1 >> 16);
+            x1 = (c1 << 16) | (c2 >> 16); y1 = (d1 << 16) | (d2 >> 16);
+            x2 = (c2 << 16) | (c3 >> 16); y2 = (d2 << 16) | (d3 >> 16);
+            x3 = M2C_FIELD(a, u16 *, 16) | (c3 << 16); y3 = M2C_FIELD(b, u16 *, 16) | (d3 << 16);
             dst[0] = AvgPel8025A8D0(x0, y0);
             dst[1] = AvgPel8025A8D0(x1, y1);
             dst[16] = AvgPel8025A8D0(x2, y2);
@@ -26701,12 +26703,12 @@ void fn_8025FE6C(void *arg0) {
         for (i = 0; i < 16; i++) {
             __dcbt(b, stride);
             a0 = M2C_FIELD(a, u32 *, 0);
-            b0 = M2C_FIELD(b, u32 *, 0);
             a1 = M2C_FIELD(a, u32 *, 4);
-            b1 = M2C_FIELD(b, u32 *, 4);
             a2 = M2C_FIELD(a, u32 *, 8);
-            b2 = M2C_FIELD(b, u32 *, 8);
             a3 = M2C_FIELD(a, u32 *, 12);
+            b0 = M2C_FIELD(b, u32 *, 0);
+            b1 = M2C_FIELD(b, u32 *, 4);
+            b2 = M2C_FIELD(b, u32 *, 8);
             b3 = M2C_FIELD(b, u32 *, 12);
             x0 = (a0 << 24) | (a1 >> 8); y0 = (b0 << 24) | (b1 >> 8);
             x1 = (a1 << 24) | (a2 >> 8); y1 = (b1 << 24) | (b2 >> 8);
@@ -43581,8 +43583,8 @@ f64 nearValue=M2C_FIELD(arg0,f32*,0x3C);
 f64 farValue=M2C_FIELD(arg0,f32*,0x40);
 f64 scale,a,b;
 const f32 *constants=lbl_803D2500;
-union { f64 d; u32 w[2]; } u;
 s32 i;
+union { f64 d; u32 w[2]; } u;
 if(lbl_8048A698[1]==1) {
 for(i=0;i<16;i++) {
 dst[0]=src[0]>>15;
@@ -43605,9 +43607,9 @@ src+=16;dst+=16;
 }
 } else {
 scale=M2C_FIELD(constants,const f64*,0x10)/(farValue-nearValue);
-b=farValue*(nearValue*(M2C_FIELD(constants,const f64*,0x18)*scale));
 a=M2C_FIELD(constants,const f64*,0x18)*farValue;
 a=a*scale;
+b=farValue*(nearValue*(M2C_FIELD(constants,const f64*,0x18)*scale));
 for(i=0;i<256;i++) {
 if(*src==0) *src=1;
 u.w[1]=*src;
