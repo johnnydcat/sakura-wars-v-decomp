@@ -1996,7 +1996,6 @@ void fn_802DBF14(void) {
 }
 
 #pragma global_optimizer on
-static inline void fn_802DBF2C_stop(u8 *e) { fn_802D92FC((s32)e + 0x98); e[0xB6] = 0; }
 void fn_802DBF2C(u8 arg0,u8 arg1,u8 arg2,void *arg3) {
 extern u8 *lbl_8056F6BC; extern u8 lbl_8041AB58[];
 s32 fn_802E2138(u16*); s32 fn_802DF548(void*,u16*); void fn_802DC2AC(s32,s32);
