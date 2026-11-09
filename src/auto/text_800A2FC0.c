@@ -20897,12 +20897,6 @@ void fn_800CD034(s32 arg0) {
 }
 
 #pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline s32 BteIdentityCD074(s32 v) { return v; }
-#pragma pop
-
-#pragma push
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" M2C_UNK fn_800CD074(void *arg0, s32 arg1) {
