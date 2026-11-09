@@ -751,6 +751,21 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64Decl(u64 v) {
+    union {
+        u64 q;
+        u32 w[2];
+    } r;
+    u32 b;
+    u32 a;
+
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(&a, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(&b, 0);
+    return r.q;
+}
+
 
 typedef struct { s32 x; s32 y; } SwPair;
 
@@ -1030,7 +1045,10 @@ zero=lbl_805758A0;view[0]=zero;view[1]=zero;view[2]=temp_f1;view[3]=temp_f2;
     fn_80316110(0, 0, 0, 0, 1, 0);
     fn_803169A0(1, 1, 0, 5);
     fn_80315350(tex0,0);
-    cC0 = *(Color4f*)table;
+    {
+        Color4f *src = (Color4f*)table;
+        cC0 = *src;
+    }
     fn_80386AB4(&cC0, (s32) view[2], (s32) view[3], lbl_805758A0, lbl_805758A0);
     fn_80316400(7, 0U, 0, 7, 0);
     fn_80316A90(1);
@@ -9064,23 +9082,26 @@ void fn_803987C8(s32 arg0, u8 *arg1, s32 arg2, u32 arg3, void (*arg4)(s32, s32, 
 
 #pragma use_lmw_stmw on
 #pragma push
-#pragma use_lmw_stmw on
+#pragma opt_propagation off
 void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, s32)) {
-    u8 *p;
+    register u8 *p;
     u32 count;
     u32 i;
     s32 n;
+    s32 m;
 
     count = (u32) (arg3 * arg2) >> 1;
     p = arg1;
     i = 0;
     n = 0;
+    m = 0;
     while (i < count) {
         arg4(arg0, n, *p & 0xF);
         arg4(arg0, n + 1, (*p >> 4) & 0xF);
         i++;
         p++;
         n += 2;
+        m = n;
     }
 }
 #pragma pop
@@ -10122,7 +10143,7 @@ M2C_UNK fn_8039B1FC(void) {
     void fn_8039B950(void);
     u8 *p = (u8 *) lbl_8056E020;
 
-    fn_8039EBF0((M2C_UNK) (p + 0), 0x400);
+    fn_8039EBF0((M2C_UNK) lbl_8056E020, 0x400);
     fn_8039EBF0((M2C_UNK) (p + 0x400), 0x80);
     fn_8039EBF0((M2C_UNK) (p + 0x480), 0x60);
     fn_8039EBF0((M2C_UNK) (p + 0x4E0), 0x54);
@@ -11356,7 +11377,7 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
 
-    lbl_8056E020[arg0 + 1] = (arg1 != 0) ? 1 : 0;
+    lbl_8056E020[arg0 + 1] = arg1 != 0;
 }
 #pragma pop
 #pragma global_optimizer off
@@ -19584,27 +19605,35 @@ void fn_803AD10C(void) {
 #pragma peephole on
 #pragma optimization_level 4
 extern "C" s32 fn_803AD110(void *arg0, s32 arg1) {
+    extern u8 *lbl_8056FC10;
     VReader *reader = (VReader *) arg0;
-    s32 result;
+    void *node;
+    u8 *data;
+    s32 i;
 
-    if (reader->unk4 == NULL) {
-        result = 0;
-    } else {
-        for (; arg1 != 0; arg1--) {
-            switch (M2C_FIELD(reader, s32 *, 0x10)) {
-            case 0:
-                reader->unk8 += 1;
-                break;
-            case 1:
-                reader->unk8 += 2;
-                break;
-            default:
-                return 0;
-            }
-        }
-        result = VReader_readCurrent(reader);
+    node = reader->unk4;
+    if (node == NULL) {
+        return 0;
     }
-    return result;
+    for (i = arg1; i != 0; i--) {
+        switch (M2C_FIELD(reader, s32 *, 0x10)) {
+        case 0:
+            reader->unk8 += 1;
+            break;
+        case 1:
+            reader->unk8 += 2;
+            break;
+        default:
+            return 0;
+        }
+    }
+    node = M2C_FIELD(reader->unk4, void **, 0);
+    if (node != NULL) {
+        data = (u8 *) node + 0xC;
+    } else {
+        data = lbl_8056FC10;
+    }
+    return reader->read(data + reader->unk8);
 }
 #pragma optimization_level reset
 #pragma peephole reset
