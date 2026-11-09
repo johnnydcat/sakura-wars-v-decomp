@@ -247,19 +247,6 @@ static inline void SwapWordPtrAD508(u32 *p) { u32 value=*p; *p=__lwbrx(&value,0)
 static inline void SwapHalfPtrAD508(u16 *p) { u16 value=*p; *p=__lhbrx(&value,0); }
 static inline void SwapSignedHalfPtrAD508(s16 *p) { s16 value=*p; *p=__lhbrx(&value,0); }
 static inline u8 ReadByteAB7B4(void *p) { return ~*M2C_FIELD(p,u8**,0x20)++; }
-static inline u8 ReadBit2AB7B4(void *p) {
-u8 value;
-if (--M2C_FIELD(p,u8*,0x2034)==0) {
-u8 *src=M2C_FIELD(p,u8**,0x20);
-value=~*src++;
-M2C_FIELD(p,u8**,0x20)=src;
-M2C_FIELD(p,u8*,0x2035)=value;
-M2C_FIELD(p,u8*,0x2034)=8;
-}
-value=M2C_FIELD(p,u8*,0x2035);
-M2C_FIELD(p,u8*,0x2035)=value>>1;
-return value&1;
-}
 static inline u8 ReadBitAB7B4(void *p) {
 u8 value;
 if (--M2C_FIELD(p,u8*,0x2034)==0) {
@@ -5064,7 +5051,7 @@ length &= 7;
 if(length)length+=2;
 else { length=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);length++; }
 }else{
-a=ReadBitAB7B4(arg0);
+a=ReadBit2AB7B4(arg0);
 b=ReadBitAB7B4(arg0);
 length=b+(a<<1);
 offset=(~*M2C_FIELD(arg0,u8**,0x20)++ & 0xff);
