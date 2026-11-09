@@ -28,7 +28,7 @@ static inline s32 EffectivePriorityB(void *thread) {
 }
 static inline s32 EffectivePriorityC(void *thread) {
     s32 op, priority;
-    void *owner, *mutex;
+    void *mutex, *owner;
     priority = M2C_FIELD(thread, s32 *, 0x2D4);
     for (mutex = M2C_FIELD(thread, void **, 0x2F4); mutex; mutex = M2C_FIELD(mutex, void **, 0x10)) {
         owner = M2C_FIELD(mutex, void **, 0);
