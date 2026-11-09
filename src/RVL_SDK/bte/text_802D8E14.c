@@ -1242,6 +1242,12 @@ void fn_802DA2BC(void *arg0){
  if(p){*p=0x207;fn_802D92C0((s32)p);}
 }
 
+static inline void fn_802DA30C_start(u8 *timer, void (*cb)(void), s32 ms) {
+    void fn_802D92DC(s32,s32,s32);
+    M2C_FIELD(timer, void (**)(void), 8) = cb;
+    fn_802D92DC((s32)timer, 0, ms);
+}
+
 #pragma push
 #pragma dont_inline on
 #pragma peephole off
