@@ -447,9 +447,8 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  slot=slots;
- for(i=0;i<40;i++) {
-  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
-  slot+=0x64;
+ for(i=0;i<40;i++,slot+=0x64) {
+  if((s32)slot[0]==1) { if((s32)slot[2]==2) return 1; }
  }
  return 0;
 }
@@ -29106,7 +29105,8 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
 void fn_8026BE60(s16 *blk) {
     s16 *p;
     s32 i;
-    s32 x7, x6, x5, x4, x3, x2, x1, x0;
+    s16 x7, x6, x5, x3, x2, x1;
+    s32 x4, x0;
     s32 z13, z12, z11, z10, z5;
     s32 t13, t12, t11, t10, t3, t2, t1, t0;
     s32 tmp7, tmp6, tmp5, tmp4;
@@ -29163,16 +29163,17 @@ void fn_8026BE60(s16 *blk) {
         p[7] = (t0 - tmp7 + 0x8000) >> 16;
     }
 
+    p = blk;
     i = 8;
     while (i--) {
-        x1 = blk[8];
-        x7 = blk[56];
-        x3 = blk[24];
-        x5 = blk[40];
-        x2 = blk[16];
-        x6 = blk[48];
-        x0 = blk[0] << 16;
-        x4 = blk[32] << 16;
+        x1 = p[8];
+        x7 = p[56];
+        x3 = p[24];
+        x5 = p[40];
+        x2 = p[16];
+        x6 = p[48];
+        x0 = p[0] << 16;
+        x4 = p[32] << 16;
         z12 = x1 - x7;
         z10 = x5 - x3;
         z13 = x3 + x5;
@@ -29192,15 +29193,15 @@ void fn_8026BE60(s16 *blk) {
         t1 = t11 + t12;
         t2 = t11 - t12;
 
-        blk[0] = (t0 + tmp7 + 0x200000) >> 22;
-        blk[8] = (t1 + tmp6 + 0x200000) >> 22;
-        blk[16] = (t2 + tmp5 + 0x200000) >> 22;
-        blk[24] = (t3 + tmp4 + 0x200000) >> 22;
-        blk[32] = (t3 - tmp4 + 0x200000) >> 22;
-        blk[40] = (t2 - tmp5 + 0x200000) >> 22;
-        blk[48] = (t1 - tmp6 + 0x200000) >> 22;
-        blk[56] = (t0 - tmp7 + 0x200000) >> 22;
-        blk++;
+        p[0] = (t0 + tmp7 + 0x200000) >> 22;
+        p[8] = (t1 + tmp6 + 0x200000) >> 22;
+        p[16] = (t2 + tmp5 + 0x200000) >> 22;
+        p[24] = (t3 + tmp4 + 0x200000) >> 22;
+        p[32] = (t3 - tmp4 + 0x200000) >> 22;
+        p[40] = (t2 - tmp5 + 0x200000) >> 22;
+        p[48] = (t1 - tmp6 + 0x200000) >> 22;
+        p[56] = (t0 - tmp7 + 0x200000) >> 22;
+        p++;
     }
 }
 
@@ -33216,7 +33217,8 @@ if(M2C_FIELD(cbarg,s32*,0x2038)!=8) fn_802709C0((s32)cbarg,M2C_FIELD(cbarg,s32*,
 }
 return 0;
 }
-obj=M2C_FIELD((u8*)state+(id-0xBC)*4,s32*,0x40);
+cb=(void(*)(void*,s32))M2C_FIELD((u8*)state+(id-0xBC)*4,s32*,0x40);
+obj=(s32)cb;
 if(obj) {
 cbarg=M2C_FIELD(state,void**,0x154);
 cb=M2C_FIELD(state,void(**)(void*,s32),0x150);
