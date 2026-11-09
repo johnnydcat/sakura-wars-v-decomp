@@ -5592,7 +5592,8 @@ s32 fn_802E4AAC(void *arg0, void *arg1, void *arg2) {
 extern u8 lbl_803D7E88[];
 struct F { u8 hi:3; u8 inh:1; u8 lo:4; };
 u8 r8, r9;
-u16 v0, v2;
+u16 v2, v0;
+s32 c;
 if (arg0 == 0) {
 v0=M2C_FIELD(arg1,u16*,0); v2=M2C_FIELD(arg1,u16*,2);
 M2C_FIELD(arg2,u16*,0)=v0; M2C_FIELD(arg2,u16*,2)=v2;
@@ -5621,7 +5622,8 @@ M2C_FIELD(arg2,u16*,8)=M2C_FIELD(arg1,u16*,8);
 ((struct F *)((u8 *)arg2 + 8))->inh = 0;
 return (s32)arg2;
 }
-switch (lbl_803D7E88[(u8)(r9 + (r8 - 1) * 3 - 1)]) {
+c = lbl_803D7E88[(u8)(r9 + (r8 - 1) * 3 - 1)];
+switch (c) {
 case 1:
 v0=M2C_FIELD(arg0,u16*,0); v2=M2C_FIELD(arg0,u16*,2);
 M2C_FIELD(arg2,u16*,0)=v0; M2C_FIELD(arg2,u16*,2)=v2;
@@ -13544,6 +13546,12 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 
 #pragma push
 #pragma opt_lifetimes off
+static inline u16 fn_802F95A8_open(u8 *p) {
+    u16 fn_802F1310(s32, void *);
+    M2C_FIELD(p,u16*,8)=0x29a;
+    return fn_802F1310(3,p);
+}
+
 void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     M2C_UNK memset(void*,s32,s32);
