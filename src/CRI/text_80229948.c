@@ -44627,6 +44627,18 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
 
 #pragma use_lmw_stmw reset
 
+static inline s32 IsoSegLen_8028A7F0(s8 *a, s8 *seps) {
+    s32 len;
+    s8 *s;
+    for (len = 0; *a != 0; a++, len++) {
+        for (s = seps; *s != 0; s++) {
+            if (*a == *s) {
+                return len;
+            }
+        }
+    }
+    return len;
+}
 static inline s8 *IsoFindSep_8028A7F0(s8 *s, s8 c) {
     for (; *s != 0; s++) {
         if (c == *s) {
