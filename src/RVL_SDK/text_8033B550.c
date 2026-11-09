@@ -1492,8 +1492,7 @@ static inline s32 IosSendRequestSync(void *r) {
     return result;
 }
 static inline s32 IpcQueueWrap(s32 base, u32 head, u32 tail) {
-    s32 n = base - head;
-    return n + tail;
+    return (s32)(base - head) + (s32)tail;
 }
 static inline void AddReqInfo(u32 req, s32 fd) {
     s32 i;
@@ -2658,8 +2657,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = 0 * 16 - __responses_804E7FC0[0];
-          full = full + __responses_804E7FC0[1];
+          full = IpcQueueWrap(0, __responses_804E7FC0[0], __responses_804E7FC0[1]);
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
         }
@@ -2676,8 +2674,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         } else {
           if (__mailboxAck_8056F810 > 0) {
             if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-              empty = 0 * 16 - __responses_804E7FC0[0];
-              empty = empty + __responses_804E7FC0[1];
+              empty = IpcQueueWrap(0, __responses_804E7FC0[0], __responses_804E7FC0[1]);
             } else {
               empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
             }
