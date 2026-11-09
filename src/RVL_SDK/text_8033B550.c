@@ -10128,7 +10128,7 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
  s32 *entry;
- u8 *s;
+ char *s;
  s32 n;
  s32 *dst;
  u32 j;
@@ -10144,12 +10144,12 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  entry=arg2+arg1;
  while(--arg1, --entry, arg1>=0) {
  if(arg1<2 || arg1%2) {
- s=(u8*)*entry;
- top-=strlen((char*)s)+1;
- strcpy((char*)top,(char*)s);
+ s=(char*)*entry;
+ top-=strlen(s)+1;
+ strcpy((char*)top,s);
  *entry=top-base;
  } else {
- s=(u8*)*entry;
+ s=(char*)*entry;
  top-=fn_80220720(s)*4+1;
  fn_8034D3B0((s8*)top,(s8*)s);
  *entry=top-base;
@@ -15908,9 +15908,10 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
  u32 fn_80359390(void);
  s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
  void GetTypeCallback(s32,s32);
- u8 *base=(u8 *)Packet_804F72E0;
  u32 reg;
+ u8 *base;
  reg=*(volatile u32 *)0xCD006434;
+ base=(u8 *)Packet_804F72E0;
  if((reg&0xC0000000U)==0xC0000000U) {
   s32 chan;
   u32 sr;
@@ -15990,17 +15991,6 @@ void fn_80359D50(void *alarm, void *context) {
         packet->chan = -1;
     }
 }
-
-typedef struct SICommBlock {
-    SiPacket packet[4];
-    s64 transferTime[4];
-    s64 typeTime[4];
-    u8 alarm[4][0x30];
-    u32 cmd[4];
-    u32 cmdFix[4];
-    u32 stamp[4];
-    void (*cb[4][4])(s32, u32);
-} SICommBlock;
 
 #pragma push
 #pragma dont_inline on
