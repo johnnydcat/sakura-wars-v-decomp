@@ -8,6 +8,7 @@ static inline void BteCopy3B(u8 *dst, const u8 *src) {
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
 typedef void *BteArg784C;
+typedef u32 BteArgE180;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
@@ -1514,12 +1515,12 @@ u8 *base=lbl_804D8B74;
 if(M2C_FIELD(base,void (**)(s32,void *),0x50)==0) return 11;
 if(arg2[0]==0) {
 fn_802D8E14(base+0xF8,arg0);
-lbl_804D8B74[0xFE]=arg1[0];lbl_804D8B74[0xFF]=arg1[1];lbl_804D8B74[0x100]=arg1[2];
+BteCopy3B(base+0xFE,arg1);
 if(((u8 (*)(void *,s32))fn_802E347C)(arg0,(s32)fn_802DAB74)==1) return 1;
 if((u8)lbl_80570448>=2) fn_802D8780((void *)0x501,lbl_8041AA58);
 }
 fn_802D8E14(event,arg0);
-event[0xFE]=arg1[0];event[0xFF]=arg1[1];event[0x100]=arg1[2];
+BteCopy3B(event+0xFE,arg1);
 fn_8021C474(event+6,(s32)arg2,32);
 event[0x26]=0;
 M2C_FIELD(lbl_804D8B74,void (**)(s32,void *),0x50)(2,event);
