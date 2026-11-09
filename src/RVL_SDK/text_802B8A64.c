@@ -4056,6 +4056,8 @@ break;
 }
 return (u8)changed;
 }
+#pragma global_optimizer reset
+#pragma pop
 
 #pragma opt_propagation off
 void fn_802C0850(u32 arg0, void *arg1) {
