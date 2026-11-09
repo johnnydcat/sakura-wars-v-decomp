@@ -1,12 +1,6 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
-static inline s32 SwapRaw8016E764(s32 v) {
-return ((v<<8)&0xFF0000)|(v<<24)|((v>>8)&0xFF00)|((u32)v>>24);
-}
-static inline u32 SwapSize8016E764(u32 v) {
-return ((v>>24)|((v>>8)&0xFF00)) | ((v<<24)|((v<<8)&0xFF0000));
-}
 extern const char lbl_803C0CA8[];
 extern s32 lbl_8056FF6C;
 extern void *lbl_805709A0;
