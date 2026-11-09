@@ -13972,11 +13972,7 @@ void fn_802FA0B8(void *arg0, void *arg1) {
     if (lbl_804DC788[0x414] >= 4) {
         fn_802D87A0((void *) 0x90003, lbl_8041F464, (u32) arg1);
     }
-    if (M2C_FIELD(arg1, u8 *, 2)) {
-        M2C_FIELD(arg0, u16 *, 0x6A) = M2C_FIELD(arg1, u16 *, 4) - 6;
-    } else {
-        M2C_FIELD(arg0, u16 *, 0x6A) = 0x29A;
-    }
+    M2C_FIELD(arg0, u16 *, 0x6A) = M2C_FIELD(arg1, u8 *, 2) ? M2C_FIELD(arg1, u16 *, 4) - 6 : 0x29A;
     M2C_FIELD(arg1, u8 *, 2) = 0;
     M2C_FIELD(arg1, u8 *, 0x20) = 0;
     M2C_FIELD(arg1, u8 *, 6) = 0;
@@ -13987,9 +13983,9 @@ void fn_802FA0B8(void *arg0, void *arg1) {
         if (M2C_FIELD(arg0, u8 *, 0x6D)) {
             M2C_FIELD(arg0, u8 *, 0x6C) = 3;
             fn_802FB874(arg0, 0);
-            return;
+        } else {
+            M2C_FIELD(arg0, u8 *, 0x6C) = 4;
         }
-        M2C_FIELD(arg0, u8 *, 0x6C) = 4;
     }
 }
 #pragma pop
@@ -15883,7 +15879,7 @@ s32 fn_802FE894(u32 arg0) {
 
 #pragma global_optimizer on
 #pragma opt_strength_reduction off
-u8 fn_802FE9A8(s32 handle, s32 id, s32 type, s32 len, void *val) {
+u8 fn_802FE9A8(s32 handle, BteAttrId id, s32 type, s32 len, void *val) {
     typedef struct { u32 handle; u32 used; u16 num; u16 pad; SdpStoredAttribute attrs[25]; u8 pool[0x160]; } SdpRec;
     extern u8 lbl_804DCBA0[], lbl_8041F960[];
     void *memcpy(void *, const void *, unsigned long);
