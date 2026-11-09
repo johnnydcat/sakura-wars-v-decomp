@@ -2985,50 +2985,21 @@ void fn_80307570(void *arg0) {
     lbl_80570534 = (u32) fn_80307570;
     state = M2C_FIELD(arg0, u32 *, 8);
     switch (state) {
-    case 0:
-    case 1:
-    case 4:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-        break;
-    case 2:
-    case 3:
-    case 5:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 24:
-    case 25:
-    case 26:
-    case 27:
-    case 28:
-    case 29:
-    case 30:
-    case 31:
-    case 32:
-    case 33:
-    case 34:
-    case 35:
-    case 36:
-    case 37:
-    case 38:
-    case 39:
-    case 40:
-    case 41:
-    case 42:
+    case 0: goto skip;
+    case 1: goto skip;
+    case 4: goto skip;
+    case 6: goto skip;
+    case 7: goto skip;
+    case 8: goto skip;
+    case 9: goto skip;
+    case 10: goto skip;
+    case 11: goto skip;
+    case 12: goto skip;
+    case 17: case 18: case 19: case 20: case 21: case 22: case 23:
+        goto skip;
+    case 2: case 3: case 5: case 13: case 14: case 15: case 16:
+    case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31: case 32: case 33:
+    case 34: case 35: case 36: case 37: case 38: case 39: case 40: case 41: case 42:
         a2 = M2C_FIELD(arg0, s32 *, 0x14);
         a1 = M2C_FIELD(arg0, s32 *, 0x10);
         level = OSDisableInterrupts();
@@ -3046,6 +3017,7 @@ void fn_80307570(void *arg0) {
         OSRestoreInterrupts(level);
         break;
     }
+skip:
     switch (M2C_FIELD(arg0, u32 *, 8)) {
     case 1:
         fn_8030C880(0);
@@ -7997,9 +7969,8 @@ M2C_UNK OSClearContext(void *);
 M2C_UNK OSSetCurrentContext(void *);
 M2C_UNK fn_803540A0(u32);
 M2C_UNK fn_80354340(u32);
-extern void *__GXData;
-extern void *__cpReg;
-extern u32 lbl_805705FC;
+ extern void *__GXData;
+ extern u32 lbl_805705FC;
 extern u32 lbl_805705F8;
 extern u32 lbl_805705EC;
 extern s32 lbl_805705F4;
@@ -8197,10 +8168,8 @@ void GXSetGPFifo(void *arg0) {
  unsigned long reg;
  void *data;
  u16 *cp;
- u32 base,count,end,write,read,low,high,size;
+ u32 count,end,write,read,low,high,size,base;
  gx=__GXData;
-
-
  reg=M2C_FIELD(gx,u32*,8)&~1;
  M2C_FIELD(gx,u32*,8)=reg;
  M2C_FIELD(__cpReg,volatile u16*,2)=M2C_FIELD(gx,u32*,8);
@@ -8216,24 +8185,24 @@ void GXSetGPFifo(void *arg0) {
  OSRestoreInterrupts(enabled); return;
  }
  fifo=(GXFifoInfo*)lbl_804E6A60;
- fifo->flags=((GXFifoInfo*)arg0)->flags;
- base=((GXFifoInfo*)arg0)->base;
- end=((GXFifoInfo*)arg0)->end;
- size=((GXFifoInfo*)arg0)->size;
- high=((GXFifoInfo*)arg0)->high;
- low=((GXFifoInfo*)arg0)->low;
- read=((GXFifoInfo*)arg0)->read;
- write=((GXFifoInfo*)arg0)->write;
- count=((GXFifoInfo*)arg0)->count;
- fifo->end=end;
- fifo->size=size;
- fifo->high=high;
- fifo->low=low;
- fifo->read=read;
- fifo->write=write;
- fifo->count=count;
+ M2C_FIELD(fifo,u32*,0x20)=M2C_FIELD(arg0,u32*,0x20);
+ base=M2C_FIELD(arg0,u32*,0);
+ end=M2C_FIELD(arg0,u32*,4);
+ size=M2C_FIELD(arg0,u32*,8);
+ high=M2C_FIELD(arg0,u32*,0xC);
+ low=M2C_FIELD(arg0,u32*,0x10);
+ read=M2C_FIELD(arg0,u32*,0x14);
+ write=M2C_FIELD(arg0,u32*,0x18);
+ count=M2C_FIELD(arg0,u32*,0x1C);
+ M2C_FIELD(fifo,u32*,4)=end;
+ M2C_FIELD(fifo,u32*,8)=size;
+ M2C_FIELD(fifo,u32*,0xC)=high;
+ M2C_FIELD(fifo,u32*,0x10)=low;
+ M2C_FIELD(fifo,u32*,0x14)=read;
+ M2C_FIELD(fifo,u32*,0x18)=write;
+ M2C_FIELD(fifo,u32*,0x1C)=count;
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
- fifo->base=base;
+ M2C_FIELD(fifo,u32*,0)=base;
  cp=__cpReg;
  M2C_FIELD(cp,volatile u16*,0x20)=base;
  cp=__cpReg;
@@ -9283,8 +9252,8 @@ void __GXPEInit(void) {
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
  u8 *gx=__GXData;
- u32 dirty;
- if((dirty=M2C_FIELD(gx,u32*,0x5FC))&1) fn_80315670();
+ u32 dirty=M2C_FIELD(gx,u32*,0x5FC);
+ if(dirty&1) fn_80315670();
  if(dirty&2) fn_80315F20();
  if(dirty&4) {
  u8 *data;
