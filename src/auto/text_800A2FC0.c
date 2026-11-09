@@ -6154,12 +6154,16 @@ extern "C" void fn_800AE0E4(void *arg0) {
 #pragma cplusplus off
 extern const f64 lbl_80571D88;
 typedef union FloatBitsAE144 { f64 d; u32 words[2]; } FloatBitsAE144;
+#pragma push
+#pragma dont_inline off
+#pragma always_inline on
 static inline f32 U32ToFloatAE144(u32 value) {
     FloatBitsAE144 bits;
     bits.words[0] = 0x43300000;
     bits.words[1] = value ^ 0x80000000;
     return (f32)(bits.d - lbl_80571D88);
 }
+#pragma pop
 #pragma global_optimizer off
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
@@ -6541,7 +6545,7 @@ M2C_UNK fn_800AED0C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 0x14) = M2C_FIELD(M2C_FIELD(lbl_805709A0, void **, 0x120), u16 *, 0x42);
     mgr = lbl_805709A0;
     fn_80362BB0(mgr);
-    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), u16 *, 0x42) = arg2 % 65536;
+    M2C_FIELD(M2C_FIELD(mgr, void **, 0x120), s16 *, 0x42) = arg2 % 65536;
     if (arg3) {
         M2C_FIELD(arg0, s32 *, 4) |= 0x8000;
         fn_80362950(lbl_805709A0);
