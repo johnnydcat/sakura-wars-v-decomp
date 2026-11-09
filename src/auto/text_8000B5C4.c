@@ -3133,6 +3133,7 @@ void *fn_8000F2E4(void) {
     return lbl_803B3AD8 + 0xA;
 }
 
+typedef s32 Arg8000F39C;
 s32 fn_8000F2F4(s32 arg0) {
     typedef struct Entry {
         s32 id;
@@ -6345,6 +6346,7 @@ f32 fn_80013D24(s32 arg0, s32 arg1) {
 #pragma global_optimizer off
 #pragma opt_common_subs off
 #pragma fp_contract off
+#pragma opt_propagation off
 extern "C" void fn_80013DC4(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
 extern const f32 lbl_80570E4C, lbl_80570E5C, lbl_80570E78;
 extern s32 lbl_8043B210[24];
@@ -6366,6 +6368,7 @@ M2C_FIELD((u8*)arg0+off,f32*,0x694)=(M2C_FIELD(p,f32*,0x690)-prev)/(f32)(u32)fn_
 }
 }
 }
+#pragma opt_propagation reset
 #pragma pop
 M2C_UNK fn_80013ECC(s32 arg0, f32 farg0) {
     extern const f32 lbl_80570E4C;
@@ -13877,8 +13880,9 @@ extern "C" f32 fn_80023428(void) {
     extern u8 lbl_8056FDC0;
     extern const u8 lbl_803B7918[256];
     extern const f32 lbl_80570FDC;
-    f32 r = fn_80381588(lbl_803B7918[++lbl_8056FDC0]);
-    return lbl_80570FDC * r;
+    u8 i;
+    i = ++lbl_8056FDC0;
+    return lbl_80570FDC * fn_80381588(lbl_803B7918[i]);
 #pragma cplusplus on
 }
 #pragma pop
@@ -15570,7 +15574,7 @@ extern "C" void fn_80027540(void *arg0, f32 arg1) {
     i=0; k=0; off1=0; off2=0;
     for (; i < M2C_FIELD(arg0, s32 *, 0x5C); i += 2, k++) {
         node = M2C_FIELD(arg0, void **, 0x2C);
-        f27 = (f32)k * ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x18));
+        f27 = ReadSwapF32((f32*)((u8*)M2C_FIELD(arg0,void**,0x2C)+0x18)) * (f32)k;
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+off1, f32 *, 0x0) = lbl_80571030;
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+off1, f32 *, 0x4) = lbl_80571030;
         M2C_FIELD((u8*)M2C_FIELD(arg0,void**,0x30)+off1, f32 *, 0x8) = lbl_80571030;
@@ -29788,13 +29792,15 @@ extern "C" void fn_8004B8E0(void *arg0) {
     f32 scale;
     void *obj;
     u32 flags;
+    const void *d;
 
     flags = M2C_FIELD(arg0, u32 *, 0);
     if ((flags & 0x40000000) || !(flags & 0x10000000)) {
         return;
     }
-    raw = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 *, 0xC);
-    scale = fn_80023768(SwapU32_80048E44(raw),
+    d = M2C_FIELD(arg0, void **, 0x2C);
+    raw = M2C_FIELD(d, u32 *, 0xC);
+    scale = fn_80023768(ABDA_SWAP32(raw),
                         M2C_FIELD(arg0, f32 *, 0x34),
                         ReadParticleFloat398CC(arg0, 0x10),
                         ReadParticleFloat398CC(arg0, 0x14));
@@ -45145,17 +45151,17 @@ extern char lbl_803E7708[];
 s32 y;
 void *p;
 s32 x;
-char *base=lbl_803E7708;
+struct { s32 a[4]; s32 b[126]; char s[1]; } *base=(void *)lbl_803E7708;
 s32 *a;
 s32 *b;
 if(M2C_FIELD(arg0,s32 *,4)&0x8000) {
 y=200;
 p=fn_8007F9D4(M2C_FIELD(arg0,s32 *,0x34),-1);
 x=300;
-a=(s32 *)&base[0];
-b=(s32 *)&base[0x10];
+a=base->a;
+b=base->b;
 while(p) {
-fn_8039F0F0((f32)x,(f32)y,&base[0x208],
+fn_8039F0F0((f32)x,(f32)y,base->s,
 M2C_FIELD(p,s32 *,0xA0), a[M2C_FIELD(p,s32 *,0x9C)],
 M2C_FIELD(p,s32 *,0x94),M2C_FIELD(p,s32 *,0x98),
 b[M2C_FIELD(p,s32 *,0xA4)],M2C_FIELD(p,s32 *,0xAC));
