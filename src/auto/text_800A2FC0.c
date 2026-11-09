@@ -1,5 +1,6 @@
 /* Functions from 0x800A2FC0 to 0x800EF3E4, found by decomp-toolkit. */
 #include "common.h"
+typedef void *Arg800B4E48T;
 void fn_800C6094(void *);
 #pragma push
 #pragma dont_inline off
