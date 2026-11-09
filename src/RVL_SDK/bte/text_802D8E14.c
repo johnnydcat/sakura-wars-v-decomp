@@ -1,6 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef u8 BteArg944;
+typedef s8 BteArg944;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
 typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
