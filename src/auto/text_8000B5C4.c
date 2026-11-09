@@ -30315,6 +30315,25 @@ done:
 return;
 }
 #pragma global_optimizer reset
+
+void *fn_8004D0E8(void *arg0) {
+ void fn_80022978();
+ void fn_80022E60(void *);
+ extern u8 lbl_803E65F8[];
+ extern const f32 lbl_80571478;
+ u32 x;
+ u32 **p;
+ fn_80022978(arg0);
+ M2C_FIELD(arg0,void**,4)=lbl_803E65F8;
+ fn_80022E60(arg0);
+ p=M2C_FIELD(arg0,u32***,0x2C);
+ x=*p[0];
+ if(ABDA_SWAP32(x)<1U) { M2C_FIELD(arg0,u32*,0)|=0x40000000; return arg0; }
+ M2C_FIELD(arg0,s32*,0x30)=0;
+ M2C_FIELD(arg0,f32*,0x34)=lbl_80571478;
+ return arg0;
+}
+
 void *fn_8004D178(void *arg0, s32 arg1) {
     M2C_UNK fn_80022A28(void *, s32);
     void fn_8001BB1C();
