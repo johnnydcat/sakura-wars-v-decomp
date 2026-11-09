@@ -19681,8 +19681,8 @@ extern "C" void *fn_800CA060(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
  void *fn_8000D760(s32);
  void *fn_8001480C(void *,s32);
  extern u8 lbl_803ECC30[];
- extern s32 lbl_803ECB90[3];
- extern const f32 lbl_80571FB8,lbl_80571FBC;
+   extern BteLblType lbl_803ECB90;
+  extern const f32 lbl_80571FB8,lbl_80571FBC;
  void *p;
  fn_800D7E74(arg0,arg1);
  M2C_FIELD(arg0,void **,0x10)=lbl_803ECC30;
