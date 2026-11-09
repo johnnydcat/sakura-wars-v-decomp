@@ -1,6 +1,7 @@
 /* Functions from 0x8000B5C4 to 0x8006EDB4, found by decomp-toolkit. */
 #include "common.h"
 void fn_8039F0F0(f32, f32, const char *, ...);
+typedef M2C_UNK Ret803A0F2C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -2293,7 +2294,13 @@ M2C_UNK fn_8000D868(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, u8 **, 0x10) = lbl_803DF4D0;
     M2C_FIELD(arg0, s32 *, 0) = 0x54414247;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1 = arg1 == 0 ? lbl_8056FC50 : arg1;
+    if (arg1 != 0) {
+        goto have;
+    } else {
+        arg1 = lbl_8056FC50;
+    }
+have:
+    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, s16 *, 0x1C) = 0;
     if (arg1 == 0) {
@@ -5250,14 +5257,16 @@ extern "C" s32 fn_800120F4(s32 arg0) {
     s32 i;
     u32 temp_r3;
     u32 len;
-    char *p;
+    u32 p;
+    char *q;
 
     var_r31 = 0x1869F;
     strcpy(sp8, (const char *) arg0);
-    p = sp8;
+    q = sp8;
+    p = (u32) sp8;
     len = strlen(sp8);
-    ((char *)(len + (u32) p))[-4] = '\0';
-    temp_r3 = fn_800145BC(p);
+    ((char *)(len + p))[-4] = '\0';
+    temp_r3 = fn_800145BC(q);
     for (i = 0; i < 0x180; i++) {
         if (temp_r3 == lbl_8043B348[i]) {
             var_r31 = lbl_803B5D08[i].c;
@@ -26587,11 +26596,11 @@ M2C_UNK fn_803A0F2C(void *,void *,void *);
 extern const f32 lbl_80571360;
 u32 start,n;
 s32 changed;
+void *p;
 u32 u24; f32 v20;
 u32 u1C; f32 v18;
 u32 u14; f32 v10;
 u32 uC; f32 v8;
-void *p;
 f32 remain;
 f32 c;
 f32 a;
