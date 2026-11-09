@@ -321,21 +321,14 @@ void *fn_801D7408(void *arg0, s32 arg1) {
 }
 
 void fn_801D7474(void *arg0) {
-    extern F32_80573BE0 lbl_80573BE0;
-    f32 temp_f0;
-    s32 temp_r4;
-    u32 temp_r0;
-    const u32 *src = (const u32 *)((u8 *)arg0 + 4);
+    extern const f32 lbl_80573BE0;
 
-    temp_r0 = *src;
-    temp_r4 = 0;
-    temp_f0 = lbl_80573BE0;
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_r4;
-    M2C_FIELD(arg0, f32 *, 0x38) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x3C) = temp_f0;
-    M2C_FIELD(arg0, s32 *, 0x40) = temp_r4;
-    M2C_FIELD(arg0, f32 *, 0x44) = temp_f0;
-    M2C_FIELD(arg0, u32 *, 4) = temp_r0 & 0xFFFF0000;
+    M2C_FIELD(arg0, s32 *, 0x34) = 0;
+    M2C_FIELD(arg0, f32 *, 0x38) = lbl_80573BE0;
+    M2C_FIELD(arg0, f32 *, 0x3C) = lbl_80573BE0;
+    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    M2C_FIELD(arg0, f32 *, 0x44) = lbl_80573BE0;
+    M2C_FIELD(arg0, u32 *, 4) = M2C_FIELD(arg0, u32 *, 4) & 0xFFFF0000;
 }
 
 #pragma cplusplus on
