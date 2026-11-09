@@ -2104,7 +2104,7 @@ f32 fn_8029D000(Arg8029D000 arg0) {
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
- else if(phase<0x60) value=-(&lbl_803D5610[-0x40])[phase];
+ else if(phase<0x60) value=-lbl_803D5610[phase+-0x40];
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
  result*=M2C_FIELD(arg0,f32 *,0);
@@ -2595,7 +2595,7 @@ void fn_8029E700(void *arg0) {
     s32 fn_802A7B20();
     M2C_UNK fn_803519D0(s32);
     M2C_UNK fn_80351AB0(s32);
-    M2C_UNK fn_8029B690(void *, s32, s32, s32);
+    Ret8029B690 fn_8029B690(void *, s32, s32, s32);
     s32 start;
 
     fn_803519D0(fn_802A7B20() + 0x354);
