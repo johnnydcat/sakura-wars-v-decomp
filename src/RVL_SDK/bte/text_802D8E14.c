@@ -12824,8 +12824,7 @@ void fn_802F770C(u8 *arg0, u32 arg1, u32 arg2) {
 #pragma pop
 
 #pragma push
-#pragma scheduling 750
-#pragma optimization_level 3
+#pragma opt_lifetimes off
 void fn_802F784C(BteArg784C arg0, s32 arg1, u32 arg2, s32 arg3) {
     extern u8 lbl_804DC788[], lbl_8041ED20[];
     void *fn_802F88B0();
