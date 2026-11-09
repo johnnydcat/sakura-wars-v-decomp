@@ -1873,7 +1873,7 @@ M2C_UNK fn_802B1800(void*,s32);M2C_UNK fn_802B1960(s32,s32);
 M2C_UNK fn_80342570(s32,s32);M2C_UNK fn_80342420(s32);s32 fn_80342390(u32,u32,s32);
 void *fn_80342450(s32,s32,s32);M2C_UNK fn_802B1930(s32,s32*,void*);
 s32 pos1;void *block,*nn;GroupLink *link;u32 start,end;s32 ok;
-if(arg0->handle){if(arg0->handle!=0){if(arg0->count)link=&arg0->head;while(arg0->count!=0){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);fn_80342420(arg0->handle);arg0->handle=0;}}
+if(arg0->handle){if(arg0->handle!=0){if(arg0->count)link=&arg0->head;while(arg0->count){CallbackNode *node;CallbackGroup *group=link->next;if(group){node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_80342570(arg0->handle,3);fn_80342420(arg0->handle);arg0->handle=0;}}
 end=arg1+arg2;start=(arg1+3)&~3;
 if(start>end) return 0;
 arg0->handle=fn_80342390(start,end-start,0);
@@ -3292,23 +3292,23 @@ extern "C" s32 fn_8029F7C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         fn_80351AB0(fn_802A7B20() + 0x354);
         return 1;
     }
-    walk = arg0;
-    i = 0;
+    part = arg0;
+    count = 0;
     while (arg2 != 0) {
         if (arg2 & 1) {
             channel = ((FxChannelHost *) arg1)->acquire(arg0);
             fn_803519D0(fn_802A7B20() + 0x354);
-            if (i > 15) {
+            if (count > 15) {
                 fn_80351AB0(fn_802A7B20() + 0x354);
             } else {
-                M2C_FIELD(walk, void **, 0x100) = channel;
-                fn_802A10D0(channel, i);
+                M2C_FIELD(part, void **, 0x100) = channel;
+                fn_802A10D0(channel, count);
                 fn_80351AB0(fn_802A7B20() + 0x354);
             }
         }
         arg2 = (u32) arg2 >> 1;
-        walk = (u8 *) walk + 4;
-        i++;
+        part = (u8 *) part + 4;
+        count++;
     }
     OSRestoreInterrupts(irq);
     part = arg0;
