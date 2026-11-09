@@ -13759,8 +13759,6 @@ void fn_80355780(void) {
 
 #pragma push
 #pragma dont_inline on
-#pragma use_lmw_stmw off
-#pragma optimization_level 4
 #pragma global_optimizer off
 #pragma opt_unroll_loops off
 void PlayRecordCallback_80355790(s32 result,s32 unused){
