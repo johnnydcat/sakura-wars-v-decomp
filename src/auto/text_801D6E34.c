@@ -403,18 +403,18 @@ static inline void *TableEntry_801D76C8(s32 *base, s32 index) {
     return &base[index];
 }
 
-#pragma global_optimizer off
+#pragma global_optimizer on
 void fn_801D76C8(void *arg0) {
-    extern s32 lbl_803C5058[3][7];
+    extern s32 lbl_803C5058[];
     extern f32 lbl_80573BF8;
     f32 scale = lbl_80573BF8;
     Config801D76C8 *config = (Config801D76C8 *)((u8 *)arg0 + 0x48);
 
     config->count = 7;
-    config->first = &lbl_803C5058[0][0];
-    config->second = &lbl_803C5058[1][0];
+    config->first = TableEntry_801D76C8(lbl_803C5058, 0);
+    config->second = TableEntry_801D76C8(lbl_803C5058, 7);
     config->color = 0xC0222D34;
-    config->third = &lbl_803C5058[2][0];
+    config->third = TableEntry_801D76C8(lbl_803C5058, 14);
     config->scale = scale;
 }
 #pragma global_optimizer reset
