@@ -10210,7 +10210,7 @@ extern "C" void fn_801996B4(void *arg0) {
 #pragma opt_common_subs off
 extern "C" void fn_80199718(void *arg0) {
     M2C_UNK fn_801B1148(s32, s32, s32, s32);
-    M2C_UNK fn_801A64EC(void *, s32);
+    M2C_UNK fn_801A64EC(Arg801A64EC, s32);
     f32 fn_800B4758(s32);
     s32 fn_801C11E8(void *);
     void fn_801B6AAC(void *);
