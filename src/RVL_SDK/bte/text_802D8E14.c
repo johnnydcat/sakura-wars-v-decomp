@@ -8481,7 +8481,8 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
 }
 #pragma scheduling reset
 
-#pragma scheduling 750
+#pragma scheduling 604
+#pragma opt_lifetimes off
 s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
