@@ -8409,7 +8409,7 @@ extern s32 __OSRebootParams[7];
 u32 OSGetResetCode(void);
 s32 OSGetArenaHi(void);s32 OSGetArenaLo(void);
 u32 start, size;
-if(!(OSGetResetCode()>>31)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
+if(!(OSGetResetCode()>>31)){ClearMEM2ArenaAll((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
 if(!__OSRebootParams[3] || (__OSRebootParams[3]&0x30000000)){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
 if((u32)OSGetArenaLo()<(u32)__OSRebootParams[3]){
 if((u32)OSGetArenaHi()<=(u32)__OSRebootParams[3]){ClearMEM2ArenaRange((u32)OSGetArenaLo(),(u32)OSGetArenaHi()-(u32)OSGetArenaLo());return;}
@@ -10131,30 +10131,34 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  s32 n;
  s32 *entry;
  u32 j;
- memset(arg0,0,0x2000);
- if(arg1==0) M2C_FIELD(arg0,s32*,8)=0;
+ u32 offset;
+ u8 *base;
+ base=arg0;
+ memset(base,0,0x2000);
+ if(arg1==0) M2C_FIELD(base,s32*,8)=0;
  else {
+ top=base+0x2000;
  n=arg1;
- top=(u8*)arg0+0x2000;
  entry=arg2+arg1;
  while(--arg1, --entry, arg1>=0) {
  if(arg1<2 || arg1%2) {
  u8 *s=(u8*)*entry;
  top-=strlen((char*)s)+1;
  strcpy((char*)top,(char*)s);
- *entry=(s32)(top-(u8*)arg0);
+ *entry=top-base;
  } else {
  u8 *s=(u8*)*entry;
  top-=fn_80220720(s)*4+1;
  fn_8034D3B0((s8*)top,(s8*)s);
- *entry=(s32)(top-(u8*)arg0);
+ *entry=top-base;
  }
  }
- dst=(s32*)((u8*)arg0+((u32)(top-(u8*)arg0)&~3));
+ offset=(u32)(top-base)&~3;
+ dst=(s32*)(base+offset);
  dst-=n+1;
  for(j=0;j<(u32)(n+1);j++) dst[j]=arg2[j];
  dst[-1]=n;
- M2C_FIELD(arg0,s32*,8)=(s32)((u8*)dst-4-(u8*)arg0);
+ M2C_FIELD(base,s32*,8)=(u8*)(dst-1)-base;
  }
  return 1;
 }
@@ -16013,7 +16017,7 @@ s32 SITransfer(s32 chan, void *output, s32 outputBytes, void *input, s32 inputBy
     }
     if (now < delay) {
         OSSetAlarm((u8 *) Packet_804F72E0 + 0xC0 + chan * 0x30, delay - now, fn_80359D50);
-    } else if ((fn_80359B40)(chan, output, outputBytes, input, inputBytes, callback)) {
+    } else if (fn_80359B40(chan, output, outputBytes, input, inputBytes, callback)) {
         OSRestoreInterrupts(enabled);
         return 1;
     }
