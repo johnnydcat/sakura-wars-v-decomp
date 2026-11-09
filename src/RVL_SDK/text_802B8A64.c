@@ -587,7 +587,7 @@ extern u8 lbl_804AC628[];
 #include "stdarg.h"
 extern u8 lbl_804AA480[1872];
 extern s32 lbl_805703B0;
-static inline u8 *WudGetDev802C(u32 i) {
+static inline u8 *WudGetDev802C(u8 i) {
     s32 OSDisableInterrupts(void);
     M2C_UNK OSRestoreInterrupts(s32);
     s32 level;
@@ -6733,9 +6733,9 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-u16 v = arg1[1];
-v |= arg1[2]<<8;
-*(u16*)arg2=v&0x9F1F;
+u16 v = arg1[1] | (arg1[2]<<8);
+v &= 0x9F1F;
+*(u16*)arg2=v;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]&0x80)!=0;
