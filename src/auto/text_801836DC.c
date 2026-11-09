@@ -32307,7 +32307,7 @@ extern "C" s32 fn_80377264(void *,void *);
 #pragma use_lmw_stmw on
 #pragma push
 #pragma opt_propagation off
-s32 fn_801C548C(void *arg0) {
+Ret801C548C fn_801C548C(void *arg0) {
  struct HitList { s32 n; void *items[1]; };
  extern void *lbl_8056FFBC;
  extern void *lbl_80570010;
