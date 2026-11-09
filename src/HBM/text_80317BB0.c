@@ -4793,7 +4793,7 @@ break;
 }
 }
 #pragma opt_lifetimes reset
-#pragma optimization_level 4
+#pragma global_optimizer reset
 
 #pragma dont_inline on
 s32 fn_80322680(s32 arg0, s32 arg1) {
