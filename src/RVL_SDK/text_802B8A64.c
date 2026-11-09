@@ -2112,6 +2112,22 @@ static inline void BtVertexDesc(u8 *arg0, u32 *pa, u32 *pb, u32 baseoff) {
 }
 #pragma pop
 
+static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, s32 xfbMode, u16 dispPosY, u32 *tfbb, u32 *bfbb) {
+    u32 bytesPerLine;
+    u32 xoffInWords;
+    u32 tmp;
+    xoffInWords = (u32)panPosX / 16;
+    bytesPerLine = (u32)wordPerLine * 32;
+    *tfbb = bufAddr + bytesPerLine * panPosY + xoffInWords * 32;
+    *bfbb = (xfbMode == 0) ? *tfbb : *tfbb + bytesPerLine;
+    if (dispPosY % 2 == 1) {
+        tmp = *tfbb;
+        *tfbb = *bfbb;
+        *bfbb = tmp;
+    }
+    *tfbb &= 0x3FFFFFFF;
+    *bfbb &= 0x3FFFFFFF;
+}
 void fn_802BB500(void *obj, void *p1, void *p2, void *p3, void *p4) {
     extern volatile u32 lbl_80570278;
     extern volatile u32 lbl_8057027C;
@@ -12253,8 +12269,8 @@ extern u32 lbl_80570420,lbl_8057041C;
 extern s32 lbl_80570428,lbl_8057042C,lbl_8056F6A4,lbl_8056F6A0;
 extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
 s32 handle;
-u32 mode;
 u32 vid,pid;
+u32 mode;
 u8 *state;
 u8 pool;
 memset(lbl_804D5140,0,0x4c);
@@ -12278,14 +12294,13 @@ M2C_FIELD(lbl_804D5140,s32*,0x18)=0x305;
 state=lbl_804D5140;
 state[0x10]=0;
 state[0x11]=0;
-pid=M2C_FIELD(state,u32*,0x18);
 state[0x12]=0;
 state[0x13]=0;
+pid=M2C_FIELD(state,u32*,0x18);
 vid=M2C_FIELD(state,u32*,0x14);
 if(lbl_80570420==1){
-mode=lbl_8057041C;
-if(mode==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
-else if(mode==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
+if(lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
+else if(lbl_8057041C==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 }else handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 if(handle>=0)lbl_8056F6A4=handle;
 if(handle<0)return;
