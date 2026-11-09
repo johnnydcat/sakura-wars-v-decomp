@@ -2119,7 +2119,8 @@ static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLin
     bytesPerLine = (u32)wordPerLine * 32;
     xoffInWords = (u32)panPosX / 16;
     *tfbb = bufAddr + bytesPerLine * panPosY + xoffInWords * 32;
-    *bfbb = (xfbMode == 0) ? *tfbb : *tfbb + bytesPerLine;
+    *bfbb = (xfbMode == 0) ? *tfbb : (*tfbb + bytesPerLine);
+    (void)0;
     if (dispPosY % 2 == 1) {
         tmp = *tfbb;
         *tfbb = *bfbb;
