@@ -33299,8 +33299,8 @@ extern "C" void fn_800E79F4(void *arg0) {
     case 0:
         M2C_FIELD(arg0, s32 *, 0x268) = 0;
         for (i = 0; i < 0x28; i++) {
-            handle = (fn_801D2958(M2C_FIELD(arg0, s32 *, 0x25C), 1, i) != 0);
-            if (handle) {
+            ok = (fn_801D2958(M2C_FIELD(arg0, s32 *, 0x25C), 1, i) != 0);
+            if (ok) {
                 M2C_FIELD(arg0, s32 *, 0x268) = i + 1;
             }
         }
