@@ -2,6 +2,9 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct { s32 a, b, c; } Triple80070C78;
+typedef struct { Triple80070C78 t; s32 pad[2]; } Entry80070C78;
+typedef struct { s32 hdr0, hdr1; Entry80070C78 e[7]; } AEntries80070C78;
+typedef struct { s32 hdr0, hdr1; Entry80070C78 e[3]; } BEntries80070C78;
 static inline void Copy80070C78(Triple80070C78 *dst, const Triple80070C78 *src) { *dst = *src; }
 extern u8 lbl_803E7C98[];
 extern const Triple80070C78 lbl_803C9750;
@@ -16,6 +19,7 @@ typedef void (Init80070C78::*Method80070C78)();
 extern "C" void fn_80070C78(void) {
  u8 *p=lbl_803E7C98;
  u8 *dst=p;
+ const Triple80070C78 *def=(const Triple80070C78 *)&lbl_803C9750;
  const Triple80070C78 *s0=(const Triple80070C78 *)(p+0x218);
  const Triple80070C78 *s1=(const Triple80070C78 *)(p+0x224);
  const Triple80070C78 *s2=(const Triple80070C78 *)(p+0x230);
@@ -24,7 +28,6 @@ extern "C" void fn_80070C78(void) {
  const Triple80070C78 *s5=(const Triple80070C78 *)(p+0x254);
  const Triple80070C78 *s6=(const Triple80070C78 *)(p+0x260);
  const Triple80070C78 *s7=(const Triple80070C78 *)(p+0x26C);
- const Triple80070C78 *def=(const Triple80070C78 *)&lbl_803C9750;
  *(Triple80070C78 *)(dst+8)=*s0;
  *(Triple80070C78 *)(dst+0x1C)=*s1;
  *(Triple80070C78 *)(dst+0x30)=*s2;
