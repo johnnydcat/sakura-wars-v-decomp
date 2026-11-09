@@ -3133,7 +3133,7 @@ void *fn_8000F2E4(void) {
     return lbl_803B3AD8 + 0xA;
 }
 
-typedef s32 Arg8000F39C;
+typedef const void *Arg8000F39C;
 s32 fn_8000F2F4(s32 arg0) {
     typedef struct Entry {
         s32 id;
