@@ -2,6 +2,7 @@
 #include "common.h"
 typedef struct { u8 b[13]; } BteRec13_802D0650;
 typedef struct { u8 pad[0x1A4]; BteRec13_802D0650 rec[32]; } BteCfg_802D0650;
+typedef struct { u8 pad[0xE8]; u8 data[0xBC]; } BtePre_802D0740;
 static u8 lbl_80419240[8] = { 0 };
 static inline u32 ReadU32BE802D0BC0(const u8 *p) {
     return (((((p[3] << 8) + p[2]) << 8) + p[1]) << 8) + p[0];
@@ -7976,7 +7977,8 @@ s32 fn_802CE200(void) {
  void fn_802D0F90(void*);
  s8 fn_80359300(void);
  u32 zero[4];
- s32 offset,i,level;u32 busy;
+ u32 busy;
+ s32 offset,i,level;
  u8 *base=lbl_804AA480;
  level=OSDisableInterrupts();busy=base[0x6e5];OSRestoreInterrupts(level);
  if(busy)return 3;
