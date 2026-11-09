@@ -562,6 +562,11 @@ struct VObj8032FA10 {
     virtual void s9();
     virtual u32 s10();
 };
+struct Pair8032FA10 {
+    s32 a;
+    s32 b;
+    void Set(s32 x, s32 y) { a = x; b = y; }
+};
 static inline void SetPair8032FA10(s32 *p) {
     p[0] = 0xFF;
     p[1] = 0;
