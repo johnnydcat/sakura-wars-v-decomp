@@ -24,12 +24,6 @@ typedef struct {
     Vec3 src[3];
 } Src;
 
-inline void Vec3Copy(Vec3 *d, const Vec3 *s) {
-    d->x = s->x;
-    d->y = s->y;
-    d->z = s->z;
-}
-
 #pragma opt_common_subs off
 void fn_8007F3BC(void) {
     extern u8 lbl_803E8CC0[];
