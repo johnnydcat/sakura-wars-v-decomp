@@ -2322,6 +2322,7 @@ fn_802DE3E0(p,0x1707,&sp8);
 
 #pragma push
 #pragma global_optimizer on
+#pragma scheduling 604
 void fn_802DCD18(u8 *p, const u8 *q) {
     extern u8 lbl_804D8CA8[], lbl_8041AC00[], lbl_8041AC30[];
     extern u8 *lbl_8056F6D0;
@@ -8350,10 +8351,12 @@ s32 fn_802EC3E0(u32 a) {
 s32 fn_802EC45C(s16 arg0,u32 arg1,u32 arg2,s16 arg3,s16 arg4,u8 arg5,u16 arg6) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void *);
  BtHdrView *h; u8 *p;
+ u32 c0,c1,c2;
  if((h=fn_802D5BC0(2))==0) return 0;
  p=(u8*)(h+1);
+ c0=0x28;c1=4;c2=17;
  h->len=20;h->offset=0;
- *p++=0x28;*p++=4;*p++=17;
+ *p++=c0;*p++=c1;*p++=c2;
  *p++=arg0;*p++=arg0>>8;
  *p++=arg1;*p++=arg1>>8;*p++=arg1>>16;*p++=arg1>>24;
  *p++=arg2;*p++=arg2>>8;*p++=arg2>>16;*p++=arg2>>24;
