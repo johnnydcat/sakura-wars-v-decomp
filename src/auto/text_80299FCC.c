@@ -1264,6 +1264,14 @@ node=(T*)node->next;
 cur->notify(begin,end);
 }
 }
+template <class T> static inline void NotifyRangeNodesNextT(s32 begin, s32 end) {
+T *node;
+for(node=(T*)GetRangeList()->next; node!=(T*)&GetRangeList()->next; ) {
+T *next=(T*)node->next;
+node->notify(begin,end);
+node=next;
+}
+}
 #pragma cplusplus on
 #pragma opt_propagation off
 extern "C" void fn_8029B560(void *arg0, s32 start, s32 size, s32 unused) {
@@ -1284,14 +1292,8 @@ typedef void Ret8029B690;
 extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
-RangeNode *node;
 fn_803519D0(fn_802A7B20()+0x354);
-node=RangeBegin();
-while(node!=RangeEnd()) {
-RangeNode *next=(RangeNode*)node->next;
-node->notify(begin,end);
-node=next;
-}
+NotifyRangeNodesT<RangeNode>(begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -1978,15 +1980,17 @@ s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 elemSize;
     u32 count;
     u32 i;
+    void *node;
 
     level = OSDisableInterrupts();
     p = (u8 *)((arg1 + 3) & ~3);
     elemSize = (arg3 + 3) & ~3;
     count = (u32)(arg2 - (p - (u8 *)arg1)) / elemSize;
+    node = *list;
     for (i = 0; i < count; i++) {
-        void *head = *list;
+        *(void **)p = node;
         *list = p;
-        *(void **)p = head;
+        node = p;
         p += elemSize;
     }
     OSRestoreInterrupts(level);
@@ -3172,7 +3176,6 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
-    s32 zero;
     s32 i;
 
     fn_80298900();
@@ -3195,10 +3198,24 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-    zero = 0;
-    for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + i * 4) = zero;
-    }
+#pragma opt_propagation off
+    M2C_FIELD(arg0, s32 *, 0x100) = 0;
+    M2C_FIELD(arg0, s32 *, 0x104) = 0;
+    M2C_FIELD(arg0, s32 *, 0x108) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x110) = 0;
+    M2C_FIELD(arg0, s32 *, 0x114) = 0;
+    M2C_FIELD(arg0, s32 *, 0x118) = 0;
+    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x120) = 0;
+    M2C_FIELD(arg0, s32 *, 0x124) = 0;
+    M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x130) = 0;
+    M2C_FIELD(arg0, s32 *, 0x134) = 0;
+    M2C_FIELD(arg0, s32 *, 0x138) = 0;
+    M2C_FIELD(arg0, s32 *, 0x13C) = 0;
+#pragma opt_propagation reset
 }
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
