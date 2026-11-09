@@ -27434,7 +27434,7 @@ s32 fn_80046CC4(void) {
     return 0x1B;
 }
 
-typedef M2C_UNK Ret80046DF0;
+typedef void Ret80046DF0;
 void fn_80046CCC(s32 *arg0) {
     Ret80046DF0 fn_80046DF0();
     M2C_UNK fn_8004726C(s32 *);
