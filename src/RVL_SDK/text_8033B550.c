@@ -10424,7 +10424,7 @@ void fn_8034E630(s32 arg0,s32 arg1,s32 *arg2) {
 
 void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top, s32 lineHeight, s8 *text) {
  s32 fn_8034FEF0(const u8*,s32,s32,s32,s32*);
- u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row; s32 currentX; u32 col; s32 shade; s32 off; u32 *rowData;
+ u32 glyph[72]; u32 tile; s32 advance; s32 y, rowOffset; u8 *dst; s32 x; u32 row;
  nextLine:
  if(height-24<top) return;
  x=left;dst=buffer+2*(left+top*width);
@@ -10433,9 +10433,11 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  if(width-48<x){top+=lineHeight;goto nextLine;}
  for(row=0;row<24;row++){tile=(row&7)+(row>>3)*24;glyph[tile]=0;glyph[tile+8]=0;glyph[tile+16]=0;}
  text=((s8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)((const u8*)text,(s32)glyph,0,6,&advance);
- for(rowOffset=0,row=0;row<24;row++,rowOffset+=width){
- rowData=&glyph[(row&7)+(row>>3)*24];
- for(col=0,currentX=x;col<24;col++,currentX++){
+ for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
+ u32 *rowData=&glyph[(row&7)+(row>>3)*24];
+ s32 currentX; u32 col;
+ for(currentX=x,col=0;col<24;currentX++,col++){
+ s32 shade; s32 off;
  shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
  if(shade){off=2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
  shade = (shade*239)/255; dst[off]=shade/15+16;
@@ -13761,7 +13763,6 @@ void fn_80355780(void) {
 #pragma optimization_level 4
 #pragma global_optimizer off
 #pragma opt_unroll_loops off
-#pragma use_frame_pointer off
 void PlayRecordCallback_80355790(s32 result,s32 unused){
 extern u8 lbl_80435360[];
 extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
