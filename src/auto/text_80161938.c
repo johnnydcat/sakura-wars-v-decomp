@@ -4273,7 +4273,7 @@ M2C_UNK fn_8016A040(const s32 *arg0, s32 *arg1, s32 arg2) {
  }
 }
 #pragma opt_common_subs reset
-#pragma global_optimizer on
+#pragma global_optimizer off
 s32 fn_8016A260(s32 address, void *arg1, void *input2) {
 M2C_UNK fn_803AD26C(void *);
 u64 fn_803AD5E0(ScriptPair16D1F8 *, s32);
