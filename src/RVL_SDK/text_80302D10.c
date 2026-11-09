@@ -4764,14 +4764,18 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-s32 result, next, offset, index;
-DVDAsyncRequest *entry, *block;
 char *messages=lbl_804210D0;
-u8 *requests=(u8 *)lbl_804E6160;
+DVDAsyncRequest *block;
+DVDAsyncRequest *entry;
+u8 *base;
+s32 offset,index,result,next;
+s32 active;
+base=(u8*)lbl_804E6160;
+active=1;
 index=lbl_80570560;
-lbl_80570558=1;
+lbl_80570558=active;
 offset=index<<5;
-entry=(DVDAsyncRequest *)(requests+offset);
+entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -4781,9 +4785,9 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(s32 *)((u32)requests+offset)=(s32)arg1;
-entry->active=1;
-entry->busy=1;
+*(s32*)((u8*)lbl_804E6160+offset)=(s32)arg1;
+entry->active=active;
+entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
