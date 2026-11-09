@@ -152,6 +152,7 @@ static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u3
 extern void *BootInfo_805706F0;
 M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
+extern u8 lbl_804EEE20[];
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
 static inline void RotatePairD690(Vec2D690 *out, const Vec2D690 *v, f32 c, f32 s) { f32 x=v->x, y=v->y; out->x=x*c+y*s; out->y=y*c-x*s; }
@@ -11085,7 +11086,7 @@ s32 fn_803503F0(void *arg0) {
 #pragma opt_propagation off
 M2C_UNK fn_803505D0(const u8 *arg0, void **arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
 extern void *lbl_80570730;
-u8 *font; s32 glyph; s32 sheet, rem, row, col; M2C_UNK result;
+u8 *font; s32 glyph; s32 col, row, rem, sheet; M2C_UNK result;
 result = ((M2C_UNK (*)(s32,const u8*,u8**,s32*))lbl_80570730)(fn_8034F730(),arg0,&font,&glyph);
 sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
@@ -14347,19 +14348,21 @@ unsigned char file[0x8C];
 s32 ret;
 s32 opened=0;
 ret=fn_80346BC0(lbl_80435558,63,0);
-if(ret!=0 && ret!=-6) goto end;
+if(ret==0 || ret==-6) {
 ret=fn_80347D80((s32)lbl_80435558,file,2);
-if(ret!=0) goto end;
+if(ret==0) {
 opened=1;
 ret=ESP_InitLib();
-if(ret!=0) goto end;
+if(ret==0) {
 memset(title,0,32);
 ret=ESP_GetTitleId(title);
-if(ret!=0) goto end;
+if(ret==0) {
 ret=fn_803472B0((s32 *)file,(s32)title,32);
-if(ret<0) goto end;
-if(ret!=32) ret=-8; else ret=0;
-end:
+if(ret>=0) { if(ret!=32) ret=-8; else ret=0; }
+}
+}
+}
+}
 if(opened) fn_80347F90(file);
 if(ret==0) return 1;
 return 0;
@@ -14962,10 +14965,10 @@ void fn_80357DC0(u32 arg0) {
  item=(u16*)(base+offset);
  first=(u16*)(base+6);
  last=first+ItemNumTotal_80570810;
+ end=*last;
  p=item;
  p+=1;
  size=item[1]-item[0]+2;
- end=*last;
  memmove(item,p,item[0]-(offset+2));
  for(p=last-1;p>=first;--p) {
  if(p<item) *p=*p-2; else *p=*p-size;
