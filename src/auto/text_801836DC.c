@@ -3,7 +3,7 @@
 #include "common.h"
 typedef void VOID;
 typedef const void *Arg801A64EC;
-typedef s32 Ret801BC0DC;
+typedef void Ret801BC0DC;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
