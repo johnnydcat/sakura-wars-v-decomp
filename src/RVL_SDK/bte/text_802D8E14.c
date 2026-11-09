@@ -987,11 +987,6 @@ void fn_802D9AB0(void) {
  }else if(M2C_FIELD(lbl_804D8AF8,s32*,8)==0)fn_802E3564();
 }
 
-static inline void bte_set_event(u8 *p, u16 event, u8 status)
-{
-  p[14] = status;
-  M2C_FIELD(p, u16 *, 0) = event;
-}
 #pragma push
 #pragma optimization_level 4
 #pragma scheduling reset
