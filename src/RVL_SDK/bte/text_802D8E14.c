@@ -263,11 +263,6 @@ static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
     p->offset = offset;
 }
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
-static inline void BteCopyRev22(u8 *dst, const u8 *address, const u8 *key) {
-    s32 i;
-    for (i = 0; i < 6; i++) dst[i] = address[5 - i];
-    for (i = 0; i < 16; i++) dst[6 + i] = key[15 - i];
-}
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
 typedef struct BteFlowSpecFields { u8 qos_flags; u8 service_type; u32 token_rate; u32 token_bucket_size; u32 peak_bandwidth; u32 latency; u32 delay_variation; } BteFlowSpecFields;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
