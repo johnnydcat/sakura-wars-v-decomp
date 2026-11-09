@@ -602,7 +602,7 @@ static inline void ClearField248Bits(s32 mask) {
         if (flag == 0) {
             sum = neg + cur;
             if (flag == 0) {
-                M2C_FIELD(lbl_8056FF68, s32 *, 0x248) = sum;
+                M2C_FIELD(p, s32 *, 0x248) = sum;
             }
         }
     }
@@ -20807,6 +20807,7 @@ void fn_80112F6C(void *arg0) {
     u8 *r29;
     s32 i;
     u8 *p;
+    s32 off;
     u8 *q;
     s32 j;
 
@@ -20816,13 +20817,14 @@ void fn_80112F6C(void *arg0) {
         obj = (void *)fn_8019F2E8(lbl_8056FFBC + 0x64, i, 0);
         if (obj != NULL) {
             j = i - 1;
-            q = (u8 *)arg0 + j * 0x2C;
+            off = j * 0x2C;
+            q = (u8 *)arg0 + off;
             M2C_FIELD(q, f32 *, 0xA0) = M2C_FIELD(obj, f32 *, 0xBC);
             M2C_FIELD(q, f32 *, 0xA4) = M2C_FIELD(obj, f32 *, 0xC0);
             M2C_FIELD(q, f32 *, 0xA8) = M2C_FIELD(obj, f32 *, 0xC4);
             M2C_FIELD(q, f32 *, 0xAC) = M2C_FIELD(obj, f32 *, 0xC8);
-            fn_803A1240((u8 *)arg0 + j * 0x2C + 0xB0, (u8 *)obj + 0xBC, (u8 *)M2C_FIELD(arg0, void **, 0x4C) + 0xBC);
-            M2C_FIELD(p, f32 *, 0x70) = fn_803A1194((u8 *)arg0 + j * 0x2C + 0xB0);
+            fn_803A1240((u8 *)arg0 + off + 0xB0, (u8 *)obj + 0xBC, (u8 *)M2C_FIELD(arg0, void **, 0x4C) + 0xBC);
+            M2C_FIELD(p, f32 *, 0x70) = fn_803A1194((u8 *)arg0 + off + 0xB0);
             M2C_FIELD(p, s32 *, 0x94) = 1;
         } else {
             M2C_FIELD(p, f32 *, 0x7C) = lbl_805727EC;
@@ -20839,13 +20841,14 @@ void fn_80112F6C(void *arg0) {
         p += 0x2C;
     }
     for (i = 6; i > 0; i--) {
-        q = (u8 *)arg0 + i * 0x2C;
+        off = i * 0x2C;
+        q = (u8 *)arg0 + off;
         if (M2C_FIELD(q, f32 *, 0x9C) < M2C_FIELD(q, f32 *, 0x70)) {
             p = (u8 *)arg0 + (i - 1) * 0x2C + 0x98;
             fn_8037EDD0((s32)sp28, (s32)p, 0x2C);
-            r23 = p;
-            p = q + 0x98;
-            fn_8037EDD0((s32)r23, (s32)p, 0x2C);
+            q = p;
+            p = (u8 *)arg0 + off + 0x98;
+            fn_8037EDD0((s32)q, (s32)p, 0x2C);
             fn_8037EDD0((s32)p, (s32)sp28, 0x2C);
             i = 7;
         }
