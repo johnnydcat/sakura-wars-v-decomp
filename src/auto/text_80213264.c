@@ -186,23 +186,6 @@ success=0;fn_8009429C(arg0,&success);return;
 }
 
 #pragma cplusplus on
-extern "C" static inline void SaveSlotSetName(void *obj, const char *name) {
-    void *old;
-    s32 len;
-    void *fn_803ACD98(void **, const char *, s32, s32);
-    void fn_8037D0E8(void *, s32);
-    s32 strlen(const char *);
-    old = M2C_FIELD(obj, void **, 0xbc);
-    if (old && --M2C_FIELD(old, s32 *, 8) == 0) fn_8037D0E8(old, 0);
-    if (name && *(const s8 *)name) {
-        len = strlen(name);
-        if (name == 0 || len <= 0) old = 0;
-        else old = fn_803ACD98((void **)((u8 *)obj + 0xbc), name, len, 0);
-        M2C_FIELD(obj, void **, 0xbc) = old;
-    } else {
-        M2C_FIELD(obj, void **, 0xbc) = 0;
-    }
-}
 #pragma opt_dead_assignments off
 #pragma opt_dead_code off
 #pragma opt_propagation off
