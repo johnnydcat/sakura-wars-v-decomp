@@ -650,7 +650,8 @@ node=(void*)fn_803427D0(lbl_804E73B8[0],0xC);
 if((s32)node!=0) {
 insert=node;
 if((s32)node!=0) { M2C_FIELD(node,s32*,0)=0; M2C_FIELD(node,s32*,4)=0; M2C_FIELD(node,void**,8)=value; }
-fn_803311B0((u8*)arg0+0xC,(end=(u8*)arg0+0x10,&end),insert);
+end=(u8*)arg0+0x10;
+fn_803311B0((u8*)arg0+0xC,&end,insert);
 }
 }
 }
@@ -1075,18 +1076,18 @@ extern "C" void *fn_8032B2C0(void *,void *,void *);
 extern "C" void *fn_8032B880(void *,void *,void *);
 extern "C" void *fn_8032CCD0(void *,void *,void *);
 extern "C" void *fn_80324FA0(void *,void *,void *);
-static inline void *New80326A(void *arg1) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p) p=fn_8032A2D0(p,arg1); return p; }
-static inline void *New80326B(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p) p=fn_8032B2C0(p,arg1,&r); return p; }
-static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p) p=fn_8032B880(p,arg1,&r); return p; }
-static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p) p=fn_8032CCD0(p,arg1,&r); return p; }
-static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p) p=fn_80324FA0(p,arg1,&r); return p; }
+static inline void *New80326A(void *arg1) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0; }
+static inline void *New80326B(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&r);return p;}return 0; }
+static inline void *New80326C(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&r);return p;}return 0; }
+static inline void *New80326D(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&r);return p;}return 0; }
+static inline void *New80326E(void *arg1, Resource80326 r) { void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&r);return p;}return 0; }
 extern "C" void *fn_80326E60(u32 tag, void *arg1, Resource80326 *arg2) {
 switch(tag) {
-case 0x70616E31: {  void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,arg1);return p;}return 0;}
-case 0x70696331: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,arg1,&copy);return p;}return 0;}
-case 0x74787431: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,arg1,&copy);return p;}return 0;}
-case 0x776E6431: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,arg1,&copy);return p;}return 0;}
-case 0x626E6431: { Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,arg1,&copy);return p;}return 0;}
+case 0x70616E31: { void *a1=arg1; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_8032A2D0(p,a1);return p;}return 0;}
+case 0x70696331: { void *a1=arg1; Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xEC); if(p){if(p)p=fn_8032B2C0(p,a1,&copy);return p;}return 0;}
+case 0x74787431: { void *a1=arg1; Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x100); if(p){if(p)p=fn_8032B880(p,a1,&copy);return p;}return 0;}
+case 0x776E6431: { void *a1=arg1; Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0x104); if(p){if(p)p=fn_8032CCD0(p,a1,&copy);return p;}return 0;}
+case 0x626E6431: { void *a1=arg1; Resource80326 copy; u32 d,c,b,a; a=arg2->a;b=arg2->b;c=arg2->c;d=arg2->d; copy.d=d;copy.c=c;copy.b=b;copy.a=a; void *p=(void *)fn_803427D0(lbl_804E73B8[0],0xD4); if(p){if(p)p=fn_80324FA0(p,a1,&copy);return p;}return 0;}
 }
 return 0;
 #pragma cplusplus reset
@@ -1739,7 +1740,8 @@ void fn_80329000(void *arg0, u32 arg1, s16 arg2) {
                     p = (u8 *)((((v >> 6) & 4) + ((v >> 24) & 0xF) * 0x14) + (M2C_FIELD(arg0, s32 *, 0x58) + (((v >> 18) & 0x3C) + ((v >> 23) & 0x1E0))));
                     c = arg2 < 0 ? 0 : arg2;
                     b = (s16)c > 0xFF ? 0xFF : c;
-                    switch (arg1 & 3) {
+                    arg1 &= 3;
+                    switch (arg1) {
                     case 0: p[0] = b; return;
                     case 1: p[1] = b; return;
                     case 2: p[2] = b; return;
@@ -2258,18 +2260,19 @@ extern "C" void *fn_8032A2D0(void *arg0, void *arg1) {
 #pragma opt_loop_invariants off
 extern "C" void *fn_8032A3F0(void *arg0, s32 arg1) {
     extern u8 lbl_80423F68[];
-    void **it;
+    void *it;
     void *end;
     void *sp8;
+    void *current;
     DtorObj8032 *child;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, void **, 0) = lbl_80423F68;
-        it = M2C_FIELD(arg0, void ***, 0x14);
+        it = M2C_FIELD(arg0, void **, 0x14);
         end = (char *) arg0 + 0x14;
         while (it != end) {
-            void **current = it;
-            it = (void **)*current;
+            current = it;
+            it = M2C_FIELD(it, void **, 0);
             sp8 = current;
             fn_80331160((char *) arg0 + 0x10, &sp8);
             if (M2C_FIELD(current, u8 *, 0xCC) == 0) {
