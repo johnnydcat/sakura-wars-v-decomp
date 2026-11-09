@@ -1,7 +1,7 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef const void *Arg8030BA50;
-typedef M2C_UNK Ret80316400;
+typedef void Ret80316400;
 typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
 static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
 s32 left,available;
