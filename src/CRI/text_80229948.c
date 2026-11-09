@@ -27001,7 +27001,7 @@ extern "C" s32 fn_80264004(void *arg0,u8 *arg1){
  if(count)bits|=next>>(32-count);
  size=M2C_FIELD(arg1,u8**,0x2c)[bits>>22];
  value=size>>4;len=size&15;
- if(value){s32 v=(s32)(bits<<len)>>1;v^=0x80000000;len+=value;value=((u32)v>>31)+(v>>(31-value));}
+ if(value){bits<<=len;s32 v=(s32)bits>>1;v^=0x80000000;len+=value;value=((u32)v>>31)+(v>>(31-value));}
  count+=len;
  if(count>=32){count-=32;current=next<<count;next=*stream++;}
  else current<<=len;
@@ -30134,6 +30134,8 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
     extern void *lbl_80476174[];
     extern const u8 lbl_803D1720[];
     void fn_80286564(void *, s32, u32);
+    void fn_8026C194(void);
+    void fn_8026D804(void);
     s32 *p;
     s32 sp8;
     s32 i;
@@ -30144,18 +30146,19 @@ s32 fn_8026DA70(s32 arg0, void *arg1) {
         for (;;) {
             ((void (*)(void)) -1)();
         }
-    } else {
-        lbl_80476174[0] = arg1;
-        fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
-        p = (s32 *) lbl_80476174[0];
-        p[0] = 0;
-        p[1] = 0;
-        p[2] = 0;
-        M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
-        p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
-        CriInitSlotsDest8026DA70(p,arg0);
     }
-    return CriStart8026DA70();
+    lbl_80476174[0] = arg1;
+    fn_80286564(arg1, 0, (u32)((arg0 - 1) * 0x130 + 0x140) >> 2);
+    p = (s32 *) lbl_80476174[0];
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    M2C_FIELD(*(void *volatile *) &lbl_80476174[0], s32 *, 0xC) = arg0;
+    p = (s32 *) ((u8 *) (*(void *volatile *) &lbl_80476174[0]) + 0x10);
+    CriInitSlotsDest8026DA70(p,arg0);
+    fn_8026C194();
+    fn_8026D804();
+    return 0;
 }
 #pragma opt_dead_code reset
 void fn_8026DBE0(void) {
@@ -31809,10 +31812,10 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s32 carry = arg1 > arg2;
+    s64 sum = (s64) (arg1 > arg2);
 
-    arg1 = arg2;
-    return (((s64) carry + arg0) << 32) | arg1;
+    sum += (s32) arg0;
+    return (sum << 32) | arg2;
 }
 #pragma global_optimizer reset
 
