@@ -5240,7 +5240,7 @@ return 3;
 
 #pragma global_optimizer on
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 void fn_802E3DC0(u8 *arg0) {
  extern u8 lbl_8041BE88[];extern const u8 lbl_805753B8[4],lbl_805753BC[4];
  void fn_802E4258(s32);s32 fn_802EB69C(u8*,u8,u8);s32 fn_802EB7A4(s32,u32,u8*,u8,u8);
@@ -13551,12 +13551,6 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 
 #pragma push
 #pragma opt_lifetimes off
-static inline u16 fn_802F95A8_open(u8 *p) {
-    u16 fn_802F1310(s32, void *);
-    M2C_FIELD(p,u16*,8)=0x29a;
-    return fn_802F1310(3,p);
-}
-
 void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     M2C_UNK memset(void*,s32,s32);
