@@ -11878,7 +11878,7 @@ void fn_802D6E30(void *arg0, void *node) {
 }
 #pragma peephole reset
 #pragma push
-#pragma global_optimizer off
+#pragma scheduling 603
 void fn_802D6F60(void) {
     extern u8 lbl_804AC628[];
     s32 OSEnableInterrupts(void);
