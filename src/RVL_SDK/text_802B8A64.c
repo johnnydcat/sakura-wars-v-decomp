@@ -7953,6 +7953,22 @@ s32 fn_802CE160(void) {
 }
 
 #pragma push
+#pragma dont_inline off
+M2C_UNK memcpy(void*,void*,s32);
+extern u32 lbl_805703BC;
+static inline void SetLinkConfig802CE200(u8 *addr, u8 *key, u8 *name) {
+ u16 *words;u32 hi;u16 lo;u16 v;s32 i;u32 checksum;
+ if(addr)memcpy(lbl_804AB1A0,addr,6);
+ if(key)memcpy(lbl_804AB1A0+6,key,16);
+ if(name)memcpy(lbl_804AB1A0+0x16,name,0x40);
+ hi=lbl_805703BC>>16;lo=lbl_805703BC;
+ words=(u16*)lbl_804AB1A0;
+ for(i=0;i<64;i++){v=*words++;hi+=v;lo+=~v;}
+ checksum=(hi<<16)|lo;
+ memcpy(lbl_804AB1A0+0x80,&checksum,4);
+}
+#pragma pop
+#pragma push
 #pragma global_optimizer on
 s32 fn_802CE200(void) {
  s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
@@ -7968,16 +7984,17 @@ s32 fn_802CE200(void) {
  for(i=0,offset=0;i<6;i++,offset+=0x60)if((base+offset)[0x4fd]==1)fn_802D0F90(base+offset+0x4e4);
  if(lbl_8056F638){
  if(fn_80359300()==0){
- u16 *p;
- u32 sum;u16 inverse;
+ u8 *addr,*key,*name;
+ u16 *words;u32 hi;u16 lo;u16 v;
  zero[0]=0;zero[1]=0;zero[2]=0;zero[3]=0;
- memcpy(lbl_804AB1A0,zero,0);
- memcpy(lbl_804AB1A0+6,zero,16);
- memcpy(lbl_804AB1A0+22,zero,0);
- p=(u16*)lbl_804AB1A0;
- sum=lbl_805703BC>>16;inverse=lbl_805703BC;
- for(i=0;i<64;i++){sum+=*p;inverse+=~*p;p++;}
- checksum=(sum<<16)|inverse;
+ addr=0;key=(u8*)zero;name=0;
+ if(addr)memcpy(lbl_804AB1A0,addr,6);
+ if(key)memcpy(lbl_804AB1A0+6,key,16);
+ if(name)memcpy(lbl_804AB1A0+0x16,name,0x40);
+ hi=lbl_805703BC>>16;lo=lbl_805703BC;
+ words=(u16*)lbl_804AB1A0;
+ for(i=0;i<64;i++){v=*words++;hi+=v;lo+=~v;}
+ checksum=(hi<<16)|lo;
  memcpy(lbl_804AB1A0+0x80,&checksum,4);
  return 100;
  }
@@ -10463,8 +10480,7 @@ r=AppendArchivePath5(arg2,r,(s8*)p2,arg3);
 }
 r=AppendArchivePath5(arg2,r,(s8*)p1,arg3);
 }
-r=AppendArchivePath5(arg2,r,(s8*)p0,arg3);
-return r;
+return AppendArchivePath5(arg2,r,(s8*)p0,arg3);
 }
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset
