@@ -47704,7 +47704,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma opt_lifetimes off
-typedef u8 *Arg80292680;
+typedef s32 Arg80292680;
 s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,Arg80292680 arg4,s32 arg5) {
 s32 fn_80291C34(u8*,s32,u16*,u16*,u16*);
 u8 *key;
