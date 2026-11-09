@@ -2612,14 +2612,14 @@ fn_8022ED38(M2C_FIELD(p,void**,4),(s32)(device+16),M2C_FIELD(p,s32*,0x30),sp14,(
 if(fn_8022F074(M2C_FIELD(p,void**,4))==4){fn_8022EE88(M2C_FIELD(p,void**,4));status=-1;}else status=0;
 }
 if(status<0){
-{ void *entry; u16 serial;
+{ void *entry; s32 index; u16 serial;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 serial=M2C_FIELD(lbl_8044ED38,u16*,6)+1;
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=0;
 M2C_FIELD(entry,u16*,2)=serial;
 M2C_FIELD(entry,s32*,4)=(s32)p;M2C_FIELD(entry,s32*,8)=-1;
 M2C_FIELD(lbl_8044ED38,u16*,6)=serial;
-M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
+M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=++index;
 }
 if(p){
 for(;;){
@@ -2630,26 +2630,26 @@ fn_8022CC3C();
 if((s32)M2C_FIELD(p,u8*,1)==2)fn_8022BF7C(p);
 if(M2C_FIELD(p,void**,4)){M2C_FIELD(p,u8*,0)=0;handle=M2C_FIELD(p,void**,4);M2C_FIELD(p,void**,4)=0;fn_8022EE88(handle);fn_8022EA50(handle);}
 memset(p,0,0x34);
-{ void *entry;
+{ void *entry; s32 index; u16 serial;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 
 M2C_FIELD(entry,u8*,0)=3;M2C_FIELD(entry,u8*,1)=1;
 M2C_FIELD(entry,u16*,2)=M2C_FIELD(lbl_8044ED38,u16*,6);
 M2C_FIELD(entry,s32*,4)=(s32)p;M2C_FIELD(entry,s32*,8)=-1;
 
-M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
+M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=++index;
 }
 }
 p=0;
 }}
-{ void *entry;
+{ void *entry; s32 index; u16 serial;
 index=lbl_8044ED58%16; entry=lbl_8044EC38+index*16;
 
 M2C_FIELD(entry,u8*,0)=2;M2C_FIELD(entry,u8*,1)=1;
 M2C_FIELD(entry,u16*,2)=M2C_FIELD(lbl_8044ED38,u16*,4);
 M2C_FIELD(entry,s32*,4)=(s32)arg0;M2C_FIELD(entry,s32*,8)=arg1;
 
-M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=index+1;
+M2C_FIELD(entry,s32*,12)=-1;lbl_8044ED58=++index;
 }
 fn_802371E8();return p;
 }
@@ -47735,7 +47735,7 @@ fn_80291C34(input,4,&a,&b,&c);
 selector=(s16)a%9;
 params[1]=b;params[3]=c;params[0]=(s32)b>>8;params[2]=(s32)c>>8;
 }
-if(arg4!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](key,params,output);
+if(arg4!=0 && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](key,params,output);
 state=selector+j;
 for(k=0;k<arg5;k++){
 dst[k]=output[k]^dst[k];
