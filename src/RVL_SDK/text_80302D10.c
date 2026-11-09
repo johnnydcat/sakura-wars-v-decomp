@@ -7711,7 +7711,7 @@ void __GXInitGX(void) {
     void fn_803140A0(u32);
     void fn_803140C0(u32);
     u32 fn_803140F0(f32);
-    void fn_803141C0();
+    void fn_803141C0(u8 *, u32);
     void fn_80314240(s32, u8 *, s32, u8 *);
     void fn_80314430(s32);
     void fn_803146F0(void);
@@ -11394,7 +11394,7 @@ void fn_80316E10(s32 arg0, s32 arg1) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_80313B40(void);
-    void *const gx = __GXData;
+    s32 *gx = (s32 *)__GXData;
 
     if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
         fn_80313770();
