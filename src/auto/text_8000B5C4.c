@@ -3915,6 +3915,8 @@ return 0;
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma dont_inline on
+#pragma cplusplus on
+#pragma dont_inline on
 extern "C" s32 fn_80010514(const void *arg0) {
  void fn_80379EB8(u8 *, ...);
  M2C_UNK fn_8000ECA8(const void *, ...);
@@ -3942,7 +3944,7 @@ extern "C" s32 fn_80010514(const void *arg0) {
  lbl_8056FC9C = 0;
  lbl_8056FC90 = x;
  lbl_8056FC94 = y;
- size = n * 0x3C + b * a + 0x10D0;
+ size = b * a + n * 0x3C + 0x10D0;
  fn_8000ECA8(lbl_803B3F30, size, fn_8000F60C(3));
  if (size > fn_8000F60C(3)) {
   fn_80379EB8((u8 *)lbl_803B3F30 + 0x2F);
@@ -3967,6 +3969,7 @@ extern "C" s32 fn_80010514(const void *arg0) {
  return 1;
 #pragma dont_inline reset
 }
+#pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -13656,10 +13659,6 @@ M2C_UNK fn_80022E7C(void *arg0, f32 *arg1, s32 arg2, const f32 *arg3, f32 *arg4)
 }
 
 #pragma opt_strength_reduction reset
-static inline void VecAdd_80022F6C(const f32 *a, const f32 *b, f32 *out) {
- f32 x = a[0] + b[0], y = a[1] + b[1], z = a[2] + b[2];
- out[0] = x; out[1] = y; out[2] = z;
-}
 M2C_UNK fn_80022F6C(void *arg0, void *arg1, s32 type, void *arg3, s32 arg4) {
  M2C_UNK fn_8039E338(s32,s32,s32);
  M2C_UNK fn_8039E544();
@@ -16387,7 +16386,6 @@ fn_8039F828(arg1,q); return 1;
 #pragma cplusplus on
 #pragma global_optimizer off
 extern "C" void *fn_800299FC(void *arg0,void *arg1,M2C_UNK arg2,M2C_UNK arg3) {
-
 void fn_8002A190(void *,s32);
 s32 fn_8037D2CC(s32,s32,s32);
 extern s32 lbl_8056FDA0;
@@ -16403,13 +16401,10 @@ fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
 raw=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8),u32 *,0);
-count=raw<<24;
-count=__rlwimi(count,raw,8,8,15);
-count=__rlwimi(count,raw,24,16,23);
-count=__rlwimi(count,raw,8,24,31);
-if(count>=1) {
-M2C_FIELD(arg0,u32 *,0x34)=count;
-mem=fn_8037D2CC(lbl_8056FDA0,count*16,0);
+raw=__rlwimi(__rlwimi(__rlwimi(raw<<24,raw,8,8,15),raw,24,16,23),raw,8,24,31);
+if(raw>=1) {
+M2C_FIELD(arg0,u32 *,0x34)=raw;
+mem=fn_8037D2CC(lbl_8056FDA0,raw*16,0);
 M2C_FIELD(arg0,s32 *,0x40)=mem;
 if(mem) {
 M2C_FIELD(arg0,s32 *,0x30)=mem;
