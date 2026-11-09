@@ -2118,7 +2118,6 @@ block_4:
 
 #pragma push
 #pragma global_optimizer on
-#pragma peephole off
 f32 fn_8029D000(Arg8029D000 arg0) {
  extern const f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
