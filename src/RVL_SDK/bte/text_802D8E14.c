@@ -1,5 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef u8 BteResult0A24;
 typedef u8 BteArg944;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
@@ -1899,19 +1900,20 @@ void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
 #pragma pop
 
 #pragma push
+#pragma opt_lifetimes off
 #pragma global_optimizer off
 #pragma opt_common_subs off
 u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  u8 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
  M2C_UNK memset(void*,s32,s32);
  u32 data[2];
+ u8 r;
  u8 i;
  u32 bits=arg2;
  s32 second=arg1;
  s32 first=arg0;
  u32 mask;
  u32 bit;
- u8 r;
  i=0;
  memset(data,0,8);
  if(arg3!=0) {
@@ -12011,8 +12013,8 @@ void fn_802F58C8(void *arg0,s32 arg1,u32 arg2){
 }
 #pragma scheduling reset
 #pragma push
-#pragma global_optimizer on
-#pragma opt_common_subs reset
+#pragma opt_lifetimes off
+#pragma opt_propagation off
 void fn_802F59A0(void *arg0,s16 arg1,s32 arg2,u16 arg3) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void *,s32,void *);
@@ -12021,14 +12023,10 @@ if(p==0) {
 if(lbl_804DBFA0[0]>=2U) fn_802D8780((void*)0x80001,lbl_8041EB44);
 return;
 }
-{
-u8 h1=arg1>>8;
-u8 h3=arg3>>8;
 p[0x14]=0;p[0x15]=0;
-p[0x16]=arg1;p[0x17]=h1;
-p[0x18]=arg3;p[0x19]=h3;
+p[0x16]=arg1;p[0x17]=arg1>>8;
+p[0x18]=arg3;p[0x19]=arg3>>8;
 p[0x1a]=0;p[0x1b]=0;
-}
 fn_802F3974(arg0,0,p);
 }
 #pragma pop
