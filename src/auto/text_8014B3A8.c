@@ -4177,7 +4177,7 @@ s32 fn_801532E4(const Items532E4 *arg0) {
 
 #pragma cplusplus on
 extern "C" void fn_8015334C(void *arg0,s32 arg1,s32 arg2,f32 farg0) {
-void fn_80153488(void*,s32);
+Ret80153488 fn_80153488(void*,s32);
 extern const f32 lbl_80572F68;
 fn_801A1818(8,0,1,-1,lbl_80572F68);
 M2C_FIELD(arg0,s32*,0x48)=arg2;
