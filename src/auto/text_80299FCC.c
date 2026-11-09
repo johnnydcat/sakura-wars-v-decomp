@@ -2091,7 +2091,7 @@ block_4:
 
 #pragma push
 #pragma global_optimizer on
-f32 fn_8029D000(void *arg) {
+f32 fn_8029D000(Arg8029D000 arg) {
  extern const f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
  extern const u8 lbl_803D5610[];
