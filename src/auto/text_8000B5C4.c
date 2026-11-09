@@ -45125,14 +45125,6 @@ void fn_8006EB50(void) {
 
 }
 
-static inline void Report8006EB54(f32 x, f32 y, s32 *a, s32 *b, void *p) {
-    void fn_8039F0F0(f32, f32, const char *, ...);
-    fn_8039F0F0(x, y, (const char *) a + 0x208,
-        M2C_FIELD(p, s32 *, 0xA0), a[M2C_FIELD(p, s32 *, 0x9C)],
-        M2C_FIELD(p, s32 *, 0x94), M2C_FIELD(p, s32 *, 0x98),
-        b[M2C_FIELD(p, s32 *, 0xA4)], M2C_FIELD(p, s32 *, 0xAC));
-}
-
 #pragma opt_common_subs off
 void fn_8006EB54(void *arg0) {
 void *fn_8007F9D4(s32, M2C_UNK);
