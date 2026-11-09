@@ -6152,18 +6152,6 @@ extern "C" void fn_800AE0E4(void *arg0) {
 }
 
 #pragma cplusplus off
-extern const f64 lbl_80571D88;
-typedef union FloatBitsAE144 { f64 d; u32 words[2]; } FloatBitsAE144;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 U32ToFloatAE144(u32 value) {
-    FloatBitsAE144 bits;
-    bits.words[0] = 0x43300000;
-    bits.words[1] = value ^ 0x80000000;
-    return (f32)(bits.d - lbl_80571D88);
-}
-#pragma pop
 #pragma global_optimizer off
 void fn_800AE144(void *arg0) {
 M2C_UNK fn_8039E28C();
@@ -28658,11 +28646,11 @@ extern "C" void fn_800DD498(void *arg0) {
     case 6:
         if (fn_800D657C() != 0) {
             if (fn_8000C308() != 0) {
-                CopyStateC8A48(arg0, tbl + 0x30);
+                CopyStateC8A48(arg0, &tbl[0x30]);
                 break;
             }
         } else if (fn_8000C3A8() != 0) {
-            CopyStateC8A48(arg0, tbl + 0x3C);
+            CopyStateC8A48(arg0, &tbl[0x3C]);
             break;
         }
         delta = 0;
@@ -28736,23 +28724,23 @@ extern "C" void fn_800DD498(void *arg0) {
                 switch (id) {
                 case 0:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x48);
+                    CopyStateC8A48(arg0, &tbl[0x48]);
                     break;
                 case 1:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x54);
+                    CopyStateC8A48(arg0, &tbl[0x54]);
                     break;
                 case 2:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x60);
+                    CopyStateC8A48(arg0, &tbl[0x60]);
                     break;
                 case 3:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x6C);
+                    CopyStateC8A48(arg0, &tbl[0x6C]);
                     break;
                 case 4:
                     fn_8000CD34(1, 0, 0);
-                    CopyStateC8A48(arg0, tbl + 0x78);
+                    CopyStateC8A48(arg0, &tbl[0x78]);
                     break;
                 }
             } else {
