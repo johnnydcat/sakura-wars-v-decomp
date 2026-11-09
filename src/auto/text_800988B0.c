@@ -142,10 +142,11 @@ return 1;
 }
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1);
 #pragma push
-#pragma global_optimizer off
+#pragma opt_propagation on
 extern "C" s32 fn_80098BE0(Obj800988B0 *arg0, Msg800988B0 *arg1) {
     M2C_UNK fn_800BC29C(void *, s32, s32);
-    s32 v = arg1->unk8;
+    Msg800988B0 *msg = (Msg800988B0 *)(void *)arg1;
+    s32 v = msg->unk8;
     s32 w = arg0->unk1D0;
     fn_800BC29C(&arg0->sub, w, v);
     return 1;
