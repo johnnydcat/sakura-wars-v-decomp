@@ -3557,6 +3557,8 @@ return 1;
 #pragma global_optimizer reset
 
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma global_optimizer off
 s32 fn_80361D00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 s32 fn_80362AA4(s32,s32,s32);
 s32 fn_80372F34(s32);
@@ -3572,7 +3574,7 @@ s32 flags;
 if (!arg0 || arg1 <= 1 || arg2 <= 1) return 0;
 obj = fn_80372F34(0x64);
 if (!obj) return 0;
-fn_8039289C(obj,6,arg3 == 0 ? arg3 : 2);
+fn_8039289C(obj,6,(flags=0,arg3 && (flags=2),flags));
 fn_80393174(obj,arg0,arg1,arg2);
 fn_80392908(obj);
 M2C_FIELD(ctx,s32*,0x124)=1;
@@ -3589,6 +3591,7 @@ M2C_FIELD(M2C_FIELD(node,void**,8),void**,4)=(void*)fn_80361B54;
 M2C_FIELD(M2C_FIELD(node,void**,8),s32*,0)=obj;
 return 1;
 }
+#pragma global_optimizer reset
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 s32 fn_80361E14(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -4147,7 +4150,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  u32 flags;
  u32 mask;
  void *child;
- u32 count, bits;
+ u32 bits;
  if(arg0->unk1B0>=arg0->unk1A0) {fn_8036A57C(3,0x58);return 0;}
  p=(void*)(arg0->unk1A4+arg0->unk1B0*16);
  M2C_FIELD(p,s32*,4)=0;
@@ -4156,8 +4159,7 @@ s32 fn_80362AA4(s32 arg,s32 arg1,s32 arg2) {
  M2C_FIELD(p,s32*,12)=m;
  M2C_FIELD(p,s32*,8)=arg0->unk1A8+arg0->unk1B0*16;
  fn_8039E270(m,M2C_FIELD(arg0->unk190,s32*,0x1C));
- count=arg0->unk1B0;
- arg0->unk1B0=count+1;
+ arg0->unk1B0=arg0->unk1B0+1;
  mask=0xFFFF;
  M2C_FIELD(M2C_FIELD(p,void**,8),u32*,8)=0;
  child=M2C_FIELD(p,void**,8);
@@ -4583,6 +4585,7 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
     s32 ok;
     s32 pass;
     s32 r;
+    s32 zero;
     s32 (*cb)(void *, void *);
 
     ent = M2C_FIELD(arg0, u8 **, 0x19C);
@@ -4637,11 +4640,12 @@ s32 fn_8036367C(s32 arg0, s32 arg1, s32 arg2) {
         ent += 0x10;
     }
     fn_8036365C(M2C_FIELD(arg0, s32 *, 0x19C), M2C_FIELD(arg0, s32 *, 0x1B0));
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    zero = 0;
+    M2C_FIELD(arg0, s32 *, 0x128) = zero;
     ok = 1;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x130) = 0;
-    M2C_FIELD(arg0, s32 *, 0x188) = 0;
+    M2C_FIELD(arg0, s32 *, 0x12C) = zero;
+    M2C_FIELD(arg0, s32 *, 0x130) = zero;
+    M2C_FIELD(arg0, s32 *, 0x188) = zero;
     M2C_FIELD(arg0, s32 *, 0x18C) = 0x3FF;
     fn_8039B2C0();
     if (M2C_FIELD(arg0, s32 *, 0x28) != 0) {
