@@ -6355,6 +6355,7 @@ void fn_802E6560(void *arg0, s32 arg1, u8 arg2, void *arg3, void *arg4) {
 #pragma scheduling 7400
 #pragma push
 #pragma opt_lifetimes off
+#pragma scheduling 602
 void fn_802E6624(void *arg0, s32 arg1, void *arg2) {
     extern u8 lbl_804D8ED8[], lbl_8041C3E0[], lbl_8041C440[];
     void *fn_802E0ED0(void *);
@@ -8621,6 +8622,7 @@ void fn_802ECDAC(u8 *p, u8 *a, u8 b) {
 #pragma push
 #pragma scheduling 750
 void fn_802ECE0C(void *arg0,u32 count,s32 arg2,s32 arg3) {
+#pragma optimization_level 3
  u8 *p=arg0,*address=(u8*)arg2,*key=(u8*)arg3;
  u8 *out;
  s32 i,j;
