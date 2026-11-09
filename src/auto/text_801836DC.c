@@ -20729,10 +20729,11 @@ extern "C" void fn_801AD310(void *arg0) {
 }
 
 static inline u8 *FindStageEntry_801AD3F0(void) {
+    s32 key = M2C_FIELD(lbl_8056FF68, s32 *, 0xC);
     void *t = M2C_FIELD(lbl_8056FFBC, void **, 0x50);
     u32 i;
     for (i = 0; i < M2C_FIELD(t, u32 *, 0xB7C); i++) {
-        if (*(s32 *)(M2C_FIELD(t, u8 **, 0xB80) + i * 16) == M2C_FIELD(lbl_8056FF68, s32 *, 0xC)) return M2C_FIELD(t, u8 **, 0xB80) + i * 16;
+        if (*(s32 *)(M2C_FIELD(t, u8 **, 0xB80) + i * 16) == key) return M2C_FIELD(t, u8 **, 0xB80) + i * 16;
     }
     return 0;
 }
