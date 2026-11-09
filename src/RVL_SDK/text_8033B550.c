@@ -4385,15 +4385,14 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     void fn_80340F00();
     s32 fn_802C2E40(s32, void (*)(void));
     void fn_802C7410(s32);
+    typedef struct { u8 e[4][0x578]; u8 pad[0x30]; f64 a[4]; f64 b[4]; } G;
+    G *g = (G *) lbl_804E8200;
     u8 *p;
-    f64 v;
-    u32 step;
+    u32 off;
     u32 i;
     void (*cb)(s32, s32);
-    f64 *d1;
-    f64 *d2;
 
-    p = lbl_804E8200 + arg0 * 0x578;
+    p = g->e[arg0];
     if (arg1 == 0) {
         M2C_FIELD(p, u32 *, 0x570) = 0;
         M2C_FIELD(p, u8 *, 0x574) = 1;
@@ -4403,9 +4402,6 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x557) = 0;
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
-            v = lbl_805754E0;
-            d1 = (f64 *) (lbl_804E8200 + 0x1610);
-            d2 = (f64 *) (lbl_804E8200 + 0x1630);
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
@@ -4413,8 +4409,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
             lbl_80570678 = 0;
             lbl_8057067B = 0;
             for (i = 0; i < 4; i++) {
-                d1[i] = v;
-                d2[i] = v;
+                g->a[i] = lbl_805754E0;
+                g->b[i] = lbl_805754E0;
             }
         }
     } else {
@@ -4435,11 +4431,11 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, s8 *, 0x475) = -1;
         M2C_FIELD(p, s8 *, 0x4AD) = -1;
         i = 0;
-        step = 0;
+        off = 0;
         while (i < M2C_FIELD(p, u32 *, 0x4C0)) {
-            M2C_FIELD(M2C_FIELD(p, u8 **, 0x4BC) + step, s8 *, 0x29) = -1;
+            M2C_FIELD(M2C_FIELD(p, u8 **, 0x4BC) + off, s8 *, 0x29) = -1;
             i++;
-            step += 0x38;
+            off += 0x38;
         }
     }
     cb = M2C_FIELD(p, void (**)(s32, s32), 0x550);
@@ -8188,6 +8184,7 @@ s32 fn_80348EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 
 #pragma push
 #pragma opt_propagation off
+#pragma peephole off
 void fn_80348F90(s32 arg0, void *arg1) {
 s32 fn_8030FE40(void *,void *,void *,void *,void *);
 extern char lbl_80427934[],lbl_8042791C[];
@@ -8197,10 +8194,8 @@ if(arg0==0 || arg0==-106) {
 path=*M2C_FIELD(arg1,u32 **,0xB4);
 if(arg0==0) { M2C_FIELD(arg1, u32 *, 0xA4)+=M2C_FIELD(arg1, u32 *, 0xAC); M2C_FIELD(arg1, u32 *, 0xA8)+=M2C_FIELD(arg1, u32 *, 0xB0); }
 if(path) {
-u32 *blocks;
 M2C_FIELD(arg1,u32 **,0xB4)++;
-blocks=&M2C_FIELD(arg1,u32 *,0xAC);
-arg0=fn_8030FE40((void*)path,blocks,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
+arg0=fn_8030FE40((void*)path,(u8*)arg1+0xAC,(u8*)arg1+0xB0,(void*)fn_80348F90,arg1);
 if(arg0) M2C_FIELD(arg1, void (**)(s32, void *), 4)(nandConvertErrorCode(arg0),arg1);
 } else if(M2C_FIELD(arg1, s32 *, 0x7C)==20) {
 u32 a,b,e,d,f,c; u32 bits=0;
@@ -8574,7 +8569,7 @@ void OSInit(void) {
  else if(*(u32 *)0x80000034) { BI2DebugFlagHolder_805706E8=*(u8 *)0x800030E8; BI2DebugFlag_805706EC=&BI2DebugFlagHolder_805706E8; __PADSpec=*(u8 *)0x800030E9; }
  __DVDLongFileNameFlag=1;
  p=*(void **)0x8000310C;
- if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)) {} else p=M2C_FIELD(BootInfo_805706F0,void **,0x30);
+ if(!p) { p=__ArenaLo; if(!((u32)__ArenaLo&0x30000000)) { if(M2C_FIELD(BootInfo_805706F0,void **,0x30)) p=M2C_FIELD(BootInfo_805706F0,void **,0x30);
  if(!M2C_FIELD(BootInfo_805706F0,void **,0x30)&&BI2DebugFlag_805706EC&&*BI2DebugFlag_805706EC<2) p=(void *)(((u32)_stack_addr+31)&~31);
  } else p=(void *)memcpy; }
  OSSetMEM1ArenaLo((s32)p);
