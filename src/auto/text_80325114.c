@@ -2344,8 +2344,6 @@ void fn_8032A690(void) {
 
 }
 
-#pragma global_optimizer reset
-#pragma peephole reset
 #pragma cplusplus on
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
     if (arg1 == 0x10) {
