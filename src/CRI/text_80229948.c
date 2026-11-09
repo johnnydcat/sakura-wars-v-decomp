@@ -447,14 +447,11 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  slot=slots;
- for(i=0;i<32;i+=4) {
-  if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
-  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
-  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
-  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
-  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
-  slot+=0x1f4;
+ for(i=0;i<40;i++) {
+  if((s32)slot[0]==1 && (s32)slot[2]==2) break;
+  slot+=0x64;
  }
+ if(i<40) return 1;
  return 0;
 }
 extern void (*lbl_80415790[10])(void *,void *,void *);
@@ -29110,8 +29107,7 @@ void fn_8026BCBC(void *arg0, s32 arg1) {
 void fn_8026BE60(s16 *blk) {
     s16 *p;
     s32 i;
-    s16 x7, x6, x5, x3, x2, x1;
-    s32 x4, x0;
+    s32 x7, x6, x5, x4, x3, x2, x1, x0;
     s32 z13, z12, z11, z10, z5;
     s32 t13, t12, t11, t10, t3, t2, t1, t0;
     s32 tmp7, tmp6, tmp5, tmp4;
