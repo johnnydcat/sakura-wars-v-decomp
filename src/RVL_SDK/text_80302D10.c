@@ -22,6 +22,7 @@ extern s32 lbl_805705F0;
 extern volatile u16 *__memReg;
 extern void *__cpReg;
 extern void *__GXData;
+typedef struct GXColorS10 { s16 r, g, b, a; } GXColorS10;
 typedef enum {
     GXVA80312380_0 = 0, GXVA80312380_1, GXVA80312380_2, GXVA80312380_3,
     GXVA80312380_4, GXVA80312380_5, GXVA80312380_6, GXVA80312380_7,
@@ -8881,10 +8882,8 @@ void fn_80312F50(void) {
     extern void *__GXData;
     void fn_80313770(void);
     void fn_802D5380(void);
-    void *gx;
 
-    gx = __GXData;
-    if (M2C_FIELD(gx, s32 *, 0x5FC) != 0) {
+    if (((s32 *)__GXData)[0x5FC / 4] != 0) {
         fn_80313770();
     }
     *(volatile s32 *)0xCC008000 = 0;
@@ -10827,24 +10826,23 @@ void fn_803161D0(s32 arg0, u32 *arg1) {
 #pragma opt_lifetimes reset
 
 #pragma global_optimizer off
-void fn_80316240(s32 arg0, u32 *arg1) {
-    u32 color = *arg1;
-    u32 id = arg0 * 2;
-    u32 reg0 = (id + 0xE0) << 24;
-    u32 reg1 = (id + 0xE1) << 24;
-    void *gx = __GXData;
-
-    reg0 = __rlwimi(reg0, color, 8, 24, 31);
-    reg0 = __rlwimi(reg0, color, 12, 12, 19);
-    reg0 = __rlwimi(reg0, 8, 20, 8, 11);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg0;
-    reg1 = __rlwimi(reg1, color, 24, 24, 31);
-    reg1 = __rlwimi(reg1, color, 28, 12, 19);
-    reg1 = __rlwimi(reg1, 8, 20, 8, 11);
-    *(volatile u8 *) 0xCC008000 = 0x61;
-    *(volatile u32 *) 0xCC008000 = reg1;
-    M2C_FIELD(gx, u16 *, 2) = 0;
+void fn_80316240(s32 arg0, const u32 *arg1) {
+ u32 reg0, reg1;
+ u32 color=*arg1;
+ void *gx=__GXData;
+ reg0=(arg0*2+0xE0)<<24;
+ reg1=(arg0*2+0xE1)<<24;
+ reg0=__rlwimi(reg0,color,8,24,31);
+ reg0=__rlwimi(reg0,color,12,12,19);
+ reg0=__rlwimi(reg0,8,20,8,11);
+ *(volatile u8*)0xCC008000=0x61;
+ *(volatile u32*)0xCC008000=reg0;
+ reg1=__rlwimi(reg1,color,24,24,31);
+ reg1=__rlwimi(reg1,color,28,12,19);
+ reg1=__rlwimi(reg1,8,20,8,11);
+ *(volatile u8*)0xCC008000=0x61;
+ *(volatile u32*)0xCC008000=reg1;
+ M2C_FIELD(gx,u16*,2)=0;
 }
 #pragma global_optimizer reset
 
@@ -11621,7 +11619,8 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
 
-#pragma global_optimizer on
+#pragma push
+#pragma opt_lifetimes off
 void fn_80317280(s32 arg0, s32 arg1) {
  extern void *__GXData;
  void *gx;
@@ -11634,7 +11633,7 @@ void fn_80317280(s32 arg0, s32 arg1) {
  *(volatile u32 *)0xCC008000=reg;
  M2C_FIELD(gx,u16 *,2)=0;
 }
-#pragma global_optimizer reset
+#pragma pop
 
 #pragma global_optimizer off
 void fn_803172C0(u32 arg0) {
