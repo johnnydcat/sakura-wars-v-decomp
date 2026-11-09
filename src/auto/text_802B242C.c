@@ -82,20 +82,39 @@ void fn_802B2460(s32 arg0, void *arg1) {
     }
 }
 
-#pragma opt_common_subs off
-Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
-    M2C_UNK fn_802B2390();
-    s32 fn_80303CE0(s32, void *);
-    s32 state = 2;
-    u8 *vt = lbl_80415FB8;
+static inline void Obj802B2490_Init(Obj802B2490 *arg0) {
     arg0->unk6C = 0;
-    *(u8 **) arg0 = vt;
+    M2C_FIELD(arg0, void **, 0) = lbl_80415FB8;
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
     M2C_FIELD(arg0, u8 *, 0x6D) = 0;
     M2C_FIELD(arg0, u8 *, 0x6E) = 0;
     M2C_FIELD(arg0, u8 *, 4) = 0;
-    arg0->unk68 = state;
+    arg0->unk68 = 2;
+    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+    M2C_FIELD(arg0, s32 *, 8) = 0;
+    arg0->cb1C = NULL;
+    M2C_FIELD(arg0, u8 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    M2C_FIELD(arg0, void **, 0x64) = arg0;
+    if (arg0->cb1C != NULL) {
+        arg0->cb1C();
+    }
+}
+
+#pragma scheduling 750
+Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
+    M2C_UNK fn_802B2390();
+    s32 fn_80303CE0(s32, void *);
+    M2C_FIELD(arg0, u8 *, 0x6C) = 0;
+    M2C_FIELD(arg0, void **, 0) = lbl_80415FB8;
+    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    M2C_FIELD(arg0, u8 *, 0x6D) = 0;
+    M2C_FIELD(arg0, u8 *, 0x6E) = 0;
+    M2C_FIELD(arg0, u8 *, 4) = 0;
+    M2C_FIELD(arg0, volatile s32 *, 0x68) = 2;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -115,12 +134,11 @@ Obj802B2490 *fn_802B2490(Obj802B2490 *arg0, s32 arg1) {
     }
     return arg0;
 }
-#pragma opt_common_subs reset
-#pragma opt_common_subs off
+#pragma scheduling reset
+#pragma opt_lifetimes off
 Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_UNK fn_802B2390();
  u32 n,m,l,k,j,i,h,g,f,e,d,c,b,a,o;
- s32 state=2;
  u8 *vt=lbl_80415FB8;
  arg0->unk6C=0;
  *(u8**)arg0=vt;
@@ -129,7 +147,7 @@ Obj802B2490 *fn_802B2550(Obj802B2490 *arg0, FileInfo802B *arg1, u8 arg2) {
  M2C_FIELD(arg0,u8*,0x6d)=0;
  M2C_FIELD(arg0,u8*,0x6e)=0;
  M2C_FIELD(arg0,u8*,4)=0;
- arg0->unk68=state;
+ arg0->unk68=2;
  M2C_FIELD(arg0,s32*,0xc)=0;
  M2C_FIELD(arg0,s32*,0x10)=0;
  M2C_FIELD(arg0,s32*,8)=0;
@@ -175,7 +193,7 @@ M2C_FIELD(arg0,u32*,96)=o;
  M2C_FIELD(arg0,u8*,4)=1;
  return arg0;
 }
-#pragma opt_common_subs reset
+#pragma opt_lifetimes reset
 
 #pragma cplusplus on
 void *fn_802B2680(void *arg0, s32 arg1) {
