@@ -189,7 +189,7 @@ struct VObj80326 {
     virtual void s8();
     virtual void s9();
     virtual void s10();
-    virtual u8 s11(u32);
+    virtual s32 s11(u32);
     virtual void s12(u32, s32);
     virtual void *s13(s32, s32);
     virtual void *s14(s32, s32);
@@ -2350,9 +2350,9 @@ void fn_8032A690(void) {
 extern "C" void fn_8032A6A0(VObj80326 *arg0, u32 arg1, s32 arg2) {
     if (arg1 == 0x10) {
         M2C_FIELD(arg0, u8 *, 0xCD) = arg2;
-    } else {
-        arg0->s12(arg1, arg2);
+        return;
     }
+    arg0->s12(arg1, arg2);
 }
 #pragma cplusplus reset
 
