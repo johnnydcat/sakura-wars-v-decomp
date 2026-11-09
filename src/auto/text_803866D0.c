@@ -751,6 +751,21 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64H(u64 v) {
+    union {
+        u64 q;
+        u32 w[2];
+    } r;
+    u32 a;
+    u32 b;
+
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(&b, 0);
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(&a, 0);
+    return r.q;
+}
+
 
 typedef struct { s32 x; s32 y; } SwPair;
 
@@ -2730,15 +2745,14 @@ void fn_8038B6A8(void *arg0, s32 arg1, s32 arg2) {
 #pragma opt_strength_reduction off
 #pragma push
 #pragma opt_strength_reduction off
-#pragma scheduling 750
 void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     f32 fn_80346AB0(f32 (*)[4]);
     extern const f32 lbl_80575908;
     const f32 one = lbl_80575908;
-    f32 scale;
     f32 x;
     f32 y;
     f32 z;
+    f32 scale;
     s32 i;
 
     for (i = 0; i < 2; i++) {
@@ -6272,8 +6286,8 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     }
     arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     arg2 = arg3 >> 2;
-    arg3 = (arg3 & 3) + ((arg4 & 3) << 2);
-    return (((arg2 + arg1) << 4) + arg3) * (arg0 >> 3);
+    arg4 = (arg3 & 3) + ((arg4 & 3) << 2);
+    return (((arg2 + arg1) << 4) + arg4) * (arg0 >> 3);
 }
 #pragma pop
 
@@ -14960,10 +14974,7 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     }
     sp8 = *(u16 *)arg1;
     x = __lhbrx(&sp8, 0);
-    a = (x & 0x100) >> 1;
-    b = (x & 0x200) >> 3;
-    c = (x & 0x400) >> 5;
-    d = (x & 0x800) >> 7;
+    a = (x & 0x100) >> 1, b = (x & 0x200) >> 3, c = (x & 0x400) >> 5, d = (x & 0x800) >> 7;
     *arg0 = (f32) ((b + c) + (a + d) + (((x >> 9) & 8) + ((x >> 0xB) & 4) + (((x >> 0xF) & 1) + ((x >> 0xD) & 2))));
     return 1;
 }
@@ -15023,7 +15034,7 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    v.q = SwapU64(*arg0);
+    v.q = SwapU64Ptrs(*arg0);
     M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.q & 3];
     M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
     return 1;
