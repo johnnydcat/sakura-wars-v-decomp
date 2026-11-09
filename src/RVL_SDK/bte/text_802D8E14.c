@@ -1,6 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef u8 BteResult0A24;
+typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
