@@ -8050,6 +8050,7 @@ extern char s_currentDir_80427780[];
 s32 result;
 s32 relative,len;
 u32 count;
+struct { s32 w[16]; } path;
 if(strlen(arg0)==0) return -101;
 if(arg3) {
 if(strlen(arg0)==0) { strcpy(((char*)arg2+0x34),""); }
@@ -8066,20 +8067,21 @@ if(!arg4 && fn_803484D0((char*)arg2+0x34)) return -102;
 M2C_FIELD(arg2,s8**,0x88)=arg1;
 return fn_8030F680((char*)arg2+0x34,0,(u8*)arg2+0x30,fn_80348D70,arg2);
 } else {
-char path[64]={0};
-if(strlen(arg0)==0) { strcpy(path,""); }
+path.w[0]=0;path.w[1]=0;path.w[2]=0;path.w[3]=0;path.w[4]=0;path.w[5]=0;path.w[6]=0;path.w[7]=0;
+path.w[8]=0;path.w[9]=0;path.w[10]=0;path.w[11]=0;path.w[12]=0;path.w[13]=0;path.w[14]=0;path.w[15]=0;
+if(strlen(arg0)==0) { strcpy((char*)&path,""); }
 else {
 if(*arg0=='/') relative=0; else relative=1;
-if(relative!=0) nandConvertPath(path,s_currentDir_80427780,arg0);
+if(relative!=0) nandConvertPath((char*)&path,s_currentDir_80427780,arg0);
 else {
-strcpy(path,arg0);
-len=strlen(path);
-if(len!=0 && (path)[len-1]=='/' && len-1!=0) (path)[len-1]=0;
+strcpy((char*)&path,arg0);
+len=strlen((char*)&path);
+if(len!=0 && ((char*)&path)[len-1]=='/' && len-1!=0) ((char*)&path)[len-1]=0;
 }
 }
-if(!arg4 && fn_803484D0(path)) return -102;
+if(!arg4 && fn_803484D0((char*)&path)) return -102;
 count=0;
-result=fn_8030F520(path,0,&count);
+result=fn_8030F520((char*)&path,0,&count);
 if(result==0 || result==-102) {*arg1=2;return 0;}
 if(result==-101) {*arg1=1;return 0;}
 return result;
