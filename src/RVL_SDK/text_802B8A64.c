@@ -593,8 +593,8 @@ static inline u8 *WudGetDev802C(u32 i) {
     s32 level;
     u8 *dev;
     level = OSDisableInterrupts();
-    if (i <= 9) dev = ((u8 (*)[0x60])(lbl_804AA480 + 0xE4))[i];
-    else dev = ((u8 (*)[0x60])(lbl_804AA480 + 0x4A4))[i - 10];
+    if (i < 10) dev = lbl_804AA480 + 0xE4 + i * 0x60;
+    else dev = lbl_804AA480 + 0x4A4 + (i - 10) * 0x60;
     OSRestoreInterrupts(level);
     return dev;
 }
@@ -6733,7 +6733,9 @@ M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-*(u16*)arg2=(u16)(arg1[1]|(arg1[2]<<8))&0x9F1F;
+u16 v = arg1[1];
+v |= arg1[2]<<8;
+*(u16*)arg2=v&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]&0x80)!=0;
@@ -7449,17 +7451,15 @@ s32 fn_802CD480(void) {
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
-    u8 *dev;
     s32 i;
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
-            dev = WudGetDev802C(i);
-            if (dev[0x59] == 8) {
-                *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
-                fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
-                return 14;
-            }
+            u8 *dev = WudGetDev802C(i);
+            if (dev[0x59] != 8) continue;
+            *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
+            fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
+            return 14;
         }
     }
     fn_8034B0C0(base + 0x710);
@@ -11706,7 +11706,7 @@ s32 fn_802D6A90(void) {
 }
 
 #pragma global_optimizer off
-#pragma opt_store_scheduling off
+#pragma scheduling 604
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
@@ -11743,7 +11743,7 @@ G(-0x77c8)=arg1;
 #undef G
 fn_802D71A0();
 }
-#pragma opt_store_scheduling reset
+#pragma scheduling reset
 #pragma global_optimizer reset
 
 #pragma opt_common_subs off
