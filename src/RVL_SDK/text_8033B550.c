@@ -16107,8 +16107,7 @@ M2C_UNK SIGetType(s32 chan) {
 
 #pragma pop
 typedef struct SiXY_80435848 { u16 line; u8 count; u8 pad; } SiXY_80435848;
-typedef struct SiXYTable_80435848 { SiXY_80435848 ntsc[12]; SiXY_80435848 pal[12]; char msg[56]; } SiXYTable_80435848;
-extern SiXYTable_80435848 XYNTSC_80435848;
+extern SiXY_80435848 XYNTSC_80435848[];
 M2C_UNK SISetSamplingRate(s32 msec) {
     extern s32 SamplingRate_80570830;
     s32 OSDisableInterrupts();
@@ -16117,7 +16116,6 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     void OSReport(const char *, ...);
     s32 SISetXY(s32, s32);
     s32 level;
-    SiXYTable_80435848 *table = &XYNTSC_80435848;
     SiXY_80435848 *xy;
     u32 rate = msec;
 
@@ -16130,15 +16128,15 @@ M2C_UNK SISetSamplingRate(s32 msec) {
     case 0:
     case 2:
     case 5:
-        xy = table->ntsc;
+        xy = &XYNTSC_80435848[0];
         break;
     case 1:
-        xy = table->pal;
+        xy = &XYNTSC_80435848[12];
         break;
     default:
-        OSReport(table->msg);
+        OSReport((char *)&XYNTSC_80435848[24]);
         rate = 0;
-        xy = table->ntsc;
+        xy = &XYNTSC_80435848[0];
         break;
     }
     SISetXY(((*(volatile u16 *)0xCC00206C & 1) + 1) * xy[rate].line, xy[rate].count);
