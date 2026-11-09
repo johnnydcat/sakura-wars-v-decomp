@@ -11852,11 +11852,9 @@ UnkCallback lbl_8045AB88;
 #pragma push
 #pragma peephole off
 #pragma global_optimizer off
-void fn_80240B80(void) {
- void (*func)(s32, s32);
- UnkCallback *p;
- p = &lbl_8045AB88;
- func = p->func;
+void fn_80240B80(s32 unused) {
+ UnkCallback *p = &lbl_8045AB88;
+ void (*func)(s32, s32) = p->func;
  if (func) func(p->arg0, p->arg1);
 }
 #pragma pop
@@ -32542,14 +32540,6 @@ s32 fn_80272868(void *arg0) {
     return 0;
 }
 
-#pragma dont_inline off
-#pragma opt_common_subs off
-#pragma dont_inline off
-#pragma peephole off
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma dont_inline off
-#pragma dont_inline off
 #pragma dont_inline off
 s32 fn_80272890(void *arg0) {
     void *temp_r3;
