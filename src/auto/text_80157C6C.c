@@ -2967,7 +2967,7 @@ extern "C" void *fn_800B071C(void *,s32);
 extern "C" M2C_UNK fn_8014BA5C(void *,s32,s32,s32);
 extern "C" M2C_UNK fn_8014BD4C(void *);
 extern "C" s32 fn_8014BFF0(void *);
-typedef M2C_UNK Ret8015DD94;
+typedef void Ret8015DD94;
 extern "C" Ret8015DD94 fn_8015DD94(void *);
 extern "C" M2C_UNK fn_8015E774(void *);
 extern "C" s32 fn_80163DF0(void *,s32);
