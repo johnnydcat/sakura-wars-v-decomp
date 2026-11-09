@@ -1150,8 +1150,8 @@ s32 fn_803039D0(const char *pathPtr) {
             }
         }
 
-        length = (u32)(ptr - pathPtr);
         isDir = (*ptr == '\0') ? FALSE : TRUE;
+        length = (u32)(ptr - pathPtr);
 
         for (i = dirLookAt + 1; i < FstStart_80570490[dirLookAt].length;
              i = (FstStart_80570490[i].flagsAndName & 0xFF000000) ? FstStart_80570490[i].length : (i + 1)) {
@@ -1804,9 +1804,9 @@ u32 arg0;
     {
         s32 cancelled;
         if (lbl_805704B0 != 0) {
+            *(volatile s32 *)&lbl_805704B4 = cmd;
+            *(volatile s32 *)&lbl_805704B0 = 0;
             block = (u8 *)lbl_80570530;
-            lbl_805704B4 = cmd;
-            lbl_805704B0 = cancelled = 0;
             lbl_80570530 = (s32)lbl_804E5D20;
             M2C_FIELD(block, s32 *, 0xC) = 10;
             cb = M2C_FIELD(block, void (**)(s32, void *), 0x28);
@@ -1817,7 +1817,7 @@ u32 arg0;
                 lbl_80570520(0, block);
             }
             fn_80307250();
-            ++cancelled;
+            cancelled = 1;
         } else {
             cancelled = 0;
         }
