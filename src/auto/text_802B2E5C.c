@@ -349,7 +349,7 @@ void fn_802B37B0(void *arg0, f32 farg0) {
 }
 
 #pragma opt_lifetimes off
-f32 fn_802B3840(void *arg0) {
+f32 fn_802B3840(const void *arg0) {
     s32 var_r3;
     void *temp_r0;
     f32 f;
