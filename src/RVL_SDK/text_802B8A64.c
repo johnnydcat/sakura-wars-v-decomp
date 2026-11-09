@@ -2113,9 +2113,9 @@ static inline void BtVertexDesc(u8 *arg0, u32 *pa, u32 *pb, u32 baseoff) {
 #pragma pop
 
 static inline void calcFbbs(u32 bufAddr, u16 panPosX, u16 panPosY, u8 wordPerLine, s32 xfbMode, u16 dispPosY, u32 *tfbb, u32 *bfbb) {
-    u32 bytesPerLine;
-    u32 xoffInWords;
     u32 tmp;
+    u32 xoffInWords;
+    u32 bytesPerLine;
     xoffInWords = (u32)panPosX / 16;
     bytesPerLine = (u32)wordPerLine * 32;
     *tfbb = bufAddr + bytesPerLine * panPosY + xoffInWords * 32;
@@ -9656,9 +9656,11 @@ void OSCreateAlarm(void*);s64 OSGetTime(void);void fn_8034B030(void*,s64,s64,voi
 void OSPanic(const char*,s32,const char*,...);
 extern u8 lbl_80419158[];extern char lbl_8056F680[6];
 void (*cb2)(s32,s32);
-u8 *p; s32 state; s32 inner;
+u8 *p;
 u8 *str=lbl_80419158;
 s32 level,result;void (*cb)(s32);
+s32 inner;
+s32 state;
 u8 *base=lbl_804AA480;
 switch(arg1[0]){
 case 8:{
