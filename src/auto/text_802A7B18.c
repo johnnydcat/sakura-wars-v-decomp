@@ -1136,7 +1136,7 @@ return 1;
 }
 #pragma pop
 #pragma push
-#pragma opt_lifetimes off
+#pragma opt_lifetimes on
 extern "C" void fn_802A9640(void *arg0) {
     u8 *p;
     s32 i;
@@ -1372,7 +1372,7 @@ s32 fn_802A9F30(void *arg0) {
     s32 start;
     u32 numerator;
     u32 divisor;
-    u32 size;
+    u32 quotient;
 
     elem = M2C_FIELD(M2C_FIELD(arg0, BitPool **, 0x804), s32 *, 8);
     sp10 = 0;
@@ -1381,17 +1381,16 @@ s32 fn_802A9F30(void *arg0) {
     if (fn_802AB140(arg0, &sp10, &spC, &sp8) == 0) {
         return 0;
     }
-    size=M2C_FIELD(arg0,u32 *,0xE4);
     numerator=M2C_FIELD(arg0,u32 *,0xD4);
     divisor=M2C_FIELD(arg0,u32 *,0xE8);
-    M2C_FIELD(arg0, s32 *, 0x11C) = size;
+    M2C_FIELD(arg0, s32 *, 0x11C) = M2C_FIELD(arg0,s32 *,0xE4);
     end=M2C_FIELD(arg0,s32 *,0xE0)-1;
     M2C_FIELD(arg0, s32 *, 0x144) = end;
     M2C_FIELD(arg0, s32 *, 0x140) = numerator/divisor;
-    if ((s32)size > 0x2000) {
+    if (M2C_FIELD(arg0,s32 *,0xE4) > 0x2000) {
         return 0;
     }
-    M2C_FIELD(arg0, u32 *, 0x120) = (u32) elem / size;
+    M2C_FIELD(arg0, u32 *, 0x120) = (u32) elem / M2C_FIELD(arg0,u32 *,0xE4);
     if (M2C_FIELD(arg0, s32 *, 0x120) < 4) {
         return 0;
     }
