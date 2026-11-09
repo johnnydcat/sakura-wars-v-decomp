@@ -1,6 +1,8 @@
 /* Functions from 0x8035DB80 to 0x80365A94, split off text_80337BC4.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 
+typedef f32 F80575600;
+
 static inline s32 TextureFlags(s32 enabled) {
     s32 flags = 0;
     if (enabled) flags = 2;
@@ -5598,7 +5600,7 @@ s32 fn_803658C4(s32 arg0, s32 arg1, s32 arg2) {
     return fn_80365934(arg0, arg1, arg2, temp_r3);
 }
 
-#pragma opt_lifetimes off
+#pragma scheduling 750
 s32 fn_80365934(s32 arg0, s32 arg1, s32 unused, s32 arg3) {
 extern const f32 lbl_80575690;
 f32 temp_f2;
@@ -5621,5 +5623,7 @@ M2C_FIELD(arg1,f32*,8)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE0)+var_r7*M2C_FIELD
 M2C_FIELD(arg1,f32*,12)=temp_f2*(f32)(M2C_FIELD(arg0,u16*,0xDE2)+var_r8*M2C_FIELD(arg0,u16*,0xDE8));
 return M2C_FIELD(arg0,s32*,0xE44);
 }
-#pragma opt_lifetimes reset
+#pragma scheduling reset
+#pragma opt_lifetimes off
+#pragma opt_lifetimes off
 
