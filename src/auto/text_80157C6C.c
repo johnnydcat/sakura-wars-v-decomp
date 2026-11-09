@@ -754,18 +754,21 @@ void fn_80158A6C(void *arg0, s32 arg1) {
     s32 level;
     f32 t;
     void *obj;
+
     e = &lbl_804027B8[arg1];
     if (lbl_804027B8[arg1].enabled == 0) return;
     level = GetGaugeLevel((void *)fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x198)), arg1);
     if (level < 1) return;
-    switch (level) { default: if (level <= 10) break; return; }
-    t = fn_80381560(level) - lbl_8057305C;
-    fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
-    obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
-    M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
-    M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
-    if (arg1 == 1) fn_8015927C(arg0, t);
-    else if (arg1 == 0) fn_801590DC(arg0, t);
+    else if (level > 10) return;
+    else {
+        t = fn_80381560(level) - lbl_8057305C;
+        fn_801654C8(M2C_FIELD(arg0, void ***, 0x60)[e->index], 3, 0, t, lbl_80573054, lbl_80573054);
+        obj = M2C_FIELD(arg0, void ***, 0x60)[e->index];
+        M2C_FIELD(obj, f32 *, 0xA0) = lbl_80573048;
+        M2C_FIELD(obj, u32 *, 0xF0) |= 0x80000000;
+        if (arg1 == 1) fn_8015927C(arg0, t);
+        else if (arg1 == 0) fn_801590DC(arg0, t);
+    }
 }
 #pragma pop
 
@@ -1105,7 +1108,7 @@ void fn_80159B94(void *arg0, s32 arg1, f32 farg0) {
     v = M2C_FIELD(slot, volatile s32 *, 0x14);
     if (0 > v || 0xA < v) {
         s32 clamped;
-        fn_8000ED4C(lbl_803C0480 + 0x1F);
+        fn_8000ED4C(lbl_803C0480 + 0x1F, v);
         clamped = M2C_FIELD(slot, s32 *, 0x14);
         if (clamped > 0xA) clamped = 0xA;
         if (clamped < 0) clamped = 0;
@@ -2331,7 +2334,11 @@ void fn_8015C4A0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x19C) = M2C_FIELD(arg0, s32 *, 0x198);
     for (i = 0; i < 5; i++) {
         lbl_80402718[i].flag = 1;
+        if (i == 0) {
+            break;
+        }
     }
+    return;
 }
 #pragma global_optimizer reset
 
@@ -3041,9 +3048,8 @@ void fn_8015DCB0(void *arg0) {
     case 0:
     case 1:
         return;
-    default:
-        fn_8014B7F0();
     }
+    fn_8014B7F0();
 }
 
 #pragma cplusplus on
