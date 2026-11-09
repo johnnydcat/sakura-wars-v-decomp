@@ -586,7 +586,7 @@ void fn_80337BD0(void *);
 extern s8 lbl_804E7428[16];
 ControllerInitState *state=(ControllerInitState*)lbl_804E7428; s32 off; s32 i; u8 *p; s32 j;
 if(fn_8035A570() && state->initialized==0) {
-{ s8 *q=state->channels; for(j=0;j<16;j++,q++) *q=-1; }
+{ s8 *q=state->channels; for(j=0;j<16;j++) *q++=-1; }
 { s8 *q=state->voices; for(j=0;j<96;j++) *q++=-1; }
 state->entries=state->storage;
 for(i=0,off=0;i<16;i++,off+=0x64) {
@@ -640,12 +640,14 @@ void fn_80337EA0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 flags;
     ControllerInitState *state;
     u16 *p;
+    s32 *f;
 
 #define DB2VOL(x) HbmDbToVolume(x)
-#define F(o) M2C_FIELD(e, s32 *, o)
+#define F(o) f[(o) / 4]
 
     state = (ControllerInitState *)lbl_804E7428;
-    e = state->entries + (&state->voices[0])[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
+    e = state->entries + state->voices[M2C_FIELD(arg0, s32 *, 0x18)] * 0x64;
+    f = (s32 *)e;
     *(void **)e = arg0;
     M2C_FIELD(e, s32 *, 0x4) = 0;
     M2C_FIELD(e, s32 *, 0x8) = arg1;
@@ -1392,11 +1394,12 @@ void fn_8033A300(SeqTrack *arg0) {
 f32 fn_8033A3A0(void *arg0) {
 extern const f32 lbl_803D8558[];
 extern f32 lbl_804266B8[252];
-f32 *base=lbl_804266B8;
-s32 value;
+register s32 value;
+f32 *base;
 s32 whole;
 s32 fraction;
 value=M2C_FIELD(arg0,s32 *,0x28)/65536;
+base=lbl_804266B8;
 if(value>0) {
 f32 *fine=base;
 f32 *octave=base+100;
@@ -1417,6 +1420,7 @@ return negative[-whole]*fine[fraction];
 return lbl_803D8558[0];
 }
 #pragma opt_common_subs reset
+#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma dont_inline reset
 
@@ -1655,14 +1659,14 @@ void fn_8033AAA0(u8 *arg0) {
     void fn_803387F0(void *);
     extern s32 lbl_804E7AEC[8];
     u8 *p;
-    s32 idx;
+    struct { s32 idx; } s;
     u8 *temp_r30;
     u8 *entry;
 
     temp_r30 = M2C_FIELD(arg0, u8 **, 0x14);
-    idx = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
-    fn_803394E0(idx);
-    entry = (u8 *)lbl_804E7AEC[0] + idx * 0x4C;
+    s.idx = fn_803394C0(M2C_FIELD(arg0, s32 *, 0x18));
+    fn_803394E0(s.idx);
+    entry = (u8 *)lbl_804E7AEC[0] + s.idx * 0x4C;
     fn_803387F0(arg0);
     p = temp_r30 + (entry[0xC] << 9);
     p += entry[0xD] << 2;
@@ -1775,7 +1779,7 @@ b=*track->cursor;track->cursor++;
 switch(b) {
 case 0x2f: {MidiSequence *seq=track->sequence;seq->tracks--;track->active=0;if(seq->tracks==0)seq->done=1;break;}
 case 0x51: {
-u32 value; s32 high,middle; MidiSequence *seq;
+u32 value; s32 high,middle; MidiSequence *seq; u8 *next;
 b=*track->cursor;while(b&0x80) {track->cursor++;b=*track->cursor;}
 track->cursor++;
 high=*track->cursor<<8;track->cursor++;
