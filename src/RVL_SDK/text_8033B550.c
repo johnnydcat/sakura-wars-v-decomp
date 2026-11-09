@@ -13761,7 +13761,7 @@ void PlayRecordCallback_80355790(s32 result,s32 unused){
 extern u8 lbl_80435360[];
 extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
 extern s64 lbl_805707D0;
-PlayRecordWork *work=(PlayRecordWork*)lbl_804EEE20;
+PlayRecordWork *work=(PlayRecordWork *)&lbl_804EEE20;
 s32 error=0;
 u32 sum;
 s32 i;
