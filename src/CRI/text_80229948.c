@@ -10141,9 +10141,11 @@ s32 fn_8023C3CC(s32 arg0) {
  fn_8023C6DC(self+0x358,self+0x388);
  fn_8023C7D0(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4);
  fn_8023C960(M2C_FIELD(self,void **,0x350),self+0x388,self+0x3C4,self+0x4C4,self+0x5C4);
- self[0x349]=1;
+ status=1;
+ self[0x349]=status;
  M2C_FIELD(self,s32 *,0x34C)=0;
- return 0;
+ status=0;
+ return status;
 }
 #pragma pop
 
@@ -39017,7 +39019,7 @@ void fn_8027EDBC(void) {
 s32 fn_8027EFFC(void *arg0) {
 M2C_UNK fn_80272BE8();
 extern u8 lbl_80477270[804];
-s32 limit, result, delta, divisor;
+s32 limit, result, delta, start, divisor;
 if(fn_8027E748((s32)arg0,6)==0) result=0;
 else {
 limit=fn_8027E748((s32)arg0,0x33);
@@ -39027,8 +39029,10 @@ if(fn_8027E748((s32)arg0,0x47)==1) {
 delta=M2C_FIELD(arg0,s32 *,0x1044)-M2C_FIELD(arg0,s32 *,0x1070);
 divisor=M2C_FIELD(lbl_80477270,s32 *,0x1A8);
 } else {
-delta=M2C_FIELD(arg0,s32 *,0x1084)-M2C_FIELD(arg0,s32 *,0x1070);
+delta=M2C_FIELD(arg0,s32 *,0x1084);
+start=M2C_FIELD(arg0,s32 *,0x1070);
 divisor=M2C_FIELD(arg0,s32 *,0x1088);
+delta=delta-start;
 }
 result=limit < delta/divisor;
 }
