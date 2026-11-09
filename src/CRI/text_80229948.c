@@ -8124,7 +8124,6 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
 }
 #pragma use_lmw_stmw reset
 #pragma global_optimizer reset
-#pragma use_lmw_stmw on
 s32 fn_80237328(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5,s32 arg6,s32 arg7,s32 arg8,s16 arg9,s16 arg10) {
 extern const s32 lbl_803CC5B8[];
 s32 mix1,hist3,hist1,hist2,hist4,i;
@@ -8138,8 +8137,8 @@ s32 mix2,j;
 s8 *p=(s8*)arg0;
 s16 *outA=(s16*)arg2,*outB=(s16*)arg4;
 s16 *histA=(s16*)arg3,*histB=(s16*)arg5,*statep=(s16*)arg8;
-hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
 blocks=arg1/2;
+hist1=histA[0];hist2=histA[1];hist3=histB[0];hist4=histB[1];
 for(i=0;i<blocks;i++) {
 sample1=*(s16*)p;if(sample1&0x8000)return i*2;
 x1=((sample1^*statep)&0x1FFF)+1;*statep=(arg10+*statep*arg9)&0x7FFF;
@@ -8170,7 +8169,7 @@ p+=0x12;
 histA[0]=hist1;histA[1]=hist2;histB[0]=hist3;histB[1]=hist4;
 return arg1;
 }
-#pragma use_lmw_stmw reset
+#pragma dummy_end_marker_never_used
 
 #pragma push
 #pragma opt_lifetimes off
@@ -15076,6 +15075,8 @@ memset((void *)arg0,0,0xE4);
 }
 
 #pragma use_lmw_stmw on
+#pragma push
+#pragma scheduling 750
 M2C_UNK fn_80247BFC(s32 arg0,s32 arg1) {
  extern const u8 lbl_803CE2E0[];
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
@@ -17636,14 +17637,13 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
     void fn_8028280C(void *);
     M2C_UNK fn_8024E658(s32, ...);
     extern const char lbl_803CEA50[];
-    void *temp_r3;
-    s32 var_r29;
     u32 var_r28;
+    s32 var_r29;
     s32 var_r27;
     s32 var_r0_2;
     s32 var_r0_6;
-    s32 sp38[2];
     s32 sp40[9];
+    u64 sp38;
     s32 sp30;
     s32 sp2C;
     s32 sp28;
@@ -17658,16 +17658,18 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
 
     M2C_FIELD(info, s32 *, 0x1c) = -1;
     if (arg1 < 0x800 || arg0 == 0) return;
-    var_r27 = 2;
-    do {
-        temp_r3 = fn_80282778(arg0 + ((var_r27 - 1) << 11), arg1 - ((var_r27 - 1) << 11), sp40);
+    for (var_r27 = 2; var_r27 <= 3; var_r27++) {
+        void *temp_r3 = fn_80282778(arg0 + ((var_r27 - 1) << 11), arg1 - ((var_r27 - 1) << 11), sp40);
         if (temp_r3 == 0) {
             fn_8024E658((s32) (lbl_803CEA50 + 0x27b));
-        } else if (fn_80282818(temp_r3, &sp30) != 1 || sp30 != 1) {
+            continue;
+        }
+        if (fn_80282818(temp_r3, &sp30) != 1 || sp30 != 1) {
             M2C_FIELD(info, s32 *, 0x1c) = -1;
             M2C_FIELD(info, s32 *, 0x20) = -1;
             fn_8028280C(temp_r3);
-        } else {
+            continue;
+        }
             M2C_FIELD(info, s32 *, 0x1c) = (fn_80282BD4(temp_r3, &sp24) != 1) ? -1 : sp24;
             if (fn_80282E88(temp_r3, 0xE0, &sp20) != 1) {
                 var_r0_2 = 0x11;
@@ -17703,17 +17705,13 @@ void fn_8024C624(s32 arg0, s32 arg1, void *info) {
             M2C_FIELD(info, s32 *, 0x28) = var_r29;
             M2C_FIELD(info, s32 *, 0x3c) = (fn_80282BF8(temp_r3, &sp8) != 1) ? 0 : sp8;
             fn_8024D19C(temp_r3, &sp2C, &sp28, (s32 *) ((u8 *) info + 0x10), (s32 *) ((u8 *) info + 0x14));
-            if (fn_80282C1C(temp_r3, &sp38[0]) != 1) {
-                sp38[1] = 0;
-                sp38[0] = 0;
+            if (fn_80282C1C(temp_r3, &sp38) != 1) {
+                sp38 = 0;
             }
-            M2C_FIELD(info, s32 *, 0x44) = sp38[1];
-            M2C_FIELD(info, s32 *, 0x40) = sp38[0];
+            M2C_FIELD(info, u64 *, 0x40) = sp38;
             fn_8028280C(temp_r3);
             return;
-        }
-        var_r27 += 1;
-    } while (var_r27 <= 3);
+    }
 }
 #pragma pop
 
@@ -44717,6 +44715,7 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
     s32 n;
     s32 ret;
     s8 *seps;
+    s8 *name;
 
     end = (u8 *)arg1 + 0x800;
     cur = end;
@@ -44750,8 +44749,9 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
                 if (index != 1) {
                     arg4++;
                 }
+                name = (s8 *)arg4;
                 seps = (s8 *)&lbl_803D2880[0x27];
-                len = IsoSegLen_8028A7F0(seps, (s8 *)arg4);
+                len = IsoSegLen_8028A7F0(seps, name);
             }
         }
         index++;
