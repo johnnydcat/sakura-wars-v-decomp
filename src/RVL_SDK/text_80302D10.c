@@ -347,16 +347,16 @@ typedef struct Locale {
 static inline BOOL isSame(s8 *path, s8 *string) {
     extern Locale lbl_8040B970;
     s32 a, b;
-    BOOL big1, big2;
+    BOOL big;
     while (*string != '\0') {
         a = *string++;
-        big1 = TRUE;
-        if ((u32)a <= 0xFF) big1 = FALSE;
-        a = big1 ? a : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
+        big = TRUE;
+        if ((u32)a <= 0xFF) big = FALSE;
+        a = big ? a : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
         b = *path++;
-        big2 = TRUE;
-        if ((u32)b <= 0xFF) big2 = FALSE;
-        b = big2 ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
+        big = TRUE;
+        if ((u32)b <= 0xFF) big = FALSE;
+        b = big ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
         if (b != a) {
             return FALSE;
         }
