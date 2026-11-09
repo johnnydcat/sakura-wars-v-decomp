@@ -7093,7 +7093,7 @@ void fn_802E9874(Arg802E9874);
     void fn_802EA02C();
     void fn_802EA2AC();
     void fn_802E9ADC(u8 *);
-    void fn_802EE180(u32, u32, u32);
+    void fn_802EE180(BteArgE180, u32, u32);
     s32 fn_802F35CC(u16, u8);
     s32 fn_802F3688(u32);
     void fn_802F3DD8(u8 *);
