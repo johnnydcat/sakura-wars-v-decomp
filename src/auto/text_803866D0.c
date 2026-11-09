@@ -2745,9 +2745,9 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
         if (i == 1) {
             scale = -scale;
         }
-        x = arg1[i][0] * scale;
-        y = arg1[i][1] * scale;
-        z = arg1[i][2] * scale;
+        x = scale * arg1[i][0];
+        y = scale * arg1[i][1];
+        z = scale * arg1[i][2];
         arg0[i][0] = x;
         arg0[i][1] = y;
         arg0[i][2] = z;
@@ -10240,30 +10240,36 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
             if (mode == 2) {
                 *arg1 = 2;
                 *arg0 = 2;
-            } else if (mode == 1) {
+                return;
+            }
+            if (mode == 1) {
                 v = *arg1;
                 *arg2 = v;
                 *arg0 = v;
-            } else {
-                v = *arg0;
-                *arg2 = v;
-                *arg1 = v;
+                return;
             }
-        } else {
             v = *arg0;
             *arg2 = v;
             *arg1 = v;
+            return;
         }
-    } else if (M2C_FIELD(lbl_8056E020, u32 *, 0x48C) & 1) {
+        v = *arg0;
+        *arg2 = v;
+        *arg1 = v;
+        return;
+    }
+    if (M2C_FIELD(lbl_8056E020, u32 *, 0x48C) & 1) {
         mode = M2C_FIELD(lbl_8056E020, u32 *, 0x570);
         if (mode == 2) {
             *arg1 = 2;
             *arg0 = 2;
-        } else if ((s32) mode == 0) {
-            *arg2 = *arg0;
-        } else {
-            *arg2 = *arg1;
+            return;
         }
+        if ((s32) mode == 0) {
+            *arg2 = *arg0;
+            return;
+        }
+        *arg2 = *arg1;
     }
 }
 #pragma pop
@@ -10278,6 +10284,8 @@ typedef struct BlkB8039B500 { u8 pad[0x38]; u32 mode; } BlkB8039B500;
 #pragma global_optimizer on
 void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056EB40[];
+    extern u8 lbl_8056E4A0[];
+    extern u8 lbl_8056E558[];
     s32 v;
     u32 mode;
 
@@ -15025,7 +15033,7 @@ s32 fn_803A3CF4(u64 *arg0, void *arg1) {
     if (arg0 == NULL || arg1 == NULL) {
         return 0;
     }
-    v.q = SwapU64Ptrs(*arg0);
+    v.q = SwapU64(*arg0);
     M2C_FIELD(arg1, s32 *, 0x80) = lbl_803DB968[v.q & 3];
     M2C_FIELD(arg1, s32 *, 0x84) = lbl_803DB968[(((u64)v.w[0] << 32 | v.w[1]) >> 2) & 3];
     return 1;
@@ -17146,9 +17154,9 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     if (arg0 == 0 || M2C_FIELD(arg0, s32 *, 8) != 0 || M2C_FIELD(arg0, s32 *, 0x10) != 0 || arg1 == 0) {
         return 0;
     }
-    x = M2C_FIELD(arg1, s32 *, 4);
     z = M2C_FIELD(arg1, s32 *, 0xC);
     y = M2C_FIELD(arg1, s32 *, 8);
+    x = M2C_FIELD(arg1, s32 *, 4);
     sp10 = x;
     spC = y;
     sp8 = z;
