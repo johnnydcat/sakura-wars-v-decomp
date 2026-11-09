@@ -1474,7 +1474,8 @@ return 1;
 }
 
 static inline u32 VICntlzd(u64 bit) {
-    u32 hi, lo, value;
+    u32 hi, lo;
+    s32 value;
     hi = (u32)(bit >> 32);
     lo = (u32)(bit & 0xFFFFFFFF);
     value = __cntlzw(hi);
