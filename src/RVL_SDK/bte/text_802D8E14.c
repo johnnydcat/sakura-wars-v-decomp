@@ -12786,7 +12786,7 @@ void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
 #pragma scheduling 750
 #pragma push
 #pragma optimization_level 3
-void fn_802F7608(void *arg0, s32 arg1, u16 arg2, u8 arg3, u8 arg4) {
+void fn_802F7608(void *arg0, u8 arg1, u16 arg2, u8 arg3, u8 arg4) {
     void *fn_802F88B0();
     void fn_802FB374(void *, s32);
     extern u8 lbl_8041ECD0[];
