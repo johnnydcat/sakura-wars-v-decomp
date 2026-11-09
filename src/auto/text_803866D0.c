@@ -1,6 +1,8 @@
 /* Functions from 0x803866D0 to 0x803AF6FC, found by decomp-toolkit. */
 #include "common.h"
 extern s32 lbl_8056E020[];
+extern u8 lbl_8056E4A0[];
+extern u8 lbl_8056E558[];
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -10188,11 +10190,12 @@ void fn_8039B420(s32 *arg0, s32 *arg1, s32 *arg2) {
 typedef struct Blk8039B500 { u8 pad[0x5C]; s32 f; } Blk8039B500;
 typedef struct BlkA8039B500 { u8 pad[0xC]; u32 flags; } BlkA8039B500;
 typedef struct BlkB8039B500 { u8 pad[0x38]; u32 mode; } BlkB8039B500;
+#pragma push
+#pragma global_optimizer on
 void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     extern s32 lbl_8056EB40[];
-    extern s32 lbl_8056E020[];
-    u8 *p = (u8 *) lbl_8056E020;
-    u8 *q;
+    extern u8 lbl_8056E4A0[];
+    extern u8 lbl_8056E558[];
     s32 v;
     u32 mode;
 
@@ -10200,12 +10203,9 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
     *arg1 = lbl_8056EB40[1];
     v = lbl_8056EB40[2];
     *arg2 = v;
-    q = p + 0;
-    if (M2C_FIELD(q, s32 *, 0x5C) != 0) {
-        q = p + 0x480;
-        if (M2C_FIELD(q, u32 *, 0xC) & 1) {
-            q = p + 0x538;
-            mode = M2C_FIELD(q, u32 *, 0x38);
+    if (M2C_FIELD(lbl_8056E020, s32 *, 0x5C) != 0) {
+        if (M2C_FIELD(lbl_8056E4A0, u32 *, 0xC) & 1) {
+            mode = M2C_FIELD(lbl_8056E558, u32 *, 0x38);
             if (mode == 2) {
                 *arg1 = v;
                 *arg0 = v;
@@ -10223,22 +10223,19 @@ void fn_8039B500(s32 *arg0, s32 *arg1, s32 *arg2) {
             *arg2 = v;
             *arg1 = v;
         }
-    } else {
-        q = p + 0x480;
-        if (M2C_FIELD(q, u32 *, 0xC) & 1) {
-            q = p + 0x538;
-            mode = M2C_FIELD(q, u32 *, 0x38);
-            if (mode == 2) {
-                *arg1 = v;
-                *arg0 = v;
-            } else if (mode == 0) {
-                *arg2 = *arg0;
-            } else {
-                *arg2 = *arg1;
-            }
+    } else if (M2C_FIELD(lbl_8056E4A0, u32 *, 0xC) & 1) {
+        mode = M2C_FIELD(lbl_8056E558, u32 *, 0x38);
+        if (mode == 2) {
+            *arg1 = v;
+            *arg0 = v;
+        } else if (mode == 0) {
+            *arg2 = *arg0;
+        } else {
+            *arg2 = *arg1;
         }
     }
 }
+#pragma pop
 #pragma pop
 void fn_8039B5E8(void) {
     M2C_UNK fn_8039B2D0(M2C_UNK);
