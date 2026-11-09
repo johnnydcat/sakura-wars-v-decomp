@@ -7288,6 +7288,7 @@ void fn_802E9874(Arg802E9874);
         return;
     }
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer off
