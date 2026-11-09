@@ -25495,7 +25495,7 @@ void fn_801B7408(s32 arg0, s32 arg1) {
 #pragma opt_common_subs off
 #pragma opt_propagation on
 void fn_801B7410(void *arg0) {
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     M2C_UNK fn_8016F50C(s32, s32, void *, void *, s32);
     void fn_801CDD3C(void *, void *, s32, s32);
     M2C_UNK fn_8036EEEC(s32, void *, void *, void *);
