@@ -1394,7 +1394,7 @@ p=fn_803312E0(&arg0->list18,p);
 }
 arg0->v07(M2C_FIELD(p,void**,4));
 fn_80331270(&arg0->list18,p);
-lbl_804E71A8[0]--;
+lbl_804E71A8[0]=lbl_804E71A8[0]+-1;
 if(M2C_FIELD(arg0,s32*,0x14)!=0) {
 fn_803427E0(M2C_FIELD(arg0,s32*,0x14),M2C_FIELD(p,s32*,4));
 fn_803427E0(M2C_FIELD(arg0,s32*,0x14),(s32)p);
@@ -3931,9 +3931,8 @@ void **names;
 u8 *ch;
 s32 i;
 void *p;
-names=&lbl_80423A50[arg1*4];
 ch=(u8 *)arg0+arg1*24;
-p=names[0];
+names=&lbl_80423A50[arg1*4];
 for(i=0;i<4;i++) {
 if(i<ch[0x1C0]) {
 #pragma cplusplus on
@@ -4878,7 +4877,8 @@ M2C_UNK fn_80323C00(void *arg0) {
 #pragma cplusplus on
 extern "C" void fn_80323C20(void *arg0, s32 arg1) {
     HBMScale2 scale;
-    u32 bits = -arg1 | arg1;
+    u32 bits = -arg1;
+    bits |= arg1;
     u32 enabled = bits >> 31;
     ((HBMFlags *)((u8 *)arg0 + 0x2A8))->enabled = enabled;
     M2C_FIELD(arg0, u8 *, 0x8F) = enabled;
