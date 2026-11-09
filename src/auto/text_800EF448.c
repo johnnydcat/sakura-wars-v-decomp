@@ -7,6 +7,12 @@ typedef struct Data8012233C {
     u8 group2[0x1C];
     u8 group3[0x1C];
 } Data8012233C;
+typedef struct Data80128778 {
+    u8 r0[5][0x1C];
+    u8 r1[0x39][0x1C];
+    u8 r2[1][0x1C];
+    u8 r3[1][0x1C];
+} Data80128778;
 static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
  M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
@@ -8978,15 +8984,15 @@ void *fn_800FD600(void *arg0) {
 }
 
 #pragma push
-#pragma auto_inline off
+#pragma inline all
 void fn_800FD644(void *arg0, s32 arg1) {
     M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
     extern s32 lbl_8056FFBC;
     extern const Vec4 lbl_803BC830;
     Vec4 q;
     void *p;
-    s32 a;
     s32 b;
+    s32 a;
 
     if (arg1 == 0x2C) {
         q = lbl_803BC830;
@@ -28244,17 +28250,17 @@ void *fn_8012233C(void *arg0) {
     M2C_UNK fn_8018D934();
     extern u8 lbl_803FDAB0[];
     extern u8 lbl_803BD4E0[];
-    u8 *base = lbl_803BD4E0;
+    u8 (*tbl)[0x1C] = (u8 (*)[0x1C]) lbl_803BD4E0;
 
     fn_8018D934(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FDAB0;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FDAB0 + 0x38;
-    M2C_FIELD(arg0, void **, 0x68) = base;
+    M2C_FIELD(arg0, void **, 0x68) = tbl[0];
     M2C_FIELD(arg0, s32 *, 0x6C) = 4;
-    M2C_FIELD(arg0, void **, 0x70) = base + 0x70;
+    M2C_FIELD(arg0, void **, 0x70) = tbl[4];
     M2C_FIELD(arg0, s32 *, 0x74) = 0x2D;
-    M2C_FIELD(arg0, void **, 0x78) = base + 0x55C;
-    M2C_FIELD(arg0, void **, 0x7C) = base + 0x578;
+    M2C_FIELD(arg0, void **, 0x78) = tbl[49];
+    M2C_FIELD(arg0, void **, 0x7C) = tbl[50];
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     return arg0;
 }
@@ -42338,32 +42344,39 @@ extern "C" void *fn_8013DA50(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
     extern f32 lbl_80572E20;
     extern f32 lbl_80572E24;
     extern f32 lbl_80572E28;
+    u8 *vt;
     f32 f0;
     f32 f1;
     f32 f2;
     f32 f3;
     f32 f4;
+    u32 flagsB0;
     u32 flagsAC;
     u32 flagsA4;
-    u32 flagsB0;
     u32 type;
+    u32 b0;
 
     ((M2C_UNK (*)(void *,void *,s32,s32,s32))fn_801A3E10)(arg0,arg1,arg2,arg3,arg4);
+    vt = lbl_8040096C;
     f2 = M2C_FIELD(arg0, f32 *, 0xC4);
     f1 = lbl_80572E20;
     f0 = M2C_FIELD(arg0, f32 *, 0xBC);
     f3 = f2 + f1;
+    flagsB0 = M2C_FIELD(arg0, u32 *, 0xB0);
     f4 = f0 + f1;
-    f0 = lbl_80572E28;
-    f2 = M2C_FIELD(arg0, f32 *, 0xC0);
-    f1 = lbl_80572E24;
-    f1 = f2 + f1;
     type = M2C_FIELD(arg0, u32 *, 0x454);
-    flagsAC = M2C_FIELD(arg0, u32 *, 0xAC) | 0x2000;
-    flagsA4 = M2C_FIELD(arg0, u32 *, 0xA4) | 0x02000000;
-    flagsB0 = (M2C_FIELD(arg0, u32 *, 0xB0) | 0x08000000) | 0x40;
-    M2C_FIELD(arg0, void **, 0x10) = lbl_8040096C;
-    M2C_FIELD(arg0, void **, 0x34) = lbl_8040096C + 0x38;
+    flagsAC = M2C_FIELD(arg0, u32 *, 0xAC);
+    b0 = flagsB0 | 0x08000000;
+    f0 = lbl_80572E28;
+    flagsAC |= 0x2000;
+    flagsA4 = M2C_FIELD(arg0, u32 *, 0xA4);
+    f2 = M2C_FIELD(arg0, f32 *, 0xC0);
+    flagsA4 |= 0x02000000;
+    f1 = lbl_80572E24;
+    flagsB0 = b0 | 0x40;
+    f1 = f2 + f1;
+    M2C_FIELD(arg0, void **, 0x10) = vt;
+    M2C_FIELD(arg0, void **, 0x34) = vt + 0x38;
     M2C_FIELD(arg0, u32 *, 0xAC) = flagsAC;
     M2C_FIELD(arg0, f32 *, 0xBC) = f4;
     M2C_FIELD(arg0, f32 *, 0xC0) = f1;
