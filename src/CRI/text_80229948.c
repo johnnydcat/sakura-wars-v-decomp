@@ -447,13 +447,9 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  slot=slots;
- for(i=0;i<32;i+=4) {
+ for(i=0;i<40;i++) {
   if((s32)slot[0]==1 && (s32)slot[2]==2) return 1;
-  if((s32)slot[0x64]==1 && (s32)slot[0x66]==2) return 1;
-  if((s32)slot[0xc8]==1 && (s32)slot[0xca]==2) return 1;
-  if((s32)slot[0x12c]==1 && (s32)slot[0x12e]==2) return 1;
-  if((s32)slot[0x190]==1 && (s32)slot[0x192]==2) return 1;
-  slot+=0x1f4;
+  slot+=0x64;
  }
  return 0;
 }
@@ -29167,17 +29163,16 @@ void fn_8026BE60(s16 *blk) {
         p[7] = (t0 - tmp7 + 0x8000) >> 16;
     }
 
-    p = blk;
     i = 8;
     while (i--) {
-        x1 = p[8];
-        x7 = p[56];
-        x3 = p[24];
-        x5 = p[40];
-        x2 = p[16];
-        x6 = p[48];
-        x0 = p[0] << 16;
-        x4 = p[32] << 16;
+        x1 = blk[8];
+        x7 = blk[56];
+        x3 = blk[24];
+        x5 = blk[40];
+        x2 = blk[16];
+        x6 = blk[48];
+        x0 = blk[0] << 16;
+        x4 = blk[32] << 16;
         z12 = x1 - x7;
         z10 = x5 - x3;
         z13 = x3 + x5;
@@ -29197,15 +29192,15 @@ void fn_8026BE60(s16 *blk) {
         t1 = t11 + t12;
         t2 = t11 - t12;
 
-        p[0] = (t0 + tmp7 + 0x200000) >> 22;
-        p[8] = (t1 + tmp6 + 0x200000) >> 22;
-        p[16] = (t2 + tmp5 + 0x200000) >> 22;
-        p[24] = (t3 + tmp4 + 0x200000) >> 22;
-        p[32] = (t3 - tmp4 + 0x200000) >> 22;
-        p[40] = (t2 - tmp5 + 0x200000) >> 22;
-        p[48] = (t1 - tmp6 + 0x200000) >> 22;
-        p[56] = (t0 - tmp7 + 0x200000) >> 22;
-        p++;
+        blk[0] = (t0 + tmp7 + 0x200000) >> 22;
+        blk[8] = (t1 + tmp6 + 0x200000) >> 22;
+        blk[16] = (t2 + tmp5 + 0x200000) >> 22;
+        blk[24] = (t3 + tmp4 + 0x200000) >> 22;
+        blk[32] = (t3 - tmp4 + 0x200000) >> 22;
+        blk[40] = (t2 - tmp5 + 0x200000) >> 22;
+        blk[48] = (t1 - tmp6 + 0x200000) >> 22;
+        blk[56] = (t0 - tmp7 + 0x200000) >> 22;
+        blk++;
     }
 }
 
