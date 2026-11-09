@@ -78,6 +78,9 @@ extern const f32 lbl_80572F04,lbl_80572F08;
 extern s32 lbl_8056F4D8;
 static inline s32 Range48220(s32 i,s32 start,s32 end) { s32 result=0; if(start<=i && i<end)result=1;return result; }
 static inline u32 SwapId48220(u32 id) {return __lwbrx(&id,0);}
+static inline void SwapF32Ptr42588(f32 *p) { f32 v=*p; *(u32*)p=__lwbrx(&v,0); }
+static inline void SwapU32Ptr42588(u32 *p) { u32 v=*p; *p=__lwbrx(&v,0); }
+static inline void SwapS16Ptr42588(s16 *p) { s16 v=*p; *p=__lhbrx(&v,0); }
 #pragma cplusplus on
 struct UiNode48220 { u8 pad[0x10]; virtual void v00(); virtual void v01(); virtual void v02(); virtual s32 v03(s32); };
 extern "C" { static inline s32 ResolveNode48220(void *p,s32 id) { return ((UiNode48220*)p)->v03(id); } }
@@ -6509,13 +6512,13 @@ s32 fn_800F92E0(void) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572450, lbl_80572454, lbl_80572458;
     extern const s32 lbl_803BC648[6];
-    u32 i, k, count;
     void *objs[6];
     s32 ids[6];
     const s32 *src;
     void *obj;
     f32 ratio;
     f32 value;
+    u32 i, k, count;
     s32 flag;
     void *tmp;
 
@@ -44169,7 +44172,7 @@ u32 f;
 s16 g,h,j,k;
 u32 x,y,off,offset;
 u8 *src,*dst;
-s32 i=0;
+s32 i;
 s32 n,total;
 u8 *hdr,*data;
 void *obj;
@@ -44207,7 +44210,7 @@ M2C_FIELD(arg0,s32*,0x48)=total;
 if(total>0){
 obj=fn_8037D2CC(M2C_FIELD(arg0,s32*,0x64),total*16,0);
 M2C_FIELD(arg0,void**,0x4c)=obj;
-if(!obj)goto fail;
+if(obj){
 dst=(u8*)obj;
 x=M2C_FIELD(src,u32*,8);
 n=M2C_FIELD(arg0,s32*,0x48);
@@ -44221,7 +44224,7 @@ M2C_FIELD(dst,f32*,8)=M2C_FIELD(src,f32*,4);
 M2C_FIELD(dst,u32*,4)=M2C_FIELD(src,u32*,0);
 M2C_FIELD(dst,s16*,12)=M2C_FIELD(src,s16*,8);
 src+=12;dst+=16;
-}}
+}} else goto fail;}
 M2C_FIELD(arg0,s32*,0x5c)=arg2;
 obj=M2C_FIELD(lbl_8056FFBC,void**,0x50);
 if(obj) obj=(u8*)M2C_FIELD(obj,void**,0x20)+arg2*0x17c;
