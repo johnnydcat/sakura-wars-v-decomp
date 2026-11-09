@@ -40,12 +40,6 @@ static inline s32 MslIsSpace(s32 c) {
     if(outside)return 0;
     return M2C_FIELD(M2C_FIELD(lbl_8040B970,u8**,0x38),u16**,8)[c]&0x100;
 }
-static inline s32 MslIsSpaceFrom(u8 *base, s32 c) {
-    s32 outside=1;
-    if((u32)c<=255)outside=0;
-    if(outside)return 0;
-    return M2C_FIELD(M2C_FIELD(base,u8**,0x38),u16**,8)[c]&0x100;
-}
 static inline s32 MslIsUpper(s32 c) {
     s32 outside = 1;
     if ((u32)c <= 255) outside = 0;
@@ -2838,7 +2832,6 @@ u64 unsigned64;
 void *original;
 void *originalString;
 scan_format spec;
-u8 *ctype;
 s32 scanned,negative,overflow;
 char c;
 s32 (*read)(void*,s32,s32)=(s32(*)(void*,s32,s32))reader;
@@ -2851,13 +2844,12 @@ void *destination;
 s32 enough;
 u32 capacity;
 s32 failed;
-ctype=lbl_8040B970;
 failed=0;chars=0;assigned=0;converted=0;
 while((formatChar=*format)!=0){
-if(MslIsSpaceFrom(ctype,formatChar)){
-do{format++;}while(MslIsSpaceFrom(ctype,*format));
+if(MslIsSpace(formatChar)){
+do{format++;}while(MslIsSpace(*format));
 if(!failed){
-while(MslIsSpaceFrom(ctype,c=read(context,0,0)))chars++;
+while(MslIsSpace(c=read(context,0,0)))chars++;
 read(context,c,1);
 }
 continue;
@@ -2959,11 +2951,11 @@ c=ch;if(!scanned)goto done;
 converted++;break;
 case '%':
 if(failed)break;
-while(MslIsSpaceFrom(ctype,c=read(context,0,0)))chars++;
+while(MslIsSpace(c=read(context,0,0)))chars++;
 if(c!='%'){read(context,c,1);if(!secure)goto done;failed=1;}else chars++;
 break;
 case 's':
-if(!failed){c=read(context,0,0);while(MslIsSpaceFrom(ctype,c)){chars++;c=read(context,0,0);}read(context,c,1);}
+if(!failed){c=read(context,0,0);while(MslIsSpace(c)){chars++;c=read(context,0,0);}read(context,c,1);}
 case '[':
 if(destination){
 if(secure){enough=1;capacity=*(u32*)__va_arg(args,1)-1;}
