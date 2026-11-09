@@ -646,7 +646,7 @@ static inline u32 GroupEntry(s32 id) {
 extern "C" void *fn_80095D1C(s32);
 extern "C" s32 fn_801A60F4(void *);
 extern "C" s32 fn_801B8264(void *,s32,void *);
-extern "C" M2C_UNK fn_801C8D28(void *);
+extern "C" Ret801C8D28 fn_801C8D28(void *);
 extern "C" void fn_8035F194(s32);
 extern "C" void fn_8035F18C(s32);
 extern "C" s32 fn_8035F1AC(s32,void *,void *,void *);
@@ -36428,7 +36428,10 @@ void fn_801CFC7C(void *arg0)
   {
     return;
   }
-  if (flags & 0x8000)
+  if (!(flags & 0x8000))
+  {
+  }
+  else
   {
     fn_800AED0C(state, 3, 0, 1, 1);
     ctx = lbl_805709A0;
@@ -36473,7 +36476,6 @@ void fn_801CFC7C(void *arg0)
     fn_80362428(vtx, 4, 1);
     fn_800AEDE4(state, -1);
   }
-  return;
 }
 
 #pragma optimization_level 2
