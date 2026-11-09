@@ -1682,7 +1682,6 @@ void fn_802D87E0(void *, const void *, u32, u32, u32);
 if (op == 0) {
 u8 *p;
 u8 *base;
-u8 *logp;
 s32 offset;
 u8 j, k;
 s32 found;
@@ -1708,9 +1707,8 @@ p = base + offset;
 p[7] = b;
 p[6] = a;
 fn_802D8E14(p, arg3);
-p[8] = 1;
-logp=base+offset;
-if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, base[offset+7], base[offset+6], logp[8]);
+(base + offset)[8] = 1;
+if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, p[7], p[6], (base+offset)[8]);
 }
 return;
 }
@@ -5669,30 +5667,31 @@ s32 fn_802EC820(BteCommandHeader*,u32);s32 fn_802EC958(void*,u16);
 s32 fn_802EC6A0(BteCommandHeader*,s32,s32,u32);s32 fn_802EC754(void*,s32,s32,s32,s32,u32);
 u8 fn_802EC8A4(BteCommandPacket*,s16,s16,u16);
 BteLocalInfo2138 info;
+u8 idx=index;
 u32 mode=arg0;
-u8 *p=lbl_804D8ED8+index*0x22+0x4cc;
-u8 change=0,state;void *packet;u16 interval;
-state=fn_802E4CC8(mode,(BteLocalInfo2138*)p,arg2,&info);
+u8 *p;
+u8 change=0;u32 state;void *packet;u16 interval;
+state=fn_802E4CC8(mode,(BteLocalInfo2138*)(p=&(lbl_804D8ED8+idx*0x22)[0x4cc]),arg2,&info);
 ((u8*)&info)[8]=state;
-if(p[0x20]==state){
-if(!state)goto unchanged;
+if(p[0x20]==(u8)state){
+if(!(u8)state)goto unchanged;
 interval=M2C_FIELD(p,u16*,0x1e);
 if(info.values[0]>=interval && info.values[1]<=interval){unchanged:return 13;}
 change=1;
 }
 p[0x21]=change;
-if(state && p[0x20])p[0x21]=1;
+if((u8)state && p[0x20])p[0x21]=1;
 packet=fn_802D5BC0(2);if(!packet)return 3;
 if(p[0x21]==1)((u8*)&info)[8]=0;
-lbl_804D8ED8[0x564]=index;lbl_804D8ED8[0x565]=mode;
+lbl_804D8ED8[0x564]=idx;lbl_804D8ED8[0x565]=mode;
 switch(((u8*)&info)[8]){
 case 0:switch(p[0x20]){
-case 2:fn_802EC820(packet,M2C_FIELD(lbl_804D8ED8+index*0x11c,u16*,0x34));break;
-case 3:fn_802EC958(packet,M2C_FIELD(lbl_804D8ED8+index*0x11c,u16*,0x34));break;
+case 2:fn_802EC820(packet,M2C_FIELD(lbl_804D8ED8+idx*0x11c,u16*,0x34));break;
+case 3:fn_802EC958(packet,M2C_FIELD(lbl_804D8ED8+idx*0x11c,u16*,0x34));break;
 default:lbl_804D8ED8[0x564]=4;break;}break;
-case 1:fn_802EC6A0(packet,M2C_FIELD(lbl_804D8ED8+index*0x11c,u16*,0x34),info.values[0],info.values[1]);break;
-case 2:fn_802EC754(packet,M2C_FIELD(lbl_804D8ED8+index*0x11c,u16*,0x34),info.values[0],info.values[1],info.values[2],info.values[3]);break;
-case 3:((u8 (*)(void*,u16,u16,u16))fn_802EC8A4)(packet,M2C_FIELD(lbl_804D8ED8+index*0x11c,u16*,0x34),info.values[0],info.values[1]);break;
+case 1:fn_802EC6A0(packet,M2C_FIELD(lbl_804D8ED8+idx*0x11c,u16*,0x34),info.values[0],info.values[1]);break;
+case 2:fn_802EC754(packet,M2C_FIELD(lbl_804D8ED8+idx*0x11c,u16*,0x34),info.values[0],info.values[1],info.values[2],info.values[3]);break;
+case 3:((u8 (*)(void*,u16,u16,u16))fn_802EC8A4)(packet,M2C_FIELD(lbl_804D8ED8+idx*0x11c,u16*,0x34),info.values[0],info.values[1]);break;
 default:lbl_804D8ED8[0x564]=4;break;
 }
 if(lbl_804D8ED8[0x564]==4)fn_802D5CB0((s32)packet);
@@ -10539,8 +10538,9 @@ case 29:return;
 #pragma opt_lifetimes off
 static inline void BteSetStateTimer(void *timer, void *ccb, u32 state) {
     void fn_802D8D90(void *, s16, s32);
+    void *t = (u8 *)ccb + 0x18;
     M2C_FIELD(ccb, u32 *, 4) = state;
-    fn_802D8D90(timer, 3, 30);
+    fn_802D8D90(t, 3, 30);
 }
 
 static inline void BteForwardPacket(void *ccb, void *data) {
