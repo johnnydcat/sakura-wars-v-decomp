@@ -19394,7 +19394,6 @@ void fn_80031CB8(void *arg0) {
 }
 
 #pragma push
-#pragma global_optimizer off
 #pragma cplusplus on
 extern "C" void fn_80031CF8(void *arg0) {
  s32 fn_80381544(f32);
