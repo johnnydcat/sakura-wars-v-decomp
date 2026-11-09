@@ -1,5 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef struct CriFsaSub8023F7E4 { s32 result; u8 busy; u8 pad5[3]; s32 state; } CriFsaSub8023F7E4;
+typedef struct CriFsaGlob8023F7E4 { u8 pad0[4]; void (*cb)(s32, u8 *, void *); s32 context; CriFsaSub8023F7E4 sub; } CriFsaGlob8023F7E4;
 typedef s32 Ret80240B80;
 typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
@@ -11212,7 +11214,6 @@ void *arg0=object;
 u32 start;
 u8 *p=lbl_804552B8;
 u8 *msg;
-s32 *sub;
 u32 now, elapsed, wrap;
 s32 result;
 void (*cb)(s32,u8*,void*);
@@ -11222,9 +11223,9 @@ cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
 if(cb) cb(M2C_FIELD(p,s32*,8),msg,0);
 } else if(M2C_FIELD(arg0,u8*,2)>1) {
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
-sub=(s32*)(p+12)+2; *sub=1;
+M2C_FIELD(p+12,s32*,8)=1;
 result=fn_80308C10((u8*)arg0+0x28);
-*sub=0;
+M2C_FIELD(p+12,s32*,8)=0;
 if(result<0) {
 msg=lbl_803CD380+0x16f;
 cb=M2C_FIELD(p,void (**)(s32,u8*,void*),4);
@@ -26877,6 +26878,7 @@ break;
 
 #pragma use_lmw_stmw on
 void fn_8026077C(void *arg0) {
+#pragma scheduling 7400
     s32 count;
     u32 *out;
     u8 *a;
@@ -26920,6 +26922,7 @@ void fn_8026077C(void *arg0) {
         a+=stride; b+=stride; out+=2;
         if(count==7) out+=16;
     }
+#pragma scheduling reset
 }
 #pragma use_lmw_stmw reset
 
@@ -47161,15 +47164,16 @@ memcpy(dst+1395,lbl_80570114+lbl_80415698[38],lbl_80415698[39]-lbl_80415698[38])
 u8 *fn_80290C60(u8 *arg0) {
 s32 *offset=lbl_80415738;
 u8 *dst=lbl_8048AA20;
-s32 first=lbl_80415738[0];
 s32 begin;
 u8 *src;
 s32 size;
+s32 first;
 s32 end;
 lbl_80570114=arg0;
+first=lbl_80415738[0];
 end=offset[1];
 size=end-first;
-memcpy(dst,arg0+first,size);
+memcpy(dst,&arg0[first],size);
 begin=offset[1];
 src=lbl_80570114+begin;
 memcpy(dst+1,src,offset[2]-begin);
