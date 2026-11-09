@@ -599,9 +599,8 @@ static inline void ClearField248Bits(s32 mask) {
     if (cur & mask) {
         neg = -mask;
         if (lbl_8056FF6C == 0) {
-            sum = neg + cur;
             if (lbl_8056FF6C == 0) {
-                M2C_FIELD(p, s32 *, 0x248) = sum;
+                M2C_FIELD(p, s32 *, 0x248) = neg + cur;
             }
         }
     }
