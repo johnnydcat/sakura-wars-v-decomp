@@ -17717,7 +17717,7 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     s32 fn_802E475C(u32, void *, BteLinkOptions *);
     s32 fn_802E492C(void *, u8 *);
     s32 fn_802E60E4(void *);
-    s32 fn_802EC0E4(u8, s8);
+    s32 fn_802EC0E4(BteHandleC0E4, s8);
     s32 fn_802EC9DC(void *, s8);
     void *memcpy(void *, const void *, u32);
     M2C_UNK memset(void *, s32, s32);
