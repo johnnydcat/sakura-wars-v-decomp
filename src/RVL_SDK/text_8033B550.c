@@ -11091,7 +11091,7 @@ sheet = glyph / (M2C_FIELD(font,u16*,0x1A)*M2C_FIELD(font,u16*,0x1C));
 *arg1 = font + M2C_FIELD(font,u32*,0x24) + M2C_FIELD(font,s32*,0x14)*sheet;
 rem = sheet*M2C_FIELD(font,u16*,0x1A);
 rem = glyph-rem*M2C_FIELD(font,u16*,0x1C);
-row = rem / M2C_FIELD(font,u16*,(unsigned)0x1A);
+row = rem / M2C_FIELD(font,u16*,0x1A);
 col=rem-row*M2C_FIELD(font,u16*,0x1A);
 *arg2=col*M2C_FIELD(font,u16*,0x10);
 *arg3 = row*M2C_FIELD(font,u16*,0x12);
@@ -14283,7 +14283,6 @@ s32 fn_80347A50(void *, void *);
 s32 fn_80346F80(void *);
 s32 fn_80346BC0(void *, s32, s32);
 s32 fn_80356A50(void);
-static inline s32 CreateSave_80356A50(void *path, s32 attr) { return fn_80346BC0(path, 0x3F, attr); }
 void fn_803525C0(void);
 s32 fn_80353A10(void *, void *, void *, void *, u32, s32, s32);
 s32 fn_803540A0(void *);
