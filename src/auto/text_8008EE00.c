@@ -45,7 +45,6 @@ const char *str;
 u32 flag;
 s32 len,result,index;
 void *ref,*copy;
-const char **row;
 if(arg1<=3) goto small;
 if((s32)arg1==4) goto type4;
 if((s32)arg1==6) goto type6;
@@ -55,8 +54,7 @@ goto invalid;
 small:
 __builtin_va_info(ap);
 index=*(s32*)__va_arg(ap,1);
-row=lbl_803EA6A0[arg1];
-fn_803AC6F0(&temp,index[row],ap);
+fn_803AC6F0(&temp,*(const char **)((u8*)lbl_803EA6A0[arg1]+index*4),ap);
 goto finish;
 
 type4:
