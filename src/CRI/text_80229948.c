@@ -11201,6 +11201,7 @@ M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
+static inline void SetWord8023F7E4(u8 *sub, s32 value) { M2C_FIELD(sub, s32 *, 8) = value; }
 void fn_8023F7E4(void *object) {
 extern u8 lbl_804552B8[], lbl_803CD380[];
 u32 OSGetTick(void);
