@@ -9730,7 +9730,7 @@ s32 fn_800FED50(void *arg0) {
 
 #pragma push
 #pragma global_optimizer off
-#pragma opt_propagation off
+#pragma opt_store_scheduling off
 void fn_800FED64(s32 arg0, s32 arg1) {
     extern Vec4i_ED64 lbl_803BC860;
     extern Vec4i_ED64 lbl_803BC870;
@@ -9754,7 +9754,6 @@ void fn_800FED64(s32 arg0, s32 arg1) {
     void *p;
     u32 temp;
     u32 temp_a4;
-    f32 z;
 
     obj = fn_800FED50((void *)arg0);
     if (obj != 0) {
@@ -9788,10 +9787,9 @@ void fn_800FED64(s32 arg0, s32 arg1) {
             fn_801CAC58((void *)obj);
         }
     }
-    z = lbl_80572528;
     *(s32 *)(arg0 + 0x4CC) = 0;
     *(s32 *)(arg0 + 0x4D8) = 0;
-    *(f32 *)(arg0 + 0x4DC) = z;
+    *(f32 *)(arg0 + 0x4DC) = lbl_80572528;
     if (lbl_8056FF6C == 0) {
         *(s32 *)((u8 *)lbl_8056FF68 + 0x240) = 0;
     }
@@ -14440,7 +14438,7 @@ void fn_8010692C(void *arg0) {
     }
 }
 
-static inline void Actor_SetColor69BC(void *p, f32 a, f32 b, f32 g, f32 r) {
+static inline void Actor_SetColor69BC(void *p, f32 r, f32 g, f32 b, f32 a) {
     M2C_FIELD(p, f32 *, 0xBC) = r;
     M2C_FIELD(p, f32 *, 0xC0) = g;
     M2C_FIELD(p, f32 *, 0xC4) = b;
