@@ -250,8 +250,7 @@ static inline BOOL appendListNode(void *arg0) {
         M2C_FIELD(node, s32 *, 0xC) = 0;
         M2C_FIELD(node, s32 *, 0x10) = 0;
         M2C_FIELD(node, s32 *, 8) = 0;
-        M2C_FIELD(node, void **, 0xC) = (u8 *) node + 0xC;
-        M2C_FIELD(node, void **, 0x10) = (u8 *) node + 0xC;
+        initListLink(node, (u8 *) node + 0xC);
     }
     end = (s32) arg0 + 8;
     fn_802B1930((s32) arg0 + 4, &end, node);
@@ -1294,7 +1293,7 @@ extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) 
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodesNextT<RangeNode>(begin,end);
+NotifyRangeNodesT<RangeNode>(begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -1972,15 +1971,14 @@ if(arg1==0){if(arg0->count)link=&arg0->head;while(arg0->count!=0){CallbackNode *
 else {if(arg1<arg0->count)link=&arg0->head;while(arg1<arg0->count){CallbackGroup *group=link->next;if(group){CallbackNode *node=&group->head;while(node!=group->head.prev){node=node->next;if(node && node->func)node->func(node->arg0,node->arg1,node->arg2);}if(&group->count)fn_802B1800(&group->count,0);}fn_802B1960((s32)&arg0->count,(s32)group);}fn_803426F0(arg0->handle,arg1);fn_80342610(arg0->handle,arg0->count);block=fn_80342450(arg0->handle,0x14,4);if(block==0){}else{nn=block;if(nn!=0){InitCallbackLinks((GroupLink*)nn);InitCallbackLinks((GroupLink*)((u8*)nn+0xC));M2C_FIELD(nn,s32*,8)=0;M2C_FIELD(block,void**,0xC)=(u8*)nn+0xC;M2C_FIELD(block,void**,0x10)=(u8*)nn+0xC;}pos2=(s32)arg0+8;fn_802B1930((s32)arg0+4,&pos2,nn);}}
 }
 #pragma pop
-#pragma push
-#pragma opt_loop_invariants off
+#pragma opt_loop_invariants reset
 s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void **list = (void **)arg0;
     s32 level;
     u8 *p;
-    u32 elemSize;
-    u32 count;
     u32 i;
+    u32 count;
+    u32 elemSize;
     void *node;
 
     level = OSDisableInterrupts();
@@ -1997,7 +1995,6 @@ s32 fn_8029CC20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     OSRestoreInterrupts(level);
     return count;
 }
-#pragma pop
 #pragma opt_strength_reduction reset
 void fn_8029CD70(void **arg0, u32 arg1, s32 arg2) {
     s32 OSDisableInterrupts();
@@ -2430,7 +2427,8 @@ s32 fn_8029E1F0(s32 arg0, u8 **arg1, void *arg2, void *arg3, s32 arg4) {
         lo = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
         hi = (u16)((*(*arg1)++ << 8) | *(*arg1)++);
         val = fn_802AFB40();
-        val = (val * ((s16)hi - lo + 1)) >> 16;
+        val *= (s16)hi - lo + 1;
+        val >>= 16;
         return val + lo;
     }
     return arg0;
@@ -3068,7 +3066,7 @@ void fn_8029F370(void) {
 }
 
 #pragma push
-#pragma opt_common_subs off
+#pragma opt_propagation off
 M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_UNK fn_80298840(void *);
     extern u8 lbl_80415C70[];
@@ -3076,8 +3074,9 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    s16 *p;
+    s32 *q;
     s32 i;
-    s32 j;
     fn_80298840(arg0);
     value1 = lbl_805750E8;
     value2 = lbl_805750EC;
@@ -3106,11 +3105,14 @@ M2C_UNK fn_8029F3C0(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xE8) = 0x7F;
     M2C_FIELD(arg0, s8 *, 0xE9) = 0x40;
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;
+    p = (s16 *)((u8 *)arg0 + 0x140);
+    p[0] = -1; p[1] = -1; p[2] = -1; p[3] = -1;
+    p[4] = -1; p[5] = -1; p[6] = -1; p[7] = -1;
+    p[8] = -1; p[9] = -1; p[10] = -1; p[11] = -1;
+    p[12] = -1; p[13] = -1; p[14] = -1; p[15] = -1;
+    q = (s32 *)((u8 *)arg0 + 0x100);
     for (i = 0; i < 16; i++) {
-        M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
-    }
-    for (j = 0; j < 16; j++) {
-        M2C_FIELD(arg0, s32 *, 0x100 + j * 4) = j - j;
+        q[i] = 0;
     }
     return (M2C_UNK) arg0;
 }
@@ -3177,6 +3179,7 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     extern f32 lbl_805750EC;
     f32 value2;
     f32 value1;
+    void **q;
     s32 i;
 
     fn_80298900();
@@ -3199,24 +3202,10 @@ void fn_8029F6A0(void *arg0, s32 arg1, s32 arg2) {
     for (i = 0; i < 16; i++) {
         M2C_FIELD(arg0, s16 *, 0x140 + i * 2) = -1;
     }
-#pragma opt_propagation off
-    M2C_FIELD(arg0, s32 *, 0x100) = 0;
-    M2C_FIELD(arg0, s32 *, 0x104) = 0;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x120) = 0;
-    M2C_FIELD(arg0, s32 *, 0x124) = 0;
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
-    M2C_FIELD(arg0, s32 *, 0x12C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x130) = 0;
-    M2C_FIELD(arg0, s32 *, 0x134) = 0;
-    M2C_FIELD(arg0, s32 *, 0x138) = 0;
-    M2C_FIELD(arg0, s32 *, 0x13C) = 0;
-#pragma opt_propagation reset
+    q = (void **)((u8 *)arg0 + 0x100);
+    for (i = 0; i < 16; i++) {
+        q[i] = NULL;
+    }
 }
 #pragma opt_lifetimes reset
 #pragma opt_common_subs reset
