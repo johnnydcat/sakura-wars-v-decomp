@@ -15584,11 +15584,10 @@ void fn_8035DAE0(s32,s32);
 #pragma push
 #pragma opt_lifetimes off
 void fn_80248E40(void *arg0, s32 arg1) {
- u8 *p; s32 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
+ u8 *p; u8 m16,m1,m2,m4,m8,m15; s32 i,a,b,c,d;
  a=-960; b=-960; c=-960; d=-960;
  if(arg0) {
- arg1&=31;
- M2C_FIELD(arg0,u8*,0xE0)=arg1;
+ M2C_FIELD(arg0,u8*,0xE0)=arg1&31;
  p=arg0; i=0; m16=arg1&16; m1=arg1&1; m2=arg1&2; m4=arg1&4; m8=arg1&8; m15=arg1&15;
  while(i<M2C_FIELD(arg0,s8*,2)) {
  fn_8024750C();
@@ -20161,15 +20160,16 @@ typedef struct { s32 state; u8 pad[0x690 - 4]; } Unk80251D28Ent;
 typedef struct { u8 pad[0x70]; Unk80251D28Ent ent[8]; } Unk80251D28Sub;
 typedef struct { s32 count; s32 flag; void *obj; u8 pad[4]; Unk80251D28Sub sub; } Unk80251D28G;
 static inline s32 Unk80251D28_Stop(Unk80251D28Sub *s) {
-    Unk80251D28Ent *e;
+    s32 *e;
     s32 i, count;
-    e = s->ent;
+    e = (s32 *) ((u8 *) s + 0x70);
     count = 0;
-    for (i = 0; i < 8; i++, e++) {
-        if (e->state == 1) {
+    for (i = 0; i < 8; i++) {
+        if (*e == 1) {
             fn_80251514(e);
             count++;
         }
+        e = (s32 *) ((u8 *) e + 0x690);
     }
     return count;
 }
@@ -32117,8 +32117,8 @@ s32 fn_80271B58(s32 arg0, s32 arg1, void *arg2) {
         }
         b7 = p[7];
         b4 = p[4];
-        offset = (s32)p - arg0;
-        arg0 = (s32)&((u8 *)offset)[arg0 + 1];
+        offset = (s32)(p - (u8 *) arg0);
+        arg0 = arg0 + offset + 1;
         arg1 -= offset + 1;
         b5 = p[5];
         b6 = p[6];
@@ -36148,8 +36148,8 @@ void fn_8027A054(s32 arg0) {
 s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     s32 fn_80272BE8(M2C_UNK, M2C_UNK);
     s32 *t = (s32 *)(arg0 + 0x38F8);
-    s32 i;
     s32 addr;
+    s32 i;
 
     if (base == 0 || count == 0 || stride == 0) {
         t[0] = 0; t[1] = 0; t[2] = 0; t[3] = 0; t[4] = 0; t[5] = 0; t[6] = 0; t[7] = 0;
@@ -36162,13 +36162,14 @@ s32 fn_8027A06C(s32 arg0, s32 base, s32 count, s32 stride) {
     if (count < M2C_FIELD(arg0, s32 *, 0x30) + 3) {
         return fn_80272BE8(arg0, 0xFF000F1D);
     }
-    addr = base + stride;
     t[4] = 0;
     t[0] = base;
     t[1] = count;
     t[2] = stride;
     t[3] = base;
-    for (i = 0; i < (count - 1 < 16 ? count - 1 : 16); i++) {
+    addr = base + stride;
+    count--;
+    for (i = 0; i < (count < 16 ? count : 16); i++) {
         t[5] = addr;
         addr += stride;
         t[6] = 0;
