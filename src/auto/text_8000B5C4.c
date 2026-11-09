@@ -620,7 +620,7 @@ static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0xC) = w;
 }
 
-static inline void SetVec4WFirst(void *p, f32 w, f32 z, f32 y, f32 x) {
+static inline void SetVec4WFirst(void *p, f32 w, f32 x, f32 y, f32 z) {
     M2C_FIELD(p, f32 *, 0) = x;
     M2C_FIELD(p, f32 *, 4) = y;
     M2C_FIELD(p, f32 *, 8) = z;
@@ -15446,11 +15446,9 @@ extern "C" void fn_800271A4(void *arg0,s32 arg1,f32 dt) {
  void fn_800282CC(void *); f64 fn_802240F0(f64);
  extern const f32 lbl_80571040,lbl_80571030;
  void *owner; void *data;
- if(M2C_FIELD(arg0,u32*,0)&0x40000000) return;
+ if(!(M2C_FIELD(arg0,u32*,0)&0x40000000)) {
  owner=M2C_FIELD(M2C_FIELD(arg0,void**,0x24),void**,0x40);
- if(owner) goto body;
- return;
- body:
+ if(owner==0) return;
  data=M2C_FIELD(arg0,void**,0x2C);
  if(SwapU32_80048E44(M2C_FIELD(data,u32*,0))) {
  f32 current=M2C_FIELD(owner,f32*,0x4C);
@@ -15469,6 +15467,7 @@ extern "C" void fn_800271A4(void *arg0,s32 arg1,f32 dt) {
  if(M2C_FIELD(arg0,f32*,0x78)<=SwapF32p_8004747C(&raw)||SwapF32p_8004747C(&raw)<lbl_80571030)fn_80027A10(arg0,arg1,dt);
  else if(M2C_FIELD(arg0,f32*,0x78)<=SwapF32p_8004747C(&raw)+SwapF32p_8004747C(&M2C_FIELD(data,f32*,0xC))) {
  fn_80027A10(arg0,arg1,dt);fn_800282CC(arg0);
+ }
  }
  }
 }
