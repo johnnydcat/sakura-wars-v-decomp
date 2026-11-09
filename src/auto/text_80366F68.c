@@ -11136,10 +11136,6 @@ one:
 #pragma cplusplus on
 #pragma push
 #pragma opt_strength_reduction off
-#pragma dont_inline off
-static inline s32 SubmitCmd12(void *arg0, Cmd12 cmd) {
-return fn_8037A984(arg0,&cmd,M2C_FIELD(arg0,s32*,0x48),M2C_FIELD(arg0,s32*,0x4C),M2C_FIELD(arg0,s32*,0x50),M2C_FIELD(arg0,s32*,0x54));
-}
 extern "C" s32 fn_8037ABB4(void *arg0) {
 extern Cmd12 lbl_80439428;
 extern u8 lbl_803DA160[];
