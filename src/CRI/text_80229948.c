@@ -16036,7 +16036,8 @@ void fn_80249794(s32 *arg0) {
  void fn_8023D67C(void *);
  extern u8 lbl_803CE8D8[];
  extern CriInitOptions49794 lbl_803CE8D4;
- fn_8023E840((s32)(lbl_803CE8D4, fn_8024978C),0);
+ CriInitOptions49794 options=lbl_803CE8D4;
+ fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8,fn_80240C18,0);
  fn_8023E840((s32)fn_8024978C,0);
  fn_8023D360(lbl_803CE8D8+4,fn_8023ED88,0);
@@ -44631,8 +44632,9 @@ static inline s32 IsoSegLen_8028A7F0(s8 *a, s8 *seps) {
     s32 len;
     for (len = 0; *a != 0; a++, len++) {
         s8 *s;
-        for (s = seps; *s != 0; s++) {
-            if (*a == *s) {
+        s8 ch;
+        for (s = seps; (ch = *s) != 0; s++) {
+            if (*a == ch) {
                 return len;
             }
         }
