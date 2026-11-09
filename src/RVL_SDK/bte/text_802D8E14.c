@@ -11284,10 +11284,9 @@ BteLink386C *link=(BteLink386C *)arg0;
 u16 available,n,mtu,length;
 length=M2C_FIELD(arg1,u16 *,2);
 if(length<=M2C_FIELD(lbl_804D89B0,u16 *,0x7e)){
-n=1;
-link->available-=n;
-link->pending+=n;
-M2C_FIELD(lbl_804DBFA0,u16 *,4)-=n;
+link->available--;
+link->pending++;
+M2C_FIELD(lbl_804DBFA0,u16 *,4)--;
 fn_802D85C0(arg1,0x2100);
 }else{
 mtu=M2C_FIELD(lbl_804D89B0,u16 *,0x7c);
@@ -12381,7 +12380,7 @@ M2C_FIELD(M2C_FIELD(arg0,void **,12),void **,8)=p;
 M2C_FIELD(arg0,void **,12)=p;
 }
 M2C_FIELD(p,u16 *,0x3C)=0xFFFF;
-M2C_FIELD(p,u16 *,0x3A)=0x2A0; M2C_FIELD(p,u16 *,0x38)=M2C_FIELD(p,u16 *,0x3A);
+M2C_FIELD(p,u16 *,0x38)=0x2A0; M2C_FIELD(p,u16 *,0x3A)=0x2A0;
 p[0x59]=1; p[0x41]=1;
 M2C_FIELD(p,u32 *,0x5C)=0; M2C_FIELD(p,u32 *,0x44)=0;
 M2C_FIELD(p,u32 *,0x60)=0; M2C_FIELD(p,u32 *,0x48)=0;
@@ -14303,7 +14302,7 @@ default: if(lbl_804DC788[0x414]>=2U)fn_802D87A0((void*)0x90001,lbl_8041F718,arg1
 }
 
 void fn_802FAB5C(void *arg0,s32 arg1,u8 *arg2) {
- void fn_802F7608(void*,s32,u16,u8,u8);
+ 
  void fn_802FB9D4(void*,s32,s32);M2C_UNK fn_802FD26C(void*);
  extern u8 lbl_804DC788[];
  u8 id=arg2[0]; u8 *p; u8 flags;
