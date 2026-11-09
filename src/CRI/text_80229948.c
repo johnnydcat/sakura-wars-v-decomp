@@ -11205,6 +11205,10 @@ M2C_FIELD(arg0,u8*,2)=2;sub=base+12;sub[4]=2;return M2C_FIELD(arg0,s32*,0x24);
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
 static inline void SetWord8023F7E4(u8 *sub, s32 value) { M2C_FIELD(sub, s32 *, 8) = value; }
+extern u8 lbl_804552B8[4];
+static void (*s_fsaCallback8023F7E4)(s32, u8 *, void *);
+static s32 s_fsaContext8023F7E4;
+static CriFsaSub8023F7E4 s_fsaSub8023F7E4;
 void fn_8023F7E4(void *object) {
 extern u8 lbl_804552B8[], lbl_803CD380[];
 u32 OSGetTick(void);
@@ -22151,18 +22155,7 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         b[i] = 0;
     }
-    for (i = 17; i < 34; i++) {
-        b[i] = 0;
-    }
-    for (i = 34; i < 51; i++) {
-        b[i] = 0;
-    }
-    for (i = 51; i < 68; i++) {
-        b[i] = 0;
-    }
-    for (i = 68; i < 79; i++) {
-        b[i] = 0;
-    }
+    ClearTail_802559F8(b);
     desc = (u8 *) arg0 + 0x9C4;
     M2C_FIELD(desc, s32 *, 0x24) = M2C_FIELD(arg0, s32 *, 0xC8C);
     M2C_FIELD(desc, void **, 0x20) = (u8 *) arg0 + 0x300;
@@ -22170,26 +22163,26 @@ s32 fn_802559F8(void *arg0) {
     M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD4C);
     M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF0;
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD0C);
-    h0 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    h0 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD10);
-    h1 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    h1 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD14);
-    h2 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    h2 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD18);
-    h3 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    h3 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, s32 *, 0x2C) = M2C_FIELD(arg0, s32 *, 0xD50);
     M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF4;
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD1C);
-    h4 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
+    h4 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
     M2C_FIELD(desc, void **, 0x28) = (u8 *) arg0 + 0xCF8;
     M2C_FIELD(desc, s32 *, 0x1C) = M2C_FIELD(arg0, s32 *, 0xD20);
-    h5 = M2C_FIELD(arg0, CreateFn, 0xD3C)(arg0, desc);
-    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD0C), h0);
-    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD10), h1);
-    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD14), h2);
-    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD18), h3);
-    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD1C), h4);
-    M2C_FIELD(arg0, BindFn, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
+    h5 = M2C_FIELD(arg0, CreateFn *, 0xD3C)(arg0, desc);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD0C), h0);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD10), h1);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD14), h2);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD18), h3);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD1C), h4);
+    M2C_FIELD(arg0, BindFn *, 0xC84)(M2C_FIELD(arg0, s32 *, 0xD20), h5);
     return 0;
 }
 
@@ -25073,17 +25066,21 @@ out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 1: a-=1; b-=1; for(i=0;i<8;i++) {
+u32 bh,ah;
 am=*(u32*)(a+4); bm=*(u32*)(b+4);
-a0=(*(u32*)a<<8)|(am>>24);
-b0=(*(u32*)b<<8)|(bm>>24);
+bh=*(u32*)b; ah=*(u32*)a;
+a0=(ah<<8)|(am>>24);
+b0=(bh<<8)|(bm>>24);
 a1=(am<<8)|*(u8*)(a+8); b1=(bm<<8)|*(u8*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
 } break;
 case 2: a-=2; b-=2; for(i=0;i<8;i++) {
+u32 bh,ah;
 am=*(u32*)(a+4); bm=*(u32*)(b+4);
-a0=(*(u16*)(a+2)<<16)|(am>>16);
-b0=(*(u16*)(b+2)<<16)|(bm>>16);
+bh=*(u16*)(b+2); ah=*(u16*)(a+2);
+a0=(ah<<16)|(am>>16);
+b0=(bh<<16)|(bm>>16);
 a1=(am<<16)|*(u16*)(a+8); b1=(bm<<16)|*(u16*)(b+8);
 out[0]=AvgPel8025A8D0(a0,b0); out[1]=AvgPel8025A8D0(a1,b1);
 a+=stride; b+=stride; out+=2;
@@ -26659,7 +26656,6 @@ void fn_8025FE6C(void *arg0) {
     s32 i;
     u32 a0, a1, a2, a3, b0, b1, b2, b3;
     u32 x0, x1, x2, x3, y0, y1, y2, y3;
-    u32 t0, t1, t2, t3;
 
     b = M2C_FIELD(arg0, u8 **, 0x28);
     a = M2C_FIELD(arg0, u8 **, 0x24);
@@ -26671,21 +26667,17 @@ void fn_8025FE6C(void *arg0) {
         for (i = 0; i < 16; i++) {
             __dcbt(b, stride);
             a0 = M2C_FIELD(a, u32 *, 0);
-            a1 = M2C_FIELD(a, u32 *, 4);
-            a2 = M2C_FIELD(a, u32 *, 8);
-            a3 = M2C_FIELD(a, u32 *, 12);
             b0 = M2C_FIELD(b, u32 *, 0);
+            a1 = M2C_FIELD(a, u32 *, 4);
             b1 = M2C_FIELD(b, u32 *, 4);
+            a2 = M2C_FIELD(a, u32 *, 8);
             b2 = M2C_FIELD(b, u32 *, 8);
+            a3 = M2C_FIELD(a, u32 *, 12);
             b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = a0; y0 = b0; t0 = x0 ^ y0;
-            x1 = a1; y1 = b1; t1 = x1 ^ y1;
-            x2 = a2; y2 = b2; t2 = x2 ^ y2;
-            x3 = a3; y3 = b3; t3 = x3 ^ y3;
-            dst[0] = AvgPel8025A8D0(x0, y0);
-            dst[1] = AvgPel8025A8D0(x1, y1);
-            dst[16] = AvgPel8025A8D0(x2, y2);
-            dst[17] = AvgPel8025A8D0(x3, y3);
+            dst[0] = AvgPel8025A8D0(a0, b0);
+            dst[1] = AvgPel8025A8D0(a1, b1);
+            dst[16] = AvgPel8025A8D0(a2, b2);
+            dst[17] = AvgPel8025A8D0(a3, b3);
             a += stride;
             b += stride;
             dst += 2;
@@ -26705,10 +26697,10 @@ void fn_8025FE6C(void *arg0) {
             b1 = M2C_FIELD(b, u32 *, 4);
             b2 = M2C_FIELD(b, u32 *, 8);
             b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (a0 << 8) | (a1 >> 24); y0 = (b0 << 8) | (b1 >> 24); t0 = x0 ^ y0;
-            x1 = (a1 << 8) | (a2 >> 24); y1 = (b1 << 8) | (b2 >> 24); t1 = x1 ^ y1;
-            x2 = (a2 << 8) | (a3 >> 24); y2 = (b2 << 8) | (b3 >> 24); t2 = x2 ^ y2;
-            x3 = (a3 << 8) | M2C_FIELD(a, u8 *, 16); y3 = (b3 << 8) | M2C_FIELD(b, u8 *, 16); t3 = x3 ^ y3;
+            x0 = (a0 << 8) | (a1 >> 24); y0 = (b0 << 8) | (b1 >> 24);
+            x1 = (a1 << 8) | (a2 >> 24); y1 = (b1 << 8) | (b2 >> 24);
+            x2 = (a2 << 8) | (a3 >> 24); y2 = (b2 << 8) | (b3 >> 24);
+            x3 = (a3 << 8) | M2C_FIELD(a, u8 *, 16); y3 = (b3 << 8) | M2C_FIELD(b, u8 *, 16);
             dst[0] = AvgPel8025A8D0(x0, y0);
             dst[1] = AvgPel8025A8D0(x1, y1);
             dst[16] = AvgPel8025A8D0(x2, y2);
@@ -26730,10 +26722,10 @@ void fn_8025FE6C(void *arg0) {
             b1 = M2C_FIELD(b, u32 *, 4);
             b2 = M2C_FIELD(b, u32 *, 8);
             b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (M2C_FIELD(a, u16 *, 2) << 16) | (a1 >> 16); y0 = (M2C_FIELD(b, u16 *, 2) << 16) | (b1 >> 16); t0 = x0 ^ y0;
-            x1 = (a1 << 16) | (a2 >> 16); y1 = (b1 << 16) | (b2 >> 16); t1 = x1 ^ y1;
-            x2 = (a2 << 16) | (a3 >> 16); y2 = (b2 << 16) | (b3 >> 16); t2 = x2 ^ y2;
-            x3 = M2C_FIELD(a, u16 *, 16) | (a3 << 16); y3 = M2C_FIELD(b, u16 *, 16) | (b3 << 16); t3 = x3 ^ y3;
+            x0 = (M2C_FIELD(a, u16 *, 2) << 16) | (a1 >> 16); y0 = (M2C_FIELD(b, u16 *, 2) << 16) | (b1 >> 16);
+            x1 = (a1 << 16) | (a2 >> 16); y1 = (b1 << 16) | (b2 >> 16);
+            x2 = (a2 << 16) | (a3 >> 16); y2 = (b2 << 16) | (b3 >> 16);
+            x3 = M2C_FIELD(a, u16 *, 16) | (a3 << 16); y3 = M2C_FIELD(b, u16 *, 16) | (b3 << 16);
             dst[0] = AvgPel8025A8D0(x0, y0);
             dst[1] = AvgPel8025A8D0(x1, y1);
             dst[16] = AvgPel8025A8D0(x2, y2);
@@ -26757,10 +26749,10 @@ void fn_8025FE6C(void *arg0) {
             b1 = M2C_FIELD(b, u32 *, 4);
             b2 = M2C_FIELD(b, u32 *, 8);
             b3 = M2C_FIELD(b, u32 *, 12);
-            x0 = (a0 << 24) | (a1 >> 8); y0 = (b0 << 24) | (b1 >> 8); t0 = x0 ^ y0;
-            x1 = (a1 << 24) | (a2 >> 8); y1 = (b1 << 24) | (b2 >> 8); t1 = x1 ^ y1;
-            x2 = (a2 << 24) | (a3 >> 8); y2 = (b2 << 24) | (b3 >> 8); t2 = x2 ^ y2;
-            x3 = (a3 << 24) | (M2C_FIELD(a, u32 *, 16) >> 8); y3 = (b3 << 24) | (M2C_FIELD(b, u32 *, 16) >> 8); t3 = x3 ^ y3;
+            x0 = (a0 << 24) | (a1 >> 8); y0 = (b0 << 24) | (b1 >> 8);
+            x1 = (a1 << 24) | (a2 >> 8); y1 = (b1 << 24) | (b2 >> 8);
+            x2 = (a2 << 24) | (a3 >> 8); y2 = (b2 << 24) | (b3 >> 8);
+            x3 = (a3 << 24) | (M2C_FIELD(a, u32 *, 16) >> 8); y3 = (b3 << 24) | (M2C_FIELD(b, u32 *, 16) >> 8);
             dst[0] = AvgPel8025A8D0(x0, y0);
             dst[1] = AvgPel8025A8D0(x1, y1);
             dst[16] = AvgPel8025A8D0(x2, y2);
@@ -43626,7 +43618,7 @@ u16 *dst=(u16*)arg2;
 f64 nearValue=M2C_FIELD(arg0,f32*,0x3C);
 f64 farValue=M2C_FIELD(arg0,f32*,0x40);
 f64 scale,a,b;
-const f32 *constants=lbl_803D2500;
+const f64 *k=(const f64*)lbl_803D2500;
 s32 i;
 union { f64 d; u32 w[2]; } u;
 if(lbl_8048A698[1]==1) {
@@ -43650,15 +43642,15 @@ dst[15]=src[15]>>15;
 src+=16;dst+=16;
 }
 } else {
-scale=M2C_FIELD(constants,const f64*,0x10)/(farValue-nearValue);
-b=farValue*(nearValue*(M2C_FIELD(constants,const f64*,0x18)*scale));
-a=M2C_FIELD(constants,const f64*,0x18)*farValue;
+scale=k[2]/(farValue-nearValue);
+b=farValue*(nearValue*(k[3]*scale));
+a=k[3]*farValue;
 a=a*scale;
 for(i=0;i<256;i++) {
 if(*src==0) *src=1;
 u.w[1]=*src;
 u.w[0]=0x43300000;
-*dst=(s16)(a-b/(farValue*(u.d-M2C_FIELD(constants,const f64*,0x28))/M2C_FIELD(constants,const f64*,0x20)));
+*dst=(s16)(a-b/(farValue*(u.d-k[5])/k[4]));
 src++; dst++;
 }
 }
