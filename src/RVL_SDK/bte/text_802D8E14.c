@@ -2,7 +2,7 @@
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
-typedef u8 BteHandleC0E4;
+typedef u16 BteHandleC0E4;
 typedef void *BteArg784C;
 typedef u32 BteArgE180;
 typedef const void *BteAddr5348;
@@ -8184,12 +8184,9 @@ u8 fn_802EB944(s32 a, BteArg944 b) {
 #pragma pop
 
 #pragma push
-#pragma optimization_level 4
-#pragma global_optimizer on
-#pragma opt_common_subs on
-#pragma opt_propagation on
+#pragma optimization_level 2
 #pragma scheduling 604
-s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(p==NULL){return 0;}else{p->len=7;p->offset=0;p->data[0]=7;p->data[1]=4;p->data[2]=4;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;p->data[6]=(u32)b>>8;fn_802E96E8(p);return 1;}}
+s32 fn_802EB9CC(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);u8 *p=fn_802D5BC0(2);if(!p)return 0;*(u16*)(p+2)=7;*(u16*)(p+4)=0;p[8]=7;p[9]=4;p[10]=4;p[11]=a;p[12]=a>>8;p[13]=b;p[14]=(u32)b>>8;fn_802E96E8(p);return 1;}
 #pragma pop
 void fn_802EBA58(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u16*)(p+4)=0;p[8]=9;p[9]=4;p[10]=7;p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];p[17]=b;fn_802E96E8(p);}
 
