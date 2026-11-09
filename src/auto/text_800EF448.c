@@ -45,6 +45,21 @@ static inline void *SelectionEntry36434(u32 index,u32 variant) {
  if(!objects || id>=M2C_FIELD(data,u32*,0x3c))return 0;
  return ((void**)objects)[id];
 }
+static inline void *SelectionEntry36434b(u32 index,u32 variant) {
+ void *list;
+ void *data=M2C_FIELD(lbl_8056FFBC,void**,0x64);
+ void *entry;
+ void *objects;
+ u32 id;
+ list=M2C_FIELD(data,void**,0x54);
+ if(!list || index>=M2C_FIELD(data,u32*,0x58)) entry=0;
+ else entry=(u8*)list+index*16;
+ if(!entry)return 0;
+ objects=M2C_FIELD(data,void**,0x38);
+ id=((u32*)entry)[variant+1];
+ if(!objects || id>=M2C_FIELD(data,u32*,0x3c))return 0;
+ return ((void**)objects)[id];
+}
 static inline void SelectionVec36434(void *p,f32 x,f32 y,f32 z,f32 w) {
  M2C_FIELD(p,f32*,0)=x;M2C_FIELD(p,f32*,4)=y;M2C_FIELD(p,f32*,8)=z;M2C_FIELD(p,f32*,12)=w;
 }
@@ -10173,8 +10188,9 @@ extern "C" s32 fn_800FF940(void *arg0, s32 arg1) {
         }
         return 0;
     }
+    default:
+        return fn_801C8110();
     }
-    return fn_801C8110();
 }
 #pragma peephole reset
 #pragma opt_dead_code reset
@@ -18469,8 +18485,9 @@ s32 fn_8010EA7C(void *arg0, s32 arg1) {
         return 0;
     case 11:
         return 0;
+    default:
+        return fn_801C8284(arg0, arg1);
     }
-    return fn_801C8284(arg0, arg1);
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -26792,12 +26809,12 @@ void *fn_8011EEE8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xAC) = 0;
     M2C_FIELD(arg0, f32 *, 0xB0) = lbl_80572940;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = &tbl[0];
+        M2C_FIELD(arg0, const void **, 0x68) = lbl_803BD190;
         M2C_FIELD(arg0, s32 *, 0x6C) = 2;
-        M2C_FIELD(arg0, const void **, 0x70) = &tbl[0x38];
+        M2C_FIELD(arg0, const void **, 0x70) = tbl + 0x38;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x18;
-        M2C_FIELD(arg0, const void **, 0x78) = &tbl[0x2D8];
-        M2C_FIELD(arg0, const void **, 0x7C) = &tbl[0x2F4];
+        M2C_FIELD(arg0, const void **, 0x78) = tbl + 0x2D8;
+        M2C_FIELD(arg0, const void **, 0x7C) = tbl + 0x2F4;
     }
     return arg0;
 }
@@ -27295,8 +27312,6 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
         break;
-    default:
-        return;
     }
 }
 #pragma peephole reset
@@ -30347,7 +30362,7 @@ void *fn_80128778(void *arg0) {
     fn_8018D934(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_803FE050;
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE050 + 0x38;
-    M2C_FIELD(arg0, s32 *, 0x68) = tbl + 0;
+    M2C_FIELD(arg0, s32 *, 0x68) = tbl;
     M2C_FIELD(arg0, s32 *, 0x6C) = 5;
     M2C_FIELD(arg0, s32 *, 0x70) = tbl + 0x8C;
     M2C_FIELD(arg0, s32 *, 0x74) = 0x39;
@@ -31838,7 +31853,7 @@ void *fn_8012AB4C(void *arg0) {
     M2C_FIELD(arg0, void **, 0x34) = lbl_803FE3B8 + 0x38;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     if (Actor_IsKind(arg0, 1)) {
-        M2C_FIELD(arg0, const void **, 0x68) = tbl[0].data;
+        M2C_FIELD(arg0, const void **, 0x68) = (const void *)((const u8 *)tbl + 0);
         M2C_FIELD(arg0, s32 *, 0x6C) = 5;
         M2C_FIELD(arg0, const void **, 0x70) = tbl[5].data;
         M2C_FIELD(arg0, s32 *, 0x74) = 0x35;
