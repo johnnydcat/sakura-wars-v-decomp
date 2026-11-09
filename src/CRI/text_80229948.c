@@ -17169,14 +17169,13 @@ extern f32 lbl_803CE9F0[];
 void fn_8024BAC8(void *arg0, void *arg1) {
     f32 *m = arg0;
     f32 *out = arg1;
-    f32 m02, m11, m21, m00, m01, m10, m12, m20, m22, det, s;
-    f32 m01m10, m02m10, m02m11;
+    f32 pos, m02m10, m00, m01, m10, m12, m20, m22;
+    f32 m02, m11, m21, det, s;
 
     m01 = m[1];
     m10 = m[3];
     m12 = m[5];
     m20 = m[6];
-    m01m10 = m01 * m10;
     m00 = m[0];
     m11 = m[4];
     m02 = m[2];
@@ -17184,17 +17183,17 @@ void fn_8024BAC8(void *arg0, void *arg1) {
     m22 = m[8];
     s = lbl_803CE9F0[0];
     m02m10 = m02 * m10;
-    m02m11 = m02 * m11;
-    det = ((m21 * m02m10) + ((m22 * (m00 * m11)) + (m20 * (m01 * m12)))) - ((m20 * m02m11) + ((m21 * (m00 * m12)) + (m22 * m01m10)));
+    pos = (m21 * m02m10) + ((m22 * (m00 * m11)) + (m20 * (m01 * m12)));
+    det = pos - ((m20 * (m02 * m11)) + ((m21 * (m00 * m12)) + (m22 * (m01 * m10))));
     out[0] = s * (((m11 * m22) - (m12 * m21)) / det);
     out[1] = s * (-((m01 * m22) - (m02 * m21)) / det);
-    out[2] = s * (((m01 * m12) - m02m11) / det);
+    out[2] = s * (((m01 * m12) - (m02 * m11)) / det);
     out[3] = s * (-((m10 * m22) - (m12 * m20)) / det);
     out[4] = s * (((m00 * m22) - (m02 * m20)) / det);
     out[5] = s * (-((m00 * m12) - m02m10) / det);
     out[6] = s * (((m10 * m21) - (m11 * m20)) / det);
     out[7] = s * (-((m00 * m21) - (m01 * m20)) / det);
-    out[8] = s * (((m00 * m11) - m01m10) / det);
+    out[8] = s * (((m00 * m11) - (m01 * m10)) / det);
 }
 
 void fn_8024BC5C(void) {
@@ -31515,7 +31514,7 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     u8 *entry;
-    register CfgSlot_80270088 *dst;
+    CfgSlot_80270088 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
@@ -31528,7 +31527,7 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     arg0 = (u32)arg1[1] != 0;
     fn_80272DCC(&sp8);
     M2C_FIELD(entry, s32 *, 0x13BC) = arg0;
-    SetCfg_80270088(dst, (Cfg24_80270088 *)arg1);
+    dst = SetCfg_80270088(dst, (Cfg24_80270088 *)arg1);
     fn_80272DD0(&sp8);
     fn_8027D944(&dst[1]);
     return (s32)dst & 0;
@@ -47162,17 +47161,15 @@ memcpy(dst+1395,lbl_80570114+lbl_80415698[38],lbl_80415698[39]-lbl_80415698[38])
 u8 *fn_80290C60(u8 *arg0) {
 s32 *offset=lbl_80415738;
 u8 *dst=lbl_8048AA20;
+s32 first=lbl_80415738[0];
 s32 begin;
 u8 *src;
 s32 size;
-s32 first;
 s32 end;
-first=lbl_80415738[0];
 lbl_80570114=arg0;
-src=arg0;
 end=offset[1];
 size=end-first;
-memcpy(dst,src+first,size);
+memcpy(dst,arg0+first,size);
 begin=offset[1];
 src=lbl_80570114+begin;
 memcpy(dst+1,src,offset[2]-begin);
