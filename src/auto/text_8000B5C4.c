@@ -5938,6 +5938,7 @@ f32 fn_80013480(s32 arg0, s32 arg1) {
     return lbl_80570E5C;
 }
 
+#pragma scheduling 602
 #pragma cplusplus on
 #pragma opt_common_subs off
 extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
