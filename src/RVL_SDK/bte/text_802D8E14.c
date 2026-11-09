@@ -9890,8 +9890,6 @@ default:fn_802D5CB0((s32)buffer);break;
 }
 #pragma pop
 #pragma global_optimizer on
-#pragma global_optimizer on
-#pragma global_optimizer on
 #pragma opt_common_subs off
 s32 fn_802F0D20(u8 dhandle, s32 trans_type, u8 param, s32 data, s32 report_id, s32 arg5) {
 #pragma dont_inline on
