@@ -783,17 +783,22 @@ static inline void TRKWriteByteAligned(u32, u8);
 #pragma push
 #pragma opt_lifetimes off
 M2C_UNK fn_80224EF0(void *dest, const void *source, M2C_UNK n) {
-    u32 dst = (u32)dest;
+    u32 mask;
     u32 src = (u32)source;
+    u32 sb;
+    u32 db;
+    u32 shift;
+    u32 dst = (u32)dest;
     for (; n != 0; n--) {
-        u32 db = dst & ~3;
-        u32 sb = src & ~3;
-        u32 shift = (3 - (dst - db)) * 8;
-        u32 mask = 255U << shift;
-        u32 val = (u32)(u8)(*(u32 *)sb >> ((3 - (src - sb)) * 8)) << shift;
-        *(u32 *)db = (*(u32 *)db & ~mask) | (mask & val);
-        dst++;
+        u8 b;
+        db = dst & ~3;
+        sb = src & ~3;
+        shift = (3 - (dst - db)) * 8;
+        b = *(u32 *)sb >> ((3 - (src - sb)) * 8);
+        mask = 255U << shift;
+        *(u32 *)db = (*(u32 *)db & ~mask) | (mask & ((u32)b << shift));
         src++;
+        dst++;
     }
     return (M2C_UNK)dest;
 }
@@ -1025,10 +1030,7 @@ void fn_8022540C(void) {
     mask = *ptr;
     for (i = 0; i <= 14; ++i) {
         if ((mask & (1 << i)) && i != 4) {
-            u32 offset = lbl_8040C168[i];
-            u8 *dest = fn_802253A4((u8 *) offset);
-            fn_80224EF0((void *) dest, gTRKInterruptVectorTable + offset, 0x100);
-            fn_80224D90((void *) dest, 0x100);
+            TRKCopyVector(lbl_8040C168[i]);
         }
     }
 }
