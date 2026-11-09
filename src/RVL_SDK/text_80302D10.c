@@ -1,6 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-typedef void *Arg8030BA50;
+typedef const void *Arg8030BA50;
 typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
 static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
 s32 left,available;
@@ -5779,7 +5779,8 @@ extern u8 lbl_80570558;
 extern M2C_UNK lbl_804E6300[24];
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-s32 index, offset, result, next;
+u32 index, offset;
+s32 result, next;
 DVDAsyncRequest *entry, *block;
 char *messages=lbl_804210D0;
 next=lbl_8057055C+1;
