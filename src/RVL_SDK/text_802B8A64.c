@@ -33,7 +33,7 @@ cy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x1a),M2C_FIELD(previous,s16*,0x1a))>
 dx=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x20),M2C_FIELD(previous,s16*,0x20))>2;
 dy=WpadAbsDeltaFF50(M2C_FIELD(current,s16*,0x22),M2C_FIELD(previous,s16*,0x22))>2;
 
-return dy|((dx|(cy|(bx|ax)))|(cx|(by|ay)));
+return dy|((dx|(cx|(bx|ax)))|(cy|(by|ay)));
 }
 static inline s32 WpadFilterFF50(void *state,s32 index,s32 changed){
 if(changed){
