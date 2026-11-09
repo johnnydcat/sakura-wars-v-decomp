@@ -1454,7 +1454,7 @@ void fn_802DA994(u8 *arg0) {
 }
 #pragma dont_inline reset
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 603
 void fn_802DAA20(u8 *arg0) {
 #pragma dont_inline on
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
@@ -8127,7 +8127,10 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
     return 1;
 }
 #pragma pop
-u8 fn_802EB944(s32 a,BteArg944 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->offset=0;p->len=6;p->data[0]=6;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=(u32)a>>8;p->data[5]=b;fn_802E96E8(p);return 1;}
+#pragma push
+#pragma scheduling 604
+u8 fn_802EB944(s32 a,BteArg944 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=6;p->offset=0;p->data[0]=6;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=(u32)a>>8;p->data[5]=b;fn_802E96E8(p);return 1;}
+#pragma pop
 
 #pragma push
 #pragma optimization_level 4
@@ -13153,7 +13156,6 @@ return lbl_804DC788+(index-1)*0xA4+0x68;
 #pragma global_optimizer reset
 void *fn_802F8904(u32 arg0) {
 extern u8 lbl_804DC788[];
-u8 *ret;
 s32 value;
 u16 i=0; s32 n;
 u8 *base,*p;
@@ -13163,7 +13165,7 @@ p=base+0x68;
 if(base[0x69] && M2C_FIELD(p,s32*,0x6C)==0) {
 value=p[0xD];
 if(value==arg0) return p;
-if((arg0&1) && (s32)(arg0-1)==value) { ret=p; ++p[0xD]; return ret; }
+if((arg0&1) && (s32)(arg0-1)==value) return (++p[0xD], p);
 }
 }
 return 0;
@@ -14726,20 +14728,21 @@ M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
 
 #pragma push
 #pragma scheduling on
+#pragma push
+#pragma scheduling 7400
 void fn_802FBDC8(void *arg0,s32 arg1) {
 void *fn_802D5BC0(s32);
 void fn_802FBB48(void*,s32,void*);
 void *p=fn_802D5BC0(2);
-void *q;
 if(p) {
-q=p;
 M2C_FIELD(p,u16 *,4)=12;
 M2C_FIELD(p,u8 *,20)=(arg1?2:0)|0xA1;
 M2C_FIELD(p,u8 *,21)=1;
 M2C_FIELD(p,u16 *,2)=2;
-fn_802FBB48(arg0,0,q);
+fn_802FBB48(arg0,0,p);
 }
 }
+#pragma pop
 #pragma push
 #pragma global_optimizer off
 void fn_802FBE4C(void *arg0, s32 arg1) {
