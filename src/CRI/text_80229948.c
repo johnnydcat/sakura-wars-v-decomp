@@ -39113,12 +39113,10 @@ s32 fn_8027F204(void *arg0, s32 *arg1, s32 *arg2)
 #pragma optimization_level 2
 s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     s32 fn_802865DC(s32, s32, s32);
-    struct Sub { s32 active; u8 pad4[0x20]; s32 a; s32 b; u8 pad2c[4]; };
-    struct Sub *sub;
+    s32 *sub;
     s32 temp_r6;
 
-    sub = (struct Sub *) ((u8 *) arg0 + 0xE80);
-    sub++;
+    sub = &((s32 *) arg0)[0xEB0 / 4];
     *arg1 = M2C_FIELD(arg0, s32 *, 0x1028);
     temp_r6 = M2C_FIELD(arg0, s32 *, 0x102C);
     *arg2 = temp_r6;
@@ -39127,8 +39125,8 @@ s32 fn_8027F2D0(void *arg0, s32 *arg1, s32 *arg2) {
     }
     if (temp_r6 == M2C_FIELD(arg0, s32 *, 0xEE0)) {
         *arg1 += M2C_FIELD(arg0, s32 *, 0xEDC);
-    } else if (sub->active != 0) {
-        *arg1 += fn_802865DC(sub->a, temp_r6, sub->b);
+    } else if (*sub != 0) {
+        *arg1 += fn_802865DC(sub[9], temp_r6, sub[10]);
     }
     return 0;
 }
@@ -39406,7 +39404,7 @@ void fn_8027FA5C(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
  b = 1000;
  b /= arg4;
  t = a * ((M2C_FIELD(arg1,s32 *,0xC)*60+M2C_FIELD(arg1,s32 *,0x10)) + M2C_FIELD(arg1,s32 *,8)*3600);
- u = (M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18))*b;
+ u = b*(M2C_FIELD(arg1,s32 *,0x14)+M2C_FIELD(arg1,s32 *,0x18));
  remainder = arg0 / arg4;
  *arg2 = M2C_FIELD(arg1,s16 *,0x1E)*(b/2) + (t + u);
  *arg3 = remainder;
@@ -42786,7 +42784,6 @@ void fn_80286914(void *arg0, s32 arg1, s32 arg2) {
     }
     M2C_FIELD(arg0, s32 *, 0x14) = 1;
 }
-#pragma pop
 
 void fn_802869A4(void *arg0, s32 *arg1, s32 *arg2) {
     if ((s32) M2C_FIELD(arg0, s32 *, 0x14) != 1) {
