@@ -809,7 +809,7 @@ static inline void CenterBounds_8005E058(void *arg0, f32 x, f32 y, f32 z) {
  M2C_FIELD(arg0,f32 *,0x48)=y+M2C_FIELD(arg0,f32 *,0x58);
  M2C_FIELD(arg0,f32 *,0x4C)=z+M2C_FIELD(arg0,f32 *,0x5C);
 }
-typedef f32 Const13B0;
+typedef const f32 Const13B0;
 static inline void SetExtent_80046DF0(void *arg0, Vec4_80048EF0 *lo, Vec4_80048EF0 *hi) {
     f32 fn_8039DF18(f32);
     extern Const13B0 lbl_805713B0;
@@ -27482,9 +27482,9 @@ Ret80046DF0 fn_80046DF0(void *arg0) {
     f32 fn_8039DF18(f32);
     M2C_UNK fn_803A11D0();
     void fn_803A12B0(void *, void *, f32);
-    extern f32 lbl_805713AC;
-    extern f32 lbl_805713B0;
-    extern f32 lbl_805713B4;
+    extern Const13B0 lbl_805713AC;
+    extern Const13B0 lbl_805713B0;
+    extern Const13B0 lbl_805713B4;
     Vec4_80048EF0 spD8;
     Vec4_80048EF0 spC8;
     Vec4_80048EF0 spB8;
