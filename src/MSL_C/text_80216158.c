@@ -1545,46 +1545,46 @@ static inline void copy_longs_rev_unaligned_u8(void *dst, const u8 *src, u32 n) 
 }
 
 void fn_802188BC(void *dst, const void *src, u32 n) {
-    u32 i;
+    const u8 *cps;
     u32 count;
     u32 v1;
     u32 v2;
-    const u8 *s;
-    s32 src_offset;
-    s32 left_shift;
-    s32 right_shift;
-    u8 *d;
+    u32 src_offset;
+    u32 left_shift;
+    u32 right_shift;
+    u8 *cpd;
+    u32 i;
 
-    d = (u8 *) dst + n;
-    s = (const u8 *) src + n;
-    i = (u32) d & 3;
+    cps = (const u8 *) src + n;
+    cpd = (u8 *) dst + n;
+    i = (u32) cpd & 3;
     if (i != 0) {
         n -= i;
         do {
-            *--d = *--s;
+            *--cpd = *--cps;
         } while (--i != 0);
     }
-    left_shift = ((u32) s & 3) << 3;
-    src_offset = (u32) s & 3;
+    src_offset = (u32) cps & 3;
+    left_shift = src_offset << 3;
     right_shift = 32 - left_shift;
     count = n >> 3;
-    s += 4 - src_offset;
-    v1 = *(const u32 *) (s -= 4);
+    cps += 4 - src_offset;
+    v1 = *(const u32 *) (cps -= 4);
     do {
-        v2 = ((const u32 *) s)[-1];
-        ((u32 *) d)[-1] = (v2 << left_shift) | (v1 >> right_shift);
-        v1 = *(const u32 *) (s -= 8);
-        *(u32 *) (d -= 8) = (v1 << left_shift) | (v2 >> right_shift);
+        v2 = ((const u32 *) cps)[-1];
+        ((u32 *) cpd)[-1] = (v2 << left_shift) | (v1 >> right_shift);
+        v1 = *(const u32 *) (cps -= 8);
+        *(u32 *) (cpd -= 8) = (v1 << left_shift) | (v2 >> right_shift);
     } while (--count != 0);
     if (n & 4) {
-        v2 = *(const u32 *) (s -= 4);
-        *(u32 *) (d -= 4) = (v2 << left_shift) | (v1 >> right_shift);
+        v2 = *(const u32 *) (cps -= 4);
+        *(u32 *) (cpd -= 4) = (v2 << left_shift) | (v1 >> right_shift);
     }
     n &= 3;
     if (n != 0) {
-        const u8 *p = s + src_offset;
+        const u8 *p = cps + src_offset;
         do {
-            *--d = *--p;
+            *--cpd = *--p;
         } while (--n != 0);
     }
 }
@@ -2658,6 +2658,7 @@ s32 sprintf(char *s, const char *format, ...) {
 char *fn_8021AED0(char *s, scan_format *format) {
     s32 c;
     s32 flag_found;
+    s32 invert;
     scan_format f = lbl_803C9D88;
 
     if ((c = *++s) == '%') {
@@ -2768,8 +2769,7 @@ char *fn_8021AED0(char *s, scan_format *format) {
             f.set[4] = 0xfe;
         }
         break;
-    case '[': {
-        s32 invert;
+    case '[':
         if (f.argument_options == 3) f.argument_options = 10;
         else if (f.argument_options) f.conversion_char = 0xff;
         c = *++s;
@@ -2804,7 +2804,6 @@ char *fn_8021AED0(char *s, scan_format *format) {
             for (i = sizeof(f.set), p = f.set; i; --i, ++p) *p = ~*p;
         }
         break;
-    }
     default:
         f.conversion_char = 0xff;
         break;
@@ -3453,7 +3452,6 @@ invalid_digit:
 #pragma use_lmw_stmw on
 u64 fn_8021DEBC(s32 base, s32 max_width, void *proc, void *ReadProcArg, s32 *chars_scanned, s32 *negative, s32 *overflow) {
  s32 scan_state = 1;
- extern u8 lbl_8040B970[72];
  s32 count = 0;
  register s32 spaces = 0;
  u64 value = 0;
