@@ -3339,7 +3339,7 @@ void fn_802DF84C(u8 *arg0) {
 void fn_802DF8D8(u8 *arg0) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 s32 fn_8021864C(void*,void*,s32);void *memcpy(void*,const void*,u32);
-u8 *p=lbl_804D8ED8+0x34;u16 mask,value,handle;u8 *q;u32 i;u8 version;u32 allowed,supported;void *dev;
+u8 *p=lbl_804D8ED8+0x34;u16 value,mask,handle;u8 *q;u32 i;u8 version;u32 allowed,supported;void *dev;
 if(arg0[0]==0) {
 handle=arg0[1]+(arg0[2]<<8);
 for(i=0;i<4;i++,p+=0x11C) {
@@ -5181,14 +5181,6 @@ return 1;
 return 3;
 }
 
-s16 *fn_802D5A20(s32);M2C_UNK fn_802D5CB0(s32);
-static inline void fn_802E3DC0_freeBuf(void) {
- u8 *state=lbl_804D8ED8;
- s16 *p=M2C_FIELD(state,s16**,0x16dc);
- if(p){fn_802D5CB0((s32)p);M2C_FIELD(state,void**,0x16dc)=0;}
- M2C_FIELD(state,u16*,0x16e0)=0;
- M2C_FIELD(state,u16*,0x16e2)=0;
-}
 #pragma global_optimizer on
 #pragma push
 #pragma opt_lifetimes off
