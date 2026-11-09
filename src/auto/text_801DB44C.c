@@ -20,6 +20,19 @@ typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
         while (v > 0x8000) v -= 0x10000; \
     } \
     while (v < -0x8000) v += 0x10000;
+#define ANGLE_WRAP3(v, expr) \
+    v = (expr); \
+    if (v > 0x8000) { \
+        if ((v + 0x7FFF) / 0x10000 > 8) { \
+            s32 ok3 = 0, ok2 = 0, ok1 = 0; \
+            if (v >= 0x8000) ok1 = 1; \
+            if (ok1) { s32 ok = 1; if (!ANGLE_SUB_OK2((s32)(expr))) ok = 0; if (ok) ok2 = 1; } \
+            if (ok2) { s32 ok = 1; if (!ANGLE_ADD_OK2((s32)(expr))) ok = 0; if (ok) ok3 = 1; } \
+            if (ok3) { while (v > 0x88000) v -= 0x80000; } \
+        } \
+        while (v > 0x8000) v -= 0x10000; \
+    } \
+    while (v < -0x8000) v += 0x10000;
 f32 fn_8039DF18(f32);
 #define ANGLE_SUB_OK(t) (!(((t) & 0x80000000) == 0x80000000 && ((t) & 0x80000000) != (((t) - 0x8000) & 0x80000000)))
 #define ANGLE_ADD_OK(t) (!((((t) - 0x8000) & 0x80000000) == 0 && (((t) + 0x7FFF) & 0x80000000) != 0))
@@ -67,13 +80,11 @@ void fn_801DB44C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     void fn_80096DC8(s32, s32, s32 *, s32 *);
     M2C_UNK fn_80096C94(s32);
     extern const u8 lbl_803C5368[];
-    extern const f32 lbl_80573D78;
     s32 sp24, sp20, sp1C, sp18, sp14, sp10, spC, sp8;
     s32 *tbl;
     void *obj;
 s32 i;
-s32 *clear;
-s32 start, count, flags;
+s32 flags, count, start;
 
     M2C_FIELD(arg0, s32 *, 0x0) = arg1;
     M2C_FIELD(arg0, s32 *, 0x4) = arg2;
@@ -84,8 +95,8 @@ s32 start, count, flags;
     M2C_FIELD(arg0, void **, 0x68) = arg7;
     M2C_FIELD(arg0, f32 *, 0x64) = 0.0f;
     if (arg6 != 0) {
-        tbl = (s32 *) (lbl_803C5368 + (M2C_FIELD(arg0, s32 *, 0x14) << 5));
-        start=tbl[3]; count=tbl[4]; flags=tbl[7];
+        tbl = (s32 *) (lbl_803C5368 + (arg6 << 5));
+        count=tbl[4]; start=tbl[3]; flags=tbl[7];
         M2C_FIELD(arg0, s32 *, 0x1C) = start + count;
         M2C_FIELD(arg0, s32 *, 0x18) = start;
         M2C_FIELD(arg0, s32 *, 0x54) = (count > 0 ? 0x80000000 : 0) | flags;
@@ -93,8 +104,7 @@ s32 start, count, flags;
         M2C_FIELD(arg0, s32 *, 0x58) = 1;
         M2C_FIELD(arg0, s32 *, 0x28) = 0;
         M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-        clear=(s32 *)((u8 *)arg0+0x2c);
-        for(i=0;i<10;i++) *clear++=0;
+        for (i=0;i<10;i++) M2C_FIELD(arg0,s32*,0x2c+i*4)=0;
         sp20 = 1;
         sp24 = M2C_FIELD(lbl_803C5368 + (M2C_FIELD(arg0, s32 *, 0x14) << 5), s32 *, 0x0);
         fn_80096DC8(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, M2C_FIELD(arg0, s32 *, 0x0) * 4), 2, &sp24, &sp20);
@@ -113,9 +123,9 @@ s32 start, count, flags;
         }
     } else {
         M2C_FIELD(arg0, s32 *, 0x58) = 1;
-        M2C_FIELD(arg0, s32 *, 0x54) = M2C_FIELD(lbl_803C5368 + (M2C_FIELD(arg0, s32 *, 0x14) << 5), s32 *, 0x1C);
+        M2C_FIELD(arg0, s32 *, 0x54) = M2C_FIELD(lbl_803C5368 + (arg6 << 5), s32 *, 0x1C);
         sp10 = 4;
-        fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, arg1 * 4), 3, (f32 *) &sp10);
+        fn_80096D40(M2C_FIELD(M2C_FIELD(arg7, void **, 0x38), s32 *, arg1 * 4), 3, (f32 *) &sp10);
         spC = 4;
         fn_80096D40(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x68), void **, 0x38), s32 *, M2C_FIELD(arg0, s32 *, 0x4) * 4), 3, (f32 *) &spC);
     }
