@@ -7532,8 +7532,8 @@ c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
 p++;
-pbda=address+5;
-for(ijk=0;ijk<6;ijk++)*pbda--=*p++;
+pbda=address+6;
+for(ijk=0;ijk<6;ijk++)*--pbda=*p++;
 ((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
@@ -11939,8 +11939,7 @@ void fn_802F541C(void *arg) {
     fn_802F3C40(count, lbl_804DBFA0);
     cb = M2C_FIELD(arg0, void (**)(s32), 0x54);
     if (cb != 0) {
-        M2C_FIELD(arg0, u16 *, 0x54) = 0;
-        M2C_FIELD(arg0, u16 *, 0x56) = 0;
+        M2C_FIELD(arg0, s32 *, 0x54) = 0;
         cb(1);
     }
 }
