@@ -35765,29 +35765,6 @@ s32 fn_800ED7C0(s32 arg0, s32 arg1, void *arg2) {
     return temp_r31 == fn_800ED670(arg0, arg1, arg2);
 }
 
-static inline void AddDigits800ED830(u8 *dst, s32 n, u8 k, s32 times) {
-    extern s32 lbl_803BBFBC[];
-    extern u8 *lbl_803F77F0[];
-    s32 start;
-    u8 *p;
-    s32 r;
-    s32 j;
-    s32 m;
-    u32 c;
-
-    start = n - lbl_803BBFBC[k];
-    p = lbl_803F77F0[k];
-    for (r = 0; r < times; r++) {
-        for (j = start, m = 0; j < n; j++, m++) {
-            dst[j] += p[m];
-        }
-    }
-    for (c = n - 1; c > n - lbl_803BBFBC[k + 1]; c--) {
-        dst[c - 1] += dst[c] / 10;
-        dst[c] %= 10;
-    }
-}
-
 #pragma use_lmw_stmw on
 void fn_800ED830(u8 *src, s32 count, u8 *dst, s32 dstLen) {
     extern M2C_UNK lbl_803BC040[18];
