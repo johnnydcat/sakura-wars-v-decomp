@@ -1304,8 +1304,8 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  s32 error;
  u32 wordSize, byteSize;
  u8 padding;
+ void *flushPtr;
  u32 flushSize;
- s32 flushPtr;
  if((arg6==0 && arg5!=0) || (arg6&0x1F)) {
  arg0=-4;fn_802B8D40(base+0x48C);
  } else {
@@ -1331,7 +1331,6 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  *request=arg2;
  flushSize=0x20;
  __sthbrx(arg3,value,0);
- flushPtr=(s32)reqType;
  __sthbrx(arg4,index,0);
  __sthbrx(arg5,length,0);
  *pad=padding;
@@ -1342,7 +1341,7 @@ s32 fn_802B9BA0(s32 arg0,u8 arg1,u8 arg2,u16 arg3,u16 arg4,u16 arg5,s32 arg6,s32
  M2C_FIELD(vectors,void**,32)=length;M2C_FIELD(vectors,u32*,36)=wordSize;
  M2C_FIELD(vectors,void**,40)=pad;M2C_FIELD(vectors,u32*,44)=byteSize;
  M2C_FIELD(vectors,s32*,48)=arg6;M2C_FIELD(vectors,u32*,52)=arg5;
- DCFlushRange(flushPtr,flushSize);DCFlushRange((s32)request,0x20);DCFlushRange((s32)pad,0x20);
+ DCFlushRange((s32)reqType,flushSize);DCFlushRange((s32)request,0x20);DCFlushRange((s32)pad,0x20);
  DCFlushRange((s32)value,0x20);DCFlushRange((s32)index,0x20);DCFlushRange((s32)length,0x20);
  DCFlushRange((s32)vectors,0xE0);
  if(!arg9) {
@@ -3412,6 +3411,25 @@ void fn_802BEBD0(void) {
         lbl_804A6778[i] = crc;
     }
     lbl_80570314 = 1;
+}
+
+static inline void PackCal_802BECB0(u8 *buf, u16 *v, u8 *e) {
+    u16 x0=v[0]; u16 x1=v[3]; u16 x2=v[6]; u16 x3=v[9];
+    u16 x4=v[1]; u16 x5=v[4]; u16 x6=v[7]; u16 x7=v[10];
+    u16 x8=v[2]; u16 x9=v[5]; u16 x10=v[8]; u16 x11=v[11];
+    buf[0] = x0 >> 8; buf[1] = x0;
+    buf[2] = x1 >> 8; buf[3] = x1;
+    buf[4] = x2 >> 8; buf[5] = x2;
+    buf[6] = x3 >> 8; buf[7] = x3;
+    buf[8] = x4 >> 8; buf[9] = x4;
+    buf[10] = x5 >> 8; buf[11] = x5;
+    buf[12] = x6 >> 8; buf[13] = x6;
+    buf[14] = x7 >> 8; buf[15] = x7;
+    buf[16] = x8 >> 8; buf[17] = x8;
+    buf[18] = x9 >> 8; buf[19] = x9;
+    buf[20] = x10 >> 8; buf[21] = x10;
+    buf[22] = x11 >> 8; buf[23] = x11;
+    buf[24] = e[0]; buf[25] = e[1]; buf[26] = e[2]; buf[27] = e[3];
 }
 
 #pragma push
@@ -6686,17 +6704,17 @@ memcpy(lbl_804AA450,data+6,16);
 #pragma global_optimizer reset
 
 #pragma global_optimizer off
-void fn_802CAD90(u8 arg0,u8 *arg1,u16 *arg2) {
+void fn_802CAD90(u8 arg0,u8 *arg1,void *arg2) {
 void fn_802C9480(s32,void**,u32,void*,s32);
 void fn_802CC4E0(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
 void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-*arg2=(u16)((arg1[2]<<8)|arg1[1])&0x9F1F;
+M2C_FIELD(arg2,u16*,0)=(arg1[1]|(u16)(arg1[2]<<8))&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
-M2C_FIELD(p,s32*,0x848)=(arg1[1]&0x80)>>7;
+M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
 fn_802C9480(arg0,&sp8,p[0x8CB],arg1+3,10);
 memcpy(lbl_804AA450,arg1+13,9);
 fn_802CC4E0(arg0,arg1+13,9,0);
@@ -7409,17 +7427,15 @@ s32 fn_802CD480(void) {
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
-    u8 *dev;
     s32 i;
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
-            dev = WudGetDev802C(i);
-            if (dev[0x59] == 8) {
-                *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
-                fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
-                return 14;
-            }
+            u8 *dev = WudGetDev802C(i);
+            if (dev[0x59] != 8) continue;
+            *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
+            fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
+            return 14;
         }
     }
     fn_8034B0C0(base + 0x710);
@@ -8180,7 +8196,7 @@ s32 fn_802CEA50(void) {
     fn_80358F10(base + 0x8B8);
     fn_80358F30(base + 0x1F60);
     db = base + 0x8B8;
-    state = ((u8 (*)[0x60])base)[0];
+    state = &lbl_804AA480[0];
     entries = db + 1;
     state[0x6E9] = 0;
     addr = entries;
