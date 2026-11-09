@@ -291,6 +291,40 @@ struct VBinder {
 };
 extern "C" { static inline void *CallBinder13(void *p, void *a, s32 b) { return ((VBinder *) p)->s13(a, b); } }
 extern "C" { static inline void *CallBinder14(void *p, void *a, s32 b) { return ((VBinder *) p)->s14(a, b); } }
+struct VHBM250 {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(s32, s32, s32, s32, s32, f32, f32);
+    virtual void s13(); virtual void s14(s32);
+};
+struct HBMVLayout {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(void *);
+};
+struct HBMVContainer {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14();
+    virtual void *s15(void *, s32);
+};
+struct HBMVPane {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18();
+    virtual void *s19(void *); virtual void s20(s32);
+};
+extern "C" { static inline void CallHBM250S3(void *p) { ((VHBM250 *) p)->s3(); } }
+extern "C" { static inline void CallHBM250S14(void *p, s32 a) { ((VHBM250 *) p)->s14(a); } }
+extern "C" { static inline void CallHBM250S12(void *p, s32 a, s32 b, s32 c, s32 d, s32 e, f32 x, f32 y) { ((VHBM250 *) p)->s12(a, b, c, d, e, x, y); } }
+extern "C" { static inline void CallHBMVLayout9(void *p, void *a) { ((HBMVLayout *) p)->s9(a); } }
+extern "C" { static inline void *CallHBMVContainer15(void *p, void *a, s32 b) { return ((HBMVContainer *) p)->s15(a, b); } }
+extern "C" { static inline void *CallHBMVPane19(void *p, void *a) { return ((HBMVPane *) p)->s19(a); } }
+extern "C" { static inline void CallHBMVPane20(void *p, s32 a) { ((HBMVPane *) p)->s20(a); } }
 #pragma cplusplus reset
 static inline s32 ChanGet8BC(void *p) {
     M2C_UNK OSDisableInterrupts(void);
@@ -1272,6 +1306,7 @@ extern "C" void fn_80318B90(VNode *arg0, void *arg1) {
     arg0->v21(M2C_FIELD(arg1, u8 **, 0x10) + 0x10);
 }
 
+#pragma opt_propagation off
 extern "C" void fn_80318BB0(void *arg0,void *arg1){
 #pragma global_optimizer off
 void *fn_803427D0(s32,s32);void *fn_8000D760(s32);void fn_80331200(void*,void*);
@@ -1336,6 +1371,7 @@ HBMRegisterNode(self,node);
 HBMVisitChildren(self,obj);
 }
 }
+#pragma opt_propagation reset
 
 #pragma cplusplus reset
 void fn_80318E50(void *arg0, s32 arg1) {
@@ -1830,7 +1866,7 @@ channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
 if (!M2C_FIELD(arg0, u8 *, 0x43)) {
-M2C_FIELD(arg0, u64 *, 0x38) = OSGetTime();
+M2C_FIELD(arg0, s64 *, 0x38) = (s64)OSGetTime();
 M2C_FIELD(arg0, u8 *, 0x43) = 1;
 } else if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x3c)) / (*(u32*)0x800000F8/4/1000) >= 1000) {
 M2C_FIELD(arg0, u8 *, 0x42) = 0;
@@ -3815,12 +3851,13 @@ extern void *lbl_80423A50[];
 extern const s32 lbl_803D8110[];
 void *anim;
 #pragma opt_common_subs off
-u8 *ch;
 void **names;
+u8 *ch;
 s32 i;
 void *p;
-ch=(u8 *)arg0+arg1*24;
 names=&lbl_80423A50[arg1*4];
+ch=(u8 *)arg0+arg1*24;
+p=names[0];
 for(i=0;i<4;i++) {
 if(i<ch[0x1C0]) {
 #pragma cplusplus on
@@ -4234,8 +4271,8 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
  f32 x, y;
  if (M2C_FIELD(arg0,s32*,0x14) == 2) {
   obj = ((u8*(*)(void*))fn_8031A0E0)(M2C_FIELD((u8*)arg0+arg1*4,void**,0x2AC));
-  x = pool[0x31C/4] * (pool[0x340/4] * M2C_FIELD(obj,f32*,8));
-  y = pool[0x31C/4] * (pool[0x344/4] * M2C_FIELD(obj,f32*,0xC));
+  x = pool[0x340/4] * M2C_FIELD(obj,f32*,8) * pool[0x31C/4];
+  y = pool[0x344/4] * M2C_FIELD(obj,f32*,0xC) * pool[0x31C/4];
   if (M2C_FIELD(arg0,u8*,0x8F)) {
    o = M2C_FIELD(arg0,void**,4);
    x *= M2C_FIELD(o,f32*,0x34);
@@ -4247,7 +4284,7 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
    if (M2C_FIELD(arg0,s32*,0) == 1) {
     M2C_FIELD(arg0,VPointer250**,0x250)->SetPointer(arg1,0,0,0,0,pool[0x2E0/4],pool[0x348/4]);
     obj = M2C_FIELD(arg0,u8**,0x428); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
-    M2C_FIELD(arg0,u32*,0x18) = 2;
+    M2C_FIELD(arg0,s32*,0x18) = 2;
     obj = M2C_FIELD(arg0,u8**,0x420); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
     obj = M2C_FIELD(arg0,u8**,0x444); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
     M2C_FIELD(arg0,s32*,0x14) = 10;
@@ -4259,7 +4296,7 @@ extern "C" void fn_803201F0(void *arg0, s32 arg1) {
     obj = M2C_FIELD(arg0,u8**,0x448);
     if (M2C_FIELD(obj,s32*,0x14) == 1) M2C_FIELD(obj,s32*,0x14) = 0;
     M2C_FIELD(arg0,s32*,0xB8) = 0;
-    M2C_FIELD(arg0,u32*,0x18) = 4;
+    M2C_FIELD(arg0,s32*,0x18) = 4;
     obj = M2C_FIELD(arg0,u8**,0x428); fn_80317BF0(obj); M2C_FIELD(obj,s32*,0x14) = 1;
     M2C_FIELD(arg0,s32*,0x14) = 14;
     HBMNotify(arg0, 1);
@@ -4549,9 +4586,10 @@ M2C_FIELD(arg0,s32*,0x14)=1;
 switch(idx-M2C_FIELD(arg0,s32*,0xC)){
 case 0:
 if(mode!=0)break;
-en=1;
-if(flag!=2||M2C_FIELD(M2C_FIELD(arg0,void**,0x448),s32*,0x14)==1||M2C_FIELD(M2C_FIELD(arg0,void**,0x424),s32*,0x14)==1)en=0;
-if(en){
+{
+s32 e=1;
+if(flag!=2||M2C_FIELD(M2C_FIELD(arg0,void**,0x448),s32*,0x14)==1||M2C_FIELD(M2C_FIELD(arg0,void**,0x424),s32*,0x14)==1)e=0;
+if(e){
 k=M2C_FIELD(arg0,s32*,0x448);
 fn_80317BF0((void*)k);
 M2C_FIELD(k,s32*,0x14)=1;
@@ -4559,6 +4597,7 @@ M2C_FIELD(arg0,s32*,0x74)=0xC;
 M2C_FIELD(arg0,s32*,0x6C)=0;
 }else{
 M2C_FIELD(arg0,s32*,0x6C)=0xC;
+}
 }
 break;
 case 1:
