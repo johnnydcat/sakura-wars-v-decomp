@@ -3413,10 +3413,38 @@ void fn_802BEBD0(void) {
     lbl_80570314 = 1;
 }
 
+static inline void PackCal_802BECB0(u8 *buf, u16 *v, u8 *e) {
+    u16 x0=v[0]; u16 x1=v[3]; u16 x2=v[6]; u16 x3=v[9];
+    u16 x4=v[1]; u16 x5=v[4]; u16 x6=v[7]; u16 x7=v[10];
+    u16 x8=v[2]; u16 x9=v[5]; u16 x10=v[8]; u16 x11=v[11];
+    buf[0] = (x0 >> 8) & 0xFF; buf[1] = x0 & 0xFF;
+    buf[2] = (x1 >> 8) & 0xFF; buf[3] = x1 & 0xFF;
+    buf[4] = (x2 >> 8) & 0xFF; buf[5] = x2 & 0xFF;
+    buf[6] = (x3 >> 8) & 0xFF; buf[7] = x3 & 0xFF;
+    buf[8] = (x4 >> 8) & 0xFF; buf[9] = x4 & 0xFF;
+    buf[10] = (x5 >> 8) & 0xFF; buf[11] = x5 & 0xFF;
+    buf[12] = (x6 >> 8) & 0xFF; buf[13] = x6 & 0xFF;
+    buf[14] = (x7 >> 8) & 0xFF; buf[15] = x7 & 0xFF;
+    buf[16] = (x8 >> 8) & 0xFF; buf[17] = x8 & 0xFF;
+    buf[18] = (x9 >> 8) & 0xFF; buf[19] = x9 & 0xFF;
+    buf[20] = (x10 >> 8) & 0xFF; buf[21] = x10 & 0xFF;
+    buf[22] = (x11 >> 8) & 0xFF; buf[23] = x11 & 0xFF;
+    buf[24] = e[0]; buf[25] = e[1]; buf[26] = e[2]; buf[27] = e[3];
+}
+
+static inline u32 Crc_802BECB0(u32 *tab, u8 *p, s32 n) {
+    u32 crc = -1;
+    while (--n >= 0) {
+        crc = (crc >> 8) ^ tab[(u8)crc ^ *p++];
+    }
+    return crc ^ -1;
+}
+
 #pragma push
 #pragma opt_propagation off
 s32 fn_802BECB0(void) {
 #pragma dont_inline on
+#pragma opt_common_subs off
     extern u32 lbl_804A6778[];
     extern s32 lbl_80570314;
     u8 buf[28];
@@ -6690,9 +6718,9 @@ void fn_802C9480(s32,void**,u32,void*,s32);
 void fn_802CC4E0(s32,void*,u16,s32);
 M2C_UNK memcpy(void*,void*,s32);
 s32 fn_8021864C(void*,void*,s32);
-void *sp8=arg2;
 u8 *p=lbl_804A6CD0[(u8)arg0];
-M2C_FIELD(arg2,u16*,0)=(arg1[1]|(arg1[2]<<8))&0x9F1F;
+void *sp8=arg2;
+M2C_FIELD(arg2,u16*,0)=((arg1[2]<<8)|arg1[1])&0x9F1F;
 M2C_FIELD(sp8,s8*,0x29)=-4;
 M2C_FIELD(sp8,u8*,0x28)=p[0x8C1];
 M2C_FIELD(p,s32*,0x848)=(arg1[1]>>7)&1;
@@ -7408,15 +7436,17 @@ s32 fn_802CD480(void) {
     void (*cb)(s32, u8);
     s16 data[5];
     s32 level;
+    u8 *dev;
     s32 i;
 
     if (base[0x6E7]) {
         for (i = 0; i < 16; i++) {
-            u8 *dev = WudGetDev802C(i);
-            if (dev[0x59] != 8) continue;
-            *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
-            fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
-            return 14;
+            dev = WudGetDev802C(i);
+            if (dev[0x59] == 8) {
+                *(u8 *)&data[4] = 2; data[0] = 8; data[1] = 8; data[2] = 1; data[3] = 0;
+                fn_802E475C(lbl_804AA480[0x70A], (s32)(dev + 0x40), data);
+                return 14;
+            }
         }
     }
     fn_8034B0C0(base + 0x710);
