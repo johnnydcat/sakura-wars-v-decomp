@@ -4930,7 +4930,6 @@ result=fn_8033CA70(lbl_8056F780,0x94,4,1,vec,(M2C_UNK*)fn_8030A350,block);
 if(result) {OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
 }
-#pragma opt_lifetimes reset
 #pragma opt_propagation reset
 #pragma global_optimizer reset
 s32 fn_8030AE00(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
