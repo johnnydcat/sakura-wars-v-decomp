@@ -10931,8 +10931,6 @@ void fn_8039C85C(void) {
     fn_8039C9B0();
 }
 
-static inline f32 MaxF32_8039(f32 a, f32 b) { return a >= b ? a : b; }
-
 void fn_8039C9B0(void) {
     extern const f32 lbl_80575A84;
     extern const f32 lbl_80575A80;
