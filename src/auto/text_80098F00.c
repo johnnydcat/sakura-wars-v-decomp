@@ -5,7 +5,7 @@ extern const u8 lbl_80571B80[8];
 extern const s32 lbl_80575CA0[2];
 extern void *memset(void *, int, unsigned long);
 #pragma function_align 4
-typedef s32 Arg8009D604;
+typedef const void *Arg8009D604;
 typedef struct Entry8009BC { s32 key0, key4; void *obj; u8 padC[8]; struct Entry8009BC *next; } Entry8009BC;
 typedef struct {
     u8 unk00[0x14];
