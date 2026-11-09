@@ -1,6 +1,6 @@
 /* Functions from 0x802B02DC to 0x802B2310, found by decomp-toolkit. */
 #include "common.h"
-typedef M2C_UNK Ret802B1200;
+typedef void Ret802B1200;
 #pragma cplusplus on
 struct WsdSource {
     virtual void v0();
