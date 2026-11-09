@@ -736,6 +736,20 @@ static inline u64 SwapU64Ptrs(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64Late(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a, b;
+    u32 *pa;
+    u32 *pb;
+    a = ((u32 *)&v)[0];
+    b = ((u32 *)&v)[1];
+    pa = &a;
+    pb = &b;
+    r.w[1] = __lwbrx(pa, 0);
+    r.w[0] = __lwbrx(pb, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64(u64 v) {
     union {
         u64 q;
@@ -1484,7 +1498,7 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             block = (u64 *) M2C_FIELD(data, void **, 8);
             if (block != NULL) {
-                *block = SwapU64Local(*block);
+                *block = SwapU64Ptrs(*block);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
             M2C_FIELD(arg0, void **, 4) = arg1;
@@ -17134,7 +17148,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
 #pragma push
-#pragma optimization_level 4
+#pragma scheduling 7400
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
