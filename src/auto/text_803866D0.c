@@ -3206,8 +3206,8 @@ void fn_8038C79C(f32 farg0, f32 farg1, f32 farg2) {
 
 #pragma dont_inline on
 #pragma push
-#pragma global_optimizer off
 void fn_8038C7AC(void *arg0, const void *arg1) {
+#pragma scheduling 750
  void fn_8039E528(void *,const void *);
  M2C_UNK fn_803A1100(f32 *,f32 *);
  f32 fn_803A1194(const f32 *);
@@ -7566,7 +7566,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapU64Local2(*p);
+            if (p) *p = SwapU64Local(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
@@ -10595,6 +10595,7 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
     s32 n, i;
     u8 *p15;
     u8 *baseB7D0;
+    u32 flags;
     f32 sp38[4];
     f32 sp28[4];
     f32 sp18[4];
@@ -10645,11 +10646,11 @@ Ret8039BBA8 fn_8039BBA8(void *arg0) {
         p20 += 0x20;
         p22 += 0x20;
     }
-    count = M2C_FIELD(base020, u32 *, 0xB0) & 0x7F80;
-    if (count != 0) {
+    flags = M2C_FIELD(base020, u32 *, 0xB0) & 0x7F80;
+    if (flags != 0) {
         p23b = base020;
         p22b = base678;
-        count >>= 7;
+        count = flags >> 7;
         p31 = base020 + 0x168;
         p30 = base678 + (n << 5) + 0x98;
         p29 = base678 + (n << 5) + 0xA8;
@@ -11341,10 +11342,10 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 
 #pragma push
 #pragma opt_lifetimes off
-void fn_8039D200(s32 arg0, s32 arg1) {
+void fn_8039D200(s32 arg0, u32 arg1) {
     extern s32 lbl_8056E020[];
 
-    lbl_8056E020[arg0 + 1] = !!arg1;
+    lbl_8056E020[arg0 + 1] = arg1 != 0;
 }
 #pragma pop
 #pragma global_optimizer off
