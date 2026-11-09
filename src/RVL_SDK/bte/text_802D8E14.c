@@ -6918,7 +6918,7 @@ void fn_802E8AD0(void *arg0, s32 arg1) {
 #pragma dont_inline on
 u8 fn_802E8B20(void *arg0) {
  extern u8 lbl_8041C240[],lbl_804D8ED8[],lbl_804DBFA0[];
- u8 *fn_802F5348(void*);
+ u8 *fn_802F5348(BteAddr5348);
  s32 fn_802F6EAC(u8*);
  u8 fn_802E8F00(u8*);
  s32 fn_802EC068(u16);
@@ -14726,10 +14726,10 @@ M2C_UNK fn_802FBCE0(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  if(p) {
  M2C_FIELD(p,u16 *,4)=12;
  out=p+8+M2C_FIELD(p,u16 *,4);
- *out++=(arg2?2:0)|0x81;
+ *out++=0x81|(arg2?2:0);
  *out++=0x11;*out++=arg1;*out++=arg4;
  if(arg2) *out++=0;else *out++=lbl_804DC788[11];
- out[0]=0;out[1]=arg3;out[2]=(u16)arg3>>8;out[3]=0;out[4]=arg5;
+ *out++=0;*out++=arg3;*out++=(u16)arg3>>8;*out++=0;*out=arg5;
  M2C_FIELD(p,u16 *,2)=10;
  fn_802FBB48(arg0,0,p);
  }
