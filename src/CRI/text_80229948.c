@@ -236,7 +236,8 @@ static inline s32 CriTryAdxFour7169C(u8 *src,s32 size,void *out,s32 *l0,s32 *l1,
 static inline u8 *CriScanMpeg7169C(u8 *p,s32 size,CriAudioHeader7169C *h){
  for(;size>=4;p++,size--){
  if(p[0]==255 && (p[1]&0xF8)==0xF8){
- u8 a=p[1],b=p[2],c=p[3];
+ u8 a=p[1],b=p[2];
+ s32 c=p[3];
  h->version=(a>>1)&3;h->protection=a&1;
  h->bitrate=(b>>4)&15;h->rate=(b>>2)&3;h->padding=(b>>1)&1;h->privateBit=b&1;
  h->mode=(c>>6)&3;h->modeExt=(c>>4)&3;h->copyrightBit=(c>>3)&1;h->originalBit=(c>>2)&1;h->emphasis=c&3;
@@ -31935,7 +31936,7 @@ if(!CriTryContainer70EA4((u8*)arg0,arg1,arg2,&rate) && !fn_80271B58((s32)arg0,ar
 if(!CriTryAdxFour7169C((u8*)arg0,arg1,arg2,&l0,&l1,&l2,&l3)) {
 arg0=(s32)CriScanMpeg7169C((u8*)arg0,arg1,&header);
 if(arg0) {
-M2C_FIELD(arg2,u8*,0x28)=lbl_803D1850[header.mode];
+M2C_FIELD(arg2,u8*,0x28)=(u8)lbl_803D1850[header.mode];
 M2C_FIELD(arg2,s32*,0x2c)=lbl_803D1860[header.rate];
 M2C_FIELD(arg2,s32*,12)=0;
 lbl_804769B8=header;
@@ -38370,7 +38371,8 @@ void fn_8027E224(void *arg0) {
             if (var_r6 >= 0) {
                 var_r0 = -1;
                 temp_r4 = (s32) arg0 + 0x1FD8;
-                temp_r3 = M2C_FIELD(temp_r4 + M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408) * 0x44, s32 *, 0x20);
+                temp_r3 = M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408);
+                temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
                 if (temp_r3 >= 0) {
                     var_r0 = temp_r3;
                 }
