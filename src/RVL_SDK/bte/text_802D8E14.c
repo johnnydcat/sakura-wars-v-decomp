@@ -2,7 +2,7 @@
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
-typedef void *BteArg784C;
+typedef const void *BteArg784C;
 typedef u32 BteArgE180;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
@@ -8665,7 +8665,6 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
 #pragma push
 #pragma scheduling 750
 void fn_802ED07C(void *arg0, void *arg1) {
-#pragma scheduling 7400
  s32 strlen(const char *);
  void fn_802E96E8(void *);
  u8 *p=arg0; const u8 *name=arg1;
@@ -8674,9 +8673,9 @@ void fn_802ED07C(void *arg0, void *arg1) {
  s32 i;
  length=strlen((const char *)name)+1;
  M2C_FIELD(p,u16 *,2)=0xFB;
+ out=p+11;
  M2C_FIELD(p,u16 *,4)=0;
  p[8]=0x13;p[9]=0xC;p[10]=0xF8;
- out=p+11;
  for(i=0;i<length;i++) *out++=name[i];
  fn_802E96E8(p);
 }
