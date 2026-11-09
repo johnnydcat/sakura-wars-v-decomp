@@ -257,6 +257,7 @@ extern char lbl_80419ABC[];
 extern s32 lbl_805703AC;
 typedef struct InitBytes802D { u16 a; u8 b; } InitBytes802D;
 typedef struct BteDeviceConfig { u16 value; void *data; } BteDeviceConfig;
+typedef struct BteReport802D0E30 { u8 desc[0xD9]; } BteReport802D0E30;
 extern u8 lbl_8041A914[];
 extern u8 lbl_8041A8D8[], lbl_8041A8F4[];
 extern void (*lbl_804178C0[])(s32, u8 *, void *);
