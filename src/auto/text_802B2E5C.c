@@ -590,7 +590,7 @@ return rect[3] - rect[1];
 }
 #pragma pop
 
-void fn_802B3CE0(Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
+void fn_802B3CE0(const Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
 void fn_802B5230();
@@ -598,16 +598,16 @@ M2C_UNK vsnprintf();
 Obj802B42E0 obj;
 va_list ap;
 void * v60t;
-s32 v58t;
 s32 v5Ct;
+s32 v58t;
 f32 v54t;
 f32 v50t;
 f32 v4Ct;
 void * v48t;
 f32 v44t;
-u8 v43t;
-u8 v42t;
-u16 v40t;
+s32 v43t;
+s32 v42t;
+s32 v40t;
 s32 v15;
 s32 v14;
 s32 v13;
@@ -623,6 +623,7 @@ s32 v4;
 s32 v3;
 s32 v2;
 s32 v1;
+s32 v0;
 s32 n;
 char *buf;
 *(u32 *)&ap = 0x03000000;
@@ -632,8 +633,8 @@ if (lbl_80570218 != NULL) buf = (char *)lbl_80570218;
 else buf = (char *)__alloca(lbl_8056F5D8);
 n = vsnprintf(buf, lbl_8056F5D8, fmt, ap);
 if (n > lbl_8056F5D8 - 1) n = lbl_8056F5D8 - 1;
-{
-Pair802B47E0 first = M2C_FIELD(arg0, Pair802B47E0 *, 0);
+v0 = arg0->head.v[0];
+v1 = arg0->head.v[1];
 v2 = arg0->head.v[2];
 v3 = arg0->head.v[3];
 v4 = arg0->head.v[4];
@@ -659,7 +660,8 @@ v54t = arg0->tail.unk54;
 v58t = arg0->tail.unk58;
 v5Ct = arg0->tail.unk5C;
 v60t = arg0->tail.unk60;
-M2C_FIELD(&obj, Pair802B47E0 *, 0) = first;
+obj.head.v[0] = v0;
+obj.head.v[1] = v1;
 obj.head.v[2] = v2;
 obj.head.v[3] = v3;
 obj.head.v[4] = v4;
@@ -685,10 +687,10 @@ obj.tail.unk54 = v54t;
 obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
-fn_802B5230(&obj, arg1, buf, n);
+((M2C_UNK (*)(void *, void *, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
 fn_802B31E0(&obj, 0);
 }
-}
+#pragma opt_propagation reset
 
 #pragma opt_lifetimes off
 void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
@@ -697,17 +699,18 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     void fn_802B5230();
     M2C_UNK vsnprintf();
     Obj802B42E0 obj;
-    void * v60;
-    s32 v58;
+    s32 n;
+    s32 v60;
     s32 v5C;
+    s32 v58;
     f32 v54;
     f32 v50;
     f32 v4C;
-    void * v48;
+    s32 v48;
     f32 v44;
-    u8 v43;
-    u8 v42;
-    u16 v40;
+    s32 v43;
+    s32 v42;
+    s32 v40;
     s32 v15;
     s32 v14;
     s32 v13;
@@ -722,8 +725,8 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     s32 v4;
     s32 v3;
     s32 v2;
-    Pair802B47E0 first;
-    s32 n;
+    s32 v1;
+    s32 v0;
     char *buf;
 
     if (lbl_80570218 != NULL) {
@@ -735,62 +738,62 @@ void fn_802B3EC0(Obj802B42E0 *arg0, s32 arg1, char *fmt, void *ap) {
     if (n > lbl_8056F5D8 - 1) {
         n = lbl_8056F5D8 - 1;
     }
-    {
-    first = M2C_FIELD(arg0, Pair802B47E0 *, 0);
-    v2 = arg0->head.v[2];
-    v3 = arg0->head.v[3];
-    v4 = arg0->head.v[4];
-    v5 = arg0->head.v[5];
-    v6 = arg0->head.v[6];
-    v7 = arg0->head.v[7];
-    v8 = arg0->head.v[8];
-    v9 = arg0->head.v[9];
-    v10 = arg0->head.v[10];
-    v11 = arg0->head.v[11];
-    v12 = arg0->head.v[12];
-    v13 = arg0->head.v[13];
-    v14 = arg0->head.v[14];
-    v15 = arg0->head.v[15];
-    v40 = arg0->tail.unk40;
-    v42 = arg0->tail.unk42;
-    v43 = arg0->tail.unk43;
-    v44 = arg0->tail.unk44;
-    v48 = arg0->tail.unk48;
-    v4C = arg0->tail.unk4C;
-    v50 = arg0->tail.unk50;
-    v54 = arg0->tail.unk54;
-    v58 = arg0->tail.unk58;
-    v5C = arg0->tail.unk5C;
-    v60 = arg0->tail.unk60;
-    M2C_FIELD(&obj, Pair802B47E0 *, 0) = first;
-    obj.head.v[2] = v2;
-    obj.head.v[3] = v3;
-    obj.head.v[4] = v4;
-    obj.head.v[5] = v5;
-    obj.head.v[6] = v6;
-    obj.head.v[7] = v7;
-    obj.head.v[8] = v8;
-    obj.head.v[9] = v9;
-    obj.head.v[10] = v10;
-    obj.head.v[11] = v11;
-    obj.head.v[12] = v12;
-    obj.head.v[13] = v13;
-    obj.head.v[14] = v14;
-    obj.head.v[15] = v15;
-    obj.tail.unk40 = v40;
-    obj.tail.unk42 = v42;
-    obj.tail.unk43 = v43;
-    obj.tail.unk44 = v44;
-    obj.tail.unk48 = v48;
-    obj.tail.unk4C = v4C;
-    obj.tail.unk50 = v50;
-    obj.tail.unk54 = v54;
-    obj.tail.unk58 = v58;
-    obj.tail.unk5C = v5C;
-    obj.tail.unk60 = v60;
+    v0 = M2C_FIELD(arg0, volatile s32 *, 0);
+    v1 = M2C_FIELD(arg0, volatile s32 *, 4);
+    v2 = M2C_FIELD(arg0, volatile s32 *, 8);
+    v3 = M2C_FIELD(arg0, volatile s32 *, 12);
+    v4 = M2C_FIELD(arg0, volatile s32 *, 16);
+    v5 = M2C_FIELD(arg0, volatile s32 *, 20);
+    v6 = M2C_FIELD(arg0, volatile s32 *, 24);
+    v7 = M2C_FIELD(arg0, volatile s32 *, 28);
+    v8 = M2C_FIELD(arg0, volatile s32 *, 32);
+    v9 = M2C_FIELD(arg0, volatile s32 *, 36);
+    v10 = M2C_FIELD(arg0, volatile s32 *, 40);
+    v11 = M2C_FIELD(arg0, volatile s32 *, 44);
+    v12 = M2C_FIELD(arg0, volatile s32 *, 48);
+    v13 = M2C_FIELD(arg0, volatile s32 *, 52);
+    v14 = M2C_FIELD(arg0, volatile s32 *, 56);
+    v15 = M2C_FIELD(arg0, volatile s32 *, 60);
+    v40 = M2C_FIELD(arg0, volatile u16 *, 64);
+    v42 = M2C_FIELD(arg0, volatile u8 *, 66);
+    v43 = M2C_FIELD(arg0, volatile u8 *, 67);
+    v44 = M2C_FIELD(arg0, volatile f32 *, 68);
+    v48 = M2C_FIELD(arg0, volatile s32 *, 72);
+    v4C = M2C_FIELD(arg0, volatile f32 *, 76);
+    v50 = M2C_FIELD(arg0, volatile f32 *, 80);
+    v54 = M2C_FIELD(arg0, volatile f32 *, 84);
+    v58 = M2C_FIELD(arg0, volatile s32 *, 88);
+    v5C = M2C_FIELD(arg0, volatile s32 *, 92);
+    v60 = M2C_FIELD(arg0, volatile s32 *, 96);
+    M2C_FIELD(&obj, volatile s32 *, 0) = v0;
+    M2C_FIELD(&obj, volatile s32 *, 4) = v1;
+    M2C_FIELD(&obj, volatile s32 *, 8) = v2;
+    M2C_FIELD(&obj, volatile s32 *, 12) = v3;
+    M2C_FIELD(&obj, volatile s32 *, 16) = v4;
+    M2C_FIELD(&obj, volatile s32 *, 20) = v5;
+    M2C_FIELD(&obj, volatile s32 *, 24) = v6;
+    M2C_FIELD(&obj, volatile s32 *, 28) = v7;
+    M2C_FIELD(&obj, volatile s32 *, 32) = v8;
+    M2C_FIELD(&obj, volatile s32 *, 36) = v9;
+    M2C_FIELD(&obj, volatile s32 *, 40) = v10;
+    M2C_FIELD(&obj, volatile s32 *, 44) = v11;
+    M2C_FIELD(&obj, volatile s32 *, 48) = v12;
+    M2C_FIELD(&obj, volatile s32 *, 52) = v13;
+    M2C_FIELD(&obj, volatile s32 *, 56) = v14;
+    M2C_FIELD(&obj, volatile s32 *, 60) = v15;
+    M2C_FIELD(&obj, volatile u16 *, 64) = v40;
+    M2C_FIELD(&obj, volatile u8 *, 66) = v42;
+    M2C_FIELD(&obj, volatile u8 *, 67) = v43;
+    M2C_FIELD(&obj, volatile f32 *, 68) = v44;
+    M2C_FIELD(&obj, volatile s32 *, 72) = v48;
+    M2C_FIELD(&obj, volatile f32 *, 76) = v4C;
+    M2C_FIELD(&obj, volatile f32 *, 80) = v50;
+    M2C_FIELD(&obj, volatile f32 *, 84) = v54;
+    M2C_FIELD(&obj, volatile s32 *, 88) = v58;
+    M2C_FIELD(&obj, volatile s32 *, 92) = v5C;
+    M2C_FIELD(&obj, volatile s32 *, 96) = v60;
     ((M2C_UNK (*)(void *, s32, char *, s32))fn_802B5230)(&obj, arg1, buf, n);
     fn_802B31E0(&obj, 0);
-    }
 }
 #pragma opt_lifetimes reset
 
@@ -2036,7 +2039,7 @@ obj.tail.unk54 = v54t;
 obj.tail.unk58 = v58t;
 obj.tail.unk5C = v5Ct;
 obj.tail.unk60 = v60t;
-((M2C_UNK (*)(void *, void *, char *, s32))fn_802B7B90)(&obj, arg1, buf, n);
+fn_802B7B90(&obj, arg1, buf, n);
 fn_802B31E0(&obj, 0);
 }
 #pragma pop
@@ -2083,9 +2086,9 @@ if (lbl_80570220 != NULL) buf = (char *)lbl_80570220;
 else buf = (char *)__alloca(lbl_8056F5DC);
 n = fn_80220694(buf, lbl_8056F5DC, fmt, ap);
 if (n > lbl_8056F5DC - 1) n = lbl_8056F5DC - 1;
-v0 = M2C_FIELD(arg0, volatile s32 *, 0);
-v1 = M2C_FIELD(arg0, volatile s32 *, 4);
-v2 = M2C_FIELD(arg0, volatile s32 *, 8);
+v0 = arg0->head.v[0];
+v1 = arg0->head.v[1];
+v2 = arg0->head.v[2];
 v3 = arg0->head.v[3];
 v4 = arg0->head.v[4];
 v5 = arg0->head.v[5];
