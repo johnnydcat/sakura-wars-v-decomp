@@ -1,11 +1,6 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
-static inline void BteStopTimer029C(u8 *base) {
-    M2C_UNK fn_802D8E00(void *);
-    M2C_FIELD(base, void **, 0x5E0) = NULL;
-    fn_802D8E00(base + 0x5C8);
-}
 typedef u8 BteArg944;
 typedef void *BteArg784C;
 typedef const void *BteAddr5348;
@@ -2295,8 +2290,8 @@ void fn_802DE3E0(void*,s32,void*);
 void fn_802DEAF0(void*,s32,u16,void*,s32,s32);
 s32 fn_802DEBAC(void*,u32);
 u8 fn_802EE9E0(void*,u16,u8*);
-u8 sp9; u8 sp8=16; u8 *p; u8 status;
-p=*(u8**)(lbl_804D8CA8+0x210);
+u8 sp9; u8 sp8; u8 *p; u8 status;
+sp8=16; p=M2C_FIELD(lbl_804D8CA8,u8**,0x210);
 if(arg0==0) {
 if(p[0x14]) arg1=arg1|0x8000;
 if((u8)lbl_80570448>=4U) fn_802D87E0((void*)0x503,lbl_8041ABA8,(u32)p,arg0,arg1);
