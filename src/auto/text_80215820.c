@@ -16,6 +16,27 @@ asm void __ptmf_test(void) {
     blr
 }
 
+extern u8 cr6[];
+extern u8 cr7[];
+asm void __ptmf_cmpr(void) {
+    nofralloc
+    lwz r5, 0x0(r3)
+    lwz r6, 0x0(r4)
+    lwz r7, 0x4(r3)
+    lwz r8, 0x4(r4)
+    lwz r9, 0x8(r3)
+    lwz r10, 0x8(r4)
+    li r3, 0x1
+    cmpw r5, r6
+    cmpw cr6, r7, r8
+    cmpw cr7, r9, r10
+    bnelr
+    bnelr cr6
+    bnelr cr7
+    li r3, 0x0
+    blr
+}
+
 asm void __ptmf_scall(void) {
     nofralloc
     lwz r0, 0x0(r12)
@@ -104,6 +125,29 @@ asm void __restore_fpr(void) {
     lfd f29, -0x18(r11)
     lfd f30, -0x10(r11)
     lfd f31, -0x8(r11)
+    blr
+}
+
+asm void __save_gpr(void) {
+    nofralloc
+    stw r14, -0x48(r11)
+    stw r15, -0x44(r11)
+    stw r16, -0x40(r11)
+    stw r17, -0x3c(r11)
+    stw r18, -0x38(r11)
+    stw r19, -0x34(r11)
+    stw r20, -0x30(r11)
+    stw r21, -0x2c(r11)
+    stw r22, -0x28(r11)
+    stw r23, -0x24(r11)
+    stw r24, -0x20(r11)
+    stw r25, -0x1c(r11)
+    stw r26, -0x18(r11)
+    stw r27, -0x14(r11)
+    stw r28, -0x10(r11)
+    stw r29, -0xc(r11)
+    stw r30, -0x8(r11)
+    stw r31, -0x4(r11)
     blr
 }
 
@@ -202,6 +246,101 @@ L_80215B20:
     blr
 }
 
+asm void __div2i(void) {
+    nofralloc
+    stwu r1, -0x10(r1)
+    clrrwi. r9, r3, 31
+    beq L_80215B40
+    subfic r4, r4, 0x0
+    subfze r3, r3
+L_80215B40:
+    stw r9, 0x8(r1)
+    clrrwi. r10, r5, 31
+    beq L_80215B54
+    subfic r6, r6, 0x0
+    subfze r5, r5
+L_80215B54:
+    stw r10, 0xc(r1)
+    cmpwi r3, 0x0
+    cntlzw r0, r3
+    cntlzw r9, r4
+    bne L_80215B6C
+    addi r0, r9, 0x20
+L_80215B6C:
+    cmpwi r5, 0x0
+    cntlzw r9, r5
+    cntlzw r10, r6
+    bne L_80215B80
+    addi r9, r10, 0x20
+L_80215B80:
+    cmpw r0, r9
+    subfic r10, r0, 0x40
+    bgt L_80215C54
+    addi r9, r9, 0x1
+    subfic r9, r9, 0x40
+    add r0, r0, r9
+    subf r9, r9, r10
+    mtctr r9
+    cmpwi r9, 0x20
+    subi r7, r9, 0x20
+    blt L_80215BB8
+    srw r8, r3, r7
+    li r7, 0x0
+    b L_80215BCC
+L_80215BB8:
+    srw r8, r4, r9
+    subfic r7, r9, 0x20
+    slw r7, r3, r7
+    or r8, r8, r7
+    srw r7, r3, r9
+L_80215BCC:
+    cmpwi r0, 0x20
+    subic r9, r0, 0x20
+    blt L_80215BE4
+    slw r3, r4, r9
+    li r4, 0x0
+    b L_80215BF8
+L_80215BE4:
+    slw r3, r3, r0
+    subfic r9, r0, 0x20
+    srw r9, r4, r9
+    or r3, r3, r9
+    slw r4, r4, r0
+L_80215BF8:
+    li r10, -0x1
+    addic r7, r7, 0x0
+L_80215C00:
+    adde r4, r4, r4
+    adde r3, r3, r3
+    adde r8, r8, r8
+    adde r7, r7, r7
+    subfc r0, r6, r8
+    subfe. r9, r5, r7
+    blt L_80215C28
+    mr r8, r0
+    mr r7, r9
+    addic r0, r10, 0x1
+L_80215C28:
+    bdnz L_80215C00
+    adde r4, r4, r4
+    adde r3, r3, r3
+    lwz r9, 0x8(r1)
+    lwz r10, 0xc(r1)
+    xor. r7, r9, r10
+    beq L_80215C50
+    cmpwi r9, 0x0
+    subfic r4, r4, 0x0
+    subfze r3, r3
+L_80215C50:
+    b L_80215C5C
+L_80215C54:
+    li r4, 0x0
+    li r3, 0x0
+L_80215C5C:
+    addi r1, r1, 0x10
+    blr
+}
+
 asm void __mod2u(void) {
     nofralloc
     cmpwi r3, 0x0
@@ -269,6 +408,89 @@ L_80215D34:
     mr r3, r7
     blr
 L_80215D44:
+    blr
+}
+
+asm void fn_80215D48(void) {
+    nofralloc
+    cmpwi cr7, r3, 0x0
+    bge cr7, L_80215D58
+    subfic r4, r4, 0x0
+    subfze r3, r3
+L_80215D58:
+    cmpwi r5, 0x0
+    bge L_80215D68
+    subfic r6, r6, 0x0
+    subfze r5, r5
+L_80215D68:
+    cmpwi r3, 0x0
+    cntlzw r0, r3
+    cntlzw r9, r4
+    bne L_80215D7C
+    addi r0, r9, 0x20
+L_80215D7C:
+    cmpwi r5, 0x0
+    cntlzw r9, r5
+    cntlzw r10, r6
+    bne L_80215D90
+    addi r9, r10, 0x20
+L_80215D90:
+    cmpw r0, r9
+    subfic r10, r0, 0x40
+    bgt L_80215E44
+    addi r9, r9, 0x1
+    subfic r9, r9, 0x40
+    add r0, r0, r9
+    subf r9, r9, r10
+    mtctr r9
+    cmpwi r9, 0x20
+    subi r7, r9, 0x20
+    blt L_80215DC8
+    srw r8, r3, r7
+    li r7, 0x0
+    b L_80215DDC
+L_80215DC8:
+    srw r8, r4, r9
+    subfic r7, r9, 0x20
+    slw r7, r3, r7
+    or r8, r8, r7
+    srw r7, r3, r9
+L_80215DDC:
+    cmpwi r0, 0x20
+    subic r9, r0, 0x20
+    blt L_80215DF4
+    slw r3, r4, r9
+    li r4, 0x0
+    b L_80215E08
+L_80215DF4:
+    slw r3, r3, r0
+    subfic r9, r0, 0x20
+    srw r9, r4, r9
+    or r3, r3, r9
+    slw r4, r4, r0
+L_80215E08:
+    li r10, -0x1
+    addic r7, r7, 0x0
+L_80215E10:
+    adde r4, r4, r4
+    adde r3, r3, r3
+    adde r8, r8, r8
+    adde r7, r7, r7
+    subfc r0, r6, r8
+    subfe. r9, r5, r7
+    blt L_80215E38
+    mr r8, r0
+    mr r7, r9
+    addic r0, r10, 0x1
+L_80215E38:
+    bdnz L_80215E10
+    mr r4, r8
+    mr r3, r7
+L_80215E44:
+    bge cr7, L_80215E50
+    subfic r4, r4, 0x0
+    subfze r3, r3
+L_80215E50:
     blr
 }
 

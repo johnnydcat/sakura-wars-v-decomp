@@ -6990,16 +6990,25 @@ void fn_80346660(f32 (*m)[4], f32 t, f32 b, f32 l, f32 r, f32 n, f32 f) {
 }
 
 #pragma scheduling off
-void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]) {
-    __vec2x32float__ v;
-    v = *(__vec2x32float__ *)&src[0][0]; *(__vec2x32float__ *)&dst[0][0] = v;
-    v = *(__vec2x32float__ *)&src[0][2]; *(__vec2x32float__ *)&dst[0][2] = v;
-    v = *(__vec2x32float__ *)&src[1][0]; *(__vec2x32float__ *)&dst[1][0] = v;
-    v = *(__vec2x32float__ *)&src[1][2]; *(__vec2x32float__ *)&dst[1][2] = v;
-    v = *(__vec2x32float__ *)&src[2][0]; *(__vec2x32float__ *)&dst[2][0] = v;
-    v = *(__vec2x32float__ *)&src[2][2]; *(__vec2x32float__ *)&dst[2][2] = v;
-    v = *(__vec2x32float__ *)&src[3][0]; *(__vec2x32float__ *)&dst[3][0] = v;
-    v = *(__vec2x32float__ *)&src[3][2]; *(__vec2x32float__ *)&dst[3][2] = v;
+asm void fn_80346700(const f32 (*src)[4], f32 (*dst)[4]) {
+    nofralloc
+    psq_l f1, 0x0(r3), 0, 0
+    psq_st f1, 0x0(r4), 0, 0
+    psq_l f1, 0x8(r3), 0, 0
+    psq_st f1, 0x8(r4), 0, 0
+    psq_l f1, 0x10(r3), 0, 0
+    psq_st f1, 0x10(r4), 0, 0
+    psq_l f1, 0x18(r3), 0, 0
+    psq_st f1, 0x18(r4), 0, 0
+    psq_l f1, 0x20(r3), 0, 0
+    psq_st f1, 0x20(r4), 0, 0
+    psq_l f1, 0x28(r3), 0, 0
+    psq_st f1, 0x28(r4), 0, 0
+    psq_l f1, 0x30(r3), 0, 0
+    psq_st f1, 0x30(r4), 0, 0
+    psq_l f1, 0x38(r3), 0, 0
+    psq_st f1, 0x38(r4), 0, 0
+    blr
 }
 #pragma scheduling reset
 
@@ -9636,9 +9645,10 @@ L_8034C320:
     blr
 }
 
-void OSSaveFPUContext(s32 arg0, s32 arg1) {
-M2C_UNK __OSSaveFPUContext(s32, s32, s32);
-__OSSaveFPUContext(arg0, arg1, arg0);
+asm void OSSaveFPUContext(s32 arg0, s32 arg1) {
+    nofralloc
+    addi r5, r3, 0x0
+    b __OSSaveFPUContext
 }
 
 s32 fn_8034C4D0(void) {

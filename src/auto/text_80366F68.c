@@ -7332,40 +7332,90 @@ void fn_803733D0(s32 arg0, s32 arg1) {
 }
 
 #pragma use_lmw_stmw on
-void *fn_8037343C(void *arg) {
-    void fn_80354900(u64);
-    s32 fn_8035F774(s32 *);
-    void *fn_80375028(s32 *);
-    extern PendingEntry lbl_8050D938[0x200];
-    extern s32 lbl_80570A50;
-    PendingEntry *p;
-    PendingEntry *q;
-    s32 i;
-
-    while (lbl_80570A50 != 0) {
-        p = lbl_8050D938;
-        q = p;
-        for (i = 0; i < 0x200; i++) {
-            switch (p->active) {
-            case 1:
-                if (fn_8035F774(&q->a) != 0) {
-                    *(s32 *)(p->a + 0x90) = 1;
-                    p->active = 0;
-                }
-                break;
-            case 2:
-                if (fn_80375028(&q->c) != 0) {
-                    *(s32 *)(p->c + 0xE4) = 1;
-                    p->active = 0;
-                }
-                break;
-            }
-            p++;
-            q++;
-        }
-        fn_80354900((s64)10 * ((*(u32 *)0x800000F8 / 4) / 1000));
-    }
-    return 0;
+void fn_80354900(u64);
+s32 fn_8035F774(s32 *);
+void *fn_80375028(s32 *);
+extern PendingEntry lbl_8050D938[0x200];
+extern s32 lbl_80570A50;
+asm void *fn_8037343C(void *arg) {
+    nofralloc
+    stwu r1, -0x30(r1)
+    mflr r0
+    li r3, 0x4
+    stw r0, 0x34(r1)
+    oris r3, r3, 0x4
+    stmw r22, 0x8(r1)
+    mtspr 914, r3
+    li r3, 0x5
+    oris r3, r3, 0x5
+    mtspr 915, r3
+    li r3, 0x6
+    oris r3, r3, 0x6
+    mtspr 916, r3
+    li r3, 0x7
+    oris r3, r3, 0x7
+    mtspr 917, r3
+    li r27, 0x0
+    li r30, 0xa
+    lis r4, 0x1062
+    mullw r31, r27, r30
+    li r26, 0x1
+    addi r28, r4, 0x4dd3
+    lis r25, lbl_8050D938@ha
+    lis r29, 0x8000
+    b L_80373534
+L_803734A0:
+    addi r24, r25, lbl_8050D938@l
+    li r22, 0x0
+    mr r23, r24
+L_803734AC:
+    lwz r0, 0x0(r24)
+    cmpwi r0, 0x1
+    beq L_803734C4
+    cmpwi r0, 0x2
+    beq L_803734E4
+    b L_80373500
+L_803734C4:
+    addi r3, r23, 0xc
+    bl fn_8035F774
+    cmpwi r3, 0x0
+    beq L_80373500
+    lwz r4, 0xc(r24)
+    stw r26, 0x90(r4)
+    stw r27, 0x0(r24)
+    b L_80373500
+L_803734E4:
+    addi r3, r23, 0x4
+    bl fn_80375028
+    cmpwi r3, 0x0
+    beq L_80373500
+    lwz r4, 0x4(r24)
+    stw r26, 0xe4(r4)
+    stw r27, 0x0(r24)
+L_80373500:
+    addi r22, r22, 0x1
+    addi r23, r23, 0x14
+    cmpwi r22, 0x200
+    addi r24, r24, 0x14
+    blt L_803734AC
+    lwz r0, 0xf8(r29)
+    srwi r0, r0, 2
+    mulhwu r0, r28, r0
+    srwi r4, r0, 6
+    mulhwu r0, r4, r30
+    mulli r4, r4, 0xa
+    add r3, r0, r31
+    bl fn_80354900
+L_80373534:
+    lwz r0, lbl_80570A50(r0)
+    cmpwi r0, 0x0
+    bne L_803734A0
+    lmw r22, 0x8(r1)
+    li r3, 0x0
+    lwz r0, 0x34(r1)
+    mtlr r0
+    addi r1, r1, 0x30
+    blr
 }
 #pragma use_lmw_stmw reset
 
@@ -14592,6 +14642,37 @@ void fn_80381444(void *arg0, s32 arg1) {
 void fn_80381448(void) {
     M2C_UNK fn_8021C530();
     fn_8021C530();
+}
+
+void fn_803A0434(void);
+extern u8 lbl_8055B6A0[65536];
+extern u8 lbl_8056FAC8[8];
+asm void fn_8038144C(void) {
+    nofralloc
+    stwu r1, -0x10(r1)
+    mflr r0
+    li r3, 0x4
+    oris r3, r3, 0x4
+    stw r0, 0x14(r1)
+    mtspr 914, r3
+    li r3, 0x5
+    oris r3, r3, 0x5
+    mtspr 915, r3
+    li r3, 0x6
+    oris r3, r3, 0x6
+    mtspr 916, r3
+    li r3, 0x7
+    oris r3, r3, 0x7
+    mtspr 917, r3
+    lis r3, lbl_8055B6A0@ha
+    lwz r4, lbl_8056FAC8(r0)
+    addi r3, r3, lbl_8055B6A0@l
+    bl fn_803A0434
+    lwz r0, 0x14(r1)
+    li r3, 0x1
+    mtlr r0
+    addi r1, r1, 0x10
+    blr
 }
 
 s32 fn_803814AC(void) {

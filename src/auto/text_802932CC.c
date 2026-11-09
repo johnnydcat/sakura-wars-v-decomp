@@ -61,46 +61,87 @@ static inline f32 fn_lerpCurrent3C(const u8 *arg0) {
 void pad_03_802932CC_text(void) {
 }
 
-f32 fn_802932D0(f32 farg0) {
-    extern f32 lbl_80574F78;
-    extern f32 lbl_80574F7C;
-    f32 temp_f0;
-
-    temp_f0 = __frsqrte(farg0);
-    return -((temp_f0 * temp_f0 * farg0) - lbl_80574F7C) * (temp_f0 * lbl_80574F78);
+extern f32 lbl_80574F78;
+extern f32 lbl_80574F7C;
+asm f32 fn_802932D0(f32 farg0) {
+    nofralloc
+    frsqrte f0, f1
+    lfs f2, lbl_80574F78(r0)
+    lfs f3, lbl_80574F7C(r0)
+    fmuls f4, f0, f0
+    fmuls f0, f0, f2
+    fnmsubs f4, f4, f1, f3
+    fmuls f0, f4, f0
+    fmr f1, f0
+    blr
 }
 
-f32 fn_80293300(f32 farg0) {
-    extern f32 lbl_803D2EC8[];
-    extern f32 lbl_80574F80;
-    extern const f32 lbl_80574F84;
-    u8 index;
-    f32 x;
-    f32 *e;
-
-    x = __fabsf(farg0);
-    while (x > lbl_80574F80) {
-        x -= lbl_80574F80;
-    }
-    index = (u8)x;
-    e = lbl_803D2EC8 + index * 4;
-    x = e[0] + (x - (f32)index) * e[2];
-    if (farg0 < lbl_80574F84) {
-        x = -x;
-    }
-    return x;
-}
-
-f32 fn_80293370(f32 x) {
 extern f32 lbl_803D2EC8[];
 extern f32 lbl_80574F80;
-u8 index;
-f32 *entry;
-x = __fabsf(x);
-while (x > lbl_80574F80) x -= lbl_80574F80;
-index = (u8)x;
-entry = lbl_803D2EC8 + index*4;
-return entry[1] + (x - (f32)index) * entry[3];
+extern const f32 lbl_80574F84;
+asm f32 fn_80293300(f32 farg0) {
+    nofralloc
+    fabs f3, f1
+    stwu r1, -0x10(r1)
+    lfs f0, lbl_80574F80(r0)
+    b L_80293314
+L_80293310:
+    fsubs f3, f3, f0
+L_80293314:
+    fcmpo cr0, f3, f0
+    bgt L_80293310
+    addi r3, r1, 0xc
+    psq_st f3, 0x0(r3), 1, 3
+    addi r3, r1, 0x8
+    lhz r0, 0xc(r1)
+    sth r0, 0x8(r1)
+    psq_l f2, 0x0(r3), 1, 3
+    lis r4, lbl_803D2EC8@ha
+    clrlslwi r0, r0, 24, 4
+    lfs f0, lbl_80574F84(r0)
+    addi r4, r4, lbl_803D2EC8@l
+    fsubs f4, f3, f2
+    add r3, r4, r0
+    fcmpo cr0, f1, f0
+    lfs f3, 0x8(r3)
+    lfsx f2, r4, r0
+    fmuls f0, f4, f3
+    fadds f1, f2, f0
+    bge L_80293368
+    fneg f1, f1
+L_80293368:
+    addi r1, r1, 0x10
+    blr
+}
+
+asm f32 fn_80293370(f32 x) {
+    nofralloc
+    fabs f1, f1
+    stwu r1, -0x10(r1)
+    lfs f0, lbl_80574F80(r0)
+    b L_80293384
+L_80293380:
+    fsubs f1, f1, f0
+L_80293384:
+    fcmpo cr0, f1, f0
+    bgt L_80293380
+    addi r3, r1, 0xc
+    psq_st f1, 0x0(r3), 1, 3
+    addi r3, r1, 0x8
+    lhz r0, 0xc(r1)
+    sth r0, 0x8(r1)
+    psq_l f0, 0x0(r3), 1, 3
+    lis r3, lbl_803D2EC8@ha
+    clrlslwi r0, r0, 24, 4
+    addi r3, r3, lbl_803D2EC8@l
+    fsubs f2, f1, f0
+    add r3, r3, r0
+    lfs f1, 0xc(r3)
+    lfs f0, 0x4(r3)
+    fmuls f1, f2, f1
+    fadds f1, f0, f1
+    addi r1, r1, 0x10
+    blr
 }
 
 extern f32 lbl_803D2EC8[];
@@ -141,31 +182,110 @@ L_80293438:
 }
 
 #pragma fp_contract off
-f32 fn_80293440(f32 x) {
 extern f32 lbl_804157C8[][2];
-extern const f32 lbl_80574F84,lbl_80574F88,lbl_80574F8C,lbl_80574F90,lbl_80574F94,lbl_80574F98;
-f32 scaled,result;
-u16 index;
-if(x>=lbl_80574F84){
-if(x>lbl_80574F88){
-scaled=(lbl_80574F88/x)*lbl_80574F8C;
-index=(u16)scaled;
-result=lbl_804157C8[index][0]+(scaled-(f32)index)*lbl_804157C8[index][1];
-return lbl_80574F90-result;
-}
-scaled=x*lbl_80574F8C;
-index=(u16)scaled;
-return lbl_804157C8[index][0]+(scaled-(f32)index)*lbl_804157C8[index][1];
-}
-if(x<lbl_80574F94){
-scaled=(lbl_80574F94/x)*lbl_80574F8C;
-index=(u16)scaled;
-result=lbl_804157C8[index][0]+(scaled-(f32)index)*lbl_804157C8[index][1];
-return lbl_80574F98+result;
-}
-scaled=-x*lbl_80574F8C;
-index=(u16)scaled;
-return -(lbl_804157C8[index][0]+(scaled-(f32)index)*lbl_804157C8[index][1]);
+extern const f32 lbl_80574F88;
+extern const f32 lbl_80574F8C;
+extern const f32 lbl_80574F90;
+extern const f32 lbl_80574F94;
+extern const f32 lbl_80574F98;
+asm f32 fn_80293440(f32 x) {
+    nofralloc
+    lfs f0, lbl_80574F84(r0)
+    stwu r1, -0x20(r1)
+    fcmpo cr0, f1, f0
+    cror eq, gt, eq
+    bne L_802934FC
+    lfs f0, lbl_80574F88(r0)
+    fcmpo cr0, f1, f0
+    ble L_802934B4
+    fdivs f1, f0, f1
+    lfs f0, lbl_80574F8C(r0)
+    addi r3, r1, 0x1c
+    fmuls f1, f1, f0
+    psq_st f1, 0x0(r3), 1, 3
+    addi r3, r1, 0xe
+    lhz r0, 0x1c(r1)
+    sth r0, 0xe(r1)
+    psq_l f2, 0x0(r3), 1, 3
+    lis r4, lbl_804157C8@ha
+    slwi r0, r0, 3
+    lfs f0, lbl_80574F90(r0)
+    addi r4, r4, lbl_804157C8@l
+    fsubs f3, f1, f2
+    add r3, r4, r0
+    lfsx f1, r4, r0
+    lfs f2, 0x4(r3)
+    fmuls f2, f3, f2
+    fadds f1, f1, f2
+    fsubs f1, f0, f1
+    b L_802935A8
+L_802934B4:
+    lfs f0, lbl_80574F8C(r0)
+    addi r3, r1, 0x18
+    fmuls f0, f1, f0
+    psq_st f0, 0x0(r3), 1, 3
+    addi r3, r1, 0xc
+    lhz r0, 0x18(r1)
+    sth r0, 0xc(r1)
+    psq_l f1, 0x0(r3), 1, 3
+    lis r4, lbl_804157C8@ha
+    slwi r0, r0, 3
+    addi r4, r4, lbl_804157C8@l
+    fsubs f2, f0, f1
+    add r3, r4, r0
+    lfsx f0, r4, r0
+    lfs f1, 0x4(r3)
+    fmuls f1, f2, f1
+    fadds f1, f0, f1
+    b L_802935A8
+L_802934FC:
+    lfs f0, lbl_80574F94(r0)
+    fcmpo cr0, f1, f0
+    bge L_8029355C
+    fdivs f1, f0, f1
+    lfs f0, lbl_80574F8C(r0)
+    addi r3, r1, 0x14
+    fmuls f1, f1, f0
+    psq_st f1, 0x0(r3), 1, 3
+    addi r3, r1, 0xa
+    lhz r0, 0x14(r1)
+    sth r0, 0xa(r1)
+    psq_l f2, 0x0(r3), 1, 3
+    lis r4, lbl_804157C8@ha
+    slwi r0, r0, 3
+    lfs f0, lbl_80574F98(r0)
+    addi r4, r4, lbl_804157C8@l
+    fsubs f3, f1, f2
+    add r3, r4, r0
+    lfsx f1, r4, r0
+    lfs f2, 0x4(r3)
+    fmuls f2, f3, f2
+    fadds f1, f1, f2
+    fadds f1, f0, f1
+    b L_802935A8
+L_8029355C:
+    fneg f1, f1
+    lfs f0, lbl_80574F8C(r0)
+    addi r3, r1, 0x10
+    fmuls f1, f1, f0
+    psq_st f1, 0x0(r3), 1, 3
+    addi r3, r1, 0x8
+    lhz r0, 0x10(r1)
+    sth r0, 0x8(r1)
+    psq_l f0, 0x0(r3), 1, 3
+    lis r4, lbl_804157C8@ha
+    slwi r0, r0, 3
+    addi r4, r4, lbl_804157C8@l
+    fsubs f2, f1, f0
+    add r3, r4, r0
+    lfsx f0, r4, r0
+    lfs f1, 0x4(r3)
+    fmuls f1, f2, f1
+    fadds f0, f0, f1
+    fneg f1, f0
+L_802935A8:
+    addi r1, r1, 0x20
+    blr
 }
 #pragma fp_contract reset
 

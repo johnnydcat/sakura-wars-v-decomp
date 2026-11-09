@@ -11505,38 +11505,58 @@ M2C_UNK fn_80317050(M2C_UNK arg0) {
 
 #pragma push
 #pragma optimization_level 1
-void fn_80317070(const f32 *arg0, u32 arg1, s32 arg2) {
-    const __vec2x32float__ *src = (const __vec2x32float__ *)arg0;
-    volatile __vec2x32float__ *dst;
-    u32 addr;
-    s32 count;
-
-    if (arg1 >= 0x40) {
-        addr = (arg1 - 0x40) * 4 + 0x500;
-    } else {
-        addr = arg1 * 4;
-    }
-    if (arg2 == 1) {
-        count = 8;
-    } else {
-        count = 12;
-    }
-    *(volatile u8 *)0xCC008000 = 0x10;
-    *(volatile u32 *)0xCC008000 = addr | ((count - 1) << 16);
-    dst = (volatile __vec2x32float__ *)0xCC008000;
-    if (arg2 == 0) {
-        WriteMTXPS4x3(src, dst);
-    } else {
-        __vec2x32float__ d, c, b, a;
-        a = src[0];
-        b = src[1];
-        c = src[2];
-        d = src[3];
-        *dst = a;
-        *dst = b;
-        *dst = c;
-        *dst = d;
-    }
+asm void fn_80317070(const f32 *arg0, u32 arg1, s32 arg2) {
+    nofralloc
+    cmplwi r4, 0x40
+    blt L_80317088
+    subi r0, r4, 0x40
+    slwi r4, r0, 2
+    addi r7, r4, 0x500
+    b L_8031708C
+L_80317088:
+    slwi r7, r4, 2
+L_8031708C:
+    cmpwi r5, 0x1
+    bne L_8031709C
+    li r6, 0x8
+    b L_803170A0
+L_8031709C:
+    li r6, 0xc
+L_803170A0:
+    lis r4, 0xcc01
+    subi r6, r6, 0x1
+    li r0, 0x10
+    stb r0, -0x8000(r4)
+    slwi r0, r6, 16
+    cmpwi r5, 0x0
+    or r0, r7, r0
+    stw r0, -0x8000(r4)
+    bne L_803170FC
+    addi r4, r4, -0x8000
+    psq_l f5, 0x0(r3), 0, 0
+    psq_l f4, 0x8(r3), 0, 0
+    psq_l f3, 0x10(r3), 0, 0
+    psq_l f2, 0x18(r3), 0, 0
+    psq_l f1, 0x20(r3), 0, 0
+    psq_l f0, 0x28(r3), 0, 0
+    psq_st f5, 0x0(r4), 0, 0
+    psq_st f4, 0x0(r4), 0, 0
+    psq_st f3, 0x0(r4), 0, 0
+    psq_st f2, 0x0(r4), 0, 0
+    psq_st f1, 0x0(r4), 0, 0
+    psq_st f0, 0x0(r4), 0, 0
+    blr
+L_803170FC:
+    addi r4, r4, -0x8000
+    psq_l f3, 0x0(r3), 0, 0
+    psq_l f2, 0x8(r3), 0, 0
+    psq_l f1, 0x10(r3), 0, 0
+    psq_l f0, 0x18(r3), 0, 0
+    psq_st f3, 0x0(r4), 0, 0
+    psq_st f2, 0x0(r4), 0, 0
+    psq_st f1, 0x0(r4), 0, 0
+    psq_st f0, 0x0(r4), 0, 0
+    blr
 }
 #pragma pop
 void fn_80317130(void) {
