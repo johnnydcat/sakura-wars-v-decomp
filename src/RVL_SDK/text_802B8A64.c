@@ -170,8 +170,8 @@ static inline u32 AppendArchivePath5(u8 *buf,u32 length,const s8 *src,u32 capaci
 u32 left,remaining; u8 *dst;
 if(length==capacity) return length;
 buf[length++]='/';
-remaining=left=capacity-length;
 dst=buf+length;
+remaining=left=capacity-length;
 while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; }
 length+=left-remaining;
 return length;
@@ -10463,7 +10463,8 @@ r=AppendArchivePath5(arg2,r,(s8*)p2,arg3);
 }
 r=AppendArchivePath5(arg2,r,(s8*)p1,arg3);
 }
-return AppendArchivePath5(arg2,r,(s8*)p0,arg3);
+r=AppendArchivePath5(arg2,r,(s8*)p0,arg3);
+return r;
 }
 #pragma opt_strength_reduction reset
 #pragma opt_propagation reset
