@@ -588,8 +588,8 @@ static inline void ClearField248Bits(s32 mask) {
     p = lbl_8056FF68;
     cur = M2C_FIELD(p, s32 *, 0x248);
     if (cur & mask) {
-        flag = lbl_8056FF6C;
         neg = -mask;
+        flag = lbl_8056FF6C;
         if (flag == 0) {
             sum = neg + cur;
             if (flag == 0) {
@@ -30228,19 +30228,17 @@ void *fn_80128778(void *arg0) {
     M2C_UNK fn_8018D934(void *);
     extern const s32 lbl_803BE200[];
     extern u8 lbl_803FE050[];
-    const u8 *tbl = (const u8 *) lbl_803BE200;
-    u8 *vt;
+    s32 tbl = (s32) lbl_803BE200;
 
     fn_8018D934(arg0);
-    vt = lbl_803FE050;
-    M2C_FIELD(arg0, void **, 0x10) = vt;
-    M2C_FIELD(arg0, void **, 0x34) = vt + 0x38;
-    M2C_FIELD(arg0, const u8 **, 0x68) = tbl + 0;
+    M2C_FIELD(arg0, void **, 0x10) = lbl_803FE050;
+    M2C_FIELD(arg0, void **, 0x34) = lbl_803FE050 + 0x38;
+    M2C_FIELD(arg0, s32 *, 0x68) = tbl + 0;
     M2C_FIELD(arg0, s32 *, 0x6C) = 5;
-    M2C_FIELD(arg0, const u8 **, 0x70) = tbl + 0x8C;
+    M2C_FIELD(arg0, s32 *, 0x70) = tbl + 0x8C;
     M2C_FIELD(arg0, s32 *, 0x74) = 0x39;
-    M2C_FIELD(arg0, const u8 **, 0x78) = tbl + 0x6C8;
-    M2C_FIELD(arg0, const u8 **, 0x7C) = tbl + 0x6E4;
+    M2C_FIELD(arg0, s32 *, 0x78) = tbl + 0x6C8;
+    M2C_FIELD(arg0, s32 *, 0x7C) = tbl + 0x6E4;
     M2C_FIELD(arg0, s32 *, 0xA4) = -1;
     M2C_FIELD(arg0, s32 *, 0xA8) = -1;
     return arg0;
