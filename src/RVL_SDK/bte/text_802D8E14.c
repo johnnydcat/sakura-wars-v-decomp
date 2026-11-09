@@ -17409,6 +17409,13 @@ void fn_802DF158(void) {
 #pragma optimization_level 4
 #pragma dont_inline off
 #pragma opt_lifetimes off
+static inline s32 BteLinkConnect_802DF1BC(void *dev) {
+    s32 fn_802E475C(u32, void *, BteLinkOptions *);
+    BteLinkOptions opt;
+    opt.flags = 0;
+    return fn_802E475C(0x80, dev, &opt);
+}
+
 s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     extern u8 lbl_804D8ED8[], lbl_8041B6D0[];
     s32 fn_8021864C(void *, void *, s32);
