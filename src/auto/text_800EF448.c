@@ -46672,7 +46672,7 @@ void fn_80147F20(void *arg0) {
             }
             break;
         case 2:
-            fn_80149350();
+            fn_80149350(arg0);
             return;
         case 3:
             if (fn_8014BFF0() != 0) {
