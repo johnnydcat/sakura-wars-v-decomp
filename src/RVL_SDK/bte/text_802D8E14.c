@@ -11932,6 +11932,7 @@ fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,pkt);
 
 #pragma scheduling 604
 #pragma scheduling off
+#pragma scheduling 750
 void fn_802F5D58(void *arg0,void *arg1) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void*,s32,void*);
@@ -11982,6 +11983,7 @@ p[7]=M2C_FIELD(arg1,u16*,44);p[8]=M2C_FIELD(arg1,u16*,44)>>8;
 p[9]=M2C_FIELD(arg1,u16*,46);p[10]=M2C_FIELD(arg1,u16*,46)>>8;
 }fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,packet);
 }
+#pragma scheduling reset
 #pragma scheduling reset
 }
 void fn_802F6050(void *arg0,u8 *arg1,s32 arg2,s32 arg3) {
@@ -13199,17 +13201,17 @@ void fn_802F9050(u32 arg0,s32 arg1) {
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
-static inline void *FindLCID_802F9174(u32 arg0) {
+static inline void *FindLCID_802F9174(u32 arg0,u8 *messages) {
  extern u8 lbl_804DC788[];
  s32 index=arg0-0x40;
  void *p;
  if(index>=10) {
-  if(lbl_804DC788[0x414]>=1) fn_802D87A0((void*)0x90000,&lbl_8041F088[0],arg0);
+  if(lbl_804DC788[0x414]>=1) fn_802D87A0((void*)0x90000,messages+0,arg0);
   p=0;
  } else {
   p=M2C_FIELD(lbl_804DC788+index*4,void**,0x3C);
   if(p && M2C_FIELD(p,u16*,0x68)!=arg0) {
-   if(lbl_804DC788[0x414]>=2) fn_802D87C0((void*)0x90001,lbl_8041F088+0x1c,arg0,M2C_FIELD(p,u16*,0x68));
+   if(lbl_804DC788[0x414]>=2) fn_802D87C0((void*)0x90001,messages+0x1c,arg0,M2C_FIELD(p,u16*,0x68));
    p=0;
   }
  }
@@ -13237,7 +13239,7 @@ void fn_802F9174(u32 arg0,void *arg1) {
  void *p;
  u8 *q;
  u8 event;
- p=FindLCID_802F9174(arg0);
+ p=FindLCID_802F9174(arg0,messages);
  if(!p) {
  if(lbl_804DC788[0x414]>=2)fn_802D87A0((void*)0x90001,messages+0xc8,arg0);
  fn_802D5CB0((s32)arg1);return;
