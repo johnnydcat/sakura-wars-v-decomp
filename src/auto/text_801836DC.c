@@ -34186,7 +34186,7 @@ fn_80174E6C(capsule,-1);fn_80174E6C(query,-1);return 1;
 }
 
 void fn_801CAC58(void *arg0) {
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     M2C_UNK fn_801CAD48(s32, s32, M2C_UNK, M2C_UNK, M2C_UNK);
     struct V4 v;
     s32 temp;
