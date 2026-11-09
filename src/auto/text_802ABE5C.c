@@ -2373,7 +2373,7 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
 }
 #pragma dont_inline reset
 #pragma push
-#pragma scheduling on
+#pragma scheduling off
 void fn_802AFCB0(void **arg0, void *arg1) {
     s32 off = ((s32 *) arg1)[4];
     *arg0 = NULL;
