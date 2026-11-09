@@ -8085,7 +8085,7 @@ void fn_802EBA58(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u1
 void fn_802EBAB8(u8 *p,u8 *a,u8 b){void fn_802E96E8(void*); *(u16*)(p+2)=10;*(u16*)(p+4)=0;p[8]=10;p[9]=4;p[10]=7;p[11]=a[5];p[12]=a[4];p[13]=a[3];p[14]=a[2];p[15]=a[1];p[16]=a[0];p[17]=b;fn_802E96E8(p);}
 
 #pragma push
-#pragma scheduling 750
+#pragma opt_lifetimes off
 s32 fn_802EBB14(u8 *address,u8 *key) {
 void *fn_802D5BC0(s32);void fn_802E96E8(void*);
 BteCommandHeader *p=fn_802D5BC0(2);s32 i;
@@ -10742,7 +10742,6 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
  M2C_UNK fn_802D5CB0(s32);
  void fn_802F3974(void*,s32,void*);
  u8 *out;
- u16 off;
  u32 length;
  if(packet && *(u16*)(arg0+0x78)) {
  ((M2C_UNK(*)(void*))fn_802D60E0)(arg0+0x70);
@@ -10754,10 +10753,9 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
  fn_802D5CB0((s32)packet);
  packet=fn_802D6360(arg0+0x70);
  } else {
- off=packet->offset-8;
- packet->offset=off;
- out=packet->data+off;
+ packet->offset-=8;
  length=packet->length;
+ out=packet->data+packet->offset;
  packet->length=length+4;
  *out++=(*(u16*)(*(u8**)(arg0+0x10)+0x28))|0x2000;
  *out++=((*(u16*)(*(u8**)(arg0+0x10)+0x28))|0x2000)>>8;
@@ -13951,7 +13949,7 @@ default: if(lbl_804DC788[0x414]>=2U)fn_802D87A0((void*)0x90001,lbl_8041F718,arg1
 }
 
 void fn_802FAB5C(void *arg0,s32 arg1,u8 *arg2) {
- void fn_802F7458(void*,s32,u16,u8,u8);void fn_802F7608(void*,s32,u16,u8,u8);
+ void fn_802F7608(void*,s32,u16,u8,u8);
  void fn_802FB9D4(void*,s32,s32);M2C_UNK fn_802FD26C(void*);
  extern u8 lbl_804DC788[];
  u8 id=arg2[0]; u8 *p; u8 flags;
