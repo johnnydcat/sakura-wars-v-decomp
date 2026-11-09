@@ -597,11 +597,10 @@ static inline void ClearField248Bits(s32 mask) {
     p = lbl_8056FF68;
     cur = M2C_FIELD(p, s32 *, 0x248);
     if (cur & mask) {
-        flag = lbl_8056FF6C;
         neg = -mask;
-        if (flag == 0) {
+        if (lbl_8056FF6C == 0) {
             sum = neg + cur;
-            if (flag == 0) {
+            if (lbl_8056FF6C == 0) {
                 M2C_FIELD(p, s32 *, 0x248) = sum;
             }
         }
@@ -4753,7 +4752,6 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     void *sub;
     void *p;
     void *o;
-    void *base;
     s32 idx;
     s32 n;
     u32 index;
@@ -4767,11 +4765,10 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     M2C_FIELD(arg0, s32 *, 0x40) = arg3;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    base = M2C_FIELD(arg0, void **, 0x2C);
-    actor = M2C_FIELD(base, void **, 0x46C);
+    actor = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C);
     if (arg3 != 0) {
         idx = fn_800F6AA4(arg0);
-        if (idx < 0 || idx >= 3 || idx == 3) {
+        if (idx < 0 || idx > 2 || idx == 3) {
             idx = 0;
         }
         n = idx + 0x47;
@@ -4817,7 +4814,7 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
         p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x238);
         fn_801A2CF0(o, M2C_FIELD(p, s32 *, 0x5E4), 0, M2C_FIELD(p, f32 *, 0x5E8));
     } else {
-        fn_800F4EEC(base);
+        fn_800F4EEC(M2C_FIELD(arg0, void **, 0x2C));
         ActorVt_v44(M2C_FIELD(arg0, void **, 0x2C), 0xA, 1);
     }
     fn_8000ECA8(lbl_803BC430, M2C_FIELD(arg0, s32 *, 0x40));
