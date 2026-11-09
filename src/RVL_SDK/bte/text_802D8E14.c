@@ -31,8 +31,6 @@ static inline void *BteMessagePayload(s16 *message, u16 event) {
 
 typedef s32 SdpInitResult;
 
-typedef struct BteDevSlotFF78 { u8 pad0[0xa]; u8 f0a; u8 pad2[5]; u8 f10; } BteDevSlotFF78;
-
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
 
 typedef struct BteHidConnView { u8 pad0[0xD]; u8 handle; u8 padE[0x5A]; u8 state; u8 pad69[3]; u8 *link; } BteHidConnView;
