@@ -11264,13 +11264,6 @@ extern "C" s32 fn_8037ABB4(void *arg0)
 #pragma pop
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
-#pragma push
-#pragma dont_inline off
-static inline s32 Fn8037A984Cmd(void *arg0, Cmd12 cmd, s32 a, s32 b, s32 c, s32 d) {
-    s32 fn_8037A984(void *, void *, s32, s32, s32, s32);
-    return fn_8037A984(arg0, &cmd, a, b, c, d);
-}
-#pragma pop
 extern "C" s32 fn_8037AE48(void *arg0) {
 extern Cmd12 lbl_80439428; extern u8 lbl_803DA160[];
 M2C_UNK fn_80379EB8(void *,...);
