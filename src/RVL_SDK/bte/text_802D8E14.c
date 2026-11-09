@@ -6405,6 +6405,7 @@ other:
         M2C_FIELD(p, u32 *, 4) = 0;
     }
 }
+#pragma scheduling 7400
 #pragma pop
 
 
