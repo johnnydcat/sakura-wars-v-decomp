@@ -4,6 +4,11 @@
 typedef struct Entry801EDDF0 { u8 *name; s32 id; s32 flag; } Entry801EDDF0;
 typedef struct Tables801EDDF0 { Entry801EDDF0 A[4]; Entry801EDDF0 E[7]; u32 gap; Entry801EDDF0 B[2]; Entry801EDDF0 C[36]; Entry801EDDF0 D[9]; u32 tail; } Tables801EDDF0;
 u8 lbl_8044B898[704];
+static Entry801EDDF0 tblA_801EDDF0[4];
+static Entry801EDDF0 tblE_801EDDF0[7];
+static Entry801EDDF0 tblB_801EDDF0[2];
+static Entry801EDDF0 tblC_801EDDF0[36];
+static Entry801EDDF0 tblD_801EDDF0[9];
 
 #pragma use_lmw_stmw on
 void fn_801EDDF0(void) {
