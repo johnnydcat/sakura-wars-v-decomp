@@ -7958,7 +7958,7 @@ s32 fn_802CE160(void) {
 M2C_UNK memcpy(void*,void*,s32);
 extern u32 lbl_805703BC;
 static inline void SetLinkConfig802CE200(u8 *addr, u8 *key, u8 *name) {
- u32 hi;u16 lo;u16 v;s32 i;u32 checksum;u16 *words;
+ u16 lo;u32 hi;u16 v;s32 i;u32 checksum;u16 *words;
  if(addr)memcpy(lbl_804AB1A0,addr,6);
  memcpy(lbl_804AB1A0+6,key,16);
  if(name)memcpy(lbl_804AB1A0+0x16,name,0x40);
