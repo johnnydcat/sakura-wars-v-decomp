@@ -20782,7 +20782,7 @@ static inline s32 StageEntryIndex_801AD3F0(u32 key) {
     u32 n = StageEntryCount_801AD3F0();
     u32 *list = StageEntryList_801AD3F0();
     s32 i;
-    for (i = 0; i < n; list++, i++) if (*list == key) return i;
+    for (i = 0; i < n; list++, i++) if (key == *list) return i;
 
     return -1;
 }
@@ -37053,7 +37053,6 @@ void fn_801D0FF0(void *arg0) {
     s32 i;
     s32 v;
     void *node;
-    s32 kind;
 
     ctx = fn_80095D1C(0x100D);
     ok = M2C_FIELD(arg0, s32 *, 0x34) >= 6;
@@ -37211,11 +37210,12 @@ void fn_801D0FF0(void *arg0) {
         fn_801CFE44(M2C_FIELD(arg0, void **, 0xCC), 1, 1, 0);
         node = fn_8001787C(0x8C);
         if (node) {
-            kind = 4;
-            if (M2C_FIELD(arg0, u32 *, 4) & 0x800) {
+            void *self = arg0;
+            s32 kind = 4;
+            if (M2C_FIELD(self, u32 *, 4) & 0x800) {
                 kind = 5;
             }
-            node = (void *)fn_800CC838(node, arg0, kind);
+            node = (void *)fn_800CC838(node, self, kind);
         }
         M2C_FIELD(arg0, void **, 0xD0) = node;
         M2C_FIELD(arg0, s32 *, 0x58)++;
