@@ -2293,8 +2293,6 @@ void fn_802DCB40(void) {
     memset(lbl_804D8CA8, 0, 0x230);
 }
 
-#pragma push
-#pragma scheduling 7400
 #pragma global_optimizer off
 void fn_802DCBE4(s32 arg0,u16 arg1,u8 *arg2) {
 extern u8 lbl_804D8CA8[],lbl_8041ABA8[];
@@ -2320,7 +2318,6 @@ fn_802DEAF0(p,sp9,arg1,arg2+0x68,arg2[0x64],p[0x15]);
 fn_802D9560((void**)(lbl_804D8CA8+0x228));
 fn_802DE3E0(p,0x1707,&sp8);
 }
-#pragma pop
 
 #pragma push
 #pragma global_optimizer on
