@@ -8253,9 +8253,9 @@ s32 fn_802EC170(u8 *arg0,s32 arg1,s32 arg2,u32 arg3) {
 #pragma inline on
 u8 fn_802EC248(void *arg0) {
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
- BteCommandHeader *p=fn_802D5BC0(2); u8 *a=arg0;
+ BteCommandHeader *p=fn_802D5BC0(2); u16 *h; u8 *a=arg0;
  if(!p)return 0;
- BteSetHdr802E(p,9,0);
+ h=&p->len; h[0]=9; h[1]=0;
  p->data[0]=26;p->data[1]=4;p->data[2]=6;
  p->data[3]=a[5];p->data[4]=a[4];p->data[5]=a[3];p->data[6]=a[2];p->data[7]=a[1];p->data[8]=a[0];
  fn_802E96E8(p);
@@ -9631,13 +9631,6 @@ void fn_802EF628(void *arg0) {
 #pragma pop
 
 #pragma opt_propagation reset
-static inline void BteHidCloseChannels(u8 index) {
-extern u8 lbl_804DBB98[],lbl_8041D208[];
-s32 fn_802F185C(u16);
-u8 *q=lbl_804DBB98+index*52;
-if(lbl_804DBB98[0x401]>=4U) fn_802D8780((void*)0x1e0003,lbl_8041D208+0x44);
-if (*(u16*)(q+0x14) || *(u16*)(q+0x16)) { q[0x10]=5; if(*(u16*)(q+0x16)) fn_802F185C(*(u16*)(q+0x16)); if(*(u16*)(q+0x14)) fn_802F185C(*(u16*)(q+0x14)); } else q[0x10]=0;
-}
 void fn_802EF774(void *arg0,u8 *arg1,s32 arg2) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
 u16 fn_802F1310(s32,void*);
@@ -11073,7 +11066,7 @@ void fn_802DED80(void*,void*,void*,s32,u8);
 void fn_802F521C(s32);
 M2C_UNK fn_802D8E00(void*);
 void fn_802D8D90(void*,s16,s32);
-void fn_802F6398();
+void fn_802F6398(u8*,u8*,s32);
 s32 fn_802F7124(void);
 void fn_802F541C(void*);
 u8 event[16];
