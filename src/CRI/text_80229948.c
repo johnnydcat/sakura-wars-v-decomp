@@ -16192,15 +16192,10 @@ arg2[i]=value>32767?32767:value< -32768?-32768:value;
 void fn_80249CF4(void) {
     
     extern f32 lbl_8046C500[];
-    f32 *a, *b, *c, *d, *e;
+    f32 *a=lbl_8046C500, *b=lbl_8046C500+256, *c=lbl_8046C500+512, *d=lbl_8046C500+768, *e=lbl_8046C500+1024;
     s32 i;
     f32 y, v;
 
-    a = lbl_8046C500;
-    b = a + 256;
-    c = a + 512;
-    d = a + 768;
-    e = a + 1024;
     for (i = 0; i < 0x100; i++) {
         v = 1.164383f * (f32)(i - 0x10);
         y = 0.5f + v;
@@ -26129,25 +26124,21 @@ void fn_8025E2F8(void *arg0) {
  fn_8025E67C((u8*)arg0+0xA90,q2,M2C_FIELD(arg0,s32*,0xCEC));
 }
 #pragma opt_propagation reset
+#pragma opt_propagation off
 void fn_8025E3FC(void *arg0) {
 void fn_8025E518();
 void fn_8025E83C(void *,void *,s32);
 s32 offsets[2];
 s32 a,b,c,e,d;
-s32 a8,a16,b8,b16;
+s32 a8,b8;
 u8 *dst;
-a=M2C_FIELD(arg0,s32*,0xCDC);
-b=M2C_FIELD(arg0,s32*,0xCE0);
-a8=a*8; a16=a*16; b8=b*8; b16=b*16;
-offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xBFC);
-offsets[1]=b16+a16*M2C_FIELD(arg0,s16*,0xBFE);
+CriOffsets8025E2F8(offsets,M2C_FIELD(arg0,s32*,0xCDC),M2C_FIELD(arg0,s32*,0xCE0),(s16*)((u8*)arg0+0xBFC));
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0xC90);
 fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA9C),offsets,(u8*)arg0+0xC00,(u8*)arg0+0xCB4);
 dst=(u8*)arg0+0xAA0;
 a=M2C_FIELD(arg0,s32*,0xCDC);
-a8=a*8;
 b=M2C_FIELD(arg0,s32*,0xCE0);
-a*=16; b8=b*8;
+a8=a*8; a*=16; b8=b*8;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
 offsets[1]=b*16+a*M2C_FIELD(arg0,s16*,0xC42);
 c=M2C_FIELD(arg0,s32*,0xC38);
@@ -26161,6 +26152,7 @@ M2C_FIELD(dst,s32*,0x24)=e;
 M2C_FIELD(dst,s32*,0x2C)=e+8;
 fn_8025E83C((u8*)arg0+0xA90,dst,M2C_FIELD(arg0,s32*,0xCEC));
 }
+#pragma opt_propagation reset
 
 #pragma use_lmw_stmw on
 #pragma global_optimizer off
@@ -26175,7 +26167,7 @@ void *sub;
 void (*f)(void *,s32); void (*g)(void *,s32);
 s32 dy,dx;
 sub=(u8 *)arg0+0xA4C;
-x=M2C_FIELD(arg4,u32 *,0x18); y=M2C_FIELD(arg4,u32 *,0x1C);
+y=M2C_FIELD(arg4,u32 *,0x1C); x=M2C_FIELD(arg4,u32 *,0x18);
 mode=M2C_FIELD(arg0,s32 *,0xB1C);
 hx=(x>>31)+x; hy=(y>>31)+y; tableoff=mode*16;
 offx=arg2[1]+((s32)x>>1);
