@@ -12659,9 +12659,8 @@ void fn_80241FF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  if(n<arg2)arg2=n;
  M2C_FIELD(arg3,s32*,4)=arg2;
  M2C_FIELD(arg3,s32*,0)=M2C_FIELD(arg0,s32*,0x14)+M2C_FIELD(arg0,s32*,0x10);
- n=M2C_FIELD(arg0,s32*,0x10);
  remaining=M2C_FIELD(arg0,s32*,0xC);
- M2C_FIELD(arg0,s32*,0x10)=n+arg2;
+ M2C_FIELD(arg0,s32*,0x10)+=M2C_FIELD(arg3,s32*,4);
  M2C_FIELD(arg0,s32*,0xC)=remaining-M2C_FIELD(arg3,s32*,4);
  return;
  }
@@ -15825,35 +15824,58 @@ void fn_80249358(void) {
     ((M2C_UNK (*)())fn_80245764)();
 }
 
+static inline void CriCreateThread_8024935C(void *thread, void *func, u8 *stack, s32 size, s32 prio) {
+    s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
+    fn_80353A10(thread, func, 0, stack + size, size, prio, 1);
+}
+
 #pragma push
 #pragma global_optimizer on
 #pragma opt_propagation off
 #pragma opt_common_subs off
 void fn_8024935C(void) {
-extern volatile s32 lbl_80462198[];
-extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
-extern void fn_80249158(); extern void fn_80249188(); extern void fn_80249230(); extern void fn_80249288();
-s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
-s32 fn_80353450(); s32 fn_803547B0(); M2C_UNK fn_803546C0(s32,s32);
-s32 OSDisableInterrupts(void); M2C_UNK OSDisableScheduler(void); M2C_UNK OSEnableScheduler(void); M2C_UNK OSRestoreInterrupts(s32);
-s32 *p; volatile CriThreads4935C *storage; volatile s32 *thread; u8 *stack; s32 enabled; s32 priority;
-p=(s32 *)lbl_80462198; storage=(volatile CriThreads4935C *)p; thread=storage->config;
-stack=(u8 *)storage->stack0;
-fn_80353A10(p+0x1E,fn_80249158,0,stack+0x1000,0x1000,thread[1],1);
-stack=(u8 *)storage->stack1;
-fn_80353A10(p+0x67E,fn_80249188,0,stack+0x2000,0x2000,thread[3],1);
-stack=(u8 *)storage->stack2;
-fn_80353A10(p+0xF44,fn_80249230,0,stack+0x2000,0x2000,thread[4],1);
-stack=(u8 *)storage->stack3;
-fn_80353A10(p+0xE6,fn_80249288,0,stack+0x2000,0x2000,thread[6],1);
-lbl_8046A1C0[0]=fn_80353450();
-if(thread[5]!=0x10) {
-enabled=OSDisableInterrupts(); OSDisableScheduler(); p[0x70/4]=1;
-priority=fn_803547B0(lbl_8046A1C0[0]);
-fn_803546C0(lbl_8046A1C0[0],priority);
-lbl_8046A1C4[0]=priority; p[0x70/4]=0;
-OSEnableScheduler(); OSRestoreInterrupts(enabled);
-}
+    extern volatile s32 lbl_80462198[];
+    extern s32 lbl_8046A1C0[]; extern s32 lbl_8046A1C4[];
+    extern void fn_80249158();
+    extern void fn_80249188();
+    extern void fn_80249230();
+    extern void fn_80249288();
+    s32 fn_80353A10(void *, void *, s32, void *, s32, s32, s32);
+    s32 fn_80353450();
+    s32 fn_803547B0();
+    M2C_UNK fn_803546C0(s32, s32);
+    s32 OSDisableInterrupts(void);
+    M2C_UNK OSDisableScheduler(void);
+    M2C_UNK OSEnableScheduler(void);
+    M2C_UNK OSRestoreInterrupts(s32);
+    const s32 *thread;
+    s32 *p;
+    u8 *stack;
+    s32 enabled;
+    s32 priority;
+
+    p = (s32 *)lbl_80462198;
+    thread = (const s32 *)(p + 4);
+    stack = (u8 *)(p + 0x27E);
+    fn_80353A10(p + 0x1E, fn_80249158, 0, stack + 0x1000, 0x1000, thread[1], 1);
+    stack = (u8 *)(p + 0x744);
+    fn_80353A10(p + 0x67E, fn_80249188, 0, stack + 0x2000, 0x2000, thread[3], 1);
+    stack = (u8 *)(p + 0x100A);
+    fn_80353A10(p + 0xF44, fn_80249230, 0, stack + 0x2000, 0x2000, thread[4], 1);
+    stack = (u8 *)(p + 0x180A);
+    fn_80353A10(p + 0xE6, fn_80249288, 0, stack + 0x2000, 0x2000, thread[6], 1);
+    lbl_8046A1C0[0] = fn_80353450();
+    if (thread[5] != 0x10) {
+        enabled = OSDisableInterrupts();
+        OSDisableScheduler();
+        p[0x70 / 4] = 1;
+        priority = fn_803547B0(lbl_8046A1C0[0]);
+        fn_803546C0(lbl_8046A1C0[0], priority);
+        lbl_8046A1C4[0] = priority;
+        p[0x70 / 4] = 0;
+        OSEnableScheduler();
+        OSRestoreInterrupts(enabled);
+    }
 }
 #pragma pop
 
