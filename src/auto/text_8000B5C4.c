@@ -5208,13 +5208,6 @@ void fn_80012040(s32 arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline char *AddLen800120F4(u32 len, char *base) {
-    return (char *) len + (u32) base;
-}
-#pragma pop
 extern "C" s32 fn_80012054(s32 arg0) {
     u32 fn_800145BC(char *);
     char *strcpy(char *, const char *);
