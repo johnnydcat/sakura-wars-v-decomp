@@ -1494,7 +1494,7 @@ static inline s32 IosSendRequestSync(void *r) {
     return result;
 }
 static inline s32 IpcQueueWrap(s32 base, u32 head, u32 tail) {
-    return base - head + tail;
+    return (s32)(base - head) + (s32)tail;
 }
 static inline void AddReqInfo(u32 req, s32 fd) {
     s32 i;
