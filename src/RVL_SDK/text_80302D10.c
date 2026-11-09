@@ -4545,7 +4545,7 @@ s32 __DVDCheckDevice(void) {
  extern u8 CheckBuffer_804E6140[];
  extern volatile s32 lowDone_8056F778,lowIntType_80570550;
  extern const char *__DVDDeviceErrorMessage[];
- Color bg;Color fg;u8 rev[8];u32 version;const char *msg;const char **msgs;u32 offset=0x460A0000;
+ u8 rev[8];u32 version;const char *msg;const char **msgs;Color fg;Color bg;u32 offset=0x460A0000;
  if(OSGetPhysicalMem2Size()==0x8000000)return 1;
  __OSGetIOSRev(rev);
  version=rev[1];
@@ -4734,8 +4734,8 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
-            i=0;
             request=lbl_804E6160;
+            i=0;
             while(i<4){
                 request->callback=0;
                 request->active=0;
@@ -4874,7 +4874,7 @@ if(result){OSReport(messages+0x3D0,result);block->busy=0;return 0;}
 return 1;
 }
 #pragma pop
-#pragma global_optimizer off
+#pragma global_optimizer on
 #pragma opt_propagation off
 s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
 extern char lbl_804210D0[];
