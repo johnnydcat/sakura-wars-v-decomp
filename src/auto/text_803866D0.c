@@ -751,21 +751,6 @@ static inline u64 SwapU64(u64 v) {
     return r.q;
 }
 
-static inline u64 SwapU64H(u64 v) {
-    union {
-        u64 q;
-        u32 w[2];
-    } r;
-    u32 a;
-    u32 b;
-
-    b = ((u32 *)&v)[1];
-    r.w[0] = __lwbrx(&b, 0);
-    a = ((u32 *)&v)[0];
-    r.w[1] = __lwbrx(&a, 0);
-    return r.q;
-}
-
 
 typedef struct { s32 x; s32 y; } SwPair;
 
@@ -2749,10 +2734,10 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
     f32 fn_80346AB0(f32 (*)[4]);
     extern const f32 lbl_80575908;
     const f32 one = lbl_80575908;
+    f32 scale;
     f32 x;
     f32 y;
     f32 z;
-    f32 scale;
     s32 i;
 
     for (i = 0; i < 2; i++) {
@@ -2760,9 +2745,9 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
         if (i == 1) {
             scale = -scale;
         }
-        x = scale * arg1[i][0];
-        y = scale * arg1[i][1];
-        z = scale * arg1[i][2];
+        x = arg1[i][0] * scale;
+        y = arg1[i][1] * scale;
+        z = arg1[i][2] * scale;
         arg0[i][0] = x;
         arg0[i][1] = y;
         arg0[i][2] = z;
@@ -4157,7 +4142,8 @@ void fn_8038E4B0(u8 *arg0, const u8 *arg1, u8 *arg2) {
 }
 #pragma use_lmw_stmw reset
 
-#pragma opt_pointer_aliasing off
+#pragma push
+#pragma scheduling 604
 void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u16 *dst = (u16 *)arg0;
     u16 *a = (u16 *)arg1;
@@ -4171,7 +4157,7 @@ void fn_8038E594(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         *dst++ = x | y;
     }
 }
-#pragma opt_pointer_aliasing reset
+#pragma pop
 
 #pragma push
 #pragma auto_inline off
@@ -6278,6 +6264,8 @@ void fn_80392D70(void *arg0, void **arg1) {
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
+    u32 sub;
+
     if (arg0 == 8) {
         return (((arg3 >> 3) + (arg4 >> 2) * ((arg1 + 7) >> 3)) << 5) + ((arg3 & 7) + ((arg4 & 3) << 3));
     }
@@ -6286,8 +6274,8 @@ s32 fn_80392D90(u32 arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     }
     arg1 = (arg4 >> 2) * ((arg1 + 3) >> 2);
     arg2 = arg3 >> 2;
-    arg4 = (arg3 & 3) + ((arg4 & 3) << 2);
-    return (((arg2 + arg1) << 4) + arg4) * (arg0 >> 3);
+    sub = (arg3 & 3) + ((arg4 & 3) << 2);
+    return (((arg2 + arg1) << 4) + sub) * (arg0 >> 3);
 }
 #pragma pop
 
@@ -14974,7 +14962,10 @@ s32 fn_803A36C0(f32 *arg0, void *arg1) {
     }
     sp8 = *(u16 *)arg1;
     x = __lhbrx(&sp8, 0);
-    a = (x & 0x100) >> 1, b = (x & 0x200) >> 3, c = (x & 0x400) >> 5, d = (x & 0x800) >> 7;
+    a = (x & 0x100) >> 1;
+    b = (x & 0x200) >> 3;
+    c = (x & 0x400) >> 5;
+    d = (x & 0x800) >> 7;
     *arg0 = (f32) ((b + c) + (a + d) + (((x >> 9) & 8) + ((x >> 0xB) & 4) + (((x >> 0xF) & 1) + ((x >> 0xD) & 2))));
     return 1;
 }
