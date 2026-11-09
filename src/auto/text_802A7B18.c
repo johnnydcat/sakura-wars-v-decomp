@@ -926,7 +926,7 @@ extern "C" M2C_UNK fn_802A8E50(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-typedef s32 Ret802A9880;
+typedef void Ret802A9880;
 extern "C" Ret802A9880 fn_802A9880(void *);
 #pragma dont_inline on
 #pragma global_optimizer off
