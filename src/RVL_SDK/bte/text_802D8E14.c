@@ -2297,6 +2297,8 @@ void fn_802DCB40(void) {
     memset(lbl_804D8CA8, 0, 0x230);
 }
 
+#pragma push
+#pragma scheduling 7400
 #pragma global_optimizer off
 void fn_802DCBE4(s32 arg0,u16 arg1,u8 *arg2) {
 extern u8 lbl_804D8CA8[],lbl_8041ABA8[];
@@ -2323,6 +2325,7 @@ fn_802DEAF0(p,sp[1],arg1,arg2+0x68,arg2[0x64],p[0x15]);
 fn_802D9560((void**)&lbl_804D8CA8[0x228]);
 fn_802DE3E0(p,0x1707,sp);
 }
+#pragma pop
 
 #pragma push
 #pragma global_optimizer on
@@ -8678,11 +8681,10 @@ void fn_802ED07C(void *arg0, void *arg1) {
  s32 i;
  length=strlen(name)+1;
  M2C_FIELD(p,u16 *,2)=0xFB;
- out=p+11;
  M2C_FIELD(p,u16 *,4)=0;
- i=0;
  p[8]=0x13;p[9]=0xC;p[10]=0xF8;
- for(;i<length;i++) *out++=name[i];
+ out=p+11;
+ for(i=0;i<(s32)length;i++) out[0]=name[i], out++;
  fn_802E96E8(p);
 }
 #pragma pop
