@@ -2759,8 +2759,8 @@ void fn_80306E30(void) {
  if (*(volatile s32 *)&lbl_805704B0 != 0) {
  u8 *block;
  void (*cb)(s32,void *);
- lbl_805704B4=resume;
- lbl_805704B0=0;
+ *(volatile s32 *)&lbl_805704B4=resume;
+ *(volatile s32 *)&lbl_805704B0=0;
  block=(u8 *)lbl_80570530;
  lbl_80570530=(s32)lbl_804E5D20;
  M2C_FIELD(block,s32*,0xC)=10;
