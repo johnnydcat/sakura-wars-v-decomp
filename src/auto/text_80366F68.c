@@ -296,6 +296,19 @@ static inline void Sound_start(s32 handle, s32 id, s32 loop) {
     fn_8039289C(handle, id, mode);
 }
 
+static inline void Sound_play(s32 handle, s32 id, s32 loop) {
+    s32 mode;
+
+    M2C_FIELD(handle, s32 *, 0x54) = id;
+    M2C_FIELD(handle, s32 *, 0x58) = loop;
+    mode = 0;
+    M2C_FIELD(handle, s32 *, 0x48) = mode;
+    if (loop != 0) {
+        mode = 2;
+    }
+    fn_8039289C(handle, id, mode);
+}
+
 static inline s32 Sound_mode(s32 loop) {
     s32 mode = 0;
     if (loop != 0) {
@@ -13364,20 +13377,23 @@ void fn_8037E794(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 *b = (f32 *)arg3;
     f32 t = (a[0] - p[0]) / (lbl_805757D8 * (b[0] - p[0]));
     f32 c = lbl_805757DC;
-    f32 w = lbl_805757EC - t;
     f32 f = lbl_805757F0;
+    f32 w = lbl_805757EC - t;
     f32 scale = lbl_805757D0 - p[0x11];
     f32 d, e;
 
+    for (; ; ) {
+        break;
+    }
     d = b[2] - p[2];
     e = a[2] - p[2];
-    p[10] = scale * (d * c + (d * w + f * (e - d * c)));
+    p[10] = (d * c + (d * w + f * (e - d * c))) * scale;
     d = b[3] - p[3];
     e = a[3] - p[3];
-    p[11] = scale * (d * c + (d * w + f * (e - d * c)));
+    p[11] = (d * c + (d * w + f * (e - d * c))) * scale;
     d = b[4] - p[4];
     e = a[4] - p[4];
-    p[12] = scale * (d * c + (d * w + f * (e - d * c)));
+    p[12] = (d * c + (d * w + f * (e - d * c))) * scale;
 }
 
 void fn_8037E858(void *arg0, void *arg1, void *arg2, void *arg3)
