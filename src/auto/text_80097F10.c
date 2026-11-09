@@ -13,7 +13,7 @@ typedef struct {
     u8 pad[0x4C];
 } Table80097F10;
 
-Table80097F10 lbl_803EAE60_tbl = { { { { 1 } } } };
+Table80097F10 lbl_803EAE60 = { { { { 1 } } } };
 static CopyVec3 lbl_803EAF60 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF6C = { 1, 1, 1 };
 static CopyVec3 lbl_803EAF78 = { 1, 1, 1 };
@@ -24,7 +24,8 @@ static CopyVec3 lbl_803EAFA8 = { 1, 1, 1 };
 static CopyVec3 lbl_803EAFB4 = { 1, 1, 1 };
 
 void fn_80097F10(void) {
-    extern s32 lbl_803EAE60[];
+    s32 *lbl_803EAE60_p = (s32 *)&lbl_803EAE60;
+#define lbl_803EAE60 lbl_803EAE60_p
     extern s32 lbl_803C9750[4];
 
     lbl_803EAE60[2] = lbl_803EAE60[64];
