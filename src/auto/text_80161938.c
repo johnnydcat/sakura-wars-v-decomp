@@ -9660,9 +9660,9 @@ s32 fn_80175520(void *arg0, void *arg1) {
  void fn_8006063C(void*,void*);
  void fn_8039E270(void*,s32);
  void fn_80175BA8(void*,u32);
- M2C_UNK fn_801757AC(void*);
- extern const u8 lbl_803C1220[];
- s32 alloc, value, size;
+   Ret801757AC fn_801757AC(void*);
+  extern const u8 lbl_803C1220[];
+  s32 alloc, value, size;
  void *obj, *obj2, *entry, *entry2;
  u32 j, i2, j2, n;
  s32 i;
