@@ -3593,11 +3593,10 @@ void fn_801F5328(void *arg0, s32 arg1) {
 
 #pragma dont_inline on
 M2C_UNK fn_801F53B0(s32 arg0, M2C_UNK arg1) {
-    extern const f32 lbl_80574488;
     fn_801F5328((void *) arg0, arg1);
-    M2C_FIELD(arg0, f32 *, 0xCC) = lbl_80574488;
+    M2C_FIELD(arg0, f32 *, 0xCC) = 0.0f;
     M2C_FIELD(arg0, s32 *, 0x94) = -1;
-    M2C_FIELD(arg0, f32 *, 0xD0) = lbl_80574488;
+    M2C_FIELD(arg0, f32 *, 0xD0) = 0.0f;
 }
 #pragma dont_inline reset
 
@@ -4420,7 +4419,7 @@ void fn_801F6F5C(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 #pragma fp_contract off
-#pragma scheduling on
+#pragma scheduling 603
 void fn_801F7020(void *arg0, void *arg1) {
     s32 fn_801E7A80(s32);
     s32 fn_801E7ABC(s32);
@@ -4444,7 +4443,7 @@ void fn_801F7020(void *arg0, void *arg1) {
     f32 f31;
     s32 handle;
 
-    d = lbl_803C7708[fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))];
+    d = *(const AnimEntry7708 *)((u8 *)lbl_803C7708 + (fn_801E7A80(M2C_FIELD(arg0, s32 *, 0x34)) * 6 + fn_801E7ABC(M2C_FIELD(arg0, s32 *, 0x34))) * 0x30);
     r31 = 1;
     params[7] = d.a[3];
     f31 = d.scale;
