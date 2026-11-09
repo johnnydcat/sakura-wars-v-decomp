@@ -651,6 +651,14 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
+static inline f32 SwapF32q_8005F35C(f32 *p) {
+    u32 u;
+    f32 v;
+    v = *p;
+    u = SwapU32p_8004747C(&v);
+    return *(f32 *)&u;
+}
+
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -35806,17 +35814,18 @@ M2C_UNK fn_803A1308(void *,void *,void *);
 void fn_803A12B0(void *, void *, f32);
 extern const f32 lbl_805715F8;
 extern const f32 lbl_805715FC;
-void *p;
 Vec4 w, v;
 u32 n;
 u32 u24; f32 v20;
 u32 u1C; f32 v18;
 u32 u14; f32 v10;
 u32 uC; f32 v8;
+f32 remain;
 f32 c;
 f32 a;
 f32 b;
 u32 kind,mode;
+void *p;
 if(!(M2C_FIELD(arg0,u32 *,0)&0x40000000)) {
 {
 u32 start=M2C_FIELD(arg0,u32 *,0x70);
@@ -35837,8 +35846,7 @@ if(start==M2C_FIELD(arg0,u32 *,0x70)) { M2C_FIELD(arg0,u32 *,0)|=0x40000000; ret
 ((void (*)(void *))fn_8005AA7C)(arg0);
 }
 }
-{
-f32 remain=M2C_FIELD(arg0,f32 *,0x78)-M2C_FIELD(arg0,f32 *,0x7C);
+remain=M2C_FIELD(arg0,f32 *,0x78)-M2C_FIELD(arg0,f32 *,0x7C);
 M2C_FIELD(arg0,f32 *,0x7C)=lbl_805715FC;
 p=M2C_FIELD(arg0,void **,0x74);
 M2C_FIELD(arg0,f32 *,0x78)=remain;
@@ -35856,7 +35864,6 @@ v18=M2C_FIELD(p,f32 *,0x10);u1C=__lwbrx(&v18,0);a=*(f32*)&u1C-remain;
 kind=M2C_FIELD(p,u32 *,0xC);
 fn_800232F0(arg0,(__rlwimi((kind>>8)&0xFF00,kind,8,24,31)|__rlwimi((kind<<8)&0xFF0000,kind,24,0,7)),(__rlwimi((mode>>8)&0xFF00,mode,8,24,31)|__rlwimi((mode<<8)&0xFF0000,mode,24,0,7)),a,b,c);
 fn_803A1308((u8*)arg0+0x40,(u8*)arg0+0x50,(u8*)arg0+0x60);
-}
 }
 apply:
 fn_803A12B0(&v,(u8*)arg0+0x40,farg0);
@@ -39013,13 +39020,14 @@ void *fn_80060E50(void *arg0) {
  old1=fn_8035F198(); fn_8035F194(M2C_FIELD(self,u32*,0xAC)&8);
  old2=fn_8035F190(); fn_8035F18C(M2C_FIELD(self,u32*,0xAC)&16);
  old=M2C_FIELD(self,void**,0xA4); result=fn_80060D60(self);
- i=M2C_FIELD(self,u32*,0x10); count=*(u32*)M2C_FIELD(self,void**,8);
+ count=*(u32*)M2C_FIELD(self,void**,8); i=M2C_FIELD(self,u32*,0x10);
  offset=i*4;
  for(;i<count;offset+=4,i++) {
  if(M2C_FIELD(self,s32*,0)<0||i==M2C_FIELD(self,u32*,0)) {
  group=*(void**)((u8*)M2C_FIELD(M2C_FIELD(self,void**,8),void**,4)+offset);
  node=SavedNode80060E50(self,group,i);
- for(end=(u8*)group+0x70;node!=end;node=M2C_FIELD(node,void**,0x48)) {
+ end=(u8*)group+0x70;
+ for(;node!=end;node=M2C_FIELD(node,void**,0x48)) {
  if(node!=M2C_FIELD(self,void**,4)&&TestCollision80060E50(M2C_FIELD(self,void**,4),node,M2C_FIELD(self,s32*,0xC))&&
  ((M2C_FIELD(self,u32*,0xAC)&2)||fn_80060A8C((u8*)M2C_FIELD(self,void**,4)+0x4C,(u8*)node+0x4C))) {
  if(!(M2C_FIELD(self,u32*,0xAC)&1)) {
