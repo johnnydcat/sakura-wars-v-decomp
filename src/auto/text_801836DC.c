@@ -27840,7 +27840,7 @@ f32 fn_801BC04C(const void *arg0) {
 
 #pragma global_optimizer off
 #pragma opt_strength_reduction off
-M2C_UNK fn_801BC0DC(void *arg0)
+Ret801BC0DC fn_801BC0DC(void *arg0)
 {
   extern void *lbl_8056FF88;
   extern const f32 lbl_80573790;
@@ -36425,7 +36425,11 @@ void fn_801CFC7C(void *arg0)
   {
     return;
   }
-  if (flags & 0x8000)
+  if (!(flags & 0x8000))
+  {
+    arg0 = 0;
+  }
+  else
   {
     fn_800AED0C(state, 3, 0, 1, 1);
     ctx = lbl_805709A0;
