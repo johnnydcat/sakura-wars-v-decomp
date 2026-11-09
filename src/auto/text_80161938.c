@@ -30,6 +30,9 @@ extern "C" void fn_80164F2C(void *, void *, s32);
 extern "C" f32 fn_80381560(s32);
 #pragma cplusplus off
 typedef struct { u32 v[8]; } Params673B4;
+static inline u32 SwapOffset6E3B4(u32 b) {
+ return ((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
+}
 static inline u32 SwapSize6E3B4(u32 a) {
  return (((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U)));
 }
@@ -6558,7 +6561,7 @@ return 0;
 
 #pragma cplusplus on
 #pragma opt_propagation off
-extern "C" s32 fn_8016E3B4(void *arg0, const void *arg1) {
+extern "C" s32 fn_8016E3B4(void *arg0, void *arg1) {
 s32 *fn_800BE5A4(s32 *);
 extern const u8 lbl_803C0D70[];
 s32 offset;
@@ -6566,10 +6569,9 @@ u32 end;
 u8 *p;
 u32 b,a,i;
 if(M2C_FIELD(arg1,u32*,0)==0x55475233){
-a=M2C_FIELD(arg1,u32*,4);
 b=M2C_FIELD(arg1,u32*,8);
 b=((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
-a=(((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U))); 
+a=SwapSize6E3B4(M2C_FIELD(arg1,u32*,4));
 p=(u8*)arg1+b;
 end=a+(u32)p;
 if(M2C_FIELD(arg0,void**,0x24)){
