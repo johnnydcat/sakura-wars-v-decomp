@@ -4245,17 +4245,15 @@ void fn_80309980(u32 arg0) {
     s32 fn_803473A0(void *, s32, s32, void *, void *);
     s32 fn_80348000(void *, void *, void *);
     extern void (*lbl_80570540[2])(s32, s32);
-    extern u8 lbl_804E5EE0[];
     void (*cb)(s32, s32);
-    NandState *work = (NandState *) lbl_804E5EE0;
     u8 *buf;
 
     if (arg0 == 0x80) {
-        if (fn_80347230(work->file, &work->bufs[1], 0x80, fn_803097F0, work->block) != 0) {
-            buf = (u8 *)&work->bufs[0];
-            *(u32 *)(buf + 0x18) = 1;
-            if (fn_80347320(work->file, buf, 0x80, fn_80309470, work->block) != 0) {
-                if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
+        if (fn_80347230(lbl_804E5EE0, lbl_804E60C0, 0x80, fn_803097F0, lbl_804E5F6C) != 0) {
+            buf = lbl_804E6040;
+            M2C_FIELD(buf, u32 *, 0x18) = 1;
+            if (fn_80347320(lbl_804E5EE0, buf, 0x80, fn_80309470, lbl_804E5F6C) != 0) {
+                if (fn_80348000(lbl_804E5EE0, fn_80309440, lbl_804E5F6C) != 0) {
                     cb = lbl_80570540[0];
                     if (cb != NULL) {
                         cb(2, 0);
@@ -4264,7 +4262,7 @@ void fn_80309980(u32 arg0) {
             }
         }
     } else {
-        if (fn_803473A0(work->file, 0, 0, fn_803098E0, work->block) != 0) {
+        if (fn_803473A0(lbl_804E5EE0, 0, 0, fn_803098E0, lbl_804E5F6C) != 0) {
             cb = lbl_80570540[0];
             if (cb != NULL) {
                 cb(2, 0);
