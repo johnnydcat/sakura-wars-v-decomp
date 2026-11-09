@@ -12749,9 +12749,7 @@ fn_80244D04(sp8);
 return;
 }
 if(M2C_FIELD(arg2,s32 *,4)>0) {
-if(M2C_FIELD(arg2,s32 *,0)==0) {
-goto tail;
-} else {
+if(M2C_FIELD(arg2,s32 *,0)==0) { return; } else {
 if(arg1!=0 && arg1!=1) {
 M2C_FIELD(arg2,s32 *,4)=0;
 M2C_FIELD(arg2,s32 *,0)=0;
@@ -12760,7 +12758,6 @@ if(callback!=0) callback(M2C_FIELD(arg0,s32 *,0x20),-3);
 }
 }
 }
-tail: ;
 }
 #pragma global_optimizer reset
 
@@ -26451,7 +26448,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
 
 #pragma global_optimizer reset
 #pragma push
-#pragma global_optimizer off
+#pragma scheduling 750
 void fn_8025F704(void *arg0, s32 arg1)
 {
   s32 limit;
