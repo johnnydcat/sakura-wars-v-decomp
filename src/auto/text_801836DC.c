@@ -37790,7 +37790,7 @@ extern "C" void fn_8018F1C8(void *arg0) {
     void fn_8019EF7C();
     s32 fn_801CC084(s32);
     s32 fn_801C113C(void *);
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     void fn_8039E2A8(s32, s32, void *);
     M2C_UNK fn_8039E270(void *, s32);
     void fn_8039E338(void *, void *, void *);
