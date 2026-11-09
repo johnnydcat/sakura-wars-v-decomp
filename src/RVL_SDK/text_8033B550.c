@@ -3450,7 +3450,7 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
 
     {
         f32 r = kp->dpd_dist / kp->dpd_scale;
-        f32 d, ad;
+        f32 ad, d;
         if (kp->dpd_valid == 0) {
             kp->dist = r;
             kp->dist_vec = 0.0f;
@@ -10618,8 +10618,8 @@ static inline void FillXfbColors8034EE50(u8 *p, const GXColor *color) {
     }
 }
 
-static inline void DrawMsg8034EE50(u8 *xfb, GXColor fg, u8 *fontData, const char *msg) {
-    ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))fn_8034E810)(xfb, 640, 480, (u8 *)&fg, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)msg);
+static inline void DrawMsg8034EE50(u8 *xfb, GXColor fg, u8 *fontData, OSFatalParam *fp) {
+    ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))fn_8034E810)(xfb, 640, 480, (u8 *)&fg, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
 }
 
 #pragma push
