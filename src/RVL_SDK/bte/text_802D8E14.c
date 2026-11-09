@@ -11478,7 +11478,6 @@ void *fn_802F3ED0(u8 *arg0) {
     return ret;
 }
 #pragma pop
-#pragma opt_store_scheduling on
 s32 fn_802F40A0(void) {
     extern u8 lbl_804DBFA0[];
     u8 *obj = *(u8 **)(lbl_804DBFA0 + 0x7BC);
