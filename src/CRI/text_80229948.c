@@ -213,7 +213,8 @@ static inline s32 CriScanAdx7169C(u8 *src,s32 size,void *out,s32 *length){
  s32 count;
  u8 *p;
  count=0x800;if(size<0x800)count=size;
- memcpy(lbl_804761B8,src,count);
+ p=src;
+ memcpy(lbl_804761B8,p,count);
  p=lbl_804761B8;
  while(count>0){
  if(fn_8026E040(p,count,length)){
@@ -38369,8 +38370,7 @@ void fn_8027E224(void *arg0) {
             if (var_r6 >= 0) {
                 var_r0 = -1;
                 temp_r4 = (s32) arg0 + 0x1FD8;
-                temp_r3 = M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408);
-                temp_r3 = M2C_FIELD(temp_r4 + temp_r3 * 0x44, s32 *, 0x20);
+                temp_r3 = M2C_FIELD(temp_r4 + M2C_FIELD((s32) arg0 + M2C_FIELD(arg0, s32 *, 0x1FEC) * 0x74, s32 *, 0x1408) * 0x44, s32 *, 0x20);
                 if (temp_r3 >= 0) {
                     var_r0 = temp_r3;
                 }
