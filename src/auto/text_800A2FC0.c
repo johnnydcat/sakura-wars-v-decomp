@@ -18190,6 +18190,26 @@ s32 fn_800C6CBC(void *arg0) {
  return 0;
 }
 
+#pragma cplusplus on
+struct Vobj6EC8 {
+    s32 pad0;
+    virtual void v08();
+    virtual void v0C(s32);
+    virtual void v10(s32);
+    virtual void v14(s32, s32);
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20(s32);
+};
+extern "C" s32 fn_800C7494(void *, void *);
+extern "C" s32 fn_800C7CFC(void *, s32);
+extern "C" s32 fn_8001B544(s32);
+extern "C" M2C_UNK fn_8001B480(s32, s32, s32, s32);
+extern "C" M2C_UNK fn_8001B6A0(s32, s32, s32, s32, s32);
+extern "C" void fn_800C7790(s32, s32, s32);
+extern "C" M2C_UNK fn_8036C3AC();
+extern "C" M2C_UNK fn_80373900();
+extern "C" s32 fn_800C6EC8(void *arg0);
 s32 fn_800C6EC8(void *arg0) {
     s32 fn_800C7494(void *, void *);
     s32 fn_800C7CFC(void *, s32);
