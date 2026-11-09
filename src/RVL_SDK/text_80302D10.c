@@ -1,5 +1,6 @@
 /* Functions from 0x80302D10 to 0x80317BB0, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+typedef void *Arg8030BA50;
 typedef struct DSPTaskMessages { u8 text[0x140]; } DSPTaskMessages;
 static inline u32 AppendDVDPathComponent(char *path,u32 len,char *name,u32 maxlen) {
 s32 left,available;
@@ -2705,7 +2706,7 @@ void fn_80306BF0(u32 arg0) {
  extern u32 lbl_80570534;
  s32 level0=OSDisableInterrupts();
  if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
- else {u32 index; u8 *info; index=lbl_805704A0; info=__ErrorInfo; index--; M2C_FIELD(info+index*0x14,u32*,0x28)=arg0;}
+ else {u32 index=lbl_805704A0; u8 *info=__ErrorInfo; index--; info=index*0x14+info; M2C_FIELD(info,u32*,0x28)=arg0;}
  OSRestoreInterrupts(level0);
  if(arg0==0x10) {fn_80309DF0(0x1234568,(void (*)(s32,s32))fn_80304B20);return;}
  if(arg0==0x20) {fn_80309DF0(0x1234569,(void (*)(s32,s32))fn_80304B20);return;}
@@ -4106,7 +4107,6 @@ void fn_803095D0(u32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
-    u8 *buf;
     u32 count;
 
     if (arg0 == 0x80) {
@@ -4114,8 +4114,7 @@ void fn_803095D0(u32 arg0) {
             count = lbl_8057053C + 1;
             if ((u32) -1 == count * 0x80) {
                 if (lbl_8057053C == 0) {
-                    buf = work->bufs[0].pad_00;
-                    M2C_FIELD(buf, u32 *, 0x18) = count % 7;
+                    work->bufs[0].index = count % 7;
                 }
                 DCFlushRange(work->bufs[0].pad_00, 0x80);
                 if (fn_80347320((u8 *) work, work->bufs[0].pad_00, 0x80, fn_80309470, work->block) != 0) {
@@ -5371,13 +5370,13 @@ extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
+s32 active=1;
 u8 *requests=(u8 *)lbl_804E6160;
-u32 index;
+s32 index;
 u32 offset;
 DVDAsyncRequest *entry;
 u8 *block;
 s32 result;
-s32 active=1;
 char *messages=lbl_804210D0;
 index=lbl_80570560;lbl_80570558=active;offset=index<<5;
 entry=(DVDAsyncRequest *)(requests+offset);
@@ -9320,11 +9319,11 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
 #pragma pop
 #pragma push
 #pragma dont_inline off
-void fn_803139F0(s32 arg0,s32 arg1,s16 arg2){
+void fn_803139F0(const s32 arg0,const s32 arg1,const s16 arg2){
 extern void *__GXData;
 void fn_80313770(void);
-void *gx;
-if(M2C_FIELD(gx=__GXData,s32*,0x5FC))fn_80313770();
+void *gx=__GXData;
+if(M2C_FIELD(gx,s32*,0x5FC))fn_80313770();
 if(M2C_FIELD(gx,s32*,0)==0){
 GXFlushPrimitive(gx);
 }
@@ -9619,6 +9618,7 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 #pragma global_optimizer reset
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
+void *gx;
 volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
 if(arg0) {
 reg0=0;
@@ -9678,14 +9678,11 @@ filter1=__rlwimi(filter1,21,0,26,31);
 filter1=__rlwimi(filter1,0,6,20,25);
 filter1=__rlwimi(filter1,0,12,14,19);
 }
-{
-u16 *gx;
 pipe->byte=0x61;
-gx=(u16 *)__GXData;
+gx=*(void *volatile *)&__GXData;
 pipe->word=filter0;
 pipe->byte=0x61;pipe->word=filter1;
-gx[1]=0;
-}
+M2C_FIELD(gx,u16*,2)=0;
 }
 
 void fn_80314430(s32 arg0) {
@@ -9695,11 +9692,12 @@ void fn_80314430(s32 arg0) {
 
 void fn_80314450(u32 dest,s32 clear){
 extern void *__GXData;
-u32 reg;
 s32 restore;
+u32 reg;
 u32 *pe;
 void *gx;
 void *data;
+u32 copy;
 if(clear){
 data=__GXData;
 reg=M2C_FIELD(data,u32*,0x228); reg=__rlwimi(reg,1,0,31,31); reg=__rlwimi(reg,1,1,30,30); reg=__rlwimi(reg,1,2,29,29); reg=__rlwimi(reg,1,3,28,28);
@@ -9713,11 +9711,16 @@ pe=(u32*)((u8*)(gx=__GXData)+0x22C);
 reg=*pe;
 if(((reg>>6)&1)==1){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg&~0x40U;restore=1;}
 }
-*(volatile u8*)0xCC008000=0x61;data=__GXData;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x230);
+*(volatile u8*)0xCC008000=0x61;
+copy=0;
+data=__GXData;
+copy=__rlwimi(copy,dest,27,8,31);
+dest=0x4B;
+copy=__rlwimi(copy,dest,24,0,7);
+*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x230);
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x234);
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x238);
-reg=0;reg=__rlwimi(reg,dest,27,8,31);reg=__rlwimi(reg,0x4B,24,0,7);
-*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg;
+*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=copy;
 reg=M2C_FIELD(data,u32*,0x23C);
 reg=__rlwimi(reg,clear,11,20,20);reg|=0x4000;reg=__rlwimi(reg,0x52,24,0,7);
 M2C_FIELD(data,u32*,0x23C)=reg;
@@ -11191,6 +11194,7 @@ void fn_80316660(u32 arg0, u32 *arg1, f32 farg0, f32 farg1, f32 farg2, f32 farg3
 }
 #pragma pop
 
+#pragma opt_lifetimes off
 void fn_80316890(s32 arg0,s32 arg1,const u16 * __restrict arg2){
 extern void *__GXData;
 u32 reg;
@@ -11213,6 +11217,7 @@ reg=__rlwimi(reg,0xE8,24,0,7);
 *(volatile u32*)0xCC008000=reg;
 M2C_FIELD((short)__GXData,u16*,2)=0;
 }
+#pragma opt_lifetimes reset
 
 void fn_803169A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern void *__GXData;
