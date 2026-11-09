@@ -1477,10 +1477,10 @@ void fn_802DA994(u8 *arg0) {
 void fn_802DAA20(u8 *arg0) {
 #pragma dont_inline on
  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
- u8 *p;
+ s16 *p;
  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
- p=(u8*)fn_802D5A20(0x110);
- if(p) {fn_802D8E14(p+8,lbl_804D8AF8+0x1a); fn_8021C474(p+14,(s32)(arg0+4),32); *(u16*)p=0x204; fn_802D92C0((s32)p);}
+ p=fn_802D5A20(0x110);
+ if(p) {fn_802D8E14((u8*)p+8,lbl_804D8AF8+0x1a); fn_8021C474((u8*)p+14,(s32)(arg0+4),32); *p=0x204; fn_802D92C0((s32)p);}
 #pragma dont_inline reset
 }
 #pragma pop
@@ -2890,7 +2890,8 @@ void fn_802DE010(s8 arg0,s32 arg1) {
  extern const u8 lbl_805753B0[8];
  void *p;
  fn_802D70B0(); fn_802D92AC(0x17,(s32)lbl_805753B0); fn_802D70C0();
- if((p=fn_802D5A20(0x34))!=NULL) {memset(p,0,0x34); M2C_FIELD(p,u16 *,0)=0x170C; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,u8 *,8)=arg0; fn_802D92C0((s32)p);}
+ p=fn_802D5A20(0x34);
+ if(p) {u16 ev=0x170C; memset(p,0,0x34); M2C_FIELD(p,u16 *,0)=ev; M2C_FIELD(p,s32 *,0x30)=arg1; M2C_FIELD(p,u8 *,8)=arg0; fn_802D92C0((s32)p);}
 }
 #pragma scheduling reset
 void fn_802DE098(void) {
@@ -8164,7 +8165,22 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling 604
-u8 fn_802EB944(s32 a,BteArg944 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p=fn_802D5BC0(2);if(!p)return 0;p->len=6;p->offset=0;p->data[0]=6;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=(u32)a>>8;p->data[5]=b;fn_802E96E8(p);return 1;}
+u8 fn_802EB944(s32 a, BteArg944 b) {
+    void *fn_802D5BC0(s32);
+    void fn_802E96E8(void *);
+    u8 *p = fn_802D5BC0(2);
+    if (!p) return 0;
+    *(u16 *)(p + 2) = 6;
+    *(u16 *)(p + 4) = 0;
+    p[8] = 6;
+    p[9] = 4;
+    p[10] = 3;
+    p[11] = a;
+    p[12] = (u32)a >> 8;
+    p[13] = b;
+    fn_802E96E8(p);
+    return 1;
+}
 #pragma pop
 
 #pragma push
@@ -8468,7 +8484,7 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
 }
 #pragma scheduling reset
 
-#pragma scheduling 7400
+#pragma scheduling 604
 s32 fn_802EC958(void *arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
