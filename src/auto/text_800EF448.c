@@ -647,7 +647,6 @@ typedef struct {
 } Vec4;
 
 extern const Vec4 lbl_803BF048[25];
-static inline void CopyVec4P_8013C420(Vec4 *dst, const Vec4 *src) { u32 a=((const u32*)src)[0],b=((const u32*)src)[1],c=((const u32*)src)[2],d=((const u32*)src)[3]; ((u32*)dst)[0]=a; ((u32*)dst)[1]=b; ((u32*)dst)[2]=c; ((u32*)dst)[3]=d; }
 extern const f32 lbl_80572BC8, lbl_80572C00, lbl_80572C04;
 
 typedef struct {
@@ -19271,15 +19270,19 @@ void *fn_801100C0(const void *arg0) {
     UnkVec4_1045 vec;
     s32 rot[3];
     UnkVec4_1045 tmp;
-    s32 manager;
     void *p;
+    s32 manager;
     fn_803A11D0(&tmp.x, (f32 *)((u8 *)M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C)+0xBC), (s32)(lbl_803BCCB0 + M2C_FIELD(arg0,s32 *,0x6C)*5+1));
+    p = (void *)lbl_8056FF88;
     vec = tmp;
     rot[2] = 0;
     rot[1] = 0;
     rot[0] = 0;
-    if (lbl_8056FF88 != 0) manager = M2C_FIELD(lbl_8056FF88,s32 *,0x88);
-    else manager = 0;
+    if (p != NULL) {
+        manager = M2C_FIELD(p, s32 *, 0x88);
+    } else {
+        manager = 0;
+    }
     p = fn_801C39F0(manager,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x90),0,1,&vec,rot,-1);
     if (p == NULL) return NULL;
     M2C_FIELD(p,f32 *,0xBC) = vec.x;
@@ -45229,14 +45232,14 @@ M2C_FIELD(r29,s16*,0xE)=r23;
 #pragma opt_common_subs off
 #pragma cplusplus on
 #pragma use_lmw_stmw on
-extern "C" s32 fn_80145118(const void *arg0,s16 arg1,s16 arg2,s16 arg3,s16 arg4,s32 arg5) {
+extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,s32 arg5) {
  s32 fn_80142D30(void *,s16,s32);
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
  map=M2C_FIELD(arg0,void **,0x34);
- xmin=arg1-arg3, xmax=arg1+arg3;
- if(M2C_FIELD(map,s32 *,0x7C)==0) {
+ xmin=arg1-arg3; xmax=arg1+arg3;
+ if(M2C_FIELD(map,void **,0x7C)==NULL) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
@@ -45363,7 +45366,9 @@ extern "C" void fn_8014549C(const void *arg0, const void *arg1, s16 *arg2, s16 *
     *arg2 = fn_80381544(f1);
     hand = M2C_FIELD(arg0, void **, 0x34);
     obj = M2C_FIELD(arg0, void **, 0x38);
-    f0 = M2C_FIELD(obj, f32 *, 0x264) - M2C_FIELD(hand, f32 *, 0x74) * lbl_80572ED0;
+    f1 = M2C_FIELD(hand, f32 *, 0x74);
+    f2 = M2C_FIELD(obj, f32 *, 0x264);
+    f0 = f2 - lbl_80572ED0 * f1;
     f3 = lbl_80572ED8;
     f3 = f3 > f0 ? f3 : f0;
     f1 = f3 / M2C_FIELD(hand, f32 *, 0x74);
