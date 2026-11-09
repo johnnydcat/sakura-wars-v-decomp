@@ -24,7 +24,7 @@ typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
     v = (expr); \
     if (v > 0x8000) { \
         if ((v + 0x7FFF) / 0x10000 > 8) { \
-            s32 ok3 = 0, ok2 = 0, ok1 = 0; \
+            s32 ok1 = 0, ok2 = 0, ok3 = 0; \
             if (v >= 0x8000) ok1 = 1; \
             if (ok1) { s32 ok = 1; if (!ANGLE_SUB_OK2((s32)(expr))) ok = 0; if (ok) ok2 = 1; } \
             if (ok2) { s32 ok = 1; if (!ANGLE_ADD_OK2((s32)(expr))) ok = 0; if (ok) ok3 = 1; } \
@@ -948,7 +948,7 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
             M2C_FIELD(o, u32 *, 0x54) |= 0x08000000;
             M2C_FIELD(o, s32 *, 0x24) = r;
         }
-        ANGLE_WRAP2(d, M2C_FIELD(o, s32 *, 0x20) - M2C_FIELD(o, s32 *, 0x24));
+        ANGLE_WRAP3(d, M2C_FIELD(o, s32 *, 0x20) - M2C_FIELD(o, s32 *, 0x24));
         fn_8037EDD0((u8 *)o + 0x2C, (u8 *)o + 0x30, 0x24);
         lo = M2C_FIELD(o, s32 *, 0x18) - 0x2000;
         hi = M2C_FIELD(o, s32 *, 0x18) + 0x2000;
@@ -1043,7 +1043,7 @@ void fn_801DD7E4(void *arg0, void *o, u32 arg2, f32 x, f32 y) {
         }
     }
     ok = 1;
-    ANGLE_WRAP2(d, M2C_FIELD(o, s32 *, 0x20) - M2C_FIELD(o, s32 *, 0x24));
+    ANGLE_WRAP3(d, M2C_FIELD(o, s32 *, 0x20) - M2C_FIELD(o, s32 *, 0x24));
     fn_8037EDD0((u8 *)o + 0x2C, (u8 *)o + 0x30, 0x24);
     f = M2C_FIELD(o, u32 *, 0x54);
     M2C_FIELD(o, s32 *, 0x50) = d;
