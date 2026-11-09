@@ -982,7 +982,6 @@ void fn_80330D20(s32 *arg0, s32 *arg1) {
 }
 
 #pragma dont_inline off
-#pragma opt_propagation off
 void fn_80331020(void *arg0, s32 arg1) {
     typedef struct {
         s32 a;
@@ -1353,8 +1352,7 @@ extern "C" s8 fn_803318B0(VObj80331 *arg0) {
 
     v = arg0->slot17();
     *(u16 *) s = v >> 16;
-    b = (v >> 8) & 0xFF;
-    s[2] = b;
+    s[2] = b = (v >> 8) & 0xFF;
     return (s8) b;
 }
 #pragma pop
