@@ -4080,22 +4080,31 @@ void fn_803094D0(u32 arg0) {
     s32 fn_80347320(void *, void *, s32, void *, void *);
     s32 fn_80348000(void *, void *, void *);
     extern void (*lbl_80570540[2])(s32, s32);
-    extern u8 lbl_804E5EE0[];
     extern s32 lbl_8057053C;
-    NandState *work = (NandState *) lbl_804E5EE0;
-    u32 count = lbl_8057053C + 1;
+    void (*cb)(s32, s32);
+    u32 count;
+    u8 *buf;
 
+    count = lbl_8057053C + 1;
     if (arg0 == count * 0x80) {
         if (lbl_8057053C == 0) {
-            work->bufs[0].index = count % 7;
+            buf = lbl_804E6040;
+            M2C_FIELD(buf, u32 *, 0x18) = count % 7;
         }
-        DCFlushRange(&work->bufs[0], 0x80);
-        if (fn_80347320(work->file, &work->bufs[0], 0x80, fn_80309470, work->block) != 0 &&
-            fn_80348000(work->file, fn_80309440, work->block) != 0 && lbl_80570540[0] != NULL) {
-            lbl_80570540[0](2, 0);
+        DCFlushRange(lbl_804E6040, 0x80);
+        if (fn_80347320(lbl_804E5EE0, lbl_804E6040, 0x80, fn_80309470, lbl_804E5F6C) != 0) {
+            if (fn_80348000(lbl_804E5EE0, fn_80309440, lbl_804E5F6C) != 0) {
+                cb = lbl_80570540[0];
+                if (cb != NULL) {
+                    cb(2, 0);
+                }
+            }
         }
-    } else if (lbl_80570540[0] != NULL) {
-        lbl_80570540[0](2, 0);
+    } else {
+        cb = lbl_80570540[0];
+        if (cb != NULL) {
+            cb(2, 0);
+        }
     }
 }
 
