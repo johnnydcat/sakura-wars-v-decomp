@@ -652,10 +652,10 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
 }
 
 static inline f32 SwapF32q_8005F35C(f32 *p) {
-    u32 u;
     f32 v;
+    u32 u;
     v = *p;
-    u = SwapU32p_8004747C(&v);
+    u = __lwbrx(&v, 0);
     return *(f32 *)&u;
 }
 
@@ -34102,12 +34102,13 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         M2C_FIELD(arg0, s32 *, 0x40) = SwapU32_80048E44(HDR(8));
     }
     M2C_FIELD(arg0, s32 *, 0x38) = M2C_FIELD(arg0, s32 *, 0x3C) * M2C_FIELD(arg0, s32 *, 0x40);
-    if (count != 0
-        && (s32)SwapU32_80048E44(HDR(0xC)) < count
-        && (s32)SwapU32_80048E44(HDR(0x14)) >= 0
-        && (s32)SwapU32_80048E44(HDR(0x14)) < M2C_FIELD(arg0, s32 *, 0x38)
-        && (s32)SwapU32_80048E44(HDR(0x18)) >= 0
-        && (s32)SwapU32_80048E44(HDR(0x18)) < M2C_FIELD(arg0, s32 *, 0x38)) {
+    if (count == 0) goto fail;
+    if ((s32)SwapU32_80048E44(HDR(0xC)) >= count) goto fail;
+    if ((s32)SwapU32_80048E44(HDR(0x14)) < 0) goto fail;
+    if ((s32)SwapU32_80048E44(HDR(0x14)) >= M2C_FIELD(arg0, s32 *, 0x38)) goto fail;
+    if ((s32)SwapU32_80048E44(HDR(0x18)) < 0) goto fail;
+    if ((s32)SwapU32_80048E44(HDR(0x18)) >= M2C_FIELD(arg0, s32 *, 0x38)) goto fail;
+    {
         M2C_FIELD(arg0, f32 *, 0x50) = lbl_805715A0;
         M2C_FIELD(arg0, f32 *, 0x4C) = lbl_805715A0;
         M2C_FIELD(arg0, f32 *, 0x58) = lbl_805715A4;
@@ -34117,8 +34118,7 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
         if ((s32)SwapU32_80048E44(start) == (s32)SwapU32_80048E44(end)) {
             M2C_FIELD(arg0, s32 *, 0x44) = 4;
         } else {
-            total = SwapU32_80048E44(HDR(0x20));
-            switch (total) {
+            switch ((s32)SwapU32_80048E44(HDR(0x20))) {
             case 0:
                 if ((s32)SwapU32_80048E44(start) < (s32)SwapU32_80048E44(end)) {
                     M2C_FIELD(arg0, s32 *, 0x44) = 0;
@@ -34146,6 +34146,7 @@ void *fn_800564BC(void *arg0, void *arg1, M2C_UNK arg2, M2C_UNK arg3) {
             return arg0;
         }
     }
+fail:
 #undef HDR
     M2C_FIELD(arg0, u32 *, 0) |= 0x40000000;
     return arg0;
