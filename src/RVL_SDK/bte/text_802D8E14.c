@@ -1,5 +1,10 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
+static inline void BteCopy3B(u8 *dst, const u8 *src) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+}
 typedef M2C_UNK BteResult0A24;
 typedef u8 BteArg944;
 typedef void *BteArg784C;
@@ -9520,6 +9525,7 @@ u8 fn_802EF0A4(void) {
     u8 fn_802F10E4(s32, void *);
     void fn_802F1280(u32);
     s32 i;
+    u8 ret;
 
     lbl_804DBB98[0x346] = 1;
     M2C_FIELD(lbl_804DBB98, u16 *, 0x348) = 0x280;
@@ -9534,11 +9540,12 @@ u8 fn_802EF0A4(void) {
         if (lbl_804DBB98[0x401] >= 1U) fn_802D8780((void *)0x1E0000, lbl_8041D228);
         return 0xE;
     }
+    ret = 0;
     for (i = 0; i < 16; i++) {
         lbl_804DBB98[i * 0x34] = 0;
         lbl_804DBB98[i * 0x34 + 0x10] = 0;
     }
-    return 0;
+    return ret;
 }
 
 #pragma pop
@@ -17147,15 +17154,14 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     type=M2C_FIELD(arg1,u8*,10);
     switch(type) {
     case 4: case 6: case 7: case 8:
-        p=arg0+5;
-        i=0;
         arg0[3]=(type<<3)|5;
         arg0[4]=arg1[0];
-        for(;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
+        p=arg0+5;
+        for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
         return p;
     }
     switch(arg1[0]) {
-    case 1: arg0[3]=(type&0x1F)<<3; p=arg0+4; break;
+    case 1: arg0[3]=type<<3; p=arg0+4; break;
     case 2: arg0[3]=(type<<3)|1; p=arg0+4; break;
     case 4: arg0[3]=(type<<3)|2; p=arg0+4; break;
     case 8: arg0[3]=(type<<3)|3; p=arg0+4; break;
