@@ -9313,8 +9313,8 @@ return fn_80376F40(arg0,(CollSphere*)sphere);
 f32 ez,ey,ex,z,y,x;
 x=arg1->start.x;y=arg1->start.y;z=arg1->start.z;
 ex=arg1->end.x;ey=arg1->end.y;ez=arg1->end.z;
-segment[0].x=x;segment[0].y=y;segment[0].z=z;
-segment[1].x=ex;segment[1].y=ey;segment[1].z=ez;
+*(volatile f32*)&segment[0].x=x;*(volatile f32*)&segment[0].y=y;*(volatile f32*)&segment[0].z=z;
+*(volatile f32*)&segment[1].x=ex;*(volatile f32*)&segment[1].y=ey;*(volatile f32*)&segment[1].z=ez;
 }
 for(i=0;i<12;i++){
 fn_803793C8(triangle,arg0+a[i],arg0+b[i],arg0+c[i]);
@@ -16077,20 +16077,22 @@ u32 i;
 void *mesh;
 s32 result;
 CollVec4 *vertices;
-
 f32 nearest;
 HitRecord60 *dst;
+u32 j;
+u16 *pair;
+u32 d, s;
+u32 *out; u32 *in;
 mesh=M2C_FIELD(arg1,void**,8);
 result=0;
 if(!mesh) return 0;
 nearest=lbl_80575870;
-for(u32 j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
-u16 *pair=M2C_FIELD(arg1,u16**,4)+j*2;
+for(j=0;j<(u32)M2C_FIELD(arg1,s16*,0);j++){
+pair=M2C_FIELD(arg1,u16**,4)+j*2;
 dstIndex=pair[1];
-u32 d=(u16)__lhbrx(&dstIndex,0);
-u32 *out; u32 *in;
+d=(u16)__lhbrx(&dstIndex,0);
 srcIndex=M2C_FIELD(arg1,u16**,4)[j*2];
-u32 s=(u16)__lhbrx(&srcIndex,0);
+s=(u16)__lhbrx(&srcIndex,0);
 in=(u32*)((u8*)arg2+s*48);
 out=(u32*)(lbl_8056CF70+d*48);
 M2C_FIELD(out,u32*,0)=M2C_FIELD(in,u32*,0);
