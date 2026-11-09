@@ -851,17 +851,6 @@ extern s32 lbl_8040C3F8;
 #pragma pop
 void fn_802308DC(void *, s32);
 #pragma function_align 4
-#pragma push
-#pragma sdata_threshold 0
-#pragma sbss_threshold 0
-static u32 s_savedInfo[9];
-static u8 s_saved28[8];
-static u8 s_saved30[0x40];
-static s32 s_saved70[1];
-static s32 s_saved74;
-static s32 s_saved78;
-static s32 s_saved7C;
-#pragma pop
 void fn_80292FDC(void);
 typedef struct U64Pair {
     u64 a;
@@ -15678,15 +15667,15 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
-    s32 *sub;
+    s32 (*sub)[8];
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        sub = (s32 *) (base + 4);
+        sub = (s32 (*)[8]) (base + 4);
+        old = (*sub)[6];
         base[0x11] = 1;
-        old = sub[6];
-        fn_803546C0((s32) (base + 0xE6), *sub);
+        fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
         do {
             fn_803540A0(base + 0xE6);
@@ -43200,19 +43189,17 @@ s32 fn_80287920(u8 *arg0, s32 arg1) {
 void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     M2C_UNK memset(void *, M2C_UNK, M2C_UNK);
     u8 *base;
-    s32 zero;
-    s32 one;
+    s32 ok;
 
     memset(arg0, 0, 0xA0);
-    zero = 0;
-    one = 1;
+    ok = 1;
     base = (u8 *)(((u32)arg1 + 0x1F) & ~0x1F);
-    arg0[1] = zero;
-    arg0[2] = zero;
-    arg0[3] = zero;
-    arg0[10] = one;
-    arg0[11] = zero;
-    arg0[13] = zero;
+    arg0[1] = 0;
+    arg0[2] = 0;
+    arg0[3] = 0;
+    arg0[10] = 1;
+    arg0[11] = 0;
+    arg0[13] = 0;
     M2C_FIELD(arg0, u8 **, 0x38) = base;
     M2C_FIELD(arg0, u8 **, 0x3C) = (u8 *)M2C_FIELD(arg0, u8 **, 0x38) + 0x400;
     M2C_FIELD(arg0, u8 **, 0x40) = (u8 *)M2C_FIELD(arg0, u8 **, 0x3C) + 0x400;
@@ -43220,8 +43207,10 @@ void fn_80287B1C(s32 *arg0, u8 *arg1, s32 arg2) {
     M2C_FIELD(arg0, u8 **, 0x50) = arg1;
     arg0[21] = arg2;
     arg0[22] = -1;
-    arg0[25] = zero;
-    arg0[0] = one;
+    arg0[25] = 0;
+    if (ok) {
+        arg0[0] = 1;
+    }
 }
 #pragma pop
 void fn_80287BC4(s32 *arg0) {
