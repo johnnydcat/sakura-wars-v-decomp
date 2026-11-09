@@ -20536,7 +20536,7 @@ void fn_801ACBDC(void *arg0) {
  if (check) {
   flag = 0;
   if (M2C_FIELD(lbl_8056FFBC,f32 *,0x30A4) >= fn_800B4758(M2C_FIELD(arg0,s32 *,0x238) + 0x7D4)
-      && fn_801C9A28(arg0, &pos, &dir)) {
+             && SWCALL_801C9A28(arg0, &pos, &dir)) {
    void *g = lbl_8056FFBC;
    flag = 1;
    M2C_FIELD(arg0,f32 *,0xBC) = M2C_FIELD(g,f32 *,0x74);
