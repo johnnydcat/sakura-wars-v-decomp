@@ -7584,10 +7584,10 @@ void fn_802EA154(void) {
  base=packet+M2C_FIELD(packet,u16*,4);
  opcode=base[8]+(base[9]<<8);
  fn_802D87A0((void*)0x70001,lbl_8041CCB0,opcode);
- switch((s32)opcode) {
+ switch(opcode) {
  case 0xd:case 0x401:case 0x405:case 0x419:case 0x801:case 0x803:case 0x804:case 0x805:case 0x806:
  fn_802E9E2C(opcode,31,base+10);break;
- default:*&status=31;fn_802E9BBC(opcode,&status,sizeof(status));break;
+ default:status=31;fn_802E9BBC(opcode,&status,1);break;
  }
  fn_802D5CB0((s32)packet);
  fn_802E2A58((void*)2);
@@ -10330,6 +10330,12 @@ void fn_802F1CFC(void *arg0, u32 arg1, void *arg2) {
 #pragma opt_lifetimes reset
 
 #pragma global_optimizer off
+static inline void fn_802F1F90_start_timer(void *p, s32 state) {
+ void fn_802D8D90(void*,s16,s32);
+ M2C_FIELD(p,s32*,4)=state;
+ fn_802D8D90((u8*)p+0x18,3,60);
+}
+
 void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
  void fn_802F6854(void*);
  void fn_802F5804(void*);
@@ -10347,7 +10353,7 @@ void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,messages+0x40,M2C_FIELD(arg0,u16*,0x14));
  fn_802F6854(arg0);closed(id,0);break;
  case 7:
- fn_802D8D90((u8*)arg0+0x18,3,(M2C_FIELD(arg0,s32*,4)=3,60));
+ ((s32*)arg0)[1]=3;fn_802D8D90((s32*)arg0+6,3,60);
  fn_802F5804(arg0);M2C_FIELD(arg0,u8*,0x37)=0;break;
  case 8:
  if(lbl_804DBFA0[0]>=3U)fn_802D87C0((void*)0x80002,messages+0x84,M2C_FIELD(arg0,u16*,0x14),5);
@@ -15318,19 +15324,20 @@ void fn_802FD418(void *arg0) {
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void*)0x90003,str+0x54);
  fn_802D8E00(p+0x70);
  p[0x68]=0;
- if(!link) goto done;
+ if(link!=NULL) {
  M2C_FIELD(link+p[0xD],u8 *,0x24)=0;
  p[0xD]=0;
  for(i=0;i<0x3D;i++) {
- if(M2C_FIELD(link+i,u8 *,0x24)) { link[0x74]=0; goto done; }
+ if(M2C_FIELD(link+i,u8 *,0x24)!=0) { link[0x74]=0; goto done; }
  }
- if(link[0x74]) {
+ if(link[0x74]!=0) {
  link[0x74]=0;
- fn_802F9564((M2C_UNK)link,8,0);
+ fn_802F9564((M2C_UNK)link,8,NULL);
  } else {
  if(lbl_804DC788[0x414]>=4U)fn_802D87A0((void*)0x90003,str+0x10,2);
  M2C_FIELD(link,void **,0x10)=link;
  fn_802D8D90(link,11,2);
+ }
  }
 done:
  fn_802F84C4(p,0x13);
