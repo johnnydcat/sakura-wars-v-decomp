@@ -44628,7 +44628,7 @@ static inline s32 IsoSegLen_8028A7F0(s8 *seps, s8 *a) {
     for (len = 0; *a != 0; a++, len++) {
         s8 c = *a;
         s8 *s;
-        s32 ch;
+        s8 ch;
         for (s = seps; (ch = *s) != 0; s++) {
             if (c == ch) {
                 return len;
