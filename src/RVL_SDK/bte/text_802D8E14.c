@@ -8458,7 +8458,7 @@ void fn_802EC640(u8 *p,u8 *a,u8 b) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 750
+#pragma scheduling 602
 s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
   void *fn_802D5BC0(s32); void fn_802E96E8(void*);
   u8 *q;
