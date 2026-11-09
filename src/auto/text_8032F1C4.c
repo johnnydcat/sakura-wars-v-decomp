@@ -1471,7 +1471,7 @@ static inline void GetGlyphInl_unused(void *font, s32 out, u16 code) {
     M2C_FIELD(out, u16 *, 0x12) = py + 1;
 }
 
-void fn_80331B90(void *arg0, s32 arg1, u16 arg2) {
+void fn_80331B90(Arg80331B90 arg0, s32 arg1, u16 arg2) {
     u8 *widths;
     void *font;
     u8 *sheet;
