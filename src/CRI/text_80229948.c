@@ -34043,8 +34043,9 @@ if(last) { *arg2=fn_802573D0(last); return last; }
   return 0;
   }
 
-static inline void fn_80275DD0_sync(void *arg0, CriInfo44 *sub)
+static inline void fn_80275DD0_sync(void *arg0)
 {
+  CriInfo44 *sub = (CriInfo44 *) ((u8 *) arg0 + 0xe2c);
   if (M2C_FIELD(arg0, s32 *, 0x2080) < 0)
   {
     M2C_FIELD(arg0, s32 *, 0x2080) = fn_802707F8((s32) arg0, M2C_FIELD(arg0, s32 *, 0x2070)) + 4;
@@ -47436,9 +47437,8 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma opt_lifetimes off
-s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,u8 *arg4,s32 arg5) {
+s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,const u8 *arg4,s32 arg5) {
 s32 fn_80291C34(u8*,s32,u16*,u16*,u16*);
-u8 *key=arg4;
 u8 output[8],params[4],input[4];
 u16 c,b,a;
 u8 *dst;
@@ -47454,7 +47454,7 @@ key_checked: if(empty)return 0;
 offset=0;
 for(i=0;i<arg1/arg2;i++){
 offset=i*arg2;
-state=key[5];
+state=arg4[5];
 for(j=0;j<arg2;j+=arg5){
 u32 seed=state*(arg3+i);
 dst=(u8*)arg0+(j+offset);
@@ -47465,7 +47465,7 @@ fn_80291C34(input,4,&a,&b,&c);
 selector=(s16)a%9;
 params[1]=b;params[3]=c;params[0]=(s32)b>>8;params[2]=(s32)c>>8;
 }
-if(arg4!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector](key,params,output);
+if(arg4!=NULL && params!=NULL && output!=NULL && selector<=8)lbl_80415790[selector]((u8*)arg4,params,output);
 state=selector+j;
 for(k=0;k<arg5;k++){
 dst[k]=output[k]^dst[k];
