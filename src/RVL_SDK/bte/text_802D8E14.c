@@ -2227,7 +2227,6 @@ static inline void fn_802DCA3C_else_inline(void) {
     extern u8 lbl_804D8CA8[];
     u8 i;
 
-    lbl_804D8CA8[0x22E]=TRUE;
     for(i=0;i<16;i++) {
         if(lbl_804D8CA8[i*32+0x2C]==3) fn_802DE3E0(&lbl_804D8CA8[i*32+0x10],0x1701,NULL);
     }
