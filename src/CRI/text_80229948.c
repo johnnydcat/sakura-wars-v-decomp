@@ -8123,15 +8123,12 @@ s32 fn_802371EC(s32 arg0, s32 arg1, s32 arg2, void *arg3, s16 arg4, s16 arg5, vo
             return i;
         }
         hi = statep[0];
-        x = (sample ^ hi) & 0x1FFF;
-        x++;
+        x = ((sample ^ hi) & 0x1FFF) + 1;
         statep[0] = (arg_sp8 + hi * arg7) & 0x7FFF;
         p += 2;
         for (j = 0; j < 16; j++) {
             sample = *(s8 *)p++;
-            hi = (s8)sample >> 4;
-            
-            hist2 = ((arg4 * hist1 + arg5 * hist2) >> 12) + hi * x;
+            hist2 = ((arg4 * hist1 + arg5 * hist2) >> 12) + (sample >> 4) * x;
             if ((u32)(hist2 + 0x8000) > 0xFFFF) {
                 if (hist2 < -0x8000) hist2 = -0x8000;
                 else if (hist2 > 0x7FFF) hist2 = 0x7FFF;
@@ -15751,21 +15748,23 @@ void fn_8024909C(void) {
     extern volatile s32 lbl_80462198[];
     extern const char lbl_803CE864[];
     volatile s32 *base = lbl_80462198;
+    volatile s32 *sub;
     s32 old;
     s32 i;
 
     if (base[0xE4] != 1) {
-        old = ((s32 *) (base + 4))[6];
+        sub = base + 4;
         base[0x11] = 1;
+        old = sub[6];
         fn_803546C0((s32) (base + 0xE6), base[4]);
         i = 0;
-        while (i < 200000000) {
+        do {
             fn_803540A0(base + 0xE6);
             if (base[0x11] == 0) {
                 break;
             }
             i++;
-        }
+        } while (i < 200000000);
         if (i == 200000000) {
             fn_80244ED8((s32) lbl_803CE864);
         }
