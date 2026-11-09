@@ -30754,8 +30754,7 @@ extern "C" void fn_8004D754(void *arg0) {
  vb=M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),f32 *,0x18);
  ub=__lwbrx(&vb,0);
  vb=*(f32 *)&ub;
- raw=((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF);
- value=fn_80023768(raw,M2C_FIELD(arg0,f32 *,0x34),vb,va);
+ value=fn_80023768(((raw << 24) & 0xFF000000) | ((raw << 8) & 0xFF0000) | ((raw >> 8) & 0xFF00) | ((raw >> 24) & 0xFF),((f32 *)arg0)[0xD],vb,va);
  i = 0;
  off = 0;
  val = M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), u32 **, 0), u32 *, 0);
@@ -36407,7 +36406,6 @@ void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Arg8005B4CC *arg3) {
  f32 matrix[12];
  u32 value;
  void *data;
- f32 w,z,y,x;
  data = M2C_FIELD(arg0,void **,0x68);
  value = M2C_FIELD(data,u32 *,0x1C);
  switch ((s32)ABDA_SWAP32(value)) {
@@ -36421,18 +36419,14 @@ void fn_8005B4CC(void *arg0, Vec4_8003EB0C *arg1, s32 arg2, Arg8005B4CC *arg3) {
  }
  break;
  }
- case 0: case 1:
- x=arg3->x; y=arg3->y; z=arg3->z; w=arg3->w;
- M2C_FIELD(arg1, volatile f32 *, 0) = x;
- M2C_FIELD(arg1, volatile f32 *, 4) = y;
- M2C_FIELD(arg1, volatile f32 *, 8) = z;
- M2C_FIELD(arg1, volatile f32 *, 12) = w;
- break;
- case 2:
+ case 0: case 1: { f32 w,z,y,x; x=arg3->x; y=arg3->y; z=arg3->z; w=arg3->w; arg1->x=x; arg1->y=y; arg1->z=z; arg1->w=w; break; }
+ case 2: {
+ f32 x,y,z;
  fn_8039E528((f32 *)arg1,(void *)arg2);
- x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=arg3->z+arg1->z;
+ x=arg1->x+arg3->x; y=arg1->y+arg3->y; z=arg1->z+arg3->z;
  arg1->x=x; arg1->y=y; arg1->z=z;
  break;
+ }
  }
 }
 #pragma pop
