@@ -9,6 +9,13 @@ static inline void SetEffectPosition(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 12) = w;
 }
 
+static inline void SetEffectPositionYX(void *p, f32 y, f32 x, f32 z, f32 w) {
+    M2C_FIELD(p, f32 *, 4) = y;
+    M2C_FIELD(p, f32 *, 0) = x;
+    M2C_FIELD(p, f32 *, 8) = z;
+    M2C_FIELD(p, f32 *, 12) = w;
+}
+
 typedef struct RouteNode7ADC { f32 x,z,radius; s32 unkC; s32 links[6]; } RouteNode7ADC;
 
 typedef struct { s32 x, y, z, w; } MoveVector3848;
