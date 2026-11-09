@@ -1513,12 +1513,12 @@ u8 *base=lbl_804D8B74;
 if(M2C_FIELD(base,void (**)(s32,void *),0x50)==0) return 11;
 if(arg2[0]==0) {
 fn_802D8E14(base+0xF8,arg0);
-*(volatile u8 *)&base[0xFE]=arg1[0];base[0xFF]=arg1[1];base[0x100]=arg1[2];
+lbl_804D8B74[0xFE]=arg1[0];lbl_804D8B74[0xFF]=arg1[1];lbl_804D8B74[0x100]=arg1[2];
 if(((u8 (*)(void *,s32))fn_802E347C)(arg0,(s32)fn_802DAB74)==1) return 1;
 if((u8)lbl_80570448>=2) fn_802D8780((void *)0x501,lbl_8041AA58);
 }
 fn_802D8E14(event,arg0);
-*(volatile u8 *)&event[0xFE]=arg1[0];event[0xFF]=arg1[1];event[0x100]=arg1[2];
+event[0xFE]=arg1[0];event[0xFF]=arg1[1];event[0x100]=arg1[2];
 fn_8021C474(event+6,(s32)arg2,32);
 event[0x26]=0;
 M2C_FIELD(lbl_804D8B74,void (**)(s32,void *),0x50)(2,event);
@@ -2306,24 +2306,23 @@ void fn_802DE3E0(void*,s32,void*);
 void fn_802DEAF0(void*,s32,u16,void*,s32,s32);
 s32 fn_802DEBAC(void*,u32);
 u8 fn_802EE9E0(void*,u16,u8*);
-u8 sp[2]; u8 *p; u8 status;
-sp[0]=16;
-p=*(u8**)&lbl_804D8CA8[0x210];
+u8 sp9; u8 sp8; u8 *p; u8 status;
+sp8=16; p=*(u8**)(lbl_804D8CA8+0x210);
 if(arg0==0) {
-if(p[0x14]) arg1|=0x8000;
+if(p[0x14]) arg1=arg1|0x8000;
 if((u8)lbl_80570448>=4U) fn_802D87E0((void*)0x503,lbl_8041ABA8,(u32)p,arg0,arg1);
-if((u8)fn_802DEBAC(p,arg2[0x64])) {
+if((u8)fn_802DEBAC(p,arg2[0x64])!=0) {
 if(p[0x16]==255) {
-status=fn_802EE9E0(p+8,arg1,&sp[1]);sp[0]=status;
+status=fn_802EE9E0(p+8,arg1,&sp9);sp8=status;
 if(status==0) {
-(lbl_804D8CA8+sp[1])[0x214]=p[0x12];
-fn_802DEAF0(p,sp[1],arg1,arg2+0x68,arg2[0x64],p[0x15]);
+(lbl_804D8CA8+sp9)[0x214]=p[0x12];
+fn_802DEAF0(p,sp9,arg1,arg2+0x68,arg2[0x64],p[0x15]);
 } else p[0x15]=0;
 }
-} else sp[0]=0xFF;
+} else sp8=255;
 }
-fn_802D9560((void**)&lbl_804D8CA8[0x228]);
-fn_802DE3E0(p,0x1707,sp);
+fn_802D9560((void**)(lbl_804D8CA8+0x228));
+fn_802DE3E0(p,0x1707,&sp8);
 }
 #pragma pop
 
@@ -8675,16 +8674,16 @@ s32 fn_802ECFCC(u8 *a, u8 b) {
 void fn_802ED07C(void *arg0, void *arg1) {
  s32 strlen(const char *);
  void fn_802E96E8(void *);
- u8 *p=arg0; char *name=arg1;
+ u8 *p=arg0; const u8 *name=arg1;
  u16 length;
  u8 *out;
  s32 i;
- length=strlen(name)+1;
+ length=strlen((const char *)name)+1;
  M2C_FIELD(p,u16 *,2)=0xFB;
  M2C_FIELD(p,u16 *,4)=0;
  p[8]=0x13;p[9]=0xC;p[10]=0xF8;
  out=p+11;
- for(i=0;i<(s32)length;i++) out[0]=name[i], out++;
+ for(i=0;i<length;i++) *out++=name[i];
  fn_802E96E8(p);
 }
 #pragma pop
@@ -11047,6 +11046,12 @@ void fn_802F2FE8(u8 *arg0,BtePacket *packet) {
 
 #pragma push
 #pragma opt_lifetimes off
+static inline void BteStateStartTimer318C(u8 *timer, s32 state, s16 event, s32 timeout) {
+    void fn_802D8D90(void *, s16, s32);
+    M2C_FIELD(timer, s32 *, -12) = state;
+    fn_802D8D90(timer, event, timeout);
+}
+
 void fn_802F318C(void *arg0) {
     typedef struct { s32 unk0; s32 state; u8 pad[8]; u8 timer[0x20]; u8 mode; } Ccb;
     void *fn_802D5BC0(s32);
