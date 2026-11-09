@@ -8134,7 +8134,7 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     fn_802E96E8(p);
     return 1;
 }
-#pragma scheduling on
+#pragma scheduling 7400
 
 #pragma push
 #pragma opt_common_subs off
