@@ -24,16 +24,48 @@ typedef struct {
     Vec3 src[3];
 } Src;
 
+inline void Vec3Copy(Vec3 *d, const Vec3 *s) {
+    d->x = s->x;
+    d->y = s->y;
+    d->z = s->z;
+}
+
+#pragma opt_common_subs off
 void fn_8007F3BC(void) {
     extern u8 lbl_803E8CC0[];
     extern u8 lbl_803C9750[];
-    Vec3 *s0 = (Vec3 *) (lbl_803E8CC0 + 0x90);
-    Vec3 *s1 = (Vec3 *) (lbl_803E8CC0 + 0x9C);
-    Vec3 *s2 = (Vec3 *) (lbl_803E8CC0 + 0xA8);
-    Vec3 *s3 = (Vec3 *) lbl_803C9750;
+    Src *s;
+    Dest *d;
+    s32 a0, a1, a2;
+    s32 b0, b1, b2;
+    s32 c0, c1, c2;
+    s32 e0, e1, e2;
 
-    *(Vec3 *) (lbl_803E8CC0 + 0x8) = *s0;
-    *(Vec3 *) (lbl_803E8CC0 + 0x1C) = *s1;
-    *(Vec3 *) (lbl_803E8CC0 + 0x30) = *s2;
-    *(Vec3 *) (lbl_803E8CC0 + 0x44) = *s3;
+    s = (Src *) lbl_803E8CC0;
+    d = (Dest *) lbl_803E8CC0;
+    a0 = s->src[0].x;
+    a1 = s->src[0].y;
+    a2 = s->src[0].z;
+    b0 = s->src[1].x;
+    b1 = s->src[1].y;
+    b2 = s->src[1].z;
+    c0 = s->src[2].x;
+    c1 = s->src[2].y;
+    c2 = s->src[2].z;
+    e0 = (*(Vec3 *) lbl_803C9750).x;
+    e1 = (*(Vec3 *) lbl_803C9750).y;
+    e2 = (*(Vec3 *) lbl_803C9750).z;
+    d->v0.x = a0;
+    d->v0.y = a1;
+    d->v0.z = a2;
+    d->v1.x = b0;
+    d->v1.y = b1;
+    d->v1.z = b2;
+    d->v2.x = c0;
+    d->v2.y = c1;
+    d->v2.z = c2;
+    d->v3.x = e0;
+    d->v3.y = e1;
+    d->v3.z = e2;
 }
+#pragma opt_common_subs reset
