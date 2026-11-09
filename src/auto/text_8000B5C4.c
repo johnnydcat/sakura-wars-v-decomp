@@ -5999,7 +5999,6 @@ extern "C" s32 fn_80013520(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     }
     return 1;
 }
-#pragma scheduling reset
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 M2C_UNK fn_800136A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
