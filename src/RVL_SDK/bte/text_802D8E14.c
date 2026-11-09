@@ -1,6 +1,12 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef M2C_UNK BteResult0A24;
+static inline void BteStateStartTimer318C(u8 *timer, s32 state, s16 event, s32 timeout) {
+    void fn_802D8D90(void *, s16, s32);
+    M2C_FIELD(timer, s32 *, -12) = state;
+    fn_802D8D90(timer, event, timeout);
+}
+
 typedef u8 BteArg944;
 typedef void *BteArg784C;
 typedef const void *BteAddr5348;
