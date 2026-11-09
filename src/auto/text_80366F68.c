@@ -15951,9 +15951,9 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(void*volatile*)&s.param=arg2;
 *(volatile s32*)&s.zero2=0;
 *(volatile s32*)&s.zero1=0;
-*(void*volatile*)&s.a=lbl_80439B48;
+*(void*volatile*)&s.a=(void*)lbl_80439B48;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(volatile s32*)&s.result=0;
+*(void*volatile*)&s.result=NULL;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
@@ -16074,7 +16074,7 @@ s32 fn_80383AF0(void *arg0, void *arg1, s32 *arg2) {
     s.mask = arg2;
     s.unk70 = 0;
     s.unk6C = 0;
-    s.a = lbl_80439B48;
+    s.a = (void *)lbl_80439B48;
     s.obj = arg1;
     s.b = lbl_8056B740;
     s.result = 0;
