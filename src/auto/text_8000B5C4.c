@@ -650,12 +650,6 @@ static inline f32 SwapF32p_8004747C(f32 *p) {
     return *(f32 *)&u;
 }
 
-static inline f32 RandMul_80059364(f32 v, f32 one) {
-    f32 fn_8039E128(f32);
-    extern const f32 lbl_805715C8;
-    return v * (fn_8039E128(lbl_805715C8) - one);
-}
-
 typedef struct { f32 x, y, z; s32 w; } Vec4W_80050C8C;
 static inline void SetVec4W_80050C8C(Vec4W_80050C8C *v, f32 x, f32 y, f32 z) {
     *(s32 *)&v->y = 0; *(s32 *)&v->x = 0; *(s32 *)&v->z = 0; v->w = 0;
@@ -34987,6 +34981,7 @@ extern const f32 lbl_805715C8;
 extern f32 lbl_805715C4;
 Vec4_80048EF0 d1, d2, pos;
 f32 one, zero;
+f32 r;
 f32 x, y, z;
 u8 *e;
 u32 i;
@@ -35012,7 +35007,7 @@ if(M2C_FIELD(arg0,u32*,0)&0x10) M2C_FIELD(e,f32*,0x34)=M2C_FIELD(arg0,f32*,0x80)
 if(SwapF32p_8004747C((f32*)M2C_FIELD(e,void**,0x30)+0)!=zero ||
    SwapF32p_8004747C((f32*)M2C_FIELD(e,void**,0x30)+1)!=zero ||
    SwapF32p_8004747C((f32*)M2C_FIELD(e,void**,0x30)+2)!=zero) {
-SetVec4_80031B38(e+0x10, SwapF32p_8004747C((f32*)M2C_FIELD(e,void**,0x30)+0)*(f32)(fn_8039E128(lbl_805715C8)-one), SwapF32p_8004747C((f32*)M2C_FIELD(e,void**,0x30)+1)*(f32)(fn_8039E128(lbl_805715C8)-one), SwapF32p_8004747C((f32*)M2C_FIELD(e,void**,0x30)+2)*(f32)(fn_8039E128(lbl_805715C8)-one), one);
+SetVec4_80031B38(e+0x10, SwapF32p_8004747C((f32*)M2C_FIELD(e,void**,0x30)+0)*(r=fn_8039E128(lbl_805715C8)-one), SwapF32p_8004747C((f32*)M2C_FIELD(e,void**,0x30)+1)*(r=fn_8039E128(lbl_805715C8)-one), SwapF32p_8004747C((f32*)M2C_FIELD(e,void**,0x30)+2)*(r=fn_8039E128(lbl_805715C8)-one), one);
 } else {
 M2C_FIELD(e,f32*,0x18)=zero;
 M2C_FIELD(e,f32*,0x14)=zero;
