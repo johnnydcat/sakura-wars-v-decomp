@@ -4562,6 +4562,16 @@ void *fn_800F5CA0(void *arg0, void *owner, s32 type, s32 arg2, s32 arg3) {
     return arg0;
 }
 
+#pragma push
+#pragma always_inline on
+static inline void SetListFlagB0(u32 *list) {
+    u32 i;
+    for (i = 0; i < list[0]; i++) {
+        M2C_FIELD(((void **)(list + 1))[i], u32 *, 0xB0) |= 1;
+    }
+}
+#pragma pop
+
 void fn_800F5CFC(void *arg0) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_8057241C;
@@ -19270,8 +19280,8 @@ void *fn_801100C0(const void *arg0) {
     UnkVec4_1045 vec;
     s32 rot[3];
     UnkVec4_1045 tmp;
-    void *p;
     s32 manager;
+    void *p;
     fn_803A11D0(&tmp.x, (f32 *)((u8 *)M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),void **,0x46C)+0xBC), (s32)(lbl_803BCCB0 + M2C_FIELD(arg0,s32 *,0x6C)*5+1));
     p = (void *)lbl_8056FF88;
     vec = tmp;
@@ -45237,10 +45247,11 @@ extern "C" s32 fn_80145118(const void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4,
  s32 fn_80145AF0(void *const *,s32);
  s16 ymax,y,x,xmin,xmax;
  void *map; void *cell; s32 n;
- xmin=arg1-arg3;
+ s32 flag;
  map=M2C_FIELD(arg0,void **,0x34);
- xmax=arg1+arg3;
- if(M2C_FIELD(map,s32 *,0x7C)==0) {
+ xmin=arg1-arg3; xmax=arg1+arg3;
+ flag=M2C_FIELD(map,s32 *,0x7C);
+ if(!flag) {
  s32 limit=M2C_FIELD(map,s16 *,0x78)-1;
  xmin=xmin<0?0:xmin;
  xmax=limit<xmax?limit:xmax;
