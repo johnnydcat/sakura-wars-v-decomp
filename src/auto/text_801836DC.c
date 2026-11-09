@@ -31979,7 +31979,7 @@ extern "C" void fn_801C4808(void *arg0) {
     s32 fn_801C0C48(void *);
     s32 fn_800B4718(void *);
     s32 fn_801C128C(void *);
-    s32 fn_801A64EC(void *, s32);
+    s32 fn_801A64EC(Arg801A64EC, s32);
     s32 fn_801C6614(void *);
     void fn_801C2FA8(void *, s32, s32);
     void fn_801C319C(void *);
