@@ -15959,8 +15959,6 @@ return s.result;
 
 #pragma push
 #pragma cplusplus on
-#pragma opt_propagation off
-#pragma scheduling 7400
 extern "C" s32 fn_803838E4(void *arg0, void *arg1) {
 extern Entry60 lbl_8056B770[64];
 extern s32 lbl_80570AC0;
