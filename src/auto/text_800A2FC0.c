@@ -544,11 +544,9 @@ v->color=-1;
 }
 static inline void InitQuad3C0658(QuadVertex *v,void *obj,const f32 *p) {
 extern const f32 lbl_80571F4C;
- f32 w=M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C);
- f32 h=M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40);
  v->x=p[0];v->y=p[1];v->z=lbl_80571F4C;
- v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((p[0]-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
- v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((p[1]-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
+ v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((p[0]-M2C_FIELD(obj,f32*,0x3C))/(M2C_FIELD(obj,f32*,0x44)-M2C_FIELD(obj,f32*,0x3C)))+M2C_FIELD(obj,f32*,0x50);
+ v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((p[1]-M2C_FIELD(obj,f32*,0x40))/(M2C_FIELD(obj,f32*,0x48)-M2C_FIELD(obj,f32*,0x40)))+M2C_FIELD(obj,f32*,0x54);
  v->color=-1;
 }
 static inline void InitQuadPointC0658(QuadVertex *v,void *obj,const f32 *p) { InitQuadC0658(v,obj,p[0],p[1]); }
@@ -15096,7 +15094,7 @@ M2C_FIELD(arg0,s32*,0x80)=fn_8000D7B8((i-1)*0x70);
 q=start;j=0;offset=0;
 while(fn_800C0DF0(arg0,(f32*)&q,(f32*)&dir,hits)){
 { f32 y=hits[1],x=hits[0]; InitQuadC0658(&v[0],arg0,x,y); }
-InitQuadPointC0658(&v[1],arg0,&hits[2]);
+InitQuad3C0658(&v[1],arg0,&hits[2]);
 if(j>=0 && j<M2C_FIELD(arg0,s32*,0x7C)){
 dst=(QuadVertex*)(M2C_FIELD(arg0,u8**,0x80)+offset);
 CopyQuadC0658(dst,&v[0]);
