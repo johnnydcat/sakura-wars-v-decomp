@@ -12843,7 +12843,7 @@ void fn_802F784C(BteArg784C arg0, s32 arg1, u32 arg2, s32 arg3) {
         return;
     }
     if (arg2 != 0 && arg2 < M2C_FIELD(p, u16 *, 0x14)) M2C_FIELD(p, u16 *, 0x14) = arg2;
-    fn_802FD194((void *)arg0);
+    fn_802FD194(arg0);
     if ((cb = M2C_FIELD(p, void (**)(s32, u8), 0x8C)) != NULL && (M2C_FIELD(p, u32 *, 0x88) & 0x200))
         cb(0x200, p[0]);
     if ((cb = M2C_FIELD(p, void (**)(s32, u8), 0x90)) != NULL) cb(0, p[0]);
