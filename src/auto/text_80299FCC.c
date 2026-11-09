@@ -1274,7 +1274,7 @@ fn_80351AB0(fn_802A7B20()+0x354);
 #pragma opt_propagation reset
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-typedef M2C_UNK Ret8029B690;
+typedef void Ret8029B690;
 extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
