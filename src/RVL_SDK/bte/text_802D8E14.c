@@ -8545,7 +8545,7 @@ s32 fn_802EC9DC(void *arg0, s8 arg1) {
 #pragma push
 #pragma scheduling reset
 #pragma push
-#pragma scheduling 604
+#pragma scheduling 601
 s32 fn_802ECA8C(s32 arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
