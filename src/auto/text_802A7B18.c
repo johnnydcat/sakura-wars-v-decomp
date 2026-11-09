@@ -1153,11 +1153,11 @@ extern "C" void fn_802A9640(void *arg0) {
         p += 0x38;
     } while (i < 8);
     if (M2C_FIELD(arg0, u8 *, 0x101) != 0) {
-        p = (u8 *) arg0;
+        v = (u8 *) arg0;
         if (arg0 != NULL) {
-            p = (u8 *) arg0 + 0xB4;
+            v = (u8 *) arg0 + 0xB4;
         }
-        fn_802A7FC0(fn_802A7B20(), (s32) p);
+        fn_802A7FC0(fn_802A7B20(), (s32) v);
     }
     fn_80351AB0(fn_802A7B20() + 0x354);
     fn_802AC3E0(fn_802ABEE0(), (s32) ((u8 *) arg0 + 0x154));
@@ -1592,8 +1592,38 @@ OSRestoreInterrupts(irq);
 extern "C" void fn_802AAA00(void*);
 extern "C" void fn_802AAE50(void*);
 extern "C" u32 fn_802ADAE0(void*);
+static inline void SoundVoiceStep(void *self, void *voice) {
+bool valid=false;
+void **ref=M2C_FIELD(voice,void***,0xC);
+if(ref) {
+bool inner=false;
+void *data=*ref;
+if(data && M2C_FIELD(data,u16*,0x38)==1) inner=true;
+if(inner) valid=true;
+}
+if(valid) {
+const SoundTypeNode *wanted;
+SoundTyped *obj;
+obj=M2C_FIELD(self,SoundTyped**,0x808);
+wanted=&lbl_805701F8;
+obj=SoundTypeCast(obj,wanted);
+bool active;
+if(obj==0) active=false;
+else active=fn_803087A0()>1U;
+if(active) { M2C_FIELD(self,u8*,0x109)=1; fn_802AB080(self); }
+if(!M2C_FIELD(self,u8*,0x10D) && !M2C_FIELD(self,u8*,0x10A) && !M2C_FIELD(self,u8*,0x109)) {
+s32 end=fn_802ADAE0(voice)/M2C_FIELD(self,u32*,0xE8);
+while(M2C_FIELD(self,s32*,0x138)!=end) {
+if(!M2C_FIELD(self,u8*,0x109) && M2C_FIELD(self,s32*,0x174) && M2C_FIELD(self,s32*,0x148)>=M2C_FIELD(self,s32*,0x124)-2) {
+M2C_FIELD(self,u8*,0x106)=1; M2C_FIELD(self,u8*,0x109)=1; fn_802AB080(self); return;
+}
+fn_802AAA00(self); fn_802AAE50(self);
+}
+}
+}
+}
 #pragma global_optimizer off
-#pragma opt_lifetimes off
+#pragma global_optimizer on
 extern "C" void fn_802AA710(void *arg0) {
 void *voice;
 
@@ -1628,9 +1658,9 @@ fn_802AAA00(arg0); fn_802AAE50(arg0);
 }
 }
 #pragma global_optimizer reset
+#pragma global_optimizer reset
 #pragma cplusplus reset
 }
-#pragma opt_lifetimes reset
 void fn_802AA8F0(void *arg0, s32 arg1, s32 arg2) {
     void fn_802ADB00(s32, s32, s32, s32);
     void fn_802ADB80(s32, s32, s32, s32);
@@ -1682,7 +1712,7 @@ void fn_802AAA00(void *arg0) {
     s32 i;
     void *obj;
     s32 j;
-    u8 *p;
+    u32 p;
     s32 count;
     M2C_FIELD(arg0,s32 *,0x13C)++;
     if(M2C_FIELD(arg0,s32 *,0x13C)>M2C_FIELD(arg0,s32 *,0x144) && M2C_FIELD(arg0,u8 *,0xC4)) {
@@ -1707,7 +1737,7 @@ void fn_802AAA00(void *arg0) {
                         level=OSDisableInterrupts();
                         for(j=0;j<M2C_FIELD(entry,s32 *,0xC);j++) {
                             if(j>=2) p=0;
-                            else { s32 index=entry[0x10+j]; if(index>=16) p=0; else p=(u8 *)arg0+index*0x34+0x818; }
+                            else { s32 index=entry[0x10+j]; if(index>=16) p=0; else p=(u32)arg0+index*0x34+0x818; }
                             state[0]=M2C_FIELD(p,u16 *,0x32);
                             state[1]=0; state[2]=0;
                             fn_802ADA60(obj,j,state);
