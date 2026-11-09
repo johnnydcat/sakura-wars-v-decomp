@@ -3069,7 +3069,7 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
 #pragma dont_inline on
 #pragma global_optimizer off
 s32 fn_802DE734(void *arg0) {
-    void fn_802DC8C8(u8 *); void fn_802DCA3C(void); void fn_802DCB40(void); void fn_802DDA94(void);
+    void fn_802DC8C8(); void fn_802DCA3C(void); void fn_802DCB40(void); void fn_802DDA94(void);
    void fn_802DE3E0(void*,s32,void*);
    u8 fn_802DE934(u8*);
    extern u8 lbl_804D8CA8[];
@@ -10347,7 +10347,7 @@ void fn_802F1F90(void *arg0,u32 arg1,void *arg2) {
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,messages+0x40,M2C_FIELD(arg0,u16*,0x14));
  fn_802F6854(arg0);closed(id,0);break;
  case 7:
- ((s32*)arg0)[1]=3;fn_802D8D90((s32*)arg0+6,3,60);
+ M2C_FIELD(arg0,s32*,4)=3;fn_802D8D90((u8*)arg0+0x18,3,60);
  fn_802F5804(arg0);M2C_FIELD(arg0,u8*,0x37)=0;break;
  case 8:
  if(lbl_804DBFA0[0]>=3U)fn_802D87C0((void*)0x80002,messages+0x84,M2C_FIELD(arg0,u16*,0x14),5);
@@ -10377,7 +10377,7 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
  case 3:
  fn_802E7454((s32)(M2C_FIELD(arg0,u8**,0x10)+0x2a));fn_802F6854(arg0);break;
  case 7:
- BtePortStartTimer(arg0,(u8*)arg0+0x18,4,3,60);
+ M2C_FIELD(arg0,u32*,4)=4;fn_802D8D90(&M2C_FIELD(arg0,u8*,0x18),3,60);
  if(lbl_804DBFA0[0]>=3U)fn_802D87A0((void*)0x80002,lbl_8041DF78,M2C_FIELD(arg0,u16*,0x14));
  callback=M2C_FIELD(arg0,u8**,0x30);
  M2C_FIELD(callback,void (**)(void*,u16,u16,u8),4)(M2C_FIELD(arg0,u8**,0x10)+0x2a,M2C_FIELD(arg0,u16*,0x14),M2C_FIELD(callback,u16*,2),M2C_FIELD(arg0,u8*,0x36));break;
@@ -12775,9 +12775,7 @@ extern u8 lbl_804DC788[];
 BtePortControl *p=fn_802F88B0((s32)arg0,arg1);
 if(lbl_804DC788[0x414]>=4) fn_802D8780((void*)0x90003,lbl_8041ED50);
 if(!p) {
-const u8 *id;
 p=fn_802F8904(arg1);
-id=p->pad0;
 if(!p) {
 volatile BtePortParameters *d=&p->params;
 volatile BtePortParameters *s=arg2;
@@ -12790,7 +12788,7 @@ d->mask=s->mask;
 fn_802FB610(arg0,arg1,(s32)arg2,0);
 return;
 }
-M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=*id;
+M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=p->pad0[0];
 }
 {
 volatile BtePortParameters *d=&p->params;
