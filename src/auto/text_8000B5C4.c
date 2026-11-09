@@ -3917,6 +3917,12 @@ return 0;
 #pragma dont_inline on
 #pragma cplusplus on
 #pragma dont_inline on
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma cplusplus on
+#pragma dont_inline on
+#pragma cplusplus on
+#pragma dont_inline on
 extern "C" s32 fn_80010514(const void *arg0) {
  void fn_80379EB8(u8 *, ...);
  M2C_UNK fn_8000ECA8(const void *, ...);
@@ -3944,7 +3950,8 @@ extern "C" s32 fn_80010514(const void *arg0) {
  lbl_8056FC9C = 0;
  lbl_8056FC90 = x;
  lbl_8056FC94 = y;
- size = b * a + n * 0x3C + 0x10D0;
+ size = n * 0x3C;
+ size += b * a + 0x10D0;
  fn_8000ECA8(lbl_803B3F30, size, fn_8000F60C(3));
  if (size > fn_8000F60C(3)) {
   fn_80379EB8((u8 *)lbl_803B3F30 + 0x2F);
@@ -3969,6 +3976,9 @@ extern "C" s32 fn_80010514(const void *arg0) {
  return 1;
 #pragma dont_inline reset
 }
+#pragma cplusplus reset
+#pragma cplusplus reset
+#pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -16401,10 +16411,10 @@ fn_80022978(arg0,arg1,arg2,arg3);
 M2C_FIELD(arg0,void **,4)=lbl_803E5420;
 M2C_FIELD(arg0,s32 *,0x40)=0;
 raw=M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void **,0x2C),u32 **,8),u32 *,0);
-raw=__rlwimi(__rlwimi(__rlwimi(raw<<24,raw,8,8,15),raw,24,16,23),raw,8,24,31);
-if(raw>=1) {
-M2C_FIELD(arg0,u32 *,0x34)=raw;
-mem=fn_8037D2CC(lbl_8056FDA0,raw*16,0);
+count=__rlwimi(__rlwimi(__rlwimi(raw<<24,raw,8,8,15),raw,24,16,23),raw,8,24,31);
+if(count>=1) {
+M2C_FIELD(arg0,u32 *,0x34)=count;
+mem=fn_8037D2CC(lbl_8056FDA0,M2C_FIELD(arg0,u32 *,0x34)*16,0);
 M2C_FIELD(arg0,s32 *,0x40)=mem;
 if(mem) {
 M2C_FIELD(arg0,s32 *,0x30)=mem;
@@ -18104,6 +18114,7 @@ void fn_8002DB00(void *arg0) {
     }
 }
 
+#pragma cplusplus off
 s32 fn_8002DC58(void *arg0) {
     return 0;
 }
@@ -19405,6 +19416,7 @@ extern "C" void fn_80031CF8(void *arg0) {
  f32 vb;
  u32 a;
  f32 va;
+ const f32 *data;
  f32 c;
  f32 z, ya;
  u32 x, y;
@@ -19413,7 +19425,6 @@ extern "C" void fn_80031CF8(void *arg0) {
  void *obj;
  f32 r;
  u32 flags;
- const f32 *data;
  flags = M2C_FIELD(arg0, u32*, 0);
  if ((flags & 0x40000000) || !(flags & 0x10000000)) {
   return;
