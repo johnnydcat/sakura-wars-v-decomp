@@ -3554,6 +3554,99 @@ fn_8032F9B0(&obj, 0);
 }
 #pragma pop
 
+#pragma use_lmw_stmw off
+void fn_80335990(Obj80333770 *arg0, s32 arg1, char *fmt, void *ap) {
+M2C_UNK fn_80220694();
+extern M2C_UNK lbl_80425594[24];
+extern M2C_UNK lbl_804E7418[24];
+s32 obj[24];
+s32 len;
+s32 v5C;
+s32 v58;
+s32 v54;
+f32 v50;
+f32 v4C;
+s32 v48;
+f32 v44;
+s32 v43;
+s32 v42;
+s32 v40;
+s32 v15;
+s32 v14;
+s32 v13;
+s32 v12;
+s32 v11;
+s32 v10;
+s32 v9;
+s32 v8;
+s32 v7;
+s32 v6;
+s32 v5;
+s32 v4;
+s32 v3;
+s32 v2;
+s32 v1;
+s32 v0;
+char *buf;
+if (lbl_804E7418[0] != 0) { buf = (char *)lbl_804E7418[0]; } else { buf = (char *)__alloca(lbl_80425594[0]); }
+len = fn_80220694(buf, lbl_80425594[0], fmt, ap);
+v0 = M2C_FIELD(arg0, volatile s32 *, 0);
+v1 = M2C_FIELD(arg0, volatile s32 *, 4);
+v2 = M2C_FIELD(arg0, volatile s32 *, 8);
+v3 = M2C_FIELD(arg0, volatile s32 *, 12);
+v4 = M2C_FIELD(arg0, volatile s32 *, 16);
+v5 = M2C_FIELD(arg0, volatile s32 *, 20);
+v6 = M2C_FIELD(arg0, volatile s32 *, 24);
+v7 = M2C_FIELD(arg0, volatile s32 *, 28);
+v8 = M2C_FIELD(arg0, volatile s32 *, 32);
+v9 = M2C_FIELD(arg0, volatile s32 *, 36);
+v10 = M2C_FIELD(arg0, volatile s32 *, 40);
+v11 = M2C_FIELD(arg0, volatile s32 *, 44);
+v12 = M2C_FIELD(arg0, volatile s32 *, 48);
+v13 = M2C_FIELD(arg0, volatile s32 *, 52);
+v14 = M2C_FIELD(arg0, volatile s32 *, 56);
+v15 = M2C_FIELD(arg0, volatile s32 *, 60);
+v40 = M2C_FIELD(arg0, volatile u16 *, 64);
+v42 = M2C_FIELD(arg0, volatile u8 *, 66);
+v43 = M2C_FIELD(arg0, volatile u8 *, 67);
+v44 = M2C_FIELD(arg0, volatile f32 *, 68);
+v48 = M2C_FIELD(arg0, volatile s32 *, 72);
+v4C = M2C_FIELD(arg0, volatile f32 *, 76);
+v50 = M2C_FIELD(arg0, volatile f32 *, 80);
+v54 = M2C_FIELD(arg0, volatile s32 *, 84);
+v58 = M2C_FIELD(arg0, volatile s32 *, 88);
+v5C = M2C_FIELD(arg0, volatile s32 *, 92);
+M2C_FIELD(obj, volatile s32 *, 0) = v0;
+M2C_FIELD(obj, volatile s32 *, 4) = v1;
+M2C_FIELD(obj, volatile s32 *, 8) = v2;
+M2C_FIELD(obj, volatile s32 *, 12) = v3;
+M2C_FIELD(obj, volatile s32 *, 16) = v4;
+M2C_FIELD(obj, volatile s32 *, 20) = v5;
+M2C_FIELD(obj, volatile s32 *, 24) = v6;
+M2C_FIELD(obj, volatile s32 *, 28) = v7;
+M2C_FIELD(obj, volatile s32 *, 32) = v8;
+M2C_FIELD(obj, volatile s32 *, 36) = v9;
+M2C_FIELD(obj, volatile s32 *, 40) = v10;
+M2C_FIELD(obj, volatile s32 *, 44) = v11;
+M2C_FIELD(obj, volatile s32 *, 48) = v12;
+M2C_FIELD(obj, volatile s32 *, 52) = v13;
+M2C_FIELD(obj, volatile s32 *, 56) = v14;
+M2C_FIELD(obj, volatile s32 *, 60) = v15;
+M2C_FIELD(obj, volatile u16 *, 64) = v40;
+M2C_FIELD(obj, volatile u8 *, 66) = v42;
+M2C_FIELD(obj, volatile u8 *, 67) = v43;
+M2C_FIELD(obj, volatile f32 *, 68) = v44;
+M2C_FIELD(obj, volatile s32 *, 72) = v48;
+M2C_FIELD(obj, volatile f32 *, 76) = v4C;
+M2C_FIELD(obj, volatile f32 *, 80) = v50;
+M2C_FIELD(obj, volatile s32 *, 84) = v54;
+M2C_FIELD(obj, volatile s32 *, 88) = v58;
+M2C_FIELD(obj, volatile s32 *, 92) = v5C;
+fn_80336F20(obj, (f32 *)arg1, (s32)buf, len);
+fn_8032F9B0(obj, 0);
+}
+#pragma use_lmw_stmw on
+
 f32 fn_80335B00(const Obj80333140 *arg0, s32 arg1, s32 arg2) {
     void fn_80336F20(void *, f32 *, s32, s32);
     extern const f32 lbl_803D8520[4];
