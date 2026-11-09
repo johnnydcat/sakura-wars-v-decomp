@@ -1276,6 +1276,14 @@ void *fn_80318B20(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
+struct HBMNode5C {
+virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(u8 *);
+};
 extern "C" void fn_80318B60(void *arg0, void *arg1) {
     extern s32 lbl_804E71A8[];
 
@@ -4088,14 +4096,14 @@ void fn_8031F890(void *arg0, void *arg1) {
     M2C_UNK fn_8034B0C0(void *);
     void fn_803201F0(void *, s32);
     void OSSetAlarm(void *, s64, void (*)(void *, void *));
-    const f32 *pool = lbl_803D80A8;
     u8 *strs = lbl_80422F60;
-    u8 *entry = (u8 *) arg1;
-    u8 *obj = (u8 *) arg0;
-    u8 *anim = (u8 *) arg0 + 0x1AC;
-    u8 *alarmA = (u8 *) arg0 + 0x468;
-    u8 *alarmB = (u8 *) arg0 + 0x528;
-    u8 *names = strs + 0xAF0;
+    const f32 *pool = lbl_803D80A8;
+    u8 *entry;
+    u8 *obj;
+    u8 *anim;
+    u8 *alarmA;
+    u8 *alarmB;
+    u8 *names;
     u8 *o, *o2, *o3;
     s32 (*cb)(s32, s32);
     s32 i, k, r;
@@ -4119,6 +4127,13 @@ void fn_8031F890(void *arg0, void *arg1) {
     } else if (M2C_FIELD(arg0, s32 *, 0x454) > M2C_FIELD(arg0, s32 *, 0x458)) {
         M2C_FIELD(arg0, s32 *, 0x454) = M2C_FIELD(arg0, s32 *, 0x458);
     }
+
+    entry = (u8 *) arg1;
+    obj = (u8 *) arg0;
+    anim = (u8 *) arg0 + 0x1AC;
+    alarmA = (u8 *) arg0 + 0x468;
+    alarmB = (u8 *) arg0 + 0x528;
+    names = strs + 0xAF0;
 
     for (i = 0; i < 4; i++) {
         if (M2C_FIELD(entry, void **, 0) != NULL) {
