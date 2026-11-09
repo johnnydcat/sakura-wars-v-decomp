@@ -3843,14 +3843,16 @@ void fn_8033F7A0(void *arg0, void *status) {
         if (r >= 0) {
             d = (f64 *)(p + 8);
             w = lbl_8056F890;
-            for (i = 0; i < 4; i++) {
-                KpadFilterF7A0(&lbl_804E9830[i],&d[i],w,lbl_805754B4);
-            }
+            KpadFilterF7A0(&lbl_804E9830[0],&d[0],w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[1],&d[1],w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[2],&d[2],w,lbl_805754B4);
+KpadFilterF7A0(&lbl_804E9830[3],&d[3],w,lbl_805754B4);
             if (lbl_8057067B != 0) {
                 lbl_80570678++;
-                for (i = 0; i < 4; i++) {
-                    KpadAverageF7A0(&lbl_804E9810[i],&d[i],lbl_80570678);
-                }
+                KpadAverageF7A0(&lbl_804E9810[0],&d[0],lbl_80570678);
+KpadAverageF7A0(&lbl_804E9810[1],&d[1],lbl_80570678);
+KpadAverageF7A0(&lbl_804E9810[2],&d[2],lbl_80570678);
+KpadAverageF7A0(&lbl_804E9810[3],&d[3],lbl_80570678);
                 if ((f32)(u32)lbl_80570678 == w) {
                     lbl_8057067B = 0;
                     M2C_FIELD(p, s32 *, 0x48) = fn_802BF670(&lbl_80570670, arg1, lbl_804E9810[0] + lbl_804E9810[1] + lbl_804E9810[2] + lbl_804E9810[3]);
@@ -4982,6 +4984,7 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
         u16 mode : 1;
     } *list;
     u32 data;
+    u32 mask;
     u32 size;
     s32 firstFit;
     u8 *blk;
@@ -4995,10 +4998,11 @@ s32 fn_80341E10(s32 arg0, s32 arg1, s32 arg2) {
     best = -1;
     addr = 0;
     firstFit = list->mode == 0;
+    mask = ~(arg2 - 1);
     for (blk = M2C_FIELD(list, u8 **, 4); blk != NULL; blk = M2C_FIELD(blk, u8 **, 8)) {
         size = M2C_FIELD(blk, u32 *, 4);
         data = (u32) (blk + 0x10);
-        candidate = (size + data - arg1) & ~((u32) arg2 - 1);
+        candidate = (size + data - arg1) & mask;
 
         if ((s32) (candidate - data) >= 0 && best > size) {
             found = blk;
@@ -13437,9 +13441,9 @@ u8 *fn_80354DE0(u8 *arg0, u32 *arg1) {
 #pragma global_optimizer reset
 #pragma global_optimizer off
 u16 *fn_80354F00(u16 *arg0, u32 *arg1) {
-    u16 c;
     u16 c2;
-    u32 out = 0;
+    u32 out;
+    u16 c;
 
     c = *arg0;
     if (c != 0) {
@@ -17203,13 +17207,13 @@ s32 fn_8035C620(void) {
 s32 fn_8035C650(s32 channel, s16 *dst, s32 count) {
 extern s32 lbl_805708BC,lbl_805708C0,lbl_805708C4;
 extern s16 lbl_804FA8C0[][180];
-s32 space,i,pos;
+s32 space,pos,i;
 s16 *src;
 space=lbl_805708C0-0x24;
 if(space<0)space+=lbl_805708C4;
 space-=lbl_805708BC;
 if(space<0)space+=lbl_805708C4;
-if(count <= space) space=count;
+space = (count <= space) ? count : space;
 src=lbl_804FA8C0[channel];
 pos=lbl_805708BC;
 for(i=0;i<space;i++){
