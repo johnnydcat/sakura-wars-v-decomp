@@ -21560,7 +21560,7 @@ M2C_UNK fn_801AEB78(void *arg0) {
 
 M2C_UNK fn_801AEC50(void *arg0, void *arg1, void *arg2) {
     void *fn_8000FBB0(s32);
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     f64 fn_8022457C(f32, f32);
     void *fn_8035EB38(void *);
     M2C_UNK fn_8036EEEC(s32, void *, void *, void *);
