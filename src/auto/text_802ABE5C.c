@@ -442,6 +442,7 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
     } Self;
     Self *self = (Self *) arg0;
     void *sp8;
+    s32 zero;
     s32 level;
     VJob *job;
     s32 i;
@@ -457,6 +458,7 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
         }
     } else {
         i = 0;
+        zero = 0;
         do {
             list = &self->lists[i];
             for (it = list->head.next; it != &list->head;) {
@@ -466,7 +468,7 @@ extern "C" void fn_802AC3E0(void *arg0, VJob *arg1) {
                 if (job == arg1) {
                     sp8 = cur;
                     fn_802B1890(list, &sp8);
-                    job->unkC = 0;
+                    job->unkC = zero;
                     job->slot2();
                     break;
                 }
@@ -1036,7 +1038,7 @@ void fn_802AD1B0(void *arg0) {
     M2C_UNK fn_80297B50(s32, s32);
     void *fn_802AF000();
     void fn_802AF370(u8 *, u8 *);
-    register s32 level;
+    s32 level;
     void *p;
     void *q;
     s32 j;
@@ -1730,12 +1732,11 @@ void fn_802AE2F0(void *arg0, s32 arg1, s32 idx, void *arg3, void *arg4) {
     f32 L, R, center, front;
     f32 l0, r0, l1, r1, l2, r2;
     f32 sub, t;
-    f32 gain, g0, g1, g2, g3;
+    f32 gain = lbl_80575184;
+    f32 g0 = lbl_80575184, g1 = lbl_80575184, g2 = lbl_80575184, g3 = lbl_80575184;
     u32 flags;
     s32 i;
 
-    gain = lbl_80575184;
-    g0 = gain; g1 = gain; g2 = gain; g3 = gain;
     flags = M2C_FIELD(arg0, u32 *, 0xBC);
     if (flags & 1) {
         gain = M2C_FIELD(arg0, f32 *, 0xC0);
@@ -2013,6 +2014,16 @@ void fn_802AF100(u8 *arg0, u8 *arg1, u32 arg2) {
 
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
+static inline ListNode *fn_802AF1B0_findPos(u8 *list, s32 key) {
+    ListNode *it = (ListNode *)(list + 8);
+    while (it != M2C_FIELD(list, ListNode **, 8)) {
+        ListNode *q = it->prev;
+        if (M2C_FIELD(q, s32 *, -0x54) <= key) break;
+        it = q;
+    }
+    return it;
+}
+
 void *fn_802AF1B0(u8 *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 s32 fn_802ACF70(void *, s32,s32,s32,s32,s32);
 s32 fn_8029B430(void);
@@ -2020,8 +2031,6 @@ M2C_UNK fn_8029B520(s32,void *);
 M2C_UNK fn_802B1930(void *,void **,void *);
 ListNode *pos;
 s32 outer; s32 count; u8 *obj; u8 *node; u8 *end;
-u8 *p;
-ListNode *prev;
 u8 *arg0=self;
 outer=OSDisableInterrupts();
 if (M2C_FIELD(arg0,s32 *,0x10)==0) {
@@ -2045,13 +2054,15 @@ M2C_FIELD(obj,s32 *,0xA8)=(u8)arg3;
 count=OSDisableInterrupts();
 node=obj+0xFC;
 fn_802B1960((s32)arg0+0x10,(s32)node);
-p=arg0+8;
-while(p!=(u8*)M2C_FIELD(arg0,ListNode **,8)){
-prev=M2C_FIELD(p,ListNode**,4);
-if(M2C_FIELD(prev,s32 *,-0x54)<=M2C_FIELD(obj,s32 *,0xA8))break;
-p=(u8*)prev;
+{
+ListNode *it=(ListNode *)(arg0+8);
+while(it!=M2C_FIELD(arg0,ListNode **,8)){
+ListNode *q=it->prev;
+if(!(M2C_FIELD(q,s32 *,-0x54)>M2C_FIELD(obj,s32 *,0xA8)))break;
+it=q;
 }
-pos=(ListNode*)p;
+pos=it;
+}
 fn_802B1930(arg0+4,(void**)&pos,node);
 OSRestoreInterrupts(count);
 end=arg0+8;
@@ -2372,6 +2383,7 @@ s32 fn_802AFC20(const void *arg0, s32 arg1) {
     return fn_802AFB70(e.a, e.b, s);
 }
 #pragma dont_inline reset
+#pragma push
 #pragma scheduling off
 void fn_802AFCB0(void **arg0, void *arg1) {
     s32 off = ((s32 *) arg1)[4];
@@ -2380,7 +2392,7 @@ void fn_802AFCB0(void **arg0, void *arg1) {
         *arg0 = (char *) (off + (u32) arg1) + 8;
     }
 }
-#pragma scheduling reset
+#pragma pop
 
 void fn_802AFCD0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
