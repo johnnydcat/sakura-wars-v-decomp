@@ -6,8 +6,6 @@ extern s32 lbl_8056FF6C;
 extern void *lbl_805709A0;
 extern const f32 lbl_805731D0, lbl_805731D4, lbl_805731D8, lbl_805731DC;
 extern const f32 lbl_80573204;
-s32 fn_801CCFB4(void *, s32);
-static inline s32 ReadSize6CD64(void *stream) { return fn_801CCFB4(stream, 4); }
 typedef union ScriptWord16D1F8 { u64 v; struct { s32 hi, lo; } i; } ScriptWord16D1F8;
 typedef struct ScriptPair16D1F8 { s32 hi, lo; } ScriptPair16D1F8;
 static inline void AssignScriptPairA260(void *dst, const ScriptWord16D1F8 *src) {
