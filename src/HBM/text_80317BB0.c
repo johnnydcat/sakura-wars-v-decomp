@@ -2973,32 +2973,31 @@ M2C_UNK fn_8031C140(void) {
 }
 
 #pragma cplusplus on
-struct VHBM1C150A { virtual void s0(); virtual void s1(); virtual void s2(); virtual void *s3(s32, void *, s32); };
-struct VHBM1C150B { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(void *, void *); };
-struct VHBM1C150C { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void *s4(void *, void *); };
+struct VHBM1C150A { virtual void s0(); virtual void *s3(s32, void *, s32); };
+struct VHBM1C150B { virtual void s0(); virtual void s3(void *, void *); };
+struct VHBM1C150C { virtual void s0(); virtual void s1(); virtual void *s4(void *, void *); };
 struct VHBM1C150D {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(void *, s32);
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s17(void *, s32);
 };
 struct VHBM1C150E {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(void *); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(void *);
+    virtual void s12(); virtual void s13(); virtual void s16(void *);
+    virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20();
+    virtual void s21(void *);
 };
 struct VHBM1C150G {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void *s15(void *, s32);
+    virtual void s12(); virtual void *s15(void *, s32);
 };
-struct VHBM1C150H { virtual void s0(); virtual void s1(); virtual void s2(); virtual void *s3(); };
-struct VHBM1C150I { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(void *); };
+struct VHBM1C150H { virtual void s0(); virtual void *s3(); };
+struct VHBM1C150I { virtual void s0(); virtual void s3(void *); };
 struct VHBM1C150J {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
@@ -3006,8 +3005,7 @@ struct VHBM1C150J {
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
     virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(s32, s32, u16);
+    virtual void s24(); virtual void s25(); virtual void s28(s32, s32, u16);
 };
 #pragma cplusplus reset
 #pragma push
@@ -3066,8 +3064,12 @@ void fn_8031C150(void *arg0) {
                 M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x23C) = p;
             }
             o = M2C_FIELD(arg0, void **, 0x24C);
-            o2 = M2C_FIELD(M2C_FIELD(o, void **, 0), void *(**)(void *, s32, void *, s32), 0xC)(o, 0, *(void **) (data + 0x40 + i * 4), 0);
-            M2C_FIELD(M2C_FIELD(M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x23C), void **, 0), void *(**)(void *, void *, void *), 0xC)(M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x23C), o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus on
+            o2 = ((VHBM1C150A *) o)->s3(0, *(void **) (data + 0x40 + i * 4), 0);
+#pragma cplusplus reset
+#pragma cplusplus on
+            ((VHBM1C150B *) M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x23C))->s3(o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus reset
         }
     }
     p = fn_8031B6F0(0x24);
@@ -3078,8 +3080,12 @@ void fn_8031C150(void *arg0) {
         M2C_FIELD(arg0, void **, 0x238) = p;
     }
     o = M2C_FIELD(arg0, void **, 0x24C);
-    o2 = M2C_FIELD(M2C_FIELD(o, void **, 0), void *(**)(void *, s32, void *, s32), 0xC)(o, 0, M2C_FIELD(arg0, void **, 0xB0), 0);
-    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0), void *(**)(void *, void *, void *), 0xC)(M2C_FIELD(arg0, void **, 0x238), o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus on
+    o2 = ((VHBM1C150A *) o)->s3(0, M2C_FIELD(arg0, void **, 0xB0), 0);
+#pragma cplusplus reset
+#pragma cplusplus on
+    ((VHBM1C150B *) M2C_FIELD(arg0, void **, 0x238))->s3(o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus reset
     o = M2C_FIELD(arg0, void **, 0x238);
     o = M2C_FIELD(o, void **, 0x10);
     for (node = M2C_FIELD(o, void **, 0x14); node != (void *) ((u8 *) o + 0x14); node = M2C_FIELD(node, void **, 0)) {
@@ -3095,7 +3101,9 @@ void fn_8031C150(void *arg0) {
         strcpy(text, M2C_FIELD(arg0, char **, 0xB4));
         fn_8021C4B8(text, *(void **) (data + 0x1AC + M2C_FIELD(&pool[2 + i * 2], s32 *, 4) * 4));
         o = M2C_FIELD(arg0, void **, 0x24C);
-        o2 = M2C_FIELD(M2C_FIELD(o, void **, 0), void *(**)(void *, s32, void *, s32), 0xC)(o, 0, text, 0);
+#pragma cplusplus on
+        o2 = ((VHBM1C150A *) o)->s3(0, text, 0);
+#pragma cplusplus reset
         p = fn_8031B6F0(0x28);
         if (p != NULL) {
             if (p != NULL) {
@@ -3104,12 +3112,16 @@ void fn_8031C150(void *arg0) {
             M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x2C0) = p;
         }
         o = M2C_FIELD(arg0, void **, 0x238);
-        M2C_FIELD(p, void **, 0x24) = M2C_FIELD(M2C_FIELD(o, void **, 0), void *(**)(void *, void *, void *), 0x10)(o, o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus on
+        M2C_FIELD(p, void **, 0x24) = ((VHBM1C150C *) o)->s4(o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus reset
         M2C_FIELD(p, void **, 0x20) = fn_80326340(M2C_FIELD(o, void **, 0x14), *(s32 *) (data + 0x150 + M2C_FIELD(&pool[2 + i * 2], s32 *, 0) * 4));
         list = M2C_FIELD(p, void **, 0x20);
         for (node = M2C_FIELD(list, void **, 0x10); node != (void *) ((u8 *) list + 0x10); node = M2C_FIELD(node, void **, 0)) {
             type = M2C_FIELD(node, void **, 8);
-            M2C_FIELD(M2C_FIELD(type, void **, 0), void (**)(void *, void *, s32), 0x44)(type, M2C_FIELD(p, void **, 0x24), 0);
+#pragma cplusplus on
+            ((VHBM1C150D *) type)->s17(M2C_FIELD(p, void **, 0x24), 0);
+#pragma cplusplus reset
         }
         cv.w.lo = fn_80324310(M2C_FIELD(p, void **, 0x24));
         cv.w.hi = 0x43300000;
@@ -3120,7 +3132,9 @@ void fn_8031C150(void *arg0) {
         strcpy(text, M2C_FIELD(arg0, char **, 0xB4));
         fn_8021C4B8(text, *(void **) (data + 0x610 + M2C_FIELD(&pool[0x1A + i * 2], s32 *, 4) * 4));
         o = M2C_FIELD(arg0, void **, 0x24C);
-        o2 = M2C_FIELD(M2C_FIELD(o, void **, 0), void *(**)(void *, s32, void *, s32), 0xC)(o, 0, text, 0);
+#pragma cplusplus on
+        o2 = ((VHBM1C150A *) o)->s3(0, text, 0);
+#pragma cplusplus reset
         p = fn_8031B6F0(0x28);
         if (p != NULL) {
             if (p != NULL) {
@@ -3129,12 +3143,16 @@ void fn_8031C150(void *arg0) {
             M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x2F0) = p;
         }
         o = M2C_FIELD(arg0, void **, 0x238);
-        M2C_FIELD(p, void **, 0x24) = M2C_FIELD(M2C_FIELD(o, void **, 0), void *(**)(void *, void *, void *), 0x10)(o, o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus on
+        M2C_FIELD(p, void **, 0x24) = ((VHBM1C150C *) o)->s4(o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus reset
         M2C_FIELD(p, void **, 0x20) = fn_80326340(M2C_FIELD(o, void **, 0x14), *(s32 *) (data + 0x838 + M2C_FIELD(&pool[0x1A + i * 2], s32 *, 0) * 4));
         list = M2C_FIELD(p, void **, 0x20);
         for (node = M2C_FIELD(list, void **, 0x10); node != (void *) ((u8 *) list + 0x10); node = M2C_FIELD(node, void **, 0)) {
             type = M2C_FIELD(node, void **, 8);
-            M2C_FIELD(M2C_FIELD(type, void **, 0), void (**)(void *, void *, s32), 0x44)(type, M2C_FIELD(p, void **, 0x24), 0);
+#pragma cplusplus on
+            ((VHBM1C150D *) type)->s17(M2C_FIELD(p, void **, 0x24), 0);
+#pragma cplusplus reset
         }
         cv.w.lo = fn_80324310(M2C_FIELD(p, void **, 0x24));
         cv.w.hi = 0x43300000;
@@ -3145,7 +3163,9 @@ void fn_8031C150(void *arg0) {
         strcpy(text, M2C_FIELD(arg0, char **, 0xB4));
         fn_8021C4B8(text, *(void **) (data + 0x2F0 + i * 4));
         o = M2C_FIELD(arg0, void **, 0x24C);
-        o2 = M2C_FIELD(M2C_FIELD(o, void **, 0), void *(**)(void *, s32, void *, s32), 0xC)(o, 0, text, 0);
+#pragma cplusplus on
+        o2 = ((VHBM1C150A *) o)->s3(0, text, 0);
+#pragma cplusplus reset
         p = fn_8031B6F0(0x28);
         if (p != NULL) {
             if (p != NULL) {
@@ -3154,12 +3174,16 @@ void fn_8031C150(void *arg0) {
             M2C_FIELD((u8 *) arg0 + i * 4, void **, 0x418) = p;
         }
         o = M2C_FIELD(arg0, void **, 0x238);
-        M2C_FIELD(p, void **, 0x24) = M2C_FIELD(M2C_FIELD(o, void **, 0), void *(**)(void *, void *, void *), 0x10)(o, o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus on
+        M2C_FIELD(p, void **, 0x24) = ((VHBM1C150C *) o)->s4(o2, M2C_FIELD(arg0, void **, 0x24C));
+#pragma cplusplus reset
         M2C_FIELD(p, void **, 0x20) = fn_80326340(M2C_FIELD(o, void **, 0x14), *(s32 *) (data + 0x400 + i * 4));
         list = M2C_FIELD(p, void **, 0x20);
         for (node = M2C_FIELD(list, void **, 0x10); node != (void *) ((u8 *) list + 0x10); node = M2C_FIELD(node, void **, 0)) {
             type = M2C_FIELD(node, void **, 8);
-            M2C_FIELD(M2C_FIELD(type, void **, 0), void (**)(void *, void *, s32), 0x44)(type, M2C_FIELD(p, void **, 0x24), 0);
+#pragma cplusplus on
+            ((VHBM1C150D *) type)->s17(M2C_FIELD(p, void **, 0x24), 0);
+#pragma cplusplus reset
         }
         cv.w.lo = fn_80324310(M2C_FIELD(p, void **, 0x24));
         cv.w.hi = 0x43300000;
@@ -3182,7 +3206,9 @@ void fn_8031C150(void *arg0) {
             M2C_FIELD(p, void **, 4) = o;
             M2C_FIELD(p, s32 *, 0x14) = *(s32 *) lbl_80422F5C;
             if (o != NULL) {
-                M2C_FIELD(M2C_FIELD(o, void **, 0), void (**)(void *, void *), 0xC)(o, p);
+#pragma cplusplus on
+                ((VHBM1C150I *) o)->s3(p);
+#pragma cplusplus reset
             }
             fn_803311E0((u8 *) p + 8, 8);
             M2C_FIELD(p, void **, 0) = lbl_804229C8;
@@ -3192,7 +3218,9 @@ void fn_8031C150(void *arg0) {
         M2C_FIELD(arg0, void **, 0x250) = p;
     }
     o = M2C_FIELD(arg0, void **, 0x250);
-    M2C_FIELD(M2C_FIELD(o, void **, 0), void (**)(void *, void *), 0x40)(o, M2C_FIELD(arg0, void **, 0x238));
+#pragma cplusplus on
+    ((VHBM1C150E *) o)->s16(M2C_FIELD(arg0, void **, 0x238));
+#pragma cplusplus reset
     p = fn_8031B6F0(0x1F8);
     if (p != NULL) {
         if (p != NULL) {
@@ -3210,7 +3238,9 @@ void fn_8031C150(void *arg0) {
         }
     }
     o = M2C_FIELD(arg0, void **, 0x250);
-    M2C_FIELD(M2C_FIELD(o, void **, 0), void (**)(void *, void *), 0x54)(o, (u8 *) arg0 + 0x258);
+#pragma cplusplus on
+    ((VHBM1C150E *) o)->s21((u8 *) arg0 + 0x258);
+#pragma cplusplus reset
     config = M2C_FIELD(arg0, void **, 4);
     scale = M2C_FIELD(pool, f32 *, 0x2E4 / 4);
     factor = scale / M2C_FIELD(config, f32 *, 0x34);
@@ -3232,8 +3262,12 @@ void fn_8031C150(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x288) = matrix[11];
     for (i = 0; i < 3; i++) {
         o = M2C_FIELD(M2C_FIELD(arg0, void **, 0x238), void **, 0x10);
-        p = M2C_FIELD(M2C_FIELD(o, void **, 0), void *(**)(void *, void *, s32), 0x3C)(o, *(void **) (data + 0x9E4 + i * 4), 1);
-        type = M2C_FIELD(M2C_FIELD(p, void **, 0), void *(**)(void *), 0xC)(p);
+#pragma cplusplus on
+        p = ((VHBM1C150G *) o)->s15(*(void **) (data + 0x9E4 + i * 4), 1);
+#pragma cplusplus reset
+#pragma cplusplus on
+        type = ((VHBM1C150H *) p)->s3();
+#pragma cplusplus reset
         for (found = 0; type != NULL; type = M2C_FIELD(type, void **, 0)) {
             if (type == (void *) lbl_804E73D0) {
                 found = 1;
@@ -3247,7 +3281,9 @@ void fn_8031C150(void *arg0) {
                 scan++;
                 k++;
             }
-            M2C_FIELD(M2C_FIELD(p, void **, 0), void (**)(void *, s32, s32, u16), 0x70)(p, 0, 0, (u16) k);
+#pragma cplusplus on
+            ((VHBM1C150J *) p)->s28(0, 0, (u16) k);
+#pragma cplusplus reset
         }
     }
 }
