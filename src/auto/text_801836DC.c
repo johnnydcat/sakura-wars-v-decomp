@@ -7393,7 +7393,6 @@ void fn_80192608(void *arg0) {
  void **item;
  u32 needed,i,j,hits,k;
  s32 lookup;
- s32 id;
  s32 actorId;
  void *p,*data,*entry;
  if(!(lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0xA8):0)) return;
@@ -7415,7 +7414,7 @@ p=(void*)fn_8019F208((u8*)lbl_8056FFBC+0x64,6,0);
  if(count==needed) {
  hits=0;
  for(j=0,value=row;j<5;j++,value++) {
- id=*value;
+ s32 id=*value;
  item=items;
  for(k=0;k<count;k++,item++) {actorId=M2C_FIELD(*item,s32*,0x94); if(actorId==id) hits++;}
  }
@@ -22645,10 +22644,11 @@ void fn_801B0EA0(u8 *arg0) {
                 v[1] = *(f32 *)(arg0 + 0x2D0);
                 v[2] = *(f32 *)(arg0 + 0x2D4);
                 v[3] = *(f32 *)(arg0 + 0x2D8);
-                if (*(u8 **)((u8 *)lbl_8056FFBC + 0x50) != NULL) {
+                p = *(u8 **)((u8 *)lbl_8056FFBC + 0x50);
+                if (p != NULL) {
                     t = *(s32 *)((u8 *)lbl_8056FF68 + 8) + 0xB0;
-                    p = *(u8 **)(*(u8 **)((u8 *)lbl_8056FFBC + 0x50) + 0x40) +
-                        (((u32 *)lbl_8056FF68)[t] & 0xF) * 0x28;
+                    t = ((u32 *)lbl_8056FF68)[t] & 0xF;
+                    p = *(u8 **)(p + 0x40) + t * 0x28;
                 } else {
                     p = NULL;
                 }
@@ -29552,7 +29552,6 @@ void fn_801BFC14(s32 arg0) {
     void *p;
     void *obj;
     u32 count;
-    u8 *list;
     u32 i;
     u8 *ptr;
     s32 state;
@@ -29604,12 +29603,12 @@ void fn_801BFC14(s32 arg0) {
             if (M2C_FIELD(obj, s32 *, 0x2F20) != 0) {
                 is0 = fn_801C113C(self) == 0;
                 if (is0) {
-                    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
-                    list = (u8 *) lbl_8056FFBC + 0x228;
+                    obj = lbl_8056FFBC;
+                    count = M2C_FIELD(obj, u32 *, 0x3B4);
                     for (i = 0; i < count; i++) {
                         void *e;
                         s32 hit;
-                        e = (void *) M2C_FIELD(list, s32 *, i * 4);
+                        e = (void *) M2C_FIELD(obj, s32 *, 0x228 + i * 4);
 #pragma cplusplus on
                         hit = ((ActorVt *) self)->v43(e);
 #pragma cplusplus reset
@@ -29623,13 +29622,13 @@ void fn_801BFC14(s32 arg0) {
                         }
                     }
                 } else {
-                    count = M2C_FIELD(lbl_8056FFBC, u32 *, 0x3B4);
-                    list = (u8 *) lbl_8056FFBC + 0x228;
+                    obj = lbl_8056FFBC;
+                    count = M2C_FIELD(obj, u32 *, 0x3B4);
                     ptr = (u8 *) M2C_FIELD(self, void **, 0x8C) + 0x2F64;
                     for (i = 0; i < count; i++) {
                         void *e;
                         s32 hit;
-                        e = (void *) M2C_FIELD(list, s32 *, i * 4);
+                        e = (void *) M2C_FIELD(obj, s32 *, 0x228 + i * 4);
 #pragma cplusplus on
                         hit = ((ActorVt *) self)->v43(e);
 #pragma cplusplus reset
