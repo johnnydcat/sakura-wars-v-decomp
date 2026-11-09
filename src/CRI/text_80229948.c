@@ -44623,7 +44623,7 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
 
 #pragma use_lmw_stmw reset
 
-static inline s32 IsoSegLen_8028A7F0(register s8 *seps, register s8 *a) {
+static inline s32 IsoSegLen_8028A7F0(s8 *seps, s8 *a) {
     s32 len;
     for (len = 0; *a != 0; a++, len++) {
         s8 c = *a;
