@@ -11,10 +11,6 @@ static s32 s_saved74;
 static s32 s_saved78;
 static s32 s_saved7C;
 #pragma pop
-#pragma push
-#pragma sdata_threshold 0
-#pragma sbss_threshold 0
-#pragma pop
 static inline u32 AvgPel8025A8D0(u32 a, u32 b) {
  u32 x = a ^ b;
  u32 lo = (x & 0x01010101) + (a & b);
@@ -42611,12 +42607,13 @@ extern volatile s32 lbl_8048A028[];
 extern const s8 lbl_803D2208[];
 volatile s32 *s=lbl_8048A028;
 s32 sp8;
+u64 t;
 if(fn_8023D288((s8 *)lbl_803D2208,&sp8)==0) arg0=sp8;
 s[0]++;
 if(s[0]<=1 || s[1]!=arg0){
 s[1]=arg0;
-if(arg0==-1){ *(volatile s64 *)(s+2)=1; }
-else { *(volatile s64 *)(s+2)=(s64)(*(u32 *)0x800000F8>>2); }
+if(arg0==-1){ t=1; ((volatile u64 *)(s+2))[0]=t; }
+else { t=*(u32 *)0x800000F8>>2; ((volatile u64 *)(s+2))[0]=t; }
 }
 }
 #pragma opt_strength_reduction reset
