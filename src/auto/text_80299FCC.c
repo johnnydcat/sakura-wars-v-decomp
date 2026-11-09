@@ -1,5 +1,6 @@
 /* Functions from 0x80299FCC to 0x802A1080, found by decomp-toolkit. */
 #include "common.h"
+typedef void *Arg8029D000;
 static inline void InitMemberA0890(void *p) {
  extern u8 lbl_80415D10[];
  M2C_FIELD(p,s32 *,4)=0;
