@@ -44629,10 +44629,10 @@ s32 fn_8028A560(s32 arg0, s32 arg1, void *arg2) {
 
 static inline s32 IsoSegLen_8028A7F0(s8 *a, s8 *seps) {
     s32 len;
-    s8 *s;
     for (len = 0; *a != 0; a++, len++) {
+        s8 *s;
         for (s = seps; *s != 0; s++) {
-            if (*s == *a) {
+            if (*a == *s) {
                 return len;
             }
         }
