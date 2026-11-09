@@ -25,7 +25,7 @@ extern const Vec3 lbl_803C9750;
 
 #pragma push
 #pragma use_lmw_stmw on
-#pragma scheduling 750
+#pragma scheduling 601
 void fn_800746D4(void) {
     Entry *t = lbl_803E7FC0.entries;
     t[0].pos = lbl_803E7FC0.src[0];
