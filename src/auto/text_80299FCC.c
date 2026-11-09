@@ -178,14 +178,7 @@ static inline void ClearGroupList(GroupList *arg0) {
      link=&arg0->head;
    while(arg0->count!=0) {
     group=link->next;
-  if(group!=0) {
-  node=&group->head;
-  while(node!=group->head.prev) {
-  node=node->next;
-  if(node!=0 && node->func!=0) node->func(node->arg0,node->arg1,node->arg2);
- }
-        if(&group->count!=NULL)fn_802B1800(&group->count,0);
- }
+      if(group!=0) ClearGroup(group);
  fn_802B1960((s32)&arg0->count,(s32)group);
  }
  fn_80342570(arg0->handle,3);
