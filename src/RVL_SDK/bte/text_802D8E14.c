@@ -1538,14 +1538,11 @@ s32 fn_802DAD6C(void *arg0,s32 arg1,void *arg2,void *arg3) {
  void *memcpy(void*,const void*,u32);
  BtmPairingEvent event;
  void (*callback)(s32,void*);
- void *key;
  fn_802D8E14(&event,arg0);
  memcpy(event.name,arg2,31);
- key=arg3;
  event.name[31]=0;
- memcpy(event.key,key,16);
- event.hasKey=1;
- event.valid=1;
+ memcpy(event.key,arg3,16);
+ event.valid=event.hasKey=1;
  callback=M2C_FIELD(lbl_804D8B74,void(**)(s32,void*),0x50);
  if(callback)callback(3,&event);
  return 1;
@@ -1905,7 +1902,7 @@ void fn_802DBB18(void) {
 }
 
 #pragma push
-#pragma optimization_level 3
+#pragma scheduling 603
 void fn_802DBB50(void *arg0,u8 arg1,u8 arg2,void *arg3) {
  s16 *fn_802D5A20(s32);
  void fn_802D8E14(void*,void*);
@@ -8164,19 +8161,16 @@ u8 fn_802EB864(void *arg0, s32 arg1, u8 arg2, u8 arg3, s32 arg4, s32 arg5) {
 }
 #pragma pop
 #pragma push
+#pragma opt_common_subs off
+#pragma optimization_level 4
 #pragma scheduling 604
 u8 fn_802EB944(s32 a, BteArg944 b) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    u8 *p;
-    u16 len;
-    u16 off;
-    p = fn_802D5BC0(2);
+    u8 *p = fn_802D5BC0(2);
     if (!p) return 0;
-    len = 6;
-    off = 0;
-    *(u16 *)(p + 2) = len;
-    *(u16 *)(p + 4) = off;
+    M2C_FIELD(p, u16 *, 2) = 6;
+    M2C_FIELD(p, u16 *, 4) = 0;
     p[8] = 6;
     p[9] = 4;
     p[10] = 3;
@@ -8296,12 +8290,10 @@ s32 fn_802EC068(u16 a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommand
 s32 fn_802EC0E4(BteHandleC0E4 a,s8 b){
  void *fn_802D5BC0(s32); void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2);
- u8 *d;
  if(!p)return 0;
  p->len=6;
  p->offset=0;
- d=p->data;
- *d++=0x13;*d++=4;*d++=3;*d++=a;*d++=a>>8;*d=b;
+ p->data[0]=0x13;p->data[1]=4;p->data[2]=3;p->data[3]=a;p->data[4]=a>>8;p->data[5]=b;
  fn_802E96E8(p);
  return 1;
 }
@@ -8553,26 +8545,26 @@ s32 fn_802EC9DC(void *arg0, s8 arg1) {
 #pragma push
 #pragma scheduling reset
 #pragma push
-#pragma opt_lifetimes off
 #pragma scheduling 604
 s32 fn_802ECA8C(s32 arg0, u16 arg1) {
     void *fn_802D5BC0(s32);
     void fn_802E96E8(void *);
-    u8 *p;
+    BteCommandHeader *p;
+    u8 *pp;
 
-    p = fn_802D5BC0(2);
-    if (p == NULL) {
+    if ((p = fn_802D5BC0(2)) == NULL) {
         return 0;
     }
-    M2C_FIELD(p, u16 *, 2) = 7;
-    M2C_FIELD(p, s16 *, 4) = 0;
-    p[8] = 0xD;
-    p[9] = 8;
-    p[0xA] = 4;
-    p[0xB] = (u8) arg0;
-    p[0xC] = (u8) (arg0 >> 8);
-    p[0xD] = (u8) arg1;
-    p[0xE] = (u8) (arg1 >> 8);
+    p->len = 7;
+    p->offset = 0;
+    pp = p->data;
+    *pp++ = 0xD;
+    *pp++ = 8;
+    *pp++ = 4;
+    *pp++ = arg0;
+    *pp++ = arg0 >> 8;
+    *pp++ = arg1;
+    *pp++ = arg1 >> 8;
     fn_802E96E8(p);
     return 1;
 }
@@ -8870,22 +8862,31 @@ s32 fn_802ED41C(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
 #pragma scheduling 604
 #pragma dont_inline off
 #pragma inline on
-s32 fn_802ED4D8(s32 arg0,u16 arg1) {
- void *fn_802D5BC0(s32); void fn_802E96E8(void *);
- BteCommandPacket *p=fn_802D5BC0(2);
- if(!p)return 0;
- p->length=7;
- p->offset=0;
- p->opcodeLow=0x37;
- p->opcodeHigh=12;
- p->parameterLength=4;
- p->parameters[0]=arg0;
- p->parameters[1]=arg0>>8;
- p->parameters[2]=arg1;
- p->parameters[3]=arg1>>8;
- fn_802E96E8(p);
- return 1;
+#pragma push
+#pragma opt_lifetimes off
+#pragma scheduling 604
+s32 fn_802ED4D8(s32 arg0, u16 arg1) {
+    void *fn_802D5BC0(s32);
+    void fn_802E96E8(void *);
+    BteCommandPacket *p;
+    u8 *pp;
+    p = fn_802D5BC0(2);
+    if (p == NULL) return 0;
+    pp = (u8 *)(p + 0) + 8;
+    p->length = 7;
+    p->offset = 0;
+    *pp++ = 0x37;
+    *pp++ = 12;
+    *pp++ = 4;
+    *pp++ = arg0;
+    *pp++ = arg0 >> 8;
+    *pp++ = arg1;
+    *pp++ = arg1 >> 8;
+    fn_802E96E8(p);
+    return 1;
 }
+#pragma scheduling reset
+#pragma pop
 void fn_802ED56C(void *arg0,s32 arg1,u8 *arg2) {
 void fn_802E96E8(void *);
 u16 len=((u8)arg1*4-arg1)+4;
@@ -13222,14 +13223,13 @@ extern u8 lbl_804DC788[];
 s32 value;
 u16 i=0; s32 n;
 u8 *base,*p;
-u8 *ret;
 for(n=0;n<5;n++,i++) {
 base=lbl_804DC788+i*0xA4;
 p=base+0x68;
 if(base[0x69] && M2C_FIELD(p,s32*,0x6C)==0) {
 value=p[0xD];
 if(value==arg0) return p;
-if((arg0&1) && (s32)(arg0-1)==value) { ret=p; ++p[0xD]; return ret; }
+if((arg0&1) && (s32)(arg0-1)==value) { ++p[0xD]; return p; }
 }
 }
 return 0;
