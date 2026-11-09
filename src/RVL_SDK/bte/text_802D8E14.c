@@ -8379,7 +8379,6 @@ void fn_802EC640(u8 *p,u8 *a,u8 b) {
  fn_802E96E8(p);
 }
 
-#pragma scheduling 604
 s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
   void *fn_802D5BC0(s32); void fn_802E96E8(void*);
   u8 *q;
@@ -8391,7 +8390,6 @@ s32 fn_802EC6A0(BteCommandHeader *p,s32 a,s32 b,u32 c) {
   *q++=a;*q++=a>>8;*q++=b;*q++=b>>8;*q++=c;*q++=c>>8;
   fn_802E96E8(p);return 1;
 }
-#pragma scheduling reset
 #pragma push
 #pragma dont_inline off
 s32 fn_802EC754(void *arg0,s32 a,s32 b,s32 c,s32 d,u32 e) {
@@ -14680,7 +14678,7 @@ M2C_FIELD(buffer,u16 *,4)=9;
 p[1]=0x53;
 p[0]=bits|1|((arg1&255)<<2);
 p[2]=1;
-p[3]=fn_802FCEBC(3,p,p[1]);
+p[3]=fn_802FCEBC(3,p,0x53);
 M2C_FIELD(buffer,u16 *,2)=4;
 fn_802FD638(arg0,(s32)buffer);
 }
