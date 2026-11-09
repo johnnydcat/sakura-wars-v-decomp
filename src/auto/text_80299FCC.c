@@ -1274,7 +1274,8 @@ fn_80351AB0(fn_802A7B20()+0x354);
 #pragma opt_propagation reset
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-extern "C" M2C_UNK fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
+typedef M2C_UNK Ret8029B690;
+extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
 RangeNode *node;
@@ -2091,11 +2092,10 @@ block_4:
 
 #pragma push
 #pragma global_optimizer on
-f32 fn_8029D000(Arg8029D000 arg) {
+f32 fn_8029D000(Arg8029D000 arg0) {
  extern const f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
  extern const u8 lbl_803D5610[];
- const void *arg0 = arg;
  s32 phase;
  s8 value;
  f32 result;
@@ -2104,7 +2104,7 @@ f32 fn_8029D000(Arg8029D000 arg) {
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
- else if(phase<0x60) value=-(phase+lbl_803D5610)[-0x40];
+ else if(phase<0x60) value=-lbl_803D5610[phase-0x20-0x20];
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
  result*=M2C_FIELD(arg0,f32 *,0);
