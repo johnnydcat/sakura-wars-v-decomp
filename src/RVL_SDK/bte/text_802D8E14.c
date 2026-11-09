@@ -2039,6 +2039,7 @@ for(k=0;k<lbl_804D8B74[0x4D];k++){off=k*11;if(fn_802D8E48(lbl_804D8B74+off,arg3)
 }
 #pragma push
 #pragma global_optimizer off
+#pragma scheduling 602
 void fn_802DC2AC(s32 arg0, s32 arg1) {
  void fn_802DC6A4(void *);
  s32 fn_802E492C(void*,u8*); s32 fn_802E475C(u32,void*,BteLinkOptions*);
@@ -2091,6 +2092,7 @@ void fn_802DC2AC(s32 arg0, s32 arg1) {
  else if(selected==4) {options.flags=0;fn_802E475C(lbl_804D8B74[0x95],(void*)arg0,&options);}
  }
  }
+#pragma scheduling reset
 }
 #pragma pop
 #pragma scheduling 7400
