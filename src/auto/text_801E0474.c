@@ -4016,19 +4016,19 @@ s32 fn_801E8128(void *arg0, s32 arg1) {
  {void *ref=sp10;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return 1;
 }
 
-#pragma push
+extern s32 fn_801F1B7C();
+#pragma cplusplus on
 #pragma dont_inline on
 #pragma global_optimizer on
 #pragma use_lmw_stmw off
 #pragma opt_common_subs off
-void fn_801E8588(void *arg0,void *arg1){
+extern "C" void fn_801E8588(void *arg0,void *arg1){
 M2C_UNK fn_8001788C(void*,void*,...);
 M2C_UNK fn_803AC664(void*,void*,...);
 void fn_801EF154(s32,void**);
 s32 fn_8021C530(void*,void*);
 s32 fn_800A6B60(void);
 s32 fn_800A3B68(s32,s32,s32,s32,s32);
-s32 fn_801F1B7C();
 extern u8 lbl_803C6320[];
 extern void *lbl_8056FC10;
 s32 pos[4];
@@ -4038,11 +4038,11 @@ void *ref;
 s32 length=0;
 s32 value;
 void *name;
-text=(void*)length;
+text=0;
 fn_803AC664(&text,arg1);
 if(fn_801E9438(arg0,2)){fn_8001788C(arg0,lbl_803C6320+0x1D1,arg1);{void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return;}
 ref=text;
-if(ref)length=M2C_FIELD(ref,s32*,4);
+length=ref?M2C_FIELD(ref,s32*,4):0;
 if(!length){fn_8001788C(arg0,lbl_803C6320+0x1F1);{void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}return;}
 if((name=lbl_803C6320+0x206, ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name=lbl_803C6320+0x210, ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||(name=lbl_803C6320+0x21E, ((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),name))>>5))||((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4F8)?(u8*)M2C_FIELD(arg0,void**,0x4F8)+12:lbl_8056FC10)))>>5)){
 if(((u32)__cntlzw((u32)fn_8021C530((ref?(u8*)ref+12:lbl_8056FC10),(M2C_FIELD(arg0,void**,0x4F8)?(u8*)M2C_FIELD(arg0,void**,0x4F8)+12:lbl_8056FC10)))>>5))fn_803AC664((void**)((u8*)arg0+0x4F8),lbl_803C6320+0x22B);
@@ -4064,7 +4064,11 @@ M2C_FIELD(arg0,s32*,0x464)=fn_800A3B68(fn_800A6B60(),M2C_FIELD(arg0,s32*,0x460),
 fn_8001788C(arg0,lbl_803C6320+0x237,(text?(u8*)text+12:lbl_8056FC10));
 {void *ref=text;if(ref && --M2C_FIELD(ref,s32*,8)==0)fn_8037D0E8(ref,0);}
 }
-#pragma pop
+#pragma opt_common_subs reset
+#pragma use_lmw_stmw reset
+#pragma global_optimizer reset
+#pragma dont_inline reset
+#pragma cplusplus reset
 
 s32 fn_801E8A24(s32 arg0, s32 arg1) {
     return arg0 + (arg1 * 0x24) + 0x48C;
