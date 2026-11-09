@@ -17305,7 +17305,7 @@ s32 fn_800C51C8(void *arg0) {
 #pragma scheduling 750
 void *fn_800C51D0(void *arg0) {
 extern u8 lbl_803ECB00[];
-extern f32 lbl_80571F78;
+extern F32_71F78 lbl_80571F78;
 void *fn_8000D760(s32);
 void *obj;
 f32 value;
