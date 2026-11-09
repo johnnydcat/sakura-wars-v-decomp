@@ -89,7 +89,6 @@ struct VObj10_800B14F4 {
 static inline void VCall14_800B14F4(void *p) { ((VObj10_800B14F4 *)p)->v14(); }
 #pragma pop
 #pragma cplusplus reset
-static inline void CopyState3C8A48(void *dst,const s32 *src) { s32 a=src[0]; s32 b=src[1]; s32 c=src[2]; M2C_FIELD(dst,s32*,0x38)=b; M2C_FIELD(dst,s32*,0x34)=a; M2C_FIELD(dst,s32*,0x3C)=c; }
 static inline void CopyStateC8A48(void *dst,const void *src) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(src,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(src,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
 static inline void CopyStateOffC8A48(void *dst,const u8 *base,s32 off) { M2C_FIELD(dst,u64*,0x34)=M2C_FIELD(base+off,const u64*,0);M2C_FIELD(dst,s32*,0x3C)=M2C_FIELD(base+off,const s32*,8);M2C_FIELD(dst,s32*,0x4C)=0; }
 M2C_UNK fn_8001788C(s32,void*,...);
@@ -2583,6 +2582,8 @@ void *fn_800A6164(void *arg0) {
 }
 
 #pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
+#pragma use_lmw_stmw on
 void fn_800A6188(s32 arg0, void *arg1) {
 typedef struct { void *str; s32 value; s32 flags; } Val;
 void *fn_803AF448(void *);
@@ -2611,6 +2612,7 @@ s32 i;
 u8 *str;
 s32 len;
 s32 count,n,idx;
+u16 v16;
 s32 collection[4];
 Val t1f0,t1fa,t205,t20c,t160;
 s32 range[2];
@@ -2638,7 +2640,8 @@ t205.value=M2C_FIELD(arg0,s32*,0x38); t205.str=NULL; t205.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60+0x205),&t205);
 if(&t205.str) { ref=t205.str; if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(ref,0); }
 idx=M2C_FIELD(arg0,s32*,4);
-t20c.value=(u16)idx; t20c.str=NULL; t20c.flags=0;
+v16=(u16)idx;
+t20c.str=NULL; t20c.value=v16; t20c.flags=0;
 fn_803AF53C(ev,(s32)(lbl_803B8C60+0x20C),&t20c);
 if(&t20c.str) { ref=t20c.str; if(ref && --M2C_FIELD(ref,s32*,8)==0) fn_8037D0E8(ref,0); }
 fn_8009B1B0((void*)(arg0+0x20),ev,lbl_803B8C60+0x13E);
@@ -6010,7 +6013,7 @@ check5:
 }
 
 #pragma global_optimizer off
-M2C_UNK fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
+void fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
 M2C_UNK fn_80362950(void*); M2C_UNK fn_80363004(void*); M2C_UNK fn_80362BB0(void*); M2C_UNK fn_80362980(void*); M2C_UNK fn_80363074(void*); M2C_UNK fn_80362968(void*);
 M2C_UNK fn_8035E06C(void*,s32,s32); M2C_UNK fn_8039E28C();
 void fn_80360E3C(void); void fn_80360E18(s32); void fn_80360EA0(void);
