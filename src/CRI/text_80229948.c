@@ -1,6 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef s32 Ret80240B80;
+typedef s32 Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
 #pragma push
 #pragma sdata_threshold 0
@@ -14116,9 +14117,9 @@ M2C_UNK fn_80244D70(void) {
     extern const u8 lbl_803CE0E0[440];
     void fn_80244E00(const u8 *, ...);
     HookState *state = &lbl_80460E38;
-    HookCallback *cb = &state->callbacks[1];
+    HookCallback *cb;
 
-    if (cb->fn != NULL) {
+    if (state->callbacks[1].fn != NULL) {
         state->depth = state->depth - 1;
         if (state->depth == 0) {
             if (state->state != 1) {
@@ -14126,6 +14127,8 @@ M2C_UNK fn_80244D70(void) {
             }
             state->state = 0;
         }
+        cb = state->callbacks;
+        cb++;
         cb->fn(cb->arg);
     }
 }
@@ -16993,7 +16996,8 @@ void fn_8024B348(s32 *arg0, s32 *arg1) {
  s32 stride, inner, outer, extra, i, j, r;
  u32 w, a, b;
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
- stride=arg0[3]>>2;
+ w=arg0[3];
+ stride=(s32)w>>2;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner;i++) {
@@ -31821,11 +31825,10 @@ void fn_80270A2C(void *arg0, s32 *arg1, s32 *arg2) {
 
 #pragma global_optimizer on
 s64 fn_80270B2C(s32 arg0, u32 arg1, u32 arg2) {
-    s64 hi = arg1 > arg2;
+    s32 carry = arg1 > arg2;
 
-    hi += arg0;
     arg1 = arg2;
-    return (hi << 32) | arg1;
+    return (((s64) carry + arg0) << 32) | arg1;
 }
 #pragma global_optimizer reset
 
