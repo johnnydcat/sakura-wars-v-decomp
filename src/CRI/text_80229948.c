@@ -22137,10 +22137,10 @@ static inline void ClearTail_802559F8(s64 *p) {
 s32 fn_802559F8(void *arg0) {
     typedef s32 (*CreateFn)(void *, void *);
     typedef void (*BindFn)(s32, s32);
-    u8 *desc;
+    s32 h0, h1, h2, h3, h4, h5;
     s64 *a;
     s64 *b;
-    s32 h0, h1, h2, h3, h4, h5;
+    u8 *desc;
     s32 i;
 
     a = (s64 *) arg0;
@@ -22148,8 +22148,8 @@ s32 fn_802559F8(void *arg0) {
     for (i = 0; i < 17; i++) {
         a[i] = 0;
     }
-    for (i = 17; i < 34; i++) {
-        a[i] = 0;
+    for (i = 0; i < 17; i++) {
+        b[i] = 0;
     }
     for (i = 17; i < 34; i++) {
         b[i] = 0;
@@ -43618,7 +43618,6 @@ void fn_80288B94(void *arg0, s32 arg1, u8 *arg2) {
 }
 
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 void fn_80288C80(void *arg0,u8 *arg1,u8 *arg2) {
 extern s32 lbl_8048A698[];
 extern const f32 lbl_803D2500[];
