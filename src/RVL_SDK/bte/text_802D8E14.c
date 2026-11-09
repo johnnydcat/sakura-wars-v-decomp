@@ -14629,7 +14629,7 @@ fn_802FC0A0(a,b,0,c,d);
 
 #pragma opt_strength_reduction off
 void fn_802FB630(s32 a,s32 b,s32 c) {
-M2C_UNK fn_802FBED0(s32,s32,s32,s32);
+Ret802FBED0 fn_802FBED0(s32,s32,s32,s32);
 M2C_UNK fn_802FD1EC(void*,s32);
 void *p=fn_802F88B0(a,b);
 if(M2C_FIELD(p,u8*,2)!=2 || (u32)M2C_FIELD(p,u8*,0x68)!=4) return;
@@ -14932,7 +14932,7 @@ s32 fn_802FC0A0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  buffer=fn_802D5BC0(2);
  if(buffer) {
   M2C_FIELD(buffer,u16 *,4)=12;
-  p=buffer+8+M2C_FIELD(buffer,u16 *,4);
+  p=buffer+0x14;
   *p++=(arg2?2:0)|0x91;
   if(arg3==0) {
    *p++=3;
