@@ -12442,11 +12442,9 @@ typedef struct MemRegion19D {
 
 static inline u32 AllocRegion19D(MemRegion19D *r, u32 used) {
     u32 addr = 0;
-    u32 size = r->size;
-    if (size != 0) addr = used;
+    if (r->size != 0) addr = used;
     r->addr = addr;
-    size = (size + 0x3F) & ~0x3F;
-    return used + size;
+    return used + ((r->size + 0x3F) & ~0x3F);
 }
 
 
