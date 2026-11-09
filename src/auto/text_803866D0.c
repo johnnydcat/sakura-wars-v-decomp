@@ -699,6 +699,16 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
+static inline u64 SwapU64Local2(u64 v) {
+    union { u64 q; u32 w[2]; } r;
+    u32 a, b;
+    a = ((u32 *)&v)[0];
+    b = ((u32 *)&v)[1];
+    r.w[1] = __lwbrx(&a, 0);
+    r.w[0] = __lwbrx(&b, 0);
+    return r.q;
+}
+
 static inline u64 SwapU64(u64 v) {
     union {
         u64 q;
@@ -1256,12 +1266,13 @@ s32 fn_80387FCC(void *arg0, u8 *arg1) {
             } else if (type == 2 || type == 0x12) {
                 one = lbl_805758D0;
                 a = M2C_FIELD(arg0, f32 *, 0x20);
-                b = M2C_FIELD(arg0, f32 *, 0x24);
+                bb = M2C_FIELD(arg0, f32 *, 0x24);
+                b = bb;
                 aa = a * a;
-                bb = b * b;
                 M2C_FIELD(arg0, f32 *, 0x28) = aa;
                 M2C_FIELD(arg0, f32 *, 0x20) = one / a;
                 M2C_FIELD(arg0, f32 *, 0x24) = one / b;
+                bb *= b;
                 M2C_FIELD(arg0, f32 *, 0x2C) = bb;
             }
             M2C_FIELD(arg0, void **, 0x50) = arg1;
