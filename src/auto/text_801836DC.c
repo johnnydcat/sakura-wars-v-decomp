@@ -10,7 +10,7 @@ typedef void Ret801BC0DC;
 typedef void Ret801C8D28;
 typedef void Ret801C3E70;
 typedef void Ret801BC2B8;
-typedef s32 Ret801C548C;
+typedef void Ret801C548C;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -24334,10 +24334,7 @@ return 1;
 
 #pragma global_optimizer reset
 #pragma dont_inline on
-#pragma push
-#pragma opt_common_subs off
 #pragma opt_propagation off
-#pragma opt_dead_code off
 void *fn_801B49EC(void *arg0) {
     void *fn_801CD6E4(void *);
     void fn_8037EEDC(void *, s32, s32);
@@ -24349,17 +24346,15 @@ void *fn_801B49EC(void *arg0) {
     M2C_FIELD(o, void **, 0x10) = lbl_80406AE0;
     M2C_FIELD(o, s32 *, 0x7AC) = 0;
     M2C_FIELD(o, s32 *, 0x7B0) = 0;
-    p = o->pairs;
-    while (p < o->pairs + 9) {
+    for (p = o->pairs; p < o->pairs + 9; p++) {
         p->unk0 = 0;
         p->unk4 = 0;
-        p++;
     }
     fn_8037EEDC((u8 *) o + 0x98, 0, 0xF0);
     fn_8037EEDC((u8 *) o + 0x188, 0, 0xF0);
     return o;
 }
-#pragma pop
+#pragma opt_propagation reset
 
 void *fn_801B4B28(void *arg0, s32 arg1) {
     M2C_UNK fn_801CD74C(void *, s32);
