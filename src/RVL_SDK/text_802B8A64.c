@@ -11877,6 +11877,8 @@ void fn_802D6E30(void *arg0, void *node) {
     }
 }
 #pragma peephole reset
+#pragma push
+#pragma scheduling 604
 void fn_802D6F60(void) {
     extern u8 lbl_804AC628[];
     s32 OSEnableInterrupts(void);
@@ -11894,6 +11896,7 @@ void fn_802D6F60(void) {
     ((s32 *)(lbl_804AC628 + 4))[lbl_804AC628[0]] = OSEnableInterrupts();
     lbl_804AC628[0]++;
 }
+#pragma pop
 
 #pragma dont_inline off
 void fn_802D6FF0(void) {
