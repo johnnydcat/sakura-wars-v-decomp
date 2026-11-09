@@ -2609,7 +2609,8 @@ fn_8030A790(lbl_804E5DC0,fn_80306FB0);
 }
 #pragma pop
 
-#pragma scheduling 750
+#pragma scheduling reset
+#pragma scheduling 7400
 void fn_80306A30(u32 arg0) {
     void fn_80309DF0(s32 arg0, void (*arg1)(s32, s32));
     void fn_80304D30(void);
@@ -2621,6 +2622,7 @@ void fn_80306A30(u32 arg0) {
     extern u8 lbl_804E5E20[];
     extern s32 lbl_805704B4;
     extern s64 lbl_80570508;
+    extern u32 lbl_8057050C;
     extern s32 lbl_80570514;
 
     if (arg0 == 0x10) {
@@ -2628,16 +2630,20 @@ void fn_80306A30(u32 arg0) {
     } else if (arg0 == 0x20) {
         fn_80309DF0(0x01234569, (void (*)(s32, s32))fn_80304B20);
     } else if (arg0 & 1) {
-        lbl_80570508 = __OSGetSystemTime();
-        lbl_805704B4 = lbl_80570514 = 0;
+        u64 time = __OSGetSystemTime();
+        *(volatile u32 *)&lbl_8057050C = (u32) time;
+        ((u32 *)&lbl_80570508)[0] = (u32) (time >> 32);
+        lbl_80570514 = 0;
+        lbl_805704B4 = 0;
         OSCreateAlarm(lbl_804E5E20);
         OSSetAlarm(lbl_804E5E20, (u64)((*(u32 *)0x800000F8 / 4) / 1000 * 100), fn_803067E0);
     } else {
-        fn_803044A0(0x27, 0, 0);
-        DVDLowRequestError(fn_80304D30);
+        ((void (*)(s32, s32, s32))fn_803044A0)(0x27, 0, 0);
+        DVDLowRequestError((void (*)(void))fn_80304D30);
     }
 }
-#pragma scheduling reset
+#pragma scheduling 750
+#pragma scheduling 750
 
 void fn_80306B20(void) {
     M2C_UNK fn_8030C880(s32);
@@ -4169,18 +4175,30 @@ void fn_803097F0(u32 arg0) {
     extern void (*lbl_80570540[2])(s32, s32);
     extern u8 lbl_804E5EE0[];
     extern s32 lbl_8057053C;
+    void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    u8 *b0;
+    u8 *b1;
 
     if (arg0 == 0x80) {
-        lbl_8057053C = work->bufs[1].index;
-        if (fn_803473A0(work, 0x80, 0, fn_80309730, work->block) != 0 && lbl_80570540[0] != NULL) {
-            lbl_80570540[0](2, 0);
+        b1 = (u8 *) &work->bufs[1];
+        lbl_8057053C = M2C_FIELD(b1, u32 *, 0x18);
+        if (fn_803473A0(work, 0x80, 0, fn_80309730, work->block) != 0) {
+            cb = lbl_80570540[0];
+            if (cb != NULL) {
+                cb(2, 0);
+            }
         }
     } else {
-        work->bufs[0].index = 1;
-        if (fn_80347320(work, &work->bufs[0], 0x80, fn_80309470, work->block) != 0 &&
-            fn_80348000(work, fn_80309440, work->block) != 0 && lbl_80570540[0] != NULL) {
-            lbl_80570540[0](2, 0);
+        b0 = (u8 *) &work->bufs[0];
+        M2C_FIELD(b0, u32 *, 0x18) = 1;
+        if (fn_80347320(work, b0, 0x80, fn_80309470, work->block) != 0) {
+            if (fn_80348000(work, fn_80309440, work->block) != 0) {
+                cb = lbl_80570540[0];
+                if (cb != NULL) {
+                    cb(2, 0);
+                }
+            }
         }
     }
 }
@@ -5103,23 +5121,29 @@ return 0;
 return 1;
 }
 #pragma global_optimizer reset
+#pragma push
+#pragma global_optimizer off
 s32 fn_8030B5C0(s32 arg0, s32 arg1, void *arg2) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
+extern M2C_UNK lbl_804E61E0[24];
 extern s32 lbl_8056F780, lbl_8057055C, lbl_80570560;
 extern u8 *lbl_80570574;
 extern u8 lbl_80570558;
-extern M2C_UNK lbl_804E61E0[24];
 M2C_UNK OSReport(const void *, ...);
 s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
-char *messages;
+char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
-s32 result, index;
 DVDAsyncRequest *entry;
-messages=lbl_804210D0;
+u8 *base;
+s32 offset,index,result,next;
+s32 active;
+base=(u8*)lbl_804E6160;
+active=1;
 index=lbl_80570560;
-lbl_80570558=1;
-entry=(DVDAsyncRequest *)((u8 *)lbl_804E6160+(index<<5));
+lbl_80570558=active;
+offset=index<<5;
+entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5129,9 +5153,9 @@ if(entry->magic!=0xFEEBDAED) {
 OSReport(messages+0x2A8);
 while(1) {}
 }
-*(s32 *)((u8 *)lbl_804E6160+(index<<5))=(s32)arg2;
-entry->active=1;
-entry->busy=1;
+*(s32*)((u8*)lbl_804E6160+offset)=(s32)arg2;
+entry->active=active;
+entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
@@ -5148,6 +5172,7 @@ return 0;
 }
 return 1;
 }
+#pragma pop
 #pragma push
 #pragma global_optimizer off
 s32 fn_8030B760(s32 arg0, s32 arg1) {
@@ -8034,8 +8059,8 @@ s32 fn_803119E0(void) {
     s32 overlap;
     u32 aEnd;
     s32 d1;
-    u32 bEnd;
     u32 bStart;
+    u32 bEnd;
     u32 aStart;
     u32 same;
     s32 d2;
@@ -8057,8 +8082,8 @@ s32 fn_803119E0(void) {
     if (same == 2) {
         return 1;
     }
-    d2 = aEnd - bStart;
     d1 = bEnd - aStart;
+    d2 = aEnd - bStart;
     overlap = 0;
     if ((d1 > 0 && d2 > 0) || (d1 < 0 && d2 < 0)) {
         overlap = 1;
