@@ -25715,7 +25715,7 @@ void fn_801B7C8C(s32 arg) {
     typedef struct { f32 v[9]; } Sph;
     s32 fn_801887C4(void);
     s32 fn_801C128C(void *);
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     void fn_8039E5C8(void *, void *, void *);
     f32 fn_80377728(void *, void *);
     f32 fn_8036EC88(s32);
