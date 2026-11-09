@@ -5,7 +5,7 @@ typedef u8 BteArg944;
 typedef u16 BteHandleC0E4;
 typedef void *BteArg784C;
 typedef u32 BteArgE180;
-typedef M2C_UNK Ret802FBED0;
+typedef void Ret802FBED0;
 typedef const void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
@@ -13709,6 +13709,7 @@ default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C
 #pragma scheduling 750
 #pragma switch_tables on
 #pragma switch_tables on
+#pragma opt_lifetimes off
 void fn_802F9978(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     void fn_802D87A0(void *, const void *, u32);
@@ -17739,7 +17740,7 @@ void fn_802E7B34(s32 arg0, s32 arg1, s32 arg2) {
 void fn_802E7C30(void *arg0,u32 arg1) {
 void *fn_802E0E18(void*); u8 fn_802E8B20(void*); void fn_802E901C(void); void fn_802D8D90(void*,s16,s32);
 extern u8 lbl_8041C8B0[];
-u8 result; u8 *p=fn_802E0E18(arg0);
+u8 *p=fn_802E0E18(arg0); u8 result;
 if(lbl_804D8ED8[0x27C0]>=4U)fn_802D87C0((void*)0xD0003,lbl_8041C8B0,arg1,p?p[0x7F]:0);
 if(p) {
 if(arg1==0x23) {
@@ -17754,8 +17755,7 @@ M2C_FIELD(p,u32*,4)=0;
 } else {
 p[0x76]|=6;
 if(p[0x7F]==2) {
-p[0x7F]=0;
-result=fn_802E8B20(p);
+result=fn_802E8B20((p[0x7F]=0, p));
 if(result!=1 && M2C_FIELD(p,void(**)(void*,u32,u8),4)) {
 M2C_FIELD(p,void(**)(void*,u32,u8),4)(p+0x1C,M2C_FIELD(p,u32*,8),result);
 M2C_FIELD(p,u32*,4)=0;
