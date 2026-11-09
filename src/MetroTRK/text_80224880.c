@@ -1007,23 +1007,6 @@ u8 *fn_802253A4(u8 *arg0) {
     return arg0;
 }
 
-static inline u8 *fn_802253A4S(u8 *state, u8 *arg0) {
-    extern s32 lbl_805700A8;
-
-    if (arg0 >= (u8 *) lbl_805700A8) {
-        if (arg0 < (u8 *) lbl_805700A8 + 0x4000 && (M2C_FIELD(state, u32 *, 0x238) & 3)) {
-            return arg0;
-        }
-    }
-    if (arg0 < (u8 *) 0x03000000) {
-        return (u8 *) (((u32) arg0 & 0x3FFFFFFF) | 0x80000000);
-    }
-    if (arg0 >= (u8 *) 0x10000000 && arg0 < (u8 *) 0x1C000000) {
-        return (u8 *) (((u32) arg0 & 0x3FFFFFFF) | 0x90000000);
-    }
-    return arg0;
-}
-
 static inline void TRKCopyVector(u32 offset) {
     M2C_UNK fn_80224D90(void *, M2C_UNK);
     M2C_UNK fn_80224EF0(void *, const void *, M2C_UNK);
