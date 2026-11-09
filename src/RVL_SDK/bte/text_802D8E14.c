@@ -3399,9 +3399,9 @@ break;
 #pragma global_optimizer reset
 #pragma global_optimizer reset
 
-void fn_802DFB04(s16 arg0) {
+void fn_802DFB04(BtePacketTypes arg0) {
  extern u8 lbl_804D8ED8[];
- M2C_FIELD(lbl_804D8ED8,s16*,0x4C6)=arg0;
+ M2C_FIELD(lbl_804D8ED8,BtePacketTypes*,0x4C6)=arg0;
 }
 
 static inline u8 *BteFindLinkByAddr(void *addr) {
