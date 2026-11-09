@@ -1,10 +1,13 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 M2C_UNK fn_802D92C0(s32);
+#pragma push
+#pragma always_inline on
 static inline void BteSendEvt(u8 *p, u16 ev) {
  *(u16 *)p = ev;
  fn_802D92C0((s32)p);
 }
+#pragma pop
 typedef u8 BteArg944;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
@@ -1452,11 +1455,13 @@ void fn_802DA954(s32 arg0, s32 arg1, s32 arg2) {
 #pragma dont_inline on
 #pragma dont_inline on
 void fn_802DA994(u8 *arg0) {
-  s16 *fn_802D5A20(s32); M2C_UNK fn_802D92C0(s32); M2C_UNK fn_8021C474(void*,s32,s32);
-  u8 *p;
-  fn_802D92FC((s32)(lbl_804D8AF8+0x58));
-  p=(u8*)fn_802D5A20(0x110);
-  if(p) {fn_802D8E14(p+8,*(u8**)(lbl_804D8AF8+4)+2); fn_8021C474(p+14,(s32)(arg0+4),32); *(u16*)p=0x204; fn_802D92C0((s32)p);}
+#pragma dont_inline on
+ s16 *fn_802D5A20(s32); M2C_UNK fn_8021C474(void*,s32,s32);
+ u8 *p;
+ fn_802D92FC((s32)(lbl_804D8AF8+0x58));
+ p=(u8*)fn_802D5A20(0x110);
+#pragma dont_inline reset
+ if(p) {fn_802D8E14(p+8,*(u8**)(lbl_804D8AF8+4)+2); fn_8021C474(p+14,(s32)(arg0+4),32); BteSendEvt(p,0x204);}
 }
 #pragma dont_inline reset
 #pragma push
