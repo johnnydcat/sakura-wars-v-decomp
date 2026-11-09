@@ -11171,7 +11171,6 @@ s32 fn_802F3688(u32 arg0) {
 
 #pragma push
 #pragma scheduling 7400
-#pragma global_optimizer off
 void fn_802F36F8(void *arg0) {
 #pragma push
 #pragma optimization_level 3
@@ -17168,26 +17167,26 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     u8 *p;
     u8 type;
     arg0[0]=9;
-    arg0[1]=M2C_FIELD(arg1,u16*,8)>>8;
-    arg0[2]=M2C_FIELD(arg1,u16*,8);
-    type=M2C_FIELD(arg1,u8*,10);
+    arg0[1]=M2C_FIELD((const u32*)arg1,u16*,8)>>8;
+    arg0[2]=M2C_FIELD((const u32*)arg1,u16*,8);
+    type=M2C_FIELD((const u32*)arg1,u8*,10);
     switch(type) {
     case 4: case 6: case 7: case 8:
         arg0[3]=(type<<3)|5;
-        arg0[4]=arg1[0];
+        arg0[4]=((const u32*)arg1)[0];
         p=arg0+5;
-        for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
+        for(i=0;i<(s32)((const u32*)arg1)[0];i++) *p++=M2C_FIELD((const u32*)arg1,u8**,4)[i];
         return p;
     }
-    switch(arg1[0]) {
+    switch(((const u32*)arg1)[0]) {
     case 1: arg0[3]=type<<3; p=arg0+4; break;
     case 2: arg0[3]=(type<<3)|1; p=arg0+4; break;
     case 4: arg0[3]=(type<<3)|2; p=arg0+4; break;
     case 8: arg0[3]=(type<<3)|3; p=arg0+4; break;
     case 16: arg0[3]=(type<<3)|4; p=arg0+4; break;
-    default: arg0[3]=(type<<3)|5; arg0[4]=arg1[0]; p=arg0+5; break;
+    default: arg0[3]=(type<<3)|5; arg0[4]=((const u32*)arg1)[0]; p=arg0+5; break;
     }
-    for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
+    for(i=0;i<(s32)((const u32*)arg1)[0];i++) *p++=M2C_FIELD((const u32*)arg1,u8**,4)[i];
     return p;
 }
 #pragma scheduling reset
