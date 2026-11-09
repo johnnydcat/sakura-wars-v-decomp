@@ -10278,11 +10278,10 @@ s32 fn_802D3D50(void *arg0,s32 arg1,void *arg2) {
 }
 
 static inline s32 ArchiveLower(s32 ch, u8 *loc) {
-    s32 c = ch;
     BOOL big = TRUE;
-    if ((u32)c <= 0xFF) big = FALSE;
-    if (big) return c;
-    return M2C_FIELD(loc, u8 **, 0x10)[c];
+    if ((u32)ch <= 0xFF) big = FALSE;
+    if (big) return ch;
+    return M2C_FIELD(loc, u8 **, 0x10)[ch];
 }
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
