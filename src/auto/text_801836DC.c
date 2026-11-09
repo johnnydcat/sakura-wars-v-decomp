@@ -36473,7 +36473,6 @@ void fn_801CFC7C(void *arg0)
     fn_80362428(vtx, 4, 1);
     fn_800AEDE4(state, -1);
   }
-#pragma opt_branch_folding reset
 }
 
 #pragma optimization_level 2
