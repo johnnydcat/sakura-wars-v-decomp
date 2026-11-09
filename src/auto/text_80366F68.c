@@ -9604,7 +9604,7 @@ f32 fn_803787CC(void *,void *,void *);
 f32 fn_8037872C(const void *,const void *);
 f32 fn_80377728(const void *,const void *);
 f32 fn_80377790(void *,void *,f32 *);
-s32 fn_80379434(s32,s32);
+s32 fn_80379434();
 f32 fn_8039DF18(f32);
 M2C_UNK fn_803A1010(void *,void *);
 f32 fn_803A10FC(f32 *,f32 *);
