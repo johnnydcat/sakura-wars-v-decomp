@@ -1256,13 +1256,10 @@ void fn_802DA2BC(void *arg0){
  if(p){*p=0x207;fn_802D92C0((s32)p);}
 }
 
-static inline void fn_802DA30C_start(u8 *timer, void (*cb)(void), s32 ms) {
-    void fn_802D92DC(s32,s32,s32);
-    M2C_FIELD(timer, void (**)(void), 8) = cb;
-    fn_802D92DC((s32)timer, 0, ms);
-}
-
 #pragma push
+#pragma dont_inline on
+#pragma peephole off
+#pragma global_optimizer off
 
 void fn_802DA30C(void *arg0){
  void fn_802DA750(void);
@@ -2472,7 +2469,7 @@ void fn_802DD2B4(void *arg0, void *arg1) {
     void fn_802DEC00(void);
     void fn_802D90D4(u32, u32, u32);
     u8 *str = lbl_8041ABA8;
-    u8 evB[10];
+    u8 evB[8];
     u8 evC[8];
     u8 evA[10];
     u8 *msg;
@@ -2502,7 +2499,7 @@ void fn_802DD2B4(void *arg0, void *arg1) {
         switch (M2C_FIELD(arg1, s32 *, 8)) {
         case 0: v = 0; break;
         case 1: case 2: case 3: case 4: v = (u8)M2C_FIELD(arg1, s32 *, 8); break;
-        case 15: default: v = 5; break;
+        default: v = 5; break;
         }
         evA[0] = v;
         M2C_FIELD(lbl_804D8CA8, void (**)(u16, u8 *), 0x224)(M2C_FIELD(arg0, u16 *, 0x10), evA);
@@ -2515,7 +2512,7 @@ void fn_802DD2B4(void *arg0, void *arg1) {
         switch (M2C_FIELD(arg1, s32 *, 8)) {
         case 0: v = 0; break;
         case 1: case 2: case 3: case 4: v = (u8)M2C_FIELD(arg1, s32 *, 8); break;
-        case 15: default: v = 5; break;
+        default: v = 5; break;
         }
         evB[0] = v;
         M2C_FIELD(lbl_804D8CA8, void (**)(u16, u8 *), 0x224)(M2C_FIELD(arg0, u16 *, 0x10), evB);
