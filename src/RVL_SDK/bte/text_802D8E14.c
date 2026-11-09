@@ -2374,9 +2374,11 @@ M2C_UNK memset(void*,s32,s32); void fn_802DE3E0(void*,s32,void*); void fn_802DEA
 s32 fn_802EEB70(u32); u32 fn_802EEC38(u32); s32 fn_802EEE7C(void*,u8);
 extern u8 lbl_8041AC80[],lbl_8041ACA0[],lbl_804D8CA8[],lbl_8056F6F8[8];
 u8 event[8];u8 status;
+u8 *dst,*src;
 if((u8)lbl_80570448>=5U)fn_802D87A0((void*)0x504,lbl_8041AC80,*arg1);
-#pragma scheduling 7450
-memset(event,0,8);event[7]=arg0[0x16];fn_802D8E14(event,arg0+8);
+memset(event,0,8);
+dst=event; src=arg0+8;
+event[7]=arg0[0x16];fn_802D8E14(dst,src);
 status=*arg1;
 if(!status) {
 if(!arg0[0x19]){
@@ -2391,7 +2393,6 @@ fn_802DE3E0(arg0,0x1701,0);
 if(!arg0[0x15]&&!arg0[0x19])fn_802DEA70(arg0);
 fn_802DEC00();
 }
-#pragma scheduling reset
 }
 #pragma pop
 #pragma global_optimizer reset
@@ -11169,8 +11170,10 @@ s32 fn_802F3688(u32 arg0) {
 }
 
 #pragma push
-#pragma scheduling 7400
+#pragma scheduling 604
 void fn_802F36F8(void *arg0) {
+#pragma push
+#pragma optimization_level 3
     void fn_802F1CB0(void *, u32, void *);
     void fn_802F541C(void *);
     s32 fn_802E822C(s32, BteArg822C);
@@ -11203,22 +11206,23 @@ void fn_802F36F8(void *arg0) {
         }
         if (M2C_FIELD(arg0, void **, 8) == NULL) {
             u8 r = (u8)fn_802E822C(M2C_FIELD(arg0, u16 *, 0x28), 0x13);
-            s32 v;
+            u16 v;
             if (r == 1) {
+                M2C_FIELD(arg0, s32 *, 4) = 5;
                 v = 0x1E;
-                M2C_FIELD(arg0, s32 *, 4) = 5;
             } else if (r == 0) {
-                v = 0xFFFF;
                 M2C_FIELD(arg0, s32 *, 4) = 5;
+                v = 0xFFFF;
             } else {
                 v = 1;
             }
-            if ((u16)v == 0xFFFF) return;
-            fn_802D8D90((u8 *)arg0 + 0x10, 2, (u16)v);
+            if (v == 0xFFFF) return;
+            fn_802D8D90((u8 *)arg0 + 0x10, 2, v);
         } else {
             fn_802F3974(arg0, 0, 0);
         }
     }
+#pragma pop
 }
 #pragma pop
 
@@ -17154,6 +17158,8 @@ u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
 #pragma global_optimizer off
 #pragma opt_store_scheduling off
 #pragma global_optimizer off
+#pragma opt_strength_reduction on
+#pragma global_optimizer off
 u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     s32 i;
     u8 *p;
@@ -17181,6 +17187,8 @@ u8 *fn_80301FD0(u8 *arg0, u32 *arg1) {
     for(i=0;i<(s32)arg1[0];i++) *p++=M2C_FIELD(arg1,u8**,4)[i];
     return p;
 }
+#pragma opt_strength_reduction off
+#pragma global_optimizer reset
 #pragma opt_store_scheduling reset
 #pragma global_optimizer reset
 #pragma scheduling reset
