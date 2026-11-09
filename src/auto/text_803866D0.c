@@ -17386,32 +17386,24 @@ s32 fn_803A9860(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
 }
 
 #pragma scheduling 7400
-s32 fn_803A9AE4(s32 arg0, s32 arg1, void *arg2, u8 *arg3) {
-    typedef struct {
-        u8 pad[6];
-        u8 count;
-        u8 pos;
-        u8 *entries;
-    } AttrEntry;
+s32 fn_803A9AE4(s32 arg0, s32 arg1, const void *arg2, u8 *arg3) {
     s32 fn_803A9860(s32, s32, s32, u8 *);
-    AttrEntry *a;
     u8 *p;
     s32 i;
     s32 result;
     s32 v;
 
-    a = arg2;
-    p = a->entries;
-    a->pos = 0;
-    result = a->count;
-    for (i = 0; i < a->count; i++, p += 8) {
+    p = M2C_FIELD(arg2, u8 **, 8);
+    M2C_FIELD(arg2, u8 *, 7) = 0;
+    result = M2C_FIELD(arg2, u8 *, 6);
+    for (i = 0; i < M2C_FIELD(arg2, u8 *, 6); i++, p += 8) {
         v = M2C_FIELD(p, s32 *, 4);
         if (v != 0) {
             result = i;
             if (fn_803A9860(arg0, arg1, v, arg3) == 0) {
                 return -1;
             }
-            a->pos++;
+            M2C_FIELD(arg2, u8 *, 7)++;
         }
     }
     return result;
