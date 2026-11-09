@@ -5,6 +5,7 @@ extern const u8 lbl_80571B80[8];
 extern const s32 lbl_80575CA0[2];
 extern void *memset(void *, int, unsigned long);
 #pragma function_align 4
+typedef s32 Arg8009D604;
 typedef struct Entry8009BC { s32 key0, key4; void *obj; u8 padC[8]; struct Entry8009BC *next; } Entry8009BC;
 typedef struct {
     u8 unk00[0x14];
@@ -1470,7 +1471,7 @@ void fn_8009B1B0(Variant *arg0,void *arg1,const char *arg2) {
  c2: {
  PushString8009B1B0(root,VariantFormatString(arg0));
  PushInt8009B1B0(root,arg0->unk8);
- PushIntRev8009B1B0(arg0->unkC,root);
+ PushInt8009B1B0(root,arg0->unkC);
  }
 }
 #pragma dont_inline reset
@@ -2287,16 +2288,13 @@ extern "C" s32 fn_8000ED4C(const char *,...);
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
 #pragma opt_loop_invariants off
-extern "C" s32 fn_8009D604(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
+extern "C" s32 fn_8009D604(const s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
  extern const char lbl_803B8AD8[];
- s32 count;
- s32 offset;
- s32 hash;
- count=((s32*)arg0)[1];
- offset=0;
- hash=(arg1+(arg1>>8))%17;
+ s32 count=M2C_FIELD(arg0,const s32*,4);
+ s32 offset=0;
+ s32 hash=(arg1+(arg1>>8))%17;
  for(s32 i=0;i<count;++i,offset+=0x54){
- u8 *entry=((u8**)arg0)[0]+offset;
+ u8 *entry=M2C_FIELD(arg0,u8**,0)+offset;
  u32 key=M2C_FIELD(entry,u32*,8);
  if(key){
  s32 range=0;
