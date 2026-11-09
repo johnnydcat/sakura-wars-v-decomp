@@ -4734,9 +4734,8 @@ s32 fn_800F6230(s32 self, void *arg1, s32 arg2, s32 arg3) {
     actor = M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), void **, 0x46C);
     if (arg3 != 0) {
         idx = fn_800F6AA4(arg0);
-        if (idx < 0 || idx >= 3 || idx == 3) {
-            idx = 0;
-        }
+        if (idx < 0) idx = 0;
+        if (idx > 2) idx = 0;
         n = idx + 0x47;
         M2C_FIELD(arg0, s32 *, 0x3C) = n;
         if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x2C), s32 *, 0x94) == 0x138C) {
