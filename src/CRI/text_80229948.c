@@ -12684,6 +12684,15 @@ void fn_80242124(void *arg0, s32 arg1, s32 arg2) {
     fn_80244CD8();
 }
 
+static inline void HookDiscardActive(void *arg0, s32 arg1, s32 arg2) {
+    void (*callback)(s32,s32);
+    if (M2C_FIELD(arg2,s32 *,0) == 0) return;
+    if (arg1 == 0 || arg1 == 1) return;
+    M2C_FIELD(arg2,s32 *,4) = 0;
+    M2C_FIELD(arg2,s32 *,0) = 0;
+    callback = M2C_FIELD(arg0,void (**)(s32,s32),0x1C);
+    if (callback != 0) callback(M2C_FIELD(arg0,s32 *,0x20), -3);
+}
 #pragma global_optimizer off
 void fn_8024217C(void *arg0, s32 arg1, s32 arg2) {
 void fn_80244D04(void *);
