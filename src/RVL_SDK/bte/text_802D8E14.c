@@ -11170,7 +11170,7 @@ s32 fn_802F3688(u32 arg0) {
 }
 
 #pragma push
-#pragma scheduling 750
+#pragma scheduling 7400
 void fn_802F36F8(void *arg0) {
     void fn_802F1CB0(void *, u32, void *);
     void fn_802F541C(void *);
@@ -11203,10 +11203,8 @@ void fn_802F36F8(void *arg0) {
             }
         }
         if (M2C_FIELD(arg0, void **, 8) == NULL) {
-            u8 r;
-            s32 v;
-            v = fn_802E822C(M2C_FIELD(arg0, u16 *, 0x28), 0x13);
-            r = (u8)v;
+            u8 r = (u8)fn_802E822C(M2C_FIELD(arg0, u16 *, 0x28), 0x13);
+            u16 v;
             if (r == 1) {
                 M2C_FIELD(arg0, s32 *, 4) = 5;
                 v = 0x1E;
@@ -11216,8 +11214,8 @@ void fn_802F36F8(void *arg0) {
             } else {
                 v = 1;
             }
-            if ((u16)v == 0xFFFF) return;
-            fn_802D8D90((u8 *)arg0 + 0x10, 2, (u16)v);
+            if (v == 0xFFFF) return;
+            fn_802D8D90((u8 *)arg0 + 0x10, 2, v);
         } else {
             fn_802F3974(arg0, 0, 0);
         }
