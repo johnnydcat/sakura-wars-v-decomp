@@ -264,7 +264,7 @@ static inline void BteSetHdr802E(BteCommandHeader *p, u16 len, u16 offset) {
 }
 extern u8 lbl_804D89B0[136], lbl_804DB6A0[944];
 typedef struct BteFlowSpec { u32 words[6]; } BteFlowSpec;
-typedef const BteFlowSpec Arg802E616C;
+typedef BteFlowSpec Arg802E616C;
 typedef struct BteFlowSpecFields { u8 qos_flags; u8 service_type; u32 token_rate; u32 token_bucket_size; u32 peak_bandwidth; u32 latency; u32 delay_variation; } BteFlowSpecFields;
 typedef struct BteWordPair { u32 first, second; } BteWordPair;
 typedef struct BteWordQuad { u32 w[4]; } BteWordQuad;
@@ -8249,7 +8249,7 @@ s32 fn_802EBFD8(s32 a,u16 b){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteC
 #pragma global_optimizer reset
 #pragma global_optimizer on
 #pragma scheduling 604
-s32 fn_802EC068(u16 a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);BteCommandHeader *p;if(!(p=fn_802D5BC0(2)))return 0;p->len=5;p->offset=0;p->data[0]=0x11;p->data[1]=4;p->data[2]=2;p->data[3]=a;p->data[4]=a>>8;fn_802E96E8(p);return 1;}
+s32 fn_802EC068(u16 a){void *fn_802D5BC0(s32);void fn_802E96E8(void*);u8 *p;if(!(p=fn_802D5BC0(2)))return 0;*(u16*)(p+2)=5;*(u16*)(p+4)=0;p[8]=0x11;p[9]=4;p[10]=2;p[11]=a;p[12]=a>>8;fn_802E96E8(p);return 1;}
 #pragma scheduling reset
 #pragma global_optimizer reset
 
@@ -8300,24 +8300,23 @@ u8 fn_802EC248(void *arg0) {
 #pragma dont_inline reset
 #pragma pop
 #pragma scheduling 604
-#pragma dont_inline off
-#pragma inline on
 u8 fn_802EC2E8(u16 arg0) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  BteCommandHeader *p=fn_802D5BC0(2);
+ u8 *d;
  if(!p)return 0;
- BteSetHdr802E(p,5,0);
- p->data[0]=27;
- p->data[1]=4;
- p->data[2]=2;
- p->data[3]=arg0;
- p->data[4]=arg0>>8;
+ p->len=5;
+ p->offset=0;
+ d=p->data;
+ *d++=27;
+ *d++=4;
+ *d++=2;
+ *d++=arg0;
+ *d=arg0>>8;
  fn_802E96E8(p);
  return 1;
 }
-#pragma inline reset
-#pragma dont_inline reset
 #pragma scheduling reset
 #pragma scheduling 604
 u8 fn_802EC364(u16 arg0) {
@@ -8326,14 +8325,14 @@ u8 fn_802EC364(u16 arg0) {
  u8 *pp;
  u16 *p=fn_802D5BC0(2);
  if(!p)return 0;
- pp=(u8*)p+8;
  p[1]=5;
  p[2]=0;
- *pp++=29;
- *pp++=4;
- *pp++=2;
- *pp++=arg0;
- *pp=arg0>>8;
+ pp=(u8*)p;
+ pp[8]=29;
+ pp[9]=4;
+ pp[10]=2;
+ pp[11]=arg0;
+ pp[12]=(arg0>>8)&0xFF;
  fn_802E96E8(p);
  return 1;
 }
@@ -8952,9 +8951,8 @@ s32 fn_802ED720(u16 arg0) {
     if (p == NULL) {
         return 0;
     }
-    M2C_FIELD(p, u32 *, 0) = M2C_FIELD(p, u32 *, 0);
     M2C_FIELD(p, u16 *, 2) = 5;
-    M2C_FIELD(p, u16 *, 4) = 0;
+    M2C_FIELD(p, u16 *, 4) = (u16) (arg0 >> 16);
     M2C_FIELD(p, u8 *, 8) = 3;
     M2C_FIELD(p, u8 *, 9) = 0x14;
     M2C_FIELD(p, u8 *, 0xA) = 2;
