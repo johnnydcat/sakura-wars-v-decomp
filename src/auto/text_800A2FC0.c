@@ -7212,7 +7212,7 @@ s32 *fn_800BE5A4(s32 *);
 s32 *cur;
 u8 *table;
 u32 end;
-u32 b,offset,size;
+u32 offset,b,a,size;
 void *p;
 s32 index;
 s32 count=fn_800BE65C(arg1);
@@ -7227,25 +7227,21 @@ if(!M2C_FIELD(arg0,s32 *,0x50)) goto fail;
 table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x4C),(s32)table,M2C_FIELD(arg0,s32 *,0x44)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x50),(s32)table+M2C_FIELD(arg0,s32 *,0x44)*4,M2C_FIELD(arg0,s32 *,0x44)*4);
-b=arg1[2];
+a=arg1[1];b=arg1[2];
 offset=b<<24;
 offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
 offset=((b>>8)&0xff00)|(offset&0xffff00ff);
 offset=(b>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
-size=(((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00))|(((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000));
+size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
 end=size+(u32)cur;
-for(index=0;cur && (u32)cur<end;) {
-if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
-else {
+for(index=0;cur && (u32)cur<end;index+=4,cur=fn_800BE5A4(cur)) {
+if(*cur==0x4E554C4C) { M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0; continue; }
 p=fn_8000D760(0x48);
 if(p) p=fn_80370FFC(p,(s32)cur,M2C_FIELD(M2C_FIELD(arg0,void **,0x50),u32 *,index)&1);
 M2C_FIELD(M2C_FIELD(arg0,void **,0x48),void **,index)=p;
 p=M2C_FIELD(M2C_FIELD(arg0,void **,0x48),void **,index);
 if(!p || (M2C_FIELD(p,u32 *,4)&0x40000000)) goto fail;
-}
-index+=4;
-cur=fn_800BE5A4(cur);
 }
 return 1;
 fail:
@@ -10562,6 +10558,7 @@ void fn_800B7358(void) {
 
 }
 
+#pragma scheduling 750
 s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     void fn_8039E2A8(s32, void *, void *);
     u8 *p = arg0;
@@ -10573,7 +10570,7 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
     if (M2C_FIELD(arg1, s32 *, 0x34) != 0) {
         return 0;
     }
-    for (i = 0; i < 2; p += 8, arg3 += 2) {
+    for (i = 0; i < 2; i++) {
         for (j = 0; j < 2; j++) {
             c = M2C_FIELD(arg1, u32 *, 0x30);
             if (c != 0xFFFFFFFF) {
@@ -10586,11 +10583,13 @@ s32 fn_800B735C(void *arg0, void *arg1, s32 arg2, u32 *arg3) {
                 arg3[j] = ((u32 *)(p + 0x84))[j];
             }
         }
-        i++;
+        p += 8;
+        arg3 += 2;
     }
     fn_8039E2A8(arg2, (u8 *)arg0 + 0x14, arg1);
     return 1;
 }
+#pragma scheduling reset
 
 void fn_800B74E0(void *arg0, void *arg1) {
     M2C_UNK fn_8039EBA4(void *);
@@ -18487,7 +18486,7 @@ s32 fn_800C79B4(void *arg0) {
  M2C_UNK fn_8000D82C(s32);
  s32 fn_8001B544(s32);
  M2C_UNK fn_8037EEDC(s32,u8,s32);
- void **array;
+ register void **array;
  void *self;
  void *group;
  u32 count;
@@ -18513,7 +18512,7 @@ s32 fn_800C79B4(void *arg0) {
  {void **out=array;
  s32 offset;
  u32 i;
- for(offset=0,i=0;i<count;i++,out++,offset+=4) {
+ for(offset=0,i=0;i<count;offset+=4,out++,i++) {
  if(i>=M2C_FIELD(M2C_FIELD(group,void**,0x14),u32*,0x14))item=0;
  else item=M2C_FIELD(M2C_FIELD(group,void**,0x18),void**,offset);
  found=fn_800C7494(self,item);
@@ -19834,7 +19833,7 @@ extern "C" void fn_800CA540(void *arg0) {
 #pragma dont_inline on
 s32 fn_8000C308(void);
 extern BteLblType lbl_803ECB90;
-u8 *table=(u8 *)lbl_803ECB90;
+Triple *table=lbl_803ECB90;
 switch(M2C_FIELD(arg0,s32 *,0x4C)) {
 case 0:
 fn_800C9F20(M2C_FIELD(arg0,void **,0x5C),4,-1);
@@ -19843,17 +19842,17 @@ break;
 case 1:
 switch(fn_800C9FA4(M2C_FIELD(arg0,void **,0x5C))) {
 case 1:
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)(table+0x30);
+M2C_FIELD(arg0,Triple *,0x34)=table[4];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 3:
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)(table+0x3C);
+M2C_FIELD(arg0,Triple *,0x34)=table[5];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 case 2:
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)(table+0x48);
+M2C_FIELD(arg0,Triple *,0x34)=table[6];
 M2C_FIELD(arg0,s32 *,0x4C)=0; break;
 default:
 if(fn_8000C308()) {
-M2C_FIELD(arg0,Vec12 *,0x34)=*(Vec12 *)(table+0x54);
+M2C_FIELD(arg0,Triple *,0x34)=table[7];
 M2C_FIELD(arg0,s32 *,0x4C)=0;
 } break;
 } break;
@@ -21098,6 +21097,8 @@ M2C_FIELD(arg0,s32 *,0x4C)=0;break;
 
 #pragma push
 #pragma cplusplus on
+#pragma auto_inline on
+#pragma dont_inline off
 #pragma opt_strength_reduction off
 extern "C" void fn_800CD770(void *ptr) {
 StateObj34 *arg0=(StateObj34*)ptr;
