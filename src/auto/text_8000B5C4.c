@@ -3,11 +3,6 @@
 void fn_8039F0F0(f32, f32, const char *, ...);
 typedef void Ret803A0F2C;
 #pragma push
-#pragma always_inline on
-static inline f32 SubF32_80044A7C(f32 a, f32 b) { return a - b; }
-static inline void *DataPtr_80044A7C(void *a) { return M2C_FIELD(a, void **, 0x64); }
-#pragma pop
-#pragma push
 #pragma dont_inline off
 #pragma always_inline on
 static inline void PrintCompEntry8006EB54(s32 *a, s32 *b, char *base, void *p, f32 x, f32 y) {
