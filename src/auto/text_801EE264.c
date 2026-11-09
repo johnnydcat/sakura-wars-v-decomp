@@ -4443,7 +4443,7 @@ void fn_801F6F5C(void *arg0, s32 arg1) {
 
 #pragma global_optimizer off
 #pragma fp_contract off
-#pragma scheduling 604
+#pragma scheduling on
 void fn_801F7020(void *arg0, void *arg1) {
     s32 fn_801E7A80(s32);
     s32 fn_801E7ABC(s32);
