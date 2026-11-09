@@ -20025,7 +20025,7 @@ fn_8039E544((s32)arg1,&pos);
 s32 fn_801AC0AC(void *arg0, void *arg1) {
     s32 fn_8019F284(void *, s32);
     void *fn_8000FBB0(s32);
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     M2C_UNK fn_80061720(void *);
     M2C_UNK fn_800617C8(void *, s32);
     M2C_UNK fn_803A1010(struct V4 *);
