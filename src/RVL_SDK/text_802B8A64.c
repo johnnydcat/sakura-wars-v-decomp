@@ -3073,7 +3073,6 @@ static inline void SendGammaTable(const u8 *table) {
     fn_802BCF60(0xE0, buf, 0x1B);
     fn_802BCB80(2);
 }
-#pragma pop
 
 void fn_802BD540(u8 arg0) {
     void fn_802BCB80(s32);
