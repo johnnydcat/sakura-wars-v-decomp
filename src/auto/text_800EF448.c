@@ -1,6 +1,12 @@
 /* Functions from 0x800EF448 to 0x801497E4, found by decomp-toolkit. */
 #pragma function_align 4
 #include "common.h"
+typedef struct Data8012233C {
+    u8 group0[0x70];
+    u8 group1[0x4EC];
+    u8 group2[0x1C];
+    u8 group3[0x1C];
+} Data8012233C;
 static inline void CopyActor732C(void *dst, void *src) {
  M2C_FIELD(dst,f32*,0x4EC)=M2C_FIELD(src,f32*,0x98);
  M2C_FIELD(dst,f32*,0x4F0)=M2C_FIELD(src,f32*,0x9C);
@@ -23828,7 +23834,7 @@ M2C_UNK fn_803A11D0(f32 *, f32 *, s32);
 extern s32 lbl_8056FFBC;
 extern const f32 lbl_805728B0,lbl_805728B4,lbl_805728B8,lbl_805728BC;
 f32 q[4]; void *p; s32 zero;
-if (arg1==0x2C) {
+if (arg1!=0x2C) return;
 fn_801C0370(M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C));
 zero=0;
 p=M2C_FIELD(lbl_8056FFBC,void **,0xBB4);
@@ -23837,8 +23843,7 @@ MarkDirty188CC(p);
 q[0]=lbl_805728B0; q[1]=lbl_805728B4; q[2]=lbl_805728B8; q[3]=lbl_805728BC;
 fn_803A11D0(q,q,M2C_FIELD(M2C_FIELD(arg0,void **,0x4C),s32 *,0x46C)+0xBC);
 SetColor188CC(p,q);
-M2C_FIELD(arg0,s32 *,0x88)=zero;
-}
+M2C_FIELD(arg0,void **,0x88)=(void *)zero;
 }
 #pragma global_optimizer reset
 void *fn_801189B4(void *arg0) {
@@ -42816,17 +42821,15 @@ extern "C" void *fn_8013E738(void *arg0) {
     extern f32 lbl_80572E38;
     f64 temp_f1;
     f32 temp_f2;
-    void *result;
 
     fn_801A3E10(arg0);
     M2C_FIELD(arg0, void **, 0x10) = lbl_80400D68;
     M2C_FIELD(arg0, void **, 0x34) = lbl_80400D68 + 0x38;
     temp_f1 = fn_800B4758(M2C_FIELD(arg0, s32 *, 0x238) + 0x7AC);
-    temp_f2 = (f32) temp_f1;
+    temp_f2 = (float) temp_f1;
     M2C_FIELD(arg0, f32 *, 0x4D0) = temp_f2 / lbl_80572E38;
     M2C_FIELD(arg0, f32 *, 0x4CC) = temp_f1;
-    result = arg0;
-    return result;
+    return arg0;
 }
 #pragma pop
 
