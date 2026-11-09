@@ -4473,11 +4473,11 @@ s32 DVDSetAutoFatalMessaging(s32 arg0) {
     void __DVDShowFatalMessage();
     extern s32 FatalFunc_80570548;
     M2C_UNK level = OSDisableInterrupts();
-    s32 func = 0;
-    s32 prev = FatalFunc_80570548;
-    s32 old = prev != 0;
+    s32 old = FatalFunc_80570548 ? 1 : 0;
+    s32 func;
 
-    if (arg0 != 0) {
+    func = 0;
+    if (arg0) {
         func = (s32) __DVDShowFatalMessage;
     }
     FatalFunc_80570548 = func;
@@ -10977,7 +10977,7 @@ kcol[idx1]=__rlwimi(kcol[idx1],arg4,2,28,29);
 M2C_FIELD(gx,u16 *,2)=0;
 }
 
-#pragma global_optimizer off
+#pragma opt_lifetimes off
 Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, M2C_UNK arg4) {
     extern void *__GXData;
     void *gx;
@@ -10994,7 +10994,7 @@ Ret80316400 fn_80316400(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3, 
     *(volatile u32 *) 0xCC008000 = reg;
     M2C_FIELD(gx, u16 *, 2) = 0;
 }
-#pragma global_optimizer reset
+#pragma opt_lifetimes reset
 
 void fn_80316440(s32 arg0, s32 arg1, s32 arg2) {
     extern void *__GXData;
@@ -11695,7 +11695,6 @@ void fn_80317210(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 604
 void fn_80317280(s32 arg0, s32 arg1) {
  extern void *__GXData;
  void *gx;
