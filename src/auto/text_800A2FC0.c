@@ -55,8 +55,8 @@ extern u8 lbl_8056F4B0[8];
 #pragma dont_inline off
 #pragma always_inline on
 static inline u32 ReadBoundedWord(const u8 *base, u32 size, u32 pos) {
-    u32 value = 0;
     const u8 *p = base + pos;
+    u32 value = 0;
     if (pos < size) value = p[0];
     pos++; value <<= 8;
     if (pos < size) value |= p[1];
@@ -10676,11 +10676,10 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
     s32 dir;
     s32 pos;
     s32 color;
-    f32 sv, cv, t;
+    f32 sv, cv, t, zero;
     u8 *q;
     u8 *p;
     s32 v[4];
-    f32 zero;
 
     forward = 1;
     dir = arg2 - arg1;
@@ -10698,7 +10697,9 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
         fn_8000ED4C((char *) lbl_803B9500);
         return;
     }
-    for (dist = 0, i = 0; i < n; i++, dist += M2C_FIELD(arg0, s32 *, 0x18)) {
+    dist = 0;
+    i = 0;
+    while (i < n) {
         zero=lbl_80571E00;
         pos = forward ? arg1 + dist : arg1 - dist;
         sv = fn_8039DFA8(pos);
@@ -10714,6 +10715,8 @@ void fn_800B75A8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f
         color = fn_803A0C8C(arg3, arg4, t);
         M2C_FIELD((void*)pos, s32 *, 0x1C) = color;
         M2C_FIELD((void*)pos, s32 *, 0x0C) = color;
+        i++;
+        dist += M2C_FIELD(arg0, s32 *, 0x18);
     }
     pos = arg2;
     sv = fn_8039DFA8(pos);
