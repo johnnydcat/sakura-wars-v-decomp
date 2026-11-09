@@ -150,6 +150,11 @@ typedef struct GroupList {
     GroupLink head;
 } GroupList;
 
+static inline void DestroyCount(s32 *p) {
+ M2C_UNK fn_802B1800(void*,s32);
+ if(p!=0)fn_802B1800(p,0);
+}
+
 static inline void ClearGroupList(GroupList *arg0) {
  M2C_UNK fn_802B1800(void*,s32);
  M2C_UNK fn_802B1960(s32,s32);
