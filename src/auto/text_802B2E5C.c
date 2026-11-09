@@ -590,6 +590,7 @@ return rect[3] - rect[1];
 }
 #pragma pop
 
+#pragma opt_propagation off
 void fn_802B3CE0(const Obj802B42E0 *arg0, void *arg1, char *fmt, ...) {
 extern void *lbl_80570218;
 extern s32 lbl_8056F5D8;
