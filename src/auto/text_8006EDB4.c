@@ -13,10 +13,6 @@ typedef struct Table8006EDB4 {
     Entry8006EDB4 a2[2];
     Entry8006EDB4 a3[8];
 } Table8006EDB4;
-typedef struct Tbl0_8006EDB4 { void *name; s32 a; s32 b; } Tbl0_8006EDB4;
-typedef struct Tbl1_8006EDB4 { void *name; s32 a; s32 b; } Tbl1_8006EDB4;
-typedef struct Tbl2_8006EDB4 { void *name; s32 a; s32 b; } Tbl2_8006EDB4;
-typedef struct Tbl3_8006EDB4 { void *name; s32 a; s32 b; } Tbl3_8006EDB4;
 
 #pragma use_lmw_stmw on
 void fn_8006EDB4(void) {
