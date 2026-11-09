@@ -14629,7 +14629,7 @@ s32 fn_801A1444(const void *arg0, s32 arg1) {
     base = lbl_803C2A90;
     table = NULL;
     if (M2C_FIELD(arg0, s32 *, 0x4C) == 0) {
-        table = base;
+        table = (s32 *)((u8 *)base + 0);
     } else if (M2C_FIELD(arg0, u32 *, 0x4C) == 1) {
         table = (s32 *)((u8 *)base + 0xD8);
     }
@@ -28077,7 +28077,7 @@ body:
 }
 #pragma opt_strength_reduction reset
 #pragma global_optimizer reset
-M2C_UNK fn_801BC2B8(void *arg0, s32 arg1) {
+Ret801BC2B8 fn_801BC2B8(void *arg0, s32 arg1) {
     void fn_801BC3E8(void);
     void fn_801BC3EC(void *);
     void fn_801BC4F8(void *);
