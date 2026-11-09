@@ -580,20 +580,18 @@ static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     s32 flag;
-    void *p;
     s32 neg;
     s32 sum;
     s32 cur;
 
-    p = lbl_8056FF68;
-    cur = M2C_FIELD(p, s32 *, 0x248);
+    cur = M2C_FIELD(lbl_8056FF68, s32 *, 0x248);
     if (cur & mask) {
         flag = lbl_8056FF6C;
         neg = -mask;
         if (flag == 0) {
             sum = neg + cur;
             if (flag == 0) {
-                M2C_FIELD(p, s32 *, 0x248) = sum;
+                M2C_FIELD(lbl_8056FF68, s32 *, 0x248) = sum;
             }
         }
     }
@@ -5421,8 +5419,8 @@ void fn_800F732C(void *arg0, s32 arg1) {
         if (index < 0) {
             index = 0;
         }
+        mat = (u8 *) M2C_FIELD(arg0, void **, 0x238) + index * 0x10;
         dst = M2C_FIELD(arg0, void **, 0x8C);
-        mat = index * 0x10 + (u8 *) M2C_FIELD(arg0, void **, 0x238);
         M2C_FIELD(dst, f32 *, 0x4EC) = M2C_FIELD(mat, f32 *, 0x98);
         M2C_FIELD(dst, f32 *, 0x4F0) = M2C_FIELD(mat, f32 *, 0x9C);
         M2C_FIELD(dst, f32 *, 0x4F4) = M2C_FIELD(mat, f32 *, 0xA0);
@@ -12664,13 +12662,13 @@ void fn_80103ABC(s32 arg0, s32 arg1) {
 #pragma auto_inline on
 #pragma global_optimizer on
 void fn_80103B20(void *arg0, void *arg1) {
-    s16 v;
+    s16 volume;
 
     if (arg1 != NULL) {
         M2C_FIELD(arg1, u32 *, 0xAC) &= ~0x200;
-        v = M2C_FIELD(arg1, s16 *, 0x78);
-        M2C_FIELD(arg1, s16 *, 0x7A) = v;
-        M2C_FIELD(arg1, s16 *, 0x7C) = v;
+        volume = M2C_FIELD(arg1, s16 *, 0x78);
+        M2C_FIELD(arg1, s16 *, 0x7A) = volume;
+        M2C_FIELD(arg1, s16 *, 0x7C) = volume;
         ClearField248Bits(1 << M2C_FIELD(arg1, s32 *, 0x94));
     }
 }
