@@ -3029,10 +3029,12 @@ static inline void SendGammaTable(const void *table) {
     u8 buf[0x1B];
     s32 i;
 
-    buf[0] = 0x40;
-    for (i = 1; i < 0x1B; i++) {
-        buf[i] = ((const u8 *) table)[i - 1];
+    const u8 *src = (const u8 *) table;
+
+    for (i = 0; i < 0x1A; i++) {
+        buf[i + 1] = src[i];
     }
+    buf[0] = 0x40;
     fn_802BCF60(0xE0, buf, 0x1B);
     fn_802BCB80(2);
 }
@@ -3097,7 +3099,8 @@ void fn_802BD650(void) {
     fn_802BCB80(2);
 }
 
-#pragma opt_common_subs off
+#pragma push
+#pragma optimization_level 3
 void fn_802BD6C0(void) {
     extern u8 lbl_80416E40[];
     extern u8 lbl_804A6758[];
@@ -3158,7 +3161,7 @@ void fn_802BD6C0(void) {
         break;
     }
 }
-#pragma opt_common_subs reset
+#pragma pop
 
 M2C_UNK fn_802BE440(void *arg0) {
  void fn_802BCB80(s32);
