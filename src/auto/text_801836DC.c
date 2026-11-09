@@ -33820,7 +33820,7 @@ Ret801C8D28 fn_801C8D28(void *arg0) {
         } else {
             fn_801C8F18(arg0);
             if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x8C), void **, 0x4) == arg0) {
-                (*(void (**)(void *))(M2C_FIELD(arg0, u8 **, 0x10) + 0x60))(arg0);
+                (*(void (***)(void *))((u8 *)arg0 + 0x10))[0x18](arg0);
                 fn_801B8538((s32)arg0);
             }
         }
@@ -33828,6 +33828,7 @@ Ret801C8D28 fn_801C8D28(void *arg0) {
 }
 
 #pragma dont_inline off
+#pragma opt_common_subs off
 M2C_UNK fn_801C8F18(void *arg0) {
 extern const f32 lbl_805738B8;
 M2C_UNK fn_800AA6C8(void*,void*);
