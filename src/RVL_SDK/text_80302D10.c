@@ -1224,21 +1224,24 @@ static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
  len2=fn_80304040(parent2,path,maxlen);
  if(len2==maxlen){len1=len2;}else {
  path[len2++]='/';
- available=maxlen-len2;out=path+len2;left=available;
+ out=path+len2;
+ available=maxlen-len2;left=available;
  while(left && *name2){*out++=*name2++;left--;}
  len1=len2+(available-left);
  }
  }}
  if(len1==maxlen){len0=len1;}else {
  prefix1=len1+1;path[len1]='/';
- available=maxlen-prefix1;out=path+prefix1;left=available;
+ out=path+prefix1;
+ available=maxlen-prefix1;left=available;
  while(left && *name1){*out++=*name1++;left--;}
  len0=prefix1+(available-left);
  }
  }}
  if(len0==maxlen) return len0;
  prefix0=len0+1;path[len0]='/';
- available=maxlen-prefix0;out=path+prefix0;left=available;
+ out=path+prefix0;
+ available=maxlen-prefix0;left=available;
  while(left && *name0){*out++=*name0++;left--;}
  return prefix0+(available-left);
 }
@@ -5474,7 +5477,7 @@ s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
 s32 result;
-DVDAsyncRequest *entry=&lbl_804E6160[lbl_80570560];
+DVDAsyncRequest *entry;
 u8 *requests;
 s32 offset;
 s32 index;
@@ -6607,21 +6610,20 @@ void EXIInit(void) {
     extern u8 Ecb_804E6320[];
     u32 id;
     u32 zero;
-    volatile u32 *regs;
+    volatile u32 *r;
+    volatile u32 *w;
 
-    regs = (volatile u32 *)0xCD000000;
-    if ((regs[0x1A03] & 1) == 1 ||
-        (regs[0x1A08] & 1) == 1 ||
-        (regs[0x1A0D] & 1) == 1) {
-        goto skip;
-    }
+    r = (volatile u32 *)0xCD000000;
+    if ((r[0x1A03] & 1) != 1 &&
+        (r[0x1A08] & 1) != 1 &&
+        (r[0x1A0D] & 1) != 1) {
         __OSMaskInterrupts(0x7F8000);
         zero = 0;
-        regs = (volatile u32 *)0xCD000000;
-        regs[0x1A00] = zero;
-        regs[0x1A05] = zero;
-        regs[0x1A0A] = zero;
-        regs[0x1A00] = 0x2000;
+        w = (volatile u32 *)0xCD000000;
+        w[0x1A00] = zero;
+        w[0x1A05] = zero;
+        w[0x1A0A] = zero;
+        w[0x1A00] = 0x2000;
         __OSSetInterruptHandler(9, EXIIntrruptHandler);
         __OSSetInterruptHandler(0xA, TCIntrruptHandler);
         __OSSetInterruptHandler(0xB, EXTIntrruptHandler);
@@ -6630,7 +6632,7 @@ void EXIInit(void) {
         __OSSetInterruptHandler(0xE, EXTIntrruptHandler);
         __OSSetInterruptHandler(0xF, EXIIntrruptHandler);
         __OSSetInterruptHandler(0x10, TCIntrruptHandler);
-skip:
+    }
     EXIGetID(0, 2, (u32 *) &IDSerialPort1_80570590);
     if (__OSInIPL != 0) {
         *(volatile u32 *)0x800030C4 = zero;
@@ -7640,10 +7642,10 @@ void *GXInit(void *base, u32 size) {
     gx->unk5E4 = 0;
     gx->unk5E8 = 0;
     GXSetMisc(1, 0);
+    __piReg = (void *)0xCC003000;
     __cpReg = (void *)0xCC000000;
-    __piReg = (void *)((u32)0xCC000000 + 0x3000);
-    __peReg = (volatile u16 *)((u32)0xCC000000 + 0x1000);
-    __memReg = (volatile u16 *)((u32)0xCC000000 + 0x4000);
+    __peReg = (volatile u16 *)0xCC001000;
+    __memReg = (volatile u16 *)0xCC004000;
     __GXFifoInit();
     GXInitFifoBase(FifoObj_804E63E0, base, size);
     GXSetCPUFifo(FifoObj_804E63E0);
