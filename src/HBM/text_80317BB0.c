@@ -3566,7 +3566,6 @@ found2:
     }
 #pragma dont_inline reset
 }
-#pragma pop
 void fn_8031D250(void *arg0) {
 s16 fn_8035BE50(void); s16 fn_8035BE60(void); s16 fn_8035BE70(void);
 void fn_8035B380(void*,void*);
