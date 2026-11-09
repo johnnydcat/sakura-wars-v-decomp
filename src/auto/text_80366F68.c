@@ -11467,6 +11467,7 @@ extern "C" void fn_8037D0E8(s32,s32);
 static inline s32 CallCmd12(void *o, Cmd12 c, s32 a, s32 b, s32 d, s32 e) {
     return fn_8037A984(o, &c, a, b, d, e);
 }
+static inline void CopyCmd12(Cmd12 *dst, const Cmd12 *src) { *dst = *src; }
 #pragma cplusplus off
 #pragma use_lmw_stmw on
 #pragma global_optimizer on
