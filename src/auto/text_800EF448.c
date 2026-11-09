@@ -588,11 +588,11 @@ static inline s32 GetFieldA8(void) {
 static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
-    s32 flag;
+    void *p;
     s32 neg;
     s32 sum;
     s32 cur;
-    void *p;
+    s32 flag;
 
     p = lbl_8056FF68;
     cur = M2C_FIELD(p, s32 *, 0x248);
@@ -12475,9 +12475,9 @@ void fn_8010351C(void *arg0, s32 arg1) {
         break;
     case 0x4A:
         mask = 1 << M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0x94);
-        if (lbl_8056FF6C == 0) {
+        if (!lbl_8056FF6C) {
             s32 sum = mask + M2C_FIELD(lbl_8056FF68, s32 *, 0x24C);
-            if (lbl_8056FF6C == 0) M2C_FIELD(lbl_8056FF68, s32 *, 0x24C) = sum;
+            if (!lbl_8056FF6C) M2C_FIELD(lbl_8056FF68, s32 *, 0x24C) = sum;
         }
         M2C_FIELD(M2C_FIELD(lbl_8056FFBC, void **, 0x68), s32 *, 0xAC) &= ~0x20;
         break;
@@ -20361,8 +20361,8 @@ void *fn_80112058(void *arg0) {
  M2C_FIELD(arg0, s32 *, 0x88) = 0;
  M2C_FIELD(arg0, f32 *, 0x8C) = lbl_805727E0;
  i = 0;
- count = M2C_FIELD(lbl_8056FFBC, u32 *, 0xBB0);
  items = (void **)((u8 *)lbl_8056FFBC + 0xBB4);
+ count = ((u32 *)items)[-1];
  for (; i < count; i++) {
  void *item;
  M2C_FIELD(items[i], s32 *, 0xEC) = 0;
@@ -27273,11 +27273,13 @@ extern "C" void fn_8011FD28(void *arg0, s32 arg1) {
     switch (arg1) {
     case 0x2A:
         M2C_FIELD(arg0, s32 *, 0x48) &= ~0x10;
-        break;
+        return;
     case 0x2B:
         M2C_FIELD(arg0, s32 *, 0x48) |= 0x10;
         M2C_FIELD(arg0, ActorVt **, 0x4C)->v44(3, 1, -1);
-        break;
+        return;
+    default:
+        return;
     }
 }
 #pragma peephole reset
@@ -32558,7 +32560,7 @@ void fn_8012C130(s32 arg0) {
 }
 
 #pragma push
-#pragma opt_lifetimes off
+#pragma scheduling 750
 void fn_8012C16C(void *arg0)
 {
   M2C_UNK fn_8035E844(s32, f32 *);
@@ -32599,7 +32601,7 @@ void fn_8012C16C(void *arg0)
     fn_8035E844(cam, info);
     fn_8035E898(cam, pos);
     pos[1] = lbl_80572B88;
-    if (!(M2C_FIELD(arg0, u32 *, 0x454) == lbl_8056FF10))
+    if ((M2C_FIELD(arg0, u32 *, 0x454)) != lbl_8056FF10)
     {
       lbl_8056FF10 = *((u32 *) (new_var + 0x454));
       rz = 0;
@@ -33668,7 +33670,7 @@ void fn_8012DDF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma push
 #pragma opt_propagation off
-void *fn_8012DE60(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void *fn_8012DE60(void *arg0) {
     extern u8 lbl_803FEF88[];
     extern const f32 lbl_80572BC8, lbl_80572BCC, lbl_80572BD0, lbl_80572BD4;
     M2C_UNK fn_801A3E10();
@@ -33679,7 +33681,7 @@ void *fn_8012DE60(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 p;
     u8 *vtable;
 
-    fn_801A3E10(arg0, arg1, arg2, arg3, arg4);
+    fn_801A3E10(arg0);
     vtable = lbl_803FEF88;
     M2C_FIELD(arg0, void **, 0x10) = vtable;
     vtable += 0x38;
@@ -34528,7 +34530,6 @@ void fn_8012FB20(void *arg0, void *arg1) {
     f32 fn_80377728(void *, void *);
     M2C_UNK fn_8039EBFC(void *, void *, s32);
     s32 idx;
-    void *p1;
     void *p0;
     const Vec4 *entry;
     u8 *sel;
@@ -34537,6 +34538,7 @@ void fn_8012FB20(void *arg0, void *arg1) {
     f32 lim;
     f32 dist;
     f32 best;
+    void *p1;
 
     p1 = arg1;
     p0 = arg0;
