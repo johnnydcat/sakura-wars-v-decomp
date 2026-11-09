@@ -14416,7 +14416,7 @@ fn_802F7AE0(arg0,p[0xd],(s32)&params,0);
 void fn_802FAF50(void *arg0,s32 arg1,u8 *arg2) {
     void *fn_802F88B0(s32,u32);
     void fn_802F7BF8(void *,u8,void *);
-    M2C_UNK fn_802FBED0(s32,s32,s32,s32);
+    Ret802FBED0 fn_802FBED0(s32,s32,s32,s32);
     M2C_UNK fn_802FD26C(void *);
     u8 flags=arg2[9];
     u8 *p=fn_802F88B0((s32)arg0,arg2[0]);
