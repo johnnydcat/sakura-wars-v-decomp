@@ -926,7 +926,8 @@ extern "C" M2C_UNK fn_802A8E50(void *arg0, s32 arg1) {
 }
 
 #pragma cplusplus on
-extern "C" s32 fn_802A9880(void *);
+typedef s32 Ret802A9880;
+extern "C" Ret802A9880 fn_802A9880(void *);
 #pragma dont_inline on
 #pragma global_optimizer off
 extern "C" s32 fn_802A8F50(void *arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){
@@ -2172,7 +2173,6 @@ void *fn_802AB7B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma push
 #pragma optimization_level 3
 void fn_802AB870(void *arg0) {
-#pragma opt_lifetimes off
  M2C_UNK fn_80298A90(void *);
  extern const f32 lbl_80575170, lbl_80575174;
  s32 i,j;
@@ -2180,7 +2180,6 @@ void fn_802AB870(void *arg0) {
  for(i=0;i<4;i++) {
  for(j=0;j<2;j++) SoundRampInit(&((SoundRamps *)arg0)->ramps[i][j],lbl_80575170,lbl_80575174);
  }
-#pragma opt_lifetimes reset
 }
 #pragma pop
 
