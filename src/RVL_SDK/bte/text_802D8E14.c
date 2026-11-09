@@ -9555,8 +9555,7 @@ void fn_802EF628(void *arg0) {
 #pragma pop
 #pragma pop
 
-#pragma push
-#pragma opt_propagation off
+#pragma opt_propagation reset
 void fn_802EF774(void *arg0,u8 *arg1,s32 arg2) {
 extern u8 lbl_804DBB98[],lbl_8041D208[];
 u16 fn_802F1310(s32,void*);
@@ -9586,7 +9585,6 @@ if(lbl_804DBB98[0x401]>=4U) fn_802D8780((void*)0x1e0003,messages+0x44);
 if (*(u16*)(q+0x14) || *(u16*)(q+0x16)) { q[0x10]=5; if(*(u16*)(q+0x16)) fn_802F185C(*(u16*)(q+0x16)); if(*(u16*)(q+0x14)) fn_802F185C(*(u16*)(q+0x14)); } else q[0x10]=0;
 }
 }
-#pragma pop
 void fn_802EF988(u32 arg0,s32 arg1) {
 s32 fn_802F185C(u16);
 extern u8 lbl_804DBB98[],lbl_8041D208[];
@@ -13260,12 +13258,6 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 
 #pragma push
 #pragma opt_lifetimes off
-static inline u16 fn_802F95A8_open(u8 *p, u16 t) {
-    u16 fn_802F1310(s32, void *);
-    M2C_FIELD(p,u16*,8)=t;
-    return fn_802F1310(3,p);
-}
-
 void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     M2C_UNK memset(void*,s32,s32);
@@ -17450,7 +17442,7 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     if ((u8)r != 0) return r;
     if ((u8)(sp8 + 0xFE) <= 1U) {
         opt.flags = 0;
-        if ((u8)fn_802E475C(0x80, &p[8], &opt) != 1) return 6;
+        if ((u8)((s32 (*)(u32, const void *, BteLinkOptions *))fn_802E475C)(0x80, p + 8, &opt) != 1) return 6;
         p[0x11B] = 1;
     } else {
         q = fn_802E0ED0(arg0);
