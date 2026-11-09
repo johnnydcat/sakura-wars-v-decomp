@@ -958,4 +958,3 @@ if(str && *str) { value = StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=val
 void fn_801D9B7C(void) {
 
 }
-static inline s32 GetEntry_801D77C4(s32 obj, s32 off, s32 i) { return M2C_FIELD(obj, s32 **, off)[i]; }
