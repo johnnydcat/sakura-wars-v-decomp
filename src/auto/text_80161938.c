@@ -2765,10 +2765,8 @@ M2C_FIELD(arg0,u32 *,4)=flags&~1;
         break;
     case 8:
         if (fn_8014BFF0(arg0) != 0) {
-            void *sub88 = Mgr_get88();
-            s32 busy = IsBusy66BF0(lbl_8056FFBC);
-            void *player = M2C_FIELD(sub88,void **,0x8C);
-            if (!busy &&
+            void *player = M2C_FIELD(Mgr_get88(),void **,0x8C);
+            if (!IsBusy66BF0(lbl_8056FFBC) &&
                 (fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(player, s32 *, 0x198)) == NULL ||
                     (M2C_FIELD(fn_8019F284((u8 *)lbl_8056FFBC + 0x64, M2C_FIELD(player, s32 *, 0x198)), u32 *, 0x54) & 0x100000))) {
                 M2C_FIELD(player, u32 *, 4) &= ~0x10;
@@ -4145,9 +4143,9 @@ s32 fn_80169C08(void *arg0) {
 M2C_UNK fn_800A6B68(void *,s32,s32);
 M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 s32 fn_801A21CC(s32);
-Variant v,v2,v3,v4;
 void *obj;
 s32 value,i,j,k,m;
+Variant v,v2,v3,v4;
 fn_800A6B68(&v,1,7);
 if(v.type==0) value=v.value.i;
 else if(v.type==1) value=(s32)v.value.f;
