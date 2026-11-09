@@ -8752,7 +8752,7 @@ M2C_UNK fn_801B1148(s32,s32,s32,s32);s32 fn_801CD5D4(void);s32 fn_801A2E48(void*
 s32 fn_8036AF70(s32);void fn_80195B00(void*);s32 fn_801C113C(void*);
 void fn_801C410C(void*,s32,s32,s32);void fn_8019FC44(s32,s32,f32);
 s32 fn_801B46F8(void*,void*);void fn_8019C7D0(void*,s32,s32);
-void fn_801CAC58(void*);void fn_801CBE8C(void*);M2C_UNK fn_801C8D28(void*);
+void fn_801CAC58(void*);void fn_801CBE8C(void*);Ret801C8D28 fn_801C8D28(void*);
 void fn_8016FB80(s32);void fn_8016F954(s32);void fn_8016F840(void*,s32);
 s32 fn_80168D2C(s32);s32 fn_80184268(void*,s32,s32);M2C_UNK fn_801C3E70(void*);void fn_801B8538(void*);
 extern s32 lbl_8056FFB0;extern void *lbl_8056FFBC,*lbl_8056FFC8,*lbl_8056FF30;
