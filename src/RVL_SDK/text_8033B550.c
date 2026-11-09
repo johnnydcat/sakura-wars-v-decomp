@@ -4376,9 +4376,6 @@ extern f32 lbl_80570680,lbl_80570684,lbl_805754A8,lbl_805754B4,lbl_805754BC,lbl_
 #pragma push
 #pragma optimization_level 3
 void fn_80340C20(s32 arg0, s32 arg1) {
-    struct Chan { u8 b[0x578]; };
-    struct G { struct Chan ch[4]; u8 pad[0x1610 - 0x15E0]; f64 a[4]; f64 c[4]; };
-    extern struct G lbl_804E8200_g;
     extern u8 lbl_804E8200[];
     extern f64 lbl_805754E0;
     extern u8 lbl_8057067A, lbl_8057067B, lbl_8057067C, lbl_8057067D, lbl_8057067E;
@@ -4386,14 +4383,15 @@ void fn_80340C20(s32 arg0, s32 arg1) {
     void fn_80340F00();
     s32 fn_802C2E40(s32, void (*)(void));
     void fn_802C7410(s32);
-    struct G *g;
     u8 *p;
-    u32 off;
+    f64 v;
+    u32 step;
     u32 i;
     void (*cb)(s32, s32);
+    f64 *d1;
+    f64 *d2;
 
-    g = (struct G *)lbl_804E8200;
-    p = (u8 *)&g->ch[0] + arg0 * 0x578;
+    p = lbl_804E8200 + arg0 * 0x578;
     if (arg1 == 0) {
         M2C_FIELD(p, u32 *, 0x570) = 0;
         M2C_FIELD(p, u8 *, 0x574) = 1;
@@ -4403,8 +4401,9 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, u8 *, 0x557) = 0;
         M2C_FIELD(p, u8 *, 0x559) = 0;
         if (arg0 == 3) {
-            f64 *d1 = g->a;
-            f64 *d2 = g->c;
+            v = lbl_805754E0;
+            d1 = (f64 *) (lbl_804E8200 + 0x1610);
+            d2 = (f64 *) (lbl_804E8200 + 0x1630);
             lbl_8057067E = 0;
             lbl_8057067D = 0;
             lbl_8057067C = 0;
@@ -4412,8 +4411,8 @@ void fn_80340C20(s32 arg0, s32 arg1) {
             lbl_80570678 = 0;
             lbl_8057067B = 0;
             for (i = 0; i < 4; i++) {
-                d1[i] = lbl_805754E0;
-                d2[i] = lbl_805754E0;
+                d1[i] = v;
+                d2[i] = v;
             }
         }
     } else {
@@ -4434,11 +4433,11 @@ void fn_80340C20(s32 arg0, s32 arg1) {
         M2C_FIELD(p, s8 *, 0x475) = -1;
         M2C_FIELD(p, s8 *, 0x4AD) = -1;
         i = 0;
-        off = 0;
+        step = 0;
         while (i < M2C_FIELD(p, u32 *, 0x4C0)) {
-            M2C_FIELD(M2C_FIELD(p, u8 **, 0x4BC) + off, s8 *, 0x29) = -1;
+            M2C_FIELD(M2C_FIELD(p, u8 **, 0x4BC) + step, s8 *, 0x29) = -1;
             i++;
-            off += 0x38;
+            step += 0x38;
         }
     }
     cb = M2C_FIELD(p, void (**)(s32, s32), 0x550);
@@ -10128,13 +10127,14 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  u32 strlen(const char *);
  u32 fn_80220720(void *);
  M2C_UNK memset(void*,M2C_UNK,M2C_UNK);
- u8 *top;
- s32 *dst;
- s32 n;
  s32 *entry;
+ u8 *s;
+ s32 n;
+ s32 *dst;
  u32 j;
  u32 offset;
  u8 *base;
+ u8 *top;
  base=arg0;
  memset(base,0,0x2000);
  if(arg1==0) M2C_FIELD(base,s32*,8)=0;
@@ -10144,12 +10144,12 @@ s32 fn_8034D510(void *arg0,s32 arg1,s32 *arg2) {
  entry=arg2+arg1;
  while(--arg1, --entry, arg1>=0) {
  if(arg1<2 || arg1%2) {
- u8 *s=(u8*)*entry;
+ s=(u8*)*entry;
  top-=strlen((char*)s)+1;
  strcpy((char*)top,(char*)s);
  *entry=top-base;
  } else {
- u8 *s=(u8*)*entry;
+ s=(u8*)*entry;
  top-=fn_80220720(s)*4+1;
  fn_8034D3B0((s8*)top,(s8*)s);
  *entry=top-base;
@@ -13765,7 +13765,7 @@ void PlayRecordCallback_80355790(s32 result,s32 unused){
 extern u8 lbl_80435360[];
 extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
 extern s64 lbl_805707D0;
-PlayRecordWork *work=(PlayRecordWork *)&lbl_804EEE20;
+u8 *work=(u8*)&lbl_804EEE20;
 s32 error=0;
 u32 sum;
 s32 i;
@@ -13775,11 +13775,11 @@ if(!PlayRecordRetry_805707C8){
 switch(PlayRecordState_8056F960){
 case 0:PlayRecordState_8056F960=1;break;
 case 1:
-if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm((u8*)work+0x80);OSSetAlarm((u8*)work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);return;}
+if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(work+0x80);OSSetAlarm(work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);return;}
 if(result==0){if(!PlayRecordGet_805707B8)PlayRecordState_8056F960=2;else PlayRecordState_8056F960=4;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=7;return;}break;
 case 2:
-if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=M2C_FIELD(work->record,s64*,0x60);PlayRecordState_8056F960=3;}
+if((u32)result==128){PlayRecordGet_805707B8=1;lbl_805707D0=M2C_FIELD(work,s64*,0x60);PlayRecordState_8056F960=3;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 3:
 if(!result)PlayRecordState_8056F960=4;else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
@@ -13791,33 +13791,33 @@ else PlayRecordState_8056F960=3;
 }else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 6:
 if(PlayRecordError_805707BC){PlayRecordState_8056F960=7;return;}
-if(!result){lbl_805707D0=M2C_FIELD(work->record,s64*,0x60);PlayRecordState_8056F960=1;}
+if(!result){lbl_805707D0=M2C_FIELD(work,s64*,0x60);PlayRecordState_8056F960=1;}
 else{PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;}break;
 default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
 }
 }
 PlayRecordRetry_805707C8=0;
 switch(PlayRecordState_8056F960){
-case 1:error=fn_80347E10((s32)lbl_80435360,(s32)((u8*)work+0xB0),3,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
-case 2:error=fn_80347230((s32*)((u8*)work+0xB0),(s32)work->record,128,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
-case 3:error=fn_803473A0((s32*)((u8*)work+0xB0),0,0,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
-case 4:OSCreateAlarm((u8*)work+0x80);OSSetAlarm((u8*)work+0x80,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
+case 1:error=fn_80347E10((s32)lbl_80435360,(s32)(work+0xB0),3,(s32)PlayRecordCallback_80355790,work+0x13C);break;
+case 2:error=fn_80347230((s32*)(work+0xB0),(s32)work,128,(s32)PlayRecordCallback_80355790,work+0x13C);break;
+case 3:error=fn_803473A0((s32*)(work+0xB0),0,0,(s32)PlayRecordCallback_80355790,work+0x13C);break;
+case 4:OSCreateAlarm(work+0x80);OSSetAlarm(work+0x80,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
 case 5:
-M2C_FIELD(work->record,u64*,0x60)=OSGetTime();
-{u32 *cursor=work->record+1;sum=0;i=31;do {sum+=*cursor++;}while(--i);}
-work->record[0]=sum;
-error=fn_80347320((s32*)((u8*)work+0xB0),(s32)work->record,128,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
-case 6:error=fn_80348000((u8*)work+0xB0,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
+M2C_FIELD(work,u64*,0x60)=OSGetTime();
+{u32 *cursor=(u32*)(work+4);sum=0;i=31;do {sum+=*cursor++;}while(--i);}
+M2C_FIELD(work,u32*,0)=sum;
+error=fn_80347320((s32*)(work+0xB0),(s32)work,128,(s32)PlayRecordCallback_80355790,work+0x13C);break;
+case 6:error=fn_80348000(work+0xB0,(s32)PlayRecordCallback_80355790,work+0x13C);break;
 }
 if(error){
-if(error==-3){OSCreateAlarm((u8*)work+0x80);OSSetAlarm((u8*)work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);PlayRecordRetry_805707C8=1;}
+if(error==-3){OSCreateAlarm(work+0x80);OSSetAlarm(work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);PlayRecordRetry_805707C8=1;}
 else{
 PlayRecordError_805707BC=1;
 switch(PlayRecordState_8056F960){
 case 2:case 3:case 5:
 PlayRecordState_8056F960=6;
-error=fn_80348000((u8*)work+0xB0,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);
-if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm((u8*)work+0x80);OSSetAlarm((u8*)work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);}
+error=fn_80348000(work+0xB0,(s32)PlayRecordCallback_80355790,work+0x13C);
+if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm(work+0x80);OSSetAlarm(work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);}
 break;
 default:PlayRecordState_8056F960=7;break;
 }
@@ -15990,6 +15990,17 @@ void fn_80359D50(void *alarm, void *context) {
         packet->chan = -1;
     }
 }
+
+typedef struct SICommBlock {
+    SiPacket packet[4];
+    s64 transferTime[4];
+    s64 typeTime[4];
+    u8 alarm[4][0x30];
+    u32 cmd[4];
+    u32 cmdFix[4];
+    u32 stamp[4];
+    void (*cb[4][4])(s32, u32);
+} SICommBlock;
 
 #pragma push
 #pragma dont_inline on
