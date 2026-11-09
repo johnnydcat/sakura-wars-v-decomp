@@ -1,6 +1,12 @@
 /* Functions from 0x80161938 to 0x80179104, found by decomp-toolkit. */
 #include "common.h"
 #include "stdarg.h"
+static inline s32 SwapRaw8016E764(s32 v) {
+return ((v<<8)&0xFF0000)|(v<<24)|((v>>8)&0xFF00)|((u32)v>>24);
+}
+static inline u32 SwapSize8016E764(u32 v) {
+return ((v>>24)|((v>>8)&0xFF00)) | ((v<<24)|((v<<8)&0xFF0000));
+}
 extern const char lbl_803C0CA8[];
 extern s32 lbl_8056FF6C;
 extern void *lbl_805709A0;
@@ -1386,17 +1392,21 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  s32 index;
  s32 offset;
  u32 i;
- s32 ready3;
  s32 next;
  s32 data;
  s32 manager, second;
  void *child;
+ s32 busy;
+ s32 *sys;
+ u32 j;
  if(arg0->flags&0x40000000) return;
  switch(arg0->state) {
  case 0:
  if(!(arg0->flags&0x10000000)) break;
- ready=(M2C_FIELD(lbl_8056FFBC,s32*,4)!=0 || M2C_FIELD(lbl_8056FFBC,s32*,8)!=0);
- if(ready || !M2C_FIELD(lbl_8056FFBC,s32*,0)) break;
+ sys=(s32*)lbl_8056FFBC;
+ busy=0;
+ if(sys[1]!=0 || sys[2]!=0) busy=1;
+ if(busy || !sys[0]) break;
  arg0->state++;
  case 1:
  child=fn_8001787C(0x58);
@@ -1433,17 +1443,17 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  }
  arg0->state++;
  case 3:
- ready3=1;
- for(i=0;i<arg0->count;i++){
- child=arg0->items[i];
+ ready=1;
+ for(j=0;j<arg0->count;j++){
+ child=arg0->items[j];
  if(child && !(M2C_FIELD(child,u32*,4)&0x20000000)){
- if(M2C_FIELD(arg0->items[i],u32*,4)&0x40000000){
+ if(M2C_FIELD(arg0->items[j],u32*,4)&0x40000000){
  fn_8000ED4C(lbl_803C0808+0x49);fn_80164050(arg0);
  }
- ready3=0;break;
+ ready=0;break;
  }
  }
- if(ready3){
+ if(ready){
  child=arg0->child;
  if(child){
 #pragma cplusplus on
@@ -4149,7 +4159,7 @@ M2C_UNK fn_8037D0E8(void *,M2C_UNK);
 s32 fn_801A21CC(s32);
 Variant v,v2,v3,v4;
 void *obj;
-s32 value,i,j,k,m;
+s32 i,j,k,m,value;
 fn_800A6B68(&v,1,7);
 if(v.type==0) value=v.value.i;
 else if(v.type==1) value=(s32)v.value.f;
@@ -6061,7 +6071,7 @@ void *fn_8016CD18(void *arg0, s32 arg1) {
     return NULL;
 }
 
-s32 fn_8016CD64(void *arg0, const void *arg1) {
+s32 fn_8016CD64(void *arg0, void *arg1) {
     s32 fn_801CCFB4(void *, s32);
     void *fn_8037D2CC(s32, s32, s32);
     M2C_UNK fn_8037EDD0(s32, s32, s32);
@@ -6085,7 +6095,7 @@ s32 fn_8016CD64(void *arg0, const void *arg1) {
     s32 size;
     s32 fieldSize;
 
-    size = fn_801CCFB4((void *) arg1, 4);
+    size = fn_801CCFB4(arg1, 4);
     fieldSize = M2C_FIELD(lbl_8056FF94, s32 *, 0xC);
     if ((u32) fieldSize < (u32) size) {
         fn_8000ED4C((const char *) lbl_803C0D70, fieldSize, size);
@@ -6098,7 +6108,7 @@ s32 fn_8016CD64(void *arg0, const void *arg1) {
     arg1 = (s32 *) fn_800BE474((s32) arg1, 0);
     if (fn_8016E8D0(arg0, handle) != 0) {
         handle = fn_800BE5A4(handle);
-        buf = fn_800BE5A4((s32 *) arg1);
+        buf = fn_800BE5A4(arg1);
         if (fn_8016EA70(arg0, handle) != 0) {
             handle = fn_800BE5A4(handle);
             buf = fn_800BE5A4(buf);
@@ -6650,7 +6660,7 @@ extern "C" s32 fn_8016E764(void *arg0,void *arg1) {
 extern const u8 lbl_803C0D70[];
 s32 raw; u32 size; u8 *p,*end; u32 i; DelObj4 *obj;
 if(M2C_FIELD(arg1,u32*,0)==0x55414352) {
-raw=M2C_FIELD(arg1,u32*,8); size=M2C_FIELD(arg1,u32*,4);
+size=M2C_FIELD(arg1,u32*,4); raw=M2C_FIELD(arg1,u32*,8);
 raw=(((raw<<8)&0xFF0000)|(raw<<24)|((raw>>8)&0xFF00)|((u32)raw>>24));
 size=((size>>24)|((size>>8)&0xFF00)) | ((size<<24)|((size<<8)&0xFF0000));
 p=(u8*)arg1+raw;
@@ -8628,6 +8638,7 @@ extern const f32 lbl_80573260, lbl_8057325C;
 extern void *lbl_8056FFC8,*lbl_8056FF30;
 s32 fn_80381544(f32); M2C_UNK fn_800B167C(s32,void*); M2C_UNK fn_800B15F8(s32,void*); void fn_80171F90(void*,void*,void*,void*);
 s32 fn_8037F970(s32); s32 fn_801887C4(void);
+struct AxisMgr { u8 pad[0x3094]; f32 axis[2]; };
 f32 pos[4],rot[4];
 void *target; void *clock; u32 flags; s32 changed,active,held,angle,wrapped,delta; u8 mode; f32 scale,rate,axis,value,zero;
 if(!(M2C_FIELD(arg0,u32*,4)&0x20000000))return;
@@ -8664,8 +8675,8 @@ M2C_FIELD(arg0,s32*,0x70)+=fn_80381544(fn_80381560(delta)/scale);changed=1;
 }
 }
 }else{
-if(lbl_80573258!=M2C_FIELD(lbl_8056FFBC,f32*,0x3094)){
-f32 *axisPtr=(f32*)((u8*)lbl_8056FFBC+0x3094);
+if(lbl_80573258!=((struct AxisMgr*)lbl_8056FFBC)->axis[0]){
+f32 *axisPtr=((struct AxisMgr*)lbl_8056FFBC)->axis;
 rate=((M2C_FIELD(M2C_FIELD(lbl_8056FFC8,void**,0x5c),u32*,0x18)&0xed00000)==0xed00000)?lbl_80573258:M2C_FIELD(lbl_8056FFC8,f32*,0x50);
 rate=M2C_FIELD(M2C_FIELD(arg0,void**,0x58),f32*,0)*rate;
 value=rate * *axisPtr;
