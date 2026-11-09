@@ -849,6 +849,7 @@ typedef struct Triple {
     s32 unk4;
     s32 unk8;
 } Triple;
+typedef s32 BteLblType[3];
 #pragma push
 #pragma pool_data on
 void fn_800D1F78(void *); void fn_800D1FEC(void *); void fn_800D2064(void *); void fn_800D2174(void *); void fn_800D2C44(void *); void fn_800D25A8(void *); void fn_800D28EC(void *); void fn_800D29B0(void *);
@@ -7093,7 +7094,7 @@ s32 *fn_800BE5A4(s32 *);
 s32 index;
 u8 *table;
 u32 end;
-u32 b,a,size,offset;
+u32 offset,size,b;
 void *p;
 s32 *cur;
 s32 count=fn_800BE65C(arg1);
@@ -7108,13 +7109,13 @@ if(!M2C_FIELD(arg0,s32 *,0x30)) goto fail;
 table=(u8 *)arg1+0x10;
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x2C),(s32)table,M2C_FIELD(arg0,s32 *,0x24)*4);
 fn_8037EDD0(M2C_FIELD(arg0,s32 *,0x30),(s32)table+M2C_FIELD(arg0,s32 *,0x24)*4,M2C_FIELD(arg0,s32 *,0x24)*4);
-a=arg1[1];b=arg1[2];
+b=arg1[2];
 offset=b<<24;
-offset=((b<<8)&0xff0000)|(offset&0xff00ffff);
-offset=((b>>8)&0xff00)|(offset&0xffff00ff);
-offset=(b>>24)|(offset&0xffffff00);
+offset=(((u32)arg1[2]<<8)&0xff0000)|(offset&0xff00ffff);
+offset=(((u32)arg1[2]>>8)&0xff00)|(offset&0xffff00ff);
+offset=((u32)arg1[2]>>24)|(offset&0xffffff00);
 cur=(s32 *)((u8 *)arg1+offset);
-size=((a>>24)|((a>>8)&0xff00))|((a<<24)|((a<<8)&0xff0000));
+size=(((u32)arg1[1]>>24)|(((u32)arg1[1]>>8)&0xff00))|(((u32)arg1[1]<<24)|(((u32)arg1[1]<<8)&0xff0000));
 end=size+(u32)cur;
 for(index=0;cur && (u32)cur<end;) {
 if(*cur==0x4E554C4C) M2C_FIELD(M2C_FIELD(arg0,void **,0x18),void **,index)=0;
@@ -9454,7 +9455,7 @@ f32 fn_800B4E48(void *arg0, Arg800B4E48T arg1, f32 farg0) {
     f32 temp_f4;
 
     temp_f4 = lbl_80571DD4 - farg0;
-    return (farg0 * (M2C_FIELD(arg1, f32 *, 8) * farg0)) + ((temp_f4 * (M2C_FIELD(arg1, f32 *, 0) * temp_f4)) + ((lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4) * farg0) * temp_f4));
+    return M2C_FIELD(arg1, f32 *, 0) * temp_f4 * temp_f4 + lbl_80571DE0 * M2C_FIELD(arg1, f32 *, 4) * farg0 * temp_f4 + M2C_FIELD(arg1, f32 *, 8) * farg0 * farg0;
 }
 #pragma optimization_level reset
 
@@ -12657,8 +12658,8 @@ void fn_800BBD30(s32 arg0) {
     M2C_UNK fn_8037EDD0(s32, s32, s32);
     BBD30StateView *state=(BBD30StateView*)arg0;
     u8 *first;
-    s32 n;
     s32 i;
+    s32 n;
 
     i = state->row;
     M2C_FIELD(((ElemBBD30*)state->entries)[i].unk0, u8 *, state->column * 2) = 0xA;
@@ -35496,7 +35497,7 @@ s32 fn_800ED0C0(u32);
 u8 *arg0=(u8 *)base;
 u32 arg1=(u32)size;
 u32 *arg2=(u32 *)info;
-register u32 value;
+u32 value;
 u32 shift,mask;
 value=ReadBoundedWord(arg0,arg1,arg2[0]);
 shift=(arg2[1]+24)-(arg2[2]-1);
