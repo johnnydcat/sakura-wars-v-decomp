@@ -6536,7 +6536,7 @@ void fn_800F9270(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-static inline f32 F92E0Ratio(const void *actor, f32 fallback) {
+static inline f32 F92E0Ratio(void *actor, f32 fallback) {
  f32 fn_80381560(s32);
  extern const f32 lbl_80572450,lbl_80572454;
  s32 max,current;
