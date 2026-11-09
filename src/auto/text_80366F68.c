@@ -3888,6 +3888,7 @@ void fn_8036D040(s32 arg0) {
 #pragma cplusplus on
 #pragma push
 #pragma dont_inline off
+#pragma global_optimizer off
 extern "C" s32 fn_8036D058(s32 arg0, s32 arg1, s32 arg2) {
     void *fn_80362AA4(s32, s32, s32);
     s32 fn_80372F34(s32);
