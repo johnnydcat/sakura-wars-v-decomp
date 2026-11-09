@@ -4876,6 +4876,7 @@ return 1;
 #pragma pop
 #pragma global_optimizer off
 #pragma opt_propagation off
+#pragma opt_lifetimes off
 s32 fn_8030AB90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
 extern char lbl_804210D0[];
 extern DVDAsyncRequest lbl_804E6160[4];
