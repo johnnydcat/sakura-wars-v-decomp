@@ -14630,12 +14630,13 @@ s32 fn_801A1760(void *arg0, s32 arg1) {
     case 0:
         goto fail;
     case 1:
-        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x50)) != 0) {
+        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x50)) == 0) {
+        } else {
             goto done;
         }
         goto fail;
     case 2:
-        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x4C)) != 0) {
+        if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x4C))) {
             goto done;
         }
     fail:
@@ -19324,11 +19325,10 @@ void fn_801AAC28(void *arg0) {
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
 void *world=(u8*)lbl_8056FFBC+0x64;
-void *entry;
-u32 mask;
-void *p; void **ref;
+void *entry; void *p; void **ref;
+s32 mask;
 u32 i,j; s32 found,check;
-mask=(u32)M2C_FIELD(lbl_8056FFBC,void**,0x68);
+mask=(s32)M2C_FIELD(lbl_8056FFBC,void**,0x68);
 if(mask) {
 switch(M2C_FIELD(mask,s32*,0x3b4)) {
 case 0: case 3:
