@@ -2657,7 +2657,8 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = IpcQueueWrap2(__responses_804E7FC0[0], __responses_804E7FC0[1]);
+          full = 0 - __responses_804E7FC0[0];
+          full = full + __responses_804E7FC0[1];
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
         }
@@ -2674,7 +2675,8 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         } else {
           if (__mailboxAck_8056F810 > 0) {
             if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-              empty = IpcQueueWrap2(__responses_804E7FC0[0], __responses_804E7FC0[1]);
+              empty = 0 - __responses_804E7FC0[0];
+              empty = empty + __responses_804E7FC0[1];
             } else {
               empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
             }
@@ -8542,7 +8544,7 @@ void OSInit(void) {
  AreWeInitialized_805706C4=1;
  __OSStartTime=__OSGetSystemTime();
  OSDisableInterrupts();
- __OSGetExecParams((s32 *)(reboot + 0));
+ __OSGetExecParams((s32 *)reboot);
  PPCMtmmcr0(0); PPCMtmmcr1(0); PPCMtpmc1(0); PPCMtpmc2(0); PPCMtpmc3(0); PPCMtpmc4(0);
  PPCMthid4(0x83900000); PPCDisableSpeculation(); PPCSetFpNonIEEEMode();
  BootInfo_805706F0=(void *)0x80000000;
@@ -10407,9 +10409,9 @@ void fn_8034E810(u8 *buffer, s32 width, s32 height, u8 *color, s32 left, s32 top
  if(width-48<x){top+=lineHeight;goto nextLine;}
  for(row=0;row<24;row++){tile=(row&7)+(row>>3)*24;glyph[tile]=0;glyph[tile+8]=0;glyph[tile+16]=0;}
  text=((s8*(*)(const u8*,s32,s32,s32,s32*))fn_8034FEF0)((const u8*)text,(s32)glyph,0,6,&advance);
- for(row=0,rowOffset=0;row<24;row++,rowOffset+=width){
+ for(rowOffset=0,row=0;row<24;row++,rowOffset+=width){
  rowData=&glyph[(row&7)+(row>>3)*24];
- for(currentX=x,col=0;col<24;currentX++,col++){
+ for(col=0,currentX=x;col<24;col++,currentX++){
  shade=*(rowData+(col&~7)); shade=((u32)shade>>((7-(col&7))*4))&15;
  if(shade){off=2*((s32)col+rowOffset);shade=(s32)color[0]*shade;
  shade = (shade*239)/255; dst[off]=shade/15+16;
@@ -13752,7 +13754,6 @@ extern u8 lbl_804EEE20[],lbl_80435360[];
 extern s32 PlayRecordTerminate_805707C0,PlayRecordLastError_805707CC,PlayRecordTerminated_805707C4,PlayRecordRetry_805707C8,PlayRecordState_8056F960,PlayRecordGet_805707B8,PlayRecordError_805707BC;
 extern s64 lbl_805707D0;
 PlayRecordWork *work=(PlayRecordWork*)lbl_804EEE20;
-u8 *base=(u8*)work;
 s32 error=0;
 u32 sum;
 s32 i;
@@ -13762,7 +13763,7 @@ if(!PlayRecordRetry_805707C8){
 switch(PlayRecordState_8056F960){
 case 0:PlayRecordState_8056F960=1;break;
 case 1:
-if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm(base+0x80);OSSetAlarm(base+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);return;}
+if(result==-10){PlayRecordRetry_805707C8=1;OSCreateAlarm((u8*)work+0x80);OSSetAlarm((u8*)work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);return;}
 if(result==0){if(!PlayRecordGet_805707B8)PlayRecordState_8056F960=2;else PlayRecordState_8056F960=4;}
 else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=7;return;}break;
 case 2:
@@ -13778,33 +13779,33 @@ else PlayRecordState_8056F960=3;
 }else{PlayRecordError_805707BC=1;PlayRecordState_8056F960=6;}break;
 case 6:
 if(PlayRecordError_805707BC){PlayRecordState_8056F960=7;return;}
-if(!result){lbl_805707D0=M2C_FIELD(base,s64*,0x60);PlayRecordState_8056F960=1;}
+if(!result){lbl_805707D0=M2C_FIELD(work->record,s64*,0x60);PlayRecordState_8056F960=1;}
 else{PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;}break;
 default:PlayRecordState_8056F960=7;PlayRecordError_805707BC=1;return;
 }
 }
 PlayRecordRetry_805707C8=0;
 switch(PlayRecordState_8056F960){
-case 1:error=fn_80347E10((s32)lbl_80435360,(s32)(base+0xB0),3,(s32)PlayRecordCallback_80355790,base+0x13C);break;
-case 2:error=fn_80347230((s32*)(base+0xB0),(s32)work->record,128,(s32)PlayRecordCallback_80355790,base+0x13C);break;
-case 3:error=fn_803473A0((s32*)(base+0xB0),0,0,(s32)PlayRecordCallback_80355790,base+0x13C);break;
-case 4:OSCreateAlarm(base+0x80);OSSetAlarm(base+0x80,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
+case 1:error=fn_80347E10((s32)lbl_80435360,(s32)((u8*)work+0xB0),3,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
+case 2:error=fn_80347230((s32*)((u8*)work+0xB0),(s32)work->record,128,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
+case 3:error=fn_803473A0((s32*)((u8*)work+0xB0),0,0,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
+case 4:OSCreateAlarm((u8*)work+0x80);OSSetAlarm((u8*)work+0x80,(s64)(*(u32*)0x800000F8>>2)*60,fn_80355780);break;
 case 5:
-M2C_FIELD(base,u64*,0x60)=OSGetTime();
+M2C_FIELD(work->record,u64*,0x60)=OSGetTime();
 {u32 *cursor=work->record+1;sum=0;i=31;do {sum+=*cursor++;}while(--i);}
 work->record[0]=sum;
-error=fn_80347320((s32*)(base+0xB0),(s32)base,128,(s32)PlayRecordCallback_80355790,base+0x13C);break;
-case 6:error=fn_80348000(base+0xB0,(s32)PlayRecordCallback_80355790,base+0x13C);break;
+error=fn_80347320((s32*)((u8*)work+0xB0),(s32)work->record,128,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
+case 6:error=fn_80348000((u8*)work+0xB0,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);break;
 }
 if(error){
-if(error==-3){OSCreateAlarm(base+0x80);OSSetAlarm(base+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);PlayRecordRetry_805707C8=1;}
+if(error==-3){OSCreateAlarm((u8*)work+0x80);OSSetAlarm((u8*)work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);PlayRecordRetry_805707C8=1;}
 else{
 PlayRecordError_805707BC=1;
 switch(PlayRecordState_8056F960){
 case 2:case 3:case 5:
 PlayRecordState_8056F960=6;
-error=fn_80348000(base+0xB0,(s32)PlayRecordCallback_80355790,base+0x13C);
-if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm(base+0x80);OSSetAlarm(base+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);}
+error=fn_80348000((u8*)work+0xB0,(s32)PlayRecordCallback_80355790,(u8*)work+0x13C);
+if(error==-3){PlayRecordRetry_805707C8=1;OSCreateAlarm((u8*)work+0x80);OSSetAlarm((u8*)work+0x80,(u64)(*(u32*)0x800000F8>>2),fn_80355780);}
 break;
 default:PlayRecordState_8056F960=7;break;
 }
@@ -15831,14 +15832,15 @@ static inline void SITransferNext(s32 chan) {
  void fn_8034B0C0(void *);
  u64 __OSGetSystemTime(void);
  s32 i;
+ SiPacket *packets=Packet_804F72E0;
  SiPacket *packet;
  for(i=0;i<4;++i) {
   ++chan;
   chan%=4;
-  packet=&Packet_804F72E0[chan];
+  packet=&packets[chan];
   if(packet->chan!=-1 && *(s64 *)packet->pad18<=(s64)((u64 (*)(void))__OSGetSystemTime)()) {
    if(fn_80359B40(packet->chan,packet->output,packet->outputBytes,packet->input,packet->inputBytes,packet->callback)) {
-    fn_8034B0C0(&((struct { u8 pad[0x30]; } *)((u8 *)Packet_804F72E0+0xC0))[chan]);
+    fn_8034B0C0(&((struct { u8 pad[0x30]; } *)((u8 *)packets+0xC0))[chan]);
     packet->chan=-1;
    }
    break;
