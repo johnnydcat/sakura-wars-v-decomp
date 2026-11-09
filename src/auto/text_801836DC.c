@@ -26393,7 +26393,7 @@ blockB:
 extern "C" s32 fn_801B9138(void *arg0, void *arg1, struct V4 *arg2, f32 *arg3) {
     M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32);
     void fn_801CAC58(void *);
-    M2C_UNK fn_801C8D28(void *);
+    Ret801C8D28 fn_801C8D28(void *);
     s32 fn_801C113C(void *);
     s32 fn_801C1198(void *);
     M2C_UNK fn_8016F50C(s32, s32, void *, void *, s32);
