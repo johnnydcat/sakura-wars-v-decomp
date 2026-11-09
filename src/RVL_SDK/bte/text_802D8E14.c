@@ -9170,7 +9170,7 @@ if(M2C_FIELD(lbl_804DBA50,void(**)(s32,u8,u8*),0xc4))M2C_FIELD(lbl_804DBA50,void
 return 0;
 }
 #pragma global_optimizer reset
-void fn_802EE180(u32 arg0,u32 arg1,u32 arg2) {
+void fn_802EE180(BteArgE180 arg0,u32 arg1,u32 arg2) {
 void fn_802D8D90(void*,s16,s32);
 M2C_UNK fn_802EDFA8(void*);
 void *memcpy(void*,const void*,u32);
