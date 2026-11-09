@@ -7437,8 +7437,9 @@ u8 address[6];
 u8 params[16];
 u8 *p=arg2;
 u16 handle;
-u8 *pbda;
 s32 ijk;
+u8 *pbda;
+u8 *q;
 s32 opcode=arg0;
 switch(opcode) {
 case 0x801: case 0x803: case 0x804: case 0x805: case 0x806:
@@ -7460,9 +7461,9 @@ c13:fn_802E01C4(arg1,0,0);return;
 c80b:fn_802DFD90(arg1,0,255);fn_802F418C();return;
 c405:
 if(p){
-p++;
+q=p+1;
 pbda=address+5;
-for(ijk=0;ijk<6;ijk++)*pbda--=*p++;
+for(ijk=0;ijk<6;ijk++)*pbda--=*q++;
 ((void (*)(void *,u16,u8,u8))fn_802E7DAC)(address,0xFFFF,arg1,0);((void (*)(u8,u16,void *))fn_802F32E0)(arg1,0xFFFF,address);
 }return;
 c428:
@@ -8116,10 +8117,12 @@ s32 fn_802EBD54(void *arg0, u8 len, void *arg2) {
     u8 *addr = arg0;
     u8 *key = arg2;
     s32 i;
+    u16 hlen = 0x1A;
+    u16 hoff = 0;
     p = fn_802D5BC0(2);
     if (!p) return 0;
-    p->len = 0x1A;
-    p->offset = 0;
+    p->len = hlen;
+    p->offset = hoff;
     pp = &p->data[0x0A];
     p->data[0] = 0xD;
     p->data[1] = 4;
@@ -13257,6 +13260,12 @@ M2C_UNK fn_802F9564(M2C_UNK arg0, M2C_UNK arg1, s16 *arg2) {
 
 #pragma push
 #pragma opt_lifetimes off
+static inline u16 fn_802F95A8_open(u8 *p, u16 t) {
+    u16 fn_802F1310(s32, void *);
+    M2C_FIELD(p,u16*,8)=t;
+    return fn_802F1310(3,p);
+}
+
 void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
     extern u8 lbl_804DC788[], jumptable_8041F1C8[];
     M2C_UNK memset(void*,s32,s32);
@@ -13276,20 +13285,14 @@ void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
 
     if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,msg+0x1c,arg1);
     switch(arg1) {
-    case 6: {
-        u16 h;
-        u8 *p;
-        M2C_FIELD(obj,u16*,0x6a)=0x29a;
-        p=obj+0x62;
-        h=fn_802F1310(3,p);
-        M2C_FIELD(obj,u16*,0x68)=h;
-        if(h==0) fn_802F725C(obj,1);
+    case 6:
+        ((u16*)(obj+0x62))[4]=0x29a;
+        if(!(M2C_FIELD(obj,u16*,0x68)=fn_802F1310(3,obj+0x62))) fn_802F725C(obj,1);
         else {
-            fn_802F9548(obj,h);
+            fn_802F9548(obj,M2C_FIELD(obj,u16*,0x68));
             M2C_FIELD(obj,u8*,0x6c)=1;
         }
         break;
-    }
     case 7:
     case 9:
     case 11:
@@ -17432,7 +17435,6 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     BteLinkOptions opt;
     s32 r;
     void *q;
-    s32 res;
 
     if ((lbl_804D8ED8[0x640] & 0x20) == 0) return 4;
     p = BteFindLinkByAddr(arg0);
@@ -17448,8 +17450,7 @@ s32 fn_802DF1BC(void *arg0, u8 arg1, s32 arg2) {
     if ((u8)r != 0) return r;
     if ((u8)(sp8 + 0xFE) <= 1U) {
         opt.flags = 0;
-        res = fn_802E475C(0x80, p + 8, &opt);
-        if ((u8)res != 1) return 6;
+        if ((u8)fn_802E475C(0x80, &p[8], &opt) != 1) return 6;
         p[0x11B] = 1;
     } else {
         q = fn_802E0ED0(arg0);
