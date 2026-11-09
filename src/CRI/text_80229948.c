@@ -16061,7 +16061,7 @@ void fn_80249868(void) {
 }
 
 void fn_8024986C(s32 arg0) {
-    M2C_UNK fn_80247EFC(s32, s32);
+    Ret80247EFC fn_80247EFC(s32, s32);
     M2C_UNK fn_80247BFC(s32, s32);
     M2C_UNK fn_80247B38(s32);
 
@@ -16993,11 +16993,11 @@ M2C_FIELD(p,f32*,12)=x;M2C_FIELD(p,f32*,8)=x;M2C_FIELD(p,f32*,4)=x;M2C_FIELD(p,f
 
 void fn_8024B348(s32 *arg0, s32 *arg1) {
  u32 *dest; u32 *src;
- s32 stride, inner, outer, extra, i, j, r;
+ s32 inner, outer, extra, i, j;
+ u32 stride;
  u32 w, a, b;
  inner=arg1[1]/4; outer=arg1[2]/4; extra=(arg1[3]-arg1[1])/4;
- w=arg0[3];
- stride=(s32)w>>2;
+ stride=(u32)arg0[3]>>2;
  dest=(u32*)arg1[0]; src=(u32*)arg0[0];
  for(j=0;j<outer;j++) {
  for(i=0;i<inner;i++) {
@@ -17157,7 +17157,7 @@ void fn_8024B954(void *a, void *b, void *c) {
 
 extern f32 lbl_803CE9F0[];
 void fn_8024BAC8(void *arg0, void *arg1) {
-    f32 *m = arg0;
+    const f32 *m = arg0;
     f32 *out = arg1;
     f32 m02, m11, m21, m00, m01, m10, m12, m20, m22, det, s;
     f32 m01m10, m02m10, m02m11;
