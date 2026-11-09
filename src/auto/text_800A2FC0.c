@@ -527,8 +527,8 @@ extern const f32 lbl_80571F4C;
  f32 u=(x-M2C_FIELD(obj,f32*,0x3C))/w;
  f32 t=(y-M2C_FIELD(obj,f32*,0x40))/h;
  v->x=x;v->y=y;v->z=lbl_80571F4C;
- v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*u+M2C_FIELD(obj,f32*,0x50);
- v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*t+M2C_FIELD(obj,f32*,0x54);
+ v->u=(M2C_FIELD(obj,f32*,0x58)-M2C_FIELD(obj,f32*,0x50))*((x-M2C_FIELD(obj,f32*,0x3C))/w)+M2C_FIELD(obj,f32*,0x50);
+ v->v=(M2C_FIELD(obj,f32*,0x5C)-M2C_FIELD(obj,f32*,0x54))*((y-M2C_FIELD(obj,f32*,0x40))/h)+M2C_FIELD(obj,f32*,0x54);
  v->color=-1;
 }
 static inline void InitQuad2C0658(QuadVertex *v,void *obj,f32 x,f32 y) {
@@ -6012,7 +6012,8 @@ check5:
     }
 }
 
-#pragma global_optimizer off
+#pragma push
+#pragma opt_lifetimes off
 void fn_800ADB50(s32 arg0, s32 arg1, f32 ax, f32 ay, f32 height) {
 M2C_UNK fn_80362950(void*); M2C_UNK fn_80363004(void*); M2C_UNK fn_80362BB0(void*); M2C_UNK fn_80362980(void*); M2C_UNK fn_80363074(void*); M2C_UNK fn_80362968(void*);
 M2C_UNK fn_8035E06C(void*,s32,s32); M2C_UNK fn_8039E28C();
@@ -6061,7 +6062,7 @@ v[0].color=-1;v[1].color=-1;v[2].color=-1;v[3].color=-1;fn_8036E734(v,4,4);
 fn_8036E3A4();fn_80363074(mgr);fn_80362968(mgr);fn_8000FC40();
 }
 }
-#pragma global_optimizer reset
+#pragma pop
 
 void *fn_800ADEE0(void *arg0,s32 arg1,s32 arg2,s32 arg3) {
 M2C_UNK fn_800B694C(void *);
