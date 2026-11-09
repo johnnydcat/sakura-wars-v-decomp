@@ -2131,23 +2131,23 @@ char *float2str(f64 value, char *buff, print_format format) {
     case 'I':
         if (value < lbl_80574AB8) {
             s = buff - 5;
-            if (MslIsUpper(format.conversion_char)) strcpy(s, "-INF");
-            else strcpy(s, "-inf");
+            if (MslIsUpper(format.conversion_char)) strcpy(s, (void *)(strs + 0));
+            else strcpy(s, (void *)(strs + 5));
         } else {
             s = buff - 4;
-            if (MslIsUpper(format.conversion_char)) strcpy(s, "INF");
-            else strcpy(s, "inf");
+            if (MslIsUpper(format.conversion_char)) strcpy(s, (void *)(strs + 10));
+            else strcpy(s, (void *)(strs + 14));
         }
         return s;
     case 'N':
         if (dec.sign) {
             s = buff - 5;
-            if (MslIsUpper(format.conversion_char)) strcpy(s, "-NAN");
-            else strcpy(s, "-nan");
+            if (MslIsUpper(format.conversion_char)) strcpy(s, (void *)(strs + 18));
+            else strcpy(s, (void *)(strs + 23));
         } else {
             s = buff - 4;
-            if (MslIsUpper(format.conversion_char)) strcpy(s, "NAN");
-            else strcpy(s, "nan");
+            if (MslIsUpper(format.conversion_char)) strcpy(s, (void *)(strs + 28));
+            else strcpy(s, (void *)(strs + 32));
         }
         return s;
     }
