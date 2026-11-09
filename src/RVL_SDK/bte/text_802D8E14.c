@@ -8446,7 +8446,6 @@ s32 fn_802EC958(void *arg0, u16 arg1) {
     fn_802E96E8(p);
     return 1;
 }
-#pragma opt_lifetimes reset
 #pragma scheduling reset
 
 #pragma global_optimizer reset
