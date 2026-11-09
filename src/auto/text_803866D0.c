@@ -3377,7 +3377,7 @@ M2C_UNK fn_8038CCEC(s32 arg0, EntryList * __restrict arg1, s32 arg2) {
 #pragma use_lmw_stmw on
 #pragma opt_lifetimes off
 #pragma use_lmw_stmw on
-void fn_8038CDD8(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
+void fn_8038CDD8(Arg8038CDD8 arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
     extern s32 lbl_80570BB0;
     extern s32 lbl_8056FB10;
     s32 fn_80392878(s32);
@@ -3420,8 +3420,9 @@ void fn_8038CDD8(void *arg0, void *arg1, void *arg2, s32 arg3, void *arg4) {
     } else {
         fn_8039B420(&saved[0], &saved[1], &saved[2]);
     }
+    count = M2C_FIELD(arg0, s16 *, 4);
     p = M2C_FIELD(arg0, u8 **, 0xC);
-    lbl_8056D620[0] = count = M2C_FIELD(arg0, s16 *, 4);
+    lbl_8056D620[0] = count;
     for (q = (s32)arg1; count > 0; q += 0x30, p += 0x60, count--, arg3 += 2) {
         lbl_8056D620[1] = lbl_8056D620[0] - count;
         if (M2C_FIELD(p, s32 *, 0x18) == 0 || (*(u16 *)arg3 & 4)) {
