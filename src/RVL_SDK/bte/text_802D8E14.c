@@ -1,6 +1,7 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef u8 BteArg944;
+typedef void *BteAddr5348;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
 typedef struct { BteDevBody802EA2AC body; BteDevTail802EA2AC tail; } BteDevInfo802EA2AC;
@@ -5136,10 +5137,8 @@ s32 fn_802E3AFC(void *arg0) {
         entry += 0xC;
     }
     if (i < M2C_FIELD(base, u16 *, 0x16E2)) {
-        u32 tag = M2C_FIELD(base, u32 *, 0x16C0);
-        u32 n = 6;
-        M2C_FIELD(entry, volatile u32 *, 0) = tag;
-        memcpy(entry + 4, arg0, n);
+        M2C_FIELD(entry, volatile u32 *, 0) = M2C_FIELD(base, volatile u32 *, 0x16C0);
+        memcpy(entry + 4, arg0, 6);
         M2C_FIELD(base, u16 *, 0x16E0) = M2C_FIELD(base, u16 *, 0x16E0) + 1;
     }
     return 0;
@@ -7385,7 +7384,7 @@ void fn_802E99DC(u8 *arg0) {
 #pragma pop
 
 #pragma push
-#pragma scheduling 604
+#pragma opt_propagation reset
 void fn_802E9ADC(u8 *arg0)
 {
   void *memcpy(void *, const void *, u32);
