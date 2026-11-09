@@ -423,6 +423,7 @@ static inline void HBMBindNode(void *node,void *obj) { ((VNode*)node)->v22((u8*)
 static inline void HBMEnableNode(void *node) { ((VNode*)node)->v18(1); }
 static inline void HBMRegisterNode(void *owner,void *node) { ((HBMNodeRegistrar*)owner)->AddNode(node); }
 static inline void HBMVisitChildren(void *owner,void *obj) { ((VNode*)owner)->v21((u8*)obj+0x10); }
+static inline void HBMDecrementNodeCount(void) { extern s32 lbl_804E71A8[]; lbl_804E71A8[0]--; }
 }
 struct VLookupEntry { void *key; VNode *value; };
 struct VSourceList { s32 count; u8 *next; u8 *prev; };
@@ -1394,7 +1395,7 @@ p=fn_803312E0(&arg0->list18,p);
 }
 arg0->v07(M2C_FIELD(p,void**,4));
 fn_80331270(&arg0->list18,p);
-lbl_804E71A8[0]=lbl_804E71A8[0]+-1;
+lbl_804E71A8[0]--;
 if(M2C_FIELD(arg0,s32*,0x14)!=0) {
 fn_803427E0(M2C_FIELD(arg0,s32*,0x14),M2C_FIELD(p,s32*,4));
 fn_803427E0(M2C_FIELD(arg0,s32*,0x14),(s32)p);
@@ -1852,10 +1853,12 @@ void *alarm;
 channel = M2C_FIELD(arg0, s32 *, 0);
 if (fn_8031AB50(M2C_FIELD(arg0, s32 *, 0x20), channel) == 0) {
 if (M2C_FIELD(arg0, u8 *, 0x42)) {
-if (!M2C_FIELD(arg0, u8 *, 0x43)) {
-M2C_FIELD(arg0, s64 *, 0x38) = (s64)OSGetTime();
-M2C_FIELD(arg0, u8 *, 0x43) = 1;
-} else if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x3c)) / (*(u32*)0x800000F8/4/1000) >= 1000) {
+if (M2C_FIELD(arg0, u8 *, 0x43) == 0) {
+M2C_FIELD(arg0, u64 *, 0x38) = OSGetTime();
+M2C_FIELD(arg0, u8 *, 0x43) = TRUE;
+return;
+}
+if (((u32)OSGetTime() - M2C_FIELD(arg0, u32 *, 0x3c)) / (*(u32*)0x800000F8/4/1000) >= 1000) {
 M2C_FIELD(arg0, u8 *, 0x42) = 0;
 M2C_FIELD(arg0, u8 *, 0x43) = 0;
 }
@@ -3327,7 +3330,8 @@ void fn_8031C9B0(void *arg0) {
  fn_8021C474(M2C_FIELD(arg0,void**,0xB4),start,len);
  M2C_FIELD(arg0,u8**,0xB4)[len]=0;
  start+=len;
- for(i=0,count=0,out=(s32*)arg0;(s8)start[i]!=0 && &start[i]<end;i++) {
+ out=(s32*)arg0;
+ for(i=0,count=0;(s8)start[i]!=0 && &start[i]<end;i++) {
  if((s8)start[i]==',') {
  if((s32)start[i+1]=='1') out[40]=1;
  else out[40]=0;
@@ -5267,7 +5271,6 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
     u8 *animation;
     u16 visible;
     u8 color;
-    u8 *cp=&color;
     resource=M2C_FIELD(arg0,u8**,0xC);
 
     animation=resource+M2C_FIELD(resource,u32*,M2C_FIELD(resource,u32*,0x10)+arg1*4);
@@ -5299,8 +5302,8 @@ extern "C" void fn_80324700(void *arg0,s32 arg1,void *arg2) {
                     track=group+*tracks;
                     f32 value=fn_80324140(track+M2C_FIELD(track,u32*,8),M2C_FIELD(track,u16*,4),frame);
                     value+=bias;
-                    *cp=(u8)value;
-                    SetHBMPaneColor(arg2,track[1],*cp);
+                    color=(u8)value;
+                    SetHBMPaneColor(arg2,track[1],color);
                 }
             }
             break; }
