@@ -17931,7 +17931,7 @@ s32 fn_800C6158(void *arg0) {
 
 s32 fn_800C6740(void *arg0) {
     extern const char lbl_803B9A80[];
-    extern f32 lbl_80571F78;
+    extern F32_71F78 lbl_80571F78;
     M2C_UNK fn_80379D08(const char *, ...);
     s32 fn_800C79B4(void *);
     void fn_800C685C(void *, M2C_UNK, M2C_UNK, M2C_UNK);
