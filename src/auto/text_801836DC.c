@@ -12682,18 +12682,21 @@ s32 fn_8019DFF8(void) {
     M2C_UNK fn_8000ED4C(char *, ...);
     M2C_UNK fn_8008F54C();
     extern const char lbl_803C2668[];
-    extern u32 lbl_804060D0[];
+    extern struct { u32 a; u32 b; u32 c[5]; u32 h; } lbl_804060D0;
     extern s32 *lbl_8056FF90;
     u32 sum;
     s32 i;
 
-    lbl_804060D0[0] = lbl_8056FF90[0];
-    lbl_804060D0[1] = lbl_8056FF90[1];
+    lbl_804060D0.a = lbl_8056FF90[0];
+    lbl_804060D0.b = lbl_8056FF90[1];
     sum = 0;
-    for (i = 0; i < 5; i++) {
-        sum += lbl_804060D0[2 + i];
+    {
+        u32 *p = (u32 *) &lbl_804060D0;
+        for (i = 0; i < 5; i++) {
+            sum += p[2 + i];
+        }
     }
-    if (sum > lbl_804060D0[1]) {
+    if (sum > lbl_804060D0.b) {
         fn_8000ED4C((char *) lbl_803C2668 + 0x1DE);
         return 0;
     }
@@ -20506,7 +20509,8 @@ void *fn_801AC8C0(void *arg0, void *arg1, void *arg2, u32 arg3, void *arg4) {
 M2C_UNK fn_801AC9B4(void *arg0, s32 arg1) {
     void fn_801CAC58(void *);
     void fn_801CBE8C(void *);
-    M2C_UNK fn_801BC2B8(void *, s32);
+    typedef M2C_UNK Ret801BC2B8;
+Ret801BC2B8 fn_801BC2B8(void *, s32);
     void *src;
 
     if (arg1 == 0xB) {
