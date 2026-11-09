@@ -28,6 +28,8 @@ static inline void *BteMessagePayload(s16 *message, u16 event) {
 
 typedef s32 SdpInitResult;
 
+static inline void BteWritePayloadU16(u8 *p, u16 v) { p[0]=(u8)v; p[1]=(u8)(v>>8); }
+
 typedef struct BtHdrView { u16 event; u16 len; u16 offset; u16 layer_specific; } BtHdrView;
 
 typedef struct BteHidConnView { u8 pad0[0xD]; u8 handle; u8 padE[0x5A]; u8 state; u8 pad69[3]; u8 *link; } BteHidConnView;
