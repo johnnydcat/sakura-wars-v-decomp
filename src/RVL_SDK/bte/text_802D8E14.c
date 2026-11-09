@@ -15864,7 +15864,7 @@ void fn_802FED40(s32 arg0,s32 arg1,u32 arg2,u16 *arg3) {
  }
  i++;arg3++;
  }
-   ((u8 (*)(s32,s32,s32,s32,void*))fn_802FE9A8)(arg0,arg1,6,p-buffer,buffer);
+   fn_802FE9A8(arg0,arg1,6,p-buffer,buffer);
 }
 #pragma pop
 #pragma opt_common_subs off
