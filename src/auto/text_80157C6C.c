@@ -1052,8 +1052,9 @@ void fn_80159660(void *arg0, s32 arg1) {
  if(color) {M2C_FIELD(node,s32*,0x38)=color;M2C_FIELD(node,s32*,0x3C)=color;}
  M2C_FIELD(table,s32*,0x98)=amount;
  M2C_FIELD(table,s32*,0x94)=0;
- {f32 scale=count/lbl_80573058;
- f32 rate=(lbl_8057305C/count)/lbl_80573074;
+ {f32 rate=lbl_8057305C/count;
+ f32 scale=count/lbl_80573058;
+ rate/=lbl_80573074;
  M2C_FIELD(node,f32*,0x18)=lbl_80573054;
  M2C_FIELD(node,f32*,0x1C)=scale;
  M2C_FIELD(node,f32*,0x24)=lbl_80573054;
@@ -1267,7 +1268,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
             sub.cur = M2C_FIELD(node, s32 *, 0xD4);
             sub.a = lbl_80573054;
             sub.type = 1;
-            sub.angle = (lbl_803C0250[i - 13][0] << 16) / 360 + angle;
+            sub.angle = angle + (lbl_803C0250[i - 13][0] << 16) / 360;
             sub.b = speed;
             sub.c = lbl_80573054;
             fn_8037EDD0((u8 *)node + 0x19C, &sub, 0x18);
@@ -2350,9 +2351,8 @@ void fn_8015C4D0(void *arg0) {
 
     fn_8015B170(arg0, fn_8019F284(lbl_8056FFBC + 0x64, M2C_FIELD(arg0, s32 *, 0x19C)));
     for (i = 0; i < 5; i++) {
-        if (i < 5) {
-            lbl_80402718[i].flag = 0;
-        }
+        s32 *slot = (s32 *) &lbl_80402718[i];
+        M2C_FIELD(slot, s32 *, 0x1C) = 0;
     }
 }
 #pragma opt_strength_reduction reset
@@ -3084,10 +3084,11 @@ void **list;
 f32 y,x;
 M2C_FIELD(arg0,s32*,0x1C8)=0;
 for(i=0;i<M2C_FIELD(arg0,s32*,0x64);i++){
+Table8015 *t;
 idx=i<7?i:(i-7)%3+7;
-node=M2C_FIELD(arg0,void***,0x60)[i];
-M2C_FIELD(node,s32*,0xE8)=lbl_80402D70[idx].a;
-key=lbl_80402D70[idx].b;
+t=&lbl_80402D70[idx];
+M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],s32*,0xE8)=t->a;
+key=t->b;
 M2C_FIELD(M2C_FIELD(arg0,void***,0x60)[i],u32*,0xF0)|=0x1000;
 fn_80165394(M2C_FIELD(arg0,void***,0x60)[i],key,0,-1,lbl_805730D8,lbl_805730D8);
 }
