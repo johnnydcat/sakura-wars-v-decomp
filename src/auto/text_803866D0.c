@@ -736,20 +736,6 @@ static inline u64 SwapU64Ptrs(u64 v) {
     return r.q;
 }
 
-static inline u64 SwapU64Late(u64 v) {
-    union { u64 q; u32 w[2]; } r;
-    u32 a, b;
-    u32 *pa;
-    u32 *pb;
-    a = ((u32 *)&v)[0];
-    b = ((u32 *)&v)[1];
-    pa = &a;
-    pb = &b;
-    r.w[1] = __lwbrx(pa, 0);
-    r.w[0] = __lwbrx(pb, 0);
-    return r.q;
-}
-
 static inline u64 SwapU64(u64 v) {
     union {
         u64 q;
@@ -1471,7 +1457,7 @@ void fn_803882CC(void *arg0) {
 
 #pragma push
 #pragma opt_propagation off
-#pragma opt_common_subs off
+#pragma opt_lifetimes off
 s32 fn_803882DC(void *arg0, void *arg1) {
     s32 fn_8039B1D0(s32 *);
     u8 *fn_8039B1D8(u8 *);
@@ -1496,9 +1482,8 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             data[0] = __lwbrx(&x, 0);
             y = M2C_FIELD(data, f32 *, 4);
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
-            block = (u64 *) M2C_FIELD(data, void **, 8);
-            if (block != NULL) {
-                *block = SwapU64Ptrs(*block);
+            if ((block = (u64 *) M2C_FIELD(data, void **, 8)) != NULL) {
+                *block = SwapU64Local(*block);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
             M2C_FIELD(arg0, void **, 4) = arg1;
