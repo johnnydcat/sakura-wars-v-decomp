@@ -17742,7 +17742,7 @@ void fn_800C6050(void *arg0) {
 void fn_800C6094(void *arg0) {
     M2C_UNK fn_800C3A38();
     extern const char lbl_803B9A80[];
-    extern f32 lbl_80571F78;
+    extern F32_71F78 lbl_80571F78;
     void *entry;
     void *table;
     s32 id;
