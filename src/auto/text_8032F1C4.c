@@ -2,7 +2,7 @@
 #include "common.h"
 typedef struct TexKeyFields { s32 a; u32 b; s32 c; s32 d; } TexKeyFields;
 extern const f32 lbl_803D84F8[], lbl_803D84FC[];
-extern const f64 lbl_803D8510;
+const f64 lbl_803D8510 = 4503599627370496.0;
 void fn_80336F20(void*,f32*,s32,s32);
 M2C_UNK fn_80220720();
 M2C_UNK fn_8032F9B0();
@@ -1757,10 +1757,10 @@ f0 = fn_80330A80(r30) + fn_803307E0(arg3[0]);
 f6 = rect[1];
 f7 = rect[0];
 f5 = rect[2];
-rect[1] = __fsel(f0 - f6, f6, f0);
-rect[0] = __fsel(f5 - f7, f7, f5);
-rect[2] = __fsel(f5 - f7, f5, f7);
-rect[3] = __fsel(f0 - f6, f0, f6);
+rect[1] = (f32)__fsel(f0 - f6, f6, f0);
+rect[0] = (f32)__fsel(f5 - f7, f7, f5);
+rect[2] = (f32)__fsel(f5 - f7, f5, f7);
+rect[3] = (f32)__fsel(f0 - f6, f0, f6);
 return 3;
 case 9:
 r29 = arg3[0];
@@ -1788,10 +1788,10 @@ f2 = rect[1];
 f6 = rect[0];
 f0 = f2 + f0;
 f4 = rect[2];
-rect[0] = __fsel(f4 - f6, f6, f4);
-rect[2] = __fsel(f4 - f6, f4, f6);
-rect[1] = __fsel(f0 - f2, f2, f0);
-rect[3] = __fsel(f0 - f2, f0, f2);
+rect[0] = (f32)__fsel(f4 - f6, f6, f4);
+rect[2] = (f32)__fsel(f4 - f6, f4, f6);
+rect[1] = (f32)__fsel(f0 - f2, f2, f0);
+rect[3] = (f32)__fsel(f0 - f2, f0, f2);
 return 1;
 default:
 return 0;
