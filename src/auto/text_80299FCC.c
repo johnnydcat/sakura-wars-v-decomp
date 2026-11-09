@@ -870,7 +870,8 @@ static inline void SoundStop(void *arg0) {
     }
 }
 extern "C" void fn_8029A710(void *arg0, s32 arg1) {
-    f32 fn_8029D000(void *);
+    typedef void *Arg8029D000;
+f32 fn_8029D000(Arg8029D000);
     f32 fn_8029BEC0(void *);
     f32 fn_802AF870(f32);
     f32 fn_802AF6C0(s32);
@@ -3813,7 +3814,6 @@ extern "C" void fn_802A0A50(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
         fn_8029FD30((void *) ((s32) arg0 + 0x110), arg3, arg4);
     }
     M2C_FIELD(arg0, u8 *, 0x289) = 1;
-    return;
 }
 #pragma opt_common_subs reset
 #pragma dont_inline off
