@@ -2063,8 +2063,9 @@ static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s3
 }
 
 static inline s32 InitPoolB_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
-  s32 start, size, next, lock;
   s32 ok;
+  s32 start, next, size;
+  s32 lock;
  start=*cursor;
  size=count*elem;
  next=(size+start+3)&~3;
