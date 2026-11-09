@@ -168,6 +168,23 @@ static inline s32 FindHBMEntry(const s32 *tbl, s32 id, s32 type) {
 }
 
 #pragma pop
+extern const s32 lbl_803D8110[];
+#pragma push
+#pragma always_inline on
+static inline s32 HBMAnyAnimState8032(void *arg0, s32 flag) {
+    s32 k1, k2, k3, k4;
+    k1 = FindHBMEntry(lbl_803D8110, 4, 2);
+    k2 = FindHBMEntry(lbl_803D8110, 5, 3);
+    k3 = FindHBMEntry(lbl_803D8110, 4, 0x13);
+    k4 = FindHBMEntry(lbl_803D8110, 5, 0x14);
+    if (flag != 2) return 1;
+    if (M2C_FIELD(M2C_FIELD((u8 *)arg0 + k1 * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 1;
+    if (M2C_FIELD(M2C_FIELD((u8 *)arg0 + k2 * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 1;
+    if (M2C_FIELD(M2C_FIELD((u8 *)arg0 + k3 * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 1;
+    if (M2C_FIELD(M2C_FIELD((u8 *)arg0 + k4 * 4, void **, 0x2F0), s32 *, 0x14) == 1) return 1;
+    return 0;
+}
+#pragma pop
 extern s32 lbl_80422EA0[28];
 typedef struct HBMSource8031 {
     u8 pad0[0x10];
