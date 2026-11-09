@@ -17655,7 +17655,6 @@ void fn_800C59B0(void *arg0) {
 }
 
 #pragma opt_common_subs reset
-typedef s32 Arg800C16A4;
 s32 fn_800C5DE0(void *arg0, s32 arg1) {
     void *fn_8000D760(M2C_UNK);
     void *fn_800C16A4(void *, Arg800C16A4);
