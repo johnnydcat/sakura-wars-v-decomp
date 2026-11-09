@@ -152,6 +152,8 @@ static inline void InitExpUsedBlock(ExpBlock *block, u32 size, u32 direction, u3
 extern void *BootInfo_805706F0;
 static M2C_UNK Control_804EF140[100];
 typedef struct PlayRecordWork { u32 record[32]; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork;
+typedef struct PlayRecordData { u32 checksum; u32 data[23]; u64 time; u32 pad[6]; } PlayRecordData;
+typedef struct PlayRecordWork2 { PlayRecordData record; u8 alarm[0x30]; u8 file[0x150]; } PlayRecordWork2;
 extern PlayRecordWork lbl_804EEE20;
 typedef struct IOSHeapBlock { u32 tag, size; struct IOSHeapBlock *prev, *next; } IOSHeapBlock;
 typedef struct Vec2D690 { f32 x, y; } Vec2D690;
@@ -13862,10 +13864,10 @@ void __OSStopPlayRecord(void) {
     u64 OSGetTime(void);
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
-    PlayRecordWork *work = &lbl_804EEE20;
+    PlayRecordWork *work=&lbl_804EEE20;
     s32 enabled;
     s64 start;
-    u32 sum, *rec, *cursor;
+    u32 sum, *p, *rec;
     s32 i;
     enabled=OSDisableInterrupts();
     PlayRecordTerminate_805707C0=1;
@@ -13880,13 +13882,13 @@ void __OSStopPlayRecord(void) {
     if(PlayRecordState_8056F960==4) {
         fn_8034B0C0(work->alarm);
         OSRestoreInterrupts(enabled);
-        rec=&work->record[0];
+        rec=work->record+0;
         M2C_FIELD(rec,s64*,0x60)=OSGetTime();
-        cursor=rec+1;
+        p=rec+1;
         sum=0;
-        for(i=31;i;i--) sum+=*cursor++;
+        for(i=31;i;i--) sum+=*p++;
         work->record[0]=sum;
-        fn_803472B0((s32*)work->file,(s32)&work->record[0],0x80);
+        fn_803472B0((s32*)work->file,(s32)(work->record+0),0x80);
         fn_80347F90(work->file);
         goto done;
     }
