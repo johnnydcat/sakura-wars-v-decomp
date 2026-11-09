@@ -9024,13 +9024,16 @@ void fn_803988D0(s32 arg0, u8 *arg1, s32 arg2, s32 arg3, void (*arg4)(s32, s32, 
     u32 i;
     s32 n;
 
+    count = (u32) (arg3 * arg2) >> 1;
+    p = arg1;
     i = 0;
     n = 0;
-    p = arg1;
-    count = (u32) (arg3 * arg2) >> 1;
-    for (; i < count; i++, p++, n += 2) {
+    while (i < count) {
         arg4(arg0, n, *p & 0xF);
         arg4(arg0, n + 1, (*p >> 4) & 0xF);
+        i++;
+        p++;
+        n += 2;
     }
 }
 #pragma pop
@@ -9440,7 +9443,7 @@ M2C_UNK fn_80399ECC(s32 arg0) {
 void fn_80399F04(void *arg0, s32 arg1, s32 arg2) {
     void fn_80399D94(void);
     void fn_80399E34(void);
-    void fn_8038D420(void *, s32, s32);
+    void fn_8038D420();
 
     fn_80399D94();
     fn_8038D420(arg0, arg1, arg2);
