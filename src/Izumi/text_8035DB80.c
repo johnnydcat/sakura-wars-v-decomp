@@ -1791,7 +1791,7 @@ s32 fn_8035EB38(s32 arg0) {
 #pragma push
 #pragma auto_inline off
 s32 fn_8035EB68(void *arg0, void *arg1) {
-    extern f32 lbl_80575600;
+    extern F80575600 lbl_80575600;
     f32 fn_8035F118(void *);
     M2C_UNK fn_803A15CC(void *, void *);
     M2C_UNK fn_803A15D4(void *, void *);
