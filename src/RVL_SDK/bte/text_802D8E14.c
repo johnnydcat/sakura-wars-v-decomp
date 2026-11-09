@@ -3593,8 +3593,6 @@ s32 fn_802E0180(s32 arg0) {
     return 0;
 }
 
-#pragma push
-#pragma scheduling 750
 void fn_802E01C4(u8 arg0,u16 arg1,void *arg2) {
  M2C_UNK fn_802D8E00(void*);
  extern u8 lbl_8041B8F4[];
