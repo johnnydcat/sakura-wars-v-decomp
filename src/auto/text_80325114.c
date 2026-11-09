@@ -843,13 +843,6 @@ extern "C" void *fn_803265A0(void *arg0, s32 arg1) {
 #pragma cplusplus off
 #pragma push
 #pragma dont_inline on
-typedef struct LytListNode803266 { struct LytListNode803266 *next, *prev; } LytListNode803266;
-typedef struct LytList803266 { u32 count; LytListNode803266 head; } LytList803266;
-static inline void LytList803266_Init(void *list) {
- M2C_FIELD(list,void**,4)=0;M2C_FIELD(list,void**,8)=0;M2C_FIELD(list,u32*,0)=0;
- {void *head=(u8*)list+4;M2C_FIELD(list,void**,4)=head;M2C_FIELD(list,void**,8)=head;}
-}
-
 s32 fn_803266D0(void *arg0, void *arg1, s32 arg2) {
  void *fn_80326E60(u32,void*,Resource80326*);
  void fn_8032A530(u8*,u8*);
