@@ -164,8 +164,8 @@ arg1->unk10=lbl_805751E8;
 return 1;
 }
 #pragma cplusplus reset
-#pragma opt_propagation off
-s32 fn_802B05F0(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
+#pragma opt_lifetimes off
+s32 fn_802B05F0(const void *arg0, u32 arg1, s32 arg2, s32 arg3) {
 void fn_802AFBA0(void*,s32); s32 fn_802AFC20(void*,u32);
 void fn_802AFCB0(void*,s32); void fn_802AFCD0(void*,u32);
 s32 fn_802AFCE0(void*,s32,s32);
@@ -174,8 +174,7 @@ s32 entry,file;
 u32 *table;
 s32 offset;
 u32 ptr;
-table=M2C_FIELD(arg0,u32**,8);
-if(table==NULL){
+if((table=M2C_FIELD(arg0,u32**,8))==NULL){
 fn_802AFBA0(&reader,arg3);
 offset=fn_802AFC20(&reader,arg1);
 if(offset==0)return 0;
@@ -189,7 +188,7 @@ offset=table[arg1+3]; ptr=offset+(u32)table;
 fn_802AFCD0(&file,ptr);
 return fn_802AFCE0(&file,arg2,arg3);
 }
-#pragma opt_propagation reset
+#pragma opt_lifetimes reset
 
 void *fn_802B06F0(void *arg0) {
     M2C_UNK fn_80298840();
@@ -526,7 +525,7 @@ extern "C" s32 fn_802B1040(void *arg0, WsdSource *arg1, u32 arg2) {
 
 #pragma push
 #pragma fp_contract off
-M2C_UNK fn_802B1200(void *arg0) {
+extern "C" M2C_UNK fn_802B1200(void *arg0) {
  s32 fn_802A7B20(void);
  M2C_UNK fn_803519D0(s32);
  M2C_UNK fn_80351AB0(s32);
@@ -886,7 +885,7 @@ s32 fn_802B19E0(M2C_UNK arg0, s32 arg1, void *arg2) {
     }
 }
 
-#pragma fp_contract off
+#pragma push
 s32 fn_802B1B10(M2C_UNK arg0, void *arg1, s32 arg2, void *arg3) {
     f32 fn_802B3220(void *);
     f32 fn_802B3280(void *);
@@ -926,10 +925,12 @@ f32 __repair_temp_f0_1;
         temp_f6 = M2C_FIELD(arg1, f32 *, 4);
         temp_f7 = M2C_FIELD(arg1, f32 *, 0);
         temp_f5 = M2C_FIELD(arg1, f32 *, 8);
-        M2C_FIELD(arg1, f32 *, 4) = __fsel(temp_f0 - temp_f6, temp_f6, temp_f0);
-        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f5 - temp_f7, temp_f7, temp_f5);
-        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f5 - temp_f7, temp_f5, temp_f7);
-        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(temp_f0 - temp_f6, temp_f0, temp_f6);
+        temp_f2=temp_f0-temp_f6;
+        temp_f3=temp_f5-temp_f7;
+        M2C_FIELD(arg1, f32 *, 4) = __fsel(temp_f2, temp_f6, temp_f0);
+        M2C_FIELD(arg1, f32 *, 0) = __fsel(temp_f3, temp_f7, temp_f5);
+        M2C_FIELD(arg1, f32 *, 8) = __fsel(temp_f3, temp_f5, temp_f7);
+        M2C_FIELD(arg1, f32 *, 0xC) = __fsel(temp_f2, temp_f0, temp_f6);
         return 3;
     case 9:
         temp_r29 = M2C_FIELD(arg3, void **, 0);
@@ -966,7 +967,7 @@ f32 __repair_temp_f0_1;
         return 0;
     }
 }
-#pragma fp_contract reset
+#pragma pop
 void fn_802B1D00(M2C_UNK arg0, void *arg1) {
     f32 fn_802B3840(void *);
     f32 temp_f1;
