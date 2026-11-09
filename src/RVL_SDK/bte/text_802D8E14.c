@@ -3778,7 +3778,7 @@ M2C_FIELD(p,u16*,4)=0;
 #pragma pop
 
 #pragma dont_inline off
-u8 fn_802E0A24(s32 a,s32 b,s32 c,s32 d,u32 *e,s32 f) {
+BteResult0A24 fn_802E0A24(s32 a,s32 b,s32 c,s32 d,u32 *e,s32 f) {
 void *memcpy(void*,const void*,u32);
 M2C_UNK memset(void*,s32,s32);
 s32 fn_8021864C(void*,void*,s32);
