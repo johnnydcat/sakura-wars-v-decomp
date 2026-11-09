@@ -119,6 +119,7 @@ typedef struct Font8034FEF0 { u8 pad[0x10]; u16 width, height; u32 sheetSize; u1
 u8 DefaultThread_804EE358[0x318];
 u8 lbl_804EE670[256];
 u8 lbl_804EE770[712];
+extern __declspec(section ".sdata") char lbl_8056F940[];
 extern s64 lbl_804F7360[4];
 u8 lbl_804FA880[64];
 extern u8 lbl_804E8040[];
@@ -3458,14 +3459,14 @@ void fn_8033E9F0(KPadDpd8033E9F0 *kp, s8 valid) {
             ad = d < 0.0f ? -d : d;
             if (kp->dist_mode == 0) {
                 if (ad >= kp->dist_play_radius) {
-                    f = 1.0f;
+                    ad = 1.0f;
                 } else {
-                    f = ad / kp->dist_play_radius;
-                    f *= f;
-                    f *= f;
+                    ad /= kp->dist_play_radius;
+                    ad *= ad;
+                    ad *= ad;
                 }
-                f *= kp->dist_sensitivity;
-                kp->dist_vec = f * d;
+                ad *= kp->dist_sensitivity;
+                kp->dist_vec = ad * d;
                 if (kp->dist_vec < 0.0f) {
                     kp->dist_speed = -kp->dist_vec;
                 } else {
@@ -3632,10 +3633,10 @@ done:
         dx *= inv;
         dy *= inv;
         M2C_FIELD(arg0, f32 *, 0x4C8) = dx;
-        M2C_FIELD(arg0, f32 *, 0x4D0) = M2C_FIELD(arg0, f32 *, 0x544) * inv;
-        M2C_FIELD(arg0, f32 *, 0x4CC) = dy;
         a = M2C_FIELD(arg0, f32 *, 0xDC);
+        M2C_FIELD(arg0, f32 *, 0x4D0) = M2C_FIELD(arg0, f32 *, 0x544) * inv;
         b = M2C_FIELD(arg0, f32 *, 0xE0);
+        M2C_FIELD(arg0, f32 *, 0x4CC) = dy;
         M2C_FIELD(arg0, f32 *, 0x4E4) = a * dx + b * dy;
         M2C_FIELD(arg0, f32 *, 0x4E8) = b * dx - a * dy;
         if (M2C_FIELD(arg0, u16 *, 0x4FC) == 0 &&
@@ -5401,11 +5402,18 @@ void fn_80342930(void *arg0) {
     extern u32 lbl_8057069C;
     s16 *vol;
     s16 *sur;
-    AiTables *tables = &lbl_80426B88;
-    s32 left = M2C_FIELD(arg0, s32 *, 0x18);
-    s32 right = M2C_FIELD(arg0, s32 *, 0x1C);
-    s32 invLeft = 0x7F - left;
-    s32 invRight = 0x7F - right;
+    s32 *vol32;
+    s32 left;
+    s32 invLeft;
+    s32 right;
+    s32 invRight;
+    AiTables *tables;
+
+    tables = &lbl_80426B88;
+    left = M2C_FIELD(arg0, s32 *, 0x18);
+    right = M2C_FIELD(arg0, s32 *, 0x1C);
+    invLeft = 0x7F - left;
+    invRight = 0x7F - right;
     if (lbl_8057069C == 3) {
         vol = tables->volume16;
         sur = tables->surround;
@@ -5416,11 +5424,11 @@ void fn_80342930(void *arg0) {
         M2C_FIELD(arg0, s32 *, 0x34) = sur[invLeft];
         M2C_FIELD(arg0, s32 *, 0x38) = sur[left];
     } else {
-        s32 *vol = tables->volume;
-        M2C_FIELD(arg0, s32 *, 0x24) = vol[left];
-        M2C_FIELD(arg0, s32 *, 0x28) = vol[invLeft];
-        M2C_FIELD(arg0, s32 *, 0x2C) = vol[invRight];
-        M2C_FIELD(arg0, s32 *, 0x30) = vol[right];
+        vol32 = tables->volume;
+        M2C_FIELD(arg0, s32 *, 0x24) = vol32[left];
+        M2C_FIELD(arg0, s32 *, 0x28) = vol32[invLeft];
+        M2C_FIELD(arg0, s32 *, 0x2C) = vol32[invRight];
+        M2C_FIELD(arg0, s32 *, 0x30) = vol32[right];
         M2C_FIELD(arg0, s32 *, 0x34) = 0;
         M2C_FIELD(arg0, s32 *, 0x38) = 0;
     }
@@ -10592,7 +10600,8 @@ static inline GXColor RGB2YUV(GXColor rgb) {
 }
 
 #pragma push
-#pragma dont_inline on
+#pragma dont_inline off
+#pragma always_inline on
 void fn_8034EE50(void) {
     s32 OSEnableInterrupts(void);
     s32 OSDisableInterrupts(void);
@@ -10607,16 +10616,17 @@ void fn_8034EE50(void) {
     M2C_UNK DCFlushRange(void *, s32);
     void OSReport(const char *, ...);
     void PPCHalt(void);
+    void fn_8034E810(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *);
+    void fn_8034EB40(s16, s16);
     extern OSFatalParam lbl_804EE2E8;
     extern char lbl_8056F940[];
-    GXColor bgCopy, bgRgb, fgCopy, fgRgb, bgYuv, fgYuv;
+    GXColor bgColor, fgColor;
     u8 *fontData;
     u8 *xfb;
     const char *s;
     OSFatalParam *fp;
     u32 len;
     u32 retrace;
-    f32 Y, Cb, Cr;
     u8 *p;
     s32 i, j;
 
@@ -10624,44 +10634,30 @@ void fn_8034EE50(void) {
     fp = &lbl_804EE2E8;
     s = fp->msg;
     len = strlen(s) + 1;
-    fp->msg = memmove(OSAllocFromMEM1ArenaLo(len, 32), s, len);
-    fontData = OSAllocFromMEM1ArenaLo(0xA1004, 32);
-    fn_8034FB10(fontData, OSGetArenaLo());
-    xfb = OSAllocFromMEM1ArenaLo(640 * 480 * 2, 32);
-    bgRgb = fp->bg;
-    Y = 0.257f * bgRgb.r + 0.504f * bgRgb.g + 0.098f * bgRgb.b + 16.0f + 0.5f;
-    Cb = -0.148f * bgRgb.r - 0.291f * bgRgb.g + 0.439f * bgRgb.b + 128.0f + 0.5f;
-    Cr = 0.439f * bgRgb.r - 0.368f * bgRgb.g - 0.071f * bgRgb.b + 128.0f + 0.5f;
-    bgYuv.r = (u8)(Y > 235.0f ? 235.0f : (Y < 16.0f ? 16.0f : Y));
-    bgYuv.g = (u8)(Cb > 240.0f ? 240.0f : (Cb < 16.0f ? 16.0f : Cb));
-    bgYuv.b = (u8)(Cr > 240.0f ? 240.0f : (Cr < 16.0f ? 16.0f : Cr));
-    bgYuv.a = 0;
-    bgCopy = bgYuv;
+    fp->msg = memmove(((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(len, 32), s, len);
+    fontData = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(0xA1004, 32);
+    fn_8034FB10(fontData, ((s32 (*)(void))OSGetArenaLo)());
+    xfb = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(640 * 480 * 2, 32);
+    bgColor = fp->bg;
+    bgColor = RGB2YUV(bgColor);
     p = xfb;
-    for (j = 0; j < 480; j++) {
-        for (i = 0; i < 320; i++) {
-            *p++ = bgCopy.r;
-            *p++ = bgCopy.g;
-            *p++ = bgCopy.r;
-            *p++ = bgCopy.b;
+    for (i = 0; i < 480; i++) {
+        for (j = 0; j < 320; j++) {
+            *p++ = bgColor.r;
+            *p++ = bgColor.g;
+            *p++ = bgColor.r;
+            *p++ = bgColor.b;
         }
     }
     fn_802BC580(xfb);
-    fn_8034EB40(640, 480);
+    ((void (*)(s16, s16))fn_8034EB40)(640, 480);
     fn_802BC460();
     retrace = fn_802BC670();
     while ((s32)(fn_802BC670() - retrace) < 2) {
     }
-    fgRgb = fp->fg;
-    Y = 0.257f * fgRgb.r + 0.504f * fgRgb.g + 0.098f * fgRgb.b + 16.0f + 0.5f;
-    Cb = -0.148f * fgRgb.r - 0.291f * fgRgb.g + 0.439f * fgRgb.b + 128.0f + 0.5f;
-    Cr = 0.439f * fgRgb.r - 0.368f * fgRgb.g - 0.071f * fgRgb.b + 128.0f + 0.5f;
-    fgYuv.r = (u8)(Y > 235.0f ? 235.0f : (Y < 16.0f ? 16.0f : Y));
-    fgYuv.g = (u8)(Cb > 240.0f ? 240.0f : (Cb < 16.0f ? 16.0f : Cb));
-    fgYuv.b = (u8)(Cr > 240.0f ? 240.0f : (Cr < 16.0f ? 16.0f : Cr));
-    fgYuv.a = 0;
-    fgCopy = fgYuv;
-    fn_8034E810(xfb, 640, 480, (u8 *)&fgCopy, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
+    fgColor = fp->fg;
+    fgColor = RGB2YUV(fgColor);
+    ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))fn_8034E810)(xfb, 640, 480, (u8 *)&fgColor, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
     DCFlushRange(xfb, 640 * 480 * 2);
     fn_802BC5F0(0);
     fn_802BC460();
@@ -15908,8 +15904,8 @@ void SIInterruptHandler(s32 arg0, s32 arg1) {
  u32 fn_80359390(void);
  s32 SITransfer(s32,void *,s32,void *,s32,void *,s64);
  void GetTypeCallback(s32,s32);
- u32 reg;
  u8 *base=(u8 *)Packet_804F72E0;
+ u32 reg;
  reg=*(volatile u32 *)0xCD006434;
  if((reg&0xC0000000U)==0xC0000000U) {
   s32 chan;
