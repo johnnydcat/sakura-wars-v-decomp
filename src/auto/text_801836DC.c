@@ -25402,7 +25402,7 @@ s32 fn_801B6EE0(void *arg0) {
 void fn_801B7178(void *arg0) {
 void *fn_8000FBB0(s32);
 f32 fn_80377728(void *,void *);
-M2C_UNK fn_801C8D28(void *);
+Ret801C8D28 fn_801C8D28(void *);
 void *fn_8035EB38(void *);
 M2C_UNK fn_8036EEEC(s32,void *,void *,void *);
 extern f32 lbl_80573710,lbl_80573704,lbl_805736D4,lbl_805736E4,lbl_80573714,lbl_80573718,lbl_8057371C,lbl_80573720,lbl_80573724,lbl_80573728;
