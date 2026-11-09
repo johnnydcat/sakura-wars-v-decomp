@@ -297,19 +297,14 @@ struct VHBM250 {
     virtual void s08(); virtual void s09();
     virtual void s10(s32, s32, s32, s32, s32, f32, f32);
     virtual void s11(); virtual void s12(s32);
+    virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16();
+    virtual void *s17(void *); virtual void s18(s32);
 };
 struct HBMVContainer {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
     virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void *s13(void *, s32);
-};
-struct HBMVPane {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void *s17(void *); virtual void s18(s32);
 };
 #pragma cplusplus reset
 static inline s32 ChanGet8BC(void *p) {
