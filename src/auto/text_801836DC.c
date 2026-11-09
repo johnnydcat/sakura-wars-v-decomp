@@ -32631,7 +32631,7 @@ void fn_801C602C(void *arg0) {
 }
 
 void fn_801C6048(void) {
-    M2C_UNK fn_801C3E70();
+    Ret801C3E70 fn_801C3E70();
     fn_801C3E70();
 }
 
