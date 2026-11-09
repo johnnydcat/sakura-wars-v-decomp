@@ -12213,7 +12213,7 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
 }
 #pragma scheduling reset
 typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;
-typedef s32 CurveArg8039EDB4;
+typedef const Curve8039EDB4 *CurveArg8039EDB4;
 f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
  extern f32 lbl_80575BA8,lbl_80575BAC;
