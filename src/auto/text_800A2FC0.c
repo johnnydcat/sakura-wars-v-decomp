@@ -21097,8 +21097,6 @@ M2C_FIELD(arg0,s32 *,0x4C)=0;break;
 
 #pragma push
 #pragma cplusplus on
-#pragma auto_inline on
-#pragma dont_inline off
 #pragma opt_strength_reduction off
 extern "C" void fn_800CD770(void *ptr) {
 StateObj34 *arg0=(StateObj34*)ptr;
