@@ -5474,17 +5474,15 @@ s32 IOS_IoctlAsync(s32,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK,M2C_UNK*,void*);
 char *messages=lbl_804210D0;
 DVDAsyncRequest *block;
 s32 result;
-DVDAsyncRequest *entry;
+DVDAsyncRequest *entry=&lbl_804E6160[lbl_80570560];
 u8 *requests;
 s32 offset;
 s32 index;
-s32 active;
 entry=&lbl_804E6160[lbl_80570560];
 requests=(u8 *)lbl_804E6160;
 index=lbl_80570560;
 offset=index<<5;
-active=1;
-lbl_80570558=active;
+lbl_80570558=1;
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5495,8 +5493,8 @@ OSReport(messages+0x2A8);
 while(1) {}
 }
 *(s32 *)((u32)requests+offset)=arg3;
-entry->active=active;
-entry->busy=active;
+entry->active=1;
+entry->busy=1;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
@@ -6609,18 +6607,21 @@ void EXIInit(void) {
     extern u8 Ecb_804E6320[];
     u32 id;
     u32 zero;
+    volatile u32 *regs;
 
-    if ((*(volatile u32 *)0xCD00680C & 1) == 1 ||
-        (*(volatile u32 *)0xCD006820 & 1) == 1 ||
-        (*(volatile u32 *)0xCD006834 & 1) == 1) {
+    regs = (volatile u32 *)0xCD000000;
+    if ((regs[0x1A03] & 1) == 1 ||
+        (regs[0x1A08] & 1) == 1 ||
+        (regs[0x1A0D] & 1) == 1) {
         goto skip;
     }
         __OSMaskInterrupts(0x7F8000);
         zero = 0;
-        *(volatile u32 *)0xCD006800 = zero;
-        *(volatile u32 *)0xCD006814 = zero;
-        *(volatile u32 *)0xCD006828 = zero;
-        *(volatile u32 *)0xCD006800 = 0x2000;
+        regs = (volatile u32 *)0xCD000000;
+        regs[0x1A00] = zero;
+        regs[0x1A05] = zero;
+        regs[0x1A0A] = zero;
+        regs[0x1A00] = 0x2000;
         __OSSetInterruptHandler(9, EXIIntrruptHandler);
         __OSSetInterruptHandler(0xA, TCIntrruptHandler);
         __OSSetInterruptHandler(0xB, EXTIntrruptHandler);
@@ -6644,8 +6645,8 @@ skip:
         __OSEnableBarnacle(0, 2);
     }
     OSRegisterVersion(__EXIVersion);
-    #pragma global_optimizer reset
 }
+#pragma global_optimizer reset
 s32 EXILock(s32 arg0, s32 arg1, M2C_UNK arg2) {
     extern u8 Ecb_804E6320[];
     s32 OSDisableInterrupts();
