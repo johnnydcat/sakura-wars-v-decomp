@@ -14756,6 +14756,7 @@ buffer=fn_802D5BC0(2);
 if(buffer) {
 p=buffer+0x11;
 M2C_FIELD(buffer,u16 *,4)=9;
+p[2]=1;
 p[0]=bits|1|((u8)arg1<<2);
 p[3]=fn_802FCEBC(3,p,p[1]=0x53);
 M2C_FIELD(buffer,u16 *,2)=4;
