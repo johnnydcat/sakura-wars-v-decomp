@@ -1601,11 +1601,11 @@ void fn_802BA380(s16 intr, void *context) {
     void fn_803091B0(void);
     void fn_803091A0(void *, s32);
 
+    s32 tv;
     u8 exceptionContext[0x2C8];
     s16 a, b;
     u16 v;
     u32 reg, mode, level, hct, vct;
-    s32 tv;
     u32 cur;
     u8 *base = (u8 *)lbl_804A65E8;
     s32 i;
@@ -6529,7 +6529,7 @@ M2C_FIELD(*arg1,u8*,0x49)=data[20];
 }
 }
 #pragma opt_common_subs off
-void fn_802CA230(u8 chan, const u8 *data, void *out) {
+void fn_802CA230(u8 chan, u8 *data, void *out) {
     void *p = lbl_804A6CD0[chan];
     M2C_FIELD(out, u16 *, 0) = (data[1] | (data[2] << 8)) & 0x9F1F;
     M2C_FIELD(out, u8 *, 0x28) = M2C_FIELD(p, u8 *, 0x8C1);
@@ -9026,10 +9026,12 @@ void fn_802D0BC0(void) {
     extern u8 lbl_805703B4;
     extern s32 lbl_805703C8;
     extern s32 lbl_805703D0;
+    u8 *t;
 
     fn_802D33E0((s32)(lbl_80419158 + 0x938));
-    lbl_805703C8 = (((((lbl_80419240[3] << 8) + lbl_80419240[2]) << 8) + lbl_80419240[1]) << 8) + lbl_80419240[0];
-    lbl_805703D0 = (((((lbl_80419240[7] << 8) + lbl_80419240[6]) << 8) + lbl_80419240[5]) << 8) + lbl_80419240[4];
+    t = lbl_80419240;
+    lbl_805703C8 = (((((t[3] << 8) + t[2]) << 8) + t[1]) << 8) + t[0];
+    lbl_805703D0 = (((((t[7] << 8) + t[6]) << 8) + t[5]) << 8) + t[4];
     if (__OSInIPL != 0) {
         fn_802D33E0((s32)(lbl_80419158 + 0x954));
         fn_802E223C(0xFC0A, 9, lbl_80419158 + 0xDC, fn_802D0B60);
@@ -11744,7 +11746,7 @@ fn_802D71A0();
 #pragma opt_common_subs off
 void fn_802D6C00(s32 arg0) {
     s32 fn_802D7190(void);
-    s32 i = fn_802D7190();
+    u32 i = (u32)fn_802D7190();
 
     switch (arg0) {
     case 0:
@@ -11884,7 +11886,7 @@ void fn_802D6F60(void) {
     memset(lbl_804AC628, 0, 0x28AE0);
     fn_802D5750();
     fn_802D69D0();
-    M2C_FIELD(lbl_804AC628, u8 *, (short)0x28802) = 1;
+    M2C_FIELD(lbl_804AC628, u8 *, 0x28802) = 1;
     M2C_FIELD(lbl_804AC628, s32 *, 0x287E8) = 0;
     M2C_FIELD(lbl_804AC628, s32 *, 0x28848) = 0;
     M2C_FIELD(lbl_804AC628, u16 *, 0x2880C) = 0;
