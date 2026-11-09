@@ -699,6 +699,19 @@ static inline u64 SwapU64Local(u64 v) {
     return r.q;
 }
 
+static inline void SwapU64Ptr(u64 *p) {
+    union { u64 q; u32 w[2]; } r;
+    u64 v = *p;
+    u32 a, b;
+    u32 *pb = &b;
+    u32 *pa = &a;
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(pa, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(pb, 0);
+    *p = r.q;
+}
+
 static inline u64 SwapU64Local2(u64 v) {
     union { u64 q; u32 w[2]; } r;
     u32 *pb;
@@ -1471,7 +1484,7 @@ s32 fn_803882DC(void *arg0, void *arg1) {
             M2C_FIELD(data, u32 *, 4) = __lwbrx(&y, 0);
             block = (u64 *) M2C_FIELD(data, void **, 8);
             if (block != NULL) {
-                *block = SwapU64Local(*block);
+                *block = SwapU64Local2(*block);
             }
             M2C_FIELD(arg0, void **, 0) = var_r29;
             M2C_FIELD(arg0, void **, 4) = arg1;
@@ -3507,10 +3520,9 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-s32 mode=0;
 u32 type=M2C_FIELD(arg0,u32*,0)>>28;
-lbl_80570AF0=type;
-switch(type) {
+s32 mode=0;
+switch(lbl_80570AF0=type) {
 case 0: case 1:
 if(lbl_8056FB10!=-1) return;
 break;
@@ -7559,7 +7571,7 @@ s32 fn_803959E0(u32 *arg0, u8 *arg1) {
             y = M2C_FIELD(data,f32 *,4);
             M2C_FIELD(data,u32 *,4) = __lwbrx(&y,0);
             p = M2C_FIELD(data,u64 **,8);
-            if (p) *p = SwapU64Ptrs(*p);
+            if (p) *p = SwapU64Local2(*p);
             arg0[0] = (u32)data;
             arg0[1] = (u32)arg1;
             return 1;
@@ -12203,7 +12215,7 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 
 #pragma opt_prologue reset
 #pragma opt_lifetimes off
-void fn_8039EF84(s32 dst, s32 arg1, f32 time, const f32 scale) {
+void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
  
  s32 index;
@@ -12232,9 +12244,7 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, const f32 scale) {
  temp2=*values;
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
- {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4(curve,index,time,scale);
- }
+ if(*curves) *arg0+=fn_8039EDB4(*curves,index,time,scale);
  curves++; values++;
  }
  bits <<= 1; arg0++;
@@ -13655,7 +13665,7 @@ void fn_803A15F8(void *arg0) {
 #pragma optimization_level 3
 s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  s32 fn_8039B1D0(s32 *); u8 *fn_8039B1D8(u8 *); void fn_8039AFEC(u8 *, s32); void fn_80382D68(s32,s32);
- u8 *header; u8 *data; u32 x; f32 y; u64 *p;
+ u8 *header; u8 *data; u32 x; f32 y; u64 *p; u64 v;
  arg0[1]=0;
  if(fn_8039B1D0((s32 *)arg1)==0x48434D54) {
  header=fn_8039B1D8(arg1);
@@ -13664,7 +13674,7 @@ s32 fn_803A1608(u32 *arg0, u8 *arg1) {
  if(!(M2C_FIELD(header,u16 *,12)&0x100)) fn_8039AFEC(header,1);
  x=M2C_FIELD(data,u32 *,0); M2C_FIELD(data,u32 *,0)=__lwbrx(&x,0);
  y=M2C_FIELD(data,f32 *,4); M2C_FIELD(data,u32 *,4)=__lwbrx(&y,0);
- p=M2C_FIELD(data,u64 **,8); if(p) *p=SwapU64(*p);
+ p=M2C_FIELD(data,u64 **,8); if(p) { v=SwapU64(*p); *p=v; }
  arg0[0]=(u32)data; arg0[1]=(u32)arg1; return 1;
  }}
  fn_80382D68(3,11); return 0;
