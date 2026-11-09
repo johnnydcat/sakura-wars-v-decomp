@@ -19,6 +19,11 @@ typedef struct BteLinkView { s32 unk0; s32 state; u8 pad8[8]; u8 timer[0x18]; u1
 
 
 
+static inline void BtePutTypeLen(u8 *p, u8 type, u8 len) {
+    p[0] = type;
+    p[1] = len;
+}
+
 static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
     return message + 4;
