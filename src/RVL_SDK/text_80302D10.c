@@ -12040,6 +12040,5 @@ void fn_80317380(u32 perf0, u32 perf1) {
 }
 
 void fn_80317BA0(void) {
-    extern void *__cpReg;
     M2C_FIELD(__cpReg, s16 *, 4) = 4;
 }
