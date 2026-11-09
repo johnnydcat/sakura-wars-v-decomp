@@ -2281,7 +2281,7 @@ s32 level,tick,offset;
 u8 *info;
 level=OSDisableInterrupts();
 if(lbl_805704A0==0) M2C_FIELD(__ErrorInfo,u32*,0x78)=arg0;
-else {u32 index=lbl_805704A0; u32 base=(u32)__ErrorInfo; base+=(index-1)*0x14; M2C_FIELD(base,u32*,0x28)=arg0;}
+else *(u32*)((lbl_805704A0-1)*0x14+((u8*)__ErrorInfo+0x28))=arg0;
 OSRestoreInterrupts(level);
 if(arg0==0x10)fn_80309DF0(0x1234568,(void(*)(s32,s32))fn_80304B20);
 else if(arg0==0x20)fn_80309DF0(0x1234569,(void(*)(s32,s32))fn_80304B20);
@@ -9619,7 +9619,6 @@ void fn_803141C0(u8 *arg0, u32 arg1) {
 #pragma global_optimizer reset
 void fn_80314240(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3) {
 u32 reg0,reg1,reg2,reg3,filter0,filter1;
-void *gx;
 volatile GXWritePipe *pipe=(volatile GXWritePipe*)0xCC008000;
 if(arg0) {
 reg0=0;
@@ -9679,12 +9678,14 @@ filter1=__rlwimi(filter1,21,0,26,31);
 filter1=__rlwimi(filter1,0,6,20,25);
 filter1=__rlwimi(filter1,0,12,14,19);
 }
-*(volatile u8 *)0xCC008000 = 0x61;
-gx = __GXData;
-*(volatile u32 *)0xCC008000 = filter0;
-*(volatile u8 *)0xCC008000 = 0x61;
-*(volatile u32 *)0xCC008000 = filter1;
-M2C_FIELD(gx,u16*,2)=0;
+{
+u16 *gx;
+pipe->byte=0x61;
+gx=(u16 *)__GXData;
+pipe->word=filter0;
+pipe->byte=0x61;pipe->word=filter1;
+gx[1]=0;
+}
 }
 
 void fn_80314430(s32 arg0) {
