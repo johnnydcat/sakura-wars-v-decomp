@@ -6165,7 +6165,7 @@ VisibilityUpdateReturn fn_801C355C();
 M2C_UNK fn_801C8F18(void *);
 M2C_UNK fn_801B1148(s32, s32, s32, s32);
 s32 fn_801CC084(s32);
-M2C_UNK fn_801C8D28();
+Ret801C8D28 fn_801C8D28();
 M2C_UNK fn_8039E270();
 M2C_UNK fn_803A12B0(struct Quat *, struct Quat *, f32);
 struct V4 fn_803A11D0(const struct V4 *, s32);
@@ -36389,6 +36389,7 @@ void fn_801CFAAC(void *arg0) {
     }
 }
 
+#pragma opt_branch_folding off
 void fn_801CFC7C(void *arg0)
 {
   M2C_UNK fn_800AED0C(void *, s32, s32, s32, s32);
@@ -36428,10 +36429,7 @@ void fn_801CFC7C(void *arg0)
   {
     return;
   }
-  if (!(flags & 0x8000))
-  {
-  }
-  else
+  if (flags & 0x8000)
   {
     fn_800AED0C(state, 3, 0, 1, 1);
     ctx = lbl_805709A0;
@@ -36476,6 +36474,7 @@ void fn_801CFC7C(void *arg0)
     fn_80362428(vtx, 4, 1);
     fn_800AEDE4(state, -1);
   }
+#pragma opt_branch_folding reset
 }
 
 #pragma optimization_level 2
