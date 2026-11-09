@@ -10632,15 +10632,13 @@ void fn_8034EE50(void) {
     void fn_8034E810(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *);
     void fn_8034EB40(s16, s16);
     extern OSFatalParam lbl_804EE2E8;
-    GXColor bgColor, fgColor;
+    GXColor fgColor, bgColor;
     u8 *fontData;
     u8 *xfb;
     const char *s;
     OSFatalParam *fp;
     u32 len;
     u32 retrace;
-    u8 *p;
-    s32 i, j;
 
     OSEnableInterrupts();
     fp = &lbl_804EE2E8;
@@ -10651,14 +10649,6 @@ void fn_8034EE50(void) {
     fn_8034FB10(fontData, ((s32 (*)(void))OSGetArenaLo)());
     xfb = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(640 * 480 * 2, 32);
     bgColor = RGB2YUV(fp->bg);
-    for (p = xfb, i = 0; i < 480; i++) {
-        for (j = 0; j < 320; j++) {
-            *p++ = bgColor.r;
-            *p++ = bgColor.g;
-            *p++ = bgColor.r;
-            *p++ = bgColor.b;
-        }
-    }
     fn_802BC580(xfb);
     ((void (*)(s16, s16))fn_8034EB40)(640, 480);
     fn_802BC460();
