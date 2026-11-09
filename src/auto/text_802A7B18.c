@@ -1215,7 +1215,7 @@ void fn_802A9810(void *arg0, s32 arg1) {
 }
 
 #pragma global_optimizer on
-s32 fn_802A9880(void *arg0) {
+Ret802A9880 fn_802A9880(void *arg0) {
  M2C_UNK fn_80298900();
  extern const f32 lbl_80575148;
  extern const f32 lbl_80575160;
