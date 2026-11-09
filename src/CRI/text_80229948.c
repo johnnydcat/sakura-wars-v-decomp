@@ -447,11 +447,10 @@ typedef struct CriWords16 { u32 w[4]; } CriWords16;
 static inline s32 ReadSlotBusy(u8 *slots) {
  s32 i; u8 *slot;
  slot=slots;
- for(i=0;i<40;i++) {
-  if((s32)slot[0]==1 && (s32)slot[2]==2) break;
-  slot+=0x64;
+ for(i=0;i<40;i++,slot+=0x64) {
+  if((s32)slot[0]==1 && (s32)slot[2]==2) { return 1; }
+  else continue;
  }
- if(i<40) return 1;
  return 0;
 }
 extern void (*lbl_80415790[10])(void *,void *,void *);
@@ -46944,10 +46943,8 @@ typedef struct { u8 pad8[8]; s32 v; u8 rest[0x24]; } Ent30;
 typedef struct { u8 pad18[0x18]; Ent30 e[1]; } Head30;
 u8 sp18[32];u8 sp8[16];
 u8 *p;
-s32 n;
+Head30 *n;
 s32 r;
-s32 i;
-Ent30 *q;
 if(!arg1){
 const u8 *a=lbl_803D2B50+0x219, *b=lbl_803D2B50+0x1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
@@ -46977,8 +46974,8 @@ fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-105,a,b,0x9A7);
 }
 lbl_8057010C=-105;return -105;
 }
-n=M2C_FIELD(p,s32*,0x10);
-r=fn_8028A7C8((s32)sp18,n,p);
+n=M2C_FIELD(p,Head30**,0x10);
+r=fn_8028A7C8((s32)sp18,(s32)n,p);
 if(!r){
 const u8 *a=lbl_803D2B50+0xF5,*b=lbl_803D2B50+0x1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
@@ -46989,10 +46986,9 @@ else fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-107,a,b,0x9B0);
 }
 lbl_8057010C=-107;return -107;
 }
-i=r-1;
+r--;
 M2C_FIELD(arg1,u8**,0)=p;
-q=((Head30*)n)->e+i;
-M2C_FIELD(arg1,s32*,4)=M2C_FIELD(q,s32*,8);
+M2C_FIELD(arg1,s32*,4)=n->e[r].v;
 return 0;
 }
 #pragma pop
