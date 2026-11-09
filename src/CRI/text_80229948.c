@@ -26438,7 +26438,7 @@ void fn_8025EE60(s32 *arg0, void *arg1, void *arg2) {
 
 #pragma global_optimizer reset
 #pragma push
-#pragma global_optimizer off
+#pragma opt_propagation off
 void fn_8025F704(void *arg0, s32 arg1)
 {
   s32 limit;
