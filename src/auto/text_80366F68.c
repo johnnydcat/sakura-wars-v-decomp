@@ -1,6 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
-typedef void *Arg8037E640;
+typedef const void *Arg8037E640;
 
 
 typedef struct { u32 words[20]; } PadExtension80;
@@ -13250,7 +13250,7 @@ f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
     return lbl_805757D0 - rem * (rem * (scale / arg2));
 }
 
-void fn_8037E640(void *arg0, void *arg1, void *arg2, void *arg3) {
+void fn_8037E640(void *arg0, Arg8037E640 arg1, void *arg2, Arg8037E640 arg3) {
 f32 temp_f12_2,a,b,c,d,g,h,i,j,k,l,m,one,dx,dy,temp_f0,temp_f1,temp_f2,temp_f2_2,temp_f3,var_f4,var_f5,temp_f1b;
 temp_f1=M2C_FIELD(arg1,f32*,0x0);var_f4=M2C_FIELD(arg2,f32*,0x0);var_f5=M2C_FIELD(arg3,f32*,0x0);
 if(temp_f1>var_f4){temp_f0=M2C_FIELD(M2C_FIELD(arg0,u8**,0x14),f32*,M2C_FIELD(arg0,s32*,0x1C)*0x58);var_f4+=temp_f0;var_f5+=temp_f0;}
