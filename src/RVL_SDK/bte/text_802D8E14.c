@@ -5137,8 +5137,8 @@ s32 fn_802E3AFC(void *arg0) {
     }
     if (i < M2C_FIELD(base, u16 *, 0x16E2)) {
         M2C_FIELD(entry, u32 *, 0) = M2C_FIELD(base, u32 *, 0x16C0);
-        ((void (*)(void *, void *, u32))memcpy)(entry + 4, arg0, 6);
-        M2C_FIELD(base, u16 *, 0x16E0) = M2C_FIELD(base, u16 *, 0x16E0) + 1;
+        memcpy(entry + 4, arg0, 6);
+        M2C_FIELD(base, u16 *, 0x16E0)++;
     }
     return 0;
 }
@@ -10081,7 +10081,7 @@ void fn_802F1280(u32 arg0) {
 
 u16 fn_802F1310(s32 arg0,void *arg1) {
 extern u8 lbl_8041D5F0[],lbl_804DBFA0[];
-void *fn_802F6AB0(u32);u8 *fn_802F551C(void*);u8 *fn_802F5348(void*);
+void *fn_802F6AB0(u32);u8 *fn_802F551C(void*);u8 *fn_802F5348(BteAddr5348);
 void *fn_802F6748(void*);s32 fn_802F6EAC(u8*);
 void fn_802F1CB0(void*,u32,void*);
 u8 *str=lbl_8041D5F0;
