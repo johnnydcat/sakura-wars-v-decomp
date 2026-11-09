@@ -663,8 +663,8 @@ static inline s32 SwapAngle_80050C8C(f32 v) {
 }
 
 extern const f32 lbl_80571324;
-static inline s32 SwapAngle_80042D48(f32 *p) {
-    return fn_80381544(lbl_80571324 * SwapF32p_8004747C(p));
+static inline s32 SwapAngle_80042D48(f32 v) {
+    return fn_80381544(lbl_80571324 * v);
 }
 
 extern const f32 lbl_80571158;
