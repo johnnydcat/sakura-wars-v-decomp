@@ -25210,8 +25210,8 @@ L_8025AF30:
 #pragma use_lmw_stmw on
 void fn_8025AF9C(void *arg0) {
     u32 *out;
-    u8 *a;
-    u8 *b;
+    const u8 *a;
+    const u8 *b;
     s32 stride;
     s32 count;
     a=M2C_FIELD(arg0,u8**,0x24);
@@ -25221,7 +25221,7 @@ void fn_8025AF9C(void *arg0) {
     for(count=0;count<8;count++) {
         s32 prev,cur,p0,p1,p2,p3,p4,p5,p6,p7;
         s32 a0=a[0], b0=b[0];
-        __dcbt(b,stride);
+        __dcbt((void*)b,stride);
         prev=b0+a0;
         cur=a[1]+b[1]; p0=cur+prev; prev=cur;
         cur=a[2]+b[2]; p1=cur+prev; prev=cur;
@@ -26049,8 +26049,8 @@ fn_8025E518(arg0,M2C_FIELD(arg0,s32*,0xA98),offsets,(u8*)arg0+0xBF0,(u8*)arg0+0x
 {
 u8 *q2=(u8*)arg0+0xAA0;
 a=M2C_FIELD(arg0,s32*,0xCDC);
-b=M2C_FIELD(arg0,s32*,0xCE0);
-b8=b*8; b*=16; a8=a*8; a*=16;
+b8=M2C_FIELD(arg0,s32*,0xCE0);
+a8=a*8; a*=16; b=b8*16; b8*=8;
 offsets[0]=b8+a8*M2C_FIELD(arg0,s16*,0xC40);
 offsets[1]=b+a*M2C_FIELD(arg0,s16*,0xC42);
 c=M2C_FIELD(arg0,s32*,0xC38);
@@ -45652,7 +45652,7 @@ return 0;
 }
 
 s32 fn_8028C934(s32 arg0,s32 arg1,s32 arg2) {
-s32 fn_8021C530(const s8*,s32); s32 fn_8028CABC(s32,s32,s32);
+s32 fn_8021C530(const s8*,s32); s32 fn_8028CABC(s32,s32,s32*);
 extern s32 lbl_8057010C; extern u8 lbl_8048A910[],lbl_803D2B50[]; extern void *lbl_80570108;
 if(!arg0 || !arg1 || !arg2) {const u8 *a=lbl_803D2B50+0x32; const u8 *b=lbl_803D2B50+0x1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
@@ -45666,10 +45666,10 @@ if(M2C_FIELD(lbl_80570108,s32 *,0x40)) {
 fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-103,a,b,997);
 ((void (*)(s32,void *,s32))M2C_FIELD(lbl_80570108,void **,0x40))(M2C_FIELD(lbl_80570108,s32 *,0x44),lbl_8048A910,-103);
 }lbl_8057010C=-103;return -103;}
-return fn_8028CABC(arg0,arg1,arg2);
+return fn_8028CABC(arg0,arg1,(s32*)arg2);
 }
 
-s32 fn_8028CABC(s32 arg0, s32 arg1, s32 arg2) {
+s32 fn_8028CABC(s32 arg0, s32 arg1, s32 *arg2) {
     extern s32 lbl_8057010C;
     extern u8 lbl_8048A910[], lbl_803D2B50[];
     extern void *lbl_80570108;
