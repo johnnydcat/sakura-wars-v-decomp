@@ -4195,7 +4195,6 @@ if(!(value & (1<<m))) return 0;
 return 1;
 }
 
-#pragma opt_propagation off
 s32 fn_80169F08(void *arg0) {
     s32 fn_80169C08();
     s32 fn_801A21CC(s32);
