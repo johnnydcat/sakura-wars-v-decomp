@@ -14872,7 +14872,7 @@ void fn_802FBE4C(void *arg0, s32 arg1) {
 #pragma pop
 #pragma push
 #pragma opt_lifetimes off
-s32 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+Ret802FBED0 fn_802FBED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  void *fn_802D5BC0(s32);
  void fn_802FBB48(void*,s32,void*);
  u8 *a3=(u8*)arg3;
