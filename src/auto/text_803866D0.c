@@ -13371,7 +13371,7 @@ static inline f32 SignedIntToFloatA0F2C(s32 value) {
 }
 #pragma pop
 
-void fn_803A0F2C(void *arg0, void *arg1, void *arg2, f32 farg0) {
+void fn_803A0F2C(void *arg0, const void *arg1, const void *arg2, f32 farg0) {
     extern const f32 lbl_80575BF8;
     f32 temp_f8;
     s32 z;
@@ -17134,7 +17134,7 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
 s32 fn_803A922C(void *, s32 *, s32 *, s32 *);
 s32 fn_803A942C(s32 *arg0, s32 arg1);
 #pragma push
-#pragma optimization_level 3
+#pragma optimization_level 4
 s32 fn_803A902C(s32 arg0, s32 arg1) {
     struct {
         u8 pad[0xC];
@@ -17154,9 +17154,9 @@ s32 fn_803A902C(s32 arg0, s32 arg1) {
     if (arg0 == 0 || M2C_FIELD(arg0, s32 *, 8) != 0 || M2C_FIELD(arg0, s32 *, 0x10) != 0 || arg1 == 0) {
         return 0;
     }
+    x = M2C_FIELD(arg1, s32 *, 4);
     z = M2C_FIELD(arg1, s32 *, 0xC);
     y = M2C_FIELD(arg1, s32 *, 8);
-    x = M2C_FIELD(arg1, s32 *, 4);
     sp10 = x;
     spC = y;
     sp8 = z;
