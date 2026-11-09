@@ -455,7 +455,7 @@ void fn_801D77C4(s32 arg0,s32 arg1){
 s32 fn_800B7C78(s32,f32);
 s32 fn_800B0B68(s32,s32,f32);
 void fn_800B7CC8(s32,s32,s32,s32,s32,f32,f32,f32);
-extern f32 lbl_80573BE0,lbl_80573C08,lbl_80573C0C;
+extern F32_80573BE0 lbl_80573BE0,lbl_80573C08,lbl_80573C0C;
 f32 t;
 s32 i,value;
 if(M2C_FIELD(arg0,u32*,4)&0x4000){
