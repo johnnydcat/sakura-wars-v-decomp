@@ -9448,7 +9448,7 @@ return M2C_FIELD(M2C_FIELD(arg0,u8**,8)+(count-1)*20,f32*,8);
 }
 #pragma global_optimizer reset
 #pragma optimization_level 4
-f32 fn_800B4E48(void *arg0, void *arg1, f32 farg0) {
+f32 fn_800B4E48(void *arg0, Arg800B4E48T arg1, f32 farg0) {
     extern const f32 lbl_80571DD4;
     extern const f32 lbl_80571DE0;
     f32 temp_f4;
