@@ -31780,7 +31780,6 @@ extern "C" s32 fn_801C42F8(void *arg0, u8 *arg1) {
 #pragma use_lmw_stmw off
 #pragma dont_inline off
 #pragma global_optimizer off
-#pragma opt_lifetimes off
 extern "C" s32 fn_801C43D8(s32 arg0, void *data) {
 
 
@@ -31859,8 +31858,8 @@ u8 *arg1=(u8*)data;
                     } else {
                         var_r3 = 0;
                     }
-                    id2=M2C_FIELD(temp_r30,s32*,0xF8);
                     enabled=*var_r3 != 0;
+                    id2=M2C_FIELD(temp_r30,s32*,0xF8);
                     if (temp_r7 != 0) {
                         var_r3_2 = (s32*)(M2C_FIELD(temp_r7,u8**,0x20) + (id2 * 0x17C));
                     } else {
