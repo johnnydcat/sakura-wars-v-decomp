@@ -20,6 +20,8 @@ static inline void PrintCompEntry8006EB54(s32 *a, s32 *b, char *base, void *p, f
 s32 fn_8038155C();
 typedef const f32 F32_710A8;
 typedef struct LookupState80023428 { u8 index; u8 unk1[7]; } LookupState80023428;
+void fn_803A1100(s32,s32);
+static inline void Vec4Normalize_inl(void *v) { fn_803A1100((s32)v, (s32)v); }
     M2C_UNK fn_8035EB38();
     f32 fn_8036ED2C(s32);
     f32 fn_8036ED3C(s32);
