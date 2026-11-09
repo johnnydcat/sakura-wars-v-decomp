@@ -2322,7 +2322,6 @@ fn_802DE3E0(p,0x1707,&sp8);
 
 #pragma push
 #pragma global_optimizer on
-#pragma peephole off
 void fn_802DCD18(u8 *p, const u8 *q) {
     extern u8 lbl_804D8CA8[], lbl_8041AC00[], lbl_8041AC30[];
     extern u8 *lbl_8056F6D0;
@@ -10071,8 +10070,9 @@ u8 fn_802F10E4(s32 arg0, void *arg1) {
 void *fn_802F6AB0(u32);
 void *fn_802F6A54(s32);
 void *p;
+BteCallbacks10 *cb = arg1;
 if(lbl_804DBFA0[0]>=3U) fn_802D87A0((void*)0x80002,"L2CAP - L2CA_Register() called for PSM: 0x%04x",arg0);
-if(!((BteCallbacks10 *)arg1)->word[4] || !((BteCallbacks10 *)arg1)->word[3] || !((BteCallbacks10 *)arg1)->word[8] || !((BteCallbacks10 *)arg1)->word[5]) {
+if(!cb->word[4] || !cb->word[3] || !cb->word[8] || !cb->word[5]) {
 if(lbl_804DBFA0[0]>=1U) fn_802D87A0((void*)0x80000,"L2CAP - no cb registering PSM: 0x%04x",arg0);
 return 0;
 }
@@ -10085,10 +10085,7 @@ if(!p) { p=fn_802F6A54(arg0); if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,"L2CAP - no RCB available, PSM: 0x%04x",arg0);
 return 0;
 }}
-{
-struct Rcb { u32 psm; BteCallbacks10 api; } *rcb = p;
-rcb->api = *(BteCallbacks10 *)arg1;
-}
+*(BteCallbacks10 *)((u8*)p+4)=*cb;
 return 1;
 }
 #pragma scheduling reset
@@ -12286,12 +12283,13 @@ fn_802F3974(arg0,0,packet);
 #pragma opt_dead_code on
 void fn_802F6508(void *arg0, s32 arg1, const u8 *arg2, u32 arg3) {
 void fn_802F3974(void*,s32,void*); void *fn_802F5644(u16,s32,s32,s32);
-u16 max; u8 *p,*out; s32 i;
+u16 max; u8 *p,*out; s32 i; s32 n;
 max=M2C_FIELD(lbl_804D89B0,u16*,0x7e)<0x294 ? M2C_FIELD(lbl_804D89B0,u16*,0x7c):0x294;
 if(arg3>(u16)(max-12))arg3=0;
-p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),arg3,9,arg1);
+n=arg3;
+p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),n,9,arg1);
 if(!p){if(lbl_804DBFA0[0]>=2)fn_802D8780((void*)0x80001,lbl_8041EB44);}
-else {out=p+0x14;if(arg3){for(i=0;i<(s32)arg3;i++)*out++=arg2[i];} fn_802F3974(arg0,0,p);}
+else {out=p+0x14;if(n!=0){for(i=0;i<n;i++)*out++=arg2[i];} fn_802F3974(arg0,0,p);}
 }
 #pragma pop
 
@@ -12707,7 +12705,7 @@ void fn_802F7458(void *arg0,u8 arg1,u16 arg2,u8 arg3,u8 arg4) {
    if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,lbl_8041ECB0);
    return;
   }
-  ((u8*)arg0+0x24)[arg1]=p[0];
+  M2C_FIELD((u8*)arg0+arg1,u8*,0x24)=*p;
  }
  memcpy(p+6,(u8*)arg0+0x62,6);
  fn_802F8658(p);
