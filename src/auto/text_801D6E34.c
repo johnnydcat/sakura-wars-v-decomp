@@ -1,6 +1,6 @@
 /* Functions from 0x801D6E34 to 0x801D9B80, found by decomp-toolkit. */
 #include "common.h"
-typedef f32 F32_80573BE0;
+typedef const f32 F32_80573BE0;
 static inline s32 GetEntry_801D77C4(s32 obj, s32 off, s32 i) { return M2C_FIELD(obj, s32 **, off)[i]; }
 extern void *fn_803ACD98(void **, char *, s32, s32);
 extern void *fn_803ACF1C(void **, void *, char *, s32);
