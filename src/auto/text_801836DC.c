@@ -17579,6 +17579,8 @@ s32 fn_801A6F24(void) {
     return 0;
 }
 
+M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
+static inline void fn_801A6F84_rot(s32 *rot, const f32 *a) { fn_800B3EF0(rot, a[0], a[1], a[2]); }
 void fn_801A6F84(void *arg0) {
 M2C_UNK fn_8001A7F8(void*,f32);
 M2C_UNK fn_800B3EF0(s32*,f32,f32,f32);
@@ -17599,10 +17601,11 @@ s32 rot[4];
 struct Quat offset,t0,t1,t2;
 struct Quat trans1,scale1,trans2,scale2,scale3;
 f32 length,radius,alpha;
-void *base=lbl_8056FFBC;
-u8 *part=(u8*)base+0x2f88;
-f32 *angles=(f32*)((u8*)base+0x2fac);
+u8 *part;
+f32 *angles;
 void *m;
+part=(u8*)lbl_8056FFBC+0x2f88;
+angles=(f32*)((u8*)lbl_8056FFBC+0x2fac);
 fn_803A1240(&t0,(s32)part+0x10,(s32)part);
 direction=t0;
 length=fn_803A1194(&direction);
@@ -17612,7 +17615,7 @@ fn_803A12B0(&t1,&direction,lbl_805735B0*length);
 offset=t1;
 ((void(*)(void*,void*,void*))fn_803A11D0)(&t2,part,&offset);
 center=t2;
-fn_800B3EF0(rot,angles[0],angles[1],angles[2]);
+fn_800B3EF0(rot,*angles,*(angles+1),*(angles+2));
 fn_8039E28C((s32)mat);fn_8039E544((s32)mat,&center);
 fn_8039EA48((s32)mat,(s32)mat,rot[0],rot[1],rot[2]);
 m=(u8*)arg0+0xa4;
