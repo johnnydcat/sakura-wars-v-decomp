@@ -6023,20 +6023,24 @@ s32 fn_802E5A60(u32 arg0) {
     u8 fn_802EB944(s32, BteArg944);
     u8 *base = lbl_804D8ED8 + arg0 * 0x34;
     u16 state;
-    u16 *pState;
 
     if (arg0 >= 3U || (state = *(u16*)(base + 0x185C)) == 0) return 7;
-    pState = (u16*)(base + 0x185C);
     if (*(u16*)(base + 0x185E) == 0xFFFF || state == 6) {
-        *(u16*)(base + 0x185E) = 0xFFFF;
+        u16 all = 0xFFFF;
+        u16 *pState = (u16*)(base + 0x185C);
+        *(u16*)(base + 0x185E) = all;
         *pState = 0;
         *(u32*)(base + 0x1864) = 0;
         return 0;
     }
-    *pState = 5;
-    if (!fn_802EB944(*(u16*)(base + 0x185E), 0x13)) {
-        *pState = state;
-        return 3;
+    {
+        s32 mode;
+        *(u16*)(base + 0x185C) = 5;
+        mode = 0x13;
+        if (!fn_802EB944(*(u16*)(base + 0x185E), mode)) {
+            *(u16*)(base + 0x185C) = state;
+            return 3;
+        }
     }
     return 1;
 }
@@ -10225,7 +10229,6 @@ return 1;
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 602
 s32 fn_802F16D4(u16 arg0,void *arg1) {
 void fn_802F1CB0(void*,u32,void*);
 void *fn_802F69F8(s32,s32);
