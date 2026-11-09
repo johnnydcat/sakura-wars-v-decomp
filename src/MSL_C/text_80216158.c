@@ -568,20 +568,19 @@ void fn_80216268(u8 *d, u64 x) {
 
 #pragma push
 #pragma dont_inline off
-void fn_80216344(decimal *arg0,const decimal *arg1,const decimal *arg2) {
-decimal *out=arg0; const decimal *a=arg1; const decimal *b=arg2;
-u32 carry; u8 buffer[72]; s32 k=a->sig.length+b->sig.length-1;
-u8 *base=buffer; u8 *p=base+k; u8 *q; u8 *end=++p;
+void fn_80216344(decimal *out,const decimal *a,const decimal *b) {
+u32 carry=0; u8 buffer[72]; s32 k=a->sig.length+b->sig.length-1;
+u8 *p=buffer+k+1; u8 *end=p; u8 *q;
 s32 j,i,n; u8 *pa,*pb; s32 len;
-carry=0; out->sign=0;
-while(k>0) {
+out->sign=0;
+for(;k>0;k--) {
 j=b->sig.length-1; i=k-j-1;
 if(i<0) {i=0;j=k-1;}
 pa=(u8*)(a->sig.text+i);pb=(u8*)(b->sig.text+j);
 n=j+1;
 if(n>a->sig.length-i)n=a->sig.length-i;
-while(n-->0) carry+=*pa++ * *pb--;
-*--p=carry%10; carry/=10; k--;
+for(;n>0;--n,++pa,--pb) carry+=*pa * *pb;
+*--p=carry%10; carry/=10;
 }
 out->exp=a->exp+b->exp;
 if(carry) {*--p=carry;out->exp++;}
@@ -2284,18 +2283,18 @@ extern const char doubleHexStrings[37];
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 s32 __pformatter_8021A144(void *output_fn, void *output_arg, const char *format, va_list arg, s32 check) {
+    char *format_ptr = (char *) format;
+    char buffer[0x200];
+    s32 num_chars;
+    char *percent;
+    s32 total = 0;
+    char *char_ptr;
+    s32 length;
+    char *buffer_end = &buffer[0x1FF];
+    char pad = ' ';
+    print_format format_spec;
     s32 value;
     s64 llvalue;
-    char pad = ' ';
-    char *format_ptr = (char *) format;
-    print_format format_spec;
-    char buffer[0x200];
-    char *buffer_end = &buffer[0x1FF];
-    char *percent;
-    char *char_ptr;
-    s32 total = 0;
-    s32 length;
-    s32 num_chars;
     void *__va_arg(va_list, s32);
     const char *parse_format_80218A0C(const char *, va_list *, print_format *);
     char *strchr(const char *, int);
@@ -4344,16 +4343,16 @@ extern const char lbl_803CA3C0[];
 s32 fn_8021FC9C(void *output_fn, void *output_arg, void *format, void *arg, s32 check) {
     extern const u16 lbl_8040C088[];
     extern const char lbl_803CA3C0[];
-    u16 pad = ' ';
+    s32 total = 0;
     u16 *format_ptr = (u16 *) format;
+    u16 *percent;
+    u16 pad = ' ';
     wprint_format format_spec;
     s32 value;
     s64 llvalue;
     u16 buffer[0x200];
     u16 *buffer_end = &buffer[0x1FF];
-    u16 *percent;
     u16 *u16_ptr;
-    s32 total = 0;
     s32 length;
     s32 num_u16s;
     void *__va_arg(va_list, s32);
@@ -4478,7 +4477,7 @@ u32 strlen(s8 *);
 if(format_spec.argument_options==5) {
 u16_ptr=*(u16**)__va_arg(arg,1);
 if(check && !u16_ptr){__msl_runtime_constraint_violation_s(0,0,-1);return -1;}
-if(!u16_ptr)u16_ptr=(u16*)lbl_8040C088+54;
+if(!u16_ptr)u16_ptr=(u16*)((u8*)lbl_8040C088+0x6C);
 if(format_spec.alternate_form){length=(u8)*u16_ptr++;if(format_spec.precision_specified&&length>format_spec.precision)length=format_spec.precision;}
 else if(format_spec.precision_specified){u16 *found;length=format_spec.precision;found=fn_8021E4D8(u16_ptr,0,length);if(found)length=found-u16_ptr;}
 else length=fn_80220720(u16_ptr);
