@@ -166,7 +166,7 @@ static inline void ClearGroupList(GroupList *arg0) {
   if(arg0->handle!=0) {
     link=&arg0->head;
      while(arg0->count!=0) {
-    group=((GroupLink *volatile)link)->next;
+    group=link->next;
   if(group!=0) {
   node=&group->head;
   while(node!=group->head.prev) {
