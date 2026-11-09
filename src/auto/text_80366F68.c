@@ -9549,7 +9549,7 @@ f32 fn_80377A4C(const f32 *arg0, f32 *arg1, f32 *arg2) {
 }
 #pragma opt_common_subs reset
 f32 fn_80377B68(f32 *arg0, f32 *arg1, f32 *arg2) {
-    s32 fn_80379434(s32, s32);
+    s32 fn_80379434();
     M2C_UNK fn_803A1018(s32, void *, void *);
     f32 fn_803A10FC(f32 *, f32 *);
     extern const f32 lbl_805757B0;
