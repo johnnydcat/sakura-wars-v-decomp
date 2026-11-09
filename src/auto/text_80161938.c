@@ -1387,6 +1387,7 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  s32 index;
  s32 offset;
  u32 i;
+ s32 ready3;
  s32 next;
  s32 data;
  s32 manager, second;
@@ -1433,17 +1434,17 @@ void fn_80164154(ResourceUpdate64154 *arg0) {
  }
  arg0->state++;
  case 3:
- ready=1;
+ ready3=1;
  for(i=0;i<arg0->count;i++){
  child=arg0->items[i];
  if(child && !(M2C_FIELD(child,u32*,4)&0x20000000)){
  if(M2C_FIELD(arg0->items[i],u32*,4)&0x40000000){
  fn_8000ED4C(lbl_803C0808+0x49);fn_80164050(arg0);
  }
- ready=0;break;
+ ready3=0;break;
  }
  }
- if(ready){
+ if(ready3){
  child=arg0->child;
  if(child){
 #pragma cplusplus on
@@ -9836,20 +9837,19 @@ static inline void fn_80175A34_inline(void *arg0) {
 #pragma push
 #pragma global_optimizer off
 void fn_80175A34(void *arg0, s32 arg1) {
+    void fn_80175A44(void *);
+
+    if (arg1 == 0xB) fn_80175A44(arg0);
+}
+#pragma pop
+void fn_80175A44(void *arg0) {
     void fn_80175A60(void *, u32);
     extern void *lbl_8056FF68;
 
-    switch (arg1) {
-    case 0xB:
-        goto body;
-    }
-    return;
-body:
     if (M2C_FIELD(arg0, s32 *, 0x114) != 0) {
         fn_80175A60(arg0, M2C_FIELD(lbl_8056FF68, u32 *, 0x8));
     }
 }
-#pragma pop
 
 void fn_80175A60(void *arg0, u32 arg1);
 void fn_80175BA8(void *arg0, u32 arg1);
