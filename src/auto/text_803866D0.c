@@ -1362,10 +1362,9 @@ void fn_80388134(void *arg0, const void *arg1) {
 
 void fn_80388150(void *arg0, f32 farg0, f32 farg1) {
     extern f32 lbl_805758D0;
-    f32 sq = farg1 * farg1;
     f32 one = lbl_805758D0;
 
-    M2C_FIELD(arg0, f32 *, 0x2C) = sq;
+    M2C_FIELD(arg0, f32 *, 0x2C) = farg1 * farg1;
     M2C_FIELD(arg0, f32 *, 0x28) = farg0 * farg0;
     farg0 = one / farg0;
     M2C_FIELD(arg0, f32 *, 0x20) = farg0;
@@ -8352,7 +8351,7 @@ void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 fn_803A0DFC(const f32 *);
     u32 fn_803A0E70(u32, u32);
     void *out;
-    u32 a, b, c;
+    u32 a, c;
 
     out = (void *)arg0;
     if (arg4 > 0) {
@@ -8379,8 +8378,7 @@ void fn_80397450(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         fn_80396CBC(out, M2C_FIELD(arg1, f32 *, 8));
         fn_80396D00(out, M2C_FIELD(arg1, f32 *, 0xC), M2C_FIELD(arg1, f32 *, 0x10));
         a = M2C_FIELD(out, u32 *, 0x94);
-        b = M2C_FIELD(arg1, u32 *, 0x18);
-        a = a | b;
+        a |= M2C_FIELD(arg1, u32 *, 0x18);
         c = M2C_FIELD(arg1, u32 *, 0x14);
         M2C_FIELD(out, u32 *, 0x94) = a;
         M2C_FIELD(out, u32 *, 0x90) = fn_803A0E70(M2C_FIELD(out, u32 *, 0x90), c);
@@ -12214,7 +12212,9 @@ f32 fn_8039ECE0(const void *arg0, s32 arg1) {
     return lbl_80575B98 * (f32) v;
 }
 #pragma scheduling reset
-f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
+typedef struct Curve8039EDB4 { u16 f0; u16 f2; u32 f4; u32 f8; } Curve8039EDB4;
+typedef s32 CurveArg8039EDB4;
+f32 fn_8039EDB4(CurveArg8039EDB4 arg0,s32 input,f32 time,f32 end) {
 #pragma dont_inline on
  extern f32 lbl_80575BA8,lbl_80575BAC;
  f32 startTime, duration;
@@ -12268,7 +12268,7 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_lifetimes off
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
- f32 s = scale;
+ 
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
@@ -12290,13 +12290,14 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  bits <<= 1; arg0++;
  }
  } else {
- f32 t = time;
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
  temp2=*values;
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
- if(*curves) *arg0+=fn_8039EDB4(*curves,index,time,s);
+ {s32 curve=*curves;
+ if(curve) *arg0+=fn_8039EDB4(curve,index,time,scale);
+ }
  curves++; values++;
  }
  bits <<= 1; arg0++;
@@ -17119,9 +17120,9 @@ s32 fn_803A8EB0(s32 arg0, s32 arg1, s32 arg2) {
         t2 = M2C_FIELD(arg1, s32 *, 0xC);
         t1 = M2C_FIELD(arg1, s32 *, 8);
         t0 = M2C_FIELD(arg1, s32 *, 4);
+        c = arg2;
         p = buf;
         a = t0;
-        c = arg2;
         b = t1;
         d = t2;
     }
