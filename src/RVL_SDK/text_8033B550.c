@@ -197,20 +197,7 @@ extern Vec2D690 lbl_80570668;
 extern f32 lbl_8056F838, lbl_8056F844, lbl_8056F84C, lbl_80570680, lbl_80570684;
 extern u16 lbl_8056F840;
 extern f32 lbl_805754A8, lbl_805754B0, lbl_805754B4, lbl_805754B8, lbl_805754BC;
-extern f64 lbl_805754C8, lbl_805754F0;
-static inline f64 KpadU32ToDouble(u32 value) {
-    union { f64 d; u32 w[2]; } u;
-    u.w[0] = 0x43300000;
-    u.w[1] = value;
-    return u.d - lbl_805754F0;
-}
-static inline f64 KpadS32ToDouble(s32 value) {
-    union { f64 d; u32 w[2]; } u;
-    u.w[0] = 0x43300000;
-    u.w[1] = (u32)value ^ 0x80000000;
-    return u.d - lbl_805754C8;
-}
-static inline void KpadAverageF7A0(f64 *out,const f64 *sample,u16 count) { *out=(KpadS32ToDouble((s32)(count-1))* *out+*sample)/KpadU32ToDouble((u32)count); }
+static inline void KpadAverageF7A0(f64 *out,const f64 *sample,u16 count) { *out=((s32)(count-1)* *out+*sample)/(u32)count; }
 static inline void KpadFilterF7A0(f64 *out,const f64 *sample,f32 weight,f32 one) { *out=(weight* *out+*sample)/(one+weight); }
 static inline void KpadNormalizeF7A0(f32 *out, s32 min, s32 value, s32 max) {
  if(value<=min)*out=lbl_805754A8;else if(value>=max)*out=lbl_805754B4;else *out=(f32)(value-min)/(f32)(max-min);
