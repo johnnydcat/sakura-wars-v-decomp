@@ -2501,6 +2501,7 @@ loop_120:
     return lbl_8044ED6C;
 }
 #pragma global_optimizer reset
+#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
 void *fn_8022B1B4(void) {
