@@ -145,6 +145,7 @@ s32 fn_802F1544(void *,s32,u16,s32,s32);
 extern const u16 lbl_80575398, lbl_8057539A;
 extern const u16 lbl_803D7C30[];
 typedef struct BteSearchUuid {u16 size; u16 pad; union { u16 uuid; u32 uuid32; u8 uuid128[16]; }; } BteSearchUuid;
+typedef struct BteUuidWords { u32 words[5]; } BteUuidWords;
 typedef u16 SdpInitCount;
 typedef struct SdpInitDatabase { u32 size, remaining; void *record; u16 uuidCount, reserved; BteSearchUuid uuids[3]; u16 attrCount, attrs[12]; u8 pad66[2]; void *free; } SdpInitDatabase;
 typedef struct BteCallbacks10 { u32 word[10]; } BteCallbacks10;
@@ -3017,8 +3018,8 @@ void fn_802DE3E0(void *obj, s32 arg1, void *data) {
             if ((u8)lbl_80570448 >= 1U) fn_802D87A0((void *)0x500, msg, M2C_FIELD(data, u16 *, 6));
             break;
         }
-        if (evt) {
-            M2C_FIELD(lbl_804D8CA8, void (**)(u16, void *, void *), 0x224)(evt, buf, lbl_804D8CA8);
+        if ((u32)evt) {
+            M2C_FIELD(lbl_804D8CA8, void (**)(u32, void *, void *), 0x224)((u32)evt, buf, lbl_804D8CA8);
         }
         return;
     }
@@ -3268,7 +3269,7 @@ void fn_802DED80(void *arg0,void *arg1,void *arg2,s32 arg3,u8 arg4) {
 void *fn_802E0E18();s32 fn_802EBFD8(s32,u16);s32 fn_802DF548(void*,u16*);s32 fn_802ED4D8(s32,u16);
 void fn_802E4A5C(s32);u8 fn_802EC2E8(u16);u8 fn_802EC364(u16);s32 fn_802EC3E0(u32);
 void *memcpy(void*,const void*,u32);
-u8 *found,*p,*dev;u8 version;u32 allowed,supported;u16 mask,value;u8 *q;u8 index,k;
+u8 *found,*p,*q,*dev;u8 version;u32 allowed,supported;u16 mask,value;u8 index,k;
 found=BtmFindConnection802DFC58(arg0);
 if(found){
 *(u16*)found=arg3;found[0x11A]=arg4;
@@ -7095,8 +7096,8 @@ void fn_802E9130(u8 *msg) {
         fn_802E9950(p + 0xA);
         break;
     case 0x5: {
-        u8 reason;
         u16 handle;
+        u8 reason;
         handle = (p[0xB] + (p[0xC] << 8)) & 0xFFF;
         reason = p[0xD];
         if (!((u8 (*)(u16, u8))fn_802F35CC)(handle, reason)) {
@@ -7124,8 +7125,8 @@ void fn_802E9130(u8 *msg) {
     }
     case 0x8: {
         u8 enable;
-        u8 status;
         u16 handle;
+        u8 status;
         status = p[0xA];
         handle = p[0xB] + (p[0xC] << 8);
         enable = p[0xD];
@@ -7242,8 +7243,7 @@ void fn_802E9130(u8 *msg) {
         ((void (*)(u8 *))fn_802E23DC)(p + 0xA);
         break;
     case 0x21:
-        BtuHcifFlowSpecCompEvt(p + 0xA);
-        break;
+        return;
     }
 }
 
@@ -15254,7 +15254,7 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  extern u8 lbl_804DCBA0[];
  extern u8 lbl_8041F910[];
  u8 *d;
- BteSearchUuid *src;
+ const BteSearchUuid *src;
  u16 *src16;
  u16 i;
  if(arg0 == 0 || (u32)arg1 < 0x6c || (u32)arg4 > 0xc || (u32)arg2 > 3) {
@@ -15266,7 +15266,7 @@ SdpInitResult fn_802FD69C(void *arg0, s32 arg1, SdpInitCount arg2, void *arg3, S
  M2C_FIELD(arg0,s32*,4) = arg1 - 0x6c;
  M2C_FIELD(arg0,s32*,8) = 0;
  M2C_FIELD(arg0,void**,0x68) = (u8*)arg0 + 0x6c;
- src = (BteSearchUuid*)arg3;
+ src = (const BteSearchUuid*)arg3;
  for(i = 0; i < (u16)arg2; i++) {
   ((SdpInitDatabase*)arg0)->uuids[i] = *src++;
  }
