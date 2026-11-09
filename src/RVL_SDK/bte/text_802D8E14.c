@@ -10533,8 +10533,9 @@ case 29:return;
 #pragma opt_lifetimes off
 static inline void BteSetStateTimer(void *timer, void *ccb, u32 state) {
     void fn_802D8D90(void *, s16, s32);
+    void *t = timer;
     M2C_FIELD(ccb, u32 *, 4) = state;
-    fn_802D8D90(timer, 3, 30);
+    fn_802D8D90(t, 3, 30);
 }
 
 static inline void BteForwardPacket(void *ccb, void *data) {
