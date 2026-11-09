@@ -347,16 +347,16 @@ typedef struct Locale {
 static inline BOOL isSame(s8 *path, s8 *string) {
     extern Locale lbl_8040B970;
     s32 a, b;
-    BOOL big;
+    BOOL big1, big2;
     while (*string != '\0') {
         a = *string++;
-        big = TRUE;
-        if ((u32)a <= 0xFF) big = FALSE;
-        a = big ? a : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
+        big1 = TRUE;
+        if ((u32)a <= 0xFF) big1 = FALSE;
+        a = big1 ? a : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[a];
         b = *path++;
-        big = TRUE;
-        if ((u32)b <= 0xFF) big = FALSE;
-        b = big ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
+        big2 = TRUE;
+        if ((u32)b <= 0xFF) big2 = FALSE;
+        b = big2 ? b : lbl_8040B970.ctype_cmpt_ptr->lower_map_ptr[b];
         if (b != a) {
             return FALSE;
         }
@@ -1157,13 +1157,14 @@ s32 fn_803039D0(const char *pathPtr) {
 
         isDir = (*ptr == '\0') ? FALSE : TRUE;
         length = (u32)(ptr - pathPtr);
+        ptr = pathPtr;
 
         for (i = dirLookAt + 1; i < FstStart_80570490[dirLookAt].length;
              i = (FstStart_80570490[i].flagsAndName & 0xFF000000) ? FstStart_80570490[i].length : (i + 1)) {
             if (((FstStart_80570490[i].flagsAndName & 0xFF000000) == 0) && (isDir == TRUE)) {
                 continue;
             }
-            if (isSame((s8 *)pathPtr, (s8 *)(FstStringStart_8057048C + (FstStart_80570490[i].flagsAndName & 0xFFFFFF))) == TRUE) {
+            if (isSame((s8 *)ptr, (s8 *)(FstStringStart_8057048C + (FstStart_80570490[i].flagsAndName & 0xFFFFFF))) == TRUE) {
                 goto next_hier;
             }
         }
@@ -1205,19 +1206,19 @@ static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
  char *name1;
  char *name0;
  char *name2;
- u32 len0,prefix0;char *out;s32 left,available;
+ u32 len0,prefix0;s32 left,available;s32 parent0;char *out;
  if(entry==0) return 0;
  name0=FstStringStart_8057048C+(FstStart_80570490[entry].flagsAndName&0xffffff);
- entry=FstStart_80570490[entry].position;
- {u32 len1,prefix1;char *out;s32 left,available;
- if(entry==0){len0=0;}else {
- name1=FstStringStart_8057048C+(FstStart_80570490[entry].flagsAndName&0xffffff);
- entry=FstStart_80570490[entry].position;
- {u32 len2;char *out;s32 left,available;
- if(entry==0){len1=0;}else {
- name2=FstStringStart_8057048C+(FstStart_80570490[entry].flagsAndName&0xffffff);
- entry=FstStart_80570490[entry].position;
- len2=fn_80304040(entry,path,maxlen);
+ parent0=FstStart_80570490[entry].position;
+ {u32 len1,prefix1;char *out;s32 left,available;s32 parent1;
+ if(parent0==0){len0=0;}else {
+ name1=FstStringStart_8057048C+(FstStart_80570490[parent0].flagsAndName&0xffffff);
+ parent1=FstStart_80570490[parent0].position;
+ {u32 len2;char *out;s32 left,available;s32 parent2;
+ if(parent1==0){len1=0;}else {
+ name2=FstStringStart_8057048C+(FstStart_80570490[parent1].flagsAndName&0xffffff);
+ parent2=FstStart_80570490[parent1].position;
+ len2=fn_80304040(parent2,path,maxlen);
  if(len2==maxlen){len1=len2;}else {
  path[len2++]='/';
  available=maxlen-len2;out=path+len2;left=available;
@@ -4535,7 +4536,7 @@ s32 __DVDCheckDevice(void) {
  extern u8 CheckBuffer_804E6140[];
  extern volatile s32 lowDone_8056F778,lowIntType_80570550;
  extern const char *__DVDDeviceErrorMessage[];
- u8 rev[8];u32 version;const char *msg;const char **msgs;Color fg;Color bg;u32 offset=0x460A0000;
+ Color bg;Color fg;u8 rev[8];u32 version;const char *msg;const char **msgs;u32 offset=0x460A0000;
  if(OSGetPhysicalMem2Size()==0x8000000)return 1;
  __OSGetIOSRev(rev);
  version=rev[1];
@@ -4572,12 +4573,13 @@ s32 __DVDCheckDevice(void) {
  case 1:goto device;
  default:goto fatal;
  }
- device:
- bg = (Color){0,0,0,0};fg = (Color){255,255,255,0};
+ device: {
+ fg = (Color){255,255,255,0};bg = (Color){0,0,0,0};
  if(SCGetLanguage()==0)OSSetFontEncode(1);else OSSetFontEncode(0);
  msgs=__DVDDeviceErrorMessage;
  if(SCGetLanguage()>6)msg=msgs[1];else msg=msgs[SCGetLanguage()];
  OSFatal(fg,bg,msg);return 0;
+ }
  unavailable:return 0;
  fatal:__DVDShowFatalMessage();return 0;
 }
@@ -4723,13 +4725,15 @@ s32 DVDLowInit(void) {
             return 0;
         }
         if (lbl_80570564 == 0) {
+            i=0;
             request=lbl_804E6160;
-            for(i=0;i<4;request++){
+            while(i<4){
                 request->callback=0;
                 request->active=0;
                 request->busy=0;
                 request->magic=0xFEEBDAED;
                 M2C_FIELD(request,s32*,0x10)=i++;
+                request++;
             }
             lbl_80570560 = 0;
             lbl_80570564 = 1;
@@ -4888,7 +4892,7 @@ index=lbl_80570560;
 active=1;
 lbl_80570558=active;
 offset=index<<5;
-base=pool;
+base=(u8*)&((DVDAsyncRequest*)pool)[0];
 entry=(DVDAsyncRequest*)(base+offset);
 if((u32)(entry->busy!=0)==1) {OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
@@ -4896,7 +4900,7 @@ if(entry->magic!=0xFEEBDAED) {OSReport(messages+0x2A8);while(1){}}
 entry->active=active;entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
-block=(DVDAsyncRequest*)(pool+(index<<5));
+block=&((DVDAsyncRequest*)pool)[index];
 lbl_8057055C++;
 if(lbl_8057055C>=4) lbl_8057055C=0;
 lbl_80570574[lbl_8057055C<<5]=0x94;
@@ -8181,7 +8185,7 @@ void GXSetGPFifo(void *arg0) {
  unsigned long reg;
  void *data;
  u16 *cp;
- u32 count,end,write,read,low,high,size,base;
+ u32 base,count,end,write,read,low,high,size;
  gx=__GXData;
 
 
@@ -8201,6 +8205,7 @@ void GXSetGPFifo(void *arg0) {
  }
  fifo=(GXFifoInfo*)lbl_804E6A60;
  fifo->flags=((GXFifoInfo*)arg0)->flags;
+ base=((GXFifoInfo*)arg0)->base;
  end=((GXFifoInfo*)arg0)->end;
  size=((GXFifoInfo*)arg0)->size;
  high=((GXFifoInfo*)arg0)->high;
@@ -8208,9 +8213,7 @@ void GXSetGPFifo(void *arg0) {
  read=((GXFifoInfo*)arg0)->read;
  write=((GXFifoInfo*)arg0)->write;
  count=((GXFifoInfo*)arg0)->count;
- base=((GXFifoInfo*)arg0)->base;
  fifo->end=end;
- cp=__cpReg;
  fifo->size=size;
  fifo->high=high;
  fifo->low=low;
@@ -8219,6 +8222,7 @@ void GXSetGPFifo(void *arg0) {
  fifo->count=count;
  lbl_805705E9=1; lbl_804E6A60[0x22]=1;
  fifo->base=base;
+ cp=__cpReg;
  M2C_FIELD(cp,volatile u16*,0x20)=base;
  cp=__cpReg;
  M2C_FIELD(cp,volatile u16*,0x24)=((GXFifoInfo*)lbl_804E6A60)->end;
@@ -9266,11 +9270,9 @@ void __GXPEInit(void) {
 #pragma opt_lifetimes off
 void fn_80313770(void) {
  void fn_80315670(void); void fn_80315F20(void); void fn_803172F0(s32); void fn_80317130(void); void fn_80316E90(void);
- u8 *gx;
+ u8 *gx=__GXData;
  u32 dirty;
- gx=__GXData;
- dirty=M2C_FIELD(gx,u32*,0x5FC);
- if(dirty&1) fn_80315670();
+ if((dirty=M2C_FIELD(gx,u32*,0x5FC))&1) fn_80315670();
  if(dirty&2) fn_80315F20();
  if(dirty&4) {
  u8 *data;
