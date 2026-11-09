@@ -39341,13 +39341,10 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
     s32 a = 0x5DC0 / arg4;
     s32 b = 0x3E8 / arg4;
-    s32 hour = M2C_FIELD(arg1, s32 *, 8);
-    s32 min = M2C_FIELD(arg1, s32 *, 0xC);
-    s32 sec = M2C_FIELD(arg1, s32 *, 0x10);
+    s32 sec = M2C_FIELD(arg1, s32 *, 8) * 3600 + (M2C_FIELD(arg1, s32 *, 0x10) + M2C_FIELD(arg1, s32 *, 0xC) * 60);
     s32 ms = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
-    s32 frac = M2C_FIELD(arg1, s16 *, 0x1E);
 
-    *arg2 = frac * (b / 2) + (a * (hour * 3600 + (sec + min * 60)) + ms * b);
+    *arg2 = M2C_FIELD(arg1, s16 *, 0x1E) * (b / 2) + (a * sec + ms * b);
     *arg3 = arg0 / arg4;
 }
 #pragma pop
@@ -47706,6 +47703,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
 #pragma use_lmw_stmw on
 #pragma dont_inline off
 #pragma opt_lifetimes off
+typedef u8 *Arg80292680;
 s32 fn_80292680(s32 arg0,s32 arg1,s32 arg2,s32 arg3,u8 *arg4,s32 arg5) {
 s32 fn_80291C34(u8*,s32,u16*,u16*,u16*);
 u8 *key;
