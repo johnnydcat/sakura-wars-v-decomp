@@ -1901,35 +1901,22 @@ void fn_801F1C40(void *arg0) {
 
 #pragma global_optimizer on
 #pragma opt_common_subs off
-#pragma push
+#pragma opt_common_subs on
 #pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 s32 fn_801F1CEC(void *arg0, s32 arg1) {
     s32 base;
     s32 i;
     u8 *slot;
 
     switch (M2C_FIELD(arg0, s32 *, 0x1B4)) {
-    case 0:
-        base = 0;
-        break;
-    case 1:
-        base = 5;
-        break;
-    case 2:
-        base = 10;
-        break;
-    case 3:
-        base = 14;
-        break;
-    case 4:
-        base = 19;
-        break;
-    case 5:
-        base = 25;
-        break;
-    default:
-        base = 0;
-        break;
+    case 0: base = 0; break;
+    case 1: base = 5; break;
+    case 2: base = 10; break;
+    case 3: base = 14; break;
+    case 4: base = 19; break;
+    case 5: base = 25; break;
+    default: base = 0; break;
     }
     if (arg1 < 0) {
         void *p = M2C_FIELD(arg0, void **, 0x34);
@@ -1939,55 +1926,54 @@ s32 fn_801F1CEC(void *arg0, s32 arg1) {
         }
     }
     for (i = 0; i < fn_801F0FA0(M2C_FIELD(arg0, s32 *, 0x1B4)); i++) {
-        slot = (u8 *) arg0 + i * 16;
         M2C_FIELD((u8 *) arg0 + i * 16, f32 *, 0x80) = 0.0f;
         M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = i + base;
         switch (arg1) {
         case 0:
         case 1:
         case 99:
-            if (M2C_FIELD(slot, s32 *, 0x74) == 7) {
-                M2C_FIELD(slot, s32 *, 0x74) = 30;
-            } else if (M2C_FIELD(slot, s32 *, 0x74) == 9) {
-                M2C_FIELD(slot, s32 *, 0x74) = 31;
-            } else if (M2C_FIELD(slot, s32 *, 0x74) == 13) {
-                M2C_FIELD(slot, s32 *, 0x74) = 32;
+            if (M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) == 7) {
+                M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 30;
+            } else if (M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) == 9) {
+                M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 31;
+            } else if (M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) == 13) {
+                M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 32;
             }
             break;
         case 2:
         case 3:
-            if (M2C_FIELD(slot, s32 *, 0x74) == 9) {
-                M2C_FIELD(slot, s32 *, 0x74) = 31;
-            } else if (M2C_FIELD(slot, s32 *, 0x74) == 13) {
-                M2C_FIELD(slot, s32 *, 0x74) = 32;
+            if (M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) == 9) {
+                M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 31;
+            } else if (M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) == 13) {
+                M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 32;
             }
             break;
         case 4:
         case 16:
-            if (M2C_FIELD(slot, s32 *, 0x74) == 9) {
-                M2C_FIELD(slot, s32 *, 0x74) = 31;
-            } else if (M2C_FIELD(slot, s32 *, 0x74) == 18) {
-                M2C_FIELD(slot, s32 *, 0x74) = 33;
+            if (M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) == 9) {
+                M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 31;
+            } else if (M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) == 18) {
+                M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 33;
             }
             break;
         case 5:
         case 6:
         case 7:
-            if (M2C_FIELD(slot, s32 *, 0x74) == 9) {
-                M2C_FIELD(slot, s32 *, 0x74) = 31;
+            if (M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) == 9) {
+                M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 31;
             }
             break;
         case 20:
-            switch (M2C_FIELD(slot, s32 *, 0x74)) {
-            case 19: M2C_FIELD(slot, s32 *, 0x74) = 34; break;
-            case 20: M2C_FIELD(slot, s32 *, 0x74) = 35; break;
-            case 21: M2C_FIELD(slot, s32 *, 0x74) = 36; break;
-            case 22: M2C_FIELD(slot, s32 *, 0x74) = 37; break;
-            case 24: M2C_FIELD(slot, s32 *, 0x74) = 38; break;
-            case 25: M2C_FIELD(slot, s32 *, 0x74) = 39; break;
-            case 26: M2C_FIELD(slot, s32 *, 0x74) = 40; break;
-            case 27: M2C_FIELD(slot, s32 *, 0x74) = 41; break;
-            case 28: M2C_FIELD(slot, s32 *, 0x74) = 42; break;
+            switch (M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74)) {
+            case 19: M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 34; break;
+            case 20: M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 35; break;
+            case 21: M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 36; break;
+            case 22: M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 37; break;
+            case 24: M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 38; break;
+            case 25: M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 39; break;
+            case 26: M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 40; break;
+            case 27: M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 41; break;
+            case 28: M2C_FIELD((u8 *) arg0 + i * 16, s32 *, 0x74) = 42; break;
             }
             break;
         }
@@ -2007,7 +1993,9 @@ s32 fn_801F1CEC(void *arg0, s32 arg1) {
     }
     return 1;
 }
-#pragma pop
+#pragma opt_loop_invariants reset
+#pragma opt_strength_reduction reset
+#pragma opt_common_subs off
 #pragma global_optimizer reset
 #pragma opt_common_subs reset
 
@@ -4656,11 +4644,7 @@ void fn_801F7588(s32 arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x60) = M2C_FIELD(arg0, s32 *, 0x64);
     } else {
         M2C_FIELD(arg0, s32 *, 0x8C) = 1;
-        {
-            s32 handle = M2C_FIELD(arg0, s32 *, 0x34);
-            s32 buffer = (s32)pos;
-            fn_801F52EC(handle, buffer);
-        }
+        fn_801F52EC(M2C_FIELD(arg0, s32 *, 0x34), (s32)pos);
         switch (arg2) {
         case 0:
             if (pos[0] < lbl_8057458C) {
