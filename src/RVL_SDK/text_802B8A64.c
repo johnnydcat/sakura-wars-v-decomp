@@ -9704,6 +9704,7 @@ void fn_802D25F0(u32 arg0) {
 #pragma peephole on
 #pragma push
 #pragma optimization_level 4
+static inline u8 *GetCb802D2640(void) { extern u8 lbl_804AA480[1872]; return lbl_804AA480; }
 void fn_802D2640(u8 *arg0) {
  void fn_802D33E0(s32,...);
  void *fn_802D1110(void*);
