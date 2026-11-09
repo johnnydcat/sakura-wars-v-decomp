@@ -8165,12 +8165,12 @@ return arg1;
 #pragma opt_lifetimes off
 s32 fn_80237604(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s16 arg9, s16 arg10) {
     extern const s32 lbl_803CC5B8[];
+    s32 b2;
     s32 hist1, hist2, hist4;
     s32 i, j;
     s32 hist3;
     s16 x1, x2;
     s32 n;
-    s32 b2;
     s16 sample, state;
     s32 nextState;
     s32 hi1, hi2;
@@ -13157,7 +13157,7 @@ u8 sp88[64],sp48[64],sp8[64];
 u8 *message;
 CriRingBuffer42DE4 *state=(CriRingBuffer42DE4*)arg0;
 s32 size,available,limit;
-s32 oldAvailable,remainder,oldTotal,capacity,newPosition;
+s32 oldAvailable,oldTotal,remainder,capacity,newPosition;
 void (*cb)(s32,s32);
 if(!arg0) {message=lbl_803CDD58+0xC;fn_80249918(sp88,64,lbl_803CDD58+0x11B);fn_8024992C(sp88,64,message);fn_80244D04(sp88);return;}
 if(!state->active) {message=lbl_803CDD58+0x77;fn_80249918(sp48,64,lbl_803CDD58+0x127);fn_8024992C(sp48,64,message);fn_80244D04(sp48);return;}
@@ -13171,7 +13171,7 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position14;
-oldAvailable=state->available10;oldTotal=state->total28;
+oldTotal=state->total28;oldAvailable=state->available10;
 newPosition=state->position14+arg2;capacity=state->size;
 state->position14= (remainder=newPosition%capacity);
 state->available10=oldAvailable-M2C_FIELD(arg3,s32*,4);
@@ -13185,7 +13185,7 @@ M2C_FIELD(arg3,s32*,4)=available;
 if(available<arg2) arg2=available;
 M2C_FIELD(arg3,s32*,4)=arg2;
 M2C_FIELD(arg3,s32*,0)=state->data+state->position18;
-oldAvailable=state->availableC;oldTotal=state->total30;
+oldTotal=state->total30;oldAvailable=state->availableC;
 newPosition=state->position18+arg2;capacity=state->size;
 state->position18= (remainder=newPosition%capacity);
 state->availableC=oldAvailable-M2C_FIELD(arg3,s32*,4);
@@ -32027,7 +32027,7 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
     s32 mark2;
     s32 n;
     s32 obj;
-    s32 a, b, c;
+    s32 b, a;
 
     *arg4 = 0;
     if (arg1 != 2) {
@@ -32091,8 +32091,8 @@ s32 fn_80271E20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
             fn_8028280C(temp);
         }
         obj = M2C_FIELD(arg0, s32 *, 0x2670);
-        a = M2C_FIELD(arg0, s32 *, 0xAC);
         b = M2C_FIELD(arg0, s32 *, 0xB0);
+        a = M2C_FIELD(arg0, s32 *, 0xAC);
         M2C_FIELD(arg0, s32 *, 0x940) = a;
         M2C_FIELD(arg0, s32 *, 0x944) = b;
         M2C_FIELD(arg0, s32 *, 0x948) = M2C_FIELD(arg0, s32 *, 0xB4);
@@ -38502,7 +38502,6 @@ void fn_8027EDBC(void) {
     py=&y;
     M2C_FIELD(state, s32 *, 0x19C)++;
     slots = (void **) (state + 0x1FC);
-    message=lbl_80415534;
     for (i = 0; i < 8; i++, slots++) {
         p = *slots;
         if (fn_80272D98(p) == -1) continue;
@@ -38538,6 +38537,7 @@ void fn_8027EDBC(void) {
                 else M2C_FIELD(p, s32 *, 0x1070) = M2C_FIELD(p, s32 *, 0x1084);
                 M2C_FIELD(p, s32 *, 0x1028) = x;
                 M2C_FIELD(p, s32 *, 0x102C) = y;
+                message=lbl_80415534;
                 obj = lbl_8047726C[0];
                 if (obj) {
                     M2C_FIELD(message, void **, 0xC) = p;
@@ -44283,26 +44283,26 @@ s32 fn_8028A7F0(s32 arg0, s32 arg1, s32 sector, s32 limit, s32 arg4) {
             sector++;
         }
         ent = fn_80290E2C((s32)cur);
-        if (M2C_FIELD(ent, u16 *, 8) != parent) {
-            goto next;
-        }
-        if (index != 1 && !(ent[0] == len && IsoNameEq_8028A7F0((s8 *)ent + 0xA, (s8 *)arg4, len))) {
-            goto next;
-        }
-        arg4 += len;
-        parent = index;
-        if (*(s8 *)arg4 == 0) {
-            return M2C_FIELD(ent, s32 *, 4);
-        }
-        if (index != 1) {
-            arg4++;
-        }
-        a = (s8 *)arg4;
-        seps = (s8 *)&lbl_803D2880[0x27];
-        for (len = 0; *a != 0; a++, len++) {
-            for (s = seps; *s != 0; s++) {
-                if (*a == *s) {
-                    goto next;
+        if (M2C_FIELD(ent, u16 *, 8) == parent) {
+            if (index == 1 || (ent[0] == len && IsoNameEq_8028A7F0((s8 *)ent + 0xA, (s8 *)arg4, len))) {
+                arg4 += len;
+                parent = index;
+                if (*(s8 *)arg4 == 0) {
+                    return M2C_FIELD(ent, s32 *, 4);
+                }
+                if (index != 1) {
+                    arg4++;
+                }
+                a = (s8 *)arg4;
+                seps = (s8 *)&lbl_803D2880[0x27];
+                for (len = 0; *a != 0; a++, len++) {
+                    for (s = seps; *s != 0; ) {
+                        if (*a != *s) {
+                            s++;
+                        } else {
+                            goto next;
+                        }
+                    }
                 }
             }
         }
@@ -44539,16 +44539,6 @@ s32 fn_8028B004(void *arg0) {
 #pragma dont_inline off
 #pragma auto_inline on
 #pragma scheduling 7400
-static inline void fn_8028B088_start(void *obj, s32 len, s32 ret, s32 arg) {
-    M2C_FIELD(obj, s32 *, 0x20) = len;
-    M2C_FIELD(obj, s16 *, 0x38) = 2;
-    M2C_FIELD(obj, s16 *, 0x36) = 1;
-    M2C_FIELD(obj, s32 *, 0x24) = 0;
-    M2C_FIELD(obj, s32 *, 0x28) = 0;
-    M2C_FIELD(obj, s32 *, 0x2C) = ret;
-    M2C_FIELD(obj, s32 *, 0x30) = arg;
-}
-
 M2C_UNK fn_8028B088(s32 h, s32 arg1, s32 arg2) {
     s32 fn_8028FD98(const char *, s32, const char *, s32, s32);
     extern const char lbl_803D28B0[];
@@ -44624,13 +44614,7 @@ done:
         return -0xC8;
     }
     if (ret != 0) {
-        M2C_FIELD(h, s32 *, 0x20) = arg1;
-        M2C_FIELD(h, s16 *, 0x38) = 2;
-        M2C_FIELD(h, s16 *, 0x36) = 1;
-        M2C_FIELD(h, s32 *, 0x24) = 0;
-        M2C_FIELD(h, s32 *, 0x28) = 0;
-        M2C_FIELD(h, s32 *, 0x2C) = ret;
-        M2C_FIELD(h, s32 *, 0x30) = arg2;
+        fn_8028B088_start(arg0, arg1, ret, arg2);
     } else {
         M2C_FIELD(arg0, s16 *, 0x38) = 1;
     }
@@ -47229,7 +47213,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  s32 fn_80291C34(u8 *,s32,u16 *,u16 *,u16 *);
  u16 c;
  u16 b,a;
- u32 hash=0;
+ s32 hash=0;
  s32 n=strlen(arg0);
  s32 j,i,k;
  u32 v;
@@ -47239,7 +47223,7 @@ s32 fn_80292438(s8 *arg0, u8 *arg1) {
  for(j=i+1;j<n;j++) hash+=arg0[j];
  }
  hash=hash+(hash<<20);
- lo=hash>>8;mid=hash>>16;hi=hash>>24;
+ lo=(u32)hash>>8;mid=(u32)hash>>16;hi=(u32)hash>>24;
  arg1[1]=hash;
  arg1[0]=hi;
  arg1[2]=mid;
