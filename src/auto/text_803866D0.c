@@ -2735,7 +2735,7 @@ void fn_8038B6B8(f32 (*arg0)[4], f32 (*arg1)[4]) {
 #pragma cplusplus on
 #pragma opt_prologue off
 #pragma opt_prologue on
-extern "C" void fn_8038B770(const s32 arg0, const s32 arg1) {
+extern "C" void fn_8038B770(s32 arg0, s32 arg1) {
 M2C_UNK fn_80345F70(s32,s32,s32);
 f64 fn_80223C80(f64);
 void fn_80346480(f32 *,f32,f32,f32,f32,f32,f32,f32,f32);
