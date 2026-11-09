@@ -221,6 +221,39 @@ typedef struct { f32 x, y, z, w; } UnkVec4_1045;
 typedef struct { UnkVec4_1045 a, b; f32 offset; } Bounds80136CB0;
 static inline void VecSet80136CB0(f32 *out, f32 x, f32 y, f32 z, f32 w) { out[0]=x; out[1]=y; out[2]=z; out[3]=w; }
 static inline void CopyVec80136CB0(f32 *out, const f32 *in) { f32 a=in[0],b=in[1],c=in[2],d=in[3]; out[0]=a; out[1]=b; out[2]=c; out[3]=d; }
+u32 fn_801B2D10(void *, s32);
+static inline s32 Param8013E914(void *obj) {
+    void *tbl;
+    u8 *ent;
+    u32 idx;
+    if (M2C_FIELD(obj, void **, 0x21C) == 0) return 0;
+    idx = fn_801B2D10(obj, 0x44);
+    tbl = M2C_FIELD(obj, void **, 0x21C);
+    if (idx >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8)) {
+        ent = 0;
+    } else {
+        ent = M2C_FIELD(tbl, u8 **, 0x1C) + idx * 12;
+    }
+    if (ent == 0) return 0;
+    if (ent[9] == 0) return 0;
+    return M2C_FIELD(ent, s32 *, 4);
+}
+static inline s32 Param2_8013E914(void *obj) {
+    void *tbl;
+    u8 *ent;
+    u32 idx;
+    if (M2C_FIELD(obj, void **, 0x21C) == 0) return 0;
+    idx = fn_801B2D10(obj, 0x44);
+    tbl = M2C_FIELD(obj, void **, 0x21C);
+    if (idx >= M2C_FIELD(M2C_FIELD(tbl, void **, 0x18), u32 *, 8)) {
+        ent = 0;
+    } else {
+        ent = M2C_FIELD(tbl, u8 **, 0x1C) + idx * 12;
+    }
+    if (ent == 0) return 0;
+    if (ent[9] <= 1) return 0;
+    return M2C_FIELD(ent, s32 *, 4) + 0xC;
+}
 static inline void SetPos8013E914(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0xBC) = x;
     M2C_FIELD(p, f32 *, 0xC0) = y;
