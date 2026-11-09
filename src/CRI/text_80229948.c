@@ -1005,6 +1005,9 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
+static inline void HookCallback_Call(HookCallback cb) {
+    cb.fn(cb.arg);
+}
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
@@ -14303,13 +14306,11 @@ void fn_80245634(s32 arg0, void (*arg1)(s32), s32 arg2) {
 extern const u8 lbl_803CE0E0[440];
 void fn_80244E00(const u8*,...);
 HookState *state=&lbl_80460E38;
-HookCallback *cb;
 HookCallback *entry;
 void (*unlock)(s32);
 s32 offset;
 if(state->callbacks[0].fn) {
-cb=state->callbacks;
-cb->fn(((s32*)cb)[1]);
+state->callbacks[0].fn(state->callbacks[arg0 & 0].arg);
 if(state->depth==0) state->state=1;
 state->depth++;
 }
@@ -14325,8 +14326,8 @@ if(state->depth==0) {
 if(state->state!=1) fn_80244E00(lbl_803CE0E0,state->state,1);
 state->state=0;
 }
-cb=state->callbacks+1;
-cb->fn(((s32*)cb)[1]);
+unlock=state->callbacks[1].fn;
+unlock((&state->callbacks[1])->arg);
 }
 }
 #pragma opt_common_subs reset
