@@ -5240,7 +5240,7 @@ return 3;
 
 #pragma global_optimizer on
 #pragma push
-#pragma opt_lifetimes on
+#pragma scheduling 750
 void fn_802E3DC0(u8 *arg0) {
  extern u8 lbl_8041BE88[];extern const u8 lbl_805753B8[4],lbl_805753BC[4];
  void fn_802E4258(s32);s32 fn_802EB69C(u8*,u8,u8);s32 fn_802EB7A4(s32,u32,u8*,u8,u8);
@@ -5697,11 +5697,6 @@ arg3->values[4]=arg2->values[4];}
 }
 #pragma pop
 
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline u8 *BteSlotE4E28(u8 idx) { return lbl_804D8ED8 + idx * 0x22; }
-#pragma pop
 #pragma global_optimizer off
 s32 fn_802E4E28(u32 arg0,u8 index,void *arg2){
 void *fn_802D5BC0(s32);M2C_UNK fn_802D5CB0(s32);
@@ -13567,14 +13562,13 @@ void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
     u8 *obj=(u8*)arg0;
     u8 data[0x3c];
     u8 *msg=jumptable_8041F1C8;
-    u16 ret;
 
     if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,msg+0x1c,arg1);
     switch(arg1) {
     case 6:
-        M2C_FIELD(obj,u16*,0x6a)=0x29a;
-        ret=M2C_FIELD(obj,u16*,0x68)=fn_802F1310(3,obj+0x62);
-        if(ret==0) fn_802F725C(obj,1);
+        M2C_FIELD(obj+0x62,u16*,8)=0x29a;
+        M2C_FIELD(obj,u16*,0x68)=fn_802F1310(3,obj+0x62);
+        if(!M2C_FIELD(obj,u16*,0x68)) fn_802F725C(obj,1);
         else {
             fn_802F9548(obj,M2C_FIELD(obj,u16*,0x68));
             M2C_FIELD(obj,u8*,0x6c)=1;
