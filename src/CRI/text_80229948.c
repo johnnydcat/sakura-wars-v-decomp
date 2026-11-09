@@ -11856,7 +11856,7 @@ UnkCallback lbl_8045AB88;
 #pragma push
 #pragma peephole off
 #pragma global_optimizer off
-void fn_80240B80(s32 unused) {
+Ret80240B80 fn_80240B80(s32 unused) {
  UnkCallback *p = &lbl_8045AB88;
  void (*func)(s32, s32) = p->func;
  if (func) func(p->arg0, p->arg1);
