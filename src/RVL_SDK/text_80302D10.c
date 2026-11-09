@@ -383,6 +383,10 @@ typedef struct GXFifoSave {
 static u8 lbl_804E6AA8[0x80];
 static u8 lbl_804E6B28[0x600];
 static u8 lbl_804E7128[0x80];
+__declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
+__declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
+__declspec(section ".rodata") static u8 lbl_804E6040[0x80];
+__declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
@@ -1157,14 +1161,13 @@ s32 fn_803039D0(const char *pathPtr) {
 
         isDir = (*ptr == '\0') ? FALSE : TRUE;
         length = (u32)(ptr - pathPtr);
-        ptr = pathPtr;
 
         for (i = dirLookAt + 1; i < FstStart_80570490[dirLookAt].length;
              i = (FstStart_80570490[i].flagsAndName & 0xFF000000) ? FstStart_80570490[i].length : (i + 1)) {
             if (((FstStart_80570490[i].flagsAndName & 0xFF000000) == 0) && (isDir == TRUE)) {
                 continue;
             }
-            if (isSame((s8 *)ptr, (s8 *)(FstStringStart_8057048C + (FstStart_80570490[i].flagsAndName & 0xFFFFFF))) == TRUE) {
+            if (isSame((s8 *)pathPtr, (s8 *)(FstStringStart_8057048C + (FstStart_80570490[i].flagsAndName & 0xFFFFFF))) == TRUE) {
                 goto next_hier;
             }
         }
@@ -4108,18 +4111,20 @@ void fn_803095D0(u32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    u8 *buf;
     u32 count;
 
     if (arg0 == 0x80) {
-        if (fn_803473A0((u8 *) work, (lbl_8057053C + 1) * 0x80, 0, fn_803094D0, work->block) != 0) {
+        if (fn_803473A0(work->file, (lbl_8057053C + 1) * 0x80, 0, fn_803094D0, work->block) != 0) {
             count = lbl_8057053C + 1;
             if ((u32) -1 == count * 0x80) {
                 if (lbl_8057053C == 0) {
-                    work->bufs[0].index = count % 7;
+                    buf = (u8 *)&work->bufs[0];
+                    M2C_FIELD(buf, u32 *, 0x18) = count % 7;
                 }
                 DCFlushRange(work->bufs[0].pad_00, 0x80);
-                if (fn_80347320((u8 *) work, work->bufs[0].pad_00, 0x80, fn_80309470, work->block) != 0) {
-                    if (fn_80348000((u8 *) work, fn_80309440, work->block) != 0) {
+                if (fn_80347320(work->file, work->bufs[0].pad_00, 0x80, fn_80309470, work->block) != 0) {
+                    if (fn_80348000(work->file, fn_80309440, work->block) != 0) {
                         cb = lbl_80570540[0];
                         if (cb != NULL) {
                             cb(2, 0);
@@ -4280,11 +4285,12 @@ void fn_80309A80(s32 arg0) {
     extern s32 lbl_8057053C;
     void (*cb)(s32, s32);
     NandState *work = (NandState *) lbl_804E5EE0;
+    u8 *buf;
 
     if (arg0 == 0) {
         if (lbl_80570538 != 0) {
-            if (fn_803473A0(work->file, 0x80, 0, fn_80309980, work->block) != 0) {
-                if (fn_803473A0(work->file, 0, 0, fn_803098E0, work->block) != 0) {
+            if (fn_803473A0(&work->file[0], 0x80, 0, fn_80309980, work->block) != 0) {
+                if (fn_803473A0(&work->file[0], 0, 0, fn_803098E0, work->block) != 0) {
                     cb = lbl_80570540[0];
                     if (cb != NULL) {
                         cb(2, 0);
@@ -4293,8 +4299,9 @@ void fn_80309A80(s32 arg0) {
             }
         } else {
             lbl_8057053C = 0;
-            work->bufs[0].index = 1;
-            if (fn_80347320(work->file, &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
+            buf = (u8 *)&work->bufs[0];
+            *(u32 *)(buf + 0x18) = 1;
+            if (fn_80347320(&work->file[0], &work->bufs[1], 0x80, fn_803095D0, work->block) != 0) {
                 cb = lbl_80570540[0];
                 if (cb != NULL) {
                     cb(2, 0);
@@ -5385,13 +5392,14 @@ u32 offset;
 DVDAsyncRequest *entry;
 u8 *block;
 s32 result;
+s32 active=1;
 char *messages=lbl_804210D0;
-index=lbl_80570560;lbl_80570558=1;offset=index<<5;
+index=lbl_80570560;lbl_80570558=active;offset=index<<5;
 entry=(DVDAsyncRequest *)(requests+offset);
 if((u32)(entry->busy!=0)==1){OSReport(messages+0x240,index);OSReport(messages+0x278);while(1){}}
 if(entry->magic!=0xFEEBDAED){OSReport(messages+0x2A8);while(1){}}
 *(s32*)((u32)requests+offset)=(s32)arg0;
-entry->active=lbl_80570558;entry->busy=lbl_80570558;
+entry->busy = entry->active = active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4)lbl_80570560=0;
 block=(u8*)&lbl_804E6160[index];
@@ -5715,6 +5723,7 @@ s32 fn_8030C570(void *arg0)
   s32 result;
   DVDAsyncRequest *entry;
   u8 *block;
+  s32 one = 1;
   char *messages = lbl_804210D0;
   index = lbl_8057055C + 1;
   lbl_8057055C = index;
@@ -5725,7 +5734,7 @@ s32 fn_8030C570(void *arg0)
   }
   lbl_80570574[index << 5] = 0x95;
   index = lbl_80570560;
-  lbl_80570558 = 1;
+  lbl_80570558 = one;
   new_var2 = (u8 *) lbl_804E6160;
   offset = index << 5;
   entry = &lbl_804E6160[index];
@@ -5747,8 +5756,8 @@ s32 fn_8030C570(void *arg0)
 
   }
   *((void **) (new_var2 + offset)) = arg0;
-  (new_var = entry)->active = 1;
-  entry->busy = 1;
+  (new_var = entry)->active = one;
+  entry->busy = one;
   lbl_80570560 = index + 1;
   if (lbl_80570560 >= 4)
   {
@@ -9330,6 +9339,7 @@ if(mask&2048) {*(volatile u8*)0xCC008000=0x10; *(volatile u32*)0xCC008000=4109; 
 }
 #pragma pop
 #pragma push
+#pragma opt_lifetimes off
 #pragma dont_inline off
 void fn_803139F0(const s32 arg0,const s32 arg1,const s16 arg2){
 extern void *__GXData;
@@ -9707,8 +9717,8 @@ void fn_80314430(s32 arg0) {
 
 void fn_80314450(u32 dest,s32 clear){
 extern void *__GXData;
-s32 restore;
 u32 reg;
+s32 restore;
 u32 *pe;
 void *gx;
 void *data;
@@ -9727,8 +9737,7 @@ reg=*pe;
 if(((reg>>6)&1)==1){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=reg&~0x40U;restore=1;}
 }
 *(volatile u8*)0xCC008000=0x61;
-copy=0;copy=__rlwimi(copy,dest,27,8,31);
-data=__GXData;
+copy=0; data=__GXData; copy=__rlwimi(copy,dest,27,8,31);
 copy=__rlwimi(copy,0x4B,24,0,7);
 *(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x230);
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x234);
@@ -9739,7 +9748,7 @@ reg=__rlwimi(reg,clear,11,20,20);reg|=0x4000;reg=__rlwimi(reg,0x52,24,0,7);
 M2C_FIELD(data,u32*,0x23C)=reg;
 *(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x23C);
 if(clear){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x228);*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=M2C_FIELD(data,u32*,0x220);}
-if(restore!=0){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=*pe;}
+if(restore){*(volatile u8*)0xCC008000=0x61;*(volatile u32*)0xCC008000=*pe;}
 M2C_FIELD(gx,u16*,2)=0;
 }
 
