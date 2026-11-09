@@ -34,7 +34,7 @@ static inline u32 SwapOffset6E3B4(u32 b) {
  return ((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
 }
 static inline u32 SwapSize6E3B4(u32 a) {
- return (((a>>24)|((a>>8)&0xFF00U))|((a<<24)|((a<<8)&0xFF0000U)));
+ return (((a<<24)|((a<<8)&0xFF0000U))|((a>>24)|((a>>8)&0xFF00U)));
 }
 typedef struct { u32 b31 : 1; u32 pad1 : 14; u32 b15 : 1; u32 pad2 : 16; } Flags647BC_F0;
 typedef struct { u32 pad : 29; u32 b2 : 1; u32 b1 : 1; u32 b0 : 1; } Flags647BC_13C;
@@ -6569,9 +6569,8 @@ u32 end;
 u8 *p;
 u32 b,a,i;
 if(M2C_FIELD(arg1,u32*,0)==0x55475233){
-b=M2C_FIELD(arg1,u32*,8);
-b=((((((b<<8)&0xFF0000U)|(b<<24))&0xFFFF00FFU)|((b>>8)&0xFF00U))&0xFFFFFF00U | (b>>24));
 a=SwapSize6E3B4(M2C_FIELD(arg1,u32*,4));
+b=SwapOffset6E3B4(M2C_FIELD(arg1,u32*,8));
 p=(u8*)arg1+b;
 end=a+(u32)p;
 if(M2C_FIELD(arg0,void**,0x24)){
