@@ -24,7 +24,7 @@ typedef struct ColorVertex { f32 x, y, z; u32 color; } ColorVertex;
     v = (expr); \
     if (v > 0x8000) { \
         if ((v + 0x7FFF) / 0x10000 > 8) { \
-            s32 ok1 = 0, ok2 = 0, ok3 = 0; \
+            s32 ok3 = 0, ok2 = 0, ok1 = 0; \
             if (v >= 0x8000) ok1 = 1; \
             if (ok1) { s32 ok = 1; if (!ANGLE_SUB_OK2((s32)(expr))) ok = 0; if (ok) ok2 = 1; } \
             if (ok2) { s32 ok = 1; if (!ANGLE_ADD_OK2((s32)(expr))) ok = 0; if (ok) ok3 = 1; } \
