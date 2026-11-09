@@ -46945,7 +46945,7 @@ return dst;
 
 #pragma push
 #pragma global_optimizer off
-void *fn_80290E2C(u8 *arg0) {
+void *fn_80290E2C_tmp(u8 *arg0) {
     M2C_UNK memcpy(void *, const void *, u32);
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
