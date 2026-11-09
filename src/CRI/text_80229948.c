@@ -46945,7 +46945,7 @@ return dst;
 
 #pragma push
 #pragma global_optimizer off
-void *fn_80290E2C_tmp(u8 *arg0) {
+void *fn_80290E2C(s32 arg0) {
     M2C_UNK memcpy(void *, const void *, u32);
     s32 *offset = lbl_80415778;
     u8 *dst = lbl_8048AA20;
@@ -46954,11 +46954,11 @@ void *fn_80290E2C_tmp(u8 *arg0) {
     s32 size;
     s32 end;
 
-    lbl_80570114 = arg0;
+    lbl_80570114 = (u8 *) arg0;
     end = offset[1];
     first = lbl_80415778[0];
     size = end - first;
-    memcpy(dst, arg0 + first, size);
+    memcpy(dst, (u8 *) arg0 + first, size);
     begin = offset[1];
     memcpy(dst + 1, lbl_80570114 + begin, offset[2] - begin);
     begin = offset[2];
