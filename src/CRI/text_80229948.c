@@ -35169,6 +35169,7 @@ typedef struct Fn80278088View { u8 pad0[0xE58]; s32 tm[11]; u8 pad1[0x2C]; s32 b
 #pragma push
 #pragma cplusplus off
 #pragma dont_inline off
+#pragma global_optimizer off
 s32 fn_80278088(void *arg0, s32 *arg1) {
     s32 fn_80282314(void *, s32 *);
     s32 fn_80278488(void *arg0, s32 arg1, s32 *arg2);
