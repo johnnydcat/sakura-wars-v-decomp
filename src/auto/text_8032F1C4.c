@@ -1437,7 +1437,8 @@ static inline u8 *GetCharWidthsInl(void *font, u16 code) {
     void *blk;
     for (blk = M2C_FIELD(font, void **, 0xC); blk != NULL; blk = M2C_FIELD(blk, void **, 4)) {
         if (M2C_FIELD(blk, u16 *, 0) <= code && code <= M2C_FIELD(blk, u16 *, 2)) {
-            return (u8 *)blk + (code - M2C_FIELD(blk, u16 *, 0)) * 3 + 8;
+            u8 *w = (u8 *)blk + (code - M2C_FIELD(blk, u16 *, 0)) * 3;
+            return w + 8;
         }
     }
     return (u8 *)font + 4;
@@ -1724,6 +1725,73 @@ s32 fn_80332250(M2C_UNK arg0, s32 arg1, void *arg2) {
         return 1;
     }
     return 0;
+}
+#pragma dont_inline off
+
+#pragma dont_inline on
+s32 fn_803323B0(void *arg0, f32 *rect, s32 type, void **arg3) {
+f32 fn_80330770(void *);
+f32 fn_803307E0(void *);
+f32 fn_80335280(void *);
+s32 fn_80335360(void *);
+f32 f0, f2, f4, f5, f6, f7, f30;
+f32 temp_f0, temp_f1, temp_f3, temp_f4, var_f31;
+s32 temp_r31, temp_r4;
+void *r29;
+void *r31;
+void *r30;
+switch (type) {
+case 10:
+r30 = arg3[0];
+rect[2] = fn_80330A70(r30);
+rect[1] = fn_80330A80(r30);
+r31 = arg3[0];
+f30 = ((f32 *)arg3)[2];
+fn_80330A20(r31, f30, fn_80330A80(r31) + fn_80335280(r31));
+rect[0] = fn_80330A70(r30);
+f0 = fn_80330A80(r30) + fn_803307E0(arg3[0]);
+f6 = rect[1];
+f7 = rect[0];
+f5 = rect[2];
+rect[1] = __fsel(f0 - f6, f6, f0);
+rect[0] = __fsel(f5 - f7, f7, f5);
+rect[2] = __fsel(f5 - f7, f5, f7);
+rect[3] = __fsel(f0 - f6, f0, f6);
+return 3;
+case 9:
+r29 = arg3[0];
+rect[0] = fn_80330A70(r29);
+r30 = arg3[0];
+temp_r31 = fn_80335360(r30);
+if (temp_r31 > 0) {
+if (fn_803308C0(r30) != 0) {
+var_f31 = fn_803308D0(r30);
+} else {
+var_f31 = fn_80330770(r30);
+}
+temp_f1 = fn_80330A70(r30);
+temp_f3 = ((f32 *)arg3)[2];
+temp_f4 = temp_f1 - temp_f3;
+temp_f1 = (f32) temp_r31 * var_f31;
+temp_r4 = (s32) (temp_f4 / temp_f1);
+temp_f0 = temp_f1 * (f32) (temp_r4 + 1);
+fn_80330A30(r30, temp_f3 + temp_f0);
+}
+rect[2] = fn_80330A70(r29);
+rect[1] = fn_80330A80(r29);
+f0 = fn_803307E0(r29);
+f2 = rect[1];
+f6 = rect[0];
+f0 = f2 + f0;
+f4 = rect[2];
+rect[0] = __fsel(f4 - f6, f6, f4);
+rect[2] = __fsel(f4 - f6, f4, f6);
+rect[1] = __fsel(f0 - f2, f2, f0);
+rect[3] = __fsel(f0 - f2, f0, f2);
+return 1;
+default:
+return 0;
+}
 }
 #pragma dont_inline off
 
