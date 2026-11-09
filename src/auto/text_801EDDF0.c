@@ -2,7 +2,8 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 typedef struct Entry801EDDF0 { u8 *name; s32 id; s32 flag; } Entry801EDDF0;
-extern u8 lbl_8044B898[];
+typedef struct Tables801EDDF0 { Entry801EDDF0 A[4]; Entry801EDDF0 E[7]; u32 gap; Entry801EDDF0 B[2]; Entry801EDDF0 C[36]; Entry801EDDF0 D[9]; u32 tail; } Tables801EDDF0;
+u8 lbl_8044B898[704];
 
 #pragma use_lmw_stmw on
 void fn_801EDDF0(void) {
