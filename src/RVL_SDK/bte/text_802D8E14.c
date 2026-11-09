@@ -11416,7 +11416,7 @@ void fn_802F3EBC(u16 arg0) {
 #pragma push
 #pragma global_optimizer on
 #pragma opt_lifetimes off
-#pragma opt_common_subs off
+#pragma opt_propagation off
 void *fn_802F3ED0(u8 *arg0) {
     void *memcpy(void *, const void *, u32);
     void *fn_802F55A4(u32);
@@ -15677,9 +15677,9 @@ attr=fn_802FE774(rec,514,514); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,
 attr=fn_802FE774(rec,515,515); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,8)=(p[0]<<8)+p[1];}
 attr=fn_802FE774(rec,517,517); if(attr){p=M2C_FIELD(attr,u8**,4);M2C_FIELD(arg0,u16*,4)=(p[0]<<8)+p[1];}
 attr=fn_802FE774(rec,516,516);if(attr)M2C_FIELD(arg0,u8*,10)=*M2C_FIELD(attr,u8**,4);
-attr=fn_802FE774(rec,11,11);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->url[i]=*p++;}
-attr=fn_802FE774(rec,257,257);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->description[i]=*p++;}
-attr=fn_802FE774(rec,10,10);if(attr){u32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<(s32)n;i++) ((SdpDeviceIdResult*)arg0)->documentation[i]=*p++;}
+attr=fn_802FE774(rec,11,11);if(attr){s32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<n;i++) ((SdpDeviceIdResult*)arg0)->url[i]=*p++;}
+attr=fn_802FE774(rec,257,257);if(attr){s32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<n;i++) ((SdpDeviceIdResult*)arg0)->description[i]=*p++;}
+attr=fn_802FE774(rec,10,10);if(attr){s32 n; u8 *p; s32 i; n=80;if(M2C_FIELD(attr,u32*,0)<80U)n=M2C_FIELD(attr,u32*,0);p=M2C_FIELD(attr,u8**,4);for(i=0;i<n;i++) ((SdpDeviceIdResult*)arg0)->documentation[i]=*p++;}
 }else *arg1=0;return status;
 }
 u8 fn_802FE4E0(u8 arg0) {
