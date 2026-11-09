@@ -11513,6 +11513,7 @@ three:
  if(!fn_8037A984(arg0,&cmd4,0,0,0,0)) return fn_8037AA3C(arg0,3);
  return 0;
 }
+#pragma opt_strength_reduction reset
 #pragma global_optimizer reset
 s32 fn_8037B410(void *arg0) {
     typedef struct { s32 a, b, c; } Cmd12;
