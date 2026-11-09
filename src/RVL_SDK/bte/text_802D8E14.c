@@ -4379,7 +4379,7 @@ u8 afhFeatures;
 #pragma global_optimizer on
 s32 fn_802E1F6C(s32 arg0) {
  void *fn_802D5BC0(s32); M2C_UNK memset(void *,s32,s32);
- M2C_UNK fn_8021C474(void *,s32,s32); void fn_802ED07C(void *,void *);
+ M2C_UNK fn_8021C474(void *,s32,s32); void fn_802ED07C(void *,BteName07C);
  extern u8 lbl_804D8ED8[];
  void *p; u8 *base;
  if(!arg0) return 5;
