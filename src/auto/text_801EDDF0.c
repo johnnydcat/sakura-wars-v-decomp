@@ -13,11 +13,11 @@ static Entry801EDDF0 tblD_801EDDF0[9];
 void fn_801EDDF0(void) {
     extern u8 lbl_803C66C8[];
 #define s lbl_803C66C8
-#define A tblA_801EDDF0
-#define E tblE_801EDDF0
-#define B tblB_801EDDF0
-#define C tblC_801EDDF0
-#define D tblD_801EDDF0
+#define A ((Entry801EDDF0*)(lbl_8044B898+0x0))
+#define E ((Entry801EDDF0*)(lbl_8044B898+0x30))
+#define B ((Entry801EDDF0*)(lbl_8044B898+0x88))
+#define C ((Entry801EDDF0*)(lbl_8044B898+0xa0))
+#define D ((Entry801EDDF0*)(lbl_8044B898+0x250))
     A[0].name = s + 0x187; A[0].id = -1; A[0].flag = 1;
     A[1].name = s + 0x18F; A[1].id = 0; A[1].flag = 1;
     A[2].name = s + 0x193; A[2].id = 1; A[2].flag = 1;
