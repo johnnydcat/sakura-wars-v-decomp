@@ -2062,25 +2062,6 @@ static inline s32 InitPool_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s3
  return 1;
 }
 
-static inline s32 InitPoolB_802A4860(void *obj, s32 off, s32 *cursor, s32 end, s32 count, s32 elem) {
-  s32 ok;
-  s32 start, next, size;
-  s32 lock;
- start=*cursor;
- size=count*elem;
- next=(size+start+3)&~3;
- if(next-end>0) ok=0;
- else {
- lock=(s32)obj+off+0x10;
- fn_803519D0(lock);
- fn_8029CC20((u8*)obj+off,start,size,elem);
- fn_80351AB0(lock);
- *cursor=next;
- ok=1;
- }
- return ok;
-}
-
 #pragma dont_inline off
 s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  s32 fn_802A4C60(void*,void*,s32*,s32);
@@ -2092,9 +2073,9 @@ s32 fn_802A4860(void *arg0, void *arg1, s32 arg2, s32 arg3) {
  if(!InitTableA_802A4860(arg0,arg1,&cursor,end))return 0;
  if(!InitTableB_802A4860(arg0,arg1,&cursor,end))return 0;
 if(fn_802A2690(arg1,info)){
- if(!PoolInit_802A4860((s32)arg0+0x44,&cursor,end,info[0],0x4B4))return 0;
- if(!InitPool_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
- if(!InitPool_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
+ if(!InitPoolB_802A4860(arg0,0x44,&cursor,end,info[0],0x4B4))return 0;
+ if(!InitPoolB_802A4860(arg0,0x6C,&cursor,end,info[2],0x10B4))return 0;
+ if(!InitPoolB_802A4860(arg0,0x94,&cursor,end,info[5],0x234))return 0;
 size=((s32*)info)[1]*0xD0;next=(size+cursor+3)&~3;
  if(next-end>0)ok=0;
  else{fn_8029E540((u8*)arg0+0xBC,cursor,size);ok=1;}
@@ -2597,22 +2578,22 @@ void fn_802A0D90(void *,s32);
 void fn_802A0DA0(void *,u8);
 void fn_802A0DB0(void *,s32,s32);
 extern f32 lbl_80575130;
+    s32 var_r22;
+    s32 var_r23;
+    s32 temp_r24;
+    u32 temp_r25;
     u8 sp20[8];
     u8 sp18[8];
     u8 sp10[8];
     s32 spC;
     s32 sp8;
     s32 var_r24;
-    s32 temp_r24;
     s32 temp_r3;
     s32 temp_r4;
-    s32 var_r23;
     s32 var_r3;
     u32 temp_r0;
-    u32 temp_r25;
     u32 var_r3_2;
     s32 temp_r3_2;
-    s32 var_r22;
 
     sp8 = M2C_FIELD(arg3, s32 *, 0x8);
     var_r23 = 0;
