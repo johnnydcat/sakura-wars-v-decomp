@@ -580,15 +580,23 @@ static inline void ClearField248Bits(s32 mask) {
     extern void *lbl_8056FF68;
     extern s32 lbl_8056FF6C;
     void *p;
+    s32 neg;
+    s32 sum;
     s32 cur;
+    s32 flag;
 
     p = lbl_8056FF68;
     cur = M2C_FIELD(p, s32 *, 0x248);
-    if (!(cur & mask)) return;
-    if (lbl_8056FF6C) return;
-    cur += -mask;
-    if (lbl_8056FF6C) return;
-    M2C_FIELD(p, s32 *, 0x248) = cur;
+    if (cur & mask) {
+        flag = lbl_8056FF6C;
+        neg = -mask;
+        if (flag == 0) {
+            sum = neg + cur;
+            if (flag == 0) {
+                M2C_FIELD(p, s32 *, 0x248) = sum;
+            }
+        }
+    }
 }
 #pragma pop
 
