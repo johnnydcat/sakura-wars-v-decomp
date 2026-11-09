@@ -403,12 +403,11 @@ static inline void inline_set_period(volatile s32 *timer, s32 period) {
     timer[1] = period;
 }
 
-static FragmentInfo fragmentinfo_8044BBB0[32];
+extern FragmentInfo fragmentinfo_8044BBB0[32];
 
 #pragma push
 #pragma scheduling 7400
 s32 __register_fragment(s32 exception_info, s32 toc) {
-    extern FragmentInfo fragmentinfo_8044BBB0[32];
     FragmentInfo *info;
     s32 i;
 
