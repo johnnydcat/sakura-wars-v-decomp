@@ -4515,6 +4515,7 @@ void fn_801F7020(void *arg0, void *arg1) {
         fn_80369EA0(M2C_FIELD(arg1, s32 *, 0x180), 0, handle);
     }
 }
+#pragma opt_store_scheduling reset
 #pragma scheduling reset
 #pragma fp_contract reset
 #pragma global_optimizer reset
