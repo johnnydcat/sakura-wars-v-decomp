@@ -13856,7 +13856,7 @@ void __OSStopPlayRecord(void) {
     u64 OSGetTime(void);
     void fn_8034B0C0(void *);
     extern s32 PlayRecordState_8056F960, PlayRecordTerminate_805707C0, PlayRecordRetry_805707C8, PlayRecordTerminated_805707C4, PlayRecordLastError_805707CC;
-    u8 *base=lbl_804EEE20;
+    u8 *base=(u8 *)&lbl_804EEE20;
     s32 enabled;
     s64 start;
     u32 sum, *p, *rec;
