@@ -10286,11 +10286,7 @@ static inline s32 ArchiveLower(s32 ch, u8 *loc) {
 
 static inline BOOL ArchiveSame(s8 *path, s8 *string, u8 *loc) {
     while (*string) {
-        s32 b;
-        s32 a;
-        a = ArchiveLower(*string++, loc);
-        b = ArchiveLower(*path++, loc);
-        if (b != a) return FALSE;
+        if (ArchiveLower(*string++, loc) != ArchiveLower(*path++, loc)) return FALSE;
     }
     if (*path == '/' || *path == 0) return TRUE;
     return FALSE;
@@ -12258,8 +12254,8 @@ extern u32 lbl_80570420,lbl_8057041C;
 extern s32 lbl_80570428,lbl_8057042C,lbl_8056F6A4,lbl_8056F6A0;
 extern u8 lbl_8056F6A8[4],lbl_8056F6AC[4];
 s32 handle;
-u32 vid,pid;
 u32 mode;
+u32 vid,pid;
 u8 *state;
 u8 pool;
 memset(lbl_804D5140,0,0x4c);
@@ -12281,15 +12277,16 @@ M2C_FIELD(lbl_804D5140,s32*,0x14)=0x57e;
 M2C_FIELD(lbl_804D5140,s32*,0x18)=0x305;
 }
 state=lbl_804D5140;
-pid=M2C_FIELD(state,u32*,0x18);
-vid=M2C_FIELD(state,u32*,0x14);
 state[0x10]=0;
 state[0x11]=0;
 state[0x12]=0;
 state[0x13]=0;
+pid=M2C_FIELD(state,u32*,0x18);
+vid=M2C_FIELD(state,u32*,0x14);
 if(lbl_80570420==1){
-if(lbl_8057041C==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
-else if(lbl_8057041C==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
+mode=lbl_8057041C;
+if(mode==0)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6A8,vid,pid);
+else if(mode==1)handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 }else handle=((s32(*)(void*,u16,u16))fn_802B90A0)(lbl_8056F6AC,vid,pid);
 if(handle>=0)lbl_8056F6A4=handle;
 if(handle<0)return;
