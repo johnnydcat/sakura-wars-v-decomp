@@ -1731,8 +1731,11 @@ p = base + offset;
 p[7] = b;
 p[6] = a;
 fn_802D8E14(p, arg3);
-(base + offset)[8] = 1;
-if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, p[7], p[6], base[offset + 8]);
+{
+u8 v = 1;
+(base + offset)[8] = v;
+}
+if ((u8)lbl_80570448 >= 4U) fn_802D87E0((void *)0x503, lbl_8041AADC, p[7], p[6], (base+offset)[8]);
 }
 return;
 }
@@ -15012,7 +15015,6 @@ case 0xEF:
 
 #pragma push
 #pragma opt_propagation off
-#pragma scheduling 7400
 void fn_802FC898(void *arg0, void *arg1)
 {
   void *fn_802D5BC0(s32);
