@@ -1,7 +1,7 @@
 /* Functions from 0x80229948 to 0x80293270, split off text_802160E4.src.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
 typedef s32 Ret80240B80;
-typedef s32 Ret80247EFC;
+typedef void Ret80247EFC;
 typedef struct CriSub80272890 { u8 pad0[0x14]; s32 check; s32 value; } CriSub80272890;
 #pragma push
 #pragma sdata_threshold 0
@@ -11242,7 +11242,7 @@ if(cb) cb(M2C_FIELD(p,s32*,8),msg,arg0);
 break;
 }
 }
-M2C_FIELD(arg0,u8*,2)=0; sub=p+12; M2C_FIELD(sub,u8*,4)=0;
+M2C_FIELD(arg0,u8*,2)=0; M2C_FIELD(sub,u8*,4)=0;
 fn_803086D0((u8*)arg0+0x28); fn_803087A0();
 }
 }
@@ -31499,25 +31499,29 @@ s32 fn_80270088(s32 arg0, s32 arg1raw) {
     M2C_UNK fn_80272DCC(M2C_UNK *);
     M2C_UNK fn_80272DD0(M2C_UNK *);
     void fn_8027D944(void *);
-    CfgSlot_80270088 *dst;
     s32 *arg1 = (s32 *)arg1raw;
     s32 sp8;
     u8 *entry;
+    s32 *dst;
 
     if (CheckCfg_80270088(arg1) != 0) {
         return fn_80272BE8(arg0, 0xFF000408);
     }
     entry = (u8 *)arg0 + SelectSlot_80270088(arg0) * 0x74;
-    dst = GetSlot_80270088(entry);
+    dst = (s32 *)(entry + 0x13C8);
     if (M2C_FIELD(entry, s32 *, 0x13B8) != 4) {
         return fn_80272BE8(arg0, 0xFF000409);
     }
     arg0 = (u32)arg1[1] != 0;
     fn_80272DCC(&sp8);
     M2C_FIELD(entry, s32 *, 0x13BC) = arg0;
-    SetCfg_80270088(dst, (Cfg24_80270088 *)arg1);
+    *(Cfg24_80270088 *)dst = *(Cfg24_80270088 *)arg1;
+    dst[6] = 0;
+    dst[7] = 0;
+    dst[8] = 0;
+    dst[9] = 0;
     fn_80272DD0(&sp8);
-    fn_8027D944(&dst->w[4]);
+    fn_8027D944(dst + 10);
     return 0;
 }
 #pragma pop
