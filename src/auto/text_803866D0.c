@@ -6949,6 +6949,7 @@ extern u8 lbl_8056FBAC;
 extern f32 lbl_805759B0;
 
 
+    const u8 *data=lbl_803DB500;
     TexSetupTable table, defaults;
     TexSetupTriple t80, t40, t20;
     TexSetupContext context;
@@ -6983,7 +6984,7 @@ extern f32 lbl_805759B0;
     const u8 *temp_r3_3;
     u8 *temp_r5;
 
-    table=((const Data803DB500*)lbl_803DB500)->table;
+    table=*(const TexSetupTable*)data;
     if (arg1 != 0) {
         temp_r5 = lbl_8056DE54 + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) << 5);
         temp_r30 = temp_r5 + 8;
@@ -6991,11 +6992,11 @@ extern f32 lbl_805759B0;
         ctx->coord = fn_80393C0C(0, M2C_FIELD(lbl_8056DE54, s32 *, 0x88));
         ctx->mapping = (u8*)&table + (M2C_FIELD(lbl_8056DE54, s32 *, 0x90) * 0xC);
         if ((u32)arg2==0x80) {
-t80=((const Data803DB500*)lbl_803DB500)->t80;ctx->settings=t80;} else if ((u32)arg2==0x40) {
-t40=((const Data803DB500*)lbl_803DB500)->t40;ctx->settings=t40;} else if ((u32)arg2==0x20) {
-t20=((const Data803DB500*)lbl_803DB500)->t20;ctx->settings=t20;} else {                                    
+t80=*(const TexSetupTriple*)(lbl_803DB500+0x30);ctx->settings=t80;} else if ((u32)arg2==0x40) {
+t40=*(const TexSetupTriple*)(lbl_803DB500+0x3C);ctx->settings=t40;} else if ((u32)arg2==0x20) {
+t20=*(const TexSetupTriple*)(lbl_803DB500+0x48);ctx->settings=t20;} else {                                    
             temp_r28=(u8*)&defaults.v[M2C_FIELD(lbl_8056DE54,s32*,0x8C)];
-            defaults=((const Data803DB500*)lbl_803DB500)->defaults;
+            defaults=*(const TexSetupTable*)(data+0x58);
             ctx->settings=*(TexSetupTriple*)temp_r28;
             if ((s32) arg2 == 0) {
                 ctx->settings.v[2] = 0x3C;
@@ -11294,14 +11295,14 @@ fn_80316660(0,color,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8,lbl_80575AA8);
 }
 }
 
-#pragma opt_common_subs off
+#pragma push
+#pragma opt_lifetimes off
 void fn_8039D200(s32 arg0, s32 arg1) {
     extern s32 lbl_8056E020[];
-    s32 v;
-    v = arg1 != 0;
-    lbl_8056E020[arg0 + 1] = v;
+
+    lbl_8056E020[arg0 + 1] = arg1 != 0;
 }
-#pragma opt_common_subs reset
+#pragma pop
 #pragma global_optimizer off
 void fn_8039D224(s32 arg0,s32 arg1,s32 arg2) {
  Flags8039D224 *flags=(Flags8039D224*)lbl_8056E020;
@@ -11414,90 +11415,88 @@ case 0x7D1:
 if(lbl_80575AC8==b && lbl_80575ACC==a) i=0;
 else if(lbl_80575AD0==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575AD0==b && lbl_80575AD4==a) i=2;
-else { SetCursorDefault39D(a,b); return; }
+else { SetCursorDefault39D(a,b); break; }
 SetCursor39D(&lbl_80439C08,i);
-return;
+break;
 case 0x7D2:
 if(lbl_80575AE0==b && lbl_80575AA8==a) i=0;
 else if(lbl_80575AE4==b && lbl_80575AB8==a) i=1;
 else if(lbl_80575AE4==b && lbl_80575AE8==a) i=2;
 else if(lbl_80575AE4==b && lbl_80575AEC==a) i=3;
 else if(lbl_80575AF0==b && lbl_80575AF4==a) i=4;
-else { SetCursorDefault39D(a,b); return; }
+else { SetCursorDefault39D(a,b); break; }
 SetCursor39D(&lbl_80439C38,i);
-return;
+break;
 case 0x7D3:
 if(lbl_80575AF8==b && lbl_80575AFC==a) i=0;
 else if(lbl_80575B00==b && lbl_80575AF4==a) i=1;
 else if(lbl_80575B00==b && lbl_80575B04==a) i=2;
-else { SetCursorDefault39D(a,b); return; }
+else { SetCursorDefault39D(a,b); break; }
 SetCursor39D(&lbl_80439C88,i);
-return;
+break;
 case 0x7D4:
 if(lbl_80575AF8==b && lbl_80575AFC==a) i=0;
 else if(lbl_80575B08==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575B00==b && lbl_80575AA8==a) i=2;
 else if(lbl_80575B00==b && lbl_80575B04==a) i=3;
-else { SetCursorDefault39D(a,b); return; }
+else { SetCursorDefault39D(a,b); break; }
 SetCursor39D(&lbl_80439CB8,i);
-return;
+break;
 case 0x7D5:
 if(lbl_80575B00==b && lbl_80575AA8==a) i=0;
 else if(lbl_80575B0C==b && lbl_80575AB8==a) i=1;
 else if(lbl_80575B00==b && lbl_80575AB8==a) i=2;
 else if(lbl_80575AF0==b && lbl_80575B10==a) i=3;
-else { SetCursorDefault39D(a,b); return; }
+else { SetCursorDefault39D(a,b); break; }
 SetCursor39D(&lbl_80439CF8,i);
-return;
+break;
 case 0x7D6:
 if(lbl_80575B14==b && lbl_80575AA8==a) i=0;
 else if(lbl_80575B18==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575B1C==b && lbl_80575AA8==a) i=2;
 else if(lbl_80575B20==b && lbl_80575AA8==a) i=3;
-else { SetCursorDefault39D(a,b); return; }
+else { SetCursorDefault39D(a,b); break; }
 SetCursor39D(&lbl_80439D38,i);
-return;
+break;
 case 0x7D7:
 if(lbl_80575B08==b && lbl_80575AE8==a) i=0;
 else if(lbl_80575AF8==b && lbl_80575AA8==a) i=1;
-else { SetCursorDefault39D(a,b); return; }
+else { SetCursorDefault39D(a,b); break; }
 SetCursor39D(&lbl_80439D78,i);
-return;
+break;
 case 0x7D8:
 if(lbl_80575B00==b && lbl_80575B04==a) i=0;
 else if(lbl_80575B24==b && lbl_80575AA8==a) i=1;
 else if(lbl_80575B08==b && lbl_80575AE4==a) i=2;
-else { SetCursorDefault39D(a,b); return; }
+else { SetCursorDefault39D(a,b); break; }
 SetCursor39D(&lbl_80439D98,i);
-return;
+break;
 case 0x7D9:
 if(lbl_80575B28==b && lbl_80575B2C==a) SetCursor39D(&lbl_80439DC8,0);
 else SetCursorDefault39D(a,b);
-return;
+break;
 case 0x7DA:
 if(lbl_80575B34==b && lbl_80575AA8==a) SetCursor39D(&lbl_80439DE8,0);
 else SetCursorDefault39D(a,b);
-return;
+break;
 case 0x7DB:
 if(lbl_80575B08==b && lbl_80575B38==a) SetCursor39D(&lbl_80439DF8,0);
 else SetCursorDefault39D(a,b);
-return;
+break;
 case 0x7DC:
 if(lbl_80575B08==b && lbl_80575B38==a) i=0;
 else if(lbl_80575AE0==b && lbl_80575AA8==a) i=1;
-else { SetCursorDefault39D(a,b); return; }
+else { SetCursorDefault39D(a,b); break; }
 SetCursor39D(&lbl_80439E08,i);
-return;
+break;
 case 0x7DD:
 if(lbl_80575B3C==b && lbl_80575AA8==a) SetCursor39D(&lbl_80439E28,0);
 else SetCursorDefault39D(a,b);
-return;
+break;
 case 0x7DE:
 if(lbl_80575B40==b && lbl_80575B08==a) SetCursor39D(&lbl_80439E38,0);
 else SetCursorDefault39D(a,b);
-return;
-default:
-return;
+break;
 }
 }
 #pragma pop
@@ -19404,6 +19403,13 @@ struct VReader {
 
 s32 fn_803ACD20();
 s32 fn_803ACD98();
+
+static inline s32 fn_803ACF94_alloc2(void *arg0, void *unused, s32 size) {
+    if (size <= 0) {
+        return 0;
+    }
+    return fn_803ACD20(arg0, size);
+}
 
 static inline s32 fn_803ACF94_alloc(void *arg0, s32 size) {
     if (size <= 0) {
