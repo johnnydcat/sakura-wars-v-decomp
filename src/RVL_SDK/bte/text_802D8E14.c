@@ -5671,7 +5671,9 @@ u8 idx=index;
 u32 mode=arg0;
 u8 *p;
 u8 change=0;u32 state;void *packet;u16 interval;
-state=fn_802E4CC8(mode,(BteLocalInfo2138*)(p=&(lbl_804D8ED8+idx*0x22)[0x4cc]),arg2,&info);
+p=lbl_804D8ED8+idx*0x22;
+p+=0x4cc;
+state=fn_802E4CC8(mode,(BteLocalInfo2138*)p,arg2,&info);
 ((u8*)&info)[8]=state;
 if(p[0x20]==(u8)state){
 if(!(u8)state)goto unchanged;
@@ -10538,9 +10540,8 @@ case 29:return;
 #pragma opt_lifetimes off
 static inline void BteSetStateTimer(void *timer, void *ccb, u32 state) {
     void fn_802D8D90(void *, s16, s32);
-    void *t = (u8 *)ccb + 0x18;
     M2C_FIELD(ccb, u32 *, 4) = state;
-    fn_802D8D90(t, 3, 30);
+    fn_802D8D90(timer, 3, 30);
 }
 
 static inline void BteForwardPacket(void *ccb, void *data) {
