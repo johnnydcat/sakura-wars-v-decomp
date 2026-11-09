@@ -240,7 +240,7 @@ typedef struct NodeLinkInit {
 
 static inline void initListLink(void *node, void *link) {
     ((NodeLinkInit *) node)->next = link;
-    ((NodeLinkInit *) node)->prev = link;
+    M2C_FIELD(node, void **, 0x10) = link;
 }
 
 static inline BOOL appendListNode(void *arg0) {
