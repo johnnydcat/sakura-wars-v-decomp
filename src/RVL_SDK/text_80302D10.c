@@ -4184,7 +4184,7 @@ void fn_803097F0(u32 arg0) {
     u8 *b1;
 
     if (arg0 == 0x80) {
-        b1 = lbl_804E6040 + 0x80;
+        b1 = lbl_804E60C0;
         lbl_8057053C = M2C_FIELD(b1, u32 *, 0x18);
         if (fn_803473A0(lbl_804E5EE0, 0x80, 0, fn_80309730, lbl_804E5F6C) != 0) {
             cb = lbl_80570540[0];
