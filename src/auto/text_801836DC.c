@@ -29561,7 +29561,7 @@ void fn_801BFB38(void *arg0) {
     s32 fn_801699D8(s32, s32);
     f32 fn_80381560(s32);
     s32 fn_801C113C(void *);
-    s32 fn_801A64EC(void *, s32);
+    s32 fn_801A64EC(Arg801A64EC, s32);
     f32 fn_800B4758(s32);
     s32 check;
     f32 speed;
