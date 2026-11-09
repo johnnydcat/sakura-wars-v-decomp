@@ -1495,10 +1495,7 @@ static inline s32 IpcQueueWrap(s32 base, u32 head, u32 tail) {
     return (s32)(base - head) + (s32)tail;
 }
 static inline s32 IpcQueueWrap2(u32 head, u32 tail) {
-    s32 n = 0;
-    n -= head;
-    n += tail;
-    return n;
+    return (s32)(tail + (16 - head)) - 16;
 }
 static inline void AddReqInfo(u32 req, s32 fd) {
     s32 i;
@@ -2663,7 +2660,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         level = OSDisableInterrupts();
         result = 0;
         if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-          full = IpcQueueWrap(0, __responses_804E7FC0[0], __responses_804E7FC0[1]);
+          full = IpcQueueWrap2(__responses_804E7FC0[0], __responses_804E7FC0[1]);
         } else {
           full = 16 <= (__responses_804E7FC0[1] - __responses_804E7FC0[0]);
         }
@@ -2680,7 +2677,7 @@ s32 fn_8033CC40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         } else {
           if (__mailboxAck_8056F810 > 0) {
             if (__responses_804E7FC0[1] < __responses_804E7FC0[0]) {
-              empty = IpcQueueWrap(0, __responses_804E7FC0[0], __responses_804E7FC0[1]);
+              empty = IpcQueueWrap2(__responses_804E7FC0[0], __responses_804E7FC0[1]);
             } else {
               empty = __responses_804E7FC0[0] == __responses_804E7FC0[1];
             }
