@@ -7961,8 +7961,8 @@ static inline void SetLinkConfig802CE200(u8 *addr, u8 *key, u8 *name) {
  if(addr)memcpy(lbl_804AB1A0,addr,6);
  memcpy(lbl_804AB1A0+6,key,16);
  if(name)memcpy(lbl_804AB1A0+0x16,name,0x40);
- hi=lbl_805703BC>>16;lo=lbl_805703BC;
  words=(u16*)lbl_804AB1A0;
+ hi=lbl_805703BC>>16;lo=lbl_805703BC;
  for(i=0;i<64;i++){v=*words++;hi+=v;lo+=~v;}
  checksum=(hi<<16)|lo;
  memcpy(lbl_804AB1A0+0x80,&checksum,4);
@@ -7976,7 +7976,7 @@ s32 fn_802CE200(void) {
  void fn_802D0F90(void*);
  s8 fn_80359300(void);
  u32 zero[4];
- s32 i,offset,level;u32 busy;
+ s32 offset,i,level;u32 busy;
  u8 *base=lbl_804AA480;
  level=OSDisableInterrupts();busy=base[0x6e5];OSRestoreInterrupts(level);
  if(busy)return 3;
