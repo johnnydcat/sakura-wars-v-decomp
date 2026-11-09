@@ -8499,15 +8499,15 @@ s32 fn_802EC820(BteCommandHeader *p,u32 a) {
 
 #pragma scheduling on
 #pragma global_optimizer on
+#pragma opt_lifetimes off
 #pragma scheduling 750
 u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
  void *fn_802D5BC0(s32);
  void fn_802E96E8(void*);
  u8 *pp;
- if(p==NULL && (p=fn_802D5BC0(2))==NULL)return 0;
- p->length=9;
- p->offset=0;
+ if(!p){p=fn_802D5BC0(2);if(!p)return 0;}
  pp=(u8*)p+8;
+ (p->length=9, p->offset=0);
  *pp++=5;*pp++=8;*pp++=6;
  *pp++=arg1;*pp++=arg1>>8;
  *pp++=arg2;*pp++=arg2>>8;
@@ -8515,6 +8515,7 @@ u8 fn_802EC8A4(BteCommandPacket *p,s16 arg1,s16 arg2,u16 arg3) {
  fn_802E96E8(p);
  return 1;
 }
+#pragma opt_lifetimes reset
 #pragma scheduling reset
 
 #pragma scheduling 604
@@ -10220,7 +10221,7 @@ return 1;
 
 #pragma push
 #pragma opt_lifetimes off
-#pragma scheduling 604
+#pragma scheduling 7450
 s32 fn_802F16D4(u16 arg0,void *arg1) {
 void fn_802F1CB0(void*,u32,void*);
 void *fn_802F69F8(s32,s32);
@@ -10232,7 +10233,8 @@ if(!p) {
 if(lbl_804DBFA0[0]>=2U) fn_802D87A0((void*)0x80001,lbl_8041D968,arg0);
 return 0;
 }
-fn_802F1CB0(p,(M2C_FIELD(arg1,u8 *,0x24)=0,0x17),arg1);
+M2C_FIELD(arg1,u8 *,0x24)=0;
+fn_802F1CB0(p,0x17,arg1);
 return 1;
 }
 #pragma pop
