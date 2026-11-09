@@ -30909,6 +30909,10 @@ value=0; if(first) value=2; return value;
 value=0; if(first) value=2; return value;
 }
 
+static inline void BteStoreEntry(void *base, s32 idx, s32 off, s32 val) {
+    M2C_FIELD((u8 *)base + idx * 0x10, s32 *, off) = val;
+}
+
 #pragma global_optimizer on
 #pragma opt_common_subs off
 void fn_800E26B0(void *arg0) {
@@ -30935,10 +30939,10 @@ void fn_800E26B0(void *arg0) {
     s32 itemIndex, groupIndex, searchIndex;
     s32 type;
     s32 value;
-    u8 *ent;
     s32 count;
     s32 a, done;
     s32 entryId, entryType;
+    u32 idx;
     u8 rawId;
 
     switch (M2C_FIELD(arg0, s32 *, 0x58)) {
@@ -31008,10 +31012,10 @@ void fn_800E26B0(void *arg0) {
         for (itemIndex = 0; (u32)itemIndex < 0x48; itemIndex++) {
             if (M2C_FIELD((u8*)arg0 + (itemIndex / 9)*4, s32 *, 0x518) != 0) {
                 type = fn_800E2514(arg0, p);
-                ent = (u8 *)arg0 + (M2C_FIELD(arg0, s32 *, 0x514) << 4);
+                idx = M2C_FIELD(arg0, s32 *, 0x514);
                 entryType=q[1];
                 rawId=((u8*)q)[0];
-                M2C_FIELD(ent, s32 *, 0xA0) = entryType;
+                M2C_FIELD((u8 *)arg0 + idx * 0x10, s32 *, 0xA0) = entryType;
                 entryId=(s8)rawId;
 
                 if (M2C_FIELD(arg0, s32 *, 4) & 0x8000) {
