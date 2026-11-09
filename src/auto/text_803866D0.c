@@ -701,11 +701,15 @@ static inline u64 SwapU64Local(u64 v) {
 
 static inline u64 SwapU64Local2(u64 v) {
     union { u64 q; u32 w[2]; } r;
-    u32 t[2];
-    t[0] = ((u32 *)&v)[0];
-    t[1] = ((u32 *)&v)[1];
-    r.w[1] = __lwbrx(&t[0], 0);
-    r.w[0] = __lwbrx(&t[1], 0);
+    u32 *pb;
+    u32 *pa;
+    u32 a, b;
+    pb = &b;
+    pa = &a;
+    a = ((u32 *)&v)[0];
+    r.w[1] = __lwbrx(pa, 0);
+    b = ((u32 *)&v)[1];
+    r.w[0] = __lwbrx(pb, 0);
     return r.q;
 }
 
