@@ -135,8 +135,6 @@ f64 fn_80223EB0(f64);
 extern const f32 lbl_80572EB8;
 #define ClampPos80142D94(v) (lbl_80572EB8 > (v) ? lbl_80572EB8 : (v))
 #define RoundAway80142D94(v) ((v) < lbl_80572EB8 ? -(f32)fn_80223EB0(-(v)) : (f32)fn_80223EB0(v))
-#if 0
-#endif
 
 
 extern u8 lbl_803FC1E0[];
