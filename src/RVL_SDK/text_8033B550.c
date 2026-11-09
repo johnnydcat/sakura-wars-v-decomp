@@ -10599,15 +10599,15 @@ static inline GXColor RGB2YUV(GXColor rgb) {
     return yuv;
 }
 
-static inline void FillXfbColors8034EE50(u8 *p, GXColor color) {
+static inline void FillXfbColors8034EE50(u8 *p, const GXColor *color) {
     s32 i, j;
 
     for (i = 0; i < 480; i++) {
         for (j = 0; j < 320; j++) {
-            *p++ = color.r;
-            *p++ = color.g;
-            *p++ = color.r;
-            *p++ = color.b;
+            *p++ = color->r;
+            *p++ = color->g;
+            *p++ = color->r;
+            *p++ = color->b;
         }
     }
 }
