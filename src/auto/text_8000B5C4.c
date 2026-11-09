@@ -3142,7 +3142,7 @@ s32 fn_8000F2F4(s32 arg0) {
         u8 pad10[0xC];
     } Entry;
     M2C_UNK fn_8000ED4C(void *, ...);
-    void fn_8000F39C(s32);
+    void fn_8000F39C(Arg8000F39C);
     void fn_800160A8(s32);
     s32 fn_800160B0(void);
     s32 fn_80017BB0(void);
