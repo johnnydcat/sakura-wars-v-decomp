@@ -2,9 +2,11 @@
 // split_file divides it into the game's real files (file_status shows its range).
 #include "common.h"
 
-static inline s32 SwapTag(const s32 tag) {
-    s32 v = tag;
-    return __lwbrx(&v, 0);
+static inline s32 SwapTag(s32 tag) {
+    s32 v;
+    s32 *p = &v;
+    v = tag;
+    return __lwbrx(p, 0);
 }
 
 void fn_80157B44(void) {
