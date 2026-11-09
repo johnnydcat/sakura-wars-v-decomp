@@ -12026,8 +12026,8 @@ void fn_802F58C8(void *arg0,s32 arg1,u32 arg2){
 }
 #pragma scheduling reset
 #pragma push
-#pragma opt_lifetimes off
-#pragma opt_propagation off
+#pragma global_optimizer on
+#pragma opt_common_subs reset
 void fn_802F59A0(void *arg0,s16 arg1,s32 arg2,u16 arg3) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void *,s32,void *);
