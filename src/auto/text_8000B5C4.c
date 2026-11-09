@@ -20580,6 +20580,7 @@ void fn_8003417C(void *arg0) {
 #pragma dont_inline off
 #pragma opt_common_subs off
 #pragma opt_propagation off
+#pragma cplusplus reset
 void fn_800341BC(void *arg0, f32 dt) {
 void *fn_8001FE80(void *,s32);
 void fn_8036AFA8(void *,u32,void *,u32);
@@ -26195,10 +26196,10 @@ u32 u14; f32 v10;
 u32 uC; f32 v8;
 f32 wv,zv,yv,xv;
 f32 wv2,zv2,yv2,xv2;
-f32 remain;
 f32 c;
 f32 a;
 f32 b;
+f32 remain;
 u32 kind,mode;
 if(!(arg0->flags&0x40000000)) {
 start=arg0->index; 
@@ -27969,7 +27970,7 @@ M2C_UNK fn_8004822C();
 extern const f32 lbl_805713E0, lbl_805713E4;
 Vec4_80048EF0 sp38, sp28;
 u32 initial, mode;
-f32 remain, rawf, start, end;
+f32 rawf, start, end, remain;
 void *p;
 if (!(M2C_FIELD(arg0, u32 *, 0) & 0x40000000)) {
 initial = M2C_FIELD(arg0, u32 *, 0x70);
@@ -32132,9 +32133,7 @@ void fn_80050C8C(void *arg0, void *arg1, void *arg2) {
     }
     id = ((u32 *)p)[1];
     fn_8036AFF0(arg2, mtx, (id << 24) | ((id << 8) & 0xFF0000) | ((id >> 8) & 0xFF00) | (id >> 24));
-    rz = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[7]));
-    ry = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[6]));
-    rx = fn_80381544(lbl_805714DC * SwapF32p_8004747C(&p[5]));
+    rz = SwapAngle_80050C8C(SwapF32p_8004747C(&p[7])), ry = SwapAngle_80050C8C(SwapF32p_8004747C(&p[6])), rx = SwapAngle_80050C8C(SwapF32p_8004747C(&p[5]));
     SetVec4W_80050C8C(&t, SwapF32p_8004747C(&p[2]), SwapF32p_8004747C(&p[3]), SwapF32p_8004747C(&p[4]));
     fn_8039E338((s32)mtx, (s32)mtx, (s32)&t);
     fn_8039EA48((s32)mtx, (s32)mtx, rx, ry, rz);
