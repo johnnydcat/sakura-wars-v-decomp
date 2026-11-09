@@ -2322,7 +2322,7 @@ void *fn_8014F2FC(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void fn_8000D810(void *);
-extern "C" void fn_80153488(void *, s32);
+extern "C" Ret80153488 fn_80153488(void *, s32);
 extern "C" s32 fn_80188764(void);
 extern "C" void fn_8000ECA8(void *, ...);
 extern "C" void fn_8014F354(void *arg0) {
