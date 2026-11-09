@@ -10167,7 +10167,8 @@ void fn_8039B314(void *arg0, s32 arg1, s32 arg2) {
 
 }
 
-M2C_UNK fn_8039BBA8(void *);
+typedef M2C_UNK Ret8039BBA8;
+Ret8039BBA8 fn_8039BBA8(void *);
 static inline void fn_8039B318_flush(u8 *p) {
     if (M2C_FIELD(p, s32 *, 0xB0) != 0) {
         fn_8039BBA8(p);
