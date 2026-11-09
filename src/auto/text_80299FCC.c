@@ -1283,10 +1283,10 @@ node=(T*)node->next;
 cur->notify(begin,end);
 }
 }
-static inline void NotifyRangeNodesFromNode(RangeNode *node, s32 begin, s32 end) {
-while(node!=(RangeNode*)&GetRangeList()->next) {
-RangeNode *cur=node;
-node=(RangeNode*)node->next;
+template <class T> static inline void NotifyRangeNodesRefT(T *&node, s32 begin, s32 end) {
+while(node!=(T*)&GetRangeList()->next) {
+T *cur=node;
+node=(T*)node->next;
 cur->notify(begin,end);
 }
 }
@@ -1307,11 +1307,12 @@ fn_80351AB0(fn_802A7B20()+0x354);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 typedef void Ret8029B690;
+#pragma opt_lifetimes on
 extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) {
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodesFromNode((RangeNode*)RangeBegin(),begin,end);
+NotifyRangeNodesT<RangeNode>(begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -2130,7 +2131,7 @@ f32 fn_8029D000(Arg8029D000 arg0) {
  phase=(s32)(lbl_805750B0*(lbl_805750B4*M2C_FIELD(arg0,f32 *,0x14)));
  if(phase<0x20) value=lbl_803D5610[phase];
  else if(phase<0x40) value=lbl_803D5610[0x40-phase];
- else if(phase<0x60) { const u8 *p=lbl_803D5610; p+=phase; value=-p[-0x40]; }
+ else if(phase<0x60) value=-(lbl_803D5610+phase)[-0x40];
  else value=-lbl_803D5610[0x20-(phase-0x60)];
  result=(f32)value/lbl_805750B8;
  result*=M2C_FIELD(arg0,f32 *,0);
