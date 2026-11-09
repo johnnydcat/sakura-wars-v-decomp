@@ -292,39 +292,25 @@ struct VBinder {
 extern "C" { static inline void *CallBinder13(void *p, void *a, s32 b) { return ((VBinder *) p)->s13(a, b); } }
 extern "C" { static inline void *CallBinder14(void *p, void *a, s32 b) { return ((VBinder *) p)->s14(a, b); } }
 struct VHBM250 {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(s32, s32, s32, s32, s32, f32, f32);
-    virtual void s13(); virtual void s14(s32);
-};
-struct HBMVLayout {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(void *);
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09();
+    virtual void s10(s32, s32, s32, s32, s32, f32, f32);
+    virtual void s11(); virtual void s12(s32);
 };
 struct HBMVContainer {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14();
-    virtual void *s15(void *, s32);
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void *s13(void *, s32);
 };
 struct HBMVPane {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
-    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
-    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
+    virtual void s08(); virtual void s09(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
-    virtual void s16(); virtual void s17(); virtual void s18();
-    virtual void *s19(void *); virtual void s20(s32);
+    virtual void s16(); virtual void *s17(void *); virtual void s18(s32);
 };
-extern "C" { static inline void CallHBM250S3(void *p) { ((VHBM250 *) p)->s3(); } }
-extern "C" { static inline void CallHBM250S14(void *p, s32 a) { ((VHBM250 *) p)->s14(a); } }
-extern "C" { static inline void CallHBM250S12(void *p, s32 a, s32 b, s32 c, s32 d, s32 e, f32 x, f32 y) { ((VHBM250 *) p)->s12(a, b, c, d, e, x, y); } }
-extern "C" { static inline void CallHBMVLayout9(void *p, void *a) { ((HBMVLayout *) p)->s9(a); } }
-extern "C" { static inline void *CallHBMVContainer15(void *p, void *a, s32 b) { return ((HBMVContainer *) p)->s15(a, b); } }
-extern "C" { static inline void *CallHBMVPane19(void *p, void *a) { return ((HBMVPane *) p)->s19(a); } }
-extern "C" { static inline void CallHBMVPane20(void *p, s32 a) { ((HBMVPane *) p)->s20(a); } }
 #pragma cplusplus reset
 static inline s32 ChanGet8BC(void *p) {
     M2C_UNK OSDisableInterrupts(void);
