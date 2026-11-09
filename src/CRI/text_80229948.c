@@ -42489,7 +42489,7 @@ void fn_8028690C(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg1;
 }
 
-M2C_UNK fn_80286914(void *arg0, s32 arg1, s32 arg2) {
+M2C_UNK fn_80286914_tmp(void *arg0, s32 arg1, s32 arg2) {
     s32 fn_80244A28(s32 *, const u8 *, const u8 *, s32 *);
     void fn_80287F10(void *, s32, s32);
     extern const u8 lbl_803D2210[16];
