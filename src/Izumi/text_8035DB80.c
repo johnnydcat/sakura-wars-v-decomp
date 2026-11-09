@@ -3,6 +3,9 @@
 
 typedef const f32 F80575600;
 
+static inline u16 Swap16(u16 v) { return (v>>8)|(v<<8); }
+static inline u32 Swap32(u32 v) { return ((v>>24)|((v>>8)&0xFF00))|((v<<24)|((v<<8)&0xFF0000)); }
+
 static inline s32 TextureFlags(s32 enabled) {
     s32 flags = 0;
     if (enabled) flags = 2;
