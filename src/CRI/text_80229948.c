@@ -2501,7 +2501,6 @@ loop_120:
     return lbl_8044ED6C;
 }
 #pragma global_optimizer reset
-#pragma opt_lifetimes reset
 #pragma use_lmw_stmw reset
 
 void *fn_8022B1B4(void) {
@@ -35398,19 +35397,18 @@ s32 fn_802786A8(void *arg0, s32 arg1) {
     void fn_8027C910(void *, s32, s32);
     struct Copy44 { s32 w[11]; };
     struct Copy44 *dst;
-    struct Copy44 *src = (struct Copy44 *)((u8 *)arg0 + 0xE2C);
-    s32 *state;
-    s32 prev;
+    struct Copy44 *src;
+    struct Copy44 *rec = (struct Copy44 *)((u8 *)arg0 + 0xE2C);
+    s32 *state = M2C_FIELD(arg0, s32 **, 0x2068);
+    s32 prev = *state;
     s32 t0;
     s32 t1;
     s32 err;
     s32 delta;
 
-    src++;
-    state = M2C_FIELD(arg0, s32 **, 0x2068);
-    dst = src + 1;
-    prev = *state;
-    if (src->w[9] < M2C_FIELD(arg0, s32 *, 0xED4)) {
+    dst = rec + 2;
+    src = rec + 1;
+    if (M2C_FIELD(arg0, s32 *, 0xE7C) < M2C_FIELD(arg0, s32 *, 0xED4)) {
         dst->w[0] = src->w[0];
         dst->w[1] = src->w[1];
         dst->w[2] = src->w[2];
