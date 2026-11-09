@@ -1311,7 +1311,7 @@ extern "C" Ret8029B690 fn_8029B690(void *arg0, s32 start, s32 size, s32 unused) 
 s32 begin=start;
 s32 end=begin+size;
 fn_803519D0(fn_802A7B20()+0x354);
-NotifyRangeNodesT<RangeNode>(begin,end);
+NotifyRangeNodesFromNode((RangeNode*)RangeBegin(),begin,end);
 fn_80351AB0(fn_802A7B20()+0x354);
 }
 #pragma opt_lifetimes reset
@@ -2118,6 +2118,7 @@ block_4:
 
 #pragma push
 #pragma global_optimizer on
+#pragma peephole off
 f32 fn_8029D000(Arg8029D000 arg0) {
  extern const f32 lbl_80575098;
  extern const f32 lbl_805750B0, lbl_805750B4, lbl_805750B8;
