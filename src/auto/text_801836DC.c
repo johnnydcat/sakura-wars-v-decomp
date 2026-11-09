@@ -9280,15 +9280,15 @@ fn_801A0C20(M2C_FIELD(p,s32*,0x48),8,0,1,-1,lbl_80573488);
 p=lbl_8056FF88?M2C_FIELD(lbl_8056FF88,void**,0x80):NULL;
 if(p){
 type=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x3B8);valid=1;
-if(type==0)goto k0;if(type==1)goto k1;if(type==2)goto k2;if(type==3)goto k3;if(type==4)goto k4;
-goto kinvalid;
+if(type==0)goto k0;if(type==1)goto k1;if(type==2)goto k2;if(type==3)goto k3;if(type!=4)goto kinvalid;
+goto k4;
 k0:kind=0;goto kdone;k1:kind=1;goto kdone;k2:kind=2;goto kdone;k3:kind=3;goto kdone;k4:kind=6;goto kdone;
 kinvalid:valid=0;
 kdone:if(valid){M2C_FIELD(p,u32*,0x4C)|=4;M2C_FIELD(p,s32*,0x64)=kind;}
 }
 type=M2C_FIELD(M2C_FIELD(arg0,void**,0x4C),s32*,0x3B4);
 if((u32)(type-2)<=1 || type==0)goto normal;
-if(type==1)goto special;goto after;
+if(type!=1)goto after;goto special;
 normal:
 if(M2C_FIELD(arg0,s32*,0x60) || M2C_FIELD(lbl_8056FFBC,u32*,0xD40)!=M2C_FIELD(arg0,u32*,0x58)){
 fn_80196AF4(arg0,M2C_FIELD(arg0,s32*,0x58));
@@ -14631,17 +14631,18 @@ s32 fn_801A1760(void *arg0, s32 arg1) {
         goto fail;
     case 1:
         if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x50)) != 0) {
-            break;
+            goto done;
         }
         goto fail;
     case 2:
         if (fn_801A0C08(M2C_FIELD(arg0, s32 *, 0x4C)) != 0) {
-            break;
+            goto done;
         }
     fail:
         fn_8000ECA8(lbl_803C2BB0 + 0xC1, arg1);
         return 1;
     }
+done:
     fn_8000ED4C((char *) lbl_803C2BB0 + 0xEE);
     M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
     return 0;
@@ -19323,10 +19324,12 @@ void fn_801AAC28(void *arg0) {
 s32 fn_8019F284(void*,s32);
 s32 fn_801C113C(void*);
 void *world=(u8*)lbl_8056FFBC+0x64;
-void *entry; void *p; void **ref;
+void *entry;
 u32 mask;
+void *p; void **ref;
 u32 i,j; s32 found,check;
-if((mask=(u32)M2C_FIELD(lbl_8056FFBC,void**,0x68))) {
+mask=(u32)M2C_FIELD(lbl_8056FFBC,void**,0x68);
+if(mask) {
 switch(M2C_FIELD(mask,s32*,0x3b4)) {
 case 0: case 3:
 fn_801AA14C(arg0);
