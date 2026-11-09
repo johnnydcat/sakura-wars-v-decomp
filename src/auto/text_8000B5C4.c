@@ -17184,8 +17184,8 @@ void fn_8002B340(void *arg0, void *arg1) {
     M2C_UNK fn_8036B194();
     M2C_UNK fn_8039E528(f32 *, void *);
     M2C_UNK fn_8039EBA4();
-    extern f32 lbl_805710A8;
-    extern f32 lbl_805710AC;
+    extern F32_710A8 lbl_805710A8;
+    extern F32_710A8 lbl_805710AC;
     f32 mtx[12];
     f32 v[16];
     void *p;
