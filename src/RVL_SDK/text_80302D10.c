@@ -1220,21 +1220,21 @@ static u32 fn_80304040(s32 entry, char *path, u32 maxlen) {
  len2=fn_80304040(parent2,path,maxlen);
  if(len2==maxlen){len1=len2;}else {
  path[len2++]='/';
- available=maxlen-len2;out=path+len2;left=available;
+ out=path+len2;left=available=maxlen-len2;
  while(left && *name2){*out++=*name2++;left--;}
  len1=len2+(available-left);
  }
  }}
  if(len1==maxlen){len0=len1;}else {
  prefix1=len1+1;path[len1]='/';
- available=maxlen-prefix1;out=path+prefix1;left=available;
+ out=path+prefix1;left=available=maxlen-prefix1;
  while(left && *name1){*out++=*name1++;left--;}
  len0=prefix1+(available-left);
  }
  }}
  if(len0==maxlen) return len0;
  prefix0=len0+1;path[len0]='/';
- available=maxlen-prefix0;out=path+prefix0;left=available;
+ out=path+prefix0;left=available=maxlen-prefix0;
  while(left && *name0){*out++=*name0++;left--;}
  return prefix0+(available-left);
 }
@@ -5467,11 +5467,13 @@ DVDAsyncRequest *entry;
 u8 *requests;
 s32 offset;
 s32 index;
+s32 active;
+active=1;
 entry=&lbl_804E6160[lbl_80570560];
-lbl_80570558=1;
 requests=(u8 *)lbl_804E6160;
 index=lbl_80570560;
 offset=index<<5;
+lbl_80570558=active;
 if((u32)(entry->busy!=0)==1) {
 OSReport(messages+0x240,index);
 OSReport(messages+0x278);
@@ -5482,8 +5484,8 @@ OSReport(messages+0x2A8);
 while(1) {}
 }
 *(s32 *)((u32)requests+offset)=arg3;
-entry->active=1;
-entry->busy=1;
+entry->active=active;
+entry->busy=active;
 lbl_80570560=index+1;
 if(lbl_80570560>=4) lbl_80570560=0;
 block=&lbl_804E6160[index];
@@ -5585,6 +5587,7 @@ return 0;
 }
 return 1;
 }
+#pragma global_optimizer reset
 
 #pragma push
 #pragma opt_propagation off
