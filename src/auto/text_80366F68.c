@@ -6202,6 +6202,7 @@ s32 fn_80370FD8(void *arg0, s32 arg1) {
 #pragma dont_inline off
 #pragma use_lmw_stmw on
 #pragma cplusplus off
+static inline u32 SwapU32_80370FFC(u32 x) { return ((x>>24)|((x>>8)&0xFF00))|((x<<24)|((x<<8)&0xFF0000)); }
 void *fn_80370FFC(void *arg0,void *arg1,s32 arg2){
  M2C_UNK fn_8035F2E4(void*,s32);
  M2C_UNK fn_8036A57C(s32,s32);
