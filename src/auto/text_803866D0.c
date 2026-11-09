@@ -4544,9 +4544,9 @@ u8 *fn_8038F8D4(u8 *);
 struct Ent { u32 n; u32 *a; u32 *b; u32 pad; };
 u32 a,b,c; f32 d; u32 e,f,g; f32 h; u32 k,l,m;
 u8 *p; u8 *q; u8 *r;
-u8 foundM;
+s32 foundM;
 u32 id,i,j;
-u8 foundL;
+s32 foundL;
 foundL=0;
 foundM=0;
 if ((u32)fn_8039B1D0((s32*)arg1)!=0x484D5250) { fn_80382D68(3,0x3B); return 0; }
@@ -10930,6 +10930,8 @@ void fn_8039C85C(void) {
                 lbl_80575A80, lbl_80575A80, f31);
     fn_8039C9B0();
 }
+
+static inline f32 MaxF32_8039(f32 a, f32 b) { return a >= b ? a : b; }
 
 void fn_8039C9B0(void) {
     extern const f32 lbl_80575A84;
