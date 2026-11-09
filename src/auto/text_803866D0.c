@@ -3535,9 +3535,12 @@ void fn_8038C8B4();
 
 extern u32 lbl_80570AF0;
 extern s32 lbl_8056FB10, lbl_80570B34, lbl_80570B2C, lbl_80570B30;
-u32 type=M2C_FIELD(arg0,u32*,0)>>28;
-s32 mode=0;
-switch(lbl_80570AF0=type) {
+u32 *hdr=(u32*)arg0;
+s32 mode;
+u32 type=*hdr>>28;
+mode=0;
+lbl_80570AF0=type;
+switch(type) {
 case 0: case 1:
 if(lbl_8056FB10!=-1) return;
 break;
@@ -3552,7 +3555,7 @@ if(!lbl_80570B34) {
 fn_8038C7AC(arg0,arg1);
 fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C8B4);
 }
-} else if(M2C_FIELD(arg0,u32*,0)&0x8000) {
+} else if(*hdr&0x8000) {
 if(!lbl_80570B2C) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038CCEC);
 } else if(!lbl_80570B30) fn_8038CDD8(arg0,arg1,arg2,arg3,fn_8038C190);
 }
@@ -4030,6 +4033,16 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     return 1;
 }
 
+static inline void VecLerp8038E078(f32 *out, const f32 *a, const f32 *b, f32 s, f32 t) {
+ out[0]=a[0]*s+b[0]*t; out[1]=a[1]*s+b[1]*t; out[2]=a[2]*s+b[2]*t;
+}
+static inline void QuatLerp8038E078(f32 *out, const f32 *a, const f32 *b, f32 s, f32 t) {
+ if(a[1]*b[1]+a[0]*b[0]+a[2]*b[2]+a[3]*b[3]>0.0f) {
+  out[0]=a[0]*s+b[0]*t; out[1]=a[1]*s+b[1]*t; out[2]=a[2]*s+b[2]*t; out[3]=a[3]*s+b[3]*t;
+ } else {
+  out[0]=a[0]*s-b[0]*t; out[1]=a[1]*s-b[1]*t; out[2]=a[2]*s-b[2]*t; out[3]=a[3]*s-b[3]*t;
+ }
+}
 #pragma push
 #pragma scheduling 750
 void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
@@ -12265,17 +12278,16 @@ f32 fn_8039EDB4(s32 arg0,s32 input,f32 time,f32 end) {
 #pragma opt_lifetimes off
 void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  f32 fn_8039EDB4(s32,s32,f32,f32);
- 
+ f32 s = scale;
  s32 index;
  f32 temp1;
  union {u32 i; f32 f;} swap1;
  f32 temp2;
  union {u32 i; f32 f;} swap2;
  f32 *arg0=(f32*)dst;
- const u8 *src=(const u8*)arg1;
- u64 bits=*(const u64*)src;
- s32 *curves=*(s32**)(src+8);
- f32 *values=*(f32**)(src+12);
+ u64 bits=M2C_FIELD(arg1,u64*,0);
+ s32 *curves=M2C_FIELD(arg1,s32**,8);
+ f32 *values=M2C_FIELD(arg1,f32**,12);
  fn_8039ADDC(&index,&time);
  if(curves==0) {
  while(bits != 0) {
@@ -12288,14 +12300,13 @@ void fn_8039EF84(s32 dst, s32 arg1, f32 time, f32 scale) {
  bits <<= 1; arg0++;
  }
  } else {
+ f32 t = time;
  while(bits != 0) {
  if(bits & 0x8000000000000000ULL) {
  temp2=*values;
  swap2.i=__lwbrx(&temp2,0);
  *arg0=swap2.f;
- {s32 curve=*curves;
- if(curve) *arg0+=fn_8039EDB4(curve,index,time,scale);
- }
+ if(*curves) *arg0+=fn_8039EDB4(*curves,index,time,s);
  curves++; values++;
  }
  bits <<= 1; arg0++;
@@ -16089,6 +16100,7 @@ s32 fn_803A62DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+#pragma opt_propagation off
 M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
     extern const f32 lbl_80575C38;
     void fn_8039EBFC();
@@ -16132,6 +16144,7 @@ M2C_UNK fn_803A6394(s32 arg0, s32 arg1, s32 arg2) {
         fn_803A5854(arg0);
     }
 }
+#pragma opt_propagation reset
 
 #pragma push
 #pragma scheduling 750
