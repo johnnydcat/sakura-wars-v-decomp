@@ -10464,7 +10464,7 @@ void fn_80199EFC(s32 arg0) {
 
 #pragma cplusplus on
 extern "C" s32 fn_800B4718(void *);
-extern "C" M2C_UNK fn_801A64EC(void *, s32);
+extern "C" M2C_UNK fn_801A64EC(Arg801A64EC, s32);
 extern "C" ActorDeltaReturn fn_801C0774(ActorVt *);
 extern "C" s32 fn_801C11E8(void *);
 extern "C" void fn_801B6AC4(void *);
