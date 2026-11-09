@@ -3535,16 +3535,15 @@ s32 fn_800A84D0(void *arg0, s32 arg1, s32 arg2) {
     void fn_800A809C(void *, void *);
     extern void *lbl_8056FE40;
 
-    if (M2C_FIELD(arg0, s32 *, 4) & 0x80000000) {
+    if (*(volatile u32 *)((u8 *)arg0 + 4) & 0x80000000) {
         return 0;
     }
     if (lbl_8056FE40 == NULL) {
-        M2C_FIELD(arg0, s32 *, 4) |= 0x40000000;
+        *(volatile u32 *)((u8 *)arg0 + 4) |= 0x40000000;
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x148) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) |= 0x80000000;
-    M2C_FIELD(arg0, s32 *, 4) &= ~0x60000000;
+    *(volatile u32 *)((u8 *)arg0 + 4) = (*(volatile u32 *)((u8 *)arg0 + 4) | 0x80000000) & 0x9FFFFFFF;
     M2C_FIELD(arg0, s32 *, 0x14C) = arg2;
     M2C_FIELD(arg0, s32 *, 0x13C) = 3;
     M2C_FIELD(arg0, s32 *, 0x140) = 0;
