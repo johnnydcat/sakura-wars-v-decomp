@@ -6406,8 +6406,6 @@ other:
 }
 #pragma pop
 
-s32 fn_802ECD38(u8);
-static inline void SetFlag197c_802E6800(u8 v) { lbl_804D8ED8[0x197c] = v; fn_802ECD38(v); }
 
 #pragma global_optimizer off
 #pragma opt_propagation reset
