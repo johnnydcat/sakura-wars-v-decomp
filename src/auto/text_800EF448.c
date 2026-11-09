@@ -147,6 +147,16 @@ if(ratio<lbl_80572450) ratio=lbl_80572450;
 return ratio;
 }
 
+static inline BOOL F92E0FirstLow(void) {
+M2C_UNK fn_8019F2E8();
+extern s32 lbl_8056FFBC;
+extern const f32 lbl_80572450, lbl_80572458;
+void *obj;
+obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
+if (obj != NULL && F92E0Ratio(obj, lbl_80572450) <= lbl_80572458) return (s32) obj;
+return 0;
+}
+
 extern u8 lbl_803FC1E0[];
 
 extern const f32 lbl_805728D0;
@@ -6509,22 +6519,20 @@ s32 fn_800F92E0(void) {
     extern s32 lbl_8056FFBC;
     extern const f32 lbl_80572450, lbl_80572454, lbl_80572458;
     extern const s32 lbl_803BC648[6];
+    u32 i, k, count;
     void *objs[6];
     s32 ids[6];
     const s32 *src;
     void *obj;
     f32 ratio;
     f32 value;
-    u32 i, k, count;
     s32 flag;
     void *tmp;
 
-    {
-        void *first = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
-        if (first != NULL) {
-            if (F92E0Ratio(first, lbl_80572450) <= lbl_80572458) {
-                return (s32) first;
-            }
+    obj = (void *) fn_8019F2E8(lbl_8056FFBC + 0x64, 0x1389, 0);
+    if (obj != NULL) {
+        if (F92E0Ratio(obj, lbl_80572450) <= lbl_80572458) {
+            return (s32) obj;
         }
     }
     src = lbl_803BC648;
