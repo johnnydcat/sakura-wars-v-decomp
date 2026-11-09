@@ -44331,8 +44331,7 @@ s32 fn_80289F34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
  {u32 offset=((cur-(u8*)arg1)&~2047)+2048;
  cur=(u8*)arg1+offset;
  if(cur>=end) break;
- if(remaining-offset>0) continue;
- break;
+ if(remaining-(s64)offset<=0) break;
  }
  } else {
  if(count==0 && (u32)M2C_FIELD(entry,s32*,0)!=remaining) remaining=M2C_FIELD(entry,s32*,0);
@@ -44886,13 +44885,15 @@ s32 fn_8028AEDC(s32 arg0,s32 arg1,s32 arg2) {
  if(!arg0) return fn_8028FD98(lbl_803D28B0,0x12E,lbl_803D28B0+0x18,0,-101);
  if(M2C_FIELD(arg0,s16 *,0x34)!=1) return fn_8028FD98(lbl_803D28B0,0x131,lbl_803D28B0+0x18,0,-101);
  size=M2C_FIELD(arg0,s32 *,0x18);
- if(arg2==0) goto zero;
+ if(arg2==0) goto bounds;
  if(arg2==1) goto current;
  if(arg2==2) goto end;
  goto invalid;
- zero: goto bounds;
+ {
  current: arg1=M2C_FIELD(arg0,s32 *,0x14)+arg1; goto bounds;
  end: arg1=size+arg1; goto bounds;
+ }
+ goto bounds;
  invalid: return fn_8028FD98(lbl_803D28B0,0x144,lbl_803D28B0+0x18,0,-205);
  bounds:
  if(arg1<0 || arg1>size) return fn_8028FD98(lbl_803D28B0,0x149,lbl_803D28B0+0x18,0,-205);
