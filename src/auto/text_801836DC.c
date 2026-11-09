@@ -14778,14 +14778,11 @@ done:
 #pragma optimization_level 3
 s32 fn_801A1818(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 farg0) {
     extern void *lbl_8056FF88;
-    s32 ret;
 
     if ((lbl_8056FF88 != NULL ? M2C_FIELD(lbl_8056FF88, void **, 0x9C) : NULL) == NULL) {
-        ret = -1;
-    } else {
-        ret = fn_801A0C20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *) &lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
+        return -1;
     }
-    return ret;
+    return fn_801A0C20(M2C_FIELD(lbl_8056FF88 != NULL ? M2C_FIELD(*(void * volatile *) &lbl_8056FF88, void **, 0x9C) : NULL, s32 *, 0x48), arg0, arg1, arg2, arg3, farg0);
 }
 #pragma pop
 
@@ -38023,26 +38020,14 @@ extern "C" void fn_8018F1C8(void *arg0) {
         r31 = r31 != 0 ? r31 : r3;
         if (!(cond = (u32)__cntlzw(fn_801CC084(M2C_FIELD(r28, s32 *, 0x94)) - 3) >> 5) ||
             (M2C_FIELD(r28, s32 *, 0x94) >= 0x7D0 && M2C_FIELD(r28, s32 *, 0x94) < 0x7DA)) {
-            r30 = M2C_FIELD(arg0, u8 **, 0x4C);
-            if (M2C_FIELD(r30, void **, 0x21C) == 0) {
+            r30 = (u8 *)fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), Actor_SubResource(M2C_FIELD(arg0, void **, 0x4C), 0x21), 0x21, 1);
+            r3 = M2C_FIELD(arg0, u8 **, 0x4C);
+            if (M2C_FIELD(r3, void **, 0x21C) == 0) {
                 r4 = 0;
             } else {
-                r5 = fn_801B2D10(r30, 0x21);
-                if ((u32)r5 >= M2C_FIELD(M2C_FIELD(M2C_FIELD(r30, void **, 0x21C), void **, 0x18), u32 *, 8)) r4 = 0;
-                else r4 = (s32)(M2C_FIELD(M2C_FIELD(r30, void **, 0x21C), u8 **, 0x1C) + r5 * 0xC);
-                if (r4 != 0) {
-                    if (M2C_FIELD((void *)r4, u8 *, 9) == 0) r4 = 0;
-                    else r4 = M2C_FIELD((void *)r4, s32 *, 4);
-                } else r4 = 0;
-            }
-            r30 = (u8 *)fn_801B3700(M2C_FIELD(arg0, void **, 0x4C), (void *)r4, 0x21, 1);
-            r28 = M2C_FIELD(arg0, u8 **, 0x4C);
-            if (M2C_FIELD(r28, void **, 0x21C) == 0) {
-                r4 = 0;
-            } else {
-                r5 = fn_801B2D10(r28, 0x21);
-                if ((u32)r5 >= M2C_FIELD(M2C_FIELD(M2C_FIELD(r28, void **, 0x21C), void **, 0x18), u32 *, 8)) r4 = 0;
-                else r4 = (s32)(M2C_FIELD(M2C_FIELD(r28, void **, 0x21C), u8 **, 0x1C) + r5 * 0xC);
+                r5 = fn_801B2D10(r3, 0x21);
+                if ((u32)r5 >= M2C_FIELD(M2C_FIELD(M2C_FIELD(r3, void **, 0x21C), void **, 0x18), u32 *, 8)) r4 = 0;
+                else r4 = (s32)(M2C_FIELD(M2C_FIELD(r3, void **, 0x21C), u8 **, 0x1C) + r5 * 0xC);
                 if (r4 != 0) {
                     if (M2C_FIELD((void *)r4, u8 *, 9) <= 1) r4 = 0;
                     else r4 = M2C_FIELD((void *)r4, s32 *, 4) + 0xC;
