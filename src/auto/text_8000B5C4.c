@@ -620,6 +620,13 @@ static inline void SetVec4_80031B38(void *p, f32 x, f32 y, f32 z, f32 w) {
     M2C_FIELD(p, f32 *, 0xC) = w;
 }
 
+static inline void SetVec4WFirst(void *p, f32 w, f32 z, f32 y, f32 x) {
+    M2C_FIELD(p, f32 *, 0) = x;
+    M2C_FIELD(p, f32 *, 4) = y;
+    M2C_FIELD(p, f32 *, 8) = z;
+    M2C_FIELD(p, f32 *, 0xC) = w;
+}
+
 static inline void SetVec3(void *p, f32 x, f32 y, f32 z) {
     M2C_FIELD(p, f32 *, 0) = x;
     M2C_FIELD(p, f32 *, 4) = y;
@@ -37365,8 +37372,7 @@ s32 fn_8005E050(void) {
 }
 
 #pragma dont_inline off
-#pragma push
-#pragma opt_propagation off
+#pragma opt_lifetimes off
 void fn_8005E058(void *arg0) {
  f32 fn_8039DF18(f32);
  extern const f32 lbl_80571654,lbl_80571658,lbl_8057165C;
@@ -37380,7 +37386,7 @@ void fn_8005E058(void *arg0) {
  M2C_FIELD(arg0,f32 *,0x54)=rx; M2C_FIELD(arg0,f32 *,0x58)=ry; M2C_FIELD(arg0,f32 *,0x5C)=rz; M2C_FIELD(arg0,f32 *,0x60)=lbl_80571654;
  M2C_FIELD(arg0,u32 *,0)|=0x10000000;
 }
-#pragma pop
+#pragma opt_lifetimes reset
 void fn_8005E1EC(void *arg0) {
     s32 fn_80381544(f32);
     M2C_UNK fn_803A11D0(void *, void *, void *, s32, s32, s32);
