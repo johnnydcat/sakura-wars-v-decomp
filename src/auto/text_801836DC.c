@@ -104,13 +104,12 @@ typedef union Word801CE { s64 v; struct { s32 hi, lo; } i; } Word801CE;
 typedef struct Pose801CE { f32 x, y, z, w; s32 flag; } Pose801CE;
 s64 fn_803ADAB8(void *, s32);
 extern const char lbl_803C4D3C[];
-static inline s32 Match801CE(Word801CE *w, s32 a, s32 b) {
-    Word801CE t3, t4;
+static inline s32 Match801CE(Word801CE *w, s32 a, s32 b, Word801CE *t3, Word801CE *t4) {
     s32 found = 0;
-    t3.v = fn_803ADAB8((void *)w, (s32)(lbl_803C4D3C + 0x37));
-    if (a == t3.i.lo) {
-        t4.v = fn_803ADAB8((void *)w, (s32)(lbl_803C4D3C + 0x3B));
-        if (b == t4.i.lo) {
+    t3->v = fn_803ADAB8((void *)w, (s32)(lbl_803C4D3C + 0x37));
+    if (a == t3->i.lo) {
+        t4->v = fn_803ADAB8((void *)w, (s32)(lbl_803C4D3C + 0x3B));
+        if (b == t4->i.lo) {
             found = 1;
         }
     }
