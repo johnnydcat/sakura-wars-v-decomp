@@ -17421,7 +17421,7 @@ s32 fn_803A9AE4(s32 arg0, s32 arg1, void *arg2, u8 *arg3) {
 
 s32 fn_803A9B84(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 fn_803A97E0(s32, void *, s32, u8 *, s32);
-    s32 fn_803A9AE4(s32, s32, void *, u8 *);
+    s32 fn_803A9AE4();
     u8 sp8[0x28];
     s32 temp_r3;
 
