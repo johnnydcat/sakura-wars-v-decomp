@@ -5591,82 +5591,72 @@ typedef struct BteRec5u16 { u16 v[5]; } BteRec5u16;
 
 s32 fn_802E4AAC(void *arg0, void *arg1, void *arg2) {
 extern u8 lbl_803D7E88[];
-struct F { u8 hi:3; u8 inh:1; u8 lo:4; };
 u8 r8, r9;
-s32 c;
+u16 v2, v0;
 if (arg0 == 0) {
-const u16 *src=(const u16 *)arg1;
-u16 *dst=(u16 *)arg2;
-u16 a,b;
-b=src[1];a=src[0];dst[0]=a;dst[1]=b;
-b=src[3];a=src[2];dst[2]=a;dst[3]=b;
-dst[4]=src[4];
+v0=M2C_FIELD(arg1,u16*,0); v2=M2C_FIELD(arg1,u16*,2);
+M2C_FIELD(arg2,u16*,0)=v0; M2C_FIELD(arg2,u16*,2)=v2;
+v0=M2C_FIELD(arg1,u16*,4); v2=M2C_FIELD(arg1,u16*,6);
+M2C_FIELD(arg2,u16*,4)=v0; M2C_FIELD(arg2,u16*,6)=v2;
+M2C_FIELD(arg2,u16*,8)=M2C_FIELD(arg1,u16*,8);
 return (s32)arg1;
 }
 r9 = M2C_FIELD(arg1,u8*,8);
 if (r9 == 0 || (r8 = M2C_FIELD(arg0,u8*,8)) == 0) return 0;
 if (r8 & 0x10) {
-const u16 *src=(const u16 *)arg0;
-u16 *dst=(u16 *)arg2;
-u16 a,b;
-b=src[1];a=src[0];dst[0]=a;dst[1]=b;
-b=src[3];a=src[2];dst[2]=a;dst[3]=b;
-dst[4]=src[4];
-((struct F *)((u8 *)arg2 + 8))->inh = 0;
+v0=M2C_FIELD(arg0,u16*,0); v2=M2C_FIELD(arg0,u16*,2);
+M2C_FIELD(arg2,u16*,0)=v0; M2C_FIELD(arg2,u16*,2)=v2;
+v0=M2C_FIELD(arg0,u16*,4); v2=M2C_FIELD(arg0,u16*,6);
+M2C_FIELD(arg2,u16*,4)=v0; M2C_FIELD(arg2,u16*,6)=v2;
+M2C_FIELD(arg2,u16*,8)=M2C_FIELD(arg0,u16*,8);
+M2C_FIELD(arg2,u8*,8)&=~0x10;
 return (s32)arg2;
 }
 if (r9 & 0x10) {
-const u16 *src=(const u16 *)arg1;
-u16 *dst=(u16 *)arg2;
-u16 a,b;
-b=src[1];a=src[0];dst[0]=a;dst[1]=b;
-b=src[3];a=src[2];dst[2]=a;dst[3]=b;
-dst[4]=src[4];
-((struct F *)((u8 *)arg2 + 8))->inh = 0;
+v0=M2C_FIELD(arg1,u16*,0); v2=M2C_FIELD(arg1,u16*,2);
+M2C_FIELD(arg2,u16*,0)=v0; M2C_FIELD(arg2,u16*,2)=v2;
+v0=M2C_FIELD(arg1,u16*,4); v2=M2C_FIELD(arg1,u16*,6);
+M2C_FIELD(arg2,u16*,4)=v0; M2C_FIELD(arg2,u16*,6)=v2;
+M2C_FIELD(arg2,u16*,8)=M2C_FIELD(arg1,u16*,8);
+M2C_FIELD(arg2,u8*,8)&=~0x10;
 return (s32)arg2;
 }
-c = lbl_803D7E88[(u8)(r9 + (r8 - 1) * 3 - 1)];
-switch (c) {
-case 1: {
-const u16 *src=(const u16 *)arg0;
-u16 *dst=(u16 *)arg2;
-u16 a,b;
-b=src[1];a=src[0];dst[0]=a;dst[1]=b;
-b=src[3];a=src[2];dst[2]=a;dst[3]=b;
-dst[4]=src[4];
+switch ((s32)lbl_803D7E88[(u8)(r9 + (r8 - 1) * 3 - 1)]) {
+case 1:
+v0=M2C_FIELD(arg0,u16*,0); v2=M2C_FIELD(arg0,u16*,2);
+M2C_FIELD(arg2,u16*,0)=v0; M2C_FIELD(arg2,u16*,2)=v2;
+v0=M2C_FIELD(arg0,u16*,4); v2=M2C_FIELD(arg0,u16*,6);
+M2C_FIELD(arg2,u16*,4)=v0; M2C_FIELD(arg2,u16*,6)=v2;
+M2C_FIELD(arg2,u16*,8)=M2C_FIELD(arg0,u16*,8);
 return (s32)arg0;
-}
-case 2: {
-const u16 *src=(const u16 *)arg1;
-u16 *dst=(u16 *)arg2;
-u16 a,b;
-b=src[1];a=src[0];dst[0]=a;dst[1]=b;
-b=src[3];a=src[2];dst[2]=a;dst[3]=b;
-dst[4]=src[4];
+case 2:
+v0=M2C_FIELD(arg1,u16*,0); v2=M2C_FIELD(arg1,u16*,2);
+M2C_FIELD(arg2,u16*,0)=v0; M2C_FIELD(arg2,u16*,2)=v2;
+v0=M2C_FIELD(arg1,u16*,4); v2=M2C_FIELD(arg1,u16*,6);
+M2C_FIELD(arg2,u16*,4)=v0; M2C_FIELD(arg2,u16*,6)=v2;
+M2C_FIELD(arg2,u16*,8)=M2C_FIELD(arg1,u16*,8);
 return (s32)arg1;
-}
-case 3: {
-u16 a,b;
+case 3:
 M2C_FIELD(arg2,u8*,8)=r8;
-a = M2C_FIELD(arg1,u16*,0);
-if (M2C_FIELD(arg0,u16*,0) < a) a = M2C_FIELD(arg0,u16*,0);
-M2C_FIELD(arg2,u16*,0)=a;
-b = M2C_FIELD(arg1,u16*,2);
-if (M2C_FIELD(arg0,u16*,2) > b) b = M2C_FIELD(arg0,u16*,2);
-M2C_FIELD(arg2,u16*,2)=b;
-if (M2C_FIELD(arg2,u16*,0) < b) return 0;
+v0 = M2C_FIELD(arg1,u16*,0);
+if (M2C_FIELD(arg0,u16*,0) < v0) v0 = M2C_FIELD(arg0,u16*,0);
+M2C_FIELD(arg2,u16*,0)=v0;
+v2 = M2C_FIELD(arg1,u16*,2);
+if (M2C_FIELD(arg0,u16*,2) > v2) v2 = M2C_FIELD(arg0,u16*,2);
+M2C_FIELD(arg2,u16*,2)=v2;
+if (M2C_FIELD(arg2,u16*,0) < v2) return 0;
 if (M2C_FIELD(arg2,u8*,8) == 2) {
-a = M2C_FIELD(arg1,u16*,4);
-if (M2C_FIELD(arg0,u16*,4) > a) a = M2C_FIELD(arg0,u16*,4);
-M2C_FIELD(arg2,u16*,4)=a;
-b = M2C_FIELD(arg1,u16*,6);
-if (M2C_FIELD(arg0,u16*,6) > b) b = M2C_FIELD(arg0,u16*,6);
-M2C_FIELD(arg2,u16*,6)=b;
+v0 = M2C_FIELD(arg1,u16*,4);
+if (M2C_FIELD(arg0,u16*,4) > v0) v0 = M2C_FIELD(arg0,u16*,4);
+M2C_FIELD(arg2,u16*,4)=v0;
+v2 = M2C_FIELD(arg1,u16*,6);
+if (M2C_FIELD(arg0,u16*,6) > v2) v2 = M2C_FIELD(arg0,u16*,6);
+M2C_FIELD(arg2,u16*,6)=v2;
 }
 return (s32)arg2;
-}
-}
+default:
 return 0;
+}
 }
 
 #pragma push
@@ -10481,7 +10471,6 @@ void fn_802F2100(void *arg0,u32 event,void *data) {
 #pragma global_optimizer off
 #pragma dont_inline on
 #pragma opt_lifetimes off
-#pragma scheduling 601
 void fn_802F2268(void *arg0, u32 arg1, void *arg2) {
     void fn_802F6854(void *);
     void fn_802D8D90(void *, s16, s32);
