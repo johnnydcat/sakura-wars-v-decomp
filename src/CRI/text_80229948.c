@@ -35169,7 +35169,6 @@ typedef struct Fn80278088View { u8 pad0[0xE58]; s32 tm[11]; u8 pad1[0x2C]; s32 b
 #pragma push
 #pragma cplusplus off
 #pragma dont_inline off
-#pragma optimization_level 3
 s32 fn_80278088(void *arg0, s32 *arg1) {
     s32 fn_80282314(void *, s32 *);
     s32 fn_80278488(void *arg0, s32 arg1, s32 *arg2);
@@ -35185,8 +35184,6 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
     s32 kind;
     void *state;
     u8 *sub;
-    s32 *busy;
-    s32 *tm;
 
     state = M2C_FIELD(arg0, void **, 0x2068);
     sub = (u8 *)state + 0x14;
@@ -35204,9 +35201,7 @@ s32 fn_80278088(void *arg0, s32 *arg1) {
         return M2C_FIELD(state, s32 *, 0xF4);
     }
     kind = M2C_FIELD(sub, s32 *, 0x18);
-    busy = (s32 *)((u8 *)arg0 + 0xEB0);
-    tm = (s32 *)((u8 *)arg0 + 0xE58);
-    if (IsTimeUp_80278088(arg0, busy, tm)) {
+    if (IsTimeUp_80278088(arg0, (s32 *)((u8 *)arg0 + 0xEB0), (s32 *)((u8 *)arg0 + 0xE58))) {
         obj = lbl_8047726C[0];
         if (obj) {
             M2C_FIELD(lbl_80415384, void **, 0xC) = arg0;
