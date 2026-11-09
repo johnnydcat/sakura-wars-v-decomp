@@ -84,8 +84,7 @@ void fn_802D8D90(void*,s16,s32);
 void (**slot)(void) = (void (**)(void))(timer + 0x10);
 fn_802D8D90(timer, event, (*slot = callback, timeout));
 }
-typedef s32 BteAttrId;
-u8 fn_802FE9A8(s32,BteAttrId,s32,s32,void*);
+u8 fn_802FE9A8(s32,s32,s32,s32,void*);
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
 typedef struct BteDiscoveryResult { u16 event; u8 header[6]; u8 address[6]; char name[250]; u32 services; u8 status; } BteDiscoveryResult;
@@ -1906,13 +1905,13 @@ u8 fn_802DBBDC(s32 arg0,s32 arg1,u32 arg2,s32 arg3) {
  u8 fn_802E0A24(s32,M2C_UNK,M2C_UNK,M2C_UNK,u32*,s32);
  M2C_UNK memset(void*,s32,s32);
  u32 data[2];
- u8 r;
  u8 i;
  u32 bits=arg2;
  s32 second=arg1;
  s32 first=arg0;
  u32 mask;
  u32 bit;
+ u8 r;
  i=0;
  memset(data,0,8);
  if(arg3!=0) {
@@ -13053,10 +13052,10 @@ s32 fn_802F83CC(void *arg0) {
  p=fn_802D6360((u8 *)arg0+0x18);
  if(p) {
  if(lbl_804DC788[0x414]>=4U)fn_802D8780((void *)0x90003,lbl_8041EECC);
- M2C_FIELD(arg0,s32 *,0x28)=M2C_FIELD(arg0,s32 *,0x28)-M2C_FIELD(p,u16 *,2);
+ M2C_FIELD(arg0,s32 *,0x28)-=M2C_FIELD(p,u16 *,2);
  fn_802FB83C(M2C_FIELD(arg0,s32 *,0x6C),M2C_FIELD(arg0,u8 *,0xD),(s32)p);
  flags|=0x4000;
- if(M2C_FIELD(arg0,s32 *,0x28)==0) {flags|=4;break;}
+ if(!M2C_FIELD(arg0,s32 *,0x28)) {flags|=4;break;}
  } else {flags|=4;break;}
  }
  flags|=fn_802F898C(arg0);
