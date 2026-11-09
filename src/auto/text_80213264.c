@@ -258,6 +258,7 @@ M2C_FIELD(arg0,s32*,0x58)=11;error=-1;fn_8009429C(arg0,&error);break;
 #pragma opt_propagation reset
 #pragma opt_dead_code reset
 #pragma opt_dead_assignments reset
+#pragma opt_common_subs reset
 #pragma cplusplus off
 
 #pragma global_optimizer off
