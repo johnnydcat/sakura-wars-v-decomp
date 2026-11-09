@@ -16077,7 +16077,7 @@ void fn_802498B0(void) {
 }
 
 void fn_802498B4(void) {
-    M2C_UNK fn_80247EFC();
+    Ret80247EFC fn_80247EFC();
     fn_80247EFC();
 }
 
