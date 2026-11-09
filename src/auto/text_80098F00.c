@@ -2348,7 +2348,7 @@ s32 fn_8009D7F0(s32 arg0, ScrKey *arg1, s32 arg2) {
     s32 result;
 
     hash = fn_803ADAB8(arg1, lbl_803B8AD8 + 0x23);
-    result = fn_8009D604(arg0, (u16) ((u32 *) &hash)[1], arg2, 0);
+    result = fn_8009D604((Arg8009D604)arg0, (u16) ((u32 *) &hash)[1], arg2, 0);
     if (result != 0) {
         key = *arg1;
         fn_8009D0A4(result, &key);
