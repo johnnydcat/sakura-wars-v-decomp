@@ -77,6 +77,11 @@ void fn_802D8D90(void*,s16,s32);
 M2C_FIELD(timer,void(**)(void),0x10)=callback;
 fn_802D8D90(timer,event,timeout);
 }
+static inline void BteStartTimerCb2(u8 *timer, void (*callback)(void), s16 event, s32 timeout) {
+void fn_802D8D90(void*,s16,s32);
+void (**slot)(void) = (void (**)(void))(timer + 0x10);
+fn_802D8D90(timer, event, (*slot = callback, timeout));
+}
 u8 fn_802FE9A8(s32,s32,s32,s32,void*);
 extern u8 lbl_8041C814[];
 extern u8 lbl_8041E5B8[];
