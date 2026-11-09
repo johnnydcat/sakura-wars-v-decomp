@@ -19,11 +19,6 @@ typedef struct BteLinkView { s32 unk0; s32 state; u8 pad8[8]; u8 timer[0x18]; u1
 
 
 
-static inline void BtePutTypeLen(u8 *p, u8 type, u8 len) {
-    p[0] = type;
-    p[1] = len;
-}
-
 static inline void *BteMessagePayload(s16 *message, u16 event) {
     message[0] = event;
     return message + 4;
@@ -11936,31 +11931,31 @@ fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,pkt);
 }
 
 #pragma scheduling 604
+#pragma scheduling off
 void fn_802F5D58(void *arg0,void *arg1) {
 void *fn_802F5644(u16,s32,s32,s32);
 void fn_802F3974(void*,s32,void*);
 u16 len=0;
 u8 *packet,*p;
-u8 t0,t1;
 u16 hdr;
 if(M2C_FIELD(arg1,u8*,2)) len=4;
-if(M2C_FIELD(arg1,u8*,0x20)) len+=4;
-if(M2C_FIELD(arg1,u8*,6)) len+=24;
-if(M2C_FIELD(arg1,u8*,0x24)) len+=11;
+if(M2C_FIELD(arg1,u8*,0x20)) len=(u16)(len+4);
+if(M2C_FIELD(arg1,u8*,6)) len=(u16)(len+24);
+if(M2C_FIELD(arg1,u8*,0x24)) len=(u16)(len+11);
 packet=fn_802F5644(M2C_FIELD(M2C_FIELD(arg0,void**,0x10),u16*,0x28),(u16)(len+6),5,M2C_FIELD(arg0,u8*,0x36));
 if(!packet) { if(lbl_804DBFA0[0]>=2) fn_802D8780((void*)0x80001,lbl_8041EB44); }
 else {
-hdr=M2C_FIELD(arg0,u16*,0x16);
 p=packet+0x1A;
-*(u8 *)(p - 6) = hdr;
+hdr=M2C_FIELD(arg0,u16*,0x16);
+packet[0x14]=hdr;
 packet[0x15]=hdr>>8;
 packet[0x16]=0;packet[0x17]=0;
 packet[0x18]=M2C_FIELD(arg1,u16*,0);
 packet[0x19]=M2C_FIELD(arg1,u16*,0)>>8;
-if(M2C_FIELD(arg1,u8*,2)) {t0=1;t1=2;p[0]=t0;p[1]=t1;p[2]=M2C_FIELD(arg1,u16*,4);p[3]=M2C_FIELD(arg1,u16*,4)>>8;p+=4;}
-if(M2C_FIELD(arg1,u8*,0x20)) {t0=2;t1=2;p[0]=t0;p[1]=t1;p[2]=M2C_FIELD(arg1,u16*,0x22);p[3]=M2C_FIELD(arg1,u16*,0x22)>>8;p+=4;}
+if(M2C_FIELD(arg1,u8*,2)) {*p++=1;*p++=2;*p++=M2C_FIELD(arg1,u16*,4);*p++=M2C_FIELD(arg1,u16*,4)>>8;}
+if(M2C_FIELD(arg1,u8*,0x20)) {*p++=2;*p++=2;*p++=M2C_FIELD(arg1,u16*,0x22);*p++=M2C_FIELD(arg1,u16*,0x22)>>8;}
 if(M2C_FIELD(arg1,u8*,6)) {
-t0=3;t1=22;p[0]=t0;p[1]=t1;p[2]=M2C_FIELD(arg1,u8*,8);p[3]=M2C_FIELD(arg1,u8*,9);
+p[0]=3;p[1]=22;p[2]=M2C_FIELD(arg1,u8*,8);p[3]=M2C_FIELD(arg1,u8*,9);
 p[4]=(M2C_FIELD(arg1,u32*,12));
 p[5]=(u8)(M2C_FIELD(arg1,u32*,12)>>8);
 p[6]=(u8)(M2C_FIELD(arg1,u32*,12)>>16);
@@ -11982,7 +11977,7 @@ p[21]=(u8)(M2C_FIELD(arg1,u32*,28)>>8);
 p[22]=(u8)(M2C_FIELD(arg1,u32*,28)>>16);
 p[23]=(M2C_FIELD(arg1,u32*,28)>>24);
 p+=24;}
-if(M2C_FIELD(arg1,u8*,0x24)) {t0=4;t1=9;p[0]=t0;p[1]=t1;p[2]=M2C_FIELD(arg1,u8*,0x26);p[3]=M2C_FIELD(arg1,u8*,0x27);p[4]=M2C_FIELD(arg1,u8*,0x28);p[5]=M2C_FIELD(arg1,u16*,42);p[6]=M2C_FIELD(arg1,u16*,42)>>8;
+if(M2C_FIELD(arg1,u8*,0x24)) {p[0]=4;p[1]=9;p[2]=M2C_FIELD(arg1,u8*,0x26);p[3]=M2C_FIELD(arg1,u8*,0x27);p[4]=M2C_FIELD(arg1,u8*,0x28);p[5]=M2C_FIELD(arg1,u16*,42);p[6]=M2C_FIELD(arg1,u16*,42)>>8;
 p[7]=M2C_FIELD(arg1,u16*,44);p[8]=M2C_FIELD(arg1,u16*,44)>>8;
 p[9]=M2C_FIELD(arg1,u16*,46);p[10]=M2C_FIELD(arg1,u16*,46)>>8;
 }fn_802F3974(M2C_FIELD(arg0,void**,0x10),0,packet);
@@ -17213,7 +17208,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
 {
   extern u8 lbl_804D8ED8[];
   void *fn_802E0ED0(void *);
-      u8 fn_802E8B20(void *);
+  u8 fn_802E8B20(void *);
   u8 fn_802EB944(s32, BteArg944);
   void fn_802D87C0(void *, const void *, u32, u32);
   void *memcpy(void *, const void *, unsigned long);
@@ -17222,6 +17217,7 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
   s32 i;
   s32 search;
   u8 result;
+  s32 flags;
   void (*cb)(void *, void *, void *);
   volatile unsigned int new_var2;
   int new_var;
@@ -17294,9 +17290,10 @@ void fn_802E7508(s32 arg0, s32 arg1, s32 arg2)
     }
 
   }
-  if ((p[0x81] & 0x40) && (p[0x76] & 2))
+  flags = p[0x81];
+  if ((flags & 0x40) && (p[0x76] & 2))
   {
-    p[0x81] &= ~0x50;
+    p[0x81] = flags & ~0x50;
     fn_802EB944(*((u16 *) (p + 0x18)), 0x13);
     return;
   }
