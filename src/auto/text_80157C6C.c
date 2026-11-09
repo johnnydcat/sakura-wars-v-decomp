@@ -1239,9 +1239,9 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
     f32 fn_8015A540(void *, f32);
     extern const f32 lbl_8057305C;
     extern const f32 lbl_80573054;
-    s32 angle;
     Rot8015 base;
     Rot8015 sub;
+    s32 angle;
     void *node;
     s32 offset;
     s32 i;
@@ -1269,7 +1269,7 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
             sub.cur = M2C_FIELD(node, s32 *, 0xD4);
             sub.a = lbl_80573054;
             sub.type = 1;
-            sub.angle = angle + (lbl_803C0250[i - 13][0] << 16) / 360;
+            sub.angle = (lbl_803C0250[i - 13][0] << 16) / 360 + angle;
             sub.b = speed;
             sub.c = lbl_80573054;
             fn_8037EDD0((u8 *)node + 0x19C, &sub, 0x18);
@@ -1279,8 +1279,8 @@ void fn_8015A0F0(Obj8015 *self, s32 delta, s32 noUpdate, f32 speed) {
         node = self->nodes[12];
         M2C_FIELD(node, s32 *, 0xD4) = angle;
         M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
-        for (i = 13, offset = 0x34; i < 21; i++, offset += 4) {
-            node = M2C_FIELD(self->nodes, void **, offset);
+        for (i = 13; i < 21; i++) {
+            node = self->nodes[i];
             M2C_FIELD(node, s32 *, 0xD4) = angle + (lbl_803C0250[i - 13][0] << 16) / 360;
             M2C_FIELD(node, u32 *, 0xF0) |= 0x80000000;
         }
@@ -1310,21 +1310,23 @@ f32 fn_8015A540(void *arg0, f32 t) {
  s32 mod,id,i,selected;
  s32 offset;
  const s32 (*base)[4];
+ void *self;
  void *actor;
  const s32 (*row)[4];
  void *obj;
- actor=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(arg0,s32*,0x198));
+ self=arg0;
+ actor=(void*)fn_8019F284(lbl_8056FFBC+0x64,M2C_FIELD(self,s32*,0x198));
  row=lbl_803C0250; base=lbl_803C0250;
  for(i=0,offset=0;i<8;i++,row++,offset+=4) {
  selected=0; mod=i%4;
- if(M2C_FIELD(arg0,s32*,0x220)==i) {selected=1; id=base[M2C_FIELD(arg0,s32*,0x220)][1];}
+ if(M2C_FIELD(self,s32*,0x220)==i) {selected=1; id=base[M2C_FIELD(self,s32*,0x220)][1];}
  else {
  id=(*row)[3];
 #pragma cplusplus on
  if(actor && ((mod==0 && ((Action8015*)actor)->slot30(0,0)) || (mod==3 && ((Action8015*)actor)->slot35(0,0)) || (mod==2 && ((Action8015*)actor)->slot32(0,0)) || (mod==1 && ((Action8015*)actor)->slot33(0,0,1)))) id=(*row)[2];
 #pragma cplusplus reset
  }
- obj=M2C_FIELD(M2C_FIELD(arg0,u8**,0x60)+offset,void**,0x34);
+ obj=M2C_FIELD(M2C_FIELD(self,u8**,0x60)+offset,void**,0x34);
  M2C_FIELD(obj,f32*,0x150)=lbl_80573068;
  if(t>lbl_80573070 && selected) fn_801654C8(obj,id,0,t,lbl_80573054,lbl_80573054);
  else fn_80165394(obj,id,0,-1,lbl_80573054,lbl_80573054);
@@ -2965,7 +2967,8 @@ extern "C" void *fn_800B071C(void *,s32);
 extern "C" M2C_UNK fn_8014BA5C(void *,s32,s32,s32);
 extern "C" M2C_UNK fn_8014BD4C(void *);
 extern "C" s32 fn_8014BFF0(void *);
-extern "C" M2C_UNK fn_8015DD94(void *);
+typedef M2C_UNK Ret8015DD94;
+extern "C" Ret8015DD94 fn_8015DD94(void *);
 extern "C" M2C_UNK fn_8015E774(void *);
 extern "C" s32 fn_80163DF0(void *,s32);
 extern "C" void *fn_8000D7B8(s32);
