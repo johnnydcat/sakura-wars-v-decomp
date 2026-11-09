@@ -8271,9 +8271,7 @@ return 0;
 #pragma push
 #pragma global_optimizer off
 #pragma dont_inline on
-#pragma opt_propagation off
 void asyncRoutine(s32 result) {
-#pragma opt_propagation off
 s32 fn_80310300(s32,s32,s32,void *,void *);
 M2C_UNK fn_803103B0(s32,s32,s32,void *,void *);
 M2C_UNK fn_80310480(s32,s32,s32,void *,void *);
