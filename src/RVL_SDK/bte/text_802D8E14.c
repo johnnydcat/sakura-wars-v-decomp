@@ -2252,11 +2252,9 @@ void fn_802DCA3C(void) {
             (*(void (**)(s32, void *))(lbl_804D8CA8+0x224))(1,evt);
             memset(lbl_804D8CA8,0,0x230);
         } else {
-            u8 *p;
-            lbl_804D8CA8[0x22E]=1;
+            *(s8 *)(lbl_804D8CA8 + 0x22E) = 1;
             for(i=0;i<16;i++) {
-                p=lbl_804D8CA8+i*32;
-                if(p[0x2C]==3) fn_802DE3E0(p+0x10,0x1701,0);
+                if(lbl_804D8CA8[i*32+0x2C]==3) fn_802DE3E0(lbl_804D8CA8+i*32+0x10,0x1701,0);
             }
         }
     }
@@ -7363,17 +7361,14 @@ void fn_802E9950(void *arg0) {
 #pragma push
 void fn_802E99DC(u8 *arg0) {
  BteFlowSpec spec;
- u16 handle;
- u8 status;
- u8 *p=arg0;
- status=*p++;
- handle=((u16)(*p)+(((u16)(*(p+1)))<<8)); p+=2;
- M2C_FIELD(&spec,u8*,0)=*p++;
- M2C_FIELD(&spec,u8*,1)=*p++;
- spec.words[1]=(((u32)(*p))+((((u32)(*(p+1))))<<8)+((((u32)(*(p+2))))<<16)+((((u32)(*(p+3))))<<24)); p+=4;
- spec.words[3]=(((u32)(*p))+((((u32)(*(p+1))))<<8)+((((u32)(*(p+2))))<<16)+((((u32)(*(p+3))))<<24)); p+=4;
- spec.words[4]=(((u32)(*p))+((((u32)(*(p+1))))<<8)+((((u32)(*(p+2))))<<16)+((((u32)(*(p+3))))<<24)); p+=4;
- spec.words[5]=(((u32)(*p))+((((u32)(*(p+1))))<<8)+((((u32)(*(p+2))))<<16)+((((u32)(*(p+3))))<<24)); p+=4;
+ u8 status=arg0[0];
+ u16 handle=arg0[1]+(arg0[2]<<8);
+ M2C_FIELD(&spec,u8*,0)=arg0[3];
+ M2C_FIELD(&spec,u8*,1)=arg0[4];
+ spec.words[1]=arg0[5]+(arg0[6]<<8)+(arg0[7]<<16)+(arg0[8]<<24);
+ spec.words[3]=arg0[9]+(arg0[10]<<8)+(arg0[11]<<16)+(arg0[12]<<24);
+ spec.words[4]=arg0[13]+(arg0[14]<<8)+(arg0[15]<<16)+(arg0[16]<<24);
+ spec.words[5]=arg0[17]+(arg0[18]<<8)+(arg0[19]<<16)+(arg0[20]<<24);
  fn_802E01C4(status,handle,&spec);
 }
 #pragma pop
@@ -7416,7 +7411,7 @@ void fn_802E9BBC(u16 arg0, void *arg1, u16 arg2) {
  void fn_802E2808(u8 *);
  void fn_802E2864(u8 *);
  void fn_802E19B4(u8 *,s32);
- void fn_802DF748(u8 *);
+ void fn_802DF748();
  void fn_802E18EC(u8 *,s32);
  void fn_802E1A70(u8 *,s32);
  void fn_802E2024(u8 *,s32);
@@ -11951,8 +11946,8 @@ void fn_802F5708(void *arg0,u16 arg1,s32 arg2,u16 arg3,u16 arg4) {
  void *fn_802F5644(u16,s32,s32,s32);
  void fn_802F3974(void*,s32,void*);
  u16 len;
- u8 *q;
  u8 *p;
+ u8 *q;
  if(arg1==1) len=2;
  else len=arg1==2?4:0;
  p=fn_802F5644(M2C_FIELD(arg0,u16*,0x28),(u16)(len+2),1,arg2);
