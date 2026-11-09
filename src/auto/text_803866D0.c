@@ -3,18 +3,6 @@
 extern s32 lbl_8056E020[];
 extern u8 lbl_8056E4A0[];
 extern u8 lbl_8056E558[];
-typedef union IntFloat8039A08C { f64 d; u32 words[2]; } IntFloat8039A08C;
-extern const f64 lbl_80575A40;
-#pragma push
-#pragma dont_inline off
-#pragma always_inline on
-static inline f32 SignedIntToFloat8039A08C(s32 value) {
-    IntFloat8039A08C bits;
-    bits.words[0] = 0x43300000;
-    bits.words[1] = (u32)value ^ 0x80000000;
-    return (f32)(bits.d - lbl_80575A40);
-}
-#pragma pop
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -9531,7 +9519,10 @@ fn_80316030(0,8,15,10,15);fn_803160B0(0,8,0,0,1,0);
 fn_80316070(0,6,7,6,5);fn_80316110(0,0,0,0,1,0);fn_803169A0(1,0,3,5);
 c=*arg0;
 a=lbl_80575A30-arg0->a;
-c.r=a*(lbl_80575A30-arg0->r);c.g=a*(lbl_80575A30-arg0->g);c.b=a*(lbl_80575A30-arg0->b);c.a=lbl_80575A30;
+c.r=lbl_80575A30-arg0->r;c.r*=a;
+c.g=lbl_80575A30-arg0->g;c.g*=a;
+c.b=lbl_80575A30-arg0->b;c.b*=a;
+c.a=lbl_80575A30;
 packed.r=lbl_80575A34*c.r;packed.g=lbl_80575A34*c.g;packed.b=lbl_80575A34*c.b;packed.a=lbl_80575A34*c.a;
 passed=packed;fn_803149C0(4,passed);
 pw=(f32)lbl_8056FBD4;ph=(f32)lbl_8056FBD8;
@@ -10578,7 +10569,7 @@ M2C_UNK fn_8039BBA8(void *arg0) {
         if (M2C_FIELD(base020, u32 *, 0xAC) & 4) {
             fn_803A0C68(base678 + 0x78, base020 + 0xE8);
         } else {
-            fn_803A0C68(base678 + 0x78, &baseB7D0[0]);
+            fn_803A0C68(base678 + 0x78, baseB7D0);
         }
     }
     if (M2C_FIELD(base020, u32 *, 0xB0) & 8) {
