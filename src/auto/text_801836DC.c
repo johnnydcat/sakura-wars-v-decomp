@@ -2,7 +2,7 @@
 #pragma function_align 4
 #include "common.h"
 typedef void VOID;
-typedef void *Arg801A64EC;
+typedef const void *Arg801A64EC;
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -17215,7 +17215,7 @@ extern "C" s32 fn_801CC084(s32);
 #pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off
-extern "C" s32 fn_801A64EC(void *arg0, s32 arg1) {
+extern "C" s32 fn_801A64EC(Arg801A64EC arg0, s32 arg1) {
 s32 fn_80169A2C(s32,s32,s32);
 u32 id;
 u32 count;
