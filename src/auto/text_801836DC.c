@@ -8007,7 +8007,7 @@ s32 fn_801B2D10(void *,s32);
 M2C_UNK fn_801B1148(s32,s32,s32,s32);
 void fn_80193AB0(void *);
 void fn_801CAC58(void *);
-M2C_UNK fn_801C8D28(void *);
+Ret801C8D28 fn_801C8D28(void *);
 s32 fn_801A5D48(void *,void *,s32,s32,s32);
 M2C_UNK fn_8001169C(void *);
 s32 fn_801B2D98(void *,u32,s32);
