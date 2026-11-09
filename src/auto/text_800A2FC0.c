@@ -6171,6 +6171,7 @@ s32 fn_8001B544(s32);
 extern void *lbl_805709A0;
 extern const f32 lbl_80571D78,lbl_80571D7C,lbl_80571D80;
 u8 result[0x30],matrix[0x30];
+f32 base;
 Vec4B111C color;
 s32 enabled;
 u32 flags,c;
@@ -6190,6 +6191,7 @@ color.z=lbl_80571D80*((s32)((c>>16)&255)-255);
 color.y=lbl_80571D80*((s32)((c>>8)&255)-255);
 color.x=lbl_80571D80*((s32)(c&255)-255);
 M2C_FIELD(p,s32*,0x90)=1;
+
 M2C_FIELD(p,f32*,0xA0)=lbl_80571D78+color.w;
 M2C_FIELD(p,f32*,0x94)=lbl_80571D78+color.x;
 M2C_FIELD(p,f32*,0x98)=lbl_80571D78+color.y;
@@ -15555,8 +15557,8 @@ s32 fn_8000D7B8(s32);
 void *fn_8000D760(s32);
 M2C_UNK fn_8037EEDC(s32,u8,s32);
 extern u8 lbl_803ECA74[];
-s32 off;
 u8 *src=(u8*)arg1;
+u32 i;
 void *obj;
 M2C_FIELD(arg0,u32*,0x4)=0;
 M2C_FIELD(arg0,u32*,0x8)=0;
@@ -15573,24 +15575,22 @@ if(M2C_FIELD(src,u32*,0x10)!=0) {
 M2C_FIELD(arg0,void**,0x18)=(void*)fn_8000D7B8(M2C_FIELD(src,u32*,0x10)*4);
 if(M2C_FIELD(arg0,void**,0x18)==0) goto fail;
 fn_8037EEDC(M2C_FIELD(arg0,s32*,0x18),0,M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u32*,0x10)*4);
-for(arg1=0,off=0;src=M2C_FIELD(arg0,u8**,0x14),(u32)arg1<M2C_FIELD(src,u32*,0x10);off+=4,arg1++){
+for(i=0;src=M2C_FIELD(arg0,u8**,0x14),i<M2C_FIELD(src,u32*,0x10);i++){
 obj=fn_8000D760(0x30);
-if(obj!=0) obj=fn_800C1A40(obj,*(void**)(M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u8**,0x14)+off));
-*(void**)(M2C_FIELD(arg0,u8**,0x18)+off)=obj;
-if(*(void**)(M2C_FIELD(arg0,u8**,0x18)+off)==0) goto fail;
+if(obj!=0) obj=fn_800C1A40(obj,M2C_FIELD(M2C_FIELD(arg0,void**,0x14),void***,0x14)[i]);
+M2C_FIELD(arg0,void***,0x18)[i]=obj;
+if(M2C_FIELD(arg0,void***,0x18)[i]==0) goto fail;
 }
 }
 if(M2C_FIELD(src,u32*,0x18)!=0) {
-u32 j;
-s32 offset;
 M2C_FIELD(arg0,void**,0x1c)=(void*)fn_8000D7B8(M2C_FIELD(src,u32*,0x18)*4);
 if(M2C_FIELD(arg0,void**,0x1c)==0) goto fail;
 fn_8037EEDC(M2C_FIELD(arg0,s32*,0x1c),0,M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u32*,0x18)*4);
-for(j=0,offset=0;src=M2C_FIELD(arg0,u8**,0x14),j<M2C_FIELD(src,u32*,0x18);offset+=4,j++){
+for(i=0;src=M2C_FIELD(arg0,u8**,0x14),i<M2C_FIELD(src,u32*,0x18);i++){
 obj=fn_8000D760(0x24);
-if(obj!=0) obj=fn_800C29F0(obj,*(void**)(M2C_FIELD(M2C_FIELD(arg0,void**,0x14),u8**,0x1c)+offset));
-*(void**)(M2C_FIELD(arg0,u8**,0x1c)+offset)=obj;
-if(*(void**)(M2C_FIELD(arg0,u8**,0x1c)+offset)==0) goto fail;
+if(obj!=0) obj=fn_800C29F0(obj,M2C_FIELD(M2C_FIELD(arg0,void**,0x14),void***,0x1c)[i]);
+M2C_FIELD(arg0,void***,0x1c)[i]=obj;
+if(M2C_FIELD(arg0,void***,0x1c)[i]==0) goto fail;
 }
 M2C_FIELD(arg0,void**,0x20)=(void*)fn_8000D7B8(M2C_FIELD(src,u32*,0x18)*4);
 if(M2C_FIELD(arg0,void**,0x20)==0) goto fail;
@@ -17654,16 +17654,17 @@ void fn_800C59B0(void *arg0) {
 }
 
 #pragma opt_common_subs reset
+typedef s32 Arg800C16A4;
 s32 fn_800C5DE0(void *arg0, s32 arg1) {
     void *fn_8000D760(M2C_UNK);
-    void *fn_800C16A4(void *, s32);
+    void *fn_800C16A4(void *, Arg800C16A4);
     M2C_UNK fn_80379D08(const char *, ...);
     extern const char lbl_803B9A80[];
     void *temp_r3;
 
     temp_r3 = fn_8000D760(0x24);
     if (temp_r3 != NULL) {
-        temp_r3 = fn_800C16A4(temp_r3, arg1);
+        temp_r3 = fn_800C16A4(temp_r3, (Arg800C16A4)arg1);
     }
     M2C_FIELD(arg0, void **, 0x14) = temp_r3;
     if (temp_r3 != NULL && !(M2C_FIELD(temp_r3, s32 *, 4) & 0x40000000)) {
@@ -32456,14 +32457,16 @@ void fn_800E5C68(s32 arg0) {
             str = NULL;
             offset = i * 0x7E + j * 0x2A;
             for (k = 0, ko = 0; k < 3; k++, ko += 0xE) {
-                if (fn_800785A0(*(s16 *)&tbl[ko + offset])) {
+                s16 id = *(s16 *)&tbl[ko + offset];
+                if (fn_800785A0(id) != 0) {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x42, *(s16 *)&tbl[ko + offset]);
                 } else {
                     fn_803AC8AC(&str, lbl_803BB628 + 0x49);
                 }
             }
-            fn_8000ECA8(lbl_803BB628 + 0x51, str != NULL ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
-            if ((p = str) != NULL && --p->ref == 0) {
+            fn_8000ECA8(lbl_803BB628 + 0x51, str ? (void *)((u8 *)str + 0xC) : lbl_8056FC10);
+            p = str;
+            if (p && --p->ref == 0) {
                 fn_8037D0E8(p, 0);
             }
         }
