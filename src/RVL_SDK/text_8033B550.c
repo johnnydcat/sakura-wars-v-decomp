@@ -10599,6 +10599,19 @@ static inline GXColor RGB2YUV(GXColor rgb) {
     return yuv;
 }
 
+static inline void FillXfbColors8034EE50(u8 *p, GXColor color) {
+    s32 i, j;
+
+    for (i = 0; i < 480; i++) {
+        for (j = 0; j < 320; j++) {
+            *p++ = color.r;
+            *p++ = color.g;
+            *p++ = color.r;
+            *p++ = color.b;
+        }
+    }
+}
+
 #pragma push
 #pragma dont_inline off
 #pragma always_inline on
@@ -10619,7 +10632,6 @@ void fn_8034EE50(void) {
     void fn_8034E810(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *);
     void fn_8034EB40(s16, s16);
     extern OSFatalParam lbl_804EE2E8;
-    extern char lbl_8056F940[];
     GXColor bgColor, fgColor;
     u8 *fontData;
     u8 *xfb;
@@ -10638,10 +10650,8 @@ void fn_8034EE50(void) {
     fontData = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(0xA1004, 32);
     fn_8034FB10(fontData, ((s32 (*)(void))OSGetArenaLo)());
     xfb = ((void *(*)(u32, u32))OSAllocFromMEM1ArenaLo)(640 * 480 * 2, 32);
-    bgColor = fp->bg;
-    bgColor = RGB2YUV(bgColor);
-    p = xfb;
-    for (i = 0; i < 480; i++) {
+    bgColor = RGB2YUV(fp->bg);
+    for (p = xfb, i = 0; i < 480; i++) {
         for (j = 0; j < 320; j++) {
             *p++ = bgColor.r;
             *p++ = bgColor.g;
@@ -10655,8 +10665,7 @@ void fn_8034EE50(void) {
     retrace = fn_802BC670();
     while ((s32)(fn_802BC670() - retrace) < 2) {
     }
-    fgColor = fp->fg;
-    fgColor = RGB2YUV(fgColor);
+    fgColor = RGB2YUV(fp->fg);
     ((void (*)(u8 *, s32, s32, u8 *, s32, s32, s32, s8 *))fn_8034E810)(xfb, 640, 480, (u8 *)&fgColor, 48, 100, M2C_FIELD(fontData, u16 *, 0xE), (s8 *)fp->msg);
     DCFlushRange(xfb, 640 * 480 * 2);
     fn_802BC5F0(0);
