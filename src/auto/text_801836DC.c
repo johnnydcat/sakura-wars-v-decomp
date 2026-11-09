@@ -4,7 +4,7 @@
 typedef struct VTable801C8D28 { u8 pad[0x60]; void (*call)(void *); } VTable801C8D28;
 typedef struct Obj801C8D28 { u8 pad[0x10]; VTable801C8D28 *vt; } Obj801C8D28;
 typedef void VOID;
-typedef void *Arg801A1444;
+typedef const void *Arg801A1444;
 typedef const void *Arg801A64EC;
 typedef void Ret801BC0DC;
 typedef void Ret801C8D28;
