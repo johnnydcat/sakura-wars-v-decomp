@@ -1005,9 +1005,6 @@ typedef struct HookCallback {
 static inline void HookCallback_Invoke(HookCallback *cb) {
     cb->fn(cb->arg);
 }
-static inline void HookCallback_Call(HookCallback cb) {
-    cb.fn(cb.arg);
-}
 static s32 HookCallback_GetArg(HookCallback *cb) {
     return cb->arg;
 }
@@ -17073,11 +17070,10 @@ void fn_8024B788(s32 arg0) {
     void fn_8024B7D4(void);
     void fn_8024B954(void *, void *, void *);
     extern u8 lbl_8046D908[3][0x400];
-    s32 *q = (s32 *)(lbl_8046D908[3] + 0x48);
 
-    *q++ = arg0;
-    *q++ = arg0 + 0x1000;
-    *q = arg0 + 0x2000;
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC48) = arg0;
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC4C) = arg0 + 0x1000;
+    M2C_FIELD(lbl_8046D908, s32 *, 0xC50) = arg0 + 0x2000;
     fn_8024B954(lbl_8046D908[0], lbl_8046D908[1], lbl_8046D908[2]);
     fn_8024B7D4();
 }
@@ -22214,23 +22210,23 @@ M2C_UNK fn_80256028(s32 arg0) {
 }
 #pragma global_optimizer off
 void fn_80256080(void *arg0) {
-    s32 *e = (s32 *)((u8 *)arg0 + 0xAA4);
+    void *entries = (u8 *)arg0 + 0xAA4;
     s32 mode = 4;
     s32 height;
     s32 width;
 
-    if (e[0x20] == 0) {
+    if (M2C_FIELD(arg0, s32 *, 0xB24) == 0) {
         mode = -1;
     }
     height = M2C_FIELD(arg0, s16 *, 0xC0E);
     width = M2C_FIELD(arg0, s16 *, 0xC0C);
     M2C_FIELD(arg0, s32 *, 0xAA0) = mode;
-    e[1] = width; e += 2;
-    e[1] = width; e += 2;
-    e[1] = height; e += 2;
-    e[1] = height; e += 2;
-    e[1] = height; e += 2;
-    e[1] = height;
+    M2C_FIELD(entries, s32 *, 4) = width;
+    M2C_FIELD(entries, s32 *, 0xC) = width;
+    M2C_FIELD(entries, s32 *, 0x14) = height;
+    M2C_FIELD(entries, s32 *, 0x1C) = height;
+    M2C_FIELD(entries, s32 *, 0x24) = height;
+    M2C_FIELD(entries, s32 *, 0x2C) = height;
 }
 #pragma peephole on
 
