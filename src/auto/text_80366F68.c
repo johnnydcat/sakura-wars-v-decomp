@@ -1,5 +1,6 @@
 /* Functions from 0x80366F68 to 0x8038669C, found by decomp-toolkit. */
 #include "common.h"
+typedef void *Arg8037E640;
 
 
 typedef struct { u32 words[20]; } PadExtension80;
@@ -13167,7 +13168,6 @@ void fn_8037E42C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
 }
 
-#pragma opt_lifetimes off
 s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     typedef struct Key58 {
         f32 f0;
@@ -13221,7 +13221,7 @@ s32 fn_8037E458(void *arg0, s32 arg1, s32 arg2) {
     fn_8037E9B4(arg0);
     return 1;
 }
-#pragma opt_lifetimes reset
+#pragma dummy
 
 f32 fn_8037E5C4(f32 arg0, f32 arg1, f32 arg2) {
     extern f32 lbl_805757D0;
@@ -15755,7 +15755,7 @@ v11=M2C_FIELD(arg0,s32*,44);
 *(volatile s32*)&s.zero1=0;
 *(void*volatile*)&s.a=lbl_80439B38;
 *(void*volatile*)&s.b=lbl_8056B740;
-*(volatile s32*)&s.result=0;
+*(void*volatile*)&s.result=(void*)0;
 if(((s32 (*)(s32 *,void **))fn_803846C0)(s.fields,&s.a) && s.result)
  M2C_FIELD(s.result,f32*,0x24)=fn_8039DF20(M2C_FIELD(s.result,f32*,0x24));
 return s.result;
