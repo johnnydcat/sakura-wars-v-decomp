@@ -921,12 +921,11 @@ void fn_801D97B0(void *arg) {
 #pragma push
 #pragma opt_dead_code off
 void fn_801D98C0(void **arg0, char *arg1) {
-void *fn_803ACD98(void **, char *, s32, s32);
-void *fn_803ACF1C(void **, void *, char *, s32);
 s32 strlen(const char *);
 extern char lbl_803C5220[];
 void *value;
 s32 length;
+char *str;
 s32 valid = arg1 != 0;
 if(valid) valid = (s8)*arg1 != 0;
 if(valid) {
@@ -939,64 +938,20 @@ value=result;
 *arg0 = value;
 length = value ? M2C_FIELD(value,s32 *,4) : 0;
 if(length <= 12) {
-char *str = lbl_803C5220 + 106;
-if(str && (s8)*str) {
-s32 n = strlen(str);
-if(str != 0) {
-if(n <= 0) {} else {
-void *result;
-if(value == 0) result = fn_803ACD98(arg0,str,n,0);
-else result = fn_803ACF1C(arg0,value,str,n);
-value=result;
-}
-}
-*arg0=value;
-}
+str = lbl_803C5220 + 106;
+if(str && *str) { value = StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
 }
 else if(length <= 16) {
-char *str = lbl_803C5220 + 111;
-if(str && (s8)*str) {
-s32 n = strlen(str);
-if(str != 0) {
-if(n <= 0) {} else {
-void *result;
-if(value == 0) result = fn_803ACD98(arg0,str,n,0);
-else result = fn_803ACF1C(arg0,value,str,n);
-value=result;
-}
-}
-*arg0=value;
-}
+str = lbl_803C5220 + 111;
+if(str && *str) { value = StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
 }
 else if(length <= 20) {
-char *str = lbl_803C5220 + 115;
-if(str && (s8)*str) {
-s32 n = strlen(str);
-if(str != 0) {
-if(n <= 0) {} else {
-void *result;
-if(value == 0) result = fn_803ACD98(arg0,str,n,0);
-else result = fn_803ACF1C(arg0,value,str,n);
-value=result;
-}
-}
-*arg0=value;
-}
+str = lbl_803C5220 + 115;
+if(str && *str) { value = StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
 }
 else if(length <= 24) {
-char *str = lbl_803C5220 + 118;
-if(str && (s8)*str) {
-s32 n = strlen(str);
-if(str != 0) {
-if(n <= 0) {} else {
-void *result;
-if(value == 0) result = fn_803ACD98(arg0,str,n,0);
-else result = fn_803ACF1C(arg0,value,str,n);
-value=result;
-}
-}
-*arg0=value;
-}
+str = lbl_803C5220 + 118;
+if(str && *str) { value = StrCat_801D98C0(arg0,value,str,strlen(str)); *arg0=value; }
 }
 }
 #pragma pop
