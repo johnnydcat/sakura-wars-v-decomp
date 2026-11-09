@@ -1,13 +1,5 @@
 /* Functions from 0x802D8E14 to 0x80302D10, split off text_802B8A64.c; the declarations above the first of them are the ones that file had before it. */
 #include "common.h"
-M2C_UNK fn_802D92C0(s32);
-#pragma push
-#pragma always_inline on
-static inline void BteSendEvt(u8 *p, u16 ev) {
- *(u16 *)p = ev;
- fn_802D92C0((s32)p);
-}
-#pragma pop
 typedef u8 BteArg944;
 typedef struct { u8 b[22]; } BteDevBody802EA2AC;
 typedef struct { u8 type; } BteDevTail802EA2AC;
