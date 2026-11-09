@@ -4033,16 +4033,6 @@ s32 fn_8038DFD4(f32 *arg0, void *arg1, u8 *const *arg2, s32 arg3, f32 arg4) {
     return 1;
 }
 
-static inline void VecLerp8038E078(f32 *out, const f32 *a, const f32 *b, f32 s, f32 t) {
- out[0]=a[0]*s+b[0]*t; out[1]=a[1]*s+b[1]*t; out[2]=a[2]*s+b[2]*t;
-}
-static inline void QuatLerp8038E078(f32 *out, const f32 *a, const f32 *b, f32 s, f32 t) {
- if(a[1]*b[1]+a[0]*b[0]+a[2]*b[2]+a[3]*b[3]>0.0f) {
-  out[0]=a[0]*s+b[0]*t; out[1]=a[1]*s+b[1]*t; out[2]=a[2]*s+b[2]*t; out[3]=a[3]*s+b[3]*t;
- } else {
-  out[0]=a[0]*s-b[0]*t; out[1]=a[1]*s-b[1]*t; out[2]=a[2]*s-b[2]*t; out[3]=a[3]*s-b[3]*t;
- }
-}
 #pragma push
 #pragma scheduling 750
 void fn_8038E078(s32 arg0, s32 arg1, s32 arg2, s32 count, f32 t) {
