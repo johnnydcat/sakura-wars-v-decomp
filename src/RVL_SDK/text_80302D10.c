@@ -385,8 +385,8 @@ static u8 lbl_804E6B28[0x600];
 static u8 lbl_804E7128[0x80];
 __declspec(section ".rodata") u8 lbl_804E5EE0[0x8C];
 __declspec(section ".rodata") u8 lbl_804E5F6C[0xD4];
-__declspec(section ".rodata") static u8 lbl_804E6040[0x80];
 __declspec(section ".rodata") static u8 lbl_804E60C0[0x80];
+__declspec(section ".rodata") static u8 lbl_804E6040[0x80];
 #pragma cplusplus on
 extern "C" void *fn_80331300(void *, u16);
 struct VGroup {
