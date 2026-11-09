@@ -70,8 +70,6 @@ typedef struct { s32 v[3]; } TexSetupTriple;
 typedef struct { TexSetupTriple v[4]; } TexSetupTable;
 typedef struct { s32 stage, coord; u8 *mapping; TexSetupTriple settings; } TexSetupContext;
 typedef struct { TexSetupTable table; TexSetupTriple t80, t40, t20; s32 unk54; TexSetupTable defaults; } Data803DB500;
-static inline void CopyTable803942C4(TexSetupTable *dst, const TexSetupTable *src) { *dst = *src; }
-static inline void CopyTriple803942C4(TexSetupTriple *dst, const TexSetupTriple *src) { *dst = *src; }
 extern const u8 lbl_803DB500[];
 extern u8 lbl_80439BB8[],lbl_8056D570[],lbl_8056D8B8[],lbl_8056E678[];
 extern s32 lbl_8056FB24,lbl_8056FB28,lbl_8056FB2C,lbl_8056FB30,lbl_80570AF8,lbl_80570B08,lbl_80570B0C;
