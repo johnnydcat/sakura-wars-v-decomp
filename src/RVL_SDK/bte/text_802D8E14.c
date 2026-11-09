@@ -6221,15 +6221,14 @@ s32 fn_802E60E4(void *arg0) {
     return 0;
 }
 
-#pragma opt_propagation off
+#pragma scheduling 750
 s32 fn_802E616C(BteFlowSpec *arg0) {
  extern u8 lbl_8041C240[];
- u8 level = lbl_804D8ED8[0x27C0];
  *(BteFlowSpec *)(lbl_804D8ED8+0x190C)=*arg0;
- if(level>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
+ if(lbl_804D8ED8[0x27C0]>=4U) fn_802D8780((void *)0xD0003,lbl_8041C240);
  return 1;
 }
-#pragma opt_propagation reset
+#pragma scheduling reset
 
 #pragma function_align 4
 s32 fn_802E61E4(s32 arg0) {
@@ -8523,12 +8522,12 @@ s32 fn_802ECB20(void) {
 M2C_UNK fn_802ECB7C(void *arg0,s32 enabled,u32 type,u8 *data,s32 len) {
 void fn_802E96E8(void*);
 BteCommandHeader *p=arg0;u8 *pp;s32 i;
+pp=p->data;
 p->offset=0;
-p->data[0]=5;p->data[1]=0xC;
+*pp++=5;*pp++=0xC;
 if(enabled) {
 p->len=len+5;
-p->data[2]=len+2;p->data[3]=enabled;p->data[4]=type;
-pp=p->data+5;
+*pp++=len+2;*pp++=enabled;*pp++=type;
 if(type==1) {
 *pp++=data[2];*pp++=data[1];*pp++=data[0];*pp++=data[5];*pp++=data[4];*pp++=data[3];
 data+=6;len=(u8)(len-6);
@@ -8537,7 +8536,7 @@ data+=6;len=(u8)(len-6);
 data+=6;len=(u8)(len-6);
 }
 if(len)for(i=0;i<len;i++)*pp++=data[i];
-} else {p->len=4;p->data[2]=1;p->data[3]=enabled;}
+} else {p->len=4;*pp++=1;*pp++=enabled;}
 fn_802E96E8(p);
 }
 #pragma pop
@@ -13558,36 +13557,28 @@ void fn_802F95A8(void *arg0, s32 arg1, u8 *arg2) {
 
 #pragma switch_tables on
 #pragma global_optimizer off
-static inline void BteClearStateAndClose(s32 obj) {
-    void fn_802F7F64(u32);
-    M2C_FIELD(obj, u8 *, 0x6c) = 0;
-    fn_802F7F64((u32)obj);
-}
 #pragma push
 #pragma opt_propagation off
 void fn_802F97BC(s32 arg0, s32 arg1, s16 *arg2) {
 extern u8 jumptable_8041F1C8[];
 M2C_UNK memset(void*,s32,s32);
 u8 data[0x3c];
-u16 handle;
-u8 state;
 u8 *msg=jumptable_8041F1C8;
-s32 obj=arg0;
 if(lbl_804DC788[0x414]>=4U) fn_802D87A0((void*)0x90003,msg+0xcc,arg1);
 switch(arg1) {
 case 6:
-if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,msg+0x3c,M2C_FIELD(obj,u8*,0x6c),arg1);
+if(lbl_804DC788[0x414]>=1U) fn_802D87C0((void*)0x90000,msg+0x3c,M2C_FIELD(arg0,u8*,0x6c),arg1);
 break;
 case 9:
-if(*(u16*)arg2!=0) { M2C_FIELD(obj,u8*,0x6c)=0;fn_802F725C((void*)obj,*arg2);break; }
-M2C_FIELD(obj,u8*,0x6c)=2;
+if(*(u16*)arg2!=0) { M2C_FIELD(arg0,u8*,0x6c)=0;fn_802F725C((void*)arg0,*arg2);break; }
+M2C_FIELD(arg0,u8*,0x6c)=2;
 if(lbl_804DC788[0x414]>=4U) fn_802D8780((void*)0x90003,msg+0x58);
 memset(data,0,0x3c);
 data[2]=1; M2C_FIELD(data,u16*,4)=0x69b; data[0x20]=0;data[6]=0;
-fn_802F16D4(M2C_FIELD(obj,u16*,0x68),data);break;
-case 14:M2C_FIELD(obj,u8*,0x6c)=0;fn_802F7F64((u32)obj);break;
-case 5:state=0;handle=M2C_FIELD(obj,u16*,0x68);M2C_FIELD(obj,u8*,0x6c)=state;fn_802F185C(handle);fn_802F7F64((u32)obj);break;
-default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C_FIELD(obj,u8*,0x6c));break;
+fn_802F16D4(M2C_FIELD(arg0,u16*,0x68),data);break;
+case 14:BteClearStateAndClose(arg0);break;
+case 5:M2C_FIELD(arg0,u8*,0x6c)=0;fn_802F185C(M2C_FIELD(arg0,u16*,0x68));fn_802F7F64((u32)arg0);break;
+default:if(lbl_804DC788[0x414]>=4U) fn_802D87C0((void*)0x90003,msg+0x70,arg1,M2C_FIELD(arg0,u8*,0x6c));break;
 }
 }
 #pragma pop
@@ -14046,7 +14037,8 @@ void fn_802FA548(u8 *arg0, u32 event, u8 *arg2) {
         return;
     case 3:
         fn_802E7454((s32)(*(u8 **)(arg0 + 0x6C) + 0x62));
-        fn_802FB924(*(void **)(arg0+0x6C), (arg0[0x68]=0, arg0[0xD]));
+        arg0[0x68] = 0;
+        fn_802FB924(*(void *const *)(arg0 + 0x6C), *(const u8 *)(arg0 + 0xD));
         fn_802F7EFC(*(void **)(arg0 + 0x6C), arg0[0xD]);
         break;
     case 4:
@@ -17092,9 +17084,8 @@ u8 *fn_80301E00(u8 *arg0,u16 *arg1,u16 arg2) {
  if(arg1) length=arg2*3; else length=5;
  if(length>255) {arg0[0]=0x36;p=arg0+3;arg0[1]=length>>8;arg0[2]=length;}
  else {arg0[1]=length;p=arg0+2;arg0[0]=0x35;}
- i=0;
- if(!arg1) {p[0]=10;p[1]=i;p[2]=i;p[3]=255;p[4]=255;p+=5;}
- else {for(i=0;i<arg2;i++) {p[0]=9;p[1]=*arg1>>8;p[2]=*arg1++;p+=3;}}
+ if(!arg1) {*p++=10;*p++=0;*p++=0;*p++=255;*p++=255;}
+ else {for(i=0;i<arg2;i++) {*p++=9;*p++=*arg1>>8;*p++=*arg1++;}}
  return p;
 }
 #pragma opt_store_scheduling reset
