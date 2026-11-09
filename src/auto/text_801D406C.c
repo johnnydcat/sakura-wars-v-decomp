@@ -28,9 +28,12 @@ static Vec3 lbl_80407760 = { 1, 1, 1 };
 static Vec3 lbl_8040776C = { 1, 1, 1 };
 
 #pragma use_lmw_stmw on
+#pragma scheduling 750
 void fn_801D406C(void) {
 u32 *heap=(u32*)&lbl_8044B838;
-heap[2]=(heap[1]=heap[0]+8)+0x28;
+u32 p=heap[0]+8;
+heap[2]=p+0x28;
+heap[1]=p;
 lbl_80407678[0].pos = lbl_8040773C;
 lbl_80407678[1].pos = lbl_80407748;
 lbl_80407678[2].pos = lbl_80407754;
