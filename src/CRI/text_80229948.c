@@ -39335,10 +39335,15 @@ void fn_8027F8D8(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
 #pragma push
 #pragma opt_strength_reduction off
 void fn_8027F954(s32 arg0, void *arg1, s32 *arg2, s32 *arg3, s32 arg4) {
-    s32 temp_r30;
+    s32 a = 0x5DC0 / arg4;
+    s32 b = 0x3E8 / arg4;
+    s32 hour = M2C_FIELD(arg1, s32 *, 8);
+    s32 min = M2C_FIELD(arg1, s32 *, 0xC);
+    s32 sec = M2C_FIELD(arg1, s32 *, 0x10);
+    s32 ms = M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18);
+    s32 frac = M2C_FIELD(arg1, s16 *, 0x1E);
 
-    temp_r30 = 0x3E8 / arg4;
-    *arg2 = (M2C_FIELD(arg1, s16 *, 0x1E) * ((s32) (((u32) temp_r30 >> 0x1FU) + temp_r30) >> 1)) + (((0x5DC0 / arg4) * ((M2C_FIELD(arg1, s32 *, 8) * 0xE10) + (M2C_FIELD(arg1, s32 *, 0x10) + (M2C_FIELD(arg1, s32 *, 0xC) * 0x3C)))) + ((M2C_FIELD(arg1, s32 *, 0x14) + M2C_FIELD(arg1, s32 *, 0x18)) * temp_r30));
+    *arg2 = frac * (b / 2) + (a * (hour * 3600 + (sec + min * 60)) + ms * b);
     *arg3 = arg0 / arg4;
 }
 #pragma pop
@@ -46945,6 +46950,7 @@ u8 sp18[32];u8 sp8[16];
 u8 *p;
 Head30 *n;
 s32 r;
+Ent30 *tbl;
 if(!arg1){
 const u8 *a=lbl_803D2B50+0x219, *b=lbl_803D2B50+0x1A;
 if(!lbl_80570108){lbl_8057010C=-203;return -203;}
@@ -46986,9 +46992,10 @@ else fn_80249940((s32)lbl_8048A910,256,(s32)(lbl_803D2B50+0x25),-107,a,b,0x9B0);
 }
 lbl_8057010C=-107;return -107;
 }
-r--;
 M2C_FIELD(arg1,u8**,0)=p;
-M2C_FIELD(arg1,s32*,4)=n->e[r].v;
+tbl=n->e;
+tbl+=r-1;
+M2C_FIELD(arg1,s32*,4)=tbl->v;
 return 0;
 }
 #pragma pop
