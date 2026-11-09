@@ -812,8 +812,8 @@ static inline void CenterBounds_8005E058(void *arg0, f32 x, f32 y, f32 z) {
 typedef f32 Const13B0;
 static inline void SetExtent_80046DF0(void *arg0, Vec4_80048EF0 *lo, Vec4_80048EF0 *hi) {
     f32 fn_8039DF18(f32);
-    extern f32 lbl_805713B0;
-    extern f32 lbl_805713B4;
+    extern Const13B0 lbl_805713B0;
+    extern Const13B0 lbl_805713B4;
     f32 z = lbl_805713B0 * fn_8039DF18(hi->z - lo->z);
     f32 y = lbl_805713B0 * fn_8039DF18(hi->y - lo->y);
     f32 x = lbl_805713B0 * fn_8039DF18(hi->x - lo->x);
