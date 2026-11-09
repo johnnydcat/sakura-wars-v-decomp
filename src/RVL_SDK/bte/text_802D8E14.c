@@ -5281,7 +5281,7 @@ if(arg1)rssi=*arg0++;
 if(!(u8)fn_802E3AFC(address)) {
 u8 (*filter)(void*,void*)=M2C_FIELD(base,u8 (**)(void*,void*),0x184c);
 if(!filter || filter(address,cod)) {
-entry=BtmFindInquiryEntry3FE0(base,address);
+entry=BtmFindInquiryEntry3FE0b(base,address);
 if(!entry) {entry=fn_802E3BD8(address);fresh=1;}
 else if(M2C_FIELD(entry,u32*,4)==M2C_FIELD(base,u32*,0x16c0))fresh=0;
 if(fresh==1) {
@@ -10539,9 +10539,8 @@ case 29:return;
 #pragma opt_lifetimes off
 static inline void BteSetStateTimer(void *timer, void *ccb, u32 state) {
     void fn_802D8D90(void *, s16, s32);
-    void *t = timer;
     M2C_FIELD(ccb, u32 *, 4) = state;
-    fn_802D8D90(t, 3, 30);
+    fn_802D8D90(timer, 3, 30);
 }
 
 static inline void BteForwardPacket(void *ccb, void *data) {
