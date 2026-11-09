@@ -144,6 +144,16 @@ dst=buf+next; left=capacity-next; remaining=left;
 while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; }
 return next+(left-remaining);
 }
+static inline u32 AppendArchivePath3(u8 *buf,u32 length,const s8 *src,u32 capacity) {
+u32 next,left,remaining; u8 *dst;
+if(length==capacity) return length;
+next=length+1;
+left=capacity-next;
+buf[length]='/';
+dst=buf+next; remaining=left;
+while(remaining!=0 && *src!=0) { *dst++=*src++; remaining--; }
+return next+(left-remaining);
+}
 typedef struct GkiBufferHeader { struct GkiBufferHeader *next; u8 pool, status, type, reserved; } GkiBufferHeader;
 extern u8 lbl_80417600[];
 extern u8 lbl_80570338,lbl_8057033C,lbl_80570374,lbl_80570376,lbl_80570384;
@@ -2485,9 +2495,9 @@ void fn_802BC100(u16 arg0,u16 arg1,u16 arg2,u16 arg3) {
  M2C_FIELD(lbl_804A66D8,u16*,0x1C)=arg3;
  arg3=M2C_FIELD(lbl_804A66D8,u32*,0x24)==2 ? arg3 : M2C_FIELD(lbl_804A66D8,u32*,0x24)==3 ? arg3 : M2C_FIELD(lbl_804A66D8,s32*,0x20)==0 ? (u16)(arg3*2) : arg3;
  M2C_FIELD(lbl_804A66D8,u16*,6)=arg3;
- timing=M2C_FIELD(lbl_804A66D8,void**,0x54);active=M2C_FIELD(timing,u16*,2);
  x=M2C_FIELD(lbl_804A66D8,s16*,0)+lbl_8057026C;
  maxX=720-M2C_FIELD(lbl_804A66D8,u16*,4);
+ timing=M2C_FIELD(lbl_804A66D8,void**,0x54);active=M2C_FIELD(timing,u16*,2);
  maxX=x>maxX?maxX:(x<0?0:x);
  M2C_FIELD(lbl_804A66D8,u16*,8)=maxX;
  py=M2C_FIELD(lbl_804A66D8,u16*,2);yo=lbl_8057026E;
@@ -7336,7 +7346,7 @@ s32 fn_802CD150(void) {
  p=base+0x8B8;
  memset(p+1,0,0x2BC);
  r=OSDisableInterrupts();
- node=base;
+ node=(void*)(s32)base;
  temp=((u8 *)node)[0x12];
  OSRestoreInterrupts(r);
  base[0x8B8]=temp;
@@ -8575,8 +8585,6 @@ void fn_802CF8E0(void) {
 void fn_802D33E0(s32,...);
 extern char lbl_804198B0[];
 M2C_UNK memset(void*,s32,s32);
-s32 OSDisableInterrupts(void);M2C_UNK OSRestoreInterrupts(s32);
-s32 level;
 u8 *state=lbl_804AA480;
 s32 n;
 u8 *dev;
@@ -8606,11 +8614,7 @@ state[0x6E7]=0;state[0x6E9]=0;state[0x6E8]=1;state[0x6EA]=0;state[0x6EB]=0;
 state[0x708]=0;state[0x70A]=0;M2C_FIELD(state,s8*,0x70B)=-65;
 memset(state+0x702,0,6);memset(state+0x6FC,0,6);
 M2C_FIELD(state,u16*,0x744)=0;M2C_FIELD(state,u16*,0x746)=10;
-level=OSDisableInterrupts();
-state=lbl_804AA480;
-memset(state+0xE4,0,0x3C0);memset(state+0x4A4,0,0x240);
-state[0x12]=0;state[0x13]=0;state[0x6E4]=0;state[0x6E5]=0;state[0x6E6]=0;
-OSRestoreInterrupts(level);
+ResetDevices802CF8E0();
 }
 #pragma pop
 s32 fn_802CFC80(void) {
@@ -11676,31 +11680,28 @@ s32 fn_802D6A90(void) {
 void fn_802D6AB0(s32 arg0,s32 arg1,s32 arg2) {
 s32 fn_802D7190(void);
 void fn_802D71D0(void); void fn_802D71A0(void);
-s32 current;
-s32 limit,delta;
-TimerGlobals802D69D0 *g;
 s32 bad;
-s32 index;
-index=fn_802D7190();
+s32 index=fn_802D7190();
+s32 limit,delta;
+s32 current;
 bad=0;
 if(arg1<=0)arg1=1;
 arg2=arg2?arg1:0;
 fn_802D71D0();
 #define G(o) M2C_FIELD(lbl_804AC628+0x30000,s32 *,o)
-g=(TimerGlobals802D69D0 *)lbl_804AC628;
-delta=g->b-g->a;
+delta=G(-0x77c4)-G(-0x77c8);
 limit=0x7fffffff;
 if(0x7fffffff-delta>arg1)limit=arg1+delta;
 if(arg0==0)goto timer0;
 if(arg0==1)goto timer1;
 goto invalid;
 timer0:
-((TimerGlobals802D69D0 *)lbl_804AC628)->table[2][(u8)index]=arg2;
-((TimerGlobals802D69D0 *)lbl_804AC628)->table[1][(u8)index]=limit;
+G(-0x7780+(u8)index*4)=arg2;
+G(-0x77a0+(u8)index*4)=limit;
 goto done;
 timer1:
-((TimerGlobals802D69D0 *)lbl_804AC628)->table[4][(u8)index]=arg2;
-((TimerGlobals802D69D0 *)lbl_804AC628)->table[3][(u8)index]=limit;
+G(-0x7740+(u8)index*4)=arg2;
+G(-0x7760+(u8)index*4)=limit;
 goto done;
 invalid:bad=1;
 done:
