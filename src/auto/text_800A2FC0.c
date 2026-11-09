@@ -30909,10 +30909,6 @@ value=0; if(first) value=2; return value;
 value=0; if(first) value=2; return value;
 }
 
-static inline void BteStoreEntry(void *base, s32 idx, s32 off, s32 val) {
-    M2C_FIELD((u8 *)base + idx * 0x10, s32 *, off) = val;
-}
-
 #pragma global_optimizer on
 #pragma opt_common_subs off
 void fn_800E26B0(void *arg0) {
